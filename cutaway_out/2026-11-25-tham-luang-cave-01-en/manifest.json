@@ -1,0 +1,154 @@
+{
+  "episode_id": "2026-11-25-tham-luang-cave-01-en",
+  "title": "The Tham Luang Cave",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "whisper",
+  "duration_s": 70.63,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 8.93
+    },
+    {
+      "id": "s2",
+      "start_s": 8.93,
+      "seconds": 10.13
+    },
+    {
+      "id": "s3",
+      "start_s": 19.07,
+      "seconds": 6.37
+    },
+    {
+      "id": "s4",
+      "start_s": 25.43,
+      "seconds": 7.47
+    },
+    {
+      "id": "s5",
+      "start_s": 32.9,
+      "seconds": 5.43
+    },
+    {
+      "id": "s6",
+      "start_s": 38.33,
+      "seconds": 7.37
+    },
+    {
+      "id": "s7",
+      "start_s": 45.7,
+      "seconds": 6.9
+    },
+    {
+      "id": "s8",
+      "start_s": 52.6,
+      "seconds": 5.5
+    },
+    {
+      "id": "s9",
+      "start_s": 58.1,
+      "seconds": 6.63
+    },
+    {
+      "id": "s10",
+      "start_s": 64.73,
+      "seconds": 5.9
+    }
+  ],
+  "sources": [
+    {
+      "id": "wiki",
+      "title": "Tham Luang cave rescue — Wikipedia",
+      "url": "https://www.wikiwand.com/en/Tham_Luang_cave_rescue"
+    },
+    {
+      "id": "history",
+      "title": "Thai soccer team becomes trapped in cave — HISTORY",
+      "url": "https://www.history.com/this-day-in-history/thai-soccer-team-becomes-trapped-in-cave"
+    },
+    {
+      "id": "reuters",
+      "title": "Timeline: Thai cave rescue that transfixed the world (Reuters via JPost)",
+      "url": "https://www.jpost.com/Breaking-News/Thai-cave-rescue-that-transfixed-the-world-for-17-days-593508"
+    },
+    {
+      "id": "print",
+      "title": "At last Thai teens are home — ThePrint",
+      "url": "https://theprint.in/global-pulse/at-last-thai-teens-are-home-but-how-did-they-get-there/81422"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "text": "On 23 June 2018 the coach took the team to explore a cave, intending to stay about an hour.",
+      "source_ids": [
+        "history"
+      ]
+    },
+    {
+      "id": "c2",
+      "text": "The search took nine days until British divers found the group on 2 July 2018.",
+      "source_ids": [
+        "history",
+        "reuters"
+      ]
+    },
+    {
+      "id": "c3",
+      "text": "Twelve members of the Wild Boars, aged 11 to 16, and their 25-year-old assistant coach entered Tham Luang Nang Non on 23 June after practice.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c4",
+      "text": "Heavy rainfall began shortly after they entered and partially flooded the cave, blocking their way out.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c5",
+      "text": "Rain filled the tunnels and cut off their exit; they moved forward along elevated slopes and found a dry ledge about 4 km into the cave.",
+      "source_ids": [
+        "print",
+        "wiki"
+      ]
+    },
+    {
+      "id": "c6",
+      "text": "Rescue experts from several countries, including British cave divers, arrived to help in late June.",
+      "source_ids": [
+        "reuters"
+      ]
+    },
+    {
+      "id": "c7",
+      "text": "On 2 July British divers John Volanthen and Richard Stanton surfaced in a flooded chamber and found the boys alive, huddled together in the light of their torches on a muddy ledge.",
+      "source_ids": [
+        "reuters",
+        "wiki"
+      ]
+    }
+  ],
+  "metadata": {
+    "youtube_title": "12 Boys Walked Into a Cave for One Hour (Part 1)",
+    "hashtags": [
+      "#ThamLuang",
+      "#CaveRescue",
+      "#SurvivalStory"
+    ]
+  },
+  "synthetic_media": true,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "duration_s": 70.63,
+    "lufs": -15.2,
+    "size_mb": 30.0
+  }
+}
