@@ -130,7 +130,7 @@ Todo está en `cutaway/spec.json` (el validador rechaza cualquier nombre que no 
 - Mapas y tarjetas también derivan, empujan y cambian de composición cada ~2 s; el mapa tiene oleaje animado y las tarjetas motas de polvo.
 - Vida automática (`visual.life: false` la quita): pájaros (solo cerca del suelo o del mar), motas flotando y un primer plano desenfocado con paralaje
   (nubes que cruzan delante del avión, cresta de ola, matas en el suelo, bordes de roca en cuevas). Nunca tapa los subtítulos.
-- Voz: se pide un ritmo de Short (~3,6 palabras/s), se recortan los silencios largos sin cortar palabras y, si aún va lenta, se acelera hasta ×1,25 sin cambiar el tono. Voz comprimida.
+- Voz: ritmo de ~3,0 palabras/s (punto medio elegido por Luis; los Shorts de referencia van a 3,6). Se acortan las pausas de más de 0,4 s sin cortar palabras y el tempo se ajusta entre ×0,9 y ×1,25 sin cambiar el tono para quedar cerca de 3,0. Voz comprimida.
 - Subtítulos de 1–2 palabras, grandes, centrados en y≈1240.
 - Mezcla: voz −16 LUFS, música −36 (20 dB por debajo), efectos −28; master −14 LUFS / −2 dBTP. Whoosh suave en uno de cada dos cambios de plano y campanilla en cada rótulo.
 - **Control de movimiento** (`python -m cutaway.engine.preview episodes/<id>.json --motion`, ~2 min en local; el render de Actions lo repite y lo guarda en manifest.qa.motion):
@@ -138,7 +138,7 @@ Todo está en `cutaway/spec.json` (el validador rechaza cualquier nombre que no 
   "composición cada ≤ 2,2 s" están medidos en 3D y en 2D no se alcanzan del todo: úsalos como guía, no como bloqueo.
 
 **Guion (lo que decide las visitas es la idea y el título, no la animación):**
-- 150–210 palabras (45–60 s a 3,6 palabras/s). Frases cortas, presente, "you" cuando encaje, cifras concretas con fuente. Sin pausas dramáticas largas.
+- 130–180 palabras (45–60 s a 3,0 palabras/s). Frases cortas, presente, "you" cuando encaje, cifras concretas con fuente. Sin pausas dramáticas largas.
 - Siempre una HISTORIA con personas, un detalle inesperado y un giro; nunca una explicación de clase ("How X works" fracasa).
 - Gancho triple en la escena 1 (≤ 22 palabras): contexto inmediato + algo que intriga + giro que tira en otra dirección
   ("At 24,000 feet, the roof of this plane rips off. And a passenger saw the crack before takeoff.").

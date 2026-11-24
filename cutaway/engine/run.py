@@ -29,10 +29,11 @@ ROOT = Path(__file__).resolve().parents[2]
 RENDER = ROOT / "cutaway" / "render"
 FPS = 30
 STYLE = ("Gripping short-form documentary narrator in American English telling a real disaster or survival story: "
-         "warm, expressive voice with a lively melodic range, fast energetic pace of about 220 words per minute, almost no pauses, "
+         "warm, expressive voice with a lively melodic range, brisk but unhurried pace of about 180 words per minute, short natural pauses between sentences, "
          "questions sound like questions, tension without sensationalism.")
-TARGET_WPS = 3.6      # ritmo medido en los Shorts de referencia (3,35–4,06 palabras/s)
+TARGET_WPS = 3.0      # punto medio pedido por Luis (24-11-2026) entre 2,0 (v1) y 3,6 (Shorts de referencia)
 MAX_TEMPO = 1.25      # nunca acelerar más que esto (suena natural hasta ~1,25 con atempo)
+MIN_TEMPO = 0.9       # ni frenar más que esto
 
 
 def channel() -> dict:
@@ -86,11 +87,11 @@ def tighten(voice_wav: Path, n_words: int, dest: Path, log: RunLogger) -> Path:
     tight = dest.with_name("voice_tight.wav")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(voice_wav), "-af",
                     "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05:"
-                    "stop_periods=-1:stop_duration=0.25:stop_threshold=-42dB:stop_silence=0.16", str(tight)], check=True)
+                    "stop_periods=-1:stop_duration=0.4:stop_threshold=-42dB:stop_silence=0.3", str(tight)], check=True)
     dur = audio_duration(tight)
     wps = n_words / max(dur, 0.1)
-    tempo = min(MAX_TEMPO, max(1.0, TARGET_WPS / max(wps, 0.1)))
-    if tempo > 1.01:
+    tempo = min(MAX_TEMPO, max(MIN_TEMPO, TARGET_WPS / max(wps, 0.1)))
+    if abs(tempo - 1) > 0.02:
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(tight), "-af", f"atempo={tempo:.3f}", str(dest)], check=True)
     else:
         shutil.copyfile(tight, dest)
