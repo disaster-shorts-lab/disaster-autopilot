@@ -65,7 +65,16 @@ def check(path: Path, expected_s: float | None, voice_engine: str, alignment: st
         warnings.append(f"voz de respaldo: {voice_engine}")
     if alignment != "whisper":
         warnings.append("subtítulos con reparto proporcional (sin Whisper)")
-    return {"passed": not problems, "problems": problems, "warnings": warnings, "duration_s": round(dur, 2),
+    motion = {}
+    try:   # control de movimiento (de momento avisa, no bloquea)
+        from . import motion_qa
+        motion = motion_qa.measure(str(path))
+        for name, v, op, tgt, ok in motion_qa.verdict(motion):
+            if not ok:
+                warnings.append(f"movimiento: {name} = {v} (objetivo {op} {tgt})")
+    except Exception as err:  # noqa: BLE001
+        warnings.append(f"movimiento sin medir: {err}")
+    return {"passed": not problems, "problems": problems, "warnings": warnings, "motion": motion, "duration_s": round(dur, 2),
             "lufs": lufs, "size_mb": round(path.stat().st_size / 1e6, 1)}
 
 

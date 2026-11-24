@@ -4,7 +4,7 @@ import { feature } from "topojson-client";
 import { evolvePath, getLength, getPointAtLength, getTangentAtLength } from "@remotion/paths";
 import countries50 from "world-atlas/countries-50m.json";
 import { MapVisual } from "./types";
-import { EASE, clamp, lerp } from "./util";
+import { EASE, clamp, lerp, rand } from "./util";
 import { Vehicle } from "./Vehicles";
 
 const SW = 1080, SH = 1920;
@@ -40,6 +40,10 @@ export const MapScene: React.FC<{ v: MapVisual; t: number; dur: number }> = ({ v
       <defs><radialGradient id="ocean" cx="0.5" cy="0.45" r="0.8"><stop offset="0" stopColor="#14304a" /><stop offset="1" stopColor="#060d16" /></radialGradient></defs>
       <rect width={SW} height={SH} fill="url(#ocean)" />
       <g transform={`translate(${focus[0]},${focus[1]}) scale(${push}) translate(${-focus[0]},${-focus[1]})`}>
+        {[...Array(140)].map((_, i) => {   // oleaje del océano: textura viva que se desplaza (el mapa nunca está quieto)
+          const x = ((rand(i) * SW * 1.3 + t * (30 + rand(i + 3) * 40)) % (SW * 1.3)) - SW * 0.15; const y = rand(i + 50) * SH;
+          return <path key={`w${i}`} d={`M ${x} ${y} q 24 -16 48 0 q 24 16 48 0`} fill="none" stroke="#4f86b0" strokeWidth={6} strokeLinecap="round" opacity={0.35 + 0.25 * Math.sin(t * 2 + i)} />;
+        })}
         <path d={path(geoGraticule10()) ?? ""} fill="none" stroke="#2a4a66" strokeWidth={1.2} opacity={0.5} />
         {COUNTRIES.map((f, i) => {
           const on = hl.has(String(f.properties?.name ?? "").toLowerCase());

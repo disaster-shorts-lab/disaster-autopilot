@@ -207,6 +207,12 @@ def ice_groan(dur, seed):
     return S._lp(np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)), 600) * S._lfo(n, 0.4, seed, 0.8) * 0.4
 
 
+def chime(seed):
+    """Campanilla suave de revelación (rótulos, datos, mapa)."""
+    n = _n(1.6); t = _t(n); r = S._rng(seed); f = r.choice([1046.5, 1174.7, 1318.5, 1568.0])
+    return sum(np.sin(2 * np.pi * f * k * t) * a for k, a in ((1, 1), (2, .3), (3, .12))) * np.exp(-t * 3.2) * 0.5
+
+
 def impact(seed):
     return S.hit(seed) * 1.2
 
@@ -241,7 +247,7 @@ SOUNDS = {
 }
 ONESHOTS = {
     "explosion": S.boom, "thunder": lambda s: S.thunder(s), "splash": S.splash, "crack": S.crack, "impact": impact,
-    "metal_tear": metal_tear, "glass_break": glass_break, "whoosh": lambda s: S.whoosh(s, 0.8), "flyby": flyby,
+    "metal_tear": metal_tear, "chime": chime, "glass_break": glass_break, "whoosh": lambda s: S.whoosh(s, 0.8), "flyby": flyby,
     "sonar": S.ping, "rubble": S.rubble, "roar": lambda s: S.roar(s, 3.0), "hit": S.hit, "pin": S.pin_drop,
 }
 ALL = sorted(set(SOUNDS) | set(ONESHOTS))
@@ -309,6 +315,20 @@ def scene_extras(buf: np.ndarray, v: dict, si: int, start: float, dur: float) ->
         n = max(1, min(4, int(a.get("crowd", 1))))
         app = float(a.get("appear", 0))
         place(footsteps(max(0.3, dur - app), si * 11 + k, WALK[a["pose"]] * (1 + 0.15 * (n - 1)), surface), app, 0.35 * min(1.8, math.sqrt(n)))
+
+
+def camera_moves(buf: np.ndarray, v: dict, si: int, start: float, dur: float) -> None:
+    """Whoosh suave en uno de cada dos cambios de plano del director de cámara; campanilla al aparecer cada rótulo."""
+    cam = v.get("camera") or {}
+    if v.get("kind") == "world" and (cam.get("auto") is False or cam.get("keys")):
+        return
+    shot = float(cam.get("shot", 2.0)) if v.get("kind") == "world" else 2.0
+    n = max(1, round(dur / shot)); seg = dur / n
+    for k in range(1, n):
+        if (k + si) % 2 == 0:
+            S._place(buf, S.whoosh(si * 17 + k, 0.5), start + k * seg - 0.18, 0.11, 0.35 if k % 4 == 0 else -0.35)
+    for j, c in enumerate(v.get("callouts") or []):
+        S._place(buf, chime(si * 5 + j), start + float(c.get("start", 0.3)), 0.25)
 
 
 def transition_sound(buf: np.ndarray, v: dict, si: int, start: float) -> None:

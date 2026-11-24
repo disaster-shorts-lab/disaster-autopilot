@@ -20,12 +20,13 @@ if (typeof window !== "undefined" && typeof FontFace !== "undefined") {
 
 const FADE = 5;
 
-// ------------------------------------------------------------------ subtítulos: frases de ≤ 5 palabras / 28 caracteres
+// ------------------------------------------------------------------ subtítulos: 1–2 palabras
 function chunks(words: CaptionWord[]): CaptionWord[][] {
   const out: CaptionWord[][] = []; let cur: CaptionWord[] = [];
   for (const w of words) {
     const len = cur.map((x) => x.w).join(" ").length + w.w.length + 1;
-    if (cur.length && (cur.length >= 5 || len > 28 || /[.!?;:]$/.test(cur[cur.length - 1].w))) { out.push(cur); cur = []; }
+    // 1–2 palabras por subtítulo (≤ 14 caracteres), como en los Shorts de referencia; corta siempre tras puntuación
+    if (cur.length && (cur.length >= 2 || len > 14 || /[.!?;:,]$/.test(cur[cur.length - 1].w))) { out.push(cur); cur = []; }
     cur.push(w);
   }
   if (cur.length) out.push(cur);
@@ -39,12 +40,12 @@ const Captions: React.FC<{ scenes: SceneProps[] }> = ({ scenes }) => {
   if (!cur) return null;
   const pop = EASE.out(clamp((frame - cur[0].s) / 4));
   const lines: string[] = []; let line = "";
-  for (const w of cur) { if ((line + " " + w.w).trim().length > 17 && line) { lines.push(line); line = w.w; } else line = (line + " " + w.w).trim(); }
+  for (const w of cur) { if ((line + " " + w.w).trim().length > 14 && line) { lines.push(line); line = w.w; } else line = (line + " " + w.w).trim(); }
   if (line) lines.push(line);
   return (
-    <div style={{ position: "absolute", left: 70, right: 70, top: 1250, textAlign: "center", transform: `scale(${0.92 + 0.08 * pop})` }}>
-      {lines.map((l, i) => <div key={i} style={{ fontFamily: "Montserrat", fontWeight: 800, fontStyle: "italic", fontSize: 66, lineHeight: 1.12, color: "#FFE14D",
-        WebkitTextStroke: "12px #000", paintOrder: "stroke fill", textShadow: "0 6px 0 rgba(0,0,0,.55)", letterSpacing: 0.5 }}>{l.toUpperCase()}</div>)}
+    <div style={{ position: "absolute", left: 50, right: 50, top: 1240, textAlign: "center", transform: `scale(${0.88 + 0.12 * pop})` }}>
+      {lines.map((l, i) => <div key={i} style={{ fontFamily: "Montserrat", fontWeight: 900, fontStyle: "italic", fontSize: 92, lineHeight: 1.05, color: "#FFE14D",
+        WebkitTextStroke: "16px #000", paintOrder: "stroke fill", textShadow: "0 6px 0 rgba(0,0,0,.55)", letterSpacing: 0.5 }}>{l.toUpperCase()}</div>)}
     </div>
   );
 };
@@ -67,6 +68,18 @@ const HudBox: React.FC<{ h: Hud; t: number; dur: number; i: number }> = ({ h, t,
     <div style={{ fontSize: 64, lineHeight: 1, fontVariantNumeric: "tabular-nums" }}>{txt}{h.unit ? " " + h.unit : ""}</div></div>;
 };
 
+/** Mapas y tarjetas tampoco se quedan quietos: composición nueva cada ~2 s (empuje rápido + deriva) con algo de inclinación. */
+function drift(t: number, dur: number, id: string): string {
+  const n = Math.max(1, Math.round(dur / 2)); const seg = dur / n; const k = Math.min(n - 1, Math.floor(t / seg)); const lt = t - k * seg;
+  const Z = [1.0, 1.1, 1.04, 1.14]; const sd = id.length;
+  const z0 = k === 0 ? 1.12 : Z[(k - 1 + sd) % 4], z1 = Z[(k + sd) % 4];
+  const q = EASE.out(clamp(lt / 0.45));
+  const z = (z0 + (z1 - z0) * q) * (1 + 0.12 * lt / seg);
+  const r = 1.4 * Math.sin(t * 0.6 + sd) + (k % 2 ? 0.8 : -0.8) * q;
+  const x = ((k + sd) % 2 ? 1 : -1) * (lt / seg - 0.5) * 80, y = 8 * Math.cos(t * 0.5 + sd);
+  return `translate(${x}px, ${y}px) rotate(${r}deg) scale(${z})`;
+}
+
 const Scene: React.FC<{ s: SceneProps; p: EpisodeProps; first: boolean }> = ({ s, p, first }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -74,15 +87,17 @@ const Scene: React.FC<{ s: SceneProps; p: EpisodeProps; first: boolean }> = ({ s
   const v = s.visual;
   const tr = first ? "cut" : ((v as { transition?: string }).transition ?? "fade");
   const q = EASE.out(clamp(frame / 9));
-  const opacity = tr === "fade" ? clamp(frame / FADE) : 1;
+  const opacity = tr === "cut" || tr === "flash" ? 1 : clamp(frame / (tr === "fade" ? FADE : 7));   // fundido corto también en barridos: cuenta como movimiento, no como corte
   const transform = tr === "whip" ? `translateX(${(1 - q) * 1080}px)` : tr === "slide" ? `translateY(${(1 - q) * 1920}px)` : tr === "zoom" ? `scale(${1 + (1 - q) * 0.35})` : undefined;
   const blur = tr === "whip" && frame < 9 ? `blur(${(1 - q) * 14}px)` : undefined;
   return (
     <AbsoluteFill style={{ opacity, transform, filter: blur }}>
       {tr === "flash" && frame < 8 ? <AbsoluteFill style={{ background: "#fff", opacity: 1 - frame / 8, zIndex: 5 }} /> : null}
       {v.kind === "world" ? <World v={v} t={t} dur={dur} uid={s.id} chars={p.characters} /> : null}
-      {v.kind === "map" ? <MapScene v={v} t={t} dur={dur} /> : null}
-      {v.kind === "card" ? <Card v={v} t={t} dur={dur} uid={s.id} /> : null}
+      {v.kind !== "world" ? <AbsoluteFill style={{ transform: drift(t, dur, s.id) }}>
+        {v.kind === "map" ? <MapScene v={v} t={t} dur={dur} /> : null}
+        {v.kind === "card" ? <Card v={v} t={t} dur={dur} uid={s.id} /> : null}
+      </AbsoluteFill> : null}
       {v.kind === "world" ? (v.hud ?? []).map((h, i) => <HudBox key={i} h={h} t={t} dur={dur} i={i} />) : null}
     </AbsoluteFill>
   );

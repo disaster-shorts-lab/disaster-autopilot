@@ -6,6 +6,7 @@ import { Prop } from "./Props";
 import { Debris } from "./Physics";
 import { TEX, texUrl } from "./Textures";
 import { FxScreen, FxWorld } from "./Fx2";
+import { LifeFront, LifeWorld, sceneKind } from "./Life";
 import { FIRE_AT, Fire, Smoke, Vehicle, VEHICLE_LEN } from "./Vehicles";
 import { Character, Pt, WorldVisual, ActorSpec } from "./types";
 import { getLength, getPointAtLength } from "@remotion/paths";
@@ -253,14 +254,47 @@ export const World: React.FC<{ v: WorldVisual; t: number; dur: number; uid: stri
     if (vf) { const q = vehPose(vf, Number(vm![1])); cx = q.x; cy = q.y; }
     else { const f = actors.find((x) => x.a.character === cam.follow); if (f) { cx = f.s.x; cy = f.s.y - 60; } }
   }
+  // ---------------------------------------------------------------- director de cámara automático
+  // Medido en Shorts virales: composición nueva cada ~2 s sin cortar (entrada rápida 0,45 s + deriva lenta), algo de inclinación
+  // y cámara en mano. Se apoya en el encuadre que pide el episodio y se acerca por turnos a lo interesante (personas, vehículos, efectos).
+  let dRoll = 0, hx = 0, hy = 0;
+  if (cam.auto !== false && !(cam.keys && cam.keys.length)) {
+    const shot = cam.shot ?? 2.0;
+    const n = Math.max(1, Math.round(dur / shot)); const seg = dur / n;
+    const k = Math.min(n - 1, Math.floor(t / seg)); const lt = t - k * seg;
+    const pois: Pt[] = [];
+    actors.forEach(({ a, s: st }) => { if (st.visible) pois.push([st.x, st.y - 90 * (a.scale ?? 1)]); });
+    (v.vehicles ?? []).forEach((vh, i) => { const q = vehPose(vh, i); pois.push([q.x, q.y]); });
+    (v.fx ?? []).forEach((f) => { if (f.at && !["rain", "snow", "fog", "darkness", "flash", "lightning", "shake", "sandstorm", "alarm", "ash", "heat", "blizzard", "underwater", "pulse", "flicker", "blackout"].includes(f.type)) pois.push([f.at[0] * W, f.at[1] * H]); });
+    (v.callouts ?? []).forEach((c) => pois.push([c.at[0] * W, c.at[1] * H]));
+    const ZF = [1.0, 1.5, 1.05, 1.75, 1.25, 1.0];   // escala alterna: general → detalle → general…
+    const seed = uid.length * 7;
+    const plan = (j: number) => {
+      if (j < 0) return { zf: ZF[seed % ZF.length] * 1.22, p: null as Pt | null, b: 0, r: 3 * (seed % 2 ? 1 : -1) };   // entrada a la escena
+      const p = pois.length ? pois[(j + seed) % pois.length] : null;
+      return { zf: ZF[(j + seed) % ZF.length], p, b: j === 0 ? 0.25 : cam.follow ? 0.15 : 0.65, r: (rand(j * 13 + seed) - 0.5) * 4 };
+    };
+    const A = plan(k - 1), B = plan(k);
+    const q = EASE.out(clamp(lt / 0.45));
+    const zf = lerp(A.zf, B.zf, q) * (1 + 0.1 * (lt / seg));            // deriva: empuje lento continuo (la cámara nunca se para)
+    const tx = (P: typeof A) => (P.p ? lerp(cx, P.p[0], P.b) : cx), ty = (P: typeof A) => (P.p ? lerp(cy, P.p[1], P.b) : cy);
+    const pan = ((k + seed) % 2 ? 1 : -1) * (lt / seg - 0.5) * 60;     // deriva lateral, alterna sentido en cada plano
+    cx = lerp(tx(A), tx(B), q) + pan; cy = lerp(ty(A), ty(B), q);
+    const z0 = zoom;
+    zoom = Math.min(Math.max(1.12, zoom * zf), Math.max(z0 * 1.2, 2.2));   // margen para desplazarse, sin pasarse de primer plano
+    dRoll = lerp(A.r, B.r, q) + 0.8 * Math.sin(t * 0.7 + seed);
+    hx = 2.2 * noise2D("hx" + uid, t * 1.3, 0); hy = 2.2 * noise2D("hy" + uid, 0, t * 1.3);   // cámara en mano
+  }
   const hw = SW / 2 / zoom, hh = SH / 2 / zoom;
   cx = W >= 2 * hw ? clamp(cx, hw, W - hw) : W / 2;
   cy = H >= 2 * hh ? clamp(cy, hh, H - hh) : H / 2;
   const shakeFx = (v.fx ?? []).filter((f) => f.type === "shake" && t >= (f.start ?? 0) && t <= (f.end ?? dur));
   const shake = (cam.shake ?? 0) + shakeFx.reduce((s, f) => s + (f.intensity ?? 1) * 10, 0);
-  const sx = shake * noise2D("sx" + uid, t * 9, 0), sy = shake * noise2D("sy" + uid, 0, t * 9);
-  const roll = anim(cam.roll, u, 0) + (cam.spin ?? 0) * t;   // giro de cámara: barrena, vuelco, mareo
-  const camT = `translate(${SW / 2 + sx},${SH / 2 + sy}) rotate(${roll}) scale(${zoom * (roll ? 1.25 : 1)}) translate(${-cx},${-cy})`;
+  const sx = shake * noise2D("sx" + uid, t * 9, 0) + hx, sy = shake * noise2D("sy" + uid, 0, t * 9) + hy;
+  const roll = anim(cam.roll, u, 0) + (cam.spin ?? 0) * t + dRoll;   // giro de cámara: barrena, vuelco, mareo + deriva del director
+  const ar = Math.abs(roll % 180) * Math.PI / 180;
+  const cover = roll ? Math.cos(ar) + (SH / SW) * Math.sin(Math.min(ar, Math.PI / 2)) : 1;   // escala mínima para no ver los bordes al girar
+  const camT = `translate(${SW / 2 + sx},${SH / 2 + sy}) rotate(${roll}) scale(${zoom * cover}) translate(${-cx},${-cy})`;
 
   // ---------------------------------------------------------------- capas
   const [skyTop, skyBot] = SKY[sky] ?? SKY.day;
@@ -503,7 +537,9 @@ export const World: React.FC<{ v: WorldVisual; t: number; dur: number; uid: stri
             <text x={0} y={0} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={38} fill="#fff" stroke="#000" strokeWidth={9} paintOrder="stroke">{txt.toUpperCase()}</text>
           </g>;
         })}
+        {v.life !== false ? <LifeWorld kind={sceneKind(v)} sky={sky} t={t} W={W} H={H} skyBottom={v.ground ? groundY : waterY ?? H} /> : null}
       </g>
+      {v.life !== false ? <LifeFront kind={sceneKind(v)} t={t} SW={SW} SH={SH} camX={cx} zoom={zoom} uid={uid} night={night} /> : null}
       {/* efectos en pantalla */}
       {fxAt.map((f, i) => {
         const k = f.intensity ?? 1;

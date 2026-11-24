@@ -226,7 +226,7 @@
  ],
  "limits": {
   "min_words": 60,
-  "max_words": 190,
+  "max_words": 230,
   "hook_max_words": 22,
   "min_scene_words": 3,
   "max_scene_words": 40,
@@ -270,6 +270,7 @@
   "breathing",
   "bubbles",
   "cave",
+  "chime",
   "clock_tick",
   "cockpit_alarm",
   "crack",

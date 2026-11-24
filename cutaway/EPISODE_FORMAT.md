@@ -122,6 +122,35 @@ Todo está en `cutaway/spec.json` (el validador rechaza cualquier nombre que no 
 
 **Equipo nuevo (gear):** `astronaut` (casco de burbuja; color del personaje blanco), `gas_mask` (Chernóbil, rescates con gas), `headset` (pilotos y controladores), `sailor`, `beanie`, `military`.
 
+## Reglas de ritmo y guion (24-11-2026, del estudio de 19 Shorts virales del Ricks Clips Style Kit, MIT)
+**El vídeo nunca se para** (lo hace el motor solo):
+- Director de cámara automático en cada escena del mundo: composición nueva cada ~2 s sin cortar (entrada rápida 0,45 s + deriva y empuje lento),
+  inclinación suave y cámara en mano; se acerca por turnos a personas, vehículos, efectos y rótulos. Tu `camera` es la base; `camera.auto: false` lo apaga,
+  `camera.shot` cambia la duración del plano, `camera.keys` lo sustituye por tus movimientos.
+- Mapas y tarjetas también derivan, empujan y cambian de composición cada ~2 s; el mapa tiene oleaje animado y las tarjetas motas de polvo.
+- Vida automática (`visual.life: false` la quita): pájaros (solo cerca del suelo o del mar), motas flotando y un primer plano desenfocado con paralaje
+  (nubes que cruzan delante del avión, cresta de ola, matas en el suelo, bordes de roca en cuevas). Nunca tapa los subtítulos.
+- Voz: se pide un ritmo de Short (~3,6 palabras/s), se recortan los silencios largos sin cortar palabras y, si aún va lenta, se acelera hasta ×1,25 sin cambiar el tono. Voz comprimida.
+- Subtítulos de 1–2 palabras, grandes, centrados en y≈1240.
+- Mezcla: voz −16 LUFS, música −36 (20 dB por debajo), efectos −28; master −14 LUFS / −2 dBTP. Whoosh suave en uno de cada dos cambios de plano y campanilla en cada rótulo.
+- **Control de movimiento** (`python -m cutaway.engine.preview episodes/<id>.json --motion`, ~2 min en local; el render de Actions lo repite y lo guarda en manifest.qa.motion):
+  objetivos de los Shorts virales: movimiento ≥ 95% de fotogramas, muertos ≤ 4,5%, tramo quieto ≤ 0,7 s, cortes secos ≤ 2. "Pantalla en movimiento ≥ 30%" y
+  "composición cada ≤ 2,2 s" están medidos en 3D y en 2D no se alcanzan del todo: úsalos como guía, no como bloqueo.
+
+**Guion (lo que decide las visitas es la idea y el título, no la animación):**
+- 150–210 palabras (45–60 s a 3,6 palabras/s). Frases cortas, presente, "you" cuando encaje, cifras concretas con fuente. Sin pausas dramáticas largas.
+- Siempre una HISTORIA con personas, un detalle inesperado y un giro; nunca una explicación de clase ("How X works" fracasa).
+- Gancho triple en la escena 1 (≤ 22 palabras): contexto inmediato + algo que intriga + giro que tira en otra dirección
+  ("At 24,000 feet, the roof of this plane rips off. And a passenger saw the crack before takeoff.").
+  El fotograma 0 muestra el gancho ya ocurriendo y antes de 2,5 s hay un segundo golpe visual (impacto, revelación).
+- Esqueleto: gancho → contexto en una frase → escalada con marcas de tiempo → "So how…?" (la pregunta del espectador) → causa real con una imagen física → cierre.
+- Cada frase se puede actuar: un verbo que un personaje hace o algo que la cámara enseña. Cada sustantivo importante tiene su imagen.
+- 3–6 rótulos dentro de la escena (`callouts`, `label`, carteles) con un dato.
+- El final es lo más espectacular o la imagen que cierra el gancho; nada de outro largo.
+- Título con patrón de misterio: "The [objeto/persona] That [hizo algo imposible]", "Why [algo obvio] Didn't [funcionar]", "A [persona] Saw [X] Before [catástrofe]".
+- Tono: respeto por las víctimas (nada de chistes sobre muertes; una víctima con nombre se muestra con un rótulo, nunca su muerte de forma gráfica).
+- Transiciones: como mucho 2 `cut`/`flash` por vídeo; el resto `fade`, `whip`, `zoom` o `slide`.
+
 ## Animaciones (25-11-2026)
 **Vehículos** (además de `x`, `y`, `tilt` con [desde, hasta]):
 - `when: [s, e]` hace la animación solo entre esos segundos; `ease`: linear, inOut, out, in (caída libre: `in`).

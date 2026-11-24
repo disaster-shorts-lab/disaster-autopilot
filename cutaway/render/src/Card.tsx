@@ -1,7 +1,7 @@
 import React from "react";
 import { staticFile } from "remotion";
 import { CardVisual } from "./types";
-import { EASE, clamp } from "./util";
+import { EASE, clamp, rand } from "./util";
 
 const SW = 1080, SH = 1920;
 import { TEX, texUrl } from "./Textures";
@@ -20,6 +20,10 @@ export const Card: React.FC<{ v: CardVisual; t: number; dur: number; uid: string
       </defs>
       <rect width={SW} height={SH} fill={TEX.includes(bg) ? texUrl(bg) : bg} transform={`scale(${1 + t * 0.01})`} />
       <rect width={SW} height={SH} fill={`url(#${uid}-vg)`} />
+      {[...Array(36)].map((_, i) => {   // motas de polvo a contraluz: la tarjeta nunca está muerta
+        const x = (rand(i) * SW + t * (20 + rand(i + 1) * 40)) % SW; const y = (rand(i + 9) * SH - t * (30 + rand(i + 4) * 40) + SH * 9) % SH;
+        return <circle key={`d${i}`} cx={x} cy={y} r={2 + rand(i + 2) * 3.5} fill="#fff" opacity={0.18 + 0.15 * Math.sin(t * 3 + i)} />;
+      })}
       {v.title ? <text x={SW / 2} y={640} textAnchor="middle" fontSize={54} {...txt} strokeWidth={10} fill="#ffd23a" opacity={pop}>{v.title.toUpperCase()}</text> : null}
       {v.style === "stat" ? (() => {
         const to = typeof v.value === "number" ? v.value : NaN;

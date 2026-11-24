@@ -84,7 +84,9 @@ export interface Callout { text: string; at: Pt; side?: "left" | "right" | "up" 
 
 export interface Camera { from?: { x: number; y: number; zoom: number }; to?: { x: number; y: number; zoom: number }; follow?: string; ease?: "linear" | "inOut" | "out" | "in"; shake?: number;
   keys?: { t: number; x: number; y: number; zoom: number }[];
-  roll?: number | [number, number]; spin?: number }   // roll: inclinación de cámara (grados); spin: giro continuo (grados/s)
+  roll?: number | [number, number]; spin?: number;
+  auto?: boolean;   // director automático (por defecto sí): plano nuevo cada `shot` s; false = cámara exacta del episodio
+  shot?: number }   // roll: inclinación de cámara (grados); spin: giro continuo (grados/s)
 
 export interface Hud { label: string; from: number; to: number; unit?: string; decimals?: number; pos?: "tl" | "tr" | "bl" | "br";
   format?: "number" | "clock"; when?: [number, number]; alert?: boolean }   // clock: segundos → m:ss; alert: parpadea en rojo
@@ -96,7 +98,8 @@ export interface WorldVisual {
   ground?: { y: number; material: Material | string; profile?: Pt[] };     // superficie (perfil opcional)
   water?: { y: number | [number, number]; color?: string; inTunnelsOnly?: boolean; depth_fog?: boolean; x?: [number, number];
     box?: [number, number, number, number] };   // box: solo dentro de ese rectángulo (compartimento, bodega, pozo) [x0,y0,x1,y1]
-  transition?: "fade" | "cut" | "whip" | "zoom" | "flash" | "slide";   // x: solo entre esas x (un sifón)
+  transition?: "fade" | "cut" | "whip" | "zoom" | "flash" | "slide";
+  life?: boolean;                          // vida automática (pájaros, motas, primer plano con paralaje); false la quita   // x: solo entre esas x (un sifón)
   seabed?: { y: number; material?: Material };
   shapes?: Shape[];
   tunnels?: Tunnel[];

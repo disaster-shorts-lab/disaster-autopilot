@@ -64,7 +64,7 @@ export const FxWorld: React.FC<{ f: FxSpec; x: number; y: number; k: number; t: 
         const p = clamp(l / Math.max(0.3, (f.end ?? t0 + 1.5) - t0));
         return <g stroke={f.color ?? "#121418"} strokeWidth={5} fill="none" strokeLinecap="round">{[...Array(7)].map((_, j) => {
           const a0 = rand(j + i * 9) * Math.PI * 2; let px = x, py = y; let d = `M ${px} ${py}`;
-          for (let s = 0; s < 6; s++) { const a = a0 + (rand(j * 13 + s) - 0.5) * 0.9; const sl = R * 0.18 * p; px += Math.cos(a) * sl; py += Math.sin(a) * sl; d += ` L ${px.toFixed(1)} ${py.toFixed(1)}`; }
+          for (let s = 0; s < 6; s++) { const a = a0 + (rand(j * 13 + s) - 0.5) * 0.9; const sl = R * 0.12 * p; px += Math.cos(a) * sl; py += Math.sin(a) * sl; d += ` L ${px.toFixed(1)} ${py.toFixed(1)}`; }
           return <path key={j} d={d} />; })}</g>;
       }
       case "decompression": return <g>{[...Array(22)].map((_, j) => { const life = (t * 1.2 + j / 22) % 1; const a = rand(j) * Math.PI * 2; const r0 = R * 1.5 * (1 - life);

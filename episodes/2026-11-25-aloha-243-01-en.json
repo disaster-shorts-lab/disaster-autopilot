@@ -146,10 +146,39 @@
    "source_ids": [
     "faa"
    ]
+  },
+  {
+   "id": "c13",
+   "text": "A passenger stated that as she boarded through the jet bridge at Hilo she observed a longitudinal fuselage crack; she did not report it to the crew before takeoff.",
+   "source_ids": [
+    "faa",
+    "press"
+   ]
+  },
+  {
+   "id": "c14",
+   "text": "The aircraft, N73711, was manufactured in 1969 and was 19 years old at the time of the accident.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c15",
+   "text": "The first officer was flying when the failure occurred; the captain then took over and performed an emergency descent.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c16",
+   "text": "During the approach the crew was unsure whether the nose gear had lowered correctly.",
+   "source_ids": [
+    "wiki"
+   ]
   }
  ],
  "metadata": {
-  "youtube_title": "The Roof of This Plane Tore Off at 24,000 Feet",
+  "youtube_title": "A Passenger Saw the Crack Before This Plane Lost Its Roof",
   "hashtags": [
    "#Aloha243",
    "#AviationDisaster",
@@ -159,7 +188,12 @@
  "scenes": [
   {
    "id": "s1",
-   "narration": "At twenty-four thousand feet, the roof of this plane tore away. Ninety-five people were on board.",
+   "narration": "At twenty-four thousand feet, the roof of this plane rips off. And a passenger saw the crack before takeoff.",
+   "claim_ids": [
+    "c1",
+    "c4",
+    "c13"
+   ],
    "visual": {
     "kind": "world",
     "sky": "day",
@@ -219,16 +253,15 @@
       "pos": "tl"
      }
     ]
-   },
-   "claim_ids": [
-    "c1",
-    "c2",
-    "c4"
-   ]
+   }
   },
   {
    "id": "s2",
-   "narration": "April twenty-eighth, nineteen eighty-eight. Aloha flight two forty-three leaves Hilo for Honolulu.",
+   "narration": "April twenty-eighth, nineteen eighty-eight. Aloha flight two forty-three, a nineteen-year-old Boeing seven thirty-seven, leaves Hilo for Honolulu.",
+   "claim_ids": [
+    "c1",
+    "c14"
+   ],
    "visual": {
     "kind": "map",
     "bbox": [
@@ -270,18 +303,100 @@
      "vehicle": "airliner",
      "dashed": true
     }
-   },
-   "claim_ids": [
-    "c1"
-   ]
+   }
   },
   {
    "id": "s3",
-   "narration": "As it levels off, there's a loud clap. About eighteen feet of roof is gone.",
+   "narration": "Boarding, a passenger notices a crack along the fuselage. She tells no one.",
+   "claim_ids": [
+    "c13"
+   ],
    "visual": {
     "kind": "world",
     "sky": "day",
     "transition": "whip",
+    "ground": {
+     "y": 0.62,
+     "material": "asphalt"
+    },
+    "vehicles": [
+     {
+      "type": "airliner",
+      "x": 0.55,
+      "y": 0.555,
+      "scale": 0.95
+     }
+    ],
+    "actors": [
+     {
+      "character": "pax2",
+      "pose": "walk",
+      "path": [
+       [
+        1.02,
+        0.62
+       ],
+       [
+        0.84,
+        0.62
+       ]
+      ]
+     },
+     {
+      "character": "pax",
+      "pose": "walk",
+      "path": [
+       [
+        1.1,
+        0.62
+       ],
+       [
+        0.92,
+        0.62
+       ]
+      ],
+      "crowd": 3,
+      "spread": 0.035
+     }
+    ],
+    "fx": [
+     {
+      "type": "crack",
+      "at": [
+       0.73,
+       0.535
+      ],
+      "radius": 0.12,
+      "start": 0.8,
+      "end": 2.2,
+      "color": "#121418"
+     }
+    ],
+    "callouts": [
+     {
+      "text": "Crack",
+      "at": [
+       0.73,
+       0.53
+      ],
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 1.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "As it levels off, there's a loud clap. About eighteen feet of roof is simply gone.",
+   "claim_ids": [
+    "c3",
+    "c4"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "day",
+    "transition": "zoom",
     "camera": {
      "follow": "vehicle:0",
      "from": {
@@ -332,15 +447,14 @@
       "gain": 0.8
      }
     ]
-   },
-   "claim_ids": [
-    "c3",
-    "c4"
-   ]
+   }
   },
   {
-   "id": "s4",
+   "id": "s5",
    "narration": "Flight attendant Clarabelle Lansing, standing near row five, is swept out. She is never found.",
+   "claim_ids": [
+    "c5"
+   ],
    "visual": {
     "kind": "world",
     "sky": "overcast",
@@ -393,19 +507,21 @@
       ],
       "radius": 0.08
      }
-    ]
-   },
-   "claim_ids": [
-    "c5"
-   ]
+    ],
+    "transition": "fade"
+   }
   },
   {
-   "id": "s5",
-   "narration": "Passengers sit strapped in, open to the sky, as the captain dives for Maui.",
+   "id": "s6",
+   "narration": "Passengers sit strapped in, open to the sky. The captain takes control and dives for Maui.",
+   "claim_ids": [
+    "c6",
+    "c15"
+   ],
    "visual": {
     "kind": "world",
     "sky": "day",
-    "transition": "flash",
+    "transition": "whip",
     "ground": {
      "y": 0.58,
      "material": "metal"
@@ -526,18 +642,19 @@
       ]
      }
     ]
-   },
-   "claim_ids": [
-    "c6"
-   ]
+   }
   },
   {
-   "id": "s6",
-   "narration": "On the approach, the left engine fails too.",
+   "id": "s7",
+   "narration": "On the approach, the left engine fails too. The crew can't even tell if the nose gear is down.",
+   "claim_ids": [
+    "c7",
+    "c16"
+   ],
    "visual": {
     "kind": "world",
     "sky": "day",
-    "transition": "whip",
+    "transition": "slide",
     "water": {
      "y": 0.8
     },
@@ -607,14 +724,15 @@
       "end": 3.2
      }
     ]
-   },
-   "claim_ids": [
-    "c7"
-   ]
+   }
   },
   {
-   "id": "s7",
-   "narration": "Thirteen minutes after the blast, they land at Kahului. Sixty-five are hurt, ninety-four survive.",
+   "id": "s8",
+   "narration": "About thirteen minutes after the blast, they touch down at Kahului. Sixty-five are hurt. Ninety-four survive.",
+   "claim_ids": [
+    "c8",
+    "c9"
+   ],
    "visual": {
     "kind": "world",
     "sky": "day",
@@ -730,15 +848,14 @@
       "gain": 0.5
      }
     ]
-   },
-   "claim_ids": [
-    "c8",
-    "c9"
-   ]
+   }
   },
   {
-   "id": "s8",
-   "narration": "The jet had flown eighty-nine thousand six hundred eighty flight cycles, second most of any seven thirty-seven.",
+   "id": "s9",
+   "narration": "So how does a roof just leave? This jet had flown eighty-nine thousand six hundred eighty flight cycles, the second most of any seven thirty-seven.",
+   "claim_ids": [
+    "c10"
+   ],
    "visual": {
     "kind": "card",
     "style": "stat",
@@ -746,19 +863,20 @@
     "from": 0,
     "title": "Flight cycles",
     "background": "metal",
-    "transition": "flash"
-   },
-   "claim_ids": [
-    "c10"
-   ]
+    "transition": "zoom"
+   }
   },
   {
-   "id": "s9",
-   "narration": "Maintenance missed fatigue cracks in its skin. New inspection rules followed. Follow for more.",
+   "id": "s10",
+   "narration": "Maintenance missed the fatigue cracks and disbonded joints in its skin. New rules now force airlines to hunt for corrosion and fatigue damage. Follow for more.",
+   "claim_ids": [
+    "c11",
+    "c12"
+   ],
    "visual": {
     "kind": "world",
-    "sky": "none",
-    "transition": "zoom",
+    "sky": "overcast",
+    "transition": "whip",
     "camera": {
      "from": {
       "x": 0.5,
@@ -784,9 +902,9 @@
       "type": "crack",
       "at": [
        0.5,
-       0.535
+       0.53
       ],
-      "radius": 0.4,
+      "radius": 0.3,
       "start": 0.3,
       "end": 2.0
      },
@@ -796,16 +914,12 @@
        0.5,
        0.53
       ],
-      "radius": 0.25,
+      "radius": 0.2,
       "color": "#ffffff",
-      "intensity": 0.6
+      "intensity": 0.5
      }
     ]
-   },
-   "claim_ids": [
-    "c11",
-    "c12"
-   ]
+   }
   }
  ]
 }

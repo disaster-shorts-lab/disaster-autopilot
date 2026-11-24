@@ -22,13 +22,17 @@ from video_engine.config import load_config
 from video_engine.log import RunLogger, write_job_summary
 
 from . import qa, timeline
+from video_engine.voice import audio_duration
 from .validate import load_and_validate, words
 
 ROOT = Path(__file__).resolve().parents[2]
 RENDER = ROOT / "cutaway" / "render"
 FPS = 30
-STYLE = ("Calm, serious documentary narrator in American English telling a real disaster or survival story: "
-         "low, warm voice, brisk and engaging pace like a short-form documentary, short pauses only after key facts, tension without sensationalism.")
+STYLE = ("Gripping short-form documentary narrator in American English telling a real disaster or survival story: "
+         "warm, expressive voice with a lively melodic range, fast energetic pace of about 220 words per minute, almost no pauses, "
+         "questions sound like questions, tension without sensationalism.")
+TARGET_WPS = 3.6      # ritmo medido en los Shorts de referencia (3,35–4,06 palabras/s)
+MAX_TEMPO = 1.25      # nunca acelerar más que esto (suena natural hasta ~1,25 con atempo)
 
 
 def channel() -> dict:
@@ -77,6 +81,24 @@ def word_times(ep: dict, audio: Path, log: RunLogger) -> tuple[list, str]:
     return timeline.proportional(words(script), audio_duration(audio)), "proportional"
 
 
+def tighten(voice_wav: Path, n_words: int, dest: Path, log: RunLogger) -> Path:
+    """Ritmo de Short: acorta los silencios (sin cortar palabras) y, si aún va lenta, acelera sin cambiar el tono."""
+    tight = dest.with_name("voice_tight.wav")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(voice_wav), "-af",
+                    "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05:"
+                    "stop_periods=-1:stop_duration=0.25:stop_threshold=-42dB:stop_silence=0.16", str(tight)], check=True)
+    dur = audio_duration(tight)
+    wps = n_words / max(dur, 0.1)
+    tempo = min(MAX_TEMPO, max(1.0, TARGET_WPS / max(wps, 0.1)))
+    if tempo > 1.01:
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(tight), "-af", f"atempo={tempo:.3f}", str(dest)], check=True)
+    else:
+        shutil.copyfile(tight, dest)
+    log.log("voice_paced", raw_s=round(audio_duration(voice_wav), 2), tight_s=round(dur, 2), tempo=round(tempo, 3),
+            wps=round(n_words / max(audio_duration(dest), 0.1), 2))
+    return dest
+
+
 def render(props: Path, out: Path, log: RunLogger, frames: str | None = None) -> None:
     cmd = ["npx", "remotion", "render", "src/index.ts", "Episode", str(out), f"--props={props}", "--log=error",
            f"--concurrency={os.environ.get('CUTAWAY_CONCURRENCY', '100%')}"]
@@ -89,24 +111,24 @@ def render(props: Path, out: Path, log: RunLogger, frames: str | None = None) ->
     log.log("render_done", seconds=round(time.time() - t0, 1))
 
 
-SFX_GAIN = 0.8   # efectos respecto a la voz (antes de la normalización final a −14 LUFS)
+# Niveles medidos en los Shorts de referencia: música ~20 dB bajo la voz, efectos con picos ~12 dB bajo la voz, master −14 LUFS.
+VOICE_LUFS, MUSIC_LUFS, SFX_LUFS = -16, -36, -28
 
 
 def mix(video: Path, voice_wav: Path, music_wav: Path, dest: Path, duration: float, sfx_wav: Path | None = None) -> None:
     lead = int(timeline.LEAD_S * 1000)
+    voice = (f"[1:a]adelay={lead}|{lead},aformat=channel_layouts=stereo,"
+             f"acompressor=threshold=-22dB:ratio=3:attack=5:release=90:makeup=2,loudnorm=I={VOICE_LUFS}:TP=-2:LRA=6,apad[v]")
+    music = f"[2:a]aformat=channel_layouts=stereo,loudnorm=I={MUSIC_LUFS}:TP=-12:LRA=11[m0]"
     if sfx_wav is not None:
-        # música muy agachada bajo la voz; los efectos solo un poco (que se sigan oyendo lluvia, golpes…)
-        graph = (f"[1:a]adelay={lead}|{lead},aformat=channel_layouts=stereo,apad[v];"
-                 f"[2:a]volume=0.32[m];[3:a]aformat=channel_layouts=stereo,volume={SFX_GAIN}[s];[v]asplit=3[v1][v2][v3];"
-                 f"[m][v2]sidechaincompress=threshold=0.025:ratio=9:attack=15:release=450[md];"
-                 f"[s][v3]sidechaincompress=threshold=0.03:ratio=3:attack=20:release=500[sd];"
-                 f"[v1][md][sd]amix=inputs=3:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11[a]")
+        graph = (f"{voice};{music};[3:a]aformat=channel_layouts=stereo,loudnorm=I={SFX_LUFS}:TP=-6:LRA=18[s];[v]asplit[v1][v2];"
+                 f"[m0][v2]sidechaincompress=threshold=0.05:ratio=3:attack=20:release=400[md];"
+                 f"[v1][md][s]amix=inputs=3:normalize=0:duration=first,loudnorm=I=-14:TP=-2:LRA=9[a]")
         inputs = ["-i", str(video), "-i", str(voice_wav), "-i", str(music_wav), "-i", str(sfx_wav)]
     else:
-        graph = (f"[1:a]adelay={lead}|{lead},aformat=channel_layouts=stereo,apad[v];"
-                 f"[2:a]volume=0.32[m];[v]asplit[v1][v2];"
-                 f"[m][v2]sidechaincompress=threshold=0.025:ratio=9:attack=15:release=450[md];"
-                 f"[v1][md]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11[a]")
+        graph = (f"{voice};{music};[v]asplit[v1][v2];"
+                 f"[m0][v2]sidechaincompress=threshold=0.05:ratio=3:attack=20:release=400[md];"
+                 f"[v1][md]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-14:TP=-2:LRA=9[a]")
         inputs = ["-i", str(video), "-i", str(voice_wav), "-i", str(music_wav)]
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *inputs,
                     "-filter_complex", graph, "-map", "0:v", "-map", "[a]", "-t", f"{duration:.3f}",
@@ -121,8 +143,9 @@ def produce(ep_path: Path, out: Path, voice_mode: str = "auto", do_render: bool 
     ep = load_and_validate(ep_path)
     log.log("episode_valid", episode=ep["episode_id"], scenes=len(ep["scenes"]), words=len(words(narration_text(ep))))
 
-    voice_wav, engine = synthesize(ep, out / "voice.wav", voice_mode, log)
+    voice_raw, engine = synthesize(ep, out / "voice_raw.wav", voice_mode, log)
     log.log("voice_done", engine=engine)
+    voice_wav = tighten(voice_raw, len(words(narration_text(ep))), out / "voice.wav", log) if engine != "silence" else voice_raw
     timed, method = word_times(ep, voice_wav, log)
     tl = timeline.build(ep, timed, FPS)
     log.log("timeline", method=method, duration_s=round(tl["duration_s"], 2), cuts=[round(c, 2) for c in tl["cuts_s"]])

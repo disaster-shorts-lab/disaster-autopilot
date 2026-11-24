@@ -476,6 +476,7 @@ def build(scenes: list[dict], fps: int, duration: float, lead: float = 0.0) -> n
                 _place(buf, whoosh(si, 1.2), start, 0.25)
         from cutaway.engine import sfx2
         sfx2.scene_extras(buf, v, si, start, dur)
+        sfx2.camera_moves(buf, v, si, start, dur)
         if si > 0:
             sfx2.transition_sound(buf, v, si, start)
     peak = np.abs(buf).max()
