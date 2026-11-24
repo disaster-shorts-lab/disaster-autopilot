@@ -1,0 +1,31 @@
+<!doctype html><html><head><style>html,body{margin:0;width:800px;height:800px;background:#0b1622}</style></head><body>
+<svg width="800" height="800" viewBox="0 0 800 800" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<radialGradient id="bg" cx=".5" cy=".45" r=".7"><stop offset="0" stop-color="#173350"/><stop offset="1" stop-color="#070f18"/></radialGradient>
+<clipPath id="g"><circle cx="400" cy="400" r="270"/></clipPath>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3560"/><stop offset="1" stop-color="#e89a6a"/></linearGradient>
+<pattern id="rock" patternUnits="userSpaceOnUse" width="512" height="512"><image href="../cutaway/render/public/textures/rock.png" width="512" height="512"/></pattern>
+<pattern id="tan" patternUnits="userSpaceOnUse" width="512" height="512"><image href="../cutaway/render/public/textures/rock_tan.png" width="512" height="512"/></pattern>
+</defs>
+<rect width="800" height="800" fill="url(#bg)"/>
+<g clip-path="url(#g)">
+ <rect width="800" height="420" fill="url(#sky)"/>
+ <rect y="410" width="800" height="400" fill="url(#rock)"/>
+ <path d="M 100 520 C 230 470 320 620 420 575 S 600 500 720 560" fill="none" stroke="#0e0f12" stroke-width="104" stroke-linecap="round"/>
+ <path d="M 100 520 C 230 470 320 620 420 575 S 600 500 720 560" fill="none" stroke="url(#tan)" stroke-width="88" stroke-linecap="round"/>
+ <mask id="wm"><rect width="800" height="800" fill="black"/><path d="M 100 520 C 230 470 320 620 420 575 S 600 500 720 560" fill="none" stroke="white" stroke-width="88" stroke-linecap="round"/><rect width="800" height="565" fill="black"/></mask><rect y="560" width="800" height="240" fill="#2a7bb0" opacity=".85" mask="url(#wm)"/><path d="M 250 565 L 560 565" stroke="#e6f6ff" stroke-width="5" mask="url(#wm)"/>
+ <rect y="404" width="800" height="12" fill="#111"/>
+ <g transform="translate(410,280) rotate(10)">
+  <path d="M -130 0 Q -130 -24 -95 -24 L 110 -24 Q 150 -20 158 0 Q 150 20 110 22 L -95 22 Q -130 20 -130 0 Z" fill="#eef2f6" stroke="#111" stroke-width="8"/>
+  <path d="M -112 -8 L -140 -72 L -108 -72 L -78 -20 Z" fill="#d23b2e" stroke="#111" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M 128 -14 Q 146 -12 152 -2 L 128 -2 Z" fill="#20303f"/>
+  <path d="M -20 6 L 40 6 L -14 50 L -44 50 Z" fill="#cfd6de" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+ </g>
+ <g opacity=".75">
+  <circle cx="250" cy="300" r="22" fill="#2b2c30"/><circle cx="205" cy="285" r="30" fill="#2b2c30" opacity=".8"/><circle cx="150" cy="262" r="38" fill="#2b2c30" opacity=".6"/>
+ </g>
+ <path d="M 278 305 q -10 -22 4 -40 q 8 20 0 40 Z" fill="#ff8a1a"/>
+</g>
+<circle cx="400" cy="400" r="270" fill="none" stroke="#ffc93c" stroke-width="24"/>
+<circle cx="400" cy="400" r="318" fill="none" stroke="#ff3b30" stroke-width="12" stroke-dasharray="44 26"/>
+</svg></body></html>

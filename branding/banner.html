@@ -1,0 +1,31 @@
+<!doctype html><html><head><style>
+@font-face{font-family:M;font-weight:900;src:url(../cutaway/render/public/fonts/montserrat-latin-900-normal.woff2)}
+@font-face{font-family:M;font-weight:800;font-style:italic;src:url(../cutaway/render/public/fonts/montserrat-latin-800-italic.woff2)}
+html,body{margin:0;width:2560px;height:1440px;overflow:hidden;background:#0b1622}
+</style></head><body>
+<svg width="2560" height="1440" viewBox="0 0 2560 1440" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#101c33"/><stop offset="1" stop-color="#c9805a"/></linearGradient>
+<pattern id="rock" patternUnits="userSpaceOnUse" width="512" height="512"><image href="../cutaway/render/public/textures/rock.png" width="512" height="512"/></pattern>
+<pattern id="tan" patternUnits="userSpaceOnUse" width="512" height="512"><image href="../cutaway/render/public/textures/rock_tan.png" width="512" height="512"/></pattern>
+<linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a7bb0"/><stop offset="1" stop-color="#04121e"/></linearGradient>
+<linearGradient id="fade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset=".3" stop-color="#000" stop-opacity=".15"/><stop offset=".7" stop-color="#000" stop-opacity=".15"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient>
+</defs>
+<rect width="2560" height="760" fill="url(#sky)"/>
+<path d="M 0 760 L 0 700 L 380 560 L 620 690 L 860 760 Z" fill="url(#rock)" stroke="#111" stroke-width="8"/>
+<rect y="760" width="1500" height="700" fill="url(#rock)"/>
+<path d="M -20 900 C 300 830 520 1060 800 1000 S 1200 860 1500 960" fill="none" stroke="#0e0f12" stroke-width="210" stroke-linecap="butt"/>
+<path d="M -20 900 C 300 830 520 1060 800 1000 S 1200 860 1500 960" fill="none" stroke="url(#tan)" stroke-width="186" stroke-linecap="butt"/>
+<rect x="1500" y="700" width="1060" height="760" fill="url(#sea)"/>
+<path d="M 1500 700 Q 1600 690 1700 700 T 1900 700 T 2100 700 T 2300 700 T 2560 700" fill="none" stroke="#e6f6ff" stroke-width="7"/>
+<rect x="1488" y="700" width="24" height="760" fill="#111"/>
+<g transform="translate(2060,690) rotate(9) scale(1.1)"><path d="M -460 -50 L 470 -50 L 500 -70 Q 470 30 420 70 L -400 70 Q -460 40 -470 -40 Z" fill="#16181c" stroke="#111" stroke-width="5"/><rect x="-460" y="30" width="900" height="40" fill="#7a1e1e"/><rect x="-380" y="-110" width="760" height="60" fill="#eeece4" stroke="#111" stroke-width="5"/><rect x="-300" y="-150" width="560" height="40" fill="#eeece4" stroke="#111" stroke-width="5"/><g fill="#d89a3a" stroke="#111" stroke-width="5"><rect x="-220" y="-260" width="46" height="110"/><rect x="-80" y="-260" width="46" height="110"/><rect x="60" y="-260" width="46" height="110"/><rect x="200" y="-260" width="46" height="110"/></g></g>
+<rect x="1500" y="700" width="1060" height="760" fill="url(#sea)" opacity=".45"/>
+<g transform="translate(620,330) rotate(8) scale(1.6)"><path d="M -150 0 Q -150 -26 -110 -26 L 120 -26 Q 165 -22 172 0 Q 165 22 120 24 L -110 24 Q -150 22 -150 0 Z" fill="#eef2f6" stroke="#111" stroke-width="6"/><path d="M -130 -6 L -160 -70 L -128 -70 L -95 -18 Z" fill="#d23b2e" stroke="#111" stroke-width="6"/><path d="M -10 8 L 50 8 L 0 52 L -30 52 Z" fill="#cfd6de" stroke="#111" stroke-width="5"/></g>
+<rect width="2560" height="1440" fill="url(#fade)"/>
+<rect x="507" y="508" width="1546" height="423" rx="30" fill="#000" opacity=".42"/>
+<clipPath id="lc"><circle cx="730" cy="720" r="160"/></clipPath><image href="mayday-atlas-perfil.png" x="545" y="535" width="370" height="370" clip-path="url(#lc)"/>
+<text x="960" y="720" font-family="M" font-weight="900" font-size="158" fill="#fff" stroke="#000" stroke-width="16" paint-order="stroke">MAYDAY ATLAS</text>
+<text x="968" y="820" font-family="M" font-weight="800" font-style="italic" font-size="54" fill="#FFE14D" stroke="#000" stroke-width="10" paint-order="stroke">REAL DISASTERS. REAL SURVIVORS.</text>
+<text x="968" y="880" font-family="M" font-weight="900" font-size="34" fill="#cfd6dc" letter-spacing="4">NEW STORIES EVERY DAY</text>
+</svg></body></html>
