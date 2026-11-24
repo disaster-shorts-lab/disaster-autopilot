@@ -28,6 +28,9 @@ export interface ActorSpec {
   bubbles?: boolean;
   speed?: number;                          // ciclos de animación por segundo (andar, nadar…)
   appear?: number;                         // segundo de la escena en que aparece
+  crowd?: number;                          // multitud: repite el actor n veces (≤ 40)
+  spread?: number;                         // separación entre personas de la multitud (fracción del ancho, 0,045 por defecto)
+  stagger?: number;                        // segundos de retraso entre cada aparición de la multitud
   on_tunnel?: number;                      // recorre el suelo del túnel n (si no hay path/at)
   snap?: boolean;                          // pegar al suelo/ladera (por defecto sí si la pose apoya en el suelo)
 }
@@ -37,6 +40,15 @@ export interface VehicleSpec {
     | "jumbo" | "trijet" | "tanker_plane" | "bomber" | "cargo_ship" | "ferry" | "cruise" | "tanker" | "sailing_ship" | "raft" | "oil_rig"
     | "freight_train" | "high_speed_train" | "bus" | "drill_rig" | "spacecraft" | "satellite" | "capsule" | "missile";
   open?: number;                           // ferry: visera de proa abierta (0–1)
+  when?: [number, number];                 // segundos de la escena en que ocurre la animación de x/y/tilt/path (por defecto toda)
+  ease?: "linear" | "inOut" | "out" | "in";
+  path?: Pt[];                             // recorrido curvo; el morro sigue la trayectoria (orient: false lo evita)
+  orient?: boolean;
+  wobble?: number;                         // turbulencia / mar gruesa (0–3)
+  bob?: boolean;                           // cabeceo suave sobre las olas
+  appear?: number;                         // segundo en que aparece
+  break?: { at?: number; start?: number; angle?: number; drift?: number; drop?: number; duration?: number };   // se parte en dos (at: −0,5…0,5 del largo)
+  hole?: { x?: number; y?: number; r?: number; start?: number };            // boquete (x: −0,5…0,5 del largo; y, r en px del vehículo)
   x: number | [number, number];
   y: number | [number, number];
   scale?: number;
@@ -53,12 +65,15 @@ export interface PropSpec {
   at?: Pt; to?: Pt; scale?: number; rotate?: number; color?: string; label?: string;
   fall?: [number, number];                 // cae de y→y (normalizado) durante la escena
   snap?: boolean;                          // apoyar en el suelo/ladera bajo x (por defecto sí)
+  anim?: { start?: number; end?: number; dx?: number; dy?: number; rotate?: number; scale?: number; opacity?: number; ease?: "linear" | "inOut" | "out" | "in" };   // desplazar, volcar, hundir, desvanecer
+  swing?: number;                          // balanceo en grados (péndulo)
+  appear?: number;
 }
 
 export interface FxSpec {
   type: "rain" | "snow" | "dust" | "smoke" | "fire" | "bubbles" | "sparks" | "flash" | "shake" | "fog" | "lightning" | "spotlight" | "darkness" | "waves" | "rising_water" | "explosion" | "debris"
     | "oil_slick" | "gas_cloud" | "steam" | "radiation" | "embers" | "splash" | "leak" | "sonar" | "tsunami" | "contrail" | "crack" | "decompression" | "mudflow" | "glow"
-    | "sandstorm" | "alarm" | "ash" | "heat" | "blizzard" | "underwater";
+    | "sandstorm" | "alarm" | "ash" | "heat" | "blizzard" | "underwater" | "pulse" | "flicker" | "blackout";
   at?: Pt; radius?: number; intensity?: number; start?: number; end?: number;
   count?: number; size?: number; burst?: boolean; material?: string;   // solo "debris" (física real)
   color?: string; dir?: number; to?: Pt;                               // gas_cloud, leak, contrail, tsunami, mudflow…
@@ -66,16 +81,21 @@ export interface FxSpec {
 
 export interface Callout { text: string; at: Pt; side?: "left" | "right" | "up" | "down"; color?: string; start?: number }
 
-export interface Camera { from?: { x: number; y: number; zoom: number }; to?: { x: number; y: number; zoom: number }; follow?: string; ease?: "linear" | "inOut" | "out" | "in"; shake?: number }
+export interface Camera { from?: { x: number; y: number; zoom: number }; to?: { x: number; y: number; zoom: number }; follow?: string; ease?: "linear" | "inOut" | "out" | "in"; shake?: number;
+  keys?: { t: number; x: number; y: number; zoom: number }[];
+  roll?: number | [number, number]; spin?: number }   // roll: inclinación de cámara (grados); spin: giro continuo (grados/s)
 
-export interface Hud { label: string; from: number; to: number; unit?: string; decimals?: number; pos?: "tl" | "tr" | "bl" | "br" }
+export interface Hud { label: string; from: number; to: number; unit?: string; decimals?: number; pos?: "tl" | "tr" | "bl" | "br";
+  format?: "number" | "clock"; when?: [number, number]; alert?: boolean }   // clock: segundos → m:ss; alert: parpadea en rojo
 
 export interface WorldVisual {
   kind: "world";
   aspect?: number;                         // alto/ancho del mundo (1.78 = una pantalla; 3.5 = cueva profunda)
   sky?: Sky;
   ground?: { y: number; material: Material | string; profile?: Pt[] };     // superficie (perfil opcional)
-  water?: { y: number | [number, number]; color?: string; inTunnelsOnly?: boolean; depth_fog?: boolean; x?: [number, number] };   // x: solo entre esas x (un sifón)
+  water?: { y: number | [number, number]; color?: string; inTunnelsOnly?: boolean; depth_fog?: boolean; x?: [number, number];
+    box?: [number, number, number, number] };   // box: solo dentro de ese rectángulo (compartimento, bodega, pozo) [x0,y0,x1,y1]
+  transition?: "fade" | "cut" | "whip" | "zoom" | "flash" | "slide";   // x: solo entre esas x (un sifón)
   seabed?: { y: number; material?: Material };
   shapes?: Shape[];
   tunnels?: Tunnel[];

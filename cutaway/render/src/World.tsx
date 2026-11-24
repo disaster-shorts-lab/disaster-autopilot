@@ -10,6 +10,8 @@ import { FIRE_AT, Fire, Smoke, Vehicle, VEHICLE_LEN } from "./Vehicles";
 import { Character, Pt, WorldVisual, ActorSpec } from "./types";
 import { getLength, getPointAtLength } from "@remotion/paths";
 import { EASE, MAT_COLOR, SKY, along, anim, clamp, lerp, polyPath, rand, smoothPath } from "./util";
+import { smoothPts } from "./Motion";
+import type { VehicleSpec } from "./types";
 
 export const SW = 1080, SH = 1920;
 const fill = (_uid: string, m: string) => (TEX.includes(m) ? texUrl(m) : m.startsWith("#") ? m : MAT_COLOR[m] ?? "#555");
@@ -185,13 +187,50 @@ const Clouds: React.FC<{ W: number; top: number; t: number; dark: boolean; uid: 
   })}</g>
 );
 
-export const World: React.FC<{ v: WorldVisual; t: number; dur: number; uid: string; chars: Record<string, Character> }> = ({ v, t, dur, uid, chars }) => {
+/** Multitudes: un actor con crowd: n se convierte en n personas separadas `spread` (fracción del ancho), con fase y tamaño algo distintos. */
+function withCrowds(v: WorldVisual): WorldVisual {
+  if (!(v.actors ?? []).some((a) => (a.crowd ?? 1) > 1)) return v;
+  const actors = (v.actors ?? []).flatMap((a) => {
+    const n = Math.min(40, Math.max(1, Math.round(a.crowd ?? 1))); if (n === 1) return [a];
+    const sp = a.spread ?? 0.045;
+    return [...Array(n)].map((_, k) => {
+      const off = (k - (n - 1) / 2) * sp + (rand(k * 7 + 1) - 0.5) * sp * 0.4;
+      const c = { ...a, crowd: 1, scale: (a.scale ?? 1) * (0.94 + rand(k * 3) * 0.1), speed: (a.speed ?? 1) * (0.9 + rand(k * 5) * 0.2) };
+      if (a.at) c.at = [a.at[0] + off, a.at[1]] as Pt;
+      if (a.path) c.path = a.path.map((q) => [q[0] + off, q[1]] as Pt);
+      if (a.appear !== undefined) c.appear = a.appear + k * (a.stagger ?? 0);
+      return c;
+    });
+  });
+  return { ...v, actors };
+}
+
+export const World: React.FC<{ v: WorldVisual; t: number; dur: number; uid: string; chars: Record<string, Character> }> = ({ v: vIn, t, dur, uid, chars }) => {
+  const v = withCrowds(vIn);
   const W = SW, H = Math.round(SW * (v.aspect ?? SH / SW));
   const u = clamp(t / Math.max(0.01, dur));
   const sky = v.sky ?? "day";
   const night = sky === "night" || sky === "storm" || sky === "space";
   const groundY = v.ground ? v.ground.y * H : H;
   const waterY = v.water ? anim(v.water.y, u, 0.5) * H : null;
+
+  // ---------------------------------------------------------------- vehículos: posición y giro en t
+  const vehPose = (vh: VehicleSpec, i: number) => {
+    const win = vh.when ?? [0, dur];
+    const uv = clamp((t - win[0]) / Math.max(0.01, win[1] - win[0]));
+    let x = anim(vh.x, uv, 0.5, vh.ease ?? "inOut") * W, y = anim(vh.y, uv, 0.5, vh.ease ?? "inOut") * H;
+    const tilt = anim(vh.tilt, uv, 0, vh.ease ?? "inOut");
+    const f = vh.facing === "left" ? -1 : 1;
+    let rot = tilt * f;
+    if (vh.path && vh.path.length > 1) {   // recorrido curvo (planeo, barrena, vuelta): el morro sigue la trayectoria
+      const pts = smoothPts(vh.path.map((q) => [q[0] * W, q[1] * H] as Pt));
+      const a = along(pts, EASE[vh.ease ?? "inOut"](uv)); x = a.p[0]; y = a.p[1];
+      if (vh.orient !== false) { let r = f === 1 ? a.angle : a.angle - 180; while (r > 180) r -= 360; while (r < -180) r += 360; rot = r + tilt * f; }
+    }
+    if (vh.wobble) { rot += vh.wobble * 4 * noise2D("vw" + i + uid, t * 2.2, 0); y += vh.wobble * 10 * noise2D("vy" + i + uid, 0, t * 2.6); }
+    if (vh.bob) { rot += 1.6 * Math.sin(t * 1.3 + i); y += 7 * Math.sin(t * 1.7 + i * 2); }
+    return { x, y, rot };
+  };
 
   // ---------------------------------------------------------------- cámara
   const actors = (v.actors ?? []).map((a, i) => ({ a, s: actorState(a, t, dur, W, H, v, chars), i }));
@@ -200,10 +239,19 @@ export const World: React.FC<{ v: WorldVisual; t: number; dur: number; uid: stri
   const from = cam.from ?? cam.to ?? { x: 0.5, y: H > SH ? 0.25 : 0.5, zoom: 1 };
   const to = cam.to ?? from;
   let cx = lerp(from.x, to.x, e) * W, cy = lerp(from.y, to.y, e) * H;
-  const zoom = lerp(from.zoom, to.zoom, e);
+  let zoom = lerp(from.zoom, to.zoom, e);
+  if (cam.keys && cam.keys.length) {   // varios movimientos encadenados: [{t, x, y, zoom}] con t en segundos
+    const ks = [...cam.keys].sort((a, b) => a.t - b.t);
+    let k0 = ks[0], k1 = ks[ks.length - 1];
+    for (let j = 1; j < ks.length; j++) if (t <= ks[j].t) { k0 = ks[j - 1]; k1 = ks[j]; break; }
+    const q = k1.t > k0.t ? EASE.inOut(clamp((t - k0.t) / (k1.t - k0.t))) : 1;
+    cx = lerp(k0.x, k1.x, t < ks[0].t ? 0 : q) * W; cy = lerp(k0.y, k1.y, t < ks[0].t ? 0 : q) * H; zoom = lerp(k0.zoom, k1.zoom, t < ks[0].t ? 0 : q);
+  }
   if (cam.follow) {
-    const f = actors.find((x) => x.a.character === cam.follow);
-    if (f) { cx = f.s.x; cy = f.s.y - 60; }
+    const vm = /^vehicle:(\d+)$/.exec(cam.follow);
+    const vf = vm ? (v.vehicles ?? [])[Number(vm[1])] : undefined;
+    if (vf) { const q = vehPose(vf, Number(vm![1])); cx = q.x; cy = q.y; }
+    else { const f = actors.find((x) => x.a.character === cam.follow); if (f) { cx = f.s.x; cy = f.s.y - 60; } }
   }
   const hw = SW / 2 / zoom, hh = SH / 2 / zoom;
   cx = W >= 2 * hw ? clamp(cx, hw, W - hw) : W / 2;
@@ -211,7 +259,8 @@ export const World: React.FC<{ v: WorldVisual; t: number; dur: number; uid: stri
   const shakeFx = (v.fx ?? []).filter((f) => f.type === "shake" && t >= (f.start ?? 0) && t <= (f.end ?? dur));
   const shake = (cam.shake ?? 0) + shakeFx.reduce((s, f) => s + (f.intensity ?? 1) * 10, 0);
   const sx = shake * noise2D("sx" + uid, t * 9, 0), sy = shake * noise2D("sy" + uid, 0, t * 9);
-  const camT = `translate(${SW / 2 + sx},${SH / 2 + sy}) scale(${zoom}) translate(${-cx},${-cy})`;
+  const roll = anim(cam.roll, u, 0) + (cam.spin ?? 0) * t;   // giro de cámara: barrena, vuelco, mareo
+  const camT = `translate(${SW / 2 + sx},${SH / 2 + sy}) rotate(${roll}) scale(${zoom * (roll ? 1.25 : 1)}) translate(${-cx},${-cy})`;
 
   // ---------------------------------------------------------------- capas
   const [skyTop, skyBot] = SKY[sky] ?? SKY.day;
@@ -274,9 +323,12 @@ export const World: React.FC<{ v: WorldVisual; t: number; dur: number; uid: stri
           {wv.x ? (() => { const [f0, f1] = floodRange(v, W, H, waterY, wv.x!, chars); return <><rect x={-W} y={-20} width={W + f0} height={H + 40} fill="black" /><rect x={f1} y={-20} width={W * 2} height={H + 40} fill="black" /></>; })() : null}</mask>
         <rect x={-20} y={waterY} width={W + 40} height={H - waterY + 20} fill={`url(#${uid}-wg)`} mask={`url(#${uid}-wm)`} />
       </> : <>
+        {wv.box ? <defs><clipPath id={`${uid}-wb`}><rect x={wv.box[0] * W} y={wv.box[1] * H} width={(wv.box[2] - wv.box[0]) * W} height={(wv.box[3] - wv.box[1]) * H} /></clipPath></defs> : null}
+        <g clipPath={wv.box ? `url(#${uid}-wb)` : undefined}>
         <path d={body} fill={`url(#${uid}-wg)`} />
         {!night ? [...Array(5)].map((_, i) => <path key={i} d={`M ${120 + i * 210 + Math.sin(t + i) * 30} ${waterY} l 60 0 l ${120 + i * 20} ${Math.min(900, H - waterY)} l -140 0 Z`} fill="#bfe6ff" opacity={0.06} />) : null}
         <path d={wave(big, 0)} fill="none" stroke="#e6f6ff" strokeWidth={5} opacity={0.9} />
+        </g>
       </>}
     </g>;
   })() : null;
@@ -317,13 +369,31 @@ export const World: React.FC<{ v: WorldVisual; t: number; dur: number; uid: stri
         {supports}
         {building}
         {vehicles.map((vh, i) => {
-          const x = anim(vh.x, u, 0.5) * W, y = anim(vh.y, u, 0.5) * H, tilt = anim(vh.tilt, u, 0);
+          const { x, y, rot } = vehPose(vh, i);
           const f = vh.facing === "left" ? -1 : 1, s = vh.scale ?? 1;
-          const tail = -(VEHICLE_LEN[vh.type] ?? 400) * 0.45 * s * f;
-          return <g key={i}>
+          const len = VEHICLE_LEN[vh.type] ?? 400;
+          const tail = -len * 0.45 * s * f;
+          const body = <Vehicle v={vh} t={t} lit={lit || !!vh.lights} />;
+          const hole = vh.hole && t >= (vh.hole.start ?? 0) ? (() => {   // boquete dentado (fuselaje, casco)
+            const g = EASE.out(clamp((t - (vh.hole!.start ?? 0)) / 0.4)); const hx = (vh.hole!.x ?? 0) * len, hy = vh.hole!.y ?? -10, r = (vh.hole!.r ?? 60) * g;
+            const pts = [...Array(14)].map((_, j) => { const a = (j / 14) * Math.PI * 2; const rr = r * (0.65 + rand(j * 3 + i) * 0.5); return `${(hx + Math.cos(a) * rr).toFixed(1)},${(hy + Math.sin(a) * rr * 0.8).toFixed(1)}`; }).join(" ");
+            return <polygon points={pts} fill="#0d0f12" stroke="#121418" strokeWidth={5} strokeLinejoin="round" />;
+          })() : null;
+          let inner: React.ReactNode = <>{body}{hole}</>;
+          if (vh.break && t >= (vh.break.start ?? 0)) {   // se parte en dos por bx: cada mitad gira sobre la rotura y se separa
+            const pb = EASE.out(clamp((t - (vh.break.start ?? 0)) / (vh.break.duration ?? 2.5)));
+            const bx = (vh.break.at ?? 0) * len, ang = (vh.break.angle ?? 18) * pb, dr = (vh.break.drift ?? 40) * pb, dn = (vh.break.drop ?? 30) * pb;
+            const cid = `${uid}-br${i}`;
+            inner = <>
+              <defs><clipPath id={`${cid}a`}><rect x={-4000} y={-4000} width={4000 + bx} height={8000} /></clipPath><clipPath id={`${cid}b`}><rect x={bx} y={-4000} width={4000} height={8000} /></clipPath></defs>
+              <g transform={`translate(${-dr},${dn}) rotate(${-ang},${bx},0)`}><g clipPath={`url(#${cid}a)`}>{body}{hole}</g></g>
+              <g transform={`translate(${dr},${dn}) rotate(${ang},${bx},0)`}><g clipPath={`url(#${cid}b)`}>{body}{hole}</g></g>
+            </>;
+          }
+          return <g key={i} opacity={vh.appear !== undefined ? clamp((t - vh.appear) / 0.3) : 1}>
             {vh.smoke ? <Smoke x={x + tail} y={y} t={t} seed={i} /> : null}
-            <g transform={`translate(${x},${y}) rotate(${tilt * f}) scale(${f * s},${s})`}><Vehicle v={vh} t={t} lit={lit || !!vh.lights} /></g>
-            {vh.fire ? (() => { const [fx, fy] = FIRE_AT[vh.type] ?? [0, 0]; const r = tilt * f * Math.PI / 180;
+            <g transform={`translate(${x},${y}) rotate(${rot}) scale(${f * s},${s})`}>{inner}</g>
+            {vh.fire ? (() => { const [fx, fy] = FIRE_AT[vh.type] ?? [0, 0]; const r = rot * Math.PI / 180;
               const lx = fx * s * f, ly = fy * s; return <Fire x={x + lx * Math.cos(r) - ly * Math.sin(r)} y={y + lx * Math.sin(r) + ly * Math.cos(r)} t={t} size={s} />; })() : null}
           </g>;
         })}
@@ -333,7 +403,12 @@ export const World: React.FC<{ v: WorldVisual; t: number; dur: number; uid: stri
           const ground = (p.snap ?? !["rope", "pipe", "beam", "lamp", "life_ring"].includes(p.type)) && !(v.tunnels?.length) ? surfaceY(v, at[0] * W, W, H) : null;
           const y = p.fall ? lerp(p.fall[0], p.fall[1], EASE.in(u)) * H : ground ?? at[1] * H;
           const to = p.to ? [p.to[0] * W - at[0] * W, p.to[1] * H - y] : [0, 0];
-          return <g key={i} transform={`translate(${at[0] * W},${y}) rotate(${p.rotate ?? 0}) scale(${p.scale ?? 1})`}><Prop p={p} t={t} dx={to[0] / (p.scale ?? 1)} dy={to[1] / (p.scale ?? 1)} /></g>;
+          const pa = p.anim; const pe = pa ? EASE[pa.ease ?? "inOut"](clamp((t - (pa.start ?? 0)) / Math.max(0.05, (pa.end ?? dur) - (pa.start ?? 0)))) : 0;
+          const px = at[0] * W + (pa?.dx ?? 0) * W * pe, py = y + (pa?.dy ?? 0) * H * pe;
+          const pr = (p.rotate ?? 0) + (pa?.rotate ?? 0) * pe + (p.swing ? p.swing * Math.sin(t * 2.2 + i) : 0);
+          const ps = (p.scale ?? 1) * (1 + ((pa?.scale ?? 1) - 1) * pe);
+          const po = (p.appear !== undefined ? clamp((t - p.appear) / 0.3) : 1) * (pa?.opacity !== undefined ? lerp(1, pa.opacity, pe) : 1);
+          return <g key={i} opacity={po} transform={`translate(${px},${py}) rotate(${pr}) scale(${ps})`}><Prop p={p} t={t} dx={to[0] / (p.scale ?? 1)} dy={to[1] / (p.scale ?? 1)} /></g>;
         })}
         {(v.fx ?? []).map((f, i) => f.type !== "debris" ? null : (() => {
           // suelos contra los que chocan: terreno, ladera, fondo marino y suelo de cada túnel
@@ -412,7 +487,7 @@ export const World: React.FC<{ v: WorldVisual; t: number; dur: number; uid: stri
           case "fog": return <rect key={i} width={SW} height={SH} fill="#cfd6dc" opacity={0.28 * k} />;
           case "darkness": return <g key={i}><defs><radialGradient id={`${uid}-dk${i}`} cx="0.5" cy="0.5" r="0.7"><stop offset="0.42" stopColor="#000" stopOpacity={0} /><stop offset="1" stopColor="#000" stopOpacity={Math.min(0.75, 0.6 * k)} /></radialGradient></defs><rect width={SW} height={SH} fill={`url(#${uid}-dk${i})`} /></g>;
           case "flash": { const l = clamp((t - (f.start ?? 0)) / 0.5); return <rect key={i} width={SW} height={SH} fill="#fff" opacity={(1 - l) * 0.85 * k} />; }
-          case "sandstorm": case "alarm": case "ash": case "heat": case "blizzard": case "underwater":
+          case "sandstorm": case "alarm": case "ash": case "heat": case "blizzard": case "underwater": case "pulse": case "flicker": case "blackout":
             return <FxScreen key={i} f={f} k={k} t={t} SW={SW} SH={SH} uid={uid} i={i} />;
           case "lightning": { const on = Math.sin(t * 7.3) > 0.96 || Math.sin(t * 3.1 + 1) > 0.985; return on ? <rect key={i} width={SW} height={SH} fill="#e8f0ff" opacity={0.28 * k} /> : null; }
           default: return null;

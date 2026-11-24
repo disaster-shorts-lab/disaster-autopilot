@@ -117,8 +117,15 @@ def _world(v: dict, where: str, chars: set[str], errs: list[str]) -> None:
             c = cam[k]
             if not all(isinstance(c.get(x), (int, float)) for x in ("x", "y", "zoom")) or not (0.5 <= c.get("zoom", 1) <= 4):
                 errs.append(f"{where}.camera.{k} necesita x, y y zoom (0.5–4)")
-    if cam.get("follow") and cam["follow"] not in chars:
-        errs.append(f"{where}.camera.follow '{cam['follow']}' no es un personaje")
+    fol = cam.get("follow")
+    if fol:
+        import re as _re
+        m = _re.fullmatch(r"vehicle:(\d+)", str(fol))
+        if m:
+            if int(m.group(1)) >= len(v.get("vehicles") or []):
+                errs.append(f"{where}.camera.follow '{fol}' no existe (hay {len(v.get('vehicles') or [])} vehículos)")
+        elif fol not in chars:
+            errs.append(f"{where}.camera.follow '{fol}' no es un personaje ni vehicle:N")
     for i, h in enumerate(v.get("hud") or []):
         if not h.get("label") or not isinstance(h.get("from"), (int, float)) or not isinstance(h.get("to"), (int, float)):
             errs.append(f"{where}.hud[{i}] necesita label, from y to numéricos")
@@ -150,6 +157,25 @@ def _card(v: dict, where: str, errs: list[str]) -> None:
             errs.append(f"{where}.items[{i}].label supera {LIM['card_label_chars']} caracteres")
     if len(v.get("items") or []) > 5:
         errs.append(f"{where}: máximo 5 items")
+
+
+def _common(v: dict, where: str, errs: list[str]) -> None:
+    """Transición y sonidos explícitos (cualquier tipo de escena)."""
+    if v.get("transition", "fade") not in SPEC["transitions"]:
+        errs.append(f"{where}.transition '{v.get('transition')}' no existe ({', '.join(SPEC['transitions'])})")
+    for i, snd in enumerate(v.get("sounds") or []):
+        w = f"{where}.sounds[{i}]"
+        if snd.get("type") not in SPEC["sounds"]:
+            errs.append(f"{w}.type '{snd.get('type')}' no existe ({', '.join(SPEC['sounds'])})")
+        for k in ("start", "end", "gain", "pan"):
+            if k in snd and not isinstance(snd[k], (int, float)):
+                errs.append(f"{w}.{k} debe ser un número")
+    for i, a in enumerate(v.get("actors") or []):
+        if "crowd" in a and not (isinstance(a["crowd"], int) and 1 <= a["crowd"] <= 40):
+            errs.append(f"{where}.actors[{i}].crowd debe ser un entero entre 1 y 40")
+    for i, h in enumerate(v.get("hud") or []):
+        if h.get("format", "number") not in ("number", "clock"):
+            errs.append(f"{where}.hud[{i}].format debe ser number o clock")
 
 
 def validate(ep: dict) -> list[str]:
@@ -219,6 +245,7 @@ def validate(ep: dict) -> list[str]:
             _map(v, f"{where}.visual", errs)
         else:
             _card(v, f"{where}.visual", errs)
+        _common(v, f"{where}.visual", errs)
     if not LIM["min_words"] <= total <= LIM["max_words"]:
         errs.append(f"narración total de {total} palabras (entre {LIM['min_words']} y {LIM['max_words']})")
     return errs

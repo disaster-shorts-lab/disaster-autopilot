@@ -474,8 +474,10 @@ def build(scenes: list[dict], fps: int, duration: float, lead: float = 0.0) -> n
                 _place(buf, pin_drop(si * 10 + i), start + t0 + 0.3, 0.55, pan=0.2 * (i % 3 - 1))
             if v.get("zoom_in") is not False:
                 _place(buf, whoosh(si, 1.2), start, 0.25)
+        from cutaway.engine import sfx2
+        sfx2.scene_extras(buf, v, si, start, dur)
         if si > 0:
-            _place(buf, whoosh(si + 77), start - 0.3, 0.16, pan=0.25 if si % 2 else -0.25)
+            sfx2.transition_sound(buf, v, si, start)
     peak = np.abs(buf).max()
     if peak > 0:
         buf *= 0.5 / peak if peak > 0.5 else 1.0

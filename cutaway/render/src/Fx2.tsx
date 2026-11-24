@@ -7,7 +7,7 @@ import { texUrl } from "./Textures";
 const dirv = (deg: number) => [Math.cos((deg * Math.PI) / 180), Math.sin((deg * Math.PI) / 180)];
 
 export const FX_WORLD2 = ["oil_slick", "gas_cloud", "steam", "radiation", "embers", "splash", "leak", "sonar", "tsunami", "contrail", "crack", "decompression", "mudflow", "glow"] as const;
-export const FX_SCREEN2 = ["sandstorm", "alarm", "ash", "heat", "blizzard", "underwater"] as const;
+export const FX_SCREEN2 = ["sandstorm", "alarm", "ash", "heat", "blizzard", "underwater", "pulse", "flicker", "blackout"] as const;
 
 /** x,y en px del mundo; k = intensidad; W,H tamaño del mundo; dur = duración de la escena. */
 export const FxWorld: React.FC<{ f: FxSpec; x: number; y: number; k: number; t: number; W: number; H: number; uid: string; i: number; surf?: (x: number) => number | null }> =
@@ -98,6 +98,19 @@ export const FxScreen: React.FC<{ f: FxSpec; k: number; t: number; SW: number; S
     case "heat": return <rect width={SW} height={SH} fill="#ffb24a" opacity={(0.1 + 0.03 * Math.sin(t * 2)) * k} style={{ mixBlendMode: "overlay" }} />;
     case "underwater": return <g><rect width={SW} height={SH} fill="#0a3a5a" opacity={0.32 * k} style={{ mixBlendMode: "multiply" }} />
       {[...Array(6)].map((_, j) => <path key={j} d={`M ${rand(j) * SW} 0 L ${rand(j) * SW + 140} 0 L ${rand(j) * SW + 340 + Math.sin(t + j) * 30} ${SH} L ${rand(j) * SW + 120 + Math.sin(t + j) * 30} ${SH} Z`} fill="#bfe8ff" opacity={0.05} />)}</g>;
+    case "pulse": {   // latido: viñeta oscura que late (doble golpe ~70 lpm); va con el sonido heartbeat
+      const ph = (t * 1.15) % 1; const beat = Math.exp(-((ph - 0.05) ** 2) / 0.002) + 0.7 * Math.exp(-((ph - 0.25) ** 2) / 0.002);
+      return <g><defs><radialGradient id={`${uid}-pu${i}`} cx="0.5" cy="0.5" r="0.7"><stop offset="0.45" stopColor={f.color ?? "#000"} stopOpacity={0} /><stop offset="1" stopColor={f.color ?? "#000"} stopOpacity={Math.min(0.85, (0.35 + 0.45 * beat) * k)} /></radialGradient></defs>
+        <rect width={SW} height={SH} fill={`url(#${uid}-pu${i})`} /></g>;
+    }
+    case "flicker": {   // luces que fallan (apagón, avería eléctrica)
+      const n = Math.sin(t * 23) + Math.sin(t * 37 + 1) + Math.sin(t * 7 + 2);
+      return n > 1.2 ? <rect width={SW} height={SH} fill="#000" opacity={Math.min(0.85, 0.55 * k)} /> : null;
+    }
+    case "blackout": {   // fundido a negro entre start y end
+      const p = clamp((t - (f.start ?? 0)) / Math.max(0.1, (f.end ?? (f.start ?? 0) + 1.5) - (f.start ?? 0)));
+      return <rect width={SW} height={SH} fill="#000" opacity={p * Math.min(1, k)} />;
+    }
     default: return null;
   }
 };

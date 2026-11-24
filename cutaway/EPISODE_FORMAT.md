@@ -122,6 +122,44 @@ Todo está en `cutaway/spec.json` (el validador rechaza cualquier nombre que no 
 
 **Equipo nuevo (gear):** `astronaut` (casco de burbuja; color del personaje blanco), `gas_mask` (Chernóbil, rescates con gas), `headset` (pilotos y controladores), `sailor`, `beanie`, `military`.
 
+## Animaciones (25-11-2026)
+**Vehículos** (además de `x`, `y`, `tilt` con [desde, hasta]):
+- `when: [s, e]` hace la animación solo entre esos segundos; `ease`: linear, inOut, out, in (caída libre: `in`).
+- `path: [[x,y], …]` recorrido curvo y el morro sigue la trayectoria (`orient: false` lo desactiva): planeo (Gimli, Air Transat), barrena (AF447), vuelta para amerizar (Hudson).
+- `wobble: 0–3` turbulencia o mar gruesa · `bob: true` cabeceo suave en el agua · `appear: s`.
+- `break: {at, start, angle, drift, drop, duration}` se parte en dos por `at` (−0,5…0,5 del largo): Titanic, Andes 571, I-35W. Con `sink: true` y agua, cada mitad se hunde bajo la superficie.
+- `hole: {x, y, r, start}` boquete dentado que se abre: Aloha 243, Qantas 32, casco del Kursk. Combínalo con `fx: decompression`.
+- `open: 0–1` visera de proa del `ferry` (Estonia, Herald).
+- Cámara que sigue a un vehículo: `camera.follow: "vehicle:0"`.
+
+**Objetos** (`props`): `anim: {start, end, dx, dy, rotate, scale, opacity, ease}` (dx, dy en fracción del mundo) para volcar, hundir, desplazar o desvanecer
+(puente que cae: `dy: 0.2, rotate: 9, ease: "in"`); `swing: grados` (péndulo: pasarelas, lámparas, cuerdas); `appear: s`.
+
+**Personas:** `crowd: n` (≤ 40) repite al actor con `spread` (0,045 del ancho por defecto) y fase y tamaño algo distintos: los 13 de Tham Luang, los 33 mineros, pasajeros evacuando, tripulación. `stagger: s` hace que aparezcan uno tras otro.
+
+**Cámara:** `keys: [{t, x, y, zoom}, …]` varios movimientos encadenados (t en segundos) · `roll: grados o [desde, hasta]` cámara inclinada (escora, vuelco) · `spin: grados/s` giro continuo (barrena, caída).
+
+**Agua por compartimentos:** `water.box: [x0, y0, x1, y1]` el agua solo existe dentro de ese rectángulo (cubierta de coches, bodega, mamparo del Titanic, pozo de mina); con `y: [desde, hasta]` sube dentro.
+
+**Marcadores en pantalla (`hud`):** `format: "clock"` muestra m:ss (los 208 s del Hudson, 35 min del Estonia); `when: [s, e]` cuándo corre; `alert: true` parpadea en rojo. Solo cifras con fuente.
+
+**Efectos de pantalla nuevos:** `pulse` (viñeta que late; suena un latido), `flicker` (luces que fallan; zumbido eléctrico), `blackout` (fundido a negro de `start` a `end`).
+
+**Transiciones** (`visual.transition`, cualquier tipo de escena): `fade` (por defecto), `cut`, `whip` (barrido lateral con desenfoque), `zoom`, `flash` (destello blanco + golpe), `slide`. Cada una con su sonido.
+
+## Sonidos explícitos (`visual.sounds`)
+Para lo que suena pero no se ve: `{"type": "stall_warning", "start": 1.2, "end": 4, "gain": 1, "pan": 0}` (end, gain y pan opcionales). Todos sintetizados: nunca voces ni audio real de cabina o torre.
+Tipos: `alarm_bell`, `beeps`, `bell`, `breathing`, `bubbles`, `cave`, `clock_tick`, `cockpit_alarm`, `crack`, `drill`, `engine_out`, `engine_start`, `explosion`, `fire`, `flyby`, `footsteps`, `geiger`, `glass_break`, `heartbeat`, `helicopter`, `hiss`, `hit`, `ice_groan`, `impact`, `jet_engine`, `klaxon`, `master_caution`, `metal_creak`, `metal_tear`, `pin`, `radio_static`, `rain`, `roar`, `rubble`, `rumble`, `running`, `rushing_water`, `sea`, `ship_engine`, `ship_horn`, `siren`, `sonar`, `splash`, `sputter`, `stall_warning`, `thunder`, `train`, `train_horn`, `underwater`, `whoosh`, `wind`.
+- Cabina: `stall_warning` (vibrador de palanca), `master_caution`, `cockpit_alarm`, `engine_out` (motor que se apaga), `engine_start`, `sputter` (motor de pistón que falla), `jet_engine`, `flyby`.
+- Barcos y emergencias: `ship_horn`, `train_horn`, `bell`, `klaxon` (alarma de inmersión/evacuación), `siren`, `alarm_bell`, `radio_static`, `sonar`, `beeps`.
+- Tensión: `heartbeat`, `clock_tick`, `breathing` (regulador de buzo o astronauta).
+- Materiales: `metal_creak`, `metal_tear`, `glass_break`, `ice_groan`, `rushing_water`, `impact`, `crack`, `rubble`.
+- Ambientes: `rain`, `wind`, `sea`, `fire`, `underwater`, `cave`, `bubbles`, `hiss`, `geiger`, `rumble`, `drill`, `helicopter`, `ship_engine`, `train`, `footsteps`, `running`.
+
+**Sonidos automáticos por animación:** al partirse un vehículo (desgarro de metal + crujidos), boquete (desgarro + rugido), barco que escora o se hunde (crujidos del casco),
+compartimento que se inunda (agua entrando), avión que cruza o sigue un `path` (pasada), consola de radar (pitidos), reloj en pantalla (tictac), `pulse` (latido),
+`flicker` (zumbido), personas andando o corriendo con `path` (pasos; en nieve crujen, en metal resuenan) y cada transición.
+
 ## Física real: `fx: debris`
 Rocas, escombros o restos simulados con Matter.js: caen con gravedad, rebotan, ruedan por la ladera y se amontonan
 sobre el terreno, el fondo marino o el suelo de los túneles. Es determinista (siempre sale igual).

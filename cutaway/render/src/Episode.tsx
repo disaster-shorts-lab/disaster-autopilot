@@ -49,14 +49,22 @@ const Captions: React.FC<{ scenes: SceneProps[] }> = ({ scenes }) => {
   );
 };
 
+const clockStr = (sec: number) => { const s = Math.max(0, Math.round(sec)); const hh = Math.floor(s / 3600), mm = Math.floor((s % 3600) / 60), ss = s % 60;
+  return hh ? `${hh}:${String(mm).padStart(2, "0")}:${String(ss).padStart(2, "0")}` : `${mm}:${String(ss).padStart(2, "0")}`; };
+
 const HudBox: React.FC<{ h: Hud; t: number; dur: number; i: number }> = ({ h, t, dur, i }) => {
-  const v = h.from + (h.to - h.from) * EASE.inOut(clamp(t / Math.max(0.5, dur * 0.85)));
+  const [w0, w1] = h.when ?? [0, Math.max(0.5, dur * 0.85)];
+  const lin = h.format === "clock";   // un reloj corre a ritmo constante
+  const q = clamp((t - w0) / Math.max(0.1, w1 - w0));
+  const v = h.from + (h.to - h.from) * (lin ? q : EASE.inOut(q));
   const pos = h.pos ?? "tl";
   const style: React.CSSProperties = { position: "absolute", top: pos.startsWith("t") ? 210 + i * 150 : undefined, bottom: pos.startsWith("b") ? 560 + i * 150 : undefined,
     left: pos.endsWith("l") ? 60 : undefined, right: pos.endsWith("r") ? 60 : undefined, padding: "14px 26px", borderRadius: 18,
-    border: "4px solid rgba(255,255,255,.9)", background: "rgba(0,0,0,.45)", color: "#fff", fontFamily: "Montserrat", fontWeight: 900, opacity: clamp(t / 0.3) };
+    border: "4px solid rgba(255,255,255,.9)", background: "rgba(0,0,0,.45)", color: "#fff", fontFamily: "Montserrat", fontWeight: 900, opacity: clamp((t - (h.when ? w0 - 0.3 : 0)) / 0.3) };
+  if (h.alert && Math.floor(t * 2.5) % 2 === 0) { style.borderColor = "#ff3b30"; style.background = "rgba(120,0,0,.55)"; }
+  const txt = h.format === "clock" ? clockStr(v) : v.toLocaleString("en-US", { maximumFractionDigits: h.decimals ?? 0, minimumFractionDigits: h.decimals ?? 0 });
   return <div style={style}><div style={{ fontSize: 26, letterSpacing: 3, opacity: 0.85 }}>{h.label.toUpperCase()}</div>
-    <div style={{ fontSize: 64, lineHeight: 1 }}>{v.toLocaleString("en-US", { maximumFractionDigits: h.decimals ?? 0, minimumFractionDigits: h.decimals ?? 0 })}{h.unit ? " " + h.unit : ""}</div></div>;
+    <div style={{ fontSize: 64, lineHeight: 1, fontVariantNumeric: "tabular-nums" }}>{txt}{h.unit ? " " + h.unit : ""}</div></div>;
 };
 
 const Scene: React.FC<{ s: SceneProps; p: EpisodeProps; first: boolean }> = ({ s, p, first }) => {
@@ -64,9 +72,14 @@ const Scene: React.FC<{ s: SceneProps; p: EpisodeProps; first: boolean }> = ({ s
   const { fps } = useVideoConfig();
   const t = frame / fps, dur = s.frames / fps;
   const v = s.visual;
-  const opacity = first ? 1 : clamp(frame / FADE);
+  const tr = first ? "cut" : ((v as { transition?: string }).transition ?? "fade");
+  const q = EASE.out(clamp(frame / 9));
+  const opacity = tr === "fade" ? clamp(frame / FADE) : 1;
+  const transform = tr === "whip" ? `translateX(${(1 - q) * 1080}px)` : tr === "slide" ? `translateY(${(1 - q) * 1920}px)` : tr === "zoom" ? `scale(${1 + (1 - q) * 0.35})` : undefined;
+  const blur = tr === "whip" && frame < 9 ? `blur(${(1 - q) * 14}px)` : undefined;
   return (
-    <AbsoluteFill style={{ opacity }}>
+    <AbsoluteFill style={{ opacity, transform, filter: blur }}>
+      {tr === "flash" && frame < 8 ? <AbsoluteFill style={{ background: "#fff", opacity: 1 - frame / 8, zIndex: 5 }} /> : null}
       {v.kind === "world" ? <World v={v} t={t} dur={dur} uid={s.id} chars={p.characters} /> : null}
       {v.kind === "map" ? <MapScene v={v} t={t} dur={dur} /> : null}
       {v.kind === "card" ? <Card v={v} t={t} dur={dur} uid={s.id} /> : null}

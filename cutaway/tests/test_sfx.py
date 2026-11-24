@@ -26,3 +26,25 @@ def test_layers_follow_visuals():
                               "actors": [{"character": "d", "pose": "dive"}]})["beds"]
     assert any(b[0] == "underwater" for b in under) and not any(b[0] == "cave" for b in under)
     assert sfx.lightning_onsets(10.0), "una escena de 10 s con tormenta debe tener relámpagos"
+
+
+def test_every_sound_renders_and_matches_spec():
+    import json
+    from cutaway.engine import sfx2
+    spec = json.loads(Path("cutaway/spec.json").read_text())
+    assert sorted(spec["sounds"]) == sfx2.ALL
+    for name in sfx2.ALL:
+        x = sfx2.render_sound(name, 2.0, 3)
+        assert np.isfinite(x).all() and len(x) > 0, name
+
+
+def test_animations_trigger_sounds():
+    from cutaway.engine import sfx2
+    v = {"kind": "world", "vehicles": [{"type": "liner", "x": 0.5, "y": [0.5, 0.7], "tilt": [0, 20], "break": {"start": 1}}],
+         "water": {"y": [0.8, 0.5], "box": [0.1, 0.4, 0.5, 0.9]}, "props": [{"type": "console", "at": [0.5, 0.9]}],
+         "hud": [{"label": "time", "from": 0, "to": 60, "format": "clock"}], "fx": [{"type": "pulse"}],
+         "actors": [{"character": "a", "pose": "run", "path": [[0, 0.9], [1, 0.9]], "crowd": 3}],
+         "sounds": [{"type": "stall_warning", "start": 0.5, "end": 2}]}
+    buf = np.zeros((int(5 * sfx2.SR), 2))
+    sfx2.scene_extras(buf, v, 0, 0.0, 5.0)
+    assert np.abs(buf).max() > 0.05
