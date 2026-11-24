@@ -1,12 +1,15 @@
 import React from "react";
 import { Pt } from "./types";
+import { AltFigure } from "./FigureStyles";
+
+export type FigureStyle = "solid" | "neon" | "mannequin" | "bean" | "cartoon" | "stick";
 
 /**
  * Silueta humana 2D con rig de huesos (vista lateral, mirando a +x). Sin cara ni ropa: color sólido o «neón».
  * Ángulos absolutos φ en grados: 0 = arriba, 90 = hacia delante (+x), 180 = abajo. dir(φ) = (sin φ, −cos φ).
  */
-const L = { head: 17, neck: 9, torso: 68, thigh: 50, shin: 48, upper: 38, fore: 36 };
-const W = { torso: 27, thigh: 17, shin: 14, upper: 14, fore: 12 };
+export const L = { head: 17, neck: 9, torso: 68, thigh: 50, shin: 48, upper: 38, fore: 36 };
+export const W = { torso: 27, thigh: 17, shin: 14, upper: 14, fore: 12 };
 
 export interface Pose {
   body: number; lean: number; head: number;
@@ -52,8 +55,8 @@ export const POSE_NAMES = Object.keys(POSES);
 const CYCLIC = new Set(["walk", "run", "crawl", "struggle", "swim", "dive", "climb", "wave", "carry"]);
 export const isCyclic = (pose: string) => CYCLIC.has(pose);
 
-const dir = (phi: number): Pt => [Math.sin(phi * Math.PI / 180), -Math.cos(phi * Math.PI / 180)];
-const add = (a: Pt, d: Pt, l: number): Pt => [a[0] + d[0] * l, a[1] + d[1] * l];
+export const dir = (phi: number): Pt => [Math.sin(phi * Math.PI / 180), -Math.cos(phi * Math.PI / 180)];
+export const add = (a: Pt, d: Pt, l: number): Pt => [a[0] + d[0] * l, a[1] + d[1] * l];
 
 /** Esqueleto en coordenadas locales (cadera en el origen). */
 export function skeleton(pose: Pose) {
@@ -76,7 +79,7 @@ export function anchorOffset(pose: Pose): Pt {
   return [0, -Math.max(...ys)];
 }
 
-const mix = (hex: string, k: number, to = 0) => {
+export const mix = (hex: string, k: number, to = 0) => {
   const n = parseInt(hex.replace("#", ""), 16);
   const c = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => Math.round(v + (to - v) * k));
   return `rgb(${c[0]},${c[1]},${c[2]})`;
@@ -85,7 +88,7 @@ const mix = (hex: string, k: number, to = 0) => {
 export type Gear = "none" | "helmet" | "hardhat" | "cap" | "hair" | "long_hair" | "mask" | "hood";
 
 /** Accesorio sobre la cabeza (en coordenadas locales; la cara mira a +x respecto al cuello). */
-function gearEl(gear: Gear | undefined, head: Pt, φ: number, base: string, grow: number, key: string) {
+export function gearEl(gear: Gear | undefined, head: Pt, φ: number, base: string, grow: number, key: string) {
   if (!gear || gear === "none") return null;
   const r = L.head + grow / 2;
   const tr = `translate(${head[0]},${head[1]}) rotate(${φ})`;
@@ -107,9 +110,10 @@ function gearEl(gear: Gear | undefined, head: Pt, φ: number, base: string, grow
 }
 
 export const Figure: React.FC<{
-  pose: Pose; color: string; style?: "solid" | "neon"; scale?: number; facing?: 1 | -1;
+  pose: Pose; color: string; style?: FigureStyle; scale?: number; facing?: 1 | -1;
   lamp?: boolean; tank?: boolean; uid: string; gear?: Gear; shadow?: boolean;
 }> = ({ pose, color, style = "solid", scale = 1, facing = 1, lamp, tank, uid, gear, shadow = true }) => {
+  if (style !== "solid" && style !== "neon") return <AltFigure pose={pose} color={color} style={style} scale={scale} facing={facing} lamp={lamp} tank={tank} uid={uid} gear={gear} shadow={shadow} />;
   const k = skeleton(pose);
   const [ox, oy] = anchorOffset(pose);
   const seg = (a: Pt, b: Pt, w: number, c: string, key: string) => <line key={key} x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke={c} strokeWidth={w} strokeLinecap="round" />;

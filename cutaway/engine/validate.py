@@ -175,6 +175,8 @@ def validate(ep: dict) -> list[str]:
     chars = set()
     for c in ep["characters"]:
         chars.add(c.get("id"))
+        if c.get("style", "solid") not in SPEC["figure_styles"]:
+            errs.append(f"personaje {c.get('id')}: style '{c.get('style')}' no existe ({', '.join(SPEC['figure_styles'])})")
         if c.get("age", "adult") not in SPEC["ages"]:
             errs.append(f"personaje {c.get('id')}: age '{c.get('age')}' no existe ({', '.join(SPEC['ages'])})")
         if c.get("gear", "none") not in SPEC["gear"]:

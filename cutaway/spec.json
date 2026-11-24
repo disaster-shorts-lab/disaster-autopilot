@@ -138,5 +138,13 @@
     "child",
     "teen",
     "adult"
+  ],
+  "figure_styles": [
+    "solid",
+    "neon",
+    "mannequin",
+    "bean",
+    "cartoon",
+    "stick"
   ]
 }
