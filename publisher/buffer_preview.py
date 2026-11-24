@@ -12,7 +12,7 @@ def graphql_string(s):
         raise ValueError("GraphQL string required")
     return json.dumps(s,ensure_ascii=True)
 
-def video_post_query(platform, data, video_url, channel_id, save_to_draft=True, due_at=None):
+def video_post_query(platform, data, video_url, channel_id, save_to_draft=True, due_at=None, share_now=False, category="24"):
     if platform not in PLATFORMS:
         raise ValueError("Unsupported platform")
     u=urlsplit(video_url)
@@ -27,14 +27,14 @@ def video_post_query(platform, data, video_url, channel_id, save_to_draft=True, 
         dt=datetime.fromisoformat(due_at.replace("Z","+00:00"))
         if dt.tzinfo is None or dt<=datetime.now(timezone.utc):
             raise ValueError("Scheduled time must be in future")
-    mode=("customScheduled dueAt: "+graphql_string(due_at)) if due_at else "addToQueue"
+    mode="shareNow" if share_now else (("customScheduled dueAt: "+graphql_string(due_at)) if due_at else "addToQueue")
     title=data.get("title","")
     if platform=="youtube":
         if not 1 <= len(title) <= 100 or any(c in title for c in "<>"):
             raise ValueError("Invalid YouTube title")
         if any(c in data["text"] for c in "<>"):
             raise ValueError("Invalid YouTube description")
-        meta="youtube: { title: "+graphql_string(title)+", categoryId: \"24\", madeForKids: false, isAiGenerated: true }"
+        meta="youtube: { title: "+graphql_string(title)+", categoryId: "+graphql_string(category)+", madeForKids: false, isAiGenerated: true }"
     elif platform=="instagram":
         meta="instagram: { type: reel, shouldShareToFeed: true, isAiGenerated: true }"
     else:

@@ -1,0 +1,66 @@
+#!/usr/bin/env python3
+"""Publica un episodio de Mayday Atlas en Instagram, TikTok y YouTube a través de Buffer.
+
+1. Comprueba que el render pasó el QA (manifest.json) y que existe su ficha de publicación (episodes/releases/<id>.json).
+2. Sube final.mp4 a Cloudinary (subida firmada, id determinista, sin sobrescribir) y verifica que la URL es pública.
+3. Crea una publicación por red en Buffer: --mode now (publicar ya), queue (cola) o draft (borrador).
+Solo se ejecuta con PUBLISH_CONFIRM=YES (lo pone el workflow manual). Escribe el resultado en --output, sin secretos.
+"""
+import argparse
+import json
+import os
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from buffer_check import get_channels                     # noqa: E402
+from buffer_drafts import graphql, identify_accounts      # noqa: E402
+from buffer_preview import video_post_query                # noqa: E402
+import cloudinary_upload                                    # noqa: E402
+
+
+def load_release(path):
+    r = json.loads(Path(path).read_text(encoding="utf-8"))
+    for p in ("instagram", "tiktok", "youtube"):
+        if not r.get(p, {}).get("text"):
+            raise ValueError(f"falta el texto de {p}")
+    if not 1 <= len(r["youtube"].get("title", "")) <= 100:
+        raise ValueError("título de YouTube vacío o de más de 100 caracteres")
+    return r
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--episode-id", required=True)
+    ap.add_argument("--video", required=True)
+    ap.add_argument("--manifest", required=True)
+    ap.add_argument("--release", required=True)
+    ap.add_argument("--mode", choices=["now", "queue", "draft"], default="draft")
+    ap.add_argument("--output", required=True)
+    a = ap.parse_args()
+    if os.environ.get("PUBLISH_CONFIRM") != "YES":
+        ap.error("bloqueado: falta PUBLISH_CONFIRM=YES")
+    man = json.loads(Path(a.manifest).read_text(encoding="utf-8"))
+    if not (man.get("qa") or {}).get("passed"):
+        raise SystemExit("el render no pasó el QA: no se publica")
+    rel = load_release(a.release)
+    out = {"episode_id": a.episode_id, "mode": a.mode, "posts": {}}
+    up = cloudinary_upload.upload(a.video, a.episode_id, os.getenv("CLOUDINARY_CLOUD_NAME", ""), os.getenv("CLOUDINARY_API_KEY", ""),
+                                  os.getenv("CLOUDINARY_API_SECRET", ""), execute=True, prefix="mayday")
+    out["video_url"] = up["secure_url"]
+    key = os.getenv("BUFFER_API_KEY", "").strip()
+    ids = identify_accounts(get_channels(key))
+    for p in ("instagram", "tiktok", "youtube"):
+        q = video_post_query(p, rel[p], up["secure_url"], ids[p], save_to_draft=a.mode == "draft", share_now=a.mode == "now",
+                             category=str(rel["youtube"].get("category", "27")))
+        try:
+            out["posts"][p] = {"ok": True, "post_id": graphql(q, key)}
+        except Exception as err:   # noqa: BLE001 — una red no debe tumbar las otras
+            out["posts"][p] = {"ok": False, "error": str(err)}
+        print(p, "OK" if out["posts"][p]["ok"] else "ERROR: " + out["posts"][p]["error"])
+    Path(a.output).write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
+    return 0 if all(v["ok"] for v in out["posts"].values()) else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -35,9 +35,9 @@ def validate_local_video(path):
         raise ValueError("MP4 outside configured size limits")
     return file, size, hashlib.sha256(file.read_bytes()).hexdigest()
 
-def deterministic_id(episode_id, digest):
+def deterministic_id(episode_id, digest, prefix="orynax"):
     validate_episode(episode_id)
-    return "orynax/episodes/" + episode_id + "/" + digest[:20]
+    return prefix + "/episodes/" + episode_id + "/" + digest[:20]
 
 def signed_params(params, api_secret):
     base = "&".join(f"{key}={params[key]}" for key in sorted(params))
@@ -68,10 +68,10 @@ def check_hosted_video(url, cloud_name):
         if resp.status not in (200, 206) or not (ct.startswith("video/") or ct.startswith("application/octet-stream")):
             raise RuntimeError("Delivery URL is not publicly readable as video")
 
-def upload(path, episode_id, cloud_name, api_key, api_secret, execute=False, verify_url=True):
+def upload(path, episode_id, cloud_name, api_key, api_secret, execute=False, verify_url=True, prefix="orynax"):
     validate_episode(episode_id)
     file, size, digest = validate_local_video(path)
-    public_id = deterministic_id(episode_id, digest)
+    public_id = deterministic_id(episode_id, digest, prefix)
     result = {"episode_id": episode_id, "sha256": digest, "size_bytes": size,
               "public_id": public_id, "uploaded": False}
     if not execute:
