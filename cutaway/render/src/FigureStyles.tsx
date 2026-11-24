@@ -17,8 +17,8 @@ const toe = (knee: Pt, ft: Pt, len: number): Pt => {
   return [ft[0] + Math.cos(a - Math.PI / 2) * len, ft[1] + Math.sin(a - Math.PI / 2) * len];
 };
 
-export const AltFigure: React.FC<{ pose: Pose; color: string; style: FigureStyle; scale: number; facing: 1 | -1; lamp?: boolean; tank?: boolean; uid: string; gear?: Gear; shadow?: boolean }> =
-  ({ pose, color, style, scale, facing, lamp, tank, uid, gear, shadow }) => {
+export const AltFigure: React.FC<{ pose: Pose; color: string; style: FigureStyle; scale: number; facing: 1 | -1; lamp?: boolean; tank?: boolean; uid: string; gear?: Gear; shadow?: boolean; skinTone?: string; pantsColor?: string }> =
+  ({ pose, color, style, scale, facing, lamp, tank, uid, gear, shadow, skinTone, pantsColor }) => {
     const k = skeleton(pose);
     const [ox, oy] = anchorOffset(pose);
     const gid = `afg-${uid}`;
@@ -75,22 +75,52 @@ export const AltFigure: React.FC<{ pose: Pose; color: string; style: FigureStyle
             <ellipse cx={e2[0]} cy={e2[1] + 1} rx={5} ry={8} fill="#fff" /><circle cx={e2[0] + 2} cy={e2[1] + 1} r={3} fill="#111" /></g>; })()}
         {gearEl(gear, add(top, dir(k.tφ), -4), faceφ, color, 0, "g")}</g>;
     } else if (style === "cartoon") {
-      // dibujo animado con ropa: cabeza de piel con ojo y boca, camiseta de color, pantalón oscuro, zapatos, contorno
-      const skin = "#f0c39a", skinB = "#d9a57c", pants = "#2d3442", pantsB = "#1f2530", shoe = "#151515";
-      const limb = (a: Pt, b: Pt, ra: number, rb: number, c: string, key: string) => <path key={key} d={capsule(a, b, ra, rb)} fill={c} stroke="#111" strokeWidth={3.2} />;
-      const shirt = color, shirtB = mix(color, 0.3);
+      // dibujo animado con ropa: cabeza con cara, camiseta, pantalón, cinturón y zapatos; sombreado plano; contorno
+      const SK: Record<string, [string, string]> = { light: ["#f3cfab", "#dcaf88"], medium: ["#dfaa7c", "#c38d62"], tan: ["#c58b5c", "#a87146"], dark: ["#8a5a3a", "#6e4529"] };
+      const [skin, skinB] = SK[skinTone ?? "light"] ?? SK.light;
+      const wet = gear === "mask";                                 // buzo: neopreno oscuro con franja de color
+      const shirt = wet ? "#1e2530" : color, shirtB = wet ? "#151a22" : mix(color, 0.3), shirtS = wet ? "#12161d" : mix(color, 0.18);
+      const pants = wet ? "#1e2530" : (pantsColor ?? "#2f3746"), pantsB = wet ? "#151a22" : mix(pantsColor ?? "#2f3746", 0.3);
+      const shoe = wet ? "#0f1216" : "#1a1a1a";
+      const O = "#111", SWD = 3.4;
+      const limb = (p: Pt, q: Pt, ra: number, rb: number, c: string, key: string) => <path key={key} d={capsule(p, q, ra, rb)} fill={c} stroke={O} strokeWidth={SWD} />;
+      const shoeEl = (lg: { knee: Pt; foot: Pt }, c: string, key: string) => {
+        const tp = toe(lg.knee, lg.foot, 20); return <path key={key} d={capsule(lg.foot, tp, 9, 7.5)} fill={c} stroke={O} strokeWidth={SWD} />;
+      };
+      const hand = (am: { elbow: Pt; hand: Pt }, c: string, key: string) => <circle key={key} cx={am.hand[0]} cy={am.hand[1]} r={8.2} fill={c} stroke={O} strokeWidth={SWD - 0.4} />;
+      const mid = (p: Pt, q: Pt, f: number): Pt => [p[0] + (q[0] - p[0]) * f, p[1] + (q[1] - p[1]) * f];
+      const R = L.head + 4;
+      const hd = k.head;
+      const fw = (d: number) => add(hd, dir(faceφ + 90), d);         // hacia la cara
+      const up = (p: Pt, d: number) => add(p, dir(faceφ), d);
+      const eye = up(fw(R * 0.42), R * 0.08), brow1 = up(fw(R * 0.25), R * 0.36), brow2 = up(fw(R * 0.62), R * 0.33);
+      const nose = up(fw(R * 0.98), -R * 0.12), mouth1 = up(fw(R * 0.42), -R * 0.42), mouth2 = up(fw(R * 0.72), -R * 0.4);
+      const ear = add(hd, dir(faceφ - 90), R * 0.12);
+      const torsoN = dir(k.tφ + 90);
+      const belt1 = add(add(k.hip, dir(k.tφ), 9), torsoN, 15), belt2 = add(add(k.hip, dir(k.tφ), 9), torsoN, -15);
+      const sleeveEnd = (am: { elbow: Pt }) => mid(k.shoulder, am.elbow, 0.62);
       body = <g>
-        {limb(k.hip, k.legB.knee, 10, 8.5, pantsB, "tb")}{limb(k.legB.knee, k.legB.foot, 8.5, 7.5, pantsB, "sb")}{limb(k.legB.foot, toe(k.legB.knee, k.legB.foot, 18), 7, 6, shoe, "pb")}
-        {limb(k.shoulder, k.armB.elbow, 8, 7, shirtB, "ub")}{limb(k.armB.elbow, k.armB.hand, 6.5, 6, skinB, "fb")}
-        {limb(k.hip, k.legF.knee, 10, 8.5, pants, "tf")}
-        {limb(k.hip, k.chest, 14, 17, shirt, "to")}
-        {limb(k.chest, add(k.chest, dir(faceφ), 10), 6, 6, skin, "nk")}
-        <circle cx={k.head[0]} cy={k.head[1]} r={L.head + 1} fill={skin} stroke="#111" strokeWidth={3.2} />
-        {(() => { const ear = add(k.head, dir(faceφ - 90), 3); return <ellipse cx={ear[0]} cy={ear[1] + 2} rx={4} ry={5.5} fill={skinB} stroke="#111" strokeWidth={2} />; })()}
-        {face(L.head)}
-        {gearEl(gear ?? "hair", k.head, faceφ, color, 0, "g")}
-        {limb(k.legF.knee, k.legF.foot, 8.5, 7.5, pants, "sf")}{limb(k.legF.foot, toe(k.legF.knee, k.legF.foot, 18), 7, 6, shoe, "pf")}
-        {limb(k.shoulder, k.armF.elbow, 8, 7, shirt, "uf")}{limb(k.armF.elbow, k.armF.hand, 6.5, 6, skin, "ff")}
+        {limb(k.hip, k.legB.knee, 12, 10.2, pantsB, "tb")}{limb(k.legB.knee, k.legB.foot, 10.2, 8.8, pantsB, "sb")}{shoeEl(k.legB, shoe, "pb")}
+        {limb(k.armB.elbow, k.armB.hand, 7.6, 6.9, wet ? shirtB : skinB, "fb")}{limb(k.shoulder, k.armB.elbow, 8.8, 7.8, wet ? shirtB : skinB, "ub")}
+        {limb(k.shoulder, sleeveEnd(k.armB), 10.4, 9.6, shirtB, "slb")}{hand(k.armB, skinB, "hb")}
+        {limb(k.hip, k.legF.knee, 12, 10.2, pants, "tf")}
+        {limb(k.hip, k.chest, 16.5, 19.5, shirt, "to")}
+        <path d={capsule(add(k.hip, torsoN, -6), add(k.chest, torsoN, -8), 7, 8)} fill={shirtS} opacity={0.9} />
+        {wet ? <path d={capsule(add(k.hip, dir(k.tφ), 30), add(k.chest, dir(k.tφ), -4), 4, 4)} fill={color} /> : null}
+        <line x1={belt1[0]} y1={belt1[1]} x2={belt2[0]} y2={belt2[1]} stroke={wet ? "#0b0d10" : "#3a2a1c"} strokeWidth={5} strokeLinecap="round" />
+        {limb(k.chest, add(k.chest, dir(faceφ), 11), 6.5, 6.5, skin, "nk")}
+        <circle cx={hd[0]} cy={hd[1]} r={R} fill={skin} stroke={O} strokeWidth={SWD} />
+        <ellipse cx={ear[0]} cy={ear[1] + 2} rx={4.2} ry={5.8} fill={skinB} stroke={O} strokeWidth={2.2} />
+        {!wet ? <g>
+          <circle cx={eye[0]} cy={eye[1]} r={2.7} fill="#16110d" />
+          <line x1={brow1[0]} y1={brow1[1]} x2={brow2[0]} y2={brow2[1]} stroke="#16110d" strokeWidth={2.6} strokeLinecap="round" />
+          <path d={`M ${nose[0]} ${nose[1]} q ${R * 0.16} ${R * 0.06} ${R * 0.02} ${R * 0.22}`} fill="none" stroke={skinB} strokeWidth={2.6} strokeLinecap="round" transform={`rotate(${faceφ},${nose[0]},${nose[1]})`} />
+          <line x1={mouth1[0]} y1={mouth1[1]} x2={mouth2[0]} y2={mouth2[1]} stroke="#6a3a2a" strokeWidth={2.3} strokeLinecap="round" />
+        </g> : null}
+        {gearEl(gear === undefined ? "hair" : gear, hd, faceφ, color, 0, "g")}
+        {limb(k.legF.knee, k.legF.foot, 10.2, 8.8, pants, "sf")}{shoeEl(k.legF, shoe, "pf")}
+        {limb(k.armF.elbow, k.armF.hand, 7.6, 6.9, wet ? shirt : skin, "ff")}{limb(k.shoulder, k.armF.elbow, 8.8, 7.8, wet ? shirt : skin, "uf")}
+        {limb(k.shoulder, sleeveEnd(k.armF), 10.4, 9.6, shirt, "slf")}{hand(k.armF, wet ? "#1e2530" : skin, "hf")}
       </g>;
     } else {
       // stick: monigote clásico de trazo grueso con contorno y cabeza en anillo

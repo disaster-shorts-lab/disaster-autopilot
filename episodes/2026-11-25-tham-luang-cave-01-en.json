@@ -25,7 +25,6 @@
    "id": "diver",
    "label": "Diver",
    "color": "#e8f4ff",
-   "style": "neon",
    "gear": "mask",
    "age": "adult"
   },

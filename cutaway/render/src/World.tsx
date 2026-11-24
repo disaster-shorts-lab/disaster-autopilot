@@ -275,7 +275,7 @@ export const World: React.FC<{ v: WorldVisual; t: number; dur: number; uid: stri
           const sc = (a.scale ?? 1) * AGE_SCALE[ch.age ?? "adult"] * 0.92;
           return <g key={i} transform={`translate(${s.x + jx},${s.y}) rotate(${rot * s.facing})`}>
             {a.bubbles || a.pose === "dive" ? [...Array(6)].map((_, k) => { const l = (t * 0.7 + k / 6) % 1; return <circle key={k} cx={s.facing * (40 + Math.sin(l * 9 + k) * 10)} cy={-60 - l * 260} r={4 + l * 6} fill="none" stroke="#dff4ff" strokeWidth={2.5} opacity={1 - l} />; }) : null}
-            <Figure pose={pose} color={ch.color} style={ch.style} scale={sc} facing={s.facing} lamp={a.lamp} tank={a.tank || a.pose === "dive"} uid={`${uid}-${i}`} gear={ch.gear} />
+            <Figure pose={pose} color={ch.color} style={ch.style} scale={sc} facing={s.facing} lamp={a.lamp} tank={a.tank || a.pose === "dive"} uid={`${uid}-${i}`} gear={ch.gear} skinTone={ch.skin} pantsColor={ch.pants} />
           </g>;
         })}
         {fxAt.map((f, i) => {

@@ -29,6 +29,8 @@ python -m pytest cutaway/tests -q                             # valida todos los
   "metadata": {"youtube_title": "...", "hashtags": ["#..."]}
 }
 ```
+`style`: cartoon (por defecto: cara, ropa del color del personaje, pantalón, zapatos), neon, mannequin, bean, stick, solid.
+`skin`: light, medium, tan, dark (solo si el rasgo está documentado); `pants`: color del pantalón. Con `gear: mask` el personaje va en neopreno.
 `age`: child (0,68), teen (0,82), adult (1) — tamaño del personaje; los túneles se ensanchan solos para que quepa de pie
 quien camina por ellos (o arrastrándose, si gatea). `gear` (accesorio en la cabeza): none, helmet, hardhat, cap, hair, long_hair, mask, hood — distingue grupos de un vistazo
 (p. ej. buzos `mask`, rescate `hardhat`, niños `hair`). En mapas, `zoom_in: false` desactiva el acercamiento inicial.
