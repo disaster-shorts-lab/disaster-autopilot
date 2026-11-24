@@ -5,6 +5,8 @@ Responde a Luis en español. Proyecto: Shorts verticales en inglés sobre desast
 
 ## Reparto
 - **Norma de Luis (24-11-2026): no lanzar ningún render en GitHub Actions sin que Luis lo pida.** Las mejoras se prueban con la vista previa local (`cutaway.engine.preview`) y renders locales; el workflow es solo manual.
+- **Excepción autorizada por Luis (24-11-2026, opción B):** la tarea programada diaria puede lanzar el render de sus **2 episodios del día** (más 1 reintento si el QA falla). Ningún otro render sin permiso.
+- Registro de casos producidos y series pendientes: `episodes/_produced.json` (no repetir casos salvo la siguiente parte de una serie).
 - Este canal lo lleva **solo Claude** (sin ChatGPT): investigación, guiones con fuentes, storyboards, render, QA y publicación.
 - Luis solo aprueba gastos, da permisos y crea cuentas. Trabajo **paso a paso**: un paso cada vez, el siguiente solo cuando el anterior está hecho.
 

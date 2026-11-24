@@ -7,7 +7,7 @@ import pytest
 from cutaway.engine.validate import validate
 
 ROOT = Path(__file__).resolve().parents[2]
-EPISODES = sorted((ROOT / "episodes").glob("*.json"))
+EPISODES = sorted(p for p in (ROOT / "episodes").glob("*.json") if not p.name.startswith("_"))
 BASE = json.loads((ROOT / "episodes" / "2026-11-25-tham-luang-cave-01-en.json").read_text())
 
 
