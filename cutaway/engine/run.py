@@ -58,12 +58,22 @@ def word_times(ep: dict, audio: Path, log: RunLogger) -> tuple[list, str]:
         from video_engine import subtitles
 
         cfg = copy.deepcopy(load_config())
-        cfg["subtitles"]["language"] = "en"
+        sub = cfg["subtitles"]
+        sub["language"] = "en"
+        sub["whisper_model"] = os.environ.get("CUTAWAY_WHISPER_MODEL", "small.en")
+        ws = words(script)
+        sub["initial_prompt"] = " ".join(ws[:110])                      # el guion como contexto (límite de Whisper ≈224 tokens)
+        names = sorted({w.strip(".,;:!?\"'()") for w in ws[1:] if w[:1].isupper() or any(c.isdigit() for c in w)})
+        sub["hotwords"] = " ".join(n for n in names if n)[:300]          # nombres propios, fechas y cifras
+        sub["vad_filter"] = True
         timed, method = subtitles.word_timings(audio, script, cfg, log)
         if method == "whisper":
+            direct = len(getattr(subtitles.word_timings, "last_direct_match_indices", []) or [])
+            word_times.match = round(direct / max(1, len(ws)), 3)
             return timed, method
     except Exception as err:  # noqa: BLE001 — sin Whisper: reparto proporcional
         log.log("align_error", error=str(err)[:300])
+    word_times.match = 0.0
     return timeline.proportional(words(script), audio_duration(audio)), "proportional"
 
 
@@ -135,7 +145,7 @@ def produce(ep_path: Path, out: Path, voice_mode: str = "auto", do_render: bool 
         sfx_wav = sfx.write(tl["scenes"], FPS, tl["duration_s"] + 0.5, out / "sfx.wav")
         log.log("sfx_done")
     manifest = {"episode_id": ep["episode_id"], "title": ep["title"], "part": ep.get("part"), "brand": ch.get("brand"),
-                "voice_engine": engine, "alignment": method, "duration_s": round(tl["duration_s"], 2),
+                "voice_engine": engine, "alignment": method, "alignment_match": getattr(word_times, "match", None), "duration_s": round(tl["duration_s"], 2),
                 "scenes": [{"id": s["id"], "start_s": round(s["start"] / FPS, 2), "seconds": round(s["frames"] / FPS, 2)} for s in tl["scenes"]],
                 "sources": ep["sources"], "claims": ep["claims"], "metadata": ep.get("metadata", {}), "synthetic_media": True}
     if do_render:

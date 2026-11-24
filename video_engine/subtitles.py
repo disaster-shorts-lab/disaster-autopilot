@@ -32,8 +32,18 @@ def _load_pcm16k(audio: Path):
 def _whisper_words(audio: Path, cfg: dict) -> list[tuple[float, float, str]]:
     from faster_whisper import WhisperModel
 
-    model = WhisperModel(cfg["subtitles"]["whisper_model"], device="cpu", compute_type="int8")
-    segments, _ = model.transcribe(_load_pcm16k(audio), language=cfg["subtitles"]["language"], word_timestamps=True)
+    sub = cfg["subtitles"]
+    model = WhisperModel(sub["whisper_model"], device="cpu", compute_type="int8")
+    pcm = _load_pcm16k(audio)
+    extra = {k: sub[k] for k in ("initial_prompt", "hotwords", "vad_filter") if sub.get(k)}
+    try:  # con el guion como contexto Whisper acierta casi todas las palabras (nombres propios incluidos)
+        segments, _ = model.transcribe(pcm, language=sub["language"], word_timestamps=True, condition_on_previous_text=False, **extra)
+        words = [(w.start, w.end, w.word.strip()) for seg in segments for w in (seg.words or [])]
+        if words or not extra:
+            return words
+    except TypeError:  # versión de faster-whisper sin alguno de esos parámetros
+        pass
+    segments, _ = model.transcribe(pcm, language=sub["language"], word_timestamps=True)
     return [(w.start, w.end, w.word.strip()) for seg in segments for w in (seg.words or [])]
 
 
