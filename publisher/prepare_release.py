@@ -5,8 +5,9 @@ import json
 import re
 from pathlib import Path
 from urllib.parse import urlsplit
+from channel_info import BRAND, HANDLES
 
-CHANNELS = {"youtube": "Orynax", "tiktok": "orynaxx", "instagram": "orynaxx"}
+CHANNELS = dict(HANDLES)
 LIMITS = {"youtube": 5000, "tiktok": 2200, "instagram": 2196}
 EPISODE = "2026-11-18-jarabo-drycleaner-01-en"  # backward-compatible example only
 DISCLAIMER = "Illustrated reconstruction based on public sources. AI-generated scenes are interpretations, not archival footage."
@@ -35,8 +36,8 @@ def prepare(manifest, episode_id, editorial=None, video_url=""):
         raise ValueError("Incorrect video dimensions or duration")
     if manifest.get("disclosure", {}).get("synthetic_media") is not True:
         raise ValueError("Missing AI media disclosure")
-    if not isinstance(editorial, dict) or editorial.get("episode_id") != episode_id or editorial.get("brand") != "ORYNAX" or editorial.get("language") != "en":
-        raise ValueError("Matching English ORYNAX editorial brief required")
+    if not isinstance(editorial, dict) or editorial.get("episode_id") != episode_id or editorial.get("brand") != BRAND or editorial.get("language") != "en":
+        raise ValueError("Matching English "+BRAND+" editorial brief required")
     if editorial.get("editorial_approved") is True:
         raise ValueError("Approval must be issued independently of draft generation")
     summary = editorial.get("verified_summary")
@@ -73,7 +74,7 @@ def prepare(manifest, episode_id, editorial=None, video_url=""):
     blockers = ["independent editorial approval", "final visual review", "duplicate post check", "approved first-live-post test"]
     blockers.append("validate public MP4 accessibility and expiry" if has_video else "public stable HTTPS MP4 URL")
     return {
-        "schema_version": "2.0.0", "episode_id": episode_id, "brand": "ORYNAX", "language": "en",
+        "schema_version": "2.0.0", "episode_id": episode_id, "brand": BRAND, "language": "en",
         "source_urls": sources, "technical_qa_passed": True, "editorial_approved": False,
         "synthetic_media": True, "video_url": video_url, "status": "DRAFT_NOT_AUTHORIZED",
         "blockers": blockers,

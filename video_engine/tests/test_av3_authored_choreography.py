@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 def _load(name):
-    return json.loads((ROOT / "storyboards" / name).read_text(encoding="utf-8"))
+    return json.loads((ROOT / "video_engine/tests/fixtures/reference_storyboards" / name).read_text(encoding="utf-8"))
 
 
 def test_all_four_bodom_walks_reach_render_actions_without_fictional_rafts():

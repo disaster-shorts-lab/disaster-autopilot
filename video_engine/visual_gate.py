@@ -97,7 +97,7 @@ def lint_storyboard(sb: dict) -> list[dict]:
                     "graphic_novel_2d", "stylized_retro_2d", "pixelart_2d", "stickman_2d"}
     render_style = str(style.get("render_style") or "illustrated_2d").lower().strip()
     if render_style == "stylized_3d":
-        out.append(_f("V01", "warning", "estilo 3D: revisar dirección visual; ORYNAX prioriza animación 2D"))
+        out.append(_f("V01", "warning", "estilo 3D: revisar dirección visual; el canal prioriza animación 2D"))
     elif render_style not in supported_2d:
         out.append(_f("V01", "blocking", f"render_style no implementado: {render_style}"))
 

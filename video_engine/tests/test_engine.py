@@ -523,7 +523,7 @@ def test_v2_backlog_storyboards_pass_gate():
     from pathlib import Path
     from video_engine.validate import validate_storyboard
     from video_engine.visual_gate import blocking, lint_storyboard
-    root = Path(__file__).resolve().parents[2] / "storyboards"
+    root = Path(__file__).resolve().parents[2] / "video_engine/tests/fixtures/reference_storyboards"
     eps = ["2026-11-18-gardner-museum-1990-01-en", "2026-11-19-duquesne-spy-ring-1941-01-en", "2026-11-19-baby-face-nelson-1934-01-en",
            "2026-11-19-john-dillinger-1934-01-en", "2026-11-19-enron-2001-01-en", "2026-11-18-lindbergh-ransom-1932-02-en",
            "2026-11-19-al-capone-1931-01-en", "2026-11-19-alcatraz-escape-1962-03-en", "2026-11-18-jarabo-drycleaner-04-en"]

@@ -1,6 +1,7 @@
 import React from "react";
 import {AbsoluteFill, spring, useCurrentFrame, useVideoConfig} from "remotion";
 import type {Board2DProps} from "./Board2D";
+import {brandLabel} from "./brand";
 
 /** Expedientes construidos exclusivamente con textos del storyboard, sin fotos falsas. */
 export const EvidenceCaseFile: React.FC<Board2DProps> = (props) => {
@@ -70,7 +71,7 @@ export const EvidenceCaseFile: React.FC<Board2DProps> = (props) => {
         </div>;
       })}
       <div style={{position:"absolute",left:75,right:75,bottom:92,borderTop:`4px solid ${palette.ink}55`,paddingTop:22,
-        fontFamily:"monospace",letterSpacing:5,fontSize:22}}>ORYNAX  /  CASE MATERIAL</div>
+        fontFamily:"monospace",letterSpacing:5,fontSize:22}}>{brandLabel("MATERIAL")}</div>
       {props.stamp && <div style={{position:"absolute",right:55,bottom:205,border:`8px solid ${palette.accent}`,
         color:palette.accent,fontFamily:"monospace",fontWeight:900,fontSize:Math.max(26,Math.min(52,500/Math.max(props.stamp.length*.7,1))),
         padding:"10px 20px",transform:`rotate(-13deg) scale(${1.4-.4*Math.max(0,stampIn)})`,opacity:Math.max(0,stampIn)}}>{props.stamp}</div>}

@@ -9,7 +9,7 @@ from video_engine.murder_case_sets import recipe_spec
 from video_engine.production_readiness import run as production_preflight
 
 ROOT = Path(__file__).resolve().parents[2]
-JULIA = ROOT / "storyboards" / "2026-11-23-julia-wallace-telephone-01-en.json"
+JULIA = ROOT / "video_engine/tests/fixtures/reference_storyboards" / "2026-11-23-julia-wallace-telephone-01-en.json"
 
 
 def julia_scene(sid, phrase, cid, anchors):

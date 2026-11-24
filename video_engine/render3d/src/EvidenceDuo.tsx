@@ -1,6 +1,7 @@
 import React from "react";
 import {AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig} from "remotion";
 import type {Board2DProps} from "./Board2D";
+import {brandLabel} from "./brand";
 
 /**
  * Two actual case facts, not a pseudo-full evidence board.
@@ -47,7 +48,7 @@ export const EvidenceDuo: React.FC<Board2DProps> = props => {
     <div style={{position:"absolute",left:76,right:76,top:176,
       transform:`translateY(${(1-enter)*45}px)`,opacity:clamp(enter,0,1)}}>
       <div style={{fontFamily:mono,fontSize:24,letterSpacing:7,color:palette.muted}}>
-        ORYNAX / CASE MATERIAL
+        {brandLabel("MATERIAL")}
       </div>
       {title && <div style={{fontFamily:sans,fontWeight:900,fontSize:font(title,60),
         lineHeight:1.13,overflowWrap:"anywhere",marginTop:36}}>{title}</div>}

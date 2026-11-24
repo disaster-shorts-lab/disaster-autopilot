@@ -12,7 +12,7 @@ from video_engine.narration_visual_lock import audit
 from video_engine.narration_choreography import apply
 
 ROOT = Path(__file__).resolve().parents[2]
-SB = ROOT / "storyboards" / "2026-11-23-julia-wallace-telephone-01-en.json"
+SB = ROOT / "video_engine/tests/fixtures/reference_storyboards" / "2026-11-23-julia-wallace-telephone-01-en.json"
 
 
 def specimen():

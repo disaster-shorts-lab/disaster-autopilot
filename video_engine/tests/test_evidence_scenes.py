@@ -120,7 +120,7 @@ def evidence_scenes_copy(sb):
 
 
 def test_real_storyboards_preserve_all_original_clues():
-    files = sorted((REPO / "storyboards").glob("*.json"))
+    files = sorted((REPO / "video_engine/tests/fixtures/reference_storyboards").glob("*.json"))
     verified = 0
     for path in files:
         sb = json.loads(path.read_text(encoding="utf-8"))

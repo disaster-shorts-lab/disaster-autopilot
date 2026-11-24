@@ -59,7 +59,7 @@ def test_quiet_daytime_interior_gets_only_subtle_dust():
 
 
 def test_every_storyboard_scene_is_sane():
-    for p in sorted(Path(__file__).resolve().parents[2].joinpath("storyboards").glob("2026-*.json")):
+    for p in sorted(Path(__file__).resolve().parents[2].joinpath("video_engine/tests/fixtures/reference_storyboards").glob("2026-*.json")):
         sb = json.loads(p.read_text(encoding="utf-8"))
         for sc in sb["scenes"]:
             sc["_text"] = " ".join(g["text"] for g in sb["narration"]["segments"] if g["scene_id"] == sc["scene_id"])

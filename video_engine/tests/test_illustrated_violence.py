@@ -34,7 +34,7 @@ def test_negated_graphic_words_are_exclusions_not_an_instruction_to_render():
 def test_true_crime_storyboard_accepts_stylized_mild_level_and_red_ink():
     import json
     from pathlib import Path
-    story=Path(__file__).resolve().parents[2] / "storyboards/2026-11-23-lake-bodom-1960-01-en.json"
+    story=Path(__file__).resolve().parents[2] / "video_engine/tests/fixtures/reference_storyboards/2026-11-23-lake-bodom-1960-01-en.json"
     sb=json.loads(story.read_text(encoding="utf-8"))
     sb["style"]["violence_level"]="stylized_mild"
     sb["scenes"][0]["visual_prompt"]="Small painted red stain on a 2D tent. No injuries or bodies shown."

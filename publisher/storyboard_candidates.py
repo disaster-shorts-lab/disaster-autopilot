@@ -211,7 +211,7 @@ def create_storyboard_scene(i,sid,shot,board,statement):
            "character_action":"Illustrated historical reconstruction of the narrated, source-backed moment",
            "camera":{"shot":"medium" if shot=="reconstruction_3d" else "insert","movement":"push_in"},
            "environment":{"location":"generated" if shot=="reconstruction_3d" else "insert"},
-           "visual_prompt":"Illustrated 2D vertical frame, ORYNAX flat ink style, era-accurate place and objects for: "+statement,
+           "visual_prompt":"Illustrated 2D vertical frame, flat ink style, era-accurate place and objects for: "+statement,
            "evidence_basis":{"claim_ids":[f"c{i:02d}"],"reconstruction_type":"illustrative"},
            "label":"Illustration","lower_third":None}
     if shot=="reconstruction_3d":

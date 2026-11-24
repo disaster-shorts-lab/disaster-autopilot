@@ -9,7 +9,7 @@ from video_engine.historical_reconstruction import audit as history_audit
 
 
 ROOT = Path(__file__).resolve().parents[2]
-STORY = ROOT / "storyboards" / "2026-11-23-julia-wallace-telephone-01-en.json"
+STORY = ROOT / "video_engine/tests/fixtures/reference_storyboards" / "2026-11-23-julia-wallace-telephone-01-en.json"
 BLUEPRINT = ROOT / "preproduction" / "julia-wallace-1931-resources.v1.json"
 
 

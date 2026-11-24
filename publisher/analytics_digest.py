@@ -10,7 +10,7 @@ def fmt(n,decimals=0):
 def digest(report):
     stamp=report.get("generated_at","unknown")
     posts=report.get("posts",[])
-    lines=[f"### ORYNAX — Resumen automático de analítica ({stamp[:10]})",
+    lines=[f"### Mayday Atlas — Resumen automático de analítica ({stamp[:10]})",
            "**Fuentes:** Buffer y exportaciones nativas autorizadas cuando existan. Métricas ausentes sin imputar; estados confirmados/retrasados por indicador.",
            ""]
     for platform in ("youtube","tiktok","instagram"):

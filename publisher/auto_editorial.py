@@ -7,6 +7,7 @@ This is a DRAFT, not independent approval.
 import json,re
 from pathlib import Path
 from urllib.parse import urlsplit
+from channel_info import BRAND, HASHTAGS
 
 def hashtag(name):
     words=re.findall(r"[A-Za-z0-9]+",name)
@@ -68,13 +69,11 @@ def build(sb):
     if len(set(hooks.values()))!=3:
         raise ValueError("Source-backed platform headlines are not distinct")
     return {
-        "episode_id":ep,"brand":"ORYNAX","language":"en","editorial_approved":False,
+        "episode_id":ep,"brand":BRAND,"language":"en","editorial_approved":False,
         "case_name":title,"verified_summary":summary,"sources":source_urls,
         "hooks":hooks,
         "hashtags":{
-            "youtube":[tag,"#TrueCrime","#Shorts"],
-            "tiktok":[tag,"#TrueCrimeTok","#CaseFiles","#Orynax"],
-            "instagram":[tag,"#CrimeHistory","#IllustratedDocumentary","#Orynax"]},
+            p:[tag]+list(HASHTAGS[p]) for p in ("youtube","tiktok","instagram")},
         "editorial_notes":[
             "Auto-generated from sourced storyboard claims only; fact/visual review and editorial approval outstanding.",
             "No automatic claim corroboration against the live text of each source was performed."]}

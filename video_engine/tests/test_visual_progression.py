@@ -107,7 +107,7 @@ def test_lake_bodom_episode_is_rejected_before_another_paid_render():
     import json
     from pathlib import Path
     target = (Path(__file__).resolve().parents[2] /
-              "storyboards/2026-11-23-lake-bodom-1960-01-en.json")
+              "video_engine/tests/fixtures/reference_storyboards/2026-11-23-lake-bodom-1960-01-en.json")
     sb = json.loads(target.read_text(encoding="utf-8"))
     report = audit(sb)
     assert report["scene_count"] == 9

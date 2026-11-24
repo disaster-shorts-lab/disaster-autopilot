@@ -1,5 +1,5 @@
 /**
- * ORYNAX Narrative Evidence v2 — ten production Remotion motion compositions.
+ * Narrative Evidence v2 — ten production Remotion motion compositions.
  *
  * Render data is constructed only by the Python source-aware planner.
  * No remote calls, image stand-ins, invented evidence links, pseudo-map coordinates,
@@ -12,6 +12,7 @@
 import React from "react";
 import {AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig} from "remotion";
 import {useGsapTimeline} from "@remotion/gsap";
+import {brandLabel} from "./brand";
 
 export type EvidenceModule =
   | "timeline_build" | "map_route" | "distance_fact" | "document_reveal" | "call_trace"
@@ -190,7 +191,7 @@ function Shell({data,children,f}: {data:NarrativeEvidenceData;children:React.Rea
     <AbsoluteFill style={{opacity:.14,backgroundImage:
       "repeating-linear-gradient(0deg,transparent,transparent 41px,#d2c2a9 42px,#d2c2a9 43px)"}}/>
     <div style={{position:"absolute",left:180,right:80,top:125,fontFamily:mono,
-      fontSize:23,fontWeight:800,letterSpacing:4,color:cyan}}>ORYNAX / CASE EVIDENCE</div>
+      fontSize:23,fontWeight:800,letterSpacing:4,color:cyan}}>{brandLabel("EVIDENCE")}</div>
     <div style={{position:"absolute",left:80,right:75,top:196,fontFamily:sans,
       fontSize:57,fontWeight:900,letterSpacing:-1.3,lineHeight:1.04,color:"#f1dcc0"}}>
       {topCopy[data.module]}

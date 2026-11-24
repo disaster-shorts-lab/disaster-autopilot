@@ -13,6 +13,7 @@ import { EvidenceMap, EvidenceNewspaper, EvidencePerson } from "./EvidenceSpecia
 import { EvidenceDuo } from "./EvidenceDuo";
 import { EvidenceTriptych } from "./EvidenceTriptych";
 import { NarrativeEvidence, NarrativeEvidenceData } from "./NarrativeEvidence";
+import {brandLabel} from "./brand";
 
 export type BoardItem = { type: "note" | "document" | "stamp" | "photo_placeholder"; text: string };
 export type Board2DProps = {
@@ -69,7 +70,7 @@ export function fitFont(text: string, width: number, max: number, min = 28): num
   return Math.max(min, Math.min(max, byWord, Math.floor(byLen)));
 }
 
-/** Pictogramas ilustrados (tinta ORYNAX) que sustituyen a la antigua "foto" gris vacía. Se eligen por palabras clave. */
+/** Pictogramas ilustrados (tinta del canal) que sustituyen a la antigua "foto" gris vacía. Se eligen por palabras clave. */
 const PICTO_KEYS: [RegExp, string][] = [
   // Specific, explicitly documented forensic objects take priority over
   // generic terms such as "evidence", "file" or "records".
@@ -236,7 +237,7 @@ const Board2DInner: React.FC<Board2DProps> = (props) => {
       <AbsoluteFill style={{opacity:.12,backgroundImage:
         "repeating-linear-gradient(0deg,transparent 0 86px,#a5ccd3 88px 90px)"}}/>
       <div style={{position:"absolute",top:125,left:88,fontSize:24,letterSpacing:4,
-        fontWeight:800,color:"#80c4c2"}}>ORYNAX / CASE OUTCOMES</div>
+        fontWeight:800,color:"#80c4c2"}}>{brandLabel("OUTCOMES")}</div>
       <div style={{position:"absolute",top:220,left:84,right:84,fontSize:70,
         fontWeight:900,lineHeight:1.06,textTransform:"uppercase"}}>{props.title||"FOUR CAMPERS"}</div>
       <div style={{position:"absolute",left:90,top:330,width:900,height:4,

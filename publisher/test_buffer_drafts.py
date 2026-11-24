@@ -4,22 +4,22 @@ from buffer_drafts import identify_accounts, create_drafts, validate_release
 
 class BufferDraftTests(unittest.TestCase):
     def setUp(self):
-        self.channels=[{"service":"youtube","name":"Orynax","id":"yt"},
-                       {"service":"instagram","name":"orynaxx","id":"ig"},
-                       {"service":"tiktok","name":"orynaxx","id":"tt"}]
+        self.channels=[{"service":"youtube","name":"Mayday Atlas","id":"yt"},
+                       {"service":"instagram","name":"mayday.atlas","id":"ig"},
+                       {"service":"tiktok","name":"mayday.atlas","id":"tt"}]
         self.release={"episode_id":"2026-11-18-jarabo-drycleaner-01-en",
                       "status":"DRAFT_NOT_AUTHORIZED","editorial_approved":False,
                       "technical_qa_passed":True,"synthetic_media":True,
                       "video_url":"https://res.cloudinary.com/demo/video/upload/v5/example.mp4",
                       "channels":{
                           "youtube":{"title":"Test case","text":"Case summary. #TrueCrime"},
-                          "instagram":{"title":"Instagram case","text":"Case summary #Orynax"},
+                          "instagram":{"title":"Instagram case","text":"Case summary #MaydayAtlas"},
                           "tiktok":{"title":"TikTok case","text":"Case summary #Crime"}
                       }}
     def test_resolves_verified_accounts(self):
         self.assertEqual(identify_accounts(self.channels),{"youtube":"yt","instagram":"ig","tiktok":"tt"})
     def test_refuses_lookalike_account(self):
-        self.channels[0]["name"]="Orynax_2"
+        self.channels[0]["name"]="Mayday Atlas 2"
         with self.assertRaises(ValueError):identify_accounts(self.channels)
     def test_refuses_duplicate_channel(self):
         self.channels.append(self.channels[0])

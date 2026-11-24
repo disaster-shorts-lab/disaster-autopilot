@@ -1,0 +1,19 @@
+{
+  "brand": "MAYDAY ATLAS",
+  "display_name": "Mayday Atlas",
+  "tagline": "REAL DISASTERS & SURVIVALS",
+  "language": "en",
+  "label_kind": "INCIDENT",
+  "accounts": {
+    "youtube": {"handle": "MaydayAtlasHQ", "buffer_names": ["mayday atlas", "maydayatlashq"]},
+    "tiktok": {"handle": "mayday.atlas", "buffer_names": ["mayday.atlas"]},
+    "instagram": {"handle": "mayday.atlas", "buffer_names": ["mayday.atlas"]}
+  },
+  "hashtags": {
+    "youtube": ["#Shorts", "#Disaster"],
+    "tiktok": ["#DisasterStory", "#Survival", "#MaydayAtlas"],
+    "instagram": ["#DisasterHistory", "#SurvivalStory", "#MaydayAtlas"]
+  },
+  "visual_style": "flat ink illustrated documentary",
+  "story_cta": "Full story on Mayday Atlas"
+}

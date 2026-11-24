@@ -12,7 +12,7 @@ from video_engine.evidence_narrative_design import (
 )
 
 ROOT = Path(__file__).resolve().parents[2]
-JULIA = ROOT / "storyboards" / "2026-11-23-julia-wallace-telephone-01-en.json"
+JULIA = ROOT / "video_engine/tests/fixtures/reference_storyboards" / "2026-11-23-julia-wallace-telephone-01-en.json"
 
 
 def story():

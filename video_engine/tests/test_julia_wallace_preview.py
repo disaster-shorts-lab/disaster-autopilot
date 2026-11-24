@@ -10,7 +10,7 @@ from video_engine.validate import validate_storyboard
 from video_engine.visual_gate import blocking, lint_storyboard
 
 ROOT=Path(__file__).resolve().parents[2]
-SB_PATH=ROOT/"storyboards"/"2026-11-23-julia-wallace-telephone-01-en.json"
+SB_PATH=ROOT/"video_engine/tests/fixtures/reference_storyboards"/"2026-11-23-julia-wallace-telephone-01-en.json"
 
 
 def load():

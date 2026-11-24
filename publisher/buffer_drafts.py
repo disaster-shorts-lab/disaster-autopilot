@@ -15,8 +15,9 @@ import urllib.request
 
 from buffer_check import get_channels
 from buffer_preview import PLATFORMS, video_post_query
+from channel_info import BRAND, BUFFER_NAMES
 
-EXPECTED = {"youtube": "orynax", "tiktok": "orynaxx", "instagram": "orynaxx"}
+EXPECTED = BUFFER_NAMES
 ENDPOINT = "https://api.buffer.com"
 
 def identify_accounts(channels):
@@ -24,12 +25,12 @@ def identify_accounts(channels):
     for channel in channels:
         service = str(channel.get("service","")).lower()
         name = str(channel.get("name") or channel.get("displayName") or "").lower().lstrip("@").strip()
-        if service in EXPECTED and name == EXPECTED[service]:
+        if service in EXPECTED and name in EXPECTED[service]:
             if service in result:
                 raise ValueError("Duplicate matching Buffer channel for "+service)
             result[service] = str(channel.get("id",""))
     if set(result) != set(PLATFORMS) or any(not x for x in result.values()):
-        raise ValueError("All three expected ORYNAX Buffer channels must match")
+        raise ValueError("All three expected "+BRAND+" Buffer channels must match")
     return result
 
 def validate_release(release):

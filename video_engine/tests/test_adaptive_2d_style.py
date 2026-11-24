@@ -8,7 +8,7 @@ from video_engine.providers.base import VideoJob
 from video_engine.validate import validate_storyboard
 
 REPO = Path(__file__).resolve().parents[2]
-STORYBOARD = REPO / "storyboards" / "2026-11-20-mona-lisa-theft-1911-01-en.json"
+STORYBOARD = REPO / "video_engine/tests/fixtures/reference_storyboards" / "2026-11-20-mona-lisa-theft-1911-01-en.json"
 ALLOWED_2D = ("illustrated_2d", "ai_illustrated", "painted_2d",
               "noir_2d", "graphic_novel_2d", "stylized_retro_2d", "pixelart_2d", "stickman_2d")
 

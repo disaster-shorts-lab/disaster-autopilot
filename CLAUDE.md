@@ -18,8 +18,13 @@ Objetivo: 2 vídeos/día al inicio, 3/día cuando el motor sea estable. Sin audi
 
 ## Estado de la copia
 - Motor copiado de Astroman12454/YouTube-autopilot (main, 24-11-2026), sin casos, storyboards, aprobaciones ni flujos de ORYNAX.
-- Pendiente: separar el nombre del canal del código (hoy `orynax` está fijo en rutas, variables y assets),
-  paquete visual propio del nicho, secretos propios (Gemini, Buffer, Cloudinary, YouTube).
+- Identidad del canal en `channel.json` (marca, cuentas, hashtags). Python: `video_engine/channel.py` y `publisher/channel_info.py`;
+  Remotion: `render3d/src/brand.ts` (un test exige que coincida). Nunca escribir la marca a mano en el código.
+- Storyboards de ORYNAX solo como fixtures de regresión en `video_engine/tests/fixtures/reference_storyboards/` (no se producen).
+  `preproduction/` conserva los JSON de Julia Wallace solo porque los tests los usan.
+- 13 tests fallaban ya en ORYNAX antes de la copia (mismo listado); no son regresiones de este repo.
+- Pendiente: paquete visual propio del nicho (la carpeta `assets/orynax` y los prefijos internos `ORYNAX_*` siguen por compatibilidad),
+  secretos (GEMINI_API_KEY ya creado por Luis, sin verificar; Buffer, Cloudinary y YouTube pendientes).
 - Ningún flujo se ejecuta solo: todos son `workflow_dispatch` hasta que Luis active la producción.
 
 ## Mapa

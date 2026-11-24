@@ -246,7 +246,7 @@ def test_invalid_visual_requirements_are_reported_not_crashed(monkeypatch):
 
 
 def test_current_julia_wallace_script_cannot_start_with_unprepared_scene_assets():
-    path=Path(__file__).resolve().parents[2] / "storyboards" / (
+    path=Path(__file__).resolve().parents[2] / "video_engine/tests/fixtures/reference_storyboards" / (
         "2026-11-23-julia-wallace-telephone-01-en.json")
     sb=json.loads(path.read_text(encoding="utf-8"))
     frozen=deepcopy(sb)

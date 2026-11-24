@@ -10,7 +10,7 @@ from video_engine.validate import validate_storyboard
 from video_engine.visual_gate import lint_storyboard, blocking
 
 ROOT = Path(__file__).resolve().parents[2]
-STORY = ROOT / "storyboards/2026-11-23-lake-bodom-1960-01-en.json"
+STORY = ROOT / "video_engine/tests/fixtures/reference_storyboards/2026-11-23-lake-bodom-1960-01-en.json"
 
 
 def load():

@@ -10,7 +10,7 @@ from pathlib import Path
 from video_engine.preproduction_gate import check
 from video_engine.preproduction_pacing import benchmark
 
-SB = Path(__file__).resolve().parents[2] / "storyboards" / "2026-11-24-julia-wallace-audio-led-preflight-en.json"
+SB = Path(__file__).resolve().parents[2] / "video_engine/tests/fixtures/reference_storyboards" / "2026-11-24-julia-wallace-audio-led-preflight-en.json"
 
 
 def script():

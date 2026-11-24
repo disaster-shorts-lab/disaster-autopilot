@@ -6,7 +6,7 @@ from video_engine import actor_director as ad
 from video_engine import qa_score, retention
 
 REPO = Path(__file__).resolve().parents[2]
-WOW = REPO / "storyboards" / "2026-11-21-wow-signal-1977-01-en.json"
+WOW = REPO / "video_engine/tests/fixtures/reference_storyboards" / "2026-11-21-wow-signal-1977-01-en.json"
 
 
 def _sb(texts, cast=None):

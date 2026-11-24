@@ -331,7 +331,7 @@ def render_html(report):
     safe=lambda s:html.escape(str(s if s is not None else "—"))
     t=['<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">']
     t.append('<title>ORYNAX Analytics</title><style>body{background:#111720;color:#eee;font-family:system-ui;margin:auto;max-width:1200px;padding:24px} h1,h2{color:#fff} .muted{color:#9daabc}table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:12px;border-bottom:1px solid #303c4b;text-align:left}section{margin:32px 0}a{color:#9acaff} .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px} .card{border:1px solid #384253;border-radius:12px;padding:20px}small{color:#9daabc}</style></head><body>')
-    t.append('<h1>ORYNAX · Social performance</h1><p class="muted">Last report: '+safe(report["generated_at"])+' · Real metrics only, no simulated data</p>')
+    t.append('<h1>Mayday Atlas · Social performance</h1><p class="muted">Last report: '+safe(report["generated_at"])+' · Real metrics only, no simulated data</p>')
     t.append('<div class="cards">')
     for p,v in report["platforms"].items():
         t.append('<div class="card"><h2>'+safe(p.title())+'</h2><strong>'+safe(v["total_observed_views"])+' views</strong><p>'+safe(v["published_count"])+' posts; '+safe(v["measured_post_count"])+' measured</p><small>Median views: '+safe(v["median_views"])+'</small></div>')

@@ -118,7 +118,7 @@ def test_negative_space_is_only_valid_for_absence_or_unresolved():
 def test_old_lake_bodom_story_remains_private_and_not_edited():
     import json
     from pathlib import Path
-    p=Path(__file__).resolve().parents[2]/"storyboards/2026-11-23-lake-bodom-1960-01-en.json"
+    p=Path(__file__).resolve().parents[2]/"video_engine/tests/fixtures/reference_storyboards/2026-11-23-lake-bodom-1960-01-en.json"
     sb=json.loads(p.read_text(encoding="utf-8"))
     out,r=direct(sb)
     assert r["required"] is False

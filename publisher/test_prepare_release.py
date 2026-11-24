@@ -7,12 +7,12 @@ class ReleaseTest(unittest.TestCase):
           "video":{"width":1080,"height":1920,"duration_s":48.03},
           "disclosure":{"synthetic_media":True},
           "qa":{"checks":[{"name":n,"passed":True} for n in ("resolution","duration","audio_stream","codec_h264")]}}
-        self.editorial={"episode_id":EPISODE,"brand":"ORYNAX","language":"en","editorial_approved":False,
+        self.editorial={"episode_id":EPISODE,"brand":"MAYDAY ATLAS","language":"en","editorial_approved":False,
           "case_name":"Test Case","verified_summary":"This is a factual summary supplied in a vetted editorial brief.",
           "sources":["https://example.org/source"],
           "hooks":{"youtube":"A documented crime from 1958","tiktok":"A mysterious clue 🔎","instagram":"Evidence revealed: one case"},
-          "hashtags":{"youtube":["#TrueCrime","#Shorts"],"tiktok":["#TrueCrimeTok","#Orynax"],
-            "instagram":["#CrimeHistory","#Orynax"]}}
+          "hashtags":{"youtube":["#TrueCrime","#Shorts"],"tiktok":["#TrueCrimeTok","#MaydayAtlas"],
+            "instagram":["#CrimeHistory","#MaydayAtlas"]}}
     def run_release(self, episode=None):
         return prepare(self.manifest,episode or EPISODE,self.editorial)
     def test_release_is_draft(self):

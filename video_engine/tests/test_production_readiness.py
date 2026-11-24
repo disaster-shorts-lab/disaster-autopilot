@@ -56,7 +56,7 @@ def test_lake_bodom_old_visual_plan_cannot_start_new_paid_render():
     import json
     from pathlib import Path
     path = (Path(__file__).resolve().parents[2] /
-            "storyboards/2026-11-23-lake-bodom-1960-01-en.json")
+            "video_engine/tests/fixtures/reference_storyboards/2026-11-23-lake-bodom-1960-01-en.json")
     sb = json.loads(path.read_text(encoding="utf-8"))
     _, report = run(sb)
     assert not report["ready_for_render"]

@@ -8,7 +8,7 @@ from video_engine.shot_pacing import reading_floor
 from video_engine.evidence_narrative_design import compile_render_payload
 
 ROOT=Path(__file__).resolve().parents[2]
-STORY=ROOT / "storyboards/2026-11-24-julia-wallace-audio-led-preflight-en.json"
+STORY=ROOT / "video_engine/tests/fixtures/reference_storyboards/2026-11-24-julia-wallace-audio-led-preflight-en.json"
 
 
 def candidate():

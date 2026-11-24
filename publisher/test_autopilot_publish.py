@@ -8,7 +8,7 @@ class PipelineTests(unittest.TestCase):
   manifest={"episode_id":EP,"status":"succeeded","ready_for_publish":True,"disclosure":{"synthetic_media":True},
     "video":{"width":1080,"height":1920,"duration_s":45},
     "qa":{"checks":[{"name":n,"passed":True} for n in ("resolution","duration","audio_stream","codec_h264")]}}
-  editorial={"episode_id":EP,"brand":"ORYNAX","language":"en","editorial_approved":False,
+  editorial={"episode_id":EP,"brand":"MAYDAY ATLAS","language":"en","editorial_approved":False,
    "case_name":"An important true crime investigation",
    "verified_summary":"A well documented case with publicly accessible source information.",
    "sources":["https://www.fbi.gov/history/cases-and-criminals/db-cooper-hijacking"],
@@ -26,7 +26,7 @@ class PipelineTests(unittest.TestCase):
   manifest={"episode_id":EP,"status":"succeeded","ready_for_publish":True,"subtitles":{"burned":False},
     "disclosure":{"synthetic_media":True},"video":{"width":1080,"height":1920,"duration_s":45},
     "qa":{"checks":[{"name":n,"passed":True} for n in ("resolution","duration","audio_stream","codec_h264")]}}
-  editorial={"episode_id":EP,"brand":"ORYNAX","language":"en","editorial_approved":False,
+  editorial={"episode_id":EP,"brand":"MAYDAY ATLAS","language":"en","editorial_approved":False,
     "case_name":"Historical investigation","verified_summary":"The historical investigation has documented official primary sources.",
     "sources":["https://www.fbi.gov/history/cases-and-criminals/db-cooper-hijacking"],
     "hooks":{"youtube":"An Unsolved Historical Case","tiktok":"A historical investigation","instagram":"The original case file"},

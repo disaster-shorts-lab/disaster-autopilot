@@ -1,6 +1,7 @@
 import React from "react";
 import {AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig} from "remotion";
 import type {Board2DProps} from "./Board2D";
+import {brandLabel} from "./brand";
 
 /**
  * Three sourced observations, deliberately NOT an evidence conspiracy board.
@@ -40,7 +41,7 @@ export const EvidenceTriptych: React.FC<Board2DProps> = props => {
       backgroundImage:"repeating-linear-gradient(0deg, transparent 0 74px, #fff 75px 76px)"}}/>
     <div style={{position:"absolute",left:95,top:138,right:90,
       fontFamily:mono,letterSpacing:5,fontSize:21,opacity:.75}}>
-      ORYNAX / CASE EVIDENCE
+      {brandLabel("EVIDENCE")}
     </div>
     {title && <div style={{position:"absolute",left:92,top:193,width:890,fontFamily:sans,
       fontWeight:900,fontSize:clamp(980/Math.max(title.length*.58,12),32,61),

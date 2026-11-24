@@ -8,7 +8,7 @@ from video_engine import animation_director as anim
 
 SRC = Path(__file__).resolve().parents[1] / "render3d" / "src"
 REPO = Path(__file__).resolve().parents[2]
-ML = REPO / "storyboards" / "2026-11-20-mona-lisa-theft-1911-01-en.json"
+ML = REPO / "video_engine/tests/fixtures/reference_storyboards" / "2026-11-20-mona-lisa-theft-1911-01-en.json"
 
 
 def _plan(sb):
@@ -83,7 +83,7 @@ def test_silhouettes_stay_silhouettes_and_costumes_follow_era_and_role():
 def test_every_storyboard_plans_without_errors_and_people_act():
     import glob
     acted = 0
-    for f in sorted(glob.glob(str(REPO / "storyboards" / "*.json"))):
+    for f in sorted(glob.glob(str(REPO / "video_engine/tests/fixtures/reference_storyboards" / "*.json"))):
         sb = json.loads(Path(f).read_text(encoding="utf-8"))
         if "scenes" not in sb or "narration" not in sb:
             continue
@@ -149,7 +149,7 @@ def test_researched_bodom_walks_survive_active_and_passive_narration():
     # Full requested choreography must survive grammar-based automatic
     # casting and reach real AV3 rig, not just exist in visual_requirements.
     from video_engine.production_contract import verify_delivered_actions
-    f = REPO / "storyboards" / "2026-11-23-lake-bodom-1960-01-en.json"
+    f = REPO / "video_engine/tests/fixtures/reference_storyboards" / "2026-11-23-lake-bodom-1960-01-en.json"
     sb = json.loads(f.read_text(encoding="utf-8"))
     plans, rep = _plan(sb)
     assert not rep.get("av3_errors"), rep.get("av3_errors")

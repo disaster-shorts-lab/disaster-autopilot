@@ -65,7 +65,7 @@ def test_legacy_figures_clamped_and_separated():
 
 
 def test_all_storyboards_respect_rules_after_guard():
-    for p in sorted(Path(__file__).resolve().parents[2].joinpath("storyboards").glob("2026-*.json")):
+    for p in sorted(Path(__file__).resolve().parents[2].joinpath("video_engine/tests/fixtures/reference_storyboards").glob("2026-*.json")):
         sb = json.loads(p.read_text(encoding="utf-8"))
         _plan(sb)
         for sc in sb["scenes"]:

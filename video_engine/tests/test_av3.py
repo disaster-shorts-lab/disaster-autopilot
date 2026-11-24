@@ -13,7 +13,7 @@ REPO = Path(__file__).resolve().parents[2]
 
 
 def _alcatraz():
-    sb = json.loads((REPO / "storyboards" / "2026-11-19-alcatraz-escape-1962-03-en.json").read_text(encoding="utf-8"))
+    sb = json.loads((REPO / "video_engine/tests/fixtures/reference_storyboards" / "2026-11-19-alcatraz-escape-1962-03-en.json").read_text(encoding="utf-8"))
     for sc in sb["scenes"]:
         sc["_text"] = " ".join(g["text"] for g in sb["narration"]["segments"] if g["scene_id"] == sc["scene_id"])
     words = {sc["scene_id"]: [[0.3 * i, w] for i, w in enumerate(sc["_text"].split())] for sc in sb["scenes"]}

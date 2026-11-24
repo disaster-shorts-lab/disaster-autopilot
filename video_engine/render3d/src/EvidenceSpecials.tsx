@@ -1,6 +1,7 @@
 import React from "react";
 import {AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig} from "remotion";
 import type {Board2DProps} from "./Board2D";
+import {BRAND, LABEL_KIND, brandLabel} from "./brand";
 
 const mono = "'DejaVu Sans Mono',monospace";
 const sans = "'DejaVu Sans',sans-serif";
@@ -77,7 +78,7 @@ export const EvidenceMap:React.FC<Board2DProps> = p=>{
         </g>;
       })}
     </svg>
-    <div style={{position:"absolute",bottom:185,left:105,fontFamily:mono,fontSize:24,letterSpacing:3,opacity:.8}}>ORYNAX / CASE {hasRoute?"ROUTE":"LOCATIONS"}</div>
+    <div style={{position:"absolute",bottom:185,left:105,fontFamily:mono,fontSize:24,letterSpacing:3,opacity:.8}}>{brandLabel(hasRoute?"ROUTE":"LOCATIONS")}</div>
   </AbsoluteFill>;
 };
 
@@ -95,7 +96,7 @@ export const EvidenceNewspaper:React.FC<Board2DProps> = p=>{
       padding:"70px 68px",boxSizing:"border-box",border:"4px solid #1e1b18",boxShadow:"0 35px 80px #0009",
       transform:`translateY(${(1-enter)*150+cameraDrift}px) rotate(${v===0?-2:v===1?2:0}deg)`}}>
       <div style={{fontFamily:mono,fontSize:23,letterSpacing:5,borderBottom:"4px solid #2a2520",paddingBottom:25}}>
-        ORYNAX  ·  HISTORICAL CASE SUMMARY</div>
+        {BRAND}  ·  {LABEL_KIND} SUMMARY</div>
       <div style={{fontFamily:"Georgia,serif",fontWeight:900,fontSize:clamp(870/Math.max(title.length*.47,12),44,84),
         lineHeight:1.05,marginTop:35,marginBottom:35,overflowWrap:"anywhere"}}>{title}</div>
       <div style={{height:9,background:"#953a2b",width:230*headlineProgress,marginBottom:45}}/>
