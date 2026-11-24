@@ -16,6 +16,17 @@ Objetivo: 2 vídeos/día al inicio, 3/día cuando el motor sea estable. Sin audi
 ## Marca (24-11-2026)
 - Nombre: **Mayday Atlas**. Google: mayday.atlas.files@gmail.com. YouTube: @MaydayAtlasHQ. TikTok: @mayday.atlas. Instagram: @mayday.atlas.
 
+## Motor de producción (24-11-2026): `cutaway/` — corte transversal 2D
+- **Este es el motor del canal.** `video_engine/` queda como biblioteca heredada (voz, música, alineación Whisper) y no se usa para producir.
+- Episodios: `episodes/<id>.json` (formato y recetas en `cutaway/EPISODE_FORMAT.md`; nombres válidos en `cutaway/spec.json`).
+- Flujo: validar → voz Gemini (respaldo Kokoro) en una sola llamada → tiempos por palabra con Whisper → `cutaway/render` (Remotion, SVG,
+  sin WebGL) → música sintetizada + mezcla −14 LUFS → QA (`cutaway/engine/qa.py`) → `final.mp4`, `contact.jpg`, `manifest.json`.
+- Vista previa barata antes de gastar Actions: `python -m cutaway.engine.preview episodes/<id>.json` (mirar `sheet.jpg`).
+- Subir un episodio a `episodes/` en main dispara `.github/workflows/cutaway-render.yml`; salida en la rama `renders`, `cutaway_out/<id>/`.
+- Pruebas: `python -m pytest cutaway/tests -q` (validan todos los episodios y que spec.json y el renderizador coincidan).
+- Al añadir pose/vehículo/objeto/efecto: dibujarlo en `cutaway/render/src`, añadirlo a `spec.json` y a EPISODE_FORMAT.md.
+- Render ≈6 s por segundo de vídeo en 2 núcleos; un episodio de 60 s ≈ 10 min de Actions en total.
+
 ## Estado de la copia
 - Motor copiado de Astroman12454/YouTube-autopilot (main, 24-11-2026), sin casos, storyboards, aprobaciones ni flujos de ORYNAX.
 - Identidad del canal en `channel.json` (marca, cuentas, hashtags). Python: `video_engine/channel.py` y `publisher/channel_info.py`;

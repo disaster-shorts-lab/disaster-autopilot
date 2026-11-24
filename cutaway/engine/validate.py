@@ -1,0 +1,226 @@
+"""Validación estricta de un episodio (episodes/<id>.json) antes de gastar voz o render.
+
+Devuelve una lista de errores legibles; un episodio solo se produce si la lista está vacía.
+Formato completo: cutaway/EPISODE_FORMAT.md.
+"""
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+
+SPEC = json.loads((Path(__file__).resolve().parents[1] / "spec.json").read_text(encoding="utf-8"))
+LIM = SPEC["limits"]
+ID_RE = re.compile(r"^\d{4}-\d{2}-\d{2}-[a-z0-9-]{3,80}-en$")
+WORD_RE = re.compile(r"[A-Za-z0-9’'$%.,-]+")
+
+
+def words(text: str) -> list[str]:
+    """Mismo troceo que la alineación de subtítulos (text.split())."""
+    return text.split()
+
+
+def _pt(p, where: str, errs: list[str]) -> None:
+    if not (isinstance(p, (list, tuple)) and len(p) == 2 and all(isinstance(x, (int, float)) for x in p)):
+        errs.append(f"{where}: punto inválido {p!r} (se espera [x, y] normalizado)")
+    elif not (-0.3 <= p[0] <= 1.3 and -0.3 <= p[1] <= 1.3):
+        errs.append(f"{where}: punto {p} fuera del mundo (usa valores entre 0 y 1)")
+
+
+def _num_or_pair(v, where: str, errs: list[str]) -> None:
+    if v is None:
+        return
+    if isinstance(v, (int, float)):
+        return
+    if isinstance(v, list) and len(v) == 2 and all(isinstance(x, (int, float)) for x in v):
+        return
+    errs.append(f"{where}: se espera número o [desde, hasta], no {v!r}")
+
+
+def _world(v: dict, where: str, chars: set[str], errs: list[str]) -> None:
+    if v.get("sky", "day") not in SPEC["skies"]:
+        errs.append(f"{where}.sky: '{v.get('sky')}' no existe ({', '.join(SPEC['skies'])})")
+    mats = set(SPEC["materials"])
+    if "ground" in v:
+        g = v["ground"]
+        if not isinstance(g.get("y"), (int, float)):
+            errs.append(f"{where}.ground.y es obligatorio")
+        if g.get("material") not in mats and not str(g.get("material", "")).startswith("#"):
+            errs.append(f"{where}.ground.material '{g.get('material')}' no existe")
+        for i, p in enumerate(g.get("profile") or []):
+            _pt(p, f"{where}.ground.profile[{i}]", errs)
+    if "water" in v:
+        _num_or_pair(v["water"].get("y"), f"{where}.water.y", errs)
+    for i, s in enumerate(v.get("shapes") or []):
+        if s.get("material") not in mats and not str(s.get("material", "")).startswith("#"):
+            errs.append(f"{where}.shapes[{i}].material '{s.get('material')}' no existe")
+        if len(s.get("points") or []) < 3:
+            errs.append(f"{where}.shapes[{i}] necesita al menos 3 puntos")
+        for j, p in enumerate(s.get("points") or []):
+            _pt(p, f"{where}.shapes[{i}].points[{j}]", errs)
+    for i, tn in enumerate(v.get("tunnels") or []):
+        if len(tn.get("points") or []) < 2:
+            errs.append(f"{where}.tunnels[{i}] necesita al menos 2 puntos")
+        for j, p in enumerate(tn.get("points") or []):
+            _pt(p, f"{where}.tunnels[{i}].points[{j}]", errs)
+        if tn.get("material") and tn["material"] not in mats:
+            errs.append(f"{where}.tunnels[{i}].material '{tn['material']}' no existe")
+    if "mountain" in v:
+        if len(v["mountain"].get("points") or []) < 3:
+            errs.append(f"{where}.mountain necesita al menos 3 puntos")
+    if "building" in v:
+        b = v["building"]
+        if not (isinstance(b.get("floors"), int) and 1 <= b["floors"] <= 14):
+            errs.append(f"{where}.building.floors debe ser 1–14")
+    n_tun = len(v.get("tunnels") or [])
+    for i, a in enumerate(v.get("actors") or []):
+        w = f"{where}.actors[{i}]"
+        if a.get("character") not in chars:
+            errs.append(f"{w}.character '{a.get('character')}' no está en characters")
+        if a.get("pose") not in SPEC["poses"]:
+            errs.append(f"{w}.pose '{a.get('pose')}' no existe ({', '.join(SPEC['poses'])})")
+        if not (a.get("at") or a.get("path") or a.get("on_tunnel") is not None):
+            errs.append(f"{w}: indica at, path u on_tunnel")
+        if a.get("on_tunnel") is not None and not (isinstance(a["on_tunnel"], int) and 0 <= a["on_tunnel"] < n_tun):
+            errs.append(f"{w}.on_tunnel={a.get('on_tunnel')} no existe (hay {n_tun} túneles)")
+        if a.get("at"):
+            _pt(a["at"], f"{w}.at", errs)
+        for j, p in enumerate(a.get("path") or []):
+            _pt(p, f"{w}.path[{j}]", errs)
+        pr = a.get("progress")
+        if pr is not None and not (isinstance(pr, list) and len(pr) == 2 and all(0 <= x <= 1 for x in pr)):
+            errs.append(f"{w}.progress debe ser [a, b] entre 0 y 1")
+    for i, vh in enumerate(v.get("vehicles") or []):
+        w = f"{where}.vehicles[{i}]"
+        if vh.get("type") not in SPEC["vehicles"]:
+            errs.append(f"{w}.type '{vh.get('type')}' no existe ({', '.join(SPEC['vehicles'])})")
+        for k in ("x", "y"):
+            if k not in vh:
+                errs.append(f"{w}.{k} es obligatorio")
+            _num_or_pair(vh.get(k), f"{w}.{k}", errs)
+        _num_or_pair(vh.get("tilt"), f"{w}.tilt", errs)
+    for i, p in enumerate(v.get("props") or []):
+        if p.get("type") not in SPEC["props"]:
+            errs.append(f"{where}.props[{i}].type '{p.get('type')}' no existe ({', '.join(SPEC['props'])})")
+        if p.get("at"):
+            _pt(p["at"], f"{where}.props[{i}].at", errs)
+    for i, f in enumerate(v.get("fx") or []):
+        if f.get("type") not in SPEC["fx"]:
+            errs.append(f"{where}.fx[{i}].type '{f.get('type')}' no existe ({', '.join(SPEC['fx'])})")
+    for i, c in enumerate(v.get("callouts") or []):
+        if len(str(c.get("text", ""))) > LIM["callout_chars"] or not c.get("text"):
+            errs.append(f"{where}.callouts[{i}].text vacío o de más de {LIM['callout_chars']} caracteres")
+        _pt(c.get("at"), f"{where}.callouts[{i}].at", errs)
+    cam = v.get("camera") or {}
+    for k in ("from", "to"):
+        if k in cam:
+            c = cam[k]
+            if not all(isinstance(c.get(x), (int, float)) for x in ("x", "y", "zoom")) or not (0.5 <= c.get("zoom", 1) <= 4):
+                errs.append(f"{where}.camera.{k} necesita x, y y zoom (0.5–4)")
+    if cam.get("follow") and cam["follow"] not in chars:
+        errs.append(f"{where}.camera.follow '{cam['follow']}' no es un personaje")
+    for i, h in enumerate(v.get("hud") or []):
+        if not h.get("label") or not isinstance(h.get("from"), (int, float)) or not isinstance(h.get("to"), (int, float)):
+            errs.append(f"{where}.hud[{i}] necesita label, from y to numéricos")
+
+
+def _map(v: dict, where: str, errs: list[str]) -> None:
+    bb = v.get("bbox")
+    if bb is not None and not (isinstance(bb, list) and len(bb) == 4 and bb[0] < bb[2] and bb[1] < bb[3]):
+        errs.append(f"{where}.bbox debe ser [lon0, lat0, lon1, lat1] con lon0<lon1 y lat0<lat1")
+    for i, p in enumerate(v.get("points") or []):
+        if not (-180 <= p.get("lon", 999) <= 180 and -90 <= p.get("lat", 999) <= 90):
+            errs.append(f"{where}.points[{i}] lon/lat fuera de rango")
+    r = v.get("route")
+    if r and (len(r.get("coords") or []) < 2):
+        errs.append(f"{where}.route necesita al menos 2 coordenadas")
+    if r and r.get("vehicle") and r["vehicle"] not in SPEC["vehicles"]:
+        errs.append(f"{where}.route.vehicle '{r['vehicle']}' no existe")
+
+
+def _card(v: dict, where: str, errs: list[str]) -> None:
+    if v.get("style") not in SPEC["card_styles"]:
+        errs.append(f"{where}.style '{v.get('style')}' no existe ({', '.join(SPEC['card_styles'])})")
+    if v.get("style") in ("timeline", "list", "compare") and not v.get("items"):
+        errs.append(f"{where}: el estilo {v.get('style')} necesita items")
+    if v.get("style") == "stat" and v.get("value") in (None, ""):
+        errs.append(f"{where}: el estilo stat necesita value")
+    for i, it in enumerate(v.get("items") or []):
+        if len(str(it.get("label", ""))) > LIM["card_label_chars"]:
+            errs.append(f"{where}.items[{i}].label supera {LIM['card_label_chars']} caracteres")
+    if len(v.get("items") or []) > 5:
+        errs.append(f"{where}: máximo 5 items")
+
+
+def validate(ep: dict) -> list[str]:
+    errs: list[str] = []
+    for k in ("episode_id", "title", "scenes", "sources", "claims", "characters"):
+        if k not in ep:
+            errs.append(f"falta el campo obligatorio '{k}'")
+    if errs:
+        return errs
+    if not ID_RE.match(ep["episode_id"]):
+        errs.append("episode_id debe ser AAAA-MM-DD-slug-en (minúsculas y guiones)")
+    if ep.get("music", "dread") not in SPEC["music"]:
+        errs.append(f"music '{ep.get('music')}' no existe ({', '.join(SPEC['music'])})")
+    src = {s.get("id") for s in ep["sources"]}
+    for s in ep["sources"]:
+        if not str(s.get("url", "")).startswith("https://"):
+            errs.append(f"fuente {s.get('id')}: url https obligatoria")
+    claims = {}
+    for c in ep["claims"]:
+        claims[c.get("id")] = c
+        if not c.get("source_ids") or not set(c["source_ids"]) <= src:
+            errs.append(f"afirmación {c.get('id')}: source_ids vacío o con fuentes inexistentes")
+    chars = set()
+    for c in ep["characters"]:
+        chars.add(c.get("id"))
+        if not re.match(r"^#[0-9a-fA-F]{6}$", str(c.get("color", ""))):
+            errs.append(f"personaje {c.get('id')}: color debe ser #RRGGBB")
+    scenes = ep["scenes"]
+    if not 2 <= len(scenes) <= LIM["max_scenes"]:
+        errs.append(f"entre 2 y {LIM['max_scenes']} escenas (hay {len(scenes)})")
+    ids = [s.get("id") for s in scenes]
+    if len(set(ids)) != len(ids):
+        errs.append("ids de escena repetidos")
+    total = 0
+    for i, s in enumerate(scenes):
+        where = f"scenes[{i}] ({s.get('id')})"
+        ws = words(s.get("narration", ""))
+        n = len(ws)
+        bad = [w for w in ws if not WORD_RE.search(w) or not re.search(r"[A-Za-z0-9]", w)]
+        if bad:
+            errs.append(f"{where}: tokens sin letras {bad} (no uses guiones o símbolos sueltos)")
+        total += n
+        if n < LIM["min_scene_words"] or n > LIM["max_scene_words"]:
+            errs.append(f"{where}: narración de {n} palabras (entre {LIM['min_scene_words']} y {LIM['max_scene_words']})")
+        if i == 0 and n > LIM["hook_max_words"]:
+            errs.append(f"{where}: el gancho tiene {n} palabras (máximo {LIM['hook_max_words']})")
+        if not s.get("framing"):
+            cids = s.get("claim_ids") or []
+            if not cids:
+                errs.append(f"{where}: sin claim_ids (marca \"framing\": true solo si no afirma ningún hecho)")
+            for c in cids:
+                if c not in claims:
+                    errs.append(f"{where}: claim '{c}' no existe")
+        v = s.get("visual") or {}
+        kind = v.get("kind")
+        if kind not in SPEC["visual_kinds"]:
+            errs.append(f"{where}.visual.kind '{kind}' no existe ({', '.join(SPEC['visual_kinds'])})")
+        elif kind == "world":
+            _world(v, f"{where}.visual", chars, errs)
+        elif kind == "map":
+            _map(v, f"{where}.visual", errs)
+        else:
+            _card(v, f"{where}.visual", errs)
+    if not LIM["min_words"] <= total <= LIM["max_words"]:
+        errs.append(f"narración total de {total} palabras (entre {LIM['min_words']} y {LIM['max_words']})")
+    return errs
+
+
+def load_and_validate(path: Path) -> dict:
+    ep = json.loads(Path(path).read_text(encoding="utf-8"))
+    errs = validate(ep)
+    if errs:
+        raise ValueError("Episodio inválido:\n- " + "\n- ".join(errs))
+    return ep

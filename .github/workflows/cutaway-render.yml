@@ -1,0 +1,112 @@
+name: Mayday Atlas - Render episodes
+
+# Renderiza episodios del motor de corte transversal (cutaway/).
+# - Al subir episodios nuevos o cambiados a episodes/ en main.
+# - A mano: Actions → "Mayday Atlas - Render episodes" → Run workflow (un episodio concreto).
+# Los MP4 se guardan en la rama "renders" (cutaway_out/<episodio>/). No publica en redes.
+on:
+  push:
+    branches: [main]
+    paths: ['episodes/**.json']
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "Ruta del episodio (p. ej. episodes/2026-11-25-tham-luang-cave-01-en.json)"
+        required: true
+      voice:
+        description: "Voz: auto (Gemini y, si falla, Kokoro) | gemini | kokoro"
+        default: auto
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cutaway-render
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Episodios a renderizar
+        id: pick
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "list=${{ inputs.episode }}" >> "$GITHUB_OUTPUT"
+          else
+            L=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'episodes/*.json' | tr '\n' ' ')
+            echo "list=$L" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: cutaway/requirements.txt
+
+      - name: FFmpeg
+        run: |
+          sudo rm -f /var/lib/man-db/auto-update
+          sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends ffmpeg
+
+      - name: Dependencias Python
+        run: pip install -r cutaway/requirements.txt
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: cutaway/render/package-lock.json
+
+      - name: Dependencias del render
+        working-directory: cutaway/render
+        run: |
+          npm ci --no-audit --no-fund
+          npx remotion browser ensure
+
+      - name: Caché de modelos (Whisper y Kokoro)
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/huggingface
+            ~/.cache/orynax/models
+          key: models-v1
+
+      - name: Pruebas del motor
+        run: python -m pytest cutaway/tests -q
+
+      - name: Render
+        run: |
+          set -e
+          mkdir -p /tmp/pub
+          for EP in ${{ steps.pick.outputs.list }}; do
+            ID=$(basename "$EP" .json)
+            echo "::group::$ID"
+            python -m cutaway.engine.run "$EP" --voice "${{ inputs.voice || 'auto' }}" --out "/tmp/pub/$ID" || echo "::warning::$ID no pasó el control técnico (ver manifest.json)"
+            rm -f /tmp/pub/$ID/voice.wav /tmp/pub/$ID/music.wav
+            echo "::endgroup::"
+          done
+
+      - name: Guardar en la rama renders
+        run: |
+          [ -n "$(ls -A /tmp/pub 2>/dev/null)" ] || { echo "nada que guardar"; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin renders --depth=1 || true
+          if git rev-parse --verify origin/renders >/dev/null 2>&1; then git checkout -B renders origin/renders; else git checkout --orphan renders && git rm -rfq . ; fi
+          mkdir -p cutaway_out
+          for D in /tmp/pub/*; do ID=$(basename "$D"); rm -rf "cutaway_out/$ID"; cp -r "$D" "cutaway_out/$ID"; done
+          git add cutaway_out
+          git commit -qm "render: $(ls /tmp/pub | tr '\n' ' ')" || exit 0
+          git push -q origin renders
+          for D in /tmp/pub/*; do ID=$(basename "$D")
+            echo "- [$ID](https://github.com/${{ github.repository }}/blob/renders/cutaway_out/$ID/final.mp4) · [hoja de contacto](https://github.com/${{ github.repository }}/blob/renders/cutaway_out/$ID/contact.jpg)" >> "$GITHUB_STEP_SUMMARY"
+          done

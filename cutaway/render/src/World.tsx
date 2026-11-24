@@ -1,0 +1,307 @@
+import React from "react";
+import { staticFile } from "remotion";
+import { noise2D } from "@remotion/noise";
+import { Figure, POSES, isCyclic } from "./Figure";
+import { Prop } from "./Props";
+import { FIRE_AT, Fire, Smoke, Vehicle, VEHICLE_LEN } from "./Vehicles";
+import { Character, Pt, WorldVisual, ActorSpec } from "./types";
+import { EASE, MAT_COLOR, SKY, along, anim, clamp, lerp, polyPath, rand, smoothPath } from "./util";
+
+export const SW = 1080, SH = 1920;
+const TEX = ["rock", "rock_tan", "earth", "sand", "snow", "ice", "concrete", "metal", "wood", "grass", "seabed"];
+const fill = (uid: string, m: string) => (TEX.includes(m) ? `url(#${uid}-${m})` : m.startsWith("#") ? m : MAT_COLOR[m] ?? "#555");
+
+const PRONE = new Set(["crawl", "struggle", "swim", "dive", "lie"]);
+const SPEED: Record<string, number> = { walk: 1.1, run: 1.9, crawl: 0.55, struggle: 1.6, swim: 0.7, dive: 0.9, climb: 0.45, wave: 1.1, carry: 0.9 };
+
+export interface ActorState { x: number; y: number; angle: number; facing: 1 | -1; visible: boolean }
+
+/** Altura (px) de la superficie más alta bajo x: ladera de montaña, perfil del terreno o suelo plano. null si no hay. */
+export function surfaceY(v: WorldVisual, x: number, W: number, H: number): number | null {
+  const ys: number[] = [];
+  const onPoly = (pts: Pt[]) => {
+    for (let i = 1; i < pts.length; i++) {
+      const [a, b] = [pts[i - 1], pts[i]];
+      if ((x >= a[0] * W && x <= b[0] * W) || (x <= a[0] * W && x >= b[0] * W)) {
+        const f = b[0] === a[0] ? 0 : (x - a[0] * W) / ((b[0] - a[0]) * W);
+        ys.push(lerp(a[1], b[1], f) * H);
+      }
+    }
+  };
+  if (v.mountain) onPoly(v.mountain.points);
+  if (v.ground?.profile) onPoly(v.ground.profile); else if (v.ground) ys.push(v.ground.y * H);
+  return ys.length ? Math.min(...ys) : null;
+}
+
+const FLOATING = new Set(["swim", "dive", "float", "fall", "hang"]);
+
+/** Recorrido por el suelo de un túnel: la línea central desplazada hacia abajo media anchura. */
+export function tunnelFloor(v: WorldVisual, idx: number, W: number, H: number): Pt[] | null {
+  const tn = (v.tunnels ?? [])[idx]; if (!tn) return null;
+  const off = ((tn.width ?? 90) / 2 - 6) / H;
+  return tn.points.map((p) => [p[0], p[1] + off] as Pt);
+}
+
+export function actorState(a: ActorSpec, t: number, dur: number, W: number, H: number, v?: WorldVisual): ActorState {
+  const appear = a.appear ?? 0;
+  const visible = t >= appear;
+  const snap = v && (a.snap ?? !FLOATING.has(a.pose));
+  let path = a.path;
+  if (!path && !a.at && v && a.on_tunnel !== undefined) path = tunnelFloor(v, a.on_tunnel, W, H) ?? undefined;
+  if (a.at && v && a.on_tunnel !== undefined) {                 // x fija sobre el suelo del túnel
+    const fl = tunnelFloor(v, a.on_tunnel, W, H);
+    if (fl) {
+      for (let i = 1; i < fl.length; i++) {
+        const [p, q] = [fl[i - 1], fl[i]];
+        if ((a.at[0] - p[0]) * (a.at[0] - q[0]) <= 0 && q[0] !== p[0]) {
+          const y = lerp(p[1], q[1], (a.at[0] - p[0]) / (q[0] - p[0])) * H;
+          return { x: a.at[0] * W, y, angle: Math.atan2((q[1] - p[1]) * H, (q[0] - p[0]) * W) * 180 / Math.PI * (a.facing === "left" ? -1 : 1), facing: a.facing === "left" ? -1 : 1, visible };
+        }
+      }
+    }
+  }
+  if (path && path.length > 1) {
+    // en exteriores sin túneles, el recorrido se pega a la ladera o al suelo
+    const pts = path.map((p) => [p[0] * W, p[1] * H] as Pt).map((p) => {
+      if (!snap || !v || a.on_tunnel !== undefined || v.tunnels?.length) return p;
+      const s = surfaceY(v, p[0], W, H); return s !== null ? [p[0], s] as Pt : p;
+    });
+    const [p0, p1] = a.progress ?? [0, 1];
+    const f = lerp(p0, p1, EASE.inOut(clamp((t - appear) / Math.max(0.1, dur - appear))));
+    const { p, angle } = along(pts, f);
+    const dx = pts[pts.length - 1][0] - pts[0][0];
+    const facing: 1 | -1 = a.facing === "left" ? -1 : a.facing === "right" ? 1 : (p1 >= p0 ? (dx >= 0 ? 1 : -1) : (dx >= 0 ? -1 : 1));
+    const ang = facing === 1 ? angle : 180 - angle;
+    return { x: p[0], y: p[1], angle: ((ang + 540) % 360) - 180, facing, visible };
+  }
+  const at = a.at ?? [0.5, 0.5];
+  let y = at[1] * H;
+  if (snap && v && !(v.tunnels?.length)) { const s = surfaceY(v, at[0] * W, W, H); if (s !== null) y = s; }
+  return { x: at[0] * W, y, angle: 0, facing: a.facing === "left" ? -1 : 1, visible };
+}
+
+const Clouds: React.FC<{ W: number; top: number; t: number; dark: boolean; uid: string }> = ({ W, top, t, dark }) => (
+  <g opacity={dark ? 0.9 : 0.75}>{[...Array(6)].map((_, i) => {
+    const x = ((rand(i) * W * 1.4 + t * (8 + i * 3)) % (W * 1.4)) - W * 0.2;
+    const y = top + rand(i + 7) * 260;
+    const s = 0.7 + rand(i + 3) * 0.8;
+    const c = dark ? "#262c33" : "#f4f7fa";
+    return <g key={i} transform={`translate(${x},${y}) scale(${s})`}><ellipse cx={0} cy={0} rx={110} ry={40} fill={c} /><ellipse cx={-60} cy={10} rx={70} ry={30} fill={c} /><ellipse cx={50} cy={-18} rx={70} ry={42} fill={c} /></g>;
+  })}</g>
+);
+
+export const World: React.FC<{ v: WorldVisual; t: number; dur: number; uid: string; chars: Record<string, Character> }> = ({ v, t, dur, uid, chars }) => {
+  const W = SW, H = Math.round(SW * (v.aspect ?? SH / SW));
+  const u = clamp(t / Math.max(0.01, dur));
+  const sky = v.sky ?? "day";
+  const night = sky === "night" || sky === "storm";
+  const groundY = v.ground ? v.ground.y * H : H;
+  const waterY = v.water ? anim(v.water.y, u, 0.5) * H : null;
+
+  // ---------------------------------------------------------------- cámara
+  const actors = (v.actors ?? []).map((a, i) => ({ a, s: actorState(a, t, dur, W, H, v), i }));
+  const cam = v.camera ?? {};
+  const e = EASE[cam.ease ?? "inOut"](u);
+  const from = cam.from ?? cam.to ?? { x: 0.5, y: H > SH ? 0.25 : 0.5, zoom: 1 };
+  const to = cam.to ?? from;
+  let cx = lerp(from.x, to.x, e) * W, cy = lerp(from.y, to.y, e) * H;
+  const zoom = lerp(from.zoom, to.zoom, e);
+  if (cam.follow) {
+    const f = actors.find((x) => x.a.character === cam.follow);
+    if (f) { cx = f.s.x; cy = f.s.y - 60; }
+  }
+  const hw = SW / 2 / zoom, hh = SH / 2 / zoom;
+  cx = W >= 2 * hw ? clamp(cx, hw, W - hw) : W / 2;
+  cy = H >= 2 * hh ? clamp(cy, hh, H - hh) : H / 2;
+  const shakeFx = (v.fx ?? []).filter((f) => f.type === "shake" && t >= (f.start ?? 0) && t <= (f.end ?? dur));
+  const shake = (cam.shake ?? 0) + shakeFx.reduce((s, f) => s + (f.intensity ?? 1) * 10, 0);
+  const sx = shake * noise2D("sx" + uid, t * 9, 0), sy = shake * noise2D("sy" + uid, 0, t * 9);
+  const camT = `translate(${SW / 2 + sx},${SH / 2 + sy}) scale(${zoom}) translate(${-cx},${-cy})`;
+
+  // ---------------------------------------------------------------- capas
+  const [skyTop, skyBot] = SKY[sky] ?? SKY.day;
+  const tunnelPaths = (v.tunnels ?? []).map((tn) => ({ d: tn.smooth === false ? polyPath(tn.points.map((p) => [p[0] * W, p[1] * H] as Pt), false) : smoothPath(tn.points.map((p) => [p[0] * W, p[1] * H] as Pt)), w: tn.width ?? 90, m: tn.material ?? "rock_tan", pts: tn.points }));
+  const groundPoly = v.ground?.profile ? polyPath([...v.ground.profile.map((p) => [p[0] * W, p[1] * H] as Pt), [W + 20, H + 20], [-20, H + 20]]) : `M -20 ${groundY} L ${W + 20} ${groundY} L ${W + 20} ${H + 20} L -20 ${H + 20} Z`;
+  const vehicles = v.vehicles ?? [];
+  const lit = night || sky === "dusk";
+
+  const building = v.building ? (() => {
+    const b = v.building!; const bw = b.w * W, fh = 120, bx = b.x * W - bw / 2, by = b.y * H;
+    const tilt = anim(b.tilt, u, 0);
+    const c = b.collapse ? clamp((t - b.collapse[0]) / Math.max(0.1, b.collapse[1] - b.collapse[0])) : 0;
+    return (
+      <g transform={`rotate(${tilt},${bx + bw / 2},${by})`}>
+        {[...Array(b.floors)].map((_, i) => {
+          const fy = by - (i + 1) * fh + c * i * fh * 0.82 * EASE.in(c);
+          const rot = c * (rand(i + 5) - 0.5) * 10;
+          const dmg = (b.damage ?? []).includes(i + 1);
+          return <g key={i} transform={`rotate(${rot},${bx + bw / 2},${fy + fh})`}>
+            <rect x={bx} y={fy} width={bw} height={fh} fill={fill(uid, "concrete")} stroke="#121418" strokeWidth={5} />
+            <rect x={bx + 14} y={fy + 14} width={bw - 28} height={fh - 30} fill={dmg ? "#3a2018" : night ? "#2c2a24" : "#d8d2c2"} />
+            {[...Array(Math.max(1, Math.floor(bw / 120)))].map((__, k) => <rect key={k} x={bx + 30 + k * 120} y={fy + 32} width={60} height={46} fill={night ? (rand(i * 9 + k) > 0.4 ? "#ffd98a" : "#1d2028") : "#9ab6c8"} stroke="#121418" strokeWidth={3} />)}
+            <rect x={bx} y={fy + fh - 16} width={bw} height={16} fill="#6a6864" />
+            {dmg ? <><Fire x={bx + bw * 0.5} y={fy + fh - 16} t={t + i} size={1.2} /><Smoke x={bx + bw * 0.6} y={fy} t={t + i} seed={i} /></> : null}
+          </g>;
+        })}
+        {c > 0 && c < 1 ? <Smoke x={bx + bw / 2} y={by - 40} t={t} seed={9} dark={false} spread={2.2} /> : null}
+      </g>
+    );
+  })() : null;
+
+  const mountain = v.mountain ? (() => {
+    const pts = v.mountain!.points.map((p) => [p[0] * W, p[1] * H] as Pt);
+    const d = polyPath([...pts, [W + 20, H + 20], [-20, H + 20]]);
+    const sl = (v.mountain!.snowline ?? 0.35) * H;
+    return <g>
+      <path d={d} fill={fill(uid, "rock")} stroke="#121418" strokeWidth={5} />
+      <clipPath id={`${uid}-snow`}><rect x={-20} y={-20} width={W + 40} height={sl + 20} /></clipPath>
+      <path d={d} fill={fill(uid, "snow")} clipPath={`url(#${uid}-snow)`} />
+    </g>;
+  })() : null;
+
+  const water = v.water && waterY !== null ? (() => {
+    const wv = v.water!;
+    const color = wv.color ?? "#2a7bb0";
+    const wave = (amp: number, ph: number) => {
+      let d = `M -20 ${waterY}`;
+      for (let x = -20; x <= W + 20; x += 30) d += ` L ${x} ${waterY + amp * Math.sin(x / 70 + t * 2 + ph)}`;
+      return d;
+    };
+    const big = (v.fx ?? []).some((f) => f.type === "waves") ? 22 : 7;
+    const body = `${wave(big, 0)} L ${W + 20} ${H + 20} L -20 ${H + 20} Z`;
+    return <g>
+      <defs><linearGradient id={`${uid}-wg`} x1="0" y1={waterY} x2="0" y2={H} gradientUnits="userSpaceOnUse">
+        <stop offset="0" stopColor={color} stopOpacity={0.78} /><stop offset="1" stopColor="#04121e" stopOpacity={wv.depth_fog === false ? 0.78 : 0.95} /></linearGradient></defs>
+      {wv.inTunnelsOnly ? <>
+        <mask id={`${uid}-wm`}><rect x={-20} y={-20} width={W + 40} height={H + 40} fill="black" />
+          {tunnelPaths.map((p, i) => <path key={i} d={p.d} stroke="white" strokeWidth={p.w} fill="none" strokeLinecap="round" strokeLinejoin="round" />)}
+          <rect x={-20} y={-20} width={W + 40} height={waterY + 20} fill="black" />
+          {wv.x ? <><rect x={-W} y={-20} width={W + wv.x[0] * W} height={H + 40} fill="black" /><rect x={wv.x[1] * W} y={-20} width={W * 2} height={H + 40} fill="black" /></> : null}</mask>
+        <rect x={-20} y={waterY} width={W + 40} height={H - waterY + 20} fill={`url(#${uid}-wg)`} mask={`url(#${uid}-wm)`} />
+      </> : <>
+        <path d={body} fill={`url(#${uid}-wg)`} />
+        {!night ? [...Array(5)].map((_, i) => <path key={i} d={`M ${120 + i * 210 + Math.sin(t + i) * 30} ${waterY} l 60 0 l ${120 + i * 20} ${Math.min(900, H - waterY)} l -140 0 Z`} fill="#bfe6ff" opacity={0.06} />) : null}
+        <path d={wave(big, 0)} fill="none" stroke="#e6f6ff" strokeWidth={5} opacity={0.9} />
+      </>}
+    </g>;
+  })() : null;
+
+  const supports = v.supports ? tunnelPaths.flatMap((tp, k) => {
+    const pts = tp.pts.map((p) => [p[0] * W, p[1] * H] as Pt);
+    const out: React.ReactNode[] = [];
+    for (let f = 0.06; f < 0.97; f += 0.12) {
+      const { p, angle } = along(pts, f);
+      out.push(<g key={`${k}-${f}`} transform={`translate(${p[0]},${p[1]}) rotate(${angle + 90})`}>
+        <rect x={-tp.w / 2} y={-8} width={tp.w} height={16} fill={fill(uid, "wood")} stroke="#121418" strokeWidth={3} />
+      </g>);
+    }
+    return out;
+  }) : [];
+
+  const fxAt = (v.fx ?? []).filter((f) => t >= (f.start ?? 0) && t <= (f.end ?? dur + 1));
+
+  return (
+    <svg width={SW} height={SH} viewBox={`0 0 ${SW} ${SH}`} style={{ position: "absolute", inset: 0 }}>
+      <defs>
+        {TEX.map((m) => <pattern key={m} id={`${uid}-${m}`} patternUnits="userSpaceOnUse" width={512} height={512}>
+          <image href={staticFile(`textures/${m}.png`)} width={512} height={512} /></pattern>)}
+        <linearGradient id={`${uid}-sky`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={skyTop} /><stop offset="1" stopColor={skyBot} /></linearGradient>
+      </defs>
+      <rect width={SW} height={SH} fill={skyTop} />
+      <g transform={camT}>
+        <rect x={-W} y={-H} width={W * 3} height={(v.ground ? groundY : H) + H} fill={`url(#${uid}-sky)`} />
+        {sky === "night" ? [...Array(60)].map((_, i) => <circle key={i} cx={rand(i) * W} cy={rand(i + 99) * Math.max(200, (v.ground ? groundY : waterY ?? H) - 40)} r={1 + rand(i + 7) * 2} fill="#fff" opacity={0.3 + 0.5 * rand(i + 3)} />) : null}
+        {sky !== "none" ? <Clouds W={W} top={60} t={t} dark={sky === "storm" || sky === "overcast" || sky === "night"} uid={uid} /> : null}
+        {mountain}
+        {v.ground ? <path d={groundPoly} fill={fill(uid, v.ground.material)} stroke="#121418" strokeWidth={5} /> : null}
+        {v.seabed ? <path d={`M -20 ${v.seabed.y * H} Q ${W * 0.3} ${v.seabed.y * H - 40} ${W * 0.6} ${v.seabed.y * H + 10} T ${W + 20} ${v.seabed.y * H - 20} L ${W + 20} ${H + 20} L -20 ${H + 20} Z`} fill={fill(uid, v.seabed.material ?? "seabed")} stroke="#121418" strokeWidth={5} /> : null}
+        {(v.shapes ?? []).map((s, i) => <path key={i} d={polyPath(s.points.map((p) => [p[0] * W, p[1] * H] as Pt))} fill={fill(uid, s.material)} opacity={s.opacity ?? 1} stroke={s.outline === false ? "none" : "#121418"} strokeWidth={5} />)}
+        {tunnelPaths.map((p, i) => <path key={`o${i}`} d={p.d} stroke="#0e0f12" strokeWidth={p.w + 16} fill="none" strokeLinecap="round" strokeLinejoin="round" />)}
+        {tunnelPaths.map((p, i) => <path key={`i${i}`} d={p.d} stroke={fill(uid, p.m)} strokeWidth={p.w} fill="none" strokeLinecap="round" strokeLinejoin="round" />)}
+        {tunnelPaths.map((p, i) => <path key={`d${i}`} d={p.d} stroke="#000" strokeOpacity={v.ground && p.m === v.ground.material ? 0.45 : 0.12} strokeWidth={p.w} fill="none" strokeLinecap="round" strokeLinejoin="round" />)}
+        {tunnelPaths.map((p, i) => <path key={`s${i}`} d={p.d} stroke="#000" strokeOpacity={0.22} strokeWidth={p.w * 0.35} fill="none" strokeLinecap="round" strokeLinejoin="round" transform="translate(0,-6)" />)}
+        {supports}
+        {building}
+        {vehicles.map((vh, i) => {
+          const x = anim(vh.x, u, 0.5) * W, y = anim(vh.y, u, 0.5) * H, tilt = anim(vh.tilt, u, 0);
+          const f = vh.facing === "left" ? -1 : 1, s = vh.scale ?? 1;
+          const tail = -(VEHICLE_LEN[vh.type] ?? 400) * 0.45 * s * f;
+          return <g key={i}>
+            {vh.smoke ? <Smoke x={x + tail} y={y} t={t} seed={i} /> : null}
+            <g transform={`translate(${x},${y}) rotate(${tilt * f}) scale(${f * s},${s})`}><Vehicle v={vh} t={t} lit={lit || !!vh.lights} /></g>
+            {vh.fire ? (() => { const [fx, fy] = FIRE_AT[vh.type] ?? [0, 0]; const r = tilt * f * Math.PI / 180;
+              const lx = fx * s * f, ly = fy * s; return <Fire x={x + lx * Math.cos(r) - ly * Math.sin(r)} y={y + lx * Math.sin(r) + ly * Math.cos(r)} t={t} size={s} />; })() : null}
+          </g>;
+        })}
+        {water}
+        {(v.props ?? []).map((p, i) => {
+          const at = p.at ?? [0.5, 0.5];
+          const ground = (p.snap ?? !["rope", "pipe", "beam", "lamp", "life_ring"].includes(p.type)) && !(v.tunnels?.length) ? surfaceY(v, at[0] * W, W, H) : null;
+          const y = p.fall ? lerp(p.fall[0], p.fall[1], EASE.in(u)) * H : ground ?? at[1] * H;
+          const to = p.to ? [p.to[0] * W - at[0] * W, p.to[1] * H - y] : [0, 0];
+          return <g key={i} transform={`translate(${at[0] * W},${y}) rotate(${p.rotate ?? 0}) scale(${p.scale ?? 1})`}><Prop p={p} t={t} dx={to[0] / (p.scale ?? 1)} dy={to[1] / (p.scale ?? 1)} /></g>;
+        })}
+        {actors.filter((x) => x.s.visible).map(({ a, s, i }) => {
+          const ch = chars[a.character] ?? { id: a.character, color: "#2f6bff" };
+          const speed = a.speed ?? SPEED[a.pose] ?? 1;
+          const posef = POSES[a.pose] ?? POSES.stand;
+          const pose = posef(isCyclic(a.pose) ? (t * speed + i * 0.37) % 1 : 0, t + i);
+          const jx = pose.jitter ? pose.jitter * noise2D("j" + i, t * 14, 0) : 0;
+          const rot = (PRONE.has(a.pose) ? s.angle : 0) + (a.rotate ?? 0);
+          const sc = (a.scale ?? 1) * 0.92;
+          return <g key={i} transform={`translate(${s.x + jx},${s.y}) rotate(${rot * s.facing})`}>
+            {a.bubbles || a.pose === "dive" ? [...Array(6)].map((_, k) => { const l = (t * 0.7 + k / 6) % 1; return <circle key={k} cx={s.facing * (40 + Math.sin(l * 9 + k) * 10)} cy={-60 - l * 260} r={4 + l * 6} fill="none" stroke="#dff4ff" strokeWidth={2.5} opacity={1 - l} />; }) : null}
+            <Figure pose={pose} color={ch.color} style={ch.style} scale={sc} facing={s.facing} lamp={a.lamp} tank={a.tank || a.pose === "dive"} uid={`${uid}-${i}`} />
+          </g>;
+        })}
+        {fxAt.map((f, i) => {
+          const at = f.at ?? [0.5, 0.5]; const x = at[0] * W, y = at[1] * H; const k = f.intensity ?? 1;
+          switch (f.type) {
+            case "smoke": return <Smoke key={i} x={x} y={y} t={t} seed={i} spread={k} />;
+            case "fire": return <Fire key={i} x={x} y={y} t={t} size={k} />;
+            case "explosion": { const l = clamp((t - (f.start ?? 0)) / 1.2); return <g key={i}><circle cx={x} cy={y} r={40 + l * 320 * k} fill="#ffcf5a" opacity={0.85 * (1 - l)} /><circle cx={x} cy={y} r={20 + l * 200 * k} fill="#fff4c8" opacity={1 - l} /><Smoke x={x} y={y} t={t} seed={i} spread={2 * k} /></g>; }
+            case "bubbles": return <g key={i}>{[...Array(14)].map((_, j) => { const l = (t * 0.5 + j / 14) % 1; return <circle key={j} cx={x + (rand(j) - 0.5) * 120 + Math.sin(l * 8 + j) * 12} cy={y - l * 500} r={3 + rand(j + 4) * 8} fill="none" stroke="#dff4ff" strokeWidth={2.5} opacity={1 - l} />; })}</g>;
+            case "sparks": return <g key={i}>{[...Array(16)].map((_, j) => { const l = (t * 1.4 + j / 16) % 1; const a = rand(j) * Math.PI * 2; return <circle key={j} cx={x + Math.cos(a) * l * 160} cy={y + Math.sin(a) * l * 160 + l * l * 120} r={3} fill="#ffd23a" opacity={1 - l} />; })}</g>;
+            case "spotlight": return <circle key={i} cx={x} cy={y} r={(f.radius ?? 0.2) * W} fill="#fff6c8" opacity={0.18 * k} style={{ mixBlendMode: "screen" }} />;
+            case "dust": return <g key={i}>{[...Array(20)].map((_, j) => <circle key={j} cx={x + (rand(j) - 0.5) * 400 + Math.sin(t + j) * 20} cy={y + (rand(j + 9) - 0.5) * 300 - t * 10} r={2 + rand(j + 2) * 3} fill="#d8cdb8" opacity={0.5} />)}</g>;
+            default: return null;
+          }
+        })}
+        {(v.callouts ?? []).filter((c) => t >= (c.start ?? 0)).map((c, i) => {
+          const x = c.at[0] * W, y = c.at[1] * H; const side = c.side ?? "up";
+          const [dx, dy] = side === "up" ? [0, -150] : side === "down" ? [0, 150] : side === "left" ? [-220, -90] : [220, -90];
+          const l = clamp((t - (c.start ?? 0)) / 0.35); const z = 1 / zoom;
+          return <g key={i} opacity={l}>
+            <line x1={x} y1={y} x2={x + dx * l} y2={y + dy * l} stroke={c.color ?? "#ff3b30"} strokeWidth={6 * z} strokeLinecap="round" />
+            <circle cx={x} cy={y} r={10 * z} fill={c.color ?? "#ff3b30"} />
+            <g transform={`translate(${x + dx},${y + dy}) scale(${z})`}>
+              <text x={0} y={0} textAnchor="middle" dominantBaseline="middle" fontFamily="Montserrat" fontWeight={900} fontSize={44} fill="#fff" stroke="#000" strokeWidth={10} paintOrder="stroke">{c.text}</text>
+            </g>
+          </g>;
+        })}
+        {actors.filter((x) => x.s.visible && x.a.label).map(({ a, s, i }) => {
+          const ch = chars[a.character]; const txt = typeof a.label === "string" ? a.label : ch?.label ?? a.character;
+          const prone = PRONE.has(a.pose); const z = 1 / zoom;
+          return <g key={`l${i}`} transform={`translate(${s.x},${s.y - (prone ? 120 : 260) * (a.scale ?? 1)}) scale(${z})`}>
+            <line x1={0} y1={14} x2={0} y2={48} stroke="#fff" strokeWidth={4} />
+            <text x={0} y={0} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={38} fill="#fff" stroke="#000" strokeWidth={9} paintOrder="stroke">{txt.toUpperCase()}</text>
+          </g>;
+        })}
+      </g>
+      {/* efectos en pantalla */}
+      {fxAt.map((f, i) => {
+        const k = f.intensity ?? 1;
+        switch (f.type) {
+          case "rain": return <g key={i} opacity={0.55}>{[...Array(Math.round(90 * k))].map((_, j) => { const x = rand(j) * SW; const y = ((rand(j + 5) * SH + t * 2200) % (SH + 100)) - 50; return <line key={j} x1={x} y1={y} x2={x - 14} y2={y + 46} stroke="#cfe2f0" strokeWidth={3} />; })}</g>;
+          case "snow": return <g key={i}>{[...Array(Math.round(80 * k))].map((_, j) => { const x = (rand(j) * SW + Math.sin(t + j) * 30) % SW; const y = ((rand(j + 5) * SH + t * 160 * (0.6 + rand(j))) % SH); return <circle key={j} cx={x} cy={y} r={2 + rand(j + 1) * 4} fill="#fff" opacity={0.85} />; })}</g>;
+          case "fog": return <rect key={i} width={SW} height={SH} fill="#cfd6dc" opacity={0.28 * k} />;
+          case "darkness": return <g key={i}><defs><radialGradient id={`${uid}-dk${i}`} cx="0.5" cy="0.5" r="0.7"><stop offset="0.42" stopColor="#000" stopOpacity={0} /><stop offset="1" stopColor="#000" stopOpacity={Math.min(0.75, 0.6 * k)} /></radialGradient></defs><rect width={SW} height={SH} fill={`url(#${uid}-dk${i})`} /></g>;
+          case "flash": { const l = clamp((t - (f.start ?? 0)) / 0.5); return <rect key={i} width={SW} height={SH} fill="#fff" opacity={(1 - l) * 0.85 * k} />; }
+          case "lightning": { const on = Math.sin(t * 7.3) > 0.96 || Math.sin(t * 3.1 + 1) > 0.985; return on ? <rect key={i} width={SW} height={SH} fill="#e8f0ff" opacity={0.28 * k} /> : null; }
+          default: return null;
+        }
+      })}
+      {v.tint ? <rect width={SW} height={SH} fill={v.tint} opacity={0.18} style={{ mixBlendMode: "multiply" }} /> : null}
+    </svg>
+  );
+};

@@ -1,0 +1,50 @@
+"""Del audio narrado a la línea de tiempo: cada escena dura lo que tarda su narración; subtítulos por palabra."""
+from __future__ import annotations
+
+from .validate import words
+
+LEAD_S = 0.25        # silencio antes de la primera palabra
+TAIL_S = 0.9         # respiro tras la última palabra
+MIN_SCENE_S = 1.4
+
+
+def scene_word_counts(ep: dict) -> list[int]:
+    return [len(words(s["narration"])) for s in ep["scenes"]]
+
+
+def build(ep: dict, timed: list[tuple[float, float, str]], fps: int = 30) -> dict:
+    """timed: (inicio, fin, palabra) en segundos del audio, una entrada por palabra del guion (en orden)."""
+    counts = scene_word_counts(ep)
+    if sum(counts) != len(timed):
+        raise ValueError(f"palabras del guion ({sum(counts)}) y tiempos ({len(timed)}) no coinciden")
+    starts, idx = [], 0
+    for c in counts:
+        starts.append(timed[idx][0] + LEAD_S)
+        idx += c
+    end_audio = timed[-1][1] + LEAD_S + TAIL_S
+    bounds = [0.0] + starts[1:] + [end_audio]
+    # escenas demasiado cortas: se empuja el corte (la voz sigue sincronizada con sus palabras)
+    for i in range(1, len(bounds) - 1):
+        bounds[i] = max(bounds[i], bounds[i - 1] + MIN_SCENE_S)
+    bounds[-1] = max(bounds[-1], bounds[-2] + MIN_SCENE_S)
+    frames = [round(b * fps) for b in bounds]
+    scenes, idx = [], 0
+    for i, (s, c) in enumerate(zip(ep["scenes"], counts)):
+        ws = []
+        for (a, b, _w), raw in zip(timed[idx:idx + c], words(s["narration"])):
+            ws.append({"w": raw, "s": round((a + LEAD_S) * fps), "e": max(round((b + LEAD_S) * fps), round((a + LEAD_S) * fps) + 2)})
+        idx += c
+        scenes.append({"id": s["id"], "start": frames[i], "frames": max(1, frames[i + 1] - frames[i]), "visual": s["visual"], "words": ws})
+    return {"scenes": scenes, "total_frames": frames[-1], "duration_s": frames[-1] / fps, "cuts_s": [f / fps for f in frames[1:-1]]}
+
+
+def proportional(text_words: list[str], duration: float) -> list[tuple[float, float, str]]:
+    """Reparto por longitud de palabra (respaldo sin Whisper)."""
+    weights = [max(2, len(w)) + (6 if w.endswith((".", "!", "?")) else 2 if w.endswith((",", ";", ":")) else 0) for w in text_words]
+    total = sum(weights)
+    out, t = [], 0.0
+    for w, k in zip(text_words, weights):
+        d = duration * k / total
+        out.append((t, t + d * 0.92, w))
+        t += d
+    return out

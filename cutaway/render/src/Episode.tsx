@@ -1,0 +1,111 @@
+import React from "react";
+import { AbsoluteFill, Sequence, continueRender, delayRender, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { noise2D } from "@remotion/noise";
+import { Card } from "./Card";
+import { MapScene } from "./MapScene";
+import { World } from "./World";
+import { CaptionWord, EpisodeProps, Hud, SceneProps } from "./types";
+import { EASE, clamp } from "./util";
+
+// ------------------------------------------------------------------ fuentes locales (OFL), sin red
+const FONTS: [string, string, string][] = [["700", "normal", "montserrat-latin-700-normal"], ["800", "italic", "montserrat-latin-800-italic"],
+  ["900", "normal", "montserrat-latin-900-normal"], ["900", "italic", "montserrat-latin-900-italic"]];
+if (typeof window !== "undefined" && typeof FontFace !== "undefined") {
+  const h = delayRender("fonts");
+  Promise.all(FONTS.map(([w, s, f]) => new FontFace("Montserrat", `url(${staticFile(`fonts/${f}.woff2`)}) format('woff2')`, { weight: w, style: s }).load()
+    .then((ff) => { (document.fonts as unknown as { add: (f: FontFace) => void }).add(ff); })))
+    .then(() => continueRender(h)).catch(() => continueRender(h));
+}
+
+const FADE = 5;
+
+// ------------------------------------------------------------------ subtítulos: frases de ≤ 5 palabras / 28 caracteres
+function chunks(words: CaptionWord[]): CaptionWord[][] {
+  const out: CaptionWord[][] = []; let cur: CaptionWord[] = [];
+  for (const w of words) {
+    const len = cur.map((x) => x.w).join(" ").length + w.w.length + 1;
+    if (cur.length && (cur.length >= 5 || len > 28 || /[.!?;:]$/.test(cur[cur.length - 1].w))) { out.push(cur); cur = []; }
+    cur.push(w);
+  }
+  if (cur.length) out.push(cur);
+  return out;
+}
+
+const Captions: React.FC<{ scenes: SceneProps[] }> = ({ scenes }) => {
+  const frame = useCurrentFrame();
+  const all = scenes.flatMap((s) => chunks(s.words));
+  const cur = all.find((c) => frame >= c[0].s && frame <= c[c.length - 1].e + 4);
+  if (!cur) return null;
+  const pop = EASE.out(clamp((frame - cur[0].s) / 4));
+  const lines: string[] = []; let line = "";
+  for (const w of cur) { if ((line + " " + w.w).trim().length > 17 && line) { lines.push(line); line = w.w; } else line = (line + " " + w.w).trim(); }
+  if (line) lines.push(line);
+  return (
+    <div style={{ position: "absolute", left: 70, right: 70, top: 1250, textAlign: "center", transform: `scale(${0.92 + 0.08 * pop})` }}>
+      {lines.map((l, i) => <div key={i} style={{ fontFamily: "Montserrat", fontWeight: 800, fontStyle: "italic", fontSize: 66, lineHeight: 1.12, color: "#FFE14D",
+        WebkitTextStroke: "12px #000", paintOrder: "stroke fill", textShadow: "0 6px 0 rgba(0,0,0,.55)", letterSpacing: 0.5 }}>{l.toUpperCase()}</div>)}
+    </div>
+  );
+};
+
+const HudBox: React.FC<{ h: Hud; t: number; dur: number; i: number }> = ({ h, t, dur, i }) => {
+  const v = h.from + (h.to - h.from) * EASE.inOut(clamp(t / Math.max(0.5, dur * 0.85)));
+  const pos = h.pos ?? "tl";
+  const style: React.CSSProperties = { position: "absolute", top: pos.startsWith("t") ? 210 + i * 150 : undefined, bottom: pos.startsWith("b") ? 560 + i * 150 : undefined,
+    left: pos.endsWith("l") ? 60 : undefined, right: pos.endsWith("r") ? 60 : undefined, padding: "14px 26px", borderRadius: 18,
+    border: "4px solid rgba(255,255,255,.9)", background: "rgba(0,0,0,.45)", color: "#fff", fontFamily: "Montserrat", fontWeight: 900, opacity: clamp(t / 0.3) };
+  return <div style={style}><div style={{ fontSize: 26, letterSpacing: 3, opacity: 0.85 }}>{h.label.toUpperCase()}</div>
+    <div style={{ fontSize: 64, lineHeight: 1 }}>{v.toLocaleString("en-US", { maximumFractionDigits: h.decimals ?? 0, minimumFractionDigits: h.decimals ?? 0 })}{h.unit ? " " + h.unit : ""}</div></div>;
+};
+
+const Scene: React.FC<{ s: SceneProps; p: EpisodeProps; first: boolean }> = ({ s, p, first }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const t = frame / fps, dur = s.frames / fps;
+  const v = s.visual;
+  const opacity = first ? 1 : clamp(frame / FADE);
+  return (
+    <AbsoluteFill style={{ opacity }}>
+      {v.kind === "world" ? <World v={v} t={t} dur={dur} uid={s.id} chars={p.characters} /> : null}
+      {v.kind === "map" ? <MapScene v={v} t={t} dur={dur} /> : null}
+      {v.kind === "card" ? <Card v={v} t={t} dur={dur} uid={s.id} /> : null}
+      {v.kind === "world" ? (v.hud ?? []).map((h, i) => <HudBox key={i} h={h} t={t} dur={dur} i={i} />) : null}
+    </AbsoluteFill>
+  );
+};
+
+const Title: React.FC<{ text: string; part?: number; frames: number }> = ({ text, part, frames }) => {
+  const f = useCurrentFrame();
+  const a = EASE.out(clamp(f / 6)), out = clamp((frames - f) / 6);
+  const words = text.toUpperCase().split(" "); const lines: string[] = []; let l = "";
+  for (const w of words) { if ((l + " " + w).trim().length > 13 && l) { lines.push(l); l = w; } else l = (l + " " + w).trim(); }
+  if (l) lines.push(l);
+  return <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", opacity: out }}>
+    <div style={{ transform: `scale(${0.8 + 0.2 * a})`, textAlign: "center", marginTop: -180 }}>
+      {lines.map((x, i) => <div key={i} style={{ fontFamily: "Montserrat", fontWeight: 900, fontSize: 104, lineHeight: 1.02, color: "#fff", WebkitTextStroke: "14px #000", paintOrder: "stroke fill", textShadow: "0 8px 0 rgba(0,0,0,.5)" }}>{x}</div>)}
+      {part ? <div style={{ fontFamily: "Montserrat", fontWeight: 900, fontSize: 84, color: "#FFC93C", WebkitTextStroke: "12px #000", paintOrder: "stroke fill", marginTop: 18 }}>PART {part}</div> : null}
+    </div>
+  </AbsoluteFill>;
+};
+
+const Grain: React.FC = () => {
+  const f = useCurrentFrame();
+  return <AbsoluteFill style={{ pointerEvents: "none", background: "radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,.42) 100%)", opacity: 0.9 + 0.1 * noise2D("g", f / 3, 0) }} />;
+};
+
+export const Episode: React.FC<EpisodeProps> = (p) => {
+  const titleFrames = Math.round((p.title?.seconds ?? 2.4) * p.fps);
+  return (
+    <AbsoluteFill style={{ backgroundColor: "#000" }}>
+      {p.scenes.map((s, i) => (
+        <Sequence key={s.id} from={s.start} durationInFrames={s.frames + (i < p.scenes.length - 1 ? FADE : 0)} layout="none">
+          <Scene s={s} p={p} first={i === 0} />
+        </Sequence>
+      ))}
+      <Grain />
+      {p.title ? <Sequence from={0} durationInFrames={titleFrames}><Title text={p.title.text} part={p.title.part} frames={titleFrames} /></Sequence> : null}
+      {p.captions ? <Captions scenes={p.scenes} /> : null}
+      {p.watermark ? <div style={{ position: "absolute", top: 120, width: "100%", textAlign: "center", fontFamily: "Montserrat", fontWeight: 900, fontSize: 30, letterSpacing: 6, color: "rgba(255,255,255,.55)" }}>{p.watermark}</div> : null}
+    </AbsoluteFill>
+  );
+};

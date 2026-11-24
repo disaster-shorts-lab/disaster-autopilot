@@ -1,0 +1,159 @@
+"""Produce un episodio completo: valida → voz → tiempos por palabra → render Remotion → música → mezcla → QA.
+
+Uso:
+  python -m cutaway.engine.run episodes/<id>.json --out out/<id>
+  opciones: --voice auto|gemini|kokoro|silence   --no-render (solo audio y props)   --frames 0-90 (render parcial)
+
+Salida en --out: final.mp4, props.json, voice.wav, music.wav, contact.jpg, manifest.json, run.log.jsonl
+"""
+from __future__ import annotations
+
+import argparse
+import copy
+import json
+import os
+import shutil
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+from video_engine.config import load_config
+from video_engine.log import RunLogger, write_job_summary
+
+from . import qa, timeline
+from .validate import load_and_validate, words
+
+ROOT = Path(__file__).resolve().parents[2]
+RENDER = ROOT / "cutaway" / "render"
+FPS = 30
+STYLE = ("Calm, serious documentary narrator in American English telling a real disaster or survival story: "
+         "low, warm voice, steady measured pace, brief pauses after key facts, tension without sensationalism.")
+
+
+def channel() -> dict:
+    p = ROOT / "channel.json"
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+
+
+def narration_text(ep: dict) -> str:
+    return " ".join(s["narration"].strip() for s in ep["scenes"])
+
+
+def synthesize(ep: dict, dest: Path, mode: str, log: RunLogger) -> tuple[Path, str]:
+    from video_engine import voice
+
+    cfg = copy.deepcopy(load_config())
+    cfg["voice"]["style_default"] = cfg["voice"]["style_by_language"]["en"] = ep.get("voice", {}).get("style") or STYLE
+    sb = {"language": "en-US", "narration": {"full_text": narration_text(ep), "voice": {}}}
+    engine = {"auto": None, "gemini": None, "kokoro": "kokoro", "silence": "silence"}[mode]
+    return voice.synthesize(sb, cfg, dest, allow_fallback=mode != "gemini", log=log, engine=engine)
+
+
+def word_times(ep: dict, audio: Path, log: RunLogger) -> tuple[list, str]:
+    from video_engine.voice import audio_duration
+
+    script = narration_text(ep)
+    try:
+        from video_engine import subtitles
+
+        cfg = copy.deepcopy(load_config())
+        cfg["subtitles"]["language"] = "en"
+        timed, method = subtitles.word_timings(audio, script, cfg, log)
+        if method == "whisper":
+            return timed, method
+    except Exception as err:  # noqa: BLE001 — sin Whisper: reparto proporcional
+        log.log("align_error", error=str(err)[:300])
+    return timeline.proportional(words(script), audio_duration(audio)), "proportional"
+
+
+def render(props: Path, out: Path, log: RunLogger, frames: str | None = None) -> None:
+    cmd = ["npx", "remotion", "render", "src/index.ts", "Episode", str(out), f"--props={props}", "--log=error",
+           f"--concurrency={os.environ.get('CUTAWAY_CONCURRENCY', '100%')}"]
+    if os.environ.get("REMOTION_BROWSER_EXECUTABLE"):
+        cmd.append(f"--browser-executable={os.environ['REMOTION_BROWSER_EXECUTABLE']}")
+    if frames:
+        cmd.append(f"--frames={frames}")
+    t0 = time.time()
+    subprocess.run(cmd, cwd=RENDER, check=True, timeout=3600)
+    log.log("render_done", seconds=round(time.time() - t0, 1))
+
+
+def mix(video: Path, voice_wav: Path, music_wav: Path, dest: Path, duration: float) -> None:
+    lead = int(timeline.LEAD_S * 1000)
+    graph = (f"[1:a]adelay={lead}|{lead},aformat=channel_layouts=stereo,apad[v];"
+             f"[2:a]volume=0.32[m];[v]asplit[v1][v2];"
+             f"[m][v2]sidechaincompress=threshold=0.025:ratio=9:attack=15:release=450[md];"
+             f"[v1][md]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11[a]")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(video), "-i", str(voice_wav), "-i", str(music_wav),
+                    "-filter_complex", graph, "-map", "0:v", "-map", "[a]", "-t", f"{duration:.3f}",
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-pix_fmt", "yuv420p",
+                    "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", str(dest)], check=True, timeout=1800)
+
+
+def produce(ep_path: Path, out: Path, voice_mode: str = "auto", do_render: bool = True, frames: str | None = None) -> dict:
+    out = Path(out).resolve()
+    out.mkdir(parents=True, exist_ok=True)
+    log = RunLogger(out)
+    ep = load_and_validate(ep_path)
+    log.log("episode_valid", episode=ep["episode_id"], scenes=len(ep["scenes"]), words=len(words(narration_text(ep))))
+
+    voice_wav, engine = synthesize(ep, out / "voice.wav", voice_mode, log)
+    log.log("voice_done", engine=engine)
+    timed, method = word_times(ep, voice_wav, log)
+    tl = timeline.build(ep, timed, FPS)
+    log.log("timeline", method=method, duration_s=round(tl["duration_s"], 2), cuts=[round(c, 2) for c in tl["cuts_s"]])
+
+    ch = channel()
+    props = {"fps": FPS, "width": 1080, "height": 1920, "total_frames": tl["total_frames"],
+             "title": {"text": ep["title"], "part": ep.get("part"), "seconds": ep.get("title_seconds", 2.4)} if ep.get("title_card", True) else None,
+             "captions": ep.get("captions", True),
+             "characters": {c["id"]: c for c in ep["characters"]},
+             "scenes": tl["scenes"], "watermark": ep.get("watermark")}
+    props_path = out / "props.json"
+    props_path.write_text(json.dumps(props, ensure_ascii=False), encoding="utf-8")
+
+    from video_engine import music
+
+    music_wav = music.write_track(tl["duration_s"] + 0.5, out / "music.wav", ep.get("music", "dread"), tl["cuts_s"])
+    manifest = {"episode_id": ep["episode_id"], "title": ep["title"], "part": ep.get("part"), "brand": ch.get("brand"),
+                "voice_engine": engine, "alignment": method, "duration_s": round(tl["duration_s"], 2),
+                "scenes": [{"id": s["id"], "start_s": round(s["start"] / FPS, 2), "seconds": round(s["frames"] / FPS, 2)} for s in tl["scenes"]],
+                "sources": ep["sources"], "claims": ep["claims"], "metadata": ep.get("metadata", {}), "synthetic_media": True}
+    if do_render:
+        silent = out / "silent.mp4"
+        render(props_path, silent, log, frames)
+        final = out / "final.mp4"
+        mix(silent, voice_wav, music_wav, final, tl["duration_s"] if not frames else qa.duration(silent))
+        silent.unlink(missing_ok=True)
+        report = qa.check(final, tl["duration_s"] if not frames else None, engine, method)
+        qa.contact_sheet(final, out / "contact.jpg")
+        manifest["qa"] = report
+        log.log("qa", **report)
+    (out / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+    write_job_summary(f"### {ep['episode_id']}\n- duración: {manifest['duration_s']} s · voz: {engine} · alineación: {method}\n"
+                      + (f"- QA: {'OK' if manifest['qa']['passed'] else 'FALLA'} {manifest['qa'].get('problems', [])}\n" if do_render else ""))
+    return manifest
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("episode")
+    ap.add_argument("--out", default=None)
+    ap.add_argument("--voice", default="auto", choices=["auto", "gemini", "kokoro", "silence"])
+    ap.add_argument("--no-render", action="store_true")
+    ap.add_argument("--frames", default=None)
+    a = ap.parse_args(argv)
+    ep_path = Path(a.episode)
+    out = Path(a.out) if a.out else ROOT / "out" / ep_path.stem
+    if shutil.which("npx") is None and not a.no_render:
+        print("Falta Node/npx para renderizar", file=sys.stderr)
+        return 2
+    m = produce(ep_path, out, a.voice, not a.no_render, a.frames)
+    ok = m.get("qa", {}).get("passed", True)
+    print(json.dumps({"episode": m["episode_id"], "duration_s": m["duration_s"], "voice": m["voice_engine"], "qa_passed": ok}))
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,28 @@
+{
+  "name": "mayday-cutaway-render",
+  "private": true,
+  "description": "Mayday Atlas — motor de corte transversal (Remotion, SVG 2D, sin WebGL).",
+  "scripts": {
+    "render": "remotion render src/index.ts Episode",
+    "still": "remotion still src/index.ts Episode",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@fontsource/montserrat": "5.2.8",
+    "@remotion/cli": "4.0.545",
+    "@remotion/noise": "4.0.545",
+    "@remotion/paths": "4.0.545",
+    "d3-geo": "3.1.1",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.545",
+    "topojson-client": "3.1.0",
+    "world-atlas": "2.0.2"
+  },
+  "devDependencies": {
+    "@types/d3-geo": "3.1.0",
+    "@types/react": "19.2.2",
+    "@types/topojson-client": "3.1.5",
+    "typescript": "5.9.3"
+  }
+}

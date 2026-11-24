@@ -1,0 +1,76 @@
+"""Control técnico del MP4 final (no sustituye la revisión editorial de hechos)."""
+from __future__ import annotations
+
+import json
+import re
+import subprocess
+from pathlib import Path
+
+
+def _probe(path: Path) -> dict:
+    out = subprocess.run(["ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", str(path)],
+                         capture_output=True, text=True, check=True, timeout=120).stdout
+    return json.loads(out)
+
+
+def duration(path: Path) -> float:
+    return float(_probe(path)["format"]["duration"])
+
+
+def _loudness(path: Path) -> float | None:
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(path), "-af", "ebur128", "-f", "null", "-"],
+                       capture_output=True, text=True, timeout=600)
+    m = re.findall(r"I:\s+(-?[\d.]+) LUFS", r.stderr)
+    return float(m[-1]) if m else None
+
+
+def _black(path: Path) -> list[tuple[float, float]]:
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(path), "-vf", "blackdetect=d=0.4:pix_th=0.06", "-an", "-f", "null", "-"],
+                       capture_output=True, text=True, timeout=900)
+    return [(float(a), float(b)) for a, b in re.findall(r"black_start:([\d.]+) black_end:([\d.]+)", r.stderr)]
+
+
+def _frozen(path: Path) -> list[float]:
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(path), "-vf", "freezedetect=n=0.0015:d=3", "-an", "-f", "null", "-"],
+                       capture_output=True, text=True, timeout=900)
+    return [float(x) for x in re.findall(r"freeze_duration: ([\d.]+)", r.stderr)]
+
+
+def check(path: Path, expected_s: float | None, voice_engine: str, alignment: str) -> dict:
+    info = _probe(path)
+    v = next((s for s in info["streams"] if s["codec_type"] == "video"), None)
+    a = next((s for s in info["streams"] if s["codec_type"] == "audio"), None)
+    dur = float(info["format"]["duration"])
+    problems, warnings = [], []
+    if not v or (v.get("width"), v.get("height")) != (1080, 1920):
+        problems.append("vídeo ausente o no es 1080x1920")
+    if not a:
+        problems.append("sin pista de audio")
+    if expected_s and abs(dur - expected_s) > 0.35:
+        problems.append(f"duración {dur:.2f}s distinta de la prevista {expected_s:.2f}s")
+    if expected_s and not 15 <= dur <= 180:
+        problems.append(f"duración {dur:.1f}s fuera de 15–180 s")
+    lufs = _loudness(path) if a else None
+    if lufs is not None and not -17.5 <= lufs <= -11:
+        problems.append(f"volumen integrado {lufs} LUFS fuera de −17,5…−11")
+    black = _black(path)
+    if black:
+        problems.append(f"tramos negros: {black[:3]}")
+    frozen = _frozen(path)
+    if frozen:
+        warnings.append(f"imagen casi quieta ≥3 s ({len(frozen)} tramos)")
+    if voice_engine == "silence":
+        problems.append("sin voz real (motor 'silence')")
+    elif not str(voice_engine).startswith("gemini"):
+        warnings.append(f"voz de respaldo: {voice_engine}")
+    if alignment != "whisper":
+        warnings.append("subtítulos con reparto proporcional (sin Whisper)")
+    return {"passed": not problems, "problems": problems, "warnings": warnings, "duration_s": round(dur, 2),
+            "lufs": lufs, "size_mb": round(path.stat().st_size / 1e6, 1)}
+
+
+def contact_sheet(path: Path, dest: Path, n: int = 12) -> None:
+    dur = duration(path)
+    step = max(0.5, dur / n)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(path), "-vf", f"fps=1/{step:.3f},scale=270:-1,tile=6x2",
+                    "-frames:v", "1", "-q:v", "3", str(dest)], check=True, timeout=300)
