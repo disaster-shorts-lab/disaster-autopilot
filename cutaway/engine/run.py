@@ -129,7 +129,7 @@ def produce(ep_path: Path, out: Path, voice_mode: str = "auto", do_render: bool 
 
     ch = channel()
     props = {"fps": FPS, "width": 1080, "height": 1920, "total_frames": tl["total_frames"],
-             "title": {"text": ep["title"], "part": ep.get("part"), "seconds": ep.get("title_seconds", 2.4)} if ep.get("title_card", True) else None,
+             "title": {"text": ep["title"], "part": ep.get("part") if (ep.get("parts") or 1) > 1 else None, "seconds": ep.get("title_seconds", 2.4)} if ep.get("title_card", True) else None,
              "captions": ep.get("captions", True),
              "characters": {c["id"]: c for c in ep["characters"]},
              "scenes": tl["scenes"], "watermark": ep.get("watermark")}

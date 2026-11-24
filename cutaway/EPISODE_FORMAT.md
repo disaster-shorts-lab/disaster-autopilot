@@ -129,7 +129,7 @@ Todo está en `cutaway/spec.json` (el validador rechaza cualquier nombre que no 
 - `trail: true` estela blanca que sigue la trayectoria real (`"smoke"` = humo negro de un motor en llamas).
 - `wobble: 0–3` turbulencia o mar gruesa · `bob: true` cabeceo suave en el agua · `appear: s`.
 - `break: {at, start, angle, drift, drop, duration}` se parte en dos por `at` (−0,5…0,5 del largo): Titanic, Andes 571, I-35W. Con `sink: true` y agua, cada mitad se hunde bajo la superficie.
-- `hole: {x, y, r, start}` boquete dentado que se abre: Aloha 243, Qantas 32, casco del Kursk. Combínalo con `fx: decompression`.
+- `hole: {x, y, r, start, roof}` boquete dentado que se abre (con `roof: true` se arranca el techo entero en ese tramo, de arriba a un borde dentado en `y`: Aloha 243; `r` = medio ancho): Aloha 243, Qantas 32, casco del Kursk. Combínalo con `fx: decompression`.
 - `open: 0–1` visera de proa del `ferry` (Estonia, Herald).
 - Cámara que sigue a un vehículo: `camera.follow: "vehicle:0"`.
 

@@ -345,7 +345,8 @@ export const World: React.FC<{ v: WorldVisual; t: number; dur: number; uid: stri
     return out;
   }) : [];
 
-  const fxAt = (v.fx ?? []).filter((f) => t >= (f.start ?? 0) && t <= (f.end ?? dur + 1));
+  const KEEP = new Set(["crack", "mudflow", "oil_slick"]);   // en estos, end marca cuándo terminan de crecer: siguen visibles después
+  const fxAt = (v.fx ?? []).filter((f) => t >= (f.start ?? 0) && (KEEP.has(f.type) || t <= (f.end ?? dur + 1)));
 
   return (
     <svg width={SW} height={SH} viewBox={`0 0 ${SW} ${SH}`} style={{ position: "absolute", inset: 0 }}>
@@ -374,20 +375,36 @@ export const World: React.FC<{ v: WorldVisual; t: number; dur: number; uid: stri
           const len = VEHICLE_LEN[vh.type] ?? 400;
           const tail = -len * 0.45 * s * f;
           const body = <Vehicle v={vh} t={t} lit={lit || !!vh.lights} />;
-          const hole = vh.hole && t >= (vh.hole.start ?? 0) ? (() => {   // boquete dentado (fuselaje, casco)
-            const g = EASE.out(clamp((t - (vh.hole!.start ?? 0)) / 0.4)); const hx = (vh.hole!.x ?? 0) * len, hy = vh.hole!.y ?? -10, r = (vh.hole!.r ?? 60) * g;
-            const pts = [...Array(14)].map((_, j) => { const a = (j / 14) * Math.PI * 2; const rr = r * (0.65 + rand(j * 3 + i) * 0.5); return `${(hx + Math.cos(a) * rr).toFixed(1)},${(hy + Math.sin(a) * rr * 0.8).toFixed(1)}`; }).join(" ");
-            return <polygon points={pts} fill="#0d0f12" stroke="#121418" strokeWidth={5} strokeLinejoin="round" />;
-          })() : null;
-          let inner: React.ReactNode = <>{body}{hole}</>;
+          // boquete: se recorta de verdad el vehículo (se ve el cielo o el fondo a través) con borde dentado y costillas a la vista
+          let body2: React.ReactNode = body; let hole: React.ReactNode = null;
+          if (vh.hole && t >= (vh.hole.start ?? 0)) {
+            const g = EASE.out(clamp((t - (vh.hole.start ?? 0)) / 0.35)); const hx = (vh.hole.x ?? 0) * len, hy = vh.hole.y ?? -10, r = (vh.hole.r ?? 60) * g;
+            const roof = vh.hole.roof; const top = vh.hole.top ?? -46;
+            // roof: se arranca el techo (de arriba hasta un borde dentado en hy); si no, boquete cerrado
+            const pts: Pt[] = roof
+              ? [[hx - r, top - 400], [hx + r, top - 400], ...[...Array(13)].map((_, j) => [hx + r - (j / 12) * 2 * r, hy + (rand(j * 5 + i) - 0.5) * 18] as Pt)]
+              : [...Array(18)].map((_, j) => { const a = (j / 18) * Math.PI * 2; const rr = r * (0.7 + rand(j * 3 + i) * 0.45); return [hx + Math.cos(a) * rr * 1.25, hy + Math.sin(a) * rr * 0.75] as Pt; });
+            const poly = pts.map((q) => `${q[0].toFixed(1)},${q[1].toFixed(1)}`).join(" ");
+            const edge = roof ? pts.slice(2) : null;
+            const mid = `${uid}-hm${i}`;
+            body2 = <><defs><mask id={mid} maskUnits="userSpaceOnUse" x={-3000} y={-3000} width={6000} height={6000}><rect x={-3000} y={-3000} width={6000} height={6000} fill="white" /><polygon points={poly} fill="black" /></mask></defs>
+              <g mask={`url(#${mid})`}>{body}</g></>;
+            hole = roof && edge ? <g>
+              {[...Array(5)].map((_, j) => { const x0 = hx - r * 0.85 + j * r * 0.42; return <path key={j} d={`M ${x0} ${hy} Q ${x0 + 4} ${top + 6} ${x0 + 10} ${top}`} fill="none" stroke="#5a646e" strokeWidth={5} />; })}
+              <polyline points={edge.map((q) => `${q[0].toFixed(1)},${q[1].toFixed(1)}`).join(" ")} fill="none" stroke="#121418" strokeWidth={6} strokeLinejoin="round" />
+              <line x1={hx - r} y1={top} x2={hx - r} y2={edge[edge.length - 1][1]} stroke="#121418" strokeWidth={6} /><line x1={hx + r} y1={top} x2={hx + r} y2={edge[0][1]} stroke="#121418" strokeWidth={6} /></g>
+              : <g>{[...Array(5)].map((_, j) => { const x0 = hx - r * 0.9 + j * r * 0.45; return <line key={j} x1={x0} y1={hy - r * 0.55} x2={x0} y2={hy + r * 0.55} stroke="#5a646e" strokeWidth={5} opacity={0.9} />; })}
+              <polygon points={poly} fill="none" stroke="#121418" strokeWidth={6} strokeLinejoin="round" /></g>;
+          }
+          let inner: React.ReactNode = <>{body2}{hole}</>;
           if (vh.break && t >= (vh.break.start ?? 0)) {   // se parte en dos por bx: cada mitad gira sobre la rotura y se separa
             const pb = EASE.out(clamp((t - (vh.break.start ?? 0)) / (vh.break.duration ?? 2.5)));
             const bx = (vh.break.at ?? 0) * len, ang = (vh.break.angle ?? 18) * pb, dr = (vh.break.drift ?? 40) * pb, dn = (vh.break.drop ?? 30) * pb;
             const cid = `${uid}-br${i}`;
             inner = <>
               <defs><clipPath id={`${cid}a`}><rect x={-4000} y={-4000} width={4000 + bx} height={8000} /></clipPath><clipPath id={`${cid}b`}><rect x={bx} y={-4000} width={4000} height={8000} /></clipPath></defs>
-              <g transform={`translate(${-dr},${dn}) rotate(${-ang},${bx},0)`}><g clipPath={`url(#${cid}a)`}>{body}{hole}</g></g>
-              <g transform={`translate(${dr},${dn}) rotate(${ang},${bx},0)`}><g clipPath={`url(#${cid}b)`}>{body}{hole}</g></g>
+              <g transform={`translate(${-dr},${dn}) rotate(${-ang},${bx},0)`}><g clipPath={`url(#${cid}a)`}>{body2}{hole}</g></g>
+              <g transform={`translate(${dr},${dn}) rotate(${ang},${bx},0)`}><g clipPath={`url(#${cid}b)`}>{body2}{hole}</g></g>
             </>;
           }
           const trail = vh.trail ? [...Array(16)].map((_, k) => {   // estela que sigue el recorrido real (posiciones pasadas)

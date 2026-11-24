@@ -94,10 +94,17 @@ def _world(v: dict, where: str, chars: set[str], errs: list[str]) -> None:
         w = f"{where}.vehicles[{i}]"
         if vh.get("type") not in SPEC["vehicles"]:
             errs.append(f"{w}.type '{vh.get('type')}' no existe ({', '.join(SPEC['vehicles'])})")
+        if vh.get("path"):
+            if not isinstance(vh["path"], list) or len(vh["path"]) < 2:
+                errs.append(f"{w}.path necesita al menos 2 puntos")
+            else:
+                for j, q in enumerate(vh["path"]):
+                    _pt(q, f"{w}.path[{j}]", errs)
         for k in ("x", "y"):
-            if k not in vh:
-                errs.append(f"{w}.{k} es obligatorio")
-            _num_or_pair(vh.get(k), f"{w}.{k}", errs)
+            if k not in vh and not vh.get("path"):
+                errs.append(f"{w}.{k} es obligatorio (o usa path)")
+            if k in vh:
+                _num_or_pair(vh.get(k), f"{w}.{k}", errs)
         _num_or_pair(vh.get("tilt"), f"{w}.tilt", errs)
     for i, p in enumerate(v.get("props") or []):
         if p.get("type") not in SPEC["props"]:

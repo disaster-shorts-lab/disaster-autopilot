@@ -1,10 +1,37 @@
 {
-  "note": "Registro de episodios del canal. Lo actualiza la tarea diaria: un caso no se repite salvo como siguiente parte de su serie.",
-  "pillar_rotation": ["survival", "air", "sea", "land", "coldwar"],
-  "episodes": [
-    {"id": "2026-11-25-tham-luang-cave-01-en", "case": "Tham Luang cave rescue (2018)", "pillar": "survival", "part": 1, "parts": 3, "status": "rendered"}
-  ],
-  "series_pending": [
-    {"case": "Tham Luang cave rescue (2018)", "next_part": 2, "parts": 3, "notes": "P2: el plan de rescate y la muerte del buzo Saman Kunan; P3: la evacuación 8–10 de julio."}
-  ]
+ "note": "Registro de episodios del canal. Lo actualiza la tarea diaria: un caso no se repite salvo como siguiente parte de su serie.",
+ "pillar_rotation": [
+  "survival",
+  "air",
+  "sea",
+  "land",
+  "coldwar"
+ ],
+ "episodes": [
+  {
+   "id": "2026-11-25-tham-luang-cave-01-en",
+   "case": "Tham Luang cave rescue (2018)",
+   "pillar": "survival",
+   "part": 1,
+   "parts": 3,
+   "status": "rendered"
+  },
+  {
+   "id": "2026-11-25-aloha-243-01-en",
+   "case": "Aloha Airlines 243 (1988)",
+   "pillar": "air",
+   "part": 1,
+   "parts": 1,
+   "status": "queued",
+   "note": "vídeo de prueba pedido por Luis (24-11-2026)"
+  }
+ ],
+ "series_pending": [
+  {
+   "case": "Tham Luang cave rescue (2018)",
+   "next_part": 2,
+   "parts": 3,
+   "notes": "P2: el plan de rescate y la muerte del buzo Saman Kunan; P3: la evacuación 8–10 de julio."
+  }
+ ]
 }

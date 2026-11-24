@@ -1,0 +1,764 @@
+{
+ "episode_id": "2026-11-25-aloha-243-01-en",
+ "title": "Aloha Flight 243",
+ "part": 1,
+ "parts": 1,
+ "pillar": "air",
+ "music": "tension_v2",
+ "captions": true,
+ "characters": [
+  {
+   "id": "pax",
+   "label": "Passengers",
+   "color": "#2f6bff",
+   "gear": "hair"
+  },
+  {
+   "id": "pax2",
+   "label": "Passengers",
+   "color": "#c0392b",
+   "gear": "long_hair"
+  },
+  {
+   "id": "crew",
+   "label": "Crew",
+   "color": "#1f2a44",
+   "gear": "none"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ntsb",
+   "title": "NTSB AAR-89/03 — Aloha Airlines flight 243 (executive summary)",
+   "url": "https://webarchive.library.unt.edu/eot2008/20090813125946/http://www.ntsb.gov/publictn/1989/AAR8903.htm"
+  },
+  {
+   "id": "ntsb_inv",
+   "title": "NTSB investigation DCA88MA054 — Aloha Airlines flight 243",
+   "url": "https://www.ntsb.gov/investigations/pages/dca88ma054.aspx"
+  },
+  {
+   "id": "faa",
+   "title": "FAA Lessons Learned — Aloha Airlines flight 243, N73711",
+   "url": "https://www.faa.gov/lessons_learned/transport_airplane/accidents/N73711"
+  },
+  {
+   "id": "wiki",
+   "title": "Aloha Airlines Flight 243 — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Aloha_Airlines_Flight_243"
+  },
+  {
+   "id": "asn",
+   "title": "Aviation Safety Network — Boeing 737-297 N73711",
+   "url": "https://aviation-safety.net/wikibase/326559"
+  },
+  {
+   "id": "press",
+   "title": "A flight attendant was sucked out of a plane over Hawaii (The Independent via Yahoo)",
+   "url": "https://malaysia.news.yahoo.com/flight-attendant-sucked-plane-over-164612440.html"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "text": "On April 28, 1988, Aloha Airlines flight 243, a Boeing 737-200 flying from Hilo to Honolulu, suffered an explosive decompression and structural failure at 24,000 feet.",
+   "source_ids": [
+    "ntsb"
+   ]
+  },
+  {
+   "id": "c2",
+   "text": "There were 89 passengers and 6 crewmembers on board.",
+   "source_ids": [
+    "ntsb_inv"
+   ]
+  },
+  {
+   "id": "c3",
+   "text": "As the airplane leveled at 24,000 feet, both pilots heard a loud clap or whooshing sound.",
+   "source_ids": [
+    "asn"
+   ]
+  },
+  {
+   "id": "c4",
+   "text": "Approximately 18 feet of cabin skin and structure above the passenger floor separated from the airplane.",
+   "source_ids": [
+    "ntsb_inv",
+    "faa"
+   ]
+  },
+  {
+   "id": "c5",
+   "text": "The flight attendant standing at row 5, Clarabelle 'C.B.' Lansing, 58, was swept overboard; her body was never found.",
+   "source_ids": [
+    "faa",
+    "wiki"
+   ]
+  },
+  {
+   "id": "c6",
+   "text": "The captain began an emergency descent to Maui.",
+   "source_ids": [
+    "faa"
+   ]
+  },
+  {
+   "id": "c7",
+   "text": "The left engine failed during the approach.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c8",
+   "text": "The airplane landed at Kahului about 13 minutes after the failure; 65 people were injured.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c9",
+   "text": "One occupant was killed and 94 survived.",
+   "source_ids": [
+    "asn"
+   ]
+  },
+  {
+   "id": "c10",
+   "text": "The airplane had accumulated 89,680 flight cycles, the second highest number of cycles in the worldwide B-737 fleet.",
+   "source_ids": [
+    "press",
+    "faa"
+   ]
+  },
+  {
+   "id": "c11",
+   "text": "The probable cause was the failure of the Aloha Airlines maintenance program to detect significant disbonding and fatigue damage.",
+   "source_ids": [
+    "faa",
+    "ntsb"
+   ]
+  },
+  {
+   "id": "c12",
+   "text": "Resulting rules include mandatory corrosion control programs and widespread fatigue damage requirements.",
+   "source_ids": [
+    "faa"
+   ]
+  }
+ ],
+ "metadata": {
+  "youtube_title": "The Roof of This Plane Tore Off at 24,000 Feet",
+  "hashtags": [
+   "#Aloha243",
+   "#AviationDisaster",
+   "#TrueStory"
+  ]
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "At twenty-four thousand feet, the roof of this plane tore away. Ninety-five people were on board.",
+   "visual": {
+    "kind": "world",
+    "sky": "day",
+    "camera": {
+     "from": {
+      "x": 0.5,
+      "y": 0.45,
+      "zoom": 1.35
+     },
+     "to": {
+      "x": 0.55,
+      "y": 0.45,
+      "zoom": 1.6
+     }
+    },
+    "vehicles": [
+     {
+      "type": "airliner",
+      "x": [
+       0.46,
+       0.52
+      ],
+      "y": 0.45,
+      "scale": 0.95,
+      "wobble": 1.2,
+      "hole": {
+       "x": 0.2,
+       "y": -6,
+       "r": 70,
+       "start": 0.7,
+       "roof": true
+      }
+     }
+    ],
+    "fx": [
+     {
+      "type": "decompression",
+      "at": [
+       0.69,
+       0.43
+      ],
+      "radius": 0.12,
+      "start": 0.7
+     },
+     {
+      "type": "shake",
+      "start": 0.7,
+      "end": 2.2
+     }
+    ],
+    "hud": [
+     {
+      "label": "Altitude",
+      "from": 24000,
+      "to": 24000,
+      "unit": "ft",
+      "pos": "tl"
+     }
+    ]
+   },
+   "claim_ids": [
+    "c1",
+    "c2",
+    "c4"
+   ]
+  },
+  {
+   "id": "s2",
+   "narration": "April twenty-eighth, nineteen eighty-eight. Aloha flight two forty-three, a Boeing seven thirty-seven, leaves Hilo for Honolulu.",
+   "visual": {
+    "kind": "map",
+    "bbox": [
+     -158.6,
+     18.7,
+     -154.6,
+     22.5
+    ],
+    "transition": "zoom",
+    "points": [
+     {
+      "lon": -155.09,
+      "lat": 19.72,
+      "label": "Hilo"
+     },
+     {
+      "lon": -157.92,
+      "lat": 21.32,
+      "label": "Honolulu",
+      "pulse": false,
+      "color": "#ffd23a"
+     }
+    ],
+    "route": {
+     "coords": [
+      [
+       -155.09,
+       19.72
+      ],
+      [
+       -156.3,
+       20.6
+      ],
+      [
+       -157.92,
+       21.32
+      ]
+     ],
+     "vehicle": "airliner",
+     "dashed": true
+    }
+   },
+   "claim_ids": [
+    "c1"
+   ]
+  },
+  {
+   "id": "s3",
+   "narration": "As it levels off, the pilots hear a loud clap. About eighteen feet of the cabin roof is gone.",
+   "visual": {
+    "kind": "world",
+    "sky": "day",
+    "transition": "whip",
+    "camera": {
+     "follow": "vehicle:0",
+     "from": {
+      "x": 0.5,
+      "y": 0.45,
+      "zoom": 1.7
+     }
+    },
+    "vehicles": [
+     {
+      "type": "airliner",
+      "x": [
+       0.35,
+       0.62
+      ],
+      "y": 0.45,
+      "scale": 1.0,
+      "wobble": 1.5,
+      "hole": {
+       "x": 0.2,
+       "y": -6,
+       "r": 70,
+       "start": 1.4,
+       "roof": true
+      }
+     }
+    ],
+    "fx": [
+     {
+      "type": "decompression",
+      "at": [
+       0.62,
+       0.43
+      ],
+      "radius": 0.14,
+      "start": 1.4
+     },
+     {
+      "type": "shake",
+      "start": 1.4,
+      "end": 3
+     }
+    ],
+    "sounds": [
+     {
+      "type": "impact",
+      "start": 1.4,
+      "gain": 0.8
+     }
+    ]
+   },
+   "claim_ids": [
+    "c3",
+    "c4"
+   ]
+  },
+  {
+   "id": "s4",
+   "narration": "Flight attendant Clarabelle Lansing was standing near row five. She was swept out of the plane and never found.",
+   "visual": {
+    "kind": "card",
+    "style": "text",
+    "value": "C.B. Lansing, 58",
+    "background": "#0f1620",
+    "transition": "fade"
+   },
+   "claim_ids": [
+    "c5"
+   ]
+  },
+  {
+   "id": "s5",
+   "narration": "Passengers sit strapped in, open to the sky, as the captain dives toward Maui.",
+   "visual": {
+    "kind": "world",
+    "sky": "day",
+    "transition": "flash",
+    "ground": {
+     "y": 0.58,
+     "material": "metal"
+    },
+    "camera": {
+     "from": {
+      "x": 0.5,
+      "y": 0.5,
+      "zoom": 1.15
+     },
+     "roll": [
+      0,
+      -7
+     ]
+    },
+    "props": [
+     {
+      "type": "seat",
+      "at": [
+       0.16,
+       0.58
+      ],
+      "scale": 1.1
+     },
+     {
+      "type": "seat",
+      "at": [
+       0.33,
+       0.58
+      ],
+      "scale": 1.1
+     },
+     {
+      "type": "seat",
+      "at": [
+       0.5,
+       0.58
+      ],
+      "scale": 1.1
+     },
+     {
+      "type": "seat",
+      "at": [
+       0.67,
+       0.58
+      ],
+      "scale": 1.1
+     },
+     {
+      "type": "seat",
+      "at": [
+       0.84,
+       0.58
+      ],
+      "scale": 1.1
+     }
+    ],
+    "fx": [
+     {
+      "type": "decompression",
+      "at": [
+       0.5,
+       0.25
+      ],
+      "radius": 0.35
+     },
+     {
+      "type": "shake",
+      "intensity": 0.6
+     }
+    ],
+    "sounds": [
+     {
+      "type": "wind",
+      "start": 0,
+      "gain": 0.9
+     }
+    ],
+    "actors": [
+     {
+      "character": "pax",
+      "pose": "sit",
+      "at": [
+       0.18,
+       0.58
+      ]
+     },
+     {
+      "character": "pax2",
+      "pose": "sit",
+      "at": [
+       0.35000000000000003,
+       0.58
+      ]
+     },
+     {
+      "character": "pax",
+      "pose": "sit",
+      "at": [
+       0.52,
+       0.58
+      ]
+     },
+     {
+      "character": "pax2",
+      "pose": "sit",
+      "at": [
+       0.6900000000000001,
+       0.58
+      ]
+     },
+     {
+      "character": "pax",
+      "pose": "sit",
+      "at": [
+       0.86,
+       0.58
+      ]
+     }
+    ]
+   },
+   "claim_ids": [
+    "c6"
+   ]
+  },
+  {
+   "id": "s6",
+   "narration": "On the approach, the left engine fails too.",
+   "visual": {
+    "kind": "world",
+    "sky": "day",
+    "transition": "whip",
+    "water": {
+     "y": 0.8
+    },
+    "ground": {
+     "y": 0.95,
+     "material": "grass",
+     "profile": [
+      [
+       0.62,
+       1.0
+      ],
+      [
+       0.72,
+       0.8
+      ],
+      [
+       0.85,
+       0.72
+      ],
+      [
+       1.05,
+       0.74
+      ]
+     ]
+    },
+    "camera": {
+     "follow": "vehicle:0",
+     "from": {
+      "x": 0.5,
+      "y": 0.5,
+      "zoom": 1.25
+     }
+    },
+    "vehicles": [
+     {
+      "type": "airliner",
+      "path": [
+       [
+        0.25,
+        0.35
+       ],
+       [
+        0.5,
+        0.47
+       ],
+       [
+        0.78,
+        0.6
+       ]
+      ],
+      "scale": 0.6,
+      "trail": "smoke",
+      "wobble": 1,
+      "hole": {
+       "x": 0.2,
+       "y": -6,
+       "r": 70,
+       "start": 0,
+       "roof": true
+      }
+     }
+    ],
+    "sounds": [
+     {
+      "type": "engine_out",
+      "start": 0.4,
+      "end": 3.2
+     }
+    ]
+   },
+   "claim_ids": [
+    "c7"
+   ]
+  },
+  {
+   "id": "s7",
+   "narration": "They land at Kahului, about thirteen minutes after the blast. Sixty-five people are injured, but ninety-four survive.",
+   "visual": {
+    "kind": "world",
+    "sky": "day",
+    "transition": "cut",
+    "ground": {
+     "y": 0.6,
+     "material": "asphalt"
+    },
+    "camera": {
+     "from": {
+      "x": 0.42,
+      "y": 0.5,
+      "zoom": 1.4
+     },
+     "to": {
+      "x": 0.58,
+      "y": 0.5,
+      "zoom": 1.4
+     }
+    },
+    "props": [
+     {
+      "type": "runway",
+      "at": [
+       0,
+       0.6
+      ],
+      "to": [
+       1,
+       0.6
+      ],
+      "snap": false
+     },
+     {
+      "type": "control_tower",
+      "at": [
+       0.92,
+       0.6
+      ],
+      "scale": 0.55
+     }
+    ],
+    "vehicles": [
+     {
+      "type": "airliner",
+      "x": [
+       0.2,
+       0.52
+      ],
+      "y": [
+       0.44,
+       0.558
+      ],
+      "tilt": [
+       -5,
+       0
+      ],
+      "scale": 0.8,
+      "when": [
+       0,
+       2.6
+      ],
+      "ease": "out",
+      "hole": {
+       "x": 0.2,
+       "y": -6,
+       "r": 70,
+       "start": 0,
+       "roof": true
+      }
+     }
+    ],
+    "actors": [
+     {
+      "character": "pax",
+      "pose": "run",
+      "path": [
+       [
+        0.66,
+        0.6
+       ],
+       [
+        0.9,
+        0.6
+       ]
+      ],
+      "crowd": 6,
+      "spread": 0.03,
+      "appear": 3.2,
+      "stagger": 0.2
+     }
+    ],
+    "fx": [
+     {
+      "type": "dust",
+      "at": [
+       0.45,
+       0.59
+      ],
+      "start": 2.4,
+      "end": 3.5
+     }
+    ],
+    "sounds": [
+     {
+      "type": "impact",
+      "start": 2.5,
+      "gain": 0.6
+     },
+     {
+      "type": "siren",
+      "start": 3,
+      "gain": 0.5
+     }
+    ]
+   },
+   "claim_ids": [
+    "c8",
+    "c9"
+   ]
+  },
+  {
+   "id": "s8",
+   "narration": "The jet had flown eighty-nine thousand six hundred eighty flight cycles, the second most of any seven thirty-seven on Earth.",
+   "visual": {
+    "kind": "card",
+    "style": "stat",
+    "value": 89680,
+    "from": 0,
+    "title": "Flight cycles",
+    "background": "metal",
+    "transition": "flash"
+   },
+   "claim_ids": [
+    "c10"
+   ]
+  },
+  {
+   "id": "s9",
+   "narration": "Maintenance had missed fatigue cracks in its skin. New inspection rules followed. Follow for more.",
+   "visual": {
+    "kind": "world",
+    "sky": "none",
+    "transition": "zoom",
+    "camera": {
+     "from": {
+      "x": 0.5,
+      "y": 0.5,
+      "zoom": 1.0
+     },
+     "to": {
+      "x": 0.5,
+      "y": 0.5,
+      "zoom": 1.15
+     }
+    },
+    "vehicles": [
+     {
+      "type": "airliner",
+      "x": 0.5,
+      "y": 0.52,
+      "scale": 2.6
+     }
+    ],
+    "fx": [
+     {
+      "type": "crack",
+      "at": [
+       0.5,
+       0.535
+      ],
+      "radius": 0.4,
+      "start": 0.3,
+      "end": 2.0
+     },
+     {
+      "type": "glow",
+      "at": [
+       0.5,
+       0.53
+      ],
+      "radius": 0.25,
+      "color": "#ffffff",
+      "intensity": 0.6
+     }
+    ]
+   },
+   "claim_ids": [
+    "c11",
+    "c12"
+   ]
+  }
+ ]
+}

@@ -49,7 +49,7 @@ export interface VehicleSpec {
   appear?: number;                         // segundo en que aparece
   trail?: boolean | "smoke";               // estela (blanca o de humo) que sigue la trayectoria real
   break?: { at?: number; start?: number; angle?: number; drift?: number; drop?: number; duration?: number };   // se parte en dos (at: −0,5…0,5 del largo)
-  hole?: { x?: number; y?: number; r?: number; start?: number };            // boquete (x: −0,5…0,5 del largo; y, r en px del vehículo)
+  hole?: { x?: number; y?: number; r?: number; start?: number; roof?: boolean; top?: number };   // boquete (x: −0,5…0,5 del largo; y, r en px); roof: se arranca el techo hasta el borde y (top = techo del vehículo, −46 en aviones)
   x: number | [number, number];
   y: number | [number, number];
   scale?: number;
