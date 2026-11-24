@@ -79,13 +79,26 @@ def render(props: Path, out: Path, log: RunLogger, frames: str | None = None) ->
     log.log("render_done", seconds=round(time.time() - t0, 1))
 
 
-def mix(video: Path, voice_wav: Path, music_wav: Path, dest: Path, duration: float) -> None:
+SFX_GAIN = 0.8   # efectos respecto a la voz (antes de la normalización final a −14 LUFS)
+
+
+def mix(video: Path, voice_wav: Path, music_wav: Path, dest: Path, duration: float, sfx_wav: Path | None = None) -> None:
     lead = int(timeline.LEAD_S * 1000)
-    graph = (f"[1:a]adelay={lead}|{lead},aformat=channel_layouts=stereo,apad[v];"
-             f"[2:a]volume=0.32[m];[v]asplit[v1][v2];"
-             f"[m][v2]sidechaincompress=threshold=0.025:ratio=9:attack=15:release=450[md];"
-             f"[v1][md]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11[a]")
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(video), "-i", str(voice_wav), "-i", str(music_wav),
+    if sfx_wav is not None:
+        # música muy agachada bajo la voz; los efectos solo un poco (que se sigan oyendo lluvia, golpes…)
+        graph = (f"[1:a]adelay={lead}|{lead},aformat=channel_layouts=stereo,apad[v];"
+                 f"[2:a]volume=0.32[m];[3:a]aformat=channel_layouts=stereo,volume={SFX_GAIN}[s];[v]asplit=3[v1][v2][v3];"
+                 f"[m][v2]sidechaincompress=threshold=0.025:ratio=9:attack=15:release=450[md];"
+                 f"[s][v3]sidechaincompress=threshold=0.03:ratio=3:attack=20:release=500[sd];"
+                 f"[v1][md][sd]amix=inputs=3:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11[a]")
+        inputs = ["-i", str(video), "-i", str(voice_wav), "-i", str(music_wav), "-i", str(sfx_wav)]
+    else:
+        graph = (f"[1:a]adelay={lead}|{lead},aformat=channel_layouts=stereo,apad[v];"
+                 f"[2:a]volume=0.32[m];[v]asplit[v1][v2];"
+                 f"[m][v2]sidechaincompress=threshold=0.025:ratio=9:attack=15:release=450[md];"
+                 f"[v1][md]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11[a]")
+        inputs = ["-i", str(video), "-i", str(voice_wav), "-i", str(music_wav)]
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *inputs,
                     "-filter_complex", graph, "-map", "0:v", "-map", "[a]", "-t", f"{duration:.3f}",
                     "-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-pix_fmt", "yuv420p",
                     "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", str(dest)], check=True, timeout=1800)
@@ -116,6 +129,11 @@ def produce(ep_path: Path, out: Path, voice_mode: str = "auto", do_render: bool 
     from video_engine import music
 
     music_wav = music.write_track(tl["duration_s"] + 0.5, out / "music.wav", ep.get("music", "dread"), tl["cuts_s"])
+    sfx_wav = None
+    if ep.get("sfx", True):
+        from cutaway.engine import sfx
+        sfx_wav = sfx.write(tl["scenes"], FPS, tl["duration_s"] + 0.5, out / "sfx.wav")
+        log.log("sfx_done")
     manifest = {"episode_id": ep["episode_id"], "title": ep["title"], "part": ep.get("part"), "brand": ch.get("brand"),
                 "voice_engine": engine, "alignment": method, "duration_s": round(tl["duration_s"], 2),
                 "scenes": [{"id": s["id"], "start_s": round(s["start"] / FPS, 2), "seconds": round(s["frames"] / FPS, 2)} for s in tl["scenes"]],
@@ -124,7 +142,7 @@ def produce(ep_path: Path, out: Path, voice_mode: str = "auto", do_render: bool 
         silent = out / "silent.mp4"
         render(props_path, silent, log, frames)
         final = out / "final.mp4"
-        mix(silent, voice_wav, music_wav, final, tl["duration_s"] if not frames else qa.duration(silent))
+        mix(silent, voice_wav, music_wav, final, tl["duration_s"] if not frames else qa.duration(silent), sfx_wav)
         silent.unlink(missing_ok=True)
         report = qa.check(final, tl["duration_s"] if not frames else None, engine, method)
         qa.contact_sheet(final, out / "contact.jpg")

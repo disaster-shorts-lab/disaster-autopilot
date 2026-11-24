@@ -1,0 +1,362 @@
+"""Diseño de sonido procedural del motor cutaway (solo numpy, sin muestras ni licencias).
+
+Lee las escenas ya temporizadas (las mismas que van a Remotion) y genera una pista de efectos:
+  · ambientes por escena (lluvia, viento, tormenta, mar, bajo el agua, cueva, fuego, motores…)
+  · golpes sincronizados con lo que se ve (relámpagos, explosiones, temblores, pins del mapa, tarjetas)
+  · un "whoosh" suave en cada corte.
+Todo se deduce del propio episodio: no hay que escribir nada nuevo en los JSON.
+"""
+from __future__ import annotations
+
+import math
+import wave
+from pathlib import Path
+
+import numpy as np
+
+SR = 48000
+
+
+# ----------------------------------------------------------------- utilidades
+def _rng(seed: int) -> np.random.Generator:
+    return np.random.default_rng(seed)
+
+
+def _band(n: int, lo: float, hi: float, seed: int, tilt: float = 0.0) -> np.ndarray:
+    """Ruido de banda [lo, hi] Hz generado en frecuencia (bordes suaves). tilt<0 oscurece."""
+    r = _rng(seed)
+    nf = n // 2 + 1
+    f = np.fft.rfftfreq(n, 1 / SR)
+    spec = (r.standard_normal(nf) + 1j * r.standard_normal(nf))
+    g = 1 / (1 + (lo / np.maximum(f, 1)) ** 4) / (1 + (f / hi) ** 4)
+    if tilt:
+        g = g * (np.maximum(f, 20) / 1000) ** tilt
+    x = np.fft.irfft(spec * g, n)
+    return x / (np.abs(x).max() + 1e-9)
+
+
+def _lp(x: np.ndarray, hi: float) -> np.ndarray:
+    X = np.fft.rfft(x)
+    f = np.fft.rfftfreq(len(x), 1 / SR)
+    return np.fft.irfft(X / (1 + (f / hi) ** 4), len(x))
+
+
+def _lfo(n: int, hz: float, seed: int, depth: float = 0.5) -> np.ndarray:
+    """Modulación lenta y suave (suma de senos con fase aleatoria), entre 1-depth y 1."""
+    r = _rng(seed)
+    t = np.arange(n) / SR
+    m = sum(np.sin(2 * np.pi * hz * k * t + r.uniform(0, 6.28)) / k for k in (1, 1.7, 2.9))
+    m = (m - m.min()) / (np.ptp(m) + 1e-9)
+    return 1 - depth + depth * m
+
+
+def _env(n: int, a: float, d: float, curve: float = 4.0) -> np.ndarray:
+    na = max(1, int(a * SR))
+    t = np.arange(n) / SR
+    e = np.exp(-curve * np.maximum(0, t - a) / max(d, 1e-3))
+    e[:na] = np.linspace(0, 1, na)[: min(na, n)]
+    return e
+
+
+def _place(buf: np.ndarray, x: np.ndarray, at: float, gain: float, pan: float = 0.0) -> None:
+    i = int(at * SR)
+    if i >= buf.shape[0] or i + len(x) <= 0:
+        return
+    s = max(0, -i)
+    x = x[s:]
+    i = max(0, i)
+    m = min(len(x), buf.shape[0] - i)
+    l, r = math.cos((pan + 1) * math.pi / 4), math.sin((pan + 1) * math.pi / 4)
+    buf[i:i + m, 0] += x[:m] * gain * l * 1.41
+    buf[i:i + m, 1] += x[:m] * gain * r * 1.41
+
+
+# ----------------------------------------------------------------- sonidos
+def rain(n, seed):
+    hiss = _band(n, 900, 9000, seed, tilt=-0.3) * 0.55
+    r = _rng(seed + 1)
+    drops = np.zeros(n)
+    idx = r.integers(0, n, size=int(n / SR * 260))
+    drops[idx] = r.uniform(-1, 1, size=len(idx))
+    drops = _lp(drops, 7000) * 3
+    return (hiss + drops * 0.35) * _lfo(n, 0.11, seed, 0.25)
+
+
+def wind(n, seed, strong=False):
+    x = _band(n, 120, 1400 if strong else 900, seed, tilt=-0.6)
+    return x * _lfo(n, 0.07, seed + 3, 0.75 if strong else 0.6)
+
+
+def thunder(seed, close=True):
+    n = int(SR * (3.2 if close else 4.5))
+    crack = _band(n, 300, 6000, seed) * _env(n, 0.005, 0.12, 6) if close else 0
+    roll = _band(n, 25, 260, seed + 1, tilt=-0.8) * _env(n, 0.08 if close else 0.5, 1.8, 3) * _lfo(n, 2.2, seed + 2, 0.7)
+    return crack * 0.8 + roll * 1.2
+
+
+def sea(n, seed):
+    wash = _band(n, 80, 2200, seed, tilt=-0.5)
+    swell = 0.35 + 0.65 * (0.5 + 0.5 * np.sin(2 * np.pi * np.arange(n) / SR / 6.5 + _rng(seed).uniform(0, 6)))
+    return wash * swell ** 2
+
+
+def underwater(n, seed):
+    rumble = _band(n, 30, 380, seed, tilt=-1.0) * _lfo(n, 0.09, seed + 1, 0.4)
+    return rumble
+
+
+def bubbles(n, seed, rate=5.0):
+    out = np.zeros(n)
+    r = _rng(seed)
+    t = 0.0
+    while t < n / SR:
+        t += r.exponential(1 / rate)
+        f0 = r.uniform(500, 1400)
+        m = int(SR * r.uniform(0.04, 0.09))
+        tt = np.arange(m) / SR
+        blip = np.sin(2 * np.pi * (f0 * tt + f0 * 2.5 * tt ** 2 / 0.09)) * np.exp(-tt * 45)
+        i = int(t * SR)
+        if i + m < n:
+            out[i:i + m] += blip * r.uniform(0.3, 1)
+    return out
+
+
+def cave(n, seed):
+    tone = _band(n, 40, 300, seed, tilt=-1.0) * 0.5
+    r = _rng(seed + 4)
+    drips = np.zeros(n)
+    t = r.uniform(0.3, 1.5)
+    while t < n / SR - 0.75:
+        m = int(SR * 0.7)
+        tt = np.arange(m) / SR
+        f0 = r.uniform(900, 1700)
+        d = np.sin(2 * np.pi * f0 * tt * (1 + 0.4 * np.exp(-tt * 30))) * np.exp(-tt * 28)
+        echo = np.zeros(m)
+        for k, (lag, g) in enumerate([(0.11, 0.35), (0.23, 0.2), (0.37, 0.1)]):
+            j = int(lag * SR)
+            echo[j:] += d[: m - j] * g
+        i = int(t * SR)
+        drips[i:i + m] += (d + echo) * r.uniform(0.4, 1)
+        t += r.uniform(1.4, 3.2)
+    return tone + drips * 0.6
+
+
+def fire(n, seed):
+    roar = _band(n, 60, 900, seed, tilt=-0.6) * _lfo(n, 0.5, seed, 0.4) * 0.7
+    r = _rng(seed + 5)
+    cr = np.zeros(n)
+    idx = r.integers(0, n, size=int(n / SR * 40))
+    cr[idx] = r.uniform(-1, 1, size=len(idx)) ** 3
+    return roar + _lp(cr, 5000) * 4
+
+
+def engine(n, seed, kind):
+    t = np.arange(n) / SR
+    if kind in ("airliner", "jet", "small_plane"):
+        base = {"airliner": 70, "jet": 95, "small_plane": 110}[kind]
+        hum = sum(np.sin(2 * np.pi * base * k * t) / k for k in (1, 2, 3)) * 0.25
+        return hum * 0.5 + _band(n, 200, 4000, seed, tilt=-0.4) * 0.8
+    if kind == "helicopter":
+        thump = (0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 17 * t))) * _band(n, 40, 500, seed)
+        return thump * 0.9 + _band(n, 300, 3000, seed + 1) * 0.2
+    if kind in ("ship", "liner", "boat", "lifeboat", "submarine"):
+        base = 38 if kind in ("ship", "liner") else 55
+        return sum(np.sin(2 * np.pi * base * k * t) / k for k in (1, 2, 3, 4)) * 0.25 + _band(n, 30, 250, seed) * 0.5
+    if kind == "train":
+        rumble = _band(n, 35, 400, seed, tilt=-0.8)
+        clack = np.zeros(n)
+        period = 0.9
+        for k in range(int(n / SR / period) + 1):
+            for off in (0.0, 0.14):
+                i = int((k * period + off) * SR)
+                m = int(0.08 * SR)
+                if i + m < n:
+                    clack[i:i + m] += _band(m, 500, 3000, seed + k) * np.exp(-np.arange(m) / SR * 60)
+        return rumble * 0.8 + clack * 0.6
+    if kind in ("car", "truck"):
+        base = 32 if kind == "truck" else 45
+        return sum(np.sin(2 * np.pi * base * k * t) / k for k in (1, 2, 3)) * 0.3 + _band(n, 60, 900, seed) * 0.4
+    if kind == "rocket":
+        return _band(n, 25, 3000, seed, tilt=-0.7) * _lfo(n, 3, seed, 0.3)
+    return np.zeros(n)
+
+
+def boom(seed):
+    n = int(SR * 3.0)
+    t = np.arange(n) / SR
+    sub = np.sin(2 * np.pi * (55 * t - 25 * t ** 2)) * np.exp(-t * 2.2)
+    body = _band(n, 30, 1800, seed, tilt=-0.7) * _env(n, 0.004, 0.9, 3)
+    return sub * 0.9 + body
+
+
+def rumble_shake(dur, seed):
+    n = int(SR * dur)
+    return _band(n, 20, 160, seed, tilt=-1) * _lfo(n, 4.0, seed, 0.6) * _env(n, 0.2, dur, 1.5)
+
+
+def whoosh(seed, dur=0.55):
+    n = int(SR * dur)
+    x = _band(n, 300, 6000, seed, tilt=-0.4)
+    e = np.sin(np.linspace(0, np.pi, n)) ** 2
+    return x * e
+
+
+def pin_drop(seed):
+    n = int(SR * 0.9)
+    t = np.arange(n) / SR
+    thump = np.sin(2 * np.pi * (90 * t - 40 * t ** 2)) * np.exp(-t * 18)
+    ping = np.sin(2 * np.pi * 1320 * t) * np.exp(-t * 7) * 0.35 + np.sin(2 * np.pi * 1980 * t) * np.exp(-t * 9) * 0.15
+    return thump + ping
+
+
+def hit(seed):
+    n = int(SR * 1.6)
+    t = np.arange(n) / SR
+    return np.sin(2 * np.pi * (70 * t - 18 * t ** 2)) * np.exp(-t * 4) + _band(n, 200, 5000, seed) * np.exp(-t * 14) * 0.5
+
+
+# ----------------------------------------------------------------- análisis de escenas
+def lightning_onsets(dur: float) -> list[float]:
+    """Mismo criterio que World.tsx: destello cuando sin(t·7.3)>0.96 o sin(t·3.1+1)>0.985."""
+    out, on = [], False
+    for k in range(int(dur * 60)):
+        t = k / 60
+        now = math.sin(t * 7.3) > 0.96 or math.sin(t * 3.1 + 1) > 0.985
+        if now and not on and (not out or t - out[-1] > 1.6):
+            out.append(t)
+        on = now
+    return out
+
+
+def scene_layers(v: dict) -> dict:
+    """Qué suena en una escena, deducido de lo que se ve."""
+    kind = v.get("kind")
+    L: dict = {"beds": [], "events": []}
+    if kind == "map":
+        L["beds"].append(("wind", 0.10))
+        return L
+    if kind == "card":
+        L["events"].append(("hit", 0.15, 0.55))
+        return L
+    if kind != "world":
+        return L
+    fx = {f.get("type"): f for f in v.get("fx", [])}
+    sky = v.get("sky", "day")
+    actors = v.get("actors", [])
+    water = v.get("water")
+    tunnels = bool(v.get("tunnels"))
+    diving = any(a.get("pose") in ("dive", "swim") for a in actors)
+    in_tunnel_water = bool(water and water.get("inTunnelsOnly"))
+    if "rain" in fx:
+        L["beds"].append(("rain", 0.30))
+    if sky == "storm" or "snow" in fx or v.get("mountain"):
+        L["beds"].append(("wind_strong" if (sky == "storm" or "snow" in fx) else "wind", 0.20))
+    if "lightning" in fx:
+        L["events"].append(("lightning", 0, 0.65))
+    if diving and (in_tunnel_water or v.get("seabed")):
+        L["beds"].append(("underwater", 0.55))
+        L["beds"].append(("bubbles", 0.18))
+    elif water and not in_tunnel_water:
+        L["beds"].append(("sea", 0.32 if "waves" in fx else 0.2))
+    elif in_tunnel_water:
+        L["beds"].append(("sea", 0.07))   # agua quieta en el sifón: chapoteo muy suave
+    if tunnels and not diving:
+        L["beds"].append(("cave", 0.32))
+    if "fire" in fx or any(vh.get("fire") for vh in v.get("vehicles", [])):
+        L["beds"].append(("fire", 0.22))
+    if "bubbles" in fx and not diving:
+        L["beds"].append(("bubbles", 0.14))
+    for vh in v.get("vehicles", [])[:2]:
+        L["beds"].append(("engine:" + vh.get("type", ""), 0.16))
+    for f in v.get("fx", []):
+        if f.get("type") == "explosion":
+            L["events"].append(("boom", f.get("start", 0), 0.95))
+        elif f.get("type") == "shake":
+            L["events"].append(("shake", f.get("start", 0), 0.7, (f.get("end") or f.get("start", 0) + 1.5) - f.get("start", 0)))
+        elif f.get("type") == "flash":
+            L["events"].append(("hit", f.get("start", 0), 0.6))
+    if v.get("building", {}).get("collapse"):
+        c = v["building"]["collapse"]
+        L["events"].append(("shake", c[0], 0.9, max(0.8, c[1] - c[0] + 1)))
+    return L
+
+
+def bed(name: str, n: int, seed: int) -> np.ndarray:
+    if name == "rain":
+        return rain(n, seed)
+    if name == "wind":
+        return wind(n, seed)
+    if name == "wind_strong":
+        return wind(n, seed, strong=True)
+    if name == "sea":
+        return sea(n, seed)
+    if name == "underwater":
+        return underwater(n, seed)
+    if name == "bubbles":
+        return bubbles(n, seed)
+    if name == "cave":
+        return cave(n, seed)
+    if name == "fire":
+        return fire(n, seed)
+    if name.startswith("engine:"):
+        return engine(n, seed, name.split(":", 1)[1])
+    return np.zeros(n)
+
+
+# ----------------------------------------------------------------- pista completa
+def build(scenes: list[dict], fps: int, duration: float, lead: float = 0.0) -> np.ndarray:
+    total = int((duration + 1.0) * SR)
+    buf = np.zeros((total, 2))
+    fade = 0.35
+    for si, s in enumerate(scenes):
+        start = s["start"] / fps
+        dur = s["frames"] / fps
+        v = s.get("visual", {})
+        L = scene_layers(v)
+        a0 = max(0.0, start - fade / 2)
+        n = int((dur + fade) * SR)
+        if n <= 0:
+            continue
+        env = np.ones(n)
+        nf = int(fade * SR)
+        env[:nf] = np.linspace(0, 1, nf)
+        env[-nf:] = np.linspace(1, 0, nf)
+        for k, (name, gain) in enumerate(L["beds"]):
+            x = bed(name, n, seed=1000 * si + 17 * k + 3) * env
+            pan = 0.15 * math.sin(si * 1.7 + k)
+            _place(buf, x, a0, gain, pan)
+        for ev in L["events"]:
+            name, at, gain = ev[0], ev[1], ev[2]
+            if name == "lightning":
+                for j, t in enumerate(lightning_onsets(dur)):
+                    _place(buf, thunder(si * 50 + j, close=j % 2 == 0), start + t + (0.05 if j % 2 == 0 else 0.6), gain * (1 if j % 2 == 0 else 0.6), pan=0.3 * math.sin(j))
+            elif name == "boom":
+                _place(buf, boom(si), start + at, gain)
+            elif name == "shake":
+                _place(buf, rumble_shake(ev[3], si), start + at, gain)
+            elif name == "hit":
+                _place(buf, hit(si), start + at, gain)
+        if v.get("kind") == "map":
+            pts = v.get("points", [])
+            for i in range(len(pts)):
+                t0 = (0.2 if v.get("zoom_in") is False else dur * 0.3) + i * 0.4
+                _place(buf, pin_drop(si * 10 + i), start + t0 + 0.3, 0.55, pan=0.2 * (i % 3 - 1))
+            if v.get("zoom_in") is not False:
+                _place(buf, whoosh(si, 1.2), start, 0.25)
+        if si > 0:
+            _place(buf, whoosh(si + 77), start - 0.3, 0.16, pan=0.25 if si % 2 else -0.25)
+    peak = np.abs(buf).max()
+    if peak > 0:
+        buf *= 0.5 / peak if peak > 0.5 else 1.0
+    return buf[: int(duration * SR)]
+
+
+def write(scenes: list[dict], fps: int, duration: float, dest: Path) -> Path:
+    x = build(scenes, fps, duration)
+    pcm = (np.clip(x, -1, 1) * 32767).astype("<i2")
+    with wave.open(str(dest), "wb") as w:
+        w.setnchannels(2)
+        w.setsampwidth(2)
+        w.setframerate(SR)
+        w.writeframes(pcm.tobytes())
+    return dest

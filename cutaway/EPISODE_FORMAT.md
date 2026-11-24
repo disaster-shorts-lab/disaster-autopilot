@@ -85,6 +85,14 @@ route: {coords: [[lon, lat], …], vehicle?, dashed?}, title?}` — países con 
 `style`: `stat` (value numérico que cuenta desde `from`, `unit`, `title`), `timeline`/`list` (≤5 items `{label ≤30, value}`),
 `text` (frase grande en `value`), `compare` (2 items con `value`). `background`: material o color.
 
+## Sonido (automático)
+El motor genera solo la pista de efectos (`cutaway/engine/sfx.py`, sin muestras externas) a partir de lo que se ve:
+- `fx: rain` → lluvia · cielo `storm`, `snow` o `mountain` → viento · `fx: lightning` → truenos en el mismo instante de cada destello.
+- buceadores (`dive`/`swim`) en agua → ambiente subacuático + burbujas · túneles sin buceo → cueva con goteo y eco · agua del sifón → chapoteo suave · mar abierto → oleaje (`waves` lo sube).
+- `fx: fire` o vehículo con `fire` → fuego · vehículos → su motor (avión, helicóptero, barco, tren, coche, cohete).
+- `explosion` → explosión · `shake` y edificios que se derrumban → retumbo · `flash` y tarjetas → golpe · mapa → zoom con "whoosh" y un golpe por cada pin al caer · cada corte → whoosh suave.
+- Para desactivarlo en un episodio: `"sfx": false`.
+
 ## Recetas
 - **Cueva / mina**: `sky` day/storm/none, `ground` con `profile` (montaña), un túnel largo con subidas y bajadas; agua con `x` en los sifones;
   `darkness` + `lamp` dentro; `supports` en minas. Personajes con `on_tunnel`.
