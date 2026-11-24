@@ -1,0 +1,19 @@
+{
+  "episode_id": "2026-11-25-aloha-243-01-en",
+  "mode": "now",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "post_id": "6b060447e57cd4af41f80af1"
+    },
+    "tiktok": {
+      "ok": true,
+      "post_id": "6b060451bc79b3715eb004bb"
+    },
+    "youtube": {
+      "ok": true,
+      "post_id": "6b06045cbbd94e83697203d4"
+    }
+  },
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1795556421/mayday/episodes/2026-11-25-aloha-243-01-en/eba44555025235f6f313.mp4"
+}
