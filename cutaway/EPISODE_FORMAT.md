@@ -85,6 +85,18 @@ route: {coords: [[lon, lat], …], vehicle?, dashed?}, title?}` — países con 
 `style`: `stat` (value numérico que cuenta desde `from`, `unit`, `title`), `timeline`/`list` (≤5 items `{label ≤30, value}`),
 `text` (frase grande en `value`), `compare` (2 items con `value`). `background`: material o color.
 
+## Física real: `fx: debris`
+Rocas, escombros o restos simulados con Matter.js: caen con gravedad, rebotan, ruedan por la ladera y se amontonan
+sobre el terreno, el fondo marino o el suelo de los túneles. Es determinista (siempre sale igual).
+```json
+{"type": "debris", "at": [0.85, 0.2], "start": 0.3, "count": 22, "radius": 0.1, "size": 1, "material": "rock"}
+{"type": "debris", "at": [0.5, 0.62], "start": 0.25, "count": 24, "burst": true, "size": 0.7, "material": "metal"}
+```
+- `at` punto de aparición · `radius` dispersión (fracción del ancho) · `count` ≤ 40 · `size` escala de los trozos.
+- `burst: true` los lanza hacia fuera (combínalo con `explosion` en el mismo punto). Sin `burst` se sueltan (desprendimiento, derrumbe en mina).
+- Recetas: desprendimiento en ladera (`at` encima de la cumbre), hundimiento de galería (`at` en el techo del túnel + `shake` + `dust`), explosión con restos.
+- Suena solo: golpes de rocas cayendo sincronizados con `start`.
+
 ## Sonido (automático)
 El motor genera solo la pista de efectos (`cutaway/engine/sfx.py`, sin muestras externas) a partir de lo que se ve:
 - `fx: rain` → lluvia · cielo `storm`, `snow` o `mountain` → viento · `fx: lightning` → truenos en el mismo instante de cada destello.

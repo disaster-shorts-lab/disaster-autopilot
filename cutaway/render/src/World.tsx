@@ -3,14 +3,15 @@ import { staticFile } from "remotion";
 import { noise2D } from "@remotion/noise";
 import { Figure, POSES, isCyclic } from "./Figure";
 import { Prop } from "./Props";
+import { Debris } from "./Physics";
+import { TEX, texUrl } from "./Textures";
 import { FIRE_AT, Fire, Smoke, Vehicle, VEHICLE_LEN } from "./Vehicles";
 import { Character, Pt, WorldVisual, ActorSpec } from "./types";
 import { getLength, getPointAtLength } from "@remotion/paths";
 import { EASE, MAT_COLOR, SKY, along, anim, clamp, lerp, polyPath, rand, smoothPath } from "./util";
 
 export const SW = 1080, SH = 1920;
-const TEX = ["rock", "rock_tan", "earth", "sand", "snow", "ice", "concrete", "metal", "wood", "grass", "seabed"];
-const fill = (uid: string, m: string) => (TEX.includes(m) ? `url(#${uid}-${m})` : m.startsWith("#") ? m : MAT_COLOR[m] ?? "#555");
+const fill = (_uid: string, m: string) => (TEX.includes(m) ? texUrl(m) : m.startsWith("#") ? m : MAT_COLOR[m] ?? "#555");
 
 const PRONE = new Set(["crawl", "struggle", "swim", "dive", "lie"]);
 const STRIDE: Record<string, number> = { walk: 150, run: 270, crawl: 95, struggle: 60, swim: 190, dive: 230, climb: 110, carry: 140 };
@@ -296,8 +297,6 @@ export const World: React.FC<{ v: WorldVisual; t: number; dur: number; uid: stri
   return (
     <svg width={SW} height={SH} viewBox={`0 0 ${SW} ${SH}`} style={{ position: "absolute", inset: 0 }}>
       <defs>
-        {TEX.map((m) => <pattern key={m} id={`${uid}-${m}`} patternUnits="userSpaceOnUse" width={512} height={512}>
-          <image href={staticFile(`textures/${m}.png`)} width={512} height={512} /></pattern>)}
         <linearGradient id={`${uid}-sky`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={skyTop} /><stop offset="1" stopColor={skyBot} /></linearGradient>
       </defs>
       <rect width={SW} height={SH} fill={skyTop} />
@@ -334,6 +333,18 @@ export const World: React.FC<{ v: WorldVisual; t: number; dur: number; uid: stri
           const to = p.to ? [p.to[0] * W - at[0] * W, p.to[1] * H - y] : [0, 0];
           return <g key={i} transform={`translate(${at[0] * W},${y}) rotate(${p.rotate ?? 0}) scale(${p.scale ?? 1})`}><Prop p={p} t={t} dx={to[0] / (p.scale ?? 1)} dy={to[1] / (p.scale ?? 1)} /></g>;
         })}
+        {(v.fx ?? []).map((f, i) => f.type !== "debris" ? null : (() => {
+          // suelos contra los que chocan: terreno, ladera, fondo marino y suelo de cada túnel
+          const statics: Pt[][] = [];
+          if (v.ground?.profile) statics.push(v.ground.profile.map((p) => [p[0] * W, p[1] * H] as Pt));
+          else if (v.ground) statics.push([[-50, groundY], [W + 50, groundY]]);
+          if (v.mountain) statics.push(v.mountain.points.map((p) => [p[0] * W, p[1] * H] as Pt));
+          if (v.seabed) statics.push([[-50, v.seabed.y * H], [W + 50, v.seabed.y * H]]);
+          (v.tunnels ?? []).forEach((_, ti) => { const fl = tunnelFloor(v, ti, W, H, chars); if (fl) statics.push(fl.map((p) => [p[0] * W, p[1] * H] as Pt)); });
+          const d = { at: f.at ?? [0.5, 0.2], start: f.start ?? 0, count: Math.min(40, f.count ?? Math.round(10 * (f.intensity ?? 1))), size: f.size ?? 1,
+            burst: !!f.burst, spread: f.radius ?? 0.12, material: f.material ?? "rock" };
+          return <Debris key={`deb${i}`} d={d} statics={statics} t={t} W={W} H={H} fillFor={(m) => fill(uid, m)} seed={7 + i * 101} uid={uid} />;
+        })())}
         {actors.filter((x) => x.s.visible).map(({ a, s, i }) => {
           const ch = chars[a.character] ?? { id: a.character, color: "#2f6bff" };
           const speed = a.speed ?? SPEED[a.pose] ?? 1;
@@ -361,6 +372,7 @@ export const World: React.FC<{ v: WorldVisual; t: number; dur: number; uid: stri
             case "sparks": return <g key={i}>{[...Array(16)].map((_, j) => { const l = (t * 1.4 + j / 16) % 1; const a = rand(j) * Math.PI * 2; return <circle key={j} cx={x + Math.cos(a) * l * 160} cy={y + Math.sin(a) * l * 160 + l * l * 120} r={3} fill="#ffd23a" opacity={1 - l} />; })}</g>;
             case "spotlight": return <circle key={i} cx={x} cy={y} r={(f.radius ?? 0.2) * W} fill="#fff6c8" opacity={0.18 * k} style={{ mixBlendMode: "screen" }} />;
             case "dust": return <g key={i}>{[...Array(20)].map((_, j) => <circle key={j} cx={x + (rand(j) - 0.5) * 400 + Math.sin(t + j) * 20} cy={y + (rand(j + 9) - 0.5) * 300 - t * 10} r={2 + rand(j + 2) * 3} fill="#d8cdb8" opacity={0.5} />)}</g>;
+            case "debris": return null;   // se dibuja con física real antes que los personajes
             default: return null;
           }
         })}

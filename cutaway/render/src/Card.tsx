@@ -4,7 +4,7 @@ import { CardVisual } from "./types";
 import { EASE, clamp } from "./util";
 
 const SW = 1080, SH = 1920;
-const TEX = ["rock", "rock_tan", "earth", "sand", "snow", "ice", "concrete", "metal", "wood", "grass", "seabed"];
+import { TEX, texUrl } from "./Textures";
 const txt = { fontFamily: "Montserrat", fontWeight: 900 as const, fill: "#fff", stroke: "#000", paintOrder: "stroke" as const };
 
 const fmt = (n: number, d: number) => n.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -16,10 +16,9 @@ export const Card: React.FC<{ v: CardVisual; t: number; dur: number; uid: string
   return (
     <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}>
       <defs>
-        {TEX.includes(bg) ? <pattern id={`${uid}-bg`} patternUnits="userSpaceOnUse" width={512} height={512}><image href={staticFile(`textures/${bg}.png`)} width={512} height={512} /></pattern> : null}
         <radialGradient id={`${uid}-vg`} cx="0.5" cy="0.45" r="0.75"><stop offset="0.3" stopColor="#000" stopOpacity="0.35" /><stop offset="1" stopColor="#000" stopOpacity="0.88" /></radialGradient>
       </defs>
-      <rect width={SW} height={SH} fill={TEX.includes(bg) ? `url(#${uid}-bg)` : bg} transform={`scale(${1 + t * 0.01})`} />
+      <rect width={SW} height={SH} fill={TEX.includes(bg) ? texUrl(bg) : bg} transform={`scale(${1 + t * 0.01})`} />
       <rect width={SW} height={SH} fill={`url(#${uid}-vg)`} />
       {v.title ? <text x={SW / 2} y={640} textAnchor="middle" fontSize={54} {...txt} strokeWidth={10} fill="#ffd23a" opacity={pop}>{v.title.toUpperCase()}</text> : null}
       {v.style === "stat" ? (() => {

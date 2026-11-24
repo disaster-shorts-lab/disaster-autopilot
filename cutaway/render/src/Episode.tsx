@@ -4,6 +4,7 @@ import { noise2D } from "@remotion/noise";
 import { Card } from "./Card";
 import { MapScene } from "./MapScene";
 import { World } from "./World";
+import { TexDefs } from "./Textures";
 import { CaptionWord, EpisodeProps, Hud, SceneProps } from "./types";
 import { EASE, clamp } from "./util";
 
@@ -97,6 +98,7 @@ export const Episode: React.FC<EpisodeProps> = (p) => {
   const titleFrames = Math.round((p.title?.seconds ?? 2.4) * p.fps);
   return (
     <AbsoluteFill style={{ backgroundColor: "#000" }}>
+      <TexDefs />
       {p.scenes.map((s, i) => (
         <Sequence key={s.id} from={s.start} durationInFrames={s.frames + (i < p.scenes.length - 1 ? FADE : 0)} layout="none">
           <Scene s={s} p={p} first={i === 0} />

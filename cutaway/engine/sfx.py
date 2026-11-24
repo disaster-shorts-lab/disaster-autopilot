@@ -194,6 +194,23 @@ def rumble_shake(dur, seed):
     return _band(n, 20, 160, seed, tilt=-1) * _lfo(n, 4.0, seed, 0.6) * _env(n, 0.2, dur, 1.5)
 
 
+def rubble(seed, dur=2.2):
+    """Rocas o restos cayendo: golpes graves que se espacian y se apagan (como los que se ven caer)."""
+    n = int(SR * (dur + 0.8))
+    out = np.zeros(n)
+    r = _rng(seed)
+    t = 0.0
+    while t < dur:
+        m = int(SR * 0.35)
+        tt = np.arange(m) / SR
+        f0 = r.uniform(45, 110)
+        thud = np.sin(2 * np.pi * f0 * tt) * np.exp(-tt * 16) + _band(m, 150, 2500, int(r.integers(1e6))) * np.exp(-tt * 30) * 0.5
+        i = int(t * SR)
+        out[i:i + m] += thud * r.uniform(0.4, 1) * (1 - 0.6 * t / dur)
+        t += r.exponential(0.09 + 0.25 * t / dur)
+    return out
+
+
 def whoosh(seed, dur=0.55):
     n = int(SR * dur)
     x = _band(n, 300, 6000, seed, tilt=-0.4)
@@ -273,6 +290,8 @@ def scene_layers(v: dict) -> dict:
             L["events"].append(("boom", f.get("start", 0), 0.95))
         elif f.get("type") == "shake":
             L["events"].append(("shake", f.get("start", 0), 0.7, (f.get("end") or f.get("start", 0) + 1.5) - f.get("start", 0)))
+        elif f.get("type") == "debris":
+            L["events"].append(("rubble", f.get("start", 0) + (0.25 if f.get("burst") else 0.45), 0.7))
         elif f.get("type") == "flash":
             L["events"].append(("hit", f.get("start", 0), 0.6))
     if v.get("building", {}).get("collapse"):
@@ -334,6 +353,8 @@ def build(scenes: list[dict], fps: int, duration: float, lead: float = 0.0) -> n
                 _place(buf, boom(si), start + at, gain)
             elif name == "shake":
                 _place(buf, rumble_shake(ev[3], si), start + at, gain)
+            elif name == "rubble":
+                _place(buf, rubble(si * 7 + int(at * 10)), start + at, gain)
             elif name == "hit":
                 _place(buf, hit(si), start + at, gain)
         if v.get("kind") == "map":

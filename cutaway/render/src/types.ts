@@ -52,8 +52,9 @@ export interface PropSpec {
 }
 
 export interface FxSpec {
-  type: "rain" | "snow" | "dust" | "smoke" | "fire" | "bubbles" | "sparks" | "flash" | "shake" | "fog" | "lightning" | "spotlight" | "darkness" | "waves" | "rising_water" | "explosion";
+  type: "rain" | "snow" | "dust" | "smoke" | "fire" | "bubbles" | "sparks" | "flash" | "shake" | "fog" | "lightning" | "spotlight" | "darkness" | "waves" | "rising_water" | "explosion" | "debris";
   at?: Pt; radius?: number; intensity?: number; start?: number; end?: number;
+  count?: number; size?: number; burst?: boolean; material?: string;   // solo "debris" (física real)
 }
 
 export interface Callout { text: string; at: Pt; side?: "left" | "right" | "up" | "down"; color?: string; start?: number }
