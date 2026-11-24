@@ -1,0 +1,30 @@
+{
+  "name": "video-engine-render3d",
+  "private": true,
+  "description": "Render 3D procedural (Three.js + Remotion) para video_engine. Licencia Remotion: Free License (individuo).",
+  "scripts": {
+    "render": "remotion render src/index.ts",
+    "setup:premium2d": "npm install --no-save --package-lock=false --ignore-scripts flubber@0.4.2 lottie-web@5.13.0 pixi.js@8.23.0 @theatre/core@0.7.2",
+    "theatre:camera": "node tools/export-theatre-camera.cjs"
+  },
+  "dependencies": {
+    "@react-three/fiber": "^9.8.2",
+    "@react-three/postprocessing": "^3.2.2",
+    "@remotion/cli": "4.0.545",
+    "@remotion/gsap": "4.0.545",
+    "@remotion/layout-utils": "4.0.545",
+    "@remotion/noise": "4.0.545",
+    "@remotion/three": "4.0.545",
+    "gsap": "3.15.1",
+    "postprocessing": "^6.39.6",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.545",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.2",
+    "@types/three": "0.180.0",
+    "typescript": "5.9.3"
+  }
+}

@@ -1,0 +1,462 @@
+"""ORYNAX: script-first, materials-first, no-video production START GATE.
+
+Three explicit actions, in this order:
+1) Finish/research the English narration script and its scene-by-scene plan.
+2) Audit the real engine's sets, props, cast, physical animations, supported
+   documentary graphics, sound generators, narration/claim alignment.
+3) Review that inventory, explicitly authorize the *unchanged* storyboard
+   and unchanged engine, THEN (and only then) start video generation.
+
+Neither 'check' nor 'authorize' makes an AI call, WAV or MP4, runs a workflow,
+modifies the screenplay, schedules a post, or authorizes PUBLICATION.
+A successful static check is not a guarantee that subsequent TTS/render will
+succeed; word alignment, actor motion/SFX, RGB frames and owner video review
+continue to be checked at runtime. All failures are fail-closed.
+"""
+from __future__ import annotations
+
+import argparse
+from copy import deepcopy
+from datetime import datetime, timezone
+import hashlib
+import json
+from pathlib import Path
+
+from .production_readiness import run as readiness_run
+
+ROOT = Path(__file__).resolve().parent
+# Explicit source fingerprint, not just GitHub SHA (unavailable on some
+# offline machines). A changed motor object, animated rig, video compositor,
+# SFX implementation or guard invalidates an older approval.
+RENDER_DEPENDENCIES = (
+    "preproduction_gate.py",
+    "preproduction_pacing.py",
+    "production_readiness.py",
+    "production_contract.py",
+    "animation_director.py",
+    "actor_director.py",
+    "narration_visual_lock.py",
+    "narration_choreography.py",
+    "evidence_narrative_design.py",
+    "NARRATIVE_EVIDENCE_MODULES.json",
+    "evidence_motion.py",
+    "scene_director.py",
+    "stage_guard.py",
+    "historical_reconstruction.py",
+    "visual_gate.py",
+    "shot_pacing.py",
+    "audio_contract.py",
+    "sound_design.py",
+    "sfx.py",
+    "scene_catalog.py",
+    "murder_case_sets.py",
+    "render3d/src/Composer.tsx",
+    "render3d/src/Stickman.tsx",
+    "render3d/src/Actor.tsx",
+    "render3d/src/Rig.tsx",
+    "render3d/src/Scene2D.tsx",
+    "providers/render3d.py",
+    "camera_intent.py",
+    "prop_support.py",
+    "physical_layout.py",
+    "render3d/src/NarrativeEvidence.tsx",
+    "render3d/src/ActorActions.tsx",
+    "render3d/src/ActorMore.tsx",
+    "render3d/src/Board2D.tsx",
+    "render3d/src/Living.tsx",
+    "render3d/package.json",
+    "synced_audio.py",
+    "samples.py",
+    "cut_director.py",
+    "editor.py",
+    "config.yaml",
+)
+REQUIRED_INVENTORY_KEYS = ("props", "cast_ids", "actions", "sound_cues")
+APPROVAL_MARKER = "START_AUTHORIZED_AFTER_RESOURCE_REVIEW"
+
+
+def digest(value: object) -> str:
+    return hashlib.sha256(json.dumps(value, sort_keys=True, ensure_ascii=False,
+                                     separators=(",", ":")).encode("utf-8")).hexdigest()
+
+
+def engine_signature(base: Path | None = None) -> str:
+    base = base or ROOT
+    sha = hashlib.sha256()
+    for relative in RENDER_DEPENDENCIES:
+        path = base / relative
+        sha.update(relative.encode("utf-8") + b"\x00")
+        if not path.is_file():
+            raise FileNotFoundError(f"PREPRODUCTION_ENGINE_MISSING: {relative}")
+        sha.update(path.read_bytes() + b"\x00")
+    return sha.hexdigest()
+
+
+def requires_check(sb: dict, provider: str | None, plan_only: bool = False) -> bool:
+    """All real ORYNAX true-crime renders, including private test previews.
+
+    A --plan-only analysis and the mock provider never emit a real video and
+    remain available for cheap development. No 'experimental' env bypass.
+    """
+    if plan_only or provider == "mock":
+        return False
+    return (sb.get("content_profile") == "true_crime"
+            or bool((sb.get("provenance") or {}).get("asset_preflight_required")))
+
+
+def _names(value: object) -> set[str]:
+    # A malformed script must produce a BLOCKED report, not an exception from
+    # trying to convert arbitrary dict/list JSON values into hashable names.
+    if not isinstance(value, list):
+        return set()
+    return {v for v in value if isinstance(v, str) and v}
+
+
+def check(sb: dict) -> dict:
+    """Audit a finished source-backed script without spending media credits."""
+    original = deepcopy(sb)
+    original.setdefault("provenance", {})
+    original["provenance"]["asset_preflight_required"] = True
+    if original.get("content_profile") == "true_crime":
+        original["provenance"]["narration_visual_lock_required"] = True
+    try:
+        prepared, readiness = readiness_run(original)
+    except Exception as exc:
+        prepared = {}
+        # Never issue an apparently valid receipt if one validator crashes.
+        readiness = {"ready_for_render": False, "blocking": [{
+            "code": "PREPRODUCTION_CHECK_ERROR", "scene_id": "episode",
+            "detail": f"Validator could not inspect the script/materials: "
+                      f"{type(exc).__name__}: {str(exc)[:220]}",
+            "fix": "Fix the validator or storyboard and rerun no-render checks.",
+        }], "review": [], "scenes": []}
+    blocking = list(readiness.get("blocking") or [])
+    # A prior real TTS recording provides an evidence-grounded no-credit
+    # estimate for revised scripts. It is checked BEFORE START authorization.
+    from .preproduction_pacing import benchmark as pacing_benchmark
+    pacing = pacing_benchmark(original)
+    blocking.extend(pacing.get("blocking") or [])
+    segments = (original.get("narration") or {}).get("segments") or []
+    if not segments or not any(str(s.get("text") or "").strip() for s in segments
+                               if isinstance(s, dict)):
+        blocking.append({
+            "code": "PREPRODUCTION_SCRIPT_MISSING", "scene_id": "episode",
+            "detail": "No finished narrated English script to use as a shot list.",
+            "fix": "Write and verify the script BEFORE authoring audiovisual resources.",
+        })
+    # Rehearse the *actual* no-AV3 2D animation pipeline before any paid
+    # narration. Asset names in a catalog are insufficient: actors must be
+    # delivered with motion in the scene animation, and their generated contact
+    # sound must be present. This dry rehearsal makes no voice or render call.
+    motion_preflight = {"checked": False, "ready_for_render": False,
+                        "blocking": [], "scenes": [], "voice_credits_spent": False,
+                        "media_render_started": False}
+    has_checked_action = any(
+        isinstance(sc, dict) and
+        isinstance((sc.get("staging") or {}).get("visual_action"), dict) and
+        (sc.get("staging") or {})["visual_action"].get("source_checked") is True
+        for sc in (original.get("scenes") or [])
+    )
+    # Reuse the existing dry rehearsal for Stickman requests, including authored
+    # actor_action entries that do not use the legacy visual_action wrapper.
+    stickman_actions = ((original.get("style") or {}).get("render_style") == "stickman_2d"
+        and any((sc.get("visual_requirements") or {}).get("actions")
+                for sc in prepared.get("scenes") or [] if isinstance(sc, dict)))
+    if (has_checked_action or stickman_actions) and not blocking and prepared.get("scenes"):
+        try:
+            from . import animation_director
+            from .production_contract import verify_delivered_actions
+            rehearsed = deepcopy(prepared)
+            timeline = {}
+            words = {}
+            voice_scene_times = {
+                row["scene_id"]: row["safety_duration_s"]
+                for row in pacing.get("scenes", [])
+            }
+            for sc in rehearsed["scenes"]:
+                sid = sc["scene_id"]
+                narration = " ".join(str(seg.get("text") or "")
+                                     for seg in segments
+                                     if isinstance(seg, dict) and seg.get("scene_id") == sid)
+                sc["_text"] = narration
+                words[sid] = [[round(i * .24, 3), word]
+                              for i, word in enumerate(narration.split())]
+                timeline[sid] = float(voice_scene_times.get(
+                    sid, sc.get("duration_s") or 4.0))
+                from .shot_pacing import action_time_floor
+                timeline[sid] = max(timeline[sid], action_time_floor(sc, len(narration.split()) * .24, narration))
+            rehearsed, animation_report = animation_director.direct(
+                rehearsed, timeline, words, "mystery", av3_on=False)
+            motion_preflight = verify_delivered_actions(rehearsed)
+            motion_preflight["voice_credits_spent"] = False
+            motion_preflight["media_render_started"] = False
+            for sid, detail in (animation_report.get("actor2d_errors") or {}).items():
+                motion_preflight["blocking"].append({
+                    "code": "PREPRODUCTION_ACTOR2D_FAILED", "scene_id": sid,
+                    "detail": detail,
+                    "fix": "Repair the physical 2D actor plan before speech synthesis.",
+                    "blocking": True,
+                })
+            # An authored action is delivered only if its contact foley is
+            # also synthesized when the rig promises physical contact.
+            foley_actions = {"actor_write", "actor_walk", "actor_run"}
+            for sc in rehearsed.get("scenes") or []:
+                action_types = {a.get("type") for a in
+                                ((sc.get("animation") or {}).get("actions") or [])
+                                if isinstance(a, dict)}
+                if not action_types & foley_actions:
+                    continue
+                sounds = [s for s in ((sc.get("animation") or {}).get("sfx") or [])
+                          if isinstance(s, dict) and s.get("sound")]
+                if not sounds:
+                    motion_preflight["blocking"].append({
+                        "code": "PREPRODUCTION_MOTION_SOUND_MISSING",
+                        "scene_id": sc.get("scene_id", "?"),
+                        "detail": "An authored physical motion has no delivered sound events.",
+                        "fix": "Wire synchronized foley to the existing action before TTS.",
+                        "blocking": True,
+                    })
+            # The same physical trajectory validator runs after TTS in the
+            # generator; rehearse it now so a known collision cannot waste
+            # another narration attempt.
+            from .motion_path_qa import audit as audit_paths
+            paths = audit_paths(rehearsed, timeline)
+            motion_preflight["path_qa"] = paths
+            for issue in paths.get("blocking") or []:
+                motion_preflight["blocking"].append({
+                    "code": issue.get("code") or "PREPRODUCTION_PATH_COLLISION",
+                    "scene_id": issue.get("scene_id") or "episode",
+                    "detail": issue.get("detail") or "Invalid actor path",
+                    "fix": "Repair the actual walk/solid geometry before TTS.",
+                    "blocking": True,
+                })
+            # Rehearse the very same strict foley/visible-action contract
+            # that previously failed only AFTER the first voice synthesis.
+            # Sound libraries, authored cues, scenic context and contact
+            # onsets must all agree before another paid narration call.
+            from .audio_contract import enforce as enforce_audio
+            audio = enforce_audio(rehearsed, timeline)
+            motion_preflight["audio_qa"] = audio
+            motion_preflight["blocking"].extend(audio.get("blocking") or [])
+            motion_preflight["ready_for_render"] = not motion_preflight["blocking"]
+            blocking.extend(motion_preflight["blocking"])
+        except Exception as exc:
+            failure = {
+                "code": "PREPRODUCTION_DELIVERED_MOTION_ERROR",
+                "scene_id": "episode",
+                "detail": f"Dry actor/foley rehearsal failed: {type(exc).__name__}: {str(exc)[:180]}",
+                "fix": "Repair and rerun the pre-TTS motion rehearsal.",
+                "blocking": True,
+            }
+            motion_preflight["blocking"].append(failure)
+            blocking.append(failure)
+    scenes = []
+    prepared_scenes = {sc.get("scene_id"): sc
+                       for sc in prepared.get("scenes") or []
+                       if isinstance(sc, dict)}
+    for sc in original.get("scenes") or []:
+        if not isinstance(sc, dict):
+            continue
+        sid = sc.get("scene_id") or "?"
+        required = sc.get("visual_requirements") or {}
+        required = required if isinstance(required, dict) else {}
+        staged = prepared_scenes.get(sid) or sc
+        st = staged.get("staging") or {}
+        spec = st.get("spec") or {}
+        physical = {x.get("type") for x in spec.get("items") or []
+                    if isinstance(x, dict) and isinstance(x.get("type"), str)}
+        cast = {x.get("cast_id") for x in st.get("figures") or []
+                if isinstance(x, dict) and isinstance(x.get("cast_id"), str)}
+        requested_props = _names(required.get("props"))
+        requested_cast = _names(required.get("cast_ids"))
+        requested_actions = _names(required.get("actions"))
+        requested_sfx = _names(required.get("sound_cues"))
+        problems = [x for x in blocking if x.get("scene_id") == sid]
+        scenes.append({
+            "scene_id": sid,
+            "narration": " ".join(str(g.get("text") or "") for g in segments
+                                  if isinstance(g, dict) and g.get("scene_id") == sid),
+            "shot_type": sc.get("shot_type"),
+            "setting": st.get("recipe_id") or st.get("setting"),
+            "requirements": {
+                "objects": sorted(requested_props),
+                "characters": sorted(requested_cast),
+                "animations": sorted(requested_actions),
+                "sounds": sorted(requested_sfx),
+                "evidence_claim_ids": list(required.get("evidence_claim_ids") or []),
+            },
+            "present": {
+                "objects": sorted(physical & requested_props),
+                "characters": sorted(cast & requested_cast),
+            },
+            "not_declared": [key for key in REQUIRED_INVENTORY_KEYS
+                             if key not in required],
+            "status": "BLOCKED" if problems else "CHECKED",
+            "missing": [{"code": x.get("code"), "detail": x.get("detail"),
+                         "fix": x.get("fix")} for x in problems],
+        })
+    # A perfect static resource inventory is an owner's review candidate,
+    # not approval to produce. Authorization is issued in a separate action.
+    try:
+        engine = engine_signature()
+    except (OSError, ValueError) as exc:
+        engine = ""
+        blocking.append({
+            "code": "PREPRODUCTION_ENGINE_MISSING", "scene_id": "episode",
+            "detail": str(exc), "fix": "Restore engine assets and re-run the check.",
+        })
+    return {
+        "version": 1, "episode_id": original.get("episode_id"),
+        "stage": "02_RESOURCE_CHECK_AFTER_SCRIPT",
+        "status": "BLOCKED" if blocking else "READY_FOR_OWNER_REVIEW",
+        "ready_for_start_authorization": not blocking,
+        "start_authorized": False,
+        "publish_authorized": False,
+        "storyboard_sha256": digest(sb),
+        "engine_sha256": engine,
+        "scene_count": len(scenes),
+        "scenes": scenes,
+        "speech_pacing_preflight": pacing,
+        "delivered_action_preflight": motion_preflight,
+        "blocking": blocking,
+        "review": list(readiness.get("review") or []),
+        "next_action": ("Fix each listed scene resource and repeat this check."
+                        if blocking else "Owner reviews this exact script/engine report, "
+                        "then explicitly authorizes START; does NOT auto-render."),
+        "runtime_gates_still_required": [
+            "verified narrated-word timestamps", "delivered animation/actor motion",
+            "audible SFX at the matching contact frame", "physical collision checks",
+            "rendered audiovisual playback", "independent publication approval",
+        ],
+    }
+
+
+def authorize(sb: dict, report: dict, confirmation: str) -> dict:
+    """Explicit action; a merely successful resource check is never START."""
+    if confirmation != "INICIAR":
+        raise ValueError("PREPRODUCTION_OWNER_CONFIRMATION_REQUIRED")
+    fresh = check(sb)
+    if (not fresh["ready_for_start_authorization"]
+            or report.get("status") != "READY_FOR_OWNER_REVIEW"
+            or report.get("start_authorized") is not False
+            or report.get("blocking")
+            or report.get("storyboard_sha256") != fresh["storyboard_sha256"]
+            or report.get("engine_sha256") != fresh["engine_sha256"]
+            or report.get("episode_id") != fresh["episode_id"]):
+        raise ValueError(
+            "PREPRODUCTION_NOT_READY_OR_STALE: fix assets, refresh script "
+            "inventory and review before approving the start")
+    return {
+        "version": 1, "status": APPROVAL_MARKER, "episode_id": sb.get("episode_id"),
+        "storyboard_sha256": fresh["storyboard_sha256"],
+        "engine_sha256": fresh["engine_sha256"],
+        "preflight_report_sha256": digest(report),
+        "approved_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "permission": "EPISODE_RENDER_ONLY",
+        "publish_authorized": False,
+    }
+
+
+def validate_launch(sb: dict, authorization_file: str | Path | None) -> dict:
+    """Fail closed at the generator entrance, *before* voice, AI or MP4 work."""
+    result = {"checked": True, "approved": False,
+              "errors": [], "publication_authorized": False}
+    if not authorization_file:
+        result["errors"] = [
+            "PREPRODUCTION_START_BLOCKED: script/materials report and explicit "
+            "owner START authorization required before ANY real video generation."
+        ]
+        return result
+    try:
+        auth = json.loads(Path(authorization_file).read_text(encoding="utf-8"))
+    except (OSError, ValueError, TypeError) as exc:
+        result["errors"] = [
+            f"PREPRODUCTION_START_BLOCKED: authorization file unreadable: "
+            f"{type(exc).__name__}"
+        ]
+        return result
+    try:
+        current_engine = engine_signature()
+    except (OSError, ValueError) as exc:
+        result["errors"] = ["PREPRODUCTION_ENGINE_CHANGED: " + str(exc)]
+        return result
+    if (auth.get("status") != APPROVAL_MARKER
+            or auth.get("permission") != "EPISODE_RENDER_ONLY"
+            or auth.get("publish_authorized") is not False
+            or auth.get("episode_id") != sb.get("episode_id")
+            or auth.get("storyboard_sha256") != digest(sb)
+            or auth.get("engine_sha256") != current_engine):
+        result["errors"] = [
+            "PREPRODUCTION_START_BLOCKED: storyboard or engine changed "
+            "after approval, or authorization not explicit. Recheck all resources."
+        ]
+        return result
+    # Every launch checks the real renderer and sound inventories again,
+    # even when a prior approval file exists.
+    fresh = check(sb)
+    if not fresh["ready_for_start_authorization"]:
+        result["errors"] = [
+            f"PREPRODUCTION_RESOURCE_MISSING: {x.get('scene_id')}: "
+            f"{x.get('code')}: {x.get('detail')}"
+            for x in fresh["blocking"][:25]
+        ]
+        return result
+    result["approved"] = True
+    result["episode_id"] = sb.get("episode_id")
+    result["resource_check"] = {"status": fresh["status"],
+                                "scene_count": fresh["scene_count"],
+                                "storyboard_sha256": fresh["storyboard_sha256"],
+                                "engine_sha256": fresh["engine_sha256"]}
+    return result
+
+
+def main(argv=None) -> int:
+    p = argparse.ArgumentParser(
+        description="No-credit ORYNAX script -> resources -> owner START gate")
+    p.add_argument("mode", choices=("check", "authorize"))
+    p.add_argument("storyboard", help="Storyboard path or next (explicit owner-selected candidate)")
+    p.add_argument("--report", help="Full scene inventory file")
+    p.add_argument("--authorization", help="Output START authorization JSON")
+    p.add_argument("--confirm", help="Required explicit word INICIAR")
+    a = p.parse_args(argv)
+    if a.storyboard == "next":
+        # Explicit owner-selected preview. Never consulted by the scheduled
+        # production queue; resolving this pointer does not authorize START.
+        repo = ROOT.parent.resolve()
+        selection = json.loads((repo / "preproduction/next-owner-episode.json").read_text(encoding="utf-8"))
+        selected = (repo / selection["storyboard"]).resolve()
+        if (repo / "storyboards") not in selected.parents:
+            p.error("next owner storyboard must be inside storyboards/")
+        sb = json.loads(selected.read_text(encoding="utf-8"))
+        if (sb.get("episode_id") != selection.get("episode_id") or
+                (sb.get("style") or {}).get("render_style") != selection.get("render_style")):
+            p.error("next owner storyboard identity/style mismatch")
+    else:
+        sb = json.loads(Path(a.storyboard).read_text(encoding="utf-8"))
+    if a.mode == "check":
+        report = check(sb)
+        if a.report:
+            target = Path(a.report)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(json.dumps(report, indent=2, ensure_ascii=False)+"\n",
+                              encoding="utf-8")
+        print(json.dumps(report, indent=2, ensure_ascii=False))
+        return 0 if report["ready_for_start_authorization"] else 2
+    if not a.report or not a.authorization:
+        p.error("authorize needs --report AND --authorization; never self-approve")
+    reviewed = json.loads(Path(a.report).read_text(encoding="utf-8"))
+    try:
+        token = authorize(sb, reviewed, a.confirm or "")
+    except ValueError as exc:
+        print(str(exc))
+        return 2
+    target = Path(a.authorization)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(json.dumps(token, indent=2)+"\n", encoding="utf-8")
+    print("START explicitly authorized for the unchanged script and engine. "
+          "No video, audio, workflow or publication was started.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

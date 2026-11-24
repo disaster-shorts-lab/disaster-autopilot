@@ -1,0 +1,70 @@
+# Canal de desastres y supervivencias (disaster-autopilot) — guía para Claude Code
+
+Responde a Luis en español. Proyecto: Shorts verticales en inglés sobre desastres y supervivencias reales
+("how it went wrong / how they survived"), generados y publicados automáticamente con el motor heredado de ORYNAX.
+
+## Reparto
+- Este canal lo lleva **solo Claude** (sin ChatGPT): investigación, guiones con fuentes, storyboards, render, QA y publicación.
+- Luis solo aprueba gastos, da permisos y crea cuentas. Trabajo **paso a paso**: un paso cada vez, el siguiente solo cuando el anterior está hecho.
+
+## Nicho (24-11-2026)
+Cinco pilares en rotación: AIRE (accidentes, aterrizajes milagrosos, vuelos desaparecidos), MAR (hundimientos, náufragos),
+TIERRA (trenes, puentes, presas, minas, nuclear, derrumbes), SUPERVIVENCIA EXTREMA (montaña, selva, desierto, atrapados),
+GUERRA FRÍA / casi-catástrofes militares. Fuentes preferentes: informes oficiales (NTSB, BEA, AAIB, MAIB, CSB…).
+Objetivo: 2 vídeos/día al inicio, 3/día cuando el motor sea estable. Sin audio real de torre/CVR inventado; transcripciones solo con fuente.
+
+## Estado de la copia
+- Motor copiado de Astroman12454/YouTube-autopilot (main, 24-11-2026), sin casos, storyboards, aprobaciones ni flujos de ORYNAX.
+- Pendiente: separar el nombre del canal del código (hoy `orynax` está fijo en rutas, variables y assets),
+  paquete visual propio del nicho, secretos propios (Gemini, Buffer, Cloudinary, YouTube).
+- Ningún flujo se ejecuta solo: todos son `workflow_dispatch` hasta que Luis active la producción.
+
+## Mapa
+- `video_engine/` motor: `generator.py` (orquestador), `animation_director.py` (escenas vivas), `sound_design.py`,
+  `motion_qa.py`, `visual_gate.py`, `retention.py` (guion/historias), `qa_score.py` (QA por niveles), `learning/` (estadísticas), `config.yaml`. Render Remotion en `video_engine/render3d/src/` (`Scene2D.tsx`,
+  `Composer.tsx`, `Living.tsx`, `Board2D.tsx`). Docs: `video_engine/LIVING_SCENES.md`, `TOOLING.md`, `AV3.md`, `ACTOR2D.md` (personajes, acciones, vestuario).
+- `assets/orynax/` biblioteca visual (props, fondos por capas, personajes base, UI) generada por `tools/asset_factory/`; ver `assets/orynax/README.md`. No editar SVG a mano.
+- `publisher/` publicación (YouTube, Buffer, Cloudinary, aprobaciones). `storyboards/*.json`, `library/<caso>/`.
+- `.github/workflows/video-engine.yml` producción diaria (cron) y pilotos (`experimental: true`).
+- Salidas de render: rama `renders` (`renders_out/` = producción, `experiments/` = pilotos). No está en `main`.
+
+## Leer barato (el contexto se relee en cada turno: un archivo grande leído una vez se paga cientos de veces)
+- Nunca leas enteros: `Scene2D.tsx` (65 KB), `Composer.tsx` (42 KB), `publisher/backlog_v2_storyboards.py` (64 KB),
+  `music.py` (33 KB), `scene_director.py`, `generator.py`, `Board2D.tsx`, `Scene3D.tsx`, `animation_director.py`, `Living.tsx`.
+  Primero `grep -n` para localizar, luego `sed -n 'A,Bp'` o Read con offset/limit del tramo que necesitas.
+- Storyboards (~30 KB): extrae solo lo necesario, p. ej.
+  `python3 -c "import json;d=json.load(open(F));print([s['scene_id'] for s in d['scenes']])"`.
+- No abras `package-lock.json`, `node_modules/`, MP4 ni manifests completos de `renders` (usa `python3 -c`/`jq` para campos).
+- Salidas de comandos: limita con `| tail -n 20`, `-q`, `--log=error`. Para vídeo, revisa hojas de contacto (1 imagen)
+  en vez de muchos fotogramas sueltos.
+- Una vez leído un fragmento, no lo vuelvas a leer: trabaja con lo que ya está en el contexto.
+
+## Pruebas (no repetir lo que no ha cambiado)
+- `scripts/dev/test_cached.sh` — pytest rápido + `tsc`; se salta cada parte si sus archivos no cambiaron desde la
+  última pasada verde. `--force` para repetir. Lento (integración ~45 s): `scripts/dev/test_cached.sh --slow`.
+- Renders completos (10–15 min) solo cuando cambia algo visual y ya pasan las pruebas; para iterar usa fotogramas
+  sueltos (`npx remotion still … --frame=N`).
+
+## Modelos y subagentes
+- Tareas mecánicas (localizar código, resumir un log de Actions, listar archivos): subagente `orynax-explorer`
+  o `ci-log-reader` (Haiku, solo lectura). Su informe es lo único que entra en el contexto principal.
+- Arquitectura, depuración compleja, decisiones sobre vídeo o publicación: modelo principal.
+
+## Límites
+- No publiques, no toques `publisher/approvals/` ni MP4 aprobados, no hagas push a `renders` salvo pilotos.
+- Sin servicios de pago ni credenciales en el código. **Instrucción actual de Luis (22-11-2026): las mejoras completadas del motor se integran directamente en main y se prueban después.** No publicar ni alterar vídeos aprobados sin orden explícita.
+- Consumo de Claude: `scripts/dev/claude_usage_report.sh` (ccusage, local y sin red).
+
+
+## Narrative Evidence Engine v2 (22-11-2026)
+- Diez módulos Remotion reales en video_engine/render3d/src/NarrativeEvidence.tsx,
+  conectados a Board2D.tsx, evidence_scenes.py y evidence_motion.py.
+- Para los próximos storyboards, seleccionar scene.narrative_evidence con
+  objective + idea + nodes + relations y afirmaciones por claim_id y fuente.
+  Ver video_engine/INTERFACE.md y NARRATIVE_EVIDENCE_ARCHITECTURE.md.
+- Evitar paneles sin contenido narrativo: nunca convertir board.links=[0,1]
+  en relación real. El renderizador no muestra esos enlaces legacy.
+- No inventar cartas, fechas, citas, rutas, planos ni conexiones históricas;
+  rechazar los módulos v2 cuando no existan datos sustentados.
+- La compilación y los tests de fotogramas sintéticos no sustituyen
+  inspección editorial de un vídeo real antes de publicarlo.

@@ -1,0 +1,230 @@
+
+name: YouTube Autopilot
+
+on:
+  workflow_dispatch:
+
+jobs:
+  generar_guion:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Generar documental Pokemon
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import json
+          import sys
+          import time
+          import urllib.request
+          import urllib.error
+
+          api_key = os.environ.get("GEMINI_API_KEY", "")
+
+          if not api_key:
+              print("ERROR: Falta GEMINI_API_KEY")
+              sys.exit(1)
+
+          modelos = [
+              "gemini-3.8-flash",
+              "gemini-3.1-flash-lite"
+          ]
+
+          prompt = """
+          Eres un guionista experto en documentales
+          de naturaleza y narrativa cinematografica.
+
+          Crea un YouTube Short de 30 a 60 segundos
+          sobre Pikachu, imaginando que es una
+          criatura real en un ecosistema salvaje.
+
+          OBJETIVO:
+          Conseguir una historia fascinante,
+          inmersiva, original y emocionante.
+
+          ESTILO:
+          - Documental de fauna cinematografico.
+          - Narrador serio, natural y misterioso.
+          - Lenguaje preciso y evocador.
+          - Biologia ficticia pero coherente.
+          - Comportamientos animales creibles.
+          - Nada de lenguaje infantil.
+          - No mencionar videojuegos.
+          - Mantener una historia con progresion.
+
+          ESTRUCTURA:
+          1. Gancho en los primeros 2 segundos.
+          2. Presentacion del habitat y criatura.
+          3. Comportamiento extraordinario.
+          4. Momento de tension o descubrimiento.
+          5. Final sorprendente y satisfactorio.
+
+          IMPORTANTE:
+          El documental debe durar unos 45 segundos.
+          Escribe entre 90 y 110 palabras de narracion.
+
+          Las escenas deben mostrar movimiento real:
+          caminar, correr, explorar, alimentarse,
+          reaccionar o interactuar con el entorno.
+
+          EVITA:
+          - Escenas basadas solo en fotografias.
+          - Descripciones genericas.
+          - Repeticiones innecesarias.
+          - Datos biologicos presentados como reales.
+          - Afirmaciones falsas sobre animales reales.
+
+          DEVUELVE ESTAS SECCIONES:
+
+          TITULO:
+          Maximo 70 caracteres.
+
+          GANCHO:
+          Frase inicial de alto impacto.
+
+          NARRACION:
+          Texto completo para la voz del documental.
+
+          ESCENAS:
+          Exactamente 6 escenas.
+          Para cada escena indica:
+          - Duracion en segundos.
+          - Plano y movimiento de camara.
+          - Accion del Pokemon.
+          - Habitat y condiciones ambientales.
+          - Sonidos ambientales.
+          La suma de las duraciones debe ser 45 s.
+
+          DESCRIPCION:
+          Texto para YouTube.
+          Aclara que es una recreacion ficticia
+          de Pokemon generada mediante IA.
+
+          HASHTAGS:
+          Cinco hashtags relevantes.
+
+          Todo debe estar en español.
+          """
+
+          datos = {
+              "contents": [
+                  {
+                      "parts": [
+                          {"text": prompt}
+                      ]
+                  }
+              ],
+              "generationConfig": {
+                  "temperature": 0.8,
+                  "maxOutputTokens": 3000
+              }
+          }
+
+          def generar(modelo):
+              url = (
+                  "https://generativelanguage."
+                  "googleapis.com/v1beta/models/"
+                  f"{modelo}:generateContent"
+              )
+
+              solicitud = urllib.request.Request(
+                  url,
+                  data=json.dumps(datos).encode("utf-8"),
+                  headers={
+                      "Content-Type": "application/json",
+                      "x-goog-api-key": api_key
+                  },
+                  method="POST"
+              )
+
+              with urllib.request.urlopen(
+                  solicitud, timeout=90
+              ) as respuesta:
+                  resultado = json.load(respuesta)
+
+              candidato = resultado["candidates"][0]
+              partes = candidato.get(
+                  "content", {}
+              ).get("parts", [])
+
+              texto = "".join(
+                  p.get("text", "") for p in partes
+              )
+
+              if not texto.strip():
+                  raise ValueError(
+                      "Respuesta vacia de Gemini"
+                  )
+
+              return texto
+
+          exito = False
+
+          for modelo in modelos:
+              for intento in range(1, 3):
+                  print(
+                      f"Probando {modelo}, "
+                      f"intento {intento}"
+                  )
+
+                  try:
+                      texto = generar(modelo)
+
+                      print("GUION GENERADO CORRECTAMENTE")
+                      print("MODELO:", modelo)
+                      print("--------------------------")
+                      print(texto)
+                      print("--------------------------")
+
+                      exito = True
+                      break
+
+                  except urllib.error.HTTPError as error:
+                      codigo = error.code
+                      cuerpo = error.read().decode(
+                          "utf-8", errors="replace"
+                      )
+
+                      try:
+                          detalle = json.loads(cuerpo)
+                          mensaje = detalle.get(
+                              "error", {}
+                          ).get("message", "Sin detalle")
+                      except (ValueError, TypeError):
+                          mensaje = "Sin detalle"
+
+                      print("ERROR HTTP:", codigo)
+                      print(
+                          mensaje.replace(
+                              api_key, "[OCULTO]"
+                          )
+                      )
+
+                      if codigo not in (429, 500, 502, 503, 504):
+                          break
+
+                      if intento < 2:
+                          time.sleep(5)
+
+                  except Exception as error:
+                      print(
+                          "ERROR:",
+                          str(error).replace(
+                              api_key, "[OCULTO]"
+                          )
+                      )
+                      break
+
+              if exito:
+                  break
+
+          if not exito:
+              print(
+                  "No se pudo generar el guion "
+                  "con ninguno de los modelos."
+              )
+              sys.exit(1)
+          PY
+

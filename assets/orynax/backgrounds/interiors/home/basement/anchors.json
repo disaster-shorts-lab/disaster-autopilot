@@ -1,0 +1,21 @@
+{
+ "floor": 0.724,
+ "containers": [
+  {
+   "type": "crate",
+   "x": 0.7
+  }
+ ],
+ "windows": [],
+ "doors": [],
+ "tables": [],
+ "occluders": [],
+ "back_blocks": [
+  [
+   0.5926,
+   0.599,
+   0.8333,
+   0.724
+  ]
+ ]
+}
