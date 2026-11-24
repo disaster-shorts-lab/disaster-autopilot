@@ -5,6 +5,7 @@ import { Figure, POSES, isCyclic } from "./Figure";
 import { Prop } from "./Props";
 import { Debris } from "./Physics";
 import { TEX, texUrl } from "./Textures";
+import { FxScreen, FxWorld } from "./Fx2";
 import { FIRE_AT, Fire, Smoke, Vehicle, VEHICLE_LEN } from "./Vehicles";
 import { Character, Pt, WorldVisual, ActorSpec } from "./types";
 import { getLength, getPointAtLength } from "@remotion/paths";
@@ -14,7 +15,7 @@ export const SW = 1080, SH = 1920;
 const fill = (_uid: string, m: string) => (TEX.includes(m) ? texUrl(m) : m.startsWith("#") ? m : MAT_COLOR[m] ?? "#555");
 
 const PRONE = new Set(["crawl", "struggle", "swim", "dive", "lie"]);
-const STRIDE: Record<string, number> = { walk: 150, run: 270, crawl: 95, struggle: 60, swim: 190, dive: 230, climb: 110, carry: 140 };
+const STRIDE: Record<string, number> = { walk: 150, run: 270, crawl: 95, struggle: 60, swim: 190, dive: 230, climb: 110, carry: 140, pull: 90, push: 110 };
 const SPEED: Record<string, number> = { walk: 1.1, run: 1.9, crawl: 0.55, struggle: 1.6, swim: 0.7, dive: 0.9, climb: 0.45, wave: 1.1, carry: 0.9 };
 
 export interface ActorState { x: number; y: number; angle: number; facing: 1 | -1; visible: boolean; dist?: number }
@@ -36,7 +37,7 @@ export function surfaceY(v: WorldVisual, x: number, W: number, H: number): numbe
   return ys.length ? Math.min(...ys) : null;
 }
 
-const FLOATING = new Set(["swim", "dive", "float", "fall", "hang"]);
+const FLOATING = new Set(["swim", "dive", "float", "fall", "hang", "jump", "tread"]);
 
 export const AGE_SCALE: Record<string, number> = { child: 0.68, teen: 0.82, adult: 1 };
 const UPRIGHT_H = 225;   // alto de una figura adulta de pie (px a escala 1) + holgura de cabeza
@@ -188,7 +189,7 @@ export const World: React.FC<{ v: WorldVisual; t: number; dur: number; uid: stri
   const W = SW, H = Math.round(SW * (v.aspect ?? SH / SW));
   const u = clamp(t / Math.max(0.01, dur));
   const sky = v.sky ?? "day";
-  const night = sky === "night" || sky === "storm";
+  const night = sky === "night" || sky === "storm" || sky === "space";
   const groundY = v.ground ? v.ground.y * H : H;
   const waterY = v.water ? anim(v.water.y, u, 0.5) * H : null;
 
@@ -303,7 +304,8 @@ export const World: React.FC<{ v: WorldVisual; t: number; dur: number; uid: stri
       <g transform={camT}>
         <rect x={-W} y={-H} width={W * 3} height={(v.ground ? groundY : H) + H} fill={`url(#${uid}-sky)`} />
         {sky === "night" ? [...Array(60)].map((_, i) => <circle key={i} cx={rand(i) * W} cy={rand(i + 99) * Math.max(200, (v.ground ? groundY : waterY ?? H) - 40)} r={1 + rand(i + 7) * 2} fill="#fff" opacity={0.3 + 0.5 * rand(i + 3)} />) : null}
-        {sky !== "none" ? <Clouds W={W} top={60} t={t} dark={sky === "storm" || sky === "overcast" || sky === "night"} uid={uid} /> : null}
+        {sky === "space" ? [...Array(140)].map((_, j) => <circle key={`st${j}`} cx={rand(j) * W} cy={rand(j + 50) * H} r={0.8 + rand(j + 9) * 2.2} fill="#fff" opacity={0.4 + 0.6 * Math.abs(Math.sin(t * 0.8 + j))} />) : null}
+        {sky !== "none" && sky !== "space" ? <Clouds W={W} top={60} t={t} dark={sky === "storm" || sky === "overcast" || sky === "night"} uid={uid} /> : null}
         {mountain}
         {v.ground ? <path d={groundPoly} fill={fill(uid, v.ground.material)} stroke="#121418" strokeWidth={5} /> : null}
         {v.seabed ? <path d={`M -20 ${v.seabed.y * H} Q ${W * 0.3} ${v.seabed.y * H - 40} ${W * 0.6} ${v.seabed.y * H + 10} T ${W + 20} ${v.seabed.y * H - 20} L ${W + 20} ${H + 20} L -20 ${H + 20} Z`} fill={fill(uid, v.seabed.material ?? "seabed")} stroke="#121418" strokeWidth={5} /> : null}
@@ -373,6 +375,9 @@ export const World: React.FC<{ v: WorldVisual; t: number; dur: number; uid: stri
             case "spotlight": return <circle key={i} cx={x} cy={y} r={(f.radius ?? 0.2) * W} fill="#fff6c8" opacity={0.18 * k} style={{ mixBlendMode: "screen" }} />;
             case "dust": return <g key={i}>{[...Array(20)].map((_, j) => <circle key={j} cx={x + (rand(j) - 0.5) * 400 + Math.sin(t + j) * 20} cy={y + (rand(j + 9) - 0.5) * 300 - t * 10} r={2 + rand(j + 2) * 3} fill="#d8cdb8" opacity={0.5} />)}</g>;
             case "debris": return null;   // se dibuja con física real antes que los personajes
+            case "oil_slick": case "gas_cloud": case "steam": case "radiation": case "embers": case "splash": case "leak": case "sonar":
+            case "tsunami": case "contrail": case "crack": case "decompression": case "mudflow": case "glow":
+              return <FxWorld key={i} f={f} x={x} y={y} k={k} t={t} W={W} H={H} uid={uid} i={i} surf={(px) => surfaceY(v, px, W, H)} />;
             default: return null;
           }
         })}
@@ -407,6 +412,8 @@ export const World: React.FC<{ v: WorldVisual; t: number; dur: number; uid: stri
           case "fog": return <rect key={i} width={SW} height={SH} fill="#cfd6dc" opacity={0.28 * k} />;
           case "darkness": return <g key={i}><defs><radialGradient id={`${uid}-dk${i}`} cx="0.5" cy="0.5" r="0.7"><stop offset="0.42" stopColor="#000" stopOpacity={0} /><stop offset="1" stopColor="#000" stopOpacity={Math.min(0.75, 0.6 * k)} /></radialGradient></defs><rect width={SW} height={SH} fill={`url(#${uid}-dk${i})`} /></g>;
           case "flash": { const l = clamp((t - (f.start ?? 0)) / 0.5); return <rect key={i} width={SW} height={SH} fill="#fff" opacity={(1 - l) * 0.85 * k} />; }
+          case "sandstorm": case "alarm": case "ash": case "heat": case "blizzard": case "underwater":
+            return <FxScreen key={i} f={f} k={k} t={t} SW={SW} SH={SH} uid={uid} i={i} />;
           case "lightning": { const on = Math.sin(t * 7.3) > 0.96 || Math.sin(t * 3.1 + 1) > 0.985; return on ? <rect key={i} width={SW} height={SH} fill="#e8f0ff" opacity={0.28 * k} /> : null; }
           default: return null;
         }

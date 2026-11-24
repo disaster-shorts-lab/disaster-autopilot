@@ -57,7 +57,7 @@ def write_png(path: Path, rgb: np.ndarray) -> None:
     path.write_bytes(png)
 
 
-def material(name: str, seed: int, stops, beta=2.0, crack=0.0, relief=0.35, grain=0.04, strata=0.0) -> None:
+def material(name: str, seed: int, stops, beta=2.0, crack=0.0, relief=0.35, grain=0.04, strata=0.0, bricks=False, speckle=0.0) -> None:
     h = fbm(seed, beta)
     if strata:
         y = np.linspace(0, 2 * np.pi * 6, N, endpoint=False)[:, None]
@@ -68,6 +68,18 @@ def material(name: str, seed: int, stops, beta=2.0, crack=0.0, relief=0.35, grai
     if crack:
         col *= (1 - crack * ridged(seed + 2))[..., None]
     col *= (1 - grain) + grain * 2 * fbm(seed + 3, 0.4)[..., None]
+    if speckle:   # piedrecitas / grano grueso (grava)
+        rng = np.random.default_rng(seed + 5)
+        m = rng.random((N, N)) < speckle
+        col[m] *= rng.uniform(0.55, 1.35, size=(m.sum(), 1))
+    if bricks:    # aparejo de ladrillo: 8 hiladas de 64 px, juntas de mortero de 6 px, hiladas alternas desplazadas
+        yy, xx = np.mgrid[0:N, 0:N]
+        row = yy // 64
+        off = (row % 2) * 64
+        mortar = ((yy % 64) < 6) | (((xx + off) % 128) < 6)
+        tone = 0.85 + 0.3 * np.random.default_rng(seed).random((N // 64 + 1, N // 128 + 2))[row, ((xx + off) // 128) % (N // 128 + 2)]
+        col *= tone[..., None]
+        col[mortar] = (170, 160, 146)
     write_png(OUT / f"{name}.png", col)
 
 
@@ -83,6 +95,14 @@ SPECS = {
     "wood":     dict(seed=19, stops=[(0, (86, 56, 30)), (.5, (128, 86, 48)), (1, (160, 112, 66))], beta=2.2, relief=.2, strata=.55),
     "grass":    dict(seed=20, stops=[(0, (46, 74, 38)), (1, (96, 132, 62))], beta=1.1, relief=.2, grain=.1),
     "seabed":   dict(seed=21, stops=[(0, (40, 52, 54)), (1, (96, 104, 92))], beta=1.8, relief=.35, crack=.2),
+    "mud":      dict(seed=22, stops=[(0, (46, 34, 22)), (.6, (78, 60, 40)), (1, (104, 84, 58))], beta=2.2, relief=.5, grain=.03),
+    "coal":     dict(seed=23, stops=[(0, (16, 16, 18)), (.7, (36, 36, 40)), (1, (70, 70, 78))], crack=.6, relief=.55, strata=.3),
+    "asphalt":  dict(seed=24, stops=[(0, (40, 42, 46)), (1, (70, 72, 76))], beta=0.9, relief=.1, grain=.12, speckle=.04),
+    "brick":    dict(seed=25, stops=[(0, (118, 52, 38)), (1, (156, 76, 54))], beta=1.4, relief=.15, grain=.08, bricks=True),
+    "gravel":   dict(seed=26, stops=[(0, (96, 92, 86)), (1, (150, 144, 134))], beta=0.6, relief=.3, grain=.15, speckle=.25),
+    "ash":      dict(seed=27, stops=[(0, (84, 82, 80)), (1, (140, 138, 134))], beta=2.0, relief=.2, grain=.06),
+    "jungle":   dict(seed=28, stops=[(0, (20, 50, 24)), (.5, (38, 86, 40)), (1, (70, 120, 52))], beta=1.3, relief=.45, grain=.1, speckle=.08),
+    "clay":     dict(seed=29, stops=[(0, (128, 72, 40)), (1, (186, 118, 74))], beta=1.9, relief=.3, crack=.25),
 }
 
 if __name__ == "__main__":

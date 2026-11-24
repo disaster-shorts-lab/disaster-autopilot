@@ -3,7 +3,8 @@
 import React, { useRef, useState } from "react";
 import { continueRender, delayRender, staticFile } from "remotion";
 
-export const TEX = ["rock", "rock_tan", "earth", "sand", "snow", "ice", "concrete", "metal", "wood", "grass", "seabed"];
+export const TEX = ["rock", "rock_tan", "earth", "sand", "snow", "ice", "concrete", "metal", "wood", "grass", "seabed",
+  "mud", "coal", "asphalt", "brick", "gravel", "ash", "jungle", "clay"];
 export const texUrl = (m: string) => `url(#tex-${m})`;
 
 export const TexDefs: React.FC = () => {

@@ -85,6 +85,43 @@ route: {coords: [[lon, lat], …], vehicle?, dashed?}, title?}` — países con 
 `style`: `stat` (value numérico que cuenta desde `from`, `unit`, `title`), `timeline`/`list` (≤5 items `{label ≤30, value}`),
 `text` (frase grande en `value`), `compare` (2 items con `value`). `background`: material o color.
 
+## Catálogo ampliado (25-11-2026)
+Todo está en `cutaway/spec.json` (el validador rechaza cualquier nombre que no exista). Hoja visual: `cutaway/CATALOG.jpg`.
+
+**Cielos nuevos:** `space` (negro con estrellas, sin nubes: Apolo 13, satélites), `dawn` (amanecer), `inferno` (cielo rojo de incendio o tras explosión).
+
+**Materiales nuevos** (suelo, túneles, montaña, escombros de `debris`): `mud`, `coal` (minas), `asphalt` (carreteras, pistas), `brick` (casas, colegios),
+`gravel`, `ash` (tras incendio o erupción), `jungle` (suelo de selva), `clay`.
+
+**Vehículos nuevos** (mismos campos que el resto: x, y, scale, tilt, facing, fire, smoke, lights):
+- Aire: `jumbo` (747, joroba y 4 motores), `trijet` (DC-10 / TriStar), `tanker_plane` (KC-135 con pértiga), `bomber` (B-52).
+- Mar: `cargo_ship` (contenedores, El Faro), `ferry` (ro-ro; `open: 0–1` abre la visera de proa: Estonia, Herald), `cruise` (Costa Concordia), `tanker` (petrolero), `sailing_ship` (Endurance), `raft` (balsa), `oil_rig` (Deepwater Horizon; y = línea de flotación).
+- Tierra: `freight_train` (cisternas negras, Lac-Mégantic), `high_speed_train` (ICE), `bus` (autobús escolar), `drill_rig` (perforadora de rescate).
+- Espacio y Guerra Fría: `spacecraft` (Apolo con módulo lunar), `satellite`, `capsule` (Fénix, vertical), `missile` (horizontal; `tilt: -90` lo pone vertical en un silo).
+
+**Estructuras y objetos nuevos** (`props`; (0,0) = apoyo inferior):
+- Tramos de `at` a `to`: `bridge_truss` (puente de celosía: Silver Bridge, I-35W), `bridge_suspension`, `runway` (pista con luces), `walkway` (pasarela colgada: Hyatt), `cable`, `chain`, `hose`.
+- Estructuras: `dam` (presa: Vajont), `reactor` (vasija con barras y brillo: Chernóbil, SL-1, K-19), `cooling_tower`, `control_tower`, `radar` (antena que gira),
+  `silo` (hacia abajo desde el suelo: Titan II), `headframe` (castillete de mina), `house`, `school` (Aberfan), `factory`, `refinery_tower` (Texas City), `storage_tank`,
+  `lighthouse`, `crane`, `iceberg` (con la parte sumergida: Titanic), `ice_floe`, `drill_pipe` (sonda hacia abajo; `to` marca la profundidad).
+- Objetos: `bomb` (cae de punta: Goldsboro, Palomares, Thule), `parachute`, `console` (pantalla de radar; `label` parpadea, p. ej. "LAUNCH": Petrov), `stretcher`, `seat` (asiento de avión: Koepcke),
+  `wheel`, `suitcase`, `campfire`, `cactus`, `palm`, `jungle_tree`, `fence`, `sandbags`, `buoy`, `anchor`, `life_jacket`, `radio`, `oxygen_mask` (mascarillas que caen),
+  `hazard_sign` (trébol radiactivo), `gas_cylinder`, `cart` (vagoneta de mina), `dune`, `rock_pillar`.
+
+**Sustancias y efectos nuevos** (`fx`; `at`, `radius`, `intensity`, `start`, `end`; algunos usan `color`, `dir` en grados (0 = derecha, 90 = abajo) o `to`):
+- En el mundo: `oil_slick` (mancha de petróleo que se extiende; `at` en la superficie del agua), `gas_cloud` (nube tóxica que crece y deriva; `color`, p. ej. cloro amarillo-verde por defecto),
+  `steam` (columna de vapor), `radiation` (brillo verde pulsante con partículas), `embers` (brasas que suben), `splash` (impacto en el agua), `leak` (chorro de gas o líquido; `dir`, `color`),
+  `sonar` (anillos), `tsunami` (frente de ola entre `start` y `end`; `dir: 180` viene de la derecha; `radius` = altura), `contrail` (estela), `crack` (grietas que se abren: presa, hielo, casco, parabrisas),
+  `decompression` (objetos absorbidos hacia un boquete: Aloha 243, BA 5390), `mudflow` (lengua de barro pegada al terreno de `at` a `to`), `glow` (resplandor de color).
+- En pantalla: `sandstorm`, `blizzard`, `ash` (ceniza cayendo), `alarm` (pantalla con destellos rojos), `heat` (calor del desierto), `underwater` (tono y rayos bajo el agua).
+- Todos suenan solos: vapor y fugas → siseo, radiación → contador Geiger, alarma → pitidos, sonar → pings, tsunami y descompresión → rugido, grietas → crujidos, barro → retumbo,
+  tormentas de arena y nieve → viento fuerte, salpicaduras → chapuzón.
+
+**Poses nuevas:** `pilot` (sentado a los mandos), `pull` (tirar de una cuerda o de alguien), `push`, `dig` (cavar), `cover` (agachado protegiéndose la cabeza),
+`jump`, `cheer` (brazos arriba: rescate), `look` (mano en la frente oteando), `tread` (mantenerse a flote en vertical).
+
+**Equipo nuevo (gear):** `astronaut` (casco de burbuja; color del personaje blanco), `gas_mask` (Chernóbil, rescates con gas), `headset` (pilotos y controladores), `sailor`, `beanie`, `military`.
+
 ## Física real: `fx: debris`
 Rocas, escombros o restos simulados con Matter.js: caen con gravedad, rebotan, ruedan por la ladera y se amontonan
 sobre el terreno, el fondo marino o el suelo de los túneles. Es determinista (siempre sale igual).

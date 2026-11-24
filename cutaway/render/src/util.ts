@@ -66,9 +66,11 @@ export function along(pts: Pt[], f: number): { p: Pt; angle: number } {
 export const SKY: Record<string, [string, string]> = {
   day: ["#5aa8e6", "#c6e6f6"], dusk: ["#2b3560", "#e89a6a"], night: ["#05080f", "#18243c"],
   storm: ["#1d2329", "#4a545c"], overcast: ["#7d8a94", "#c3ccd2"], none: ["#0b0d10", "#0b0d10"],
+  space: ["#000003", "#070a16"], dawn: ["#3a4a7a", "#f2b27a"], inferno: ["#2a0e06", "#c8501a"],
 };
 
 export const MAT_COLOR: Record<string, string> = {
   rock: "#4a4c50", rock_tan: "#8c7a62", earth: "#5e4430", sand: "#c9a872", snow: "#e8eef6", ice: "#a6d2e6",
   concrete: "#8e8c86", metal: "#5a646e", wood: "#7a5232", grass: "#4a6a32", seabed: "#4a5650",
+  mud: "#4a3a28", coal: "#1e1e22", asphalt: "#36383c", brick: "#8a4030", gravel: "#7a766e", ash: "#6e6c68", jungle: "#24502a", clay: "#a8643a",
 };

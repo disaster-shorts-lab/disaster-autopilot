@@ -150,8 +150,18 @@ def fire(n, seed):
     return roar + _lp(cr, 5000) * 4
 
 
+ENGINE_ALIAS = {"jumbo": "airliner", "trijet": "airliner", "tanker_plane": "airliner", "bomber": "airliner",
+                "cargo_ship": "ship", "ferry": "ship", "cruise": "liner", "tanker": "ship", "oil_rig": "ship",
+                "freight_train": "train", "high_speed_train": "train", "bus": "truck"}
+
+
 def engine(n, seed, kind):
+    kind = ENGINE_ALIAS.get(kind, kind)
     t = np.arange(n) / SR
+    if kind == "drill_rig":
+        return _band(n, 80, 1500, seed, tilt=-0.4) * (0.6 + 0.4 * np.abs(np.sin(2 * np.pi * 6 * t))) + np.sin(2 * np.pi * 48 * t) * 0.3
+    if kind == "capsule":   # cabrestante
+        return sum(np.sin(2 * np.pi * 60 * k * t) / k for k in (1, 2, 3)) * 0.25 + _band(n, 300, 2000, seed) * 0.15
     if kind in ("airliner", "jet", "small_plane"):
         base = {"airliner": 70, "jet": 95, "small_plane": 110}[kind]
         hum = sum(np.sin(2 * np.pi * base * k * t) / k for k in (1, 2, 3)) * 0.25
@@ -179,6 +189,61 @@ def engine(n, seed, kind):
     if kind == "rocket":
         return _band(n, 25, 3000, seed, tilt=-0.7) * _lfo(n, 3, seed, 0.3)
     return np.zeros(n)
+
+
+def hiss(n, seed, dark=False):
+    return _band(n, 600 if dark else 1500, 5000 if dark else 11000, seed, tilt=-0.2) * _lfo(n, 0.8, seed, 0.25)
+
+
+def geiger(n, seed, rate=9.0):
+    out = np.zeros(n)
+    r = _rng(seed)
+    t = 0.0
+    while t < n / SR - 0.01:
+        t += r.exponential(1 / rate)
+        i = int(t * SR)
+        m = min(int(0.004 * SR), n - i)
+        if m > 0:
+            out[i:i + m] += r.choice([-1, 1]) * np.exp(-np.arange(m) / SR * 900)
+    return out
+
+
+def alarm_beeps(n, seed):
+    t = np.arange(n) / SR
+    gate = (np.sin(2 * np.pi * 1.25 * t) > 0).astype(float)
+    tone = np.sin(2 * np.pi * 880 * t) + 0.4 * np.sin(2 * np.pi * 1760 * t)
+    return tone * gate * 0.5
+
+
+def ping(seed):
+    n = int(SR * 2.0)
+    t = np.arange(n) / SR
+    x = np.sin(2 * np.pi * 1150 * t) * np.exp(-t * 2.5)
+    echo = np.zeros(n); j = int(0.45 * SR); echo[j:] = x[: n - j] * 0.35
+    return x + echo
+
+
+def splash(seed):
+    n = int(SR * 1.4)
+    t = np.arange(n) / SR
+    return _band(n, 300, 8000, seed, tilt=-0.3) * np.exp(-t * 3.5) + np.sin(2 * np.pi * (80 * t)) * np.exp(-t * 12) * 0.6
+
+
+def crack(seed):
+    n = int(SR * 1.2)
+    t = np.arange(n) / SR
+    out = np.zeros(n)
+    r = _rng(seed)
+    for k in range(7):
+        i = int(r.uniform(0, 0.5) * SR)
+        m = int(0.05 * SR)
+        out[i:i + m] += _band(m, 1500, 9000, seed + k) * np.exp(-np.arange(m) / SR * 80)
+    return out + _band(n, 40, 300, seed + 9) * np.exp(-t * 3) * 0.6
+
+
+def roar(seed, dur=4.0):
+    n = int(SR * dur)
+    return _band(n, 30, 1800, seed, tilt=-0.6) * np.sin(np.linspace(0, np.pi, n)) ** 0.7 * _lfo(n, 1.5, seed, 0.3)
 
 
 def boom(seed):
@@ -283,6 +348,34 @@ def scene_layers(v: dict) -> dict:
         L["beds"].append(("fire", 0.22))
     if "bubbles" in fx and not diving:
         L["beds"].append(("bubbles", 0.14))
+    for f in v.get("fx", []):
+        ty = f.get("type")
+        if ty in ("steam", "leak"):
+            L["beds"].append(("hiss", 0.16))
+        elif ty == "gas_cloud":
+            L["beds"].append(("hiss_dark", 0.08))
+        elif ty == "radiation":
+            L["beds"].append(("geiger", 0.22))
+        elif ty == "embers" and "fire" not in fx:
+            L["beds"].append(("fire", 0.12))
+        elif ty == "alarm":
+            L["beds"].append(("alarm", 0.12))
+        elif ty in ("sandstorm", "blizzard"):
+            L["beds"].append(("wind_strong", 0.32))
+        elif ty == "underwater" and not diving:
+            L["beds"].append(("underwater", 0.45))
+        elif ty == "splash":
+            L["events"].append(("splash", f.get("start", 0), 0.7))
+        elif ty == "sonar":
+            L["events"].append(("sonar", f.get("start", 0), 0.35))
+        elif ty == "tsunami":
+            L["events"].append(("roar", f.get("start", 0), 0.9, max(2.0, (f.get("end") or f.get("start", 0) + 4) - f.get("start", 0) + 1)))
+        elif ty == "mudflow":
+            L["events"].append(("shake", f.get("start", 0), 0.6, max(1.5, (f.get("end") or f.get("start", 0) + 3) - f.get("start", 0))))
+        elif ty == "crack":
+            L["events"].append(("crack", f.get("start", 0), 0.6))
+        elif ty == "decompression":
+            L["events"].append(("roar", f.get("start", 0), 0.7, 2.5))
     for vh in v.get("vehicles", [])[:2]:
         L["beds"].append(("engine:" + vh.get("type", ""), 0.16))
     for f in v.get("fx", []):
@@ -317,6 +410,14 @@ def bed(name: str, n: int, seed: int) -> np.ndarray:
         return cave(n, seed)
     if name == "fire":
         return fire(n, seed)
+    if name == "hiss":
+        return hiss(n, seed)
+    if name == "hiss_dark":
+        return hiss(n, seed, dark=True)
+    if name == "geiger":
+        return geiger(n, seed)
+    if name == "alarm":
+        return alarm_beeps(n, seed)
     if name.startswith("engine:"):
         return engine(n, seed, name.split(":", 1)[1])
     return np.zeros(n)
@@ -353,6 +454,15 @@ def build(scenes: list[dict], fps: int, duration: float, lead: float = 0.0) -> n
                 _place(buf, boom(si), start + at, gain)
             elif name == "shake":
                 _place(buf, rumble_shake(ev[3], si), start + at, gain)
+            elif name == "splash":
+                _place(buf, splash(si), start + at, gain)
+            elif name == "crack":
+                _place(buf, crack(si), start + at, gain)
+            elif name == "roar":
+                _place(buf, roar(si, ev[3]), start + at, gain)
+            elif name == "sonar":
+                for j in range(int(max(0.0, dur - at) / 2.0) + 1):
+                    _place(buf, ping(si + j), start + at + j * 2.0, gain)
             elif name == "rubble":
                 _place(buf, rubble(si * 7 + int(at * 10)), start + at, gain)
             elif name == "hit":

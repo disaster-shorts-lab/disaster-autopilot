@@ -1,6 +1,7 @@
 import React from "react";
 import { VehicleSpec } from "./types";
 import { rand } from "./util";
+import { COLOR2, FIRE2, LEN2, Vehicle2 } from "./Vehicles2";
 
 /** Vehículos en vista lateral, centrados en (0,0) y mirando a +x. Tamaños en px a escala 1. */
 const INK = "#121418";
@@ -150,17 +151,17 @@ export const Vehicle: React.FC<{ v: VehicleSpec; t: number; lit: boolean }> = ({
     case "car": return <Car c={c} />;
     case "truck": return <Car c={c} truck />;
     case "rocket": return <Rocket c={c} />;
-    default: return null;
+    default: return <Vehicle2 type={v.type} c={v.color ?? COLOR2[v.type] ?? "#5a646e"} t={t} lit={lit} open={v.open} />;
   }
 };
 
 /** Largo aproximado (px a escala 1) para colocar humo y fuego en la cola. */
 export const VEHICLE_LEN: Record<string, number> = { airliner: 680, small_plane: 360, jet: 520, helicopter: 400, ship: 900, liner: 960,
-  boat: 270, lifeboat: 270, submarine: 780, train: 800, car: 270, truck: 430, rocket: 460 };
+  boat: 270, lifeboat: 270, submarine: 780, train: 800, car: 270, truck: 430, rocket: 460, ...LEN2 };
 
 /** Punto local (px a escala 1) donde arde cada vehículo: motor, sala de máquinas… */
 export const FIRE_AT: Record<string, [number, number]> = { airliner: [15, 40], small_plane: [150, -10], jet: [-200, 0], helicopter: [0, -70],
-  ship: [-350, -170], liner: [0, -150], boat: [0, -30], lifeboat: [0, -20], submarine: [0, -40], train: [100, -60], car: [100, -60], truck: [130, -60], rocket: [0, 200] };
+  ship: [-350, -170], liner: [0, -150], boat: [0, -30], lifeboat: [0, -20], submarine: [0, -40], train: [100, -60], car: [100, -60], truck: [130, -60], rocket: [0, 200], ...FIRE2 };
 
 /** Humo: bocanadas que se alejan hacia atrás. */
 export const Smoke: React.FC<{ x: number; y: number; t: number; seed?: number; dark?: boolean; spread?: number }> = ({ x, y, t, seed = 1, dark = true, spread = 1 }) => (

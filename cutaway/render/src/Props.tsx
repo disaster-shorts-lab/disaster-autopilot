@@ -1,5 +1,6 @@
 import React from "react";
 import { PropSpec } from "./types";
+import { Prop2 } from "./Props2";
 
 const INK = "#121418";
 const st = { stroke: INK, strokeWidth: 4, strokeLinejoin: "round" as const, strokeLinecap: "round" as const };
@@ -29,6 +30,6 @@ export const Prop: React.FC<{ p: PropSpec; t: number; dx?: number; dy?: number }
     case "door": return <g><rect x={-50} y={-210} width={100} height={210} fill={c ?? "#6a4a2a"} {...st} /><circle cx={30} cy={-100} r={6} fill="#d8a21a" /></g>;
     case "ladder": return <g><line x1={-30} y1={0} x2={-30} y2={-300} {...st} strokeWidth={8} /><line x1={30} y1={0} x2={30} y2={-300} {...st} strokeWidth={8} />{[...Array(7)].map((_, i) => <line key={i} x1={-30} y1={-30 - i * 40} x2={30} y2={-30 - i * 40} {...st} />)}</g>;
     case "tent": return <path d="M -110 0 L 0 -130 L 110 0 Z M 0 -130 L 0 0" fill={c ?? "#e07a2a"} {...st} />;
-    default: return null;
+    default: return <Prop2 type={p.type} c={c} t={t} dx={dx} dy={dy} label={p.label} />;
   }
 };

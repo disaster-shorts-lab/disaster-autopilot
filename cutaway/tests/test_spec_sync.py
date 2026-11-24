@@ -18,15 +18,26 @@ def test_poses_exist_in_rig():
 
 
 def test_vehicles_props_fx_cards_are_drawn():
-    veh = set(re.findall(r'case "([a-z_]+)":', _src("Vehicles.tsx")))
-    props = set(re.findall(r'case "([a-z_]+)"', _src("Props.tsx")))
+    veh = set(re.findall(r'case "([a-z_]+)":', _src("Vehicles.tsx") + _src("Vehicles2.tsx")))
+    props = set(re.findall(r'case "([a-z_]+)"', _src("Props.tsx") + _src("Props2.tsx")))
     fx = set(re.findall(r'case "([a-z_]+)"', _src("World.tsx")))
+    fx2 = set(re.findall(r'case "([a-z_]+)"', _src("Fx2.tsx")))
+    routed = {f for f in SPEC["fx"] if f in fx2}
+    assert routed <= fx, routed - fx                                 # World enruta cada efecto nuevo hacia Fx2
     assert set(SPEC["vehicles"]) <= veh, set(SPEC["vehicles"]) - veh
     assert set(SPEC["props"]) <= props, set(SPEC["props"]) - props
     handled_elsewhere = {"shake", "waves", "rising_water"}          # cámara / superficie del agua / water.y animado
     assert set(SPEC["fx"]) - handled_elsewhere <= fx, set(SPEC["fx"]) - handled_elsewhere - fx
     for style in SPEC["card_styles"]:
         assert f'"{style}"' in _src("Card.tsx")
+
+
+def test_gear_and_skies_exist():
+    fig = _src("Figure.tsx"); util = _src("util.ts")
+    for g in SPEC["gear"]:
+        assert g == "none" or f'"{g}"' in fig, g
+    for s in SPEC["skies"]:
+        assert f"{s}:" in util or s == "none", s
 
 
 def test_textures_and_fonts_exist():

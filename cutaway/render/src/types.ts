@@ -2,9 +2,10 @@
 
 export type Pt = [number, number];                 // coordenadas normalizadas del mundo (0–1 en ancho y alto)
 
-export type Material = "rock" | "rock_tan" | "earth" | "sand" | "snow" | "ice" | "concrete" | "metal" | "wood" | "grass" | "seabed";
+export type Material = "rock" | "rock_tan" | "earth" | "sand" | "snow" | "ice" | "concrete" | "metal" | "wood" | "grass" | "seabed"
+  | "mud" | "coal" | "asphalt" | "brick" | "gravel" | "ash" | "jungle" | "clay";
 
-export type Sky = "day" | "dusk" | "night" | "storm" | "overcast" | "none";
+export type Sky = "day" | "dusk" | "night" | "storm" | "overcast" | "none" | "space" | "dawn" | "inferno";
 
 export interface Shape { material: Material | string; points: Pt[]; opacity?: number; outline?: boolean }
 
@@ -32,7 +33,10 @@ export interface ActorSpec {
 }
 
 export interface VehicleSpec {
-  type: "airliner" | "small_plane" | "jet" | "helicopter" | "ship" | "liner" | "boat" | "lifeboat" | "submarine" | "train" | "car" | "truck" | "rocket";
+  type: "airliner" | "small_plane" | "jet" | "helicopter" | "ship" | "liner" | "boat" | "lifeboat" | "submarine" | "train" | "car" | "truck" | "rocket"
+    | "jumbo" | "trijet" | "tanker_plane" | "bomber" | "cargo_ship" | "ferry" | "cruise" | "tanker" | "sailing_ship" | "raft" | "oil_rig"
+    | "freight_train" | "high_speed_train" | "bus" | "drill_rig" | "spacecraft" | "satellite" | "capsule" | "missile";
+  open?: number;                           // ferry: visera de proa abierta (0–1)
   x: number | [number, number];
   y: number | [number, number];
   scale?: number;
@@ -45,16 +49,19 @@ export interface VehicleSpec {
 }
 
 export interface PropSpec {
-  type: "rope" | "lamp" | "tank" | "crate" | "life_ring" | "flag" | "boulder" | "debris" | "tree" | "pine" | "beam" | "pipe" | "door" | "ladder" | "tent" | "rubble" | "barrel" | "pole" | "sign";
+  type: string;   // nombres válidos en cutaway/spec.json (props)
   at?: Pt; to?: Pt; scale?: number; rotate?: number; color?: string; label?: string;
   fall?: [number, number];                 // cae de y→y (normalizado) durante la escena
   snap?: boolean;                          // apoyar en el suelo/ladera bajo x (por defecto sí)
 }
 
 export interface FxSpec {
-  type: "rain" | "snow" | "dust" | "smoke" | "fire" | "bubbles" | "sparks" | "flash" | "shake" | "fog" | "lightning" | "spotlight" | "darkness" | "waves" | "rising_water" | "explosion" | "debris";
+  type: "rain" | "snow" | "dust" | "smoke" | "fire" | "bubbles" | "sparks" | "flash" | "shake" | "fog" | "lightning" | "spotlight" | "darkness" | "waves" | "rising_water" | "explosion" | "debris"
+    | "oil_slick" | "gas_cloud" | "steam" | "radiation" | "embers" | "splash" | "leak" | "sonar" | "tsunami" | "contrail" | "crack" | "decompression" | "mudflow" | "glow"
+    | "sandstorm" | "alarm" | "ash" | "heat" | "blizzard" | "underwater";
   at?: Pt; radius?: number; intensity?: number; start?: number; end?: number;
   count?: number; size?: number; burst?: boolean; material?: string;   // solo "debris" (física real)
+  color?: string; dir?: number; to?: Pt;                               // gas_cloud, leak, contrail, tsunami, mudflow…
 }
 
 export interface Callout { text: string; at: Pt; side?: "left" | "right" | "up" | "down"; color?: string; start?: number }
@@ -112,7 +119,7 @@ export interface CaptionWord { w: string; s: number; e: number }   // frames abs
 export interface SceneProps { id: string; start: number; frames: number; visual: Visual; words: CaptionWord[] }
 
 export interface Character { id: string; label?: string; color: string; style?: "solid" | "neon" | "mannequin" | "bean" | "cartoon" | "stick"; outline?: string;
-  gear?: "none" | "helmet" | "hardhat" | "cap" | "hair" | "long_hair" | "mask" | "hood";
+  gear?: "none" | "helmet" | "hardhat" | "cap" | "hair" | "long_hair" | "mask" | "hood" | "astronaut" | "gas_mask" | "headset" | "sailor" | "beanie" | "military";
   age?: "child" | "teen" | "adult";
   skin?: "light" | "medium" | "tan" | "dark";                         // solo rasgos documentados
   pants?: string }                                   // tamaño: niño 0,68 · adolescente 0,82 · adulto 1

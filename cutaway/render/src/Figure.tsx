@@ -48,11 +48,20 @@ export const POSES: Record<string, (p: number, t: number) => Pose> = {
   point: () => ({ ...BASE, shF: 88, elF: 2, shB: -8 }),
   carry: (p) => ({ ...POSES.walk(p, 0), shF: 55, elF: 70, shB: 50, elB: 70 }),
   huddle: (_p, t) => ({ ...BASE, lean: 28 + Math.sin(t * 1.2) * 2, hipF: 125, kneeF: 150, hipB: 120, kneeB: 150, shF: 70, elF: 100, shB: 60, elB: 100, head: 10 }),
+  pilot: (_p, t) => ({ ...BASE, lean: 2, hipF: 88, kneeF: 88, hipB: 84, kneeB: 92, shF: 70 + 3 * Math.sin(t * 2), elF: 25, shB: 62 + 3 * Math.sin(t * 2.3), elB: 30 }),
+  pull: (p) => ({ ...BASE, lean: -16, hipF: 22 + 8 * S(p), kneeF: 25, hipB: -22 - 8 * S(p), kneeB: 15, shF: 80 + 10 * S(p), elF: 30, shB: 74 + 10 * S(p), elB: 36 }),
+  push: (p) => ({ ...BASE, lean: 26, hipF: 30 * S(p), hipB: -35 * S(p) - 10, kneeF: 15 + 20 * Math.max(0, S(p, 1, 0.25)), kneeB: 15, shF: 82, elF: 12, shB: 78, elB: 16 }),
+  dig: (p) => ({ ...BASE, lean: 22 + 10 * S(p), hipF: 20, kneeF: 30, hipB: -10, kneeB: 15, shF: 120 + 40 * S(p), elF: 20, shB: 112 + 40 * S(p), elB: 25 }),
+  cover: (_p, t) => ({ ...BASE, lean: 30, hipF: 110, kneeF: 140, hipB: 100, kneeB: 140, shF: 175, elF: 140 + 4 * Math.sin(t * 9), shB: 170, elB: 145, head: 25 }),
+  jump: (_p, t) => ({ ...BASE, anchor: "center", lean: 8, hipF: 70, kneeF: 100, hipB: 55, kneeB: 95, shF: 160 + 6 * Math.sin(t * 6), elF: 20, shB: 150, elB: 25 }),
+  cheer: (p) => ({ ...BASE, shF: 168 + 10 * S(p, 2), elF: 15, shB: 192 - 10 * S(p, 2), elB: 15, lean: -3 }),
+  look: (_p, t) => ({ ...BASE, lean: 3, shF: 140, elF: 150, shB: -6, head: -6 + 3 * Math.sin(t) }),
+  tread: (p) => ({ ...BASE, anchor: "center", lean: 4, hipF: 30 * S(p), kneeF: 50, hipB: -30 * S(p), kneeB: 50, shF: 90 + 35 * S(p), elF: 40, shB: 90 - 35 * S(p), elB: 40, head: -4 }),
   hang: (_p, t) => ({ ...BASE, anchor: "hands", lean: 3 * Math.sin(t * 1.5), shF: 178, elF: 4, shB: 182, elB: 4, hipF: 8 * Math.sin(t * 1.5), hipB: -6 * Math.sin(t * 1.5), kneeF: 12, kneeB: 18 }),
 };
 
 export const POSE_NAMES = Object.keys(POSES);
-const CYCLIC = new Set(["walk", "run", "crawl", "struggle", "swim", "dive", "climb", "wave", "carry"]);
+const CYCLIC = new Set(["walk", "run", "crawl", "struggle", "swim", "dive", "climb", "wave", "carry", "pull", "push", "dig", "cheer", "tread"]);
 export const isCyclic = (pose: string) => CYCLIC.has(pose);
 
 export const dir = (phi: number): Pt => [Math.sin(phi * Math.PI / 180), -Math.cos(phi * Math.PI / 180)];
@@ -85,7 +94,7 @@ export const mix = (hex: string, k: number, to = 0) => {
   return `rgb(${c[0]},${c[1]},${c[2]})`;
 };
 
-export type Gear = "none" | "helmet" | "hardhat" | "cap" | "hair" | "long_hair" | "mask" | "hood";
+export type Gear = "none" | "helmet" | "hardhat" | "cap" | "hair" | "long_hair" | "mask" | "hood" | "astronaut" | "gas_mask" | "headset" | "sailor" | "beanie" | "military";
 
 /** Accesorio sobre la cabeza (en coordenadas locales; la cara mira a +x respecto al cuello). */
 export function gearEl(gear: Gear | undefined, head: Pt, φ: number, base: string, grow: number, key: string) {
@@ -105,6 +114,15 @@ export function gearEl(gear: Gear | undefined, head: Pt, φ: number, base: strin
     case "hood": { const c = ink ?? mix(base.startsWith("#") ? base : "#555555", 0.35); return <path key={key} transform={tr} d={`M ${-r - 3} ${r} A ${r + 3} ${r + 3} 0 1 1 ${r * 0.6} ${-r * 0.9} L ${r * 0.2} ${r * 0.2} Z`} fill={c} />; }
     case "mask": { const c = ink ?? "#1b1d22"; return <g key={key} transform={tr}><rect x={r * 0.25} y={-r * 0.55} width={r * 0.9 + grow / 2} height={r * 0.7 + grow / 2} rx={4} fill={c} />
       <rect x={r * 0.4} y={-r * 0.45} width={r * 0.6} height={r * 0.45} rx={3} fill={grow ? c : "#8fd0ee"} /><rect x={-r * 0.9} y={-r * 1.5} width={4 + grow / 2} height={r * 1.3} rx={2} fill={c} /></g>; }
+    case "astronaut": { const c = ink ?? "#f4f4f0"; return <g key={key} transform={tr}><circle cx={1} cy={-1} r={r + 7 + grow / 2} fill={grow ? c : "#9fd4f0"} opacity={grow ? 1 : 0.35} stroke={grow ? undefined : c} strokeWidth={grow ? 0 : 5} />
+      {grow ? null : <path d={`M ${r * 0.1} ${-r * 0.9} A ${r} ${r} 0 0 1 ${r + 2} ${-r * 0.1}`} fill="none" stroke="#fff" strokeWidth={3} opacity={0.8} />}</g>; }
+    case "gas_mask": { const c = ink ?? "#3a4038"; return <g key={key} transform={tr}><rect x={-r * 0.2} y={-r * 0.75} width={r * 1.4 + grow / 2} height={r * 1.5 + grow / 2} rx={r * 0.5} fill={c} />
+      {grow ? null : <><circle cx={r * 0.75} cy={-r * 0.25} r={r * 0.25} fill="#b8d4dc" /><circle cx={r * 0.95} cy={r * 0.6} r={r * 0.35} fill="#6a706a" stroke="#1b1d22" strokeWidth={2} /></>}</g>; }
+    case "headset": { const c = ink ?? "#1b1d22"; return <g key={key} transform={tr}><path d={`M ${-r * 0.7} ${-r * 0.2} A ${r + 2} ${r + 2} 0 0 1 ${r * 0.7} ${-r * 0.9}`} fill="none" stroke={c} strokeWidth={4 + grow / 2} />
+      <rect x={-r * 0.95} y={-r * 0.35} width={r * 0.55} height={r * 0.8} rx={3} fill={c} />{grow ? null : <path d={`M ${-r * 0.5} ${r * 0.3} Q ${r * 0.3} ${r * 0.9} ${r * 0.9} ${r * 0.4}`} fill="none" stroke={c} strokeWidth={2.5} />}</g>; }
+    case "sailor": { const c = ink ?? "#f4f4f0"; return <g key={key} transform={tr}><path d={`M ${-r} -1 A ${r} ${r * 0.8} 0 0 1 ${r} -1 Z`} fill={c} /><rect x={-r - 3} y={-3} width={2 * r + 6} height={5 + grow / 2} rx={2} fill={grow ? c : "#1b2a44"} /></g>; }
+    case "beanie": { const c = ink ?? "#2e6da4"; return <g key={key} transform={tr}><path d={`M ${-r - 1} 2 A ${r + 1} ${r + 2} 0 0 1 ${r + 1} 2 Z`} fill={c} /><circle cx={0} cy={-r - 3} r={5 + grow / 3} fill={c} /></g>; }
+    case "military": { const c = ink ?? "#4a5a3a"; return <g key={key} transform={tr}><path d={`M ${-r - 4} 4 A ${r + 4} ${r + 5} 0 0 1 ${r + 4} 4 Z`} fill={c} /></g>; }
     default: return null;
   }
 }
