@@ -111,7 +111,8 @@ export interface CaptionWord { w: string; s: number; e: number }   // frames abs
 export interface SceneProps { id: string; start: number; frames: number; visual: Visual; words: CaptionWord[] }
 
 export interface Character { id: string; label?: string; color: string; style?: "solid" | "neon"; outline?: string;
-  gear?: "none" | "helmet" | "hardhat" | "cap" | "hair" | "long_hair" | "mask" | "hood" }
+  gear?: "none" | "helmet" | "hardhat" | "cap" | "hair" | "long_hair" | "mask" | "hood";
+  age?: "child" | "teen" | "adult" }                                   // tamaño: niño 0,68 · adolescente 0,82 · adulto 1
 
 export interface EpisodeProps extends Record<string, unknown> {
   fps: number; width: number; height: number; total_frames: number;

@@ -36,21 +36,38 @@ export function surfaceY(v: WorldVisual, x: number, W: number, H: number): numbe
 
 const FLOATING = new Set(["swim", "dive", "float", "fall", "hang"]);
 
+export const AGE_SCALE: Record<string, number> = { child: 0.68, teen: 0.82, adult: 1 };
+const UPRIGHT_H = 225;   // alto de una figura adulta de pie (px a escala 1) + holgura de cabeza
+const PRONE_H = 105;
+
+/** Ancho real de un túnel: nunca menor que lo que necesitan los personajes que lo recorren (de pie o arrastrándose). */
+export function tunnelWidth(v: WorldVisual, idx: number, chars?: Record<string, Character>): number {
+  const tn = (v.tunnels ?? [])[idx]; if (!tn) return 90;
+  let need = 0;
+  for (const a of v.actors ?? []) {
+    if (a.on_tunnel !== idx) continue;
+    const sc = (a.scale ?? 1) * AGE_SCALE[chars?.[a.character]?.age ?? "adult"] * 0.92;
+    const h = PRONE.has(a.pose) || a.pose === "huddle" || a.pose === "sit" || a.pose === "kneel" ? (a.pose === "huddle" || a.pose === "sit" || a.pose === "kneel" ? 150 : PRONE_H) : UPRIGHT_H;
+    need = Math.max(need, h * sc + 34);
+  }
+  return Math.max(tn.width ?? 90, need);
+}
+
 /** Recorrido por el suelo de un túnel: la línea central desplazada hacia abajo media anchura. */
-export function tunnelFloor(v: WorldVisual, idx: number, W: number, H: number): Pt[] | null {
+export function tunnelFloor(v: WorldVisual, idx: number, W: number, H: number, chars?: Record<string, Character>): Pt[] | null {
   const tn = (v.tunnels ?? [])[idx]; if (!tn) return null;
-  const off = ((tn.width ?? 90) / 2 - 6) / H;
+  const off = (tunnelWidth(v, idx, chars) / 2 - 6) / H;
   return tn.points.map((p) => [p[0], p[1] + off] as Pt);
 }
 
-export function actorState(a: ActorSpec, t: number, dur: number, W: number, H: number, v?: WorldVisual): ActorState {
+export function actorState(a: ActorSpec, t: number, dur: number, W: number, H: number, v?: WorldVisual, chars?: Record<string, Character>): ActorState {
   const appear = a.appear ?? 0;
   const visible = t >= appear;
   const snap = v && (a.snap ?? !FLOATING.has(a.pose));
   let path = a.path;
-  if (!path && !a.at && v && a.on_tunnel !== undefined) path = tunnelFloor(v, a.on_tunnel, W, H) ?? undefined;
+  if (!path && !a.at && v && a.on_tunnel !== undefined) path = tunnelFloor(v, a.on_tunnel, W, H, chars) ?? undefined;
   if (a.at && v && a.on_tunnel !== undefined) {                 // x fija sobre el suelo del túnel
-    const fl = tunnelFloor(v, a.on_tunnel, W, H);
+    const fl = tunnelFloor(v, a.on_tunnel, W, H, chars);
     if (fl) {
       for (let i = 1; i < fl.length; i++) {
         const [p, q] = [fl[i - 1], fl[i]];
@@ -102,7 +119,7 @@ export const World: React.FC<{ v: WorldVisual; t: number; dur: number; uid: stri
   const waterY = v.water ? anim(v.water.y, u, 0.5) * H : null;
 
   // ---------------------------------------------------------------- cámara
-  const actors = (v.actors ?? []).map((a, i) => ({ a, s: actorState(a, t, dur, W, H, v), i }));
+  const actors = (v.actors ?? []).map((a, i) => ({ a, s: actorState(a, t, dur, W, H, v, chars), i }));
   const cam = v.camera ?? {};
   const e = EASE[cam.ease ?? "inOut"](u);
   const from = cam.from ?? cam.to ?? { x: 0.5, y: H > SH ? 0.25 : 0.5, zoom: 1 };
@@ -123,7 +140,7 @@ export const World: React.FC<{ v: WorldVisual; t: number; dur: number; uid: stri
 
   // ---------------------------------------------------------------- capas
   const [skyTop, skyBot] = SKY[sky] ?? SKY.day;
-  const tunnelPaths = (v.tunnels ?? []).map((tn) => ({ d: tn.smooth === false ? polyPath(tn.points.map((p) => [p[0] * W, p[1] * H] as Pt), false) : smoothPath(tn.points.map((p) => [p[0] * W, p[1] * H] as Pt)), w: tn.width ?? 90, m: tn.material ?? "rock_tan", pts: tn.points }));
+  const tunnelPaths = (v.tunnels ?? []).map((tn, ti) => ({ d: tn.smooth === false ? polyPath(tn.points.map((p) => [p[0] * W, p[1] * H] as Pt), false) : smoothPath(tn.points.map((p) => [p[0] * W, p[1] * H] as Pt)), w: tunnelWidth(v, ti, chars), m: tn.material ?? "rock_tan", pts: tn.points }));
   const groundPoly = v.ground?.profile ? polyPath([...v.ground.profile.map((p) => [p[0] * W, p[1] * H] as Pt), [W + 20, H + 20], [-20, H + 20]]) : `M -20 ${groundY} L ${W + 20} ${groundY} L ${W + 20} ${H + 20} L -20 ${H + 20} Z`;
   const vehicles = v.vehicles ?? [];
   const lit = night || sky === "dusk";
@@ -249,13 +266,13 @@ export const World: React.FC<{ v: WorldVisual; t: number; dur: number; uid: stri
           const speed = a.speed ?? SPEED[a.pose] ?? 1;
           const posef = POSES[a.pose] ?? POSES.stand;
           // fase del ciclo ligada a la distancia recorrida (sin pies que patinan); quieto → por tiempo
-          const stride = STRIDE[a.pose] ? STRIDE[a.pose] * (a.scale ?? 1) : 0;
+          const stride = STRIDE[a.pose] ? STRIDE[a.pose] * (a.scale ?? 1) * AGE_SCALE[ch.age ?? "adult"] : 0;
           const travelled = s.dist ?? 0;
           const phase = stride && travelled > 1 ? travelled / stride : t * speed + i * 0.37;
           const pose = posef(isCyclic(a.pose) ? ((phase % 1) + 1) % 1 : 0, t + i);
           const jx = pose.jitter ? pose.jitter * noise2D("j" + i, t * 14, 0) : 0;
           const rot = (PRONE.has(a.pose) ? s.angle : 0) + (a.rotate ?? 0);
-          const sc = (a.scale ?? 1) * 0.92;
+          const sc = (a.scale ?? 1) * AGE_SCALE[ch.age ?? "adult"] * 0.92;
           return <g key={i} transform={`translate(${s.x + jx},${s.y}) rotate(${rot * s.facing})`}>
             {a.bubbles || a.pose === "dive" ? [...Array(6)].map((_, k) => { const l = (t * 0.7 + k / 6) % 1; return <circle key={k} cx={s.facing * (40 + Math.sin(l * 9 + k) * 10)} cy={-60 - l * 260} r={4 + l * 6} fill="none" stroke="#dff4ff" strokeWidth={2.5} opacity={1 - l} />; }) : null}
             <Figure pose={pose} color={ch.color} style={ch.style} scale={sc} facing={s.facing} lamp={a.lamp} tank={a.tank || a.pose === "dive"} uid={`${uid}-${i}`} gear={ch.gear} />
@@ -289,7 +306,8 @@ export const World: React.FC<{ v: WorldVisual; t: number; dur: number; uid: stri
         {actors.filter((x) => x.s.visible && x.a.label).map(({ a, s, i }) => {
           const ch = chars[a.character]; const txt = typeof a.label === "string" ? a.label : ch?.label ?? a.character;
           const prone = PRONE.has(a.pose); const z = 1 / zoom;
-          return <g key={`l${i}`} transform={`translate(${s.x},${s.y - (prone ? 120 : 260) * (a.scale ?? 1)}) scale(${z})`}>
+          const ag = AGE_SCALE[ch?.age ?? "adult"];
+          return <g key={`l${i}`} transform={`translate(${s.x},${s.y - (prone ? 120 : 260) * (a.scale ?? 1) * ag}) scale(${z})`}>
             <line x1={0} y1={14} x2={0} y2={48} stroke="#fff" strokeWidth={4} />
             <text x={0} y={0} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={38} fill="#fff" stroke="#000" strokeWidth={9} paintOrder="stroke">{txt.toUpperCase()}</text>
           </g>;

@@ -11,26 +11,30 @@
    "id": "boys",
    "label": "Wild Boars",
    "color": "#2f6bff",
-   "gear": "hair"
+   "gear": "hair",
+   "age": "teen"
   },
   {
    "id": "coach",
    "label": "Coach Ek",
    "color": "#ffcc1a",
-   "gear": "cap"
+   "gear": "cap",
+   "age": "adult"
   },
   {
    "id": "diver",
    "label": "Diver",
    "color": "#e8f4ff",
    "style": "neon",
-   "gear": "mask"
+   "gear": "mask",
+   "age": "adult"
   },
   {
    "id": "rescuer",
    "label": "Rescuers",
    "color": "#ff7a1a",
-   "gear": "hardhat"
+   "gear": "hardhat",
+   "age": "adult"
   }
  ],
  "sources": [
@@ -224,7 +228,7 @@
        0.0,
        0.17
       ],
-      "scale": 0.85
+      "scale": 0.94
      },
      {
       "character": "boys",
@@ -234,7 +238,7 @@
        0.0,
        0.13
       ],
-      "scale": 0.8
+      "scale": 0.94
      }
     ],
     "props": [
@@ -433,7 +437,7 @@
        0.45,
        0.45
       ],
-      "scale": 0.85
+      "scale": 0.94
      }
     ],
     "fx": [
@@ -581,7 +585,7 @@
        0.38,
        0.74
       ],
-      "scale": 0.85
+      "scale": 0.94
      }
     ],
     "camera": {
@@ -713,7 +717,7 @@
        0.865,
        0
       ],
-      "scale": 0.85
+      "scale": 0.94
      },
      {
       "character": "boys",
@@ -723,7 +727,7 @@
        0.9,
        0
       ],
-      "scale": 0.85
+      "scale": 0.94
      }
     ],
     "fx": [
@@ -1269,7 +1273,7 @@
        0.865,
        0
       ],
-      "scale": 0.85
+      "scale": 0.94
      },
      {
       "character": "boys",
@@ -1279,7 +1283,7 @@
        0.9,
        0
       ],
-      "scale": 0.85,
+      "scale": 0.94,
       "appear": 1.5
      }
     ],

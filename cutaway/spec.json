@@ -133,5 +133,10 @@
     "long_hair",
     "mask",
     "hood"
+  ],
+  "ages": [
+    "child",
+    "teen",
+    "adult"
   ]
 }
