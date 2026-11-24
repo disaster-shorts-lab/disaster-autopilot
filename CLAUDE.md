@@ -13,6 +13,9 @@ TIERRA (trenes, puentes, presas, minas, nuclear, derrumbes), SUPERVIVENCIA EXTRE
 GUERRA FRÍA / casi-catástrofes militares. Fuentes preferentes: informes oficiales (NTSB, BEA, AAIB, MAIB, CSB…).
 Objetivo: 2 vídeos/día al inicio, 3/día cuando el motor sea estable. Sin audio real de torre/CVR inventado; transcripciones solo con fuente.
 
+## Marca (24-11-2026)
+- Nombre: **Mayday Atlas**. Google: mayday.atlas.files@gmail.com. YouTube: @MaydayAtlasHQ. TikTok: @mayday.atlas. Instagram: @mayday.atlas.
+
 ## Estado de la copia
 - Motor copiado de Astroman12454/YouTube-autopilot (main, 24-11-2026), sin casos, storyboards, aprobaciones ni flujos de ORYNAX.
 - Pendiente: separar el nombre del canal del código (hoy `orynax` está fijo en rutas, variables y assets),
