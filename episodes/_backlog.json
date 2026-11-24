@@ -1,0 +1,525 @@
+{
+ "note": "Banco de casos con su fuente oficial. La tarea diaria elige de aquí (rotando pilares), VERIFICA la fuente con búsqueda web antes de escribir y marca status 'used'. Las fuentes son orientativas: no citar un dato que no aparezca en una fuente comprobada.",
+ "cases": [
+  {
+   "case": "US Airways 1549 – Miracle on the Hudson",
+   "year": 2009,
+   "pillar": "air",
+   "angle": "Both engines die at 2,800 ft over New York; 208 seconds to decide",
+   "official_source": "NTSB AAR-10/03",
+   "parts": 2,
+   "cross_section": "cabina y río: amerizaje, evacuación sobre las alas",
+   "status": "pending"
+  },
+  {
+   "case": "United 232 – Sioux City",
+   "year": 1989,
+   "pillar": "air",
+   "angle": "A DC-10 with no hydraulics, steered only with engine power",
+   "official_source": "NTSB AAR-90/06",
+   "parts": 2,
+   "cross_section": "sección del avión, motor de cola reventado, toma con fuego",
+   "status": "pending"
+  },
+  {
+   "case": "Aloha Airlines 243",
+   "year": 1988,
+   "pillar": "air",
+   "angle": "The roof of a Boeing 737 tears off at 24,000 ft",
+   "official_source": "NTSB AAR-89/03",
+   "parts": 1,
+   "cross_section": "fuselaje abierto, pasajeros atados",
+   "status": "pending"
+  },
+  {
+   "case": "Air France 447",
+   "year": 2009,
+   "pillar": "air",
+   "angle": "An airliner vanishes over the Atlantic; the black boxes take 2 years to find",
+   "official_source": "BEA final report (July 2012)",
+   "parts": 2,
+   "cross_section": "avión en tormenta, caída, fondo marino",
+   "status": "pending"
+  },
+  {
+   "case": "Gimli Glider – Air Canada 143",
+   "year": 1983,
+   "pillar": "air",
+   "angle": "A 767 runs out of fuel at 41,000 ft and glides to a racetrack",
+   "official_source": "Canadian Board of Inquiry (Lockwood) report",
+   "parts": 1,
+   "cross_section": "planeo sin motores, pista con coches",
+   "status": "pending"
+  },
+  {
+   "case": "British Airways 5390",
+   "year": 1990,
+   "pillar": "air",
+   "angle": "The windscreen blows out and the captain is sucked halfway out",
+   "official_source": "AAIB report 1/1992",
+   "parts": 1,
+   "cross_section": "cabina, piloto fuera sujetado",
+   "status": "pending"
+  },
+  {
+   "case": "Qantas 32 – A380 engine failure",
+   "year": 2010,
+   "pillar": "air",
+   "angle": "An A380 engine explodes and 100 failures appear on screen",
+   "official_source": "ATSB AO-2010-089",
+   "parts": 1,
+   "cross_section": "motor reventado, ala dañada",
+   "status": "pending"
+  },
+  {
+   "case": "Air Transat 236",
+   "year": 2001,
+   "pillar": "air",
+   "angle": "An Airbus glides 19 minutes over the Atlantic to the Azores",
+   "official_source": "GPIAA (Portugal) final report",
+   "parts": 1,
+   "cross_section": "planeo sobre el mar hacia la isla",
+   "status": "pending"
+  },
+  {
+   "case": "Japan Airlines 123",
+   "year": 1985,
+   "pillar": "air",
+   "angle": "A 747 loses its tail fin and flies 32 minutes without control",
+   "official_source": "Aircraft Accident Investigation Commission (Japan) report",
+   "parts": 2,
+   "cross_section": "cola rota, montaña",
+   "status": "pending"
+  },
+  {
+   "case": "Eastern 401 – Everglades",
+   "year": 1972,
+   "pillar": "air",
+   "angle": "A burnt-out light bulb crashes a TriStar into the swamp",
+   "official_source": "NTSB AAR-73/14",
+   "parts": 1,
+   "cross_section": "descenso lento sobre pantano",
+   "status": "pending"
+  },
+  {
+   "case": "Helios 522",
+   "year": 2005,
+   "pillar": "air",
+   "angle": "A Boeing 737 flies on autopilot with everyone unconscious",
+   "official_source": "AAIASB (Greece) final report",
+   "parts": 1,
+   "cross_section": "cabina con máscaras, cazas escoltando",
+   "status": "pending"
+  },
+  {
+   "case": "Tenerife airport disaster",
+   "year": 1977,
+   "pillar": "air",
+   "angle": "Two 747s collide on a foggy runway: the deadliest crash in aviation",
+   "official_source": "CIAIAC (Spain) report",
+   "parts": 2,
+   "cross_section": "pista con niebla, dos aviones",
+   "status": "pending"
+  },
+  {
+   "case": "Titanic",
+   "year": 1912,
+   "pillar": "sea",
+   "angle": "The 'unsinkable' ship and the 2 hours 40 minutes to sink",
+   "official_source": "US Senate inquiry and British Wreck Commissioner's inquiry (1912)",
+   "parts": 3,
+   "cross_section": "corte del casco inundándose compartimento a compartimento",
+   "status": "pending"
+  },
+  {
+   "case": "SS El Faro",
+   "year": 2015,
+   "pillar": "sea",
+   "angle": "A cargo ship sails into Hurricane Joaquin",
+   "official_source": "NTSB MAR-17/01",
+   "parts": 2,
+   "cross_section": "barco escorado en huracán, hundimiento",
+   "status": "pending"
+  },
+  {
+   "case": "MV Estonia",
+   "year": 1994,
+   "pillar": "sea",
+   "angle": "The bow visor tears off in a storm; the ferry sinks in 35 minutes",
+   "official_source": "JAIC final report (1997)",
+   "parts": 2,
+   "cross_section": "proa abierta, garaje inundado",
+   "status": "pending"
+  },
+  {
+   "case": "Costa Concordia",
+   "year": 2012,
+   "pillar": "sea",
+   "angle": "A cruise ship sails too close to an island",
+   "official_source": "Italian Marine Casualties Investigative Body report (2013)",
+   "parts": 2,
+   "cross_section": "roca rasgando el casco, escora",
+   "status": "pending"
+  },
+  {
+   "case": "Herald of Free Enterprise",
+   "year": 1987,
+   "pillar": "sea",
+   "angle": "A ferry leaves port with its bow doors open",
+   "official_source": "Sheen formal investigation (Court No. 8074, 1987)",
+   "parts": 1,
+   "cross_section": "puertas abiertas, agua en la cubierta de coches",
+   "status": "pending"
+  },
+  {
+   "case": "Kursk submarine",
+   "year": 2000,
+   "pillar": "sea",
+   "angle": "Explosions sink a Russian submarine; survivors wait in the dark",
+   "official_source": "Russian Prosecutor General's investigation (2002)",
+   "parts": 2,
+   "cross_section": "submarino seccionado en el fondo",
+   "status": "pending"
+  },
+  {
+   "case": "Deepwater Horizon",
+   "year": 2010,
+   "pillar": "sea",
+   "angle": "A blowout turns an oil rig into a fireball",
+   "official_source": "CSB investigation report (2016) and US Coast Guard report",
+   "parts": 2,
+   "cross_section": "plataforma, pozo, fuego",
+   "status": "pending"
+  },
+  {
+   "case": "Shackleton's Endurance",
+   "year": 1915,
+   "pillar": "survival",
+   "angle": "Ship crushed by ice; 28 men survive 2 years in Antarctica",
+   "official_source": "Shackleton's 'South' (1919) and Royal Geographical Society records",
+   "parts": 3,
+   "cross_section": "barco atrapado en hielo, bote salvavidas",
+   "status": "pending"
+  },
+  {
+   "case": "Poon Lim – 133 days on a raft",
+   "year": 1942,
+   "pillar": "survival",
+   "angle": "A sailor survives alone on a raft for 133 days",
+   "official_source": "US Navy interview records and contemporary press",
+   "parts": 1,
+   "cross_section": "balsa en el mar, peces, tormenta",
+   "status": "pending"
+  },
+  {
+   "case": "MV Sewol",
+   "year": 2014,
+   "pillar": "sea",
+   "angle": "A ferry capsizes while passengers are told to stay put",
+   "official_source": "Korea Maritime Safety Tribunal report",
+   "parts": 2,
+   "cross_section": "ferry volcándose",
+   "status": "pending"
+  },
+  {
+   "case": "Chernobyl reactor 4",
+   "year": 1986,
+   "pillar": "land",
+   "angle": "A safety test destroys a nuclear reactor",
+   "official_source": "IAEA INSAG-7 (1992)",
+   "parts": 3,
+   "cross_section": "corte del reactor, tapa volando",
+   "status": "pending"
+  },
+  {
+   "case": "Fukushima Daiichi",
+   "year": 2011,
+   "pillar": "land",
+   "angle": "A 14-metre tsunami knocks out the cooling of 3 reactors",
+   "official_source": "IAEA Director General report (2015)",
+   "parts": 2,
+   "cross_section": "ola sobre el dique, edificios",
+   "status": "pending"
+  },
+  {
+   "case": "Lac-Mégantic rail disaster",
+   "year": 2013,
+   "pillar": "land",
+   "angle": "An unattended oil train rolls downhill into a town",
+   "official_source": "TSB Canada R13D0054",
+   "parts": 1,
+   "cross_section": "tren cuesta abajo, explosión",
+   "status": "pending"
+  },
+  {
+   "case": "I-35W bridge collapse",
+   "year": 2007,
+   "pillar": "land",
+   "angle": "A highway bridge drops into the Mississippi at rush hour",
+   "official_source": "NTSB HAR-08/03",
+   "parts": 1,
+   "cross_section": "puente cayendo, coches, río",
+   "status": "pending"
+  },
+  {
+   "case": "Silver Bridge collapse",
+   "year": 1967,
+   "pillar": "land",
+   "angle": "One cracked eyebar brings down a whole bridge",
+   "official_source": "NTSB HAR-71/01",
+   "parts": 1,
+   "cross_section": "puente colgante, eslabón roto",
+   "status": "pending"
+  },
+  {
+   "case": "Texas City refinery explosion",
+   "year": 2005,
+   "pillar": "land",
+   "angle": "A tower overfills and a vapour cloud explodes",
+   "official_source": "CSB report 2005-04-I-TX",
+   "parts": 1,
+   "cross_section": "torre desbordando, explosión",
+   "status": "pending"
+  },
+  {
+   "case": "Vajont Dam",
+   "year": 1963,
+   "pillar": "land",
+   "angle": "A mountain slides into a reservoir and the wave tops the dam",
+   "official_source": "Italian parliamentary commission and court records",
+   "parts": 1,
+   "cross_section": "ladera cayendo al embalse, ola sobre la presa (fx debris)",
+   "status": "pending"
+  },
+  {
+   "case": "Aberfan",
+   "year": 1966,
+   "pillar": "land",
+   "angle": "A coal tip slides onto a village school",
+   "official_source": "Report of the Tribunal of Inquiry (1967)",
+   "parts": 1,
+   "cross_section": "escombrera deslizándose (fx debris)",
+   "status": "pending"
+  },
+  {
+   "case": "Hyatt Regency walkway collapse",
+   "year": 1981,
+   "pillar": "land",
+   "angle": "A small design change drops two walkways onto a dance",
+   "official_source": "National Bureau of Standards investigation (1982)",
+   "parts": 1,
+   "cross_section": "pasarelas, varillas, derrumbe",
+   "status": "pending"
+  },
+  {
+   "case": "Eschede ICE train",
+   "year": 1998,
+   "pillar": "land",
+   "angle": "A cracked wheel derails a high-speed train into a bridge",
+   "official_source": "German federal investigation and court findings",
+   "parts": 1,
+   "cross_section": "tren, rueda, puente cayendo",
+   "status": "pending"
+  },
+  {
+   "case": "Quecreek Mine rescue",
+   "year": 2002,
+   "pillar": "survival",
+   "angle": "Nine miners trapped by flooding are pulled up through a drilled shaft",
+   "official_source": "MSHA investigation report",
+   "parts": 2,
+   "cross_section": "mina inundada, cápsula subiendo",
+   "status": "pending"
+  },
+  {
+   "case": "Chilean miners – San José",
+   "year": 2010,
+   "pillar": "survival",
+   "angle": "33 miners survive 69 days 700 metres underground",
+   "official_source": "Chilean government records and press",
+   "parts": 3,
+   "cross_section": "mina profunda, sonda, cápsula Fénix",
+   "status": "pending"
+  },
+  {
+   "case": "Andes flight 571",
+   "year": 1972,
+   "pillar": "survival",
+   "angle": "A rugby team survives 72 days in the Andes",
+   "official_source": "Survivors' accounts and Uruguayan Air Force records",
+   "parts": 3,
+   "cross_section": "avión partido en la nieve, caminata",
+   "status": "pending"
+  },
+  {
+   "case": "Juliane Koepcke – LANSA 508",
+   "year": 1971,
+   "pillar": "survival",
+   "angle": "A 17-year-old falls 3 km in her seat and walks 11 days through the jungle",
+   "official_source": "Survivor's memoir and Peruvian records",
+   "parts": 2,
+   "cross_section": "caída, selva, río",
+   "status": "pending"
+  },
+  {
+   "case": "Aron Ralston – Blue John Canyon",
+   "year": 2003,
+   "pillar": "survival",
+   "angle": "A boulder pins his arm for 127 hours",
+   "official_source": "Survivor's account and Emery County records",
+   "parts": 1,
+   "cross_section": "cañón, roca",
+   "status": "pending"
+  },
+  {
+   "case": "Joe Simpson – Siula Grande",
+   "year": 1985,
+   "pillar": "survival",
+   "angle": "He falls into a crevasse after his partner cuts the rope",
+   "official_source": "'Touching the Void' (Simpson, 1988)",
+   "parts": 2,
+   "cross_section": "montaña, cuerda, grieta",
+   "status": "pending"
+  },
+  {
+   "case": "Apollo 13",
+   "year": 1970,
+   "pillar": "survival",
+   "angle": "An oxygen tank explodes 200,000 miles from Earth",
+   "official_source": "NASA Apollo 13 Review Board report (1970)",
+   "parts": 2,
+   "cross_section": "nave seccionada, tanque",
+   "status": "pending"
+  },
+  {
+   "case": "Mauro Prosperi – Sahara",
+   "year": 1994,
+   "pillar": "survival",
+   "angle": "A marathon runner gets lost 9 days in the Sahara",
+   "official_source": "Survivor's account and press",
+   "parts": 1,
+   "cross_section": "tormenta de arena, desierto",
+   "status": "pending"
+  },
+  {
+   "case": "1996 Everest disaster",
+   "year": 1996,
+   "pillar": "survival",
+   "angle": "A storm traps climbers above 8,000 m; Beck Weathers walks back from the dead",
+   "official_source": "Survivors' accounts and contemporary reports",
+   "parts": 2,
+   "cross_section": "montaña con tormenta, campamentos",
+   "status": "pending"
+  },
+  {
+   "case": "Ada Blackjack – Wrangel Island",
+   "year": 1923,
+   "pillar": "survival",
+   "angle": "The last survivor of an Arctic expedition, alone for months",
+   "official_source": "Expedition records and Jennifer Niven's 'Ada Blackjack' (2003)",
+   "parts": 1,
+   "cross_section": "isla helada, refugio",
+   "status": "pending"
+  },
+  {
+   "case": "Stanislav Petrov – 1983 false alarm",
+   "year": 1983,
+   "pillar": "coldwar",
+   "angle": "A satellite reports 5 US missiles; one officer decides not to report it",
+   "official_source": "Declassified accounts and Petrov interviews",
+   "parts": 1,
+   "cross_section": "búnker, pantalla, mapa",
+   "status": "pending"
+  },
+  {
+   "case": "Vasily Arkhipov – submarine B-59",
+   "year": 1962,
+   "pillar": "coldwar",
+   "angle": "A nuclear torpedo is one vote away from launch",
+   "official_source": "National Security Archive (George Washington Univ.)",
+   "parts": 2,
+   "cross_section": "submarino bajo cargas de profundidad",
+   "status": "pending"
+  },
+  {
+   "case": "Goldsboro B-52 crash",
+   "year": 1961,
+   "pillar": "coldwar",
+   "angle": "Two hydrogen bombs fall on North Carolina; one switch held",
+   "official_source": "Declassified Parker F. Jones memo (1969)",
+   "parts": 1,
+   "cross_section": "bombardero partiéndose, paracaídas",
+   "status": "pending"
+  },
+  {
+   "case": "Palomares H-bomb incident",
+   "year": 1966,
+   "pillar": "coldwar",
+   "angle": "A B-52 collides with its tanker and drops 4 H-bombs on Spain",
+   "official_source": "US Air Force and Defense Nuclear Agency records",
+   "parts": 2,
+   "cross_section": "choque en el aire, bomba en el mar",
+   "status": "pending"
+  },
+  {
+   "case": "Damascus Titan II explosion",
+   "year": 1980,
+   "pillar": "coldwar",
+   "angle": "A dropped socket punctures a nuclear missile's fuel tank",
+   "official_source": "US Air Force accident investigation and Senate records",
+   "parts": 1,
+   "cross_section": "silo seccionado, explosión (fx debris)",
+   "status": "pending"
+  },
+  {
+   "case": "Thule B-52 crash",
+   "year": 1968,
+   "pillar": "coldwar",
+   "angle": "A burning B-52 with 4 H-bombs crashes on Greenland ice",
+   "official_source": "Danish and US government reports",
+   "parts": 1,
+   "cross_section": "avión sobre el hielo",
+   "status": "pending"
+  },
+  {
+   "case": "K-19 reactor accident",
+   "year": 1961,
+   "pillar": "coldwar",
+   "angle": "A submarine reactor loses coolant; sailors fix it by hand",
+   "official_source": "Soviet Navy and later Russian accounts",
+   "parts": 1,
+   "cross_section": "submarino, reactor",
+   "status": "pending"
+  },
+  {
+   "case": "SL-1 reactor explosion",
+   "year": 1961,
+   "pillar": "coldwar",
+   "angle": "A US Army reactor explodes in 4 milliseconds",
+   "official_source": "US Atomic Energy Commission investigation report",
+   "parts": 1,
+   "cross_section": "reactor seccionado, barra de control",
+   "status": "pending"
+  },
+  {
+   "case": "Able Archer 83",
+   "year": 1983,
+   "pillar": "coldwar",
+   "angle": "A NATO exercise that the USSR almost took for a real attack",
+   "official_source": "Declassified PFIAB review (1990)",
+   "parts": 1,
+   "cross_section": "mapa de Europa, búnkeres",
+   "status": "pending"
+  },
+  {
+   "case": "Norwegian rocket incident",
+   "year": 1995,
+   "pillar": "coldwar",
+   "angle": "A science rocket puts Russia's nuclear briefcase in play",
+   "official_source": "Russian and Norwegian government statements",
+   "parts": 1,
+   "cross_section": "cohete, radar, maletín",
+   "status": "pending"
+  }
+ ]
+}
