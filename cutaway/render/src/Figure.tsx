@@ -76,51 +76,102 @@ export function anchorOffset(pose: Pose): Pt {
   return [0, -Math.max(...ys)];
 }
 
-const mix = (hex: string, k: number) => {
+const mix = (hex: string, k: number, to = 0) => {
   const n = parseInt(hex.replace("#", ""), 16);
-  const c = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => Math.round(v * (1 - k)));
+  const c = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => Math.round(v + (to - v) * k));
   return `rgb(${c[0]},${c[1]},${c[2]})`;
 };
 
+export type Gear = "none" | "helmet" | "hardhat" | "cap" | "hair" | "long_hair" | "mask" | "hood";
+
+/** Accesorio sobre la cabeza (en coordenadas locales; la cara mira a +x respecto al cuello). */
+function gearEl(gear: Gear | undefined, head: Pt, φ: number, base: string, grow: number, key: string) {
+  if (!gear || gear === "none") return null;
+  const r = L.head + grow / 2;
+  const tr = `translate(${head[0]},${head[1]}) rotate(${φ})`;
+  const ink = grow ? base : undefined;
+  switch (gear) {
+    case "helmet": case "hardhat": {
+      const c = ink ?? (gear === "hardhat" ? "#f2c230" : "#f4f4f0");
+      return <g key={key} transform={tr}><path d={`M ${-r - 2} 2 A ${r + 2} ${r + 3} 0 0 1 ${r + 2} 2 Z`} fill={c} />
+        <rect x={-r - 5} y={-1} width={2 * r + 14} height={6 + grow / 2} rx={3} fill={c} /></g>;
+    }
+    case "cap": { const c = ink ?? "#d23b2e"; return <g key={key} transform={tr}><path d={`M ${-r} 0 A ${r} ${r + 1} 0 0 1 ${r} 0 Z`} fill={c} /><rect x={r - 4} y={-3} width={14 + grow / 2} height={6 + grow / 2} rx={3} fill={c} /></g>; }
+    case "hair": { const c = ink ?? "#2a1d14"; return <path key={key} transform={tr} d={`M ${-r} 2 A ${r} ${r} 0 0 1 ${r * 0.9} ${-r * 0.35} L ${r * 0.2} ${-r * 0.55} L ${-r * 0.2} ${r * 0.1} Z`} fill={c} />; }
+    case "long_hair": { const c = ink ?? "#3a2414"; return <path key={key} transform={tr} d={`M ${-r - 1} ${r * 0.9} L ${-r - 2} 0 A ${r + 1} ${r + 1} 0 0 1 ${r * 0.9} ${-r * 0.4} L ${0} ${-r * 0.2} L ${-r * 0.4} ${r * 1.1} Z`} fill={c} />; }
+    case "hood": { const c = ink ?? mix(base.startsWith("#") ? base : "#555555", 0.35); return <path key={key} transform={tr} d={`M ${-r - 3} ${r} A ${r + 3} ${r + 3} 0 1 1 ${r * 0.6} ${-r * 0.9} L ${r * 0.2} ${r * 0.2} Z`} fill={c} />; }
+    case "mask": { const c = ink ?? "#1b1d22"; return <g key={key} transform={tr}><rect x={r * 0.25} y={-r * 0.55} width={r * 0.9 + grow / 2} height={r * 0.7 + grow / 2} rx={4} fill={c} />
+      <rect x={r * 0.4} y={-r * 0.45} width={r * 0.6} height={r * 0.45} rx={3} fill={grow ? c : "#8fd0ee"} /><rect x={-r * 0.9} y={-r * 1.5} width={4 + grow / 2} height={r * 1.3} rx={2} fill={c} /></g>; }
+    default: return null;
+  }
+}
+
 export const Figure: React.FC<{
   pose: Pose; color: string; style?: "solid" | "neon"; scale?: number; facing?: 1 | -1;
-  lamp?: boolean; tank?: boolean; uid: string;
-}> = ({ pose, color, style = "solid", scale = 1, facing = 1, lamp, tank, uid }) => {
+  lamp?: boolean; tank?: boolean; uid: string; gear?: Gear; shadow?: boolean;
+}> = ({ pose, color, style = "solid", scale = 1, facing = 1, lamp, tank, uid, gear, shadow = true }) => {
   const k = skeleton(pose);
   const [ox, oy] = anchorOffset(pose);
   const seg = (a: Pt, b: Pt, w: number, c: string, key: string) => <line key={key} x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke={c} strokeWidth={w} strokeLinecap="round" />;
-  const body = (c: string, back: string, grow: number) => [
-    seg(k.hip, k.legB.knee, W.thigh + grow, back, "tb"), seg(k.legB.knee, k.legB.foot, W.shin + grow, back, "sb"),
+  const nrm = dir(k.tφ + 90);
+  const torsoPoly = (grow: number) => {
+    const hw = 11 + grow / 2, cw = 15 + grow / 2;
+    const p = [add(k.hip, nrm, hw), add(k.chest, nrm, cw), add(k.chest, nrm, -cw), add(k.hip, nrm, -hw)];
+    return `M ${p[0][0]} ${p[0][1]} L ${p[1][0]} ${p[1][1]} L ${p[2][0]} ${p[2][1]} L ${p[3][0]} ${p[3][1]} Z`;
+  };
+  const foot = (knee: Pt, ft: Pt, w: number, c: string, key: string) => {
+    const a = Math.atan2(ft[1] - knee[1], ft[0] - knee[0]); const fwd: Pt = [Math.sin(a + Math.PI / 2) * -1, Math.cos(a + Math.PI / 2)];
+    const toe: Pt = [ft[0] + Math.cos(a - Math.PI / 2) * 18, ft[1] + Math.sin(a - Math.PI / 2) * 18];
+    void fwd;
+    return seg(ft, toe, w, c, key);
+  };
+  const body = (near: string, back: string, grow: number, skin?: string) => [
+    seg(k.hip, k.legB.knee, W.thigh + grow, back, "tb"), seg(k.legB.knee, k.legB.foot, W.shin + grow, back, "sb"), foot(k.legB.knee, k.legB.foot, 11 + grow, back, "pb"),
     seg(k.shoulder, k.armB.elbow, W.upper + grow, back, "ub"), seg(k.armB.elbow, k.armB.hand, W.fore + grow, back, "fb"),
-    seg(k.hip, k.chest, W.torso + grow, c, "to"),
-    <circle key="hd" cx={k.head[0]} cy={k.head[1]} r={L.head + grow / 2} fill={c} />,
-    seg(k.hip, k.legF.knee, W.thigh + grow, c, "tf"), seg(k.legF.knee, k.legF.foot, W.shin + grow, c, "sf"),
-    seg(k.shoulder, k.armF.elbow, W.upper + grow, c, "uf"), seg(k.armF.elbow, k.armF.hand, W.fore + grow, c, "ff"),
+    <circle key="hb" cx={k.armB.hand[0]} cy={k.armB.hand[1]} r={7.5 + grow / 2} fill={back} />,
+    <path key="to" d={torsoPoly(grow)} fill={near} stroke={near} strokeWidth={10} strokeLinejoin="round" />,
+    <circle key="pv" cx={k.hip[0]} cy={k.hip[1]} r={13 + grow / 2} fill={near} />,
+    seg(k.chest, add(k.chest, dir(k.tφ + pose.head), L.neck), 11 + grow, near, "nk"),
+    <circle key="hd" cx={k.head[0]} cy={k.head[1]} r={L.head + grow / 2} fill={skin ?? near} />,
+    gearEl(gear, k.head, k.tφ + pose.head, near, grow, "gr"),
+    seg(k.hip, k.legF.knee, W.thigh + grow, near, "tf"), seg(k.legF.knee, k.legF.foot, W.shin + grow, near, "sf"), foot(k.legF.knee, k.legF.foot, 11 + grow, near, "pf"),
+    seg(k.shoulder, k.armF.elbow, W.upper + grow, near, "uf"), seg(k.armF.elbow, k.armF.hand, W.fore + grow, near, "ff"),
+    <circle key="hf" cx={k.armF.hand[0]} cy={k.armF.hand[1]} r={7.5 + grow / 2} fill={near} />,
   ];
   const tankEl = tank ? (() => {
-    const d = dir(k.tφ - 90); const a = add(add(k.hip, dir(k.tφ), 14), d, 18); const b = add(add(k.hip, dir(k.tφ), 58), d, 18);
-    return <g>{seg(a, b, 22, "#c9ccd2", "tk1")}{seg(a, b, 14, "#e8eaee", "tk2")}</g>;
+    const d = dir(k.tφ - 90); const a = add(add(k.hip, dir(k.tφ), 14), d, 20); const b = add(add(k.hip, dir(k.tφ), 58), d, 20);
+    return <g>{seg(a, b, 24, "#16181c", "tk0")}{seg(a, b, 20, "#c9ccd2", "tk1")}{seg(a, b, 9, "#eef0f3", "tk2")}</g>;
   })() : null;
   const neon = style === "neon";
-  const fill = neon ? "#0d0e12" : color;
-  const back = neon ? "#16181d" : mix(color, 0.28);
+  const gid = `fg-${uid}`;
+  const near = neon ? "#0d0e12" : `url(#${gid})`;
+  const back = neon ? "#16181d" : mix(color, 0.3);
   const lampDir = 96;                       // siempre hacia delante (+x local), un poco hacia abajo
+  const grounded = pose.anchor === "ground";
   return (
-    <g transform={`scale(${facing * scale},${scale}) translate(${ox},${oy})`}>
-      {lamp ? (() => {
-        const o = k.head; const d1 = dir(lampDir - 14), d2 = dir(lampDir + 14);
-        return <path d={`M ${o[0]} ${o[1]} L ${o[0] + d1[0] * 420} ${o[1] + d1[1] * 420} L ${o[0] + d2[0] * 420} ${o[1] + d2[1] * 420} Z`}
-          fill={`url(#lamp-${uid})`} style={{ mixBlendMode: "screen" }} />;
-      })() : null}
-      {lamp ? <defs><radialGradient id={`lamp-${uid}`} cx={k.head[0]} cy={k.head[1]} r={420} gradientUnits="userSpaceOnUse">
-        <stop offset="0" stopColor="#ffe9a0" stopOpacity="0.42" /><stop offset="1" stopColor="#fff6c8" stopOpacity="0" /></radialGradient></defs> : null}
-      {tankEl}
-      {neon
-        ? <g opacity={0.9} style={{ filter: "blur(5px)" }}>{body(color, color, 9)}</g>
-        : <g>{body("#0a0b0e", "#0a0b0e", 5)}</g>}
-      {neon ? <g>{body(color, color, 4)}</g> : null}
-      <g>{body(fill, back, 0)}</g>
-      {lamp ? <circle cx={k.head[0] + 6} cy={k.head[1] - 8} r={5} fill="#fffbe0" /> : null}
+    <g transform={`scale(${facing * scale},${scale})`}>
+      {shadow && grounded ? <ellipse cx={0} cy={-1} rx={pose.body > 45 ? 70 : 40} ry={7} fill="#000" opacity={0.32} /> : null}
+      <g transform={`translate(${ox},${oy})`}>
+        <defs>
+          <linearGradient id={gid} gradientUnits="userSpaceOnUse" x1={-40} y1={-200} x2={45} y2={40}>
+            <stop offset="0" stopColor={mix(color, 0.28, 255)} /><stop offset="0.55" stopColor={color} /><stop offset="1" stopColor={mix(color, 0.22)} />
+          </linearGradient>
+          {lamp ? <radialGradient id={`lamp-${uid}`} cx={k.head[0]} cy={k.head[1]} r={420} gradientUnits="userSpaceOnUse">
+            <stop offset="0" stopColor="#ffe9a0" stopOpacity="0.42" /><stop offset="1" stopColor="#fff6c8" stopOpacity="0" /></radialGradient> : null}
+        </defs>
+        {lamp ? (() => {
+          const o = k.head; const d1 = dir(lampDir - 14), d2 = dir(lampDir + 14);
+          return <path d={`M ${o[0]} ${o[1]} L ${o[0] + d1[0] * 420} ${o[1] + d1[1] * 420} L ${o[0] + d2[0] * 420} ${o[1] + d2[1] * 420} Z`}
+            fill={`url(#lamp-${uid})`} style={{ mixBlendMode: "screen" }} />;
+        })() : null}
+        {tankEl}
+        {neon
+          ? <g opacity={0.9} style={{ filter: "blur(5px)" }}>{body(color, color, 9)}</g>
+          : <g>{body("#0a0b0e", "#0a0b0e", 5)}</g>}
+        {neon ? <g>{body(color, color, 4)}</g> : null}
+        <g>{body(near, back, 0)}</g>
+        {lamp ? <circle cx={add(k.head, dir(k.tφ + pose.head + 40), 13)[0]} cy={add(k.head, dir(k.tφ + pose.head + 40), 13)[1]} r={5.5} fill="#fffbe0" /> : null}
+      </g>
     </g>
   );
 };

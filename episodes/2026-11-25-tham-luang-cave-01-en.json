@@ -10,23 +10,27 @@
   {
    "id": "boys",
    "label": "Wild Boars",
-   "color": "#2f6bff"
+   "color": "#2f6bff",
+   "gear": "hair"
   },
   {
    "id": "coach",
    "label": "Coach Ek",
-   "color": "#ffcc1a"
+   "color": "#ffcc1a",
+   "gear": "cap"
   },
   {
    "id": "diver",
    "label": "Diver",
    "color": "#e8f4ff",
-   "style": "neon"
+   "style": "neon",
+   "gear": "mask"
   },
   {
    "id": "rescuer",
    "label": "Rescuers",
-   "color": "#ff7a1a"
+   "color": "#ff7a1a",
+   "gear": "hardhat"
   }
  ],
  "sources": [

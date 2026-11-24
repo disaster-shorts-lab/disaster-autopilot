@@ -175,6 +175,8 @@ def validate(ep: dict) -> list[str]:
     chars = set()
     for c in ep["characters"]:
         chars.add(c.get("id"))
+        if c.get("gear", "none") not in SPEC["gear"]:
+            errs.append(f"personaje {c.get('id')}: gear '{c.get('gear')}' no existe ({', '.join(SPEC['gear'])})")
         if not re.match(r"^#[0-9a-fA-F]{6}$", str(c.get("color", ""))):
             errs.append(f"personaje {c.get('id')}: color debe ser #RRGGBB")
     scenes = ep["scenes"]

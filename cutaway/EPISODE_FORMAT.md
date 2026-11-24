@@ -29,6 +29,8 @@ python -m pytest cutaway/tests -q                             # valida todos los
   "metadata": {"youtube_title": "...", "hashtags": ["#..."]}
 }
 ```
+`gear` (accesorio en la cabeza): none, helmet, hardhat, cap, hair, long_hair, mask, hood — distingue grupos de un vistazo
+(p. ej. buzos `mask`, rescate `hardhat`, niños `hair`). En mapas, `zoom_in: false` desactiva el acercamiento inicial.
 Colores de personajes recomendados: azul `#2f6bff` (protagonistas), amarillo `#ffcc1a` (líder), naranja `#ff7a1a` (rescate),
 blanco neón `#e8f4ff` con `"style": "neon"` (buzos, figuras en la oscuridad), rojo `#ff3b30` (peligro).
 

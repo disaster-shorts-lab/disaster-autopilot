@@ -12,9 +12,10 @@ const TEX = ["rock", "rock_tan", "earth", "sand", "snow", "ice", "concrete", "me
 const fill = (uid: string, m: string) => (TEX.includes(m) ? `url(#${uid}-${m})` : m.startsWith("#") ? m : MAT_COLOR[m] ?? "#555");
 
 const PRONE = new Set(["crawl", "struggle", "swim", "dive", "lie"]);
+const STRIDE: Record<string, number> = { walk: 150, run: 270, crawl: 95, struggle: 60, swim: 190, dive: 230, climb: 110, carry: 140 };
 const SPEED: Record<string, number> = { walk: 1.1, run: 1.9, crawl: 0.55, struggle: 1.6, swim: 0.7, dive: 0.9, climb: 0.45, wave: 1.1, carry: 0.9 };
 
-export interface ActorState { x: number; y: number; angle: number; facing: 1 | -1; visible: boolean }
+export interface ActorState { x: number; y: number; angle: number; facing: 1 | -1; visible: boolean; dist?: number }
 
 /** Altura (px) de la superficie más alta bajo x: ladera de montaña, perfil del terreno o suelo plano. null si no hay. */
 export function surfaceY(v: WorldVisual, x: number, W: number, H: number): number | null {
@@ -69,10 +70,12 @@ export function actorState(a: ActorSpec, t: number, dur: number, W: number, H: n
     const [p0, p1] = a.progress ?? [0, 1];
     const f = lerp(p0, p1, EASE.inOut(clamp((t - appear) / Math.max(0.1, dur - appear))));
     const { p, angle } = along(pts, f);
+    let total = 0; for (let k = 1; k < pts.length; k++) total += Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1]);
+    const dist = Math.abs(f - p0) * total;
     const dx = pts[pts.length - 1][0] - pts[0][0];
     const facing: 1 | -1 = a.facing === "left" ? -1 : a.facing === "right" ? 1 : (p1 >= p0 ? (dx >= 0 ? 1 : -1) : (dx >= 0 ? -1 : 1));
     const ang = facing === 1 ? angle : 180 - angle;
-    return { x: p[0], y: p[1], angle: ((ang + 540) % 360) - 180, facing, visible };
+    return { x: p[0], y: p[1], angle: ((ang + 540) % 360) - 180, facing, visible, dist };
   }
   const at = a.at ?? [0.5, 0.5];
   let y = at[1] * H;
@@ -245,13 +248,17 @@ export const World: React.FC<{ v: WorldVisual; t: number; dur: number; uid: stri
           const ch = chars[a.character] ?? { id: a.character, color: "#2f6bff" };
           const speed = a.speed ?? SPEED[a.pose] ?? 1;
           const posef = POSES[a.pose] ?? POSES.stand;
-          const pose = posef(isCyclic(a.pose) ? (t * speed + i * 0.37) % 1 : 0, t + i);
+          // fase del ciclo ligada a la distancia recorrida (sin pies que patinan); quieto → por tiempo
+          const stride = STRIDE[a.pose] ? STRIDE[a.pose] * (a.scale ?? 1) : 0;
+          const travelled = s.dist ?? 0;
+          const phase = stride && travelled > 1 ? travelled / stride : t * speed + i * 0.37;
+          const pose = posef(isCyclic(a.pose) ? ((phase % 1) + 1) % 1 : 0, t + i);
           const jx = pose.jitter ? pose.jitter * noise2D("j" + i, t * 14, 0) : 0;
           const rot = (PRONE.has(a.pose) ? s.angle : 0) + (a.rotate ?? 0);
           const sc = (a.scale ?? 1) * 0.92;
           return <g key={i} transform={`translate(${s.x + jx},${s.y}) rotate(${rot * s.facing})`}>
             {a.bubbles || a.pose === "dive" ? [...Array(6)].map((_, k) => { const l = (t * 0.7 + k / 6) % 1; return <circle key={k} cx={s.facing * (40 + Math.sin(l * 9 + k) * 10)} cy={-60 - l * 260} r={4 + l * 6} fill="none" stroke="#dff4ff" strokeWidth={2.5} opacity={1 - l} />; }) : null}
-            <Figure pose={pose} color={ch.color} style={ch.style} scale={sc} facing={s.facing} lamp={a.lamp} tank={a.tank || a.pose === "dive"} uid={`${uid}-${i}`} />
+            <Figure pose={pose} color={ch.color} style={ch.style} scale={sc} facing={s.facing} lamp={a.lamp} tank={a.tank || a.pose === "dive"} uid={`${uid}-${i}`} gear={ch.gear} />
           </g>;
         })}
         {fxAt.map((f, i) => {

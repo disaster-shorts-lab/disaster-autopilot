@@ -92,6 +92,7 @@ export interface MapVisual {
   points?: { lon: number; lat: number; label?: string; pulse?: boolean; color?: string }[];
   route?: { coords: [number, number][]; color?: string; dashed?: boolean; vehicle?: VehicleSpec["type"] };
   title?: string;
+  zoom_in?: boolean;                       // por defecto la cámara llega desde una vista amplia
 }
 
 export interface CardVisual {
@@ -109,7 +110,8 @@ export interface CaptionWord { w: string; s: number; e: number }   // frames abs
 
 export interface SceneProps { id: string; start: number; frames: number; visual: Visual; words: CaptionWord[] }
 
-export interface Character { id: string; label?: string; color: string; style?: "solid" | "neon"; outline?: string }
+export interface Character { id: string; label?: string; color: string; style?: "solid" | "neon"; outline?: string;
+  gear?: "none" | "helmet" | "hardhat" | "cap" | "hair" | "long_hair" | "mask" | "hood" }
 
 export interface EpisodeProps extends Record<string, unknown> {
   fps: number; width: number; height: number; total_frames: number;
