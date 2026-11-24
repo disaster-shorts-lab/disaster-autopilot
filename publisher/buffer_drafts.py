@@ -92,7 +92,7 @@ def main():
         ap.error("Creating drafts requires BUFFER_CREATE_DRAFTS=YES")
     release=json.loads(Path(args.release).read_text(encoding="utf-8"))
     # For dry run don't need API secret; but channel ids from env optional.
-    api_key=os.getenv("BUFFER_API_KEY","")
+    api_key=os.getenv("BUFFER_API_KEY","").strip()
     if args.execute_drafts:
         if not api_key:raise ValueError("BUFFER_API_KEY missing")
         channel_ids=identify_accounts(get_channels(api_key))

@@ -65,7 +65,7 @@ def get_channels(api_key):
 
 
 def main():
-    api_key = os.getenv("BUFFER_API_KEY", "")
+    api_key = os.getenv("BUFFER_API_KEY", "").strip()
     if not api_key:
         print("Falta el secreto BUFFER_API_KEY. No se publicó nada.")
         return 2

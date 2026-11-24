@@ -50,7 +50,7 @@ def main():
     a=ap.parse_args()
     record=json.loads(Path(a.posts_file).read_text())
     posts=record.get("buffer_posts") or {}
-    results=verify_posts(posts,os.getenv("BUFFER_API_KEY",""))
+    results=verify_posts(posts,os.getenv("BUFFER_API_KEY","").strip())
     Path(a.output).write_text(json.dumps(results,indent=2)+"\n")
     for channel,info in sorted(results.items()):
         print(channel,info["status"])
