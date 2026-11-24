@@ -5,57 +5,57 @@
   "brand": "MAYDAY ATLAS",
   "voice_engine": "gemini-3.8-flash-tts",
   "alignment": "whisper",
-  "duration_s": 70.63,
+  "duration_s": 71.0,
   "scenes": [
     {
       "id": "s1",
       "start_s": 0.0,
-      "seconds": 8.93
+      "seconds": 8.87
     },
     {
       "id": "s2",
-      "start_s": 8.93,
-      "seconds": 10.13
+      "start_s": 8.87,
+      "seconds": 9.8
     },
     {
       "id": "s3",
-      "start_s": 19.07,
-      "seconds": 6.37
+      "start_s": 18.67,
+      "seconds": 6.53
     },
     {
       "id": "s4",
-      "start_s": 25.43,
-      "seconds": 7.47
+      "start_s": 25.2,
+      "seconds": 7.53
     },
     {
       "id": "s5",
-      "start_s": 32.9,
-      "seconds": 5.43
+      "start_s": 32.73,
+      "seconds": 5.67
     },
     {
       "id": "s6",
-      "start_s": 38.33,
-      "seconds": 7.37
+      "start_s": 38.4,
+      "seconds": 7.27
     },
     {
       "id": "s7",
-      "start_s": 45.7,
-      "seconds": 6.9
+      "start_s": 45.67,
+      "seconds": 7.2
     },
     {
       "id": "s8",
-      "start_s": 52.6,
-      "seconds": 5.5
+      "start_s": 52.87,
+      "seconds": 5.73
     },
     {
       "id": "s9",
-      "start_s": 58.1,
-      "seconds": 6.63
+      "start_s": 58.6,
+      "seconds": 6.83
     },
     {
       "id": "s10",
-      "start_s": 64.73,
-      "seconds": 5.9
+      "start_s": 65.43,
+      "seconds": 5.57
     }
   ],
   "sources": [
@@ -147,8 +147,8 @@
     "passed": true,
     "problems": [],
     "warnings": [],
-    "duration_s": 70.63,
-    "lufs": -15.2,
-    "size_mb": 30.0
+    "duration_s": 71.0,
+    "lufs": -14.8,
+    "size_mb": 30.5
   }
 }
