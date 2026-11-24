@@ -228,7 +228,7 @@
   },
   {
    "id": "s2",
-   "narration": "April twenty-eighth, nineteen eighty-eight. Aloha flight two forty-three, a Boeing seven thirty-seven, leaves Hilo for Honolulu.",
+   "narration": "April twenty-eighth, nineteen eighty-eight. Aloha flight two forty-three leaves Hilo for Honolulu.",
    "visual": {
     "kind": "map",
     "bbox": [
@@ -277,7 +277,7 @@
   },
   {
    "id": "s3",
-   "narration": "As it levels off, the pilots hear a loud clap. About eighteen feet of the cabin roof is gone.",
+   "narration": "As it levels off, there's a loud clap. About eighteen feet of roof is gone.",
    "visual": {
     "kind": "world",
     "sky": "day",
@@ -340,13 +340,60 @@
   },
   {
    "id": "s4",
-   "narration": "Flight attendant Clarabelle Lansing was standing near row five. She was swept out of the plane and never found.",
+   "narration": "Flight attendant Clarabelle Lansing, standing near row five, is swept out. She is never found.",
    "visual": {
-    "kind": "card",
-    "style": "text",
-    "value": "C.B. Lansing, 58",
-    "background": "#0f1620",
-    "transition": "fade"
+    "kind": "world",
+    "sky": "overcast",
+    "tint": "#1b2a44",
+    "camera": {
+     "from": {
+      "x": 0.5,
+      "y": 0.45,
+      "zoom": 1.9
+     },
+     "to": {
+      "x": 0.56,
+      "y": 0.45,
+      "zoom": 2.1
+     }
+    },
+    "vehicles": [
+     {
+      "type": "airliner",
+      "x": 0.5,
+      "y": 0.45,
+      "scale": 1.0,
+      "wobble": 0.6,
+      "hole": {
+       "x": 0.2,
+       "y": -6,
+       "r": 70,
+       "roof": true,
+       "start": 0
+      }
+     }
+    ],
+    "callouts": [
+     {
+      "text": "C.B. Lansing, 58",
+      "at": [
+       0.64,
+       0.405
+      ],
+      "side": "up",
+      "color": "#ffd23a"
+     }
+    ],
+    "fx": [
+     {
+      "type": "decompression",
+      "at": [
+       0.64,
+       0.42
+      ],
+      "radius": 0.08
+     }
+    ]
    },
    "claim_ids": [
     "c5"
@@ -354,7 +401,7 @@
   },
   {
    "id": "s5",
-   "narration": "Passengers sit strapped in, open to the sky, as the captain dives toward Maui.",
+   "narration": "Passengers sit strapped in, open to the sky, as the captain dives for Maui.",
    "visual": {
     "kind": "world",
     "sky": "day",
@@ -567,7 +614,7 @@
   },
   {
    "id": "s7",
-   "narration": "They land at Kahului, about thirteen minutes after the blast. Sixty-five people are injured, but ninety-four survive.",
+   "narration": "Thirteen minutes after the blast, they land at Kahului. Sixty-five are hurt, ninety-four survive.",
    "visual": {
     "kind": "world",
     "sky": "day",
@@ -691,7 +738,7 @@
   },
   {
    "id": "s8",
-   "narration": "The jet had flown eighty-nine thousand six hundred eighty flight cycles, the second most of any seven thirty-seven on Earth.",
+   "narration": "The jet had flown eighty-nine thousand six hundred eighty flight cycles, second most of any seven thirty-seven.",
    "visual": {
     "kind": "card",
     "style": "stat",
@@ -707,7 +754,7 @@
   },
   {
    "id": "s9",
-   "narration": "Maintenance had missed fatigue cracks in its skin. New inspection rules followed. Follow for more.",
+   "narration": "Maintenance missed fatigue cracks in its skin. New inspection rules followed. Follow for more.",
    "visual": {
     "kind": "world",
     "sky": "none",

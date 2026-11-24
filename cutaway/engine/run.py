@@ -28,7 +28,7 @@ ROOT = Path(__file__).resolve().parents[2]
 RENDER = ROOT / "cutaway" / "render"
 FPS = 30
 STYLE = ("Calm, serious documentary narrator in American English telling a real disaster or survival story: "
-         "low, warm voice, steady measured pace, brief pauses after key facts, tension without sensationalism.")
+         "low, warm voice, brisk and engaging pace like a short-form documentary, short pauses only after key facts, tension without sensationalism.")
 
 
 def channel() -> dict:

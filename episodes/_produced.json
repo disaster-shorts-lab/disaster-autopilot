@@ -22,8 +22,8 @@
    "pillar": "air",
    "part": 1,
    "parts": 1,
-   "status": "queued",
-   "note": "vídeo de prueba pedido por Luis (24-11-2026)"
+   "status": "rendered_qa_failed",
+   "note": "vídeo de prueba pedido por Luis (24-11-2026); v1: QA marcó negro la tarjeta oscura y duró 73 s → corregido en el JSON (v2 sin renderizar)"
   }
  ],
  "series_pending": [
