@@ -1,13 +1,10 @@
 name: Mayday Atlas - Render episodes
 
 # Renderiza episodios del motor de corte transversal (cutaway/).
-# - Al subir episodios nuevos o cambiados a episodes/ en main.
-# - A mano: Actions → "Mayday Atlas - Render episodes" → Run workflow (un episodio concreto).
+# - Solo a mano: Actions → "Mayday Atlas - Render episodes" → Run workflow (un episodio concreto).
 # Los MP4 se guardan en la rama "renders" (cutaway_out/<episodio>/). No publica en redes.
+# Norma de Luis (24-11-2026): no se renderiza nada sin su permiso explícito → solo ejecución manual.
 on:
-  push:
-    branches: [main]
-    paths: ['episodes/**.json']
   workflow_dispatch:
     inputs:
       episode:
