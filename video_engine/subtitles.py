@@ -39,8 +39,8 @@ def _whisper_words(audio: Path, cfg: dict) -> list[tuple[float, float, str]]:
     try:  # con el guion como contexto Whisper acierta casi todas las palabras (nombres propios incluidos)
         segments, _ = model.transcribe(pcm, language=sub["language"], word_timestamps=True, condition_on_previous_text=False, **extra)
         words = [(w.start, w.end, w.word.strip()) for seg in segments for w in (seg.words or [])]
-        if words or not extra:
-            return words
+        if (words and len(words) >= 0.8 * sub.get("expected_words", 0)) or not extra:
+            return words   # si reconoce mucho menos de lo esperado, se repite sin extras
     except TypeError:  # versión de faster-whisper sin alguno de esos parámetros
         pass
     segments, _ = model.transcribe(pcm, language=sub["language"], word_timestamps=True)

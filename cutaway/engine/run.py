@@ -66,10 +66,10 @@ def word_times(ep: dict, audio: Path, log: RunLogger) -> tuple[list, str]:
         sub["language"] = "en"
         sub["whisper_model"] = os.environ.get("CUTAWAY_WHISPER_MODEL", "small.en")
         ws = words(script)
-        sub["initial_prompt"] = " ".join(ws[:110])                      # el guion como contexto (límite de Whisper ≈224 tokens)
+        # OJO: nada de initial_prompt con el guion: Whisper lo toma como «ya dicho» y se salta esa parte del audio.
+        sub["expected_words"] = len(ws)
         names = sorted({w.strip(".,;:!?\"'()") for w in ws[1:] if w[:1].isupper() or any(c.isdigit() for c in w)})
         sub["hotwords"] = " ".join(n for n in names if n)[:300]          # nombres propios, fechas y cifras
-        sub["vad_filter"] = True
         timed, method = subtitles.word_timings(audio, script, cfg, log)
         if method == "whisper":
             direct = len(getattr(subtitles.word_timings, "last_direct_match_indices", []) or [])
@@ -119,7 +119,7 @@ def mix(video: Path, voice_wav: Path, music_wav: Path, dest: Path, duration: flo
     lead = int(timeline.LEAD_S * 1000)
     voice = (f"[1:a]adelay={lead}|{lead},aformat=channel_layouts=stereo,"
              f"acompressor=threshold=-22dB:ratio=3:attack=5:release=90:makeup=2,loudnorm=I={VOICE_LUFS}:TP=-2:LRA=6,apad[v]")
-    music = f"[2:a]aformat=channel_layouts=stereo,loudnorm=I={MUSIC_LUFS}:TP=-12:LRA=11[m0]"
+    music = f"[2:a]aformat=channel_layouts=stereo,loudnorm=I={MUSIC_LUFS}:TP=-9:LRA=11[m0]"
     if sfx_wav is not None:
         graph = (f"{voice};{music};[3:a]aformat=channel_layouts=stereo,loudnorm=I={SFX_LUFS}:TP=-6:LRA=18[s];[v]asplit[v1][v2];"
                  f"[m0][v2]sidechaincompress=threshold=0.05:ratio=3:attack=20:release=400[md];"
