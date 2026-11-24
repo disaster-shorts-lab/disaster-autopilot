@@ -126,6 +126,7 @@ Todo está en `cutaway/spec.json` (el validador rechaza cualquier nombre que no 
 **Vehículos** (además de `x`, `y`, `tilt` con [desde, hasta]):
 - `when: [s, e]` hace la animación solo entre esos segundos; `ease`: linear, inOut, out, in (caída libre: `in`).
 - `path: [[x,y], …]` recorrido curvo y el morro sigue la trayectoria (`orient: false` lo desactiva): planeo (Gimli, Air Transat), barrena (AF447), vuelta para amerizar (Hudson).
+- `trail: true` estela blanca que sigue la trayectoria real (`"smoke"` = humo negro de un motor en llamas).
 - `wobble: 0–3` turbulencia o mar gruesa · `bob: true` cabeceo suave en el agua · `appear: s`.
 - `break: {at, start, angle, drift, drop, duration}` se parte en dos por `at` (−0,5…0,5 del largo): Titanic, Andes 571, I-35W. Con `sink: true` y agua, cada mitad se hunde bajo la superficie.
 - `hole: {x, y, r, start}` boquete dentado que se abre: Aloha 243, Qantas 32, casco del Kursk. Combínalo con `fx: decompression`.

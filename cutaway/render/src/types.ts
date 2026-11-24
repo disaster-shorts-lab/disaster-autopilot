@@ -47,6 +47,7 @@ export interface VehicleSpec {
   wobble?: number;                         // turbulencia / mar gruesa (0–3)
   bob?: boolean;                           // cabeceo suave sobre las olas
   appear?: number;                         // segundo en que aparece
+  trail?: boolean | "smoke";               // estela (blanca o de humo) que sigue la trayectoria real
   break?: { at?: number; start?: number; angle?: number; drift?: number; drop?: number; duration?: number };   // se parte en dos (at: −0,5…0,5 del largo)
   hole?: { x?: number; y?: number; r?: number; start?: number };            // boquete (x: −0,5…0,5 del largo; y, r en px del vehículo)
   x: number | [number, number];

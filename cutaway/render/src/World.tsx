@@ -390,7 +390,16 @@ export const World: React.FC<{ v: WorldVisual; t: number; dur: number; uid: stri
               <g transform={`translate(${dr},${dn}) rotate(${ang},${bx},0)`}><g clipPath={`url(#${cid}b)`}>{body}{hole}</g></g>
             </>;
           }
+          const trail = vh.trail ? [...Array(16)].map((_, k) => {   // estela que sigue el recorrido real (posiciones pasadas)
+            const tk = t - (k + 1) * 0.09; if (tk < 0) return null;
+            const save = t; const q = (() => { const tt = tk; const win = vh.when ?? [0, dur]; const uvk = clamp((tt - win[0]) / Math.max(0.01, win[1] - win[0]));
+              if (vh.path && vh.path.length > 1) return along(smoothPts(vh.path.map((r) => [r[0] * W, r[1] * H] as Pt)), EASE[vh.ease ?? "inOut"](uvk)).p;
+              return [anim(vh.x, uvk, 0.5, vh.ease ?? "inOut") * W, anim(vh.y, uvk, 0.5, vh.ease ?? "inOut") * H] as Pt; })();
+            void save; const r = rot * Math.PI / 180; const lx = -len * 0.42 * s * f;
+            return <circle key={k} cx={q[0] + lx * Math.cos(r)} cy={q[1] + lx * Math.sin(r)} r={(8 + k * 2.4) * s} fill={vh.trail === "smoke" ? "#2b2c30" : "#f4f6f8"} opacity={0.65 * (1 - k / 16)} />;
+          }) : null;
           return <g key={i} opacity={vh.appear !== undefined ? clamp((t - vh.appear) / 0.3) : 1}>
+            {trail}
             {vh.smoke ? <Smoke x={x + tail} y={y} t={t} seed={i} /> : null}
             <g transform={`translate(${x},${y}) rotate(${rot}) scale(${f * s},${s})`}>{inner}</g>
             {vh.fire ? (() => { const [fx, fy] = FIRE_AT[vh.type] ?? [0, 0]; const r = rot * Math.PI / 180;
