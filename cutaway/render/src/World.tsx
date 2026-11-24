@@ -5,6 +5,7 @@ import { Figure, POSES, isCyclic } from "./Figure";
 import { Prop } from "./Props";
 import { FIRE_AT, Fire, Smoke, Vehicle, VEHICLE_LEN } from "./Vehicles";
 import { Character, Pt, WorldVisual, ActorSpec } from "./types";
+import { getLength, getPointAtLength } from "@remotion/paths";
 import { EASE, MAT_COLOR, SKY, along, anim, clamp, lerp, polyPath, rand, smoothPath } from "./util";
 
 export const SW = 1080, SH = 1920;
@@ -60,6 +61,70 @@ export function tunnelFloor(v: WorldVisual, idx: number, W: number, H: number, c
   return tn.points.map((p) => [p[0], p[1] + off] as Pt);
 }
 
+/** Muestras densas (px) de la línea central suavizada de un túnel, tal y como se dibuja. */
+export function tunnelSamples(v: WorldVisual, idx: number, W: number, H: number): Pt[] {
+  const tn = (v.tunnels ?? [])[idx]; if (!tn) return [];
+  const pts = tn.points.map((p) => [p[0] * W, p[1] * H] as Pt);
+  if (tn.smooth === false) {
+    const out: Pt[] = [];
+    for (let i = 1; i < pts.length; i++) { const n = Math.max(1, Math.ceil(Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]) / 8));
+      for (let k = 0; k < n; k++) out.push([lerp(pts[i - 1][0], pts[i][0], k / n), lerp(pts[i - 1][1], pts[i][1], k / n)]); }
+    out.push(pts[pts.length - 1]); return out;
+  }
+  const d = smoothPath(pts); const L = getLength(d); const out: Pt[] = [];
+  for (let l = 0; l <= L; l += 8) { const q = getPointAtLength(d, l); if (q) out.push([q.x, q.y]); }
+  return out;
+}
+
+/** Medio alto vertical del hueco del túnel en x (la anchura del trazo medida en vertical crece con la pendiente). */
+function tunnelAt(samples: Pt[], x: number, halfW: number): { cy: number; half: number } | null {
+  for (let i = 1; i < samples.length; i++) {
+    const [a, b] = [samples[i - 1], samples[i]];
+    if ((x - a[0]) * (x - b[0]) <= 0 && a[0] !== b[0]) {
+      const cy = lerp(a[1], b[1], (x - a[0]) / (b[0] - a[0]));
+      const cos = Math.abs(b[0] - a[0]) / Math.hypot(b[0] - a[0], b[1] - a[1]);
+      return { cy, half: halfW / Math.max(0.35, cos) };
+    }
+  }
+  return null;
+}
+
+/** Tramo horizontal [x0,x1] (px) que inunda el agua: desde la semilla se extiende mientras el suelo del túnel quede por debajo del nivel. */
+export function floodRange(v: WorldVisual, W: number, H: number, waterY: number, seed: [number, number], chars?: Record<string, Character>): [number, number] {
+  let x0 = seed[0] * W, x1 = seed[1] * W;
+  (v.tunnels ?? []).forEach((_, ti) => {
+    const sm = tunnelSamples(v, ti, W, H); const hw = tunnelWidth(v, ti, chars) / 2;
+    const below = (x: number) => { const t = tunnelAt(sm, x, hw); return t !== null && t.cy + t.half > waterY; };
+    if (!below((x0 + x1) / 2)) return;
+    while (x0 > -40 && below(x0 - 4)) x0 -= 4;
+    while (x1 < W + 40 && below(x1 + 4)) x1 += 4;
+  });
+  return [x0 - 6, x1 + 6];
+}
+
+/** Mantiene un punto dentro del hueco del túnel más cercano (cuerpo incluido), para que nadie atraviese la roca. */
+function insideTunnel(v: WorldVisual, p: Pt, W: number, H: number, margin: number, chars?: Record<string, Character>): Pt {
+  let best: Pt | null = null, bestD = Infinity;
+  (v.tunnels ?? []).forEach((_, ti) => {
+    const t = tunnelAt(tunnelSamples(v, ti, W, H), p[0], tunnelWidth(v, ti, chars) / 2);
+    if (!t) return;
+    const room = Math.max(0, t.half - margin);
+    const y = clamp(p[1], t.cy - room, t.cy + room);
+    if (Math.abs(y - p[1]) < bestD) { bestD = Math.abs(y - p[1]); best = [p[0], y]; }
+  });
+  return best ?? p;
+}
+
+/** Densifica un recorrido (px) para que, al pegarlo al suelo, siga cada quiebro de la ladera. */
+function densify(pts: Pt[], step = 16): Pt[] {
+  const out: Pt[] = [];
+  for (let i = 1; i < pts.length; i++) {
+    const n = Math.max(1, Math.ceil(Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]) / step));
+    for (let k = 0; k < n; k++) out.push([lerp(pts[i - 1][0], pts[i][0], k / n), lerp(pts[i - 1][1], pts[i][1], k / n)]);
+  }
+  out.push(pts[pts.length - 1]); return out;
+}
+
 export function actorState(a: ActorSpec, t: number, dur: number, W: number, H: number, v?: WorldVisual, chars?: Record<string, Character>): ActorState {
   const appear = a.appear ?? 0;
   const visible = t >= appear;
@@ -80,10 +145,14 @@ export function actorState(a: ActorSpec, t: number, dur: number, W: number, H: n
   }
   if (path && path.length > 1) {
     // en exteriores sin túneles, el recorrido se pega a la ladera o al suelo
-    const pts = path.map((p) => [p[0] * W, p[1] * H] as Pt).map((p) => {
-      if (!snap || !v || a.on_tunnel !== undefined || v.tunnels?.length) return p;
-      const s = surfaceY(v, p[0], W, H); return s !== null ? [p[0], s] as Pt : p;
-    });
+    const raw = path.map((p) => [p[0] * W, p[1] * H] as Pt);
+    const sc = (a.scale ?? 1) * AGE_SCALE[chars?.[a.character]?.age ?? "adult"] * 0.92;
+    let pts = raw;
+    if (snap && v && a.on_tunnel === undefined && !v.tunnels?.length) {
+      pts = densify(raw).map((p) => { const s = surfaceY(v, p[0], W, H); return s !== null ? [p[0], s] as Pt : p; });
+    } else if (v && a.on_tunnel === undefined && v.tunnels?.length) {
+      pts = densify(raw).map((p) => insideTunnel(v, p, W, H, (PRONE.has(a.pose) ? 45 : 110) * sc, chars));
+    }
     const [p0, p1] = a.progress ?? [0, 1];
     const f = lerp(p0, p1, EASE.inOut(clamp((t - appear) / Math.max(0.1, dur - appear))));
     const { p, angle } = along(pts, f);
@@ -97,6 +166,10 @@ export function actorState(a: ActorSpec, t: number, dur: number, W: number, H: n
   const at = a.at ?? [0.5, 0.5];
   let y = at[1] * H;
   if (snap && v && !(v.tunnels?.length)) { const s = surfaceY(v, at[0] * W, W, H); if (s !== null) y = s; }
+  if (v && v.tunnels?.length && a.on_tunnel === undefined) {
+    const sc = (a.scale ?? 1) * AGE_SCALE[chars?.[a.character]?.age ?? "adult"] * 0.92;
+    y = insideTunnel(v, [at[0] * W, y], W, H, (PRONE.has(a.pose) || FLOATING.has(a.pose) ? 45 : 110) * sc, chars)[1];
+  }
   return { x: at[0] * W, y, angle: 0, facing: a.facing === "left" ? -1 : 1, visible };
 }
 
@@ -196,7 +269,7 @@ export const World: React.FC<{ v: WorldVisual; t: number; dur: number; uid: stri
         <mask id={`${uid}-wm`}><rect x={-20} y={-20} width={W + 40} height={H + 40} fill="black" />
           {tunnelPaths.map((p, i) => <path key={i} d={p.d} stroke="white" strokeWidth={p.w} fill="none" strokeLinecap="round" strokeLinejoin="round" />)}
           <rect x={-20} y={-20} width={W + 40} height={waterY + 20} fill="black" />
-          {wv.x ? <><rect x={-W} y={-20} width={W + wv.x[0] * W} height={H + 40} fill="black" /><rect x={wv.x[1] * W} y={-20} width={W * 2} height={H + 40} fill="black" /></> : null}</mask>
+          {wv.x ? (() => { const [f0, f1] = floodRange(v, W, H, waterY, wv.x!, chars); return <><rect x={-W} y={-20} width={W + f0} height={H + 40} fill="black" /><rect x={f1} y={-20} width={W * 2} height={H + 40} fill="black" /></>; })() : null}</mask>
         <rect x={-20} y={waterY} width={W + 40} height={H - waterY + 20} fill={`url(#${uid}-wg)`} mask={`url(#${uid}-wm)`} />
       </> : <>
         <path d={body} fill={`url(#${uid}-wg)`} />
