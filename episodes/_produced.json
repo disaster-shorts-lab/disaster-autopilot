@@ -78,8 +78,14 @@
    "part": 1,
    "parts": 1,
    "style": "infographic",
-   "status": "rendered",
-   "note": "Primer episodio del estilo infografía (25-11-2026), escrito y revisado en vista previa local; sin render ni ficha de publicación todavía. Lo usa la siguiente producción de pilar air (o antes si Luis lo pide). Renderizado el 25-11-2026 a petición de Luis («genera un vídeo»): 75,8 s, QA OK, voz Gemini, alineación forzada 0,996, −14,2 LUFS. Falta la ficha de publicación (episodes/releases)."
+   "status": "published",
+   "note": "Primer episodio del estilo infografía (25-11-2026), escrito y revisado en vista previa local; sin render ni ficha de publicación todavía. Lo usa la siguiente producción de pilar air (o antes si Luis lo pide). Renderizado el 25-11-2026 a petición de Luis («genera un vídeo»): 75,8 s, QA OK, voz Gemini, alineación forzada 0,996, −14,2 LUFS. Falta la ficha de publicación (episodes/releases).",
+   "published_at": "2026-11-26T00:22+01:00",
+   "links": {
+    "youtube": "https://www.youtube.com/shorts/StiUL5HG1Ao",
+    "tiktok": "https://tiktok.com/@mayday.atlas/video/7712253405611265319",
+    "instagram": "https://www.instagram.com/reel/DgLsuiziqQ5/"
+   }
   }
  ],
  "series_pending": []
