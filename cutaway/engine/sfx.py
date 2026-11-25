@@ -480,6 +480,11 @@ def build(scenes: list[dict], fps: int, duration: float, lead: float = 0.0) -> n
                 for g in (b.get("graphic") if isinstance(b.get("graphic"), list) else [b.get("graphic")] if b.get("graphic") else []):
                     if g.get("type") == "vehicle" and g.get("motion") in ("land", "crash"):
                         _place(buf, hit(si * 19 + k), start + at + (1.87 if g["motion"] == "land" else 1.5), 0.6 if g["motion"] == "crash" else 0.4)
+                    if g.get("type") == "chapter":
+                        _place(buf, hit(si * 29 + k), start + at + 0.05, 0.5)
+                    if g.get("type") == "radar":
+                        for j in range(int(max(0.0, 6.0) / 4.0) + 1):
+                            _place(buf, ping(si * 31 + k + j), start + at + 0.3 + j * 4.0, 0.25)
                     if g.get("type") == "map" and (g.get("points") or g.get("routes") or g.get("route")):
                         _place(buf, pin_drop(si * 23 + k), start + at + 0.25, 0.3)
         if v.get("kind") == "map":

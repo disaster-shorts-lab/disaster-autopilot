@@ -146,9 +146,9 @@ export interface CardVisual {
 }
 
 export type InfoTone = "white" | "yellow" | "red" | "ice" | "green" | "grey";
-export type InfoBg = "navy" | "slate" | "night" | "dark" | "ice" | "dusk";
+export type InfoBg = "navy" | "slate" | "night" | "dark" | "ice" | "dusk" | "fog";
 /** Gráfico del estilo infografía (InfoScene.tsx). Campos según `type`; ver EPISODE_FORMAT.md. */
-export interface InfoGraphic { type: "vehicle" | "map" | "icons" | "counter" | "versus" | "timeline" | "section"; [k: string]: unknown }
+export interface InfoGraphic { type: "vehicle" | "map" | "icons" | "counter" | "versus" | "timeline" | "section" | "chapter" | "radar" | "bars" | "clock" | "calendar" | "cards"; [k: string]: unknown }
 export interface InfoBeat {
   on?: string;                             // palabra(s) de la narración que disparan el beat (la resuelve timeline.py)
   at?: number;                             // segundos desde el inicio de la escena (los rellena timeline.py)
@@ -179,4 +179,5 @@ export interface EpisodeProps extends Record<string, unknown> {
   scenes: SceneProps[];
   watermark?: string;
   motionBlur?: boolean;
+  header?: { text: string; label?: string };   // cabecera fija de serie (InfoScene/Episode)
 }

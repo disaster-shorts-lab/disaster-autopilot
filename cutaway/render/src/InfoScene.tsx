@@ -29,10 +29,10 @@ const SHADOW = "0 6px 22px rgba(0,0,0,.55), 0 2px 0 rgba(0,0,0,.35)";
 const COUNTRIES = (feature(countries50 as any, (countries50 as any).objects.countries) as any).features as any[];
 
 // --------------------------------------------------------------------------------- fondos
-export const INFO_BGS = ["navy", "slate", "night", "dark", "ice", "dusk"] as const;
+export const INFO_BGS = ["navy", "slate", "night", "dark", "ice", "dusk", "fog"] as const;
 const BG: Record<string, [string, string]> = {
   navy: ["#132033", "#080d15"], slate: ["#a3aab3", "#5c636c"], night: ["#0d1119", "#05070b"],
-  dark: ["#1b1f25", "#0c0e11"], ice: ["#d9e3ec", "#9fb2c3"], dusk: ["#3a3550", "#14121d"],
+  dark: ["#1b1f25", "#0c0e11"], ice: ["#d9e3ec", "#9fb2c3"], dusk: ["#3a3550", "#14121d"], fog: ["#b9bec4", "#7d848c"],
 };
 
 const Background: React.FC<{ bg: string; ground: boolean; t: number; uid: string }> = ({ bg, ground, t, uid }) => {
@@ -50,6 +50,9 @@ const Background: React.FC<{ bg: string; ground: boolean; t: number; uid: string
       <rect x={0} y={GY - 3} width={SW} height={6} fill="#000" opacity={0.25} />
       {[...Array(160)].map((_, i) => <circle key={i} cx={rand(i + 300) * SW} cy={GY + 8 + rand(i + 500) * (SH - GY)} r={1.2 + rand(i + 700) * 2} fill="#3a3b3e" opacity={0.7} />)}
     </g> : null}
+    {bg === "fog" ? [...Array(9)].map((_, i) => {   // bancos de niebla que pasan despacio (delante y detrás)
+      const w = 700 + rand(i + 200) * 600; const x = ((rand(i + 201) * (SW + w) + t * (25 + rand(i + 202) * 35)) % (SW + w)) - w;
+      return <ellipse key={`f${i}`} cx={x + w / 2} cy={300 + rand(i + 203) * 1300} rx={w / 2} ry={110 + rand(i + 204) * 120} fill="#e8ecef" opacity={0.18 + 0.12 * Math.sin(t * 0.4 + i)} />; }) : null}
     {/* motas a contraluz: el plano nunca está muerto */}
     {[...Array(44)].map((_, i) => { const x = (rand(i + 40) * SW + t * (18 + rand(i + 41) * 30)) % SW; const y = (rand(i + 42) * SH - t * (10 + rand(i + 43) * 18) + SH * 9) % SH;
       return <circle key={`m${i}`} cx={x} cy={y} r={2 + rand(i + 44) * 4} fill="#fff" opacity={0.1 + 0.1 * Math.sin(t * 2 + i)} />; })}
@@ -154,6 +157,15 @@ const VehicleG: React.FC<GP> = ({ g, bt, rt, dur, t }) => {
       fill="#8e959c" transform={`rotate(${rand(i + 72) * 60 - 30} ${x} ${ground})`} />) : null}
     {water ? <g><rect x={0} y={(g.y ?? 0.6) * SH + 20 * sc} width={SW} height={SH} fill="#13314b" opacity={0.92} />
       {[...Array(18)].map((_, i) => <path key={i} d={`M ${((i * 90 + t * 40) % (SW + 120)) - 60} ${(g.y ?? 0.6) * SH + 20 * sc + 4} q 22 -10 44 0`} fill="none" stroke="#6fa3c8" strokeWidth={5} opacity={0.6} />)}</g> : null}
+    {g.hole ? (() => { const h = g.hole as G; const hx = x + (h.x ?? 0) * sc * 330 * (g.flip ? -1 : 1), hy = y + (h.y ?? 0.4) * sc * 45; const k = clamp((T - (h.start ?? 0.3)) / 0.3);
+      return k > 0 ? <g>
+        <circle cx={hx} cy={hy} r={(22 + 6 * Math.sin(t * 6)) * Math.max(0.7, sc)} fill="none" stroke="#ff5a4a" strokeWidth={5} opacity={k} />
+        <circle cx={hx} cy={hy} r={9 * Math.max(0.7, sc)} fill="#111" opacity={k} />
+        {[...Array(14)].map((_, i) => { const a = ((t * 1.6 + i / 14) % 1); const ang = (rand(i + 120) - 0.5) * 1.4 + (h.inward === false ? 0 : Math.PI / 2);
+          return <line key={`j${i}`} x1={hx + Math.cos(ang) * 14} y1={hy + Math.sin(ang) * 14} x2={hx + Math.cos(ang) * (30 + a * 120)} y2={hy + Math.sin(ang) * (30 + a * 120)}
+            stroke="#a9dcff" strokeWidth={5 * (1 - a) + 1} strokeLinecap="round" opacity={k * (1 - a)} />; })}
+        {h.label ? <text x={hx} y={hy + 90} textAnchor="middle" style={FONT} fontSize={30} fill="#ff5a4a" stroke="#000" strokeWidth={6} paintOrder="stroke" opacity={k}>{String(h.label).toUpperCase()}</text> : null}
+      </g> : null; })() : null}
   </g>;
 };
 const lerp = (a: number, b: number, u: number) => a + (b - a) * u;
@@ -316,11 +328,109 @@ const SectionG: React.FC<GP> = ({ g, prev, bt, rt, t }) => {
   </g>;
 };
 
+/** Separador de capítulo en recopilatorios («#2 · FOG»): número enorme con contorno que entra con golpe. */
+const ChapterG: React.FC<GP> = ({ g, bt, t }) => {
+  const k = EASE.out(clamp(bt / 0.45)); const c = tone(g.tone, "yellow");
+  return <g transform={`translate(${SW / 2},1010) scale(${1.3 - 0.3 * k})`} opacity={k}>
+    <circle r={230 + 6 * Math.sin(t * 2)} fill="none" stroke={c} strokeWidth={6} opacity={0.35} strokeDasharray="14 18" transform={`rotate(${t * 12})`} />
+    <text y={70} textAnchor="middle" style={FONT} fontSize={260} fill="none" stroke={c} strokeWidth={8}>{g.n ?? ""}</text>
+    {g.of ? <text y={170} textAnchor="middle" style={FONT} fontSize={36} fill="#9aa6b2">{`OF ${g.of}`}</text> : null}
+  </g>;
+};
+
+/** Radar con barrido y ecos que se mueven (choques en la niebla, contactos militares). */
+const RadarG: React.FC<GP> = ({ g, rt, t, uid }) => {
+  const cx = SW / 2, cy = 1010, R = 360; const k = EASE.out(clamp(rt / 0.5)); const sweep = (t * 90) % 360;
+  const blips = (g.blips ?? []) as G[];
+  return <g opacity={k}>
+    <defs><radialGradient id={`${uid}-rd`}><stop offset="0" stopColor="#0f3a2a" /><stop offset="1" stopColor="#06170f" /></radialGradient>
+      <linearGradient id={`${uid}-sw`} x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#5fe08a" stopOpacity="0" /><stop offset="1" stopColor="#5fe08a" stopOpacity="0.5" /></linearGradient></defs>
+    <circle cx={cx} cy={cy} r={R} fill={`url(#${uid}-rd)`} stroke="#5fe08a" strokeWidth={4} />
+    {[0.33, 0.66].map((f) => <circle key={f} cx={cx} cy={cy} r={R * f} fill="none" stroke="#5fe08a" strokeOpacity={0.3} strokeWidth={2} />)}
+    <line x1={cx - R} y1={cy} x2={cx + R} y2={cy} stroke="#5fe08a" strokeOpacity={0.2} /><line x1={cx} y1={cy - R} x2={cx} y2={cy + R} stroke="#5fe08a" strokeOpacity={0.2} />
+    <path d={`M ${cx} ${cy} L ${cx + R} ${cy} A ${R} ${R} 0 0 0 ${cx + R * Math.cos(-0.6)} ${cy + R * Math.sin(-0.6)} Z`} fill={`url(#${uid}-sw)`} transform={`rotate(${sweep} ${cx} ${cy})`} />
+    {blips.map((b, i) => { const u = clamp(rt / Math.max(1, b.seconds ?? 5)); const bx = cx + R * ((b.x ?? 0) + (b.dx ?? 0) * u) * 0.9, by = cy + R * ((b.y ?? 0) + (b.dy ?? 0) * u) * 0.9;
+      const ang = ((Math.atan2(by - cy, bx - cx) * 180 / Math.PI) + 360) % 360; const since = ((sweep - ang) + 360) % 360; const glow = 1 - since / 360;
+      const c = tone(b.tone, "green");
+      return <g key={i}><circle cx={bx} cy={by} r={12 + 6 * glow} fill={c} opacity={0.35 + 0.65 * glow} />
+        {b.label ? <text x={bx + 24} y={by + 10} style={FONT} fontSize={30} fill={c} opacity={0.6 + 0.4 * glow}>{String(b.label).toUpperCase()}</text> : null}</g>; })}
+  </g>;
+};
+
+/** Barras comparativas horizontales (18 min frente a 2 h 40 min, 1 frente a 259…). */
+const BarsG: React.FC<GP> = ({ g, prev, bt }) => {
+  const items = (g.items ?? []) as G[]; const max = Math.max(...items.map((i) => Number(i.value) || 0), 1e-9);
+  const pc = prev && prev.type === "bars" ? ((prev.items ?? []) as G[]).length : 0;
+  const top = 760, gap = Math.min(190, 620 / Math.max(1, items.length));
+  return <g>{items.map((it, i) => {
+    const k = i < pc ? 1 : EASE.out(clamp((bt - 0.15 - (i - pc) * 0.5) / 0.35)); const grow = i < pc ? 1 : EASE.inOut(clamp((bt - 0.2 - (i - pc) * 0.5) / 0.9));
+    const w = 860 * (Number(it.value) || 0) / max * grow; const y = top + i * gap; const c = tone(it.tone, i === items.length - 1 ? "red" : "grey");
+    return <g key={i} opacity={k}>
+      <text x={110} y={y - 18} style={FONT} fontSize={38} fill="#fff">{String(it.label ?? "").toUpperCase()}</text>
+      <rect x={110} y={y} width={860} height={46} rx={23} fill="#fff" opacity={0.08} />
+      <rect x={110} y={y} width={Math.max(46 * grow, w)} height={46} rx={23} fill={c} />
+      <text x={Math.min(950, 130 + w)} y={y + 100} textAnchor={w > 700 ? "end" : "start"} style={FONT} fontSize={40} fill={c}>{String(it.text ?? `${it.value}${g.unit ? " " + g.unit : ""}`).toUpperCase()}</text>
+    </g>; })}</g>;
+};
+
+/** Reloj analógico: la aguja de minutos recorre `minutes` (se hundió en 14 minutos). */
+const ClockG: React.FC<GP> = ({ g, bt }) => {
+  const mins = Number(g.minutes ?? 15); const u = EASE.inOut(clamp(bt / (g.seconds ?? 2.4))); const cur = mins * u;
+  const cx = SW / 2, cy = 1000, R = 290; const c = tone(g.tone, "red"); const a0 = -90 + (g.start_min ?? 0) * 6;
+  const arc = (deg: number) => { const a = (a0 + deg) * Math.PI / 180; return [cx + R * 0.86 * Math.cos(a), cy + R * 0.86 * Math.sin(a)]; };
+  const [ex, ey] = arc(cur * 6); const big = cur * 6 > 180 ? 1 : 0; const [sx, sy] = arc(0);
+  return <g>
+    <circle cx={cx} cy={cy} r={R} fill="#1b222c" stroke="#fff" strokeWidth={10} />
+    {cur > 0.05 ? <path d={`M ${cx} ${cy} L ${sx} ${sy} A ${R * 0.86} ${R * 0.86} 0 ${big} 1 ${ex} ${ey} Z`} fill={c} opacity={0.45} /> : null}
+    {[...Array(60)].map((_, i) => { const a = i * 6 * Math.PI / 180; const l = i % 5 ? 14 : 34;
+      return <line key={i} x1={cx + (R - 22) * Math.sin(a)} y1={cy - (R - 22) * Math.cos(a)} x2={cx + (R - 22 - l) * Math.sin(a)} y2={cy - (R - 22 - l) * Math.cos(a)} stroke="#fff" strokeWidth={i % 5 ? 3 : 7} />; })}
+    <line x1={cx} y1={cy} x2={ex} y2={ey} stroke="#fff" strokeWidth={12} strokeLinecap="round" />
+    <circle cx={cx} cy={cy} r={18} fill={c} />
+    <text x={cx} y={cy + R + 90} textAnchor="middle" style={FONT} fontSize={64} fill={c}>{`${Math.round(cur)} ${g.unit ?? "MIN"}`.toUpperCase()}</text>
+  </g>;
+};
+
+/** Hoja de calendario de taco que cae y se asienta (APR · 1959). */
+const CalendarG: React.FC<GP> = ({ g, bt }) => {
+  const k = EASE.out(clamp(bt / 0.5)); const cx = SW / 2, cy = 1000;
+  return <g transform={`translate(${cx},${cy - (1 - k) * 260}) rotate(${(1 - k) * -14 + 2 * Math.sin(bt * 1.5)})`} opacity={clamp(bt / 0.2)}>
+    <rect x={-210} y={-230} width={420} height={460} rx={34} fill="#f3efe7" stroke="#000" strokeOpacity={0.2} strokeWidth={4} />
+    <rect x={-210} y={-230} width={420} height={110} rx={34} fill={tone(g.tone, "red")} /><rect x={-210} y={-160} width={420} height={40} fill={tone(g.tone, "red")} />
+    {[-120, 120].map((x) => <rect key={x} x={x - 14} y={-262} width={28} height={70} rx={14} fill="#333" />)}
+    <text y={-152} textAnchor="middle" style={FONT} fontSize={56} fill="#fff">{String(g.year ?? "")}</text>
+    <text y={g.day ? 20 : 70} textAnchor="middle" style={FONT} fontSize={g.day ? 110 : 150} fill="#2b2f36">{String(g.month ?? "").toUpperCase()}</text>
+    {g.day ? <text y={170} textAnchor="middle" style={FONT} fontSize={150} fill="#2b2f36">{g.day}</text> : null}
+  </g>;
+};
+
+/** Tarjetas clavadas en un tablero (teorías, sospechas, pruebas). Las nuevas entran de una en una; `pick` marca la confirmada y
+ *  `drop` tacha las descartadas. */
+const CardsG: React.FC<GP> = ({ g, prev, bt, rt }) => {
+  const items = (g.items ?? []) as G[]; const pc = prev && prev.type === "cards" ? ((prev.items ?? []) as G[]).length : 0;
+  const n = items.length; const W = n <= 2 ? 420 : 272, H = 330; const gap = 30; const x0 = SW / 2 - (n * W + (n - 1) * gap) / 2;
+  const drop = new Set((g.drop ?? []) as number[]);
+  return <g>
+    <rect x={60} y={720} width={960} height={600} rx={24} fill="#6b4a2f" opacity={EASE.out(clamp(rt / 0.4))} />
+    <rect x={60} y={720} width={960} height={600} rx={24} fill="none" stroke="#3d2a1a" strokeWidth={14} opacity={EASE.out(clamp(rt / 0.4))} />
+    {items.map((it, i) => { const k = i < pc ? 1 : EASE.out(clamp((bt - 0.1 - (i - pc) * 0.45) / 0.35)); const x = x0 + i * (W + gap), y = 860;
+      const rot = (rand(i + 5) - 0.5) * 7; const picked = g.pick === i; const dropped = drop.has(i);
+      return <g key={i} opacity={k * (dropped ? 0.55 : 1)} transform={`translate(${x + W / 2},${y + H / 2 - (1 - k) * 60}) rotate(${rot}) scale(${picked ? 1 + 0.05 * EASE.out(clamp(bt / 0.4)) : 1}) translate(${-W / 2},${-H / 2})`}>
+        <rect width={W} height={H} rx={10} fill={picked ? "#fff3c4" : "#f3efe7"} stroke={picked ? "#ffcf3a" : "none"} strokeWidth={8} />
+        <circle cx={W / 2} cy={22} r={13} fill="#d0392b" />
+        <text x={W / 2} y={84} textAnchor="middle" style={FONT} fontSize={28} fill="#8a6d4b">{String(it.label ?? "").toUpperCase()}</text>
+        {wrap(String(it.text ?? "").toUpperCase(), W > 350 ? 14 : 10).map((l, j) => <text key={j} x={W / 2} y={160 + j * 52} textAnchor="middle" style={FONT} fontSize={W > 350 ? 46 : 38} fill="#22262c">{l}</text>)}
+        {dropped ? <line x1={20} y1={H - 40} x2={W - 20} y2={40} stroke="#ff5a4a" strokeWidth={10} strokeLinecap="round" opacity={clamp((bt - 0.2) / 0.3)} /> : null}
+      </g>; })}
+    {g.question ? <text x={SW / 2} y={1270} textAnchor="middle" style={FONT} fontSize={60} fill="#ffcf3a" opacity={clamp((rt - 0.8) / 0.4)}>{String(g.question).toUpperCase()}</text> : null}
+  </g>;
+};
+
 const GRAPHICS: Record<string, React.FC<GP>> = {
+  chapter: ChapterG, radar: RadarG, bars: BarsG, clock: ClockG, calendar: CalendarG, cards: CardsG,
   vehicle: VehicleG, map: MapG, icons: IconsG, counter: CounterG, versus: VersusG, timeline: TimelineG, section: SectionG,
 };
 export const INFO_GRAPHICS = Object.keys(GRAPHICS);
-// para el test de sincronía con spec.json: case "vehicle": case "map": case "icons": case "counter": case "versus": case "timeline": case "section":
+// para el test de sincronía con spec.json: case "vehicle": case "map": case "icons": case "counter": case "versus": case "timeline": case "section": case "chapter": case "radar": case "bars": case "clock": case "calendar": case "cards":
 
 const asList = (g: InfoGraphic | InfoGraphic[] | null | undefined): G[] => (g ? (Array.isArray(g) ? g : [g]) : []) as G[];
 

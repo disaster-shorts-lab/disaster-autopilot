@@ -349,7 +349,13 @@
   "counter",
   "versus",
   "timeline",
-  "section"
+  "section",
+  "chapter",
+  "radar",
+  "bars",
+  "clock",
+  "calendar",
+  "cards"
  ],
  "info_backgrounds": [
   "navy",
@@ -357,7 +363,8 @@
   "night",
   "dark",
   "ice",
-  "dusk"
+  "dusk",
+  "fog"
  ],
  "info_tones": [
   "white",

@@ -273,6 +273,20 @@ el titular ya cuenta la historia. `characters` puede ser `[]`.
   - `timeline`: `{items: [{date, label, tone}]}` (≤5) — repetir la lista añadiendo un item por beat: los ya vistos no se reaniman.
   - `section`: corte del terreno `{layers: [{material: ice|snow|rock|earth|sand|water|sea|magma|air|mud|coal, label, h}], ridge?,
     marker: {layer, to_layer, label}, pool: {layer, depth 0–1, label}}` — volcán bajo hielo, profundidad de una mina, etc.
+  - `chapter`: `{n: "#2", of?: 4, tone}` — separador de capítulo en recopilatorios (número enorme con contorno).
+  - `radar`: `{blips: [{x, y (−1…1 desde el centro), dx, dy (desplazamiento), seconds, label, tone}]}` (≤6) — barrido verde y ecos que
+    se iluminan al pasar; para choques en niebla o contactos militares. Suena un «ping».
+  - `bars`: `{items: [{label, value, text?, tone}], unit}` (2–4) — barras proporcionales a `value` (con fuente): 14 min frente a 2 h 40 min.
+  - `clock`: `{minutes (≤60), unit?, start_min?, seconds?, tone}` — la aguja recorre los minutos y el sector se rellena («se hundió en 14 minutos»).
+  - `calendar`: `{month, year, day?, tone}` — hoja de calendario que cae y se asienta.
+  - `cards`: `{items: [{label, text}] (≤3), pick?, drop?: [índices], question?}` — tarjetas clavadas en un tablero: teorías, sospechas,
+    pruebas. `pick` resalta la confirmada; `drop` tacha las descartadas.
+  - `vehicle.hole`: `{x (−1…1 a lo largo del casco), y, start, label, inward}` — agujero con chorro de agua (vía de agua, impacto, torpedo).
+- Fondo `fog`: gris con bancos de niebla que pasan delante y detrás.
+- **Cabecera fija de serie** (episodio, cualquier estilo): `"header": {"text": "Every Way a Ship Can Sink Explained", "label": "Part 1"}` —
+  caja blanca arriba durante todo el vídeo y etiqueta abajo (formato de los recopilatorios virales «Every Way…»). Texto ≤48, etiqueta ≤14.
+- Demo de todos estos recursos (no se produce): `cutaway/tests/fixtures/info_demo.json`
+  (`python -m cutaway.engine.preview cutaway/tests/fixtures/info_demo.json --out out/preview/info_demo`).
 - Sonido automático: barrido suave en cada cambio de titular, golpe en beats `red`/`shake`/`flash`, impacto al aterrizar o estrellarse
   y «pin» al aparecer puntos del mapa. `visual.sounds` funciona igual que en las demás escenas.
 - Ejemplo completo: `episodes/2026-11-26-united-232-01-en.json`.

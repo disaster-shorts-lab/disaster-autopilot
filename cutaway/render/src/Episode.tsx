@@ -133,6 +133,23 @@ const Title: React.FC<{ text: string; part?: number; frames: number }> = ({ text
   </AbsoluteFill>;
 };
 
+/** Cabecera fija de serie (recopilatorios «Every Way…»): quien llega a mitad de vídeo sabe de qué va; etiqueta «Part N» abajo. */
+const Header: React.FC<{ text: string; label?: string }> = ({ text, label }) => {
+  const f = useCurrentFrame(); const a = EASE.out(clamp(f / 8));
+  const words = text.split(" "); const lines: string[] = []; let l = "";
+  for (const w of words) { if ((l + " " + w).trim().length > 24 && l) { lines.push(l); l = w; } else l = (l + " " + w).trim(); }
+  if (l) lines.push(l);
+  return <>
+    <div style={{ position: "absolute", top: 118, width: "100%", display: "flex", flexDirection: "column", alignItems: "center", opacity: a }}>
+      {lines.map((x, i) => <div key={i} style={{ fontFamily: "Montserrat", fontWeight: 800, fontSize: 46, lineHeight: 1.12, color: "#111", background: "#fff",
+        padding: "2px 22px", borderRadius: 12, marginTop: i ? -4 : 0, boxShadow: "0 4px 14px rgba(0,0,0,.3)" }}>{x}</div>)}
+    </div>
+    {label ? <div style={{ position: "absolute", top: 1556, width: "100%", display: "flex", justifyContent: "center", opacity: a }}>
+      <div style={{ fontFamily: "Montserrat", fontWeight: 800, fontSize: 44, color: "#111", background: "#fff", padding: "4px 26px", borderRadius: 12, boxShadow: "0 4px 14px rgba(0,0,0,.3)" }}>{label}</div>
+    </div> : null}
+  </>;
+};
+
 const Grain: React.FC = () => {
   const f = useCurrentFrame();
   return <AbsoluteFill style={{ pointerEvents: "none", background: "radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,.42) 100%)", opacity: 0.9 + 0.1 * noise2D("g", f / 3, 0) }} />;
@@ -151,6 +168,7 @@ export const Episode: React.FC<EpisodeProps> = (p) => {
       <Grain />
       {p.title ? <Sequence from={0} durationInFrames={titleFrames}><Title text={p.title.text} part={p.title.part} frames={titleFrames} /></Sequence> : null}
       {p.captions ? <Captions scenes={p.scenes} /> : null}
+      {p.header ? <Header text={p.header.text} label={p.header.label} /> : null}
       {p.watermark ? <div style={{ position: "absolute", top: 120, width: "100%", textAlign: "center", fontFamily: "Montserrat", fontWeight: 900, fontSize: 30, letterSpacing: 6, color: "rgba(255,255,255,.55)" }}>{p.watermark}</div> : null}
     </AbsoluteFill>
   );

@@ -250,6 +250,37 @@ def _info_graphic(g: dict, where: str, errs: list[str]) -> None:
         its = g.get("items") or []
         if not 1 <= len(its) <= 5:
             errs.append(f"{where}.items: entre 1 y 5")
+    elif t == "chapter":
+        if g.get("n") in (None, ""):
+            errs.append(f"{where}.n (número del capítulo) obligatorio")
+    elif t == "radar":
+        bl = g.get("blips") or []
+        if not 1 <= len(bl) <= 6:
+            errs.append(f"{where}.blips: entre 1 y 6 ecos")
+        for i, b in enumerate(bl):
+            for k in ("x", "y"):
+                if not isinstance(b.get(k, 0), (int, float)) or abs(b.get(k, 0)) > 1:
+                    errs.append(f"{where}.blips[{i}].{k} entre -1 y 1 (relativo al centro)")
+    elif t == "bars":
+        its = g.get("items") or []
+        if not 2 <= len(its) <= 4:
+            errs.append(f"{where}.items: entre 2 y 4 barras")
+        for i, it in enumerate(its):
+            if not isinstance(it.get("value"), (int, float)) or it["value"] < 0:
+                errs.append(f"{where}.items[{i}].value: número ≥ 0 (proporción real, con fuente)")
+    elif t == "clock":
+        if not isinstance(g.get("minutes"), (int, float)) or not 0 < g["minutes"] <= 60:
+            errs.append(f"{where}.minutes: número entre 0 y 60")
+    elif t == "calendar":
+        if not g.get("month") or not g.get("year"):
+            errs.append(f"{where}: calendar necesita month y year")
+    elif t == "cards":
+        its = g.get("items") or []
+        if not 1 <= len(its) <= 3:
+            errs.append(f"{where}.items: entre 1 y 3 tarjetas")
+        for k in ("pick",):
+            if k in g and not (isinstance(g[k], int) and 0 <= g[k] < len(its)):
+                errs.append(f"{where}.pick: índice de una tarjeta")
     elif t == "section":
         ls = g.get("layers") or []
         if not 1 <= len(ls) <= 5:
@@ -335,6 +366,9 @@ def validate(ep: dict) -> list[str]:
     # Norma de Luis (25-11-2026): un vídeo = 1 parte; como mucho 2 si la historia lo merece de verdad.
     if str(ep["episode_id"])[:10] >= "2026-11-26" and int(ep.get("parts") or 1) > 2:
         errs.append("parts: como mucho 2 partes por caso (norma de 25-11-2026)")
+    hd = ep.get("header")
+    if hd is not None and (not isinstance(hd, dict) or not str(hd.get("text", "")).strip() or len(str(hd.get("text"))) > 48 or len(str(hd.get("label", ""))) > 14):
+        errs.append("header: {text ≤48 caracteres, label ≤14} (cabecera fija de serie)")
     style = ep.get("style", "cutaway")
     if style not in SPEC["episode_styles"]:
         errs.append(f"style '{style}' no existe ({', '.join(SPEC['episode_styles'])})")

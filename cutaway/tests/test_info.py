@@ -51,3 +51,14 @@ def test_info_graphics_known_to_renderer():
         assert f"  {i}: (c)" in src, i
     for b in spec["info_backgrounds"]:
         assert f"{b}: [" in src, b
+
+
+def test_demo_fixture_uses_every_new_graphic_and_is_valid():
+    demo = json.loads((ROOT / "cutaway" / "tests" / "fixtures" / "info_demo.json").read_text())
+    assert validate(demo) == []
+    used = {g["type"] for s in demo["scenes"] for b in s["visual"]["beats"] if isinstance(b.get("graphic"), dict) for g in [b["graphic"]]}
+    assert {"chapter", "radar", "bars", "clock", "calendar", "cards", "vehicle"} <= used
+    bad = copy.deepcopy(demo); bad["header"] = {"text": "x" * 60}
+    assert any("header" in e for e in validate(bad))
+    bad = copy.deepcopy(demo); bad["scenes"][2]["visual"]["beats"][1]["graphic"]["items"] = [{"label": "a", "value": "big"}]
+    assert any("bars" in e or "barras" in e for e in validate(bad))
