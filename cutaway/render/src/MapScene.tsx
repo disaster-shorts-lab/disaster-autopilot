@@ -51,7 +51,8 @@ export const MapScene: React.FC<{ v: MapVisual; t: number; dur: number }> = ({ v
         })}
         {routeD ? <path d={routeD} fill="none" stroke={v.route?.color ?? "#ffd23a"} strokeWidth={7} strokeLinecap="round"
           strokeDasharray={v.route?.dashed ? "18 14" : undefined} {...(v.route?.dashed ? {} : evolvePath(prog, routeD))} /> : null}
-        {tip ? <g transform={`translate(${tip.x},${tip.y}) rotate(${tip.a}) scale(0.11)`}><Vehicle v={{ type: v.route!.vehicle!, x: 0, y: 0 }} t={t} lit={false} /></g> : null}
+        {tip ? <g transform={Math.abs(tip.a) > 90   // hacia la izquierda: se refleja en vez de girar 180° (si no, el barco o avión va boca abajo)
+          ? `translate(${tip.x},${tip.y}) rotate(${tip.a > 0 ? tip.a - 180 : tip.a + 180}) scale(-0.11,0.11)` : `translate(${tip.x},${tip.y}) rotate(${tip.a}) scale(0.11)`}><Vehicle v={{ type: v.route!.vehicle!, x: 0, y: 0 }} t={t} lit={false} /></g> : null}
         {(v.points ?? []).map((p, i) => {
           const xy = proj([p.lon, p.lat]); if (!xy) return null;
           const t0 = (v.zoom_in === false ? 0.2 : dur * 0.3) + i * 0.4;          // cae cuando la cámara ya se acerca

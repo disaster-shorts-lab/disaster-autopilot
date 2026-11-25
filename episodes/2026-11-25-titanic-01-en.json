@@ -261,15 +261,13 @@
       "end": 4.2
      },
      {
-      "type": "glow",
+      "type": "sparks",
       "at": [
-       0.42,
-       0.33
+       0.43,
+       0.32
       ],
-      "radius": 0.022,
-      "start": 3.0,
-      "end": 4.0,
-      "color": "#ffffff"
+      "start": 3.15,
+      "end": 4.3
      },
      {
       "type": "sparks",
@@ -389,10 +387,7 @@
     "vehicles": [
      {
       "type": "liner",
-      "x": [
-       0.38,
-       0.42
-      ],
+      "x": 0.34,
       "y": 0.5531999999999999,
       "scale": 0.8,
       "lights": true
@@ -402,18 +397,33 @@
      {
       "type": "pole",
       "at": [
-       0.66,
+       0.6,
        0.53
       ],
-      "scale": 1.4
+      "scale": 1.3
+     },
+     {
+      "type": "crate",
+      "at": [
+       0.6,
+       0.452
+      ],
+      "scale": 0.45,
+      "snap": false
      },
      {
       "type": "iceberg",
       "at": [
-       0.96,
+       0.98,
        0.566
       ],
-      "scale": 0.9
+      "scale": 0.8,
+      "anim": {
+       "start": 0,
+       "end": 4.5,
+       "dx": -0.12,
+       "ease": "inOut"
+      }
      }
     ],
     "actors": [
@@ -421,13 +431,12 @@
       "character": "fleet",
       "pose": "point",
       "at": [
-       0.66,
-       0.43
+       0.6,
+       0.437
       ],
       "snap": false,
       "facing": "right",
-      "label": "Fleet",
-      "scale": 0.7
+      "scale": 0.55
      }
     ],
     "fx": [
@@ -440,6 +449,16 @@
     ],
     "callouts": [
      {
+      "text": "FLEET RINGS THE BELL",
+      "at": [
+       0.6,
+       0.41
+      ],
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 0.5
+     },
+     {
       "text": "ICEBERG AHEAD",
       "at": [
        0.9,
@@ -447,7 +466,7 @@
       ],
       "side": "up",
       "color": "#ff3b30",
-      "start": 1.0
+      "start": 2.2
      }
     ],
     "sounds": [
@@ -462,19 +481,36 @@
      {
       "type": "bell",
       "start": 1.4
+     },
+     {
+      "type": "radio_static",
+      "start": 2.4,
+      "end": 3.4,
+      "gain": 0.4
      }
     ],
     "camera": {
-     "from": {
-      "x": 0.7,
-      "y": 0.47,
-      "zoom": 1.8
-     },
-     "to": {
-      "x": 0.78,
-      "y": 0.48,
-      "zoom": 1.6
-     }
+     "auto": false,
+     "keys": [
+      {
+       "t": 0,
+       "x": 0.6,
+       "y": 0.44,
+       "zoom": 2.4
+      },
+      {
+       "t": 2.0,
+       "x": 0.66,
+       "y": 0.47,
+       "zoom": 1.7
+      },
+      {
+       "t": 4.5,
+       "x": 0.72,
+       "y": 0.49,
+       "zoom": 1.35
+      }
+     ]
     }
    }
   },
@@ -493,20 +529,20 @@
       "material": "#0d2c44",
       "points": [
        [
-        0,
-        0.526
+        -0.2,
+        0.5256
        ],
        [
-        1,
-        0.526
+        1.2,
+        0.5256
        ],
        [
-        1,
-        1
+        1.2,
+        1.2
        ],
        [
-        0,
-        1
+        -0.2,
+        1.2
        ]
       ]
      }
@@ -517,79 +553,178 @@
       "x": 0.5,
       "y": 0.51,
       "scale": 1.0,
-      "tilt": [
-       0,
-       2
-      ],
       "lights": true
      }
     ],
     "water": {
      "box": [
-      0.56,
-      0.462,
-      0.92,
-      0.578
+      0.6,
+      0.487,
+      0.935,
+      0.546
      ],
      "y": [
-      0.575,
-      0.5
+      0.546,
+      0.492
      ],
-     "color": "#2a6a8a"
+     "color": "#5cc4f2",
+     "depth_fog": false
     },
+    "props": [
+     {
+      "type": "cable",
+      "at": [
+       0.6,
+       0.487
+      ],
+      "to": [
+       0.6,
+       0.545
+      ],
+      "color": "#d8dde3"
+     },
+     {
+      "type": "cable",
+      "at": [
+       0.655,
+       0.487
+      ],
+      "to": [
+       0.655,
+       0.545
+      ],
+      "color": "#d8dde3"
+     },
+     {
+      "type": "cable",
+      "at": [
+       0.71,
+       0.487
+      ],
+      "to": [
+       0.71,
+       0.545
+      ],
+      "color": "#d8dde3"
+     },
+     {
+      "type": "cable",
+      "at": [
+       0.765,
+       0.487
+      ],
+      "to": [
+       0.765,
+       0.545
+      ],
+      "color": "#d8dde3"
+     },
+     {
+      "type": "cable",
+      "at": [
+       0.82,
+       0.487
+      ],
+      "to": [
+       0.82,
+       0.545
+      ],
+      "color": "#d8dde3"
+     },
+     {
+      "type": "cable",
+      "at": [
+       0.875,
+       0.487
+      ],
+      "to": [
+       0.875,
+       0.545
+      ],
+      "color": "#d8dde3"
+     }
+    ],
     "fx": [
      {
       "type": "crack",
       "at": [
-       0.86,
+       0.88,
        0.53
       ],
-      "start": 0.2
+      "start": 0.1
      },
      {
       "type": "leak",
       "at": [
-       0.85,
-       0.54
+       0.9,
+       0.535
       ],
       "dir": 180,
-      "color": "#6fb6d6",
-      "start": 0.4
+      "color": "#9fdcff",
+      "start": 0.3
+     },
+     {
+      "type": "bubbles",
+      "at": [
+       0.8,
+       0.53
+      ]
      }
     ],
     "callouts": [
      {
       "text": "6 OF 16 FLOODING",
       "at": [
-       0.74,
-       0.5
+       0.77,
+       0.49
       ],
       "side": "up",
       "color": "#ffd23a",
-      "start": 0.8
+      "start": 1.6
+     },
+     {
+      "text": "BUILT TO SURVIVE 2",
+      "at": [
+       0.25,
+       0.49
+      ],
+      "side": "up",
+      "color": "#ffffff",
+      "start": 3.6
      }
     ],
     "sounds": [
      {
       "type": "rushing_water",
-      "start": 0.3
+      "start": 0.2
      },
      {
       "type": "metal_creak",
-      "start": 2.0
+      "start": 2.5
      }
     ],
     "camera": {
-     "from": {
-      "x": 0.68,
-      "y": 0.5,
-      "zoom": 1.9
-     },
-     "to": {
-      "x": 0.62,
-      "y": 0.5,
-      "zoom": 1.6
-     }
+     "auto": false,
+     "keys": [
+      {
+       "t": 0,
+       "x": 0.85,
+       "y": 0.52,
+       "zoom": 3.2
+      },
+      {
+       "t": 1.8,
+       "x": 0.74,
+       "y": 0.515,
+       "zoom": 2.0
+      },
+      {
+       "t": 4.8,
+       "x": 0.52,
+       "y": 0.51,
+       "zoom": 1.05
+      }
+     ]
     }
    }
   },
@@ -867,15 +1002,13 @@
       "end": 2.7
      },
      {
-      "type": "glow",
+      "type": "sparks",
       "at": [
-       0.9,
-       0.42
+       0.91,
+       0.41
       ],
-      "radius": 0.022,
-      "start": 1.5,
-      "end": 2.5,
-      "color": "#ffffff"
+      "start": 1.65,
+      "end": 2.8
      }
     ],
     "callouts": [
@@ -958,15 +1091,13 @@
       "end": 3.0
      },
      {
-      "type": "glow",
+      "type": "sparks",
       "at": [
-       0.85,
-       0.3
+       0.86,
+       0.29
       ],
-      "radius": 0.022,
-      "start": 1.8,
-      "end": 2.8,
-      "color": "#ffffff"
+      "start": 1.95,
+      "end": 3.1
      },
      {
       "type": "sparks",
@@ -978,15 +1109,13 @@
       "end": 4.8
      },
      {
-      "type": "glow",
+      "type": "sparks",
       "at": [
-       0.8,
-       0.26
+       0.81,
+       0.25
       ],
-      "radius": 0.022,
-      "start": 3.6,
-      "end": 4.6,
-      "color": "#ffffff"
+      "start": 3.75,
+      "end": 4.9
      },
      {
       "type": "sparks",
@@ -1097,15 +1226,13 @@
       "end": 2.4
      },
      {
-      "type": "glow",
+      "type": "sparks",
       "at": [
-       0.9,
-       0.3
+       0.91,
+       0.29
       ],
-      "radius": 0.022,
-      "start": 1.2,
-      "end": 2.2,
-      "color": "#ffffff"
+      "start": 1.3499999999999999,
+      "end": 2.5
      },
      {
       "type": "sparks",
@@ -1117,15 +1244,13 @@
       "end": 4.6
      },
      {
-      "type": "glow",
+      "type": "sparks",
       "at": [
-       0.86,
-       0.27
+       0.87,
+       0.26
       ],
-      "radius": 0.022,
-      "start": 3.4,
-      "end": 4.4,
-      "color": "#ffffff"
+      "start": 3.55,
+      "end": 4.7
      },
      {
       "type": "sparks",
@@ -1386,15 +1511,13 @@
       "end": 1.7
      },
      {
-      "type": "glow",
+      "type": "sparks",
       "at": [
-       0.88,
-       0.4
+       0.89,
+       0.39
       ],
-      "radius": 0.022,
-      "start": 0.5,
-      "end": 1.5,
-      "color": "#ffffff"
+      "start": 0.65,
+      "end": 1.8
      },
      {
       "type": "sparks",
