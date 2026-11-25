@@ -14,7 +14,8 @@
    "pillar": "survival",
    "part": 1,
    "parts": 3,
-   "status": "rendered"
+   "status": "rendered",
+   "note": "renderizado pero nunca publicado; publicar antes que la parte 2 (pendiente de decisión de Luis)"
   },
   {
    "id": "2026-11-25-aloha-243-01-en",
@@ -32,9 +33,8 @@
    "pillar": "survival",
    "part": 2,
    "parts": 3,
-   "status": "published",
-   "note": "9:00 25-11-2026; sin informe oficial (rescate, no accidente investigado): Wikipedia con referencias + CNN, NBC, Live Science; render 1/1 sin reintento: 57,8 s, QA OK, movimiento 98,4%, alineación 81,3%, voz Gemini",
-   "published": "2026-11-25 09:48 Madrid (Buffer, publicar ya: Instagram, TikTok, YouTube)"
+   "status": "rendered",
+   "note": "9:00 25-11-2026; sin informe oficial (rescate, no accidente investigado): Wikipedia con referencias + CNN, NBC, Live Science; render 1/1 sin reintento: 57,8 s, QA OK, movimiento 98,4%, alineación 81,3%, voz Gemini; publicado por error el 25-11 09:48 antes que la parte 1: Luis lo retira a mano de las redes. Volver a publicar solo después de la parte 1."
   }
  ],
  "series_pending": [
