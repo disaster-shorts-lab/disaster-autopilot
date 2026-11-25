@@ -32,8 +32,9 @@
    "pillar": "survival",
    "part": 2,
    "parts": 3,
-   "status": "rendered",
-   "note": "9:00 25-11-2026; sin informe oficial (rescate, no accidente investigado): Wikipedia con referencias + CNN, NBC, Live Science; render 1/1 sin reintento: 57,8 s, QA OK, movimiento 98,4%, alineación 81,3%, voz Gemini"
+   "status": "published",
+   "note": "9:00 25-11-2026; sin informe oficial (rescate, no accidente investigado): Wikipedia con referencias + CNN, NBC, Live Science; render 1/1 sin reintento: 57,8 s, QA OK, movimiento 98,4%, alineación 81,3%, voz Gemini",
+   "published": "2026-11-25 09:48 Madrid (Buffer, publicar ya: Instagram, TikTok, YouTube)"
   }
  ],
  "series_pending": [
