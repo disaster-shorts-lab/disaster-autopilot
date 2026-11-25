@@ -1,0 +1,1715 @@
+{
+ "episode_id": "2026-11-25-tham-luang-cave-02-en",
+ "title": "The Tham Luang Cave",
+ "part": 2,
+ "parts": 3,
+ "pillar": "survival",
+ "music": "dread",
+ "captions": true,
+ "title_card": true,
+ "characters": [
+  {
+   "id": "boys",
+   "label": "Wild Boars",
+   "color": "#2f6bff",
+   "gear": "hair",
+   "age": "teen"
+  },
+  {
+   "id": "coach",
+   "label": "Coach Ek",
+   "color": "#ffcc1a",
+   "gear": "cap",
+   "age": "adult"
+  },
+  {
+   "id": "seal",
+   "label": "Navy SEALs",
+   "color": "#e8f4ff",
+   "gear": "mask",
+   "age": "adult"
+  },
+  {
+   "id": "saman",
+   "label": "Saman Kunan",
+   "color": "#ff7a1a",
+   "gear": "mask",
+   "age": "adult"
+  },
+  {
+   "id": "rescuer",
+   "label": "Rescuers",
+   "color": "#ff7a1a",
+   "gear": "hardhat",
+   "age": "adult"
+  }
+ ],
+ "sources": [
+  {
+   "id": "wiki",
+   "title": "Tham Luang cave rescue — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Tham_Luang_cave_rescue"
+  },
+  {
+   "id": "saman",
+   "title": "Saman Kunan — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Saman_Kunan"
+  },
+  {
+   "id": "cnn",
+   "title": "Thai cave rescue options — CNN (6 July 2018)",
+   "url": "https://amp.cnn.com/cnn/2018/07/06/asia/thai-cave-rescue-options-intl"
+  },
+  {
+   "id": "ls",
+   "title": "Diver dies during rescue efforts for cave-trapped Thai boys — Live Science",
+   "url": "https://www.livescience.com/63001-thai-navy-diver-dies-cave-rescue.html"
+  },
+  {
+   "id": "nbc",
+   "title": "Thailand soccer team rescue: conditions now most suitable but monsoon threatens — NBC News",
+   "url": "https://www.nbcnews.com/news/world/thailand-soccer-team-rescue-conditions-now-most-suitable-monsoon-threatens-n889586"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "text": "On 2 July 2018 divers found all thirteen members of the group alive in the flooded cave.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c2",
+   "text": "Oxygen in the boys' chamber fell to about 15%, against about 21% in normal air.",
+   "source_ids": [
+    "wiki",
+    "cnn",
+    "nbc"
+   ]
+  },
+  {
+   "id": "c3",
+   "text": "The way out required diving through flooded passages; it took experienced divers about five hours to exit with the current, and the smallest gap measured 38 by 72 centimetres.",
+   "source_ids": [
+    "wiki",
+    "nbc"
+   ]
+  },
+  {
+   "id": "c4",
+   "text": "From 3 July three Thai Navy SEALs and Army doctor Pak Loharnshoon stayed with the group until the rescue.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c5",
+   "text": "Rescuers pumped millions of litres of water out of the cave, searched the mountainside for another entrance, and bored more than 100 shafts without finding a suitable location.",
+   "source_ids": [
+    "cnn",
+    "wiki"
+   ]
+  },
+  {
+   "id": "c6",
+   "text": "Waiting for the end of the monsoon could have meant up to four months in the cave, and some of the group could not swim.",
+   "source_ids": [
+    "ls",
+    "wiki",
+    "cnn"
+   ]
+  },
+  {
+   "id": "c7",
+   "text": "On the evening of 5 July former Thai Navy SEAL Saman Kunan, 37, dived into the cave to deliver air tanks along the planned exit route.",
+   "source_ids": [
+    "wiki",
+    "saman",
+    "ls"
+   ]
+  },
+  {
+   "id": "c8",
+   "text": "On his return dive Saman Kunan ran out of air and lost consciousness; his dive buddy attempted CPR, but he was pronounced dead at about 1 am on 6 July.",
+   "source_ids": [
+    "wiki",
+    "saman",
+    "ls"
+   ]
+  },
+  {
+   "id": "c9",
+   "text": "Heavy rain was forecast for 8 July and was expected to halt or reverse the draining of the cave.",
+   "source_ids": [
+    "wiki",
+    "ls"
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "They found thirteen boys alive. But the air in their cave is running out. And the only way out is underwater.",
+   "claim_ids": [
+    "c1",
+    "c2",
+    "c3"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "none",
+    "ground": {
+     "y": 0.2,
+     "material": "rock",
+     "profile": [
+      [
+       -0.05,
+       0.27
+      ],
+      [
+       0.1,
+       0.24
+      ],
+      [
+       0.35,
+       0.12
+      ],
+      [
+       0.65,
+       0.08
+      ],
+      [
+       1.05,
+       0.15
+      ]
+     ]
+    },
+    "tunnels": [
+     {
+      "points": [
+       [
+        0.0,
+        0.27
+       ],
+       [
+        0.1,
+        0.36
+       ],
+       [
+        0.22,
+        0.5
+       ],
+       [
+        0.34,
+        0.46
+       ],
+       [
+        0.45,
+        0.39
+       ],
+       [
+        0.56,
+        0.45
+       ],
+       [
+        0.66,
+        0.52
+       ],
+       [
+        0.74,
+        0.47
+       ],
+       [
+        0.79,
+        0.415
+       ],
+       [
+        0.88,
+        0.405
+       ],
+       [
+        1.05,
+        0.405
+       ]
+      ],
+      "width": 100
+     }
+    ],
+    "water": {
+     "y": 0.45,
+     "inTunnelsOnly": true,
+     "x": [
+      0.5,
+      0.8
+     ],
+     "color": "#3a6a7a"
+    },
+    "actors": [
+     {
+      "character": "coach",
+      "pose": "sit",
+      "on_tunnel": 0,
+      "at": [
+       0.835,
+       0
+      ]
+     },
+     {
+      "character": "boys",
+      "pose": "huddle",
+      "on_tunnel": 0,
+      "at": [
+       0.81,
+       0
+      ]
+     },
+     {
+      "character": "boys",
+      "pose": "huddle",
+      "on_tunnel": 0,
+      "at": [
+       0.865,
+       0
+      ],
+      "scale": 0.94
+     },
+     {
+      "character": "boys",
+      "pose": "sit",
+      "on_tunnel": 0,
+      "at": [
+       0.9,
+       0
+      ],
+      "scale": 0.94
+     },
+     {
+      "character": "seal",
+      "pose": "swim",
+      "path": [
+       [
+        0.6,
+        0.5
+       ],
+       [
+        0.72,
+        0.47
+       ]
+      ],
+      "lamp": true,
+      "snap": false
+     }
+    ],
+    "fx": [
+     {
+      "type": "spotlight",
+      "at": [
+       0.85,
+       0.39
+      ],
+      "radius": 0.12,
+      "intensity": 1.1
+     },
+     {
+      "type": "pulse",
+      "start": 0.0
+     },
+     {
+      "type": "bubbles",
+      "at": [
+       0.62,
+       0.5
+      ]
+     }
+    ],
+    "hud": [
+     {
+      "label": "Oxygen",
+      "from": 21,
+      "to": 15,
+      "unit": "%",
+      "pos": "tl",
+      "alert": true
+     }
+    ],
+    "callouts": [
+     {
+      "text": "13 ALIVE",
+      "at": [
+       0.86,
+       0.33
+      ],
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 0.3
+     },
+     {
+      "text": "ONLY EXIT: FLOODED",
+      "at": [
+       0.62,
+       0.46
+      ],
+      "side": "up",
+      "color": "#ff3b30",
+      "start": 1.6
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.8,
+      "y": 0.42,
+      "zoom": 2.0
+     },
+     "to": {
+      "x": 0.7,
+      "y": 0.44,
+      "zoom": 1.6
+     }
+    }
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "Three Thai Navy SEALs and an army doctor stay with them on the ledge.",
+   "claim_ids": [
+    "c4"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "none",
+    "transition": "whip",
+    "ground": {
+     "y": 0.2,
+     "material": "rock",
+     "profile": [
+      [
+       -0.05,
+       0.27
+      ],
+      [
+       0.1,
+       0.24
+      ],
+      [
+       0.35,
+       0.12
+      ],
+      [
+       0.65,
+       0.08
+      ],
+      [
+       1.05,
+       0.15
+      ]
+     ]
+    },
+    "tunnels": [
+     {
+      "points": [
+       [
+        0.0,
+        0.27
+       ],
+       [
+        0.1,
+        0.36
+       ],
+       [
+        0.22,
+        0.5
+       ],
+       [
+        0.34,
+        0.46
+       ],
+       [
+        0.45,
+        0.39
+       ],
+       [
+        0.56,
+        0.45
+       ],
+       [
+        0.66,
+        0.52
+       ],
+       [
+        0.74,
+        0.47
+       ],
+       [
+        0.79,
+        0.415
+       ],
+       [
+        0.88,
+        0.405
+       ],
+       [
+        1.05,
+        0.405
+       ]
+      ],
+      "width": 100
+     }
+    ],
+    "water": {
+     "y": 0.45,
+     "inTunnelsOnly": true,
+     "x": [
+      0.5,
+      0.8
+     ],
+     "color": "#3a6a7a"
+    },
+    "actors": [
+     {
+      "character": "coach",
+      "pose": "sit",
+      "on_tunnel": 0,
+      "at": [
+       0.835,
+       0
+      ]
+     },
+     {
+      "character": "boys",
+      "pose": "huddle",
+      "on_tunnel": 0,
+      "at": [
+       0.81,
+       0
+      ]
+     },
+     {
+      "character": "boys",
+      "pose": "huddle",
+      "on_tunnel": 0,
+      "at": [
+       0.865,
+       0
+      ],
+      "scale": 0.94
+     },
+     {
+      "character": "boys",
+      "pose": "sit",
+      "on_tunnel": 0,
+      "at": [
+       0.9,
+       0
+      ],
+      "scale": 0.94
+     },
+     {
+      "character": "seal",
+      "pose": "walk",
+      "on_tunnel": 0,
+      "progress": [
+       0.74,
+       0.79
+      ],
+      "lamp": true
+     },
+     {
+      "character": "seal",
+      "pose": "walk",
+      "on_tunnel": 0,
+      "progress": [
+       0.72,
+       0.77
+      ],
+      "scale": 0.97,
+      "appear": 0.6
+     },
+     {
+      "character": "seal",
+      "pose": "kneel",
+      "on_tunnel": 0,
+      "at": [
+       0.95,
+       0
+      ],
+      "label": "Doctor",
+      "appear": 1.4
+     }
+    ],
+    "fx": [
+     {
+      "type": "spotlight",
+      "at": [
+       0.85,
+       0.39
+      ],
+      "radius": 0.14,
+      "intensity": 1.0
+     }
+    ],
+    "callouts": [
+     {
+      "text": "3 SEALs + 1 doctor",
+      "at": [
+       0.78,
+       0.36
+      ],
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 1.0
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.8,
+      "y": 0.42,
+      "zoom": 1.8
+     },
+     "to": {
+      "x": 0.84,
+      "y": 0.41,
+      "zoom": 2.1
+     }
+    }
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "Oxygen in their chamber drops to fifteen percent. Normal air has twenty one.",
+   "claim_ids": [
+    "c2"
+   ],
+   "visual": {
+    "kind": "card",
+    "style": "compare",
+    "transition": "zoom",
+    "background": "rock",
+    "items": [
+     {
+      "label": "Normal air",
+      "value": "21%"
+     },
+     {
+      "label": "Their chamber",
+      "value": "15%"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "Outside, pumps drain millions of liters. Teams search the mountain for another entrance and bore over a hundred shafts. None works.",
+   "claim_ids": [
+    "c5"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "overcast",
+    "transition": "slide",
+    "ground": {
+     "y": 0.62,
+     "material": "earth",
+     "profile": [
+      [
+       -0.05,
+       0.68
+      ],
+      [
+       0.25,
+       0.64
+      ],
+      [
+       0.4,
+       0.56
+      ],
+      [
+       0.65,
+       0.555
+      ],
+      [
+       0.75,
+       0.42
+      ],
+      [
+       0.88,
+       0.33
+      ],
+      [
+       1.05,
+       0.35
+      ]
+     ]
+    },
+    "vehicles": [
+     {
+      "type": "drill_rig",
+      "x": 0.53,
+      "y": 0.556,
+      "scale": 0.7
+     }
+    ],
+    "props": [
+     {
+      "type": "drill_pipe",
+      "at": [
+       0.53,
+       0.556
+      ],
+      "to": [
+       0.53,
+       0.95
+      ]
+     },
+     {
+      "type": "hose",
+      "at": [
+       0.05,
+       0.67
+      ],
+      "to": [
+       0.38,
+       0.58
+      ]
+     },
+     {
+      "type": "pine",
+      "at": [
+       0.84,
+       0.36
+      ]
+     },
+     {
+      "type": "pine",
+      "at": [
+       0.94,
+       0.34
+      ],
+      "scale": 0.8
+     },
+     {
+      "type": "tent",
+      "at": [
+       0.18,
+       0.65
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "character": "rescuer",
+      "pose": "walk",
+      "path": [
+       [
+        0.02,
+        0.68
+       ],
+       [
+        0.36,
+        0.58
+       ]
+      ],
+      "crowd": 3,
+      "spread": 0.04,
+      "stagger": 0.3
+     },
+     {
+      "character": "rescuer",
+      "pose": "dig",
+      "at": [
+       0.42,
+       0.556
+      ]
+     }
+    ],
+    "fx": [
+     {
+      "type": "dust",
+      "at": [
+       0.53,
+       0.556
+      ],
+      "start": 0.5
+     },
+     {
+      "type": "rain",
+      "intensity": 0.6
+     }
+    ],
+    "sounds": [
+     {
+      "type": "drill",
+      "start": 0.3,
+      "gain": 0.7
+     }
+    ],
+    "callouts": [
+     {
+      "text": "100+ SHAFTS",
+      "at": [
+       0.53,
+       0.45
+      ],
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 2.2
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.38,
+      "y": 0.55,
+      "zoom": 1.3
+     },
+     "to": {
+      "x": 0.55,
+      "y": 0.52,
+      "zoom": 1.5
+     }
+    }
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "Waiting out the monsoon could take four months. And some of the boys cannot swim.",
+   "claim_ids": [
+    "c6"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "none",
+    "transition": "fade",
+    "ground": {
+     "y": 0.2,
+     "material": "rock",
+     "profile": [
+      [
+       -0.05,
+       0.27
+      ],
+      [
+       0.1,
+       0.24
+      ],
+      [
+       0.35,
+       0.12
+      ],
+      [
+       0.65,
+       0.08
+      ],
+      [
+       1.05,
+       0.15
+      ]
+     ]
+    },
+    "tunnels": [
+     {
+      "points": [
+       [
+        0.0,
+        0.27
+       ],
+       [
+        0.1,
+        0.36
+       ],
+       [
+        0.22,
+        0.5
+       ],
+       [
+        0.34,
+        0.46
+       ],
+       [
+        0.45,
+        0.39
+       ],
+       [
+        0.56,
+        0.45
+       ],
+       [
+        0.66,
+        0.52
+       ],
+       [
+        0.74,
+        0.47
+       ],
+       [
+        0.79,
+        0.415
+       ],
+       [
+        0.88,
+        0.405
+       ],
+       [
+        1.05,
+        0.405
+       ]
+      ],
+      "width": 100
+     }
+    ],
+    "water": {
+     "y": [
+      0.5,
+      0.45
+     ],
+     "inTunnelsOnly": true,
+     "x": [
+      0.45,
+      0.8
+     ],
+     "color": "#3a6a7a"
+    },
+    "actors": [
+     {
+      "character": "coach",
+      "pose": "sit",
+      "on_tunnel": 0,
+      "at": [
+       0.835,
+       0
+      ]
+     },
+     {
+      "character": "boys",
+      "pose": "huddle",
+      "on_tunnel": 0,
+      "at": [
+       0.81,
+       0
+      ]
+     },
+     {
+      "character": "boys",
+      "pose": "huddle",
+      "on_tunnel": 0,
+      "at": [
+       0.865,
+       0
+      ],
+      "scale": 0.94
+     },
+     {
+      "character": "boys",
+      "pose": "sit",
+      "on_tunnel": 0,
+      "at": [
+       0.9,
+       0
+      ],
+      "scale": 0.94
+     },
+     {
+      "character": "boys",
+      "pose": "look",
+      "on_tunnel": 0,
+      "at": [
+       0.79,
+       0
+      ],
+      "scale": 0.94,
+      "appear": 1.2
+     }
+    ],
+    "fx": [
+     {
+      "type": "spotlight",
+      "at": [
+       0.85,
+       0.39
+      ],
+      "radius": 0.12
+     },
+     {
+      "type": "darkness",
+      "intensity": 0.7
+     }
+    ],
+    "hud": [
+     {
+      "label": "Months to wait",
+      "from": 0,
+      "to": 4,
+      "unit": "",
+      "pos": "tl"
+     }
+    ],
+    "callouts": [
+     {
+      "text": "CAN'T SWIM",
+      "at": [
+       0.79,
+       0.37
+      ],
+      "side": "up",
+      "color": "#ff3b30",
+      "start": 2.0
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.72,
+      "y": 0.44,
+      "zoom": 1.7
+     },
+     "to": {
+      "x": 0.8,
+      "y": 0.41,
+      "zoom": 2.0
+     }
+    }
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "The dive out takes even experienced divers five hours, through gaps just thirty eight centimeters wide.",
+   "claim_ids": [
+    "c3"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "none",
+    "transition": "whip",
+    "ground": {
+     "y": 0.0,
+     "material": "rock"
+    },
+    "tunnels": [
+     {
+      "points": [
+       [
+        -0.05,
+        0.5
+       ],
+       [
+        0.25,
+        0.46
+       ],
+       [
+        0.5,
+        0.55
+       ],
+       [
+        0.75,
+        0.5
+       ],
+       [
+        1.05,
+        0.53
+       ]
+      ],
+      "width": 110
+     }
+    ],
+    "water": {
+     "y": 0.3,
+     "inTunnelsOnly": true,
+     "color": "#3a6a7a"
+    },
+    "actors": [
+     {
+      "character": "seal",
+      "pose": "dive",
+      "path": [
+       [
+        0.02,
+        0.49
+       ],
+       [
+        0.25,
+        0.47
+       ],
+       [
+        0.5,
+        0.55
+       ],
+       [
+        0.72,
+        0.505
+       ]
+      ],
+      "lamp": true
+     }
+    ],
+    "props": [
+     {
+      "type": "rope",
+      "at": [
+       0.0,
+       0.52
+      ],
+      "to": [
+       0.95,
+       0.54
+      ]
+     }
+    ],
+    "fx": [
+     {
+      "type": "darkness",
+      "intensity": 0.9
+     },
+     {
+      "type": "bubbles",
+      "at": [
+       0.45,
+       0.53
+      ]
+     }
+    ],
+    "hud": [
+     {
+      "label": "Hours to dive out",
+      "from": 0,
+      "to": 5,
+      "unit": "",
+      "pos": "tl"
+     }
+    ],
+    "callouts": [
+     {
+      "text": "38 CM",
+      "at": [
+       0.5,
+       0.52
+      ],
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 1.5
+     }
+    ],
+    "sounds": [
+     {
+      "type": "breathing",
+      "start": 0.2,
+      "gain": 0.7
+     }
+    ],
+    "camera": {
+     "follow": "seal",
+     "from": {
+      "x": 0.4,
+      "y": 0.5,
+      "zoom": 2.0
+     }
+    }
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "On July fifth, former Navy SEAL Saman Kunan dives in to place air tanks along the escape route.",
+   "claim_ids": [
+    "c7"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "none",
+    "transition": "fade",
+    "ground": {
+     "y": 0.0,
+     "material": "rock"
+    },
+    "tunnels": [
+     {
+      "points": [
+       [
+        -0.05,
+        0.48
+       ],
+       [
+        0.3,
+        0.52
+       ],
+       [
+        0.6,
+        0.47
+       ],
+       [
+        1.05,
+        0.51
+       ]
+      ],
+      "width": 150
+     }
+    ],
+    "water": {
+     "y": 0.3,
+     "inTunnelsOnly": true,
+     "color": "#3a6a7a"
+    },
+    "actors": [
+     {
+      "character": "saman",
+      "pose": "dive",
+      "path": [
+       [
+        0.0,
+        0.5
+       ],
+       [
+        0.3,
+        0.53
+       ],
+       [
+        0.62,
+        0.48
+       ]
+      ],
+      "lamp": true,
+      "tank": true,
+      "label": "Saman Kunan, 37"
+     }
+    ],
+    "props": [
+     {
+      "type": "tank",
+      "at": [
+       0.22,
+       0.55
+      ],
+      "appear": 1.2
+     },
+     {
+      "type": "tank",
+      "at": [
+       0.42,
+       0.53
+      ],
+      "appear": 2.6
+     },
+     {
+      "type": "rope",
+      "at": [
+       0.0,
+       0.53
+      ],
+      "to": [
+       1.0,
+       0.53
+      ]
+     }
+    ],
+    "fx": [
+     {
+      "type": "darkness",
+      "intensity": 0.85
+     },
+     {
+      "type": "bubbles",
+      "at": [
+       0.3,
+       0.5
+      ]
+     }
+    ],
+    "camera": {
+     "follow": "saman",
+     "from": {
+      "x": 0.35,
+      "y": 0.5,
+      "zoom": 1.9
+     }
+    }
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "On his way back, his own air runs out. His dive buddy tries to save him. Saman never wakes up.",
+   "claim_ids": [
+    "c8"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "none",
+    "transition": "fade",
+    "tint": "#0d1a2a",
+    "ground": {
+     "y": 0.0,
+     "material": "rock"
+    },
+    "tunnels": [
+     {
+      "points": [
+       [
+        -0.05,
+        0.48
+       ],
+       [
+        0.3,
+        0.52
+       ],
+       [
+        0.6,
+        0.47
+       ],
+       [
+        1.05,
+        0.51
+       ]
+      ],
+      "width": 150
+     }
+    ],
+    "water": {
+     "y": 0.3,
+     "inTunnelsOnly": true,
+     "color": "#2c5563"
+    },
+    "actors": [
+     {
+      "character": "saman",
+      "pose": "float",
+      "path": [
+       [
+        0.62,
+        0.5
+       ],
+       [
+        0.45,
+        0.51
+       ]
+      ],
+      "lamp": true,
+      "snap": false
+     },
+     {
+      "character": "seal",
+      "pose": "swim",
+      "path": [
+       [
+        0.7,
+        0.5
+       ],
+       [
+        0.53,
+        0.51
+       ]
+      ],
+      "lamp": true,
+      "label": "Dive buddy",
+      "snap": false
+     }
+    ],
+    "fx": [
+     {
+      "type": "darkness",
+      "intensity": 0.85
+     },
+     {
+      "type": "bubbles",
+      "at": [
+       0.58,
+       0.49
+      ]
+     },
+     {
+      "type": "underwater"
+     }
+    ],
+    "sounds": [
+     {
+      "type": "heartbeat",
+      "start": 0.3,
+      "end": 4.5,
+      "gain": 0.6
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.6,
+      "y": 0.5,
+      "zoom": 2.0
+     },
+     "to": {
+      "x": 0.52,
+      "y": 0.5,
+      "zoom": 2.3
+     }
+    }
+   }
+  },
+  {
+   "id": "s9",
+   "narration": "Saman dies on July sixth. And heavy rain is forecast for July eighth.",
+   "claim_ids": [
+    "c8",
+    "c9"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "storm",
+    "transition": "fade",
+    "ground": {
+     "y": 0.62,
+     "material": "earth",
+     "profile": [
+      [
+       -0.05,
+       0.66
+      ],
+      [
+       0.3,
+       0.62
+      ],
+      [
+       0.6,
+       0.6
+      ],
+      [
+       0.8,
+       0.42
+      ],
+      [
+       1.05,
+       0.3
+      ]
+     ]
+    },
+    "shapes": [
+     {
+      "material": "#0b0c0e",
+      "points": [
+       [
+        0.78,
+        0.6
+       ],
+       [
+        0.84,
+        0.49
+       ],
+       [
+        0.92,
+        0.47
+       ],
+       [
+        0.95,
+        0.6
+       ]
+      ]
+     }
+    ],
+    "props": [
+     {
+      "type": "tent",
+      "at": [
+       0.18,
+       0.65
+      ]
+     },
+     {
+      "type": "tent",
+      "at": [
+       0.36,
+       0.63
+      ],
+      "color": "#2e6da4"
+     },
+     {
+      "type": "flag",
+      "at": [
+       0.5,
+       0.62
+      ]
+     },
+     {
+      "type": "pine",
+      "at": [
+       0.9,
+       0.36
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "character": "rescuer",
+      "pose": "run",
+      "path": [
+       [
+        0.1,
+        0.65
+       ],
+       [
+        0.6,
+        0.62
+       ]
+      ],
+      "crowd": 2,
+      "spread": 0.04
+     },
+     {
+      "character": "rescuer",
+      "pose": "look",
+      "at": [
+       0.7,
+       0.6
+      ]
+     }
+    ],
+    "fx": [
+     {
+      "type": "rain",
+      "intensity": 1.5
+     },
+     {
+      "type": "fog"
+     }
+    ],
+    "callouts": [
+     {
+      "text": "RAIN: JULY 8",
+      "at": [
+       0.6,
+       0.45
+      ],
+      "side": "up",
+      "color": "#ff3b30",
+      "start": 1.8
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.45,
+      "y": 0.56,
+      "zoom": 1.3
+     },
+     "to": {
+      "x": 0.62,
+      "y": 0.53,
+      "zoom": 1.5
+     }
+    },
+    "sounds": [
+     {
+      "type": "thunder",
+      "start": 0.8,
+      "gain": 0.8
+     },
+     {
+      "type": "rain",
+      "start": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "s10",
+   "narration": "So how do you get thirteen people out through water that just killed a trained diver? Follow for part three.",
+   "claim_ids": [
+    "c1",
+    "c8"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "storm",
+    "transition": "zoom",
+    "ground": {
+     "y": 0.2,
+     "material": "rock",
+     "profile": [
+      [
+       -0.05,
+       0.27
+      ],
+      [
+       0.1,
+       0.24
+      ],
+      [
+       0.35,
+       0.12
+      ],
+      [
+       0.65,
+       0.08
+      ],
+      [
+       1.05,
+       0.15
+      ]
+     ]
+    },
+    "tunnels": [
+     {
+      "points": [
+       [
+        0.0,
+        0.27
+       ],
+       [
+        0.1,
+        0.36
+       ],
+       [
+        0.22,
+        0.5
+       ],
+       [
+        0.34,
+        0.46
+       ],
+       [
+        0.45,
+        0.39
+       ],
+       [
+        0.56,
+        0.45
+       ],
+       [
+        0.66,
+        0.52
+       ],
+       [
+        0.74,
+        0.47
+       ],
+       [
+        0.79,
+        0.415
+       ],
+       [
+        0.88,
+        0.405
+       ],
+       [
+        1.05,
+        0.405
+       ]
+      ],
+      "width": 100
+     }
+    ],
+    "water": {
+     "y": [
+      0.5,
+      0.43
+     ],
+     "inTunnelsOnly": true,
+     "x": [
+      0.0,
+      0.8
+     ],
+     "color": "#5a6a52"
+    },
+    "actors": [
+     {
+      "character": "coach",
+      "pose": "sit",
+      "on_tunnel": 0,
+      "at": [
+       0.835,
+       0
+      ]
+     },
+     {
+      "character": "boys",
+      "pose": "huddle",
+      "on_tunnel": 0,
+      "at": [
+       0.81,
+       0
+      ]
+     },
+     {
+      "character": "boys",
+      "pose": "huddle",
+      "on_tunnel": 0,
+      "at": [
+       0.865,
+       0
+      ],
+      "scale": 0.94
+     },
+     {
+      "character": "boys",
+      "pose": "sit",
+      "on_tunnel": 0,
+      "at": [
+       0.9,
+       0
+      ],
+      "scale": 0.94
+     },
+     {
+      "character": "seal",
+      "pose": "stand",
+      "on_tunnel": 0,
+      "at": [
+       0.95,
+       0
+      ],
+      "lamp": true
+     }
+    ],
+    "fx": [
+     {
+      "type": "spotlight",
+      "at": [
+       0.86,
+       0.39
+      ],
+      "radius": 0.12
+     },
+     {
+      "type": "shake",
+      "start": 2.5,
+      "end": 3.5,
+      "intensity": 0.4
+     }
+    ],
+    "callouts": [
+     {
+      "text": "13 STILL INSIDE",
+      "at": [
+       0.86,
+       0.35
+      ],
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 1.0
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.5,
+      "y": 0.38,
+      "zoom": 1.15
+     },
+     "to": {
+      "x": 0.8,
+      "y": 0.41,
+      "zoom": 1.9
+     }
+    },
+    "sounds": [
+     {
+      "type": "rushing_water",
+      "start": 0.3,
+      "gain": 0.8
+     },
+     {
+      "type": "thunder",
+      "start": 2.5,
+      "gain": 0.6
+     }
+    ]
+   }
+  }
+ ],
+ "metadata": {
+  "youtube_title": "Why Finding 13 Boys Alive Didn't End the Cave Rescue (Part 2)",
+  "hashtags": [
+   "#ThamLuang",
+   "#CaveRescue",
+   "#SurvivalStory"
+  ]
+ }
+}

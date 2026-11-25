@@ -25,14 +25,23 @@
    "status": "published",
    "note": "vídeo de prueba pedido por Luis (24-11-2026); v2 con ritmo de Short: 51,5 s, QA OK, movimiento 96,9%",
    "published": "2026-11-24 22:45 Madrid (Buffer, publicar ya: Instagram, TikTok, YouTube)"
+  },
+  {
+   "id": "2026-11-25-tham-luang-cave-02-en",
+   "case": "Tham Luang cave rescue (2018)",
+   "pillar": "survival",
+   "part": 2,
+   "parts": 3,
+   "status": "queued",
+   "note": "9:00 25-11-2026; sin informe oficial (rescate, no accidente investigado): Wikipedia con referencias + CNN, NBC, Live Science"
   }
  ],
  "series_pending": [
   {
    "case": "Tham Luang cave rescue (2018)",
-   "next_part": 2,
+   "next_part": 3,
    "parts": 3,
-   "notes": "P2: el plan de rescate y la muerte del buzo Saman Kunan; P3: la evacuación 8–10 de julio."
+   "notes": "P3: la evacuación 8–10 de julio (sedación, 18 buzos, los 13 fuera; el doctor y los SEALs salen al final)."
   }
  ]
 }
