@@ -78,8 +78,8 @@
    "part": 1,
    "parts": 1,
    "style": "infographic",
-   "status": "drafted",
-   "note": "Primer episodio del estilo infografía (25-11-2026), escrito y revisado en vista previa local; sin render ni ficha de publicación todavía. Lo usa la siguiente producción de pilar air (o antes si Luis lo pide)."
+   "status": "rendered",
+   "note": "Primer episodio del estilo infografía (25-11-2026), escrito y revisado en vista previa local; sin render ni ficha de publicación todavía. Lo usa la siguiente producción de pilar air (o antes si Luis lo pide). Renderizado el 25-11-2026 a petición de Luis («genera un vídeo»): 75,8 s, QA OK, voz Gemini, alineación forzada 0,996, −14,2 LUFS. Falta la ficha de publicación (episodes/releases)."
   }
  ],
  "series_pending": []
