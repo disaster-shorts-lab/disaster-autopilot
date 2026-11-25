@@ -24,12 +24,19 @@ Objetivo: 2 vídeos/día al inicio, 3/día cuando el motor sea estable. Sin audi
 ## Marca (24-11-2026)
 - Nombre: **Mayday Atlas**. Google: mayday.atlas.files@gmail.com. YouTube: @MaydayAtlasHQ. TikTok: @mayday.atlas. Instagram: @mayday.atlas.
 
+## Dos estilos (norma de Luis, 25-11-2026): se alternan según la historia
+- `cutaway` (corte transversal con personajes) y `infographic` (gráficos planos + titular cinético cada 2–3 s, `kind: "info"`,
+  `cutaway/render/src/InfoScene.tsx`). Cada episodio lleva `"style"`; criterio en EPISODE_FORMAT.md («Qué estilo elegir»).
+  Registrar `style` en `_produced.json` y no repetir el mismo dos veces seguidas si el caso encaja con ambos.
+
 ## Motor de producción (24-11-2026): `cutaway/` — corte transversal 2D
 - **Este es el motor del canal.** `video_engine/` queda como biblioteca heredada (voz, música, alineación Whisper) y no se usa para producir.
 - Episodios: `episodes/<id>.json` (formato y recetas en `cutaway/EPISODE_FORMAT.md`; nombres válidos en `cutaway/spec.json`).
 - Flujo: validar → voz Gemini (respaldo Kokoro) en una sola llamada → tiempos por palabra con Whisper → `cutaway/render` (Remotion, SVG,
   sin WebGL) → música sintetizada + mezcla −14 LUFS → QA (`cutaway/engine/qa.py`) → `final.mp4`, `contact.jpg`, `manifest.json`.
 - Vista previa barata antes de gastar Actions: `python -m cutaway.engine.preview episodes/<id>.json` (mirar `sheet.jpg`).
+  En la nube sin acceso a remotion.media: `REMOTION_BROWSER_EXECUTABLE=/usr/bin/google-chrome`. En infografía el control de movimiento
+  da valores parecidos al Short de referencia (~40 % de fotogramas con movimiento local): es propio del estilo, no un fallo.
 - `.github/workflows/cutaway-render.yml` es solo manual (Run workflow con la ruta del episodio) y solo cuando Luis lo autoriza; salida en la rama `renders`, `cutaway_out/<id>/`.
 - Pruebas: `python -m pytest cutaway/tests -q` (validan todos los episodios y que spec.json y el renderizador coincidan).
 - Al añadir pose/vehículo/objeto/efecto: dibujarlo en `cutaway/render/src`, añadirlo a `spec.json` y a EPISODE_FORMAT.md.

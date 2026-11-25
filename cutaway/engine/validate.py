@@ -182,6 +182,125 @@ def _card(v: dict, where: str, errs: list[str]) -> None:
         errs.append(f"{where}: máximo 5 items")
 
 
+def _norm(w: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", w.lower())
+
+
+def beat_word_indices(narration: str, beats: list[dict]) -> list[int | None]:
+    """Índice de palabra (dentro de la escena) donde arranca cada beat de una escena info; None si `on` no aparece.
+    Se busca en orden: cada beat a partir de la palabra siguiente al anterior. El primer beat siempre es 0."""
+    ws = [_norm(w) for w in words(narration)]
+    out: list[int | None] = []
+    pos = 0
+    for k, b in enumerate(beats):
+        if k == 0:
+            out.append(0)
+            continue
+        target = [_norm(w) for w in words(str(b.get("on") or ""))]
+        found = None
+        if target:
+            for j in range(pos, len(ws) - len(target) + 1):
+                if ws[j:j + len(target)] == target:
+                    found = j
+                    break
+        out.append(found)
+        if found is not None:
+            pos = found + 1
+    return out
+
+
+def _info_graphic(g: dict, where: str, errs: list[str]) -> None:
+    t = g.get("type")
+    if t not in SPEC["info_graphics"]:
+        errs.append(f"{where}.type '{t}' no existe ({', '.join(SPEC['info_graphics'])})")
+        return
+    for k in ("tone", "unit_tone", "b_tone"):
+        if k in g and g[k] not in SPEC["info_tones"]:
+            errs.append(f"{where}.{k} '{g[k]}' no existe ({', '.join(SPEC['info_tones'])})")
+    if t == "vehicle":
+        if g.get("vehicle") not in SPEC["vehicles"]:
+            errs.append(f"{where}.vehicle '{g.get('vehicle')}' no existe")
+        if g.get("motion", "still") not in SPEC["info_motions"]:
+            errs.append(f"{where}.motion '{g.get('motion')}' no existe ({', '.join(SPEC['info_motions'])})")
+    elif t == "map":
+        bb = g.get("bbox")
+        if not (isinstance(bb, list) and len(bb) == 4 and bb[0] < bb[2] and bb[1] < bb[3]):
+            errs.append(f"{where}.bbox obligatorio: [lon0, lat0, lon1, lat1] con lon0<lon1 y lat0<lat1")
+        for i, r in enumerate(g.get("routes") or ([g["route"]] if g.get("route") else [])):
+            if len(r.get("coords") or []) < 2:
+                errs.append(f"{where}.routes[{i}] necesita al menos 2 coordenadas")
+        for i, p in enumerate(g.get("points") or []):
+            if not (-180 <= p.get("lon", 999) <= 180 and -90 <= p.get("lat", 999) <= 90):
+                errs.append(f"{where}.points[{i}] lon/lat fuera de rango")
+    elif t == "icons":
+        n = g.get("n")
+        if not (isinstance(n, int) and 1 <= n <= 400):
+            errs.append(f"{where}.n debe ser un entero entre 1 y 400")
+        if g.get("icon", "person") not in SPEC["info_icons"]:
+            errs.append(f"{where}.icon '{g.get('icon')}' no existe ({', '.join(SPEC['info_icons'])})")
+        if isinstance(n, int) and not 0 <= int(g.get("filled", n)) + int(g.get("lost", 0)) <= n + int(g.get("lost", 0)):
+            errs.append(f"{where}: filled fuera de rango")
+    elif t == "counter":
+        if not isinstance(g.get("to"), (int, float)):
+            errs.append(f"{where}.to (número) obligatorio")
+    elif t == "versus":
+        if not g.get("a") or not g.get("b"):
+            errs.append(f"{where}: versus necesita a (rumor/creencia) y b (lo que pasó)")
+    elif t == "timeline":
+        its = g.get("items") or []
+        if not 1 <= len(its) <= 5:
+            errs.append(f"{where}.items: entre 1 y 5")
+    elif t == "section":
+        ls = g.get("layers") or []
+        if not 1 <= len(ls) <= 5:
+            errs.append(f"{where}.layers: entre 1 y 5")
+        for i, l in enumerate(ls):
+            if l.get("material") not in SPEC["info_layers"] and not re.match(r"^#[0-9a-fA-F]{6}$", str(l.get("color", ""))):
+                errs.append(f"{where}.layers[{i}]: material ({', '.join(SPEC['info_layers'])}) o color #RRGGBB")
+
+
+def _info(v: dict, narration: str, where: str, errs: list[str]) -> None:
+    beats = v.get("beats")
+    if not isinstance(beats, list) or not beats:
+        errs.append(f"{where}.beats: lista obligatoria (al menos 1 beat)")
+        return
+    if len(beats) > LIM["info_max_beats"]:
+        errs.append(f"{where}: máximo {LIM['info_max_beats']} beats por escena")
+    for k in ("bg",):
+        if k in v and v[k] not in SPEC["info_backgrounds"]:
+            errs.append(f"{where}.bg '{v[k]}' no existe ({', '.join(SPEC['info_backgrounds'])})")
+    if len(str(v.get("tag", ""))) > LIM["info_tag_chars"]:
+        errs.append(f"{where}.tag supera {LIM['info_tag_chars']} caracteres")
+    idx = beat_word_indices(narration, beats)
+    n = len(words(narration))
+    marks = [i for i in idx if i is not None] + [n]
+    for k, b in enumerate(beats):
+        w = f"{where}.beats[{k}]"
+        if k > 0 and idx[k] is None:
+            errs.append(f"{w}.on '{b.get('on')}' no aparece en la narración de la escena después del beat anterior")
+        if not (b.get("head") or b.get("hi") or b.get("pre")):
+            errs.append(f"{w}: necesita head (o hi/pre): el titular cuenta la historia")
+        for f, lim in (("head", "info_head_chars"), ("hi", "info_head_chars"), ("pre", "info_head_chars"), ("sub", "info_sub_chars"), ("note", "info_sub_chars"), ("tag", "info_tag_chars")):
+            if len(str(b.get(f) or "")) > LIM[lim]:
+                errs.append(f"{w}.{f} supera {LIM[lim]} caracteres")
+        for f in ("tone", "hi_tone", "note_tone"):
+            if f in b and b[f] not in SPEC["info_tones"]:
+                errs.append(f"{w}.{f} '{b[f]}' no existe ({', '.join(SPEC['info_tones'])})")
+        if "bg" in b and b["bg"] not in SPEC["info_backgrounds"]:
+            errs.append(f"{w}.bg '{b['bg']}' no existe")
+        g = b.get("graphic")
+        for j, gg in enumerate(g if isinstance(g, list) else ([g] if g else [])):
+            _info_graphic(gg, f"{w}.graphic" + (f"[{j}]" if isinstance(g, list) else ""), errs)
+    if beats and beats[0].get("graphic") is None and "graphic" not in beats[0]:
+        pass   # un titular solo sobre fondo es válido
+    # ritmo de la referencia: el titular cambia cada 2–3 s → como mucho ~14 palabras entre cambios
+    good = [i for i in idx if i is not None]
+    for a, b in zip(good, good[1:] + [n]):
+        if b - a > LIM["info_beat_words"]:
+            errs.append(f"{where}: {b - a} palabras sin cambiar de titular (máximo {LIM['info_beat_words']}; añade un beat)")
+            break
+
+
 def _common(v: dict, where: str, errs: list[str]) -> None:
     """Transición y sonidos explícitos (cualquier tipo de escena)."""
     if v.get("transition", "fade") not in SPEC["transitions"]:
@@ -216,6 +335,13 @@ def validate(ep: dict) -> list[str]:
     # Norma de Luis (25-11-2026): un vídeo = 1 parte; como mucho 2 si la historia lo merece de verdad.
     if str(ep["episode_id"])[:10] >= "2026-11-26" and int(ep.get("parts") or 1) > 2:
         errs.append("parts: como mucho 2 partes por caso (norma de 25-11-2026)")
+    style = ep.get("style", "cutaway")
+    if style not in SPEC["episode_styles"]:
+        errs.append(f"style '{style}' no existe ({', '.join(SPEC['episode_styles'])})")
+    elif style == "infographic":
+        kinds = [(s.get("visual") or {}).get("kind") for s in ep["scenes"]]
+        if sum(k == "info" for k in kinds) < 0.6 * len(kinds):
+            errs.append("style infographic: al menos el 60 % de las escenas deben ser kind info")
     if ep.get("music", "dread") not in SPEC["music"]:
         errs.append(f"music '{ep.get('music')}' no existe ({', '.join(SPEC['music'])})")
     src = {s.get("id") for s in ep["sources"]}
@@ -272,6 +398,8 @@ def validate(ep: dict) -> list[str]:
             _world(v, f"{where}.visual", chars, errs)
         elif kind == "map":
             _map(v, f"{where}.visual", errs)
+        elif kind == "info":
+            _info(v, s.get("narration", ""), f"{where}.visual", errs)
         else:
             _card(v, f"{where}.visual", errs)
         _common(v, f"{where}.visual", errs)

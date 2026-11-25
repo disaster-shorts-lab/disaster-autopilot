@@ -320,6 +320,9 @@ def scene_layers(v: dict) -> dict:
     if kind == "card":
         L["events"].append(("hit", 0.15, 0.55))
         return L
+    if kind == "info":
+        L["beds"].append(("wind", 0.06))
+        return L
     if kind != "world":
         return L
     fx = {f.get("type"): f for f in v.get("fx", [])}
@@ -467,6 +470,18 @@ def build(scenes: list[dict], fps: int, duration: float, lead: float = 0.0) -> n
                 _place(buf, rubble(si * 7 + int(at * 10)), start + at, gain)
             elif name == "hit":
                 _place(buf, hit(si), start + at, gain)
+        if v.get("kind") == "info":   # cada cambio de titular: barrido suave; golpes en tonos de alarma y en impactos
+            for k, b in enumerate(v.get("beats") or []):
+                at = float(b.get("at", 0.0))
+                if k > 0:
+                    _place(buf, whoosh(si * 13 + k, 0.35), start + max(0.0, at - 0.06), 0.2, pan=0.15 * (k % 3 - 1))
+                if b.get("tone") == "red" or b.get("shake") or b.get("flash"):
+                    _place(buf, hit(si * 17 + k), start + at, 0.45)
+                for g in (b.get("graphic") if isinstance(b.get("graphic"), list) else [b.get("graphic")] if b.get("graphic") else []):
+                    if g.get("type") == "vehicle" and g.get("motion") in ("land", "crash"):
+                        _place(buf, hit(si * 19 + k), start + at + (1.87 if g["motion"] == "land" else 1.5), 0.6 if g["motion"] == "crash" else 0.4)
+                    if g.get("type") == "map" and (g.get("points") or g.get("routes") or g.get("route")):
+                        _place(buf, pin_drop(si * 23 + k), start + at + 0.25, 0.3)
         if v.get("kind") == "map":
             pts = v.get("points", [])
             for i in range(len(pts)):

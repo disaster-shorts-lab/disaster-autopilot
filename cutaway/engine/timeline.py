@@ -1,7 +1,9 @@
 """Del audio narrado a la línea de tiempo: cada escena dura lo que tarda su narración; subtítulos por palabra."""
 from __future__ import annotations
 
-from .validate import words
+import copy
+
+from .validate import beat_word_indices, words
 
 LEAD_S = 0.25        # silencio antes de la primera palabra
 TAIL_S = 0.9         # respiro tras la última palabra
@@ -34,7 +36,7 @@ def build(ep: dict, timed: list[tuple[float, float, str]], fps: int = 30) -> dic
         for (a, b, _w), raw in zip(timed[idx:idx + c], words(s["narration"])):
             ws.append({"w": raw, "s": round((a + LEAD_S) * fps), "e": max(round((b + LEAD_S) * fps), round((a + LEAD_S) * fps) + 2)})
         idx += c
-        scenes.append({"id": s["id"], "start": frames[i], "frames": max(1, frames[i + 1] - frames[i]), "visual": s["visual"], "words": ws})
+        scenes.append({"id": s["id"], "start": frames[i], "frames": max(1, frames[i + 1] - frames[i]), "visual": resolve_beats(s, ws, frames[i], fps), "words": ws})
     return {"scenes": scenes, "total_frames": frames[-1], "duration_s": frames[-1] / fps, "cuts_s": [f / fps for f in frames[1:-1]]}
 
 
@@ -48,3 +50,22 @@ def proportional(text_words: list[str], duration: float) -> list[tuple[float, fl
         out.append((t, t + d * 0.92, w))
         t += d
     return out
+
+
+def resolve_beats(scene: dict, ws: list[dict], start: int, fps: int) -> dict:
+    """Escenas info: cada beat recibe `at` (s desde el inicio de la escena) = cuando la voz dice su palabra `on`."""
+    v = scene["visual"]
+    if v.get("kind") != "info":
+        return v
+    v = copy.deepcopy(v)
+    idx = beat_word_indices(scene["narration"], v["beats"])
+    last = 0.0
+    for k, (b, j) in enumerate(zip(v["beats"], idx)):
+        if k == 0:
+            b["at"] = 0.0
+            continue
+        if j is None or j >= len(ws):
+            raise ValueError(f"escena {scene['id']}: beat {k} sin palabra '{b.get('on')}'")
+        b["at"] = round(max(last + 0.6, (ws[j]["s"] - start) / fps - 0.1), 3)
+        last = b["at"]
+    return v

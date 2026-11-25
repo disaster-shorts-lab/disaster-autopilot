@@ -239,3 +239,48 @@ El motor genera solo la pista de efectos (`cutaway/engine/sfx.py`, sin muestras 
   (entrada 0,32 s) y nunca se congela en el tope de zoom; fondo lejano con paralaje (nubes y dos cordilleras tras el suelo); ondas que
   corren por toda el agua (también en sifones); fondo de las tarjetas que se desliza tras los datos; motas de cueva y rocas de primer plano
   más vivas; personas quietas que respiran, miran alrededor y mueven los brazos (`idle: false` en un actor lo quita; quien yace nunca se mueve).
+
+## Segundo estilo: infografía (`"style": "infographic"`, 25-11-2026)
+Pedido por Luis a partir de un Short de referencia (explicativo de mapas y datos): gráficos planos, titular cinético que cambia
+cada 2–3 s y paleta fija (marino/pizarra, **amarillo** = clave, **rojo** = peligro, **azul hielo** = frío/agua). Convive con el corte
+transversal: **cada caso elige su estilo según la historia** (ver «Qué estilo elegir»). Renderizador: `cutaway/render/src/InfoScene.tsx`.
+
+**Episodio**: `"style": "infographic"` → al menos el 60 % de las escenas `kind: "info"` (se pueden mezclar `map`/`card`/`world`).
+Sin tarjeta de título (el primer titular es el gancho; `"title_card": true` la recupera). Sin subtítulos karaoke en escenas info:
+el titular ya cuenta la historia. `characters` puede ser `[]`.
+
+**Escena** `visual.kind = "info"`: `{bg?, ground?, tag?, transition?, beats: [...]}` (máx. 8 beats).
+- `bg`: `navy` (defecto), `slate` (cielo gris, para vehículos), `night` (estrellas), `dark`, `ice`, `dusk`. `ground: true` = suelo negro de arena.
+- Cada **beat**: `{on, tag?, pre?, head, hi?, tone?, hi_tone?, sub?, note?, graphic?, bg?, ground?, flash?, shake?}`.
+  - `on`: palabra(s) de la narración de esa escena que lo disparan (en orden; el primer beat empieza a 0). El motor pone `at`.
+  - Texto: `pre` (línea pequeña encima) · `head` (grande, color `tone`, blanco por defecto) · `hi` (grande, color `hi_tone`, amarillo
+    por defecto) · `sub`/`note` abajo. ≤28 caracteres por campo de titular, ≤32 en `sub`/`note`, `tag` (pastilla amarilla) ≤16.
+  - Tonos: `white`, `yellow`, `red`, `ice`, `green`, `grey`.
+  - **Ritmo**: como mucho 11 palabras de narración sin cambiar de titular (el validador lo exige).
+  - `graphic` persiste hasta que otro beat lo cambia; `null` lo quita; puede ser una lista (capas).
+- **Gráficos** (`graphic.type`):
+  - `vehicle`: `{vehicle (cualquiera de spec.vehicles), motion: still|fly|land|crash|hover|drift|sink|wreck, x?, y?, scale?, flip?, damaged?}`.
+    Silueta plana clara; `land`/`crash` levantan polvo y suenan al tocar suelo; `damaged`/`wreck` echan humo.
+  - `map`: `{bbox (obligatorio), points: [{lon, lat, label, tone, side: right|left|up|down, size}], routes: [{coords, tone, dashed,
+    draw (false = ya dibujada), seconds, icon: plane|dot|none}], labels: [{lon, lat, text}], highlight: [países], zoom?, focus?}`.
+    Solo fronteras de países (no hay estados/provincias): para lugares dentro de un país, usar puntos y etiquetas. Rutas solo si
+    están documentadas; si no, puntos.
+  - `icons`: `{icon: person|plane|engine|ship|house|drop|square|train|car, n (1–400), filled, lost, tone, label}` — fracciones
+    («7/7 survived», «0/3 systems») y escalas (n grande = cuadrícula, p. ej. 296 personas). `lost` = últimos n en rojo con aspa.
+  - `counter`: `{from, to, unit, decimals, tone, seconds}` — cifra que cuenta (velocidades, caudales, metros).
+  - `versus`: `{a_label, a, b_label, b, b_tone, reveal}` — creencia/rumor frente a lo que pasó; con `reveal: true` aparece `b`
+    y se tacha `a` (dos beats seguidos: primero sin reveal, luego con reveal).
+  - `timeline`: `{items: [{date, label, tone}]}` (≤5) — repetir la lista añadiendo un item por beat: los ya vistos no se reaniman.
+  - `section`: corte del terreno `{layers: [{material: ice|snow|rock|earth|sand|water|sea|magma|air|mud|coal, label, h}], ridge?,
+    marker: {layer, to_layer, label}, pool: {layer, depth 0–1, label}}` — volcán bajo hielo, profundidad de una mina, etc.
+- Sonido automático: barrido suave en cada cambio de titular, golpe en beats `red`/`shake`/`flash`, impacto al aterrizar o estrellarse
+  y «pin» al aparecer puntos del mapa. `visual.sounds` funciona igual que en las demás escenas.
+- Ejemplo completo: `episodes/2026-11-26-united-232-01-en.json`.
+
+### Qué estilo elegir (norma de Luis, 25-11-2026: alternar según la historia)
+- **Infografía** cuando la historia se cuenta mejor con **datos, mapas y causas**: rutas y desvíos, cifras que impresionan
+  (velocidades, caudales, víctimas/supervivientes), cadenas de fallos técnicos, rumor frente a causa real, «qué queda hoy»,
+  ingeniería (puentes, presas, motores). Típico de AIRE (fallo técnico), TIERRA y GUERRA FRÍA.
+- **Corte transversal** cuando la historia es de **personas dentro de un espacio**: cuevas, minas, barcos que se hunden con gente
+  dentro, atrapados, rescates, supervivencia en montaña/selva/desierto. Típico de SUPERVIVENCIA y MAR.
+- Si encaja con los dos, alternar con el vídeo anterior (`style` en `_produced.json`) para que el canal no repita formato dos veces seguidas.

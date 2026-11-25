@@ -145,7 +145,21 @@ export interface CardVisual {
   background?: Material | string;
 }
 
-export type Visual = WorldVisual | MapVisual | CardVisual;
+export type InfoTone = "white" | "yellow" | "red" | "ice" | "green" | "grey";
+export type InfoBg = "navy" | "slate" | "night" | "dark" | "ice" | "dusk";
+/** Gráfico del estilo infografía (InfoScene.tsx). Campos según `type`; ver EPISODE_FORMAT.md. */
+export interface InfoGraphic { type: "vehicle" | "map" | "icons" | "counter" | "versus" | "timeline" | "section"; [k: string]: unknown }
+export interface InfoBeat {
+  on?: string;                             // palabra(s) de la narración que disparan el beat (la resuelve timeline.py)
+  at?: number;                             // segundos desde el inicio de la escena (los rellena timeline.py)
+  tag?: string; pre?: string; head?: string; hi?: string; tone?: InfoTone; hi_tone?: InfoTone;
+  sub?: string; note?: string; note_tone?: InfoTone;
+  graphic?: InfoGraphic | InfoGraphic[] | null;   // undefined = hereda el anterior; null = sin gráfico
+  bg?: InfoBg; ground?: boolean; flash?: boolean; shake?: boolean;
+}
+export interface InfoVisual { kind: "info"; bg?: InfoBg; ground?: boolean; tag?: string; beats: InfoBeat[]; transition?: string }
+
+export type Visual = WorldVisual | MapVisual | CardVisual | InfoVisual;
 
 export interface CaptionWord { w: string; s: number; e: number }   // frames absolutos del episodio
 

@@ -4,6 +4,7 @@ import { AbsoluteFill, Sequence, continueRender, delayRender, staticFile, useCur
 import { noise2D } from "@remotion/noise";
 import { Card } from "./Card";
 import { MapScene } from "./MapScene";
+import { InfoScene } from "./InfoScene";
 import { World } from "./World";
 import { TexDefs } from "./Textures";
 import { CaptionWord, EpisodeProps, Hud, SceneProps } from "./types";
@@ -36,7 +37,7 @@ function chunks(words: CaptionWord[]): CaptionWord[][] {
 
 const Captions: React.FC<{ scenes: SceneProps[] }> = ({ scenes }) => {
   const frame = useCurrentFrame();
-  const all = scenes.flatMap((s) => chunks(s.words));
+  const all = scenes.filter((s) => s.visual.kind !== "info").flatMap((s) => chunks(s.words));   // en infografía el titular ya cuenta la historia
   const cur = all.find((c) => frame >= c[0].s && frame <= c[c.length - 1].e + 4);
   if (!cur) return null;
   const pop = EASE.out(clamp((frame - cur[0].s) / 4));
@@ -95,7 +96,8 @@ const SceneBody: React.FC<{ s: SceneProps; p: EpisodeProps; first: boolean }> = 
     <AbsoluteFill style={{ opacity, transform, filter: blur }}>
       {tr === "flash" && frame < 8 ? <AbsoluteFill style={{ background: "#fff", opacity: 1 - frame / 8, zIndex: 5 }} /> : null}
       {v.kind === "world" ? <World v={v} t={t} dur={dur} uid={s.id} chars={p.characters} /> : null}
-      {v.kind !== "world" ? <AbsoluteFill style={{ transform: drift(t, dur, s.id) }}>
+      {v.kind === "info" ? <InfoScene v={v} t={t} dur={dur} uid={s.id} /> : null}
+      {v.kind === "map" || v.kind === "card" ? <AbsoluteFill style={{ transform: drift(t, dur, s.id) }}>
         {v.kind === "map" ? <MapScene v={v} t={t} dur={dur} /> : null}
         {v.kind === "card" ? <Card v={v} t={t} dur={dur} uid={s.id} /> : null}
       </AbsoluteFill> : null}

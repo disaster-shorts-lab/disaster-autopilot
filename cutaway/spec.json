@@ -2,7 +2,8 @@
  "visual_kinds": [
   "world",
   "map",
-  "card"
+  "card",
+  "info"
  ],
  "skies": [
   "day",
@@ -234,7 +235,12 @@
   "max_scene_words": 40,
   "max_scenes": 16,
   "card_label_chars": 30,
-  "callout_chars": 22
+  "callout_chars": 22,
+  "info_max_beats": 8,
+  "info_beat_words": 11,
+  "info_head_chars": 28,
+  "info_tag_chars": 16,
+  "info_sub_chars": 32
  },
  "gear": [
   "none",
@@ -331,5 +337,68 @@
   "zoom",
   "flash",
   "slide"
+ ],
+ "episode_styles": [
+  "cutaway",
+  "infographic"
+ ],
+ "info_graphics": [
+  "vehicle",
+  "map",
+  "icons",
+  "counter",
+  "versus",
+  "timeline",
+  "section"
+ ],
+ "info_backgrounds": [
+  "navy",
+  "slate",
+  "night",
+  "dark",
+  "ice",
+  "dusk"
+ ],
+ "info_tones": [
+  "white",
+  "yellow",
+  "red",
+  "ice",
+  "green",
+  "grey"
+ ],
+ "info_icons": [
+  "person",
+  "plane",
+  "engine",
+  "ship",
+  "house",
+  "drop",
+  "square",
+  "train",
+  "car"
+ ],
+ "info_motions": [
+  "still",
+  "fly",
+  "land",
+  "crash",
+  "hover",
+  "drift",
+  "sink",
+  "wreck"
+ ],
+ "info_layers": [
+  "ice",
+  "snow",
+  "rock",
+  "earth",
+  "sand",
+  "water",
+  "sea",
+  "magma",
+  "air",
+  "mud",
+  "coal"
  ]
 }

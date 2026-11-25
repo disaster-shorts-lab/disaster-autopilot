@@ -1,5 +1,5 @@
 {
- "note": "Banco de casos con su fuente oficial. La tarea diaria elige de aquí (rotando pilares), VERIFICA la fuente con búsqueda web antes de escribir y marca status 'used'. Las fuentes son orientativas: no citar un dato que no aparezca en una fuente comprobada. Norma 25-11-2026: 1 parte por defecto; 2 solo si la historia lo merece de verdad; nunca 3.",
+ "note": "Banco de casos con su fuente oficial. La tarea diaria elige de aquí (rotando pilares), VERIFICA la fuente con búsqueda web antes de escribir y marca status 'used'. Las fuentes son orientativas: no citar un dato que no aparezca en una fuente comprobada. Norma 25-11-2026: 1 parte por defecto; 2 solo si la historia lo merece de verdad; nunca 3. · status \"drafted\" = episodio ya escrito (sin renderizar): la siguiente producción de su pilar lo usa tal cual. Campo opcional \"style\": cutaway | infographic.",
  "cases": [
   {
    "case": "US Airways 1549 – Miracle on the Hudson",
@@ -17,9 +17,11 @@
    "pillar": "air",
    "angle": "A DC-10 with no hydraulics, steered only with engine power",
    "official_source": "NTSB AAR-90/06",
-   "parts": 2,
+   "parts": 1,
    "cross_section": "sección del avión, motor de cola reventado, toma con fuego",
-   "status": "pending"
+   "status": "drafted",
+   "style": "infographic",
+   "episode": "episodes/2026-11-26-united-232-01-en.json"
   },
   {
    "case": "Aloha Airlines 243",

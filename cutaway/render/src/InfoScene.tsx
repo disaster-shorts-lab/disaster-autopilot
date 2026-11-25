@@ -1,0 +1,371 @@
+import React, { useMemo } from "react";
+import { geoGraticule10, geoMercator, geoPath } from "d3-geo";
+import { feature } from "topojson-client";
+import { getLength, getPointAtLength, getTangentAtLength } from "@remotion/paths";
+import countries50 from "world-atlas/countries-50m.json";
+import { InfoBeat, InfoGraphic, InfoTone, InfoVisual } from "./types";
+import { EASE, clamp, rand } from "./util";
+import { Vehicle, VEHICLE_LEN } from "./Vehicles";
+import { LEN2 } from "./Vehicles2";
+
+/* ============================================================================================
+ * Estilo «infografía» (Mayday Atlas, 25-11-2026): gráficos planos + titular cinético que
+ * cambia cada 2–3 s, como los explicativos virales de mapas y datos.
+ *  - Cada escena es una lista de «beats»; el motor (timeline.py) fija `at` (s) a partir de la
+ *    palabra `on` de la narración, así el titular cambia justo cuando la voz lo dice.
+ *  - El gráfico de un beat persiste hasta que otro beat lo cambia (o lo quita con null).
+ *  - Paleta fija: marino/pizarra, amarillo = clave, rojo = peligro, azul hielo = frío/agua.
+ * ========================================================================================== */
+
+const SW = 1080, SH = 1920;
+const GY = 1190;                                   // línea del suelo cuando hay `ground`
+const AREA = { x0: 60, y0: 640, x1: 1020, y1: 1400 };   // región del gráfico (fuera de la UI de Shorts)
+export const TONES: Record<InfoTone, string> = { white: "#ffffff", yellow: "#ffcf3a", red: "#ff5a4a", ice: "#a9dcff", green: "#5fe08a", grey: "#9aa6b2" };
+const tone = (t: string | undefined, d: InfoTone = "white") => TONES[(t ?? d) as InfoTone] ?? t ?? TONES[d];
+const FONT: React.CSSProperties = { fontFamily: "Montserrat", fontWeight: 900, textTransform: "uppercase", letterSpacing: 1 };
+const SHADOW = "0 6px 22px rgba(0,0,0,.55), 0 2px 0 rgba(0,0,0,.35)";
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const COUNTRIES = (feature(countries50 as any, (countries50 as any).objects.countries) as any).features as any[];
+
+// --------------------------------------------------------------------------------- fondos
+export const INFO_BGS = ["navy", "slate", "night", "dark", "ice", "dusk"] as const;
+const BG: Record<string, [string, string]> = {
+  navy: ["#132033", "#080d15"], slate: ["#a3aab3", "#5c636c"], night: ["#0d1119", "#05070b"],
+  dark: ["#1b1f25", "#0c0e11"], ice: ["#d9e3ec", "#9fb2c3"], dusk: ["#3a3550", "#14121d"],
+};
+
+const Background: React.FC<{ bg: string; ground: boolean; t: number; uid: string }> = ({ bg, ground, t, uid }) => {
+  const [a, b] = BG[bg] ?? BG.navy;
+  return <g>
+    <defs>
+      <linearGradient id={`${uid}-bg`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={a} /><stop offset={ground ? 0.62 : 1} stopColor={b} /></linearGradient>
+      <radialGradient id={`${uid}-vig`} cx="0.5" cy="0.48" r="0.78"><stop offset="0.55" stopColor="#000" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.5" /></radialGradient>
+    </defs>
+    <rect width={SW} height={SH} fill={`url(#${uid}-bg)`} />
+    {bg === "night" ? [...Array(70)].map((_, i) => <circle key={i} cx={rand(i) * SW} cy={rand(i + 99) * (ground ? GY : SH)} r={1 + rand(i + 7) * 2.2} fill="#fff"
+      opacity={0.25 + 0.35 * Math.abs(Math.sin(t * (0.6 + rand(i + 3)) + i))} />) : null}
+    {ground ? <g>
+      <rect x={0} y={GY} width={SW} height={SH - GY} fill="#1d1e20" />
+      <rect x={0} y={GY - 3} width={SW} height={6} fill="#000" opacity={0.25} />
+      {[...Array(160)].map((_, i) => <circle key={i} cx={rand(i + 300) * SW} cy={GY + 8 + rand(i + 500) * (SH - GY)} r={1.2 + rand(i + 700) * 2} fill="#3a3b3e" opacity={0.7} />)}
+    </g> : null}
+    {/* motas a contraluz: el plano nunca está muerto */}
+    {[...Array(44)].map((_, i) => { const x = (rand(i + 40) * SW + t * (18 + rand(i + 41) * 30)) % SW; const y = (rand(i + 42) * SH - t * (10 + rand(i + 43) * 18) + SH * 9) % SH;
+      return <circle key={`m${i}`} cx={x} cy={y} r={2 + rand(i + 44) * 4} fill="#fff" opacity={0.1 + 0.1 * Math.sin(t * 2 + i)} />; })}
+    <rect width={SW} height={SH} fill={`url(#${uid}-vig)`} />
+  </g>;
+};
+
+// --------------------------------------------------------------------------------- texto
+function wrap(s: string, max: number): string[] {
+  const out: string[] = [];
+  for (const part of s.split("\n")) {
+    let l = "";
+    for (const w of part.split(" ")) { if ((l + " " + w).trim().length > max && l) { out.push(l); l = w; } else l = (l + " " + w).trim(); }
+    if (l) out.push(l);
+  }
+  return out;
+}
+
+const Line: React.FC<{ s: string; size: number; color: string; q: number; i: number }> = ({ s, size, color, q, i }) => {
+  const k = EASE.out(clamp(q * 1.6 - i * 0.18));
+  const fs = Math.min(size, Math.floor(1320 / Math.max(4, s.length)));
+  return <div style={{ ...FONT, fontSize: fs, lineHeight: 1.04, color, textShadow: SHADOW, opacity: k, transform: `translateY(${(1 - k) * 46}px) scale(${0.9 + 0.1 * k})` }}>{s}</div>;
+};
+
+const Headline: React.FC<{ b: InfoBeat; tag?: string; bt: number; out: number }> = ({ b, tag, bt, out }) => {
+  const q = clamp(bt / 0.5);
+  const pre = b.pre ? wrap(b.pre.toUpperCase(), 22) : [];
+  const head = b.head ? wrap(b.head.toUpperCase(), 14) : [];
+  const hi = b.hi ? wrap(b.hi.toUpperCase(), 14) : [];
+  const sub = b.sub ? wrap(b.sub.toUpperCase(), 20) : [];
+  const pill = EASE.out(clamp(bt / 0.3));
+  let i = 0;
+  return <div style={{ position: "absolute", inset: 0, opacity: out }}>
+    {tag ? <div style={{ position: "absolute", top: 268, width: "100%", display: "flex", justifyContent: "center" }}>
+      <div style={{ ...FONT, fontWeight: 800, fontSize: 30, color: "#111", background: "#ffcf3a", borderRadius: 40, padding: "8px 30px", letterSpacing: 2,
+        transform: `scale(${0.85 + 0.15 * pill})`, boxShadow: "0 4px 16px rgba(0,0,0,.35)" }}>{tag.toUpperCase()}</div>
+    </div> : null}
+    <div style={{ position: "absolute", top: 350, left: 40, right: 40, textAlign: "center" }}>
+      {pre.map((s) => <Line key={`p${s}`} s={s} size={58} color="#fff" q={q} i={i++} />)}
+      {head.map((s) => <Line key={`h${s}`} s={s} size={pre.length ? 104 : 118} color={tone(b.tone)} q={q} i={i++} />)}
+      {hi.map((s) => <Line key={`x${s}`} s={s} size={112} color={tone(b.hi_tone, "yellow")} q={q} i={i++} />)}
+    </div>
+    {sub.length || b.note ? <div style={{ position: "absolute", top: 1418, left: 60, right: 60, textAlign: "center" }}>
+      {sub.map((s, j) => <Line key={`s${s}`} s={s} size={56} color="#fff" q={clamp((bt - 0.25) / 0.5)} i={j} />)}
+      {b.note ? <Line s={b.note.toUpperCase()} size={38} color={tone(b.note_tone, "yellow")} q={clamp((bt - 0.45) / 0.5)} i={0} /> : null}
+    </div> : null}
+  </div>;
+};
+
+// --------------------------------------------------------------------------------- iconos
+const ICON: Record<string, (c: string) => React.ReactNode> = {
+  person: (c) => <g fill={c}><circle cx={50} cy={22} r={15} /><path d="M 30 44 Q 30 38 36 38 L 64 38 Q 70 38 70 44 L 70 70 Q 70 76 64 76 L 62 76 L 62 98 L 38 98 L 38 76 L 36 76 Q 30 76 30 70 Z" /></g>,
+  plane: (c) => <path fill={c} d="M 8 56 Q 6 48 16 46 L 78 44 Q 94 46 96 54 Q 94 60 80 60 L 16 60 Q 8 60 8 56 Z M 14 46 L 8 24 L 20 24 L 34 46 Z M 44 52 L 60 76 L 70 76 L 62 52 Z" />,
+  engine: (c) => <g><circle cx={50} cy={50} r={42} fill="none" stroke={c} strokeWidth={9} />{[0, 1, 2, 3, 4, 5].map((k) => <path key={k} d="M 50 50 L 50 16 Q 62 22 58 44 Z" fill={c} transform={`rotate(${k * 60} 50 50)`} />)}<circle cx={50} cy={50} r={9} fill={c} /></g>,
+  ship: (c) => <path fill={c} d="M 6 58 L 94 58 L 82 84 L 18 84 Z M 26 58 L 26 40 L 64 40 L 64 58 Z M 36 40 L 36 26 L 48 26 L 48 40 Z" />,
+  house: (c) => <path fill={c} d="M 50 10 L 92 46 L 82 46 L 82 92 L 18 92 L 18 46 L 8 46 Z" />,
+  drop: (c) => <path fill={c} d="M 50 6 C 50 6 18 46 18 64 A 32 32 0 0 0 82 64 C 82 46 50 6 50 6 Z" />,
+  square: (c) => <rect x={8} y={8} width={84} height={84} rx={14} fill={c} />,
+  train: (c) => <path fill={c} d="M 14 20 Q 14 8 26 8 L 74 8 Q 86 8 86 20 L 86 78 L 14 78 Z M 22 86 L 34 78 L 42 78 L 30 94 Z M 78 86 L 66 78 L 58 78 L 70 94 Z" />,
+  car: (c) => <path fill={c} d="M 6 64 L 6 50 L 22 46 L 34 28 L 70 28 L 82 46 L 94 50 L 94 64 Z M 26 64 A 10 10 0 1 0 26.1 64 Z M 74 64 A 10 10 0 1 0 74.1 64 Z" />,
+};
+export const INFO_ICONS = Object.keys(ICON);
+
+// --------------------------------------------------------------------------------- gráficos
+type G = InfoGraphic & Record<string, any>;   // eslint-disable-line @typescript-eslint/no-explicit-any
+interface GP { g: G; prev: G | null; bt: number; rt: number; dur: number; t: number; uid: string }
+
+const Dust: React.FC<{ x: number; y: number; t0: number; t: number; big?: boolean }> = ({ x, y, t0, t, big }) => {
+  const a = t - t0; if (a < 0 || a > 2.6) return null;
+  return <g>{[...Array(big ? 16 : 9)].map((_, i) => { const r = (big ? 40 : 26) + a * (60 + rand(i) * 70); const dx = -a * (90 + rand(i + 5) * 160) - rand(i + 9) * 40;
+    return <circle key={i} cx={x + dx} cy={y - r * 0.35 - rand(i + 2) * 20} r={r} fill="#8d8378" opacity={Math.max(0, 0.42 * (1 - a / 2.6))} />; })}</g>;
+};
+
+const VehicleG: React.FC<GP> = ({ g, bt, rt, dur, t }) => {
+  const len = VEHICLE_LEN[g.vehicle as string] ?? LEN2[g.vehicle as string] ?? 700;
+  const sc = (g.scale ?? 1) * Math.min(1.25, 820 / len);
+  const motion = (g.motion ?? "still") as string;
+  const ground = GY - 52 * sc;
+  const T = (g.continue ? rt : bt);
+  let x = (g.x ?? 0.5) * SW, y = g.y !== undefined ? g.y * SH : ground, rot = 0, touch = -1, big = false;
+  if (motion === "fly") { const u = clamp(T / Math.max(2, dur)); x = SW * (0.42 + 0.16 * EASE.inOut(u)); y = (g.y ?? 0.42) * SH + 10 * Math.sin(t * 1.6); rot = 1.2 * Math.sin(t * 1.1); }
+  if (motion === "land") { const D = 2.2; const u = EASE.out(clamp(T / D)); x = SW * (0.3 + 0.22 * u + 0.04 * clamp((T - D) / 3)); y = lerp(SH * 0.36, ground, u); rot = -5 * (1 - u); touch = D * 0.85; }
+  if (motion === "crash") { const D = 1.5; const u = EASE.in(clamp(T / D)); x = SW * (0.32 + 0.2 * u); y = lerp(SH * 0.3, ground + 8 * sc, u); rot = 14 * u - 10 * clamp((T - D) / 0.4) + 3; touch = D; big = true; }
+  if (motion === "hover") { y = (g.y ?? 0.4) * SH + 14 * Math.sin(t * 2 + x); x += 18 * Math.sin(t * 0.7 + (g.x ?? 0) * 9); }
+  if (motion === "drift") { x += (T - dur / 2) * 22; y = (g.y ?? 0.6) * SH + 6 * Math.sin(t * 1.4); rot = 1.5 * Math.sin(t * 1.2); }
+  if (motion === "sink") { const u = EASE.inOut(clamp(T / Math.max(2, dur))); y = (g.y ?? 0.6) * SH + 160 * u; rot = 9 * u; }
+  if (motion === "still" || motion === "wreck") y += 2 * Math.sin(t * 0.8);
+  const shake = touch >= 0 && T > touch && T < touch + 0.5 ? (big ? 14 : 5) * (1 - (T - touch) / 0.5) * Math.sin(T * 90) : 0;
+  const wreck = motion === "wreck" || g.damaged;
+  const water = motion === "sink" || motion === "drift";
+  return <g transform={`translate(0,${shake})`}>
+    <defs><filter id={`flat-${g.vehicle}-${wreck ? 1 : 0}`}><feColorMatrix type="saturate" values={wreck ? "0" : "0.12"} />
+      <feComponentTransfer><feFuncR type="linear" slope={wreck ? 0.55 : 0.62} intercept={wreck ? 0.22 : 0.34} /><feFuncG type="linear" slope={wreck ? 0.55 : 0.62} intercept={wreck ? 0.22 : 0.35} /><feFuncB type="linear" slope={wreck ? 0.55 : 0.62} intercept={wreck ? 0.23 : 0.37} /></feComponentTransfer></filter></defs>
+    {touch >= 0 ? <Dust x={x - 60 * sc} y={ground + 50 * sc} t0={touch} t={T} big={big} /> : null}
+    <g transform={`translate(${x},${y}) rotate(${rot}) scale(${g.flip ? -sc : sc},${sc})`} filter={g.color ? undefined : `url(#flat-${g.vehicle}-${wreck ? 1 : 0})`}>
+      <Vehicle v={{ type: g.vehicle, x: 0, y: 0, color: g.color } as never} t={t} lit={false} />
+    </g>
+    {wreck ? [...Array(10)].map((_, i) => { const a = ((t * 0.35 + i / 10) % 1); const air = motion !== "wreck";   // en vuelo el humo sale de la cola y queda atrás
+      const sx = air ? x - 330 * sc - a * 520 : x + (rand(i + 60) - 0.5) * 420 * sc + a * 90;
+      return <circle key={`sm${i}`} cx={sx} cy={air ? y - 60 * sc - a * 60 + (rand(i + 61) - 0.5) * 40 : y - 40 * sc - a * 520} r={(30 + a * 110) * Math.max(0.6, sc)} fill="#3b3d42" opacity={0.55 * (1 - a) * clamp(T / 0.6)} />; }) : null}
+    {wreck && motion === "wreck" ? [...Array(7)].map((_, i) => <rect key={`db${i}`} x={x + (rand(i + 80) - 0.5) * 900 * sc} y={ground + 40 * sc + rand(i + 90) * 30} width={16 + rand(i + 70) * 40} height={8 + rand(i + 71) * 12}
+      fill="#8e959c" transform={`rotate(${rand(i + 72) * 60 - 30} ${x} ${ground})`} />) : null}
+    {water ? <g><rect x={0} y={(g.y ?? 0.6) * SH + 20 * sc} width={SW} height={SH} fill="#13314b" opacity={0.92} />
+      {[...Array(18)].map((_, i) => <path key={i} d={`M ${((i * 90 + t * 40) % (SW + 120)) - 60} ${(g.y ?? 0.6) * SH + 20 * sc + 4} q 22 -10 44 0`} fill="none" stroke="#6fa3c8" strokeWidth={5} opacity={0.6} />)}</g> : null}
+  </g>;
+};
+const lerp = (a: number, b: number, u: number) => a + (b - a) * u;
+
+const PlaneGlyph: React.FC<{ c: string }> = ({ c }) => <path fill={c} stroke="#000" strokeOpacity={0.35} strokeWidth={1.5}
+  d="M 26 0 L 6 -3 L -6 -22 L -13 -22 L -6 -3 L -18 -2 L -24 -10 L -29 -10 L -25 0 L -29 10 L -24 10 L -18 2 L -6 3 L -13 22 L -6 22 L 6 3 Z" />;
+
+const MapG: React.FC<GP> = ({ g, prev, bt, rt, t, uid }) => {
+  const bbox = g.bbox as [number, number, number, number];
+  const proj = useMemo(() => geoMercator().fitExtent([[AREA.x0 + 20, AREA.y0 + 20], [AREA.x1 - 20, AREA.y1 - 20]],
+    { type: "MultiPoint", coordinates: [[bbox[0], bbox[1]], [bbox[2], bbox[3]]] } as never), [bbox[0], bbox[1], bbox[2], bbox[3]]);
+  const path = geoPath(proj);
+  const hl = new Set(((g.highlight ?? []) as string[]).map((s) => s.toLowerCase()));
+  const routes = (g.routes ?? (g.route ? [g.route] : [])) as G[];
+  const prevRoutes = prev && prev.type === "map" ? ((prev.routes ?? (prev.route ? [prev.route] : [])) as G[]).map((r) => JSON.stringify(r.coords)) : [];
+  const cx = (AREA.x0 + AREA.x1) / 2, cy = (AREA.y0 + AREA.y1) / 2;
+  const z = 1 + 0.06 * EASE.inOut(clamp(rt / 8)) + (g.zoom ?? 0) * EASE.inOut(clamp(bt / 1.2));
+  const fz = (g.focus ? proj(g.focus as [number, number]) : null) ?? [cx, cy];
+  const fq = g.focus ? EASE.inOut(clamp(rt / 1.4)) : 0;
+  const ox = (cx - fz[0]) * fq, oy = (cy - fz[1]) * fq;
+  return <g>
+    <defs>
+      <linearGradient id={`${uid}-mf`} x1="0" y1="0" x2="0" y2="1"><stop offset="0.25" stopColor="#fff" stopOpacity="0" /><stop offset="0.33" stopColor="#fff" /><stop offset="0.74" stopColor="#fff" /><stop offset="0.82" stopColor="#fff" stopOpacity="0" /></linearGradient>
+      <mask id={`${uid}-mm`}><rect width={SW} height={SH} fill={`url(#${uid}-mf)`} /></mask>
+    </defs>
+    <g mask={`url(#${uid}-mm)`}><g transform={`translate(${cx + ox},${cy + oy}) scale(${z}) translate(${-cx},${-cy})`}>
+      <path d={path(geoGraticule10()) ?? ""} fill="none" stroke="#2a3a4f" strokeWidth={1.2 / z} opacity={0.6} />
+      {COUNTRIES.map((f, i) => { const on = hl.has(String(f.properties?.name ?? "").toLowerCase());
+        return <path key={i} d={path(f) ?? ""} fill={on ? "#3b4a5e" : "#2b3542"} stroke={on ? "#ffcf3a" : "#7f8fa3"} strokeOpacity={on ? 0.9 : 0.55} strokeWidth={(on ? 3 : 1.6) / z} />; })}
+      {((g.labels ?? []) as G[]).map((l, i) => { const p = proj([l.lon, l.lat]); return p ? <text key={`l${i}`} x={p[0]} y={p[1]} textAnchor="middle" style={FONT} fontSize={28 / z}
+        fill="#7f8fa3" opacity={clamp((rt - 0.3) / 0.5)}>{String(l.text).toUpperCase()}</text> : null; })}
+      {routes.map((r, i) => {
+        const d = path({ type: "LineString", coordinates: r.coords } as never) ?? ""; if (!d) return null;
+        const old = prevRoutes.includes(JSON.stringify(r.coords));
+        const T = old ? rt + 10 : bt;
+        const q = r.draw === false ? 1 : EASE.inOut(clamp((T - 0.15) / (r.seconds ?? 2.0)));
+        const L = getLength(d); const c = tone(r.tone, "yellow");
+        const at = Math.max(0.5, L * q); const p = getPointAtLength(d, at); const tg = getTangentAtLength(d, at);
+        return <g key={`r${i}`}>
+          <mask id={`${uid}-rm${i}`}><path d={d} fill="none" stroke="#fff" strokeWidth={30} strokeDasharray={`${L * q} ${L + 10}`} /></mask>
+          <path d={d} fill="none" stroke={c} strokeWidth={(r.width ?? 7) / z} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={r.dashed ? `${16 / z} ${12 / z}` : undefined} mask={`url(#${uid}-rm${i})`}
+            style={{ filter: `drop-shadow(0 0 ${6 / z}px ${c})` }} />
+          {r.icon && r.icon !== "none" && q > 0.01 && p && tg ? <g transform={`translate(${p.x},${p.y}) rotate(${Math.atan2(tg.y, tg.x) * 180 / Math.PI}) scale(${1.5 / z})`}>
+            {r.icon === "plane" ? <PlaneGlyph c={c} /> : <circle r={10} fill={c} stroke="#000" strokeWidth={2} />}</g> : null}
+        </g>;
+      })}
+      {((g.points ?? []) as G[]).map((pt, i) => {
+        const p = proj([pt.lon, pt.lat]); if (!p) return null;
+        const wasThere = prev && prev.type === "map" && ((prev.points ?? []) as G[]).some((o) => o.lon === pt.lon && o.lat === pt.lat);
+        const T = wasThere ? 9 : bt - 0.2 - i * 0.25; const k = EASE.out(clamp(T / 0.35));
+        if (k <= 0) return null; const c = tone(pt.tone, "yellow"); const side = pt.side ?? "right";
+        const lx = side === "right" ? 22 : side === "left" ? -22 : 0, ly = side === "up" ? -26 : side === "down" ? 46 : 10;
+        const ring = (T % 1.6) / 1.6;
+        return <g key={`p${i}`} transform={`translate(${p[0]},${p[1]}) scale(${1 / z})`} opacity={k}>
+          <circle r={12 + ring * 40} fill="none" stroke={c} strokeWidth={4 * (1 - ring)} opacity={1 - ring} />
+          <circle r={11 * k} fill={c} stroke="#000" strokeWidth={3} />
+          {pt.label ? <text x={lx} y={ly} textAnchor={side === "right" ? "start" : side === "left" ? "end" : "middle"} style={FONT} fontSize={pt.size ?? 34}
+            fill={pt.label_tone ? tone(pt.label_tone) : "#fff"} stroke="#000" strokeWidth={6} paintOrder="stroke">{String(pt.label).toUpperCase()}</text> : null}
+        </g>;
+      })}
+    </g></g>
+  </g>;
+};
+
+const IconsG: React.FC<GP> = ({ g, prev, bt, rt }) => {
+  const n = Math.max(1, Math.min(400, g.n ?? 1));
+  const filled = g.filled ?? n; const lost = g.lost ?? 0;
+  const pf = prev && prev.type === "icons" && prev.n === g.n ? (prev.filled ?? prev.n) : 0;
+  const cols = n <= 10 ? n : Math.min(20, Math.ceil(Math.sqrt(n * 1.25)));
+  const rows = Math.ceil(n / cols);
+  const cell = Math.min(n <= 3 ? 250 : n <= 6 ? 190 : n <= 10 ? 150 : 120, 900 / cols, 640 / rows);
+  const W = cols * cell, H = rows * cell;
+  const x0 = SW / 2 - W / 2, y0 = (g.y ?? 0.58) * SH - H / 2;
+  const fillNow = pf + (filled - pf) * EASE.inOut(clamp(bt / Math.max(0.6, Math.min(1.6, 0.12 * Math.abs(filled - pf) + 0.4))));
+  const icon = ICON[g.icon ?? "person"] ?? ICON.person;
+  const c = tone(g.tone);
+  return <g>{[...Array(n)].map((_, i) => {
+    const appear = n > 40 ? clamp((rt - (i / n) * 1.2) / 0.12) : EASE.out(clamp((rt - i * 0.06) / 0.3));
+    const on = i < fillNow; const isLost = lost > 0 && i >= n - lost && bt > 0.5;
+    const col = isLost ? "#ff5a4a" : on ? c : "#56606c";
+    return <g key={i} transform={`translate(${x0 + (i % cols) * cell + cell * 0.08},${y0 + Math.floor(i / cols) * cell + cell * 0.08}) scale(${(cell * 0.84 / 100) * appear})`} opacity={on || isLost ? 1 : 0.5}>
+      {icon(col)}
+      {isLost ? <path d="M 14 14 L 86 86 M 86 14 L 14 86" stroke="#ff5a4a" strokeWidth={10} strokeLinecap="round" opacity={clamp((bt - 0.5) / 0.3)} /> : null}
+    </g>;
+  })}
+    {g.label ? <text x={SW / 2} y={y0 + H + 70} textAnchor="middle" style={FONT} fontSize={40} fill="#fff" opacity={clamp((rt - 0.4) / 0.4)}>{String(g.label).toUpperCase()}</text> : null}
+  </g>;
+};
+
+const CounterG: React.FC<GP> = ({ g, bt }) => {
+  const from = g.from ?? 0, to = g.to ?? 0, dec = g.decimals ?? 0;
+  const v = from + (to - from) * EASE.out(clamp(bt / (g.seconds ?? 1.6)));
+  const s = v.toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  const fs = Math.min(230, 1500 / Math.max(3, s.length));
+  const y = (g.y ?? 0.55) * SH;
+  return <g transform={`translate(${SW / 2},${y}) scale(${0.85 + 0.15 * EASE.out(clamp(bt / 0.4))})`}>
+    <text textAnchor="middle" style={FONT} fontSize={fs} fill={tone(g.tone)} y={0}>{s}</text>
+    {g.unit ? <text textAnchor="middle" style={FONT} fontSize={52} y={80} fill={tone(g.unit_tone, "yellow")}>{String(g.unit).toUpperCase()}</text> : null}
+  </g>;
+};
+
+const VersusG: React.FC<GP> = ({ g, bt, rt }) => {
+  const a = EASE.out(clamp(rt / 0.4)); const b = g.reveal ? EASE.out(clamp((bt - 0.1) / 0.4)) : 0;
+  const strike = g.reveal ? EASE.inOut(clamp((bt - 0.55) / 0.35)) : 0;
+  const card = (y: number, h: number, fill: string, op: number) => <rect x={110} y={y} width={860} height={h} rx={26} fill={fill} opacity={op} />;
+  const aw = wrap(String(g.a ?? "").toUpperCase(), 16), bw = wrap(String(g.b ?? "").toUpperCase(), 10);
+  return <g>
+    <g opacity={a} transform={`translate(0,${(1 - a) * 40})`}>
+      {card(690, 260, "#2a3340", 1)}
+      <text x={SW / 2} y={746} textAnchor="middle" style={FONT} fontSize={28} fill="#9aa6b2">{String(g.a_label ?? "Rumor").toUpperCase()}</text>
+      {aw.map((s, i) => <text key={i} x={SW / 2} y={826 + i * 68 - (aw.length - 1) * 20} textAnchor="middle" style={FONT} fontSize={62} fill="#fff" opacity={1 - 0.5 * strike}>{s}</text>)}
+      {strike > 0 ? <line x1={180} y1={850} x2={180 + 720 * strike} y2={810} stroke="#ff5a4a" strokeWidth={9} strokeLinecap="round" /> : null}
+    </g>
+    <g opacity={Math.max(0.35 * a, b)}>
+      {card(1000, 300, "#3b3618", 0.95)}
+      <text x={SW / 2} y={1058} textAnchor="middle" style={FONT} fontSize={30} fill="#ffcf3a">{String(g.b_label ?? "The truth").toUpperCase()}</text>
+      {bw.map((s, i) => <text key={i} x={SW / 2} y={1200 + i * 100 - (bw.length - 1) * 40} textAnchor="middle" style={FONT} fontSize={Math.min(130, 1200 / Math.max(3, s.length))}
+        fill={tone(g.b_tone, "ice")} opacity={b} transform={`translate(${SW / 2},1170) scale(${0.8 + 0.2 * b}) translate(${-SW / 2},-1170)`}>{s}</text>)}
+    </g>
+  </g>;
+};
+
+const TimelineG: React.FC<GP> = ({ g, prev, bt }) => {
+  const items = (g.items ?? []) as G[];
+  const pc = prev && prev.type === "timeline" ? ((prev.items ?? []) as G[]).length : 0;
+  const top = 700, gap = Math.min(170, 640 / Math.max(1, items.length - 1 || 1));
+  return <g>{items.map((it, i) => {
+    const k = i < pc ? 1 : EASE.out(clamp((bt - 0.1 - (i - pc) * 0.45) / 0.4)); const y = top + i * gap;
+    const c = tone(it.tone, "yellow");
+    return <g key={i} opacity={k} transform={`translate(${(1 - k) * 50},0)`}>
+      {i ? <line x1={190} y1={y - gap + 24} x2={190} y2={y - 24} stroke="#ffcf3a" strokeWidth={5} opacity={0.6} /> : null}
+      <circle cx={190} cy={y} r={17} fill={c} />
+      <text x={240} y={y - 6} style={FONT} fontSize={46} fill={c}>{String(it.date ?? "").toUpperCase()}</text>
+      <text x={240} y={y + 46} style={FONT} fontSize={40} fill="#fff">{String(it.label ?? "").toUpperCase()}</text>
+    </g>;
+  })}</g>;
+};
+
+const LAYER: Record<string, string> = { ice: "#c8d6e2", snow: "#e8eef3", rock: "#3a3230", earth: "#4a3b2e", sand: "#1f1f21", water: "#1d4f78", sea: "#173d5c", magma: "#3d2620", air: "transparent", mud: "#4d3d2a", coal: "#1a1a1a" };
+const SectionG: React.FC<GP> = ({ g, prev, bt, rt, t }) => {
+  const layers = (g.layers ?? []) as G[];
+  const tot = layers.reduce((s, l) => s + (l.h ?? 1), 0);
+  const y0 = 760, H = 1500 - y0; let y = y0;
+  const ys = layers.map((l) => { const a = y; y += H * (l.h ?? 1) / tot; return [a, y]; });
+  const m = g.marker as G | undefined; const pool = g.pool as G | undefined;
+  const pp = pool && prev?.type === "section" && prev.pool ? (prev.pool as G).depth ?? 0 : 0;
+  return <g>
+    {layers.map((l, i) => { const k = EASE.out(clamp((rt - i * 0.12) / 0.4)); const [a, b] = ys[i];
+      const ridge = i > 0 && g.ridge ? `M 0 ${a} L 300 ${a} L 420 ${a - 120} L 660 ${a - 120} L 780 ${a} L ${SW} ${a} L ${SW} ${b} L 0 ${b} Z` : `M 0 ${a} L ${SW} ${a} L ${SW} ${b} L 0 ${b} Z`;
+      return <g key={i} opacity={k}><path d={ridge} fill={LAYER[l.material] ?? l.color ?? "#333"} />
+        {l.label ? <text x={SW / 2} y={a + 60 + (i > 0 && g.ridge ? -120 : 0)} textAnchor="middle" style={FONT} fontSize={30} fill={l.material === "ice" || l.material === "snow" ? "#7d8c99" : "#9aa6b2"} opacity={0.9}>{String(l.label).toUpperCase()}</text> : null}</g>; })}
+    {pool && ys[pool.layer ?? 0] ? (() => { const [a, b] = ys[pool.layer ?? 0]; const base = g.ridge ? a - 120 : b; const d = (pp + ((pool.depth ?? 0.4) - pp) * EASE.inOut(clamp(bt / 1.8))) * (b - a) * 0.9;
+      return <g><path d={`M 420 ${base} L 660 ${base} L ${700 + d * 0.3} ${base - d} L ${380 - d * 0.3} ${base - d} Z`} fill="#2e7fc4" opacity={0.92} />
+        {pool.label && d > 30 ? <text x={760} y={base - d / 2} style={FONT} fontSize={30} fill="#a9dcff" opacity={clamp(d / 80)}>{String(pool.label).toUpperCase()}</text> : null}</g>; })() : null}
+    {m && ys[m.layer ?? layers.length - 1] ? (() => { const [a, b] = ys[m.layer ?? layers.length - 1]; const cy = (a + b) / 2; const k = EASE.out(clamp((rt - 0.3) / 0.5)); const c = tone(m.tone, "yellow");
+      const top = ys[Math.max(0, (m.to_layer ?? (m.layer ?? 1) - 1))][1] - (g.ridge ? 120 : 0);
+      return <g opacity={k}><line x1={SW / 2} y1={cy} x2={SW / 2} y2={top + 10} stroke="#ff8a2a" strokeWidth={10} opacity={0.85} />
+        <circle cx={SW / 2} cy={cy} r={95 + 8 * Math.sin(t * 3)} fill="#ff8a2a" opacity={0.25} /><circle cx={SW / 2} cy={cy} r={62} fill="#ffa63a" />
+        {m.label ? <text x={SW / 2} y={cy + 130} textAnchor="middle" style={FONT} fontSize={32} fill={c}>{String(m.label).toUpperCase()}</text> : null}</g>; })() : null}
+  </g>;
+};
+
+const GRAPHICS: Record<string, React.FC<GP>> = {
+  vehicle: VehicleG, map: MapG, icons: IconsG, counter: CounterG, versus: VersusG, timeline: TimelineG, section: SectionG,
+};
+export const INFO_GRAPHICS = Object.keys(GRAPHICS);
+// para el test de sincronía con spec.json: case "vehicle": case "map": case "icons": case "counter": case "versus": case "timeline": case "section":
+
+const asList = (g: InfoGraphic | InfoGraphic[] | null | undefined): G[] => (g ? (Array.isArray(g) ? g : [g]) : []) as G[];
+
+// --------------------------------------------------------------------------------- escena
+export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: string }> = ({ v, t, dur, uid }) => {
+  const beats = v.beats;
+  // estado heredado por beat: etiqueta, fondo, suelo y gráfico persisten hasta que otro beat los cambia
+  const st = useMemo(() => {
+    let tag = v.tag, bg = v.bg ?? "navy", ground = !!v.ground, gr: G[] = [], runStart = 0;
+    return beats.map((b, k) => {
+      const at = k === 0 ? 0 : (b.at ?? (dur * k) / beats.length);
+      if (b.tag !== undefined) tag = b.tag || undefined;
+      if (b.bg) bg = b.bg; if (b.ground !== undefined) ground = b.ground;
+      const prev = gr;
+      if (b.graphic !== undefined) gr = asList(b.graphic);
+      const sameType = gr.length && prev.length && gr[0].type === prev[0].type && !(gr[0] as G).fresh;
+      if (!sameType && b.graphic !== undefined) runStart = at;
+      return { b, at, tag, bg, ground, gr, prev, runStart, changed: b.graphic !== undefined && !sameType };
+    });
+  }, [beats, v.tag, v.bg, v.ground, dur]);
+  let k = 0; for (let i = 0; i < st.length; i++) if (t >= st[i].at) k = i;
+  const cur = st[k], prv = k > 0 ? st[k - 1] : null;
+  const bt = t - cur.at, rt = t - cur.runStart;
+  const nextAt = k + 1 < st.length ? st[k + 1].at : dur;
+  const xfade = clamp(bt / 0.28);
+  const punch = 1 + 0.025 * Math.exp(-bt * 5) * (k > 0 ? 1 : 0);
+  const shake = cur.b.shake && bt < 0.6 ? 12 * (1 - bt / 0.6) * Math.sin(bt * 70) : 0;
+  const push = 1 + 0.07 * EASE.inOut(clamp(t / Math.max(1, dur)));
+  const sway = `translate(${14 * Math.sin(t * 0.45 + uid.length)},${10 * Math.sin(t * 0.6)})`;   // deriva lenta: el plano nunca queda quieto
+  const draw = (s: typeof cur, op: number, key: string) => s.gr.map((g, i) => {
+    const C = GRAPHICS[g.type]; if (!C) return null;
+    const prevG = i < s.prev.length ? s.prev[i] : null;
+    return <g key={`${key}${i}`} opacity={op}><C g={g} prev={prevG} bt={t - s.at} rt={t - s.runStart} dur={(k + 1 < st.length ? st[k + 1].at : dur) - s.at} t={t} uid={`${uid}-${key}${i}`} /></g>;
+  });
+  return <div style={{ position: "absolute", inset: 0, transform: `translate(${shake}px,${shake * 0.4}px)` }}>
+    <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}>
+      {prv && prv.bg !== cur.bg && xfade < 1 ? <Background bg={prv.bg} ground={prv.ground} t={t} uid={`${uid}-b0`} /> : null}
+      <g opacity={prv && prv.bg !== cur.bg ? xfade : 1}><Background bg={cur.bg} ground={cur.ground} t={t} uid={`${uid}-b1`} /></g>
+      <g transform={`${sway} translate(${SW / 2},${SH / 2}) scale(${push * punch}) translate(${-SW / 2},${-SH / 2})`}>
+        {prv && cur.changed && xfade < 1 ? draw(prv, 1 - xfade, "o") : null}
+        {draw(cur, cur.changed ? xfade : 1, "c")}
+      </g>
+    </svg>
+    {prv && bt < 0.16 ? <Headline b={prv.b} tag={prv.tag} bt={9} out={1 - bt / 0.16} /> : null}
+    <Headline b={cur.b} tag={cur.tag} bt={Math.max(0, bt - 0.12)} out={clamp((nextAt - t) / 0.12 + 0.0001)} />
+    {cur.b.flash && bt < 0.25 ? <div style={{ position: "absolute", inset: 0, background: "#fff", opacity: 0.55 * (1 - bt / 0.25) }} /> : null}
+  </div>;
+};
