@@ -29,7 +29,7 @@ def status(post_id, key):
 
 
 def main():
-    key = os.environ.get("BUFFER_API_KEY")
+    key = (os.environ.get("BUFFER_API_KEY") or "").strip()
     if not key:
         sys.exit("Falta BUFFER_API_KEY")
     pub = json.load(open(sys.argv[1]))
