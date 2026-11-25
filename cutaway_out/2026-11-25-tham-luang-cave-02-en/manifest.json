@@ -1,0 +1,195 @@
+{
+  "episode_id": "2026-11-25-tham-luang-cave-02-en",
+  "title": "The Tham Luang Cave",
+  "part": 2,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "whisper",
+  "alignment_match": 0.813,
+  "duration_s": 57.83,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 7.47
+    },
+    {
+      "id": "s2",
+      "start_s": 7.47,
+      "seconds": 3.9
+    },
+    {
+      "id": "s3",
+      "start_s": 11.37,
+      "seconds": 4.7
+    },
+    {
+      "id": "s4",
+      "start_s": 16.07,
+      "seconds": 7.27
+    },
+    {
+      "id": "s5",
+      "start_s": 23.33,
+      "seconds": 4.63
+    },
+    {
+      "id": "s6",
+      "start_s": 27.97,
+      "seconds": 3.8
+    },
+    {
+      "id": "s7",
+      "start_s": 31.77,
+      "seconds": 8.47
+    },
+    {
+      "id": "s8",
+      "start_s": 40.23,
+      "seconds": 6.7
+    },
+    {
+      "id": "s9",
+      "start_s": 46.93,
+      "seconds": 4.77
+    },
+    {
+      "id": "s10",
+      "start_s": 51.7,
+      "seconds": 6.13
+    }
+  ],
+  "sources": [
+    {
+      "id": "wiki",
+      "title": "Tham Luang cave rescue — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Tham_Luang_cave_rescue"
+    },
+    {
+      "id": "saman",
+      "title": "Saman Kunan — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Saman_Kunan"
+    },
+    {
+      "id": "cnn",
+      "title": "Thai cave rescue options — CNN (6 July 2018)",
+      "url": "https://amp.cnn.com/cnn/2018/07/06/asia/thai-cave-rescue-options-intl"
+    },
+    {
+      "id": "ls",
+      "title": "Diver dies during rescue efforts for cave-trapped Thai boys — Live Science",
+      "url": "https://www.livescience.com/63001-thai-navy-diver-dies-cave-rescue.html"
+    },
+    {
+      "id": "nbc",
+      "title": "Thailand soccer team rescue: conditions now most suitable but monsoon threatens — NBC News",
+      "url": "https://www.nbcnews.com/news/world/thailand-soccer-team-rescue-conditions-now-most-suitable-monsoon-threatens-n889586"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "text": "On 2 July 2018 divers found all thirteen members of the group alive in the flooded cave.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c2",
+      "text": "Oxygen in the boys' chamber fell to about 15%, against about 21% in normal air.",
+      "source_ids": [
+        "wiki",
+        "cnn",
+        "nbc"
+      ]
+    },
+    {
+      "id": "c3",
+      "text": "The way out required diving through flooded passages; it took experienced divers about five hours to exit with the current, and the smallest gap measured 38 by 72 centimetres.",
+      "source_ids": [
+        "wiki",
+        "nbc"
+      ]
+    },
+    {
+      "id": "c4",
+      "text": "From 3 July three Thai Navy SEALs and Army doctor Pak Loharnshoon stayed with the group until the rescue.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c5",
+      "text": "Rescuers pumped millions of litres of water out of the cave, searched the mountainside for another entrance, and bored more than 100 shafts without finding a suitable location.",
+      "source_ids": [
+        "cnn",
+        "wiki"
+      ]
+    },
+    {
+      "id": "c6",
+      "text": "Waiting for the end of the monsoon could have meant up to four months in the cave, and some of the group could not swim.",
+      "source_ids": [
+        "ls",
+        "wiki",
+        "cnn"
+      ]
+    },
+    {
+      "id": "c7",
+      "text": "On the evening of 5 July former Thai Navy SEAL Saman Kunan, 37, dived into the cave to deliver air tanks along the planned exit route.",
+      "source_ids": [
+        "wiki",
+        "saman",
+        "ls"
+      ]
+    },
+    {
+      "id": "c8",
+      "text": "On his return dive Saman Kunan ran out of air and lost consciousness; his dive buddy attempted CPR, but he was pronounced dead at about 1 am on 6 July.",
+      "source_ids": [
+        "wiki",
+        "saman",
+        "ls"
+      ]
+    },
+    {
+      "id": "c9",
+      "text": "Heavy rain was forecast for 8 July and was expected to halt or reverse the draining of the cave.",
+      "source_ids": [
+        "wiki",
+        "ls"
+      ]
+    }
+  ],
+  "metadata": {
+    "youtube_title": "Why Finding 13 Boys Alive Didn't End the Cave Rescue (Part 2)",
+    "hashtags": [
+      "#ThamLuang",
+      "#CaveRescue",
+      "#SurvivalStory"
+    ]
+  },
+  "synthetic_media": true,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [
+      "movimiento: movimiento propio (no cámara) % = 78.7 (objetivo >= 91)",
+      "movimiento: pantalla en movimiento % = 12.5 (objetivo >= 30)",
+      "movimiento: cambio de composición cada s = 3.61 (objetivo <= 2.2)"
+    ],
+    "motion": {
+      "any_moving_pct": 98.4,
+      "local_moving_pct": 78.7,
+      "dead_pct": 1.6,
+      "longest_dead_s": 0.37,
+      "moving_area_pct": 12.5,
+      "composition_change_s": 3.61,
+      "hard_cuts": 0
+    },
+    "duration_s": 57.83,
+    "lufs": -14.3,
+    "size_mb": 33.4
+  }
+}
