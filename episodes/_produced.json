@@ -46,14 +46,16 @@
     "tiktok": "https://tiktok.com/@mayday.atlas/video/7712028210350935335",
     "youtube": "https://www.youtube.com/shorts/x8vGnLlMqzs"
    }
+  },
+  {
+   "id": "2026-11-25-tham-luang-cave-03-en",
+   "case": "Tham Luang cave rescue (2018)",
+   "pillar": "survival",
+   "part": 3,
+   "parts": 3,
+   "status": "queued",
+   "note": "pedido por Luis el 25-11 por la mañana (render extra autorizado, no cuenta como producción de las 17:00); primer render con alineación forzada, desenfoque y cámara nueva"
   }
  ],
- "series_pending": [
-  {
-   "case": "Tham Luang cave rescue (2018)",
-   "next_part": 3,
-   "parts": 3,
-   "notes": "P3: la evacuación 8–10 de julio (sedación, 18 buzos, los 13 fuera; el doctor y los SEALs salen al final)."
-  }
- ]
+ "series_pending": []
 }

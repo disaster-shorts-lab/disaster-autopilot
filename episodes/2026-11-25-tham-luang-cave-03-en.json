@@ -1,0 +1,1418 @@
+{
+ "episode_id": "2026-11-25-tham-luang-cave-03-en",
+ "title": "The Tham Luang Cave",
+ "part": 3,
+ "parts": 3,
+ "pillar": "survival",
+ "music": "dread",
+ "captions": true,
+ "title_card": true,
+ "characters": [
+  {
+   "id": "boys",
+   "label": "Wild Boars",
+   "color": "#2f6bff",
+   "gear": "hair",
+   "age": "teen"
+  },
+  {
+   "id": "boydiver",
+   "label": "Wild Boars",
+   "color": "#2f6bff",
+   "gear": "mask",
+   "age": "teen"
+  },
+  {
+   "id": "coach",
+   "label": "Coach Ek",
+   "color": "#ffcc1a",
+   "gear": "cap",
+   "age": "adult"
+  },
+  {
+   "id": "seal",
+   "label": "Divers",
+   "color": "#e8f4ff",
+   "gear": "mask",
+   "age": "adult"
+  },
+  {
+   "id": "harris",
+   "label": "Dr. Harris",
+   "color": "#e8f4ff",
+   "gear": "mask",
+   "age": "adult"
+  },
+  {
+   "id": "rescuer",
+   "label": "Rescuers",
+   "color": "#ff7a1a",
+   "gear": "hardhat",
+   "age": "adult"
+  }
+ ],
+ "sources": [
+  {
+   "id": "wiki",
+   "title": "Tham Luang cave rescue — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Tham_Luang_cave_rescue"
+  },
+  {
+   "id": "saman",
+   "title": "Saman Kunan — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Saman_Kunan"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "text": "Before the journey, anaesthetist Richard Harris gave the boys ketamine, rendering them fully unconscious; each was then taken out underwater tethered to a diver.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c2",
+   "text": "Each boy wore a positive pressure full-face mask, had a cylinder with 80% oxygen clipped to his front and was tethered to a diver.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c3",
+   "text": "18 rescue divers (13 international cave divers and five Thai Navy SEALs) worked the first part of the extraction; in narrow spots the diver could push the boy from behind.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c4",
+   "text": "The anaesthetic lasted between 45 minutes and one hour, so divers gave top-up ketamine injections during the three-hour journey.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c5",
+   "text": "In dry sections the boys were moved on drag stretchers and sked stretchers, with pulley systems installed by rock climbers.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c6",
+   "text": "Four boys were rescued on 8 July, four more on 9 July, and the last four boys and their coach on 10 July.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c7",
+   "text": "The three Thai Navy SEALs and the Army doctor who had stayed with the boys were the last to dive out; a water pipe burst and the main pump stopped, the water rose quickly and up to 100 rescuers still inside had to evacuate in a hurry.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c8",
+   "text": "The ordeal lasted 18 days (23 June to 10 July 2018); all were rescued alive, and the boys lost an average of about 2 kg each.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c9",
+   "text": "Former Thai Navy SEAL Saman Kunan died on 6 July 2018 during the rescue operation.",
+   "source_ids": [
+    "saman",
+    "wiki"
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "To get thirteen people out, a doctor puts the boys to sleep. Then divers swim them out, unconscious, underwater.",
+   "claim_ids": [
+    "c1"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "none",
+    "ground": {
+     "y": 0.0,
+     "material": "rock"
+    },
+    "tunnels": [
+     {
+      "points": [
+       [
+        -0.05,
+        0.5
+       ],
+       [
+        0.25,
+        0.46
+       ],
+       [
+        0.5,
+        0.53
+       ],
+       [
+        0.75,
+        0.49
+       ],
+       [
+        1.05,
+        0.52
+       ]
+      ],
+      "width": 160
+     }
+    ],
+    "water": {
+     "y": 0.3,
+     "inTunnelsOnly": true,
+     "color": "#3a6a7a"
+    },
+    "actors": [
+     {
+      "character": "boydiver",
+      "pose": "float",
+      "path": [
+       [
+        0.14,
+        0.5
+       ],
+       [
+        0.36,
+        0.49
+       ],
+       [
+        0.6100000000000001,
+        0.53
+       ],
+       [
+        0.8400000000000001,
+        0.51
+       ]
+      ],
+      "snap": false,
+      "tank": true
+     },
+     {
+      "character": "seal",
+      "pose": "dive",
+      "path": [
+       [
+        0.08,
+        0.49
+       ],
+       [
+        0.3,
+        0.48
+       ],
+       [
+        0.55,
+        0.52
+       ],
+       [
+        0.78,
+        0.5
+       ]
+      ],
+      "lamp": true,
+      "snap": false
+     }
+    ],
+    "fx": [
+     {
+      "type": "darkness",
+      "intensity": 0.85
+     },
+     {
+      "type": "bubbles",
+      "at": [
+       0.45,
+       0.5
+      ]
+     },
+     {
+      "type": "pulse"
+     }
+    ],
+    "callouts": [
+     {
+      "text": "UNCONSCIOUS",
+      "at": [
+       0.5,
+       0.47
+      ],
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 1.0
+     }
+    ],
+    "sounds": [
+     {
+      "type": "breathing",
+      "start": 0,
+      "gain": 0.7
+     }
+    ],
+    "camera": {
+     "follow": "seal",
+     "from": {
+      "x": 0.4,
+      "y": 0.5,
+      "zoom": 2.0
+     }
+    }
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "On July eighth, anesthetist Richard Harris gives each boy ketamine. They are fully unconscious.",
+   "claim_ids": [
+    "c1"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "none",
+    "transition": "whip",
+    "ground": {
+     "y": 0.2,
+     "material": "rock",
+     "profile": [
+      [
+       -0.05,
+       0.27
+      ],
+      [
+       0.1,
+       0.24
+      ],
+      [
+       0.35,
+       0.12
+      ],
+      [
+       0.65,
+       0.08
+      ],
+      [
+       1.05,
+       0.15
+      ]
+     ]
+    },
+    "tunnels": [
+     {
+      "points": [
+       [
+        0.0,
+        0.27
+       ],
+       [
+        0.1,
+        0.36
+       ],
+       [
+        0.22,
+        0.5
+       ],
+       [
+        0.34,
+        0.46
+       ],
+       [
+        0.45,
+        0.39
+       ],
+       [
+        0.56,
+        0.45
+       ],
+       [
+        0.66,
+        0.52
+       ],
+       [
+        0.74,
+        0.47
+       ],
+       [
+        0.79,
+        0.415
+       ],
+       [
+        0.88,
+        0.405
+       ],
+       [
+        1.05,
+        0.405
+       ]
+      ],
+      "width": 100
+     }
+    ],
+    "water": {
+     "y": 0.45,
+     "inTunnelsOnly": true,
+     "x": [
+      0.5,
+      0.8
+     ],
+     "color": "#3a6a7a"
+    },
+    "actors": [
+     {
+      "character": "boys",
+      "pose": "huddle",
+      "on_tunnel": 0,
+      "at": [
+       0.84,
+       0
+      ]
+     },
+     {
+      "character": "boys",
+      "pose": "sit",
+      "on_tunnel": 0,
+      "at": [
+       0.9,
+       0
+      ],
+      "scale": 0.94
+     },
+     {
+      "character": "boys",
+      "pose": "lie",
+      "on_tunnel": 0,
+      "at": [
+       0.805,
+       0
+      ],
+      "scale": 0.94,
+      "appear": 2.2
+     },
+     {
+      "character": "harris",
+      "pose": "kneel",
+      "on_tunnel": 0,
+      "at": [
+       0.78,
+       0
+      ],
+      "label": "Dr. Harris",
+      "lamp": true,
+      "facing": "right"
+     },
+     {
+      "character": "coach",
+      "pose": "sit",
+      "on_tunnel": 0,
+      "at": [
+       0.95,
+       0
+      ]
+     }
+    ],
+    "fx": [
+     {
+      "type": "spotlight",
+      "at": [
+       0.84,
+       0.39
+      ],
+      "radius": 0.13,
+      "intensity": 1.1
+     }
+    ],
+    "callouts": [
+     {
+      "text": "KETAMINE",
+      "at": [
+       0.8,
+       0.36
+      ],
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 1.4
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.8,
+      "y": 0.42,
+      "zoom": 1.9
+     },
+     "to": {
+      "x": 0.84,
+      "y": 0.41,
+      "zoom": 2.2
+     }
+    }
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "Each boy gets a full face mask, an oxygen tank clipped to his chest, and a diver tethered to him.",
+   "claim_ids": [
+    "c2"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "none",
+    "transition": "fade",
+    "ground": {
+     "y": 0.0,
+     "material": "rock"
+    },
+    "tunnels": [
+     {
+      "points": [
+       [
+        -0.05,
+        0.5
+       ],
+       [
+        0.25,
+        0.46
+       ],
+       [
+        0.5,
+        0.53
+       ],
+       [
+        0.75,
+        0.49
+       ],
+       [
+        1.05,
+        0.52
+       ]
+      ],
+      "width": 160
+     }
+    ],
+    "water": {
+     "y": 0.3,
+     "inTunnelsOnly": true,
+     "color": "#3a6a7a"
+    },
+    "actors": [
+     {
+      "character": "boydiver",
+      "pose": "float",
+      "path": [
+       [
+        0.37,
+        0.5
+       ],
+       [
+        0.52,
+        0.51
+       ],
+       [
+        0.6699999999999999,
+        0.53
+       ]
+      ],
+      "snap": false,
+      "tank": true
+     },
+     {
+      "character": "seal",
+      "pose": "dive",
+      "path": [
+       [
+        0.3,
+        0.49
+       ],
+       [
+        0.45,
+        0.5
+       ],
+       [
+        0.6,
+        0.52
+       ]
+      ],
+      "lamp": true,
+      "snap": false
+     }
+    ],
+    "props": [
+     {
+      "type": "rope",
+      "at": [
+       0.37,
+       0.505
+      ],
+      "to": [
+       0.44,
+       0.51
+      ]
+     }
+    ],
+    "fx": [
+     {
+      "type": "darkness",
+      "intensity": 0.8
+     },
+     {
+      "type": "bubbles",
+      "at": [
+       0.5,
+       0.49
+      ]
+     }
+    ],
+    "callouts": [
+     {
+      "text": "80% OXYGEN",
+      "at": [
+       0.56,
+       0.52
+      ],
+      "side": "down",
+      "color": "#ffd23a",
+      "start": 0.8
+     },
+     {
+      "text": "TETHERED",
+      "at": [
+       0.48,
+       0.49
+      ],
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 2.6
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.42,
+      "y": 0.5,
+      "zoom": 2.4
+     },
+     "to": {
+      "x": 0.5,
+      "y": 0.5,
+      "zoom": 2.6
+     }
+    }
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "Eighteen rescue divers work the first stretch. In narrow gaps, a diver pushes the boy from behind.",
+   "claim_ids": [
+    "c3"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "none",
+    "transition": "slide",
+    "ground": {
+     "y": 0.0,
+     "material": "rock"
+    },
+    "tunnels": [
+     {
+      "points": [
+       [
+        -0.05,
+        0.5
+       ],
+       [
+        0.25,
+        0.47
+       ],
+       [
+        0.5,
+        0.54
+       ],
+       [
+        0.75,
+        0.5
+       ],
+       [
+        1.05,
+        0.52
+       ]
+      ],
+      "width": 110
+     }
+    ],
+    "water": {
+     "y": 0.3,
+     "inTunnelsOnly": true,
+     "color": "#3a6a7a"
+    },
+    "actors": [
+     {
+      "character": "boydiver",
+      "pose": "float",
+      "path": [
+       [
+        0.12,
+        0.48
+       ],
+       [
+        0.3,
+        0.475
+       ],
+       [
+        0.52,
+        0.54
+       ],
+       [
+        0.74,
+        0.505
+       ]
+      ],
+      "snap": false,
+      "tank": true
+     },
+     {
+      "character": "seal",
+      "pose": "dive",
+      "path": [
+       [
+        0.04,
+        0.49
+       ],
+       [
+        0.23,
+        0.475
+       ],
+       [
+        0.45,
+        0.53
+       ],
+       [
+        0.66,
+        0.51
+       ]
+      ],
+      "lamp": true,
+      "snap": false
+     }
+    ],
+    "fx": [
+     {
+      "type": "darkness",
+      "intensity": 0.9
+     },
+     {
+      "type": "bubbles",
+      "at": [
+       0.4,
+       0.5
+      ]
+     }
+    ],
+    "hud": [
+     {
+      "label": "Rescue divers",
+      "from": 0,
+      "to": 18,
+      "pos": "tl"
+     }
+    ],
+    "callouts": [
+     {
+      "text": "PUSH FROM BEHIND",
+      "at": [
+       0.5,
+       0.53
+      ],
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 2.2
+     }
+    ],
+    "camera": {
+     "follow": "seal",
+     "from": {
+      "x": 0.4,
+      "y": 0.5,
+      "zoom": 2.0
+     }
+    }
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "The drug lasts under an hour. So divers inject top up doses on a three hour journey.",
+   "claim_ids": [
+    "c4"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "none",
+    "transition": "zoom",
+    "ground": {
+     "y": 0.0,
+     "material": "rock"
+    },
+    "tunnels": [
+     {
+      "points": [
+       [
+        -0.05,
+        0.5
+       ],
+       [
+        0.25,
+        0.46
+       ],
+       [
+        0.5,
+        0.53
+       ],
+       [
+        0.75,
+        0.49
+       ],
+       [
+        1.05,
+        0.52
+       ]
+      ],
+      "width": 160
+     }
+    ],
+    "water": {
+     "y": 0.3,
+     "inTunnelsOnly": true,
+     "color": "#3a6a7a"
+    },
+    "actors": [
+     {
+      "character": "boydiver",
+      "pose": "float",
+      "path": [
+       [
+        0.42,
+        0.5
+       ],
+       [
+        0.52,
+        0.51
+       ]
+      ],
+      "snap": false,
+      "tank": true
+     },
+     {
+      "character": "seal",
+      "pose": "tread",
+      "path": [
+       [
+        0.5,
+        0.49
+       ],
+       [
+        0.6,
+        0.5
+       ]
+      ],
+      "lamp": true,
+      "snap": false
+     }
+    ],
+    "fx": [
+     {
+      "type": "darkness",
+      "intensity": 0.85
+     },
+     {
+      "type": "bubbles",
+      "at": [
+       0.55,
+       0.48
+      ]
+     }
+    ],
+    "hud": [
+     {
+      "label": "Journey",
+      "from": 0,
+      "to": 10800,
+      "format": "clock",
+      "pos": "tl"
+     }
+    ],
+    "callouts": [
+     {
+      "text": "TOP-UP DOSE",
+      "at": [
+       0.5,
+       0.49
+      ],
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 1.2
+     }
+    ],
+    "sounds": [
+     {
+      "type": "clock_tick",
+      "start": 0,
+      "gain": 0.6
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.48,
+      "y": 0.5,
+      "zoom": 2.4
+     },
+     "to": {
+      "x": 0.55,
+      "y": 0.5,
+      "zoom": 2.7
+     }
+    }
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "In dry sections, they ride stretchers, hauled over rocks with climbers' pulleys.",
+   "claim_ids": [
+    "c5"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "none",
+    "transition": "whip",
+    "ground": {
+     "y": 0.0,
+     "material": "rock"
+    },
+    "tunnels": [
+     {
+      "points": [
+       [
+        -0.05,
+        0.58
+       ],
+       [
+        0.3,
+        0.55
+       ],
+       [
+        0.55,
+        0.47
+       ],
+       [
+        0.8,
+        0.42
+       ],
+       [
+        1.05,
+        0.4
+       ]
+      ],
+      "width": 200
+     }
+    ],
+    "actors": [
+     {
+      "character": "rescuer",
+      "pose": "pull",
+      "on_tunnel": 0,
+      "progress": [
+       0.62,
+       0.77
+      ],
+      "lamp": true
+     },
+     {
+      "character": "rescuer",
+      "pose": "pull",
+      "on_tunnel": 0,
+      "progress": [
+       0.57,
+       0.72
+      ],
+      "scale": 0.97
+     },
+     {
+      "character": "boydiver",
+      "pose": "lie",
+      "on_tunnel": 0,
+      "progress": [
+       0.47,
+       0.62
+      ]
+     },
+     {
+      "character": "rescuer",
+      "pose": "push",
+      "on_tunnel": 0,
+      "progress": [
+       0.4,
+       0.55
+      ]
+     }
+    ],
+    "props": [
+     {
+      "type": "rope",
+      "at": [
+       0.5,
+       0.49
+      ],
+      "to": [
+       0.95,
+       0.39
+      ]
+     },
+     {
+      "type": "pole",
+      "at": [
+       0.95,
+       0.42
+      ],
+      "snap": false
+     }
+    ],
+    "fx": [
+     {
+      "type": "darkness",
+      "intensity": 0.7
+     }
+    ],
+    "callouts": [
+     {
+      "text": "PULLEYS",
+      "at": [
+       0.9,
+       0.38
+      ],
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 1.5
+     }
+    ],
+    "sounds": [
+     {
+      "type": "footsteps",
+      "start": 0,
+      "gain": 0.6
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.5,
+      "y": 0.48,
+      "zoom": 1.8
+     },
+     "to": {
+      "x": 0.62,
+      "y": 0.46,
+      "zoom": 2.0
+     }
+    }
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "Four boys come out on July eighth. Four more on the ninth. On the tenth, the last four and their coach.",
+   "claim_ids": [
+    "c6"
+   ],
+   "visual": {
+    "kind": "card",
+    "style": "timeline",
+    "transition": "zoom",
+    "background": "rock",
+    "title": "Out alive",
+    "items": [
+     {
+      "label": "July 8",
+      "value": "4 boys"
+     },
+     {
+      "label": "July 9",
+      "value": "4 boys"
+     },
+     {
+      "label": "July 10",
+      "value": "4 boys + coach"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "The doctor and three SEALs dive out last. Inside, a pump fails, and about a hundred rescuers race the rising water.",
+   "claim_ids": [
+    "c7"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "none",
+    "transition": "cut",
+    "ground": {
+     "y": 0.2,
+     "material": "rock",
+     "profile": [
+      [
+       -0.05,
+       0.27
+      ],
+      [
+       0.1,
+       0.24
+      ],
+      [
+       0.35,
+       0.12
+      ],
+      [
+       0.65,
+       0.08
+      ],
+      [
+       1.05,
+       0.15
+      ]
+     ]
+    },
+    "tunnels": [
+     {
+      "points": [
+       [
+        0.0,
+        0.27
+       ],
+       [
+        0.1,
+        0.36
+       ],
+       [
+        0.22,
+        0.5
+       ],
+       [
+        0.34,
+        0.46
+       ],
+       [
+        0.45,
+        0.39
+       ],
+       [
+        0.56,
+        0.45
+       ],
+       [
+        0.66,
+        0.52
+       ],
+       [
+        0.74,
+        0.47
+       ],
+       [
+        0.79,
+        0.415
+       ],
+       [
+        0.88,
+        0.405
+       ],
+       [
+        1.05,
+        0.405
+       ]
+      ],
+      "width": 100
+     }
+    ],
+    "water": {
+     "y": [
+      0.56,
+      0.43
+     ],
+     "inTunnelsOnly": true,
+     "x": [
+      0.0,
+      0.75
+     ],
+     "color": "#5a6a52"
+    },
+    "actors": [
+     {
+      "character": "rescuer",
+      "pose": "run",
+      "on_tunnel": 0,
+      "progress": [
+       0.42,
+       0.2
+      ],
+      "crowd": 4,
+      "spread": 0.03,
+      "stagger": 0.2,
+      "facing": "left"
+     },
+     {
+      "character": "seal",
+      "pose": "swim",
+      "on_tunnel": 0,
+      "progress": [
+       0.75,
+       0.6
+      ],
+      "lamp": true,
+      "facing": "left"
+     }
+    ],
+    "props": [
+     {
+      "type": "pipe",
+      "at": [
+       0.3,
+       0.46
+      ],
+      "to": [
+       0.45,
+       0.39
+      ]
+     }
+    ],
+    "fx": [
+     {
+      "type": "leak",
+      "at": [
+       0.38,
+       0.43
+      ],
+      "dir": 90,
+      "color": "#cfe6ff",
+      "start": 0.8
+     },
+     {
+      "type": "shake",
+      "start": 1,
+      "end": 2,
+      "intensity": 0.4
+     }
+    ],
+    "callouts": [
+     {
+      "text": "PUMP FAILS",
+      "at": [
+       0.38,
+       0.4
+      ],
+      "side": "up",
+      "color": "#ff3b30",
+      "start": 1.0
+     }
+    ],
+    "sounds": [
+     {
+      "type": "rushing_water",
+      "start": 0.8,
+      "gain": 0.9
+     },
+     {
+      "type": "power_down",
+      "start": 0.6
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.45,
+      "y": 0.42,
+      "zoom": 1.6
+     },
+     "to": {
+      "x": 0.35,
+      "y": 0.44,
+      "zoom": 1.8
+     }
+    }
+   }
+  },
+  {
+   "id": "s9",
+   "narration": "Eighteen days after walking in, all thirteen are out alive. Each boy lost about two kilos.",
+   "claim_ids": [
+    "c8"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "day",
+    "transition": "fade",
+    "ground": {
+     "y": 0.62,
+     "material": "earth",
+     "profile": [
+      [
+       -0.05,
+       0.66
+      ],
+      [
+       0.3,
+       0.62
+      ],
+      [
+       0.6,
+       0.6
+      ],
+      [
+       0.8,
+       0.42
+      ],
+      [
+       1.05,
+       0.3
+      ]
+     ]
+    },
+    "shapes": [
+     {
+      "material": "#0b0c0e",
+      "points": [
+       [
+        0.78,
+        0.6
+       ],
+       [
+        0.84,
+        0.49
+       ],
+       [
+        0.92,
+        0.47
+       ],
+       [
+        0.95,
+        0.6
+       ]
+      ]
+     }
+    ],
+    "props": [
+     {
+      "type": "tent",
+      "at": [
+       0.18,
+       0.65
+      ]
+     },
+     {
+      "type": "flag",
+      "at": [
+       0.5,
+       0.62
+      ]
+     },
+     {
+      "type": "pine",
+      "at": [
+       0.9,
+       0.36
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "character": "rescuer",
+      "pose": "cheer",
+      "path": [
+       [
+        0.25,
+        0.64
+       ],
+       [
+        0.35,
+        0.63
+       ]
+      ],
+      "crowd": 5,
+      "spread": 0.04,
+      "stagger": 0.15
+     },
+     {
+      "character": "seal",
+      "pose": "walk",
+      "path": [
+       [
+        0.86,
+        0.5
+       ],
+       [
+        0.7,
+        0.59
+       ]
+      ],
+      "facing": "left"
+     }
+    ],
+    "hud": [
+     {
+      "label": "Out alive",
+      "from": 0,
+      "to": 13,
+      "pos": "tl"
+     }
+    ],
+    "callouts": [
+     {
+      "text": "18 DAYS",
+      "at": [
+       0.6,
+       0.45
+      ],
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 1.5
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.45,
+      "y": 0.56,
+      "zoom": 1.3
+     },
+     "to": {
+      "x": 0.6,
+      "y": 0.54,
+      "zoom": 1.5
+     }
+    }
+   }
+  },
+  {
+   "id": "s10",
+   "narration": "And one name stays with this story. Saman Kunan, the diver who gave his life trying to bring them home.",
+   "claim_ids": [
+    "c9"
+   ],
+   "visual": {
+    "kind": "card",
+    "style": "text",
+    "transition": "fade",
+    "background": "rock",
+    "value": "In memory of Saman Kunan"
+   }
+  }
+ ],
+ "metadata": {
+  "youtube_title": "The Doctor Who Put 12 Boys to Sleep to Save Them (Part 3)",
+  "hashtags": [
+   "#ThamLuang",
+   "#CaveRescue",
+   "#SurvivalStory"
+  ]
+ }
+}
