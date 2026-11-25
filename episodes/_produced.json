@@ -14,9 +14,13 @@
    "pillar": "survival",
    "part": 1,
    "parts": 3,
-   "status": "published",
+   "status": "published_partial",
    "note": "publicada tras retirar Luis la parte 2",
-   "published": "2026-11-25 09:54 Madrid (Buffer, publicar ya: Instagram, TikTok, YouTube)"
+   "published": "2026-11-25 09:54 Madrid: Instagram y TikTok enviados; YouTube ERROR (límite diario de subidas del canal alcanzado)",
+   "links": {
+    "instagram": "https://www.instagram.com/reel/DgKJYbVhT6Q/",
+    "tiktok": "https://tiktok.com/@mayday.atlas/video/7712029698745797927"
+   }
   },
   {
    "id": "2026-11-25-aloha-243-01-en",
@@ -36,7 +40,12 @@
    "parts": 3,
    "status": "published",
    "note": "9:00 25-11-2026; sin informe oficial (rescate, no accidente investigado): Wikipedia con referencias + CNN, NBC, Live Science; render 1/1 sin reintento: 57,8 s, QA OK, movimiento 98,4%, alineación 81,3%, voz Gemini; salió 6 min antes que la parte 1; Luis confirma que las dos quedan subidas",
-   "published": "2026-11-25 09:48 Madrid (Buffer, publicar ya: Instagram, TikTok, YouTube)"
+   "published": "2026-11-25 09:48 Madrid (Buffer, publicar ya: Instagram, TikTok, YouTube)",
+   "links": {
+    "instagram": "https://www.instagram.com/reel/DgKIuhEgwlP/",
+    "tiktok": "https://tiktok.com/@mayday.atlas/video/7712028210350935335",
+    "youtube": "https://www.youtube.com/shorts/x8vGnLlMqzs"
+   }
   }
  ],
  "series_pending": [
