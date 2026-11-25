@@ -5,10 +5,15 @@ Responde a Luis en español. Proyecto: Shorts verticales en inglés sobre desast
 
 ## Reparto
 - **Norma de Luis (24-11-2026): no lanzar ningún render en GitHub Actions sin que Luis lo pida.** Las mejoras se prueban con la vista previa local (`cutaway.engine.preview`) y renders locales; el workflow es solo manual.
-- **Excepción autorizada por Luis (24-11-2026, opción B):** la tarea programada diaria puede lanzar el render de sus **2 episodios del día** (más 1 reintento si el QA falla). Ningún otro render sin permiso.
+- **Excepción autorizada por Luis (24-11-2026, opción B):** la tarea programada diaria puede lanzar el render de sus **2 vídeos del día** (un vídeo de 2 partes son 2 renders; más 1 reintento al día si el QA falla). Ningún otro render sin permiso.
 - Registro de casos producidos y series pendientes: `episodes/_produced.json` (no repetir casos salvo la siguiente parte de una serie).
 - Este canal lo lleva **solo Claude** (sin ChatGPT): investigación, guiones con fuentes, storyboards, render, QA y publicación.
 - Luis solo aprueba gastos, da permisos y crea cuentas. Trabajo **paso a paso**: un paso cada vez, el siguiente solo cuando el anterior está hecho.
+
+## Partes (norma de Luis, 25-11-2026)
+- Cada caso es **un vídeo de 1 parte**. Solo si la historia es excepcional, **como mucho 2 partes**; nunca 3.
+- Un caso de 2 partes cuenta como **un solo vídeo** del día: la misma producción hace y renderiza las dos partes, y al publicar
+  la parte 2 sale como mucho **2 horas** después de la parte 1 (mayday-publish con mode `later`, delay_minutes ≤ 120). La otra producción del día hace su propio vídeo.
 
 ## Nicho (24-11-2026)
 Cinco pilares en rotación: AIRE (accidentes, aterrizajes milagrosos, vuelos desaparecidos), MAR (hundimientos, náufragos),

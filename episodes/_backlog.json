@@ -1,5 +1,5 @@
 {
- "note": "Banco de casos con su fuente oficial. La tarea diaria elige de aquí (rotando pilares), VERIFICA la fuente con búsqueda web antes de escribir y marca status 'used'. Las fuentes son orientativas: no citar un dato que no aparezca en una fuente comprobada.",
+ "note": "Banco de casos con su fuente oficial. La tarea diaria elige de aquí (rotando pilares), VERIFICA la fuente con búsqueda web antes de escribir y marca status 'used'. Las fuentes son orientativas: no citar un dato que no aparezca en una fuente comprobada. Norma 25-11-2026: 1 parte por defecto; 2 solo si la historia lo merece de verdad; nunca 3.",
  "cases": [
   {
    "case": "US Airways 1549 – Miracle on the Hudson",
@@ -127,9 +127,10 @@
    "pillar": "sea",
    "angle": "The 'unsinkable' ship and the 2 hours 40 minutes to sink",
    "official_source": "US Senate inquiry and British Wreck Commissioner's inquiry (1912)",
-   "parts": 3,
+   "parts": 2,
    "cross_section": "corte del casco inundándose compartimento a compartimento",
-   "status": "pending"
+   "status": "pending",
+   "note": "reducido a 2 partes (norma 25-11-2026)"
   },
   {
    "case": "SS El Faro",
@@ -197,9 +198,10 @@
    "pillar": "survival",
    "angle": "Ship crushed by ice; 28 men survive 2 years in Antarctica",
    "official_source": "Shackleton's 'South' (1919) and Royal Geographical Society records",
-   "parts": 3,
+   "parts": 2,
    "cross_section": "barco atrapado en hielo, bote salvavidas",
-   "status": "pending"
+   "status": "pending",
+   "note": "reducido a 2 partes (norma 25-11-2026)"
   },
   {
    "case": "Poon Lim – 133 days on a raft",
@@ -227,9 +229,10 @@
    "pillar": "land",
    "angle": "A safety test destroys a nuclear reactor",
    "official_source": "IAEA INSAG-7 (1992)",
-   "parts": 3,
+   "parts": 2,
    "cross_section": "corte del reactor, tapa volando",
-   "status": "pending"
+   "status": "pending",
+   "note": "reducido a 2 partes (norma 25-11-2026)"
   },
   {
    "case": "Fukushima Daiichi",
@@ -337,9 +340,10 @@
    "pillar": "survival",
    "angle": "33 miners survive 69 days 700 metres underground",
    "official_source": "Chilean government records and press",
-   "parts": 3,
+   "parts": 2,
    "cross_section": "mina profunda, sonda, cápsula Fénix",
-   "status": "pending"
+   "status": "pending",
+   "note": "reducido a 2 partes (norma 25-11-2026)"
   },
   {
    "case": "Andes flight 571",
@@ -347,9 +351,10 @@
    "pillar": "survival",
    "angle": "A rugby team survives 72 days in the Andes",
    "official_source": "Survivors' accounts and Uruguayan Air Force records",
-   "parts": 3,
+   "parts": 2,
    "cross_section": "avión partido en la nieve, caminata",
-   "status": "pending"
+   "status": "pending",
+   "note": "reducido a 2 partes (norma 25-11-2026)"
   },
   {
    "case": "Juliane Koepcke – LANSA 508",

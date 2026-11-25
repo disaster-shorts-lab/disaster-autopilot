@@ -201,6 +201,9 @@ def validate(ep: dict) -> list[str]:
         return errs
     if not ID_RE.match(ep["episode_id"]):
         errs.append("episode_id debe ser AAAA-MM-DD-slug-en (minúsculas y guiones)")
+    # Norma de Luis (25-11-2026): un vídeo = 1 parte; como mucho 2 si la historia lo merece de verdad.
+    if str(ep["episode_id"])[:10] >= "2026-11-26" and int(ep.get("parts") or 1) > 2:
+        errs.append("parts: como mucho 2 partes por caso (norma de 25-11-2026)")
     if ep.get("music", "dread") not in SPEC["music"]:
         errs.append(f"music '{ep.get('music')}' no existe ({', '.join(SPEC['music'])})")
     src = {s.get("id") for s in ep["sources"]}

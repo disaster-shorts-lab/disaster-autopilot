@@ -35,7 +35,8 @@ def main():
     ap.add_argument("--video", required=True)
     ap.add_argument("--manifest", required=True)
     ap.add_argument("--release", required=True)
-    ap.add_argument("--mode", choices=["now", "queue", "draft"], default="draft")
+    ap.add_argument("--mode", choices=["now", "later", "queue", "draft"], default="draft")
+    ap.add_argument("--delay-minutes", type=int, default=110, help="mode later: minutos desde ahora (parte 2 de un vídeo: ≤ 120)")
     ap.add_argument("--output", required=True)
     a = ap.parse_args()
     if os.environ.get("PUBLISH_CONFIRM") != "YES":
@@ -44,7 +45,11 @@ def main():
     if not (man.get("qa") or {}).get("passed"):
         raise SystemExit("el render no pasó el QA: no se publica")
     rel = load_release(a.release)
-    out = {"episode_id": a.episode_id, "mode": a.mode, "posts": {}}
+    due_at = None
+    if a.mode == "later":   # programado: la parte 2 de un vídeo sale como mucho 2 h después de la parte 1
+        from datetime import datetime, timedelta, timezone
+        due_at = (datetime.now(timezone.utc) + timedelta(minutes=max(10, min(a.delay_minutes, 120)))).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+    out = {"episode_id": a.episode_id, "mode": a.mode, "posts": {}, "due_at": due_at}
     up = cloudinary_upload.upload(a.video, a.episode_id, os.getenv("CLOUDINARY_CLOUD_NAME", ""), os.getenv("CLOUDINARY_API_KEY", ""),
                                   os.getenv("CLOUDINARY_API_SECRET", ""), execute=True, prefix="mayday")
     out["video_url"] = up["secure_url"]
@@ -52,7 +57,7 @@ def main():
     ids = identify_accounts(get_channels(key))
     for p in ("instagram", "tiktok", "youtube"):
         q = video_post_query(p, rel[p], up["secure_url"], ids[p], save_to_draft=a.mode == "draft", share_now=a.mode == "now",
-                             category=str(rel["youtube"].get("category", "27")))
+                             due_at=due_at, category=str(rel["youtube"].get("category", "27")))
         try:
             out["posts"][p] = {"ok": True, "post_id": graphql(q, key)}
         except Exception as err:   # noqa: BLE001 — una red no debe tumbar las otras

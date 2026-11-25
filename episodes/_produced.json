@@ -1,5 +1,5 @@
 {
- "note": "Registro de episodios del canal. Lo actualiza la tarea diaria: un caso no se repite salvo como siguiente parte de su serie.",
+ "note": "Registro de episodios del canal. Lo actualiza la tarea diaria: un caso no se repite salvo como siguiente parte de su serie. Norma 25-11-2026: un vídeo = 1 parte (como mucho 2). Si son 2, se producen en la misma producción y la parte 2 sale ≤ 2 h después de la 1; las dos cuentan como un solo vídeo del día.",
  "pillar_rotation": [
   "survival",
   "air",
@@ -53,9 +53,9 @@
    "pillar": "survival",
    "part": 3,
    "parts": 3,
-   "status": "published_partial",
+   "status": "published",
    "note": "pedido por Luis el 25-11 por la mañana (render extra autorizado, no cuenta como producción de las 17:00); primer render con alineación forzada, desenfoque y cámara nueva; render OK: 60,2 s, QA OK, movimiento 99,9% (propio 93,5%), alineación forzada 100%, voz Gemini",
-   "published": "2026-11-25 12:53 Madrid: Instagram y TikTok enviados; YouTube ERROR (límite diario de subidas)",
+   "published": "2026-11-25 12:53 Madrid: Instagram y TikTok enviados; YouTube ERROR (límite diario de subidas); YouTube subido a mano por Luis el 25-11",
    "links": {
     "instagram": "https://www.instagram.com/reel/DgKd-kbhvcQ/",
     "tiktok": "https://tiktok.com/@mayday.atlas/video/7712075960056679713"
