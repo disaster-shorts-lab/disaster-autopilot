@@ -28,6 +28,7 @@ export interface ActorSpec {
   bubbles?: boolean;
   speed?: number;                          // ciclos de animación por segundo (andar, nadar…)
   appear?: number;                         // segundo de la escena en que aparece
+  say?: { text: string; at: number; dur?: number }[];   // bocadillos (s desde el inicio de la escena)
   crowd?: number;                          // multitud: repite el actor n veces (≤ 40)
   spread?: number;                         // separación entre personas de la multitud (fracción del ancho, 0,045 por defecto)
   stagger?: number;                        // segundos de retraso entre cada aparición de la multitud
@@ -146,9 +147,9 @@ export interface CardVisual {
 }
 
 export type InfoTone = "white" | "yellow" | "red" | "ice" | "green" | "grey";
-export type InfoBg = "navy" | "slate" | "night" | "dark" | "ice" | "dusk" | "fog";
+export type InfoBg = "navy" | "slate" | "night" | "dark" | "ice" | "dusk" | "fog" | "paper";
 /** Gráfico del estilo infografía (InfoScene.tsx). Campos según `type`; ver EPISODE_FORMAT.md. */
-export interface InfoGraphic { type: "vehicle" | "map" | "icons" | "counter" | "versus" | "timeline" | "section" | "chapter" | "radar" | "bars" | "clock" | "calendar" | "cards"; [k: string]: unknown }
+export interface InfoGraphic { type: "vehicle" | "map" | "icons" | "counter" | "versus" | "timeline" | "section" | "chapter" | "radar" | "bars" | "clock" | "calendar" | "cards" | "chart"; [k: string]: unknown }
 export interface InfoBeat {
   on?: string;                             // palabra(s) de la narración que disparan el beat (la resuelve timeline.py)
   at?: number;                             // segundos desde el inicio de la escena (los rellena timeline.py)
@@ -156,6 +157,7 @@ export interface InfoBeat {
   sub?: string; note?: string; note_tone?: InfoTone;
   graphic?: InfoGraphic | InfoGraphic[] | null;   // undefined = hereda el anterior; null = sin gráfico
   bg?: InfoBg; ground?: boolean; flash?: boolean; shake?: boolean;
+  pop?: "?" | "!" | "?!";                  // signo que salta sobre la escena
 }
 export interface InfoVisual { kind: "info"; bg?: InfoBg; ground?: boolean; tag?: string; beats: InfoBeat[]; transition?: string }
 
@@ -179,5 +181,6 @@ export interface EpisodeProps extends Record<string, unknown> {
   scenes: SceneProps[];
   watermark?: string;
   motionBlur?: boolean;
-  header?: { text: string; label?: string };   // cabecera fija de serie (InfoScene/Episode)
+  header?: { text: string; label?: string };
+  captionsStyle?: "chunk" | "word";          // subtítulos por bloques (defecto) o una palabra cada vez   // cabecera fija de serie (InfoScene/Episode)
 }

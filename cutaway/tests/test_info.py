@@ -62,3 +62,18 @@ def test_demo_fixture_uses_every_new_graphic_and_is_valid():
     assert any("header" in e for e in validate(bad))
     bad = copy.deepcopy(demo); bad["scenes"][2]["visual"]["beats"][1]["graphic"]["items"] = [{"label": "a", "value": "big"}]
     assert any("bars" in e or "barras" in e for e in validate(bad))
+
+
+def test_maps_demo_fixture_is_valid_and_rejects_bad_fields():
+    demo = json.loads((ROOT / "cutaway" / "tests" / "fixtures" / "info_demo_maps.json").read_text())
+    assert validate(demo) == []
+    m = demo["scenes"][0]["visual"]["beats"][1]["graphic"]
+    assert m["fills"] and m["arrows"] and m["tokens"]
+    bad = copy.deepcopy(demo); bad["scenes"][0]["visual"]["beats"][1]["graphic"]["arrows"][0]["to"] = [500, 0]
+    assert any("arrows" in e for e in validate(bad))
+    bad = copy.deepcopy(demo); bad["scenes"][0]["visual"]["beats"][1]["graphic"]["fills"][0]["tone"] = "pink"
+    assert any("fills" in e for e in validate(bad))
+    bad = copy.deepcopy(demo); bad["captions_style"] = "karaoke"
+    assert any("captions_style" in e for e in validate(bad))
+    bad = copy.deepcopy(demo); bad["scenes"][3]["visual"]["actors"][0]["say"][0]["text"] = "x" * 60
+    assert any("say" in e for e in validate(bad))

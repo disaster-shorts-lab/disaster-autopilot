@@ -282,7 +282,26 @@ el titular ya cuenta la historia. `characters` puede ser `[]`.
   - `cards`: `{items: [{label, text}] (≤3), pick?, drop?: [índices], question?}` — tarjetas clavadas en un tablero: teorías, sospechas,
     pruebas. `pick` resalta la confirmada; `drop` tacha las descartadas.
   - `vehicle.hole`: `{x (−1…1 a lo largo del casco), y, start, label, inward}` — agujero con chorro de agua (vía de agua, impacto, torpedo).
-- Fondo `fog`: gris con bancos de niebla que pasan delante y detrás.
+- Fondo `fog`: gris con bancos de niebla que pasan delante y detrás. Fondo `paper`: blanco limpio (escenas «de pizarra» con un personaje
+  y un objeto); en fondos claros (`paper`, `ice`) el titular pasa a texto oscuro solo.
+- **Mapas, recursos de los explicativos de mapas virales (26-11-2026)** — dentro de `graphic.type = "map"`:
+  - Relieve por defecto: océano azul verdoso, plataforma costera clara y terreno sombreado, y el mapa ocupa toda la pantalla
+    (`"relief": false` vuelve al mapa plano). Dibujado por el motor: nada de imágenes satélite.
+  - `fills: [{country, tone (yellow|red|purple|blue|green|orange|grey|white|ice|dark) o color}]` — países rellenos por bando. Entre
+    beats el color cambia con fundido; los rellenos del beat anterior se mantienen (`"keep_fills": false` los quita).
+  - `arrows: [{from: [lon, lat], to: [lon, lat], bend (−1…1, 0,35 por defecto), tone, dashed, width, seconds, delay}]` — flechas
+    curvas con punta que se dibujan (ataques, rutas, avances). Solo trayectorias documentadas.
+  - `blasts: [{lon, lat, big?, drop? (bomba que cae antes), delay?}]` — explosión con onda y rayos que deja un fuego pequeño.
+  - `tokens: [{lon, lat, to?: [lon, lat], text (2–3 letras), tone, seconds}]` — fichas redondas (bando, barco, unidad) que se mueven.
+  - `faces: [{country, mood: angry|worried|happy|neutral, scale?, at?}]` — el país con cara (ojos, cejas, boca).
+  - Nombres de país como en Natural Earth (`United States of America`, `Russia`, `Japan`, `Ukraine`…).
+- `chart`: `{points (2–12 números con fuente), labels?, title?, tone?, easel? (true), seconds?}` — gráfico de línea en un caballete;
+  rojo si baja, verde si sube.
+- Beat `pop`: `"?"`, `"!"` o `"?!"` — signo enorme que salta sobre la escena (misterio, alarma).
+- **Subtítulos de una palabra**: `"captions_style": "word"` en el episodio (una palabra cada vez, amarilla y grande); por defecto `chunk`.
+- **Bocadillos** en el corte transversal: actor `say: [{text ≤40, at (s de la escena), dur?}]`. Solo frases con fuente
+  (transcripciones oficiales) o exclamaciones genéricas que no se atribuyen a nadie («Brace!», «Mayday!»); nunca citas inventadas.
+- Demo (no se produce): `cutaway/tests/fixtures/info_demo_maps.json`.
 - **Cabecera fija de serie** (episodio, cualquier estilo): `"header": {"text": "Every Way a Ship Can Sink Explained", "label": "Part 1"}` —
   caja blanca arriba durante todo el vídeo y etiqueta abajo (formato de los recopilatorios virales «Every Way…»). Texto ≤48, etiqueta ≤14.
 - Demo de todos estos recursos (no se produce): `cutaway/tests/fixtures/info_demo.json`

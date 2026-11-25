@@ -355,7 +355,8 @@
   "bars",
   "clock",
   "calendar",
-  "cards"
+  "cards",
+  "chart"
  ],
  "info_backgrounds": [
   "navy",
@@ -364,7 +365,8 @@
   "dark",
   "ice",
   "dusk",
-  "fog"
+  "fog",
+  "paper"
  ],
  "info_tones": [
   "white",
@@ -407,5 +409,17 @@
   "air",
   "mud",
   "coal"
+ ],
+ "info_fills": [
+  "yellow",
+  "red",
+  "purple",
+  "blue",
+  "green",
+  "orange",
+  "grey",
+  "white",
+  "ice",
+  "dark"
  ]
 }

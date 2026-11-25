@@ -35,9 +35,20 @@ function chunks(words: CaptionWord[]): CaptionWord[][] {
   return out;
 }
 
-const Captions: React.FC<{ scenes: SceneProps[] }> = ({ scenes }) => {
+const Captions: React.FC<{ scenes: SceneProps[]; mode?: string }> = ({ scenes, mode }) => {
   const frame = useCurrentFrame();
-  const all = scenes.filter((s) => s.visual.kind !== "info").flatMap((s) => chunks(s.words));   // en infografía el titular ya cuenta la historia
+  const vis = scenes.filter((s) => s.visual.kind !== "info");   // en infografía el titular ya cuenta la historia
+  if (mode === "word") {   // una sola palabra cada vez, grande y amarilla (medido en explicativos virales: obliga a seguir mirando)
+    const ws = vis.flatMap((s) => s.words);
+    const w = ws.find((x, i) => frame >= x.s && frame < (ws[i + 1]?.s ?? x.e + 6) && frame <= x.e + 10);
+    if (!w) return null;
+    const k = EASE.out(clamp((frame - w.s) / 3));
+    const txt = w.w.replace(/[.,;:!?"]+$/g, "").toUpperCase();
+    return <div style={{ position: "absolute", left: 40, right: 40, top: 1300, textAlign: "center", transform: `scale(${0.8 + 0.2 * k}) rotate(${-2 + 2 * k}deg)` }}>
+      <span style={{ fontFamily: "Montserrat", fontWeight: 900, fontStyle: "italic", fontSize: Math.min(120, 1500 / Math.max(4, txt.length)), color: "#FFE14D",
+        WebkitTextStroke: "14px #000", paintOrder: "stroke fill", textShadow: "0 6px 0 rgba(0,0,0,.55)" }}>{txt}</span></div>;
+  }
+  const all = vis.flatMap((s) => chunks(s.words));
   const cur = all.find((c) => frame >= c[0].s && frame <= c[c.length - 1].e + 4);
   if (!cur) return null;
   const pop = EASE.out(clamp((frame - cur[0].s) / 4));
@@ -167,7 +178,7 @@ export const Episode: React.FC<EpisodeProps> = (p) => {
       ))}
       <Grain />
       {p.title ? <Sequence from={0} durationInFrames={titleFrames}><Title text={p.title.text} part={p.title.part} frames={titleFrames} /></Sequence> : null}
-      {p.captions ? <Captions scenes={p.scenes} /> : null}
+      {p.captions ? <Captions scenes={p.scenes} mode={p.captionsStyle} /> : null}
       {p.header ? <Header text={p.header.text} label={p.header.label} /> : null}
       {p.watermark ? <div style={{ position: "absolute", top: 120, width: "100%", textAlign: "center", fontFamily: "Montserrat", fontWeight: 900, fontSize: 30, letterSpacing: 6, color: "rgba(255,255,255,.55)" }}>{p.watermark}</div> : null}
     </AbsoluteFill>

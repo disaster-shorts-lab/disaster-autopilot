@@ -634,6 +634,22 @@ export const World: React.FC<{ v: WorldVisual; t: number; dur: number; uid: stri
             <text x={0} y={0} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={38} fill="#fff" stroke="#000" strokeWidth={9} paintOrder="stroke">{txt.toUpperCase()}</text>
           </g>;
         })}
+        {actors.filter((x) => x.s.visible && x.a.say && x.a.say.length).map(({ a, s, i }) => {   // bocadillos (solo frases con fuente o exclamaciones genéricas)
+          const b = a.say!.find((q) => t >= q.at && t <= q.at + (q.dur ?? 2.2)); if (!b) return null;
+          const k = EASE.out(clamp((t - b.at) / 0.22)) * clamp((b.at + (b.dur ?? 2.2) - t) / 0.18);
+          const ch = chars[a.character]; const ag = AGE_SCALE[ch?.age ?? "adult"]; const prone = PRONE.has(a.pose); const z = 1 / zoom;
+          const lines: string[] = []; let l = "";
+          for (const w of b.text.split(" ")) { if ((l + " " + w).trim().length > 16 && l) { lines.push(l); l = w; } else l = (l + " " + w).trim(); }
+          if (l) lines.push(l);
+          const bw = Math.max(...lines.map((x) => x.length)) * 23 + 60, bh = lines.length * 46 + 36;
+          const side = (a.facing === "left" ? -1 : 1);
+          return <g key={`say${i}`} transform={`translate(${s.x + side * 70 * (a.scale ?? 1)},${s.y - (prone ? 160 : 330) * (a.scale ?? 1) * ag}) scale(${z * (0.7 + 0.3 * k)})`} opacity={k}>
+            <path d={`M ${-side * 30} ${bh / 2 - 4} L ${-side * 70} ${bh / 2 + 46} L ${-side * 2} ${bh / 2 - 4} Z`} fill="#fff" stroke="#000" strokeWidth={5} strokeLinejoin="round" />
+            <rect x={-bw / 2} y={-bh / 2} width={bw} height={bh} rx={26} fill="#fff" stroke="#000" strokeWidth={5} />
+            <rect x={-side * 46 - 18} y={bh / 2 - 12} width={60} height={14} fill="#fff" />
+            {lines.map((x, j) => <text key={j} x={0} y={-bh / 2 + 52 + j * 46} textAnchor="middle" fontFamily="Montserrat" fontWeight={800} fontSize={38} fill="#111">{x}</text>)}
+          </g>;
+        })}
         {v.life !== false ? <LifeWorld kind={sceneKind(v)} sky={sky} t={t} W={W} H={H} skyBottom={v.ground ? groundY : waterY ?? H} /> : null}
       </g>
       {v.life !== false ? <LifeFront kind={sceneKind(v)} t={t} SW={SW} SH={SH} camX={cx} zoom={zoom} uid={uid} night={night} /> : null}

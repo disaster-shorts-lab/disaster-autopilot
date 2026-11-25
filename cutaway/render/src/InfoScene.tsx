@@ -29,10 +29,11 @@ const SHADOW = "0 6px 22px rgba(0,0,0,.55), 0 2px 0 rgba(0,0,0,.35)";
 const COUNTRIES = (feature(countries50 as any, (countries50 as any).objects.countries) as any).features as any[];
 
 // --------------------------------------------------------------------------------- fondos
-export const INFO_BGS = ["navy", "slate", "night", "dark", "ice", "dusk", "fog"] as const;
+export const INFO_BGS = ["navy", "slate", "night", "dark", "ice", "dusk", "fog", "paper"] as const;
+const LIGHT = new Set(["paper", "ice"]);   // fondos claros: texto oscuro
 const BG: Record<string, [string, string]> = {
   navy: ["#132033", "#080d15"], slate: ["#a3aab3", "#5c636c"], night: ["#0d1119", "#05070b"],
-  dark: ["#1b1f25", "#0c0e11"], ice: ["#d9e3ec", "#9fb2c3"], dusk: ["#3a3550", "#14121d"], fog: ["#b9bec4", "#7d848c"],
+  dark: ["#1b1f25", "#0c0e11"], ice: ["#d9e3ec", "#9fb2c3"], dusk: ["#3a3550", "#14121d"], fog: ["#b9bec4", "#7d848c"], paper: ["#fbfaf7", "#ecebe6"],
 };
 
 const Background: React.FC<{ bg: string; ground: boolean; t: number; uid: string }> = ({ bg, ground, t, uid }) => {
@@ -40,7 +41,7 @@ const Background: React.FC<{ bg: string; ground: boolean; t: number; uid: string
   return <g>
     <defs>
       <linearGradient id={`${uid}-bg`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={a} /><stop offset={ground ? 0.62 : 1} stopColor={b} /></linearGradient>
-      <radialGradient id={`${uid}-vig`} cx="0.5" cy="0.48" r="0.78"><stop offset="0.55" stopColor="#000" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.5" /></radialGradient>
+      <radialGradient id={`${uid}-vig`} cx="0.5" cy="0.48" r="0.78"><stop offset="0.55" stopColor="#000" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity={bg === "paper" ? 0.08 : 0.5} /></radialGradient>
     </defs>
     <rect width={SW} height={SH} fill={`url(#${uid}-bg)`} />
     {bg === "night" ? [...Array(70)].map((_, i) => <circle key={i} cx={rand(i) * SW} cy={rand(i + 99) * (ground ? GY : SH)} r={1 + rand(i + 7) * 2.2} fill="#fff"
@@ -71,13 +72,15 @@ function wrap(s: string, max: number): string[] {
   return out;
 }
 
-const Line: React.FC<{ s: string; size: number; color: string; q: number; i: number }> = ({ s, size, color, q, i }) => {
+const Line: React.FC<{ s: string; size: number; color: string; q: number; i: number; light?: boolean }> = ({ s, size, color, q, i, light }) => {
   const k = EASE.out(clamp(q * 1.6 - i * 0.18));
   const fs = Math.min(size, Math.floor(1320 / Math.max(4, s.length)));
-  return <div style={{ ...FONT, fontSize: fs, lineHeight: 1.04, color, textShadow: SHADOW, opacity: k, transform: `translateY(${(1 - k) * 46}px) scale(${0.9 + 0.1 * k})` }}>{s}</div>;
+  return <div style={{ ...FONT, fontSize: fs, lineHeight: 1.04, color, textShadow: light ? "0 3px 0 rgba(0,0,0,.08)" : SHADOW, opacity: k, transform: `translateY(${(1 - k) * 46}px) scale(${0.9 + 0.1 * k})` }}>{s}</div>;
 };
 
-const Headline: React.FC<{ b: InfoBeat; tag?: string; bt: number; out: number }> = ({ b, tag, bt, out }) => {
+const Headline: React.FC<{ b: InfoBeat; tag?: string; bt: number; out: number; light?: boolean }> = ({ b, tag, bt, out, light }) => {
+  const W0 = light ? "#1b1f25" : "#fff"; const Y0 = light ? "#d99a00" : TONES.yellow;
+  const tn = (t: string | undefined, d: "w" | "y") => (t === "white" && light ? W0 : t === "yellow" && light ? Y0 : t ? tone(t) : d === "w" ? W0 : Y0);
   const q = clamp(bt / 0.5);
   const pre = b.pre ? wrap(b.pre.toUpperCase(), 22) : [];
   const head = b.head ? wrap(b.head.toUpperCase(), 14) : [];
@@ -91,14 +94,23 @@ const Headline: React.FC<{ b: InfoBeat; tag?: string; bt: number; out: number }>
         transform: `scale(${0.85 + 0.15 * pill})`, boxShadow: "0 4px 16px rgba(0,0,0,.35)" }}>{tag.toUpperCase()}</div>
     </div> : null}
     <div style={{ position: "absolute", top: 350, left: 40, right: 40, textAlign: "center" }}>
-      {pre.map((s) => <Line key={`p${s}`} s={s} size={58} color="#fff" q={q} i={i++} />)}
-      {head.map((s) => <Line key={`h${s}`} s={s} size={pre.length ? 104 : 118} color={tone(b.tone)} q={q} i={i++} />)}
-      {hi.map((s) => <Line key={`x${s}`} s={s} size={112} color={tone(b.hi_tone, "yellow")} q={q} i={i++} />)}
+      {pre.map((s) => <Line key={`p${s}`} s={s} size={58} color={W0} q={q} i={i++} light={light} />)}
+      {head.map((s) => <Line key={`h${s}`} s={s} size={pre.length ? 104 : 118} color={tn(b.tone, "w")} q={q} i={i++} light={light} />)}
+      {hi.map((s) => <Line key={`x${s}`} s={s} size={112} color={tn(b.hi_tone, "y")} q={q} i={i++} light={light} />)}
     </div>
     {sub.length || b.note ? <div style={{ position: "absolute", top: 1418, left: 60, right: 60, textAlign: "center" }}>
-      {sub.map((s, j) => <Line key={`s${s}`} s={s} size={56} color="#fff" q={clamp((bt - 0.25) / 0.5)} i={j} />)}
-      {b.note ? <Line s={b.note.toUpperCase()} size={38} color={tone(b.note_tone, "yellow")} q={clamp((bt - 0.45) / 0.5)} i={0} /> : null}
+      {sub.map((s, j) => <Line key={`s${s}`} s={s} size={56} color={W0} q={clamp((bt - 0.25) / 0.5)} i={j} light={light} />)}
+      {b.note ? <Line s={b.note.toUpperCase()} size={38} color={tn(b.note_tone, "y")} q={clamp((bt - 0.45) / 0.5)} i={0} light={light} /> : null}
     </div> : null}
+  </div>;
+};
+
+/** Signo que salta sobre la escena («?» de misterio, «!» de alarma): sube con rebote y se balancea. */
+const Pop: React.FC<{ s: string; bt: number }> = ({ s, bt }) => {
+  const k = clamp(bt / 0.35); const bounce = k < 1 ? 1.25 * Math.sin(k * Math.PI * 0.75) / Math.sin(Math.PI * 0.75) : 1;
+  return <div style={{ position: "absolute", top: 640, width: "100%", textAlign: "center", opacity: clamp(bt / 0.1),
+    transform: `translateY(${(1 - k) * 80}px) scale(${0.4 + 0.6 * Math.min(1.2, bounce)}) rotate(${6 * Math.sin(bt * 3)}deg)` }}>
+    <span style={{ ...FONT, fontSize: 300, color: "#ff3b30", WebkitTextStroke: "14px #fff", paintOrder: "stroke fill", textShadow: "0 12px 30px rgba(0,0,0,.45)" }}>{s}</span>
   </div>;
 };
 
@@ -170,6 +182,27 @@ const VehicleG: React.FC<GP> = ({ g, bt, rt, dur, t }) => {
 };
 const lerp = (a: number, b: number, u: number) => a + (b - a) * u;
 
+const FILL: Record<string, string> = { yellow: "#f2d02b", red: "#c8322b", purple: "#8e3fc4", blue: "#2f6fd1", green: "#3f9b4f", orange: "#e8812b", grey: "#7b8590", white: "#e9ecef", ice: "#a9dcff", dark: "#1c232c" };
+const hex = (c: string) => { const m = /^#?([0-9a-f]{6})$/i.exec(c); const n = m ? parseInt(m[1], 16) : 0; return [n >> 16, (n >> 8) & 255, n & 255]; };
+const mix = (a: string, b: string, u: number) => { const [x, y] = [hex(a), hex(b)]; return `rgb(${x.map((v, i) => Math.round(v + (y[i] - v) * u)).join(",")})`; };
+const fillColor = (f: G) => (f.color as string) ?? FILL[f.tone as string] ?? FILL.yellow;
+
+const Blast: React.FC<{ x: number; y: number; a: number; drop: boolean; z: number; big?: boolean }> = ({ x, y, a, drop, z, big }) => {
+  const fall = drop ? 0.6 : 0; if (a < 0) return null;
+  if (a < fall) { const u = EASE.in(a / fall);   // bomba que cae sobre el punto
+    return <g transform={`translate(${x},${y - (1 - u) * 320 / z}) scale(${1.3 / z})`}><ellipse rx={13} ry={26} fill="#555b63" stroke="#000" strokeWidth={3} /><path d="M -12 -20 L 0 -38 L 12 -20 Z" fill="#3a3f45" /></g>; }
+  const b = a - fall; const S = (big ? 1.7 : 1) / z;
+  return <g transform={`translate(${x},${y}) scale(${S})`}>
+    {b < 1.3 ? <g opacity={1 - b / 1.3}>
+      <circle r={20 + b * 150} fill="none" stroke="#fff" strokeWidth={10 * (1 - b / 1.3)} />
+      {[...Array(10)].map((_, i) => { const an = i * 36 * Math.PI / 180; const r0 = 20 + b * 70, r1 = 40 + b * 130;
+        return <line key={i} x1={Math.cos(an) * r0} y1={Math.sin(an) * r0} x2={Math.cos(an) * r1} y2={Math.sin(an) * r1} stroke="#ffcf3a" strokeWidth={8} strokeLinecap="round" />; })}
+      <circle r={Math.min(70, 30 + b * 120)} fill="#ff8a2a" /><circle r={Math.min(42, 18 + b * 70)} fill="#ffe07a" />
+    </g> : null}
+    <circle r={20 + 6 * Math.sin(a * 9)} fill="#ff6a2a" opacity={0.55} /><circle r={10} fill="#ffd04a" />
+  </g>;
+};
+
 const PlaneGlyph: React.FC<{ c: string }> = ({ c }) => <path fill={c} stroke="#000" strokeOpacity={0.35} strokeWidth={1.5}
   d="M 26 0 L 6 -3 L -6 -22 L -13 -22 L -6 -3 L -18 -2 L -24 -10 L -29 -10 L -25 0 L -29 10 L -24 10 L -18 2 L -6 3 L -13 22 L -6 22 L 6 3 Z" />;
 
@@ -179,6 +212,11 @@ const MapG: React.FC<GP> = ({ g, prev, bt, rt, t, uid }) => {
     { type: "MultiPoint", coordinates: [[bbox[0], bbox[1]], [bbox[2], bbox[3]]] } as never), [bbox[0], bbox[1], bbox[2], bbox[3]]);
   const path = geoPath(proj);
   const hl = new Set(((g.highlight ?? []) as string[]).map((s) => s.toLowerCase()));
+  const relief = g.relief !== false;   // relieve dibujado: plataforma costera + sombreado del terreno (no hay imágenes satélite)
+  const fills: Record<string, string> = Object.fromEntries(((g.fills ?? []) as G[]).map((f) => [String(f.country).toLowerCase(), fillColor(f)]));
+  const prevFills: Record<string, string> = prev && prev.type === "map" ? Object.fromEntries(((prev.fills ?? []) as G[]).map((f) => [String(f.country).toLowerCase(), fillColor(f)])) : {};
+  for (const k of Object.keys(prevFills)) if (!(k in fills) && g.keep_fills !== false) fills[k] = prevFills[k];
+  const faces = (g.faces ?? []) as G[];
   const routes = (g.routes ?? (g.route ? [g.route] : [])) as G[];
   const prevRoutes = prev && prev.type === "map" ? ((prev.routes ?? (prev.route ? [prev.route] : [])) as G[]).map((r) => JSON.stringify(r.coords)) : [];
   const cx = (AREA.x0 + AREA.x1) / 2, cy = (AREA.y0 + AREA.y1) / 2;
@@ -188,13 +226,33 @@ const MapG: React.FC<GP> = ({ g, prev, bt, rt, t, uid }) => {
   const ox = (cx - fz[0]) * fq, oy = (cy - fz[1]) * fq;
   return <g>
     <defs>
-      <linearGradient id={`${uid}-mf`} x1="0" y1="0" x2="0" y2="1"><stop offset="0.25" stopColor="#fff" stopOpacity="0" /><stop offset="0.33" stopColor="#fff" /><stop offset="0.74" stopColor="#fff" /><stop offset="0.82" stopColor="#fff" stopOpacity="0" /></linearGradient>
+      <linearGradient id={`${uid}-mf`} x1="0" y1="0" x2="0" y2="1">{relief   // con relieve el mapa llena la pantalla, como en los explicativos de mapas
+        ? <><stop offset="0.04" stopColor="#fff" stopOpacity="0" /><stop offset="0.14" stopColor="#fff" /><stop offset="0.86" stopColor="#fff" /><stop offset="0.96" stopColor="#fff" stopOpacity="0" /></>
+        : <><stop offset="0.25" stopColor="#fff" stopOpacity="0" /><stop offset="0.33" stopColor="#fff" /><stop offset="0.74" stopColor="#fff" /><stop offset="0.82" stopColor="#fff" stopOpacity="0" /></>}</linearGradient>
       <mask id={`${uid}-mm`}><rect width={SW} height={SH} fill={`url(#${uid}-mf)`} /></mask>
+      <radialGradient id={`${uid}-oc`} cx="0.5" cy="0.5" r="0.7"><stop offset="0" stopColor="#1b5566" /><stop offset="1" stopColor="#0c2b36" /></radialGradient>
+      <filter id={`${uid}-rl`} x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="3" seed="7" result="n" />
+        <feDiffuseLighting in="n" lightingColor="#fff" surfaceScale="3.5" result="l"><feDistantLight azimuth="235" elevation="50" /></feDiffuseLighting>
+        <feComposite in="l" in2="SourceGraphic" operator="in" result="lit" /><feBlend in="SourceGraphic" in2="lit" mode="multiply" /></filter>
     </defs>
-    <g mask={`url(#${uid}-mm)`}><g transform={`translate(${cx + ox},${cy + oy}) scale(${z}) translate(${-cx},${-cy})`}>
+    <g mask={`url(#${uid}-mm)`}>{relief ? <rect x={0} y={0} width={SW} height={SH} fill={`url(#${uid}-oc)`} /> : null}
+    <g transform={`translate(${cx + ox},${cy + oy}) scale(${z}) translate(${-cx},${-cy})`}>
       <path d={path(geoGraticule10()) ?? ""} fill="none" stroke="#2a3a4f" strokeWidth={1.2 / z} opacity={0.6} />
-      {COUNTRIES.map((f, i) => { const on = hl.has(String(f.properties?.name ?? "").toLowerCase());
-        return <path key={i} d={path(f) ?? ""} fill={on ? "#3b4a5e" : "#2b3542"} stroke={on ? "#ffcf3a" : "#7f8fa3"} strokeOpacity={on ? 0.9 : 0.55} strokeWidth={(on ? 3 : 1.6) / z} />; })}
+      {relief ? <g>{COUNTRIES.map((f, i) => <path key={`sh${i}`} d={path(f) ?? ""} fill="none" stroke="#3f8fa8" strokeOpacity={0.22} strokeWidth={34 / z} strokeLinejoin="round" />)}
+        {COUNTRIES.map((f, i) => <path key={`sh2${i}`} d={path(f) ?? ""} fill="none" stroke="#5fb3c9" strokeOpacity={0.28} strokeWidth={14 / z} strokeLinejoin="round" />)}</g> : null}
+      <g filter={relief ? `url(#${uid}-rl)` : undefined}>{COUNTRIES.map((f, i) => { const name = String(f.properties?.name ?? "").toLowerCase(); const on = hl.has(name);
+        const fc = fills[name]; const pc = prevFills[name] ?? (relief ? "#6b7a5c" : "#2b3542");
+        const fill = fc ? mix(pc.startsWith("#") ? pc : "#6b7a5c", fc, EASE.inOut(clamp((bt - 0.1) / 0.8))) : on ? "#3b4a5e" : relief ? "#6b7a5c" : "#2b3542";
+        return <path key={i} d={path(f) ?? ""} fill={fill} stroke={on ? "#ffcf3a" : fc ? "#111" : "#7f8fa3"} strokeOpacity={on ? 0.9 : fc ? 0.8 : 0.55} strokeWidth={(on ? 3 : fc ? 2.2 : 1.6) / z} />; })}</g>
+      {faces.map((fc, i) => { const f = COUNTRIES.find((c) => String(c.properties?.name ?? "").toLowerCase() === String(fc.country).toLowerCase()); if (!f) return null;
+        const [cxx, cyy] = (fc.at ? proj(fc.at as [number, number]) : path.centroid(f)) ?? [0, 0]; const [[x0, y0], [x1, y1]] = path.bounds(f); const sz = Math.max(30, Math.min(140, Math.min(x1 - x0, y1 - y0) * 0.22)) * (fc.scale ?? 1);
+        const k = EASE.out(clamp((rt - 0.3) / 0.4)); const ang = fc.mood === "angry" ? 1 : fc.mood === "worried" ? -1 : 0; const blink = (rt % 3.2) > 3.05 ? 0.15 : 1;
+        return <g key={`fc${i}`} transform={`translate(${cxx},${cyy}) scale(${k})`}>{[-1, 1].map((sd) => <g key={sd} transform={`translate(${sd * sz * 0.55},0)`}>
+          <ellipse rx={sz * 0.38} ry={sz * 0.3 * blink} fill="#fff" stroke="#000" strokeWidth={sz * 0.06} /><circle cx={sd * -sz * 0.06} cy={sz * 0.04} r={sz * 0.14 * blink} fill={fc.mood === "angry" ? "#c00" : "#111"} />
+          {ang ? <line x1={-sz * 0.42} y1={-sz * (0.42 + 0.14 * ang * -sd)} x2={sz * 0.42} y2={-sz * (0.42 - 0.14 * ang * -sd)} stroke="#000" strokeWidth={sz * 0.12} strokeLinecap="round" /> : null}
+        </g>)}
+          <path d={fc.mood === "happy" ? `M ${-sz * 0.3} ${sz * 0.55} Q 0 ${sz * 0.85} ${sz * 0.3} ${sz * 0.55}` : `M ${-sz * 0.3} ${sz * 0.7} Q 0 ${sz * 0.5} ${sz * 0.3} ${sz * 0.7}`} fill="none" stroke="#000" strokeWidth={sz * 0.09} strokeLinecap="round" />
+        </g>; })}
       {((g.labels ?? []) as G[]).map((l, i) => { const p = proj([l.lon, l.lat]); return p ? <text key={`l${i}`} x={p[0]} y={p[1]} textAnchor="middle" style={FONT} fontSize={28 / z}
         fill="#7f8fa3" opacity={clamp((rt - 0.3) / 0.5)}>{String(l.text).toUpperCase()}</text> : null; })}
       {routes.map((r, i) => {
@@ -212,6 +270,31 @@ const MapG: React.FC<GP> = ({ g, prev, bt, rt, t, uid }) => {
             {r.icon === "plane" ? <PlaneGlyph c={c} /> : <circle r={10} fill={c} stroke="#000" strokeWidth={2} />}</g> : null}
         </g>;
       })}
+      {((g.arrows ?? []) as G[]).map((r, i) => {   // flechas curvas de ataque/ruta con punta
+        const a = proj(r.from as [number, number]), b = proj(r.to as [number, number]); if (!a || !b) return null;
+        const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, dx = b[0] - a[0], dy = b[1] - a[1]; const bend = (r.bend ?? 0.35);
+        const d = `M ${a[0]} ${a[1]} Q ${mx - dy * bend} ${my + dx * bend} ${b[0]} ${b[1]}`;
+        const old = prev && prev.type === "map" && ((prev.arrows ?? []) as G[]).some((o) => JSON.stringify(o.from) === JSON.stringify(r.from) && JSON.stringify(o.to) === JSON.stringify(r.to));
+        const q = old ? 1 : EASE.inOut(clamp((bt - 0.15 - (r.delay ?? 0)) / (r.seconds ?? 1.2))); if (q <= 0) return null;
+        const L = getLength(d); const at = Math.max(0.5, L * q); const p = getPointAtLength(d, at); const tg = getTangentAtLength(d, at); const c = (r.color as string) ?? FILL[r.tone as string] ?? FILL.purple;
+        const w = (r.width ?? 12) / z;
+        return <g key={`a${i}`}>
+          <path d={d} fill="none" stroke="#000" strokeOpacity={0.35} strokeWidth={w + 6 / z} strokeLinecap="round" strokeDasharray={`${L * q} ${L + 10}`} />
+          <path d={d} fill="none" stroke={c} strokeWidth={w} strokeLinecap="round" strokeDasharray={r.dashed ? `${w * 1.6} ${w * 1.3}` : `${L * q} ${L + 10}`} mask={r.dashed ? `url(#${uid}-am${i})` : undefined} />
+          {r.dashed ? <mask id={`${uid}-am${i}`}><path d={d} fill="none" stroke="#fff" strokeWidth={w * 3} strokeDasharray={`${L * q} ${L + 10}`} /></mask> : null}
+          {p && tg ? <path d={`M ${w * 2.2} 0 L ${-w * 1.4} ${-w * 1.9} L ${-w * 0.8} 0 L ${-w * 1.4} ${w * 1.9} Z`} fill={c} stroke="#000" strokeOpacity={0.5} strokeWidth={2 / z}
+            transform={`translate(${p.x},${p.y}) rotate(${Math.atan2(tg.y, tg.x) * 180 / Math.PI})`} /> : null}
+        </g>; })}
+      {((g.blasts ?? []) as G[]).map((b, i) => { const p = proj([b.lon, b.lat]); if (!p) return null;
+        const old = prev && prev.type === "map" && ((prev.blasts ?? []) as G[]).some((o) => o.lon === b.lon && o.lat === b.lat);
+        return <Blast key={`b${i}`} x={p[0]} y={p[1]} a={old ? 9 + t : bt - 0.2 - (b.delay ?? i * 0.25)} drop={!!b.drop} z={z} big={b.big} />; })}
+      {((g.tokens ?? []) as G[]).map((tk, i) => { const a = proj([tk.lon, tk.lat]); if (!a) return null; const b = tk.to ? proj(tk.to as [number, number]) : null;
+        const u = b ? EASE.inOut(clamp((bt - 0.2) / (tk.seconds ?? 1.5))) : 0; const x = a[0] + ((b?.[0] ?? a[0]) - a[0]) * u, y = a[1] + ((b?.[1] ?? a[1]) - a[1]) * u;
+        const k = EASE.out(clamp((rt - 0.15 - i * 0.15) / 0.3)); const c = (tk.color as string) ?? FILL[tk.tone as string] ?? FILL.blue;
+        return <g key={`t${i}`} transform={`translate(${x},${y - 3 * Math.sin(t * 3 + i)}) scale(${k / z})`}>
+          <circle r={38} fill={c} stroke="#fff" strokeWidth={6} /><circle r={38} fill="none" stroke="#000" strokeOpacity={0.4} strokeWidth={2} />
+          <text y={11} textAnchor="middle" style={FONT} fontSize={String(tk.text ?? "").length > 2 ? 22 : 30} fill="#fff">{String(tk.text ?? "").toUpperCase()}</text>
+        </g>; })}
       {((g.points ?? []) as G[]).map((pt, i) => {
         const p = proj([pt.lon, pt.lat]); if (!p) return null;
         const wasThere = prev && prev.type === "map" && ((prev.points ?? []) as G[]).some((o) => o.lon === pt.lon && o.lat === pt.lat);
@@ -425,12 +508,33 @@ const CardsG: React.FC<GP> = ({ g, prev, bt, rt }) => {
   </g>;
 };
 
+/** Gráfico de línea en un caballete (economía que se hunde, víctimas por año…). La línea se dibuja con la voz. */
+const ChartG: React.FC<GP> = ({ g, bt, rt }) => {
+  const pts = ((g.points ?? []) as number[]).map(Number); const n = pts.length; if (n < 2) return null;
+  const easel = g.easel !== false; const bx = 250, by = 700, bw = 580, bh = 470;
+  const mn = Math.min(...pts, g.min ?? Infinity), mx = Math.max(...pts, g.max ?? -Infinity); const rng = mx - mn || 1;
+  const P = pts.map((v, i) => [bx + 60 + (bw - 110) * i / (n - 1), by + 110 + (bh - 170) * (1 - (v - mn) / rng)]);
+  const d = P.map((p, i) => `${i ? "L" : "M"} ${p[0]} ${p[1]}`).join(" ");
+  const L = getLength(d); const q = EASE.inOut(clamp((bt - 0.3) / (g.seconds ?? 1.6))); const k = EASE.out(clamp(rt / 0.4));
+  const tip = getPointAtLength(d, Math.max(0.5, L * q)); const c = tone(g.tone, pts[n - 1] < pts[0] ? "red" : "green");
+  return <g opacity={k} transform={`translate(0,${(1 - k) * 40})`}>
+    {easel ? <g stroke="#8a5a2b" strokeWidth={18} strokeLinecap="round"><line x1={bx + 90} y1={by + bh - 20} x2={bx + 10} y2={by + bh + 260} /><line x1={bx + bw - 90} y1={by + bh - 20} x2={bx + bw - 10} y2={by + bh + 260} />
+      <line x1={bx + bw / 2} y1={by - 40} x2={bx + bw / 2} y2={by + bh + 230} /><line x1={bx + 30} y1={by + bh + 10} x2={bx + bw - 30} y2={by + bh + 10} /></g> : null}
+    <rect x={bx} y={by} width={bw} height={bh} rx={8} fill="#fff" stroke="#2b2f36" strokeWidth={6} />
+    {g.title ? <text x={bx + bw / 2} y={by + 58} textAnchor="middle" style={FONT} fontSize={30} fill="#2b2f36">{String(g.title).toUpperCase()}</text> : null}
+    <line x1={bx + 50} y1={by + 90} x2={bx + 50} y2={by + bh - 50} stroke="#2b2f36" strokeWidth={4} /><line x1={bx + 50} y1={by + bh - 50} x2={bx + bw - 40} y2={by + bh - 50} stroke="#2b2f36" strokeWidth={4} />
+    {((g.labels ?? []) as string[]).map((l, i) => <text key={i} x={P[Math.min(i, n - 1)][0]} y={by + bh - 18} textAnchor="middle" style={FONT} fontSize={20} fill="#555">{String(l).toUpperCase()}</text>)}
+    <path d={d} fill="none" stroke={c} strokeWidth={10} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={`${L * q} ${L + 10}`} />
+    {q > 0.02 && tip ? <circle cx={tip.x} cy={tip.y} r={12} fill={c} stroke="#fff" strokeWidth={4} /> : null}
+  </g>;
+};
+
 const GRAPHICS: Record<string, React.FC<GP>> = {
-  chapter: ChapterG, radar: RadarG, bars: BarsG, clock: ClockG, calendar: CalendarG, cards: CardsG,
+  chart: ChartG, chapter: ChapterG, radar: RadarG, bars: BarsG, clock: ClockG, calendar: CalendarG, cards: CardsG,
   vehicle: VehicleG, map: MapG, icons: IconsG, counter: CounterG, versus: VersusG, timeline: TimelineG, section: SectionG,
 };
 export const INFO_GRAPHICS = Object.keys(GRAPHICS);
-// para el test de sincronía con spec.json: case "vehicle": case "map": case "icons": case "counter": case "versus": case "timeline": case "section": case "chapter": case "radar": case "bars": case "clock": case "calendar": case "cards":
+// para el test de sincronía con spec.json: case "vehicle": case "map": case "icons": case "counter": case "versus": case "timeline": case "section": case "chapter": case "radar": case "bars": case "clock": case "calendar": case "cards": case "chart":
 
 const asList = (g: InfoGraphic | InfoGraphic[] | null | undefined): G[] => (g ? (Array.isArray(g) ? g : [g]) : []) as G[];
 
@@ -474,8 +578,9 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
         {draw(cur, cur.changed ? xfade : 1, "c")}
       </g>
     </svg>
-    {prv && bt < 0.16 ? <Headline b={prv.b} tag={prv.tag} bt={9} out={1 - bt / 0.16} /> : null}
-    <Headline b={cur.b} tag={cur.tag} bt={Math.max(0, bt - 0.12)} out={clamp((nextAt - t) / 0.12 + 0.0001)} />
+    {prv && bt < 0.16 ? <Headline b={prv.b} tag={prv.tag} bt={9} out={1 - bt / 0.16} light={LIGHT.has(prv.bg)} /> : null}
+    <Headline b={cur.b} tag={cur.tag} bt={Math.max(0, bt - 0.12)} out={clamp((nextAt - t) / 0.12 + 0.0001)} light={LIGHT.has(cur.bg)} />
+    {cur.b.pop ? <Pop s={cur.b.pop} bt={bt} /> : null}
     {cur.b.flash && bt < 0.25 ? <div style={{ position: "absolute", inset: 0, background: "#fff", opacity: 0.55 * (1 - bt / 0.25) }} /> : null}
   </div>;
 };

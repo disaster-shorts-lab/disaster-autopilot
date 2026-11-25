@@ -75,6 +75,9 @@ def _world(v: dict, where: str, chars: set[str], errs: list[str]) -> None:
     n_tun = len(v.get("tunnels") or [])
     for i, a in enumerate(v.get("actors") or []):
         w = f"{where}.actors[{i}]"
+        for j, q in enumerate(a.get("say") or []):   # bocadillos: frases con fuente o exclamaciones genéricas; nunca citas inventadas
+            if not str(q.get("text", "")).strip() or len(str(q.get("text"))) > 40 or not isinstance(q.get("at"), (int, float)):
+                errs.append(f"{w}.say[{j}]: {{text ≤40 caracteres, at (s), dur?}}")
         if a.get("character") not in chars:
             errs.append(f"{w}.character '{a.get('character')}' no está en characters")
         if a.get("pose") not in SPEC["poses"]:
@@ -229,9 +232,20 @@ def _info_graphic(g: dict, where: str, errs: list[str]) -> None:
         for i, r in enumerate(g.get("routes") or ([g["route"]] if g.get("route") else [])):
             if len(r.get("coords") or []) < 2:
                 errs.append(f"{where}.routes[{i}] necesita al menos 2 coordenadas")
-        for i, p in enumerate(g.get("points") or []):
-            if not (-180 <= p.get("lon", 999) <= 180 and -90 <= p.get("lat", 999) <= 90):
-                errs.append(f"{where}.points[{i}] lon/lat fuera de rango")
+        ll = lambda q: isinstance(q, (list, tuple)) and len(q) == 2 and -180 <= q[0] <= 180 and -90 <= q[1] <= 90
+        for key in ("points", "blasts", "tokens"):
+            for i, p in enumerate(g.get(key) or []):
+                if not ll([p.get("lon", 999), p.get("lat", 999)]):
+                    errs.append(f"{where}.{key}[{i}] lon/lat fuera de rango")
+        for i, a in enumerate(g.get("arrows") or []):
+            if not (ll(a.get("from")) and ll(a.get("to"))):
+                errs.append(f"{where}.arrows[{i}]: from y to = [lon, lat]")
+        for i, f in enumerate(g.get("fills") or []):
+            if not f.get("country") or (f.get("tone") not in (None, *SPEC["info_fills"]) and not re.match(r"^#[0-9a-fA-F]{6}$", str(f.get("color", "")))):
+                errs.append(f"{where}.fills[{i}]: country + tone ({', '.join(SPEC['info_fills'])}) o color #RRGGBB")
+        for i, f in enumerate(g.get("faces") or []):
+            if not f.get("country") or f.get("mood", "neutral") not in ("angry", "worried", "happy", "neutral"):
+                errs.append(f"{where}.faces[{i}]: country + mood angry|worried|happy|neutral")
     elif t == "icons":
         n = g.get("n")
         if not (isinstance(n, int) and 1 <= n <= 400):
@@ -281,6 +295,10 @@ def _info_graphic(g: dict, where: str, errs: list[str]) -> None:
         for k in ("pick",):
             if k in g and not (isinstance(g[k], int) and 0 <= g[k] < len(its)):
                 errs.append(f"{where}.pick: índice de una tarjeta")
+    elif t == "chart":
+        pts = g.get("points") or []
+        if not (2 <= len(pts) <= 12 and all(isinstance(x, (int, float)) for x in pts)):
+            errs.append(f"{where}.points: entre 2 y 12 números (datos con fuente)")
     elif t == "section":
         ls = g.get("layers") or []
         if not 1 <= len(ls) <= 5:
@@ -317,6 +335,8 @@ def _info(v: dict, narration: str, where: str, errs: list[str]) -> None:
         for f in ("tone", "hi_tone", "note_tone"):
             if f in b and b[f] not in SPEC["info_tones"]:
                 errs.append(f"{w}.{f} '{b[f]}' no existe ({', '.join(SPEC['info_tones'])})")
+        if b.get("pop") not in (None, "?", "!", "?!"):
+            errs.append(f"{w}.pop: ?, ! o ?!")
         if "bg" in b and b["bg"] not in SPEC["info_backgrounds"]:
             errs.append(f"{w}.bg '{b['bg']}' no existe")
         g = b.get("graphic")
@@ -366,6 +386,8 @@ def validate(ep: dict) -> list[str]:
     # Norma de Luis (25-11-2026): un vídeo = 1 parte; como mucho 2 si la historia lo merece de verdad.
     if str(ep["episode_id"])[:10] >= "2026-11-26" and int(ep.get("parts") or 1) > 2:
         errs.append("parts: como mucho 2 partes por caso (norma de 25-11-2026)")
+    if ep.get("captions_style", "chunk") not in ("chunk", "word"):
+        errs.append("captions_style: chunk (bloques) o word (una palabra)")
     hd = ep.get("header")
     if hd is not None and (not isinstance(hd, dict) or not str(hd.get("text", "")).strip() or len(str(hd.get("text"))) > 48 or len(str(hd.get("label", ""))) > 14):
         errs.append("header: {text ≤48 caracteres, label ≤14} (cabecera fija de serie)")
