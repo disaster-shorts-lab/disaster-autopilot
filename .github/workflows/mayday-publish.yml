@@ -28,7 +28,7 @@ jobs:
         run: test "${{ inputs.confirm }}" = "PUBLICAR" || { echo "Falta escribir PUBLICAR"; exit 1; }
       - name: Traer el render
         run: |
-          ID="${{ inputs.episode }}"
+          ID="$(basename "${{ inputs.episode }}" .json)"
           git fetch origin renders --depth=1
           mkdir -p /tmp/ep
           git show "origin/renders:cutaway_out/$ID/final.mp4" > /tmp/ep/final.mp4
@@ -41,13 +41,13 @@ jobs:
           CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
         run: |
-          ID="${{ inputs.episode }}"
+          ID="$(basename "${{ inputs.episode }}" .json)"
           python3 publisher/mayday_publish.py --episode-id "$ID" --video /tmp/ep/final.mp4 --manifest /tmp/ep/manifest.json \
             --release "episodes/releases/$ID.json" --mode "${{ inputs.mode }}" --output /tmp/ep/published.json
       - name: Guardar el resultado en la rama renders
         if: always()
         run: |
-          ID="${{ inputs.episode }}"
+          ID="$(basename "${{ inputs.episode }}" .json)"
           [ -f /tmp/ep/published.json ] || exit 0
           git config user.name "mayday-bot"; git config user.email "actions@users.noreply.github.com"
           git checkout -q -B renders origin/renders
