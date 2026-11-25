@@ -1,0 +1,28 @@
+name: Mayday Atlas - Métricas de publicaciones en Buffer (solo lectura)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  metrics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Métricas en Buffer
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: |
+          git fetch origin renders --depth=1
+          mkdir -p /tmp/pub
+          for f in $(git ls-tree -r --name-only origin/renders cutaway_out | grep '/published.json$'); do
+            id=$(basename "$(dirname "$f")"); mkdir -p "/tmp/pub/$id"; git show "origin/renders:$f" > "/tmp/pub/$id/published.json"
+          done
+          python3 publisher/buffer_post_metrics.py /tmp/pub
+      - uses: actions/upload-artifact@v4
+        with:
+          name: buffer-metrics
+          path: metrics.json
