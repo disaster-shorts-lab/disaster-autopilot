@@ -151,7 +151,7 @@ def fire(n, seed):
 
 
 ENGINE_ALIAS = {"jumbo": "airliner", "trijet": "airliner", "tanker_plane": "airliner", "bomber": "airliner",
-                "cargo_ship": "ship", "ferry": "ship", "cruise": "liner", "tanker": "ship", "oil_rig": "ship",
+                "cargo_ship": "ship", "steamer": "ship", "ferry": "ship", "cruise": "liner", "tanker": "ship", "oil_rig": "ship",
                 "freight_train": "train", "high_speed_train": "train", "bus": "truck"}
 
 

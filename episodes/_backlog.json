@@ -129,8 +129,9 @@
    "official_source": "US Senate inquiry and British Wreck Commissioner's inquiry (1912)",
    "parts": 2,
    "cross_section": "corte del casco inundándose compartimento a compartimento",
-   "status": "pending",
-   "note": "reducido a 2 partes (norma 25-11-2026)"
+   "status": "used",
+   "note": "reducido a 2 partes (norma 25-11-2026); producido en 1 parte (17:00 25-11-2026), ángulo Californian",
+   "used_in": "2026-11-25-titanic-01-en"
   },
   {
    "case": "SS El Faro",

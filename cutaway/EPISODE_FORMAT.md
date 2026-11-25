@@ -95,7 +95,7 @@ Todo está en `cutaway/spec.json` (el validador rechaza cualquier nombre que no 
 
 **Vehículos nuevos** (mismos campos que el resto: x, y, scale, tilt, facing, fire, smoke, lights):
 - Aire: `jumbo` (747, joroba y 4 motores), `trijet` (DC-10 / TriStar), `tanker_plane` (KC-135 con pértiga), `bomber` (B-52).
-- Mar: `cargo_ship` (contenedores, El Faro), `ferry` (ro-ro; `open: 0–1` abre la visera de proa: Estonia, Herald), `cruise` (Costa Concordia), `tanker` (petrolero), `sailing_ship` (Endurance), `raft` (balsa), `oil_rig` (Deepwater Horizon; y = línea de flotación).
+- Mar: `steamer` (vapor de 1900–1930 con una chimenea del color `color` y dos mástiles: Californian, Carpathia; `ship` y `cargo_ship` llevan contenedores, solo para barcos modernos), `cargo_ship` (contenedores, El Faro), `ferry` (ro-ro; `open: 0–1` abre la visera de proa: Estonia, Herald), `cruise` (Costa Concordia), `tanker` (petrolero), `sailing_ship` (Endurance), `raft` (balsa), `oil_rig` (Deepwater Horizon; y = línea de flotación).
 - Tierra: `freight_train` (cisternas negras, Lac-Mégantic), `high_speed_train` (ICE), `bus` (autobús escolar), `drill_rig` (perforadora de rescate).
 - Espacio y Guerra Fría: `spacecraft` (Apolo con módulo lunar), `satellite`, `capsule` (Fénix, vertical), `missile` (horizontal; `tilt: -90` lo pone vertical en un silo).
 

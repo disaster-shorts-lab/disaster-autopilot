@@ -37,7 +37,7 @@ export interface ActorSpec {
 }
 
 export interface VehicleSpec {
-  type: "airliner" | "small_plane" | "jet" | "helicopter" | "ship" | "liner" | "boat" | "lifeboat" | "submarine" | "train" | "car" | "truck" | "rocket"
+  type: "airliner" | "small_plane" | "jet" | "helicopter" | "ship" | "liner" | "steamer" | "boat" | "lifeboat" | "submarine" | "train" | "car" | "truck" | "rocket"
     | "jumbo" | "trijet" | "tanker_plane" | "bomber" | "cargo_ship" | "ferry" | "cruise" | "tanker" | "sailing_ship" | "raft" | "oil_rig"
     | "freight_train" | "high_speed_train" | "bus" | "drill_rig" | "spacecraft" | "satellite" | "capsule" | "missile";
   open?: number;                           // ferry: visera de proa abierta (0–1)

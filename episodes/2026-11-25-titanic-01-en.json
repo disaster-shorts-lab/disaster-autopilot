@@ -1,0 +1,1447 @@
+{
+ "episode_id": "2026-11-25-titanic-01-en",
+ "title": "The Titanic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "sea",
+ "music": "dread",
+ "captions": true,
+ "title_card": true,
+ "characters": [
+  {
+   "id": "fleet",
+   "label": "Frederick Fleet",
+   "color": "#2f6bff",
+   "gear": "sailor",
+   "age": "adult"
+  },
+  {
+   "id": "pax",
+   "label": "Passengers",
+   "color": "#e8f4ff",
+   "gear": "hair",
+   "age": "adult"
+  },
+  {
+   "id": "officers",
+   "label": "Californian officers",
+   "color": "#ffcc1a",
+   "gear": "sailor",
+   "age": "adult"
+  },
+  {
+   "id": "lord",
+   "label": "Capt. Stanley Lord",
+   "color": "#ffcc1a",
+   "gear": "cap",
+   "age": "adult"
+  }
+ ],
+ "sources": [
+  {
+   "id": "bri_cal",
+   "title": "British Wreck Commissioner's Inquiry (1912), Report: The Californian",
+   "url": "https://www.titanicinquiry.org/BOTInq/BOTReport/botRepCalifornian.php"
+  },
+  {
+   "id": "bri_speed",
+   "title": "British Wreck Commissioner's Inquiry (1912), Report: Speed of the ship",
+   "url": "https://www.titanicinquiry.org/BOTInq/BOTReport/botRepSpeed.php"
+  },
+  {
+   "id": "bri_boats",
+   "title": "British Wreck Commissioner's Inquiry (1912), Report: Boats",
+   "url": "https://www.titanicinquiry.org/BOTInq/BOTReport/BOTRepBoats.php"
+  },
+  {
+   "id": "bri_msg",
+   "title": "British Wreck Commissioner's Inquiry (1912), Report: Messages",
+   "url": "https://www.titanicinquiry.org/BOTInq/BOTReport/botRepMessages.php"
+  },
+  {
+   "id": "bri_rescue",
+   "title": "British Wreck Commissioner's Inquiry (1912), Report: Rescue by Carpathia",
+   "url": "https://www.titanicinquiry.org/BOTInq/BOTReport/botRepRescue.php"
+  },
+  {
+   "id": "bri_saved",
+   "title": "British Wreck Commissioner's Inquiry (1912), Report: Numbers lost and saved",
+   "url": "https://www.titanicinquiry.org/BOTInq/BOTReport/botRepSaved.php"
+  },
+  {
+   "id": "bri_intro",
+   "title": "British Wreck Commissioner's Inquiry (1912), Report: Introduction",
+   "url": "https://www.titanicinquiry.org/BOTInq/BOTReport/botRep01.php"
+  },
+  {
+   "id": "wiki",
+   "title": "Sinking of the Titanic - Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Sinking_of_the_Titanic"
+  },
+  {
+   "id": "wiki_cal",
+   "title": "SS Californian - Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/SS_Californian"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "text": "Titanic struck an iceberg at 11.40 p.m. ship's time on 14 April 1912.",
+   "source_ids": [
+    "bri_msg",
+    "wiki"
+   ]
+  },
+  {
+   "id": "c2",
+   "text": "The Californian, stopped in ice nearby, saw eight white rockets fired by the Titanic and did not go to her aid that night.",
+   "source_ids": [
+    "bri_cal",
+    "wiki_cal"
+   ]
+  },
+  {
+   "id": "c3",
+   "text": "Titanic's wireless operators received seven ice warnings from other ships; she continued to steam at about 22 knots.",
+   "source_ids": [
+    "wiki",
+    "bri_speed"
+   ]
+  },
+  {
+   "id": "c4",
+   "text": "Lookout Frederick Fleet rang the lookout bell three times and telephoned the bridge.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c5",
+   "text": "The collision opened six of her sixteen compartments to the sea; she was designed to float with any two compartments flooded.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c6",
+   "text": "Titanic carried 20 boats with total accommodation for 1,178 persons; 2,201 people were on board.",
+   "source_ids": [
+    "bri_boats",
+    "bri_saved"
+   ]
+  },
+  {
+   "id": "c7",
+   "text": "The first boat lowered, No. 7 at about 12.45 a.m., carried 27 people; it was designed for 65.",
+   "source_ids": [
+    "bri_boats"
+   ]
+  },
+  {
+   "id": "c8",
+   "text": "Californian's wireless operator Cyril Evans turned in at about 11.30 p.m. and switched off his set.",
+   "source_ids": [
+    "bri_cal",
+    "wiki_cal"
+   ]
+  },
+  {
+   "id": "c9",
+   "text": "The rockets were reported to Captain Stanley Lord, who asked whether they were company signals; the Californian did not move until the morning.",
+   "source_ids": [
+    "bri_cal",
+    "wiki_cal"
+   ]
+  },
+  {
+   "id": "c10",
+   "text": "Titanic broke apart and foundered at 2.20 a.m. on 15 April; the British inquiry gives the loss as 1,490 lives.",
+   "source_ids": [
+    "bri_msg",
+    "bri_intro",
+    "wiki"
+   ]
+  },
+  {
+   "id": "c11",
+   "text": "Carpathia stopped at 4.05 a.m. and took on board 712 persons from the boats.",
+   "source_ids": [
+    "bri_rescue"
+   ]
+  },
+  {
+   "id": "c12",
+   "text": "The British inquiry concluded that had the Californian gone to the Titanic's aid she might have saved many if not all of the lives that were lost.",
+   "source_ids": [
+    "bri_cal"
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "Eleven forty at night. The Titanic hits an iceberg. And a ship nearby watches her distress rockets, and does nothing.",
+   "claim_ids": [
+    "c1",
+    "c2"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "night",
+    "water": {
+     "y": 0.566
+    },
+    "seabed": {
+     "y": 0.97
+    },
+    "vehicles": [
+     {
+      "type": "liner",
+      "x": [
+       0.36,
+       0.44
+      ],
+      "y": 0.5531999999999999,
+      "scale": 0.8,
+      "lights": true,
+      "when": [
+       0,
+       1.3
+      ],
+      "ease": "out",
+      "tilt": [
+       0,
+       1
+      ]
+     }
+    ],
+    "props": [
+     {
+      "type": "iceberg",
+      "at": [
+       0.86,
+       0.566
+      ],
+      "scale": 1.0
+     }
+    ],
+    "fx": [
+     {
+      "type": "waves"
+     },
+     {
+      "type": "crack",
+      "at": [
+       0.76,
+       0.56
+      ],
+      "start": 1.2
+     },
+     {
+      "type": "shake",
+      "start": 1.2,
+      "end": 1.8
+     },
+     {
+      "type": "splash",
+      "at": [
+       0.77,
+       0.566
+      ],
+      "start": 1.2
+     },
+     {
+      "type": "sparks",
+      "at": [
+       0.42,
+       0.33
+      ],
+      "start": 3.0,
+      "end": 4.2
+     },
+     {
+      "type": "glow",
+      "at": [
+       0.42,
+       0.33
+      ],
+      "radius": 0.022,
+      "start": 3.0,
+      "end": 4.0,
+      "color": "#ffffff"
+     },
+     {
+      "type": "sparks",
+      "at": [
+       0.47,
+       0.3
+      ],
+      "start": 5.0,
+      "end": 6.2
+     }
+    ],
+    "callouts": [
+     {
+      "text": "11:40 PM",
+      "at": [
+       0.78,
+       0.5
+      ],
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 0.3
+     }
+    ],
+    "sounds": [
+     {
+      "type": "metal_tear",
+      "start": 1.2
+     },
+     {
+      "type": "ice_groan",
+      "start": 1.4
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.62,
+      "y": 0.5,
+      "zoom": 1.5
+     },
+     "to": {
+      "x": 0.62,
+      "y": 0.47,
+      "zoom": 1.3
+     }
+    }
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "After seven ice warnings, the Titanic is still doing twenty two knots.",
+   "claim_ids": [
+    "c3"
+   ],
+   "visual": {
+    "kind": "map",
+    "transition": "zoom",
+    "bbox": [
+     -66,
+     34,
+     6,
+     58
+    ],
+    "points": [
+     {
+      "lon": -1.4,
+      "lat": 50.9,
+      "label": "Southampton",
+      "pulse": false,
+      "color": "#ffd23a"
+     },
+     {
+      "lon": -49.9,
+      "lat": 41.7,
+      "label": "Ice field"
+     }
+    ],
+    "route": {
+     "coords": [
+      [
+       -1.4,
+       50.9
+      ],
+      [
+       -8.3,
+       51.6
+      ],
+      [
+       -30.0,
+       46.0
+      ],
+      [
+       -49.9,
+       41.7
+      ]
+     ],
+     "vehicle": "liner",
+     "dashed": true
+    }
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "Lookout Frederick Fleet rings the bell three times and phones the bridge.",
+   "claim_ids": [
+    "c4"
+   ],
+   "visual": {
+    "kind": "world",
+    "transition": "whip",
+    "sky": "night",
+    "water": {
+     "y": 0.566
+    },
+    "seabed": {
+     "y": 0.97
+    },
+    "vehicles": [
+     {
+      "type": "liner",
+      "x": [
+       0.38,
+       0.42
+      ],
+      "y": 0.5531999999999999,
+      "scale": 0.8,
+      "lights": true
+     }
+    ],
+    "props": [
+     {
+      "type": "pole",
+      "at": [
+       0.66,
+       0.53
+      ],
+      "scale": 1.4
+     },
+     {
+      "type": "iceberg",
+      "at": [
+       0.96,
+       0.566
+      ],
+      "scale": 0.9
+     }
+    ],
+    "actors": [
+     {
+      "character": "fleet",
+      "pose": "point",
+      "at": [
+       0.66,
+       0.43
+      ],
+      "snap": false,
+      "facing": "right",
+      "label": "Fleet",
+      "scale": 0.7
+     }
+    ],
+    "fx": [
+     {
+      "type": "waves"
+     },
+     {
+      "type": "pulse"
+     }
+    ],
+    "callouts": [
+     {
+      "text": "ICEBERG AHEAD",
+      "at": [
+       0.9,
+       0.5
+      ],
+      "side": "up",
+      "color": "#ff3b30",
+      "start": 1.0
+     }
+    ],
+    "sounds": [
+     {
+      "type": "bell",
+      "start": 0.6
+     },
+     {
+      "type": "bell",
+      "start": 1.0
+     },
+     {
+      "type": "bell",
+      "start": 1.4
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.7,
+      "y": 0.47,
+      "zoom": 1.8
+     },
+     "to": {
+      "x": 0.78,
+      "y": 0.48,
+      "zoom": 1.6
+     }
+    }
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "Too late. The ice opens six of sixteen compartments. She was built to float with two.",
+   "claim_ids": [
+    "c5"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "night",
+    "transition": "fade",
+    "shapes": [
+     {
+      "material": "#0d2c44",
+      "points": [
+       [
+        0,
+        0.526
+       ],
+       [
+        1,
+        0.526
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        0,
+        1
+       ]
+      ]
+     }
+    ],
+    "vehicles": [
+     {
+      "type": "liner",
+      "x": 0.5,
+      "y": 0.51,
+      "scale": 1.0,
+      "tilt": [
+       0,
+       2
+      ],
+      "lights": true
+     }
+    ],
+    "water": {
+     "box": [
+      0.56,
+      0.462,
+      0.92,
+      0.578
+     ],
+     "y": [
+      0.575,
+      0.5
+     ],
+     "color": "#2a6a8a"
+    },
+    "fx": [
+     {
+      "type": "crack",
+      "at": [
+       0.86,
+       0.53
+      ],
+      "start": 0.2
+     },
+     {
+      "type": "leak",
+      "at": [
+       0.85,
+       0.54
+      ],
+      "dir": 180,
+      "color": "#6fb6d6",
+      "start": 0.4
+     }
+    ],
+    "callouts": [
+     {
+      "text": "6 OF 16 FLOODING",
+      "at": [
+       0.74,
+       0.5
+      ],
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 0.8
+     }
+    ],
+    "sounds": [
+     {
+      "type": "rushing_water",
+      "start": 0.3
+     },
+     {
+      "type": "metal_creak",
+      "start": 2.0
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.68,
+      "y": 0.5,
+      "zoom": 1.9
+     },
+     "to": {
+      "x": 0.62,
+      "y": 0.5,
+      "zoom": 1.6
+     }
+    }
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "Twenty lifeboats. Seats for one thousand one hundred seventy eight. Aboard, two thousand two hundred and one.",
+   "claim_ids": [
+    "c6"
+   ],
+   "visual": {
+    "kind": "world",
+    "transition": "slide",
+    "sky": "night",
+    "water": {
+     "y": 0.566
+    },
+    "seabed": {
+     "y": 0.97
+    },
+    "vehicles": [
+     {
+      "type": "liner",
+      "x": 0.5,
+      "y": 0.5531999999999999,
+      "scale": 0.8,
+      "lights": true,
+      "tilt": [
+       0.5,
+       1.5
+      ]
+     },
+     {
+      "type": "lifeboat",
+      "x": 0.24,
+      "y": 0.486,
+      "scale": 0.28
+     },
+     {
+      "type": "lifeboat",
+      "x": 0.36,
+      "y": 0.486,
+      "scale": 0.28,
+      "appear": 0.6
+     },
+     {
+      "type": "lifeboat",
+      "x": 0.66,
+      "y": 0.486,
+      "scale": 0.28,
+      "appear": 1.2
+     }
+    ],
+    "actors": [
+     {
+      "character": "pax",
+      "pose": "walk",
+      "path": [
+       [
+        0.3,
+        0.4905
+       ],
+       [
+        0.7,
+        0.4905
+       ]
+      ],
+      "progress": [
+       0,
+       0.5
+      ],
+      "snap": false,
+      "crowd": 14,
+      "spread": 0.03,
+      "stagger": 0.25,
+      "scale": 0.4
+     }
+    ],
+    "fx": [
+     {
+      "type": "waves"
+     }
+    ],
+    "hud": [
+     {
+      "label": "LIFEBOAT SEATS",
+      "from": 0,
+      "to": 1178,
+      "unit": "",
+      "decimals": 0,
+      "pos": "tl"
+     },
+     {
+      "label": "PEOPLE ABOARD",
+      "from": 0,
+      "to": 2201,
+      "unit": "",
+      "decimals": 0,
+      "pos": "tr",
+      "alert": true
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.45,
+      "y": 0.5,
+      "zoom": 1.9
+     },
+     "to": {
+      "x": 0.55,
+      "y": 0.5,
+      "zoom": 1.6
+     }
+    }
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "The first lifeboat leaves with twenty seven people. It holds sixty five.",
+   "claim_ids": [
+    "c7"
+   ],
+   "visual": {
+    "kind": "world",
+    "transition": "fade",
+    "sky": "night",
+    "water": {
+     "y": 0.566
+    },
+    "seabed": {
+     "y": 0.97
+    },
+    "vehicles": [
+     {
+      "type": "liner",
+      "x": 0.45,
+      "y": 0.5459999999999999,
+      "scale": 0.8,
+      "lights": true,
+      "tilt": [
+       1,
+       3
+      ]
+     },
+     {
+      "type": "lifeboat",
+      "x": [
+       0.34,
+       0.16
+      ],
+      "y": 0.5619999999999999,
+      "ease": "linear",
+      "scale": 0.6,
+      "bob": true
+     }
+    ],
+    "actors": [
+     {
+      "character": "pax",
+      "pose": "sit",
+      "path": [
+       [
+        0.34,
+        0.5559999999999999
+       ],
+       [
+        0.16,
+        0.5559999999999999
+       ]
+      ],
+      "progress": [
+       0,
+       1
+      ],
+      "snap": false,
+      "crowd": 4,
+      "spread": 0.018,
+      "scale": 0.42
+     }
+    ],
+    "fx": [
+     {
+      "type": "waves"
+     }
+    ],
+    "callouts": [
+     {
+      "text": "27 OF 65 SEATS",
+      "at": [
+       0.25,
+       0.53
+      ],
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 1.2
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.35,
+      "y": 0.52,
+      "zoom": 2.0
+     },
+     "to": {
+      "x": 0.25,
+      "y": 0.54,
+      "zoom": 2.3
+     }
+    }
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "So why does no one come? The Californian is stopped in the ice nearby.",
+   "claim_ids": [
+    "c2"
+   ],
+   "visual": {
+    "kind": "world",
+    "transition": "cut",
+    "sky": "night",
+    "water": {
+     "y": 0.566
+    },
+    "seabed": {
+     "y": 0.97
+    },
+    "vehicles": [
+     {
+      "type": "steamer",
+      "color": "#b5462e",
+      "x": 0.4,
+      "y": 0.5559999999999999,
+      "scale": 0.6,
+      "lights": true,
+      "bob": true
+     },
+     {
+      "type": "liner",
+      "x": 0.9,
+      "y": 0.56312,
+      "scale": 0.18,
+      "lights": true
+     }
+    ],
+    "props": [
+     {
+      "type": "ice_floe",
+      "at": [
+       0.12,
+       0.566
+      ],
+      "scale": 0.8
+     },
+     {
+      "type": "ice_floe",
+      "at": [
+       0.7,
+       0.566
+      ],
+      "scale": 0.6
+     }
+    ],
+    "fx": [
+     {
+      "type": "waves",
+      "intensity": 0.3
+     },
+     {
+      "type": "sparks",
+      "at": [
+       0.9,
+       0.42
+      ],
+      "start": 1.5,
+      "end": 2.7
+     },
+     {
+      "type": "glow",
+      "at": [
+       0.9,
+       0.42
+      ],
+      "radius": 0.022,
+      "start": 1.5,
+      "end": 2.5,
+      "color": "#ffffff"
+     }
+    ],
+    "callouts": [
+     {
+      "text": "SS CALIFORNIAN",
+      "at": [
+       0.4,
+       0.5
+      ],
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 0.6
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.45,
+      "y": 0.5,
+      "zoom": 1.5
+     },
+     "to": {
+      "x": 0.6,
+      "y": 0.48,
+      "zoom": 1.3
+     }
+    }
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "Her radio operator has gone to bed. On deck, officers count eight white rockets.",
+   "claim_ids": [
+    "c8",
+    "c2"
+   ],
+   "visual": {
+    "kind": "world",
+    "transition": "whip",
+    "sky": "night",
+    "water": {
+     "y": 0.566
+    },
+    "seabed": {
+     "y": 0.97
+    },
+    "vehicles": [
+     {
+      "type": "steamer",
+      "color": "#b5462e",
+      "x": 0.35,
+      "y": 0.5535,
+      "scale": 0.8,
+      "lights": true,
+      "bob": true
+     }
+    ],
+    "actors": [
+     {
+      "character": "officers",
+      "pose": "look",
+      "at": [
+       0.415,
+       0.512
+      ],
+      "snap": false,
+      "facing": "right",
+      "crowd": 2,
+      "spread": 0.03,
+      "scale": 0.8
+     }
+    ],
+    "fx": [
+     {
+      "type": "sparks",
+      "at": [
+       0.85,
+       0.3
+      ],
+      "start": 1.8,
+      "end": 3.0
+     },
+     {
+      "type": "glow",
+      "at": [
+       0.85,
+       0.3
+      ],
+      "radius": 0.022,
+      "start": 1.8,
+      "end": 2.8,
+      "color": "#ffffff"
+     },
+     {
+      "type": "sparks",
+      "at": [
+       0.8,
+       0.26
+      ],
+      "start": 3.6,
+      "end": 4.8
+     },
+     {
+      "type": "glow",
+      "at": [
+       0.8,
+       0.26
+      ],
+      "radius": 0.022,
+      "start": 3.6,
+      "end": 4.6,
+      "color": "#ffffff"
+     },
+     {
+      "type": "sparks",
+      "at": [
+       0.88,
+       0.28
+      ],
+      "start": 5.2,
+      "end": 6.4
+     }
+    ],
+    "callouts": [
+     {
+      "text": "8 ROCKETS",
+      "at": [
+       0.84,
+       0.29
+      ],
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 2.2
+     }
+    ],
+    "sounds": [
+     {
+      "type": "power_down",
+      "start": 0.4
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.42,
+      "y": 0.46,
+      "zoom": 2.0
+     },
+     "to": {
+      "x": 0.62,
+      "y": 0.4,
+      "zoom": 1.5
+     }
+    }
+   }
+  },
+  {
+   "id": "s9",
+   "narration": "They tell Captain Stanley Lord. He asks if they are company signals. The Californian stays put until morning.",
+   "claim_ids": [
+    "c9"
+   ],
+   "visual": {
+    "kind": "world",
+    "transition": "fade",
+    "sky": "night",
+    "water": {
+     "y": 0.566
+    },
+    "seabed": {
+     "y": 0.97
+    },
+    "vehicles": [
+     {
+      "type": "steamer",
+      "color": "#b5462e",
+      "x": 0.35,
+      "y": 0.5535,
+      "scale": 0.8,
+      "lights": true,
+      "bob": true
+     }
+    ],
+    "actors": [
+     {
+      "character": "officers",
+      "pose": "point",
+      "at": [
+       0.435,
+       0.512
+      ],
+      "snap": false,
+      "facing": "left",
+      "scale": 0.8
+     },
+     {
+      "character": "lord",
+      "pose": "stand",
+      "at": [
+       0.405,
+       0.512
+      ],
+      "snap": false,
+      "facing": "right",
+      "label": "Capt. Lord",
+      "scale": 0.8
+     }
+    ],
+    "fx": [
+     {
+      "type": "waves",
+      "intensity": 0.3
+     },
+     {
+      "type": "sparks",
+      "at": [
+       0.9,
+       0.3
+      ],
+      "start": 1.2,
+      "end": 2.4
+     },
+     {
+      "type": "glow",
+      "at": [
+       0.9,
+       0.3
+      ],
+      "radius": 0.022,
+      "start": 1.2,
+      "end": 2.2,
+      "color": "#ffffff"
+     },
+     {
+      "type": "sparks",
+      "at": [
+       0.86,
+       0.27
+      ],
+      "start": 3.4,
+      "end": 4.6
+     },
+     {
+      "type": "glow",
+      "at": [
+       0.86,
+       0.27
+      ],
+      "radius": 0.022,
+      "start": 3.4,
+      "end": 4.4,
+      "color": "#ffffff"
+     },
+     {
+      "type": "sparks",
+      "at": [
+       0.92,
+       0.32
+      ],
+      "start": 5.0,
+      "end": 6.2
+     }
+    ],
+    "sounds": [
+     {
+      "type": "clock_tick",
+      "start": 2.5
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.42,
+      "y": 0.48,
+      "zoom": 2.6
+     },
+     "to": {
+      "x": 0.5,
+      "y": 0.45,
+      "zoom": 1.8
+     }
+    }
+   }
+  },
+  {
+   "id": "s10",
+   "narration": "At two twenty, the Titanic breaks apart and sinks. One thousand four hundred ninety people die.",
+   "claim_ids": [
+    "c10"
+   ],
+   "visual": {
+    "kind": "world",
+    "transition": "flash",
+    "sky": "night",
+    "water": {
+     "y": 0.566
+    },
+    "seabed": {
+     "y": 0.97
+    },
+    "vehicles": [
+     {
+      "type": "liner",
+      "x": 0.5,
+      "y": 0.5531999999999999,
+      "scale": 0.8,
+      "lights": true,
+      "tilt": [
+       6,
+       12
+      ],
+      "break": {
+       "at": 0.05,
+       "start": 0.4,
+       "angle": 18,
+       "drift": 0.05,
+       "drop": 0.3,
+       "duration": 4.5
+      },
+      "sink": true
+     }
+    ],
+    "fx": [
+     {
+      "type": "waves"
+     },
+     {
+      "type": "bubbles",
+      "at": [
+       0.5,
+       0.62
+      ]
+     }
+    ],
+    "callouts": [
+     {
+      "text": "2:20 AM",
+      "at": [
+       0.5,
+       0.42
+      ],
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 0.3
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.5,
+      "y": 0.52,
+      "zoom": 1.4
+     },
+     "to": {
+      "x": 0.5,
+      "y": 0.56,
+      "zoom": 1.2
+     }
+    }
+   }
+  },
+  {
+   "id": "s11",
+   "narration": "Hours later, the Carpathia picks up seven hundred twelve survivors.",
+   "claim_ids": [
+    "c11"
+   ],
+   "visual": {
+    "kind": "world",
+    "transition": "fade",
+    "sky": "night",
+    "water": {
+     "y": 0.566
+    },
+    "seabed": {
+     "y": 0.97
+    },
+    "vehicles": [
+     {
+      "type": "steamer",
+      "x": [
+       0.85,
+       0.6
+      ],
+      "y": 0.5549999999999999,
+      "scale": 0.7,
+      "facing": "left",
+      "smoke": true,
+      "lights": true,
+      "when": [
+       0,
+       3
+      ],
+      "color": "#d0502a"
+     },
+     {
+      "type": "lifeboat",
+      "x": [
+       0.22,
+       0.34
+      ],
+      "y": 0.5619999999999999,
+      "scale": 0.5,
+      "bob": true
+     },
+     {
+      "type": "lifeboat",
+      "x": [
+       0.1,
+       0.22
+      ],
+      "y": 0.564,
+      "scale": 0.45,
+      "bob": true
+     }
+    ],
+    "props": [
+     {
+      "type": "ice_floe",
+      "at": [
+       0.45,
+       0.566
+      ],
+      "scale": 0.5
+     }
+    ],
+    "fx": [
+     {
+      "type": "waves",
+      "intensity": 0.4
+     }
+    ],
+    "callouts": [
+     {
+      "text": "712 RESCUED",
+      "at": [
+       0.3,
+       0.52
+      ],
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 1.0
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.32,
+      "y": 0.52,
+      "zoom": 1.6
+     },
+     "to": {
+      "x": 0.48,
+      "y": 0.5,
+      "zoom": 1.4
+     }
+    }
+   }
+  },
+  {
+   "id": "s12",
+   "narration": "The British inquiry decides she might have saved many, if not all, of those lives.",
+   "claim_ids": [
+    "c12"
+   ],
+   "visual": {
+    "kind": "world",
+    "transition": "zoom",
+    "sky": "night",
+    "water": {
+     "y": 0.566
+    },
+    "seabed": {
+     "y": 0.97
+    },
+    "vehicles": [
+     {
+      "type": "steamer",
+      "color": "#b5462e",
+      "x": 0.3,
+      "y": 0.5549999999999999,
+      "scale": 0.7,
+      "lights": true,
+      "bob": true
+     },
+     {
+      "type": "liner",
+      "x": 0.88,
+      "y": [
+       0.563,
+       0.586
+      ],
+      "scale": 0.16,
+      "lights": true,
+      "tilt": [
+       4,
+       10
+      ]
+     }
+    ],
+    "fx": [
+     {
+      "type": "waves",
+      "intensity": 0.3
+     },
+     {
+      "type": "sparks",
+      "at": [
+       0.88,
+       0.4
+      ],
+      "start": 0.5,
+      "end": 1.7
+     },
+     {
+      "type": "glow",
+      "at": [
+       0.88,
+       0.4
+      ],
+      "radius": 0.022,
+      "start": 0.5,
+      "end": 1.5,
+      "color": "#ffffff"
+     },
+     {
+      "type": "sparks",
+      "at": [
+       0.86,
+       0.36
+      ],
+      "start": 2.6,
+      "end": 3.8
+     },
+     {
+      "type": "pulse"
+     }
+    ],
+    "callouts": [
+     {
+      "text": "MANY, IF NOT ALL",
+      "at": [
+       0.3,
+       0.5
+      ],
+      "side": "up",
+      "color": "#ff3b30",
+      "start": 2.2
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.35,
+      "y": 0.5,
+      "zoom": 1.6
+     },
+     "to": {
+      "x": 0.55,
+      "y": 0.47,
+      "zoom": 1.3
+     }
+    }
+   }
+  }
+ ],
+ "metadata": {
+  "youtube_title": "The Ship That Watched the Titanic Sink",
+  "hashtags": [
+   "#Titanic",
+   "#Shipwreck",
+   "#TrueStory"
+  ]
+ }
+}

@@ -73,6 +73,23 @@ const Ship: React.FC<{ c: string; lit: boolean }> = ({ c, lit }) => (
   </g>
 );
 
+/** Vapor de principios del siglo XX (Californian, Carpathia): casco negro, superestructura blanca, una chimenea (color c) y dos mástiles. */
+const Steamer: React.FC<{ c: string; lit: boolean }> = ({ c, lit }) => (
+  <g>
+    <path d="M -430 -40 L 420 -40 L 450 -62 Q 430 30 380 70 L -380 70 Q -430 40 -440 -30 Z" fill="#1a1c20" {...st} />
+    <rect x={-430} y={30} width={860} height={40} fill="#7a1e1e" />
+    <rect x={-150} y={-100} width={300} height={60} fill="#eeece4" {...st} />
+    <rect x={-90} y={-140} width={170} height={40} fill="#eeece4" {...st} />
+    {windows(-140, 130, -70, 26, 5, lit)}
+    {windows(-400, 380, -12, 34, 4, lit)}
+    <rect x={-20} y={-250} width={56} height={110} fill={c} {...st} />
+    <rect x={-20} y={-250} width={56} height={24} fill="#16181c" />
+    {[-300, 300].map((x, i) => <g key={i}><line x1={x} y1={-40} x2={x} y2={-300} {...st} /><line x1={x - 40} y1={-230} x2={x + 40} y2={-230} {...st} /></g>)}
+    <line x1={-300} y1={-300} x2={300} y2={-300} stroke={INK} strokeWidth={2} opacity={0.6} />
+    {lit ? <circle cx={300} cy={-290} r={7} fill="#ffe9a8" /> : null}
+  </g>
+);
+
 const Liner: React.FC<{ lit: boolean }> = ({ lit }) => (
   <g>
     <path d="M -460 -50 L 470 -50 L 500 -70 Q 470 30 420 70 L -400 70 Q -460 40 -470 -40 Z" fill="#16181c" {...st} />
@@ -136,7 +153,7 @@ const Rocket: React.FC<{ c: string }> = ({ c }) => (
 
 export const Vehicle: React.FC<{ v: VehicleSpec; t: number; lit: boolean }> = ({ v, t, lit }) => {
   const c = v.color ?? ({ airliner: "#1f5fa8", small_plane: "#c0392b", jet: "#7b858f", helicopter: "#d8a21a", ship: "#283442",
-    liner: "#16181c", boat: "#2e6da4", lifeboat: "#f07a1a", submarine: "#2a3038", train: "#b8322a", car: "#2e6da4", truck: "#c0392b", rocket: "#eceae2" } as Record<string, string>)[v.type];
+    liner: "#16181c", steamer: "#c0392b", boat: "#2e6da4", lifeboat: "#f07a1a", submarine: "#2a3038", train: "#b8322a", car: "#2e6da4", truck: "#c0392b", rocket: "#eceae2" } as Record<string, string>)[v.type];
   switch (v.type) {
     case "airliner": return <Airliner c={c} lit={lit} />;
     case "small_plane": return <SmallPlane c={c} />;
@@ -144,6 +161,7 @@ export const Vehicle: React.FC<{ v: VehicleSpec; t: number; lit: boolean }> = ({
     case "helicopter": return <Helicopter c={c} t={t} />;
     case "ship": return <Ship c={c} lit={lit} />;
     case "liner": return <Liner lit={lit} />;
+    case "steamer": return <Steamer c={c} lit={lit} />;
     case "boat": return <Boat c={c} />;
     case "lifeboat": return <Boat c={c} life />;
     case "submarine": return <Submarine c={c} />;
@@ -156,12 +174,12 @@ export const Vehicle: React.FC<{ v: VehicleSpec; t: number; lit: boolean }> = ({
 };
 
 /** Largo aproximado (px a escala 1) para colocar humo y fuego en la cola. */
-export const VEHICLE_LEN: Record<string, number> = { airliner: 680, small_plane: 360, jet: 520, helicopter: 400, ship: 900, liner: 960,
+export const VEHICLE_LEN: Record<string, number> = { airliner: 680, small_plane: 360, jet: 520, helicopter: 400, ship: 900, liner: 960, steamer: 880,
   boat: 270, lifeboat: 270, submarine: 780, train: 800, car: 270, truck: 430, rocket: 460, ...LEN2 };
 
 /** Punto local (px a escala 1) donde arde cada vehículo: motor, sala de máquinas… */
 export const FIRE_AT: Record<string, [number, number]> = { airliner: [15, 40], small_plane: [150, -10], jet: [-200, 0], helicopter: [0, -70],
-  ship: [-350, -170], liner: [0, -150], boat: [0, -30], lifeboat: [0, -20], submarine: [0, -40], train: [100, -60], car: [100, -60], truck: [130, -60], rocket: [0, 200], ...FIRE2 };
+  ship: [-350, -170], liner: [0, -150], steamer: [8, -250], boat: [0, -30], lifeboat: [0, -20], submarine: [0, -40], train: [100, -60], car: [100, -60], truck: [130, -60], rocket: [0, 200], ...FIRE2 };
 
 /** Humo: bocanadas que se alejan hacia atrás. */
 export const Smoke: React.FC<{ x: number; y: number; t: number; seed?: number; dark?: boolean; spread?: number }> = ({ x, y, t, seed = 1, dark = true, spread = 1 }) => (
