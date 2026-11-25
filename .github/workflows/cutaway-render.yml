@@ -47,7 +47,9 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-          cache-dependency-path: cutaway/requirements.txt
+          cache-dependency-path: |
+            cutaway/requirements.txt
+            cutaway/requirements-align.txt
 
       - name: FFmpeg
         run: |
@@ -55,7 +57,9 @@ jobs:
           sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends ffmpeg
 
       - name: Dependencias Python
-        run: pip install -r cutaway/requirements.txt
+        run: |
+          pip install -r cutaway/requirements.txt
+          pip install -r cutaway/requirements-align.txt || echo "::warning::sin alineación forzada (se usará Whisper)"
 
       - uses: actions/setup-node@v4
         with:
@@ -75,7 +79,7 @@ jobs:
           path: |
             ~/.cache/huggingface
             ~/.cache/orynax/models
-          key: models-v1
+          key: models-v2
 
       - name: Pruebas del motor
         run: python -m pytest cutaway/tests -q

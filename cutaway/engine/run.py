@@ -59,6 +59,17 @@ def word_times(ep: dict, audio: Path, log: RunLogger) -> tuple[list, str]:
     from video_engine.voice import audio_duration
 
     script = narration_text(ep)
+    if os.environ.get("CUTAWAY_ALIGN", "forced") == "forced":
+        try:   # alineación forzada del guion exacto (wav2vec2): todas las palabras con su tiempo real
+            from . import force_align
+
+            timed, match = force_align.align(words(script), audio)
+            log.log("subtitles_forced", match=match, words=len(timed))
+            if match >= 0.85:
+                word_times.match = match
+                return timed, "forced"
+        except Exception as err:  # noqa: BLE001 — sin torch/transformers o sin modelo: Whisper
+            log.log("forced_align_error", error=str(err)[:300])
     try:
         from video_engine import subtitles
 

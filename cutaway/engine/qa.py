@@ -63,7 +63,7 @@ def check(path: Path, expected_s: float | None, voice_engine: str, alignment: st
         problems.append("sin voz real (motor 'silence')")
     elif not str(voice_engine).startswith("gemini"):
         warnings.append(f"voz de respaldo: {voice_engine}")
-    if alignment != "whisper":
+    if alignment not in ("whisper", "forced"):
         warnings.append("subtítulos con reparto proporcional (sin Whisper)")
     motion = {}
     try:   # control de movimiento (de momento avisa, no bloquea)

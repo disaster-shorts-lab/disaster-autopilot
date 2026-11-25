@@ -1,0 +1,39 @@
+name: Mayday Atlas - Prueba de alineación forzada (sin render)
+
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "id del episodio ya renderizado (usa su voice_tight.wav de la rama renders)"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  align:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            cutaway/requirements.txt
+            cutaway/requirements-align.txt
+      - name: Dependencias
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends ffmpeg
+          pip install -r cutaway/requirements.txt -r cutaway/requirements-align.txt
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: models-v2
+      - name: Alinear
+        run: |
+          ID="$(basename "${{ inputs.episode }}" .json)"
+          git fetch origin renders --depth=1
+          git show "origin/renders:cutaway_out/$ID/voice_tight.wav" > /tmp/voice.wav
+          time python -m cutaway.engine.align_check "episodes/$ID.json" /tmp/voice.wav
