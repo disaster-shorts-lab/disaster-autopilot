@@ -5,68 +5,68 @@
   "brand": "MAYDAY ATLAS",
   "voice_engine": "gemini-3.8-flash-tts",
   "alignment": "forced",
-  "alignment_match": 0.994,
-  "duration_s": 59.57,
+  "alignment_match": 0.989,
+  "duration_s": 59.5,
   "scenes": [
     {
       "id": "s1",
       "start_s": 0.0,
-      "seconds": 7.6
+      "seconds": 7.23
     },
     {
       "id": "s2",
-      "start_s": 7.6,
-      "seconds": 3.83
+      "start_s": 7.23,
+      "seconds": 3.93
     },
     {
       "id": "s3",
-      "start_s": 11.43,
-      "seconds": 3.37
+      "start_s": 11.17,
+      "seconds": 3.17
     },
     {
       "id": "s4",
-      "start_s": 14.8,
-      "seconds": 5.53
+      "start_s": 14.33,
+      "seconds": 5.17
     },
     {
       "id": "s5",
-      "start_s": 20.33,
-      "seconds": 6.1
+      "start_s": 19.5,
+      "seconds": 6.23
     },
     {
       "id": "s6",
-      "start_s": 26.43,
-      "seconds": 4.17
+      "start_s": 25.73,
+      "seconds": 4.2
     },
     {
       "id": "s7",
-      "start_s": 30.6,
-      "seconds": 4.3
+      "start_s": 29.93,
+      "seconds": 4.2
     },
     {
       "id": "s8",
-      "start_s": 34.9,
-      "seconds": 4.73
+      "start_s": 34.13,
+      "seconds": 4.77
     },
     {
       "id": "s9",
-      "start_s": 39.63,
+      "start_s": 38.9,
       "seconds": 6.4
     },
     {
       "id": "s10",
-      "start_s": 46.03,
-      "seconds": 5.3
+      "start_s": 45.3,
+      "seconds": 5.7
     },
     {
       "id": "s11",
-      "start_s": 51.33,
-      "seconds": 3.43
+      "start_s": 51.0,
+      "seconds": 3.57
     },
     {
       "id": "s12",
-      "start_s": 54.77,
-      "seconds": 4.8
+      "start_s": 54.57,
+      "seconds": 4.93
     }
   ],
   "sources": [
@@ -223,21 +223,20 @@
     "passed": true,
     "problems": [],
     "warnings": [
-      "movimiento: tramo quieto más largo s = 0.73 (objetivo <= 0.7)",
-      "movimiento: pantalla en movimiento % = 15.3 (objetivo >= 30)",
-      "movimiento: cambio de composición cada s = 2.71 (objetivo <= 2.2)"
+      "movimiento: pantalla en movimiento % = 16.5 (objetivo >= 30)",
+      "movimiento: cambio de composición cada s = 2.48 (objetivo <= 2.2)"
     ],
     "motion": {
-      "any_moving_pct": 97.9,
-      "local_moving_pct": 95.5,
-      "dead_pct": 2.1,
-      "longest_dead_s": 0.73,
-      "moving_area_pct": 15.3,
-      "composition_change_s": 2.71,
-      "hard_cuts": 0
+      "any_moving_pct": 97.8,
+      "local_moving_pct": 95.0,
+      "dead_pct": 2.2,
+      "longest_dead_s": 0.63,
+      "moving_area_pct": 16.5,
+      "composition_change_s": 2.48,
+      "hard_cuts": 1
     },
-    "duration_s": 59.57,
-    "lufs": -14.2,
-    "size_mb": 16.5
+    "duration_s": 59.5,
+    "lufs": -14.1,
+    "size_mb": 16.3
   }
 }
