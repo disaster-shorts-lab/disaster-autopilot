@@ -68,7 +68,7 @@
    "part": 1,
    "parts": 1,
    "status": "rendered",
-   "note": "17:00 25-11-2026; fuente oficial: informe del British Wreck Commissioner (1912, titanicinquiry.org) + Wikipedia. Nuevo vehículo 'steamer' para Californian y Carpathia. Vista previa: movimiento 99,4%, propio 97,8%, muertos 0,6%. Render (run 45657886433): QA OK, 59,6 s, movimiento 97,9% (propio 95,5%, muertos 2,1%, tramo quieto 0,73 s), subtítulos forzados 99,4%. Sin reintento. Correcciones pedidas por Luis tras ver el vídeo (25-11 18:05): barco del mapa boca abajo (arreglado en MapScene), escena del vigía más clara (cofa, campana, iceberg acercándose) e inundación visible por compartimentos al alejarse la cámara. Pendiente de nuevo render si Luis lo autoriza."
+   "note": "17:00 25-11-2026; fuente oficial: informe del British Wreck Commissioner (1912, titanicinquiry.org) + Wikipedia. Nuevo vehículo 'steamer' para Californian y Carpathia. Vista previa: movimiento 99,4%, propio 97,8%, muertos 0,6%. Render (run 45657886433): QA OK, 59,6 s, movimiento 97,9% (propio 95,5%, muertos 2,1%, tramo quieto 0,73 s), subtítulos forzados 99,4%. Sin reintento. Correcciones pedidas por Luis tras ver el vídeo (25-11 18:05): barco del mapa boca abajo (arreglado en MapScene), escena del vigía más clara (cofa, campana, iceberg acercándose) e inundación visible por compartimentos al alejarse la cámara. v2 renderizada a petición de Luis (run 45669869447, no cuenta como reintento): mapa, vigía, inundación en corte, stickmen, rótulos que siguen al objetivo, pasajeros dentro de los botes. QA OK, 59,5 s, movimiento 97,8% (propio 95%, muertos 2,2%), subtítulos 98,9%."
   }
  ],
  "series_pending": []
