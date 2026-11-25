@@ -173,6 +173,13 @@ export const Vehicle: React.FC<{ v: VehicleSpec; t: number; lit: boolean }> = ({
   }
 };
 
+/** Casco (px a escala 1, mirando a +x) para recortar la inundación interior: contorno, cubierta y quilla. */
+export const HULL: Record<string, { d: string; top: number; bottom: number }> = {
+  liner: { d: "M -460 -50 L 470 -50 L 500 -70 Q 470 30 420 70 L -400 70 Q -460 40 -470 -40 Z", top: -50, bottom: 70 },
+  steamer: { d: "M -430 -40 L 420 -40 L 450 -62 Q 430 30 380 70 L -380 70 Q -430 40 -440 -30 Z", top: -40, bottom: 70 },
+  ship: { d: "M -420 -40 L 400 -40 L 460 -90 L 450 -40 Q 430 40 380 70 L -380 70 Q -420 30 -420 -40 Z", top: -40, bottom: 70 },
+};
+
 /** Largo aproximado (px a escala 1) para colocar humo y fuego en la cola. */
 export const VEHICLE_LEN: Record<string, number> = { airliner: 680, small_plane: 360, jet: 520, helicopter: 400, ship: 900, liner: 960, steamer: 880,
   boat: 270, lifeboat: 270, submarine: 780, train: 800, car: 270, truck: 430, rocket: 460, ...LEN2 };

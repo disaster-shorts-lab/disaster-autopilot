@@ -7,7 +7,7 @@ import { Debris } from "./Physics";
 import { TEX, texUrl } from "./Textures";
 import { FxScreen, FxWorld } from "./Fx2";
 import { LifeFront, LifeWorld, sceneKind } from "./Life";
-import { FIRE_AT, Fire, Smoke, Vehicle, VEHICLE_LEN } from "./Vehicles";
+import { FIRE_AT, Fire, HULL, Smoke, Vehicle, VEHICLE_LEN } from "./Vehicles";
 import { Character, Pt, WorldVisual, ActorSpec } from "./types";
 import { getLength, getPointAtLength } from "@remotion/paths";
 import { EASE, MAT_COLOR, SKY, along, anim, clamp, lerp, polyPath, rand, smoothPath } from "./util";
@@ -460,7 +460,29 @@ export const World: React.FC<{ v: WorldVisual; t: number; dur: number; uid: stri
               : <g>{[...Array(5)].map((_, j) => { const x0 = hx - r * 0.9 + j * r * 0.45; return <line key={j} x1={x0} y1={hy - r * 0.55} x2={x0} y2={hy + r * 0.55} stroke="#5a646e" strokeWidth={5} opacity={0.9} />; })}
               <polygon points={poly} fill="none" stroke="#121418" strokeWidth={6} strokeLinejoin="round" /></g>;
           }
-          let inner: React.ReactNode = <>{body2}{hole}</>;
+          // inundación en corte: el casco se abre entre from y to y se ve el agua subir DENTRO, recortada por la forma del casco
+          let flood: React.ReactNode = null;
+          if (vh.flood) {
+            const fl = vh.flood; const hb = HULL[vh.type] ?? { d: `M ${-len / 2} -40 L ${len / 2} -40 L ${len / 2} 60 L ${-len / 2} 60 Z`, top: -40, bottom: 60 };
+            const x0 = (fl.from ?? 0) * len, x1 = (fl.to ?? 0.5) * len;
+            const pf = EASE.inOut(clamp((t - (fl.start ?? 0)) / Math.max(0.1, (fl.end ?? dur) - (fl.start ?? 0))));
+            const lv = lerp(fl.level?.[0] ?? 0.05, fl.level?.[1] ?? 0.85, pf);
+            const wy = hb.bottom - (hb.bottom - hb.top) * lv;
+            const nb = fl.bulkheads ?? 6; const fid = `${uid}-fl${i}`;
+            let surf = `M ${x0} ${wy}`; for (let xx = x0; xx <= x1; xx += 12) surf += ` L ${xx} ${wy + 3 * Math.sin(xx / 22 + t * 5)}`;
+            flood = <g>
+              <defs><clipPath id={fid}><path d={hb.d} /></clipPath></defs>
+              <g clipPath={`url(#${fid})`}>
+                <rect x={x0} y={hb.top} width={x1 - x0} height={hb.bottom - hb.top + 10} fill="#3b4652" />
+                {[...Array(3)].map((_, k) => <line key={`dk${k}`} x1={x0} x2={x1} y1={hb.top + (hb.bottom - hb.top) * (k + 1) / 4} y2={hb.top + (hb.bottom - hb.top) * (k + 1) / 4} stroke="#2a323b" strokeWidth={3} />)}
+                <path d={`${surf} L ${x1} ${hb.bottom + 20} L ${x0} ${hb.bottom + 20} Z`} fill={fl.color ?? "#2a7bb0"} opacity={0.95} />
+                <path d={surf} fill="none" stroke="#e6f6ff" strokeWidth={4} opacity={0.9} />
+                {[...Array(nb + 1)].map((_, k) => { const bx = x0 + (x1 - x0) * k / nb; return <line key={`bh${k}`} x1={bx} x2={bx} y1={hb.top} y2={hb.bottom + 10} stroke="#d8dde3" strokeWidth={5} />; })}
+              </g>
+              <rect x={x0} y={hb.top} width={x1 - x0} height={hb.bottom - hb.top} fill="none" stroke="#121418" strokeWidth={5} clipPath={`url(#${fid})`} />
+            </g>;
+          }
+          let inner: React.ReactNode = <>{body2}{hole}{flood}</>;
           if (vh.break && t >= (vh.break.start ?? 0)) {   // se parte en dos por bx: cada mitad gira sobre la rotura y se separa
             const pb = EASE.out(clamp((t - (vh.break.start ?? 0)) / (vh.break.duration ?? 2.5)));
             const bx = (vh.break.at ?? 0) * len, ang = (vh.break.angle ?? 18) * pb, dr = (vh.break.drift ?? 40) * pb, dn = (vh.break.drop ?? 30) * pb;

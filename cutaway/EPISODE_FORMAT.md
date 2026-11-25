@@ -160,6 +160,7 @@ Todo está en `cutaway/spec.json` (el validador rechaza cualquier nombre que no 
 - `break: {at, start, angle, drift, drop, duration}` se parte en dos por `at` (−0,5…0,5 del largo): Titanic, Andes 571, I-35W. Con `sink: true` y agua, cada mitad se hunde bajo la superficie.
 - `hole: {x, y, r, start, roof}` boquete dentado que se abre (con `roof: true` se arranca el techo entero en ese tramo, de arriba a un borde dentado en `y`: Aloha 243; `r` = medio ancho): Aloha 243, Qantas 32, casco del Kursk. Combínalo con `fx: decompression`.
 - `open: 0–1` visera de proa del `ferry` (Estonia, Herald).
+- `flood: {from, to, start, end, level: [de, a], bulkheads}` inundación en corte: el casco se abre entre `from` y `to` (−0,5…0,5 del largo, proa = +0,5) y se ve el agua subir DENTRO, recortada por la forma del casco y con mamparos; se inclina con el barco (`tilt`). Úsalo con el mar normal (`water.y`), no con `water.box` (que dibuja un rectángulo encima del casco y parece un segundo mar). Titanic, Estonia, Costa Concordia.
 - Cámara que sigue a un vehículo: `camera.follow: "vehicle:0"`.
 
 **Objetos** (`props`): `anim: {start, end, dx, dy, rotate, scale, opacity, ease}` (dx, dy en fracción del mundo) para volcar, hundir, desplazar o desvanecer
