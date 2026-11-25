@@ -1,0 +1,19 @@
+{
+  "episode_id": "2026-11-25-tham-luang-cave-01-en",
+  "mode": "now",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "post_id": "6b06a212c68d7845a497e399"
+    },
+    "tiktok": {
+      "ok": true,
+      "post_id": "6b06a21db6204bca46dfc749"
+    },
+    "youtube": {
+      "ok": true,
+      "post_id": "6b06a22740e1d58d1212dad7"
+    }
+  },
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1795596816/mayday/episodes/2026-11-25-tham-luang-cave-01-en/7a5b1510cbb036242bc7.mp4"
+}
