@@ -1,0 +1,265 @@
+{
+  "episode_id": "2026-11-26-united-232-01-en",
+  "title": "United Flight 232",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.996,
+  "duration_s": 75.8,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 7.87
+    },
+    {
+      "id": "s2",
+      "start_s": 7.87,
+      "seconds": 7.4
+    },
+    {
+      "id": "s3",
+      "start_s": 15.27,
+      "seconds": 7.03
+    },
+    {
+      "id": "s4",
+      "start_s": 22.3,
+      "seconds": 6.5
+    },
+    {
+      "id": "s5",
+      "start_s": 28.8,
+      "seconds": 7.1
+    },
+    {
+      "id": "s6",
+      "start_s": 35.9,
+      "seconds": 5.43
+    },
+    {
+      "id": "s7",
+      "start_s": 41.33,
+      "seconds": 6.1
+    },
+    {
+      "id": "s8",
+      "start_s": 47.43,
+      "seconds": 7.6
+    },
+    {
+      "id": "s9",
+      "start_s": 55.03,
+      "seconds": 7.23
+    },
+    {
+      "id": "s10",
+      "start_s": 62.27,
+      "seconds": 6.93
+    },
+    {
+      "id": "s11",
+      "start_s": 69.2,
+      "seconds": 6.6
+    }
+  ],
+  "sources": [
+    {
+      "id": "ntsb",
+      "title": "NTSB AAR-90/06 — United Airlines flight 232, Sioux Gateway Airport (abstract)",
+      "url": "https://webarchive.library.unt.edu/web/20090118094256/http://www.ntsb.gov/publictn/1990/AAR9006.htm"
+    },
+    {
+      "id": "faa",
+      "title": "FAA Lessons Learned — United Airlines flight 232, McDonnell Douglas DC-10, N1819U",
+      "url": "https://www.faa.gov/lessons_learned/transport_airplane/accidents/N1819U"
+    },
+    {
+      "id": "wiki",
+      "title": "United Airlines Flight 232 — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/United_Airlines_Flight_232"
+    },
+    {
+      "id": "nasa",
+      "title": "NASA Safety Message — United Airlines flight 232 crash (2008)",
+      "url": "https://sma.nasa.gov/docs/default-source/safety-messages/safetymessage-2008-08-01-unitedairlinesflight232crash-vits.pdf"
+    },
+    {
+      "id": "tdia",
+      "title": "This Day in Aviation — N1819U",
+      "url": "https://www.thisdayinaviation.com/tag/n1819u/"
+    },
+    {
+      "id": "jalopnik",
+      "title": "How the crash of United Flight 232 changed the way we fly (Jalopnik)",
+      "url": "https://www.jalopnik.com/how-the-crash-of-unitedflight-232-changed-the-way-we-f-1606999239/"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "text": "On July 19, 1989, flight 232 departed Denver at 14:09 CDT with 285 passengers and 11 crewmembers on board.",
+      "source_ids": [
+        "faa"
+      ]
+    },
+    {
+      "id": "c2",
+      "text": "The planned route was Denver to Chicago O'Hare, continuing to Philadelphia.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c3",
+      "text": "The planned cruising altitude was 37,000 feet and the climb was uneventful.",
+      "source_ids": [
+        "faa"
+      ]
+    },
+    {
+      "id": "c4",
+      "text": "The stage 1 fan rotor of the No. 2 tail-mounted engine separated and fragmented in cruise, leading to the loss of all three hydraulic systems that powered the flight controls.",
+      "source_ids": [
+        "ntsb",
+        "faa"
+      ]
+    },
+    {
+      "id": "c5",
+      "text": "The DC-10 had three independent hydraulic systems, designed so that one remaining system would still permit full control of the airplane.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c6",
+      "text": "The crew steered with differential engine thrust: left wing engine at idle, right engine at full power; right turns were easier than left turns.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c7",
+      "text": "Dennis Fitch, a United captain and DC-10 flight instructor travelling as a passenger, came to the cockpit and worked the throttles with one in each hand.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c8",
+      "text": "The engine failed at 15:16 CDT and the crash happened at about 16:00, roughly 44 minutes later.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c9",
+      "text": "The crew lined up with Runway 22 at Sioux Gateway Airport, Sioux City, Iowa, which had been permanently closed a year earlier.",
+      "source_ids": [
+        "wiki",
+        "ntsb"
+      ]
+    },
+    {
+      "id": "c10",
+      "text": "On final approach the airplane was at 220 knots with a sink rate of 1,850 feet per minute; a safe landing needed about 140 knots and 300 feet per minute.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c11",
+      "text": "The right wing struck the ground first; the airplane cartwheeled, broke apart and burned.",
+      "source_ids": [
+        "wiki",
+        "jalopnik",
+        "tdia"
+      ]
+    },
+    {
+      "id": "c12",
+      "text": "Of the 296 people on board, 112 died and 184 survived.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c13",
+      "text": "The NTSB lauded the crew, saying their performance greatly exceeded reasonable expectations.",
+      "source_ids": [
+        "jalopnik"
+      ]
+    },
+    {
+      "id": "c14",
+      "text": "The fan disk failure was caused by a fatigue crack that started at a metallurgical defect on the disk bore.",
+      "source_ids": [
+        "faa"
+      ]
+    },
+    {
+      "id": "c15",
+      "text": "The defect dated from when the titanium ingot was cast, 18 years before the accident.",
+      "source_ids": [
+        "tdia"
+      ]
+    },
+    {
+      "id": "c16",
+      "text": "Penetrant residue in the crack indicated it should have been detectable at the last inspection.",
+      "source_ids": [
+        "nasa"
+      ]
+    },
+    {
+      "id": "c17",
+      "text": "Afterwards the FAA mandated inspections of CF6 fan parts and required DC-10 hydraulic modifications to prevent a total loss of hydraulic power.",
+      "source_ids": [
+        "jalopnik"
+      ]
+    },
+    {
+      "id": "c18",
+      "text": "Disk fragments and hydraulic parts were later found near Alta, Iowa.",
+      "source_ids": [
+        "wiki"
+      ]
+    }
+  ],
+  "metadata": {
+    "youtube_title": "They Lost Every Control, So They Flew This Jet With Throttles Only",
+    "hashtags": [
+      "#United232",
+      "#AviationDisaster",
+      "#TrueStory"
+    ]
+  },
+  "synthetic_media": true,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [
+      "imagen casi quieta ≥3 s (1 tramos)",
+      "movimiento: fotogramas con movimiento % = 34.4 (objetivo >= 95)",
+      "movimiento: movimiento propio (no cámara) % = 34.4 (objetivo >= 91)",
+      "movimiento: fotogramas muertos % = 65.6 (objetivo <= 4.5)",
+      "movimiento: tramo quieto más largo s = 3.17 (objetivo <= 0.7)",
+      "movimiento: pantalla en movimiento % = 3.2 (objetivo >= 30)",
+      "movimiento: cambio de composición cada s = 5.41 (objetivo <= 2.2)"
+    ],
+    "motion": {
+      "any_moving_pct": 34.4,
+      "local_moving_pct": 34.4,
+      "dead_pct": 65.6,
+      "longest_dead_s": 3.17,
+      "moving_area_pct": 3.2,
+      "composition_change_s": 5.41,
+      "hard_cuts": 0
+    },
+    "duration_s": 75.8,
+    "lufs": -14.2,
+    "size_mb": 10.5
+  }
+}

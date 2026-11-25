@@ -1,0 +1,9 @@
+{"ts": "2026-11-25T19:39:07", "event": "episode_valid", "episode": "2026-11-26-united-232-01-en", "scenes": 11, "words": 225}
+{"ts": "2026-11-25T19:39:07", "event": "voice_models_available", "models": ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]}
+{"ts": "2026-11-25T19:39:27", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-11-25T19:39:27", "event": "voice_paced", "raw_s": 67.64, "tight_s": 67.64, "tempo": 0.902, "wps": 3.0}
+{"ts": "2026-11-25T19:39:47", "event": "subtitles_forced", "match": 0.996, "words": 225}
+{"ts": "2026-11-25T19:39:47", "event": "timeline", "method": "forced", "duration_s": 75.8, "cuts": [7.87, 15.27, 22.3, 28.8, 35.9, 41.33, 47.43, 55.03, 62.27, 69.2]}
+{"ts": "2026-11-25T19:39:48", "event": "sfx_done"}
+{"ts": "2026-11-25T19:45:18", "event": "render_done", "seconds": 329.3}
+{"ts": "2026-11-25T19:46:50", "event": "qa", "passed": true, "problems": [], "warnings": ["imagen casi quieta ≥3 s (1 tramos)", "movimiento: fotogramas con movimiento % = 34.4 (objetivo >= 95)", "movimiento: movimiento propio (no cámara) % = 34.4 (objetivo >= 91)", "movimiento: fotogramas muertos % = 65.6 (objetivo <= 4.5)", "movimiento: tramo quieto más largo s = 3.17 (objetivo <= 0.7)", "movimiento: pantalla en movimiento % = 3.2 (objetivo >= 30)", "movimiento: cambio de composición cada s = 5.41 (objetivo <= 2.2)"], "motion": {"any_moving_pct": 34.4, "local_moving_pct": 34.4, "dead_pct": 65.6, "longest_dead_s": 3.17, "moving_area_pct": 3.2, "composition_change_s": 5.41, "hard_cuts": 0}, "duration_s": 75.8, "lufs": -14.2, "size_mb": 10.5}
