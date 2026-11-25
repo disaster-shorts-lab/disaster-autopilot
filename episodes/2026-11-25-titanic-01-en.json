@@ -13,28 +13,40 @@
    "label": "Frederick Fleet",
    "color": "#2f6bff",
    "gear": "sailor",
-   "age": "adult"
+   "age": "adult",
+   "style": "stick"
   },
   {
    "id": "pax",
    "label": "Passengers",
    "color": "#e8f4ff",
    "gear": "hair",
-   "age": "adult"
+   "age": "adult",
+   "style": "stick"
+  },
+  {
+   "id": "pax2",
+   "label": "Passengers",
+   "color": "#8fc3ff",
+   "gear": "long_hair",
+   "age": "adult",
+   "style": "stick"
   },
   {
    "id": "officers",
    "label": "Californian officers",
    "color": "#ffcc1a",
    "gear": "sailor",
-   "age": "adult"
+   "age": "adult",
+   "style": "stick"
   },
   {
    "id": "lord",
    "label": "Capt. Stanley Lord",
    "color": "#ffcc1a",
    "gear": "cap",
-   "age": "adult"
+   "age": "adult",
+   "style": "stick"
   }
  ],
  "sources": [
@@ -436,7 +448,7 @@
       ],
       "snap": false,
       "facing": "right",
-      "scale": 0.55
+      "scale": 0.38
      }
     ],
     "fx": [
@@ -691,10 +703,34 @@
        0.5
       ],
       "snap": false,
-      "crowd": 14,
-      "spread": 0.03,
+      "crowd": 9,
+      "spread": 0.035,
       "stagger": 0.25,
-      "scale": 0.4
+      "scale": 0.26
+     },
+     {
+      "character": "pax2",
+      "pose": "walk",
+      "path": [
+       [
+        0.33,
+        0.4905
+       ],
+       [
+        0.72,
+        0.4905
+       ]
+      ],
+      "progress": [
+       0,
+       0.5
+      ],
+      "snap": false,
+      "crowd": 7,
+      "spread": 0.04,
+      "stagger": 0.3,
+      "scale": 0.24,
+      "appear": 0.4
      }
     ],
     "fx": [
@@ -794,9 +830,31 @@
        1
       ],
       "snap": false,
-      "crowd": 4,
-      "spread": 0.018,
-      "scale": 0.42
+      "crowd": 3,
+      "spread": 0.014,
+      "scale": 0.28
+     },
+     {
+      "character": "pax2",
+      "pose": "sit",
+      "path": [
+       [
+        0.355,
+        0.5559999999999999
+       ],
+       [
+        0.175,
+        0.5559999999999999
+       ]
+      ],
+      "progress": [
+       0,
+       1
+      ],
+      "snap": false,
+      "crowd": 2,
+      "spread": 0.014,
+      "scale": 0.27
      }
     ],
     "fx": [
@@ -971,8 +1029,8 @@
       "snap": false,
       "facing": "right",
       "crowd": 2,
-      "spread": 0.03,
-      "scale": 0.8
+      "spread": 0.025,
+      "scale": 0.5
      }
     ],
     "fx": [
@@ -1091,7 +1149,7 @@
       ],
       "snap": false,
       "facing": "left",
-      "scale": 0.8
+      "scale": 0.5
      },
      {
       "character": "lord",
@@ -1103,7 +1161,7 @@
       "snap": false,
       "facing": "right",
       "label": "Capt. Lord",
-      "scale": 0.8
+      "scale": 0.5
      }
     ],
     "fx": [

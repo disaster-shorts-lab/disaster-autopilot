@@ -130,7 +130,7 @@ export function gearEl(gear: Gear | undefined, head: Pt, φ: number, base: strin
 export const Figure: React.FC<{
   pose: Pose; color: string; style?: FigureStyle; scale?: number; facing?: 1 | -1;
   lamp?: boolean; tank?: boolean; uid: string; gear?: Gear; shadow?: boolean; skinTone?: string; pantsColor?: string;
-}> = ({ pose, color, style = "cartoon", scale = 1, facing = 1, lamp, tank, uid, gear, shadow = true, skinTone, pantsColor }) => {
+}> = ({ pose, color, style = "stick", scale = 1, facing = 1, lamp, tank, uid, gear, shadow = true, skinTone, pantsColor }) => {
   if (style !== "solid" && style !== "neon") return <AltFigure pose={pose} color={color} style={style} scale={scale} facing={facing} lamp={lamp} tank={tank} uid={uid} gear={gear} shadow={shadow} skinTone={skinTone} pantsColor={pantsColor} />;
   const k = skeleton(pose);
   const [ox, oy] = anchorOffset(pose);

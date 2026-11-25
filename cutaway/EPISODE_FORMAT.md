@@ -29,7 +29,9 @@ python -m pytest cutaway/tests -q                             # valida todos los
   "metadata": {"youtube_title": "...", "hashtags": ["#..."]}
 }
 ```
-`style`: cartoon (por defecto: cara, ropa del color del personaje, pantalón, zapatos), neon, mannequin, bean, stick, solid.
+`style`: **stick (por defecto desde el 25-11-2026, decisión de Luis: monigote simple del color del personaje)**, cartoon (cara, ropa, pantalón, zapatos: parecen todos la misma persona; no usar), neon, mannequin, bean, solid.
+**Tamaño (Luis, 25-11-2026): personajes pequeños.** Junto a barcos, aviones o edificios, `scale` 0,25–0,5; una persona nunca ocupa más de una cuarta parte del alto de la pantalla con el zoom de la escena.
+Distingue grupos con colores distintos (p. ej. dos `crowd` de pasajeros en blanco y azul claro), no con caras.
 `skin`: light, medium, tan, dark (solo si el rasgo está documentado); `pants`: color del pantalón. Con `gear: mask` el personaje va en neopreno.
 `age`: child (0,68), teen (0,82), adult (1) — tamaño del personaje; los túneles se ensanchan solos para que quepa de pie
 quien camina por ellos (o arrastrándose, si gatea). `gear` (accesorio en la cabeza): none, helmet, hardhat, cap, hair, long_hair, mask, hood — distingue grupos de un vistazo
