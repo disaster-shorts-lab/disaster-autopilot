@@ -1,0 +1,243 @@
+{
+  "episode_id": "2026-11-25-titanic-01-en",
+  "title": "The Titanic",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.994,
+  "duration_s": 59.57,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 7.6
+    },
+    {
+      "id": "s2",
+      "start_s": 7.6,
+      "seconds": 3.83
+    },
+    {
+      "id": "s3",
+      "start_s": 11.43,
+      "seconds": 3.37
+    },
+    {
+      "id": "s4",
+      "start_s": 14.8,
+      "seconds": 5.53
+    },
+    {
+      "id": "s5",
+      "start_s": 20.33,
+      "seconds": 6.1
+    },
+    {
+      "id": "s6",
+      "start_s": 26.43,
+      "seconds": 4.17
+    },
+    {
+      "id": "s7",
+      "start_s": 30.6,
+      "seconds": 4.3
+    },
+    {
+      "id": "s8",
+      "start_s": 34.9,
+      "seconds": 4.73
+    },
+    {
+      "id": "s9",
+      "start_s": 39.63,
+      "seconds": 6.4
+    },
+    {
+      "id": "s10",
+      "start_s": 46.03,
+      "seconds": 5.3
+    },
+    {
+      "id": "s11",
+      "start_s": 51.33,
+      "seconds": 3.43
+    },
+    {
+      "id": "s12",
+      "start_s": 54.77,
+      "seconds": 4.8
+    }
+  ],
+  "sources": [
+    {
+      "id": "bri_cal",
+      "title": "British Wreck Commissioner's Inquiry (1912), Report: The Californian",
+      "url": "https://www.titanicinquiry.org/BOTInq/BOTReport/botRepCalifornian.php"
+    },
+    {
+      "id": "bri_speed",
+      "title": "British Wreck Commissioner's Inquiry (1912), Report: Speed of the ship",
+      "url": "https://www.titanicinquiry.org/BOTInq/BOTReport/botRepSpeed.php"
+    },
+    {
+      "id": "bri_boats",
+      "title": "British Wreck Commissioner's Inquiry (1912), Report: Boats",
+      "url": "https://www.titanicinquiry.org/BOTInq/BOTReport/BOTRepBoats.php"
+    },
+    {
+      "id": "bri_msg",
+      "title": "British Wreck Commissioner's Inquiry (1912), Report: Messages",
+      "url": "https://www.titanicinquiry.org/BOTInq/BOTReport/botRepMessages.php"
+    },
+    {
+      "id": "bri_rescue",
+      "title": "British Wreck Commissioner's Inquiry (1912), Report: Rescue by Carpathia",
+      "url": "https://www.titanicinquiry.org/BOTInq/BOTReport/botRepRescue.php"
+    },
+    {
+      "id": "bri_saved",
+      "title": "British Wreck Commissioner's Inquiry (1912), Report: Numbers lost and saved",
+      "url": "https://www.titanicinquiry.org/BOTInq/BOTReport/botRepSaved.php"
+    },
+    {
+      "id": "bri_intro",
+      "title": "British Wreck Commissioner's Inquiry (1912), Report: Introduction",
+      "url": "https://www.titanicinquiry.org/BOTInq/BOTReport/botRep01.php"
+    },
+    {
+      "id": "wiki",
+      "title": "Sinking of the Titanic - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Sinking_of_the_Titanic"
+    },
+    {
+      "id": "wiki_cal",
+      "title": "SS Californian - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/SS_Californian"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "text": "Titanic struck an iceberg at 11.40 p.m. ship's time on 14 April 1912.",
+      "source_ids": [
+        "bri_msg",
+        "wiki"
+      ]
+    },
+    {
+      "id": "c2",
+      "text": "The Californian, stopped in ice nearby, saw eight white rockets fired by the Titanic and did not go to her aid that night.",
+      "source_ids": [
+        "bri_cal",
+        "wiki_cal"
+      ]
+    },
+    {
+      "id": "c3",
+      "text": "Titanic's wireless operators received seven ice warnings from other ships; she continued to steam at about 22 knots.",
+      "source_ids": [
+        "wiki",
+        "bri_speed"
+      ]
+    },
+    {
+      "id": "c4",
+      "text": "Lookout Frederick Fleet rang the lookout bell three times and telephoned the bridge.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c5",
+      "text": "The collision opened six of her sixteen compartments to the sea; she was designed to float with any two compartments flooded.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c6",
+      "text": "Titanic carried 20 boats with total accommodation for 1,178 persons; 2,201 people were on board.",
+      "source_ids": [
+        "bri_boats",
+        "bri_saved"
+      ]
+    },
+    {
+      "id": "c7",
+      "text": "The first boat lowered, No. 7 at about 12.45 a.m., carried 27 people; it was designed for 65.",
+      "source_ids": [
+        "bri_boats"
+      ]
+    },
+    {
+      "id": "c8",
+      "text": "Californian's wireless operator Cyril Evans turned in at about 11.30 p.m. and switched off his set.",
+      "source_ids": [
+        "bri_cal",
+        "wiki_cal"
+      ]
+    },
+    {
+      "id": "c9",
+      "text": "The rockets were reported to Captain Stanley Lord, who asked whether they were company signals; the Californian did not move until the morning.",
+      "source_ids": [
+        "bri_cal",
+        "wiki_cal"
+      ]
+    },
+    {
+      "id": "c10",
+      "text": "Titanic broke apart and foundered at 2.20 a.m. on 15 April; the British inquiry gives the loss as 1,490 lives.",
+      "source_ids": [
+        "bri_msg",
+        "bri_intro",
+        "wiki"
+      ]
+    },
+    {
+      "id": "c11",
+      "text": "Carpathia stopped at 4.05 a.m. and took on board 712 persons from the boats.",
+      "source_ids": [
+        "bri_rescue"
+      ]
+    },
+    {
+      "id": "c12",
+      "text": "The British inquiry concluded that had the Californian gone to the Titanic's aid she might have saved many if not all of the lives that were lost.",
+      "source_ids": [
+        "bri_cal"
+      ]
+    }
+  ],
+  "metadata": {
+    "youtube_title": "The Ship That Watched the Titanic Sink",
+    "hashtags": [
+      "#Titanic",
+      "#Shipwreck",
+      "#TrueStory"
+    ]
+  },
+  "synthetic_media": true,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [
+      "movimiento: tramo quieto más largo s = 0.73 (objetivo <= 0.7)",
+      "movimiento: pantalla en movimiento % = 15.3 (objetivo >= 30)",
+      "movimiento: cambio de composición cada s = 2.71 (objetivo <= 2.2)"
+    ],
+    "motion": {
+      "any_moving_pct": 97.9,
+      "local_moving_pct": 95.5,
+      "dead_pct": 2.1,
+      "longest_dead_s": 0.73,
+      "moving_area_pct": 15.3,
+      "composition_change_s": 2.71,
+      "hard_cuts": 0
+    },
+    "duration_s": 59.57,
+    "lufs": -14.2,
+    "size_mb": 16.5
+  }
+}

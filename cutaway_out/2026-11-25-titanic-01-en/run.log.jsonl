@@ -1,0 +1,9 @@
+{"ts": "2026-11-25T16:50:16", "event": "episode_valid", "episode": "2026-11-25-titanic-01-en", "scenes": 12, "words": 176}
+{"ts": "2026-11-25T16:50:17", "event": "voice_models_available", "models": ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]}
+{"ts": "2026-11-25T16:50:34", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-11-25T16:50:34", "event": "voice_paced", "raw_s": 58.87, "tight_s": 58.73, "tempo": 1.001, "wps": 3.0}
+{"ts": "2026-11-25T16:50:52", "event": "subtitles_forced", "match": 0.994, "words": 176}
+{"ts": "2026-11-25T16:50:52", "event": "timeline", "method": "forced", "duration_s": 59.57, "cuts": [7.6, 11.43, 14.8, 20.33, 26.43, 30.6, 34.9, 39.63, 46.03, 51.33, 54.77]}
+{"ts": "2026-11-25T16:50:55", "event": "sfx_done"}
+{"ts": "2026-11-25T16:56:33", "event": "render_done", "seconds": 338.1}
+{"ts": "2026-11-25T16:58:17", "event": "qa", "passed": true, "problems": [], "warnings": ["movimiento: tramo quieto más largo s = 0.73 (objetivo <= 0.7)", "movimiento: pantalla en movimiento % = 15.3 (objetivo >= 30)", "movimiento: cambio de composición cada s = 2.71 (objetivo <= 2.2)"], "motion": {"any_moving_pct": 97.9, "local_moving_pct": 95.5, "dead_pct": 2.1, "longest_dead_s": 0.73, "moving_area_pct": 15.3, "composition_change_s": 2.71, "hard_cuts": 0}, "duration_s": 59.57, "lufs": -14.2, "size_mb": 16.5}
