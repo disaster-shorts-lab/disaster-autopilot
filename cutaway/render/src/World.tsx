@@ -191,12 +191,12 @@ const Clouds: React.FC<{ W: number; top: number; t: number; dark: boolean; uid: 
 /** Multitudes: un actor con crowd: n se convierte en n personas separadas `spread` (fracción del ancho), con fase y tamaño algo distintos. */
 function withCrowds(v: WorldVisual): WorldVisual {
   if (!(v.actors ?? []).some((a) => (a.crowd ?? 1) > 1)) return v;
-  const actors = (v.actors ?? []).flatMap((a) => {
-    const n = Math.min(40, Math.max(1, Math.round(a.crowd ?? 1))); if (n === 1) return [a];
+  const actors = (v.actors ?? []).flatMap((a, ai) => {
+    const n = Math.min(40, Math.max(1, Math.round(a.crowd ?? 1))); if (n === 1) return [{ ...a, _src: ai }];
     const sp = a.spread ?? 0.045;
     return [...Array(n)].map((_, k) => {
       const off = (k - (n - 1) / 2) * sp + (rand(k * 7 + 1) - 0.5) * sp * 0.4;
-      const c = { ...a, crowd: 1, scale: (a.scale ?? 1) * (0.94 + rand(k * 3) * 0.1), speed: (a.speed ?? 1) * (0.9 + rand(k * 5) * 0.2) };
+      const c = { ...a, _src: ai, crowd: 1, scale: (a.scale ?? 1) * (0.94 + rand(k * 3) * 0.1), speed: (a.speed ?? 1) * (0.9 + rand(k * 5) * 0.2) };
       if (a.at) c.at = [a.at[0] + off, a.at[1]] as Pt;
       if (a.path) c.path = a.path.map((q) => [q[0] + off, q[1]] as Pt);
       if (a.appear !== undefined) c.appear = a.appear + k * (a.stagger ?? 0);
@@ -268,7 +268,7 @@ export const World: React.FC<{ v: WorldVisual; t: number; dur: number; uid: stri
     actors.forEach(({ a, s: st }) => { if (st.visible) pois.push([st.x, st.y - 90 * (a.scale ?? 1)]); });
     (v.vehicles ?? []).forEach((vh, i) => { const q = vehPose(vh, i); pois.push([q.x, q.y]); });
     (v.fx ?? []).forEach((f) => { if (f.at && !["rain", "snow", "fog", "darkness", "flash", "lightning", "shake", "sandstorm", "alarm", "ash", "heat", "blizzard", "underwater", "pulse", "flicker", "blackout"].includes(f.type)) pois.push([f.at[0] * W, f.at[1] * H]); });
-    (v.callouts ?? []).forEach((c) => pois.push([c.at[0] * W, c.at[1] * H]));
+    (v.callouts ?? []).forEach((c) => { if (c.at) pois.push([c.at[0] * W, c.at[1] * H]); });
     const ZF = [1.0, 1.95, 1.1, 2.3, 1.3, 1.8];   // escala alterna: general → primer plano → general… (contraste fuerte = composición nueva)
     const seed = uid.length * 7;
     const plan = (j: number) => {
@@ -579,11 +579,26 @@ export const World: React.FC<{ v: WorldVisual; t: number; dur: number; uid: stri
             default: return null;
           }
         })}
-        {(v.callouts ?? []).filter((c) => t >= (c.start ?? 0)).map((c, i) => {
-          const x = c.at[0] * W, y = c.at[1] * H; const side = c.side ?? "up";
+        {(v.callouts ?? []).map((c) => {
+          // ancla: sigue a su objetivo (vehicle:N, actor:N, prop:N, fx:N) y se va con él; si no, punto fijo
+          let x = (c.at?.[0] ?? 0.5) * W, y = (c.at?.[1] ?? 0.5) * H; let endT = c.end; let gone = false;
+          const m = c.target ? /^(vehicle|actor|prop|fx):(\d+)$/.exec(c.target) : null;
+          const off = c.offset ?? [0, 0];
+          if (m) {
+            const k = Number(m[2]);
+            if (m[1] === "vehicle" && vehicles[k]) { const q = vehPose(vehicles[k], k); x = q.x; y = q.y; if (vehicles[k].appear !== undefined && t < vehicles[k].appear!) gone = true; }
+            else if (m[1] === "actor") { const ac = actors.find((q) => (q.a as { _src?: number })._src === k) ?? actors[k]; if (ac) { x = ac.s.x; y = ac.s.y; if (!ac.s.visible) gone = true; } }
+            else if (m[1] === "prop" && v.props?.[k]) { const pp = v.props[k]; const at = pp.at ?? [0.5, 0.5]; const pa = pp.anim;
+              const pe = pa ? EASE[pa.ease ?? "inOut"](clamp((t - (pa.start ?? 0)) / Math.max(0.05, (pa.end ?? dur) - (pa.start ?? 0)))) : 0;
+              x = at[0] * W + (pa?.dx ?? 0) * W * pe; y = at[1] * H + (pa?.dy ?? 0) * H * pe; if (pa?.opacity !== undefined && pe > 0.95 && pa.opacity < 0.2) gone = true; }
+            else if (m[1] === "fx" && v.fx?.[k]) { const ff = v.fx[k]; if (ff.at) { x = ff.at[0] * W; y = ff.at[1] * H; } if (endT === undefined && ff.end !== undefined && !KEEP.has(ff.type)) endT = ff.end; }
+            x += off[0] * W; y += off[1] * H;
+          }
+          if (t < (c.start ?? 0) || gone || (endT !== undefined && t > endT + 0.01)) return null;
+          const side = c.side ?? "up";
           const [dx, dy] = side === "up" ? [0, -150] : side === "down" ? [0, 150] : side === "left" ? [-220, -90] : [220, -90];
-          const l = clamp((t - (c.start ?? 0)) / 0.35); const z = 1 / zoom;
-          return <g key={i} opacity={l}>
+          const l = clamp((t - (c.start ?? 0)) / 0.35) * (endT !== undefined ? clamp((endT - t) / 0.3) : 1); const z = 1 / zoom;
+          return <g key={c.text + (c.start ?? 0)} opacity={l}>
             <line x1={x} y1={y} x2={x + dx * l} y2={y + dy * l} stroke={c.color ?? "#ff3b30"} strokeWidth={6 * z} strokeLinecap="round" />
             <circle cx={x} cy={y} r={10 * z} fill={c.color ?? "#ff3b30"} />
             <g transform={`translate(${x + dx},${y + dy}) scale(${z})`}>

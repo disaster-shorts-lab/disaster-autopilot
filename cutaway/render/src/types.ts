@@ -84,7 +84,10 @@ export interface FxSpec {
   color?: string; dir?: number; to?: Pt;                               // gas_cloud, leak, contrail, tsunami, mudflow…
 }
 
-export interface Callout { text: string; at: Pt; side?: "left" | "right" | "up" | "down"; color?: string; start?: number }
+export interface Callout { text: string; at?: Pt; side?: "left" | "right" | "up" | "down"; color?: string; start?: number;
+  end?: number;   // se desvanece en ese segundo
+  target?: string;   // "vehicle:N" | "actor:N" | "prop:N" | "fx:N": la flecha sigue al objetivo y desaparece con él (fx: en su end)
+  offset?: Pt }   // desplazamiento del ancla respecto al objetivo (fracción del mundo)
 
 export interface Camera { from?: { x: number; y: number; zoom: number }; to?: { x: number; y: number; zoom: number }; follow?: string; ease?: "linear" | "inOut" | "out" | "in"; shake?: number;
   keys?: { t: number; x: number; y: number; zoom: number }[];

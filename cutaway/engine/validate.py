@@ -121,7 +121,15 @@ def _world(v: dict, where: str, chars: set[str], errs: list[str]) -> None:
     for i, c in enumerate(v.get("callouts") or []):
         if len(str(c.get("text", ""))) > LIM["callout_chars"] or not c.get("text"):
             errs.append(f"{where}.callouts[{i}].text vacío o de más de {LIM['callout_chars']} caracteres")
-        _pt(c.get("at"), f"{where}.callouts[{i}].at", errs)
+        tg = c.get("target")
+        if tg is not None:
+            import re as _re
+            mm = _re.fullmatch(r"(vehicle|actor|prop|fx):(\d+)", str(tg))
+            lst = {"vehicle": "vehicles", "actor": "actors", "prop": "props", "fx": "fx"}
+            if not mm or int(mm.group(2)) >= len(v.get(lst[mm.group(1)]) or []):
+                errs.append(f"{where}.callouts[{i}].target '{tg}' no existe (vehicle:N, actor:N, prop:N o fx:N)")
+        if c.get("at") is not None or tg is None:
+            _pt(c.get("at"), f"{where}.callouts[{i}].at", errs)
     cam = v.get("camera") or {}
     for k in ("from", "to"):
         if k in cam:

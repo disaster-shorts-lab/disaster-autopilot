@@ -61,7 +61,7 @@ personajes a menos de 0,5/zoom del borde: la cámara no sale del mundo.
 | `vehicles` | `{type, x, y (número o [desde, hasta]), tilt, scale, facing, smoke, fire, lights}` |
 | `props` | `{type, at, scale, rotate, color, to (cuerda/tubo/viga), fall: [y0, y1]}` |
 | `fx` | `{type, at?, intensity?, start?, end?}` |
-| `callouts` | `{text ≤22, at, side up/down/left/right, color, start}` flecha con rótulo |
+| `callouts` | `{text ≤22, at, side up/down/left/right, color, start, end?, target?, offset?}` flecha con rótulo. **Si lo señalado se mueve o desaparece, usa `target`** (`"vehicle:N"`, `"actor:N"`, `"prop:N"`, `"fx:N"`, índice en su lista): la flecha lo sigue y se va con él (con `fx`, en su `end`; con un actor, cuando deja de verse). `offset` desplaza el ancla. `end` lo desvanece en ese segundo. Nunca dejes una flecha apuntando al vacío (Luis, 25-11-2026). |
 | `hud` | `[{label, from, to, unit, decimals, pos tl/tr/bl/br}]` contador (profundidad, altitud, días…) |
 | `camera` | `{from, to, follow?: id_personaje, ease}` |
 
