@@ -1,0 +1,20 @@
+{
+  "episode_id": "2026-11-25-titanic-01-en",
+  "mode": "now",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "post_id": "6b0726c4acb19363a0d3fbe9"
+    },
+    "tiktok": {
+      "ok": true,
+      "post_id": "6b0726cf5e4da1697fd8dece"
+    },
+    "youtube": {
+      "ok": true,
+      "post_id": "6b0726da5e4da1697fd8f28c"
+    }
+  },
+  "due_at": null,
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1795630786/mayday/episodes/2026-11-25-titanic-01-en/dae8244f873718a24fc6.mp4"
+}
