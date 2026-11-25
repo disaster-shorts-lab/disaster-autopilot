@@ -819,45 +819,19 @@
      {
       "character": "pax",
       "pose": "sit",
-      "path": [
-       [
-        0.34,
-        0.5559999999999999
-       ],
-       [
-        0.16,
-        0.5559999999999999
-       ]
-      ],
-      "progress": [
-       0,
-       1
-      ],
-      "snap": false,
+      "in": 1,
+      "seat": -0.02,
       "crowd": 3,
-      "spread": 0.014,
+      "spread": 0.02,
       "scale": 0.28
      },
      {
       "character": "pax2",
       "pose": "sit",
-      "path": [
-       [
-        0.355,
-        0.5559999999999999
-       ],
-       [
-        0.175,
-        0.5559999999999999
-       ]
-      ],
-      "progress": [
-       0,
-       1
-      ],
-      "snap": false,
+      "in": 1,
+      "seat": 0.035,
       "crowd": 2,
-      "spread": 0.014,
+      "spread": 0.02,
       "scale": 0.27
      }
     ],
@@ -1378,6 +1352,26 @@
        0.566
       ],
       "scale": 0.5
+     }
+    ],
+    "actors": [
+     {
+      "character": "pax",
+      "pose": "sit",
+      "in": 1,
+      "seat": -0.005,
+      "crowd": 3,
+      "spread": 0.017,
+      "scale": 0.22
+     },
+     {
+      "character": "pax2",
+      "pose": "sit",
+      "in": 2,
+      "seat": 0.0,
+      "crowd": 3,
+      "spread": 0.016,
+      "scale": 0.2
      }
     ],
     "fx": [

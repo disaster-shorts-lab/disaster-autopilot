@@ -70,6 +70,7 @@ personajes a menos de 0,5/zoom del borde: la cámara no sale del mundo.
 - `on_tunnel: n` + `at: [x, 0]` → quieto sobre el suelo del túnel en esa x.
 - `path: [[x,y], …]` (+ `progress`) → recorrido libre; en exteriores sin túneles se pega solo al suelo/ladera.
 - `at: [x, y]` → punto fijo; en exteriores se apoya solo en el suelo (`snap: false` para flotar donde digas).
+- `in: n` (+ `seat`: desplazamiento respecto al centro, fracción del ancho) → va DENTRO del vehículo n (`lifeboat`, `boat`, `raft`): se mueve y cabecea con él y la borda le tapa la mitad de abajo. Úsalo siempre para gente en botes y balsas (con `pose: sit`); con `crowd` se reparten a lo largo del bote.
 Extras: `facing` left/right/auto, `scale`, `label` (true o texto), `lamp` (linterna), `tank`, `bubbles`, `appear` (segundo de entrada).
 Las poses en horizontal (crawl, swim, dive, struggle, lie) se inclinan con la pendiente del recorrido.
 

@@ -34,6 +34,8 @@ export interface ActorSpec {
   on_tunnel?: number;                      // recorre el suelo del túnel n (si no hay path/at)
   snap?: boolean;                          // pegar al suelo/ladera (por defecto sí si la pose apoya en el suelo)
   idle?: boolean;                          // false: quieto del todo (sin respiración ni miradas)
+  in?: number;                             // va DENTRO del vehículo n (bote, balsa): se mueve con él y la borda le tapa la mitad de abajo
+  seat?: number;                           // con in: desplazamiento respecto al centro del vehículo (fracción del ancho del mundo)
 }
 
 export interface VehicleSpec {

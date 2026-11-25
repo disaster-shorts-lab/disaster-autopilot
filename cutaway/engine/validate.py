@@ -79,8 +79,12 @@ def _world(v: dict, where: str, chars: set[str], errs: list[str]) -> None:
             errs.append(f"{w}.character '{a.get('character')}' no está en characters")
         if a.get("pose") not in SPEC["poses"]:
             errs.append(f"{w}.pose '{a.get('pose')}' no existe ({', '.join(SPEC['poses'])})")
-        if not (a.get("at") or a.get("path") or a.get("on_tunnel") is not None):
-            errs.append(f"{w}: indica at, path u on_tunnel")
+        if a.get("in") is not None:
+            vs = v.get("vehicles") or []
+            if not (isinstance(a["in"], int) and 0 <= a["in"] < len(vs)):
+                errs.append(f"{w}.in={a.get('in')} no existe (hay {len(vs)} vehículos)")
+        elif not (a.get("at") or a.get("path") or a.get("on_tunnel") is not None):
+            errs.append(f"{w}: indica at, path, on_tunnel o in")
         if a.get("on_tunnel") is not None and not (isinstance(a["on_tunnel"], int) and 0 <= a["on_tunnel"] < n_tun):
             errs.append(f"{w}.on_tunnel={a.get('on_tunnel')} no existe (hay {n_tun} túneles)")
         if a.get("at"):

@@ -7,7 +7,7 @@ import { Debris } from "./Physics";
 import { TEX, texUrl } from "./Textures";
 import { FxScreen, FxWorld } from "./Fx2";
 import { LifeFront, LifeWorld, sceneKind } from "./Life";
-import { FIRE_AT, Fire, HULL, Smoke, Vehicle, VEHICLE_LEN } from "./Vehicles";
+import { FIRE_AT, Fire, HULL, RIDE, Smoke, Vehicle, VEHICLE_LEN } from "./Vehicles";
 import { Character, Pt, WorldVisual, ActorSpec } from "./types";
 import { getLength, getPointAtLength } from "@remotion/paths";
 import { EASE, MAT_COLOR, SKY, along, anim, clamp, lerp, polyPath, rand, smoothPath } from "./util";
@@ -197,6 +197,7 @@ function withCrowds(v: WorldVisual): WorldVisual {
     return [...Array(n)].map((_, k) => {
       const off = (k - (n - 1) / 2) * sp + (rand(k * 7 + 1) - 0.5) * sp * 0.4;
       const c = { ...a, _src: ai, crowd: 1, scale: (a.scale ?? 1) * (0.94 + rand(k * 3) * 0.1), speed: (a.speed ?? 1) * (0.9 + rand(k * 5) * 0.2) };
+      if (a.in !== undefined) c.seat = (a.seat ?? 0) + off;
       if (a.at) c.at = [a.at[0] + off, a.at[1]] as Pt;
       if (a.path) c.path = a.path.map((q) => [q[0] + off, q[1]] as Pt);
       if (a.appear !== undefined) c.appear = a.appear + k * (a.stagger ?? 0);
@@ -236,7 +237,16 @@ export const World: React.FC<{ v: WorldVisual; t: number; dur: number; uid: stri
   };
 
   // ---------------------------------------------------------------- cámara
-  const actors = (v.actors ?? []).map((a, i) => ({ a, s: actorState(a, t, dur, W, H, v, chars), i }));
+  const actors = (v.actors ?? []).map((a, i) => {
+    let st = actorState(a, t, dur, W, H, v, chars);
+    const rv = a.in !== undefined ? v.vehicles?.[a.in] : undefined;
+    if (rv) {   // a bordo: sentado en el suelo del bote, se mueve y cabecea con él
+      const q = vehPose(rv, a.in!); const sc = rv.scale ?? 1; const r = q.rot * Math.PI / 180; const dx = (a.seat ?? 0) * W; const fl = (RIDE[rv.type]?.floor ?? 0) * sc;
+      st = { ...st, x: q.x + dx * Math.cos(r) - fl * Math.sin(r), y: q.y + dx * Math.sin(r) + fl * Math.cos(r), angle: q.rot,
+        visible: st.visible && (rv.appear === undefined || t >= rv.appear) };
+    }
+    return { a, s: st, i };
+  });
   const cam = v.camera ?? {};
   const e = EASE[cam.ease ?? "inOut"](u);
   const from = cam.from ?? cam.to ?? { x: 0.5, y: H > SH ? 0.25 : 0.5, zoom: 1 };
@@ -560,6 +570,15 @@ export const World: React.FC<{ v: WorldVisual; t: number; dur: number; uid: stri
           return <g key={i} transform={`translate(${s.x + jx},${s.y}) rotate(${rot * s.facing})`}>
             {a.bubbles || a.pose === "dive" ? [...Array(6)].map((_, k) => { const l = (t * 0.7 + k / 6) % 1; return <circle key={k} cx={s.facing * (40 + Math.sin(l * 9 + k) * 10)} cy={-60 - l * 260} r={4 + l * 6} fill="none" stroke="#dff4ff" strokeWidth={2.5} opacity={1 - l} />; }) : null}
             <Figure pose={pose} color={ch.color} style={ch.style} scale={sc} facing={s.facing} lamp={a.lamp} tank={a.tank || a.pose === "dive"} uid={`${uid}-${i}`} gear={ch.gear} skinTone={ch.skin} pantsColor={ch.pants} />
+          </g>;
+        })}
+        {[...new Set(actors.filter((x) => x.s.visible && x.a.in !== undefined).map((x) => x.a.in!))].map((k) => {   // borda delante de quien va dentro (solo sobre el agua)
+          const rv = v.vehicles?.[k]; const rd = rv ? RIDE[rv.type] : undefined; if (!rv || !rd) return null;
+          const q = vehPose(rv, k); const f = rv.facing === "left" ? -1 : 1; const sc = rv.scale ?? 1; const cid = `${uid}-ride${k}`;
+          return <g key={`ride${k}`}>
+            {waterY !== null ? <defs><clipPath id={cid}><rect x={-W} y={-H} width={W * 3} height={H + waterY + 8 * Math.sin(t * 2)} /></clipPath></defs> : null}
+            <g clipPath={waterY !== null ? `url(#${cid})` : undefined}><g transform={`translate(${q.x},${q.y}) rotate(${q.rot}) scale(${f * sc},${sc})`}>
+              <path d={rd.front} fill={rv.color ?? rd.color} stroke="#121418" strokeWidth={4} strokeLinejoin="round" /></g></g>
           </g>;
         })}
         {fxAt.map((f, i) => {

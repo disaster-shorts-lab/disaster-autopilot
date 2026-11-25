@@ -180,6 +180,13 @@ export const HULL: Record<string, { d: string; top: number; bottom: number }> = 
   ship: { d: "M -420 -40 L 400 -40 L 460 -90 L 450 -40 Q 430 40 380 70 L -380 70 Q -420 30 -420 -40 Z", top: -40, bottom: 70 },
 };
 
+/** Frente del casco que tapa a quien va DENTRO (actor.in): borda y suelo (floor) donde se apoya, px a escala 1. */
+export const RIDE: Record<string, { front: string; floor: number; color: string }> = {
+  lifeboat: { front: "M -130 -20 L 140 -20 L 120 30 L -110 30 Z", floor: -4, color: "#f07a1a" },
+  boat: { front: "M -130 -20 L 140 -20 L 120 30 L -110 30 Z", floor: -4, color: "#2e6da4" },
+  raft: { front: "M -103 -30 L 103 -30 A 17 17 0 0 1 120 -13 L 120 -13 A 17 17 0 0 1 103 4 L -103 4 A 17 17 0 0 1 -120 -13 A 17 17 0 0 1 -103 -30 Z", floor: -26, color: "#f2a33a" },
+};
+
 /** Largo aproximado (px a escala 1) para colocar humo y fuego en la cola. */
 export const VEHICLE_LEN: Record<string, number> = { airliner: 680, small_plane: 360, jet: 520, helicopter: 400, ship: 900, liner: 960, steamer: 880,
   boat: 270, lifeboat: 270, submarine: 780, train: 800, car: 270, truck: 430, rocket: 460, ...LEN2 };
