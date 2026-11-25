@@ -302,6 +302,21 @@ el titular ya cuenta la historia. `characters` puede ser `[]`.
 - **Bocadillos** en el corte transversal: actor `say: [{text ≤40, at (s de la escena), dur?}]`. Solo frases con fuente
   (transcripciones oficiales) o exclamaciones genéricas que no se atribuyen a nadie («Brace!», «Mayday!»); nunca citas inventadas.
 - Demo (no se produce): `cutaway/tests/fixtures/info_demo_maps.json`.
+- **Recursos del explicativo de la mina (26-11-2026)** — animación continua, un color, cada frase se ve:
+  - `descent`: `{from, to, unit ("M"), object: cage|diver|sub, seconds, tone}` — baja por un pozo (o agua) con las capas pasando y
+    el contador corriendo.
+  - `scale_stack`: `{value, unit, label, ref: {label, value, icon: tower|building|person|bus}, direction: down|up}` — la medida
+    frente a referencias apiladas («≈ 4,8 × Burj Khalifa»); value/ref ≤ 30.
+  - `thermo`: `{from, to, unit ("°C"), min?, max?, waves?, seconds}` — termómetro que sube, de azul a rojo, con ondas de calor.
+  - `burst`: `{label?, seconds (2,2)}` — la presión aprieta, se abren grietas y la roca revienta en trozos y polvo.
+  - `flow`: `{pipes (1–3), tone, direction: down|up, fan (true), label}` — tuberías con flujo (agua helada, aire, gas) y ventilador.
+  - `lens`: `{subject: worm|bacteria|crack|text, text?, label, tone}` — lupa que se abre y amplía algo diminuto.
+  - Un gráfico heredado por los beats siguientes continúa su animación (no se reinicia al cambiar el titular). Al cambiar de gráfico,
+    el viejo crece y se desvanece mientras el nuevo emerge.
+- Transición de escena `morph`: la nueva se abre en iris sobre la anterior mientras se asienta (~0,5 s, sin corte). Para la sensación de
+  «una sola animación continua», encadenar escenas con `morph` y el mismo `bg`.
+- `"captions_position": "top"` (con `captions_style: word`): la palabra sale arriba, en blanco, como en ese vídeo.
+- Demo (no se produce): `cutaway/tests/fixtures/info_demo_mine.json`.
 - **Cabecera fija de serie** (episodio, cualquier estilo): `"header": {"text": "Every Way a Ship Can Sink Explained", "label": "Part 1"}` —
   caja blanca arriba durante todo el vídeo y etiqueta abajo (formato de los recopilatorios virales «Every Way…»). Texto ≤48, etiqueta ≤14.
 - Demo de todos estos recursos (no se produce): `cutaway/tests/fixtures/info_demo.json`

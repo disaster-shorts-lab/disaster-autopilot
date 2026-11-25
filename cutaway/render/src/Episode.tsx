@@ -21,6 +21,7 @@ if (typeof window !== "undefined" && typeof FontFace !== "undefined") {
 }
 
 const FADE = 5;
+const MORPH = 16;   // transición «morph»: la escena nueva se abre en iris sobre la anterior mientras se asienta (sin corte)
 
 // ------------------------------------------------------------------ subtítulos: 1–2 palabras
 function chunks(words: CaptionWord[]): CaptionWord[][] {
@@ -35,7 +36,7 @@ function chunks(words: CaptionWord[]): CaptionWord[][] {
   return out;
 }
 
-const Captions: React.FC<{ scenes: SceneProps[]; mode?: string }> = ({ scenes, mode }) => {
+const Captions: React.FC<{ scenes: SceneProps[]; mode?: string; pos?: string }> = ({ scenes, mode, pos }) => {
   const frame = useCurrentFrame();
   const vis = scenes.filter((s) => s.visual.kind !== "info");   // en infografía el titular ya cuenta la historia
   if (mode === "word") {   // una sola palabra cada vez, grande y amarilla (medido en explicativos virales: obliga a seguir mirando)
@@ -44,8 +45,8 @@ const Captions: React.FC<{ scenes: SceneProps[]; mode?: string }> = ({ scenes, m
     if (!w) return null;
     const k = EASE.out(clamp((frame - w.s) / 3));
     const txt = w.w.replace(/[.,;:!?"]+$/g, "").toUpperCase();
-    return <div style={{ position: "absolute", left: 40, right: 40, top: 1300, textAlign: "center", transform: `scale(${0.8 + 0.2 * k}) rotate(${-2 + 2 * k}deg)` }}>
-      <span style={{ fontFamily: "Montserrat", fontWeight: 900, fontStyle: "italic", fontSize: Math.min(120, 1500 / Math.max(4, txt.length)), color: "#FFE14D",
+    return <div style={{ position: "absolute", left: 40, right: 40, top: pos === "top" ? 250 : 1300, textAlign: "center", transform: `scale(${0.8 + 0.2 * k}) rotate(${-2 + 2 * k}deg)` }}>
+      <span style={{ fontFamily: "Montserrat", fontWeight: 900, fontStyle: "italic", fontSize: Math.min(pos === "top" ? 96 : 120, 1500 / Math.max(4, txt.length)), color: pos === "top" ? "#fff" : "#FFE14D",
         WebkitTextStroke: "14px #000", paintOrder: "stroke fill", textShadow: "0 6px 0 rgba(0,0,0,.55)" }}>{txt}</span></div>;
   }
   const all = vis.flatMap((s) => chunks(s.words));
@@ -56,7 +57,7 @@ const Captions: React.FC<{ scenes: SceneProps[]; mode?: string }> = ({ scenes, m
   for (const w of cur) { if ((line + " " + w.w).trim().length > 14 && line) { lines.push(line); line = w.w; } else line = (line + " " + w.w).trim(); }
   if (line) lines.push(line);
   return (
-    <div style={{ position: "absolute", left: 50, right: 50, top: 1240, textAlign: "center", transform: `scale(${0.88 + 0.12 * pop})` }}>
+    <div style={{ position: "absolute", left: 50, right: 50, top: pos === "top" ? 250 : 1240, textAlign: "center", transform: `scale(${0.88 + 0.12 * pop})` }}>
       {lines.map((l, i) => <div key={i} style={{ fontFamily: "Montserrat", fontWeight: 900, fontStyle: "italic", fontSize: 92, lineHeight: 1.05, color: "#FFE14D",
         WebkitTextStroke: "16px #000", paintOrder: "stroke fill", textShadow: "0 6px 0 rgba(0,0,0,.55)", letterSpacing: 0.5 }}>{l.toUpperCase()}</div>)}
     </div>
@@ -100,11 +101,14 @@ const SceneBody: React.FC<{ s: SceneProps; p: EpisodeProps; first: boolean }> = 
   const v = s.visual;
   const tr = first ? "cut" : ((v as { transition?: string }).transition ?? "fade");
   const q = EASE.out(clamp(frame / 9));
-  const opacity = tr === "cut" || tr === "flash" ? 1 : clamp(frame / (tr === "fade" ? FADE : 7));   // fundido corto también en barridos: cuenta como movimiento, no como corte
-  const transform = tr === "whip" ? `translateX(${(1 - q) * 1080}px)` : tr === "slide" ? `translateY(${(1 - q) * 1920}px)` : tr === "zoom" ? `scale(${1 + (1 - q) * 0.35})` : undefined;
+  const opacity = tr === "cut" || tr === "flash" ? 1 : tr === "morph" ? clamp(frame / 6) : clamp(frame / (tr === "fade" ? FADE : 7));
+  const mq = tr === "morph" ? EASE.inOut(clamp(frame / MORPH)) : 1;   // fundido corto también en barridos: cuenta como movimiento, no como corte
+  const transform = tr === "whip" ? `translateX(${(1 - q) * 1080}px)` : tr === "slide" ? `translateY(${(1 - q) * 1920}px)` : tr === "zoom" ? `scale(${1 + (1 - q) * 0.35})`
+    : tr === "morph" && mq < 1 ? `scale(${0.9 + 0.1 * mq})` : undefined;
+  const clip = tr === "morph" && mq < 1 ? `circle(${mq * 120}% at 50% 52%)` : undefined;
   const blur = tr === "whip" && frame < 9 ? `blur(${(1 - q) * 14}px)` : undefined;
   return (
-    <AbsoluteFill style={{ opacity, transform, filter: blur }}>
+    <AbsoluteFill style={{ opacity, transform, filter: blur, clipPath: clip }}>
       {tr === "flash" && frame < 8 ? <AbsoluteFill style={{ background: "#fff", opacity: 1 - frame / 8, zIndex: 5 }} /> : null}
       {v.kind === "world" ? <World v={v} t={t} dur={dur} uid={s.id} chars={p.characters} /> : null}
       {v.kind === "info" ? <InfoScene v={v} t={t} dur={dur} uid={s.id} /> : null}
@@ -172,13 +176,13 @@ export const Episode: React.FC<EpisodeProps> = (p) => {
     <AbsoluteFill style={{ backgroundColor: "#000" }}>
       <TexDefs />
       {p.scenes.map((s, i) => (
-        <Sequence key={s.id} from={s.start} durationInFrames={s.frames + (i < p.scenes.length - 1 ? FADE : 0)} layout="none">
+        <Sequence key={s.id} from={s.start} durationInFrames={s.frames + (i < p.scenes.length - 1 ? ((p.scenes[i + 1].visual as { transition?: string }).transition === "morph" ? MORPH : FADE) : 0)} layout="none">
           <Scene s={s} p={p} first={i === 0} />
         </Sequence>
       ))}
       <Grain />
       {p.title ? <Sequence from={0} durationInFrames={titleFrames}><Title text={p.title.text} part={p.title.part} frames={titleFrames} /></Sequence> : null}
-      {p.captions ? <Captions scenes={p.scenes} mode={p.captionsStyle} /> : null}
+      {p.captions ? <Captions scenes={p.scenes} mode={p.captionsStyle} pos={p.captionsPosition} /> : null}
       {p.header ? <Header text={p.header.text} label={p.header.label} /> : null}
       {p.watermark ? <div style={{ position: "absolute", top: 120, width: "100%", textAlign: "center", fontFamily: "Montserrat", fontWeight: 900, fontSize: 30, letterSpacing: 6, color: "rgba(255,255,255,.55)" }}>{p.watermark}</div> : null}
     </AbsoluteFill>

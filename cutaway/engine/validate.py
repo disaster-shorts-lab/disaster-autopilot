@@ -295,6 +295,23 @@ def _info_graphic(g: dict, where: str, errs: list[str]) -> None:
         for k in ("pick",):
             if k in g and not (isinstance(g[k], int) and 0 <= g[k] < len(its)):
                 errs.append(f"{where}.pick: índice de una tarjeta")
+    elif t == "descent":
+        if not isinstance(g.get("to"), (int, float)) or g.get("object", "cage") not in ("cage", "diver", "sub"):
+            errs.append(f"{where}: descent necesita to (número) y object cage|diver|sub")
+    elif t == "scale_stack":
+        ref = g.get("ref") or {}
+        if not isinstance(g.get("value"), (int, float)) or not isinstance(ref.get("value"), (int, float)) or ref["value"] <= 0 \
+                or ref.get("icon", "tower") not in ("tower", "building", "person", "bus") or not 0 < g["value"] / ref["value"] <= 30:
+            errs.append(f"{where}: scale_stack necesita value y ref {{label, value>0, icon tower|building|person|bus}}, con value/ref ≤ 30")
+    elif t == "thermo":
+        if not isinstance(g.get("to"), (int, float)):
+            errs.append(f"{where}.to (temperatura con fuente) obligatorio")
+    elif t == "flow":
+        if not 1 <= int(g.get("pipes", 2)) <= 3:
+            errs.append(f"{where}.pipes: entre 1 y 3")
+    elif t == "lens":
+        if g.get("subject", "worm") not in ("worm", "bacteria", "crack", "text") or (g.get("subject") == "text" and not g.get("text")):
+            errs.append(f"{where}.subject: worm|bacteria|crack|text (text necesita text)")
     elif t == "chart":
         pts = g.get("points") or []
         if not (2 <= len(pts) <= 12 and all(isinstance(x, (int, float)) for x in pts)):
@@ -386,6 +403,8 @@ def validate(ep: dict) -> list[str]:
     # Norma de Luis (25-11-2026): un vídeo = 1 parte; como mucho 2 si la historia lo merece de verdad.
     if str(ep["episode_id"])[:10] >= "2026-11-26" and int(ep.get("parts") or 1) > 2:
         errs.append("parts: como mucho 2 partes por caso (norma de 25-11-2026)")
+    if ep.get("captions_position", "bottom") not in ("bottom", "top"):
+        errs.append("captions_position: bottom o top")
     if ep.get("captions_style", "chunk") not in ("chunk", "word"):
         errs.append("captions_style: chunk (bloques) o word (una palabra)")
     hd = ep.get("header")

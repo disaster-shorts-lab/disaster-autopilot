@@ -529,12 +529,124 @@ const ChartG: React.FC<GP> = ({ g, bt, rt }) => {
   </g>;
 };
 
+/** Descenso con contador: jaula/buzo/sumergible baja por un pozo mientras las capas suben y el contador corre (753 m → 4.000 m). */
+const DescentG: React.FC<GP> = ({ g, bt, t, uid }) => {
+  const from = Number(g.from ?? 0), to = Number(g.to ?? 1000); const u = EASE.inOut(clamp(bt / (g.seconds ?? 3)));
+  const v = from + (to - from) * u; const scroll = (v / Math.max(1, Math.abs(to))) * 2400 + t * 4;
+  const obj = String(g.object ?? "cage"); const water = obj === "diver" || obj === "sub";
+  const cx = SW / 2, cy = 960; const W = 300;
+  const strata = [...Array(16)].map((_, i) => { const y = ((i * 170 - scroll) % 2720 + 2720) % 2720 - 400; return y; });
+  return <g clipPath={`url(#${uid}-dc)`}><clipPath id={`${uid}-dc`}><rect x={0} y={560} width={SW} height={900} /></clipPath>
+    <rect x={0} y={560} width={SW} height={900} fill={water ? "#0d3550" : "#5a3220"} />
+    {strata.map((y, i) => <path key={i} d={`M 0 ${y} Q 270 ${y + (i % 2 ? 26 : -20)} 540 ${y} T ${SW} ${y}`} fill="none" stroke={water ? "#1d5a80" : "#7a4a2e"} strokeWidth={water ? 3 : 10} opacity={0.7} />)}
+    {water ? [...Array(18)].map((_, i) => <circle key={`bb${i}`} cx={rand(i + 3) * SW} cy={((rand(i + 4) * 900 - t * 60 - scroll * 0.3) % 900 + 900) % 900 + 560} r={4 + rand(i) * 6} fill="#8fd0ff" opacity={0.35} />) : null}
+    {!water ? <><rect x={cx - W / 2} y={560} width={W} height={900} fill="#2a1710" /><rect x={cx - W / 2 - 10} y={560} width={10} height={900} fill="#1a0d08" /><rect x={cx + W / 2} y={560} width={10} height={900} fill="#1a0d08" />
+      <line x1={cx} y1={560} x2={cx} y2={cy - 110} stroke="#bbb" strokeWidth={4} /></> : null}
+    <g transform={`translate(${cx},${cy + 6 * Math.sin(t * 3)})`}>
+      {obj === "cage" ? <g><rect x={-80} y={-100} width={160} height={190} rx={8} fill="none" stroke="#ddd" strokeWidth={8} />{[-40, 0, 40].map((x) => <g key={x}><circle cx={x} cy={-30} r={18} fill="#f1c27d" /><path d={`M ${x - 20} -36 Q ${x} -62 ${x + 20} -36 Z`} fill="#ffcf3a" /><rect x={x - 16} y={-10} width={32} height={60} rx={10} fill="#e8812b" /></g>)}
+        {[-60, -20, 20, 60].map((x) => <line key={x} x1={x} y1={-100} x2={x} y2={90} stroke="#ddd" strokeWidth={3} opacity={0.6} />)}</g> : null}
+      {obj === "diver" ? <g><ellipse rx={36} ry={80} fill="#1b1f25" /><circle cy={-92} r={34} fill="#f1c27d" stroke="#1b1f25" strokeWidth={10} /><rect x={-20} y={-108} width={40} height={20} rx={8} fill="#8fd0ff" /><rect x={26} y={-60} width={26} height={90} rx={12} fill="#ffcf3a" /></g> : null}
+      {obj === "sub" ? <g><ellipse rx={150} ry={62} fill="#ffcf3a" stroke="#000" strokeWidth={5} /><rect x={-30} y={-100} width={70} height={50} rx={12} fill="#ffcf3a" stroke="#000" strokeWidth={5} />{[-70, 0, 70].map((x) => <circle key={x} cx={x} cy={0} r={18} fill="#8fd0ff" stroke="#000" strokeWidth={4} />)}</g> : null}
+    </g>
+    <g transform={`translate(${SW - 50},${cy})`}><rect x={-300} y={-58} width={300} height={116} rx={18} fill="rgba(0,0,0,.55)" stroke="#fff" strokeWidth={4} />
+      <text x={-150} y={22} textAnchor="middle" style={FONT} fontSize={54} fill={tone(g.tone, "yellow")}>{`${Math.round(v).toLocaleString("en-US")} ${g.unit ?? "M"}`.toUpperCase()}</text></g>
+  </g>;
+};
+
+/** Escala apilada: la medida (pozo, ola, altura) frente a N objetos de referencia apilados («casi 5 veces el edificio más alto»). */
+const REF: Record<string, (h: number, c: string) => React.ReactNode> = {
+  tower: (h, c) => <g fill={c}><rect x={-22} y={-h * 0.62} width={44} height={h * 0.62} /><rect x={-14} y={-h * 0.86} width={28} height={h * 0.24} /><rect x={-5} y={-h} width={10} height={h * 0.14} /></g>,
+  building: (h, c) => <g fill={c}><rect x={-34} y={-h} width={68} height={h} />{[...Array(5)].map((_, i) => <rect key={i} x={-22} y={-h + 10 + i * h / 5.5} width={44} height={h / 12} fill="#00000040" />)}</g>,
+  person: (h, c) => <g fill={c}><circle cy={-h * 0.85} r={h * 0.14} /><rect x={-h * 0.14} y={-h * 0.7} width={h * 0.28} height={h * 0.7} rx={h * 0.08} /></g>,
+  bus: (h, c) => <g fill={c}><rect x={-60} y={-h} width={120} height={h * 0.85} rx={10} /><circle cx={-35} cy={-h * 0.12} r={h * 0.14} fill="#111" /><circle cx={35} cy={-h * 0.12} r={h * 0.14} fill="#111" /></g>,
+};
+const ScaleStackG: React.FC<GP> = ({ g, bt, uid }) => {
+  const val = Number(g.value ?? 1); const ref = (g.ref ?? {}) as G; const rv = Number(ref.value ?? 1); const n = val / rv;
+  const down = g.direction !== "up"; const top = 620, H = 760; const per = H / Math.max(n, 1);
+  const k = EASE.inOut(clamp((bt - 0.1) / 1.0)); const c = tone(g.tone, "yellow");
+  const draw = REF[ref.icon ?? "tower"] ?? REF.tower; const shown = Math.min(n, (bt - 0.9) / 0.35);
+  return <g>
+    <rect x={250} y={down ? top : top + H * (1 - k)} width={90} height={H * k} fill={down ? "#2a1710" : c} stroke="#000" strokeOpacity={0.3} />
+    <text x={295} y={top + H + 70} textAnchor="middle" style={FONT} fontSize={44} fill="#fff" opacity={k}>{String(g.label ?? `${val} ${g.unit ?? ""}`).toUpperCase()}</text>
+    {[...Array(Math.ceil(n))].map((_, i) => { const a = clamp(shown - i); if (a <= 0) return null; const part = Math.min(1, n - i);
+      const y = down ? top + per * (i + 1) : top + H - per * i; return <g key={i} opacity={a} transform={`translate(720,${y - (down ? 0 : 0)}) scale(1.5,1)`}>
+        <clipPath id={`${uid}-ss${i}`}><rect x={-80} y={-per} width={160} height={per * part} /></clipPath><g clipPath={`url(#${uid}-ss${i})`}>{draw(per * 0.96, "#d7dde3")}</g>
+        <line x1={-60} y1={0} x2={60} y2={0} stroke="#fff" strokeOpacity={0.25} strokeWidth={2} /></g>; })}
+    {shown >= n - 0.01 ? <text x={720} y={top + H + 70} textAnchor="middle" style={FONT} fontSize={48} fill={c}>{`≈ ${Math.round(n * 10) / 10} × ${String(ref.label ?? "").toUpperCase()}`}</text> : null}
+  </g>;
+};
+
+/** Termómetro que sube (o baja) con la cifra; el color va del azul al rojo y salen ondas de calor si `waves`. */
+const ThermoG: React.FC<GP> = ({ g, bt, t }) => {
+  const from = Number(g.from ?? 20), to = Number(g.to ?? 60), lo = Number(g.min ?? Math.min(from, to, 0)), hi = Number(g.max ?? Math.max(from, to) * 1.15);
+  const v = from + (to - from) * EASE.inOut(clamp((bt - 0.2) / (g.seconds ?? 1.8))); const f = clamp((v - lo) / (hi - lo || 1));
+  const col = mix("#8fd0ff", "#ff3b30", clamp((v - lo) / (hi - lo || 1) * 1.2)); const x = 440, top = 640, H = 620;
+  return <g>
+    {g.waves ? [...Array(6)].map((_, i) => <path key={i} d={`M ${120 + i * 160} 1380 q 30 -60 0 -120 q -30 -60 0 -120 q 30 -60 0 -120`} fill="none" stroke="#ffb27a" strokeWidth={5} opacity={0.25 + 0.2 * Math.sin(t * 3 + i)} transform={`translate(0,${-((t * 40 + i * 30) % 60)})`} />) : null}
+    <rect x={x - 38} y={top} width={76} height={H} rx={38} fill="#f3efe7" stroke="#2b2f36" strokeWidth={6} />
+    <circle cx={x} cy={top + H + 50} r={80} fill={col} stroke="#2b2f36" strokeWidth={6} />
+    <rect x={x - 22} y={top + H - (H - 30) * f} width={44} height={(H - 30) * f + 40} rx={22} fill={col} />
+    {[...Array(9)].map((_, i) => <line key={i} x1={x + 46} y1={top + 40 + i * (H - 60) / 8} x2={x + 70} y2={top + 40 + i * (H - 60) / 8} stroke="#fff" strokeWidth={4} opacity={0.6} />)}
+    <text x={x + 110} y={top + H - (H - 30) * f + 30} style={FONT} fontSize={96} fill={col} stroke="#000" strokeWidth={6} paintOrder="stroke">{`${Math.round(v)}${g.unit ?? "°C"}`}</text>
+  </g>;
+};
+
+/** Estallido por presión: líneas que aprietan hacia el centro, grietas que se abren y la roca revienta en trozos y polvo. */
+const BurstG: React.FC<GP> = ({ g, bt }) => {
+  const cx = SW / 2, cy = 1000; const T = g.seconds ?? 2.2; const sq = clamp(bt / (T * 0.55)); const cr = clamp((bt - T * 0.45) / (T * 0.3)); const ex = clamp((bt - T * 0.75) / 0.9);
+  const shake = sq > 0 && ex === 0 ? 6 * sq * Math.sin(bt * 70) : 0; const c = tone(g.tone, "red");
+  return <g transform={`translate(${shake},0)`}>
+    <circle cx={cx} cy={cy} r={300} fill="#3a2418" opacity={1 - ex} />
+    {ex < 1 ? [...Array(12)].map((_, i) => { const a = i * 30 * Math.PI / 180; const r0 = 470 - 140 * EASE.in(sq), r1 = r0 - 80;
+      return <line key={i} x1={cx + Math.cos(a) * r0} y1={cy + Math.sin(a) * r0} x2={cx + Math.cos(a) * r1} y2={cy + Math.sin(a) * r1} stroke="#fff" strokeWidth={10} strokeLinecap="round" opacity={1 - ex} />; }) : null}
+    {cr > 0 && ex < 1 ? [...Array(7)].map((_, i) => { const a = (i / 7) * Math.PI * 2 + 0.4; const L = 260 * cr; const mx = cx + Math.cos(a + 0.25) * L * 0.5, my = cy + Math.sin(a + 0.25) * L * 0.5;
+      return <path key={`c${i}`} d={`M ${cx} ${cy} L ${mx} ${my} L ${cx + Math.cos(a) * L} ${cy + Math.sin(a) * L}`} fill="none" stroke="#111" strokeWidth={8} strokeLinejoin="round" />; }) : null}
+    {ex > 0 ? [...Array(16)].map((_, i) => { const a = rand(i + 9) * Math.PI * 2; const d = ex * (220 + rand(i) * 320);
+      return <g key={`r${i}`} transform={`translate(${cx + Math.cos(a) * d},${cy + Math.sin(a) * d + ex * ex * 160}) rotate(${ex * 300 * (rand(i + 1) - 0.5)})`} opacity={1 - ex * 0.6}>
+        <path d="M -26 -18 L 20 -24 L 30 10 L -8 26 L -30 6 Z" fill="#5a3a28" stroke="#2a170e" strokeWidth={4} /></g>; }) : null}
+    {ex > 0 ? [...Array(9)].map((_, i) => <circle key={`d${i}`} cx={cx + (rand(i + 30) - 0.5) * 300 * ex} cy={cy + (rand(i + 31) - 0.5) * 200 * ex} r={60 + ex * 140} fill="#9b8574" opacity={0.45 * (1 - ex)} />) : null}
+    {g.label ? <text x={cx} y={cy + 430} textAnchor="middle" style={FONT} fontSize={64} fill={c} opacity={clamp((bt - T * 0.75) / 0.3)}>{String(g.label).toUpperCase()}</text> : null}
+  </g>;
+};
+
+/** Tuberías con flujo (agua helada, aire, gas) y ventilador girando. */
+const FlowG: React.FC<GP> = ({ g, rt, t }) => {
+  const n = Math.max(1, Math.min(3, Number(g.pipes ?? 2))); const c = tone(g.tone, "ice"); const k = EASE.out(clamp(rt / 0.5));
+  const xs = n === 1 ? [SW / 2] : n === 2 ? [200, SW - 200] : [180, SW / 2, SW - 180]; const dir = g.direction === "up" ? -1 : 1;
+  return <g opacity={k}>
+    {xs.map((x, j) => <g key={j}><rect x={x - 34} y={600} width={68} height={820} rx={10} fill="#3a4450" stroke="#1b2128" strokeWidth={6} />
+      {[...Array(14)].map((_, i) => { const y = 610 + (((i * 60 + dir * t * 260 + j * 30) % 800) + 800) % 800; return <rect key={i} x={x - 16} y={y} width={32} height={22} rx={6} fill={c} opacity={0.9} />; })}</g>)}
+    {g.fan !== false ? <g transform={`translate(${SW / 2},${n === 3 ? 820 : 1000}) rotate(${t * 520})`}><circle r={150} fill="#1b2128" opacity={0.6} />
+      {[0, 1, 2, 3].map((i) => <path key={i} d="M 0 0 C 40 -40 40 -120 0 -135 C -30 -110 -30 -40 0 0 Z" fill="#e9ecef" transform={`rotate(${i * 90})`} />)}<circle r={22} fill="#2b2f36" /></g> : null}
+    {g.label ? <text x={SW / 2} y={1490} textAnchor="middle" style={FONT} fontSize={44} fill={c}>{String(g.label).toUpperCase()}</text> : null}
+  </g>;
+};
+
+/** Lupa: un círculo que se abre y amplía algo diminuto (gusano, bacterias, grieta) o un texto. */
+const LensG: React.FC<GP> = ({ g, bt, t, uid }) => {
+  const k = EASE.out(clamp(bt / 0.6)); const cx = SW / 2, cy = 1000, R = 300 * k; const subj = String(g.subject ?? "worm"); const c = tone(g.tone, "green");
+  return <g>
+    <line x1={cx + R * 0.72} y1={cy + R * 0.72} x2={cx + R * 1.25} y2={cy + R * 1.25} stroke="#c9ced4" strokeWidth={40 * k} strokeLinecap="round" />
+    <circle cx={cx} cy={cy} r={R} fill="#123e7a" stroke="#c9ced4" strokeWidth={22} />
+    <clipPath id={`${uid}-lens`}><circle cx={cx} cy={cy} r={Math.max(1, R - 12)} /></clipPath>
+    <g clipPath={`url(#${uid}-lens)`} opacity={clamp((bt - 0.3) / 0.4)}>
+      {[...Array(20)].map((_, i) => <circle key={i} cx={cx + (rand(i) - 0.5) * 560} cy={cy + (rand(i + 50) - 0.5) * 560 + 10 * Math.sin(t + i)} r={3 + rand(i + 9) * 5} fill="#9fd0ff" opacity={0.35} />)}
+      {subj === "worm" ? <path d={`M ${cx - 120} ${cy} ${[...Array(12)].map((_, i) => `L ${cx - 120 + i * 22} ${cy + 22 * Math.sin(i * 0.9 + t * 5)}`).join(" ")}`} fill="none" stroke={c} strokeWidth={34} strokeLinecap="round" strokeLinejoin="round" /> : null}
+      {subj === "bacteria" ? [...Array(7)].map((_, i) => <ellipse key={i} cx={cx + (rand(i + 70) - 0.5) * 340} cy={cy + (rand(i + 71) - 0.5) * 340} rx={38} ry={18} fill={c} transform={`rotate(${rand(i + 72) * 180 + t * 20} ${cx + (rand(i + 70) - 0.5) * 340} ${cy + (rand(i + 71) - 0.5) * 340})`} />) : null}
+      {subj === "crack" ? <path d={`M ${cx - 200} ${cy - 60} L ${cx - 60} ${cy + 10} L ${cx + 20} ${cy - 40} L ${cx + 200} ${cy + 50}`} fill="none" stroke="#111" strokeWidth={16} /> : null}
+      {subj === "text" ? <text x={cx} y={cy + 30} textAnchor="middle" style={FONT} fontSize={90} fill={c}>{String(g.text ?? "").toUpperCase()}</text> : null}
+    </g>
+    {g.label ? <text x={cx} y={cy + 420} textAnchor="middle" style={FONT} fontSize={48} fill="#fff">{String(g.label).toUpperCase()}</text> : null}
+  </g>;
+};
+
 const GRAPHICS: Record<string, React.FC<GP>> = {
+  descent: DescentG, scale_stack: ScaleStackG, thermo: ThermoG, burst: BurstG, flow: FlowG, lens: LensG,
   chart: ChartG, chapter: ChapterG, radar: RadarG, bars: BarsG, clock: ClockG, calendar: CalendarG, cards: CardsG,
   vehicle: VehicleG, map: MapG, icons: IconsG, counter: CounterG, versus: VersusG, timeline: TimelineG, section: SectionG,
 };
 export const INFO_GRAPHICS = Object.keys(GRAPHICS);
-// para el test de sincronía con spec.json: case "vehicle": case "map": case "icons": case "counter": case "versus": case "timeline": case "section": case "chapter": case "radar": case "bars": case "clock": case "calendar": case "cards": case "chart":
+// para el test de sincronía con spec.json: case "vehicle": case "map": case "icons": case "counter": case "versus": case "timeline": case "section": case "chapter": case "radar": case "bars": case "clock": case "calendar": case "cards": case "chart": case "descent": case "scale_stack": case "thermo": case "burst": case "flow": case "lens":
 
 const asList = (g: InfoGraphic | InfoGraphic[] | null | undefined): G[] => (g ? (Array.isArray(g) ? g : [g]) : []) as G[];
 
@@ -543,23 +655,23 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
   const beats = v.beats;
   // estado heredado por beat: etiqueta, fondo, suelo y gráfico persisten hasta que otro beat los cambia
   const st = useMemo(() => {
-    let tag = v.tag, bg = v.bg ?? "navy", ground = !!v.ground, gr: G[] = [], runStart = 0;
+    let tag = v.tag, bg = v.bg ?? "navy", ground = !!v.ground, gr: G[] = [], runStart = 0, gAt = 0, gPrev: G[] = [];
     return beats.map((b, k) => {
       const at = k === 0 ? 0 : (b.at ?? (dur * k) / beats.length);
       if (b.tag !== undefined) tag = b.tag || undefined;
       if (b.bg) bg = b.bg; if (b.ground !== undefined) ground = b.ground;
       const prev = gr;
-      if (b.graphic !== undefined) gr = asList(b.graphic);
+      if (b.graphic !== undefined) { gPrev = gr; gr = asList(b.graphic); gAt = at; }   // un gráfico heredado sigue su animación, no la reinicia
       const sameType = gr.length && prev.length && gr[0].type === prev[0].type && !(gr[0] as G).fresh;
       if (!sameType && b.graphic !== undefined) runStart = at;
-      return { b, at, tag, bg, ground, gr, prev, runStart, changed: b.graphic !== undefined && !sameType };
+      return { b, at, tag, bg, ground, gr, prev: b.graphic !== undefined ? prev : gPrev, gAt, runStart, changed: b.graphic !== undefined && !sameType };
     });
   }, [beats, v.tag, v.bg, v.ground, dur]);
   let k = 0; for (let i = 0; i < st.length; i++) if (t >= st[i].at) k = i;
   const cur = st[k], prv = k > 0 ? st[k - 1] : null;
   const bt = t - cur.at, rt = t - cur.runStart;
   const nextAt = k + 1 < st.length ? st[k + 1].at : dur;
-  const xfade = clamp(bt / 0.28);
+  const xfade = clamp(bt / 0.4);
   const punch = 1 + 0.025 * Math.exp(-bt * 5) * (k > 0 ? 1 : 0);
   const shake = cur.b.shake && bt < 0.6 ? 12 * (1 - bt / 0.6) * Math.sin(bt * 70) : 0;
   const push = 1 + 0.07 * EASE.inOut(clamp(t / Math.max(1, dur)));
@@ -567,15 +679,15 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
   const draw = (s: typeof cur, op: number, key: string) => s.gr.map((g, i) => {
     const C = GRAPHICS[g.type]; if (!C) return null;
     const prevG = i < s.prev.length ? s.prev[i] : null;
-    return <g key={`${key}${i}`} opacity={op}><C g={g} prev={prevG} bt={t - s.at} rt={t - s.runStart} dur={(k + 1 < st.length ? st[k + 1].at : dur) - s.at} t={t} uid={`${uid}-${key}${i}`} /></g>;
+    return <g key={`${key}${i}`} opacity={op}><C g={g} prev={prevG} bt={t - s.gAt} rt={t - s.runStart} dur={(k + 1 < st.length ? st[k + 1].at : dur) - s.at} t={t} uid={`${uid}-${key}${i}`} /></g>;
   });
   return <div style={{ position: "absolute", inset: 0, transform: `translate(${shake}px,${shake * 0.4}px)` }}>
     <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}>
       {prv && prv.bg !== cur.bg && xfade < 1 ? <Background bg={prv.bg} ground={prv.ground} t={t} uid={`${uid}-b0`} /> : null}
       <g opacity={prv && prv.bg !== cur.bg ? xfade : 1}><Background bg={cur.bg} ground={cur.ground} t={t} uid={`${uid}-b1`} /></g>
       <g transform={`${sway} translate(${SW / 2},${SH / 2}) scale(${push * punch}) translate(${-SW / 2},${-SH / 2})`}>
-        {prv && cur.changed && xfade < 1 ? draw(prv, 1 - xfade, "o") : null}
-        {draw(cur, cur.changed ? xfade : 1, "c")}
+        {prv && cur.changed && xfade < 1 ? <g transform={`translate(${SW / 2},1000) scale(${1 + 0.12 * xfade}) translate(${-SW / 2},-1000)`}>{draw(prv, 1 - xfade, "o")}</g> : null}
+        <g transform={cur.changed && xfade < 1 ? `translate(${SW / 2},1000) scale(${0.86 + 0.14 * EASE.out(xfade)}) translate(${-SW / 2},-1000)` : undefined}>{draw(cur, cur.changed ? xfade : 1, "c")}</g>
       </g>
     </svg>
     {prv && bt < 0.16 ? <Headline b={prv.b} tag={prv.tag} bt={9} out={1 - bt / 0.16} light={LIGHT.has(prv.bg)} /> : null}

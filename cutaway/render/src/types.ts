@@ -149,7 +149,7 @@ export interface CardVisual {
 export type InfoTone = "white" | "yellow" | "red" | "ice" | "green" | "grey";
 export type InfoBg = "navy" | "slate" | "night" | "dark" | "ice" | "dusk" | "fog" | "paper";
 /** Gráfico del estilo infografía (InfoScene.tsx). Campos según `type`; ver EPISODE_FORMAT.md. */
-export interface InfoGraphic { type: "vehicle" | "map" | "icons" | "counter" | "versus" | "timeline" | "section" | "chapter" | "radar" | "bars" | "clock" | "calendar" | "cards" | "chart"; [k: string]: unknown }
+export interface InfoGraphic { type: "vehicle" | "map" | "icons" | "counter" | "versus" | "timeline" | "section" | "chapter" | "radar" | "bars" | "clock" | "calendar" | "cards" | "chart" | "descent" | "scale_stack" | "thermo" | "burst" | "flow" | "lens"; [k: string]: unknown }
 export interface InfoBeat {
   on?: string;                             // palabra(s) de la narración que disparan el beat (la resuelve timeline.py)
   at?: number;                             // segundos desde el inicio de la escena (los rellena timeline.py)
@@ -182,5 +182,6 @@ export interface EpisodeProps extends Record<string, unknown> {
   watermark?: string;
   motionBlur?: boolean;
   header?: { text: string; label?: string };
-  captionsStyle?: "chunk" | "word";          // subtítulos por bloques (defecto) o una palabra cada vez   // cabecera fija de serie (InfoScene/Episode)
+  captionsStyle?: "chunk" | "word";
+  captionsPosition?: "bottom" | "top";          // subtítulos por bloques (defecto) o una palabra cada vez   // cabecera fija de serie (InfoScene/Episode)
 }

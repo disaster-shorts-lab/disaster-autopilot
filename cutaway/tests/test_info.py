@@ -77,3 +77,14 @@ def test_maps_demo_fixture_is_valid_and_rejects_bad_fields():
     assert any("captions_style" in e for e in validate(bad))
     bad = copy.deepcopy(demo); bad["scenes"][3]["visual"]["actors"][0]["say"][0]["text"] = "x" * 60
     assert any("say" in e for e in validate(bad))
+
+
+def test_mine_demo_fixture_is_valid():
+    demo = json.loads((ROOT / "cutaway" / "tests" / "fixtures" / "info_demo_mine.json").read_text())
+    assert validate(demo) == []
+    used = {b["graphic"]["type"] for s in demo["scenes"] for b in s["visual"]["beats"] if isinstance(b.get("graphic"), dict)}
+    assert {"descent", "scale_stack", "thermo", "burst", "flow", "lens"} <= used
+    bad = copy.deepcopy(demo); bad["scenes"][1]["visual"]["beats"][0]["graphic"]["ref"]["value"] = 1
+    assert any("scale_stack" in e for e in validate(bad))
+    bad = copy.deepcopy(demo); bad["captions_position"] = "middle"
+    assert any("captions_position" in e for e in validate(bad))
