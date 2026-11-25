@@ -10,10 +10,13 @@
   "dependencies": {
     "@fontsource/montserrat": "5.2.8",
     "@remotion/cli": "4.0.545",
+    "@remotion/lottie": "4.0.545",
+    "@remotion/motion-blur": "4.0.545",
     "@remotion/noise": "4.0.545",
     "@remotion/paths": "4.0.545",
     "@types/matter-js": "0.20.2",
     "d3-geo": "3.1.1",
+    "lottie-web": "5.13.0",
     "matter-js": "0.20.0",
     "react": "19.2.0",
     "react-dom": "19.2.0",

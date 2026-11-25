@@ -79,7 +79,7 @@ jobs:
           path: |
             ~/.cache/huggingface
             ~/.cache/orynax/models
-          key: models-v2
+          key: models-v3
 
       - name: Pruebas del motor
         run: python -m pytest cutaway/tests -q

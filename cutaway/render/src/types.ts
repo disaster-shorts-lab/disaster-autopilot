@@ -40,6 +40,7 @@ export interface VehicleSpec {
     | "jumbo" | "trijet" | "tanker_plane" | "bomber" | "cargo_ship" | "ferry" | "cruise" | "tanker" | "sailing_ship" | "raft" | "oil_rig"
     | "freight_train" | "high_speed_train" | "bus" | "drill_rig" | "spacecraft" | "satellite" | "capsule" | "missile";
   open?: number;                           // ferry: visera de proa abierta (0–1)
+  blur?: boolean | number;                 // desenfoque de movimiento (por defecto sí; número = intensidad, false = sin)
   when?: [number, number];                 // segundos de la escena en que ocurre la animación de x/y/tilt/path (por defecto toda)
   ease?: "linear" | "inOut" | "out" | "in";
   path?: Pt[];                             // recorrido curvo; el morro sigue la trayectoria (orient: false lo evita)
@@ -69,6 +70,7 @@ export interface PropSpec {
   anim?: { start?: number; end?: number; dx?: number; dy?: number; rotate?: number; scale?: number; opacity?: number; ease?: "linear" | "inOut" | "out" | "in" };   // desplazar, volcar, hundir, desvanecer
   swing?: number;                          // balanceo en grados (péndulo)
   appear?: number;
+  src?: string; size?: number; loop?: boolean; speed?: number;   // lottie: archivo en public/lottie/, tamaño en px, bucle, velocidad
 }
 
 export interface FxSpec {
@@ -155,4 +157,5 @@ export interface EpisodeProps extends Record<string, unknown> {
   characters: Record<string, Character>;
   scenes: SceneProps[];
   watermark?: string;
+  motionBlur?: boolean;
 }

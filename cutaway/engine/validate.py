@@ -111,6 +111,10 @@ def _world(v: dict, where: str, chars: set[str], errs: list[str]) -> None:
             errs.append(f"{where}.props[{i}].type '{p.get('type')}' no existe ({', '.join(SPEC['props'])})")
         if p.get("at"):
             _pt(p["at"], f"{where}.props[{i}].at", errs)
+        if p.get("type") == "lottie":
+            src = str(p.get("src") or "")
+            if not src.endswith(".json") or "/" in src or not (Path(__file__).resolve().parents[1] / "render" / "public" / "lottie" / src).is_file():
+                errs.append(f"{where}.props[{i}].src '{src}' no existe en cutaway/render/public/lottie/")
     for i, f in enumerate(v.get("fx") or []):
         if f.get("type") not in SPEC["fx"]:
             errs.append(f"{where}.fx[{i}].type '{f.get('type')}' no existe ({', '.join(SPEC['fx'])})")
@@ -174,6 +178,9 @@ def _common(v: dict, where: str, errs: list[str]) -> None:
         w = f"{where}.sounds[{i}]"
         if snd.get("type") not in SPEC["sounds"]:
             errs.append(f"{w}.type '{snd.get('type')}' no existe ({', '.join(SPEC['sounds'])})")
+        if snd.get("params") is not None and (not isinstance(snd["params"], list) or len(snd["params"]) > 21
+                                              or not all(x is None or isinstance(x, (int, float)) for x in snd["params"])):
+            errs.append(f"{w}.params: lista de hasta 21 números de ZzFX")
         for k in ("start", "end", "gain", "pan"):
             if k in snd and not isinstance(snd[k], (int, float)):
                 errs.append(f"{w}.{k} debe ser un número")

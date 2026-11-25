@@ -166,7 +166,7 @@ def produce(ep_path: Path, out: Path, voice_mode: str = "auto", do_render: bool 
     props = {"fps": FPS, "width": 1080, "height": 1920, "total_frames": tl["total_frames"],
              "title": {"text": ep["title"], "part": ep.get("part") if (ep.get("parts") or 1) > 1 else None, "seconds": ep.get("title_seconds", 2.4)} if ep.get("title_card", True) else None,
              "captions": ep.get("captions", True),
-             "characters": {c["id"]: c for c in ep["characters"]},
+             "characters": {c["id"]: c for c in ep["characters"]}, "motionBlur": ep.get("motion_blur", True),
              "scenes": tl["scenes"], "watermark": ep.get("watermark")}
     props_path = out / "props.json"
     props_path.write_text(json.dumps(props, ensure_ascii=False), encoding="utf-8")

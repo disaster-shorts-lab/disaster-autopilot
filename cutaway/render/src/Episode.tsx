@@ -1,4 +1,5 @@
 import React from "react";
+import { CameraMotionBlur } from "@remotion/motion-blur";
 import { AbsoluteFill, Sequence, continueRender, delayRender, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { noise2D } from "@remotion/noise";
 import { Card } from "./Card";
@@ -80,7 +81,7 @@ function drift(t: number, dur: number, id: string): string {
   return `translate(${x}px, ${y}px) rotate(${r}deg) scale(${z})`;
 }
 
-const Scene: React.FC<{ s: SceneProps; p: EpisodeProps; first: boolean }> = ({ s, p, first }) => {
+const SceneBody: React.FC<{ s: SceneProps; p: EpisodeProps; first: boolean }> = ({ s, p, first }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps, dur = s.frames / fps;
@@ -101,6 +102,19 @@ const Scene: React.FC<{ s: SceneProps; p: EpisodeProps; first: boolean }> = ({ s
       {v.kind === "world" ? (v.hud ?? []).map((h, i) => <HudBox key={i} h={h} t={t} dur={dur} i={i} />) : null}
     </AbsoluteFill>
   );
+};
+
+/** Barridos, deslizamientos y zooms de entrada con desenfoque de cámara real (@remotion/motion-blur): solo sus primeros
+ *  fotogramas, porque cada muestra vuelve a dibujar la escena. `motion_blur: false` en el episodio lo desactiva. */
+const MB_FRAMES = 9;
+const Scene: React.FC<{ s: SceneProps; p: EpisodeProps; first: boolean }> = ({ s, p, first }) => {
+  const frame = useCurrentFrame();
+  const tr = first ? "cut" : ((s.visual as { transition?: string }).transition ?? "fade");
+  const body = <SceneBody s={s} p={p} first={first} />;
+  if (p.motionBlur !== false && frame < MB_FRAMES && (tr === "whip" || tr === "slide" || tr === "zoom")) {
+    return <CameraMotionBlur shutterAngle={180} samples={6}>{body}</CameraMotionBlur>;
+  }
+  return body;
 };
 
 const Title: React.FC<{ text: string; part?: number; frames: number }> = ({ text, part, frames }) => {

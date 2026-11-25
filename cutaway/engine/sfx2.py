@@ -13,6 +13,7 @@ import math
 import numpy as np
 
 from cutaway.engine import sfx as S
+from cutaway.engine import zzfx as Z
 
 SR = S.SR
 
@@ -250,6 +251,8 @@ ONESHOTS = {
     "metal_tear": metal_tear, "chime": chime, "glass_break": glass_break, "whoosh": lambda s: S.whoosh(s, 0.8), "flyby": flyby,
     "sonar": S.ping, "rubble": S.rubble, "roar": lambda s: S.roar(s, 3.0), "hit": S.hit, "pin": S.pin_drop,
 }
+ONESHOTS.update({k: (lambda s, k=k: Z.zzfx(Z.PRESETS[k], s)) for k in Z.PRESETS})   # ZzFX (MIT)
+ONESHOTS["zzfx"] = lambda s: Z.zzfx(Z.PRESETS["warning_blip"], s)                    # sin params: un pitido
 ALL = sorted(set(SOUNDS) | set(ONESHOTS))
 
 
@@ -277,7 +280,11 @@ def scene_extras(buf: np.ndarray, v: dict, si: int, start: float, dur: float) ->
     # 1) explícitos
     for k, snd in enumerate(v.get("sounds") or []):
         a = float(snd.get("start", 0)); e = float(snd.get("end", dur))
-        place(_fade(render_sound(snd["type"], max(0.3, e - a), si * 97 + k)), a, float(snd.get("gain", 1.0)) * 0.6, float(snd.get("pan", 0)))
+        if snd["type"] == "zzfx" and snd.get("params"):   # sonido diseñado en el editor de ZzFX
+            x = Z.zzfx(snd["params"], si * 97 + k)
+        else:
+            x = render_sound(snd["type"], max(0.3, e - a), si * 97 + k)
+        place(x if snd["type"] in Z.PRESETS or snd["type"] == "zzfx" else _fade(x), a, float(snd.get("gain", 1.0)) * 0.6, float(snd.get("pan", 0)))
     if v.get("kind") != "world":
         return
     # 2) vehículos

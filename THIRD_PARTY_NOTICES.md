@@ -1,3 +1,9 @@
 # Avisos de terceros
 - **Ricks Clips Style Kit** (@caesarscales), licencia MIT: `cutaway/engine/motion_qa.py` adapta sus herramientas `tools/study/qa_motion.py` y `motion.py`;
   copia de consulta de sus reglas en `docs/style_kit/` con su LICENSE. El kit no está afiliado al canal Ricks Clips.
+- **ZzFX** (Frank Force, https://github.com/KilledByAPixel/ZzFX), licencia MIT: `cutaway/engine/zzfx.py` es una adaptación a Python de su generador.
+- **wav2vec2-base-960h** (Meta AI, https://huggingface.co/facebook/wav2vec2-base-960h), licencia Apache-2.0: modelo de la alineación forzada
+  (`cutaway/engine/force_align.py`, técnica de WhisperX, https://github.com/m-bain/whisperx, BSD-2; no se usa su código).
+- **@remotion/motion-blur** y **@remotion/lottie** (Remotion License) y **lottie-web** (Airbnb, MIT) en `cutaway/render`.
+- Animaciones Lottie en `cutaway/render/public/lottie/`: `pulse_ring.json` es propia del canal. Cualquier animación de terceros que se añada
+  debe permitir uso comercial y anotarse aquí con su autor y licencia.

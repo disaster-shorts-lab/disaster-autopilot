@@ -30,7 +30,7 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: ~/.cache/huggingface
-          key: models-v2
+          key: align-v1
       - name: Alinear
         run: |
           ID="$(basename "${{ inputs.episode }}" .json)"

@@ -48,3 +48,15 @@ def test_animations_trigger_sounds():
     buf = np.zeros((int(5 * sfx2.SR), 2))
     sfx2.scene_extras(buf, v, 0, 0.0, 5.0)
     assert np.abs(buf).max() > 0.05
+
+
+def test_zzfx_presets_and_params():
+    from cutaway.engine import sfx2, zzfx
+    for name, prm in zzfx.PRESETS.items():
+        x = zzfx.zzfx(prm, 1)
+        assert np.isfinite(x).all() and 0.01 < float(np.abs(x).max()) <= 1.0, name
+        assert np.array_equal(x, zzfx.zzfx(prm, 1)), "determinista con la misma semilla"
+    buf = np.zeros((48000 * 3, 2), np.float32)
+    sfx2.scene_extras(buf, {"kind": "card", "sounds": [{"type": "zzfx", "params": [1, 0, 300, 0, .2, .2], "start": 0.5},
+                                                      {"type": "power_down", "start": 1}]}, 0, 0.0, 3.0)
+    assert np.abs(buf).max() > 0.01

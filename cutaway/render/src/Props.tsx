@@ -1,6 +1,7 @@
 import React from "react";
 import { PropSpec } from "./types";
 import { Prop2 } from "./Props2";
+import { LottieProp } from "./LottieProp";
 
 const INK = "#121418";
 const st = { stroke: INK, strokeWidth: 4, strokeLinejoin: "round" as const, strokeLinecap: "round" as const };
@@ -9,6 +10,7 @@ const st = { stroke: INK, strokeWidth: 4, strokeLinejoin: "round" as const, stro
 export const Prop: React.FC<{ p: PropSpec; t: number; dx?: number; dy?: number }> = ({ p, t, dx = 0, dy = 0 }) => {
   const c = p.color;
   switch (p.type) {
+    case "lottie": return p.src ? <LottieProp src={p.src} size={p.size} loop={p.loop} speed={p.speed} /> : null;
     case "rope": case "pipe": case "beam": {
       const w = p.type === "rope" ? 6 : p.type === "pipe" ? 22 : 30;
       const col = c ?? (p.type === "rope" ? "#e8c04a" : p.type === "pipe" ? "#7a838e" : "#8a5a2e");

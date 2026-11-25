@@ -216,9 +216,9 @@ export const World: React.FC<{ v: WorldVisual; t: number; dur: number; uid: stri
   const waterY = v.water ? anim(v.water.y, u, 0.5) * H : null;
 
   // ---------------------------------------------------------------- vehículos: posición y giro en t
-  const vehPose = (vh: VehicleSpec, i: number) => {
+  const vehPose = (vh: VehicleSpec, i: number, tt: number = t) => {
     const win = vh.when ?? [0, dur];
-    const uv = clamp((t - win[0]) / Math.max(0.01, win[1] - win[0]));
+    const uv = clamp((tt - win[0]) / Math.max(0.01, win[1] - win[0]));
     let x = anim(vh.x, uv, 0.5, vh.ease ?? "inOut") * W, y = anim(vh.y, uv, 0.5, vh.ease ?? "inOut") * H;
     const tilt = anim(vh.tilt, uv, 0, vh.ease ?? "inOut");
     const f = vh.facing === "left" ? -1 : 1;
@@ -228,8 +228,8 @@ export const World: React.FC<{ v: WorldVisual; t: number; dur: number; uid: stri
       const a = along(pts, EASE[vh.ease ?? "inOut"](uv)); x = a.p[0]; y = a.p[1];
       if (vh.orient !== false) { let r = f === 1 ? a.angle : a.angle - 180; while (r > 180) r -= 360; while (r < -180) r += 360; rot = r + tilt * f; }
     }
-    if (vh.wobble) { rot += vh.wobble * 4 * noise2D("vw" + i + uid, t * 2.2, 0); y += vh.wobble * 10 * noise2D("vy" + i + uid, 0, t * 2.6); }
-    if (vh.bob) { rot += 1.6 * Math.sin(t * 1.3 + i); y += 7 * Math.sin(t * 1.7 + i * 2); }
+    if (vh.wobble) { rot += vh.wobble * 4 * noise2D("vw" + i + uid, tt * 2.2, 0); y += vh.wobble * 10 * noise2D("vy" + i + uid, 0, tt * 2.6); }
+    if (vh.bob) { rot += 1.6 * Math.sin(tt * 1.3 + i); y += 7 * Math.sin(tt * 1.7 + i * 2); }
     return { x, y, rot };
   };
 
@@ -452,6 +452,11 @@ export const World: React.FC<{ v: WorldVisual; t: number; dur: number; uid: stri
           return <g key={i} opacity={vh.appear !== undefined ? clamp((t - vh.appear) / 0.3) : 1}>
             {trail}
             {vh.smoke ? <Smoke x={x + tail} y={y} t={t} seed={i} /> : null}
+            {vh.blur !== false ? [3, 2, 1].map((k) => {   // desenfoque de movimiento (por defecto; blur: false lo quita): copias en posiciones de hace k/60 s, más tenues
+              const g = vehPose(vh, i, t - k * (typeof vh.blur === "number" ? vh.blur : 1) / 60);
+              if (Math.hypot(g.x - x, g.y - y) < 6 && Math.abs(g.rot - rot) < 1.5) return null;   // quieto: sin estela
+              return <g key={`mb${k}`} opacity={0.22 * (4 - k) / 3} transform={`translate(${g.x},${g.y}) rotate(${g.rot}) scale(${f * s},${s})`}>{inner}</g>;
+            }) : null}
             <g transform={`translate(${x},${y}) rotate(${rot}) scale(${f * s},${s})`}>{inner}</g>
             {vh.fire ? (() => { const [fx, fy] = FIRE_AT[vh.type] ?? [0, 0]; const r = rot * Math.PI / 180;
               const lx = fx * s * f, ly = fy * s; return <Fire x={x + lx * Math.cos(r) - ly * Math.sin(r)} y={y + lx * Math.sin(r) + ly * Math.cos(r)} t={t} size={s} />; })() : null}

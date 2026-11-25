@@ -165,7 +165,8 @@
   "gas_cylinder",
   "cart",
   "dune",
-  "rock_pillar"
+  "rock_pillar",
+  "lottie"
  ],
  "fx": [
   "rain",
@@ -295,6 +296,7 @@
   "metal_creak",
   "metal_tear",
   "pin",
+  "power_down",
   "radio_static",
   "rain",
   "roar",
@@ -305,17 +307,21 @@
   "sea",
   "ship_engine",
   "ship_horn",
+  "shock",
   "siren",
   "sonar",
   "splash",
   "sputter",
   "stall_warning",
+  "thud",
   "thunder",
   "train",
   "train_horn",
   "underwater",
+  "warning_blip",
   "whoosh",
-  "wind"
+  "wind",
+  "zzfx"
  ],
  "transitions": [
   "fade",

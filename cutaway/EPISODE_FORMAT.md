@@ -218,3 +218,16 @@ El motor genera solo la pista de efectos (`cutaway/engine/sfx.py`, sin muestras 
 - **Montaña**: `mountain` + escaladores con `path` (se pegan a la ladera), `snow` + `fog`, `tent`.
 - **Edificio / terremoto**: `ground` concrete, `building` con `damage`/`collapse`, `dust`, `shake`, gente `run`.
 - Cierra con `card` `text` o `stat` y gancho a la siguiente parte.
+
+## Mejoras de 25-11-2026 (repositorios externos)
+- **Subtítulos con alineación forzada** (técnica de WhisperX, modelo wav2vec2-base-960h, Apache-2.0): como el guion ya se conoce, cada palabra
+  se coloca en la voz letra a letra; Whisper queda de respaldo. `manifest.alignment` = `forced` y `alignment_match` ≈ 1,0.
+  Prueba sin render: workflow «Prueba de alineación forzada» con un episodio ya renderizado. `CUTAWAY_ALIGN=whisper` vuelve al método antiguo.
+- **Desenfoque de movimiento**: los vehículos que se mueven dejan un rastro tenue de sus posiciones de hace 1–3/60 s (`blur: false` lo quita,
+  `blur: 2` lo alarga). Las transiciones `whip`, `slide` y `zoom` usan `CameraMotionBlur` de `@remotion/motion-blur` en sus 9 primeros
+  fotogramas. `"motion_blur": false` en el episodio lo apaga todo.
+- **Animaciones Lottie** (`@remotion/lottie`): `{"type": "lottie", "src": "pulse_ring.json", "at": [x, y], "size": 300, "loop": true, "speed": 1}`
+  en `props`. Los JSON van en `cutaway/render/public/lottie/` y solo con licencia comercial (anotar en THIRD_PARTY_NOTICES.md).
+  Incluida: `pulse_ring.json` (anillos de aviso que se expanden).
+- **Sonidos ZzFX** (MIT): `power_down` (sistemas que se apagan), `warning_blip` (pitido doble), `shock` (descarga eléctrica), `thud` (golpe sordo),
+  y `{"type": "zzfx", "params": [...]}` con los números copiados del editor https://killedbyapixel.github.io/ZzFX/.
