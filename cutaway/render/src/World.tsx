@@ -206,6 +206,8 @@ function withCrowds(v: WorldVisual): WorldVisual {
   return { ...v, actors };
 }
 
+const IDLE_OK = new Set(["stand", "sit", "kneel", "huddle", "look", "point", "pilot", "cover", "wave", "cheer"]);
+
 export const World: React.FC<{ v: WorldVisual; t: number; dur: number; uid: string; chars: Record<string, Character> }> = ({ v: vIn, t, dur, uid, chars }) => {
   const v = withCrowds(vIn);
   const W = SW, H = Math.round(SW * (v.aspect ?? SH / SW));
@@ -259,7 +261,7 @@ export const World: React.FC<{ v: WorldVisual; t: number; dur: number; uid: stri
   // y cámara en mano. Se apoya en el encuadre que pide el episodio y se acerca por turnos a lo interesante (personas, vehículos, efectos).
   let dRoll = 0, hx = 0, hy = 0;
   if (cam.auto !== false && !(cam.keys && cam.keys.length)) {
-    const shot = cam.shot ?? 2.0;
+    const shot = cam.shot ?? 1.8;
     const n = Math.max(1, Math.round(dur / shot)); const seg = dur / n;
     const k = Math.min(n - 1, Math.floor(t / seg)); const lt = t - k * seg;
     const pois: Pt[] = [];
@@ -267,21 +269,23 @@ export const World: React.FC<{ v: WorldVisual; t: number; dur: number; uid: stri
     (v.vehicles ?? []).forEach((vh, i) => { const q = vehPose(vh, i); pois.push([q.x, q.y]); });
     (v.fx ?? []).forEach((f) => { if (f.at && !["rain", "snow", "fog", "darkness", "flash", "lightning", "shake", "sandstorm", "alarm", "ash", "heat", "blizzard", "underwater", "pulse", "flicker", "blackout"].includes(f.type)) pois.push([f.at[0] * W, f.at[1] * H]); });
     (v.callouts ?? []).forEach((c) => pois.push([c.at[0] * W, c.at[1] * H]));
-    const ZF = [1.0, 1.5, 1.05, 1.75, 1.25, 1.0];   // escala alterna: general → detalle → general…
+    const ZF = [1.0, 1.95, 1.1, 2.3, 1.3, 1.8];   // escala alterna: general → primer plano → general… (contraste fuerte = composición nueva)
     const seed = uid.length * 7;
     const plan = (j: number) => {
       if (j < 0) return { zf: ZF[seed % ZF.length] * 1.22, p: null as Pt | null, b: 0, r: 3 * (seed % 2 ? 1 : -1) };   // entrada a la escena
       const p = pois.length ? pois[(j + seed) % pois.length] : null;
-      return { zf: ZF[(j + seed) % ZF.length], p, b: j === 0 ? 0.25 : cam.follow ? 0.15 : 0.65, r: (rand(j * 13 + seed) - 0.5) * 4 };
+      const zfj = ZF[(j + seed) % ZF.length];
+      return { zf: zfj, p, b: j === 0 ? 0.25 : cam.follow ? 0.15 : zfj > 1.5 ? 0.9 : 0.6, r: (rand(j * 13 + seed) - 0.5) * 4 };   // primeros planos centrados en el sujeto
     };
     const A = plan(k - 1), B = plan(k);
-    const q = EASE.out(clamp(lt / 0.45));
-    const zf = lerp(A.zf, B.zf, q) * (1 + 0.1 * (lt / seg));            // deriva: empuje lento continuo (la cámara nunca se para)
+    const q = EASE.out(clamp(lt / 0.32));
+    const zf = lerp(A.zf, B.zf, q);
+    const push = 1 + 0.1 * (lt / seg);                                   // deriva: empuje lento continuo (la cámara nunca se para)
     const tx = (P: typeof A) => (P.p ? lerp(cx, P.p[0], P.b) : cx), ty = (P: typeof A) => (P.p ? lerp(cy, P.p[1], P.b) : cy);
     const pan = ((k + seed) % 2 ? 1 : -1) * (lt / seg - 0.5) * 60;     // deriva lateral, alterna sentido en cada plano
     cx = lerp(tx(A), tx(B), q) + pan; cy = lerp(ty(A), ty(B), q);
     const z0 = zoom;
-    zoom = Math.min(Math.max(1.12, zoom * zf), Math.max(z0 * 1.2, 2.2));   // margen para desplazarse, sin pasarse de primer plano
+    zoom = Math.min(Math.max(1.12, zoom * zf), Math.max(z0 * 1.5, 2.8)) * push;   // tope de primer plano y, encima, el empuje (nunca se congela en el tope)
     dRoll = lerp(A.r, B.r, q) + 0.8 * Math.sin(t * 0.7 + seed);
     hx = 2.2 * noise2D("hx" + uid, t * 1.3, 0); hy = 2.2 * noise2D("hy" + uid, 0, t * 1.3);   // cámara en mano
   }
@@ -295,6 +299,11 @@ export const World: React.FC<{ v: WorldVisual; t: number; dur: number; uid: stri
   const ar = Math.abs(roll % 180) * Math.PI / 180;
   const cover = roll ? Math.cos(ar) + (SH / SW) * Math.sin(Math.min(ar, Math.PI / 2)) : 1;   // escala mínima para no ver los bordes al girar
   const camT = `translate(${SW / 2 + sx},${SH / 2 + sy}) rotate(${roll}) scale(${zoom * cover}) translate(${-cx},${-cy})`;
+  // fondo lejano con paralaje: se desplaza menos que el mundo (nubes, colinas lejanas) → profundidad y pantalla viva
+  const PAR = 0.45;
+  const zP = 1 + (zoom - 1) * PAR, cxP = lerp(W / 2, cx, PAR), cyP = lerp(H / 2, cy, PAR);
+  const camP = `translate(${SW / 2 + sx},${SH / 2 + sy}) rotate(${roll}) scale(${zP * cover}) translate(${-cxP},${-cyP})`;
+  const horizonP = cyP + ((groundY - cy) * zoom) / zP;   // línea del suelo del mundo, en coordenadas del fondo
 
   // ---------------------------------------------------------------- capas
   const [skyTop, skyBot] = SKY[sky] ?? SKY.day;
@@ -346,6 +355,14 @@ export const World: React.FC<{ v: WorldVisual; t: number; dur: number; uid: stri
       return d;
     };
     const big = (v.fx ?? []).some((f) => f.type === "waves") ? 22 : 7;
+    // ondas que corren por toda la masa de agua (corriente): superficie viva sin tapar nada
+    const ripples = <g opacity={0.2}>{[...Array(70)].map((_, k) => {
+      const y = waterY + 14 + rand(k + 300) * Math.max(40, H - waterY - 20);
+      const sp = (wv.inTunnelsOnly ? 110 : 45) * (0.6 + rand(k + 7));
+      const x = ((rand(k + 500) * (W + 300) + t * sp) % (W + 300)) - 150;
+      const len = 40 + rand(k + 9) * 90, amp = 4 + 3 * Math.sin(t * 2.4 + k);
+      return <path key={k} d={`M ${x} ${y} q ${len / 4} ${-amp} ${len / 2} 0 t ${len / 2} 0`} fill="none" stroke="#dff2ff" strokeWidth={wv.inTunnelsOnly ? 5 : 3} strokeLinecap="round" />;
+    })}</g>;
     const body = `${wave(big, 0)} L ${W + 20} ${H + 20} L -20 ${H + 20} Z`;
     return <g>
       <defs><linearGradient id={`${uid}-wg`} x1="0" y1={waterY} x2="0" y2={H} gradientUnits="userSpaceOnUse">
@@ -356,12 +373,14 @@ export const World: React.FC<{ v: WorldVisual; t: number; dur: number; uid: stri
           <rect x={-20} y={-20} width={W + 40} height={waterY + 20} fill="black" />
           {wv.x ? (() => { const [f0, f1] = floodRange(v, W, H, waterY, wv.x!, chars); return <><rect x={-W} y={-20} width={W + f0} height={H + 40} fill="black" /><rect x={f1} y={-20} width={W * 2} height={H + 40} fill="black" /></>; })() : null}</mask>
         <rect x={-20} y={waterY} width={W + 40} height={H - waterY + 20} fill={`url(#${uid}-wg)`} mask={`url(#${uid}-wm)`} />
+        <g mask={`url(#${uid}-wm)`}>{ripples}</g>
       </> : <>
         {wv.box ? <defs><clipPath id={`${uid}-wb`}><rect x={wv.box[0] * W} y={wv.box[1] * H} width={(wv.box[2] - wv.box[0]) * W} height={(wv.box[3] - wv.box[1]) * H} /></clipPath></defs> : null}
         <g clipPath={wv.box ? `url(#${uid}-wb)` : undefined}>
         <path d={body} fill={`url(#${uid}-wg)`} />
         {!night ? [...Array(5)].map((_, i) => <path key={i} d={`M ${120 + i * 210 + Math.sin(t + i) * 30} ${waterY} l 60 0 l ${120 + i * 20} ${Math.min(900, H - waterY)} l -140 0 Z`} fill="#bfe6ff" opacity={0.06} />) : null}
         <path d={wave(big, 0)} fill="none" stroke="#e6f6ff" strokeWidth={5} opacity={0.9} />
+        {ripples}
         </g>
       </>}
     </g>;
@@ -392,7 +411,18 @@ export const World: React.FC<{ v: WorldVisual; t: number; dur: number; uid: stri
         <rect x={-W} y={-H} width={W * 3} height={(v.ground ? groundY : H) + H} fill={`url(#${uid}-sky)`} />
         {sky === "night" ? [...Array(60)].map((_, i) => <circle key={i} cx={rand(i) * W} cy={rand(i + 99) * Math.max(200, (v.ground ? groundY : waterY ?? H) - 40)} r={1 + rand(i + 7) * 2} fill="#fff" opacity={0.3 + 0.5 * rand(i + 3)} />) : null}
         {sky === "space" ? [...Array(140)].map((_, j) => <circle key={`st${j}`} cx={rand(j) * W} cy={rand(j + 50) * H} r={0.8 + rand(j + 9) * 2.2} fill="#fff" opacity={0.4 + 0.6 * Math.abs(Math.sin(t * 0.8 + j))} />) : null}
+      </g>
+      <g transform={camP}>
         {sky !== "none" && sky !== "space" ? <Clouds W={W} top={60} t={t} dark={sky === "storm" || sky === "overcast" || sky === "night"} uid={uid} /> : null}
+        {sky !== "none" && sky !== "space" && v.ground && v.life !== false ? [0, 1].map((L) => {   // dos cordilleras lejanas
+          const base = horizonP + 20, hgt = L ? 150 : 260, op = L ? 0.2 : 0.11, sd = L * 31 + uid.length;
+          let d = `M ${-W} ${base + 600}`;
+          for (let x = -W; x <= 2 * W; x += 60) d += ` L ${x} ${base - hgt * (0.45 + 0.55 * Math.abs(Math.sin(x / (L ? 230 : 380) + sd) * Math.cos(x / 610 + sd * 0.7)))}`;
+          d += ` L ${2 * W} ${base + 600} Z`;
+          return <path key={`hill${L}`} d={d} fill={night ? "#0b1020" : "#203040"} opacity={op} transform={L ? `translate(${(cx - cxP) * 0.35},0)` : undefined} />;
+        }) : null}
+      </g>
+      <g transform={camT}>
         {mountain}
         {v.ground ? <path d={groundPoly} fill={fill(uid, v.ground.material)} stroke="#121418" strokeWidth={5} /> : null}
         {v.seabed ? <path d={`M -20 ${v.seabed.y * H} Q ${W * 0.3} ${v.seabed.y * H - 40} ${W * 0.6} ${v.seabed.y * H + 10} T ${W + 20} ${v.seabed.y * H - 20} L ${W + 20} ${H + 20} L -20 ${H + 20} Z`} fill={fill(uid, v.seabed.material ?? "seabed")} stroke="#121418" strokeWidth={5} /> : null}
@@ -495,7 +525,13 @@ export const World: React.FC<{ v: WorldVisual; t: number; dur: number; uid: stri
           const stride = STRIDE[a.pose] ? STRIDE[a.pose] * (a.scale ?? 1) * AGE_SCALE[ch.age ?? "adult"] : 0;
           const travelled = s.dist ?? 0;
           const phase = stride && travelled > 1 ? travelled / stride : t * speed + i * 0.37;
-          const pose = posef(isCyclic(a.pose) ? ((phase % 1) + 1) % 1 : 0, t + i);
+          const pose0 = posef(isCyclic(a.pose) ? ((phase % 1) + 1) % 1 : 0, t + i);
+          // personas quietas que siguen vivas: respiran, miran alrededor y mueven los brazos (nunca quien yace: respeto)
+          const pose = !isCyclic(a.pose) && IDLE_OK.has(a.pose) && a.idle !== false ? { ...pose0,
+            lean: pose0.lean + 2.6 * Math.sin(t * 1.75 + i * 1.3),
+            head: pose0.head + 13 * noise2D("hd" + uid + i, t * 0.45, i),
+            shF: pose0.shF + 10 * noise2D("af" + uid + i, t * 0.6, 0), elF: pose0.elF + 12 * noise2D("ae" + uid + i, 0, t * 0.7),
+            shB: pose0.shB + 7 * noise2D("ab" + uid + i, t * 0.55, 3), hipF: pose0.hipF + (a.pose === "stand" ? 3 * Math.sin(t * 0.9 + i) : 0) } : pose0;
           const jx = pose.jitter ? pose.jitter * noise2D("j" + i, t * 14, 0) : 0;
           const rot = (PRONE.has(a.pose) ? s.angle : 0) + (a.rotate ?? 0);
           const sc = (a.scale ?? 1) * AGE_SCALE[ch.age ?? "adult"] * 0.92;

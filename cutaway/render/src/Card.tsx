@@ -18,7 +18,8 @@ export const Card: React.FC<{ v: CardVisual; t: number; dur: number; uid: string
       <defs>
         <radialGradient id={`${uid}-vg`} cx="0.5" cy="0.45" r="0.75"><stop offset="0.3" stopColor="#000" stopOpacity="0.35" /><stop offset="1" stopColor="#000" stopOpacity="0.88" /></radialGradient>
       </defs>
-      <rect width={SW} height={SH} fill={TEX.includes(bg) ? texUrl(bg) : bg} transform={`scale(${1 + t * 0.01})`} />
+      {/* fondo en paralaje: la textura se desliza por detrás de los datos (profundidad, nunca quieta) */}
+      <rect x={-200} y={-900} width={SW + 400} height={SH + 1800} fill={TEX.includes(bg) ? texUrl(bg) : bg} transform={`translate(${-60 * Math.sin(t * 0.35 + uid.length)},${-150 + t * 100}) scale(${1.1 + t * 0.012})`} />
       <rect width={SW} height={SH} fill={`url(#${uid}-vg)`} />
       {[...Array(36)].map((_, i) => {   // motas de polvo a contraluz: la tarjeta nunca está muerta
         const x = (rand(i) * SW + t * (20 + rand(i + 1) * 40)) % SW; const y = (rand(i + 9) * SH - t * (30 + rand(i + 4) * 40) + SH * 9) % SH;

@@ -31,7 +31,7 @@ export const LifeWorld: React.FC<{ kind: Kind; sky: string; t: number; W: number
   const col = kind === "cave" ? "#e8dcc0" : kind === "space" ? "#cfe0ff" : "#ffffff";
   for (let i = 0; i < motes; i++) {
     const x = (rand(i + 40) * W + Math.sin(t * 0.3 + i) * 40 + t * (6 + rand(i) * 10)) % W;
-    const y = (rand(i + 80) * H - t * (8 + rand(i + 5) * 14) + H * 4) % H;
+    const y = (rand(i + 80) * H - t * (8 + rand(i + 5) * 14) * (kind === "cave" ? 3 : 1) + H * 4) % H;
     out.push(<circle key={`m${i}`} cx={x} cy={y} r={1.5 + rand(i + 9) * 2.5} fill={col} opacity={0.25 + 0.25 * Math.sin(t * 2 + i)} />);
   }
   return <g>{out}</g>;
@@ -58,7 +58,7 @@ export const LifeFront: React.FC<{ kind: Kind; t: number; SW: number; SH: number
     }
     if (kind === "cave") {   // bordes de roca oscuros a los lados
       return <g filter={`url(#${uid}-fb)`}>{blur}{[0, 1].map((i) => {
-        const x = i ? SW + 30 : -30; const y = 300 + ((par * 0.5 + t * 25 + i * 600) % 1200);
+        const x = i ? SW + 30 : -30; const y = 300 + ((par * 0.5 + t * 70 + i * 600) % 1200);
         return <ellipse key={i} cx={x} cy={y} rx={150} ry={420} fill="#07080a" opacity={0.85} />;
       })}</g>;
     }

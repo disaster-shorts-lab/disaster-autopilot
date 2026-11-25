@@ -33,6 +33,7 @@ export interface ActorSpec {
   stagger?: number;                        // segundos de retraso entre cada aparición de la multitud
   on_tunnel?: number;                      // recorre el suelo del túnel n (si no hay path/at)
   snap?: boolean;                          // pegar al suelo/ladera (por defecto sí si la pose apoya en el suelo)
+  idle?: boolean;                          // false: quieto del todo (sin respiración ni miradas)
 }
 
 export interface VehicleSpec {

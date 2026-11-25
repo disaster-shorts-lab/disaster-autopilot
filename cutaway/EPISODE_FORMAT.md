@@ -231,3 +231,7 @@ El motor genera solo la pista de efectos (`cutaway/engine/sfx.py`, sin muestras 
   Incluida: `pulse_ring.json` (anillos de aviso que se expanden).
 - **Sonidos ZzFX** (MIT): `power_down` (sistemas que se apagan), `warning_blip` (pitido doble), `shock` (descarga eléctrica), `thud` (golpe sordo),
   y `{"type": "zzfx", "params": [...]}` con los números copiados del editor https://killedbyapixel.github.io/ZzFX/.
+- **Más vida en pantalla (25-11-2026, tarde)**: el director de cámara alterna general y primer plano centrado en el sujeto cada ~1,8 s
+  (entrada 0,32 s) y nunca se congela en el tope de zoom; fondo lejano con paralaje (nubes y dos cordilleras tras el suelo); ondas que
+  corren por toda el agua (también en sifones); fondo de las tarjetas que se desliza tras los datos; motas de cueva y rocas de primer plano
+  más vivas; personas quietas que respiran, miran alrededor y mueven los brazos (`idle: false` en un actor lo quita; quien yace nunca se mueve).
