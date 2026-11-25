@@ -1,0 +1,9 @@
+{"ts": "2026-11-25T11:38:36", "event": "episode_valid", "episode": "2026-11-25-tham-luang-cave-03-en", "scenes": 10, "words": 177}
+{"ts": "2026-11-25T11:38:36", "event": "voice_models_available", "models": ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]}
+{"ts": "2026-11-25T11:38:52", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-11-25T11:38:52", "event": "voice_paced", "raw_s": 59.68, "tight_s": 59.58, "tempo": 1.01, "wps": 2.97}
+{"ts": "2026-11-25T11:39:17", "event": "subtitles_forced", "match": 1.0, "words": 177}
+{"ts": "2026-11-25T11:39:17", "event": "timeline", "method": "forced", "duration_s": 60.2, "cuts": [8.07, 13.77, 19.27, 24.53, 29.6, 33.73, 38.97, 46.57, 52.93]}
+{"ts": "2026-11-25T11:39:18", "event": "sfx_done"}
+{"ts": "2026-11-25T11:45:12", "event": "render_done", "seconds": 354.3}
+{"ts": "2026-11-25T11:46:40", "event": "qa", "passed": true, "problems": [], "warnings": ["movimiento: pantalla en movimiento % = 16.4 (objetivo >= 30)", "movimiento: cambio de composición cada s = 4.3 (objetivo <= 2.2)"], "motion": {"any_moving_pct": 99.9, "local_moving_pct": 93.5, "dead_pct": 0.1, "longest_dead_s": 0.03, "moving_area_pct": 16.4, "composition_change_s": 4.3, "hard_cuts": 1}, "duration_s": 60.2, "lufs": -14.1, "size_mb": 37.9}

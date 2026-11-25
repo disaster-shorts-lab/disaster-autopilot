@@ -1,0 +1,169 @@
+{
+  "episode_id": "2026-11-25-tham-luang-cave-03-en",
+  "title": "The Tham Luang Cave",
+  "part": 3,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 1.0,
+  "duration_s": 60.2,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 8.07
+    },
+    {
+      "id": "s2",
+      "start_s": 8.07,
+      "seconds": 5.7
+    },
+    {
+      "id": "s3",
+      "start_s": 13.77,
+      "seconds": 5.5
+    },
+    {
+      "id": "s4",
+      "start_s": 19.27,
+      "seconds": 5.27
+    },
+    {
+      "id": "s5",
+      "start_s": 24.53,
+      "seconds": 5.07
+    },
+    {
+      "id": "s6",
+      "start_s": 29.6,
+      "seconds": 4.13
+    },
+    {
+      "id": "s7",
+      "start_s": 33.73,
+      "seconds": 5.23
+    },
+    {
+      "id": "s8",
+      "start_s": 38.97,
+      "seconds": 7.6
+    },
+    {
+      "id": "s9",
+      "start_s": 46.57,
+      "seconds": 6.37
+    },
+    {
+      "id": "s10",
+      "start_s": 52.93,
+      "seconds": 7.27
+    }
+  ],
+  "sources": [
+    {
+      "id": "wiki",
+      "title": "Tham Luang cave rescue — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Tham_Luang_cave_rescue"
+    },
+    {
+      "id": "saman",
+      "title": "Saman Kunan — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Saman_Kunan"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "text": "Before the journey, anaesthetist Richard Harris gave the boys ketamine, rendering them fully unconscious; each was then taken out underwater tethered to a diver.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c2",
+      "text": "Each boy wore a positive pressure full-face mask, had a cylinder with 80% oxygen clipped to his front and was tethered to a diver.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c3",
+      "text": "18 rescue divers (13 international cave divers and five Thai Navy SEALs) worked the first part of the extraction; in narrow spots the diver could push the boy from behind.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c4",
+      "text": "The anaesthetic lasted between 45 minutes and one hour, so divers gave top-up ketamine injections during the three-hour journey.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c5",
+      "text": "In dry sections the boys were moved on drag stretchers and sked stretchers, with pulley systems installed by rock climbers.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c6",
+      "text": "Four boys were rescued on 8 July, four more on 9 July, and the last four boys and their coach on 10 July.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c7",
+      "text": "The three Thai Navy SEALs and the Army doctor who had stayed with the boys were the last to dive out; a water pipe burst and the main pump stopped, the water rose quickly and up to 100 rescuers still inside had to evacuate in a hurry.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c8",
+      "text": "The ordeal lasted 18 days (23 June to 10 July 2018); all were rescued alive, and the boys lost an average of about 2 kg each.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c9",
+      "text": "Former Thai Navy SEAL Saman Kunan died on 6 July 2018 during the rescue operation.",
+      "source_ids": [
+        "saman",
+        "wiki"
+      ]
+    }
+  ],
+  "metadata": {
+    "youtube_title": "The Doctor Who Put 12 Boys to Sleep to Save Them (Part 3)",
+    "hashtags": [
+      "#ThamLuang",
+      "#CaveRescue",
+      "#SurvivalStory"
+    ]
+  },
+  "synthetic_media": true,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [
+      "movimiento: pantalla en movimiento % = 16.4 (objetivo >= 30)",
+      "movimiento: cambio de composición cada s = 4.3 (objetivo <= 2.2)"
+    ],
+    "motion": {
+      "any_moving_pct": 99.9,
+      "local_moving_pct": 93.5,
+      "dead_pct": 0.1,
+      "longest_dead_s": 0.03,
+      "moving_area_pct": 16.4,
+      "composition_change_s": 4.3,
+      "hard_cuts": 1
+    },
+    "duration_s": 60.2,
+    "lufs": -14.1,
+    "size_mb": 37.9
+  }
+}
