@@ -122,23 +122,8 @@ def bubbles(n, seed, rate=5.0):
 
 
 def cave(n, seed):
-    tone = _band(n, 40, 300, seed, tilt=-1.0) * 0.5
-    r = _rng(seed + 4)
-    drips = np.zeros(n)
-    t = r.uniform(0.3, 1.5)
-    while t < n / SR - 0.75:
-        m = int(SR * 0.7)
-        tt = np.arange(m) / SR
-        f0 = r.uniform(900, 1700)
-        d = np.sin(2 * np.pi * f0 * tt * (1 + 0.4 * np.exp(-tt * 30))) * np.exp(-tt * 28)
-        echo = np.zeros(m)
-        for k, (lag, g) in enumerate([(0.11, 0.35), (0.23, 0.2), (0.37, 0.1)]):
-            j = int(lag * SR)
-            echo[j:] += d[: m - j] * g
-        i = int(t * SR)
-        drips[i:i + m] += (d + echo) * r.uniform(0.4, 1)
-        t += r.uniform(1.4, 3.2)
-    return tone + drips * 0.6
+    # solo el rumor grave de la galería: el goteo aleatorio sonaba sin que se viera agua en pantalla
+    return _band(n, 40, 300, seed, tilt=-1.0) * 0.5
 
 
 def fire(n, seed):
@@ -380,7 +365,7 @@ def scene_layers(v: dict) -> dict:
         elif ty == "decompression":
             L["events"].append(("roar", f.get("start", 0), 0.7, 2.5))
     for vh in v.get("vehicles", [])[:2]:
-        L["beds"].append(("engine:" + vh.get("type", ""), 0.16))
+        L["beds"].append(("engine:" + vh.get("type", ""), 0.16, vh.get("when")))   # suena solo mientras se mueve
     for f in v.get("fx", []):
         if f.get("type") == "explosion":
             L["events"].append(("boom", f.get("start", 0), 0.95))
@@ -444,8 +429,12 @@ def build(scenes: list[dict], fps: int, duration: float, lead: float = 0.0) -> n
         nf = int(fade * SR)
         env[:nf] = np.linspace(0, 1, nf)
         env[-nf:] = np.linspace(1, 0, nf)
-        for k, (name, gain) in enumerate(L["beds"]):
+        for k, (name, gain, *win) in enumerate(L["beds"]):
             x = bed(name, n, seed=1000 * si + 17 * k + 3) * env
+            if win and isinstance(win[0], (list, tuple)) and len(win[0]) == 2:
+                w0, w1 = (fade / 2 + float(win[0][0])) * SR, (fade / 2 + float(win[0][1]) + 0.4) * SR
+                idx = np.arange(n)
+                x = x * np.clip(np.minimum((idx - w0) / (0.25 * SR) + 1, (w1 - idx) / (0.4 * SR)), 0, 1)
             pan = 0.15 * math.sin(si * 1.7 + k)
             _place(buf, x, a0, gain, pan)
         for ev in L["events"]:

@@ -624,14 +624,19 @@ export const World: React.FC<{ v: WorldVisual; t: number; dur: number; uid: stri
             x += off[0] * W; y += off[1] * H;
           }
           if (t < (c.start ?? 0) || gone || (endT !== undefined && t > endT + 0.01)) return null;
-          const side = c.side ?? "up";
-          const [dx, dy] = side === "up" ? [0, -150] : side === "down" ? [0, 150] : side === "left" ? [-220, -90] : [220, -90];
-          const l = clamp((t - (c.start ?? 0)) / 0.35) * (endT !== undefined ? clamp((endT - t) / 0.3) : 1); const z = 1 / zoom;
-          return <g key={c.text + (c.start ?? 0)} opacity={l}>
-            <line x1={x} y1={y} x2={x + dx * l} y2={y + dy * l} stroke={c.color ?? "#ff3b30"} strokeWidth={6 * z} strokeLinecap="round" />
-            <circle cx={x} cy={y} r={10 * z} fill={c.color ?? "#ff3b30"} />
-            <g transform={`translate(${x + dx},${y + dy}) scale(${z})`}>
-              <text x={0} y={0} textAnchor="middle" dominantBaseline="middle" fontFamily="Montserrat" fontWeight={900} fontSize={44} fill="#fff" stroke="#000" strokeWidth={10} paintOrder="stroke">{c.text}</text>
+          // etiqueta compacta pegada al objetivo con un pico que lo señala (sin líneas largas); tamaño fijo en pantalla
+          const side = c.side ?? "up"; const z = 1 / zoom; const col = c.color ?? "#ff3b30";
+          const l = clamp((t - (c.start ?? 0)) / 0.3) * (endT !== undefined ? clamp((endT - t) / 0.3) : 1);
+          const pop = EASE.out(clamp((t - (c.start ?? 0)) / 0.28)); const sc = 0.6 + 0.4 * pop + 0.08 * Math.sin(Math.PI * clamp((t - (c.start ?? 0)) / 0.45));
+          const tw = c.text.length * 30 + 52, th = 78, gap = 36;
+          const [bx, by] = side === "up" ? [0, -(gap + th / 2)] : side === "down" ? [0, gap + th / 2] : side === "left" ? [-(gap + tw / 2), 0] : [gap + tw / 2, 0];
+          const tip = side === "up" ? "M -14 -36 L 0 -10 L 14 -36 Z" : side === "down" ? "M -14 36 L 0 10 L 14 36 Z" : side === "left" ? "M -36 -14 L -10 0 L -36 14 Z" : "M 36 -14 L 10 0 L 36 14 Z";
+          return <g key={c.text + (c.start ?? 0)} opacity={l} transform={`translate(${x},${y}) scale(${z * sc})`}>
+            <circle r={9} fill={col} stroke="#000" strokeWidth={3} />
+            <path d={tip} fill={col} stroke="#000" strokeWidth={3} strokeLinejoin="round" />
+            <g transform={`translate(${bx},${by})`}>
+              <rect x={-tw / 2} y={-th / 2} width={tw} height={th} rx={16} fill="#111" stroke={col} strokeWidth={5} />
+              <text x={0} y={2} textAnchor="middle" dominantBaseline="middle" fontFamily="Montserrat" fontWeight={900} fontSize={46} fill="#fff">{c.text}</text>
             </g>
           </g>;
         })}
@@ -640,7 +645,6 @@ export const World: React.FC<{ v: WorldVisual; t: number; dur: number; uid: stri
           const prone = PRONE.has(a.pose); const z = 1 / zoom;
           const ag = AGE_SCALE[ch?.age ?? "adult"];
           return <g key={`l${i}`} transform={`translate(${s.x},${s.y - (prone ? 120 : 260) * (a.scale ?? 1) * ag}) scale(${z})`}>
-            <line x1={0} y1={14} x2={0} y2={48} stroke="#fff" strokeWidth={4} />
             <text x={0} y={0} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={38} fill="#fff" stroke="#000" strokeWidth={9} paintOrder="stroke">{txt.toUpperCase()}</text>
           </g>;
         })}
@@ -674,7 +678,7 @@ export const World: React.FC<{ v: WorldVisual; t: number; dur: number; uid: stri
             {ty === "hot" ? [0, 1, 2].map((j) => <path key={j} d="M 0 0 q 14 -20 0 -40 q -14 -20 0 -40" fill="none" stroke="#ff8a5a" strokeWidth={7} strokeLinecap="round" transform={`translate(${-36 + j * 36},${-((lt * 40 + j * 15) % 40)})`} opacity={0.8} />) : null}
             {ty === "idea" ? <g><circle cy={-50} r={36} fill="#ffe14d" stroke="#000" strokeWidth={5} /><rect x={-16} y={-18} width={32} height={22} rx={4} fill="#9aa6b2" stroke="#000" strokeWidth={4} />
               {[...Array(6)].map((_, j) => <line key={j} x1={Math.cos(j * 1.05) * 50} y1={-50 + Math.sin(j * 1.05) * 50} x2={Math.cos(j * 1.05) * 70} y2={-50 + Math.sin(j * 1.05) * 70} stroke="#ffe14d" strokeWidth={6} opacity={0.5 + 0.5 * Math.sin(lt * 8)} />)}</g> : null}
-            {ty === "sad" ? <path d="M 30 40 Q 42 60 30 74 Q 18 60 30 40 Z" fill="#8fd0ff" stroke="#fff" strokeWidth={3} transform={`translate(0,${(lt * 50) % 60})`} /> : null}
+            {ty === "sad" ? <g fill="#fff" stroke="#000" strokeWidth={3}>{[0, 1, 2].map((q) => <circle key={q} cx={-22 + q * 22} cy={4 + 3 * Math.sin(lt * 3 + q)} r={7} />)}</g> : null}
             {ty === "relief" ? [...Array(5)].map((_, j) => <path key={j} d="M 0 -14 L 4 -4 L 14 0 L 4 4 L 0 14 L -4 4 L -14 0 L -4 -4 Z" fill="#ffe14d" transform={`translate(${Math.cos(j * 1.26 + lt) * 70},${-30 + Math.sin(j * 1.26 + lt) * 40}) scale(${0.6 + 0.4 * Math.sin(lt * 6 + j)})`} />) : null}
           </g>;
         })}

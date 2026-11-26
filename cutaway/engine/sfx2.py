@@ -357,7 +357,7 @@ def scene_extras(buf: np.ndarray, v: dict, si: int, start: float, dur: float) ->
 
 
 def camera_moves(buf: np.ndarray, v: dict, si: int, start: float, dur: float) -> None:
-    """Whoosh suave en uno de cada dos cambios de plano del director de cámara; campanilla al aparecer cada rótulo."""
+    """Whoosh suave en uno de cada dos cambios de plano del director de cámara; sin campanilla en los rótulos (sonaba sin motivo)."""
     cam = v.get("camera") or {}
     if v.get("kind") == "world" and (cam.get("auto") is False or cam.get("keys")):
         return
@@ -366,8 +366,6 @@ def camera_moves(buf: np.ndarray, v: dict, si: int, start: float, dur: float) ->
     for k in range(1, n):
         if (k + si) % 2 == 0:
             S._place(buf, S.whoosh(si * 17 + k, 0.5), start + k * seg - 0.18, 0.11, 0.35 if k % 4 == 0 else -0.35)
-    for j, c in enumerate(v.get("callouts") or []):
-        S._place(buf, chime(si * 5 + j), start + float(c.get("start", 0.3)), 0.25)
 
 
 def transition_sound(buf: np.ndarray, v: dict, si: int, start: float) -> None:

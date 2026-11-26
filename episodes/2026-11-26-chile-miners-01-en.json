@@ -526,7 +526,8 @@
       ],
       "side": "up",
       "color": "#ffd23a",
-      "start": 2.0
+      "start": 2.0,
+      "end": 4.7
      },
      {
       "text": "EVERY 48 HOURS",
@@ -685,7 +686,7 @@
        0.5,
        0.72
       ],
-      "side": "left",
+      "side": "right",
       "color": "#ff3b30",
       "start": 3.0
      },

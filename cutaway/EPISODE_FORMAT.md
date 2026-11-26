@@ -61,7 +61,7 @@ personajes a menos de 0,5/zoom del borde: la cámara no sale del mundo.
 | `vehicles` | `{type, x, y (número o [desde, hasta]), tilt, scale, facing, smoke, fire, lights}` |
 | `props` | `{type, at, scale, rotate, color, to (cuerda/tubo/viga), fall: [y0, y1]}` |
 | `fx` | `{type, at?, intensity?, start?, end?}` |
-| `callouts` | `{text ≤22, at, side up/down/left/right, color, start, end?, target?, offset?}` flecha con rótulo. **Si lo señalado se mueve o desaparece, usa `target`** (`"vehicle:N"`, `"actor:N"`, `"prop:N"`, `"fx:N"`, índice en su lista): la flecha lo sigue y se va con él (con `fx`, en su `end`; con un actor, cuando deja de verse). `offset` desplaza el ancla. `end` lo desvanece en ese segundo. Nunca dejes una flecha apuntando al vacío (Luis, 25-11-2026). |
+| `callouts` | `{text ≤22, at, side up/down/left/right, color, start, end?, target?, offset?}` etiqueta compacta pegada a lo señalado, con un pico hacia ello (`side` = lado donde queda la etiqueta). **Sin líneas largas** (Luis, 26-11-2026). Dos etiquetas en el mismo sitio: la primera lleva `end`. **Si lo señalado se mueve o desaparece, usa `target`** (`"vehicle:N"`, `"actor:N"`, `"prop:N"`, `"fx:N"`, índice en su lista): la flecha lo sigue y se va con él (con `fx`, en su `end`; con un actor, cuando deja de verse). `offset` desplaza el ancla. `end` lo desvanece en ese segundo. Nunca dejes una flecha apuntando al vacío (Luis, 25-11-2026). |
 | `hud` | `[{label, from, to, unit, decimals, pos tl/tr/bl/br}]` contador (profundidad, altitud, días…) |
 | `camera` | `{from, to, follow?: id_personaje, ease}` |
 
@@ -408,3 +408,8 @@ Fuente preferente: YouTube Studio vía vidIQ conectado con la cuenta de Mayday A
 - **Render más rápido**: los mapas calculan los trazados una vez por encuadre, solo dibujan los países cercanos y usan una textura de relieve
   precalculada y una costa simplificada para el halo (de ~1,6 s a ~0,5 s por fotograma); el globo lejano usa geometría ligera; el QA mide
   el volumen sin decodificar el vídeo y detecta negros y congelados a baja resolución.
+
+
+## Sonido y emotes (Luis, 26-11-2026)
+- Nada suena sin una causa visible: los rótulos no suenan, el ambiente de cueva no gotea y el motor de un vehículo suena solo durante su `when`.
+- El emote `sad` son tres puntos sobre la cabeza (antes era una gota que caía y parecía agua salida de la nada).
