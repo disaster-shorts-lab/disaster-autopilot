@@ -1,0 +1,20 @@
+{
+  "episode_id": "2026-11-26-tenerife-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "post_id": "6b0869e8f0a96d0f21761055"
+    },
+    "tiktok": {
+      "ok": true,
+      "post_id": "6b0869e9c81617797dca000e"
+    },
+    "youtube": {
+      "ok": false,
+      "error": "Buffer did not return a created draft post ID"
+    }
+  },
+  "due_at": "2026-11-26T19:18:30.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1795713510/mayday/episodes/2026-11-26-tenerife-01-en/5799832d52cb4c72ccdc.mp4"
+}
