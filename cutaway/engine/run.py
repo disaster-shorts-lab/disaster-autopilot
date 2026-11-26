@@ -120,7 +120,13 @@ def render(props: Path, out: Path, log: RunLogger, frames: str | None = None) ->
     if frames:
         cmd.append(f"--frames={frames}")
     t0 = time.time()
-    subprocess.run(cmd, cwd=RENDER, check=True, timeout=3600)
+    try:
+        subprocess.run(cmd, cwd=RENDER, check=True, timeout=3600)
+    except subprocess.CalledProcessError:
+        # Chrome puede caerse por memoria («Target closed») con escenas de mucha gente: reintento con un solo hilo.
+        log.log("render_retry", reason="browser_crash", concurrency=1)
+        cmd = [c for c in cmd if not c.startswith("--concurrency=")] + ["--concurrency=1"]
+        subprocess.run(cmd, cwd=RENDER, check=True, timeout=3600)
     log.log("render_done", seconds=round(time.time() - t0, 1))
 
 

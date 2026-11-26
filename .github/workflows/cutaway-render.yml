@@ -85,6 +85,8 @@ jobs:
         run: python -m pytest cutaway/tests -q
 
       - name: Render
+        env:
+          CUTAWAY_CONCURRENCY: "1"
         run: |
           set -e
           mkdir -p /tmp/pub
