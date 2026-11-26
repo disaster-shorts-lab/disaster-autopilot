@@ -10,6 +10,10 @@ Responde a Luis en español. Proyecto: Shorts verticales en inglés sobre desast
 - Este canal lo lleva **solo Claude** (sin ChatGPT): investigación, guiones con fuentes, storyboards, render, QA y publicación.
 - Luis solo aprueba gastos, da permisos y crea cuentas. Trabajo **paso a paso**: un paso cada vez, el siguiente solo cuando el anterior está hecho.
 
+## Horario (norma de Luis, 26-11-2026): público de EE. UU.
+- Publicación a las **19:00** y a las **00:00** de Madrid (1 PM y 6 PM en la costa este). Producciones automáticas a las 17:46 y 22:46;
+  al decir Luis «publica», el vídeo se programa en Buffer (mode `later`) para su hora. Del 14 al 28-3-2027 todo una hora antes.
+
 ## Partes (norma de Luis, 25-11-2026)
 - Cada caso es **un vídeo de 1 parte**. Solo si la historia es excepcional, **como mucho 2 partes**; nunca 3.
 - Un caso de 2 partes cuenta como **un solo vídeo** del día: la misma producción hace y renderiza las dos partes, y al publicar
