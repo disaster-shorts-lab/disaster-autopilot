@@ -62,7 +62,8 @@ def graphql(query, api_key):
         raise RuntimeError("Buffer GraphQL error (details omitted to protect content)")
     action=(data.get("data") or {}).get("createPost")
     if not isinstance(action,dict) or not isinstance(action.get("post"),dict) or not action["post"].get("id"):
-        raise RuntimeError("Buffer did not return a created draft post ID")
+        msg=str((action or {}).get("message") or "")[:300] if isinstance(action,dict) else ""
+        raise RuntimeError("Buffer did not return a created draft post ID"+(f": {msg}" if msg else ""))
     return str(action["post"]["id"])
 
 def create_drafts(release, channel_ids, api_key, execute=False):
