@@ -26,7 +26,27 @@ def load_release(path):
             raise ValueError(f"falta el texto de {p}")
     if not 1 <= len(r["youtube"].get("title", "")) <= 100:
         raise ValueError("título de YouTube vacío o de más de 100 caracteres")
+    q = str(r.get("question") or "").strip()
+    if q:   # pregunta para comentarios (26-11-2026): va en cada texto, justo antes de los hashtags
+        if len(q) > 120 or not q.endswith("?"):
+            raise ValueError("question: una pregunta de ≤120 caracteres que termine en ?")
+        for p in ("instagram", "tiktok", "youtube"):
+            r[p]["text"] = with_question(r[p]["text"], q)
     return r
+
+
+def with_question(text: str, q: str) -> str:
+    """Inserta «👇 <pregunta>» antes del bloque final de hashtags (o al final si no hay); no la duplica."""
+    if q in text:
+        return text
+    line = f"👇 {q}"
+    paras = text.rstrip().split("\n\n")
+    if len(paras) > 1 and paras[-1].lstrip().startswith("#"):
+        return "\n\n".join(paras[:-1] + [line, paras[-1]])
+    i = text.find(" #")
+    if "\n" not in text and i > 0:   # texto de una línea (TikTok): antes del primer hashtag
+        return f"{text[:i]} {line}{text[i:]}"
+    return f"{text.rstrip()}\n\n{line}"
 
 
 def main():

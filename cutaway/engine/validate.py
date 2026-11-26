@@ -75,6 +75,8 @@ def _world(v: dict, where: str, chars: set[str], errs: list[str]) -> None:
     n_tun = len(v.get("tunnels") or [])
     for i, a in enumerate(v.get("actors") or []):
         w = f"{where}.actors[{i}]"
+        if a.get("mood") not in (None, "neutral", "fear", "shock", "pain", "relief", "determined"):
+            errs.append(f"{w}.mood: neutral|fear|shock|pain|relief|determined")
         for j, q in enumerate(a.get("emote") or []):
             if q.get("type") not in SPEC["emotes"] or not isinstance(q.get("at"), (int, float)):
                 errs.append(f"{w}.emote[{j}]: {{type ({', '.join(SPEC['emotes'])}), at (s), dur?}}")

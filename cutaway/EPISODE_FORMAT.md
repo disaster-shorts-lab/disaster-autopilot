@@ -395,3 +395,16 @@ Fuente preferente: YouTube Studio vía vidIQ conectado con la cuenta de Mayday A
 - **Aniversarios**: `date` (AAAA-MM-DD del suceso) en `_backlog.json`; `python -m cutaway.engine.anniversary [días]` lista los próximos
   (★ = hoy o en ≤2 días: va primero).
 - Demo (no se produce): `cutaway/tests/fixtures/info_demo_globe.json`.
+
+
+## Pregunta para comentarios, caras con expresión y render más rápido (26-11-2026)
+- **Pregunta para comentarios**: en la ficha `episodes/releases/<id>.json`, `"question": "Would you have jumped?"` (≤120 caracteres,
+  termina en «?»). Al publicar se añade «👇 <pregunta>» en YouTube, TikTok e Instagram, justo antes de los hashtags. Una pregunta de
+  opinión o de dilema sobre el caso (¿qué habrías hecho?, ¿quién tuvo la culpa?), nunca sobre las víctimas de forma morbosa.
+  Si el vídeo acaba en pregunta (gancho `question` o final abierto), que sea la misma.
+- **Caras con expresión** (personajes `style: "cartoon"`): actor `mood: neutral|fear|shock|pain|relief|determined`. Si no se indica,
+  sale sola de su reacción (`emote`: alarm/question → shock, fear → fear, cold/hot/sad → pain, relief/idea → relief) o de su postura
+  (struggle/hang/fall/tread/huddle → fear, cheer → relief, pull/push/dig/climb/carry → determined). Demo: `cutaway/tests/fixtures/demo_moods.json`.
+- **Render más rápido**: los mapas calculan los trazados una vez por encuadre, solo dibujan los países cercanos y usan una textura de relieve
+  precalculada y una costa simplificada para el halo (de ~1,6 s a ~0,5 s por fotograma); el globo lejano usa geometría ligera; el QA mide
+  el volumen sin decodificar el vídeo y detecta negros y congelados a baja resolución.

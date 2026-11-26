@@ -29,6 +29,7 @@ export interface ActorSpec {
   speed?: number;                          // ciclos de animación por segundo (andar, nadar…)
   appear?: number;                         // segundo de la escena en que aparece
   say?: { text: string; at: number; dur?: number }[];
+  mood?: "neutral" | "fear" | "shock" | "pain" | "relief" | "determined";   // expresión de la cara (estilo cartoon)
   emote?: { type: "alarm" | "question" | "fear" | "cold" | "hot" | "idea" | "sad" | "relief"; at: number; dur?: number }[];   // reacciones sobre la cabeza   // bocadillos (s desde el inicio de la escena)
   crowd?: number;                          // multitud: repite el actor n veces (≤ 40)
   spread?: number;                         // separación entre personas de la multitud (fracción del ancho, 0,045 por defecto)

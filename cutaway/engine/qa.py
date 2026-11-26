@@ -18,20 +18,20 @@ def duration(path: Path) -> float:
 
 
 def _loudness(path: Path) -> float | None:
-    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(path), "-af", "ebur128", "-f", "null", "-"],
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(path), "-vn", "-af", "ebur128", "-f", "null", "-"],
                        capture_output=True, text=True, timeout=600)
     m = re.findall(r"I:\s+(-?[\d.]+) LUFS", r.stderr)
     return float(m[-1]) if m else None
 
 
 def _black(path: Path) -> list[tuple[float, float]]:
-    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(path), "-vf", "blackdetect=d=0.4:pix_th=0.06", "-an", "-f", "null", "-"],
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(path), "-vf", "scale=270:-2,blackdetect=d=0.4:pix_th=0.06", "-an", "-f", "null", "-"],
                        capture_output=True, text=True, timeout=900)
     return [(float(a), float(b)) for a, b in re.findall(r"black_start:([\d.]+) black_end:([\d.]+)", r.stderr)]
 
 
 def _frozen(path: Path) -> list[float]:
-    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(path), "-vf", "freezedetect=n=0.0015:d=3", "-an", "-f", "null", "-"],
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(path), "-vf", "scale=270:-2,freezedetect=n=0.0015:d=3", "-an", "-f", "null", "-"],
                        capture_output=True, text=True, timeout=900)
     return [float(x) for x in re.findall(r"freeze_duration: ([\d.]+)", r.stderr)]
 

@@ -17,8 +17,8 @@ const toe = (knee: Pt, ft: Pt, len: number): Pt => {
   return [ft[0] + Math.cos(a - Math.PI / 2) * len, ft[1] + Math.sin(a - Math.PI / 2) * len];
 };
 
-export const AltFigure: React.FC<{ pose: Pose; color: string; style: FigureStyle; scale: number; facing: 1 | -1; lamp?: boolean; tank?: boolean; uid: string; gear?: Gear; shadow?: boolean; skinTone?: string; pantsColor?: string }> =
-  ({ pose, color, style, scale, facing, lamp, tank, uid, gear, shadow, skinTone, pantsColor }) => {
+export const AltFigure: React.FC<{ pose: Pose; color: string; style: FigureStyle; scale: number; facing: 1 | -1; lamp?: boolean; tank?: boolean; uid: string; gear?: Gear; shadow?: boolean; skinTone?: string; pantsColor?: string; mood?: string }> =
+  ({ pose, color, style, scale, facing, lamp, tank, uid, gear, shadow, skinTone, pantsColor, mood }) => {
     const k = skeleton(pose);
     const [ox, oy] = anchorOffset(pose);
     const gid = `afg-${uid}`;
@@ -112,10 +112,24 @@ export const AltFigure: React.FC<{ pose: Pose; color: string; style: FigureStyle
         <circle cx={hd[0]} cy={hd[1]} r={R} fill={skin} stroke={O} strokeWidth={SWD} />
         <ellipse cx={ear[0]} cy={ear[1] + 2} rx={4.2} ry={5.8} fill={skinB} stroke={O} strokeWidth={2.2} />
         {!wet ? <g>
-          <circle cx={eye[0]} cy={eye[1]} r={2.7} fill="#16110d" />
-          <line x1={brow1[0]} y1={brow1[1]} x2={brow2[0]} y2={brow2[1]} stroke="#16110d" strokeWidth={2.6} strokeLinecap="round" />
-          <path d={`M ${nose[0]} ${nose[1]} q ${R * 0.16} ${R * 0.06} ${R * 0.02} ${R * 0.22}`} fill="none" stroke={skinB} strokeWidth={2.6} strokeLinecap="round" transform={`rotate(${faceφ},${nose[0]},${nose[1]})`} />
-          <line x1={mouth1[0]} y1={mouth1[1]} x2={mouth2[0]} y2={mouth2[1]} stroke="#6a3a2a" strokeWidth={2.3} strokeLinecap="round" />
+          {/* expresión (26-11-2026): neutral, fear, shock, pain, relief, determined — cejas, ojos y boca cambian */}
+          {(() => {
+            const m = mood ?? "neutral"; const mc: Pt = mid(mouth1, mouth2, 0.5); const up2 = (p: Pt, d: number) => up(p, d);
+            const bIn = m === "fear" || m === "pain" ? up2(brow1, R * 0.14) : m === "determined" ? up2(brow1, -R * 0.12) : m === "shock" ? up2(brow1, R * 0.16) : brow1;
+            const bOut = m === "fear" ? up2(brow2, -R * 0.02) : m === "pain" ? up2(brow2, -R * 0.06) : m === "determined" ? up2(brow2, R * 0.06) : m === "shock" ? up2(brow2, R * 0.16) : brow2;
+            const eyeEl = m === "fear" || m === "shock" ? <g><circle cx={eye[0]} cy={eye[1]} r={4.6} fill="#fff" stroke="#16110d" strokeWidth={1.4} /><circle cx={eye[0]} cy={eye[1]} r={1.7} fill="#16110d" /></g>
+              : m === "pain" ? <path d={`M ${eye[0] - 3.5} ${eye[1] - 2} L ${eye[0]} ${eye[1]} L ${eye[0] - 3.5} ${eye[1] + 2}`} fill="none" stroke="#16110d" strokeWidth={2.2} strokeLinecap="round" transform={`rotate(${faceφ},${eye[0]},${eye[1]})`} />
+              : m === "relief" ? <path d={`M ${eye[0] - 3.5} ${eye[1]} q 3.5 -4 7 0`} fill="none" stroke="#16110d" strokeWidth={2.2} strokeLinecap="round" transform={`rotate(${faceφ},${eye[0]},${eye[1]})`} />
+              : <circle cx={eye[0]} cy={eye[1]} r={2.7} fill="#16110d" />;
+            const mouthEl = m === "fear" || m === "shock" ? <ellipse cx={mc[0]} cy={mc[1]} rx={R * (m === "shock" ? 0.16 : 0.12)} ry={R * (m === "shock" ? 0.2 : 0.14)} fill="#5a2a1e" stroke="#16110d" strokeWidth={1.6} transform={`rotate(${faceφ},${mc[0]},${mc[1]})`} />
+              : m === "pain" ? <path d={`M ${mouth1[0]} ${mouth1[1]} L ${mc[0] - 2} ${mc[1] - 2.5} L ${mc[0] + 2} ${mc[1] + 2.5} L ${mouth2[0]} ${mouth2[1]}`} fill="none" stroke="#6a3a2a" strokeWidth={2.3} strokeLinejoin="round" strokeLinecap="round" />
+              : m === "relief" ? <path d={`M ${mouth1[0]} ${mouth1[1]} Q ${up2(mc, -R * 0.16)[0]} ${up2(mc, -R * 0.16)[1]} ${mouth2[0]} ${mouth2[1]}`} fill="none" stroke="#6a3a2a" strokeWidth={2.4} strokeLinecap="round" />
+              : <line x1={mouth1[0]} y1={mouth1[1]} x2={mouth2[0]} y2={mouth2[1]} stroke="#6a3a2a" strokeWidth={m === "determined" ? 2.8 : 2.3} strokeLinecap="round" />;
+            return <g>{eyeEl}<line x1={bIn[0]} y1={bIn[1]} x2={bOut[0]} y2={bOut[1]} stroke="#16110d" strokeWidth={2.6} strokeLinecap="round" />
+              <path d={`M ${nose[0]} ${nose[1]} q ${R * 0.16} ${R * 0.06} ${R * 0.02} ${R * 0.22}`} fill="none" stroke={skinB} strokeWidth={2.6} strokeLinecap="round" transform={`rotate(${faceφ},${nose[0]},${nose[1]})`} />
+              {mouthEl}
+              {m === "fear" || m === "pain" ? <path d={`M ${up2(fw(R * 0.05), R * 0.45)[0]} ${up2(fw(R * 0.05), R * 0.45)[1]} q 2.5 4 0 6 q -2.5 -2 0 -6 Z`} fill="#9fd8ff" stroke="#16110d" strokeWidth={0.8} /> : null}</g>;
+          })()}
         </g> : null}
         {gearEl(gear === undefined ? "hair" : gear, hd, faceφ, color, 0, "g")}
         {limb(k.legF.knee, k.legF.foot, 10.2, 8.8, pants, "sf")}{shoeEl(k.legF, shoe, "pf")}

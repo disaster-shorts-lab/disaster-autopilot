@@ -127,3 +127,16 @@ def test_globe_photo_acting_and_tools():
     assert review.shown_numbers({"head": "DC-10", "hi": "4,000 M"}) == {4000}
     up = anniversary.upcoming([{"case": "X", "status": "pending", "date": "1990-11-27"}], dt.date(2026, 11, 26), 5)
     assert up and up[0]["in_days"] == 1 and up[0]["years"] == 36 and up[0]["priority"]
+
+
+def test_release_question_and_moods():
+    import sys
+    sys.path.insert(0, str(ROOT / "publisher"))
+    from mayday_publish import with_question
+    assert with_question("Hook.\n\n#a #b", "Why?") == "Hook.\n\n👇 Why?\n\n#a #b"
+    assert with_question("One line #a", "Why?") == "One line 👇 Why? #a"
+    assert with_question("Why? already", "Why?") == "Why? already"
+    demo = json.loads((ROOT / "cutaway" / "tests" / "fixtures" / "demo_moods.json").read_text())
+    assert validate(demo) == []
+    bad = copy.deepcopy(demo); bad["scenes"][0]["visual"]["actors"][0]["mood"] = "bored"
+    assert any("mood" in e for e in validate(bad))

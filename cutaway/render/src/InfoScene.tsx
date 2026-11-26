@@ -4,6 +4,7 @@ import { geoGraticule10, geoMercator, geoOrthographic, geoPath } from "d3-geo";
 import { feature } from "topojson-client";
 import { getLength, getPointAtLength, getTangentAtLength } from "@remotion/paths";
 import countries50 from "world-atlas/countries-50m.json";
+import countries110 from "world-atlas/countries-110m.json";
 import { InfoBeat, InfoGraphic, InfoTone, InfoVisual } from "./types";
 import { EASE, clamp, rand } from "./util";
 import { Vehicle, VEHICLE_LEN } from "./Vehicles";
@@ -28,6 +29,10 @@ const SHADOW = "0 6px 22px rgba(0,0,0,.55), 0 2px 0 rgba(0,0,0,.35)";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const COUNTRIES = (feature(countries50 as any, (countries50 as any).objects.countries) as any).features as any[];
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const COAST110 = feature(countries110 as any, (countries110 as any).objects.land) as any;
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const COUNTRIES110 = (feature(countries110 as any, (countries110 as any).objects.countries) as any).features as any[];   // costa simplificada: el halo de la plataforma con 50m costaba ~0,7 s/fotograma
 
 // --------------------------------------------------------------------------------- fondos
 export const INFO_BGS = ["navy", "slate", "night", "dark", "ice", "dusk", "fog", "paper", "storm"] as const;
@@ -215,6 +220,12 @@ const MapG: React.FC<GP> = ({ g, prev, bt, rt, t, uid }) => {
   const proj = useMemo(() => geoMercator().fitExtent([[AREA.x0 + 20, AREA.y0 + 20], [AREA.x1 - 20, AREA.y1 - 20]],
     { type: "MultiPoint", coordinates: [[bbox[0], bbox[1]], [bbox[2], bbox[3]]] } as never), [bbox[0], bbox[1], bbox[2], bbox[3]]);
   const path = geoPath(proj);
+  // Rendimiento (26-11-2026): los trazados de los países se calculan UNA vez por encuadre (no en cada fotograma) y solo se dibujan
+  // los que caen cerca de la pantalla. Antes un mapa costaba ~1,6 s por fotograma; así baja a una fracción.
+  const vis = useMemo(() => COUNTRIES.map((f, i) => { const d = path(f) ?? ""; if (!d) return null; const [[x0, y0], [x1, y1]] = path.bounds(f);
+    return x1 < -400 || x0 > SW + 400 || y1 < -200 || y0 > SH + 200 ? null : { f, i, d, name: String(f.properties?.name ?? "").toLowerCase() }; })
+    .filter(Boolean) as { f: any; i: number; d: string; name: string }[], [proj]);   // eslint-disable-line @typescript-eslint/no-explicit-any
+  const shelf = useMemo(() => path(COAST110) ?? "", [proj]);
   const hl = new Set(((g.highlight ?? []) as string[]).map((s) => s.toLowerCase()));
   const relief = g.relief !== false;   // relieve dibujado: plataforma costera + sombreado del terreno (no hay imágenes satélite)
   const fills: Record<string, string> = Object.fromEntries(((g.fills ?? []) as G[]).map((f) => [String(f.country).toLowerCase(), fillColor(f)]));
@@ -242,12 +253,12 @@ const MapG: React.FC<GP> = ({ g, prev, bt, rt, t, uid }) => {
     <g mask={`url(#${uid}-mm)`}>{relief ? <rect x={0} y={0} width={SW} height={SH} fill={`url(#${uid}-oc)`} /> : null}
     <g transform={`translate(${cx + ox},${cy + oy}) scale(${z}) translate(${-cx},${-cy})`}>
       <path d={path(geoGraticule10()) ?? ""} fill="none" stroke="#2a3a4f" strokeWidth={1.2 / z} opacity={0.6} />
-      {relief ? <g>{COUNTRIES.map((f, i) => <path key={`sh${i}`} d={path(f) ?? ""} fill="none" stroke="#3f8fa8" strokeOpacity={0.22} strokeWidth={34 / z} strokeLinejoin="round" />)}
-        {COUNTRIES.map((f, i) => <path key={`sh2${i}`} d={path(f) ?? ""} fill="none" stroke="#5fb3c9" strokeOpacity={0.28} strokeWidth={14 / z} strokeLinejoin="round" />)}</g> : null}
-      <g filter={relief ? `url(#${uid}-rl)` : undefined}>{COUNTRIES.map((f, i) => { const name = String(f.properties?.name ?? "").toLowerCase(); const on = hl.has(name);
+      {relief ? <path d={shelf} fill="none" stroke="#4fa3bd" strokeOpacity={0.3} strokeWidth={22 / z} /> : null}
+      <g>{vis.map(({ d, i, name }) => { const on = hl.has(name);
         const fc = fills[name]; const pc = prevFills[name] ?? (relief ? "#6b7a5c" : "#2b3542");
         const fill = fc ? mix(pc.startsWith("#") ? pc : "#6b7a5c", fc, EASE.inOut(clamp((bt - 0.1) / 0.8))) : on ? "#3b4a5e" : relief ? "#6b7a5c" : "#2b3542";
-        return <path key={i} d={path(f) ?? ""} fill={fill} stroke={on ? "#ffcf3a" : fc ? "#111" : "#7f8fa3"} strokeOpacity={on ? 0.9 : fc ? 0.8 : 0.55} strokeWidth={(on ? 3 : fc ? 2.2 : 1.6) / z} />; })}</g>
+        return <path key={i} d={d} fill={fill} stroke={on ? "#ffcf3a" : fc ? "#111" : "#7f8fa3"} strokeOpacity={on ? 0.9 : fc ? 0.8 : 0.55} strokeWidth={(on ? 3 : fc ? 2.2 : 1.6) / z} />; })}</g>
+      {relief ? <g opacity={0.85}>{vis.map(({ d, i }) => <path key={`rl${i}`} d={d} fill="url(#tex-terrain)" />)}</g> : null}
       {faces.map((fc, i) => { const f = COUNTRIES.find((c) => String(c.properties?.name ?? "").toLowerCase() === String(fc.country).toLowerCase()); if (!f) return null;
         const [cxx, cyy] = (fc.at ? proj(fc.at as [number, number]) : path.centroid(f)) ?? [0, 0]; const [[x0, y0], [x1, y1]] = path.bounds(f); const sz = Math.max(30, Math.min(140, Math.min(x1 - x0, y1 - y0) * 0.22)) * (fc.scale ?? 1);
         const k = EASE.out(clamp((rt - 0.3) / 0.4)); const ang = fc.mood === "angry" ? 1 : fc.mood === "worried" ? -1 : 0; const blink = (rt % 3.2) > 3.05 ? 0.15 : 1;
@@ -701,8 +712,9 @@ const GlobeG: React.FC<GP> = ({ g, bt, t, uid }) => {
     {z < 0.6 ? <circle cx={cx} cy={cy} r={R * 1.08} fill={`url(#${uid}-at)`} opacity={1 - z / 0.6} /> : null}
     <path d={path({ type: "Sphere" } as never) ?? ""} fill={`url(#${uid}-gl)`} />
     <path d={path(geoGraticule10()) ?? ""} fill="none" stroke="#3f8fa8" strokeOpacity={0.25} strokeWidth={1.2} />
-    {COUNTRIES.map((f, i) => { const on = hl.has(String(f.properties?.name ?? "").toLowerCase());
-      return <path key={i} d={path(f) ?? ""} fill={on ? FILL[g.tone as string] ?? "#f2d02b" : "#6b7a5c"} stroke="#111" strokeOpacity={0.5} strokeWidth={1} />; })}
+    {(R < 1600 ? COUNTRIES110 : COUNTRIES).map((f, i) => { const on = hl.has(String(f.properties?.name ?? "").toLowerCase());   // lejos basta 110m (5× más rápido)
+      const d = path(f); if (!d) return null;
+      return <path key={i} d={d} fill={on ? FILL[g.tone as string] ?? "#f2d02b" : "#6b7a5c"} stroke="#111" strokeOpacity={0.5} strokeWidth={1} />; })}
     {pin && r > 0.6 ? (() => { const k = EASE.out(clamp((bt - T * 0.6) / 0.4)); const ring = (t % 1.4) / 1.4;
       return <g transform={`translate(${pin[0]},${pin[1]})`} opacity={k}>
         <circle r={16 + ring * 60} fill="none" stroke="#ffcf3a" strokeWidth={5 * (1 - ring)} opacity={1 - ring} />
