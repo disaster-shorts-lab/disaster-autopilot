@@ -14,6 +14,10 @@ on:
         description: "solo con later: minutos desde ahora (parte 2: como mucho 120)"
         required: false
         default: "110"
+      networks:
+        description: "redes (instagram,tiktok,youtube); p. ej. youtube para reintentar solo esa"
+        required: false
+        default: "instagram,tiktok,youtube"
       confirm:
         description: "escribe PUBLICAR para confirmar"
         required: true
@@ -47,7 +51,8 @@ jobs:
         run: |
           ID="$(basename "${{ inputs.episode }}" .json)"
           python3 publisher/mayday_publish.py --episode-id "$ID" --video /tmp/ep/final.mp4 --manifest /tmp/ep/manifest.json \
-            --release "episodes/releases/$ID.json" --mode "${{ inputs.mode }}" --delay-minutes "${{ inputs.delay_minutes || 110 }}" --output /tmp/ep/published.json
+            --release "episodes/releases/$ID.json" --mode "${{ inputs.mode }}" --delay-minutes "${{ inputs.delay_minutes || 110 }}" \
+            --networks "${{ inputs.networks || 'instagram,tiktok,youtube' }}" --output /tmp/ep/published.json
       - name: Guardar el resultado en la rama renders
         if: always()
         run: |
@@ -55,5 +60,16 @@ jobs:
           [ -f /tmp/ep/published.json ] || exit 0
           git config user.name "mayday-bot"; git config user.email "actions@users.noreply.github.com"
           git checkout -q -B renders origin/renders
-          mkdir -p "cutaway_out/$ID" && cp /tmp/ep/published.json "cutaway_out/$ID/published.json"
+          mkdir -p "cutaway_out/$ID"
+          # reintento de una sola red: conserva en published.json lo que ya publicaron las otras
+          python3 - "cutaway_out/$ID/published.json" /tmp/ep/published.json <<'PY'
+          import json, sys, pathlib
+          old_p, new_p = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
+          new = json.loads(new_p.read_text())
+          if old_p.exists():
+              old = json.loads(old_p.read_text())
+              posts = old.get("posts", {}); posts.update(new.get("posts", {})); new["posts"] = posts
+              new.setdefault("history", old.get("history", [])).append({k: old.get(k) for k in ("mode", "due_at", "posts")})
+          old_p.write_text(json.dumps(new, indent=2) + "\n")
+          PY
           git add "cutaway_out/$ID/published.json" && git commit -qm "publicado: $ID (${{ inputs.mode }})" && git push -q origin renders || true

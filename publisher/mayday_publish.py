@@ -57,6 +57,7 @@ def main():
     ap.add_argument("--release", required=True)
     ap.add_argument("--mode", choices=["now", "later", "queue", "draft"], default="draft")
     ap.add_argument("--delay-minutes", type=int, default=110, help="mode later: minutos desde ahora (parte 2 de un vídeo: ≤ 120)")
+    ap.add_argument("--networks", default="instagram,tiktok,youtube", help="redes separadas por comas (p. ej. youtube para reintentar solo esa)")
     ap.add_argument("--output", required=True)
     a = ap.parse_args()
     if os.environ.get("PUBLISH_CONFIRM") != "YES":
@@ -75,7 +76,11 @@ def main():
     out["video_url"] = up["secure_url"]
     key = os.getenv("BUFFER_API_KEY", "").strip()
     ids = identify_accounts(get_channels(key))
-    for p in ("instagram", "tiktok", "youtube"):
+    nets = [n.strip() for n in a.networks.split(",") if n.strip()]
+    bad = [n for n in nets if n not in ("instagram", "tiktok", "youtube")]
+    if bad or not nets:
+        ap.error(f"--networks no válido: {a.networks}")
+    for p in nets:
         q = video_post_query(p, rel[p], up["secure_url"], ids[p], save_to_draft=a.mode == "draft", share_now=a.mode == "now",
                              due_at=due_at, category=str(rel["youtube"].get("category", "27")))
         try:
