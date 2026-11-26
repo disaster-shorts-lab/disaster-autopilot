@@ -15,12 +15,30 @@
       "error": "Buffer did not return a created draft post ID"
     }
   },
-  "due_at": "2026-11-26T22:59:03.000Z",
+  "due_at": "2026-11-26T22:59:14.000Z",
   "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1795713510/mayday/episodes/2026-11-26-tenerife-01-en/5799832d52cb4c72ccdc.mp4",
   "history": [
     {
       "mode": "later",
       "due_at": "2026-11-26T19:18:30.000Z",
+      "posts": {
+        "instagram": {
+          "ok": true,
+          "post_id": "6b089f783accdac92cfebdc6"
+        },
+        "tiktok": {
+          "ok": true,
+          "post_id": "6b089f791fa40915829b71e0"
+        },
+        "youtube": {
+          "ok": false,
+          "error": "Buffer did not return a created draft post ID"
+        }
+      }
+    },
+    {
+      "mode": "later",
+      "due_at": "2026-11-26T22:59:03.000Z",
       "posts": {
         "instagram": {
           "ok": true,
