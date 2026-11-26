@@ -1,0 +1,11 @@
+{"ts": "2026-11-26T17:05:45", "event": "episode_valid", "episode": "2026-11-26-tenerife-01-en", "scenes": 11, "words": 220}
+{"ts": "2026-11-26T17:05:46", "event": "voice_models_available", "models": ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]}
+{"ts": "2026-11-26T17:06:05", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-11-26T17:06:05", "event": "voice_paced", "raw_s": 71.5, "tight_s": 70.6, "tempo": 0.963, "wps": 3.0}
+{"ts": "2026-11-26T17:06:21", "event": "subtitles_forced", "match": 1.0, "words": 220}
+{"ts": "2026-11-26T17:06:21", "event": "voice_acted", "duration_s": 74.08}
+{"ts": "2026-11-26T17:06:21", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-11-26T17:06:21", "event": "timeline", "method": "forced", "duration_s": 75.23, "cuts": [6.6, 14.27, 21.83, 27.47, 33.17, 40.93, 50.1, 55.77, 61.73, 67.37]}
+{"ts": "2026-11-26T17:06:22", "event": "sfx_done"}
+{"ts": "2026-11-26T17:10:52", "event": "render_done", "seconds": 269.4}
+{"ts": "2026-11-26T17:12:12", "event": "qa", "passed": true, "problems": [], "warnings": ["movimiento: tramo quieto más largo s = 3.2 (objetivo <= 3.0)"], "motion": {"any_moving_pct": 55.5, "local_moving_pct": 53.3, "dead_pct": 44.5, "longest_dead_s": 3.2, "moving_area_pct": 5.5, "composition_change_s": 3.96, "hard_cuts": 1}, "duration_s": 75.23, "lufs": -14.2, "size_mb": 18.0}
