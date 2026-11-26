@@ -1,11 +1,11 @@
-{"ts": "2026-11-26T15:30:40", "event": "episode_valid", "episode": "2026-11-26-chile-miners-01-en", "scenes": 8, "words": 155}
-{"ts": "2026-11-26T15:30:40", "event": "voice_models_available", "models": ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]}
-{"ts": "2026-11-26T15:30:57", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
-{"ts": "2026-11-26T15:30:58", "event": "voice_paced", "raw_s": 55.11, "tight_s": 54.78, "tempo": 1.06, "wps": 3.0}
-{"ts": "2026-11-26T15:31:15", "event": "subtitles_forced", "match": 1.0, "words": 155}
-{"ts": "2026-11-26T15:31:16", "event": "voice_acted", "duration_s": 52.57}
-{"ts": "2026-11-26T15:31:16", "event": "photos", "available": 0, "requested": 0}
-{"ts": "2026-11-26T15:31:16", "event": "timeline", "method": "forced", "duration_s": 53.73, "cuts": [7.23, 13.07, 19.47, 24.77, 33.87, 39.9, 45.17]}
-{"ts": "2026-11-26T15:31:17", "event": "sfx_done"}
-{"ts": "2026-11-26T15:42:53", "event": "render_done", "seconds": 695.7}
-{"ts": "2026-11-26T15:44:54", "event": "qa", "passed": true, "problems": [], "warnings": ["movimiento: fotogramas con movimiento % = 85.2 (objetivo >= 95)", "movimiento: movimiento propio (no cámara) % = 75.5 (objetivo >= 91)", "movimiento: fotogramas muertos % = 14.8 (objetivo <= 4.5)", "movimiento: tramo quieto más largo s = 4.8 (objetivo <= 0.7)", "movimiento: pantalla en movimiento % = 11.3 (objetivo >= 30)", "movimiento: cambio de composición cada s = 3.58 (objetivo <= 2.2)"], "motion": {"any_moving_pct": 85.2, "local_moving_pct": 75.5, "dead_pct": 14.8, "longest_dead_s": 4.8, "moving_area_pct": 11.3, "composition_change_s": 3.58, "hard_cuts": 1}, "duration_s": 53.73, "lufs": -14.4, "size_mb": 33.7}
+{"ts": "2026-11-26T16:03:11", "event": "episode_valid", "episode": "2026-11-26-chile-miners-01-en", "scenes": 8, "words": 155}
+{"ts": "2026-11-26T16:03:11", "event": "voice_models_available", "models": ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]}
+{"ts": "2026-11-26T16:03:26", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-11-26T16:03:26", "event": "voice_paced", "raw_s": 52.57, "tight_s": 52.55, "tempo": 1.017, "wps": 2.95}
+{"ts": "2026-11-26T16:03:38", "event": "subtitles_forced", "match": 1.0, "words": 155}
+{"ts": "2026-11-26T16:03:38", "event": "voice_acted", "duration_s": 54.2}
+{"ts": "2026-11-26T16:03:38", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-11-26T16:03:38", "event": "timeline", "method": "forced", "duration_s": 55.37, "cuts": [6.97, 13.3, 20.67, 26.47, 35.6, 40.97, 46.63]}
+{"ts": "2026-11-26T16:03:40", "event": "sfx_done"}
+{"ts": "2026-11-26T16:11:43", "event": "render_done", "seconds": 483.3}
+{"ts": "2026-11-26T16:13:41", "event": "qa", "passed": true, "problems": [], "warnings": ["movimiento: fotogramas con movimiento % = 77.7 (objetivo >= 95)", "movimiento: movimiento propio (no cámara) % = 69.3 (objetivo >= 91)", "movimiento: fotogramas muertos % = 22.3 (objetivo <= 4.5)", "movimiento: tramo quieto más largo s = 4.53 (objetivo <= 0.7)", "movimiento: pantalla en movimiento % = 11.0 (objetivo >= 30)", "movimiento: cambio de composición cada s = 3.25 (objetivo <= 2.2)"], "motion": {"any_moving_pct": 77.7, "local_moving_pct": 69.3, "dead_pct": 22.3, "longest_dead_s": 4.53, "moving_area_pct": 11.0, "composition_change_s": 3.25, "hard_cuts": 0}, "duration_s": 55.37, "lufs": -14.1, "size_mb": 30.9}
