@@ -1,6 +1,6 @@
 {
   "episode_id": "2026-11-26-chile-miners-01-en",
-  "mode": "later",
+  "mode": "now",
   "posts": {
     "instagram": {
       "ok": true,
@@ -12,9 +12,29 @@
     },
     "youtube": {
       "ok": true,
-      "post_id": "6b085b794e32cfdd23060821"
+      "post_id": "6b0876349068b6e07952a160"
     }
   },
-  "due_at": "2026-11-26T17:58:51.000Z",
-  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1795709813/mayday/episodes/2026-11-26-chile-miners-01-en/59b65ce258082e58680f.mp4"
+  "due_at": null,
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1795709813/mayday/episodes/2026-11-26-chile-miners-01-en/59b65ce258082e58680f.mp4",
+  "history": [
+    {
+      "mode": "later",
+      "due_at": "2026-11-26T17:58:51.000Z",
+      "posts": {
+        "instagram": {
+          "ok": true,
+          "post_id": "6b085b77f9be35f09332d5c1"
+        },
+        "tiktok": {
+          "ok": true,
+          "post_id": "6b085b780fa46ab04fd4541e"
+        },
+        "youtube": {
+          "ok": true,
+          "post_id": "6b0876349068b6e07952a160"
+        }
+      }
+    }
+  ]
 }
