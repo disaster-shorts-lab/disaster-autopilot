@@ -23,6 +23,8 @@ Responde a Luis en español. Proyecto: Shorts verticales en inglés sobre desast
 - **Voz que actúa:** marcar `reveal: true` en la escena de la gran revelación (pausa + ritmo lento), `pace: "fast"` en la tensión y
   `pause` en el beat de un dato que debe caer solo. **Zoom desde el espacio** (`globe`) para presentar el lugar y **foto real** (`photo`,
   solo dominio público o CC con crédito) para el «así está hoy» cuando exista.
+- **Ficha de publicación:** siempre con `"question"` (pregunta de opinión o dilema para los comentarios; ver EPISODE_FORMAT.md).
+  En el corte transversal, dar a los personajes `mood` o `emote` en los momentos clave para que se les vea la cara.
 
 ## Partes (norma de Luis, 25-11-2026)
 - Cada caso es **un vídeo de 1 parte**. Solo si la historia es excepcional, **como mucho 2 partes**; nunca 3.
