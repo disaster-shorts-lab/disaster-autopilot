@@ -1,0 +1,975 @@
+{
+ "episode_id": "2026-11-26-tenerife-01-en",
+ "title": "Tenerife 1977",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "air",
+ "music": "tension_v2",
+ "hook": {
+  "type": "contradiction"
+ },
+ "loop": true,
+ "characters": [],
+ "sources": [
+  {
+   "id": "faa",
+   "title": "FAA Lessons Learned — KLM 4805 / Pan Am 1736, Tenerife (PH-BUF, N736PA)",
+   "url": "https://www.faa.gov/lessons_learned/transport_airplane/accidents/PH-BUF"
+  },
+  {
+   "id": "report",
+   "title": "Final report (Spain): collision between B747 KLM and B747 Pan Am, Los Rodeos, Tenerife, 27/03/1977 — SKYbrary",
+   "url": "https://skybrary.aero/bookshelf/final-report-collision-between-b747-klm-and-b747-pan-am-los-rodeos-tenerife-spain-27031977"
+  },
+  {
+   "id": "wiki",
+   "title": "Tenerife airport disaster — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Tenerife_airport_disaster"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "text": "With 583 deaths, the collision of two Boeing 747s at Los Rodeos remains the deadliest accident in aviation history.",
+   "source_ids": [
+    "faa",
+    "wiki"
+   ]
+  },
+  {
+   "id": "c2",
+   "text": "The KLM captain began the takeoff without takeoff clearance.",
+   "source_ids": [
+    "faa",
+    "report"
+   ]
+  },
+  {
+   "id": "c3",
+   "text": "On 27 March 1977 a bomb exploded in the Las Palmas (Gran Canaria) terminal; the airport closed and traffic diverted to Los Rodeos, Tenerife.",
+   "source_ids": [
+    "faa",
+    "wiki"
+   ]
+  },
+  {
+   "id": "c4",
+   "text": "The Los Rodeos parking area became crowded with diverted airplanes, including the KLM and Pan Am Boeing 747s; parked aircraft blocked the taxiway, so departing aircraft had to taxi on the runway.",
+   "source_ids": [
+    "faa",
+    "wiki"
+   ]
+  },
+  {
+   "id": "c5",
+   "text": "KLM refuelled at Los Rodeos, about 30 minutes, loading 55,500 liters.",
+   "source_ids": [
+    "faa"
+   ]
+  },
+  {
+   "id": "c6",
+   "text": "Low clouds reduced visibility so that neither airplane on the runway was visible from the tower.",
+   "source_ids": [
+    "faa"
+   ]
+  },
+  {
+   "id": "c7",
+   "text": "The tower told Pan Am to leave the runway at the third taxiway to its left; Pan Am did not leave at that taxiway. KLM backtracked to the end of the runway and turned for takeoff.",
+   "source_ids": [
+    "faa"
+   ]
+  },
+  {
+   "id": "c8",
+   "text": "KLM radioed 'We are now at takeoff'; the tower replied 'OK ... stand by for takeoff, I will call you'. KLM had already begun its takeoff roll.",
+   "source_ids": [
+    "faa",
+    "wiki"
+   ]
+  },
+  {
+   "id": "c9",
+   "text": "Pan Am reported 'We are still taxiing down the runway', overlapping the tower transmission.",
+   "source_ids": [
+    "faa"
+   ]
+  },
+  {
+   "id": "c10",
+   "text": "The KLM flight engineer asked 'Is he not clear, then?'; the captain replied 'Oh, yes' and continued the takeoff. Impact came about 13 seconds later.",
+   "source_ids": [
+    "faa"
+   ]
+  },
+  {
+   "id": "c11",
+   "text": "The KLM captain tried to lift off but the 747 struck the Pan Am 747 on the runway.",
+   "source_ids": [
+    "wiki",
+    "faa"
+   ]
+  },
+  {
+   "id": "c12",
+   "text": "All 248 people aboard KLM were killed; on Pan Am there were 335 fatalities and 61 survivors, in the front section of the aircraft.",
+   "source_ids": [
+    "faa",
+    "wiki"
+   ]
+  },
+  {
+   "id": "c13",
+   "text": "The investigation attributed the accident primarily to the KLM captain, the operator's chief flying instructor, who took off without clearance.",
+   "source_ids": [
+    "report",
+    "faa"
+   ]
+  },
+  {
+   "id": "c14",
+   "text": "Afterwards standard radio phraseology was stressed (avoiding 'take-off' in departure clearances), and crew resource management became a fundamental part of pilot training.",
+   "source_ids": [
+    "report",
+    "wiki"
+   ]
+  }
+ ],
+ "metadata": {
+  "youtube_title": "Why Two Jumbo Jets Collided on a Runway Nobody Could See",
+  "hashtags": [
+   "#Tenerife",
+   "#AviationDisaster",
+   "#TrueStory"
+  ]
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "The deadliest crash in aviation history happened on a runway. And one of the planes never had permission to take off.",
+   "claim_ids": [
+    "c1",
+    "c2"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "fog",
+    "ground": true,
+    "tag": "Tenerife 1977",
+    "beats": [
+     {
+      "head": "DEADLIEST",
+      "hi": "CRASH EVER",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "counter",
+       "from": 0,
+       "to": 583,
+       "unit": "lives lost",
+       "tone": "red",
+       "seconds": 2.2
+      }
+     },
+     {
+      "on": "runway.",
+      "head": "ON A",
+      "hi": "RUNWAY",
+      "graphic": [
+       {
+        "type": "vehicle",
+        "vehicle": "jumbo",
+        "motion": "still",
+        "x": 0.26,
+        "scale": 0.5,
+        "color": "#1f8fd8"
+       },
+       {
+        "type": "vehicle",
+        "vehicle": "jumbo",
+        "motion": "still",
+        "x": 0.76,
+        "scale": 0.5,
+        "flip": true,
+        "color": "#eef2f6"
+       }
+      ]
+     },
+     {
+      "on": "never",
+      "head": "NO",
+      "hi": "CLEARANCE",
+      "hi_tone": "red",
+      "pop": "!",
+      "graphic": {
+       "type": "vehicle",
+       "vehicle": "jumbo",
+       "motion": "fly",
+       "y": 0.55,
+       "color": "#1f8fd8"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "March twenty-seventh, nineteen seventy-seven. A bomb explodes at Las Palmas airport, in the Canary Islands. Flights divert to Los Rodeos, on Tenerife.",
+   "claim_ids": [
+    "c3"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "navy",
+    "tag": "27 Mar 1977",
+    "transition": "whip",
+    "beats": [
+     {
+      "head": "MARCH 27",
+      "hi": "1977",
+      "graphic": {
+       "type": "globe",
+       "lon": -15.9,
+       "lat": 28.2,
+       "label": "Canary Islands",
+       "from": [
+        -95,
+        38
+       ],
+       "highlight": [
+        "Spain"
+       ]
+      }
+     },
+     {
+      "on": "bomb",
+      "head": "BOMB AT",
+      "hi": "LAS PALMAS",
+      "hi_tone": "red",
+      "shake": true,
+      "graphic": {
+       "type": "map",
+       "bbox": [
+        -18.3,
+        27.4,
+        -13.2,
+        29.5
+       ],
+       "highlight": [],
+       "points": [
+        {
+         "lon": -15.39,
+         "lat": 27.93,
+         "label": "Las Palmas",
+         "tone": "red",
+         "side": "down"
+        }
+       ],
+       "blasts": [
+        {
+         "lon": -15.39,
+         "lat": 27.93
+        }
+       ]
+      }
+     },
+     {
+      "on": "divert",
+      "pre": "Flights diverted to",
+      "head": "LOS RODEOS",
+      "hi": "TENERIFE",
+      "graphic": {
+       "type": "map",
+       "bbox": [
+        -18.3,
+        27.4,
+        -13.2,
+        29.5
+       ],
+       "highlight": [],
+       "points": [
+        {
+         "lon": -15.39,
+         "lat": 27.93,
+         "label": "Closed",
+         "tone": "red",
+         "side": "down"
+        },
+        {
+         "lon": -16.34,
+         "lat": 28.48,
+         "label": "Los Rodeos",
+         "side": "up",
+         "pulse": true
+        }
+       ],
+       "zoom": 0.1
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "The airport fills with diverted jets, two of them Boeing seven forty-sevens: KLM and Pan Am. Both must taxi down the runway itself.",
+   "claim_ids": [
+    "c4"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "slate",
+    "ground": true,
+    "tag": "Los Rodeos",
+    "beats": [
+     {
+      "head": "CROWDED",
+      "hi": "AIRPORT",
+      "graphic": {
+       "type": "icons",
+       "icon": "plane",
+       "n": 12,
+       "filled": 12,
+       "tone": "white",
+       "label": "diverted jets"
+      }
+     },
+     {
+      "on": "Boeing",
+      "head": "TWO",
+      "hi": "BOEING 747s",
+      "sub": "KLM · Pan Am",
+      "graphic": [
+       {
+        "type": "vehicle",
+        "vehicle": "jumbo",
+        "motion": "still",
+        "x": 0.26,
+        "scale": 0.5,
+        "color": "#1f8fd8"
+       },
+       {
+        "type": "vehicle",
+        "vehicle": "jumbo",
+        "motion": "still",
+        "x": 0.76,
+        "scale": 0.5,
+        "flip": true,
+        "color": "#eef2f6"
+       }
+      ]
+     },
+     {
+      "on": "Both",
+      "head": "TAXIWAY BLOCKED:",
+      "hi": "USE THE RUNWAY",
+      "hi_tone": "red"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "KLM refuels for thirty minutes. Then fog rolls in. The tower can't see either jet.",
+   "claim_ids": [
+    "c5",
+    "c6"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "slate",
+    "tag": "Delay",
+    "transition": "slide",
+    "beats": [
+     {
+      "pre": "KLM refuels",
+      "head": "30",
+      "hi": "MINUTES",
+      "graphic": {
+       "type": "clock",
+       "minutes": 30,
+       "unit": "min",
+       "tone": "yellow",
+       "seconds": 2.2
+      }
+     },
+     {
+      "on": "fog",
+      "head": "FOG",
+      "hi": "ROLLS IN",
+      "hi_tone": "ice",
+      "bg": "fog",
+      "graphic": null
+     },
+     {
+      "on": "tower",
+      "head": "TOWER",
+      "hi": "IS BLIND",
+      "hi_tone": "red",
+      "bg": "fog",
+      "graphic": {
+       "type": "icons",
+       "icon": "plane",
+       "n": 2,
+       "filled": 0,
+       "tone": "grey",
+       "label": "not visible from the tower"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "Pan Am is told to exit at the third turnoff. It passes that turn. KLM turns around at the far end.",
+   "claim_ids": [
+    "c7"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "overcast",
+    "ground": {
+     "y": 0.6,
+     "material": "grass"
+    },
+    "props": [
+     {
+      "type": "runway",
+      "at": [
+       0.0,
+       0.6
+      ],
+      "to": [
+       1.0,
+       0.6
+      ]
+     }
+    ],
+    "vehicles": [
+     {
+      "type": "jumbo",
+      "x": [
+       0.2,
+       0.2
+      ],
+      "y": 0.59,
+      "scale": 0.26,
+      "facing": "right",
+      "color": "#1f8fd8",
+      "lights": true
+     },
+     {
+      "type": "jumbo",
+      "x": [
+       0.82,
+       0.6
+      ],
+      "y": 0.59,
+      "scale": 0.26,
+      "facing": "left",
+      "color": "#eef2f6",
+      "lights": true
+     }
+    ],
+    "fx": [
+     {
+      "type": "fog",
+      "intensity": 0.8
+     }
+    ],
+    "callouts": [
+     {
+      "text": "KLM",
+      "target": "vehicle:0",
+      "side": "up",
+      "color": "#5fc0ff",
+      "start": 0.4
+     },
+     {
+      "text": "PAN AM",
+      "target": "vehicle:1",
+      "side": "up",
+      "color": "#ffffff",
+      "start": 0.4
+     },
+     {
+      "text": "EXIT 3",
+      "at": [
+       0.72,
+       0.61
+      ],
+      "side": "down",
+      "color": "#ffd23a",
+      "start": 1.0,
+      "end": 5.5
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.52,
+      "y": 0.58,
+      "zoom": 1.25
+     },
+     "to": {
+      "x": 0.48,
+      "y": 0.58,
+      "zoom": 1.15
+     }
+    }
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "KLM radios: we are now at takeoff. The tower answers: stand by for takeoff, I will call you. But KLM is already rolling.",
+   "claim_ids": [
+    "c8",
+    "c2"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "fog",
+    "tag": "Radio",
+    "transition": "zoom",
+    "beats": [
+     {
+      "pre": "KLM:",
+      "head": "\"WE ARE NOW",
+      "hi": "AT TAKEOFF\"",
+      "graphic": {
+       "type": "cockpit",
+       "view": "ground",
+       "bank": 0,
+       "pitch": 0,
+       "throttles": [
+        0.3,
+        0.3,
+        0.3,
+        0.3
+       ]
+      }
+     },
+     {
+      "on": "tower",
+      "pre": "Tower:",
+      "head": "\"STAND BY",
+      "hi": "FOR TAKEOFF\"",
+      "hi_tone": "red"
+     },
+     {
+      "on": "call",
+      "pre": "Tower:",
+      "head": "\"I WILL",
+      "hi": "CALL YOU\"",
+      "hi_tone": "white"
+     },
+     {
+      "on": "already",
+      "head": "KLM IS",
+      "hi": "ROLLING",
+      "hi_tone": "red",
+      "shake": true,
+      "graphic": {
+       "type": "cockpit",
+       "view": "ground",
+       "bank": 0,
+       "pitch": 0,
+       "throttles": [
+        1,
+        1,
+        1,
+        1
+       ],
+       "shake": true
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "At that moment, Pan Am reports it is still on the runway. The calls overlap. KLM's flight engineer asks: is he not clear, then? The captain: oh, yes.",
+   "claim_ids": [
+    "c9",
+    "c10"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "dark",
+    "tag": "Cockpit voice",
+    "pace": "fast",
+    "beats": [
+     {
+      "head": "SAME",
+      "hi": "MOMENT",
+      "graphic": {
+       "type": "radar",
+       "blips": [
+        {
+         "x": -0.5,
+         "y": 0,
+         "dx": 0.35,
+         "dy": 0,
+         "seconds": 6,
+         "label": "KLM",
+         "tone": "ice"
+        },
+        {
+         "x": 0.4,
+         "y": 0,
+         "label": "PAN AM",
+         "tone": "yellow"
+        }
+       ]
+      }
+     },
+     {
+      "on": "Pan",
+      "pre": "Pan Am:",
+      "head": "STILL ON",
+      "hi": "THE RUNWAY",
+      "hi_tone": "red"
+     },
+     {
+      "on": "calls",
+      "head": "CALLS",
+      "hi": "OVERLAP",
+      "hi_tone": "red",
+      "flash": true
+     },
+     {
+      "on": "engineer",
+      "pre": "Flight engineer:",
+      "head": "\"IS HE NOT",
+      "hi": "CLEAR, THEN?\"",
+      "pop": "?"
+     },
+     {
+      "on": "captain:",
+      "pre": "Captain:",
+      "head": "\"OH, YES.\"",
+      "tone": "yellow"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "Thirteen seconds later, KLM tries to lift off. Too late. The two jumbo jets collide.",
+   "claim_ids": [
+    "c10",
+    "c11"
+   ],
+   "reveal": true,
+   "visual": {
+    "kind": "world",
+    "sky": "overcast",
+    "transition": "cut",
+    "ground": {
+     "y": 0.6,
+     "material": "grass"
+    },
+    "props": [
+     {
+      "type": "runway",
+      "at": [
+       0.0,
+       0.6
+      ],
+      "to": [
+       1.0,
+       0.6
+      ]
+     }
+    ],
+    "vehicles": [
+     {
+      "type": "jumbo",
+      "x": [
+       0.15,
+       0.52
+      ],
+      "y": [
+       0.59,
+       0.565
+      ],
+      "tilt": [
+       0,
+       -8
+      ],
+      "when": [
+       0,
+       3.0
+      ],
+      "ease": "in",
+      "scale": 0.28,
+      "facing": "right",
+      "color": "#1f8fd8",
+      "lights": true
+     },
+     {
+      "type": "jumbo",
+      "x": 0.64,
+      "y": 0.59,
+      "scale": 0.28,
+      "facing": "left",
+      "color": "#eef2f6",
+      "lights": true
+     }
+    ],
+    "fx": [
+     {
+      "type": "fog",
+      "intensity": 0.6
+     },
+     {
+      "type": "explosion",
+      "at": [
+       0.6,
+       0.56
+      ],
+      "start": 3.0
+     },
+     {
+      "type": "fire",
+      "at": [
+       0.6,
+       0.58
+      ],
+      "start": 3.1
+     },
+     {
+      "type": "smoke",
+      "at": [
+       0.6,
+       0.55
+      ],
+      "start": 3.2
+     },
+     {
+      "type": "shake",
+      "start": 3.0,
+      "end": 3.8
+     }
+    ],
+    "hud": [
+     {
+      "label": "IMPACT IN",
+      "from": 13,
+      "to": 0,
+      "unit": "s",
+      "pos": "tr",
+      "when": [
+       0,
+       3.0
+      ],
+      "alert": true
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.45,
+      "y": 0.58,
+      "zoom": 1.3
+     },
+     "to": {
+      "x": 0.58,
+      "y": 0.57,
+      "zoom": 1.7
+     }
+    }
+   }
+  },
+  {
+   "id": "s9",
+   "narration": "All two hundred forty-eight on KLM die. On Pan Am, three hundred thirty-five die. Sixty-one survive.",
+   "claim_ids": [
+    "c12"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "navy",
+    "tag": "583 lives",
+    "beats": [
+     {
+      "pre": "KLM",
+      "head": "248",
+      "hi": "NO SURVIVORS",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "icons",
+       "icon": "person",
+       "n": 248,
+       "filled": 0,
+       "lost": 248
+      }
+     },
+     {
+      "on": "three",
+      "pre": "Pan Am",
+      "head": "335",
+      "hi": "DIED",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "icons",
+       "icon": "person",
+       "n": 396,
+       "filled": 0,
+       "lost": 335
+      }
+     },
+     {
+      "on": "Sixty-one",
+      "head": "61",
+      "hi": "SURVIVED",
+      "hi_tone": "green",
+      "sub": "near the front of Pan Am",
+      "graphic": {
+       "type": "icons",
+       "icon": "person",
+       "n": 396,
+       "filled": 61,
+       "lost": 335
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "s10",
+   "narration": "Investigators blame the KLM captain, the airline's chief flying instructor. He took off without clearance.",
+   "claim_ids": [
+    "c13"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "dark",
+    "tag": "Why?",
+    "transition": "whip",
+    "beats": [
+     {
+      "head": "WHO WAS",
+      "hi": "TO BLAME?",
+      "hi_tone": "white",
+      "graphic": {
+       "type": "cards",
+       "items": [
+        {
+         "label": "Fog",
+         "text": "tower blind"
+        },
+        {
+         "label": "Radio",
+         "text": "calls overlap"
+        },
+        {
+         "label": "KLM captain",
+         "text": "no clearance"
+        }
+       ],
+       "question": "Cause?"
+      }
+     },
+     {
+      "on": "captain,",
+      "head": "THE KLM",
+      "hi": "CAPTAIN",
+      "graphic": {
+       "type": "cards",
+       "items": [
+        {
+         "label": "Fog",
+         "text": "tower blind"
+        },
+        {
+         "label": "Radio",
+         "text": "calls overlap"
+        },
+        {
+         "label": "KLM captain",
+         "text": "no clearance"
+        }
+       ],
+       "pick": 2
+      }
+     },
+     {
+      "on": "chief",
+      "head": "CHIEF FLYING",
+      "hi": "INSTRUCTOR"
+     },
+     {
+      "on": "without",
+      "head": "NO",
+      "hi": "CLEARANCE",
+      "hi_tone": "red"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s11",
+   "narration": "After Tenerife, radio phrases get stricter, and crews are trained to speak up. Fog, crossed calls, one word. That is how",
+   "claim_ids": [
+    "c14",
+    "c1"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "navy",
+    "tag": "Legacy",
+    "beats": [
+     {
+      "head": "STRICTER",
+      "hi": "RADIO WORDS",
+      "graphic": {
+       "type": "timeline",
+       "items": [
+        {
+         "date": "1977",
+         "label": "Tenerife",
+         "tone": "red"
+        },
+        {
+         "date": "After",
+         "label": "standard phrases"
+        }
+       ]
+      }
+     },
+     {
+      "on": "crews",
+      "head": "CREWS",
+      "hi": "SPEAK UP",
+      "tone": "white",
+      "graphic": {
+       "type": "timeline",
+       "items": [
+        {
+         "date": "1977",
+         "label": "Tenerife",
+         "tone": "red"
+        },
+        {
+         "date": "After",
+         "label": "standard phrases"
+        },
+        {
+         "date": "Today",
+         "label": "crews speak up",
+         "tone": "green"
+        }
+       ]
+      }
+     },
+     {
+      "on": "Fog,",
+      "head": "FOG · RADIO",
+      "hi": "ONE WORD",
+      "bg": "fog",
+      "graphic": null
+     }
+    ]
+   }
+  }
+ ]
+}

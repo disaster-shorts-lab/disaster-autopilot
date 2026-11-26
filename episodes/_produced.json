@@ -96,6 +96,17 @@
    "style": "cutaway",
    "status": "scheduled",
    "note": "Elegido por Luis el 26-11-2026; revisado en vista previa local (0 errores, 0 avisos). Programado en Buffer (Instagram, TikTok, YouTube) para el 26-11-2026 a las 18:59 de Madrid."
+  },
+  {
+   "id": "2026-11-26-tenerife-01-en",
+   "case": "Tenerife airport disaster – KLM 4805 / Pan Am 1736 (1977)",
+   "pillar": "air",
+   "part": 1,
+   "parts": 1,
+   "style": "infographic",
+   "hook": "contradiction",
+   "status": "queued",
+   "note": "Producción de las 17:46 del 26-11-2026; caso elegido por Luis en directo (segundo vídeo del día, para las 00:00). Fuentes: FAA Lessons Learned, informe final español (SKYbrary), Wikipedia. Vista previa local: 0 errores, 0 avisos, movimiento PASA (60,9%). 220 palabras, bucle."
   }
  ],
  "series_pending": []
