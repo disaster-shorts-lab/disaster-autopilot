@@ -1,4 +1,4 @@
-"""Vista previa barata de un episodio, sin voz ni render completo: 2 fotogramas por escena en una hoja de contacto.
+"""Vista previa barata de un episodio, sin voz ni render completo: hoja anotada (un fotograma por titular) y revisión automática.
 
 Uso: python -m cutaway.engine.preview episodes/<id>.json [--out out/preview/<id>]
 Sirve para revisar composición (personajes en el suelo, cámara, rótulos) antes de gastar minutos de Actions.
@@ -25,20 +25,22 @@ def main(argv=None) -> int:
     out = (Path(a.out) if a.out else ROOT / "out" / "preview" / Path(a.episode).stem).resolve()
     out.mkdir(parents=True, exist_ok=True)
     ws = words(narration_text(ep))
+    from . import photos
+    photos.fetch(ep)   # en local normalmente no hay red: marco de muestra
     tl = timeline.build(ep, timeline.proportional(ws, len(ws) / 3.0), 30)
     props = {"fps": 30, "width": 1080, "height": 1920, "total_frames": tl["total_frames"], "captions": ep.get("captions", True), "captionsStyle": ep.get("captions_style", "chunk"), "captionsPosition": ep.get("captions_position", "bottom"), "loop": bool(ep.get("loop")),
              "title": {"text": ep["title"], "part": ep.get("part") if (ep.get("parts") or 1) > 1 else None} if ep.get("title_card", ep.get("style") != "infographic") else None, "characters": {c["id"]: c for c in ep["characters"]}, "motionBlur": ep.get("motion_blur", True), "scenes": tl["scenes"], "header": ep.get("header")}
     (out / "props.json").write_text(json.dumps(props), encoding="utf-8")
-    frames = []
-    for s in tl["scenes"]:
-        frames += [s["start"] + int(s["frames"] * 0.3), s["start"] + int(s["frames"] * 0.85)]
-    for f in out.glob("f*.jpg"):
-        f.unlink()
-    subprocess.run(["node", "tools/stills.mjs", str(out / "props.json"), str(out), ",".join(map(str, frames))], cwd=RENDER, check=True, timeout=1800)
-    cols = 6
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", "1", "-pattern_type", "glob", "-i", str(out / "f*.jpg"),
-                    "-vf", f"scale=270:-1,tile={cols}x{(len(frames) + cols - 1) // cols}", "-frames:v", "1", str(out / "sheet.jpg")], check=True)
+    from . import review   # hoja anotada (un fotograma por titular con la frase que suena) + comprobaciones automáticas
+    rep = review.run(ep, tl, out / "props.json", out, RENDER)
     print(out / "sheet.jpg")
+    for e in rep["errors"]:
+        print("ERROR  ", e)
+    for w in rep["warnings"]:
+        print("AVISO  ", w)
+    print(f"Revisión: {rep['frames']} fotogramas · {len(rep['errors'])} errores · {len(rep['warnings'])} avisos (revisa sheet.jpg: imagen y frase deben cuadrar)")
+    if rep["errors"]:
+        return 1
     if a.motion:   # vídeo de 270x480 (rápido) y control de movimiento con los umbrales de los Shorts virales
         cmd = ["npx", "remotion", "render", "src/index.ts", "Episode", str(out / "proxy.mp4"), f"--props={out / 'props.json'}", "--scale=0.25", "--log=error"]
         import os

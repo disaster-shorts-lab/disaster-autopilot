@@ -364,7 +364,9 @@
   "burst",
   "flow",
   "lens",
-  "cockpit"
+  "cockpit",
+  "globe",
+  "photo"
  ],
  "info_backgrounds": [
   "navy",

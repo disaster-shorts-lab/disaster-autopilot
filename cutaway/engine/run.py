@@ -30,7 +30,8 @@ RENDER = ROOT / "cutaway" / "render"
 FPS = 30
 STYLE = ("Gripping short-form documentary narrator in American English telling a real disaster or survival story: "
          "warm, expressive voice with a lively melodic range, brisk but unhurried pace of about 180 words per minute, short natural pauses between sentences, "
-         "questions sound like questions, tension without sensationalism.")
+         "questions sound like questions, tension without sensationalism. Lean on the key number or name in each sentence, "
+         "let the last words of a revelation land, and sound genuinely surprised at the twist.")
 TARGET_WPS = 3.0      # punto medio pedido por Luis (24-11-2026) entre 2,0 (v1) y 3,6 (Shorts de referencia)
 MAX_TEMPO = 1.25      # nunca acelerar más que esto (suena natural hasta ~1,25 con atempo)
 MIN_TEMPO = 0.9       # ni frenar más que esto
@@ -159,6 +160,15 @@ def produce(ep_path: Path, out: Path, voice_mode: str = "auto", do_render: bool 
     log.log("voice_done", engine=engine)
     voice_wav = tighten(voice_raw, len(words(narration_text(ep))), out / "voice.wav", log) if engine != "silence" else voice_raw
     timed, method = word_times(ep, voice_wav, log)
+    from . import acting   # pausas antes de revelaciones y ritmo por escena, sobre la voz ya alineada
+    if engine != "silence" and acting.needed(ep):
+        voice_wav, timed = acting.perform(ep, voice_wav, timed, out / "voice_acted.wav")
+        log.log("voice_acted", duration_s=round(timed[-1][1], 2))
+    from . import photos   # fotos reales (dominio público / CC) que pida el episodio
+    got = photos.fetch(ep, log); need = sum(1 for _ in photos._graphics(ep))
+    log.log("photos", available=got, requested=need)
+    if got < need:   # nunca publicar el marco de muestra: mejor fallar antes de gastar el render
+        raise RuntimeError(f"faltan {need - got} foto(s) reales: revisa url/licencia en el episodio (run.log.jsonl: photo_error)")
     tl = timeline.build(ep, timed, FPS)
     log.log("timeline", method=method, duration_s=round(tl["duration_s"], 2), cuts=[round(c, 2) for c in tl["cuts_s"]])
 

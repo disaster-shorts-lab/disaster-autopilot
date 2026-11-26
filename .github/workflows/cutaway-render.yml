@@ -92,7 +92,7 @@ jobs:
             ID=$(basename "$EP" .json)
             echo "::group::$ID"
             python -m cutaway.engine.run "$EP" --voice "${{ inputs.voice || 'auto' }}" --out "/tmp/pub/$ID" || echo "::warning::$ID no pasó el control técnico (ver manifest.json)"
-            rm -f /tmp/pub/$ID/voice.wav /tmp/pub/$ID/music.wav
+            rm -f /tmp/pub/$ID/voice.wav /tmp/pub/$ID/music.wav /tmp/pub/$ID/voice_acted.wav
             echo "::endgroup::"
           done
 

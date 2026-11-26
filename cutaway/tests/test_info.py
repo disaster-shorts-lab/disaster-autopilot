@@ -108,3 +108,22 @@ def test_learn_groups_by_feature():
     perf = {"videos": [{"id": "2026-11-26-united-232-01-en", "stats": {"youtube": {"avg_view_pct": 71.0}}}]}
     rep = learn.report(perf)
     assert rep["videos"] == 1 and rep["by"]["style"][0]["value"] == "infographic"
+
+
+def test_globe_photo_acting_and_tools():
+    import datetime as dt
+    from cutaway.engine import acting, anniversary, review
+    demo = json.loads((ROOT / "cutaway" / "tests" / "fixtures" / "info_demo_globe.json").read_text())
+    assert validate(demo) == []
+    assert acting.needed(demo)
+    bad = copy.deepcopy(demo); bad["scenes"][1]["visual"]["beats"][0]["graphic"]["url"] = "https://example.com/a.jpg"
+    assert any("url" in e for e in validate(bad))
+    bad = copy.deepcopy(demo); bad["scenes"][1]["visual"]["beats"][0]["graphic"]["license"] = "all rights reserved"
+    assert any("license" in e for e in validate(bad))
+    bad = copy.deepcopy(demo); bad["scenes"][0]["pace"] = "turbo"
+    assert any("pace" in e for e in validate(bad))
+    assert {296, 1989, 232, 37000, 184} <= review.spoken_numbers("two hundred ninety-six, nineteen eighty-nine, two thirty-two, "
+                                                                  "thirty-seven thousand, one hundred eighty-four")
+    assert review.shown_numbers({"head": "DC-10", "hi": "4,000 M"}) == {4000}
+    up = anniversary.upcoming([{"case": "X", "status": "pending", "date": "1990-11-27"}], dt.date(2026, 11, 26), 5)
+    assert up and up[0]["in_days"] == 1 and up[0]["years"] == 36 and up[0]["priority"]

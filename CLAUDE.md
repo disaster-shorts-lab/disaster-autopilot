@@ -14,6 +14,16 @@ Responde a Luis en español. Proyecto: Shorts verticales en inglés sobre desast
 - Publicación a las **19:00** y a las **00:00** de Madrid (1 PM y 6 PM en la costa este). Producciones automáticas a las 17:46 y 22:46;
   al decir Luis «publica», el vídeo se programa en Buffer (mode `later`) para su hora. Del 14 al 28-3-2027 todo una hora antes.
 
+## Antes de escribir y antes de renderizar (26-11-2026)
+- **Aniversarios primero:** `python -m cutaway.engine.anniversary` — si un caso pending/drafted cumple años HOY o en los próximos 2 días (★),
+  va antes que pillar_rotation, y el guion lo dice («Thirty-seven years ago today…»). Los casos nuevos del backlog llevan `date`.
+- **Revisión visual:** `python -m cutaway.engine.preview` deja `sheet.jpg` con un fotograma por titular y la frase que suena debajo, y
+  `review.json`. Mirar cada fotograma contra su frase; los errores bloquean y los avisos (cifras que no se oyen, texto al borde,
+  fotograma vacío) se corrigen o se justifican antes del render.
+- **Voz que actúa:** marcar `reveal: true` en la escena de la gran revelación (pausa + ritmo lento), `pace: "fast"` en la tensión y
+  `pause` en el beat de un dato que debe caer solo. **Zoom desde el espacio** (`globe`) para presentar el lugar y **foto real** (`photo`,
+  solo dominio público o CC con crédito) para el «así está hoy» cuando exista.
+
 ## Partes (norma de Luis, 25-11-2026)
 - Cada caso es **un vídeo de 1 parte**. Solo si la historia es excepcional, **como mucho 2 partes**; nunca 3.
 - Un caso de 2 partes cuenta como **un solo vídeo** del día: la misma producción hace y renderiza las dos partes, y al publicar

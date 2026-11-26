@@ -1,5 +1,6 @@
-import React, { useMemo } from "react";
-import { geoGraticule10, geoMercator, geoPath } from "d3-geo";
+import React, { useEffect, useMemo, useState } from "react";
+import { continueRender, delayRender, staticFile } from "remotion";
+import { geoGraticule10, geoMercator, geoOrthographic, geoPath } from "d3-geo";
 import { feature } from "topojson-client";
 import { getLength, getPointAtLength, getTangentAtLength } from "@remotion/paths";
 import countries50 from "world-atlas/countries-50m.json";
@@ -683,13 +684,58 @@ const CockpitG: React.FC<GP> = ({ g, bt, t, uid }) => {
   </g>;
 };
 
+/** Zoom desde el espacio: el globo gira hasta el lugar y la cámara baja en picado hasta verlo de cerca (recurso viral de los
+ *  explicativos de mapas). Encadenado con un beat `map` del mismo sitio (o una escena con transición morph) parece un solo plano. */
+const GlobeG: React.FC<GP> = ({ g, bt, t, uid }) => {
+  const T = Number(g.seconds ?? 3.2); const to: [number, number] = [Number(g.lon), Number(g.lat)];
+  const from = (g.from ?? [to[0] - 70, Math.max(-50, Math.min(50, to[1] - 15))]) as [number, number];
+  const r = EASE.inOut(clamp(bt / (T * 0.6))); const z = EASE.in(clamp((bt - T * 0.45) / (T * 0.55)));
+  const lon = from[0] + (to[0] - from[0]) * r, lat = from[1] + (to[1] - from[1]) * r;
+  const R0 = 400, R = R0 * Math.pow(Number(g.zoom ?? 9), z); const cx = SW / 2, cy = 1000;
+  const proj = geoOrthographic().rotate([-lon, -lat]).translate([cx, cy]).scale(R).clipAngle(90);
+  const path = geoPath(proj); const pin = proj(to);
+  const hl = new Set(((g.highlight ?? []) as string[]).map((x) => x.toLowerCase()));
+  return <g>
+    <defs><radialGradient id={`${uid}-gl`} cx="0.42" cy="0.38" r="0.7"><stop offset="0" stopColor="#2a7a96" /><stop offset="1" stopColor="#0c2b36" /></radialGradient>
+      <radialGradient id={`${uid}-at`}><stop offset="0.86" stopColor="#7fd3ff" stopOpacity="0.35" /><stop offset="1" stopColor="#7fd3ff" stopOpacity="0" /></radialGradient></defs>
+    {z < 0.6 ? <circle cx={cx} cy={cy} r={R * 1.08} fill={`url(#${uid}-at)`} opacity={1 - z / 0.6} /> : null}
+    <path d={path({ type: "Sphere" } as never) ?? ""} fill={`url(#${uid}-gl)`} />
+    <path d={path(geoGraticule10()) ?? ""} fill="none" stroke="#3f8fa8" strokeOpacity={0.25} strokeWidth={1.2} />
+    {COUNTRIES.map((f, i) => { const on = hl.has(String(f.properties?.name ?? "").toLowerCase());
+      return <path key={i} d={path(f) ?? ""} fill={on ? FILL[g.tone as string] ?? "#f2d02b" : "#6b7a5c"} stroke="#111" strokeOpacity={0.5} strokeWidth={1} />; })}
+    {pin && r > 0.6 ? (() => { const k = EASE.out(clamp((bt - T * 0.6) / 0.4)); const ring = (t % 1.4) / 1.4;
+      return <g transform={`translate(${pin[0]},${pin[1]})`} opacity={k}>
+        <circle r={16 + ring * 60} fill="none" stroke="#ffcf3a" strokeWidth={5 * (1 - ring)} opacity={1 - ring} />
+        <circle r={15 * k} fill="#ffcf3a" stroke="#000" strokeWidth={4} />
+        {g.label ? <text y={-34} textAnchor="middle" style={FONT} fontSize={44} fill="#fff" stroke="#000" strokeWidth={8} paintOrder="stroke">{String(g.label).toUpperCase()}</text> : null}
+      </g>; })() : null}
+  </g>;
+};
+
+/** Foto real al final («así está hoy»): solo dominio público o licencia libre, con su crédito siempre visible.
+ *  El render de Actions la descarga a public/photos/ (cutaway/engine/photos.py); sin descarga (vista previa) sale un marco de muestra. */
+const PhotoG: React.FC<GP> = ({ g, bt, t }) => {
+  const file = g.file as string | undefined; const src = file ? staticFile(`photos/${file}`) : null;
+  const [handle] = useState(() => (src ? delayRender(`foto ${file}`) : null));
+  useEffect(() => { if (!src || handle === null) return; const im = new Image(); im.onload = im.onerror = () => continueRender(handle); im.src = src; }, [src, handle]);
+  const k = EASE.out(clamp(bt / 0.5)); const zoom = 1.04 + 0.08 * clamp(bt / 6); const W = 900, H = 640, x = (SW - W) / 2, y = 660;
+  return <g opacity={k} transform={`translate(${SW / 2},${y + H / 2}) rotate(${-2 + 1.5 * (1 - k) + 0.4 * Math.sin(t)}) scale(${0.92 + 0.08 * k}) translate(${-SW / 2},${-(y + H / 2)})`}>
+    <rect x={x - 18} y={y - 18} width={W + 36} height={H + 110} rx={10} fill="#f4f1ea" />
+    <clipPath id={`ph-${file ?? "x"}`}><rect x={x} y={y} width={W} height={H} /></clipPath>
+    {src ? <image href={src} x={x - W * (zoom - 1) / 2} y={y - H * (zoom - 1) / 2} width={W * zoom} height={H * zoom} preserveAspectRatio="xMidYMid slice" clipPath={`url(#ph-${file})`} />
+      : <g><rect x={x} y={y} width={W} height={H} fill="#2b3038" /><text x={SW / 2} y={y + H / 2} textAnchor="middle" style={FONT} fontSize={40} fill="#9aa6b2">REAL PHOTO</text></g>}
+    {g.caption ? <text x={SW / 2} y={y + H + 62} textAnchor="middle" style={FONT} fontSize={40} fill="#22262c">{String(g.caption).toUpperCase()}</text> : null}
+    <text x={x + W - 14} y={y + H - 14} textAnchor="end" fontFamily="Montserrat" fontWeight={700} fontSize={20} fill="#fff" stroke="#000" strokeWidth={4} paintOrder="stroke">{`${g.credit ?? ""} · ${g.license ?? ""}`}</text>
+  </g>;
+};
+
 const GRAPHICS: Record<string, React.FC<GP>> = {
-  cockpit: CockpitG, descent: DescentG, scale_stack: ScaleStackG, thermo: ThermoG, burst: BurstG, flow: FlowG, lens: LensG,
+  photo: PhotoG, globe: GlobeG, cockpit: CockpitG, descent: DescentG, scale_stack: ScaleStackG, thermo: ThermoG, burst: BurstG, flow: FlowG, lens: LensG,
   chart: ChartG, chapter: ChapterG, radar: RadarG, bars: BarsG, clock: ClockG, calendar: CalendarG, cards: CardsG,
   vehicle: VehicleG, map: MapG, icons: IconsG, counter: CounterG, versus: VersusG, timeline: TimelineG, section: SectionG,
 };
 export const INFO_GRAPHICS = Object.keys(GRAPHICS);
-// para el test de sincronía con spec.json: case "vehicle": case "map": case "icons": case "counter": case "versus": case "timeline": case "section": case "chapter": case "radar": case "bars": case "clock": case "calendar": case "cards": case "chart": case "descent": case "scale_stack": case "thermo": case "burst": case "flow": case "lens": case "cockpit":
+// para el test de sincronía con spec.json: case "vehicle": case "map": case "icons": case "counter": case "versus": case "timeline": case "section": case "chapter": case "radar": case "bars": case "clock": case "calendar": case "cards": case "chart": case "descent": case "scale_stack": case "thermo": case "burst": case "flow": case "lens": case "cockpit": case "globe": case "photo":
 
 const asList = (g: InfoGraphic | InfoGraphic[] | null | undefined): G[] => (g ? (Array.isArray(g) ? g : [g]) : []) as G[];
 

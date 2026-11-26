@@ -345,6 +345,19 @@ def _info_graphic(g: dict, where: str, errs: list[str]) -> None:
         for k in ("pick",):
             if k in g and not (isinstance(g[k], int) and 0 <= g[k] < len(its)):
                 errs.append(f"{where}.pick: índice de una tarjeta")
+    elif t == "globe":
+        if not (isinstance(g.get("lon"), (int, float)) and isinstance(g.get("lat"), (int, float)) and -180 <= g["lon"] <= 180 and -90 <= g["lat"] <= 90):
+            errs.append(f"{where}: globe necesita lon y lat del lugar")
+        if not 1 <= float(g.get("zoom", 9)) <= 40:
+            errs.append(f"{where}.zoom entre 1 y 40")
+    elif t == "photo":
+        from .photos import host_ok, license_ok
+        if not host_ok(str(g.get("url", ""))):
+            errs.append(f"{where}.url: solo https de fuentes con licencia clara (Wikimedia Commons, NASA, NOAA, NTSB, LOC, DVIDS, .mil/.gov de EE. UU.)")
+        if not license_ok(g.get("license", "")):
+            errs.append(f"{where}.license: Public domain, CC0, CC BY o CC BY-SA (comprobada en la página de la foto)")
+        if not str(g.get("credit", "")).strip():
+            errs.append(f"{where}.credit obligatorio (autor/organismo tal como lo pide la licencia)")
     elif t == "cockpit":
         if g.get("view", "sky") not in ("sky", "night", "storm", "sea", "ground") or len(g.get("alarms") or []) > 3 \
                 or not all(isinstance(x, (int, float)) and 0 <= x <= 1 for x in (g.get("throttles") or [0])):
@@ -406,6 +419,8 @@ def _info(v: dict, narration: str, where: str, errs: list[str]) -> None:
         for f in ("tone", "hi_tone", "note_tone"):
             if f in b and b[f] not in SPEC["info_tones"]:
                 errs.append(f"{w}.{f} '{b[f]}' no existe ({', '.join(SPEC['info_tones'])})")
+        if "pause" in b and not (isinstance(b["pause"], (int, float)) and 0 <= b["pause"] <= 0.8):
+            errs.append(f"{w}.pause: segundos entre 0 y 0,8")
         if b.get("pop") not in (None, "?", "!", "?!"):
             errs.append(f"{w}.pop: ?, ! o ?!")
         if "bg" in b and b["bg"] not in SPEC["info_backgrounds"]:
@@ -458,6 +473,13 @@ def validate(ep: dict) -> list[str]:
     if str(ep["episode_id"])[:10] >= "2026-11-26" and int(ep.get("parts") or 1) > 2:
         errs.append("parts: como mucho 2 partes por caso (norma de 25-11-2026)")
     _hook(ep, errs)
+    for i, sc in enumerate(ep["scenes"]):   # voz que actúa (acting.py)
+        if "pause_before" in sc and not (isinstance(sc["pause_before"], (int, float)) and 0 <= sc["pause_before"] <= 0.8):
+            errs.append(f"scenes[{i}].pause_before: segundos entre 0 y 0,8")
+        if sc.get("pace") not in (None, "fast", "slow"):
+            errs.append(f"scenes[{i}].pace: fast o slow")
+        if sc.get("reveal") not in (None, True, False):
+            errs.append(f"scenes[{i}].reveal: true o false")
     if ep.get("loop") not in (None, True, False):
         errs.append("loop: true o false")
     if ep.get("captions_position", "bottom") not in ("bottom", "top"):

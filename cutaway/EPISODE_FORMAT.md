@@ -377,3 +377,21 @@ se mueve un poco: ningún plano queda quieto.
 `episodes/_performance.json` guarda las cifras de cada vídeo publicado por red (views, views_48h, avg_view_pct, likes, comments, shares,
 measured_at). `python -m cutaway.engine.learn` las cruza con estilo, gancho, pilar, duración, bucle y subtítulos y dice qué funciona mejor.
 Fuente preferente: YouTube Studio vía vidIQ conectado con la cuenta de Mayday Atlas; si no, lo que Luis pase de cada red.
+
+
+## Revisión, zoom desde el espacio, voz que actúa, fotos reales y aniversarios (26-11-2026)
+- **Revisión visual automática** (`preview` la hace siempre): `sheet.jpg` = un fotograma por titular (infografía) o cada ~2,5 s, con la
+  frase que suena debajo; `review.json` = errores (fotograma que no se renderiza) y avisos: cifra del titular que no se oye ni está en los
+  claims de la escena (se ignoran modelos tipo DC-10), texto pegado al borde, fotograma casi vacío, titular repetido.
+- **`globe`**: `{lon, lat, label, zoom (9), seconds (3,2), from?: [lon, lat], highlight?: [países], tone?}` — el globo gira hasta el
+  lugar y baja en picado. Encadenar con un beat `map` del mismo sitio o con una escena `transition: "morph"`.
+- **Voz que actúa** (se aplica a la voz real ya alineada; los tiempos de subtítulos y titulares se recalculan):
+  escena `pause_before` (0–0,8 s), `pace: fast|slow` (×1,12 / ×0,9), `reveal: true` (= pausa 0,45 s + slow); beat `pause` (0–0,8 s) antes
+  de su palabra `on`. Además el estilo de voz pide apoyar la cifra o el nombre clave de cada frase y sonar sorprendido en el giro.
+- **`photo`**: `{url (https), license (Public domain | CC0 | CC BY… | CC BY-SA…), credit, caption?}` — foto real del lugar o de los restos
+  hoy, con zoom lento y el crédito siempre visible. Solo Wikimedia Commons o agencias públicas de EE. UU. (NASA, NOAA, NTSB, LOC, DVIDS,
+  .mil/.gov); comprobar la licencia en la página de la foto. El render de Actions la descarga; si no puede, el render falla antes de
+  empezar (nunca sale el marco de muestra). En la vista previa local sale un marco «REAL PHOTO».
+- **Aniversarios**: `date` (AAAA-MM-DD del suceso) en `_backlog.json`; `python -m cutaway.engine.anniversary [días]` lista los próximos
+  (★ = hoy o en ≤2 días: va primero).
+- Demo (no se produce): `cutaway/tests/fixtures/info_demo_globe.json`.
