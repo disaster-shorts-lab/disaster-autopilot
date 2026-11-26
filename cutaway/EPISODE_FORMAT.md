@@ -265,7 +265,7 @@ el titular ya cuenta la historia. `characters` puede ser `[]`.
     draw (false = ya dibujada), seconds, icon: plane|dot|none}], labels: [{lon, lat, text}], highlight: [países], zoom?, focus?}`.
     Solo fronteras de países (no hay estados/provincias): para lugares dentro de un país, usar puntos y etiquetas. Rutas solo si
     están documentadas; si no, puntos.
-  - `icons`: `{icon: person|plane|engine|ship|house|drop|square|train|car, n (1–400), filled, lost, tone, label}` — fracciones
+  - `icons`: `{icon: person|plane|engine|ship|house|drop|square|train|car|can|spoon|glass|cookie, n (1–400), filled, lost, tone, label}` — fracciones
     («7/7 survived», «0/3 systems») y escalas (n grande = cuadrícula, p. ej. 296 personas). `lost` = últimos n en rojo con aspa.
   - `counter`: `{from, to, unit, decimals, tone, seconds}` — cifra que cuenta (velocidades, caudales, metros).
   - `versus`: `{a_label, a, b_label, b, b_tone, reveal}` — creencia/rumor frente a lo que pasó; con `reveal: true` aparece `b`
@@ -413,3 +413,4 @@ Fuente preferente: YouTube Studio vía vidIQ conectado con la cuenta de Mayday A
 ## Sonido y emotes (Luis, 26-11-2026)
 - Nada suena sin una causa visible: los rótulos no suenan, el ambiente de cueva no gotea y el motor de un vehículo suena solo durante su `when`.
 - El emote `sad` son tres puntos sobre la cabeza (antes era una gota que caía y parecía agua salida de la nada).
+- Raciones, repartos o cantidades pequeñas (comida, agua, oxígeno) en una historia de corte transversal: escena `kind: "info"` con iconos (`can`, `spoon`, `glass` medio lleno, `cookie` media) en vez de rótulos encima de los personajes; cambia la toma y varía el estilo (Luis, 26-11-2026).

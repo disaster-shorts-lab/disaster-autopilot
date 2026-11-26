@@ -1,7 +1,7 @@
 import React from "react";
 import { staticFile } from "remotion";
 import { noise2D } from "@remotion/noise";
-import { Figure, POSES, isCyclic } from "./Figure";
+import { Figure, POSES, isCyclic, skeleton, L as FIG_L } from "./Figure";
 import { Prop } from "./Props";
 import { Debris } from "./Physics";
 import { TEX, texUrl } from "./Textures";
@@ -189,6 +189,12 @@ const Clouds: React.FC<{ W: number; top: number; t: number; dark: boolean; uid: 
 );
 
 /** Multitudes: un actor con crowd: n se convierte en n personas separadas `spread` (fracción del ancho), con fase y tamaño algo distintos. */
+/** Altura real de la coronilla (px sobre los pies) según la postura: emotes y nombres van justo encima de la cabeza. */
+function headTop(pose: string, t: number, sc: number): number {
+  const f = POSES[pose] ?? POSES.stand; const k = skeleton(f(0, t));
+  return Math.max(60, -(k.head[1] - FIG_L.head)) * sc;
+}
+
 function withCrowds(v: WorldVisual): WorldVisual {
   if (!(v.actors ?? []).some((a) => (a.crowd ?? 1) > 1)) return v;
   const actors = (v.actors ?? []).flatMap((a, ai) => {
@@ -201,6 +207,7 @@ function withCrowds(v: WorldVisual): WorldVisual {
       if (a.at) c.at = [a.at[0] + off, a.at[1]] as Pt;
       if (a.path) c.path = a.path.map((q) => [q[0] + off, q[1]] as Pt);
       if (a.appear !== undefined) c.appear = a.appear + k * (a.stagger ?? 0);
+      if (k !== Math.floor((n - 1) / 2)) { c.emote = undefined; c.say = undefined; }   // una reacción por grupo, no una fila de iconos
       return c;
     });
   });
@@ -644,7 +651,7 @@ export const World: React.FC<{ v: WorldVisual; t: number; dur: number; uid: stri
           const ch = chars[a.character]; const txt = typeof a.label === "string" ? a.label : ch?.label ?? a.character;
           const prone = PRONE.has(a.pose); const z = 1 / zoom;
           const ag = AGE_SCALE[ch?.age ?? "adult"];
-          return <g key={`l${i}`} transform={`translate(${s.x},${s.y - (prone ? 120 : 260) * (a.scale ?? 1) * ag}) scale(${z})`}>
+          return <g key={`l${i}`} transform={`translate(${s.x},${s.y - (prone ? 120 * (a.scale ?? 1) * ag : headTop(a.pose, 0, (a.scale ?? 1) * ag * 0.92) + 30)}) scale(${z})`}>
             <text x={0} y={0} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={38} fill="#fff" stroke="#000" strokeWidth={9} paintOrder="stroke">{txt.toUpperCase()}</text>
           </g>;
         })}
@@ -668,12 +675,12 @@ export const World: React.FC<{ v: WorldVisual; t: number; dur: number; uid: stri
           const e = a.emote!.find((q) => t >= q.at && t <= q.at + (q.dur ?? 1.8)); if (!e) return null;
           const lt = t - e.at; const k = EASE.out(clamp(lt / 0.2)) * clamp((e.at + (e.dur ?? 1.8) - t) / 0.2);
           const ch = chars[a.character]; const ag = AGE_SCALE[ch?.age ?? "adult"]; const prone = PRONE.has(a.pose); const z = 1 / zoom;
-          const hy = s.y - (prone ? 110 : 250) * (a.scale ?? 1) * ag; const hx = s.x; const ty = e.type;
+          const hy = s.y - (prone ? 110 * (a.scale ?? 1) * ag : headTop(a.pose, t, (a.scale ?? 1) * ag * 0.92) + 20); const hx = s.x; const ty = e.type;
           const bounce = -12 * Math.abs(Math.sin(lt * 6)) * (ty === "alarm" || ty === "question" ? 1 : 0);
           return <g key={`em${i}`} transform={`translate(${hx},${hy - 40 + bounce}) scale(${z * k})`}>
             {ty === "alarm" ? <text textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={110} fill="#ff3b30" stroke="#fff" strokeWidth={10} paintOrder="stroke">!</text> : null}
             {ty === "question" ? <text textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={100} fill="#ffcf3a" stroke="#000" strokeWidth={9} paintOrder="stroke">?</text> : null}
-            {ty === "fear" ? [0, 1, 2].map((j) => <path key={j} d="M 0 -18 Q 12 0 0 10 Q -12 0 0 -18 Z" fill="#8fd0ff" stroke="#fff" strokeWidth={3} transform={`translate(${50 + j * 14},${-20 + ((lt * 60 + j * 25) % 70)}) scale(1.1)`} opacity={1 - ((lt * 60 + j * 25) % 70) / 70} />) : null}
+            {ty === "fear" ? [-1, 0, 1].map((j) => <line key={j} x1={j * 26} y1={-6} x2={j * 42} y2={-40 + Math.abs(j) * 10} stroke="#fff" strokeWidth={7} strokeLinecap="round" transform={`translate(${3 * Math.sin(lt * 38 + j)},0)`} />) : null}
             {ty === "cold" ? [0, 1, 2, 3].map((j) => <path key={j} d={`M ${-70 + j * 46} -20 l 10 -14 l 10 14 l 10 -14`} fill="none" stroke="#a9dcff" strokeWidth={6} strokeLinecap="round" transform={`translate(${4 * Math.sin(lt * 40 + j)},0)`} />) : null}
             {ty === "hot" ? [0, 1, 2].map((j) => <path key={j} d="M 0 0 q 14 -20 0 -40 q -14 -20 0 -40" fill="none" stroke="#ff8a5a" strokeWidth={7} strokeLinecap="round" transform={`translate(${-36 + j * 36},${-((lt * 40 + j * 15) % 40)})`} opacity={0.8} />) : null}
             {ty === "idea" ? <g><circle cy={-50} r={36} fill="#ffe14d" stroke="#000" strokeWidth={5} /><rect x={-16} y={-18} width={32} height={22} rx={4} fill="#9aa6b2" stroke="#000" strokeWidth={4} />

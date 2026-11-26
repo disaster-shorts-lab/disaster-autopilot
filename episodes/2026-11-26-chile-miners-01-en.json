@@ -324,8 +324,8 @@
       "pose": "run",
       "on_tunnel": 0,
       "progress": [
-       0.62,
-       0.42
+       0.8,
+       0.52
       ],
       "crowd": 4,
       "stagger": 0.2,
@@ -343,24 +343,13 @@
       "pose": "cover",
       "on_tunnel": 0,
       "at": [
-       0.45,
+       0.56,
        0
       ],
       "appear": 2.6
      }
     ],
     "fx": [
-     {
-      "type": "debris",
-      "at": [
-       0.3,
-       0.43
-      ],
-      "start": 1.6,
-      "count": 26,
-      "radius": 0.08,
-      "material": "rock_tan"
-     },
      {
       "type": "shake",
       "start": 1.6,
@@ -383,20 +372,21 @@
      {
       "text": "AUG 5, 2010",
       "at": [
-       0.5,
+       0.62,
        0.45
       ],
       "side": "up",
       "color": "#ffd23a",
-      "start": 0.3
+      "start": 0.3,
+      "end": 2.4
      },
      {
       "text": "WAY OUT SEALED",
       "at": [
-       0.4,
-       0.55
+       0.29,
+       0.45
       ],
-      "side": "down",
+      "side": "up",
       "color": "#ff3b30",
       "start": 2.6
      }
@@ -406,20 +396,120 @@
       "type": "rumble",
       "start": 1.4,
       "end": 3.6
+     },
+     {
+      "type": "rubble",
+      "start": 1.6
      }
     ],
     "camera": {
      "from": {
-      "x": 0.48,
-      "y": 0.52,
-      "zoom": 2.2
+      "x": 0.46,
+      "y": 0.51,
+      "zoom": 2.0
      },
      "to": {
-      "x": 0.4,
-      "y": 0.52,
-      "zoom": 2.3
+      "x": 0.38,
+      "y": 0.51,
+      "zoom": 2.1
      }
-    }
+    },
+    "props": [
+     {
+      "type": "boulder",
+      "at": [
+       0.25,
+       0.45600000000000007
+      ],
+      "scale": 1.15,
+      "rotate": 0,
+      "appear": 1.55,
+      "anim": {
+       "dy": 0.1,
+       "start": 1.55,
+       "end": 1.9,
+       "ease": "in"
+      },
+      "color": "#6f5d48"
+     },
+     {
+      "type": "boulder",
+      "at": [
+       0.33,
+       0.45600000000000007
+      ],
+      "scale": 1.2,
+      "rotate": 8,
+      "appear": 1.7,
+      "anim": {
+       "dy": 0.1,
+       "start": 1.7,
+       "end": 2.05,
+       "ease": "in"
+      },
+      "color": "#5d4e3d"
+     },
+     {
+      "type": "boulder",
+      "at": [
+       0.29,
+       0.41000000000000003
+      ],
+      "scale": 1.0,
+      "rotate": -12,
+      "appear": 1.85,
+      "anim": {
+       "dy": 0.1,
+       "start": 1.85,
+       "end": 2.2,
+       "ease": "in"
+      },
+      "color": "#7a6750"
+     },
+     {
+      "type": "boulder",
+      "at": [
+       0.22,
+       0.41000000000000003
+      ],
+      "scale": 0.9,
+      "rotate": 20,
+      "appear": 2.0,
+      "anim": {
+       "dy": 0.1,
+       "start": 2.0,
+       "end": 2.35,
+       "ease": "in"
+      },
+      "color": "#665542"
+     },
+     {
+      "type": "boulder",
+      "at": [
+       0.36,
+       0.41000000000000003
+      ],
+      "scale": 0.95,
+      "rotate": -6,
+      "appear": 2.1,
+      "anim": {
+       "dy": 0.1,
+       "start": 2.1,
+       "end": 2.45,
+       "ease": "in"
+      },
+      "color": "#5a4a3a"
+     },
+     {
+      "type": "rubble",
+      "at": [
+       0.42,
+       0.556
+      ],
+      "scale": 0.8,
+      "appear": 2.2
+     }
+    ]
    }
   },
   {
@@ -429,138 +519,78 @@
     "c3",
     "c4"
    ],
-   "pace": "fast",
    "visual": {
-    "kind": "world",
-    "sky": "none",
-    "ground": {
-     "y": 0.0,
-     "material": "rock_tan"
-    },
-    "tunnels": [
+    "kind": "info",
+    "bg": "dark",
+    "transition": "zoom",
+    "beats": [
      {
-      "points": [
-       [
-        -0.05,
-        0.55
-       ],
-       [
-        0.5,
-        0.55
-       ],
-       [
-        1.05,
-        0.55
-       ]
-      ],
-      "width": 250
-     }
-    ],
-    "supports": true,
-    "actors": [
-     {
-      "character": "miners",
-      "pose": "sit",
-      "on_tunnel": 0,
-      "at": [
-       0.6,
-       0
-      ],
-      "crowd": 10,
-      "spread": 0.03,
-      "emote": [
-       {
-        "type": "sad",
-        "at": 2.5,
-        "dur": 2.5
-       }
-      ]
+      "pre": "SHIFT LEADER",
+      "head": "LUIS URZÚA",
+      "hi": "TAKES CHARGE",
+      "graphic": {
+       "type": "icons",
+       "icon": "person",
+       "n": 33,
+       "filled": 33,
+       "label": "33 men to feed"
+      }
      },
      {
-      "character": "urzua",
-      "pose": "point",
-      "on_tunnel": 0,
-      "at": [
-       0.42,
-       0
-      ],
-      "label": "Luis Urzúa",
-      "lamp": true,
-      "facing": "right"
-     }
-    ],
-    "props": [
-     {
-      "type": "crate",
-      "at": [
-       0.47,
-       0.6
-      ],
-      "scale": 0.6
-     }
-    ],
-    "fx": [
-     {
-      "type": "spotlight",
-      "at": [
-       0.5,
-       0.53
-      ],
-      "radius": 0.18,
-      "intensity": 1.0
+      "on": "Two spoonfuls",
+      "head": "2 SPOONS",
+      "hi": "OF TUNA",
+      "graphic": {
+       "type": "icons",
+       "icon": "spoon",
+       "n": 2,
+       "filled": 2,
+       "tone": "yellow",
+       "label": "per man"
+      }
      },
      {
-      "type": "darkness",
-      "intensity": 0.7
+      "on": "half a glass",
+      "head": "HALF A GLASS",
+      "hi": "OF MILK",
+      "graphic": {
+       "type": "icons",
+       "icon": "glass",
+       "n": 1,
+       "filled": 1,
+       "tone": "ice",
+       "label": "per man"
+      }
      },
      {
-      "type": "heat"
-     }
-    ],
-    "callouts": [
-     {
-      "text": "2 SPOONS OF TUNA",
-      "at": [
-       0.47,
-       0.58
-      ],
-      "side": "up",
-      "color": "#ffd23a",
-      "start": 2.0,
-      "end": 4.7
+      "on": "half a cookie",
+      "head": "HALF",
+      "hi": "A COOKIE",
+      "graphic": {
+       "type": "icons",
+       "icon": "cookie",
+       "n": 1,
+       "filled": 1,
+       "tone": "yellow",
+       "label": "per man"
+      }
      },
      {
-      "text": "EVERY 48 HOURS",
-      "at": [
-       0.6,
-       0.55
-      ],
-      "side": "down",
-      "color": "#ffd23a",
-      "start": 5.0
+      "on": "every forty-eight",
+      "head": "EVERY",
+      "hi": "48 HOURS",
+      "hi_tone": "red",
+      "shake": true,
+      "graphic": {
+       "type": "counter",
+       "from": 0,
+       "to": 48,
+       "unit": "h",
+       "tone": "red",
+       "seconds": 1.2
+      }
      }
-    ],
-    "hud": [
-     {
-      "label": "DAY",
-      "from": 1,
-      "to": 17,
-      "unit": "",
-      "pos": "tr"
-     }
-    ],
-    "camera": {
-     "from": {
-      "x": 0.5,
-      "y": 0.54,
-      "zoom": 2.2
-     },
-     "to": {
-      "x": 0.56,
-      "y": 0.54,
-      "zoom": 2.0
-     }
-    }
+    ]
    }
   },
   {

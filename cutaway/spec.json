@@ -396,7 +396,11 @@
   "drop",
   "square",
   "train",
-  "car"
+  "car",
+  "can",
+  "spoon",
+  "glass",
+  "cookie"
  ],
  "info_motions": [
   "still",

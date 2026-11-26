@@ -132,6 +132,10 @@ const ICON: Record<string, (c: string) => React.ReactNode> = {
   house: (c) => <path fill={c} d="M 50 10 L 92 46 L 82 46 L 82 92 L 18 92 L 18 46 L 8 46 Z" />,
   drop: (c) => <path fill={c} d="M 50 6 C 50 6 18 46 18 64 A 32 32 0 0 0 82 64 C 82 46 50 6 50 6 Z" />,
   square: (c) => <rect x={8} y={8} width={84} height={84} rx={14} fill={c} />,
+  can: (c) => <g fill={c}><ellipse cx={50} cy={30} rx={38} ry={12} /><path d="M 12 30 L 12 72 A 38 12 0 0 0 88 72 L 88 30 A 38 12 0 0 1 12 30 Z" /><path d="M 12 46 L 88 46 L 88 56 L 12 56 Z" fill="#000" opacity={0.25} /></g>,
+  spoon: (c) => <g fill={c}><ellipse cx={50} cy={26} rx={18} ry={22} /><rect x={45} y={44} width={10} height={50} rx={5} /></g>,
+  glass: (c) => <g><path d="M 22 8 L 78 8 L 70 94 L 30 94 Z" fill="none" stroke={c} strokeWidth={7} strokeLinejoin="round" /><path d="M 26 52 L 74 52 L 70 90 L 30 90 Z" fill={c} /></g>,
+  cookie: (c) => <g><path d="M 50 8 A 42 42 0 0 0 50 92 Z" fill={c} /><path d="M 50 8 A 42 42 0 0 1 50 92" fill="none" stroke={c} strokeWidth={5} strokeDasharray="8 8" opacity={0.6} /><circle cx={34} cy={36} r={5} fill="#000" opacity={0.35} /><circle cx={30} cy={62} r={6} fill="#000" opacity={0.35} /><circle cx={42} cy={76} r={4} fill="#000" opacity={0.35} /></g>,
   train: (c) => <path fill={c} d="M 14 20 Q 14 8 26 8 L 74 8 Q 86 8 86 20 L 86 78 L 14 78 Z M 22 86 L 34 78 L 42 78 L 30 94 Z M 78 86 L 66 78 L 58 78 L 70 94 Z" />,
   car: (c) => <path fill={c} d="M 6 64 L 6 50 L 22 46 L 34 28 L 70 28 L 82 46 L 94 50 L 94 64 Z M 26 64 A 10 10 0 1 0 26.1 64 Z M 74 64 A 10 10 0 1 0 74.1 64 Z" />,
 };
@@ -347,7 +351,7 @@ const IconsG: React.FC<GP> = ({ g, prev, bt, rt, t }) => {
   const pf = prev && prev.type === "icons" && prev.n === g.n ? (prev.filled ?? prev.n) : 0;
   const cols = n <= 10 ? n : Math.min(20, Math.ceil(Math.sqrt(n * 1.25)));
   const rows = Math.ceil(n / cols);
-  const cell = Math.min(n <= 3 ? 250 : n <= 6 ? 190 : n <= 10 ? 150 : 120, 900 / cols, 640 / rows);
+  const cell = Math.min(n <= 2 ? 400 : n <= 3 ? 250 : n <= 6 ? 190 : n <= 10 ? 150 : 120, 900 / cols, 640 / rows);
   const W = cols * cell, H = rows * cell;
   const x0 = SW / 2 - W / 2, y0 = (g.y ?? 0.58) * SH - H / 2;
   const fillNow = pf + (filled - pf) * EASE.inOut(clamp(bt / Math.max(0.6, Math.min(1.6, 0.12 * Math.abs(filled - pf) + 0.4))));
