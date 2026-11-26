@@ -1,0 +1,55 @@
+{
+ "note": "Cifras por vídeo publicado y red (26-11-2026). Fuente preferente: YouTube Studio (vía vidIQ con la cuenta de Mayday Atlas) y TikTok/Instagram. Campos por red: views, views_48h, avg_view_pct (retención media %), likes, comments, shares, measured_at. La tarea diaria las actualiza y python -m cutaway.engine.learn dice qué estilo, gancho, pilar y duración funcionan mejor.",
+ "videos": [
+  {
+   "id": "2026-11-25-tham-luang-cave-01-en",
+   "published_at": null,
+   "links": {
+    "instagram": "https://www.instagram.com/reel/DgKJYbVhT6Q/",
+    "tiktok": "https://tiktok.com/@mayday.atlas/video/7712029698745797927"
+   },
+   "stats": {}
+  },
+  {
+   "id": "2026-11-25-aloha-243-01-en",
+   "published_at": null,
+   "links": {},
+   "stats": {}
+  },
+  {
+   "id": "2026-11-25-tham-luang-cave-02-en",
+   "published_at": null,
+   "links": {
+    "instagram": "https://www.instagram.com/reel/DgKIuhEgwlP/",
+    "tiktok": "https://tiktok.com/@mayday.atlas/video/7712028210350935335",
+    "youtube": "https://www.youtube.com/shorts/x8vGnLlMqzs"
+   },
+   "stats": {}
+  },
+  {
+   "id": "2026-11-25-tham-luang-cave-03-en",
+   "published_at": null,
+   "links": {
+    "instagram": "https://www.instagram.com/reel/DgKd-kbhvcQ/",
+    "tiktok": "https://tiktok.com/@mayday.atlas/video/7712075960056679713"
+   },
+   "stats": {}
+  },
+  {
+   "id": "2026-11-25-titanic-01-en",
+   "published_at": null,
+   "links": {},
+   "stats": {}
+  },
+  {
+   "id": "2026-11-26-united-232-01-en",
+   "published_at": "2026-11-26T00:22+01:00",
+   "links": {
+    "youtube": "https://www.youtube.com/shorts/StiUL5HG1Ao",
+    "tiktok": "https://tiktok.com/@mayday.atlas/video/7712253405611265319",
+    "instagram": "https://www.instagram.com/reel/DgLsuiziqQ5/"
+   },
+   "stats": {}
+  }
+ ]
+}

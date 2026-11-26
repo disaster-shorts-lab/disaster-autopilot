@@ -363,7 +363,8 @@
   "thermo",
   "burst",
   "flow",
-  "lens"
+  "lens",
+  "cockpit"
  ],
  "info_backgrounds": [
   "navy",
@@ -373,7 +374,8 @@
   "ice",
   "dusk",
   "fog",
-  "paper"
+  "paper",
+  "storm"
  ],
  "info_tones": [
   "white",
@@ -428,5 +430,22 @@
   "white",
   "ice",
   "dark"
+ ],
+ "emotes": [
+  "alarm",
+  "question",
+  "fear",
+  "cold",
+  "hot",
+  "idea",
+  "sad",
+  "relief"
+ ],
+ "hook_types": [
+  "ending_first",
+  "question",
+  "number",
+  "contradiction",
+  "stakes"
  ]
 }

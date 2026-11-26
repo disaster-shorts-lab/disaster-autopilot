@@ -285,6 +285,38 @@ def scene_extras(buf: np.ndarray, v: dict, si: int, start: float, dur: float) ->
         else:
             x = render_sound(snd["type"], max(0.3, e - a), si * 97 + k)
         place(x if snd["type"] in Z.PRESETS or snd["type"] == "zzfx" else _fade(x), a, float(snd.get("gain", 1.0)) * 0.6, float(snd.get("pan", 0)))
+    if v.get("kind") == "info":   # sonido por gráfico (26-11-2026): cada animación suena como lo que es
+        for k, b in enumerate(v.get("beats") or []):
+            at = float(b.get("at", 0.0))
+            gs = b.get("graphic") if isinstance(b.get("graphic"), list) else ([b["graphic"]] if b.get("graphic") else [])
+            if b.get("bg") == "storm" or (k == 0 and v.get("bg") == "storm"):
+                place(_fade(render_sound("rain", min(dur - at, 6.0), si * 7 + k)), at, 0.35); place(render_sound("thunder", 2.5, si * 9 + k), at + 0.4, 0.5)
+            for j, g in enumerate(gs):
+                t = g.get("type"); sd = si * 101 + k * 7 + j
+                snd = lambda typ, a0, d, gain: place(_fade(render_sound(typ, max(0.3, d), sd)), at + a0, gain)
+                if t == "clock":
+                    snd("clock_tick", 0.2, float(g.get("seconds", 2.4)), 0.45)
+                elif t == "thermo":
+                    snd("hiss", 0.2, float(g.get("seconds", 1.8)), 0.3)
+                elif t == "burst":
+                    T = float(g.get("seconds", 2.2)); snd("rumble", 0.0, T * 0.8, 0.5); snd("crack", T * 0.5, 0.8, 0.6); snd("rubble", T * 0.75, 1.5, 0.6)
+                elif t == "descent":
+                    snd("rumble", 0.0, float(g.get("seconds", 3.0)), 0.3); snd("metal_creak", 0.1, float(g.get("seconds", 3.0)), 0.25)
+                elif t == "flow":
+                    snd("rushing_water", 0.0, 3.0, 0.3)
+                elif t == "cockpit":
+                    if g.get("alarms"):
+                        snd("master_caution", 0.15, 2.0, 0.45)
+                    if g.get("stall"):
+                        snd("stall_warning", 0.3, 2.0, 0.4)
+                elif t == "map":
+                    for i, bl in enumerate(g.get("blasts") or []):
+                        snd("explosion", 0.2 + float(bl.get("delay", i * 0.25)) + (0.6 if bl.get("drop") else 0.0), 1.8, 0.55)
+                    if g.get("arrows"):
+                        snd("whoosh", 0.15, 0.8, 0.35)
+                    if g.get("storms"):
+                        snd("wind", 0.0, 3.0, 0.35)
+        return
     if v.get("kind") != "world":
         return
     # 2) vehículos

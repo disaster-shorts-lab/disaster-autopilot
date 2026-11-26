@@ -88,3 +88,23 @@ def test_mine_demo_fixture_is_valid():
     assert any("scale_stack" in e for e in validate(bad))
     bad = copy.deepcopy(demo); bad["captions_position"] = "middle"
     assert any("captions_position" in e for e in validate(bad))
+
+
+def test_cockpit_demo_hook_loop_and_emotes():
+    demo = json.loads((ROOT / "cutaway" / "tests" / "fixtures" / "info_demo_cockpit.json").read_text())
+    assert validate(demo) == []
+    bad = copy.deepcopy(demo); bad["hook"] = {"type": "question"}
+    assert any("question" in e for e in validate(bad))
+    bad = copy.deepcopy(demo); bad["hook"] = {"type": "boring"}
+    assert any("hook.type" in e for e in validate(bad))
+    bad = copy.deepcopy(demo); bad["episode_id"] = "2026-11-28-x-01-en"; bad.pop("hook")
+    assert any("hook obligatorio" in e for e in validate(bad))
+    bad = copy.deepcopy(demo); bad["scenes"][3]["visual"]["actors"][0]["emote"][0]["type"] = "dance"
+    assert any("emote" in e for e in validate(bad))
+
+
+def test_learn_groups_by_feature():
+    from cutaway.engine import learn
+    perf = {"videos": [{"id": "2026-11-26-united-232-01-en", "stats": {"youtube": {"avg_view_pct": 71.0}}}]}
+    rep = learn.report(perf)
+    assert rep["videos"] == 1 and rep["by"]["style"][0]["value"] == "infographic"

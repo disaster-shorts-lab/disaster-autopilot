@@ -22,6 +22,16 @@ TARGETS = [  # (clave, nombre, operador, objetivo)
     ("composition_change_s", "cambio de composición cada s", "<=", 2.2),
     ("hard_cuts", "cortes secos", "<=", 2),
 ]
+# Infografía (25-11-2026): medido en los Shorts virales de referencia de este estilo (mapas y titulares sobre fondo fijo):
+# ~42 % de fotogramas con movimiento local, tramos quietos de hasta 4,5 s y composición nueva cada ~4 s. Objetivo: igualarlos o mejorarlos.
+TARGETS_INFO = [
+    ("any_moving_pct", "fotogramas con movimiento %", ">=", 45),
+    ("local_moving_pct", "movimiento propio (no cámara) %", ">=", 42),
+    ("dead_pct", "fotogramas muertos %", "<=", 55),
+    ("longest_dead_s", "tramo quieto más largo s", "<=", 3.0),
+    ("composition_change_s", "cambio de composición cada s", "<=", 4.5),
+    ("hard_cuts", "cortes secos", "<=", 2),
+]
 
 
 def _frames(path: str, w: int, h: int, fmt: str, ch: int):
@@ -91,9 +101,9 @@ def measure(path: str) -> dict:
             "hard_cuts": ev.count("cut")}
 
 
-def verdict(m: dict) -> list[tuple[str, float, str, float, bool]]:
+def verdict(m: dict, style: str = "cutaway") -> list[tuple[str, float, str, float, bool]]:
     out = []
-    for k, name, op, tgt in TARGETS:
+    for k, name, op, tgt in (TARGETS_INFO if style == "infographic" else TARGETS):
         v = m.get(k)
         if v is None:
             continue
@@ -102,10 +112,12 @@ def verdict(m: dict) -> list[tuple[str, float, str, float, bool]]:
 
 
 def main(argv=None) -> int:
-    path = (argv or sys.argv[1:])[0]
+    args = argv or sys.argv[1:]
+    path = args[0]
+    style = args[1] if len(args) > 1 else "cutaway"   # «infographic» usa los umbrales de su propio estilo
     m = measure(path)
     fails = 0
-    for name, v, op, tgt, ok in verdict(m):
+    for name, v, op, tgt, ok in verdict(m, style):
         fails += not ok
         print(f"{'PASA' if ok else 'FALLA'}  {name:34s} {v:7.2f}  (objetivo {op} {tgt})")
     print("RESULTADO:", "PASA" if not fails else f"{fails} fallo(s)")

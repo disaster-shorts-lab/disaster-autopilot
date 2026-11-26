@@ -134,6 +134,12 @@ const Scene: React.FC<{ s: SceneProps; p: EpisodeProps; first: boolean }> = ({ s
   return body;
 };
 
+const LOOP = 14;
+const LoopIn: React.FC<{ s: SceneProps; p: EpisodeProps }> = ({ s, p }) => {
+  const f = useCurrentFrame();
+  return <AbsoluteFill style={{ opacity: EASE.inOut(clamp(f / (LOOP - 2))) }}><SceneBody s={s} p={p} first /></AbsoluteFill>;
+};
+
 const Title: React.FC<{ text: string; part?: number; frames: number }> = ({ text, part, frames }) => {
   const f = useCurrentFrame();
   const a = EASE.out(clamp(f / 6)), out = clamp((frames - f) / 6);
@@ -180,6 +186,8 @@ export const Episode: React.FC<EpisodeProps> = (p) => {
           <Scene s={s} p={p} first={i === 0} />
         </Sequence>
       ))}
+      {p.loop && p.scenes.length > 1 ? (   // final en bucle: los últimos fotogramas se funden con el principio, así al repetirse no hay salto
+        <Sequence from={Math.max(0, p.total_frames - LOOP)} durationInFrames={LOOP} layout="none"><LoopIn s={p.scenes[0]} p={p} /></Sequence>) : null}
       <Grain />
       {p.title ? <Sequence from={0} durationInFrames={titleFrames}><Title text={p.title.text} part={p.title.part} frames={titleFrames} /></Sequence> : null}
       {p.captions ? <Captions scenes={p.scenes} mode={p.captionsStyle} pos={p.captionsPosition} /> : null}

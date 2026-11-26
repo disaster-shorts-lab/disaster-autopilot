@@ -650,6 +650,24 @@ export const World: React.FC<{ v: WorldVisual; t: number; dur: number; uid: stri
             {lines.map((x, j) => <text key={j} x={0} y={-bh / 2 + 52 + j * 46} textAnchor="middle" fontFamily="Montserrat" fontWeight={800} fontSize={38} fill="#111">{x}</text>)}
           </g>;
         })}
+        {actors.filter((x) => x.s.visible && x.a.emote && x.a.emote.length).map(({ a, s, i }) => {   // reacciones: !, ?, sudor, frío, calor, idea, lágrima, alivio
+          const e = a.emote!.find((q) => t >= q.at && t <= q.at + (q.dur ?? 1.8)); if (!e) return null;
+          const lt = t - e.at; const k = EASE.out(clamp(lt / 0.2)) * clamp((e.at + (e.dur ?? 1.8) - t) / 0.2);
+          const ch = chars[a.character]; const ag = AGE_SCALE[ch?.age ?? "adult"]; const prone = PRONE.has(a.pose); const z = 1 / zoom;
+          const hy = s.y - (prone ? 110 : 250) * (a.scale ?? 1) * ag; const hx = s.x; const ty = e.type;
+          const bounce = -12 * Math.abs(Math.sin(lt * 6)) * (ty === "alarm" || ty === "question" ? 1 : 0);
+          return <g key={`em${i}`} transform={`translate(${hx},${hy - 40 + bounce}) scale(${z * k})`}>
+            {ty === "alarm" ? <text textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={110} fill="#ff3b30" stroke="#fff" strokeWidth={10} paintOrder="stroke">!</text> : null}
+            {ty === "question" ? <text textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={100} fill="#ffcf3a" stroke="#000" strokeWidth={9} paintOrder="stroke">?</text> : null}
+            {ty === "fear" ? [0, 1, 2].map((j) => <path key={j} d="M 0 -18 Q 12 0 0 10 Q -12 0 0 -18 Z" fill="#8fd0ff" stroke="#fff" strokeWidth={3} transform={`translate(${50 + j * 14},${-20 + ((lt * 60 + j * 25) % 70)}) scale(1.1)`} opacity={1 - ((lt * 60 + j * 25) % 70) / 70} />) : null}
+            {ty === "cold" ? [0, 1, 2, 3].map((j) => <path key={j} d={`M ${-70 + j * 46} -20 l 10 -14 l 10 14 l 10 -14`} fill="none" stroke="#a9dcff" strokeWidth={6} strokeLinecap="round" transform={`translate(${4 * Math.sin(lt * 40 + j)},0)`} />) : null}
+            {ty === "hot" ? [0, 1, 2].map((j) => <path key={j} d="M 0 0 q 14 -20 0 -40 q -14 -20 0 -40" fill="none" stroke="#ff8a5a" strokeWidth={7} strokeLinecap="round" transform={`translate(${-36 + j * 36},${-((lt * 40 + j * 15) % 40)})`} opacity={0.8} />) : null}
+            {ty === "idea" ? <g><circle cy={-50} r={36} fill="#ffe14d" stroke="#000" strokeWidth={5} /><rect x={-16} y={-18} width={32} height={22} rx={4} fill="#9aa6b2" stroke="#000" strokeWidth={4} />
+              {[...Array(6)].map((_, j) => <line key={j} x1={Math.cos(j * 1.05) * 50} y1={-50 + Math.sin(j * 1.05) * 50} x2={Math.cos(j * 1.05) * 70} y2={-50 + Math.sin(j * 1.05) * 70} stroke="#ffe14d" strokeWidth={6} opacity={0.5 + 0.5 * Math.sin(lt * 8)} />)}</g> : null}
+            {ty === "sad" ? <path d="M 30 40 Q 42 60 30 74 Q 18 60 30 40 Z" fill="#8fd0ff" stroke="#fff" strokeWidth={3} transform={`translate(0,${(lt * 50) % 60})`} /> : null}
+            {ty === "relief" ? [...Array(5)].map((_, j) => <path key={j} d="M 0 -14 L 4 -4 L 14 0 L 4 4 L 0 14 L -4 4 L -14 0 L -4 -4 Z" fill="#ffe14d" transform={`translate(${Math.cos(j * 1.26 + lt) * 70},${-30 + Math.sin(j * 1.26 + lt) * 40}) scale(${0.6 + 0.4 * Math.sin(lt * 6 + j)})`} />) : null}
+          </g>;
+        })}
         {v.life !== false ? <LifeWorld kind={sceneKind(v)} sky={sky} t={t} W={W} H={H} skyBottom={v.ground ? groundY : waterY ?? H} /> : null}
       </g>
       {v.life !== false ? <LifeFront kind={sceneKind(v)} t={t} SW={SW} SH={SH} camX={cx} zoom={zoom} uid={uid} night={night} /> : null}

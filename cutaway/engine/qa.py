@@ -36,7 +36,7 @@ def _frozen(path: Path) -> list[float]:
     return [float(x) for x in re.findall(r"freeze_duration: ([\d.]+)", r.stderr)]
 
 
-def check(path: Path, expected_s: float | None, voice_engine: str, alignment: str) -> dict:
+def check(path: Path, expected_s: float | None, voice_engine: str, alignment: str, style: str = "cutaway") -> dict:
     info = _probe(path)
     v = next((s for s in info["streams"] if s["codec_type"] == "video"), None)
     a = next((s for s in info["streams"] if s["codec_type"] == "audio"), None)
@@ -69,7 +69,7 @@ def check(path: Path, expected_s: float | None, voice_engine: str, alignment: st
     try:   # control de movimiento (de momento avisa, no bloquea)
         from . import motion_qa
         motion = motion_qa.measure(str(path))
-        for name, v, op, tgt, ok in motion_qa.verdict(motion):
+        for name, v, op, tgt, ok in motion_qa.verdict(motion, style):
             if not ok:
                 warnings.append(f"movimiento: {name} = {v} (objetivo {op} {tgt})")
     except Exception as err:  # noqa: BLE001

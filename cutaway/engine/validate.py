@@ -75,6 +75,9 @@ def _world(v: dict, where: str, chars: set[str], errs: list[str]) -> None:
     n_tun = len(v.get("tunnels") or [])
     for i, a in enumerate(v.get("actors") or []):
         w = f"{where}.actors[{i}]"
+        for j, q in enumerate(a.get("emote") or []):
+            if q.get("type") not in SPEC["emotes"] or not isinstance(q.get("at"), (int, float)):
+                errs.append(f"{w}.emote[{j}]: {{type ({', '.join(SPEC['emotes'])}), at (s), dur?}}")
         for j, q in enumerate(a.get("say") or []):   # bocadillos: frases con fuente o exclamaciones genéricas; nunca citas inventadas
             if not str(q.get("text", "")).strip() or len(str(q.get("text"))) > 40 or not isinstance(q.get("at"), (int, float)):
                 errs.append(f"{w}.say[{j}]: {{text ≤40 caracteres, at (s), dur?}}")
@@ -185,6 +188,53 @@ def _card(v: dict, where: str, errs: list[str]) -> None:
         errs.append(f"{where}: máximo 5 items")
 
 
+NUM_WORDS = {"zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen",
+             "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty", "thirty", "forty", "fifty", "sixty",
+             "seventy", "eighty", "ninety", "hundred", "thousand", "million", "billion", "half", "first", "last", "only"}
+HOOK_TYPES = ("ending_first", "question", "number", "contradiction", "stakes")
+
+
+def _hook(ep: dict, errs: list[str]) -> None:
+    """Gancho de los 3 primeros segundos (26-11-2026): obligatorio desde los episodios del 27-11-2026.
+    ending_first = el desenlace primero («7 of 7 survived») · question = pregunta imposible · number = cifra que impacta ·
+    contradiction = dos hechos que chocan («…but she told no one») · stakes = lo que está en juego y el reloj."""
+    h = ep.get("hook")
+    date = str(ep.get("episode_id", ""))[:10]
+    if h is None:
+        if date >= "2026-11-27":
+            errs.append(f"hook obligatorio: {{type: {'|'.join(HOOK_TYPES)}}} (ver «Ganchos» en EPISODE_FORMAT.md)")
+        return
+    t = h.get("type") if isinstance(h, dict) else None
+    if t not in HOOK_TYPES:
+        errs.append(f"hook.type '{t}' no existe ({', '.join(HOOK_TYPES)})")
+        return
+    s1 = ep["scenes"][0] if ep.get("scenes") else {}
+    nar = str(s1.get("narration", ""))
+    first = re.split(r"(?<=[.?!])\s+", nar.strip())[0] if nar.strip() else ""
+    ws = [_norm(w) for w in words(nar)]
+    n_first = len(words(first))
+    if n_first > 14:
+        errs.append(f"hook: la primera frase tiene {n_first} palabras (máximo 14: el gancho tiene que oírse en ~3 s)")
+    if len(ws) > 22:
+        errs.append(f"hook: la escena 1 tiene {len(ws)} palabras (máximo 22)")
+    has_num = any(w in NUM_WORDS or any(ch.isdigit() for ch in w) for w in [_norm(x) for x in words(first)])
+    if t == "question" and not first.endswith("?"):
+        errs.append("hook question: la primera frase debe ser una pregunta (terminar en ?)")
+    if t in ("number", "stakes") and not has_num:
+        errs.append(f"hook {t}: la primera frase necesita una cifra")
+    if t == "contradiction" and not ({"but", "yet", "except", "still", "never", "nobody", "no"} & set(ws)):
+        errs.append("hook contradiction: la escena 1 necesita el choque (but / yet / never / nobody…)")
+    if t == "ending_first":
+        last = set((ep["scenes"][-1] or {}).get("claim_ids") or [])
+        if not set(s1.get("claim_ids") or []) & (last | {c for s in ep["scenes"][-3:] for c in (s.get("claim_ids") or [])}):
+            errs.append("hook ending_first: la escena 1 debe adelantar un hecho del desenlace (comparte un claim con las últimas escenas)")
+    v = s1.get("visual") or {}
+    if v.get("kind") == "info":
+        b0 = (v.get("beats") or [{}])[0]
+        if b0.get("graphic") is None and not b0.get("pop") and not b0.get("flash"):
+            errs.append("hook: el primer beat necesita algo que se mueva ya en el fotograma 0 (graphic, pop o flash)")
+
+
 def _norm(w: str) -> str:
     return re.sub(r"[^a-z0-9]", "", w.lower())
 
@@ -233,7 +283,7 @@ def _info_graphic(g: dict, where: str, errs: list[str]) -> None:
             if len(r.get("coords") or []) < 2:
                 errs.append(f"{where}.routes[{i}] necesita al menos 2 coordenadas")
         ll = lambda q: isinstance(q, (list, tuple)) and len(q) == 2 and -180 <= q[0] <= 180 and -90 <= q[1] <= 90
-        for key in ("points", "blasts", "tokens"):
+        for key in ("points", "blasts", "tokens", "storms"):
             for i, p in enumerate(g.get(key) or []):
                 if not ll([p.get("lon", 999), p.get("lat", 999)]):
                     errs.append(f"{where}.{key}[{i}] lon/lat fuera de rango")
@@ -295,6 +345,10 @@ def _info_graphic(g: dict, where: str, errs: list[str]) -> None:
         for k in ("pick",):
             if k in g and not (isinstance(g[k], int) and 0 <= g[k] < len(its)):
                 errs.append(f"{where}.pick: índice de una tarjeta")
+    elif t == "cockpit":
+        if g.get("view", "sky") not in ("sky", "night", "storm", "sea", "ground") or len(g.get("alarms") or []) > 3 \
+                or not all(isinstance(x, (int, float)) and 0 <= x <= 1 for x in (g.get("throttles") or [0])):
+            errs.append(f"{where}: cockpit {{view sky|night|storm|sea|ground, bank, pitch, alarms ≤3 (textos reales del avión), throttles 0–1, stall?, shake?}}")
     elif t == "descent":
         if not isinstance(g.get("to"), (int, float)) or g.get("object", "cage") not in ("cage", "diver", "sub"):
             errs.append(f"{where}: descent necesita to (número) y object cage|diver|sub")
@@ -403,6 +457,9 @@ def validate(ep: dict) -> list[str]:
     # Norma de Luis (25-11-2026): un vídeo = 1 parte; como mucho 2 si la historia lo merece de verdad.
     if str(ep["episode_id"])[:10] >= "2026-11-26" and int(ep.get("parts") or 1) > 2:
         errs.append("parts: como mucho 2 partes por caso (norma de 25-11-2026)")
+    _hook(ep, errs)
+    if ep.get("loop") not in (None, True, False):
+        errs.append("loop: true o false")
     if ep.get("captions_position", "bottom") not in ("bottom", "top"):
         errs.append("captions_position: bottom o top")
     if ep.get("captions_style", "chunk") not in ("chunk", "word"):

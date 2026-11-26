@@ -29,11 +29,11 @@ const SHADOW = "0 6px 22px rgba(0,0,0,.55), 0 2px 0 rgba(0,0,0,.35)";
 const COUNTRIES = (feature(countries50 as any, (countries50 as any).objects.countries) as any).features as any[];
 
 // --------------------------------------------------------------------------------- fondos
-export const INFO_BGS = ["navy", "slate", "night", "dark", "ice", "dusk", "fog", "paper"] as const;
+export const INFO_BGS = ["navy", "slate", "night", "dark", "ice", "dusk", "fog", "paper", "storm"] as const;
 const LIGHT = new Set(["paper", "ice"]);   // fondos claros: texto oscuro
 const BG: Record<string, [string, string]> = {
   navy: ["#132033", "#080d15"], slate: ["#a3aab3", "#5c636c"], night: ["#0d1119", "#05070b"],
-  dark: ["#1b1f25", "#0c0e11"], ice: ["#d9e3ec", "#9fb2c3"], dusk: ["#3a3550", "#14121d"], fog: ["#b9bec4", "#7d848c"], paper: ["#fbfaf7", "#ecebe6"],
+  dark: ["#1b1f25", "#0c0e11"], ice: ["#d9e3ec", "#9fb2c3"], dusk: ["#3a3550", "#14121d"], fog: ["#b9bec4", "#7d848c"], paper: ["#fbfaf7", "#ecebe6"], storm: ["#2a3038", "#111418"],
 };
 
 const Background: React.FC<{ bg: string; ground: boolean; t: number; uid: string }> = ({ bg, ground, t, uid }) => {
@@ -54,6 +54,9 @@ const Background: React.FC<{ bg: string; ground: boolean; t: number; uid: string
     {bg === "fog" ? [...Array(9)].map((_, i) => {   // bancos de niebla que pasan despacio (delante y detrás)
       const w = 700 + rand(i + 200) * 600; const x = ((rand(i + 201) * (SW + w) + t * (25 + rand(i + 202) * 35)) % (SW + w)) - w;
       return <ellipse key={`f${i}`} cx={x + w / 2} cy={300 + rand(i + 203) * 1300} rx={w / 2} ry={110 + rand(i + 204) * 120} fill="#e8ecef" opacity={0.18 + 0.12 * Math.sin(t * 0.4 + i)} />; }) : null}
+    {bg === "storm" ? <g>{[...Array(90)].map((_, i) => { const x = (rand(i + 400) * (SW + 300) + t * 220) % (SW + 300) - 150; const y = (rand(i + 401) * SH + t * (1400 + rand(i + 402) * 500)) % SH;
+        return <line key={`rn${i}`} x1={x} y1={y} x2={x - 22} y2={y + 70} stroke="#9fb3c8" strokeWidth={2.5} opacity={0.35} />; })}
+      {(() => { const c = t % 3.7; const on = c > 3.2 && (c < 3.28 || (c > 3.36 && c < 3.42)); return on ? <rect width={SW} height={SH} fill="#dfe8ff" opacity={0.45} /> : null; })()}</g> : null}
     {/* motas a contraluz: el plano nunca está muerto */}
     {[...Array(44)].map((_, i) => { const x = (rand(i + 40) * SW + t * (18 + rand(i + 41) * 30)) % SW; const y = (rand(i + 42) * SH - t * (10 + rand(i + 43) * 18) + SH * 9) % SH;
       return <circle key={`m${i}`} cx={x} cy={y} r={2 + rand(i + 44) * 4} fill="#fff" opacity={0.1 + 0.1 * Math.sin(t * 2 + i)} />; })}
@@ -93,7 +96,7 @@ const Headline: React.FC<{ b: InfoBeat; tag?: string; bt: number; out: number; l
       <div style={{ ...FONT, fontWeight: 800, fontSize: 30, color: "#111", background: "#ffcf3a", borderRadius: 40, padding: "8px 30px", letterSpacing: 2,
         transform: `scale(${0.85 + 0.15 * pill})`, boxShadow: "0 4px 16px rgba(0,0,0,.35)" }}>{tag.toUpperCase()}</div>
     </div> : null}
-    <div style={{ position: "absolute", top: 350, left: 40, right: 40, textAlign: "center" }}>
+    <div style={{ position: "absolute", top: 350, left: 40, right: 40, textAlign: "center", transform: `translateY(${4 * Math.sin(bt * 1.6)}px) scale(${1 + 0.012 * Math.sin(bt * 2.1)})` }}>
       {pre.map((s) => <Line key={`p${s}`} s={s} size={58} color={W0} q={q} i={i++} light={light} />)}
       {head.map((s) => <Line key={`h${s}`} s={s} size={pre.length ? 104 : 118} color={tn(b.tone, "w")} q={q} i={i++} light={light} />)}
       {hi.map((s) => <Line key={`x${s}`} s={s} size={112} color={tn(b.hi_tone, "y")} q={q} i={i++} light={light} />)}
@@ -295,11 +298,24 @@ const MapG: React.FC<GP> = ({ g, prev, bt, rt, t, uid }) => {
           <circle r={38} fill={c} stroke="#fff" strokeWidth={6} /><circle r={38} fill="none" stroke="#000" strokeOpacity={0.4} strokeWidth={2} />
           <text y={11} textAnchor="middle" style={FONT} fontSize={String(tk.text ?? "").length > 2 ? 22 : 30} fill="#fff">{String(tk.text ?? "").toUpperCase()}</text>
         </g>; })}
+      {((g.storms ?? []) as G[]).map((st, i) => { const p = proj([st.lon, st.lat]); if (!p) return null;   // ciclón visto desde arriba
+        const R = (st.size ?? 160) / z; const k = EASE.out(clamp((rt - 0.2 - i * 0.2) / 0.6)); const to = st.to ? proj(st.to as [number, number]) : null;
+        const u = to ? EASE.inOut(clamp(bt / (st.seconds ?? 4))) : 0; const x = p[0] + ((to?.[0] ?? p[0]) - p[0]) * u, y = p[1] + ((to?.[1] ?? p[1]) - p[1]) * u;
+        return <g key={`st${i}`} transform={`translate(${x},${y}) scale(${k}) rotate(${-t * 40})`} opacity={0.9}>
+          {[0, 1, 2, 3].map((j) => <path key={j} d={`M 0 0 C ${R * 0.3} ${-R * 0.2} ${R * 0.7} ${-R * 0.1} ${R} ${R * 0.35}`} fill="none" stroke="#eef3f7" strokeWidth={R * 0.22} strokeLinecap="round" opacity={0.55} transform={`rotate(${j * 90})`} />)}
+          <circle r={R * 0.5} fill="#eef3f7" opacity={0.35} /><circle r={R * 0.1} fill="#1b5566" />
+          {st.label ? <text y={R * 1.35} textAnchor="middle" style={FONT} fontSize={34 / Math.max(z, 0.5) * z} fill="#fff" stroke="#000" strokeWidth={6} paintOrder="stroke" transform={`rotate(${t * 40})`}>{String(st.label).toUpperCase()}</text> : null}
+        </g>; })}
       {((g.points ?? []) as G[]).map((pt, i) => {
         const p = proj([pt.lon, pt.lat]); if (!p) return null;
         const wasThere = prev && prev.type === "map" && ((prev.points ?? []) as G[]).some((o) => o.lon === pt.lon && o.lat === pt.lat);
         const T = wasThere ? 9 : bt - 0.2 - i * 0.25; const k = EASE.out(clamp(T / 0.35));
-        if (k <= 0) return null; const c = tone(pt.tone, "yellow"); const side = pt.side ?? "right";
+        if (k <= 0) return null; const c = tone(pt.tone, "yellow");
+        const sx = cx + ox + (p[0] - cx) * z; const est = String(pt.label ?? "").length * (pt.size ?? 34) * 0.72 + 30;   // posición real en pantalla
+        let side = pt.side ?? "right";
+        if (side === "right" && sx + est > SW - 40) side = sx - est > 40 ? "left" : "up";
+        if (side === "left" && sx - est < 40) side = sx + est < SW - 40 ? "right" : "up";
+        if ((side === "up" || side === "down") && (sx - est / 2 < 30 || sx + est / 2 > SW - 30)) side = sx < SW / 2 ? "right" : "left";
         const lx = side === "right" ? 22 : side === "left" ? -22 : 0, ly = side === "up" ? -26 : side === "down" ? 46 : 10;
         const ring = (T % 1.6) / 1.6;
         return <g key={`p${i}`} transform={`translate(${p[0]},${p[1]}) scale(${1 / z})`} opacity={k}>
@@ -313,7 +329,7 @@ const MapG: React.FC<GP> = ({ g, prev, bt, rt, t, uid }) => {
   </g>;
 };
 
-const IconsG: React.FC<GP> = ({ g, prev, bt, rt }) => {
+const IconsG: React.FC<GP> = ({ g, prev, bt, rt, t }) => {
   const n = Math.max(1, Math.min(400, g.n ?? 1));
   const filled = g.filled ?? n; const lost = g.lost ?? 0;
   const pf = prev && prev.type === "icons" && prev.n === g.n ? (prev.filled ?? prev.n) : 0;
@@ -328,10 +344,11 @@ const IconsG: React.FC<GP> = ({ g, prev, bt, rt }) => {
   return <g>{[...Array(n)].map((_, i) => {
     const appear = n > 40 ? clamp((rt - (i / n) * 1.2) / 0.12) : EASE.out(clamp((rt - i * 0.06) / 0.3));
     const on = i < fillNow; const isLost = lost > 0 && i >= n - lost && bt > 0.5;
-    const col = isLost ? "#ff5a4a" : on ? c : "#56606c";
-    return <g key={i} transform={`translate(${x0 + (i % cols) * cell + cell * 0.08},${y0 + Math.floor(i / cols) * cell + cell * 0.08}) scale(${(cell * 0.84 / 100) * appear})`} opacity={on || isLost ? 1 : 0.5}>
+    const col = isLost ? "#4a525c" : on ? c : "#56606c";   // perdido: se apaga en gris y lleva el aspa roja encima
+    const bob = n <= 40 ? 3 * Math.sin(t * 2.2 + i * 0.9) : 0; const breath = n <= 40 && on ? 1 + 0.03 * Math.sin(t * 3 + i) : 1;
+    return <g key={i} transform={`translate(${x0 + (i % cols) * cell + cell * 0.08},${y0 + Math.floor(i / cols) * cell + cell * 0.08 + bob}) scale(${(cell * 0.84 / 100) * appear * breath})`} opacity={on || isLost ? 1 : 0.5}>
       {icon(col)}
-      {isLost ? <path d="M 14 14 L 86 86 M 86 14 L 14 86" stroke="#ff5a4a" strokeWidth={10} strokeLinecap="round" opacity={clamp((bt - 0.5) / 0.3)} /> : null}
+      {isLost ? <path d="M 10 10 L 90 90 M 90 10 L 10 90" stroke="#ff3b30" strokeWidth={14} strokeLinecap="round" opacity={clamp((bt - 0.5) / 0.3)} /> : null}
     </g>;
   })}
     {g.label ? <text x={SW / 2} y={y0 + H + 70} textAnchor="middle" style={FONT} fontSize={40} fill="#fff" opacity={clamp((rt - 0.4) / 0.4)}>{String(g.label).toUpperCase()}</text> : null}
@@ -344,7 +361,7 @@ const CounterG: React.FC<GP> = ({ g, bt }) => {
   const s = v.toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec });
   const fs = Math.min(230, 1500 / Math.max(3, s.length));
   const y = (g.y ?? 0.55) * SH;
-  return <g transform={`translate(${SW / 2},${y}) scale(${0.85 + 0.15 * EASE.out(clamp(bt / 0.4))})`}>
+  return <g transform={`translate(${SW / 2},${y + 6 * Math.sin(bt * 2)}) scale(${(0.85 + 0.15 * EASE.out(clamp(bt / 0.4))) * (1 + 0.015 * Math.sin(bt * 4))})`}>
     <text textAnchor="middle" style={FONT} fontSize={fs} fill={tone(g.tone)} y={0}>{s}</text>
     {g.unit ? <text textAnchor="middle" style={FONT} fontSize={52} y={80} fill={tone(g.unit_tone, "yellow")}>{String(g.unit).toUpperCase()}</text> : null}
   </g>;
@@ -356,7 +373,7 @@ const VersusG: React.FC<GP> = ({ g, bt, rt }) => {
   const card = (y: number, h: number, fill: string, op: number) => <rect x={110} y={y} width={860} height={h} rx={26} fill={fill} opacity={op} />;
   const aw = wrap(String(g.a ?? "").toUpperCase(), 16), bw = wrap(String(g.b ?? "").toUpperCase(), 10);
   return <g>
-    <g opacity={a} transform={`translate(0,${(1 - a) * 40})`}>
+    <g opacity={a} transform={`translate(0,${(1 - a) * 40 + 5 * Math.sin(rt * 1.7)})`}>
       {card(690, 260, "#2a3340", 1)}
       <text x={SW / 2} y={746} textAnchor="middle" style={FONT} fontSize={28} fill="#9aa6b2">{String(g.a_label ?? "Rumor").toUpperCase()}</text>
       {aw.map((s, i) => <text key={i} x={SW / 2} y={826 + i * 68 - (aw.length - 1) * 20} textAnchor="middle" style={FONT} fontSize={62} fill="#fff" opacity={1 - 0.5 * strike}>{s}</text>)}
@@ -371,7 +388,7 @@ const VersusG: React.FC<GP> = ({ g, bt, rt }) => {
   </g>;
 };
 
-const TimelineG: React.FC<GP> = ({ g, prev, bt }) => {
+const TimelineG: React.FC<GP> = ({ g, prev, bt }) => {   // los puntos laten para que el plano no quede quieto
   const items = (g.items ?? []) as G[];
   const pc = prev && prev.type === "timeline" ? ((prev.items ?? []) as G[]).length : 0;
   const top = 700, gap = Math.min(170, 640 / Math.max(1, items.length - 1 || 1));
@@ -380,7 +397,7 @@ const TimelineG: React.FC<GP> = ({ g, prev, bt }) => {
     const c = tone(it.tone, "yellow");
     return <g key={i} opacity={k} transform={`translate(${(1 - k) * 50},0)`}>
       {i ? <line x1={190} y1={y - gap + 24} x2={190} y2={y - 24} stroke="#ffcf3a" strokeWidth={5} opacity={0.6} /> : null}
-      <circle cx={190} cy={y} r={17} fill={c} />
+      <circle cx={190} cy={y} r={17 + 3 * Math.sin(bt * 4 + i)} fill={c} /><circle cx={190} cy={y} r={17 + ((bt * 30 + i * 9) % 30)} fill="none" stroke={c} strokeWidth={3} opacity={1 - ((bt * 30 + i * 9) % 30) / 30} />
       <text x={240} y={y - 6} style={FONT} fontSize={46} fill={c}>{String(it.date ?? "").toUpperCase()}</text>
       <text x={240} y={y + 46} style={FONT} fontSize={40} fill="#fff">{String(it.label ?? "").toUpperCase()}</text>
     </g>;
@@ -496,7 +513,7 @@ const CardsG: React.FC<GP> = ({ g, prev, bt, rt }) => {
     <rect x={60} y={720} width={960} height={600} rx={24} fill="#6b4a2f" opacity={EASE.out(clamp(rt / 0.4))} />
     <rect x={60} y={720} width={960} height={600} rx={24} fill="none" stroke="#3d2a1a" strokeWidth={14} opacity={EASE.out(clamp(rt / 0.4))} />
     {items.map((it, i) => { const k = i < pc ? 1 : EASE.out(clamp((bt - 0.1 - (i - pc) * 0.45) / 0.35)); const x = x0 + i * (W + gap), y = 860;
-      const rot = (rand(i + 5) - 0.5) * 7; const picked = g.pick === i; const dropped = drop.has(i);
+      const rot = (rand(i + 5) - 0.5) * 7 + 1.5 * Math.sin(bt * 1.8 + i * 2); const picked = g.pick === i; const dropped = drop.has(i);
       return <g key={i} opacity={k * (dropped ? 0.55 : 1)} transform={`translate(${x + W / 2},${y + H / 2 - (1 - k) * 60}) rotate(${rot}) scale(${picked ? 1 + 0.05 * EASE.out(clamp(bt / 0.4)) : 1}) translate(${-W / 2},${-H / 2})`}>
         <rect width={W} height={H} rx={10} fill={picked ? "#fff3c4" : "#f3efe7"} stroke={picked ? "#ffcf3a" : "none"} strokeWidth={8} />
         <circle cx={W / 2} cy={22} r={13} fill="#d0392b" />
@@ -525,7 +542,7 @@ const ChartG: React.FC<GP> = ({ g, bt, rt }) => {
     <line x1={bx + 50} y1={by + 90} x2={bx + 50} y2={by + bh - 50} stroke="#2b2f36" strokeWidth={4} /><line x1={bx + 50} y1={by + bh - 50} x2={bx + bw - 40} y2={by + bh - 50} stroke="#2b2f36" strokeWidth={4} />
     {((g.labels ?? []) as string[]).map((l, i) => <text key={i} x={P[Math.min(i, n - 1)][0]} y={by + bh - 18} textAnchor="middle" style={FONT} fontSize={20} fill="#555">{String(l).toUpperCase()}</text>)}
     <path d={d} fill="none" stroke={c} strokeWidth={10} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={`${L * q} ${L + 10}`} />
-    {q > 0.02 && tip ? <circle cx={tip.x} cy={tip.y} r={12} fill={c} stroke="#fff" strokeWidth={4} /> : null}
+    {q > 0.02 && tip ? <><circle cx={tip.x} cy={tip.y} r={12 + 10 * ((bt * 1.2) % 1)} fill="none" stroke={c} strokeWidth={3} opacity={1 - ((bt * 1.2) % 1)} /><circle cx={tip.x} cy={tip.y} r={12} fill={c} stroke="#fff" strokeWidth={4} /></> : null}
   </g>;
 };
 
@@ -640,13 +657,39 @@ const LensG: React.FC<GP> = ({ g, bt, t, uid }) => {
   </g>;
 };
 
+/** Cabina por dentro: parabrisas con el horizonte (alabeo y cabeceo), panel de instrumentos, alarmas que parpadean y palancas de gases. */
+const CockpitG: React.FC<GP> = ({ g, bt, t, uid }) => {
+  const bank = Number(g.bank ?? 0) * EASE.inOut(clamp(bt / 1.2)) + 2 * Math.sin(t * 1.3); const pitch = Number(g.pitch ?? 0) * EASE.inOut(clamp(bt / 1.2));
+  const view = String(g.view ?? "sky"); const sky = view === "night" ? ["#0b1430", "#1d2a4a"] : view === "storm" ? ["#3a4048", "#59606a"] : ["#4f8fd6", "#a9d1f5"];
+  const ground = view === "night" ? "#0d1117" : view === "sea" ? "#1d4f78" : "#5b6b3a"; const shake = g.shake ? 6 * Math.sin(t * 50) : 0;
+  const alarms = ((g.alarms ?? []) as string[]); const blink = Math.floor(t * 3) % 2 === 0; const thr = ((g.throttles ?? [0.8, 0.8]) as number[]);
+  return <g transform={`translate(${shake},${shake * 0.5})`}>
+    <clipPath id={`${uid}-ws`}><path d="M 70 640 L 1010 640 L 960 1010 L 120 1010 Z" /></clipPath>
+    <g clipPath={`url(#${uid}-ws)`}><g transform={`translate(540,825) rotate(${-bank}) translate(0,${pitch * 8})`}>
+      <rect x={-1200} y={-1400} width={2400} height={1400} fill={sky[0]} /><rect x={-1200} y={-500} width={2400} height={500} fill={sky[1]} />
+      <rect x={-1200} y={0} width={2400} height={1400} fill={ground} />
+      {view === "storm" ? [...Array(30)].map((_, i) => <line key={i} x1={-500 + i * 40} y1={-300 + ((t * 900 + i * 47) % 600)} x2={-510 + i * 40} y2={-260 + ((t * 900 + i * 47) % 600)} stroke="#c9d6e2" strokeWidth={3} opacity={0.5} />) : null}
+    </g></g>
+    <path d="M 70 640 L 1010 640 L 960 1010 L 120 1010 Z" fill="none" stroke="#1b1f25" strokeWidth={26} strokeLinejoin="round" /><line x1={540} y1={640} x2={540} y2={1010} stroke="#1b1f25" strokeWidth={22} />
+    <rect x={40} y={1010} width={1000} height={470} rx={20} fill="#2b3038" />
+    {[0, 1, 2].map((i) => { const cx = 210 + i * 330, cy = 1150; return <g key={i}><circle cx={cx} cy={cy} r={95} fill="#101317" stroke="#555d68" strokeWidth={8} />
+      {i === 1 ? <g transform={`translate(${cx},${cy}) rotate(${-bank})`}><clipPath id={`${uid}-ai`}><circle r={86} /></clipPath><g clipPath={`url(#${uid}-ai)`}><rect x={-100} y={-100 + pitch * 3} width={200} height={100} fill="#4f8fd6" /><rect x={-100} y={pitch * 3} width={200} height={100} fill="#8a5a2b" /></g></g>
+        : <line x1={cx} y1={cy} x2={cx + 70 * Math.cos(t * (i ? 0.7 : -1.1) + i)} y2={cy + 70 * Math.sin(t * (i ? 0.7 : -1.1) + i)} stroke="#fff" strokeWidth={8} strokeLinecap="round" />}
+      <path d={`M ${cx - 30} ${cy} L ${cx + 30} ${cy}`} stroke="#ffcf3a" strokeWidth={6} /></g>; })}
+    {alarms.slice(0, 3).map((a, i) => <g key={i} transform={`translate(${130 + i * 290},1290)`}><rect width={250} height={70} rx={10} fill={blink ? (i === 0 ? "#ff3b30" : "#ffb020") : "#3a2020"} />
+      <text x={125} y={46} textAnchor="middle" style={FONT} fontSize={Math.min(30, 420 / Math.max(6, a.length))} fill={blink ? "#111" : "#6b4a4a"}>{a.toUpperCase()}</text></g>)}
+    {thr.slice(0, 4).map((v, i) => { const x = 470 + i * 70 - (thr.length - 1) * 35; const y = 1460 - 90 * clamp(v); return <g key={`th${i}`}><rect x={x - 8} y={1370} width={16} height={100} rx={8} fill="#111" />
+      <rect x={x - 26} y={y - 22} width={52} height={36} rx={8} fill="#d7dde3" stroke="#111" strokeWidth={4} /></g>; })}
+  </g>;
+};
+
 const GRAPHICS: Record<string, React.FC<GP>> = {
-  descent: DescentG, scale_stack: ScaleStackG, thermo: ThermoG, burst: BurstG, flow: FlowG, lens: LensG,
+  cockpit: CockpitG, descent: DescentG, scale_stack: ScaleStackG, thermo: ThermoG, burst: BurstG, flow: FlowG, lens: LensG,
   chart: ChartG, chapter: ChapterG, radar: RadarG, bars: BarsG, clock: ClockG, calendar: CalendarG, cards: CardsG,
   vehicle: VehicleG, map: MapG, icons: IconsG, counter: CounterG, versus: VersusG, timeline: TimelineG, section: SectionG,
 };
 export const INFO_GRAPHICS = Object.keys(GRAPHICS);
-// para el test de sincronía con spec.json: case "vehicle": case "map": case "icons": case "counter": case "versus": case "timeline": case "section": case "chapter": case "radar": case "bars": case "clock": case "calendar": case "cards": case "chart": case "descent": case "scale_stack": case "thermo": case "burst": case "flow": case "lens":
+// para el test de sincronía con spec.json: case "vehicle": case "map": case "icons": case "counter": case "versus": case "timeline": case "section": case "chapter": case "radar": case "bars": case "clock": case "calendar": case "cards": case "chart": case "descent": case "scale_stack": case "thermo": case "burst": case "flow": case "lens": case "cockpit":
 
 const asList = (g: InfoGraphic | InfoGraphic[] | null | undefined): G[] => (g ? (Array.isArray(g) ? g : [g]) : []) as G[];
 

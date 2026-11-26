@@ -165,7 +165,7 @@ def produce(ep_path: Path, out: Path, voice_mode: str = "auto", do_render: bool 
     ch = channel()
     props = {"fps": FPS, "width": 1080, "height": 1920, "total_frames": tl["total_frames"],
              "title": {"text": ep["title"], "part": ep.get("part") if (ep.get("parts") or 1) > 1 else None, "seconds": ep.get("title_seconds", 2.4)} if ep.get("title_card", ep.get("style") != "infographic") else None,
-             "captions": ep.get("captions", True), "captionsStyle": ep.get("captions_style", "chunk"), "captionsPosition": ep.get("captions_position", "bottom"),
+             "captions": ep.get("captions", True), "captionsStyle": ep.get("captions_style", "chunk"), "captionsPosition": ep.get("captions_position", "bottom"), "loop": bool(ep.get("loop")),
              "characters": {c["id"]: c for c in ep["characters"]}, "motionBlur": ep.get("motion_blur", True),
              "scenes": tl["scenes"], "watermark": ep.get("watermark"), "header": ep.get("header")}
     props_path = out / "props.json"
@@ -173,7 +173,7 @@ def produce(ep_path: Path, out: Path, voice_mode: str = "auto", do_render: bool 
 
     from video_engine import music
 
-    music_wav = music.write_track(tl["duration_s"] + 0.5, out / "music.wav", ep.get("music", "dread"), tl["cuts_s"])
+    music_wav = music.write_track(tl["duration_s"] + 0.5, out / "music.wav", ep.get("music", "pursuit" if ep.get("style") == "infographic" else "dread"), sorted(set(tl["cuts_s"] + info_beat_times(tl))))   # infografía: música con pulso y acentos en cada titular
     sfx_wav = None
     if ep.get("sfx", True):
         from cutaway.engine import sfx
@@ -189,14 +189,37 @@ def produce(ep_path: Path, out: Path, voice_mode: str = "auto", do_render: bool 
         final = out / "final.mp4"
         mix(silent, voice_wav, music_wav, final, tl["duration_s"] if not frames else qa.duration(silent), sfx_wav)
         silent.unlink(missing_ok=True)
-        report = qa.check(final, tl["duration_s"] if not frames else None, engine, method)
+        report = qa.check(final, tl["duration_s"] if not frames else None, engine, method, ep.get("style", "cutaway"))
         qa.contact_sheet(final, out / "contact.jpg")
+        cover_at = cover_time(tl)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{cover_at:.2f}", "-i", str(final), "-frames:v", "1", "-q:v", "2", str(out / "cover.jpg")], check=False)
+        manifest["cover_s"] = cover_at
         manifest["qa"] = report
         log.log("qa", **report)
     (out / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
     write_job_summary(f"### {ep['episode_id']}\n- duración: {manifest['duration_s']} s · voz: {engine} · alineación: {method}\n"
                       + (f"- QA: {'OK' if manifest['qa']['passed'] else 'FALLA'} {manifest['qa'].get('problems', [])}\n" if do_render else ""))
     return manifest
+
+
+def info_beat_times(tl: dict) -> list[float]:
+    """Cambios de titular de las escenas info (s absolutos): la música marca un acento en cada uno, como en los explicativos."""
+    out = []
+    for s in tl["scenes"]:
+        if s["visual"].get("kind") == "info":
+            out += [s["start"] / 30 + float(b.get("at", 0)) for b in (s["visual"].get("beats") or [])[1:]]
+    return out
+
+
+def cover_time(tl: dict) -> float:
+    """Portada (26-11-2026): el fotograma donde el gancho ya está completo. En infografía, el final del primer titular
+    (texto entero + gráfico entrado); en el resto, 1,4 s (después de la entrada del primer plano)."""
+    s0 = tl["scenes"][0]; fps = tl.get("fps", 30)
+    beats = (s0["visual"].get("beats") or []) if s0["visual"].get("kind") == "info" else []
+    if beats:
+        nxt = beats[1]["at"] if len(beats) > 1 else s0["frames"] / fps
+        return round(max(0.8, min(nxt - 0.15, 2.5)), 2)
+    return round(min(1.4, s0["frames"] / fps * 0.8), 2)
 
 
 def main(argv: list[str] | None = None) -> int:

@@ -26,7 +26,7 @@ def main(argv=None) -> int:
     out.mkdir(parents=True, exist_ok=True)
     ws = words(narration_text(ep))
     tl = timeline.build(ep, timeline.proportional(ws, len(ws) / 3.0), 30)
-    props = {"fps": 30, "width": 1080, "height": 1920, "total_frames": tl["total_frames"], "captions": ep.get("captions", True), "captionsStyle": ep.get("captions_style", "chunk"), "captionsPosition": ep.get("captions_position", "bottom"),
+    props = {"fps": 30, "width": 1080, "height": 1920, "total_frames": tl["total_frames"], "captions": ep.get("captions", True), "captionsStyle": ep.get("captions_style", "chunk"), "captionsPosition": ep.get("captions_position", "bottom"), "loop": bool(ep.get("loop")),
              "title": {"text": ep["title"], "part": ep.get("part") if (ep.get("parts") or 1) > 1 else None} if ep.get("title_card", ep.get("style") != "infographic") else None, "characters": {c["id"]: c for c in ep["characters"]}, "motionBlur": ep.get("motion_blur", True), "scenes": tl["scenes"], "header": ep.get("header")}
     (out / "props.json").write_text(json.dumps(props), encoding="utf-8")
     frames = []
@@ -46,7 +46,7 @@ def main(argv=None) -> int:
             cmd.append(f"--browser-executable={os.environ['REMOTION_BROWSER_EXECUTABLE']}")
         subprocess.run(cmd, cwd=RENDER, check=True, timeout=3600)
         from . import motion_qa
-        return motion_qa.main([str(out / "proxy.mp4")])
+        return motion_qa.main([str(out / "proxy.mp4"), ep.get("style", "cutaway")])
     return 0
 
 

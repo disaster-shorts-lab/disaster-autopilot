@@ -332,3 +332,48 @@ el titular ya cuenta la historia. `characters` puede ser `[]`.
 - **Corte transversal** cuando la historia es de **personas dentro de un espacio**: cuevas, minas, barcos que se hunden con gente
   dentro, atrapados, rescates, supervivencia en montaña/selva/desierto. Típico de SUPERVIVENCIA y MAR.
 - Si encaja con los dos, alternar con el vídeo anterior (`style` en `_produced.json`) para que el canal no repita formato dos veces seguidas.
+
+
+## Ganchos, bucles, portada, sonido y aprendizaje (26-11-2026)
+### Ganchos de los 3 primeros segundos (`"hook"`, obligatorio desde los episodios del 27-11-2026)
+`"hook": {"type": ...}` y el validador comprueba la escena 1 (≤22 palabras; primera frase ≤14 palabras, se oye en ~3 s):
+- `ending_first` — el desenlace primero: «Seven of seven survived. Their plane is still on this beach.» (la escena 1 comparte un claim con
+  las últimas escenas).
+- `question` — pregunta imposible: «How do you land a jet with no controls?» (la primera frase termina en «?»).
+- `number` — cifra que impacta: «Two hundred twenty-eight people. One frozen sensor.» (cifra en la primera frase).
+- `contradiction` — dos hechos que chocan: «A passenger saw the crack. She told no one.» (but / yet / never / nobody…).
+- `stakes` — lo que está en juego y el reloj: «Twelve boys. Water rising. Nine days left.» (cifra en la primera frase).
+En infografía el primer beat tiene que moverse ya en el fotograma 0 (`graphic`, `pop` o `flash`). Elegir el tipo que mejor
+encaje con el caso y variarlo entre vídeos (queda registrado para `learn`).
+
+### Finales en bucle (`"loop": true`)
+Los últimos ~0,5 s se funden con el primer fotograma: al repetirse no hay salto y mucha gente lo ve dos veces. Escribir la última frase para
+que empalme con la primera («…and that is why this plane» → «…is still on a black beach in Iceland.»).
+
+### Portada
+El render guarda `cover.jpg`: en infografía, el primer titular completo con su gráfico; en el resto, 1,4 s. `manifest.cover_s` dice el segundo.
+
+### Control de movimiento por estilo
+`qa` y `preview --motion` usan umbrales propios para `infographic` (medidos en los virales de ese estilo: movimiento ≥45 %, muertos ≤55 %,
+tramo quieto ≤3 s, composición ≤4,5 s). Los iconos respiran, los puntos de la línea de tiempo laten, las tarjetas se balancean y el titular
+se mueve un poco: ningún plano queda quieto.
+
+### Sonido por estilo
+- Infografía: música `pursuit` por defecto (con pulso) y acentos en cada cambio de titular; `music` la sustituye.
+- Cada gráfico suena como lo que es: `clock` → tictac, `thermo` → siseo, `burst` → retumbo + grieta + escombros, `descent` → retumbo y metal,
+  `flow` → agua, `cockpit` → master caution / stall warning, `map.blasts` → explosión, `map.arrows` → barrido, `map.storms` → viento,
+  fondo `storm` → lluvia y trueno.
+
+### Más recursos
+- `cockpit`: `{view: sky|night|storm|sea|ground, bank (°), pitch (°), alarms (≤3, textos reales del avión), throttles [0–1…], stall?, shake?}` —
+  cabina por dentro: horizonte que se inclina, horizonte artificial, alarmas que parpadean y palancas de gases.
+- Fondo `storm`: lluvia en diagonal y relámpagos. Mapa `storms: [{lon, lat, size, label, to?, seconds}]`: ciclón visto desde arriba que gira
+  (y se desplaza si lleva `to`).
+- Actores del corte transversal: `emote: [{type: alarm|question|fear|cold|hot|idea|sad|relief, at, dur}]` — reacción sobre la cabeza
+  (!, ?, sudor, tiritona, calor, idea, lágrima, alivio).
+- Demo (no se produce): `cutaway/tests/fixtures/info_demo_cockpit.json`.
+
+### Aprender de nuestros vídeos
+`episodes/_performance.json` guarda las cifras de cada vídeo publicado por red (views, views_48h, avg_view_pct, likes, comments, shares,
+measured_at). `python -m cutaway.engine.learn` las cruza con estilo, gancho, pilar, duración, bucle y subtítulos y dice qué funciona mejor.
+Fuente preferente: YouTube Studio vía vidIQ conectado con la cuenta de Mayday Atlas; si no, lo que Luis pase de cada red.
