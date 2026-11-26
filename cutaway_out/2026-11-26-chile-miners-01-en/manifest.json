@@ -1,0 +1,167 @@
+{
+  "episode_id": "2026-11-26-chile-miners-01-en",
+  "title": "The 33 Miners",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 1.0,
+  "duration_s": 53.5,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 7.37
+    },
+    {
+      "id": "s2",
+      "start_s": 7.37,
+      "seconds": 6.37
+    },
+    {
+      "id": "s3",
+      "start_s": 13.73,
+      "seconds": 7.0
+    },
+    {
+      "id": "s4",
+      "start_s": 20.73,
+      "seconds": 5.47
+    },
+    {
+      "id": "s5",
+      "start_s": 26.2,
+      "seconds": 8.47
+    },
+    {
+      "id": "s6",
+      "start_s": 34.67,
+      "seconds": 5.57
+    },
+    {
+      "id": "s7",
+      "start_s": 40.23,
+      "seconds": 5.17
+    },
+    {
+      "id": "s8",
+      "start_s": 45.4,
+      "seconds": 8.1
+    }
+  ],
+  "sources": [
+    {
+      "id": "wiki",
+      "title": "2010 Copiapó mining accident — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2010_Copiap%C3%B3_mining_accident"
+    },
+    {
+      "id": "nbc",
+      "title": "Strict diet, jokes, love letters: How Chile miners survived (NBC News)",
+      "url": "https://www.nbcnews.com/news/amp/wbna39651445"
+    },
+    {
+      "id": "fox",
+      "title": "Chile miners speak of underground ordeal (Fox News / AP)",
+      "url": "https://www.foxnews.com/world/chile-miners-speak-of-underground-ordeal-joke-about-cannibalism"
+    },
+    {
+      "id": "smith",
+      "title": "The Capsule That Saved the Chilean Miners (Smithsonian)",
+      "url": "https://www.smithsonianmag.com/innovation/the-capsule-that-saved-the-chilean-miners-5620851/"
+    },
+    {
+      "id": "nasa",
+      "title": "NASA Chilean Miners Rescue (NASA History)",
+      "url": "https://www.nasa.gov/history/history-publications-and-resources/oral-histories/chilean-miners-rescue"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "text": "On 5 August 2010 the San José mine near Copiapó, Chile, collapsed; 33 men were trapped about 700 metres underground and 5 km from the entrance.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c2",
+      "text": "For 17 days nobody knew whether they were alive; on 22 August a borehole reached them and a note attached to the drill read 'Estamos bien en el refugio los 33'.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c3",
+      "text": "Until contact, the miners rationed two spoonfuls of tuna, half a cookie and half a glass of milk every 48 hours.",
+      "source_ids": [
+        "nbc"
+      ]
+    },
+    {
+      "id": "c4",
+      "text": "Shift leader Luis Urzúa organized the men and the rationing.",
+      "source_ids": [
+        "fox",
+        "wiki"
+      ]
+    },
+    {
+      "id": "c5",
+      "text": "Rescuers drilled exploratory boreholes about 16 cm wide to find them; after contact, small boreholes kept them supplied.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c6",
+      "text": "NASA engineers helped write the requirements for the rescue capsule, Fénix 2, which was 54 cm in diameter.",
+      "source_ids": [
+        "smith",
+        "nasa",
+        "wiki"
+      ]
+    },
+    {
+      "id": "c7",
+      "text": "The rescue ended on 13 October 2010 after 69 days; the last man out was shift foreman Luis Urzúa, and all 33 survived.",
+      "source_ids": [
+        "wiki"
+      ]
+    }
+  ],
+  "metadata": {
+    "youtube_title": "For 17 Days, the World Thought These 33 Men Were Dead",
+    "hashtags": [
+      "#ChileanMiners",
+      "#SurvivalStory",
+      "#TrueStory"
+    ]
+  },
+  "synthetic_media": true,
+  "cover_s": 1.4,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [
+      "movimiento: fotogramas con movimiento % = 84.5 (objetivo >= 95)",
+      "movimiento: movimiento propio (no cámara) % = 74.8 (objetivo >= 91)",
+      "movimiento: fotogramas muertos % = 15.5 (objetivo <= 4.5)",
+      "movimiento: tramo quieto más largo s = 4.93 (objetivo <= 0.7)",
+      "movimiento: pantalla en movimiento % = 12.0 (objetivo >= 30)",
+      "movimiento: cambio de composición cada s = 3.15 (objetivo <= 2.2)"
+    ],
+    "motion": {
+      "any_moving_pct": 84.5,
+      "local_moving_pct": 74.8,
+      "dead_pct": 15.5,
+      "longest_dead_s": 4.93,
+      "moving_area_pct": 12.0,
+      "composition_change_s": 3.15,
+      "hard_cuts": 0
+    },
+    "duration_s": 53.5,
+    "lufs": -14.2,
+    "size_mb": 34.1
+  }
+}

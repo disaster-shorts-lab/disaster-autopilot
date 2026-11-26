@@ -1,0 +1,11 @@
+{"ts": "2026-11-26T14:45:24", "event": "episode_valid", "episode": "2026-11-26-chile-miners-01-en", "scenes": 8, "words": 155}
+{"ts": "2026-11-26T14:45:25", "event": "voice_models_available", "models": ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]}
+{"ts": "2026-11-26T14:45:38", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-11-26T14:45:39", "event": "voice_paced", "raw_s": 47.63, "tight_s": 47.63, "tempo": 0.922, "wps": 3.0}
+{"ts": "2026-11-26T14:45:49", "event": "subtitles_forced", "match": 1.0, "words": 155}
+{"ts": "2026-11-26T14:45:50", "event": "voice_acted", "duration_s": 52.36}
+{"ts": "2026-11-26T14:45:50", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-11-26T14:45:50", "event": "timeline", "method": "forced", "duration_s": 53.5, "cuts": [7.37, 13.73, 20.73, 26.2, 34.67, 40.23, 45.4]}
+{"ts": "2026-11-26T14:45:51", "event": "sfx_done"}
+{"ts": "2026-11-26T14:54:46", "event": "render_done", "seconds": 534.9}
+{"ts": "2026-11-26T14:56:45", "event": "qa", "passed": true, "problems": [], "warnings": ["movimiento: fotogramas con movimiento % = 84.5 (objetivo >= 95)", "movimiento: movimiento propio (no cámara) % = 74.8 (objetivo >= 91)", "movimiento: fotogramas muertos % = 15.5 (objetivo <= 4.5)", "movimiento: tramo quieto más largo s = 4.93 (objetivo <= 0.7)", "movimiento: pantalla en movimiento % = 12.0 (objetivo >= 30)", "movimiento: cambio de composición cada s = 3.15 (objetivo <= 2.2)"], "motion": {"any_moving_pct": 84.5, "local_moving_pct": 74.8, "dead_pct": 15.5, "longest_dead_s": 4.93, "moving_area_pct": 12.0, "composition_change_s": 3.15, "hard_cuts": 0}, "duration_s": 53.5, "lufs": -14.2, "size_mb": 34.1}
