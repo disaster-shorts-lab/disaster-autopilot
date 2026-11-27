@@ -527,8 +527,10 @@
    "official_source": "US Air Force accident investigation and Senate records",
    "parts": 1,
    "cross_section": "silo seccionado, explosión (fx debris)",
-   "status": "pending",
-   "date": "1980-09-19"
+   "status": "used",
+   "date": "1980-09-19",
+   "style": "cutaway",
+   "episode": "episodes/2026-11-27-damascus-titan-01-en.json"
   },
   {
    "case": "Thule B-52 crash",

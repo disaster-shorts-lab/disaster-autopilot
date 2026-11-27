@@ -1,0 +1,1716 @@
+{
+ "episode_id": "2026-11-27-damascus-titan-01-en",
+ "title": "Damascus Titan II 1980",
+ "style": "cutaway",
+ "part": 1,
+ "parts": 1,
+ "pillar": "coldwar",
+ "music": "dread",
+ "captions": true,
+ "title_card": false,
+ "hook": {
+  "type": "question"
+ },
+ "loop": false,
+ "characters": [
+  {
+   "id": "airmen",
+   "label": "Airman",
+   "color": "#2f6bff",
+   "style": "stick",
+   "gear": "helmet"
+  },
+  {
+   "id": "airmen2",
+   "label": "Airman",
+   "color": "#3f7bdf",
+   "style": "stick",
+   "gear": "cap"
+  },
+  {
+   "id": "crew",
+   "label": "Crew",
+   "color": "#e8f4ff",
+   "style": "stick",
+   "gear": "military"
+  },
+  {
+   "id": "residents",
+   "label": "Neighbors",
+   "color": "#ffcc1a",
+   "style": "stick"
+  }
+ ],
+ "sources": [
+  {
+   "id": "eoa",
+   "title": "Encyclopedia of Arkansas — Titan II Missile Explosion (1980)",
+   "url": "https://encyclopediaofarkansas.net/entries/titan-ii-missile-explosion-2543/"
+  },
+  {
+   "id": "wiki",
+   "title": "1980 Damascus Titan missile explosion — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/1980_Damascus_Titan_missile_explosion"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "text": "A socket dropped during maintenance fell about 80 feet and pierced the missile's first-stage fuel tank, causing it to leak; the fuel vapor later exploded.",
+   "source_ids": [
+    "eoa",
+    "wiki"
+   ]
+  },
+  {
+   "id": "c2",
+   "text": "On September 18, 1980, at about 6:30 p.m., at Titan II Launch Complex 374-7 just north of Damascus, Arkansas.",
+   "source_ids": [
+    "eoa",
+    "wiki"
+   ]
+  },
+  {
+   "id": "c3",
+   "text": "The Titan II missile carried a 9-megaton W-53 nuclear warhead.",
+   "source_ids": [
+    "eoa",
+    "wiki"
+   ]
+  },
+  {
+   "id": "c4",
+   "text": "Airman David P. Powell, doing maintenance, dropped the 8 lb socket of a ratchet wrench; it fell about 80 feet, bounced off a thrust mount and pierced the skin over the first-stage fuel tank, leaking a cloud of fuel.",
+   "source_ids": [
+    "wiki",
+    "eoa"
+   ]
+  },
+  {
+   "id": "c5",
+   "text": "By 9:00 p.m. the Air Force personnel manning the site were evacuated; about an hour later security police began evacuating nearby civilian residents.",
+   "source_ids": [
+    "eoa"
+   ]
+  },
+  {
+   "id": "c6",
+   "text": "At about 3:00 a.m. on September 19 the fuel exploded.",
+   "source_ids": [
+    "eoa",
+    "wiki"
+   ]
+  },
+  {
+   "id": "c7",
+   "text": "The explosion blew the 740-ton launch duct closure door 200 feet into the air; the warhead landed about 100 feet from the complex's entry gate.",
+   "source_ids": [
+    "eoa",
+    "wiki"
+   ]
+  },
+  {
+   "id": "c8",
+   "text": "The warhead's safety features prevented any loss of radioactive material or nuclear detonation.",
+   "source_ids": [
+    "eoa",
+    "wiki"
+   ]
+  },
+  {
+   "id": "c9",
+   "text": "Senior Airman David Livingston died of his injuries; twenty-one people were injured. The complex was never repaired and was sealed with soil, gravel and concrete debris.",
+   "source_ids": [
+    "eoa",
+    "wiki"
+   ]
+  }
+ ],
+ "metadata": {
+  "youtube_title": "The Dropped Socket That Blew Up a Nuclear Missile Silo",
+  "hashtags": [
+   "#TitanII",
+   "#ColdWar",
+   "#TrueStory"
+  ]
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "How does one dropped tool blow the lid off a nuclear missile silo? It starts with a single socket.",
+   "claim_ids": [
+    "c1"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "night",
+    "ground": {
+     "y": 0.33,
+     "material": "earth"
+    },
+    "life": false,
+    "tunnels": [
+     {
+      "points": [
+       [
+        0.5,
+        0.392
+       ],
+       [
+        0.5,
+        0.84
+       ]
+      ],
+      "width": 230,
+      "material": "concrete"
+     }
+    ],
+    "shapes": [
+     {
+      "material": "concrete",
+      "points": [
+       [
+        0.36,
+        0.326
+       ],
+       [
+        0.64,
+        0.326
+       ],
+       [
+        0.64,
+        0.342
+       ],
+       [
+        0.36,
+        0.342
+       ]
+      ]
+     }
+    ],
+    "props": [
+     {
+      "type": "beam",
+      "at": [
+       0.385,
+       0.322
+      ],
+      "to": [
+       0.615,
+       0.322
+      ],
+      "color": "#9a968c",
+      "snap": false
+     },
+     {
+      "type": "beam",
+      "at": [
+       0.39,
+       0.45
+      ],
+      "to": [
+       0.452,
+       0.45
+      ],
+      "color": "#7a838e",
+      "snap": false
+     },
+     {
+      "type": "beam",
+      "at": [
+       0.548,
+       0.45
+      ],
+      "to": [
+       0.61,
+       0.45
+      ],
+      "color": "#7a838e",
+      "snap": false
+     },
+     {
+      "type": "wheel",
+      "at": [
+       0.452,
+       0.44
+      ],
+      "scale": 0.16,
+      "color": "#c8ccd0",
+      "snap": false,
+      "anim": {
+       "start": 0,
+       "end": 1.3,
+       "dy": 0.21,
+       "ease": "in"
+      }
+     }
+    ],
+    "vehicles": [
+     {
+      "type": "missile",
+      "x": 0.5,
+      "y": 0.6,
+      "tilt": -90,
+      "scale": 1.15,
+      "facing": "right",
+      "color": "#eceae2"
+     }
+    ],
+    "actors": [
+     {
+      "character": "airmen",
+      "pose": "kneel",
+      "at": [
+       0.425,
+       0.45
+      ],
+      "snap": false,
+      "scale": 0.3,
+      "facing": "right",
+      "emote": [
+       {
+        "type": "alarm",
+        "at": 0.3,
+        "dur": 1.6
+       }
+      ]
+     }
+    ],
+    "fx": [
+     {
+      "type": "leak",
+      "at": [
+       0.455,
+       0.66
+      ],
+      "dir": 200,
+      "color": "#d8c27a",
+      "start": 1.4
+     },
+     {
+      "type": "gas_cloud",
+      "at": [
+       0.5,
+       0.66
+      ],
+      "color": "#d8c27a",
+      "start": 1.6
+     }
+    ],
+    "callouts": [
+     {
+      "text": "SOCKET",
+      "target": "prop:3",
+      "side": "left",
+      "color": "#ffd23a",
+      "start": 0.0,
+      "end": 1.3
+     },
+     {
+      "text": "FUEL LEAK",
+      "at": [
+       0.46,
+       0.66
+      ],
+      "side": "left",
+      "color": "#ff3b30",
+      "start": 1.6
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.5,
+      "y": 0.5,
+      "zoom": 2.4
+     },
+     "to": {
+      "x": 0.5,
+      "y": 0.5,
+      "zoom": 1.3
+     }
+    },
+    "sounds": [
+     {
+      "type": "metal_creak",
+      "start": 1.25
+     },
+     {
+      "type": "hiss",
+      "start": 1.4
+     },
+     {
+      "type": "klaxon",
+      "start": 2.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "September eighteenth, nineteen eighty. A Titan Two missile silo near Damascus, Arkansas.",
+   "claim_ids": [
+    "c2"
+   ],
+   "visual": {
+    "kind": "map",
+    "transition": "zoom",
+    "bbox": [
+     -103,
+     28,
+     -82,
+     42
+    ],
+    "points": [
+     {
+      "lon": -92.41,
+      "lat": 35.37,
+      "label": "Damascus, Arkansas",
+      "pulse": true,
+      "color": "#ff3b30"
+     }
+    ],
+    "title": "Arkansas, 1980"
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "Inside stands a Titan Two missile, armed with a nine megaton nuclear warhead.",
+   "claim_ids": [
+    "c3"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "dusk",
+    "ground": {
+     "y": 0.33,
+     "material": "earth"
+    },
+    "life": false,
+    "tunnels": [
+     {
+      "points": [
+       [
+        0.5,
+        0.392
+       ],
+       [
+        0.5,
+        0.84
+       ]
+      ],
+      "width": 230,
+      "material": "concrete"
+     }
+    ],
+    "shapes": [
+     {
+      "material": "concrete",
+      "points": [
+       [
+        0.36,
+        0.326
+       ],
+       [
+        0.64,
+        0.326
+       ],
+       [
+        0.64,
+        0.342
+       ],
+       [
+        0.36,
+        0.342
+       ]
+      ]
+     }
+    ],
+    "props": [
+     {
+      "type": "beam",
+      "at": [
+       0.385,
+       0.322
+      ],
+      "to": [
+       0.615,
+       0.322
+      ],
+      "color": "#9a968c",
+      "snap": false
+     }
+    ],
+    "vehicles": [
+     {
+      "type": "missile",
+      "x": 0.5,
+      "y": 0.6,
+      "tilt": -90,
+      "scale": 1.15,
+      "facing": "right",
+      "color": "#eceae2"
+     }
+    ],
+    "actors": [
+     {
+      "character": "crew",
+      "pose": "look",
+      "at": [
+       0.25,
+       0.33
+      ],
+      "scale": 0.3,
+      "facing": "right"
+     }
+    ],
+    "fx": [],
+    "callouts": [
+     {
+      "text": "TITAN II",
+      "at": [
+       0.5,
+       0.42
+      ],
+      "side": "right",
+      "color": "#ffffff",
+      "start": 0.5,
+      "end": 3.0
+     },
+     {
+      "text": "W-53: 9 MEGATONS",
+      "at": [
+       0.5,
+       0.39
+      ],
+      "side": "right",
+      "color": "#ffd23a",
+      "start": 3.0
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.5,
+      "y": 0.3,
+      "zoom": 1.6
+     },
+     "to": {
+      "x": 0.52,
+      "y": 0.42,
+      "zoom": 2.0
+     }
+    }
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "At six thirty in the evening, an airman doing maintenance drops an eight pound socket from his wrench.",
+   "claim_ids": [
+    "c2",
+    "c4"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "dusk",
+    "ground": {
+     "y": 0.33,
+     "material": "earth"
+    },
+    "life": false,
+    "tunnels": [
+     {
+      "points": [
+       [
+        0.5,
+        0.392
+       ],
+       [
+        0.5,
+        0.84
+       ]
+      ],
+      "width": 230,
+      "material": "concrete"
+     }
+    ],
+    "shapes": [
+     {
+      "material": "concrete",
+      "points": [
+       [
+        0.36,
+        0.326
+       ],
+       [
+        0.64,
+        0.326
+       ],
+       [
+        0.64,
+        0.342
+       ],
+       [
+        0.36,
+        0.342
+       ]
+      ]
+     }
+    ],
+    "props": [
+     {
+      "type": "beam",
+      "at": [
+       0.385,
+       0.322
+      ],
+      "to": [
+       0.615,
+       0.322
+      ],
+      "color": "#9a968c",
+      "snap": false
+     },
+     {
+      "type": "beam",
+      "at": [
+       0.39,
+       0.45
+      ],
+      "to": [
+       0.452,
+       0.45
+      ],
+      "color": "#7a838e",
+      "snap": false
+     },
+     {
+      "type": "beam",
+      "at": [
+       0.548,
+       0.45
+      ],
+      "to": [
+       0.61,
+       0.45
+      ],
+      "color": "#7a838e",
+      "snap": false
+     },
+     {
+      "type": "wheel",
+      "at": [
+       0.452,
+       0.44
+      ],
+      "scale": 0.16,
+      "color": "#c8ccd0",
+      "snap": false,
+      "anim": {
+       "start": 3.2,
+       "end": 4.4,
+       "dy": 0.21,
+       "ease": "in"
+      }
+     }
+    ],
+    "vehicles": [
+     {
+      "type": "missile",
+      "x": 0.5,
+      "y": 0.6,
+      "tilt": -90,
+      "scale": 1.15,
+      "facing": "right",
+      "color": "#eceae2"
+     }
+    ],
+    "actors": [
+     {
+      "character": "airmen",
+      "pose": "kneel",
+      "at": [
+       0.425,
+       0.45
+      ],
+      "snap": false,
+      "scale": 0.3,
+      "facing": "right",
+      "emote": [
+       {
+        "type": "alarm",
+        "at": 3.3,
+        "dur": 2
+       }
+      ]
+     },
+     {
+      "character": "airmen2",
+      "pose": "pull",
+      "at": [
+       0.575,
+       0.45
+      ],
+      "snap": false,
+      "scale": 0.3,
+      "facing": "left"
+     }
+    ],
+    "fx": [],
+    "callouts": [
+     {
+      "text": "6:30 PM",
+      "at": [
+       0.5,
+       0.36
+      ],
+      "side": "up",
+      "color": "#ffffff",
+      "start": 0.2,
+      "end": 2.8
+     },
+     {
+      "text": "8 LB SOCKET",
+      "target": "prop:3",
+      "side": "left",
+      "color": "#ffd23a",
+      "start": 3.2,
+      "end": 4.6
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.5,
+      "y": 0.42,
+      "zoom": 1.8
+     },
+     "to": {
+      "x": 0.5,
+      "y": 0.56,
+      "zoom": 2.2
+     }
+    }
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "It falls about eighty feet, bounces, and pierces the missile's fuel tank. A cloud of fuel fills the silo.",
+   "claim_ids": [
+    "c4"
+   ],
+   "pace": "fast",
+   "visual": {
+    "kind": "world",
+    "sky": "dusk",
+    "ground": {
+     "y": 0.33,
+     "material": "earth"
+    },
+    "life": false,
+    "tunnels": [
+     {
+      "points": [
+       [
+        0.5,
+        0.392
+       ],
+       [
+        0.5,
+        0.84
+       ]
+      ],
+      "width": 230,
+      "material": "concrete"
+     }
+    ],
+    "shapes": [
+     {
+      "material": "concrete",
+      "points": [
+       [
+        0.36,
+        0.326
+       ],
+       [
+        0.64,
+        0.326
+       ],
+       [
+        0.64,
+        0.342
+       ],
+       [
+        0.36,
+        0.342
+       ]
+      ]
+     }
+    ],
+    "props": [
+     {
+      "type": "beam",
+      "at": [
+       0.385,
+       0.322
+      ],
+      "to": [
+       0.615,
+       0.322
+      ],
+      "color": "#9a968c",
+      "snap": false
+     },
+     {
+      "type": "beam",
+      "at": [
+       0.39,
+       0.45
+      ],
+      "to": [
+       0.452,
+       0.45
+      ],
+      "color": "#7a838e",
+      "snap": false
+     },
+     {
+      "type": "beam",
+      "at": [
+       0.548,
+       0.45
+      ],
+      "to": [
+       0.61,
+       0.45
+      ],
+      "color": "#7a838e",
+      "snap": false
+     },
+     {
+      "type": "wheel",
+      "at": [
+       0.452,
+       0.65
+      ],
+      "scale": 0.16,
+      "color": "#c8ccd0",
+      "snap": false,
+      "anim": {
+       "start": 0,
+       "end": 0.6,
+       "dy": 0.01,
+       "dx": 0.004
+      }
+     }
+    ],
+    "vehicles": [
+     {
+      "type": "missile",
+      "x": 0.5,
+      "y": 0.6,
+      "tilt": -90,
+      "scale": 1.15,
+      "facing": "right",
+      "color": "#eceae2"
+     }
+    ],
+    "actors": [
+     {
+      "character": "airmen",
+      "pose": "cover",
+      "at": [
+       0.425,
+       0.45
+      ],
+      "snap": false,
+      "scale": 0.3,
+      "facing": "right",
+      "emote": [
+       {
+        "type": "fear",
+        "at": 2.5,
+        "dur": 2
+       }
+      ]
+     },
+     {
+      "character": "airmen2",
+      "pose": "look",
+      "at": [
+       0.575,
+       0.45
+      ],
+      "snap": false,
+      "scale": 0.3,
+      "facing": "left",
+      "emote": [
+       {
+        "type": "alarm",
+        "at": 1.0,
+        "dur": 2
+       }
+      ]
+     }
+    ],
+    "fx": [
+     {
+      "type": "crack",
+      "at": [
+       0.46,
+       0.66
+      ],
+      "start": 0.4,
+      "end": 1.4
+     },
+     {
+      "type": "leak",
+      "at": [
+       0.455,
+       0.66
+      ],
+      "dir": 200,
+      "color": "#d8c27a",
+      "start": 0.6
+     },
+     {
+      "type": "gas_cloud",
+      "at": [
+       0.5,
+       0.66
+      ],
+      "color": "#d8c27a",
+      "start": 1.4
+     }
+    ],
+    "callouts": [
+     {
+      "text": "80 FT FALL",
+      "at": [
+       0.45,
+       0.55
+      ],
+      "side": "left",
+      "color": "#ffd23a",
+      "start": 0.2,
+      "end": 1.8
+     },
+     {
+      "text": "FUEL TANK PIERCED",
+      "at": [
+       0.46,
+       0.66
+      ],
+      "side": "right",
+      "color": "#ff3b30",
+      "start": 1.8
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.5,
+      "y": 0.6,
+      "zoom": 2.6
+     },
+     "to": {
+      "x": 0.5,
+      "y": 0.55,
+      "zoom": 1.6
+     }
+    },
+    "sounds": [
+     {
+      "type": "hit",
+      "start": 0.3
+     },
+     {
+      "type": "hiss",
+      "start": 0.6
+     },
+     {
+      "type": "klaxon",
+      "start": 2.6
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "By nine, the crew is pulled out. Then the families living nearby.",
+   "claim_ids": [
+    "c5"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "night",
+    "ground": {
+     "y": 0.33,
+     "material": "earth"
+    },
+    "life": false,
+    "tunnels": [
+     {
+      "points": [
+       [
+        0.5,
+        0.392
+       ],
+       [
+        0.5,
+        0.84
+       ]
+      ],
+      "width": 230,
+      "material": "concrete"
+     }
+    ],
+    "shapes": [
+     {
+      "material": "concrete",
+      "points": [
+       [
+        0.36,
+        0.326
+       ],
+       [
+        0.64,
+        0.326
+       ],
+       [
+        0.64,
+        0.342
+       ],
+       [
+        0.36,
+        0.342
+       ]
+      ]
+     }
+    ],
+    "props": [
+     {
+      "type": "beam",
+      "at": [
+       0.385,
+       0.322
+      ],
+      "to": [
+       0.615,
+       0.322
+      ],
+      "color": "#9a968c",
+      "snap": false
+     },
+     {
+      "type": "house",
+      "at": [
+       0.88,
+       0.33
+      ],
+      "scale": 0.45
+     },
+     {
+      "type": "house",
+      "at": [
+       0.08,
+       0.33
+      ],
+      "scale": 0.4
+     },
+     {
+      "type": "fence",
+      "at": [
+       0.75,
+       0.33
+      ],
+      "scale": 0.5
+     }
+    ],
+    "vehicles": [
+     {
+      "type": "missile",
+      "x": 0.5,
+      "y": 0.6,
+      "tilt": -90,
+      "scale": 1.15,
+      "facing": "right",
+      "color": "#eceae2"
+     },
+     {
+      "type": "truck",
+      "x": [
+       0.62,
+       1.1
+      ],
+      "y": 0.33,
+      "scale": 0.25,
+      "facing": "right",
+      "color": "#3a5a3a",
+      "when": [
+       0.5,
+       4
+      ],
+      "lights": true
+     }
+    ],
+    "actors": [
+     {
+      "character": "crew",
+      "pose": "run",
+      "path": [
+       [
+        0.4,
+        0.33
+       ],
+       [
+        0.02,
+        0.33
+       ]
+      ],
+      "progress": [
+       0,
+       1
+      ],
+      "crowd": 4,
+      "stagger": 0.3,
+      "scale": 0.3
+     },
+     {
+      "character": "residents",
+      "pose": "walk",
+      "path": [
+       [
+        0.86,
+        0.33
+       ],
+       [
+        0.99,
+        0.33
+       ]
+      ],
+      "progress": [
+       0,
+       1
+      ],
+      "crowd": 3,
+      "stagger": 0.4,
+      "scale": 0.3,
+      "appear": 2.5
+     }
+    ],
+    "fx": [
+     {
+      "type": "gas_cloud",
+      "at": [
+       0.5,
+       0.6
+      ],
+      "color": "#d8c27a",
+      "start": 0
+     },
+     {
+      "type": "glow",
+      "at": [
+       0.5,
+       0.6
+      ],
+      "radius": 0.12,
+      "color": "#d8c27a"
+     }
+    ],
+    "callouts": [
+     {
+      "text": "9 PM: CREW OUT",
+      "at": [
+       0.4,
+       0.3
+      ],
+      "side": "up",
+      "color": "#ffffff",
+      "start": 0.3,
+      "end": 2.6
+     },
+     {
+      "text": "NEIGHBORS EVACUATED",
+      "at": [
+       0.86,
+       0.29
+      ],
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 2.7
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.5,
+      "y": 0.4,
+      "zoom": 1.0
+     },
+     "to": {
+      "x": 0.55,
+      "y": 0.35,
+      "zoom": 1.4
+     }
+    },
+    "sounds": [
+     {
+      "type": "siren",
+      "start": 0.5,
+      "gain": 0.6
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "Then, at three in the morning, the fuel vapor explodes.",
+   "claim_ids": [
+    "c6"
+   ],
+   "reveal": true,
+   "visual": {
+    "kind": "world",
+    "sky": "night",
+    "ground": {
+     "y": 0.33,
+     "material": "earth"
+    },
+    "life": false,
+    "tunnels": [
+     {
+      "points": [
+       [
+        0.5,
+        0.392
+       ],
+       [
+        0.5,
+        0.84
+       ]
+      ],
+      "width": 230,
+      "material": "concrete"
+     }
+    ],
+    "shapes": [
+     {
+      "material": "concrete",
+      "points": [
+       [
+        0.36,
+        0.326
+       ],
+       [
+        0.64,
+        0.326
+       ],
+       [
+        0.64,
+        0.342
+       ],
+       [
+        0.36,
+        0.342
+       ]
+      ]
+     }
+    ],
+    "props": [
+     {
+      "type": "beam",
+      "at": [
+       0.385,
+       0.322
+      ],
+      "to": [
+       0.615,
+       0.322
+      ],
+      "color": "#9a968c",
+      "snap": false
+     }
+    ],
+    "vehicles": [
+     {
+      "type": "missile",
+      "x": 0.5,
+      "y": 0.6,
+      "tilt": -90,
+      "scale": 1.15,
+      "facing": "right",
+      "color": "#eceae2"
+     }
+    ],
+    "actors": [],
+    "fx": [
+     {
+      "type": "gas_cloud",
+      "at": [
+       0.5,
+       0.6
+      ],
+      "color": "#d8c27a",
+      "start": 0
+     },
+     {
+      "type": "explosion",
+      "at": [
+       0.5,
+       0.55
+      ],
+      "start": 2.4
+     },
+     {
+      "type": "fire",
+      "at": [
+       0.5,
+       0.6
+      ],
+      "start": 2.45
+     },
+     {
+      "type": "debris",
+      "at": [
+       0.5,
+       0.33
+      ],
+      "start": 2.55,
+      "count": 20,
+      "burst": true,
+      "size": 0.6,
+      "material": "concrete"
+     },
+     {
+      "type": "explosion",
+      "at": [
+       0.5,
+       0.33
+      ],
+      "start": 2.55
+     },
+     {
+      "type": "fire",
+      "at": [
+       0.5,
+       0.33
+      ],
+      "start": 2.6
+     },
+     {
+      "type": "shake",
+      "start": 2.4,
+      "end": 3.6
+     }
+    ],
+    "callouts": [
+     {
+      "text": "3:00 AM",
+      "at": [
+       0.5,
+       0.3
+      ],
+      "side": "up",
+      "color": "#ffffff",
+      "start": 0.2,
+      "end": 2.3
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.5,
+      "y": 0.5,
+      "zoom": 1.5
+     },
+     "to": {
+      "x": 0.5,
+      "y": 0.45,
+      "zoom": 1.1
+     }
+    },
+    "sounds": [
+     {
+      "type": "heartbeat",
+      "start": 0,
+      "end": 2.3
+     }
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "The blast hurls the seven hundred forty ton silo door into the air. The nuclear warhead lands about one hundred feet from the gate.",
+   "claim_ids": [
+    "c7"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "inferno",
+    "ground": {
+     "y": 0.33,
+     "material": "earth"
+    },
+    "life": false,
+    "tunnels": [
+     {
+      "points": [
+       [
+        0.5,
+        0.392
+       ],
+       [
+        0.5,
+        0.84
+       ]
+      ],
+      "width": 230,
+      "material": "concrete"
+     }
+    ],
+    "shapes": [
+     {
+      "material": "concrete",
+      "points": [
+       [
+        0.36,
+        0.326
+       ],
+       [
+        0.64,
+        0.326
+       ],
+       [
+        0.64,
+        0.342
+       ],
+       [
+        0.36,
+        0.342
+       ]
+      ]
+     }
+    ],
+    "props": [
+     {
+      "type": "beam",
+      "at": [
+       0.385,
+       0.322
+      ],
+      "to": [
+       0.615,
+       0.322
+      ],
+      "color": "#9a968c",
+      "snap": false,
+      "anim": {
+       "start": 0,
+       "end": 2.2,
+       "dx": 0.12,
+       "dy": -0.1,
+       "rotate": -50,
+       "ease": "out"
+      }
+     },
+     {
+      "type": "fence",
+      "at": [
+       0.8,
+       0.33
+      ],
+      "scale": 0.5
+     },
+     {
+      "type": "bomb",
+      "at": [
+       0.55,
+       0.12
+      ],
+      "scale": 0.32,
+      "snap": false,
+      "rotate": -60,
+      "appear": 1.8,
+      "anim": {
+       "start": 1.8,
+       "end": 3.4,
+       "dx": 0.18,
+       "dy": 0.21,
+       "rotate": 90,
+       "ease": "in"
+      }
+     }
+    ],
+    "vehicles": [],
+    "actors": [],
+    "fx": [
+     {
+      "type": "fire",
+      "at": [
+       0.5,
+       0.33
+      ]
+     },
+     {
+      "type": "smoke",
+      "at": [
+       0.5,
+       0.25
+      ]
+     },
+     {
+      "type": "debris",
+      "at": [
+       0.5,
+       0.3
+      ],
+      "start": 0.1,
+      "count": 24,
+      "burst": true,
+      "size": 0.7,
+      "material": "concrete"
+     },
+     {
+      "type": "dust",
+      "at": [
+       0.73,
+       0.33
+      ],
+      "start": 3.4
+     }
+    ],
+    "callouts": [
+     {
+      "text": "740-TON DOOR",
+      "target": "prop:0",
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 0.3,
+      "end": 2.4
+     },
+     {
+      "text": "WARHEAD",
+      "target": "prop:2",
+      "side": "up",
+      "color": "#ff3b30",
+      "start": 3.5
+     },
+     {
+      "text": "100 FT FROM THE GATE",
+      "at": [
+       0.72,
+       0.36
+      ],
+      "side": "down",
+      "color": "#ffffff",
+      "start": 4.2
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.5,
+      "y": 0.3,
+      "zoom": 1.1
+     },
+     "to": {
+      "x": 0.62,
+      "y": 0.3,
+      "zoom": 1.5
+     }
+    },
+    "sounds": [
+     {
+      "type": "rubble",
+      "start": 0.3
+     },
+     {
+      "type": "impact",
+      "start": 3.4
+     }
+    ]
+   }
+  },
+  {
+   "id": "s9",
+   "narration": "It does not detonate. Its safety features hold, and no radiation escapes.",
+   "claim_ids": [
+    "c8"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "dawn",
+    "ground": {
+     "y": 0.33,
+     "material": "earth"
+    },
+    "props": [
+     {
+      "type": "fence",
+      "at": [
+       0.86,
+       0.33
+      ],
+      "scale": 0.5
+     },
+     {
+      "type": "bomb",
+      "at": [
+       0.79,
+       0.34
+      ],
+      "scale": 0.32,
+      "rotate": 30,
+      "snap": false
+     },
+     {
+      "type": "rubble",
+      "at": [
+       0.5,
+       0.33
+      ],
+      "scale": 0.9
+     }
+    ],
+    "fx": [
+     {
+      "type": "smoke",
+      "at": [
+       0.5,
+       0.28
+      ]
+     },
+     {
+      "type": "glow",
+      "at": [
+       0.79,
+       0.3
+      ],
+      "radius": 0.06,
+      "color": "#4ad86a",
+      "start": 2.0
+     }
+    ],
+    "callouts": [
+     {
+      "text": "NO DETONATION",
+      "target": "prop:1",
+      "side": "up",
+      "color": "#4ad86a",
+      "start": 0.3,
+      "end": 2.6
+     },
+     {
+      "text": "NO RADIATION RELEASED",
+      "target": "prop:1",
+      "side": "up",
+      "color": "#4ad86a",
+      "start": 2.7
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.75,
+      "y": 0.3,
+      "zoom": 2.4
+     },
+     "to": {
+      "x": 0.72,
+      "y": 0.31,
+      "zoom": 2.0
+     }
+    }
+   }
+  },
+  {
+   "id": "s10",
+   "narration": "Senior Airman David Livingston dies of his injuries. Twenty-one people are hurt. The silo is buried, never repaired, all because of one dropped socket.",
+   "claim_ids": [
+    "c9",
+    "c1"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "dawn",
+    "transition": "slide",
+    "ground": {
+     "y": 0.33,
+     "material": "earth"
+    },
+    "props": [
+     {
+      "type": "rubble",
+      "at": [
+       0.5,
+       0.33
+      ],
+      "scale": 1.2
+     },
+     {
+      "type": "flag",
+      "at": [
+       0.42,
+       0.33
+      ],
+      "scale": 0.5
+     },
+     {
+      "type": "wheel",
+      "at": [
+       0.56,
+       0.333
+      ],
+      "scale": 0.18,
+      "color": "#c8ccd0",
+      "appear": 7.0
+     }
+    ],
+    "fx": [
+     {
+      "type": "smoke",
+      "at": [
+       0.5,
+       0.3
+      ],
+      "end": 3
+     }
+    ],
+    "callouts": [
+     {
+      "text": "DAVID LIVINGSTON",
+      "target": "prop:1",
+      "side": "up",
+      "color": "#ffffff",
+      "start": 0.3,
+      "end": 3.2
+     },
+     {
+      "text": "21 INJURED",
+      "at": [
+       0.5,
+       0.29
+      ],
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 3.3,
+      "end": 5.8
+     },
+     {
+      "text": "ONE SOCKET",
+      "target": "prop:2",
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 7.2
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.45,
+      "y": 0.3,
+      "zoom": 2.2
+     },
+     "to": {
+      "x": 0.56,
+      "y": 0.32,
+      "zoom": 2.8
+     }
+    }
+   }
+  }
+ ]
+}
