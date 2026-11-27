@@ -1,0 +1,20 @@
+{
+  "episode_id": "2026-11-27-deepwater-horizon-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "post_id": "6b09a9ecb83ec61257df7abb"
+    },
+    "tiktok": {
+      "ok": true,
+      "post_id": "6b09a9ed32c212878fe41719"
+    },
+    "youtube": {
+      "ok": true,
+      "post_id": "6b09a9edb83ec61257df7b11"
+    }
+  },
+  "due_at": "2026-11-27T17:58:52.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1795795434/mayday/episodes/2026-11-27-deepwater-horizon-01-en/501cb9db0fdb73f233b9.mp4"
+}
