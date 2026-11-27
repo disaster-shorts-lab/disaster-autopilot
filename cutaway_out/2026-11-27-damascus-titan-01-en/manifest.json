@@ -1,0 +1,176 @@
+{
+  "episode_id": "2026-11-27-damascus-titan-01-en",
+  "title": "Damascus Titan II 1980",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.994,
+  "duration_s": 56.0,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 6.8
+    },
+    {
+      "id": "s2",
+      "start_s": 6.8,
+      "seconds": 4.83
+    },
+    {
+      "id": "s3",
+      "start_s": 11.63,
+      "seconds": 4.9
+    },
+    {
+      "id": "s4",
+      "start_s": 16.53,
+      "seconds": 5.0
+    },
+    {
+      "id": "s5",
+      "start_s": 21.53,
+      "seconds": 5.63
+    },
+    {
+      "id": "s6",
+      "start_s": 27.17,
+      "seconds": 4.07
+    },
+    {
+      "id": "s7",
+      "start_s": 31.23,
+      "seconds": 4.3
+    },
+    {
+      "id": "s8",
+      "start_s": 35.53,
+      "seconds": 6.83
+    },
+    {
+      "id": "s9",
+      "start_s": 42.37,
+      "seconds": 4.3
+    },
+    {
+      "id": "s10",
+      "start_s": 46.67,
+      "seconds": 9.33
+    }
+  ],
+  "sources": [
+    {
+      "id": "eoa",
+      "title": "Encyclopedia of Arkansas — Titan II Missile Explosion (1980)",
+      "url": "https://encyclopediaofarkansas.net/entries/titan-ii-missile-explosion-2543/"
+    },
+    {
+      "id": "wiki",
+      "title": "1980 Damascus Titan missile explosion — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/1980_Damascus_Titan_missile_explosion"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "text": "A socket dropped during maintenance fell about 80 feet and pierced the missile's first-stage fuel tank, causing it to leak; the fuel vapor later exploded.",
+      "source_ids": [
+        "eoa",
+        "wiki"
+      ]
+    },
+    {
+      "id": "c2",
+      "text": "On September 18, 1980, at about 6:30 p.m., at Titan II Launch Complex 374-7 just north of Damascus, Arkansas.",
+      "source_ids": [
+        "eoa",
+        "wiki"
+      ]
+    },
+    {
+      "id": "c3",
+      "text": "The Titan II missile carried a 9-megaton W-53 nuclear warhead.",
+      "source_ids": [
+        "eoa",
+        "wiki"
+      ]
+    },
+    {
+      "id": "c4",
+      "text": "Airman David P. Powell, doing maintenance, dropped the 8 lb socket of a ratchet wrench; it fell about 80 feet, bounced off a thrust mount and pierced the skin over the first-stage fuel tank, leaking a cloud of fuel.",
+      "source_ids": [
+        "wiki",
+        "eoa"
+      ]
+    },
+    {
+      "id": "c5",
+      "text": "By 9:00 p.m. the Air Force personnel manning the site were evacuated; about an hour later security police began evacuating nearby civilian residents.",
+      "source_ids": [
+        "eoa"
+      ]
+    },
+    {
+      "id": "c6",
+      "text": "At about 3:00 a.m. on September 19 the fuel exploded.",
+      "source_ids": [
+        "eoa",
+        "wiki"
+      ]
+    },
+    {
+      "id": "c7",
+      "text": "The explosion blew the 740-ton launch duct closure door 200 feet into the air; the warhead landed about 100 feet from the complex's entry gate.",
+      "source_ids": [
+        "eoa",
+        "wiki"
+      ]
+    },
+    {
+      "id": "c8",
+      "text": "The warhead's safety features prevented any loss of radioactive material or nuclear detonation.",
+      "source_ids": [
+        "eoa",
+        "wiki"
+      ]
+    },
+    {
+      "id": "c9",
+      "text": "Senior Airman David Livingston died of his injuries; twenty-one people were injured. The complex was never repaired and was sealed with soil, gravel and concrete debris.",
+      "source_ids": [
+        "eoa",
+        "wiki"
+      ]
+    }
+  ],
+  "metadata": {
+    "youtube_title": "The Dropped Socket That Blew Up a Nuclear Missile Silo",
+    "hashtags": [
+      "#TitanII",
+      "#ColdWar",
+      "#TrueStory"
+    ]
+  },
+  "synthetic_media": true,
+  "cover_s": 1.4,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [
+      "movimiento: pantalla en movimiento % = 18.5 (objetivo >= 30)"
+    ],
+    "motion": {
+      "any_moving_pct": 99.9,
+      "local_moving_pct": 96.1,
+      "dead_pct": 0.1,
+      "longest_dead_s": 0.07,
+      "moving_area_pct": 18.5,
+      "composition_change_s": 2.0,
+      "hard_cuts": 0
+    },
+    "duration_s": 56.0,
+    "lufs": -14.1,
+    "size_mb": 24.8
+  }
+}

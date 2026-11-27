@@ -1,0 +1,11 @@
+{"ts": "2026-11-27T21:19:48", "event": "episode_valid", "episode": "2026-11-27-damascus-titan-01-en", "scenes": 10, "words": 163}
+{"ts": "2026-11-27T21:19:48", "event": "voice_models_available", "models": ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]}
+{"ts": "2026-11-27T21:20:05", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-11-27T21:20:05", "event": "voice_paced", "raw_s": 54.96, "tight_s": 54.96, "tempo": 1.012, "wps": 2.97}
+{"ts": "2026-11-27T21:20:20", "event": "subtitles_forced", "match": 0.994, "words": 163}
+{"ts": "2026-11-27T21:20:20", "event": "voice_acted", "duration_s": 54.85}
+{"ts": "2026-11-27T21:20:20", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-11-27T21:20:20", "event": "timeline", "method": "forced", "duration_s": 56.0, "cuts": [6.8, 11.63, 16.53, 21.53, 27.17, 31.23, 35.53, 42.37, 46.67]}
+{"ts": "2026-11-27T21:20:22", "event": "sfx_done"}
+{"ts": "2026-11-27T21:27:06", "event": "render_done", "seconds": 404.2}
+{"ts": "2026-11-27T21:28:42", "event": "qa", "passed": true, "problems": [], "warnings": ["movimiento: pantalla en movimiento % = 18.5 (objetivo >= 30)"], "motion": {"any_moving_pct": 99.9, "local_moving_pct": 96.1, "dead_pct": 0.1, "longest_dead_s": 0.07, "moving_area_pct": 18.5, "composition_change_s": 2.0, "hard_cuts": 0}, "duration_s": 56.0, "lufs": -14.1, "size_mb": 24.8}
