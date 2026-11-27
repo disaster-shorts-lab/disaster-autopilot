@@ -1,0 +1,866 @@
+{
+ "episode_id": "2026-11-27-air-france-447-01-en",
+ "title": "Air France 447",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "air",
+ "music": "tension_v2",
+ "hook": {
+  "type": "number"
+ },
+ "loop": false,
+ "characters": [],
+ "sources": [
+  {
+   "id": "bea",
+   "title": "BEA — Final report on the accident on 1st June 2009 to the Airbus A330-203 F-GZCP, Air France flight AF 447 Rio de Janeiro – Paris (English, via FAA)",
+   "url": "https://www.faa.gov/sites/faa.gov/files/f-cp090601.en_.pdf"
+  },
+  {
+   "id": "npr",
+   "title": "NPR — Crash report confirms Air France 447 crashed due to faulty sensors, pilot error (2012)",
+   "url": "https://www.npr.org/sections/thetwo-way/2012/07/05/156303873/crash-report-confirm-air-france-447-crashed-due-to-faulty-sensors-pilot-error"
+  },
+  {
+   "id": "wiki",
+   "title": "Air France Flight 447 — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Air_France_Flight_447"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "text": "Air France 447 killed all 228 passengers and crew on board; the A330 remained stalled during its entire 3-minute-30-second descent from 38,000 feet. Ice crystals in the pitot tubes started the sequence.",
+   "source_ids": [
+    "wiki",
+    "bea"
+   ]
+  },
+  {
+   "id": "c2",
+   "text": "1 June 2009, Rio de Janeiro (Galeão) to Paris Charles de Gaulle, overnight over the Atlantic; Airbus A330-203.",
+   "source_ids": [
+    "wiki",
+    "bea"
+   ]
+  },
+  {
+   "id": "c3",
+   "text": "The captain left the cockpit for his rest at 02:01:46 UTC, leaving the two first officers at the controls; he re-entered at 02:11:40.",
+   "source_ids": [
+    "wiki",
+    "bea"
+   ]
+  },
+  {
+   "id": "c4",
+   "text": "Ice crystals accumulated in the pitot tubes, which measure airspeed; airspeed indications became inconsistent and at 02:10:05 UTC the autopilot disengaged.",
+   "source_ids": [
+    "wiki",
+    "bea"
+   ]
+  },
+  {
+   "id": "c5",
+   "text": "The pilot flying pulled back on his side-stick, raising the nose; the aircraft climbed to around 38,000 feet.",
+   "source_ids": [
+    "wiki",
+    "bea"
+   ]
+  },
+  {
+   "id": "c6",
+   "text": "The stall warning sounded; the aircraft stalled, and the angle of attack never dropped below 35 degrees after the stall.",
+   "source_ids": [
+    "wiki",
+    "bea"
+   ]
+  },
+  {
+   "id": "c7",
+   "text": "The descent lasted 3 minutes 30 seconds; at the last recorded point the vertical speed was 10,912 feet per minute. Recording stopped at 02:14:28 UTC.",
+   "source_ids": [
+    "wiki",
+    "bea"
+   ]
+  },
+  {
+   "id": "c8",
+   "text": "The flight recorders were not recovered from the ocean floor until May 2011, nearly two years after the accident; the final report was released on 5 July 2012.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c9",
+   "text": "Investigators attributed the crash to faulty (iced) speed sensors and the pilots' inappropriate nose-up control inputs.",
+   "source_ids": [
+    "npr",
+    "bea"
+   ]
+  },
+  {
+   "id": "c10",
+   "text": "The accident is the deadliest in the history of Air France.",
+   "source_ids": [
+    "wiki"
+   ]
+  }
+ ],
+ "metadata": {
+  "youtube_title": "Why This Jet Fell Belly First for 3 Minutes Into the Atlantic",
+  "hashtags": [
+   "#AirFrance447",
+   "#AviationDisaster",
+   "#TrueStory"
+  ]
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "Two hundred twenty-eight people. One frozen sensor. And a jet that falls for three and a half minutes.",
+   "claim_ids": [
+    "c1"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "night",
+    "beats": [
+     {
+      "head": "228",
+      "hi": "PEOPLE ON BOARD",
+      "graphic": {
+       "type": "icons",
+       "icon": "person",
+       "n": 228,
+       "filled": 228,
+       "tone": "white"
+      }
+     },
+     {
+      "on": "frozen",
+      "head": "ONE FROZEN",
+      "hi": "SENSOR",
+      "hi_tone": "ice",
+      "graphic": {
+       "type": "lens",
+       "subject": "text",
+       "text": "PITOT",
+       "label": "speed sensor",
+       "tone": "ice"
+      }
+     },
+     {
+      "on": "falls",
+      "head": "FALLS FOR",
+      "hi": "3 MIN 30 S",
+      "hi_tone": "red",
+      "shake": true,
+      "graphic": {
+       "type": "vehicle",
+       "vehicle": "airliner",
+       "motion": "crash",
+       "color": "#eef2f6"
+      }
+     }
+    ],
+    "tag": "Air France 447"
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "June first, two thousand nine. Air France four forty-seven flies overnight from Rio to Paris.",
+   "claim_ids": [
+    "c2"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "navy",
+    "beats": [
+     {
+      "head": "JUNE 1",
+      "hi": "2009",
+      "graphic": {
+       "type": "globe",
+       "lon": -30,
+       "lat": 5,
+       "label": "Atlantic Ocean",
+       "from": [
+        -95,
+        38
+       ]
+      }
+     },
+     {
+      "on": "Air",
+      "head": "RIO",
+      "hi": "TO PARIS",
+      "graphic": {
+       "type": "map",
+       "bbox": [
+        -60,
+        -28,
+        10,
+        55
+       ],
+       "points": [
+        {
+         "lon": -43.25,
+         "lat": -22.81,
+         "label": "Rio de Janeiro",
+         "side": "right"
+        },
+        {
+         "lon": 2.55,
+         "lat": 49.01,
+         "label": "Paris",
+         "side": "left"
+        }
+       ],
+       "routes": [
+        {
+         "coords": [
+          [
+           -43.25,
+           -22.81
+          ],
+          [
+           2.55,
+           49.01
+          ]
+         ],
+         "tone": "yellow",
+         "dashed": true,
+         "seconds": 3,
+         "icon": "plane"
+        }
+       ]
+      }
+     }
+    ],
+    "transition": "whip"
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "Over the Atlantic, the captain leaves for his rest break. Two co-pilots take the controls.",
+   "claim_ids": [
+    "c3"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "night",
+    "beats": [
+     {
+      "head": "CAPTAIN",
+      "hi": "ON REST BREAK",
+      "graphic": {
+       "type": "cockpit",
+       "view": "night",
+       "bank": 0,
+       "pitch": 2,
+       "throttles": [
+        0.8,
+        0.8
+       ]
+      }
+     },
+     {
+      "on": "Two",
+      "head": "TWO CO-PILOTS",
+      "hi": "FLYING",
+      "hi_tone": "ice"
+     }
+    ],
+    "tag": "Cockpit"
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "Ice crystals clog the speed sensors. The airspeed readings go haywire, and the autopilot shuts off.",
+   "claim_ids": [
+    "c4"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "night",
+    "vehicles": [
+     {
+      "type": "airliner",
+      "x": [
+       0.35,
+       0.65
+      ],
+      "y": 0.45,
+      "scale": 0.7,
+      "facing": "right",
+      "color": "#eef2f6",
+      "lights": true,
+      "wobble": 1
+     }
+    ],
+    "fx": [
+     {
+      "type": "snow",
+      "intensity": 0.6
+     },
+     {
+      "type": "fog",
+      "intensity": 0.4
+     },
+     {
+      "type": "flicker",
+      "start": 3.2,
+      "end": 5
+     }
+    ],
+    "callouts": [
+     {
+      "text": "ICE IN PITOT TUBES",
+      "target": "vehicle:0",
+      "offset": [
+       0.06,
+       -0.01
+      ],
+      "side": "up",
+      "color": "#9fd8ff",
+      "start": 0.4,
+      "end": 3.0
+     },
+     {
+      "text": "AUTOPILOT OFF",
+      "target": "vehicle:0",
+      "side": "up",
+      "color": "#ff3b30",
+      "start": 4.2
+     }
+    ],
+    "sounds": [
+     {
+      "type": "jet_engine",
+      "start": 0
+     },
+     {
+      "type": "cockpit_alarm",
+      "start": 4.2,
+      "end": 5.5
+     }
+    ],
+    "camera": {
+     "follow": "vehicle:0",
+     "from": {
+      "x": 0.45,
+      "y": 0.45,
+      "zoom": 2.2
+     },
+     "to": {
+      "x": 0.55,
+      "y": 0.45,
+      "zoom": 1.8
+     }
+    }
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "The pilot flying pulls back on his stick. The nose rises. The jet climbs to thirty-eight thousand feet.",
+   "claim_ids": [
+    "c5"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "night",
+    "vehicles": [
+     {
+      "type": "airliner",
+      "x": [
+       0.3,
+       0.7
+      ],
+      "y": [
+       0.55,
+       0.35
+      ],
+      "tilt": [
+       0,
+       -14
+      ],
+      "when": [
+       1.0,
+       6
+      ],
+      "scale": 0.7,
+      "facing": "right",
+      "color": "#eef2f6",
+      "lights": true,
+      "trail": true
+     }
+    ],
+    "hud": [
+     {
+      "label": "ALTITUDE",
+      "from": 35000,
+      "to": 38000,
+      "unit": "ft",
+      "pos": "tr",
+      "when": [
+       1.5,
+       6
+      ]
+     }
+    ],
+    "callouts": [
+     {
+      "text": "NOSE UP",
+      "target": "vehicle:0",
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 2.2
+     }
+    ],
+    "sounds": [
+     {
+      "type": "jet_engine",
+      "start": 0
+     }
+    ],
+    "camera": {
+     "follow": "vehicle:0",
+     "from": {
+      "x": 0.4,
+      "y": 0.5,
+      "zoom": 2.0
+     },
+     "to": {
+      "x": 0.6,
+      "y": 0.4,
+      "zoom": 1.7
+     }
+    }
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "Then the stall warning sounds. The wings stop making lift. And he keeps pulling up.",
+   "claim_ids": [
+    "c6"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "dark",
+    "beats": [
+     {
+      "head": "STALL",
+      "hi": "WARNING",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "cockpit",
+       "view": "night",
+       "bank": -8,
+       "pitch": 15,
+       "alarms": [
+        "STALL"
+       ],
+       "stall": true,
+       "shake": true,
+       "throttles": [
+        1,
+        1
+       ]
+      }
+     },
+     {
+      "on": "wings",
+      "head": "THE WINGS",
+      "hi": "LOSE LIFT",
+      "hi_tone": "red"
+     },
+     {
+      "on": "keeps",
+      "head": "HE KEEPS",
+      "hi": "PULLING UP",
+      "hi_tone": "red",
+      "pop": "!"
+     }
+    ],
+    "tag": "Stall",
+    "sounds": [
+     {
+      "type": "stall_warning",
+      "start": 0.2,
+      "end": 4.5
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "The captain rushes back. But the nose stays high, and the jet keeps sinking.",
+   "claim_ids": [
+    "c3",
+    "c6"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "dark",
+    "beats": [
+     {
+      "head": "CAPTAIN",
+      "hi": "RUSHES BACK",
+      "graphic": {
+       "type": "cockpit",
+       "view": "night",
+       "bank": 6,
+       "pitch": 16,
+       "alarms": [
+        "STALL"
+       ],
+       "stall": true,
+       "throttles": [
+        1,
+        1
+       ]
+      }
+     },
+     {
+      "on": "nose",
+      "head": "NOSE",
+      "hi": "STILL HIGH",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "chart",
+       "points": [
+        16,
+        30,
+        40,
+        35,
+        38,
+        36
+       ],
+       "title": "angle of attack",
+       "tone": "red"
+      }
+     }
+    ],
+    "tag": "02:11",
+    "sounds": [
+     {
+      "type": "stall_warning",
+      "start": 0,
+      "end": 3
+     }
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "It falls belly first, nearly eleven thousand feet per minute, for three and a half minutes.",
+   "claim_ids": [
+    "c7"
+   ],
+   "pace": "fast",
+   "visual": {
+    "kind": "world",
+    "sky": "night",
+    "vehicles": [
+     {
+      "type": "airliner",
+      "x": [
+       0.35,
+       0.6
+      ],
+      "y": [
+       0.2,
+       0.78
+      ],
+      "tilt": [
+       -14,
+       -16
+      ],
+      "scale": 0.6,
+      "facing": "right",
+      "color": "#eef2f6",
+      "lights": true,
+      "wobble": 2
+     }
+    ],
+    "fx": [
+     {
+      "type": "pulse",
+      "start": 0
+     }
+    ],
+    "hud": [
+     {
+      "label": "ALTITUDE",
+      "from": 38000,
+      "to": 0,
+      "unit": "ft",
+      "pos": "tr",
+      "alert": true
+     },
+     {
+      "label": "FALLING",
+      "from": 0,
+      "to": 10912,
+      "unit": "ft/min",
+      "pos": "tl"
+     }
+    ],
+    "callouts": [
+     {
+      "text": "NOSE UP, FALLING",
+      "target": "vehicle:0",
+      "side": "up",
+      "color": "#ff3b30",
+      "start": 0.5
+     }
+    ],
+    "sounds": [
+     {
+      "type": "stall_warning",
+      "start": 0,
+      "end": 3
+     },
+     {
+      "type": "wind",
+      "start": 0
+     }
+    ],
+    "camera": {
+     "follow": "vehicle:0",
+     "from": {
+      "x": 0.4,
+      "y": 0.3,
+      "zoom": 1.8
+     },
+     "to": {
+      "x": 0.55,
+      "y": 0.7,
+      "zoom": 1.8
+     }
+    }
+   }
+  },
+  {
+   "id": "s9",
+   "narration": "At two fourteen in the morning, it hits the ocean. All two hundred twenty-eight people die.",
+   "claim_ids": [
+    "c7",
+    "c1"
+   ],
+   "reveal": true,
+   "visual": {
+    "kind": "world",
+    "sky": "night",
+    "water": {
+     "y": 0.62
+    },
+    "vehicles": [
+     {
+      "type": "airliner",
+      "x": [
+       0.4,
+       0.52
+      ],
+      "y": [
+       0.5,
+       0.62
+      ],
+      "tilt": [
+       -14,
+       -12
+      ],
+      "when": [
+       0,
+       1.6
+      ],
+      "ease": "in",
+      "scale": 0.6,
+      "facing": "right",
+      "color": "#eef2f6",
+      "lights": true
+     }
+    ],
+    "fx": [
+     {
+      "type": "splash",
+      "at": [
+       0.52,
+       0.62
+      ],
+      "start": 1.6
+     },
+     {
+      "type": "waves",
+      "intensity": 0.8,
+      "start": 1.6
+     },
+     {
+      "type": "shake",
+      "start": 1.6,
+      "end": 2.3
+     }
+    ],
+    "callouts": [
+     {
+      "text": "228 LIVES LOST",
+      "at": [
+       0.5,
+       0.55
+      ],
+      "side": "up",
+      "color": "#ffffff",
+      "start": 3.4
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.45,
+      "y": 0.55,
+      "zoom": 1.9
+     },
+     "to": {
+      "x": 0.5,
+      "y": 0.58,
+      "zoom": 1.5
+     }
+    }
+   }
+  },
+  {
+   "id": "s10",
+   "narration": "Its black boxes are pulled from the ocean floor nearly two years later.",
+   "claim_ids": [
+    "c8"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "navy",
+    "beats": [
+     {
+      "head": "BLACK BOXES",
+      "hi": "FOUND",
+      "graphic": {
+       "type": "descent",
+       "from": 0,
+       "to": 3900,
+       "unit": "M",
+       "object": "sub",
+       "seconds": 3,
+       "tone": "yellow"
+      }
+     },
+     {
+      "on": "two",
+      "head": "2 YEARS",
+      "hi": "LATER",
+      "graphic": {
+       "type": "timeline",
+       "items": [
+        {
+         "date": "2009",
+         "label": "crash",
+         "tone": "red"
+        },
+        {
+         "date": "2011",
+         "label": "recorders recovered",
+         "tone": "yellow"
+        }
+       ]
+      }
+     }
+    ],
+    "tag": "Search"
+   }
+  },
+  {
+   "id": "s11",
+   "narration": "The verdict: frozen sensors, and a nose up input that nobody undid. The deadliest crash in Air France history.",
+   "claim_ids": [
+    "c9",
+    "c10"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "dark",
+    "beats": [
+     {
+      "head": "THE",
+      "hi": "VERDICT",
+      "graphic": {
+       "type": "cards",
+       "items": [
+        {
+         "label": "Sensors",
+         "text": "iced over"
+        },
+        {
+         "label": "Nose up",
+         "text": "held too long"
+        }
+       ],
+       "question": "Cause?"
+      }
+     },
+     {
+      "on": "frozen",
+      "head": "FROZEN",
+      "hi": "SENSORS",
+      "hi_tone": "ice",
+      "graphic": {
+       "type": "cards",
+       "items": [
+        {
+         "label": "Sensors",
+         "text": "iced over"
+        },
+        {
+         "label": "Nose up",
+         "text": "held too long"
+        }
+       ],
+       "pick": 0
+      }
+     },
+     {
+      "on": "nose",
+      "head": "+ NOSE UP",
+      "hi": "NEVER UNDONE",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "cards",
+       "items": [
+        {
+         "label": "Sensors",
+         "text": "iced over"
+        },
+        {
+         "label": "Nose up",
+         "text": "held too long"
+        }
+       ],
+       "pick": 1
+      }
+     },
+     {
+      "on": "deadliest",
+      "head": "DEADLIEST",
+      "hi": "IN AIR FRANCE HISTORY",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "icons",
+       "icon": "person",
+       "n": 228,
+       "filled": 0,
+       "lost": 228
+      }
+     }
+    ],
+    "tag": "BEA report"
+   }
+  }
+ ]
+}

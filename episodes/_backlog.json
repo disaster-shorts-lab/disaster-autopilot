@@ -42,10 +42,12 @@
    "pillar": "air",
    "angle": "An airliner vanishes over the Atlantic; the black boxes take 2 years to find",
    "official_source": "BEA final report (July 2012)",
-   "parts": 2,
+   "parts": 1,
    "cross_section": "avión en tormenta, caída, fondo marino",
-   "status": "pending",
-   "date": "2009-06-01"
+   "status": "used",
+   "date": "2009-06-01",
+   "style": "infographic",
+   "episode": "episodes/2026-11-27-air-france-447-01-en.json"
   },
   {
    "case": "Gimli Glider – Air Canada 143",

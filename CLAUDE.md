@@ -10,6 +10,11 @@ Responde a Luis en español. Proyecto: Shorts verticales en inglés sobre desast
 - Este canal lo lleva **solo Claude** (sin ChatGPT): investigación, guiones con fuentes, storyboards, render, QA y publicación.
 - Luis solo aprueba gastos, da permisos y crea cuentas. Trabajo **paso a paso**: un paso cada vez, el siguiente solo cuando el anterior está hecho.
 
+## Elegir caso (norma de Luis, 27-11-2026)
+- Lo que más se vuelve viral: gancho muy fuerte, accidente muy trágico (más víctimas), explicación clara y sencilla de la causa, y caso conocido en EE. UU.
+  Valorar estos cuatro criterios por encima de la rotación de pilares al elegir caso (la rotación decide solo entre casos parecidos).
+- Duración: mejor 50–60 s; por encima de 70 s la retención cae.
+
 ## Horario (norma de Luis, 26-11-2026): público de EE. UU.
 - Publicación a las **19:00** y a las **00:00** de Madrid (1 PM y 6 PM en la costa este). Producciones automáticas a las 17:46 y 22:46;
   al decir Luis «publica», el vídeo se programa en Buffer (mode `later`) para su hora. Del 14 al 28-3-2027 todo una hora antes.

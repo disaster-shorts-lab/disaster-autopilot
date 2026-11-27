@@ -158,8 +158,20 @@
    "parts": 1,
    "style": "cutaway",
    "hook": "question",
-   "status": "rendered",
-   "note": "VÍDEO DE LA 1:00 DEL 28-11 (Madrid), hecho en directo por orden de Luis el 27-11 a las ~22:05: sustituye al vídeo de la producción de las 22:46 de hoy (esa producción no debe hacer otro). Fuentes: Encyclopedia of Arkansas, Wikipedia (sin informe oficial en línea). Vista previa: 0 errores, 0 avisos; movimiento 98,7 %, muertos 1,3 %, 0 cortes secos (pantalla en movimiento y composición, orientativos en 2D, no llegan). 163 palabras. Render 1/1 (pedido por Luis, no cuenta como reintento): QA OK, 56,0 s, alineación forzada 99,4 %, movimiento 99,9 % (propio 96,1 %, muertos 0,1 %, 0 cortes secos); aviso: pantalla en movimiento 18,5 %. Pendiente de que Luis diga «publica» (previsto 1:00 del 28-11)."
+   "status": "published",
+   "note": "Hecho en directo por orden de Luis el 27-11 a las ~22:05. Fuentes: Encyclopedia of Arkansas, Wikipedia (sin informe oficial en línea). Vista previa: 0 errores, 0 avisos; movimiento 98,7 %, muertos 1,3 %, 0 cortes secos (pantalla en movimiento y composición, orientativos en 2D, no llegan). 163 palabras. Render 1/1 (pedido por Luis, no cuenta como reintento): QA OK, 56,0 s, alineación forzada 99,4 %, movimiento 99,9 % (propio 96,1 %, muertos 0,1 %, 0 cortes secos); aviso: pantalla en movimiento 18,5 %. Pendiente de que Luis diga «publica» (previsto 1:00 del 28-11).",
+   "published": "Luis dice (27-11 ~22:35) que ya está subido. Sin enlaces registrados."
+  },
+  {
+   "id": "2026-11-27-air-france-447-01-en",
+   "case": "Air France 447 – Rio to Paris (2009)",
+   "pillar": "air",
+   "part": 1,
+   "parts": 1,
+   "style": "infographic",
+   "hook": "number",
+   "status": "queued",
+   "note": "VÍDEO DE LA 1:00 DEL 28-11 (Madrid), hecho en directo por orden de Luis (27-11 ~22:40) con su criterio nuevo: gancho fuerte, accidente trágico con muchas víctimas, explicación sencilla y caso conocido en EE. UU. La producción de las 22:46 no debe hacer otro vídeo. Fuentes: informe final del BEA (inglés, vía FAA), NPR, Wikipedia."
   }
  ],
  "series_pending": []
