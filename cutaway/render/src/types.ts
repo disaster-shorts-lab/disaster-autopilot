@@ -74,6 +74,7 @@ export interface PropSpec {
   at?: Pt; to?: Pt; scale?: number; rotate?: number; color?: string; label?: string;
   fall?: [number, number];                 // cae de y→y (normalizado) durante la escena
   snap?: boolean;                          // apoyar en el suelo/ladera bajo x (por defecto sí)
+  under?: boolean;                         // se dibuja detrás del agua (puente o restos hundidos)
   anim?: { start?: number; end?: number; dx?: number; dy?: number; rotate?: number; scale?: number; opacity?: number; ease?: "linear" | "inOut" | "out" | "in" };   // desplazar, volcar, hundir, desvanecer
   swing?: number;                          // balanceo en grados (péndulo)
   appear?: number;

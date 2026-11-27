@@ -373,6 +373,18 @@ export const World: React.FC<{ v: WorldVisual; t: number; dur: number; uid: stri
     </g>;
   })() : null;
 
+  const propEl = (p: NonNullable<typeof v.props>[number], i: number) => {
+          const at = p.at ?? [0.5, 0.5];
+          const ground = (p.snap ?? !["rope", "pipe", "beam", "lamp", "life_ring"].includes(p.type)) && !(v.tunnels?.length) ? surfaceY(v, at[0] * W, W, H) : null;
+          const y = p.fall ? lerp(p.fall[0], p.fall[1], EASE.in(u)) * H : ground ?? at[1] * H;
+          const to = p.to ? [p.to[0] * W - at[0] * W, p.to[1] * H - y] : [0, 0];
+          const pa = p.anim; const pe = pa ? EASE[pa.ease ?? "inOut"](clamp((t - (pa.start ?? 0)) / Math.max(0.05, (pa.end ?? dur) - (pa.start ?? 0)))) : 0;
+          const px = at[0] * W + (pa?.dx ?? 0) * W * pe, py = y + (pa?.dy ?? 0) * H * pe;
+          const pr = (p.rotate ?? 0) + (pa?.rotate ?? 0) * pe + (p.swing ? p.swing * Math.sin(t * 2.2 + i) : 0);
+          const ps = (p.scale ?? 1) * (1 + ((pa?.scale ?? 1) - 1) * pe);
+          const po = (p.appear !== undefined ? clamp((t - p.appear) / 0.3) : 1) * (pa?.opacity !== undefined ? lerp(1, pa.opacity, pe) : 1);
+          return <g key={i} opacity={po} transform={`translate(${px},${py}) rotate(${pr}) scale(${ps})`}><Prop p={p} t={t} dx={to[0] / (p.scale ?? 1)} dy={to[1] / (p.scale ?? 1)} /></g>;
+  };
   const water = v.water && waterY !== null ? (() => {
     const wv = v.water!;
     const color = wv.color ?? "#2a7bb0";
@@ -541,19 +553,9 @@ export const World: React.FC<{ v: WorldVisual; t: number; dur: number; uid: stri
               const lx = fx * s * f, ly = fy * s; return <Fire x={x + lx * Math.cos(r) - ly * Math.sin(r)} y={y + lx * Math.sin(r) + ly * Math.cos(r)} t={t} size={s} />; })() : null}
           </g>;
         })}
+        {(v.props ?? []).map((p, i) => p.under ? propEl(p, i) : null)}
         {water}
-        {(v.props ?? []).map((p, i) => {
-          const at = p.at ?? [0.5, 0.5];
-          const ground = (p.snap ?? !["rope", "pipe", "beam", "lamp", "life_ring"].includes(p.type)) && !(v.tunnels?.length) ? surfaceY(v, at[0] * W, W, H) : null;
-          const y = p.fall ? lerp(p.fall[0], p.fall[1], EASE.in(u)) * H : ground ?? at[1] * H;
-          const to = p.to ? [p.to[0] * W - at[0] * W, p.to[1] * H - y] : [0, 0];
-          const pa = p.anim; const pe = pa ? EASE[pa.ease ?? "inOut"](clamp((t - (pa.start ?? 0)) / Math.max(0.05, (pa.end ?? dur) - (pa.start ?? 0)))) : 0;
-          const px = at[0] * W + (pa?.dx ?? 0) * W * pe, py = y + (pa?.dy ?? 0) * H * pe;
-          const pr = (p.rotate ?? 0) + (pa?.rotate ?? 0) * pe + (p.swing ? p.swing * Math.sin(t * 2.2 + i) : 0);
-          const ps = (p.scale ?? 1) * (1 + ((pa?.scale ?? 1) - 1) * pe);
-          const po = (p.appear !== undefined ? clamp((t - p.appear) / 0.3) : 1) * (pa?.opacity !== undefined ? lerp(1, pa.opacity, pe) : 1);
-          return <g key={i} opacity={po} transform={`translate(${px},${py}) rotate(${pr}) scale(${ps})`}><Prop p={p} t={t} dx={to[0] / (p.scale ?? 1)} dy={to[1] / (p.scale ?? 1)} /></g>;
-        })}
+        {(v.props ?? []).map((p, i) => p.under ? null : propEl(p, i))}
         {(v.fx ?? []).map((f, i) => f.type !== "debris" ? null : (() => {
           // suelos contra los que chocan: terreno, ladera, fondo marino y suelo de cada túnel
           const statics: Pt[][] = [];

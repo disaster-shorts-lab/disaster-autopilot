@@ -10,7 +10,22 @@
   "type": "number"
  },
  "loop": false,
- "characters": [],
+ "characters": [
+  {
+   "id": "kids",
+   "label": "Kids",
+   "color": "#2f6bff",
+   "style": "stick",
+   "age": "child",
+   "gear": "hair"
+  },
+  {
+   "id": "jeremy",
+   "label": "Jeremy",
+   "color": "#ff7a1a",
+   "style": "stick"
+  }
+ ],
  "sources": [
   {
    "id": "ntsb",
@@ -189,7 +204,7 @@
   },
   {
    "id": "s2",
-   "narration": "Minneapolis. August first, two thousand seven. Rush hour on the I thirty-five W bridge, over the Mississippi.",
+   "narration": "Minneapolis. August first, two thousand seven.",
    "claim_ids": [
     "c3"
    ],
@@ -225,19 +240,6 @@
        "day": 1,
        "tone": "yellow"
       }
-     },
-     {
-      "on": "Rush",
-      "head": "RUSH HOUR",
-      "hi": "I-35W BRIDGE",
-      "sub": "over the Mississippi",
-      "graphic": {
-       "type": "icons",
-       "icon": "car",
-       "n": 40,
-       "filled": 40,
-       "tone": "white"
-      }
      }
     ],
     "transition": "whip"
@@ -245,71 +247,14 @@
   },
   {
    "id": "s3",
-   "narration": "Two lanes are closed for roadwork. Nearly three hundred tons of equipment and materials sit on the deck, right above one weak joint.",
+   "narration": "Rush hour on the I thirty-five W bridge, over the Mississippi. Two lanes are closed for roadwork.",
    "claim_ids": [
+    "c3",
     "c4"
    ],
    "visual": {
-    "kind": "info",
-    "bg": "slate",
-    "beats": [
-     {
-      "head": "ROADWORK",
-      "hi": "2 LANES CLOSED",
-      "graphic": {
-       "type": "vehicle",
-       "vehicle": "truck",
-       "motion": "drift",
-       "scale": 0.8
-      }
-     },
-     {
-      "on": "Nearly",
-      "head": "NEARLY",
-      "hi": "300 TONS",
-      "graphic": {
-       "type": "counter",
-       "from": 0,
-       "to": 300,
-       "unit": "tons",
-       "tone": "yellow",
-       "seconds": 2
-      }
-     },
-     {
-      "on": "sit",
-      "head": "PARKED ON",
-      "hi": "THE DECK"
-     },
-     {
-      "on": "right",
-      "head": "RIGHT ABOVE",
-      "hi": "ONE WEAK JOINT",
-      "hi_tone": "red",
-      "graphic": {
-       "type": "lens",
-       "subject": "text",
-       "text": "U10",
-       "label": "joint U10",
-       "tone": "red"
-      }
-     }
-    ],
-    "tag": "Roadwork"
-   }
-  },
-  {
-   "id": "s4",
-   "narration": "At six oh five in the evening, the center span gives way. Four hundred fifty-six feet of bridge fall one hundred eight feet into the river.",
-   "claim_ids": [
-    "c3",
-    "c5"
-   ],
-   "reveal": true,
-   "visual": {
     "kind": "world",
     "sky": "day",
-    "transition": "cut",
     "water": {
      "y": 0.66
     },
@@ -319,11 +264,11 @@
       "points": [
        [
         0,
-        0.45
+        0.448
        ],
        [
         0.22,
-        0.45
+        0.448
        ],
        [
         0.24,
@@ -344,11 +289,11 @@
       "points": [
        [
         1,
-        0.45
+        0.448
        ],
        [
         0.78,
-        0.45
+        0.448
        ],
        [
         0.76,
@@ -361,6 +306,48 @@
        [
         1,
         1
+       ]
+      ]
+     },
+     {
+      "material": "asphalt",
+      "points": [
+       [
+        0,
+        0.436
+       ],
+       [
+        0.22,
+        0.436
+       ],
+       [
+        0.22,
+        0.448
+       ],
+       [
+        0,
+        0.448
+       ]
+      ]
+     },
+     {
+      "material": "asphalt",
+      "points": [
+       [
+        0.78,
+        0.436
+       ],
+       [
+        1,
+        0.436
+       ],
+       [
+        1,
+        0.448
+       ],
+       [
+        0.78,
+        0.448
        ]
       ]
      }
@@ -377,11 +364,545 @@
        0.44
       ],
       "snap": false,
+      "under": true
+     },
+     {
+      "type": "crate",
+      "at": [
+       0.47,
+       0.44
+      ],
+      "snap": false,
+      "scale": 0.45
+     },
+     {
+      "type": "crate",
+      "at": [
+       0.5,
+       0.44
+      ],
+      "snap": false,
+      "scale": 0.45
+     },
+     {
+      "type": "sandbags",
+      "at": [
+       0.535,
+       0.44
+      ],
+      "snap": false,
+      "scale": 0.5
+     },
+     {
+      "type": "barrel",
+      "at": [
+       0.44,
+       0.44
+      ],
+      "snap": false,
+      "scale": 0.4
+     }
+    ],
+    "vehicles": [
+     {
+      "type": "car",
+      "x": [
+       0.02,
+       0.98
+      ],
+      "y": 0.435,
+      "scale": 0.26,
+      "facing": "right",
+      "color": "#c0392b",
+      "when": [
+       0,
+       6
+      ]
+     },
+     {
+      "type": "car",
+      "x": [
+       0.98,
+       0.05
+      ],
+      "y": 0.435,
+      "scale": 0.26,
+      "facing": "left",
+      "color": "#2f6bff",
+      "when": [
+       0.4,
+       6.5
+      ]
+     },
+     {
+      "type": "bus",
+      "x": [
+       0.0,
+       0.6
+      ],
+      "y": 0.435,
+      "scale": 0.3,
+      "facing": "right",
+      "color": "#ffcc1a",
+      "when": [
+       0,
+       7
+      ]
+     },
+     {
+      "type": "truck",
+      "x": 0.4,
+      "y": 0.435,
+      "scale": 0.27,
+      "facing": "right",
+      "color": "#e8b21a"
+     },
+     {
+      "type": "car",
+      "x": [
+       0.9,
+       0.3
+      ],
+      "y": 0.435,
+      "scale": 0.26,
+      "facing": "left",
+      "color": "#e8eaee",
+      "when": [
+       1.2,
+       7
+      ]
+     }
+    ],
+    "fx": [],
+    "callouts": [
+     {
+      "text": "I-35W BRIDGE",
+      "at": [
+       0.5,
+       0.54
+      ],
+      "side": "down",
+      "color": "#ffd23a",
+      "start": 0.3,
+      "end": 2.6
+     },
+     {
+      "text": "MISSISSIPPI RIVER",
+      "at": [
+       0.5,
+       0.7
+      ],
+      "side": "down",
+      "color": "#9fd8ff",
+      "start": 1.2,
+      "end": 3.4
+     },
+     {
+      "text": "ROADWORK",
+      "target": "vehicle:3",
+      "side": "up",
+      "color": "#ff7a1a",
+      "start": 3.4
+     }
+    ],
+    "sounds": [
+     {
+      "type": "rumble",
+      "start": 0,
+      "gain": 0.4
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.5,
+      "y": 0.5,
+      "zoom": 1.4
+     },
+     "to": {
+      "x": 0.47,
+      "y": 0.47,
+      "zoom": 1.9
+     }
+    },
+    "transition": "zoom"
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "Nearly three hundred tons of equipment and materials sit on the deck, right above one weak joint.",
+   "claim_ids": [
+    "c4"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "day",
+    "water": {
+     "y": 0.66
+    },
+    "shapes": [
+     {
+      "material": "earth",
+      "points": [
+       [
+        0,
+        0.448
+       ],
+       [
+        0.22,
+        0.448
+       ],
+       [
+        0.24,
+        0.66
+       ],
+       [
+        0.28,
+        1
+       ],
+       [
+        0,
+        1
+       ]
+      ]
+     },
+     {
+      "material": "earth",
+      "points": [
+       [
+        1,
+        0.448
+       ],
+       [
+        0.78,
+        0.448
+       ],
+       [
+        0.76,
+        0.66
+       ],
+       [
+        0.72,
+        1
+       ],
+       [
+        1,
+        1
+       ]
+      ]
+     },
+     {
+      "material": "asphalt",
+      "points": [
+       [
+        0,
+        0.436
+       ],
+       [
+        0.22,
+        0.436
+       ],
+       [
+        0.22,
+        0.448
+       ],
+       [
+        0,
+        0.448
+       ]
+      ]
+     },
+     {
+      "material": "asphalt",
+      "points": [
+       [
+        0.78,
+        0.436
+       ],
+       [
+        1,
+        0.436
+       ],
+       [
+        1,
+        0.448
+       ],
+       [
+        0.78,
+        0.448
+       ]
+      ]
+     }
+    ],
+    "props": [
+     {
+      "type": "bridge_truss",
+      "at": [
+       0.78,
+       0.44
+      ],
+      "to": [
+       0.22,
+       0.44
+      ],
+      "snap": false,
+      "under": true
+     },
+     {
+      "type": "crate",
+      "at": [
+       0.47,
+       0.44
+      ],
+      "snap": false,
+      "scale": 0.45
+     },
+     {
+      "type": "crate",
+      "at": [
+       0.5,
+       0.44
+      ],
+      "snap": false,
+      "scale": 0.45
+     },
+     {
+      "type": "sandbags",
+      "at": [
+       0.535,
+       0.44
+      ],
+      "snap": false,
+      "scale": 0.5
+     },
+     {
+      "type": "barrel",
+      "at": [
+       0.44,
+       0.44
+      ],
+      "snap": false,
+      "scale": 0.4
+     },
+     {
+      "type": "crate",
+      "at": [
+       0.51,
+       0.42
+      ],
+      "snap": false,
+      "scale": 0.4
+     }
+    ],
+    "vehicles": [
+     {
+      "type": "truck",
+      "x": 0.4,
+      "y": 0.435,
+      "scale": 0.27,
+      "facing": "right",
+      "color": "#e8b21a"
+     },
+     {
+      "type": "truck",
+      "x": 0.6,
+      "y": 0.435,
+      "scale": 0.27,
+      "facing": "left",
+      "color": "#e8b21a"
+     }
+    ],
+    "fx": [
+     {
+      "type": "glow",
+      "at": [
+       0.47,
+       0.5
+      ],
+      "radius": 0.05,
+      "color": "#ff3b30",
+      "start": 3.6
+     }
+    ],
+    "callouts": [
+     {
+      "text": "NEARLY 300 TONS",
+      "at": [
+       0.5,
+       0.39
+      ],
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 0.5,
+      "end": 3.6
+     },
+     {
+      "text": "JOINT U10",
+      "at": [
+       0.47,
+       0.5
+      ],
+      "side": "down",
+      "color": "#ff3b30",
+      "start": 3.8
+     }
+    ],
+    "sounds": [
+     {
+      "type": "metal_creak",
+      "start": 3.8,
+      "end": 5.5
+     }
+    ],
+    "camera": {
+     "keys": [
+      {
+       "t": 0,
+       "x": 0.5,
+       "y": 0.43,
+       "zoom": 2.0
+      },
+      {
+       "t": 3.3,
+       "x": 0.5,
+       "y": 0.43,
+       "zoom": 2.6
+      },
+      {
+       "t": 4.6,
+       "x": 0.47,
+       "y": 0.48,
+       "zoom": 3.2
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "At six oh five in the evening, the center span gives way. Four hundred fifty-six feet of bridge fall one hundred eight feet into the river.",
+   "claim_ids": [
+    "c3",
+    "c5"
+   ],
+   "reveal": true,
+   "visual": {
+    "kind": "world",
+    "sky": "day",
+    "water": {
+     "y": 0.66
+    },
+    "shapes": [
+     {
+      "material": "earth",
+      "points": [
+       [
+        0,
+        0.448
+       ],
+       [
+        0.22,
+        0.448
+       ],
+       [
+        0.24,
+        0.66
+       ],
+       [
+        0.28,
+        1
+       ],
+       [
+        0,
+        1
+       ]
+      ]
+     },
+     {
+      "material": "earth",
+      "points": [
+       [
+        1,
+        0.448
+       ],
+       [
+        0.78,
+        0.448
+       ],
+       [
+        0.76,
+        0.66
+       ],
+       [
+        0.72,
+        1
+       ],
+       [
+        1,
+        1
+       ]
+      ]
+     },
+     {
+      "material": "asphalt",
+      "points": [
+       [
+        0,
+        0.436
+       ],
+       [
+        0.22,
+        0.436
+       ],
+       [
+        0.22,
+        0.448
+       ],
+       [
+        0,
+        0.448
+       ]
+      ]
+     },
+     {
+      "material": "asphalt",
+      "points": [
+       [
+        0.78,
+        0.436
+       ],
+       [
+        1,
+        0.436
+       ],
+       [
+        1,
+        0.448
+       ],
+       [
+        0.78,
+        0.448
+       ]
+      ]
+     }
+    ],
+    "props": [
+     {
+      "type": "bridge_truss",
+      "at": [
+       0.78,
+       0.44
+      ],
+      "to": [
+       0.22,
+       0.44
+      ],
+      "snap": false,
+      "under": true,
       "anim": {
        "start": 1.9,
        "end": 3.5,
-       "dy": 0.2,
-       "rotate": -5,
+       "dy": 0.25,
+       "rotate": -4,
        "ease": "in"
       }
      }
@@ -391,7 +912,7 @@
       "type": "bus",
       "x": 0.17,
       "y": 0.435,
-      "scale": 0.32,
+      "scale": 0.3,
       "facing": "right",
       "color": "#ffcc1a"
      },
@@ -400,14 +921,14 @@
       "x": 0.33,
       "y": [
        0.435,
-       0.64
+       0.695
       ],
       "when": [
        1.9,
-       3.5
+       3.6
       ],
       "ease": "in",
-      "scale": 0.28,
+      "scale": 0.26,
       "facing": "right",
       "color": "#c0392b"
      },
@@ -416,30 +937,30 @@
       "x": 0.5,
       "y": [
        0.435,
-       0.645
+       0.7
       ],
       "when": [
        1.9,
-       3.5
+       3.7
       ],
       "ease": "in",
-      "scale": 0.28,
+      "scale": 0.27,
       "facing": "left",
-      "color": "#e8eaee"
+      "color": "#e8b21a"
      },
      {
       "type": "car",
       "x": 0.66,
       "y": [
        0.435,
-       0.65
+       0.7
       ],
       "when": [
        1.9,
-       3.5
+       3.6
       ],
       "ease": "in",
-      "scale": 0.28,
+      "scale": 0.26,
       "facing": "left",
       "color": "#2f6bff"
      },
@@ -447,7 +968,7 @@
       "type": "car",
       "x": 0.88,
       "y": 0.435,
-      "scale": 0.28,
+      "scale": 0.26,
       "facing": "left",
       "color": "#8e8c86"
      }
@@ -456,37 +977,44 @@
      {
       "type": "shake",
       "start": 1.9,
-      "end": 3.0
+      "end": 3.2
+     },
+     {
+      "type": "splash",
+      "at": [
+       0.33,
+       0.66
+      ],
+      "start": 3.3
+     },
+     {
+      "type": "splash",
+      "at": [
+       0.55,
+       0.66
+      ],
+      "start": 3.4
+     },
+     {
+      "type": "splash",
+      "at": [
+       0.7,
+       0.66
+      ],
+      "start": 3.5
      },
      {
       "type": "dust",
       "at": [
        0.5,
-       0.6
+       0.62
       ],
-      "start": 3.1
+      "start": 3.4
      },
      {
-      "type": "splash",
-      "at": [
-       0.5,
-       0.66
-      ],
-      "start": 3.9
-     }
-    ],
-    "hud": [
-     {
-      "label": "FALL",
-      "from": 0,
-      "to": 108,
-      "unit": "ft",
-      "pos": "tr",
-      "when": [
-       1.9,
-       3.5
-      ],
-      "alert": true
+      "type": "waves",
+      "intensity": 0.7,
+      "start": 3.4
      }
     ],
     "callouts": [
@@ -494,19 +1022,12 @@
       "text": "456 FT MAIN SPAN",
       "at": [
        0.5,
-       0.38
+       0.54
       ],
-      "side": "up",
+      "side": "down",
       "color": "#ffd23a",
       "start": 0.3,
       "end": 1.9
-     },
-     {
-      "text": "SCHOOL BUS",
-      "target": "vehicle:0",
-      "side": "up",
-      "color": "#ffd23a",
-      "start": 3.9
      }
     ],
     "sounds": [
@@ -523,75 +1044,270 @@
       "type": "rumble",
       "start": 2.0,
       "end": 3.7
+     },
+     {
+      "type": "splash",
+      "start": 3.3
      }
     ],
     "camera": {
+     "auto": false,
      "from": {
       "x": 0.5,
       "y": 0.5,
-      "zoom": 1.5
+      "zoom": 1.45
      },
      "to": {
-      "x": 0.47,
-      "y": 0.56,
-      "zoom": 1.7
+      "x": 0.5,
+      "y": 0.55,
+      "zoom": 1.6
      }
-    }
+    },
+    "transition": "zoom",
+    "hud": [
+     {
+      "label": "FALL",
+      "from": 0,
+      "to": 108,
+      "unit": "ft",
+      "pos": "tr",
+      "when": [
+       1.9,
+       3.5
+      ],
+      "alert": true
+     }
+    ]
    }
   },
   {
-   "id": "s5",
+   "id": "s6",
    "narration": "A school bus stops at the broken edge, against the guardrail. Twenty-year-old Jeremy Hernandez kicks out the rear emergency exit and gets the kids out.",
    "claim_ids": [
     "c6"
    ],
    "visual": {
-    "kind": "info",
-    "bg": "slate",
-    "beats": [
+    "kind": "world",
+    "sky": "day",
+    "water": {
+     "y": 0.66
+    },
+    "shapes": [
      {
-      "head": "SCHOOL BUS",
-      "hi": "AT THE EDGE",
-      "hi_tone": "red",
-      "graphic": {
-       "type": "vehicle",
-       "vehicle": "bus",
-       "motion": "still",
-       "damaged": true,
-       "tilt": -4
-      }
+      "material": "earth",
+      "points": [
+       [
+        0,
+        0.448
+       ],
+       [
+        0.22,
+        0.448
+       ],
+       [
+        0.24,
+        0.66
+       ],
+       [
+        0.28,
+        1
+       ],
+       [
+        0,
+        1
+       ]
+      ]
      },
      {
-      "on": "Twenty-year-old",
-      "pre": "Staff member, age 20",
-      "head": "JEREMY",
-      "hi": "HERNANDEZ"
+      "material": "earth",
+      "points": [
+       [
+        1,
+        0.448
+       ],
+       [
+        0.78,
+        0.448
+       ],
+       [
+        0.76,
+        0.66
+       ],
+       [
+        0.72,
+        1
+       ],
+       [
+        1,
+        1
+       ]
+      ]
      },
      {
-      "on": "kicks",
-      "head": "KICKS OUT",
-      "hi": "THE REAR EXIT",
-      "shake": true
+      "material": "asphalt",
+      "points": [
+       [
+        0,
+        0.436
+       ],
+       [
+        0.22,
+        0.436
+       ],
+       [
+        0.22,
+        0.448
+       ],
+       [
+        0,
+        0.448
+       ]
+      ]
      },
      {
-      "on": "gets",
-      "head": "GETS THE KIDS",
-      "hi": "OUT",
-      "hi_tone": "green",
-      "graphic": {
-       "type": "icons",
-       "icon": "person",
-       "n": 30,
-       "filled": 30,
-       "tone": "green"
+      "material": "asphalt",
+      "points": [
+       [
+        0.78,
+        0.436
+       ],
+       [
+        1,
+        0.436
+       ],
+       [
+        1,
+        0.448
+       ],
+       [
+        0.78,
+        0.448
+       ]
+      ]
+     }
+    ],
+    "props": [
+     {
+      "type": "bridge_truss",
+      "at": [
+       0.78,
+       0.44
+      ],
+      "to": [
+       0.22,
+       0.44
+      ],
+      "snap": false,
+      "under": true,
+      "anim": {
+       "start": 0,
+       "end": 0.01,
+       "dy": 0.25,
+       "rotate": -4
       }
      }
     ],
-    "tag": "The bus"
+    "vehicles": [
+     {
+      "type": "bus",
+      "x": 0.17,
+      "y": 0.435,
+      "scale": 0.3,
+      "facing": "right",
+      "color": "#ffcc1a"
+     }
+    ],
+    "fx": [
+     {
+      "type": "smoke",
+      "at": [
+       0.3,
+       0.64
+      ],
+      "start": 0
+     },
+     {
+      "type": "dust",
+      "at": [
+       0.3,
+       0.6
+      ],
+      "start": 0
+     }
+    ],
+    "callouts": [
+     {
+      "text": "SCHOOL BUS",
+      "target": "vehicle:0",
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 0.3,
+      "end": 2.8
+     },
+     {
+      "text": "JEREMY HERNANDEZ, 20",
+      "target": "actor:1",
+      "side": "up",
+      "color": "#ff7a1a",
+      "start": 3.0,
+      "end": 5.2
+     }
+    ],
+    "sounds": [],
+    "actors": [
+     {
+      "character": "kids",
+      "pose": "walk",
+      "path": [
+       [
+        0.11,
+        0.44
+       ],
+       [
+        0.02,
+        0.44
+       ]
+      ],
+      "progress": [
+       0,
+       1
+      ],
+      "crowd": 8,
+      "stagger": 0.45,
+      "appear": 5.0,
+      "snap": false,
+      "scale": 0.28
+     },
+     {
+      "character": "jeremy",
+      "pose": "wave",
+      "at": [
+       0.115,
+       0.44
+      ],
+      "snap": false,
+      "scale": 0.3,
+      "appear": 2.6,
+      "facing": "left"
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.17,
+      "y": 0.44,
+      "zoom": 2.6
+     },
+     "to": {
+      "x": 0.13,
+      "y": 0.44,
+      "zoom": 3.0
+     }
+    },
+    "transition": "whip"
    }
   },
   {
-   "id": "s6",
+   "id": "s7",
    "narration": "Thirteen people die. One hundred forty-five are injured.",
    "claim_ids": [
     "c7"
@@ -630,7 +1346,7 @@
    }
   },
   {
-   "id": "s7",
+   "id": "s8",
    "narration": "So why does a highway bridge just fall? It was rated structurally deficient, for rust. But rust is not what brought it down.",
    "claim_ids": [
     "c8"
@@ -678,7 +1394,7 @@
    }
   },
   {
-   "id": "s8",
+   "id": "s9",
    "narration": "Investigators find a design error, older than the bridge itself. It opened in nineteen sixty-seven. The gusset plates at joint U ten are too thin.",
    "claim_ids": [
     "c9",
@@ -757,7 +1473,7 @@
    }
   },
   {
-   "id": "s9",
+   "id": "s10",
    "narration": "For forty years, they hold. But repaving adds weight. Then the roadwork piles on more. And the plates fail.",
    "claim_ids": [
     "c10"
@@ -826,7 +1542,7 @@
    }
   },
   {
-   "id": "s10",
+   "id": "s11",
    "narration": "A new bridge opens just over a year later. The old one stood for forty years on a plate half as thick as it needed to be.",
    "claim_ids": [
     "c11",

@@ -168,6 +168,7 @@ Todo está en `cutaway/spec.json` (el validador rechaza cualquier nombre que no 
 
 **Objetos** (`props`): `anim: {start, end, dx, dy, rotate, scale, opacity, ease}` (dx, dy en fracción del mundo) para volcar, hundir, desplazar o desvanecer
 (puente que cae: `dy: 0.2, rotate: 9, ease: "in"`); `swing: grados` (péndulo: pasarelas, lámparas, cuerdas); `appear: s`.
+`under: true` dibuja el objeto detrás del agua: un tramo de puente o unos restos que caen al río quedan sumergidos (se ven a través del agua) en vez de flotar encima (Luis, 27-11-2026). Los vehículos ya se dibujan detrás del agua: para hundirlos, su `y` final debe quedar por debajo de `water.y`.
 
 **Personas:** `crowd: n` (≤ 40) repite al actor con `spread` (0,045 del ancho por defecto) y fase y tamaño algo distintos: los 13 de Tham Luang, los 33 mineros, pasajeros evacuando, tripulación. `stagger: s` hace que aparezcan uno tras otro.
 
