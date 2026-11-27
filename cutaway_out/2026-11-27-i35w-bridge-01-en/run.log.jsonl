@@ -1,0 +1,11 @@
+{"ts": "2026-11-27T17:07:09", "event": "episode_valid", "episode": "2026-11-27-i35w-bridge-01-en", "scenes": 10, "words": 213}
+{"ts": "2026-11-27T17:07:09", "event": "voice_models_available", "models": ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]}
+{"ts": "2026-11-27T17:07:27", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-11-27T17:07:28", "event": "voice_paced", "raw_s": 68.37, "tight_s": 68.03, "tempo": 0.958, "wps": 3.0}
+{"ts": "2026-11-27T17:07:47", "event": "subtitles_forced", "match": 0.991, "words": 213}
+{"ts": "2026-11-27T17:07:47", "event": "voice_acted", "duration_s": 71.93}
+{"ts": "2026-11-27T17:07:47", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-11-27T17:07:47", "event": "timeline", "method": "forced", "duration_s": 73.1, "cuts": [7.17, 13.37, 22.1, 30.43, 38.53, 42.5, 50.1, 58.6, 66.07]}
+{"ts": "2026-11-27T17:07:50", "event": "sfx_done"}
+{"ts": "2026-11-27T17:12:40", "event": "render_done", "seconds": 290.0}
+{"ts": "2026-11-27T17:14:19", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 50.9, "local_moving_pct": 50.9, "dead_pct": 49.1, "longest_dead_s": 2.47, "moving_area_pct": 5.0, "composition_change_s": 3.32, "hard_cuts": 1}, "duration_s": 73.1, "lufs": -14.4, "size_mb": 13.4}

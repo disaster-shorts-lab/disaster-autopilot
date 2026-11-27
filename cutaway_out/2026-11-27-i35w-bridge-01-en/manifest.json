@@ -1,0 +1,193 @@
+{
+  "episode_id": "2026-11-27-i35w-bridge-01-en",
+  "title": "I-35W Bridge 2007",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.991,
+  "duration_s": 73.1,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 7.17
+    },
+    {
+      "id": "s2",
+      "start_s": 7.17,
+      "seconds": 6.2
+    },
+    {
+      "id": "s3",
+      "start_s": 13.37,
+      "seconds": 8.73
+    },
+    {
+      "id": "s4",
+      "start_s": 22.1,
+      "seconds": 8.33
+    },
+    {
+      "id": "s5",
+      "start_s": 30.43,
+      "seconds": 8.1
+    },
+    {
+      "id": "s6",
+      "start_s": 38.53,
+      "seconds": 3.97
+    },
+    {
+      "id": "s7",
+      "start_s": 42.5,
+      "seconds": 7.6
+    },
+    {
+      "id": "s8",
+      "start_s": 50.1,
+      "seconds": 8.5
+    },
+    {
+      "id": "s9",
+      "start_s": 58.6,
+      "seconds": 7.47
+    },
+    {
+      "id": "s10",
+      "start_s": 66.07,
+      "seconds": 7.03
+    }
+  ],
+  "sources": [
+    {
+      "id": "ntsb",
+      "title": "NTSB — Collapse of I-35W Highway Bridge, Minneapolis, Minnesota, August 1, 2007 (HAR-08/03)",
+      "url": "https://www.ntsb.gov/investigations/Pages/HWY07MH024.aspx"
+    },
+    {
+      "id": "mnhs",
+      "title": "MNopedia (Minnesota Historical Society) — I-35W Bridge Collapse",
+      "url": "https://www.mnhs.org/mnopedia/search/index/event/i-35w-bridge-collapse"
+    },
+    {
+      "id": "wiki",
+      "title": "I-35W Mississippi River bridge — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/I-35W_Mississippi_River_bridge"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "text": "A total of 111 vehicles were on the portion of the bridge that collapsed.",
+      "source_ids": [
+        "ntsb"
+      ]
+    },
+    {
+      "id": "c2",
+      "text": "Gusset plate U10 was half an inch thick when it should have been one inch thick.",
+      "source_ids": [
+        "mnhs"
+      ]
+    },
+    {
+      "id": "c3",
+      "text": "The I-35W bridge over the Mississippi River in Minneapolis collapsed about 6:05 p.m. on Wednesday, August 1, 2007, during the evening rush hour.",
+      "source_ids": [
+        "ntsb",
+        "mnhs"
+      ]
+    },
+    {
+      "id": "c4",
+      "text": "Two inside southbound lanes were closed for construction; construction equipment and aggregates were positioned on the center section of the deck truss, nearly 300 tons placed right over gusset plate U10.",
+      "source_ids": [
+        "ntsb",
+        "mnhs"
+      ]
+    },
+    {
+      "id": "c5",
+      "text": "About 456 feet of the main span fell 108 feet into the river.",
+      "source_ids": [
+        "ntsb",
+        "mnhs"
+      ]
+    },
+    {
+      "id": "c6",
+      "text": "A school bus came to rest against the guardrail of the collapsed structure; Jeremy Hernandez, a 20-year-old staff member on the bus, kicked out the rear emergency exit and helped the children to safety.",
+      "source_ids": [
+        "wiki",
+        "mnhs"
+      ]
+    },
+    {
+      "id": "c7",
+      "text": "13 people died and 145 people were injured.",
+      "source_ids": [
+        "ntsb",
+        "mnhs"
+      ]
+    },
+    {
+      "id": "c8",
+      "text": "The bridge was rated 'structurally deficient' (1990, again 2005), citing corrosion in its bearings, but the NTSB final report found corrosion was not a contributing factor.",
+      "source_ids": [
+        "wiki",
+        "mnhs"
+      ]
+    },
+    {
+      "id": "c9",
+      "text": "NTSB probable cause: inadequate load capacity, due to a design error by Sverdrup & Parcel, of the gusset plates at the U10 nodes. The bridge opened in 1967.",
+      "source_ids": [
+        "ntsb",
+        "mnhs",
+        "wiki"
+      ]
+    },
+    {
+      "id": "c10",
+      "text": "The plates failed under substantial increases in the weight of the bridge from previous modifications plus the traffic and concentrated construction loads on the day of the collapse.",
+      "source_ids": [
+        "ntsb"
+      ]
+    },
+    {
+      "id": "c11",
+      "text": "The replacement I-35W Saint Anthony Falls Bridge opened on September 18, 2008.",
+      "source_ids": [
+        "wiki"
+      ]
+    }
+  ],
+  "metadata": {
+    "youtube_title": "The Bridge That Fell Because of One Half-Inch Plate",
+    "hashtags": [
+      "#I35W",
+      "#BridgeCollapse",
+      "#Engineering"
+    ]
+  },
+  "synthetic_media": true,
+  "cover_s": 2.5,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 50.9,
+      "local_moving_pct": 50.9,
+      "dead_pct": 49.1,
+      "longest_dead_s": 2.47,
+      "moving_area_pct": 5.0,
+      "composition_change_s": 3.32,
+      "hard_cuts": 1
+    },
+    "duration_s": 73.1,
+    "lufs": -14.4,
+    "size_mb": 13.4
+  }
+}
