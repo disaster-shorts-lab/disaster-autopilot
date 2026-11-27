@@ -1,0 +1,168 @@
+{
+  "episode_id": "2026-11-27-deepwater-horizon-01-en",
+  "title": "Deepwater Horizon",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.995,
+  "duration_s": 63.07,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 6.63
+    },
+    {
+      "id": "s2",
+      "start_s": 6.63,
+      "seconds": 6.57
+    },
+    {
+      "id": "s3",
+      "start_s": 13.2,
+      "seconds": 6.87
+    },
+    {
+      "id": "s4",
+      "start_s": 20.07,
+      "seconds": 7.37
+    },
+    {
+      "id": "s5",
+      "start_s": 27.43,
+      "seconds": 6.77
+    },
+    {
+      "id": "s6",
+      "start_s": 34.2,
+      "seconds": 4.53
+    },
+    {
+      "id": "s7",
+      "start_s": 38.73,
+      "seconds": 7.4
+    },
+    {
+      "id": "s8",
+      "start_s": 46.13,
+      "seconds": 7.47
+    },
+    {
+      "id": "s9",
+      "start_s": 53.6,
+      "seconds": 9.47
+    }
+  ],
+  "sources": [
+    {
+      "id": "csb",
+      "title": "U.S. Chemical Safety Board — Macondo blowout and explosion, investigation report executive summary (2016)",
+      "url": "https://csb.gov/assets/1/20/20160412_Macondo_Full_Exec_Summary.pdf"
+    },
+    {
+      "id": "uscg",
+      "title": "Republic of the Marshall Islands / U.S. Coast Guard — Deepwater Horizon marine casualty investigation report (2011)",
+      "url": "https://www.dco.uscg.mil/Portals/9/OCSNCOE/Casualty-Information/DWH-Macondo/RMI/RMI-DWH-Investigation-Report.pdf"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "text": "About 36 hours after the initial release of hydrocarbons, the Deepwater Horizon capsized and sank.",
+      "source_ids": [
+        "uscg"
+      ]
+    },
+    {
+      "id": "c2",
+      "text": "BP and Transocean personnel misinterpreted a test to assess cement barrier integrity.",
+      "source_ids": [
+        "csb"
+      ]
+    },
+    {
+      "id": "c3",
+      "text": "On 20 April 2010 the Deepwater Horizon was at the Macondo well, Mississippi Canyon Block 252, Gulf of Mexico, about 50 miles off Louisiana, in water just over 4,900 ft deep.",
+      "source_ids": [
+        "csb",
+        "uscg"
+      ]
+    },
+    {
+      "id": "c4",
+      "text": "126 persons were on board; 115 were evacuated.",
+      "source_ids": [
+        "uscg",
+        "csb"
+      ]
+    },
+    {
+      "id": "c5",
+      "text": "Removing mud allowed hydrocarbons to flow past the failed cement barrier; they flowed from the reservoir for almost an hour without human detection.",
+      "source_ids": [
+        "csb"
+      ]
+    },
+    {
+      "id": "c6",
+      "text": "The well contents erupted onto the rig floor 2-3 minutes after hydrocarbons entered the riser; oil and gas gushed onto the rig, igniting and exploding.",
+      "source_ids": [
+        "csb"
+      ]
+    },
+    {
+      "id": "c7",
+      "text": "The blowout preventer's emergency system was likely activated but buckled drillpipe kept the blind shear ram from fully closing and sealing the well.",
+      "source_ids": [
+        "csb"
+      ]
+    },
+    {
+      "id": "c8",
+      "text": "The nearby supply vessel Damon B. Bankston substantially contributed to the evacuation; 11 people died.",
+      "source_ids": [
+        "uscg",
+        "csb"
+      ]
+    },
+    {
+      "id": "c9",
+      "text": "The flow was stopped on 15 July 2010; about 4 million barrels of hydrocarbons were released.",
+      "source_ids": [
+        "uscg",
+        "csb"
+      ]
+    }
+  ],
+  "metadata": {
+    "youtube_title": "The Test That Said Stop: How Deepwater Horizon Blew Up",
+    "hashtags": [
+      "#DeepwaterHorizon",
+      "#OilRig",
+      "#TrueStory"
+    ]
+  },
+  "synthetic_media": true,
+  "cover_s": 1.4,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [
+      "movimiento: pantalla en movimiento % = 18.1 (objetivo >= 30)",
+      "movimiento: cambio de composición cada s = 4.2 (objetivo <= 2.2)"
+    ],
+    "motion": {
+      "any_moving_pct": 97.6,
+      "local_moving_pct": 91.9,
+      "dead_pct": 2.4,
+      "longest_dead_s": 0.27,
+      "moving_area_pct": 18.1,
+      "composition_change_s": 4.2,
+      "hard_cuts": 0
+    },
+    "duration_s": 63.07,
+    "lufs": -13.9,
+    "size_mb": 20.8
+  }
+}
