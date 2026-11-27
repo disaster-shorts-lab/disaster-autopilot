@@ -1,11 +1,11 @@
-{"ts": "2026-11-27T14:34:27", "event": "episode_valid", "episode": "2026-11-27-deepwater-horizon-01-en", "scenes": 9, "words": 187}
-{"ts": "2026-11-27T14:34:28", "event": "voice_models_available", "models": ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]}
-{"ts": "2026-11-27T14:34:45", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
-{"ts": "2026-11-27T14:34:45", "event": "voice_paced", "raw_s": 62.21, "tight_s": 61.33, "tempo": 0.984, "wps": 3.05}
-{"ts": "2026-11-27T14:35:05", "event": "subtitles_forced", "match": 0.995, "words": 187}
-{"ts": "2026-11-27T14:35:05", "event": "voice_acted", "duration_s": 61.93}
-{"ts": "2026-11-27T14:35:05", "event": "photos", "available": 0, "requested": 0}
-{"ts": "2026-11-27T14:35:05", "event": "timeline", "method": "forced", "duration_s": 63.07, "cuts": [6.63, 13.2, 20.07, 27.43, 34.2, 38.73, 46.13, 53.6]}
-{"ts": "2026-11-27T14:35:08", "event": "sfx_done"}
-{"ts": "2026-11-27T14:43:40", "event": "render_done", "seconds": 512.8}
-{"ts": "2026-11-27T14:45:45", "event": "qa", "passed": true, "problems": [], "warnings": ["movimiento: pantalla en movimiento % = 18.1 (objetivo >= 30)", "movimiento: cambio de composición cada s = 4.2 (objetivo <= 2.2)"], "motion": {"any_moving_pct": 97.6, "local_moving_pct": 91.9, "dead_pct": 2.4, "longest_dead_s": 0.27, "moving_area_pct": 18.1, "composition_change_s": 4.2, "hard_cuts": 0}, "duration_s": 63.07, "lufs": -13.9, "size_mb": 20.8}
+{"ts": "2026-11-27T15:08:27", "event": "episode_valid", "episode": "2026-11-27-deepwater-horizon-01-en", "scenes": 9, "words": 187}
+{"ts": "2026-11-27T15:08:27", "event": "voice_models_available", "models": ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]}
+{"ts": "2026-11-27T15:08:45", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-11-27T15:08:45", "event": "voice_paced", "raw_s": 61.35, "tight_s": 60.95, "tempo": 0.978, "wps": 3.0}
+{"ts": "2026-11-27T15:09:03", "event": "subtitles_forced", "match": 0.995, "words": 187}
+{"ts": "2026-11-27T15:09:03", "event": "voice_acted", "duration_s": 62.79}
+{"ts": "2026-11-27T15:09:03", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-11-27T15:09:03", "event": "timeline", "method": "forced", "duration_s": 63.93, "cuts": [6.53, 13.03, 19.33, 26.5, 33.97, 38.53, 46.13, 54.2]}
+{"ts": "2026-11-27T15:09:06", "event": "sfx_done"}
+{"ts": "2026-11-27T15:15:52", "event": "render_done", "seconds": 406.1}
+{"ts": "2026-11-27T15:17:35", "event": "qa", "passed": true, "problems": [], "warnings": ["movimiento: pantalla en movimiento % = 17.9 (objetivo >= 30)", "movimiento: cambio de composición cada s = 4.92 (objetivo <= 2.2)"], "motion": {"any_moving_pct": 97.3, "local_moving_pct": 92.1, "dead_pct": 2.7, "longest_dead_s": 0.4, "moving_area_pct": 17.9, "composition_change_s": 4.92, "hard_cuts": 0}, "duration_s": 63.93, "lufs": -14.0, "size_mb": 20.6}

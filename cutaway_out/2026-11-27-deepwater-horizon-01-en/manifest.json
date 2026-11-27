@@ -6,52 +6,52 @@
   "voice_engine": "gemini-3.8-flash-tts",
   "alignment": "forced",
   "alignment_match": 0.995,
-  "duration_s": 63.07,
+  "duration_s": 63.93,
   "scenes": [
     {
       "id": "s1",
       "start_s": 0.0,
-      "seconds": 6.63
+      "seconds": 6.53
     },
     {
       "id": "s2",
-      "start_s": 6.63,
-      "seconds": 6.57
+      "start_s": 6.53,
+      "seconds": 6.5
     },
     {
       "id": "s3",
-      "start_s": 13.2,
-      "seconds": 6.87
+      "start_s": 13.03,
+      "seconds": 6.3
     },
     {
       "id": "s4",
-      "start_s": 20.07,
-      "seconds": 7.37
+      "start_s": 19.33,
+      "seconds": 7.17
     },
     {
       "id": "s5",
-      "start_s": 27.43,
-      "seconds": 6.77
+      "start_s": 26.5,
+      "seconds": 7.47
     },
     {
       "id": "s6",
-      "start_s": 34.2,
-      "seconds": 4.53
+      "start_s": 33.97,
+      "seconds": 4.57
     },
     {
       "id": "s7",
-      "start_s": 38.73,
-      "seconds": 7.4
+      "start_s": 38.53,
+      "seconds": 7.6
     },
     {
       "id": "s8",
       "start_s": 46.13,
-      "seconds": 7.47
+      "seconds": 8.07
     },
     {
       "id": "s9",
-      "start_s": 53.6,
-      "seconds": 9.47
+      "start_s": 54.2,
+      "seconds": 9.73
     }
   ],
   "sources": [
@@ -149,20 +149,20 @@
     "passed": true,
     "problems": [],
     "warnings": [
-      "movimiento: pantalla en movimiento % = 18.1 (objetivo >= 30)",
-      "movimiento: cambio de composición cada s = 4.2 (objetivo <= 2.2)"
+      "movimiento: pantalla en movimiento % = 17.9 (objetivo >= 30)",
+      "movimiento: cambio de composición cada s = 4.92 (objetivo <= 2.2)"
     ],
     "motion": {
-      "any_moving_pct": 97.6,
-      "local_moving_pct": 91.9,
-      "dead_pct": 2.4,
-      "longest_dead_s": 0.27,
-      "moving_area_pct": 18.1,
-      "composition_change_s": 4.2,
+      "any_moving_pct": 97.3,
+      "local_moving_pct": 92.1,
+      "dead_pct": 2.7,
+      "longest_dead_s": 0.4,
+      "moving_area_pct": 17.9,
+      "composition_change_s": 4.92,
       "hard_cuts": 0
     },
-    "duration_s": 63.07,
-    "lufs": -13.9,
-    "size_mb": 20.8
+    "duration_s": 63.93,
+    "lufs": -14.0,
+    "size_mb": 20.6
   }
 }
