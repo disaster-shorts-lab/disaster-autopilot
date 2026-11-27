@@ -131,6 +131,17 @@
    "status": "scheduled",
    "note": "Producción para las 19:00 del viernes 27-11-2026, pedida por Luis en directo a las 15:07 («hay que hacer el vídeo de hoy»). Fuentes oficiales: CSB (resumen ejecutivo 2016) e informe RMI/USCG (2011). Vista previa: 0 errores, 0 avisos; movimiento 97,7%, muertos 2,3%, tramo quieto 0,3 s, 0 cortes secos (pantalla en movimiento y composición son orientativos en 2D). Render 1/1 sin reintento (run 46016850014): QA OK, 63,1 s, −13,9 LUFS, alineación forzada 99,5%, movimiento 97,6% (propio 91,9%, muertos 2,4%, tramo quieto 0,27 s, 0 cortes secos). Luis pidió (27-11 ~16:00) trabajadores sobre la cubierta (flotaban), sin sincronía y con accesorios: v2 con 6 trabajadores con pose y sitio propios, gorros, cascos, gorra y gafas de sol (nuevo `glasses`; los gorros ya se ven en el monigote). Vista previa v2: 0 errores, movimiento 97,1%, 0 cortes secos. Render v2 a petición de Luis (no cuenta como reintento). Render v2 (run 46021892470): QA OK, 63,9 s, −14,0 LUFS, alineación forzada 99,5%, movimiento 97,3% (muertos 2,7%, tramo quieto 0,4 s, 0 cortes secos).",
    "published": "Programado en Buffer por orden de Luis («Prográmalo para la subida», 27-11 16:24): Instagram, TikTok y YouTube para el 27-11-2026 a las 18:59 Madrid (estado real 'scheduled', comprobado 17:06)."
+  },
+  {
+   "id": "2026-11-27-i35w-bridge-01-en",
+   "case": "I-35W Mississippi River bridge collapse – Minneapolis (2007)",
+   "pillar": "land",
+   "part": 1,
+   "parts": 1,
+   "style": "infographic",
+   "hook": "number",
+   "status": "queued",
+   "note": "Segundo vídeo del 27-11-2026, pedido por Luis en directo (~17:55) para programarlo a las 11:30 (Madrid) del 28-11. Fuentes: NTSB HAR-08/03 (página de la investigación), MNopedia, Wikipedia. Vista previa local: 0 errores, 0 avisos; movimiento PASA (58,6 %). 213 palabras, sin bucle."
   }
  ],
  "series_pending": []

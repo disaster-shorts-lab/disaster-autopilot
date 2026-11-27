@@ -1,0 +1,905 @@
+{
+ "episode_id": "2026-11-27-i35w-bridge-01-en",
+ "title": "I-35W Bridge 2007",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "land",
+ "music": "pursuit",
+ "hook": {
+  "type": "number"
+ },
+ "loop": false,
+ "characters": [],
+ "sources": [
+  {
+   "id": "ntsb",
+   "title": "NTSB — Collapse of I-35W Highway Bridge, Minneapolis, Minnesota, August 1, 2007 (HAR-08/03)",
+   "url": "https://www.ntsb.gov/investigations/Pages/HWY07MH024.aspx"
+  },
+  {
+   "id": "mnhs",
+   "title": "MNopedia (Minnesota Historical Society) — I-35W Bridge Collapse",
+   "url": "https://www.mnhs.org/mnopedia/search/index/event/i-35w-bridge-collapse"
+  },
+  {
+   "id": "wiki",
+   "title": "I-35W Mississippi River bridge — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/I-35W_Mississippi_River_bridge"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "text": "A total of 111 vehicles were on the portion of the bridge that collapsed.",
+   "source_ids": [
+    "ntsb"
+   ]
+  },
+  {
+   "id": "c2",
+   "text": "Gusset plate U10 was half an inch thick when it should have been one inch thick.",
+   "source_ids": [
+    "mnhs"
+   ]
+  },
+  {
+   "id": "c3",
+   "text": "The I-35W bridge over the Mississippi River in Minneapolis collapsed about 6:05 p.m. on Wednesday, August 1, 2007, during the evening rush hour.",
+   "source_ids": [
+    "ntsb",
+    "mnhs"
+   ]
+  },
+  {
+   "id": "c4",
+   "text": "Two inside southbound lanes were closed for construction; construction equipment and aggregates were positioned on the center section of the deck truss, nearly 300 tons placed right over gusset plate U10.",
+   "source_ids": [
+    "ntsb",
+    "mnhs"
+   ]
+  },
+  {
+   "id": "c5",
+   "text": "About 456 feet of the main span fell 108 feet into the river.",
+   "source_ids": [
+    "ntsb",
+    "mnhs"
+   ]
+  },
+  {
+   "id": "c6",
+   "text": "A school bus came to rest against the guardrail of the collapsed structure; Jeremy Hernandez, a 20-year-old staff member on the bus, kicked out the rear emergency exit and helped the children to safety.",
+   "source_ids": [
+    "wiki",
+    "mnhs"
+   ]
+  },
+  {
+   "id": "c7",
+   "text": "13 people died and 145 people were injured.",
+   "source_ids": [
+    "ntsb",
+    "mnhs"
+   ]
+  },
+  {
+   "id": "c8",
+   "text": "The bridge was rated 'structurally deficient' (1990, again 2005), citing corrosion in its bearings, but the NTSB final report found corrosion was not a contributing factor.",
+   "source_ids": [
+    "wiki",
+    "mnhs"
+   ]
+  },
+  {
+   "id": "c9",
+   "text": "NTSB probable cause: inadequate load capacity, due to a design error by Sverdrup & Parcel, of the gusset plates at the U10 nodes. The bridge opened in 1967.",
+   "source_ids": [
+    "ntsb",
+    "mnhs",
+    "wiki"
+   ]
+  },
+  {
+   "id": "c10",
+   "text": "The plates failed under substantial increases in the weight of the bridge from previous modifications plus the traffic and concentrated construction loads on the day of the collapse.",
+   "source_ids": [
+    "ntsb"
+   ]
+  },
+  {
+   "id": "c11",
+   "text": "The replacement I-35W Saint Anthony Falls Bridge opened on September 18, 2008.",
+   "source_ids": [
+    "wiki"
+   ]
+  }
+ ],
+ "metadata": {
+  "youtube_title": "The Bridge That Fell Because of One Half-Inch Plate",
+  "hashtags": [
+   "#I35W",
+   "#BridgeCollapse",
+   "#Engineering"
+  ]
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "One hundred eleven vehicles on a bridge. One steel plate, half an inch thick. It should have been an inch.",
+   "claim_ids": [
+    "c1",
+    "c2"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "dark",
+    "beats": [
+     {
+      "head": "111 VEHICLES",
+      "hi": "ON A BRIDGE",
+      "graphic": {
+       "type": "counter",
+       "from": 0,
+       "to": 111,
+       "unit": "vehicles",
+       "tone": "yellow",
+       "seconds": 1.8
+      }
+     },
+     {
+      "on": "plate,",
+      "head": "ONE STEEL PLATE",
+      "hi": "HALF AN INCH",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "lens",
+       "subject": "text",
+       "text": "U10",
+       "label": "gusset plate",
+       "tone": "yellow"
+      }
+     },
+     {
+      "on": "should",
+      "head": "IT NEEDED",
+      "hi": "ONE INCH",
+      "graphic": {
+       "type": "bars",
+       "unit": "in",
+       "items": [
+        {
+         "label": "Built",
+         "value": 0.5,
+         "text": "1/2 inch",
+         "tone": "red"
+        },
+        {
+         "label": "Needed",
+         "value": 1,
+         "text": "1 inch",
+         "tone": "green"
+        }
+       ]
+      }
+     }
+    ],
+    "tag": "Minneapolis 2007"
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "Minneapolis. August first, two thousand seven. Rush hour on the I thirty-five W bridge, over the Mississippi.",
+   "claim_ids": [
+    "c3"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "navy",
+    "beats": [
+     {
+      "head": "MINNEAPOLIS",
+      "hi": "MINNESOTA",
+      "graphic": {
+       "type": "globe",
+       "lon": -93.245,
+       "lat": 44.979,
+       "label": "Minneapolis",
+       "from": [
+        -40,
+        30
+       ],
+       "highlight": [
+        "United States of America"
+       ]
+      }
+     },
+     {
+      "on": "August",
+      "head": "AUGUST 1",
+      "hi": "2007",
+      "graphic": {
+       "type": "calendar",
+       "month": "August",
+       "year": 2007,
+       "day": 1,
+       "tone": "yellow"
+      }
+     },
+     {
+      "on": "Rush",
+      "head": "RUSH HOUR",
+      "hi": "I-35W BRIDGE",
+      "sub": "over the Mississippi",
+      "graphic": {
+       "type": "icons",
+       "icon": "car",
+       "n": 40,
+       "filled": 40,
+       "tone": "white"
+      }
+     }
+    ],
+    "transition": "whip"
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "Two lanes are closed for roadwork. Nearly three hundred tons of equipment and materials sit on the deck, right above one weak joint.",
+   "claim_ids": [
+    "c4"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "slate",
+    "beats": [
+     {
+      "head": "ROADWORK",
+      "hi": "2 LANES CLOSED",
+      "graphic": {
+       "type": "vehicle",
+       "vehicle": "truck",
+       "motion": "drift",
+       "scale": 0.8
+      }
+     },
+     {
+      "on": "Nearly",
+      "head": "NEARLY",
+      "hi": "300 TONS",
+      "graphic": {
+       "type": "counter",
+       "from": 0,
+       "to": 300,
+       "unit": "tons",
+       "tone": "yellow",
+       "seconds": 2
+      }
+     },
+     {
+      "on": "sit",
+      "head": "PARKED ON",
+      "hi": "THE DECK"
+     },
+     {
+      "on": "right",
+      "head": "RIGHT ABOVE",
+      "hi": "ONE WEAK JOINT",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "lens",
+       "subject": "text",
+       "text": "U10",
+       "label": "joint U10",
+       "tone": "red"
+      }
+     }
+    ],
+    "tag": "Roadwork"
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "At six oh five in the evening, the center span gives way. Four hundred fifty-six feet of bridge fall one hundred eight feet into the river.",
+   "claim_ids": [
+    "c3",
+    "c5"
+   ],
+   "reveal": true,
+   "visual": {
+    "kind": "world",
+    "sky": "day",
+    "transition": "cut",
+    "water": {
+     "y": 0.66
+    },
+    "shapes": [
+     {
+      "material": "earth",
+      "points": [
+       [
+        0,
+        0.45
+       ],
+       [
+        0.22,
+        0.45
+       ],
+       [
+        0.24,
+        0.66
+       ],
+       [
+        0.28,
+        1
+       ],
+       [
+        0,
+        1
+       ]
+      ]
+     },
+     {
+      "material": "earth",
+      "points": [
+       [
+        1,
+        0.45
+       ],
+       [
+        0.78,
+        0.45
+       ],
+       [
+        0.76,
+        0.66
+       ],
+       [
+        0.72,
+        1
+       ],
+       [
+        1,
+        1
+       ]
+      ]
+     }
+    ],
+    "props": [
+     {
+      "type": "bridge_truss",
+      "at": [
+       0.78,
+       0.44
+      ],
+      "to": [
+       0.22,
+       0.44
+      ],
+      "snap": false,
+      "anim": {
+       "start": 1.9,
+       "end": 3.5,
+       "dy": 0.2,
+       "rotate": -5,
+       "ease": "in"
+      }
+     }
+    ],
+    "vehicles": [
+     {
+      "type": "bus",
+      "x": 0.17,
+      "y": 0.435,
+      "scale": 0.32,
+      "facing": "right",
+      "color": "#ffcc1a"
+     },
+     {
+      "type": "car",
+      "x": 0.33,
+      "y": [
+       0.435,
+       0.64
+      ],
+      "when": [
+       1.9,
+       3.5
+      ],
+      "ease": "in",
+      "scale": 0.28,
+      "facing": "right",
+      "color": "#c0392b"
+     },
+     {
+      "type": "truck",
+      "x": 0.5,
+      "y": [
+       0.435,
+       0.645
+      ],
+      "when": [
+       1.9,
+       3.5
+      ],
+      "ease": "in",
+      "scale": 0.28,
+      "facing": "left",
+      "color": "#e8eaee"
+     },
+     {
+      "type": "car",
+      "x": 0.66,
+      "y": [
+       0.435,
+       0.65
+      ],
+      "when": [
+       1.9,
+       3.5
+      ],
+      "ease": "in",
+      "scale": 0.28,
+      "facing": "left",
+      "color": "#2f6bff"
+     },
+     {
+      "type": "car",
+      "x": 0.88,
+      "y": 0.435,
+      "scale": 0.28,
+      "facing": "left",
+      "color": "#8e8c86"
+     }
+    ],
+    "fx": [
+     {
+      "type": "shake",
+      "start": 1.9,
+      "end": 3.0
+     },
+     {
+      "type": "dust",
+      "at": [
+       0.5,
+       0.6
+      ],
+      "start": 3.1
+     },
+     {
+      "type": "splash",
+      "at": [
+       0.5,
+       0.66
+      ],
+      "start": 3.9
+     }
+    ],
+    "hud": [
+     {
+      "label": "FALL",
+      "from": 0,
+      "to": 108,
+      "unit": "ft",
+      "pos": "tr",
+      "when": [
+       1.9,
+       3.5
+      ],
+      "alert": true
+     }
+    ],
+    "callouts": [
+     {
+      "text": "456 FT MAIN SPAN",
+      "at": [
+       0.5,
+       0.38
+      ],
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 0.3,
+      "end": 1.9
+     },
+     {
+      "text": "SCHOOL BUS",
+      "target": "vehicle:0",
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 3.9
+     }
+    ],
+    "sounds": [
+     {
+      "type": "metal_creak",
+      "start": 0.9,
+      "end": 1.9
+     },
+     {
+      "type": "metal_tear",
+      "start": 1.9
+     },
+     {
+      "type": "rumble",
+      "start": 2.0,
+      "end": 3.7
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.5,
+      "y": 0.5,
+      "zoom": 1.5
+     },
+     "to": {
+      "x": 0.47,
+      "y": 0.56,
+      "zoom": 1.7
+     }
+    }
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "A school bus stops at the broken edge, against the guardrail. Twenty-year-old Jeremy Hernandez kicks out the rear emergency exit and gets the kids out.",
+   "claim_ids": [
+    "c6"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "slate",
+    "beats": [
+     {
+      "head": "SCHOOL BUS",
+      "hi": "AT THE EDGE",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "vehicle",
+       "vehicle": "bus",
+       "motion": "still",
+       "damaged": true,
+       "tilt": -4
+      }
+     },
+     {
+      "on": "Twenty-year-old",
+      "pre": "Staff member, age 20",
+      "head": "JEREMY",
+      "hi": "HERNANDEZ"
+     },
+     {
+      "on": "kicks",
+      "head": "KICKS OUT",
+      "hi": "THE REAR EXIT",
+      "shake": true
+     },
+     {
+      "on": "gets",
+      "head": "GETS THE KIDS",
+      "hi": "OUT",
+      "hi_tone": "green",
+      "graphic": {
+       "type": "icons",
+       "icon": "person",
+       "n": 30,
+       "filled": 30,
+       "tone": "green"
+      }
+     }
+    ],
+    "tag": "The bus"
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "Thirteen people die. One hundred forty-five are injured.",
+   "claim_ids": [
+    "c7"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "navy",
+    "beats": [
+     {
+      "head": "13",
+      "hi": "LIVES LOST",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "icons",
+       "icon": "person",
+       "n": 13,
+       "filled": 0,
+       "lost": 13
+      }
+     },
+     {
+      "on": "One",
+      "head": "145",
+      "hi": "INJURED",
+      "hi_tone": "yellow",
+      "graphic": {
+       "type": "icons",
+       "icon": "person",
+       "n": 158,
+       "filled": 145,
+       "lost": 13
+      }
+     }
+    ],
+    "tag": "In memory"
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "So why does a highway bridge just fall? It was rated structurally deficient, for rust. But rust is not what brought it down.",
+   "claim_ids": [
+    "c8"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "dark",
+    "beats": [
+     {
+      "head": "WHY DOES A",
+      "hi": "BRIDGE JUST FALL?",
+      "graphic": {
+       "type": "versus",
+       "a_label": "Rust?",
+       "a": "rated deficient",
+       "b_label": "Real cause",
+       "b": "???",
+       "b_tone": "red"
+      }
+     },
+     {
+      "on": "rated",
+      "head": "STRUCTURALLY",
+      "hi": "DEFICIENT",
+      "hi_tone": "red",
+      "sub": "rusty bearings"
+     },
+     {
+      "on": "But",
+      "head": "RUST DIDN'T",
+      "hi": "BRING IT DOWN",
+      "graphic": {
+       "type": "versus",
+       "a_label": "Rust?",
+       "a": "rated deficient",
+       "b_label": "Real cause",
+       "b": "not rust",
+       "b_tone": "red",
+       "reveal": true
+      }
+     }
+    ],
+    "tag": "Why?",
+    "transition": "whip"
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "Investigators find a design error, older than the bridge itself. It opened in nineteen sixty-seven. The gusset plates at joint U ten are too thin.",
+   "claim_ids": [
+    "c9",
+    "c2"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "navy",
+    "beats": [
+     {
+      "head": "A DESIGN",
+      "hi": "ERROR",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "cards",
+       "items": [
+        {
+         "label": "Rust",
+         "text": "not a factor"
+        },
+        {
+         "label": "Design",
+         "text": "plates too thin"
+        },
+        {
+         "label": "Weight",
+         "text": "added loads"
+        }
+       ],
+       "question": "Cause?",
+       "drop": [
+        0
+       ]
+      }
+     },
+     {
+      "on": "opened",
+      "head": "OPENED",
+      "hi": "1967",
+      "graphic": {
+       "type": "timeline",
+       "items": [
+        {
+         "date": "1967",
+         "label": "bridge opens"
+        }
+       ]
+      }
+     },
+     {
+      "on": "gusset",
+      "head": "GUSSET PLATES",
+      "hi": "TOO THIN",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "bars",
+       "unit": "in",
+       "items": [
+        {
+         "label": "Built",
+         "value": 0.5,
+         "text": "1/2 inch",
+         "tone": "red"
+        },
+        {
+         "label": "Needed",
+         "value": 1,
+         "text": "1 inch",
+         "tone": "green"
+        }
+       ]
+      }
+     }
+    ],
+    "tag": "NTSB"
+   }
+  },
+  {
+   "id": "s9",
+   "narration": "For forty years, they hold. But repaving adds weight. Then the roadwork piles on more. And the plates fail.",
+   "claim_ids": [
+    "c10"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "dark",
+    "beats": [
+     {
+      "head": "40 YEARS",
+      "hi": "THEY HOLD",
+      "graphic": {
+       "type": "timeline",
+       "items": [
+        {
+         "date": "1967",
+         "label": "bridge opens"
+        },
+        {
+         "date": "2007",
+         "label": "forty years later",
+         "tone": "red"
+        }
+       ]
+      }
+     },
+     {
+      "on": "repaving",
+      "head": "MORE CONCRETE",
+      "hi": "MORE WEIGHT",
+      "graphic": {
+       "type": "icons",
+       "icon": "square",
+       "n": 24,
+       "filled": 24,
+       "tone": "grey"
+      }
+     },
+     {
+      "on": "roadwork",
+      "head": "+ ROADWORK",
+      "hi": "LOAD",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "icons",
+       "icon": "square",
+       "n": 36,
+       "filled": 36,
+       "tone": "red"
+      }
+     },
+     {
+      "on": "plates",
+      "head": "THE PLATES",
+      "hi": "FAIL",
+      "hi_tone": "red",
+      "shake": true,
+      "graphic": {
+       "type": "burst",
+       "label": "U10",
+       "seconds": 2.2
+      }
+     }
+    ],
+    "tag": "The cause"
+   }
+  },
+  {
+   "id": "s10",
+   "narration": "A new bridge opens just over a year later. The old one stood for forty years on a plate half as thick as it needed to be.",
+   "claim_ids": [
+    "c11",
+    "c2"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "navy",
+    "beats": [
+     {
+      "head": "NEW BRIDGE",
+      "hi": "SEPT 2008",
+      "hi_tone": "green",
+      "graphic": {
+       "type": "calendar",
+       "month": "September",
+       "year": 2008,
+       "day": 18,
+       "tone": "green"
+      }
+     },
+     {
+      "on": "old",
+      "head": "THE OLD ONE",
+      "hi": "STOOD 40 YEARS",
+      "graphic": {
+       "type": "timeline",
+       "items": [
+        {
+         "date": "1967",
+         "label": "bridge opens"
+        },
+        {
+         "date": "2007",
+         "label": "collapse",
+         "tone": "red"
+        },
+        {
+         "date": "2008",
+         "label": "new bridge",
+         "tone": "green"
+        }
+       ]
+      }
+     },
+     {
+      "on": "half",
+      "head": "ON HALF",
+      "hi": "A PLATE",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "bars",
+       "unit": "in",
+       "items": [
+        {
+         "label": "Built",
+         "value": 0.5,
+         "text": "1/2 inch",
+         "tone": "red"
+        },
+        {
+         "label": "Needed",
+         "value": 1,
+         "text": "1 inch",
+         "tone": "green"
+        }
+       ]
+      }
+     }
+    ],
+    "tag": "Legacy",
+    "transition": "morph"
+   }
+  }
+ ]
+}

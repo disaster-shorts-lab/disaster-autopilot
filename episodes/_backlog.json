@@ -294,8 +294,10 @@
    "official_source": "NTSB HAR-08/03",
    "parts": 1,
    "cross_section": "puente cayendo, coches, río",
-   "status": "pending",
-   "date": "2007-08-01"
+   "status": "used",
+   "date": "2007-08-01",
+   "style": "infographic",
+   "episode": "episodes/2026-11-27-i35w-bridge-01-en.json"
   },
   {
    "case": "Silver Bridge collapse",
