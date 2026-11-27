@@ -293,7 +293,7 @@
        0.65
       ],
       "y": 0.45,
-      "scale": 0.7,
+      "scale": 0.5,
       "facing": "right",
       "color": "#eef2f6",
       "lights": true,
@@ -352,12 +352,12 @@
      "from": {
       "x": 0.45,
       "y": 0.45,
-      "zoom": 2.2
+      "zoom": 1.4
      },
      "to": {
       "x": 0.55,
       "y": 0.45,
-      "zoom": 1.8
+      "zoom": 1.25
      }
     }
    }
@@ -390,7 +390,7 @@
        1.0,
        6
       ],
-      "scale": 0.7,
+      "scale": 0.5,
       "facing": "right",
       "color": "#eef2f6",
       "lights": true,
@@ -430,12 +430,12 @@
      "from": {
       "x": 0.4,
       "y": 0.5,
-      "zoom": 2.0
+      "zoom": 1.4
      },
      "to": {
       "x": 0.6,
       "y": 0.4,
-      "zoom": 1.7
+      "zoom": 1.3
      }
     }
    }
@@ -528,18 +528,14 @@
       "head": "NOSE",
       "hi": "STILL HIGH",
       "hi_tone": "red",
+      "sub": "angle of attack",
       "graphic": {
-       "type": "chart",
-       "points": [
-        16,
-        30,
-        40,
-        35,
-        38,
-        36
-       ],
-       "title": "angle of attack",
-       "tone": "red"
+       "type": "counter",
+       "from": 16,
+       "to": 40,
+       "unit": "degrees nose up",
+       "tone": "red",
+       "seconds": 2.5
       }
      }
     ],
@@ -666,18 +662,18 @@
       ],
       "y": [
        0.5,
-       0.62
+       0.72
       ],
       "tilt": [
        -14,
-       -12
+       -10
       ],
       "when": [
        0,
-       1.6
+       2.0
       ],
       "ease": "in",
-      "scale": 0.6,
+      "scale": 0.5,
       "facing": "right",
       "color": "#eef2f6",
       "lights": true
@@ -687,20 +683,28 @@
      {
       "type": "splash",
       "at": [
-       0.52,
+       0.5,
        0.62
       ],
-      "start": 1.6
+      "start": 1.2
+     },
+     {
+      "type": "splash",
+      "at": [
+       0.56,
+       0.62
+      ],
+      "start": 1.5
      },
      {
       "type": "waves",
-      "intensity": 0.8,
-      "start": 1.6
+      "intensity": 0.9,
+      "start": 1.2
      },
      {
       "type": "shake",
-      "start": 1.6,
-      "end": 2.3
+      "start": 1.2,
+      "end": 2.0
      }
     ],
     "callouts": [
@@ -743,13 +747,14 @@
       "head": "BLACK BOXES",
       "hi": "FOUND",
       "graphic": {
-       "type": "descent",
-       "from": 0,
-       "to": 3900,
-       "unit": "M",
-       "object": "sub",
-       "seconds": 3,
-       "tone": "yellow"
+       "type": "timeline",
+       "items": [
+        {
+         "date": "2009",
+         "label": "crash",
+         "tone": "red"
+        }
+       ]
       }
      },
      {
