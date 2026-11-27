@@ -128,8 +128,8 @@
    "parts": 1,
    "style": "cutaway",
    "hook": "ending_first",
-   "status": "queued",
-   "note": "Producción para las 19:00 del viernes 27-11-2026, pedida por Luis en directo a las 15:07 («hay que hacer el vídeo de hoy»). Fuentes oficiales: CSB (resumen ejecutivo 2016) e informe RMI/USCG (2011). Vista previa: 0 errores, 0 avisos; movimiento 97,7%, muertos 2,3%, tramo quieto 0,3 s, 0 cortes secos (pantalla en movimiento y composición son orientativos en 2D)."
+   "status": "rendered",
+   "note": "Producción para las 19:00 del viernes 27-11-2026, pedida por Luis en directo a las 15:07 («hay que hacer el vídeo de hoy»). Fuentes oficiales: CSB (resumen ejecutivo 2016) e informe RMI/USCG (2011). Vista previa: 0 errores, 0 avisos; movimiento 97,7%, muertos 2,3%, tramo quieto 0,3 s, 0 cortes secos (pantalla en movimiento y composición son orientativos en 2D). Render 1/1 sin reintento (run 46016850014): QA OK, 63,1 s, −13,9 LUFS, alineación forzada 99,5%, movimiento 97,6% (propio 91,9%, muertos 2,4%, tramo quieto 0,27 s, 0 cortes secos)."
   }
  ],
  "series_pending": []
