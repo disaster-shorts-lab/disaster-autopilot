@@ -140,8 +140,8 @@
    "parts": 1,
    "style": "infographic",
    "hook": "number",
-   "status": "queued",
-   "note": "Segundo vídeo del 27-11-2026, pedido por Luis en directo (~17:55) para programarlo a las 11:30 (Madrid) del 28-11. Fuentes: NTSB HAR-08/03 (página de la investigación), MNopedia, Wikipedia. Vista previa local: 0 errores, 0 avisos; movimiento PASA (58,6 %). 213 palabras, sin bucle."
+   "status": "rendered",
+   "note": "Segundo vídeo del 27-11-2026, pedido por Luis en directo (~17:55) para programarlo a las 11:30 (Madrid) del 28-11. Fuentes: NTSB HAR-08/03 (página de la investigación), MNopedia, Wikipedia. Vista previa local: 0 errores, 0 avisos; movimiento PASA (58,6 %). 213 palabras, sin bucle. Render 1/1 sin reintento: QA OK (0 problemas, 0 avisos), 73,1 s, alineación forzada 99,1 %, movimiento 50,9 % (muertos 49,1 %, tramo quieto 2,5 s, 1 corte seco). Luis pidió programarlo para el 28-11 a las 11:30 Madrid; mayday-publish solo admite ≤120 min de retraso, así que se lanza la mañana del 28."
   }
  ],
  "series_pending": []
