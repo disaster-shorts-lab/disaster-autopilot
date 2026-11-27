@@ -1,0 +1,20 @@
+{
+  "episode_id": "2026-11-27-i35w-bridge-01-en",
+  "mode": "now",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "post_id": "6b09eee0585cafb820df4db5"
+    },
+    "tiktok": {
+      "ok": true,
+      "post_id": "6b09eeebc02ca0988ab5284f"
+    },
+    "youtube": {
+      "ok": true,
+      "post_id": "6b09eef5c02ca0988ab52d5a"
+    }
+  },
+  "due_at": null,
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1795813086/mayday/episodes/2026-11-27-i35w-bridge-01-en/67aa8ec1cc963f08c8b4.mp4"
+}
