@@ -414,3 +414,8 @@ Fuente preferente: YouTube Studio vía vidIQ conectado con la cuenta de Mayday A
 - Nada suena sin una causa visible: los rótulos no suenan, el ambiente de cueva no gotea y el motor de un vehículo suena solo durante su `when`.
 - El emote `sad` son tres puntos sobre la cabeza (antes era una gota que caía y parecía agua salida de la nada).
 - Raciones, repartos o cantidades pequeñas (comida, agua, oxígeno) en una historia de corte transversal: escena `kind: "info"` con iconos (`can`, `spoon`, `glass` medio lleno, `cookie` media) en vez de rótulos encima de los personajes; cambia la toma y varía el estilo (Luis, 26-11-2026).
+
+## Tripulaciones vivas (Luis, 27-11-2026)
+- Personaje `"glasses": true` → gafas de sol, además del gorro (`gear`). En el monigote (`stick`) los gorros y cascos ahora se dibujan, más grandes que el anillo de la cabeza.
+- Grupos de trabajadores: nada de `crowd` caminando al unísono. Varios personajes (mismo color de mono, distinto `gear`: hardhat, beanie, cap, helmet; algunos con gafas) y cada uno con su pose y sitio: uno tirando en la torre (`pull`), otro cargando (`carry` con `path`), otro de rodillas (`kneel`), otro sentado en un borde (`sit`), otro mirando (`look`).
+- Sobre una cubierta (plataforma, barco), `at` con `snap: false` y la `y` exacta de la cubierta (en `oil_rig` con y 0,42 y scale 0,9, la cubierta está en 0,384 y el techo de la caseta en 0,355). Comprobar con un fotograma cercano que los pies tocan el suelo.

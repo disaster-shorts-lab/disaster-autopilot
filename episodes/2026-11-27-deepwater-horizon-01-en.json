@@ -14,12 +14,55 @@
  "loop": false,
  "characters": [
   {
-   "id": "crew",
+   "id": "crew_a",
    "label": "Rig crew",
    "color": "#ff7a1a",
    "gear": "hardhat",
    "age": "adult",
    "style": "stick"
+  },
+  {
+   "id": "crew_b",
+   "label": "Rig crew",
+   "color": "#e8562a",
+   "gear": "beanie",
+   "age": "adult",
+   "style": "stick"
+  },
+  {
+   "id": "crew_c",
+   "label": "Rig crew",
+   "color": "#ff9a3a",
+   "gear": "cap",
+   "age": "adult",
+   "style": "stick",
+   "glasses": true
+  },
+  {
+   "id": "crew_d",
+   "label": "Rig crew",
+   "color": "#ff7a1a",
+   "gear": "hardhat",
+   "age": "adult",
+   "style": "stick",
+   "glasses": true
+  },
+  {
+   "id": "crew_e",
+   "label": "Rig crew",
+   "color": "#d9d4c8",
+   "gear": "helmet",
+   "age": "adult",
+   "style": "stick"
+  },
+  {
+   "id": "crew_f",
+   "label": "Rig crew",
+   "color": "#f06a2a",
+   "gear": "beanie",
+   "age": "adult",
+   "style": "stick",
+   "glasses": true
   }
  ],
  "sources": [
@@ -277,16 +320,79 @@
     ],
     "actors": [
      {
-      "character": "crew",
-      "pose": "walk",
+      "character": "crew_a",
+      "pose": "pull",
       "at": [
-       0.42,
+       0.575,
+       0.384
+      ],
+      "snap": false,
+      "scale": 0.4,
+      "facing": "left"
+     },
+     {
+      "character": "crew_b",
+      "pose": "carry",
+      "path": [
+       [
+        0.5,
+        0.384
+       ],
+       [
+        0.545,
+        0.384
+       ]
+      ],
+      "progress": [
+       0,
+       0.7
+      ],
+      "snap": false,
+      "scale": 0.4
+     },
+     {
+      "character": "crew_c",
+      "pose": "sit",
+      "at": [
+       0.452,
        0.355
       ],
       "snap": false,
-      "crowd": 6,
-      "spread": 0.025,
-      "scale": 0.4
+      "scale": 0.4,
+      "facing": "right"
+     },
+     {
+      "character": "crew_d",
+      "pose": "kneel",
+      "at": [
+       0.648,
+       0.384
+      ],
+      "snap": false,
+      "scale": 0.4,
+      "facing": "right"
+     },
+     {
+      "character": "crew_e",
+      "pose": "look",
+      "at": [
+       0.43,
+       0.384
+      ],
+      "snap": false,
+      "scale": 0.4,
+      "facing": "right"
+     },
+     {
+      "character": "crew_f",
+      "pose": "point",
+      "at": [
+       0.33,
+       0.384
+      ],
+      "snap": false,
+      "scale": 0.4,
+      "facing": "right"
      }
     ],
     "hud": [
@@ -306,8 +412,8 @@
      {
       "text": "126 ON BOARD",
       "at": [
-       0.45,
-       0.33
+       0.47,
+       0.3
       ],
       "side": "up",
       "color": "#ffd23a",
@@ -610,16 +716,16 @@
     ],
     "actors": [
      {
-      "character": "crew",
+      "character": "crew_a",
       "pose": "run",
       "path": [
        [
-        0.44,
-        0.355
+        0.46,
+        0.384
        ],
        [
-        0.62,
-        0.355
+        0.66,
+        0.384
        ]
       ],
       "progress": [
@@ -627,8 +733,6 @@
        1
       ],
       "snap": false,
-      "crowd": 4,
-      "spread": 0.03,
       "scale": 0.4,
       "emote": [
        {
@@ -637,6 +741,76 @@
         "dur": 1.5
        }
       ]
+     },
+     {
+      "character": "crew_d",
+      "pose": "run",
+      "path": [
+       [
+        0.36,
+        0.384
+       ],
+       [
+        0.6,
+        0.384
+       ]
+      ],
+      "progress": [
+       0.15,
+       0.95
+      ],
+      "snap": false,
+      "scale": 0.4
+     },
+     {
+      "character": "crew_b",
+      "pose": "walk",
+      "path": [
+       [
+        0.52,
+        0.384
+       ],
+       [
+        0.56,
+        0.384
+       ]
+      ],
+      "progress": [
+       0,
+       0.5
+      ],
+      "snap": false,
+      "scale": 0.4,
+      "emote": [
+       {
+        "type": "fear",
+        "at": 1.2,
+        "dur": 2.5
+       }
+      ]
+     },
+     {
+      "character": "crew_f",
+      "pose": "cover",
+      "at": [
+       0.42,
+       0.384
+      ],
+      "snap": false,
+      "scale": 0.4,
+      "facing": "left",
+      "appear": 0.6
+     },
+     {
+      "character": "crew_e",
+      "pose": "look",
+      "at": [
+       0.68,
+       0.384
+      ],
+      "snap": false,
+      "scale": 0.4,
+      "facing": "left"
      }
     ],
     "fx": [
@@ -865,15 +1039,6 @@
       "color": "#ff7a1a"
      }
     ],
-    "actors": [
-     {
-      "character": "crew",
-      "pose": "sit",
-      "in": 2,
-      "crowd": 5,
-      "scale": 0.35
-     }
-    ],
     "fx": [
      {
       "type": "fire",
@@ -898,10 +1063,10 @@
      {
       "text": "115 EVACUATED",
       "target": "vehicle:2",
-      "side": "down",
+      "side": "up",
+      "end": 4.2,
       "color": "#ffd23a",
-      "start": 0.4,
-      "end": 4.2
+      "start": 0.4
      },
      {
       "text": "DAMON B. BANKSTON",
@@ -927,14 +1092,14 @@
     ],
     "camera": {
      "from": {
-      "x": 0.48,
-      "y": 0.38,
-      "zoom": 1.25
+      "x": 0.46,
+      "y": 0.47,
+      "zoom": 1.2
      },
      "to": {
-      "x": 0.52,
-      "y": 0.38,
-      "zoom": 1.1
+      "x": 0.5,
+      "y": 0.47,
+      "zoom": 1.05
      }
     }
    }

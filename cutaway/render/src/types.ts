@@ -172,6 +172,7 @@ export interface SceneProps { id: string; start: number; frames: number; visual:
 export interface Character { id: string; label?: string; color: string; style?: "solid" | "neon" | "mannequin" | "bean" | "cartoon" | "stick"; outline?: string;
   gear?: "none" | "helmet" | "hardhat" | "cap" | "hair" | "long_hair" | "mask" | "hood" | "astronaut" | "gas_mask" | "headset" | "sailor" | "beanie" | "military";
   age?: "child" | "teen" | "adult";
+  glasses?: boolean;                                                  // gafas de sol (además del gorro)
   skin?: "light" | "medium" | "tan" | "dark";                         // solo rasgos documentados
   pants?: string }                                   // tamaño: niño 0,68 · adolescente 0,82 · adulto 1
 

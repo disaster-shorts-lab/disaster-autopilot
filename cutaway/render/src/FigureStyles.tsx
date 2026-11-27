@@ -17,8 +17,8 @@ const toe = (knee: Pt, ft: Pt, len: number): Pt => {
   return [ft[0] + Math.cos(a - Math.PI / 2) * len, ft[1] + Math.sin(a - Math.PI / 2) * len];
 };
 
-export const AltFigure: React.FC<{ pose: Pose; color: string; style: FigureStyle; scale: number; facing: 1 | -1; lamp?: boolean; tank?: boolean; uid: string; gear?: Gear; shadow?: boolean; skinTone?: string; pantsColor?: string; mood?: string }> =
-  ({ pose, color, style, scale, facing, lamp, tank, uid, gear, shadow, skinTone, pantsColor, mood }) => {
+export const AltFigure: React.FC<{ pose: Pose; color: string; style: FigureStyle; scale: number; facing: 1 | -1; lamp?: boolean; tank?: boolean; uid: string; gear?: Gear; shadow?: boolean; skinTone?: string; pantsColor?: string; mood?: string; glasses?: boolean }> =
+  ({ pose, color, style, scale, facing, lamp, tank, uid, gear, shadow, skinTone, pantsColor, mood, glasses }) => {
     const k = skeleton(pose);
     const [ox, oy] = anchorOffset(pose);
     const gid = `afg-${uid}`;
@@ -54,7 +54,7 @@ export const AltFigure: React.FC<{ pose: Pose; color: string; style: FigureStyle
       ];
       body = <g><defs><linearGradient id={gid} gradientUnits="userSpaceOnUse" x1={-30} y1={-200} x2={40} y2={30}>
         <stop offset="0" stopColor={mix(color, 0.35, 255)} /><stop offset="0.5" stopColor={color} /><stop offset="1" stopColor={mix(color, 0.25)} /></linearGradient></defs>
-        <g style={{ filter: "drop-shadow(0 0 2px rgba(0,0,0,.8))" }}>{part(near, back)}</g>{gearEl(gear, k.head, faceφ, color, 0, "g")}</g>;
+        <g style={{ filter: "drop-shadow(0 0 2px rgba(0,0,0,.8))" }}>{part(near, back)}</g>{gearEl(gear, k.head, faceφ, color, 0, "g", glasses)}</g>;
     } else if (style === "bean") {
       // muñeco redondeado: cuerpo-alubia grande, cabeza grande unida, extremidades cortas y gruesas, ojos
       const back = mix(color, 0.3);
@@ -73,7 +73,7 @@ export const AltFigure: React.FC<{ pose: Pose; color: string; style: FigureStyle
         {(() => { const c = add(top, dir(faceφ + 90), 12); const e1 = add(c, dir(faceφ), 6); const e2 = add(c, dir(faceφ + 90), -14);
           return <g><ellipse cx={e1[0]} cy={e1[1]} rx={6.5} ry={9} fill="#fff" /><circle cx={e1[0] + 2} cy={e1[1]} r={3.6} fill="#111" />
             <ellipse cx={e2[0]} cy={e2[1] + 1} rx={5} ry={8} fill="#fff" /><circle cx={e2[0] + 2} cy={e2[1] + 1} r={3} fill="#111" /></g>; })()}
-        {gearEl(gear, add(top, dir(k.tφ), -4), faceφ, color, 0, "g")}</g>;
+        {gearEl(gear, add(top, dir(k.tφ), -4), faceφ, color, 0, "g", glasses)}</g>;
     } else if (style === "cartoon") {
       // dibujo animado con ropa: cabeza con cara, camiseta, pantalón, cinturón y zapatos; sombreado plano; contorno
       const SK: Record<string, [string, string]> = { light: ["#f3cfab", "#dcaf88"], medium: ["#dfaa7c", "#c38d62"], tan: ["#c58b5c", "#a87146"], dark: ["#8a5a3a", "#6e4529"] };
@@ -131,7 +131,7 @@ export const AltFigure: React.FC<{ pose: Pose; color: string; style: FigureStyle
               {m === "fear" || m === "pain" ? <path d={`M ${up2(fw(R * 0.05), R * 0.45)[0]} ${up2(fw(R * 0.05), R * 0.45)[1]} q 2.5 4 0 6 q -2.5 -2 0 -6 Z`} fill="#9fd8ff" stroke="#16110d" strokeWidth={0.8} /> : null}</g>;
           })()}
         </g> : null}
-        {gearEl(gear === undefined ? "hair" : gear, hd, faceφ, color, 0, "g")}
+        {gearEl(gear === undefined ? "hair" : gear, hd, faceφ, color, 0, "g", glasses)}
         {limb(k.legF.knee, k.legF.foot, 10.2, 8.8, pants, "sf")}{shoeEl(k.legF, shoe, "pf")}
         {limb(k.armF.elbow, k.armF.hand, 7.6, 6.9, wet ? shirt : skin, "ff")}{limb(k.shoulder, k.armF.elbow, 8.8, 7.8, wet ? shirt : skin, "uf")}
         {limb(k.shoulder, sleeveEnd(k.armF), 10.4, 9.6, shirt, "slf")}{hand(k.armF, wet ? "#1e2530" : skin, "hf")}
@@ -145,7 +145,9 @@ export const AltFigure: React.FC<{ pose: Pose; color: string; style: FigureStyle
         ln(k.hip, k.legF.knee, w, c, "f"), ln(k.legF.knee, k.legF.foot, w, c, "g"), ln(k.shoulder, k.armF.elbow, w, c, "h"), ln(k.armF.elbow, k.armF.hand, w, c, "i"),
         <circle key="hd" cx={k.head[0]} cy={k.head[1]} r={L.head + 2} fill="none" stroke={c} strokeWidth={ring} />,
       ];
-      body = <g>{all("#0b0c0f", 17, 15)}{all(color, 10, 8)}<circle cx={k.head[0]} cy={k.head[1]} r={L.head - 3} fill={mix(color, 0.55, 255)} opacity={0.35} /></g>;
+      body = <g>{all("#0b0c0f", 17, 15)}{all(color, 10, 8)}<circle cx={k.head[0]} cy={k.head[1]} r={L.head - 3} fill={mix(color, 0.55, 255)} opacity={0.35} />
+        {/* el anillo de la cabeza del monigote es más grueso: el accesorio se agranda para asomar por encima del trazo */}
+        <g transform={`translate(${k.head[0]},${k.head[1]}) scale(1.5) translate(${-k.head[0]},${-k.head[1]})`}>{gearEl(gear, k.head, faceφ, color, 0, "g", glasses)}</g></g>;
     }
     return (
       <g transform={`scale(${facing * scale},${scale})`}>

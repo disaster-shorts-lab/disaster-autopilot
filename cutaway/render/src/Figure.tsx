@@ -97,7 +97,17 @@ export const mix = (hex: string, k: number, to = 0) => {
 export type Gear = "none" | "helmet" | "hardhat" | "cap" | "hair" | "long_hair" | "mask" | "hood" | "astronaut" | "gas_mask" | "headset" | "sailor" | "beanie" | "military";
 
 /** Accesorio sobre la cabeza (en coordenadas locales; la cara mira a +x respecto al cuello). */
-export function gearEl(gear: Gear | undefined, head: Pt, φ: number, base: string, grow: number, key: string) {
+/** Gafas de sol (accesorio aparte del gorro): lente oscura sobre los ojos y patilla hacia la oreja. */
+export function glassesEl(head: Pt, φ: number, key: string) {
+  const r = L.head;
+  return <g key={key} transform={`translate(${head[0]},${head[1]}) rotate(${φ})`}>
+    <line x1={-r * 0.2} y1={-r * 0.22} x2={r * 0.45} y2={-r * 0.22} stroke="#14161a" strokeWidth={2.5} />
+    <rect x={r * 0.35} y={-r * 0.42} width={r * 0.72} height={r * 0.42} rx={r * 0.16} fill="#14161a" />
+    <rect x={r * 0.48} y={-r * 0.36} width={r * 0.22} height={r * 0.1} rx={2} fill="#ffffff" opacity={0.55} /></g>;
+}
+
+export function gearEl(gear: Gear | undefined, head: Pt, φ: number, base: string, grow: number, key: string, glasses?: boolean): React.ReactNode {
+  if (glasses) return <g key={key}>{gearEl(gear, head, φ, base, grow, key + "i")}{glassesEl(head, φ, key + "s")}</g>;
   if (!gear || gear === "none") return null;
   const r = L.head + grow / 2;
   const tr = `translate(${head[0]},${head[1]}) rotate(${φ})`;
@@ -129,9 +139,9 @@ export function gearEl(gear: Gear | undefined, head: Pt, φ: number, base: strin
 
 export const Figure: React.FC<{
   pose: Pose; color: string; style?: FigureStyle; scale?: number; facing?: 1 | -1;
-  lamp?: boolean; tank?: boolean; uid: string; gear?: Gear; shadow?: boolean; skinTone?: string; pantsColor?: string; mood?: string;
-}> = ({ pose, color, style = "stick", scale = 1, facing = 1, lamp, tank, uid, gear, shadow = true, skinTone, pantsColor, mood }) => {
-  if (style !== "solid" && style !== "neon") return <AltFigure pose={pose} color={color} style={style} scale={scale} facing={facing} lamp={lamp} tank={tank} uid={uid} gear={gear} shadow={shadow} skinTone={skinTone} pantsColor={pantsColor} mood={mood} />;
+  lamp?: boolean; tank?: boolean; uid: string; gear?: Gear; shadow?: boolean; skinTone?: string; pantsColor?: string; mood?: string; glasses?: boolean;
+}> = ({ pose, color, style = "stick", scale = 1, facing = 1, lamp, tank, uid, gear, shadow = true, skinTone, pantsColor, mood, glasses }) => {
+  if (style !== "solid" && style !== "neon") return <AltFigure pose={pose} color={color} style={style} scale={scale} facing={facing} lamp={lamp} tank={tank} uid={uid} gear={gear} shadow={shadow} skinTone={skinTone} pantsColor={pantsColor} mood={mood} glasses={glasses} />;
   const k = skeleton(pose);
   const [ox, oy] = anchorOffset(pose);
   const seg = (a: Pt, b: Pt, w: number, c: string, key: string) => <line key={key} x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke={c} strokeWidth={w} strokeLinecap="round" />;
@@ -155,7 +165,7 @@ export const Figure: React.FC<{
     <circle key="pv" cx={k.hip[0]} cy={k.hip[1]} r={13 + grow / 2} fill={near} />,
     seg(k.chest, add(k.chest, dir(k.tφ + pose.head), L.neck), 11 + grow, near, "nk"),
     <circle key="hd" cx={k.head[0]} cy={k.head[1]} r={L.head + grow / 2} fill={skin ?? near} />,
-    gearEl(gear, k.head, k.tφ + pose.head, near, grow, "gr"),
+    gearEl(gear, k.head, k.tφ + pose.head, near, grow, "gr", glasses && !grow),
     seg(k.hip, k.legF.knee, W.thigh + grow, near, "tf"), seg(k.legF.knee, k.legF.foot, W.shin + grow, near, "sf"), foot(k.legF.knee, k.legF.foot, 11 + grow, near, "pf"),
     seg(k.shoulder, k.armF.elbow, W.upper + grow, near, "uf"), seg(k.armF.elbow, k.armF.hand, W.fore + grow, near, "ff"),
     <circle key="hf" cx={k.armF.hand[0]} cy={k.armF.hand[1]} r={7.5 + grow / 2} fill={near} />,
