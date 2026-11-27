@@ -211,10 +211,12 @@
    "pillar": "sea",
    "angle": "A blowout turns an oil rig into a fireball",
    "official_source": "CSB investigation report (2016) and US Coast Guard report",
-   "parts": 2,
+   "parts": 1,
    "cross_section": "plataforma, pozo, fuego",
-   "status": "pending",
-   "date": "2010-04-20"
+   "status": "used",
+   "date": "2010-04-20",
+   "style": "cutaway",
+   "episode": "episodes/2026-11-27-deepwater-horizon-01-en.json"
   },
   {
    "case": "Shackleton's Endurance",

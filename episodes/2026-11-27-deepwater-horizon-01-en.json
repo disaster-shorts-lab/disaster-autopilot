@@ -1,0 +1,1064 @@
+{
+ "episode_id": "2026-11-27-deepwater-horizon-01-en",
+ "title": "Deepwater Horizon",
+ "style": "cutaway",
+ "part": 1,
+ "parts": 1,
+ "pillar": "sea",
+ "music": "dread",
+ "captions": true,
+ "title_card": false,
+ "hook": {
+  "type": "ending_first"
+ },
+ "loop": false,
+ "characters": [
+  {
+   "id": "crew",
+   "label": "Rig crew",
+   "color": "#ff7a1a",
+   "gear": "hardhat",
+   "age": "adult",
+   "style": "stick"
+  }
+ ],
+ "sources": [
+  {
+   "id": "csb",
+   "title": "U.S. Chemical Safety Board — Macondo blowout and explosion, investigation report executive summary (2016)",
+   "url": "https://csb.gov/assets/1/20/20160412_Macondo_Full_Exec_Summary.pdf"
+  },
+  {
+   "id": "uscg",
+   "title": "Republic of the Marshall Islands / U.S. Coast Guard — Deepwater Horizon marine casualty investigation report (2011)",
+   "url": "https://www.dco.uscg.mil/Portals/9/OCSNCOE/Casualty-Information/DWH-Macondo/RMI/RMI-DWH-Investigation-Report.pdf"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "text": "About 36 hours after the initial release of hydrocarbons, the Deepwater Horizon capsized and sank.",
+   "source_ids": [
+    "uscg"
+   ]
+  },
+  {
+   "id": "c2",
+   "text": "BP and Transocean personnel misinterpreted a test to assess cement barrier integrity.",
+   "source_ids": [
+    "csb"
+   ]
+  },
+  {
+   "id": "c3",
+   "text": "On 20 April 2010 the Deepwater Horizon was at the Macondo well, Mississippi Canyon Block 252, Gulf of Mexico, about 50 miles off Louisiana, in water just over 4,900 ft deep.",
+   "source_ids": [
+    "csb",
+    "uscg"
+   ]
+  },
+  {
+   "id": "c4",
+   "text": "126 persons were on board; 115 were evacuated.",
+   "source_ids": [
+    "uscg",
+    "csb"
+   ]
+  },
+  {
+   "id": "c5",
+   "text": "Removing mud allowed hydrocarbons to flow past the failed cement barrier; they flowed from the reservoir for almost an hour without human detection.",
+   "source_ids": [
+    "csb"
+   ]
+  },
+  {
+   "id": "c6",
+   "text": "The well contents erupted onto the rig floor 2-3 minutes after hydrocarbons entered the riser; oil and gas gushed onto the rig, igniting and exploding.",
+   "source_ids": [
+    "csb"
+   ]
+  },
+  {
+   "id": "c7",
+   "text": "The blowout preventer's emergency system was likely activated but buckled drillpipe kept the blind shear ram from fully closing and sealing the well.",
+   "source_ids": [
+    "csb"
+   ]
+  },
+  {
+   "id": "c8",
+   "text": "The nearby supply vessel Damon B. Bankston substantially contributed to the evacuation; 11 people died.",
+   "source_ids": [
+    "uscg",
+    "csb"
+   ]
+  },
+  {
+   "id": "c9",
+   "text": "The flow was stopped on 15 July 2010; about 4 million barrels of hydrocarbons were released.",
+   "source_ids": [
+    "uscg",
+    "csb"
+   ]
+  }
+ ],
+ "metadata": {
+  "youtube_title": "The Test That Said Stop: How Deepwater Horizon Blew Up",
+  "hashtags": [
+   "#DeepwaterHorizon",
+   "#OilRig",
+   "#TrueStory"
+  ]
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "This oil rig burns for a day and a half, then sinks. And it all starts with a test the crew misread.",
+   "claim_ids": [
+    "c1",
+    "c2"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "night",
+    "water": {
+     "y": 0.42
+    },
+    "vehicles": [
+     {
+      "type": "oil_rig",
+      "x": 0.5,
+      "y": 0.42,
+      "scale": 0.9,
+      "lights": true,
+      "fire": true,
+      "smoke": true
+     }
+    ],
+    "fx": [
+     {
+      "type": "fire",
+      "at": [
+       0.5,
+       0.3
+      ],
+      "intensity": 0.6
+     },
+     {
+      "type": "smoke",
+      "at": [
+       0.5,
+       0.24
+      ]
+     },
+     {
+      "type": "embers",
+      "at": [
+       0.5,
+       0.3
+      ]
+     },
+     {
+      "type": "explosion",
+      "at": [
+       0.47,
+       0.3
+      ],
+      "start": 1.6
+     },
+     {
+      "type": "waves",
+      "intensity": 0.4
+     }
+    ],
+    "callouts": [
+     {
+      "text": "DEEPWATER HORIZON",
+      "target": "vehicle:0",
+      "side": "down",
+      "color": "#ffd23a",
+      "start": 0.3,
+      "end": 3.0
+     },
+     {
+      "text": "36 HOURS ON FIRE",
+      "target": "vehicle:0",
+      "side": "down",
+      "color": "#ff3b30",
+      "start": 3.1
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.5,
+      "y": 0.35,
+      "zoom": 1.8
+     },
+     "to": {
+      "x": 0.5,
+      "y": 0.38,
+      "zoom": 1.3
+     }
+    }
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "April twentieth, twenty ten. The Deepwater Horizon is drilling the Macondo well, fifty miles off Louisiana.",
+   "claim_ids": [
+    "c3"
+   ],
+   "visual": {
+    "kind": "map",
+    "transition": "zoom",
+    "bbox": [
+     -97.5,
+     24.5,
+     -81,
+     31.8
+    ],
+    "points": [
+     {
+      "lon": -90.07,
+      "lat": 29.95,
+      "label": "New Orleans",
+      "color": "#ffffff"
+     },
+     {
+      "lon": -88.37,
+      "lat": 28.74,
+      "label": "Macondo well",
+      "pulse": true,
+      "color": "#ff3b30"
+     }
+    ],
+    "title": "Gulf of Mexico"
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "The drill pipe reaches the seabed through almost a mile of water. One hundred twenty-six people live and work on board.",
+   "claim_ids": [
+    "c3",
+    "c4"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "dusk",
+    "water": {
+     "y": 0.42
+    },
+    "seabed": {
+     "y": 0.96,
+     "material": "seabed"
+    },
+    "vehicles": [
+     {
+      "type": "oil_rig",
+      "x": 0.5,
+      "y": 0.42,
+      "scale": 0.9,
+      "lights": true
+     }
+    ],
+    "props": [
+     {
+      "type": "drill_pipe",
+      "at": [
+       0.5,
+       0.43
+      ],
+      "to": [
+       0.5,
+       0.95
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "character": "crew",
+      "pose": "walk",
+      "at": [
+       0.42,
+       0.355
+      ],
+      "snap": false,
+      "crowd": 6,
+      "spread": 0.025,
+      "scale": 0.4
+     }
+    ],
+    "hud": [
+     {
+      "label": "WATER DEPTH",
+      "from": 0,
+      "to": 4900,
+      "unit": "ft",
+      "pos": "tr",
+      "when": [
+       0,
+       4
+      ]
+     }
+    ],
+    "callouts": [
+     {
+      "text": "126 ON BOARD",
+      "at": [
+       0.45,
+       0.33
+      ],
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 5.0
+     }
+    ],
+    "camera": {
+     "keys": [
+      {
+       "t": 0,
+       "x": 0.5,
+       "y": 0.4,
+       "zoom": 1.6
+      },
+      {
+       "t": 3.5,
+       "x": 0.5,
+       "y": 0.7,
+       "zoom": 0.9
+      },
+      {
+       "t": 6,
+       "x": 0.48,
+       "y": 0.36,
+       "zoom": 1.9
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "A final test checks the cement plug at the bottom of the well. The readings are a warning. The crew reads them as a pass.",
+   "claim_ids": [
+    "c2"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "none",
+    "transition": "whip",
+    "ground": {
+     "y": 0.05,
+     "material": "rock"
+    },
+    "tunnels": [
+     {
+      "points": [
+       [
+        0.5,
+        0.0
+       ],
+       [
+        0.5,
+        0.9
+       ]
+      ],
+      "width": 90,
+      "material": "concrete"
+     }
+    ],
+    "props": [
+     {
+      "type": "drill_pipe",
+      "at": [
+       0.5,
+       0.0
+      ],
+      "to": [
+       0.5,
+       0.72
+      ]
+     },
+     {
+      "type": "beam",
+      "at": [
+       0.44,
+       0.8
+      ],
+      "to": [
+       0.56,
+       0.8
+      ],
+      "color": "#9aa4ad"
+     }
+    ],
+    "fx": [
+     {
+      "type": "crack",
+      "at": [
+       0.5,
+       0.8
+      ],
+      "start": 3.2
+     },
+     {
+      "type": "leak",
+      "at": [
+       0.5,
+       0.82
+      ],
+      "dir": -90,
+      "color": "#5a4a2a",
+      "start": 4.5,
+      "intensity": 0.5
+     }
+    ],
+    "sounds": [
+     {
+      "type": "warning_blip",
+      "start": 3.2
+     },
+     {
+      "type": "warning_blip",
+      "start": 4.2
+     }
+    ],
+    "callouts": [
+     {
+      "text": "CEMENT PLUG",
+      "at": [
+       0.5,
+       0.78
+      ],
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 0.5,
+      "end": 3.0
+     },
+     {
+      "text": "WARNING SIGNS",
+      "at": [
+       0.5,
+       0.78
+      ],
+      "side": "up",
+      "color": "#ff3b30",
+      "start": 3.2,
+      "end": 5.8
+     },
+     {
+      "text": "READ AS A PASS",
+      "at": [
+       0.5,
+       0.78
+      ],
+      "side": "up",
+      "color": "#ff3b30",
+      "start": 6.0
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.5,
+      "y": 0.55,
+      "zoom": 1.3
+     },
+     "to": {
+      "x": 0.5,
+      "y": 0.76,
+      "zoom": 2.0
+     }
+    }
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "They swap heavy mud for seawater. Oil and gas slip past the broken cement. For almost an hour, nobody notices.",
+   "claim_ids": [
+    "c5"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "night",
+    "water": {
+     "y": 0.42
+    },
+    "seabed": {
+     "y": 0.96,
+     "material": "seabed"
+    },
+    "vehicles": [
+     {
+      "type": "oil_rig",
+      "x": 0.5,
+      "y": 0.42,
+      "scale": 0.9,
+      "lights": true
+     }
+    ],
+    "props": [
+     {
+      "type": "drill_pipe",
+      "at": [
+       0.5,
+       0.43
+      ],
+      "to": [
+       0.5,
+       0.95
+      ]
+     }
+    ],
+    "fx": [
+     {
+      "type": "leak",
+      "at": [
+       0.5,
+       0.95
+      ],
+      "dir": -90,
+      "color": "#3a2a1a",
+      "start": 1.5
+     },
+     {
+      "type": "bubbles",
+      "at": [
+       0.5,
+       0.8
+      ],
+      "start": 2.0
+     },
+     {
+      "type": "gas_cloud",
+      "at": [
+       0.5,
+       0.9
+      ],
+      "color": "#6b5a3a",
+      "start": 2.5
+     }
+    ],
+    "callouts": [
+     {
+      "text": "OIL AND GAS RISING",
+      "at": [
+       0.5,
+       0.8
+      ],
+      "side": "up",
+      "color": "#ff3b30",
+      "start": 2.5
+     },
+     {
+      "text": "~1 HOUR UNNOTICED",
+      "at": [
+       0.45,
+       0.36
+      ],
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 5.0
+     }
+    ],
+    "camera": {
+     "keys": [
+      {
+       "t": 0,
+       "x": 0.5,
+       "y": 0.85,
+       "zoom": 1.7
+      },
+      {
+       "t": 3.8,
+       "x": 0.5,
+       "y": 0.6,
+       "zoom": 0.95
+      },
+      {
+       "t": 5.2,
+       "x": 0.5,
+       "y": 0.38,
+       "zoom": 1.7
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "Then mud erupts onto the drill floor. Gas spreads across the rig, and ignites.",
+   "claim_ids": [
+    "c6"
+   ],
+   "pace": "fast",
+   "visual": {
+    "kind": "world",
+    "sky": "night",
+    "water": {
+     "y": 0.42
+    },
+    "transition": "whip",
+    "vehicles": [
+     {
+      "type": "oil_rig",
+      "x": 0.5,
+      "y": 0.42,
+      "scale": 0.9,
+      "lights": true
+     }
+    ],
+    "actors": [
+     {
+      "character": "crew",
+      "pose": "run",
+      "path": [
+       [
+        0.44,
+        0.355
+       ],
+       [
+        0.62,
+        0.355
+       ]
+      ],
+      "progress": [
+       0,
+       1
+      ],
+      "snap": false,
+      "crowd": 4,
+      "spread": 0.03,
+      "scale": 0.4,
+      "emote": [
+       {
+        "type": "alarm",
+        "at": 2.4,
+        "dur": 1.5
+       }
+      ]
+     }
+    ],
+    "fx": [
+     {
+      "type": "leak",
+      "at": [
+       0.5,
+       0.33
+      ],
+      "dir": -90,
+      "color": "#4a3a2a",
+      "start": 0.2
+     },
+     {
+      "type": "gas_cloud",
+      "at": [
+       0.5,
+       0.32
+      ],
+      "color": "#b8c48a",
+      "start": 1.2
+     },
+     {
+      "type": "explosion",
+      "at": [
+       0.5,
+       0.31
+      ],
+      "start": 3.4
+     },
+     {
+      "type": "fire",
+      "at": [
+       0.5,
+       0.3
+      ],
+      "start": 3.5
+     },
+     {
+      "type": "shake",
+      "start": 3.4,
+      "end": 4.2
+     }
+    ],
+    "sounds": [
+     {
+      "type": "klaxon",
+      "start": 1.0,
+      "end": 3.4
+     }
+    ],
+    "callouts": [
+     {
+      "text": "MUD ERUPTS",
+      "at": [
+       0.5,
+       0.3
+      ],
+      "side": "up",
+      "color": "#ff3b30",
+      "start": 0.3,
+      "end": 2.3
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.5,
+      "y": 0.34,
+      "zoom": 2.2
+     },
+     "to": {
+      "x": 0.5,
+      "y": 0.34,
+      "zoom": 1.6
+     }
+    }
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "On the seabed, the blowout preventer should slam the well shut. But the drill pipe inside has buckled, and its blades cannot seal it.",
+   "claim_ids": [
+    "c7"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "none",
+    "water": {
+     "y": 0.0
+    },
+    "seabed": {
+     "y": 0.8,
+     "material": "seabed"
+    },
+    "props": [
+     {
+      "type": "drill_pipe",
+      "at": [
+       0.5,
+       0.0
+      ],
+      "to": [
+       0.5,
+       0.79
+      ]
+     },
+     {
+      "type": "crate",
+      "at": [
+       0.5,
+       0.8
+      ],
+      "scale": 2.2,
+      "color": "#c9a227"
+     }
+    ],
+    "fx": [
+     {
+      "type": "underwater"
+     },
+     {
+      "type": "leak",
+      "at": [
+       0.5,
+       0.7
+      ],
+      "dir": -90,
+      "color": "#2a1f14",
+      "start": 0.5
+     },
+     {
+      "type": "crack",
+      "at": [
+       0.5,
+       0.72
+      ],
+      "start": 4.0
+     }
+    ],
+    "sounds": [
+     {
+      "type": "metal_creak",
+      "start": 3.8,
+      "end": 6
+     }
+    ],
+    "callouts": [
+     {
+      "text": "BLOWOUT PREVENTER",
+      "at": [
+       0.5,
+       0.66
+      ],
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 0.6,
+      "end": 4.0
+     },
+     {
+      "text": "PIPE BUCKLED",
+      "at": [
+       0.5,
+       0.68
+      ],
+      "side": "right",
+      "color": "#ff3b30",
+      "start": 4.2
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.5,
+      "y": 0.7,
+      "zoom": 1.8
+     },
+     "to": {
+      "x": 0.5,
+      "y": 0.7,
+      "zoom": 2.4
+     }
+    }
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "One hundred fifteen people get off the rig. A supply ship right alongside, the Damon B. Bankston, takes them in. Eleven workers die.",
+   "claim_ids": [
+    "c4",
+    "c8"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "night",
+    "water": {
+     "y": 0.42
+    },
+    "transition": "slide",
+    "vehicles": [
+     {
+      "type": "oil_rig",
+      "x": 0.72,
+      "y": 0.42,
+      "scale": 0.9,
+      "lights": true,
+      "fire": true,
+      "smoke": true
+     },
+     {
+      "type": "boat",
+      "x": 0.33,
+      "y": 0.42,
+      "scale": 1.4,
+      "lights": true,
+      "bob": true,
+      "facing": "right"
+     },
+     {
+      "type": "lifeboat",
+      "x": [
+       0.62,
+       0.5
+      ],
+      "y": 0.42,
+      "scale": 0.9,
+      "bob": true,
+      "color": "#ff7a1a"
+     }
+    ],
+    "actors": [
+     {
+      "character": "crew",
+      "pose": "sit",
+      "in": 2,
+      "crowd": 5,
+      "scale": 0.35
+     }
+    ],
+    "fx": [
+     {
+      "type": "fire",
+      "at": [
+       0.72,
+       0.3
+      ]
+     },
+     {
+      "type": "smoke",
+      "at": [
+       0.72,
+       0.24
+      ]
+     },
+     {
+      "type": "waves",
+      "intensity": 0.4
+     }
+    ],
+    "callouts": [
+     {
+      "text": "115 EVACUATED",
+      "target": "vehicle:2",
+      "side": "down",
+      "color": "#ffd23a",
+      "start": 0.4,
+      "end": 4.2
+     },
+     {
+      "text": "DAMON B. BANKSTON",
+      "target": "vehicle:1",
+      "side": "up",
+      "offset": [
+       0.06,
+       0
+      ],
+      "color": "#ffffff",
+      "start": 3.0
+     },
+     {
+      "text": "11 DIED",
+      "at": [
+       0.72,
+       0.34
+      ],
+      "side": "up",
+      "color": "#ff3b30",
+      "start": 6.5
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.48,
+      "y": 0.38,
+      "zoom": 1.25
+     },
+     "to": {
+      "x": 0.52,
+      "y": 0.38,
+      "zoom": 1.1
+     }
+    }
+   }
+  },
+  {
+   "id": "s9",
+   "narration": "Thirty-six hours later, the burning rig rolls over and sinks. The well gushes until July fifteenth: about four million barrels of oil.",
+   "claim_ids": [
+    "c1",
+    "c9"
+   ],
+   "reveal": true,
+   "visual": {
+    "kind": "world",
+    "sky": "dawn",
+    "water": {
+     "y": 0.42
+    },
+    "seabed": {
+     "y": 0.96,
+     "material": "seabed"
+    },
+    "transition": "fade",
+    "vehicles": [
+     {
+      "type": "oil_rig",
+      "x": 0.5,
+      "y": [
+       0.42,
+       0.62
+      ],
+      "scale": 0.9,
+      "lights": true,
+      "fire": true,
+      "smoke": true,
+      "tilt": [
+       0,
+       35
+      ],
+      "when": [
+       0.3,
+       4.0
+      ],
+      "ease": "in"
+     }
+    ],
+    "fx": [
+     {
+      "type": "oil_slick",
+      "at": [
+       0.5,
+       0.42
+      ],
+      "start": 3.5
+     },
+     {
+      "type": "smoke",
+      "at": [
+       0.5,
+       0.3
+      ],
+      "end": 4.5
+     },
+     {
+      "type": "leak",
+      "at": [
+       0.5,
+       0.95
+      ],
+      "dir": -90,
+      "color": "#1c140c",
+      "start": 4.0
+     }
+    ],
+    "hud": [
+     {
+      "label": "OIL RELEASED (BARRELS)",
+      "from": 0,
+      "to": 4000000,
+      "unit": "",
+      "pos": "tr",
+      "when": [
+       4.5,
+       9
+      ]
+     }
+    ],
+    "callouts": [
+     {
+      "text": "SANK",
+      "target": "vehicle:0",
+      "side": "up",
+      "color": "#ff3b30",
+      "start": 2.5,
+      "end": 4.4
+     },
+     {
+      "text": "FLOW STOPPED JULY 15",
+      "at": [
+       0.5,
+       0.42
+      ],
+      "side": "down",
+      "color": "#ffd23a",
+      "start": 8.5
+     }
+    ],
+    "camera": {
+     "keys": [
+      {
+       "t": 0,
+       "x": 0.5,
+       "y": 0.42,
+       "zoom": 1.5
+      },
+      {
+       "t": 4.5,
+       "x": 0.5,
+       "y": 0.55,
+       "zoom": 0.95
+      }
+     ]
+    }
+   }
+  }
+ ]
+}
