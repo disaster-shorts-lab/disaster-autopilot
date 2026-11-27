@@ -1,0 +1,191 @@
+{
+  "episode_id": "2026-11-27-air-france-447-01-en",
+  "title": "Air France 447",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.994,
+  "duration_s": 59.53,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 7.87
+    },
+    {
+      "id": "s2",
+      "start_s": 7.87,
+      "seconds": 5.13
+    },
+    {
+      "id": "s3",
+      "start_s": 13.0,
+      "seconds": 4.2
+    },
+    {
+      "id": "s4",
+      "start_s": 17.2,
+      "seconds": 5.63
+    },
+    {
+      "id": "s5",
+      "start_s": 22.83,
+      "seconds": 5.7
+    },
+    {
+      "id": "s6",
+      "start_s": 28.53,
+      "seconds": 5.67
+    },
+    {
+      "id": "s7",
+      "start_s": 34.2,
+      "seconds": 4.03
+    },
+    {
+      "id": "s8",
+      "start_s": 38.23,
+      "seconds": 5.3
+    },
+    {
+      "id": "s9",
+      "start_s": 43.53,
+      "seconds": 5.3
+    },
+    {
+      "id": "s10",
+      "start_s": 48.83,
+      "seconds": 3.4
+    },
+    {
+      "id": "s11",
+      "start_s": 52.23,
+      "seconds": 7.3
+    }
+  ],
+  "sources": [
+    {
+      "id": "bea",
+      "title": "BEA — Final report on the accident on 1st June 2009 to the Airbus A330-203 F-GZCP, Air France flight AF 447 Rio de Janeiro – Paris (English, via FAA)",
+      "url": "https://www.faa.gov/sites/faa.gov/files/f-cp090601.en_.pdf"
+    },
+    {
+      "id": "npr",
+      "title": "NPR — Crash report confirms Air France 447 crashed due to faulty sensors, pilot error (2012)",
+      "url": "https://www.npr.org/sections/thetwo-way/2012/07/05/156303873/crash-report-confirm-air-france-447-crashed-due-to-faulty-sensors-pilot-error"
+    },
+    {
+      "id": "wiki",
+      "title": "Air France Flight 447 — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Air_France_Flight_447"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "text": "Air France 447 killed all 228 passengers and crew on board; the A330 remained stalled during its entire 3-minute-30-second descent from 38,000 feet. Ice crystals in the pitot tubes started the sequence.",
+      "source_ids": [
+        "wiki",
+        "bea"
+      ]
+    },
+    {
+      "id": "c2",
+      "text": "1 June 2009, Rio de Janeiro (Galeão) to Paris Charles de Gaulle, overnight over the Atlantic; Airbus A330-203.",
+      "source_ids": [
+        "wiki",
+        "bea"
+      ]
+    },
+    {
+      "id": "c3",
+      "text": "The captain left the cockpit for his rest at 02:01:46 UTC, leaving the two first officers at the controls; he re-entered at 02:11:40.",
+      "source_ids": [
+        "wiki",
+        "bea"
+      ]
+    },
+    {
+      "id": "c4",
+      "text": "Ice crystals accumulated in the pitot tubes, which measure airspeed; airspeed indications became inconsistent and at 02:10:05 UTC the autopilot disengaged.",
+      "source_ids": [
+        "wiki",
+        "bea"
+      ]
+    },
+    {
+      "id": "c5",
+      "text": "The pilot flying pulled back on his side-stick, raising the nose; the aircraft climbed to around 38,000 feet.",
+      "source_ids": [
+        "wiki",
+        "bea"
+      ]
+    },
+    {
+      "id": "c6",
+      "text": "The stall warning sounded; the aircraft stalled, and the angle of attack never dropped below 35 degrees after the stall.",
+      "source_ids": [
+        "wiki",
+        "bea"
+      ]
+    },
+    {
+      "id": "c7",
+      "text": "The descent lasted 3 minutes 30 seconds; at the last recorded point the vertical speed was 10,912 feet per minute. Recording stopped at 02:14:28 UTC.",
+      "source_ids": [
+        "wiki",
+        "bea"
+      ]
+    },
+    {
+      "id": "c8",
+      "text": "The flight recorders were not recovered from the ocean floor until May 2011, nearly two years after the accident; the final report was released on 5 July 2012.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c9",
+      "text": "Investigators attributed the crash to faulty (iced) speed sensors and the pilots' inappropriate nose-up control inputs.",
+      "source_ids": [
+        "npr",
+        "bea"
+      ]
+    },
+    {
+      "id": "c10",
+      "text": "The accident is the deadliest in the history of Air France.",
+      "source_ids": [
+        "wiki"
+      ]
+    }
+  ],
+  "metadata": {
+    "youtube_title": "Why This Jet Fell Belly First for 3 Minutes Into the Atlantic",
+    "hashtags": [
+      "#AirFrance447",
+      "#AviationDisaster",
+      "#TrueStory"
+    ]
+  },
+  "synthetic_media": true,
+  "cover_s": 2.5,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 65.7,
+      "local_moving_pct": 65.7,
+      "dead_pct": 34.3,
+      "longest_dead_s": 2.0,
+      "moving_area_pct": 9.6,
+      "composition_change_s": 2.2,
+      "hard_cuts": 2
+    },
+    "duration_s": 59.53,
+    "lufs": -14.1,
+    "size_mb": 12.9
+  }
+}

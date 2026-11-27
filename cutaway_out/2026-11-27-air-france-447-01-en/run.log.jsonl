@@ -1,0 +1,11 @@
+{"ts": "2026-11-27T21:57:08", "event": "episode_valid", "episode": "2026-11-27-air-france-447-01-en", "scenes": 11, "words": 175}
+{"ts": "2026-11-27T21:57:08", "event": "voice_models_available", "models": ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]}
+{"ts": "2026-11-27T21:57:25", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-11-27T21:57:26", "event": "voice_paced", "raw_s": 56.07, "tight_s": 56.04, "tempo": 0.961, "wps": 3.0}
+{"ts": "2026-11-27T21:57:46", "event": "subtitles_forced", "match": 0.994, "words": 175}
+{"ts": "2026-11-27T21:57:46", "event": "voice_acted", "duration_s": 58.38}
+{"ts": "2026-11-27T21:57:46", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-11-27T21:57:46", "event": "timeline", "method": "forced", "duration_s": 59.53, "cuts": [7.87, 13.0, 17.2, 22.83, 28.53, 34.2, 38.23, 43.53, 48.83, 52.23]}
+{"ts": "2026-11-27T21:57:48", "event": "sfx_done"}
+{"ts": "2026-11-27T22:04:57", "event": "render_done", "seconds": 428.9}
+{"ts": "2026-11-27T22:06:33", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 65.7, "local_moving_pct": 65.7, "dead_pct": 34.3, "longest_dead_s": 2.0, "moving_area_pct": 9.6, "composition_change_s": 2.2, "hard_cuts": 2}, "duration_s": 59.53, "lufs": -14.1, "size_mb": 12.9}
