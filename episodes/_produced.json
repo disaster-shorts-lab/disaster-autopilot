@@ -170,9 +170,14 @@
    "parts": 1,
    "style": "infographic",
    "hook": "number",
-   "status": "scheduled",
+   "status": "published_partial",
    "note": "VÍDEO DE LA 1:00 DEL 28-11 (Madrid), hecho en directo por orden de Luis (27-11 ~22:40) con su criterio nuevo: gancho fuerte, accidente trágico con muchas víctimas, explicación sencilla y caso conocido en EE. UU. La producción de las 22:46 no debe hacer otro vídeo. Fuentes: informe final del BEA (inglés, vía FAA), NPR, Wikipedia. Render 1/1 (pedido por Luis): QA OK, 59,5 s, alineación forzada 99,4 %, movimiento 65,7 %, 2 cortes secos. Pendiente de «publica» (1:00 del 28-11).",
-   "published": "Programado en Buffer por orden de Luis («Prográmalo para subirlo a la 1», 27-11 23:11): Instagram, TikTok y YouTube para el 28-11-2026 a la 1:00 Madrid (estado real 'scheduled', comprobado 23:15)."
+   "published": "Programado en Buffer por orden de Luis («Prográmalo para subirlo a la 1», 27-11 23:11): Instagram, TikTok y YouTube para el 28-11-2026 a la 1:00 Madrid (estado real 'scheduled', comprobado 23:15). Resultado (28-11, comprobado en Buffer 01:08): TikTok enviado 01:04 e Instagram 01:05 Madrid. YouTube ERROR: «daily posting limit for this channel has been reached» (Buffer ya contaba Deepwater e I-35W en su día). Pendiente: subida manual de Luis o reintento.",
+   "published_at": "2026-11-28T01:04+01:00",
+   "links": {
+    "tiktok": "https://tiktok.com/@mayday.atlas/video/7713006268759231783",
+    "instagram": "https://www.instagram.com/reel/DgQ7PYDKnzE/"
+   }
   }
  ],
  "series_pending": []
