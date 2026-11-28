@@ -1,0 +1,11 @@
+{"ts": "2026-11-28T09:05:40", "event": "episode_valid", "episode": "2026-11-28-hyatt-regency-01-en", "scenes": 12, "words": 171}
+{"ts": "2026-11-28T09:05:40", "event": "voice_models_available", "models": ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]}
+{"ts": "2026-11-28T09:05:57", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-11-28T09:05:58", "event": "voice_paced", "raw_s": 59.6, "tight_s": 59.59, "tempo": 1.045, "wps": 3.0}
+{"ts": "2026-11-28T09:06:14", "event": "subtitles_forced", "match": 0.994, "words": 171}
+{"ts": "2026-11-28T09:06:14", "event": "voice_acted", "duration_s": 56.97}
+{"ts": "2026-11-28T09:06:14", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-11-28T09:06:14", "event": "timeline", "method": "forced", "duration_s": 58.13, "cuts": [5.8, 10.43, 16.47, 21.0, 25.2, 29.4, 33.4, 37.07, 42.4, 46.87, 51.77]}
+{"ts": "2026-11-28T09:06:15", "event": "sfx_done"}
+{"ts": "2026-11-28T09:10:37", "event": "render_done", "seconds": 262.4}
+{"ts": "2026-11-28T09:12:10", "event": "qa", "passed": true, "problems": [], "warnings": ["movimiento: pantalla en movimiento % = 24.0 (objetivo >= 30)", "movimiento: cambio de composición cada s = 3.23 (objetivo <= 2.2)"], "motion": {"any_moving_pct": 96.7, "local_moving_pct": 96.0, "dead_pct": 3.3, "longest_dead_s": 0.23, "moving_area_pct": 24.0, "composition_change_s": 3.23, "hard_cuts": 0}, "duration_s": 58.13, "lufs": -14.2, "size_mb": 19.6}

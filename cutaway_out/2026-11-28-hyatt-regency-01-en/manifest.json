@@ -1,0 +1,192 @@
+{
+  "episode_id": "2026-11-28-hyatt-regency-01-en",
+  "title": "Hyatt Regency Walkways 1981",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.994,
+  "duration_s": 58.13,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 5.8
+    },
+    {
+      "id": "s2",
+      "start_s": 5.8,
+      "seconds": 4.63
+    },
+    {
+      "id": "s3",
+      "start_s": 10.43,
+      "seconds": 6.03
+    },
+    {
+      "id": "s4",
+      "start_s": 16.47,
+      "seconds": 4.53
+    },
+    {
+      "id": "s5",
+      "start_s": 21.0,
+      "seconds": 4.2
+    },
+    {
+      "id": "s6",
+      "start_s": 25.2,
+      "seconds": 4.2
+    },
+    {
+      "id": "s7",
+      "start_s": 29.4,
+      "seconds": 4.0
+    },
+    {
+      "id": "s8",
+      "start_s": 33.4,
+      "seconds": 3.67
+    },
+    {
+      "id": "s9",
+      "start_s": 37.07,
+      "seconds": 5.33
+    },
+    {
+      "id": "s10",
+      "start_s": 42.4,
+      "seconds": 4.47
+    },
+    {
+      "id": "s11",
+      "start_s": 46.87,
+      "seconds": 4.9
+    },
+    {
+      "id": "s12",
+      "start_s": 51.77,
+      "seconds": 6.37
+    }
+  ],
+  "sources": [
+    {
+      "id": "nist",
+      "title": "NIST — Walkway collapse, Kansas City, Missouri (1981)",
+      "url": "https://www.nist.gov/el/walkway-collapse-kansas-city-missouri-1981"
+    },
+    {
+      "id": "wiki",
+      "title": "Hyatt Regency walkway collapse — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Hyatt_Regency_walkway_collapse"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "text": "About 1,600 people gathered in the Kansas City Hyatt Regency atrium for a tea dance on the evening of Friday, July 17, 1981.",
+      "source_ids": [
+        "wiki",
+        "nist"
+      ]
+    },
+    {
+      "id": "c2",
+      "text": "The original walkway design supported 60% of the minimum load required by Kansas City building codes; as built, the fourth-floor beams were only strong enough for 30% of the load.",
+      "source_ids": [
+        "wiki",
+        "nist"
+      ]
+    },
+    {
+      "id": "c3",
+      "text": "The Hyatt Regency Kansas City opened on July 1, 1980.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c4",
+      "text": "The fourth-floor walkway was suspended directly over the second-floor walkway; about 40 people were on the second-floor walkway and 16 to 20 on the fourth.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c5",
+      "text": "At about 7:05 p.m. the fourth-floor walkway dropped several inches, paused, then fell onto the second-floor walkway, and both fell to the lobby floor.",
+      "source_ids": [
+        "wiki",
+        "nist"
+      ]
+    },
+    {
+      "id": "c6",
+      "text": "A total of 114 people were killed and 216 injured (NIST's report gave 113 dead and 186 injured at the time).",
+      "source_ids": [
+        "wiki",
+        "nist"
+      ]
+    },
+    {
+      "id": "c7",
+      "text": "The original design had rods running from the ceiling through the fourth-floor walkway beams down to the second-floor walkway.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c8",
+      "text": "Havens Steel changed the design to two separate, offset sets of rods; engineer Daniel Duncan accepted the change by phone without performing the necessary calculations.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c9",
+      "text": "With the change, the fourth-floor box beam-hanger rod connections carried both walkways, doubling their load; NIST/NBS found insufficient load capacity of those connections.",
+      "source_ids": [
+        "wiki",
+        "nist"
+      ]
+    },
+    {
+      "id": "c10",
+      "text": "The rescue operation lasted 14 hours; the engineering firm lost its engineering licenses in Missouri, Kansas and Texas.",
+      "source_ids": [
+        "wiki"
+      ]
+    }
+  ],
+  "metadata": {
+    "youtube_title": "The Tiny Design Change That Dropped Two Skywalks on a Dance",
+    "hashtags": [
+      "#HyattRegency",
+      "#EngineeringDisaster",
+      "#KansasCity",
+      "#TrueStory"
+    ]
+  },
+  "synthetic_media": true,
+  "cover_s": 1.4,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [
+      "movimiento: pantalla en movimiento % = 24.0 (objetivo >= 30)",
+      "movimiento: cambio de composición cada s = 3.23 (objetivo <= 2.2)"
+    ],
+    "motion": {
+      "any_moving_pct": 96.7,
+      "local_moving_pct": 96.0,
+      "dead_pct": 3.3,
+      "longest_dead_s": 0.23,
+      "moving_area_pct": 24.0,
+      "composition_change_s": 3.23,
+      "hard_cuts": 0
+    },
+    "duration_s": 58.13,
+    "lufs": -14.2,
+    "size_mb": 19.6
+  }
+}
