@@ -20,7 +20,7 @@
    "official_source": "NTSB AAR-90/06",
    "parts": 1,
    "cross_section": "sección del avión, motor de cola reventado, toma con fuego",
-   "status": "drafted",
+   "status": "used",
    "style": "infographic",
    "episode": "episodes/2026-11-26-united-232-01-en.json",
    "date": "1989-07-19"
@@ -112,8 +112,10 @@
    "official_source": "NTSB AAR-73/14",
    "parts": 1,
    "cross_section": "descenso lento sobre pantano",
-   "status": "pending",
-   "date": "1972-12-29"
+   "status": "used",
+   "date": "1972-12-29",
+   "style": "infographic",
+   "episode": "episodes/2026-11-28-eastern-401-01-en.json"
   },
   {
    "case": "Helios 522",

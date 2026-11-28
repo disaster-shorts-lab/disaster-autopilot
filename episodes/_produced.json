@@ -190,6 +190,17 @@
    "status": "scheduled",
    "note": "Vídeo de las 19:00 del 28-11-2026, pedido por Luis en directo (~9:35, «hay que crear el de esta tarde»). Elegido por el criterio de Luis (114 muertos, causa sencilla, muy conocido en EE. UU.); corte transversal porque AF447 fue infografía. Fuentes: NIST (investigación NBS) y Wikipedia; NIST da 113 muertos/186 heridos en su informe, se usa el total final de Wikipedia (114/216). 171 palabras. Vista previa: 0 errores, 0 avisos; movimiento 97,0 %, muertos 3,0 %, tramo quieto 0,53 s, 0 cortes secos (pantalla en movimiento 24,5 % y composición 3,1 s, orientativos en 2D). Las escenas info dentro de un corte transversal quedaban quietas al 50 %: todas pasaron a corte transversal con contadores. Render 1/1. Render 1/1 sin reintento: QA OK (0 problemas), 58,1 s, −14,2 LUFS, alineación forzada 99,4 %, voz Gemini, movimiento 96,7 % (muertos 3,3 %, tramo quieto 0,23 s, 0 cortes secos); avisos orientativos: pantalla en movimiento 24 %, composición 3,2 s. Luis ordenó programarlo (28-11 10:57, «Prográmalo para subirlo») para las 19:00; mayday-publish admite ≤120 min, así que se lanza a las 17:05 (aviso en esta sesión).",
    "published": "Programado en Buffer por orden de Luis («Prográmalo para subirlo», 28-11 10:57), lanzado a las 17:06: Instagram, TikTok y YouTube para el 28-11-2026 a las 18:59:52 Madrid (estado real 'scheduled' en las tres, comprobado 17:10). Post IDs Buffer: IG 6b0afc1e5b62080e00234d35, TT 6b0afc1e4922b25e3fc7d72e, YT 6b0afc1fb9b186a7f7b9fea9."
+  },
+  {
+   "id": "2026-11-28-eastern-401-01-en",
+   "case": "Eastern Air Lines 401 – Everglades (1972)",
+   "pillar": "air",
+   "part": 1,
+   "parts": 1,
+   "style": "infographic",
+   "hook": "question",
+   "status": "queued",
+   "note": "Producción automática de las 22:46 del 28-11-2026 para las 00:00. United 232 figuraba 'drafted' en el backlog pero ya estaba publicado (marcado 'used'). Elegido por el criterio de Luis (101 muertos, caso de EE. UU., causa sencilla: bombilla fundida + piloto automático desconectado sin que nadie lo viera) por encima de la rotación (tocaba coldwar). Estilo infografía (el anterior, Hyatt, fue cutaway). Fuentes: NTSB AAR-73-14 (vía FAA), FAA Lessons Learned, Wikipedia, CBS Miami. Muertos: 101 (Wikipedia/CBS; el NTSB cuenta 99 porque dos murieron más de 7 días después). Vista previa: 0 errores, 0 avisos; movimiento 53,7 % (propio 51,7 %, muertos 46,3 %, tramo quieto 1,23 s): PASA."
   }
  ],
  "series_pending": []

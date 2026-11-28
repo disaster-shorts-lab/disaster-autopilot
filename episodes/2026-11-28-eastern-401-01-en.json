@@ -1,0 +1,870 @@
+{
+ "episode_id": "2026-11-28-eastern-401-01-en",
+ "title": "Eastern 401",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "air",
+ "music": "tension_v2",
+ "hook": {
+  "type": "question"
+ },
+ "loop": false,
+ "characters": [],
+ "sources": [
+  {
+   "id": "ntsb",
+   "title": "NTSB AAR-73-14 — Eastern Air Lines flight 401, L-1011 N310EA (via FAA)",
+   "url": "https://www.faa.gov/sites/faa.gov/files/2022-11/AAR73-14%20%28Eastern%20Flight%20401%20accident%20report%29.pdf"
+  },
+  {
+   "id": "faa",
+   "title": "FAA Lessons Learned — Eastern Air Lines flight 401, Lockheed L-1011, N310EA",
+   "url": "https://www.faa.gov/lessons_learned/transport_airplane/accidents/N310EA"
+  },
+  {
+   "id": "wiki",
+   "title": "Eastern Air Lines Flight 401 — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Eastern_Air_Lines_Flight_401"
+  },
+  {
+   "id": "cbs",
+   "title": "50 years since Eastern Airlines Flight 401 crashed into the Everglades (CBS Miami)",
+   "url": "https://www.cbsnews.com/amp/miami/news/50-years-have-passed-since-eastern-airlines-flight-401-crashed-into-the-everglades"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "text": "On December 29, 1972, Eastern Air Lines flight 401, a Lockheed L-1011 TriStar, flew from New York JFK to Miami.",
+   "source_ids": [
+    "wiki",
+    "faa"
+   ]
+  },
+  {
+   "id": "c2",
+   "text": "There were 176 people on board: 163 passengers and 13 crew.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c3",
+   "text": "The aircraft had been delivered to Eastern on August 18, 1972.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c4",
+   "text": "On approach to Miami the nose landing gear green indicator light did not illuminate.",
+   "source_ids": [
+    "wiki",
+    "faa",
+    "ntsb"
+   ]
+  },
+  {
+   "id": "c5",
+   "text": "The crew climbed to 2,000 feet and held west over the Everglades with the autopilot engaged while troubleshooting.",
+   "source_ids": [
+    "wiki",
+    "ntsb"
+   ]
+  },
+  {
+   "id": "c6",
+   "text": "The flight engineer was sent to the avionics bay beneath the flight deck to check the nose gear through a small porthole.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c7",
+   "text": "Investigators believe the captain accidentally leaned against the control wheel, switching the autopilot out of altitude hold and starting a slow descent.",
+   "source_ids": [
+    "wiki",
+    "ntsb"
+   ]
+  },
+  {
+   "id": "c8",
+   "text": "An altitude alert chime sounded from a speaker near the unoccupied flight engineer's seat; the CVR gives no indication the pilots heard it.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c9",
+   "text": "The first officer said 'We're still at 2,000 feet, right?' less than ten seconds before impact.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c10",
+   "text": "The TriStar hit the Everglades at 227 miles per hour, 18.7 miles west-northwest of Miami's runway 9L.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c11",
+   "text": "101 people died and 75 survived (the NTSB counts 99 deaths because two came more than seven days later).",
+   "source_ids": [
+    "wiki",
+    "cbs"
+   ]
+  },
+  {
+   "id": "c12",
+   "text": "Local airboat pilot Robert Marquis was burned by spilled jet fuel and kept shuttling survivors.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c13",
+   "text": "The unlit nose gear indicator was later found to be due to a burned-out light bulb.",
+   "source_ids": [
+    "wiki",
+    "faa"
+   ]
+  },
+  {
+   "id": "c14",
+   "text": "The NTSB probable cause: the failure of the flight crew to monitor the flight instruments during the final four minutes of flight, while preoccupied with the nose gear indication malfunction.",
+   "source_ids": [
+    "ntsb",
+    "wiki"
+   ]
+  },
+  {
+   "id": "c15",
+   "text": "Many airlines introduced crew resource management training in response to this and other 1970s accidents, keeping one pilot monitoring the instruments.",
+   "source_ids": [
+    "wiki"
+   ]
+  }
+ ],
+ "metadata": {
+  "youtube_title": "How One Burned-Out Light Bulb Brought Down a Brand-New Jet",
+  "hashtags": [
+   "#Eastern401",
+   "#AviationDisaster",
+   "#TrueStory"
+  ]
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "How does one burned-out light bulb bring down a jet? This one carried one hundred seventy-six people.",
+   "claim_ids": [
+    "c13",
+    "c2"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "night",
+    "tag": "Eastern 401",
+    "beats": [
+     {
+      "head": "ONE",
+      "hi": "LIGHT BULB",
+      "hi_tone": "yellow",
+      "flash": true,
+      "graphic": {
+       "type": "lens",
+       "subject": "text",
+       "text": "NOSE GEAR",
+       "label": "warning light",
+       "tone": "yellow"
+      }
+     },
+     {
+      "on": "jet?",
+      "head": "BRINGS DOWN",
+      "hi": "A JET",
+      "hi_tone": "red",
+      "shake": true,
+      "graphic": {
+       "type": "vehicle",
+       "vehicle": "trijet",
+       "motion": "crash",
+       "color": "#eef2f6"
+      }
+     },
+     {
+      "on": "one hundred",
+      "head": "176",
+      "hi": "ON BOARD",
+      "hi_tone": "white",
+      "graphic": {
+       "type": "icons",
+       "icon": "person",
+       "n": 176,
+       "filled": 176,
+       "tone": "white"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "December twenty-ninth, nineteen seventy-two. Eastern flight four oh one, a new TriStar, flies from New York to Miami.",
+   "claim_ids": [
+    "c1",
+    "c3"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "navy",
+    "tag": "29 Dec 1972",
+    "transition": "whip",
+    "beats": [
+     {
+      "head": "DEC 29",
+      "hi": "1972",
+      "graphic": {
+       "type": "map",
+       "bbox": [
+        -86.5,
+        24.0,
+        -69.0,
+        42.5
+       ],
+       "points": [
+        {
+         "lon": -73.78,
+         "lat": 40.64,
+         "label": "New York",
+         "side": "up",
+         "tone": "white"
+        },
+        {
+         "lon": -80.29,
+         "lat": 25.79,
+         "label": "Miami",
+         "side": "down"
+        }
+       ],
+       "routes": [
+        {
+         "coords": [
+          [
+           -73.78,
+           40.64
+          ],
+          [
+           -80.29,
+           25.79
+          ]
+         ],
+         "icon": "plane",
+         "seconds": 5
+        }
+       ]
+      }
+     },
+     {
+      "on": "Eastern",
+      "head": "EASTERN 401",
+      "sub": "Lockheed L-1011 TriStar"
+     },
+     {
+      "on": "new",
+      "head": "4 MONTHS",
+      "hi": "OLD",
+      "hi_tone": "white",
+      "graphic": {
+       "type": "vehicle",
+       "vehicle": "trijet",
+       "motion": "fly",
+       "y": 0.45,
+       "color": "#eef2f6"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "Near Miami, the crew lowers the landing gear. But one green light stays dark. Is the nose gear down?",
+   "claim_ids": [
+    "c4"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "night",
+    "tag": "Approach",
+    "beats": [
+     {
+      "head": "GEAR",
+      "hi": "DOWN",
+      "hi_tone": "green",
+      "graphic": {
+       "type": "cockpit",
+       "view": "night",
+       "bank": 0,
+       "pitch": 0,
+       "throttles": [
+        0.5,
+        0.5,
+        0.5
+       ]
+      }
+     },
+     {
+      "on": "green",
+      "head": "NO GREEN",
+      "hi": "LIGHT",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "cockpit",
+       "view": "night",
+       "bank": 0,
+       "pitch": 0,
+       "alarms": [
+        "NOSE GEAR"
+       ],
+       "throttles": [
+        0.5,
+        0.5,
+        0.5
+       ]
+      }
+     },
+     {
+      "on": "nose",
+      "head": "NOSE GEAR",
+      "hi": "DOWN?",
+      "hi_tone": "yellow",
+      "graphic": {
+       "type": "lens",
+       "subject": "text",
+       "text": "GEAR ?",
+       "label": "no confirmation",
+       "tone": "red"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "They climb to two thousand feet over the dark Everglades and switch on the autopilot. All eyes go to that one light.",
+   "claim_ids": [
+    "c5",
+    "c6"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "night",
+    "vehicles": [
+     {
+      "type": "trijet",
+      "x": [
+       0.68,
+       0.38
+      ],
+      "y": 0.42,
+      "scale": 0.34,
+      "facing": "left",
+      "color": "#eef2f6",
+      "lights": true
+     }
+    ],
+    "fx": [
+     {
+      "type": "fog",
+      "intensity": 0.4
+     }
+    ],
+    "hud": [
+     {
+      "label": "ALTITUDE",
+      "from": 2000,
+      "to": 2000,
+      "unit": "ft",
+      "pos": "tr"
+     }
+    ],
+    "callouts": [
+     {
+      "text": "AUTOPILOT ON",
+      "target": "vehicle:0",
+      "side": "up",
+      "color": "#9fd8ff",
+      "start": 2.6,
+      "end": 5.2
+     },
+     {
+      "text": "ALL EYES ON 1 LIGHT",
+      "target": "vehicle:0",
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 5.4
+     }
+    ],
+    "sounds": [
+     {
+      "type": "jet_engine",
+      "start": 0
+     }
+    ],
+    "camera": {
+     "follow": "vehicle:0",
+     "from": {
+      "x": 0.6,
+      "y": 0.45,
+      "zoom": 1.25
+     },
+     "to": {
+      "x": 0.42,
+      "y": 0.45,
+      "zoom": 1.2
+     }
+    }
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "Investigators believe the captain bumps his control wheel. The autopilot stops holding altitude. Nobody notices.",
+   "claim_ids": [
+    "c7"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "dark",
+    "tag": "Autopilot",
+    "transition": "zoom",
+    "beats": [
+     {
+      "head": "A BUMP",
+      "hi": "ON THE WHEEL",
+      "hi_tone": "yellow",
+      "graphic": {
+       "type": "cockpit",
+       "view": "night",
+       "bank": 0,
+       "pitch": -1,
+       "throttles": [
+        0.5,
+        0.5,
+        0.5
+       ]
+      }
+     },
+     {
+      "on": "autopilot",
+      "head": "ALTITUDE HOLD",
+      "hi": "OFF",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "cockpit",
+       "view": "night",
+       "bank": 2,
+       "pitch": -3,
+       "throttles": [
+        0.5,
+        0.5,
+        0.5
+       ]
+      }
+     },
+     {
+      "on": "Nobody",
+      "pause": 0.3,
+      "head": "NOBODY",
+      "hi": "NOTICES",
+      "hi_tone": "red"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "The jet sinks slowly toward the swamp. A chime sounds by the empty engineer's seat. No one seems to hear it.",
+   "claim_ids": [
+    "c7",
+    "c8",
+    "c6"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "night",
+    "vehicles": [
+     {
+      "type": "trijet",
+      "x": [
+       0.58,
+       0.38
+      ],
+      "y": [
+       0.3,
+       0.55
+      ],
+      "tilt": [
+       0,
+       4
+      ],
+      "scale": 0.34,
+      "facing": "left",
+      "color": "#eef2f6",
+      "lights": true,
+      "trail": true
+     }
+    ],
+    "fx": [
+     {
+      "type": "fog",
+      "intensity": 0.5
+     }
+    ],
+    "hud": [
+     {
+      "label": "ALTITUDE",
+      "from": 2000,
+      "to": 1000,
+      "unit": "ft",
+      "pos": "tr",
+      "alert": true
+     }
+    ],
+    "callouts": [
+     {
+      "text": "SLOW DESCENT",
+      "target": "vehicle:0",
+      "side": "up",
+      "color": "#ff3b30",
+      "start": 0.6,
+      "end": 3.2
+     },
+     {
+      "text": "ALTITUDE CHIME",
+      "target": "vehicle:0",
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 3.4
+     }
+    ],
+    "sounds": [
+     {
+      "type": "jet_engine",
+      "start": 0
+     },
+     {
+      "type": "chime",
+      "start": 3.4
+     }
+    ],
+    "camera": {
+     "follow": "vehicle:0",
+     "from": {
+      "x": 0.6,
+      "y": 0.35,
+      "zoom": 1.25
+     },
+     "to": {
+      "x": 0.4,
+      "y": 0.55,
+      "zoom": 1.2
+     }
+    }
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "The first officer asks: we're still at two thousand feet, right? Seconds later, they hit the swamp.",
+   "claim_ids": [
+    "c9",
+    "c10"
+   ],
+   "pace": "fast",
+   "visual": {
+    "kind": "world",
+    "sky": "night",
+    "ground": {
+     "y": 0.7,
+     "material": "mud"
+    },
+    "vehicles": [
+     {
+      "type": "trijet",
+      "x": [
+       0.6,
+       0.45
+      ],
+      "y": [
+       0.5,
+       0.7
+      ],
+      "tilt": [
+       4,
+       8
+      ],
+      "when": [
+       2.8,
+       4.2
+      ],
+      "ease": "in",
+      "scale": 0.34,
+      "facing": "left",
+      "color": "#eef2f6",
+      "lights": true
+     }
+    ],
+    "fx": [
+     {
+      "type": "explosion",
+      "at": [
+       0.45,
+       0.7
+      ],
+      "start": 4.2
+     },
+     {
+      "type": "smoke",
+      "start": 4.4
+     },
+     {
+      "type": "shake",
+      "start": 4.2,
+      "end": 5.0
+     }
+    ],
+    "callouts": [
+     {
+      "text": "STILL AT 2,000 FT?",
+      "target": "vehicle:0",
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 0.3,
+      "end": 2.8
+     },
+     {
+      "text": "227 MPH",
+      "at": [
+       0.5,
+       0.4
+      ],
+      "side": "up",
+      "color": "#ff3b30",
+      "start": 4.6
+     }
+    ],
+    "sounds": [
+     {
+      "type": "jet_engine",
+      "start": 0,
+      "end": 4.2
+     },
+     {
+      "type": "impact",
+      "start": 4.2
+     }
+    ],
+    "camera": {
+     "follow": "vehicle:0",
+     "from": {
+      "x": 0.55,
+      "y": 0.55,
+      "zoom": 1.25
+     },
+     "to": {
+      "x": 0.47,
+      "y": 0.65,
+      "zoom": 1.2
+     }
+    }
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "One hundred one people die. Seventy-five survive. A local airboat pilot, burned by jet fuel, keeps carrying survivors out.",
+   "claim_ids": [
+    "c11",
+    "c12",
+    "c10"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "dark",
+    "tag": "Everglades",
+    "beats": [
+     {
+      "head": "101",
+      "hi": "LIVES LOST",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "icons",
+       "icon": "person",
+       "n": 176,
+       "filled": 75,
+       "lost": 101
+      }
+     },
+     {
+      "on": "Seventy-five",
+      "head": "75",
+      "hi": "SURVIVE",
+      "hi_tone": "green",
+      "graphic": {
+       "type": "icons",
+       "icon": "person",
+       "n": 176,
+       "filled": 75,
+       "lost": 101,
+       "label": "of 176 on board"
+      }
+     },
+     {
+      "on": "airboat",
+      "head": "AIRBOAT",
+      "hi": "RESCUE",
+      "hi_tone": "yellow",
+      "graphic": {
+       "type": "map",
+       "bbox": [
+        -81.2,
+        25.4,
+        -79.9,
+        26.3
+       ],
+       "points": [
+        {
+         "lon": -80.29,
+         "lat": 25.79,
+         "label": "Miami airport",
+         "side": "down",
+         "tone": "white"
+        },
+        {
+         "lon": -80.595,
+         "lat": 25.864,
+         "label": "Crash site",
+         "side": "up"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "s9",
+   "narration": "And that green light? It was just a burned-out bulb. The NTSB blamed the crew for not watching their instruments.",
+   "claim_ids": [
+    "c13",
+    "c14"
+   ],
+   "reveal": true,
+   "visual": {
+    "kind": "info",
+    "bg": "night",
+    "tag": "NTSB report",
+    "beats": [
+     {
+      "head": "THE",
+      "hi": "GREEN LIGHT?",
+      "hi_tone": "green",
+      "graphic": {
+       "type": "lens",
+       "subject": "text",
+       "text": "NOSE GEAR",
+       "label": "indicator",
+       "tone": "green"
+      }
+     },
+     {
+      "on": "burned-out",
+      "head": "BURNED-OUT",
+      "hi": "BULB",
+      "hi_tone": "yellow",
+      "flash": true
+     },
+     {
+      "on": "NTSB",
+      "head": "NTSB:",
+      "hi": "NOBODY WATCHED",
+      "hi_tone": "red",
+      "sub": "the final four minutes",
+      "graphic": {
+       "type": "cards",
+       "items": [
+        {
+         "label": "Bulb",
+         "text": "burned out"
+        },
+        {
+         "label": "Instruments",
+         "text": "not monitored"
+        }
+       ],
+       "pick": 1
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "s10",
+   "narration": "After crashes like four oh one, airlines trained crews so one pilot always watches the instruments. Follow for the next one.",
+   "claim_ids": [
+    "c15"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "navy",
+    "tag": "Legacy",
+    "beats": [
+     {
+      "head": "NEW",
+      "hi": "CREW TRAINING",
+      "hi_tone": "ice",
+      "graphic": {
+       "type": "timeline",
+       "items": [
+        {
+         "date": "1972",
+         "label": "Eastern 401",
+         "tone": "red"
+        },
+        {
+         "date": "1970s+",
+         "label": "crew resource management",
+         "tone": "yellow"
+        }
+       ]
+      }
+     },
+     {
+      "on": "one pilot",
+      "head": "ONE PILOT",
+      "hi": "ALWAYS WATCHES",
+      "hi_tone": "green",
+      "graphic": {
+       "type": "cockpit",
+       "view": "night",
+       "bank": 0,
+       "pitch": 0,
+       "throttles": [
+        0.6,
+        0.6,
+        0.6
+       ]
+      }
+     },
+     {
+      "on": "Follow",
+      "head": "FOLLOW",
+      "hi": "FOR MORE",
+      "hi_tone": "white"
+     }
+    ]
+   }
+  }
+ ]
+}
