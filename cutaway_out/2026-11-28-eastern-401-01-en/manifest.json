@@ -1,0 +1,228 @@
+{
+  "episode_id": "2026-11-28-eastern-401-01-en",
+  "title": "Eastern 401",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.989,
+  "duration_s": 63.9,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 5.9
+    },
+    {
+      "id": "s2",
+      "start_s": 5.9,
+      "seconds": 6.47
+    },
+    {
+      "id": "s3",
+      "start_s": 12.37,
+      "seconds": 5.87
+    },
+    {
+      "id": "s4",
+      "start_s": 18.23,
+      "seconds": 5.87
+    },
+    {
+      "id": "s5",
+      "start_s": 24.1,
+      "seconds": 6.8
+    },
+    {
+      "id": "s6",
+      "start_s": 30.9,
+      "seconds": 6.47
+    },
+    {
+      "id": "s7",
+      "start_s": 37.37,
+      "seconds": 5.0
+    },
+    {
+      "id": "s8",
+      "start_s": 42.37,
+      "seconds": 7.9
+    },
+    {
+      "id": "s9",
+      "start_s": 50.27,
+      "seconds": 6.7
+    },
+    {
+      "id": "s10",
+      "start_s": 56.97,
+      "seconds": 6.93
+    }
+  ],
+  "sources": [
+    {
+      "id": "ntsb",
+      "title": "NTSB AAR-73-14 — Eastern Air Lines flight 401, L-1011 N310EA (via FAA)",
+      "url": "https://www.faa.gov/sites/faa.gov/files/2022-11/AAR73-14%20%28Eastern%20Flight%20401%20accident%20report%29.pdf"
+    },
+    {
+      "id": "faa",
+      "title": "FAA Lessons Learned — Eastern Air Lines flight 401, Lockheed L-1011, N310EA",
+      "url": "https://www.faa.gov/lessons_learned/transport_airplane/accidents/N310EA"
+    },
+    {
+      "id": "wiki",
+      "title": "Eastern Air Lines Flight 401 — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Eastern_Air_Lines_Flight_401"
+    },
+    {
+      "id": "cbs",
+      "title": "50 years since Eastern Airlines Flight 401 crashed into the Everglades (CBS Miami)",
+      "url": "https://www.cbsnews.com/amp/miami/news/50-years-have-passed-since-eastern-airlines-flight-401-crashed-into-the-everglades"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "text": "On December 29, 1972, Eastern Air Lines flight 401, a Lockheed L-1011 TriStar, flew from New York JFK to Miami.",
+      "source_ids": [
+        "wiki",
+        "faa"
+      ]
+    },
+    {
+      "id": "c2",
+      "text": "There were 176 people on board: 163 passengers and 13 crew.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c3",
+      "text": "The aircraft had been delivered to Eastern on August 18, 1972.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c4",
+      "text": "On approach to Miami the nose landing gear green indicator light did not illuminate.",
+      "source_ids": [
+        "wiki",
+        "faa",
+        "ntsb"
+      ]
+    },
+    {
+      "id": "c5",
+      "text": "The crew climbed to 2,000 feet and held west over the Everglades with the autopilot engaged while troubleshooting.",
+      "source_ids": [
+        "wiki",
+        "ntsb"
+      ]
+    },
+    {
+      "id": "c6",
+      "text": "The flight engineer was sent to the avionics bay beneath the flight deck to check the nose gear through a small porthole.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c7",
+      "text": "Investigators believe the captain accidentally leaned against the control wheel, switching the autopilot out of altitude hold and starting a slow descent.",
+      "source_ids": [
+        "wiki",
+        "ntsb"
+      ]
+    },
+    {
+      "id": "c8",
+      "text": "An altitude alert chime sounded from a speaker near the unoccupied flight engineer's seat; the CVR gives no indication the pilots heard it.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c9",
+      "text": "The first officer said 'We're still at 2,000 feet, right?' less than ten seconds before impact.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c10",
+      "text": "The TriStar hit the Everglades at 227 miles per hour, 18.7 miles west-northwest of Miami's runway 9L.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c11",
+      "text": "101 people died and 75 survived (the NTSB counts 99 deaths because two came more than seven days later).",
+      "source_ids": [
+        "wiki",
+        "cbs"
+      ]
+    },
+    {
+      "id": "c12",
+      "text": "Local airboat pilot Robert Marquis was burned by spilled jet fuel and kept shuttling survivors.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c13",
+      "text": "The unlit nose gear indicator was later found to be due to a burned-out light bulb.",
+      "source_ids": [
+        "wiki",
+        "faa"
+      ]
+    },
+    {
+      "id": "c14",
+      "text": "The NTSB probable cause: the failure of the flight crew to monitor the flight instruments during the final four minutes of flight, while preoccupied with the nose gear indication malfunction.",
+      "source_ids": [
+        "ntsb",
+        "wiki"
+      ]
+    },
+    {
+      "id": "c15",
+      "text": "Many airlines introduced crew resource management training in response to this and other 1970s accidents, keeping one pilot monitoring the instruments.",
+      "source_ids": [
+        "wiki"
+      ]
+    }
+  ],
+  "metadata": {
+    "youtube_title": "How One Burned-Out Light Bulb Brought Down a Brand-New Jet",
+    "hashtags": [
+      "#Eastern401",
+      "#AviationDisaster",
+      "#TrueStory"
+    ]
+  },
+  "synthetic_media": true,
+  "cover_s": 2.42,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [
+      "movimiento: tramo quieto más largo s = 3.87 (objetivo <= 3.0)"
+    ],
+    "motion": {
+      "any_moving_pct": 49.3,
+      "local_moving_pct": 47.7,
+      "dead_pct": 50.7,
+      "longest_dead_s": 3.87,
+      "moving_area_pct": 5.6,
+      "composition_change_s": 3.19,
+      "hard_cuts": 0
+    },
+    "duration_s": 63.9,
+    "lufs": -14.1,
+    "size_mb": 12.5
+  }
+}

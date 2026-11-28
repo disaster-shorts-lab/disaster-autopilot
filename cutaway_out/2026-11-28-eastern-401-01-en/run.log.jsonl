@@ -1,0 +1,11 @@
+{"ts": "2026-11-28T21:58:11", "event": "episode_valid", "episode": "2026-11-28-eastern-401-01-en", "scenes": 10, "words": 189}
+{"ts": "2026-11-28T21:58:11", "event": "voice_models_available", "models": ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]}
+{"ts": "2026-11-28T21:58:28", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-11-28T21:58:28", "event": "voice_paced", "raw_s": 56.16, "tight_s": 56.16, "tempo": 0.9, "wps": 3.03}
+{"ts": "2026-11-28T21:58:45", "event": "subtitles_forced", "match": 0.989, "words": 189}
+{"ts": "2026-11-28T21:58:45", "event": "voice_acted", "duration_s": 62.76}
+{"ts": "2026-11-28T21:58:45", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-11-28T21:58:45", "event": "timeline", "method": "forced", "duration_s": 63.9, "cuts": [5.9, 12.37, 18.23, 24.1, 30.9, 37.37, 42.37, 50.27, 56.97]}
+{"ts": "2026-11-28T21:58:46", "event": "sfx_done"}
+{"ts": "2026-11-28T22:04:17", "event": "render_done", "seconds": 331.3}
+{"ts": "2026-11-28T22:05:38", "event": "qa", "passed": true, "problems": [], "warnings": ["movimiento: tramo quieto más largo s = 3.87 (objetivo <= 3.0)"], "motion": {"any_moving_pct": 49.3, "local_moving_pct": 47.7, "dead_pct": 50.7, "longest_dead_s": 3.87, "moving_area_pct": 5.6, "composition_change_s": 3.19, "hard_cuts": 0}, "duration_s": 63.9, "lufs": -14.1, "size_mb": 12.5}
