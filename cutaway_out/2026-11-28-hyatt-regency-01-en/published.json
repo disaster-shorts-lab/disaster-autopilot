@@ -1,0 +1,20 @@
+{
+  "episode_id": "2026-11-28-hyatt-regency-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "post_id": "6b0afc1e5b62080e00234d35"
+    },
+    "tiktok": {
+      "ok": true,
+      "post_id": "6b0afc1e4922b25e3fc7d72e"
+    },
+    "youtube": {
+      "ok": true,
+      "post_id": "6b0afc1fb9b186a7f7b9fea9"
+    }
+  },
+  "due_at": "2026-11-28T17:59:52.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1795882012/mayday/episodes/2026-11-28-hyatt-regency-01-en/40b8afd56aeefa04dc03.mp4"
+}
