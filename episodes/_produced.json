@@ -199,8 +199,8 @@
    "parts": 1,
    "style": "infographic",
    "hook": "question",
-   "status": "queued",
-   "note": "Producción automática de las 22:46 del 28-11-2026 para las 00:00. United 232 figuraba 'drafted' en el backlog pero ya estaba publicado (marcado 'used'). Elegido por el criterio de Luis (101 muertos, caso de EE. UU., causa sencilla: bombilla fundida + piloto automático desconectado sin que nadie lo viera) por encima de la rotación (tocaba coldwar). Estilo infografía (el anterior, Hyatt, fue cutaway). Fuentes: NTSB AAR-73-14 (vía FAA), FAA Lessons Learned, Wikipedia, CBS Miami. Muertos: 101 (Wikipedia/CBS; el NTSB cuenta 99 porque dos murieron más de 7 días después). Vista previa: 0 errores, 0 avisos; movimiento 53,7 % (propio 51,7 %, muertos 46,3 %, tramo quieto 1,23 s): PASA."
+   "status": "rendered",
+   "note": "Producción automática de las 22:46 del 28-11-2026 para las 00:00. United 232 figuraba 'drafted' en el backlog pero ya estaba publicado (marcado 'used'). Elegido por el criterio de Luis (101 muertos, caso de EE. UU., causa sencilla: bombilla fundida + piloto automático desconectado sin que nadie lo viera) por encima de la rotación (tocaba coldwar). Estilo infografía (el anterior, Hyatt, fue cutaway). Fuentes: NTSB AAR-73-14 (vía FAA), FAA Lessons Learned, Wikipedia, CBS Miami. Muertos: 101 (Wikipedia/CBS; el NTSB cuenta 99 porque dos murieron más de 7 días después). Vista previa: 0 errores, 0 avisos; movimiento 53,7 % (propio 51,7 %, muertos 46,3 %, tramo quieto 1,23 s): PASA. Render (Actions, 28-11 ~22:56): QA OK, 63,9 s, alineación 0,989, movimiento 49,3 % (propio 47,7 %, muertos 50,7 %); aviso: tramo quieto 3,87 s (objetivo ≤3). Sin reintento."
   }
  ],
  "series_pending": []
