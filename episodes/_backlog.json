@@ -353,8 +353,10 @@
    "official_source": "National Bureau of Standards investigation (1982)",
    "parts": 1,
    "cross_section": "pasarelas, varillas, derrumbe",
-   "status": "pending",
-   "date": "1981-07-17"
+   "status": "used",
+   "date": "1981-07-17",
+   "style": "cutaway",
+   "episode": "episodes/2026-11-28-hyatt-regency-01-en.json"
   },
   {
    "case": "Eschede ICE train",

@@ -1,0 +1,5162 @@
+{
+ "episode_id": "2026-11-28-hyatt-regency-01-en",
+ "title": "Hyatt Regency Walkways 1981",
+ "style": "cutaway",
+ "part": 1,
+ "parts": 1,
+ "pillar": "land",
+ "music": "dread",
+ "captions": true,
+ "title_card": false,
+ "hook": {
+  "type": "contradiction"
+ },
+ "loop": false,
+ "characters": [
+  {
+   "id": "guests",
+   "label": "Guest",
+   "color": "#2f6bff",
+   "style": "stick"
+  },
+  {
+   "id": "guests2",
+   "label": "Guest",
+   "color": "#ffcc1a",
+   "style": "stick",
+   "gear": "hair"
+  },
+  {
+   "id": "guests3",
+   "label": "Guest",
+   "color": "#e8f4ff",
+   "style": "stick",
+   "gear": "long_hair"
+  },
+  {
+   "id": "rescue",
+   "label": "Rescuer",
+   "color": "#ff7a1a",
+   "style": "stick",
+   "gear": "hardhat"
+  },
+  {
+   "id": "rescue2",
+   "label": "Rescuer",
+   "color": "#ff7a1a",
+   "style": "stick",
+   "gear": "helmet"
+  },
+  {
+   "id": "engineer",
+   "label": "Engineer",
+   "color": "#ff3b30",
+   "style": "stick",
+   "gear": "hardhat"
+  }
+ ],
+ "sources": [
+  {
+   "id": "nist",
+   "title": "NIST — Walkway collapse, Kansas City, Missouri (1981)",
+   "url": "https://www.nist.gov/el/walkway-collapse-kansas-city-missouri-1981"
+  },
+  {
+   "id": "wiki",
+   "title": "Hyatt Regency walkway collapse — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Hyatt_Regency_walkway_collapse"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "text": "About 1,600 people gathered in the Kansas City Hyatt Regency atrium for a tea dance on the evening of Friday, July 17, 1981.",
+   "source_ids": [
+    "wiki",
+    "nist"
+   ]
+  },
+  {
+   "id": "c2",
+   "text": "The original walkway design supported 60% of the minimum load required by Kansas City building codes; as built, the fourth-floor beams were only strong enough for 30% of the load.",
+   "source_ids": [
+    "wiki",
+    "nist"
+   ]
+  },
+  {
+   "id": "c3",
+   "text": "The Hyatt Regency Kansas City opened on July 1, 1980.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c4",
+   "text": "The fourth-floor walkway was suspended directly over the second-floor walkway; about 40 people were on the second-floor walkway and 16 to 20 on the fourth.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c5",
+   "text": "At about 7:05 p.m. the fourth-floor walkway dropped several inches, paused, then fell onto the second-floor walkway, and both fell to the lobby floor.",
+   "source_ids": [
+    "wiki",
+    "nist"
+   ]
+  },
+  {
+   "id": "c6",
+   "text": "A total of 114 people were killed and 216 injured (NIST's report gave 113 dead and 186 injured at the time).",
+   "source_ids": [
+    "wiki",
+    "nist"
+   ]
+  },
+  {
+   "id": "c7",
+   "text": "The original design had rods running from the ceiling through the fourth-floor walkway beams down to the second-floor walkway.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c8",
+   "text": "Havens Steel changed the design to two separate, offset sets of rods; engineer Daniel Duncan accepted the change by phone without performing the necessary calculations.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c9",
+   "text": "With the change, the fourth-floor box beam-hanger rod connections carried both walkways, doubling their load; NIST/NBS found insufficient load capacity of those connections.",
+   "source_ids": [
+    "wiki",
+    "nist"
+   ]
+  },
+  {
+   "id": "c10",
+   "text": "The rescue operation lasted 14 hours; the engineering firm lost its engineering licenses in Missouri, Kansas and Texas.",
+   "source_ids": [
+    "wiki"
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "Sixteen hundred people come to a hotel to dance. But the walkways above them were never strong enough.",
+   "claim_ids": [
+    "c1",
+    "c2"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "night",
+    "life": false,
+    "ground": {
+     "y": 0.82,
+     "material": "concrete"
+    },
+    "shapes": [
+     {
+      "material": "#3c4656",
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        0.335
+       ],
+       [
+        0,
+        0.335
+       ]
+      ]
+     },
+     {
+      "material": "#4a4038",
+      "points": [
+       [
+        0,
+        0.335
+       ],
+       [
+        1,
+        0.335
+       ],
+       [
+        1,
+        0.82
+       ],
+       [
+        0,
+        0.82
+       ]
+      ]
+     },
+     {
+      "material": "#5a4e44",
+      "points": [
+       [
+        0.2,
+        0.36
+       ],
+       [
+        0.26,
+        0.36
+       ],
+       [
+        0.26,
+        0.82
+       ],
+       [
+        0.2,
+        0.82
+       ]
+      ]
+     },
+     {
+      "material": "#5a4e44",
+      "points": [
+       [
+        0.47,
+        0.36
+       ],
+       [
+        0.53,
+        0.36
+       ],
+       [
+        0.53,
+        0.82
+       ],
+       [
+        0.47,
+        0.82
+       ]
+      ]
+     },
+     {
+      "material": "#5a4e44",
+      "points": [
+       [
+        0.74,
+        0.36
+       ],
+       [
+        0.8,
+        0.36
+       ],
+       [
+        0.8,
+        0.82
+       ],
+       [
+        0.74,
+        0.82
+       ]
+      ]
+     },
+     {
+      "material": "#3a3f4a",
+      "points": [
+       [
+        0,
+        0.3
+       ],
+       [
+        0.09,
+        0.3
+       ],
+       [
+        0.09,
+        0.82
+       ],
+       [
+        0,
+        0.82
+       ]
+      ]
+     },
+     {
+      "material": "#3a3f4a",
+      "points": [
+       [
+        0.93,
+        0.3
+       ],
+       [
+        1,
+        0.3
+       ],
+       [
+        1,
+        0.82
+       ],
+       [
+        0.93,
+        0.82
+       ]
+      ]
+     }
+    ],
+    "props": [
+     {
+      "type": "beam",
+      "at": [
+       0.05,
+       0.335
+      ],
+      "to": [
+       0.95,
+       0.335
+      ],
+      "color": "#5a5e66",
+      "snap": false
+     },
+     {
+      "type": "walkway",
+      "at": [
+       0.14,
+       0.56
+      ],
+      "to": [
+       0.6,
+       0.56
+      ],
+      "color": "#8e8c86",
+      "snap": false
+     },
+     {
+      "type": "walkway",
+      "at": [
+       0.14,
+       0.71
+      ],
+      "to": [
+       0.6,
+       0.71
+      ],
+      "color": "#8e8c86",
+      "snap": false
+     },
+     {
+      "type": "walkway",
+      "at": [
+       0.64,
+       0.635
+      ],
+      "to": [
+       0.92,
+       0.635
+      ],
+      "color": "#8e8c86",
+      "snap": false
+     }
+    ],
+    "actors": [
+     {
+      "character": "guests",
+      "pose": "wave",
+      "at": [
+       0.13,
+       0.82
+      ],
+      "scale": 0.4,
+      "facing": "left"
+     },
+     {
+      "character": "guests2",
+      "pose": "cheer",
+      "at": [
+       0.19,
+       0.82
+      ],
+      "scale": 0.4,
+      "facing": "right"
+     },
+     {
+      "character": "guests3",
+      "pose": "walk",
+      "at": [
+       0.25,
+       0.82
+      ],
+      "scale": 0.4,
+      "facing": "left"
+     },
+     {
+      "character": "guests",
+      "pose": "wave",
+      "at": [
+       0.31,
+       0.82
+      ],
+      "scale": 0.4,
+      "facing": "right"
+     },
+     {
+      "character": "guests2",
+      "pose": "stand",
+      "at": [
+       0.37,
+       0.82
+      ],
+      "scale": 0.4,
+      "facing": "left"
+     },
+     {
+      "character": "guests3",
+      "pose": "cheer",
+      "at": [
+       0.43,
+       0.82
+      ],
+      "scale": 0.4,
+      "facing": "right"
+     },
+     {
+      "character": "guests",
+      "pose": "jump",
+      "at": [
+       0.49,
+       0.82
+      ],
+      "scale": 0.4,
+      "facing": "left"
+     },
+     {
+      "character": "guests2",
+      "pose": "wave",
+      "at": [
+       0.55,
+       0.82
+      ],
+      "scale": 0.4,
+      "facing": "right"
+     },
+     {
+      "character": "guests3",
+      "pose": "wave",
+      "at": [
+       0.62,
+       0.82
+      ],
+      "scale": 0.4,
+      "facing": "left"
+     },
+     {
+      "character": "guests",
+      "pose": "cheer",
+      "at": [
+       0.68,
+       0.82
+      ],
+      "scale": 0.4,
+      "facing": "right"
+     },
+     {
+      "character": "guests2",
+      "pose": "walk",
+      "at": [
+       0.74,
+       0.82
+      ],
+      "scale": 0.4,
+      "facing": "left"
+     },
+     {
+      "character": "guests3",
+      "pose": "wave",
+      "at": [
+       0.8,
+       0.82
+      ],
+      "scale": 0.4,
+      "facing": "right"
+     },
+     {
+      "character": "guests",
+      "pose": "stand",
+      "at": [
+       0.86,
+       0.82
+      ],
+      "scale": 0.4,
+      "facing": "left"
+     },
+     {
+      "character": "guests",
+      "pose": "look",
+      "at": [
+       0.18,
+       0.6975
+      ],
+      "snap": false,
+      "scale": 0.4,
+      "facing": "left"
+     },
+     {
+      "character": "guests2",
+      "pose": "stand",
+      "at": [
+       0.24,
+       0.6975
+      ],
+      "snap": false,
+      "scale": 0.4,
+      "facing": "right"
+     },
+     {
+      "character": "guests3",
+      "pose": "look",
+      "at": [
+       0.3,
+       0.6975
+      ],
+      "snap": false,
+      "scale": 0.4,
+      "facing": "left"
+     },
+     {
+      "character": "guests",
+      "pose": "point",
+      "at": [
+       0.36,
+       0.6975
+      ],
+      "snap": false,
+      "scale": 0.4,
+      "facing": "right"
+     },
+     {
+      "character": "guests2",
+      "pose": "stand",
+      "at": [
+       0.42,
+       0.6975
+      ],
+      "snap": false,
+      "scale": 0.4,
+      "facing": "left"
+     },
+     {
+      "character": "guests3",
+      "pose": "look",
+      "at": [
+       0.48,
+       0.6975
+      ],
+      "snap": false,
+      "scale": 0.4,
+      "facing": "right"
+     },
+     {
+      "character": "guests",
+      "pose": "stand",
+      "at": [
+       0.54,
+       0.6975
+      ],
+      "snap": false,
+      "scale": 0.4,
+      "facing": "left"
+     },
+     {
+      "character": "guests",
+      "pose": "look",
+      "at": [
+       0.2,
+       0.5475000000000001
+      ],
+      "snap": false,
+      "scale": 0.4,
+      "facing": "left"
+     },
+     {
+      "character": "guests2",
+      "pose": "stand",
+      "at": [
+       0.28,
+       0.5475000000000001
+      ],
+      "snap": false,
+      "scale": 0.4,
+      "facing": "right"
+     },
+     {
+      "character": "guests3",
+      "pose": "point",
+      "at": [
+       0.36,
+       0.5475000000000001
+      ],
+      "snap": false,
+      "scale": 0.4,
+      "facing": "left",
+      "emote": [
+       {
+        "type": "alarm",
+        "at": 2.0,
+        "dur": 1.6
+       }
+      ]
+     },
+     {
+      "character": "guests",
+      "pose": "look",
+      "at": [
+       0.44,
+       0.5475000000000001
+      ],
+      "snap": false,
+      "scale": 0.4,
+      "facing": "right"
+     },
+     {
+      "character": "guests2",
+      "pose": "stand",
+      "at": [
+       0.52,
+       0.5475000000000001
+      ],
+      "snap": false,
+      "scale": 0.4,
+      "facing": "left"
+     },
+     {
+      "character": "guests",
+      "pose": "stand",
+      "at": [
+       0.7,
+       0.6225
+      ],
+      "snap": false,
+      "scale": 0.4,
+      "facing": "left"
+     },
+     {
+      "character": "guests2",
+      "pose": "look",
+      "at": [
+       0.78,
+       0.6225
+      ],
+      "snap": false,
+      "scale": 0.4,
+      "facing": "right"
+     },
+     {
+      "character": "guests3",
+      "pose": "stand",
+      "at": [
+       0.86,
+       0.6225
+      ],
+      "snap": false,
+      "scale": 0.4,
+      "facing": "left"
+     }
+    ],
+    "fx": [
+     {
+      "type": "crack",
+      "at": [
+       0.21,
+       0.554
+      ],
+      "start": 1.6,
+      "radius": 0.04
+     },
+     {
+      "type": "shake",
+      "start": 2.1,
+      "end": 2.6,
+      "intensity": 0.5
+     }
+    ],
+    "callouts": [
+     {
+      "text": "1,600 GUESTS",
+      "at": [
+       0.5,
+       0.7699999999999999
+      ],
+      "side": "down",
+      "color": "#ffd23a",
+      "start": 0.2,
+      "end": 2.0
+     },
+     {
+      "text": "NOT STRONG ENOUGH",
+      "at": [
+       0.23,
+       0.55
+      ],
+      "side": "right",
+      "color": "#ff3b30",
+      "start": 2.2
+     }
+    ],
+    "sounds": [
+     {
+      "type": "metal_creak",
+      "start": 1.5
+     },
+     {
+      "type": "crack",
+      "start": 2.1
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.42,
+      "y": 0.62,
+      "zoom": 1.7
+     },
+     "to": {
+      "x": 0.5,
+      "y": 0.6,
+      "zoom": 1.15
+     }
+    }
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "Kansas City, July seventeenth, nineteen eighty one. The Hyatt Regency is barely a year old.",
+   "claim_ids": [
+    "c1",
+    "c3"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "dusk",
+    "life": false,
+    "ground": {
+     "y": 0.8,
+     "material": "asphalt"
+    },
+    "shapes": [],
+    "props": [
+     {
+      "type": "tree",
+      "at": [
+       0.08,
+       0.8
+      ],
+      "scale": 0.6
+     },
+     {
+      "type": "tree",
+      "at": [
+       0.93,
+       0.8
+      ],
+      "scale": 0.5
+     }
+    ],
+    "actors": [
+     {
+      "character": "guests",
+      "pose": "walk",
+      "path": [
+       [
+        0.12,
+        0.8
+       ],
+       [
+        0.4,
+        0.8
+       ]
+      ],
+      "scale": 0.4,
+      "appear": 0.0
+     },
+     {
+      "character": "guests2",
+      "pose": "walk",
+      "path": [
+       [
+        0.16,
+        0.8
+       ],
+       [
+        0.44,
+        0.8
+       ]
+      ],
+      "scale": 0.4,
+      "appear": 0.3
+     },
+     {
+      "character": "guests3",
+      "pose": "walk",
+      "path": [
+       [
+        0.2,
+        0.8
+       ],
+       [
+        0.48000000000000004,
+        0.8
+       ]
+      ],
+      "scale": 0.4,
+      "appear": 0.6
+     },
+     {
+      "character": "guests",
+      "pose": "walk",
+      "path": [
+       [
+        0.24,
+        0.8
+       ],
+       [
+        0.52,
+        0.8
+       ]
+      ],
+      "scale": 0.4,
+      "appear": 0.8999999999999999
+     },
+     {
+      "character": "guests2",
+      "pose": "walk",
+      "path": [
+       [
+        0.28,
+        0.8
+       ],
+       [
+        0.56,
+        0.8
+       ]
+      ],
+      "scale": 0.4,
+      "appear": 1.2
+     }
+    ],
+    "callouts": [
+     {
+      "text": "KANSAS CITY",
+      "at": [
+       0.5,
+       0.25
+      ],
+      "side": "down",
+      "color": "#ffd23a",
+      "start": 0.2,
+      "end": 1.6
+     },
+     {
+      "text": "JULY 17, 1981",
+      "at": [
+       0.5,
+       0.25
+      ],
+      "side": "down",
+      "color": "#e8f4ff",
+      "start": 1.7,
+      "end": 3.2
+     },
+     {
+      "text": "HYATT REGENCY",
+      "at": [
+       0.5,
+       0.36
+      ],
+      "side": "down",
+      "color": "#ffd23a",
+      "start": 3.3
+     }
+    ],
+    "building": {
+     "x": 0.5,
+     "y": 0.8,
+     "w": 0.42,
+     "floors": 9
+    },
+    "vehicles": [
+     {
+      "type": "car",
+      "x": [
+       0.05,
+       0.95
+      ],
+      "y": 0.8,
+      "scale": 0.35,
+      "facing": "right",
+      "lights": true
+     },
+     {
+      "type": "car",
+      "x": [
+       0.9,
+       0.2
+      ],
+      "y": 0.8,
+      "scale": 0.35,
+      "facing": "left",
+      "color": "#c0392b"
+     },
+     {
+      "type": "bus",
+      "x": [
+       0.0,
+       0.6
+      ],
+      "y": 0.8,
+      "scale": 0.35,
+      "facing": "right",
+      "when": [
+       1.5,
+       5.5
+      ]
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.5,
+      "y": 0.55,
+      "zoom": 1.0
+     },
+     "to": {
+      "x": 0.5,
+      "y": 0.6,
+      "zoom": 1.4
+     }
+    },
+    "transition": "fade"
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "Two skywalks hang over its lobby, the fourth floor directly above the second. People crowd onto both.",
+   "claim_ids": [
+    "c4"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "night",
+    "life": false,
+    "ground": {
+     "y": 0.82,
+     "material": "concrete"
+    },
+    "shapes": [
+     {
+      "material": "#3c4656",
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        0.335
+       ],
+       [
+        0,
+        0.335
+       ]
+      ]
+     },
+     {
+      "material": "#4a4038",
+      "points": [
+       [
+        0,
+        0.335
+       ],
+       [
+        1,
+        0.335
+       ],
+       [
+        1,
+        0.82
+       ],
+       [
+        0,
+        0.82
+       ]
+      ]
+     },
+     {
+      "material": "#5a4e44",
+      "points": [
+       [
+        0.2,
+        0.36
+       ],
+       [
+        0.26,
+        0.36
+       ],
+       [
+        0.26,
+        0.82
+       ],
+       [
+        0.2,
+        0.82
+       ]
+      ]
+     },
+     {
+      "material": "#5a4e44",
+      "points": [
+       [
+        0.47,
+        0.36
+       ],
+       [
+        0.53,
+        0.36
+       ],
+       [
+        0.53,
+        0.82
+       ],
+       [
+        0.47,
+        0.82
+       ]
+      ]
+     },
+     {
+      "material": "#5a4e44",
+      "points": [
+       [
+        0.74,
+        0.36
+       ],
+       [
+        0.8,
+        0.36
+       ],
+       [
+        0.8,
+        0.82
+       ],
+       [
+        0.74,
+        0.82
+       ]
+      ]
+     },
+     {
+      "material": "#3a3f4a",
+      "points": [
+       [
+        0,
+        0.3
+       ],
+       [
+        0.09,
+        0.3
+       ],
+       [
+        0.09,
+        0.82
+       ],
+       [
+        0,
+        0.82
+       ]
+      ]
+     },
+     {
+      "material": "#3a3f4a",
+      "points": [
+       [
+        0.93,
+        0.3
+       ],
+       [
+        1,
+        0.3
+       ],
+       [
+        1,
+        0.82
+       ],
+       [
+        0.93,
+        0.82
+       ]
+      ]
+     }
+    ],
+    "props": [
+     {
+      "type": "beam",
+      "at": [
+       0.05,
+       0.335
+      ],
+      "to": [
+       0.95,
+       0.335
+      ],
+      "color": "#5a5e66",
+      "snap": false
+     },
+     {
+      "type": "walkway",
+      "at": [
+       0.14,
+       0.56
+      ],
+      "to": [
+       0.6,
+       0.56
+      ],
+      "color": "#8e8c86",
+      "snap": false
+     },
+     {
+      "type": "walkway",
+      "at": [
+       0.14,
+       0.71
+      ],
+      "to": [
+       0.6,
+       0.71
+      ],
+      "color": "#8e8c86",
+      "snap": false
+     },
+     {
+      "type": "walkway",
+      "at": [
+       0.64,
+       0.635
+      ],
+      "to": [
+       0.92,
+       0.635
+      ],
+      "color": "#8e8c86",
+      "snap": false
+     }
+    ],
+    "actors": [
+     {
+      "character": "guests",
+      "pose": "wave",
+      "at": [
+       0.13,
+       0.82
+      ],
+      "scale": 0.4,
+      "facing": "left"
+     },
+     {
+      "character": "guests2",
+      "pose": "cheer",
+      "at": [
+       0.19,
+       0.82
+      ],
+      "scale": 0.4,
+      "facing": "right"
+     },
+     {
+      "character": "guests3",
+      "pose": "walk",
+      "at": [
+       0.25,
+       0.82
+      ],
+      "scale": 0.4,
+      "facing": "left"
+     },
+     {
+      "character": "guests",
+      "pose": "wave",
+      "at": [
+       0.31,
+       0.82
+      ],
+      "scale": 0.4,
+      "facing": "right"
+     },
+     {
+      "character": "guests2",
+      "pose": "stand",
+      "at": [
+       0.37,
+       0.82
+      ],
+      "scale": 0.4,
+      "facing": "left"
+     },
+     {
+      "character": "guests3",
+      "pose": "cheer",
+      "at": [
+       0.43,
+       0.82
+      ],
+      "scale": 0.4,
+      "facing": "right"
+     },
+     {
+      "character": "guests",
+      "pose": "jump",
+      "at": [
+       0.49,
+       0.82
+      ],
+      "scale": 0.4,
+      "facing": "left"
+     },
+     {
+      "character": "guests2",
+      "pose": "wave",
+      "at": [
+       0.55,
+       0.82
+      ],
+      "scale": 0.4,
+      "facing": "right"
+     },
+     {
+      "character": "guests3",
+      "pose": "wave",
+      "at": [
+       0.62,
+       0.82
+      ],
+      "scale": 0.4,
+      "facing": "left"
+     },
+     {
+      "character": "guests",
+      "pose": "cheer",
+      "at": [
+       0.68,
+       0.82
+      ],
+      "scale": 0.4,
+      "facing": "right"
+     },
+     {
+      "character": "guests2",
+      "pose": "walk",
+      "at": [
+       0.74,
+       0.82
+      ],
+      "scale": 0.4,
+      "facing": "left"
+     },
+     {
+      "character": "guests3",
+      "pose": "wave",
+      "at": [
+       0.8,
+       0.82
+      ],
+      "scale": 0.4,
+      "facing": "right"
+     },
+     {
+      "character": "guests",
+      "pose": "stand",
+      "at": [
+       0.86,
+       0.82
+      ],
+      "scale": 0.4,
+      "facing": "left"
+     },
+     {
+      "character": "guests",
+      "pose": "look",
+      "at": [
+       0.18,
+       0.6975
+      ],
+      "snap": false,
+      "scale": 0.4,
+      "facing": "left",
+      "appear": 0.6
+     },
+     {
+      "character": "guests2",
+      "pose": "stand",
+      "at": [
+       0.24,
+       0.6975
+      ],
+      "snap": false,
+      "scale": 0.4,
+      "facing": "right",
+      "appear": 0.75
+     },
+     {
+      "character": "guests3",
+      "pose": "look",
+      "at": [
+       0.3,
+       0.6975
+      ],
+      "snap": false,
+      "scale": 0.4,
+      "facing": "left",
+      "appear": 0.9
+     },
+     {
+      "character": "guests",
+      "pose": "point",
+      "at": [
+       0.36,
+       0.6975
+      ],
+      "snap": false,
+      "scale": 0.4,
+      "facing": "right",
+      "appear": 1.05
+     },
+     {
+      "character": "guests2",
+      "pose": "stand",
+      "at": [
+       0.42,
+       0.6975
+      ],
+      "snap": false,
+      "scale": 0.4,
+      "facing": "left",
+      "appear": 1.2
+     },
+     {
+      "character": "guests3",
+      "pose": "look",
+      "at": [
+       0.48,
+       0.6975
+      ],
+      "snap": false,
+      "scale": 0.4,
+      "facing": "right",
+      "appear": 1.35
+     },
+     {
+      "character": "guests",
+      "pose": "stand",
+      "at": [
+       0.54,
+       0.6975
+      ],
+      "snap": false,
+      "scale": 0.4,
+      "facing": "left",
+      "appear": 1.5
+     },
+     {
+      "character": "guests",
+      "pose": "look",
+      "at": [
+       0.2,
+       0.5475000000000001
+      ],
+      "snap": false,
+      "scale": 0.4,
+      "facing": "left",
+      "appear": 0.3
+     },
+     {
+      "character": "guests2",
+      "pose": "stand",
+      "at": [
+       0.28,
+       0.5475000000000001
+      ],
+      "snap": false,
+      "scale": 0.4,
+      "facing": "right",
+      "appear": 0.45
+     },
+     {
+      "character": "guests3",
+      "pose": "point",
+      "at": [
+       0.36,
+       0.5475000000000001
+      ],
+      "snap": false,
+      "scale": 0.4,
+      "facing": "left",
+      "appear": 0.6
+     },
+     {
+      "character": "guests",
+      "pose": "look",
+      "at": [
+       0.44,
+       0.5475000000000001
+      ],
+      "snap": false,
+      "scale": 0.4,
+      "facing": "right",
+      "appear": 0.75
+     },
+     {
+      "character": "guests2",
+      "pose": "stand",
+      "at": [
+       0.52,
+       0.5475000000000001
+      ],
+      "snap": false,
+      "scale": 0.4,
+      "facing": "left",
+      "appear": 0.9
+     },
+     {
+      "character": "guests",
+      "pose": "stand",
+      "at": [
+       0.7,
+       0.6225
+      ],
+      "snap": false,
+      "scale": 0.4,
+      "facing": "left"
+     },
+     {
+      "character": "guests2",
+      "pose": "look",
+      "at": [
+       0.78,
+       0.6225
+      ],
+      "snap": false,
+      "scale": 0.4,
+      "facing": "right"
+     },
+     {
+      "character": "guests3",
+      "pose": "stand",
+      "at": [
+       0.86,
+       0.6225
+      ],
+      "snap": false,
+      "scale": 0.4,
+      "facing": "left"
+     }
+    ],
+    "callouts": [
+     {
+      "text": "4TH FLOOR",
+      "at": [
+       0.45,
+       0.52
+      ],
+      "side": "right",
+      "color": "#ffd23a",
+      "start": 0.4,
+      "end": 2.6
+     },
+     {
+      "text": "2ND FLOOR",
+      "at": [
+       0.45,
+       0.72
+      ],
+      "side": "right",
+      "color": "#ffd23a",
+      "start": 1.6,
+      "end": 3.6
+     },
+     {
+      "text": "ABOUT 40 PEOPLE",
+      "at": [
+       0.36,
+       0.73
+      ],
+      "side": "down",
+      "color": "#e8f4ff",
+      "start": 3.8
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.37,
+      "y": 0.6,
+      "zoom": 1.9
+     },
+     "to": {
+      "x": 0.42,
+      "y": 0.64,
+      "zoom": 1.4
+     }
+    }
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "At five past seven, the upper walkway drops a few inches. It pauses. Then it falls.",
+   "claim_ids": [
+    "c5"
+   ],
+   "pace": "fast",
+   "visual": {
+    "kind": "world",
+    "sky": "night",
+    "life": false,
+    "ground": {
+     "y": 0.82,
+     "material": "concrete"
+    },
+    "shapes": [
+     {
+      "material": "#3c4656",
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        0.335
+       ],
+       [
+        0,
+        0.335
+       ]
+      ]
+     },
+     {
+      "material": "#4a4038",
+      "points": [
+       [
+        0,
+        0.335
+       ],
+       [
+        1,
+        0.335
+       ],
+       [
+        1,
+        0.82
+       ],
+       [
+        0,
+        0.82
+       ]
+      ]
+     },
+     {
+      "material": "#5a4e44",
+      "points": [
+       [
+        0.2,
+        0.36
+       ],
+       [
+        0.26,
+        0.36
+       ],
+       [
+        0.26,
+        0.82
+       ],
+       [
+        0.2,
+        0.82
+       ]
+      ]
+     },
+     {
+      "material": "#5a4e44",
+      "points": [
+       [
+        0.47,
+        0.36
+       ],
+       [
+        0.53,
+        0.36
+       ],
+       [
+        0.53,
+        0.82
+       ],
+       [
+        0.47,
+        0.82
+       ]
+      ]
+     },
+     {
+      "material": "#5a4e44",
+      "points": [
+       [
+        0.74,
+        0.36
+       ],
+       [
+        0.8,
+        0.36
+       ],
+       [
+        0.8,
+        0.82
+       ],
+       [
+        0.74,
+        0.82
+       ]
+      ]
+     },
+     {
+      "material": "#3a3f4a",
+      "points": [
+       [
+        0,
+        0.3
+       ],
+       [
+        0.09,
+        0.3
+       ],
+       [
+        0.09,
+        0.82
+       ],
+       [
+        0,
+        0.82
+       ]
+      ]
+     },
+     {
+      "material": "#3a3f4a",
+      "points": [
+       [
+        0.93,
+        0.3
+       ],
+       [
+        1,
+        0.3
+       ],
+       [
+        1,
+        0.82
+       ],
+       [
+        0.93,
+        0.82
+       ]
+      ]
+     }
+    ],
+    "props": [
+     {
+      "type": "beam",
+      "at": [
+       0.05,
+       0.335
+      ],
+      "to": [
+       0.95,
+       0.335
+      ],
+      "color": "#5a5e66",
+      "snap": false
+     },
+     {
+      "type": "walkway",
+      "at": [
+       0.14,
+       0.56
+      ],
+      "to": [
+       0.6,
+       0.56
+      ],
+      "color": "#8e8c86",
+      "snap": false
+     },
+     {
+      "type": "walkway",
+      "at": [
+       0.14,
+       0.71
+      ],
+      "to": [
+       0.6,
+       0.71
+      ],
+      "color": "#8e8c86",
+      "snap": false
+     },
+     {
+      "type": "walkway",
+      "at": [
+       0.64,
+       0.635
+      ],
+      "to": [
+       0.92,
+       0.635
+      ],
+      "color": "#8e8c86",
+      "snap": false
+     }
+    ],
+    "actors": [
+     {
+      "character": "guests",
+      "pose": "wave",
+      "at": [
+       0.13,
+       0.82
+      ],
+      "scale": 0.4,
+      "facing": "left"
+     },
+     {
+      "character": "guests2",
+      "pose": "cheer",
+      "at": [
+       0.19,
+       0.82
+      ],
+      "scale": 0.4,
+      "facing": "right"
+     },
+     {
+      "character": "guests3",
+      "pose": "walk",
+      "at": [
+       0.25,
+       0.82
+      ],
+      "scale": 0.4,
+      "facing": "left"
+     },
+     {
+      "character": "guests",
+      "pose": "wave",
+      "at": [
+       0.31,
+       0.82
+      ],
+      "scale": 0.4,
+      "facing": "right"
+     },
+     {
+      "character": "guests2",
+      "pose": "stand",
+      "at": [
+       0.37,
+       0.82
+      ],
+      "scale": 0.4,
+      "facing": "left"
+     },
+     {
+      "character": "guests3",
+      "pose": "cheer",
+      "at": [
+       0.43,
+       0.82
+      ],
+      "scale": 0.4,
+      "facing": "right"
+     },
+     {
+      "character": "guests",
+      "pose": "jump",
+      "at": [
+       0.49,
+       0.82
+      ],
+      "scale": 0.4,
+      "facing": "left"
+     },
+     {
+      "character": "guests2",
+      "pose": "wave",
+      "at": [
+       0.55,
+       0.82
+      ],
+      "scale": 0.4,
+      "facing": "right"
+     },
+     {
+      "character": "guests3",
+      "pose": "wave",
+      "at": [
+       0.62,
+       0.82
+      ],
+      "scale": 0.4,
+      "facing": "left"
+     },
+     {
+      "character": "guests",
+      "pose": "cheer",
+      "at": [
+       0.68,
+       0.82
+      ],
+      "scale": 0.4,
+      "facing": "right"
+     },
+     {
+      "character": "guests2",
+      "pose": "walk",
+      "at": [
+       0.74,
+       0.82
+      ],
+      "scale": 0.4,
+      "facing": "left"
+     },
+     {
+      "character": "guests3",
+      "pose": "wave",
+      "at": [
+       0.8,
+       0.82
+      ],
+      "scale": 0.4,
+      "facing": "right"
+     },
+     {
+      "character": "guests",
+      "pose": "stand",
+      "at": [
+       0.86,
+       0.82
+      ],
+      "scale": 0.4,
+      "facing": "left"
+     },
+     {
+      "character": "guests",
+      "pose": "look",
+      "at": [
+       0.18,
+       0.6975
+      ],
+      "snap": false,
+      "scale": 0.4,
+      "facing": "left"
+     },
+     {
+      "character": "guests2",
+      "pose": "cover",
+      "at": [
+       0.24,
+       0.6975
+      ],
+      "snap": false,
+      "scale": 0.4,
+      "facing": "right"
+     },
+     {
+      "character": "guests3",
+      "pose": "look",
+      "at": [
+       0.3,
+       0.6975
+      ],
+      "snap": false,
+      "scale": 0.4,
+      "facing": "left"
+     },
+     {
+      "character": "guests",
+      "pose": "stand",
+      "at": [
+       0.36,
+       0.6975
+      ],
+      "snap": false,
+      "scale": 0.4,
+      "facing": "right"
+     },
+     {
+      "character": "guests2",
+      "pose": "cover",
+      "at": [
+       0.42,
+       0.6975
+      ],
+      "snap": false,
+      "scale": 0.4,
+      "facing": "left"
+     },
+     {
+      "character": "guests3",
+      "pose": "look",
+      "at": [
+       0.48,
+       0.6975
+      ],
+      "snap": false,
+      "scale": 0.4,
+      "facing": "right"
+     },
+     {
+      "character": "guests",
+      "pose": "stand",
+      "at": [
+       0.54,
+       0.6975
+      ],
+      "snap": false,
+      "scale": 0.4,
+      "facing": "left"
+     },
+     {
+      "character": "guests",
+      "pose": "cover",
+      "at": [
+       0.2,
+       0.5475000000000001
+      ],
+      "snap": false,
+      "scale": 0.4,
+      "facing": "left",
+      "emote": [
+       {
+        "type": "fear",
+        "at": 1.2,
+        "dur": 2.5
+       }
+      ]
+     },
+     {
+      "character": "guests2",
+      "pose": "look",
+      "at": [
+       0.28,
+       0.5475000000000001
+      ],
+      "snap": false,
+      "scale": 0.4,
+      "facing": "right",
+      "emote": [
+       {
+        "type": "fear",
+        "at": 1.2,
+        "dur": 2.5
+       }
+      ]
+     },
+     {
+      "character": "guests3",
+      "pose": "cover",
+      "at": [
+       0.36,
+       0.5475000000000001
+      ],
+      "snap": false,
+      "scale": 0.4,
+      "facing": "left",
+      "emote": [
+       {
+        "type": "fear",
+        "at": 1.2,
+        "dur": 2.5
+       }
+      ]
+     },
+     {
+      "character": "guests",
+      "pose": "look",
+      "at": [
+       0.44,
+       0.5475000000000001
+      ],
+      "snap": false,
+      "scale": 0.4,
+      "facing": "right",
+      "emote": [
+       {
+        "type": "fear",
+        "at": 1.2,
+        "dur": 2.5
+       }
+      ]
+     },
+     {
+      "character": "guests2",
+      "pose": "kneel",
+      "at": [
+       0.52,
+       0.5475000000000001
+      ],
+      "snap": false,
+      "scale": 0.4,
+      "facing": "left",
+      "emote": [
+       {
+        "type": "fear",
+        "at": 1.2,
+        "dur": 2.5
+       }
+      ]
+     }
+    ],
+    "fx": [
+     {
+      "type": "crack",
+      "at": [
+       0.21,
+       0.554
+      ],
+      "start": 0.3,
+      "radius": 0.05
+     },
+     {
+      "type": "dust",
+      "at": [
+       0.21,
+       0.56
+      ],
+      "start": 1.0,
+      "intensity": 0.6
+     },
+     {
+      "type": "shake",
+      "start": 1.0,
+      "end": 1.6,
+      "intensity": 0.7
+     },
+     {
+      "type": "shake",
+      "start": 4.2,
+      "end": 5.2,
+      "intensity": 1.0
+     }
+    ],
+    "callouts": [
+     {
+      "text": "DROPS INCHES",
+      "at": [
+       0.23,
+       0.5650000000000001
+      ],
+      "side": "right",
+      "color": "#ff3b30",
+      "start": 1.1,
+      "end": 3.0
+     },
+     {
+      "text": "7:05 PM",
+      "at": [
+       0.5,
+       0.42
+      ],
+      "side": "down",
+      "color": "#ffd23a",
+      "start": 0.1,
+      "end": 1.0
+     }
+    ],
+    "sounds": [
+     {
+      "type": "metal_creak",
+      "start": 0.2
+     },
+     {
+      "type": "crack",
+      "start": 1.0
+     },
+     {
+      "type": "metal_tear",
+      "start": 4.3
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.3,
+      "y": 0.6,
+      "zoom": 2.3
+     },
+     "to": {
+      "x": 0.38,
+      "y": 0.62,
+      "zoom": 1.5
+     }
+    }
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "It smashes into the lower walkway, and both crash onto the lobby floor.",
+   "claim_ids": [
+    "c5"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "night",
+    "life": false,
+    "ground": {
+     "y": 0.82,
+     "material": "concrete"
+    },
+    "shapes": [
+     {
+      "material": "#3c4656",
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        0.335
+       ],
+       [
+        0,
+        0.335
+       ]
+      ]
+     },
+     {
+      "material": "#4a4038",
+      "points": [
+       [
+        0,
+        0.335
+       ],
+       [
+        1,
+        0.335
+       ],
+       [
+        1,
+        0.82
+       ],
+       [
+        0,
+        0.82
+       ]
+      ]
+     },
+     {
+      "material": "#5a4e44",
+      "points": [
+       [
+        0.2,
+        0.36
+       ],
+       [
+        0.26,
+        0.36
+       ],
+       [
+        0.26,
+        0.82
+       ],
+       [
+        0.2,
+        0.82
+       ]
+      ]
+     },
+     {
+      "material": "#5a4e44",
+      "points": [
+       [
+        0.47,
+        0.36
+       ],
+       [
+        0.53,
+        0.36
+       ],
+       [
+        0.53,
+        0.82
+       ],
+       [
+        0.47,
+        0.82
+       ]
+      ]
+     },
+     {
+      "material": "#5a4e44",
+      "points": [
+       [
+        0.74,
+        0.36
+       ],
+       [
+        0.8,
+        0.36
+       ],
+       [
+        0.8,
+        0.82
+       ],
+       [
+        0.74,
+        0.82
+       ]
+      ]
+     },
+     {
+      "material": "#3a3f4a",
+      "points": [
+       [
+        0,
+        0.3
+       ],
+       [
+        0.09,
+        0.3
+       ],
+       [
+        0.09,
+        0.82
+       ],
+       [
+        0,
+        0.82
+       ]
+      ]
+     },
+     {
+      "material": "#3a3f4a",
+      "points": [
+       [
+        0.93,
+        0.3
+       ],
+       [
+        1,
+        0.3
+       ],
+       [
+        1,
+        0.82
+       ],
+       [
+        0.93,
+        0.82
+       ]
+      ]
+     }
+    ],
+    "props": [
+     {
+      "type": "beam",
+      "at": [
+       0.05,
+       0.335
+      ],
+      "to": [
+       0.95,
+       0.335
+      ],
+      "color": "#5a5e66",
+      "snap": false
+     },
+     {
+      "type": "walkway",
+      "at": [
+       0.64,
+       0.635
+      ],
+      "to": [
+       0.92,
+       0.635
+      ],
+      "color": "#8e8c86",
+      "snap": false
+     },
+     {
+      "type": "beam",
+      "at": [
+       0.14,
+       0.56
+      ],
+      "to": [
+       0.6,
+       0.56
+      ],
+      "color": "#8e8c86",
+      "snap": false,
+      "anim": {
+       "start": 0.0,
+       "end": 0.95,
+       "dy": 0.24399999999999988,
+       "rotate": 2,
+       "ease": "in"
+      }
+     },
+     {
+      "type": "beam",
+      "at": [
+       0.14,
+       0.71
+      ],
+      "to": [
+       0.6,
+       0.71
+      ],
+      "color": "#8e8c86",
+      "snap": false,
+      "anim": {
+       "start": 0.5,
+       "end": 1.0,
+       "dy": 0.10599999999999998,
+       "rotate": -1,
+       "ease": "in"
+      }
+     }
+    ],
+    "actors": [
+     {
+      "character": "guests",
+      "pose": "run",
+      "path": [
+       [
+        0.66,
+        0.82
+       ],
+       [
+        0.78,
+        0.82
+       ]
+      ],
+      "scale": 0.4,
+      "appear": 1.0
+     },
+     {
+      "character": "guests2",
+      "pose": "run",
+      "path": [
+       [
+        0.72,
+        0.82
+       ],
+       [
+        0.84,
+        0.82
+       ]
+      ],
+      "scale": 0.4,
+      "appear": 1.0
+     },
+     {
+      "character": "guests3",
+      "pose": "run",
+      "path": [
+       [
+        0.78,
+        0.82
+       ],
+       [
+        0.9,
+        0.82
+       ]
+      ],
+      "scale": 0.4,
+      "appear": 1.0
+     },
+     {
+      "character": "guests",
+      "pose": "run",
+      "path": [
+       [
+        0.84,
+        0.82
+       ],
+       [
+        0.9,
+        0.82
+       ]
+      ],
+      "scale": 0.4,
+      "appear": 1.0
+     },
+     {
+      "character": "guests",
+      "pose": "cover",
+      "at": [
+       0.88,
+       0.82
+      ],
+      "scale": 0.4,
+      "emote": [
+       {
+        "type": "fear",
+        "at": 1.2,
+        "dur": 2
+       }
+      ]
+     },
+     {
+      "character": "guests",
+      "pose": "cover",
+      "at": [
+       0.72,
+       0.6225
+      ],
+      "snap": false,
+      "scale": 0.4,
+      "facing": "left"
+     },
+     {
+      "character": "guests2",
+      "pose": "look",
+      "at": [
+       0.84,
+       0.6225
+      ],
+      "snap": false,
+      "scale": 0.4,
+      "facing": "right"
+     }
+    ],
+    "fx": [
+     {
+      "type": "dust",
+      "at": [
+       0.37,
+       0.82
+      ],
+      "start": 0.95,
+      "intensity": 1.0
+     },
+     {
+      "type": "debris",
+      "at": [
+       0.37,
+       0.7899999999999999
+      ],
+      "start": 1.0,
+      "count": 22,
+      "radius": 0.18,
+      "burst": true,
+      "size": 0.6,
+      "material": "metal"
+     },
+     {
+      "type": "shake",
+      "start": 0.95,
+      "end": 1.8,
+      "intensity": 1.0
+     }
+    ],
+    "callouts": [
+     {
+      "text": "LOBBY FLOOR",
+      "at": [
+       0.37,
+       0.825
+      ],
+      "side": "down",
+      "color": "#ff3b30",
+      "start": 1.6
+     }
+    ],
+    "sounds": [
+     {
+      "type": "metal_tear",
+      "start": 0.0
+     },
+     {
+      "type": "impact",
+      "start": 0.55
+     },
+     {
+      "type": "impact",
+      "start": 1.0
+     },
+     {
+      "type": "rubble",
+      "start": 1.05
+     },
+     {
+      "type": "glass_break",
+      "start": 1.1
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.4,
+      "y": 0.64,
+      "zoom": 1.6
+     },
+     "to": {
+      "x": 0.45,
+      "y": 0.68,
+      "zoom": 1.3
+     }
+    },
+    "transition": "flash"
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "One hundred fourteen people are killed. Two hundred sixteen are hurt.",
+   "claim_ids": [
+    "c6"
+   ],
+   "reveal": true,
+   "visual": {
+    "kind": "world",
+    "sky": "night",
+    "life": false,
+    "ground": {
+     "y": 0.82,
+     "material": "concrete"
+    },
+    "shapes": [
+     {
+      "material": "#3c4656",
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        0.335
+       ],
+       [
+        0,
+        0.335
+       ]
+      ]
+     },
+     {
+      "material": "#4a4038",
+      "points": [
+       [
+        0,
+        0.335
+       ],
+       [
+        1,
+        0.335
+       ],
+       [
+        1,
+        0.82
+       ],
+       [
+        0,
+        0.82
+       ]
+      ]
+     },
+     {
+      "material": "#5a4e44",
+      "points": [
+       [
+        0.2,
+        0.36
+       ],
+       [
+        0.26,
+        0.36
+       ],
+       [
+        0.26,
+        0.82
+       ],
+       [
+        0.2,
+        0.82
+       ]
+      ]
+     },
+     {
+      "material": "#5a4e44",
+      "points": [
+       [
+        0.47,
+        0.36
+       ],
+       [
+        0.53,
+        0.36
+       ],
+       [
+        0.53,
+        0.82
+       ],
+       [
+        0.47,
+        0.82
+       ]
+      ]
+     },
+     {
+      "material": "#5a4e44",
+      "points": [
+       [
+        0.74,
+        0.36
+       ],
+       [
+        0.8,
+        0.36
+       ],
+       [
+        0.8,
+        0.82
+       ],
+       [
+        0.74,
+        0.82
+       ]
+      ]
+     },
+     {
+      "material": "#3a3f4a",
+      "points": [
+       [
+        0,
+        0.3
+       ],
+       [
+        0.09,
+        0.3
+       ],
+       [
+        0.09,
+        0.82
+       ],
+       [
+        0,
+        0.82
+       ]
+      ]
+     },
+     {
+      "material": "#3a3f4a",
+      "points": [
+       [
+        0.93,
+        0.3
+       ],
+       [
+        1,
+        0.3
+       ],
+       [
+        1,
+        0.82
+       ],
+       [
+        0.93,
+        0.82
+       ]
+      ]
+     }
+    ],
+    "props": [
+     {
+      "type": "beam",
+      "at": [
+       0.05,
+       0.335
+      ],
+      "to": [
+       0.95,
+       0.335
+      ],
+      "color": "#5a5e66",
+      "snap": false
+     },
+     {
+      "type": "walkway",
+      "at": [
+       0.64,
+       0.635
+      ],
+      "to": [
+       0.92,
+       0.635
+      ],
+      "color": "#8e8c86",
+      "snap": false
+     },
+     {
+      "type": "beam",
+      "at": [
+       0.14,
+       0.816
+      ],
+      "to": [
+       0.6,
+       0.8119999999999999
+      ],
+      "color": "#8e8c86",
+      "snap": false
+     },
+     {
+      "type": "beam",
+      "at": [
+       0.15,
+       0.8039999999999999
+      ],
+      "to": [
+       0.59,
+       0.7979999999999999
+      ],
+      "color": "#7a7872",
+      "snap": false
+     },
+     {
+      "type": "rubble",
+      "at": [
+       0.3,
+       0.82
+      ],
+      "scale": 0.6
+     },
+     {
+      "type": "rubble",
+      "at": [
+       0.5,
+       0.82
+      ],
+      "scale": 0.5
+     }
+    ],
+    "actors": [
+     {
+      "character": "rescue2",
+      "pose": "run",
+      "path": [
+       [
+        0.95,
+        0.82
+       ],
+       [
+        0.62,
+        0.82
+       ]
+      ],
+      "scale": 0.4,
+      "appear": 0.0
+     },
+     {
+      "character": "rescue",
+      "pose": "run",
+      "path": [
+       [
+        0.95,
+        0.82
+       ],
+       [
+        0.59,
+        0.82
+       ]
+      ],
+      "scale": 0.4,
+      "appear": 0.25
+     },
+     {
+      "character": "rescue2",
+      "pose": "run",
+      "path": [
+       [
+        0.95,
+        0.82
+       ],
+       [
+        0.56,
+        0.82
+       ]
+      ],
+      "scale": 0.4,
+      "appear": 0.5
+     },
+     {
+      "character": "rescue",
+      "pose": "run",
+      "path": [
+       [
+        0.95,
+        0.82
+       ],
+       [
+        0.53,
+        0.82
+       ]
+      ],
+      "scale": 0.4,
+      "appear": 0.75
+     },
+     {
+      "character": "rescue2",
+      "pose": "run",
+      "path": [
+       [
+        0.95,
+        0.82
+       ],
+       [
+        0.5,
+        0.82
+       ]
+      ],
+      "scale": 0.4,
+      "appear": 1.0
+     },
+     {
+      "character": "rescue",
+      "pose": "run",
+      "path": [
+       [
+        0.95,
+        0.82
+       ],
+       [
+        0.47,
+        0.82
+       ]
+      ],
+      "scale": 0.4,
+      "appear": 1.25
+     }
+    ],
+    "fx": [
+     {
+      "type": "dust",
+      "at": [
+       0.37,
+       0.82
+      ],
+      "start": 0,
+      "intensity": 0.9
+     },
+     {
+      "type": "smoke",
+      "at": [
+       0.37,
+       0.7999999999999999
+      ],
+      "start": 0,
+      "intensity": 0.4
+     }
+    ],
+    "sounds": [
+     {
+      "type": "siren",
+      "start": 0.5,
+      "gain": 0.6
+     }
+    ],
+    "hud": [
+     {
+      "label": "KILLED",
+      "from": 0,
+      "to": 114,
+      "unit": "",
+      "decimals": 0,
+      "pos": "tl",
+      "when": [
+       0.2,
+       1.8
+      ],
+      "alert": true
+     },
+     {
+      "label": "INJURED",
+      "from": 0,
+      "to": 216,
+      "unit": "",
+      "decimals": 0,
+      "pos": "tr",
+      "when": [
+       2.0,
+       3.6
+      ]
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.45,
+      "y": 0.66,
+      "zoom": 1.2
+     },
+     "to": {
+      "x": 0.42,
+      "y": 0.7,
+      "zoom": 1.6
+     }
+    }
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "So how do steel walkways just fall? One small change.",
+   "claim_ids": [
+    "c7",
+    "c8"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "night",
+    "life": false,
+    "ground": {
+     "y": 0.82,
+     "material": "concrete"
+    },
+    "shapes": [
+     {
+      "material": "#3c4656",
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        0.335
+       ],
+       [
+        0,
+        0.335
+       ]
+      ]
+     },
+     {
+      "material": "#4a4038",
+      "points": [
+       [
+        0,
+        0.335
+       ],
+       [
+        1,
+        0.335
+       ],
+       [
+        1,
+        0.82
+       ],
+       [
+        0,
+        0.82
+       ]
+      ]
+     },
+     {
+      "material": "#5a4e44",
+      "points": [
+       [
+        0.2,
+        0.36
+       ],
+       [
+        0.26,
+        0.36
+       ],
+       [
+        0.26,
+        0.82
+       ],
+       [
+        0.2,
+        0.82
+       ]
+      ]
+     },
+     {
+      "material": "#5a4e44",
+      "points": [
+       [
+        0.47,
+        0.36
+       ],
+       [
+        0.53,
+        0.36
+       ],
+       [
+        0.53,
+        0.82
+       ],
+       [
+        0.47,
+        0.82
+       ]
+      ]
+     },
+     {
+      "material": "#5a4e44",
+      "points": [
+       [
+        0.74,
+        0.36
+       ],
+       [
+        0.8,
+        0.36
+       ],
+       [
+        0.8,
+        0.82
+       ],
+       [
+        0.74,
+        0.82
+       ]
+      ]
+     },
+     {
+      "material": "#3a3f4a",
+      "points": [
+       [
+        0,
+        0.3
+       ],
+       [
+        0.09,
+        0.3
+       ],
+       [
+        0.09,
+        0.82
+       ],
+       [
+        0,
+        0.82
+       ]
+      ]
+     },
+     {
+      "material": "#3a3f4a",
+      "points": [
+       [
+        0.93,
+        0.3
+       ],
+       [
+        1,
+        0.3
+       ],
+       [
+        1,
+        0.82
+       ],
+       [
+        0.93,
+        0.82
+       ]
+      ]
+     }
+    ],
+    "props": [
+     {
+      "type": "beam",
+      "at": [
+       0.05,
+       0.335
+      ],
+      "to": [
+       0.95,
+       0.335
+      ],
+      "color": "#5a5e66",
+      "snap": false
+     },
+     {
+      "type": "walkway",
+      "at": [
+       0.14,
+       0.56
+      ],
+      "to": [
+       0.6,
+       0.56
+      ],
+      "color": "#8e8c86",
+      "snap": false
+     },
+     {
+      "type": "walkway",
+      "at": [
+       0.14,
+       0.71
+      ],
+      "to": [
+       0.6,
+       0.71
+      ],
+      "color": "#8e8c86",
+      "snap": false
+     },
+     {
+      "type": "walkway",
+      "at": [
+       0.64,
+       0.635
+      ],
+      "to": [
+       0.92,
+       0.635
+      ],
+      "color": "#8e8c86",
+      "snap": false
+     }
+    ],
+    "fx": [
+     {
+      "type": "glow",
+      "at": [
+       0.21,
+       0.56
+      ],
+      "radius": 0.05,
+      "color": "#ffd23a",
+      "start": 1.2
+     },
+     {
+      "type": "crack",
+      "at": [
+       0.21,
+       0.554
+      ],
+      "start": 1.6,
+      "radius": 0.03
+     }
+    ],
+    "callouts": [
+     {
+      "text": "HOW?",
+      "at": [
+       0.4,
+       0.45
+      ],
+      "side": "down",
+      "color": "#ff3b30",
+      "start": 0.1,
+      "end": 1.4
+     },
+     {
+      "text": "ONE SMALL CHANGE",
+      "at": [
+       0.23,
+       0.5650000000000001
+      ],
+      "side": "right",
+      "color": "#ffd23a",
+      "start": 1.6
+     }
+    ],
+    "sounds": [
+     {
+      "type": "metal_creak",
+      "start": 1.5
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.4,
+      "y": 0.55,
+      "zoom": 1.2
+     },
+     "to": {
+      "x": 0.27,
+      "y": 0.56,
+      "zoom": 2.6
+     }
+    },
+    "transition": "fade"
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "The plan used one long rod, from the ceiling through both walkways.",
+   "claim_ids": [
+    "c7"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "night",
+    "life": false,
+    "ground": {
+     "y": 0.82,
+     "material": "concrete"
+    },
+    "shapes": [
+     {
+      "material": "#3c4656",
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        0.335
+       ],
+       [
+        0,
+        0.335
+       ]
+      ]
+     },
+     {
+      "material": "#4a4038",
+      "points": [
+       [
+        0,
+        0.335
+       ],
+       [
+        1,
+        0.335
+       ],
+       [
+        1,
+        0.82
+       ],
+       [
+        0,
+        0.82
+       ]
+      ]
+     },
+     {
+      "material": "#5a4e44",
+      "points": [
+       [
+        0.2,
+        0.36
+       ],
+       [
+        0.26,
+        0.36
+       ],
+       [
+        0.26,
+        0.82
+       ],
+       [
+        0.2,
+        0.82
+       ]
+      ]
+     },
+     {
+      "material": "#5a4e44",
+      "points": [
+       [
+        0.47,
+        0.36
+       ],
+       [
+        0.53,
+        0.36
+       ],
+       [
+        0.53,
+        0.82
+       ],
+       [
+        0.47,
+        0.82
+       ]
+      ]
+     },
+     {
+      "material": "#5a4e44",
+      "points": [
+       [
+        0.74,
+        0.36
+       ],
+       [
+        0.8,
+        0.36
+       ],
+       [
+        0.8,
+        0.82
+       ],
+       [
+        0.74,
+        0.82
+       ]
+      ]
+     },
+     {
+      "material": "#3a3f4a",
+      "points": [
+       [
+        0,
+        0.3
+       ],
+       [
+        0.09,
+        0.3
+       ],
+       [
+        0.09,
+        0.82
+       ],
+       [
+        0,
+        0.82
+       ]
+      ]
+     },
+     {
+      "material": "#3a3f4a",
+      "points": [
+       [
+        0.93,
+        0.3
+       ],
+       [
+        1,
+        0.3
+       ],
+       [
+        1,
+        0.82
+       ],
+       [
+        0.93,
+        0.82
+       ]
+      ]
+     }
+    ],
+    "props": [
+     {
+      "type": "beam",
+      "at": [
+       0.05,
+       0.335
+      ],
+      "to": [
+       0.95,
+       0.335
+      ],
+      "color": "#5a5e66",
+      "snap": false
+     },
+     {
+      "type": "walkway",
+      "at": [
+       0.14,
+       0.56
+      ],
+      "to": [
+       0.6,
+       0.56
+      ],
+      "color": "#8e8c86",
+      "snap": false
+     },
+     {
+      "type": "walkway",
+      "at": [
+       0.14,
+       0.71
+      ],
+      "to": [
+       0.6,
+       0.71
+      ],
+      "color": "#8e8c86",
+      "snap": false
+     }
+    ],
+    "fx": [
+     {
+      "type": "glow",
+      "at": [
+       0.20900000000000002,
+       0.52
+      ],
+      "radius": 0.06,
+      "color": "#ffd23a",
+      "start": 1.0
+     }
+    ],
+    "callouts": [
+     {
+      "text": "CEILING",
+      "at": [
+       0.20900000000000002,
+       0.34
+      ],
+      "side": "right",
+      "color": "#e8f4ff",
+      "start": 0.2,
+      "end": 1.8
+     },
+     {
+      "text": "ONE LONG ROD",
+      "at": [
+       0.20900000000000002,
+       0.47
+      ],
+      "side": "right",
+      "color": "#ffd23a",
+      "start": 1.0
+     },
+     {
+      "text": "BOTH WALKWAYS",
+      "at": [
+       0.229,
+       0.71
+      ],
+      "side": "right",
+      "color": "#ffd23a",
+      "start": 2.6
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.28,
+      "y": 0.5,
+      "zoom": 1.5
+     },
+     "to": {
+      "x": 0.27,
+      "y": 0.53,
+      "zoom": 2.2
+     }
+    }
+   }
+  },
+  {
+   "id": "s9",
+   "narration": "The steel company swapped it for two shorter rods. An engineer approved it by phone, without the math.",
+   "claim_ids": [
+    "c8"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "night",
+    "life": false,
+    "ground": {
+     "y": 0.82,
+     "material": "concrete"
+    },
+    "shapes": [
+     {
+      "material": "#3c4656",
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        0.335
+       ],
+       [
+        0,
+        0.335
+       ]
+      ]
+     },
+     {
+      "material": "#4a4038",
+      "points": [
+       [
+        0,
+        0.335
+       ],
+       [
+        1,
+        0.335
+       ],
+       [
+        1,
+        0.82
+       ],
+       [
+        0,
+        0.82
+       ]
+      ]
+     },
+     {
+      "material": "#5a4e44",
+      "points": [
+       [
+        0.2,
+        0.36
+       ],
+       [
+        0.26,
+        0.36
+       ],
+       [
+        0.26,
+        0.82
+       ],
+       [
+        0.2,
+        0.82
+       ]
+      ]
+     },
+     {
+      "material": "#5a4e44",
+      "points": [
+       [
+        0.47,
+        0.36
+       ],
+       [
+        0.53,
+        0.36
+       ],
+       [
+        0.53,
+        0.82
+       ],
+       [
+        0.47,
+        0.82
+       ]
+      ]
+     },
+     {
+      "material": "#5a4e44",
+      "points": [
+       [
+        0.74,
+        0.36
+       ],
+       [
+        0.8,
+        0.36
+       ],
+       [
+        0.8,
+        0.82
+       ],
+       [
+        0.74,
+        0.82
+       ]
+      ]
+     },
+     {
+      "material": "#3a3f4a",
+      "points": [
+       [
+        0,
+        0.3
+       ],
+       [
+        0.09,
+        0.3
+       ],
+       [
+        0.09,
+        0.82
+       ],
+       [
+        0,
+        0.82
+       ]
+      ]
+     },
+     {
+      "material": "#3a3f4a",
+      "points": [
+       [
+        0.93,
+        0.3
+       ],
+       [
+        1,
+        0.3
+       ],
+       [
+        1,
+        0.82
+       ],
+       [
+        0.93,
+        0.82
+       ]
+      ]
+     }
+    ],
+    "props": [
+     {
+      "type": "beam",
+      "at": [
+       0.05,
+       0.335
+      ],
+      "to": [
+       0.95,
+       0.335
+      ],
+      "color": "#5a5e66",
+      "snap": false
+     },
+     {
+      "type": "beam",
+      "at": [
+       0.14,
+       0.56
+      ],
+      "to": [
+       0.6,
+       0.56
+      ],
+      "color": "#8e8c86",
+      "snap": false
+     },
+     {
+      "type": "beam",
+      "at": [
+       0.14,
+       0.71
+      ],
+      "to": [
+       0.6,
+       0.71
+      ],
+      "color": "#8e8c86",
+      "snap": false
+     },
+     {
+      "type": "beam",
+      "at": [
+       0.25,
+       0.335
+      ],
+      "to": [
+       0.25,
+       0.71
+      ],
+      "color": "#c8ccd0",
+      "snap": false,
+      "anim": {
+       "start": 0.6,
+       "end": 1.6,
+       "opacity": 0
+      }
+     },
+     {
+      "type": "beam",
+      "at": [
+       0.25,
+       0.335
+      ],
+      "to": [
+       0.25,
+       0.56
+      ],
+      "color": "#ff9b5a",
+      "snap": false,
+      "appear": 1.6
+     },
+     {
+      "type": "beam",
+      "at": [
+       0.28500000000000003,
+       0.56
+      ],
+      "to": [
+       0.28500000000000003,
+       0.71
+      ],
+      "color": "#ff9b5a",
+      "snap": false,
+      "appear": 2.0
+     }
+    ],
+    "actors": [
+     {
+      "character": "engineer",
+      "pose": "point",
+      "at": [
+       0.78,
+       0.82
+      ],
+      "scale": 0.45,
+      "facing": "left",
+      "appear": 3.2,
+      "emote": [
+       {
+        "type": "idea",
+        "at": 3.6,
+        "dur": 1.6
+       }
+      ]
+     },
+     {
+      "character": "guests",
+      "pose": "walk",
+      "path": [
+       [
+        0.12,
+        0.82
+       ],
+       [
+        0.55,
+        0.82
+       ]
+      ],
+      "scale": 0.4
+     },
+     {
+      "character": "guests2",
+      "pose": "walk",
+      "path": [
+       [
+        0.77,
+        0.82
+       ],
+       [
+        0.25,
+        0.82
+       ]
+      ],
+      "scale": 0.4
+     },
+     {
+      "character": "guests3",
+      "pose": "walk",
+      "path": [
+       [
+        0.32,
+        0.82
+       ],
+       [
+        0.79,
+        0.82
+       ]
+      ],
+      "scale": 0.4
+     }
+    ],
+    "callouts": [
+     {
+      "text": "PLAN: ONE ROD",
+      "at": [
+       0.25,
+       0.45
+      ],
+      "side": "right",
+      "color": "#e8f4ff",
+      "start": 0.0,
+      "end": 1.5
+     },
+     {
+      "text": "BUILT: TWO RODS",
+      "at": [
+       0.28500000000000003,
+       0.64
+      ],
+      "side": "right",
+      "color": "#ff9b5a",
+      "start": 2.0,
+      "end": 3.4
+     },
+     {
+      "text": "OK BY PHONE",
+      "target": "actor:0",
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 3.6,
+      "end": 5.0
+     },
+     {
+      "text": "NO CALCULATIONS",
+      "at": [
+       0.5,
+       0.45
+      ],
+      "side": "down",
+      "color": "#ff3b30",
+      "start": 5.0
+     }
+    ],
+    "camera": {
+     "keys": [
+      {
+       "t": 0,
+       "x": 0.32,
+       "y": 0.52,
+       "zoom": 1.5
+      },
+      {
+       "t": 3.0,
+       "x": 0.32,
+       "y": 0.58,
+       "zoom": 1.7
+      },
+      {
+       "t": 4.2,
+       "x": 0.55,
+       "y": 0.66,
+       "zoom": 1.3
+      },
+      {
+       "t": 6.2,
+       "x": 0.45,
+       "y": 0.62,
+       "zoom": 1.8
+      }
+     ]
+    },
+    "transition": "fade"
+   }
+  },
+  {
+   "id": "s10",
+   "narration": "Now the top walkway carries both. The load on its joint doubles.",
+   "claim_ids": [
+    "c9"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "night",
+    "life": false,
+    "ground": {
+     "y": 0.82,
+     "material": "concrete"
+    },
+    "shapes": [
+     {
+      "material": "#3c4656",
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        0.335
+       ],
+       [
+        0,
+        0.335
+       ]
+      ]
+     },
+     {
+      "material": "#4a4038",
+      "points": [
+       [
+        0,
+        0.335
+       ],
+       [
+        1,
+        0.335
+       ],
+       [
+        1,
+        0.82
+       ],
+       [
+        0,
+        0.82
+       ]
+      ]
+     },
+     {
+      "material": "#5a4e44",
+      "points": [
+       [
+        0.2,
+        0.36
+       ],
+       [
+        0.26,
+        0.36
+       ],
+       [
+        0.26,
+        0.82
+       ],
+       [
+        0.2,
+        0.82
+       ]
+      ]
+     },
+     {
+      "material": "#5a4e44",
+      "points": [
+       [
+        0.47,
+        0.36
+       ],
+       [
+        0.53,
+        0.36
+       ],
+       [
+        0.53,
+        0.82
+       ],
+       [
+        0.47,
+        0.82
+       ]
+      ]
+     },
+     {
+      "material": "#5a4e44",
+      "points": [
+       [
+        0.74,
+        0.36
+       ],
+       [
+        0.8,
+        0.36
+       ],
+       [
+        0.8,
+        0.82
+       ],
+       [
+        0.74,
+        0.82
+       ]
+      ]
+     },
+     {
+      "material": "#3a3f4a",
+      "points": [
+       [
+        0,
+        0.3
+       ],
+       [
+        0.09,
+        0.3
+       ],
+       [
+        0.09,
+        0.82
+       ],
+       [
+        0,
+        0.82
+       ]
+      ]
+     },
+     {
+      "material": "#3a3f4a",
+      "points": [
+       [
+        0.93,
+        0.3
+       ],
+       [
+        1,
+        0.3
+       ],
+       [
+        1,
+        0.82
+       ],
+       [
+        0.93,
+        0.82
+       ]
+      ]
+     }
+    ],
+    "props": [
+     {
+      "type": "beam",
+      "at": [
+       0.05,
+       0.335
+      ],
+      "to": [
+       0.95,
+       0.335
+      ],
+      "color": "#5a5e66",
+      "snap": false
+     },
+     {
+      "type": "beam",
+      "at": [
+       0.14,
+       0.56
+      ],
+      "to": [
+       0.6,
+       0.56
+      ],
+      "color": "#8e8c86",
+      "snap": false
+     },
+     {
+      "type": "beam",
+      "at": [
+       0.14,
+       0.71
+      ],
+      "to": [
+       0.6,
+       0.71
+      ],
+      "color": "#8e8c86",
+      "snap": false
+     },
+     {
+      "type": "beam",
+      "at": [
+       0.25,
+       0.335
+      ],
+      "to": [
+       0.25,
+       0.56
+      ],
+      "color": "#ff9b5a",
+      "snap": false
+     },
+     {
+      "type": "beam",
+      "at": [
+       0.28500000000000003,
+       0.56
+      ],
+      "to": [
+       0.28500000000000003,
+       0.71
+      ],
+      "color": "#ff9b5a",
+      "snap": false
+     }
+    ],
+    "actors": [
+     {
+      "character": "guests",
+      "pose": "look",
+      "at": [
+       0.32,
+       0.5475000000000001
+      ],
+      "snap": false,
+      "scale": 0.4,
+      "facing": "left"
+     },
+     {
+      "character": "guests2",
+      "pose": "stand",
+      "at": [
+       0.4,
+       0.5475000000000001
+      ],
+      "snap": false,
+      "scale": 0.4,
+      "facing": "right"
+     },
+     {
+      "character": "guests3",
+      "pose": "look",
+      "at": [
+       0.48,
+       0.5475000000000001
+      ],
+      "snap": false,
+      "scale": 0.4,
+      "facing": "left"
+     },
+     {
+      "character": "guests",
+      "pose": "stand",
+      "at": [
+       0.32,
+       0.6975
+      ],
+      "snap": false,
+      "scale": 0.4,
+      "facing": "left"
+     },
+     {
+      "character": "guests2",
+      "pose": "look",
+      "at": [
+       0.38,
+       0.6975
+      ],
+      "snap": false,
+      "scale": 0.4,
+      "facing": "right"
+     },
+     {
+      "character": "guests3",
+      "pose": "stand",
+      "at": [
+       0.44,
+       0.6975
+      ],
+      "snap": false,
+      "scale": 0.4,
+      "facing": "left"
+     },
+     {
+      "character": "guests",
+      "pose": "look",
+      "at": [
+       0.5,
+       0.6975
+      ],
+      "snap": false,
+      "scale": 0.4,
+      "facing": "right"
+     }
+    ],
+    "fx": [
+     {
+      "type": "glow",
+      "at": [
+       0.268,
+       0.56
+      ],
+      "radius": 0.04,
+      "color": "#ff3b30",
+      "start": 1.6
+     },
+     {
+      "type": "crack",
+      "at": [
+       0.268,
+       0.556
+      ],
+      "start": 2.2,
+      "radius": 0.035
+     },
+     {
+      "type": "sparks",
+      "at": [
+       0.268,
+       0.56
+      ],
+      "start": 2.4
+     },
+     {
+      "type": "shake",
+      "start": 2.4,
+      "end": 3.0,
+      "intensity": 0.4
+     }
+    ],
+    "callouts": [
+     {
+      "text": "CARRIES BOTH",
+      "at": [
+       0.27,
+       0.5700000000000001
+      ],
+      "side": "right",
+      "color": "#ffd23a",
+      "start": 0.3,
+      "end": 2.0
+     },
+     {
+      "text": "DOUBLE LOAD",
+      "at": [
+       0.27,
+       0.5700000000000001
+      ],
+      "side": "right",
+      "color": "#ff3b30",
+      "start": 2.1
+     }
+    ],
+    "sounds": [
+     {
+      "type": "metal_creak",
+      "start": 0.5
+     },
+     {
+      "type": "crack",
+      "start": 2.3
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.36,
+      "y": 0.62,
+      "zoom": 1.6
+     },
+     "to": {
+      "x": 0.3,
+      "y": 0.6,
+      "zoom": 2.0
+     }
+    }
+   }
+  },
+  {
+   "id": "s11",
+   "narration": "Even the original met only sixty percent of the building code. As built, just thirty.",
+   "claim_ids": [
+    "c2"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "night",
+    "life": false,
+    "ground": {
+     "y": 0.82,
+     "material": "concrete"
+    },
+    "shapes": [
+     {
+      "material": "#3c4656",
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        0.335
+       ],
+       [
+        0,
+        0.335
+       ]
+      ]
+     },
+     {
+      "material": "#4a4038",
+      "points": [
+       [
+        0,
+        0.335
+       ],
+       [
+        1,
+        0.335
+       ],
+       [
+        1,
+        0.82
+       ],
+       [
+        0,
+        0.82
+       ]
+      ]
+     },
+     {
+      "material": "#5a4e44",
+      "points": [
+       [
+        0.2,
+        0.36
+       ],
+       [
+        0.26,
+        0.36
+       ],
+       [
+        0.26,
+        0.82
+       ],
+       [
+        0.2,
+        0.82
+       ]
+      ]
+     },
+     {
+      "material": "#5a4e44",
+      "points": [
+       [
+        0.47,
+        0.36
+       ],
+       [
+        0.53,
+        0.36
+       ],
+       [
+        0.53,
+        0.82
+       ],
+       [
+        0.47,
+        0.82
+       ]
+      ]
+     },
+     {
+      "material": "#5a4e44",
+      "points": [
+       [
+        0.74,
+        0.36
+       ],
+       [
+        0.8,
+        0.36
+       ],
+       [
+        0.8,
+        0.82
+       ],
+       [
+        0.74,
+        0.82
+       ]
+      ]
+     },
+     {
+      "material": "#3a3f4a",
+      "points": [
+       [
+        0,
+        0.3
+       ],
+       [
+        0.09,
+        0.3
+       ],
+       [
+        0.09,
+        0.82
+       ],
+       [
+        0,
+        0.82
+       ]
+      ]
+     },
+     {
+      "material": "#3a3f4a",
+      "points": [
+       [
+        0.93,
+        0.3
+       ],
+       [
+        1,
+        0.3
+       ],
+       [
+        1,
+        0.82
+       ],
+       [
+        0.93,
+        0.82
+       ]
+      ]
+     }
+    ],
+    "props": [
+     {
+      "type": "beam",
+      "at": [
+       0.05,
+       0.335
+      ],
+      "to": [
+       0.95,
+       0.335
+      ],
+      "color": "#5a5e66",
+      "snap": false
+     },
+     {
+      "type": "beam",
+      "at": [
+       0.14,
+       0.56
+      ],
+      "to": [
+       0.6,
+       0.56
+      ],
+      "color": "#8e8c86",
+      "snap": false
+     },
+     {
+      "type": "beam",
+      "at": [
+       0.14,
+       0.71
+      ],
+      "to": [
+       0.6,
+       0.71
+      ],
+      "color": "#8e8c86",
+      "snap": false
+     },
+     {
+      "type": "beam",
+      "at": [
+       0.25,
+       0.335
+      ],
+      "to": [
+       0.25,
+       0.56
+      ],
+      "color": "#ff9b5a",
+      "snap": false
+     },
+     {
+      "type": "beam",
+      "at": [
+       0.28500000000000003,
+       0.56
+      ],
+      "to": [
+       0.28500000000000003,
+       0.71
+      ],
+      "color": "#ff9b5a",
+      "snap": false
+     }
+    ],
+    "actors": [
+     {
+      "character": "guests",
+      "pose": "walk",
+      "path": [
+       [
+        0.12,
+        0.82
+       ],
+       [
+        0.55,
+        0.82
+       ]
+      ],
+      "scale": 0.4
+     },
+     {
+      "character": "guests2",
+      "pose": "walk",
+      "path": [
+       [
+        0.77,
+        0.82
+       ],
+       [
+        0.25,
+        0.82
+       ]
+      ],
+      "scale": 0.4
+     },
+     {
+      "character": "guests3",
+      "pose": "walk",
+      "path": [
+       [
+        0.32,
+        0.82
+       ],
+       [
+        0.79,
+        0.82
+       ]
+      ],
+      "scale": 0.4
+     }
+    ],
+    "fx": [
+     {
+      "type": "crack",
+      "at": [
+       0.268,
+       0.556
+      ],
+      "start": 0.0,
+      "radius": 0.05
+     },
+     {
+      "type": "glow",
+      "at": [
+       0.268,
+       0.56
+      ],
+      "radius": 0.05,
+      "color": "#ff3b30",
+      "start": 2.6
+     },
+     {
+      "type": "sparks",
+      "at": [
+       0.268,
+       0.56
+      ],
+      "start": 0.5
+     }
+    ],
+    "callouts": [
+     {
+      "text": "BUILDING CODE: 100%",
+      "at": [
+       0.4,
+       0.45
+      ],
+      "side": "down",
+      "color": "#7bd88f",
+      "start": 1.0,
+      "end": 3.2
+     }
+    ],
+    "sounds": [
+     {
+      "type": "metal_creak",
+      "start": 2.8
+     }
+    ],
+    "hud": [
+     {
+      "label": "PLAN VS CODE",
+      "from": 0,
+      "to": 60,
+      "unit": "%",
+      "decimals": 0,
+      "pos": "tl",
+      "when": [
+       0.2,
+       2.2
+      ]
+     },
+     {
+      "label": "AS BUILT",
+      "from": 0,
+      "to": 30,
+      "unit": "%",
+      "decimals": 0,
+      "pos": "tr",
+      "when": [
+       3.4,
+       4.6
+      ],
+      "alert": true
+     }
+    ],
+    "camera": {
+     "keys": [
+      {
+       "t": 0,
+       "x": 0.4,
+       "y": 0.55,
+       "zoom": 1.3
+      },
+      {
+       "t": 2.6,
+       "x": 0.32,
+       "y": 0.58,
+       "zoom": 1.6
+      },
+      {
+       "t": 5.0,
+       "x": 0.3,
+       "y": 0.58,
+       "zoom": 2.0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "s12",
+   "narration": "The rescue takes fourteen hours. The engineers lose their licenses. All for one rod.",
+   "claim_ids": [
+    "c10",
+    "c8"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "night",
+    "life": false,
+    "ground": {
+     "y": 0.82,
+     "material": "concrete"
+    },
+    "shapes": [
+     {
+      "material": "#3c4656",
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        0.335
+       ],
+       [
+        0,
+        0.335
+       ]
+      ]
+     },
+     {
+      "material": "#4a4038",
+      "points": [
+       [
+        0,
+        0.335
+       ],
+       [
+        1,
+        0.335
+       ],
+       [
+        1,
+        0.82
+       ],
+       [
+        0,
+        0.82
+       ]
+      ]
+     },
+     {
+      "material": "#5a4e44",
+      "points": [
+       [
+        0.2,
+        0.36
+       ],
+       [
+        0.26,
+        0.36
+       ],
+       [
+        0.26,
+        0.82
+       ],
+       [
+        0.2,
+        0.82
+       ]
+      ]
+     },
+     {
+      "material": "#5a4e44",
+      "points": [
+       [
+        0.47,
+        0.36
+       ],
+       [
+        0.53,
+        0.36
+       ],
+       [
+        0.53,
+        0.82
+       ],
+       [
+        0.47,
+        0.82
+       ]
+      ]
+     },
+     {
+      "material": "#5a4e44",
+      "points": [
+       [
+        0.74,
+        0.36
+       ],
+       [
+        0.8,
+        0.36
+       ],
+       [
+        0.8,
+        0.82
+       ],
+       [
+        0.74,
+        0.82
+       ]
+      ]
+     },
+     {
+      "material": "#3a3f4a",
+      "points": [
+       [
+        0,
+        0.3
+       ],
+       [
+        0.09,
+        0.3
+       ],
+       [
+        0.09,
+        0.82
+       ],
+       [
+        0,
+        0.82
+       ]
+      ]
+     },
+     {
+      "material": "#3a3f4a",
+      "points": [
+       [
+        0.93,
+        0.3
+       ],
+       [
+        1,
+        0.3
+       ],
+       [
+        1,
+        0.82
+       ],
+       [
+        0.93,
+        0.82
+       ]
+      ]
+     }
+    ],
+    "props": [
+     {
+      "type": "beam",
+      "at": [
+       0.05,
+       0.335
+      ],
+      "to": [
+       0.95,
+       0.335
+      ],
+      "color": "#5a5e66",
+      "snap": false
+     },
+     {
+      "type": "walkway",
+      "at": [
+       0.64,
+       0.635
+      ],
+      "to": [
+       0.92,
+       0.635
+      ],
+      "color": "#8e8c86",
+      "snap": false
+     },
+     {
+      "type": "beam",
+      "at": [
+       0.14,
+       0.816
+      ],
+      "to": [
+       0.6,
+       0.8119999999999999
+      ],
+      "color": "#8e8c86",
+      "snap": false
+     },
+     {
+      "type": "beam",
+      "at": [
+       0.15,
+       0.8039999999999999
+      ],
+      "to": [
+       0.59,
+       0.7979999999999999
+      ],
+      "color": "#7a7872",
+      "snap": false
+     },
+     {
+      "type": "rubble",
+      "at": [
+       0.3,
+       0.82
+      ],
+      "scale": 0.6
+     },
+     {
+      "type": "rubble",
+      "at": [
+       0.5,
+       0.82
+      ],
+      "scale": 0.5
+     },
+     {
+      "type": "beam",
+      "at": [
+       0.4,
+       0.7899999999999999
+      ],
+      "to": [
+       0.47,
+       0.745
+      ],
+      "color": "#c8ccd0",
+      "snap": false
+     },
+     {
+      "type": "lamp",
+      "at": [
+       0.24,
+       0.7849999999999999
+      ],
+      "scale": 0.5,
+      "snap": false
+     },
+     {
+      "type": "stretcher",
+      "at": [
+       0.7,
+       0.82
+      ],
+      "scale": 0.5
+     }
+    ],
+    "actors": [
+     {
+      "character": "rescue",
+      "pose": "dig",
+      "at": [
+       0.2,
+       0.82
+      ],
+      "scale": 0.4,
+      "facing": "right"
+     },
+     {
+      "character": "rescue2",
+      "pose": "pull",
+      "at": [
+       0.33,
+       0.82
+      ],
+      "scale": 0.4,
+      "facing": "left"
+     },
+     {
+      "character": "rescue",
+      "pose": "kneel",
+      "at": [
+       0.55,
+       0.82
+      ],
+      "scale": 0.4,
+      "facing": "left"
+     },
+     {
+      "character": "rescue2",
+      "pose": "carry",
+      "path": [
+       [
+        0.62,
+        0.82
+       ],
+       [
+        0.82,
+        0.82
+       ]
+      ],
+      "scale": 0.4
+     },
+     {
+      "character": "rescue",
+      "pose": "run",
+      "path": [
+       [
+        0.95,
+        0.82
+       ],
+       [
+        0.6,
+        0.82
+       ]
+      ],
+      "scale": 0.4,
+      "appear": 0.5
+     },
+     {
+      "character": "rescue2",
+      "pose": "walk",
+      "path": [
+       [
+        0.9,
+        0.82
+       ],
+       [
+        0.7,
+        0.82
+       ]
+      ],
+      "scale": 0.4,
+      "appear": 1.5
+     },
+     {
+      "character": "rescue2",
+      "pose": "walk",
+      "path": [
+       [
+        0.12,
+        0.82
+       ],
+       [
+        0.55,
+        0.82
+       ]
+      ],
+      "scale": 0.4
+     },
+     {
+      "character": "rescue",
+      "pose": "walk",
+      "path": [
+       [
+        0.77,
+        0.82
+       ],
+       [
+        0.25,
+        0.82
+       ]
+      ],
+      "scale": 0.4
+     },
+     {
+      "character": "rescue2",
+      "pose": "walk",
+      "path": [
+       [
+        0.32,
+        0.82
+       ],
+       [
+        0.79,
+        0.82
+       ]
+      ],
+      "scale": 0.4
+     }
+    ],
+    "fx": [
+     {
+      "type": "dust",
+      "at": [
+       0.37,
+       0.82
+      ],
+      "start": 0,
+      "intensity": 0.4
+     },
+     {
+      "type": "sparks",
+      "at": [
+       0.33,
+       0.7999999999999999
+      ],
+      "start": 0.3
+     },
+     {
+      "type": "smoke",
+      "at": [
+       0.4,
+       0.7999999999999999
+      ],
+      "start": 0,
+      "intensity": 0.3
+     },
+     {
+      "type": "debris",
+      "at": [
+       0.45,
+       0.62
+      ],
+      "start": 1.0,
+      "count": 10,
+      "radius": 0.05,
+      "size": 0.5,
+      "material": "concrete"
+     },
+     {
+      "type": "dust",
+      "at": [
+       0.55,
+       0.82
+      ],
+      "start": 2.5,
+      "intensity": 0.6
+     }
+    ],
+    "callouts": [
+     {
+      "text": "LICENSES REVOKED",
+      "at": [
+       0.5,
+       0.6
+      ],
+      "side": "down",
+      "color": "#ff3b30",
+      "start": 2.0,
+      "end": 3.6
+     },
+     {
+      "text": "ONE ROD",
+      "target": "prop:6",
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 3.9
+     }
+    ],
+    "sounds": [
+     {
+      "type": "siren",
+      "start": 0,
+      "end": 2.5,
+      "gain": 0.5
+     },
+     {
+      "type": "rubble",
+      "start": 0.4
+     }
+    ],
+    "hud": [
+     {
+      "label": "RESCUE",
+      "from": 0,
+      "to": 14,
+      "unit": "HOURS",
+      "decimals": 0,
+      "pos": "tr",
+      "when": [
+       0,
+       1.8
+      ]
+     }
+    ],
+    "camera": {
+     "keys": [
+      {
+       "t": 0,
+       "x": 0.32,
+       "y": 0.66,
+       "zoom": 1.3
+      },
+      {
+       "t": 1.8,
+       "x": 0.55,
+       "y": 0.68,
+       "zoom": 1.7
+      },
+      {
+       "t": 3.4,
+       "x": 0.4,
+       "y": 0.7,
+       "zoom": 1.5
+      },
+      {
+       "t": 5.0,
+       "x": 0.44,
+       "y": 0.75,
+       "zoom": 2.8
+      },
+      {
+       "t": 6.5,
+       "x": 0.45,
+       "y": 0.76,
+       "zoom": 3.0
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "metadata": {
+  "youtube_title": "The Tiny Design Change That Dropped Two Skywalks on a Dance",
+  "hashtags": [
+   "#HyattRegency",
+   "#EngineeringDisaster",
+   "#KansasCity",
+   "#TrueStory"
+  ]
+ }
+}
