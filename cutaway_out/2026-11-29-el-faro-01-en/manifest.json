@@ -1,0 +1,201 @@
+{
+  "episode_id": "2026-11-29-el-faro-01-en",
+  "title": "El Faro",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.989,
+  "duration_s": 64.07,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 7.47
+    },
+    {
+      "id": "s2",
+      "start_s": 7.47,
+      "seconds": 6.37
+    },
+    {
+      "id": "s3",
+      "start_s": 13.83,
+      "seconds": 4.4
+    },
+    {
+      "id": "s4",
+      "start_s": 18.23,
+      "seconds": 6.03
+    },
+    {
+      "id": "s5",
+      "start_s": 24.27,
+      "seconds": 4.43
+    },
+    {
+      "id": "s6",
+      "start_s": 28.7,
+      "seconds": 6.6
+    },
+    {
+      "id": "s7",
+      "start_s": 35.3,
+      "seconds": 6.33
+    },
+    {
+      "id": "s8",
+      "start_s": 41.63,
+      "seconds": 9.2
+    },
+    {
+      "id": "s9",
+      "start_s": 50.83,
+      "seconds": 6.63
+    },
+    {
+      "id": "s10",
+      "start_s": 57.47,
+      "seconds": 6.6
+    }
+  ],
+  "sources": [
+    {
+      "id": "gcaptain",
+      "title": "gCaptain — NTSB Determines Probable Cause of El Faro Sinking (NTSB MAR-17/01)",
+      "url": "https://gcaptain.com/ntsb-determines-probable-cause-of-el-faro-sinking/"
+    },
+    {
+      "id": "ntsb",
+      "title": "NTSB investigation DCA16MM001 — Sinking of US cargo vessel SS El Faro",
+      "url": "https://www.ntsb.gov/investigations/Pages/DCA16MM001.aspx"
+    },
+    {
+      "id": "ap",
+      "title": "News4Jax/AP — NTSB: El Faro captain twice ignored suggestions to change course",
+      "url": "https://www.news4jax.com/news/2016/12/14/ntsb-el-faro-captain-twice-ignored-suggestions-to-change-course"
+    },
+    {
+      "id": "wiki",
+      "title": "SS El Faro — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/SS_El_Faro"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "text": "El Faro sailed into Hurricane Joaquin and sank on October 1, 2015; all 33 aboard died.",
+      "source_ids": [
+        "gcaptain",
+        "ntsb"
+      ]
+    },
+    {
+      "id": "c2",
+      "text": "The second and third mates suggested changing course; the captain did not adequately consider their suggestions.",
+      "source_ids": [
+        "ap",
+        "wiki"
+      ]
+    },
+    {
+      "id": "c3",
+      "text": "El Faro left Jacksonville on September 29, 2015 for San Juan, Puerto Rico, with 33 crew (28 Americans, 5 Poles).",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c4",
+      "text": "Joaquin became a Category 4 hurricane.",
+      "source_ids": [
+        "gcaptain",
+        "wiki"
+      ]
+    },
+    {
+      "id": "c5",
+      "text": "At 11:13 pm the third mate called the captain and suggested a diversion south; about 1:20 am the second mate also called suggesting a course change.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c6",
+      "text": "The captain relied on weather information up to six hours older than what the bridge crew were seeing (Bon Voyage System).",
+      "source_ids": [
+        "ap",
+        "wiki"
+      ]
+    },
+    {
+      "id": "c7",
+      "text": "A cargo hold flooded through an undetected open watertight scuttle; the ship took a sustained list.",
+      "source_ids": [
+        "wiki",
+        "gcaptain"
+      ]
+    },
+    {
+      "id": "c8",
+      "text": "The list caused low lube oil pressure and loss of propulsion; seas reached 35 feet with 100 mph winds.",
+      "source_ids": [
+        "wiki",
+        "gcaptain"
+      ]
+    },
+    {
+      "id": "c9",
+      "text": "At 7:29 am the captain ordered abandon ship; the recording ends at 7:39 am. The open, uncovered lifeboats were ineffective in hurricane conditions.",
+      "source_ids": [
+        "ap",
+        "gcaptain",
+        "wiki"
+      ]
+    },
+    {
+      "id": "c10",
+      "text": "The voyage data recorder was recovered from more than 15,000 feet down, with the last 26 hours of bridge audio.",
+      "source_ids": [
+        "gcaptain",
+        "ap"
+      ]
+    },
+    {
+      "id": "c11",
+      "text": "NTSB: the captain failed to avoid sailing into the hurricane despite numerous opportunities to route a course away.",
+      "source_ids": [
+        "gcaptain"
+      ]
+    }
+  ],
+  "metadata": {
+    "youtube_title": "Why El Faro's Captain Didn't Turn Away From a Hurricane",
+    "hashtags": [
+      "#ElFaro",
+      "#Shipwreck",
+      "#TrueStory"
+    ]
+  },
+  "synthetic_media": true,
+  "cover_s": 1.4,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [
+      "movimiento: cortes secos = 5 (objetivo <= 2)"
+    ],
+    "motion": {
+      "any_moving_pct": 99.8,
+      "local_moving_pct": 96.7,
+      "dead_pct": 0.2,
+      "longest_dead_s": 0.03,
+      "moving_area_pct": 36.2,
+      "composition_change_s": 1.64,
+      "hard_cuts": 5
+    },
+    "duration_s": 64.07,
+    "lufs": -14.0,
+    "size_mb": 30.6
+  }
+}
