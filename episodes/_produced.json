@@ -221,8 +221,8 @@
    "parts": 1,
    "style": "infographic",
    "hook": "number",
-   "status": "queued",
-   "note": "Producción automática de las 22:46 del 29-11-2026 para las 00:00. Tocaba land (el anterior fue sea); Silver Bridge elegido por el criterio de Luis (46 muertos, puente de EE. UU., causa sencilla: una grieta de ~2,5 mm en la barra 330 por corrosión bajo tensión; mito de Mothman frente a causa real). Una parte. Infografía (el anterior, El Faro, fue cutaway). Fuentes: NTSB HAR-71/01 (texto del informe), WVDOT, WVPB, Wikipedia. Sin cifras de rendimiento (learn: 0 vídeos con datos). Vista previa: 0 errores, 0 avisos; movimiento PASA (48,7 %, muertos 51,3 %, quieto 1,2 s)."
+   "status": "rendered",
+   "note": "Producción automática de las 22:46 del 29-11-2026 para las 00:00. Tocaba land (el anterior fue sea); Silver Bridge elegido por el criterio de Luis (46 muertos, puente de EE. UU., causa sencilla: una grieta de ~2,5 mm en la barra 330 por corrosión bajo tensión; mito de Mothman frente a causa real). Una parte. Infografía (el anterior, El Faro, fue cutaway). Fuentes: NTSB HAR-71/01 (texto del informe), WVDOT, WVPB, Wikipedia. Sin cifras de rendimiento (learn: 0 vídeos con datos). Vista previa: 0 errores, 0 avisos; movimiento PASA (48,7 %, muertos 51,3 %, quieto 1,2 s). Render (Actions, 29-11 ~22:56): QA OK, 61,0 s, alineación forzada 1,0; avisos de movimiento: 40,1 % (objetivo ≥45), muertos 59,9 % (≤55), tramo quieto 2,77 s. Sin reintento (el QA pasó)."
   }
  ],
  "series_pending": []
