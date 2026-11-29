@@ -1,0 +1,955 @@
+{
+ "episode_id": "2026-11-29-el-faro-01-en",
+ "title": "El Faro",
+ "style": "cutaway",
+ "part": 1,
+ "parts": 1,
+ "pillar": "sea",
+ "music": "dread",
+ "captions": true,
+ "title_card": false,
+ "hook": {
+  "type": "contradiction"
+ },
+ "loop": false,
+ "characters": [
+  {
+   "id": "captain",
+   "label": "Captain",
+   "color": "#ffcc1a",
+   "gear": "cap",
+   "age": "adult",
+   "style": "stick"
+  },
+  {
+   "id": "mate3",
+   "label": "Third mate",
+   "color": "#2f6bff",
+   "gear": "sailor",
+   "age": "adult",
+   "style": "stick"
+  },
+  {
+   "id": "mate2",
+   "label": "Second mate",
+   "color": "#5aa0ff",
+   "gear": "beanie",
+   "age": "adult",
+   "style": "stick"
+  },
+  {
+   "id": "crew",
+   "label": "Crew",
+   "color": "#ff7a1a",
+   "gear": "hardhat",
+   "age": "adult",
+   "style": "stick"
+  }
+ ],
+ "sources": [
+  {
+   "id": "gcaptain",
+   "title": "gCaptain — NTSB Determines Probable Cause of El Faro Sinking (NTSB MAR-17/01)",
+   "url": "https://gcaptain.com/ntsb-determines-probable-cause-of-el-faro-sinking/"
+  },
+  {
+   "id": "ntsb",
+   "title": "NTSB investigation DCA16MM001 — Sinking of US cargo vessel SS El Faro",
+   "url": "https://www.ntsb.gov/investigations/Pages/DCA16MM001.aspx"
+  },
+  {
+   "id": "ap",
+   "title": "News4Jax/AP — NTSB: El Faro captain twice ignored suggestions to change course",
+   "url": "https://www.news4jax.com/news/2016/12/14/ntsb-el-faro-captain-twice-ignored-suggestions-to-change-course"
+  },
+  {
+   "id": "wiki",
+   "title": "SS El Faro — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/SS_El_Faro"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "text": "El Faro sailed into Hurricane Joaquin and sank on October 1, 2015; all 33 aboard died.",
+   "source_ids": [
+    "gcaptain",
+    "ntsb"
+   ]
+  },
+  {
+   "id": "c2",
+   "text": "The second and third mates suggested changing course; the captain did not adequately consider their suggestions.",
+   "source_ids": [
+    "ap",
+    "wiki"
+   ]
+  },
+  {
+   "id": "c3",
+   "text": "El Faro left Jacksonville on September 29, 2015 for San Juan, Puerto Rico, with 33 crew (28 Americans, 5 Poles).",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c4",
+   "text": "Joaquin became a Category 4 hurricane.",
+   "source_ids": [
+    "gcaptain",
+    "wiki"
+   ]
+  },
+  {
+   "id": "c5",
+   "text": "At 11:13 pm the third mate called the captain and suggested a diversion south; about 1:20 am the second mate also called suggesting a course change.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c6",
+   "text": "The captain relied on weather information up to six hours older than what the bridge crew were seeing (Bon Voyage System).",
+   "source_ids": [
+    "ap",
+    "wiki"
+   ]
+  },
+  {
+   "id": "c7",
+   "text": "A cargo hold flooded through an undetected open watertight scuttle; the ship took a sustained list.",
+   "source_ids": [
+    "wiki",
+    "gcaptain"
+   ]
+  },
+  {
+   "id": "c8",
+   "text": "The list caused low lube oil pressure and loss of propulsion; seas reached 35 feet with 100 mph winds.",
+   "source_ids": [
+    "wiki",
+    "gcaptain"
+   ]
+  },
+  {
+   "id": "c9",
+   "text": "At 7:29 am the captain ordered abandon ship; the recording ends at 7:39 am. The open, uncovered lifeboats were ineffective in hurricane conditions.",
+   "source_ids": [
+    "ap",
+    "gcaptain",
+    "wiki"
+   ]
+  },
+  {
+   "id": "c10",
+   "text": "The voyage data recorder was recovered from more than 15,000 feet down, with the last 26 hours of bridge audio.",
+   "source_ids": [
+    "gcaptain",
+    "ap"
+   ]
+  },
+  {
+   "id": "c11",
+   "text": "NTSB: the captain failed to avoid sailing into the hurricane despite numerous opportunities to route a course away.",
+   "source_ids": [
+    "gcaptain"
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "This cargo ship sails straight into a hurricane. Two officers warn the captain to turn. But the ship holds its course.",
+   "claim_ids": [
+    "c1",
+    "c2"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "storm",
+    "water": {
+     "y": 0.55
+    },
+    "seabed": {
+     "y": 0.97,
+     "material": "seabed"
+    },
+    "vehicles": [
+     {
+      "type": "cargo_ship",
+      "x": 0.5,
+      "y": 0.55,
+      "scale": 0.8,
+      "lights": true,
+      "tilt": [
+       3,
+       9
+      ],
+      "wobble": 2.5,
+      "smoke": false
+     }
+    ],
+    "fx": [
+     {
+      "type": "rain"
+     },
+     {
+      "type": "waves",
+      "intensity": 0.9
+     },
+     {
+      "type": "flash",
+      "start": 1.8
+     },
+     {
+      "type": "splash",
+      "at": [
+       0.7,
+       0.55
+      ],
+      "start": 2.0
+     }
+    ],
+    "actors": [
+     {
+      "character": "captain",
+      "pose": "look",
+      "at": [
+       0.36,
+       0.526
+      ],
+      "snap": false,
+      "scale": 0.35,
+      "facing": "right"
+     },
+     {
+      "character": "mate3",
+      "pose": "point",
+      "at": [
+       0.42,
+       0.526
+      ],
+      "snap": false,
+      "scale": 0.35,
+      "facing": "left",
+      "emote": [
+       {
+        "type": "alarm",
+        "at": 2.4,
+        "dur": 1.6
+       }
+      ]
+     }
+    ],
+    "callouts": [
+     {
+      "text": "EL FARO",
+      "target": "vehicle:0",
+      "side": "down",
+      "color": "#ffd23a",
+      "start": 0.3,
+      "end": 3.2
+     },
+     {
+      "text": "HURRICANE JOAQUIN",
+      "at": [
+       0.78,
+       0.3
+      ],
+      "side": "down",
+      "color": "#ff3b30",
+      "start": 3.4
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.45,
+      "y": 0.5,
+      "zoom": 1.9
+     },
+     "to": {
+      "x": 0.5,
+      "y": 0.5,
+      "zoom": 1.3
+     }
+    }
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "September twenty ninth, twenty fifteen. El Faro leaves Jacksonville for Puerto Rico with thirty three crew on board.",
+   "claim_ids": [
+    "c3"
+   ],
+   "visual": {
+    "kind": "map",
+    "transition": "zoom",
+    "bbox": [
+     -91,
+     14,
+     -58,
+     34
+    ],
+    "points": [
+     {
+      "lon": -81.66,
+      "lat": 30.33,
+      "label": "Jacksonville",
+      "color": "#ffffff"
+     },
+     {
+      "lon": -66.1,
+      "lat": 18.47,
+      "label": "San Juan",
+      "color": "#ffd23a",
+      "pulse": true
+     }
+    ],
+    "title": "33 crew on board"
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "Ahead, Hurricane Joaquin is growing into a Category four storm.",
+   "claim_ids": [
+    "c4"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "night",
+    "water": {
+     "y": 0.55
+    },
+    "transition": "whip",
+    "vehicles": [
+     {
+      "type": "cargo_ship",
+      "x": [
+       0.35,
+       0.55
+      ],
+      "y": 0.55,
+      "scale": 0.8,
+      "lights": true,
+      "wobble": 1.2
+     }
+    ],
+    "fx": [
+     {
+      "type": "lightning"
+     },
+     {
+      "type": "waves",
+      "intensity": 0.6
+     },
+     {
+      "type": "rain",
+      "start": 2.0
+     }
+    ],
+    "callouts": [
+     {
+      "text": "CATEGORY 4",
+      "at": [
+       0.8,
+       0.3
+      ],
+      "side": "down",
+      "color": "#ff3b30",
+      "start": 1.6
+     }
+    ],
+    "sounds": [
+     {
+      "type": "thunder",
+      "start": 1.4
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.45,
+      "y": 0.5,
+      "zoom": 1.4
+     },
+     "to": {
+      "x": 0.62,
+      "y": 0.42,
+      "zoom": 1.1
+     }
+    }
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "At eleven thirteen that night, the third mate calls the captain and suggests turning south. At one twenty, the second mate calls too.",
+   "claim_ids": [
+    "c5",
+    "c2"
+   ],
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "storm",
+    "beats": [
+     {
+      "on": "At",
+      "tag": "SEPT 30",
+      "head": "11:13 PM",
+      "hi": "THIRD MATE CALLS",
+      "sub": "Suggests turning south",
+      "graphic": {
+       "type": "vehicle",
+       "vehicle": "cargo_ship",
+       "motion": "drift"
+      }
+     },
+     {
+      "on": "calls",
+      "head": "CALLS THE",
+      "hi": "CAPTAIN",
+      "graphic": {
+       "type": "vehicle",
+       "vehicle": "cargo_ship",
+       "motion": "drift"
+      }
+     },
+     {
+      "on": "suggests",
+      "head": "OPTION:",
+      "hi": "TURN SOUTH",
+      "hi_tone": "yellow",
+      "graphic": {
+       "type": "vehicle",
+       "vehicle": "cargo_ship",
+       "motion": "drift"
+      }
+     },
+     {
+      "on": "one",
+      "tag": "OCT 1",
+      "head": "1:20 AM",
+      "hi": "SECOND MATE CALLS",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "vehicle",
+       "vehicle": "cargo_ship",
+       "motion": "drift"
+      },
+      "pop": "!"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "But his weather data is up to six hours old. The ship stays on course.",
+   "claim_ids": [
+    "c6",
+    "c2"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "storm",
+    "transition": "fade",
+    "beats": [
+     {
+      "on": "But",
+      "head": "CAPTAIN'S FORECAST",
+      "graphic": {
+       "type": "versus",
+       "a_label": "Storm he sees",
+       "a": "6 HOURS OLD",
+       "b_label": "Storm ahead",
+       "b": "STRONGER",
+       "b_tone": "red"
+      }
+     },
+     {
+      "on": "ship",
+      "head": "COURSE:",
+      "hi": "UNCHANGED",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "versus",
+       "a_label": "Storm he sees",
+       "a": "6 HOURS OLD",
+       "b_label": "Storm ahead",
+       "b": "STRONGER",
+       "b_tone": "red",
+       "reveal": true
+      },
+      "shake": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "By dawn, they are inside the storm. Seawater pours into a cargo hold through an open hatch. She starts to list.",
+   "claim_ids": [
+    "c7"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "storm",
+    "water": {
+     "y": 0.55
+    },
+    "seabed": {
+     "y": 0.97,
+     "material": "seabed"
+    },
+    "transition": "whip",
+    "vehicles": [
+     {
+      "type": "cargo_ship",
+      "x": 0.5,
+      "y": 0.55,
+      "scale": 0.8,
+      "lights": true,
+      "tilt": [
+       4,
+       15
+      ],
+      "wobble": 3,
+      "flood": {
+       "from": -0.1,
+       "to": 0.15,
+       "start": 2.5,
+       "end": 9,
+       "level": [
+        0,
+        0.45
+       ]
+      }
+     }
+    ],
+    "fx": [
+     {
+      "type": "rain"
+     },
+     {
+      "type": "waves",
+      "intensity": 0.9
+     },
+     {
+      "type": "leak",
+      "at": [
+       0.53,
+       0.55
+      ],
+      "dir": 90,
+      "color": "#9fd6ff",
+      "start": 2.8
+     },
+     {
+      "type": "shake",
+      "start": 6.5,
+      "end": 7.5
+     }
+    ],
+    "actors": [
+     {
+      "character": "crew",
+      "pose": "struggle",
+      "at": [
+       0.4,
+       0.526
+      ],
+      "snap": false,
+      "scale": 0.35,
+      "facing": "right",
+      "emote": [
+       {
+        "type": "fear",
+        "at": 5.5,
+        "dur": 2
+       }
+      ]
+     }
+    ],
+    "callouts": [
+     {
+      "text": "OPEN HATCH",
+      "at": [
+       0.53,
+       0.55
+      ],
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 3.0,
+      "end": 6.2
+     },
+     {
+      "text": "LISTING",
+      "target": "vehicle:0",
+      "side": "down",
+      "color": "#ff3b30",
+      "start": 6.4
+     }
+    ],
+    "sounds": [
+     {
+      "type": "rushing_water",
+      "start": 2.8
+     },
+     {
+      "type": "metal_creak",
+      "start": 6.0
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.5,
+      "y": 0.52,
+      "zoom": 1.5
+     },
+     "to": {
+      "x": 0.52,
+      "y": 0.55,
+      "zoom": 1.9
+     }
+    }
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "The tilt starves the engine of oil. El Faro loses power in winds of one hundred miles an hour.",
+   "claim_ids": [
+    "c8"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "storm",
+    "water": {
+     "y": 0.55
+    },
+    "seabed": {
+     "y": 0.97,
+     "material": "seabed"
+    },
+    "transition": "zoom",
+    "vehicles": [
+     {
+      "type": "cargo_ship",
+      "x": 0.5,
+      "y": 0.55,
+      "scale": 0.8,
+      "lights": [
+       true
+      ],
+      "tilt": 15,
+      "wobble": 3
+     }
+    ],
+    "fx": [
+     {
+      "type": "rain"
+     },
+     {
+      "type": "waves",
+      "intensity": 0.9
+     },
+     {
+      "type": "flicker",
+      "start": 1.0,
+      "end": 3.2
+     }
+    ],
+    "hud": [
+     {
+      "label": "WIND",
+      "from": 60,
+      "to": 100,
+      "unit": "mph",
+      "pos": "tr",
+      "alert": true
+     }
+    ],
+    "callouts": [
+     {
+      "text": "NO PROPULSION",
+      "target": "vehicle:0",
+      "side": "down",
+      "color": "#ff3b30",
+      "start": 3.6
+     }
+    ],
+    "sounds": [
+     {
+      "type": "power_down",
+      "start": 2.4
+     },
+     {
+      "type": "wind",
+      "start": 0
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.5,
+      "y": 0.5,
+      "zoom": 1.7
+     },
+     "to": {
+      "x": 0.5,
+      "y": 0.52,
+      "zoom": 1.2
+     },
+     "roll": [
+      0,
+      -6
+     ]
+    }
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "At seven twenty nine, the captain orders abandon ship. Their lifeboats are open, useless in a hurricane. Ten minutes later, the recording stops.",
+   "claim_ids": [
+    "c9"
+   ],
+   "reveal": true,
+   "visual": {
+    "kind": "world",
+    "sky": "storm",
+    "water": {
+     "y": 0.55
+    },
+    "seabed": {
+     "y": 0.97,
+     "material": "seabed"
+    },
+    "transition": "fade",
+    "vehicles": [
+     {
+      "type": "cargo_ship",
+      "x": 0.5,
+      "y": [
+       0.55,
+       0.6
+      ],
+      "scale": 0.8,
+      "lights": true,
+      "tilt": [
+       16,
+       26
+      ],
+      "wobble": 3
+     }
+    ],
+    "fx": [
+     {
+      "type": "rain"
+     },
+     {
+      "type": "waves",
+      "intensity": 0.9
+     },
+     {
+      "type": "alarm",
+      "start": 0.2,
+      "end": 3.5
+     }
+    ],
+    "hud": [
+     {
+      "label": "TIME",
+      "from": 449,
+      "to": 459,
+      "unit": "",
+      "pos": "tr",
+      "format": "clock",
+      "when": [
+       6.5,
+       10
+      ]
+     }
+    ],
+    "callouts": [
+     {
+      "text": "ABANDON SHIP 7:29",
+      "target": "vehicle:0",
+      "side": "down",
+      "color": "#ff3b30",
+      "start": 0.4,
+      "end": 3.6
+     },
+     {
+      "text": "OPEN LIFEBOATS",
+      "at": [
+       0.4,
+       0.5
+      ],
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 3.8,
+      "end": 6.6
+     },
+     {
+      "text": "LAST AUDIO 7:39",
+      "target": "vehicle:0",
+      "side": "down",
+      "color": "#ffffff",
+      "start": 7.6
+     }
+    ],
+    "sounds": [
+     {
+      "type": "klaxon",
+      "start": 0.2,
+      "end": 3.0
+     },
+     {
+      "type": "metal_creak",
+      "start": 4
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.5,
+      "y": 0.52,
+      "zoom": 1.6
+     },
+     "to": {
+      "x": 0.5,
+      "y": 0.56,
+      "zoom": 1.15
+     }
+    }
+   }
+  },
+  {
+   "id": "s9",
+   "narration": "All thirty three are lost. Their recorder is found fifteen thousand feet down, with twenty six hours of bridge audio.",
+   "claim_ids": [
+    "c1",
+    "c10"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "storm",
+    "transition": "fade",
+    "beats": [
+     {
+      "on": "All",
+      "head": "ALL",
+      "hi": "33 LOST",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "icons",
+       "icon": "person",
+       "n": 33,
+       "filled": 33,
+       "lost": 33,
+       "tone": "ice",
+       "label": "28 Americans, 5 Poles"
+      }
+     },
+     {
+      "on": "Their",
+      "head": "THE RECORDER",
+      "hi": "15,000 FT DOWN",
+      "graphic": {
+       "type": "descent",
+       "from": 0,
+       "to": 15000,
+       "unit": "FT",
+       "object": "sub",
+       "seconds": 3
+      }
+     },
+     {
+      "on": "twenty",
+      "head": "26 HOURS",
+      "hi": "OF BRIDGE AUDIO",
+      "graphic": {
+       "type": "counter",
+       "from": 0,
+       "to": 26,
+       "unit": "HOURS",
+       "decimals": 0,
+       "tone": "yellow",
+       "seconds": 2
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "s10",
+   "narration": "The verdict: the captain had numerous chances to steer away. Instead, El Faro sailed straight into the storm.",
+   "claim_ids": [
+    "c11",
+    "c1"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "storm",
+    "water": {
+     "y": 0.55
+    },
+    "seabed": {
+     "y": 0.97,
+     "material": "seabed"
+    },
+    "transition": "fade",
+    "vehicles": [
+     {
+      "type": "cargo_ship",
+      "x": [
+       0.3,
+       0.55
+      ],
+      "y": 0.55,
+      "scale": 0.8,
+      "lights": true,
+      "wobble": 2,
+      "smoke": false
+     }
+    ],
+    "fx": [
+     {
+      "type": "rain"
+     },
+     {
+      "type": "waves",
+      "intensity": 0.9
+     }
+    ],
+    "callouts": [
+     {
+      "text": "NTSB FINAL REPORT",
+      "at": [
+       0.5,
+       0.32
+      ],
+      "side": "down",
+      "color": "#ffd23a",
+      "start": 1.2
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.4,
+      "y": 0.5,
+      "zoom": 1.6
+     },
+     "to": {
+      "x": 0.55,
+      "y": 0.48,
+      "zoom": 1.1
+     }
+    }
+   }
+  }
+ ],
+ "metadata": {
+  "youtube_title": "Why El Faro's Captain Didn't Turn Away From a Hurricane",
+  "hashtags": [
+   "#ElFaro",
+   "#Shipwreck",
+   "#TrueStory"
+  ]
+ }
+}

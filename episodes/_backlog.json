@@ -160,10 +160,12 @@
    "pillar": "sea",
    "angle": "A cargo ship sails into Hurricane Joaquin",
    "official_source": "NTSB MAR-17/01",
-   "parts": 2,
+   "parts": 1,
    "cross_section": "barco escorado en huracán, hundimiento",
-   "status": "pending",
-   "date": "2015-10-01"
+   "status": "used",
+   "date": "2015-10-01",
+   "episode": "episodes/2026-11-29-el-faro-01-en.json",
+   "style": "cutaway"
   },
   {
    "case": "MV Estonia",

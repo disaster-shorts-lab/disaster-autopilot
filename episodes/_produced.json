@@ -201,6 +201,17 @@
    "hook": "question",
    "status": "rendered",
    "note": "Producción automática de las 22:46 del 28-11-2026 para las 00:00. United 232 figuraba 'drafted' en el backlog pero ya estaba publicado (marcado 'used'). Elegido por el criterio de Luis (101 muertos, caso de EE. UU., causa sencilla: bombilla fundida + piloto automático desconectado sin que nadie lo viera) por encima de la rotación (tocaba coldwar). Estilo infografía (el anterior, Hyatt, fue cutaway). Fuentes: NTSB AAR-73-14 (vía FAA), FAA Lessons Learned, Wikipedia, CBS Miami. Muertos: 101 (Wikipedia/CBS; el NTSB cuenta 99 porque dos murieron más de 7 días después). Vista previa: 0 errores, 0 avisos; movimiento 53,7 % (propio 51,7 %, muertos 46,3 %, tramo quieto 1,23 s): PASA. Render (Actions, 28-11 ~22:56): QA OK, 63,9 s, alineación 0,989, movimiento 49,3 % (propio 47,7 %, muertos 50,7 %); aviso: tramo quieto 3,87 s (objetivo ≤3). Sin reintento."
+  },
+  {
+   "id": "2026-11-29-el-faro-01-en",
+   "case": "SS El Faro – Hurricane Joaquin (2015)",
+   "pillar": "sea",
+   "part": 1,
+   "parts": 1,
+   "style": "cutaway",
+   "hook": "contradiction",
+   "status": "queued",
+   "note": "Producción automática de las 17:46 del 29-11-2026 para las 19:00. Tocaba sea (el anterior fue air); El Faro elegido por el criterio de Luis (33 muertos, barco de EE. UU., causa sencilla: el capitán no evitó el huracán pese a los avisos de dos oficiales; informe NTSB MAR-17/01). Una parte (cabe en ~62 s). Estilo cutaway (el anterior, Eastern 401, fue infografía). Fuentes: NTSB (página de la investigación), gCaptain (resumen de la causa probable), AP/News4Jax, Wikipedia. Sin cifras de rendimiento disponibles (learn: 0 vídeos con datos). Vista previa: 0 errores, 0 avisos; movimiento PASA salvo 'cortes secos' (destellos del fondo de tormenta en la vista previa a baja resolución; en el render el control solo avisa)."
   }
  ],
  "series_pending": []
