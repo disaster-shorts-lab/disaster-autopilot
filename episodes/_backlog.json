@@ -313,8 +313,10 @@
    "official_source": "NTSB HAR-71/01",
    "parts": 1,
    "cross_section": "puente colgante, eslabón roto",
-   "status": "pending",
-   "date": "1967-12-15"
+   "status": "used",
+   "date": "1967-12-15",
+   "episode": "episodes/2026-11-29-silver-bridge-01-en.json",
+   "style": "infographic"
   },
   {
    "case": "Texas City refinery explosion",

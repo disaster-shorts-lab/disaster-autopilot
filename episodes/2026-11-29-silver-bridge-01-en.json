@@ -1,0 +1,1128 @@
+{
+ "episode_id": "2026-11-29-silver-bridge-01-en",
+ "title": "The Silver Bridge",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "land",
+ "music": "tension_v2",
+ "hook": {
+  "type": "number"
+ },
+ "loop": false,
+ "characters": [],
+ "sources": [
+  {
+   "id": "ntsb",
+   "title": "NTSB HAR-71/01 — Collapse of U.S. 35 Highway Bridge, Point Pleasant, West Virginia (report text)",
+   "url": "https://corpora.tika.apache.org/base/docs/govdocs1/435/435823.html"
+  },
+  {
+   "id": "wvdot",
+   "title": "West Virginia DOT — The Silver Bridge",
+   "url": "https://transportation.wv.gov/silver-bridge"
+  },
+  {
+   "id": "wvpb",
+   "title": "WVPB — The Silver Bridge collapses, killing 46, December 15, 1967",
+   "url": "https://wvpublic.org/story/radio/the-silver-bridge-collapses-killing-46-december-15-1967/"
+  },
+  {
+   "id": "wiki",
+   "title": "Silver Bridge — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Silver_Bridge"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "text": "The Silver Bridge collapsed at about 5 p.m. on December 15, 1967.",
+   "source_ids": [
+    "ntsb",
+    "wvdot"
+   ]
+  },
+  {
+   "id": "c2",
+   "text": "46 people died in the collapse; two were never found.",
+   "source_ids": [
+    "ntsb",
+    "wvpb",
+    "wiki"
+   ]
+  },
+  {
+   "id": "c3",
+   "text": "The crack in the failed eyebar was only about 0.1 inches (2.5 mm) deep when the link failed.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c4",
+   "text": "Writer John Keel linked the collapse to the Mothman sightings in Point Pleasant, in books later adapted into a 2002 film.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c5",
+   "text": "The bridge, opened in 1928, carried U.S. Route 35 over the Ohio River between Point Pleasant, West Virginia, and Ohio.",
+   "source_ids": [
+    "ntsb",
+    "wiki",
+    "wvdot"
+   ]
+  },
+  {
+   "id": "c6",
+   "text": "It was rush hour and the bridge was packed with cars.",
+   "source_ids": [
+    "wvpb",
+    "wiki"
+   ]
+  },
+  {
+   "id": "c7",
+   "text": "31 of the 37 vehicles on the bridge fell with it: 24 into the Ohio River and 7 onto the Ohio shore.",
+   "source_ids": [
+    "ntsb"
+   ]
+  },
+  {
+   "id": "c8",
+   "text": "It was an eyebar-chain suspension bridge; each chain link had just two eyebars in parallel, with little to no redundancy.",
+   "source_ids": [
+    "wiki",
+    "wvpb"
+   ]
+  },
+  {
+   "id": "c9",
+   "text": "Within about one minute the 700-foot center span, the two side spans and the towers had collapsed.",
+   "source_ids": [
+    "ntsb"
+   ]
+  },
+  {
+   "id": "c10",
+   "text": "The NTSB found the cause was a cleavage fracture in eyebar 330, from a flaw that grew over the 40-year life of the bridge through stress corrosion and corrosion fatigue.",
+   "source_ids": [
+    "ntsb"
+   ]
+  },
+  {
+   "id": "c11",
+   "text": "The flaw was inaccessible to visual inspection and could not have been detected without disassembling the eyebar joint.",
+   "source_ids": [
+    "ntsb"
+   ]
+  },
+  {
+   "id": "c12",
+   "text": "The collapse led to the first national bridge inspection program, in the Federal-Aid Highway Act of 1968.",
+   "source_ids": [
+    "wiki",
+    "wvpb"
+   ]
+  },
+  {
+   "id": "c13",
+   "text": "The vehicles plunged into the icy waters of the Ohio River.",
+   "source_ids": [
+    "wvpb"
+   ]
+  }
+ ],
+ "metadata": {
+  "youtube_title": "The Tiny Crack That Dropped a Whole Bridge Into the Ohio River",
+  "hashtags": [
+   "#SilverBridge",
+   "#BridgeCollapse",
+   "#TrueStory"
+  ]
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "Forty-six people die because of one crack, a tenth of an inch deep. And a famous legend blames a monster.",
+   "claim_ids": [
+    "c2",
+    "c3",
+    "c4"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "dark",
+    "tag": "1967",
+    "beats": [
+     {
+      "head": "46",
+      "hi": "DEAD",
+      "hi_tone": "red",
+      "flash": true,
+      "graphic": {
+       "type": "icons",
+       "icon": "person",
+       "n": 46,
+       "filled": 0,
+       "lost": 46
+      }
+     },
+     {
+      "on": "crack,",
+      "head": "ONE CRACK",
+      "hi": "0.1 INCH",
+      "graphic": {
+       "type": "lens",
+       "subject": "crack",
+       "label": "a tenth of an inch deep",
+       "tone": "red"
+      }
+     },
+     {
+      "on": "legend",
+      "head": "BLAMED ON",
+      "hi": "A MONSTER?",
+      "hi_tone": "red",
+      "pop": "?",
+      "graphic": {
+       "type": "cards",
+       "items": [
+        {
+         "label": "Legend",
+         "text": "Mothman"
+        }
+       ],
+       "question": "What really happened?"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "December fifteenth, nineteen sixty-seven. Point Pleasant, West Virginia. The Silver Bridge carries Route thirty-five over the Ohio River.",
+   "claim_ids": [
+    "c1",
+    "c5"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "navy",
+    "tag": "15 Dec 1967",
+    "transition": "whip",
+    "beats": [
+     {
+      "head": "DECEMBER 15",
+      "hi": "1967",
+      "graphic": {
+       "type": "globe",
+       "lon": -82.14,
+       "lat": 38.84,
+       "label": "Point Pleasant",
+       "zoom": 9,
+       "seconds": 3.2,
+       "highlight": [
+        "United States of America"
+       ]
+      }
+     },
+     {
+      "on": "Point",
+      "head": "POINT PLEASANT",
+      "hi": "WEST VIRGINIA",
+      "graphic": {
+       "type": "map",
+       "bbox": [
+        -85.5,
+        36.8,
+        -78.5,
+        41.8
+       ],
+       "labels": [
+        {
+         "lon": -80.6,
+         "lat": 38.7,
+         "text": "West Virginia"
+        },
+        {
+         "lon": -82.9,
+         "lat": 40.3,
+         "text": "Ohio"
+        },
+        {
+         "lon": -84.6,
+         "lat": 37.6,
+         "text": "Kentucky"
+        }
+       ],
+       "points": [
+        {
+         "lon": -82.14,
+         "lat": 38.84,
+         "label": "Point Pleasant",
+         "side": "right",
+         "pulse": true
+        }
+       ]
+      }
+     },
+     {
+      "on": "Silver",
+      "head": "THE SILVER",
+      "hi": "BRIDGE",
+      "sub": "Route 35 · opened 1928"
+     },
+     {
+      "on": "Ohio",
+      "head": "OVER THE",
+      "hi": "OHIO RIVER",
+      "hi_tone": "ice"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "It's rush hour, around five in the evening. The bridge is packed. Thirty-seven vehicles are on it.",
+   "claim_ids": [
+    "c1",
+    "c6",
+    "c7"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "dusk",
+    "water": {
+     "y": 0.66
+    },
+    "shapes": [
+     {
+      "material": "earth",
+      "points": [
+       [
+        0,
+        0.448
+       ],
+       [
+        0.14,
+        0.448
+       ],
+       [
+        0.17,
+        0.66
+       ],
+       [
+        0.2,
+        1
+       ],
+       [
+        0,
+        1
+       ]
+      ]
+     },
+     {
+      "material": "earth",
+      "points": [
+       [
+        1,
+        0.448
+       ],
+       [
+        0.86,
+        0.448
+       ],
+       [
+        0.83,
+        0.66
+       ],
+       [
+        0.8,
+        1
+       ],
+       [
+        1,
+        1
+       ]
+      ]
+     },
+     {
+      "material": "asphalt",
+      "points": [
+       [
+        0,
+        0.436
+       ],
+       [
+        0.14,
+        0.436
+       ],
+       [
+        0.14,
+        0.448
+       ],
+       [
+        0,
+        0.448
+       ]
+      ]
+     },
+     {
+      "material": "asphalt",
+      "points": [
+       [
+        0.86,
+        0.436
+       ],
+       [
+        1,
+        0.436
+       ],
+       [
+        1,
+        0.448
+       ],
+       [
+        0.86,
+        0.448
+       ]
+      ]
+     }
+    ],
+    "props": [
+     {
+      "type": "bridge_suspension",
+      "at": [
+       0.86,
+       0.44
+      ],
+      "to": [
+       0.14,
+       0.44
+      ],
+      "snap": false,
+      "under": true
+     }
+    ],
+    "vehicles": [
+     {
+      "type": "car",
+      "x": [
+       0.02,
+       0.95
+      ],
+      "y": 0.435,
+      "scale": 0.24,
+      "facing": "right",
+      "color": "#c0392b",
+      "when": [
+       0,
+       6
+      ]
+     },
+     {
+      "type": "car",
+      "x": [
+       0.98,
+       0.06
+      ],
+      "y": 0.435,
+      "scale": 0.24,
+      "facing": "left",
+      "color": "#2f6bff",
+      "when": [
+       0.3,
+       6.3
+      ]
+     },
+     {
+      "type": "truck",
+      "x": [
+       0.1,
+       0.7
+      ],
+      "y": 0.435,
+      "scale": 0.26,
+      "facing": "right",
+      "color": "#e8b21a",
+      "when": [
+       0,
+       6.5
+      ]
+     },
+     {
+      "type": "car",
+      "x": [
+       0.9,
+       0.3
+      ],
+      "y": 0.435,
+      "scale": 0.24,
+      "facing": "left",
+      "color": "#e8eaee",
+      "when": [
+       0.8,
+       6.5
+      ]
+     },
+     {
+      "type": "car",
+      "x": 0.45,
+      "y": 0.435,
+      "scale": 0.24,
+      "facing": "right",
+      "color": "#8e8c86"
+     },
+     {
+      "type": "car",
+      "x": 0.58,
+      "y": 0.435,
+      "scale": 0.24,
+      "facing": "left",
+      "color": "#2fb36b"
+     }
+    ],
+    "callouts": [
+     {
+      "text": "SILVER BRIDGE",
+      "at": [
+       0.5,
+       0.52
+      ],
+      "side": "down",
+      "color": "#ffd23a",
+      "start": 0.3,
+      "end": 2.6
+     },
+     {
+      "text": "OHIO RIVER",
+      "at": [
+       0.5,
+       0.72
+      ],
+      "side": "down",
+      "color": "#9fd8ff",
+      "start": 1.3,
+      "end": 3.4
+     },
+     {
+      "text": "37 VEHICLES",
+      "at": [
+       0.5,
+       0.39
+      ],
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 3.6
+     }
+    ],
+    "sounds": [
+     {
+      "type": "rumble",
+      "start": 0,
+      "gain": 0.4
+     }
+    ],
+    "camera": {
+     "auto": false,
+     "from": {
+      "x": 0.5,
+      "y": 0.5,
+      "zoom": 1.35
+     },
+     "to": {
+      "x": 0.5,
+      "y": 0.47,
+      "zoom": 1.7
+     }
+    },
+    "transition": "zoom"
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "The deck hangs from chains of steel eyebars. Each link is just two bars, side by side.",
+   "claim_ids": [
+    "c8"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "slate",
+    "tag": "Design",
+    "beats": [
+     {
+      "head": "HUNG FROM",
+      "hi": "STEEL CHAINS",
+      "graphic": {
+       "type": "icons",
+       "icon": "square",
+       "n": 12,
+       "filled": 12,
+       "tone": "ice",
+       "label": "eyebar chain links"
+      }
+     },
+     {
+      "on": "Each",
+      "head": "2 BARS",
+      "hi": "PER LINK",
+      "graphic": {
+       "type": "icons",
+       "icon": "square",
+       "n": 2,
+       "filled": 2,
+       "tone": "yellow",
+       "label": "no backup bar"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "Then one bar snaps. In about a minute, the towers and all three spans crash down.",
+   "claim_ids": [
+    "c9",
+    "c10"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "dusk",
+    "water": {
+     "y": 0.66
+    },
+    "shapes": [
+     {
+      "material": "earth",
+      "points": [
+       [
+        0,
+        0.448
+       ],
+       [
+        0.14,
+        0.448
+       ],
+       [
+        0.17,
+        0.66
+       ],
+       [
+        0.2,
+        1
+       ],
+       [
+        0,
+        1
+       ]
+      ]
+     },
+     {
+      "material": "earth",
+      "points": [
+       [
+        1,
+        0.448
+       ],
+       [
+        0.86,
+        0.448
+       ],
+       [
+        0.83,
+        0.66
+       ],
+       [
+        0.8,
+        1
+       ],
+       [
+        1,
+        1
+       ]
+      ]
+     },
+     {
+      "material": "asphalt",
+      "points": [
+       [
+        0,
+        0.436
+       ],
+       [
+        0.14,
+        0.436
+       ],
+       [
+        0.14,
+        0.448
+       ],
+       [
+        0,
+        0.448
+       ]
+      ]
+     },
+     {
+      "material": "asphalt",
+      "points": [
+       [
+        0.86,
+        0.436
+       ],
+       [
+        1,
+        0.436
+       ],
+       [
+        1,
+        0.448
+       ],
+       [
+        0.86,
+        0.448
+       ]
+      ]
+     }
+    ],
+    "props": [
+     {
+      "type": "bridge_suspension",
+      "at": [
+       0.86,
+       0.44
+      ],
+      "to": [
+       0.14,
+       0.44
+      ],
+      "snap": false,
+      "under": true,
+      "anim": {
+       "start": 1.6,
+       "end": 3.4,
+       "dy": 0.26,
+       "rotate": -5,
+       "ease": "in"
+      }
+     }
+    ],
+    "vehicles": [
+     {
+      "type": "car",
+      "x": 0.3,
+      "y": [
+       0.435,
+       0.7
+      ],
+      "scale": 0.24,
+      "facing": "right",
+      "color": "#c0392b",
+      "when": [
+       1.6,
+       3.5
+      ],
+      "ease": "in"
+     },
+     {
+      "type": "truck",
+      "x": 0.48,
+      "y": [
+       0.435,
+       0.7
+      ],
+      "when": [
+       1.6,
+       3.6
+      ],
+      "ease": "in",
+      "scale": 0.26,
+      "facing": "right",
+      "color": "#e8b21a"
+     },
+     {
+      "type": "car",
+      "x": 0.64,
+      "y": [
+       0.435,
+       0.7
+      ],
+      "scale": 0.24,
+      "facing": "left",
+      "color": "#2f6bff",
+      "when": [
+       1.6,
+       3.5
+      ],
+      "ease": "in"
+     },
+     {
+      "type": "car",
+      "x": 0.77,
+      "y": [
+       0.435,
+       0.69
+      ],
+      "scale": 0.24,
+      "facing": "left",
+      "color": "#e8eaee",
+      "when": [
+       1.7,
+       3.6
+      ],
+      "ease": "in"
+     }
+    ],
+    "fx": [
+     {
+      "type": "shake",
+      "start": 1.6,
+      "end": 3.2
+     },
+     {
+      "type": "splash",
+      "at": [
+       0.3,
+       0.66
+      ],
+      "start": 3.2
+     },
+     {
+      "type": "splash",
+      "at": [
+       0.5,
+       0.66
+      ],
+      "start": 3.3
+     },
+     {
+      "type": "splash",
+      "at": [
+       0.68,
+       0.66
+      ],
+      "start": 3.4
+     },
+     {
+      "type": "dust",
+      "at": [
+       0.5,
+       0.62
+      ],
+      "start": 3.3
+     },
+     {
+      "type": "waves",
+      "intensity": 0.7,
+      "start": 3.3
+     }
+    ],
+    "callouts": [
+     {
+      "text": "EYEBAR 330",
+      "at": [
+       0.74,
+       0.42
+      ],
+      "side": "up",
+      "color": "#ff3b30",
+      "start": 0.4,
+      "end": 1.6
+     }
+    ],
+    "sounds": [
+     {
+      "type": "metal_creak",
+      "start": 0.3,
+      "end": 1.5
+     },
+     {
+      "type": "metal_tear",
+      "start": 1.5
+     },
+     {
+      "type": "rumble",
+      "start": 1.7,
+      "end": 3.6
+     },
+     {
+      "type": "splash",
+      "start": 3.2
+     }
+    ],
+    "camera": {
+     "auto": false,
+     "from": {
+      "x": 0.5,
+      "y": 0.48,
+      "zoom": 1.45
+     },
+     "to": {
+      "x": 0.5,
+      "y": 0.55,
+      "zoom": 1.6
+     }
+    },
+    "transition": "flash"
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "Thirty-one vehicles fall, most into the icy river. Forty-six people die. Two are never found.",
+   "claim_ids": [
+    "c7",
+    "c13",
+    "c2"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "navy",
+    "tag": "Ohio River",
+    "beats": [
+     {
+      "head": "31 OF 37",
+      "hi": "VEHICLES FALL",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "icons",
+       "icon": "car",
+       "n": 37,
+       "filled": 6,
+       "lost": 31
+      }
+     },
+     {
+      "on": "Forty-six",
+      "head": "46",
+      "hi": "DEAD",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "icons",
+       "icon": "person",
+       "n": 46,
+       "filled": 0,
+       "lost": 46
+      }
+     },
+     {
+      "on": "Two",
+      "head": "2 NEVER",
+      "hi": "FOUND",
+      "hi_tone": "white",
+      "sub": "In memory of the 46"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "So what brought it down? A writer later ties it to Mothman sightings in town. Investigators find something much smaller.",
+   "claim_ids": [
+    "c4",
+    "c10"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "dark",
+    "tag": "Why?",
+    "transition": "whip",
+    "beats": [
+     {
+      "head": "WHAT BROUGHT",
+      "hi": "IT DOWN?",
+      "hi_tone": "white",
+      "pop": "?"
+     },
+     {
+      "on": "writer",
+      "head": "THE LEGEND",
+      "graphic": {
+       "type": "versus",
+       "a_label": "The legend",
+       "a": "MOTHMAN",
+       "b_label": "The NTSB",
+       "b": "A CRACK",
+       "b_tone": "yellow"
+      }
+     },
+     {
+      "on": "Investigators",
+      "head": "THE NTSB",
+      "hi": "FINDS...",
+      "graphic": {
+       "type": "versus",
+       "a_label": "The legend",
+       "a": "MOTHMAN",
+       "b_label": "The NTSB",
+       "b": "A CRACK",
+       "b_tone": "yellow",
+       "reveal": true
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "A crack in eyebar three thirty, about a tenth of an inch deep. Rust and stress grow it for forty years.",
+   "claim_ids": [
+    "c3",
+    "c10"
+   ],
+   "reveal": true,
+   "visual": {
+    "kind": "info",
+    "bg": "slate",
+    "tag": "Eyebar 330",
+    "beats": [
+     {
+      "head": "EYEBAR",
+      "hi": "330",
+      "graphic": {
+       "type": "lens",
+       "subject": "crack",
+       "label": "eyebar 330",
+       "tone": "red"
+      }
+     },
+     {
+      "on": "about",
+      "head": "0.1 INCH",
+      "hi": "DEEP",
+      "hi_tone": "red"
+     },
+     {
+      "on": "Rust",
+      "head": "RUST + STRESS",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "timeline",
+       "items": [
+        {
+         "date": "1928",
+         "label": "bridge opens"
+        }
+       ]
+      }
+     },
+     {
+      "on": "forty",
+      "head": "40 YEARS",
+      "hi": "GROWING",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "timeline",
+       "items": [
+        {
+         "date": "1928",
+         "label": "bridge opens"
+        },
+        {
+         "date": "1967",
+         "label": "eyebar 330 snaps",
+         "tone": "red"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "s9",
+   "narration": "It hides inside the joint. No inspector could see it without taking the joint apart.",
+   "claim_ids": [
+    "c11"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "dark",
+    "tag": "Hidden",
+    "beats": [
+     {
+      "head": "HIDDEN",
+      "hi": "INSIDE THE JOINT",
+      "graphic": {
+       "type": "lens",
+       "subject": "text",
+       "text": "JOINT C13N",
+       "label": "out of sight",
+       "tone": "yellow"
+      }
+     },
+     {
+      "on": "inspector",
+      "head": "IMPOSSIBLE",
+      "hi": "TO SEE",
+      "hi_tone": "red",
+      "sub": "without taking it apart",
+      "graphic": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "s10",
+   "narration": "With two bars per link, one break drops everything. This collapse creates America's first national bridge inspection program.",
+   "claim_ids": [
+    "c8",
+    "c12"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "navy",
+    "tag": "Today",
+    "transition": "slide",
+    "beats": [
+     {
+      "head": "ONE BREAK",
+      "hi": "DROPS IT ALL",
+      "hi_tone": "red",
+      "shake": true,
+      "graphic": {
+       "type": "icons",
+       "icon": "square",
+       "n": 2,
+       "filled": 1,
+       "lost": 1,
+       "tone": "yellow",
+       "label": "2 bars per link"
+      }
+     },
+     {
+      "on": "collapse",
+      "head": "FIRST NATIONAL",
+      "hi": "INSPECTIONS",
+      "graphic": {
+       "type": "timeline",
+       "items": [
+        {
+         "date": "1967",
+         "label": "Silver Bridge falls",
+         "tone": "red"
+        },
+        {
+         "date": "1968",
+         "label": "national bridge inspections"
+        }
+       ]
+      }
+     },
+     {
+      "on": "bridge",
+      "head": "BECAUSE OF",
+      "hi": "ONE CRACK",
+      "graphic": {
+       "type": "lens",
+       "subject": "crack",
+       "label": "0.1 inch",
+       "tone": "red"
+      }
+     }
+    ]
+   }
+  }
+ ]
+}
