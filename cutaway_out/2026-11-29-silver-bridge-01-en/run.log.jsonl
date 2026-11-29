@@ -1,0 +1,11 @@
+{"ts": "2026-11-29T21:57:45", "event": "episode_valid", "episode": "2026-11-29-silver-bridge-01-en", "scenes": 10, "words": 177}
+{"ts": "2026-11-29T21:57:46", "event": "voice_models_available", "models": ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]}
+{"ts": "2026-11-29T21:58:04", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-11-29T21:58:04", "event": "voice_paced", "raw_s": 67.7, "tight_s": 67.66, "tempo": 1.147, "wps": 3.0}
+{"ts": "2026-11-29T21:58:20", "event": "subtitles_forced", "match": 1.0, "words": 177}
+{"ts": "2026-11-29T21:58:20", "event": "voice_acted", "duration_s": 59.84}
+{"ts": "2026-11-29T21:58:20", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-11-29T21:58:20", "event": "timeline", "method": "forced", "duration_s": 61.0, "cuts": [7.97, 14.4, 19.27, 24.13, 29.7, 35.27, 42.47, 49.57, 53.57]}
+{"ts": "2026-11-29T21:58:22", "event": "sfx_done"}
+{"ts": "2026-11-29T22:02:20", "event": "render_done", "seconds": 238.7}
+{"ts": "2026-11-29T22:03:30", "event": "qa", "passed": true, "problems": [], "warnings": ["movimiento: fotogramas con movimiento % = 40.1 (objetivo >= 45)", "movimiento: movimiento propio (no cámara) % = 39.9 (objetivo >= 42)", "movimiento: fotogramas muertos % = 59.9 (objetivo <= 55)"], "motion": {"any_moving_pct": 40.1, "local_moving_pct": 39.9, "dead_pct": 59.9, "longest_dead_s": 2.77, "moving_area_pct": 4.7, "composition_change_s": 3.81, "hard_cuts": 0}, "duration_s": 61.0, "lufs": -14.1, "size_mb": 11.8}

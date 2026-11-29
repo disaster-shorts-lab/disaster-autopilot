@@ -1,0 +1,216 @@
+{
+  "episode_id": "2026-11-29-silver-bridge-01-en",
+  "title": "The Silver Bridge",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 1.0,
+  "duration_s": 61.0,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 7.97
+    },
+    {
+      "id": "s2",
+      "start_s": 7.97,
+      "seconds": 6.43
+    },
+    {
+      "id": "s3",
+      "start_s": 14.4,
+      "seconds": 4.87
+    },
+    {
+      "id": "s4",
+      "start_s": 19.27,
+      "seconds": 4.87
+    },
+    {
+      "id": "s5",
+      "start_s": 24.13,
+      "seconds": 5.57
+    },
+    {
+      "id": "s6",
+      "start_s": 29.7,
+      "seconds": 5.57
+    },
+    {
+      "id": "s7",
+      "start_s": 35.27,
+      "seconds": 7.2
+    },
+    {
+      "id": "s8",
+      "start_s": 42.47,
+      "seconds": 7.1
+    },
+    {
+      "id": "s9",
+      "start_s": 49.57,
+      "seconds": 4.0
+    },
+    {
+      "id": "s10",
+      "start_s": 53.57,
+      "seconds": 7.43
+    }
+  ],
+  "sources": [
+    {
+      "id": "ntsb",
+      "title": "NTSB HAR-71/01 — Collapse of U.S. 35 Highway Bridge, Point Pleasant, West Virginia (report text)",
+      "url": "https://corpora.tika.apache.org/base/docs/govdocs1/435/435823.html"
+    },
+    {
+      "id": "wvdot",
+      "title": "West Virginia DOT — The Silver Bridge",
+      "url": "https://transportation.wv.gov/silver-bridge"
+    },
+    {
+      "id": "wvpb",
+      "title": "WVPB — The Silver Bridge collapses, killing 46, December 15, 1967",
+      "url": "https://wvpublic.org/story/radio/the-silver-bridge-collapses-killing-46-december-15-1967/"
+    },
+    {
+      "id": "wiki",
+      "title": "Silver Bridge — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Silver_Bridge"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "text": "The Silver Bridge collapsed at about 5 p.m. on December 15, 1967.",
+      "source_ids": [
+        "ntsb",
+        "wvdot"
+      ]
+    },
+    {
+      "id": "c2",
+      "text": "46 people died in the collapse; two were never found.",
+      "source_ids": [
+        "ntsb",
+        "wvpb",
+        "wiki"
+      ]
+    },
+    {
+      "id": "c3",
+      "text": "The crack in the failed eyebar was only about 0.1 inches (2.5 mm) deep when the link failed.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c4",
+      "text": "Writer John Keel linked the collapse to the Mothman sightings in Point Pleasant, in books later adapted into a 2002 film.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c5",
+      "text": "The bridge, opened in 1928, carried U.S. Route 35 over the Ohio River between Point Pleasant, West Virginia, and Ohio.",
+      "source_ids": [
+        "ntsb",
+        "wiki",
+        "wvdot"
+      ]
+    },
+    {
+      "id": "c6",
+      "text": "It was rush hour and the bridge was packed with cars.",
+      "source_ids": [
+        "wvpb",
+        "wiki"
+      ]
+    },
+    {
+      "id": "c7",
+      "text": "31 of the 37 vehicles on the bridge fell with it: 24 into the Ohio River and 7 onto the Ohio shore.",
+      "source_ids": [
+        "ntsb"
+      ]
+    },
+    {
+      "id": "c8",
+      "text": "It was an eyebar-chain suspension bridge; each chain link had just two eyebars in parallel, with little to no redundancy.",
+      "source_ids": [
+        "wiki",
+        "wvpb"
+      ]
+    },
+    {
+      "id": "c9",
+      "text": "Within about one minute the 700-foot center span, the two side spans and the towers had collapsed.",
+      "source_ids": [
+        "ntsb"
+      ]
+    },
+    {
+      "id": "c10",
+      "text": "The NTSB found the cause was a cleavage fracture in eyebar 330, from a flaw that grew over the 40-year life of the bridge through stress corrosion and corrosion fatigue.",
+      "source_ids": [
+        "ntsb"
+      ]
+    },
+    {
+      "id": "c11",
+      "text": "The flaw was inaccessible to visual inspection and could not have been detected without disassembling the eyebar joint.",
+      "source_ids": [
+        "ntsb"
+      ]
+    },
+    {
+      "id": "c12",
+      "text": "The collapse led to the first national bridge inspection program, in the Federal-Aid Highway Act of 1968.",
+      "source_ids": [
+        "wiki",
+        "wvpb"
+      ]
+    },
+    {
+      "id": "c13",
+      "text": "The vehicles plunged into the icy waters of the Ohio River.",
+      "source_ids": [
+        "wvpb"
+      ]
+    }
+  ],
+  "metadata": {
+    "youtube_title": "The Tiny Crack That Dropped a Whole Bridge Into the Ohio River",
+    "hashtags": [
+      "#SilverBridge",
+      "#BridgeCollapse",
+      "#TrueStory"
+    ]
+  },
+  "synthetic_media": true,
+  "cover_s": 2.5,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [
+      "movimiento: fotogramas con movimiento % = 40.1 (objetivo >= 45)",
+      "movimiento: movimiento propio (no cámara) % = 39.9 (objetivo >= 42)",
+      "movimiento: fotogramas muertos % = 59.9 (objetivo <= 55)"
+    ],
+    "motion": {
+      "any_moving_pct": 40.1,
+      "local_moving_pct": 39.9,
+      "dead_pct": 59.9,
+      "longest_dead_s": 2.77,
+      "moving_area_pct": 4.7,
+      "composition_change_s": 3.81,
+      "hard_cuts": 0
+    },
+    "duration_s": 61.0,
+    "lufs": -14.1,
+    "size_mb": 11.8
+  }
+}
