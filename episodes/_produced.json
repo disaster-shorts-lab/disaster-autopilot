@@ -221,13 +221,19 @@
    "parts": 1,
    "style": "infographic",
    "hook": "number",
-   "status": "scheduled",
-   "note": "Producción automática de las 22:46 del 29-11-2026 para las 00:00. Tocaba land (el anterior fue sea); Silver Bridge elegido por el criterio de Luis (46 muertos, puente de EE. UU., causa sencilla: una grieta de ~2,5 mm en la barra 330 por corrosión bajo tensión; mito de Mothman frente a causa real). Una parte. Infografía (el anterior, El Faro, fue cutaway). Fuentes: NTSB HAR-71/01 (texto del informe), WVDOT, WVPB, Wikipedia. Sin cifras de rendimiento (learn: 0 vídeos con datos). Vista previa: 0 errores, 0 avisos; movimiento PASA (48,7 %, muertos 51,3 %, quieto 1,2 s). Render (Actions, 29-11 ~22:56): QA OK, 61,0 s, alineación forzada 1,0; avisos de movimiento: 40,1 % (objetivo ≥45), muertos 59,9 % (≤55), tramo quieto 2,77 s. Sin reintento (el QA pasó). No salió a las 00:00 (Luis no respondió a tiempo). El 30-11 Luis pidió programarlo como primer vídeo del día: enviado a Buffer a las 17:06 (mode later, 113 min) para el 30-11 a las 19:00 de Madrid; Buffer confirma 'scheduled' en Instagram, TikTok y YouTube (dueAt 18:00:20 UTC).",
+   "status": "published",
+   "note": "Producción automática de las 22:46 del 29-11-2026 para las 00:00. Tocaba land (el anterior fue sea); Silver Bridge elegido por el criterio de Luis (46 muertos, puente de EE. UU., causa sencilla: una grieta de ~2,5 mm en la barra 330 por corrosión bajo tensión; mito de Mothman frente a causa real). Una parte. Infografía (el anterior, El Faro, fue cutaway). Fuentes: NTSB HAR-71/01 (texto del informe), WVDOT, WVPB, Wikipedia. Sin cifras de rendimiento (learn: 0 vídeos con datos). Vista previa: 0 errores, 0 avisos; movimiento PASA (48,7 %, muertos 51,3 %, quieto 1,2 s). Render (Actions, 29-11 ~22:56): QA OK, 61,0 s, alineación forzada 1,0; avisos de movimiento: 40,1 % (objetivo ≥45), muertos 59,9 % (≤55), tramo quieto 2,77 s. Sin reintento (el QA pasó). No salió a las 00:00 (Luis no respondió a tiempo). El 30-11 Luis pidió programarlo como primer vídeo del día: enviado a Buffer a las 17:06 (mode later, 113 min) para el 30-11 a las 19:00 de Madrid; Buffer confirma 'scheduled' en Instagram, TikTok y YouTube (dueAt 18:00:20 UTC). Publicado (Buffer 'sent'): YouTube 19:08, TikTok 19:10, Instagram 19:12 (Madrid).",
    "scheduled_for": "2026-11-30T19:00+01:00",
    "buffer_posts": {
     "instagram": "6b0d9f3bacb67564556a56ae",
     "tiktok": "6b0d9f3c6a523798124ce94d",
     "youtube": "6b0d9f3c8e6e9bdb41ed4b64"
+   },
+   "published_at": "2026-11-30T19:08+01:00",
+   "links": {
+    "youtube": "https://www.youtube.com/watch?v=8hGeyrdzKdk",
+    "tiktok": "https://tiktok.com/@mayday.atlas/video/7714028171812687143",
+    "instagram": "https://www.instagram.com/reel/DgYBGdZByFT/"
    }
   },
   {
