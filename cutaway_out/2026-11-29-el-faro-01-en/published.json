@@ -1,0 +1,20 @@
+{
+  "episode_id": "2026-11-29-el-faro-01-en",
+  "mode": "now",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "post_id": "6b0e00ec28d82d57f69a60cb"
+    },
+    "tiktok": {
+      "ok": true,
+      "post_id": "6b0e00f656eae3eece4ad640"
+    },
+    "youtube": {
+      "ok": true,
+      "post_id": "6b0e0101cc1c975dc367207e"
+    }
+  },
+  "due_at": null,
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1796079849/mayday/episodes/2026-11-29-el-faro-01-en/eb45f06bf01aeb0b1c86.mp4"
+}
