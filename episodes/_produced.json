@@ -210,8 +210,14 @@
    "parts": 1,
    "style": "cutaway",
    "hook": "contradiction",
-   "status": "rendered",
-   "note": "Producción automática de las 17:46 del 29-11-2026 para las 19:00. Tocaba sea (el anterior fue air); El Faro elegido por el criterio de Luis (33 muertos, barco de EE. UU., causa sencilla: el capitán no evitó el huracán pese a los avisos de dos oficiales; informe NTSB MAR-17/01). Una parte (cabe en ~62 s). Estilo cutaway (el anterior, Eastern 401, fue infografía). Fuentes: NTSB (página de la investigación), gCaptain (resumen de la causa probable), AP/News4Jax, Wikipedia. Sin cifras de rendimiento disponibles (learn: 0 vídeos con datos). Vista previa: 0 errores, 0 avisos; movimiento PASA salvo 'cortes secos' (destellos del fondo de tormenta en la vista previa a baja resolución; en el render el control solo avisa). Render (Actions, 29-11 ~18:14): QA OK, 64,1 s, alineación forzada 0,989, movimiento 99,8 % (propio 96,7 %, muertos 0,2 %, tramo quieto 0,03 s); aviso: cortes secos 5 (objetivo ≤2). Sin reintento. Detalles menores vistos en la hoja: en el plano final la cámara deja el barco abajo; la etiqueta 'ABANDON SHIP 7:29' roza el borde derecho un instante. 30-11-2026: Luis pide quitar los monigotes (en la borda se veían mal y no se movían con el barco): fuera los actores de s1 y s6, nuevo render pedido por Luis. Render 2 (30-11 ~14:40): QA OK, 64,1 s, alineación 0,995, movimiento 99,8 %; aviso: cortes secos 7."
+   "status": "published",
+   "note": "Producción automática de las 17:46 del 29-11-2026 para las 19:00. Tocaba sea (el anterior fue air); El Faro elegido por el criterio de Luis (33 muertos, barco de EE. UU., causa sencilla: el capitán no evitó el huracán pese a los avisos de dos oficiales; informe NTSB MAR-17/01). Una parte (cabe en ~62 s). Estilo cutaway (el anterior, Eastern 401, fue infografía). Fuentes: NTSB (página de la investigación), gCaptain (resumen de la causa probable), AP/News4Jax, Wikipedia. Sin cifras de rendimiento disponibles (learn: 0 vídeos con datos). Vista previa: 0 errores, 0 avisos; movimiento PASA salvo 'cortes secos' (destellos del fondo de tormenta en la vista previa a baja resolución; en el render el control solo avisa). Render (Actions, 29-11 ~18:14): QA OK, 64,1 s, alineación forzada 0,989, movimiento 99,8 % (propio 96,7 %, muertos 0,2 %, tramo quieto 0,03 s); aviso: cortes secos 5 (objetivo ≤2). Sin reintento. Detalles menores vistos en la hoja: en el plano final la cámara deja el barco abajo; la etiqueta 'ABANDON SHIP 7:29' roza el borde derecho un instante. 30-11-2026: Luis pide quitar los monigotes (en la borda se veían mal y no se movían con el barco): fuera los actores de s1 y s6, nuevo render pedido por Luis. Render 2 (30-11 ~14:40): QA OK, 64,1 s, alineación 0,995, movimiento 99,8 %; aviso: cortes secos 7. Publicado por orden de Luis («sube el siguiente vídeo ya», 1-12 00:03), mode now: YouTube 00:04, Instagram 00:05, TikTok 00:06 (Buffer 'sent').",
+   "published_at": "2026-12-01T00:05+01:00",
+   "links": {
+    "youtube": "https://www.youtube.com/shorts/BULmsu-KM1o",
+    "tiktok": "https://tiktok.com/@mayday.atlas/video/7714104312854531361",
+    "instagram": "https://www.instagram.com/reel/DgYixyHxI0Q/"
+   }
   },
   {
    "id": "2026-11-29-silver-bridge-01-en",
