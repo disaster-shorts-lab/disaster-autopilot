@@ -15,6 +15,26 @@ Responde a Luis en español. Proyecto: Shorts verticales en inglés sobre desast
   Valorar estos cuatro criterios por encima de la rotación de pilares al elegir caso (la rotación decide solo entre casos parecidos).
 - Duración: mejor 50–60 s; por encima de 70 s la retención cae.
 
+## Análisis de rendimiento (norma de Luis, 30-11-2026: contar SIEMPRE con ellos al pensar los siguientes vídeos)
+- Antes de elegir caso, estilo y gancho, leer el último análisis (esta sección) y `episodes/_performance.json`. Para refrescar cifras:
+  lanzar `buffer-post-metrics.yml` (solo lectura) y leer la tabla en el log del job (el artefacto no se descarga desde la nube);
+  guardarlas en `_performance.json` y pasar `python -m cutaway.engine.learn`. Cada análisis nuevo se añade aquí con su fecha.
+- **Análisis 30-11-2026** (13 vídeos, 2–5 días de vida, cifras de Buffer; tendencias, no conclusiones firmes):
+  - Ranking total (YT+IG+TT): Deepwater Horizon 3.020 · Tham Luang 2/3 2.647 · Hyatt 1.871 · Aloha 243 1.851 · mineros de Chile 1.552 ·
+    I-35W 1.509 · Tenerife 1.368 · United 232 489 · Tham Luang 3/3 445 · AF447 429 · Titanic 244 · Tham Luang 1/3 202.
+  - YouTube (red principal): **corte transversal ≫ infografía** (los 5 cutaway con datos >1.000 vistas, media ~1.200; infografías 128 y 267).
+  - Instagram: los dos estilos parecidos (~630 vs ~710 de media); Tenerife (infografía) tiene la mejor retención del canal (51 %).
+  - Temas que funcionan: desastres famosos en EE. UU. con un hecho físico espectacular y gente dentro (explosión, techo arrancado,
+    derrumbe) y rescates (Tham Luang 2, Chile). Peor: aviación contada por la causa técnica (United 232, AF447) y temas archiconocidos sin ángulo nuevo (Titanic).
+  - Ganchos: mejor `ending_first` (Deepwater) y `contradiction` (Hyatt en YT, Tenerife en IG); `number` peor (AF447, I-35W). Hyatt retuvo solo 13 % en IG.
+  - Duración: los de >70 s (United, I-35W, Tenerife) flojean en YouTube → 55–62 s.
+  - TikTok no despega: los 7 primeros vídeos 0–4 vistas (probablemente no distribuidos); después ~270–340 (mínimo del algoritmo) y solo 4–5 s
+    de visionado medio → el primer fotograma y los 2 primeros segundos deben mostrar ya el desastre ocurriendo.
+  - Decisiones: ~2 de cada 3 vídeos en corte transversal; infografía solo para un dato brutal o causa que se cuenta mejor con mapas (tipo Tenerife).
+    Priorizar EE. UU. + muchas víctimas + hecho físico visible + personas atrapadas o rescatadas; menos aviación técnica salvo casos muy famosos.
+  - Datos que faltan: vidIQ conectado a otra cuenta (no Mayday Atlas) y sin créditos → sin retención de YouTube; sin cifras de YT de Tenerife,
+    Titanic, Tham Luang 1 y 3; Damascus Titan sin cifras en ninguna red; AF447 dio error en YouTube.
+
 ## Horario (norma de Luis, 26-11-2026): público de EE. UU.
 - Publicación a las **19:00** y a las **00:00** de Madrid (1 PM y 6 PM en la costa este). Producciones automáticas a las 17:46 y 22:46;
   al decir Luis «publica», el vídeo se programa en Buffer (mode `later`) para su hora. Del 14 al 28-3-2027 todo una hora antes.
