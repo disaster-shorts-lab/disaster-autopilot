@@ -75,6 +75,12 @@ def make_assets(d: Path, captions: str = "bottom", seed: int = 11) -> dict:
     return {"dir": d}
 
 
+def _duration(src: Path) -> float:
+    out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=nw=1:nk=1", str(src)],
+                         capture_output=True, text=True, check=True).stdout.strip()
+    return float(out)
+
+
 def apply(src: Path, dest: Path, captions: str = "bottom") -> Path:
     with tempfile.TemporaryDirectory() as td:
         d = Path(td)
@@ -92,9 +98,9 @@ def apply(src: Path, dest: Path, captions: str = "bottom") -> Path:
                "-stream_loop", "-1", "-framerate", str(BOIL_FPS), "-i", str(d / "y%02d.png"),
                "-loop", "1", "-i", str(d / "hatch.png"),
                "-loop", "1", "-i", str(d / "paper.png"),
-               "-filter_complex", graph, "-map", "[v]", "-map", "0:a?", "-shortest",
+               "-filter_complex", graph, "-map", "[v]", "-map", "0:a?", "-shortest", "-t", f"{_duration(src):.3f}",
                "-r", "30", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "copy", str(dest)]
-        subprocess.run(cmd, check=True)
+        subprocess.run(cmd, check=True, timeout=1200)   # nunca colgar el render (30-11-2026: sin -t se colgó 68 min)
     return dest
 
 
