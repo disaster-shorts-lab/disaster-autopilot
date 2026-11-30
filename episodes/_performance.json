@@ -8,13 +8,58 @@
     "instagram": "https://www.instagram.com/reel/DgKJYbVhT6Q/",
     "tiktok": "https://tiktok.com/@mayday.atlas/video/7712029698745797927"
    },
-   "stats": {}
+   "stats": {
+    "instagram": {
+     "views": 200,
+     "likes": 2,
+     "comments": 0,
+     "measured_at": "2026-11-30",
+     "source": "buffer",
+     "shares": 0,
+     "avg_view_pct": 18.9
+    },
+    "tiktok": {
+     "views": 2,
+     "likes": 2,
+     "comments": 0,
+     "measured_at": "2026-11-30",
+     "source": "buffer",
+     "shares": 0,
+     "avg_view_pct": 0.8
+    }
+   }
   },
   {
    "id": "2026-11-25-aloha-243-01-en",
    "published_at": null,
    "links": {},
-   "stats": {}
+   "stats": {
+    "instagram": {
+     "views": 483,
+     "likes": 3,
+     "comments": 0,
+     "measured_at": "2026-11-30",
+     "source": "buffer",
+     "shares": 0,
+     "avg_view_pct": 34.2
+    },
+    "tiktok": {
+     "views": 4,
+     "likes": 2,
+     "comments": 0,
+     "measured_at": "2026-11-30",
+     "source": "buffer",
+     "shares": 0,
+     "avg_view_pct": 3.7
+    },
+    "youtube": {
+     "views": 1364,
+     "likes": 21,
+     "comments": 1,
+     "measured_at": "2026-11-30",
+     "source": "buffer"
+    }
+   }
   },
   {
    "id": "2026-11-25-tham-luang-cave-02-en",
@@ -24,7 +69,33 @@
     "tiktok": "https://tiktok.com/@mayday.atlas/video/7712028210350935335",
     "youtube": "https://www.youtube.com/shorts/x8vGnLlMqzs"
    },
-   "stats": {}
+   "stats": {
+    "instagram": {
+     "views": 1357,
+     "likes": 23,
+     "comments": 0,
+     "measured_at": "2026-11-30",
+     "source": "buffer",
+     "shares": 0,
+     "avg_view_pct": 36.5
+    },
+    "tiktok": {
+     "views": 3,
+     "likes": 2,
+     "comments": 0,
+     "measured_at": "2026-11-30",
+     "source": "buffer",
+     "shares": 0,
+     "avg_view_pct": 1.0
+    },
+    "youtube": {
+     "views": 1287,
+     "likes": 11,
+     "comments": 0,
+     "measured_at": "2026-11-30",
+     "source": "buffer"
+    }
+   }
   },
   {
    "id": "2026-11-25-tham-luang-cave-03-en",
@@ -33,13 +104,51 @@
     "instagram": "https://www.instagram.com/reel/DgKd-kbhvcQ/",
     "tiktok": "https://tiktok.com/@mayday.atlas/video/7712075960056679713"
    },
-   "stats": {}
+   "stats": {
+    "instagram": {
+     "views": 443,
+     "likes": 10,
+     "comments": 0,
+     "measured_at": "2026-11-30",
+     "source": "buffer",
+     "shares": 0,
+     "avg_view_pct": 33.9
+    },
+    "tiktok": {
+     "views": 2,
+     "likes": 2,
+     "comments": 0,
+     "measured_at": "2026-11-30",
+     "source": "buffer",
+     "shares": 0,
+     "avg_view_pct": 1.8
+    }
+   }
   },
   {
    "id": "2026-11-25-titanic-01-en",
    "published_at": null,
    "links": {},
-   "stats": {}
+   "stats": {
+    "instagram": {
+     "views": 242,
+     "likes": 1,
+     "comments": 0,
+     "measured_at": "2026-11-30",
+     "source": "buffer",
+     "shares": 0,
+     "avg_view_pct": 30.8
+    },
+    "tiktok": {
+     "views": 2,
+     "likes": 2,
+     "comments": 0,
+     "measured_at": "2026-11-30",
+     "source": "buffer",
+     "shares": 0,
+     "avg_view_pct": 1.6
+    }
+   }
   },
   {
    "id": "2026-11-26-united-232-01-en",
@@ -49,7 +158,33 @@
     "tiktok": "https://tiktok.com/@mayday.atlas/video/7712253405611265319",
     "instagram": "https://www.instagram.com/reel/DgLsuiziqQ5/"
    },
-   "stats": {}
+   "stats": {
+    "instagram": {
+     "views": 359,
+     "likes": 7,
+     "comments": 0,
+     "measured_at": "2026-11-30",
+     "source": "buffer",
+     "shares": 0,
+     "avg_view_pct": 31.6
+    },
+    "tiktok": {
+     "views": 2,
+     "likes": 2,
+     "comments": 0,
+     "measured_at": "2026-11-30",
+     "source": "buffer",
+     "shares": 0,
+     "avg_view_pct": 1.3
+    },
+    "youtube": {
+     "views": 128,
+     "likes": 4,
+     "comments": 0,
+     "measured_at": "2026-11-30",
+     "source": "buffer"
+    }
+   }
   },
   {
    "id": "2026-11-26-chile-miners-01-en",
@@ -59,7 +194,33 @@
     "tiktok": "https://tiktok.com/@mayday.atlas/video/7712541295541095713",
     "youtube": "https://www.youtube.com/shorts/yol80siftX4"
    },
-   "stats": {}
+   "stats": {
+    "instagram": {
+     "views": 316,
+     "likes": 6,
+     "comments": 0,
+     "measured_at": "2026-11-30",
+     "source": "buffer",
+     "shares": 0,
+     "avg_view_pct": 34.5
+    },
+    "tiktok": {
+     "views": 0,
+     "likes": 1,
+     "comments": 0,
+     "measured_at": "2026-11-30",
+     "source": "buffer",
+     "shares": 0,
+     "avg_view_pct": 2.3
+    },
+    "youtube": {
+     "views": 1236,
+     "likes": 34,
+     "comments": 3,
+     "measured_at": "2026-11-30",
+     "source": "buffer"
+    }
+   }
   },
   {
    "id": "2026-11-26-tenerife-01-en",
@@ -68,7 +229,26 @@
     "instagram": "https://www.instagram.com/reel/DgOPC8Jtt_K/",
     "tiktok": "https://tiktok.com/@mayday.atlas/video/7712618651643383073"
    },
-   "stats": {}
+   "stats": {
+    "instagram": {
+     "views": 1367,
+     "likes": 22,
+     "comments": 0,
+     "measured_at": "2026-11-30",
+     "source": "buffer",
+     "shares": 1,
+     "avg_view_pct": 51.1
+    },
+    "tiktok": {
+     "views": 1,
+     "likes": 2,
+     "comments": 0,
+     "measured_at": "2026-11-30",
+     "source": "buffer",
+     "shares": 0,
+     "avg_view_pct": 4.3
+    }
+   }
   },
   {
    "id": "2026-11-27-i35w-bridge-01-en",
@@ -78,7 +258,33 @@
     "tiktok": "https://tiktok.com/@mayday.atlas/video/7712958590872571175",
     "instagram": "https://www.instagram.com/reel/DgQl8pcvOXa/"
    },
-   "stats": {}
+   "stats": {
+    "instagram": {
+     "views": 967,
+     "likes": 12,
+     "comments": 0,
+     "measured_at": "2026-11-30",
+     "source": "buffer",
+     "shares": 0,
+     "avg_view_pct": 37.6
+    },
+    "tiktok": {
+     "views": 275,
+     "likes": 1,
+     "comments": 0,
+     "measured_at": "2026-11-30",
+     "source": "buffer",
+     "shares": 0,
+     "avg_view_pct": 6.3
+    },
+    "youtube": {
+     "views": 267,
+     "likes": 9,
+     "comments": 0,
+     "measured_at": "2026-11-30",
+     "source": "buffer"
+    }
+   }
   },
   {
    "id": "2026-11-27-air-france-447-01-en",
@@ -87,13 +293,65 @@
     "tiktok": "https://tiktok.com/@mayday.atlas/video/7713006268759231783",
     "instagram": "https://www.instagram.com/reel/DgQ7PYDKnzE/"
    },
-   "stats": {}
+   "stats": {
+    "instagram": {
+     "views": 158,
+     "likes": 2,
+     "comments": 0,
+     "measured_at": "2026-11-30",
+     "source": "buffer",
+     "shares": 0,
+     "avg_view_pct": 24.9
+    },
+    "tiktok": {
+     "views": 271,
+     "likes": 3,
+     "comments": 0,
+     "measured_at": "2026-11-30",
+     "source": "buffer",
+     "shares": 0,
+     "avg_view_pct": 6.9
+    },
+    "youtube": {
+     "views": 0,
+     "likes": 0,
+     "comments": 0,
+     "measured_at": "2026-11-30",
+     "source": "buffer"
+    }
+   }
   },
   {
    "id": "2026-11-28-hyatt-regency-01-en",
    "published_at": "2026-11-28T19:00+01:00",
    "links": {},
-   "stats": {}
+   "stats": {
+    "instagram": {
+     "views": 514,
+     "likes": 1,
+     "comments": 0,
+     "measured_at": "2026-11-30",
+     "source": "buffer",
+     "shares": 0,
+     "avg_view_pct": 12.7
+    },
+    "tiktok": {
+     "views": 336,
+     "likes": 3,
+     "comments": 0,
+     "measured_at": "2026-11-30",
+     "source": "buffer",
+     "shares": 0,
+     "avg_view_pct": 9.5
+    },
+    "youtube": {
+     "views": 1021,
+     "likes": 27,
+     "comments": 0,
+     "measured_at": "2026-11-30",
+     "source": "buffer"
+    }
+   }
   },
   {
    "id": "2026-11-29-silver-bridge-01-en",
@@ -103,7 +361,55 @@
     "tiktok": "https://tiktok.com/@mayday.atlas/video/7714028171812687143",
     "instagram": "https://www.instagram.com/reel/DgYBGdZByFT/"
    },
-   "stats": {}
+   "stats": {
+    "tiktok": {
+     "views": 0,
+     "likes": 0,
+     "comments": 0,
+     "measured_at": "2026-11-30",
+     "source": "buffer",
+     "shares": 0
+    },
+    "youtube": {
+     "views": 0,
+     "likes": 0,
+     "comments": 0,
+     "measured_at": "2026-11-30",
+     "source": "buffer"
+    }
+   }
+  },
+  {
+   "id": "2026-11-27-deepwater-horizon-01-en",
+   "published_at": null,
+   "links": {},
+   "stats": {
+    "instagram": {
+     "views": 1520,
+     "likes": 28,
+     "comments": 1,
+     "measured_at": "2026-11-30",
+     "source": "buffer",
+     "shares": 0,
+     "avg_view_pct": 44.5
+    },
+    "tiktok": {
+     "views": 286,
+     "likes": 5,
+     "comments": 0,
+     "measured_at": "2026-11-30",
+     "source": "buffer",
+     "shares": 0,
+     "avg_view_pct": 8.3
+    },
+    "youtube": {
+     "views": 1214,
+     "likes": 26,
+     "comments": 0,
+     "measured_at": "2026-11-30",
+     "source": "buffer"
+    }
+   }
   }
  ]
 }
