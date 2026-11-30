@@ -4,6 +4,7 @@ Responde a Luis en español. Proyecto: Shorts verticales en inglés sobre desast
 ("how it went wrong / how they survived"), generados y publicados automáticamente con el motor heredado de ORYNAX.
 
 ## Reparto
+- **PAUSA (Luis, 30-11-2026): producción automática desactivada.** No producir, renderizar ni publicar vídeos por iniciativa propia; esperar a que Luis lo pida.
 - **Norma de Luis (24-11-2026): no lanzar ningún render en GitHub Actions sin que Luis lo pida.** Las mejoras se prueban con la vista previa local (`cutaway.engine.preview`) y renders locales; el workflow es solo manual.
 - **Excepción autorizada por Luis (24-11-2026, opción B):** la tarea programada diaria puede lanzar el render de sus **2 vídeos del día** (un vídeo de 2 partes son 2 renders; más 1 reintento al día si el QA falla). Ningún otro render sin permiso.
 - Registro de casos producidos y series pendientes: `episodes/_produced.json` (no repetir casos salvo la siguiente parte de una serie).
