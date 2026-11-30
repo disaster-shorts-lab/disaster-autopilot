@@ -12,40 +12,7 @@
   "type": "contradiction"
  },
  "loop": false,
- "characters": [
-  {
-   "id": "captain",
-   "label": "Captain",
-   "color": "#ffcc1a",
-   "gear": "cap",
-   "age": "adult",
-   "style": "stick"
-  },
-  {
-   "id": "mate3",
-   "label": "Third mate",
-   "color": "#2f6bff",
-   "gear": "sailor",
-   "age": "adult",
-   "style": "stick"
-  },
-  {
-   "id": "mate2",
-   "label": "Second mate",
-   "color": "#5aa0ff",
-   "gear": "beanie",
-   "age": "adult",
-   "style": "stick"
-  },
-  {
-   "id": "crew",
-   "label": "Crew",
-   "color": "#ff7a1a",
-   "gear": "hardhat",
-   "age": "adult",
-   "style": "stick"
-  }
- ],
+ "characters": [],
  "sources": [
   {
    "id": "gcaptain",
@@ -208,37 +175,6 @@
        0.55
       ],
       "start": 2.0
-     }
-    ],
-    "actors": [
-     {
-      "character": "captain",
-      "pose": "look",
-      "at": [
-       0.36,
-       0.526
-      ],
-      "snap": false,
-      "scale": 0.35,
-      "facing": "right"
-     },
-     {
-      "character": "mate3",
-      "pose": "point",
-      "at": [
-       0.42,
-       0.526
-      ],
-      "snap": false,
-      "scale": 0.35,
-      "facing": "left",
-      "emote": [
-       {
-        "type": "alarm",
-        "at": 2.4,
-        "dur": 1.6
-       }
-      ]
      }
     ],
     "callouts": [
@@ -546,26 +482,6 @@
       "type": "shake",
       "start": 6.5,
       "end": 7.5
-     }
-    ],
-    "actors": [
-     {
-      "character": "crew",
-      "pose": "struggle",
-      "at": [
-       0.4,
-       0.526
-      ],
-      "snap": false,
-      "scale": 0.35,
-      "facing": "right",
-      "emote": [
-       {
-        "type": "fear",
-        "at": 5.5,
-        "dur": 2
-       }
-      ]
      }
     ],
     "callouts": [
