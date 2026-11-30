@@ -453,5 +453,9 @@
   "number",
   "contradiction",
   "stakes"
+ ],
+ "looks": [
+  "clean",
+  "ink"
  ]
 }

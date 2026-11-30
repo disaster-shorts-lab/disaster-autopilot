@@ -195,6 +195,10 @@ def produce(ep_path: Path, out: Path, voice_mode: str = "auto", do_render: bool 
         from cutaway.engine import sfx
         sfx_wav = sfx.write(tl["scenes"], FPS, tl["duration_s"] + 0.5, out / "sfx.wav")
         log.log("sfx_done")
+    from cutaway.engine import payoff
+    reveals = payoff.apply(ep, tl, FPS, music_wav, sfx_wav)   # silencio antes de la revelación y golpe en ella
+    if reveals:
+        log.log("payoff", at=[round(x, 2) for x in reveals])
     manifest = {"episode_id": ep["episode_id"], "title": ep["title"], "part": ep.get("part"), "brand": ch.get("brand"),
                 "voice_engine": engine, "alignment": method, "alignment_match": getattr(word_times, "match", None), "duration_s": round(tl["duration_s"], 2),
                 "scenes": [{"id": s["id"], "start_s": round(s["start"] / FPS, 2), "seconds": round(s["frames"] / FPS, 2)} for s in tl["scenes"]],
@@ -202,6 +206,13 @@ def produce(ep_path: Path, out: Path, voice_mode: str = "auto", do_render: bool 
     if do_render:
         silent = out / "silent.mp4"
         render(props_path, silent, log, frames)
+        if ep.get("look", "clean") == "ink":   # acabado de tinta y papel, aplicado con ffmpeg (barato) tras Remotion
+            from cutaway.engine import ink
+            t_ink = time.time()
+            inked = out / "silent_ink.mp4"
+            ink.apply(silent, inked, ep.get("captions_position", "bottom"))
+            inked.replace(silent)
+            log.log("ink_done", seconds=round(time.time() - t_ink, 1))
         final = out / "final.mp4"
         mix(silent, voice_wav, music_wav, final, tl["duration_s"] if not frames else qa.duration(silent), sfx_wav)
         silent.unlink(missing_ok=True)

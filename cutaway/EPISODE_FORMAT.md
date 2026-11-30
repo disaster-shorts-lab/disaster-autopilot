@@ -420,3 +420,14 @@ Fuente preferente: YouTube Studio vía vidIQ conectado con la cuenta de Mayday A
 - Personaje `"glasses": true` → gafas de sol, además del gorro (`gear`). En el monigote (`stick`) los gorros y cascos ahora se dibujan, más grandes que el anillo de la cabeza.
 - Grupos de trabajadores: nada de `crowd` caminando al unísono. Varios personajes (mismo color de mono, distinto `gear`: hardhat, beanie, cap, helmet; algunos con gafas) y cada uno con su pose y sitio: uno tirando en la torre (`pull`), otro cargando (`carry` con `path`), otro de rodillas (`kneel`), otro sentado en un borde (`sit`), otro mirando (`look`).
 - Sobre una cubierta (plataforma, barco), `at` con `snap: false` y la `y` exacta de la cubierta (en `oil_rig` con y 0,42 y scale 0,9, la cubierta está en 0,384 y el techo de la caseta en 0,355). Comprobar con un fotograma cercano que los pies tocan el suelo.
+
+## Acabado de tinta y silencio antes de la revelación (30-11-2026, ideas de cth9191/animate, MIT)
+- **`"look": "ink"`** (episodio, cualquier estilo; por defecto `clean`): el vídeo parece dibujado a tinta y lápiz sobre papel. La línea
+  «hierve» cada 2 fotogramas aunque el plano esté quieto, trama cruzada (trazo oscuro y trazo claro, se ve también en escenas oscuras),
+  paleta cálida algo apagada y borde de papel quemado. Se aplica con ffmpeg sobre el render (`cutaway/engine/ink.py`, ~3 min por vídeo
+  de 60 s); dentro de Remotion costaba ×3–×20 de tiempo sin GPU. La franja de subtítulos no tiembla ni lleva trama.
+  La vista previa (`preview`) no lo muestra: para verlo, `python -m cutaway.engine.ink entrada.mp4 salida.mp4`.
+  Encaja con historias antiguas o «de expediente» (Guerra Fría, Titanic, supervivencia histórica); en casos recientes, mejor `clean`.
+- **Silencio antes de la revelación** (automático en escenas `reveal: true`; `"payoff_silence": false` lo quita): la música cae casi
+  a cero ~0,6 s antes de la escena (a la vez que la pausa de la voz) y vuelve de golpe con un impacto grave en el primer fotograma
+  (`cutaway/engine/payoff.py`). Lo más fuerte del vídeo cae en la revelación, no antes.

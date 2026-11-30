@@ -59,6 +59,7 @@ Objetivo: 2 vídeos/día al inicio, 3/día cuando el motor sea estable. Sin audi
   En la nube sin acceso a remotion.media: `REMOTION_BROWSER_EXECUTABLE=/usr/bin/google-chrome`. En infografía el control de movimiento
   da valores parecidos al Short de referencia (~40 % de fotogramas con movimiento local): es propio del estilo, no un fallo.
 - `.github/workflows/cutaway-render.yml` es solo manual (Run workflow con la ruta del episodio) y solo cuando Luis lo autoriza; salida en la rama `renders`, `cutaway_out/<id>/`.
+- Acabado opcional `"look": "ink"` (tinta y papel, ffmpeg tras el render) y silencio + golpe antes de cada `reveal` (30-11-2026; ver EPISODE_FORMAT.md).
 - Pruebas: `python -m pytest cutaway/tests -q` (validan todos los episodios y que spec.json y el renderizador coincidan).
 - Al añadir pose/vehículo/objeto/efecto: dibujarlo en `cutaway/render/src`, añadirlo a `spec.json` y a EPISODE_FORMAT.md.
 - Render ≈6 s por segundo de vídeo en 2 núcleos; un episodio de 60 s ≈ 10 min de Actions en total.

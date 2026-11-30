@@ -488,6 +488,10 @@ def validate(ep: dict) -> list[str]:
         errs.append("captions_position: bottom o top")
     if ep.get("captions_style", "chunk") not in ("chunk", "word"):
         errs.append("captions_style: chunk (bloques) o word (una palabra)")
+    if ep.get("look", "clean") not in SPEC.get("looks", ["clean"]):
+        errs.append(f"look: {' o '.join(SPEC.get('looks', ['clean']))}")
+    if ep.get("payoff_silence") not in (None, True, False):
+        errs.append("payoff_silence: true o false")
     hd = ep.get("header")
     if hd is not None and (not isinstance(hd, dict) or not str(hd.get("text", "")).strip() or len(str(hd.get("text"))) > 48 or len(str(hd.get("label", ""))) > 14):
         errs.append("header: {text ≤48 caracteres, label ≤14} (cabecera fija de serie)")
