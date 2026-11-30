@@ -1,0 +1,1724 @@
+{
+ "episode_id": "2026-11-30-goldsboro-b52-01-en",
+ "title": "Goldsboro B-52 1961",
+ "style": "cutaway",
+ "part": 1,
+ "parts": 1,
+ "pillar": "coldwar",
+ "music": "dread",
+ "captions": true,
+ "title_card": false,
+ "look": "ink",
+ "hook": {
+  "type": "stakes"
+ },
+ "loop": false,
+ "characters": [
+  {
+   "id": "crew",
+   "label": "Crew",
+   "color": "#e8f4ff",
+   "style": "stick",
+   "gear": "helmet"
+  }
+ ],
+ "sources": [
+  {
+   "id": "dncr",
+   "title": "Nuclear Mishap (F-70) — NC Department of Natural and Cultural Resources",
+   "url": "https://www.dncr.nc.gov/blog/2023/12/18/nuclear-mishap-f-70"
+  },
+  {
+   "id": "nara",
+   "title": "Brush with Catastrophe: The Day the U.S. Almost Nuked Itself — National Archives",
+   "url": "https://prologue.blogs.archives.gov/2021/01/22/brush-with-catastrophe-the-day-the-u-s-almost-nuked-itself"
+  },
+  {
+   "id": "wiki",
+   "title": "1961 Goldsboro B-52 crash — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/1961_Goldsboro_B-52_crash"
+  },
+  {
+   "id": "npr",
+   "title": "Doc Sheds New Light On The Time The U.S. Almost Nuked Itself — NPR (2013)",
+   "url": "https://www.npr.org/sections/thetwo-way/2013/09/20/224514980/doc-sheds-new-light-on-the-time-the-u-s-almost-nuked-itself"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "text": "On 24 January 1961 two hydrogen bombs fell on North Carolina when a B-52 broke up; only a switch prevented a nuclear detonation.",
+   "source_ids": [
+    "dncr",
+    "nara",
+    "wiki"
+   ]
+  },
+  {
+   "id": "c2",
+   "text": "The B-52G flew from Seymour Johnson Air Force Base, Goldsboro, and crashed near Faro, about twelve miles north of Goldsboro, on 24 January 1961.",
+   "source_ids": [
+    "wiki",
+    "dncr"
+   ]
+  },
+  {
+   "id": "c3",
+   "text": "It carried two Mark 39 thermonuclear bombs of 3.8 megatons each, about 250 times the power of the Hiroshima bomb.",
+   "source_ids": [
+    "nara",
+    "wiki"
+   ]
+  },
+  {
+   "id": "c4",
+   "text": "During aerial refueling a fuel leak developed in the right wing; about 37,000 pounds of fuel were lost in three minutes.",
+   "source_ids": [
+    "wiki",
+    "nara"
+   ]
+  },
+  {
+   "id": "c5",
+   "text": "Just after midnight the right wing failed, the aircraft broke up in the air and both bombs fell.",
+   "source_ids": [
+    "dncr",
+    "wiki"
+   ]
+  },
+  {
+   "id": "c6",
+   "text": "Eight crew were aboard; five survived and three were killed.",
+   "source_ids": [
+    "dncr",
+    "wiki",
+    "nara"
+   ]
+  },
+  {
+   "id": "c7",
+   "text": "The first bomb's parachute deployed; it was found hanging by its parachute in trees, essentially undamaged.",
+   "source_ids": [
+    "wiki",
+    "dncr",
+    "nara"
+   ]
+  },
+  {
+   "id": "c8",
+   "text": "Seven of eight arming, fusing and firing devices on that bomb actuated; the arm/safe switch was found in Safe and only that switch prevented a detonation.",
+   "source_ids": [
+    "dncr",
+    "wiki"
+   ]
+  },
+  {
+   "id": "c9",
+   "text": "The second bomb's parachute did not deploy; it struck the ground at over 700 miles per hour and broke apart.",
+   "source_ids": [
+    "nara",
+    "dncr",
+    "wiki"
+   ]
+  },
+  {
+   "id": "c10",
+   "text": "Part of the second bomb (its secondary) was never recovered; the government holds an easement on the land.",
+   "source_ids": [
+    "wiki",
+    "nara",
+    "dncr"
+   ]
+  },
+  {
+   "id": "c11",
+   "text": "In 1969 Sandia engineer Parker F. Jones wrote that one simple, low voltage switch stood between the United States and a major catastrophe.",
+   "source_ids": [
+    "npr",
+    "wiki"
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "Two hydrogen bombs fall on North Carolina. Only one small switch stands in the way.",
+   "claim_ids": [
+    "c1"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "night",
+    "ground": {
+     "y": 0.7,
+     "material": "grass"
+    },
+    "props": [
+     {
+      "type": "pine",
+      "at": [
+       0.12,
+       0.7
+      ],
+      "scale": 1.0
+     },
+     {
+      "type": "pine",
+      "at": [
+       0.24,
+       0.7
+      ],
+      "scale": 1.2
+     },
+     {
+      "type": "pine",
+      "at": [
+       0.78,
+       0.7
+      ],
+      "scale": 1.1
+     },
+     {
+      "type": "pine",
+      "at": [
+       0.9,
+       0.7
+      ],
+      "scale": 0.9
+     },
+     {
+      "type": "parachute",
+      "at": [
+       0.42,
+       0.2
+      ],
+      "scale": 0.45,
+      "snap": false,
+      "anim": {
+       "start": 0,
+       "end": 5,
+       "dy": 0.25,
+       "ease": "out"
+      }
+     },
+     {
+      "type": "bomb",
+      "at": [
+       0.42,
+       0.25
+      ],
+      "scale": 0.45,
+      "snap": false,
+      "anim": {
+       "start": 0,
+       "end": 5,
+       "dy": 0.25,
+       "ease": "out"
+      }
+     },
+     {
+      "type": "bomb",
+      "at": [
+       0.62,
+       0.18
+      ],
+      "scale": 0.45,
+      "snap": false,
+      "anim": {
+       "start": 0,
+       "end": 1.8,
+       "dy": 0.53,
+       "ease": "in"
+      }
+     }
+    ],
+    "vehicles": [
+     {
+      "type": "bomber",
+      "x": [
+       0.15,
+       0.9
+      ],
+      "y": 0.1,
+      "scale": 0.4,
+      "facing": "right",
+      "fire": true,
+      "smoke": true,
+      "when": [
+       0,
+       5
+      ]
+     }
+    ],
+    "fx": [
+     {
+      "type": "dust",
+      "at": [
+       0.62,
+       0.7
+      ],
+      "start": 1.8
+     },
+     {
+      "type": "shake",
+      "start": 1.8,
+      "end": 2.4
+     }
+    ],
+    "callouts": [
+     {
+      "text": "H-BOMB",
+      "target": "prop:5",
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 0.2,
+      "end": 2.6
+     },
+     {
+      "text": "H-BOMB",
+      "target": "prop:6",
+      "side": "up",
+      "color": "#ff3b30",
+      "start": 0.2,
+      "end": 1.8
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.5,
+      "y": 0.4,
+      "zoom": 1.0
+     },
+     "to": {
+      "x": 0.5,
+      "y": 0.42,
+      "zoom": 1.3
+     }
+    }
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "January, nineteen sixty one. A B fifty two bomber takes off from Seymour Johnson Air Force Base, near Goldsboro.",
+   "claim_ids": [
+    "c2"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "night",
+    "ground": {
+     "y": 0.7,
+     "material": "grass"
+    },
+    "transition": "zoom",
+    "props": [
+     {
+      "type": "runway",
+      "at": [
+       0.0,
+       0.7
+      ],
+      "to": [
+       1.0,
+       0.7
+      ]
+     },
+     {
+      "type": "control_tower",
+      "at": [
+       0.6,
+       0.7
+      ],
+      "scale": 0.6
+     },
+     {
+      "type": "pine",
+      "at": [
+       0.08,
+       0.7
+      ],
+      "scale": 0.9
+     }
+    ],
+    "vehicles": [
+     {
+      "type": "bomber",
+      "path": [
+       [
+        0.15,
+        0.68
+       ],
+       [
+        0.45,
+        0.68
+       ],
+       [
+        0.75,
+        0.55
+       ],
+       [
+        1.05,
+        0.35
+       ]
+      ],
+      "scale": 0.45,
+      "facing": "right",
+      "when": [
+       0.3,
+       6.5
+      ],
+      "ease": "in",
+      "trail": true
+     }
+    ],
+    "callouts": [
+     {
+      "text": "JANUARY 1961",
+      "at": [
+       0.3,
+       0.6
+      ],
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 0.2,
+      "end": 3.0
+     },
+     {
+      "text": "SEYMOUR JOHNSON",
+      "target": "prop:1",
+      "side": "left",
+      "color": "#ffffff",
+      "start": 3.2
+     },
+     {
+      "text": "B-52G",
+      "target": "vehicle:0",
+      "side": "down",
+      "color": "#ffd23a",
+      "start": 3.0,
+      "end": 5.6
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.35,
+      "y": 0.6,
+      "zoom": 1.5
+     },
+     "to": {
+      "x": 0.6,
+      "y": 0.5,
+      "zoom": 1.2
+     }
+    }
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "On board are two Mark thirty nine bombs. Each is about two hundred fifty times Hiroshima.",
+   "claim_ids": [
+    "c3"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "night",
+    "ground": {
+     "y": 0.7,
+     "material": "grass"
+    },
+    "transition": "whip",
+    "props": [
+     {
+      "type": "pine",
+      "at": [
+       0.12,
+       0.7
+      ],
+      "scale": 1.0
+     },
+     {
+      "type": "pine",
+      "at": [
+       0.24,
+       0.7
+      ],
+      "scale": 1.2
+     },
+     {
+      "type": "pine",
+      "at": [
+       0.78,
+       0.7
+      ],
+      "scale": 1.1
+     },
+     {
+      "type": "pine",
+      "at": [
+       0.9,
+       0.7
+      ],
+      "scale": 0.9
+     }
+    ],
+    "vehicles": [
+     {
+      "type": "bomber",
+      "x": [
+       0.2,
+       0.8
+      ],
+      "y": 0.4,
+      "scale": 0.6,
+      "facing": "right",
+      "trail": true
+     }
+    ],
+    "callouts": [
+     {
+      "text": "2 x MARK 39",
+      "target": "vehicle:0",
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 0.2,
+      "end": 2.6
+     },
+     {
+      "text": "EACH: 250 x HIROSHIMA",
+      "target": "vehicle:0",
+      "side": "down",
+      "color": "#ff3b30",
+      "start": 2.8
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.4,
+      "y": 0.4,
+      "zoom": 1.4
+     },
+     "to": {
+      "x": 0.6,
+      "y": 0.4,
+      "zoom": 1.7
+     },
+     "follow": "vehicle:0"
+    }
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "During refueling, the right wing starts leaking. Thirty seven thousand pounds of fuel pour out in three minutes.",
+   "claim_ids": [
+    "c4"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "night",
+    "ground": {
+     "y": 0.7,
+     "material": "grass"
+    },
+    "transition": "whip",
+    "props": [
+     {
+      "type": "pine",
+      "at": [
+       0.12,
+       0.7
+      ],
+      "scale": 1.0
+     },
+     {
+      "type": "pine",
+      "at": [
+       0.24,
+       0.7
+      ],
+      "scale": 1.2
+     },
+     {
+      "type": "pine",
+      "at": [
+       0.78,
+       0.7
+      ],
+      "scale": 1.1
+     },
+     {
+      "type": "pine",
+      "at": [
+       0.9,
+       0.7
+      ],
+      "scale": 0.9
+     }
+    ],
+    "vehicles": [
+     {
+      "type": "bomber",
+      "x": 0.45,
+      "y": 0.42,
+      "scale": 0.5,
+      "facing": "right",
+      "wobble": 1
+     },
+     {
+      "type": "tanker_plane",
+      "x": 0.55,
+      "y": 0.27,
+      "scale": 0.42,
+      "facing": "right",
+      "wobble": 1
+     }
+    ],
+    "fx": [
+     {
+      "type": "leak",
+      "at": [
+       0.44,
+       0.43
+      ],
+      "dir": 100,
+      "color": "#d8c27a",
+      "start": 1.0
+     }
+    ],
+    "hud": [
+     {
+      "label": "Fuel lost",
+      "from": 0,
+      "to": 37000,
+      "unit": "lb",
+      "pos": "tr",
+      "when": [
+       2.5,
+       6.5
+      ]
+     }
+    ],
+    "callouts": [
+     {
+      "text": "REFUELING",
+      "target": "vehicle:1",
+      "side": "up",
+      "color": "#ffffff",
+      "start": 0.2,
+      "end": 2.2
+     },
+     {
+      "text": "FUEL LEAK",
+      "at": [
+       0.44,
+       0.45
+      ],
+      "side": "down",
+      "color": "#ff3b30",
+      "start": 2.2
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.5,
+      "y": 0.36,
+      "zoom": 1.5
+     },
+     "to": {
+      "x": 0.46,
+      "y": 0.42,
+      "zoom": 1.9
+     }
+    }
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "Just after midnight, the wing fails. The bomber breaks apart in the sky, and both bombs fall.",
+   "claim_ids": [
+    "c5"
+   ],
+   "pace": "fast",
+   "visual": {
+    "kind": "world",
+    "sky": "night",
+    "ground": {
+     "y": 0.7,
+     "material": "grass"
+    },
+    "transition": "flash",
+    "props": [
+     {
+      "type": "pine",
+      "at": [
+       0.12,
+       0.7
+      ],
+      "scale": 1.0
+     },
+     {
+      "type": "pine",
+      "at": [
+       0.24,
+       0.7
+      ],
+      "scale": 1.2
+     },
+     {
+      "type": "pine",
+      "at": [
+       0.78,
+       0.7
+      ],
+      "scale": 1.1
+     },
+     {
+      "type": "pine",
+      "at": [
+       0.9,
+       0.7
+      ],
+      "scale": 0.9
+     },
+     {
+      "type": "bomb",
+      "at": [
+       0.45,
+       0.4
+      ],
+      "scale": 0.35,
+      "snap": false,
+      "appear": 2.0,
+      "anim": {
+       "start": 2.0,
+       "end": 6,
+       "dy": 0.25,
+       "ease": "in"
+      }
+     },
+     {
+      "type": "bomb",
+      "at": [
+       0.56,
+       0.4
+      ],
+      "scale": 0.35,
+      "snap": false,
+      "appear": 2.2,
+      "anim": {
+       "start": 2.2,
+       "end": 6,
+       "dy": 0.28,
+       "ease": "in"
+      }
+     }
+    ],
+    "vehicles": [
+     {
+      "type": "bomber",
+      "x": 0.5,
+      "y": 0.33,
+      "scale": 0.55,
+      "facing": "right",
+      "fire": true,
+      "smoke": true,
+      "break": {
+       "at": 0.1,
+       "start": 1.0,
+       "angle": 20,
+       "drift": 0.06,
+       "drop": 0.35,
+       "duration": 4
+      }
+     }
+    ],
+    "fx": [
+     {
+      "type": "explosion",
+      "at": [
+       0.52,
+       0.33
+      ],
+      "start": 1.0
+     },
+     {
+      "type": "shake",
+      "start": 1.0,
+      "end": 1.8
+     },
+     {
+      "type": "debris",
+      "at": [
+       0.52,
+       0.34
+      ],
+      "start": 1.1,
+      "count": 18,
+      "burst": true,
+      "size": 0.6,
+      "material": "metal"
+     }
+    ],
+    "callouts": [
+     {
+      "text": "RIGHT WING FAILS",
+      "target": "vehicle:0",
+      "side": "up",
+      "color": "#ff3b30",
+      "start": 0.2,
+      "end": 2.0
+     },
+     {
+      "text": "BOTH BOMBS FALL",
+      "target": "prop:4",
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 2.4
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.5,
+      "y": 0.36,
+      "zoom": 1.4
+     },
+     "to": {
+      "x": 0.5,
+      "y": 0.45,
+      "zoom": 1.2
+     }
+    }
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "Eight men are on board. Five escape. Three are killed.",
+   "claim_ids": [
+    "c6"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "night",
+    "ground": {
+     "y": 0.7,
+     "material": "grass"
+    },
+    "transition": "fade",
+    "props": [
+     {
+      "type": "pine",
+      "at": [
+       0.12,
+       0.7
+      ],
+      "scale": 1.0
+     },
+     {
+      "type": "pine",
+      "at": [
+       0.24,
+       0.7
+      ],
+      "scale": 1.2
+     },
+     {
+      "type": "pine",
+      "at": [
+       0.78,
+       0.7
+      ],
+      "scale": 1.1
+     },
+     {
+      "type": "pine",
+      "at": [
+       0.9,
+       0.7
+      ],
+      "scale": 0.9
+     },
+     {
+      "type": "parachute",
+      "at": [
+       0.25,
+       0.18
+      ],
+      "scale": 0.22,
+      "snap": false,
+      "anim": {
+       "start": 0,
+       "end": 6,
+       "dy": 0.25,
+       "ease": "linear"
+      }
+     },
+     {
+      "type": "parachute",
+      "at": [
+       0.38,
+       0.26
+      ],
+      "scale": 0.22,
+      "snap": false,
+      "anim": {
+       "start": 0,
+       "end": 6,
+       "dy": 0.25,
+       "ease": "linear"
+      }
+     },
+     {
+      "type": "parachute",
+      "at": [
+       0.52,
+       0.2
+      ],
+      "scale": 0.22,
+      "snap": false,
+      "anim": {
+       "start": 0,
+       "end": 6,
+       "dy": 0.25,
+       "ease": "linear"
+      }
+     },
+     {
+      "type": "parachute",
+      "at": [
+       0.66,
+       0.28
+      ],
+      "scale": 0.22,
+      "snap": false,
+      "anim": {
+       "start": 0,
+       "end": 6,
+       "dy": 0.25,
+       "ease": "linear"
+      }
+     },
+     {
+      "type": "parachute",
+      "at": [
+       0.78,
+       0.22
+      ],
+      "scale": 0.22,
+      "snap": false,
+      "anim": {
+       "start": 0,
+       "end": 6,
+       "dy": 0.25,
+       "ease": "linear"
+      }
+     }
+    ],
+    "actors": [
+     {
+      "character": "crew",
+      "pose": "hang",
+      "path": [
+       [
+        0.25,
+        0.215
+       ],
+       [
+        0.25,
+        0.465
+       ]
+      ],
+      "progress": [
+       0,
+       1
+      ],
+      "snap": false,
+      "scale": 0.3
+     },
+     {
+      "character": "crew",
+      "pose": "hang",
+      "path": [
+       [
+        0.38,
+        0.295
+       ],
+       [
+        0.38,
+        0.545
+       ]
+      ],
+      "progress": [
+       0,
+       1
+      ],
+      "snap": false,
+      "scale": 0.3
+     },
+     {
+      "character": "crew",
+      "pose": "hang",
+      "path": [
+       [
+        0.52,
+        0.235
+       ],
+       [
+        0.52,
+        0.485
+       ]
+      ],
+      "progress": [
+       0,
+       1
+      ],
+      "snap": false,
+      "scale": 0.3
+     },
+     {
+      "character": "crew",
+      "pose": "hang",
+      "path": [
+       [
+        0.66,
+        0.315
+       ],
+       [
+        0.66,
+        0.565
+       ]
+      ],
+      "progress": [
+       0,
+       1
+      ],
+      "snap": false,
+      "scale": 0.3
+     },
+     {
+      "character": "crew",
+      "pose": "hang",
+      "path": [
+       [
+        0.78,
+        0.255
+       ],
+       [
+        0.78,
+        0.505
+       ]
+      ],
+      "progress": [
+       0,
+       1
+      ],
+      "snap": false,
+      "scale": 0.3
+     }
+    ],
+    "vehicles": [
+     {
+      "type": "bomber",
+      "x": 0.5,
+      "y": 0.12,
+      "scale": 0.35,
+      "facing": "right",
+      "fire": true,
+      "smoke": true,
+      "break": {
+       "at": 0.1,
+       "start": 0,
+       "angle": 25,
+       "drift": 0.08,
+       "drop": 0.4,
+       "duration": 5
+      }
+     }
+    ],
+    "callouts": [
+     {
+      "text": "8 CREW",
+      "target": "vehicle:0",
+      "side": "down",
+      "color": "#ffffff",
+      "start": 0.1,
+      "end": 1.4
+     },
+     {
+      "text": "5 ESCAPE",
+      "target": "prop:6",
+      "side": "right",
+      "color": "#3ddc84",
+      "start": 1.5,
+      "end": 2.8
+     },
+     {
+      "text": "3 KILLED",
+      "target": "vehicle:0",
+      "side": "down",
+      "color": "#ff3b30",
+      "start": 2.9
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.5,
+      "y": 0.35,
+      "zoom": 1.3
+     },
+     "to": {
+      "x": 0.5,
+      "y": 0.45,
+      "zoom": 1.1
+     }
+    }
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "The first bomb's parachute opens. It drifts down and hangs in the trees, almost undamaged.",
+   "claim_ids": [
+    "c7"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "night",
+    "ground": {
+     "y": 0.7,
+     "material": "grass"
+    },
+    "transition": "slide",
+    "props": [
+     {
+      "type": "pine",
+      "at": [
+       0.4,
+       0.7
+      ],
+      "scale": 1.6
+     },
+     {
+      "type": "pine",
+      "at": [
+       0.58,
+       0.7
+      ],
+      "scale": 1.8
+     },
+     {
+      "type": "pine",
+      "at": [
+       0.2,
+       0.7
+      ],
+      "scale": 1.2
+     },
+     {
+      "type": "pine",
+      "at": [
+       0.82,
+       0.7
+      ],
+      "scale": 1.3
+     },
+     {
+      "type": "parachute",
+      "at": [
+       0.5,
+       0.22
+      ],
+      "scale": 0.5,
+      "snap": false,
+      "anim": {
+       "start": 0,
+       "end": 4.5,
+       "dy": 0.26,
+       "ease": "out"
+      }
+     },
+     {
+      "type": "bomb",
+      "at": [
+       0.5,
+       0.277
+      ],
+      "scale": 0.5,
+      "snap": false,
+      "anim": {
+       "start": 0,
+       "end": 4.5,
+       "dy": 0.26,
+       "ease": "out"
+      }
+     }
+    ],
+    "fx": [
+     {
+      "type": "fog",
+      "intensity": 0.4
+     }
+    ],
+    "callouts": [
+     {
+      "text": "BOMB ONE",
+      "target": "prop:5",
+      "side": "right",
+      "color": "#ffd23a",
+      "start": 0.3,
+      "end": 3.0
+     },
+     {
+      "text": "IN THE TREES",
+      "target": "prop:5",
+      "side": "left",
+      "color": "#ffffff",
+      "start": 3.4
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.5,
+      "y": 0.35,
+      "zoom": 1.3
+     },
+     "to": {
+      "x": 0.5,
+      "y": 0.5,
+      "zoom": 1.8
+     }
+    }
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "But inside, the arming sequence keeps running. Seven of eight devices fire. One switch, still on safe, holds.",
+   "claim_ids": [
+    "c8"
+   ],
+   "reveal": true,
+   "visual": {
+    "kind": "world",
+    "sky": "night",
+    "ground": {
+     "y": 0.7,
+     "material": "grass"
+    },
+    "transition": "zoom",
+    "props": [
+     {
+      "type": "pine",
+      "at": [
+       0.4,
+       0.7
+      ],
+      "scale": 1.6
+     },
+     {
+      "type": "pine",
+      "at": [
+       0.58,
+       0.7
+      ],
+      "scale": 1.8
+     },
+     {
+      "type": "parachute",
+      "at": [
+       0.5,
+       0.48
+      ],
+      "scale": 0.5,
+      "snap": false
+     },
+     {
+      "type": "bomb",
+      "at": [
+       0.5,
+       0.537
+      ],
+      "scale": 0.5,
+      "snap": false
+     },
+     {
+      "type": "lottie",
+      "src": "pulse_ring.json",
+      "at": [
+       0.5,
+       0.49
+      ],
+      "size": 320,
+      "loop": true
+     }
+    ],
+    "fx": [
+     {
+      "type": "pulse",
+      "start": 0,
+      "end": 4.6
+     },
+     {
+      "type": "glow",
+      "at": [
+       0.5,
+       0.49
+      ],
+      "radius": 0.07,
+      "color": "#ff3b30",
+      "intensity": 0.7,
+      "start": 0,
+      "end": 4.6
+     },
+     {
+      "type": "glow",
+      "at": [
+       0.5,
+       0.49
+      ],
+      "radius": 0.07,
+      "color": "#3ddc84",
+      "intensity": 0.7,
+      "start": 4.6
+     },
+     {
+      "type": "fog",
+      "intensity": 0.4
+     }
+    ],
+    "hud": [
+     {
+      "label": "Arming devices fired",
+      "from": 0,
+      "to": 7,
+      "unit": "of 8",
+      "pos": "tl",
+      "when": [
+       0.6,
+       3.4
+      ],
+      "alert": true
+     }
+    ],
+    "callouts": [
+     {
+      "text": "ARMING",
+      "target": "prop:3",
+      "side": "right",
+      "color": "#ff3b30",
+      "start": 0.2,
+      "end": 4.4
+     },
+     {
+      "text": "ARM/SAFE: SAFE",
+      "target": "prop:3",
+      "side": "left",
+      "color": "#3ddc84",
+      "start": 4.6
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.5,
+      "y": 0.5,
+      "zoom": 1.6
+     },
+     "to": {
+      "x": 0.5,
+      "y": 0.49,
+      "zoom": 2.2
+     }
+    }
+   }
+  },
+  {
+   "id": "s9",
+   "narration": "The second parachute fails. That bomb slams into a field at over seven hundred miles per hour.",
+   "claim_ids": [
+    "c9"
+   ],
+   "pace": "fast",
+   "visual": {
+    "kind": "world",
+    "sky": "night",
+    "ground": {
+     "y": 0.7,
+     "material": "grass"
+    },
+    "transition": "whip",
+    "props": [
+     {
+      "type": "pine",
+      "at": [
+       0.12,
+       0.7
+      ],
+      "scale": 1.0
+     },
+     {
+      "type": "pine",
+      "at": [
+       0.24,
+       0.7
+      ],
+      "scale": 1.2
+     },
+     {
+      "type": "pine",
+      "at": [
+       0.78,
+       0.7
+      ],
+      "scale": 1.1
+     },
+     {
+      "type": "pine",
+      "at": [
+       0.9,
+       0.7
+      ],
+      "scale": 0.9
+     },
+     {
+      "type": "bomb",
+      "at": [
+       0.5,
+       0.12
+      ],
+      "scale": 0.45,
+      "snap": false,
+      "anim": {
+       "start": 0,
+       "end": 2.2,
+       "dy": 0.6,
+       "ease": "in"
+      }
+     }
+    ],
+    "fx": [
+     {
+      "type": "dust",
+      "at": [
+       0.5,
+       0.7
+      ],
+      "start": 2.2
+     },
+     {
+      "type": "shake",
+      "start": 2.2,
+      "end": 3.0
+     },
+     {
+      "type": "crack",
+      "at": [
+       0.5,
+       0.71
+      ],
+      "start": 2.2
+     },
+     {
+      "type": "debris",
+      "at": [
+       0.5,
+       0.69
+      ],
+      "start": 2.25,
+      "count": 16,
+      "burst": true,
+      "size": 0.6,
+      "material": "earth"
+     }
+    ],
+    "hud": [
+     {
+      "label": "Impact speed",
+      "from": 0,
+      "to": 700,
+      "unit": "mph",
+      "pos": "tl",
+      "when": [
+       0,
+       2.2
+      ]
+     }
+    ],
+    "callouts": [
+     {
+      "text": "NO PARACHUTE",
+      "target": "prop:4",
+      "side": "right",
+      "color": "#ff3b30",
+      "start": 0.2,
+      "end": 2.0
+     },
+     {
+      "text": "700+ MPH",
+      "at": [
+       0.5,
+       0.7
+      ],
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 2.4
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.5,
+      "y": 0.35,
+      "zoom": 1.3
+     },
+     "to": {
+      "x": 0.5,
+      "y": 0.6,
+      "zoom": 1.6
+     }
+    }
+   }
+  },
+  {
+   "id": "s10",
+   "narration": "Part of it was never recovered. The government still holds an easement on that land.",
+   "claim_ids": [
+    "c10"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "dawn",
+    "ground": {
+     "y": 0.42,
+     "material": "mud"
+    },
+    "transition": "slide",
+    "props": [
+     {
+      "type": "fence",
+      "at": [
+       0.3,
+       0.42
+      ],
+      "scale": 0.8
+     },
+     {
+      "type": "fence",
+      "at": [
+       0.7,
+       0.42
+      ],
+      "scale": 0.8
+     },
+     {
+      "type": "sign",
+      "at": [
+       0.62,
+       0.42
+      ],
+      "scale": 0.7
+     },
+     {
+      "type": "tree",
+      "at": [
+       0.12,
+       0.42
+      ],
+      "scale": 1.0
+     },
+     {
+      "type": "bomb",
+      "at": [
+       0.5,
+       0.8
+      ],
+      "scale": 0.35,
+      "snap": false,
+      "rotate": 15,
+      "color": "#6e6a60"
+     },
+     {
+      "type": "lottie",
+      "src": "pulse_ring.json",
+      "at": [
+       0.5,
+       0.8
+      ],
+      "size": 260,
+      "loop": true
+     }
+    ],
+    "fx": [
+     {
+      "type": "glow",
+      "at": [
+       0.5,
+       0.76
+      ],
+      "radius": 0.08,
+      "color": "#ffd23a",
+      "intensity": 0.4
+     },
+     {
+      "type": "fog",
+      "intensity": 0.5
+     },
+     {
+      "type": "dust",
+      "at": [
+       0.5,
+       0.42
+      ],
+      "intensity": 0.4
+     }
+    ],
+    "callouts": [
+     {
+      "text": "NEVER RECOVERED",
+      "target": "prop:4",
+      "side": "right",
+      "color": "#ffd23a",
+      "start": 0.3,
+      "end": 3.2
+     },
+     {
+      "text": "EASEMENT",
+      "target": "prop:2",
+      "side": "up",
+      "color": "#ffffff",
+      "start": 3.4
+     }
+    ],
+    "camera": {
+     "auto": false,
+     "from": {
+      "x": 0.5,
+      "y": 0.5,
+      "zoom": 1.0
+     },
+     "to": {
+      "x": 0.5,
+      "y": 0.52,
+      "zoom": 1.15
+     }
+    }
+   }
+  },
+  {
+   "id": "s11",
+   "narration": "In nineteen sixty nine, a Sandia engineer wrote that one simple, low voltage switch stood between America and catastrophe.",
+   "claim_ids": [
+    "c11"
+   ],
+   "pause_before": 0.3,
+   "visual": {
+    "kind": "world",
+    "sky": "dawn",
+    "ground": {
+     "y": 0.7,
+     "material": "grass"
+    },
+    "transition": "zoom",
+    "props": [
+     {
+      "type": "pine",
+      "at": [
+       0.4,
+       0.7
+      ],
+      "scale": 1.6
+     },
+     {
+      "type": "pine",
+      "at": [
+       0.58,
+       0.7
+      ],
+      "scale": 1.8
+     },
+     {
+      "type": "pine",
+      "at": [
+       0.2,
+       0.7
+      ],
+      "scale": 1.2
+     },
+     {
+      "type": "pine",
+      "at": [
+       0.82,
+       0.7
+      ],
+      "scale": 1.3
+     },
+     {
+      "type": "parachute",
+      "at": [
+       0.5,
+       0.48
+      ],
+      "scale": 0.5,
+      "snap": false
+     },
+     {
+      "type": "bomb",
+      "at": [
+       0.5,
+       0.537
+      ],
+      "scale": 0.5,
+      "snap": false
+     },
+     {
+      "type": "lottie",
+      "src": "pulse_ring.json",
+      "at": [
+       0.5,
+       0.5
+      ],
+      "size": 340,
+      "loop": true
+     }
+    ],
+    "fx": [
+     {
+      "type": "fog",
+      "intensity": 0.5
+     }
+    ],
+    "callouts": [
+     {
+      "text": "ARM/SAFE: SAFE",
+      "target": "prop:5",
+      "side": "right",
+      "color": "#3ddc84",
+      "start": 0.4,
+      "end": 3.6
+     },
+     {
+      "text": "ONE SWITCH",
+      "target": "prop:5",
+      "side": "left",
+      "color": "#ffd23a",
+      "start": 3.8
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.5,
+      "y": 0.5,
+      "zoom": 1.9
+     },
+     "to": {
+      "x": 0.5,
+      "y": 0.45,
+      "zoom": 1.2
+     }
+    }
+   }
+  }
+ ],
+ "metadata": {
+  "youtube_title": "The Hydrogen Bomb That Fell on North Carolina and Didn't Go Off",
+  "hashtags": [
+   "#ColdWar",
+   "#Goldsboro",
+   "#TrueStory"
+  ]
+ }
+}
