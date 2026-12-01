@@ -55,6 +55,12 @@ Responde a Luis en español. Proyecto: Shorts verticales en inglés sobre desast
 - **Ficha de publicación:** siempre con `"question"` (pregunta de opinión o dilema para los comentarios; ver EPISODE_FORMAT.md).
   En el corte transversal, dar a los personajes `mood` o `emote` en los momentos clave para que se les vea la cara.
 
+## Tres reglas de historia (norma de Luis, 1-12-2026; obligatorias desde el 2-12-2026, el validador las exige)
+1. **Primeros 5 s**: algo está pasando y hay riesgo (no un plano quieto con una pregunta).
+2. **Protagonista** con nombre y una meta (`protagonist`), presentado en las 2 primeras escenas y de vuelta en las 2 últimas; mejor alguien a quien apoyar.
+3. **Promesa en los primeros ~10 s y respuesta solo al final** (`promise.line` + `promise.payoff` en las 2 últimas escenas con `reveal`).
+Ver EPISODE_FORMAT.md («Tres reglas de historia»). Al elegir caso, preferir los que tienen un protagonista claro (rescates, supervivientes, el que avisó y nadie le creyó).
+
 ## Partes (norma de Luis, 25-11-2026)
 - Cada caso es **un vídeo de 1 parte**. Solo si la historia es excepcional, **como mucho 2 partes**; nunca 3.
 - Un caso de 2 partes cuenta como **un solo vídeo** del día: la misma producción hace y renderiza las dos partes, y al publicar

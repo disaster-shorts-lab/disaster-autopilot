@@ -470,3 +470,15 @@ Renderizador: `cutaway/render/src/InvScene.tsx` (capas 2D) + `Inv3D.tsx` (Three.
 Misterios y casos con **pistas**: desapariciones (MH370, vuelo 19, barcos fantasma), causas que se descubrieron con pruebas
 (caja negra, restos, informe oficial), últimas palabras documentadas, investigaciones que duraron años. Estructura recomendada:
 gancho con la hora exacta → la última prueba → giro («But…») → la pista que lo cambia todo → estado de hoy + pregunta.
+
+## Tres reglas de historia (Luis, 1-12-2026) — obligatorias desde los episodios del 2-12-2026
+Sacadas de un análisis de dos vídeos de la misma cuenta y la misma voz: 39 mil vistas frente a 3 millones. El validador las comprueba.
+1. **Primeros 5 s: algo está pasando y hay riesgo.** No un plano quieto con una pregunta. La escena 1 necesita acción visible
+   (`world`: `fx` o un actor con `action`/`emote`; `inv`: `alert`, `sky: storm`, `lost` o un beat con `flash`; `info`: `graphic` en el primer beat).
+2. **A quién le pasa: un protagonista.** Campo `"protagonist": {"name": "Captain Ernest McSorley", "goal": "llevar el barco y a sus 28 hombres a puerto"}`.
+   Persona o grupo con nombre (no «29 men» ni «the ship»), con algo que quiere o arriesga. Se nombra en la narración de las 2 primeras
+   escenas y vuelve en las 2 últimas (cómo acaba para él). Mejor alguien a quien apoyar: el que no se rinde, el que nadie creyó, el que salva a otros.
+3. **La respuesta, al final.** Campo `"promise": {"line": "<frase de las 2 primeras escenas>", "payoff": "<id de escena>"}`.
+   La promesa («One detail explains everything», «Only one thing kept them alive», «Investigators found it 30 years later») se oye en los
+   primeros ~10 s; la escena `payoff` está entre las 2 últimas, lleva `reveal: true` y trae un dato nuevo (un claim que no salió antes).
+   Entre medias, nada que adelante esa respuesta. Compatible con `ending_first`: se puede contar el desenlace (qué pasó) y guardar el porqué o el cómo.

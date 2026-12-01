@@ -237,6 +237,68 @@ def _hook(ep: dict, errs: list[str]) -> None:
             errs.append("hook: el primer beat necesita algo que se mueva ya en el fotograma 0 (graphic, pop o flash)")
 
 
+STORY_RULES_FROM = "2026-12-02"
+
+
+def _story_rules(ep: dict, errs: list[str]) -> None:
+    """Tres reglas de historia (Luis, 1-12-2026, de un análisis de 39 mil vs 3 millones de vistas), obligatorias desde el 2-12-2026:
+    1) en los primeros 5 s pasa algo con riesgo (no un plano quieto); 2) hay un protagonista con nombre y una meta, presentado en las
+    2 primeras escenas; 3) se promete algo en los primeros ~10 s y la respuesta no se da hasta las 2 últimas escenas (reveal)."""
+    if str(ep.get("episode_id", ""))[:10] < STORY_RULES_FROM:
+        return
+    sc = ep.get("scenes") or []
+    if len(sc) < 3:
+        return
+    n = len(sc)
+    nar = [" " + _plain(s.get("narration", "")) + " " for s in sc]
+    # 1) acción en los primeros 5 s
+    v = sc[0].get("visual") or {}
+    k = v.get("kind")
+    moving = (k == "world" and (v.get("fx") or any(a.get("action") or a.get("emote") for a in v.get("actors") or [])))\
+        or (k == "inv" and (v.get("alert") or v.get("sky") == "storm" or v.get("lost") is not None or any(b.get("flash") for b in v.get("beats") or [])))\
+        or (k == "info" and (v.get("beats") or [{}])[0].get("graphic") is not None)\
+        or k == "map"
+    if not moving:
+        errs.append("regla 1 (primeros 5 s): la escena 1 debe mostrar algo pasando con riesgo (world: fx o actor con action/emote; "
+                    "inv: alert, storm, lost o flash; info: graphic en el primer beat)")
+    # 2) protagonista
+    pr = ep.get("protagonist")
+    if not isinstance(pr, dict) or not pr.get("name") or not pr.get("goal"):
+        errs.append("regla 2: falta protagonist {name, goal} — a quién le pasa (persona o grupo con nombre) y qué quiere o arriesga")
+    else:
+        toks = [w for w in _plain(pr["name"]).split() if len(w) >= 3]
+        def said(i: int) -> bool:
+            return any(f" {w} " in nar[i] for w in toks)
+        if not toks or not (said(0) or said(1)):
+            errs.append(f"regla 2: el protagonista «{pr['name']}» debe nombrarse en la narración de las 2 primeras escenas")
+        if not (said(n - 1) or said(n - 2)):
+            errs.append(f"regla 2: el protagonista «{pr['name']}» debe volver en las 2 últimas escenas (cómo acaba para él)")
+    # 3) promesa al principio, respuesta al final
+    pm = ep.get("promise")
+    if not isinstance(pm, dict) or not pm.get("line") or not pm.get("payoff"):
+        errs.append("regla 3: falta promise {line, payoff} — la pregunta o promesa de los primeros 10 s y la escena que la responde")
+        return
+    line = _plain(pm["line"])
+    head = " ".join(_plain(s.get("narration", "")) for s in sc[:2])
+    pos = head.find(line)
+    if not line or pos < 0:
+        errs.append("regla 3: promise.line debe estar, tal cual, en la narración de las 2 primeras escenas")
+    elif len(head[: pos + len(line)].split()) > 32:
+        errs.append("regla 3: la promesa debe oírse en los primeros ~10 s (≤32 palabras desde el inicio)")
+    ids = [s.get("id") for s in sc]
+    if pm["payoff"] not in ids:
+        errs.append(f"regla 3: promise.payoff '{pm['payoff']}' no es una escena")
+        return
+    j = ids.index(pm["payoff"])
+    if j < n - 2:
+        errs.append("regla 3: la respuesta (promise.payoff) debe estar en una de las 2 últimas escenas")
+    if not sc[j].get("reveal"):
+        errs.append("regla 3: la escena de la respuesta debe llevar reveal: true")
+    before = {c for s in sc[:j] for c in (s.get("claim_ids") or [])}
+    if set(sc[j].get("claim_ids") or []) <= before:
+        errs.append("regla 3: la escena de la respuesta debe traer al menos un dato nuevo (un claim que no salga antes): no des la respuesta antes")
+
+
 def _norm(w: str) -> str:
     return re.sub(r"[^a-z0-9]", "", w.lower())
 
@@ -564,6 +626,7 @@ def validate(ep: dict) -> list[str]:
     if str(ep["episode_id"])[:10] >= "2026-11-26" and int(ep.get("parts") or 1) > 2:
         errs.append("parts: como mucho 2 partes por caso (norma de 25-11-2026)")
     _hook(ep, errs)
+    _story_rules(ep, errs)
     for i, sc in enumerate(ep["scenes"]):   # voz que actúa (acting.py)
         if "pause_before" in sc and not (isinstance(sc["pause_before"], (int, float)) and 0 <= sc["pause_before"] <= 0.8):
             errs.append(f"scenes[{i}].pause_before: segundos entre 0 y 0,8")
