@@ -267,8 +267,8 @@
    "parts": 1,
    "style": "investigation",
    "hook": "contradiction",
-   "status": "drafted",
-   "note": "Primer episodio del estilo investigación (3D), pedido por Luis el 1-12-2026 (~14:25: «busca una catástrofe… e intenta hacer un vídeo con este nuevo estilo»). Elegido por encajar con el formato (misterio sin causa cerrada, últimas palabras documentadas, sin mayday, barco de EE. UU. muy conocido, 29 muertos); el anterior (Goldsboro) fue cutaway. Fuentes: NTSB MAR-78-03 y Wikipedia (resumen de los informes de la Guardia Costera y la NTSB). Decorados nuevos: freighter, bridge, seabed. Vista previa local: 0 errores, 0 avisos. 145 palabras."
+   "status": "rendered",
+   "note": "Primer episodio del estilo investigación (3D), pedido por Luis el 1-12-2026 (~14:25: «busca una catástrofe… e intenta hacer un vídeo con este nuevo estilo»). Elegido por encajar con el formato (misterio sin causa cerrada, últimas palabras documentadas, sin mayday, barco de EE. UU. muy conocido, 29 muertos); el anterior (Goldsboro) fue cutaway. Fuentes: NTSB MAR-78-03 y Wikipedia (resumen de los informes de la Guardia Costera y la NTSB). Decorados nuevos: freighter, bridge, seabed. Vista previa local: 0 errores, 0 avisos. 145 palabras. Render pedido por Luis (Actions run 46657444062, 1-12 ~14:32): QA OK, 50,3 s, voz Gemini; aviso: cortes secos 3 (objetivo ≤2). Remotion tardó 2.458 s (≈49 s por segundo de vídeo con WebGL por software en el runner): demasiado caro para producción diaria, pendiente de optimizar. Pendiente de que Luis diga «publica»."
   }
  ],
  "series_pending": []
