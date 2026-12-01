@@ -1,0 +1,12 @@
+{"ts": "2026-12-01T13:34:49", "event": "episode_valid", "episode": "2026-12-01-edmund-fitzgerald-01-en", "scenes": 7, "words": 145}
+{"ts": "2026-12-01T13:34:50", "event": "voice_models_available", "models": ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]}
+{"ts": "2026-12-01T13:35:03", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-01T13:35:04", "event": "voice_paced", "raw_s": 48.07, "tight_s": 47.85, "tempo": 0.99, "wps": 3.03}
+{"ts": "2026-12-01T13:35:20", "event": "subtitles_forced", "match": 0.993, "words": 145}
+{"ts": "2026-12-01T13:35:20", "event": "voice_acted", "duration_s": 49.11}
+{"ts": "2026-12-01T13:35:20", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-01T13:35:20", "event": "timeline", "method": "forced", "duration_s": 50.27, "cuts": [7.1, 13.53, 21.2, 27.9, 33.43, 44.27]}
+{"ts": "2026-12-01T13:35:23", "event": "sfx_done"}
+{"ts": "2026-12-01T13:35:23", "event": "payoff", "at": [33.43]}
+{"ts": "2026-12-01T14:16:21", "event": "render_done", "seconds": 2458.5}
+{"ts": "2026-12-01T14:17:54", "event": "qa", "passed": true, "problems": [], "warnings": ["movimiento: cortes secos = 3 (objetivo <= 2)"], "motion": {"any_moving_pct": 89.4, "local_moving_pct": 89.4, "dead_pct": 10.6, "longest_dead_s": 2.23, "moving_area_pct": 9.3, "composition_change_s": 2.79, "hard_cuts": 3}, "duration_s": 50.27, "lufs": -14.2, "size_mb": 17.7}

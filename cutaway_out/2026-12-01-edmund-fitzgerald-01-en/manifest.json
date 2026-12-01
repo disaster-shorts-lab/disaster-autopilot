@@ -1,0 +1,156 @@
+{
+  "episode_id": "2026-12-01-edmund-fitzgerald-01-en",
+  "title": "The Edmund Fitzgerald",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.993,
+  "duration_s": 50.27,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 7.1
+    },
+    {
+      "id": "s2",
+      "start_s": 7.1,
+      "seconds": 6.43
+    },
+    {
+      "id": "s3",
+      "start_s": 13.53,
+      "seconds": 7.67
+    },
+    {
+      "id": "s4",
+      "start_s": 21.2,
+      "seconds": 6.7
+    },
+    {
+      "id": "s5",
+      "start_s": 27.9,
+      "seconds": 5.53
+    },
+    {
+      "id": "s6",
+      "start_s": 33.43,
+      "seconds": 10.83
+    },
+    {
+      "id": "s7",
+      "start_s": 44.27,
+      "seconds": 6.0
+    }
+  ],
+  "sources": [
+    {
+      "id": "wiki",
+      "title": "SS Edmund Fitzgerald (Wikipedia, summary of the USCG Marine Board and NTSB reports)",
+      "url": "https://en.wikipedia.org/wiki/SS_Edmund_Fitzgerald"
+    },
+    {
+      "id": "ntsb",
+      "title": "NTSB Marine Accident Report MAR-78-03: SS Edmund Fitzgerald sinking in Lake Superior, November 10, 1975",
+      "url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/MAR7803.pdf"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "text": "The SS Edmund Fitzgerald sank in Lake Superior on November 10, 1975; all 29 crew were lost.",
+      "source_ids": [
+        "wiki",
+        "ntsb"
+      ]
+    },
+    {
+      "id": "c2",
+      "text": "No distress signal was received from the Edmund Fitzgerald.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c3",
+      "text": "The freighter was 729 feet long overall. By 6 p.m. the nearby Arthur M. Anderson reported waves as high as 25 feet.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c4",
+      "text": "About 3:30 p.m. Captain McSorley radioed the Arthur M. Anderson that the ship was taking on water, had lost two vent covers and a fence railing, and had developed a list.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c5",
+      "text": "About 7:10 p.m. the Anderson asked how she was doing and McSorley replied: We are holding our own. Ten minutes later the Anderson could no longer reach her by radio or see her on radar.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c6",
+      "text": "The wreck lies in 530 feet of water in two large pieces. No bodies were recovered.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c7",
+      "text": "U.S. Coast Guard Marine Board (1977): ineffective hatch closures let water gradually flood the cargo hold.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c8",
+      "text": "NTSB (1978): sudden flooding of the cargo hold after hatch covers collapsed under giant boarding seas.",
+      "source_ids": [
+        "wiki",
+        "ntsb"
+      ]
+    },
+    {
+      "id": "c9",
+      "text": "The Lake Carriers' Association blamed a grounding on Six Fathom Shoal; divers later found no evidence of a recent grounding there.",
+      "source_ids": [
+        "wiki"
+      ]
+    }
+  ],
+  "metadata": {
+    "youtube_title": "The Ship That Vanished Without a Mayday #shorts",
+    "hashtags": [
+      "#EdmundFitzgerald",
+      "#LakeSuperior",
+      "#Shipwreck",
+      "#TrueStory"
+    ]
+  },
+  "synthetic_media": true,
+  "cover_s": 1.4,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [
+      "movimiento: cortes secos = 3 (objetivo <= 2)"
+    ],
+    "motion": {
+      "any_moving_pct": 89.4,
+      "local_moving_pct": 89.4,
+      "dead_pct": 10.6,
+      "longest_dead_s": 2.23,
+      "moving_area_pct": 9.3,
+      "composition_change_s": 2.79,
+      "hard_cuts": 3
+    },
+    "duration_s": 50.27,
+    "lufs": -14.2,
+    "size_mb": 17.7
+  }
+}
