@@ -4,10 +4,10 @@
 import React, { useLayoutEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 
-export type InvSet = "atc" | "desk" | "cockpit" | "ocean" | "hangar";
+export type InvSet = "atc" | "desk" | "cockpit" | "ocean" | "hangar" | "freighter" | "bridge" | "seabed";
 export type InvSky = "night" | "dusk" | "day" | "storm";
 export type InvCam = "push" | "orbit" | "drift" | "still";
-export const INV_SETS: InvSet[] = ["atc", "desk", "cockpit", "ocean", "hangar"];
+export const INV_SETS: InvSet[] = ["atc", "desk", "cockpit", "ocean", "hangar", "freighter", "bridge", "seabed"];
 
 export interface Inv3DProps { set: InvSet; sky?: InvSky; cam?: InvCam; alert?: boolean; lost?: number; t: number; dur: number; uid: string; dim?: number }
 
@@ -21,7 +21,7 @@ const hash = (s: string) => { let h = 2166136261; for (const c of s) { h ^= c.ch
 
 const M = (c: number, o: THREE.MeshStandardMaterialParameters = {}) => new THREE.MeshStandardMaterial({ color: c, flatShading: true, roughness: 0.85, ...o });
 
-interface Built { scene: THREE.Scene; camera: THREE.PerspectiveCamera; base: { pos: THREE.Vector3; look: THREE.Vector3 }; update: (t: number) => void; dispose: () => void }
+interface Built { scene: THREE.Scene; camera: THREE.PerspectiveCamera; base: { pos: THREE.Vector3; look: THREE.Vector3 }; update: (t: number) => void; roll?: (t: number) => number; dispose: () => void }
 
 class Kit {
   s: THREE.Scene; r: () => number; disposables: { dispose: () => void }[] = [];
@@ -303,8 +303,148 @@ function buildHangar(k: Kit, _sky: InvSky, p: Inv3DProps) {
     update: (t: number) => { red.intensity = p.alert ? 3 + 3 * Math.max(0, Math.sin(t * 7)) : 0; lights[2].intensity = 60 * (0.92 + 0.08 * Math.sin(t * 13)); } };
 }
 
-const BUILDERS: Record<InvSet, (k: Kit, sky: InvSky, p: Inv3DProps) => { pos: THREE.Vector3; look: THREE.Vector3; update: (t: number) => void }> = {
-  atc: buildAtc, desk: buildDesk, cockpit: buildCockpit, ocean: buildOcean, hangar: buildHangar,
+/** Carguero de los Grandes Lagos (casco largo, puente a proa, castillo a popa, escotillas): se usa en `freighter` y `seabed`. */
+function lakeFreighter(k: Kit, hullColor = 0x5a1d1a) {
+  const g = new THREE.Group();
+  const hull = new THREE.Mesh(new THREE.BoxGeometry(14, 1.6, 1.9), M(hullColor)); hull.position.y = 0.3; hull.castShadow = true; g.add(hull);
+  const bowShape = new THREE.Shape(); bowShape.moveTo(0, -0.95); bowShape.lineTo(1.4, 0); bowShape.lineTo(0, 0.95); bowShape.closePath();
+  const bowGeo = new THREE.ExtrudeGeometry(bowShape, { depth: 1.6, bevelEnabled: false }); bowGeo.rotateX(Math.PI / 2); bowGeo.translate(7, 1.1, 0);
+  const bow = new THREE.Mesh(bowGeo, M(hullColor)); g.add(bow); k.disposables.push(bowGeo);
+  const boot = new THREE.Mesh(new THREE.BoxGeometry(14.1, 0.5, 1.95), M(0x1b1b1f)); boot.position.y = -0.35; g.add(boot);   // franja oscura en la flotación
+  const deck = new THREE.Mesh(new THREE.BoxGeometry(13.6, 0.05, 1.8), M(0x6b2a24)); deck.position.y = 1.12; g.add(deck);
+  for (let i = 0; i < 14; i++) { const h = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.14, 1.3), M(0x8d9096)); h.position.set(-4.6 + i * 0.68, 1.2, 0); g.add(h); }
+  const pilot = new THREE.Mesh(new THREE.BoxGeometry(1.1, 1.3, 1.7), M(0xf0efe9)); pilot.position.set(6.1, 1.8, 0); pilot.castShadow = true; g.add(pilot);
+  const pw = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.3, 1.5), new THREE.MeshBasicMaterial({ color: 0xffe2a0 })); pw.position.set(6.66, 2.2, 0); g.add(pw);
+  const stern = new THREE.Mesh(new THREE.BoxGeometry(1.8, 1.2, 1.8), M(0xf0efe9)); stern.position.set(-6.0, 1.7, 0); stern.castShadow = true; g.add(stern);
+  const stack = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.25, 0.9, 10), M(0x1b1b1f)); stack.position.set(-6.4, 2.7, 0); g.add(stack);
+  const sw = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.25, 1.6), new THREE.MeshBasicMaterial({ color: 0xffd38a })); sw.position.set(-5.08, 1.9, 0); g.add(sw);
+  const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 1.4, 6), M(0xdedede)); mast.position.set(6.1, 3.1, 0); g.add(mast);
+  return k.add(g);
+}
+
+/** Lluvia: segmentos que caen en un volumen delante de la cámara (determinista con t). */
+function rain(k: Kit, n: number, center: THREE.Vector3, size: THREE.Vector3) {
+  const pos = new Float32Array(n * 6); const seeds: number[][] = [];
+  for (let i = 0; i < n; i++) seeds.push([k.r(), k.r(), k.r()]);
+  const geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.BufferAttribute(pos, 3)); k.disposables.push(geo);
+  const mat = new THREE.LineBasicMaterial({ color: 0xaab8cc, transparent: true, opacity: 0.45 }); k.disposables.push(mat);
+  k.add(new THREE.LineSegments(geo, mat));
+  return (t: number) => {
+    for (let i = 0; i < n; i++) { const [a, b, c] = seeds[i]; const y = center.y + size.y / 2 - (((t * 9 + c * size.y) % size.y));
+      const x = center.x - size.x / 2 + a * size.x + (y - center.y) * 0.25, z = center.z - size.z / 2 + b * size.z;
+      pos.set([x, y, z, x - 0.12, y + 0.55, z], i * 6); }
+    geo.attributes.position.needsUpdate = true;
+  };
+}
+
+function buildFreighter(k: Kit, sky: InvSky, p: Inv3DProps) {
+  const s = k.s; const storm = sky === "storm";
+  const bg = { night: 0x060a14, dusk: 0x2a1f35, day: 0x7fa6c9, storm: 0x161b24 }[sky];
+  s.background = new THREE.Color(bg); s.fog = new THREE.Fog(bg, 14, 48);
+  const geo = new THREE.PlaneGeometry(90, 90, 90, 90); geo.rotateX(-Math.PI / 2); k.disposables.push(geo);
+  const sea = new THREE.Mesh(geo, M(storm ? 0x1d3a4f : 0x123049, { roughness: 0.35, metalness: 0.15 })); sea.receiveShadow = true; k.add(sea);
+  const base = (geo.attributes.position.array as Float32Array).slice(); const amp = storm ? 0.9 : 0.3;
+  const wave = (x: number, z: number, t: number) => amp * (Math.sin(x * 0.32 + t * 1.3) + 0.7 * Math.sin(z * 0.55 - t * 1.0) + 0.35 * Math.sin((x - z) * 0.9 + t * 2.2));
+  const ship = lakeFreighter(k); ship.position.set(0, 0, -6); ship.rotation.y = -0.95;   // proa hacia la cámara en diagonal: se ve el barco entero
+  // espuma y rociones que rompen sobre la cubierta
+  const spray: { m: THREE.Mesh; ph: number; x: number }[] = [];
+  const sprayM = M(0xe8eef5, { transparent: true, opacity: 0.85 });
+  for (let i = 0; i < 26; i++) { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(0.18 + k.r() * 0.22, 0), sprayM); ship.add(m); spray.push({ m, ph: k.r(), x: -6 + k.r() * 13 }); }
+  const rainUp = storm ? rain(k, 500, new THREE.Vector3(0, 5, 0), new THREE.Vector3(22, 14, 14)) : null;
+  s.add(new THREE.HemisphereLight(0x7f9cd6, 0x050810, storm ? 0.7 : 0.5));
+  const key = new THREE.DirectionalLight(0xbfd0ff, storm ? 1.1 : 0.8); key.position.set(8, 14, 6); key.castShadow = true; s.add(key);
+  const bolt = new THREE.PointLight(0xdfe8ff, 0, 80, 0.8); bolt.position.set(-10, 18, -20); s.add(bolt);
+  const red = new THREE.PointLight(0xff3b30, 0, 10, 1.5); red.position.set(6, 3, -5); s.add(red);
+  const pos = geo.attributes.position;
+  return { pos: new THREE.Vector3(7.5, 5.5, 13), look: new THREE.Vector3(0.5, 1.2, -5.5),
+    update: (t: number) => {
+      const a = pos.array as Float32Array;
+      for (let i = 0; i < a.length; i += 3) a[i + 1] = wave(base[i], base[i + 2], t);
+      pos.needsUpdate = true; geo.computeVertexNormals();
+      // cabeceo y balance siguiendo el oleaje bajo proa y popa
+      const bowY = wave(3, -1, t), sternY = wave(-3, -11, t);
+      ship.position.y = (bowY + sternY) / 2 - 0.15; ship.rotation.z = Math.atan2(bowY - sternY, 12) * 1.4; ship.rotation.x = (storm ? 0.09 : 0.03) * Math.sin(t * 1.1);
+      for (const sp of spray) { const c = ((t * 0.7 + sp.ph) % 1); const burst = storm ? Math.max(0, Math.sin((t * 0.9 + sp.ph * 0.3) * Math.PI)) : 0.2;
+        sp.m.position.set(sp.x + c * 0.8, 1.2 + c * 2.2 * burst, (sp.ph - 0.5) * 2.4 * (1 + c)); sp.m.scale.setScalar(Math.max(0.01, (1 - c) * burst)); }
+      rainUp?.(t);
+      bolt.intensity = storm && (t % 3.7 < 0.1 || (t % 3.7 > 0.18 && t % 3.7 < 0.24)) ? 120 : 0;
+      red.intensity = p.alert ? 4 + 4 * Math.max(0, Math.sin(t * 7)) : 0;
+    } };
+}
+
+function buildBridge(k: Kit, sky: InvSky, p: Inv3DProps) {
+  const s = k.s;
+  s.background = new THREE.Color(0x0b0e14); s.fog = null;
+  k.room(0x3b3a36, 0x2b2f36, -3.6);
+  // ventanas de proa con mar embravecido
+  const { tx: seaTx } = k.canvasTex(1024, 512, (g) => {
+    const gr = g.createLinearGradient(0, 0, 0, 512); gr.addColorStop(0, sky === "storm" ? "#1a1f29" : "#0a1020"); gr.addColorStop(0.55, sky === "storm" ? "#3a4150" : "#16264a"); gr.addColorStop(0.56, "#13283a"); gr.addColorStop(1, "#0b1622");
+    g.fillStyle = gr; g.fillRect(0, 0, 1024, 512);
+    for (let i = 0; i < 60; i++) { g.fillStyle = `rgba(220,235,245,${0.15 + k.r() * 0.35})`; const x = k.r() * 1024, y = 290 + k.r() * 200; g.fillRect(x, y, 30 + k.r() * 90, 3 + k.r() * 4); }
+  });
+  for (const x of [-2.4, 0, 2.4]) {
+    const w = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 1.6), new THREE.MeshBasicMaterial({ map: seaTx, toneMapped: false })); w.position.set(x, 2.7, -3.48); k.add(w);
+  }
+  for (const x of [-3.5, -1.2, 1.2, 3.5]) k.box(0.2, 1.8, 0.15, M(0x1a1d24), x, 2.7, -3.42);
+  k.box(7.4, 0.2, 0.2, M(0x1a1d24), 0, 1.8, -3.42); k.box(7.4, 0.2, 0.2, M(0x1a1d24), 0, 3.6, -3.42);
+  const rainUp = sky === "storm" ? rain(k, 220, new THREE.Vector3(0, 2.7, -3.3), new THREE.Vector3(7, 1.8, 0.1)) : null;
+  // consola con radar, timón y radio
+  k.box(5.6, 1.0, 0.8, M(0x4a5260), 0, 0.5, -2.7);
+  const radar = radarScreen(k, false);
+  const rs = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.7), radar.mat); rs.position.set(1.6, 1.25, -2.45); rs.rotation.x = -0.6; k.add(rs);
+  k.box(1.0, 0.1, 0.8, M(0x2b2f36), 1.6, 1.02, -2.6);
+  const wheel = new THREE.Group(); wheel.position.set(0.55, 1.45, -2.15); k.add(wheel);
+  wheel.add(new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.04, 6, 20), M(0x6b4423)));
+  for (let i = 0; i < 8; i++) { const sp = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 1.05, 5), M(0x6b4423)); sp.rotation.z = (i * Math.PI) / 8; wheel.add(sp); }
+  k.box(0.12, 0.9, 0.12, M(0x2b2f36), 0.55, 0.95, -2.25);
+  // capitán de pie con el micrófono de la radio
+  const cap = k.person({ x: -0.55, z: -1.3, ry: 0.55, shirt: 0x1f2a44, hair: 0xd8d8d8, face: true });
+  const mic = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.16, 0.06), M(0x111111)); mic.position.set(0.18, 2.02, 0.18); cap.add(mic);
+  const arm = new THREE.Mesh(new THREE.CapsuleGeometry(0.085, 0.4, 4, 6), M(0x1f2a44)); arm.position.set(0.26, 1.75, 0.12); arm.rotation.x = -0.4; arm.rotation.z = 0.5; cap.add(arm);
+  const capHat = new THREE.Mesh(new THREE.CylinderGeometry(0.23, 0.25, 0.12, 12), M(0x1f2a44)); capHat.position.set(0, 2.2, 0.02); cap.add(capHat);
+  const cord = new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.012, 4, 12, Math.PI), M(0x111111)); cord.position.set(0.5, 1.6, 0.0); cord.rotation.y = 1.2; cap.add(cord);
+  s.add(new THREE.HemisphereLight(0x8090b0, 0x141210, 0.6));
+  const glow = new THREE.PointLight(0x46ff9a, 5, 3.5, 1.6); glow.position.set(1.6, 1.6, -2.2); s.add(glow);
+  const lamp = new THREE.SpotLight(0xffc98a, 26, 8, 0.6, 0.6, 1.4); lamp.position.set(0.2, 4.2, 0.8); lamp.target.position.set(-0.5, 1.5, -1.3); lamp.castShadow = true; s.add(lamp, lamp.target);
+  const bolt = new THREE.PointLight(0xdfe8ff, 0, 20, 1); bolt.position.set(0, 4, -6); s.add(bolt);
+  const red = new THREE.PointLight(0xff2a1a, 0, 7, 1.5); red.position.set(0, 3.4, -1); s.add(red);
+  return { pos: new THREE.Vector3(1.2, 2.4, 3.2), look: new THREE.Vector3(-0.2, 1.8, -2.0), roll: (t: number) => (sky === "storm" ? 0.045 : 0.015) * Math.sin(t * 0.9),
+    update: (t: number) => { radar.draw(-1 + t * 2.2, fadeAt(t, p.lost)); wheel.rotation.z = 0.35 * Math.sin(t * 0.8); rainUp?.(t);
+      bolt.intensity = sky === "storm" && (t % 3.3 < 0.1 || (t % 3.3 > 0.17 && t % 3.3 < 0.22)) ? 30 : 0;
+      red.intensity = p.alert ? 2.5 + 2.5 * Math.max(0, Math.sin(t * 7)) : 0; } };
+}
+
+function buildSeabed(k: Kit, _sky: InvSky, p: Inv3DProps) {
+  const s = k.s;
+  s.background = new THREE.Color(0x05203a); s.fog = new THREE.FogExp2(0x05203a, 0.05);
+  const geo = new THREE.PlaneGeometry(60, 60, 40, 40); geo.rotateX(-Math.PI / 2); k.disposables.push(geo);
+  const a = geo.attributes.position.array as Float32Array; for (let i = 0; i < a.length; i += 3) a[i + 1] = 0.25 * Math.sin(a[i] * 0.4) * Math.cos(a[i + 2] * 0.3) + 0.1 * k.r();
+  geo.computeVertexNormals();
+  k.add(new THREE.Mesh(geo, M(0x4a4a3a)));
+  // dos mitades: proa derecha y popa volcada a cierta distancia
+  const bow = lakeFreighter(k); bow.scale.setScalar(0.8); bow.position.set(2.5, 0.9, -5); bow.rotation.set(0.08, -0.5, 0.1);
+  bow.children.forEach((c) => { if (c.position.x < -1) c.visible = false; });
+  const sternG = lakeFreighter(k); sternG.scale.setScalar(0.8); sternG.position.set(-4, 1.1, -9); sternG.rotation.set(Math.PI, 0.6, 0.15);
+  sternG.children.forEach((c) => { if (c.position.x > -1) c.visible = false; });
+  for (let i = 0; i < 14; i++) { const d = k.box(0.3 + k.r() * 0.6, 0.1, 0.3 + k.r() * 0.5, M(0x3a2a24), -3 + k.r() * 7, 0.1, -9 + k.r() * 7); d.rotation.y = k.r() * 3; }
+  // haces de luz desde la superficie y partículas en suspensión
+  const shafts: THREE.Mesh[] = [];
+  for (let i = 0; i < 4; i++) { const sg = new THREE.ConeGeometry(1.2, 18, 12, 1, true); sg.translate(0, -9, 0); k.disposables.push(sg);
+    const m = new THREE.Mesh(sg, new THREE.MeshBasicMaterial({ color: 0x7fb4d6, transparent: true, opacity: 0.05, depthWrite: false, side: THREE.DoubleSide })); m.position.set(-4 + i * 3, 14, -6 + (i % 2) * 2); m.rotation.z = 0.15; k.add(m); shafts.push(m); }
+  const n = 300, pp = new Float32Array(n * 3); for (let i = 0; i < n; i++) pp.set([-8 + k.r() * 16, k.r() * 7, -12 + k.r() * 16], i * 3);
+  const pg = new THREE.BufferGeometry(); pg.setAttribute("position", new THREE.BufferAttribute(pp, 3)); k.disposables.push(pg);
+  const pts = new THREE.Points(pg, new THREE.PointsMaterial({ color: 0xbfd8e8, size: 0.05, transparent: true, opacity: 0.6 })); k.add(pts);
+  s.add(new THREE.HemisphereLight(0x6f9fc8, 0x0a1018, 1.2));
+  const top = new THREE.DirectionalLight(0x9cc8e8, 1.6); top.position.set(0, 20, 0); s.add(top);
+  const rov = new THREE.SpotLight(0xfff3d6, 140, 22, 0.4, 0.5, 1.2); rov.position.set(4, 3, 3); rov.target.position.set(1.5, 0.8, -5); s.add(rov, rov.target);
+  const red = new THREE.PointLight(0xff3b30, 0, 8, 1.5); red.position.set(1, 2, -4); s.add(red);
+  return { pos: new THREE.Vector3(4.5, 3.2, 6.5), look: new THREE.Vector3(-0.5, 0.8, -6.5),
+    update: (t: number) => { pts.position.y = 0.15 * Math.sin(t * 0.4); pts.rotation.y = t * 0.01; shafts.forEach((m, i) => { (m.material as THREE.MeshBasicMaterial).opacity = 0.04 + 0.025 * Math.sin(t * 0.7 + i); });
+      rov.target.position.set(1.5 + 1.5 * Math.sin(t * 0.35), 0.8, -5 - 1.5 * Math.cos(t * 0.3)); red.intensity = p.alert ? 2 + 2 * Math.max(0, Math.sin(t * 7)) : 0; } };
+}
+
+const BUILDERS: Record<InvSet, (k: Kit, sky: InvSky, p: Inv3DProps) => { pos: THREE.Vector3; look: THREE.Vector3; update: (t: number) => void; roll?: (t: number) => number }> = {
+  atc: buildAtc, desk: buildDesk, cockpit: buildCockpit, ocean: buildOcean, hangar: buildHangar, freighter: buildFreighter, bridge: buildBridge, seabed: buildSeabed,
 };
 
 function build(p: Inv3DProps): Built {
@@ -313,7 +453,7 @@ function build(p: Inv3DProps): Built {
   const sky = p.sky ?? "night";
   const b = BUILDERS[p.set](k, sky, p);
   const camera = new THREE.PerspectiveCamera(42, W / H, 0.1, 120);
-  return { scene, camera, base: { pos: b.pos, look: b.look }, update: b.update,
+  return { scene, camera, base: { pos: b.pos, look: b.look }, update: b.update, roll: b.roll,
     dispose: () => { scene.traverse((o) => { const m = o as THREE.Mesh; if (m.geometry) m.geometry.dispose(); const mat = m.material as THREE.Material | THREE.Material[] | undefined; if (Array.isArray(mat)) mat.forEach((x) => x.dispose()); else mat?.dispose(); }); k.disposables.forEach((d) => d.dispose()); } };
 }
 
@@ -331,6 +471,7 @@ function placeCamera(b: Built, cam: InvCam, t: number, dur: number) {
   }
   c.position.y += 0.03 * Math.sin(t * 1.7); c.position.x += 0.02 * Math.sin(t * 1.1);   // cámara en mano, muy suave
   c.lookAt(look);
+  if (b.roll) c.rotateZ(b.roll(t));   // el barco se balancea: la cámara va a bordo
 }
 
 /** Decorado 3D a pantalla completa. Se dibuja de forma síncrona en cada fotograma (preserveDrawingBuffer para la captura). */

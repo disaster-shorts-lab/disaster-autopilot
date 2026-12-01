@@ -443,7 +443,9 @@ Renderizador: `cutaway/render/src/InvScene.tsx` (capas 2D) + `Inv3D.tsx` (Three.
 **Escena** `visual.kind = "inv"`: `{set, sky?, cam?, alert?, lost?, transition?, beats: [...]}` (máx. 6 beats, ≤12 palabras entre beats).
 - `set` (decorado 3D): `atc` (torre de control de noche con radar), `desk` (investigador ante el portátil y tablero de corcho con hilos),
   `cockpit` (dos pilotos de espaldas, panel, parabrisas), `ocean` (mar con oleaje, restos flotando y barco con foco), `hangar`
-  (fuselaje reconstruido y restos etiquetados en una cuadrícula).
+  (fuselaje reconstruido y restos etiquetados en una cuadrícula), `freighter` (carguero de los Grandes Lagos cabeceando en el oleaje,
+  con rociones; con `sky: storm` lluvia y relámpagos), `bridge` (puente de mando: capitán con el micrófono de la radio, timón, radar
+  y ventanas al mar; la cámara se balancea), `seabed` (el pecio partido en dos en el fondo, haces de luz y foco de ROV).
 - `sky`: `night` (defecto), `dusk`, `day`, `storm` (en cabina: relámpagos). `cam`: `push` (defecto, acercamiento lento), `orbit`, `drift`, `still`.
 - `alert: true` = luz roja intermitente (en cabina, aviso WARN). `lost: s` (solo `atc`) = la estela del radar se apaga en ese segundo.
 - Cada **beat**: `{on, head?, hi?, tone?, hi_tone?, date?, screen?, flash?}`.

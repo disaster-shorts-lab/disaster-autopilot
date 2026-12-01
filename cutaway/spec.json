@@ -471,7 +471,10 @@
     "desk",
     "cockpit",
     "ocean",
-    "hangar"
+    "hangar",
+    "freighter",
+    "bridge",
+    "seabed"
   ],
   "inv_skies": [
     "night",
