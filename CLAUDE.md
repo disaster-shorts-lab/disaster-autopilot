@@ -142,6 +142,10 @@ Objetivo: 2 vídeos/día al inicio, 3/día cuando el motor sea estable. Sin audi
 - Arquitectura, depuración compleja, decisiones sobre vídeo o publicación: modelo principal.
 
 ## Límites
+- **Repositorio PÚBLICO desde el 1-12-2026** (Luis, para que los minutos de Actions sean gratis con el render 3D). Todo lo que se sube a
+  `main` y a `renders` lo puede ver cualquiera: **nunca** claves, tokens, contraseñas, correos privados ni datos personales de Luis en
+  archivos o commits; las credenciales solo como secretos de Actions. Los minutos de Actions ya no limitan el número de renders, pero la
+  norma de no renderizar sin permiso de Luis sigue vigente.
 - No publiques, no toques `publisher/approvals/` ni MP4 aprobados, no hagas push a `renders` salvo pilotos.
 - Sin servicios de pago ni credenciales en el código. **Instrucción actual de Luis (22-11-2026): las mejoras completadas del motor se integran directamente en main y se prueban después.** No publicar ni alterar vídeos aprobados sin orden explícita.
 - Consumo de Claude: `scripts/dev/claude_usage_report.sh` (ccusage, local y sin red).
