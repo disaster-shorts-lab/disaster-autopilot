@@ -1,0 +1,1245 @@
+{
+ "episode_id": "2026-12-02-quecreek-mine-01-en",
+ "title": "The Quecreek Mine Rescue",
+ "style": "cutaway",
+ "part": 1,
+ "parts": 1,
+ "pillar": "survival",
+ "music": "tension_v2",
+ "captions": true,
+ "title_card": false,
+ "hook": {
+  "type": "stakes"
+ },
+ "protagonist": {
+  "name": "Randy Fogle",
+  "goal": "keep his eight men alive until someone reaches them"
+ },
+ "promise": {
+  "line": "Only one untested idea can keep them alive.",
+  "payoff": "s6"
+ },
+ "characters": [
+  {
+   "id": "miners",
+   "label": "Miners",
+   "color": "#2f6bff",
+   "gear": "hardhat"
+  },
+  {
+   "id": "fogle",
+   "label": "Randy Fogle",
+   "color": "#ffcc1a",
+   "gear": "hardhat"
+  },
+  {
+   "id": "rescue",
+   "label": "Rescuers",
+   "color": "#ff7a1a",
+   "gear": "hardhat"
+  }
+ ],
+ "sources": [
+  {
+   "id": "msha",
+   "title": "MSHA Report of Investigation: Quecreek #1 Mine, nonfatal entrapment, July 24, 2002",
+   "url": "https://www.msha.gov/sites/default/files/Data_Reports/QuecreekInvestigationReport.pdf"
+  },
+  {
+   "id": "wiki",
+   "title": "Quecreek Mine rescue (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/Quecreek_Mine_rescue"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "text": "On July 24, 2002, about 240 feet underground, miners at Quecreek broke into the abandoned, flooded Saxman mine; an estimated 75 million gallons of water poured in.",
+   "source_ids": [
+    "msha",
+    "wiki"
+   ]
+  },
+  {
+   "id": "c2",
+   "text": "Nine miners in the 1-Left section, led by crew chief Randy Fogle, could not escape; nine others got out after a warning.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c3",
+   "text": "The cause was an undated, uncertified map of the old mine that did not show its final workings.",
+   "source_ids": [
+    "msha",
+    "wiki"
+   ]
+  },
+  {
+   "id": "c4",
+   "text": "The trapped miners moved to the highest ground they could find; most roped themselves together. They were trapped about 77 hours.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c5",
+   "text": "Rescuers started a 30-inch rescue hole; the first drill bit broke at 105 feet and a tool built in about three hours at a machine shop was used to retrieve it.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c6",
+   "text": "A 6.5-inch borehole reached the miners and compressed air was pumped down to keep an air pocket that held the water back. The method, proposed by MSHA expert John Urosek, had never been tried in the U.S.",
+   "source_ids": [
+    "wiki",
+    "msha"
+   ]
+  },
+  {
+   "id": "c7",
+   "text": "The capsule went down at 12:30 a.m. on July 28; Randy Fogle reached the surface first at about 1 a.m., and all nine miners were out alive by 2:45 a.m.",
+   "source_ids": [
+    "wiki"
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "Two hundred forty feet down, a wall bursts. Crew chief Randy Fogle and eight men are trapped.",
+   "claim_ids": [
+    "c1",
+    "c2"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "none",
+    "ground": {
+     "y": 0.0,
+     "material": "coal"
+    },
+    "tunnels": [
+     {
+      "points": [
+       [
+        -0.05,
+        0.6
+       ],
+       [
+        0.35,
+        0.62
+       ],
+       [
+        0.7,
+        0.58
+       ],
+       [
+        1.05,
+        0.6
+       ]
+      ],
+      "width": 260
+     }
+    ],
+    "supports": true,
+    "water": {
+     "y": [
+      0.7,
+      0.6
+     ],
+     "inTunnelsOnly": true
+    },
+    "actors": [
+     {
+      "character": "miners",
+      "pose": "run",
+      "on_tunnel": 0,
+      "progress": [
+       0.45,
+       0.85
+      ],
+      "crowd": 4,
+      "stagger": 0.18,
+      "lamp": true,
+      "emote": [
+       {
+        "type": "alarm",
+        "at": 0.6,
+        "dur": 2.5
+       }
+      ]
+     },
+     {
+      "character": "fogle",
+      "pose": "run",
+      "on_tunnel": 0,
+      "progress": [
+       0.4,
+       0.75
+      ],
+      "lamp": true,
+      "label": "Randy Fogle",
+      "emote": [
+       {
+        "type": "fear",
+        "at": 2.0,
+        "dur": 3
+       }
+      ]
+     }
+    ],
+    "fx": [
+     {
+      "type": "leak",
+      "at": [
+       0.08,
+       0.6
+      ],
+      "dir": "right",
+      "color": "#4a7fa8",
+      "start": 0.0
+     },
+     {
+      "type": "shake",
+      "start": 0.0,
+      "end": 1.6
+     },
+     {
+      "type": "splash",
+      "at": [
+       0.12,
+       0.66
+      ],
+      "start": 0.1
+     },
+     {
+      "type": "darkness",
+      "intensity": 0.55
+     }
+    ],
+    "callouts": [
+     {
+      "text": "240 FT DOWN",
+      "at": [
+       0.5,
+       0.48
+      ],
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 0.4
+     },
+     {
+      "text": "9 TRAPPED",
+      "at": [
+       0.7,
+       0.5
+      ],
+      "side": "up",
+      "color": "#ff3b30",
+      "start": 3.4
+     }
+    ],
+    "sounds": [
+     {
+      "type": "rushing_water",
+      "start": 0.0
+     },
+     {
+      "type": "rumble",
+      "start": 0.0,
+      "end": 2.0
+     }
+    ],
+    "camera": {
+     "keys": [
+      {
+       "t": 0,
+       "x": 0.25,
+       "y": 0.6,
+       "zoom": 2.4
+      },
+      {
+       "t": 3.0,
+       "x": 0.55,
+       "y": 0.58,
+       "zoom": 1.6
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "Their map was wrong. Only one untested idea can keep them alive.",
+   "claim_ids": [
+    "c3"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "dark",
+    "transition": "whip",
+    "beats": [
+     {
+      "head": "THE MAP",
+      "hi": "WAS WRONG",
+      "hi_tone": "red",
+      "flash": true,
+      "graphic": {
+       "type": "cards",
+       "items": [
+        {
+         "label": "Old mine map",
+         "text": "Undated. Uncertified."
+        },
+        {
+         "label": "Final tunnels",
+         "text": "Missing"
+        }
+       ],
+       "question": "Behind the wall?"
+      }
+     },
+     {
+      "on": "only one",
+      "head": "ONE IDEA",
+      "hi": "NEVER TRIED",
+      "hi_tone": "yellow",
+      "pop": "?"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "July twenty fourth, two thousand two. Fogle leads his men to the highest ground they can find. In the dark, most of them rope themselves together.",
+   "claim_ids": [
+    "c1",
+    "c4"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "none",
+    "transition": "fade",
+    "ground": {
+     "y": 0.0,
+     "material": "coal"
+    },
+    "tunnels": [
+     {
+      "points": [
+       [
+        -0.05,
+        0.75
+       ],
+       [
+        0.3,
+        0.7
+       ],
+       [
+        0.55,
+        0.55
+       ],
+       [
+        0.8,
+        0.45
+       ],
+       [
+        1.05,
+        0.44
+       ]
+      ],
+      "width": 220
+     }
+    ],
+    "supports": true,
+    "water": {
+     "y": [
+      0.82,
+      0.7
+     ],
+     "inTunnelsOnly": true
+    },
+    "actors": [
+     {
+      "character": "fogle",
+      "pose": "point",
+      "on_tunnel": 0,
+      "at": [
+       0.7,
+       0
+      ],
+      "facing": "right",
+      "lamp": true,
+      "label": "Randy Fogle",
+      "emote": [
+       {
+        "type": "alarm",
+        "at": 0.5,
+        "dur": 2
+       }
+      ]
+     },
+     {
+      "character": "miners",
+      "pose": "climb",
+      "on_tunnel": 0,
+      "progress": [
+       0.35,
+       0.62
+      ],
+      "crowd": 4,
+      "stagger": 0.15,
+      "lamp": true
+     },
+     {
+      "character": "miners",
+      "pose": "huddle",
+      "on_tunnel": 0,
+      "at": [
+       0.86,
+       0
+      ],
+      "crowd": 4,
+      "spread": 0.025,
+      "lamp": true,
+      "appear": 4.0,
+      "emote": [
+       {
+        "type": "cold",
+        "at": 5.0,
+        "dur": 3
+       }
+      ]
+     }
+    ],
+    "props": [
+     {
+      "type": "rope",
+      "at": [
+       0.8,
+       0.43
+      ],
+      "to": [
+       0.92,
+       0.43
+      ],
+      "appear": 5.5
+     }
+    ],
+    "fx": [
+     {
+      "type": "darkness",
+      "intensity": 0.65
+     },
+     {
+      "type": "flicker"
+     }
+    ],
+    "callouts": [
+     {
+      "text": "JULY 24, 2002",
+      "at": [
+       0.4,
+       0.55
+      ],
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 0.3,
+      "end": 2.6
+     },
+     {
+      "text": "HIGHEST GROUND",
+      "at": [
+       0.86,
+       0.38
+      ],
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 3.0
+     },
+     {
+      "text": "ROPED TOGETHER",
+      "at": [
+       0.86,
+       0.5
+      ],
+      "side": "down",
+      "color": "#ff3b30",
+      "start": 5.6
+     }
+    ],
+    "sounds": [
+     {
+      "type": "rushing_water",
+      "start": 0.0
+     },
+     {
+      "type": "cave",
+      "start": 0.0
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.45,
+      "y": 0.62,
+      "zoom": 1.8
+     },
+     "to": {
+      "x": 0.8,
+      "y": 0.47,
+      "zoom": 2.4
+     }
+    }
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "Up top, rescuers drill a hole thirty inches wide, straight down. One hundred five feet in, the drill bit snaps.",
+   "claim_ids": [
+    "c5"
+   ],
+   "pace": "fast",
+   "visual": {
+    "kind": "world",
+    "sky": "night",
+    "transition": "slide",
+    "ground": {
+     "y": 0.3,
+     "material": "earth",
+     "profile": [
+      [
+       -0.05,
+       0.31
+      ],
+      [
+       0.25,
+       0.28
+      ],
+      [
+       0.5,
+       0.3
+      ],
+      [
+       0.75,
+       0.27
+      ],
+      [
+       1.05,
+       0.3
+      ]
+     ]
+    },
+    "vehicles": [
+     {
+      "type": "drill_rig",
+      "x": 0.5,
+      "y": 0.29,
+      "scale": 0.7
+     }
+    ],
+    "props": [
+     {
+      "type": "drill_pipe",
+      "at": [
+       0.5,
+       0.3
+      ],
+      "to": [
+       0.5,
+       0.62
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "character": "rescue",
+      "pose": "look",
+      "at": [
+       0.3,
+       0.29
+      ],
+      "crowd": 3,
+      "emote": [
+       {
+        "type": "alarm",
+        "at": 4.6,
+        "dur": 2.5
+       }
+      ]
+     }
+    ],
+    "fx": [
+     {
+      "type": "spotlight",
+      "at": [
+       0.5,
+       0.25
+      ],
+      "radius": 0.22,
+      "intensity": 1.0
+     },
+     {
+      "type": "dust",
+      "at": [
+       0.5,
+       0.29
+      ]
+     },
+     {
+      "type": "sparks",
+      "at": [
+       0.5,
+       0.62
+      ],
+      "start": 4.4,
+      "end": 5.4
+     },
+     {
+      "type": "crack",
+      "at": [
+       0.5,
+       0.62
+      ],
+      "start": 4.4
+     }
+    ],
+    "callouts": [
+     {
+      "text": "30-INCH HOLE",
+      "at": [
+       0.5,
+       0.45
+      ],
+      "side": "right",
+      "color": "#ffd23a",
+      "start": 1.0
+     },
+     {
+      "text": "105 FT: BIT SNAPS",
+      "at": [
+       0.5,
+       0.62
+      ],
+      "side": "right",
+      "color": "#ff3b30",
+      "start": 4.5
+     }
+    ],
+    "sounds": [
+     {
+      "type": "drill",
+      "start": 0.0,
+      "end": 4.4
+     },
+     {
+      "type": "metal_tear",
+      "start": 4.4
+     },
+     {
+      "type": "thud",
+      "start": 4.6
+     }
+    ],
+    "camera": {
+     "keys": [
+      {
+       "t": 0,
+       "x": 0.45,
+       "y": 0.3,
+       "zoom": 1.7
+      },
+      {
+       "t": 3.6,
+       "x": 0.5,
+       "y": 0.6,
+       "zoom": 2.2
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "The rescue stops for hours. A machine shop builds a tool just to fish the broken bit out. Then the drill starts again.",
+   "claim_ids": [
+    "c5"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "night",
+    "transition": "zoom",
+    "ground": {
+     "y": 0.3,
+     "material": "earth",
+     "profile": [
+      [
+       -0.05,
+       0.31
+      ],
+      [
+       0.25,
+       0.28
+      ],
+      [
+       0.5,
+       0.3
+      ],
+      [
+       0.75,
+       0.27
+      ],
+      [
+       1.05,
+       0.3
+      ]
+     ]
+    },
+    "vehicles": [
+     {
+      "type": "drill_rig",
+      "x": 0.5,
+      "y": 0.29,
+      "scale": 0.7
+     }
+    ],
+    "props": [
+     {
+      "type": "drill_pipe",
+      "at": [
+       0.5,
+       0.3
+      ],
+      "to": [
+       0.5,
+       0.62
+      ]
+     },
+     {
+      "type": "cable",
+      "at": [
+       0.5,
+       0.18
+      ],
+      "to": [
+       0.5,
+       0.6
+      ],
+      "appear": 2.6
+     },
+     {
+      "type": "crane",
+      "at": [
+       0.72,
+       0.3
+      ],
+      "scale": 0.6
+     }
+    ],
+    "actors": [
+     {
+      "character": "rescue",
+      "pose": "pull",
+      "at": [
+       0.36,
+       0.29
+      ],
+      "crowd": 3,
+      "appear": 2.6
+     },
+     {
+      "character": "rescue",
+      "pose": "look",
+      "at": [
+       0.2,
+       0.29
+      ],
+      "crowd": 2,
+      "emote": [
+       {
+        "type": "question",
+        "at": 0.4,
+        "dur": 2
+       }
+      ]
+     }
+    ],
+    "fx": [
+     {
+      "type": "spotlight",
+      "at": [
+       0.5,
+       0.25
+      ],
+      "radius": 0.22,
+      "intensity": 1.0
+     },
+     {
+      "type": "dust",
+      "at": [
+       0.5,
+       0.29
+      ],
+      "start": 5.4
+     }
+    ],
+    "callouts": [
+     {
+      "text": "STOPPED",
+      "at": [
+       0.5,
+       0.42
+      ],
+      "side": "right",
+      "color": "#ff3b30",
+      "start": 0.4,
+      "end": 2.4
+     },
+     {
+      "text": "NEW TOOL",
+      "at": [
+       0.5,
+       0.55
+      ],
+      "side": "right",
+      "color": "#ffd23a",
+      "start": 2.8
+     },
+     {
+      "text": "DRILLING AGAIN",
+      "at": [
+       0.5,
+       0.42
+      ],
+      "side": "left",
+      "color": "#5fe08a",
+      "start": 5.6
+     }
+    ],
+    "sounds": [
+     {
+      "type": "clock_tick",
+      "start": 0.0,
+      "end": 2.6
+     },
+     {
+      "type": "drill",
+      "start": 5.4
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.5,
+      "y": 0.42,
+      "zoom": 2.0
+     },
+     "to": {
+      "x": 0.5,
+      "y": 0.5,
+      "zoom": 1.6
+     }
+    }
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "So how did nine men survive seventy seven hours as the water rose? Down a hole six and a half inches wide, rescuers pumped compressed air. The bubble held the water back. Nobody in America had tried it.",
+   "claim_ids": [
+    "c4",
+    "c6"
+   ],
+   "reveal": true,
+   "visual": {
+    "kind": "world",
+    "sky": "night",
+    "transition": "flash",
+    "ground": {
+     "y": 0.22,
+     "material": "earth",
+     "profile": [
+      [
+       -0.05,
+       0.23
+      ],
+      [
+       0.3,
+       0.2
+      ],
+      [
+       0.6,
+       0.22
+      ],
+      [
+       1.05,
+       0.21
+      ]
+     ]
+    },
+    "tunnels": [
+     {
+      "points": [
+       [
+        -0.05,
+        0.8
+       ],
+       [
+        0.35,
+        0.78
+       ],
+       [
+        0.6,
+        0.72
+       ],
+       [
+        1.05,
+        0.72
+       ]
+      ],
+      "width": 200
+     }
+    ],
+    "supports": true,
+    "water": {
+     "y": [
+      0.79,
+      0.82
+     ],
+     "inTunnelsOnly": true
+    },
+    "props": [
+     {
+      "type": "pipe",
+      "at": [
+       0.6,
+       0.22
+      ],
+      "to": [
+       0.6,
+       0.68
+      ]
+     },
+     {
+      "type": "hose",
+      "at": [
+       0.42,
+       0.22
+      ],
+      "to": [
+       0.6,
+       0.22
+      ]
+     },
+     {
+      "type": "gas_cylinder",
+      "at": [
+       0.36,
+       0.2
+      ],
+      "scale": 0.8
+     }
+    ],
+    "actors": [
+     {
+      "character": "miners",
+      "pose": "huddle",
+      "on_tunnel": 0,
+      "at": [
+       0.72,
+       0
+      ],
+      "crowd": 8,
+      "spread": 0.022,
+      "lamp": true,
+      "emote": [
+       {
+        "type": "relief",
+        "at": 7.0,
+        "dur": 3
+       }
+      ]
+     },
+     {
+      "character": "fogle",
+      "pose": "look",
+      "on_tunnel": 0,
+      "at": [
+       0.55,
+       0
+      ],
+      "facing": "right",
+      "lamp": true,
+      "label": "Randy Fogle"
+     },
+     {
+      "character": "rescue",
+      "pose": "pull",
+      "at": [
+       0.3,
+       0.21
+      ],
+      "crowd": 2
+     }
+    ],
+    "fx": [
+     {
+      "type": "darkness",
+      "intensity": 0.5
+     },
+     {
+      "type": "bubbles",
+      "at": [
+       0.6,
+       0.68
+      ],
+      "start": 3.6
+     },
+     {
+      "type": "pulse",
+      "at": [
+       0.65,
+       0.7
+      ],
+      "start": 5.6
+     },
+     {
+      "type": "glow",
+      "at": [
+       0.65,
+       0.7
+      ],
+      "start": 5.6
+     }
+    ],
+    "callouts": [
+     {
+      "text": "77 HOURS",
+      "at": [
+       0.7,
+       0.62
+      ],
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 1.0,
+      "end": 3.4
+     },
+     {
+      "text": "6.5-INCH HOLE",
+      "at": [
+       0.6,
+       0.45
+      ],
+      "side": "right",
+      "color": "#ffd23a",
+      "start": 3.8
+     },
+     {
+      "text": "AIR HOLDS WATER BACK",
+      "at": [
+       0.7,
+       0.66
+      ],
+      "side": "down",
+      "color": "#5fe08a",
+      "start": 6.6
+     },
+     {
+      "text": "FIRST TIME IN THE U.S.",
+      "at": [
+       0.5,
+       0.3
+      ],
+      "side": "up",
+      "color": "#ff3b30",
+      "start": 9.6
+     }
+    ],
+    "sounds": [
+     {
+      "type": "hiss",
+      "start": 3.6
+     },
+     {
+      "type": "rushing_water",
+      "start": 0.0,
+      "end": 6.0
+     }
+    ],
+    "camera": {
+     "keys": [
+      {
+       "t": 0,
+       "x": 0.65,
+       "y": 0.72,
+       "zoom": 2.2
+      },
+      {
+       "t": 3.4,
+       "x": 0.55,
+       "y": 0.45,
+       "zoom": 1.1
+      },
+      {
+       "t": 7.0,
+       "x": 0.66,
+       "y": 0.7,
+       "zoom": 2.0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "Just after one AM, Randy Fogle comes up first. By two forty five, all nine are out alive. Would you have kept calm down there?",
+   "claim_ids": [
+    "c7"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "night",
+    "transition": "fade",
+    "ground": {
+     "y": 0.55,
+     "material": "earth",
+     "profile": [
+      [
+       -0.05,
+       0.56
+      ],
+      [
+       0.2,
+       0.53
+      ],
+      [
+       0.45,
+       0.55
+      ],
+      [
+       0.7,
+       0.52
+      ],
+      [
+       1.05,
+       0.55
+      ]
+     ]
+    },
+    "vehicles": [
+     {
+      "type": "capsule",
+      "x": 0.5,
+      "y": [
+       0.72,
+       0.45
+      ],
+      "scale": 0.6,
+      "when": [
+       0,
+       2.2
+      ],
+      "ease": "out"
+     }
+    ],
+    "actors": [
+     {
+      "character": "fogle",
+      "pose": "cheer",
+      "at": [
+       0.6,
+       0.55
+      ],
+      "appear": 2.4,
+      "label": "Randy Fogle",
+      "emote": [
+       {
+        "type": "relief",
+        "at": 2.6,
+        "dur": 3
+       }
+      ]
+     },
+     {
+      "character": "rescue",
+      "pose": "cheer",
+      "at": [
+       0.32,
+       0.55
+      ],
+      "crowd": 6,
+      "spread": 0.035
+     },
+     {
+      "character": "miners",
+      "pose": "cheer",
+      "at": [
+       0.8,
+       0.55
+      ],
+      "crowd": 8,
+      "spread": 0.025,
+      "appear": 4.6
+     }
+    ],
+    "fx": [
+     {
+      "type": "spotlight",
+      "at": [
+       0.5,
+       0.48
+      ],
+      "radius": 0.2,
+      "intensity": 1.2
+     },
+     {
+      "type": "flash",
+      "start": 2.3
+     }
+    ],
+    "callouts": [
+     {
+      "text": "1:00 AM",
+      "at": [
+       0.47,
+       0.42
+      ],
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 0.4
+     },
+     {
+      "text": "9 OF 9 ALIVE",
+      "at": [
+       0.6,
+       0.45
+      ],
+      "side": "up",
+      "color": "#5fe08a",
+      "start": 4.8
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.5,
+      "y": 0.55,
+      "zoom": 1.8
+     },
+     "to": {
+      "x": 0.58,
+      "y": 0.5,
+      "zoom": 2.2
+     }
+    }
+   }
+  }
+ ],
+ "metadata": {
+  "youtube_title": "Nine Men, 240 Feet Down, and One Idea Nobody Had Tried #shorts",
+  "hashtags": [
+   "#Quecreek",
+   "#MineRescue",
+   "#SurvivalStory",
+   "#TrueStory"
+  ]
+ }
+}
