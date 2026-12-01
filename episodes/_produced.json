@@ -285,7 +285,7 @@
    "style": "cutaway",
    "hook": "stakes",
    "status": "drafted",
-   "note": "Pedido por Luis el 1-12 21:47 («Crea el siguiente video»). Primer episodio con las tres reglas de historia: protagonista Randy Fogle, promesa «Only one untested idea can keep them alive» → respuesta en s6 (aire comprimido). Rescate con protagonista, como Chile y Tham Luang. Fuentes: informe MSHA y Wikipedia. Vista previa: 0 errores, 0 avisos. 163 palabras. Render cutaway (run 46742371604) cancelado a petición de Luis (21:53): a partir de ahora, estilo investigación 3D hasta nuevo aviso."
+   "note": "Pedido por Luis el 1-12 21:47 («Crea el siguiente video»). Primer episodio con las tres reglas de historia: protagonista Randy Fogle, promesa «Only one untested idea can keep them alive» → respuesta en s6 (aire comprimido). Rescate con protagonista, como Chile y Tham Luang. Fuentes: informe MSHA y Wikipedia. Vista previa: 0 errores, 0 avisos. 163 palabras. Render cutaway (run 46742371604) cancelado a petición de Luis (21:53): a partir de ahora, estilo investigación 3D hasta nuevo aviso. Render 3D 1 (run 46744848521): 56,3 s, voz Gemini, Remotion 2.388 s (≈42 s por segundo de vídeo, frente a 49 del Fitzgerald: la media resolución solo ahorra ~13 % en el runner). QA FALLÓ: tramo negro 18,1–18,6 s (la cámara orbit de s3 salía por la pared de la galería). Corregido con límites de cámara en mine y bridge; se relanza (repo ya público, sin coste de minutos)."
   }
  ],
  "series_pending": []

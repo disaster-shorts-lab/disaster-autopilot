@@ -28,7 +28,8 @@ const hash = (s: string) => { let h = 2166136261; for (const c of s) { h ^= c.ch
 
 const M = (c: number, o: THREE.MeshStandardMaterialParameters = {}) => new THREE.MeshStandardMaterial({ color: c, flatShading: true, roughness: 0.85, ...o });
 
-interface Built { scene: THREE.Scene; camera: THREE.PerspectiveCamera; base: { pos: THREE.Vector3; look: THREE.Vector3 }; update: (t: number) => void; roll?: (t: number) => number; dispose: () => void }
+interface Built { scene: THREE.Scene; camera: THREE.PerspectiveCamera; base: { pos: THREE.Vector3; look: THREE.Vector3 }; update: (t: number) => void; roll?: (t: number) => number;
+  /** límites de la cámara en decorados cerrados (que nunca atraviese una pared) */ bounds?: { x: [number, number]; y: [number, number] }; dispose: () => void }
 
 class Kit {
   s: THREE.Scene; r: () => number; disposables: { dispose: () => void }[] = [];
@@ -415,7 +416,7 @@ function buildBridge(k: Kit, sky: InvSky, p: Inv3DProps) {
   const lamp = new THREE.SpotLight(0xffc98a, 26, 8, 0.6, 0.6, 1.4); lamp.position.set(0.2, 4.2, 0.8); lamp.target.position.set(-0.5, 1.5, -1.3); lamp.castShadow = true; s.add(lamp, lamp.target);
   const bolt = new THREE.PointLight(0xdfe8ff, 0, 20, 1); bolt.position.set(0, 4, -6); s.add(bolt);
   const red = new THREE.PointLight(0xff2a1a, 0, 7, 1.5); red.position.set(0, 3.4, -1); s.add(red);
-  return { pos: new THREE.Vector3(1.2, 2.4, 3.2), look: new THREE.Vector3(-0.2, 1.8, -2.0), roll: (t: number) => (sky === "storm" ? 0.045 : 0.015) * Math.sin(t * 0.9),
+  return { pos: new THREE.Vector3(1.2, 2.4, 3.2), look: new THREE.Vector3(-0.2, 1.8, -2.0), bounds: { x: [-3.3, 3.3] as [number, number], y: [0.8, 3.6] as [number, number] }, roll: (t: number) => (sky === "storm" ? 0.045 : 0.015) * Math.sin(t * 0.9),
     update: (t: number) => { radar.draw(-1 + t * 2.2, fadeAt(t, p.lost)); wheel.rotation.z = 0.35 * Math.sin(t * 0.8); rainUp?.(t);
       bolt.intensity = sky === "storm" && (t % 3.3 < 0.1 || (t % 3.3 > 0.17 && t % 3.3 < 0.22)) ? 30 : 0;
       red.intensity = p.alert ? 2.5 + 2.5 * Math.max(0, Math.sin(t * 7)) : 0; } };
@@ -487,7 +488,7 @@ function buildMine(k: Kit, _sky: InvSky, p: Inv3DProps) {
   const deep = new THREE.PointLight(0x6fa8d8, 12, 18, 1.2); deep.position.set(0, 2, -16); s.add(deep);
   const red = new THREE.PointLight(0xff3b30, 0, 9, 1.5); red.position.set(0, 2.4, -2); s.add(red);
   const [l0, l1] = p.level ?? [0.15, 0.15];
-  return { pos: new THREE.Vector3(2.0, 2.9, 8.5), look: new THREE.Vector3(-0.1, 1.5, -4.6),
+  return { pos: new THREE.Vector3(2.0, 2.9, 8.5), look: new THREE.Vector3(-0.1, 1.5, -4.6), bounds: { x: [-2.1, 2.1] as [number, number], y: [0.9, 3.5] as [number, number] },
     update: (t: number) => {
       const lv = l0 + (l1 - l0) * Math.min(1, t / Math.max(0.5, p.dur)); const wy = 0.05 + lv * 1.2;
       bulb.intensity = 16 * (0.9 + 0.1 * Math.sin(t * 17));
@@ -545,7 +546,7 @@ function buildDrillsite(k: Kit, _sky: InvSky, p: Inv3DProps) {
     } };
 }
 
-const BUILDERS: Record<InvSet, (k: Kit, sky: InvSky, p: Inv3DProps) => { pos: THREE.Vector3; look: THREE.Vector3; update: (t: number) => void; roll?: (t: number) => number }> = {
+const BUILDERS: Record<InvSet, (k: Kit, sky: InvSky, p: Inv3DProps) => { pos: THREE.Vector3; look: THREE.Vector3; update: (t: number) => void; roll?: (t: number) => number; bounds?: { x: [number, number]; y: [number, number] } }> = {
   atc: buildAtc, desk: buildDesk, cockpit: buildCockpit, ocean: buildOcean, hangar: buildHangar, freighter: buildFreighter, bridge: buildBridge, seabed: buildSeabed, mine: buildMine, drillsite: buildDrillsite,
 };
 
@@ -555,7 +556,7 @@ function build(p: Inv3DProps): Built {
   const sky = p.sky ?? "night";
   const b = BUILDERS[p.set](k, sky, p);
   const camera = new THREE.PerspectiveCamera(42, W / H, 0.1, 120);
-  return { scene, camera, base: { pos: b.pos, look: b.look }, update: b.update, roll: b.roll,
+  return { scene, camera, base: { pos: b.pos, look: b.look }, update: b.update, roll: b.roll, bounds: b.bounds,
     dispose: () => { scene.traverse((o) => { const m = o as THREE.Mesh; if (m.geometry) m.geometry.dispose(); const mat = m.material as THREE.Material | THREE.Material[] | undefined; if (Array.isArray(mat)) mat.forEach((x) => x.dispose()); else mat?.dispose(); }); k.disposables.forEach((d) => d.dispose()); } };
 }
 
@@ -572,6 +573,7 @@ function placeCamera(b: Built, cam: InvCam, t: number, dur: number) {
     c.position.copy(pos.clone().lerp(look, 0.32 * e));
   }
   c.position.y += 0.03 * Math.sin(t * 1.7); c.position.x += 0.02 * Math.sin(t * 1.1);   // cámara en mano, muy suave
+  if (b.bounds) { c.position.x = Math.min(b.bounds.x[1], Math.max(b.bounds.x[0], c.position.x)); c.position.y = Math.min(b.bounds.y[1], Math.max(b.bounds.y[0], c.position.y)); }
   c.lookAt(look);
   if (b.roll) c.rotateZ(b.roll(t));   // el barco se balancea: la cámara va a bordo
 }
