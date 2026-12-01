@@ -557,6 +557,12 @@ def _inv(v: dict, narration: str, claim_text: str, framing: bool, where: str, er
     for k, opts in (("sky", "inv_skies"), ("cam", "inv_cams")):
         if k in v and v[k] not in SPEC[opts]:
             errs.append(f"{where}.{k} '{v[k]}' no existe ({', '.join(SPEC[opts])})")
+    lv = v.get("level")
+    if lv is not None and not (isinstance(lv, list) and len(lv) == 2 and all(isinstance(x, (int, float)) and 0 <= x <= 1 for x in lv)):
+        errs.append(f"{where}.level: [inicio, fin] entre 0 y 1 (solo set mine)")
+    for f, only in (("level", "mine"), ("air", "mine"), ("breach", "mine"), ("capsule", "drillsite")):
+        if f in v and v.get("set") != only:
+            errs.append(f"{where}.{f} solo vale para set {only}")
     if "lost" in v and not isinstance(v["lost"], (int, float)):
         errs.append(f"{where}.lost: segundos desde el inicio de la escena")
     beats = v.get("beats")

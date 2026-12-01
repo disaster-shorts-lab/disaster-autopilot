@@ -474,7 +474,9 @@
     "hangar",
     "freighter",
     "bridge",
-    "seabed"
+    "seabed",
+    "mine",
+    "drillsite"
   ],
   "inv_skies": [
     "night",

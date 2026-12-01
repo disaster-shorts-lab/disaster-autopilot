@@ -177,7 +177,8 @@ export interface InvBeat {
   screen?: InvScreen | null;               // undefined = hereda la anterior; null = vuelve al decorado
   flash?: boolean;
 }
-export interface InvVisual { kind: "inv"; set: "atc" | "desk" | "cockpit" | "ocean" | "hangar" | "freighter" | "bridge" | "seabed"; sky?: "night" | "dusk" | "day" | "storm";
+export interface InvVisual { kind: "inv"; set: "atc" | "desk" | "cockpit" | "ocean" | "hangar" | "freighter" | "bridge" | "seabed" | "mine" | "drillsite";
+  level?: [number, number]; air?: boolean; breach?: boolean; capsule?: boolean; sky?: "night" | "dusk" | "day" | "storm";
   cam?: "push" | "orbit" | "drift" | "still"; alert?: boolean; lost?: number; beats: InvBeat[]; transition?: string }
 
 export type Visual = WorldVisual | MapVisual | CardVisual | InfoVisual | InvVisual;

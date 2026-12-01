@@ -4,14 +4,21 @@
 import React, { useLayoutEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 
-export type InvSet = "atc" | "desk" | "cockpit" | "ocean" | "hangar" | "freighter" | "bridge" | "seabed";
+export type InvSet = "atc" | "desk" | "cockpit" | "ocean" | "hangar" | "freighter" | "bridge" | "seabed" | "mine" | "drillsite";
 export type InvSky = "night" | "dusk" | "day" | "storm";
 export type InvCam = "push" | "orbit" | "drift" | "still";
-export const INV_SETS: InvSet[] = ["atc", "desk", "cockpit", "ocean", "hangar", "freighter", "bridge", "seabed"];
+export const INV_SETS: InvSet[] = ["atc", "desk", "cockpit", "ocean", "hangar", "freighter", "bridge", "seabed", "mine", "drillsite"];
 
-export interface Inv3DProps { set: InvSet; sky?: InvSky; cam?: InvCam; alert?: boolean; lost?: number; t: number; dur: number; uid: string; dim?: number }
+export interface Inv3DProps { set: InvSet; sky?: InvSky; cam?: InvCam; alert?: boolean; lost?: number; t: number; dur: number; uid: string; dim?: number;
+  /** mine: nivel del agua [inicio, fin] de 0 (seco) a 1 (hasta el techo) */ level?: [number, number];
+  /** mine: tubería de aire comprimido con burbujas */ air?: boolean;
+  /** mine: chorro de agua entrando por el fondo */ breach?: boolean;
+  /** drillsite: la cápsula de rescate sube por el pozo */ capsule?: boolean }
 
 const W = 1080, H = 1920;
+// Resolución interna del 3D (1-12-2026): el WebGL por software (SwiftShader) cuesta por píxel; a 0,5 se dibujan 4 veces menos
+// píxeles y el canvas se escala por CSS. Los textos (titular, subtítulos, pruebas) son HTML y siguen nítidos a 1080×1920.
+const Q = 0.5;
 
 function rng(seed: number) {   // mulberry32
   let a = seed >>> 0;
@@ -443,8 +450,103 @@ function buildSeabed(k: Kit, _sky: InvSky, p: Inv3DProps) {
       rov.target.position.set(1.5 + 1.5 * Math.sin(t * 0.35), 0.8, -5 - 1.5 * Math.cos(t * 0.3)); red.intensity = p.alert ? 2 + 2 * Math.max(0, Math.sin(t * 7)) : 0; } };
 }
 
+function buildMine(k: Kit, _sky: InvSky, p: Inv3DProps) {
+  const s = k.s;
+  s.background = new THREE.Color(0x07080b); s.fog = new THREE.FogExp2(0x07080b, 0.045);
+  const rockM = M(0x5a5048), coalM = M(0x34323a), woodM = M(0x8a6238);
+  // galería larga hacia el fondo (donde está la brecha); suelo rugoso
+  const floorGeo = new THREE.PlaneGeometry(6, 34, 12, 60); floorGeo.rotateX(-Math.PI / 2); k.disposables.push(floorGeo);
+  const fa = floorGeo.attributes.position.array as Float32Array; for (let i = 0; i < fa.length; i += 3) fa[i + 1] = 0.08 * k.r();
+  floorGeo.computeVertexNormals(); const floor = new THREE.Mesh(floorGeo, coalM); floor.position.z = -12; floor.receiveShadow = true; k.add(floor);
+  for (let i = 0; i < 46; i++) { const z = -28 + i * 0.75; for (const sx of [-1, 1]) { const bx = k.box(0.6 + k.r() * 0.5, 3.6 + k.r() * 0.6, 0.8, i % 3 ? rockM : coalM, sx * (2.9 + k.r() * 0.25), 1.8, z); bx.rotation.y = (k.r() - 0.5) * 0.3; }
+    const c = k.box(6.4, 0.5, 0.8, rockM, 0, 3.95 + k.r() * 0.15, z); c.rotation.x = (k.r() - 0.5) * 0.1; }
+  for (let i = 0; i < 15; i++) { const z = -27 + i * 2.2; k.box(0.18, 3.6, 0.18, woodM, -2.35, 1.8, z); k.box(0.18, 3.6, 0.18, woodM, 2.35, 1.8, z); k.box(5.0, 0.2, 0.22, woodM, 0, 3.62, z); }
+  // el terreno más alto: un montículo donde se refugian
+  const mound = new THREE.Mesh(new THREE.CylinderGeometry(1.9, 2.4, 0.6, 12), M(0x4a4440)); mound.position.set(0, 0.3, -4.2); mound.receiveShadow = true; k.add(mound);
+  // agua: sube según `level` (1 = casi la cima del montículo y más)
+  const wGeo = new THREE.PlaneGeometry(6, 34, 24, 60); wGeo.rotateX(-Math.PI / 2); k.disposables.push(wGeo);
+  const water = new THREE.Mesh(wGeo, M(0x2f5b78, { roughness: 0.2, metalness: 0.25, transparent: true, opacity: 0.9 })); water.position.z = -12; k.add(water);
+  const wBase = (wGeo.attributes.position.array as Float32Array).slice();
+  const jets: { m: THREE.Mesh; ph: number }[] = [];
+  if (p.breach) { const jm = M(0x9cc4dc, { transparent: true, opacity: 0.8 });
+    for (let i = 0; i < 50; i++) { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(0.16 + k.r() * 0.22, 0), jm); k.add(m); jets.push({ m, ph: k.r() }); } }
+  // mineros sobre el montículo, de cara a la cámara; el del casco amarillo es el jefe de turno
+  const crew = [[0.0, -3.4], [-0.75, -3.7], [0.75, -3.6], [-1.3, -4.3], [-0.4, -4.5], [0.4, -4.4], [1.25, -4.2], [-0.8, -5.1], [0.7, -5.1]];
+  const lamps: THREE.SpotLight[] = [];
+  crew.forEach(([x, z], i) => {
+    k.person({ x, y: 0.6, z, ry: (k.r() - 0.5) * 0.7, shirt: i === 0 ? 0x3a4a6a : 0x2b3a55, pants: 0x1f2430, hardhat: true, cap: i === 0 ? 0xffcc1a : 0xe8e8e8, face: true });
+    if (i < 4) { const l = new THREE.SpotLight(0xfff1c8, 18, 12, 0.35, 0.5, 1.3); l.position.set(x, 2.75, z + 0.2); l.target.position.set(x * 0.5, 0.2, z + 5); s.add(l, l.target); lamps.push(l); }
+  });
+  const bubbles: { m: THREE.Mesh; ph: number; x: number; z: number }[] = [];
+  if (p.air) { const pipe = k.add(new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 2.2, 10), M(0xb0b8c0, { metalness: 0.6, roughness: 0.4 }))); pipe.position.set(1.9, 2.6, -3.0);
+    const bm = M(0xe6f6ff, { transparent: true, opacity: 0.75 });
+    for (let i = 0; i < 36; i++) { const m = new THREE.Mesh(new THREE.SphereGeometry(0.05 + k.r() * 0.06, 6, 6), bm); k.add(m); bubbles.push({ m, ph: k.r(), x: 1.9 + (k.r() - 0.5) * 0.9, z: -3.0 + (k.r() - 0.5) * 0.9 }); } }
+  s.add(new THREE.HemisphereLight(0x8090a8, 0x141210, 0.8));
+  const bulb = new THREE.PointLight(0xffc27a, 16, 10, 1.3); bulb.position.set(0.3, 3.3, -2.4); bulb.castShadow = true; s.add(bulb);
+  const bulbM = k.add(new THREE.Mesh(new THREE.SphereGeometry(0.08, 8, 6), new THREE.MeshBasicMaterial({ color: 0xffe0a0 }))); bulbM.position.copy(bulb.position);
+  const deep = new THREE.PointLight(0x6fa8d8, 12, 18, 1.2); deep.position.set(0, 2, -16); s.add(deep);
+  const red = new THREE.PointLight(0xff3b30, 0, 9, 1.5); red.position.set(0, 2.4, -2); s.add(red);
+  const [l0, l1] = p.level ?? [0.15, 0.15];
+  return { pos: new THREE.Vector3(2.0, 2.9, 8.5), look: new THREE.Vector3(-0.1, 1.5, -4.6),
+    update: (t: number) => {
+      const lv = l0 + (l1 - l0) * Math.min(1, t / Math.max(0.5, p.dur)); const wy = 0.05 + lv * 1.2;
+      bulb.intensity = 16 * (0.9 + 0.1 * Math.sin(t * 17));
+      const a = wGeo.attributes.position.array as Float32Array;
+      for (let i = 0; i < a.length; i += 3) a[i + 1] = wy + 0.05 * Math.sin(wBase[i] * 2 + t * 3) + 0.04 * Math.sin(wBase[i + 2] * 1.5 - t * 2.5) + (p.breach ? 0.12 * Math.exp(-((wBase[i + 2] + 13) ** 2) / 12) * Math.sin(t * 9 + wBase[i]) : 0);
+      wGeo.attributes.position.needsUpdate = true; wGeo.computeVertexNormals();
+      for (const j of jets) { const c = (t * 1.3 + j.ph) % 1; j.m.position.set((j.ph - 0.5) * 2.8, 3.2 - c * 3.0 + Math.sin(j.ph * 9) * 0.2, -26 + c * 6); j.m.scale.setScalar(0.6 + c); }
+      for (const b of bubbles) { const c = (t * 0.6 + b.ph) % 1; b.m.position.set(b.x + Math.sin(t * 2 + b.ph * 7) * 0.05, wy - 0.15 + c * 0.4, b.z); b.m.visible = c < 0.95; }
+      lamps.forEach((l, i) => { l.target.position.x = Math.sin(t * 0.6 + i) * 1.0; });
+      red.intensity = p.alert ? 3 + 3 * Math.max(0, Math.sin(t * 7)) : 0;
+    } };
+}
+
+function buildDrillsite(k: Kit, _sky: InvSky, p: Inv3DProps) {
+  const s = k.s;
+  s.background = new THREE.Color(0x070b16); s.fog = new THREE.Fog(0x070b16, 14, 40);
+  const g = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), M(0x3b3326)); g.rotation.x = -Math.PI / 2; g.receiveShadow = true; k.add(g);
+  for (let i = 0; i < 30; i++) { const m = k.box(0.3 + k.r() * 0.6, 0.08, 0.3 + k.r() * 0.6, M(0x4a4130), -8 + k.r() * 16, 0.02, -10 + k.r() * 14); m.rotation.y = k.r() * 3; }
+  // torre de perforación de celosía sobre un camión
+  const rig = new THREE.Group(); k.add(rig); rig.position.set(0, 0, -3);
+  const truck = new THREE.Mesh(new THREE.BoxGeometry(3.4, 1.0, 1.6), M(0xd9a21b)); truck.position.set(-1.2, 0.6, 0); rig.add(truck);
+  const cab = new THREE.Mesh(new THREE.BoxGeometry(1.0, 1.0, 1.5), M(0xd9a21b)); cab.position.set(-3.2, 0.9, 0); rig.add(cab);
+  for (const [x, z] of [[-0.5, -0.5], [0.5, -0.5], [-0.5, 0.5], [0.5, 0.5]]) { const leg = new THREE.Mesh(new THREE.BoxGeometry(0.1, 7, 0.1), M(0xc8c8c8)); leg.position.set(x * (1 - 0.0), 4.4, z); leg.castShadow = true; rig.add(leg); }
+  for (let i = 0; i < 10; i++) { const y = 1.4 + i * 0.7; for (const rot of [0, Math.PI / 2]) { const b = new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.06, 0.06), M(0xb0b0b0)); b.position.set(0, y, 0); b.rotation.y = rot; rig.add(b); const d = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.04, 0.04), M(0x9a9a9a)); d.position.set(0, y + 0.35, rot ? 0.5 : -0.5); d.rotation.set(0, rot, 0.6); rig.add(d); } }
+  const pipe = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 6.5, 12), M(0x6f747d, { metalness: 0.5 })); pipe.position.set(0, 4.0, 0); rig.add(pipe);
+  const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.65, 0.3, 16), M(0x2a2a2a)); collar.position.set(0, 0.15, 0); rig.add(collar);
+  // cápsula de rescate
+  const cap = new THREE.Group(); rig.add(cap);
+  const capB = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 2.4, 14), M(0xffd21a)); cap.add(capB);
+  const capT = new THREE.Mesh(new THREE.ConeGeometry(0.32, 0.4, 14), M(0xd9a21b)); capT.position.y = 1.4; cap.add(capT);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.33, 0.04, 6, 16), M(0xe8322b)); ring.rotation.x = Math.PI / 2; ring.position.y = 0.4; cap.add(ring);
+  cap.visible = !!p.capsule;
+  // focos en postes, rescatadores, generador, polvo
+  const flood: THREE.SpotLight[] = [];
+  for (const [x, z] of [[-5, 1], [4.5, -0.5], [-2, -8]]) { k.box(0.12, 5, 0.12, M(0x555555), x, 2.5, z);
+    const head = k.box(0.8, 0.4, 0.3, M(0xeeeeee, { emissive: new THREE.Color(0xfff6d8), emissiveIntensity: 1.5 }), x, 5, z);
+    head.lookAt(0, 0, -3); const l = new THREE.SpotLight(0xfff3d6, 70, 30, 0.5, 0.5, 1.3); l.position.set(x, 5, z); l.target.position.set(0, 0, -3); l.castShadow = x === -5; s.add(l, l.target); flood.push(l); }
+  k.box(1.4, 1.0, 0.9, M(0x3d5a3a), 3.2, 0.5, -1.5);
+  const crew = [[-2.6, -1.2, 0.9], [-1.8, -0.4, 0.6], [1.7, -1.0, -0.7], [2.5, -0.2, -0.9], [-3.3, 0.4, 1.0], [1.1, 0.6, -0.5]];
+  crew.forEach(([x, z, r]) => k.person({ x, z, ry: Math.PI + r, shirt: 0xff7a1a, pants: 0x283044, hardhat: true, cap: 0xffffff }));
+  const dust: { m: THREE.Mesh; ph: number }[] = []; const dm = M(0x8a7a62, { transparent: true, opacity: 0.5 });
+  for (let i = 0; i < 24; i++) { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(0.15 + k.r() * 0.15, 0), dm); k.add(m); dust.push({ m, ph: k.r() }); }
+  s.add(new THREE.HemisphereLight(0x5a6a90, 0x0b0a08, 0.5));
+  const moon = new THREE.DirectionalLight(0x8fb2ff, 0.5); moon.position.set(-6, 10, 4); s.add(moon);
+  const red = new THREE.PointLight(0xff3b30, 0, 10, 1.5); red.position.set(0, 3, -1); s.add(red);
+  const flash = new THREE.PointLight(0xffffff, 0, 20, 1.2); flash.position.set(1, 3, 2); s.add(flash);
+  return { pos: new THREE.Vector3(5.0, 3.6, 11.5), look: new THREE.Vector3(0, 2.8, -3),
+    update: (t: number) => {
+      pipe.rotation.y = p.capsule ? 0 : t * 6; pipe.visible = !p.capsule;
+      if (p.capsule) { const k2 = Math.min(1, t / Math.max(1, Math.min(p.dur, 3.0))); cap.position.y = -1.3 + k2 * 2.9; }
+      for (const d of dust) { const c = (t * 0.5 + d.ph) % 1; d.m.position.set(Math.sin(d.ph * 12) * (0.6 + c * 1.6), 0.2 + c * 1.6, -3 + Math.cos(d.ph * 12) * (0.6 + c * 1.6)); d.m.scale.setScalar(p.capsule ? 0.01 : 1 - c); }
+      flood.forEach((l, i) => { l.intensity = 70 * (0.95 + 0.05 * Math.sin(t * 11 + i)); });
+      red.intensity = p.alert ? 3 + 3 * Math.max(0, Math.sin(t * 7)) : 0;
+      flash.intensity = p.capsule ? Math.max(0, 30 * Math.sin(t * 13) * Math.sin(t * 5)) * (t > 2.5 ? 1 : 0) : 0;   // flashes de cámaras de prensa
+    } };
+}
+
 const BUILDERS: Record<InvSet, (k: Kit, sky: InvSky, p: Inv3DProps) => { pos: THREE.Vector3; look: THREE.Vector3; update: (t: number) => void; roll?: (t: number) => number }> = {
-  atc: buildAtc, desk: buildDesk, cockpit: buildCockpit, ocean: buildOcean, hangar: buildHangar, freighter: buildFreighter, bridge: buildBridge, seabed: buildSeabed,
+  atc: buildAtc, desk: buildDesk, cockpit: buildCockpit, ocean: buildOcean, hangar: buildHangar, freighter: buildFreighter, bridge: buildBridge, seabed: buildSeabed, mine: buildMine, drillsite: buildDrillsite,
 };
 
 function build(p: Inv3DProps): Built {
@@ -478,17 +580,17 @@ function placeCamera(b: Built, cam: InvCam, t: number, dur: number) {
 export const Inv3D: React.FC<Inv3DProps> = (p) => {
   const ref = useRef<HTMLCanvasElement>(null);
   const rRef = useRef<THREE.WebGLRenderer | null>(null);
-  const built = useMemo(() => build(p), [p.set, p.sky, p.uid, p.alert, p.lost]);   // eslint-disable-line react-hooks/exhaustive-deps
+  const built = useMemo(() => build(p), [p.set, p.sky, p.uid, p.alert, p.lost, p.air, p.breach, p.capsule, p.dur, p.level?.[0], p.level?.[1]]);   // eslint-disable-line react-hooks/exhaustive-deps
   useLayoutEffect(() => () => built.dispose(), [built]);
   useLayoutEffect(() => () => { rRef.current?.dispose(); rRef.current = null; }, []);
   useLayoutEffect(() => {
     if (!ref.current) return;
     if (!rRef.current) {
       const r = new THREE.WebGLRenderer({ canvas: ref.current, antialias: true, preserveDrawingBuffer: true });
-      r.setSize(W, H, false); r.setPixelRatio(1); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
+      r.setSize(W * Q, H * Q, false); r.setPixelRatio(1); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap;
       r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.15; rRef.current = r;
     }
     built.update(p.t); placeCamera(built, p.cam ?? "push", p.t, p.dur); rRef.current.render(built.scene, built.camera);
   });
-  return <canvas ref={ref} width={W} height={H} style={{ position: "absolute", inset: 0, width: W, height: H, filter: p.dim ? `blur(${8 * p.dim}px) brightness(${1 - 0.65 * p.dim})` : undefined }} />;
+  return <canvas ref={ref} width={W * Q} height={H * Q} style={{ position: "absolute", inset: 0, width: W, height: H, filter: p.dim ? `blur(${8 * p.dim}px) brightness(${1 - 0.65 * p.dim})` : undefined }} />;
 };

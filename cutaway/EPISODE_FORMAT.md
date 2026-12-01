@@ -445,7 +445,10 @@ Renderizador: `cutaway/render/src/InvScene.tsx` (capas 2D) + `Inv3D.tsx` (Three.
   `cockpit` (dos pilotos de espaldas, panel, parabrisas), `ocean` (mar con oleaje, restos flotando y barco con foco), `hangar`
   (fuselaje reconstruido y restos etiquetados en una cuadrícula), `freighter` (carguero de los Grandes Lagos cabeceando en el oleaje,
   con rociones; con `sky: storm` lluvia y relámpagos), `bridge` (puente de mando: capitán con el micrófono de la radio, timón, radar
-  y ventanas al mar; la cámara se balancea), `seabed` (el pecio partido en dos en el fondo, haces de luz y foco de ROV).
+  y ventanas al mar; la cámara se balancea), `seabed` (el pecio partido en dos en el fondo, haces de luz y foco de ROV), `mine` (galería de mina con mineros con casco sobre un
+  montículo, de cara a cámara; `level: [inicio, fin]` 0–1 = el agua sube, `breach: true` = chorro de agua al fondo, `air: true` = tubería
+  de aire comprimido con burbujas), `drillsite` (perforación de rescate de noche: torre, camión, focos, rescatadores; `capsule: true` = la
+  cápsula sube por el pozo con flashes de prensa).
 - `sky`: `night` (defecto), `dusk`, `day`, `storm` (en cabina: relámpagos). `cam`: `push` (defecto, acercamiento lento), `orbit`, `drift`, `still`.
 - `alert: true` = luz roja intermitente (en cabina, aviso WARN). `lost: s` (solo `atc`) = la estela del radar se apaga en ese segundo.
 - Cada **beat**: `{on, head?, hi?, tone?, hi_tone?, date?, screen?, flash?}`.
@@ -461,7 +464,8 @@ Renderizador: `cutaway/render/src/InvScene.tsx` (capas 2D) + `Inv3D.tsx` (Three.
   - Una escena `framing` (sin claims) no puede mostrar pantallas.
 - Sonido automático: ambiente por decorado (radio en la torre, motores en cabina, mar, hangar, reloj en el despacho), barrido en
   cada titular, golpe en `hi` rojo, `flash` y al entrar cada pantalla, tecleo en transcripciones, alarma con `alert`.
-- **Render**: WebGL por software (`--gl=swangle`, lo añade el motor solo si hay escenas `inv`). Es mucho más lento: ≈14 s de render por
+- **Render**: WebGL por software (`--gl=swangle`, lo añade el motor solo si hay escenas `inv`). Desde el 1-12-2026 el 3D se dibuja a media
+  resolución interna (`Q = 0.5` en Inv3D.tsx, escalado por CSS; textos en HTML a resolución completa): ~35 % menos tiempo en local. Antes era mucho más lento: ≈14 s de render por
   segundo de vídeo en local y ≈49 s en el runner de Actions (Edmund Fitzgerald, 50 s → 41 min de Remotion) frente a ≈6 s del corte
   transversal. Pendiente de optimizar (menos sombras, render 3D a menor resolución) antes de usarlo a diario.
 - Vista previa: `REMOTION_BROWSER_EXECUTABLE=/usr/bin/google-chrome python -m cutaway.engine.preview cutaway/tests/fixtures/inv_demo_mh370.json`.
