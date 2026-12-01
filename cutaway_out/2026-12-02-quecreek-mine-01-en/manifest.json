@@ -5,43 +5,43 @@
   "brand": "MAYDAY ATLAS",
   "voice_engine": "gemini-3.8-flash-tts",
   "alignment": "forced",
-  "alignment_match": 1.0,
-  "duration_s": 56.27,
+  "alignment_match": 0.994,
+  "duration_s": 56.37,
   "scenes": [
     {
       "id": "s1",
       "start_s": 0.0,
-      "seconds": 5.9
+      "seconds": 6.5
     },
     {
       "id": "s2",
-      "start_s": 5.9,
-      "seconds": 5.07
+      "start_s": 6.5,
+      "seconds": 4.7
     },
     {
       "id": "s3",
-      "start_s": 10.97,
-      "seconds": 7.6
+      "start_s": 11.2,
+      "seconds": 7.83
     },
     {
       "id": "s4",
-      "start_s": 18.57,
-      "seconds": 7.27
+      "start_s": 19.03,
+      "seconds": 7.5
     },
     {
       "id": "s5",
-      "start_s": 25.83,
-      "seconds": 7.8
+      "start_s": 26.53,
+      "seconds": 7.87
     },
     {
       "id": "s6",
-      "start_s": 33.63,
-      "seconds": 13.9
+      "start_s": 34.4,
+      "seconds": 13.77
     },
     {
       "id": "s7",
-      "start_s": 47.53,
-      "seconds": 8.73
+      "start_s": 48.17,
+      "seconds": 8.2
     }
   ],
   "sources": [
@@ -122,22 +122,20 @@
   "synthetic_media": true,
   "cover_s": 1.4,
   "qa": {
-    "passed": false,
-    "problems": [
-      "tramos negros: [(18.1, 18.566667)]"
-    ],
+    "passed": true,
+    "problems": [],
     "warnings": [],
     "motion": {
-      "any_moving_pct": 82.9,
-      "local_moving_pct": 78.3,
-      "dead_pct": 17.1,
-      "longest_dead_s": 2.77,
-      "moving_area_pct": 7.5,
-      "composition_change_s": 2.68,
+      "any_moving_pct": 89.9,
+      "local_moving_pct": 84.7,
+      "dead_pct": 10.1,
+      "longest_dead_s": 0.43,
+      "moving_area_pct": 8.1,
+      "composition_change_s": 2.82,
       "hard_cuts": 0
     },
-    "duration_s": 56.27,
+    "duration_s": 56.37,
     "lufs": -14.1,
-    "size_mb": 15.8
+    "size_mb": 17.0
   }
 }
