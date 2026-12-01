@@ -1,0 +1,143 @@
+{
+  "episode_id": "2026-12-02-quecreek-mine-01-en",
+  "title": "The Quecreek Mine Rescue",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 1.0,
+  "duration_s": 56.27,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 5.9
+    },
+    {
+      "id": "s2",
+      "start_s": 5.9,
+      "seconds": 5.07
+    },
+    {
+      "id": "s3",
+      "start_s": 10.97,
+      "seconds": 7.6
+    },
+    {
+      "id": "s4",
+      "start_s": 18.57,
+      "seconds": 7.27
+    },
+    {
+      "id": "s5",
+      "start_s": 25.83,
+      "seconds": 7.8
+    },
+    {
+      "id": "s6",
+      "start_s": 33.63,
+      "seconds": 13.9
+    },
+    {
+      "id": "s7",
+      "start_s": 47.53,
+      "seconds": 8.73
+    }
+  ],
+  "sources": [
+    {
+      "id": "msha",
+      "title": "MSHA Report of Investigation: Quecreek #1 Mine, nonfatal entrapment, July 24, 2002",
+      "url": "https://www.msha.gov/sites/default/files/Data_Reports/QuecreekInvestigationReport.pdf"
+    },
+    {
+      "id": "wiki",
+      "title": "Quecreek Mine rescue (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Quecreek_Mine_rescue"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "text": "On July 24, 2002, about 240 feet underground, miners at Quecreek broke into the abandoned, flooded Saxman mine; an estimated 75 million gallons of water poured in.",
+      "source_ids": [
+        "msha",
+        "wiki"
+      ]
+    },
+    {
+      "id": "c2",
+      "text": "Nine miners in the 1-Left section, led by crew chief Randy Fogle, could not escape; nine others got out after a warning.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c3",
+      "text": "The cause was an undated, uncertified map of the old mine that did not show its final workings.",
+      "source_ids": [
+        "msha",
+        "wiki"
+      ]
+    },
+    {
+      "id": "c4",
+      "text": "The trapped miners moved to the highest ground they could find; most roped themselves together. They were trapped about 77 hours.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c5",
+      "text": "Rescuers started a 30-inch rescue hole; the first drill bit broke at 105 feet and a tool built in about three hours at a machine shop was used to retrieve it.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c6",
+      "text": "A 6.5-inch borehole reached the miners and compressed air was pumped down to keep an air pocket that held the water back. The method, proposed by MSHA expert John Urosek, had never been tried in the U.S.",
+      "source_ids": [
+        "wiki",
+        "msha"
+      ]
+    },
+    {
+      "id": "c7",
+      "text": "The capsule went down at 12:30 a.m. on July 28; Randy Fogle reached the surface first at about 1 a.m., and all nine miners were out alive by 2:45 a.m.",
+      "source_ids": [
+        "wiki"
+      ]
+    }
+  ],
+  "metadata": {
+    "youtube_title": "Nine Men, 240 Feet Down, and One Idea Nobody Had Tried #shorts",
+    "hashtags": [
+      "#Quecreek",
+      "#MineRescue",
+      "#SurvivalStory",
+      "#TrueStory"
+    ]
+  },
+  "synthetic_media": true,
+  "cover_s": 1.4,
+  "qa": {
+    "passed": false,
+    "problems": [
+      "tramos negros: [(18.1, 18.566667)]"
+    ],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 82.9,
+      "local_moving_pct": 78.3,
+      "dead_pct": 17.1,
+      "longest_dead_s": 2.77,
+      "moving_area_pct": 7.5,
+      "composition_change_s": 2.68,
+      "hard_cuts": 0
+    },
+    "duration_s": 56.27,
+    "lufs": -14.1,
+    "size_mb": 15.8
+  }
+}
