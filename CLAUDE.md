@@ -76,6 +76,8 @@ Objetivo: 2 vídeos/día al inicio, 3/día cuando el motor sea estable. Sin audi
 - Nombre: **Mayday Atlas**. Google: mayday.atlas.files@gmail.com. YouTube: @MaydayAtlasHQ. TikTok: @mayday.atlas. Instagram: @mayday.atlas.
 
 ## Estilos (norma de Luis, 25-11-2026): se alternan según la historia
+- **ORDEN VIGENTE (Luis, 1-12-2026 21:53): todos los vídeos nuevos en estilo `investigation` (3D) hasta que Luis diga basta.**
+  Mientras esté vigente no se alterna con cutaway ni infografía (anula el «2 de cada 3 en corte transversal»).
 - `cutaway` (corte transversal con personajes) y `infographic` (gráficos planos + titular cinético cada 2–3 s, `kind: "info"`,
   `cutaway/render/src/InfoScene.tsx`). Cada episodio lleva `"style"`; criterio en EPISODE_FORMAT.md («Qué estilo elegir»).
 - **Tercer estilo (Luis, 1-12-2026): `investigation`** — decorados 3D low-poly (Three.js, `kind: "inv"`, `InvScene.tsx` + `Inv3D.tsx`),
