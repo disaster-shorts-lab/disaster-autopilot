@@ -1,0 +1,20 @@
+{
+  "episode_id": "2026-12-02-quecreek-mine-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "post_id": "6b0f4f9ff77e1a4f4a8c566b"
+    },
+    "tiktok": {
+      "ok": true,
+      "post_id": "6b0f4fa0c64318af52477d10"
+    },
+    "youtube": {
+      "ok": true,
+      "post_id": "6b0f4fa04d8d8b8a73414bfd"
+    }
+  },
+  "due_at": "2026-12-01T23:09:12.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1796165532/mayday/episodes/2026-12-02-quecreek-mine-01-en/8f7d8e63ece6d6278578.mp4"
+}
