@@ -461,8 +461,9 @@ Renderizador: `cutaway/render/src/InvScene.tsx` (capas 2D) + `Inv3D.tsx` (Three.
   - Una escena `framing` (sin claims) no puede mostrar pantallas.
 - Sonido automático: ambiente por decorado (radio en la torre, motores en cabina, mar, hangar, reloj en el despacho), barrido en
   cada titular, golpe en `hi` rojo, `flash` y al entrar cada pantalla, tecleo en transcripciones, alarma con `alert`.
-- **Render**: WebGL por software (`--gl=swangle`, lo añade el motor solo si hay escenas `inv`). Es más lento: ≈14 s de render por
-  segundo de vídeo en 2 núcleos (60 s ≈ 14 min de Actions) frente a ≈6 s del corte transversal.
+- **Render**: WebGL por software (`--gl=swangle`, lo añade el motor solo si hay escenas `inv`). Es mucho más lento: ≈14 s de render por
+  segundo de vídeo en local y ≈49 s en el runner de Actions (Edmund Fitzgerald, 50 s → 41 min de Remotion) frente a ≈6 s del corte
+  transversal. Pendiente de optimizar (menos sombras, render 3D a menor resolución) antes de usarlo a diario.
 - Vista previa: `REMOTION_BROWSER_EXECUTABLE=/usr/bin/google-chrome python -m cutaway.engine.preview cutaway/tests/fixtures/inv_demo_mh370.json`.
 
 ### Cuándo usar investigación

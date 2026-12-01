@@ -71,7 +71,7 @@ Objetivo: 2 vídeos/día al inicio, 3/día cuando el motor sea estable. Sin audi
   `cutaway/render/src/InfoScene.tsx`). Cada episodio lleva `"style"`; criterio en EPISODE_FORMAT.md («Qué estilo elegir»).
 - **Tercer estilo (Luis, 1-12-2026): `investigation`** — decorados 3D low-poly (Three.js, `kind: "inv"`, `InvScene.tsx` + `Inv3D.tsx`),
   titular con palabra roja, tarjeta de hora y pantallas de prueba (transcripción, informe, ficha, periódico) solo con texto de claims.
-  Para misterios y casos con pistas. Render más lento (≈14 s por segundo de vídeo). Ver EPISODE_FORMAT.md («Tercer estilo»).
+  Para misterios y casos con pistas. Render mucho más lento: ≈49 s por segundo de vídeo en el runner de Actions (Fitzgerald, 50 s → 41 min de Remotion); pendiente de optimizar antes de usarlo a diario. Ver EPISODE_FORMAT.md («Tercer estilo»).
   Registrar `style` en `_produced.json` y no repetir el mismo dos veces seguidas si el caso encaja con ambos.
 
 ## Motor de producción (24-11-2026): `cutaway/` — corte transversal 2D
