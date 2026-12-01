@@ -1,0 +1,13 @@
+{"ts": "2026-12-01T12:36:45", "event": "episode_valid", "episode": "2026-11-30-goldsboro-b52-01-en", "scenes": 11, "words": 179}
+{"ts": "2026-12-01T12:36:47", "event": "voice_models_available", "models": ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]}
+{"ts": "2026-12-01T12:37:05", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-01T12:37:07", "event": "voice_paced", "raw_s": 62.35, "tight_s": 62.35, "tempo": 1.045, "wps": 3.0}
+{"ts": "2026-12-01T12:37:26", "event": "subtitles_forced", "match": 1.0, "words": 179}
+{"ts": "2026-12-01T12:37:26", "event": "voice_acted", "duration_s": 59.81}
+{"ts": "2026-12-01T12:37:26", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-01T12:37:26", "event": "timeline", "method": "forced", "duration_s": 60.97, "cuts": [5.57, 11.33, 17.1, 23.47, 28.33, 31.5, 36.63, 44.53, 48.9, 53.43]}
+{"ts": "2026-12-01T12:37:27", "event": "sfx_done"}
+{"ts": "2026-12-01T12:37:27", "event": "payoff", "at": [36.63]}
+{"ts": "2026-12-01T12:43:30", "event": "render_done", "seconds": 362.3}
+{"ts": "2026-12-01T12:46:35", "event": "ink_done", "seconds": 185.7}
+{"ts": "2026-12-01T12:48:48", "event": "qa", "passed": true, "problems": [], "warnings": ["movimiento: pantalla en movimiento % = 16.8 (objetivo >= 30)", "movimiento: cambio de composición cada s = 4.35 (objetivo <= 2.2)"], "motion": {"any_moving_pct": 96.5, "local_moving_pct": 94.0, "dead_pct": 3.5, "longest_dead_s": 0.03, "moving_area_pct": 16.8, "composition_change_s": 4.35, "hard_cuts": 0}, "duration_s": 61.0, "lufs": -14.1, "size_mb": 80.5}

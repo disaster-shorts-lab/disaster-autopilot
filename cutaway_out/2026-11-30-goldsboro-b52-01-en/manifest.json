@@ -1,0 +1,214 @@
+{
+  "episode_id": "2026-11-30-goldsboro-b52-01-en",
+  "title": "Goldsboro B-52 1961",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 1.0,
+  "duration_s": 60.97,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 5.57
+    },
+    {
+      "id": "s2",
+      "start_s": 5.57,
+      "seconds": 5.77
+    },
+    {
+      "id": "s3",
+      "start_s": 11.33,
+      "seconds": 5.77
+    },
+    {
+      "id": "s4",
+      "start_s": 17.1,
+      "seconds": 6.37
+    },
+    {
+      "id": "s5",
+      "start_s": 23.47,
+      "seconds": 4.87
+    },
+    {
+      "id": "s6",
+      "start_s": 28.33,
+      "seconds": 3.17
+    },
+    {
+      "id": "s7",
+      "start_s": 31.5,
+      "seconds": 5.13
+    },
+    {
+      "id": "s8",
+      "start_s": 36.63,
+      "seconds": 7.9
+    },
+    {
+      "id": "s9",
+      "start_s": 44.53,
+      "seconds": 4.37
+    },
+    {
+      "id": "s10",
+      "start_s": 48.9,
+      "seconds": 4.53
+    },
+    {
+      "id": "s11",
+      "start_s": 53.43,
+      "seconds": 7.53
+    }
+  ],
+  "sources": [
+    {
+      "id": "dncr",
+      "title": "Nuclear Mishap (F-70) — NC Department of Natural and Cultural Resources",
+      "url": "https://www.dncr.nc.gov/blog/2023/12/18/nuclear-mishap-f-70"
+    },
+    {
+      "id": "nara",
+      "title": "Brush with Catastrophe: The Day the U.S. Almost Nuked Itself — National Archives",
+      "url": "https://prologue.blogs.archives.gov/2021/01/22/brush-with-catastrophe-the-day-the-u-s-almost-nuked-itself"
+    },
+    {
+      "id": "wiki",
+      "title": "1961 Goldsboro B-52 crash — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/1961_Goldsboro_B-52_crash"
+    },
+    {
+      "id": "npr",
+      "title": "Doc Sheds New Light On The Time The U.S. Almost Nuked Itself — NPR (2013)",
+      "url": "https://www.npr.org/sections/thetwo-way/2013/09/20/224514980/doc-sheds-new-light-on-the-time-the-u-s-almost-nuked-itself"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "text": "On 24 January 1961 two hydrogen bombs fell on North Carolina when a B-52 broke up; only a switch prevented a nuclear detonation.",
+      "source_ids": [
+        "dncr",
+        "nara",
+        "wiki"
+      ]
+    },
+    {
+      "id": "c2",
+      "text": "The B-52G flew from Seymour Johnson Air Force Base, Goldsboro, and crashed near Faro, about twelve miles north of Goldsboro, on 24 January 1961.",
+      "source_ids": [
+        "wiki",
+        "dncr"
+      ]
+    },
+    {
+      "id": "c3",
+      "text": "It carried two Mark 39 thermonuclear bombs of 3.8 megatons each, about 250 times the power of the Hiroshima bomb.",
+      "source_ids": [
+        "nara",
+        "wiki"
+      ]
+    },
+    {
+      "id": "c4",
+      "text": "During aerial refueling a fuel leak developed in the right wing; about 37,000 pounds of fuel were lost in three minutes.",
+      "source_ids": [
+        "wiki",
+        "nara"
+      ]
+    },
+    {
+      "id": "c5",
+      "text": "Just after midnight the right wing failed, the aircraft broke up in the air and both bombs fell.",
+      "source_ids": [
+        "dncr",
+        "wiki"
+      ]
+    },
+    {
+      "id": "c6",
+      "text": "Eight crew were aboard; five survived and three were killed.",
+      "source_ids": [
+        "dncr",
+        "wiki",
+        "nara"
+      ]
+    },
+    {
+      "id": "c7",
+      "text": "The first bomb's parachute deployed; it was found hanging by its parachute in trees, essentially undamaged.",
+      "source_ids": [
+        "wiki",
+        "dncr",
+        "nara"
+      ]
+    },
+    {
+      "id": "c8",
+      "text": "Seven of eight arming, fusing and firing devices on that bomb actuated; the arm/safe switch was found in Safe and only that switch prevented a detonation.",
+      "source_ids": [
+        "dncr",
+        "wiki"
+      ]
+    },
+    {
+      "id": "c9",
+      "text": "The second bomb's parachute did not deploy; it struck the ground at over 700 miles per hour and broke apart.",
+      "source_ids": [
+        "nara",
+        "dncr",
+        "wiki"
+      ]
+    },
+    {
+      "id": "c10",
+      "text": "Part of the second bomb (its secondary) was never recovered; the government holds an easement on the land.",
+      "source_ids": [
+        "wiki",
+        "nara",
+        "dncr"
+      ]
+    },
+    {
+      "id": "c11",
+      "text": "In 1969 Sandia engineer Parker F. Jones wrote that one simple, low voltage switch stood between the United States and a major catastrophe.",
+      "source_ids": [
+        "npr",
+        "wiki"
+      ]
+    }
+  ],
+  "metadata": {
+    "youtube_title": "The Hydrogen Bomb That Fell on North Carolina and Didn't Go Off",
+    "hashtags": [
+      "#ColdWar",
+      "#Goldsboro",
+      "#TrueStory"
+    ]
+  },
+  "synthetic_media": true,
+  "cover_s": 1.4,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [
+      "movimiento: pantalla en movimiento % = 16.8 (objetivo >= 30)",
+      "movimiento: cambio de composición cada s = 4.35 (objetivo <= 2.2)"
+    ],
+    "motion": {
+      "any_moving_pct": 96.5,
+      "local_moving_pct": 94.0,
+      "dead_pct": 3.5,
+      "longest_dead_s": 0.03,
+      "moving_area_pct": 16.8,
+      "composition_change_s": 4.35,
+      "hard_cuts": 0
+    },
+    "duration_s": 61.0,
+    "lufs": -14.1,
+    "size_mb": 80.5
+  }
+}
