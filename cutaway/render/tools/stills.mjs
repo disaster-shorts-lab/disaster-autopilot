@@ -11,8 +11,10 @@ const frames = framesArg.split(",").map(Number);
 mkdirSync(outDir, { recursive: true });
 const serveUrl = await bundle({ entryPoint: path.resolve("src/index.ts") });
 const browserExecutable = process.env.REMOTION_BROWSER_EXECUTABLE || null;
-const composition = await selectComposition({ serveUrl, id: "Episode", inputProps, browserExecutable });
+// estilo investigación: decorados 3D (Three.js) → WebGL por software
+const chromiumOptions = (inputProps.scenes || []).some((s) => s.visual && s.visual.kind === "inv") ? { gl: "swangle" } : {};
+const composition = await selectComposition({ serveUrl, id: "Episode", inputProps, browserExecutable, chromiumOptions });
 for (const f of frames) {
-  await renderStill({ composition, serveUrl, output: path.join(outDir, `f${String(f).padStart(5, "0")}.jpg`), frame: f, inputProps, imageFormat: "jpeg", jpegQuality: 85, browserExecutable });
+  await renderStill({ composition, serveUrl, output: path.join(outDir, `f${String(f).padStart(5, "0")}.jpg`), frame: f, inputProps, imageFormat: "jpeg", jpegQuality: 85, browserExecutable, chromiumOptions });
   process.stdout.write(`frame ${f}\n`);
 }

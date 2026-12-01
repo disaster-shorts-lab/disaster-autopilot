@@ -431,3 +431,39 @@ Fuente preferente: YouTube Studio vía vidIQ conectado con la cuenta de Mayday A
 - **Silencio antes de la revelación** (automático en escenas `reveal: true`; `"payoff_silence": false` lo quita): la música cae casi
   a cero ~0,6 s antes de la escena (a la vez que la pausa de la voz) y vuelve de golpe con un impacto grave en el primer fotograma
   (`cutaway/engine/payoff.py`). Lo más fuerte del vídeo cae en la revelación, no antes.
+
+## Tercer estilo: investigación 3D (`"style": "investigation"`, 1-12-2026)
+Pedido por Luis a partir de un explicativo viral de un caso real en 3D low-poly: decorados 3D con cámara lenta, titular arriba con la
+palabra fuerte en **rojo**, tarjeta dorada de hora/fecha y **pantallas de prueba** (transcripción, informe, ficha, periódico) que entran
+sobre el decorado desenfocado. Subtítulos normales abajo (sí se muestran, a diferencia de la infografía). Sin tarjeta de título.
+Renderizador: `cutaway/render/src/InvScene.tsx` (capas 2D) + `Inv3D.tsx` (Three.js). Demo (no se produce): `cutaway/tests/fixtures/inv_demo_mh370.json`.
+
+**Episodio**: `"style": "investigation"` → al menos el 50 % de las escenas `kind: "inv"` (el resto puede ser `info` con mapas, `card`…).
+
+**Escena** `visual.kind = "inv"`: `{set, sky?, cam?, alert?, lost?, transition?, beats: [...]}` (máx. 6 beats, ≤12 palabras entre beats).
+- `set` (decorado 3D): `atc` (torre de control de noche con radar), `desk` (investigador ante el portátil y tablero de corcho con hilos),
+  `cockpit` (dos pilotos de espaldas, panel, parabrisas), `ocean` (mar con oleaje, restos flotando y barco con foco), `hangar`
+  (fuselaje reconstruido y restos etiquetados en una cuadrícula).
+- `sky`: `night` (defecto), `dusk`, `day`, `storm` (en cabina: relámpagos). `cam`: `push` (defecto, acercamiento lento), `orbit`, `drift`, `still`.
+- `alert: true` = luz roja intermitente (en cabina, aviso WARN). `lost: s` (solo `atc`) = la estela del radar se apaga en ese segundo.
+- Cada **beat**: `{on, head?, hi?, tone?, hi_tone?, date?, screen?, flash?}`.
+  - `head` (blanco) + `hi` (rojo por defecto), ≤22 caracteres cada uno. Tonos: white, red, yellow, ice, grey.
+  - `date`: `{big ≤10 («01:21», «JUL 2015»), small? ≤24 («March 8, 2014»)}` — tarjeta dorada bajo el titular.
+  - `screen` (persiste en los beats siguientes; `null` la quita y vuelve el decorado nítido):
+    - `transcript`: `{title?, lines: [{time?, who, text}] (≤5), after? («No further contact»)}` — la última línea se escribe a máquina.
+      **Cada `text` debe aparecer tal cual en una claim de la escena** (el validador lo comprueba): nada de diálogos inventados.
+    - `report`: `{agency, title, lines (≤5), hl?: [índices]}` — página de informe oficial con líneas subrayadas en amarillo.
+      **Cada línea debe aparecer tal cual en una claim de la escena.**
+    - `file`: `{title, fields: [{k, v}] (1–4), stamp? ≤12 («Confirmed», «Missing»), icon: plane|ship|train|person}` — ficha con sello.
+    - `news`: `{paper? (cabecera inventada genérica, nunca un periódico real), date?, headline ≤48, body? ≤260}`.
+  - Una escena `framing` (sin claims) no puede mostrar pantallas.
+- Sonido automático: ambiente por decorado (radio en la torre, motores en cabina, mar, hangar, reloj en el despacho), barrido en
+  cada titular, golpe en `hi` rojo, `flash` y al entrar cada pantalla, tecleo en transcripciones, alarma con `alert`.
+- **Render**: WebGL por software (`--gl=swangle`, lo añade el motor solo si hay escenas `inv`). Es más lento: ≈14 s de render por
+  segundo de vídeo en 2 núcleos (60 s ≈ 14 min de Actions) frente a ≈6 s del corte transversal.
+- Vista previa: `REMOTION_BROWSER_EXECUTABLE=/usr/bin/google-chrome python -m cutaway.engine.preview cutaway/tests/fixtures/inv_demo_mh370.json`.
+
+### Cuándo usar investigación
+Misterios y casos con **pistas**: desapariciones (MH370, vuelo 19, barcos fantasma), causas que se descubrieron con pruebas
+(caja negra, restos, informe oficial), últimas palabras documentadas, investigaciones que duraron años. Estructura recomendada:
+gancho con la hora exacta → la última prueba → giro («But…») → la pista que lo cambia todo → estado de hoy + pregunta.

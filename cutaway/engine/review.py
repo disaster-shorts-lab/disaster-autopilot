@@ -94,7 +94,7 @@ def frames_for(tl: dict, fps: int = 30) -> list[tuple[int, str, str]]:
     out = []
     for s in tl["scenes"]:
         v = s["visual"]; dur = s["frames"] / fps
-        if v.get("kind") == "info":
+        if v.get("kind") in ("info", "inv"):
             ats = [float(b.get("at", 0)) for b in v.get("beats") or []] + [dur]
             spans = list(zip(ats, ats[1:]))
         else:

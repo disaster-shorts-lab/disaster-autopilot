@@ -55,3 +55,19 @@ def test_skies_known_to_renderer():
     util = _src("util.ts")
     for s in SPEC["skies"]:
         assert f"{s}:" in util or f'"{s}"' in util, s
+
+
+def test_investigation_names_match_renderer():
+    """Estilo investigación (1-12-2026): decorados, cámaras, cielos y pantallas de spec.json existen en Inv3D/InvScene."""
+    inv3d = _src("Inv3D.tsx"); scene = _src("InvScene.tsx"); types = _src("types.ts")
+    builders = set(re.findall(r"^\s{2}([a-z]+): build[A-Z]", inv3d, re.M)) | set(re.findall(r"(\w+): build\w+", inv3d))
+    assert set(SPEC["inv_sets"]) <= builders, set(SPEC["inv_sets"]) - builders
+    for c in SPEC["inv_cams"]:
+        assert f'"{c}"' in inv3d, c
+    for s in SPEC["inv_skies"]:
+        assert f'"{s}"' in inv3d, s
+    for sc in SPEC["inv_screens"]:
+        assert f'type: "{sc}"' in types and f'"{sc}"' in scene, sc
+    for i in SPEC["inv_icons"]:
+        assert f"{i}:" in scene, i
+    assert (ROOT / "cutaway" / "render" / "public" / "fonts" / "anton-regular.ttf").exists()

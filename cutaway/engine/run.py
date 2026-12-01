@@ -112,6 +112,13 @@ def tighten(voice_wav: Path, n_words: int, dest: Path, log: RunLogger) -> Path:
     return dest
 
 
+def needs_webgl(props: Path) -> bool:
+    try:
+        return any(s["visual"].get("kind") == "inv" for s in json.loads(Path(props).read_text(encoding="utf-8"))["scenes"])
+    except (OSError, ValueError, KeyError):
+        return False
+
+
 def render(props: Path, out: Path, log: RunLogger, frames: str | None = None) -> None:
     cmd = ["npx", "remotion", "render", "src/index.ts", "Episode", str(out), f"--props={props}", "--log=error",
            f"--concurrency={os.environ.get('CUTAWAY_CONCURRENCY', '100%')}"]
@@ -119,6 +126,8 @@ def render(props: Path, out: Path, log: RunLogger, frames: str | None = None) ->
         cmd.append(f"--browser-executable={os.environ['REMOTION_BROWSER_EXECUTABLE']}")
     if frames:
         cmd.append(f"--frames={frames}")
+    if needs_webgl(props):   # estilo investigación: decorados 3D con Three.js → WebGL por software (SwiftShader), sin GPU
+        cmd.append("--gl=swangle")
     t0 = time.time()
     try:
         subprocess.run(cmd, cwd=RENDER, check=True, timeout=3600)
@@ -180,7 +189,7 @@ def produce(ep_path: Path, out: Path, voice_mode: str = "auto", do_render: bool 
 
     ch = channel()
     props = {"fps": FPS, "width": 1080, "height": 1920, "total_frames": tl["total_frames"],
-             "title": {"text": ep["title"], "part": ep.get("part") if (ep.get("parts") or 1) > 1 else None, "seconds": ep.get("title_seconds", 2.4)} if ep.get("title_card", ep.get("style") != "infographic") else None,
+             "title": {"text": ep["title"], "part": ep.get("part") if (ep.get("parts") or 1) > 1 else None, "seconds": ep.get("title_seconds", 2.4)} if ep.get("title_card", ep.get("style") not in ("infographic", "investigation")) else None,
              "captions": ep.get("captions", True), "captionsStyle": ep.get("captions_style", "chunk"), "captionsPosition": ep.get("captions_position", "bottom"), "loop": bool(ep.get("loop")),
              "characters": {c["id"]: c for c in ep["characters"]}, "motionBlur": ep.get("motion_blur", True),
              "scenes": tl["scenes"], "watermark": ep.get("watermark"), "header": ep.get("header")}
@@ -233,7 +242,7 @@ def info_beat_times(tl: dict) -> list[float]:
     """Cambios de titular de las escenas info (s absolutos): la música marca un acento en cada uno, como en los explicativos."""
     out = []
     for s in tl["scenes"]:
-        if s["visual"].get("kind") == "info":
+        if s["visual"].get("kind") in ("info", "inv"):
             out += [s["start"] / 30 + float(b.get("at", 0)) for b in (s["visual"].get("beats") or [])[1:]]
     return out
 

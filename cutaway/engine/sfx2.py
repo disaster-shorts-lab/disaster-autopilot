@@ -285,6 +285,21 @@ def scene_extras(buf: np.ndarray, v: dict, si: int, start: float, dur: float) ->
         else:
             x = render_sound(snd["type"], max(0.3, e - a), si * 97 + k)
         place(x if snd["type"] in Z.PRESETS or snd["type"] == "zzfx" else _fade(x), a, float(snd.get("gain", 1.0)) * 0.6, float(snd.get("pan", 0)))
+    if v.get("kind") == "inv":   # ambiente por decorado del estilo investigación
+        st = v.get("set")
+        bed = {"atc": ("radio_static", 0.12), "cockpit": ("jet_engine", 0.18), "ocean": ("sea", 0.3), "hangar": ("wind", 0.12), "desk": ("clock_tick", 0.12)}.get(st)
+        if bed:
+            place(_fade(render_sound(bed[0], dur, si * 53)), 0.0, bed[1])
+        if st == "atc":
+            place(_fade(render_sound("sonar", min(dur, 6.0), si * 59)), 0.2, 0.12)
+        if v.get("alert"):
+            place(_fade(render_sound("master_caution" if st == "cockpit" else "warning_blip", min(dur, 4.0), si * 61)), 0.3, 0.35)
+        if v.get("sky") == "storm":
+            place(_fade(render_sound("rain", dur, si * 67)), 0.0, 0.3); place(render_sound("thunder", 2.5, si * 71), 0.1, 0.45)
+        for k, b in enumerate(v.get("beats") or []):
+            sc = b.get("screen") or {}
+            if sc.get("type") == "transcript":
+                place(_fade(render_sound("clock_tick", 1.6, si * 73 + k)), float(b.get("at", 0)) + 0.35, 0.25)
     if v.get("kind") == "info":   # sonido por gráfico (26-11-2026): cada animación suena como lo que es
         for k, b in enumerate(v.get("beats") or []):
             at = float(b.get("at", 0.0))

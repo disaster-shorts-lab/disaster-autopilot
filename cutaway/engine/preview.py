@@ -29,7 +29,7 @@ def main(argv=None) -> int:
     photos.fetch(ep)   # en local normalmente no hay red: marco de muestra
     tl = timeline.build(ep, timeline.proportional(ws, len(ws) / 3.0), 30)
     props = {"fps": 30, "width": 1080, "height": 1920, "total_frames": tl["total_frames"], "captions": ep.get("captions", True), "captionsStyle": ep.get("captions_style", "chunk"), "captionsPosition": ep.get("captions_position", "bottom"), "loop": bool(ep.get("loop")),
-             "title": {"text": ep["title"], "part": ep.get("part") if (ep.get("parts") or 1) > 1 else None} if ep.get("title_card", ep.get("style") != "infographic") else None, "characters": {c["id"]: c for c in ep["characters"]}, "motionBlur": ep.get("motion_blur", True), "scenes": tl["scenes"], "header": ep.get("header")}
+             "title": {"text": ep["title"], "part": ep.get("part") if (ep.get("parts") or 1) > 1 else None} if ep.get("title_card", ep.get("style") not in ("infographic", "investigation")) else None, "characters": {c["id"]: c for c in ep["characters"]}, "motionBlur": ep.get("motion_blur", True), "scenes": tl["scenes"], "header": ep.get("header")}
     (out / "props.json").write_text(json.dumps(props), encoding="utf-8")
     from . import review   # hoja anotada (un fotograma por titular con la frase que suena) + comprobaciones automáticas
     rep = review.run(ep, tl, out / "props.json", out, RENDER)
@@ -44,6 +44,9 @@ def main(argv=None) -> int:
     if a.motion:   # vídeo de 270x480 (rápido) y control de movimiento con los umbrales de los Shorts virales
         cmd = ["npx", "remotion", "render", "src/index.ts", "Episode", str(out / "proxy.mp4"), f"--props={out / 'props.json'}", "--scale=0.25", "--log=error"]
         import os
+        from .run import needs_webgl
+        if needs_webgl(out / "props.json"):
+            cmd.append("--gl=swangle")
         if os.environ.get("REMOTION_BROWSER_EXECUTABLE"):
             cmd.append(f"--browser-executable={os.environ['REMOTION_BROWSER_EXECUTABLE']}")
         subprocess.run(cmd, cwd=RENDER, check=True, timeout=3600)

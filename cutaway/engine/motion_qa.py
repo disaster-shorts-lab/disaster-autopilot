@@ -103,7 +103,7 @@ def measure(path: str) -> dict:
 
 def verdict(m: dict, style: str = "cutaway") -> list[tuple[str, float, str, float, bool]]:
     out = []
-    for k, name, op, tgt in (TARGETS_INFO if style == "infographic" else TARGETS):
+    for k, name, op, tgt in (TARGETS_INFO if style in ("infographic", "investigation") else TARGETS):
         v = m.get(k)
         if v is None:
             continue

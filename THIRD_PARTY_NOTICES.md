@@ -7,3 +7,8 @@
 - **@remotion/motion-blur** y **@remotion/lottie** (Remotion License) y **lottie-web** (Airbnb, MIT) en `cutaway/render`.
 - Animaciones Lottie en `cutaway/render/public/lottie/`: `pulse_ring.json` es propia del canal. Cualquier animación de terceros que se añada
   debe permitir uso comercial y anotarse aquí con su autor y licencia.
+
+## Estilo investigación (1-12-2026)
+- three.js 0.170.0 — MIT — https://github.com/mrdoob/three.js
+- Fuentes en `cutaway/render/public/fonts/`: Anton, Bitter, Crimson Text (SIL Open Font License 1.1, ver `OFL-*.txt`);
+  DejaVu Sans Mono (licencia libre de Bitstream Vera / DejaVu, ver `LICENSE-DejaVu.txt`).

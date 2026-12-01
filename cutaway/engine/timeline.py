@@ -55,7 +55,7 @@ def proportional(text_words: list[str], duration: float) -> list[tuple[float, fl
 def resolve_beats(scene: dict, ws: list[dict], start: int, fps: int) -> dict:
     """Escenas info: cada beat recibe `at` (s desde el inicio de la escena) = cuando la voz dice su palabra `on`."""
     v = scene["visual"]
-    if v.get("kind") != "info":
+    if v.get("kind") not in ("info", "inv"):
         return v
     v = copy.deepcopy(v)
     idx = beat_word_indices(scene["narration"], v["beats"])

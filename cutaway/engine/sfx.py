@@ -308,6 +308,9 @@ def scene_layers(v: dict) -> dict:
     if kind == "info":
         L["beds"].append(("wind", 0.06))
         return L
+    if kind == "inv":   # el ambiente de cada decorado lo pone sfx2 (radio, mar, cabina); aquí solo un fondo muy bajo
+        L["beds"].append(("wind", 0.04))
+        return L
     if kind != "world":
         return L
     fx = {f.get("type"): f for f in v.get("fx", [])}
@@ -459,6 +462,15 @@ def build(scenes: list[dict], fps: int, duration: float, lead: float = 0.0) -> n
                 _place(buf, rubble(si * 7 + int(at * 10)), start + at, gain)
             elif name == "hit":
                 _place(buf, hit(si), start + at, gain)
+        if v.get("kind") == "inv":   # investigación: barrido en cada titular, golpe en flash y al entrar cada pantalla de prueba
+            for k, b in enumerate(v.get("beats") or []):
+                at = float(b.get("at", 0.0))
+                if k > 0:
+                    _place(buf, whoosh(si * 13 + k, 0.35), start + max(0.0, at - 0.06), 0.2, pan=0.15 * (k % 3 - 1))
+                if b.get("flash") or b.get("hi_tone", "red") == "red" and b.get("hi"):
+                    _place(buf, hit(si * 17 + k), start + at, 0.35)
+                if b.get("screen"):
+                    _place(buf, hit(si * 41 + k), start + at + (0.75 if b["screen"].get("stamp") else 0.2), 0.4)
         if v.get("kind") == "info":   # cada cambio de titular: barrido suave; golpes en tonos de alarma y en impactos
             for k, b in enumerate(v.get("beats") or []):
                 at = float(b.get("at", 0.0))

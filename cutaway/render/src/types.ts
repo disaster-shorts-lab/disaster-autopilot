@@ -164,7 +164,23 @@ export interface InfoBeat {
 }
 export interface InfoVisual { kind: "info"; bg?: InfoBg; ground?: boolean; tag?: string; beats: InfoBeat[]; transition?: string }
 
-export type Visual = WorldVisual | MapVisual | CardVisual | InfoVisual;
+/** Estilo «investigación» (InvScene.tsx + Inv3D.tsx, 1-12-2026). Ver EPISODE_FORMAT.md («Tercer estilo»). */
+export type InvScreen =
+  | { type: "transcript"; title?: string; lines: { time?: string; who: string; text: string }[]; after?: string }
+  | { type: "news"; paper?: string; date?: string; headline: string; body?: string }
+  | { type: "report"; agency: string; title: string; lines: string[]; hl?: number[] }
+  | { type: "file"; title: string; fields: { k: string; v: string }[]; stamp?: string; icon?: "plane" | "ship" | "train" | "person" };
+export interface InvBeat {
+  on?: string; at?: number;
+  head?: string; hi?: string; tone?: "white" | "red" | "yellow" | "ice" | "grey"; hi_tone?: "white" | "red" | "yellow" | "ice" | "grey";
+  date?: { big: string; small?: string };
+  screen?: InvScreen | null;               // undefined = hereda la anterior; null = vuelve al decorado
+  flash?: boolean;
+}
+export interface InvVisual { kind: "inv"; set: "atc" | "desk" | "cockpit" | "ocean" | "hangar"; sky?: "night" | "dusk" | "day" | "storm";
+  cam?: "push" | "orbit" | "drift" | "still"; alert?: boolean; lost?: number; beats: InvBeat[]; transition?: string }
+
+export type Visual = WorldVisual | MapVisual | CardVisual | InfoVisual | InvVisual;
 
 export interface CaptionWord { w: string; s: number; e: number }   // frames absolutos del episodio
 

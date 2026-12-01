@@ -440,6 +440,95 @@ def _info(v: dict, narration: str, where: str, errs: list[str]) -> None:
             break
 
 
+def _plain(s: str) -> str:
+    return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9 ]", " ", str(s).lower())).strip()
+
+
+def _inv_screen(sc: dict, claim_text: str, where: str, errs: list[str]) -> None:
+    t = sc.get("type")
+    if t not in SPEC["inv_screens"]:
+        errs.append(f"{where}.type '{t}' no existe ({', '.join(SPEC['inv_screens'])})")
+        return
+    if t == "transcript":
+        lines = sc.get("lines") or []
+        if not 1 <= len(lines) <= LIM["inv_lines"]:
+            errs.append(f"{where}.lines: entre 1 y {LIM['inv_lines']} líneas")
+        for i, l in enumerate(lines):
+            if not l.get("who") or not l.get("text"):
+                errs.append(f"{where}.lines[{i}]: who y text obligatorios")
+            elif len(l["text"]) > LIM["inv_line_chars"]:
+                errs.append(f"{where}.lines[{i}].text supera {LIM['inv_line_chars']} caracteres")
+            # nada de transcripciones inventadas: cada frase debe estar, tal cual, en una afirmación con fuente de la escena
+            elif _plain(l["text"]).strip(". ") not in claim_text:
+                errs.append(f"{where}.lines[{i}].text no aparece en las claims de la escena (solo transcripciones con fuente)")
+    elif t == "news":
+        if not sc.get("headline") or len(sc["headline"]) > LIM["inv_headline_chars"]:
+            errs.append(f"{where}.headline obligatorio (≤{LIM['inv_headline_chars']} caracteres)")
+        if len(str(sc.get("body", ""))) > 260:
+            errs.append(f"{where}.body supera 260 caracteres")
+    elif t == "report":
+        if not sc.get("agency") or not sc.get("title"):
+            errs.append(f"{where}: agency y title obligatorios (organismo real del informe citado)")
+        lines = sc.get("lines") or []
+        if not 1 <= len(lines) <= LIM["inv_lines"]:
+            errs.append(f"{where}.lines: entre 1 y {LIM['inv_lines']} líneas")
+        for i in sc.get("hl") or []:
+            if not (isinstance(i, int) and 0 <= i < len(lines)):
+                errs.append(f"{where}.hl: índices de lines")
+        for i, l in enumerate(lines):
+            if len(str(l)) > LIM["inv_line_chars"]:
+                errs.append(f"{where}.lines[{i}] supera {LIM['inv_line_chars']} caracteres")
+            elif _plain(l) not in claim_text:   # un informe en pantalla parece cita: cada línea, tal cual, en una claim con fuente
+                errs.append(f"{where}.lines[{i}] no aparece en las claims de la escena (el informe solo muestra texto con fuente)")
+    elif t == "file":
+        if not sc.get("title") or not 1 <= len(sc.get("fields") or []) <= 4:
+            errs.append(f"{where}: title y 1–4 fields {{k, v}}")
+        if sc.get("icon", "plane") not in SPEC["inv_icons"]:
+            errs.append(f"{where}.icon '{sc.get('icon')}' no existe ({', '.join(SPEC['inv_icons'])})")
+        if len(str(sc.get("stamp", ""))) > 12:
+            errs.append(f"{where}.stamp supera 12 caracteres")
+
+
+def _inv(v: dict, narration: str, claim_text: str, framing: bool, where: str, errs: list[str]) -> None:
+    if v.get("set") not in SPEC["inv_sets"]:
+        errs.append(f"{where}.set '{v.get('set')}' no existe ({', '.join(SPEC['inv_sets'])})")
+    for k, opts in (("sky", "inv_skies"), ("cam", "inv_cams")):
+        if k in v and v[k] not in SPEC[opts]:
+            errs.append(f"{where}.{k} '{v[k]}' no existe ({', '.join(SPEC[opts])})")
+    if "lost" in v and not isinstance(v["lost"], (int, float)):
+        errs.append(f"{where}.lost: segundos desde el inicio de la escena")
+    beats = v.get("beats")
+    if not isinstance(beats, list) or not beats:
+        errs.append(f"{where}.beats: lista obligatoria (al menos 1 beat)")
+        return
+    if len(beats) > LIM["inv_max_beats"]:
+        errs.append(f"{where}: máximo {LIM['inv_max_beats']} beats por escena")
+    idx = beat_word_indices(narration, beats)
+    n = len(words(narration))
+    for k, b in enumerate(beats):
+        w = f"{where}.beats[{k}]"
+        if k > 0 and idx[k] is None:
+            errs.append(f"{w}.on '{b.get('on')}' no aparece en la narración de la escena después del beat anterior")
+        for f in ("head", "hi"):
+            if len(str(b.get(f) or "")) > LIM["inv_head_chars"]:
+                errs.append(f"{w}.{f} supera {LIM['inv_head_chars']} caracteres")
+        for f in ("tone", "hi_tone"):
+            if f in b and b[f] not in SPEC["inv_tones"]:
+                errs.append(f"{w}.{f} '{b[f]}' no existe ({', '.join(SPEC['inv_tones'])})")
+        if "date" in b and (not isinstance(b["date"], dict) or not b["date"].get("big") or len(str(b["date"]["big"])) > 10 or len(str(b["date"].get("small", ""))) > 24):
+            errs.append(f"{w}.date: {{big ≤10, small ≤24}}")
+        sc = b.get("screen")
+        if sc:
+            if framing:
+                errs.append(f"{w}.screen: una escena framing (sin claims) no puede mostrar pruebas")
+            _inv_screen(sc, claim_text, f"{w}.screen", errs)
+    good = [i for i in idx if i is not None]
+    for a, b in zip(good, good[1:] + [n]):
+        if b - a > LIM["inv_beat_words"]:
+            errs.append(f"{where}: {b - a} palabras sin cambiar de titular o pantalla (máximo {LIM['inv_beat_words']}; añade un beat)")
+            break
+
+
 def _common(v: dict, where: str, errs: list[str]) -> None:
     """Transición y sonidos explícitos (cualquier tipo de escena)."""
     if v.get("transition", "fade") not in SPEC["transitions"]:
@@ -498,6 +587,10 @@ def validate(ep: dict) -> list[str]:
     style = ep.get("style", "cutaway")
     if style not in SPEC["episode_styles"]:
         errs.append(f"style '{style}' no existe ({', '.join(SPEC['episode_styles'])})")
+    elif style == "investigation":
+        kinds = [(s.get("visual") or {}).get("kind") for s in ep["scenes"]]
+        if sum(k == "inv" for k in kinds) < 0.5 * len(kinds):
+            errs.append("style investigation: al menos el 50 % de las escenas deben ser kind inv")
     elif style == "infographic":
         kinds = [(s.get("visual") or {}).get("kind") for s in ep["scenes"]]
         if sum(k == "info" for k in kinds) < 0.6 * len(kinds):
@@ -560,6 +653,9 @@ def validate(ep: dict) -> list[str]:
             _map(v, f"{where}.visual", errs)
         elif kind == "info":
             _info(v, s.get("narration", ""), f"{where}.visual", errs)
+        elif kind == "inv":
+            ctext = " | ".join(_plain(claims[c].get("text", "")) for c in (s.get("claim_ids") or []) if c in claims)
+            _inv(v, s.get("narration", ""), ctext, bool(s.get("framing")), f"{where}.visual", errs)
         else:
             _card(v, f"{where}.visual", errs)
         _common(v, f"{where}.visual", errs)

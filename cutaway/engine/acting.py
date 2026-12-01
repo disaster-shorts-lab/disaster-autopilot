@@ -33,7 +33,7 @@ def plan(ep: dict) -> list[tuple[int, float, float]]:
         tempo = PACE.get(s.get("pace") or ("slow" if reveal else ""), 1.0)
         out.append((idx, pause, tempo))
         v = s.get("visual") or {}
-        if v.get("kind") == "info":
+        if v.get("kind") in ("info", "inv"):
             for b, j in zip(v.get("beats") or [], beat_word_indices(s["narration"], v.get("beats") or [])):
                 if b.get("pause") and j:
                     out.append((idx + j, min(MAX_PAUSE, float(b["pause"])), tempo))

@@ -5,6 +5,7 @@ import { noise2D } from "@remotion/noise";
 import { Card } from "./Card";
 import { MapScene } from "./MapScene";
 import { InfoScene } from "./InfoScene";
+import { InvScene } from "./InvScene";
 import { World } from "./World";
 import { TexDefs } from "./Textures";
 import { CaptionWord, EpisodeProps, Hud, SceneProps } from "./types";
@@ -18,6 +19,12 @@ if (typeof window !== "undefined" && typeof FontFace !== "undefined") {
   Promise.all(FONTS.map(([w, s, f]) => new FontFace("Montserrat", `url(${staticFile(`fonts/${f}.woff2`)}) format('woff2')`, { weight: w, style: s }).load()
     .then((ff) => { (document.fonts as unknown as { add: (f: FontFace) => void }).add(ff); })))
     .then(() => continueRender(h)).catch(() => continueRender(h));
+  // fuentes del estilo investigación (periódico, informe, transcripción); OFL salvo DejaVu (licencia libre de Bitstream Vera)
+  const EXTRA: [string, string, string][] = [["Anton", "anton-regular.ttf", "400"], ["Bitter", "bitter-wght.ttf", "100 900"], ["Crimson Text", "crimson-text-regular.ttf", "400"], ["DejaVu Sans Mono", "dejavu-sans-mono.ttf", "400 700"]];
+  const h2 = delayRender("fonts-inv");
+  Promise.all(EXTRA.map(([fam, f, w]) => new FontFace(fam, `url(${staticFile(`fonts/${f}`)}) format('truetype')`, { weight: w }).load()
+    .then((ff) => { (document.fonts as unknown as { add: (f: FontFace) => void }).add(ff); })))
+    .then(() => continueRender(h2)).catch(() => continueRender(h2));
 }
 
 const FADE = 5;
@@ -112,6 +119,7 @@ const SceneBody: React.FC<{ s: SceneProps; p: EpisodeProps; first: boolean }> = 
       {tr === "flash" && frame < 8 ? <AbsoluteFill style={{ background: "#fff", opacity: 1 - frame / 8, zIndex: 5 }} /> : null}
       {v.kind === "world" ? <World v={v} t={t} dur={dur} uid={s.id} chars={p.characters} /> : null}
       {v.kind === "info" ? <InfoScene v={v} t={t} dur={dur} uid={s.id} /> : null}
+      {v.kind === "inv" ? <InvScene v={v} t={t} dur={dur} uid={s.id} /> : null}
       {v.kind === "map" || v.kind === "card" ? <AbsoluteFill style={{ transform: drift(t, dur, s.id) }}>
         {v.kind === "map" ? <MapScene v={v} t={t} dur={dur} /> : null}
         {v.kind === "card" ? <Card v={v} t={t} dur={dur} uid={s.id} /> : null}
