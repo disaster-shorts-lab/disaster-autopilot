@@ -1,0 +1,20 @@
+{
+  "episode_id": "2026-12-01-edmund-fitzgerald-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "post_id": "6b0ef0cc72f2be03056e1775"
+    },
+    "tiktok": {
+      "ok": true,
+      "post_id": "6b0ef0cd5ee9a26708c83132"
+    },
+    "youtube": {
+      "ok": true,
+      "post_id": "6b0ef0cd7123d0e666a91387"
+    }
+  },
+  "due_at": "2026-12-01T17:59:36.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1796141257/mayday/episodes/2026-12-01-edmund-fitzgerald-01-en/6e62446a7125aa697987.mp4"
+}
