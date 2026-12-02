@@ -5,43 +5,43 @@
   "brand": "MAYDAY ATLAS",
   "voice_engine": "gemini-3.8-flash-tts",
   "alignment": "forced",
-  "alignment_match": 0.994,
-  "duration_s": 56.03,
+  "alignment_match": 0.988,
+  "duration_s": 56.13,
   "scenes": [
     {
       "id": "s1",
       "start_s": 0.0,
-      "seconds": 8.27
+      "seconds": 7.53
     },
     {
       "id": "s2",
-      "start_s": 8.27,
-      "seconds": 9.03
+      "start_s": 7.53,
+      "seconds": 8.33
     },
     {
       "id": "s3",
-      "start_s": 17.3,
-      "seconds": 7.43
+      "start_s": 15.87,
+      "seconds": 7.73
     },
     {
       "id": "s4",
-      "start_s": 24.73,
-      "seconds": 6.2
+      "start_s": 23.6,
+      "seconds": 6.17
     },
     {
       "id": "s5",
-      "start_s": 30.93,
-      "seconds": 6.6
+      "start_s": 29.77,
+      "seconds": 6.77
     },
     {
       "id": "s6",
-      "start_s": 37.53,
-      "seconds": 6.73
+      "start_s": 36.53,
+      "seconds": 6.97
     },
     {
       "id": "s7",
-      "start_s": 44.27,
-      "seconds": 11.77
+      "start_s": 43.5,
+      "seconds": 12.63
     }
   ],
   "sources": [
@@ -142,25 +142,22 @@
   "synthetic_media": true,
   "cover_s": 1.4,
   "qa": {
-    "passed": false,
-    "problems": [
-      "movimiento: tramo quieto más largo s = 1.47 (objetivo <= 0.7)"
-    ],
+    "passed": true,
+    "problems": [],
     "warnings": [
-      "movimiento: pantalla en movimiento % = 14.9 (objetivo >= 30)",
-      "movimiento: cortes secos = 3 (objetivo <= 2)"
+      "movimiento: pantalla en movimiento % = 20.0 (objetivo >= 30)"
     ],
     "motion": {
-      "any_moving_pct": 97.4,
-      "local_moving_pct": 97.4,
-      "dead_pct": 2.6,
-      "longest_dead_s": 1.47,
-      "moving_area_pct": 14.9,
-      "composition_change_s": 1.47,
-      "hard_cuts": 3
+      "any_moving_pct": 100.0,
+      "local_moving_pct": 100.0,
+      "dead_pct": 0.0,
+      "longest_dead_s": 0.0,
+      "moving_area_pct": 20.0,
+      "composition_change_s": 1.34,
+      "hard_cuts": 1
     },
-    "duration_s": 56.03,
+    "duration_s": 56.13,
     "lufs": -14.2,
-    "size_mb": 14.9
+    "size_mb": 16.5
   }
 }
