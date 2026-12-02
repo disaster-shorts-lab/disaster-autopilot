@@ -321,7 +321,12 @@
           "tiktok": "6b1039fad6a04e456adbdcc6",
           "youtube": "6b103a05e614dbf9f27d0de0"
         },
-        "version": "v3 (sitios nuevos)"
+        "version": "v3 (sitios nuevos)",
+        "links": {
+          "youtube": "https://www.youtube.com/watch?v=_jQk_GLAgtk",
+          "instagram": "https://www.instagram.com/reel/Dgc4qxDhy6A/",
+          "tiktok": "https://tiktok.com/@mayday.atlas/video/7714730023713836327"
+        }
       }
     }
   ],
