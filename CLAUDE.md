@@ -67,6 +67,7 @@ vídeo por bueno, repasar la lista entera.
 | El 3D usaba los objetivos de movimiento de la infografía (QA permisivo) | `motion_qa`: investigation se mide como cutaway (test) |
 | Cámara saliendo de un decorado cerrado (tramo negro, Quecreek) | `bounds` en mine/bridge; QA de tramos negros |
 | 3.er YouTube Short en 24 h por Buffer → «daily posting limit» (Fitzgerald) | contar antes de programar (sección Horario) |
+| Render lanzado con un cambio hecho después de la última pasada de pruebas (Ralston: el job murió en «Pruebas del motor») | Lanzar renders solo con `scripts/dev/launch_render.sh episodes/<id>.json` (pasa pytest, exige todo commiteado y en main, y entonces lanza) |
 | Transcripciones o informes inventados | validador: el texto debe estar tal cual en una claim |
 | Guion sin protagonista / respuesta adelantada | validador: tres reglas de historia |
 | Siempre los mismos fondos en el 3D (misma mesa, misma pantalla, misma vista en todos los vídeos de avión) y «50 escenarios» que eran 15 con colores cambiados | ≥50 SITIOS distintos por formato (`locations.counts()` cuenta escenarios base, no variantes): constructores a mano + escenarios en datos (`cutaway/render/tools/scen_*.py` → `src/scenarios/*.json`, piezas en `InvProps.ts`); el fondo cambia cada dos planos con sitios de la historia (lista `related`, filtrada por formato); `run`/`review` bloquean <10 sitios por vídeo; `tests/test_locations.py` exige ≥50 por formato; hoja: `python -m cutaway.engine.locsheet air` |
