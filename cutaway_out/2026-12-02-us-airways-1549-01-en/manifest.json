@@ -1,0 +1,144 @@
+{
+  "episode_id": "2026-12-02-us-airways-1549-01-en",
+  "title": "The Miracle on the Hudson",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 1.0,
+  "duration_s": 52.43,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 7.4
+    },
+    {
+      "id": "s2",
+      "start_s": 7.4,
+      "seconds": 7.13
+    },
+    {
+      "id": "s3",
+      "start_s": 14.53,
+      "seconds": 6.5
+    },
+    {
+      "id": "s4",
+      "start_s": 21.03,
+      "seconds": 6.47
+    },
+    {
+      "id": "s5",
+      "start_s": 27.5,
+      "seconds": 6.37
+    },
+    {
+      "id": "s6",
+      "start_s": 33.87,
+      "seconds": 12.67
+    },
+    {
+      "id": "s7",
+      "start_s": 46.53,
+      "seconds": 5.9
+    }
+  ],
+  "sources": [
+    {
+      "id": "ntsb",
+      "title": "NTSB Aircraft Accident Report AAR-10/03: Loss of Thrust in Both Engines After Encountering a Flock of Birds and Subsequent Ditching on the Hudson River, US Airways Flight 1549",
+      "url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/AAR1003.pdf"
+    },
+    {
+      "id": "wiki",
+      "title": "US Airways Flight 1549 (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/US_Airways_Flight_1549"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "text": "On January 15, 2009, about two minutes after takeoff from LaGuardia, at 15:27:11 and 2,818 feet, US Airways Flight 1549 struck a flock of Canada geese and both engines lost thrust.",
+      "source_ids": [
+        "ntsb",
+        "wiki"
+      ]
+    },
+    {
+      "id": "c2",
+      "text": "Captain Chesley Sullenberger, 57, was in command; First Officer Jeffrey Skiles was flying at takeoff. 155 people were aboard.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c3",
+      "text": "At 15:27:33 Sullenberger radioed a mayday: Hit birds. We've lost thrust on both engines. He said they were turning back toward LaGuardia.",
+      "source_ids": [
+        "wiki",
+        "ntsb"
+      ]
+    },
+    {
+      "id": "c4",
+      "text": "Controllers offered runways at LaGuardia and at Teterboro. Sullenberger answered: We're gonna be in the Hudson.",
+      "source_ids": [
+        "wiki",
+        "ntsb"
+      ]
+    },
+    {
+      "id": "c5",
+      "text": "The airplane ditched in the Hudson River less than four minutes after the bird strike. The water was 41 degrees Fahrenheit; passengers stood on the wings and two NY Waterway ferries arrived within minutes.",
+      "source_ids": [
+        "wiki",
+        "ntsb"
+      ]
+    },
+    {
+      "id": "c6",
+      "text": "In NTSB simulations, 7 of 13 returns to LaGuardia succeeded, but they assumed an immediate turn; a simulation with a 35-second delay crashed. The Board ruled that ditching gave the highest probability of survival and that Sullenberger made the correct decision.",
+      "source_ids": [
+        "ntsb",
+        "wiki"
+      ]
+    },
+    {
+      "id": "c7",
+      "text": "All 155 people aboard survived.",
+      "source_ids": [
+        "ntsb",
+        "wiki"
+      ]
+    }
+  ],
+  "metadata": {
+    "youtube_title": "He Had Seconds to Choose: The Miracle on the Hudson #shorts",
+    "hashtags": [
+      "#MiracleOnTheHudson",
+      "#Sully",
+      "#Aviation",
+      "#TrueStory"
+    ]
+  },
+  "synthetic_media": true,
+  "cover_s": 1.4,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 90.5,
+      "local_moving_pct": 83.3,
+      "dead_pct": 9.5,
+      "longest_dead_s": 1.77,
+      "moving_area_pct": 7.2,
+      "composition_change_s": 4.03,
+      "hard_cuts": 0
+    },
+    "duration_s": 52.43,
+    "lufs": -14.1,
+    "size_mb": 10.9
+  }
+}
