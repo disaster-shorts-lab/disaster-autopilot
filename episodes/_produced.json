@@ -306,8 +306,8 @@
    "parts": 1,
    "style": "investigation",
    "hook": "stakes",
-   "status": "drafted",
-   "note": "Pedido por Luis el 2-12 10:16 («Vamos a generar el primero de hoy»). Estilo 3D (orden vigente). Tres reglas: protagonista Sully Sullenberger; promesa «Investigators would later test if his choice was right» → respuesta en s6 (simulaciones NTSB: retraso de 35 s → se estrella; la NTSB dio por correcta la decisión). Nuevo decorado ditching (avión posándose en el Hudson, pasajeros en las alas, ferris). Fuentes: NTSB AAR-10/03 y Wikipedia. Vista previa: 0 errores, 0 avisos. 154 palabras."
+   "status": "rendered",
+   "note": "Pedido por Luis el 2-12 10:16 («Vamos a generar el primero de hoy»). Estilo 3D (orden vigente). Tres reglas: protagonista Sully Sullenberger; promesa «Investigators would later test if his choice was right» → respuesta en s6 (simulaciones NTSB: retraso de 35 s → se estrella; la NTSB dio por correcta la decisión). Nuevo decorado ditching (avión posándose en el Hudson, pasajeros en las alas, ferris). Fuentes: NTSB AAR-10/03 y Wikipedia. Vista previa: 0 errores, 0 avisos. 154 palabras. Render (run 46850216042): QA OK, 52,4 s, voz Gemini, Remotion 652 s (≈12 s por segundo de vídeo). Pendiente de que Luis diga «publica» (a las 19:00 cabe en YouTube: solo el Quecreek en las 24 h anteriores)."
   }
  ],
  "series_pending": []
