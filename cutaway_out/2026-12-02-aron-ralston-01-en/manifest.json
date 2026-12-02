@@ -1,0 +1,166 @@
+{
+  "episode_id": "2026-12-02-aron-ralston-01-en",
+  "title": "127 Hours: The Boulder in Blue John Canyon",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.994,
+  "duration_s": 56.03,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 8.27
+    },
+    {
+      "id": "s2",
+      "start_s": 8.27,
+      "seconds": 9.03
+    },
+    {
+      "id": "s3",
+      "start_s": 17.3,
+      "seconds": 7.43
+    },
+    {
+      "id": "s4",
+      "start_s": 24.73,
+      "seconds": 6.2
+    },
+    {
+      "id": "s5",
+      "start_s": 30.93,
+      "seconds": 6.6
+    },
+    {
+      "id": "s6",
+      "start_s": 37.53,
+      "seconds": 6.73
+    },
+    {
+      "id": "s7",
+      "start_s": 44.27,
+      "seconds": 11.77
+    }
+  ],
+  "sources": [
+    {
+      "id": "wiki",
+      "title": "Aron Ralston — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Aron_Ralston"
+    },
+    {
+      "id": "nbc",
+      "title": "Desperate days in Blue John Canyon — NBC Dateline",
+      "url": "https://www.nbcnews.com/id/wbna5956900"
+    },
+    {
+      "id": "outside",
+      "title": "Aron Ralston: Between a Rock and the Hardest Place — Outside",
+      "url": "https://www.outsideonline.com/outdoor-adventure/exploration-survival/aron-ralston-between-rock-and-hardest-place"
+    },
+    {
+      "id": "deseret",
+      "title": "Ralston says accident was a blessing in a way — Deseret News",
+      "url": "https://www.deseret.com/2009/4/9/20311589/ralston-says-accident-was-a-blessing-in-a-way"
+    },
+    {
+      "id": "csm",
+      "title": "127 Hours: how real are the reality-based Best Picture nominees — Christian Science Monitor",
+      "url": "https://m.csmonitor.com/USA/Society/2011/0227/The-Oscars-2011-How-real-are-the-reality-based-Best-Picture-nominees/127-Hours"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "text": "On April 26, 2003, 27-year-old Aron Ralston was canyoneering alone in Bluejohn Canyon, southeastern Utah. At 2:41 p.m. an 800-pound boulder shifted and pinned his right hand and forearm against the canyon wall.",
+      "source_ids": [
+        "wiki",
+        "outside",
+        "csm"
+      ]
+    },
+    {
+      "id": "c2",
+      "text": "He had not told anyone his route or destination, and he had no way to call for help.",
+      "source_ids": [
+        "csm",
+        "wiki"
+      ]
+    },
+    {
+      "id": "c3",
+      "text": "He tried to chip away at the boulder and to move it, without success. He rationed about 350 ml (12 fluid ounces) of water and ate his last two burritos.",
+      "source_ids": [
+        "wiki",
+        "outside"
+      ]
+    },
+    {
+      "id": "c4",
+      "text": "He carved his name, date of birth and presumed date of death into the sandstone canyon wall, and videotaped his last goodbyes to his family.",
+      "source_ids": [
+        "wiki",
+        "nbc"
+      ]
+    },
+    {
+      "id": "c5",
+      "text": "After five days, on May 1, he broke the radius and ulna of his forearm and amputated it with the dull 2-inch knife of a cheap multi-tool, using a tourniquet.",
+      "source_ids": [
+        "wiki",
+        "deseret"
+      ]
+    },
+    {
+      "id": "c6",
+      "text": "He then rappelled down a 65-foot drop one-handed and hiked out of the canyon until he met a Dutch family, Eric and Monique Meijer and their son Andy; a search helicopter picked him up about four hours after the amputation. He had lost 25% of his blood volume.",
+      "source_ids": [
+        "wiki",
+        "outside"
+      ]
+    },
+    {
+      "id": "c7",
+      "text": "According to NBC, it took 13 men, a winch and a hydraulic jack to move the boulder afterwards.",
+      "source_ids": [
+        "wiki",
+        "nbc"
+      ]
+    }
+  ],
+  "metadata": {
+    "youtube_title": "Trapped by a Boulder for 127 Hours: Aron Ralston #shorts",
+    "hashtags": [
+      "#127Hours",
+      "#AronRalston",
+      "#Survival",
+      "#TrueStory"
+    ]
+  },
+  "synthetic_media": true,
+  "cover_s": 1.4,
+  "qa": {
+    "passed": false,
+    "problems": [
+      "movimiento: tramo quieto más largo s = 1.47 (objetivo <= 0.7)"
+    ],
+    "warnings": [
+      "movimiento: pantalla en movimiento % = 14.9 (objetivo >= 30)",
+      "movimiento: cortes secos = 3 (objetivo <= 2)"
+    ],
+    "motion": {
+      "any_moving_pct": 97.4,
+      "local_moving_pct": 97.4,
+      "dead_pct": 2.6,
+      "longest_dead_s": 1.47,
+      "moving_area_pct": 14.9,
+      "composition_change_s": 1.47,
+      "hard_cuts": 3
+    },
+    "duration_s": 56.03,
+    "lufs": -14.2,
+    "size_mb": 14.9
+  }
+}
