@@ -57,16 +57,13 @@ add("canyonrim", "Desierto de roca con la grieta del cañón", dict(t="outdoor",
     [], [1.8, 4.2, 8, 0, 0.5, -16], [[1.5, 2.2, 0, 0, 0, -8], [-4, 3, 0, -6, 1, -16], [0, 18, 6, 0, 0, -14]], ["canyon", "desertwalk", "deserthelo", "trailhead"], weathers=["none", "dust", "none", "none"], pull=1.0)
 add("trailhead", "Camioneta sola al inicio de la ruta", dict(t="outdoor", ground="#c8a070", fog=[30, 140]),
     [I("truck", 0, 0, -3, 0.6, 0.8, c="#4a5a6a", c2="#4a5a6a"), I("rock", -4, 0, -6, n=6, w=8, d=4, s=0.8, c="#a8683a"), I("box", 0, 0, -30, w=40, h=10, d=6, c="#b8784a"), I("sign", 3, 0, -2, -0.4, text="TRAILHEAD", w=1.4, h=0.4, y=1.4, bg="#5a3a1a")],
-    [], [4, 2, 6, 0, 1, -3], [[1.4, 1.2, -0.8, 0.3, 1.1, -2.6], [3.4, 1.6, 0, 3, 1.4, -2], [0, 6, 4, 0, 4, -30]], ["desertwalk", "canyonrim", "desertsearch"], weathers=["none", "dust", "none", "none"])
+    [], [4, 2, 6, 0, 1, -3], [[3.2, 1.4, 1.2, 0.2, 0.9, -3], [3.4, 1.6, 0, 3, 1.4, -2], [0, 6, 4, 0, 4, -30]], ["desertwalk", "canyonrim", "desertsearch"], weathers=["none", "dust", "none", "none"])
 add("desertsearch", "Batida de búsqueda nocturna en el desierto", dict(t="outdoor", ground="#9a7050", fog=[14, 70]),
     [I("rock", 0, 0, -10, n=12, w=20, d=10, s=1.2, c="#8a5a3a"), I("police", -4, 0, -3, 0.6), I("spot", -1, 1.6, -1, i=24, tx=-1, ty=0, tz=-9, angle=0.3), I("spot", 1.4, 1.6, -1.6, i=24, tx=2.5, ty=0, tz=-9, angle=0.3)],
     [P(-1, -1, 0.1, shirt="#d9a21a"), P(1.4, -1.6, -0.2, shirt="#d9a21a"), P(0.2, -2.6, 0, **COP)], [2.5, 2.2, 5, 0, 1.3, -4], [[0.4, 1.6, 0.4, -1, 1.6, -1], [-3, 1.6, 0, -4, 1, -3], [0, 9, 2, 0, 0, -8]], ["desertwalk", "deserthelo", "crisis"])
-add("bigdrop", "Pared de 20 metros con un montañero bajando en rápel", dict(t="outdoor", ground="#a8683a", fog=[20, 120]),
-    [I("box", 0, 0, -6, w=14, h=20, d=4, c="#b8784a"), I("box", -8, 0, -2, w=4, h=16, d=14, c="#a8683a"), I("cyl", 0.6, 4, -3.9, r=0.025, h=16, c="#d9a21a"), I("rock", 2, 0, -2, n=6, w=8, d=4, s=0.8, c="#8a5a3a")],
-    [P(0.6, -3.6, 0, y=8, shirt="#d62828", hardhat=True, cap="#222222")], [5, 4, 8, 0.5, 7, -4], [[4, 9.4, 2.5, 0.6, 8.6, -3.6], [1.5, 2, 4, 0.6, 6, -4], [6, 14, 2, 0, 10, -4]], ["deserthelo", "desertwalk"])
 add("deserthelo", "Helicóptero aterrizando en el desierto", dict(t="outdoor", ground="#c0875a", fog=[30, 150]),
     [I("helicopter", 0, 0, -6, 0.5, 1, c="#2a3a5a"), I("smoke", 0, 0, -6, c="#c8a070", n=24, h=2, s=0.6, drift=4, opacity=0.4), I("box", -12, 0, -26, w=14, h=10, d=8, c="#b8784a"), I("box", 12, 0, -34, w=16, h=14, d=10, c="#a8683a")],
-    [P(-1.6, -2.4, 0.4, shirt="#d62828"), P(-0.6, -2.0, -0.3, shirt="#2a3a5a")], [5, 2.6, 7, -0.5, 1.4, -4.5], [[0.8, 1.7, -0.2, -1.6, 1.5, -2.4], [3, 3, -2, 0, 2, -6], [0, 9, 3, 0, 0, -6]], ["bigdrop", "desertwalk", "hospital", "press", "newsroom"])
+    [P(-1.6, -2.4, 0.4, pose="walk", mood="relief", sling=True, shirt="#c83a2a", pants="#4a4a3e", backpack="#2a4a6a", helmet="#2a5a9a"), P(-0.6, -2.0, -0.3, pose="point", shirt="#2a3a5a", helmet="#f2f2f2")], [5, 2.6, 7, -0.5, 1.4, -4.5], [[0.8, 1.7, -0.2, -1.6, 1.5, -2.4], [3, 3, -2, 0, 2, -6], [0, 9, 3, 0, 0, -6]], ["bigdrop", "hikeout", "hospital", "press", "newsroom"])
 add("crevasse", "Grieta en el glaciar", dict(t="outdoor", ground="#e8f0f4", fog=[14, 70]),
     [I("box", -2.2, -6, -4, w=2, h=12, d=12, c="#cfe4ee"), I("box", 2.2, -6, -4, w=2, h=12, d=12, c="#cfe4ee"), I("cyl", 0, -1, -3, r=0.02, h=4, c="#d62828"), I("peak", -10, 0, -40, h=30), I("peak", 10, 0, -50, h=34)],
     [P(0, -3, 0, y=-3.5, shirt="#d62828", hardhat=True, cap="#222222"), P(-2.4, 1, 0.4, shirt="#1f4fa8", hardhat=True, cap="#222222")], [0.3, 5, 4, 0, -2.5, -4], [[0.5, 0, -1, 0, -2, -3], [-1, 2, 0, -2.4, 1.6, -2], [0, 10, 0, 0, -4, -3]], ["mountain", "helo", "basecamp"], weathers=["snow", "none", "fog", "snow"], pull=1.0)
@@ -74,13 +71,6 @@ add("basecamp", "Campamento base de alta montaña", dict(t="outdoor", ground="#d
     [I("tent", -2, 0, -3, c="#ff7a1a"), I("tent", 1, 0, -4, c="#d9c21a"), I("tent", 3.5, 0, -2, c="#d62828"), I("tent", -4, 0, -6, c="#1f4fa8"), I("rock", 0, 0, -6, n=12, w=16, d=6, s=0.8),
      I("flag", 0, 0, -2, c="#d62828", h=2), I("peak", 0, 0, -60, h=60)],
     [P(0.6, -1, 0.3, shirt="#d62828", hardhat=True, cap="#222222"), P(-0.8, -1.4, -0.2, shirt="#1f4fa8")], [4, 2.4, 6, 0, 3, -10], [[1.6, 1.7, 0.6, 0.6, 1.6, -1], [-2, 1.4, -0.5, -2, 0.8, -3], [0, 8, 0, 0, 30, -60]], ["mountain", "crevasse", "helo"], weathers=["snow", "none", "snow", "fog"])
-add("canyon", "Garganta estrecha con el montañero atrapado por una roca", dict(t="outdoor", ground="#9a6040", fog=[10, 60]),
-    [I("box", -1.9, 0, -5, w=2.0, h=14, d=22, c="#b8784a"), I("box", 1.9, 0, -5, w=2.0, h=14, d=22, c="#a8683a"), I("box", -1.5, 4, -9, 0.1, w=1.2, h=10, d=6, c="#c08050"),
-     I("rock", -0.55, 1.45, -3.0, 0, 0.5, c="#8a5a3a"), I("rock", -0.4, 0, -4.5, n=4, w=1.2, d=2, s=0.4, c="#7a4a2a"), I("box", 0.6, 0, -2.6, w=0.3, h=0.4, d=0.2, c="#2a5a8a"),
-     I("spot", 0.2, 13, -3, i=90, tx=0.2, ty=-13, tz=0, angle=0.35), I("lamp", 0, 3, 1, c="#ffb070", i=6, bulb=False)],
-    [P(0.0, -3.1, 0.15, shirt="#d62828", hardhat=True, cap="#222222")], [0.25, 2.3, 1.2, -0.1, 1.4, -3.1],
-    [[-0.3, 1.9, -0.9, -0.5, 1.5, -3.0], [0.4, 1.8, -0.4, 0.0, 1.5, -3.1], [0, 9, -1, 0, 14, -5]],
-    ["trailhead", "desertwalk", "desertsearch"], bounds=dict(x=[-0.7, 0.7], y=[0.6, 10]), pull=1.5)
 add("minehead", "Bocamina con las familias esperando", dict(t="outdoor", ground="#4a4a40"),
     [I("headframe", 0, 0, -10, h=14), I("fence", 0, 0, -3, w=14), I("candles", 0, 0, -2.4, n=12, w=3), I("floodlight", -6, 0, -4, 0.6), I("bigtent", 6, 0, -6, w=4, d=3, cross=True)],
     [P(-1.4, -1.4, 3.0, shirt="#555555"), P(-0.4, -1.2, 3.2, shirt="#7a2b2b"), P(0.8, -1.4, 3.0, shirt="#2b3a55"), P(1.8, -1.0, 3.1, shirt="#3d5a3a")], [3, 2.4, 5, 0, 3, -8],
@@ -120,6 +110,65 @@ add("collapsedmine", "Galería de la mina derrumbada", dict(t="room", floor="#3a
      I("track", 0, 0, 4, len=12), I("spot", 0.4, 1.9, -1, i=40, tx=0, ty=0.5, tz=-6, angle=0.5), I("lamp", 0, 2.3, 0.5, c="#ffd9a0", i=5)],
     [P(0.4, -1.4, 0.2, hardhat=True, cap="#ffc21a", shirt="#2a2a2a"), P(-0.6, -2.4, -0.3, hardhat=True, cap="#ffc21a", shirt="#2a2a2a", seated=True)], [0.4, 1.6, 2.5, 0, 1.2, -3],
     [[0.6, 1.4, 0, 0.4, 1.6, -1.4], [-0.2, 1.2, -0.6, -0.6, 0.9, -2.4], [0, 1.4, -2, 0, 1, -5]], ["mine", "drillsite", "minehead"], bounds=dict(x=[-1.2, 1.2], y=[0.8, 2.2]), pull=1.6)
+
+# ---------------------------------------------------------------------------------------------------------------
+# Garganta estrecha (slot canyon), hecha para el caso Ralston (2-12-2026) y reutilizable en cualquier «atrapado en un cañón».
+# Paredes de arenisca por capas a ±0,8 m, luz entrando desde arriba; el personaje mira a +z.
+def SLOT(seed=0, length=16):
+    return [I("slotwall", -0.8, 0, 4, 0, len=length, h=14, seed=seed), I("slotwall", 0.8, 0, 4 - length, 3.1416, len=length, h=14, seed=seed + 3),
+            I("lightshaft", 0, 14, -2, r=0.5, r2=0.9, h=13, opacity=0.1), I("spot", 0, 14, -1.5, i=120, tx=0, ty=-14, tz=-0.5, angle=0.3), I("lamp", 0, 2.4, 1.2, c="#ffb070", i=5, bulb=False),
+            I("rock", 0, 0, -6, n=6, w=1.2, d=8, s=0.35, c="#8a5a3a")]
+SLOTENV = dict(t="outdoor", ground="#9a6040", fog=[10, 40])
+ARON = dict(shirt="#c83a2a", pants="#4a4a3e", backpack="#2a4a6a", helmet="#2a5a9a", hair="#6b4a2a")
+ROCK_ON_ARM = I("chockstone", 0.45, 2.45, -1.55, 0.3, s=0.5)
+SLOTB = dict(x=[-0.55, 0.55], y=[0.6, 12])
+
+add("canyon", "Garganta: atrapado con el brazo bajo la roca", SLOTENV, SLOT() + [ROCK_ON_ARM],
+    [P(0, -2, 0, pose="trapped", mood="pain", **ARON)], [0.1, 1.35, 2.3, 0.15, 1.9, -1.8],
+    [[-0.1, 1.75, 0.5, 0.35, 2.2, -1.7], [-0.15, 1.95, -0.7, 0.0, 1.95, -2.0], [0.0, 1.6, -0.4, 0.0, 12, -3]],
+    ["slotaerial", "boulderfall", "slotpull", "supplies", "carvewall", "camcorderslot"], bounds=SLOTB, pull=1.0)
+add("slotpull", "Garganta: tirando del brazo atrapado", SLOTENV, SLOT(1) + [ROCK_ON_ARM],
+    [P(0, -2, 0.2, pose="pull", mood="pain", **ARON)], [-0.25, 1.4, 2.0, 0.2, 1.8, -1.8],
+    [[0.3, 1.9, -0.4, 0.45, 2.3, -1.6], [-0.3, 1.7, -0.8, 0, 1.8, -2], [0.2, 0.8, 0, 0.1, 1.5, -2]], ["canyon", "supplies"], bounds=SLOTB, pull=1.0)
+add("slotaerial", "Garganta vista desde arriba", SLOTENV, SLOT(2) + [I("chockstone", 0.45, 2.45, -1.55, 0.3, s=0.5), I("box", -3.85, 13.9, -2, w=6, h=0.2, d=30, c="#c0875a"), I("box", 3.85, 13.9, -2, w=6, h=0.2, d=30, c="#c0875a")],
+    [P(0, -2, 0, pose="trapped", mood="pain", **ARON)], [0.2, 18, 1.5, 0, 0, -2.5],
+    [[0.3, 14, -0.5, 0, 0, -2], [0, 22, 2, 0, 0, -3], [0.4, 16, 0.5, 0, 0, -2.2]], ["canyon", "boulderfall"], bounds=dict(x=[-0.6, 0.6], y=[13, 24]), pull=1.0)
+add("boulderfall", "Garganta: la roca se suelta y cae", SLOTENV, SLOT(4) + [I("fallingrock", 0.45, 2.45, -1.55, 0.3, s=0.5, **{"from": 2.2}, dur=0.6, period=2.0)],
+    [P(0, -2, 0, pose="crouch", mood="fear", **ARON)], [0.1, 1.9, 3.4, 0.2, 2.9, -1.8],
+    [[0.0, 1.6, 1.4, 0.35, 3.4, -1.6], [-0.2, 1.4, 0.4, 0, 1.3, -2], [0, 1.2, 2, 0.3, 4, -1.8]], ["canyon"], bounds=SLOTB, pull=1.0)
+add("supplies", "Lo poco que le queda: la botella y la navaja", SLOTENV, SLOT(5) + [I("slab", 0, 0, -1, w=1.2, h=0.5, d=0.8, c="#8a5a38"), I("bottle", -0.15, 0.5, -1, level=0.08), I("multitool", 0.15, 0.5, -0.9, 0.6),
+    I("box", 0.25, 0.5, -1.15, 0.3, w=0.18, h=0.02, d=0.12, c="#d8c8a0")],
+    [P(0, -2.2, 0, pose="trapped", mood="pain", **ARON)], [0.15, 0.95, 0.2, 0, 0.55, -1],
+    [[0.55, 1.35, 0.9, 0.0, 0.5, -1], [0.3, 0.85, -0.45, 0.15, 0.5, -0.9], [0, 1.5, 0.6, 0, 1.4, -2]], ["canyon", "slotpull"], bounds=SLOTB, pull=1.0)
+add("carvewall", "Nombre tallado en la pared de la garganta", SLOTENV, SLOT(6) + [I("carving", -0.79, 1.55, -1.6, w=1.0, h=0.65, text="ARON"), ROCK_ON_ARM],
+    [P(0, -2, -0.6, pose="carve", mood="calm", trappedArm=True, **ARON)], [0.5, 1.7, 0.3, -0.8, 1.5, -1.6],
+    [[0.3, 1.6, -0.9, -0.8, 1.55, -1.6], [0.4, 1.9, -0.6, 0, 1.95, -2], [0.5, 1.2, 0.4, -0.6, 1.5, -1.6]], ["canyon", "camcorderslot"], bounds=SLOTB, pull=1.0)
+add("camcorderslot", "Grabando la despedida con la cámara de vídeo", SLOTENV, SLOT(7) + [ROCK_ON_ARM, I("camcorder", -0.28, 1.62, -1.55, 3.14, 1.1)],
+    [P(0, -2, 0, pose="film", mood="calm", trappedArm=True, **ARON)], [-0.35, 1.75, 0.2, -0.05, 1.75, -1.9],
+    [[-0.4, 1.75, -0.2, -0.2, 1.65, -1.6], [0.2, 1.9, -0.6, 0, 1.95, -2], [0.2, 1.5, 0.6, 0, 1.8, -2]], ["canyon", "carvewall"], bounds=SLOTB, pull=1.0)
+add("resolve", "Su cara cuando decide", SLOTENV, SLOT(8) + [ROCK_ON_ARM],
+    [P(0, -2, 0, pose="trapped", mood="resolve", **ARON)], [-0.1, 1.95, -0.55, 0, 1.95, -2],
+    [[0.15, 2.0, -0.75, 0, 1.95, -2], [-0.3, 1.8, -0.5, 0.2, 2.1, -2], [0, 1.6, 0.4, 0.15, 2, -1.8]], ["canyon", "toolclose"], bounds=SLOTB, pull=1.0)
+add("toolclose", "La multiherramienta en su mano libre", SLOTENV, SLOT(9) + [ROCK_ON_ARM, I("multitool", -0.1, 1.5, -1.42, 0.4, 1.8), I("cyl", 0.33, 1.95, -1.8, 0, 1, r=0.014, h=0.4, c="#2a6aa8", rz=0.3)],
+    [P(0, -2, 0, pose="hold", mood="resolve", trappedArm=True, **ARON)], [-0.45, 1.65, -0.5, -0.1, 1.5, -1.42],
+    [[-0.4, 1.4, -0.9, -0.3, 1.3, -1.6], [0.1, 1.9, -0.6, 0, 1.95, -2], [-0.2, 1.2, 0, 0, 1.6, -2]], ["resolve", "canyon"], bounds=SLOTB, pull=1.0)
+add("bigdrop", "Rápel de 20 m con un solo brazo", dict(t="outdoor", ground="#a8683a", fog=[20, 100]),
+    [I("slotwall", 1.2, 0, 3, 3.1416, len=10, h=22, seed=11), I("rope", 0.9, 21, -1.5, len=21), I("rock", -2, 0, -2, n=6, w=4, d=4, s=0.8, c="#8a5a3a")],
+    [P(0.55, -1.5, -1.57, y=7.5, pose="rappel", mood="pain", sling=True, **ARON)], [-4.5, 6.5, 4, 0.6, 7.5, -1.5],
+    [[-2.2, 8.4, 1.2, 0.55, 8.0, -1.5], [-3, 1.5, 2, 0.6, 7, -1.5], [-2, 14, 2, 0.6, 7, -1.5]], ["hikeout", "deserthelo"], pull=1.0)
+add("hikeout", "Caminando con el brazo en cabestrillo", dict(t="outdoor", ground="#c0875a", fog=[30, 160]),
+    [I("box", -9, 0, -20, w=8, h=14, d=40, c="#b8784a"), I("box", 9, 0, -22, w=8, h=16, d=40, c="#a8683a"), I("rock", 0, 0, -8, n=8, w=8, d=10, s=0.6, c="#8a5a3a")],
+    [P(0, -2, 0.15, pose="walk", mood="pain", sling=True, **ARON)], [1.4, 1.8, 3.2, 0, 1.4, -2],
+    [[0.6, 1.9, -0.6, 0, 1.9, -2], [3, 1, 1, 0, 1.2, -2], [0, 6, 6, 0, 1, -6]], ["dutchfamily", "deserthelo", "bigdrop"], weathers=["none", "dust", "none", "none"], pull=1.0)
+add("dutchfamily", "Una familia de excursionistas lo encuentra", dict(t="outdoor", ground="#c0875a", fog=[30, 160]),
+    [I("box", -10, 0, -20, w=8, h=14, d=40, c="#b8784a"), I("box", 10, 0, -22, w=8, h=16, d=40, c="#a8683a")],
+    [P(-0.9, -2, 0.7, pose="walk", mood="pain", sling=True, **ARON), P(0.8, -2.6, -0.6, pose="point", mood="fear", shirt="#3d7a4a", backpack="#5a5a5a"),
+     P(1.5, -2.2, -0.8, pose="hold", mood="fear", shirt="#d9a21a", hairStyle="long", hair="#c8a060"), P(1.2, -3.2, -0.5, mood="fear", shirt="#2b3a55", s=0.85)],
+    [0.0, 2.0, 4.6, 0.1, 1.4, -2.4], [[-0.2, 1.9, 0.4, -0.9, 1.8, -2], [-1.6, 1.9, 1.4, 1.0, 1.6, -2.6], [0, 6, 6, 0, 1, -3]], ["hikeout", "deserthelo"], pull=1.0)
+add("boulderremoval", "Trece hombres y un gato hidráulico mueven la roca", SLOTENV, SLOT(12) + [I("chockstone", 0.4, 2.2, -1.6, 0.3, s=0.5), I("jack", 0.35, 0, -1.6), I("rope", 0.4, 14, -1.6, len=11.6, c="#d9a21a")],
+    [P(-0.25, -3.0, 0.2, pose="hold", helmet="#f2f2f2", shirt="#c8231b"), P(0.25, -3.6, -0.2, pose="hold", helmet="#ffc21a", shirt="#d9a21a"), P(-0.2, -4.3, 0, pose="point", helmet="#ffc21a", shirt="#2b3a55"),
+     P(0.2, -5.0, 0, helmet="#f2f2f2", shirt="#555555"), P(-0.1, -5.8, 0, helmet="#ffc21a", shirt="#3d5a3a")], [0.0, 3.4, 2.4, 0.2, 1.6, -2.8],
+    [[0.1, 1.2, -0.2, 0.35, 0.4, -1.6], [-0.3, 2.4, 0.6, 0.4, 2.2, -1.6], [0, 10, 0.5, 0, 0, -2]], ["canyon", "press", "newsroom"], bounds=SLOTB, pull=1.0)
 
 if __name__ == "__main__":
     F.save()

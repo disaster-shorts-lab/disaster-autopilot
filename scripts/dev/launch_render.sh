@@ -5,6 +5,8 @@
 set -euo pipefail
 ep="$1"
 python3 -m pytest cutaway/tests -q -x 2>&1 | tail -3
+# Hoja de planos revisada y aprobada para ESTA versión del episodio y de los gráficos (norma de Luis, 2-12-2026)
+python3 -m cutaway.engine.shotsheet "$ep" --check || { echo "Revisa la hoja de planos (python -m cutaway.engine.shotsheet $ep) y apruébala"; exit 1; }
 # Chequeo previo obligatorio (2-12-2026): vista previa + vídeo proxy del episodio entero + el MISMO control de movimiento
 # que el QA de Actions. Si algo fallaría allí, no se lanza.
 REMOTION_BROWSER_EXECUTABLE="${REMOTION_BROWSER_EXECUTABLE:-/usr/bin/google-chrome}" python3 -m cutaway.engine.preflight "$ep" || { echo "Preflight NO superado: no se lanza el render"; exit 1; }

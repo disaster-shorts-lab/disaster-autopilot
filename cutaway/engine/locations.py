@@ -112,7 +112,7 @@ HGT = [0, 0.35, -0.25, 0.6, -0.15, 0.2]
 def variant(base: str, i: int) -> dict:
     d = BASES[base]
     h = zlib.crc32(base.encode()) % 7
-    moods = ["neutral", "warm", "cool", "green"] + (["emergency"] if d["emergency"] else [])
+    moods = ["neutral", "warm", "cool"]   # sin verdes ni rojos de emergencia al azar (Luis, 2-12-2026: planos que no cuadran)
     return {
         "id": f"{base}-{i + 1}", "base": base,
         "sky": d["skies"][(i + h) % len(d["skies"])],

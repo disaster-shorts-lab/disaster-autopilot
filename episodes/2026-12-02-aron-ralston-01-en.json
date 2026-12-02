@@ -116,7 +116,7 @@
       "pace": "fast",
       "visual": {
         "kind": "inv",
-        "set": "canyon",
+        "set": "slotaerial",
         "sky": "day",
         "cam": "push",
         "alert": true,
@@ -142,9 +142,21 @@
             "hi": "pinned"
           }
         ],
-        "inserts": [
-          "trailhead",
-          "desertwalk"
+        "plan": [
+          {
+            "set": "slotaerial",
+            "view": "wide"
+          },
+          {
+            "on": "an eight hundred",
+            "set": "boulderfall",
+            "view": "wide"
+          },
+          {
+            "on": "and pins",
+            "set": "canyon",
+            "view": "d0"
+          }
         ]
       }
     },
@@ -156,7 +168,7 @@
       ],
       "visual": {
         "kind": "inv",
-        "set": "trailhead",
+        "set": "canyon",
         "sky": "day",
         "cam": "orbit",
         "transition": "cut",
@@ -177,9 +189,26 @@
             "hi_tone": "yellow"
           }
         ],
-        "inserts": [
-          "desertwalk",
-          "desertsearch"
+        "plan": [
+          {
+            "set": "canyon",
+            "view": "d2"
+          },
+          {
+            "on": "he told",
+            "set": "trailhead",
+            "view": "wide"
+          },
+          {
+            "on": "he was going",
+            "set": "slotaerial",
+            "view": "d1"
+          },
+          {
+            "on": "aron has",
+            "set": "canyon",
+            "view": "d1"
+          }
         ]
       }
     },
@@ -211,9 +240,31 @@
             "hi": "move"
           }
         ],
-        "inserts": [
-          "desertwalk",
-          "trailhead"
+        "plan": [
+          {
+            "set": "canyon",
+            "view": "d0"
+          },
+          {
+            "on": "he pushes",
+            "set": "slotpull",
+            "view": "wide"
+          },
+          {
+            "on": "he rations",
+            "set": "supplies",
+            "view": "wide"
+          },
+          {
+            "on": "and two",
+            "set": "supplies",
+            "view": "d0"
+          },
+          {
+            "on": "the boulder",
+            "set": "canyon",
+            "view": "wide"
+          }
         ]
       }
     },
@@ -226,7 +277,7 @@
       "pause": true,
       "visual": {
         "kind": "inv",
-        "set": "canyon",
+        "set": "slotaerial",
         "sky": "dusk",
         "cam": "push",
         "transition": "fade",
@@ -241,9 +292,31 @@
             "hi": "date of death"
           }
         ],
-        "inserts": [
-          "desertwalk",
-          "desertsearch"
+        "plan": [
+          {
+            "set": "slotaerial",
+            "view": "wide"
+          },
+          {
+            "on": "he carves",
+            "set": "carvewall",
+            "view": "wide"
+          },
+          {
+            "on": "his birth",
+            "set": "carvewall",
+            "view": "d0"
+          },
+          {
+            "on": "and his own",
+            "set": "canyon",
+            "view": "d1"
+          },
+          {
+            "on": "into the canyon",
+            "set": "carvewall",
+            "view": "wide"
+          }
         ]
       }
     },
@@ -255,7 +328,7 @@
       ],
       "visual": {
         "kind": "inv",
-        "set": "canyon",
+        "set": "camcorderslot",
         "sky": "night",
         "cam": "push",
         "transition": "cut",
@@ -270,9 +343,26 @@
             "hi": "five"
           }
         ],
-        "inserts": [
-          "desertsearch",
-          "crisis"
+        "plan": [
+          {
+            "set": "camcorderslot",
+            "view": "wide"
+          },
+          {
+            "on": "for his family",
+            "set": "camcorderslot",
+            "view": "d0"
+          },
+          {
+            "on": "then on day",
+            "set": "slotaerial",
+            "view": "wide"
+          },
+          {
+            "on": "he understands",
+            "set": "resolve",
+            "view": "wide"
+          }
         ]
       }
     },
@@ -285,7 +375,7 @@
       "reveal": true,
       "visual": {
         "kind": "inv",
-        "set": "canyon",
+        "set": "resolve",
         "sky": "day",
         "cam": "push",
         "transition": "flash",
@@ -316,9 +406,26 @@
             }
           }
         ],
-        "inserts": [
-          "crisis",
-          "desertsearch"
+        "plan": [
+          {
+            "set": "resolve",
+            "view": "d0"
+          },
+          {
+            "on": "in his forearm",
+            "set": "resolve",
+            "view": "wide"
+          },
+          {
+            "on": "and cuts",
+            "set": "toolclose",
+            "view": "wide"
+          },
+          {
+            "on": "from a cheap",
+            "set": "slotaerial",
+            "view": "d1"
+          }
         ]
       }
     },
@@ -331,7 +438,7 @@
       ],
       "visual": {
         "kind": "inv",
-        "set": "deserthelo",
+        "set": "bigdrop",
         "sky": "day",
         "cam": "orbit",
         "transition": "fade",
@@ -362,11 +469,51 @@
             "hi": "have done it?"
           }
         ],
-        "inserts": [
-          "bigdrop",
-          "hospital",
-          "press",
-          "newsroom"
+        "plan": [
+          {
+            "set": "bigdrop",
+            "view": "wide"
+          },
+          {
+            "on": "sixty five",
+            "set": "bigdrop",
+            "view": "d0"
+          },
+          {
+            "on": "and walks",
+            "set": "hikeout",
+            "view": "wide"
+          },
+          {
+            "on": "a dutch",
+            "set": "dutchfamily",
+            "view": "wide"
+          },
+          {
+            "on": "and a helicopter",
+            "set": "deserthelo",
+            "view": "wide"
+          },
+          {
+            "on": "it later",
+            "set": "boulderremoval",
+            "view": "wide"
+          },
+          {
+            "on": "and a hydraulic",
+            "set": "boulderremoval",
+            "view": "d0"
+          },
+          {
+            "on": "to move",
+            "set": "slotaerial",
+            "view": "wide"
+          },
+          {
+            "on": "could you",
+            "set": "hikeout",
+            "view": "d0"
+          }
         ]
       }
     }

@@ -148,6 +148,34 @@ export const PROPS: Record<string, P> = {
     for (let i = 0; i < 6; i++) { const r = bx(g, 0.8, h * 0.6, 0.3, glow(0xff4a10), Math.cos(i) * h * 0.4, h * 0.45, Math.sin(i) * h * 0.4); r.rotation.set(0, -i, 0.6 * (i % 2 ? 1 : -1)); r.visible = !!o.flow && i < 3; } const l = new THREE.PointLight(0xff5a1a, 40, h * 2, 1.2); l.position.y = h + 2; l.userData.keep = true; g.add(l); },
   levers: (k, g, o) => { bx(g, o.w ?? 4, 0.9, 0.6, 0x5a4a3a, 0, 0.45, 0); for (let i = 0; i < (o.n ?? 12); i++) { const l = bx(g, 0.05, 0.9, 0.05, [0xd62828, 0x1f4fa8, 0x222222, 0xd9a21a][i % 4], -(o.w ?? 4) / 2 + 0.2 + i * ((o.w ?? 4) - 0.4) / ((o.n ?? 12) - 1), 1.2, 0); l.rotation.x = (i % 3) * 0.25 - 0.2; } },
   keypanel: (k, g, o) => { bx(g, 1.6, 1.0, 0.5, 0x6a6e66, 0, 1.0, 0); for (let i = 0; i < 12; i++) mesh(g, new THREE.SphereGeometry(0.035, 6, 6), glow([0xff3b30, 0x5dff8a, 0xffd23a][i % 3]), -0.6 + (i % 6) * 0.24, 1.3 - Math.floor(i / 6) * 0.15, 0.26); bx(g, 0.1, 0.1, 0.1, 0xc8a24a, 0.4, 0.9, 0.26); },
+  // ---------------------------------------------------------------- cañones y supervivencia (Ralston, 2-12-2026)
+  slotwall: (k, g, o) => {   // pared de arenisca por capas, con entrantes y salientes (cara hacia +x)
+    const L = o.len ?? 16, H = o.h ?? 14; const cols = [0xc07a48, 0xb06a3c, 0xcf8a55, 0xa85e34, 0xd49a62];
+    for (let y = 0; y < H; y += 0.5) for (let z = 0; z < L; z += 1.6) {
+      const w = 0.6 + 0.35 * Math.sin(y * 0.9 + z * 0.7 + (o.seed ?? 0)) + 0.15 * Math.sin(y * 2.3 + z);
+      bx(g, w, 0.52, 1.62, cols[Math.floor((y * 2 + Math.floor(z)) % cols.length)], -w / 2, y + 0.25, -z);
+    } },
+  chockstone: (k, g, o) => { const r = mesh(g, new THREE.DodecahedronGeometry(o.s ?? 0.6, 1), M(o.c ?? 0x8a5a38, { roughness: 1 }), 0, 0, 0); r.scale.set(1.15, 0.9, 1); r.rotation.set(0.4, 0.7, 0.2);
+    for (let i = 0; i < 6; i++) mesh(g, new THREE.DodecahedronGeometry((o.s ?? 0.6) * 0.18, 0), M(0x7a4a2a), (k.r() - 0.5) * (o.s ?? 0.6) * 1.6, -(o.s ?? 0.6) * 0.7, (k.r() - 0.5) * (o.s ?? 0.6)); },
+  fallingrock: (k, g, o) => { const r = mesh(g, new THREE.DodecahedronGeometry(o.s ?? 0.6, 1), M(0x8a5a38, { roughness: 1 }), 0, o.from ?? 3, 0); r.scale.set(1.15, 0.9, 1);
+    const dust: THREE.Mesh[] = []; const dm = M(0xc8a070, { transparent: true, opacity: 0.5 }); for (let i = 0; i < 20; i++) dust.push(mesh(g, new THREE.IcosahedronGeometry(0.12, 0), dm));
+    return (t0: number) => { const t = t0 % (o.period ?? 2.2); const d = Math.min(1, t / (o.dur ?? 0.7));   // en bucle: cae en cada plano que lo muestre r.position.y = (o.from ?? 3) * (1 - d * d); r.rotation.x = 0.4 + d * 1.5;
+      dust.forEach((m, i) => { const q = Math.max(0, t - (o.dur ?? 0.7)); const a = i * 2.4; m.visible = q > 0; m.position.set(Math.cos(a) * q * 1.2, 0.2 + q * 0.6 + (i % 3) * 0.1, Math.sin(a) * q * 0.5); m.scale.setScalar(1 + q * 2); }); }; },
+  carving: (k, g, o) => { const { pl } = canvasPlane(k, g, o.w ?? 1.4, o.h ?? 0.9, 512, 330, (x, W, H) => { x.fillStyle = o.bg ?? "#b8784a"; x.fillRect(0, 0, W, H);
+      for (let i = 0; i < 400; i++) { x.fillStyle = `rgba(80,40,20,${0.08 + Math.random() * 0.1})`; x.fillRect(Math.random() * W, Math.random() * H, 3, 3); }
+      x.strokeStyle = "#5a2e14"; x.lineWidth = 9; x.lineCap = "round"; x.font = "bold 130px serif"; x.strokeText(o.text ?? "ARON", 40, 170);
+      x.fillStyle = "rgba(240,210,170,.35)"; x.fillText(o.text ?? "ARON", 44, 166);
+      x.lineWidth = 6; for (let i = 0; i < 4; i++) { x.beginPath(); x.moveTo(60 + i * 90, 240); x.lineTo(110 + i * 90, 290); x.stroke(); } });
+    pl.rotation.y = Math.PI / 2; },
+  camcorder: (k, g, o) => { bx(g, 0.22, 0.12, 0.1, 0x222226, 0, 0, 0); const l = cy(g, 0.04, 0.045, 0.08, 0x111111, 0, 0, 0.08, 12); l.rotation.x = Math.PI / 2; bx(g, 0.1, 0.07, 0.01, glow(0x5a7a9a), -0.12, 0.02, 0.0).rotation.y = -0.8;
+    const rec = mesh(g, new THREE.SphereGeometry(0.012, 6, 6), glow(0xff2020), 0.08, 0.05, 0.05); return (t: number) => { rec.visible = Math.floor(t * 2) % 2 === 0; }; },
+  bottle: (k, g, o) => { const b = cy(g, 0.07, 0.07, 0.28, M(0x9ac8e8, { transparent: true, opacity: 0.45, roughness: 0.1 }), 0, 0.14, 0, 12); void b; cy(g, 0.065, 0.065, (o.level ?? 0.1) * 0.26, M(0x6aa8d8, { transparent: true, opacity: 0.7 }), 0, 0.01 + (o.level ?? 0.1) * 0.13, 0, 12); cy(g, 0.035, 0.035, 0.05, 0x1f4fa8, 0, 0.3, 0, 10); },
+  multitool: (k, g, o) => { bx(g, 0.03, 0.02, 0.13, 0xb8bcc4, 0, 0, 0); const bl = bx(g, 0.015, 0.006, 0.06, 0xdcdfe4, 0, 0.004, 0.09); bl.rotation.y = 0.1; },
+  rope: (k, g, o) => { const r = cy(g, 0.02, 0.02, o.len ?? 10, o.c ?? 0xd9a21a, 0, -(o.len ?? 10) / 2, 0, 6); void r; },
+  jack: (k, g, o) => { bx(g, 0.3, 0.1, 0.3, 0xc8231b, 0, 0.05, 0); cy(g, 0.06, 0.06, o.h ?? 0.6, 0xb8bcc4, 0, 0.1 + (o.h ?? 0.6) / 2, 0, 10); bx(g, 0.08, 0.06, 0.5, 0x222222, 0.15, 0.1, 0.2).rotation.y = 0.4; },
+  stars: (k, g, o) => { for (let i = 0; i < (o.n ?? 120); i++) mesh(g, new THREE.SphereGeometry(0.04 + k.r() * 0.04, 4, 3), glow(0xffffff), (k.r() - 0.5) * (o.w ?? 4), 0, (k.r() - 0.5) * (o.d ?? 20)); },
+  lightshaft: (k, g, o) => { const m = new THREE.MeshBasicMaterial({ color: o.c ?? 0xffd9a0, transparent: true, opacity: o.opacity ?? 0.12, depthWrite: false, side: THREE.DoubleSide }); m.userData.keep = true;
+    const c = mesh(g, new THREE.CylinderGeometry(o.r ?? 0.5, o.r2 ?? 1.1, o.h ?? 12, 12, 1, true), m, 0, -(o.h ?? 12) / 2, 0); c.castShadow = false; c.receiveShadow = false; },
   // ---------------------------------------------------------------- naturaleza y ciudad
   pine: (k, g, o) => { const n = o.n ?? 1; for (let i = 0; i < n; i++) { const x = n > 1 ? (k.r() - 0.5) * (o.w ?? 10) : 0, z = n > 1 ? (k.r() - 0.5) * (o.d ?? 10) : 0; const h = (o.h ?? 3) * (0.7 + k.r() * 0.6); mesh(g, new THREE.ConeGeometry(h * 0.28, h, 6), M(o.c ?? 0x2a4a2a), x, h / 2 + 0.3, z); cy(g, 0.1, 0.12, 0.6, 0x4a3020, x, 0.3, z, 5); if (o.snow) mesh(g, new THREE.ConeGeometry(h * 0.14, h * 0.3, 6), M(0xf4f7fb), x, h * 0.9 + 0.3, z); } },
   palm: (k, g, o) => { const n = o.n ?? 1; for (let i = 0; i < n; i++) { const x = n > 1 ? (k.r() - 0.5) * (o.w ?? 10) : 0, z = n > 1 ? (k.r() - 0.5) * (o.d ?? 10) : 0; const tr = cy(g, 0.12, 0.18, 4, 0x7a5a3a, x, 2, z, 6); tr.rotation.z = 0.1; for (let j = 0; j < 6; j++) { const l = bx(g, 1.8, 0.04, 0.4, 0x2a7a3a, x + Math.cos(j) * 0.8, 4, z + Math.sin(j) * 0.8); l.rotation.set(0, -j, -0.4); } } },

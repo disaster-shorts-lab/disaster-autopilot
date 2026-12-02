@@ -6,8 +6,8 @@ ROOT = Path(__file__).resolve().parents[2]
 
 def test_launch_runs_tests_and_preflight_before_dispatch():
     s = (ROOT / "scripts" / "dev" / "launch_render.sh").read_text(encoding="utf-8")
-    i_test, i_pre, i_go = s.index("pytest"), s.index("cutaway.engine.preflight"), s.index("dispatches")
-    assert i_test < i_pre < i_go
+    i_test, i_sheet, i_pre, i_go = s.index("pytest"), s.index("cutaway.engine.shotsheet"), s.index("cutaway.engine.preflight"), s.index("dispatches")
+    assert i_test < i_sheet < i_pre < i_go
 
 
 def test_preflight_blocks_the_same_things_as_final_qa():

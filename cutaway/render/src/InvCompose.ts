@@ -21,7 +21,7 @@ export interface Spec {
 export const SPECS: Spec[] = [...(AIR as unknown as Spec[]), ...(SEA as unknown as Spec[]), ...(LAND as unknown as Spec[]), ...(CITY as unknown as Spec[])];
 
 const col = (s?: string | number, d = 0x888888) => (typeof s === "number" ? s : s ? parseInt(s.replace("#", ""), 16) : d);
-const COLOR_KEYS = ["c", "c2", "band", "fc", "lights", "shirt", "pants", "hair", "cap", "skin"];
+const COLOR_KEYS = ["c", "c2", "band", "fc", "lights", "shirt", "pants", "hair", "cap", "skin", "backpack", "gloves", "helmet"];
 const fixColors = (o: O = {}) => { const r: O = { ...o }; for (const kk of COLOR_KEYS) if (typeof r[kk] === "string" && r[kk].startsWith("#")) r[kk] = col(r[kk]); return r; };
 
 export function compose(spec: Spec, k: Kit, sky: InvSky, p: Flags, _v: LocVar): BuildOut {
@@ -53,7 +53,8 @@ export function compose(spec: Spec, k: Kit, sky: InvSky, p: Flags, _v: LocVar): 
   }
   for (const [x, z, ry, o0] of spec.people ?? []) {
     const o = fixColors(o0);
-    const pr = k.person({ x, z, ry, y: o.y, shirt: o.shirt ?? 0x2b3a55, pants: o.pants, hair: o.hair, seated: o.seated, headset: o.headset, hardhat: o.hardhat, cap: o.cap, face: o.face ?? true });
+    const pr = k.person({ x, z, ry, y: o.y, shirt: o.shirt ?? 0x2b3a55, pants: o.pants, hair: o.hair, seated: o.seated, headset: o.headset, hardhat: o.hardhat, cap: o.cap, face: o.face ?? true,
+      pose: o.pose, mood: o.mood, backpack: o.backpack, harness: o.harness, gloves: o.gloves, headlamp: o.headlamp, hairStyle: o.hairStyle, helmet: o.helmet, sling: o.sling, trappedArm: o.trappedArm });
     if (o.s) pr.scale.setScalar(o.s);
   }
   if (e.tint) { const l = new THREE.PointLight(col(e.tint), 6, 14, 1.5); l.position.set(spec.cam[3], spec.cam[4] + 2, spec.cam[5] + 2); s.add(l); }

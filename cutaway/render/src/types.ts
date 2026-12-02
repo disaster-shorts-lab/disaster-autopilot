@@ -178,7 +178,8 @@ export interface InvBeat {
   flash?: boolean;
 }
 export interface InvVisual { kind: "inv"; set: string;   // escenario base (lista completa en cutaway/engine/locations.py)
-  shots?: { at: number; k: number; loc?: import("./invkit").LocVar }[];   // plan de planos (lo rellena cutaway/engine/shots.py)
+  shots?: { at: number; k: number; loc?: import("./invkit").LocVar; view?: string }[];
+  plan?: { set: string; on?: string; view?: string }[];   // plan de planos (lo rellena cutaway/engine/shots.py)
   level?: [number, number]; air?: boolean; breach?: boolean; capsule?: boolean; landing?: boolean; rescue?: boolean; sky?: "night" | "dusk" | "day" | "storm";
   cam?: "push" | "orbit" | "drift" | "still"; alert?: boolean; lost?: number; beats: InvBeat[]; transition?: string }
 

@@ -1,5 +1,6 @@
 // Piezas comunes de los decorados 3D (2-12-2026): Kit de construcción, azar con semilla, materiales y pantallas.
 import * as THREE from "three";
+import { figure, Pose, Mood } from "./InvFigure";
 export type InvSky = "night" | "dusk" | "day" | "storm";
 export function rng(seed: number) {   // mulberry32
   let a = seed >>> 0;
@@ -39,30 +40,14 @@ export class Kit {
     }).tx;
   }
   /** Persona redondeada (dibujo animado low-poly). `seated` = sentada; `face` = dibuja ojos (si mira a cámara). */
-  person(o: { x: number; y?: number; z: number; ry?: number; shirt: number; pants?: number; skin?: number; hair?: number; seated?: boolean; headset?: boolean; hardhat?: boolean; face?: boolean; cap?: number }) {
-    const g = new THREE.Group(); const sk = M(o.skin ?? 0xe2b48c), sh = M(o.shirt), pa = M(o.pants ?? 0x2b3140), hr = M(o.hair ?? 0x2a1a12);
-    const seated = !!o.seated; const hip = seated ? 0.62 : 0.95;
-    const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.27, 0.45, 4, 10), sh); torso.position.set(0, hip + 0.55, 0); torso.castShadow = true; g.add(torso);
-    const head = new THREE.Mesh(new THREE.SphereGeometry(0.22, 14, 12), sk); head.position.set(0, hip + 1.12, 0.02); head.castShadow = true; g.add(head);
-    const hair = new THREE.Mesh(new THREE.SphereGeometry(0.235, 14, 12, 0, Math.PI * 2, 0, Math.PI * 0.5), hr); hair.position.copy(head.position); hair.rotation.x = -0.3; g.add(hair);
-    if (o.face) for (const sx of [-1, 1]) { const e = new THREE.Mesh(new THREE.SphereGeometry(0.03, 6, 6), M(0x111111)); e.position.set(sx * 0.08, hip + 1.14, 0.21); g.add(e); }
-    if (o.hardhat) { const hh = new THREE.Mesh(new THREE.SphereGeometry(0.26, 12, 8, 0, Math.PI * 2, 0, Math.PI * 0.45), M(o.cap ?? 0xffc21a)); hh.position.set(0, hip + 1.17, 0.02); g.add(hh);
-      const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.31, 0.31, 0.03, 14), M(o.cap ?? 0xffc21a)); brim.position.set(0, hip + 1.2, 0.04); g.add(brim); }
-    if (o.headset) {
-      const band = new THREE.Mesh(new THREE.TorusGeometry(0.235, 0.025, 6, 16, Math.PI), M(0x15171d)); band.position.set(0, hip + 1.14, 0.02); band.rotation.y = Math.PI / 2; g.add(band);
-      for (const sx of [-1, 1]) { const e = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.06, 10), M(0x15171d)); e.rotation.z = Math.PI / 2; e.position.set(sx * 0.24, hip + 1.1, 0.02); g.add(e); }
-    }
-    for (const sx of [-1, 1]) {   // brazos hacia delante (manos sobre la mesa / mandos)
-      const a = new THREE.Mesh(new THREE.CapsuleGeometry(0.085, 0.45, 4, 6), sh);
-      if (seated) { a.position.set(sx * 0.3, hip + 0.6, 0.3); a.rotation.x = 1.35; a.rotation.z = sx * 0.25; } else { a.position.set(sx * 0.34, hip + 0.48, 0.02); a.rotation.z = sx * 0.12; }
-      a.castShadow = true; g.add(a);
-      const l = new THREE.Mesh(new THREE.CapsuleGeometry(0.11, 0.42, 4, 6), pa);
-      if (seated) { l.position.set(sx * 0.15, hip + 0.06, 0.3); l.rotation.x = Math.PI / 2; } else { l.position.set(sx * 0.14, hip - 0.42, 0); }
-      l.castShadow = true; g.add(l);
-      if (!seated) { const sh2 = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.1, 0.28), M(0x1a1a1a)); sh2.position.set(sx * 0.14, 0.05, 0.05); g.add(sh2); }
-    }
-    g.traverse((o2) => { const m = (o2 as THREE.Mesh).material as THREE.Material | undefined; if (m) m.userData.keep = true; });   // la variante no cambia el color de la piel ni la ropa
-    g.position.set(o.x, o.y ?? 0, o.z); g.rotation.y = o.ry ?? 0; return this.add(g);
+  /** Personaje articulado (InvFigure.ts). `pose`, `mood` y accesorios opcionales; se anima solo (tickers). */
+  tickers: ((t: number) => void)[] = [];
+  person(o: { x: number; y?: number; z: number; ry?: number; shirt: number; pants?: number; skin?: number; hair?: number; seated?: boolean; headset?: boolean; hardhat?: boolean; face?: boolean; cap?: number;
+    pose?: Pose; mood?: Mood; backpack?: number; harness?: boolean; gloves?: number; headlamp?: boolean; hairStyle?: "short" | "long" | "bald"; helmet?: number; sling?: boolean; trappedArm?: boolean }) {
+    const f = figure({ shirt: o.shirt, pants: o.pants, skin: o.skin, hair: o.hair, pose: o.pose ?? (o.seated ? "sit" : "stand"), mood: o.mood, headset: o.headset,
+      helmet: o.helmet ?? (o.hardhat ? (o.cap ?? 0xffc21a) : undefined), backpack: o.backpack, harness: o.harness, gloves: o.gloves, headlamp: o.headlamp, hairStyle: o.hairStyle, sling: o.sling, trappedArm: o.trappedArm }, Math.floor(this.r() * 100));
+    this.tickers.push(f.update);
+    f.g.position.set(o.x, o.y ?? 0, o.z); f.g.rotation.y = o.ry ?? 0; return this.add(f.g);
   }
   room(floor: number, wall: number, depth = -4.5) {
     const f = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), M(floor)); f.rotation.x = -Math.PI / 2; f.receiveShadow = true; this.add(f);

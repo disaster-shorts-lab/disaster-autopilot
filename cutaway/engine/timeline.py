@@ -40,7 +40,10 @@ def build(ep: dict, timed: list[tuple[float, float, str]], fps: int = 30) -> dic
         nf = max(1, frames[i + 1] - frames[i])
         if vis.get("kind") == "inv":   # director de planos del 3D: corte en cada beat y como mucho cada 2 s (ver shots.py)
             from . import shots as _shots
-            vis = {**vis, "shots": _shots.plan([b.get("at", 0.0) for b in vis.get("beats") or []], nf / fps, i)}
+            if vis.get("plan"):   # plano a plano escrito a mano (norma de Luis, 2-12-2026): cada plano con su sitio según la frase
+                vis = {**vis, "shots": _shots.planned(resolve_plan(s, ws, frames[i], fps), nf / fps, i)}
+            else:
+                vis = {**vis, "shots": _shots.plan([b.get("at", 0.0) for b in vis.get("beats") or []], nf / fps, i)}
         scenes.append({"id": s["id"], "start": frames[i], "frames": nf, "visual": vis, "words": ws})
     dress(ep, scenes)
     return {"scenes": scenes, "total_frames": frames[-1], "duration_s": frames[-1] / fps, "cuts_s": [f / fps for f in frames[1:-1]]}
@@ -77,6 +80,20 @@ def resolve_beats(scene: dict, ws: list[dict], start: int, fps: int) -> dict:
     return v
 
 
+def resolve_plan(scene: dict, ws: list[dict], start: int, fps: int) -> list[dict]:
+    """visual.plan: [{"set": sitio, "on": palabras donde entra el plano (el primero sin on), "view": encuadre opcional}] → con `at`."""
+    plan = copy.deepcopy(scene["visual"]["plan"])
+    idx = beat_word_indices(scene["narration"], plan)
+    for k, (p, j) in enumerate(zip(plan, idx)):
+        if k == 0:
+            p["at"] = 0.0
+            continue
+        if j is None or j >= len(ws):
+            raise ValueError(f"escena {scene['id']}: plano {k} sin palabra '{p.get('on')}'")
+        p["at"] = round(max(0.0, (ws[j]["s"] - start) / fps - 0.1), 3)
+    return plan
+
+
 def dress(ep: dict, scenes: list[dict]) -> None:
     """Escenarios por plano del estilo 3D (2-12-2026, ver locations.py): el fondo cambia también en los cambios de plano
     y cada episodio usa su propia variante de cada escenario."""
@@ -89,6 +106,8 @@ def dress(ep: dict, scenes: list[dict]) -> None:
         counter = [0]
         for s in inv:
             v = s["visual"]
+            if v.get("plan"):   # plano a plano escrito: ya trae su sitio
+                continue
             L.plan_locs(v["shots"], v["set"], L.pool(v["set"], fam, v.get("inserts"), wide), [0] if v.get("inserts") is not None else counter)   # con inserts fijos, en su orden
         if len({sh["base"] for s in inv for sh in s["visual"]["shots"]}) >= L.MIN_BACKGROUNDS:
             break

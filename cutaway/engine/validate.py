@@ -237,6 +237,7 @@ def _hook(ep: dict, errs: list[str]) -> None:
             errs.append("hook: el primer beat necesita algo que se mueva ya en el fotograma 0 (graphic, pop o flash)")
 
 
+PLAN_RULES_FROM = "2026-12-03"
 STORY_RULES_FROM = "2026-12-02"
 
 
@@ -660,6 +661,18 @@ def validate(ep: dict) -> list[str]:
         kinds = [(s.get("visual") or {}).get("kind") for s in ep["scenes"]]
         if sum(k == "inv" for k in kinds) < 0.5 * len(kinds):
             errs.append("style investigation: al menos el 50 % de las escenas deben ser kind inv")
+        # plano a plano escrito a mano (norma de Luis, 2-12-2026): desde el 3-12-2026 cada escena 3D lleva visual.plan
+        if str(ep.get("episode_id", "")) >= PLAN_RULES_FROM:
+            from .locations import BASES as _B
+            for i, sc in enumerate(ep.get("scenes", [])):
+                v = sc.get("visual") or {}
+                if v.get("kind") != "inv":
+                    continue
+                if not v.get("plan"):
+                    errs.append(f"scenes[{i}] ({sc.get('id')}): falta visual.plan (cada plano con su sitio según la frase)")
+                for p in v.get("plan") or []:
+                    if p.get("set") not in _B:
+                        errs.append(f"scenes[{i}] ({sc.get('id')}): plan con sitio desconocido '{p.get('set')}'")
     elif style == "infographic":
         kinds = [(s.get("visual") or {}).get("kind") for s in ep["scenes"]]
         if sum(k == "info" for k in kinds) < 0.6 * len(kinds):

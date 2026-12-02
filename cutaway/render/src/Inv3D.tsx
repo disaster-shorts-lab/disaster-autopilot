@@ -16,7 +16,9 @@ import { buildStreet, buildRubble, buildAtrium, buildHighrise, buildSubway, buil
 export type InvCam = "push" | "orbit" | "drift" | "still";
 export const INV_SETS: InvSet[] = ["atc", "desk", "cockpit", "ocean", "hangar", "freighter", "bridge", "seabed", "mine", "drillsite", "ditching"];
 
-export interface InvShot { at: number; k: number; loc?: LocVar }
+export interface InvShot { at: number; k: number; loc?: LocVar; view?: string }
+const VIEWS = ["wide", "d0", "close", "low", "d1", "left", "high", "d2", "right"];   // = cutaway/engine/shots.py VIEWS
+const vk = (sh: InvShot) => (sh.view && VIEWS.includes(sh.view) ? VIEWS.indexOf(sh.view) : sh.k);
 export interface Inv3DProps { set: InvSet; shots?: InvShot[]; sky?: InvSky; cam?: InvCam; alert?: boolean; lost?: number; t: number; dur: number; uid: string; dim?: number;
   /** mine: nivel del agua [inicio, fin] de 0 (seco) a 1 (hasta el techo) */ level?: [number, number];
   /** mine: tubería de aire comprimido con burbujas */ air?: boolean;
@@ -523,7 +525,7 @@ function build(p: Inv3DProps, v: LocVar): Built {
   // la variante gira la posición base de la cámara alrededor del punto de interés y cambia la altura
   const pos = b.look.clone().add(b.pos.clone().sub(b.look).applyAxisAngle(new THREE.Vector3(0, 1, 0), (v.ang * Math.PI) / 180)); pos.y += v.hgt;
   const camera = new THREE.PerspectiveCamera(42, W / H, 0.1, 160);
-  return { scene, camera, base: { pos, look: b.look }, views: makeViews(pos, b.look, b.details ?? []), update: (t: number) => { b.update(t); wx(t); }, roll: b.roll, bounds: b.bounds,
+  return { scene, camera, base: { pos, look: b.look }, views: makeViews(pos, b.look, b.details ?? []), update: (t: number) => { b.update(t); wx(t); k.tickers.forEach((f) => f(t)); }, roll: b.roll, bounds: b.bounds,
     dispose: () => { scene.traverse((o) => { const m = o as THREE.Mesh; if (m.geometry) m.geometry.dispose(); const mat = m.material as THREE.Material | THREE.Material[] | undefined; if (Array.isArray(mat)) mat.forEach((x) => x.dispose()); else mat?.dispose(); }); k.disposables.forEach((d) => d.dispose()); } };
 }
 
@@ -569,10 +571,10 @@ function cameraPose(b: Built, cam: InvCam, t: number, dur: number, shots: InvSho
   const end = (j: number) => (j + 1 < shots.length ? shots[j + 1].at : dur);
   const i = force ? force.i : shotIndex(shots, t);
   const lt = force ? force.lt : t - shots[i].at, len = end(i) - shots[i].at;
-  let pose = poseIn(b, viewOf(shots[i].k), cam, lt, len, shots[i].k);
+  let pose = poseIn(b, viewOf(vk(shots[i])), cam, lt, len, shots[i].k);
   if (!force && i > 0 && lt < 0.45 && sameLoc(shots[i - 1], shots[i])) {   // mismo escenario: viaje rápido de cámara (no corte seco)
     const pl = end(i - 1) - shots[i - 1].at;
-    const prev = poseIn(b, viewOf(shots[i - 1].k), cam, pl, pl, shots[i - 1].k);
+    const prev = poseIn(b, viewOf(vk(shots[i - 1])), cam, pl, pl, shots[i - 1].k);
     const x = lt / 0.45; const e = x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
     pose = { pos: prev.pos.lerp(pose.pos, e), look: prev.look.lerp(pose.look, e) };
   }
