@@ -1,0 +1,375 @@
+{
+  "episode_id": "2026-12-02-aron-ralston-01-en",
+  "title": "127 Hours: The Boulder in Blue John Canyon",
+  "style": "investigation",
+  "part": 1,
+  "parts": 1,
+  "pillar": "survival",
+  "world": "land",
+  "music": "mystery",
+  "captions": true,
+  "hook": {
+    "type": "stakes"
+  },
+  "protagonist": {
+    "name": "Aron Ralston",
+    "goal": "walk out of the canyon alive"
+  },
+  "promise": {
+    "line": "The only way out is one nobody would ever choose.",
+    "payoff": "s6"
+  },
+  "characters": [],
+  "sources": [
+    {
+      "id": "wiki",
+      "title": "Aron Ralston — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Aron_Ralston"
+    },
+    {
+      "id": "nbc",
+      "title": "Desperate days in Blue John Canyon — NBC Dateline",
+      "url": "https://www.nbcnews.com/id/wbna5956900"
+    },
+    {
+      "id": "outside",
+      "title": "Aron Ralston: Between a Rock and the Hardest Place — Outside",
+      "url": "https://www.outsideonline.com/outdoor-adventure/exploration-survival/aron-ralston-between-rock-and-hardest-place"
+    },
+    {
+      "id": "deseret",
+      "title": "Ralston says accident was a blessing in a way — Deseret News",
+      "url": "https://www.deseret.com/2009/4/9/20311589/ralston-says-accident-was-a-blessing-in-a-way"
+    },
+    {
+      "id": "csm",
+      "title": "127 Hours: how real are the reality-based Best Picture nominees — Christian Science Monitor",
+      "url": "https://m.csmonitor.com/USA/Society/2011/0227/The-Oscars-2011-How-real-are-the-reality-based-Best-Picture-nominees/127-Hours"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "text": "On April 26, 2003, 27-year-old Aron Ralston was canyoneering alone in Bluejohn Canyon, southeastern Utah. At 2:41 p.m. an 800-pound boulder shifted and pinned his right hand and forearm against the canyon wall.",
+      "source_ids": [
+        "wiki",
+        "outside",
+        "csm"
+      ]
+    },
+    {
+      "id": "c2",
+      "text": "He had not told anyone his route or destination, and he had no way to call for help.",
+      "source_ids": [
+        "csm",
+        "wiki"
+      ]
+    },
+    {
+      "id": "c3",
+      "text": "He tried to chip away at the boulder and to move it, without success. He rationed about 350 ml (12 fluid ounces) of water and ate his last two burritos.",
+      "source_ids": [
+        "wiki",
+        "outside"
+      ]
+    },
+    {
+      "id": "c4",
+      "text": "He carved his name, date of birth and presumed date of death into the sandstone canyon wall, and videotaped his last goodbyes to his family.",
+      "source_ids": [
+        "wiki",
+        "nbc"
+      ]
+    },
+    {
+      "id": "c5",
+      "text": "After five days, on May 1, he broke the radius and ulna of his forearm and amputated it with the dull 2-inch knife of a cheap multi-tool, using a tourniquet.",
+      "source_ids": [
+        "wiki",
+        "deseret"
+      ]
+    },
+    {
+      "id": "c6",
+      "text": "He then rappelled down a 65-foot drop one-handed and hiked out of the canyon until he met a Dutch family, Eric and Monique Meijer and their son Andy; a search helicopter picked him up about four hours after the amputation. He had lost 25% of his blood volume.",
+      "source_ids": [
+        "wiki",
+        "outside"
+      ]
+    },
+    {
+      "id": "c7",
+      "text": "According to NBC, it took 13 men, a winch and a hydraulic jack to move the boulder afterwards.",
+      "source_ids": [
+        "wiki",
+        "nbc"
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "id": "s1",
+      "narration": "April 2003, a Utah slot canyon. An eight hundred pound boulder slips and pins Aron Ralston's right arm to the wall.",
+      "claim_ids": [
+        "c1"
+      ],
+      "pace": "fast",
+      "visual": {
+        "kind": "inv",
+        "set": "canyon",
+        "sky": "day",
+        "cam": "push",
+        "alert": true,
+        "transition": "cut",
+        "beats": [
+          {
+            "head": "800-pound",
+            "hi": "boulder",
+            "date": {
+              "big": "2:41 PM",
+              "small": "Apr 26, 2003"
+            },
+            "flash": true
+          },
+          {
+            "on": "slips",
+            "head": "It",
+            "hi": "slips"
+          },
+          {
+            "on": "pins",
+            "head": "Arm",
+            "hi": "pinned"
+          }
+        ],
+        "inserts": [
+          "canyonrim",
+          "trailhead"
+        ]
+      }
+    },
+    {
+      "id": "s2",
+      "narration": "The only way out is one nobody would ever choose. He told no one where he was going. Aron has one goal: walk out alive.",
+      "claim_ids": [
+        "c2"
+      ],
+      "visual": {
+        "kind": "inv",
+        "set": "trailhead",
+        "sky": "day",
+        "cam": "orbit",
+        "transition": "cut",
+        "beats": [
+          {
+            "head": "Only one",
+            "hi": "way out"
+          },
+          {
+            "on": "he told",
+            "head": "Told",
+            "hi": "no one"
+          },
+          {
+            "on": "one goal",
+            "head": "Walk out",
+            "hi": "alive",
+            "hi_tone": "yellow"
+          }
+        ],
+        "inserts": [
+          "canyonrim",
+          "desertwalk"
+        ]
+      }
+    },
+    {
+      "id": "s3",
+      "narration": "He chips at the rock. He pushes. He rations twelve ounces of water and two burritos. The boulder does not move.",
+      "claim_ids": [
+        "c3"
+      ],
+      "visual": {
+        "kind": "inv",
+        "set": "canyon",
+        "sky": "day",
+        "cam": "push",
+        "transition": "cut",
+        "beats": [
+          {
+            "head": "He chips",
+            "hi": "at the rock"
+          },
+          {
+            "on": "he rations",
+            "head": "12 oz",
+            "hi": "of water"
+          },
+          {
+            "on": "the boulder",
+            "head": "It doesn't",
+            "hi": "move"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s4",
+      "narration": "Days pass. He carves his name, his birth date and his own date of death into the canyon wall.",
+      "claim_ids": [
+        "c4"
+      ],
+      "pause": true,
+      "visual": {
+        "kind": "inv",
+        "set": "canyon",
+        "sky": "dusk",
+        "cam": "push",
+        "transition": "fade",
+        "beats": [
+          {
+            "head": "Day",
+            "hi": "four"
+          },
+          {
+            "on": "his own",
+            "head": "His own",
+            "hi": "date of death"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s5",
+      "narration": "He films goodbye messages for his family. Then, on day five, he understands what he has to do.",
+      "claim_ids": [
+        "c4"
+      ],
+      "visual": {
+        "kind": "inv",
+        "set": "canyon",
+        "sky": "night",
+        "cam": "push",
+        "transition": "cut",
+        "beats": [
+          {
+            "head": "Goodbye",
+            "hi": "messages"
+          },
+          {
+            "on": "on day five",
+            "head": "Day",
+            "hi": "five"
+          }
+        ],
+        "inserts": [
+          "desertsearch",
+          "canyonrim"
+        ]
+      }
+    },
+    {
+      "id": "s6",
+      "narration": "He snaps both bones in his forearm, and cuts through it with a dull two inch blade from a cheap multi tool.",
+      "claim_ids": [
+        "c5"
+      ],
+      "reveal": true,
+      "visual": {
+        "kind": "inv",
+        "set": "canyon",
+        "sky": "day",
+        "cam": "push",
+        "transition": "flash",
+        "beats": [
+          {
+            "head": "The only",
+            "hi": "way out"
+          },
+          {
+            "on": "a dull",
+            "head": "2-inch",
+            "hi": "blade",
+            "screen": {
+              "type": "file",
+              "title": "May 1, 2003",
+              "icon": "person",
+              "fields": [
+                {
+                  "k": "Trapped",
+                  "v": "Five days"
+                },
+                {
+                  "k": "Blade",
+                  "v": "Dull 2-inch"
+                }
+              ],
+              "stamp": "Free"
+            }
+          }
+        ],
+        "inserts": [
+          "crisis",
+          "canyonrim"
+        ]
+      }
+    },
+    {
+      "id": "s7",
+      "narration": "One armed, Aron rappels sixty five feet and walks until a Dutch family finds him, and a helicopter lifts him out. It later took thirteen men and a hydraulic jack to move that boulder. Could you have done it?",
+      "claim_ids": [
+        "c6",
+        "c7"
+      ],
+      "visual": {
+        "kind": "inv",
+        "set": "deserthelo",
+        "sky": "day",
+        "cam": "orbit",
+        "transition": "fade",
+        "beats": [
+          {
+            "head": "65-foot",
+            "hi": "rappel"
+          },
+          {
+            "on": "a dutch",
+            "head": "A Dutch",
+            "hi": "family"
+          },
+          {
+            "on": "a helicopter",
+            "head": "Rescued",
+            "hi": "alive",
+            "hi_tone": "yellow"
+          },
+          {
+            "on": "thirteen men",
+            "head": "13 men",
+            "hi": "to move it"
+          },
+          {
+            "on": "could you",
+            "head": "Could you",
+            "hi": "have done it?"
+          }
+        ],
+        "inserts": [
+          "bigdrop",
+          "desertwalk",
+          "hospital",
+          "press"
+        ]
+      }
+    }
+  ],
+  "metadata": {
+    "youtube_title": "Trapped by a Boulder for 127 Hours: Aron Ralston #shorts",
+    "hashtags": [
+      "#127Hours",
+      "#AronRalston",
+      "#Survival",
+      "#TrueStory"
+    ]
+  }
+}

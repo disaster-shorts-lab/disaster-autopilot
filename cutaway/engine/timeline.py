@@ -89,7 +89,7 @@ def dress(ep: dict, scenes: list[dict]) -> None:
         counter = [0]
         for s in inv:
             v = s["visual"]
-            L.plan_locs(v["shots"], v["set"], L.pool(v["set"], fam, v.get("inserts"), wide), counter)
+            L.plan_locs(v["shots"], v["set"], L.pool(v["set"], fam, v.get("inserts"), wide), [0] if v.get("inserts") is not None else counter)   # con inserts fijos, en su orden
         if len({sh["base"] for s in inv for sh in s["visual"]["shots"]}) >= L.MIN_BACKGROUNDS:
             break
     used = sorted({sh["base"] for s in inv for sh in s["visual"]["shots"]})

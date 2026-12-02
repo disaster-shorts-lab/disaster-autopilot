@@ -103,7 +103,7 @@ def _nvar(base: str) -> int:
     return 4   # variantes de aspecto (luz, hora, clima); NO cuentan como escenarios
 
 
-HUE = [0, 22, -22, 40, -36, 12]
+HUE = [0, 6, -6, 10, -9, 4]      # suave: las variantes no deben teñir la roca de morado (2-12-2026)
 LIT = [0, 0.05, -0.05, 0.03, -0.03, 0.06]
 ANG = [0, 14, -14, 8, -8, 18]
 HGT = [0, 0.35, -0.25, 0.6, -0.15, 0.2]
