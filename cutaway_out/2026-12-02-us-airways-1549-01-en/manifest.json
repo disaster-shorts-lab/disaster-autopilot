@@ -6,42 +6,42 @@
   "voice_engine": "gemini-3.8-flash-tts",
   "alignment": "forced",
   "alignment_match": 1.0,
-  "duration_s": 52.43,
+  "duration_s": 52.47,
   "scenes": [
     {
       "id": "s1",
       "start_s": 0.0,
-      "seconds": 7.4
+      "seconds": 7.7
     },
     {
       "id": "s2",
-      "start_s": 7.4,
-      "seconds": 7.13
+      "start_s": 7.7,
+      "seconds": 7.53
     },
     {
       "id": "s3",
-      "start_s": 14.53,
-      "seconds": 6.5
+      "start_s": 15.23,
+      "seconds": 5.87
     },
     {
       "id": "s4",
-      "start_s": 21.03,
-      "seconds": 6.47
+      "start_s": 21.1,
+      "seconds": 6.57
     },
     {
       "id": "s5",
-      "start_s": 27.5,
-      "seconds": 6.37
+      "start_s": 27.67,
+      "seconds": 6.73
     },
     {
       "id": "s6",
-      "start_s": 33.87,
-      "seconds": 12.67
+      "start_s": 34.4,
+      "seconds": 12.3
     },
     {
       "id": "s7",
-      "start_s": 46.53,
-      "seconds": 5.9
+      "start_s": 46.7,
+      "seconds": 5.77
     }
   ],
   "sources": [
@@ -127,18 +127,20 @@
   "qa": {
     "passed": true,
     "problems": [],
-    "warnings": [],
+    "warnings": [
+      "movimiento: pantalla en movimiento % = 25.8 (objetivo >= 30)"
+    ],
     "motion": {
-      "any_moving_pct": 90.5,
-      "local_moving_pct": 83.3,
-      "dead_pct": 9.5,
-      "longest_dead_s": 1.77,
-      "moving_area_pct": 7.2,
-      "composition_change_s": 4.03,
+      "any_moving_pct": 99.7,
+      "local_moving_pct": 97.8,
+      "dead_pct": 0.3,
+      "longest_dead_s": 0.03,
+      "moving_area_pct": 25.8,
+      "composition_change_s": 1.59,
       "hard_cuts": 0
     },
-    "duration_s": 52.43,
+    "duration_s": 52.47,
     "lufs": -14.1,
-    "size_mb": 10.9
+    "size_mb": 15.9
   }
 }
