@@ -4,16 +4,18 @@
 import React, { useLayoutEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 
-export type InvSet = "atc" | "desk" | "cockpit" | "ocean" | "hangar" | "freighter" | "bridge" | "seabed" | "mine" | "drillsite";
+export type InvSet = "atc" | "desk" | "cockpit" | "ocean" | "hangar" | "freighter" | "bridge" | "seabed" | "mine" | "drillsite" | "ditching";
 export type InvSky = "night" | "dusk" | "day" | "storm";
 export type InvCam = "push" | "orbit" | "drift" | "still";
-export const INV_SETS: InvSet[] = ["atc", "desk", "cockpit", "ocean", "hangar", "freighter", "bridge", "seabed", "mine", "drillsite"];
+export const INV_SETS: InvSet[] = ["atc", "desk", "cockpit", "ocean", "hangar", "freighter", "bridge", "seabed", "mine", "drillsite", "ditching"];
 
 export interface Inv3DProps { set: InvSet; sky?: InvSky; cam?: InvCam; alert?: boolean; lost?: number; t: number; dur: number; uid: string; dim?: number;
   /** mine: nivel del agua [inicio, fin] de 0 (seco) a 1 (hasta el techo) */ level?: [number, number];
   /** mine: tubería de aire comprimido con burbujas */ air?: boolean;
   /** mine: chorro de agua entrando por el fondo */ breach?: boolean;
-  /** drillsite: la cápsula de rescate sube por el pozo */ capsule?: boolean }
+  /** drillsite: la cápsula de rescate sube por el pozo */ capsule?: boolean;
+  /** ditching: el avión baja planeando y se posa en el agua */ landing?: boolean;
+  /** ditching: pasajeros sobre las alas y ferris llegando */ rescue?: boolean }
 
 const W = 1080, H = 1920;
 // Resolución interna del 3D (1-12-2026): el WebGL por software (SwiftShader) cuesta por píxel; a 0,5 se dibujan 4 veces menos
@@ -546,8 +548,78 @@ function buildDrillsite(k: Kit, _sky: InvSky, p: Inv3DProps) {
     } };
 }
 
+/** Avión de pasillo único low-poly (tipo A320): fuselaje, alas, motores y deriva; mira hacia +x. */
+function airliner(k: Kit) {
+  const g = new THREE.Group();
+  const white = M(0xeef1f5), grey = M(0x8f99a6), blue = M(0x2a4b8d);
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 7.2, 16), white); body.rotation.z = Math.PI / 2; body.castShadow = true; g.add(body);
+  const nose = new THREE.Mesh(new THREE.SphereGeometry(0.42, 16, 12, 0, Math.PI * 2, 0, Math.PI / 2), white); nose.rotation.z = -Math.PI / 2; nose.position.x = 3.6; nose.scale.set(1, 1.6, 1); g.add(nose);
+  const tailc = new THREE.Mesh(new THREE.ConeGeometry(0.42, 1.4, 16), white); tailc.rotation.z = Math.PI / 2; tailc.position.x = -4.3; g.add(tailc);
+  const belly = new THREE.Mesh(new THREE.BoxGeometry(7.0, 0.12, 0.6), grey); belly.position.y = -0.36; g.add(belly);
+  const stripe = new THREE.Mesh(new THREE.BoxGeometry(7.0, 0.08, 0.86), blue); stripe.position.y = -0.05; g.add(stripe);
+  const cock = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.12, 0.6), M(0x1d2735)); cock.position.set(3.75, 0.2, 0); g.add(cock);
+  for (const sz of [-1, 1]) {
+    const w = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.08, 4.2), white); w.position.set(0.2, -0.2, sz * 2.3); w.rotation.y = sz * -0.35; w.castShadow = true; g.add(w);
+    const eng = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.22, 0.9, 12), grey); eng.rotation.z = Math.PI / 2; eng.position.set(0.7, -0.5, sz * 1.5); g.add(eng);
+    const st = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.05, 1.4), white); st.position.set(-3.9, 0.1, sz * 0.8); st.rotation.y = sz * -0.4; g.add(st);
+  }
+  const fin = new THREE.Mesh(new THREE.BoxGeometry(1.0, 1.4, 0.08), blue); fin.position.set(-3.8, 0.9, 0); fin.rotation.z = 0.45; g.add(fin);
+  return k.add(g);
+}
+
+function buildDitching(k: Kit, _sky: InvSky, p: Inv3DProps) {
+  const s = k.s;
+  const bg = 0xaab6c4; s.background = new THREE.Color(bg); s.fog = new THREE.Fog(bg, 22, 70);
+  const geo = new THREE.PlaneGeometry(90, 90, 70, 70); geo.rotateX(-Math.PI / 2); k.disposables.push(geo);
+  const sea = new THREE.Mesh(geo, M(0x4d6b80, { roughness: 0.3, metalness: 0.2 })); sea.receiveShadow = true; k.add(sea);
+  const base = (geo.attributes.position.array as Float32Array).slice();
+  const wave = (x: number, z: number, t: number) => 0.12 * (Math.sin(x * 0.5 + t * 1.1) + 0.6 * Math.sin(z * 0.7 - t * 0.8));
+  // skyline de Manhattan al fondo y orilla de Nueva Jersey a la izquierda
+  const { tx: winTx } = k.canvasTex(64, 128, (g) => { g.fillStyle = "#6f7b8a"; g.fillRect(0, 0, 64, 128); for (let y = 4; y < 128; y += 8) for (let x = 4; x < 64; x += 10) { g.fillStyle = k.r() < 0.3 ? "#d8e2ee" : "#55606e"; g.fillRect(x, y, 6, 4); } });
+  winTx.wrapS = winTx.wrapT = THREE.RepeatWrapping;
+  for (let i = 0; i < 46; i++) { const h = 2 + k.r() * (i % 7 === 3 ? 14 : 7); const w = 1.2 + k.r() * 1.6;
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, w), new THREE.MeshStandardMaterial({ map: winTx, color: 0xc8d0da, roughness: 0.9 }));
+    m.position.set(-34 + i * 1.6 + k.r(), h / 2, -32 - k.r() * 6); k.add(m); }
+  k.box(90, 0.6, 6, M(0x5d6a5a), 0, 0.2, -30);
+  // el avión
+  const plane = airliner(k); plane.rotation.y = 1.05;   // morro hacia la cámara en diagonal: se ve el avión entero
+  const spray: { m: THREE.Mesh; ph: number }[] = []; const sm = M(0xf2f6fa, { transparent: true, opacity: 0.85 });
+  for (let i = 0; i < 40; i++) { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(0.2 + k.r() * 0.3, 0), sm); k.add(m); spray.push({ m, ph: k.r() }); }
+  // pasajeros en las alas
+  if (p.rescue) for (let i = 0; i < 10; i++) { const sz = i % 2 ? 1 : -1; const d = 1.0 + (i >> 1) * 0.45;
+    const pr = k.person({ x: 0.2 - d * 0.35 * sz * 0, y: -0.15, z: sz * d, ry: k.r() * 6, shirt: [0x2b3a55, 0x7a2b2b, 0x3d5a3a, 0x555555, 0x8a6a2a][i % 5], hardhat: false });
+    pr.scale.setScalar(0.42); plane.add(pr); pr.position.set(0.2 + (k.r() - 0.5) * 0.6, -0.12, sz * d); }
+  // ferris que llegan
+  const ferries: THREE.Group[] = [];
+  if (p.rescue) for (let i = 0; i < 2; i++) { const f = new THREE.Group(); k.add(f);
+    const hull = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.9, 1.6), M(0xf2f2f2)); hull.position.y = 0.3; f.add(hull);
+    const band = new THREE.Mesh(new THREE.BoxGeometry(4.25, 0.25, 1.65), M(0x1f4fa8)); band.position.y = 0.1; f.add(band);
+    const cab = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.8, 1.3), M(0xffffff)); cab.position.y = 1.1; f.add(cab);
+    const win = new THREE.Mesh(new THREE.BoxGeometry(2.45, 0.25, 1.35), M(0x1d2735)); win.position.y = 1.2; f.add(win);
+    ferries.push(f); }
+  s.add(new THREE.HemisphereLight(0xdfe7f0, 0x3a4652, 1.1));
+  const sun = new THREE.DirectionalLight(0xffffff, 1.4); sun.position.set(10, 16, 8); sun.castShadow = true; s.add(sun);
+  const red = new THREE.PointLight(0xff3b30, 0, 12, 1.4); red.position.set(0, 3, 0); s.add(red);
+  const pos = geo.attributes.position;
+  return { pos: new THREE.Vector3(7.5, 6.5, 20), look: new THREE.Vector3(-0.5, 1.6, -2),
+    update: (t: number) => {
+      const a = pos.array as Float32Array;
+      for (let i = 0; i < a.length; i += 3) a[i + 1] = wave(base[i], base[i + 2], t);
+      pos.needsUpdate = true; geo.computeVertexNormals();
+      const land = p.landing ? Math.min(1, t / Math.max(1.5, p.dur * 0.6)) : 1;   // 0 = en el aire, 1 = posado
+      const e = land * land;
+      plane.position.set(-2.5 * (1 - land), 0.05 + 4.0 * (1 - e) + wave(0, 0, t) * land, -1.5 - 3 * (1 - land));
+      plane.rotation.z = p.landing && land < 1 ? 0.08 : 0.06 + 0.02 * Math.sin(t * 0.8);
+      const touch = p.landing ? Math.max(0, Math.min(1, (t - Math.max(1.5, p.dur * 0.6)) / 2.5)) : 0;
+      for (const sp of spray) { const c = (t * 0.9 + sp.ph) % 1; const on = p.landing ? (land >= 1 ? 1 - touch : 0) : 0.15;
+        sp.m.position.set(plane.position.x + (sp.ph - 0.5) * 7, 0.2 + c * 2.2 * on, plane.position.z + Math.sin(sp.ph * 20) * (1 + c * 3)); sp.m.scale.setScalar(Math.max(0.01, (1 - c) * on * 1.4)); }
+      ferries.forEach((f, i) => { const k2 = Math.min(1, t / Math.max(2, p.dur)); f.position.set(-14 + i * 6 + k2 * (7 - i * 2), wave(0, 0, t + i) * 0.6, 3 - i * 6 + k2 * (i ? 2 : -1)); f.rotation.y = i ? -0.3 : 0.4; });
+      red.intensity = p.alert ? 4 + 4 * Math.max(0, Math.sin(t * 7)) : 0;
+    } };
+}
+
 const BUILDERS: Record<InvSet, (k: Kit, sky: InvSky, p: Inv3DProps) => { pos: THREE.Vector3; look: THREE.Vector3; update: (t: number) => void; roll?: (t: number) => number; bounds?: { x: [number, number]; y: [number, number] } }> = {
-  atc: buildAtc, desk: buildDesk, cockpit: buildCockpit, ocean: buildOcean, hangar: buildHangar, freighter: buildFreighter, bridge: buildBridge, seabed: buildSeabed, mine: buildMine, drillsite: buildDrillsite,
+  atc: buildAtc, desk: buildDesk, cockpit: buildCockpit, ocean: buildOcean, hangar: buildHangar, freighter: buildFreighter, bridge: buildBridge, seabed: buildSeabed, mine: buildMine, drillsite: buildDrillsite, ditching: buildDitching,
 };
 
 function build(p: Inv3DProps): Built {
@@ -582,7 +654,7 @@ function placeCamera(b: Built, cam: InvCam, t: number, dur: number) {
 export const Inv3D: React.FC<Inv3DProps> = (p) => {
   const ref = useRef<HTMLCanvasElement>(null);
   const rRef = useRef<THREE.WebGLRenderer | null>(null);
-  const built = useMemo(() => build(p), [p.set, p.sky, p.uid, p.alert, p.lost, p.air, p.breach, p.capsule, p.dur, p.level?.[0], p.level?.[1]]);   // eslint-disable-line react-hooks/exhaustive-deps
+  const built = useMemo(() => build(p), [p.set, p.sky, p.uid, p.alert, p.lost, p.air, p.breach, p.capsule, p.landing, p.rescue, p.dur, p.level?.[0], p.level?.[1]]);   // eslint-disable-line react-hooks/exhaustive-deps
   useLayoutEffect(() => () => built.dispose(), [built]);
   useLayoutEffect(() => () => { rRef.current?.dispose(); rRef.current = null; }, []);
   useLayoutEffect(() => {

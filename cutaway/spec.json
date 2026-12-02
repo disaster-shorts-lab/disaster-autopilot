@@ -476,7 +476,8 @@
     "bridge",
     "seabed",
     "mine",
-    "drillsite"
+    "drillsite",
+    "ditching"
   ],
   "inv_skies": [
     "night",

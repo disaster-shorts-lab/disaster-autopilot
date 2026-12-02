@@ -448,7 +448,8 @@ Renderizador: `cutaway/render/src/InvScene.tsx` (capas 2D) + `Inv3D.tsx` (Three.
   y ventanas al mar; la cámara se balancea), `seabed` (el pecio partido en dos en el fondo, haces de luz y foco de ROV), `mine` (galería de mina con mineros con casco sobre un
   montículo, de cara a cámara; `level: [inicio, fin]` 0–1 = el agua sube, `breach: true` = chorro de agua al fondo, `air: true` = tubería
   de aire comprimido con burbujas), `drillsite` (perforación de rescate de noche: torre, camión, focos, rescatadores; `capsule: true` = la
-  cápsula sube por el pozo con flashes de prensa).
+  cápsula sube por el pozo con flashes de prensa), `ditching` (avión de pasajeros en un río con skyline de ciudad; `landing: true` = baja
+  planeando y se posa con espuma, `rescue: true` = pasajeros en las alas y ferris llegando).
 - `sky`: `night` (defecto), `dusk`, `day`, `storm` (en cabina: relámpagos). `cam`: `push` (defecto, acercamiento lento), `orbit`, `drift`, `still`.
 - `alert: true` = luz roja intermitente (en cabina, aviso WARN). `lost: s` (solo `atc`) = la estela del radar se apaga en ese segundo.
 - Cada **beat**: `{on, head?, hi?, tone?, hi_tone?, date?, screen?, flash?}`.

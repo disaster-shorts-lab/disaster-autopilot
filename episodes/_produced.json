@@ -297,6 +297,17 @@
     "tiktok": "https://tiktok.com/@mayday.atlas/video/7714476671834787111",
     "youtube": "https://www.youtube.com/watch?v=V6-KCdQnzdE"
    }
+  },
+  {
+   "id": "2026-12-02-us-airways-1549-01-en",
+   "case": "US Airways 1549 – Miracle on the Hudson (2009)",
+   "pillar": "air",
+   "part": 1,
+   "parts": 1,
+   "style": "investigation",
+   "hook": "stakes",
+   "status": "drafted",
+   "note": "Pedido por Luis el 2-12 10:16 («Vamos a generar el primero de hoy»). Estilo 3D (orden vigente). Tres reglas: protagonista Sully Sullenberger; promesa «Investigators would later test if his choice was right» → respuesta en s6 (simulaciones NTSB: retraso de 35 s → se estrella; la NTSB dio por correcta la decisión). Nuevo decorado ditching (avión posándose en el Hudson, pasajeros en las alas, ferris). Fuentes: NTSB AAR-10/03 y Wikipedia. Vista previa: 0 errores, 0 avisos. 154 palabras."
   }
  ],
  "series_pending": []

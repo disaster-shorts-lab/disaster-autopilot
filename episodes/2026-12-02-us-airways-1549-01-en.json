@@ -1,0 +1,378 @@
+{
+ "episode_id": "2026-12-02-us-airways-1549-01-en",
+ "title": "The Miracle on the Hudson",
+ "style": "investigation",
+ "part": 1,
+ "parts": 1,
+ "pillar": "air",
+ "music": "mystery",
+ "captions": true,
+ "hook": {
+  "type": "stakes"
+ },
+ "protagonist": {
+  "name": "Captain Sully Sullenberger",
+  "goal": "bring 155 people down alive with no engines over New York"
+ },
+ "promise": {
+  "line": "Investigators would later test if his choice was right.",
+  "payoff": "s6"
+ },
+ "characters": [],
+ "sources": [
+  {
+   "id": "ntsb",
+   "title": "NTSB Aircraft Accident Report AAR-10/03: Loss of Thrust in Both Engines After Encountering a Flock of Birds and Subsequent Ditching on the Hudson River, US Airways Flight 1549",
+   "url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/AAR1003.pdf"
+  },
+  {
+   "id": "wiki",
+   "title": "US Airways Flight 1549 (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/US_Airways_Flight_1549"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "text": "On January 15, 2009, about two minutes after takeoff from LaGuardia, at 15:27:11 and 2,818 feet, US Airways Flight 1549 struck a flock of Canada geese and both engines lost thrust.",
+   "source_ids": [
+    "ntsb",
+    "wiki"
+   ]
+  },
+  {
+   "id": "c2",
+   "text": "Captain Chesley Sullenberger, 57, was in command; First Officer Jeffrey Skiles was flying at takeoff. 155 people were aboard.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c3",
+   "text": "At 15:27:33 Sullenberger radioed a mayday: Hit birds. We've lost thrust on both engines. He said they were turning back toward LaGuardia.",
+   "source_ids": [
+    "wiki",
+    "ntsb"
+   ]
+  },
+  {
+   "id": "c4",
+   "text": "Controllers offered runways at LaGuardia and at Teterboro. Sullenberger answered: We're gonna be in the Hudson.",
+   "source_ids": [
+    "wiki",
+    "ntsb"
+   ]
+  },
+  {
+   "id": "c5",
+   "text": "The airplane ditched in the Hudson River less than four minutes after the bird strike. The water was 41 degrees Fahrenheit; passengers stood on the wings and two NY Waterway ferries arrived within minutes.",
+   "source_ids": [
+    "wiki",
+    "ntsb"
+   ]
+  },
+  {
+   "id": "c6",
+   "text": "In NTSB simulations, 7 of 13 returns to LaGuardia succeeded, but they assumed an immediate turn; a simulation with a 35-second delay crashed. The Board ruled that ditching gave the highest probability of survival and that Sullenberger made the correct decision.",
+   "source_ids": [
+    "ntsb",
+    "wiki"
+   ]
+  },
+  {
+   "id": "c7",
+   "text": "All 155 people aboard survived.",
+   "source_ids": [
+    "ntsb",
+    "wiki"
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "Two minutes after takeoff, geese slam into both engines. Captain Sully Sullenberger has no power over New York.",
+   "claim_ids": [
+    "c1",
+    "c2"
+   ],
+   "visual": {
+    "kind": "inv",
+    "set": "cockpit",
+    "sky": "day",
+    "cam": "push",
+    "alert": true,
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "Both engines",
+      "hi": "dead",
+      "date": {
+       "big": "3:27 PM",
+       "small": "Jan 15, 2009"
+      },
+      "flash": true
+     },
+     {
+      "on": "captain",
+      "head": "Over",
+      "hi": "New York"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "Investigators would later test if his choice was right. First, he radios the tower. Hit birds. We've lost thrust on both engines.",
+   "claim_ids": [
+    "c3"
+   ],
+   "visual": {
+    "kind": "inv",
+    "set": "atc",
+    "sky": "day",
+    "cam": "orbit",
+    "alert": true,
+    "transition": "whip",
+    "beats": [
+     {
+      "head": "One choice.",
+      "hi": "No time"
+     },
+     {
+      "on": "first",
+      "head": "The",
+      "hi": "mayday"
+     },
+     {
+      "on": "hit birds",
+      "head": "Cactus",
+      "hi": "1549",
+      "screen": {
+       "type": "transcript",
+       "title": "ATC · Jan 15, 2009",
+       "lines": [
+        {
+         "time": "15:27:33",
+         "who": "1549",
+         "text": "Hit birds. We've lost thrust on both engines."
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "The tower offers LaGuardia. Then Teterboro. But he is too low and too slow to reach either one.",
+   "claim_ids": [
+    "c4"
+   ],
+   "visual": {
+    "kind": "inv",
+    "set": "cockpit",
+    "sky": "day",
+    "cam": "orbit",
+    "alert": true,
+    "transition": "flash",
+    "beats": [
+     {
+      "head": "LaGuardia?",
+      "hi": "Teterboro?",
+      "hi_tone": "yellow"
+     },
+     {
+      "on": "but",
+      "head": "Too low.",
+      "hi": "Too slow."
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "So he says it. We're gonna be in the Hudson. Less than four minutes after the birds, he puts the jet on the river.",
+   "claim_ids": [
+    "c4",
+    "c5"
+   ],
+   "visual": {
+    "kind": "inv",
+    "set": "ditching",
+    "cam": "push",
+    "landing": true,
+    "transition": "zoom",
+    "beats": [
+     {
+      "head": "Then",
+      "hi": "he says it"
+     },
+     {
+      "on": "we're gonna",
+      "head": "Into",
+      "hi": "the river",
+      "screen": {
+       "type": "transcript",
+       "title": "ATC · Jan 15, 2009",
+       "lines": [
+        {
+         "who": "1549",
+         "text": "We're gonna be in the Hudson."
+        }
+       ]
+      }
+     },
+     {
+      "on": "less than",
+      "head": "Under",
+      "hi": "4 minutes",
+      "screen": null,
+      "flash": true
+     },
+     {
+      "on": "he puts",
+      "head": "Down on",
+      "hi": "the Hudson",
+      "hi_tone": "yellow"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "The water is forty one degrees. Passengers crowd onto the wings, and within minutes the ferries arrive.",
+   "claim_ids": [
+    "c5"
+   ],
+   "visual": {
+    "kind": "inv",
+    "set": "ditching",
+    "cam": "orbit",
+    "rescue": true,
+    "transition": "fade",
+    "beats": [
+     {
+      "head": "41°F",
+      "hi": "water",
+      "hi_tone": "ice"
+     },
+     {
+      "on": "passengers",
+      "head": "On",
+      "hi": "the wings"
+     },
+     {
+      "on": "within minutes",
+      "head": "Ferries",
+      "hi": "to the rescue",
+      "hi_tone": "yellow"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "So was he right? In simulators, pilots who turned back instantly made it. With a thirty five second delay to think, the jet crashed. The safety board ruled the river was the right call.",
+   "claim_ids": [
+    "c6"
+   ],
+   "reveal": true,
+   "visual": {
+    "kind": "inv",
+    "set": "desk",
+    "sky": "day",
+    "cam": "push",
+    "transition": "flash",
+    "beats": [
+     {
+      "head": "So was",
+      "hi": "he right?"
+     },
+     {
+      "on": "in simulators",
+      "head": "Instant",
+      "hi": "turn back",
+      "screen": {
+       "type": "file",
+       "title": "Simulator tests",
+       "icon": "plane",
+       "fields": [
+        {
+         "k": "Instant turn back",
+         "v": "7 of 13 made it"
+        },
+        {
+         "k": "35-second delay",
+         "v": "Crashed"
+        }
+       ]
+      }
+     },
+     {
+      "on": "with a",
+      "head": "35 seconds",
+      "hi": "to think"
+     },
+     {
+      "on": "the safety board",
+      "head": "The river",
+      "hi": "was right",
+      "hi_tone": "yellow",
+      "screen": {
+       "type": "file",
+       "title": "NTSB ruling",
+       "icon": "plane",
+       "fields": [
+        {
+         "k": "Decision",
+         "v": "Ditch in the Hudson"
+        },
+        {
+         "k": "Verdict",
+         "v": "Correct"
+        }
+       ],
+       "stamp": "Right call"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "Sully and all one hundred fifty five people on board survived. Could you have decided in seconds?",
+   "claim_ids": [
+    "c7"
+   ],
+   "visual": {
+    "kind": "inv",
+    "set": "ditching",
+    "cam": "orbit",
+    "rescue": true,
+    "transition": "fade",
+    "beats": [
+     {
+      "head": "155 of 155",
+      "hi": "alive",
+      "hi_tone": "yellow"
+     },
+     {
+      "on": "could you",
+      "head": "Could you",
+      "hi": "decide in seconds?"
+     }
+    ]
+   }
+  }
+ ],
+ "metadata": {
+  "youtube_title": "He Had Seconds to Choose: The Miracle on the Hudson #shorts",
+  "hashtags": [
+   "#MiracleOnTheHudson",
+   "#Sully",
+   "#Aviation",
+   "#TrueStory"
+  ]
+ }
+}
