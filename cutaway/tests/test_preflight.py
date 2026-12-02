@@ -1,0 +1,18 @@
+"""El render de Actions solo se lanza tras el chequeo previo local (norma de Luis, 2-12-2026)."""
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def test_launch_runs_tests_and_preflight_before_dispatch():
+    s = (ROOT / "scripts" / "dev" / "launch_render.sh").read_text(encoding="utf-8")
+    i_test, i_pre, i_go = s.index("pytest"), s.index("cutaway.engine.preflight"), s.index("dispatches")
+    assert i_test < i_pre < i_go
+
+
+def test_preflight_blocks_the_same_things_as_final_qa():
+    from cutaway.engine import preflight, motion_qa
+    names = [n for _, n, _, _ in motion_qa.TARGETS]
+    blocked = [n for n in names if any(b in n for b in preflight.BLOCK)]
+    assert "pantalla en movimiento %" not in blocked
+    assert set(blocked) == set(names) - {"pantalla en movimiento %"}

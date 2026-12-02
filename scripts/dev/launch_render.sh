@@ -5,6 +5,9 @@
 set -euo pipefail
 ep="$1"
 python3 -m pytest cutaway/tests -q -x 2>&1 | tail -3
+# Chequeo previo obligatorio (2-12-2026): vista previa + vídeo proxy del episodio entero + el MISMO control de movimiento
+# que el QA de Actions. Si algo fallaría allí, no se lanza.
+REMOTION_BROWSER_EXECUTABLE="${REMOTION_BROWSER_EXECUTABLE:-/usr/bin/google-chrome}" python3 -m cutaway.engine.preflight "$ep" || { echo "Preflight NO superado: no se lanza el render"; exit 1; }
 git diff --quiet && git diff --cached --quiet || { echo "Hay cambios sin commit: súbelos antes de renderizar"; exit 1; }
 [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main 2>/dev/null || echo x)" ] || git push -q origin HEAD:main
 gh api -X POST repos/disaster-shorts-lab/disaster-autopilot/actions/workflows/cutaway-render.yml/dispatches -f ref=main -f "inputs[episode]=$ep"

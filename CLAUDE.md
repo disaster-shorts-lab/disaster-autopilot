@@ -67,6 +67,7 @@ vídeo por bueno, repasar la lista entera.
 | El 3D usaba los objetivos de movimiento de la infografía (QA permisivo) | `motion_qa`: investigation se mide como cutaway (test) |
 | Cámara saliendo de un decorado cerrado (tramo negro, Quecreek) | `bounds` en mine/bridge; QA de tramos negros |
 | 3.er YouTube Short en 24 h por Buffer → «daily posting limit» (Fitzgerald) | contar antes de programar (sección Horario) |
+| Render de Actions que suspende el QA de movimiento (Ralston: tramo quieto 1,47 s y 3 cortes secos) — Luis: «no debería fallar; antes de la producción asegúrate de que está todo en el motor» | `python -m cutaway.engine.preflight episodes/<id>.json`: proxy local del episodio entero + el mismo control de movimiento, dice segundo/escena/sitio de cada fallo; `launch_render.sh` no lanza sin pasarlo (`tests/test_preflight.py`) |
 | Render lanzado con un cambio hecho después de la última pasada de pruebas (Ralston: el job murió en «Pruebas del motor») | Lanzar renders solo con `scripts/dev/launch_render.sh episodes/<id>.json` (pasa pytest, exige todo commiteado y en main, y entonces lanza) |
 | Transcripciones o informes inventados | validador: el texto debe estar tal cual en una claim |
 | Guion sin protagonista / respuesta adelantada | validador: tres reglas de historia |
