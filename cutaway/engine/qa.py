@@ -66,12 +66,13 @@ def check(path: Path, expected_s: float | None, voice_engine: str, alignment: st
     if alignment not in ("whisper", "forced"):
         warnings.append("subtítulos con reparto proporcional (sin Whisper)")
     motion = {}
-    try:   # control de movimiento (de momento avisa, no bloquea)
+    try:   # control de movimiento: el ritmo de planos BLOQUEA (Luis, 2-12-2026: «que no vuelva a pasar»); lo demás avisa
         from . import motion_qa
         motion = motion_qa.measure(str(path))
         for name, v, op, tgt, ok in motion_qa.verdict(motion, style):
             if not ok:
-                warnings.append(f"movimiento: {name} = {v} (objetivo {op} {tgt})")
+                blocking = style != "infographic" and any(k in name for k in ("cambio de composición", "tramo quieto"))
+                (problems if blocking else warnings).append(f"movimiento: {name} = {v} (objetivo {op} {tgt})")
     except Exception as err:  # noqa: BLE001
         warnings.append(f"movimiento sin medir: {err}")
     return {"passed": not problems, "problems": problems, "warnings": warnings, "motion": motion, "duration_s": round(dur, 2),

@@ -55,6 +55,19 @@ Responde a Luis en español. Proyecto: Shorts verticales en inglés sobre desast
 - **Ficha de publicación:** siempre con `"question"` (pregunta de opinión o dilema para los comentarios; ver EPISODE_FORMAT.md).
   En el corte transversal, dar a los personajes `mood` o `emote` en los momentos clave para que se les vea la cara.
 
+## Errores que NO se repiten (norma de Luis, 2-12-2026: «los mismos errores se cometen muchas veces»)
+**Regla de trabajo:** cuando Luis señala un error (o se repite uno), no basta con apuntarlo: se arregla la causa y se añade un
+**control automático que bloquee** (validador, comprobación antes del render, QA o test) y una línea en esta lista. Antes de dar un
+vídeo por bueno, repasar la lista entera.
+| Error | Control que lo bloquea |
+|---|---|
+| Planos lentos en el 3D (una escena = un plano de 6–13 s; Hudson 4,4 s de media) — norma ≤2,2 s por composición | `cutaway/engine/shots.py` planifica un corte en cada beat y como mucho cada 2 s; `review` y `run` rechazan planos >2,2 s; QA bloquea `cambio de composición` y `tramo quieto`; `tests/test_rhythm.py` |
+| El 3D usaba los objetivos de movimiento de la infografía (QA permisivo) | `motion_qa`: investigation se mide como cutaway (test) |
+| Cámara saliendo de un decorado cerrado (tramo negro, Quecreek) | `bounds` en mine/bridge; QA de tramos negros |
+| 3.er YouTube Short en 24 h por Buffer → «daily posting limit» (Fitzgerald) | contar antes de programar (sección Horario) |
+| Transcripciones o informes inventados | validador: el texto debe estar tal cual en una claim |
+| Guion sin protagonista / respuesta adelantada | validador: tres reglas de historia |
+
 ## Tres reglas de historia (norma de Luis, 1-12-2026; obligatorias desde el 2-12-2026, el validador las exige)
 1. **Primeros 5 s**: algo está pasando y hay riesgo (no un plano quieto con una pregunta).
 2. **Protagonista** con nombre y una meta (`protagonist`), presentado en las 2 primeras escenas y de vuelta en las 2 últimas; mejor alguien a quien apoyar.

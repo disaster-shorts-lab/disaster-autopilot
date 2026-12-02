@@ -193,6 +193,10 @@ def produce(ep_path: Path, out: Path, voice_mode: str = "auto", do_render: bool 
              "captions": ep.get("captions", True), "captionsStyle": ep.get("captions_style", "chunk"), "captionsPosition": ep.get("captions_position", "bottom"), "loop": bool(ep.get("loop")),
              "characters": {c["id"]: c for c in ep["characters"]}, "motionBlur": ep.get("motion_blur", True),
              "scenes": tl["scenes"], "watermark": ep.get("watermark"), "header": ep.get("header")}
+    from .shots import check_props   # norma de ritmo (Luis, 2-12-2026): nunca renderizar un 3D con planos de más de 2,2 s
+    rhythm = check_props(props, FPS)
+    if rhythm:
+        raise RuntimeError("ritmo: " + "; ".join(rhythm))
     props_path = out / "props.json"
     props_path.write_text(json.dumps(props, ensure_ascii=False), encoding="utf-8")
 

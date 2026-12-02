@@ -36,7 +36,12 @@ def build(ep: dict, timed: list[tuple[float, float, str]], fps: int = 30) -> dic
         for (a, b, _w), raw in zip(timed[idx:idx + c], words(s["narration"])):
             ws.append({"w": raw, "s": round((a + LEAD_S) * fps), "e": max(round((b + LEAD_S) * fps), round((a + LEAD_S) * fps) + 2)})
         idx += c
-        scenes.append({"id": s["id"], "start": frames[i], "frames": max(1, frames[i + 1] - frames[i]), "visual": resolve_beats(s, ws, frames[i], fps), "words": ws})
+        vis = resolve_beats(s, ws, frames[i], fps)
+        nf = max(1, frames[i + 1] - frames[i])
+        if vis.get("kind") == "inv":   # director de planos del 3D: corte en cada beat y como mucho cada 2 s (ver shots.py)
+            from . import shots as _shots
+            vis = {**vis, "shots": _shots.plan([b.get("at", 0.0) for b in vis.get("beats") or []], nf / fps, i)}
+        scenes.append({"id": s["id"], "start": frames[i], "frames": nf, "visual": vis, "words": ws})
     return {"scenes": scenes, "total_frames": frames[-1], "duration_s": frames[-1] / fps, "cuts_s": [f / fps for f in frames[1:-1]]}
 
 

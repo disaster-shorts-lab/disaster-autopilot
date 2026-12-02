@@ -450,7 +450,11 @@ Renderizador: `cutaway/render/src/InvScene.tsx` (capas 2D) + `Inv3D.tsx` (Three.
   de aire comprimido con burbujas), `drillsite` (perforación de rescate de noche: torre, camión, focos, rescatadores; `capsule: true` = la
   cápsula sube por el pozo con flashes de prensa), `ditching` (avión de pasajeros en un río con skyline de ciudad; `landing: true` = baja
   planeando y se posa con espuma, `rescue: true` = pasajeros en las alas y ferris llegando).
-- `sky`: `night` (defecto), `dusk`, `day`, `storm` (en cabina: relámpagos). `cam`: `push` (defecto, acercamiento lento), `orbit`, `drift`, `still`.
+- `sky`: `night` (defecto), `dusk`, `day`, `storm` (en cabina: relámpagos). `cam` (matiz de la deriva dentro de cada plano): `push` (defecto), `orbit`, `drift`, `still`.
+- **Planos (2-12-2026):** el motor corta la cámara en cada beat y como mucho cada 2 s (`cutaway/engine/shots.py` → `visual.shots`);
+  cada decorado tiene ~9 encuadres (general, detalles propios, primer plano, contrapicado, laterales, picado) y nunca repite el mismo
+  seguido. Cada plano entra rápido (0,45 s) y deriva despacio. No hace falta escribir nada en el episodio. Vista previa, render y QA
+  rechazan cualquier plano de más de 2,2 s.
 - `alert: true` = luz roja intermitente (en cabina, aviso WARN). `lost: s` (solo `atc`) = la estela del radar se apaga en ese segundo.
 - Cada **beat**: `{on, head?, hi?, tone?, hi_tone?, date?, screen?, flash?}`.
   - `head` (blanco) + `hi` (rojo por defecto), ≤22 caracteres cada uno. Tonos: white, red, yellow, ice, grey.

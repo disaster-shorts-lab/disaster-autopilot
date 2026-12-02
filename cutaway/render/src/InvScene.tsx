@@ -121,7 +121,7 @@ export const InvScene: React.FC<{ v: InvVisual; t: number; dur: number; uid: str
   const dim = sc ? clamp((t - from) / 0.3) : prev ? 1 - clamp(lt / 0.3) : 0;
   const flash = b.flash ? Math.max(0, 0.6 - lt * 3) : 0;
   return <AbsoluteFill style={{ background: "#05070d" }}>
-    <Inv3D set={v.set} sky={v.sky} cam={v.cam} alert={v.alert} lost={v.lost} level={v.level} air={v.air} breach={v.breach} capsule={v.capsule} landing={v.landing} rescue={v.rescue} t={t} dur={dur} uid={uid} dim={dim} />
+    <Inv3D shots={v.shots} set={v.set} sky={v.sky} cam={v.cam} alert={v.alert} lost={v.lost} level={v.level} air={v.air} breach={v.breach} capsule={v.capsule} landing={v.landing} rescue={v.rescue} t={t} dur={dur} uid={uid} dim={dim} />
     <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: 720, background: "linear-gradient(rgba(0,0,0,.6), rgba(0,0,0,.35) 55%, rgba(0,0,0,0))" }} />
     {sc ? <Screen s={sc} lt={t - from} /> : null}
     <Headline b={b} lt={lt} />

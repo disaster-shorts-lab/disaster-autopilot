@@ -125,6 +125,8 @@ def run(ep: dict, tl: dict, props_path: Path, out: Path, render_dir: Path) -> di
         f.unlink()
     subprocess.run(["node", "tools/stills.mjs", str(props_path), str(out), ",".join(str(p[0]) for p in picks)], cwd=render_dir, check=True, timeout=1800)
     errors: list[str] = []
+    from .shots import check_props   # norma de ritmo: composición nueva cada ≤2,2 s (bloquea)
+    errors += check_props({"scenes": tl["scenes"]})
     warnings = check_numbers(ep)
     prev_head = None
     for s in ep["scenes"]:
