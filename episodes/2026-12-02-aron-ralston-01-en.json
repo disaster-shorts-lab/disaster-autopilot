@@ -143,8 +143,8 @@
           }
         ],
         "inserts": [
-          "canyonrim",
-          "trailhead"
+          "trailhead",
+          "desertwalk"
         ]
       }
     },
@@ -178,8 +178,8 @@
           }
         ],
         "inserts": [
-          "canyonrim",
-          "desertwalk"
+          "desertwalk",
+          "desertsearch"
         ]
       }
     },
@@ -210,6 +210,10 @@
             "head": "It doesn't",
             "hi": "move"
           }
+        ],
+        "inserts": [
+          "desertwalk",
+          "trailhead"
         ]
       }
     },
@@ -236,6 +240,10 @@
             "head": "His own",
             "hi": "date of death"
           }
+        ],
+        "inserts": [
+          "desertwalk",
+          "desertsearch"
         ]
       }
     },
@@ -264,7 +272,7 @@
         ],
         "inserts": [
           "desertsearch",
-          "canyonrim"
+          "crisis"
         ]
       }
     },
@@ -310,7 +318,7 @@
         ],
         "inserts": [
           "crisis",
-          "canyonrim"
+          "desertsearch"
         ]
       }
     },
@@ -356,9 +364,9 @@
         ],
         "inserts": [
           "bigdrop",
-          "desertwalk",
           "hospital",
-          "press"
+          "press",
+          "newsroom"
         ]
       }
     }

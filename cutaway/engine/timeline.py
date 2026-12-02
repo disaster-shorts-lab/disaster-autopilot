@@ -92,6 +92,12 @@ def dress(ep: dict, scenes: list[dict]) -> None:
             L.plan_locs(v["shots"], v["set"], L.pool(v["set"], fam, v.get("inserts"), wide), [0] if v.get("inserts") is not None else counter)   # con inserts fijos, en su orden
         if len({sh["base"] for s in inv for sh in s["visual"]["shots"]}) >= L.MIN_BACKGROUNDS:
             break
+    # escena que empieza en un sitio distinto de donde acabó la anterior: fundido, no corte seco (QA, Ralston 2-12-2026)
+    for prev, cur in zip(scenes, scenes[1:]):
+        pv, cv = prev["visual"] or {}, cur["visual"] or {}
+        if cv.get("kind") == "inv" and pv.get("kind") == "inv" and cv.get("transition", "cut") == "cut" and pv.get("shots") and cv.get("shots") \
+                and pv["shots"][-1]["base"] != cv["shots"][0]["base"]:
+            cv["transition"] = "fade"
     used = sorted({sh["base"] for s in inv for sh in s["visual"]["shots"]})
     var = L.assign(ep.get("episode_id") or ep.get("_id", ""), used)
     for s in inv:

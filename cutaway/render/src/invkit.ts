@@ -222,3 +222,15 @@ export function airliner(k: Kit) {
 /** Lo que devuelve cada constructor de decorado. `area` = caja donde caen la lluvia, la nieve o el humo de la variante. */
 export interface BuildOut { pos: THREE.Vector3; look: THREE.Vector3; update: (t: number) => void; roll?: (t: number) => number;
   bounds?: { x: [number, number]; y: [number, number] }; details?: Det[]; area?: [THREE.Vector3, THREE.Vector3] }
+
+/** Motas de polvo que flotan y derivan delante de la cámara (movimiento local garantizado en sitios lisos). */
+export function motes(k: Kit, center: THREE.Vector3, size: THREE.Vector3, color = 0xd8c8a8) {
+  const n = 90; const r = Math.min(0.05, Math.max(0.025, size.x * 0.004));   // pequeñas: de cerca no deben tapar el plano
+  const mat = new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.55, depthWrite: false }); mat.userData.keep = true; k.disposables.push(mat);
+  const geo = new THREE.SphereGeometry(r, 5, 4); k.disposables.push(geo);
+  const im = new THREE.InstancedMesh(geo, mat, n); k.add(im); const sd: number[][] = []; for (let i = 0; i < n; i++) sd.push([k.r(), k.r(), k.r(), k.r()]);
+  const o = new THREE.Object3D();
+  return (t: number) => { for (let i = 0; i < n; i++) { const [a, b, c, d] = sd[i];
+      o.position.set(center.x - size.x / 2 + ((a * size.x + t * (0.25 + d * 0.5) * size.x * 0.08) % size.x), center.y - size.y / 2 + b * size.y + 0.15 * size.y * Math.sin(t * 0.8 + d * 6), center.z - size.z / 2 + c * size.z);
+      o.updateMatrix(); im.setMatrixAt(i, o.matrix); } im.instanceMatrix.needsUpdate = true; };
+}

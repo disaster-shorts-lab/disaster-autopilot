@@ -1,7 +1,7 @@
 // Escenarios desde datos (2-12-2026): cada entrada de scenarios/*.json es un sitio distinto (suelo, paredes o exterior,
 // piezas de InvProps, gente, luces y cámara). Norma de Luis: 50 sitios distintos por formato, no colores cambiados.
 import * as THREE from "three";
-import { InvSky, Kit, M, Det, LocVar, BuildOut, skyBg, sunLights } from "./invkit";
+import { InvSky, Kit, M, Det, LocVar, BuildOut, skyBg, sunLights, motes } from "./invkit";
 import { PROPS, O } from "./InvProps";
 import type { Flags } from "./InvAir";
 import AIR from "./scenarios/air.json";
@@ -58,6 +58,10 @@ export function compose(spec: Spec, k: Kit, sky: InvSky, p: Flags, _v: LocVar): 
   }
   if (e.tint) { const l = new THREE.PointLight(col(e.tint), 6, 14, 1.5); l.position.set(spec.cam[3], spec.cam[4] + 2, spec.cam[5] + 2); s.add(l); }
   const red = new THREE.PointLight(0xff3b30, 0, 9, 1.5); red.userData.keep = true; const a = spec.alarm ?? [spec.cam[3], spec.cam[4] + 1.5, spec.cam[5] + 1.5]; red.position.set(a[0], a[1], a[2]); s.add(red);
+  // sitios sin nada animado (exterior liso, de lejos): polvo en suspensión para que el plano nunca quede quieto (QA «tramo quieto», Ralston 2-12-2026)
+  if (!ups.length) { const L0 = new THREE.Vector3(spec.cam[3], spec.cam[4], spec.cam[5]); const C0 = new THREE.Vector3(spec.cam[0], spec.cam[1], spec.cam[2]);
+    const mid = L0.clone().lerp(C0, 0.4); const span = Math.max(4, C0.distanceTo(L0));
+    ups.push(motes(k, mid, new THREE.Vector3(span, span * 0.5, span), e.t === "room" ? 0xe8e0d0 : 0xd8c8a8)); }
   // cámara un poco más atrás que la escrita (las personas miden ~2 m: de cerca tapan el plano) y luz de relleno desde la cámara
   const pull = spec.pull ?? 1.3; const c0 = spec.cam;
   const c: N6 = [c0[3] + (c0[0] - c0[3]) * pull, c0[4] + (c0[1] - c0[4]) * pull, c0[5] + (c0[2] - c0[5]) * pull, c0[3], c0[4], c0[5]];
