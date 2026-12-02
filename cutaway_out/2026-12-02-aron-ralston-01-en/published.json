@@ -1,0 +1,20 @@
+{
+  "episode_id": "2026-12-02-aron-ralston-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "post_id": "6b108b0d9850d5cafe6ab2ac"
+    },
+    "tiktok": {
+      "ok": true,
+      "post_id": "6b108b0ebc4bf87df5d5bc50"
+    },
+    "youtube": {
+      "ok": true,
+      "post_id": "6b108b0e62d1ed70f7798207"
+    }
+  },
+  "due_at": "2026-12-02T23:11:00.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1796246281/mayday/episodes/2026-12-02-aron-ralston-01-en/4e008ef26417f6a05de6.mp4"
+}
