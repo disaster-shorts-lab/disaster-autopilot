@@ -61,6 +61,7 @@ Responde a Luis en español. Proyecto: Shorts verticales en inglés sobre desast
 vídeo por bueno, repasar la lista entera.
 | Error | Control que lo bloquea |
 |---|---|
+| Esperar renders con bucles de sondeo (gasta créditos de Claude mientras trabaja GitHub) | **Prohibido** `sleep`/bucles para esperar Actions: lanzar el job y programar una comprobación con `send_later` (cada 20 min) |
 | Cambios de plano como cortes secos (14 en el Hudson; norma ≤2) y tramos quietos en planos lejanos | Inv3D: cada cambio de plano es un viaje de cámara de 0,45 s y cada plano tiene deriva + zoom lento; QA bloquea `tramo quieto` (medido: Hudson v2 0 cortes secos, 0,07 s quieto, 1,7 s por composición) |
 | Planos lentos en el 3D (una escena = un plano de 6–13 s; Hudson 4,4 s de media) — norma ≤2,2 s por composición | `cutaway/engine/shots.py` planifica un corte en cada beat y como mucho cada 2 s; `review` y `run` rechazan planos >2,2 s; QA bloquea `cambio de composición` y `tramo quieto`; `tests/test_rhythm.py` |
 | El 3D usaba los objetivos de movimiento de la infografía (QA permisivo) | `motion_qa`: investigation se mide como cutaway (test) |
