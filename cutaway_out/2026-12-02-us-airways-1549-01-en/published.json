@@ -1,0 +1,20 @@
+{
+  "episode_id": "2026-12-02-us-airways-1549-01-en",
+  "mode": "now",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "post_id": "6b1039ef97b71983f27d6613"
+    },
+    "tiktok": {
+      "ok": true,
+      "post_id": "6b1039fad6a04e456adbdcc6"
+    },
+    "youtube": {
+      "ok": true,
+      "post_id": "6b103a05e614dbf9f27d0de0"
+    }
+  },
+  "due_at": null,
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1796225517/mayday/episodes/2026-12-02-us-airways-1549-01-en/cf43fb84d10e11547e5c.mp4"
+}
