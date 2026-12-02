@@ -42,6 +42,7 @@ def build(ep: dict, timed: list[tuple[float, float, str]], fps: int = 30) -> dic
             from . import shots as _shots
             vis = {**vis, "shots": _shots.plan([b.get("at", 0.0) for b in vis.get("beats") or []], nf / fps, i)}
         scenes.append({"id": s["id"], "start": frames[i], "frames": nf, "visual": vis, "words": ws})
+    dress(ep, scenes)
     return {"scenes": scenes, "total_frames": frames[-1], "duration_s": frames[-1] / fps, "cuts_s": [f / fps for f in frames[1:-1]]}
 
 
@@ -74,3 +75,26 @@ def resolve_beats(scene: dict, ws: list[dict], start: int, fps: int) -> dict:
         b["at"] = round(max(last + 0.6, (ws[j]["s"] - start) / fps - 0.1), 3)
         last = b["at"]
     return v
+
+
+def dress(ep: dict, scenes: list[dict]) -> None:
+    """Escenarios por plano del estilo 3D (2-12-2026, ver locations.py): el fondo cambia también en los cambios de plano
+    y cada episodio usa su propia variante de cada escenario."""
+    from . import locations as L
+    inv = [s for s in scenes if (s["visual"] or {}).get("kind") == "inv" and s["visual"].get("shots")]
+    if not inv:
+        return
+    fam = ep.get("world") or L.world([s["visual"].get("set") for s in inv])
+    for wide in (False, True):   # primero solo escenarios relacionados con la historia; el resto de la familia si faltan fondos
+        counter = [0]
+        for s in inv:
+            v = s["visual"]
+            L.plan_locs(v["shots"], v["set"], L.pool(v["set"], fam, v.get("inserts"), wide), counter)
+        if len({sh["base"] for s in inv for sh in s["visual"]["shots"]}) >= L.MIN_BACKGROUNDS:
+            break
+    used = sorted({sh["base"] for s in inv for sh in s["visual"]["shots"]})
+    var = L.assign(ep.get("episode_id") or ep.get("_id", ""), used)
+    for s in inv:
+        for sh in s["visual"]["shots"]:
+            b = sh.pop("base")
+            sh["loc"] = var.get(b) or L.variant(b, 0) if b in L.BASES else L.variant(s["visual"]["set"], 0) if s["visual"]["set"] in L.BASES else {"id": b, "base": b, "sky": "night", "hue": 0, "lit": 0, "mood": "neutral", "weather": "none", "ang": 0, "hgt": 0, "lay": 0, "seed": 0}

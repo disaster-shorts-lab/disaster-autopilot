@@ -52,8 +52,8 @@ def test_every_3d_episode_gets_a_valid_shot_plan():
 
 
 def test_renderer_obeys_the_plan_and_every_set_has_close_ups():
-    inv3d = (SRC / "Inv3D.tsx").read_text(encoding="utf-8")
-    assert "placeCamera(built, p.cam ?? \"push\", p.t, p.dur, p.shots)" in inv3d
+    inv3d = "\n".join((SRC / f).read_text(encoding="utf-8") for f in ("Inv3D.tsx", "InvAir.ts", "InvCommon.ts", "InvSea.ts", "InvLand.ts", "InvCity.ts"))
+    assert "cameraPose(cur, cam, p.t, p.dur, shots)" in inv3d
     assert "shots={v.shots}" in (SRC / "InvScene.tsx").read_text(encoding="utf-8")
     for s in SPEC["inv_sets"]:
         fn = "build" + "".join(x.capitalize() for x in s.split("_"))

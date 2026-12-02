@@ -4,12 +4,18 @@
 import React, { useLayoutEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 
-export type InvSet = "atc" | "desk" | "cockpit" | "ocean" | "hangar" | "freighter" | "bridge" | "seabed" | "mine" | "drillsite" | "ditching";
-export type InvSky = "night" | "dusk" | "day" | "storm";
+export type InvSet = string;   // escenario base: ver BASES más abajo y cutaway/engine/locations.py
+export type { InvSky } from "./invkit";
+import { InvSky, Kit, M, Det, View, Built, hash, radarScreen, fadeAt, rain, airliner, LocVar, BuildOut, applyVariant } from "./invkit";
+import { buildCabin, buildInflight, buildRunway, buildTerminal, buildCrashsite, buildTracon } from "./InvAir";
+import { buildPress, buildCrisis } from "./InvCommon";
+import { buildEngineroom, buildCorridor, buildLiferaft, buildHelo, buildPort, buildRadioroom } from "./InvSea";
+import { buildRoadbridge, buildRail, buildDam, buildPlant, buildRefinery, buildMountain, buildCave, buildForest } from "./InvLand";
+import { buildStreet, buildRubble, buildAtrium, buildHighrise, buildSubway, buildHospital, buildCitymap, buildCourtroom, buildNewsroom } from "./InvCity";
 export type InvCam = "push" | "orbit" | "drift" | "still";
 export const INV_SETS: InvSet[] = ["atc", "desk", "cockpit", "ocean", "hangar", "freighter", "bridge", "seabed", "mine", "drillsite", "ditching"];
 
-export interface InvShot { at: number; k: number }
+export interface InvShot { at: number; k: number; loc?: LocVar }
 export interface Inv3DProps { set: InvSet; shots?: InvShot[]; sky?: InvSky; cam?: InvCam; alert?: boolean; lost?: number; t: number; dur: number; uid: string; dim?: number;
   /** mine: nivel del agua [inicio, fin] de 0 (seco) a 1 (hasta el techo) */ level?: [number, number];
   /** mine: tubería de aire comprimido con burbujas */ air?: boolean;
@@ -23,109 +29,6 @@ const W = 1080, H = 1920;
 // píxeles y el canvas se escala por CSS. Los textos (titular, subtítulos, pruebas) son HTML y siguen nítidos a 1080×1920.
 const Q = 0.5;
 
-function rng(seed: number) {   // mulberry32
-  let a = seed >>> 0;
-  return () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
-}
-const hash = (s: string) => { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
-
-const M = (c: number, o: THREE.MeshStandardMaterialParameters = {}) => new THREE.MeshStandardMaterial({ color: c, flatShading: true, roughness: 0.85, ...o });
-
-type View = { pos: THREE.Vector3; look: THREE.Vector3 };
-type Det = [number, number, number, number, number, number];
-interface Built { scene: THREE.Scene; camera: THREE.PerspectiveCamera; base: View; views: View[]; update: (t: number) => void; roll?: (t: number) => number;
-  /** límites de la cámara en decorados cerrados (que nunca atraviese una pared) */ bounds?: { x: [number, number]; y: [number, number] }; dispose: () => void }
-
-class Kit {
-  s: THREE.Scene; r: () => number; disposables: { dispose: () => void }[] = [];
-  constructor(s: THREE.Scene, seed: number) { this.s = s; this.r = rng(seed); }
-  add<T extends THREE.Object3D>(o: T, parent?: THREE.Object3D): T { (parent ?? this.s).add(o); return o; }
-  box(w: number, h: number, d: number, m: THREE.Material, x: number, y: number, z: number, parent?: THREE.Object3D) {
-    const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); b.position.set(x, y, z); b.castShadow = b.receiveShadow = true; return this.add(b, parent);
-  }
-  canvasTex(w: number, h: number, draw: (g: CanvasRenderingContext2D) => void) {
-    const c = document.createElement("canvas"); c.width = w; c.height = h; const g = c.getContext("2d")!; draw(g);
-    const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; this.disposables.push(tx);
-    return { tx, g, c };
-  }
-  /** Cielo pintado para ventanas y parabrisas. */
-  skyTex(sky: InvSky, lights = true) {
-    const r = this.r;
-    return this.canvasTex(1024, 512, (g) => {
-      const top = { night: "#050915", dusk: "#2a1f45", day: "#5d9bd8", storm: "#1a1f29" }[sky];
-      const bot = { night: "#16264a", dusk: "#e07a4a", day: "#cfe6f7", storm: "#3a4150" }[sky];
-      const gr = g.createLinearGradient(0, 0, 0, 512); gr.addColorStop(0, top); gr.addColorStop(1, bot); g.fillStyle = gr; g.fillRect(0, 0, 1024, 512);
-      if (sky === "night") for (let i = 0; i < 260; i++) { g.fillStyle = `rgba(255,255,255,${r() * 0.9})`; const z = r() * 2.2; g.fillRect(r() * 1024, r() * 400, z, z); }
-      if (sky === "day" || sky === "storm") for (let i = 0; i < 9; i++) { g.fillStyle = sky === "day" ? "rgba(255,255,255,.75)" : "rgba(20,24,32,.6)"; const x = r() * 1024, y = 60 + r() * 260; for (let k = 0; k < 5; k++) { g.beginPath(); g.arc(x + k * 26, y + Math.sin(k) * 10, 30 + r() * 20, 0, 7); g.fill(); } }
-      if (lights) for (let i = 0; i < 40; i++) { g.fillStyle = i % 2 ? "#ffb347" : "#7fd0ff"; g.fillRect(80 + i * 22, 470 - i * 1.2, 4, 3); }
-    }).tx;
-  }
-  /** Persona redondeada (dibujo animado low-poly). `seated` = sentada; `face` = dibuja ojos (si mira a cámara). */
-  person(o: { x: number; y?: number; z: number; ry?: number; shirt: number; pants?: number; skin?: number; hair?: number; seated?: boolean; headset?: boolean; hardhat?: boolean; face?: boolean; cap?: number }) {
-    const g = new THREE.Group(); const sk = M(o.skin ?? 0xe2b48c), sh = M(o.shirt), pa = M(o.pants ?? 0x2b3140), hr = M(o.hair ?? 0x2a1a12);
-    const seated = !!o.seated; const hip = seated ? 0.62 : 0.95;
-    const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.27, 0.45, 4, 10), sh); torso.position.set(0, hip + 0.55, 0); torso.castShadow = true; g.add(torso);
-    const head = new THREE.Mesh(new THREE.SphereGeometry(0.22, 14, 12), sk); head.position.set(0, hip + 1.12, 0.02); head.castShadow = true; g.add(head);
-    const hair = new THREE.Mesh(new THREE.SphereGeometry(0.235, 14, 12, 0, Math.PI * 2, 0, Math.PI * 0.5), hr); hair.position.copy(head.position); hair.rotation.x = -0.3; g.add(hair);
-    if (o.face) for (const sx of [-1, 1]) { const e = new THREE.Mesh(new THREE.SphereGeometry(0.03, 6, 6), M(0x111111)); e.position.set(sx * 0.08, hip + 1.14, 0.21); g.add(e); }
-    if (o.hardhat) { const hh = new THREE.Mesh(new THREE.SphereGeometry(0.26, 12, 8, 0, Math.PI * 2, 0, Math.PI * 0.45), M(o.cap ?? 0xffc21a)); hh.position.set(0, hip + 1.17, 0.02); g.add(hh);
-      const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.31, 0.31, 0.03, 14), M(o.cap ?? 0xffc21a)); brim.position.set(0, hip + 1.2, 0.04); g.add(brim); }
-    if (o.headset) {
-      const band = new THREE.Mesh(new THREE.TorusGeometry(0.235, 0.025, 6, 16, Math.PI), M(0x15171d)); band.position.set(0, hip + 1.14, 0.02); band.rotation.y = Math.PI / 2; g.add(band);
-      for (const sx of [-1, 1]) { const e = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.06, 10), M(0x15171d)); e.rotation.z = Math.PI / 2; e.position.set(sx * 0.24, hip + 1.1, 0.02); g.add(e); }
-    }
-    for (const sx of [-1, 1]) {   // brazos hacia delante (manos sobre la mesa / mandos)
-      const a = new THREE.Mesh(new THREE.CapsuleGeometry(0.085, 0.45, 4, 6), sh);
-      if (seated) { a.position.set(sx * 0.3, hip + 0.6, 0.3); a.rotation.x = 1.35; a.rotation.z = sx * 0.25; } else { a.position.set(sx * 0.34, hip + 0.48, 0.02); a.rotation.z = sx * 0.12; }
-      a.castShadow = true; g.add(a);
-      const l = new THREE.Mesh(new THREE.CapsuleGeometry(0.11, 0.42, 4, 6), pa);
-      if (seated) { l.position.set(sx * 0.15, hip + 0.06, 0.3); l.rotation.x = Math.PI / 2; } else { l.position.set(sx * 0.14, hip - 0.42, 0); }
-      l.castShadow = true; g.add(l);
-      if (!seated) { const sh2 = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.1, 0.28), M(0x1a1a1a)); sh2.position.set(sx * 0.14, 0.05, 0.05); g.add(sh2); }
-    }
-    g.position.set(o.x, o.y ?? 0, o.z); g.rotation.y = o.ry ?? 0; return this.add(g);
-  }
-  room(floor: number, wall: number, depth = -4.5) {
-    const f = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), M(floor)); f.rotation.x = -Math.PI / 2; f.receiveShadow = true; this.add(f);
-    for (let i = -10; i < 10; i++) this.box(0.02, 0.002, 30, M(floor - 0x070707 > 0 ? floor - 0x070707 : floor), i * 0.6, 0.001, 0);
-    this.box(30, 8, 0.2, M(wall), 0, 4, depth);
-  }
-  window(sky: InvSky, x: number, y: number, z: number, w: number, h: number, lights = true) {
-    const win = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: this.skyTex(sky, lights), toneMapped: false })); win.position.set(x, y, z + 0.12); this.add(win);
-    const fm = M(0x0c111d); const n = Math.max(2, Math.round(w / 3));
-    for (let i = 0; i <= n; i++) this.box(0.12, h, 0.15, fm, x - w / 2 + (w * i) / n, y, z + 0.2);
-    this.box(w + 0.4, 0.16, 0.3, fm, x, y - h / 2, z + 0.2); this.box(w + 0.4, 0.16, 0.3, fm, x, y + h / 2, z + 0.2);
-    return win;
-  }
-  monitor(x: number, y: number, z: number, ry: number, mat: THREE.Material, w = 1.5, h = 1.15) {
-    const g = new THREE.Group();
-    const fr = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.1), M(0x11141c)); fr.castShadow = true; g.add(fr);
-    const sc = new THREE.Mesh(new THREE.PlaneGeometry(w - 0.12, h - 0.12), mat); sc.position.z = 0.052; g.add(sc);
-    const st = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.4, 0.12), M(0x11141c)); st.position.y = -h / 2 - 0.15; g.add(st);
-    g.position.set(x, y, z); g.rotation.y = ry; return this.add(g);
-  }
-}
-
-/** Pantalla de radar animada (barrido, estela que se apaga cuando `lost`). */
-function radarScreen(k: Kit, alertLabel: boolean) {
-  const { tx, g } = k.canvasTex(512, 400, () => undefined);
-  const draw = (a: number, fade: number) => {
-    g.fillStyle = "#021a0c"; g.fillRect(0, 0, 512, 400);
-    g.strokeStyle = "rgba(60,255,140,.35)"; g.lineWidth = 2;
-    for (let rr = 40; rr < 200; rr += 40) { g.beginPath(); g.arc(256, 200, rr, 0, 7); g.stroke(); }
-    g.beginPath(); g.moveTo(56, 200); g.lineTo(456, 200); g.moveTo(256, 0); g.lineTo(256, 400); g.stroke();
-    const sw = g.createRadialGradient(256, 200, 0, 256, 200, 190); sw.addColorStop(0, "rgba(80,255,150,.55)"); sw.addColorStop(1, "rgba(80,255,150,0)");
-    g.fillStyle = sw; g.beginPath(); g.moveTo(256, 200); g.arc(256, 200, 190, a - 0.65, a); g.fill();
-    for (let i = 0; i < 7; i++) { g.fillStyle = `rgba(120,255,170,${Math.max(0, (1 - i * 0.13) * fade)})`; g.beginPath(); g.arc(150 + i * 22, 280 - i * 14, 6, 0, 7); g.fill(); }
-    if (alertLabel) { g.strokeStyle = "#ff3b30"; g.lineWidth = 4; g.beginPath(); g.arc(300, 186, 26, 0, 7); g.stroke(); g.fillStyle = "#ff3b30"; g.font = "bold 30px monospace"; g.fillText("?", 334, 170); }
-    g.fillStyle = "#7dffb0"; g.font = "bold 20px monospace"; g.fillText(fade < 0.5 ? "SQUAWK ----  ALT ----" : "TRACKING", 20, 385);
-    tx.needsUpdate = true;
-  };
-  draw(0, 1);
-  return { mat: new THREE.MeshBasicMaterial({ map: tx, toneMapped: false }), draw };
-}
-
-function fadeAt(t: number, lost?: number) { return lost === undefined ? 1 : 1 - Math.min(1, Math.max(0, (t - lost) / 1.0)); }
 
 // ------------------------------------------------------------------ decorados
 function buildAtc(k: Kit, sky: InvSky, p: Inv3DProps) {
@@ -336,19 +239,6 @@ function lakeFreighter(k: Kit, hullColor = 0x5a1d1a) {
 }
 
 /** Lluvia: segmentos que caen en un volumen delante de la cámara (determinista con t). */
-function rain(k: Kit, n: number, center: THREE.Vector3, size: THREE.Vector3) {
-  const pos = new Float32Array(n * 6); const seeds: number[][] = [];
-  for (let i = 0; i < n; i++) seeds.push([k.r(), k.r(), k.r()]);
-  const geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.BufferAttribute(pos, 3)); k.disposables.push(geo);
-  const mat = new THREE.LineBasicMaterial({ color: 0xaab8cc, transparent: true, opacity: 0.45 }); k.disposables.push(mat);
-  k.add(new THREE.LineSegments(geo, mat));
-  return (t: number) => {
-    for (let i = 0; i < n; i++) { const [a, b, c] = seeds[i]; const y = center.y + size.y / 2 - (((t * 9 + c * size.y) % size.y));
-      const x = center.x - size.x / 2 + a * size.x + (y - center.y) * 0.25, z = center.z - size.z / 2 + b * size.z;
-      pos.set([x, y, z, x - 0.12, y + 0.55, z], i * 6); }
-    geo.attributes.position.needsUpdate = true;
-  };
-}
 
 function buildFreighter(k: Kit, sky: InvSky, p: Inv3DProps) {
   const s = k.s; const storm = sky === "storm";
@@ -552,23 +442,6 @@ function buildDrillsite(k: Kit, _sky: InvSky, p: Inv3DProps) {
 }
 
 /** Avión de pasillo único low-poly (tipo A320): fuselaje, alas, motores y deriva; mira hacia +x. */
-function airliner(k: Kit) {
-  const g = new THREE.Group();
-  const white = M(0xeef1f5), grey = M(0x8f99a6), blue = M(0x2a4b8d);
-  const body = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 7.2, 16), white); body.rotation.z = Math.PI / 2; body.castShadow = true; g.add(body);
-  const nose = new THREE.Mesh(new THREE.SphereGeometry(0.42, 16, 12, 0, Math.PI * 2, 0, Math.PI / 2), white); nose.rotation.z = -Math.PI / 2; nose.position.x = 3.6; nose.scale.set(1, 1.6, 1); g.add(nose);
-  const tailc = new THREE.Mesh(new THREE.ConeGeometry(0.42, 1.4, 16), white); tailc.rotation.z = Math.PI / 2; tailc.position.x = -4.3; g.add(tailc);
-  const belly = new THREE.Mesh(new THREE.BoxGeometry(7.0, 0.12, 0.6), grey); belly.position.y = -0.36; g.add(belly);
-  const stripe = new THREE.Mesh(new THREE.BoxGeometry(7.0, 0.08, 0.86), blue); stripe.position.y = -0.05; g.add(stripe);
-  const cock = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.12, 0.6), M(0x1d2735)); cock.position.set(3.75, 0.2, 0); g.add(cock);
-  for (const sz of [-1, 1]) {
-    const w = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.08, 4.2), white); w.position.set(0.2, -0.2, sz * 2.3); w.rotation.y = sz * -0.35; w.castShadow = true; g.add(w);
-    const eng = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.22, 0.9, 12), grey); eng.rotation.z = Math.PI / 2; eng.position.set(0.7, -0.5, sz * 1.5); g.add(eng);
-    const st = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.05, 1.4), white); st.position.set(-3.9, 0.1, sz * 0.8); st.rotation.y = sz * -0.4; g.add(st);
-  }
-  const fin = new THREE.Mesh(new THREE.BoxGeometry(1.0, 1.4, 0.08), blue); fin.position.set(-3.8, 0.9, 0); fin.rotation.z = 0.45; g.add(fin);
-  return k.add(g);
-}
 
 function buildDitching(k: Kit, _sky: InvSky, p: Inv3DProps) {
   const s = k.s;
@@ -621,17 +494,34 @@ function buildDitching(k: Kit, _sky: InvSky, p: Inv3DProps) {
     } };
 }
 
-const BUILDERS: Record<InvSet, (k: Kit, sky: InvSky, p: Inv3DProps) => { pos: THREE.Vector3; look: THREE.Vector3; update: (t: number) => void; roll?: (t: number) => number; bounds?: { x: [number, number]; y: [number, number] }; details?: [number, number, number, number, number, number][] }> = {
+type Builder = (k: Kit, sky: InvSky, p: Inv3DProps, v: LocVar) => BuildOut;
+/** Todos los escenarios base. Las variantes (locations.json) eligen uno de estos y le cambian paleta, luz, clima, ángulo y distribución. */
+export const BASES: Record<string, Builder> = {
   atc: buildAtc, desk: buildDesk, cockpit: buildCockpit, ocean: buildOcean, hangar: buildHangar, freighter: buildFreighter, bridge: buildBridge, seabed: buildSeabed, mine: buildMine, drillsite: buildDrillsite, ditching: buildDitching,
+  cabin: buildCabin, inflight: buildInflight, runway: buildRunway, terminal: buildTerminal, crashsite: buildCrashsite, tracon: buildTracon,
+  press: buildPress, crisis: buildCrisis,
+  engineroom: buildEngineroom, corridor: buildCorridor, liferaft: buildLiferaft, helo: buildHelo, port: buildPort, radioroom: buildRadioroom,
+  roadbridge: buildRoadbridge, rail: buildRail, dam: buildDam, plant: buildPlant, refinery: buildRefinery, mountain: buildMountain, cave: buildCave, forest: buildForest,
+  street: buildStreet, rubble: buildRubble, atrium: buildAtrium, highrise: buildHighrise, subway: buildSubway, hospital: buildHospital, citymap: buildCitymap, courtroom: buildCourtroom, newsroom: buildNewsroom,
 };
+export const INV_BASES = Object.keys(BASES);
 
-function build(p: Inv3DProps): Built {
+const plainVar = (base: string, sky: InvSky): LocVar => ({ id: base, base, sky, hue: 0, lit: 0, mood: "neutral", weather: "none", ang: 0, hgt: 0, lay: 0, seed: 0 });
+
+function build(p: Inv3DProps, v: LocVar): Built {
   const scene = new THREE.Scene(); scene.background = new THREE.Color(0x070b16); scene.fog = new THREE.Fog(0x070b16, 9, 22);
-  const k = new Kit(scene, hash(p.uid + p.set));
-  const sky = p.sky ?? "night";
-  const b = BUILDERS[p.set](k, sky, p);
-  const camera = new THREE.PerspectiveCamera(42, W / H, 0.1, 120);
-  return { scene, camera, base: { pos: b.pos, look: b.look }, views: makeViews(b.pos, b.look, b.details ?? []), update: b.update, roll: b.roll, bounds: b.bounds,
+  const k = new Kit(scene, hash(p.uid + v.id + v.seed));
+  const sky = p.sky ?? v.sky ?? "night";
+  const main = v.base === p.set;   // los efectos de la historia (nivel del agua, cápsula, amerizaje…) solo en el escenario principal
+  const pp: Inv3DProps = main ? p : { ...p, lost: undefined, level: undefined, air: undefined, breach: undefined, capsule: undefined, landing: undefined, rescue: undefined };
+  const b = (BASES[v.base] ?? BASES[p.set])(k, sky, pp, v);
+  const area = b.area ?? [b.look.clone(), new THREE.Vector3(16, 8, 16)];
+  const plain = v.hue === 0 && v.lit === 0 && v.mood === "neutral" && v.weather === "none";
+  const wx = plain ? () => undefined : applyVariant(k, v, area[0], area[1]);
+  // la variante gira la posición base de la cámara alrededor del punto de interés y cambia la altura
+  const pos = b.look.clone().add(b.pos.clone().sub(b.look).applyAxisAngle(new THREE.Vector3(0, 1, 0), (v.ang * Math.PI) / 180)); pos.y += v.hgt;
+  const camera = new THREE.PerspectiveCamera(42, W / H, 0.1, 160);
+  return { scene, camera, base: { pos, look: b.look }, views: makeViews(pos, b.look, b.details ?? []), update: (t: number) => { b.update(t); wx(t); }, roll: b.roll, bounds: b.bounds,
     dispose: () => { scene.traverse((o) => { const m = o as THREE.Mesh; if (m.geometry) m.geometry.dispose(); const mat = m.material as THREE.Material | THREE.Material[] | undefined; if (Array.isArray(mat)) mat.forEach((x) => x.dispose()); else mat?.dispose(); }); k.disposables.forEach((d) => d.dispose()); } };
 }
 
@@ -667,26 +557,28 @@ function poseIn(b: Built, view: View, cam: InvCam, lt: number, len: number, kk: 
   return { pos: p, look: look.clone().add(new THREE.Vector3(0, 0.05 * Math.sin(lt * 0.9), 0)) };
 }
 
-function placeCamera(b: Built, cam: InvCam, t: number, dur: number, shots?: InvShot[]) {
-  const c = b.camera;
+const FADE = 0.3;   // cambio de escenario dentro de una escena: fundido corto (el QA lo cuenta como cambio de composición, no como corte seco)
+const sameLoc = (a?: InvShot, b?: InvShot) => (a?.loc?.id ?? "") === (b?.loc?.id ?? "");
+const shotIndex = (shots: InvShot[], t: number) => { let i = 0; for (let j = 0; j < shots.length; j++) if (t >= shots[j].at) i = j; return i; };
+
+function cameraPose(b: Built, cam: InvCam, t: number, dur: number, shots: InvShot[] | undefined, force?: { i: number; lt: number }) {
   const viewOf = (k: number) => b.views[((k % b.views.length) + b.views.length) % b.views.length];
-  let pose: { pos: THREE.Vector3; look: THREE.Vector3 };
-  let prog = Math.min(1, t / Math.max(0.6, dur));   // avance dentro del plano (para el zoom lento)
-  if (shots && shots.length) {   // plan de planos calculado en Python (cutaway/engine/shots.py)
-    let i = 0; for (let j = 0; j < shots.length; j++) if (t >= shots[j].at) i = j;
-    const end = (j: number) => (j + 1 < shots.length ? shots[j + 1].at : dur);
-    const lt = t - shots[i].at, len = end(i) - shots[i].at;
-    pose = poseIn(b, viewOf(shots[i].k), cam, lt, len, shots[i].k);
-    prog = Math.min(1, lt / Math.max(0.6, len));
-    if (i > 0 && lt < 0.45) {   // cambio de plano = viaje rápido de cámara (no corte seco): 0,45 s con aceleración y frenada
-      const pl = end(i - 1) - shots[i - 1].at;
-      const prev = poseIn(b, viewOf(shots[i - 1].k), cam, pl, pl, shots[i - 1].k);
-      const x = lt / 0.45; const e = x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
-      pose = { pos: prev.pos.lerp(pose.pos, e), look: prev.look.lerp(pose.look, e) };
-    }
-  } else {
-    pose = poseIn(b, b.base, cam, t, dur, 0);
+  if (!shots || !shots.length) return { pose: poseIn(b, b.base, cam, t, dur, 0), prog: Math.min(1, t / Math.max(0.6, dur)) };
+  const end = (j: number) => (j + 1 < shots.length ? shots[j + 1].at : dur);
+  const i = force ? force.i : shotIndex(shots, t);
+  const lt = force ? force.lt : t - shots[i].at, len = end(i) - shots[i].at;
+  let pose = poseIn(b, viewOf(shots[i].k), cam, lt, len, shots[i].k);
+  if (!force && i > 0 && lt < 0.45 && sameLoc(shots[i - 1], shots[i])) {   // mismo escenario: viaje rápido de cámara (no corte seco)
+    const pl = end(i - 1) - shots[i - 1].at;
+    const prev = poseIn(b, viewOf(shots[i - 1].k), cam, pl, pl, shots[i - 1].k);
+    const x = lt / 0.45; const e = x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+    pose = { pos: prev.pos.lerp(pose.pos, e), look: prev.look.lerp(pose.look, e) };
   }
+  return { pose, prog: Math.min(1, lt / Math.max(0.6, len)) };
+}
+
+function applyCamera(b: Built, pose: { pos: THREE.Vector3; look: THREE.Vector3 }, prog: number, t: number) {
+  const c = b.camera;
   c.position.copy(pose.pos);
   c.position.y += 0.035 * Math.sin(t * 1.7); c.position.x += 0.03 * Math.sin(t * 1.1 + 0.6);   // cámara en mano
   if (b.bounds) { c.position.x = Math.min(b.bounds.x[1], Math.max(b.bounds.x[0], c.position.x)); c.position.y = Math.min(b.bounds.y[1], Math.max(b.bounds.y[0], c.position.y)); }
@@ -696,12 +588,21 @@ function placeCamera(b: Built, cam: InvCam, t: number, dur: number, shots?: InvS
   if (b.roll) c.rotateZ(b.roll(t));   // el barco se balancea: la cámara va a bordo
 }
 
-/** Decorado 3D a pantalla completa. Se dibuja de forma síncrona en cada fotograma (preserveDrawingBuffer para la captura). */
+/** Decorado 3D a pantalla completa. Una escena puede alternar varios escenarios (shots[].loc): se construyen una vez y en
+ *  cada fotograma solo se dibuja el activo; al cambiar de escenario hay un fundido de 0,3 s con un leve zoom. */
 export const Inv3D: React.FC<Inv3DProps> = (p) => {
   const ref = useRef<HTMLCanvasElement>(null);
+  const over = useRef<HTMLCanvasElement>(null);
   const rRef = useRef<THREE.WebGLRenderer | null>(null);
-  const built = useMemo(() => build(p), [p.set, p.sky, p.uid, p.alert, p.lost, p.air, p.breach, p.capsule, p.landing, p.rescue, p.dur, p.level?.[0], p.level?.[1]]);   // eslint-disable-line react-hooks/exhaustive-deps
-  useLayoutEffect(() => () => built.dispose(), [built]);
+  const locKey = (p.shots ?? []).map((s) => s.loc?.id ?? "").join("|");
+  const builts = useMemo(() => {
+    const m = new Map<string, Built>();
+    const locs = (p.shots ?? []).map((s) => s.loc).filter((x): x is LocVar => !!x);
+    if (!locs.length) m.set("", build(p, plainVar(p.set, p.sky ?? "night")));
+    for (const v of locs) if (!m.has(v.id)) m.set(v.id, build(p, v));
+    return m;
+  }, [p.set, p.sky, p.uid, p.alert, p.lost, p.air, p.breach, p.capsule, p.landing, p.rescue, p.dur, p.level?.[0], p.level?.[1], locKey]);   // eslint-disable-line react-hooks/exhaustive-deps
+  useLayoutEffect(() => () => builts.forEach((b) => b.dispose()), [builts]);
   useLayoutEffect(() => () => { rRef.current?.dispose(); rRef.current = null; }, []);
   useLayoutEffect(() => {
     if (!ref.current) return;
@@ -710,7 +611,28 @@ export const Inv3D: React.FC<Inv3DProps> = (p) => {
       r.setSize(W * Q, H * Q, false); r.setPixelRatio(1); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap;
       r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.15; rRef.current = r;
     }
-    built.update(p.t); placeCamera(built, p.cam ?? "push", p.t, p.dur, p.shots); rRef.current.render(built.scene, built.camera);
+    const r = rRef.current, cam = p.cam ?? "push", shots = p.shots;
+    const get = (s?: InvShot) => builts.get(s?.loc?.id ?? "") ?? builts.values().next().value!;
+    const i = shots && shots.length ? shotIndex(shots, p.t) : 0;
+    const cur = get(shots?.[i]);
+    const lt = shots && shots.length ? p.t - shots[i].at : p.t;
+    const fading = !!shots && i > 0 && lt < FADE && !sameLoc(shots[i - 1], shots[i]);
+    const ov = over.current;
+    if (fading && ov) {   // el plano anterior sigue su deriva, se copia encima y se funde
+      const prev = get(shots![i - 1]); const pl = shots![i].at - shots![i - 1].at;
+      prev.update(p.t); const pp = cameraPose(prev, cam, p.t, p.dur, shots, { i: i - 1, lt: pl + lt }); applyCamera(prev, pp.pose, Math.min(1, (pl + lt) / Math.max(0.6, pl)), p.t);
+      r.render(prev.scene, prev.camera);
+      const g = ov.getContext("2d")!; g.clearRect(0, 0, ov.width, ov.height); g.drawImage(ref.current, 0, 0);
+      const x = lt / FADE; ov.style.opacity = String(1 - x * x); ov.style.transform = `scale(${1 + 0.06 * x})`; ov.style.display = "block";
+    } else if (ov) ov.style.display = "none";
+    cur.update(p.t);
+    const cp = cameraPose(cur, cam, p.t, p.dur, shots); applyCamera(cur, cp.pose, cp.prog, p.t);
+    if (fading) cur.camera.fov += 6 * (1 - lt / FADE), cur.camera.updateProjectionMatrix();   // entra con un leve zoom hacia dentro
+    r.render(cur.scene, cur.camera);
   });
-  return <canvas ref={ref} width={W * Q} height={H * Q} style={{ position: "absolute", inset: 0, width: W, height: H, filter: p.dim ? `blur(${4 * p.dim}px) brightness(${1 - 0.5 * p.dim})` : undefined }} />;
+  const filt = p.dim ? `blur(${4 * p.dim}px) brightness(${1 - 0.5 * p.dim})` : undefined;
+  return <>
+    <canvas ref={ref} width={W * Q} height={H * Q} style={{ position: "absolute", inset: 0, width: W, height: H, filter: filt }} />
+    <canvas ref={over} width={W * Q} height={H * Q} style={{ position: "absolute", inset: 0, width: W, height: H, filter: filt, display: "none", transformOrigin: "50% 50%" }} />
+  </>;
 };

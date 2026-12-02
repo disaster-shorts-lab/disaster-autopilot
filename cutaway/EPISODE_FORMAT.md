@@ -491,3 +491,19 @@ Sacadas de un análisis de dos vídeos de la misma cuenta y la misma voz: 39 mil
    La promesa («One detail explains everything», «Only one thing kept them alive», «Investigators found it 30 years later») se oye en los
    primeros ~10 s; la escena `payoff` está entre las 2 últimas, lleva `reveal: true` y trae un dato nuevo (un claim que no salió antes).
    Entre medias, nada que adelante esa respuesta. Compatible con `ending_first`: se puede contar el desenlace (qué pasó) y guardar el porqué o el cómo.
+
+
+## Escenarios del 3D: catálogo y fondos que cambian (2-12-2026)
+Norma de Luis: «en los vídeos de avión siempre es la misma mesa, la misma pantalla… en los cambios de plano también debería cambiar el fondo».
+- **Catálogo**: `cutaway/engine/locations.py` (BASES). 52–68 escenarios por formato: AIRE, MAR, TIERRA, CIUDAD (más los comunes `desk`, `press`, `crisis`).
+  Cada escenario base tiene variantes `base-n` (paleta, luz, clima, ángulo de cámara y distribución `lay`). Hoja de contacto:
+  `python -m cutaway.engine.locsheet air|sea|land|city|<base>… --out out/locsheet` (render local, sin Actions).
+- **`visual.set`** puede ser cualquier escenario base de `spec.json → inv_sets` (p. ej. `cabin`, `inflight`, `runway`, `terminal`, `crashsite`, `tracon`,
+  `engineroom`, `corridor`, `liferaft`, `helo`, `port`, `radioroom`, `roadbridge`, `rail`, `dam`, `plant`, `refinery`, `mountain`, `cave`, `forest`,
+  `street`, `rubble`, `atrium`, `highrise`, `subway`, `hospital`, `citymap`, `courtroom`, `newsroom`, `press`, `crisis`).
+- **Automático**: `timeline.dress()` alterna en cada escena el escenario principal (planos pares) con escenarios relacionados con la historia
+  (planos impares; `related` en BASES), con fundido de 0,3 s al cambiar. Cada episodio usa su propia variante de cada escenario
+  (dos vídeos seguidos nunca repiten variante). El cielo de la escena (`sky`) manda sobre el de la variante.
+- **Control**: `run` y `review` bloquean si el vídeo tiene menos de 8 escenarios distintos o un escenario sin `loc` (`tests/test_locations.py`).
+- Opcional por escena: `"inserts": ["inflight", "cabin"]` fija qué escenarios se intercalan; `"inserts": []` no intercala ninguno.
+- Episodio: `"world": "air"|"sea"|"land"|"city"` fuerza el formato si no se deduce bien de los escenarios.

@@ -127,6 +127,8 @@ def run(ep: dict, tl: dict, props_path: Path, out: Path, render_dir: Path) -> di
     errors: list[str] = []
     from .shots import check_props   # norma de ritmo: composición nueva cada ≤2,2 s (bloquea)
     errors += check_props({"scenes": tl["scenes"]})
+    from .locations import check_props as check_locs   # ≥8 escenarios distintos por vídeo (bloquea)
+    errors += check_locs({"scenes": tl["scenes"]})
     warnings = check_numbers(ep)
     prev_head = None
     for s in ep["scenes"]:

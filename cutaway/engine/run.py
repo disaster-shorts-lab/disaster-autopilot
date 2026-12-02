@@ -184,6 +184,7 @@ def produce(ep_path: Path, out: Path, voice_mode: str = "auto", do_render: bool 
     log.log("photos", available=got, requested=need)
     if got < need:   # nunca publicar el marco de muestra: mejor fallar antes de gastar el render
         raise RuntimeError(f"faltan {need - got} foto(s) reales: revisa url/licencia en el episodio (run.log.jsonl: photo_error)")
+    ep.setdefault("_id", ep_path.stem)
     tl = timeline.build(ep, timed, FPS)
     log.log("timeline", method=method, duration_s=round(tl["duration_s"], 2), cuts=[round(c, 2) for c in tl["cuts_s"]])
 
@@ -194,7 +195,8 @@ def produce(ep_path: Path, out: Path, voice_mode: str = "auto", do_render: bool 
              "characters": {c["id"]: c for c in ep["characters"]}, "motionBlur": ep.get("motion_blur", True),
              "scenes": tl["scenes"], "watermark": ep.get("watermark"), "header": ep.get("header")}
     from .shots import check_props   # norma de ritmo (Luis, 2-12-2026): nunca renderizar un 3D con planos de más de 2,2 s
-    rhythm = check_props(props, FPS)
+    from .locations import check_props as check_locs   # norma de Luis (2-12-2026): el fondo también cambia, ≥8 escenarios por vídeo
+    rhythm = check_props(props, FPS) + check_locs(props)
     if rhythm:
         raise RuntimeError("ritmo: " + "; ".join(rhythm))
     props_path = out / "props.json"
