@@ -652,28 +652,47 @@ function makeViews(pos: THREE.Vector3, look: THREE.Vector3, details: [number, nu
   return seq.filter((x, i) => i === 0 || x !== seq[i - 1]);
 }
 
-function placeCamera(b: Built, cam: InvCam, t: number, dur: number, shots?: InvShot[]) {
-  const c = b.camera;
-  let view: View = b.base, lt = t, len = dur, kk = 0;
-  if (shots && shots.length) {   // plan de planos calculado en Python (cutaway/engine/shots.py)
-    let i = 0; for (let j = 0; j < shots.length; j++) if (t >= shots[j].at) i = j;
-    view = b.views[((shots[i].k % b.views.length) + b.views.length) % b.views.length];
-    kk = shots[i].k; lt = t - shots[i].at; len = (i + 1 < shots.length ? shots[i + 1].at : dur) - shots[i].at;
-  }
+/** Pose de cámara dentro de un plano: deriva continua y visible (nunca quieta: el QA mide ≥95 % de fotogramas con movimiento). */
+function poseIn(b: Built, view: View, cam: InvCam, lt: number, len: number, kk: number): { pos: THREE.Vector3; look: THREE.Vector3 } {
   const { pos, look } = view;
-  // entrada rápida (0,45 s) desde un poco más lejos y de lado, luego deriva lenta hacia el foco
-  const inK = Math.min(1, lt / 0.45); const inE = 1 - Math.pow(1 - inK, 3);
-  const drift = Math.min(1, lt / Math.max(0.5, len));
+  const d = Math.min(1, lt / Math.max(0.6, len));
   const dir = pos.clone().sub(look);
   const side = new THREE.Vector3(-dir.z, 0, dir.x).normalize();
-  const sgn = kk % 2 ? -1 : 1;   // la entrada alterna de lado en cada plano
-  const p0 = pos.clone().add(dir.clone().multiplyScalar(0.12 * (1 - inE))).add(side.clone().multiplyScalar(0.35 * sgn * (1 - inE)));
-  if (cam === "drift" || cam === "orbit") p0.add(side.multiplyScalar(0.25 * drift * sgn));
-  if (cam !== "still") p0.lerp(look, 0.08 * drift);
-  c.position.copy(p0);
-  c.position.y += 0.03 * Math.sin(t * 1.7); c.position.x += 0.02 * Math.sin(t * 1.1);   // cámara en mano, muy suave
+  const sgn = kk % 2 ? -1 : 1;   // la deriva alterna de lado en cada plano
+  const p = pos.clone();
+  const push = cam === "still" ? 0.04 : 0.16;
+  p.lerp(look, push * d);
+  p.add(side.multiplyScalar((cam === "push" ? 0.25 : 0.45) * sgn * (d - 0.5) * dir.length() * 0.12));
+  p.y += 0.12 * dir.length() * 0.05 * (d - 0.5) * (kk % 3 === 0 ? 1 : -1);
+  return { pos: p, look: look.clone().add(new THREE.Vector3(0, 0.05 * Math.sin(lt * 0.9), 0)) };
+}
+
+function placeCamera(b: Built, cam: InvCam, t: number, dur: number, shots?: InvShot[]) {
+  const c = b.camera;
+  const viewOf = (k: number) => b.views[((k % b.views.length) + b.views.length) % b.views.length];
+  let pose: { pos: THREE.Vector3; look: THREE.Vector3 };
+  let prog = Math.min(1, t / Math.max(0.6, dur));   // avance dentro del plano (para el zoom lento)
+  if (shots && shots.length) {   // plan de planos calculado en Python (cutaway/engine/shots.py)
+    let i = 0; for (let j = 0; j < shots.length; j++) if (t >= shots[j].at) i = j;
+    const end = (j: number) => (j + 1 < shots.length ? shots[j + 1].at : dur);
+    const lt = t - shots[i].at, len = end(i) - shots[i].at;
+    pose = poseIn(b, viewOf(shots[i].k), cam, lt, len, shots[i].k);
+    prog = Math.min(1, lt / Math.max(0.6, len));
+    if (i > 0 && lt < 0.45) {   // cambio de plano = viaje rápido de cámara (no corte seco): 0,45 s con aceleración y frenada
+      const pl = end(i - 1) - shots[i - 1].at;
+      const prev = poseIn(b, viewOf(shots[i - 1].k), cam, pl, pl, shots[i - 1].k);
+      const x = lt / 0.45; const e = x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+      pose = { pos: prev.pos.lerp(pose.pos, e), look: prev.look.lerp(pose.look, e) };
+    }
+  } else {
+    pose = poseIn(b, b.base, cam, t, dur, 0);
+  }
+  c.position.copy(pose.pos);
+  c.position.y += 0.035 * Math.sin(t * 1.7); c.position.x += 0.03 * Math.sin(t * 1.1 + 0.6);   // cámara en mano
   if (b.bounds) { c.position.x = Math.min(b.bounds.x[1], Math.max(b.bounds.x[0], c.position.x)); c.position.y = Math.min(b.bounds.y[1], Math.max(b.bounds.y[0], c.position.y)); }
-  c.lookAt(look);
+  c.lookAt(pose.look);
+  // zoom lento en cada plano: se nota aunque la cámara esté lejos (el QA no admite tramos quietos de más de 0,7 s)
+  c.fov = 44 - 6 * prog; c.updateProjectionMatrix();
   if (b.roll) c.rotateZ(b.roll(t));   // el barco se balancea: la cámara va a bordo
 }
 
@@ -693,5 +712,5 @@ export const Inv3D: React.FC<Inv3DProps> = (p) => {
     }
     built.update(p.t); placeCamera(built, p.cam ?? "push", p.t, p.dur, p.shots); rRef.current.render(built.scene, built.camera);
   });
-  return <canvas ref={ref} width={W * Q} height={H * Q} style={{ position: "absolute", inset: 0, width: W, height: H, filter: p.dim ? `blur(${8 * p.dim}px) brightness(${1 - 0.65 * p.dim})` : undefined }} />;
+  return <canvas ref={ref} width={W * Q} height={H * Q} style={{ position: "absolute", inset: 0, width: W, height: H, filter: p.dim ? `blur(${4 * p.dim}px) brightness(${1 - 0.5 * p.dim})` : undefined }} />;
 };

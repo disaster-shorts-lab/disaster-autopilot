@@ -43,7 +43,7 @@ const Transcript: React.FC<{ s: Extract<InvScreen, { type: "transcript" }>; lt: 
   const last = s.lines.length - 1; const full = s.lines[last]?.text ?? "";
   const n = Math.floor(clamp((lt - 0.35) / Math.max(0.8, full.length / 24)) * full.length);
   const enter = EASE.out(clamp(lt / 0.35));
-  return <div style={{ ...PANEL, background: "#f3efe4", borderRadius: 10, padding: "44px 48px", transform: `translateY(${(1 - enter) * 120}px) rotate(-2deg) scale(${1 + lt * 0.012})`, opacity: enter }}>
+  return <div style={{ ...PANEL, background: "#f3efe4", borderRadius: 10, padding: "44px 48px", transform: `translateY(${(1 - enter) * 120}px) rotate(-2deg) scale(${1 + lt * 0.035})`, opacity: enter }}>
     <div style={{ fontFamily: FONT, fontWeight: 800, letterSpacing: 3, fontSize: 30, color: "#555", borderBottom: "3px solid #222", paddingBottom: 14, marginBottom: 22 }}>{(s.title ?? "Transcript").toUpperCase()}</div>
     {s.lines.map((l, i) => {
       const isLast = i === last;
@@ -59,7 +59,7 @@ const Transcript: React.FC<{ s: Extract<InvScreen, { type: "transcript" }>; lt: 
 
 const News: React.FC<{ s: Extract<InvScreen, { type: "news" }>; lt: number }> = ({ s, lt }) => {
   const k = EASE.out(clamp(lt * 2.2));
-  return <div style={{ ...PANEL, background: "#ece5d3", padding: "36px 44px", color: "#1a1a1a", transform: `translateY(${(1 - k) * 1300}px) rotate(${-8 + k * 5}deg) scale(${1.04 + lt * 0.015})` }}>
+  return <div style={{ ...PANEL, background: "#ece5d3", padding: "36px 44px", color: "#1a1a1a", transform: `translateY(${(1 - k) * 1300}px) rotate(${-8 + k * 5}deg) scale(${1.04 + lt * 0.035})` }}>
     <div style={{ fontFamily: "Bitter, Georgia, serif", fontWeight: 900, textAlign: "center", fontSize: 58, borderBottom: "4px double #1a1a1a", paddingBottom: 8 }}>{s.paper ?? "The Evening Ledger"}</div>
     <div style={{ display: "flex", justifyContent: "space-between", fontFamily: FONT, fontWeight: 700, fontSize: 19, letterSpacing: 2, borderBottom: "2px solid #1a1a1a", padding: "8px 0", marginBottom: 20 }}>
       <span>{(s.date ?? "").toUpperCase()}</span><span>FINAL EDITION</span></div>
@@ -70,7 +70,7 @@ const News: React.FC<{ s: Extract<InvScreen, { type: "news" }>; lt: number }> = 
 
 const Report: React.FC<{ s: Extract<InvScreen, { type: "report" }>; lt: number }> = ({ s, lt }) => {
   const enter = EASE.out(clamp(lt / 0.35)); const hl = new Set(s.hl ?? []);
-  return <div style={{ ...PANEL, background: "#fbfbf8", padding: "40px 46px", transform: `translateY(${(1 - enter) * 100}px) rotate(1.5deg) scale(${1 + lt * 0.012})`, opacity: enter }}>
+  return <div style={{ ...PANEL, background: "#fbfbf8", padding: "40px 46px", transform: `translateY(${(1 - enter) * 100}px) rotate(1.5deg) scale(${1 + lt * 0.035})`, opacity: enter }}>
     <div style={{ display: "flex", alignItems: "center", gap: 18, borderBottom: "3px solid #1c2b4a", paddingBottom: 14, marginBottom: 22 }}>
       <div style={{ width: 70, height: 70, borderRadius: 35, background: "#1c2b4a", color: "#fff", fontFamily: FONT, fontWeight: 900, fontSize: 20, display: "flex", alignItems: "center", justifyContent: "center" }}>{s.agency.slice(0, 4)}</div>
       <div><div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 36, color: "#1c2b4a" }}>{s.agency.toUpperCase()}</div>
@@ -94,7 +94,7 @@ const ICON: Record<string, string> = {
 
 const FileCard: React.FC<{ s: Extract<InvScreen, { type: "file" }>; lt: number }> = ({ s, lt }) => {
   const enter = EASE.out(clamp(lt / 0.35)); const st = EASE.out(clamp((lt - 0.7) / 0.18));
-  return <div style={{ ...PANEL, background: "#f4f1ea", borderTop: "18px solid #c62828", padding: "32px 44px", transform: `translateY(${(1 - enter) * 120}px) rotate(-1.5deg) scale(${1 + lt * 0.012})`, opacity: enter }}>
+  return <div style={{ ...PANEL, background: "#f4f1ea", borderTop: "18px solid #c62828", padding: "32px 44px", transform: `translateY(${(1 - enter) * 120}px) rotate(-1.5deg) scale(${1 + lt * 0.035})`, opacity: enter }}>
     <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 40, color: "#c62828", marginBottom: 18 }}>{s.title.toUpperCase()}</div>
     <div style={{ display: "flex", gap: 30 }}>
       <div style={{ width: 300, height: 300, background: "linear-gradient(#3b4a5e,#6c7d93)", flex: "none", display: "flex", alignItems: "center", justifyContent: "center" }}>
