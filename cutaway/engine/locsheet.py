@@ -50,7 +50,8 @@ def main(argv=None) -> None:
     ap.add_argument("--out", default=str(ROOT / "out" / "locsheet"))
     a = ap.parse_args(argv)
     cat = L.catalog()
-    ids = [i for i, v in cat.items() if any(w == v["base"] or w == i or w in L.BASES[v["base"]]["fams"] for w in a.what)]
+    ap2 = a.what
+    ids = [i for i, v in cat.items() if i.endswith("-1") and any(w == v["base"] or w == i or w in L.BASES[v["base"]]["fams"] for w in ap2)]   # un fotograma por escenario (no por variante)
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     pp = out / "props.json"; pp.write_text(json.dumps(props_for(ids)))
     frames = ",".join(str(i * 30 + 20) for i in range(len(ids)))

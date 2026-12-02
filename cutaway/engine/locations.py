@@ -35,53 +35,63 @@ def _b(fams, related, skies=ALL_SKIES, weathers=OUT, emergency=True):
 COMMON = ("air", "sea", "land", "city")
 BASES: dict[str, dict] = {
     # --- comunes (cuentan para las cuatro familias)
-    "desk": _b(COMMON, ["press", "crisis"], weathers=IN),
-    "press": _b(COMMON, ["desk", "crisis"], weathers=["none", "none", "none", "smoke"], emergency=False),
-    "crisis": _b(COMMON, ["press", "desk"], weathers=IN),
+    "desk": _b(COMMON, ["boxlab", "hearing", "reconstruction", "press", "crisis"], weathers=IN),
+    "press": _b(COMMON, ["hotelbrief", "hearing", "familyroom", "desk", "crisis"], weathers=["none", "none", "none", "smoke"], emergency=False),
+    "crisis": _b(COMMON, ["opscenter", "dispatch", "press", "desk", "hearing"], weathers=IN),
     # --- AIRE
-    "cockpit": _b(["air"], ["inflight", "cabin", "atc", "tracon"], weathers=["none", "none", "smoke", "none"]),
-    "atc": _b(["air"], ["tracon", "runway", "inflight", "cockpit"], weathers=IN),
-    "tracon": _b(["air"], ["atc", "inflight", "cockpit", "crisis"], weathers=IN),
-    "cabin": _b(["air"], ["cockpit", "inflight", "terminal"], weathers=["none", "smoke", "none", "smoke"]),
-    "inflight": _b(["air"], ["cockpit", "cabin", "atc", "crashsite"], weathers=["none", "rain", "fog", "none"]),
-    "runway": _b(["air"], ["terminal", "atc", "inflight", "crashsite"]),
-    "terminal": _b(["air"], ["runway", "press", "cabin"], weathers=["none", "rain", "none", "snow"]),
-    "crashsite": _b(["air"], ["hangar", "inflight", "press", "runway"]),
-    "hangar": _b(["air"], ["crashsite", "desk", "press"], weathers=IN),
-    "ditching": _b(["air"], ["inflight", "cockpit", "cabin", "atc"], weathers=WATER),
+    "cockpit": _b(["air"], ["inflight", "cabin", "atc", "tracon", "galley", "cargohold", "threshold", "opscenter"], weathers=["none", "none", "smoke", "none"]),
+    "atc": _b(["air"], ["tracon", "towernight", "runway", "inflight", "cockpit", "radarsite", "threshold"], weathers=IN),
+    "tracon": _b(["air"], ["atc", "radarsite", "inflight", "cockpit", "opscenter", "towernight"], weathers=IN),
+    "cabin": _b(["air"], ["cockpit", "inflight", "galley", "cargohold", "evacuation", "terminal", "familyroom"], weathers=["none", "smoke", "none", "smoke"]),
+    "inflight": _b(["air"], ["cockpit", "cabin", "atc", "threshold", "crashsite", "searchheli", "oceandebris"], weathers=["none", "rain", "fog", "none"]),
+    "runway": _b(["air"], ["evacuation", "firestation", "apron", "towernight", "crashsite", "runwaycheck", "terminal"]),
+    "terminal": _b(["air"], ["checkin", "familyroom", "baggagehall", "jetway", "press", "security"], weathers=["none", "rain", "none", "snow"]),
+    "crashsite": _b(["air"], ["firestation", "hangar", "reconstruction", "boxlab", "press", "memorial", "hearing"]),
+    "hangar": _b(["air"], ["reconstruction", "boxlab", "enginebay", "crashsite", "hearing"], weathers=IN),
+    "ditching": _b(["air"], ["inflight", "cockpit", "cabin", "evacuation", "searchship", "familyroom", "press", "hotelbrief", "atc"], weathers=WATER),
     # --- MAR
-    "bridge": _b(["sea"], ["freighter", "radioroom", "engineroom", "ocean"], weathers=["none", "none", "smoke", "none"]),
-    "freighter": _b(["sea"], ["bridge", "ocean", "radioroom", "helo"], weathers=WATER),
-    "ocean": _b(["sea"], ["freighter", "liferaft", "helo", "seabed"], weathers=WATER),
-    "seabed": _b(["sea"], ["ocean", "freighter", "desk"], skies=["night"], weathers=["none", "none", "dust", "none"]),
-    "engineroom": _b(["sea"], ["corridor", "bridge", "radioroom"], weathers=IN),
-    "corridor": _b(["sea"], ["engineroom", "bridge", "liferaft"], weathers=["none", "smoke", "none", "none"]),
-    "liferaft": _b(["sea"], ["helo", "ocean", "radioroom", "port"], weathers=WATER),
+    "bridge": _b(["sea"], ["freighter", "radioroom", "engineroom", "lifeboatdeck", "corridor", "containerdeck", "ocean"], weathers=["none", "none", "smoke", "none"]),
+    "freighter": _b(["sea"], ["bridge", "ocean", "radioroom", "containerdeck", "trawlerstorm", "searchheli", "lighthouse"], weathers=WATER),
+    "ocean": _b(["sea"], ["freighter", "liferaft", "helo", "seabed", "sinkingstern", "rescueboat", "searchship"], weathers=WATER),
+    "seabed": _b(["sea"], ["diveboat", "rovroom", "ocean", "hearing", "desk"], skies=["night"], weathers=["none", "none", "dust", "none"]),
+    "engineroom": _b(["sea"], ["corridor", "bridge", "radioroom", "ferrydeck", "muster"], weathers=IN),
+    "corridor": _b(["sea"], ["engineroom", "shipcabin", "muster", "lifeboatdeck", "messhall"], weathers=["none", "smoke", "none", "none"]),
+    "liferaft": _b(["sea"], ["helo", "ocean", "rescueboat", "island", "beach", "cgstation"], weathers=WATER),
     "helo": _b(["sea", "land"], ["liferaft", "ocean", "port", "crisis"], weathers=WATER),
-    "port": _b(["sea"], ["freighter", "press", "liferaft", "helo"]),
-    "radioroom": _b(["sea"], ["bridge", "helo", "crisis", "port"], weathers=IN),
+    "port": _b(["sea"], ["harbormaster", "containerdeck", "tugrescue", "marina", "press", "drydock"]),
+    "radioroom": _b(["sea"], ["bridge", "cgstation", "harbormaster", "helo", "crisis"], weathers=IN),
     # --- TIERRA
-    "mine": _b(["land"], ["drillsite", "crisis", "press", "newsroom", "citymap", "hospital"], skies=["night"], weathers=["none", "dust", "none", "smoke"]),
-    "drillsite": _b(["land"], ["mine", "crisis", "press", "newsroom", "hospital", "citymap"]),
-    "roadbridge": _b(["land", "city"], ["street", "helo", "press", "citymap"]),
-    "rail": _b(["land"], ["crashsite", "press", "newsroom", "hospital", "citymap", "forest"]),
-    "dam": _b(["land"], ["plant", "roadbridge", "street", "helo", "newsroom", "citymap"]),
-    "plant": _b(["land"], ["refinery", "crisis", "press", "newsroom", "citymap", "hospital"], weathers=IN),
-    "refinery": _b(["land", "city"], ["plant", "street", "press", "hospital"]),
-    "mountain": _b(["land"], ["forest", "helo", "cave", "crisis", "newsroom", "hospital"], weathers=["none", "snow", "fog", "snow"]),
-    "cave": _b(["land"], ["forest", "crisis", "helo", "press", "newsroom", "hospital"], skies=["night"], weathers=["none", "none", "fog", "none"]),
-    "forest": _b(["land"], ["mountain", "helo", "crashsite", "crisis", "newsroom"]),
+    "mine": _b(["land"], ["collapsedmine", "minehead", "drillsite", "crisis", "newsroom", "hospital", "fieldhospital", "citymap"], skies=["night"], weathers=["none", "dust", "none", "smoke"]),
+    "drillsite": _b(["land"], ["mine", "minehead", "collapsedmine", "crisis", "press", "newsroom", "fieldhospital"]),
+    "roadbridge": _b(["land", "city"], ["riverrescue", "overpass", "street", "helo", "press", "citymap"]),
+    "rail": _b(["land"], ["traincab", "traincar", "levelcrossing", "signalbox", "trainstation", "fieldhospital", "press"]),
+    "dam": _b(["land"], ["floodvillage", "plant", "rooftopwait", "helo", "newsroom", "citymap"]),
+    "plant": _b(["land"], ["nuclearext", "reactorhall", "refinery", "crisis", "press", "newsroom"], weathers=IN),
+    "refinery": _b(["land", "city"], ["plant", "gasleak", "firestation", "hospital", "press", "newsroom"]),
+    "mountain": _b(["land"], ["basecamp", "crevasse", "avalanchevillage", "helo", "mountaincrash", "crisis"], weathers=["none", "snow", "fog", "snow"]),
+    "cave": _b(["land"], ["forest", "crisis", "helo", "press", "fieldhospital", "newsroom"], skies=["night"], weathers=["none", "none", "fog", "none"]),
+    "forest": _b(["land"], ["searchparty", "wildfire", "mountain", "helo", "junglecrash", "crisis"]),
     # --- CIUDAD
-    "street": _b(["city"], ["rubble", "highrise", "hospital", "newsroom"]),
-    "rubble": _b(["city"], ["street", "hospital", "crisis", "newsroom"]),
-    "atrium": _b(["city"], ["street", "hospital", "courtroom", "rubble"], weathers=IN),
-    "highrise": _b(["city"], ["street", "newsroom", "hospital", "helo"]),
-    "subway": _b(["city"], ["street", "hospital", "crisis", "newsroom"], weathers=["none", "smoke", "none", "smoke"]),
-    "hospital": _b(["city", "land", "sea"], ["street", "newsroom", "press", "rubble"], weathers=IN),
+    "street": _b(["city"], ["rubble", "highrise", "erbay", "dispatch", "newsroom", "sinkhole", "ladderrescue"]),
+    "rubble": _b(["city"], ["apartmentblock", "street", "erbay", "fieldhospital", "dispatch", "newsroom"]),
+    "atrium": _b(["city"], ["mallcollapse", "erbay", "hospital", "courtroom", "newsroom", "dispatch"], weathers=IN),
+    "highrise": _b(["city"], ["officefloor", "stairwell", "ladderrescue", "street", "skylinesmoke", "newsroom"]),
+    "subway": _b(["city"], ["tickethall", "street", "erbay", "dispatch", "newsroom", "hospital"], weathers=["none", "smoke", "none", "smoke"]),
+    "hospital": _b(["city", "land", "sea"], ["erbay", "fieldhospital", "newsroom", "press", "familyroom"], weathers=IN),
     "citymap": _b(["city", "land", "sea"], ["street", "crisis", "newsroom", "press"], weathers=["none"]),
-    "courtroom": _b(["city"], ["desk", "newsroom", "press", "street"], weathers=["none"], emergency=False),
-    "newsroom": _b(["city", "land", "sea"], ["street", "press", "courtroom", "crisis"], weathers=["none"], emergency=False),
+    "courtroom": _b(["city"], ["hearing", "newsroom", "press", "church", "street"], weathers=["none"], emergency=False),
+    "newsroom": _b(["city", "land", "sea"], ["press", "dispatch", "street", "courtroom", "skylinesmoke"], weathers=["none"], emergency=False),
 }
+
+
+# Escenarios desde datos (src/scenarios/*.json, ver InvCompose.ts): cada uno es un sitio distinto
+SCEN_DIR = ROOT / "cutaway" / "render" / "src" / "scenarios"
+_ENV_WX = {"room": IN, "outdoor": OUT, "sea": WATER, "void": ["none"]}
+for _f in sorted(SCEN_DIR.glob("*.json")):
+    for _s in json.loads(_f.read_text(encoding="utf-8")):
+        assert _s["id"] not in BASES, f"escenario repetido: {_s['id']}"
+        BASES[_s["id"]] = _b(_s["fams"], _s.get("related", []), weathers=_s.get("weathers") or _ENV_WX[_s["env"]["t"]])
+        BASES[_s["id"]]["name"] = _s.get("name", _s["id"])
 
 
 def bases_for(fam: str) -> list[str]:
@@ -90,15 +100,7 @@ def bases_for(fam: str) -> list[str]:
 
 def _nvar(base: str) -> int:
     """Variantes por escenario: 4, más las que hagan falta para llegar a 50 en su familia (sin contar los comunes)."""
-    n = 4
-    for fam in BASES[base]["fams"]:
-        own = [b for b in bases_for(fam) if len(BASES[b]["fams"]) == 1]
-        if not own or base not in own:
-            continue
-        shared = len(bases_for(fam)) - len(own)
-        need = 50 - shared * 4
-        n = max(n, -(-need // len(own)))
-    return n
+    return 4   # variantes de aspecto (luz, hora, clima); NO cuentan como escenarios
 
 
 HUE = [0, 22, -22, 40, -36, 12]
@@ -130,7 +132,8 @@ def catalog() -> dict[str, dict]:
 
 
 def counts() -> dict[str, int]:
-    return {f: sum(_nvar(b) for b in bases_for(f)) for f in FAMILIES if bases_for(f)}
+    """Escenarios DISTINTOS por formato (sitios, no variantes de color). Norma de Luis: ≥50."""
+    return {f: len(bases_for(f)) for f in FAMILIES}
 
 
 # ------------------------------------------------------------------ episodios
@@ -164,11 +167,12 @@ def world(scenes_sets: list[str]) -> str:
 def pool(main: str, fam: str, extra: list[str] | None = None, wide: bool = False) -> list[str]:
     """Escenarios que se pueden intercalar con `main`: solo los relacionados con la historia; con `wide`, también el
     resto de la familia (solo si el vídeo no llega a MIN_BACKGROUNDS con los relacionados)."""
-    rel = [b for b in (extra if extra is not None else BASES.get(main, {}).get("related", [])) if b in BASES and b != main]
+    rel = [b for b in (extra if extra is not None else BASES.get(main, {}).get("related", [])) if b in BASES and b != main and (extra is not None or fam in BASES[b]["fams"])]
     if extra is not None or not wide:
         return rel
-    rest = [b for b in bases_for(fam) if b not in rel and b != main and len(BASES[b]["fams"]) < 4]
-    return rel + rest
+    # faltan sitios: se añaden los relacionados de los relacionados (siguen siendo de la historia), nunca el resto al azar
+    more = [r2 for r in rel for r2 in BASES[r]["related"] if r2 in BASES and r2 != main and r2 not in rel and fam in BASES[r2]["fams"]]
+    return rel + list(dict.fromkeys(more))
 
 
 def plan_locs(shots: list[dict], main: str, candidates: list[str], counter: list[int]) -> None:
@@ -183,7 +187,7 @@ def plan_locs(shots: list[dict], main: str, candidates: list[str], counter: list
             counter[0] += 1
 
 
-MIN_BACKGROUNDS = 8      # norma de Luis (2-12-2026): fondos distintos por vídeo
+MIN_BACKGROUNDS = 10     # norma de Luis (2-12-2026): sitios distintos por vídeo
 MAX_SAME_RUN = 2         # planos seguidos en el mismo escenario dentro de una escena
 
 

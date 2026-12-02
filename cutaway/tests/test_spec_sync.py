@@ -61,6 +61,8 @@ def test_investigation_names_match_renderer():
     """Estilo investigación (1-12-2026): decorados, cámaras, cielos y pantallas de spec.json existen en Inv3D/InvScene."""
     inv3d = "\n".join(_src(f) for f in ("Inv3D.tsx", "InvAir.ts", "InvCommon.ts", "InvSea.ts", "InvLand.ts", "InvCity.ts")); scene = _src("InvScene.tsx"); types = _src("types.ts")
     builders = set(re.findall(r"^\s{2}([a-z]+): build[A-Z]", inv3d, re.M)) | set(re.findall(r"(\w+): build\w+", inv3d))
+    import json as _j
+    builders |= {sp["id"] for f in (SRC / "scenarios").glob("*.json") for sp in _j.loads(f.read_text(encoding="utf-8"))}   # escenarios desde datos
     assert set(SPEC["inv_sets"]) <= builders, set(SPEC["inv_sets"]) - builders
     for c in SPEC["inv_cams"]:
         assert f'"{c}"' in inv3d, c

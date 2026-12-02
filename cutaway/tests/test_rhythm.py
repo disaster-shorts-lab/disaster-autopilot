@@ -55,7 +55,10 @@ def test_renderer_obeys_the_plan_and_every_set_has_close_ups():
     inv3d = "\n".join((SRC / f).read_text(encoding="utf-8") for f in ("Inv3D.tsx", "InvAir.ts", "InvCommon.ts", "InvSea.ts", "InvLand.ts", "InvCity.ts"))
     assert "cameraPose(cur, cam, p.t, p.dur, shots)" in inv3d
     assert "shots={v.shots}" in (SRC / "InvScene.tsx").read_text(encoding="utf-8")
+    data = {sp["id"] for f in (SRC / "scenarios").glob("*.json") for sp in __import__("json").loads(f.read_text(encoding="utf-8"))}
     for s in SPEC["inv_sets"]:
+        if s in data:   # escenarios desde datos: sus detalles los comprueba test_locations
+            continue
         fn = "build" + "".join(x.capitalize() for x in s.split("_"))
         if s == "atc":
             fn = "buildAtc"

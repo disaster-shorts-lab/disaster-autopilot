@@ -11,6 +11,7 @@ import { buildCabin, buildInflight, buildRunway, buildTerminal, buildCrashsite, 
 import { buildPress, buildCrisis } from "./InvCommon";
 import { buildEngineroom, buildCorridor, buildLiferaft, buildHelo, buildPort, buildRadioroom } from "./InvSea";
 import { buildRoadbridge, buildRail, buildDam, buildPlant, buildRefinery, buildMountain, buildCave, buildForest } from "./InvLand";
+import { SPEC_BUILDERS } from "./InvCompose";
 import { buildStreet, buildRubble, buildAtrium, buildHighrise, buildSubway, buildHospital, buildCitymap, buildCourtroom, buildNewsroom } from "./InvCity";
 export type InvCam = "push" | "orbit" | "drift" | "still";
 export const INV_SETS: InvSet[] = ["atc", "desk", "cockpit", "ocean", "hangar", "freighter", "bridge", "seabed", "mine", "drillsite", "ditching"];
@@ -503,6 +504,7 @@ export const BASES: Record<string, Builder> = {
   engineroom: buildEngineroom, corridor: buildCorridor, liferaft: buildLiferaft, helo: buildHelo, port: buildPort, radioroom: buildRadioroom,
   roadbridge: buildRoadbridge, rail: buildRail, dam: buildDam, plant: buildPlant, refinery: buildRefinery, mountain: buildMountain, cave: buildCave, forest: buildForest,
   street: buildStreet, rubble: buildRubble, atrium: buildAtrium, highrise: buildHighrise, subway: buildSubway, hospital: buildHospital, citymap: buildCitymap, courtroom: buildCourtroom, newsroom: buildNewsroom,
+  ...SPEC_BUILDERS,   // escenarios desde datos: src/scenarios/*.json (InvCompose.ts)
 };
 export const INV_BASES = Object.keys(BASES);
 

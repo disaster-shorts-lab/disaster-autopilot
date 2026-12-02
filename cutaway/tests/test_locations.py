@@ -15,7 +15,10 @@ def test_every_base_has_a_renderer_and_vice_versa():
     inv3d = (SRC / "Inv3D.tsx").read_text(encoding="utf-8")
     block = inv3d[inv3d.index("export const BASES"):inv3d.index("export const INV_BASES")]
     ts = set(re.findall(r"(\w+): build\w+", block))
-    assert ts == set(L.BASES), (set(L.BASES) - ts, ts - set(L.BASES))
+    assert "...SPEC_BUILDERS" in block
+    data = {sp["id"] for f in (SRC / "scenarios").glob("*.json") for sp in json.loads(f.read_text(encoding="utf-8"))}
+    assert not ts & data, ts & data
+    assert ts | data == set(L.BASES), (set(L.BASES) - (ts | data), (ts | data) - set(L.BASES))
     spec = json.loads((ROOT / "cutaway" / "spec.json").read_text(encoding="utf-8"))
     assert set(spec["inv_sets"]) == set(L.BASES)
 
@@ -76,3 +79,19 @@ def test_renderer_switches_location_with_a_fade():
     assert "const FADE = 0.3" in inv3d and "sameLoc(shots[i - 1], shots[i])" in inv3d
     run = (ROOT / "cutaway" / "engine" / "run.py").read_text(encoding="utf-8")
     assert "check_locs(props)" in run
+
+
+def test_scenarios_are_distinct_places_with_valid_pieces():
+    """Norma de Luis (2-12-2026): 50 SITIOS distintos por formato, no colores cambiados."""
+    props = (SRC / "InvProps.ts").read_text(encoding="utf-8")
+    names = set(re.findall(r"^  (\w+): \(k, g, o\)", props, re.M))
+    for f in (SRC / "scenarios").glob("*.json"):
+        for sp in json.loads(f.read_text(encoding="utf-8")):
+            assert sp["env"]["t"] in ("room", "outdoor", "sea", "void"), sp["id"]
+            assert len(sp["cam"]) == 6 and len(sp["details"]) >= 2, sp["id"]
+            assert sp.get("items") or sp.get("people"), sp["id"]
+            for it in sp.get("items", []):
+                assert it[0] in names, (sp["id"], it[0])
+            for r in sp.get("related", []):
+                assert r in L.BASES, (sp["id"], r)
+    assert all(n >= 50 for n in L.counts().values()), L.counts()

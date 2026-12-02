@@ -69,7 +69,7 @@ vídeo por bueno, repasar la lista entera.
 | 3.er YouTube Short en 24 h por Buffer → «daily posting limit» (Fitzgerald) | contar antes de programar (sección Horario) |
 | Transcripciones o informes inventados | validador: el texto debe estar tal cual en una claim |
 | Guion sin protagonista / respuesta adelantada | validador: tres reglas de historia |
-| Siempre los mismos fondos en el 3D (misma mesa, misma pantalla, misma vista en todos los vídeos de avión) | Catálogo de 52–68 escenarios por formato (`locations.py`), el fondo cambia cada dos planos con escenarios de la historia, variante distinta en cada vídeo; `run`/`review` bloquean <8 escenarios por vídeo (`tests/test_locations.py`); hoja: `python -m cutaway.engine.locsheet air` |
+| Siempre los mismos fondos en el 3D (misma mesa, misma pantalla, misma vista en todos los vídeos de avión) y «50 escenarios» que eran 15 con colores cambiados | ≥50 SITIOS distintos por formato (`locations.counts()` cuenta escenarios base, no variantes): constructores a mano + escenarios en datos (`cutaway/render/tools/scen_*.py` → `src/scenarios/*.json`, piezas en `InvProps.ts`); el fondo cambia cada dos planos con sitios de la historia (lista `related`, filtrada por formato); `run`/`review` bloquean <10 sitios por vídeo; `tests/test_locations.py` exige ≥50 por formato; hoja: `python -m cutaway.engine.locsheet air` |
 
 ## Tres reglas de historia (norma de Luis, 1-12-2026; obligatorias desde el 2-12-2026, el validador las exige)
 1. **Primeros 5 s**: algo está pasando y hay riesgo (no un plano quieto con una pregunta).
