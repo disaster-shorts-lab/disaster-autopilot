@@ -241,7 +241,7 @@ PLAN_RULES_FROM = "2026-12-03"
 STORY_RULES_FROM = "2026-12-02"
 
 
-VIRAL_RULES_FROM = "2026-12-04"
+VIRAL_RULES_FROM = "2026-12-03"
 MAX_WORDS = 175   # ≈ 58–60 s con la voz actual (Ralston: 165 palabras = 56 s)
 
 
@@ -250,7 +250,7 @@ def _sentences(text: str) -> list[str]:
 
 
 def _viral_rules(ep: dict, errs: list[str]) -> None:
-    """Normas de viralidad (análisis de 19 vídeos, 3-12-2026), obligatorias desde el 4-12-2026:
+    """Normas de viralidad (análisis de 19 vídeos, 3-12-2026), obligatorias desde el 3-12-2026:
     a) TikTok decide en 1–2 s (todos los vídeos se abandonan a los 4–8 s): la primera frase es el desastre ocurriendo, ≤10 palabras
        y no es una pregunta (el gancho `question` ya no vale);
     b) casi nadie comenta (9 comentarios en 19 vídeos): la última frase del vídeo es una pregunta dicha en voz alta (sale en subtítulos);

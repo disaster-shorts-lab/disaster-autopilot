@@ -1,6 +1,6 @@
 """Normas de la ficha de publicación (episodes/releases/<id>.json) para buscar el viral — análisis de 19 vídeos, 3-12-2026.
 
-Obligatorias para los episodios desde VIRAL_RULES_FROM (4-12-2026). Las aplica mayday_publish antes de publicar y un test sobre
+Obligatorias para los episodios desde VIRAL_RULES_FROM (3-12-2026). Las aplica mayday_publish antes de publicar y un test sobre
 todas las fichas, así que una ficha que no las cumple no sale.
 
 1. Título de YouTube = suceso físico enorme + personas. Los 6 vídeos que pasaron de 1.000 vistas lo nombraban

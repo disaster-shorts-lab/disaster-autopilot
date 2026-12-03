@@ -406,7 +406,7 @@ Fuente preferente: YouTube Studio vía vidIQ conectado con la cuenta de Mayday A
   opinión o de dilema sobre el caso (¿qué habrías hecho?, ¿quién tuvo la culpa?), nunca sobre las víctimas de forma morbosa.
   Si el vídeo acaba en pregunta (gancho `question` o final abierto), que sea la misma.
 
-### Normas de viralidad (análisis de 19 vídeos, 3-12-2026; obligatorias desde el 4-12-2026 — validador y publicador las exigen)
+### Normas de viralidad (análisis de 19 vídeos, 3-12-2026; obligatorias desde el 3-12-2026 — validador y publicador las exigen)
 - **Primera frase = el desastre ocurriendo**, ≤10 palabras, nunca una pregunta (TikTok decide en 1–2 s; todos se abandonaban a los 4–8 s).
   El gancho `question` ya no vale; usar `ending_first`, `contradiction` o `stakes`.
 - **El vídeo acaba con la pregunta dicha en voz alta** (última frase de la última escena, ≤16 palabras) y la ficha lleva esa misma
