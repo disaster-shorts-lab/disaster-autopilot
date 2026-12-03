@@ -1,0 +1,20 @@
+{
+  "episode_id": "2026-12-03-british-airways-5390-01-en",
+  "mode": "now",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "post_id": "6b11be4a6a0df8c962b019d0"
+    },
+    "tiktok": {
+      "ok": true,
+      "post_id": "6b11be5d0f6dbd3205a9a094"
+    },
+    "youtube": {
+      "ok": true,
+      "post_id": "6b11be6eebe07c47ff15ef6e"
+    }
+  },
+  "due_at": null,
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1796324934/mayday/episodes/2026-12-03-british-airways-5390-01-en/aa6d87ac8e2345e444ce.mp4"
+}
