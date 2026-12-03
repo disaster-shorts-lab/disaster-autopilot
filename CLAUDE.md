@@ -85,6 +85,7 @@ vídeo por bueno, repasar la lista entera.
 | Render de Actions que suspende el QA de movimiento (Ralston: tramo quieto 1,47 s y 3 cortes secos) — Luis: «no debería fallar; antes de la producción asegúrate de que está todo en el motor» | `python -m cutaway.engine.preflight episodes/<id>.json`: proxy local del episodio entero + el mismo control de movimiento, dice segundo/escena/sitio de cada fallo; `launch_render.sh` no lanza sin pasarlo (`tests/test_preflight.py`) |
 | Render lanzado con un cambio hecho después de la última pasada de pruebas (Ralston: el job murió en «Pruebas del motor») | Lanzar renders solo con `scripts/dev/launch_render.sh episodes/<id>.json` (pasa pytest, exige todo commiteado y en main, y entonces lanza) |
 | `final.mp4` de 108 MB (acabado ink, Koepcke): GitHub rechaza >100 MB y el render falló al guardar | Mezcla con `-maxrate 8M` (`run.MAX_VIDEO_RATE`); QA bloquea >90 MB (`qa.MAX_FILE_MB`); `tests/test_preflight.py` |
+| Acabado «ink» (papel con líneas detrás) — Luis: «queda fatal» | validador: `look: ink` prohibido en episodios desde el 3-12-2026 (`tests/test_validate.py`) |
 | Transcripciones o informes inventados | validador: el texto debe estar tal cual en una claim |
 | Guion sin protagonista / respuesta adelantada | validador: tres reglas de historia |
 | Siempre los mismos fondos en el 3D (misma mesa, misma pantalla, misma vista en todos los vídeos de avión) y «50 escenarios» que eran 15 con colores cambiados | ≥50 SITIOS distintos por formato (`locations.counts()` cuenta escenarios base, no variantes): constructores a mano + escenarios en datos (`cutaway/render/tools/scen_*.py` → `src/scenarios/*.json`, piezas en `InvProps.ts`); el fondo cambia cada dos planos con sitios de la historia (lista `related`, filtrada por formato); `run`/`review` bloquean <10 sitios por vídeo; `tests/test_locations.py` exige ≥50 por formato; hoja: `python -m cutaway.engine.locsheet air` |
@@ -135,7 +136,7 @@ Objetivo: 2 vídeos/día al inicio, 3/día cuando el motor sea estable. Sin audi
   En la nube sin acceso a remotion.media: `REMOTION_BROWSER_EXECUTABLE=/usr/bin/google-chrome`. En infografía el control de movimiento
   da valores parecidos al Short de referencia (~40 % de fotogramas con movimiento local): es propio del estilo, no un fallo.
 - `.github/workflows/cutaway-render.yml` es solo manual (Run workflow con la ruta del episodio) y solo cuando Luis lo autoriza; salida en la rama `renders`, `cutaway_out/<id>/`.
-- Acabado opcional `"look": "ink"` (tinta y papel, ffmpeg tras el render) y silencio + golpe antes de cada `reveal` (30-11-2026; ver EPISODE_FORMAT.md).
+- ~~Acabado `"look": "ink"`~~ **prohibido desde el 3-12-2026 (Luis: queda fatal)**; se mantiene el silencio + golpe antes de cada `reveal` (30-11-2026; ver EPISODE_FORMAT.md).
 - Pruebas: `python -m pytest cutaway/tests -q` (validan todos los episodios y que spec.json y el renderizador coincidan).
 - Al añadir pose/vehículo/objeto/efecto: dibujarlo en `cutaway/render/src`, añadirlo a `spec.json` y a EPISODE_FORMAT.md.
 - Render ≈6 s por segundo de vídeo en 2 núcleos; un episodio de 60 s ≈ 10 min de Actions en total.

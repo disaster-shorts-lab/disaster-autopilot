@@ -8,7 +8,6 @@
  "music": "tension_v2",
  "captions": true,
  "title_card": false,
- "look": "ink",
  "hook": {
   "type": "stakes"
  },

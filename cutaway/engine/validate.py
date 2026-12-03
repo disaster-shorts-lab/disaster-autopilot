@@ -684,6 +684,9 @@ def validate(ep: dict) -> list[str]:
         errs.append("captions_style: chunk (bloques) o word (una palabra)")
     if ep.get("look", "clean") not in SPEC.get("looks", ["clean"]):
         errs.append(f"look: {' o '.join(SPEC.get('looks', ['clean']))}")
+    # Luis, 3-12-2026: «el efecto papel queda fatal» → prohibido el acabado ink en los episodios nuevos
+    if ep.get("look") == "ink" and str(ep.get("episode_id", ""))[:10] >= "2026-12-03":
+        errs.append("look: el acabado «ink» (papel con líneas) está prohibido desde el 3-12-2026 (Luis: queda fatal); usa clean")
     if ep.get("payoff_silence") not in (None, True, False):
         errs.append("payoff_silence: true o false")
     hd = ep.get("header")

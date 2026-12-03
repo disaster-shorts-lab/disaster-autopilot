@@ -56,3 +56,13 @@ def test_sources_must_be_https_and_claims_sourced():
 def test_dash_tokens_are_rejected():
     errs = _bad(lambda e: e["scenes"][2].update(narration="They entered the cave — after practice that day."))
     assert any("tokens sin letras" in x for x in errs)
+
+
+def test_ink_look_banned_for_new_episodes():
+    """Luis, 3-12-2026: el acabado de papel con líneas queda fatal."""
+    import json
+    from pathlib import Path
+    from cutaway.engine.validate import validate
+    ep = json.loads((Path(__file__).resolve().parents[2] / "episodes" / "2026-12-03-juliane-koepcke-01-en.json").read_text())
+    ep["look"] = "ink"
+    assert any("ink" in e for e in validate(ep))
