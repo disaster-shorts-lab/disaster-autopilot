@@ -241,6 +241,40 @@ PLAN_RULES_FROM = "2026-12-03"
 STORY_RULES_FROM = "2026-12-02"
 
 
+VIRAL_RULES_FROM = "2026-12-04"
+MAX_WORDS = 175   # ≈ 58–60 s con la voz actual (Ralston: 165 palabras = 56 s)
+
+
+def _sentences(text: str) -> list[str]:
+    return [x.strip() for x in re.split(r"(?<=[.!?])\s+", str(text).strip()) if x.strip()]
+
+
+def _viral_rules(ep: dict, errs: list[str]) -> None:
+    """Normas de viralidad (análisis de 19 vídeos, 3-12-2026), obligatorias desde el 4-12-2026:
+    a) TikTok decide en 1–2 s (todos los vídeos se abandonan a los 4–8 s): la primera frase es el desastre ocurriendo, ≤10 palabras
+       y no es una pregunta (el gancho `question` ya no vale);
+    b) casi nadie comenta (9 comentarios en 19 vídeos): la última frase del vídeo es una pregunta dicha en voz alta (sale en subtítulos);
+    c) duración 50–60 s: como mucho MAX_WORDS palabras de narración."""
+    if str(ep.get("episode_id", ""))[:10] < VIRAL_RULES_FROM:
+        return
+    sc = ep.get("scenes") or []
+    if not sc:
+        return
+    first = (_sentences(sc[0].get("narration", "")) or [""])[0]
+    if len(words(first)) > 10:
+        errs.append(f"viral a (TikTok, 1–2 s): la primera frase tiene {len(words(first))} palabras; máximo 10 y tiene que ser el desastre pasando")
+    if first.endswith("?") or (ep.get("hook") or {}).get("type") == "question":
+        errs.append("viral a: no empezar con una pregunta: la primera frase muestra el desastre ocurriendo")
+    last = (_sentences(sc[-1].get("narration", "")) or [""])[-1]
+    if not last.endswith("?"):
+        errs.append("viral b (comentarios): la última frase de la última escena debe ser una pregunta de opinión o dilema, dicha en voz alta")
+    elif len(words(last)) > 16:
+        errs.append("viral b: la pregunta final debe ser corta (≤16 palabras)")
+    total = sum(len(words(s.get("narration", ""))) for s in sc)
+    if total > MAX_WORDS:
+        errs.append(f"viral c (duración): {total} palabras de narración; máximo {MAX_WORDS} (≈60 s)")
+
+
 def _story_rules(ep: dict, errs: list[str]) -> None:
     """Tres reglas de historia (Luis, 1-12-2026, de un análisis de 39 mil vs 3 millones de vistas), obligatorias desde el 2-12-2026:
     1) en los primeros 5 s pasa algo con riesgo (no un plano quieto); 2) hay un protagonista con nombre y una meta, presentado en las
@@ -634,6 +668,7 @@ def validate(ep: dict) -> list[str]:
         errs.append("parts: como mucho 2 partes por caso (norma de 25-11-2026)")
     _hook(ep, errs)
     _story_rules(ep, errs)
+    _viral_rules(ep, errs)
     for i, sc in enumerate(ep["scenes"]):   # voz que actúa (acting.py)
         if "pause_before" in sc and not (isinstance(sc["pause_before"], (int, float)) and 0 <= sc["pause_before"] <= 0.8):
             errs.append(f"scenes[{i}].pause_before: segundos entre 0 y 0,8")

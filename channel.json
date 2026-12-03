@@ -5,15 +5,53 @@
   "language": "en",
   "label_kind": "INCIDENT",
   "accounts": {
-    "youtube": {"handle": "MaydayAtlasHQ", "buffer_names": ["mayday atlas", "maydayatlashq"]},
-    "tiktok": {"handle": "mayday.atlas", "buffer_names": ["mayday.atlas"]},
-    "instagram": {"handle": "mayday.atlas", "buffer_names": ["mayday.atlas"]}
+    "youtube": {
+      "handle": "MaydayAtlasHQ",
+      "buffer_names": [
+        "mayday atlas",
+        "maydayatlashq"
+      ]
+    },
+    "tiktok": {
+      "handle": "mayday.atlas",
+      "buffer_names": [
+        "mayday.atlas"
+      ]
+    },
+    "instagram": {
+      "handle": "mayday.atlas",
+      "buffer_names": [
+        "mayday.atlas"
+      ]
+    }
   },
   "hashtags": {
-    "youtube": ["#Shorts", "#Disaster"],
-    "tiktok": ["#DisasterStory", "#Survival", "#MaydayAtlas"],
-    "instagram": ["#DisasterHistory", "#SurvivalStory", "#MaydayAtlas"]
+    "youtube": [
+      "#Shorts",
+      "#Disaster"
+    ],
+    "tiktok": [
+      "#DisasterStory",
+      "#Survival",
+      "#MaydayAtlas"
+    ],
+    "instagram": [
+      "#DisasterHistory",
+      "#SurvivalStory",
+      "#MaydayAtlas"
+    ]
   },
   "visual_style": "flat ink illustrated documentary",
-  "story_cta": "Full story on Mayday Atlas"
+  "story_cta": "Full story on Mayday Atlas",
+  "hashtag_sets": {
+    "A": [
+      "#TrueStory",
+      "#MaydayAtlas"
+    ],
+    "B": [
+      "#DisasterStory",
+      "#Documentary"
+    ]
+  },
+  "hashtag_sets_note": "A/B desde el 4-12-2026: cada ficha lleva hashtag_set alternando; los fijos del conjunto + 1-3 del caso (cutaway/engine/release_rules.py)"
 }

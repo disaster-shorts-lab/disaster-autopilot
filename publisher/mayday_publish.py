@@ -21,6 +21,12 @@ import cloudinary_upload                                    # noqa: E402
 
 def load_release(path):
     r = json.loads(Path(path).read_text(encoding="utf-8"))
+    # Normas de viralidad de la ficha (3-12-2026): título suceso+personas, pregunta = la dicha al final, hashtags A/B alternos.
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from cutaway.engine.release_rules import check_file   # noqa: E402
+    errs = check_file(path)
+    if errs:
+        raise ValueError("la ficha no cumple las normas de publicación:\n- " + "\n- ".join(errs))
     for p in ("instagram", "tiktok", "youtube"):
         if not r.get(p, {}).get("text"):
             raise ValueError(f"falta el texto de {p}")

@@ -88,6 +88,12 @@ vídeo por bueno, repasar la lista entera.
 | Guion sin protagonista / respuesta adelantada | validador: tres reglas de historia |
 | Siempre los mismos fondos en el 3D (misma mesa, misma pantalla, misma vista en todos los vídeos de avión) y «50 escenarios» que eran 15 con colores cambiados | ≥50 SITIOS distintos por formato (`locations.counts()` cuenta escenarios base, no variantes): constructores a mano + escenarios en datos (`cutaway/render/tools/scen_*.py` → `src/scenarios/*.json`, piezas en `InvProps.ts`); el fondo cambia cada dos planos con sitios de la historia (lista `related`, filtrada por formato); `run`/`review` bloquean <10 sitios por vídeo; `tests/test_locations.py` exige ≥50 por formato; hoja: `python -m cutaway.engine.locsheet air` |
 
+## Normas de viralidad (Luis, 3-12-2026: «haz los cambios necesarios para que tengan la mayor probabilidad de hacerse virales»)
+Obligatorias desde el 4-12-2026; el validador (`_viral_rules`) y el publicador (`cutaway/engine/release_rules.py`) bloquean si no se cumplen.
+Primera frase ≤10 palabras con el desastre ocurriendo (no pregunta) · última frase = pregunta para comentarios dicha en voz alta e igual a
+`question` · narración ≤175 palabras · título de YouTube con suceso físico + personas (`yt_hook`), ≤70 caracteres, sin causa diminuta ·
+hashtags A/B alternos (`hashtag_set`). Detalle en EPISODE_FORMAT.md («Normas de viralidad»). Elegir casos con suceso físico enorme y gente dentro.
+
 ## Tres reglas de historia (norma de Luis, 1-12-2026; obligatorias desde el 2-12-2026, el validador las exige)
 1. **Primeros 5 s**: algo está pasando y hay riesgo (no un plano quieto con una pregunta).
 2. **Protagonista** con nombre y una meta (`protagonist`), presentado en las 2 primeras escenas y de vuelta en las 2 últimas; mejor alguien a quien apoyar.

@@ -405,6 +405,19 @@ Fuente preferente: YouTube Studio vía vidIQ conectado con la cuenta de Mayday A
   termina en «?»). Al publicar se añade «👇 <pregunta>» en YouTube, TikTok e Instagram, justo antes de los hashtags. Una pregunta de
   opinión o de dilema sobre el caso (¿qué habrías hecho?, ¿quién tuvo la culpa?), nunca sobre las víctimas de forma morbosa.
   Si el vídeo acaba en pregunta (gancho `question` o final abierto), que sea la misma.
+
+### Normas de viralidad (análisis de 19 vídeos, 3-12-2026; obligatorias desde el 4-12-2026 — validador y publicador las exigen)
+- **Primera frase = el desastre ocurriendo**, ≤10 palabras, nunca una pregunta (TikTok decide en 1–2 s; todos se abandonaban a los 4–8 s).
+  El gancho `question` ya no vale; usar `ending_first`, `contradiction` o `stakes`.
+- **El vídeo acaba con la pregunta dicha en voz alta** (última frase de la última escena, ≤16 palabras) y la ficha lleva esa misma
+  pregunta en `question` (9 comentarios en 19 vídeos: hay que pedirlos).
+- **Narración ≤175 palabras** (≈60 s).
+- **Título de YouTube** = suceso físico enorme + personas, ≤70 caracteres, sin la causa diminuta («tiny», «half-inch»…). La ficha lleva
+  `"yt_hook": {"event": "Lost Its Roof", "people": "A Passenger"}` y las dos piezas tienen que estar tal cual en el título.
+- **Hashtags A/B**: `"hashtag_set": "A"` o `"B"` (conjuntos fijos en `channel.json` → `hashtag_sets`), alternando con la ficha
+  anterior (las partes de un mismo caso llevan el mismo). Cada texto lleva los fijos de su conjunto + 1–3 del caso, y ninguno del otro.
+  Así, a las pocas semanas se puede comparar qué conjunto trae más vistas.
+- Comprobar una ficha: `python -m cutaway.engine.release_rules episodes/releases/<id>.json`.
 - **Caras con expresión** (personajes `style: "cartoon"`): actor `mood: neutral|fear|shock|pain|relief|determined`. Si no se indica,
   sale sola de su reacción (`emote`: alarm/question → shock, fear → fear, cold/hot/sad → pain, relief/idea → relief) o de su postura
   (struggle/hang/fall/tread/huddle → fear, cheer → relief, pull/push/dig/climb/carry → determined). Demo: `cutaway/tests/fixtures/demo_moods.json`.
