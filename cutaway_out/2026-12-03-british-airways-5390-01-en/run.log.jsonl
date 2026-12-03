@@ -1,0 +1,12 @@
+{"ts": "2026-12-03T17:42:50", "event": "episode_valid", "episode": "2026-12-03-british-airways-5390-01-en", "scenes": 11, "words": 172}
+{"ts": "2026-12-03T17:42:50", "event": "voice_models_available", "models": ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]}
+{"ts": "2026-12-03T17:43:06", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-03T17:43:07", "event": "voice_paced", "raw_s": 59.65, "tight_s": 59.65, "tempo": 1.04, "wps": 3.0}
+{"ts": "2026-12-03T17:43:16", "event": "subtitles_forced", "match": 1.0, "words": 172}
+{"ts": "2026-12-03T17:43:16", "event": "voice_acted", "duration_s": 56.5}
+{"ts": "2026-12-03T17:43:16", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-03T17:43:16", "event": "timeline", "method": "forced", "duration_s": 57.67, "cuts": [3.47, 10.97, 16.43, 22.57, 28.23, 30.17, 35.87, 39.0, 45.13, 52.9]}
+{"ts": "2026-12-03T17:43:17", "event": "sfx_done"}
+{"ts": "2026-12-03T17:43:17", "event": "payoff", "at": [45.13]}
+{"ts": "2026-12-03T17:48:27", "event": "render_done", "seconds": 309.5}
+{"ts": "2026-12-03T17:49:12", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 100.0, "local_moving_pct": 100.0, "dead_pct": 0.0, "longest_dead_s": 0.0, "moving_area_pct": 30.4, "composition_change_s": 1.13, "hard_cuts": 0}, "duration_s": 57.67, "lufs": -14.0, "size_mb": 20.6}

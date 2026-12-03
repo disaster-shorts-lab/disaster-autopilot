@@ -1,0 +1,183 @@
+{
+  "episode_id": "2026-12-03-british-airways-5390-01-en",
+  "title": "British Airways 5390 — the captain outside the plane",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 1.0,
+  "duration_s": 57.67,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 3.47
+    },
+    {
+      "id": "s2",
+      "start_s": 3.47,
+      "seconds": 7.5
+    },
+    {
+      "id": "s3",
+      "start_s": 10.97,
+      "seconds": 5.47
+    },
+    {
+      "id": "s4",
+      "start_s": 16.43,
+      "seconds": 6.13
+    },
+    {
+      "id": "s5",
+      "start_s": 22.57,
+      "seconds": 5.67
+    },
+    {
+      "id": "s6",
+      "start_s": 28.23,
+      "seconds": 1.93
+    },
+    {
+      "id": "s7",
+      "start_s": 30.17,
+      "seconds": 5.7
+    },
+    {
+      "id": "s8",
+      "start_s": 35.87,
+      "seconds": 3.13
+    },
+    {
+      "id": "s9",
+      "start_s": 39.0,
+      "seconds": 6.13
+    },
+    {
+      "id": "s10",
+      "start_s": 45.13,
+      "seconds": 7.77
+    },
+    {
+      "id": "s11",
+      "start_s": 52.9,
+      "seconds": 4.77
+    }
+  ],
+  "sources": [
+    {
+      "id": "wiki",
+      "title": "British Airways Flight 5390 — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/British_Airways_Flight_5390"
+    },
+    {
+      "id": "aaib",
+      "title": "AAIB Report 1/1992 — BAC One-Eleven G-BJRT, 10 June 1990",
+      "url": "https://www.gov.uk/aaib-reports/1-1992-bac-one-eleven-g-bjrt-10-june-1990"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "text": "About 13 minutes after takeoff, at about 17,300 feet over Didcot, the left (captain's side) windscreen of BA 5390 blew out (08:33 local time, 10 June 1990).",
+      "source_ids": [
+        "wiki",
+        "aaib"
+      ]
+    },
+    {
+      "id": "c2",
+      "text": "Captain Timothy Lancaster was forced headfirst out of the flight deck; his knees caught on the flight controls, his upper body was outside the aircraft, and the force tore off his shirt.",
+      "source_ids": [
+        "wiki",
+        "aaib"
+      ]
+    },
+    {
+      "id": "c3",
+      "text": "Flight attendant Nigel Ogden first grabbed the captain's belt and held on; Ogden suffered frostbite to his face and a dislocated shoulder.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c4",
+      "text": "British Airways Flight 5390, a BAC One-Eleven from Birmingham to Malaga on 10 June 1990, carried 87 people: 81 passengers and 6 crew.",
+      "source_ids": [
+        "wiki",
+        "aaib"
+      ]
+    },
+    {
+      "id": "c5",
+      "text": "When Ogden tired, chief steward John Heward and flight attendant Simon Rogers took over holding the captain.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c6",
+      "text": "The crew believed the captain was dead, but first officer Alastair Aitchison told them to keep holding on, fearing the body could damage the left wing, engine or horizontal stabiliser if released.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c7",
+      "text": "Aitchison made the emergency descent and initially struggled to hear air traffic control over the wind noise; he diverted to Southampton.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c8",
+      "text": "The windscreen had been installed 27 hours before the flight; 84 of its 90 bolts were 0.026 inches too small in diameter.",
+      "source_ids": [
+        "wiki",
+        "aaib"
+      ]
+    },
+    {
+      "id": "c9",
+      "text": "The aircraft landed at Southampton about 20 minutes after the windscreen failure.",
+      "source_ids": [
+        "wiki",
+        "aaib"
+      ]
+    },
+    {
+      "id": "c10",
+      "text": "Lancaster survived with frostbite, bruising, shock and fractures to his right arm, left thumb and right wrist, and returned to work in fewer than five months.",
+      "source_ids": [
+        "wiki"
+      ]
+    }
+  ],
+  "metadata": {
+    "youtube_title": "Captain Sucked Out of the Window at 17,000 Feet, Crew Held On",
+    "hashtags": [
+      "#BritishAirways5390",
+      "#Aviation",
+      "#TrueStory"
+    ]
+  },
+  "synthetic_media": true,
+  "cover_s": 1.4,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 100.0,
+      "local_moving_pct": 100.0,
+      "dead_pct": 0.0,
+      "longest_dead_s": 0.0,
+      "moving_area_pct": 30.4,
+      "composition_change_s": 1.13,
+      "hard_cuts": 0
+    },
+    "duration_s": 57.67,
+    "lufs": -14.0,
+    "size_mb": 20.6
+  }
+}
