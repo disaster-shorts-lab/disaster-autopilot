@@ -1,0 +1,20 @@
+{
+  "episode_id": "2026-12-03-juliane-koepcke-01-en",
+  "mode": "now",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "post_id": "6b117ab20486f6e453fac8e9"
+    },
+    "tiktok": {
+      "ok": true,
+      "post_id": "6b117abdb513ce2087251a99"
+    },
+    "youtube": {
+      "ok": true,
+      "post_id": "6b117ac8856820aba05f757d"
+    }
+  },
+  "due_at": null,
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1796307631/mayday/episodes/2026-12-03-juliane-koepcke-01-en/f6b5e1b7e28504eda2df.mp4"
+}
