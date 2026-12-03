@@ -185,7 +185,7 @@ export function beacon(k: Kit, color: number, x: number, y: number, z: number) {
   return (t: number, ph = 0) => { l.intensity = Math.max(0, Math.sin(t * 9 + ph)) * 4; };
 }
 
-export function airliner(k: Kit) {
+export function airliner(k: Kit, rear = false) {   // rear: BAC One-Eleven (motores en la cola, cola en T)
   const g = new THREE.Group();
   const white = M(0xeef1f5), grey = M(0x8f99a6), blue = M(0x2a4b8d);
   const body = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 7.2, 16), white); body.rotation.z = Math.PI / 2; body.castShadow = true; g.add(body);
@@ -196,10 +196,11 @@ export function airliner(k: Kit) {
   const cock = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.12, 0.6), M(0x1d2735)); cock.position.set(3.75, 0.2, 0); g.add(cock);
   for (const sz of [-1, 1]) {
     const w = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.08, 4.2), white); w.position.set(0.2, -0.2, sz * 2.3); w.rotation.y = sz * -0.35; w.castShadow = true; g.add(w);
-    const eng = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.22, 0.9, 12), grey); eng.rotation.z = Math.PI / 2; eng.position.set(0.7, -0.5, sz * 1.5); g.add(eng);
-    const st = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.05, 1.4), white); st.position.set(-3.9, 0.1, sz * 0.8); st.rotation.y = sz * -0.4; g.add(st);
+    const eng = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.22, 0.9, 12), grey); eng.rotation.z = Math.PI / 2;
+    eng.position.set(rear ? -2.7 : 0.7, rear ? 0.25 : -0.5, sz * (rear ? 0.72 : 1.5)); g.add(eng);
+    const st = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.05, 1.4), white); st.position.set(rear ? -4.05 : -3.9, rear ? 1.55 : 0.1, sz * 0.8); st.rotation.y = sz * -0.4; g.add(st);
   }
-  const fin = new THREE.Mesh(new THREE.BoxGeometry(1.0, 1.4, 0.08), blue); fin.position.set(-3.8, 0.9, 0); fin.rotation.z = 0.45; g.add(fin);
+  const fin = new THREE.Mesh(new THREE.BoxGeometry(1.0, rear ? 1.6 : 1.4, 0.08), blue); fin.position.set(-3.8, rear ? 0.95 : 0.9, 0); fin.rotation.z = 0.45; g.add(fin);
   g.traverse((o) => { const m = (o as THREE.Mesh).material as THREE.Material | undefined; if (m) m.userData.keep = true; });   // la librea no cambia con la variante
   return k.add(g);
 }

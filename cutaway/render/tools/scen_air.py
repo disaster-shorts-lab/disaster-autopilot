@@ -1,5 +1,5 @@
 """Escenarios de la familia AIRE (2-12-2026). Uso: python tools/scen_air.py → src/scenarios/air.json"""
-from scen_lib import I, P, HV, FF, Family
+from scen_lib import I, P, HV, FF, Family, MED, FF
 
 F = Family("air"); add = F.add
 
@@ -147,6 +147,82 @@ add("runwaycheck", "Inspección de la pista de noche", dict(t="outdoor", ground=
 add("wheelwell", "Tren de aterrizaje de cerca", dict(t="outdoor", ground="#2e3036"),
     [I("airliner", 0, 2.9, -2.5, 0.2, 2.4), I("cyl", 0.8, 0, -1, r=0.12, h=2.4, c="#9aa0a6"), I("cyl", 0.5, 0.45, -1, 1.57, r=0.45, h=0.35, c="#111111"), I("cyl", 1.1, 0.45, -1, 1.57, r=0.45, h=0.35, c="#111111"), I("runway", 0, 0, 10, len=40, w=10)],
     [P(-1.2, 0.4, 0.6, **HV)], [3, 1.0, 5, 0.6, 1.0, -1], [[1.6, 0.6, 0.6, 0.8, 0.5, -1], [-0.2, 1.8, 1.6, -1.2, 1.4, 0.4], [3, 0.3, 2, 0, 2.4, -2]], ["runway", "apron", "maintenance"])
+
+# —— BA 5390 (3-12-2026): el parabrisas del capitán revienta a 17.300 ft; el capitán sale medio cuerpo fuera ——
+PI = 3.1416
+PILOT = dict(shirt="#f2f2f2", pants="#1d2a44", headset=True, hair="#3a2a1a")
+CAPT = dict(shirt="#e8d8c8", pants="#1d2a44", hair="#5a4030")          # la camisa se la arrancó el viento: casi piel
+CREW = dict(shirt="#1d2a44", pants="#1d2a44", hair="#2a1a12")          # tripulantes de cabina (Ogden, Heward, Rogers)
+SKYV = dict(t="void", bg="#86b6e2", amb=0.95, fog=[30, 160])
+
+
+def CKPT(blown=True, d=9.0):
+    """Cabina de un One-Eleven vista desde dentro: suelo, laterales, techo, panel, la banda de ventanas con el cielo pasando detrás."""
+    it = [I("box", 0, -0.02, d / 2 - 1.5, w=3.2, h=0.04, d=d, c="#3a3e46"), I("box", 1.6, 1.2, d / 2 - 1.5, w=0.1, h=2.4, d=d, c="#c8ccd2"),
+          I("box", 0, 2.4, d / 2 - 1.5, w=3.2, h=0.1, d=d, c="#b8bcc4"), I("box", 0, 0.5, -1.35, w=2.8, h=1.0, d=0.5, c="#2a2e36"),
+          I("box", 0, 2.2, -1.55, w=3.2, h=0.4, d=0.2, c="#c8ccd2"), I("box", 0, 1.8, -4.5, w=12, h=4, d=0.05, c="#8fbfe8"),
+          I("clouds", 0, 0.4, -4.2, n=10, w=40, h=1.0, d=0.4, speed=8), I("streaks", 0, 1.6, -2.4, n=40, w=6, h=1.0, d=1.0, speed=12),
+          I("box", 0, 1.5, -1.52, w=0.1, h=0.9, d=0.1, c="#2a2e36"),
+          I("windowframe", -0.65, 1.5, -1.52, w=1.05, h=0.8, glass=not blown), I("windowframe", 0.65, 1.5, -1.52, w=1.05, h=0.8, glass=True),
+          I("screen", -0.62, 0.75, -1.08, 0, 0.28, kind="alert" if blown else "chart"), I("screen", 0.62, 0.75, -1.08, 0, 0.28, kind="radar"),
+          I("chair", -0.62, 0, -0.2, PI, 1.1, c="#3a4a6a"), I("chair", 0.62, 0, -0.2, PI, 1.1, c="#3a4a6a"),
+          I("box", -0.62, 0.75, -0.9, w=0.07, h=0.6, d=0.07, c="#1a1a1a"), I("box", -0.62, 1.05, -0.88, w=0.36, h=0.16, d=0.05, c="#1a1a1a"),
+          I("box", 0.62, 0.75, -0.9, w=0.07, h=0.6, d=0.07, c="#1a1a1a"), I("box", 0.62, 1.05, -0.88, w=0.36, h=0.16, d=0.05, c="#1a1a1a"),
+          ]
+    it += [I("spot", -0.3, 2.3, 0.6, i=28, dist=8, angle=0.9, tx=-0.4, ty=-1.0, tz=-2.0), I("lamp", 0.0, 2.33, -0.6)]
+    if blown:
+        it += [I("glassburst", -0.65, 1.5, -1.55, PI, n=30, period=2.0, **{"from": 0.15}), I("papers", -0.3, 1.25, -0.9, n=6, w=1.0)]
+    return it
+
+
+CKENV = dict(t="void", bg="#7fb0dc", amb=0.9, fog=[12, 60])   # cabina en corte: sin pared izquierda, la cámara mira desde fuera
+OUT_CAPT = P(-0.62, -0.7, 0, pose="sprawl", mood="pain", y=1.35, **CAPT)     # pies dentro, el resto sale por la ventana (hacia -z)
+CKB = dict(x=[-4.5, 1.4], y=[0.4, 2.6])
+F.add("cockpitblow", "Cabina: el parabrisas del capitán revienta y él sale despedido", CKENV, CKPT(True),
+    [OUT_CAPT, P(0.62, -0.2, PI, pose="sit", mood="fear", **PILOT)], [-3.0, 1.75, -0.3, -0.4, 1.45, -1.5],
+    [[-2.0, 1.6, -1.0, -0.65, 1.5, -2.0], [-2.6, 1.6, 1.0, 0.6, 1.4, -0.3], [-3.8, 2.4, 1.5, 0, 1.3, -0.8]], ["holdlegs", "noseout", "copilotfly"], bounds=CKB, pull=1.0)
+F.add("holdlegs", "Nigel Ogden agarra al capitán por el cinturón", CKENV, CKPT(True),
+    [OUT_CAPT, P(-0.6, 0.15, PI, pose="brace", mood="resolve", **CREW), P(0.62, -0.2, PI, pose="sit", mood="fear", **PILOT)], [-2.8, 1.6, 1.4, -0.6, 1.35, -0.4],
+    [[-1.9, 1.45, 0.6, -0.62, 1.35, -0.3], [-2.6, 1.9, -0.4, -0.62, 1.5, -1.6], [-2.2, 1.75, 1.2, -0.6, 1.7, 0.15]], ["cockpitblow", "crewchain", "noseout"], bounds=CKB, pull=1.0)
+F.add("crewchain", "Tres tripulantes sujetan al capitán por turnos", CKENV, CKPT(True),
+    [OUT_CAPT, P(-0.62, 0.15, PI, pose="brace", mood="resolve", **dict(CREW, hair="#6a4a2a")), P(-0.45, 0.95, PI, pose="brace", mood="resolve", **dict(CREW, shirt="#f2f2f2")),
+     P(0.55, 0.9, -0.6, pose="slump", mood="pain", **CREW), P(0.62, -0.2, PI, pose="sit", mood="fear", **PILOT)], [-3.6, 1.9, 2.2, -0.3, 1.2, 0.0],
+    [[-2.2, 1.5, 2.4, 0.55, 1.2, 0.9], [-2.4, 1.7, 1.6, -0.55, 1.3, 0.4], [-2.6, 1.9, -0.6, -0.62, 1.5, -1.5]], ["holdlegs", "copilotfly"], bounds=CKB, pull=1.0)
+F.add("copilotfly", "El copiloto Aitchison vuela con el viento entrando", CKENV, CKPT(True),
+    [OUT_CAPT, P(-0.6, 0.15, PI, pose="brace", mood="resolve", **CREW), P(0.62, -0.2, PI, pose="sit", mood="resolve", **PILOT)], [-2.8, 1.7, 1.2, 0.62, 1.5, -0.6],
+    [[-1.6, 1.75, 0.6, 0.62, 1.75, -0.2], [-1.8, 1.6, 0.2, 0.62, 0.9, -1.08], [-3.0, 1.9, 0.2, -0.62, 1.55, -1.6]], ["crewchain", "descent5390", "cockpitblow"], bounds=CKB, pull=1.0)
+F.add("capback", "El capitán vuelve a la cabina meses después", dict(CKENV, bg="#101318"), CKPT(False),
+    [P(-0.62, -0.2, PI, pose="sit", mood="relief", **dict(PILOT, hair="#5a4030")), P(0.62, -0.2, PI, pose="sit", mood="calm", **PILOT)], [-2.6, 1.7, 0.8, -0.3, 1.4, -0.8],
+    [[-1.5, 1.75, -0.9, -0.62, 1.7, -0.2], [-2.2, 1.9, -0.6, -0.62, 1.55, -1.5], [-2.8, 1.7, 1.6, 0, 1.1, -1.1]], ["landed5390", "ogdenclose"], bounds=CKB, pull=1.0)
+NOSE = [I("airliner", 0, 0, 0, 0, 5, rear=True), I("glassburst", 19.0, 2.05, -0.75, -1.5708, 1.6, n=34, period=2.0, **{"from": 0.1}), I("spot", 24, 9, -6, i=60, dist=30, angle=0.5, tx=-7, ty=-7, tz=6), I("clouds", 0, -9, 0, n=18, w=90, h=4, d=50, speed=14), I("streaks", 10, 2, -1, n=60, w=24, h=6, d=6, speed=40)]
+OUTSIDE = P(18.6, -0.6, 1.5708, pose="sprawl", mood="pain", y=2.1, **CAPT)
+F.add("noseout", "Fuera del avión: el capitán doblado sobre el morro", SKYV, NOSE, [OUTSIDE], [20.5, 3.9, -5.2, 17.4, 2.4, -0.6],
+    [[18.8, 3.2, -3.2, 17.2, 2.5, -0.6], [17.4, 5.6, -2.6, 17.2, 2.4, -0.6], [24, 3.0, -6, 15, 2.0, 0]], ["cockpitblow", "wingrisk", "holdlegs"], pull=1.0)
+F.add("wingrisk", "Si lo sueltan, el cuerpo golpea el ala o el motor", SKYV, NOSE, [OUTSIDE], [20.2, 4.6, -2.6, 6, 0.8, -3],
+    [[0, 8, -20, -10, 1, 0], [22, 8, -16, 15, 2, -1], [-6, 12, -28, 6, 0, 0]], ["noseout", "copilotfly"], pull=1.0)
+F.add("climbout5390", "El One-Eleven sube sobre Inglaterra", dict(t="outdoor", ground="#5e7d3c", fog=[40, 220]),
+    [I("airliner", 0, 14, 0, 0, 3, rear=True, rz=0.12), I("clouds", 0, 26, 30, n=16, w=120, h=4, d=60, speed=10), I("house", -20, 0, -30, n=1), I("runway", 30, 0, 20, len=90, w=8)],
+    [], [-30, 16, -45, 2, 14, 0], [[12, 17, -22, 9, 14.5, 0], [-24, 14, -20, -4, 14.5, 0], [0, 28, -44, 0, 8, 0]], ["descent5390", "cockpitblow"], pull=1.0)
+F.add("descent5390", "Descenso de emergencia hacia Southampton", dict(t="outdoor", ground="#587a3a", fog=[40, 200]),
+    [I("airliner", 0, 10, 0, 0, 3, rear=True, rz=-0.14), I("clouds", 0, 22, 30, n=14, w=120, h=4, d=60, speed=16), I("runway", 0, 0, -40, 1.5708, len=120, w=10),
+     I("streaks", 0, 10, 0, n=40, w=30, h=4, d=4, speed=40)],
+    [], [22, 14, -26, 2, 9.5, 0], [[16, 12, -18, 9, 10.8, -0.5], [-26, 14, -22, 0, 8, -10], [0, 30, -40, 0, 0, -40]], ["copilotfly", "landed5390"], pull=1.0)
+F.add("boltsbench", "Los 90 tornillos: 84 demasiado finos", dict(t="room", w=10, d=8, h=5, bg="#07090e", floor="#4a4e54", wall="#2a2e36", amb=0.5),
+    [I("table", 0, 0, -1, w=2.0, d=1.1, c="#5a5e64"), I("boltstray", 0, 1.0, -1.05), I("windowframe", 0.75, 1.35, -1.45, 0, 1, w=0.95, h=0.55, glass=True),
+     I("spot", 0, 4, -1, i=45, tx=0, ty=-4, tz=0), I("fuselage", -2.5, 0, -3.5, 0.3, 0.8)],
+    [P(-1.1, -1.7, 0.5, pose="hold", mood="calm", **HV)], [0.35, 1.75, 0.3, 0, 1.0, -1.05],
+    [[0.15, 1.35, -0.45, -0.1, 1.03, -1.0], [0.5, 1.5, -0.2, 0.75, 1.35, -1.45], [-0.3, 2.0, 0.5, -1.1, 1.7, -1.7]], ["maintenance", "noseout"], pull=1.0)
+F.add("landed5390", "Ya en tierra: ambulancias junto al One-Eleven", dict(t="outdoor", ground="#5e7d3c", fog=[30, 160]),
+    [I("runway", 0, 0, 20, len=80, w=10), I("airliner", 0, 1.6, -2, 0.25, 3, rear=True), I("firetruck", 6, 0, 3, -0.6), I("ambulance", -5, 0, 4, 0.5),
+     I("stretcher", 2, 0, 4, 0.3, patient=True), I("beacon", -5, 2.4, 4)],
+    [P(1.2, 4.6, 0.4, **MED), P(2.9, 3.4, -0.6, **MED), P(4.5, 5, -0.3, **FF), P(-0.6, 5.2, 0.3, **CREW)], [18, 10, 26, 0, 2, -1],
+    [[8, 3, 13, 2, 1, 4], [-6, 3.5, 15, -5, 1.2, 4], [22, 9, 10, 0, 3, -2]], ["descent5390", "capback", "ogdenclose"], pull=1.0)
+F.add("ogdenclose", "Nigel Ogden, el auxiliar que no le soltó", dict(t="room", w=4, d=6, h=2.4, bg="#0c0e12", floor="#3a3e46", wall="#b8bcc4", amb=0.6, ceil=True),
+    [I("box", 0, 1.2, -1.2, w=3, h=2.4, d=0.1, c="#a8acb4"), I("locker", -1.2, 0, -1.0), I("locker", 1.2, 0, -1.0), I("lamp", 0, 2.3, 0.3)],
+    [P(0, -0.4, 0, pose="stand", mood="resolve", **CREW)], [0.6, 1.7, 2.6, 0, 1.55, -0.4],
+    [[0.25, 1.8, 1.2, 0, 1.75, -0.4], [0.7, 1.6, 1.8, 0, 1.4, -0.4], [-0.4, 1.9, 1.6, 0, 1.75, -0.4]], ["landed5390", "capback", "holdlegs"], pull=1.0)
+
+
 
 if __name__ == "__main__":
     F.save()

@@ -3,7 +3,7 @@
 // Luis: «el personaje está muy mal hecho» → todo plano con gente usa este cuerpo.
 import * as THREE from "three";
 
-export type Pose = "stand" | "sit" | "trapped" | "pull" | "crouch" | "walk" | "rappel" | "film" | "point" | "lie" | "carve" | "cheer" | "hold" | "slump";
+export type Pose = "stand" | "sit" | "trapped" | "pull" | "crouch" | "walk" | "rappel" | "film" | "point" | "lie" | "carve" | "cheer" | "hold" | "slump" | "sprawl" | "brace";
 export type Mood = "calm" | "fear" | "pain" | "resolve" | "relief";
 export interface FigOpts {
   shirt: number; pants?: number; skin?: number; hair?: number; pose?: Pose; mood?: Mood; face?: boolean;
@@ -41,9 +41,15 @@ function applyPose(L: Limbs, pose: Pose, t: number, seed: number, trapped = fals
     case "cheer": set(L.lSh, -2.8, 0, 0.3); set(L.rSh, -2.8, 0, -0.3); set(L.lEl, -0.2 * s(0, 5)); set(L.rEl, -0.2 * s(1, 5)); break;
     case "hold": set(L.lSh, -1.0, 0, 0.3); set(L.rSh, -1.0, 0, -0.3); set(L.lEl, -1.0); set(L.rEl, -1.0); break;
     case "slump": L.root.position.y = -0.42; set(L.lHip, -1.5); set(L.rHip, -1.5); set(L.lKn, 1.5); set(L.rKn, 1.5); set(L.spine, 0.45 + 0.03 * s(0, 1.2)); set(L.neck, 0.4); break;
+    case "sprawl":   // BA 5390: tronco fuera del avión, tumbado hacia atrás sobre el techo; brazos arrastrados por el viento
+      L.root.rotation.x = -1.35; set(L.spine, 0.12); set(L.neck, 0.25 + 0.05 * s(0, 9));
+      set(L.lSh, -2.9 + 0.25 * s(0, 11), 0, 0.35 + 0.15 * s(1, 13)); set(L.rSh, -2.9 + 0.25 * s(2, 12), 0, -0.35 - 0.15 * s(3, 10)); set(L.lEl, -0.3 * s(4, 9)); set(L.rEl, -0.3 * s(5, 8)); break;
+    case "brace":   // sujetando algo hacia delante con los dos brazos, echado hacia atrás y rodillas dobladas
+      L.root.position.y = -0.18; set(L.spine, -0.32 + 0.04 * s(0, 5)); set(L.lHip, -0.6); set(L.rHip, -0.35); set(L.lKn, 0.9); set(L.rKn, 0.5);
+      set(L.lSh, -1.45 + 0.08 * s(1, 6), 0, 0.15); set(L.rSh, -1.45 + 0.08 * s(2, 6), 0, -0.15); set(L.lEl, -0.25); set(L.rEl, -0.25); set(L.neck, 0.15); break;
     default: break;
   }
-  if (pose !== "lie") L.root.rotation.x = 0;
+  if (pose !== "lie" && pose !== "sprawl") L.root.rotation.x = 0;
   if (pose === "trapped" || pose === "pull" || trapped) { L.rSh.rotation.set(-2.58 + 0.03 * s(3, 3), 0, 0.21); L.rEl.rotation.set(0, 0, 0); }
 }
 

@@ -77,7 +77,7 @@ BASES: dict[str, dict] = {
     "atrium": _b(["city"], ["mallcollapse", "erbay", "hospital", "courtroom", "newsroom", "dispatch"], weathers=IN),
     "highrise": _b(["city"], ["officefloor", "stairwell", "ladderrescue", "street", "skylinesmoke", "newsroom"]),
     "subway": _b(["city"], ["tickethall", "street", "erbay", "dispatch", "newsroom", "hospital"], weathers=["none", "smoke", "none", "smoke"]),
-    "hospital": _b(["city", "land", "sea"], ["erbay", "fieldhospital", "newsroom", "press", "familyroom"], weathers=IN),
+    "hospital": _b(["city", "land", "sea", "air"], ["erbay", "fieldhospital", "newsroom", "press", "familyroom"], weathers=IN),
     "citymap": _b(["city", "land", "sea"], ["street", "crisis", "newsroom", "press"], weathers=["none"]),
     "courtroom": _b(["city"], ["hearing", "newsroom", "press", "church", "street"], weathers=["none"], emergency=False),
     "newsroom": _b(["city", "land", "sea"], ["press", "dispatch", "street", "courtroom", "skylinesmoke"], weathers=["none"], emergency=False),

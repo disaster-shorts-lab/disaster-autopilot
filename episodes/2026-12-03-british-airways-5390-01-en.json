@@ -1,0 +1,673 @@
+{
+ "episode_id": "2026-12-03-british-airways-5390-01-en",
+ "title": "British Airways 5390 — the captain outside the plane",
+ "style": "investigation",
+ "part": 1,
+ "parts": 1,
+ "pillar": "air",
+ "world": "air",
+ "music": "tension_v2",
+ "captions": true,
+ "hook": {
+  "type": "stakes"
+ },
+ "protagonist": {
+  "name": "Nigel Ogden",
+  "goal": "hold on to the captain until the plane lands"
+ },
+ "promise": {
+  "line": "Nobody knows if the man outside is still alive.",
+  "payoff": "s10"
+ },
+ "characters": [],
+ "sources": [
+  {
+   "id": "wiki",
+   "title": "British Airways Flight 5390 — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/British_Airways_Flight_5390"
+  },
+  {
+   "id": "aaib",
+   "title": "AAIB Report 1/1992 — BAC One-Eleven G-BJRT, 10 June 1990",
+   "url": "https://www.gov.uk/aaib-reports/1-1992-bac-one-eleven-g-bjrt-10-june-1990"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "text": "About 13 minutes after takeoff, at about 17,300 feet over Didcot, the left (captain's side) windscreen of BA 5390 blew out (08:33 local time, 10 June 1990).",
+   "source_ids": [
+    "wiki",
+    "aaib"
+   ]
+  },
+  {
+   "id": "c2",
+   "text": "Captain Timothy Lancaster was forced headfirst out of the flight deck; his knees caught on the flight controls, his upper body was outside the aircraft, and the force tore off his shirt.",
+   "source_ids": [
+    "wiki",
+    "aaib"
+   ]
+  },
+  {
+   "id": "c3",
+   "text": "Flight attendant Nigel Ogden first grabbed the captain's belt and held on; Ogden suffered frostbite to his face and a dislocated shoulder.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c4",
+   "text": "British Airways Flight 5390, a BAC One-Eleven from Birmingham to Malaga on 10 June 1990, carried 87 people: 81 passengers and 6 crew.",
+   "source_ids": [
+    "wiki",
+    "aaib"
+   ]
+  },
+  {
+   "id": "c5",
+   "text": "When Ogden tired, chief steward John Heward and flight attendant Simon Rogers took over holding the captain.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c6",
+   "text": "The crew believed the captain was dead, but first officer Alastair Aitchison told them to keep holding on, fearing the body could damage the left wing, engine or horizontal stabiliser if released.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c7",
+   "text": "Aitchison made the emergency descent and initially struggled to hear air traffic control over the wind noise; he diverted to Southampton.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c8",
+   "text": "The windscreen had been installed 27 hours before the flight; 84 of its 90 bolts were 0.026 inches too small in diameter.",
+   "source_ids": [
+    "wiki",
+    "aaib"
+   ]
+  },
+  {
+   "id": "c9",
+   "text": "The aircraft landed at Southampton about 20 minutes after the windscreen failure.",
+   "source_ids": [
+    "wiki",
+    "aaib"
+   ]
+  },
+  {
+   "id": "c10",
+   "text": "Lancaster survived with frostbite, bruising, shock and fractures to his right arm, left thumb and right wrist, and returned to work in fewer than five months.",
+   "source_ids": [
+    "wiki"
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "A cockpit window blows out at seventeen thousand feet.",
+   "claim_ids": [
+    "c1"
+   ],
+   "visual": {
+    "kind": "inv",
+    "set": "cockpitblow",
+    "sky": "day",
+    "cam": "push",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "Window",
+      "hi": "gone",
+      "date": {
+       "big": "8:33 AM",
+       "small": "Jun 10, 1990"
+      },
+      "flash": true
+     },
+     {
+      "on": "seventeen",
+      "head": "17,000",
+      "hi": "feet"
+     }
+    ],
+    "plan": [
+     {
+      "set": "cockpitblow",
+      "view": "wide"
+     },
+     {
+      "on": "blows out",
+      "set": "noseout",
+      "view": "d2"
+     },
+     {
+      "on": "seventeen",
+      "set": "climbout5390",
+      "view": "d1"
+     }
+    ],
+    "alert": true
+   },
+   "pace": "fast"
+  },
+  {
+   "id": "s2",
+   "narration": "Captain Tim Lancaster is sucked out headfirst. Steward Nigel Ogden grabs his belt. Nobody knows if the man outside is still alive.",
+   "claim_ids": [
+    "c2",
+    "c3"
+   ],
+   "visual": {
+    "kind": "inv",
+    "set": "noseout",
+    "sky": "day",
+    "cam": "orbit",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "Sucked",
+      "hi": "out"
+     },
+     {
+      "on": "steward",
+      "head": "Nigel Ogden",
+      "hi": "grabs him",
+      "hi_tone": "yellow"
+     },
+     {
+      "on": "nobody knows",
+      "head": "Still",
+      "hi": "alive?"
+     }
+    ],
+    "plan": [
+     {
+      "set": "noseout",
+      "view": "d0"
+     },
+     {
+      "on": "sucked out",
+      "set": "noseout",
+      "view": "d1"
+     },
+     {
+      "on": "steward",
+      "set": "holdlegs",
+      "view": "wide"
+     },
+     {
+      "on": "grabs his",
+      "set": "holdlegs",
+      "view": "d0"
+     },
+     {
+      "on": "nobody knows",
+      "set": "noseout",
+      "view": "d2"
+     },
+     {
+      "on": "outside is",
+      "set": "noseout",
+      "view": "d0"
+     }
+    ]
+   },
+   "pace": "fast"
+  },
+  {
+   "id": "s3",
+   "narration": "British Airways Flight fifty three ninety. June nineteen ninety. Eighty seven people aboard.",
+   "claim_ids": [
+    "c4"
+   ],
+   "visual": {
+    "kind": "inv",
+    "set": "climbout5390",
+    "sky": "day",
+    "cam": "push",
+    "transition": "fade",
+    "beats": [
+     {
+      "head": "Flight",
+      "hi": "5390"
+     },
+     {
+      "on": "eighty seven",
+      "head": "87",
+      "hi": "aboard"
+     }
+    ],
+    "plan": [
+     {
+      "set": "climbout5390",
+      "view": "wide"
+     },
+     {
+      "on": "june",
+      "set": "cabin",
+      "view": "wide"
+     },
+     {
+      "on": "eighty seven",
+      "set": "climbout5390",
+      "view": "d0"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "His knees catch on the controls. The wind tears off his shirt. He's folded over the outside of the plane.",
+   "claim_ids": [
+    "c2"
+   ],
+   "visual": {
+    "kind": "inv",
+    "set": "cockpitblow",
+    "sky": "day",
+    "cam": "orbit",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "Knees",
+      "hi": "caught"
+     },
+     {
+      "on": "the wind",
+      "head": "Shirt",
+      "hi": "torn off"
+     },
+     {
+      "on": "folded",
+      "head": "Outside",
+      "hi": "the plane"
+     }
+    ],
+    "plan": [
+     {
+      "set": "cockpitblow",
+      "view": "d2"
+     },
+     {
+      "on": "controls",
+      "set": "holdlegs",
+      "view": "d1"
+     },
+     {
+      "on": "the wind",
+      "set": "noseout",
+      "view": "d0"
+     },
+     {
+      "on": "his shirt",
+      "set": "noseout",
+      "view": "d1"
+     },
+     {
+      "on": "folded",
+      "set": "cockpitblow",
+      "view": "wide"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "Nigel's arms freeze. He gets frostbite and a dislocated shoulder. Two crewmates take over the grip.",
+   "claim_ids": [
+    "c3",
+    "c5"
+   ],
+   "visual": {
+    "kind": "inv",
+    "set": "holdlegs",
+    "sky": "day",
+    "cam": "push",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "Arms",
+      "hi": "freezing"
+     },
+     {
+      "on": "frostbite",
+      "head": "Frostbite",
+      "hi": "+ shoulder"
+     },
+     {
+      "on": "two crewmates",
+      "head": "Two more",
+      "hi": "take over",
+      "hi_tone": "yellow"
+     }
+    ],
+    "plan": [
+     {
+      "set": "holdlegs",
+      "view": "d0"
+     },
+     {
+      "on": "frostbite",
+      "set": "ogdenclose",
+      "view": "wide"
+     },
+     {
+      "on": "two crewmates",
+      "set": "crewchain",
+      "view": "wide"
+     },
+     {
+      "on": "the grip",
+      "set": "crewchain",
+      "view": "d1"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "The crew is sure he's already dead.",
+   "claim_ids": [
+    "c6"
+   ],
+   "visual": {
+    "kind": "inv",
+    "set": "crewchain",
+    "sky": "day",
+    "cam": "push",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "They think",
+      "hi": "he's dead"
+     }
+    ],
+    "plan": [
+     {
+      "set": "crewchain",
+      "view": "d0"
+     },
+     {
+      "on": "already",
+      "set": "noseout",
+      "view": "d1"
+     }
+    ],
+    "alert": true
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "But co-pilot Alastair Aitchison says hold on. Let go, and the body could hit the wing or an engine.",
+   "claim_ids": [
+    "c6"
+   ],
+   "visual": {
+    "kind": "inv",
+    "set": "copilotfly",
+    "sky": "day",
+    "cam": "push",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "Hold",
+      "hi": "on",
+      "hi_tone": "yellow"
+     },
+     {
+      "on": "let go",
+      "head": "Let go",
+      "hi": "= disaster"
+     },
+     {
+      "on": "the wing",
+      "head": "Wing or",
+      "hi": "engine"
+     }
+    ],
+    "plan": [
+     {
+      "set": "copilotfly",
+      "view": "wide"
+     },
+     {
+      "on": "says hold",
+      "set": "crewchain",
+      "view": "d0"
+     },
+     {
+      "on": "let go",
+      "set": "wingrisk",
+      "view": "wide"
+     },
+     {
+      "on": "the wing",
+      "set": "noseout",
+      "view": "d2"
+     },
+     {
+      "on": "an engine",
+      "set": "wingrisk",
+      "view": "d0"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "He can barely hear the radio over the wind, and dives for Southampton.",
+   "claim_ids": [
+    "c7"
+   ],
+   "visual": {
+    "kind": "inv",
+    "set": "copilotfly",
+    "sky": "day",
+    "cam": "push",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "Radio",
+      "hi": "drowned out"
+     },
+     {
+      "on": "dives",
+      "head": "Dive to",
+      "hi": "Southampton"
+     }
+    ],
+    "plan": [
+     {
+      "set": "copilotfly",
+      "view": "d1"
+     },
+     {
+      "on": "over the wind",
+      "set": "copilotfly",
+      "view": "d2"
+     },
+     {
+      "on": "dives",
+      "set": "descent5390",
+      "view": "wide"
+     }
+    ]
+   },
+   "pace": "fast"
+  },
+  {
+   "id": "s9",
+   "narration": "The cause? Eighty four of the ninety bolts were too thin, fitted twenty seven hours earlier.",
+   "claim_ids": [
+    "c8"
+   ],
+   "visual": {
+    "kind": "inv",
+    "set": "boltsbench",
+    "sky": "day",
+    "cam": "push",
+    "transition": "fade",
+    "beats": [
+     {
+      "head": "84 of 90",
+      "hi": "bolts"
+     },
+     {
+      "on": "too thin",
+      "head": "Too",
+      "hi": "thin"
+     },
+     {
+      "on": "fitted",
+      "head": "27 hours",
+      "hi": "earlier"
+     }
+    ],
+    "plan": [
+     {
+      "set": "maintenance",
+      "view": "wide"
+     },
+     {
+      "on": "eighty four",
+      "set": "boltsbench",
+      "view": "d0"
+     },
+     {
+      "on": "too thin",
+      "set": "boltsbench",
+      "view": "d1"
+     },
+     {
+      "on": "fitted",
+      "set": "maintenance",
+      "view": "d0"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s10",
+   "narration": "Twenty minutes later, they land. The captain is alive, with frostbite and broken bones. Five months later, he flies again.",
+   "claim_ids": [
+    "c9",
+    "c10"
+   ],
+   "visual": {
+    "kind": "inv",
+    "set": "landed5390",
+    "sky": "day",
+    "cam": "orbit",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "20 minutes",
+      "hi": "later"
+     },
+     {
+      "on": "the captain",
+      "head": "He's",
+      "hi": "alive",
+      "hi_tone": "yellow"
+     },
+     {
+      "on": "five months",
+      "head": "Flying",
+      "hi": "again",
+      "hi_tone": "yellow"
+     }
+    ],
+    "plan": [
+     {
+      "set": "descent5390",
+      "view": "d0"
+     },
+     {
+      "on": "they land",
+      "set": "landed5390",
+      "view": "wide"
+     },
+     {
+      "on": "the captain",
+      "set": "landed5390",
+      "view": "d0"
+     },
+     {
+      "on": "frostbite",
+      "set": "hospital",
+      "view": "wide"
+     },
+     {
+      "on": "five months",
+      "set": "capback",
+      "view": "wide"
+     },
+     {
+      "on": "flies again",
+      "set": "capback",
+      "view": "d0"
+     }
+    ]
+   },
+   "reveal": true
+  },
+  {
+   "id": "s11",
+   "narration": "Nigel Ogden never let go. Would you have held on to a man you thought was dead?",
+   "claim_ids": [
+    "c3"
+   ],
+   "visual": {
+    "kind": "inv",
+    "set": "ogdenclose",
+    "sky": "day",
+    "cam": "push",
+    "transition": "fade",
+    "beats": [
+     {
+      "head": "Never",
+      "hi": "let go",
+      "hi_tone": "yellow"
+     },
+     {
+      "on": "would you",
+      "head": "Would",
+      "hi": "you?"
+     }
+    ],
+    "plan": [
+     {
+      "set": "ogdenclose",
+      "view": "d0"
+     },
+     {
+      "on": "let go",
+      "set": "holdlegs",
+      "view": "d1"
+     },
+     {
+      "on": "would you",
+      "set": "ogdenclose",
+      "view": "wide"
+     }
+    ]
+   }
+  }
+ ],
+ "metadata": {
+  "youtube_title": "Captain Sucked Out of the Window at 17,000 Feet, Crew Held On",
+  "hashtags": [
+   "#BritishAirways5390",
+   "#Aviation",
+   "#TrueStory"
+  ]
+ }
+}

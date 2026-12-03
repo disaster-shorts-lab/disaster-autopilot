@@ -91,7 +91,7 @@ export const PROPS: Record<string, P> = {
   fueltruck: (k, g, o) => { const L = 4.2; const t = cy(g, 0.7, 0.7, L * 0.7, o.c ?? 0xe8e8e2, -L * 0.12, 1.2, 0, 16); t.rotation.z = Math.PI / 2; bx(g, L * 0.25, 1.0, 1.2, 0x1f4fa8, L * 0.38, 0.95, 0); wheels(g, L, 1.2, 0.25); },
   stairtruck: (k, g, o) => { bx(g, 2.4, 0.7, 1.2, o.c ?? 0xf2f2f2, 0, 0.55, 0); const s = new THREE.Group(); g.add(s); s.position.set(-0.4, 0.9, 0); s.rotation.z = -0.6; for (let i = 0; i < 9; i++) bx(s, 0.3, 0.06, 0.9, 0x8a8a8a, i * 0.3, i * 0.02, 0); bx(s, 2.8, 0.05, 0.05, 0xd9a21a, 1.3, 0.8, 0.45); wheels(g, 2.4, 1.2, 0.2); },
   // ---------------------------------------------------------------- aviones y helicópteros
-  airliner: (k, g, o) => { const a = airliner(k); k.s.remove(a); g.add(a); if (o.broken) { a.children.forEach((c, i) => { if (i > 8 && k.r() < 0.4) c.visible = false; }); a.rotation.z = 0.1; } },
+  airliner: (k, g, o) => { const a = airliner(k, !!o.rear); k.s.remove(a); g.add(a); if (o.broken) { a.children.forEach((c, i) => { if (i > 8 && k.r() < 0.4) c.visible = false; }); a.rotation.z = 0.1; } },
   smallplane: (k, g, o) => { const c = o.c ?? 0xf2f2f2; const b = mesh(g, new THREE.CapsuleGeometry(0.28, 1.8, 6, 10), M(c), 0, 0.8, 0); b.rotation.z = Math.PI / 2; bx(g, 0.5, 0.05, 4.2, c, 0.15, 1.05, 0); bx(g, 0.4, 0.04, 1.4, c, -1.3, 0.85, 0); bx(g, 0.4, 0.6, 0.04, o.c2 ?? 0xc8231b, -1.35, 1.1, 0); const pr = bx(g, 0.03, 0.9, 0.08, 0x222222, 1.25, 0.8, 0); bx(g, 0.35, 0.22, 0.5, M(0x1b2a3a), 0.45, 1.05, 0);
     for (const sz of [-0.5, 0.5]) cy(g, 0.03, 0.03, 0.5, 0x222222, 0.3, 0.3, sz, 6); return (t: number) => { pr.rotation.x = t * 30; }; },
   fighter: (k, g, o) => { const c = o.c ?? 0x7a8088; const b = mesh(g, new THREE.ConeGeometry(0.35, 5, 10), M(c), 0, 0.9, 0); b.rotation.z = -Math.PI / 2; const w = mesh(g, new THREE.ConeGeometry(2.2, 2.4, 3), M(c), -0.6, 0.85, 0); w.rotation.set(Math.PI / 2, 0, -Math.PI / 2); w.scale.z = 0.05; bx(g, 0.8, 1.0, 0.05, c, -2.0, 1.4, 0); bx(g, 0.5, 0.2, 0.3, M(0x2a3a5a, { roughness: 0.1 }), 1.0, 1.15, 0); },
@@ -174,6 +174,28 @@ export const PROPS: Record<string, P> = {
   rope: (k, g, o) => { const r = cy(g, 0.02, 0.02, o.len ?? 10, o.c ?? 0xd9a21a, 0, -(o.len ?? 10) / 2, 0, 6); void r; },
   jack: (k, g, o) => { bx(g, 0.3, 0.1, 0.3, 0xc8231b, 0, 0.05, 0); cy(g, 0.06, 0.06, o.h ?? 0.6, 0xb8bcc4, 0, 0.1 + (o.h ?? 0.6) / 2, 0, 10); bx(g, 0.08, 0.06, 0.5, 0x222222, 0.15, 0.1, 0.2).rotation.y = 0.4; },
   stars: (k, g, o) => { for (let i = 0; i < (o.n ?? 120); i++) mesh(g, new THREE.SphereGeometry(0.04 + k.r() * 0.04, 4, 3), glow(0xffffff), (k.r() - 0.5) * (o.w ?? 4), 0, (k.r() - 0.5) * (o.d ?? 20)); },
+  // —— BA 5390 (3-12-2026): vuelo, cabina con el parabrisas reventado, tornillos ——
+  clouds: (k, g, o) => { const m = M(o.c ?? 0xf2f4f8, { transparent: true, opacity: o.opacity ?? 0.85, roughness: 1 }); const ps: [THREE.Mesh, number][] = [];
+    for (let i = 0; i < (o.n ?? 14); i++) { const c = mesh(g, new THREE.IcosahedronGeometry(1.2 + k.r() * 2.2, 1), m, (k.r() - 0.5) * (o.w ?? 60), (k.r() - 0.5) * (o.h ?? 6), (k.r() - 0.5) * (o.d ?? 40)); c.scale.set(1.8, 0.7, 1.2); c.castShadow = false; ps.push([c, c.position.x]); }
+    const W = o.w ?? 60, v = o.speed ?? 6; return (t: number) => ps.forEach(([c, x0]) => { c.position.x = ((x0 + W / 2 - t * v) % W + W) % W - W / 2; }); },
+  streaks: (k, g, o) => { const m = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: o.opacity ?? 0.5, depthWrite: false }); m.userData.keep = true; const ls: [THREE.Mesh, number][] = [];
+    for (let i = 0; i < (o.n ?? 40); i++) { const l = mesh(g, new THREE.BoxGeometry(0.6 + k.r() * 1.4, 0.012, 0.012), m, k.r() * (o.w ?? 10), (k.r() - 0.5) * (o.h ?? 3), (k.r() - 0.5) * (o.d ?? 3)); l.castShadow = false; ls.push([l, l.position.x]); }
+    const W = o.w ?? 10, v = o.speed ?? 14; return (t: number) => ls.forEach(([l, x0]) => { l.position.x = ((x0 - t * v) % W + W) % W - W / 2; }); },
+  windowframe: (k, g, o) => {   // marco del parabrisas izquierdo sin cristal (o.glass=true: con cristal) y 90 tornillos alrededor
+    const fm = M(o.c ?? 0x2a2e36), W = o.w ?? 0.9, H = o.h ?? 0.55; bx(g, W + 0.12, 0.06, 0.08, fm, 0, H / 2, 0); bx(g, W + 0.12, 0.06, 0.08, fm, 0, -H / 2, 0); bx(g, 0.06, H, 0.08, fm, W / 2, 0, 0); bx(g, 0.06, H, 0.08, fm, -W / 2, 0, 0);
+    if (o.glass) { const gm = M(0x9ec8e8, { transparent: true, opacity: 0.35, metalness: 0.3 }); mesh(g, new THREE.BoxGeometry(W, H, 0.02), gm); }
+    const bm = M(0xb8bcc4, { metalness: 0.8, roughness: 0.3 }); for (let i = 0; i < 30; i++) { const u = i / 30; const per = 2 * (W + H); let d = u * per; let x: number, y: number;
+      if (d < W) { x = -W / 2 + d; y = H / 2 + 0.03; } else if ((d -= W) < H) { x = W / 2 + 0.03; y = H / 2 - d; } else if ((d -= H) < W) { x = W / 2 - d; y = -H / 2 - 0.03; } else { d -= W; x = -W / 2 - 0.03; y = -H / 2 + d; }
+      const b = mesh(g, new THREE.CylinderGeometry(0.012, 0.012, 0.03, 6), bm, x, y, 0.05); b.rotation.x = Math.PI / 2; } },
+  glassburst: (k, g, o) => {   // el cristal sale despedido hacia fuera (eje +z) en bucle; o.from = segundo en que revienta dentro del ciclo
+    const gm = M(0xbfe0f4, { transparent: true, opacity: 0.7, metalness: 0.4 }); const sh: [THREE.Mesh, THREE.Vector3][] = [];
+    for (let i = 0; i < (o.n ?? 26); i++) { const m = mesh(g, new THREE.TetrahedronGeometry(0.03 + k.r() * 0.06, 0), gm); sh.push([m, new THREE.Vector3((k.r() - 0.5) * 2, (k.r() - 0.2) * 1.6, 2 + k.r() * 3)]); }
+    const P = o.period ?? 2.0, F = o.from ?? 0.2; return (t0: number) => { const t = Math.max(0, (t0 % P) - F);
+      sh.forEach(([m, v], i) => { m.position.set(v.x * t, v.y * t - 0.5 * t * t * 0.4, v.z * t); m.rotation.set(t * 9 + i, t * 7, 0); m.visible = t0 % P >= F; }); }; },
+  boltstray: (k, g, o) => {   // bandeja de tornillos: 84 demasiado finos (rojo) y 6 correctos, más el tornillo bueno de muestra
+    bx(g, 1.4, 0.04, 0.8, 0x50565e, 0, 0.02, 0); const bad = M(0xd84a3a, { metalness: 0.6, roughness: 0.35 }), good = M(0xc8ccd4, { metalness: 0.8, roughness: 0.3 });
+    for (let i = 0; i < 90; i++) { const r = Math.floor(i / 15), c = i % 15; const ok = i >= 84; const b = mesh(g, new THREE.CylinderGeometry(ok ? 0.016 : 0.011, ok ? 0.016 : 0.011, 0.09, 8), ok ? good : bad, -0.6 + c * 0.085, 0.06, -0.3 + r * 0.11);
+      mesh(b, new THREE.CylinderGeometry(0.028, 0.028, 0.015, 8), ok ? good : bad, 0, 0.05, 0); } },
   lightshaft: (k, g, o) => { const m = new THREE.MeshBasicMaterial({ color: o.c ?? 0xffd9a0, transparent: true, opacity: o.opacity ?? 0.12, depthWrite: false, side: THREE.DoubleSide }); m.userData.keep = true;
     const c = mesh(g, new THREE.CylinderGeometry(o.r ?? 0.5, o.r2 ?? 1.1, o.h ?? 12, 12, 1, true), m, 0, -(o.h ?? 12) / 2, 0); c.castShadow = false; c.receiveShadow = false; },
   // ---------------------------------------------------------------- naturaleza y ciudad
