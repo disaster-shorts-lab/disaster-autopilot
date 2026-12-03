@@ -111,6 +111,11 @@ Todo está en `cutaway/spec.json` (el validador rechaza cualquier nombre que no 
   `wheel`, `suitcase`, `campfire`, `cactus`, `palm`, `jungle_tree`, `fence`, `sandbags`, `buoy`, `anchor`, `life_jacket`, `radio`, `oxygen_mask` (mascarillas que caen),
   `hazard_sign` (trébol radiactivo), `gas_cylinder`, `cart` (vagoneta de mina), `dune`, `rock_pillar`.
 
+**Añadidos el 3-12-2026 (Koepcke):** vehículos `electra` (Lockheed L-188 Electra, turbohélice de 4 motores con hélices girando: LANSA 508) y
+`canoe` (piragua de tronco; admite gente dentro con `in`); objetos `seat_row` (fila de 3 asientos de avión con una chica atada en el centro que
+agita los brazos; `label: "empty"` sin ella; con `anim` cae girando), `candy_bag` (bolsa de caramelos), `jerrycan` (bidón de gasolina), `hut`
+(cabaña de madera sobre pilotes con techo de paja: campamento de leñadores, estación en la selva).
+
 **Sustancias y efectos nuevos** (`fx`; `at`, `radius`, `intensity`, `start`, `end`; algunos usan `color`, `dir` en grados (0 = derecha, 90 = abajo) o `to`):
 - En el mundo: `oil_slick` (mancha de petróleo que se extiende; `at` en la superficie del agua), `gas_cloud` (nube tóxica que crece y deriva; `color`, p. ej. cloro amarillo-verde por defecto),
   `steam` (columna de vapor), `radiation` (brillo verde pulsante con partículas), `embers` (brasas que suben), `splash` (impacto en el agua), `leak` (chorro de gas o líquido; `dir`, `color`),

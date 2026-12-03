@@ -184,6 +184,7 @@ export const HULL: Record<string, { d: string; top: number; bottom: number }> = 
 export const RIDE: Record<string, { front: string; floor: number; color: string }> = {
   lifeboat: { front: "M -130 -20 L 140 -20 L 120 30 L -110 30 Z", floor: -4, color: "#f07a1a" },
   boat: { front: "M -130 -20 L 140 -20 L 120 30 L -110 30 Z", floor: -4, color: "#2e6da4" },
+  canoe: { front: "M -150 -14 L 150 -14 L 112 18 L -110 18 Z", floor: -8, color: "#7a4a24" },
   raft: { front: "M -103 -30 L 103 -30 A 17 17 0 0 1 120 -13 L 120 -13 A 17 17 0 0 1 103 4 L -103 4 A 17 17 0 0 1 -120 -13 A 17 17 0 0 1 -103 -30 Z", floor: -26, color: "#f2a33a" },
 };
 

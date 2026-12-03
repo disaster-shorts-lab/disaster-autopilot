@@ -117,6 +117,7 @@ Objetivo: 2 vídeos/día al inicio, 3/día cuando el motor sea estable. Sin audi
 ## Estilos (norma de Luis, 25-11-2026): se alternan según la historia
 - **ORDEN VIGENTE (Luis, 1-12-2026 21:53): todos los vídeos nuevos en estilo `investigation` (3D) hasta que Luis diga basta.**
   Mientras esté vigente no se alterna con cutaway ni infografía (anula el «2 de cada 3 en corte transversal»).
+  **Excepción (Luis, 3-12-2026):** tras el análisis eligió corte 2D para Juliane Koepcke; preguntarle el estilo en cada vídeo nuevo hasta que fije una norma.
 - `cutaway` (corte transversal con personajes) y `infographic` (gráficos planos + titular cinético cada 2–3 s, `kind: "info"`,
   `cutaway/render/src/InfoScene.tsx`). Cada episodio lleva `"style"`; criterio en EPISODE_FORMAT.md («Qué estilo elegir»).
 - **Tercer estilo (Luis, 1-12-2026): `investigation`** — decorados 3D low-poly (Three.js, `kind: "inv"`, `InvScene.tsx` + `Inv3D.tsx`),

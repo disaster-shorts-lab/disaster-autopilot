@@ -100,7 +100,9 @@
     "spacecraft",
     "satellite",
     "capsule",
-    "missile"
+    "missile",
+    "electra",
+    "canoe"
   ],
   "props": [
     "rope",
@@ -169,7 +171,11 @@
     "cart",
     "dune",
     "rock_pillar",
-    "lottie"
+    "lottie",
+    "seat_row",
+    "candy_bag",
+    "jerrycan",
+    "hut"
   ],
   "fx": [
     "rain",

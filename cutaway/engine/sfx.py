@@ -135,7 +135,7 @@ def fire(n, seed):
     return roar + _lp(cr, 5000) * 4
 
 
-ENGINE_ALIAS = {"jumbo": "airliner", "trijet": "airliner", "tanker_plane": "airliner", "bomber": "airliner",
+ENGINE_ALIAS = {"jumbo": "airliner", "trijet": "airliner", "electra": "airliner", "tanker_plane": "airliner", "bomber": "airliner",
                 "cargo_ship": "ship", "steamer": "ship", "ferry": "ship", "cruise": "liner", "tanker": "ship", "oil_rig": "ship",
                 "freight_train": "train", "high_speed_train": "train", "bus": "truck"}
 

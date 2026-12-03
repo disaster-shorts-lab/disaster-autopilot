@@ -14,7 +14,7 @@ export const PROPS2 = [
   "storage_tank", "lighthouse", "crane", "iceberg", "ice_floe", "drill_pipe",
   // objetos
   "bomb", "parachute", "console", "stretcher", "seat", "wheel", "suitcase", "campfire", "cactus", "palm", "jungle_tree", "fence",
-  "sandbags", "buoy", "anchor", "life_jacket", "radio", "oxygen_mask", "hazard_sign", "gas_cylinder", "cart", "dune", "rock_pillar",
+  "sandbags", "buoy", "anchor", "life_jacket", "radio", "oxygen_mask", "hazard_sign", "gas_cylinder", "cart", "dune", "rock_pillar", "seat_row", "candy_bag", "jerrycan", "hut",
 ] as const;
 
 export const Prop2: React.FC<{ type: string; c?: string; t: number; dx: number; dy: number; label?: string }> = ({ type, c, t, dx, dy, label }) => {
@@ -96,6 +96,30 @@ export const Prop2: React.FC<{ type: string; c?: string; t: number; dx: number; 
     case "gas_cylinder": return <g><rect x={-24} y={-150} width={48} height={150} rx={20} fill={c ?? "#3a8a4a"} {...st} /><rect x={-10} y={-168} width={20} height={20} fill="#9aa3ae" {...st} /></g>;
     case "cart": return <g><rect x={-90} y={-90} width={180} height={64} fill={c ?? "#7a5232"} {...st} /><circle cx={-50} cy={-16} r={18} fill={INK} /><circle cx={50} cy={-16} r={18} fill={INK} /><path d="M -80 -90 Q -50 -130 0 -120 Q 50 -130 80 -90" fill="#3a3c40" {...st} /></g>;
     case "dune": return <path d="M -400 0 Q -150 -200 50 -150 Q 200 -120 400 0 Z" fill={c ?? "#d9b27a"} {...st} />;
+    case "seat_row": {   // fila de 3 asientos de avión; con chica atada en el del centro salvo label "empty" (Koepcke)
+      const seat = (x: number) => <g key={x} transform={`translate(${x},0)`}><path d="M -34 0 L -34 -52 L 34 -52 L 34 0 Z M -34 -52 L -50 -150 L -14 -150 L 2 -52 Z" fill={c ?? "#2e4a7a"} {...st} /></g>;
+      const arm = Math.sin(t * 9) * 25;
+      return <g>{[-80, 0, 80].map(seat)}<rect x={-118} y={-4} width={236} height={14} rx={6} fill="#5a646e" {...st} />
+        {label === "empty" ? null : <g>
+          <path d="M -6 -60 L 30 -30 L 70 -40 M 30 -30 L 64 -8" fill="none" stroke="#2a3a5a" strokeWidth={14} strokeLinecap="round" />
+          <path d="M -26 -56 L -36 -128" stroke="#e8eaee" strokeWidth={30} strokeLinecap="round" />
+          <path d={`M -30 -118 L ${10 + arm * 0.4} ${-160 - arm}`} stroke="#e8eaee" strokeWidth={10} strokeLinecap="round" />
+          <path d={`M -36 -118 L ${-80 - arm * 0.4} ${-150 + arm}`} stroke="#e8eaee" strokeWidth={10} strokeLinecap="round" />
+          <circle cx={-38} cy={-152} r={20} fill="#f2c9a0" {...st} strokeWidth={3} />
+          <path d={`M -58 -158 Q -40 -182 -18 -160 Q ${-8 + Math.sin(t * 12) * 8} -120 ${-14 + Math.sin(t * 11) * 10} -96 Q -30 -140 -58 -158 Z`} fill="#e0b84a" {...st} strokeWidth={3} />
+          <line x1={-60} y1={-76} x2={10} y2={-70} stroke="#d8a21a" strokeWidth={6} />
+        </g>}</g>;
+    }
+    case "candy_bag": return <g><path d="M -34 0 L -40 -70 Q -30 -86 -18 -78 L 18 -78 Q 30 -86 40 -70 L 34 0 Z" fill={c ?? "#d63a6a"} {...st} /><path d="M -22 -82 L 0 -98 L 22 -82" fill="none" stroke="#f2c230" strokeWidth={5} />
+      {[[-14, -40], [10, -30], [0, -54]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r={7} fill={["#ffd23a", "#7ad0ff", "#ffffff"][i]} />)}</g>;
+    case "jerrycan": return <g><path d="M -50 0 L -50 -110 L -20 -130 L 50 -130 L 50 0 Z" fill={c ?? "#c0392b"} {...st} /><path d="M -10 -130 L -10 -150 L 30 -150 L 30 -130" fill="none" {...st} strokeWidth={6} />
+      <path d="M -36 -100 L 36 -20 M 36 -100 L -36 -20" stroke="#8a2a20" strokeWidth={6} /><rect x={-60} y={-142} width={16} height={22} fill="#3a3c40" {...st} /></g>;
+    case "hut": return <g>{[-140, -50, 50, 140].map((x) => <rect key={x} x={x - 8} y={-120} width={16} height={120} fill="#5a3a20" {...st} strokeWidth={3} />)}
+      <rect x={-170} y={-140} width={340} height={22} fill="#8a5a2e" {...st} />
+      <rect x={-150} y={-270} width={300} height={130} fill="#a06a36" {...st} />{[...Array(9)].map((_, i) => <line key={i} x1={-150 + i * 37} y1={-270} x2={-150 + i * 37} y2={-140} stroke="#5a3a20" strokeWidth={3} />)}
+      <rect x={-30} y={-250} width={60} height={110} fill="#2a1a10" {...st} />
+      <path d={`M -220 -260 L 0 -380 L 220 -260 Z`} fill={c ?? "#c9a24a"} {...st} />{[...Array(12)].map((_, i) => <line key={i} x1={-200 + i * 36} y1={-262} x2={-192 + i * 32 + Math.sin(t * 2 + i) * 2} y2={-250} stroke="#8a6a2a" strokeWidth={3} />)}
+      <path d="M -60 -120 L -110 0 M -30 -120 L -80 0" stroke="#5a3a20" strokeWidth={6} /></g>;
     case "rock_pillar": return <path d="M -70 0 L -60 -260 L -30 -320 L 20 -330 L 60 -280 L 70 0 Z" fill={c ?? "#8c7a62"} {...st} />;
     default: return null;
   }

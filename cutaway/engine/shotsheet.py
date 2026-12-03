@@ -43,7 +43,10 @@ def build(ep_path: Path, out: Path) -> Path:
     props = json.loads((out / "props.json").read_text(encoding="utf-8"))
     rows = []
     for s in props["scenes"]:
-        shots = (s["visual"] or {}).get("shots") or [{"at": 0}]
+        shots = (s["visual"] or {}).get("shots")
+        if not shots:   # 2D (corte, mapa, tarjeta): el director de cámara cambia de composición cada ~2 s → un fotograma por tramo de ≤2 s
+            dur = s["frames"] / 30; n = max(1, -(-int(dur * 10) // 20))
+            shots = [{"at": round(i * dur / n, 2), "loc": {"base": (s["visual"] or {}).get("kind", "")}} for i in range(n)]
         ends = [x["at"] for x in shots[1:]] + [s["frames"] / 30]
         for sh, end in zip(shots, ends):
             a, b = s["start"] + round(sh["at"] * 30), s["start"] + round(end * 30)

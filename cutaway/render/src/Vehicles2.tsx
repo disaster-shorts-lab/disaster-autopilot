@@ -236,24 +236,53 @@ const Missile = ({ c }: { c: string }) => (
   </g>
 );
 
+
+/** Lockheed L-188 Electra: turbohélice de 4 motores (LANSA 508). Se ven dos góndolas con su hélice girando. */
+const Electra = ({ c, lit, t }: { c: string; lit: boolean; t: number }) => (
+  <g>
+    <path d="M -280 -6 L -305 -128 L -255 -128 L -190 -26 Z" fill={c} {...st} />
+    <path d="M -270 -16 L -330 -24 L -322 -8 L -255 -4 Z" fill="#d7dde4" {...st} />
+    <path d="M -300 10 Q -308 -36 -230 -40 L 230 -40 Q 300 -38 318 2 Q 300 36 230 38 L -230 38 Q -292 36 -300 10 Z" fill="#eef2f6" {...st} />
+    <path d="M -298 12 L 314 12 Q 300 36 230 38 L -230 38 Q -292 36 -298 12 Z" fill="#c4ccd6" stroke="none" />
+    <path d="M 250 -24 Q 288 -22 304 -4 L 268 -4 Z" fill="#20303f" />
+    {win(-210, 220, -14, 30, 9, 12, lit)}
+    <rect x={-230} y={-44} width={460} height={9} fill={c} opacity={0.9} />
+    <path d="M -60 8 L 60 8 L 0 30 L -80 30 Z" fill="#cfd6de" {...st} />
+    {[[40, 22], [-30, 26]].map(([x, y], i) => <g key={i}>
+      <path d={`M ${x - 70} ${y - 12} L ${x + 30} ${y - 14} Q ${x + 52} ${y} ${x + 30} ${y + 14} L ${x - 70} ${y + 12} Z`} fill="#d7dde4" {...st} />
+      <circle cx={x + 52} cy={y} r={6} fill={INK} />
+      <ellipse cx={x + 54} cy={y} rx={6} ry={42} fill="#9aa3ae" opacity={0.35} />
+      <line x1={x + 54} y1={y - 42 * Math.cos(t * 40 + i)} x2={x + 54} y2={y + 42 * Math.cos(t * 40 + i)} stroke={INK} strokeWidth={4} opacity={0.6} />
+    </g>)}
+  </g>
+);
+
+/** Canoa de tronco (piragua). (0,0) = línea de flotación. */
+const Canoe = ({ c }: { c: string }) => (
+  <g><path d="M -170 -24 Q -150 -10 -120 -8 L 120 -8 Q 150 -10 175 -26 Q 160 14 110 18 L -110 18 Q -158 14 -170 -24 Z" fill={c} {...st} />
+    <path d="M -120 -8 L 120 -8" stroke="#3a2614" strokeWidth={5} /><line x1={-100} y1={4} x2={100} y2={4} stroke="#3a2614" strokeWidth={2} opacity={0.6} /></g>
+);
+
 export const VEHICLES2 = ["jumbo", "trijet", "tanker_plane", "bomber", "cargo_ship", "ferry", "cruise", "tanker", "sailing_ship", "raft",
-  "oil_rig", "freight_train", "high_speed_train", "bus", "drill_rig", "spacecraft", "satellite", "capsule", "missile"] as const;
+  "oil_rig", "freight_train", "high_speed_train", "bus", "drill_rig", "spacecraft", "satellite", "capsule", "missile", "electra", "canoe"] as const;
 
 export const COLOR2: Record<string, string> = { jumbo: "#c0392b", trijet: "#2e6da4", tanker_plane: "#8a949e", bomber: "#6a747e", cargo_ship: "#c0392b",
   ferry: "#1f5fa8", cruise: "#d8a21a", tanker: "#1c2430", sailing_ship: "#2a2018", raft: "#f07a1a", oil_rig: "#8a949e", freight_train: "#1f2a44",
-  high_speed_train: "#c0392b", bus: "#f2b51a", drill_rig: "#d8a21a", spacecraft: "#d8dce0", satellite: "#c9a24a", capsule: "#f4f4f0", missile: "#eceae2" };
+  high_speed_train: "#c0392b", bus: "#f2b51a", drill_rig: "#d8a21a", spacecraft: "#d8dce0", satellite: "#c9a24a", capsule: "#f4f4f0", missile: "#eceae2", electra: "#c0392b", canoe: "#7a4a24" };
 
 export const LEN2: Record<string, number> = { jumbo: 840, trijet: 680, tanker_plane: 680, bomber: 860, cargo_ship: 950, ferry: 880, cruise: 990,
   tanker: 1020, sailing_ship: 740, raft: 240, oil_rig: 660, freight_train: 1100, high_speed_train: 840, bus: 430, drill_rig: 450, spacecraft: 620,
-  satellite: 500, capsule: 80, missile: 650 };
+  satellite: 500, capsule: 80, missile: 650, electra: 640, canoe: 350 };
 
 export const FIRE2: Record<string, [number, number]> = { jumbo: [-110, 56], trijet: [-275, -100], tanker_plane: [0, 50], bomber: [-120, 0],
   cargo_ship: [-360, -250], ferry: [0, -150], cruise: [-200, -330], tanker: [0, -60], sailing_ship: [0, -60], raft: [0, -30], oil_rig: [110, -200],
   freight_train: [-200, -110], high_speed_train: [0, -130], bus: [0, -150], drill_rig: [0, -90], spacecraft: [-140, 0], satellite: [0, 0],
-  capsule: [0, 0], missile: [-330, 0] };
+  capsule: [0, 0], missile: [-330, 0], electra: [40, 22], canoe: [0, -10] };
 
-export const Vehicle2: React.FC<{ type: string; c: string; t: number; lit: boolean; open?: number }> = ({ type, c, lit, open }) => {
+export const Vehicle2: React.FC<{ type: string; c: string; t: number; lit: boolean; open?: number }> = ({ type, c, t, lit, open }) => {
   switch (type) {
+    case "electra": return <Electra c={c} lit={lit} t={t} />;
+    case "canoe": return <Canoe c={c} />;
     case "jumbo": return <Jumbo c={c} lit={lit} />;
     case "trijet": return <Trijet c={c} lit={lit} />;
     case "tanker_plane": return <TankerPlane c={c} />;

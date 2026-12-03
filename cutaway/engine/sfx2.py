@@ -269,7 +269,7 @@ def _fade(x: np.ndarray, sec=0.25) -> np.ndarray:
     return x
 
 
-AIR = {"airliner", "small_plane", "jet", "jumbo", "trijet", "tanker_plane", "bomber"}
+AIR = {"airliner", "small_plane", "jet", "jumbo", "trijet", "tanker_plane", "bomber", "electra"}
 SHIPS = {"ship", "liner", "steamer", "cargo_ship", "ferry", "cruise", "tanker", "sailing_ship", "submarine", "boat"}
 WALK = {"walk": 1.9, "carry": 1.7, "pull": 1.3, "push": 1.4, "run": 3.0}
 

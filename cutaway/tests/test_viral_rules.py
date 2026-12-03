@@ -56,27 +56,27 @@ def rel(**kw):
     return r
 
 
-@pytest.fixture(autouse=True)
+@pytest.fixture
 def prev_is_a(monkeypatch):
     monkeypatch.setattr(rr, "previous_set", lambda rid: "A")
 
 
-def test_good_release_passes():
+def test_good_release_passes(prev_is_a):
     assert rr.check("2026-12-05-test-case-01-en", rel(), ep()) == []
 
 
-def test_title_must_name_event_and_people():
+def test_title_must_name_event_and_people(prev_is_a):
     r = rel(youtube={"title": "The Tiny Crack Nobody Saw #shorts", "text": "x #DisasterStory #Documentary"})
     e = rr.check("2026-12-05-test-case-01-en", r, ep())
     assert any("yt_hook.event" in x for x in e) and any("tiny" in x for x in e)
 
 
-def test_question_must_match_spoken_ending():
+def test_question_must_match_spoken_ending(prev_is_a):
     e = rr.check("2026-12-05-test-case-01-en", rel(question="Who is to blame?"), ep())
     assert any("misma pregunta" in x for x in e)
 
 
-def test_hashtag_sets_alternate_and_dont_mix():
+def test_hashtag_sets_alternate_and_dont_mix(prev_is_a):
     assert any("toca el otro" in x for x in rr.check("2026-12-05-test-case-01-en", rel(hashtag_set="A",
                youtube={"title": "155 People, One Plane Lands on a River #shorts", "text": "x #TrueStory #MaydayAtlas"},
                instagram={"text": "#TrueStory #MaydayAtlas"}, tiktok={"text": "#TrueStory #MaydayAtlas"}), ep()))
@@ -84,7 +84,7 @@ def test_hashtag_sets_alternate_and_dont_mix():
     assert any("otro conjunto" in x for x in rr.check("2026-12-05-test-case-01-en", mixed, ep()))
 
 
-def test_publisher_refuses_bad_release(tmp_path, monkeypatch):
+def test_publisher_refuses_bad_release(tmp_path, monkeypatch, prev_is_a):
     import sys
     sys.path.insert(0, str(ROOT / "publisher"))
     import mayday_publish
