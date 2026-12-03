@@ -1,0 +1,12 @@
+{"ts": "2026-12-03T22:48:49", "event": "episode_valid", "episode": "2026-12-03-apollo-13-01-en", "scenes": 11, "words": 162}
+{"ts": "2026-12-03T22:48:50", "event": "voice_models_available", "models": ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]}
+{"ts": "2026-12-03T22:49:07", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-03T22:49:08", "event": "voice_paced", "raw_s": 56.63, "tight_s": 56.09, "tempo": 1.039, "wps": 3.0}
+{"ts": "2026-12-03T22:49:20", "event": "subtitles_forced", "match": 1.0, "words": 162}
+{"ts": "2026-12-03T22:49:20", "event": "voice_acted", "duration_s": 53.82}
+{"ts": "2026-12-03T22:49:20", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-03T22:49:20", "event": "timeline", "method": "forced", "duration_s": 54.97, "cuts": [4.47, 11.27, 15.97, 20.37, 24.13, 29.03, 33.0, 37.3, 41.8, 48.63]}
+{"ts": "2026-12-03T22:49:21", "event": "sfx_done"}
+{"ts": "2026-12-03T22:49:21", "event": "payoff", "at": [41.8]}
+{"ts": "2026-12-03T22:52:36", "event": "render_done", "seconds": 194.4}
+{"ts": "2026-12-03T22:53:35", "event": "qa", "passed": false, "problems": ["movimiento: cambio de composición cada s = 2.29 (objetivo <= 2.2)"], "warnings": ["movimiento: fotogramas muertos % = 4.6 (objetivo <= 4.5)", "movimiento: pantalla en movimiento % = 22.6 (objetivo >= 30)"], "motion": {"any_moving_pct": 95.4, "local_moving_pct": 94.6, "dead_pct": 4.6, "longest_dead_s": 0.3, "moving_area_pct": 22.6, "composition_change_s": 2.29, "hard_cuts": 0}, "duration_s": 54.97, "lufs": -14.3, "size_mb": 16.3}

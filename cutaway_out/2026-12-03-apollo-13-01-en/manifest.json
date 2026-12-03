@@ -1,0 +1,196 @@
+{
+  "episode_id": "2026-12-03-apollo-13-01-en",
+  "title": "Apollo 13 — the lifeboat built for two",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 1.0,
+  "duration_s": 54.97,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 4.47
+    },
+    {
+      "id": "s2",
+      "start_s": 4.47,
+      "seconds": 6.8
+    },
+    {
+      "id": "s3",
+      "start_s": 11.27,
+      "seconds": 4.7
+    },
+    {
+      "id": "s4",
+      "start_s": 15.97,
+      "seconds": 4.4
+    },
+    {
+      "id": "s5",
+      "start_s": 20.37,
+      "seconds": 3.77
+    },
+    {
+      "id": "s6",
+      "start_s": 24.13,
+      "seconds": 4.9
+    },
+    {
+      "id": "s7",
+      "start_s": 29.03,
+      "seconds": 3.97
+    },
+    {
+      "id": "s8",
+      "start_s": 33.0,
+      "seconds": 4.3
+    },
+    {
+      "id": "s9",
+      "start_s": 37.3,
+      "seconds": 4.5
+    },
+    {
+      "id": "s10",
+      "start_s": 41.8,
+      "seconds": 6.83
+    },
+    {
+      "id": "s11",
+      "start_s": 48.63,
+      "seconds": 6.33
+    }
+  ],
+  "sources": [
+    {
+      "id": "wiki",
+      "title": "Apollo 13 — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Apollo_13"
+    },
+    {
+      "id": "nasa",
+      "title": "Apollo 13 — NASA",
+      "url": "https://www.nasa.gov/mission/apollo-13/"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "text": "On April 13, 1970, oxygen tank 2 in the service module of Apollo 13 failed (exploded) about 210,000 miles (330,000 km) from Earth.",
+      "source_ids": [
+        "wiki",
+        "nasa"
+      ]
+    },
+    {
+      "id": "c2",
+      "text": "After Swigert's call, Commander Jim Lovell radioed \"Houston, we've had a problem.\"",
+      "source_ids": [
+        "wiki",
+        "nasa"
+      ]
+    },
+    {
+      "id": "c3",
+      "text": "The crew used the lunar module Aquarius as a lifeboat; it was designed to support two men for two days and had to support three for about four days; the command module Odyssey was shut down.",
+      "source_ids": [
+        "wiki",
+        "nasa"
+      ]
+    },
+    {
+      "id": "c4",
+      "text": "Apollo 13 launched on April 11, 1970, with Jim Lovell, Jack Swigert and Fred Haise, bound for the Moon.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c5",
+      "text": "The explosion caused the loss of the service module's oxygen and electrical power for the command module.",
+      "source_ids": [
+        "wiki",
+        "nasa"
+      ]
+    },
+    {
+      "id": "c6",
+      "text": "Cabin temperature fell to about 3 °C (38 °F); water was rationed to about 200 mL (6.8 fl oz) per person per day.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c7",
+      "text": "Carbon dioxide built up because the command module's lithium hydroxide canisters had a different shape and did not fit the lunar module; Mission Control devised an adapter (\"the mailbox\") from plastic covers torn from procedure manuals, duct tape and other items on board.",
+      "source_ids": [
+        "wiki",
+        "nasa"
+      ]
+    },
+    {
+      "id": "c8",
+      "text": "Looping around the Moon, the crew reached 248,655 miles (400,171 km) from Earth, the farthest humans had travelled.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c9",
+      "text": "The crew spent about four days relying on the lunar module.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c10",
+      "text": "Apollo 13 splashed down in the South Pacific on April 17, 1970; the crew survived and was recovered by USS Iwo Jima.",
+      "source_ids": [
+        "wiki",
+        "nasa"
+      ]
+    },
+    {
+      "id": "c11",
+      "text": "The crew lost 14 kg (31 lb) combined.",
+      "source_ids": [
+        "wiki"
+      ]
+    }
+  ],
+  "metadata": {
+    "youtube_title": "3 Astronauts Survived in a Lifeboat Built for 2 Men and 2 Days",
+    "hashtags": [
+      "#Apollo13",
+      "#NASA",
+      "#Space"
+    ]
+  },
+  "synthetic_media": true,
+  "cover_s": 1.4,
+  "qa": {
+    "passed": false,
+    "problems": [
+      "movimiento: cambio de composición cada s = 2.29 (objetivo <= 2.2)"
+    ],
+    "warnings": [
+      "movimiento: fotogramas muertos % = 4.6 (objetivo <= 4.5)",
+      "movimiento: pantalla en movimiento % = 22.6 (objetivo >= 30)"
+    ],
+    "motion": {
+      "any_moving_pct": 95.4,
+      "local_moving_pct": 94.6,
+      "dead_pct": 4.6,
+      "longest_dead_s": 0.3,
+      "moving_area_pct": 22.6,
+      "composition_change_s": 2.29,
+      "hard_cuts": 0
+    },
+    "duration_s": 54.97,
+    "lufs": -14.3,
+    "size_mb": 16.3
+  }
+}
