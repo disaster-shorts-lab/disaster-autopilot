@@ -393,9 +393,29 @@
       "case": "British Airways 5390",
       "pillar": "air",
       "style": "investigation",
-      "status": "rendered",
+      "status": "published",
       "date": "1990-06-10",
-      "note": "Luis 3-12 17:55: «haz el siguiente en 3D». Plano a plano con 12 escenarios a medida (noseout, cockpitblow en corte, holdlegs, crewchain, copilotfly, wingrisk, climbout5390, descent5390, boltsbench, landed5390, capback, ogdenclose), poses sprawl/brace, One-Eleven con motores traseros. Hashtags B. Render (run 47163033723): QA OK sin avisos, 57,7 s, 20,6 MB, −14,0 LUFS, 0 cortes secos, composición cada 1,13 s."
+      "note": "Luis 3-12 17:55: «haz el siguiente en 3D». Plano a plano con 12 escenarios a medida (noseout, cockpitblow en corte, holdlegs, crewchain, copilotfly, wingrisk, climbout5390, descent5390, boltsbench, landed5390, capback, ogdenclose), poses sprawl/brace, One-Eleven con motores traseros. Hashtags B. Render (run 47163033723): QA OK sin avisos, 57,7 s, 20,6 MB, −14,0 LUFS, 0 cortes secos, composición cada 1,13 s. YouTube aceptó un 3.er Short en 24 h por Buffer (19:09 UTC; Ralston 23:11 UTC del 2-12 y Koepcke 14:20 UTC): el límite no saltó esta vez.",
+      "published_at": "2026-12-03T20:09+01:00",
+      "published": {
+        "mode": "now",
+        "networks": [
+          "youtube",
+          "instagram",
+          "tiktok"
+        ],
+        "hashtag_set": "B",
+        "buffer_posts": {
+          "instagram": "6b11be4a6a0df8c962b019d0",
+          "tiktok": "6b11be5d0f6dbd3205a9a094",
+          "youtube": "6b11be6eebe07c47ff15ef6e"
+        },
+        "links": {
+          "youtube": "https://www.youtube.com/shorts/JjVI1gNXDLw",
+          "tiktok": "https://tiktok.com/@mayday.atlas/video/7715157013394754855",
+          "instagram": null
+        }
+      }
     }
   ],
   "series_pending": []
