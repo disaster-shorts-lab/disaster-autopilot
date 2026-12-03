@@ -102,7 +102,8 @@
     "capsule",
     "missile",
     "electra",
-    "canoe"
+    "canoe",
+    "apollo"
   ],
   "props": [
     "rope",
@@ -175,7 +176,11 @@
     "seat_row",
     "candy_bag",
     "jerrycan",
-    "hut"
+    "hut",
+    "moon",
+    "earth",
+    "co2_box",
+    "cm_capsule"
   ],
   "fx": [
     "rain",

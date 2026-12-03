@@ -1,0 +1,1488 @@
+{
+ "episode_id": "2026-12-03-apollo-13-01-en",
+ "title": "Apollo 13 — the lifeboat built for two",
+ "style": "cutaway",
+ "part": 1,
+ "parts": 1,
+ "pillar": "survival",
+ "music": "tension_v2",
+ "captions": true,
+ "title_card": false,
+ "hook": {
+  "type": "stakes"
+ },
+ "loop": false,
+ "protagonist": {
+  "name": "Jim Lovell",
+  "goal": "bring his crew home alive after the explosion"
+ },
+ "promise": {
+  "line": "Their only lifeboat was built for two men, for two days.",
+  "payoff": "s10"
+ },
+ "characters": [
+  {
+   "id": "lovell",
+   "label": "Lovell",
+   "color": "#2f6bff",
+   "style": "stick",
+   "gear": "astronaut"
+  },
+  {
+   "id": "swigert",
+   "label": "Swigert",
+   "color": "#ff7a1a",
+   "style": "stick",
+   "gear": "astronaut"
+  },
+  {
+   "id": "haise",
+   "label": "Haise",
+   "color": "#3ddc84",
+   "style": "stick",
+   "gear": "astronaut"
+  },
+  {
+   "id": "flight",
+   "label": "Flight controllers",
+   "color": "#f2f2f2",
+   "style": "stick",
+   "gear": "headset"
+  },
+  {
+   "id": "engineers",
+   "label": "Engineers",
+   "color": "#ffcc1a",
+   "style": "stick",
+   "gear": "none"
+  }
+ ],
+ "sources": [
+  {
+   "id": "wiki",
+   "title": "Apollo 13 — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Apollo_13"
+  },
+  {
+   "id": "nasa",
+   "title": "Apollo 13 — NASA",
+   "url": "https://www.nasa.gov/mission/apollo-13/"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "text": "On April 13, 1970, oxygen tank 2 in the service module of Apollo 13 failed (exploded) about 210,000 miles (330,000 km) from Earth.",
+   "source_ids": [
+    "wiki",
+    "nasa"
+   ]
+  },
+  {
+   "id": "c2",
+   "text": "After Swigert's call, Commander Jim Lovell radioed \"Houston, we've had a problem.\"",
+   "source_ids": [
+    "wiki",
+    "nasa"
+   ]
+  },
+  {
+   "id": "c3",
+   "text": "The crew used the lunar module Aquarius as a lifeboat; it was designed to support two men for two days and had to support three for about four days; the command module Odyssey was shut down.",
+   "source_ids": [
+    "wiki",
+    "nasa"
+   ]
+  },
+  {
+   "id": "c4",
+   "text": "Apollo 13 launched on April 11, 1970, with Jim Lovell, Jack Swigert and Fred Haise, bound for the Moon.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c5",
+   "text": "The explosion caused the loss of the service module's oxygen and electrical power for the command module.",
+   "source_ids": [
+    "wiki",
+    "nasa"
+   ]
+  },
+  {
+   "id": "c6",
+   "text": "Cabin temperature fell to about 3 °C (38 °F); water was rationed to about 200 mL (6.8 fl oz) per person per day.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c7",
+   "text": "Carbon dioxide built up because the command module's lithium hydroxide canisters had a different shape and did not fit the lunar module; Mission Control devised an adapter (\"the mailbox\") from plastic covers torn from procedure manuals, duct tape and other items on board.",
+   "source_ids": [
+    "wiki",
+    "nasa"
+   ]
+  },
+  {
+   "id": "c8",
+   "text": "Looping around the Moon, the crew reached 248,655 miles (400,171 km) from Earth, the farthest humans had travelled.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c9",
+   "text": "The crew spent about four days relying on the lunar module.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c10",
+   "text": "Apollo 13 splashed down in the South Pacific on April 17, 1970; the crew survived and was recovered by USS Iwo Jima.",
+   "source_ids": [
+    "wiki",
+    "nasa"
+   ]
+  },
+  {
+   "id": "c11",
+   "text": "The crew lost 14 kg (31 lb) combined.",
+   "source_ids": [
+    "wiki"
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "An oxygen tank explodes, two hundred thousand miles from home.",
+   "claim_ids": [
+    "c1"
+   ],
+   "pace": "fast",
+   "visual": {
+    "kind": "world",
+    "sky": "space",
+    "vehicles": [
+     {
+      "type": "apollo",
+      "color": "#c8ccd2",
+      "x": [
+       0.47,
+       0.53
+      ],
+      "y": 0.42,
+      "scale": 0.62,
+      "facing": "right",
+      "open": [
+       0.5,
+       1.4
+      ]
+     }
+    ],
+    "fx": [
+     {
+      "type": "flash",
+      "start": 0.5
+     },
+     {
+      "type": "explosion",
+      "at": [
+       0.34,
+       0.41
+      ],
+      "start": 0.55
+     },
+     {
+      "type": "debris",
+      "at": [
+       0.34,
+       0.4
+      ],
+      "start": 0.55,
+      "count": 24,
+      "burst": true,
+      "size": 0.5,
+      "material": "metal"
+     },
+     {
+      "type": "steam",
+      "at": [
+       0.34,
+       0.4
+      ],
+      "start": 0.6
+     },
+     {
+      "type": "shake",
+      "start": 0.5,
+      "end": 1.3
+     }
+    ],
+    "sounds": [
+     {
+      "type": "explosion",
+      "start": 0.5
+     },
+     {
+      "type": "master_caution",
+      "start": 1.0
+     }
+    ],
+    "callouts": [
+     {
+      "text": "OXYGEN TANK 2",
+      "at": [
+       0.34,
+       0.38
+      ],
+      "side": "up",
+      "color": "#ff3b30",
+      "start": 0.9
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.42,
+      "y": 0.42,
+      "zoom": 2.2
+     },
+     "to": {
+      "x": 0.38,
+      "y": 0.42,
+      "zoom": 2.6
+     }
+    }
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "Commander Jim Lovell radios: Houston, we've had a problem. Their only lifeboat was built for two men, for two days.",
+   "claim_ids": [
+    "c2",
+    "c3"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "space",
+    "vehicles": [
+     {
+      "type": "apollo",
+      "color": "#c8ccd2",
+      "x": [
+       0.47,
+       0.53
+      ],
+      "y": 0.42,
+      "scale": 0.62,
+      "facing": "right",
+      "open": 1
+     }
+    ],
+    "actors": [
+     {
+      "character": "lovell",
+      "pose": "float",
+      "at": [
+       0.47,
+       0.44
+      ],
+      "scale": 0.42,
+      "snap": false,
+      "emote": [
+       {
+        "type": "alarm",
+        "at": 0.4,
+        "dur": 1.8
+       }
+      ]
+     },
+     {
+      "character": "swigert",
+      "pose": "float",
+      "at": [
+       0.445,
+       0.42
+      ],
+      "scale": 0.42,
+      "snap": false
+     },
+     {
+      "character": "haise",
+      "pose": "float",
+      "at": [
+       0.455,
+       0.465
+      ],
+      "scale": 0.42,
+      "snap": false
+     }
+    ],
+    "fx": [
+     {
+      "type": "alarm"
+     },
+     {
+      "type": "steam",
+      "at": [
+       0.34,
+       0.4
+      ]
+     }
+    ],
+    "sounds": [
+     {
+      "type": "radio_static",
+      "start": 0
+     }
+    ],
+    "callouts": [
+     {
+      "text": "JIM LOVELL",
+      "target": "actor:0",
+      "side": "up",
+      "color": "#2f6bff",
+      "start": 0.2,
+      "end": 3.4
+     },
+     {
+      "text": "2 MEN, 2 DAYS ONLY",
+      "at": [
+       0.565,
+       0.36
+      ],
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 3.8
+     }
+    ],
+    "camera": {
+     "auto": false,
+     "keys": [
+      {
+       "t": 0,
+       "x": 0.46,
+       "y": 0.43,
+       "zoom": 4.0
+      },
+      {
+       "t": 2.0,
+       "x": 0.46,
+       "y": 0.43,
+       "zoom": 3.6
+      },
+      {
+       "t": 3.6,
+       "x": 0.53,
+       "y": 0.42,
+       "zoom": 3.2
+      },
+      {
+       "t": 7.5,
+       "x": 0.56,
+       "y": 0.42,
+       "zoom": 3.8
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "Apollo thirteen, April nineteen seventy. Three astronauts, on their way to the Moon.",
+   "claim_ids": [
+    "c4"
+   ],
+   "transition": "zoom",
+   "visual": {
+    "kind": "world",
+    "sky": "space",
+    "aspect": 2.4,
+    "props": [
+     {
+      "type": "earth",
+      "at": [
+       0.1,
+       0.62
+      ],
+      "scale": 0.5,
+      "snap": false
+     },
+     {
+      "type": "moon",
+      "at": [
+       0.9,
+       0.58
+      ],
+      "scale": 0.4,
+      "snap": false
+     }
+    ],
+    "vehicles": [
+     {
+      "type": "apollo",
+      "color": "#c8ccd2",
+      "x": [
+       0.38,
+       0.6
+      ],
+      "y": 0.42,
+      "scale": 0.22,
+      "facing": "right"
+     }
+    ],
+    "callouts": [
+     {
+      "text": "EARTH",
+      "target": "prop:0",
+      "side": "up",
+      "color": "#7ad0ff",
+      "start": 0.3,
+      "end": 2.6
+     },
+     {
+      "text": "MOON",
+      "target": "prop:1",
+      "side": "up",
+      "color": "#ffffff",
+      "start": 2.4
+     },
+     {
+      "text": "APOLLO 13",
+      "target": "vehicle:0",
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 0.6
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.3,
+      "y": 0.45,
+      "zoom": 1.2
+     },
+     "to": {
+      "x": 0.62,
+      "y": 0.45,
+      "zoom": 1.3
+     }
+    }
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "The command module is dying. Power and oxygen are bleeding into space.",
+   "claim_ids": [
+    "c5"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "space",
+    "vehicles": [
+     {
+      "type": "apollo",
+      "color": "#c8ccd2",
+      "x": [
+       0.47,
+       0.53
+      ],
+      "y": 0.42,
+      "scale": 0.62,
+      "facing": "right",
+      "open": 1
+     }
+    ],
+    "actors": [
+     {
+      "character": "lovell",
+      "pose": "float",
+      "at": [
+       0.47,
+       0.44
+      ],
+      "scale": 0.42,
+      "snap": false,
+      "emote": [
+       {
+        "type": "fear",
+        "at": 0.4,
+        "dur": 1.8
+       }
+      ]
+     },
+     {
+      "character": "swigert",
+      "pose": "float",
+      "at": [
+       0.445,
+       0.42
+      ],
+      "scale": 0.42,
+      "snap": false
+     },
+     {
+      "character": "haise",
+      "pose": "float",
+      "at": [
+       0.455,
+       0.465
+      ],
+      "scale": 0.42,
+      "snap": false
+     }
+    ],
+    "fx": [
+     {
+      "type": "steam",
+      "at": [
+       0.34,
+       0.4
+      ]
+     },
+     {
+      "type": "leak",
+      "at": [
+       0.34,
+       0.38
+      ]
+     },
+     {
+      "type": "flicker"
+     }
+    ],
+    "sounds": [
+     {
+      "type": "hiss",
+      "start": 0
+     },
+     {
+      "type": "power_down",
+      "start": 1.8
+     }
+    ],
+    "hud": [
+     {
+      "label": "Oxygen",
+      "from": 100,
+      "to": 4,
+      "unit": "%",
+      "pos": "tr",
+      "alert": true
+     }
+    ],
+    "callouts": [
+     {
+      "text": "VENTING INTO SPACE",
+      "at": [
+       0.34,
+       0.36
+      ],
+      "side": "up",
+      "color": "#ff3b30",
+      "start": 1.4
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.44,
+      "y": 0.43,
+      "zoom": 3.0
+     },
+     "to": {
+      "x": 0.37,
+      "y": 0.42,
+      "zoom": 2.4
+     }
+    }
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "So they climb into the lunar module, Aquarius, and shut the main ship down.",
+   "claim_ids": [
+    "c3"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "space",
+    "vehicles": [
+     {
+      "type": "apollo",
+      "color": "#c8ccd2",
+      "x": [
+       0.47,
+       0.53
+      ],
+      "y": 0.42,
+      "scale": 0.62,
+      "facing": "right",
+      "open": 1
+     }
+    ],
+    "actors": [
+     {
+      "character": "lovell",
+      "pose": "float",
+      "path": [
+       [
+        0.45,
+        0.43
+       ],
+       [
+        0.55,
+        0.43
+       ]
+      ],
+      "progress": [
+       0.0,
+       0.7
+      ],
+      "scale": 0.42,
+      "snap": false
+     },
+     {
+      "character": "swigert",
+      "pose": "float",
+      "path": [
+       [
+        0.455,
+        0.44
+       ],
+       [
+        0.556,
+        0.442
+       ]
+      ],
+      "progress": [
+       0.1,
+       0.7999999999999999
+      ],
+      "scale": 0.42,
+      "snap": false
+     },
+     {
+      "character": "haise",
+      "pose": "float",
+      "path": [
+       [
+        0.46,
+        0.45
+       ],
+       [
+        0.562,
+        0.454
+       ]
+      ],
+      "progress": [
+       0.2,
+       0.8999999999999999
+      ],
+      "scale": 0.42,
+      "snap": false
+     }
+    ],
+    "fx": [
+     {
+      "type": "darkness",
+      "start": 3.0
+     }
+    ],
+    "sounds": [
+     {
+      "type": "power_down",
+      "start": 3.0
+     }
+    ],
+    "callouts": [
+     {
+      "text": "AQUARIUS",
+      "at": [
+       0.555,
+       0.36
+      ],
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 1.0
+     },
+     {
+      "text": "ODYSSEY: OFF",
+      "at": [
+       0.46,
+       0.5
+      ],
+      "side": "down",
+      "color": "#ff3b30",
+      "start": 3.0
+     }
+    ],
+    "camera": {
+     "auto": false,
+     "keys": [
+      {
+       "t": 0,
+       "x": 0.48,
+       "y": 0.43,
+       "zoom": 3.4
+      },
+      {
+       "t": 3.0,
+       "x": 0.53,
+       "y": 0.43,
+       "zoom": 3.6
+      },
+      {
+       "t": 6,
+       "x": 0.5,
+       "y": 0.43,
+       "zoom": 2.8
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "It's thirty eight degrees inside. Each man gets less than a cup of water a day.",
+   "claim_ids": [
+    "c6"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "space",
+    "vehicles": [
+     {
+      "type": "apollo",
+      "color": "#c8ccd2",
+      "x": [
+       0.47,
+       0.53
+      ],
+      "y": 0.42,
+      "scale": 0.62,
+      "facing": "right",
+      "open": 1
+     }
+    ],
+    "actors": [
+     {
+      "character": "lovell",
+      "pose": "huddle",
+      "at": [
+       0.553,
+       0.425
+      ],
+      "scale": 0.42,
+      "snap": false,
+      "emote": [
+       {
+        "type": "cold",
+        "at": 0.4,
+        "dur": 1.8
+       }
+      ]
+     },
+     {
+      "character": "swigert",
+      "pose": "huddle",
+      "at": [
+       0.547,
+       0.44
+      ],
+      "scale": 0.42,
+      "snap": false
+     },
+     {
+      "character": "haise",
+      "pose": "huddle",
+      "at": [
+       0.56,
+       0.445
+      ],
+      "scale": 0.42,
+      "snap": false,
+      "emote": [
+       {
+        "type": "cold",
+        "at": 2.5,
+        "dur": 1.8
+       }
+      ]
+     }
+    ],
+    "fx": [
+     {
+      "type": "snow",
+      "intensity": 0.3
+     },
+     {
+      "type": "darkness"
+     }
+    ],
+    "hud": [
+     {
+      "label": "Cabin",
+      "from": 70,
+      "to": 38,
+      "unit": "°F",
+      "pos": "tr",
+      "alert": true,
+      "when": [
+       0,
+       2.6
+      ]
+     }
+    ],
+    "callouts": [
+     {
+      "text": "6.8 OZ OF WATER A DAY",
+      "at": [
+       0.555,
+       0.38
+      ],
+      "side": "up",
+      "color": "#7ad0ff",
+      "start": 2.6
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.555,
+      "y": 0.43,
+      "zoom": 3.8
+     },
+     "to": {
+      "x": 0.555,
+      "y": 0.43,
+      "zoom": 4.0
+     }
+    }
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "Then carbon dioxide starts to build up. The spare filters don't fit.",
+   "claim_ids": [
+    "c7"
+   ],
+   "pace": "fast",
+   "visual": {
+    "kind": "world",
+    "sky": "space",
+    "vehicles": [
+     {
+      "type": "apollo",
+      "color": "#c8ccd2",
+      "x": [
+       0.47,
+       0.53
+      ],
+      "y": 0.42,
+      "scale": 0.62,
+      "facing": "right",
+      "open": 1
+     }
+    ],
+    "actors": [
+     {
+      "character": "lovell",
+      "pose": "float",
+      "at": [
+       0.553,
+       0.425
+      ],
+      "scale": 0.42,
+      "snap": false,
+      "emote": [
+       {
+        "type": "alarm",
+        "at": 0.4,
+        "dur": 1.8
+       }
+      ]
+     },
+     {
+      "character": "swigert",
+      "pose": "struggle",
+      "at": [
+       0.547,
+       0.44
+      ],
+      "scale": 0.42,
+      "snap": false
+     },
+     {
+      "character": "haise",
+      "pose": "huddle",
+      "at": [
+       0.56,
+       0.445
+      ],
+      "scale": 0.42,
+      "snap": false
+     }
+    ],
+    "fx": [
+     {
+      "type": "gas_cloud",
+      "at": [
+       0.555,
+       0.43
+      ]
+     },
+     {
+      "type": "pulse"
+     },
+     {
+      "type": "darkness"
+     }
+    ],
+    "sounds": [
+     {
+      "type": "master_caution",
+      "start": 0.3
+     },
+     {
+      "type": "breathing",
+      "start": 0
+     }
+    ],
+    "hud": [
+     {
+      "label": "CO2",
+      "from": 2,
+      "to": 15,
+      "unit": "mmHg",
+      "pos": "tr",
+      "alert": true
+     }
+    ],
+    "callouts": [
+     {
+      "text": "WRONG SHAPE",
+      "target": "actor:1",
+      "side": "up",
+      "color": "#ff3b30",
+      "start": 2.2
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.555,
+      "y": 0.43,
+      "zoom": 4.0
+     },
+     "to": {
+      "x": 0.55,
+      "y": 0.43,
+      "zoom": 4.0
+     }
+    }
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "Engineers in Houston build a fix from duct tape and plastic torn from the manuals.",
+   "claim_ids": [
+    "c7"
+   ],
+   "transition": "whip",
+   "visual": {
+    "kind": "world",
+    "sky": "none",
+    "ground": {
+     "y": 0.74,
+     "material": "concrete"
+    },
+    "props": [
+     {
+      "type": "console",
+      "at": [
+       0.2,
+       0.74
+      ],
+      "scale": 0.7
+     },
+     {
+      "type": "console",
+      "at": [
+       0.4,
+       0.74
+      ],
+      "scale": 0.7
+     },
+     {
+      "type": "console",
+      "at": [
+       0.6,
+       0.74
+      ],
+      "scale": 0.7
+     },
+     {
+      "type": "console",
+      "at": [
+       0.8,
+       0.74
+      ],
+      "scale": 0.7
+     },
+     {
+      "type": "co2_box",
+      "at": [
+       0.52,
+       0.74
+      ],
+      "scale": 0.55
+     }
+    ],
+    "actors": [
+     {
+      "character": "flight",
+      "pose": "sit",
+      "at": [
+       0.28,
+       0.74
+      ],
+      "scale": 0.8,
+      "facing": "right"
+     },
+     {
+      "character": "flight",
+      "pose": "sit",
+      "at": [
+       0.72,
+       0.74
+      ],
+      "scale": 0.8,
+      "facing": "left"
+     },
+     {
+      "character": "engineers",
+      "pose": "kneel",
+      "at": [
+       0.46,
+       0.74
+      ],
+      "scale": 0.8,
+      "facing": "right",
+      "emote": [
+       {
+        "type": "idea",
+        "at": 1.0,
+        "dur": 1.8
+       }
+      ]
+     },
+     {
+      "character": "engineers",
+      "pose": "point",
+      "at": [
+       0.58,
+       0.74
+      ],
+      "scale": 0.8,
+      "facing": "left"
+     }
+    ],
+    "callouts": [
+     {
+      "text": "HOUSTON",
+      "at": [
+       0.5,
+       0.55
+      ],
+      "side": "up",
+      "color": "#ffffff",
+      "start": 0.1,
+      "end": 1.6
+     },
+     {
+      "text": "DUCT TAPE + PLASTIC",
+      "target": "prop:4",
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 1.6
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.5,
+      "y": 0.62,
+      "zoom": 1.6
+     },
+     "to": {
+      "x": 0.52,
+      "y": 0.66,
+      "zoom": 2.6
+     }
+    }
+   }
+  },
+  {
+   "id": "s9",
+   "narration": "They swing around the Moon, farther from Earth than any humans before.",
+   "claim_ids": [
+    "c8"
+   ],
+   "transition": "zoom",
+   "visual": {
+    "kind": "world",
+    "sky": "space",
+    "props": [
+     {
+      "type": "moon",
+      "at": [
+       0.5,
+       0.75
+      ],
+      "scale": 0.9,
+      "snap": false
+     }
+    ],
+    "vehicles": [
+     {
+      "type": "apollo",
+      "color": "#c8ccd2",
+      "path": [
+       [
+        0.15,
+        0.28
+       ],
+       [
+        0.5,
+        0.18
+       ],
+       [
+        0.85,
+        0.3
+       ]
+      ],
+      "x": [
+       0.15,
+       0.85
+      ],
+      "y": [
+       0.28,
+       0.3
+      ],
+      "scale": 0.2,
+      "facing": "right"
+     }
+    ],
+    "hud": [
+     {
+      "label": "From Earth",
+      "from": 210000,
+      "to": 248655,
+      "unit": "mi",
+      "pos": "tr"
+     }
+    ],
+    "callouts": [
+     {
+      "text": "FARTHEST HUMANS EVER",
+      "target": "vehicle:0",
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 1.6
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.35,
+      "y": 0.4,
+      "zoom": 1.3
+     },
+     "to": {
+      "x": 0.62,
+      "y": 0.4,
+      "zoom": 1.5
+     }
+    }
+   }
+  },
+  {
+   "id": "s10",
+   "narration": "Four days in the lifeboat. On April seventeenth, Jim Lovell and his crew splash down alive in the Pacific.",
+   "claim_ids": [
+    "c9",
+    "c10"
+   ],
+   "reveal": true,
+   "visual": {
+    "kind": "world",
+    "sky": "day",
+    "water": {
+     "y": 0.68
+    },
+    "transition": "zoom",
+    "props": [
+     {
+      "type": "parachute",
+      "at": [
+       0.49,
+       0.415
+      ],
+      "scale": 0.4,
+      "snap": false,
+      "anim": {
+       "start": 0,
+       "end": 3.0,
+       "dy": 0.23,
+       "ease": "out"
+      }
+     },
+     {
+      "type": "parachute",
+      "at": [
+       0.5,
+       0.415
+      ],
+      "scale": 0.4,
+      "snap": false,
+      "anim": {
+       "start": 0,
+       "end": 3.0,
+       "dy": 0.23,
+       "ease": "out"
+      }
+     },
+     {
+      "type": "parachute",
+      "at": [
+       0.51,
+       0.415
+      ],
+      "scale": 0.4,
+      "snap": false,
+      "anim": {
+       "start": 0,
+       "end": 3.0,
+       "dy": 0.23,
+       "ease": "out"
+      }
+     },
+     {
+      "type": "cm_capsule",
+      "at": [
+       0.5,
+       0.45
+      ],
+      "scale": 0.32,
+      "snap": false,
+      "anim": {
+       "start": 0,
+       "end": 3.0,
+       "dy": 0.23,
+       "ease": "out"
+      }
+     }
+    ],
+    "vehicles": [
+     {
+      "type": "ship",
+      "x": [
+       0.92,
+       0.85
+      ],
+      "y": 0.68,
+      "scale": 0.35,
+      "facing": "left"
+     },
+     {
+      "type": "helicopter",
+      "x": [
+       0.75,
+       0.6
+      ],
+      "y": 0.4,
+      "scale": 0.4,
+      "facing": "left"
+     }
+    ],
+    "fx": [
+     {
+      "type": "splash",
+      "at": [
+       0.5,
+       0.68
+      ],
+      "start": 3.0
+     }
+    ],
+    "sounds": [
+     {
+      "type": "splash",
+      "start": 3.0
+     },
+     {
+      "type": "helicopter",
+      "start": 2.0
+     }
+    ],
+    "hud": [
+     {
+      "label": "Day",
+      "from": 1,
+      "to": 4,
+      "pos": "tr",
+      "when": [
+       0,
+       2.5
+      ]
+     }
+    ],
+    "callouts": [
+     {
+      "text": "ALL 3 ALIVE",
+      "target": "prop:3",
+      "side": "up",
+      "color": "#3ddc84",
+      "start": 3.4
+     }
+    ],
+    "camera": {
+     "auto": false,
+     "keys": [
+      {
+       "t": 0,
+       "x": 0.5,
+       "y": 0.42,
+       "zoom": 2.4
+      },
+      {
+       "t": 3.0,
+       "x": 0.5,
+       "y": 0.62,
+       "zoom": 2.6
+      },
+      {
+       "t": 7,
+       "x": 0.56,
+       "y": 0.6,
+       "zoom": 2.0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "s11",
+   "narration": "They lost thirty one pounds between them, but all three came home. Would you have climbed into that lifeboat?",
+   "claim_ids": [
+    "c11"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "day",
+    "ground": {
+     "y": 0.74,
+     "material": "metal"
+    },
+    "transition": "fade",
+    "props": [
+     {
+      "type": "flag",
+      "at": [
+       0.8,
+       0.74
+      ],
+      "scale": 0.7
+     }
+    ],
+    "actors": [
+     {
+      "character": "lovell",
+      "pose": "cheer",
+      "at": [
+       0.4,
+       0.74
+      ],
+      "scale": 0.85,
+      "emote": [
+       {
+        "type": "relief",
+        "at": 0.5,
+        "dur": 1.8
+       }
+      ]
+     },
+     {
+      "character": "swigert",
+      "pose": "wave",
+      "at": [
+       0.5,
+       0.74
+      ],
+      "scale": 0.85,
+      "emote": [
+       {
+        "type": "relief",
+        "at": 0.8,
+        "dur": 1.8
+       }
+      ]
+     },
+     {
+      "character": "haise",
+      "pose": "wave",
+      "at": [
+       0.6000000000000001,
+       0.74
+      ],
+      "scale": 0.85,
+      "emote": [
+       {
+        "type": "relief",
+        "at": 1.1,
+        "dur": 1.8
+       }
+      ]
+     }
+    ],
+    "callouts": [
+     {
+      "text": "−31 LB BETWEEN THEM",
+      "target": "actor:1",
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 0.3,
+      "end": 3.4
+     },
+     {
+      "text": "WOULD YOU?",
+      "at": [
+       0.5,
+       0.45
+      ],
+      "side": "up",
+      "color": "#ffffff",
+      "start": 3.6
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.5,
+      "y": 0.62,
+      "zoom": 2.0
+     },
+     "to": {
+      "x": 0.5,
+      "y": 0.6,
+      "zoom": 1.5
+     }
+    }
+   }
+  }
+ ],
+ "metadata": {
+  "youtube_title": "3 Astronauts Survived in a Lifeboat Built for 2 Men and 2 Days",
+  "hashtags": [
+   "#Apollo13",
+   "#NASA",
+   "#Space"
+  ]
+ }
+}

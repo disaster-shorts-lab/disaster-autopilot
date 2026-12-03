@@ -263,26 +263,61 @@ const Canoe = ({ c }: { c: string }) => (
     <path d="M -120 -8 L 120 -8" stroke="#3a2614" strokeWidth={5} /><line x1={-100} y1={4} x2={100} y2={4} stroke="#3a2614" strokeWidth={2} opacity={0.6} /></g>
 );
 
+
+/** Apolo 13 en corte (3-12-2026): módulo de servicio con la bahía 4 y los tanques de oxígeno, módulo de mando Odyssey con su cabina,
+ *  túnel y módulo lunar Aquarius (etapa de ascenso con cabina + etapa de descenso dorada con patas). open 0–1 = el panel de la
+ *  bahía 4 salta y el tanque 2 revienta. (0,0) = centro de la nave; mira a la derecha. Los astronautas se colocan encima en coordenadas del mundo. */
+const Apollo = ({ c, t, open = 0 }: { c: string; t: number; open?: number }) => {
+  const o = Math.max(0, Math.min(1, open));
+  return (
+    <g>
+      <path d="M -470 -55 L -420 -40 L -420 40 L -470 55 Z" fill="#4a5058" {...st} />
+      <rect x={-420} y={-80} width={300} height={160} fill={c} {...st} />
+      {[-360, -300, -240, -180].map((x) => <line key={x} x1={x} y1={-80} x2={x} y2={80} stroke={INK} strokeWidth={2} opacity={0.45} />)}
+      <rect x={-340} y={-70} width={110} height={140} fill="#2a2f36" />
+      <circle cx={-310} cy={-25} r={22} fill="#7ad0ff" {...st} strokeWidth={3} /><text x={-310} y={-20} textAnchor="middle" fontSize={14} fontWeight={800} fill="#0b1a26">O2</text>
+      <circle cx={-260} cy={25} r={22} fill={o > 0.05 ? "#3a2a20" : "#7ad0ff"} {...st} strokeWidth={3} />
+      {o > 0.05 ? <g>{[...Array(10)].map((_, i) => { const a = i * 0.63 + t; const r = 26 + o * 70 + (i % 3) * 10; return <circle key={i} cx={-260 + Math.cos(a) * r * 0.6} cy={25 + Math.sin(a) * r * 0.8 - o * 40} r={10 + (i % 4) * 4} fill="#e8eef4" opacity={0.55 * (1 - o * 0.4)} />; })}</g> : null}
+      <rect x={-345} y={-82 - o * 160} width={120} height={16} fill={c} {...st} transform={`rotate(${-o * 70} -285 ${-82 - o * 160})`} />
+      <text x={-285} y={102} textAnchor="middle" fontSize={20} fontWeight={800} fill="#ffffff" opacity={0.8}>SERVICE MODULE</text>
+      <path d="M -120 -86 L 30 -18 L 30 18 L -120 86 Z" fill="#e8ecf0" {...st} />
+      <path d="M -104 -66 L 14 -14 L 14 14 L -104 66 Z" fill="#232a33" />
+      <path d="M -96 30 L -20 6 M -96 46 L -24 20 M -96 14 L -16 -8" stroke="#5a646e" strokeWidth={6} strokeLinecap="round" />
+      <rect x={-34} y={-30} width={14} height={10} fill="#7ad0ff" opacity={0.7} />
+      <text x={-45} y={118} textAnchor="middle" fontSize={20} fontWeight={800} fill="#ffffff" opacity={0.8}>ODYSSEY</text>
+      <rect x={30} y={-13} width={36} height={26} fill="#c8ccd2" {...st} />
+      <path d="M 66 -96 L 200 -96 L 214 -60 L 214 78 L 66 78 Z" fill="#b8bcc4" {...st} />
+      <path d="M 80 -82 L 196 -82 L 202 -56 L 202 64 L 80 64 Z" fill="#232a33" />
+      <path d="M 186 -78 L 200 -56 L 186 -46 Z" fill="#7ad0ff" opacity={0.75} />
+      <text x={140} y={118} textAnchor="middle" fontSize={20} fontWeight={800} fill="#ffffff" opacity={0.8}>AQUARIUS</text>
+      <path d="M 214 -80 L 330 -80 L 350 -50 L 350 60 L 330 86 L 214 86 Z" fill="#d8a21a" {...st} />
+      {[[-80, -130], [86, 140]].map(([y, y2], i) => <path key={i} d={`M 300 ${y} L 400 ${y2} M 380 ${y2} L 420 ${y2}`} stroke={INK} strokeWidth={6} fill="none" />)}
+      <path d="M 350 0 L 400 0" stroke={INK} strokeWidth={6} /><circle cx={225} cy={-88} r={5} fill="#ff3b30" opacity={0.6 + 0.4 * Math.sin(t * 6)} />
+    </g>
+  );
+};
+
 export const VEHICLES2 = ["jumbo", "trijet", "tanker_plane", "bomber", "cargo_ship", "ferry", "cruise", "tanker", "sailing_ship", "raft",
-  "oil_rig", "freight_train", "high_speed_train", "bus", "drill_rig", "spacecraft", "satellite", "capsule", "missile", "electra", "canoe"] as const;
+  "oil_rig", "freight_train", "high_speed_train", "bus", "drill_rig", "spacecraft", "satellite", "capsule", "missile", "electra", "canoe", "apollo"] as const;
 
 export const COLOR2: Record<string, string> = { jumbo: "#c0392b", trijet: "#2e6da4", tanker_plane: "#8a949e", bomber: "#6a747e", cargo_ship: "#c0392b",
   ferry: "#1f5fa8", cruise: "#d8a21a", tanker: "#1c2430", sailing_ship: "#2a2018", raft: "#f07a1a", oil_rig: "#8a949e", freight_train: "#1f2a44",
-  high_speed_train: "#c0392b", bus: "#f2b51a", drill_rig: "#d8a21a", spacecraft: "#d8dce0", satellite: "#c9a24a", capsule: "#f4f4f0", missile: "#eceae2", electra: "#c0392b", canoe: "#7a4a24" };
+  high_speed_train: "#c0392b", bus: "#f2b51a", drill_rig: "#d8a21a", spacecraft: "#d8dce0", satellite: "#c9a24a", capsule: "#f4f4f0", missile: "#eceae2", electra: "#c0392b", canoe: "#7a4a24", apollo: "#c8ccd2" };
 
 export const LEN2: Record<string, number> = { jumbo: 840, trijet: 680, tanker_plane: 680, bomber: 860, cargo_ship: 950, ferry: 880, cruise: 990,
   tanker: 1020, sailing_ship: 740, raft: 240, oil_rig: 660, freight_train: 1100, high_speed_train: 840, bus: 430, drill_rig: 450, spacecraft: 620,
-  satellite: 500, capsule: 80, missile: 650, electra: 640, canoe: 350 };
+  satellite: 500, capsule: 80, missile: 650, electra: 640, canoe: 350, apollo: 900 };
 
 export const FIRE2: Record<string, [number, number]> = { jumbo: [-110, 56], trijet: [-275, -100], tanker_plane: [0, 50], bomber: [-120, 0],
   cargo_ship: [-360, -250], ferry: [0, -150], cruise: [-200, -330], tanker: [0, -60], sailing_ship: [0, -60], raft: [0, -30], oil_rig: [110, -200],
   freight_train: [-200, -110], high_speed_train: [0, -130], bus: [0, -150], drill_rig: [0, -90], spacecraft: [-140, 0], satellite: [0, 0],
-  capsule: [0, 0], missile: [-330, 0], electra: [40, 22], canoe: [0, -10] };
+  capsule: [0, 0], missile: [-330, 0], electra: [40, 22], canoe: [0, -10], apollo: [-260, 25] };
 
 export const Vehicle2: React.FC<{ type: string; c: string; t: number; lit: boolean; open?: number }> = ({ type, c, t, lit, open }) => {
   switch (type) {
     case "electra": return <Electra c={c} lit={lit} t={t} />;
     case "canoe": return <Canoe c={c} />;
+    case "apollo": return <Apollo c={c} t={t} open={open} />;
     case "jumbo": return <Jumbo c={c} lit={lit} />;
     case "trijet": return <Trijet c={c} lit={lit} />;
     case "tanker_plane": return <TankerPlane c={c} />;

@@ -416,6 +416,15 @@
           "instagram": "https://www.instagram.com/reel/Dgf2RaYNcYV/"
         }
       }
+    },
+    {
+      "id": "2026-12-03-apollo-13-01-en",
+      "case": "Apollo 13",
+      "pillar": "survival",
+      "style": "cutaway",
+      "status": "drafted",
+      "date": "1970-04-13",
+      "note": "Luis 3-12 21:49: el siguiente; eligió Apolo 13 y dejó el estilo a mi criterio → corte 2D (el que funciona en YouTube y el que mejor enseña la nave por dentro). Piezas nuevas: apollo (nave en corte con bahía 4 que revienta, open animable), moon, earth, co2_box, cm_capsule. Hashtags A."
     }
   ],
   "series_pending": []

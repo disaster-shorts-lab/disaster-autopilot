@@ -14,7 +14,7 @@ export const PROPS2 = [
   "storage_tank", "lighthouse", "crane", "iceberg", "ice_floe", "drill_pipe",
   // objetos
   "bomb", "parachute", "console", "stretcher", "seat", "wheel", "suitcase", "campfire", "cactus", "palm", "jungle_tree", "fence",
-  "sandbags", "buoy", "anchor", "life_jacket", "radio", "oxygen_mask", "hazard_sign", "gas_cylinder", "cart", "dune", "rock_pillar", "seat_row", "candy_bag", "jerrycan", "hut",
+  "sandbags", "buoy", "anchor", "life_jacket", "radio", "oxygen_mask", "hazard_sign", "gas_cylinder", "cart", "dune", "rock_pillar", "seat_row", "candy_bag", "jerrycan", "hut", "moon", "earth", "co2_box", "cm_capsule",
 ] as const;
 
 export const Prop2: React.FC<{ type: string; c?: string; t: number; dx: number; dy: number; label?: string }> = ({ type, c, t, dx, dy, label }) => {
@@ -120,6 +120,20 @@ export const Prop2: React.FC<{ type: string; c?: string; t: number; dx: number; 
       <rect x={-30} y={-250} width={60} height={110} fill="#2a1a10" {...st} />
       <path d={`M -220 -260 L 0 -380 L 220 -260 Z`} fill={c ?? "#c9a24a"} {...st} />{[...Array(12)].map((_, i) => <line key={i} x1={-200 + i * 36} y1={-262} x2={-192 + i * 32 + Math.sin(t * 2 + i) * 2} y2={-250} stroke="#8a6a2a" strokeWidth={3} />)}
       <path d="M -60 -120 L -110 0 M -30 -120 L -80 0" stroke="#5a3a20" strokeWidth={6} /></g>;
+    case "moon": return <g><circle cx={0} cy={-200} r={200} fill={c ?? "#b8bcc4"} {...st} />{[[-60, -260, 38], [70, -150, 26], [-20, -110, 18], [60, -300, 22], [-110, -170, 16]].map(([x, y, r], i) => <circle key={i} cx={x} cy={y} r={r} fill="#8a9098" opacity={0.8} />)}
+      <path d="M 60 -390 A 200 200 0 0 1 60 -10 A 230 230 0 0 0 60 -390 Z" fill="#000" opacity={0.25} /></g>;
+    case "earth": return <g><circle cx={0} cy={-200} r={200} fill={c ?? "#2e6da4"} {...st} />
+      <path d="M -120 -300 Q -60 -340 -10 -290 Q 20 -250 -40 -220 Q -90 -200 -130 -240 Z M 40 -160 Q 110 -190 140 -120 Q 120 -60 60 -70 Q 20 -110 40 -160 Z" fill="#3a9a4a" />
+      {[0, 1, 2].map((i) => <path key={i} d={`M ${-160 + i * 60 + Math.sin(t * 0.3 + i) * 10} ${-330 + i * 90} q 60 -20 120 0`} stroke="#ffffff" strokeWidth={10} fill="none" opacity={0.7} strokeLinecap="round" />)}</g>;
+    case "co2_box": return <g>   {/* «el buzón»: filtro cuadrado del módulo de mando metido en un agujero redondo con bolsas de plástico, cartón y cinta americana */}
+      <rect x={-60} y={-120} width={120} height={120} fill={c ?? "#c8ccd2"} {...st} /><rect x={-48} y={-108} width={96} height={96} fill="#e8e8e0" />
+      {[-30, 0, 30].map((x) => <line key={x} x1={x} y1={-108} x2={x} y2={-12} stroke="#b0b0a8" strokeWidth={3} />)}
+      <path d="M -70 -90 L 70 -100 M -72 -40 L 72 -30" stroke="#9aa3ae" strokeWidth={18} opacity={0.95} /><path d="M -70 -90 L 70 -100 M -72 -40 L 72 -30" stroke="#c8ccd2" strokeWidth={4} opacity={0.6} />
+      <path d={`M 60 -60 Q 120 ${-60 + Math.sin(t * 2) * 6} 150 -20 L 170 40`} fill="none" stroke="#3a4048" strokeWidth={22} strokeLinecap="round" />
+      <path d="M -60 -120 Q 0 -160 60 -120" fill="none" stroke="#ffffff" strokeWidth={4} opacity={0.6} /></g>;
+    case "cm_capsule": return <g>   {/* módulo de mando amerizado: cono con su escudo térmico y la escotilla; (0,0) = línea de flotación */}
+      <path d="M -110 0 L -40 -130 L 40 -130 L 110 0 Z" fill={c ?? "#e8ecf0"} {...st} /><rect x={-116} y={-6} width={232} height={22} rx={8} fill="#6a4a2a" {...st} />
+      <rect x={-18} y={-100} width={36} height={44} rx={4} fill="#2a3442" {...st} /><circle cx={-60} cy={-50} r={8} fill="#7ad0ff" {...st} strokeWidth={2} /></g>;
     case "rock_pillar": return <path d="M -70 0 L -60 -260 L -30 -320 L 20 -330 L 60 -280 L 70 0 Z" fill={c ?? "#8c7a62"} {...st} />;
     default: return null;
   }

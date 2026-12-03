@@ -169,7 +169,7 @@ export const Vehicle: React.FC<{ v: VehicleSpec; t: number; lit: boolean }> = ({
     case "car": return <Car c={c} />;
     case "truck": return <Car c={c} truck />;
     case "rocket": return <Rocket c={c} />;
-    default: return <Vehicle2 type={v.type} c={v.color ?? COLOR2[v.type] ?? "#5a646e"} t={t} lit={lit} open={v.open} />;
+    default: return <Vehicle2 type={v.type} c={v.color ?? COLOR2[v.type] ?? "#5a646e"} t={t} lit={lit} open={Array.isArray(v.open) ? Math.max(0, Math.min(1, (t - v.open[0]) / Math.max(0.01, v.open[1] - v.open[0]))) : v.open} />;
   }
 };
 

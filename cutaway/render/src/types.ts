@@ -45,7 +45,7 @@ export interface VehicleSpec {
   type: "airliner" | "small_plane" | "jet" | "helicopter" | "ship" | "liner" | "steamer" | "boat" | "lifeboat" | "submarine" | "train" | "car" | "truck" | "rocket"
     | "jumbo" | "trijet" | "tanker_plane" | "bomber" | "cargo_ship" | "ferry" | "cruise" | "tanker" | "sailing_ship" | "raft" | "oil_rig"
     | "freight_train" | "high_speed_train" | "bus" | "drill_rig" | "spacecraft" | "satellite" | "capsule" | "missile";
-  open?: number;                           // ferry: visera de proa abierta (0–1)
+  open?: number | [number, number];        // ferry: visera abierta (0–1); apollo: bahía 4 reventada. [a, b] = se abre de a a b segundos
   blur?: boolean | number;                 // desenfoque de movimiento (por defecto sí; número = intensidad, false = sin)
   when?: [number, number];                 // segundos de la escena en que ocurre la animación de x/y/tilt/path (por defecto toda)
   ease?: "linear" | "inOut" | "out" | "in";

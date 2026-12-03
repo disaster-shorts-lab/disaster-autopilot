@@ -111,6 +111,11 @@ Todo está en `cutaway/spec.json` (el validador rechaza cualquier nombre que no 
   `wheel`, `suitcase`, `campfire`, `cactus`, `palm`, `jungle_tree`, `fence`, `sandbags`, `buoy`, `anchor`, `life_jacket`, `radio`, `oxygen_mask` (mascarillas que caen),
   `hazard_sign` (trébol radiactivo), `gas_cylinder`, `cart` (vagoneta de mina), `dune`, `rock_pillar`.
 
+**Añadidos el 3-12-2026 (Apolo 13):** vehículo `apollo` (la nave en corte: módulo de servicio con la bahía 4 y los tanques de O2 —`open: 0–1`
+hace saltar el panel y reventar el tanque 2—, módulo de mando Odyssey con la cabina por dentro, túnel y módulo lunar Aquarius con su cabina; los
+astronautas se ponen encima con `snap: false` y `pose: "float"`); objetos `moon`, `earth` (círculos de 400 px a escala 1, (0,0) = abajo) y `co2_box`
+(«el buzón»: filtro cuadrado encajado con bolsas, cartón y cinta americana, con su manguera).
+
 **Añadidos el 3-12-2026 (Koepcke):** vehículos `electra` (Lockheed L-188 Electra, turbohélice de 4 motores con hélices girando: LANSA 508) y
 `canoe` (piragua de tronco; admite gente dentro con `in`); objetos `seat_row` (fila de 3 asientos de avión con una chica atada en el centro que
 agita los brazos; `label: "empty"` sin ella; con `anim` cae girando), `candy_bag` (bolsa de caramelos), `jerrycan` (bidón de gasolina), `hut`
