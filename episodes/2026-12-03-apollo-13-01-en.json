@@ -322,7 +322,7 @@
     ],
     "fx": [
      {
-      "type": "alarm"
+      "type": "pulse"
      },
      {
       "type": "steam",
@@ -547,9 +547,6 @@
        0.34,
        0.38
       ]
-     },
-     {
-      "type": "flicker"
      }
     ],
     "sounds": [

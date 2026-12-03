@@ -1,5 +1,5 @@
 {
  "episode": "2026-12-03-apollo-13-01-en",
- "fingerprint": "b27ab27ff54c25c9",
- "note": "Revisada plano a plano (34 planos ≤2 s) el 3-12-2026: explosión, Lovell, Aquarius, frío, CO2, Houston, la Luna, amerizaje"
+ "fingerprint": "b9445d4d4763bf90",
+ "note": "Mismos planos; se quitan el aviso rojo parpadeante (s2) y el parpadeo (s4), que el control leía como cortes secos"
 }
