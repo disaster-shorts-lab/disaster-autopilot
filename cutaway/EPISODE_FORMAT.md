@@ -150,6 +150,8 @@ Todo está en `cutaway/spec.json` (el validador rechaza cualquier nombre que no 
 - Cada frase se puede actuar: un verbo que un personaje hace o algo que la cámara enseña. Cada sustantivo importante tiene su imagen.
 - 3–6 rótulos dentro de la escena (`callouts`, `label`, carteles) con un dato.
 - El final es lo más espectacular o la imagen que cierra el gancho; nada de outro largo.
+- Título de YouTube (datos 3-12-2026): nombrar el **suceso físico enorme y a las personas** («A Passenger Saw the Crack Before This Plane Lost Its Roof»,
+  «For 17 Days, the World Thought These 33 Men Were Dead»). Nada de títulos sobre la causa técnica pequeña («One Half-Inch Plate», «Tiny Crack») ni vagos («One Idea Nobody Had Tried»).
 - Título con patrón de misterio: "The [objeto/persona] That [hizo algo imposible]", "Why [algo obvio] Didn't [funcionar]", "A [persona] Saw [X] Before [catástrofe]".
 - Tono: respeto por las víctimas (nada de chistes sobre muertes; una víctima con nombre se muestra con un rótulo, nunca su muerte de forma gráfica).
 - Transiciones: como mucho 2 `cut`/`flash` por vídeo; el resto `fade`, `whip`, `zoom` o `slide`.

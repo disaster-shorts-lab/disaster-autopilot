@@ -35,6 +35,20 @@ Responde a Luis en español. Proyecto: Shorts verticales en inglés sobre desast
     Priorizar EE. UU. + muchas víctimas + hecho físico visible + personas atrapadas o rescatadas; menos aviación técnica salvo casos muy famosos.
   - Datos que faltan: vidIQ conectado a otra cuenta (no Mayday Atlas) y sin créditos → sin retención de YouTube; sin cifras de YT de Tenerife,
     Titanic, Tham Luang 1 y 3; Damascus Titan sin cifras en ninguna red; AF447 dio error en YouTube.
+- **Análisis 3-12-2026** (19 vídeos con cifras de Buffer; YouTube medido el 2-12 a las 22:55, IG/TT el 3-12; tendencias, no pruebas):
+  - YouTube es **todo o nada**: 6 vídeos entre 1.023 y 1.367 vistas (Aloha, Tham Luang 2, Chile, Deepwater, Hyatt, Goldsboro; todos corte
+    transversal 2D) y el resto entre 116 y 286 (United, I-35W, Silver Bridge = infografía; El Faro = corte; Quecreek y Hudson = 3D, con 5–23 h de vida).
+  - Títulos de los que despegan en YT: suceso físico enorme + personas («Plane Lost Its Roof», «33 Men Were Dead», «Hydrogen Bomb Fell on North
+    Carolina», «Skywalks on a Dance»). Los que no: la causa técnica o algo vago («One Half-Inch Plate», «Tiny Crack», «Throttles Only»,
+    «Captain Didn't Turn Away», «One Idea Nobody Had Tried»).
+  - Instagram (% del vídeo visto de media): infografía ~34 %, corte ~31 %, 3D ~25 % (Hudson 10 %, Quecreek 18 %, Fitzgerald 28 %, Ralston 46 %
+    con solo 71 vistas — el primero con plano a plano). Mejores: Tenerife 51 %, Ralston 46 %, Deepwater 45 %. Peores: Hudson 10 %, Hyatt 13 %.
+  - TikTok: todos atascados en 265–400 vistas (alcance = vistas: solo el grupo de prueba) y 4–8 s vistos de media; ninguno pasa al siguiente grupo.
+  - Interacción casi nula: en total 9 comentarios, 9 guardados y 1 compartido en 19 vídeos; YT ~2–3 likes por 100 vistas (Hudson 4,9).
+  - Hashtags: todos llevan #Shorts #TrueStory + 1–3 del caso → no hay contraste para medirlos; no explican las diferencias (#AviationDisaster
+    está en el mejor y en los peores). Hora y duración (50–76 s) tampoco separan ganadores de perdedores con estos datos.
+  - Decisiones: títulos de YouTube con el suceso físico y las personas (regla en EPISODE_FORMAT.md); vigilar el 3D frente al corte 2D con
+    cifras de YT de ≥3 días antes de seguir solo en 3D (decide Luis); la pregunta de comentarios también dicha/escrita al final del vídeo.
 
 ## Horario (norma de Luis, 26-11-2026): público de EE. UU.
 - Publicación a las **19:00** y a las **00:00** de Madrid (1 PM y 6 PM en la costa este). Producciones automáticas a las 17:46 y 22:46;
