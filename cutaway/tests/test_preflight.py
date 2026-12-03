@@ -16,3 +16,11 @@ def test_preflight_blocks_the_same_things_as_final_qa():
     blocked = [n for n in names if any(b in n for b in preflight.BLOCK)]
     assert "pantalla en movimiento %" not in blocked
     assert set(blocked) == set(names) - {"pantalla en movimiento %"}
+
+
+def test_final_video_fits_github():
+    """Koepcke (3-12-2026): final.mp4 de 108 MB rechazado por GitHub (>100 MB). Tope de bitrate en la mezcla y QA que bloquea."""
+    from cutaway.engine import qa, run
+    import inspect
+    assert "-maxrate" in inspect.getsource(run.mix)
+    assert int(run.MAX_VIDEO_RATE.rstrip("M")) * 70 / 8 < qa.MAX_FILE_MB < 100   # 70 s al tope caben

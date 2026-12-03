@@ -75,8 +75,14 @@ def check(path: Path, expected_s: float | None, voice_engine: str, alignment: st
                 (problems if blocking else warnings).append(f"movimiento: {name} = {v} (objetivo {op} {tgt})")
     except Exception as err:  # noqa: BLE001
         warnings.append(f"movimiento sin medir: {err}")
+    size = path.stat().st_size / 1e6
+    if size > MAX_FILE_MB:   # GitHub rechaza >100 MB en la rama renders (Koepcke, 3-12-2026)
+        problems.append(f"final.mp4 pesa {size:.0f} MB (máximo {MAX_FILE_MB}): GitHub no lo acepta")
     return {"passed": not problems, "problems": problems, "warnings": warnings, "motion": motion, "duration_s": round(dur, 2),
             "lufs": lufs, "size_mb": round(path.stat().st_size / 1e6, 1)}
+
+
+MAX_FILE_MB = 90
 
 
 def contact_sheet(path: Path, dest: Path, n: int = 12) -> None:

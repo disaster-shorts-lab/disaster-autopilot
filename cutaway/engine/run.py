@@ -143,6 +143,11 @@ def render(props: Path, out: Path, log: RunLogger, frames: str | None = None) ->
 VOICE_LUFS, MUSIC_LUFS, SFX_LUFS = -16, -36, -28
 
 
+# Tope de bitrate (3-12-2026): el acabado «ink» con CRF 22 dio 108 MB en 56 s (Koepcke) y GitHub rechaza archivos de >100 MB en `renders`.
+# 8 Mb/s → ~60 MB por minuto; QA bloquea si final.mp4 pasa de MAX_FILE_MB.
+MAX_VIDEO_RATE = "8M"
+
+
 def mix(video: Path, voice_wav: Path, music_wav: Path, dest: Path, duration: float, sfx_wav: Path | None = None) -> None:
     lead = int(timeline.LEAD_S * 1000)
     voice = (f"[1:a]adelay={lead}|{lead},aformat=channel_layouts=stereo,"
@@ -160,7 +165,7 @@ def mix(video: Path, voice_wav: Path, music_wav: Path, dest: Path, duration: flo
         inputs = ["-i", str(video), "-i", str(voice_wav), "-i", str(music_wav)]
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *inputs,
                     "-filter_complex", graph, "-map", "0:v", "-map", "[a]", "-t", f"{duration:.3f}",
-                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-pix_fmt", "yuv420p",
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-maxrate", MAX_VIDEO_RATE, "-bufsize", "16M", "-pix_fmt", "yuv420p",
                     "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", str(dest)], check=True, timeout=1800)
 
 
