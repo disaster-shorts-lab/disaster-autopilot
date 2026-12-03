@@ -364,9 +364,9 @@
       "case": "Juliane Koepcke – LANSA 508",
       "pillar": "survival",
       "style": "cutaway",
-      "status": "drafted",
+      "status": "rendered",
       "date": "1971-12-24",
-      "note": "Pedido por Luis el 3-12 13:52: el vídeo con más opciones de viral según el análisis. Luis eligió el caso y el corte 2D. Primer vídeo con las normas de viralidad. Piezas nuevas: electra, canoe, seat_row, candy_bag, jerrycan, hut. Hoja de planos cada 2 s revisada; preflight OK (99,9 % movimiento, 0,03 s quieto, 1 corte seco, composición cada 1,88 s)."
+      "note": "Pedido por Luis el 3-12 13:52: el vídeo con más opciones de viral según el análisis. Luis eligió el caso y el corte 2D. Primer vídeo con las normas de viralidad. Piezas nuevas: electra, canoe, seat_row, candy_bag, jerrycan, hut. Hoja de planos cada 2 s revisada; preflight OK (99,9 % movimiento, 0,03 s quieto, 1 corte seco, composición cada 1,88 s). Render 1 (run 47114132421): falló al guardar (final.mp4 108 MB) → tope 8M. Render 2 (run 47118112545): QA OK, 57,0 s, 59 MB, −14,2 LUFS, 1 corte seco, composición cada 2,1 s."
     }
   ],
   "series_pending": []
