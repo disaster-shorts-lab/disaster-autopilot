@@ -1,0 +1,20 @@
+{
+  "episode_id": "2026-12-03-apollo-13-01-en",
+  "mode": "now",
+  "posts": {
+    "youtube": {
+      "ok": true,
+      "post_id": "6b120ccd87adb08dd0ac7d38"
+    },
+    "instagram": {
+      "ok": true,
+      "post_id": "6b120cd0a1170022f5a6320d"
+    },
+    "tiktok": {
+      "ok": true,
+      "post_id": "6b120cdba1170022f5a63b58"
+    }
+  },
+  "due_at": null,
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1796345036/mayday/episodes/2026-12-03-apollo-13-01-en/836426ca69a589d6f3fc.mp4"
+}
