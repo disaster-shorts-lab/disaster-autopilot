@@ -1,0 +1,20 @@
+{
+  "episode_id": "2026-12-04-boston-molasses-flood-01-en",
+  "mode": "now",
+  "posts": {
+    "youtube": {
+      "ok": true,
+      "post_id": "6b12dbfa132f5bce21408ea5"
+    },
+    "instagram": {
+      "ok": true,
+      "post_id": "6b12dbfd29e6245ca8f5ac23"
+    },
+    "tiktok": {
+      "ok": true,
+      "post_id": "6b12dc08d52cc49e2931c30d"
+    }
+  },
+  "due_at": null,
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1796398072/mayday/episodes/2026-12-04-boston-molasses-flood-01-en/1a75ad9044a9143ccc33.mp4"
+}
