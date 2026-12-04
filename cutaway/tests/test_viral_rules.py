@@ -102,3 +102,9 @@ def test_all_releases_pass():
 def test_channel_sets_distinct():
     s = rr.hashtag_sets()
     assert set(s) == {"A", "B"} and not set(s["A"]) & set(s["B"])
+
+
+def test_previous_set_follows_production_order():
+    """Dos casos del mismo día: la melaza (B) se produjo antes que los Andes, aunque «andes» va antes por orden alfabético."""
+    from cutaway.engine.release_rules import previous_set
+    assert previous_set("2026-12-04-andes-flight-571-01-en") == "B"

@@ -488,6 +488,15 @@
      "tiktok": "https://tiktok.com/@mayday.atlas/video/7715471103493295393"
     }
    }
+  },
+  {
+   "id": "2026-12-04-andes-flight-571-01-en",
+   "case": "Uruguayan Air Force Flight 571 (Andes 1972)",
+   "pillar": "survival",
+   "style": "investigation",
+   "status": "drafted",
+   "date": "1972-10-13",
+   "note": "Luis 4-12 19:48: «Crea el siguiente en 3D». Protagonista Nando Parrado. Gancho ending_first. Hashtags A. 12 sitios nuevos en scen_land.py (hit571…rescue571) y piezas horse, radio, snowslide."
   }
  ],
  "series_pending": []

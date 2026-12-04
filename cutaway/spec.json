@@ -665,7 +665,19 @@
     "tugrescue",
     "cliffledge",
     "muster",
-    "shipside"
+    "shipside",
+    "hit571",
+    "slide571",
+    "wreck571",
+    "inside571",
+    "radio571",
+    "sister571",
+    "avalanche571",
+    "climb571",
+    "ridge571",
+    "river571",
+    "note571",
+    "rescue571"
   ],
   "inv_skies": [
     "night",

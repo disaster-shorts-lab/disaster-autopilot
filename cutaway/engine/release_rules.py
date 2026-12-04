@@ -35,13 +35,27 @@ def _case(rid: str) -> str:
     return re.sub(r"-\d\d-en$", "", rid[11:])
 
 
+def _order() -> list[str]:
+    """Orden real de producción (episodes/_produced.json); el orden alfabético falla con dos casos del mismo día."""
+    try:
+        return [e["id"] for e in json.loads((REL_DIR.parent / "_produced.json").read_text(encoding="utf-8"))["episodes"]]
+    except (OSError, ValueError, KeyError):
+        return []
+
+
 def previous_set(rid: str) -> str | None:
-    """Conjunto de la ficha anterior (por orden de id) que tenga hashtag_set; None si no hay. Partes del mismo caso: se saltan."""
-    for f in sorted(REL_DIR.glob("*.json"), reverse=True):
-        oid = f.stem
-        if oid >= rid or _case(oid) == _case(rid):
+    """Conjunto de la ficha anterior que tenga hashtag_set; None si no hay. Anterior = antes en _produced.json
+    (si el episodio está ahí) o, si no, por orden de id. Partes del mismo caso: se saltan."""
+    order = _order()
+    have = {f.stem: f for f in REL_DIR.glob("*.json")}
+    if rid in order:
+        earlier = [o for o in order[:order.index(rid)] if o in have]
+    else:
+        earlier = sorted(o for o in have if o < rid)
+    for oid in reversed(earlier):
+        if _case(oid) == _case(rid):
             continue
-        s = json.loads(f.read_text(encoding="utf-8")).get("hashtag_set")
+        s = json.loads(have[oid].read_text(encoding="utf-8")).get("hashtag_set")
         if s:
             return s
     return None

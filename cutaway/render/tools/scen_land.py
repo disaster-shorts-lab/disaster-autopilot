@@ -170,5 +170,67 @@ add("boulderremoval", "Trece hombres y un gato hidráulico mueven la roca", SLOT
      P(0.2, -5.0, 0, helmet="#f2f2f2", shirt="#555555"), P(-0.1, -5.8, 0, helmet="#ffc21a", shirt="#3d5a3a")], [0.0, 3.4, 2.4, 0.2, 1.6, -2.8],
     [[0.1, 1.2, -0.2, 0.35, 0.4, -1.6], [-0.3, 2.4, 0.6, 0.4, 2.2, -1.6], [0, 10, 0.5, 0, 0, -2]], ["canyon", "press", "newsroom"], bounds=SLOTB, pull=1.0)
 
+# ---------------------------------------------------------------- Andes, vuelo 571 (4-12-2026): sitios a medida del guion
+SNOWE = dict(t="outdoor", ground="#eef2f6", fog=[18, 120])
+import math
+HEAD = {"sit": 1.05, "slump": 0.95, "crouch": 1.0, "lie": 0.25}
+
+
+def face(p, dist=2.8, side=0.35, up=0.25):
+    """Primer plano a la cara de una persona P(x, z, ry): la cámara delante (ry=0 mira a +z), un poco ladeada y por encima de los ojos."""
+    x, z, ry, o = p
+    h = HEAD.get(o.get("pose"), 1.55) + o.get("y", 0)
+    fx, fz = math.sin(ry + side), math.cos(ry + side)
+    return [round(x + fx * dist, 2), round(h + up, 2), round(z + fz * dist, 2), x, round(h - 0.05, 2), z]
+NANDO = dict(shirt="#1f4fa8", pants="#2a2a3a", hair="#3a2a1a")
+CANE = dict(shirt="#a83a2a", pants="#2a2a3a", hair="#2a1a10")
+SV = [dict(shirt=c, pants="#2a2a3a", hair=h) for c, h in (("#6a6a6a", "#2a1a10"), ("#3d5a3a", "#5a4030"), ("#8a6a3a", "#1a1a1a"), ("#4a3a6a", "#3a2a1a"), ("#7a3a3a", "#2a1a10"))]
+RANGE = [I("peak", -16, 0, -50, h=34), I("peak", 6, 0, -60, h=42), I("peak", 24, 0, -48, h=30), I("peak", -34, 0, -70, h=38), I("peak", 40, 0, -75, h=44)]
+WRECK = [I("fuselage", 0, 0.5, -4, 0.3, 1.4, len=4.2), I("dune", 0, 0, -6, r=2.6, c="#f4f7fb"), I("debris", 0, 0, -4, n=24, w=10, d=6), I("tail", -6, 0, -12, 1.2), I("suitcase", 2.2, 0, -2.4, 0.4)]
+INSIDE = [I("fuselage", 0, 0.9, -3, 0, 1.6, len=5, arc=4.2), I("suitcase", -1.6, 0.4, -3.2, 0.3), I("crate", 1.6, 0.3, -3.4, 0.2, 0.6)]
+F.add("hit571", "Vuelo 571: el avión choca contra la cresta y pierde las alas", dict(t="outdoor", ground="#eef2f6", fog=[30, 150]),
+    [I("airliner", 0, 7, 0, -0.35, 1.0), I("wing", 4, 6.2, -2, 0.6, len=4), I("debris", 2, 6, -1, n=30, w=6, d=4), I("peak", 6, 0, -8, h=12), I("peak", -10, 0, -30, h=30), I("peak", 20, 0, -40, h=36),
+     I("snowslide", 4, 0, -4, n=30, w=6, len=10, speed=4, slope=0.6)],
+    [], [14, 9, 16, 1, 6, -2], [[6, 8, 8, 2, 6.5, -1], [-8, 9, 10, 0, 7, -1], [3, 6.5, 4, 4, 6, -3]], ["slide571", "wreck571"], weathers=["snow", "none", "snow", "fog"], pull=1.0)
+F.add("slide571", "El fuselaje cae por el glaciar a 350 km/h", SNOWE,
+    [I("fuselage", 0, 0.6, 0, 1.2, 1.3, len=4), I("snowslide", 0, 0, 0, n=60, w=5, len=16, speed=14, slope=0.25), I("debris", 0, 0, -6, n=30, w=4, d=12)] + RANGE,
+    [], [7, 3.5, 7, 0, 0.8, -1], [[3, 1.4, 3, 0, 0.8, 0], [-5, 4, 6, 0, 1, -3], [0, 9, 10, 0, 0, -6]], ["hit571", "wreck571"], weathers=["snow", "snow", "none", "fog"], pull=1.0)
+F.add("wreck571", "El fuselaje blanco en el glaciar, invisible desde el aire", SNOWE, WRECK + RANGE,
+    (_pp := [P(1.8, -1.6, 0.3, mood="fear", **NANDO), P(-1.6, -1.2, -0.4, pose="crouch", **SV[0]), P(0.6, -0.6, 0.2, pose="hold", **SV[1])]), [6, 3, 7, 0, 1, -4],
+    [face(_pp[0]), face(_pp[2], side=-0.4), [0, 22, 6, 0, 0, -6]], ["inside571", "sister571", "radio571"], weathers=["snow", "none", "snow", "fog"], pull=1.0)
+F.add("inside571", "Dentro del fuselaje de noche, a 30 bajo cero", dict(t="outdoor", ground="#c8d0dc", fog=[10, 60]), INSIDE + [I("lamp", 0, 1.9, -3, i=6), I("rock", 6, 0, -10, n=6, s=1.2, c="#5a5e66")] + RANGE,
+    (_pp := [P(-1.0, -3.2, 0.4, pose="slump", mood="fear", **NANDO), P(0.0, -3.4, 0, pose="sit", mood="pain", **SV[0]), P(1.0, -3.1, -0.5, pose="slump", **SV[2]), P(-0.3, -2.6, 0.1, pose="sit", mood="fear", **SV[3])]), [0, 1.6, 2.6, 0, 1.1, -3],
+    [face(_pp[0]), face(_pp[1], side=-0.4), [0, 2.6, 4, 0, 1.2, -4]], ["radio571", "avalanche571", "wreck571"], weathers=["snow", "none", "snow"], pull=1.0)
+F.add("radio571", "La radio de transistores: suspenden la búsqueda", dict(t="outdoor", ground="#dde3ea", fog=[12, 70]), INSIDE + [I("radio", -0.2, 0.62, -2.6, 0.2, 1.4)] + RANGE,
+    (_pp := [P(-0.4, -2.9, 0.2, pose="hold", mood="fear", **SV[1]), P(0.6, -3.2, -0.4, pose="sit", mood="pain", **NANDO), P(-1.2, -3.3, 0.5, pose="sit", mood="fear", **SV[4]), P(1.4, -3.4, -0.6, pose="slump", **SV[0])]), [0.4, 1.5, 1.6, -0.2, 1.1, -3],
+    [face(_pp[0]), face(_pp[1], side=-0.4), [-1.6, 1.6, -1.6, -0.6, 1.1, -3.2]], ["inside571", "wreck571"], weathers=["none", "snow"], pull=1.0)
+F.add("sister571", "Nando junto a su hermana Susana", SNOWE, WRECK + RANGE,
+    (_pp := [P(3.6, 0.4, -0.5, pose="crouch", mood="pain", **NANDO), P(3.3, 1.0, 1.2, pose="slump", mood="pain", **dict(shirt="#c86a8a", pants="#3a2a3a", hair="#3a2a1a"))]), [7.6, 2.4, 5.6, 3.4, 0.8, 0.6],
+    [face(_pp[0], dist=3.2, side=0.9), face(_pp[1], dist=3.0, side=-0.3), [9, 4, 8, 2, 1, -3]], ["wreck571", "inside571"], weathers=["snow", "none", "snow"], pull=1.0)
+F.add("avalanche571", "El alud entra en el fuselaje y los sepulta", dict(t="outdoor", ground="#c8d0dc", fog=[10, 60]),
+    INSIDE + [I("snowslide", 0, 0, -2, n=70, w=3, len=10, speed=7, slope=0.35), I("dune", 0.8, 0, -3, r=2.4, c="#f4f7fb"), I("dune", -1.2, 0, -3.4, r=2, c="#f4f7fb")] + RANGE,
+    (_pp := [P(-0.9, -3.2, 0.3, pose="lie", mood="fear", **SV[2]), P(0.4, -3.0, -0.3, pose="crouch", mood="fear", **NANDO), P(1.2, -3.4, 0, pose="lie", **SV[3])]), [0.6, 1.8, 2.2, 0, 1.0, -3],
+    [face(_pp[1]), face(_pp[0], side=-0.4), [3, 3, 2, 0, 1, -3]], ["inside571", "wreck571"], weathers=["snow"], pull=1.0)
+F.add("climb571", "Nando y Canessa suben la cresta de 4.500 m", SNOWE,
+    [I("peak", 0, -2, -14, h=18, snow=True), I("rock", 1, 0, -2, n=8, s=0.8, c="#5a5e66"), I("snowslide", 0, 0, -4, n=14, w=8, len=8, speed=1.5, slope=0.2)] + RANGE,
+    (_pp := [P(0.3, -1.0, 0.5, pose="walk", mood="resolve", **NANDO), P(-0.8, -2.2, 0.4, pose="walk", mood="pain", **CANE)]), [2.6, 1.8, 2.6, 0, 1.2, -0.6],
+    [face(_pp[0]), face(_pp[1], side=-0.4), [6, 6, 8, 0, 4, -10]], ["ridge571", "wreck571"], weathers=["snow", "none", "fog"], pull=1.0)
+F.add("ridge571", "En la cima: solo montañas hasta el horizonte", dict(t="outdoor", ground="#eef2f6", fog=[40, 220]),
+    [I("peak", 0, 0, 0, h=7, snow=True, c="#6a6e76")] + [I("peak", x, 0, z, h=h) for x, z, h in ((-30, -40, 26), (20, -50, 30), (45, -20, 24), (-50, -10, 28), (10, -90, 40), (-20, -100, 36), (60, -80, 34), (-60, -60, 30))],
+    (_pp := [P(0.15, 0.1, 3.4, pose="point", mood="resolve", y=6.55, **NANDO), P(-0.3, 0.25, 3.0, mood="fear", y=6.45, **CANE)]), [2.6, 7.6, 3.4, 0, 6.8, -4],
+    [face(_pp[0]), face(_pp[1], side=-0.4), [14, 12, 18, 0, 4, -20]], ["climb571", "river571"], weathers=["none", "fog", "none"], pull=1.0)
+F.add("river571", "El río: un arriero a caballo en la otra orilla", dict(t="outdoor", ground="#6a7a4a", fog=[24, 130]),
+    [I("water", 0, 0.05, -4, w=60, d=3, c="#5a7a8a", amp=0.06), I("horse", 1.5, 0, -7, 2.8, 1.0), I("rock", -2, 0, -1.6, n=6, s=0.5, c="#7a7468"), I("bush", 0, 0, -9, n=10, w=20, d=3), I("pine", 0, 0, -16, n=14, w=40, d=6)] + [I("peak", x, 0, z, h=h, snow=True) for x, z, h in ((-20, -50, 30), (15, -60, 36), (40, -55, 28))],
+    (_pp := [P(-0.8, -1.4, 3.3, pose="point", mood="resolve", **NANDO), P(0.2, -1.2, 3.0, pose="slump", mood="pain", **CANE), P(1.6, -7, 2.8, pose="sit", y=1.0, **dict(shirt="#5a4a3a", pants="#2a2a3a", cap="#3a2a1a"))]), [-2.6, 1.7, 1.6, 0.6, 1.2, -4.6],
+    [face(_pp[0]), face(_pp[2], side=-0.4), [2, 1.6, -1, -0.2, 1.1, -1.4]], ["note571", "ridge571", "rescue571"], weathers=["none", "fog"], pull=1.0)
+F.add("note571", "La nota atada a una piedra cruza el río", dict(t="outdoor", ground="#6a7a4a", fog=[20, 110]),
+    [I("water", 0, 0.05, -4, w=60, d=3, c="#5a7a8a", amp=0.06), I("rock", -0.3, 0, -0.9, s=0.25, c="#7a7468"), I("papers", -0.1, 0.05, -0.7, 0.3, 0.5), I("horse", 1.5, 0, -7, 2.8, 1.0), I("bush", 0, 0, -9, n=10, w=20, d=3)],
+    (_pp := [P(-0.6, -1.0, 3.0, pose="crouch", mood="resolve", **NANDO), P(0.5, -1.3, 2.7, pose="slump", mood="calm", **CANE), P(1.6, -7, 2.8, pose="sit", y=1.0, **dict(shirt="#5a4a3a", pants="#2a2a3a", cap="#3a2a1a"))]), [-1.4, 1.3, 0.8, -0.2, 0.5, -1.0],
+    [face(_pp[0]), face(_pp[1], side=-0.4), [-2.6, 2.2, 1.6, 0, 0.8, -3]], ["river571", "rescue571"], weathers=["none"], pull=1.0)
+F.add("rescue571", "Los helicópteros llegan al fuselaje: 16 supervivientes", SNOWE,
+    WRECK + [I("helicopter", 5, 4, -8, -0.6, 1.0, c="#6a7a5a"), I("helicopter", -7, 7, -14, 0.4, 0.9, c="#6a7a5a"), I("smoke", 5, 0.2, -8, n=12, h=3, c="#f2f6fa", opacity=0.5)] + RANGE,
+    (_pp := [P(x, z, ry, pose="cheer", mood="relief", **c) for x, z, ry, c in ((1.8, -1.4, 0.4, SV[0]), (-1.4, -1.0, -0.3, SV[1]), (0.4, -0.4, 0.1, SV[2]), (2.8, -0.6, 0.6, SV[3]), (-2.6, -0.6, -0.5, SV[4]))]), [6, 2.6, 8, 1, 2.4, -6],
+    [face(_pp[0]), face(_pp[2], side=-0.4), [-6, 4, 6, 0, 1.5, -6]], ["wreck571", "river571"], weathers=["none", "snow", "none"], pull=1.0)
+
 if __name__ == "__main__":
     F.save()

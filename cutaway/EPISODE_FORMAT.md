@@ -458,6 +458,11 @@ Fuente preferente: YouTube Studio vía vidIQ conectado con la cuenta de Mayday A
   (`cutaway/engine/payoff.py`). Lo más fuerte del vídeo cae en la revelación, no antes.
 
 ## Tercer estilo: investigación 3D (`"style": "investigation"`, 1-12-2026)
+
+> **Andes 571 (4-12-2026):** 12 sitios nuevos en `scen_land.py` (`hit571`, `slide571`, `wreck571`, `inside571`, `radio571`, `sister571`,
+> `avalanche571`, `climb571`, `ridge571`, `river571`, `note571`, `rescue571`) y piezas `horse` (`walk` mueve las patas), `radio` y
+> `snowslide` (alud que baja). Los primeros planos de cara se calculan con `face(persona)` (cámara a ~2,8 m: más cerca, el empuje de la
+> cámara atraviesa al personaje). Ojo: la pose `lie` en exterior queda bajo el suelo; para un herido en la nieve usar `slump`.
 Pedido por Luis a partir de un explicativo viral de un caso real en 3D low-poly: decorados 3D con cámara lenta, titular arriba con la
 palabra fuerte en **rojo**, tarjeta dorada de hora/fecha y **pantallas de prueba** (transcripción, informe, ficha, periódico) que entran
 sobre el decorado desenfocado. Subtítulos normales abajo (sí se muestran, a diferencia de la infografía). Sin tarjeta de título.
