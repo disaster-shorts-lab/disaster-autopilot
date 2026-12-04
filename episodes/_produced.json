@@ -422,7 +422,7 @@
    "case": "Apollo 13",
    "pillar": "survival",
    "style": "cutaway",
-   "status": "rendered",
+   "status": "published",
    "date": "1970-04-13",
    "note": "Luis 3-12 21:49: el siguiente; eligió Apolo 13 y dejó el estilo a mi criterio → corte 2D (el que funciona en YouTube y el que mejor enseña la nave por dentro). Piezas nuevas: apollo (nave en corte con bahía 4 que revienta, open animable), moon, earth, co2_box, cm_capsule. Hashtags A.",
    "render": {
@@ -431,6 +431,26 @@
     "composition_change_s": 1.55,
     "dead_pct": 3.9,
     "duration_s": 54.33
+   },
+   "published_at": "2026-12-04T01:43+01:00",
+   "published": {
+    "mode": "now",
+    "networks": [
+     "youtube",
+     "instagram",
+     "tiktok"
+    ],
+    "hashtag_set": "A",
+    "buffer_posts": {
+     "youtube": "6b120ccd87adb08dd0ac7d38",
+     "instagram": "6b120cd0a1170022f5a6320d",
+     "tiktok": "6b120cdba1170022f5a63b58"
+    },
+    "links": {
+     "youtube": "https://www.youtube.com/shorts/hoKnUtqdQUE",
+     "instagram": "https://www.instagram.com/reel/DggcgleAlHS/",
+     "tiktok": "https://tiktok.com/@mayday.atlas/video/7715243257227234593"
+    }
    }
   }
  ],
