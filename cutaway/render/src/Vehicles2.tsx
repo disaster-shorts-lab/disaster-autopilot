@@ -274,20 +274,20 @@ const Apollo = ({ c, t, open = 0 }: { c: string; t: number; open?: number }) => 
       <path d="M -470 -55 L -420 -40 L -420 40 L -470 55 Z" fill="#4a5058" {...st} />
       <rect x={-420} y={-80} width={300} height={160} fill={c} {...st} />
       {[-360, -300, -240, -180].map((x) => <line key={x} x1={x} y1={-80} x2={x} y2={80} stroke={INK} strokeWidth={2} opacity={0.45} />)}
-      <rect x={-340} y={-70} width={110} height={140} fill="#2a2f36" />
+      <rect x={-340} y={-70} width={110} height={140} fill="#5a6270" />
       <circle cx={-310} cy={-25} r={22} fill="#7ad0ff" {...st} strokeWidth={3} /><text x={-310} y={-20} textAnchor="middle" fontSize={14} fontWeight={800} fill="#0b1a26">O2</text>
       <circle cx={-260} cy={25} r={22} fill={o > 0.05 ? "#3a2a20" : "#7ad0ff"} {...st} strokeWidth={3} />
       {o > 0.05 ? <g>{[...Array(10)].map((_, i) => { const a = i * 0.63 + t; const r = 26 + o * 70 + (i % 3) * 10; return <circle key={i} cx={-260 + Math.cos(a) * r * 0.6} cy={25 + Math.sin(a) * r * 0.8 - o * 40} r={10 + (i % 4) * 4} fill="#e8eef4" opacity={0.55 * (1 - o * 0.4)} />; })}</g> : null}
       <rect x={-345} y={-82 - o * 160} width={120} height={16} fill={c} {...st} transform={`rotate(${-o * 70} -285 ${-82 - o * 160})`} />
       <text x={-285} y={102} textAnchor="middle" fontSize={20} fontWeight={800} fill="#ffffff" opacity={0.8}>SERVICE MODULE</text>
       <path d="M -120 -86 L 30 -18 L 30 18 L -120 86 Z" fill="#e8ecf0" {...st} />
-      <path d="M -104 -66 L 14 -14 L 14 14 L -104 66 Z" fill="#232a33" />
+      <path d="M -104 -66 L 14 -14 L 14 14 L -104 66 Z" fill="#9aa8b8" />
       <path d="M -96 30 L -20 6 M -96 46 L -24 20 M -96 14 L -16 -8" stroke="#5a646e" strokeWidth={6} strokeLinecap="round" />
       <rect x={-34} y={-30} width={14} height={10} fill="#7ad0ff" opacity={0.7} />
       <text x={-45} y={118} textAnchor="middle" fontSize={20} fontWeight={800} fill="#ffffff" opacity={0.8}>ODYSSEY</text>
       <rect x={30} y={-13} width={36} height={26} fill="#c8ccd2" {...st} />
       <path d="M 66 -96 L 200 -96 L 214 -60 L 214 78 L 66 78 Z" fill="#b8bcc4" {...st} />
-      <path d="M 80 -82 L 196 -82 L 202 -56 L 202 64 L 80 64 Z" fill="#232a33" />
+      <path d="M 80 -82 L 196 -82 L 202 -56 L 202 64 L 80 64 Z" fill="#a8b4c2" />
       <path d="M 186 -78 L 200 -56 L 186 -46 Z" fill="#7ad0ff" opacity={0.75} />
       <text x={140} y={118} textAnchor="middle" fontSize={20} fontWeight={800} fill="#ffffff" opacity={0.8}>AQUARIUS</text>
       <path d="M 214 -80 L 330 -80 L 350 -50 L 350 60 L 330 86 L 214 86 Z" fill="#d8a21a" {...st} />

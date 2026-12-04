@@ -24,3 +24,9 @@ def test_final_video_fits_github():
     import inspect
     assert "-maxrate" in inspect.getsource(run.mix)
     assert int(run.MAX_VIDEO_RATE.rstrip("M")) * 70 / 8 < qa.MAX_FILE_MB < 100   # 70 s al tope caben
+
+
+def test_preflight_keeps_safety_margin():
+    """Apolo 13 (3-12-2026): el proxy pasó justo (2,04 s, 4,4 %) y el render real suspendió (2,29 s, 4,6 %)."""
+    src = (Path(__file__).resolve().parents[1] / "engine" / "preflight.py").read_text(encoding="utf-8")
+    assert "MARGIN" in src and "tgt * 0.9" in src

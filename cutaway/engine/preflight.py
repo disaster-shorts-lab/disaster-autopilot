@@ -23,6 +23,7 @@ import numpy as np
 from .run import RENDER, ROOT, needs_webgl
 from . import motion_qa as Q
 
+MARGIN = ("cambio de composición", "fotogramas muertos", "fotogramas con movimiento")
 BLOCK = ("tramo quieto", "cambio de composición", "cortes secos", "fotogramas con movimiento", "movimiento propio", "fotogramas muertos")   # todo menos «pantalla en movimiento %» (aviso)
 
 
@@ -112,6 +113,10 @@ def main(argv=None) -> int:
     m["hard_cuts"] = len(where["cuts"])   # sin los fotogramas corruptos del render local
     bad = []
     for name, v, op, tgt, ok in Q.verdict(m, style):
+        # margen de seguridad (Apolo 13, 3-12-2026): el proxy dio 2,04 s y 4,4 % y el render real 2,29 s y 4,6 % → suspendió.
+        # El proxy tiene que pasar con un 10 % de holgura sobre el objetivo del QA real.
+        if ok and any(b in name for b in MARGIN):
+            ok = (v <= tgt * 0.9) if op == "<=" else (v >= min(100.0, tgt * 1.02))
         print(f"{'OK ' if ok else 'MAL'} {name}: {v} (objetivo {op} {tgt})")
         if not ok and any(b in name for b in BLOCK):
             bad.append(name)
