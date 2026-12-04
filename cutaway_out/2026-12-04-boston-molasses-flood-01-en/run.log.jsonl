@@ -1,0 +1,12 @@
+{"ts": "2026-12-04T15:06:59", "event": "episode_valid", "episode": "2026-12-04-boston-molasses-flood-01-en", "scenes": 15, "words": 161}
+{"ts": "2026-12-04T15:07:00", "event": "voice_models_available", "models": ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]}
+{"ts": "2026-12-04T15:07:14", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-04T15:07:15", "event": "voice_paced", "raw_s": 49.53, "tight_s": 49.52, "tempo": 0.923, "wps": 3.0}
+{"ts": "2026-12-04T15:07:27", "event": "subtitles_forced", "match": 1.0, "words": 161}
+{"ts": "2026-12-04T15:07:27", "event": "voice_acted", "duration_s": 53.28}
+{"ts": "2026-12-04T15:07:27", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-04T15:07:27", "event": "timeline", "method": "forced", "duration_s": 54.43, "cuts": [3.4, 8.4, 11.7, 15.83, 18.97, 23.2, 24.9, 28.7, 30.83, 33.97, 37.53, 42.67, 46.23, 51.47]}
+{"ts": "2026-12-04T15:07:28", "event": "sfx_done"}
+{"ts": "2026-12-04T15:07:28", "event": "payoff", "at": [46.23]}
+{"ts": "2026-12-04T15:12:12", "event": "render_done", "seconds": 283.4}
+{"ts": "2026-12-04T15:13:20", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 97.7, "local_moving_pct": 95.6, "dead_pct": 2.3, "longest_dead_s": 0.27, "moving_area_pct": 32.6, "composition_change_s": 1.43, "hard_cuts": 0}, "duration_s": 54.43, "lufs": -14.1, "size_mb": 19.7}

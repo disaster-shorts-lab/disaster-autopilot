@@ -1,0 +1,265 @@
+{
+  "episode_id": "2026-12-04-boston-molasses-flood-01-en",
+  "title": "The Great Molasses Flood — a wave in Boston",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 1.0,
+  "duration_s": 54.43,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 3.4
+    },
+    {
+      "id": "s2",
+      "start_s": 3.4,
+      "seconds": 5.0
+    },
+    {
+      "id": "s3",
+      "start_s": 8.4,
+      "seconds": 3.3
+    },
+    {
+      "id": "s4",
+      "start_s": 11.7,
+      "seconds": 4.13
+    },
+    {
+      "id": "s5",
+      "start_s": 15.83,
+      "seconds": 3.13
+    },
+    {
+      "id": "s6",
+      "start_s": 18.97,
+      "seconds": 4.23
+    },
+    {
+      "id": "s7",
+      "start_s": 23.2,
+      "seconds": 1.7
+    },
+    {
+      "id": "s8",
+      "start_s": 24.9,
+      "seconds": 3.8
+    },
+    {
+      "id": "s9",
+      "start_s": 28.7,
+      "seconds": 2.13
+    },
+    {
+      "id": "s10",
+      "start_s": 30.83,
+      "seconds": 3.13
+    },
+    {
+      "id": "s11",
+      "start_s": 33.97,
+      "seconds": 3.57
+    },
+    {
+      "id": "s12",
+      "start_s": 37.53,
+      "seconds": 5.13
+    },
+    {
+      "id": "s13",
+      "start_s": 42.67,
+      "seconds": 3.57
+    },
+    {
+      "id": "s14",
+      "start_s": 46.23,
+      "seconds": 5.23
+    },
+    {
+      "id": "s15",
+      "start_s": 51.47,
+      "seconds": 2.97
+    }
+  ],
+  "sources": [
+    {
+      "id": "wiki",
+      "title": "Great Molasses Flood — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Great_Molasses_Flood"
+    },
+    {
+      "id": "britannica",
+      "title": "Great Molasses Flood — Britannica",
+      "url": "https://www.britannica.com/topic/Great-Molasses-Flood"
+    },
+    {
+      "id": "history",
+      "title": "The Great Molasses Flood of 1919 — History.com",
+      "url": "https://www.history.com/news/the-great-molasses-flood-of-1919"
+    },
+    {
+      "id": "history_sci",
+      "title": "Why the Great Molasses Flood Was So Deadly — History.com",
+      "url": "https://www.history.com/news/great-molasses-flood-science"
+    },
+    {
+      "id": "wikitree",
+      "title": "Antonio Di Stasio — WikiTree",
+      "url": "https://www.wikitree.com/wiki/DiStasio-13"
+    },
+    {
+      "id": "nbc",
+      "title": "Great Boston Molasses Flood of 1919 — NBC News",
+      "url": "https://www.nbcnews.com/news/us-news/great-boston-molasses-flood-1919-killed-21-after-2-million-n958326"
+    },
+    {
+      "id": "nbc_anniv",
+      "title": "100 years ago: the Great Molasses Flood — NBC Boston",
+      "url": "https://www.nbcboston.com/news/local/boston-100th-anniversary-great-molasses-flood-of-1919/533/"
+    },
+    {
+      "id": "mass",
+      "title": "Molasses Flood — Massachusetts Secretary of the Commonwealth",
+      "url": "https://www.sec.state.ma.us/divisions/state-house-tours/did-you-know/Molasses-Flood.htm"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "text": "On January 15, 1919, a storage tank burst in Boston's North End, sending a wave of molasses through the streets; 21 people died and about 150 were injured.",
+      "source_ids": [
+        "wiki",
+        "britannica"
+      ]
+    },
+    {
+      "id": "c2",
+      "text": "Anthony (Antonio) di Stasio, about nine, was walking home from school with his sisters near the tank; his sister Maria Di Stasio, 10, was close to the tank.",
+      "source_ids": [
+        "wiki",
+        "wikitree",
+        "history"
+      ]
+    },
+    {
+      "id": "c3",
+      "text": "The tank burst at about 12:30 p.m. on January 15, 1919, in Boston's North End, on a day when temperatures had risen above 40 °F.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c4",
+      "text": "The tank was 50 feet (15 m) tall and 90 feet (27 m) in diameter and could hold 2.3 million US gallons.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c5",
+      "text": "The wave of molasses was about 25 feet (8 m) high at its peak and moved at an estimated 35 mph (56 km/h).",
+      "source_ids": [
+        "wiki",
+        "history_sci"
+      ]
+    },
+    {
+      "id": "c6",
+      "text": "The tank may have leaked from the day it was filled in 1915; it leaked so badly that it was painted brown to hide the leakage. USIA treasurer Arthur Jell skipped basic tests such as filling the tank with water to check for leaks.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c7",
+      "text": "A 2014 investigation found the tank's steel was half as thick as it should have been.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c8",
+      "text": "A steel section of the tank was hurled across Commercial Street, knocking out one of the uprights supporting the elevated railway; a streetcar was tipped momentarily off the tracks.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c9",
+      "text": "The wave heavily damaged the Engine 31 firehouse and flattened homes, including the Clougherty house.",
+      "source_ids": [
+        "wiki",
+        "nbc"
+      ]
+    },
+    {
+      "id": "c10",
+      "text": "Anthony di Stasio stepped out to help his sister when the tank burst; the wave picked him up and carried him, tumbling on its crest.",
+      "source_ids": [
+        "wiki",
+        "wikitree"
+      ]
+    },
+    {
+      "id": "c11",
+      "text": "In the cold air the molasses thickened, making rescue harder.",
+      "source_ids": [
+        "nbc_anniv",
+        "history"
+      ]
+    },
+    {
+      "id": "c12",
+      "text": "The first responders were 116 cadets from the training ship USS Nantucket, who waded into the knee-deep molasses to pull out survivors.",
+      "source_ids": [
+        "wiki",
+        "mass"
+      ]
+    },
+    {
+      "id": "c13",
+      "text": "Anthony passed out, then opened his eyes to find three of his four sisters staring at him; his sister Maria was killed.",
+      "source_ids": [
+        "wiki",
+        "wikitree"
+      ]
+    },
+    {
+      "id": "c14",
+      "text": "The company (USIA) was found responsible after three years of hearings and paid $628,000 in damages; no one was sent to prison.",
+      "source_ids": [
+        "wiki"
+      ]
+    }
+  ],
+  "metadata": {
+    "youtube_title": "A 25-Foot Wave of Molasses Swallowed a Boston Street",
+    "hashtags": [
+      "#MolassesFlood",
+      "#Boston",
+      "#History"
+    ]
+  },
+  "synthetic_media": true,
+  "cover_s": 1.4,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 97.7,
+      "local_moving_pct": 95.6,
+      "dead_pct": 2.3,
+      "longest_dead_s": 0.27,
+      "moving_area_pct": 32.6,
+      "composition_change_s": 1.43,
+      "hard_cuts": 0
+    },
+    "duration_s": 54.43,
+    "lufs": -14.1,
+    "size_mb": 19.7
+  }
+}
