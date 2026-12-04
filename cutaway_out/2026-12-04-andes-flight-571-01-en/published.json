@@ -1,0 +1,20 @@
+{
+  "episode_id": "2026-12-04-andes-flight-571-01-en",
+  "mode": "now",
+  "posts": {
+    "youtube": {
+      "ok": true,
+      "post_id": "6b131c91d295acd3383693b3"
+    },
+    "instagram": {
+      "ok": true,
+      "post_id": "6b131c966a4ff8487fb071ee"
+    },
+    "tiktok": {
+      "ok": true,
+      "post_id": "6b131ca1e6d8f4e4b9a5c636"
+    }
+  },
+  "due_at": null,
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1796414607/mayday/episodes/2026-12-04-andes-flight-571-01-en/8e1282430389fcefc3b6.mp4"
+}
