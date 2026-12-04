@@ -458,9 +458,16 @@
    "case": "Great Molasses Flood (Boston 1919)",
    "pillar": "land",
    "style": "cutaway",
-   "status": "drafted",
+   "status": "rendered",
    "date": "1919-01-15",
-   "note": "Luis 4-12 14:56: siguiente vídeo según métricas para récord de likes; eligió melaza + corte 2D. Protagonista Anthony di Stasio (9) y su hermana Maria. Gancho ending_first. Hashtags B. Motor: la ola (tsunami) ahora deja la calle cubierta y acepta color propio; líquido de color opaco."
+   "note": "Luis 4-12 14:56: siguiente vídeo según métricas para récord de likes; eligió melaza + corte 2D. Protagonista Anthony di Stasio (9) y su hermana Maria. Gancho ending_first. Hashtags B. Motor: la ola (tsunami) ahora deja la calle cubierta y acepta color propio; líquido de color opaco.",
+   "render": {
+    "run": 47360806873,
+    "qa": "passed",
+    "composition_change_s": 1.43,
+    "dead_pct": 2.3,
+    "duration_s": 54.43
+   }
   }
  ],
  "series_pending": []
