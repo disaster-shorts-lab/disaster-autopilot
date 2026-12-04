@@ -1,0 +1,209 @@
+{
+  "episode_id": "2026-12-04-andes-flight-571-01-en",
+  "title": "Andes Flight 571 — 72 days in the snow",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 1.0,
+  "duration_s": 56.53,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 3.53
+    },
+    {
+      "id": "s2",
+      "start_s": 3.53,
+      "seconds": 5.97
+    },
+    {
+      "id": "s3",
+      "start_s": 9.5,
+      "seconds": 5.2
+    },
+    {
+      "id": "s4",
+      "start_s": 14.7,
+      "seconds": 4.5
+    },
+    {
+      "id": "s5",
+      "start_s": 19.2,
+      "seconds": 2.37
+    },
+    {
+      "id": "s6",
+      "start_s": 21.57,
+      "seconds": 4.3
+    },
+    {
+      "id": "s7",
+      "start_s": 25.87,
+      "seconds": 3.7
+    },
+    {
+      "id": "s8",
+      "start_s": 29.57,
+      "seconds": 2.73
+    },
+    {
+      "id": "s9",
+      "start_s": 32.3,
+      "seconds": 4.5
+    },
+    {
+      "id": "s10",
+      "start_s": 36.8,
+      "seconds": 2.33
+    },
+    {
+      "id": "s11",
+      "start_s": 39.13,
+      "seconds": 3.2
+    },
+    {
+      "id": "s12",
+      "start_s": 42.33,
+      "seconds": 4.53
+    },
+    {
+      "id": "s13",
+      "start_s": 46.87,
+      "seconds": 5.0
+    },
+    {
+      "id": "s14",
+      "start_s": 51.87,
+      "seconds": 4.67
+    }
+  ],
+  "sources": [
+    {
+      "id": "wiki",
+      "title": "Uruguayan Air Force Flight 571 — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Uruguayan_Air_Force_Flight_571"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "text": "On 13 October 1972 the Fairchild FH-227D of Uruguayan Air Force Flight 571 struck a mountain ridge in the Andes, which tore off both wings and the tail cone; the fuselage slid down a glacier at an estimated 350 km/h.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c2",
+      "text": "Nando Parrado was unconscious for three days with a skull fracture; when he woke he learned his mother had died.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c3",
+      "text": "Flight 571 carried 45 people (40 passengers and 5 crew), including 19 members of the Old Christians Club rugby team with families, supporters and friends.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c4",
+      "text": "Search aircraft flew over the site but could not see the white fuselage against the snow; nighttime temperatures fell to -30 °C.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c5",
+      "text": "Parrado's 19-year-old sister Susana died on day 9.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c6",
+      "text": "On day 11 the survivors heard on a transistor radio that the search had been called off.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c7",
+      "text": "After their food ran out, the survivors ate the bodies of the dead, the only way to survive.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c8",
+      "text": "Close to midnight on 29 October, about 16 days after the crash, an avalanche hit the fuselage and killed 8 people.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c9",
+      "text": "On 12 December (day 61) Parrado, Roberto Canessa and Antonio Vizintín began climbing; they climbed a ridge at 4,503 m (14,774 ft). Vizintín turned back and Parrado and Canessa continued.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c10",
+      "text": "The trek lasted about 10 days and covered roughly 60 km (37 miles).",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c11",
+      "text": "Parrado and Canessa reached a river and saw men on horseback across it; one of them was the Chilean arriero Sergio Catalán.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c12",
+      "text": "Catalán threw a note and a pencil across the river tied to a stone; the reply note began: 'I come from an airplane that crashed in the mountains.'",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c13",
+      "text": "Chilean Air Force helicopters reached the crash site on 22 December 1972; the last survivors were rescued on 23 December. 16 people survived the 72-day ordeal.",
+      "source_ids": [
+        "wiki"
+      ]
+    }
+  ],
+  "metadata": {
+    "youtube_title": "Plane Crashed in the Andes, 16 Survived 72 Days in the Snow",
+    "hashtags": [
+      "#Andes",
+      "#Flight571",
+      "#SocietyOfTheSnow"
+    ]
+  },
+  "synthetic_media": true,
+  "cover_s": 1.4,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 99.6,
+      "local_moving_pct": 99.6,
+      "dead_pct": 0.4,
+      "longest_dead_s": 0.1,
+      "moving_area_pct": 33.9,
+      "composition_change_s": 1.03,
+      "hard_cuts": 1
+    },
+    "duration_s": 56.53,
+    "lufs": -14.1,
+    "size_mb": 21.9
+  }
+}
