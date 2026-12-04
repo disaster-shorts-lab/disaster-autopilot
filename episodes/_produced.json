@@ -494,7 +494,7 @@
    "case": "Uruguayan Air Force Flight 571 (Andes 1972)",
    "pillar": "survival",
    "style": "investigation",
-   "status": "rendered",
+   "status": "published",
    "date": "1972-10-13",
    "note": "Luis 4-12 19:48: «Crea el siguiente en 3D». Protagonista Nando Parrado. Gancho ending_first. Hashtags A. 12 sitios nuevos en scen_land.py (hit571…rescue571) y piezas horse, radio, snowslide.",
    "render": {
@@ -504,6 +504,26 @@
     "dead_pct": 0.4,
     "hard_cuts": 1,
     "duration_s": 56.53
+   },
+   "published_at": "2026-12-04T21:03+01:00",
+   "published": {
+    "mode": "now",
+    "networks": [
+     "youtube",
+     "instagram",
+     "tiktok"
+    ],
+    "hashtag_set": "A",
+    "buffer_posts": {
+     "youtube": "6b131c91d295acd3383693b3",
+     "instagram": "6b131c966a4ff8487fb071ee",
+     "tiktok": "6b131ca1e6d8f4e4b9a5c636"
+    },
+    "links": {
+     "youtube": "https://www.youtube.com/shorts/JLvJM7hJHpc",
+     "instagram": "https://www.instagram.com/reel/DgihScXK8nA/",
+     "tiktok": "https://tiktok.com/@mayday.atlas/video/7715542271910841639"
+    }
    }
   }
  ],
