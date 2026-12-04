@@ -49,6 +49,13 @@ Responde a Luis en español. Proyecto: Shorts verticales en inglés sobre desast
     está en el mejor y en los peores). Hora y duración (50–76 s) tampoco separan ganadores de perdedores con estos datos.
   - Decisiones: títulos de YouTube con el suceso físico y las personas (regla en EPISODE_FORMAT.md); vigilar el 3D frente al corte 2D con
     cifras de YT de ≥3 días antes de seguir solo en 3D (decide Luis); la pregunta de comentarios también dicha/escrita al final del vídeo.
+- **Análisis 4-12-2026** (22 vídeos, cifras de Buffer del 4-12 a las 06:30; los del 3-12 llevan <1 día):
+  - Récord de likes: Deepwater 59 (YT 26 + IG 28) · Chile 41 · Hyatt 39 · Tham Luang 2 36 · Goldsboro 34 · Ralston 28. Likes de media
+    por vídeo: corte 2D ~28, 3D ~17, infografía ~14. Los 5 primeros en likes son corte transversal o rescate.
+  - YouTube sigue todo o nada: 7 vídeos >1.000 vistas (Aloha, Tham Luang 2, Chile, Deepwater, Hyatt, Goldsboro y **Ralston, el primer 3D**) →
+    lo que decide es el caso y el título (suceso físico enorme + personas + caso famoso en EE. UU.), no el estilo. Tasa de likes en YT ~2,5–3,3 %.
+  - Comentarios y compartidos siguen casi a cero (9 comentarios en 22 vídeos).
+  - Decisión: corte 2D para buscar récord de likes; caso estadounidense muy conocido, con suceso físico visible y víctimas o rescatados.
 
 ## Horario (norma de Luis, 26-11-2026): público de EE. UU.
 - Publicación a las **19:00** y a las **00:00** de Madrid (1 PM y 6 PM en la costa este). Producciones automáticas a las 17:46 y 22:46;
