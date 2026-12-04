@@ -1,431 +1,438 @@
 {
-  "note": "Registro de episodios del canal. Lo actualiza la tarea diaria: un caso no se repite salvo como siguiente parte de su serie. Norma 25-11-2026: un vídeo = 1 parte (como mucho 2). Si son 2, se producen en la misma producción y la parte 2 sale ≤ 2 h después de la 1; las dos cuentan como un solo vídeo del día.",
-  "pillar_rotation": [
-    "survival",
-    "air",
-    "sea",
-    "land",
-    "coldwar"
-  ],
-  "episodes": [
-    {
-      "id": "2026-11-25-tham-luang-cave-01-en",
-      "case": "Tham Luang cave rescue (2018)",
-      "pillar": "survival",
-      "part": 1,
-      "parts": 3,
-      "status": "published",
-      "note": "publicada tras retirar Luis la parte 2",
-      "published": "2026-11-25 09:54 Madrid: Instagram y TikTok enviados; YouTube ERROR (límite diario de subidas del canal alcanzado); YouTube subido a mano por Luis el 25-11",
-      "links": {
-        "instagram": "https://www.instagram.com/reel/DgKJYbVhT6Q/",
-        "tiktok": "https://tiktok.com/@mayday.atlas/video/7712029698745797927"
-      }
+ "note": "Registro de episodios del canal. Lo actualiza la tarea diaria: un caso no se repite salvo como siguiente parte de su serie. Norma 25-11-2026: un vídeo = 1 parte (como mucho 2). Si son 2, se producen en la misma producción y la parte 2 sale ≤ 2 h después de la 1; las dos cuentan como un solo vídeo del día.",
+ "pillar_rotation": [
+  "survival",
+  "air",
+  "sea",
+  "land",
+  "coldwar"
+ ],
+ "episodes": [
+  {
+   "id": "2026-11-25-tham-luang-cave-01-en",
+   "case": "Tham Luang cave rescue (2018)",
+   "pillar": "survival",
+   "part": 1,
+   "parts": 3,
+   "status": "published",
+   "note": "publicada tras retirar Luis la parte 2",
+   "published": "2026-11-25 09:54 Madrid: Instagram y TikTok enviados; YouTube ERROR (límite diario de subidas del canal alcanzado); YouTube subido a mano por Luis el 25-11",
+   "links": {
+    "instagram": "https://www.instagram.com/reel/DgKJYbVhT6Q/",
+    "tiktok": "https://tiktok.com/@mayday.atlas/video/7712029698745797927"
+   }
+  },
+  {
+   "id": "2026-11-25-aloha-243-01-en",
+   "case": "Aloha Airlines 243 (1988)",
+   "pillar": "air",
+   "part": 1,
+   "parts": 1,
+   "status": "published",
+   "note": "vídeo de prueba pedido por Luis (24-11-2026); v2 con ritmo de Short: 51,5 s, QA OK, movimiento 96,9%",
+   "published": "2026-11-24 22:45 Madrid (Buffer, publicar ya: Instagram, TikTok, YouTube)"
+  },
+  {
+   "id": "2026-11-25-tham-luang-cave-02-en",
+   "case": "Tham Luang cave rescue (2018)",
+   "pillar": "survival",
+   "part": 2,
+   "parts": 3,
+   "status": "published",
+   "note": "9:00 25-11-2026; sin informe oficial (rescate, no accidente investigado): Wikipedia con referencias + CNN, NBC, Live Science; render 1/1 sin reintento: 57,8 s, QA OK, movimiento 98,4%, alineación 81,3%, voz Gemini; salió 6 min antes que la parte 1; Luis confirma que las dos quedan subidas",
+   "published": "2026-11-25 09:48 Madrid (Buffer, publicar ya: Instagram, TikTok, YouTube)",
+   "links": {
+    "instagram": "https://www.instagram.com/reel/DgKIuhEgwlP/",
+    "tiktok": "https://tiktok.com/@mayday.atlas/video/7712028210350935335",
+    "youtube": "https://www.youtube.com/shorts/x8vGnLlMqzs"
+   }
+  },
+  {
+   "id": "2026-11-25-tham-luang-cave-03-en",
+   "case": "Tham Luang cave rescue (2018)",
+   "pillar": "survival",
+   "part": 3,
+   "parts": 3,
+   "status": "published",
+   "note": "pedido por Luis el 25-11 por la mañana (render extra autorizado, no cuenta como producción de las 17:00); primer render con alineación forzada, desenfoque y cámara nueva; render OK: 60,2 s, QA OK, movimiento 99,9% (propio 93,5%), alineación forzada 100%, voz Gemini",
+   "published": "2026-11-25 12:53 Madrid: Instagram y TikTok enviados; YouTube ERROR (límite diario de subidas); YouTube subido a mano por Luis el 25-11",
+   "links": {
+    "instagram": "https://www.instagram.com/reel/DgKd-kbhvcQ/",
+    "tiktok": "https://tiktok.com/@mayday.atlas/video/7712075960056679713"
+   }
+  },
+  {
+   "id": "2026-11-25-titanic-01-en",
+   "case": "Titanic (1912)",
+   "pillar": "sea",
+   "part": 1,
+   "parts": 1,
+   "status": "published",
+   "note": "17:00 25-11-2026; fuente oficial: informe del British Wreck Commissioner (1912, titanicinquiry.org) + Wikipedia. Nuevo vehículo 'steamer' para Californian y Carpathia. Vista previa: movimiento 99,4%, propio 97,8%, muertos 0,6%. Render (run 45657886433): QA OK, 59,6 s, movimiento 97,9% (propio 95,5%, muertos 2,1%, tramo quieto 0,73 s), subtítulos forzados 99,4%. Sin reintento. Correcciones pedidas por Luis tras ver el vídeo (25-11 18:05): barco del mapa boca abajo (arreglado en MapScene), escena del vigía más clara (cofa, campana, iceberg acercándose) e inundación visible por compartimentos al alejarse la cámara. v2 renderizada a petición de Luis (run 45669869447, no cuenta como reintento): mapa, vigía, inundación en corte, stickmen, rótulos que siguen al objetivo, pasajeros dentro de los botes. QA OK, 59,5 s, movimiento 97,8% (propio 95%, muertos 2,2%), subtítulos 98,9%.",
+   "published": "2026-11-25 19:21 Madrid (Buffer, publicar ya): Instagram https://www.instagram.com/reel/DgLKLMbTTF5/ · TikTok https://tiktok.com/@mayday.atlas/video/7712175619122990375 · YouTube: subida manual por Luis (25-11-2026)"
+  },
+  {
+   "id": "2026-11-26-united-232-01-en",
+   "case": "United Airlines 232 – Sioux City (1989)",
+   "pillar": "air",
+   "part": 1,
+   "parts": 1,
+   "style": "infographic",
+   "status": "published",
+   "note": "Primer episodio del estilo infografía (25-11-2026), escrito y revisado en vista previa local; sin render ni ficha de publicación todavía. Lo usa la siguiente producción de pilar air (o antes si Luis lo pide). Renderizado el 25-11-2026 a petición de Luis («genera un vídeo»): 75,8 s, QA OK, voz Gemini, alineación forzada 0,996, −14,2 LUFS. Falta la ficha de publicación (episodes/releases).",
+   "published_at": "2026-11-26T00:22+01:00",
+   "links": {
+    "youtube": "https://www.youtube.com/shorts/StiUL5HG1Ao",
+    "tiktok": "https://tiktok.com/@mayday.atlas/video/7712253405611265319",
+    "instagram": "https://www.instagram.com/reel/DgLsuiziqQ5/"
+   }
+  },
+  {
+   "id": "2026-11-26-chile-miners-01-en",
+   "case": "Mineros de San José – Copiapó, Chile (2010)",
+   "pillar": "survival",
+   "part": 1,
+   "parts": 1,
+   "style": "cutaway",
+   "status": "published",
+   "note": "Elegido por Luis el 26-11-2026; revisado en vista previa local (0 errores, 0 avisos). Programado en Buffer (Instagram, TikTok, YouTube) para el 26-11-2026 a las 18:59 de Madrid.",
+   "published": "2026-11-26 19:00 Madrid (Buffer, programado): Instagram y TikTok enviados. YouTube: Buffer ya no encuentra el post («Post not found», comprobado a las 19:10); sin confirmar si se subió. YouTube publicado por orden de Luis a las 19:11 Madrid (mayday-publish, networks=youtube, mode now); Buffer: sent.",
+   "links": {
+    "instagram": "https://www.instagram.com/reel/DgNsl16hHTI/",
+    "tiktok": "https://tiktok.com/@mayday.atlas/video/7712541295541095713",
+    "youtube": "https://www.youtube.com/shorts/yol80siftX4"
+   }
+  },
+  {
+   "id": "2026-11-26-tenerife-01-en",
+   "case": "Tenerife airport disaster – KLM 4805 / Pan Am 1736 (1977)",
+   "pillar": "air",
+   "part": 1,
+   "parts": 1,
+   "style": "infographic",
+   "hook": "contradiction",
+   "status": "published_partial",
+   "note": "Producción de las 17:46 del 26-11-2026; caso elegido por Luis en directo (segundo vídeo del día, para las 00:00). Fuentes: FAA Lessons Learned, informe final español (SKYbrary), Wikipedia. Vista previa local: 0 errores, 0 avisos, movimiento PASA (60,9%). 220 palabras, bucle. Render 1/1 sin reintento: QA OK, 75,2 s, −14,2 LUFS, alineación forzada 100%, movimiento 55,5% (aviso: tramo quieto 3,2 s, objetivo ≤3,0). Pendiente de que Luis diga «publica» (previsto para las 00:00).",
+   "published": "Luis dijo «prográmalo para esta noche» (00:00). Por error se programó con mode later y 339 min, pero mayday_publish limita a 120: Instagram y TikTok quedaron en Buffer para el 26-11 a las 20:18 Madrid (estado real 'scheduled'). YouTube falló: «Buffer did not return a created draft post ID». Luis volverá a escribir para reprogramarlo a las 00:00. Luis borró después las publicaciones de Tenerife de Buffer en todas las redes (26-11, ~18:30). Queda sin programar hasta que Luis diga cuándo. Luis ordena programarlo (22:06): Instagram y TikTok programados en Buffer para el 27-11 a las 00:00 Madrid (estado real 'scheduled'). YouTube programado falló dos veces (sin motivo de Buffer); se publicará con mode now a las 23:59. Resultado (27-11, comprobado en Buffer 00:03): TikTok enviado 00:01 y Instagram 00:03 Madrid. YouTube rechazado por Buffer: límite de 2 posts/día de YouTube alcanzado; Luis lo sube a mano desde YouTube Studio. Resultado: Instagram y TikTok enviados el 27-11 a las 00:01–00:03 Madrid. YouTube ERROR: Buffer limita a 2 publicaciones de YouTube al día y ya se habían gastado (mineros: programado + reenvío). Pendiente: subida manual de Luis o reintento al día siguiente.",
+   "published_at": "2026-11-27T00:01+01:00",
+   "links": {
+    "instagram": "https://www.instagram.com/reel/DgOPC8Jtt_K/",
+    "tiktok": "https://tiktok.com/@mayday.atlas/video/7712618651643383073"
+   }
+  },
+  {
+   "id": "2026-11-27-deepwater-horizon-01-en",
+   "case": "Deepwater Horizon – Macondo (2010)",
+   "pillar": "sea",
+   "part": 1,
+   "parts": 1,
+   "style": "cutaway",
+   "hook": "ending_first",
+   "status": "scheduled",
+   "note": "Producción para las 19:00 del viernes 27-11-2026, pedida por Luis en directo a las 15:07 («hay que hacer el vídeo de hoy»). Fuentes oficiales: CSB (resumen ejecutivo 2016) e informe RMI/USCG (2011). Vista previa: 0 errores, 0 avisos; movimiento 97,7%, muertos 2,3%, tramo quieto 0,3 s, 0 cortes secos (pantalla en movimiento y composición son orientativos en 2D). Render 1/1 sin reintento (run 46016850014): QA OK, 63,1 s, −13,9 LUFS, alineación forzada 99,5%, movimiento 97,6% (propio 91,9%, muertos 2,4%, tramo quieto 0,27 s, 0 cortes secos). Luis pidió (27-11 ~16:00) trabajadores sobre la cubierta (flotaban), sin sincronía y con accesorios: v2 con 6 trabajadores con pose y sitio propios, gorros, cascos, gorra y gafas de sol (nuevo `glasses`; los gorros ya se ven en el monigote). Vista previa v2: 0 errores, movimiento 97,1%, 0 cortes secos. Render v2 a petición de Luis (no cuenta como reintento). Render v2 (run 46021892470): QA OK, 63,9 s, −14,0 LUFS, alineación forzada 99,5%, movimiento 97,3% (muertos 2,7%, tramo quieto 0,4 s, 0 cortes secos).",
+   "published": "Programado en Buffer por orden de Luis («Prográmalo para la subida», 27-11 16:24): Instagram, TikTok y YouTube para el 27-11-2026 a las 18:59 Madrid (estado real 'scheduled', comprobado 17:06)."
+  },
+  {
+   "id": "2026-11-27-i35w-bridge-01-en",
+   "case": "I-35W Mississippi River bridge collapse – Minneapolis (2007)",
+   "pillar": "land",
+   "part": 1,
+   "parts": 1,
+   "style": "infographic",
+   "hook": "number",
+   "status": "published",
+   "note": "Segundo vídeo del 27-11-2026, pedido por Luis en directo (~17:55) para programarlo a las 11:30 (Madrid) del 28-11. Fuentes: NTSB HAR-08/03 (página de la investigación), MNopedia, Wikipedia. Vista previa local: 0 errores, 0 avisos; movimiento PASA (58,6 %). 213 palabras, sin bucle. Render 1/1 sin reintento: QA OK (0 problemas, 0 avisos), 73,1 s, alineación forzada 99,1 %, movimiento 50,9 % (muertos 49,1 %, tramo quieto 2,5 s, 1 corte seco). Luis pidió programarlo para el 28-11 a las 11:30 Madrid; mayday-publish solo admite ≤120 min de retraso, así que se lanza la mañana del 28. Luis pidió (27-11 ~18:30) menos infografía al principio y que el puente y los coches se hundan en el río (flotaban): v2 con 4 escenas animadas (tráfico en hora punta con la obra, carga sobre el nudo U10, derrumbe con el tramo y los coches sumergidos —nuevo `under` en props— y el autobús con Jeremy y los niños saliendo). Vista previa v2: 0 errores, 0 avisos, movimiento 67,3 %, 2 cortes secos. Render v2 a petición de Luis (no cuenta como reintento). Render v2: QA OK (0 problemas, 0 avisos), 72,2 s, alineación forzada 99,5 %, movimiento 60,8 % (muertos 39,2 %, tramo quieto 2,8 s, 2 cortes secos). Publicación pendiente: 28-11 a las 11:30 Madrid (tarea de las 9:45).",
+   "published_at": "2026-11-27T21:58+01:00",
+   "links": {
+    "youtube": "https://www.youtube.com/shorts/S9AlB2TJwzs",
+    "tiktok": "https://tiktok.com/@mayday.atlas/video/7712958590872571175",
+    "instagram": "https://www.instagram.com/reel/DgQl8pcvOXa/"
+   },
+   "published": "2026-11-27 21:58 Madrid (Buffer, publicar ya, por orden de Luis en lugar de las 11:30 del 28-11): YouTube, TikTok e Instagram enviados (estado real 'sent', comprobado 22:02)."
+  },
+  {
+   "id": "2026-11-27-damascus-titan-01-en",
+   "case": "Damascus Titan II missile explosion – Arkansas (1980)",
+   "pillar": "coldwar",
+   "part": 1,
+   "parts": 1,
+   "style": "cutaway",
+   "hook": "question",
+   "status": "published",
+   "note": "Hecho en directo por orden de Luis el 27-11 a las ~22:05. Fuentes: Encyclopedia of Arkansas, Wikipedia (sin informe oficial en línea). Vista previa: 0 errores, 0 avisos; movimiento 98,7 %, muertos 1,3 %, 0 cortes secos (pantalla en movimiento y composición, orientativos en 2D, no llegan). 163 palabras. Render 1/1 (pedido por Luis, no cuenta como reintento): QA OK, 56,0 s, alineación forzada 99,4 %, movimiento 99,9 % (propio 96,1 %, muertos 0,1 %, 0 cortes secos); aviso: pantalla en movimiento 18,5 %. Pendiente de que Luis diga «publica» (previsto 1:00 del 28-11).",
+   "published": "Luis dice (27-11 ~22:35) que ya está subido. Sin enlaces registrados."
+  },
+  {
+   "id": "2026-11-27-air-france-447-01-en",
+   "case": "Air France 447 – Rio to Paris (2009)",
+   "pillar": "air",
+   "part": 1,
+   "parts": 1,
+   "style": "infographic",
+   "hook": "number",
+   "status": "published_partial",
+   "note": "VÍDEO DE LA 1:00 DEL 28-11 (Madrid), hecho en directo por orden de Luis (27-11 ~22:40) con su criterio nuevo: gancho fuerte, accidente trágico con muchas víctimas, explicación sencilla y caso conocido en EE. UU. La producción de las 22:46 no debe hacer otro vídeo. Fuentes: informe final del BEA (inglés, vía FAA), NPR, Wikipedia. Render 1/1 (pedido por Luis): QA OK, 59,5 s, alineación forzada 99,4 %, movimiento 65,7 %, 2 cortes secos. Pendiente de «publica» (1:00 del 28-11).",
+   "published": "Programado en Buffer por orden de Luis («Prográmalo para subirlo a la 1», 27-11 23:11): Instagram, TikTok y YouTube para el 28-11-2026 a la 1:00 Madrid (estado real 'scheduled', comprobado 23:15). Resultado (28-11, comprobado en Buffer 01:08): TikTok enviado 01:04 e Instagram 01:05 Madrid. YouTube ERROR: «daily posting limit for this channel has been reached» (Buffer ya contaba Deepwater e I-35W en su día). Pendiente: subida manual de Luis o reintento.",
+   "published_at": "2026-11-28T01:04+01:00",
+   "links": {
+    "tiktok": "https://tiktok.com/@mayday.atlas/video/7713006268759231783",
+    "instagram": "https://www.instagram.com/reel/DgQ7PYDKnzE/"
+   }
+  },
+  {
+   "id": "2026-11-28-hyatt-regency-01-en",
+   "case": "Hyatt Regency walkway collapse – Kansas City (1981)",
+   "pillar": "land",
+   "part": 1,
+   "parts": 1,
+   "style": "cutaway",
+   "hook": "contradiction",
+   "status": "scheduled",
+   "note": "Vídeo de las 19:00 del 28-11-2026, pedido por Luis en directo (~9:35, «hay que crear el de esta tarde»). Elegido por el criterio de Luis (114 muertos, causa sencilla, muy conocido en EE. UU.); corte transversal porque AF447 fue infografía. Fuentes: NIST (investigación NBS) y Wikipedia; NIST da 113 muertos/186 heridos en su informe, se usa el total final de Wikipedia (114/216). 171 palabras. Vista previa: 0 errores, 0 avisos; movimiento 97,0 %, muertos 3,0 %, tramo quieto 0,53 s, 0 cortes secos (pantalla en movimiento 24,5 % y composición 3,1 s, orientativos en 2D). Las escenas info dentro de un corte transversal quedaban quietas al 50 %: todas pasaron a corte transversal con contadores. Render 1/1. Render 1/1 sin reintento: QA OK (0 problemas), 58,1 s, −14,2 LUFS, alineación forzada 99,4 %, voz Gemini, movimiento 96,7 % (muertos 3,3 %, tramo quieto 0,23 s, 0 cortes secos); avisos orientativos: pantalla en movimiento 24 %, composición 3,2 s. Luis ordenó programarlo (28-11 10:57, «Prográmalo para subirlo») para las 19:00; mayday-publish admite ≤120 min, así que se lanza a las 17:05 (aviso en esta sesión).",
+   "published": "Programado en Buffer por orden de Luis («Prográmalo para subirlo», 28-11 10:57), lanzado a las 17:06: Instagram, TikTok y YouTube para el 28-11-2026 a las 18:59:52 Madrid (estado real 'scheduled' en las tres, comprobado 17:10). Post IDs Buffer: IG 6b0afc1e5b62080e00234d35, TT 6b0afc1e4922b25e3fc7d72e, YT 6b0afc1fb9b186a7f7b9fea9."
+  },
+  {
+   "id": "2026-11-28-eastern-401-01-en",
+   "case": "Eastern Air Lines 401 – Everglades (1972)",
+   "pillar": "air",
+   "part": 1,
+   "parts": 1,
+   "style": "infographic",
+   "hook": "question",
+   "status": "rendered",
+   "note": "Producción automática de las 22:46 del 28-11-2026 para las 00:00. United 232 figuraba 'drafted' en el backlog pero ya estaba publicado (marcado 'used'). Elegido por el criterio de Luis (101 muertos, caso de EE. UU., causa sencilla: bombilla fundida + piloto automático desconectado sin que nadie lo viera) por encima de la rotación (tocaba coldwar). Estilo infografía (el anterior, Hyatt, fue cutaway). Fuentes: NTSB AAR-73-14 (vía FAA), FAA Lessons Learned, Wikipedia, CBS Miami. Muertos: 101 (Wikipedia/CBS; el NTSB cuenta 99 porque dos murieron más de 7 días después). Vista previa: 0 errores, 0 avisos; movimiento 53,7 % (propio 51,7 %, muertos 46,3 %, tramo quieto 1,23 s): PASA. Render (Actions, 28-11 ~22:56): QA OK, 63,9 s, alineación 0,989, movimiento 49,3 % (propio 47,7 %, muertos 50,7 %); aviso: tramo quieto 3,87 s (objetivo ≤3). Sin reintento."
+  },
+  {
+   "id": "2026-11-29-el-faro-01-en",
+   "case": "SS El Faro – Hurricane Joaquin (2015)",
+   "pillar": "sea",
+   "part": 1,
+   "parts": 1,
+   "style": "cutaway",
+   "hook": "contradiction",
+   "status": "published",
+   "note": "Producción automática de las 17:46 del 29-11-2026 para las 19:00. Tocaba sea (el anterior fue air); El Faro elegido por el criterio de Luis (33 muertos, barco de EE. UU., causa sencilla: el capitán no evitó el huracán pese a los avisos de dos oficiales; informe NTSB MAR-17/01). Una parte (cabe en ~62 s). Estilo cutaway (el anterior, Eastern 401, fue infografía). Fuentes: NTSB (página de la investigación), gCaptain (resumen de la causa probable), AP/News4Jax, Wikipedia. Sin cifras de rendimiento disponibles (learn: 0 vídeos con datos). Vista previa: 0 errores, 0 avisos; movimiento PASA salvo 'cortes secos' (destellos del fondo de tormenta en la vista previa a baja resolución; en el render el control solo avisa). Render (Actions, 29-11 ~18:14): QA OK, 64,1 s, alineación forzada 0,989, movimiento 99,8 % (propio 96,7 %, muertos 0,2 %, tramo quieto 0,03 s); aviso: cortes secos 5 (objetivo ≤2). Sin reintento. Detalles menores vistos en la hoja: en el plano final la cámara deja el barco abajo; la etiqueta 'ABANDON SHIP 7:29' roza el borde derecho un instante. 30-11-2026: Luis pide quitar los monigotes (en la borda se veían mal y no se movían con el barco): fuera los actores de s1 y s6, nuevo render pedido por Luis. Render 2 (30-11 ~14:40): QA OK, 64,1 s, alineación 0,995, movimiento 99,8 %; aviso: cortes secos 7. Publicado por orden de Luis («sube el siguiente vídeo ya», 1-12 00:03), mode now: YouTube 00:04, Instagram 00:05, TikTok 00:06 (Buffer 'sent').",
+   "published_at": "2026-12-01T00:05+01:00",
+   "links": {
+    "youtube": "https://www.youtube.com/shorts/BULmsu-KM1o",
+    "tiktok": "https://tiktok.com/@mayday.atlas/video/7714104312854531361",
+    "instagram": "https://www.instagram.com/reel/DgYixyHxI0Q/"
+   }
+  },
+  {
+   "id": "2026-11-29-silver-bridge-01-en",
+   "case": "Silver Bridge collapse – Point Pleasant, West Virginia (1967)",
+   "pillar": "land",
+   "part": 1,
+   "parts": 1,
+   "style": "infographic",
+   "hook": "number",
+   "status": "published",
+   "note": "Producción automática de las 22:46 del 29-11-2026 para las 00:00. Tocaba land (el anterior fue sea); Silver Bridge elegido por el criterio de Luis (46 muertos, puente de EE. UU., causa sencilla: una grieta de ~2,5 mm en la barra 330 por corrosión bajo tensión; mito de Mothman frente a causa real). Una parte. Infografía (el anterior, El Faro, fue cutaway). Fuentes: NTSB HAR-71/01 (texto del informe), WVDOT, WVPB, Wikipedia. Sin cifras de rendimiento (learn: 0 vídeos con datos). Vista previa: 0 errores, 0 avisos; movimiento PASA (48,7 %, muertos 51,3 %, quieto 1,2 s). Render (Actions, 29-11 ~22:56): QA OK, 61,0 s, alineación forzada 1,0; avisos de movimiento: 40,1 % (objetivo ≥45), muertos 59,9 % (≤55), tramo quieto 2,77 s. Sin reintento (el QA pasó). No salió a las 00:00 (Luis no respondió a tiempo). El 30-11 Luis pidió programarlo como primer vídeo del día: enviado a Buffer a las 17:06 (mode later, 113 min) para el 30-11 a las 19:00 de Madrid; Buffer confirma 'scheduled' en Instagram, TikTok y YouTube (dueAt 18:00:20 UTC). Publicado (Buffer 'sent'): YouTube 19:08, TikTok 19:10, Instagram 19:12 (Madrid).",
+   "scheduled_for": "2026-11-30T19:00+01:00",
+   "buffer_posts": {
+    "instagram": "6b0d9f3bacb67564556a56ae",
+    "tiktok": "6b0d9f3c6a523798124ce94d",
+    "youtube": "6b0d9f3c8e6e9bdb41ed4b64"
+   },
+   "published_at": "2026-11-30T19:08+01:00",
+   "links": {
+    "youtube": "https://www.youtube.com/watch?v=8hGeyrdzKdk",
+    "tiktok": "https://tiktok.com/@mayday.atlas/video/7714028171812687143",
+    "instagram": "https://www.instagram.com/reel/DgYBGdZByFT/"
+   }
+  },
+  {
+   "id": "2026-11-30-goldsboro-b52-01-en",
+   "case": "Goldsboro B-52 crash – North Carolina (1961)",
+   "pillar": "coldwar",
+   "part": 1,
+   "parts": 1,
+   "style": "cutaway",
+   "hook": "stakes",
+   "status": "scheduled",
+   "note": "Producción automática de las 17:46 del 30-11-2026 (sale a las 19:00). Tocaba coldwar (el anterior fue land); Goldsboro elegido por el criterio de Luis (caso muy conocido en EE. UU., gancho fuerte: dos bombas H sobre Carolina del Norte, causa sencilla: un interruptor en SAFE). Una parte. Corte transversal (el anterior, Silver Bridge, fue infografía), acabado look ink. Fuentes: NC DNCR (marcador F-70), National Archives (Prologue), NPR, Wikipedia. Sin cifras de rendimiento (learn sin datos). Vista previa: 0 errores, 0 avisos; movimiento 98,7 %, propio 95,2 %, muertos 1,3 %, tramo quieto 0,1 s, 0 cortes secos (pantalla en movimiento y composición, orientativos en 2D). 179 palabras. Nota: la franja de las 19:00 del 30-11 ya la tiene Silver Bridge programado en Buffer. Render (Actions run 46473624284, 30-11 18:28): voz Gemini OK, alineación forzada 1,0, Remotion 301 s; después se colgó el acabado de tinta (ffmpeg con -shortest no termina si el vídeo no tiene audio: las entradas en bucle siguen para siempre) y el trabajo se canceló a los 75 min sin salida. Arreglado en cutaway/engine/ink.py (-t con la duración de la fuente + timeout de 20 min; probado en local: 4 s en 11 s). No se ha gastado el reintento del día: pendiente de que Luis autorice relanzarlo. Relanzado por orden de Luis («vamos a crear el siguiente vídeo ya», 1-12 13:34) tras el arreglo de ink.py: QA OK, 61,0 s, alineación forzada 1,0, movimiento 96,5 % (muertos 3,5 %); avisos orientativos de 2D (pantalla en movimiento 16,8 %, composición 4,35 s). Detalle visto en la hoja: algunos subtítulos pisan un instante rótulos (BOMB ONE, ARM/SAFE). Luis pidió (1-12 ~13:55) programarlo a las 16:00 de Madrid: enviado a Buffer a las 14:02 (later, 116 min); Buffer confirma 'scheduled' en las tres redes (dueAt 14:59:57 UTC).",
+   "scheduled_for": "2026-12-01T16:00+01:00",
+   "buffer_posts": {
+    "instagram": "6b0ec5c360d7b9f2f6aa4c0f",
+    "tiktok": "6b0ec5c43501cd6e7b9d4583",
+    "youtube": "6b0ec5c560d7b9f2f6aa4c99"
+   }
+  },
+  {
+   "id": "2026-12-01-edmund-fitzgerald-01-en",
+   "case": "SS Edmund Fitzgerald – Lake Superior (1975)",
+   "pillar": "sea",
+   "part": 1,
+   "parts": 1,
+   "style": "investigation",
+   "hook": "contradiction",
+   "status": "scheduled",
+   "note": "Primer episodio del estilo investigación (3D), pedido por Luis el 1-12-2026 (~14:25: «busca una catástrofe… e intenta hacer un vídeo con este nuevo estilo»). Elegido por encajar con el formato (misterio sin causa cerrada, últimas palabras documentadas, sin mayday, barco de EE. UU. muy conocido, 29 muertos); el anterior (Goldsboro) fue cutaway. Fuentes: NTSB MAR-78-03 y Wikipedia (resumen de los informes de la Guardia Costera y la NTSB). Decorados nuevos: freighter, bridge, seabed. Vista previa local: 0 errores, 0 avisos. 145 palabras. Render pedido por Luis (Actions run 46657444062, 1-12 ~14:32): QA OK, 50,3 s, voz Gemini; aviso: cortes secos 3 (objetivo ≤2). Remotion tardó 2.458 s (≈49 s por segundo de vídeo con WebGL por software en el runner): demasiado caro para producción diaria, pendiente de optimizar. Pendiente de que Luis diga «publica». Luis ordena (1-12 15:27, «Prográmalo para subirlo hoy a las 7») programarlo para las 19:00 de Madrid; mayday-publish admite ≤120 min, así que se lanza a las 17:05 (aviso programado en esta sesión). Programado en Buffer el 1-12 a las 17:07 (run 46687123347, mode later, 112 min): las tres redes OK, sale a las 18:59 de Madrid.",
+   "scheduled_for": "2026-12-01T18:59:36+01:00",
+   "buffer_posts": {
+    "instagram": "6b0ef0cc72f2be03056e1775",
+    "tiktok": "6b0ef0cd5ee9a26708c83132",
+    "youtube": "6b0ef0cd7123d0e666a91387"
+   }
+  },
+  {
+   "id": "2026-12-02-quecreek-mine-01-en",
+   "case": "Quecreek Mine rescue – Pennsylvania (2002)",
+   "pillar": "survival",
+   "part": 1,
+   "parts": 1,
+   "style": "cutaway",
+   "hook": "stakes",
+   "status": "published",
+   "note": "Pedido por Luis el 1-12 21:47 («Crea el siguiente video»). Primer episodio con las tres reglas de historia: protagonista Randy Fogle, promesa «Only one untested idea can keep them alive» → respuesta en s6 (aire comprimido). Rescate con protagonista, como Chile y Tham Luang. Fuentes: informe MSHA y Wikipedia. Vista previa: 0 errores, 0 avisos. 163 palabras. Render cutaway (run 46742371604) cancelado a petición de Luis (21:53): a partir de ahora, estilo investigación 3D hasta nuevo aviso. Render 3D 1 (run 46744848521): 56,3 s, voz Gemini, Remotion 2.388 s (≈42 s por segundo de vídeo, frente a 49 del Fitzgerald: la media resolución solo ahorra ~13 % en el runner). QA FALLÓ: tramo negro 18,1–18,6 s (la cámara orbit de s3 salía por la pared de la galería). Corregido con límites de cámara en mine y bridge; se relanza (repo ya público, sin coste de minutos). Render 3D 2 (run 46755337713, repo ya público): QA OK, 56,4 s, voz Gemini, Remotion 1.173 s (≈21 s por segundo de vídeo: la mitad que con el repo privado; los runners de repos públicos tienen 4 núcleos). Pendiente de que Luis diga «publica». Luis: «Súbelo a todos lados» (1-12 23:51). Programado en Buffer (run 46764038458) para las 00:09 del 2-12, después de 24 h desde El Faro (00:04 del 1-12) para no chocar con el límite de 2 YouTube Shorts. Publicado el 2-12 a las 00:09–00:11 en las tres redes (YouTube entró: la ventana de 24 h ya no incluía El Faro).",
+   "scheduled_for": "2026-12-02T00:09:12+01:00",
+   "buffer_posts": {
+    "instagram": "6b0f4f9ff77e1a4f4a8c566b",
+    "tiktok": "6b0f4fa0c64318af52477d10",
+    "youtube": "6b0f4fa04d8d8b8a73414bfd"
+   },
+   "links": {
+    "instagram": "https://www.instagram.com/reel/DgbIE2rN5P5/",
+    "tiktok": "https://tiktok.com/@mayday.atlas/video/7714476671834787111",
+    "youtube": "https://www.youtube.com/watch?v=V6-KCdQnzdE"
+   }
+  },
+  {
+   "id": "2026-12-02-us-airways-1549-01-en",
+   "case": "US Airways 1549 – Miracle on the Hudson (2009)",
+   "pillar": "air",
+   "part": 1,
+   "parts": 1,
+   "style": "investigation",
+   "hook": "stakes",
+   "status": "published",
+   "note": "Pedido por Luis el 2-12 10:16 («Vamos a generar el primero de hoy»). Estilo 3D (orden vigente). Tres reglas: protagonista Sully Sullenberger; promesa «Investigators would later test if his choice was right» → respuesta en s6 (simulaciones NTSB: retraso de 35 s → se estrella; la NTSB dio por correcta la decisión). Nuevo decorado ditching (avión posándose en el Hudson, pasajeros en las alas, ferris). Fuentes: NTSB AAR-10/03 y Wikipedia. Vista previa: 0 errores, 0 avisos. 154 palabras. Render (run 46850216042): QA OK, 52,4 s, voz Gemini, Remotion 652 s (≈12 s por segundo de vídeo). Pendiente de que Luis diga «publica» (a las 19:00 cabe en YouTube: solo el Quecreek en las 24 h anteriores). Luis (12:35) detecta que los vídeos 3D son lentos: plano medio 4,4 s (norma ≤2,2). Se añade director de planos + controles que bloquean. Versión 2 medida en local: 1,7 s por composición, 0 cortes secos, 0,07 s de tramo quieto máximo, 99,8 % de fotogramas con movimiento. Se re-renderiza. v2 (run 46878109567): QA OK; composición cada 1,59 s, 0 cortes secos, tramo quieto máx 0,03 s, 99,7 % fotogramas con movimiento (aviso: pantalla en movimiento 25,8 % < 30). Pendiente de «publica».",
+   "published_at": "2026-12-02T16:33+01:00",
+   "published": {
+    "mode": "now",
+    "networks": [
+     "youtube",
+     "instagram",
+     "tiktok"
+    ],
+    "buffer_posts": {
+     "instagram": "6b1039ef97b71983f27d6613",
+     "tiktok": "6b1039fad6a04e456adbdcc6",
+     "youtube": "6b103a05e614dbf9f27d0de0"
     },
-    {
-      "id": "2026-11-25-aloha-243-01-en",
-      "case": "Aloha Airlines 243 (1988)",
-      "pillar": "air",
-      "part": 1,
-      "parts": 1,
-      "status": "published",
-      "note": "vídeo de prueba pedido por Luis (24-11-2026); v2 con ritmo de Short: 51,5 s, QA OK, movimiento 96,9%",
-      "published": "2026-11-24 22:45 Madrid (Buffer, publicar ya: Instagram, TikTok, YouTube)"
-    },
-    {
-      "id": "2026-11-25-tham-luang-cave-02-en",
-      "case": "Tham Luang cave rescue (2018)",
-      "pillar": "survival",
-      "part": 2,
-      "parts": 3,
-      "status": "published",
-      "note": "9:00 25-11-2026; sin informe oficial (rescate, no accidente investigado): Wikipedia con referencias + CNN, NBC, Live Science; render 1/1 sin reintento: 57,8 s, QA OK, movimiento 98,4%, alineación 81,3%, voz Gemini; salió 6 min antes que la parte 1; Luis confirma que las dos quedan subidas",
-      "published": "2026-11-25 09:48 Madrid (Buffer, publicar ya: Instagram, TikTok, YouTube)",
-      "links": {
-        "instagram": "https://www.instagram.com/reel/DgKIuhEgwlP/",
-        "tiktok": "https://tiktok.com/@mayday.atlas/video/7712028210350935335",
-        "youtube": "https://www.youtube.com/shorts/x8vGnLlMqzs"
-      }
-    },
-    {
-      "id": "2026-11-25-tham-luang-cave-03-en",
-      "case": "Tham Luang cave rescue (2018)",
-      "pillar": "survival",
-      "part": 3,
-      "parts": 3,
-      "status": "published",
-      "note": "pedido por Luis el 25-11 por la mañana (render extra autorizado, no cuenta como producción de las 17:00); primer render con alineación forzada, desenfoque y cámara nueva; render OK: 60,2 s, QA OK, movimiento 99,9% (propio 93,5%), alineación forzada 100%, voz Gemini",
-      "published": "2026-11-25 12:53 Madrid: Instagram y TikTok enviados; YouTube ERROR (límite diario de subidas); YouTube subido a mano por Luis el 25-11",
-      "links": {
-        "instagram": "https://www.instagram.com/reel/DgKd-kbhvcQ/",
-        "tiktok": "https://tiktok.com/@mayday.atlas/video/7712075960056679713"
-      }
-    },
-    {
-      "id": "2026-11-25-titanic-01-en",
-      "case": "Titanic (1912)",
-      "pillar": "sea",
-      "part": 1,
-      "parts": 1,
-      "status": "published",
-      "note": "17:00 25-11-2026; fuente oficial: informe del British Wreck Commissioner (1912, titanicinquiry.org) + Wikipedia. Nuevo vehículo 'steamer' para Californian y Carpathia. Vista previa: movimiento 99,4%, propio 97,8%, muertos 0,6%. Render (run 45657886433): QA OK, 59,6 s, movimiento 97,9% (propio 95,5%, muertos 2,1%, tramo quieto 0,73 s), subtítulos forzados 99,4%. Sin reintento. Correcciones pedidas por Luis tras ver el vídeo (25-11 18:05): barco del mapa boca abajo (arreglado en MapScene), escena del vigía más clara (cofa, campana, iceberg acercándose) e inundación visible por compartimentos al alejarse la cámara. v2 renderizada a petición de Luis (run 45669869447, no cuenta como reintento): mapa, vigía, inundación en corte, stickmen, rótulos que siguen al objetivo, pasajeros dentro de los botes. QA OK, 59,5 s, movimiento 97,8% (propio 95%, muertos 2,2%), subtítulos 98,9%.",
-      "published": "2026-11-25 19:21 Madrid (Buffer, publicar ya): Instagram https://www.instagram.com/reel/DgLKLMbTTF5/ · TikTok https://tiktok.com/@mayday.atlas/video/7712175619122990375 · YouTube: subida manual por Luis (25-11-2026)"
-    },
-    {
-      "id": "2026-11-26-united-232-01-en",
-      "case": "United Airlines 232 – Sioux City (1989)",
-      "pillar": "air",
-      "part": 1,
-      "parts": 1,
-      "style": "infographic",
-      "status": "published",
-      "note": "Primer episodio del estilo infografía (25-11-2026), escrito y revisado en vista previa local; sin render ni ficha de publicación todavía. Lo usa la siguiente producción de pilar air (o antes si Luis lo pide). Renderizado el 25-11-2026 a petición de Luis («genera un vídeo»): 75,8 s, QA OK, voz Gemini, alineación forzada 0,996, −14,2 LUFS. Falta la ficha de publicación (episodes/releases).",
-      "published_at": "2026-11-26T00:22+01:00",
-      "links": {
-        "youtube": "https://www.youtube.com/shorts/StiUL5HG1Ao",
-        "tiktok": "https://tiktok.com/@mayday.atlas/video/7712253405611265319",
-        "instagram": "https://www.instagram.com/reel/DgLsuiziqQ5/"
-      }
-    },
-    {
-      "id": "2026-11-26-chile-miners-01-en",
-      "case": "Mineros de San José – Copiapó, Chile (2010)",
-      "pillar": "survival",
-      "part": 1,
-      "parts": 1,
-      "style": "cutaway",
-      "status": "published",
-      "note": "Elegido por Luis el 26-11-2026; revisado en vista previa local (0 errores, 0 avisos). Programado en Buffer (Instagram, TikTok, YouTube) para el 26-11-2026 a las 18:59 de Madrid.",
-      "published": "2026-11-26 19:00 Madrid (Buffer, programado): Instagram y TikTok enviados. YouTube: Buffer ya no encuentra el post («Post not found», comprobado a las 19:10); sin confirmar si se subió. YouTube publicado por orden de Luis a las 19:11 Madrid (mayday-publish, networks=youtube, mode now); Buffer: sent.",
-      "links": {
-        "instagram": "https://www.instagram.com/reel/DgNsl16hHTI/",
-        "tiktok": "https://tiktok.com/@mayday.atlas/video/7712541295541095713",
-        "youtube": "https://www.youtube.com/shorts/yol80siftX4"
-      }
-    },
-    {
-      "id": "2026-11-26-tenerife-01-en",
-      "case": "Tenerife airport disaster – KLM 4805 / Pan Am 1736 (1977)",
-      "pillar": "air",
-      "part": 1,
-      "parts": 1,
-      "style": "infographic",
-      "hook": "contradiction",
-      "status": "published_partial",
-      "note": "Producción de las 17:46 del 26-11-2026; caso elegido por Luis en directo (segundo vídeo del día, para las 00:00). Fuentes: FAA Lessons Learned, informe final español (SKYbrary), Wikipedia. Vista previa local: 0 errores, 0 avisos, movimiento PASA (60,9%). 220 palabras, bucle. Render 1/1 sin reintento: QA OK, 75,2 s, −14,2 LUFS, alineación forzada 100%, movimiento 55,5% (aviso: tramo quieto 3,2 s, objetivo ≤3,0). Pendiente de que Luis diga «publica» (previsto para las 00:00).",
-      "published": "Luis dijo «prográmalo para esta noche» (00:00). Por error se programó con mode later y 339 min, pero mayday_publish limita a 120: Instagram y TikTok quedaron en Buffer para el 26-11 a las 20:18 Madrid (estado real 'scheduled'). YouTube falló: «Buffer did not return a created draft post ID». Luis volverá a escribir para reprogramarlo a las 00:00. Luis borró después las publicaciones de Tenerife de Buffer en todas las redes (26-11, ~18:30). Queda sin programar hasta que Luis diga cuándo. Luis ordena programarlo (22:06): Instagram y TikTok programados en Buffer para el 27-11 a las 00:00 Madrid (estado real 'scheduled'). YouTube programado falló dos veces (sin motivo de Buffer); se publicará con mode now a las 23:59. Resultado (27-11, comprobado en Buffer 00:03): TikTok enviado 00:01 y Instagram 00:03 Madrid. YouTube rechazado por Buffer: límite de 2 posts/día de YouTube alcanzado; Luis lo sube a mano desde YouTube Studio. Resultado: Instagram y TikTok enviados el 27-11 a las 00:01–00:03 Madrid. YouTube ERROR: Buffer limita a 2 publicaciones de YouTube al día y ya se habían gastado (mineros: programado + reenvío). Pendiente: subida manual de Luis o reintento al día siguiente.",
-      "published_at": "2026-11-27T00:01+01:00",
-      "links": {
-        "instagram": "https://www.instagram.com/reel/DgOPC8Jtt_K/",
-        "tiktok": "https://tiktok.com/@mayday.atlas/video/7712618651643383073"
-      }
-    },
-    {
-      "id": "2026-11-27-deepwater-horizon-01-en",
-      "case": "Deepwater Horizon – Macondo (2010)",
-      "pillar": "sea",
-      "part": 1,
-      "parts": 1,
-      "style": "cutaway",
-      "hook": "ending_first",
-      "status": "scheduled",
-      "note": "Producción para las 19:00 del viernes 27-11-2026, pedida por Luis en directo a las 15:07 («hay que hacer el vídeo de hoy»). Fuentes oficiales: CSB (resumen ejecutivo 2016) e informe RMI/USCG (2011). Vista previa: 0 errores, 0 avisos; movimiento 97,7%, muertos 2,3%, tramo quieto 0,3 s, 0 cortes secos (pantalla en movimiento y composición son orientativos en 2D). Render 1/1 sin reintento (run 46016850014): QA OK, 63,1 s, −13,9 LUFS, alineación forzada 99,5%, movimiento 97,6% (propio 91,9%, muertos 2,4%, tramo quieto 0,27 s, 0 cortes secos). Luis pidió (27-11 ~16:00) trabajadores sobre la cubierta (flotaban), sin sincronía y con accesorios: v2 con 6 trabajadores con pose y sitio propios, gorros, cascos, gorra y gafas de sol (nuevo `glasses`; los gorros ya se ven en el monigote). Vista previa v2: 0 errores, movimiento 97,1%, 0 cortes secos. Render v2 a petición de Luis (no cuenta como reintento). Render v2 (run 46021892470): QA OK, 63,9 s, −14,0 LUFS, alineación forzada 99,5%, movimiento 97,3% (muertos 2,7%, tramo quieto 0,4 s, 0 cortes secos).",
-      "published": "Programado en Buffer por orden de Luis («Prográmalo para la subida», 27-11 16:24): Instagram, TikTok y YouTube para el 27-11-2026 a las 18:59 Madrid (estado real 'scheduled', comprobado 17:06)."
-    },
-    {
-      "id": "2026-11-27-i35w-bridge-01-en",
-      "case": "I-35W Mississippi River bridge collapse – Minneapolis (2007)",
-      "pillar": "land",
-      "part": 1,
-      "parts": 1,
-      "style": "infographic",
-      "hook": "number",
-      "status": "published",
-      "note": "Segundo vídeo del 27-11-2026, pedido por Luis en directo (~17:55) para programarlo a las 11:30 (Madrid) del 28-11. Fuentes: NTSB HAR-08/03 (página de la investigación), MNopedia, Wikipedia. Vista previa local: 0 errores, 0 avisos; movimiento PASA (58,6 %). 213 palabras, sin bucle. Render 1/1 sin reintento: QA OK (0 problemas, 0 avisos), 73,1 s, alineación forzada 99,1 %, movimiento 50,9 % (muertos 49,1 %, tramo quieto 2,5 s, 1 corte seco). Luis pidió programarlo para el 28-11 a las 11:30 Madrid; mayday-publish solo admite ≤120 min de retraso, así que se lanza la mañana del 28. Luis pidió (27-11 ~18:30) menos infografía al principio y que el puente y los coches se hundan en el río (flotaban): v2 con 4 escenas animadas (tráfico en hora punta con la obra, carga sobre el nudo U10, derrumbe con el tramo y los coches sumergidos —nuevo `under` en props— y el autobús con Jeremy y los niños saliendo). Vista previa v2: 0 errores, 0 avisos, movimiento 67,3 %, 2 cortes secos. Render v2 a petición de Luis (no cuenta como reintento). Render v2: QA OK (0 problemas, 0 avisos), 72,2 s, alineación forzada 99,5 %, movimiento 60,8 % (muertos 39,2 %, tramo quieto 2,8 s, 2 cortes secos). Publicación pendiente: 28-11 a las 11:30 Madrid (tarea de las 9:45).",
-      "published_at": "2026-11-27T21:58+01:00",
-      "links": {
-        "youtube": "https://www.youtube.com/shorts/S9AlB2TJwzs",
-        "tiktok": "https://tiktok.com/@mayday.atlas/video/7712958590872571175",
-        "instagram": "https://www.instagram.com/reel/DgQl8pcvOXa/"
-      },
-      "published": "2026-11-27 21:58 Madrid (Buffer, publicar ya, por orden de Luis en lugar de las 11:30 del 28-11): YouTube, TikTok e Instagram enviados (estado real 'sent', comprobado 22:02)."
-    },
-    {
-      "id": "2026-11-27-damascus-titan-01-en",
-      "case": "Damascus Titan II missile explosion – Arkansas (1980)",
-      "pillar": "coldwar",
-      "part": 1,
-      "parts": 1,
-      "style": "cutaway",
-      "hook": "question",
-      "status": "published",
-      "note": "Hecho en directo por orden de Luis el 27-11 a las ~22:05. Fuentes: Encyclopedia of Arkansas, Wikipedia (sin informe oficial en línea). Vista previa: 0 errores, 0 avisos; movimiento 98,7 %, muertos 1,3 %, 0 cortes secos (pantalla en movimiento y composición, orientativos en 2D, no llegan). 163 palabras. Render 1/1 (pedido por Luis, no cuenta como reintento): QA OK, 56,0 s, alineación forzada 99,4 %, movimiento 99,9 % (propio 96,1 %, muertos 0,1 %, 0 cortes secos); aviso: pantalla en movimiento 18,5 %. Pendiente de que Luis diga «publica» (previsto 1:00 del 28-11).",
-      "published": "Luis dice (27-11 ~22:35) que ya está subido. Sin enlaces registrados."
-    },
-    {
-      "id": "2026-11-27-air-france-447-01-en",
-      "case": "Air France 447 – Rio to Paris (2009)",
-      "pillar": "air",
-      "part": 1,
-      "parts": 1,
-      "style": "infographic",
-      "hook": "number",
-      "status": "published_partial",
-      "note": "VÍDEO DE LA 1:00 DEL 28-11 (Madrid), hecho en directo por orden de Luis (27-11 ~22:40) con su criterio nuevo: gancho fuerte, accidente trágico con muchas víctimas, explicación sencilla y caso conocido en EE. UU. La producción de las 22:46 no debe hacer otro vídeo. Fuentes: informe final del BEA (inglés, vía FAA), NPR, Wikipedia. Render 1/1 (pedido por Luis): QA OK, 59,5 s, alineación forzada 99,4 %, movimiento 65,7 %, 2 cortes secos. Pendiente de «publica» (1:00 del 28-11).",
-      "published": "Programado en Buffer por orden de Luis («Prográmalo para subirlo a la 1», 27-11 23:11): Instagram, TikTok y YouTube para el 28-11-2026 a la 1:00 Madrid (estado real 'scheduled', comprobado 23:15). Resultado (28-11, comprobado en Buffer 01:08): TikTok enviado 01:04 e Instagram 01:05 Madrid. YouTube ERROR: «daily posting limit for this channel has been reached» (Buffer ya contaba Deepwater e I-35W en su día). Pendiente: subida manual de Luis o reintento.",
-      "published_at": "2026-11-28T01:04+01:00",
-      "links": {
-        "tiktok": "https://tiktok.com/@mayday.atlas/video/7713006268759231783",
-        "instagram": "https://www.instagram.com/reel/DgQ7PYDKnzE/"
-      }
-    },
-    {
-      "id": "2026-11-28-hyatt-regency-01-en",
-      "case": "Hyatt Regency walkway collapse – Kansas City (1981)",
-      "pillar": "land",
-      "part": 1,
-      "parts": 1,
-      "style": "cutaway",
-      "hook": "contradiction",
-      "status": "scheduled",
-      "note": "Vídeo de las 19:00 del 28-11-2026, pedido por Luis en directo (~9:35, «hay que crear el de esta tarde»). Elegido por el criterio de Luis (114 muertos, causa sencilla, muy conocido en EE. UU.); corte transversal porque AF447 fue infografía. Fuentes: NIST (investigación NBS) y Wikipedia; NIST da 113 muertos/186 heridos en su informe, se usa el total final de Wikipedia (114/216). 171 palabras. Vista previa: 0 errores, 0 avisos; movimiento 97,0 %, muertos 3,0 %, tramo quieto 0,53 s, 0 cortes secos (pantalla en movimiento 24,5 % y composición 3,1 s, orientativos en 2D). Las escenas info dentro de un corte transversal quedaban quietas al 50 %: todas pasaron a corte transversal con contadores. Render 1/1. Render 1/1 sin reintento: QA OK (0 problemas), 58,1 s, −14,2 LUFS, alineación forzada 99,4 %, voz Gemini, movimiento 96,7 % (muertos 3,3 %, tramo quieto 0,23 s, 0 cortes secos); avisos orientativos: pantalla en movimiento 24 %, composición 3,2 s. Luis ordenó programarlo (28-11 10:57, «Prográmalo para subirlo») para las 19:00; mayday-publish admite ≤120 min, así que se lanza a las 17:05 (aviso en esta sesión).",
-      "published": "Programado en Buffer por orden de Luis («Prográmalo para subirlo», 28-11 10:57), lanzado a las 17:06: Instagram, TikTok y YouTube para el 28-11-2026 a las 18:59:52 Madrid (estado real 'scheduled' en las tres, comprobado 17:10). Post IDs Buffer: IG 6b0afc1e5b62080e00234d35, TT 6b0afc1e4922b25e3fc7d72e, YT 6b0afc1fb9b186a7f7b9fea9."
-    },
-    {
-      "id": "2026-11-28-eastern-401-01-en",
-      "case": "Eastern Air Lines 401 – Everglades (1972)",
-      "pillar": "air",
-      "part": 1,
-      "parts": 1,
-      "style": "infographic",
-      "hook": "question",
-      "status": "rendered",
-      "note": "Producción automática de las 22:46 del 28-11-2026 para las 00:00. United 232 figuraba 'drafted' en el backlog pero ya estaba publicado (marcado 'used'). Elegido por el criterio de Luis (101 muertos, caso de EE. UU., causa sencilla: bombilla fundida + piloto automático desconectado sin que nadie lo viera) por encima de la rotación (tocaba coldwar). Estilo infografía (el anterior, Hyatt, fue cutaway). Fuentes: NTSB AAR-73-14 (vía FAA), FAA Lessons Learned, Wikipedia, CBS Miami. Muertos: 101 (Wikipedia/CBS; el NTSB cuenta 99 porque dos murieron más de 7 días después). Vista previa: 0 errores, 0 avisos; movimiento 53,7 % (propio 51,7 %, muertos 46,3 %, tramo quieto 1,23 s): PASA. Render (Actions, 28-11 ~22:56): QA OK, 63,9 s, alineación 0,989, movimiento 49,3 % (propio 47,7 %, muertos 50,7 %); aviso: tramo quieto 3,87 s (objetivo ≤3). Sin reintento."
-    },
-    {
-      "id": "2026-11-29-el-faro-01-en",
-      "case": "SS El Faro – Hurricane Joaquin (2015)",
-      "pillar": "sea",
-      "part": 1,
-      "parts": 1,
-      "style": "cutaway",
-      "hook": "contradiction",
-      "status": "published",
-      "note": "Producción automática de las 17:46 del 29-11-2026 para las 19:00. Tocaba sea (el anterior fue air); El Faro elegido por el criterio de Luis (33 muertos, barco de EE. UU., causa sencilla: el capitán no evitó el huracán pese a los avisos de dos oficiales; informe NTSB MAR-17/01). Una parte (cabe en ~62 s). Estilo cutaway (el anterior, Eastern 401, fue infografía). Fuentes: NTSB (página de la investigación), gCaptain (resumen de la causa probable), AP/News4Jax, Wikipedia. Sin cifras de rendimiento disponibles (learn: 0 vídeos con datos). Vista previa: 0 errores, 0 avisos; movimiento PASA salvo 'cortes secos' (destellos del fondo de tormenta en la vista previa a baja resolución; en el render el control solo avisa). Render (Actions, 29-11 ~18:14): QA OK, 64,1 s, alineación forzada 0,989, movimiento 99,8 % (propio 96,7 %, muertos 0,2 %, tramo quieto 0,03 s); aviso: cortes secos 5 (objetivo ≤2). Sin reintento. Detalles menores vistos en la hoja: en el plano final la cámara deja el barco abajo; la etiqueta 'ABANDON SHIP 7:29' roza el borde derecho un instante. 30-11-2026: Luis pide quitar los monigotes (en la borda se veían mal y no se movían con el barco): fuera los actores de s1 y s6, nuevo render pedido por Luis. Render 2 (30-11 ~14:40): QA OK, 64,1 s, alineación 0,995, movimiento 99,8 %; aviso: cortes secos 7. Publicado por orden de Luis («sube el siguiente vídeo ya», 1-12 00:03), mode now: YouTube 00:04, Instagram 00:05, TikTok 00:06 (Buffer 'sent').",
-      "published_at": "2026-12-01T00:05+01:00",
-      "links": {
-        "youtube": "https://www.youtube.com/shorts/BULmsu-KM1o",
-        "tiktok": "https://tiktok.com/@mayday.atlas/video/7714104312854531361",
-        "instagram": "https://www.instagram.com/reel/DgYixyHxI0Q/"
-      }
-    },
-    {
-      "id": "2026-11-29-silver-bridge-01-en",
-      "case": "Silver Bridge collapse – Point Pleasant, West Virginia (1967)",
-      "pillar": "land",
-      "part": 1,
-      "parts": 1,
-      "style": "infographic",
-      "hook": "number",
-      "status": "published",
-      "note": "Producción automática de las 22:46 del 29-11-2026 para las 00:00. Tocaba land (el anterior fue sea); Silver Bridge elegido por el criterio de Luis (46 muertos, puente de EE. UU., causa sencilla: una grieta de ~2,5 mm en la barra 330 por corrosión bajo tensión; mito de Mothman frente a causa real). Una parte. Infografía (el anterior, El Faro, fue cutaway). Fuentes: NTSB HAR-71/01 (texto del informe), WVDOT, WVPB, Wikipedia. Sin cifras de rendimiento (learn: 0 vídeos con datos). Vista previa: 0 errores, 0 avisos; movimiento PASA (48,7 %, muertos 51,3 %, quieto 1,2 s). Render (Actions, 29-11 ~22:56): QA OK, 61,0 s, alineación forzada 1,0; avisos de movimiento: 40,1 % (objetivo ≥45), muertos 59,9 % (≤55), tramo quieto 2,77 s. Sin reintento (el QA pasó). No salió a las 00:00 (Luis no respondió a tiempo). El 30-11 Luis pidió programarlo como primer vídeo del día: enviado a Buffer a las 17:06 (mode later, 113 min) para el 30-11 a las 19:00 de Madrid; Buffer confirma 'scheduled' en Instagram, TikTok y YouTube (dueAt 18:00:20 UTC). Publicado (Buffer 'sent'): YouTube 19:08, TikTok 19:10, Instagram 19:12 (Madrid).",
-      "scheduled_for": "2026-11-30T19:00+01:00",
-      "buffer_posts": {
-        "instagram": "6b0d9f3bacb67564556a56ae",
-        "tiktok": "6b0d9f3c6a523798124ce94d",
-        "youtube": "6b0d9f3c8e6e9bdb41ed4b64"
-      },
-      "published_at": "2026-11-30T19:08+01:00",
-      "links": {
-        "youtube": "https://www.youtube.com/watch?v=8hGeyrdzKdk",
-        "tiktok": "https://tiktok.com/@mayday.atlas/video/7714028171812687143",
-        "instagram": "https://www.instagram.com/reel/DgYBGdZByFT/"
-      }
-    },
-    {
-      "id": "2026-11-30-goldsboro-b52-01-en",
-      "case": "Goldsboro B-52 crash – North Carolina (1961)",
-      "pillar": "coldwar",
-      "part": 1,
-      "parts": 1,
-      "style": "cutaway",
-      "hook": "stakes",
-      "status": "scheduled",
-      "note": "Producción automática de las 17:46 del 30-11-2026 (sale a las 19:00). Tocaba coldwar (el anterior fue land); Goldsboro elegido por el criterio de Luis (caso muy conocido en EE. UU., gancho fuerte: dos bombas H sobre Carolina del Norte, causa sencilla: un interruptor en SAFE). Una parte. Corte transversal (el anterior, Silver Bridge, fue infografía), acabado look ink. Fuentes: NC DNCR (marcador F-70), National Archives (Prologue), NPR, Wikipedia. Sin cifras de rendimiento (learn sin datos). Vista previa: 0 errores, 0 avisos; movimiento 98,7 %, propio 95,2 %, muertos 1,3 %, tramo quieto 0,1 s, 0 cortes secos (pantalla en movimiento y composición, orientativos en 2D). 179 palabras. Nota: la franja de las 19:00 del 30-11 ya la tiene Silver Bridge programado en Buffer. Render (Actions run 46473624284, 30-11 18:28): voz Gemini OK, alineación forzada 1,0, Remotion 301 s; después se colgó el acabado de tinta (ffmpeg con -shortest no termina si el vídeo no tiene audio: las entradas en bucle siguen para siempre) y el trabajo se canceló a los 75 min sin salida. Arreglado en cutaway/engine/ink.py (-t con la duración de la fuente + timeout de 20 min; probado en local: 4 s en 11 s). No se ha gastado el reintento del día: pendiente de que Luis autorice relanzarlo. Relanzado por orden de Luis («vamos a crear el siguiente vídeo ya», 1-12 13:34) tras el arreglo de ink.py: QA OK, 61,0 s, alineación forzada 1,0, movimiento 96,5 % (muertos 3,5 %); avisos orientativos de 2D (pantalla en movimiento 16,8 %, composición 4,35 s). Detalle visto en la hoja: algunos subtítulos pisan un instante rótulos (BOMB ONE, ARM/SAFE). Luis pidió (1-12 ~13:55) programarlo a las 16:00 de Madrid: enviado a Buffer a las 14:02 (later, 116 min); Buffer confirma 'scheduled' en las tres redes (dueAt 14:59:57 UTC).",
-      "scheduled_for": "2026-12-01T16:00+01:00",
-      "buffer_posts": {
-        "instagram": "6b0ec5c360d7b9f2f6aa4c0f",
-        "tiktok": "6b0ec5c43501cd6e7b9d4583",
-        "youtube": "6b0ec5c560d7b9f2f6aa4c99"
-      }
-    },
-    {
-      "id": "2026-12-01-edmund-fitzgerald-01-en",
-      "case": "SS Edmund Fitzgerald – Lake Superior (1975)",
-      "pillar": "sea",
-      "part": 1,
-      "parts": 1,
-      "style": "investigation",
-      "hook": "contradiction",
-      "status": "scheduled",
-      "note": "Primer episodio del estilo investigación (3D), pedido por Luis el 1-12-2026 (~14:25: «busca una catástrofe… e intenta hacer un vídeo con este nuevo estilo»). Elegido por encajar con el formato (misterio sin causa cerrada, últimas palabras documentadas, sin mayday, barco de EE. UU. muy conocido, 29 muertos); el anterior (Goldsboro) fue cutaway. Fuentes: NTSB MAR-78-03 y Wikipedia (resumen de los informes de la Guardia Costera y la NTSB). Decorados nuevos: freighter, bridge, seabed. Vista previa local: 0 errores, 0 avisos. 145 palabras. Render pedido por Luis (Actions run 46657444062, 1-12 ~14:32): QA OK, 50,3 s, voz Gemini; aviso: cortes secos 3 (objetivo ≤2). Remotion tardó 2.458 s (≈49 s por segundo de vídeo con WebGL por software en el runner): demasiado caro para producción diaria, pendiente de optimizar. Pendiente de que Luis diga «publica». Luis ordena (1-12 15:27, «Prográmalo para subirlo hoy a las 7») programarlo para las 19:00 de Madrid; mayday-publish admite ≤120 min, así que se lanza a las 17:05 (aviso programado en esta sesión). Programado en Buffer el 1-12 a las 17:07 (run 46687123347, mode later, 112 min): las tres redes OK, sale a las 18:59 de Madrid.",
-      "scheduled_for": "2026-12-01T18:59:36+01:00",
-      "buffer_posts": {
-        "instagram": "6b0ef0cc72f2be03056e1775",
-        "tiktok": "6b0ef0cd5ee9a26708c83132",
-        "youtube": "6b0ef0cd7123d0e666a91387"
-      }
-    },
-    {
-      "id": "2026-12-02-quecreek-mine-01-en",
-      "case": "Quecreek Mine rescue – Pennsylvania (2002)",
-      "pillar": "survival",
-      "part": 1,
-      "parts": 1,
-      "style": "cutaway",
-      "hook": "stakes",
-      "status": "published",
-      "note": "Pedido por Luis el 1-12 21:47 («Crea el siguiente video»). Primer episodio con las tres reglas de historia: protagonista Randy Fogle, promesa «Only one untested idea can keep them alive» → respuesta en s6 (aire comprimido). Rescate con protagonista, como Chile y Tham Luang. Fuentes: informe MSHA y Wikipedia. Vista previa: 0 errores, 0 avisos. 163 palabras. Render cutaway (run 46742371604) cancelado a petición de Luis (21:53): a partir de ahora, estilo investigación 3D hasta nuevo aviso. Render 3D 1 (run 46744848521): 56,3 s, voz Gemini, Remotion 2.388 s (≈42 s por segundo de vídeo, frente a 49 del Fitzgerald: la media resolución solo ahorra ~13 % en el runner). QA FALLÓ: tramo negro 18,1–18,6 s (la cámara orbit de s3 salía por la pared de la galería). Corregido con límites de cámara en mine y bridge; se relanza (repo ya público, sin coste de minutos). Render 3D 2 (run 46755337713, repo ya público): QA OK, 56,4 s, voz Gemini, Remotion 1.173 s (≈21 s por segundo de vídeo: la mitad que con el repo privado; los runners de repos públicos tienen 4 núcleos). Pendiente de que Luis diga «publica». Luis: «Súbelo a todos lados» (1-12 23:51). Programado en Buffer (run 46764038458) para las 00:09 del 2-12, después de 24 h desde El Faro (00:04 del 1-12) para no chocar con el límite de 2 YouTube Shorts. Publicado el 2-12 a las 00:09–00:11 en las tres redes (YouTube entró: la ventana de 24 h ya no incluía El Faro).",
-      "scheduled_for": "2026-12-02T00:09:12+01:00",
-      "buffer_posts": {
-        "instagram": "6b0f4f9ff77e1a4f4a8c566b",
-        "tiktok": "6b0f4fa0c64318af52477d10",
-        "youtube": "6b0f4fa04d8d8b8a73414bfd"
-      },
-      "links": {
-        "instagram": "https://www.instagram.com/reel/DgbIE2rN5P5/",
-        "tiktok": "https://tiktok.com/@mayday.atlas/video/7714476671834787111",
-        "youtube": "https://www.youtube.com/watch?v=V6-KCdQnzdE"
-      }
-    },
-    {
-      "id": "2026-12-02-us-airways-1549-01-en",
-      "case": "US Airways 1549 – Miracle on the Hudson (2009)",
-      "pillar": "air",
-      "part": 1,
-      "parts": 1,
-      "style": "investigation",
-      "hook": "stakes",
-      "status": "published",
-      "note": "Pedido por Luis el 2-12 10:16 («Vamos a generar el primero de hoy»). Estilo 3D (orden vigente). Tres reglas: protagonista Sully Sullenberger; promesa «Investigators would later test if his choice was right» → respuesta en s6 (simulaciones NTSB: retraso de 35 s → se estrella; la NTSB dio por correcta la decisión). Nuevo decorado ditching (avión posándose en el Hudson, pasajeros en las alas, ferris). Fuentes: NTSB AAR-10/03 y Wikipedia. Vista previa: 0 errores, 0 avisos. 154 palabras. Render (run 46850216042): QA OK, 52,4 s, voz Gemini, Remotion 652 s (≈12 s por segundo de vídeo). Pendiente de que Luis diga «publica» (a las 19:00 cabe en YouTube: solo el Quecreek en las 24 h anteriores). Luis (12:35) detecta que los vídeos 3D son lentos: plano medio 4,4 s (norma ≤2,2). Se añade director de planos + controles que bloquean. Versión 2 medida en local: 1,7 s por composición, 0 cortes secos, 0,07 s de tramo quieto máximo, 99,8 % de fotogramas con movimiento. Se re-renderiza. v2 (run 46878109567): QA OK; composición cada 1,59 s, 0 cortes secos, tramo quieto máx 0,03 s, 99,7 % fotogramas con movimiento (aviso: pantalla en movimiento 25,8 % < 30). Pendiente de «publica».",
-      "published_at": "2026-12-02T16:33+01:00",
-      "published": {
-        "mode": "now",
-        "networks": [
-          "youtube",
-          "instagram",
-          "tiktok"
-        ],
-        "buffer_posts": {
-          "instagram": "6b1039ef97b71983f27d6613",
-          "tiktok": "6b1039fad6a04e456adbdcc6",
-          "youtube": "6b103a05e614dbf9f27d0de0"
-        },
-        "version": "v3 (sitios nuevos)",
-        "links": {
-          "youtube": "https://www.youtube.com/watch?v=_jQk_GLAgtk",
-          "instagram": "https://www.instagram.com/reel/Dgc4qxDhy6A/",
-          "tiktok": "https://tiktok.com/@mayday.atlas/video/7714730023713836327"
-        }
-      }
-    },
-    {
-      "id": "2026-12-02-aron-ralston-01-en",
-      "case": "Aron Ralston – Blue John Canyon",
-      "pillar": "survival",
-      "style": "investigation",
-      "status": "published",
-      "date": "2003-04-26",
-      "note": "Pedido por Luis el 2-12 18:30 («Vamos a hacer el segundo video»). 3D, 10 sitios. 1.er render: falló en pruebas (estado del backlog). 2.º: QA suspendido (tramo quieto 1,47 s, 3 cortes secos) → polvo en sitios sin animación + fundido al cambiar de sitio entre escenas + preflight obligatorio. 3.º (run 46942272481): QA OK, 56,1 s, 100 % movimiento, tramo quieto 0 s, 1 corte seco, composición cada 1,34 s. Pendiente de «publica» (YouTube por Buffer no cabe hasta las 00:09). 4.º (run 46952120144, plano a plano + personaje articulado + escenarios a medida, hoja aprobada): QA OK, 56,0 s, -14,2 LUFS, 1 corte seco, composición cada 1,47 s. Luis: publicar sin preguntar → 00:10 Madrid del 3-12 en las tres redes.",
-      "scheduled_at": "2026-12-03T00:11+01:00",
-      "published": {
-        "mode": "later",
-        "networks": [
-          "youtube",
-          "instagram",
-          "tiktok"
-        ],
-        "buffer_posts": {
-          "instagram": "6b108b0d9850d5cafe6ab2ac",
-          "tiktok": "6b108b0ebc4bf87df5d5bc50",
-          "youtube": "6b108b0e62d1ed70f7798207"
-        },
-        "version": "v4 (plano a plano)",
-        "links": {
-          "youtube": "https://www.youtube.com/shorts/zoAlpDEclg0",
-          "instagram": "https://www.instagram.com/reel/DgdtLpTt72z/",
-          "tiktok": "https://tiktok.com/@mayday.atlas/video/7714848174652804391"
-        }
-      },
-      "published_at": "2026-12-03T00:11+01:00"
-    },
-    {
-      "id": "2026-12-03-juliane-koepcke-01-en",
-      "case": "Juliane Koepcke – LANSA 508",
-      "pillar": "survival",
-      "style": "cutaway",
-      "status": "published",
-      "date": "1971-12-24",
-      "note": "Pedido por Luis el 3-12 13:52: el vídeo con más opciones de viral según el análisis. Luis eligió el caso y el corte 2D. Primer vídeo con las normas de viralidad. Piezas nuevas: electra, canoe, seat_row, candy_bag, jerrycan, hut. Hoja de planos cada 2 s revisada; preflight OK (99,9 % movimiento, 0,03 s quieto, 1 corte seco, composición cada 1,88 s). Render 1 (run 47114132421): falló al guardar (final.mp4 108 MB) → tope 8M. Render 2 (run 47118112545): QA OK, 57,0 s, 59 MB, −14,2 LUFS, 1 corte seco, composición cada 2,1 s. Render 3 sin acabado ink (Luis: el papel queda fatal; run 47122147084): QA OK, 57,3 s, 28 MB, −14,0 LUFS, 2 cortes secos, composición cada 1,97 s.",
-      "published_at": "2026-12-03T15:21+01:00",
-      "published": {
-        "mode": "now",
-        "networks": [
-          "youtube",
-          "instagram",
-          "tiktok"
-        ],
-        "hashtag_set": "A",
-        "buffer_posts": {
-          "instagram": "6b117ab20486f6e453fac8e9",
-          "tiktok": "6b117abdb513ce2087251a99",
-          "youtube": "6b117ac8856820aba05f757d"
-        },
-        "links": {
-          "youtube": "https://www.youtube.com/shorts/a5Noy30FSus",
-          "instagram": "https://www.instagram.com/reel/DgfVJ9gB8nn/",
-          "tiktok": "https://tiktok.com/@mayday.atlas/video/7715082657054346535"
-        }
-      }
-    },
-    {
-      "id": "2026-12-03-british-airways-5390-01-en",
-      "case": "British Airways 5390",
-      "pillar": "air",
-      "style": "investigation",
-      "status": "published",
-      "date": "1990-06-10",
-      "note": "Luis 3-12 17:55: «haz el siguiente en 3D». Plano a plano con 12 escenarios a medida (noseout, cockpitblow en corte, holdlegs, crewchain, copilotfly, wingrisk, climbout5390, descent5390, boltsbench, landed5390, capback, ogdenclose), poses sprawl/brace, One-Eleven con motores traseros. Hashtags B. Render (run 47163033723): QA OK sin avisos, 57,7 s, 20,6 MB, −14,0 LUFS, 0 cortes secos, composición cada 1,13 s. YouTube aceptó un 3.er Short en 24 h por Buffer (19:09 UTC; Ralston 23:11 UTC del 2-12 y Koepcke 14:20 UTC): el límite no saltó esta vez.",
-      "published_at": "2026-12-03T20:09+01:00",
-      "published": {
-        "mode": "now",
-        "networks": [
-          "youtube",
-          "instagram",
-          "tiktok"
-        ],
-        "hashtag_set": "B",
-        "buffer_posts": {
-          "instagram": "6b11be4a6a0df8c962b019d0",
-          "tiktok": "6b11be5d0f6dbd3205a9a094",
-          "youtube": "6b11be6eebe07c47ff15ef6e"
-        },
-        "links": {
-          "youtube": "https://www.youtube.com/shorts/JjVI1gNXDLw",
-          "tiktok": "https://tiktok.com/@mayday.atlas/video/7715157013394754855",
-          "instagram": "https://www.instagram.com/reel/Dgf2RaYNcYV/"
-        }
-      }
-    },
-    {
-      "id": "2026-12-03-apollo-13-01-en",
-      "case": "Apollo 13",
-      "pillar": "survival",
-      "style": "cutaway",
-      "status": "drafted",
-      "date": "1970-04-13",
-      "note": "Luis 3-12 21:49: el siguiente; eligió Apolo 13 y dejó el estilo a mi criterio → corte 2D (el que funciona en YouTube y el que mejor enseña la nave por dentro). Piezas nuevas: apollo (nave en corte con bahía 4 que revienta, open animable), moon, earth, co2_box, cm_capsule. Hashtags A."
+    "version": "v3 (sitios nuevos)",
+    "links": {
+     "youtube": "https://www.youtube.com/watch?v=_jQk_GLAgtk",
+     "instagram": "https://www.instagram.com/reel/Dgc4qxDhy6A/",
+     "tiktok": "https://tiktok.com/@mayday.atlas/video/7714730023713836327"
     }
-  ],
-  "series_pending": []
+   }
+  },
+  {
+   "id": "2026-12-02-aron-ralston-01-en",
+   "case": "Aron Ralston – Blue John Canyon",
+   "pillar": "survival",
+   "style": "investigation",
+   "status": "published",
+   "date": "2003-04-26",
+   "note": "Pedido por Luis el 2-12 18:30 («Vamos a hacer el segundo video»). 3D, 10 sitios. 1.er render: falló en pruebas (estado del backlog). 2.º: QA suspendido (tramo quieto 1,47 s, 3 cortes secos) → polvo en sitios sin animación + fundido al cambiar de sitio entre escenas + preflight obligatorio. 3.º (run 46942272481): QA OK, 56,1 s, 100 % movimiento, tramo quieto 0 s, 1 corte seco, composición cada 1,34 s. Pendiente de «publica» (YouTube por Buffer no cabe hasta las 00:09). 4.º (run 46952120144, plano a plano + personaje articulado + escenarios a medida, hoja aprobada): QA OK, 56,0 s, -14,2 LUFS, 1 corte seco, composición cada 1,47 s. Luis: publicar sin preguntar → 00:10 Madrid del 3-12 en las tres redes.",
+   "scheduled_at": "2026-12-03T00:11+01:00",
+   "published": {
+    "mode": "later",
+    "networks": [
+     "youtube",
+     "instagram",
+     "tiktok"
+    ],
+    "buffer_posts": {
+     "instagram": "6b108b0d9850d5cafe6ab2ac",
+     "tiktok": "6b108b0ebc4bf87df5d5bc50",
+     "youtube": "6b108b0e62d1ed70f7798207"
+    },
+    "version": "v4 (plano a plano)",
+    "links": {
+     "youtube": "https://www.youtube.com/shorts/zoAlpDEclg0",
+     "instagram": "https://www.instagram.com/reel/DgdtLpTt72z/",
+     "tiktok": "https://tiktok.com/@mayday.atlas/video/7714848174652804391"
+    }
+   },
+   "published_at": "2026-12-03T00:11+01:00"
+  },
+  {
+   "id": "2026-12-03-juliane-koepcke-01-en",
+   "case": "Juliane Koepcke – LANSA 508",
+   "pillar": "survival",
+   "style": "cutaway",
+   "status": "published",
+   "date": "1971-12-24",
+   "note": "Pedido por Luis el 3-12 13:52: el vídeo con más opciones de viral según el análisis. Luis eligió el caso y el corte 2D. Primer vídeo con las normas de viralidad. Piezas nuevas: electra, canoe, seat_row, candy_bag, jerrycan, hut. Hoja de planos cada 2 s revisada; preflight OK (99,9 % movimiento, 0,03 s quieto, 1 corte seco, composición cada 1,88 s). Render 1 (run 47114132421): falló al guardar (final.mp4 108 MB) → tope 8M. Render 2 (run 47118112545): QA OK, 57,0 s, 59 MB, −14,2 LUFS, 1 corte seco, composición cada 2,1 s. Render 3 sin acabado ink (Luis: el papel queda fatal; run 47122147084): QA OK, 57,3 s, 28 MB, −14,0 LUFS, 2 cortes secos, composición cada 1,97 s.",
+   "published_at": "2026-12-03T15:21+01:00",
+   "published": {
+    "mode": "now",
+    "networks": [
+     "youtube",
+     "instagram",
+     "tiktok"
+    ],
+    "hashtag_set": "A",
+    "buffer_posts": {
+     "instagram": "6b117ab20486f6e453fac8e9",
+     "tiktok": "6b117abdb513ce2087251a99",
+     "youtube": "6b117ac8856820aba05f757d"
+    },
+    "links": {
+     "youtube": "https://www.youtube.com/shorts/a5Noy30FSus",
+     "instagram": "https://www.instagram.com/reel/DgfVJ9gB8nn/",
+     "tiktok": "https://tiktok.com/@mayday.atlas/video/7715082657054346535"
+    }
+   }
+  },
+  {
+   "id": "2026-12-03-british-airways-5390-01-en",
+   "case": "British Airways 5390",
+   "pillar": "air",
+   "style": "investigation",
+   "status": "published",
+   "date": "1990-06-10",
+   "note": "Luis 3-12 17:55: «haz el siguiente en 3D». Plano a plano con 12 escenarios a medida (noseout, cockpitblow en corte, holdlegs, crewchain, copilotfly, wingrisk, climbout5390, descent5390, boltsbench, landed5390, capback, ogdenclose), poses sprawl/brace, One-Eleven con motores traseros. Hashtags B. Render (run 47163033723): QA OK sin avisos, 57,7 s, 20,6 MB, −14,0 LUFS, 0 cortes secos, composición cada 1,13 s. YouTube aceptó un 3.er Short en 24 h por Buffer (19:09 UTC; Ralston 23:11 UTC del 2-12 y Koepcke 14:20 UTC): el límite no saltó esta vez.",
+   "published_at": "2026-12-03T20:09+01:00",
+   "published": {
+    "mode": "now",
+    "networks": [
+     "youtube",
+     "instagram",
+     "tiktok"
+    ],
+    "hashtag_set": "B",
+    "buffer_posts": {
+     "instagram": "6b11be4a6a0df8c962b019d0",
+     "tiktok": "6b11be5d0f6dbd3205a9a094",
+     "youtube": "6b11be6eebe07c47ff15ef6e"
+    },
+    "links": {
+     "youtube": "https://www.youtube.com/shorts/JjVI1gNXDLw",
+     "tiktok": "https://tiktok.com/@mayday.atlas/video/7715157013394754855",
+     "instagram": "https://www.instagram.com/reel/Dgf2RaYNcYV/"
+    }
+   }
+  },
+  {
+   "id": "2026-12-03-apollo-13-01-en",
+   "case": "Apollo 13",
+   "pillar": "survival",
+   "style": "cutaway",
+   "status": "rendered",
+   "date": "1970-04-13",
+   "note": "Luis 3-12 21:49: el siguiente; eligió Apolo 13 y dejó el estilo a mi criterio → corte 2D (el que funciona en YouTube y el que mejor enseña la nave por dentro). Piezas nuevas: apollo (nave en corte con bahía 4 que revienta, open animable), moon, earth, co2_box, cm_capsule. Hashtags A.",
+   "render": {
+    "run": 47233534702,
+    "qa": "passed",
+    "composition_change_s": 1.55,
+    "dead_pct": 3.9,
+    "duration_s": 54.33
+   }
+  }
+ ],
+ "series_pending": []
 }
