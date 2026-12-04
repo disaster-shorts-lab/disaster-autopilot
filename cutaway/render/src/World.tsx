@@ -400,12 +400,12 @@ export const World: React.FC<{ v: WorldVisual; t: number; dur: number; uid: stri
       const sp = (wv.inTunnelsOnly ? 110 : 45) * (0.6 + rand(k + 7));
       const x = ((rand(k + 500) * (W + 300) + t * sp) % (W + 300)) - 150;
       const len = 40 + rand(k + 9) * 90, amp = 4 + 3 * Math.sin(t * 2.4 + k);
-      return <path key={k} d={`M ${x} ${y} q ${len / 4} ${-amp} ${len / 2} 0 t ${len / 2} 0`} fill="none" stroke="#dff2ff" strokeWidth={wv.inTunnelsOnly ? 5 : 3} strokeLinecap="round" />;
+      return <path key={k} d={`M ${x} ${y} q ${len / 4} ${-amp} ${len / 2} 0 t ${len / 2} 0`} fill="none" stroke={wv.color ? "#a8763f" : "#dff2ff"} strokeWidth={wv.inTunnelsOnly ? 5 : 3} strokeLinecap="round" />;
     })}</g>;
     const body = `${wave(big, 0)} L ${W + 20} ${H + 20} L -20 ${H + 20} Z`;
     return <g>
       <defs><linearGradient id={`${uid}-wg`} x1="0" y1={waterY} x2="0" y2={H} gradientUnits="userSpaceOnUse">
-        <stop offset="0" stopColor={color} stopOpacity={0.78} /><stop offset="1" stopColor="#04121e" stopOpacity={wv.depth_fog === false ? 0.78 : 0.95} /></linearGradient></defs>
+        <stop offset="0" stopColor={color} stopOpacity={wv.color ? 0.97 : 0.78} /><stop offset="1" stopColor={wv.color ? color : "#04121e"} stopOpacity={wv.depth_fog === false ? 0.78 : wv.color ? 1 : 0.95} /></linearGradient></defs>
       {wv.inTunnelsOnly ? <>
         <mask id={`${uid}-wm`}><rect x={-20} y={-20} width={W + 40} height={H + 40} fill="black" />
           {tunnelPaths.map((p, i) => <path key={i} d={p.d} stroke="white" strokeWidth={p.w} fill="none" strokeLinecap="round" strokeLinejoin="round" />)}
@@ -437,7 +437,7 @@ export const World: React.FC<{ v: WorldVisual; t: number; dur: number; uid: stri
     return out;
   }) : [];
 
-  const KEEP = new Set(["crack", "mudflow", "oil_slick"]);   // en estos, end marca cuándo terminan de crecer: siguen visibles después
+  const KEEP = new Set(["crack", "mudflow", "oil_slick", "tsunami"]);   // en estos, end marca cuándo terminan de crecer: siguen visibles después (la ola deja la calle o la costa inundada)
   const fxAt = (v.fx ?? []).filter((f) => t >= (f.start ?? 0) && (KEEP.has(f.type) || t <= (f.end ?? dur + 1)));
 
   return (

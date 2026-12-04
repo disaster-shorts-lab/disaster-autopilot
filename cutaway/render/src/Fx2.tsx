@@ -56,7 +56,7 @@ export const FxWorld: React.FC<{ f: FxSpec; x: number; y: number; k: number; t: 
         const bot = H + 400;
         const d = `M ${front - s * 2000} ${bot} L ${front - s * 2000} ${sea - h * 0.6} L ${front - s * 140} ${sea - h} Q ${front + s * 10} ${sea - h * 1.08} ${front + s * 40} ${sea - h * 0.7} Q ${front + s * 70} ${sea - h * 0.25} ${front + s * 160} ${sea} L ${front + s * 160} ${bot} Z`;
         return <g><path d={d} fill={f.color ?? "#2a6a8a"} stroke="#121418" strokeWidth={5} />
-          {[...Array(10)].map((_, j) => <circle key={j} cx={front - s * (rand(j) * 140)} cy={sea - h * (0.8 + rand(j + 3) * 0.3)} r={10 + rand(j) * 14} fill="#eef8fc" opacity={0.85} />)}</g>;
+          {[...Array(10)].map((_, j) => <circle key={j} cx={front - s * (rand(j) * 140)} cy={sea - h * (0.8 + rand(j + 3) * 0.3)} r={10 + rand(j) * 14} fill={f.color ? "#b07a42" : "#eef8fc"} opacity={0.85} />)}</g>;   // con color propio (melaza, barro) la espuma es del mismo tono, no blanca
       }
       case "contrail": { const [dx, dy] = dirv(f.dir ?? 180);
         return <g>{[...Array(16)].map((_, j) => <circle key={j} cx={x + dx * j * 40} cy={y + dy * j * 40 + Math.sin(j + t) * 3} r={8 + j * 2.2} fill="#f4f6f8" opacity={0.7 * (1 - j / 16)} />)}</g>; }

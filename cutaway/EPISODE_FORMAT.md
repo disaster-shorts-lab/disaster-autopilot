@@ -124,7 +124,7 @@ agita los brazos; `label: "empty"` sin ella; con `anim` cae girando), `candy_bag
 **Sustancias y efectos nuevos** (`fx`; `at`, `radius`, `intensity`, `start`, `end`; algunos usan `color`, `dir` en grados (0 = derecha, 90 = abajo) o `to`):
 - En el mundo: `oil_slick` (mancha de petróleo que se extiende; `at` en la superficie del agua), `gas_cloud` (nube tóxica que crece y deriva; `color`, p. ej. cloro amarillo-verde por defecto),
   `steam` (columna de vapor), `radiation` (brillo verde pulsante con partículas), `embers` (brasas que suben), `splash` (impacto en el agua), `leak` (chorro de gas o líquido; `dir`, `color`),
-  `sonar` (anillos), `tsunami` (frente de ola entre `start` y `end`; `dir: 180` viene de la derecha; `radius` = altura), `contrail` (estela), `crack` (grietas que se abren: presa, hielo, casco, parabrisas),
+  `sonar` (anillos), `tsunami` (frente de ola entre `start` y `end`, después deja la zona cubierta; `dir: 180` viene de la derecha; `radius` = altura; con `color` propio —melaza, barro— la espuma es del mismo tono), `contrail` (estela), `crack` (grietas que se abren: presa, hielo, casco, parabrisas),
   `decompression` (objetos absorbidos hacia un boquete: Aloha 243, BA 5390), `mudflow` (lengua de barro pegada al terreno de `at` a `to`), `glow` (resplandor de color).
 - En pantalla: `sandstorm`, `blizzard`, `ash` (ceniza cayendo), `alarm` (pantalla con destellos rojos), `heat` (calor del desierto), `underwater` (tono y rayos bajo el agua).
 - Todos suenan solos: vapor y fugas → siseo, radiación → contador Geiger, alarma → pitidos, sonar → pings, tsunami y descompresión → rugido, grietas → crujidos, barro → retumbo,
