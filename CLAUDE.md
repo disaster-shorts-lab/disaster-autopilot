@@ -56,6 +56,16 @@ Responde a Luis en español. Proyecto: Shorts verticales en inglés sobre desast
     lo que decide es el caso y el título (suceso físico enorme + personas + caso famoso en EE. UU.), no el estilo. Tasa de likes en YT ~2,5–3,3 %.
   - Comentarios y compartidos siguen casi a cero (9 comentarios en 22 vídeos).
   - Decisión: corte 2D para buscar récord de likes; caso estadounidense muy conocido, con suceso físico visible y víctimas o rescatados.
+- **Análisis 5-12-2026 y corrección de `learn`** (17 vídeos con ≥3 días de vida; medianas por red; muestras pequeñas):
+  - **`learn` estaba roto hasta hoy:** si un vídeo no tenía retención, puntuaba con la SUMA de visitas (BA 5390 = 744, Koepcke = 502,
+    Apollo 13 = 442) y la promediaba con porcentajes. Por eso decía «investigation 161» y «stakes 251». Ahora mide cada red por separado,
+    en sus unidades, solo con vídeos de ≥3 días (`tests/test_info.py::test_learn_never_mixes_units_or_young_videos`).
+  - Con las cifras bien medidas, el 3D **no** es el mejor estilo en YouTube ni en Instagram: YT mediana cutaway 1.235 · infografía 124 ·
+    3D 114 (n=2); IG % visto cutaway 34 % · infografía 32 % · 3D 23 % (n=2). En TikTok el 3D sale mejor (4,7 s vs 1,3 s), pero los
+    cutaway incluyen los 7 primeros vídeos que TikTok no distribuyó: no es comparable. La orden «todo en 3D» la decide Luis.
+  - TikTok: mediana ~4 s vistos en todos los estilos → el problema común es el primer segundo, no el estilo.
+  - Falta el dato clave: «se quedaron a ver / deslizaron» por Short de YouTube (vidIQ con la cuenta de Mayday Atlas lo da; ahora vidIQ
+    está conectado a otra cuenta sin canales).
 
 ## Horario (norma de Luis, 26-11-2026): público de EE. UU.
 - Publicación a las **19:00** y a las **00:00** de Madrid (1 PM y 6 PM en la costa este). Producciones automáticas a las 17:46 y 22:46;

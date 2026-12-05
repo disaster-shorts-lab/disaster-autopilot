@@ -107,7 +107,22 @@ def test_learn_groups_by_feature():
     from cutaway.engine import learn
     perf = {"videos": [{"id": "2026-11-26-united-232-01-en", "stats": {"youtube": {"avg_view_pct": 71.0}}}]}
     rep = learn.report(perf)
-    assert rep["videos"] == 1 and rep["by"]["style"][0]["value"] == "infographic"
+    assert rep["videos"] == 1 and rep["by"]["style"]["youtube.avg_view_pct"][0]["value"] == "infographic"
+
+
+def test_learn_never_mixes_units_or_young_videos():
+    """5-12-2026: antes un vídeo sin retención puntuaba con la suma de visitas (744) y se promediaba con porcentajes."""
+    from cutaway.engine import learn
+    old = {"id": "2026-11-26-united-232-01-en",
+           "stats": {"instagram": {"views": 363, "measured_at": "2026-12-04"}, "tiktok": {"views": 273, "measured_at": "2026-12-04"}}}
+    assert learn.score(old) is None
+    pct = {"id": "2026-11-26-united-232-01-en", "stats": {"instagram": {"avg_view_pct": 31.6, "measured_at": "2026-12-04"}}}
+    young = {"id": "2026-11-26-united-232-01-en", "stats": {"instagram": {"avg_view_pct": 90.0, "measured_at": "2026-11-27"}}}
+    assert learn.score(pct) == 31.6 and learn.score(young) is None
+    rep = learn.report({"videos": [old, pct]})
+    ig = rep["by"]["style"]["instagram.avg_view_pct"]
+    assert ig == [{"value": "infographic", "n": 1, "median": 31.6}]
+    assert rep["by"]["style"]["instagram.views"][0]["median"] == 363.0
 
 
 def test_globe_photo_acting_and_tools():
