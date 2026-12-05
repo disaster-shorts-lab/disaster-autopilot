@@ -416,6 +416,14 @@ Fuente preferente: YouTube Studio vía vidIQ conectado con la cuenta de Mayday A
   opinión o de dilema sobre el caso (¿qué habrías hecho?, ¿quién tuvo la culpa?), nunca sobre las víctimas de forma morbosa.
   Si el vídeo acaba en pregunta (gancho `question` o final abierto), que sea la misma.
 
+### Gancho fijo arriba (5-12-2026; obligatorio desde los episodios del 6-12-2026 en el corte transversal)
+El primer fotograma de nuestros vídeos no decía qué desastre era (Boston: una casa y un monigote diminuto; TikTok: mediana ~4 s vistos).
+Los Shorts virales de referencia llevan el titular fijo arriba. Ahora: `"hook": {"type": …, "header": "A WAVE OF MOLASSES", "header_hi": "HITS BOSTON"}`
+→ titular blanco + línea roja arriba (y = 236, por debajo de la barra de TikTok/Reels), visible desde el fotograma 0 con un golpe de escala
+y durante todo el vídeo (quien llega a mitad también sabe de qué va). ≤24 caracteres por campo; el suceso físico que se VE, no la causa;
+nunca una pregunta; cada cifra tiene que estar en una claim (el validador lo exige). Las escenas `inv`/`info` ya tienen titular por beat:
+allí no sale salvo `"header_always": true`. Una cabecera de serie (`header`) tiene prioridad.
+
 ### Normas de viralidad (análisis de 19 vídeos, 3-12-2026; obligatorias desde el 3-12-2026 — validador y publicador las exigen)
 - **Primera frase = el desastre ocurriendo**, ≤10 palabras, nunca una pregunta (TikTok decide en 1–2 s; todos se abandonaban a los 4–8 s).
   El gancho `question` ya no vale; usar `ending_first`, `contradiction` o `stakes`.

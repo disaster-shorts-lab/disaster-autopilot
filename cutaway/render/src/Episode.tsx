@@ -179,6 +179,26 @@ const Header: React.FC<{ text: string; label?: string }> = ({ text, label }) => 
   </>;
 };
 
+/** Gancho fijo arriba (5-12-2026): titular del desastre visible desde el FOTOGRAMA 0 y durante todo el vídeo, legible sin sonido.
+ *  Los Shorts virales de referencia llevan el titular fijo arriba; nuestros vídeos se abandonan en 1–4 s (TikTok) con un primer
+ *  fotograma que no dice qué pasa. Entra ya visible (golpe de escala, sin fundido) y queda por debajo de la barra de TikTok/Reels. */
+export const HOOK_TOP = 236;
+const HookHeader: React.FC<{ text: string; hi?: string }> = ({ text, hi }) => {
+  const f = useCurrentFrame();
+  const punch = 1 + 0.08 * (1 - EASE.out(clamp(f / 7)));
+  const line = (t: string, color: string, key: string) => <div key={key} style={{ fontFamily: "Montserrat", fontWeight: 900, fontSize: 64, lineHeight: 1.04,
+    color, WebkitTextStroke: "10px #000", paintOrder: "stroke fill", textShadow: "0 6px 0 rgba(0,0,0,.45)", textAlign: "center", letterSpacing: 0.5 }}>{t}</div>;
+  return <>
+    <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: HOOK_TOP + 260, pointerEvents: "none",
+      background: "linear-gradient(180deg, rgba(0,0,0,.38) 0%, rgba(0,0,0,.22) 60%, rgba(0,0,0,0) 100%)" }} />
+    <div style={{ position: "absolute", top: HOOK_TOP, left: 60, right: 60, display: "flex", flexDirection: "column", alignItems: "center",
+      transform: `scale(${punch})`, transformOrigin: "50% 0%" }}>
+      {line(text.toUpperCase(), "#fff", "t")}
+      {hi ? line(hi.toUpperCase(), "#FF3B30", "h") : null}
+    </div>
+  </>;
+};
+
 const Grain: React.FC = () => {
   const f = useCurrentFrame();
   return <AbsoluteFill style={{ pointerEvents: "none", background: "radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,.42) 100%)", opacity: 0.9 + 0.1 * noise2D("g", f / 3, 0) }} />;
@@ -199,7 +219,7 @@ export const Episode: React.FC<EpisodeProps> = (p) => {
       <Grain />
       {p.title ? <Sequence from={0} durationInFrames={titleFrames}><Title text={p.title.text} part={p.title.part} frames={titleFrames} /></Sequence> : null}
       {p.captions ? <Captions scenes={p.scenes} mode={p.captionsStyle} pos={p.captionsPosition} /> : null}
-      {p.header ? <Header text={p.header.text} label={p.header.label} /> : null}
+      {p.header ? <Header text={p.header.text} label={p.header.label} /> : p.hookHeader ? <HookHeader text={p.hookHeader.text} hi={p.hookHeader.hi} /> : null}
       {p.watermark ? <div style={{ position: "absolute", top: 120, width: "100%", textAlign: "center", fontFamily: "Montserrat", fontWeight: 900, fontSize: 30, letterSpacing: 6, color: "rgba(255,255,255,.55)" }}>{p.watermark}</div> : null}
     </AbsoluteFill>
   );

@@ -155,3 +155,23 @@ def test_release_question_and_moods():
     assert validate(demo) == []
     bad = copy.deepcopy(demo); bad["scenes"][0]["visual"]["actors"][0]["mood"] = "bored"
     assert any("mood" in e for e in validate(bad))
+
+
+def test_hook_header_fixed_on_top():
+    """5-12-2026: gancho fijo arriba desde el fotograma 0 en el corte transversal (primer fotograma sin contexto, ~4 s vistos en TikTok)."""
+    from cutaway.engine.validate import hook_header
+    ep = json.loads((ROOT / "episodes" / "2026-12-04-boston-molasses-flood-01-en.json").read_text())
+    assert validate(ep) == []                       # los episodios anteriores al 6-12 no lo necesitan
+    new = copy.deepcopy(ep); new["episode_id"] = "2026-12-06" + ep["episode_id"][10:]
+    assert any("hook.header obligatorio" in e for e in validate(new))
+    new["hook"].update(header="A WAVE OF MOLASSES", header_hi="HITS BOSTON")
+    assert validate(new) == [] and hook_header(new) == {"text": "A WAVE OF MOLASSES", "hi": "HITS BOSTON"}
+    bad = copy.deepcopy(new); bad["hook"]["header"] = "99-FT WAVE OF MOLASSES"
+    assert any("cifra 99" in e for e in validate(bad))
+    bad = copy.deepcopy(new); bad["hook"]["header"] = "A VERY LONG HEADLINE THAT DOES NOT FIT"
+    assert any("1–24" in e for e in validate(bad))
+    bad = copy.deepcopy(new); bad["hook"]["header_hi"] = "WHO SURVIVED?"
+    assert any("pregunta" in e for e in validate(bad))
+    inv = json.loads((ROOT / "episodes" / "2026-12-04-andes-flight-571-01-en.json").read_text())
+    inv["hook"]["header"] = "PLANE HITS THE ANDES"
+    assert hook_header(inv) is None                 # el 3D ya lleva titular propio en cada beat

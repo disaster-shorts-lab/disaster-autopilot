@@ -249,6 +249,46 @@ def _sentences(text: str) -> list[str]:
     return [x.strip() for x in re.split(r"(?<=[.!?])\s+", str(text).strip()) if x.strip()]
 
 
+HOOK_HEADER_FROM = "2026-12-06"
+HOOK_HEADER_MAX = 24
+
+
+def hook_header(ep: dict) -> dict | None:
+    """Gancho fijo arriba (5-12-2026): {text, hi?} si el episodio lo lleva y su primera escena no trae ya titular propio
+    (inv/info tienen titular por beat)."""
+    h = ep.get("hook") or {}
+    if not h.get("header"):
+        return None
+    first = ((ep.get("scenes") or [{}])[0].get("visual") or {}).get("kind")
+    if first in ("inv", "info") and not h.get("header_always"):
+        return None
+    return {"text": h["header"], "hi": h.get("header_hi")}
+
+
+def _hook_header_rules(ep: dict, errs: list[str]) -> None:
+    """Gancho fijo arriba, obligatorio desde el 6-12-2026 en vídeos cuya primera escena no tiene titular (corte transversal):
+    el primer fotograma tiene que decir qué desastre es sin sonido (TikTok: mediana ~4 s vistos; primer fotograma sin contexto)."""
+    h = ep.get("hook") or {}
+    first = ((ep.get("scenes") or [{}])[0].get("visual") or {}).get("kind")
+    needs = str(ep.get("episode_id", ""))[:10] >= HOOK_HEADER_FROM and first not in ("inv", "info")
+    if needs and not h.get("header"):
+        errs.append("hook.header obligatorio (gancho fijo arriba, ≤24 caracteres; hook.header_hi opcional en rojo): "
+                    "el suceso físico que se ve, p. ej. «50-FT WAVE OF MOLASSES» + «HITS BOSTON»")
+    claims = " ".join(c.get("text", "") for c in ep.get("claims", [])).lower()
+    for k in ("header", "header_hi"):
+        t = h.get(k)
+        if t is None:
+            continue
+        if not isinstance(t, str) or not t.strip() or len(t) > HOOK_HEADER_MAX:
+            errs.append(f"hook.{k}: texto de 1–{HOOK_HEADER_MAX} caracteres")
+            continue
+        if t.rstrip().endswith("?"):
+            errs.append(f"hook.{k}: no puede ser una pregunta (muestra el desastre pasando)")
+        for num in re.findall(r"\d[\d,.]*", t):
+            if num.replace(",", "") not in claims.replace(",", ""):
+                errs.append(f"hook.{k}: la cifra {num} no aparece en ninguna claim")
+
+
 def _viral_rules(ep: dict, errs: list[str]) -> None:
     """Normas de viralidad (análisis de 19 vídeos, 3-12-2026), obligatorias desde el 3-12-2026:
     a) TikTok decide en 1–2 s (todos los vídeos se abandonan a los 4–8 s): la primera frase es el desastre ocurriendo, ≤10 palabras
@@ -669,6 +709,7 @@ def validate(ep: dict) -> list[str]:
     _hook(ep, errs)
     _story_rules(ep, errs)
     _viral_rules(ep, errs)
+    _hook_header_rules(ep, errs)
     for i, sc in enumerate(ep["scenes"]):   # voz que actúa (acting.py)
         if "pause_before" in sc and not (isinstance(sc["pause_before"], (int, float)) and 0 <= sc["pause_before"] <= 0.8):
             errs.append(f"scenes[{i}].pause_before: segundos entre 0 y 0,8")
