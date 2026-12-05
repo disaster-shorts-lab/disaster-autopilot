@@ -249,6 +249,52 @@ def _sentences(text: str) -> list[str]:
     return [x.strip() for x in re.split(r"(?<=[.!?])\s+", str(text).strip()) if x.strip()]
 
 
+VARIETY_FROM = "2026-12-06"
+VARIETY_MAX_RUN = 2   # Luis, 5-12-2026: nunca 3 vídeos seguidos del mismo pilar ni del mismo estilo
+
+
+def _case_key(ep_id: str) -> str:
+    return re.sub(r"-\d{2}-[a-z]{2}$", "", ep_id[11:])
+
+
+def previous_videos(ep_id: str, n: int = VARIETY_MAX_RUN) -> list[dict]:
+    """Los n vídeos anteriores (por fecha e id; las partes de un mismo caso cuentan como un vídeo), leídos de episodes/*.json."""
+    root = Path(__file__).resolve().parents[2] / "episodes"
+    out, seen = [], {_case_key(ep_id)}
+    for f in sorted(root.glob("20*.json"), reverse=True):
+        if f.stem >= ep_id:
+            continue
+        key = _case_key(f.stem)
+        if key in seen:
+            continue
+        seen.add(key)
+        try:
+            e = json.loads(f.read_text())
+        except ValueError:
+            continue
+        out.append({"id": f.stem, "style": e.get("style", "cutaway"), "pillar": e.get("pillar")})
+        if len(out) == n:
+            break
+    return out
+
+
+def _variety_rules(ep: dict, errs: list[str]) -> None:
+    """Luis (5-12-2026): el estilo depende del vídeo y cada vídeo prueba cosas distintas; nunca 3 seguidos del mismo tema (pilar)
+    ni del mismo estilo. Además cada episodio dice qué prueba (`experiment`) para poder medirlo en `learn`."""
+    eid = str(ep.get("episode_id", ""))
+    if eid[:10] < VARIETY_FROM:
+        return
+    prev = previous_videos(eid)
+    if len(prev) == VARIETY_MAX_RUN:
+        style = ep.get("style", "cutaway")
+        if all(p["style"] == style for p in prev):
+            errs.append(f"variedad: serían 3 vídeos seguidos en estilo '{style}' ({', '.join(p['id'] for p in prev)}); elige otro estilo")
+        if ep.get("pillar") and all(p["pillar"] == ep.get("pillar") for p in prev):
+            errs.append(f"variedad: serían 3 vídeos seguidos del pilar '{ep.get('pillar')}'; elige otro tema")
+    if not (isinstance(ep.get("experiment"), str) and 8 <= len(ep["experiment"]) <= 140):
+        errs.append("experiment: qué prueba este vídeo frente a los anteriores (8–140 caracteres), p. ej. «gancho ending_first + titular fijo en corte»")
+
+
 HOOK_HEADER_FROM = "2026-12-06"
 HOOK_HEADER_MAX = 24
 
@@ -710,6 +756,7 @@ def validate(ep: dict) -> list[str]:
     _story_rules(ep, errs)
     _viral_rules(ep, errs)
     _hook_header_rules(ep, errs)
+    _variety_rules(ep, errs)
     for i, sc in enumerate(ep["scenes"]):   # voz que actúa (acting.py)
         if "pause_before" in sc and not (isinstance(sc["pause_before"], (int, float)) and 0 <= sc["pause_before"] <= 0.8):
             errs.append(f"scenes[{i}].pause_before: segundos entre 0 y 0,8")

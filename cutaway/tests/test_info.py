@@ -164,7 +164,7 @@ def test_hook_header_fixed_on_top():
     assert validate(ep) == []                       # los episodios anteriores al 6-12 no lo necesitan
     new = copy.deepcopy(ep); new["episode_id"] = "2026-12-06" + ep["episode_id"][10:]
     assert any("hook.header obligatorio" in e for e in validate(new))
-    new["hook"].update(header="A WAVE OF MOLASSES", header_hi="HITS BOSTON")
+    new["hook"].update(header="A WAVE OF MOLASSES", header_hi="HITS BOSTON"); new["experiment"] = "titular fijo arriba en corte transversal"
     assert validate(new) == [] and hook_header(new) == {"text": "A WAVE OF MOLASSES", "hi": "HITS BOSTON"}
     bad = copy.deepcopy(new); bad["hook"]["header"] = "99-FT WAVE OF MOLASSES"
     assert any("cifra 99" in e for e in validate(bad))
@@ -175,3 +175,18 @@ def test_hook_header_fixed_on_top():
     inv = json.loads((ROOT / "episodes" / "2026-12-04-andes-flight-571-01-en.json").read_text())
     inv["hook"]["header"] = "PLANE HITS THE ANDES"
     assert hook_header(inv) is None                 # el 3D ya lleva titular propio en cada beat
+
+
+def test_variety_never_three_in_a_row(monkeypatch):
+    """Luis, 5-12-2026: nunca 3 vídeos seguidos del mismo pilar ni del mismo estilo; cada vídeo dice qué prueba."""
+    from cutaway.engine import validate as V
+    ep = json.loads((ROOT / "episodes" / "2026-12-04-boston-molasses-flood-01-en.json").read_text())
+    ep["episode_id"] = "2026-12-06-test-case-01-en"; ep["hook"]["header"] = "A WAVE OF MOLASSES"
+    ep["experiment"] = "corte transversal con titular fijo"
+    monkeypatch.setattr(V, "previous_videos", lambda eid, n=2: [{"id": "a", "style": "cutaway", "pillar": "land"}, {"id": "b", "style": "cutaway", "pillar": "land"}])
+    errs = V.validate(ep)
+    assert any("3 vídeos seguidos en estilo 'cutaway'" in e for e in errs) and any("pilar 'land'" in e for e in errs)
+    monkeypatch.setattr(V, "previous_videos", lambda eid, n=2: [{"id": "a", "style": "cutaway", "pillar": "land"}, {"id": "b", "style": "investigation", "pillar": "air"}])
+    assert V.validate(ep) == []
+    ep.pop("experiment")
+    assert any("experiment" in e for e in V.validate(ep))

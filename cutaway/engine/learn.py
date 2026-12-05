@@ -21,7 +21,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 EP_DIR = ROOT / "episodes"
-FEATURES = ("style", "hook", "pillar", "duration_bucket", "loop", "captions_style")
+FEATURES = ("style", "hook", "pillar", "duration_bucket", "loop", "captions_style", "hook_header", "experiment")
 MIN_AGE_DAYS = 3
 # (red, campo, etiqueta, unidad)
 METRICS = (
@@ -43,7 +43,8 @@ def _features(ep_id: str) -> dict:
     secs = words / 3.0
     return {"style": ep.get("style", "cutaway"), "hook": (ep.get("hook") or {}).get("type", "none"), "pillar": ep.get("pillar", "?"),
             "duration_bucket": "<45s" if secs < 45 else "45-60s" if secs <= 60 else "60-90s" if secs <= 90 else ">90s",
-            "loop": bool(ep.get("loop")), "captions_style": ep.get("captions_style", "chunk")}
+            "loop": bool(ep.get("loop")), "captions_style": ep.get("captions_style", "chunk"),
+            "hook_header": bool((ep.get("hook") or {}).get("header")), "experiment": ep.get("experiment", "—")}
 
 
 def _published(entry: dict) -> dt.date | None:

@@ -64,8 +64,7 @@ Responde a Luis en español. Proyecto: Shorts verticales en inglés sobre desast
     3D 114 (n=2); IG % visto cutaway 34 % · infografía 32 % · 3D 23 % (n=2). En TikTok el 3D sale mejor (4,7 s vs 1,3 s), pero los
     cutaway incluyen los 7 primeros vídeos que TikTok no distribuyó: no es comparable. La orden «todo en 3D» la decide Luis.
   - TikTok: mediana ~4 s vistos en todos los estilos → el problema común es el primer segundo, no el estilo.
-  - Falta el dato clave: «se quedaron a ver / deslizaron» por Short de YouTube (vidIQ con la cuenta de Mayday Atlas lo da; ahora vidIQ
-    está conectado a otra cuenta sin canales).
+  - Fuente de cifras: **Buffer** (Luis, 5-12-2026: tiene todas las estadísticas necesarias; no usar vidIQ).
 
 ## Horario (norma de Luis, 26-11-2026): público de EE. UU.
 - Publicación a las **19:00** y a las **00:00** de Madrid (1 PM y 6 PM en la costa este). Producciones automáticas a las 17:46 y 22:46;
@@ -138,9 +137,10 @@ Objetivo: 2 vídeos/día al inicio, 3/día cuando el motor sea estable. Sin audi
 - Nombre: **Mayday Atlas**. Google: mayday.atlas.files@gmail.com. YouTube: @MaydayAtlasHQ. TikTok: @mayday.atlas. Instagram: @mayday.atlas.
 
 ## Estilos (norma de Luis, 25-11-2026): se alternan según la historia
-- **ORDEN VIGENTE (Luis, 1-12-2026 21:53): todos los vídeos nuevos en estilo `investigation` (3D) hasta que Luis diga basta.**
-  Mientras esté vigente no se alterna con cutaway ni infografía (anula el «2 de cada 3 en corte transversal»).
-  **Excepción (Luis, 3-12-2026):** tras el análisis eligió corte 2D para Juliane Koepcke; preguntarle el estilo en cada vídeo nuevo hasta que fije una norma.
+- **NORMA VIGENTE (Luis, 5-12-2026; sustituye a «todo en 3D»):** el estilo depende de cada vídeo y cada vídeo prueba algo distinto.
+  **Nunca 3 vídeos seguidos del mismo pilar ni del mismo estilo** (validador `_variety_rules`, desde el 6-12-2026; las partes de un caso cuentan
+  como un vídeo). Cada episodio lleva `"experiment"`: qué prueba frente a los anteriores (estilo, gancho, titular fijo, duración…), y `learn` lo cruza.
+  Claude lleva el canal y decide el estilo sin preguntar a Luis.
 - `cutaway` (corte transversal con personajes) y `infographic` (gráficos planos + titular cinético cada 2–3 s, `kind: "info"`,
   `cutaway/render/src/InfoScene.tsx`). Cada episodio lleva `"style"`; criterio en EPISODE_FORMAT.md («Qué estilo elegir»).
 - **Tercer estilo (Luis, 1-12-2026): `investigation`** — decorados 3D low-poly (Three.js, `kind: "inv"`, `InvScene.tsx` + `Inv3D.tsx`),

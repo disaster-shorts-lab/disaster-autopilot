@@ -416,6 +416,10 @@ Fuente preferente: YouTube Studio vía vidIQ conectado con la cuenta de Mayday A
   opinión o de dilema sobre el caso (¿qué habrías hecho?, ¿quién tuvo la culpa?), nunca sobre las víctimas de forma morbosa.
   Si el vídeo acaba en pregunta (gancho `question` o final abierto), que sea la misma.
 
+### Variedad y experimentos (Luis, 5-12-2026; obligatorio desde el 6-12-2026)
+Nunca 3 vídeos seguidos del mismo pilar ni del mismo estilo (el validador mira los 2 vídeos anteriores en `episodes/`; las partes de un caso
+cuentan como uno). Cada episodio lleva `"experiment": "…"` (8–140 caracteres) con lo que prueba frente a los anteriores; `learn` agrupa por él.
+
 ### Gancho fijo arriba (5-12-2026; obligatorio desde los episodios del 6-12-2026 en el corte transversal)
 El primer fotograma de nuestros vídeos no decía qué desastre era (Boston: una casa y un monigote diminuto; TikTok: mediana ~4 s vistos).
 Los Shorts virales de referencia llevan el titular fijo arriba. Ahora: `"hook": {"type": …, "header": "A WAVE OF MOLASSES", "header_hi": "HITS BOSTON"}`
