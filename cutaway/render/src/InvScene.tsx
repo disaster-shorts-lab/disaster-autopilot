@@ -111,7 +111,9 @@ const FileCard: React.FC<{ s: Extract<InvScreen, { type: "file" }>; lt: number }
 const Screen: React.FC<{ s: InvScreen; lt: number }> = ({ s, lt }) =>
   s.type === "transcript" ? <Transcript s={s} lt={lt} /> : s.type === "news" ? <News s={s} lt={lt} /> : s.type === "report" ? <Report s={s} lt={lt} /> : <FileCard s={s} lt={lt} />;
 
-export const InvScene: React.FC<{ v: InvVisual; t: number; dur: number; uid: string }> = ({ v, t, dur, uid }) => {
+/** opener = primera escena del vídeo (5-12-2026): el fotograma 0 decide si la gente se queda. El titular del primer beat ya está
+ *  entero en el fotograma 0 (sin animación de entrada) y su `flash` no blanquea la imagen de apertura. */
+export const InvScene: React.FC<{ v: InvVisual; t: number; dur: number; uid: string; opener?: boolean }> = ({ v, t, dur, uid, opener }) => {
   const beats = v.beats ?? [];
   let k = 0; for (let i = 0; i < beats.length; i++) if (t >= (beats[i].at ?? 0)) k = i;
   const b = beats[k] ?? {}; const lt = t - (b.at ?? 0);
@@ -119,13 +121,14 @@ export const InvScene: React.FC<{ v: InvVisual; t: number; dur: number; uid: str
   // desenfoque del decorado cuando hay pantalla (entra y sale en 0,3 s)
   const prev = k > 0 ? screenAt(beats, k - 1).sc : null;
   const dim = sc ? clamp((t - from) / 0.3) : prev ? 1 - clamp(lt / 0.3) : 0;
-  const flash = b.flash ? Math.max(0, 0.6 - lt * 3) : 0;
+  const open0 = !!opener && k === 0;
+  const flash = b.flash && !open0 ? Math.max(0, 0.6 - lt * 3) : 0;
   return <AbsoluteFill style={{ background: "#05070d" }}>
     <Inv3D shots={v.shots} set={v.set} sky={v.sky} cam={v.cam} alert={v.alert} lost={v.lost} level={v.level} air={v.air} breach={v.breach} capsule={v.capsule} landing={v.landing} rescue={v.rescue} t={t} dur={dur} uid={uid} dim={dim} />
     <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: 720, background: "linear-gradient(rgba(0,0,0,.6), rgba(0,0,0,.35) 55%, rgba(0,0,0,0))" }} />
     {sc ? <Screen s={sc} lt={t - from} /> : null}
-    <Headline b={b} lt={lt} />
-    {b.date ? <DateCard d={b.date} lt={lt} hasHi={!!(b.head && b.hi)} /> : null}
+    <Headline b={b} lt={open0 ? Math.max(lt, 1) : lt} />
+    {b.date ? <DateCard d={b.date} lt={open0 ? Math.max(lt, 1) : lt} hasHi={!!(b.head && b.hi)} /> : null}
     {flash > 0 ? <AbsoluteFill style={{ background: "#fff", opacity: flash }} /> : null}
   </AbsoluteFill>;
 };
