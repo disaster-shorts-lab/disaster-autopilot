@@ -154,7 +154,7 @@ const seg = (x: number, y: number, a1: number, a2: number, l1: number, l2: numbe
   return { ex, ey, hx, hy };
 };
 
-export const Earl: React.FC<{ pose: MascotPose | string; mood: MascotMood; t: number; prop?: string; bt?: number; talk?: boolean; facing?: number }> = ({ pose, mood, t, prop, bt = 1, talk = true }) => {
+export const Earl: React.FC<{ pose: MascotPose | string; mood: MascotMood; t: number; prop?: string; bt?: number; talk?: boolean; facing?: number; seat?: string }> = ({ pose, mood, t, prop, bt = 1, talk = true, seat }) => {
   const run = pose === "run", walk = pose === "walk";
   const cyc = run ? t * 11 : t * 6.5;
   let rig = POSES[pose as string] ?? POSES.stand;
@@ -167,7 +167,9 @@ export const Earl: React.FC<{ pose: MascotPose | string; mood: MascotMood; t: nu
   const st = POSES.stand, mix = (a: number, b: number) => a + (b - a) * k;
   const m2 = (a: [number, number], b: [number, number]): [number, number] => [mix(a[0], b[0]), mix(a[1], b[1])];
   const r: Rig = run || walk ? rig : { la: m2(st.la, rig.la), ra: m2(st.ra, rig.ra), ll: m2(st.ll, rig.ll), rl: m2(st.rl, rig.rl), lean: mix(0, rig.lean), tilt: mix(0, rig.tilt), crouch: mix(0, rig.crouch) };
-  const breath = 3 * Math.sin(t * 2.2), bob = run ? 14 * Math.abs(Math.sin(cyc)) : walk ? 6 * Math.abs(Math.sin(cyc)) : 0;
+  const breath = 3 * Math.sin(t * 2.2), bob = run ? 14 * Math.abs(Math.sin(cyc)) : walk ? 6 * Math.abs(Math.sin(cyc)) : pose === "cheer" ? 46 * Math.abs(Math.sin(t * 5)) : 0;
+  // peso que cambia de pie en reposo (nunca estatua) y aplastamiento al pisar
+  const sway = run || walk || pose === "sit" ? 0 : 5 * Math.sin(t * 1.1), squash = run || walk ? 1 - 0.03 * (1 - Math.abs(Math.sin(cyc))) : pose === "cheer" ? 1 + 0.05 * Math.cos(t * 10) : 1;
   const jit = pose === "panic" ? 5 * Math.sin(t * 40) : 0;
   const hipY = -130 + r.crouch * 4 - bob, sit = pose === "sit";
   const mouthOpen = talk && mood !== "dead" ? Math.max(0, Math.sin(t * 13) * Math.sin(t * 5.3 + 1)) : 0;
@@ -198,8 +200,9 @@ export const Earl: React.FC<{ pose: MascotPose | string; mood: MascotMood; t: nu
   const boot = (hx: number, hy: number, ang: number, d: number) => <g transform={`translate(${hx},${hy}) rotate(${-ang * 0.3})`}><path d={`M -22 -14 L 18 -14 L ${18 + 30 * d} 0 L ${18 + 30 * d} 14 L -22 14 Z`} fill={E_BOOT} stroke={INK} strokeWidth={5} /></g>;
   const hand = (hx: number, hy: number) => <circle cx={hx} cy={hy} r={18} fill={E_SKIN} stroke={INK} strokeWidth={4} />;
   const sh = -282 + r.crouch * 4 - bob + breath * 0.5;
-  const body = <g transform={`translate(${jit},0)`}>
+  const body = <g transform={`translate(${jit + sway},0) scale(${2 - squash},${squash})`}>
     {/* piernas (detrás del torso) */}
+    {sit && seat === "crate" ? <g><rect x={-90} y={-112} width={180} height={112} rx={6} fill="#c8963a" stroke={INK} strokeWidth={6} />{[-56, 0, 56].map((x) => <line key={x} x1={x} y1={-108} x2={x} y2={-4} stroke={INK} strokeWidth={4} opacity={0.4} />)}<rect x={-50} y={-76} width={100} height={36} fill="#f2e6c8" stroke={INK} strokeWidth={3} /><text x={0} y={-49} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={24} fill="#d6262e">BEER</text></g> : null}
     {sit ? <g>{limb(-26, -110, 74, -110, 32, E_JEAN)}{limb(26, -110, 94, -110, 32, E_JEAN)}{limb(74, -110, 74, -14, 30, E_JEAN)}{limb(94, -110, 100, -14, 30, E_JEAN)}</g>
       : <g>{L(-28, hipY, r.ll, 62, 64, 1, 32, E_JEAN, (hx, hy, a) => boot(hx, hy + 6, a, 1))}{L(28, hipY, r.rl, 62, 64, -1, 32, E_JEAN, (hx, hy, a) => boot(hx, hy + 6, a, -1))}</g>}
     <g transform={`rotate(${r.lean} 0 ${hipY}) translate(0,${r.crouch * 4 - bob})`}>
@@ -212,6 +215,8 @@ export const Earl: React.FC<{ pose: MascotPose | string; mood: MascotMood; t: nu
         {[-270, -230, -190, -150].map((y) => <line key={y} x1={30 * d} y1={y} x2={88 * d} y2={y} stroke="#7a1418" strokeWidth={6} />)}
         {[48, 66].map((x) => <line key={x} x1={x * d} y1={-296} x2={x * d} y2={-116} stroke="#7a1418" strokeWidth={6} />)}
       </g>)}
+      <path d="M -74 -300 L -30 -300 L -40 -116 L -84 -120 Q -96 -200 -74 -300 Z" fill="#000" opacity={0.14} />
+      <ellipse cx={0} cy={-300} rx={64} ry={16} fill="#000" opacity={0.18} />
       <rect x={-80} y={-128} width={160} height={20} rx={6} fill="#5a3a1a" stroke={INK} strokeWidth={4} /><rect x={-20} y={-132} width={40} height={28} rx={4} fill="#d8b23a" stroke={INK} strokeWidth={4} />
       <g transform={`translate(0,${-410 + breath * 0.6}) rotate(${r.tilt + 2 * Math.sin(t * 3)})`}>{head(mood)}</g>
       {/* brazo de delante con el objeto en la mano */}
@@ -237,9 +242,9 @@ const MascotG: React.FC<GP> = ({ g, bt, t }) => {
   const k = EASE.out(clamp(bt / 0.28));
   const bob = g.pose === "run" ? 10 * Math.abs(Math.sin(t * 9)) : 4 * Math.sin(t * 2.4);
   return <g transform={`translate(${x},${y - bob}) scale(${(g.flip ? -1 : 1) * s * (0.85 + 0.15 * k)},${s * (0.85 + 0.15 * k)})`} opacity={clamp(bt / 0.12)}>
-    <ellipse cx={0} cy={6} rx={110} ry={18} fill="#000" opacity={0.18} />
+    <ellipse cx={0} cy={6 + bob} rx={110 * (1 - Math.min(0.4, Math.abs(bob) / 120))} ry={18} fill="#000" opacity={0.22} />
     {(g.who as string) === "earl"
-      ? <Earl pose={(g.pose as string) ?? "stand"} mood={(g.mood as MascotMood) ?? "smug"} t={t} bt={bt} prop={g.prop as string | undefined} talk={g.talk !== false} />
+      ? <Earl pose={(g.pose as string) ?? "stand"} mood={(g.mood as MascotMood) ?? "smug"} t={t} bt={bt} prop={g.prop as string | undefined} talk={g.talk !== false} seat={g.seat as string | undefined} />
       : <Mike pose={(g.pose as MascotPose) ?? "stand"} mood={(g.mood as MascotMood) ?? "happy"} t={t} prop={g.prop as string | undefined} />}
   </g>;
 };

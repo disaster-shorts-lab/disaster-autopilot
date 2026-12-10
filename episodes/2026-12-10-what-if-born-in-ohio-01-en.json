@@ -117,7 +117,8 @@
        "mood": "shock",
        "x": 0.36,
        "y": 1500,
-       "scale": 1.0
+       "scale": 1.0,
+       "seat": "crate"
       },
       "bg": "set_nursery",
       "shake": true
@@ -238,7 +239,8 @@
        "mood": "shock",
        "x": 0.36,
        "y": 1500,
-       "scale": 1.0
+       "scale": 1.0,
+       "seat": "crate"
       },
       "bg": "set_nursery"
      },

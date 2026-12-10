@@ -363,6 +363,8 @@ Guías de supervivencia en broma al estilo de los Shorts de humor de personaje p
 - Si encaja con los dos, alternar con el vídeo anterior (`style` en `_produced.json`) para que el canal no repita formato dos veces seguidas.
 
 
+**Escenarios dibujados y Earl articulado (10-12-2026, tras «animaciones y fondos malísimos»).** `bg: "set_river" | "set_suburb" | "set_corn" | "set_airport" | "set_whitehouse" | "set_launch" | "set_nursery" | "set_living" | "set_highway" | "set_forest"` (`ComedySets.tsx`): capas con bruma, paralaje de cámara (lo lejano deriva y se acerca, el suelo queda quieto), sol con halo, sombras de contacto, matas en primer plano y vida propia (pájaros, coches, avión que despega, humo, molino, hojas). Earl va con `y ≈ 1500` (suelo del escenario); en reposo cambia el peso de pie, `cheer` salta, `walk`/`run` con `move: [x0, x1]` cruzan el plano; `seat: "crate"` le pone una caja de cerveza debajo cuando está sentado sin mueble. Antes de añadir un escenario: que no tape la franja del titular (y ≈ 380–650).
+
 ## Ganchos, bucles, portada, sonido y aprendizaje (26-11-2026)
 ### Ganchos de los 3 primeros segundos (`"hook"`, obligatorio desde los episodios del 27-11-2026)
 `"hook": {"type": ...}` y el validador comprueba la escena 1 (≤22 palabras; primera frase ≤14 palabras, se oye en ~3 s):
