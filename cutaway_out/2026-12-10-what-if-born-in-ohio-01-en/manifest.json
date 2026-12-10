@@ -1,0 +1,163 @@
+{
+  "episode_id": "2026-12-10-what-if-born-in-ohio-01-en",
+  "title": "What if you were born in Ohio? (Earl)",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.986,
+  "duration_s": 49.33,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 3.43
+    },
+    {
+      "id": "s2",
+      "start_s": 3.43,
+      "seconds": 4.73
+    },
+    {
+      "id": "s3",
+      "start_s": 8.17,
+      "seconds": 5.2
+    },
+    {
+      "id": "s4",
+      "start_s": 13.37,
+      "seconds": 4.97
+    },
+    {
+      "id": "s5",
+      "start_s": 18.33,
+      "seconds": 5.63
+    },
+    {
+      "id": "s6",
+      "start_s": 23.97,
+      "seconds": 5.7
+    },
+    {
+      "id": "s7",
+      "start_s": 29.67,
+      "seconds": 4.6
+    },
+    {
+      "id": "s8",
+      "start_s": 34.27,
+      "seconds": 6.5
+    },
+    {
+      "id": "s9",
+      "start_s": 40.77,
+      "seconds": 5.27
+    },
+    {
+      "id": "s10",
+      "start_s": 46.03,
+      "seconds": 3.3
+    }
+  ],
+  "sources": [
+    {
+      "id": "mf15",
+      "title": "Mental Floss — 15 things you might not know about Ohio",
+      "url": "https://www.mentalfloss.com/geography/states/15-things-you-might-not-know-about-ohio"
+    },
+    {
+      "id": "mf25",
+      "title": "Mental Floss — 25 intriguing facts about Ohio",
+      "url": "https://www.mentalfloss.com/geography/states/25-intriguing-facts-about-ohio"
+    },
+    {
+      "id": "natgeo",
+      "title": "National Geographic Kids — Ohio",
+      "url": "https://kids.nationalgeographic.com/geography/states/article/ohio"
+    },
+    {
+      "id": "abc",
+      "title": "ABCmouse — Ohio state facts",
+      "url": "https://www.abcmouse.com/learn/?p=69638"
+    },
+    {
+      "id": "wiki",
+      "title": "Ohio — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Ohio"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "text": "The Cuyahoga River in Ohio has caught fire at least 13 times and is nicknamed 'The River That Caught Fire'.",
+      "source_ids": [
+        "mf15"
+      ]
+    },
+    {
+      "id": "c2",
+      "text": "Ohio is home to the airplane's inventors, Wilbur and Orville Wright, who spent most of their lives in Dayton, Ohio.",
+      "source_ids": [
+        "mf15",
+        "abc"
+      ]
+    },
+    {
+      "id": "c3",
+      "text": "Seven U.S. presidents were born in Ohio: Grant, Hayes, Garfield, Benjamin Harrison, McKinley, Taft and Harding; Ohio is called 'the Mother of Presidents'.",
+      "source_ids": [
+        "natgeo"
+      ]
+    },
+    {
+      "id": "c4",
+      "text": "Neil Armstrong, the first man to walk on the moon, was from Wapakoneta, Ohio; John Glenn, the first American to orbit the Earth, was also born in Ohio.",
+      "source_ids": [
+        "mf15",
+        "abc"
+      ]
+    },
+    {
+      "id": "c5",
+      "text": "Ohio is home to 24 astronauts (25 NASA astronauts as of 2013, by another count), including Neil Armstrong and John Glenn.",
+      "source_ids": [
+        "mf15",
+        "mf25"
+      ]
+    },
+    {
+      "id": "c6",
+      "text": "Ohio is a Midwestern U.S. state.",
+      "source_ids": [
+        "wiki"
+      ]
+    }
+  ],
+  "metadata": {
+    "youtube_title": "What If You Were Born in Ohio? (The River Is on Fire)",
+    "hashtags": [
+      "#Ohio",
+      "#WhatIf",
+      "#Funny"
+    ]
+  },
+  "synthetic_media": true,
+  "cover_s": 2.02,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 55.8,
+      "local_moving_pct": 55.3,
+      "dead_pct": 44.2,
+      "longest_dead_s": 2.53,
+      "moving_area_pct": 7.7,
+      "composition_change_s": 2.59,
+      "hard_cuts": 2
+    },
+    "duration_s": 49.33,
+    "lufs": -13.9,
+    "size_mb": 13.6
+  }
+}

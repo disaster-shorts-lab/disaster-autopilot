@@ -1,0 +1,13 @@
+{"ts": "2026-12-10T19:50:54", "event": "episode_valid", "episode": "2026-12-10-what-if-born-in-ohio-01-en", "scenes": 10, "words": 143}
+{"ts": "2026-12-10T19:50:54", "event": "voice_models_available", "models": ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]}
+{"ts": "2026-12-10T19:51:08", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-10T19:51:08", "event": "voice_paced", "raw_s": 51.36, "tight_s": 51.27, "tempo": 1.076, "wps": 3.0}
+{"ts": "2026-12-10T19:51:15", "event": "subtitles_forced", "match": 0.986, "words": 143}
+{"ts": "2026-12-10T19:51:15", "event": "voice_acted", "duration_s": 48.2}
+{"ts": "2026-12-10T19:51:15", "event": "bleeps", "n": 4}
+{"ts": "2026-12-10T19:51:15", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-10T19:51:15", "event": "timeline", "method": "forced", "duration_s": 49.33, "cuts": [3.43, 8.17, 13.37, 18.33, 23.97, 29.67, 34.27, 40.77, 46.03]}
+{"ts": "2026-12-10T19:51:17", "event": "sfx_done"}
+{"ts": "2026-12-10T19:51:17", "event": "payoff", "at": [40.77]}
+{"ts": "2026-12-10T19:53:54", "event": "render_done", "seconds": 157.3}
+{"ts": "2026-12-10T19:54:39", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 55.8, "local_moving_pct": 55.3, "dead_pct": 44.2, "longest_dead_s": 2.53, "moving_area_pct": 7.7, "composition_change_s": 2.59, "hard_cuts": 2}, "duration_s": 49.33, "lufs": -13.9, "size_mb": 13.6}
