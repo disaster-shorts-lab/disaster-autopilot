@@ -531,10 +531,16 @@
    "case": "USS Indianapolis (1945)",
    "pillar": "sea",
    "style": "cutaway",
-   "status": "drafted",
+   "status": "rendered",
    "date": "1945-07-30",
    "experiment": "Mar en corte 2D con tiburones bajo la superficie + gancho fijo arriba desde el fotograma 0",
-   "note": "Luis 10-12 16:51: «Haz un vídeo y súbelo». Protagonista Capt. Charles McVay. Gancho ending_first + hook.header. Hashtags B. Piezas nuevas: warship (crucero), shark, torpedo."
+   "note": "Luis 10-12 16:51: «Haz un vídeo y súbelo». Protagonista Capt. Charles McVay. Gancho ending_first + hook.header. Hashtags B. Piezas nuevas: warship (crucero), shark, torpedo.",
+   "render": {
+    "run": 48629281062,
+    "qa": "passed",
+    "duration_s": 54.33,
+    "warning": "pantalla en movimiento 15.7 %"
+   }
   },
   {
    "id": "2026-12-10-shark-survival-comedy-01-en",
