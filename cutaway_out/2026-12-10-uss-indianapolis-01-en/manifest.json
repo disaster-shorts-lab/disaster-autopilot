@@ -1,0 +1,211 @@
+{
+  "episode_id": "2026-12-10-uss-indianapolis-01-en",
+  "title": "USS Indianapolis — 890 men, 4 days, sharks",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.994,
+  "duration_s": 54.33,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 3.3
+    },
+    {
+      "id": "s2",
+      "start_s": 3.3,
+      "seconds": 4.9
+    },
+    {
+      "id": "s3",
+      "start_s": 8.2,
+      "seconds": 6.27
+    },
+    {
+      "id": "s4",
+      "start_s": 14.47,
+      "seconds": 3.7
+    },
+    {
+      "id": "s5",
+      "start_s": 18.17,
+      "seconds": 2.97
+    },
+    {
+      "id": "s6",
+      "start_s": 21.13,
+      "seconds": 4.27
+    },
+    {
+      "id": "s7",
+      "start_s": 25.4,
+      "seconds": 2.73
+    },
+    {
+      "id": "s8",
+      "start_s": 28.13,
+      "seconds": 2.23
+    },
+    {
+      "id": "s9",
+      "start_s": 30.37,
+      "seconds": 1.87
+    },
+    {
+      "id": "s10",
+      "start_s": 32.23,
+      "seconds": 2.43
+    },
+    {
+      "id": "s11",
+      "start_s": 34.67,
+      "seconds": 2.73
+    },
+    {
+      "id": "s12",
+      "start_s": 37.4,
+      "seconds": 6.8
+    },
+    {
+      "id": "s13",
+      "start_s": 44.2,
+      "seconds": 5.47
+    },
+    {
+      "id": "s14",
+      "start_s": 49.67,
+      "seconds": 4.67
+    }
+  ],
+  "sources": [
+    {
+      "id": "wiki",
+      "title": "USS Indianapolis (CA-35) — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/USS_Indianapolis_(CA-35)"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "text": "USS Indianapolis was sunk on 30 July 1945.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c2",
+      "text": "The ship had delivered the non-nuclear parts of the 'Little Boy' atomic bomb and its uranium to Tinian on 26 July 1945.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c3",
+      "text": "At 00:15 on 30 July 1945 the Japanese submarine I-58 hit her with two torpedoes; she rolled over and sank about 12 minutes after the attack.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c4",
+      "text": "Of the 1,195 men aboard, about 300 went down with the ship and the remaining 890 were set adrift.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c5",
+      "text": "There were few lifeboats and many men had no life jackets.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c6",
+      "text": "The men in the water died of exposure, dehydration, saltwater poisoning and shark attacks.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c7",
+      "text": "Hundreds of sailors (890) were adrift in the open sea while sharks attacked them.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c8",
+      "text": "Captain Charles B. McVay III was in the water with his crew and survived the sinking.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c9",
+      "text": "The Navy did not learn of the sinking until survivors were spotted; she was due at Leyte on 31 July but no one reported her overdue.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c10",
+      "text": "On 2 August 1945 at 11:25, about three and a half days after the sinking, Lt. Wilbur Gwinn's PV-1 patrol plane spotted the men adrift.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c11",
+      "text": "Lt. Cmdr. Robert Adrian Marks landed his PBY seaplane in twelve-foot swells, against standing orders, and picked up 56 survivors.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c12",
+      "text": "Of the 890 men who went into the water, 316 survived.",
+      "source_ids": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "c13",
+      "text": "In November 1945 McVay was court-martialed and convicted of hazarding his ship by failing to zigzag; in 2000 Congress declared him exonerated, after research begun by sixth-grader Hunter Scott.",
+      "source_ids": [
+        "wiki"
+      ]
+    }
+  ],
+  "metadata": {
+    "youtube_title": "890 Men Were Left in Shark Waters for 4 Days",
+    "hashtags": [
+      "#USSIndianapolis",
+      "#Sharks",
+      "#WW2"
+    ]
+  },
+  "synthetic_media": true,
+  "cover_s": 1.4,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [
+      "movimiento: pantalla en movimiento % = 15.7 (objetivo >= 30)"
+    ],
+    "motion": {
+      "any_moving_pct": 99.7,
+      "local_moving_pct": 99.7,
+      "dead_pct": 0.3,
+      "longest_dead_s": 0.07,
+      "moving_area_pct": 15.7,
+      "composition_change_s": 1.7,
+      "hard_cuts": 0
+    },
+    "duration_s": 54.33,
+    "lufs": -14.2,
+    "size_mb": 16.6
+  }
+}
