@@ -347,6 +347,11 @@ Guías de supervivencia en broma al estilo de los Shorts de humor de personaje p
   x, y, scale, flip, prop: fish|phone|drink|hotdog}` · `shark` `{motion: swim|bite|circle|flee, x, y, scale, flip}` · `cross` (aspa roja
   «¡NO!») · `gull` `{hotdog?}` (gaviota que cruza).
 - Fondos: `pink_burst`, `yellow_burst` (rayos que giran), `red`, `green`, `purple`, `sea` (cielo + mar con olas), `beach`.
+- **Earl** (Luis, 10-12-2026: personaje fijo del humor «What if…»): `mascot` con `"who": "earl"` — paleto estadounidense PROPIO del canal
+  (mullet, gorra de camionero «USA», camisa de cuadros sin mangas, barriga, botas, le falta un diente). Props: `beer`, `flag`, `hotdog`, `phone`.
+  Más gráficos: `fire_river` (río en llamas) y `rocket` (cohete «BYE OHIO» con Earl en la ventanilla; `delay`).
+- **Tacos con pitido:** en la narración, `^palabra` (p. ej. `^damn`) la dice la voz y se tapa con un pitido de 1 kHz; el subtítulo pone `#$%!`
+  (`cutaway/engine/bleep.py`, `tests/test_bleep.py`). Nunca tacos audibles.
 - Los chistes son inventados, **los consejos y las cifras no**: cada dato con su claim y fuente. Nunca humor sobre víctimas reales.
 
 ### Qué estilo elegir (norma de Luis, 25-11-2026: alternar según la historia)

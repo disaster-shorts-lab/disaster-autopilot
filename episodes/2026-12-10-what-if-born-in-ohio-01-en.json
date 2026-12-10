@@ -1,0 +1,654 @@
+{
+ "episode_id": "2026-12-10-what-if-born-in-ohio-01-en",
+ "title": "What if you were born in Ohio? (Earl)",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "pursuit",
+ "loop": false,
+ "hook": {
+  "type": "ending_first"
+ },
+ "experiment": "Primer «What if…» de humor con Earl (personaje fijo), tacos con pitido y chistes de EE. UU.; formato estilo Shorts de humor",
+ "protagonist": {
+  "name": "Earl",
+  "goal": "get out of Ohio"
+ },
+ "promise": {
+  "line": "Can he actually escape?",
+  "payoff": "s9"
+ },
+ "characters": [],
+ "sources": [
+  {
+   "id": "mf15",
+   "title": "Mental Floss — 15 things you might not know about Ohio",
+   "url": "https://www.mentalfloss.com/geography/states/15-things-you-might-not-know-about-ohio"
+  },
+  {
+   "id": "mf25",
+   "title": "Mental Floss — 25 intriguing facts about Ohio",
+   "url": "https://www.mentalfloss.com/geography/states/25-intriguing-facts-about-ohio"
+  },
+  {
+   "id": "natgeo",
+   "title": "National Geographic Kids — Ohio",
+   "url": "https://kids.nationalgeographic.com/geography/states/article/ohio"
+  },
+  {
+   "id": "abc",
+   "title": "ABCmouse — Ohio state facts",
+   "url": "https://www.abcmouse.com/learn/?p=69638"
+  },
+  {
+   "id": "wiki",
+   "title": "Ohio — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Ohio"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "text": "The Cuyahoga River in Ohio has caught fire at least 13 times and is nicknamed 'The River That Caught Fire'.",
+   "source_ids": [
+    "mf15"
+   ]
+  },
+  {
+   "id": "c2",
+   "text": "Ohio is home to the airplane's inventors, Wilbur and Orville Wright, who spent most of their lives in Dayton, Ohio.",
+   "source_ids": [
+    "mf15",
+    "abc"
+   ]
+  },
+  {
+   "id": "c3",
+   "text": "Seven U.S. presidents were born in Ohio: Grant, Hayes, Garfield, Benjamin Harrison, McKinley, Taft and Harding; Ohio is called 'the Mother of Presidents'.",
+   "source_ids": [
+    "natgeo"
+   ]
+  },
+  {
+   "id": "c4",
+   "text": "Neil Armstrong, the first man to walk on the moon, was from Wapakoneta, Ohio; John Glenn, the first American to orbit the Earth, was also born in Ohio.",
+   "source_ids": [
+    "mf15",
+    "abc"
+   ]
+  },
+  {
+   "id": "c5",
+   "text": "Ohio is home to 24 astronauts (25 NASA astronauts as of 2013, by another count), including Neil Armstrong and John Glenn.",
+   "source_ids": [
+    "mf15",
+    "mf25"
+   ]
+  },
+  {
+   "id": "c6",
+   "text": "Ohio is a Midwestern U.S. state.",
+   "source_ids": [
+    "wiki"
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "Earl was just born in Ohio. The ^damn river's on fire.",
+   "claim_ids": [
+    "c1"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "storm",
+    "transition": "whip",
+    "beats": [
+     {
+      "head": "BORN IN",
+      "hi": "OHIO",
+      "hi_tone": "red",
+      "graphic": [
+       {
+        "type": "fire_river",
+        "y": 1500
+       },
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "panic",
+        "mood": "shock",
+        "x": 0.5,
+        "y": 1360,
+        "scale": 1.0
+       }
+      ],
+      "shake": true
+     },
+     {
+      "on": "river's",
+      "head": "THE RIVER'S",
+      "hi": "ON FIRE",
+      "hi_tone": "red",
+      "graphic": [
+       {
+        "type": "fire_river",
+        "y": 1500
+       },
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "shrug",
+        "mood": "smug",
+        "x": 0.5,
+        "y": 1360,
+        "scale": 1.0
+       }
+      ]
+     }
+    ]
+   },
+   "pace": "fast"
+  },
+  {
+   "id": "s2",
+   "narration": "Earl has one goal: get the ^hell out of Ohio. Can he actually escape?",
+   "claim_ids": [
+    "c1"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "yellow_burst",
+    "transition": "whip",
+    "beats": [
+     {
+      "head": "EARL",
+      "hi": "ONE GOAL",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "smug",
+       "x": 0.5,
+       "y": 1400,
+       "scale": 1.0,
+       "prop": "beer"
+      }
+     },
+     {
+      "on": "out of",
+      "head": "GET OUT OF",
+      "hi": "OHIO",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "run",
+       "mood": "angry",
+       "x": 0.5,
+       "y": 1400,
+       "scale": 1.0
+      }
+     },
+     {
+      "on": "can he",
+      "head": "CAN HE",
+      "hi": "ESCAPE?",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "run",
+       "mood": "scared",
+       "x": 0.5,
+       "y": 1400,
+       "scale": 1.0
+      },
+      "bg": "red"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "Day one. The river by his crib catches fire. Again. At least thirteen times, actually.",
+   "claim_ids": [
+    "c1"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "storm",
+    "transition": "whip",
+    "beats": [
+     {
+      "head": "DAY",
+      "hi": "ONE",
+      "graphic": [
+       {
+        "type": "fire_river",
+        "y": 1500
+       },
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "sit",
+        "mood": "shock",
+        "x": 0.5,
+        "y": 1380,
+        "scale": 1.0
+       }
+      ]
+     },
+     {
+      "on": "again",
+      "head": "AGAIN",
+      "hi_tone": "red",
+      "graphic": [
+       {
+        "type": "fire_river",
+        "y": 1500
+       },
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "panic",
+        "mood": "scared",
+        "x": 0.5,
+        "y": 1380,
+        "scale": 1.0
+       }
+      ],
+      "shake": true
+     },
+     {
+      "on": "thirteen",
+      "head": "13",
+      "hi": "TIMES",
+      "graphic": {
+       "type": "counter",
+       "from": 0,
+       "to": 13,
+       "tone": "red",
+       "seconds": 1.2
+      }
+     }
+    ],
+    "tag": "ATTEMPT 0"
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "Day two. Snow, sun and a tornado before lunch. Earl just cracks a beer.",
+   "claim_ids": [
+    "c6"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "pink_burst",
+    "transition": "whip",
+    "beats": [
+     {
+      "head": "SNOW, SUN",
+      "hi": "TORNADO",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.5,
+       "y": 1400,
+       "scale": 1.0
+      },
+      "bg": "purple"
+     },
+     {
+      "on": "before lunch",
+      "head": "BEFORE",
+      "hi": "LUNCH",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "smug",
+       "x": 0.5,
+       "y": 1400,
+       "scale": 1.0
+      },
+      "bg": "green"
+     },
+     {
+      "on": "earl just",
+      "head": "CRACKS",
+      "hi": "A BEER",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "sit",
+       "mood": "happy",
+       "x": 0.5,
+       "y": 1400,
+       "scale": 1.0,
+       "prop": "beer"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "Escape plan one: a plane. Bad news. The guys who invented the airplane? Also from Ohio.",
+   "claim_ids": [
+    "c2"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "red",
+    "transition": "whip",
+    "beats": [
+     {
+      "head": "PLAN 1",
+      "hi": "A PLANE",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "smug",
+       "x": 0.5,
+       "y": 1400,
+       "scale": 1.0
+      }
+     },
+     {
+      "on": "invented",
+      "head": "WRIGHT",
+      "hi": "BROTHERS",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "think",
+       "mood": "shock",
+       "x": 0.5,
+       "y": 1400,
+       "scale": 1.0
+      }
+     },
+     {
+      "on": "also from",
+      "head": "ALSO FROM",
+      "hi": "OHIO",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "cross",
+       "y": 1050
+      }
+     }
+    ],
+    "tag": "ATTEMPT 1"
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "Plan two: run for president. Seven presidents were born in Ohio. The line is ^freaking long.",
+   "claim_ids": [
+    "c3"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "purple",
+    "transition": "whip",
+    "beats": [
+     {
+      "head": "PLAN 2",
+      "hi": "PRESIDENT",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "wave",
+       "mood": "smug",
+       "x": 0.5,
+       "y": 1400,
+       "scale": 1.0,
+       "prop": "flag"
+      }
+     },
+     {
+      "on": "seven",
+      "head": "7",
+      "hi": "PRESIDENTS",
+      "graphic": {
+       "type": "icons",
+       "icon": "person",
+       "n": 7,
+       "lost": 0,
+       "tone": "yellow"
+      }
+     },
+     {
+      "on": "line",
+      "head": "THE LINE IS",
+      "hi": "LONG",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "angry",
+       "x": 0.5,
+       "y": 1400,
+       "scale": 1.0
+      }
+     }
+    ],
+    "tag": "ATTEMPT 2"
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "Plan three: a raft down the river. Bro. The river is on fire.",
+   "claim_ids": [
+    "c1"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "storm",
+    "transition": "whip",
+    "beats": [
+     {
+      "head": "PLAN 3",
+      "hi": "A RAFT",
+      "graphic": [
+       {
+        "type": "fire_river",
+        "y": 1500
+       },
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "swim",
+        "mood": "happy",
+        "x": 0.5,
+        "y": 1430,
+        "scale": 0.85
+       }
+      ]
+     },
+     {
+      "on": "bro",
+      "head": "BRO.",
+      "graphic": [
+       {
+        "type": "fire_river",
+        "y": 1500
+       },
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "panic",
+        "mood": "shock",
+        "x": 0.5,
+        "y": 1360,
+        "scale": 1.0
+       }
+      ],
+      "shake": true
+     },
+     {
+      "on": "on fire",
+      "head": "ON",
+      "hi": "FIRE",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "cross",
+       "y": 1050
+      }
+     }
+    ],
+    "tag": "ATTEMPT 3"
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "Then Earl finds the loophole. Ohio produced at least twenty-four astronauts, like Neil Armstrong and John Glenn.",
+   "claim_ids": [
+    "c5"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "navy",
+    "transition": "whip",
+    "beats": [
+     {
+      "head": "THE",
+      "hi": "LOOPHOLE",
+      "hi_tone": "green",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "think",
+       "mood": "smug",
+       "x": 0.5,
+       "y": 1400,
+       "scale": 1.0
+      }
+     },
+     {
+      "on": "twenty-four",
+      "head": "24",
+      "hi": "ASTRONAUTS",
+      "graphic": {
+       "type": "counter",
+       "from": 0,
+       "to": 24,
+       "tone": "yellow",
+       "seconds": 1.4
+      }
+     },
+     {
+      "on": "armstrong",
+      "head": "NEIL",
+      "hi": "ARMSTRONG",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "shock",
+       "x": 0.5,
+       "y": 1400,
+       "scale": 1.0,
+       "prop": "flag"
+      },
+      "bg": "purple"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s9",
+   "narration": "Earl joins NASA. Turns out the only way out of Ohio is leaving the ^damn planet.",
+   "claim_ids": [
+    "c5",
+    "c4"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "night",
+    "transition": "whip",
+    "beats": [
+     {
+      "head": "EARL",
+      "hi": "JOINS NASA",
+      "hi_tone": "green",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "flex",
+       "mood": "happy",
+       "x": 0.5,
+       "y": 1400,
+       "scale": 1.0,
+       "prop": "flag"
+      }
+     },
+     {
+      "on": "only way",
+      "head": "THE ONLY",
+      "hi": "WAY OUT",
+      "graphic": {
+       "type": "rocket",
+       "delay": 0.3
+      }
+     },
+     {
+      "on": "planet",
+      "head": "LEAVE THE",
+      "hi": "PLANET",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "rocket",
+       "delay": 0.0,
+       "y": 900
+      }
+     }
+    ]
+   },
+   "reveal": true
+  },
+  {
+   "id": "s10",
+   "narration": "Earl's still up there. Would you survive being born in Ohio?",
+   "claim_ids": [
+    "c4",
+    "c1"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "yellow_burst",
+    "transition": "fade",
+    "beats": [
+     {
+      "head": "WOULD YOU",
+      "hi": "SURVIVE OHIO?",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "smug",
+       "x": 0.5,
+       "y": 1400,
+       "scale": 1.05
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "metadata": {
+  "youtube_title": "What If You Were Born in Ohio? (The River Is on Fire)",
+  "hashtags": [
+   "#Ohio",
+   "#WhatIf",
+   "#Funny"
+  ]
+ }
+}

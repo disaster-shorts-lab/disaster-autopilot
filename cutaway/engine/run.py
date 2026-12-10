@@ -43,7 +43,8 @@ def channel() -> dict:
 
 
 def narration_text(ep: dict) -> str:
-    return " ".join(s["narration"].strip() for s in ep["scenes"])
+    from . import bleep   # «^palabra» = taco que se tapa con un pitido (humor de Earl): la voz y la alineación leen el texto limpio
+    return bleep.clean(" ".join(s["narration"].strip() for s in ep["scenes"]))
 
 
 def synthesize(ep: dict, dest: Path, mode: str, log: RunLogger) -> tuple[Path, str]:
@@ -186,6 +187,10 @@ def produce(ep_path: Path, out: Path, voice_mode: str = "auto", do_render: bool 
     if engine != "silence" and acting.needed(ep):
         voice_wav, timed = acting.perform(ep, voice_wav, timed, out / "voice_acted.wav")
         log.log("voice_acted", duration_s=round(timed[-1][1], 2))
+    from . import bleep
+    if engine != "silence" and bleep.flagged(ep):
+        voice_wav, timed = bleep.apply(ep, voice_wav, timed, out / "voice_bleeped.wav")
+        log.log("bleeps", n=len(bleep.flagged(ep)))
     from . import photos   # fotos reales (dominio público / CC) que pida el episodio
     got = photos.fetch(ep, log); need = sum(1 for _ in photos._graphics(ep))
     log.log("photos", available=got, requested=need)

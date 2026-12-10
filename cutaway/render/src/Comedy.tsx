@@ -44,7 +44,8 @@ const Face: React.FC<{ mood: MascotMood; t: number }> = ({ mood, t }) => {
 };
 
 /** Mayday Mike (centro de los pies en 0,0; mide ~520 px a escala 1). */
-export const Mike: React.FC<{ pose: MascotPose; mood: MascotMood; t: number; prop?: string }> = ({ pose, mood, t, prop }) => {
+export const Mike: React.FC<{ pose: MascotPose; mood: MascotMood; t: number; prop?: string; who?: string }> = ({ pose, mood, t, prop, who }) => {
+  if (who === "earl") return <Earl pose={pose} mood={mood} t={t} prop={prop} />;
   const sw = Math.sin(t * 9), sl = Math.sin(t * 3);
   const jit = pose === "panic" ? 5 * Math.sin(t * 40) : 0;
   if (pose === "dead") {   // tumbado boca arriba, una pierna que tiembla
@@ -100,13 +101,110 @@ export const Mike: React.FC<{ pose: MascotPose; mood: MascotMood; t: number; pro
   return horiz ? <g transform="translate(230,-170) rotate(-80)">{body}</g> : body;   // nadando: girado sobre los pies y recentrado
 };
 
+
+/* ---------------------------------------------------------------------------------------------
+ * Earl (Luis, 10-12-2026): protagonista fijo del humor «What if…». Caricatura de paleto estadounidense, PROPIA del canal:
+ * mullet castaño, gorra de camionero roja con malla blanca y «USA», camisa de cuadros roja SIN mangas, barriga cervecera,
+ * vaqueros, botas camperas, barba de tres días, nariz quemada por el sol y una sonrisa a la que le falta un diente.
+ * ------------------------------------------------------------------------------------------- */
+const E_SKIN = "#f2b88f", E_HAIR = "#7a4a22", E_CAP = "#d6262e", E_SHIRT = "#c8282e", E_JEAN = "#3d5f99", E_BOOT = "#7a4a22";
+
+const EarlFace: React.FC<{ mood: MascotMood; t: number }> = ({ mood, t }) => {
+  const blink = Math.sin(t * 2.1) > 0.985 ? 0.15 : 1;
+  const half = mood === "smug" || mood === "happy";   // párpados caídos: cara de «esto lo arreglo yo»
+  const eye = (cx: number) => mood === "dead"
+    ? <g>{limb(cx - 13, -13, cx + 13, 13, 7, INK)}{limb(cx - 13, 13, cx + 13, -13, 7, INK)}</g>
+    : <g><ellipse cx={cx} cy={0} rx={mood === "shock" || mood === "scared" ? 22 : 17} ry={(mood === "shock" || mood === "scared" ? 25 : 18) * blink} fill="#fff" stroke={INK} strokeWidth={5} />
+      <circle cx={cx + (mood === "smug" ? 4 : 0)} cy={half ? 5 : 2} r={mood === "scared" || mood === "shock" ? 6 : 8} fill={INK} />
+      {half && blink === 1 ? <path d={`M ${cx - 18} -4 Q ${cx} -14 ${cx + 18} -4 L ${cx + 18} -20 L ${cx - 18} -20 Z`} fill={E_SKIN} stroke={INK} strokeWidth={4} /> : null}</g>;
+  const brow = (cx: number, sgn: number) => {
+    const a = mood === "angry" ? 14 * sgn : mood === "scared" ? -12 * sgn : mood === "smug" ? -6 * sgn : 0;
+    return <line x1={cx - 20} y1={-32 - a / 2} x2={cx + 20} y2={-32 + a / 2} stroke={E_HAIR} strokeWidth={10} strokeLinecap="round" />;
+  };
+  const grin = mood === "happy" || mood === "smug";
+  return <g>
+    {eye(-30)}{eye(30)}{brow(-30, 1)}{brow(30, -1)}
+    <ellipse cx={4} cy={22} rx={16} ry={13} fill="#f07a6a" stroke={INK} strokeWidth={4} />{/* nariz quemada */}
+    {/* barba de tres días */}
+    {[...Array(22)].map((_, i) => <circle key={i} cx={-62 + (i % 11) * 12.5} cy={58 + Math.floor(i / 11) * 16 + ((i * 7) % 5)} r={2.6} fill="#6a4a30" opacity={0.7} />)}
+    {grin
+      ? <g><path d="M -40 44 Q 0 92 42 44 Z" fill="#fff" stroke={INK} strokeWidth={6} /><rect x={-6} y={44} width={14} height={20} fill={INK} />{/* le falta un diente */}
+        <path d="M -40 44 Q 0 92 42 44" fill="none" stroke={INK} strokeWidth={6} /></g>
+      : mood === "dead" ? <path d="M -20 60 L 20 60" stroke={INK} strokeWidth={7} strokeLinecap="round" />
+      : mood === "angry" ? <path d="M -24 66 Q 0 50 24 66" fill="none" stroke={INK} strokeWidth={7} strokeLinecap="round" />
+      : <ellipse cx={0} cy={60} rx={17} ry={mood === "shock" ? 22 : 14} fill="#5a1a1a" stroke={INK} strokeWidth={6} />}
+  </g>;
+};
+
+export const Earl: React.FC<{ pose: MascotPose; mood: MascotMood; t: number; prop?: string }> = ({ pose, mood, t, prop }) => {
+  const sw = Math.sin(t * 9), sl = Math.sin(t * 3);
+  const jit = pose === "panic" ? 5 * Math.sin(t * 40) : 0;
+  const head = (m: MascotMood) => <g>
+    {/* mullet: pelo largo por detrás del cuello */}
+    <path d="M -86 -10 Q -110 90 -70 130 L 70 130 Q 110 90 86 -10 Z" fill={E_HAIR} stroke={INK} strokeWidth={6} />
+    <circle r={94} fill={E_SKIN} stroke={INK} strokeWidth={7} />
+    <circle cx={-94} cy={12} r={17} fill={E_SKIN} stroke={INK} strokeWidth={5} /><circle cx={94} cy={12} r={17} fill={E_SKIN} stroke={INK} strokeWidth={5} />
+    <EarlFace mood={m} t={t} />
+    {/* gorra de camionero: frontal blanco de malla con «USA», resto rojo, visera roja */}
+    <path d="M -102 -40 Q -100 -150 0 -154 Q 100 -150 102 -40 Z" fill={E_CAP} stroke={INK} strokeWidth={7} />
+    <path d="M -64 -44 Q -60 -140 0 -144 Q 60 -140 64 -44 Z" fill="#fff" stroke={INK} strokeWidth={5} />
+    {[...Array(6)].map((_, i) => <line key={i} x1={-52 + i * 20} y1={-130} x2={-52 + i * 20} y2={-50} stroke="#ddd" strokeWidth={3} />)}
+    <text y={-76} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={38} fill={E_CAP} stroke={INK} strokeWidth={1.5}>USA</text>
+    <path d="M -110 -46 Q 0 -66 150 -30 Q 160 -18 140 -14 Q 0 -40 -110 -30 Z" fill={E_CAP} stroke={INK} strokeWidth={6} />
+  </g>;
+  if (pose === "dead") {
+    return <g transform="translate(0,-40) rotate(-90)">
+      {limb(-24, 10, -24, 150, 30, E_JEAN)}{limb(24, 10, 24 + 8 * Math.sin(t * 20), 150, 30, E_JEAN)}
+      <rect x={-72} y={-190} width={144} height={200} rx={56} fill="#fff" stroke={INK} strokeWidth={6} />
+      {limb(-64, -160, -120, -40, 24, E_SKIN)}{limb(64, -160, 120, -40, 24, E_SKIN)}
+      <g transform="translate(0,-280)">{head("dead")}</g>
+    </g>;
+  }
+  const arms: Record<string, [number, number, number, number]> = {
+    stand: [-92, -40, 92, -40], panic: [-150, -310 + 20 * sw, 150, -310 - 20 * sw], run: [-96 * sw, -120, 96 * sw, -120],
+    point: [-84, -30, 80, -340], flex: [-160, -260, 160, -260], swim: [-170, -200 + 80 * sw, 170, -200 - 80 * sw],
+    punch: [-70, -120, 200, -220], think: [-84, -30, 30, -300], shrug: [-160, -236, 160, -236], sit: [-90, -60, 90, -60], wave: [-92, -40, 130 + 30 * sw, -340],
+  };
+  const [lx, ly, rx, ry] = arms[pose] ?? arms.stand;
+  const legs = pose === "run" ? [-50 * sw, 50 * sw] : [0, 0];
+  const body = <g transform={`translate(${jit},0)`}>
+    {pose === "sit"
+      ? <g>{limb(-26, -110, 74, -110, 32, E_JEAN)}{limb(26, -110, 94, -110, 32, E_JEAN)}{limb(74, -110, 74, -14, 30, E_JEAN)}{limb(94, -110, 100, -14, 30, E_JEAN)}</g>
+      : <g>{limb(-28, -110, -28 + legs[0], -24, 32, E_JEAN)}{limb(28, -110, 28 + legs[1], -24, 32, E_JEAN)}
+        {[[-34 + legs[0], 1], [34 + legs[1], -1]].map(([x, d], i) => <path key={i} d={`M ${x - 22} -36 L ${x + 18} -36 L ${x + 18} -14 L ${x + 18 + 26 * d} -6 L ${x + 18 + 26 * d} 6 L ${x - 22} 6 Z`} fill={E_BOOT} stroke={INK} strokeWidth={5} />)}</g>}
+    {/* camiseta interior blanca + barriga */}
+    <path d="M -74 -300 L 74 -300 Q 96 -200 84 -120 Q 0 -86 -84 -120 Q -96 -200 -74 -300 Z" fill="#fff" stroke={INK} strokeWidth={6} />
+    <ellipse cx={4} cy={-150} rx={70} ry={52} fill="#fff" stroke={INK} strokeWidth={5} />
+    {/* camisa de cuadros sin mangas, abierta */}
+    {[-1, 1].map((d) => <g key={d}>
+      <path d={`M ${74 * d} -300 Q ${96 * d} -200 ${84 * d} -120 L ${34 * d} -112 L ${26 * d} -296 Z`} fill={E_SHIRT} stroke={INK} strokeWidth={6} />
+      {[-270, -230, -190, -150].map((y) => <line key={y} x1={30 * d} y1={y} x2={88 * d} y2={y} stroke="#7a1418" strokeWidth={6} />)}
+      {[48, 66].map((x) => <line key={x} x1={x * d} y1={-296} x2={x * d} y2={-116} stroke="#7a1418" strokeWidth={6} />)}
+      <path d={`M ${74 * d} -300 L ${84 * d} -276`} stroke="#f2e6c8" strokeWidth={5} />{/* hilos de la manga arrancada */}
+    </g>)}
+    <rect x={-80} y={-128} width={160} height={20} rx={6} fill="#5a3a1a" stroke={INK} strokeWidth={4} /><rect x={-20} y={-132} width={40} height={28} rx={4} fill="#d8b23a" stroke={INK} strokeWidth={4} />{/* cinturón con hebilla */}
+    {limb(-66, -278, lx, ly, 26, E_SKIN)}{limb(66, -278, rx, ry, 26, E_SKIN)}
+    <circle cx={lx} cy={ly} r={18} fill={E_SKIN} stroke={INK} strokeWidth={4} /><circle cx={rx} cy={ry} r={18} fill={E_SKIN} stroke={INK} strokeWidth={4} />
+    {pose === "flex" ? <g><circle cx={-118} cy={-268} r={28} fill={E_SKIN} stroke={INK} strokeWidth={4} /><circle cx={118} cy={-268} r={28} fill={E_SKIN} stroke={INK} strokeWidth={4} /></g> : null}
+    {prop === "beer" ? <g transform={`translate(${rx},${ry - 10})`}><rect x={-20} y={-46} width={40} height={64} rx={8} fill="#c9d3dc" stroke={INK} strokeWidth={5} /><rect x={-20} y={-24} width={40} height={20} fill="#2f6bd8" /></g> : null}
+    {prop === "hotdog" ? <g transform={`translate(${rx},${ry - 20}) rotate(-20)`}><rect x={-46} y={-14} width={92} height={28} rx={14} fill="#f3c27a" stroke={INK} strokeWidth={5} /><rect x={-40} y={-8} width={80} height={16} rx={8} fill="#c8503a" /></g> : null}
+    {prop === "phone" ? <rect x={rx - 18} y={ry - 50} width={36} height={64} rx={8} fill={INK} /> : null}
+    {prop === "flag" ? <g transform={`translate(${rx},${ry})`}><line x1={0} y1={0} x2={0} y2={-220} stroke="#8a6a3a" strokeWidth={8} />
+      <rect x={0} y={-220} width={150} height={96} fill="#fff" stroke={INK} strokeWidth={4} />{[0, 2, 4, 6].map((i) => <rect key={i} x={0} y={-220 + i * 13.7} width={150} height={13.7} fill="#d6262e" />)}
+      <rect x={0} y={-220} width={64} height={52} fill="#2a3f8a" /></g> : null}
+    <g transform={`translate(0,-410) rotate(${pose === "think" ? -8 : pose === "shrug" ? 6 : 2 * sl})`}>{head(mood)}</g>
+    {pose === "panic" || mood === "scared" ? [0, 1, 2].map((i) => <path key={i} d={`M ${-150 + i * 18} ${-530 - i * 14} q 8 -20 0 -40`} stroke="#9ad6ff" strokeWidth={8} fill="none" strokeLinecap="round" opacity={0.5 + 0.5 * Math.sin(t * 8 + i)} />) : null}
+  </g>;
+  return pose === "swim" ? <g transform="translate(230,-170) rotate(-80)">{body}</g> : body;
+};
+
 const MascotG: React.FC<GP> = ({ g, bt, t }) => {
   const x = (g.x as number ?? 0.5) * SW, y = (g.y as number) ?? 1330, s = ((g.scale as number) ?? 1) * 1.25;   // un 25 % más grande: el personaje es el protagonista del plano
   const k = EASE.out(clamp(bt / 0.28));
   const bob = g.pose === "run" ? 10 * Math.abs(Math.sin(t * 9)) : 4 * Math.sin(t * 2.4);
   return <g transform={`translate(${x},${y - bob}) scale(${(g.flip ? -1 : 1) * s * (0.85 + 0.15 * k)},${s * (0.85 + 0.15 * k)})`} opacity={clamp(bt / 0.12)}>
     <ellipse cx={0} cy={6} rx={110} ry={18} fill="#000" opacity={0.18} />
-    <Mike pose={(g.pose as MascotPose) ?? "stand"} mood={(g.mood as MascotMood) ?? "happy"} t={t} prop={g.prop as string | undefined} />
+    <Mike pose={(g.pose as MascotPose) ?? "stand"} mood={(g.mood as MascotMood) ?? "happy"} t={t} prop={g.prop as string | undefined} who={(g.who as string) ?? "mike"} />
   </g>;
 };
 
@@ -162,7 +260,37 @@ const GullG: React.FC<GP> = ({ g, bt, t }) => {
   </g>;
 };
 
-export const COMEDY_GRAPHICS: Record<string, React.FC<GP>> = { mascot: MascotG, shark: SharkG, cross: CrossG, gull: GullG };
+
+/** Río en llamas (el Cuyahoga ha ardido al menos 13 veces): banda de agua sucia con llamas que bailan y humo. */
+const FireRiverG: React.FC<GP> = ({ g, bt, t }) => {
+  const y = (g.y as number) ?? 1250, k = clamp(bt / 0.5);
+  return <g>
+    <rect x={0} y={y} width={SW} height={260} fill="#5a5a3a" /><rect x={0} y={y} width={SW} height={16} fill="#3a3a26" />
+    {[...Array(9)].map((_, i) => { const x = 60 + i * 120, h = (110 + 60 * Math.sin(t * 7 + i * 1.7)) * k;
+      return <g key={i} transform={`translate(${x},${y + 30})`}>
+        <path d={`M -50 0 Q -40 ${-h * 0.6} 0 ${-h} Q 40 ${-h * 0.6} 50 0 Z`} fill="#ff7a1a" stroke={INK} strokeWidth={5} />
+        <path d={`M -24 0 Q -16 ${-h * 0.4} 0 ${-h * 0.62} Q 16 ${-h * 0.4} 24 0 Z`} fill="#ffd23a" /></g>; })}
+    {[...Array(5)].map((_, i) => <circle key={i} cx={120 + i * 200 + 30 * Math.sin(t + i)} cy={y - 260 - ((t * 60 + i * 90) % 300)} r={50 + i * 6} fill="#5a5a5a" opacity={0.35} />)}
+  </g>;
+};
+
+/** Cohete que despega con Earl asomado por la ventanilla (salida de Ohio). */
+const RocketG: React.FC<GP> = ({ g, bt, t }) => {
+  const lift = EASE.in(clamp((bt - ((g.delay as number) ?? 0.4)) / 2.2)) * 1500, shake = 4 * Math.sin(t * 50);
+  const x = ((g.x as number) ?? 0.5) * SW + shake, y = ((g.y as number) ?? 1420) - lift;
+  return <g transform={`translate(${x},${y})`}>
+    <path d={`M -60 0 Q 0 ${200 + 60 * Math.sin(t * 30)} 60 0 Z`} fill="#ffb020" stroke={INK} strokeWidth={6} /><path d="M -30 0 Q 0 120 30 0 Z" fill="#fff3a0" />
+    <path d="M -80 -20 L -120 40 L -70 20 Z M 80 -20 L 120 40 L 70 20 Z" fill="#d6262e" stroke={INK} strokeWidth={6} />
+    <path d="M -80 0 L -80 -420 Q 0 -620 80 -420 L 80 0 Z" fill="#f2f2f2" stroke={INK} strokeWidth={8} />
+    <circle cx={0} cy={-330} r={52} fill="#9ad6ff" stroke={INK} strokeWidth={7} />
+    <g transform="translate(0,-322) scale(0.34)"><circle r={94} fill={E_SKIN} stroke={INK} strokeWidth={10} /><EarlFace mood="happy" t={t} />
+      <path d="M -102 -40 Q -100 -150 0 -154 Q 100 -150 102 -40 Z" fill={E_CAP} stroke={INK} strokeWidth={10} /></g>
+    <text y={-170} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={44} fill="#d6262e">BYE</text>
+    <text y={-120} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={44} fill="#2a3f8a">OHIO</text>
+  </g>;
+};
+
+export const COMEDY_GRAPHICS: Record<string, React.FC<GP>> = { mascot: MascotG, shark: SharkG, cross: CrossG, gull: GullG, fire_river: FireRiverG, rocket: RocketG };
 
 /** Fondos de humor: colores planos vivos con rayos de sol giratorios (*_burst), mar con olas y playa. */
 export const ComedyLayer: React.FC<{ bg: string; t: number }> = ({ bg, t }) => {

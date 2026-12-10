@@ -757,7 +757,7 @@ const GRAPHICS: Record<string, React.FC<GP>> = {
   ...COMEDY_GRAPHICS,
 };
 export const INFO_GRAPHICS = Object.keys(GRAPHICS);
-// para el test de sincronía con spec.json: case "vehicle": case "map": case "icons": case "counter": case "versus": case "timeline": case "section": case "chapter": case "radar": case "bars": case "clock": case "calendar": case "cards": case "chart": case "descent": case "scale_stack": case "thermo": case "burst": case "flow": case "lens": case "cockpit": case "globe": case "photo": case "mascot": case "shark": case "cross": case "gull":
+// para el test de sincronía con spec.json: case "vehicle": case "map": case "icons": case "counter": case "versus": case "timeline": case "section": case "chapter": case "radar": case "bars": case "clock": case "calendar": case "cards": case "chart": case "descent": case "scale_stack": case "thermo": case "burst": case "flow": case "lens": case "cockpit": case "globe": case "photo": case "mascot": case "shark": case "cross": case "gull": case "fire_river": case "rocket":
 
 const asList = (g: InfoGraphic | InfoGraphic[] | null | undefined): G[] => (g ? (Array.isArray(g) ? g : [g]) : []) as G[];
 
