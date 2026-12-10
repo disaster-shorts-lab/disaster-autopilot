@@ -97,6 +97,7 @@ Todo está en `cutaway/spec.json` (el validador rechaza cualquier nombre que no 
 `gravel`, `ash` (tras incendio o erupción), `jungle` (suelo de selva), `clay`.
 
 **Vehículos nuevos** (mismos campos que el resto: x, y, scale, tilt, facing, fire, smoke, lights):
+- Guerra en el mar (10-12-2026): `warship` (crucero de la 2.ª Guerra Mundial: torretas, puente, dos chimeneas; admite `flood`). Objetos `shark` (de perfil, cola que bate; muévelo con `anim.dx`) y `torpedo` (con estela de burbujas). En el mar todo es azul: para que cambie la composición, alterna con `keys` encuadres de cielo/superficie y bajo el agua.
 - Aire: `jumbo` (747, joroba y 4 motores), `trijet` (DC-10 / TriStar), `tanker_plane` (KC-135 con pértiga), `bomber` (B-52).
 - Mar: `steamer` (vapor de 1900–1930 con una chimenea del color `color` y dos mástiles: Californian, Carpathia; `ship` y `cargo_ship` llevan contenedores, solo para barcos modernos), `cargo_ship` (contenedores, El Faro), `ferry` (ro-ro; `open: 0–1` abre la visera de proa: Estonia, Herald), `cruise` (Costa Concordia), `tanker` (petrolero), `sailing_ship` (Endurance), `raft` (balsa), `oil_rig` (Deepwater Horizon; y = línea de flotación).
 - Tierra: `freight_train` (cisternas negras, Lac-Mégantic), `high_speed_train` (ICE), `bus` (autobús escolar), `drill_rig` (perforadora de rescate).

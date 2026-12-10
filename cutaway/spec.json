@@ -103,7 +103,8 @@
     "missile",
     "electra",
     "canoe",
-    "apollo"
+    "apollo",
+    "warship"
   ],
   "props": [
     "rope",
@@ -180,7 +181,9 @@
     "moon",
     "earth",
     "co2_box",
-    "cm_capsule"
+    "cm_capsule",
+    "shark",
+    "torpedo"
   ],
   "fx": [
     "rain",

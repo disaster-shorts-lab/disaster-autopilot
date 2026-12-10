@@ -151,8 +151,27 @@ const Rocket: React.FC<{ c: string }> = ({ c }) => (
   </g>
 );
 
+// Crucero de la Segunda Guerra Mundial (USS Indianapolis, 10-12-2026): casco gris estrecho, torretas con cañones, puente, dos chimeneas y mástil
+const Warship: React.FC<{ c: string; lit: boolean }> = ({ c, lit }) => (
+  <g>
+    <path d="M -440 -36 L 420 -36 L 470 -64 L 455 -36 Q 430 34 380 58 L -400 58 Q -440 24 -440 -36 Z" fill={c} {...st} />
+    <path d="M -430 30 L 440 30" stroke="#3a1f1f" strokeWidth={14} opacity={0.55} />
+    {[[300, 0], [190, 0], [-300, 1]].map(([x, back], i) => <g key={i} transform={`translate(${x} -36)`}>
+      <path d="M -50 0 L -42 -40 L 42 -40 L 50 0 Z" fill={c} {...st} />
+      {[-12, 0, 12].map((dy) => <rect key={dy} x={back ? -150 : 30} y={-30 + dy * 0.6} width={120} height={7} rx={3} fill="#4a525a" {...st} strokeWidth={2} />)}</g>)}
+    <path d="M 40 -36 L 40 -120 L 150 -120 L 150 -36 Z" fill={c} {...st} />
+    <path d="M 70 -120 L 70 -170 L 130 -170 L 130 -120 Z" fill={c} {...st} />
+    {[[90, -150], [110, -150]].map(([x, y]) => <rect key={x} x={x - 7} y={y - 6} width={14} height={10} fill={lit ? "#ffe08a" : "#1a2026"} />)}
+    <path d="M 100 -170 L 100 -260 M 70 -230 L 130 -230" stroke="#2a2f34" strokeWidth={6} />
+    {[-40, -130].map((x) => <path key={x} d={`M ${x - 26} -36 L ${x - 20} -140 L ${x + 20} -140 L ${x + 26} -36 Z`} fill={c} {...st} />)}
+    {[-40, -130].map((x) => <rect key={"k" + x} x={x - 20} y={-150} width={40} height={14} fill="#22262a" />)}
+    <path d="M -230 -36 L -230 -90 L -170 -90 L -170 -36 Z" fill={c} {...st} />
+    {lit && [-360, -260, 230, 340].map((x) => <circle key={x} cx={x} cy={-8} r={5} fill="#ffe08a" />)}
+  </g>
+);
+
 export const Vehicle: React.FC<{ v: VehicleSpec; t: number; lit: boolean }> = ({ v, t, lit }) => {
-  const c = v.color ?? ({ airliner: "#1f5fa8", small_plane: "#c0392b", jet: "#7b858f", helicopter: "#d8a21a", ship: "#283442",
+  const c = v.color ?? ({ airliner: "#1f5fa8", small_plane: "#c0392b", jet: "#7b858f", helicopter: "#d8a21a", ship: "#283442", warship: "#6e7a86",
     liner: "#16181c", steamer: "#c0392b", boat: "#2e6da4", lifeboat: "#f07a1a", submarine: "#2a3038", train: "#b8322a", car: "#2e6da4", truck: "#c0392b", rocket: "#eceae2" } as Record<string, string>)[v.type];
   switch (v.type) {
     case "airliner": return <Airliner c={c} lit={lit} />;
@@ -160,6 +179,7 @@ export const Vehicle: React.FC<{ v: VehicleSpec; t: number; lit: boolean }> = ({
     case "jet": return <Jet c={c} />;
     case "helicopter": return <Helicopter c={c} t={t} />;
     case "ship": return <Ship c={c} lit={lit} />;
+    case "warship": return <Warship c={c} lit={lit} />;
     case "liner": return <Liner lit={lit} />;
     case "steamer": return <Steamer c={c} lit={lit} />;
     case "boat": return <Boat c={c} />;
@@ -178,6 +198,7 @@ export const HULL: Record<string, { d: string; top: number; bottom: number }> = 
   liner: { d: "M -460 -50 L 470 -50 L 500 -70 Q 470 30 420 70 L -400 70 Q -460 40 -470 -40 Z", top: -50, bottom: 70 },
   steamer: { d: "M -430 -40 L 420 -40 L 450 -62 Q 430 30 380 70 L -380 70 Q -430 40 -440 -30 Z", top: -40, bottom: 70 },
   ship: { d: "M -420 -40 L 400 -40 L 460 -90 L 450 -40 Q 430 40 380 70 L -380 70 Q -420 30 -420 -40 Z", top: -40, bottom: 70 },
+  warship: { d: "M -440 -36 L 420 -36 L 470 -64 L 455 -36 Q 430 34 380 58 L -400 58 Q -440 24 -440 -36 Z", top: -36, bottom: 58 },
 };
 
 /** Frente del casco que tapa a quien va DENTRO (actor.in): borda y suelo (floor) donde se apoya, px a escala 1. */
@@ -189,12 +210,12 @@ export const RIDE: Record<string, { front: string; floor: number; color: string 
 };
 
 /** Largo aproximado (px a escala 1) para colocar humo y fuego en la cola. */
-export const VEHICLE_LEN: Record<string, number> = { airliner: 680, small_plane: 360, jet: 520, helicopter: 400, ship: 900, liner: 960, steamer: 880,
+export const VEHICLE_LEN: Record<string, number> = { airliner: 680, small_plane: 360, jet: 520, helicopter: 400, ship: 900, warship: 910, liner: 960, steamer: 880,
   boat: 270, lifeboat: 270, submarine: 780, train: 800, car: 270, truck: 430, rocket: 460, ...LEN2 };
 
 /** Punto local (px a escala 1) donde arde cada vehículo: motor, sala de máquinas… */
 export const FIRE_AT: Record<string, [number, number]> = { airliner: [15, 40], small_plane: [150, -10], jet: [-200, 0], helicopter: [0, -70],
-  ship: [-350, -170], liner: [0, -150], steamer: [8, -250], boat: [0, -30], lifeboat: [0, -20], submarine: [0, -40], train: [100, -60], car: [100, -60], truck: [130, -60], rocket: [0, 200], ...FIRE2 };
+  ship: [-350, -170], warship: [-90, -140], liner: [0, -150], steamer: [8, -250], boat: [0, -30], lifeboat: [0, -20], submarine: [0, -40], train: [100, -60], car: [100, -60], truck: [130, -60], rocket: [0, 200], ...FIRE2 };
 
 /** Humo: bocanadas que se alejan hacia atrás. */
 export const Smoke: React.FC<{ x: number; y: number; t: number; seed?: number; dark?: boolean; spread?: number }> = ({ x, y, t, seed = 1, dark = true, spread = 1 }) => (

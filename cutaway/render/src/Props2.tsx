@@ -14,7 +14,7 @@ export const PROPS2 = [
   "storage_tank", "lighthouse", "crane", "iceberg", "ice_floe", "drill_pipe",
   // objetos
   "bomb", "parachute", "console", "stretcher", "seat", "wheel", "suitcase", "campfire", "cactus", "palm", "jungle_tree", "fence",
-  "sandbags", "buoy", "anchor", "life_jacket", "radio", "oxygen_mask", "hazard_sign", "gas_cylinder", "cart", "dune", "rock_pillar", "seat_row", "candy_bag", "jerrycan", "hut", "moon", "earth", "co2_box", "cm_capsule",
+  "sandbags", "buoy", "anchor", "life_jacket", "radio", "oxygen_mask", "hazard_sign", "gas_cylinder", "cart", "dune", "rock_pillar", "seat_row", "candy_bag", "jerrycan", "hut", "moon", "earth", "co2_box", "cm_capsule", "shark", "torpedo",
 ] as const;
 
 export const Prop2: React.FC<{ type: string; c?: string; t: number; dx: number; dy: number; label?: string }> = ({ type, c, t, dx, dy, label }) => {
@@ -120,6 +120,20 @@ export const Prop2: React.FC<{ type: string; c?: string; t: number; dx: number; 
       <rect x={-30} y={-250} width={60} height={110} fill="#2a1a10" {...st} />
       <path d={`M -220 -260 L 0 -380 L 220 -260 Z`} fill={c ?? "#c9a24a"} {...st} />{[...Array(12)].map((_, i) => <line key={i} x1={-200 + i * 36} y1={-262} x2={-192 + i * 32 + Math.sin(t * 2 + i) * 2} y2={-250} stroke="#8a6a2a" strokeWidth={3} />)}
       <path d="M -60 -120 L -110 0 M -30 -120 L -80 0" stroke="#5a3a20" strokeWidth={6} /></g>;
+    // USS Indianapolis (10-12-2026): tiburón de perfil (cola que bate, mira a la derecha; facing con escala negativa) y torpedo con estela
+    case "shark": { const w = Math.sin(t * 7) * 14, bob = Math.sin(t * 2.2) * 4, col = c ?? "#6f7f8c";
+      return <g transform={`translate(0 ${bob})`}>
+        <g transform={`rotate(${w} -100 0)`}><path d="M -100 0 L -150 -46 L -130 0 L -150 42 Z" fill={col} {...st} /></g>
+        <path d="M -108 0 Q -60 -40 40 -28 Q 96 -20 124 2 Q 92 18 40 22 Q -40 30 -108 0 Z" fill={col} {...st} />
+        <path d="M -60 12 Q 0 26 90 14 Q 60 22 40 22 Q -30 28 -60 12 Z" fill="#dfe6ec" />
+        <path d="M -14 -30 L 8 -80 L 40 -27 Z" fill={col} {...st} /><path d="M 20 16 L -4 48 L 44 20 Z" fill={col} {...st} />
+        {[0, 8, 16].map((x) => <path key={x} d={`M ${58 + x} -12 Q ${54 + x} 0 ${58 + x} 10`} stroke="#3a4650" strokeWidth={3} fill="none" />)}
+        <circle cx={96} cy={-6} r={4} fill="#111" /><path d="M 100 8 Q 112 10 120 4" stroke="#3a4650" strokeWidth={3} fill="none" />
+      </g>; }
+    case "torpedo": return <g>
+        {Array.from({ length: 9 }, (_, i) => { const k = ((t * 3 + i / 9) % 1); return <circle key={i} cx={-70 - k * 260} cy={Math.sin(i * 2.3) * 8} r={4 + k * 10} fill="#e8f4fa" opacity={0.75 * (1 - k)} />; })}
+        <path d="M -64 -9 L 46 -9 Q 72 0 46 9 L -64 9 Z" fill={c ?? "#3a3f45"} {...st} /><rect x={-74} y={-14} width={10} height={28} rx={3} fill="#2a2e33" />
+        <path d="M 30 -9 L 30 9" stroke="#c9a227" strokeWidth={4} /></g>;
     case "moon": return <g><circle cx={0} cy={-200} r={200} fill={c ?? "#b8bcc4"} {...st} />{[[-60, -260, 38], [70, -150, 26], [-20, -110, 18], [60, -300, 22], [-110, -170, 16]].map(([x, y, r], i) => <circle key={i} cx={x} cy={y} r={r} fill="#8a9098" opacity={0.8} />)}
       <path d="M 60 -390 A 200 200 0 0 1 60 -10 A 230 230 0 0 0 60 -390 Z" fill="#000" opacity={0.25} /></g>;
     case "earth": return <g><circle cx={0} cy={-200} r={200} fill={c ?? "#2e6da4"} {...st} />

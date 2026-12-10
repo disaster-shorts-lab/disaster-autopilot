@@ -1,0 +1,2508 @@
+{
+ "episode_id": "2026-12-10-uss-indianapolis-01-en",
+ "title": "USS Indianapolis — 890 men, 4 days, sharks",
+ "style": "cutaway",
+ "part": 1,
+ "parts": 1,
+ "pillar": "sea",
+ "music": "tension_v2",
+ "captions": true,
+ "title_card": false,
+ "hook": {
+  "type": "ending_first",
+  "header": "890 MEN ADRIFT AT SEA",
+  "header_hi": "WITH SHARKS"
+ },
+ "experiment": "Mar en corte 2D con tiburones bajo la superficie + gancho fijo arriba desde el fotograma 0",
+ "protagonist": {
+  "name": "Charles McVay",
+  "goal": "keep his men alive until someone finds them"
+ },
+ "promise": {
+  "line": "Nobody even knows their ship has sunk.",
+  "payoff": "s13"
+ },
+ "characters": [
+  {
+   "id": "mcvay",
+   "label": "Capt. McVay",
+   "color": "#c9b48a",
+   "style": "stick",
+   "gear": "cap"
+  },
+  {
+   "id": "sailors",
+   "label": "Sailors",
+   "color": "#f2f2f2",
+   "style": "stick",
+   "gear": "sailor"
+  },
+  {
+   "id": "marks",
+   "label": "Adrian Marks",
+   "color": "#5a6a4a",
+   "style": "stick",
+   "gear": "helmet"
+  },
+  {
+   "id": "officer",
+   "label": "Navy officers",
+   "color": "#2a3a5a",
+   "style": "stick",
+   "gear": "cap"
+  }
+ ],
+ "sources": [
+  {
+   "id": "wiki",
+   "title": "USS Indianapolis (CA-35) — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/USS_Indianapolis_(CA-35)"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "text": "USS Indianapolis was sunk on 30 July 1945.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c2",
+   "text": "The ship had delivered the non-nuclear parts of the 'Little Boy' atomic bomb and its uranium to Tinian on 26 July 1945.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c3",
+   "text": "At 00:15 on 30 July 1945 the Japanese submarine I-58 hit her with two torpedoes; she rolled over and sank about 12 minutes after the attack.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c4",
+   "text": "Of the 1,195 men aboard, about 300 went down with the ship and the remaining 890 were set adrift.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c5",
+   "text": "There were few lifeboats and many men had no life jackets.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c6",
+   "text": "The men in the water died of exposure, dehydration, saltwater poisoning and shark attacks.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c7",
+   "text": "Hundreds of sailors (890) were adrift in the open sea while sharks attacked them.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c8",
+   "text": "Captain Charles B. McVay III was in the water with his crew and survived the sinking.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c9",
+   "text": "The Navy did not learn of the sinking until survivors were spotted; she was due at Leyte on 31 July but no one reported her overdue.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c10",
+   "text": "On 2 August 1945 at 11:25, about three and a half days after the sinking, Lt. Wilbur Gwinn's PV-1 patrol plane spotted the men adrift.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c11",
+   "text": "Lt. Cmdr. Robert Adrian Marks landed his PBY seaplane in twelve-foot swells, against standing orders, and picked up 56 survivors.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c12",
+   "text": "Of the 890 men who went into the water, 316 survived.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c13",
+   "text": "In November 1945 McVay was court-martialed and convicted of hazarding his ship by failing to zigzag; in 2000 Congress declared him exonerated, after research begun by sixth-grader Hunter Scott.",
+   "source_ids": [
+    "wiki"
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "narration": "Sharks circle hundreds of sailors in the open sea.",
+   "claim_ids": [
+    "c6",
+    "c7"
+   ],
+   "pace": "fast",
+   "visual": {
+    "kind": "world",
+    "sky": "day",
+    "water": {
+     "y": 0.5
+    },
+    "fx": [
+     {
+      "type": "waves"
+     }
+    ],
+    "actors": [
+     {
+      "character": "sailors",
+      "pose": "tread",
+      "at": [
+       0.22,
+       0.512
+      ],
+      "scale": 0.5,
+      "snap": false,
+      "mood": "fear"
+     },
+     {
+      "character": "sailors",
+      "pose": "tread",
+      "at": [
+       0.3,
+       0.512
+      ],
+      "scale": 0.5,
+      "snap": false,
+      "mood": "fear"
+     },
+     {
+      "character": "sailors",
+      "pose": "tread",
+      "at": [
+       0.4,
+       0.512
+      ],
+      "scale": 0.5,
+      "snap": false,
+      "mood": "fear"
+     },
+     {
+      "character": "sailors",
+      "pose": "tread",
+      "at": [
+       0.5,
+       0.512
+      ],
+      "scale": 0.5,
+      "snap": false,
+      "mood": "fear"
+     },
+     {
+      "character": "sailors",
+      "pose": "tread",
+      "at": [
+       0.58,
+       0.512
+      ],
+      "scale": 0.5,
+      "snap": false,
+      "mood": "fear"
+     },
+     {
+      "character": "sailors",
+      "pose": "tread",
+      "at": [
+       0.68,
+       0.512
+      ],
+      "scale": 0.5,
+      "snap": false,
+      "mood": "fear"
+     },
+     {
+      "character": "sailors",
+      "pose": "tread",
+      "at": [
+       0.78,
+       0.512
+      ],
+      "scale": 0.5,
+      "snap": false,
+      "mood": "fear"
+     }
+    ],
+    "props": [
+     {
+      "type": "shark",
+      "at": [
+       0.1,
+       0.6
+      ],
+      "scale": 0.7,
+      "snap": false,
+      "anim": {
+       "start": 0.0,
+       "end": 5.0,
+       "dx": 0.5,
+       "ease": "linear"
+      }
+     },
+     {
+      "type": "shark",
+      "at": [
+       0.55,
+       0.66
+      ],
+      "scale": 0.8,
+      "snap": false,
+      "anim": {
+       "start": 0.0,
+       "end": 5.0,
+       "dx": 0.35,
+       "ease": "linear"
+      }
+     },
+     {
+      "type": "shark",
+      "at": [
+       0.3,
+       0.72
+      ],
+      "scale": 0.6,
+      "snap": false,
+      "anim": {
+       "start": 0.4,
+       "end": 5.4,
+       "dx": 0.45,
+       "ease": "linear"
+      }
+     }
+    ],
+    "callouts": [
+     {
+      "text": "SHARKS",
+      "at": [
+       0.45,
+       0.64
+      ],
+      "side": "down",
+      "color": "#ff3b30",
+      "start": 0.6
+     }
+    ],
+    "sounds": [
+     {
+      "type": "underwater",
+      "start": 0
+     }
+    ],
+    "camera": {
+     "auto": false,
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 0.4,
+       "y": 0.56,
+       "zoom": 2.2
+      },
+      {
+       "t": 1.18,
+       "x": 0.38,
+       "y": 0.56,
+       "zoom": 2.42
+      },
+      {
+       "t": 1.4,
+       "x": 0.6,
+       "y": 0.44,
+       "zoom": 2.4
+      },
+      {
+       "t": 2.58,
+       "x": 0.62,
+       "y": 0.44,
+       "zoom": 2.64
+      },
+      {
+       "t": 2.8,
+       "x": 0.35,
+       "y": 0.66,
+       "zoom": 2.0
+      },
+      {
+       "t": 3.98,
+       "x": 0.33,
+       "y": 0.66,
+       "zoom": 2.2
+      },
+      {
+       "t": 4.2,
+       "x": 0.5,
+       "y": 0.46,
+       "zoom": 1.6
+      },
+      {
+       "t": 5.38,
+       "x": 0.52,
+       "y": 0.46,
+       "zoom": 1.76
+      },
+      {
+       "t": 5.6,
+       "x": 0.4,
+       "y": 0.56,
+       "zoom": 2.2
+      },
+      {
+       "t": 6.78,
+       "x": 0.38,
+       "y": 0.56,
+       "zoom": 2.42
+      },
+      {
+       "t": 7.0,
+       "x": 0.6,
+       "y": 0.44,
+       "zoom": 2.4
+      },
+      {
+       "t": 8.18,
+       "x": 0.62,
+       "y": 0.44,
+       "zoom": 2.64
+      },
+      {
+       "t": 8.4,
+       "x": 0.35,
+       "y": 0.66,
+       "zoom": 2.0
+      },
+      {
+       "t": 9.58,
+       "x": 0.33,
+       "y": 0.66,
+       "zoom": 2.2
+      }
+     ]
+    }
+   },
+   "id": "s1"
+  },
+  {
+   "narration": "Captain Charles McVay is in the water with his men. Nobody even knows their ship has sunk.",
+   "claim_ids": [
+    "c8",
+    "c9"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "day",
+    "water": {
+     "y": 0.5
+    },
+    "fx": [
+     {
+      "type": "waves"
+     }
+    ],
+    "actors": [
+     {
+      "character": "mcvay",
+      "pose": "tread",
+      "at": [
+       0.5,
+       0.512
+      ],
+      "scale": 0.6,
+      "snap": false,
+      "emote": [
+       {
+        "type": "fear",
+        "at": 0.4,
+        "dur": 1.8
+       }
+      ]
+     },
+     {
+      "character": "sailors",
+      "pose": "tread",
+      "at": [
+       0.34,
+       0.512
+      ],
+      "scale": 0.5,
+      "snap": false
+     },
+     {
+      "character": "sailors",
+      "pose": "tread",
+      "at": [
+       0.64,
+       0.512
+      ],
+      "scale": 0.5,
+      "snap": false
+     },
+     {
+      "character": "sailors",
+      "pose": "tread",
+      "at": [
+       0.72,
+       0.512
+      ],
+      "scale": 0.5,
+      "snap": false
+     }
+    ],
+    "props": [
+     {
+      "type": "life_jacket",
+      "at": [
+       0.42,
+       0.5
+      ],
+      "scale": 0.4,
+      "snap": false
+     },
+     {
+      "type": "shark",
+      "at": [
+       0.2,
+       0.64
+      ],
+      "scale": 0.7,
+      "snap": false,
+      "anim": {
+       "start": 1.0,
+       "end": 6.0,
+       "dx": 0.4,
+       "ease": "linear"
+      }
+     }
+    ],
+    "callouts": [
+     {
+      "text": "CAPT. McVAY",
+      "target": "actor:0",
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 0.3
+     },
+     {
+      "text": "NO ONE KNOWS",
+      "at": [
+       0.5,
+       0.45
+      ],
+      "side": "up",
+      "color": "#ff3b30",
+      "start": 3.2
+     }
+    ],
+    "camera": {
+     "auto": false,
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 0.5,
+       "y": 0.46,
+       "zoom": 3.0
+      },
+      {
+       "t": 1.18,
+       "x": 0.48,
+       "y": 0.46,
+       "zoom": 3.3
+      },
+      {
+       "t": 1.4,
+       "x": 0.3,
+       "y": 0.64,
+       "zoom": 2.2
+      },
+      {
+       "t": 2.58,
+       "x": 0.32,
+       "y": 0.64,
+       "zoom": 2.42
+      },
+      {
+       "t": 2.8,
+       "x": 0.66,
+       "y": 0.42,
+       "zoom": 2.0
+      },
+      {
+       "t": 3.98,
+       "x": 0.64,
+       "y": 0.42,
+       "zoom": 2.2
+      },
+      {
+       "t": 4.2,
+       "x": 0.5,
+       "y": 0.48,
+       "zoom": 1.6
+      },
+      {
+       "t": 5.38,
+       "x": 0.52,
+       "y": 0.48,
+       "zoom": 1.76
+      },
+      {
+       "t": 5.6,
+       "x": 0.5,
+       "y": 0.46,
+       "zoom": 3.0
+      },
+      {
+       "t": 6.78,
+       "x": 0.48,
+       "y": 0.46,
+       "zoom": 3.3
+      },
+      {
+       "t": 7.0,
+       "x": 0.3,
+       "y": 0.64,
+       "zoom": 2.2
+      },
+      {
+       "t": 8.18,
+       "x": 0.32,
+       "y": 0.64,
+       "zoom": 2.42
+      },
+      {
+       "t": 8.4,
+       "x": 0.66,
+       "y": 0.42,
+       "zoom": 2.0
+      },
+      {
+       "t": 9.58,
+       "x": 0.64,
+       "y": 0.42,
+       "zoom": 2.2
+      }
+     ]
+    }
+   },
+   "id": "s2"
+  },
+  {
+   "narration": "July thirtieth, nineteen forty-five. The USS Indianapolis has just delivered parts of the atomic bomb.",
+   "claim_ids": [
+    "c1",
+    "c2"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "dusk",
+    "water": {
+     "y": 0.5
+    },
+    "fx": [
+     {
+      "type": "waves"
+     }
+    ],
+    "vehicles": [
+     {
+      "type": "warship",
+      "x": [
+       0.35,
+       0.6
+      ],
+      "y": 0.496,
+      "scale": 0.9,
+      "color": "#6e7a86",
+      "smoke": true,
+      "ease": "linear"
+     }
+    ],
+    "callouts": [
+     {
+      "text": "USS INDIANAPOLIS",
+      "target": "vehicle:0",
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 0.3
+     },
+     {
+      "text": "ATOMIC BOMB PARTS",
+      "target": "vehicle:0",
+      "offset": [
+       0.12,
+       0.08
+      ],
+      "side": "down",
+      "color": "#ff3b30",
+      "start": 3.4
+     }
+    ],
+    "sounds": [
+     {
+      "type": "ship_engine",
+      "start": 0
+     }
+    ],
+    "transition": "zoom",
+    "camera": {
+     "auto": false,
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 0.4,
+       "y": 0.44,
+       "zoom": 1.3
+      },
+      {
+       "t": 1.18,
+       "x": 0.38,
+       "y": 0.44,
+       "zoom": 1.43
+      },
+      {
+       "t": 1.4,
+       "x": 0.5,
+       "y": 0.62,
+       "zoom": 2.4
+      },
+      {
+       "t": 2.58,
+       "x": 0.52,
+       "y": 0.62,
+       "zoom": 2.64
+      },
+      {
+       "t": 2.8,
+       "x": 0.62,
+       "y": 0.42,
+       "zoom": 2.2
+      },
+      {
+       "t": 3.98,
+       "x": 0.6,
+       "y": 0.42,
+       "zoom": 2.42
+      },
+      {
+       "t": 4.2,
+       "x": 0.5,
+       "y": 0.5,
+       "zoom": 1.4
+      },
+      {
+       "t": 5.38,
+       "x": 0.52,
+       "y": 0.5,
+       "zoom": 1.54
+      },
+      {
+       "t": 5.6,
+       "x": 0.4,
+       "y": 0.44,
+       "zoom": 1.3
+      },
+      {
+       "t": 6.78,
+       "x": 0.38,
+       "y": 0.44,
+       "zoom": 1.43
+      },
+      {
+       "t": 7.0,
+       "x": 0.5,
+       "y": 0.62,
+       "zoom": 2.4
+      },
+      {
+       "t": 8.18,
+       "x": 0.52,
+       "y": 0.62,
+       "zoom": 2.64
+      },
+      {
+       "t": 8.4,
+       "x": 0.62,
+       "y": 0.42,
+       "zoom": 2.2
+      },
+      {
+       "t": 9.58,
+       "x": 0.6,
+       "y": 0.42,
+       "zoom": 2.42
+      }
+     ]
+    }
+   },
+   "id": "s3"
+  },
+  {
+   "narration": "Just after midnight, a Japanese submarine fires. Two torpedoes hit.",
+   "claim_ids": [
+    "c3"
+   ],
+   "pace": "fast",
+   "visual": {
+    "kind": "world",
+    "sky": "night",
+    "water": {
+     "y": 0.5
+    },
+    "fx": [
+     {
+      "type": "waves"
+     },
+     {
+      "type": "explosion",
+      "at": [
+       0.62,
+       0.52
+      ],
+      "start": 2.6
+     },
+     {
+      "type": "explosion",
+      "at": [
+       0.76,
+       0.52
+      ],
+      "start": 3.0
+     },
+     {
+      "type": "shake",
+      "start": 2.6,
+      "end": 3.6
+     }
+    ],
+    "vehicles": [
+     {
+      "type": "warship",
+      "x": 0.68,
+      "y": 0.496,
+      "scale": 0.9,
+      "color": "#6e7a86",
+      "lights": true
+     },
+     {
+      "type": "submarine",
+      "x": 0.12,
+      "y": 0.66,
+      "scale": 0.5,
+      "facing": "right"
+     }
+    ],
+    "props": [
+     {
+      "type": "torpedo",
+      "at": [
+       0.2,
+       0.62
+      ],
+      "scale": 0.6,
+      "snap": false,
+      "anim": {
+       "start": 0.6,
+       "end": 2.6,
+       "dx": 0.42,
+       "dy": -0.08,
+       "ease": "in"
+      }
+     },
+     {
+      "type": "torpedo",
+      "at": [
+       0.2,
+       0.64
+      ],
+      "scale": 0.6,
+      "snap": false,
+      "anim": {
+       "start": 1.0,
+       "end": 3.0,
+       "dx": 0.56,
+       "dy": -0.1,
+       "ease": "in"
+      }
+     }
+    ],
+    "callouts": [
+     {
+      "text": "12:15 AM",
+      "at": [
+       0.5,
+       0.34
+      ],
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 0.1
+     },
+     {
+      "text": "2 TORPEDOES",
+      "at": [
+       0.4,
+       0.6
+      ],
+      "side": "down",
+      "color": "#ff3b30",
+      "start": 1.2
+     }
+    ],
+    "sounds": [
+     {
+      "type": "sonar",
+      "start": 0.2
+     },
+     {
+      "type": "explosion",
+      "start": 2.6
+     }
+    ],
+    "camera": {
+     "auto": false,
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 0.22,
+       "y": 0.64,
+       "zoom": 2.0
+      },
+      {
+       "t": 1.18,
+       "x": 0.2,
+       "y": 0.64,
+       "zoom": 2.2
+      },
+      {
+       "t": 1.4,
+       "x": 0.66,
+       "y": 0.44,
+       "zoom": 2.2
+      },
+      {
+       "t": 2.58,
+       "x": 0.68,
+       "y": 0.44,
+       "zoom": 2.42
+      },
+      {
+       "t": 2.8,
+       "x": 0.4,
+       "y": 0.62,
+       "zoom": 1.6
+      },
+      {
+       "t": 3.98,
+       "x": 0.38,
+       "y": 0.62,
+       "zoom": 1.76
+      },
+      {
+       "t": 4.2,
+       "x": 0.7,
+       "y": 0.52,
+       "zoom": 2.0
+      },
+      {
+       "t": 5.38,
+       "x": 0.72,
+       "y": 0.52,
+       "zoom": 2.2
+      },
+      {
+       "t": 5.6,
+       "x": 0.22,
+       "y": 0.64,
+       "zoom": 2.0
+      },
+      {
+       "t": 6.78,
+       "x": 0.2,
+       "y": 0.64,
+       "zoom": 2.2
+      },
+      {
+       "t": 7.0,
+       "x": 0.66,
+       "y": 0.44,
+       "zoom": 2.2
+      },
+      {
+       "t": 8.18,
+       "x": 0.68,
+       "y": 0.44,
+       "zoom": 2.42
+      },
+      {
+       "t": 8.4,
+       "x": 0.4,
+       "y": 0.62,
+       "zoom": 1.6
+      },
+      {
+       "t": 9.58,
+       "x": 0.38,
+       "y": 0.62,
+       "zoom": 1.76
+      }
+     ]
+    }
+   },
+   "id": "s4"
+  },
+  {
+   "narration": "The ship rolls over and sinks in twelve minutes.",
+   "claim_ids": [
+    "c3"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "night",
+    "water": {
+     "y": 0.5
+    },
+    "fx": [
+     {
+      "type": "waves"
+     },
+     {
+      "type": "splash",
+      "at": [
+       0.42,
+       0.5
+      ],
+      "start": 1.2
+     },
+     {
+      "type": "bubbles",
+      "at": [
+       0.6,
+       0.56
+      ]
+     }
+    ],
+    "vehicles": [
+     {
+      "type": "warship",
+      "x": 0.55,
+      "y": [
+       0.496,
+       0.54
+      ],
+      "tilt": [
+       8,
+       40
+      ],
+      "scale": 0.9,
+      "color": "#6e7a86",
+      "fire": true,
+      "flood": {
+       "from": 0.2,
+       "to": 0.5,
+       "start": 0.0,
+       "end": 3.0,
+       "level": [
+        0.4,
+        0.95
+       ],
+       "bulkheads": 5
+      }
+     }
+    ],
+    "actors": [
+     {
+      "character": "sailors",
+      "pose": "fall",
+      "at": [
+       0.4,
+       0.44
+      ],
+      "scale": 0.45,
+      "snap": false
+     },
+     {
+      "character": "sailors",
+      "pose": "fall",
+      "at": [
+       0.62,
+       0.44
+      ],
+      "scale": 0.45,
+      "snap": false
+     }
+    ],
+    "callouts": [
+     {
+      "text": "12 MINUTES",
+      "at": [
+       0.55,
+       0.34
+      ],
+      "side": "up",
+      "color": "#ff3b30",
+      "start": 0.4
+     }
+    ],
+    "sounds": [
+     {
+      "type": "metal_creak",
+      "start": 0.2
+     },
+     {
+      "type": "rushing_water",
+      "start": 1.0
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.55,
+      "y": 0.5,
+      "zoom": 1.3
+     },
+     "to": {
+      "x": 0.48,
+      "y": 0.52,
+      "zoom": 2.2
+     },
+     "shot": 1.4
+    }
+   },
+   "id": "s5"
+  },
+  {
+   "narration": "About three hundred men go down with her. Eight hundred ninety are left adrift.",
+   "claim_ids": [
+    "c4"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "night",
+    "water": {
+     "y": 0.5
+    },
+    "fx": [
+     {
+      "type": "waves"
+     },
+     {
+      "type": "bubbles",
+      "at": [
+       0.5,
+       0.7
+      ]
+     },
+     {
+      "type": "underwater",
+      "intensity": 0.4
+     }
+    ],
+    "vehicles": [
+     {
+      "type": "warship",
+      "x": 0.5,
+      "y": [
+       0.6,
+       0.9
+      ],
+      "tilt": [
+       40,
+       60
+      ],
+      "scale": 0.8,
+      "color": "#6e7a86"
+     }
+    ],
+    "actors": [
+     {
+      "character": "sailors",
+      "pose": "tread",
+      "at": [
+       0.14,
+       0.512
+      ],
+      "scale": 0.5,
+      "snap": false
+     },
+     {
+      "character": "sailors",
+      "pose": "tread",
+      "at": [
+       0.24,
+       0.512
+      ],
+      "scale": 0.5,
+      "snap": false
+     },
+     {
+      "character": "sailors",
+      "pose": "tread",
+      "at": [
+       0.36,
+       0.512
+      ],
+      "scale": 0.5,
+      "snap": false
+     },
+     {
+      "character": "sailors",
+      "pose": "tread",
+      "at": [
+       0.64,
+       0.512
+      ],
+      "scale": 0.5,
+      "snap": false
+     },
+     {
+      "character": "sailors",
+      "pose": "tread",
+      "at": [
+       0.76,
+       0.512
+      ],
+      "scale": 0.5,
+      "snap": false
+     },
+     {
+      "character": "sailors",
+      "pose": "tread",
+      "at": [
+       0.86,
+       0.512
+      ],
+      "scale": 0.5,
+      "snap": false
+     }
+    ],
+    "callouts": [
+     {
+      "text": "~300 LOST",
+      "at": [
+       0.5,
+       0.72
+      ],
+      "side": "down",
+      "color": "#ff3b30",
+      "start": 0.3
+     },
+     {
+      "text": "890 ADRIFT",
+      "at": [
+       0.5,
+       0.42
+      ],
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 2.6
+     }
+    ],
+    "camera": {
+     "auto": false,
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 0.5,
+       "y": 0.72,
+       "zoom": 2.0
+      },
+      {
+       "t": 1.18,
+       "x": 0.48,
+       "y": 0.72,
+       "zoom": 2.2
+      },
+      {
+       "t": 1.4,
+       "x": 0.3,
+       "y": 0.44,
+       "zoom": 2.2
+      },
+      {
+       "t": 2.58,
+       "x": 0.32,
+       "y": 0.44,
+       "zoom": 2.42
+      },
+      {
+       "t": 2.8,
+       "x": 0.5,
+       "y": 0.66,
+       "zoom": 1.4
+      },
+      {
+       "t": 3.98,
+       "x": 0.48,
+       "y": 0.66,
+       "zoom": 1.54
+      },
+      {
+       "t": 4.2,
+       "x": 0.75,
+       "y": 0.44,
+       "zoom": 2.4
+      },
+      {
+       "t": 5.38,
+       "x": 0.77,
+       "y": 0.44,
+       "zoom": 2.64
+      },
+      {
+       "t": 5.6,
+       "x": 0.5,
+       "y": 0.72,
+       "zoom": 2.0
+      },
+      {
+       "t": 6.78,
+       "x": 0.48,
+       "y": 0.72,
+       "zoom": 2.2
+      },
+      {
+       "t": 7.0,
+       "x": 0.3,
+       "y": 0.44,
+       "zoom": 2.2
+      },
+      {
+       "t": 8.18,
+       "x": 0.32,
+       "y": 0.44,
+       "zoom": 2.42
+      },
+      {
+       "t": 8.4,
+       "x": 0.5,
+       "y": 0.66,
+       "zoom": 1.4
+      },
+      {
+       "t": 9.58,
+       "x": 0.48,
+       "y": 0.66,
+       "zoom": 1.54
+      }
+     ]
+    }
+   },
+   "id": "s6"
+  },
+  {
+   "narration": "There are few lifeboats. Many have no life jackets.",
+   "claim_ids": [
+    "c5"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "day",
+    "water": {
+     "y": 0.5
+    },
+    "fx": [
+     {
+      "type": "waves"
+     }
+    ],
+    "vehicles": [
+     {
+      "type": "raft",
+      "x": 0.56,
+      "y": 0.5,
+      "scale": 0.5,
+      "bob": true
+     }
+    ],
+    "actors": [
+     {
+      "character": "sailors",
+      "pose": "tread",
+      "at": [
+       0.2,
+       0.512
+      ],
+      "scale": 0.5,
+      "snap": false,
+      "mood": "pain"
+     },
+     {
+      "character": "sailors",
+      "pose": "tread",
+      "at": [
+       0.3,
+       0.512
+      ],
+      "scale": 0.5,
+      "snap": false,
+      "mood": "pain"
+     },
+     {
+      "character": "sailors",
+      "pose": "tread",
+      "at": [
+       0.42,
+       0.512
+      ],
+      "scale": 0.5,
+      "snap": false,
+      "mood": "pain"
+     },
+     {
+      "character": "sailors",
+      "pose": "sit",
+      "in": 0,
+      "seat": 0,
+      "crowd": 3,
+      "spread": 0.02,
+      "scale": 0.4
+     }
+    ],
+    "props": [
+     {
+      "type": "life_jacket",
+      "at": [
+       0.3,
+       0.5
+      ],
+      "scale": 0.4,
+      "snap": false
+     }
+    ],
+    "callouts": [
+     {
+      "text": "FEW LIFEBOATS",
+      "target": "vehicle:0",
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 0.3
+     },
+     {
+      "text": "NO LIFE JACKET",
+      "target": "actor:0",
+      "side": "up",
+      "color": "#ff3b30",
+      "start": 2.0
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.56,
+      "y": 0.5,
+      "zoom": 2.2
+     },
+     "to": {
+      "x": 0.32,
+      "y": 0.5,
+      "zoom": 2.4
+     },
+     "shot": 1.4
+    }
+   },
+   "id": "s7"
+  },
+  {
+   "narration": "Some drink seawater, and it kills them.",
+   "claim_ids": [
+    "c6"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "day",
+    "water": {
+     "y": 0.5
+    },
+    "fx": [
+     {
+      "type": "waves"
+     },
+     {
+      "type": "heat",
+      "intensity": 0.5
+     }
+    ],
+    "actors": [
+     {
+      "character": "sailors",
+      "pose": "tread",
+      "at": [
+       0.44,
+       0.512
+      ],
+      "scale": 0.5,
+      "snap": false,
+      "mood": "pain"
+     },
+     {
+      "character": "sailors",
+      "pose": "tread",
+      "at": [
+       0.58,
+       0.512
+      ],
+      "scale": 0.5,
+      "snap": false,
+      "mood": "shock"
+     }
+    ],
+    "callouts": [
+     {
+      "text": "SALTWATER POISONING",
+      "at": [
+       0.5,
+       0.47
+      ],
+      "side": "up",
+      "color": "#ff3b30",
+      "start": 0.4
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.44,
+      "y": 0.5,
+      "zoom": 3.6
+     },
+     "to": {
+      "x": 0.58,
+      "y": 0.5,
+      "zoom": 3.0
+     },
+     "shot": 1.4
+    }
+   },
+   "id": "s8"
+  },
+  {
+   "narration": "And the sharks keep coming.",
+   "claim_ids": [
+    "c6"
+   ],
+   "pace": "fast",
+   "visual": {
+    "kind": "world",
+    "sky": "day",
+    "water": {
+     "y": 0.5
+    },
+    "fx": [
+     {
+      "type": "waves"
+     },
+     {
+      "type": "underwater",
+      "intensity": 0.5
+     },
+     {
+      "type": "splash",
+      "at": [
+       0.46,
+       0.5
+      ],
+      "start": 1.2
+     }
+    ],
+    "actors": [
+     {
+      "character": "sailors",
+      "pose": "tread",
+      "at": [
+       0.3,
+       0.512
+      ],
+      "scale": 0.5,
+      "snap": false,
+      "mood": "fear"
+     },
+     {
+      "character": "sailors",
+      "pose": "tread",
+      "at": [
+       0.46,
+       0.512
+      ],
+      "scale": 0.5,
+      "snap": false,
+      "mood": "fear"
+     },
+     {
+      "character": "sailors",
+      "pose": "tread",
+      "at": [
+       0.62,
+       0.512
+      ],
+      "scale": 0.5,
+      "snap": false,
+      "mood": "fear"
+     }
+    ],
+    "props": [
+     {
+      "type": "shark",
+      "at": [
+       0.05,
+       0.6
+      ],
+      "scale": 0.9,
+      "snap": false,
+      "anim": {
+       "start": 0.0,
+       "end": 5.0,
+       "dx": 0.55,
+       "ease": "linear"
+      }
+     },
+     {
+      "type": "shark",
+      "at": [
+       0.7,
+       0.7
+      ],
+      "scale": 0.7,
+      "snap": false,
+      "anim": {
+       "start": 0.0,
+       "end": 5.0,
+       "dx": 0.2,
+       "ease": "linear"
+      }
+     },
+     {
+      "type": "shark",
+      "at": [
+       0.3,
+       0.76
+      ],
+      "scale": 0.6,
+      "snap": false,
+      "anim": {
+       "start": 0.3,
+       "end": 5.3,
+       "dx": 0.4,
+       "ease": "linear"
+      }
+     },
+     {
+      "type": "shark",
+      "at": [
+       0.5,
+       0.58
+      ],
+      "scale": 0.6,
+      "snap": false,
+      "anim": {
+       "start": 0.6,
+       "end": 5.6,
+       "dx": 0.3,
+       "ease": "linear"
+      }
+     }
+    ],
+    "sounds": [
+     {
+      "type": "underwater",
+      "start": 0
+     }
+    ],
+    "camera": {
+     "auto": false,
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 0.4,
+       "y": 0.68,
+       "zoom": 2.0
+      },
+      {
+       "t": 1.18,
+       "x": 0.38,
+       "y": 0.68,
+       "zoom": 2.2
+      },
+      {
+       "t": 1.4,
+       "x": 0.46,
+       "y": 0.44,
+       "zoom": 2.6
+      },
+      {
+       "t": 2.58,
+       "x": 0.48,
+       "y": 0.44,
+       "zoom": 2.86
+      },
+      {
+       "t": 2.8,
+       "x": 0.6,
+       "y": 0.7,
+       "zoom": 1.6
+      },
+      {
+       "t": 3.98,
+       "x": 0.58,
+       "y": 0.7,
+       "zoom": 1.76
+      },
+      {
+       "t": 4.2,
+       "x": 0.3,
+       "y": 0.46,
+       "zoom": 2.2
+      },
+      {
+       "t": 5.38,
+       "x": 0.32,
+       "y": 0.46,
+       "zoom": 2.42
+      },
+      {
+       "t": 5.6,
+       "x": 0.4,
+       "y": 0.68,
+       "zoom": 2.0
+      },
+      {
+       "t": 6.78,
+       "x": 0.38,
+       "y": 0.68,
+       "zoom": 2.2
+      },
+      {
+       "t": 7.0,
+       "x": 0.46,
+       "y": 0.44,
+       "zoom": 2.6
+      },
+      {
+       "t": 8.18,
+       "x": 0.48,
+       "y": 0.44,
+       "zoom": 2.86
+      },
+      {
+       "t": 8.4,
+       "x": 0.6,
+       "y": 0.7,
+       "zoom": 1.6
+      },
+      {
+       "t": 9.58,
+       "x": 0.58,
+       "y": 0.7,
+       "zoom": 1.76
+      }
+     ]
+    }
+   },
+   "id": "s9"
+  },
+  {
+   "narration": "The Navy never reports the ship overdue.",
+   "claim_ids": [
+    "c9"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "day",
+    "water": {
+     "y": 0.62
+    },
+    "ground": {
+     "y": 0.62,
+     "material": "concrete",
+     "x": [
+      0.0,
+      0.45
+     ]
+    },
+    "props": [
+     {
+      "type": "crane",
+      "at": [
+       0.12,
+       0.62
+      ],
+      "scale": 0.8
+     },
+     {
+      "type": "control_tower",
+      "at": [
+       0.3,
+       0.62
+      ],
+      "scale": 0.7
+     },
+     {
+      "type": "buoy",
+      "at": [
+       0.7,
+       0.62
+      ],
+      "snap": false
+     }
+    ],
+    "actors": [
+     {
+      "character": "officer",
+      "pose": "look",
+      "at": [
+       0.38,
+       0.62
+      ],
+      "scale": 0.7,
+      "facing": "right",
+      "emote": [
+       {
+        "type": "question",
+        "at": 0.6,
+        "dur": 1.8
+       }
+      ]
+     }
+    ],
+    "callouts": [
+     {
+      "text": "DUE JULY 31",
+      "at": [
+       0.7,
+       0.5
+      ],
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 0.3
+     },
+     {
+      "text": "NO ALARM",
+      "at": [
+       0.4,
+       0.46
+      ],
+      "side": "up",
+      "color": "#ff3b30",
+      "start": 1.6
+     }
+    ],
+    "fx": [
+     {
+      "type": "waves"
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.38,
+      "y": 0.56,
+      "zoom": 2.4
+     },
+     "to": {
+      "x": 0.62,
+      "y": 0.56,
+      "zoom": 1.6
+     },
+     "shot": 1.4
+    }
+   },
+   "id": "s10"
+  },
+  {
+   "narration": "After three and a half days, a patrol plane spots them.",
+   "claim_ids": [
+    "c10"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "day",
+    "water": {
+     "y": 0.5
+    },
+    "fx": [
+     {
+      "type": "waves"
+     }
+    ],
+    "vehicles": [
+     {
+      "type": "small_plane",
+      "x": [
+       0.0,
+       0.9
+      ],
+      "y": 0.3,
+      "scale": 0.5,
+      "color": "#4a5a6a",
+      "facing": "right",
+      "ease": "linear"
+     }
+    ],
+    "actors": [
+     {
+      "character": "sailors",
+      "pose": "wave",
+      "at": [
+       0.3,
+       0.512
+      ],
+      "scale": 0.5,
+      "snap": false
+     },
+     {
+      "character": "sailors",
+      "pose": "wave",
+      "at": [
+       0.45,
+       0.512
+      ],
+      "scale": 0.5,
+      "snap": false
+     },
+     {
+      "character": "sailors",
+      "pose": "wave",
+      "at": [
+       0.6,
+       0.512
+      ],
+      "scale": 0.5,
+      "snap": false
+     }
+    ],
+    "callouts": [
+     {
+      "text": "AUG 2, 11:25 AM",
+      "at": [
+       0.5,
+       0.22
+      ],
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 0.2
+     },
+     {
+      "text": "SPOTTED!",
+      "target": "actor:1",
+      "side": "up",
+      "color": "#2fd06a",
+      "start": 2.0
+     }
+    ],
+    "sounds": [
+     {
+      "type": "flyby",
+      "start": 0.4
+     }
+    ],
+    "camera": {
+     "auto": false,
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 0.35,
+       "y": 0.3,
+       "zoom": 1.6
+      },
+      {
+       "t": 1.18,
+       "x": 0.33,
+       "y": 0.3,
+       "zoom": 1.76
+      },
+      {
+       "t": 1.4,
+       "x": 0.45,
+       "y": 0.52,
+       "zoom": 2.4
+      },
+      {
+       "t": 2.58,
+       "x": 0.47,
+       "y": 0.52,
+       "zoom": 2.64
+      },
+      {
+       "t": 2.8,
+       "x": 0.6,
+       "y": 0.32,
+       "zoom": 1.8
+      },
+      {
+       "t": 3.98,
+       "x": 0.58,
+       "y": 0.32,
+       "zoom": 1.98
+      },
+      {
+       "t": 4.2,
+       "x": 0.45,
+       "y": 0.64,
+       "zoom": 2.0
+      },
+      {
+       "t": 5.38,
+       "x": 0.47,
+       "y": 0.64,
+       "zoom": 2.2
+      },
+      {
+       "t": 5.6,
+       "x": 0.35,
+       "y": 0.3,
+       "zoom": 1.6
+      },
+      {
+       "t": 6.78,
+       "x": 0.33,
+       "y": 0.3,
+       "zoom": 1.76
+      },
+      {
+       "t": 7.0,
+       "x": 0.45,
+       "y": 0.52,
+       "zoom": 2.4
+      },
+      {
+       "t": 8.18,
+       "x": 0.47,
+       "y": 0.52,
+       "zoom": 2.64
+      },
+      {
+       "t": 8.4,
+       "x": 0.6,
+       "y": 0.32,
+       "zoom": 1.8
+      },
+      {
+       "t": 9.58,
+       "x": 0.58,
+       "y": 0.32,
+       "zoom": 1.98
+      }
+     ]
+    }
+   },
+   "id": "s11"
+  },
+  {
+   "narration": "Pilot Adrian Marks lands his seaplane in twelve-foot waves, against orders. He pulls fifty-six men aboard.",
+   "claim_ids": [
+    "c11"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "day",
+    "water": {
+     "y": 0.5
+    },
+    "fx": [
+     {
+      "type": "waves"
+     },
+     {
+      "type": "splash",
+      "at": [
+       0.52,
+       0.5
+      ],
+      "start": 2.0
+     },
+     {
+      "type": "waves",
+      "intensity": 1.0
+     }
+    ],
+    "vehicles": [
+     {
+      "type": "small_plane",
+      "x": [
+       0.1,
+       0.55
+      ],
+      "y": [
+       0.3,
+       0.49
+      ],
+      "scale": 0.6,
+      "color": "#3a5a7a",
+      "facing": "right",
+      "ease": "out"
+     }
+    ],
+    "actors": [
+     {
+      "character": "marks",
+      "pose": "pull",
+      "at": [
+       0.6,
+       0.49
+      ],
+      "scale": 0.5,
+      "snap": false,
+      "facing": "left"
+     },
+     {
+      "character": "sailors",
+      "pose": "tread",
+      "at": [
+       0.68,
+       0.512
+      ],
+      "scale": 0.5,
+      "snap": false
+     },
+     {
+      "character": "sailors",
+      "pose": "tread",
+      "at": [
+       0.76,
+       0.512
+      ],
+      "scale": 0.5,
+      "snap": false
+     },
+     {
+      "character": "sailors",
+      "pose": "tread",
+      "at": [
+       0.84,
+       0.512
+      ],
+      "scale": 0.5,
+      "snap": false
+     }
+    ],
+    "callouts": [
+     {
+      "text": "AGAINST ORDERS",
+      "at": [
+       0.4,
+       0.3
+      ],
+      "side": "up",
+      "color": "#ff3b30",
+      "start": 1.0
+     },
+     {
+      "text": "56 MEN",
+      "target": "actor:0",
+      "side": "up",
+      "color": "#2fd06a",
+      "start": 4.0
+     }
+    ],
+    "camera": {
+     "auto": false,
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 0.25,
+       "y": 0.32,
+       "zoom": 1.8
+      },
+      {
+       "t": 1.18,
+       "x": 0.23,
+       "y": 0.32,
+       "zoom": 1.98
+      },
+      {
+       "t": 1.4,
+       "x": 0.55,
+       "y": 0.5,
+       "zoom": 2.4
+      },
+      {
+       "t": 2.58,
+       "x": 0.57,
+       "y": 0.5,
+       "zoom": 2.64
+      },
+      {
+       "t": 2.8,
+       "x": 0.45,
+       "y": 0.4,
+       "zoom": 1.6
+      },
+      {
+       "t": 3.98,
+       "x": 0.43,
+       "y": 0.4,
+       "zoom": 1.76
+      },
+      {
+       "t": 4.2,
+       "x": 0.72,
+       "y": 0.62,
+       "zoom": 2.2
+      },
+      {
+       "t": 5.38,
+       "x": 0.74,
+       "y": 0.62,
+       "zoom": 2.42
+      },
+      {
+       "t": 5.6,
+       "x": 0.62,
+       "y": 0.48,
+       "zoom": 2.6
+      },
+      {
+       "t": 6.78,
+       "x": 0.6,
+       "y": 0.48,
+       "zoom": 2.86
+      },
+      {
+       "t": 7.0,
+       "x": 0.25,
+       "y": 0.32,
+       "zoom": 1.8
+      },
+      {
+       "t": 8.18,
+       "x": 0.27,
+       "y": 0.32,
+       "zoom": 1.98
+      },
+      {
+       "t": 8.4,
+       "x": 0.55,
+       "y": 0.5,
+       "zoom": 2.4
+      },
+      {
+       "t": 9.58,
+       "x": 0.53,
+       "y": 0.5,
+       "zoom": 2.64
+      }
+     ]
+    }
+   },
+   "id": "s12"
+  },
+  {
+   "narration": "McVay is pulled out alive. Of eight hundred ninety men, only three hundred sixteen survive.",
+   "claim_ids": [
+    "c12",
+    "c8",
+    "c7"
+   ],
+   "reveal": true,
+   "visual": {
+    "kind": "world",
+    "sky": "day",
+    "water": {
+     "y": 0.5
+    },
+    "fx": [
+     {
+      "type": "waves"
+     }
+    ],
+    "vehicles": [
+     {
+      "type": "warship",
+      "x": 0.6,
+      "y": 0.496,
+      "scale": 0.7,
+      "color": "#8a96a2"
+     }
+    ],
+    "actors": [
+     {
+      "character": "mcvay",
+      "pose": "climb",
+      "at": [
+       0.45,
+       0.48
+      ],
+      "scale": 0.5,
+      "snap": false,
+      "emote": [
+       {
+        "type": "sad",
+        "at": 0.6,
+        "dur": 3
+       }
+      ]
+     },
+     {
+      "character": "sailors",
+      "pose": "tread",
+      "at": [
+       0.3,
+       0.512
+      ],
+      "scale": 0.5,
+      "snap": false
+     },
+     {
+      "character": "sailors",
+      "pose": "tread",
+      "at": [
+       0.36,
+       0.512
+      ],
+      "scale": 0.5,
+      "snap": false
+     }
+    ],
+    "hud": [
+     {
+      "label": "Survivors",
+      "from": 890,
+      "to": 316,
+      "pos": "tr"
+     }
+    ],
+    "callouts": [
+     {
+      "text": "316 OF 890",
+      "at": [
+       0.5,
+       0.34
+      ],
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 2.6
+     }
+    ],
+    "camera": {
+     "auto": false,
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 0.45,
+       "y": 0.46,
+       "zoom": 3.0
+      },
+      {
+       "t": 1.18,
+       "x": 0.43,
+       "y": 0.46,
+       "zoom": 3.3
+      },
+      {
+       "t": 1.4,
+       "x": 0.4,
+       "y": 0.66,
+       "zoom": 2.0
+      },
+      {
+       "t": 2.58,
+       "x": 0.42,
+       "y": 0.66,
+       "zoom": 2.2
+      },
+      {
+       "t": 2.8,
+       "x": 0.55,
+       "y": 0.42,
+       "zoom": 1.6
+      },
+      {
+       "t": 3.98,
+       "x": 0.53,
+       "y": 0.42,
+       "zoom": 1.76
+      },
+      {
+       "t": 4.2,
+       "x": 0.36,
+       "y": 0.5,
+       "zoom": 2.6
+      },
+      {
+       "t": 5.38,
+       "x": 0.38,
+       "y": 0.5,
+       "zoom": 2.86
+      },
+      {
+       "t": 5.6,
+       "x": 0.45,
+       "y": 0.46,
+       "zoom": 3.0
+      },
+      {
+       "t": 6.78,
+       "x": 0.43,
+       "y": 0.46,
+       "zoom": 3.3
+      },
+      {
+       "t": 7.0,
+       "x": 0.4,
+       "y": 0.66,
+       "zoom": 2.0
+      },
+      {
+       "t": 8.18,
+       "x": 0.42,
+       "y": 0.66,
+       "zoom": 2.2
+      },
+      {
+       "t": 8.4,
+       "x": 0.55,
+       "y": 0.42,
+       "zoom": 1.6
+      },
+      {
+       "t": 9.58,
+       "x": 0.53,
+       "y": 0.42,
+       "zoom": 1.76
+      }
+     ]
+    }
+   },
+   "id": "s13"
+  },
+  {
+   "narration": "McVay was court-martialed for not zigzagging. Was it fair to blame the captain?",
+   "claim_ids": [
+    "c13"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "none",
+    "ground": {
+     "y": 0.74,
+     "material": "wood"
+    },
+    "props": [
+     {
+      "type": "console",
+      "at": [
+       0.3,
+       0.74
+      ],
+      "scale": 0.6
+     },
+     {
+      "type": "console",
+      "at": [
+       0.5,
+       0.74
+      ],
+      "scale": 0.6
+     },
+     {
+      "type": "console",
+      "at": [
+       0.7,
+       0.74
+      ],
+      "scale": 0.6
+     }
+    ],
+    "actors": [
+     {
+      "character": "mcvay",
+      "pose": "stand",
+      "at": [
+       0.5,
+       0.74
+      ],
+      "scale": 0.7,
+      "facing": "left",
+      "emote": [
+       {
+        "type": "sad",
+        "at": 0.5,
+        "dur": 3
+       }
+      ]
+     },
+     {
+      "character": "officer",
+      "pose": "sit",
+      "at": [
+       0.24,
+       0.74
+      ],
+      "scale": 0.6,
+      "facing": "right"
+     },
+     {
+      "character": "officer",
+      "pose": "sit",
+      "at": [
+       0.32,
+       0.74
+      ],
+      "scale": 0.6,
+      "facing": "right"
+     }
+    ],
+    "callouts": [
+     {
+      "text": "COURT-MARTIAL",
+      "at": [
+       0.5,
+       0.46
+      ],
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 0.3
+     },
+     {
+      "text": "FAIR?",
+      "target": "actor:0",
+      "side": "up",
+      "color": "#ff3b30",
+      "start": 3.0
+     }
+    ],
+    "transition": "fade",
+    "camera": {
+     "from": {
+      "x": 0.4,
+      "y": 0.62,
+      "zoom": 1.6
+     },
+     "to": {
+      "x": 0.5,
+      "y": 0.64,
+      "zoom": 2.6
+     },
+     "shot": 1.4
+    }
+   },
+   "id": "s14"
+  }
+ ],
+ "metadata": {
+  "youtube_title": "890 Men Were Left in Shark Waters for 4 Days",
+  "hashtags": [
+   "#USSIndianapolis",
+   "#Sharks",
+   "#WW2"
+  ]
+ }
+}
