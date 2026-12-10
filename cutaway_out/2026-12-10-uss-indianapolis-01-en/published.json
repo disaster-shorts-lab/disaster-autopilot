@@ -1,0 +1,20 @@
+{
+  "episode_id": "2026-12-10-uss-indianapolis-01-en",
+  "mode": "now",
+  "posts": {
+    "youtube": {
+      "ok": true,
+      "post_id": "6b1b028e4095f34b459468ad"
+    },
+    "instagram": {
+      "ok": true,
+      "post_id": "6b1b0291affe20aa213c34f5"
+    },
+    "tiktok": {
+      "ok": true,
+      "post_id": "6b1b029caffe20aa213c3549"
+    }
+  },
+  "due_at": null,
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1796932236/mayday/episodes/2026-12-10-uss-indianapolis-01-en/5cd0733de2910e303390.mp4"
+}
