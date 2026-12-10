@@ -23,7 +23,7 @@ concurrency:
 
 jobs:
   render:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04   # fijado (10-12-2026): ubuntu-latest pasó a 26.04 y ahí apt no encuentra ffmpeg
     timeout-minutes: 75
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}

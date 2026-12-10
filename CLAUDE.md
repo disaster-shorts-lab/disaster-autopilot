@@ -105,6 +105,7 @@ vídeo por bueno, repasar la lista entera.
 | Render que suspende el QA por poco después de pasar el preflight justo (Apolo 13: proxy 2,04 s / 4,4 %, real 2,29 s / 4,6 %) | `preflight` exige un 10 % de holgura en cambio de composición, fotogramas muertos y con movimiento (`MARGIN`; `tests/test_preflight.py`) |
 | Primer fotograma que no dice qué desastre es (Boston: casa + monigote diminuto; mediana ~4 s vistos en TikTok) | **Gancho fijo arriba** `hook.header` (+ `header_hi` en rojo) desde el fotograma 0 y todo el vídeo; obligatorio en corte transversal desde el 6-12-2026 (validador; `test_hook_header_fixed_on_top`) |
 | Fotograma 0 del 3D blanqueado por el `flash` del primer beat y sin titular (entraba a los ~0,3 s; Andes 571) | `InvScene` con `opener`: en la primera escena el titular y la tarjeta de fecha están enteros en el fotograma 0 y el `flash` del primer beat no se aplica (comprobado con `remotion still --frame=0`) |
+| Render muerto en el paso FFmpeg: `ubuntu-latest` pasó a Ubuntu 26.04 y apt no encuentra ffmpeg (Indianapolis, 10-12-2026) | `cutaway-render.yml` fijado a `runs-on: ubuntu-24.04` (`test_render_workflow_pins_runner`) |
 | `learn` mezclaba % de retención con sumas de visitas (decía «3D 161») | `learn` por red y en sus unidades, solo vídeos ≥3 días (`test_learn_never_mixes_units_or_young_videos`) |
 | Transcripciones o informes inventados | validador: el texto debe estar tal cual en una claim |
 | Guion sin protagonista / respuesta adelantada | validador: tres reglas de historia |
