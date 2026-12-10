@@ -412,7 +412,17 @@
     "green",
     "sea",
     "beach",
-    "purple"
+    "purple",
+    "set_river",
+    "set_suburb",
+    "set_corn",
+    "set_airport",
+    "set_whitehouse",
+    "set_launch",
+    "set_nursery",
+    "set_living",
+    "set_highway",
+    "set_forest"
   ],
   "info_tones": [
     "white",

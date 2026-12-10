@@ -136,16 +136,47 @@ const EarlFace: React.FC<{ mood: MascotMood; t: number }> = ({ mood, t }) => {
   </g>;
 };
 
-export const Earl: React.FC<{ pose: MascotPose; mood: MascotMood; t: number; prop?: string }> = ({ pose, mood, t, prop }) => {
-  const sw = Math.sin(t * 9), sl = Math.sin(t * 3);
+// Rig de Earl (10-12-2026, «más realismo en las animaciones»): extremidades de dos tramos (codo, rodilla) por ángulos,
+// postura que entra con anticipación y rebote, boca que habla, mullet y barriga con inercia, ciclos de andar y correr.
+type Rig = { la: [number, number]; ra: [number, number]; ll: [number, number]; rl: [number, number]; lean: number; tilt: number; crouch: number };
+const R = (la: [number, number], ra: [number, number], ll: [number, number] = [0, 0], rl: [number, number] = [0, 0], lean = 0, tilt = 0, crouch = 0): Rig => ({ la, ra, ll, rl, lean, tilt, crouch });
+// ángulos en grados desde «colgando hacia abajo» (+ = hacia delante/arriba por su lado)
+const POSES: Record<string, Rig> = {
+  stand: R([8, 10], [8, 10]), talk: R([20, 60], [-10, 5]), point: R([10, 15], [160, 10], [0, 0], [0, 0], 0, -6), think: R([25, 120], [10, 20], [0, 0], [0, 0], 0, -10),
+  shrug: R([60, 110], [60, 110], [0, 0], [0, 0], 0, 8), panic: R([150, 30], [150, 30], [10, -20], [-10, 20], 0, 0, 6), flex: R([95, 120], [95, 120], [12, -10], [12, -10], 0, 0, 10),
+  punch: R([40, 90], [92, 0], [20, -30], [-20, 10], 12, -4), wave: R([8, 10], [150, -40]), sit: R([30, 60], [30, 60], [90, -90], [90, -90], 0, 0, 0),
+  cheer: R([165, 10], [165, 10], [0, 0], [0, 0], 0, -8), facepalm: R([10, 15], [120, 130], [0, 0], [0, 0], 4, 14), cross_arms: R([60, 120], [60, 120]),
+};
+
+const seg = (x: number, y: number, a1: number, a2: number, l1: number, l2: number, side: number) => {
+  const r1 = ((side * a1) * Math.PI) / 180, r2 = ((side * (a1 + a2)) * Math.PI) / 180;
+  const ex = x + Math.sin(r1) * l1, ey = y + Math.cos(r1) * l1, hx = ex + Math.sin(r2) * l2, hy = ey + Math.cos(r2) * l2;
+  return { ex, ey, hx, hy };
+};
+
+export const Earl: React.FC<{ pose: MascotPose | string; mood: MascotMood; t: number; prop?: string; bt?: number; talk?: boolean; facing?: number }> = ({ pose, mood, t, prop, bt = 1, talk = true }) => {
+  const run = pose === "run", walk = pose === "walk";
+  const cyc = run ? t * 11 : t * 6.5;
+  let rig = POSES[pose as string] ?? POSES.stand;
+  if (run || walk) {
+    const a = run ? 45 : 25, s1 = Math.sin(cyc);
+    rig = R([-a * s1, run ? 80 : 20], [a * s1, run ? 80 : 20], [a * s1, run ? -50 * Math.max(0, -s1) - 20 : -18 * Math.max(0, -s1)], [-a * s1, run ? -50 * Math.max(0, s1) - 20 : -18 * Math.max(0, s1)], run ? 10 : 2, 0, 0);
+  }
+  // entrada de la postura: parte de «stand», se pasa un 10 % y vuelve (anticipación + rebote)
+  const k = bt < 0.32 ? EASE.out(clamp(bt / 0.32)) * 1.1 - 0.1 * clamp((bt - 0.22) / 0.1) : 1;
+  const st = POSES.stand, mix = (a: number, b: number) => a + (b - a) * k;
+  const m2 = (a: [number, number], b: [number, number]): [number, number] => [mix(a[0], b[0]), mix(a[1], b[1])];
+  const r: Rig = run || walk ? rig : { la: m2(st.la, rig.la), ra: m2(st.ra, rig.ra), ll: m2(st.ll, rig.ll), rl: m2(st.rl, rig.rl), lean: mix(0, rig.lean), tilt: mix(0, rig.tilt), crouch: mix(0, rig.crouch) };
+  const breath = 3 * Math.sin(t * 2.2), bob = run ? 14 * Math.abs(Math.sin(cyc)) : walk ? 6 * Math.abs(Math.sin(cyc)) : 0;
   const jit = pose === "panic" ? 5 * Math.sin(t * 40) : 0;
+  const hipY = -130 + r.crouch * 4 - bob, sit = pose === "sit";
+  const mouthOpen = talk && mood !== "dead" ? Math.max(0, Math.sin(t * 13) * Math.sin(t * 5.3 + 1)) : 0;
   const head = (m: MascotMood) => <g>
-    {/* mullet: pelo largo por detrás del cuello */}
-    <path d="M -86 -10 Q -110 90 -70 130 L 70 130 Q 110 90 86 -10 Z" fill={E_HAIR} stroke={INK} strokeWidth={6} />
+    <path d={`M -86 -10 Q ${-112 - 6 * Math.sin(t * 9)} 90 -70 ${130 + 8 * Math.sin(t * 9)} L 70 ${130 + 8 * Math.sin(t * 9 + 0.5)} Q ${112 + 6 * Math.sin(t * 9)} 90 86 -10 Z`} fill={E_HAIR} stroke={INK} strokeWidth={6} />
     <circle r={94} fill={E_SKIN} stroke={INK} strokeWidth={7} />
     <circle cx={-94} cy={12} r={17} fill={E_SKIN} stroke={INK} strokeWidth={5} /><circle cx={94} cy={12} r={17} fill={E_SKIN} stroke={INK} strokeWidth={5} />
     <EarlFace mood={m} t={t} />
-    {/* gorra de camionero: frontal blanco de malla con «USA», resto rojo, visera roja */}
+    {mouthOpen > 0.15 && (m === "happy" || m === "smug") ? <ellipse cx={0} cy={64} rx={24} ry={8 + 14 * mouthOpen} fill="#5a1a1a" stroke={INK} strokeWidth={5} /> : null}
     <path d="M -102 -40 Q -100 -150 0 -154 Q 100 -150 102 -40 Z" fill={E_CAP} stroke={INK} strokeWidth={7} />
     <path d="M -64 -44 Q -60 -140 0 -144 Q 60 -140 64 -44 Z" fill="#fff" stroke={INK} strokeWidth={5} />
     {[...Array(6)].map((_, i) => <line key={i} x1={-52 + i * 20} y1={-130} x2={-52 + i * 20} y2={-50} stroke="#ddd" strokeWidth={3} />)}
@@ -160,51 +191,56 @@ export const Earl: React.FC<{ pose: MascotPose; mood: MascotMood; t: number; pro
       <g transform="translate(0,-280)">{head("dead")}</g>
     </g>;
   }
-  const arms: Record<string, [number, number, number, number]> = {
-    stand: [-92, -40, 92, -40], panic: [-150, -310 + 20 * sw, 150, -310 - 20 * sw], run: [-96 * sw, -120, 96 * sw, -120],
-    point: [-84, -30, 80, -340], flex: [-160, -260, 160, -260], swim: [-170, -200 + 80 * sw, 170, -200 - 80 * sw],
-    punch: [-70, -120, 200, -220], think: [-84, -30, 30, -300], shrug: [-160, -236, 160, -236], sit: [-90, -60, 90, -60], wave: [-92, -40, 130 + 30 * sw, -340],
+  const L = (x: number, y: number, a: [number, number], l1: number, l2: number, side: number, w: number, c: string, end: (hx: number, hy: number, ang: number) => React.ReactNode) => {
+    const p = seg(x, y, a[0], a[1], l1, l2, side);
+    return <g>{limb(x, y, p.ex, p.ey, w, c)}{limb(p.ex, p.ey, p.hx, p.hy, w * 0.92, c)}<circle cx={p.ex} cy={p.ey} r={w / 2} fill={c} />{end(p.hx, p.hy, side * (a[0] + a[1]))}</g>;
   };
-  const [lx, ly, rx, ry] = arms[pose] ?? arms.stand;
-  const legs = pose === "run" ? [-50 * sw, 50 * sw] : [0, 0];
+  const boot = (hx: number, hy: number, ang: number, d: number) => <g transform={`translate(${hx},${hy}) rotate(${-ang * 0.3})`}><path d={`M -22 -14 L 18 -14 L ${18 + 30 * d} 0 L ${18 + 30 * d} 14 L -22 14 Z`} fill={E_BOOT} stroke={INK} strokeWidth={5} /></g>;
+  const hand = (hx: number, hy: number) => <circle cx={hx} cy={hy} r={18} fill={E_SKIN} stroke={INK} strokeWidth={4} />;
+  const sh = -282 + r.crouch * 4 - bob + breath * 0.5;
   const body = <g transform={`translate(${jit},0)`}>
-    {pose === "sit"
-      ? <g>{limb(-26, -110, 74, -110, 32, E_JEAN)}{limb(26, -110, 94, -110, 32, E_JEAN)}{limb(74, -110, 74, -14, 30, E_JEAN)}{limb(94, -110, 100, -14, 30, E_JEAN)}</g>
-      : <g>{limb(-28, -110, -28 + legs[0], -24, 32, E_JEAN)}{limb(28, -110, 28 + legs[1], -24, 32, E_JEAN)}
-        {[[-34 + legs[0], 1], [34 + legs[1], -1]].map(([x, d], i) => <path key={i} d={`M ${x - 22} -36 L ${x + 18} -36 L ${x + 18} -14 L ${x + 18 + 26 * d} -6 L ${x + 18 + 26 * d} 6 L ${x - 22} 6 Z`} fill={E_BOOT} stroke={INK} strokeWidth={5} />)}</g>}
-    {/* camiseta interior blanca + barriga */}
-    <path d="M -74 -300 L 74 -300 Q 96 -200 84 -120 Q 0 -86 -84 -120 Q -96 -200 -74 -300 Z" fill="#fff" stroke={INK} strokeWidth={6} />
-    <ellipse cx={4} cy={-150} rx={70} ry={52} fill="#fff" stroke={INK} strokeWidth={5} />
-    {/* camisa de cuadros sin mangas, abierta */}
-    {[-1, 1].map((d) => <g key={d}>
-      <path d={`M ${74 * d} -300 Q ${96 * d} -200 ${84 * d} -120 L ${34 * d} -112 L ${26 * d} -296 Z`} fill={E_SHIRT} stroke={INK} strokeWidth={6} />
-      {[-270, -230, -190, -150].map((y) => <line key={y} x1={30 * d} y1={y} x2={88 * d} y2={y} stroke="#7a1418" strokeWidth={6} />)}
-      {[48, 66].map((x) => <line key={x} x1={x * d} y1={-296} x2={x * d} y2={-116} stroke="#7a1418" strokeWidth={6} />)}
-      <path d={`M ${74 * d} -300 L ${84 * d} -276`} stroke="#f2e6c8" strokeWidth={5} />{/* hilos de la manga arrancada */}
-    </g>)}
-    <rect x={-80} y={-128} width={160} height={20} rx={6} fill="#5a3a1a" stroke={INK} strokeWidth={4} /><rect x={-20} y={-132} width={40} height={28} rx={4} fill="#d8b23a" stroke={INK} strokeWidth={4} />{/* cinturón con hebilla */}
-    {limb(-66, -278, lx, ly, 26, E_SKIN)}{limb(66, -278, rx, ry, 26, E_SKIN)}
-    <circle cx={lx} cy={ly} r={18} fill={E_SKIN} stroke={INK} strokeWidth={4} /><circle cx={rx} cy={ry} r={18} fill={E_SKIN} stroke={INK} strokeWidth={4} />
-    {pose === "flex" ? <g><circle cx={-118} cy={-268} r={28} fill={E_SKIN} stroke={INK} strokeWidth={4} /><circle cx={118} cy={-268} r={28} fill={E_SKIN} stroke={INK} strokeWidth={4} /></g> : null}
-    {prop === "beer" ? <g transform={`translate(${rx},${ry - 10})`}><rect x={-20} y={-46} width={40} height={64} rx={8} fill="#c9d3dc" stroke={INK} strokeWidth={5} /><rect x={-20} y={-24} width={40} height={20} fill="#2f6bd8" /></g> : null}
-    {prop === "hotdog" ? <g transform={`translate(${rx},${ry - 20}) rotate(-20)`}><rect x={-46} y={-14} width={92} height={28} rx={14} fill="#f3c27a" stroke={INK} strokeWidth={5} /><rect x={-40} y={-8} width={80} height={16} rx={8} fill="#c8503a" /></g> : null}
-    {prop === "phone" ? <rect x={rx - 18} y={ry - 50} width={36} height={64} rx={8} fill={INK} /> : null}
-    {prop === "flag" ? <g transform={`translate(${rx},${ry})`}><line x1={0} y1={0} x2={0} y2={-220} stroke="#8a6a3a" strokeWidth={8} />
-      <rect x={0} y={-220} width={150} height={96} fill="#fff" stroke={INK} strokeWidth={4} />{[0, 2, 4, 6].map((i) => <rect key={i} x={0} y={-220 + i * 13.7} width={150} height={13.7} fill="#d6262e" />)}
-      <rect x={0} y={-220} width={64} height={52} fill="#2a3f8a" /></g> : null}
-    <g transform={`translate(0,-410) rotate(${pose === "think" ? -8 : pose === "shrug" ? 6 : 2 * sl})`}>{head(mood)}</g>
+    {/* piernas (detrás del torso) */}
+    {sit ? <g>{limb(-26, -110, 74, -110, 32, E_JEAN)}{limb(26, -110, 94, -110, 32, E_JEAN)}{limb(74, -110, 74, -14, 30, E_JEAN)}{limb(94, -110, 100, -14, 30, E_JEAN)}</g>
+      : <g>{L(-28, hipY, r.ll, 62, 64, 1, 32, E_JEAN, (hx, hy, a) => boot(hx, hy + 6, a, 1))}{L(28, hipY, r.rl, 62, 64, -1, 32, E_JEAN, (hx, hy, a) => boot(hx, hy + 6, a, -1))}</g>}
+    <g transform={`rotate(${r.lean} 0 ${hipY}) translate(0,${r.crouch * 4 - bob})`}>
+      {/* brazo de atrás */}
+      {L(-66, -278 + breath * 0.5, r.la, 82, 78, -1, 26, E_SKIN, (hx, hy) => hand(hx, hy))}
+      <path d={`M -74 -300 L 74 -300 Q ${96 + breath} -200 84 -120 Q 0 ${-86 + breath} -84 -120 Q ${-96 - breath} -200 -74 -300 Z`} fill="#fff" stroke={INK} strokeWidth={6} />
+      <ellipse cx={4} cy={-150 + 4 * Math.sin(t * 9) * (run ? 1 : 0.2)} rx={70 + breath} ry={52} fill="#fff" stroke={INK} strokeWidth={5} />
+      {[-1, 1].map((d) => <g key={d}>
+        <path d={`M ${74 * d} -300 Q ${96 * d} -200 ${84 * d} -120 L ${34 * d} -112 L ${26 * d} -296 Z`} fill={E_SHIRT} stroke={INK} strokeWidth={6} />
+        {[-270, -230, -190, -150].map((y) => <line key={y} x1={30 * d} y1={y} x2={88 * d} y2={y} stroke="#7a1418" strokeWidth={6} />)}
+        {[48, 66].map((x) => <line key={x} x1={x * d} y1={-296} x2={x * d} y2={-116} stroke="#7a1418" strokeWidth={6} />)}
+      </g>)}
+      <rect x={-80} y={-128} width={160} height={20} rx={6} fill="#5a3a1a" stroke={INK} strokeWidth={4} /><rect x={-20} y={-132} width={40} height={28} rx={4} fill="#d8b23a" stroke={INK} strokeWidth={4} />
+      <g transform={`translate(0,${-410 + breath * 0.6}) rotate(${r.tilt + 2 * Math.sin(t * 3)})`}>{head(mood)}</g>
+      {/* brazo de delante con el objeto en la mano */}
+      {L(66, sh + 4, r.ra, 82, 78, 1, 26, E_SKIN, (hx, hy) => <g>{hand(hx, hy)}
+        {prop === "beer" ? <g transform={`translate(${hx},${hy - 10})`}><rect x={-20} y={-46} width={40} height={64} rx={8} fill="#c9d3dc" stroke={INK} strokeWidth={5} /><rect x={-20} y={-24} width={40} height={20} fill="#2f6bd8" /></g> : null}
+        {prop === "flag" ? <g transform={`translate(${hx},${hy})`}><line x1={0} y1={0} x2={0} y2={-220} stroke="#8a6a3a" strokeWidth={8} />
+          {[0, 1, 2, 3, 4, 5, 6].map((i) => <path key={i} d={`M 0 ${-220 + i * 13.7} Q 75 ${-220 + i * 13.7 + 6 * Math.sin(t * 5)} 150 ${-220 + i * 13.7} L 150 ${-206 + i * 13.7} Q 75 ${-206 + i * 13.7 + 6 * Math.sin(t * 5)} 0 ${-206 + i * 13.7} Z`} fill={i % 2 ? "#fff" : "#d6262e"} />)}
+          <rect x={0} y={-220} width={64} height={52} fill="#2a3f8a" /></g> : null}
+        {prop === "hotdog" ? <g transform={`translate(${hx},${hy - 20}) rotate(-20)`}><rect x={-46} y={-14} width={92} height={28} rx={14} fill="#f3c27a" stroke={INK} strokeWidth={5} /><rect x={-40} y={-8} width={80} height={16} rx={8} fill="#c8503a" /></g> : null}
+        {prop === "phone" ? <rect x={hx - 18} y={hy - 50} width={36} height={64} rx={8} fill={INK} /> : null}
+        {prop === "map" ? <g transform={`translate(${hx},${hy - 40})`}><rect x={-70} y={-50} width={140} height={100} fill="#f2e6c8" stroke={INK} strokeWidth={4} /><path d="M -50 -20 Q 0 30 50 -30" stroke="#d6262e" strokeWidth={5} fill="none" strokeDasharray="10 8" /></g> : null}
+      </g>)}
+    </g>
     {pose === "panic" || mood === "scared" ? [0, 1, 2].map((i) => <path key={i} d={`M ${-150 + i * 18} ${-530 - i * 14} q 8 -20 0 -40`} stroke="#9ad6ff" strokeWidth={8} fill="none" strokeLinecap="round" opacity={0.5 + 0.5 * Math.sin(t * 8 + i)} />) : null}
+    {run ? [0, 1, 2].map((i) => <line key={i} x1={-150 - i * 30} y1={-320 + i * 90} x2={-280 - i * 40} y2={-320 + i * 90} stroke="#fff" strokeWidth={10} strokeLinecap="round" opacity={0.7} />) : null}
   </g>;
   return pose === "swim" ? <g transform="translate(230,-170) rotate(-80)">{body}</g> : body;
 };
 
 const MascotG: React.FC<GP> = ({ g, bt, t }) => {
-  const x = (g.x as number ?? 0.5) * SW, y = (g.y as number) ?? 1330, s = ((g.scale as number) ?? 1) * 1.25;   // un 25 % más grande: el personaje es el protagonista del plano
+  const mv = g.move as [number, number] | undefined, md = (g.move_s as number) ?? 1.6;
+  const x = (mv ? mv[0] + (mv[1] - mv[0]) * EASE.inOut(clamp(bt / md)) : (g.x as number ?? 0.5)) * SW, y = (g.y as number) ?? 1330, s = ((g.scale as number) ?? 1) * 1.25;   // un 25 % más grande: el personaje es el protagonista del plano
   const k = EASE.out(clamp(bt / 0.28));
   const bob = g.pose === "run" ? 10 * Math.abs(Math.sin(t * 9)) : 4 * Math.sin(t * 2.4);
   return <g transform={`translate(${x},${y - bob}) scale(${(g.flip ? -1 : 1) * s * (0.85 + 0.15 * k)},${s * (0.85 + 0.15 * k)})`} opacity={clamp(bt / 0.12)}>
     <ellipse cx={0} cy={6} rx={110} ry={18} fill="#000" opacity={0.18} />
-    <Mike pose={(g.pose as MascotPose) ?? "stand"} mood={(g.mood as MascotMood) ?? "happy"} t={t} prop={g.prop as string | undefined} who={(g.who as string) ?? "mike"} />
+    {(g.who as string) === "earl"
+      ? <Earl pose={(g.pose as string) ?? "stand"} mood={(g.mood as MascotMood) ?? "smug"} t={t} bt={bt} prop={g.prop as string | undefined} talk={g.talk !== false} />
+      : <Mike pose={(g.pose as MascotPose) ?? "stand"} mood={(g.mood as MascotMood) ?? "happy"} t={t} prop={g.prop as string | undefined} />}
   </g>;
 };
 

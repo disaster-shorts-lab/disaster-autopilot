@@ -10,6 +10,7 @@ import { EASE, clamp, rand } from "./util";
 import { Vehicle, VEHICLE_LEN } from "./Vehicles";
 import { LEN2 } from "./Vehicles2";
 import { COMEDY_GRAPHICS, ComedyLayer } from "./Comedy";
+import { COMEDY_SETS } from "./ComedySets";
 
 /* ============================================================================================
  * Estilo «infografía» (Mayday Atlas, 25-11-2026): gráficos planos + titular cinético que
@@ -36,7 +37,7 @@ const COAST110 = feature(countries110 as any, (countries110 as any).objects.land
 const COUNTRIES110 = (feature(countries110 as any, (countries110 as any).objects.countries) as any).features as any[];   // costa simplificada: el halo de la plataforma con 50m costaba ~0,7 s/fotograma
 
 // --------------------------------------------------------------------------------- fondos
-export const INFO_BGS = ["navy", "slate", "night", "dark", "ice", "dusk", "fog", "paper", "storm", "pink_burst", "yellow_burst", "red", "green", "sea", "beach", "purple"] as const;
+export const INFO_BGS = ["navy", "slate", "night", "dark", "ice", "dusk", "fog", "paper", "storm", "pink_burst", "yellow_burst", "red", "green", "sea", "beach", "purple", "set_river", "set_suburb", "set_corn", "set_airport", "set_whitehouse", "set_launch", "set_nursery", "set_living", "set_highway", "set_forest"] as const;
 const LIGHT = new Set(["paper", "ice", "yellow_burst", "beach"]);   // fondos claros: texto oscuro
 const BG: Record<string, [string, string]> = {
   navy: ["#132033", "#080d15"], slate: ["#a3aab3", "#5c636c"], night: ["#0d1119", "#05070b"],
@@ -44,6 +45,17 @@ const BG: Record<string, [string, string]> = {
   // humor (Mayday Mike, 10-12-2026)
   pink_burst: ["#ff7eb3", "#ff5c9e"], yellow_burst: ["#ffd84a", "#ffc21a"], red: ["#c8323c", "#8e1f28"], green: ["#2f8f4e", "#1d6a37"],
   sea: ["#3fa9e6", "#0f5e9c"], beach: ["#8fd3ff", "#bfe7ff"], purple: ["#6a4bc4", "#3e2a80"],
+  // escenarios dibujados (ComedySets.tsx): el degradado solo se ve un instante; encima va el decorado
+  set_river: ["#7ec4f0", "#d7efff"],
+  set_suburb: ["#7ec4f0", "#d7efff"],
+  set_corn: ["#7ec4f0", "#d7efff"],
+  set_airport: ["#7ec4f0", "#d7efff"],
+  set_whitehouse: ["#7ec4f0", "#d7efff"],
+  set_launch: ["#7ec4f0", "#d7efff"],
+  set_nursery: ["#7ec4f0", "#d7efff"],
+  set_living: ["#7ec4f0", "#d7efff"],
+  set_highway: ["#7ec4f0", "#d7efff"],
+  set_forest: ["#7ec4f0", "#d7efff"],
 };
 
 const Background: React.FC<{ bg: string; ground: boolean; t: number; uid: string }> = ({ bg, ground, t, uid }) => {
@@ -55,6 +67,7 @@ const Background: React.FC<{ bg: string; ground: boolean; t: number; uid: string
     </defs>
     <rect width={SW} height={SH} fill={`url(#${uid}-bg)`} />
     <ComedyLayer bg={bg} t={t} />
+    {COMEDY_SETS[bg] ? React.createElement(COMEDY_SETS[bg], { t }) : null}
     {bg === "night" ? [...Array(70)].map((_, i) => <circle key={i} cx={rand(i) * SW} cy={rand(i + 99) * (ground ? GY : SH)} r={1 + rand(i + 7) * 2.2} fill="#fff"
       opacity={0.25 + 0.35 * Math.abs(Math.sin(t * (0.6 + rand(i + 3)) + i))} />) : null}
     {ground ? <g>

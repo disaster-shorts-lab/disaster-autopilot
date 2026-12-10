@@ -10,7 +10,7 @@
  "hook": {
   "type": "ending_first"
  },
- "experiment": "Primer «What if…» de humor con Earl (personaje fijo), tacos con pitido y chistes de EE. UU.; formato estilo Shorts de humor",
+ "experiment": "«What if…» con Earl en escenarios dibujados y rig articulado (v2 tras «animaciones malísimas»), tacos con pitido",
  "protagonist": {
   "name": "Earl",
   "goal": "get out of Ohio"
@@ -103,28 +103,23 @@
    ],
    "visual": {
     "kind": "info",
-    "bg": "storm",
+    "bg": "set_nursery",
     "transition": "whip",
     "beats": [
      {
       "head": "BORN IN",
       "hi": "OHIO",
       "hi_tone": "red",
-      "graphic": [
-       {
-        "type": "fire_river",
-        "y": 1500
-       },
-       {
-        "type": "mascot",
-        "who": "earl",
-        "pose": "panic",
-        "mood": "shock",
-        "x": 0.5,
-        "y": 1360,
-        "scale": 1.0
-       }
-      ],
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "sit",
+       "mood": "shock",
+       "x": 0.36,
+       "y": 1500,
+       "scale": 1.0
+      },
+      "bg": "set_nursery",
       "shake": true
      },
      {
@@ -135,18 +130,19 @@
       "graphic": [
        {
         "type": "fire_river",
-        "y": 1500
+        "y": 1290
        },
        {
         "type": "mascot",
         "who": "earl",
-        "pose": "shrug",
-        "mood": "smug",
+        "pose": "panic",
+        "mood": "shock",
         "x": 0.5,
-        "y": 1360,
+        "y": 1500,
         "scale": 1.0
        }
-      ]
+      ],
+      "bg": "set_river"
      }
     ]
    },
@@ -160,7 +156,7 @@
    ],
    "visual": {
     "kind": "info",
-    "bg": "yellow_burst",
+    "bg": "set_suburb",
     "transition": "whip",
     "beats": [
      {
@@ -169,13 +165,18 @@
       "graphic": {
        "type": "mascot",
        "who": "earl",
-       "pose": "point",
+       "pose": "walk",
        "mood": "smug",
        "x": 0.5,
-       "y": 1400,
+       "y": 1500,
        "scale": 1.0,
-       "prop": "beer"
-      }
+       "prop": "beer",
+       "move": [
+        0.25,
+        0.55
+       ]
+      },
+      "bg": "set_suburb"
      },
      {
       "on": "out of",
@@ -188,9 +189,15 @@
        "pose": "run",
        "mood": "angry",
        "x": 0.5,
-       "y": 1400,
-       "scale": 1.0
-      }
+       "y": 1500,
+       "scale": 1.0,
+       "move": [
+        0.1,
+        0.8
+       ],
+       "move_s": 1.4
+      },
+      "bg": "set_highway"
      },
      {
       "on": "can he",
@@ -199,13 +206,13 @@
       "graphic": {
        "type": "mascot",
        "who": "earl",
-       "pose": "run",
+       "pose": "think",
        "mood": "scared",
-       "x": 0.5,
-       "y": 1400,
+       "x": 0.3,
+       "y": 1500,
        "scale": 1.0
       },
-      "bg": "red"
+      "bg": "set_highway"
      }
     ]
    }
@@ -218,27 +225,22 @@
    ],
    "visual": {
     "kind": "info",
-    "bg": "storm",
+    "bg": "set_nursery",
     "transition": "whip",
     "beats": [
      {
       "head": "DAY",
       "hi": "ONE",
-      "graphic": [
-       {
-        "type": "fire_river",
-        "y": 1500
-       },
-       {
-        "type": "mascot",
-        "who": "earl",
-        "pose": "sit",
-        "mood": "shock",
-        "x": 0.5,
-        "y": 1380,
-        "scale": 1.0
-       }
-      ]
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "sit",
+       "mood": "shock",
+       "x": 0.36,
+       "y": 1500,
+       "scale": 1.0
+      },
+      "bg": "set_nursery"
      },
      {
       "on": "again",
@@ -247,31 +249,38 @@
       "graphic": [
        {
         "type": "fire_river",
-        "y": 1500
+        "y": 1290
        },
        {
         "type": "mascot",
         "who": "earl",
-        "pose": "panic",
-        "mood": "scared",
+        "pose": "facepalm",
+        "mood": "angry",
         "x": 0.5,
-        "y": 1380,
+        "y": 1500,
         "scale": 1.0
        }
       ],
-      "shake": true
+      "bg": "set_river"
      },
      {
       "on": "thirteen",
       "head": "13",
       "hi": "TIMES",
-      "graphic": {
-       "type": "counter",
-       "from": 0,
-       "to": 13,
-       "tone": "red",
-       "seconds": 1.2
-      }
+      "graphic": [
+       {
+        "type": "fire_river",
+        "y": 1290
+       },
+       {
+        "type": "counter",
+        "from": 0,
+        "to": 13,
+        "tone": "red",
+        "seconds": 1.2
+       }
+      ],
+      "bg": "set_river"
      }
     ],
     "tag": "ATTEMPT 0"
@@ -285,7 +294,7 @@
    ],
    "visual": {
     "kind": "info",
-    "bg": "pink_burst",
+    "bg": "set_corn",
     "transition": "whip",
     "beats": [
      {
@@ -297,10 +306,11 @@
        "pose": "panic",
        "mood": "shock",
        "x": 0.5,
-       "y": 1400,
+       "y": 1500,
        "scale": 1.0
       },
-      "bg": "purple"
+      "bg": "set_corn",
+      "shake": true
      },
      {
       "on": "before lunch",
@@ -312,10 +322,10 @@
        "pose": "shrug",
        "mood": "smug",
        "x": 0.5,
-       "y": 1400,
+       "y": 1500,
        "scale": 1.0
       },
-      "bg": "green"
+      "bg": "set_corn"
      },
      {
       "on": "earl just",
@@ -326,11 +336,12 @@
        "who": "earl",
        "pose": "sit",
        "mood": "happy",
-       "x": 0.5,
-       "y": 1400,
+       "x": 0.3,
+       "y": 1460,
        "scale": 1.0,
        "prop": "beer"
-      }
+      },
+      "bg": "set_living"
      }
     ]
    }
@@ -343,7 +354,7 @@
    ],
    "visual": {
     "kind": "info",
-    "bg": "red",
+    "bg": "set_airport",
     "transition": "whip",
     "beats": [
      {
@@ -352,12 +363,18 @@
       "graphic": {
        "type": "mascot",
        "who": "earl",
-       "pose": "point",
+       "pose": "walk",
        "mood": "smug",
        "x": 0.5,
-       "y": 1400,
-       "scale": 1.0
-      }
+       "y": 1500,
+       "scale": 1.0,
+       "prop": "map",
+       "move": [
+        0.2,
+        0.55
+       ]
+      },
+      "bg": "set_airport"
      },
      {
       "on": "invented",
@@ -369,19 +386,32 @@
        "pose": "think",
        "mood": "shock",
        "x": 0.5,
-       "y": 1400,
+       "y": 1500,
        "scale": 1.0
-      }
+      },
+      "bg": "set_airport"
      },
      {
       "on": "also from",
       "head": "ALSO FROM",
       "hi": "OHIO",
       "hi_tone": "red",
-      "graphic": {
-       "type": "cross",
-       "y": 1050
-      }
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "facepalm",
+        "mood": "angry",
+        "x": 0.5,
+        "y": 1500,
+        "scale": 1.0
+       },
+       {
+        "type": "cross",
+        "y": 1050
+       }
+      ],
+      "bg": "set_airport"
      }
     ],
     "tag": "ATTEMPT 1"
@@ -395,7 +425,7 @@
    ],
    "visual": {
     "kind": "info",
-    "bg": "purple",
+    "bg": "set_whitehouse",
     "transition": "whip",
     "beats": [
      {
@@ -407,10 +437,11 @@
        "pose": "wave",
        "mood": "smug",
        "x": 0.5,
-       "y": 1400,
+       "y": 1500,
        "scale": 1.0,
        "prop": "flag"
-      }
+      },
+      "bg": "set_whitehouse"
      },
      {
       "on": "seven",
@@ -422,7 +453,8 @@
        "n": 7,
        "lost": 0,
        "tone": "yellow"
-      }
+      },
+      "bg": "set_whitehouse"
      },
      {
       "on": "line",
@@ -432,12 +464,13 @@
       "graphic": {
        "type": "mascot",
        "who": "earl",
-       "pose": "shrug",
+       "pose": "cross_arms",
        "mood": "angry",
        "x": 0.5,
-       "y": 1400,
+       "y": 1500,
        "scale": 1.0
-      }
+      },
+      "bg": "set_whitehouse"
      }
     ],
     "tag": "ATTEMPT 2"
@@ -451,27 +484,22 @@
    ],
    "visual": {
     "kind": "info",
-    "bg": "storm",
+    "bg": "set_river",
     "transition": "whip",
     "beats": [
      {
       "head": "PLAN 3",
       "hi": "A RAFT",
-      "graphic": [
-       {
-        "type": "fire_river",
-        "y": 1500
-       },
-       {
-        "type": "mascot",
-        "who": "earl",
-        "pose": "swim",
-        "mood": "happy",
-        "x": 0.5,
-        "y": 1430,
-        "scale": 0.85
-       }
-      ]
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "happy",
+       "x": 0.5,
+       "y": 1500,
+       "scale": 1.0
+      },
+      "bg": "set_river"
      },
      {
       "on": "bro",
@@ -479,7 +507,7 @@
       "graphic": [
        {
         "type": "fire_river",
-        "y": 1500
+        "y": 1290
        },
        {
         "type": "mascot",
@@ -487,10 +515,11 @@
         "pose": "panic",
         "mood": "shock",
         "x": 0.5,
-        "y": 1360,
+        "y": 1500,
         "scale": 1.0
        }
       ],
+      "bg": "set_river",
       "shake": true
      },
      {
@@ -498,10 +527,17 @@
       "head": "ON",
       "hi": "FIRE",
       "hi_tone": "red",
-      "graphic": {
-       "type": "cross",
-       "y": 1050
-      }
+      "graphic": [
+       {
+        "type": "fire_river",
+        "y": 1290
+       },
+       {
+        "type": "cross",
+        "y": 1050
+       }
+      ],
+      "bg": "set_river"
      }
     ],
     "tag": "ATTEMPT 3"
@@ -515,7 +551,7 @@
    ],
    "visual": {
     "kind": "info",
-    "bg": "navy",
+    "bg": "set_living",
     "transition": "whip",
     "beats": [
      {
@@ -527,10 +563,12 @@
        "who": "earl",
        "pose": "think",
        "mood": "smug",
-       "x": 0.5,
-       "y": 1400,
-       "scale": 1.0
-      }
+       "x": 0.3,
+       "y": 1460,
+       "scale": 1.0,
+       "prop": "beer"
+      },
+      "bg": "set_living"
      },
      {
       "on": "twenty-four",
@@ -542,7 +580,8 @@
        "to": 24,
        "tone": "yellow",
        "seconds": 1.4
-      }
+      },
+      "bg": "set_launch"
      },
      {
       "on": "armstrong",
@@ -553,12 +592,11 @@
        "who": "earl",
        "pose": "point",
        "mood": "shock",
-       "x": 0.5,
-       "y": 1400,
-       "scale": 1.0,
-       "prop": "flag"
+       "x": 0.35,
+       "y": 1500,
+       "scale": 1.0
       },
-      "bg": "purple"
+      "bg": "set_launch"
      }
     ]
    }
@@ -572,7 +610,7 @@
    ],
    "visual": {
     "kind": "info",
-    "bg": "night",
+    "bg": "set_launch",
     "transition": "whip",
     "beats": [
      {
@@ -582,13 +620,14 @@
       "graphic": {
        "type": "mascot",
        "who": "earl",
-       "pose": "flex",
+       "pose": "cheer",
        "mood": "happy",
-       "x": 0.5,
-       "y": 1400,
+       "x": 0.35,
+       "y": 1500,
        "scale": 1.0,
        "prop": "flag"
-      }
+      },
+      "bg": "set_launch"
      },
      {
       "on": "only way",
@@ -596,8 +635,10 @@
       "hi": "WAY OUT",
       "graphic": {
        "type": "rocket",
-       "delay": 0.3
-      }
+       "delay": 0.3,
+       "y": 1430
+      },
+      "bg": "set_launch"
      },
      {
       "on": "planet",
@@ -608,7 +649,8 @@
        "type": "rocket",
        "delay": 0.0,
        "y": 900
-      }
+      },
+      "bg": "night"
      }
     ]
    },
@@ -623,7 +665,7 @@
    ],
    "visual": {
     "kind": "info",
-    "bg": "yellow_burst",
+    "bg": "set_highway",
     "transition": "fade",
     "beats": [
      {
@@ -634,10 +676,11 @@
        "who": "earl",
        "pose": "point",
        "mood": "smug",
-       "x": 0.5,
-       "y": 1400,
-       "scale": 1.05
-      }
+       "x": 0.32,
+       "y": 1500,
+       "scale": 1.0
+      },
+      "bg": "set_highway"
      }
     ]
    }
