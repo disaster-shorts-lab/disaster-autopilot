@@ -165,10 +165,6 @@ const GullG: React.FC<GP> = ({ g, bt, t }) => {
 export const COMEDY_GRAPHICS: Record<string, React.FC<GP>> = { mascot: MascotG, shark: SharkG, cross: CrossG, gull: GullG };
 
 /** Fondos de humor: colores planos vivos con rayos de sol giratorios (*_burst), mar con olas y playa. */
-export const COMEDY_BG: Record<string, [string, string]> = {
-  pink_burst: ["#ff7eb3", "#ff5c9e"], yellow_burst: ["#ffd84a", "#ffc21a"], red: ["#c8323c", "#8e1f28"], green: ["#2f8f4e", "#1d6a37"],
-  sea: ["#3fa9e6", "#0f5e9c"], beach: ["#8fd3ff", "#bfe7ff"], purple: ["#6a4bc4", "#3e2a80"],
-};
 export const ComedyLayer: React.FC<{ bg: string; t: number }> = ({ bg, t }) => {
   if (bg.endsWith("_burst")) {
     const c = bg === "pink_burst" ? "#ffa8cf" : "#ffe98a";

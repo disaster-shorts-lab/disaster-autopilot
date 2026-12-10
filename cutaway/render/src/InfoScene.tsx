@@ -9,7 +9,7 @@ import { InfoBeat, InfoGraphic, InfoTone, InfoVisual } from "./types";
 import { EASE, clamp, rand } from "./util";
 import { Vehicle, VEHICLE_LEN } from "./Vehicles";
 import { LEN2 } from "./Vehicles2";
-import { COMEDY_BG, COMEDY_GRAPHICS, ComedyLayer } from "./Comedy";
+import { COMEDY_GRAPHICS, ComedyLayer } from "./Comedy";
 
 /* ============================================================================================
  * Estilo «infografía» (Mayday Atlas, 25-11-2026): gráficos planos + titular cinético que
@@ -41,7 +41,9 @@ const LIGHT = new Set(["paper", "ice", "yellow_burst", "beach"]);   // fondos cl
 const BG: Record<string, [string, string]> = {
   navy: ["#132033", "#080d15"], slate: ["#a3aab3", "#5c636c"], night: ["#0d1119", "#05070b"],
   dark: ["#1b1f25", "#0c0e11"], ice: ["#d9e3ec", "#9fb2c3"], dusk: ["#3a3550", "#14121d"], fog: ["#b9bec4", "#7d848c"], paper: ["#fbfaf7", "#ecebe6"], storm: ["#2a3038", "#111418"],
-  ...COMEDY_BG,
+  // humor (Mayday Mike, 10-12-2026)
+  pink_burst: ["#ff7eb3", "#ff5c9e"], yellow_burst: ["#ffd84a", "#ffc21a"], red: ["#c8323c", "#8e1f28"], green: ["#2f8f4e", "#1d6a37"],
+  sea: ["#3fa9e6", "#0f5e9c"], beach: ["#8fd3ff", "#bfe7ff"], purple: ["#6a4bc4", "#3e2a80"],
 };
 
 const Background: React.FC<{ bg: string; ground: boolean; t: number; uid: string }> = ({ bg, ground, t, uid }) => {
