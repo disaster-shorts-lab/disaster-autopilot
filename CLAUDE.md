@@ -106,6 +106,7 @@ vídeo por bueno, repasar la lista entera.
 | Primer fotograma que no dice qué desastre es (Boston: casa + monigote diminuto; mediana ~4 s vistos en TikTok) | **Gancho fijo arriba** `hook.header` (+ `header_hi` en rojo) desde el fotograma 0 y todo el vídeo; obligatorio en corte transversal desde el 6-12-2026 (validador; `test_hook_header_fixed_on_top`) |
 | Fotograma 0 del 3D blanqueado por el `flash` del primer beat y sin titular (entraba a los ~0,3 s; Andes 571) | `InvScene` con `opener`: en la primera escena el titular y la tarjeta de fecha están enteros en el fotograma 0 y el `flash` del primer beat no se aplica (comprobado con `remotion still --frame=0`) |
 | Render muerto en el paso FFmpeg: `ubuntu-latest` pasó a Ubuntu 26.04 y apt no encuentra ffmpeg (Indianapolis, 10-12-2026) | `cutaway-render.yml` fijado a `runs-on: ubuntu-24.04` (`test_render_workflow_pins_runner`) |
+| Mezcla de audio colgada 30 min en el render (Indianapolis, 10-12-2026): con ffmpeg 6.1 (Ubuntu 24.04) `loudnorm` sale a 192 kHz y `sidechaincompress` se bloquea | `aresample=48000` tras cada `loudnorm` de entrada + `apad=whole_dur` (`test_mix_resamples_after_loudnorm`; reproducido y probado en local: 35 s) |
 | `learn` mezclaba % de retención con sumas de visitas (decía «3D 161») | `learn` por red y en sus unidades, solo vídeos ≥3 días (`test_learn_never_mixes_units_or_young_videos`) |
 | Transcripciones o informes inventados | validador: el texto debe estar tal cual en una claim |
 | Guion sin protagonista / respuesta adelantada | validador: tres reglas de historia |

@@ -151,10 +151,12 @@ MAX_VIDEO_RATE = "8M"
 def mix(video: Path, voice_wav: Path, music_wav: Path, dest: Path, duration: float, sfx_wav: Path | None = None) -> None:
     lead = int(timeline.LEAD_S * 1000)
     voice = (f"[1:a]adelay={lead}|{lead},aformat=channel_layouts=stereo,"
-             f"acompressor=threshold=-22dB:ratio=3:attack=5:release=90:makeup=2,loudnorm=I={VOICE_LUFS}:TP=-2:LRA=6,apad[v]")
-    music = f"[2:a]aformat=channel_layouts=stereo,loudnorm=I={MUSIC_LUFS}:TP=-9:LRA=11[m0]"
+             f"acompressor=threshold=-22dB:ratio=3:attack=5:release=90:makeup=2,loudnorm=I={VOICE_LUFS}:TP=-2:LRA=6,aresample=48000,apad=whole_dur={duration + 0.5:.3f}[v]")
+    # 10-12-2026 (Indianapolis): en ffmpeg 6.1 (Ubuntu 24.04) loudnorm saca 192 kHz y sidechaincompress con dos ritmos de muestreo
+    # distintos se queda colgado (30 min hasta el timeout); ffmpeg 8 no. aresample=48000 tras cada loudnorm + apad con duración fija.
+    music = f"[2:a]aformat=channel_layouts=stereo,loudnorm=I={MUSIC_LUFS}:TP=-9:LRA=11,aresample=48000[m0]"
     if sfx_wav is not None:
-        graph = (f"{voice};{music};[3:a]aformat=channel_layouts=stereo,loudnorm=I={SFX_LUFS}:TP=-6:LRA=18[s];[v]asplit[v1][v2];"
+        graph = (f"{voice};{music};[3:a]aformat=channel_layouts=stereo,loudnorm=I={SFX_LUFS}:TP=-6:LRA=18,aresample=48000[s];[v]asplit[v1][v2];"
                  f"[m0][v2]sidechaincompress=threshold=0.05:ratio=3:attack=20:release=400[md];"
                  f"[v1][md][s]amix=inputs=3:normalize=0:duration=first,loudnorm=I=-14:TP=-2:LRA=9[a]")
         inputs = ["-i", str(video), "-i", str(voice_wav), "-i", str(music_wav), "-i", str(sfx_wav)]

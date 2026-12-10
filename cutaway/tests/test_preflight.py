@@ -37,3 +37,14 @@ def test_render_workflow_pins_runner():
     from pathlib import Path
     wf = (Path(__file__).resolve().parents[2] / ".github/workflows/cutaway-render.yml").read_text()
     assert "runs-on: ubuntu-24.04" in wf and "runs-on: ubuntu-latest" not in wf
+
+
+def test_mix_resamples_after_loudnorm():
+    """10-12-2026: con ffmpeg 6.1 el mezclado se colgaba (loudnorm a 192 kHz + sidechaincompress). Cada loudnorm de entrada va seguido de aresample."""
+    import inspect
+    from cutaway.engine import run
+    src = inspect.getsource(run.mix)
+    for lufs in ("VOICE_LUFS", "MUSIC_LUFS", "SFX_LUFS"):
+        seg = src[src.index("{" + lufs + "}"):]
+        assert seg.index("aresample=48000") < seg.index("]"), lufs
+    assert "apad=whole_dur" in src
