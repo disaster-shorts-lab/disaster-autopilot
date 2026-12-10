@@ -388,7 +388,11 @@
     "lens",
     "cockpit",
     "globe",
-    "photo"
+    "photo",
+    "mascot",
+    "shark",
+    "cross",
+    "gull"
   ],
   "info_backgrounds": [
     "navy",
@@ -399,7 +403,14 @@
     "dusk",
     "fog",
     "paper",
-    "storm"
+    "storm",
+    "pink_burst",
+    "yellow_burst",
+    "red",
+    "green",
+    "sea",
+    "beach",
+    "purple"
   ],
   "info_tones": [
     "white",

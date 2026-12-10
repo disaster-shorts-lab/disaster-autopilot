@@ -1,0 +1,733 @@
+{
+ "episode_id": "2026-12-10-shark-survival-comedy-01-en",
+ "title": "How to survive a shark attack (Mayday Mike)",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "survival",
+ "music": "tension_v2",
+ "loop": false,
+ "hook": {
+  "type": "ending_first"
+ },
+ "experiment": "Primer vídeo de humor: guía de supervivencia con Mayday Mike, chistes de EE. UU. y fondos de colores (estilo Shorts de humor)",
+ "protagonist": {
+  "name": "Mike",
+  "goal": "make it back to the beach alive"
+ },
+ "promise": {
+  "line": "Can he make it back to the beach?",
+  "payoff": "s11"
+ },
+ "characters": [],
+ "sources": [
+  {
+   "id": "isaf",
+   "title": "Florida Museum — Quick Tips (International Shark Attack File)",
+   "url": "https://www.floridamuseum.ufl.edu/shark-attacks/reduce-risk/quick-tips/"
+  },
+  {
+   "id": "npr",
+   "title": "NPR — Shark attacks: what to do (2024)",
+   "url": "https://www.npr.org/2024/07/10/nx-s1-5034982/shark-attacks-what-to-do"
+  },
+  {
+   "id": "journal",
+   "title": "TheJournal.ie — what to do if you meet a shark (Florida Museum odds)",
+   "url": "https://www.thejournal.ie/article.php?id=2235978"
+  },
+  {
+   "id": "isaf_odds",
+   "title": "Florida Museum — Shark attack compared to other risks",
+   "url": "https://www.floridamuseum.ufl.edu/shark-attacks/odds/compare-risk/"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "text": "Florida Museum ISAF quick tips: if a shark gets near you, maintain eye contact and slowly move away and, if possible, exit the water; if the shark tries to bite you, hit it in the eyes and gills.",
+   "source_ids": [
+    "isaf"
+   ]
+  },
+  {
+   "id": "c2",
+   "text": "The Florida Fish and Wildlife Conservation Commission recommends not wearing shiny jewelry in the water, which can appear to a shark like fish scales.",
+   "source_ids": [
+    "npr"
+   ]
+  },
+  {
+   "id": "c3",
+   "text": "The International Shark Attack File counted 69 unprovoked shark bites worldwide in 2023.",
+   "source_ids": [
+    "npr"
+   ]
+  },
+  {
+   "id": "c5",
+   "text": "The Florida Museum's advice when a shark is near ends with getting out: slowly move away and, if possible, exit the water.",
+   "source_ids": [
+    "isaf"
+   ]
+  },
+  {
+   "id": "c4",
+   "text": "According to the Florida Museum of Natural History, you are much more likely to be killed by a lightning strike than by a shark.",
+   "source_ids": [
+    "journal",
+    "isaf_odds"
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "A shark is coming for Mike. Right now.",
+   "claim_ids": [
+    "c1"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "sea",
+    "transition": "whip",
+    "beats": [
+     {
+      "head": "SHARK",
+      "hi": "ATTACK",
+      "hi_tone": "red",
+      "graphic": [
+       {
+        "type": "shark",
+        "motion": "bite",
+        "x": 0.42,
+        "y": 1180,
+        "scale": 0.95
+       },
+       {
+        "type": "mascot",
+        "pose": "panic",
+        "mood": "shock",
+        "x": 0.72,
+        "y": 1500,
+        "scale": 0.75
+       }
+      ],
+      "shake": true
+     },
+     {
+      "on": "right now",
+      "head": "RIGHT",
+      "hi": "NOW",
+      "hi_tone": "red",
+      "graphic": [
+       {
+        "type": "shark",
+        "motion": "circle",
+        "x": 0.5,
+        "y": 1250,
+        "scale": 0.9
+       },
+       {
+        "type": "mascot",
+        "pose": "swim",
+        "mood": "scared",
+        "x": 0.5,
+        "y": 1300,
+        "scale": 0.8
+       }
+      ]
+     }
+    ]
+   },
+   "pace": "fast"
+  },
+  {
+   "id": "s2",
+   "narration": "Mike is a lifeguard. Technically. He watched one YouTube video. Can he make it back to the beach?",
+   "claim_ids": [
+    "c1"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "yellow_burst",
+    "transition": "whip",
+    "beats": [
+     {
+      "head": "MIKE",
+      "hi": "LIFEGUARD",
+      "graphic": {
+       "type": "mascot",
+       "pose": "flex",
+       "mood": "smug",
+       "x": 0.5,
+       "y": 1360,
+       "scale": 1.05
+      }
+     },
+     {
+      "on": "technically",
+      "head": "TECHNICALLY",
+      "tone": "red",
+      "graphic": {
+       "type": "mascot",
+       "pose": "shrug",
+       "mood": "smug",
+       "x": 0.5,
+       "y": 1360,
+       "scale": 1.05
+      }
+     },
+     {
+      "on": "watched",
+      "head": "ONE",
+      "hi": "YOUTUBE VIDEO",
+      "graphic": {
+       "type": "mascot",
+       "pose": "sit",
+       "mood": "happy",
+       "x": 0.5,
+       "y": 1360,
+       "scale": 1.05,
+       "prop": "phone"
+      }
+     },
+     {
+      "on": "can he",
+      "head": "BACK TO",
+      "hi": "THE BEACH?",
+      "graphic": [
+       {
+        "type": "shark",
+        "motion": "circle",
+        "x": 0.5,
+        "y": 1250,
+        "scale": 0.9
+       },
+       {
+        "type": "mascot",
+        "pose": "swim",
+        "mood": "scared",
+        "x": 0.5,
+        "y": 1300,
+        "scale": 0.8
+       }
+      ],
+      "bg": "sea"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "Step one: lose the bling. Shiny jewelry looks like fish scales. Sorry, grandpa's gold chain.",
+   "claim_ids": [
+    "c2"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "red",
+    "transition": "whip",
+    "beats": [
+     {
+      "head": "LOSE THE",
+      "hi": "BLING",
+      "graphic": {
+       "type": "mascot",
+       "pose": "point",
+       "mood": "smug",
+       "x": 0.5,
+       "y": 1360,
+       "scale": 1.0
+      }
+     },
+     {
+      "on": "shiny",
+      "head": "SHINY =",
+      "hi": "FISH SCALES",
+      "graphic": [
+       {
+        "type": "mascot",
+        "pose": "stand",
+        "mood": "shock",
+        "x": 0.62,
+        "y": 1360,
+        "scale": 0.9,
+        "prop": "fish"
+       },
+       {
+        "type": "shark",
+        "motion": "circle",
+        "x": 0.5,
+        "y": 1500,
+        "scale": 0.9
+       }
+      ]
+     },
+     {
+      "on": "sorry",
+      "head": "SORRY,",
+      "hi": "GRANDPA",
+      "graphic": {
+       "type": "cross",
+       "y": 1050
+      }
+     }
+    ],
+    "tag": "STEP 1"
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "Step two: eye contact. Stare at it like it owes you money.",
+   "claim_ids": [
+    "c1"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "sea",
+    "transition": "whip",
+    "beats": [
+     {
+      "head": "EYE",
+      "hi": "CONTACT",
+      "graphic": [
+       {
+        "type": "shark",
+        "motion": "swim",
+        "x": 0.5,
+        "y": 900,
+        "scale": 0.75
+       },
+       {
+        "type": "mascot",
+        "pose": "stand",
+        "mood": "angry",
+        "x": 0.5,
+        "y": 1500,
+        "scale": 0.85
+       }
+      ]
+     },
+     {
+      "on": "stare",
+      "head": "IT OWES YOU",
+      "hi": "MONEY",
+      "graphic": {
+       "type": "mascot",
+       "pose": "think",
+       "mood": "angry",
+       "x": 0.5,
+       "y": 1360,
+       "scale": 1.1
+      }
+     }
+    ],
+    "tag": "STEP 2"
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "Step three: back away slowly. Do not moonwalk. This is not the halftime show.",
+   "claim_ids": [
+    "c1"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "sea",
+    "transition": "whip",
+    "beats": [
+     {
+      "head": "BACK AWAY",
+      "hi": "SLOWLY",
+      "graphic": [
+       {
+        "type": "shark",
+        "motion": "circle",
+        "x": 0.5,
+        "y": 1250,
+        "scale": 0.9
+       },
+       {
+        "type": "mascot",
+        "pose": "swim",
+        "mood": "scared",
+        "x": 0.3,
+        "y": 1300,
+        "scale": 0.8
+       }
+      ],
+      "bg": "sea"
+     },
+     {
+      "on": "moonwalk",
+      "head": "DO NOT",
+      "hi": "MOONWALK",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "mascot",
+       "pose": "run",
+       "mood": "smug",
+       "x": 0.5,
+       "y": 1360,
+       "scale": 1.0
+      },
+      "bg": "purple"
+     },
+     {
+      "on": "halftime",
+      "head": "NOT THE",
+      "hi": "HALFTIME SHOW",
+      "graphic": {
+       "type": "cross",
+       "y": 1050
+      }
+     }
+    ],
+    "tag": "STEP 3"
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "If it bites, hit the eyes and the gills. Hard.",
+   "claim_ids": [
+    "c1"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "sea",
+    "transition": "whip",
+    "beats": [
+     {
+      "head": "IF IT",
+      "hi": "BITES",
+      "hi_tone": "red",
+      "graphic": [
+       {
+        "type": "shark",
+        "motion": "bite",
+        "x": 0.4,
+        "y": 1120,
+        "scale": 0.9
+       },
+       {
+        "type": "mascot",
+        "pose": "panic",
+        "mood": "shock",
+        "x": 0.78,
+        "y": 1480,
+        "scale": 0.7
+       }
+      ],
+      "shake": true
+     },
+     {
+      "on": "eyes",
+      "head": "EYES +",
+      "hi": "GILLS",
+      "graphic": [
+       {
+        "type": "shark",
+        "motion": "swim",
+        "x": 0.36,
+        "y": 1000,
+        "scale": 0.8
+       },
+       {
+        "type": "mascot",
+        "pose": "punch",
+        "mood": "angry",
+        "x": 0.72,
+        "y": 1500,
+        "scale": 0.8
+       }
+      ],
+      "flash": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "Fight like it's Black Friday and that shark grabbed the last TV.",
+   "claim_ids": [
+    "c1"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "red",
+    "transition": "whip",
+    "beats": [
+     {
+      "head": "BLACK",
+      "hi": "FRIDAY",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "mascot",
+       "pose": "punch",
+       "mood": "angry",
+       "x": 0.5,
+       "y": 1360,
+       "scale": 1.1
+      },
+      "shake": true
+     },
+     {
+      "on": "last tv",
+      "head": "THE",
+      "hi": "LAST TV",
+      "graphic": [
+       {
+        "type": "shark",
+        "motion": "flee",
+        "x": 0.5,
+        "y": 1100,
+        "scale": 0.8
+       },
+       {
+        "type": "mascot",
+        "pose": "flex",
+        "mood": "smug",
+        "x": 0.5,
+        "y": 1500,
+        "scale": 0.8
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "Step four: get out of the water. Calmly. Not screaming like a car alarm.",
+   "claim_ids": [
+    "c1"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "sea",
+    "transition": "whip",
+    "beats": [
+     {
+      "head": "GET OUT OF",
+      "hi": "THE WATER",
+      "graphic": {
+       "type": "mascot",
+       "pose": "swim",
+       "mood": "scared",
+       "x": 0.5,
+       "y": 1320,
+       "scale": 0.85
+      },
+      "bg": "sea"
+     },
+     {
+      "on": "calmly",
+      "head": "CALMLY",
+      "tone": "red",
+      "graphic": {
+       "type": "mascot",
+       "pose": "stand",
+       "mood": "smug",
+       "x": 0.5,
+       "y": 1360,
+       "scale": 1.0
+      },
+      "bg": "beach"
+     },
+     {
+      "on": "screaming",
+      "head": "NOT LIKE A",
+      "hi": "CAR ALARM",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "mascot",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.5,
+       "y": 1360,
+       "scale": 1.05
+      },
+      "bg": "red"
+     }
+    ],
+    "tag": "STEP 4"
+   }
+  },
+  {
+   "id": "s9",
+   "narration": "Fun fact: there were only sixty-nine unprovoked shark bites worldwide in twenty twenty-three.",
+   "claim_ids": [
+    "c3"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "green",
+    "transition": "whip",
+    "beats": [
+     {
+      "head": "FUN",
+      "hi": "FACT",
+      "graphic": {
+       "type": "mascot",
+       "pose": "point",
+       "mood": "happy",
+       "x": 0.5,
+       "y": 1360,
+       "scale": 1.0
+      }
+     },
+     {
+      "on": "sixty-nine",
+      "head": "ONLY 69",
+      "hi": "SHARK BITES",
+      "graphic": {
+       "type": "icons",
+       "icon": "person",
+       "n": 69,
+       "lost": 0,
+       "tone": "yellow"
+      }
+     },
+     {
+      "on": "worldwide",
+      "head": "WORLDWIDE",
+      "hi": "IN 2023",
+      "graphic": {
+       "type": "counter",
+       "from": 0,
+       "to": 69,
+       "tone": "yellow",
+       "seconds": 1.4
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "s10",
+   "narration": "You're more likely to be killed by lightning. So technically the sky hates you more.",
+   "claim_ids": [
+    "c4"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "storm",
+    "transition": "whip",
+    "beats": [
+     {
+      "head": "LIGHTNING",
+      "hi": "IS WORSE",
+      "graphic": {
+       "type": "mascot",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.5,
+       "y": 1360,
+       "scale": 1.0
+      },
+      "bg": "storm",
+      "flash": true
+     },
+     {
+      "on": "sky hates",
+      "head": "THE SKY",
+      "hi": "HATES YOU",
+      "graphic": {
+       "type": "mascot",
+       "pose": "shrug",
+       "mood": "dead",
+       "x": 0.5,
+       "y": 1360,
+       "scale": 1.0
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "s11",
+   "narration": "Mike makes it to the beach alive! Then a seagull steals his hot dog.",
+   "claim_ids": [
+    "c5"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "beach",
+    "transition": "whip",
+    "beats": [
+     {
+      "head": "MIKE",
+      "hi": "MADE IT!",
+      "hi_tone": "green",
+      "graphic": {
+       "type": "mascot",
+       "pose": "flex",
+       "mood": "happy",
+       "x": 0.5,
+       "y": 1360,
+       "scale": 1.1,
+       "prop": "hotdog"
+      }
+     },
+     {
+      "on": "seagull",
+      "head": "A SEAGULL",
+      "hi": "STOLE HIS HOT DOG",
+      "hi_tone": "red",
+      "graphic": [
+       {
+        "type": "mascot",
+        "pose": "dead",
+        "mood": "dead",
+        "x": 0.5,
+        "y": 1360,
+        "scale": 1.0
+       },
+       {
+        "type": "gull",
+        "hotdog": true,
+        "y": 820
+       }
+      ]
+     }
+    ]
+   },
+   "reveal": true
+  },
+  {
+   "id": "s12",
+   "narration": "Would you punch the shark, or swim for your life?",
+   "claim_ids": [
+    "c1"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "pink_burst",
+    "transition": "fade",
+    "beats": [
+     {
+      "head": "PUNCH IT",
+      "hi": "OR SWIM?",
+      "graphic": {
+       "type": "mascot",
+       "pose": "point",
+       "mood": "smug",
+       "x": 0.5,
+       "y": 1360,
+       "scale": 1.1
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "metadata": {
+  "youtube_title": "A Shark Attacks a Lifeguard: 4 Steps to Survive",
+  "hashtags": [
+   "#SharkAttack",
+   "#SurvivalTips",
+   "#Funny"
+  ]
+ }
+}

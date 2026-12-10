@@ -339,6 +339,16 @@ el titular ya cuenta la historia. `characters` puede ser `[]`.
   y «pin» al aparecer puntos del mapa. `visual.sounds` funciona igual que en las demás escenas.
 - Ejemplo completo: `episodes/2026-11-26-united-232-01-en.json`.
 
+### Humor con Mayday Mike (Luis, 10-12-2026)
+Guías de supervivencia en broma al estilo de los Shorts de humor de personaje plano, en inglés y con chistes de EE. UU., pero con
+**personaje propio** (nunca copiar el de otro canal): Mayday Mike, socorrista torpe con casco amarillo, chaleco naranja y bigote
+(`cutaway/render/src/Comedy.tsx`). Se hace con escenas `info` (estilo infografía): `tag` = «STEP 1…», un titular por chiste.
+- Gráficos: `mascot` `{pose: stand|panic|run|point|flex|dead|swim|punch|think|shrug|sit|wave, mood: happy|scared|smug|dead|angry|shock,
+  x, y, scale, flip, prop: fish|phone|drink|hotdog}` · `shark` `{motion: swim|bite|circle|flee, x, y, scale, flip}` · `cross` (aspa roja
+  «¡NO!») · `gull` `{hotdog?}` (gaviota que cruza).
+- Fondos: `pink_burst`, `yellow_burst` (rayos que giran), `red`, `green`, `purple`, `sea` (cielo + mar con olas), `beach`.
+- Los chistes son inventados, **los consejos y las cifras no**: cada dato con su claim y fuente. Nunca humor sobre víctimas reales.
+
 ### Qué estilo elegir (norma de Luis, 25-11-2026: alternar según la historia)
 - **Infografía** cuando la historia se cuenta mejor con **datos, mapas y causas**: rutas y desvíos, cifras que impresionan
   (velocidades, caudales, víctimas/supervivientes), cadenas de fallos técnicos, rumor frente a causa real, «qué queda hoy»,

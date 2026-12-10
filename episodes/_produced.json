@@ -535,6 +535,15 @@
    "date": "1945-07-30",
    "experiment": "Mar en corte 2D con tiburones bajo la superficie + gancho fijo arriba desde el fotograma 0",
    "note": "Luis 10-12 16:51: «Haz un vídeo y súbelo». Protagonista Capt. Charles McVay. Gancho ending_first + hook.header. Hashtags B. Piezas nuevas: warship (crucero), shark, torpedo."
+  },
+  {
+   "id": "2026-12-10-shark-survival-comedy-01-en",
+   "case": "How to survive a shark attack (humor, Mayday Mike)",
+   "pillar": "survival",
+   "style": "infographic",
+   "status": "drafted",
+   "experiment": "Primer vídeo de humor: guía de supervivencia con Mayday Mike, chistes de EE. UU. y fondos de colores",
+   "note": "Luis 10-12 17:49: probar el estilo de los Shorts de humor de @elrizoloco en inglés con bromas de EE. UU.; en Mayday Atlas, tema libre. Personaje propio Mayday Mike (Comedy.tsx), consejos reales con fuente (Florida Museum ISAF, NPR)."
   }
  ],
  "series_pending": []

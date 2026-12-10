@@ -9,6 +9,7 @@ import { InfoBeat, InfoGraphic, InfoTone, InfoVisual } from "./types";
 import { EASE, clamp, rand } from "./util";
 import { Vehicle, VEHICLE_LEN } from "./Vehicles";
 import { LEN2 } from "./Vehicles2";
+import { COMEDY_BG, COMEDY_GRAPHICS, ComedyLayer } from "./Comedy";
 
 /* ============================================================================================
  * Estilo «infografía» (Mayday Atlas, 25-11-2026): gráficos planos + titular cinético que
@@ -35,11 +36,12 @@ const COAST110 = feature(countries110 as any, (countries110 as any).objects.land
 const COUNTRIES110 = (feature(countries110 as any, (countries110 as any).objects.countries) as any).features as any[];   // costa simplificada: el halo de la plataforma con 50m costaba ~0,7 s/fotograma
 
 // --------------------------------------------------------------------------------- fondos
-export const INFO_BGS = ["navy", "slate", "night", "dark", "ice", "dusk", "fog", "paper", "storm"] as const;
-const LIGHT = new Set(["paper", "ice"]);   // fondos claros: texto oscuro
+export const INFO_BGS = ["navy", "slate", "night", "dark", "ice", "dusk", "fog", "paper", "storm", "pink_burst", "yellow_burst", "red", "green", "sea", "beach", "purple"] as const;
+const LIGHT = new Set(["paper", "ice", "yellow_burst", "beach"]);   // fondos claros: texto oscuro
 const BG: Record<string, [string, string]> = {
   navy: ["#132033", "#080d15"], slate: ["#a3aab3", "#5c636c"], night: ["#0d1119", "#05070b"],
   dark: ["#1b1f25", "#0c0e11"], ice: ["#d9e3ec", "#9fb2c3"], dusk: ["#3a3550", "#14121d"], fog: ["#b9bec4", "#7d848c"], paper: ["#fbfaf7", "#ecebe6"], storm: ["#2a3038", "#111418"],
+  ...COMEDY_BG,
 };
 
 const Background: React.FC<{ bg: string; ground: boolean; t: number; uid: string }> = ({ bg, ground, t, uid }) => {
@@ -50,6 +52,7 @@ const Background: React.FC<{ bg: string; ground: boolean; t: number; uid: string
       <radialGradient id={`${uid}-vig`} cx="0.5" cy="0.48" r="0.78"><stop offset="0.55" stopColor="#000" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity={bg === "paper" ? 0.08 : 0.5} /></radialGradient>
     </defs>
     <rect width={SW} height={SH} fill={`url(#${uid}-bg)`} />
+    <ComedyLayer bg={bg} t={t} />
     {bg === "night" ? [...Array(70)].map((_, i) => <circle key={i} cx={rand(i) * SW} cy={rand(i + 99) * (ground ? GY : SH)} r={1 + rand(i + 7) * 2.2} fill="#fff"
       opacity={0.25 + 0.35 * Math.abs(Math.sin(t * (0.6 + rand(i + 3)) + i))} />) : null}
     {ground ? <g>
@@ -749,9 +752,10 @@ const GRAPHICS: Record<string, React.FC<GP>> = {
   photo: PhotoG, globe: GlobeG, cockpit: CockpitG, descent: DescentG, scale_stack: ScaleStackG, thermo: ThermoG, burst: BurstG, flow: FlowG, lens: LensG,
   chart: ChartG, chapter: ChapterG, radar: RadarG, bars: BarsG, clock: ClockG, calendar: CalendarG, cards: CardsG,
   vehicle: VehicleG, map: MapG, icons: IconsG, counter: CounterG, versus: VersusG, timeline: TimelineG, section: SectionG,
+  ...COMEDY_GRAPHICS,
 };
 export const INFO_GRAPHICS = Object.keys(GRAPHICS);
-// para el test de sincronía con spec.json: case "vehicle": case "map": case "icons": case "counter": case "versus": case "timeline": case "section": case "chapter": case "radar": case "bars": case "clock": case "calendar": case "cards": case "chart": case "descent": case "scale_stack": case "thermo": case "burst": case "flow": case "lens": case "cockpit": case "globe": case "photo":
+// para el test de sincronía con spec.json: case "vehicle": case "map": case "icons": case "counter": case "versus": case "timeline": case "section": case "chapter": case "radar": case "bars": case "clock": case "calendar": case "cards": case "chart": case "descent": case "scale_stack": case "thermo": case "burst": case "flow": case "lens": case "cockpit": case "globe": case "photo": case "mascot": case "shark": case "cross": case "gull":
 
 const asList = (g: InfoGraphic | InfoGraphic[] | null | undefined): G[] => (g ? (Array.isArray(g) ? g : [g]) : []) as G[];
 

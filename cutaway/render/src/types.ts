@@ -44,7 +44,7 @@ export interface ActorSpec {
 export interface VehicleSpec {
   type: "airliner" | "small_plane" | "jet" | "helicopter" | "ship" | "liner" | "steamer" | "boat" | "lifeboat" | "submarine" | "train" | "car" | "truck" | "rocket"
     | "jumbo" | "trijet" | "tanker_plane" | "bomber" | "cargo_ship" | "ferry" | "cruise" | "tanker" | "sailing_ship" | "raft" | "oil_rig"
-    | "freight_train" | "high_speed_train" | "bus" | "drill_rig" | "spacecraft" | "satellite" | "capsule" | "missile";
+    | "freight_train" | "high_speed_train" | "bus" | "drill_rig" | "spacecraft" | "satellite" | "capsule" | "missile" | "warship";
   open?: number | [number, number];        // ferry: visera abierta (0–1); apollo: bahía 4 reventada. [a, b] = se abre de a a b segundos
   blur?: boolean | number;                 // desenfoque de movimiento (por defecto sí; número = intensidad, false = sin)
   when?: [number, number];                 // segundos de la escena en que ocurre la animación de x/y/tilt/path (por defecto toda)
@@ -152,7 +152,7 @@ export interface CardVisual {
 export type InfoTone = "white" | "yellow" | "red" | "ice" | "green" | "grey";
 export type InfoBg = "navy" | "slate" | "night" | "dark" | "ice" | "dusk" | "fog" | "paper" | "storm";
 /** Gráfico del estilo infografía (InfoScene.tsx). Campos según `type`; ver EPISODE_FORMAT.md. */
-export interface InfoGraphic { type: "vehicle" | "map" | "icons" | "counter" | "versus" | "timeline" | "section" | "chapter" | "radar" | "bars" | "clock" | "calendar" | "cards" | "chart" | "descent" | "scale_stack" | "thermo" | "burst" | "flow" | "lens" | "cockpit" | "globe" | "photo"; [k: string]: unknown }
+export interface InfoGraphic { type: "vehicle" | "map" | "icons" | "counter" | "versus" | "timeline" | "section" | "chapter" | "radar" | "bars" | "clock" | "calendar" | "cards" | "chart" | "descent" | "scale_stack" | "thermo" | "burst" | "flow" | "lens" | "cockpit" | "globe" | "photo" | "mascot" | "shark" | "cross" | "gull"; [k: string]: unknown }
 export interface InfoBeat {
   on?: string;                             // palabra(s) de la narración que disparan el beat (la resuelve timeline.py)
   at?: number;                             // segundos desde el inicio de la escena (los rellena timeline.py)
