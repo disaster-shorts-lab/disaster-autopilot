@@ -118,13 +118,13 @@ vídeo por bueno, repasar la lista entera.
 
 ## Normas comunes de objetos y tamaños (Luis, 11-12-2026: «tienen que ser las mismas siempre», en TODOS los estilos)
 El estilo (2D, 3D, humor) puede cambiar; estas normas no. Cifras únicas en `cutaway/engine/world_rules.py` (`tests/test_world_rules.py`):
-persona de **1,8 m** y todo a escala real · una persona **≤ 1/4 del alto de pantalla** (480 px) · todo lo que se apoya **toca el suelo**
+persona de **1,8 m** y todo a escala real · una persona **≤ 1/4 del alto de pantalla** (480 px; Earl, narrador del humor, **1/3** por decisión de Luis 11-12: se acerca a la cámara) · todo lo que se apoya **toca el suelo**
 (o algo apoyado); solo flota lo que vuela o flota de verdad · el personaje **no se despega** del suelo · **nada delante** del personaje que
 deba taparlo. Al empezar un estilo o motor nuevo, aplicarlas antes de enseñar nada a Luis.
 
 ## Humor de Earl (Luis, 11-12-2026): voz, guion y transiciones como el Short de referencia de @elrizoloco
 `"format": "humor"`: de tú al espectador, remate en cada frase, 55–100 palabras, voz masculina rápida casi sin pausas, cortes secos,
-subtítulos karaoke y cuenta atrás; escenarios 3D de dibujos con Earl 2D que habla. Detalle en EPISODE_FORMAT.md («Estilo del humor»).
+subtítulos karaoke y cuenta atrás; escenarios 3D de dibujos con Earl 2D que habla. Earl elegido por Luis (11-12): versión CLASSIC (rodillas hacia delante, manos con pulgar) al 33 % del alto. Detalle en EPISODE_FORMAT.md («Estilo del humor»).
 Luis irá ajustándolo: cada ajuste se añade ahí sin perder los anteriores.
 
 ## Normas de viralidad (Luis, 3-12-2026: «haz los cambios necesarios para que tengan la mayor probabilidad de hacerse virales»)

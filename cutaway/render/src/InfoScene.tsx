@@ -9,7 +9,9 @@ import { InfoBeat, InfoGraphic, InfoTone, InfoVisual } from "./types";
 import { EASE, clamp, rand } from "./util";
 import { Vehicle, VEHICLE_LEN } from "./Vehicles";
 import { LEN2 } from "./Vehicles2";
-import { COMEDY_GRAPHICS, ComedyLayer, GroundCtx } from "./Comedy";
+import { COMEDY_GRAPHICS, ComedyLayer, GroundCtx, EARL_SIZE } from "./Comedy";
+// tamaño del personaje del plano (o el elegido para Earl): la cámara 3D se ajusta a él
+const personSize = (gr: Record<string, unknown>[]) => (gr.find((g) => g.type === "mascot")?.size as number | undefined) ?? EARL_SIZE;
 import { COMEDY_SETS } from "./ComedySets";
 import { Toon3D } from "./Toon3D";
 
@@ -825,8 +827,8 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
       <g opacity={prv && prv.bg !== cur.bg ? xfade : 1}><Background bg={cur.bg} ground={cur.ground} t={t} uid={`${uid}-b1`} /></g>
     </svg>
     {/* escenarios 3D de dibujos: lienzo transparente entre el cielo (SVG de detrás) y los personajes (SVG de delante) */}
-    {prv && prv.bg !== cur.bg && xfade < 1 && prv.bg.startsWith("toon_") ? <Toon3D name={prv.bg} t={t} /> : null}
-    {cur.bg.startsWith("toon_") ? <Toon3D name={cur.bg} t={t} opacity={prv && prv.bg !== cur.bg ? xfade : 1} /> : null}
+    {prv && prv.bg !== cur.bg && xfade < 1 && prv.bg.startsWith("toon_") ? <Toon3D name={prv.bg} t={t} size={personSize(prv.gr)} /> : null}
+    {cur.bg.startsWith("toon_") ? <Toon3D name={cur.bg} t={t} size={personSize(cur.gr)} opacity={prv && prv.bg !== cur.bg ? xfade : 1} /> : null}
     <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}>
       <g transform={in3d ? undefined : `${sway} translate(${SW / 2},${SH / 2}) scale(${push * punch}) translate(${-SW / 2},${-SH / 2})`}>
         {prv && cur.changed && xfade < 1 ? <g transform={in3d ? undefined : `translate(${SW / 2},1000) scale(${1 + 0.12 * xfade}) translate(${-SW / 2},-1000)`}>{draw(prv, 1 - xfade, "o")}</g> : null}

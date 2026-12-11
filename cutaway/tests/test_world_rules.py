@@ -42,3 +42,11 @@ def test_humor_motion_targets_accept_the_reference_short():
     ref = {"any_moving_pct": 60.4, "dead_pct": 39.6, "longest_dead_s": 0.9, "composition_change_s": 4.51, "hard_cuts": 4}
     assert all(ok for *_, ok in verdict(ref, "humor"))
     assert not all(ok for *_, ok in verdict(ref, "cutaway"))   # en los demás estilos sigue la norma de ≤2 cortes secos
+
+
+def test_earl_size_is_the_one_luis_chose_and_comes_from_the_camera():
+    """Luis eligió (11-12-2026) Earl CLASSIC al 33 %: más cerca de la cámara, no más grande que el mundo."""
+    s = (SRC / "Comedy.tsx").read_text(encoding="utf-8")
+    assert f"EARL_SIZE: number | undefined = {W.NARRATOR_FRAC}" in s and 'EARL_LOOK = "classic"' in s
+    t = (SRC / "Toon3D.tsx").read_text(encoding="utf-8")
+    assert "fitPerson" in t and "PERSON_M" in t   # se acerca a la cámara manteniendo 1,8 m

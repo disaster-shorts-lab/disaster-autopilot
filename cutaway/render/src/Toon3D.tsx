@@ -130,23 +130,46 @@ const CAMS: Record<string, CamDef> = {
 };
 export const PERSON_M = 1.8, MAX_PERSON_FRAC = 0.25;   // = world_rules.py: persona de 1,8 m y nunca más de 1/4 del alto de pantalla
 const camDef = (name: string) => CAMS[name] ?? CAMS.toon_suburb;
-function poseCamera(c: THREE.PerspectiveCamera, d: CamDef, t: number) {
+function poseCamera(c: THREE.PerspectiveCamera, d: CamDef, t: number, dy = 0) {
   c.fov = d.fov; c.aspect = W / H; c.near = 0.1; c.far = 200;
-  c.position.set(d.pos[0] + (d.orbit ?? 2.2) * Math.sin(t * 0.35), d.pos[1] + 0.15 * Math.sin(t * 0.5), d.pos[2] - 1.2 * Math.min(1, t / 5));
-  c.lookAt(new THREE.Vector3(...d.look)); c.updateProjectionMatrix(); c.updateMatrixWorld();
+  c.position.set(d.pos[0] + (d.orbit ?? 2.2) * Math.sin(t * 0.35), d.pos[1] + dy + 0.15 * Math.sin(t * 0.5), d.pos[2] - 1.2 * Math.min(1, t / 5));
+  c.lookAt(new THREE.Vector3(d.look[0], d.look[1] + dy, d.look[2])); c.updateProjectionMatrix(); c.updateMatrixWorld();
+}
+/** Personaje más grande (Luis, 11-12-2026: «lo veo muy pequeño»): se acerca a la cámara (sigue midiendo 1,8 m junto a casas y coches)
+ *  y la cámara baja o sube para que sus pies sigan en y ≈ FEET_Y (encima de los subtítulos). Devuelve profundidad y ajuste de altura. */
+export const FEET_Y = 1480;
+const FIT = new Map<string, { Z: number; dy: number }>();
+function fitPerson(name: string, frac: number) {
+  const key = `${name}|${frac}`; const hit = FIT.get(key); if (hit) return hit;
+  const d = camDef(name); let Z = d.stand, dy = 0;
+  for (let it = 0; it < 4; it++) {
+    poseCamera(PCAM, d, 0, dy);
+    const hAt = (z: number) => toScreen(new THREE.Vector3(0, 0, z)).y - toScreen(new THREE.Vector3(0, PERSON_M, z)).y;
+    let lo = d.stand, hi = d.pos[2] - 2.5;
+    for (let i = 0; i < 30; i++) { const m = (lo + hi) / 2; if (hAt(m) < frac * H) lo = m; else hi = m; }
+    Z = lo;
+    let a = 0.6 - d.pos[1], b = 3;   // cámara nunca por debajo de 0,6 m
+    for (let i = 0; i < 30; i++) { const m = (a + b) / 2; poseCamera(PCAM, d, 0, m); if (toScreen(new THREE.Vector3(0, 0, Z)).y < FEET_Y) a = m; else b = m; }
+    dy = a;
+  }
+  const r = { Z, dy }; FIT.set(key, r); return r;
 }
 const PCAM = new THREE.PerspectiveCamera();
 const toScreen = (v: THREE.Vector3) => { const p = v.clone().project(PCAM); return { x: (p.x + 1) / 2 * W, y: (1 - p.y) / 2 * H }; };
 /** Dónde y de qué tamaño se dibuja una persona 2D en el escenario 3D: `fx` = posición horizontal pedida (0–1 del ancho, en el plano de partida).
  *  Devuelve pies en pantalla (x, y) y alto en píxeles de 1,8 m, limitado a 1/4 de la pantalla. */
-export function personOnSet(name: string, t: number, fx: number): { x: number; y: number; h: number } {
-  const d = camDef(name), Z = d.stand;
-  poseCamera(PCAM, d, 0);
+export function personOnSet(name: string, t: number, fx: number, frac?: number): { x: number; y: number; h: number } {
+  const d = camDef(name);
+  const f = frac ? fitPerson(name, frac) : { Z: d.stand, dy: 0 }, Z = f.Z;
+  poseCamera(PCAM, d, 0, f.dy);
   const a = toScreen(new THREE.Vector3(0, 0, Z)).x, b = toScreen(new THREE.Vector3(1, 0, Z)).x;
   const X = (fx * W - a) / (b - a);   // x del mundo que en el plano de partida cae en fx
-  poseCamera(PCAM, d, t);
+  poseCamera(PCAM, d, t, f.dy);
   const feet = toScreen(new THREE.Vector3(X, 0, Z)), head = toScreen(new THREE.Vector3(X, PERSON_M, Z));
-  return { x: feet.x, y: feet.y, h: Math.min(feet.y - head.y, MAX_PERSON_FRAC * H) };
+  const h = Math.min(feet.y - head.y, (frac ?? MAX_PERSON_FRAC) * H);
+  // nunca sale del encuadre cuando la cámara gira: su cuerpo (≈ 0,45 × alto de ancho) cabe siempre en pantalla
+  const m = 0.32 * h + 40;
+  return { x: Math.min(W - m, Math.max(m, feet.x)), y: feet.y, h };
 }
 
 function camera(k: Kit, name: string): Built {
@@ -456,7 +479,7 @@ const SETS: Record<string, () => Built> = { toon_suburb: suburb, toon_river: riv
   toon_whitehouse: whitehouse, toon_launch: () => launch(false), toon_liftoff: () => launch(true), toon_living: living, toon_highway: highway, toon_forest: forest };
 export const TOON_SETS = Object.keys(SETS);
 
-export const Toon3D: React.FC<{ name: string; t: number; opacity?: number }> = ({ name, t, opacity = 1 }) => {
+export const Toon3D: React.FC<{ name: string; t: number; opacity?: number; size?: number }> = ({ name, t, opacity = 1, size }) => {
   const ref = useRef<HTMLCanvasElement>(null);
   const rRef = useRef<THREE.WebGLRenderer | null>(null);
   const b = useMemo(() => (SETS[name] ?? suburb)(), [name]);
@@ -469,7 +492,7 @@ export const Toon3D: React.FC<{ name: string; t: number; opacity?: number }> = (
     }
     b.ups.forEach((u) => u(t));
     // cámara: deriva lateral lenta y acercamiento; el punto de mira no se mueve (el suelo bajo Earl casi no se desliza)
-    const c = b.cam; poseCamera(c, camDef(b.name), t);
+    const c = b.cam; poseCamera(c, camDef(b.name), t, size ? fitPerson(b.name, size).dy : 0);
     rRef.current.render(b.s, c);
   });
   return <canvas ref={ref} width={W * Q} height={H * Q} style={{ position: "absolute", inset: 0, width: W, height: H, opacity }} />;

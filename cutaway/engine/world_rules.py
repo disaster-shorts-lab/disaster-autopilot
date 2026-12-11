@@ -5,6 +5,7 @@ estamos reiniciando todo». El estilo de dibujo puede cambiar; estas normas no. 
 
 1. Una persona mide 1,8 m y todo lo demás va a su escala real (coche ~1,5 m de alto, puerta 2 m, casa de una planta ~5–7 m).
 2. Una persona nunca ocupa más de 1/4 del alto de la pantalla (480 px de 1920), con el zoom de la escena incluido.
+   Excepción (Luis, 11-12-2026): el narrador del humor (Earl) ocupa 1/3; para eso se acerca a la cámara, nunca se agranda respecto al mundo.
 3. Todo lo que se apoya toca el suelo (pies, ruedas, muebles, cajas) o toca algo que ya está apoyado; solo flota lo que de verdad
    vuela o flota (humo, pájaros, aviones en vuelo, restos en el agua).
 4. El personaje no se despega del suelo por su cuenta (sin balanceo vertical del cuerpo entero; los saltos son del propio rig).
@@ -22,3 +23,4 @@ PERSON_M = 1.8
 MAX_PERSON_FRAC = 0.25
 SCREEN_H = 1920
 MAX_PERSON_PX = int(SCREEN_H * MAX_PERSON_FRAC)
+NARRATOR_FRAC = 0.33   # Earl en el humor (elegido por Luis entre 25, 33 y 40 %)

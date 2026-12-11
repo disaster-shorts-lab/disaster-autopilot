@@ -6,6 +6,9 @@ import { personOnSet } from "./Toon3D";
 export const GroundCtx = React.createContext<{ name: string; t: number } | null>(null);
 /** Alto de Earl/Mike en su dibujo (de los pies a lo alto de la gorra), en unidades del SVG a escala 1. */
 export const MASCOT_H = 580;
+/** Aspecto y tamaño de Earl elegidos por Luis (prototipos del 11-12-2026: CLASSIC con rodilla arreglada y manos con pulgar, 33 %). */
+export const EARL_LOOK = "classic";
+export const EARL_SIZE: number | undefined = 0.33;   // Luis, 11-12-2026: el narrador del humor ocupa 1/3 del alto (world_rules.NARRATOR_FRAC)
 const MAX_PX = 1920 / 4;   // norma común: una persona nunca más de 1/4 del alto de pantalla
 import { EASE, clamp } from "./util";
 
@@ -164,13 +167,24 @@ const POSES: Record<string, Rig> = {
   cheer: R([165, 10], [165, 10], [0, 0], [0, 0], 0, -8), facepalm: R([10, 15], [120, 130], [0, 0], [0, 0], 4, 14), cross_arms: R([60, 120], [60, 120]),
 };
 
+// Variantes de Earl para elegir (Luis, 11-12-2026: «le falta algo, lo veo muy pequeño, una pierna medio bugueada»).
+// head/upper = escala de cabeza y tronco; leg = largo de piernas; limb = grosor de brazos y piernas; belly = barriga.
+type Look = { head: number; upper: number; leg: number; limb: number; belly: number; shades?: boolean; mustache?: boolean; toothpick?: boolean; eyes?: number; tank?: boolean };
+export const EARL_LOOKS: Record<string, Look> = {
+  classic: { head: 1, upper: 1, leg: 1, limb: 1, belly: 1 },
+  chunky: { head: 1.0, upper: 1.08, leg: 1.0, limb: 1.45, belly: 1.25, shades: true, toothpick: true },
+  chibi: { head: 1.4, upper: 0.92, leg: 0.8, limb: 1.35, belly: 1.15, eyes: 1.3 },
+  big: { head: 0.92, upper: 1.18, leg: 1.12, limb: 1.55, belly: 1.4, shades: true, mustache: true, tank: true },
+};
+
 const seg = (x: number, y: number, a1: number, a2: number, l1: number, l2: number, side: number) => {
   const r1 = ((side * a1) * Math.PI) / 180, r2 = ((side * (a1 + a2)) * Math.PI) / 180;
   const ex = x + Math.sin(r1) * l1, ey = y + Math.cos(r1) * l1, hx = ex + Math.sin(r2) * l2, hy = ey + Math.cos(r2) * l2;
   return { ex, ey, hx, hy };
 };
 
-export const Earl: React.FC<{ pose: MascotPose | string; mood: MascotMood; t: number; prop?: string; bt?: number; talk?: boolean; facing?: number; seat?: string }> = ({ pose, mood, t, prop, bt = 1, talk = true, seat }) => {
+export const Earl: React.FC<{ pose: MascotPose | string; mood: MascotMood; t: number; prop?: string; bt?: number; talk?: boolean; facing?: number; seat?: string; look?: string }> = ({ pose, mood, t, prop, bt = 1, talk = true, seat, look = "classic" }) => {
+  const lk = EARL_LOOKS[look] ?? EARL_LOOKS.classic;
   const run = pose === "run", walk = pose === "walk";
   const cyc = run ? t * 11 : t * 6.5;
   let rig = POSES[pose as string] ?? POSES.stand;
@@ -187,18 +201,24 @@ export const Earl: React.FC<{ pose: MascotPose | string; mood: MascotMood; t: nu
   // peso que cambia de pie en reposo (nunca estatua) y aplastamiento al pisar
   const sway = run || walk || pose === "sit" ? 0 : 5 * Math.sin(t * 1.1), squash = run || walk ? 1 - 0.03 * (1 - Math.abs(Math.sin(cyc))) : pose === "cheer" ? 1 + 0.05 * Math.cos(t * 10) : 1;
   const jit = pose === "panic" ? 5 * Math.sin(t * 40) : 0;
-  const hipY = -130 + r.crouch * 4 - bob, sit = pose === "sit";
+  const legDy = -130 * (lk.leg - 1);   // con piernas más largas o más cortas, todo lo de arriba sube o baja
+  const hipY = -130 + legDy + r.crouch * 4 - bob, sit = pose === "sit";
   const speech = useContext(SpeechCtx), mouthOpen = talk && mood !== "dead" ? speech : 0;   // boca sincronizada con la voz (Speech.ts)
   const head = (m: MascotMood) => <g>
     <path d={`M -86 -10 Q ${-112 - 6 * Math.sin(t * 9)} 90 -70 ${130 + 8 * Math.sin(t * 9) + 14 * mouthOpen} L 70 ${130 + 8 * Math.sin(t * 9 + 0.5) + 14 * mouthOpen} Q ${112 + 6 * Math.sin(t * 9)} 90 86 -10 Z`} fill={E_HAIR} stroke={INK} strokeWidth={6} />
     <circle r={94} fill={E_SKIN} stroke={INK} strokeWidth={7} />
     <circle cx={-94} cy={12} r={17} fill={E_SKIN} stroke={INK} strokeWidth={5} /><circle cx={94} cy={12} r={17} fill={E_SKIN} stroke={INK} strokeWidth={5} />
-    <EarlFace mood={m} t={t} open={m === "dead" ? 0 : mouthOpen} />
+    <g transform={`scale(${lk.eyes ?? 1},1)`}><EarlFace mood={m} t={t} open={m === "dead" ? 0 : mouthOpen} /></g>
     <path d="M -102 -40 Q -100 -150 0 -154 Q 100 -150 102 -40 Z" fill={E_CAP} stroke={INK} strokeWidth={7} />
     <path d="M -64 -44 Q -60 -140 0 -144 Q 60 -140 64 -44 Z" fill="#fff" stroke={INK} strokeWidth={5} />
     {[...Array(6)].map((_, i) => <line key={i} x1={-52 + i * 20} y1={-130} x2={-52 + i * 20} y2={-50} stroke="#ddd" strokeWidth={3} />)}
     <text y={-76} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={38} fill={E_CAP} stroke={INK} strokeWidth={1.5}>USA</text>
     <path d="M -110 -46 Q 0 -66 150 -30 Q 160 -18 140 -14 Q 0 -40 -110 -30 Z" fill={E_CAP} stroke={INK} strokeWidth={6} />
+    {lk.shades ? <g transform="translate(0,-30)">{/* gafas de sol de gasolinera */}
+      <path d="M -74 -8 L -8 -8 L -14 24 Q -40 34 -68 24 Z M 8 -8 L 74 -8 L 68 24 Q 40 34 14 24 Z" fill="#1d1d22" stroke={INK} strokeWidth={5} />
+      <line x1={-8} y1={-4} x2={8} y2={-4} stroke={INK} strokeWidth={6} /><path d="M -60 -2 L -40 -2 M 22 -2 L 42 -2" stroke="#7ad0ff" strokeWidth={5} strokeLinecap="round" /></g> : null}
+    {lk.mustache ? <path d="M -46 46 Q -24 30 0 40 Q 24 30 46 46 Q 40 62 24 54 Q 10 48 0 52 Q -10 48 -24 54 Q -40 62 -46 46 Z" fill={E_HAIR} stroke={INK} strokeWidth={4} /> : null}
+    {lk.toothpick ? <line x1={30} y1={62} x2={84} y2={52 + 6 * Math.sin(t * 3)} stroke="#e8c88a" strokeWidth={6} strokeLinecap="round" /> : null}
   </g>;
   if (pose === "dead") {
     return <g transform="translate(0,-40) rotate(-90)">
@@ -213,18 +233,23 @@ export const Earl: React.FC<{ pose: MascotPose | string; mood: MascotMood; t: nu
     return <g>{limb(x, y, p.ex, p.ey, w, c)}{limb(p.ex, p.ey, p.hx, p.hy, w * 0.92, c)}<circle cx={p.ex} cy={p.ey} r={w / 2} fill={c} />{end(p.hx, p.hy, side * (a[0] + a[1]))}</g>;
   };
   const boot = (hx: number, hy: number, ang: number, d: number) => <g transform={`translate(${hx},${hy}) rotate(${-ang * 0.3})`}><path d={`M -22 -14 L 18 -14 L ${18 + 30 * d} 0 L ${18 + 30 * d} 14 L -22 14 Z`} fill={E_BOOT} stroke={INK} strokeWidth={5} /></g>;
-  const hand = (hx: number, hy: number) => <circle cx={hx} cy={hy} r={18} fill={E_SKIN} stroke={INK} strokeWidth={4} />;
+  const hw = 18 * Math.sqrt(lk.limb);
+  const hand = (hx: number, hy: number) => <g transform={`translate(${hx},${hy})`}><ellipse rx={hw} ry={hw * 1.1} fill={E_SKIN} stroke={INK} strokeWidth={4} />
+    <ellipse cx={hw * 0.85} cy={-hw * 0.35} rx={hw * 0.42} ry={hw * 0.62} transform={`rotate(-30 ${hw * 0.85} ${-hw * 0.35})`} fill={E_SKIN} stroke={INK} strokeWidth={4} /></g>;
   const sh = -282 + r.crouch * 4 - bob + breath * 0.5;
   const body = <g transform={`translate(${jit + sway},0) scale(${2 - squash},${squash})`}>
     {/* piernas (detrás del torso) */}
     {sit && seat === "crate" ? <g><rect x={-90} y={-112} width={180} height={112} rx={6} fill="#c8963a" stroke={INK} strokeWidth={6} />{[-56, 0, 56].map((x) => <line key={x} x1={x} y1={-108} x2={x} y2={-4} stroke={INK} strokeWidth={4} opacity={0.4} />)}<rect x={-50} y={-76} width={100} height={36} fill="#f2e6c8" stroke={INK} strokeWidth={3} /><text x={0} y={-49} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={24} fill="#d6262e">BEER</text></g> : null}
     {sit ? <g>{limb(-26, -110, 74, -110, 32, E_JEAN)}{limb(26, -110, 94, -110, 32, E_JEAN)}{limb(74, -110, 74, -14, 30, E_JEAN)}{limb(94, -110, 100, -14, 30, E_JEAN)}</g>
-      : <g>{L(-28, hipY, r.ll, 62, 64, 1, 32, E_JEAN, (hx, hy, a) => boot(hx, hy + 6, a, 1))}{L(28, hipY, r.rl, 62, 64, -1, 32, E_JEAN, (hx, hy, a) => boot(hx, hy + 6, a, -1))}</g>}
-    <g transform={`rotate(${r.lean} 0 ${hipY}) translate(0,${r.crouch * 4 - bob})`}>
+      : <g>{/* las dos rodillas doblan hacia delante (antes la derecha doblaba al revés: la pierna «bugueada») */}
+        {L(-28 * lk.upper, hipY, r.ll, 62 * lk.leg, 64 * lk.leg, 1, 32 * lk.limb, E_JEAN, (hx, hy, a) => boot(hx, hy + 6, a, 1))}
+        {L(28 * lk.upper, hipY, r.rl, 62 * lk.leg, 64 * lk.leg, run || walk ? 1 : -1, 32 * lk.limb, E_JEAN, (hx, hy, a) => boot(hx, hy + 6, a, run || walk ? 1 : -1))}</g>}
+    <g transform={`rotate(${r.lean} 0 ${hipY}) translate(0,${legDy + r.crouch * 4 - bob}) translate(0,-130) scale(${lk.upper}) translate(0,130)`}>
       {/* brazo de atrás */}
-      {L(-66, -278 + breath * 0.5, r.la, 82, 78, -1, 26, E_SKIN, (hx, hy) => hand(hx, hy))}
+      {L(-66, -278 + breath * 0.5, r.la, 82, 78, -1, 26 * lk.limb, E_SKIN, (hx, hy) => hand(hx, hy))}
       <path d={`M -74 -300 L 74 -300 Q ${96 + breath} -200 84 -120 Q 0 ${-86 + breath} -84 -120 Q ${-96 - breath} -200 -74 -300 Z`} fill="#fff" stroke={INK} strokeWidth={6} />
-      <ellipse cx={4} cy={-150 + 4 * Math.sin(t * 9) * (run ? 1 : 0.2)} rx={70 + breath} ry={52} fill="#fff" stroke={INK} strokeWidth={5} />
+      <ellipse cx={4} cy={-160 + 4 * Math.sin(t * 9) * (run ? 1 : 0.2)} rx={(70 + breath) * lk.belly} ry={52 * Math.min(lk.belly, 1.12)} fill="#fff" stroke={INK} strokeWidth={5} />
+      {lk.tank ? <ellipse cx={-20} cy={-170} rx={16} ry={10} fill="#e8d8a8" opacity={0.8} /> : null}{/* mancha de mostaza */}
       {[-1, 1].map((d) => <g key={d}>
         <path d={`M ${74 * d} -300 Q ${96 * d} -200 ${84 * d} -120 L ${34 * d} -112 L ${26 * d} -296 Z`} fill={E_SHIRT} stroke={INK} strokeWidth={6} />
         {[-270, -230, -190, -150].map((y) => <line key={y} x1={30 * d} y1={y} x2={88 * d} y2={y} stroke="#7a1418" strokeWidth={6} />)}
@@ -233,9 +258,9 @@ export const Earl: React.FC<{ pose: MascotPose | string; mood: MascotMood; t: nu
       <path d="M -74 -300 L -30 -300 L -40 -116 L -84 -120 Q -96 -200 -74 -300 Z" fill="#000" opacity={0.14} />
       <ellipse cx={0} cy={-300} rx={64} ry={16} fill="#000" opacity={0.18} />
       <rect x={-80} y={-128} width={160} height={20} rx={6} fill="#5a3a1a" stroke={INK} strokeWidth={4} /><rect x={-20} y={-132} width={40} height={28} rx={4} fill="#d8b23a" stroke={INK} strokeWidth={4} />
-      <g transform={`translate(0,${-410 + breath * 0.6}) rotate(${r.tilt + 2 * Math.sin(t * 3)})`}>{head(mood)}</g>
+      <g transform={`translate(0,${-410 + breath * 0.6 - 94 * (lk.head - 1)}) rotate(${r.tilt + 2 * Math.sin(t * 3)}) scale(${lk.head / lk.upper})`}>{head(mood)}</g>
       {/* brazo de delante con el objeto en la mano */}
-      {L(66, sh + 4, r.ra, 82, 78, 1, 26, E_SKIN, (hx, hy) => <g>{hand(hx, hy)}
+      {L(66, sh + 4 - legDy, r.ra, 82, 78, 1, 26 * lk.limb, E_SKIN, (hx, hy) => <g>{hand(hx, hy)}
         {prop === "beer" ? <g transform={`translate(${hx},${hy - 10})`}><rect x={-20} y={-46} width={40} height={64} rx={8} fill="#c9d3dc" stroke={INK} strokeWidth={5} /><rect x={-20} y={-24} width={40} height={20} fill="#2f6bd8" /></g> : null}
         {prop === "flag" ? <g transform={`translate(${hx},${hy})`}><line x1={0} y1={0} x2={0} y2={-220} stroke="#8a6a3a" strokeWidth={8} />
           {[0, 1, 2, 3, 4, 5, 6].map((i) => <path key={i} d={`M 0 ${-220 + i * 13.7} Q 75 ${-220 + i * 13.7 + 6 * Math.sin(t * 5)} 150 ${-220 + i * 13.7} L 150 ${-206 + i * 13.7} Q 75 ${-206 + i * 13.7 + 6 * Math.sin(t * 5)} 0 ${-206 + i * 13.7} Z`} fill={i % 2 ? "#fff" : "#d6262e"} />)}
@@ -256,7 +281,7 @@ const MascotG: React.FC<GP> = ({ g, bt, t }) => {
   const gd = useContext(GroundCtx);
   const fx = mv ? mv[0] + (mv[1] - mv[0]) * EASE.inOut(clamp(bt / md)) : (g.x as number ?? 0.5);
   // En escenario 3D: pies en el suelo a su profundidad y 1,8 m de alto a la escala del mundo. En 2D: tamaño pedido, con tope de 1/4 de pantalla.
-  const on = gd ? personOnSet(gd.name, gd.t, fx) : null;
+  const on = gd ? personOnSet(gd.name, gd.t, fx, (g.size as number) ?? EARL_SIZE) : null;
   const x = on ? on.x : fx * SW, y = on ? on.y : (g.y as number) ?? 1330;
   const s = on ? on.h / MASCOT_H : Math.min(((g.scale as number) ?? 1) * 1.25, MAX_PX / MASCOT_H);
   const k = EASE.out(clamp(bt / 0.28));
@@ -264,7 +289,7 @@ const MascotG: React.FC<GP> = ({ g, bt, t }) => {
   return <g transform={`translate(${x},${y - bob}) scale(${(g.flip ? -1 : 1) * s * (0.85 + 0.15 * k)},${s * (0.85 + 0.15 * k)})`} opacity={clamp(bt / 0.12)}>
     <ellipse cx={0} cy={6 + bob} rx={110 * (1 - Math.min(0.4, Math.abs(bob) / 120))} ry={18} fill="#000" opacity={0.22} />
     {(g.who as string) === "earl"
-      ? <Earl pose={(g.pose as string) ?? "stand"} mood={(g.mood as MascotMood) ?? "smug"} t={t} bt={bt} prop={g.prop as string | undefined} talk={g.talk !== false} seat={g.seat as string | undefined} />
+      ? <Earl pose={(g.pose as string) ?? "stand"} mood={(g.mood as MascotMood) ?? "smug"} t={t} bt={bt} prop={g.prop as string | undefined} talk={g.talk !== false} seat={g.seat as string | undefined} look={(g.look as string) ?? EARL_LOOK} />
       : <Mike pose={(g.pose as MascotPose) ?? "stand"} mood={(g.mood as MascotMood) ?? "happy"} t={t} prop={g.prop as string | undefined} />}
   </g>;
 };
