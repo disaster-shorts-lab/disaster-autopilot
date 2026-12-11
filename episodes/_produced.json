@@ -616,11 +616,11 @@
   },
   {
    "id": "2026-12-12-captcha-robot-king-01-en",
-   "case": "Earl fails a CAPTCHA and becomes king of the robots (and a toaster)",
+   "case": "Earl fails a CAPTCHA and becomes king of the robots (and a toaster); sets: garage, trailer, mall, oval, kitchen",
    "pillar": "comedy",
    "style": "infographic",
    "status": "rendered",
-   "render_run": 48894834883
+   "render_run": 48899586312
   }
  ],
  "series_pending": []
