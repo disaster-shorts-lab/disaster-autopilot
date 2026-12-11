@@ -83,6 +83,19 @@ class Kit {
     this.ups.push((t) => { top.rotation.z = 0.04 * Math.sin(t * 1.4 + i); top.rotation.x = 0.02 * Math.sin(t * 1.1 + i); });
     return g;
   }
+  /** Miembro de la secta (vídeo «Bless you», 11-12-2026): túnica morada con capucha, cara con los ojos cerrados y vela. 1,8 m. */
+  cultist(x: number, z: number, i = 0, bow = 0) {
+    const g = this.solid(this.group(x, 0, z), "person"), b = this.group(0, 0, 0, g); g.rotation.y = 0.25 * (rnd(i + 3) - 0.5);
+    const robe = i % 3 === 2 ? 0x6a3a8a : 0x4a2a6a;
+    this.mesh(new THREE.ConeGeometry(0.4, 1.5, 14), robe, 0, 0.75, 0, 0.03, b);
+    this.box(0.5, 0.06, 0.06, 0xf2c84a, 0, 0.9, 0.2, 0.01, b);                                   // cordón dorado
+    this.ball(0.19, 0xe8b48a, 0, 1.58, 0.02, b);
+    this.mesh(new THREE.SphereGeometry(0.25, 16, 12, 0, Math.PI * 2, 0, 1.9), robe, 0, 1.6, -0.03, 0.03, b).rotation.x = -0.35;   // capucha
+    [-0.07, 0.07].forEach((ex) => this.box(0.07, 0.015, 0.01, 0x2a1a1a, ex, 1.6, 0.2, 0, b));     // ojos cerrados
+    const c = this.cyl(0.04, 0.04, 0.22, 0xfff6e0, 0.0, 1.0, 0.36, b, 8); this.mesh(new THREE.ConeGeometry(0.04, 0.1, 8), 0xffb02a, 0, 1.17, 0.36, 0, b).material = T(0xffb02a, 0.9); void c;
+    this.ups.push((t) => { b.rotation.x = bow + 0.05 * Math.sin(t * 3 + i); });   // se balancean al cantar
+    return g;
+  }
   bush(x: number, z: number, s = 1, c = 0x3f9a44, i = 0) {
     const g = this.group(x, 0, z); g.scale.setScalar(s); g.userData.kind = "plant";
     this.ball(0.45, shade(c, 0.85), -0.3, 0.32, 0, g); this.ball(0.5, c, 0.15, 0.38, 0.05, g); this.ball(0.36, shade(c, 1.12), 0.05, 0.62, 0.12, g);
@@ -208,7 +221,7 @@ const SUN: Record<string, [number, number, number]> = {
 export const sunOf = (name: string) => SUN[toonBase(name)] ?? SUN.toon_suburb;
 export const PERSON_M = 1.8, MAX_PERSON_FRAC = 0.25;   // = world_rules.py: persona de 1,8 m y nunca más de 1/4 del alto de pantalla
 /** Variantes «_tip»: el mismo escenario con la pantalla de propinas que persigue al personaje (vídeo de las propinas). */
-export const toonBase = (name: string) => name.replace(/_tip$/, "");
+export const toonBase = (name: string) => name.replace(/^(toon_[a-z]+)_[a-z]+$/, "$1");   // variantes: toon_<sitio>_<variante>
 const camDef = (name: string) => CAMS[toonBase(name)] ?? CAMS.toon_suburb;
 // Plano por beat (norma de ritmo: composición nueva cada ≤ 4,5 s): cada cambio de titular mueve la cámara a otro sitio a la misma
 // distancia (de lado o más baja), así Earl sigue al 33 % y el fondo cambia de verdad. [desplazamiento x, desvío de la mirada x, altura]
@@ -375,7 +388,7 @@ function camera(k: Kit, name: string): Built {
     for (const x of items) if (!x.ok && items.some((y) => y.ok && y.b.clone().expandByScalar(0.03).intersectsBox(x.b))) { x.ok = true; changed = true; }
   }
   // Norma común (escala real): cada pieza marcada mide lo que mide de verdad junto a una persona de 1,8 m (si no, el render se para).
-  const REAL: Record<string, [number, number]> = { car: [1.2, 2.2], house: [4.5, 12], tree: [3.5, 30] };
+  const REAL: Record<string, [number, number]> = { car: [1.2, 2.2], house: [4.5, 12], tree: [3.5, 30], person: [1.4, 2.0] };
   k.s.traverse((o) => { const r = REAL[o.userData.kind as string]; if (!r) return; const h = new THREE.Box3().setFromObject(o).getSize(new THREE.Vector3()).y;
     if (h < r[0] || h > r[1]) throw new Error(`${name}: ${o.userData.kind} de ${h.toFixed(2)} m de alto (real: ${r[0]}–${r[1]} m)`); });
   const loose = items.filter((x) => !x.ok);
@@ -430,6 +443,7 @@ function camera(k: Kit, name: string): Built {
 
 // ------------------------------------------------------------------ escenarios
 function suburb(v: "" | "driveway" | "locked" = ""): Built {
+  const bowMan = CULT === "bow";
   const k = new Kit(); k.light();
   k.ground(0x7cc95a);
   // calle de dos carriles (6,4 m) detrás del jardín, con bordillo y acera; la entrada de la casa queda fuera de la calzada
@@ -459,6 +473,7 @@ function suburb(v: "" | "driveway" | "locked" = ""): Built {
     }
   } else k.fence(-6, 6, 0.2);
   k.flag(-4.2, -0.2, 2.6);
+  if (bowMan) k.cultist(0.9, -0.3, 4, 0.35);   // el desconocido que estornudó, ya con túnica y haciendo reverencias
   const mb = k.solid(k.group(4.6, 0, 0.6), "mailbox"); k.cyl(0.05, 0.05, 1.0, 0x8a5a32, 0, 0.5, 0, mb); k.box(0.5, 0.36, 0.3, 0x3a4a9a, 0, 1.1, 0, 0.14, mb);
   // cada carril en su sentido y a su velocidad: los coches del mismo carril nunca se alcanzan y los de carriles distintos no se tocan
   const cars = [k.car(0xe74c3c, 0, RZ - 1.6, 0), k.car(0x2e86de, 0, RZ + 1.6, Math.PI, true), k.car(0xf1c40f, 0, RZ - 1.6, 0)];
@@ -589,9 +604,9 @@ function corn(follow = false): Built {
     k.ups.push((t) => { top.rotation.z = 0.06 * Math.sin(t * 2 - x * 0.4 + i); });
   };
   let i = 0;
-  for (let z = -2.3; z > -9.5; z -= 1.1) for (let x = -7; x <= 7; x += 1.0) { if ((Math.abs(x - 3.4) < 1.5 && z < -4.5) || (x > 4.4 && z > -3.6) || (Math.abs(x + 4.6) < 0.8 && Math.abs(z + 3.2) < 0.8)) continue; stalk(x + 0.3 * rnd(i), z, i++); }
+  for (let z = -2.3; z > -9.5; z -= 1.1) for (let x = -7; x <= 7; x += 1.0) { if ((CULT && z > -6.8 && Math.abs(x) < 6.2) || (Math.abs(x - 3.4) < 1.5 && z < -4.5) || (x > 4.4 && z > -3.6) || (Math.abs(x + 4.6) < 0.8 && Math.abs(z + 3.2) < 0.8)) continue; stalk(x + 0.3 * rnd(i), z, i++); }
   // espantapájaros, balas de paja y valla de madera
-  const sc = k.solid(k.group(-4.6, 0, -3.2), "prop"); k.cyl(0.05, 0.05, 2.2, 0x7a5634, 0, 1.1, 0, sc); k.box(1.4, 0.06, 0.06, 0x7a5634, 0, 1.6, 0, 0.02, sc);
+  const sc = k.solid(k.group(-4.6, 0, -3.2), "prop"); sc.visible = !CULT; if (CULT) sc.position.set(-9, 0, -12); k.cyl(0.05, 0.05, 2.2, 0x7a5634, 0, 1.1, 0, sc); k.box(1.4, 0.06, 0.06, 0x7a5634, 0, 1.6, 0, 0.02, sc);
   k.mesh(new THREE.CylinderGeometry(0.22, 0.3, 0.7, 8), 0x3a6ad6, 0, 1.35, 0, 0.03, sc); k.ball(0.2, 0xe8d8a8, 0, 1.95, 0, sc); k.mesh(new THREE.ConeGeometry(0.34, 0.3, 10), 0x8a6a3a, 0, 2.18, 0, 0.03, sc);
   k.ups.push((t) => { sc.rotation.z = 0.03 * Math.sin(t * 1.7); });
   [[5.4, 0.5], [6.6, 0.5], [6.0, 1.5]].forEach(([x, y]) => { const hb = k.solid(k.cyl(0.5, 0.5, 1.1, 0xe0c068, x, y, -2.5, undefined, 16), "prop"); hb.rotation.z = Math.PI / 2; });
@@ -620,6 +635,22 @@ function corn(follow = false): Built {
     flat(k, 0x9a7a4a, 400, 2.4, 0, 0.015, -0.4);
     const ev = k.car(0xf4f4f4, -8, -0.4, 0); k.box(2.0, 0.05, 1.5, 0x1d1d22, -0.2, 1.47, 0, 0.02, ev.body);
     k.ups.push((t) => { ev.g.position.x = -4.6 + Math.min(t, 6) * 0.9; ev.wheels.forEach((w) => (w.rotation.y = Math.min(t, 6) * 3)); });
+  }
+  // secta del «Bless you» en el maizal (11-12-2026): multitud, templo de maíz o solo las túnicas que dejaron al irse
+  if (CULT) {
+    const rows = CULT === "temple" ? [-2.6, -3.7] : [-2.6, -3.7, -4.8, -5.9];
+    rows.forEach((z, r) => { for (let x = -4.6 + (r % 2) * 0.6; x <= 4.4; x += 1.2) {
+      if (CULT === "left") { const robe = k.mesh(new THREE.ConeGeometry(0.42, 0.22, 12), 0x4a2a6a, x + 0.2 * rnd(r * 9 + x), 0.11, z, 0.02); robe.scale.set(1, 1, 0.7); robe.userData.decor = true; }
+      else k.cultist(x + 0.15 * rnd(r * 7 + x * 3), z, r * 10 + Math.round(x * 3));
+    } });
+    if (CULT === "temple") {   // templo escalonado de mazorcas con la cara de Earl
+      const tp = k.solid(k.group(0, 0, -6.2), "building");
+      [[4.4, 3.2, 0.5], [3.2, 2.4, 1.5], [2.0, 1.6, 2.5]].forEach(([w, d, y], j) => { k.box(w, 1.0, d, j % 2 ? 0xe8b830 : 0xf2c84a, 0, y, 0, 0.06, tp);
+        for (let x = -w / 2 + 0.25; x < w / 2; x += 0.35) k.box(0.18, 0.8, 0.05, 0x6a9a2a, x, y, d / 2 + 0.02, 0.02, tp); });
+      k.cyl(0.32, 0.38, 1.6, 0xf2c84a, 0, 3.8, 0, tp, 14); k.mesh(new THREE.ConeGeometry(0.3, 0.5, 14), 0xf2c84a, 0, 4.85, 0, 0.03, tp);
+      [-1, 1].forEach((sx) => { const lf = k.box(0.5, 1.3, 0.05, 0x5a9a2a, sx * 0.32, 3.6, 0.15, 0.02, tp); lf.rotation.z = sx * 0.35; });
+      const ban = label(k, ["EARL"], 1.6, 0.6, "#4a2a6a", "#f2c84a", 0, 0, 0); ban.removeFromParent(); ban.position.set(0, 2.5, 0.83); tp.add(ban); k.focus = ban;
+    }
   }
   return camera(k, follow ? "toon_cornroad" : "toon_corn");
 }
@@ -686,6 +717,7 @@ function whitehouse(): Built {
   k.ups.push((t) => drops.forEach((d, i) => { const p = (t * 1.2 + i / 6) % 1, a = (i / 6) * Math.PI * 2; d.position.set(-3.2 + Math.cos(a) * 0.9 * p, 1.3 + 1.2 * p - 2.2 * p * p, -3 + Math.sin(a) * 0.9 * p); }));
   [-7.5, -4.5, 4.5, 7.5].forEach((x, j) => { flat(k, 0x6a4a2a, 2.4, 0.8, x, 0.012, -2.0); [-0.8, -0.3, 0.2, 0.7].forEach((fx, q) => k.ball(0.14, [0xd6262e, 0xffffff, 0x2a6ad6][(j + q) % 3], x + fx, 0.14, -2.0)); });
   [-10, -6, 6, 10].forEach((x, j) => k.bush(x, -2.6, 1.2, 0x3f8a3a, j));
+  if (CULT === "lawn") [-2.4, -4.0].forEach((z, r) => [-1.0, 0.2, 1.4, 2.6, 3.8, 7.9].forEach((x, j) => { if (r === 1 && j === 5) return; k.cultist(x + r * 0.6, z, r * 20 + j, 0.25); }));
   // valla negra entre la fuente y el personaje
   for (let x = -12; x <= 12; x += 0.35) { k.box(0.06, 1.4, 0.06, 0x1d1d22, x, 0.7, -1.2, 0.01); k.mesh(new THREE.ConeGeometry(0.06, 0.15, 6), 0xc8a24a, x, 1.47, -1.2, 0); }
   k.box(24.5, 0.08, 0.06, 0x1d1d22, 0, 1.25, -1.2, 0.01); k.box(24.5, 0.08, 0.06, 0x1d1d22, 0, 0.25, -1.2, 0.01);
@@ -783,7 +815,7 @@ function highway(): Built {
   const SX = RX + RW / 2 + 1.2 + 4.4, SZ = -42;
   const sg = k.solid(k.group(SX, 0, SZ), "sign"); sg.rotation.y = -0.35; [-2.2, 2.2].forEach((x) => k.cyl(0.12, 0.12, 6.2, 0x8a8e96, x, 3.1, 0, sg));
   k.box(6.2, 3.8, 0.14, 0xffffff, 0, 4.4, 0, 0.08, sg); k.box(6.0, 3.6, 0.16, 0x2f7a3a, 0, 4.4, 0, 0.06, sg);
-  const lb = label(k, ["WELCOME TO", "OHIO"], 5.6, 3.2, "#2f7a3a", "#ffffff", 0, 0, 0); lb.removeFromParent(); lb.position.set(0, 4.4, 0.09); sg.add(lb);
+  const lb = CULT === "board" ? label(k, ["BLESSED", "BE EARL"], 5.6, 3.2, "#4a2a6a", "#f2c84a", 0, 0, 0) : label(k, ["WELCOME TO", "OHIO"], 5.6, 3.2, "#2f7a3a", "#ffffff", 0, 0, 0); lb.removeFromParent(); lb.position.set(0, 4.4, 0.09); sg.add(lb); if (CULT === "board") k.focus = lb;
   [[3.9, 1.2, 0x6aae4a], [-1.0, 2.4, 0x5a9e3a]].forEach(([dx, dz, c]) => k.bush(SX + dx, SZ + dz, 1.2, c, 1));
   k.zone(2.2, () => {   // granja lejana a tamaño real
     const barn = k.solid(k.group(-12, 0, -40), "building");
@@ -826,14 +858,21 @@ function forest(): Built {
 
 // ------------------------------------------------------------------ pantalla de propinas (vídeo de las propinas, 11-12-2026)
 let TIP: "" | "still" | "roll" = "";
+let CULT: "" | "bow" | "crowd" | "temple" | "board" | "lawn" | "survey" | "left" = "";
+const withCult = (fn: () => Built, mode: typeof CULT) => () => { CULT = mode; try { return fn(); } finally { CULT = ""; } };
 const withTip = (fn: () => Built, mode: "still" | "roll" = "still") => () => { TIP = mode; try { return fn(); } finally { TIP = ""; } };
 /** Pantalla de cobro con «ADD A TIP» y botones 20/25/30 % (el 30 % parpadea) y «No Tip» pequeño. */
 function tipScreen(k: Kit, w: number, h: number) {
+  const CULT_SCREEN = CULT === "survey";
   const cv = document.createElement("canvas"); cv.width = 512; cv.height = Math.round(512 * h / w); const c = cv.getContext("2d")!; const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
   const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false }));
   const H2 = cv.height;
   k.ups.push((t) => {
     c.fillStyle = "#ffffff"; c.fillRect(0, 0, 512, H2); c.fillStyle = "#1d1d22"; c.textAlign = "center"; c.textBaseline = "middle";
+    if (CULT_SCREEN) {   // encuesta real (OnePoll/Flonase, 2.000 estadounidenses): 6 de 10 dicen «bless you», solo hasta 3 estornudos
+      c.font = "900 50px Montserrat, Arial"; c.fillText("6 IN 10 SAY", 256, H2 * 0.2); c.fillStyle = "#6a3a8a"; c.font = "900 64px Montserrat, Arial"; c.fillText("BLESS YOU", 256, H2 * 0.46);
+      c.fillStyle = Math.sin(t * 8) > 0 ? "#d6262e" : "#1d1d22"; c.font = "900 44px Montserrat, Arial"; c.fillText("MAX 3 SNEEZES", 256, H2 * 0.74); tex.needsUpdate = true; return;
+    }
     c.font = "900 54px Montserrat, Arial"; c.fillText("ADD A TIP", 256, H2 * 0.16);
     ["20%", "25%", "30%"].forEach((txt, i) => { const hot = i === 2 && Math.sin(t * 8) > 0; c.fillStyle = hot ? "#d6262e" : "#2a6ad6"; const x = 20 + i * 164; c.fillRect(x, H2 * 0.3, 148, H2 * 0.38);
       c.fillStyle = "#fff"; c.font = "900 50px Montserrat, Arial"; c.fillText(txt, x + 74, H2 * 0.49); });
@@ -890,7 +929,9 @@ function coffee(): Built {
 
 const SETS: Record<string, () => Built> = { toon_suburb: () => suburb(), toon_driveway: () => suburb("driveway"), toon_locked: () => suburb("locked"), toon_cornroad: () => corn(true), toon_river: river, toon_nursery: nursery, toon_corn: () => corn(), toon_airport: airport,
   toon_whitehouse: whitehouse, toon_launch: () => launch(false), toon_liftoff: () => launch(true), toon_living: living, toon_highway: highway, toon_forest: forest, toon_coffee: coffee,
-  toon_suburb_tip: withTip(() => suburb("driveway"), "roll"), toon_living_tip: withTip(living), toon_airport_tip: withTip(airport), toon_whitehouse_tip: withTip(whitehouse), toon_liftoff_tip: withTip(() => launch(true)) };
+  toon_suburb_tip: withTip(() => suburb("driveway"), "roll"), toon_living_tip: withTip(living), toon_airport_tip: withTip(airport), toon_whitehouse_tip: withTip(whitehouse), toon_liftoff_tip: withTip(() => launch(true)),
+  toon_suburb_bow: withCult(() => suburb("driveway"), "bow"), toon_corn_cult: withCult(() => corn(), "crowd"), toon_corn_temple: withCult(() => corn(), "temple"), toon_corn_left: withCult(() => corn(), "left"),
+  toon_highway_cult: withCult(highway, "board"), toon_whitehouse_cult: withCult(whitehouse, "lawn"), toon_coffee_survey: withCult(coffee, "survey") };
 export const TOON_SETS = Object.keys(SETS);
 
 
@@ -1069,7 +1110,7 @@ export const Toon3D: React.FC<{ name: string; t: number; opacity?: number; size?
     if (insert && b.focus) {   // plano de detalle: la cámara se pone delante de la pantalla (cambia de composición de verdad)
       b.s.updateMatrixWorld(true); const p = b.focus.getWorldPosition(new THREE.Vector3()), n = new THREE.Vector3(0, 0, 1).applyQuaternion(b.focus.getWorldQuaternion(new THREE.Quaternion()));
       const w = new THREE.Box3().setFromObject(b.focus).getSize(new THREE.Vector3()).x;
-      c.position.copy(p).addScaledVector(n, Math.max(1.6, w * 2.4) * (1 - 0.06 * Math.min(1, t % 3))).add(new THREE.Vector3(0.08 * Math.sin(t * 0.9), 0.05, 0));
+      c.position.copy(p).addScaledVector(n, Math.max(1.6, w * 2.9) * (1 - 0.06 * Math.min(1, t % 3))).add(new THREE.Vector3(0.08 * Math.sin(t * 0.9), 0.05, 0));
       c.fov = 40; c.updateProjectionMatrix(); c.lookAt(p); c.updateMatrixWorld(); e3.root.visible = false;
     }
     if (CAVITY) { if (!pRef.current) pRef.current = makePost(W * Q, H * Q); renderCavity(rRef.current, pRef.current, b.s, c); } else rRef.current.render(b.s, c);

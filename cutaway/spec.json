@@ -442,7 +442,14 @@
     "toon_living_tip",
     "toon_airport_tip",
     "toon_whitehouse_tip",
-    "toon_liftoff_tip"
+    "toon_liftoff_tip",
+    "toon_suburb_bow",
+    "toon_corn_cult",
+    "toon_corn_temple",
+    "toon_corn_left",
+    "toon_highway_cult",
+    "toon_whitehouse_cult",
+    "toon_coffee_survey"
   ],
   "info_tones": [
     "white",

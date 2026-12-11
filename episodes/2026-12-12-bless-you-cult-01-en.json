@@ -1,0 +1,455 @@
+{
+ "episode_id": "2026-12-12-bless-you-cult-01-en",
+ "title": "Earl said bless you once and got a cult",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "pursuit",
+ "format": "humor",
+ "captions_style": "karaoke",
+ "loop": false,
+ "hook": {
+  "type": "ending_first"
+ },
+ "experiment": "Humor con reacción desproporcionada de la gente (secta) en vez de objeto que se rebela; final con dato real que resuelve la historia",
+ "protagonist": {
+  "name": "Earl",
+  "goal": "get rid of the cult he started by saying bless you"
+ },
+ "promise": {
+  "line": "How does Earl get out?",
+  "payoff": "s7"
+ },
+ "variety_exception": "Luis 11-12-2026 ~21:50, respuesta a la pregunta: «Yes, make it» (4.º vídeo de humor seguido, el de la secta)",
+ "characters": [],
+ "sources": [
+  {
+   "id": "nbc",
+   "title": "NBC Chicago — Why do we say 'bless you' when we hear someone sneeze?",
+   "url": "https://www.nbcchicago.com/news/national-international/why-do-we-say-bless-you-when-we-hear-someone-sneeze/3309871/"
+  },
+  {
+   "id": "onepoll",
+   "title": "SWNS / OneNewsPage — Americans are fighting the urge to sneeze in public (OnePoll for Flonase, 2021)",
+   "url": "https://m.onenewspage.com/video/20210401/13773626/Americans-are-fighting-the-urge-to-sneeze-in.htm"
+  },
+  {
+   "id": "studyfinds",
+   "title": "StudyFinds — Most feel judged if they sneeze or cough in public (survey of 2,000 Americans)",
+   "url": "https://studyfinds.com/most-feel-judged-if-they-sneeze-cough-in-public/"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "text": "Saying bless you is so ingrained in the American culture that if you sneeze and no one near you acknowledges, it creates a very noticeable, weird feeling.",
+   "source_ids": [
+    "nbc"
+   ]
+  },
+  {
+   "id": "c2",
+   "text": "A OnePoll survey of 2,000 Americans for Flonase found six in 10 do immediately say \"Bless you\" - but only up to three consecutive sneezes.",
+   "source_ids": [
+    "onepoll",
+    "studyfinds"
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "Say bless you once, and you start a cult.",
+   "claim_ids": [
+    "c1"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "toon_suburb_bow",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "SAY",
+      "hi": "BLESS YOU",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "talk",
+       "mood": "happy",
+       "x": 0.36
+      },
+      "bg": "toon_suburb_bow"
+     },
+     {
+      "on": "cult",
+      "head": "YOU START",
+      "hi": "A CULT",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.36
+      },
+      "bg": "toon_suburb_bow",
+      "shake": true
+     }
+    ]
+   },
+   "pace": "fast"
+  },
+  {
+   "id": "s2",
+   "narration": "A man sneezed. Earl said bless you. The man bowed. How does Earl get out?",
+   "claim_ids": [
+    "c1"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "toon_suburb_bow",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "A MAN",
+      "hi": "SNEEZED",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "smug",
+       "x": 0.36
+      },
+      "bg": "toon_suburb_bow"
+     },
+     {
+      "on": "earl",
+      "head": "BLESS YOU",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "talk",
+       "mood": "happy",
+       "x": 0.36
+      },
+      "bg": "toon_suburb_bow"
+     },
+     {
+      "on": "bowed",
+      "head": "HE",
+      "hi": "BOWED",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "think",
+       "mood": "shock",
+       "x": 0.36
+      },
+      "bg": "toon_suburb_bow"
+     },
+     {
+      "on": "how",
+      "head": "HOW DOES EARL",
+      "hi": "GET OUT?",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "scared",
+       "x": 0.36
+      },
+      "bg": "toon_suburb_bow"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "By noon, forty people in robes chanted his name.",
+   "claim_ids": [
+    "c1"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "toon_corn_cult",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "BY NOON",
+      "hi": "40 PEOPLE",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "think",
+       "mood": "scared",
+       "x": 0.36
+      },
+      "bg": "toon_corn_cult"
+     },
+     {
+      "on": "chanted",
+      "head": "CHANTING",
+      "hi": "EARL",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "scared",
+       "x": 0.36
+      },
+      "bg": "toon_corn_cult",
+      "shake": true
+     }
+    ]
+   },
+   "pace": "fast"
+  },
+  {
+   "id": "s4",
+   "narration": "By dinner, they built him a temple out of corn.",
+   "claim_ids": [
+    "c1"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "toon_corn_temple",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "BY",
+      "hi": "DINNER",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "facepalm",
+       "mood": "angry",
+       "x": 0.36
+      },
+      "bg": "toon_corn_temple"
+     },
+     {
+      "on": "temple",
+      "head": "A CORN",
+      "hi": "TEMPLE",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "shock",
+       "x": 0.36
+      },
+      "bg": "toon_corn_temple",
+      "insert": "tip"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "They put his face on every billboard.",
+   "claim_ids": [
+    "c1"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "toon_highway_cult",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "HIS FACE",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "run",
+       "mood": "scared",
+       "x": 0.36,
+       "move": [
+        0.28,
+        0.42
+       ],
+       "move_s": 1.2
+      },
+      "bg": "toon_highway_cult"
+     },
+     {
+      "on": "billboard",
+      "head": "EVERY",
+      "hi": "BILLBOARD",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "shock",
+       "x": 0.36
+      },
+      "bg": "toon_highway_cult",
+      "insert": "tip"
+     }
+    ]
+   },
+   "pace": "fast"
+  },
+  {
+   "id": "s6",
+   "narration": "Even the White House asked for his blessing.",
+   "claim_ids": [
+    "c1"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "toon_whitehouse_cult",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "EVEN THE",
+      "hi": "WHITE HOUSE",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.36
+      },
+      "bg": "toon_whitehouse_cult"
+     },
+     {
+      "on": "blessing",
+      "head": "WANTS HIS",
+      "hi": "BLESSING",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cross_arms",
+       "mood": "smug",
+       "x": 0.36
+      },
+      "bg": "toon_whitehouse_cult"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "Then Earl read a real survey: six in ten Americans say bless you, but only up to three sneezes.",
+   "claim_ids": [
+    "c2"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "toon_coffee_survey",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "A REAL",
+      "hi": "SURVEY",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "think",
+       "mood": "smug",
+       "x": 0.36
+      },
+      "bg": "toon_coffee_survey"
+     },
+     {
+      "on": "six",
+      "head": "6 IN 10",
+      "hi": "SAY BLESS YOU",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "think",
+       "mood": "smug",
+       "x": 0.36
+      },
+      "bg": "toon_coffee_survey",
+      "insert": "tip"
+     },
+     {
+      "on": "three",
+      "head": "ONLY UP TO",
+      "hi": "3 SNEEZES",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "happy",
+       "x": 0.36
+      },
+      "bg": "toon_coffee_survey"
+     }
+    ]
+   },
+   "reveal": true
+  },
+  {
+   "id": "s8",
+   "narration": "So Earl sneezed four times. Everyone left. Would you say bless you after the fourth?",
+   "claim_ids": [
+    "c2"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "toon_corn_left",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "4",
+      "hi": "SNEEZES",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.36
+      },
+      "bg": "toon_corn_left",
+      "shake": true
+     },
+     {
+      "on": "everyone",
+      "head": "EVERYONE",
+      "hi": "LEFT",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "happy",
+       "x": 0.36
+      },
+      "bg": "toon_corn_left"
+     },
+     {
+      "on": "would",
+      "head": "WOULD YOU",
+      "hi": "BLESS #4?",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "smug",
+       "x": 0.36
+      },
+      "bg": "toon_corn_left"
+     }
+    ]
+   }
+  }
+ ],
+ "metadata": {
+  "youtube_title": "I Said Bless You Once. Now I Have a Cult",
+  "hashtags": [
+   "#BlessYou",
+   "#Funny",
+   "#Cult"
+  ]
+ }
+}

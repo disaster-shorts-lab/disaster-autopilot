@@ -86,6 +86,13 @@ const BG: Record<string, [string, string]> = {
   toon_airport_tip: ["#7ec4f0", "#d7efff"],
   toon_whitehouse_tip: ["#7ec4f0", "#d7efff"],
   toon_liftoff_tip: ["#7ec4f0", "#d7efff"],
+  toon_suburb_bow: ["#7ec4f0", "#d7efff"],
+  toon_corn_cult: ["#7ec4f0", "#d7efff"],
+  toon_corn_temple: ["#7ec4f0", "#d7efff"],
+  toon_corn_left: ["#7ec4f0", "#d7efff"],
+  toon_highway_cult: ["#7ec4f0", "#d7efff"],
+  toon_whitehouse_cult: ["#7ec4f0", "#d7efff"],
+  toon_coffee_survey: ["#7ec4f0", "#d7efff"],
 };
 
 const Background: React.FC<{ bg: string; ground: boolean; t: number; uid: string }> = ({ bg, ground, t, uid }) => {
