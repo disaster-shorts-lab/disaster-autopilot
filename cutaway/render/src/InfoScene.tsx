@@ -80,6 +80,12 @@ const BG: Record<string, [string, string]> = {
   toon_living: ["#7ec4f0", "#d7efff"],
   toon_highway: ["#7ec4f0", "#d7efff"],
   toon_forest: ["#7ec4f0", "#d7efff"],
+  toon_coffee: ["#7ec4f0", "#d7efff"],
+  toon_suburb_tip: ["#7ec4f0", "#d7efff"],
+  toon_living_tip: ["#7ec4f0", "#d7efff"],
+  toon_airport_tip: ["#7ec4f0", "#d7efff"],
+  toon_whitehouse_tip: ["#7ec4f0", "#d7efff"],
+  toon_liftoff_tip: ["#7ec4f0", "#d7efff"],
 };
 
 const Background: React.FC<{ bg: string; ground: boolean; t: number; uid: string }> = ({ bg, ground, t, uid }) => {
@@ -838,7 +844,7 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
     </svg>
     {/* escenarios 3D de dibujos: lienzo transparente entre el cielo (SVG de detrás) y los personajes (SVG de delante) */}
     {prv && prv.bg !== cur.bg && xfade < 1 && prv.bg.startsWith("toon_") ? <Toon3D name={prv.bg} t={t} shot={k - 1} size={personSize(prv.gr)} person={person3d(prv.gr, t - prv.gAt)} /> : null}
-    {cur.bg.startsWith("toon_") ? <Toon3D name={cur.bg} t={t} shot={k} size={personSize(cur.gr)} person={person3d(cur.gr, t - cur.gAt)} opacity={prv && prv.bg !== cur.bg ? xfade : 1} /> : null}
+    {cur.bg.startsWith("toon_") ? <Toon3D name={cur.bg} t={t} shot={k} insert={(cur.b as { insert?: string }).insert} size={personSize(cur.gr)} person={person3d(cur.gr, t - cur.gAt)} opacity={prv && prv.bg !== cur.bg ? xfade : 1} /> : null}
     <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}>
       <g transform={in3d ? undefined : `${sway} translate(${SW / 2},${SH / 2}) scale(${push * punch}) translate(${-SW / 2},${-SH / 2})`}>
         {prv && cur.changed && xfade < 1 ? <g transform={in3d ? undefined : `translate(${SW / 2},1000) scale(${1 + 0.12 * xfade}) translate(${-SW / 2},-1000)`}>{draw(prv, 1 - xfade, "o")}</g> : null}

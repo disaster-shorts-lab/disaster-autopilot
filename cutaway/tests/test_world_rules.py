@@ -81,3 +81,9 @@ def test_every_toon_set_passes_the_common_rules_without_a_browser():
     assert r.returncode == 0, r.stdout + r.stderr
     s = (SRC / "Toon3D.tsx").read_text(encoding="utf-8")
     assert "pisa la calzada" in s and "atraviesa" in s and "userData.road" in s
+
+
+def test_variety_exception_needs_luis_by_name():
+    """La regla de variedad (nunca 3 seguidos del mismo pilar/estilo) solo se salta con permiso escrito de Luis para ese vídeo."""
+    s = (Path(__file__).resolve().parents[1] / "engine" / "validate.py").read_text(encoding="utf-8")
+    assert '"Luis" in ep["variety_exception"]' in s

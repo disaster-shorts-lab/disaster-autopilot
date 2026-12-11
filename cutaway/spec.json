@@ -436,7 +436,13 @@
     "toon_liftoff",
     "toon_driveway",
     "toon_locked",
-    "toon_cornroad"
+    "toon_cornroad",
+    "toon_coffee",
+    "toon_suburb_tip",
+    "toon_living_tip",
+    "toon_airport_tip",
+    "toon_whitehouse_tip",
+    "toon_liftoff_tip"
   ],
   "info_tones": [
     "white",

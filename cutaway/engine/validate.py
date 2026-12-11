@@ -285,7 +285,9 @@ def _variety_rules(ep: dict, errs: list[str]) -> None:
     if eid[:10] < VARIETY_FROM:
         return
     prev = previous_videos(eid)
-    if len(prev) == VARIETY_MAX_RUN:
+    # excepción solo con permiso expreso de Luis para ESTE vídeo (p. ej. 11-12-2026: tercer humor seguido, el de las propinas)
+    luis_ok = isinstance(ep.get("variety_exception"), str) and "Luis" in ep["variety_exception"] and len(ep["variety_exception"]) >= 20
+    if len(prev) == VARIETY_MAX_RUN and not luis_ok:
         style = ep.get("style", "cutaway")
         if all(p["style"] == style for p in prev):
             errs.append(f"variedad: serían 3 vídeos seguidos en estilo '{style}' ({', '.join(p['id'] for p in prev)}); elige otro estilo")

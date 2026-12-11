@@ -374,7 +374,7 @@ const ToonWall: React.FC<{ t: number }> = () => <rect x={-100} y={-100} width={1
 
 export const COMEDY_SETS: Record<string, React.FC<{ t: number; label?: string }>> = {
   toon_suburb: ToonSkySuburb, toon_driveway: ToonSkySuburb, toon_locked: ToonSkySuburb, toon_cornroad: ToonSkySuburb, toon_river: ToonSkyRiver, toon_corn: ToonSkySuburb, toon_airport: ToonSkySuburb, toon_whitehouse: ToonSkySuburb,
-  toon_highway: ToonSkySuburb, toon_forest: ToonSkySuburb, toon_launch: ToonSkyLaunch, toon_liftoff: ToonSkyLaunch, toon_nursery: ToonWall, toon_living: ToonWall,
+  toon_highway: ToonSkySuburb, toon_forest: ToonSkySuburb, toon_launch: ToonSkyLaunch, toon_liftoff: ToonSkyLaunch, toon_nursery: ToonWall, toon_living: ToonWall, toon_coffee: ToonWall, toon_living_tip: ToonWall, toon_suburb_tip: ToonSkySuburb, toon_airport_tip: ToonSkySuburb, toon_whitehouse_tip: ToonSkySuburb, toon_liftoff_tip: ToonSkyLaunch,
   set_river: RiverSet, set_suburb: SuburbSet, set_corn: CornSet, set_airport: AirportSet, set_whitehouse: WhiteHouseSet,
   set_launch: LaunchSet, set_nursery: NurserySet, set_living: LivingSet, set_highway: HighwaySet, set_forest: ForestSet,
 };

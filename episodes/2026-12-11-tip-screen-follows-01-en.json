@@ -1,0 +1,456 @@
+{
+ "episode_id": "2026-12-11-tip-screen-follows-01-en",
+ "title": "Earl skipped the tip and the tip screen followed him everywhere",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "pursuit",
+ "format": "humor",
+ "captions_style": "karaoke",
+ "loop": false,
+ "hook": {
+  "type": "ending_first"
+ },
+ "experiment": "Humor sobre propinas (tema que divide en EE. UU.): pregunta final de debate y escenarios 3D corregidos",
+ "protagonist": {
+  "name": "Earl",
+  "goal": "escape the tip screen without tipping"
+ },
+ "promise": {
+  "line": "Can Earl escape?",
+  "payoff": "s8"
+ },
+ "variety_exception": "Luis 11-12-2026: tercer vídeo de humor seguido autorizado (pantalla de propinas)",
+ "characters": [],
+ "sources": [
+  {
+   "id": "pew",
+   "title": "Pew Research Center — Tipping Culture in America: Public Sees a Changed Landscape (Nov. 9, 2023)",
+   "url": "https://www.pewresearch.org/2023/11/09/tipping-culture-in-america-public-sees-a-changed-landscape/"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "text": "The adoption of point-of-sale tablets, apps and digital kiosks has made it easier for businesses to provide customers with tip prompts and suggestions.",
+   "source_ids": [
+    "pew"
+   ]
+  },
+  {
+   "id": "c2",
+   "text": "Overall, 72% of U.S. adults say tipping is expected in more places today than it was five years ago (Pew Research Center survey of 11,945 U.S. adults, Aug. 7–27, 2023).",
+   "source_ids": [
+    "pew"
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "Skip the tip, and the tip screen follows you home.",
+   "claim_ids": [
+    "c1"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "toon_coffee",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "SKIP THE TIP?",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "talk",
+       "mood": "smug",
+       "x": 0.36
+      },
+      "bg": "toon_coffee"
+     },
+     {
+      "on": "follows",
+      "head": "IT FOLLOWS",
+      "hi": "YOU HOME",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "scared",
+       "x": 0.36
+      },
+      "bg": "toon_coffee",
+      "shake": true
+     }
+    ]
+   },
+   "pace": "fast"
+  },
+  {
+   "id": "s2",
+   "narration": "Earl bought one coffee. The screen spun: thirty percent? He pressed No Tip. Can Earl escape?",
+   "claim_ids": [
+    "c1"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "toon_coffee",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "ONE",
+      "hi": "COFFEE",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "happy",
+       "x": 0.36
+      },
+      "bg": "toon_coffee"
+     },
+     {
+      "on": "thirty",
+      "head": "30%?",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "think",
+       "mood": "shock",
+       "x": 0.36
+      },
+      "bg": "toon_coffee",
+      "insert": "tip"
+     },
+     {
+      "on": "pressed",
+      "head": "NO TIP",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cross_arms",
+       "mood": "smug",
+       "x": 0.36
+      },
+      "bg": "toon_coffee"
+     },
+     {
+      "on": "can",
+      "head": "CAN EARL",
+      "hi": "ESCAPE?",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "think",
+       "mood": "scared",
+       "x": 0.36
+      },
+      "bg": "toon_coffee"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "He walked home. The screen rolled after him, beeping.",
+   "claim_ids": [
+    "c1"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "toon_suburb_tip",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "HE WALKED",
+      "hi": "HOME",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "walk",
+       "mood": "smug",
+       "x": 0.36,
+       "move": [
+        0.3,
+        0.45
+       ],
+       "move_s": 2.0
+      },
+      "bg": "toon_suburb_tip"
+     },
+     {
+      "on": "rolled",
+      "head": "IT ROLLED",
+      "hi": "AFTER HIM",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "scared",
+       "x": 0.36
+      },
+      "bg": "toon_suburb_tip",
+      "shake": true
+     }
+    ]
+   },
+   "pace": "fast"
+  },
+  {
+   "id": "s4",
+   "narration": "That night it was in his living room.",
+   "claim_ids": [
+    "c1"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "toon_living_tip",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "THAT",
+      "hi": "NIGHT",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "talk",
+       "mood": "smug",
+       "x": 0.36,
+       "prop": "beer"
+      },
+      "bg": "toon_living_tip"
+     },
+     {
+      "on": "living",
+      "head": "IN HIS",
+      "hi": "LIVING ROOM",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.36,
+       "prop": "beer"
+      },
+      "bg": "toon_living_tip"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "He fled to the airport. It was already at the gate.",
+   "claim_ids": [
+    "c1"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "toon_airport_tip",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "AIRPORT",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "run",
+       "mood": "scared",
+       "x": 0.36,
+       "move": [
+        0.28,
+        0.42
+       ],
+       "move_s": 1.4
+      },
+      "bg": "toon_airport_tip"
+     },
+     {
+      "on": "already",
+      "head": "ALREADY",
+      "hi": "AT THE GATE",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "facepalm",
+       "mood": "angry",
+       "x": 0.36
+      },
+      "bg": "toon_airport_tip",
+      "insert": "tip"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "He ran to the White House. It got there first.",
+   "claim_ids": [
+    "c1"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "toon_whitehouse_tip",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "WHITE",
+      "hi": "HOUSE",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "run",
+       "mood": "scared",
+       "x": 0.36,
+       "move": [
+        0.28,
+        0.42
+       ],
+       "move_s": 1.4
+      },
+      "bg": "toon_whitehouse_tip"
+     },
+     {
+      "on": "first",
+      "head": "IT GOT THERE",
+      "hi": "FIRST",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "shock",
+       "x": 0.36
+      },
+      "bg": "toon_whitehouse_tip"
+     }
+    ]
+   },
+   "pace": "fast"
+  },
+  {
+   "id": "s7",
+   "narration": "He bought a rocket. He pressed No Tip. It left without him.",
+   "claim_ids": [
+    "c1"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "toon_liftoff_tip",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "HE BOUGHT",
+      "hi": "A ROCKET",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "happy",
+       "x": 0.36
+      },
+      "bg": "toon_liftoff_tip"
+     },
+     {
+      "on": "pressed",
+      "head": "NO TIP",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cross_arms",
+       "mood": "smug",
+       "x": 0.36
+      },
+      "bg": "toon_liftoff_tip"
+     },
+     {
+      "on": "left",
+      "head": "IT LEFT",
+      "hi": "WITHOUT HIM",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.36
+      },
+      "bg": "toon_liftoff_tip",
+      "shake": true
+     }
+    ]
+   },
+   "pace": "fast"
+  },
+  {
+   "id": "s8",
+   "narration": "Now Earl tips thirty percent everywhere. Seventy-two percent of Americans say tipping is expected in more places. Would you press No Tip?",
+   "claim_ids": [
+    "c2"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "toon_coffee",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "NOW EARL",
+      "hi": "TIPS 30%",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "facepalm",
+       "mood": "angry",
+       "x": 0.36
+      },
+      "bg": "toon_coffee"
+     },
+     {
+      "on": "seventy-two",
+      "head": "72%",
+      "hi": "OF AMERICANS",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "talk",
+       "mood": "smug",
+       "x": 0.36
+      },
+      "bg": "toon_coffee",
+      "insert": "tip"
+     },
+     {
+      "on": "would",
+      "head": "WOULD YOU",
+      "hi": "PRESS NO TIP?",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "smug",
+       "x": 0.36
+      },
+      "bg": "toon_coffee"
+     }
+    ]
+   },
+   "reveal": true
+  }
+ ],
+ "metadata": {
+  "youtube_title": "I Skipped the Tip. Now the Tip Screen Follows Me Everywhere",
+  "hashtags": [
+   "#Tipping",
+   "#Funny",
+   "#Coffee"
+  ]
+ }
+}

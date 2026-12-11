@@ -31,6 +31,7 @@ const OUT = (w: number) => {
 
 class Kit {
   s = new THREE.Scene();
+  focus: THREE.Object3D | null = null;   // lo que enseña un plano de detalle (pantalla de propinas)
   ups: ((t: number) => void)[] = [];
   mesh(g: THREE.BufferGeometry, c: number, x: number, y: number, z: number, line = 0.035, parent: THREE.Object3D = this.s, em = 0) {
     const m = new THREE.Mesh(g, T(c, em)); m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true;
@@ -140,9 +141,9 @@ class Kit {
     });
     return { g, body, wheels };
   }
-  fence(x0: number, x1: number, z: number) { for (let x = x0; x <= x1; x += 0.45) this.box(0.14, 0.7, 0.06, 0xffffff, x, 0.35, z, 0.03); this.box(x1 - x0 + 0.3, 0.08, 0.05, 0xffffff, (x0 + x1) / 2, 0.5, z + 0.04, 0.02); }
+  fence(x0: number, x1: number, z: number) { const g = this.solid(this.group(0, 0, 0), "fence"); for (let x = x0; x <= x1; x += 0.45) this.box(0.14, 0.7, 0.06, 0xffffff, x, 0.35, z, 0.03, g); this.box(x1 - x0 + 0.3, 0.08, 0.05, 0xffffff, (x0 + x1) / 2, 0.5, z + 0.04, 0.02, g); return g; }
   flag(x: number, z: number, h = 3) {
-    this.cyl(0.04, 0.05, h, 0xb8bcc4, x, h / 2, z); this.ball(0.08, 0xf2c84a, x, h + 0.05, z);
+    this.solid(this.cyl(0.04, 0.05, h, 0xb8bcc4, x, h / 2, z), "pole"); this.ball(0.08, 0xf2c84a, x, h + 0.05, z);
     const geo = new THREE.PlaneGeometry(1.2, 0.7, 16, 6); const base = geo.attributes.position.array.slice() as Float32Array;
     const cvs = document.createElement("canvas"); cvs.width = 128; cvs.height = 72; const c = cvs.getContext("2d")!;
     for (let i = 0; i < 7; i++) { c.fillStyle = i % 2 ? "#fff" : "#d6262e"; c.fillRect(0, i * 72 / 7, 128, 72 / 7 + 1); }
@@ -166,7 +167,7 @@ class Kit {
   }
 }
 
-type Built = { s: THREE.Scene; cam: THREE.PerspectiveCamera; ups: ((t: number) => void)[]; base: THREE.Vector3; look: THREE.Vector3; name: string };
+type Built = { s: THREE.Scene; cam: THREE.PerspectiveCamera; ups: ((t: number) => void)[]; base: THREE.Vector3; look: THREE.Vector3; name: string; focus?: THREE.Object3D | null };
 
 // ------------------------------------------------------------------ cámara y normas comunes de tamaño (cutaway/engine/world_rules.py)
 // Una sola definición de cámara por escenario: la usan el render 3D y la colocación del personaje 2D, así Earl está DENTRO del mundo:
@@ -187,16 +188,19 @@ const CAMS: Record<string, CamDef> = {
   toon_living: { pos: [0, 2.6, 8.5], look: [0, 1.6, -1.5], fov: 44, stand: 0.6, orbit: 0.9 },
   toon_highway: { pos: [0, 2.8, 10], look: [2.6, 2.0, -8], fov: 42, stand: 1.0, orbit: 1.2, walk: [-8, 1.3], shots: [[0, 0, 0], [-2.6, -0.8, 0], [1.0, 0.3, 0.3], [-1.4, -0.4, -0.5]] },
   toon_forest: { pos: [0, 3.0, 11], look: [0, 2.2, -3], fov: 42, stand: 1.0 },
+  toon_coffee: { pos: [0, 2.6, 8.5], look: [0, 1.7, -1.5], fov: 44, stand: 0.6, orbit: 0.9 },
 };
 /** Dirección del sol de cada escenario (la misma que su k.light): el personaje 2D se sombrea y proyecta sombra igual que el 3D. */
 const SUN: Record<string, [number, number, number]> = {
   toon_suburb: [6, 10, 6], toon_river: [-6, 9, 5], toon_nursery: [3, 9, 7], toon_corn: [-5, 10, 6], toon_airport: [6, 10, 6],
   toon_driveway: [6, 10, 6], toon_locked: [6, 10, 6], toon_cornroad: [-5, 10, 6],
-  toon_whitehouse: [6, 10, 6], toon_launch: [-6, 8, 6], toon_liftoff: [-6, 8, 6], toon_living: [4, 9, 6], toon_highway: [6, 10, 6], toon_forest: [4, 10, 4],
+  toon_whitehouse: [6, 10, 6], toon_launch: [-6, 8, 6], toon_liftoff: [-6, 8, 6], toon_living: [4, 9, 6], toon_highway: [6, 10, 6], toon_forest: [4, 10, 4], toon_coffee: [3, 9, 7],
 };
-export const sunOf = (name: string) => SUN[name] ?? SUN.toon_suburb;
+export const sunOf = (name: string) => SUN[toonBase(name)] ?? SUN.toon_suburb;
 export const PERSON_M = 1.8, MAX_PERSON_FRAC = 0.25;   // = world_rules.py: persona de 1,8 m y nunca más de 1/4 del alto de pantalla
-const camDef = (name: string) => CAMS[name] ?? CAMS.toon_suburb;
+/** Variantes «_tip»: el mismo escenario con la pantalla de propinas que persigue al personaje (vídeo de las propinas). */
+export const toonBase = (name: string) => name.replace(/_tip$/, "");
+const camDef = (name: string) => CAMS[toonBase(name)] ?? CAMS.toon_suburb;
 // Plano por beat (norma de ritmo: composición nueva cada ≤ 4,5 s): cada cambio de titular mueve la cámara a otro sitio a la misma
 // distancia (de lado o más baja), así Earl sigue al 33 % y el fondo cambia de verdad. [desplazamiento x, desvío de la mirada x, altura]
 const SHOTS: [number, number, number][] = [[0, 0, 0], [3.2, 1.0, 0], [-3.2, -1.0, 0], [1.6, 0.4, -0.5]];
@@ -260,12 +264,12 @@ export function personOnSet(name: string, t: number, fx: number, frac?: number, 
 
 /** Cielo de cada escenario abajo (= ComedySets): la niebla de distancia es de ese color, así el horizonte se funde con el cielo. */
 const HORIZON: Record<string, number> = { toon_river: 0xe8d2a8, toon_launch: 0xffd49a, toon_liftoff: 0xffd49a };
-const INDOOR = new Set(["toon_nursery", "toon_living"]);
+const INDOOR = new Set(["toon_nursery", "toon_living", "toon_coffee"]);
 const NO_HILLS = new Set(["toon_launch", "toon_liftoff"]);
 
 /** Colinas lejanas en dos capas (el horizonte deja de ser una raya verde contra el cielo). */
 function horizon(k: Kit, gc: number, name: string) {
-  if (NO_HILLS.has(name)) return;
+  if (NO_HILLS.has(toonBase(name))) return;
   const base = new THREE.SphereGeometry(1, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2);
   for (let i = 0; i < 30; i++) {
     const far = i % 2, a = -1.9 + (3.8 * i) / 29 + 0.08 * rnd(i), R = far ? 190 + 25 * rnd(i + 3) : 135 + 20 * rnd(i + 5), r = 30 + 26 * rnd(i + 7);
@@ -311,7 +315,8 @@ function scatter(k: Kit, gc: number, stand: number, near: number, free: THREE.Bo
 function camera(k: Kit, name: string): Built {
   const cam = new THREE.PerspectiveCamera(42, W / H, 0.1, 400);
   const d = camDef(name);
-  const indoor = INDOOR.has(name);
+  const indoor = INDOOR.has(toonBase(name));
+  if (TIP) tipStand(k, d, name);
   // Norma común: todo lo que se apoya toca el suelo. Cada pieza suelta del escenario debe tener su punto más bajo en y ≈ 0
   // (las que van sobre otra cosa o vuelan se marcan con userData.air). Si no, el render se para aquí con el nombre del escenario.
   k.s.updateMatrixWorld(true);
@@ -343,7 +348,10 @@ function camera(k: Kit, name: string): Built {
     for (let i = 0; i < bs.length; i++) for (let j = i + 1; j < bs.length; j++) {
       const A = bs[i], B = bs[j], ka = A.o.userData.kind, kb = B.o.userData.kind; if ((VEG.has(ka) && VEG.has(kb)) || (ka === kb && JOIN.has(ka))) continue;
       const I = A.b.clone().intersect(B.b); if (I.isEmpty()) continue; const s = I.getSize(new THREE.Vector3());
-      if (Math.min(s.x, s.y, s.z) > 0.1) return `${A.o.userData.kind} (x ${A.b.min.x.toFixed(1)}…${A.b.max.x.toFixed(1)}, z ${A.b.min.z.toFixed(1)}…${A.b.max.z.toFixed(1)}) atraviesa ${B.o.userData.kind} (x ${B.b.min.x.toFixed(1)}…${B.b.max.x.toFixed(1)}, z ${B.b.min.z.toFixed(1)}…${B.b.max.z.toFixed(1)})`;
+      // también lo fino: una valla o un poste atravesado de lado a lado (la intersección cubre todo su grosor)
+      const sa = A.b.getSize(new THREE.Vector3()), sb = B.b.getSize(new THREE.Vector3()), ax = (["x", "y", "z"] as const).reduce((m, k) => (s[k] < s[m] ? k : m), "x" as "x" | "y" | "z");
+      const pierced = Math.min(s.x, s.y, s.z) > 0.02 && (s[ax] >= 0.8 * sa[ax] || s[ax] >= 0.8 * sb[ax]);
+      if (Math.min(s.x, s.y, s.z) > 0.1 || pierced) return `${A.o.userData.kind} (x ${A.b.min.x.toFixed(1)}…${A.b.max.x.toFixed(1)}, z ${A.b.min.z.toFixed(1)}…${A.b.max.z.toFixed(1)}) atraviesa ${B.o.userData.kind} (x ${B.b.min.x.toFixed(1)}…${B.b.max.x.toFixed(1)}, z ${B.b.min.z.toFixed(1)}…${B.b.max.z.toFixed(1)})`;
     }
     return "";
   };
@@ -363,14 +371,14 @@ function camera(k: Kit, name: string): Built {
   if (!indoor) {
     const gnd = k.s.children.find((o) => o.userData.ground !== undefined) as THREE.Mesh | undefined;
     const gc = (gnd?.userData.ground as number) ?? 0x7cc95a;
-    k.s.fog = new THREE.Fog(HORIZON[name] ?? 0xe2f3ff, 45, 230);
+    k.s.fog = new THREE.Fog(HORIZON[toonBase(name)] ?? 0xe2f3ff, 45, 230);
     horizon(k, gc, name);
     const free: THREE.Box3[] = [];
     k.s.traverse((o) => { if ((o.userData.plane && o.userData.ground === undefined) || (o.userData.kind && !o.userData.air)) free.push(new THREE.Box3().setFromObject(o)); });
     items.forEach((x) => free.push(x.b));
     scatter(k, gc, d.stand, fitPerson(name, 0.33).Z, free);
   }
-  return { s: k.s, cam, ups: k.ups, base: new THREE.Vector3(...d.pos), look: new THREE.Vector3(...d.look), name } as Built;
+  return { s: k.s, cam, ups: k.ups, base: new THREE.Vector3(...d.pos), look: new THREE.Vector3(...d.look), name, focus: k.focus } as Built;
 }
 
 // ------------------------------------------------------------------ escenarios
@@ -600,7 +608,7 @@ function airport(): Built {
   const sock = k.mesh(new THREE.CylinderGeometry(0.18, 0.08, 1.0, 10, 1, true), 0xff7a1a, 0, 0, 0, 0.02); sock.removeFromParent(); sock.rotation.z = Math.PI / 2; sock.position.set(0.55, 3.1, 0); ws.add(sock);
   k.ups.push((t) => { sock.rotation.y = 0.25 * Math.sin(t * 1.3); sock.rotation.x = 0.1 * Math.sin(t * 2.7); });
   // tractor de equipajes
-  const bt = k.car(0xf1c40f, 0, -1.4, 0, true); bt.g.scale.setScalar(0.8);
+  const bt = k.car(0xf1c40f, 0, -2.6, 0, true); bt.g.scale.setScalar(0.8);
   k.ups.push((t) => { bt.g.position.x = ((t * 2.2) % 26) - 13; bt.wheels.forEach((w) => (w.rotation.y = t * 7)); });
   // luces de pista
   const lights = [...Array(14)].map((_, i) => k.cyl(0.08, 0.1, 0.15, 0x2a6a3a, -13 + i * 2, 0.075, -1.8));
@@ -666,7 +674,7 @@ function rocket(k: Kit, x: number, y: number, z: number, fly: boolean) {
   k.cyl(0.57, 0.57, 0.3, 0x2a3f8a, 0, 1.4, 0, r);
   [0, 1, 2].forEach((i) => { const f = k.box(0.1, 0.9, 0.7, 0xd6262e, 0, 0.75, 0, 0.03, k.group(0, 0, 0, r)); f.parent!.rotation.y = (i / 3) * Math.PI * 2; f.position.x = 0.55; });
   k.ball(0.22, 0x9ad6ff, 0, 3.4, 0.5, r).scale.z = 0.3;
-  label(k, ["BYE", "OHIO"], 0.7, 0.6, "#f4f4f4", "#d6262e", x, y + 2.5, z + 0.56).userData.air = true;
+  label(k, TIP ? ["TIP", "30%?"] : ["BYE", "OHIO"], 0.7, 0.6, "#f4f4f4", "#d6262e", x, y + 2.5, z + 0.56).userData.air = true;
   if (!fly) return;
   const flame = k.mesh(new THREE.ConeGeometry(0.45, 1.6, 14), 0xff8a1a, 0, -0.3, 0, 0.03, r, 0.9); flame.rotation.x = Math.PI;
   const lab = k.s.children[k.s.children.length - 1];
@@ -769,8 +777,73 @@ function forest(): Built {
   return camera(k, "toon_forest");
 }
 
+// ------------------------------------------------------------------ pantalla de propinas (vídeo de las propinas, 11-12-2026)
+let TIP: "" | "still" | "roll" = "";
+const withTip = (fn: () => Built, mode: "still" | "roll" = "still") => () => { TIP = mode; try { return fn(); } finally { TIP = ""; } };
+/** Pantalla de cobro con «ADD A TIP» y botones 20/25/30 % (el 30 % parpadea) y «No Tip» pequeño. */
+function tipScreen(k: Kit, w: number, h: number) {
+  const cv = document.createElement("canvas"); cv.width = 512; cv.height = Math.round(512 * h / w); const c = cv.getContext("2d")!; const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false }));
+  const H2 = cv.height;
+  k.ups.push((t) => {
+    c.fillStyle = "#ffffff"; c.fillRect(0, 0, 512, H2); c.fillStyle = "#1d1d22"; c.textAlign = "center"; c.textBaseline = "middle";
+    c.font = "900 54px Montserrat, Arial"; c.fillText("ADD A TIP", 256, H2 * 0.16);
+    ["20%", "25%", "30%"].forEach((txt, i) => { const hot = i === 2 && Math.sin(t * 8) > 0; c.fillStyle = hot ? "#d6262e" : "#2a6ad6"; const x = 20 + i * 164; c.fillRect(x, H2 * 0.3, 148, H2 * 0.38);
+      c.fillStyle = "#fff"; c.font = "900 50px Montserrat, Arial"; c.fillText(txt, x + 74, H2 * 0.49); });
+    c.fillStyle = "#b8bcc4"; c.font = "700 26px Montserrat, Arial"; c.fillText("no tip", 256, H2 * 0.86); tex.needsUpdate = true;
+  });
+  return m;
+}
+/** Soporte con ruedas y pantalla de propinas (1,35 m) que persigue al personaje; detrás de él y a su derecha. */
+function tipStand(k: Kit, d: CamDef, name: string) {
+  const base = toonBase(name), z = d.stand - (base === "toon_whitehouse" ? 0.74 : 0.95);
+  const X = TIP === "roll" ? 0.4 : 1.7, g = k.solid(k.group(X, 0, z), "prop");
+  for (let i = 0; i < 5; i++) { const a = (i / 5) * Math.PI * 2, leg = k.box(0.42, 0.05, 0.07, 0x3a3e46, 0.2 * Math.cos(a), 0.09, 0.2 * Math.sin(a), 0.02, g); leg.rotation.y = -a; k.ball(0.05, 0x1d1d22, 0.4 * Math.cos(a), 0.05, 0.4 * Math.sin(a), g); }
+  k.cyl(0.035, 0.04, 1.0, 0xb8bcc4, 0, 0.6, 0, g, 10);
+  const head = k.group(0, 1.15, 0, g); head.rotation.x = -0.35;
+  k.box(1.14, 0.84, 0.06, 0x1d1d22, 0, 0.36, 0, 0.05, head);
+  const scr = tipScreen(k, 1.04, 0.74); scr.position.set(0, 0.36, 0.035); head.add(scr); k.focus = scr;
+  const mover = TIP === "roll";   // en la calle llega rodando desde la izquierda, por detrás del personaje
+  k.ups.push((t) => { g.rotation.y = -0.35 + 0.12 * Math.sin(t * 2.2); head.rotation.z = 0.05 * Math.sin(t * 6); if (mover) g.position.x = X - 3.4 * Math.max(0, 1 - t / 2.5); });
+}
+
+/** Cafetería: mostrador con pantalla de cobro girada hacia el cliente, cafetera, vitrina de dulces, pizarra de precios y lámparas. */
+function coffee(): Built {
+  const k = new Kit(); k.light(0xffe6c0, 0xf0dcc0, 0x7a5a3a, 3, 9, 7, 1.7);
+  flat(k, 0xffffff, 40, 30, 0, 0, -6).material = tiles("check", "#3a3e46", "#e8e2d6", 18);
+  const cvb = document.createElement("canvas"); cvb.width = cvb.height = 128; const cb = cvb.getContext("2d")!;
+  cb.fillStyle = "#e8dccb"; cb.fillRect(0, 0, 128, 128); cb.fillStyle = "#b25a3a";
+  for (let r = 0; r < 8; r++) for (let q = 0; q < 4; q++) cb.fillRect(q * 32 + (r % 2 ? 16 : 0) - 16 + 2, r * 16 + 2, 28, 12);
+  const bt = new THREE.CanvasTexture(cvb); bt.wrapS = bt.wrapT = THREE.RepeatWrapping; bt.repeat.set(7, 5); bt.colorSpace = THREE.SRGBColorSpace;
+  const wall = k.box(14, 10, 0.3, 0xffffff, 0, 5, -3.2, 0.05); wall.material = new THREE.MeshToonMaterial({ map: bt, gradientMap: grad() });
+  [-5.5, 5.5].forEach((x) => k.box(0.3, 10, 8, 0x5a3a2a, x, 5, 0.8, 0.05));
+  // pizarra con precios y cartel de propinas
+  k.box(2.5, 1.3, 0.08, 0x3a2a1a, -3.3, 2.15, -3.02, 0.04);   // fuera de la franja del titular
+  label(k, ["COFFEE  $7", "LATTE  $9", "WATER  $4"], 2.3, 1.1, "#22302a", "#f4f0e0", -3.3, 2.15, -2.97);
+  label(k, ["TIPS ♥"], 0.9, 0.45, "#f2c84a", "#1d1d22", 3.4, 2.0, -3.03);
+  // mostrador
+  const ct = k.solid(k.group(0, 0, -1.6), "counter");
+  k.box(6.2, 1.0, 0.8, 0x7a4e2c, 0, 0.5, 0, 0.04, ct); k.box(6.4, 0.08, 0.95, 0xe8e2d6, 0, 1.04, 0, 0.03, ct);
+  for (let x = -2.9; x < 3.1; x += 0.4) k.box(0.05, 0.9, 0.03, 0x5a3a1a, x, 0.5, 0.41, 0.01, ct);
+  // cafetera, tazas, vitrina y bote de propinas sobre el mostrador
+  const em = k.group(-2.2, 1.08, -1.75); k.box(0.9, 0.7, 0.5, 0xc8ccd2, 0, 0.35, 0, 0.06, em); k.box(0.7, 0.12, 0.3, 0x3a3e46, 0, 0.62, 0.12, 0.03, em);
+  [-0.2, 0.2].forEach((x) => k.cyl(0.07, 0.06, 0.12, 0xffffff, x, 0.06, 0.18, em, 12));
+  const pc = k.group(-0.6, 1.08, -1.6); k.box(1.3, 0.5, 0.6, 0x9fd8ff, 0, 0.25, 0, 0.04, pc);
+  [[-0.4, 0xd88a4a], [0, 0xf6b8c8], [0.4, 0x8a5a32]].forEach(([x, c]) => { const dn = k.mesh(new THREE.TorusGeometry(0.1, 0.05, 8, 16), c, x, 0.12, 0, 0.015, pc); dn.rotation.x = Math.PI / 2; });
+  const jar = k.group(2.4, 1.08, -1.5); k.cyl(0.13, 0.13, 0.3, 0xcfefff, 0, 0.15, 0, jar, 14); label(k, ["TIPS"], 0.22, 0.1, "#ffffff", "#2f7a3a", 2.4, 1.24, -1.36);
+  // pantalla de cobro en el mostrador, girada hacia el cliente
+  const pos = k.group(1.1, 1.08, -1.45); k.cyl(0.04, 0.06, 0.3, 0x3a3e46, 0, 0.15, 0, pos, 10);
+  const ph = k.group(0, 0.5, 0, pos); k.box(0.9, 0.66, 0.05, 0x1d1d22, 0, 0, 0, 0.04, ph); const sc = tipScreen(k, 0.82, 0.58); sc.position.z = 0.03; ph.add(sc); k.focus = sc;
+  k.ups.push((t) => { const p = Math.min(1, Math.max(0, (t - 0.4) / 0.5)); ph.rotation.y = Math.PI * (1 - p) + 0.06 * Math.sin(t * 3); ph.rotation.x = -0.25; });   // se da la vuelta hacia Earl
+  // lámparas colgantes (cuelgan del techo: air) y planta
+  [-2.4, 0, 2.4].forEach((x) => { const l = k.group(x, 4.2, -1.8); l.userData.air = true; k.cyl(0.01, 0.01, 1.4, 0x1d1d22, 0, 0.7, 0, l, 4); k.mesh(new THREE.ConeGeometry(0.3, 0.3, 16, 1, true), 0x2f7a3a, 0, -0.05, 0, 0.02, l); k.ball(0.09, 0xfff2b0, 0, -0.16, 0, l).material = T(0xfff2b0, 0.9); });
+  const pl = k.group(-4.5, 0, -2.4); k.cyl(0.28, 0.2, 0.5, 0xc8643a, 0, 0.25, 0, pl); [[0, 0.95], [0.2, 1.25], [-0.2, 1.2]].forEach(([x, y]) => k.ball(0.32, 0x3f9a44, x, y, 0, pl));
+  return camera(k, "toon_coffee");
+}
+
 const SETS: Record<string, () => Built> = { toon_suburb: () => suburb(), toon_driveway: () => suburb("driveway"), toon_locked: () => suburb("locked"), toon_cornroad: () => corn(true), toon_river: river, toon_nursery: nursery, toon_corn: () => corn(), toon_airport: airport,
-  toon_whitehouse: whitehouse, toon_launch: () => launch(false), toon_liftoff: () => launch(true), toon_living: living, toon_highway: highway, toon_forest: forest };
+  toon_whitehouse: whitehouse, toon_launch: () => launch(false), toon_liftoff: () => launch(true), toon_living: living, toon_highway: highway, toon_forest: forest, toon_coffee: coffee,
+  toon_suburb_tip: withTip(() => suburb("driveway"), "roll"), toon_living_tip: withTip(living), toon_airport_tip: withTip(airport), toon_whitehouse_tip: withTip(whitehouse), toon_liftoff_tip: withTip(() => launch(true)) };
 export const TOON_SETS = Object.keys(SETS);
 
 
@@ -875,7 +948,7 @@ function buildEarl3D(k: Kit) {
   return { root, pose };
 }
 
-export const Toon3D: React.FC<{ name: string; t: number; opacity?: number; size?: number; person?: Person3D | null; shot?: number }> = ({ name, t, opacity = 1, size, person, shot = 0 }) => {
+export const Toon3D: React.FC<{ name: string; t: number; opacity?: number; size?: number; person?: Person3D | null; shot?: number; insert?: string }> = ({ name, t, opacity = 1, size, person, shot = 0, insert }) => {
   const mouth = useContext(SpeechCtx);
   const ref = useRef<HTMLCanvasElement>(null);
   const rRef = useRef<THREE.WebGLRenderer | null>(null);
@@ -893,6 +966,12 @@ export const Toon3D: React.FC<{ name: string; t: number; opacity?: number; size?
     if (person) { const w = personWorld(b.name, person.fx, person.size ?? size, t, shot); e3.pose(person, t, mouth, w.X, w.Z); }
     // cámara: deriva lateral lenta y acercamiento; el punto de mira no se mueve (el suelo bajo Earl casi no se desliza)
     const c = b.cam; poseCamera(c, camDef(b.name), t, size ? fitPerson(b.name, size).dy : 0, shot);
+    if (insert && b.focus) {   // plano de detalle: la cámara se pone delante de la pantalla (cambia de composición de verdad)
+      b.s.updateMatrixWorld(true); const p = b.focus.getWorldPosition(new THREE.Vector3()), n = new THREE.Vector3(0, 0, 1).applyQuaternion(b.focus.getWorldQuaternion(new THREE.Quaternion()));
+      const w = new THREE.Box3().setFromObject(b.focus).getSize(new THREE.Vector3()).x;
+      c.position.copy(p).addScaledVector(n, Math.max(1.6, w * 2.4) * (1 - 0.06 * Math.min(1, t % 3))).add(new THREE.Vector3(0.08 * Math.sin(t * 0.9), 0.05, 0));
+      c.fov = 40; c.updateProjectionMatrix(); c.lookAt(p); c.updateMatrixWorld(); e3.root.visible = false;
+    }
     rRef.current.render(b.s, c);
   });
   return <canvas ref={ref} width={W * Q} height={H * Q} style={{ position: "absolute", inset: 0, width: W, height: H, opacity }} />;
