@@ -128,3 +128,20 @@ def test_push_renders_builds_one_commit_on_top_without_cloning(tmp_path, monkeyp
     assert tree["base_tree"] == "T" and paths["cutaway_out/ep1/final.mp4"] == "S" and paths["cutaway_out/ep1/old.wav"] is None
     assert "cutaway_out/x/final.mp4" not in paths   # los demás episodios no se tocan
     assert ("PATCH", "/git/refs/heads/renders", {"sha": "S"}) in calls
+
+
+def test_humor_voice_breathes_between_sentences():
+    """Luis (11-12-2026): «la voz va demasiado seguida, no hay espacio entre frases». En el humor, acting añade silencio tras cada
+    punto (y más tras una pregunta) y uno corto tras cada coma, encima del que deja tighten."""
+    import json
+    from cutaway.engine import acting
+    ep = json.loads((Path(__file__).resolve().parents[2] / "episodes" / "2026-12-12-bless-you-cult-01-en.json").read_text(encoding="utf-8"))
+    pl = {i: p for i, p, _ in acting.plan(ep)}
+    toks = [t for s in ep["scenes"] for t in s["narration"].split()]
+    for k in range(1, len(toks)):
+        end = toks[k - 1].rstrip("\"'")[-1]
+        if end in ".?!":
+            assert pl.get(k, 0) >= 0.25, (k, toks[k - 1])
+        if end == "?":
+            assert pl[k] >= 0.35
+    assert acting.needed(ep)

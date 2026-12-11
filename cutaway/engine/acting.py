@@ -20,13 +20,30 @@ from .validate import beat_word_indices, words
 
 PACE = {"fast": 1.12, "slow": 0.9}
 MAX_PAUSE = 0.8
+# Respiración entre frases en el humor (Luis, 11-12-2026: «va demasiado seguido, no hay espacio entre frases»). Se SUMA al silencio
+# que deja `tighten` (0,12 s): punto ≈ 0,40 s, pregunta/exclamación ≈ 0,50 s, coma/dos puntos ≈ 0,22 s. La voz sigue rápida; solo respira.
+GAPS_HUMOR = {".": 0.28, "?": 0.38, "!": 0.34, ",": 0.10, ":": 0.14, ";": 0.12}
+
+
+def gap_after(token: str, gaps: dict) -> float:
+    t = token.rstrip("\"'”’)»")
+    return gaps.get(t[-1], 0.0) if t else 0.0
 
 
 def plan(ep: dict) -> list[tuple[int, float, float]]:
     """(índice de palabra global donde empieza el tramo, pausa antes, tempo del tramo)."""
     out: list[tuple[int, float, float]] = []
+    gaps = GAPS_HUMOR if ep.get("format") == "humor" else {}
+    prev_tok = ""
     idx = 0
     for s in ep["scenes"]:
+        toks = words(s["narration"])
+        sp = PACE.get(s.get("pace") or ("slow" if s.get("reveal") else ""), 1.0)
+        for j, tok in enumerate(toks):
+            g = gap_after(prev_tok, gaps) if (idx + j) > 0 else 0.0
+            if g > 0:
+                out.append((idx + j, g, sp))
+            prev_tok = tok
         n = len(words(s["narration"]))
         reveal = bool(s.get("reveal"))
         pause = min(MAX_PAUSE, float(s.get("pause_before", 0.45 if reveal else 0.0)))
@@ -38,8 +55,11 @@ def plan(ep: dict) -> list[tuple[int, float, float]]:
                 if b.get("pause") and j:
                     out.append((idx + j, min(MAX_PAUSE, float(b["pause"])), tempo))
         idx += n
-    out.sort()
-    return out
+    best: dict[int, tuple[float, float]] = {}
+    for i, p, t in out:
+        q = best.get(i)
+        best[i] = (max(p, q[0]) if q else p, t if not q or p >= q[0] else q[1])
+    return sorted((i, min(MAX_PAUSE, p), t) for i, (p, t) in best.items())
 
 
 def needed(ep: dict) -> bool:

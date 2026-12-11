@@ -356,6 +356,8 @@ se ignoran: los pone la cámara 3D (solo cuenta `x` o `move`).
 - **Cuenta atrás** arriba a la derecha con los segundos que quedan (rojo los 2 últimos).
 Los gráficos y escenarios NO siguen la referencia: escenarios 3D de dibujos y Earl 2D que habla (normas comunes de tamaño).
 
+**Respiración de la voz (Luis, 11-12-2026: «va demasiado seguido, no hay espacio entre frases»):** la voz sigue rápida (3,4 palabras/s al hablar), pero `acting` añade silencio tras cada punto (+0,28 s → ~0,4 s), pregunta (+0,38 s) o exclamación (+0,34 s) y uno corto tras cada coma (+0,10 s). Cifras en `acting.GAPS_HUMOR`; test `test_humor_voice_breathes_between_sentences`.
+
 ### Qué ideas elige Luis para el humor (entrenamiento por tandas, 11-12-2026; 5.ª tanda: 7 de 10 aciertos)
 **Sí:** un gesto cotidiano muy americano y reconocible (propinas, Costco, darse de baja del gimnasio, «no ice», «Bless you», Apple Watch,
 Tesla, gender reveal); la tecnología o un objeto de casa que se rebela contra Earl; una reacción desproporcionada de la gente o de las
