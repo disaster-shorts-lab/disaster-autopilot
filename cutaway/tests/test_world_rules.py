@@ -87,3 +87,9 @@ def test_variety_exception_needs_luis_by_name():
     """La regla de variedad (nunca 3 seguidos del mismo pilar/estilo) solo se salta con permiso escrito de Luis para ese vídeo."""
     s = (Path(__file__).resolve().parents[1] / "engine" / "validate.py").read_text(encoding="utf-8")
     assert '"Luis" in ep["variety_exception"]' in s
+
+
+def test_humor_3d_uses_the_clay_finish_luis_chose():
+    """Luis (11-12-2026) eligió el acabado «clay»: sombreado suave, bisel proporcional, cavity y contorno fino (mismos colores)."""
+    s = (SRC / "Toon3D.tsx").read_text(encoding="utf-8")
+    assert 'export const LOOK = "clay"' in s and 'CAVITY = LOOK === "clay"' in s and "KEEP_COLORS = true" in s

@@ -128,6 +128,7 @@ deba taparlo. · **nada atraviesa nada** (tampoco en movimiento) · **nada que n
 ## Humor de Earl (Luis, 11-12-2026): voz, guion y transiciones como el Short de referencia de @elrizoloco
 `"format": "humor"`: de tú al espectador, remate en cada frase, 55–100 palabras, voz masculina rápida casi sin pausas, cortes secos,
 subtítulos karaoke y cuenta atrás; escenarios 3D de dibujos con Earl 2D que habla. Earl elegido por Luis (11-12): versión CLASSIC (rodillas hacia delante, manos con pulgar) al 33 % del alto. En escenarios 3D Earl es **3D de dibujos** (`buildEarl3D` en `Toon3D.tsx`: misma luz, contorno y sombra que el escenario, cara que habla con la voz, se gira al andar), elegido por Luis frente al 2D integrado. Detalle en EPISODE_FORMAT.md («Estilo del humor»).
+**Acabado 3D «clay» (Luis, 11-12-2026, tras comparar con el taller de ChatGPT):** sombreado suave tipo plástico, bisel proporcional en cada caja, «cavity» (cantos claros, huecos oscuros) y contorno fino; los colores no cambian (`LOOK`/`CAVITY` en `Toon3D.tsx`, test). Lo que importa es la FORMA: objetos hechos de piezas a escala real (cajones, tiradores, juntas).
 Luis irá ajustándolo: cada ajuste se añade ahí sin perder los anteriores.
 
 ## Normas de viralidad (Luis, 3-12-2026: «haz los cambios necesarios para que tengan la mayor probabilidad de hacerse virales»)

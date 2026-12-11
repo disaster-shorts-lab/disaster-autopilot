@@ -19,7 +19,7 @@ const grad = () => {
 };
 /** Acabado: «toon» (3 tonos planos + contorno) o «clay» (prueba 11-12-2026 con los ajustes del taller de ChatGPT: luz de estudio suave,
  *  plástico mate, bordes más redondeados, paleta algo apagada y contorno fino). */
-export const LOOK = "toon" as "toon" | "clay";
+export const LOOK = "clay" as "toon" | "clay";   // Luis 11-12-2026: elige «clay» (forma tipo taller de ChatGPT) para el humor
 const KEEP_COLORS = true;   // Luis: los colores dan igual, lo que importa es la forma
 const mute = (c: number) => { if (LOOK !== "clay" || KEEP_COLORS) return c; const r = (c >> 16) & 255, g = (c >> 8) & 255, b = c & 255, l = 0.3 * r + 0.59 * g + 0.11 * b, f = (v: number) => Math.round(v * 0.84 + l * 0.16); return (f(r) << 16) | (f(g) << 8) | f(b); };
 const mats = new Map<string, THREE.Material>();
