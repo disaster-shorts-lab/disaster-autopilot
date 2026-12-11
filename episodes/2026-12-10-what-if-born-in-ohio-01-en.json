@@ -6,18 +6,20 @@
  "parts": 1,
  "pillar": "comedy",
  "music": "pursuit",
+ "format": "humor",
+ "captions_style": "karaoke",
  "loop": false,
  "hook": {
   "type": "ending_first"
  },
- "experiment": "«What if…» con Earl 2D que habla sobre escenarios 3D de dibujos, normas comunes de tamaño, tacos con pitido",
+ "experiment": "Formato humor estilo @elrizoloco: de tú, frases con remate, cortes secos, karaoke, cuenta atrás; Earl 2D que habla sobre 3D de dibujos",
  "protagonist": {
-  "name": "Earl",
+  "name": "you",
   "goal": "get out of Ohio"
  },
  "promise": {
-  "line": "Can he actually escape?",
-  "payoff": "s9"
+  "line": "Can you actually escape?",
+  "payoff": "s7"
  },
  "characters": [],
  "sources": [
@@ -97,14 +99,14 @@
  "scenes": [
   {
    "id": "s1",
-   "narration": "Earl was just born in Ohio. The ^damn river's on fire.",
+   "narration": "If you're born in Ohio, the ^damn river's on fire.",
    "claim_ids": [
     "c1"
    ],
    "visual": {
     "kind": "info",
     "bg": "toon_nursery",
-    "transition": "whip",
+    "transition": "cut",
     "beats": [
      {
       "head": "BORN IN",
@@ -113,9 +115,9 @@
       "graphic": {
        "type": "mascot",
        "who": "earl",
-       "pose": "stand",
+       "pose": "panic",
        "mood": "shock",
-       "x": 0.36,
+       "x": 0.4,
        "y": 1500,
        "scale": 1.0
       },
@@ -127,17 +129,15 @@
       "head": "THE RIVER'S",
       "hi": "ON FIRE",
       "hi_tone": "red",
-      "graphic": [
-       {
-        "type": "mascot",
-        "who": "earl",
-        "pose": "panic",
-        "mood": "shock",
-        "x": 0.5,
-        "y": 1500,
-        "scale": 1.0
-       }
-      ],
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.5,
+       "y": 1500,
+       "scale": 1.0
+      },
       "bg": "toon_river"
      }
     ]
@@ -146,38 +146,18 @@
   },
   {
    "id": "s2",
-   "narration": "Earl has one goal: get the ^hell out of Ohio. Can he actually escape?",
+   "narration": "You've got one job: get out. Can you actually escape?",
    "claim_ids": [
-    "c1"
+    "c6"
    ],
    "visual": {
     "kind": "info",
-    "bg": "toon_suburb",
-    "transition": "whip",
+    "bg": "toon_highway",
+    "transition": "cut",
     "beats": [
      {
-      "head": "EARL",
-      "hi": "ONE GOAL",
-      "graphic": {
-       "type": "mascot",
-       "who": "earl",
-       "pose": "walk",
-       "mood": "smug",
-       "x": 0.5,
-       "y": 1500,
-       "scale": 1.0,
-       "prop": "beer",
-       "move": [
-        0.25,
-        0.55
-       ]
-      },
-      "bg": "toon_suburb"
-     },
-     {
-      "on": "out of",
-      "head": "GET OUT OF",
-      "hi": "OHIO",
+      "head": "ONE JOB:",
+      "hi": "GET OUT",
       "hi_tone": "red",
       "graphic": {
        "type": "mascot",
@@ -188,23 +168,23 @@
        "y": 1500,
        "scale": 1.0,
        "move": [
-        0.1,
-        0.8
+        0.15,
+        0.75
        ],
        "move_s": 1.4
       },
       "bg": "toon_highway"
      },
      {
-      "on": "can he",
-      "head": "CAN HE",
+      "on": "can you",
+      "head": "CAN YOU",
       "hi": "ESCAPE?",
       "graphic": {
        "type": "mascot",
        "who": "earl",
        "pose": "think",
        "mood": "scared",
-       "x": 0.3,
+       "x": 0.35,
        "y": 1500,
        "scale": 1.0
       },
@@ -215,157 +195,89 @@
   },
   {
    "id": "s3",
-   "narration": "Day one. The river by his crib catches fire. Again. At least thirteen times, actually.",
+   "narration": "Swim? That river caught fire thirteen times. The fish have sunscreen.",
    "claim_ids": [
     "c1"
    ],
    "visual": {
     "kind": "info",
-    "bg": "toon_nursery",
-    "transition": "whip",
+    "bg": "toon_river",
+    "transition": "cut",
     "beats": [
      {
-      "head": "DAY",
-      "hi": "ONE",
-      "graphic": {
-       "type": "mascot",
-       "who": "earl",
-       "pose": "stand",
-       "mood": "shock",
-       "x": 0.36,
-       "y": 1500,
-       "scale": 1.0
-      },
-      "bg": "toon_nursery"
-     },
-     {
-      "on": "again",
-      "head": "AGAIN",
+      "head": "SWIM?",
       "hi_tone": "red",
-      "graphic": [
-       {
-        "type": "mascot",
-        "who": "earl",
-        "pose": "facepalm",
-        "mood": "angry",
-        "x": 0.5,
-        "y": 1500,
-        "scale": 1.0
-       }
-      ],
-      "bg": "toon_river"
-     },
-     {
-      "on": "thirteen",
-      "head": "13",
-      "hi": "TIMES",
-      "graphic": [
-       {
-        "type": "counter",
-        "from": 0,
-        "to": 13,
-        "tone": "red",
-        "seconds": 1.2
-       }
-      ],
-      "bg": "toon_river"
-     }
-    ],
-    "tag": "ATTEMPT 0"
-   }
-  },
-  {
-   "id": "s4",
-   "narration": "Day two. Snow, sun and a tornado before lunch. Earl just cracks a beer.",
-   "claim_ids": [
-    "c6"
-   ],
-   "visual": {
-    "kind": "info",
-    "bg": "toon_corn",
-    "transition": "whip",
-    "beats": [
-     {
-      "head": "SNOW, SUN",
-      "hi": "TORNADO",
-      "graphic": {
-       "type": "mascot",
-       "who": "earl",
-       "pose": "panic",
-       "mood": "shock",
-       "x": 0.5,
-       "y": 1500,
-       "scale": 1.0
-      },
-      "bg": "toon_corn",
-      "shake": true
-     },
-     {
-      "on": "before lunch",
-      "head": "BEFORE",
-      "hi": "LUNCH",
       "graphic": {
        "type": "mascot",
        "who": "earl",
        "pose": "shrug",
        "mood": "smug",
-       "x": 0.5,
+       "x": 0.4,
        "y": 1500,
        "scale": 1.0
       },
-      "bg": "toon_corn"
+      "bg": "toon_river"
      },
      {
-      "on": "earl just",
-      "head": "CRACKS",
-      "hi": "A BEER",
+      "on": "thirteen",
+      "head": "13",
+      "hi": "FIRES",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "counter",
+       "from": 0,
+       "to": 13,
+       "tone": "red",
+       "seconds": 1.0
+      },
+      "bg": "toon_river"
+     },
+     {
+      "on": "fish",
+      "head": "FISH WITH",
+      "hi": "SUNSCREEN",
       "graphic": {
        "type": "mascot",
        "who": "earl",
-       "pose": "talk",
-       "mood": "happy",
-       "x": 0.3,
+       "pose": "facepalm",
+       "mood": "angry",
+       "x": 0.4,
        "y": 1500,
-       "scale": 1.0,
-       "prop": "beer"
+       "scale": 1.0
       },
-      "bg": "toon_living"
+      "bg": "toon_river"
      }
-    ]
+    ],
+    "tag": "PLAN 1"
    }
   },
   {
-   "id": "s5",
-   "narration": "Escape plan one: a plane. Bad news. The guys who invented the airplane? Also from Ohio.",
+   "id": "s4",
+   "narration": "Fly? The Wright brothers were from Ohio, and they still came back.",
    "claim_ids": [
     "c2"
    ],
    "visual": {
     "kind": "info",
     "bg": "toon_airport",
-    "transition": "whip",
+    "transition": "cut",
     "beats": [
      {
-      "head": "PLAN 1",
-      "hi": "A PLANE",
+      "head": "FLY?",
       "graphic": {
        "type": "mascot",
        "who": "earl",
-       "pose": "walk",
-       "mood": "smug",
-       "x": 0.5,
+       "pose": "point",
+       "mood": "happy",
+       "x": 0.35,
        "y": 1500,
        "scale": 1.0,
-       "prop": "map",
-       "move": [
-        0.2,
-        0.55
-       ]
+       "prop": "map"
       },
       "bg": "toon_airport"
      },
      {
-      "on": "invented",
+      "on": "wright",
       "head": "WRIGHT",
       "hi": "BROTHERS",
       "graphic": {
@@ -373,16 +285,16 @@
        "who": "earl",
        "pose": "think",
        "mood": "shock",
-       "x": 0.5,
+       "x": 0.4,
        "y": 1500,
        "scale": 1.0
       },
       "bg": "toon_airport"
      },
      {
-      "on": "also from",
-      "head": "ALSO FROM",
-      "hi": "OHIO",
+      "on": "came back",
+      "head": "THEY",
+      "hi": "CAME BACK",
       "hi_tone": "red",
       "graphic": [
        {
@@ -390,7 +302,7 @@
         "who": "earl",
         "pose": "facepalm",
         "mood": "angry",
-        "x": 0.5,
+        "x": 0.45,
         "y": 1500,
         "scale": 1.0
        },
@@ -402,29 +314,28 @@
       "bg": "toon_airport"
      }
     ],
-    "tag": "ATTEMPT 1"
+    "tag": "PLAN 2"
    }
   },
   {
-   "id": "s6",
-   "narration": "Plan two: run for president. Seven presidents were born in Ohio. The line is ^freaking long.",
+   "id": "s5",
+   "narration": "Politics? Seven presidents came from Ohio. None of them gave you a ride.",
    "claim_ids": [
     "c3"
    ],
    "visual": {
     "kind": "info",
     "bg": "toon_whitehouse",
-    "transition": "whip",
+    "transition": "cut",
     "beats": [
      {
-      "head": "PLAN 2",
-      "hi": "PRESIDENT",
+      "head": "POLITICS?",
       "graphic": {
        "type": "mascot",
        "who": "earl",
        "pose": "wave",
        "mood": "smug",
-       "x": 0.5,
+       "x": 0.4,
        "y": 1500,
        "scale": 1.0,
        "prop": "flag"
@@ -445,128 +356,40 @@
       "bg": "toon_whitehouse"
      },
      {
-      "on": "line",
-      "head": "THE LINE IS",
-      "hi": "LONG",
+      "on": "none",
+      "head": "NO",
+      "hi": "RIDE",
       "hi_tone": "red",
       "graphic": {
        "type": "mascot",
        "who": "earl",
        "pose": "cross_arms",
        "mood": "angry",
-       "x": 0.5,
+       "x": 0.45,
        "y": 1500,
        "scale": 1.0
       },
       "bg": "toon_whitehouse"
      }
     ],
-    "tag": "ATTEMPT 2"
+    "tag": "PLAN 3"
    }
   },
   {
-   "id": "s7",
-   "narration": "Plan three: a raft down the river. Bro. The river is on fire.",
-   "claim_ids": [
-    "c1"
-   ],
-   "visual": {
-    "kind": "info",
-    "bg": "toon_river",
-    "transition": "whip",
-    "beats": [
-     {
-      "head": "PLAN 3",
-      "hi": "A RAFT",
-      "graphic": {
-       "type": "mascot",
-       "who": "earl",
-       "pose": "point",
-       "mood": "happy",
-       "x": 0.5,
-       "y": 1500,
-       "scale": 1.0
-      },
-      "bg": "toon_river"
-     },
-     {
-      "on": "bro",
-      "head": "BRO.",
-      "graphic": [
-       {
-        "type": "mascot",
-        "who": "earl",
-        "pose": "panic",
-        "mood": "shock",
-        "x": 0.5,
-        "y": 1500,
-        "scale": 1.0
-       }
-      ],
-      "bg": "toon_river",
-      "shake": true
-     },
-     {
-      "on": "on fire",
-      "head": "ON",
-      "hi": "FIRE",
-      "hi_tone": "red",
-      "graphic": [
-       {
-        "type": "cross",
-        "y": 1050
-       }
-      ],
-      "bg": "toon_river"
-     }
-    ],
-    "tag": "ATTEMPT 3"
-   }
-  },
-  {
-   "id": "s8",
-   "narration": "Then Earl finds the loophole. Ohio produced at least twenty-four astronauts, like Neil Armstrong and John Glenn.",
+   "id": "s6",
+   "narration": "Last option: space. Twenty-four astronauts came from Ohio.",
    "claim_ids": [
     "c5"
    ],
    "visual": {
     "kind": "info",
-    "bg": "toon_living",
-    "transition": "whip",
+    "bg": "toon_launch",
+    "transition": "cut",
     "beats": [
      {
-      "head": "THE",
-      "hi": "LOOPHOLE",
+      "head": "LAST OPTION:",
+      "hi": "SPACE",
       "hi_tone": "green",
-      "graphic": {
-       "type": "mascot",
-       "who": "earl",
-       "pose": "think",
-       "mood": "smug",
-       "x": 0.3,
-       "y": 1500,
-       "scale": 1.0,
-       "prop": "beer"
-      },
-      "bg": "toon_living"
-     },
-     {
-      "on": "twenty-four",
-      "head": "24",
-      "hi": "ASTRONAUTS",
-      "graphic": {
-       "type": "counter",
-       "from": 0,
-       "to": 24,
-       "tone": "yellow",
-       "seconds": 1.4
-      },
-      "bg": "toon_launch"
-     },
-     {
-      "on": "armstrong",
-      "head": "NEIL",
-      "hi": "ARMSTRONG",
       "graphic": {
        "type": "mascot",
        "who": "earl",
@@ -577,26 +400,38 @@
        "scale": 1.0
       },
       "bg": "toon_launch"
+     },
+     {
+      "on": "twenty-four",
+      "head": "24",
+      "hi": "ASTRONAUTS",
+      "graphic": {
+       "type": "counter",
+       "from": 0,
+       "to": 24,
+       "tone": "yellow",
+       "seconds": 1.0
+      },
+      "bg": "toon_launch"
      }
-    ]
+    ],
+    "tag": "PLAN 4"
    }
   },
   {
-   "id": "s9",
-   "narration": "Earl joins NASA. Turns out the only way out of Ohio is leaving the ^damn planet.",
+   "id": "s7",
+   "narration": "Even Neil Armstrong. The only way out of Ohio is leaving the ^damn planet.",
    "claim_ids": [
-    "c5",
     "c4"
    ],
    "visual": {
     "kind": "info",
     "bg": "toon_launch",
-    "transition": "whip",
+    "transition": "cut",
     "beats": [
      {
-      "head": "EARL",
-      "hi": "JOINS NASA",
-      "hi_tone": "green",
+      "head": "NEIL",
+      "hi": "ARMSTRONG",
       "graphic": {
        "type": "mascot",
        "who": "earl",
@@ -645,30 +480,46 @@
    "reveal": true
   },
   {
-   "id": "s10",
-   "narration": "Earl's still up there. Would you survive being born in Ohio?",
+   "id": "s8",
+   "narration": "So, would you leave Ohio, or would you just crack a beer?",
    "claim_ids": [
-    "c4",
-    "c1"
+    "c1",
+    "c4"
    ],
    "visual": {
     "kind": "info",
-    "bg": "toon_highway",
-    "transition": "fade",
+    "bg": "toon_living",
+    "transition": "cut",
     "beats": [
      {
       "head": "WOULD YOU",
-      "hi": "SURVIVE OHIO?",
+      "hi": "LEAVE OHIO?",
       "graphic": {
        "type": "mascot",
        "who": "earl",
-       "pose": "point",
+       "pose": "talk",
        "mood": "smug",
-       "x": 0.32,
+       "x": 0.4,
        "y": 1500,
        "scale": 1.0
       },
-      "bg": "toon_highway"
+      "bg": "toon_living"
+     },
+     {
+      "on": "crack",
+      "head": "OR CRACK",
+      "hi": "A BEER?",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "talk",
+       "mood": "happy",
+       "x": 0.4,
+       "y": 1500,
+       "scale": 1.0,
+       "prop": "beer"
+      },
+      "bg": "toon_living"
      }
     ]
    }

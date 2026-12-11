@@ -72,6 +72,6 @@ def test_qa_blocks_slow_rhythm():
     qa = (ROOT / "cutaway" / "engine" / "qa.py").read_text(encoding="utf-8")
     assert "cambio de composición" in qa and "problems if blocking" in qa
     mq = (ROOT / "cutaway" / "engine" / "motion_qa.py").read_text(encoding="utf-8")
-    assert '(TARGETS_INFO if style == "infographic" else TARGETS)' in mq   # el 3D se mide como el corte transversal
+    assert 'TARGETS_INFO if style == "infographic" else TARGETS)' in mq   # el 3D se mide como el corte transversal
     run = (ROOT / "cutaway" / "engine" / "run.py").read_text(encoding="utf-8")
     assert "check_props(props, FPS)" in run

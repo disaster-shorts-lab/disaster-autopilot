@@ -32,6 +32,13 @@ STYLE = ("Gripping short-form documentary narrator in American English telling a
          "warm, expressive voice with a lively melodic range, brisk but unhurried pace of about 180 words per minute, short natural pauses between sentences, "
          "questions sound like questions, tension without sensationalism. Lean on the key number or name in each sentence, "
          "let the last words of a revelation land, and sound genuinely surprised at the twist.")
+# Humor de Earl (Luis, 11-12-2026, Short de referencia @elrizoloco): voz masculina muy animada, rapidísima y casi sin pausas
+# (medido: 96 % del tiempo hablando, una sola pausa de 0,28 s en 22,6 s), hablándole al espectador de tú y con remate en cada frase.
+HUMOR_STYLE = ("Fast, punchy comedic narrator talking straight to the viewer as 'you', in American English: animated and a bit sarcastic, "
+               "big pitch swings, rapid-fire delivery with almost no pauses between sentences, every sentence ends on a punchline; "
+               "deadpan on the joke, then straight into the next line, like a viral TikTok 'what would you do' explainer.")
+HUMOR_VOICE = "Puck"
+HUMOR_WPS = 3.4
 TARGET_WPS = 3.0      # punto medio pedido por Luis (24-11-2026) entre 2,0 (v1) y 3,6 (Shorts de referencia)
 MAX_TEMPO = 1.25      # nunca acelerar más que esto (suena natural hasta ~1,25 con atempo)
 MIN_TEMPO = 0.9       # ni frenar más que esto
@@ -51,8 +58,9 @@ def synthesize(ep: dict, dest: Path, mode: str, log: RunLogger) -> tuple[Path, s
     from video_engine import voice
 
     cfg = copy.deepcopy(load_config())
-    cfg["voice"]["style_default"] = cfg["voice"]["style_by_language"]["en"] = ep.get("voice", {}).get("style") or STYLE
-    sb = {"language": "en-US", "narration": {"full_text": narration_text(ep), "voice": {}}}
+    humor = ep.get("format") == "humor"
+    cfg["voice"]["style_default"] = cfg["voice"]["style_by_language"]["en"] = ep.get("voice", {}).get("style") or (HUMOR_STYLE if humor else STYLE)
+    sb = {"language": "en-US", "narration": {"full_text": narration_text(ep), "voice": {"voice_name": HUMOR_VOICE} if humor else {}}}
     engine = {"auto": None, "gemini": None, "kokoro": "kokoro", "silence": "silence"}[mode]
     return voice.synthesize(sb, cfg, dest, allow_fallback=mode != "gemini", log=log, engine=engine)
 
@@ -95,15 +103,15 @@ def word_times(ep: dict, audio: Path, log: RunLogger) -> tuple[list, str]:
     return timeline.proportional(words(script), audio_duration(audio)), "proportional"
 
 
-def tighten(voice_wav: Path, n_words: int, dest: Path, log: RunLogger) -> Path:
+def tighten(voice_wav: Path, n_words: int, dest: Path, log: RunLogger, target_wps: float = TARGET_WPS, keep_pause: float = 0.3) -> Path:
     """Ritmo de Short: acorta los silencios (sin cortar palabras) y, si aún va lenta, acelera sin cambiar el tono."""
     tight = dest.with_name("voice_tight.wav")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(voice_wav), "-af",
                     "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05:"
-                    "stop_periods=-1:stop_duration=0.4:stop_threshold=-42dB:stop_silence=0.3", str(tight)], check=True)
+                    f"stop_periods=-1:stop_duration={keep_pause + 0.1:.2f}:stop_threshold=-42dB:stop_silence={keep_pause:.2f}", str(tight)], check=True)
     dur = audio_duration(tight)
     wps = n_words / max(dur, 0.1)
-    tempo = min(MAX_TEMPO, max(MIN_TEMPO, TARGET_WPS / max(wps, 0.1)))
+    tempo = min(MAX_TEMPO, max(MIN_TEMPO, target_wps / max(wps, 0.1)))
     if abs(tempo - 1) > 0.02:
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(tight), "-af", f"atempo={tempo:.3f}", str(dest)], check=True)
     else:
@@ -193,7 +201,8 @@ def produce(ep_path: Path, out: Path, voice_mode: str = "auto", do_render: bool 
 
     voice_raw, engine = synthesize(ep, out / "voice_raw.wav", voice_mode, log)
     log.log("voice_done", engine=engine)
-    voice_wav = tighten(voice_raw, len(words(narration_text(ep))), out / "voice.wav", log) if engine != "silence" else voice_raw
+    voice_wav = (tighten(voice_raw, len(words(narration_text(ep))), out / "voice.wav", log, *((HUMOR_WPS, 0.12) if ep.get("format") == "humor" else ()))
+                 if engine != "silence" else voice_raw)
     timed, method = word_times(ep, voice_wav, log)
     from . import acting   # pausas antes de revelaciones y ritmo por escena, sobre la voz ya alineada
     if engine != "silence" and acting.needed(ep):
@@ -217,7 +226,7 @@ def produce(ep_path: Path, out: Path, voice_mode: str = "auto", do_render: bool 
              "title": {"text": ep["title"], "part": ep.get("part") if (ep.get("parts") or 1) > 1 else None, "seconds": ep.get("title_seconds", 2.4)} if ep.get("title_card", ep.get("style") not in ("infographic", "investigation")) else None,
              "captions": ep.get("captions", True), "captionsStyle": ep.get("captions_style", "chunk"), "captionsPosition": ep.get("captions_position", "bottom"), "loop": bool(ep.get("loop")),
              "characters": {c["id"]: c for c in ep["characters"]}, "motionBlur": ep.get("motion_blur", True),
-             "scenes": tl["scenes"], "watermark": ep.get("watermark"), "header": ep.get("header"), "hookHeader": hook_header(ep)}
+             "scenes": tl["scenes"], "watermark": ep.get("watermark"), "header": ep.get("header"), "hookHeader": hook_header(ep), "countdown": ep.get("format") == "humor"}
     from .shots import check_props   # norma de ritmo (Luis, 2-12-2026): nunca renderizar un 3D con planos de más de 2,2 s
     from .locations import check_props as check_locs   # norma de Luis (2-12-2026): el fondo también cambia, ≥8 escenarios por vídeo
     rhythm = check_props(props, FPS) + check_locs(props)
@@ -255,7 +264,7 @@ def produce(ep_path: Path, out: Path, voice_mode: str = "auto", do_render: bool 
         final = out / "final.mp4"
         mix(silent, voice_wav, music_wav, final, tl["duration_s"] if not frames else qa.duration(silent), sfx_wav)
         silent.unlink(missing_ok=True)
-        report = qa.check(final, tl["duration_s"] if not frames else None, engine, method, ep.get("style", "cutaway"))
+        report = qa.check(final, tl["duration_s"] if not frames else None, engine, method, "humor" if ep.get("format") == "humor" else ep.get("style", "cutaway"))
         qa.contact_sheet(final, out / "contact.jpg")
         cover_at = cover_time(tl)
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{cover_at:.2f}", "-i", str(final), "-frames:v", "1", "-q:v", "2", str(out / "cover.jpg")], check=False)

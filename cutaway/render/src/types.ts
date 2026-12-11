@@ -206,7 +206,8 @@ export interface EpisodeProps extends Record<string, unknown> {
   motionBlur?: boolean;
   header?: { text: string; label?: string };
   hookHeader?: { text: string; hi?: string } | null;
-  captionsStyle?: "chunk" | "word";
+  captionsStyle?: "chunk" | "word" | "karaoke";
+  countdown?: boolean;
   captionsPosition?: "bottom" | "top";
   loop?: boolean;                            // final que se funde con el primer fotograma          // subtítulos por bloques (defecto) o una palabra cada vez   // cabecera fija de serie (InfoScene/Episode)
 }

@@ -101,9 +101,21 @@ def measure(path: str) -> dict:
             "hard_cuts": ev.count("cut")}
 
 
+# Humor de Earl (11-12-2026): medido en el Short de referencia de @elrizoloco que pidió Luis (cortes secos entre pasos):
+# 60 % con movimiento, tramo quieto máx. 0,9 s, composición nueva cada 4,51 s y 4 cortes secos en 22,6 s (≈ 1 cada 5,6 s).
+# Objetivo: igualarlo o mejorarlo; los cortes secos son el estilo (uno por escena), no un fallo.
+TARGETS_HUMOR = [
+    ("any_moving_pct", "fotogramas con movimiento %", ">=", 60),
+    ("dead_pct", "fotogramas muertos %", "<=", 40),
+    ("longest_dead_s", "tramo quieto más largo s", "<=", 0.9),
+    ("composition_change_s", "cambio de composición cada s", "<=", 4.95),
+    ("hard_cuts", "cortes secos", "<=", 12),
+]
+
+
 def verdict(m: dict, style: str = "cutaway") -> list[tuple[str, float, str, float, bool]]:
     out = []
-    for k, name, op, tgt in (TARGETS_INFO if style == "infographic" else TARGETS):
+    for k, name, op, tgt in (TARGETS_HUMOR if style == "humor" else TARGETS_INFO if style == "infographic" else TARGETS):
         v = m.get(k)
         if v is None:
             continue

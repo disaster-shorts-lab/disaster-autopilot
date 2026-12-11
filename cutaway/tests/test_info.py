@@ -73,7 +73,7 @@ def test_maps_demo_fixture_is_valid_and_rejects_bad_fields():
     assert any("arrows" in e for e in validate(bad))
     bad = copy.deepcopy(demo); bad["scenes"][0]["visual"]["beats"][1]["graphic"]["fills"][0]["tone"] = "pink"
     assert any("fills" in e for e in validate(bad))
-    bad = copy.deepcopy(demo); bad["captions_style"] = "karaoke"
+    bad = copy.deepcopy(demo); bad["captions_style"] = "bogus"
     assert any("captions_style" in e for e in validate(bad))
     bad = copy.deepcopy(demo); bad["scenes"][3]["visual"]["actors"][0]["say"][0]["text"] = "x" * 60
     assert any("say" in e for e in validate(bad))

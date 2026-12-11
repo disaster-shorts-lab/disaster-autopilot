@@ -34,3 +34,11 @@ def test_a_3d_toon_video_cannot_mix_flat_sets_or_flat_objects():
     errs = []
     _toon_rules(ok, errs)
     assert errs == []
+
+
+def test_humor_motion_targets_accept_the_reference_short():
+    """Cortes secos como el Short de referencia de @elrizoloco (Luis, 11-12-2026): medido 4 cortes, composición cada 4,51 s."""
+    from cutaway.engine.motion_qa import verdict
+    ref = {"any_moving_pct": 60.4, "dead_pct": 39.6, "longest_dead_s": 0.9, "composition_change_s": 4.51, "hard_cuts": 4}
+    assert all(ok for *_, ok in verdict(ref, "humor"))
+    assert not all(ok for *_, ok in verdict(ref, "cutaway"))   # en los demás estilos sigue la norma de ≤2 cortes secos

@@ -771,6 +771,23 @@ def _toon_rules(ep: dict, errs: list[str]) -> None:
         errs.append(f"scenes[{i}]: objeto 2D «{t}» en un vídeo con escenarios 3D (tiene que estar en el escenario 3D)")
 
 
+def _humor_rules(ep: dict, errs: list[str]) -> None:
+    """Humor de Earl (Luis, 11-12-2026, referencia @elrizoloco): de tú al espectador, corto, cortes secos, subtítulos karaoke."""
+    if ep.get("format") != "humor":
+        return
+    first = re.split(r"(?<=[.!?])\s+", ep["scenes"][0]["narration"].strip())[0].lower()
+    if not re.search(r"\byou('re|'ve|'d|'ll)?\b|\byour\b", first):
+        errs.append("humor: la primera frase le habla al espectador de tú («you…», «if you…»)")
+    n = sum(len(s["narration"].split()) for s in ep["scenes"])
+    if not 55 <= n <= 100:
+        errs.append(f"humor: {n} palabras; entre 55 y 100 (20–32 s como el Short de referencia)")
+    for i, sc in enumerate(ep["scenes"][1:], 1):
+        if sc.get("visual", {}).get("transition", "cut") != "cut":
+            errs.append(f"scenes[{i}]: humor con cortes secos entre escenas (transition: cut)")
+    if ep.get("captions_style") != "karaoke":
+        errs.append("humor: captions_style karaoke (subtítulos de 2–3 palabras con la que suena en amarillo)")
+
+
 def validate(ep: dict) -> list[str]:
     errs: list[str] = []
     for k in ("episode_id", "title", "scenes", "sources", "claims", "characters"):
@@ -789,6 +806,7 @@ def validate(ep: dict) -> list[str]:
     _hook_header_rules(ep, errs)
     _variety_rules(ep, errs)
     _toon_rules(ep, errs)
+    _humor_rules(ep, errs)
     for i, sc in enumerate(ep["scenes"]):   # voz que actúa (acting.py)
         if "pause_before" in sc and not (isinstance(sc["pause_before"], (int, float)) and 0 <= sc["pause_before"] <= 0.8):
             errs.append(f"scenes[{i}].pause_before: segundos entre 0 y 0,8")
@@ -800,8 +818,8 @@ def validate(ep: dict) -> list[str]:
         errs.append("loop: true o false")
     if ep.get("captions_position", "bottom") not in ("bottom", "top"):
         errs.append("captions_position: bottom o top")
-    if ep.get("captions_style", "chunk") not in ("chunk", "word"):
-        errs.append("captions_style: chunk (bloques) o word (una palabra)")
+    if ep.get("captions_style", "chunk") not in ("chunk", "word", "karaoke"):
+        errs.append("captions_style: chunk (bloques), word (una palabra) o karaoke (2–3 palabras con la que suena en amarillo)")
     if ep.get("look", "clean") not in SPEC.get("looks", ["clean"]):
         errs.append(f"look: {' o '.join(SPEC.get('looks', ['clean']))}")
     # Luis, 3-12-2026: «el efecto papel queda fatal» → prohibido el acabado ink en los episodios nuevos

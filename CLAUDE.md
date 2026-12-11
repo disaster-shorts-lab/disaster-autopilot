@@ -122,6 +122,11 @@ persona de **1,8 m** y todo a escala real · una persona **≤ 1/4 del alto de p
 (o algo apoyado); solo flota lo que vuela o flota de verdad · el personaje **no se despega** del suelo · **nada delante** del personaje que
 deba taparlo. Al empezar un estilo o motor nuevo, aplicarlas antes de enseñar nada a Luis.
 
+## Humor de Earl (Luis, 11-12-2026): voz, guion y transiciones como el Short de referencia de @elrizoloco
+`"format": "humor"`: de tú al espectador, remate en cada frase, 55–100 palabras, voz masculina rápida casi sin pausas, cortes secos,
+subtítulos karaoke y cuenta atrás; escenarios 3D de dibujos con Earl 2D que habla. Detalle en EPISODE_FORMAT.md («Estilo del humor»).
+Luis irá ajustándolo: cada ajuste se añade ahí sin perder los anteriores.
+
 ## Normas de viralidad (Luis, 3-12-2026: «haz los cambios necesarios para que tengan la mayor probabilidad de hacerse virales»)
 Obligatorias desde el 3-12-2026 (Luis: «que se apliquen ya»); el validador (`_viral_rules`) y el publicador (`cutaway/engine/release_rules.py`) bloquean si no se cumplen.
 Primera frase ≤10 palabras con el desastre ocurriendo (no pregunta) · última frase = pregunta para comentarios dicha en voz alta e igual a

@@ -106,7 +106,7 @@ def main(argv=None) -> int:
     ep_path = Path(a.episode); out = Path(a.out or ROOT / "out" / "preflight" / ep_path.stem).resolve()
     if preview.main([str(ep_path), "--out", str(out)]) != 0:
         print("PREFLIGHT: la vista previa tiene errores → no se renderiza"); return 1
-    ep = json.loads(ep_path.read_text(encoding="utf-8")); style = ep.get("style", "cutaway")
+    ep = json.loads(ep_path.read_text(encoding="utf-8")); style = "humor" if ep.get("format") == "humor" else ep.get("style", "cutaway")
     _proxy(out / "props.json", out / "proxy.mp4")
     m = Q.measure(str(out / "proxy.mp4")); props = json.loads((out / "props.json").read_text(encoding="utf-8"))
     where = locate(str(out / "proxy.mp4"))

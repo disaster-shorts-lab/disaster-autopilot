@@ -46,7 +46,21 @@ function chunks(words: CaptionWord[]): CaptionWord[][] {
 
 const Captions: React.FC<{ scenes: SceneProps[]; mode?: string; pos?: string }> = ({ scenes, mode, pos }) => {
   const frame = useCurrentFrame();
-  const vis = scenes.filter((s) => s.visual.kind !== "info");   // en infografía el titular ya cuenta la historia
+  const vis = mode === "karaoke" ? scenes : scenes.filter((s) => s.visual.kind !== "info");   // en infografía el titular ya cuenta la historia (salvo humor)
+  if (mode === "karaoke") {   // humor (referencia @elrizoloco, 11-12-2026): 2–3 palabras bajo el personaje, la que suena en amarillo
+    const ws = vis.flatMap((s) => s.words);
+    const i = ws.findIndex((x, j) => frame >= x.s && frame < (ws[j + 1]?.s ?? x.e + 6) && frame <= x.e + 10);
+    if (i < 0) return null;
+    // grupos de hasta 3 palabras que nunca cruzan el final de una frase o una coma
+    let a = 0; for (let j = 0, n = 0; j <= i; j++) { if (n === 3 || (j > 0 && /[.!?,:]$/.test(ws[j - 1].w))) { a = j; n = 0; } n++; }
+    let e = a; while (e < ws.length && e - a < 3 && (e === a || !/[.!?,:]$/.test(ws[e - 1].w))) e++;
+    const grp = ws.slice(a, e);
+    const k = EASE.out(clamp((frame - ws[a].s) / 3));
+    return <div style={{ position: "absolute", left: 40, right: 40, top: 1600, textAlign: "center", transform: `scale(${0.85 + 0.15 * k})` }}>
+      {grp.map((w, j) => <span key={j} style={{ fontFamily: "Montserrat", fontWeight: 900, fontSize: 74, margin: "0 12px", color: a + j === i ? "#FFE14D" : "#fff",
+        WebkitTextStroke: "12px #000", paintOrder: "stroke fill", textShadow: "0 5px 0 rgba(0,0,0,.5)" }}>{w.w.replace(/^\^/, "").replace(/[.,;:!?"]+$/g, "").toUpperCase().replace(/^(\w)\w*$/, (m) => (w.w.startsWith("^") ? m[0] + "#$%!" : m))}</span>)}
+    </div>;
+  }
   if (mode === "word") {   // una sola palabra cada vez, grande y amarilla (medido en explicativos virales: obliga a seguir mirando)
     const ws = vis.flatMap((s) => s.words);
     const w = ws.find((x, i) => frame >= x.s && frame < (ws[i + 1]?.s ?? x.e + 6) && frame <= x.e + 10);
@@ -200,6 +214,13 @@ const HookHeader: React.FC<{ text: string; hi?: string }> = ({ text, hi }) => {
   </>;
 };
 
+/** Cuenta atrás arriba a la derecha (humor, referencia @elrizoloco): segundos que quedan de vídeo; en rojo los dos últimos. */
+const Countdown: React.FC<{ total: number; fps: number }> = ({ total, fps }) => {
+  const f = useCurrentFrame(); const left = Math.max(0, Math.ceil((total - f) / fps));
+  return <div style={{ position: "absolute", top: 120, right: 56, fontFamily: "Montserrat", fontWeight: 900, fontSize: 52, color: left <= 2 ? "#FF3B30" : "#fff",
+    WebkitTextStroke: "9px #000", paintOrder: "stroke fill" }}>{`0:${String(left).padStart(2, "0")}`}</div>;
+};
+
 const Grain: React.FC = () => {
   const f = useCurrentFrame();
   return <AbsoluteFill style={{ pointerEvents: "none", background: "radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,.42) 100%)", opacity: 0.9 + 0.1 * noise2D("g", f / 3, 0) }} />;
@@ -222,6 +243,7 @@ export const Episode: React.FC<EpisodeProps> = (p) => {
         <Sequence from={Math.max(0, p.total_frames - LOOP)} durationInFrames={LOOP} layout="none"><LoopIn s={p.scenes[0]} p={p} /></Sequence>) : null}
       <Grain />
       {p.title ? <Sequence from={0} durationInFrames={titleFrames}><Title text={p.title.text} part={p.title.part} frames={titleFrames} /></Sequence> : null}
+      {(p as { countdown?: boolean }).countdown ? <Countdown total={p.total_frames} fps={p.fps} /> : null}
       {p.captions ? <Captions scenes={p.scenes} mode={p.captionsStyle} pos={p.captionsPosition} /> : null}
       {p.header ? <Header text={p.header.text} label={p.header.label} /> : p.hookHeader ? <HookHeader text={p.hookHeader.text} hi={p.hookHeader.hi} /> : null}
       {p.watermark ? <div style={{ position: "absolute", top: 120, width: "100%", textAlign: "center", fontFamily: "Montserrat", fontWeight: 900, fontSize: 30, letterSpacing: 6, color: "rgba(255,255,255,.55)" }}>{p.watermark}</div> : null}
