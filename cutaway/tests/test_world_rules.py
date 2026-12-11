@@ -103,4 +103,27 @@ def test_render_stays_fast():
     assert "antialias: false" in s and "fxaa()" in s and "samples: 0" in s and "samples: 4" not in s
     assert "w / 2, h / 2" in s and "mergeStatic(k);" in s
     wf = (Path(__file__).resolve().parents[2] / ".github" / "workflows" / "cutaway-render.yml").read_text(encoding="utf-8")
-    assert "--filter=blob:none" in wf and "git checkout -B renders" not in wf
+    assert "push_renders.py" in wf and "git checkout -B renders" not in wf and 'CUTAWAY_PROCS: "4"' in wf
+    r = (Path(__file__).resolve().parents[1] / "engine" / "run.py").read_text(encoding="utf-8")
+    assert "def render_split" in r and "--muted" in r   # 3D en varios Chrome separados (no pestañas: rompen el WebGL)
+
+
+def test_push_renders_builds_one_commit_on_top_without_cloning(tmp_path, monkeypatch):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("pr", Path(__file__).resolve().parents[2] / "scripts" / "dev" / "push_renders.py")
+    pr = importlib.util.module_from_spec(spec); spec.loader.exec_module(pr)
+    ep = tmp_path / "pub" / "ep1"; ep.mkdir(parents=True); (ep / "final.mp4").write_bytes(b"v"); (ep / "manifest.json").write_text("{}")
+    calls = []
+    def fake(method, path, body=None):
+        calls.append((method, path, body))
+        if path == "/git/ref/heads/renders": return {"object": {"sha": "P"}}
+        if path.startswith("/git/commits/"): return {"tree": {"sha": "T"}}
+        if path.startswith("/git/trees/T"): return {"tree": [{"type": "blob", "path": "cutaway_out/ep1/old.wav"}, {"type": "blob", "path": "cutaway_out/x/final.mp4"}]}
+        return {"sha": "S"}
+    monkeypatch.setattr(pr, "call", fake)
+    pr.main(tmp_path / "pub")
+    tree = next(b for m, p, b in calls if p == "/git/trees")
+    paths = {e["path"]: e["sha"] for e in tree["tree"]}
+    assert tree["base_tree"] == "T" and paths["cutaway_out/ep1/final.mp4"] == "S" and paths["cutaway_out/ep1/old.wav"] is None
+    assert "cutaway_out/x/final.mp4" not in paths   # los demás episodios no se tocan
+    assert ("PATCH", "/git/refs/heads/renders", {"sha": "S"}) in calls

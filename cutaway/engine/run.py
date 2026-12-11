@@ -131,7 +131,46 @@ def needs_webgl(props: Path) -> bool:
         return False
 
 
+def render_split(props: Path, out: Path, log: RunLogger, procs: int) -> bool:
+    """3D en varios procesos (11-12-2026, Luis: «los vídeos no deberían tardar más de 10 minutos»). Varias pestañas en UN Chrome con
+    WebGL por software dan fotogramas rotos; varios Chrome separados (uno por proceso, una pestaña cada uno) no: cada uno dibuja un
+    tramo y se unen sin recodificar (la mezcla final solo usa la imagen). Medido en local: 2 procesos = mitad de tiempo, 0 rotos."""
+    try:
+        total = int(json.loads(Path(props).read_text(encoding="utf-8"))["total_frames"])
+    except (OSError, ValueError, KeyError):
+        return False
+    if procs < 2 or total < 60:
+        return False
+    tmp = out.parent / f".{out.stem}_parts"; shutil.rmtree(tmp, ignore_errors=True); tmp.mkdir(parents=True)
+    bundle = tmp / "bundle"
+    subprocess.run(["npx", "remotion", "bundle", "src/index.ts", f"--out-dir={bundle}", "--log=error"], cwd=RENDER, check=True, timeout=900)
+    cuts = [round(total * i / procs) for i in range(procs + 1)]
+    jobs, parts = [], []
+    for i in range(procs):
+        part = tmp / f"p{i}.mp4"; parts.append(part)
+        cmd = ["npx", "remotion", "render", str(bundle), "Episode", str(part), f"--props={props}", "--log=error", "--concurrency=1",
+               f"--frames={cuts[i]}-{cuts[i + 1] - 1}", "--gl=swangle", "--muted"]
+        if os.environ.get("REMOTION_BROWSER_EXECUTABLE"):
+            cmd.append(f"--browser-executable={os.environ['REMOTION_BROWSER_EXECUTABLE']}")
+        jobs.append(subprocess.Popen(cmd, cwd=RENDER))
+    ok = all(j.wait(timeout=5400) == 0 for j in jobs)
+    if ok:
+        lst = tmp / "list.txt"; lst.write_text("".join(f"file '{p}'\n" for p in parts), encoding="utf-8")
+        ok = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(out)]).returncode == 0
+    shutil.rmtree(tmp, ignore_errors=True)
+    log.log("render_split", procs=procs, ok=ok)
+    return ok
+
+
 def render(props: Path, out: Path, log: RunLogger, frames: str | None = None) -> None:
+    if frames is None and needs_webgl(props):
+        t0 = time.time(); procs = int(os.environ.get("CUTAWAY_PROCS", min(4, os.cpu_count() or 1)))
+        if render_split(props, out, log, procs):
+            from .qa import broken_frames
+            bad = broken_frames(out)
+            if not bad:
+                log.log("render_done", seconds=round(time.time() - t0, 1)); return
+            log.log("render_retry", reason="broken_frames_split", n=len(bad), first=bad[:5])
     cmd = ["npx", "remotion", "render", "src/index.ts", "Episode", str(out), f"--props={props}", "--log=error",
            f"--concurrency={os.environ.get('CUTAWAY_CONCURRENCY', '100%')}"]
     if os.environ.get("REMOTION_BROWSER_EXECUTABLE"):

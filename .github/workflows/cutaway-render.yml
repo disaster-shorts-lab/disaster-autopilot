@@ -86,7 +86,8 @@ jobs:
 
       - name: Render
         env:
-          CUTAWAY_CONCURRENCY: "1"
+          CUTAWAY_CONCURRENCY: "1"   # una pestaña por Chrome (varias pestañas rompen el WebGL por software)
+          CUTAWAY_PROCS: "4"         # el 3D se reparte en 4 Chrome separados (runner público de 4 núcleos)
         run: |
           set -e
           mkdir -p /tmp/pub
@@ -101,22 +102,8 @@ jobs:
       - name: Guardar en la rama renders
         run: |
           [ -n "$(ls -A /tmp/pub 2>/dev/null)" ] || { echo "nada que guardar"; exit 0; }
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          # Sin descargar la rama entera (>1 GB de vídeos): solo sus árboles, y el commit se arma con el índice (11-12-2026: 69 s → pocos s)
-          if git fetch -q --depth=1 --filter=blob:none origin renders; then
-            export GIT_INDEX_FILE="$RUNNER_TEMP/renders.idx"; git read-tree FETCH_HEAD; PARENT="-p $(git rev-parse FETCH_HEAD)"
-          else
-            export GIT_INDEX_FILE="$RUNNER_TEMP/renders.idx"; rm -f "$GIT_INDEX_FILE"; git read-tree --empty; PARENT=""
-          fi
-          for D in /tmp/pub/*; do ID=$(basename "$D")
-            git rm -r -q --cached --ignore-unmatch "cutaway_out/$ID"
-            (cd "$D" && find . -type f | sed 's|^\./||') | while read -r F; do
-              git update-index --add --cacheinfo "100644,$(git hash-object -w "$D/$F"),cutaway_out/$ID/$F"; done
-          done
-          TREE=$(git write-tree)
-          COMMIT=$(git commit-tree "$TREE" $PARENT -m "render: $(ls /tmp/pub | tr '\n' ' ')")
-          git push -q origin "$COMMIT:refs/heads/renders"
+          # Con la API de GitHub: sin clonar ni descargar la rama (>1 GB). 11-12-2026: el git anterior tardaba 67–69 s
+          GITHUB_TOKEN="${{ github.token }}" python scripts/dev/push_renders.py /tmp/pub
           for D in /tmp/pub/*; do ID=$(basename "$D")
             echo "- [$ID](https://github.com/${{ github.repository }}/blob/renders/cutaway_out/$ID/final.mp4) · [hoja de contacto](https://github.com/${{ github.repository }}/blob/renders/cutaway_out/$ID/contact.jpg)" >> "$GITHUB_STEP_SUMMARY"
           done
