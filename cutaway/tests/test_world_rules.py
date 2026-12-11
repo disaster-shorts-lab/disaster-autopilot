@@ -65,3 +65,19 @@ def test_earl_is_3d_on_3d_sets():
     assert 'gd0 && g.who === "earl" && g.look !== "2d"' in c   # el SVG no lo dibuja en 3D
     t = (SRC / "Toon3D.tsx").read_text(encoding="utf-8")
     assert "function buildEarl3D" in t and "SpeechCtx" in t   # el 3D lo dibuja y habla con la voz
+
+
+def test_every_toon_set_passes_the_common_rules_without_a_browser():
+    """Luis, 11-12-2026: «los coches se atraviesan entre sí, la señal está en medio de la carretera… hay que evitarlo antes de
+    generar el vídeo». Se construyen TODOS los escenarios 3D y se aplican las normas: nada flota, escala real, nada delante del
+    personaje, nada que no sea un vehículo sobre la calzada o el arcén y ninguna pieza sólida atraviesa otra durante 40 s."""
+    import shutil
+    import subprocess
+    import pytest
+    render = SRC.parent
+    if not shutil.which("node") or not (render / "node_modules" / "esbuild").exists():
+        pytest.skip("sin node/esbuild")
+    r = subprocess.run(["node", "tools/check_sets.mjs"], cwd=render, capture_output=True, text=True, timeout=120)
+    assert r.returncode == 0, r.stdout + r.stderr
+    s = (SRC / "Toon3D.tsx").read_text(encoding="utf-8")
+    assert "pisa la calzada" in s and "atraviesa" in s and "userData.road" in s
