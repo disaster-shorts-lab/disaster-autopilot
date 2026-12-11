@@ -570,7 +570,7 @@
    "style": "infographic",
    "status": "rendered",
    "experiment": "Primer «What if…» de humor con Earl (personaje fijo), tacos con pitido y chistes de EE. UU.",
-   "note": "Luis 10-12 20:11: personaje fijo estadounidense del canal y vídeos tipo «¿Qué pasaría si nacieras en Ohio?», parodia malhablada, animación como el vídeo de referencia; eligió Earl y publicar en Mayday Atlas. Tacos con pitido (cutaway/engine/bleep.py).",
+   "note": "v4: formato humor (Earl 2D sobre 3D de dibujos), render 48772253415, 28,2 s",
    "render": {
     "run": 48632545548,
     "qa": "passed",
