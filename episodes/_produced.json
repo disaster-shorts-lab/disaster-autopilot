@@ -613,6 +613,14 @@
    "status": "published",
    "render_run": 48886062236,
    "published_at": "2026-12-11T22:30:10Z"
+  },
+  {
+   "id": "2026-12-12-captcha-robot-king-01-en",
+   "case": "Earl fails a CAPTCHA and becomes king of the robots (and a toaster)",
+   "pillar": "comedy",
+   "style": "infographic",
+   "status": "rendered",
+   "render_run": 48894834883
   }
  ],
  "series_pending": []
