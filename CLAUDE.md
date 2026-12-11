@@ -108,10 +108,17 @@ vídeo por bueno, repasar la lista entera.
 | Render muerto en el paso FFmpeg: `ubuntu-latest` pasó a Ubuntu 26.04 y apt no encuentra ffmpeg (Indianapolis, 10-12-2026) | `cutaway-render.yml` fijado a `runs-on: ubuntu-24.04` (`test_render_workflow_pins_runner`) |
 | Mezcla de audio colgada 30 min en el render (Indianapolis, 10-12-2026): con ffmpeg 6.1 (Ubuntu 24.04) `loudnorm` sale a 192 kHz y `sidechaincompress` se bloquea | `aresample=48000` tras cada `loudnorm` de entrada + `apad=whole_dur` (`test_mix_resamples_after_loudnorm`; reproducido y probado en local: 35 s) |
 | Fotogramas rotos en medio del vídeo (imagen repetida en bandas; demo 3D de dibujos, 11-12-2026): el WebGL por software con varias pestañas en paralelo | `qa.broken_frames` bloquea el QA; `run.render` repite con `--concurrency=1` si aparece alguno en un vídeo 3D (`test_broken_frames.py`) |
+| Earl gigante sobre el escenario, flotando y con la valla atravesándole (humor, 11-12-2026): el formato nuevo no aplicaba las normas de tamaño del motor | Normas comunes en `world_rules.py`; en 3D de dibujos el personaje se coloca y mide con la cámara (`personOnSet`, 1,8 m, tope 1/4) y el render se para si algo flota o queda delante; en 2D tope de 1/4 y sin balanceo (`test_world_rules.py`) |
 | `learn` mezclaba % de retención con sumas de visitas (decía «3D 161») | `learn` por red y en sus unidades, solo vídeos ≥3 días (`test_learn_never_mixes_units_or_young_videos`) |
 | Transcripciones o informes inventados | validador: el texto debe estar tal cual en una claim |
 | Guion sin protagonista / respuesta adelantada | validador: tres reglas de historia |
 | Siempre los mismos fondos en el 3D (misma mesa, misma pantalla, misma vista en todos los vídeos de avión) y «50 escenarios» que eran 15 con colores cambiados | ≥50 SITIOS distintos por formato (`locations.counts()` cuenta escenarios base, no variantes): constructores a mano + escenarios en datos (`cutaway/render/tools/scen_*.py` → `src/scenarios/*.json`, piezas en `InvProps.ts`); el fondo cambia cada dos planos con sitios de la historia (lista `related`, filtrada por formato); `run`/`review` bloquean <10 sitios por vídeo; `tests/test_locations.py` exige ≥50 por formato; hoja: `python -m cutaway.engine.locsheet air` |
+
+## Normas comunes de objetos y tamaños (Luis, 11-12-2026: «tienen que ser las mismas siempre», en TODOS los estilos)
+El estilo (2D, 3D, humor) puede cambiar; estas normas no. Cifras únicas en `cutaway/engine/world_rules.py` (`tests/test_world_rules.py`):
+persona de **1,8 m** y todo a escala real · una persona **≤ 1/4 del alto de pantalla** (480 px) · todo lo que se apoya **toca el suelo**
+(o algo apoyado); solo flota lo que vuela o flota de verdad · el personaje **no se despega** del suelo · **nada delante** del personaje que
+deba taparlo. Al empezar un estilo o motor nuevo, aplicarlas antes de enseñar nada a Luis.
 
 ## Normas de viralidad (Luis, 3-12-2026: «haz los cambios necesarios para que tengan la mayor probabilidad de hacerse virales»)
 Obligatorias desde el 3-12-2026 (Luis: «que se apliquen ya»); el validador (`_viral_rules`) y el publicador (`cutaway/engine/release_rules.py`) bloquean si no se cumplen.

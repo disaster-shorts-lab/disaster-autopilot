@@ -9,7 +9,7 @@ import { InfoBeat, InfoGraphic, InfoTone, InfoVisual } from "./types";
 import { EASE, clamp, rand } from "./util";
 import { Vehicle, VEHICLE_LEN } from "./Vehicles";
 import { LEN2 } from "./Vehicles2";
-import { COMEDY_GRAPHICS, ComedyLayer } from "./Comedy";
+import { COMEDY_GRAPHICS, ComedyLayer, GroundCtx } from "./Comedy";
 import { COMEDY_SETS } from "./ComedySets";
 import { Toon3D } from "./Toon3D";
 
@@ -803,11 +803,13 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
   const shake = cur.b.shake && bt < 0.6 ? 12 * (1 - bt / 0.6) * Math.sin(bt * 70) : 0;
   const push = 1 + 0.07 * EASE.inOut(clamp(t / Math.max(1, dur)));
   const sway = `translate(${14 * Math.sin(t * 0.45 + uid.length)},${10 * Math.sin(t * 0.6)})`;   // deriva lenta: el plano nunca queda quieto
-  const draw = (s: typeof cur, op: number, key: string) => s.gr.map((g, i) => {
+  const draw = (s: typeof cur, op: number, key: string) => <GroundCtx.Provider value={s.bg.startsWith("toon_") ? { name: s.bg, t } : null}>{s.gr.map((g, i) => {
     const C = GRAPHICS[g.type]; if (!C) return null;
     const prevG = i < s.prev.length ? s.prev[i] : null;
     return <g key={`${key}${i}`} opacity={op}><C g={g} prev={prevG} bt={t - s.gAt} rt={t - s.runStart} dur={(k + 1 < st.length ? st[k + 1].at : dur) - s.at} t={t} uid={`${uid}-${key}${i}`} /></g>;
-  });
+  })}</GroundCtx.Provider>;
+  // En escenario 3D la cámara la lleva el 3D: el personaje no se desliza ni crece por su cuenta (se quedaría flotando sobre el suelo).
+  const in3d = cur.bg.startsWith("toon_");
   return <div style={{ position: "absolute", inset: 0, transform: `translate(${shake}px,${shake * 0.4}px)` }}>
     <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}>
       {prv && prv.bg !== cur.bg && xfade < 1 ? <Background bg={prv.bg} ground={prv.ground} t={t} uid={`${uid}-b0`} /> : null}
@@ -817,9 +819,9 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
     {prv && prv.bg !== cur.bg && xfade < 1 && prv.bg.startsWith("toon_") ? <Toon3D name={prv.bg} t={t} /> : null}
     {cur.bg.startsWith("toon_") ? <Toon3D name={cur.bg} t={t} opacity={prv && prv.bg !== cur.bg ? xfade : 1} /> : null}
     <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}>
-      <g transform={`${sway} translate(${SW / 2},${SH / 2}) scale(${push * punch}) translate(${-SW / 2},${-SH / 2})`}>
-        {prv && cur.changed && xfade < 1 ? <g transform={`translate(${SW / 2},1000) scale(${1 + 0.12 * xfade}) translate(${-SW / 2},-1000)`}>{draw(prv, 1 - xfade, "o")}</g> : null}
-        <g transform={cur.changed && xfade < 1 ? `translate(${SW / 2},1000) scale(${0.86 + 0.14 * EASE.out(xfade)}) translate(${-SW / 2},-1000)` : undefined}>{draw(cur, cur.changed ? xfade : 1, "c")}</g>
+      <g transform={in3d ? undefined : `${sway} translate(${SW / 2},${SH / 2}) scale(${push * punch}) translate(${-SW / 2},${-SH / 2})`}>
+        {prv && cur.changed && xfade < 1 ? <g transform={in3d ? undefined : `translate(${SW / 2},1000) scale(${1 + 0.12 * xfade}) translate(${-SW / 2},-1000)`}>{draw(prv, 1 - xfade, "o")}</g> : null}
+        <g transform={cur.changed && xfade < 1 && !in3d ? `translate(${SW / 2},1000) scale(${0.86 + 0.14 * EASE.out(xfade)}) translate(${-SW / 2},-1000)` : undefined}>{draw(cur, cur.changed ? xfade : 1, "c")}</g>
       </g>
     </svg>
     {prv && bt < 0.16 ? <Headline b={prv.b} tag={prv.tag} bt={9} out={1 - bt / 0.16} light={LIGHT.has(prv.bg)} /> : null}

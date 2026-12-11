@@ -39,7 +39,7 @@ class Kit {
   ball(r: number, c: number, x: number, y: number, z: number, p?: THREE.Object3D) { return this.mesh(new THREE.SphereGeometry(r, 24, 16), c, x, y, z, 0.035, p); }
   cyl(r1: number, r2: number, h: number, c: number, x: number, y: number, z: number, p?: THREE.Object3D, seg = 20) { return this.mesh(new THREE.CylinderGeometry(r1, r2, h, seg), c, x, y, z, 0.03, p); }
   group(x = 0, y = 0, z = 0, p: THREE.Object3D = this.s) { const g = new THREE.Group(); g.position.set(x, y, z); p.add(g); return g; }
-  ground(c: number, y = 0, w = 80, d = 60, z = -10) { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), T(c)); m.rotation.x = -Math.PI / 2; m.position.set(0, y, z); m.receiveShadow = true; this.s.add(m); return m; }
+  ground(c: number, y = 0, w = 80, d = 60, z = -10) { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), T(c)); m.rotation.x = -Math.PI / 2; m.position.set(0, y, z); m.receiveShadow = true; m.userData.plane = true; this.s.add(m); return m; }
   light(sun = 0xfff1d6, amb = 0xbcd6ff, gnd = 0x6a7a4a, x = 6, y = 10, z = 6, k = 2.2) {
     this.s.add(new THREE.HemisphereLight(amb, gnd, 1.3));
     const d = new THREE.DirectionalLight(sun, k); d.position.set(x, y, z); d.castShadow = true; d.shadow.mapSize.set(1024, 1024);
@@ -103,25 +103,71 @@ class Kit {
     this.ups.push((t) => { const k = 1 + 0.22 * Math.sin(t * 13 + i * 2) + 0.1 * Math.sin(t * 29 + i); a.scale.set(1 + 0.08 * Math.sin(t * 17 + i), k, 1); b.scale.set(1, 2 - k, 1); c2.scale.set(1, 0.8 + 0.3 * Math.sin(t * 11 + i * 3), 1); a.rotation.z = 0.12 * Math.sin(t * 7 + i); c2.rotation.z = -0.2 + 0.1 * Math.sin(t * 9 + i); });
   }
   smoke(x: number, y: number, z: number, c = 0x8a8a8a, i = 0) {
-    const puffs = [0, 1, 2, 3, 4].map(() => { const m = new THREE.Mesh(new THREE.SphereGeometry(0.5, 14, 10), new THREE.MeshToonMaterial({ color: c, gradientMap: grad(), transparent: true })); this.s.add(m); return m; });
+    const puffs = [0, 1, 2, 3, 4].map(() => { const m = new THREE.Mesh(new THREE.SphereGeometry(0.5, 14, 10), new THREE.MeshToonMaterial({ color: c, gradientMap: grad(), transparent: true })); m.userData.air = true; this.s.add(m); return m; });
     this.ups.push((t) => puffs.forEach((m, k) => { const p = (t * 0.25 + k / 5 + i * 0.13) % 1; m.position.set(x + 1.2 * p, y + 3.2 * p, z); m.scale.setScalar(0.4 + 1.3 * p); (m.material as THREE.MeshToonMaterial).opacity = 0.85 * (1 - p); }));
   }
 }
 
-type Built = { s: THREE.Scene; cam: THREE.PerspectiveCamera; ups: ((t: number) => void)[]; base: THREE.Vector3; look: THREE.Vector3 };
+type Built = { s: THREE.Scene; cam: THREE.PerspectiveCamera; ups: ((t: number) => void)[]; base: THREE.Vector3; look: THREE.Vector3; name: string };
 
-function camera(k: Kit, pos: [number, number, number] = [0, 3.0, 11], look: [number, number, number] = [0, 2.1, 0], fov = 42): Built {
-  const cam = new THREE.PerspectiveCamera(fov, W / H, 0.1, 200);
-  return { s: k.s, cam, ups: k.ups, base: new THREE.Vector3(...pos), look: new THREE.Vector3(...look) };
+// ------------------------------------------------------------------ cámara y normas comunes de tamaño (cutaway/engine/world_rules.py)
+// Una sola definición de cámara por escenario: la usan el render 3D y la colocación del personaje 2D, así Earl está DENTRO del mundo:
+// pisa el suelo a la profundidad `stand` y mide lo que mide una persona (1,8 m) junto a casas y coches de tamaño real.
+type CamDef = { pos: [number, number, number]; look: [number, number, number]; fov: number; stand: number };
+const CAMS: Record<string, CamDef> = {
+  toon_suburb: { pos: [0, 3.0, 11], look: [0, 2.1, 0], fov: 42, stand: 1.1 },
+  toon_river: { pos: [0, 4.2, 11.5], look: [0, 1.6, -3], fov: 42, stand: 0.2 },
+};
+export const PERSON_M = 1.8, MAX_PERSON_FRAC = 0.25;   // = world_rules.py: persona de 1,8 m y nunca más de 1/4 del alto de pantalla
+const camDef = (name: string) => CAMS[name] ?? CAMS.toon_suburb;
+function poseCamera(c: THREE.PerspectiveCamera, d: CamDef, t: number) {
+  c.fov = d.fov; c.aspect = W / H; c.near = 0.1; c.far = 200;
+  c.position.set(d.pos[0] + 2.2 * Math.sin(t * 0.35), d.pos[1] + 0.15 * Math.sin(t * 0.5), d.pos[2] - 1.2 * Math.min(1, t / 5));
+  c.lookAt(new THREE.Vector3(...d.look)); c.updateProjectionMatrix(); c.updateMatrixWorld();
+}
+const PCAM = new THREE.PerspectiveCamera();
+const toScreen = (v: THREE.Vector3) => { const p = v.clone().project(PCAM); return { x: (p.x + 1) / 2 * W, y: (1 - p.y) / 2 * H }; };
+/** Dónde y de qué tamaño se dibuja una persona 2D en el escenario 3D: `fx` = posición horizontal pedida (0–1 del ancho, en el plano de partida).
+ *  Devuelve pies en pantalla (x, y) y alto en píxeles de 1,8 m, limitado a 1/4 de la pantalla. */
+export function personOnSet(name: string, t: number, fx: number): { x: number; y: number; h: number } {
+  const d = camDef(name), Z = d.stand;
+  poseCamera(PCAM, d, 0);
+  const a = toScreen(new THREE.Vector3(0, 0, Z)).x, b = toScreen(new THREE.Vector3(1, 0, Z)).x;
+  const X = (fx * W - a) / (b - a);   // x del mundo que en el plano de partida cae en fx
+  poseCamera(PCAM, d, t);
+  const feet = toScreen(new THREE.Vector3(X, 0, Z)), head = toScreen(new THREE.Vector3(X, PERSON_M, Z));
+  return { x: feet.x, y: feet.y, h: Math.min(feet.y - head.y, MAX_PERSON_FRAC * H) };
+}
+
+function camera(k: Kit, name: string): Built {
+  const cam = new THREE.PerspectiveCamera(42, W / H, 0.1, 200);
+  const d = camDef(name);
+  // Norma común: todo lo que se apoya toca el suelo. Cada pieza suelta del escenario debe tener su punto más bajo en y ≈ 0
+  // (las que van sobre otra cosa o vuelan se marcan con userData.air). Si no, el render se para aquí con el nombre del escenario.
+  k.s.updateMatrixWorld(true);
+  // Apoyo: toca el suelo (y ≈ 0), o toca algo que ya está apoyado (tejado sobre la casa, tablero sobre los pilares, camión sobre el puente).
+  const items = k.s.children.filter((o) => (o instanceof THREE.Mesh || o instanceof THREE.Group) && !o.userData.air && !o.userData.plane)
+    .map((o) => ({ o, b: new THREE.Box3().setFromObject(o), ok: false })).filter((x) => !x.b.isEmpty());
+  items.forEach((x) => { x.ok = x.b.min.y <= 0.03; });
+  for (let changed = true; changed;) {
+    changed = false;
+    for (const x of items) if (!x.ok && items.some((y) => y.ok && y.b.clone().expandByScalar(0.03).intersectsBox(x.b))) { x.ok = true; changed = true; }
+  }
+  const loose = items.filter((x) => !x.ok);
+  if (loose.length) throw new Error(`${name}: ${loose.length} objeto(s) flotando, p. ej. a ${loose[0].b.min.y.toFixed(2)} m del suelo en x=${loose[0].b.min.x.toFixed(1)}`);
+  // El personaje 2D se dibuja encima del 3D: nada puede quedar delante de él (si no, una valla le «atravesaría»).
+  const front = items.find((x) => x.b.max.z > d.stand - 0.25 && x.b.min.x < 3.5 && x.b.max.x > -3.5 && x.b.max.y > 0.05);
+  if (front) throw new Error(`${name}: hay un objeto delante del personaje (z ${front.b.max.z.toFixed(2)} ≥ ${d.stand} − 0,25 en x ${front.b.min.x.toFixed(1)}…${front.b.max.x.toFixed(1)})`);
+  return { s: k.s, cam, ups: k.ups, base: new THREE.Vector3(...d.pos), look: new THREE.Vector3(...d.look), name } as Built;
 }
 
 // ------------------------------------------------------------------ escenarios
 function suburb(): Built {
   const k = new Kit(); k.light();
   k.ground(0x7cc95a);
-  const road = new THREE.Mesh(new THREE.PlaneGeometry(80, 2.6), T(0x55585f)); road.rotation.x = -Math.PI / 2; road.position.set(0, 0.01, -2.2); road.receiveShadow = true; k.s.add(road);
-  for (let x = -20; x < 20; x += 2) { const l = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.12), T(0xffffff)); l.rotation.x = -Math.PI / 2; l.position.set(x, 0.02, -2.2); k.s.add(l); }
-  const walk = new THREE.Mesh(new THREE.PlaneGeometry(80, 0.8), T(0xd8d4cc)); walk.rotation.x = -Math.PI / 2; walk.position.set(0, 0.015, -0.6); walk.receiveShadow = true; k.s.add(walk);
+  const road = new THREE.Mesh(new THREE.PlaneGeometry(80, 2.6), T(0x55585f)); road.rotation.x = -Math.PI / 2; road.position.set(0, 0.01, -2.2); road.receiveShadow = true; road.userData.plane = true; k.s.add(road);
+  for (let x = -20; x < 20; x += 2) { const l = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.12), T(0xffffff)); l.rotation.x = -Math.PI / 2; l.position.set(x, 0.02, -2.2); l.userData.plane = true; k.s.add(l); }
+  const walk = new THREE.Mesh(new THREE.PlaneGeometry(80, 0.8), T(0xd8d4cc)); walk.rotation.x = -Math.PI / 2; walk.position.set(0, 0.015, -0.6); walk.receiveShadow = true; walk.userData.plane = true; k.s.add(walk);
   k.house(-3.8, -6.5, 0xf3e3c3, 0xc0392b, 0.25, 1, true); k.house(0.2, -7.2, 0xcfe3f5, 0x3f5a85, 0, 1.15); k.house(4.3, -6.5, 0xf6d0d6, 0x7a4a3a, -0.25);
   k.house(-9, -9, 0xe8f0c8, 0x8a3a2a, 0.3, 0.9); k.house(9, -9, 0xf0e0b0, 0x2a5a4a, -0.3, 0.9);
   [[-6.2, -5.2, 1.1], [2.3, -5.6, 0.9], [6.6, -5.0, 1.2], [-1.7, -9.5, 1.3], [7.5, -11, 1.4], [-7.5, -11, 1.4]].forEach(([x, z, s], i) => k.tree(x, z, s, [0x4caf50, 0x43a047, 0x5cbf5a][i % 3], i));
@@ -130,18 +176,18 @@ function suburb(): Built {
   const mb = k.group(4.6, 0, 0.6); k.cyl(0.05, 0.05, 1.0, 0x8a5a32, 0, 0.5, 0, mb); k.box(0.5, 0.36, 0.3, 0x3a4a9a, 0, 1.1, 0, 0.14, mb);
   const cars = [k.car(0xe74c3c, 0, -2.7, 0), k.car(0x2e86de, 0, -1.7, Math.PI, true), k.car(0xf1c40f, 0, -2.7, 0)];
   k.ups.push((t) => cars.forEach((c, i) => { const span = 34, dir = i === 1 ? -1 : 1; const p = ((t * 3.2 + i * 11) % span) - span / 2; c.g.position.x = dir * p; c.body.position.y = 0.02 * Math.sin(t * 18 + i); c.wheels.forEach((w) => (w.rotation.y = t * 9 * dir)); }));
-  return camera(k);
+  return camera(k, "toon_suburb");
 }
 
 function river(): Built {
   const k = new Kit(); k.light(0xffe2b0, 0xd8c8a8, 0x5a4a2a, -6, 9, 5, 2.0);
   k.ground(0xa08c5c);
   // río ancho entre la orilla de Earl (z > -0.5) y la de las fábricas (z < -9)
-  const water = new THREE.Mesh(new THREE.PlaneGeometry(80, 8.5, 60, 10), T(0x4a6a5e)); water.rotation.x = -Math.PI / 2; water.position.set(0, 0.14, -4.8); water.receiveShadow = true; k.s.add(water);
+  const water = new THREE.Mesh(new THREE.PlaneGeometry(80, 8.5, 60, 10), T(0x4a6a5e)); water.rotation.x = -Math.PI / 2; water.position.set(0, 0.14, -4.8); water.receiveShadow = true; water.userData.plane = true; k.s.add(water);
   const wb = water.geometry.attributes.position.array.slice() as Float32Array;
   k.ups.push((t) => { const p = water.geometry.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, 0.06 * Math.sin(t * 2 + wb[i * 3] * 0.8 + wb[i * 3 + 1])); p.needsUpdate = true; });
   // manchas de aceite y llamas sobre el agua
-  [...Array(9)].forEach((_, i) => { const x = -7 + i * 1.75 + 0.6 * rnd(i), z = -1.8 - rnd(i + 4) * 5.5; const o = new THREE.Mesh(new THREE.CircleGeometry(0.9, 18), T(0x2a2a3a)); o.rotation.x = -Math.PI / 2; o.position.set(x, 0.22, z); k.s.add(o); k.fire(x, z, 0.9 + 0.8 * rnd(i + 8), i); });
+  [...Array(9)].forEach((_, i) => { const x = -7 + i * 1.75 + 0.6 * rnd(i), z = -1.8 - rnd(i + 4) * 5.5; const o = new THREE.Mesh(new THREE.CircleGeometry(0.9, 18), T(0x2a2a3a)); o.rotation.x = -Math.PI / 2; o.position.set(x, 0.22, z); o.userData.plane = true; k.s.add(o); k.fire(x, z, 0.9 + 0.8 * rnd(i + 8), i); });
   k.box(40, 0.4, 0.6, 0x8a7a4a, 0, 0.1, -0.4, 0.1);   // borde de la orilla
   // fábricas al otro lado, más lejos
   [[-6, -13, 0x9a6a5a], [-0.5, -14.5, 0x8a6a62], [5.5, -13, 0xa07a62]].forEach(([x, z, c], i) => {
@@ -163,7 +209,7 @@ function river(): Built {
   k.ups.push((t) => { truck.g.position.x = ((t * 3) % 36) - 18; truck.wheels.forEach((w) => (w.rotation.y = t * 8)); });
   [0, 1].forEach((i) => { const b = k.box(0.8, 0.28, 0.55, 0x9a7a4a, 0, 0.12, -3 - i * 2, 0.08); k.ups.push((t) => { b.position.x = ((t * 0.7 + i * 7) % 18) - 9; b.rotation.y = 0.3 * Math.sin(t + i); b.rotation.z = 0.1 * Math.sin(t * 2 + i); }); });
   [[-5.4, 1.0, 1.0], [5.2, 0.6, 1.2]].forEach(([x, z, s], i) => k.tree(x, z, s, 0x6a8a3a, i));
-  return camera(k, [0, 4.2, 11.5], [0, 1.6, -3]);
+  return camera(k, "toon_river");
 }
 
 const SETS: Record<string, () => Built> = { toon_suburb: suburb, toon_river: river };
@@ -182,7 +228,7 @@ export const Toon3D: React.FC<{ name: string; t: number; opacity?: number }> = (
     }
     b.ups.forEach((u) => u(t));
     // cámara: deriva lateral lenta y acercamiento; el punto de mira no se mueve (el suelo bajo Earl casi no se desliza)
-    const c = b.cam; c.position.set(b.base.x + 2.2 * Math.sin(t * 0.35), b.base.y + 0.15 * Math.sin(t * 0.5), b.base.z - 1.2 * Math.min(1, t / 5)); c.lookAt(b.look); c.updateProjectionMatrix();
+    const c = b.cam; poseCamera(c, camDef(b.name), t);
     rRef.current.render(b.s, c);
   });
   return <canvas ref={ref} width={W * Q} height={H * Q} style={{ position: "absolute", inset: 0, width: W, height: H, opacity }} />;

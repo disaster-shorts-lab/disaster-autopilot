@@ -339,6 +339,11 @@ el titular ya cuenta la historia. `characters` puede ser `[]`.
   y «pin» al aparecer puntos del mapa. `visual.sounds` funciona igual que en las demás escenas.
 - Ejemplo completo: `episodes/2026-11-26-united-232-01-en.json`.
 
+### Normas comunes de objetos y tamaños (todos los estilos, 11-12-2026)
+Ver `cutaway/engine/world_rules.py`: persona de 1,8 m y todo a escala real; persona ≤ 1/4 del alto de pantalla; lo que se apoya toca el suelo;
+el personaje no se despega del suelo; nada delante del personaje. En escenarios 3D de dibujos (`bg: "toon_*"`) el `scale` y la `y` del personaje
+se ignoran: los pone la cámara 3D (solo cuenta `x` o `move`).
+
 ### Humor con Mayday Mike (Luis, 10-12-2026)
 Guías de supervivencia en broma al estilo de los Shorts de humor de personaje plano, en inglés y con chistes de EE. UU., pero con
 **personaje propio** (nunca copiar el de otro canal): Mayday Mike, socorrista torpe con casco amarillo, chaleco naranja y bigote

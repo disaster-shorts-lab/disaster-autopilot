@@ -1,5 +1,12 @@
 import React, { useContext } from "react";
 import { SpeechCtx } from "./Speech";
+import { personOnSet } from "./Toon3D";
+
+/** Escenario 3D bajo el personaje (bg "toon_*"): si existe, el personaje se coloca y se mide con la cámara 3D (normas comunes de tamaño). */
+export const GroundCtx = React.createContext<{ name: string; t: number } | null>(null);
+/** Alto de Earl/Mike en su dibujo (de los pies a lo alto de la gorra), en unidades del SVG a escala 1. */
+export const MASCOT_H = 580;
+const MAX_PX = 1920 / 4;   // norma común: una persona nunca más de 1/4 del alto de pantalla
 import { EASE, clamp } from "./util";
 
 /* ============================================================================================
@@ -246,9 +253,14 @@ export const Earl: React.FC<{ pose: MascotPose | string; mood: MascotMood; t: nu
 
 const MascotG: React.FC<GP> = ({ g, bt, t }) => {
   const mv = g.move as [number, number] | undefined, md = (g.move_s as number) ?? 1.6;
-  const x = (mv ? mv[0] + (mv[1] - mv[0]) * EASE.inOut(clamp(bt / md)) : (g.x as number ?? 0.5)) * SW, y = (g.y as number) ?? 1330, s = ((g.scale as number) ?? 1) * 1.25;   // un 25 % más grande: el personaje es el protagonista del plano
+  const gd = useContext(GroundCtx);
+  const fx = mv ? mv[0] + (mv[1] - mv[0]) * EASE.inOut(clamp(bt / md)) : (g.x as number ?? 0.5);
+  // En escenario 3D: pies en el suelo a su profundidad y 1,8 m de alto a la escala del mundo. En 2D: tamaño pedido, con tope de 1/4 de pantalla.
+  const on = gd ? personOnSet(gd.name, gd.t, fx) : null;
+  const x = on ? on.x : fx * SW, y = on ? on.y : (g.y as number) ?? 1330;
+  const s = on ? on.h / MASCOT_H : Math.min(((g.scale as number) ?? 1) * 1.25, MAX_PX / MASCOT_H);
   const k = EASE.out(clamp(bt / 0.28));
-  const bob = g.pose === "run" ? 10 * Math.abs(Math.sin(t * 9)) : 4 * Math.sin(t * 2.4);
+  const bob = g.pose === "run" && g.who !== "earl" ? 10 * Math.abs(Math.sin(t * 9)) : 0;   // norma común: los pies no se despegan del suelo (el rig ya hace los saltos)
   return <g transform={`translate(${x},${y - bob}) scale(${(g.flip ? -1 : 1) * s * (0.85 + 0.15 * k)},${s * (0.85 + 0.15 * k)})`} opacity={clamp(bt / 0.12)}>
     <ellipse cx={0} cy={6 + bob} rx={110 * (1 - Math.min(0.4, Math.abs(bob) / 120))} ry={18} fill="#000" opacity={0.22} />
     {(g.who as string) === "earl"
