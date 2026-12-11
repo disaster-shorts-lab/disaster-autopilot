@@ -1,0 +1,12 @@
+{"ts": "2026-12-11T23:08:01", "event": "episode_valid", "episode": "2026-12-12-captcha-robot-king-01-en", "scenes": 8, "words": 96}
+{"ts": "2026-12-11T23:08:01", "event": "voice_models_available", "models": ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]}
+{"ts": "2026-12-11T23:08:10", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-11T23:08:11", "event": "voice_paced", "raw_s": 29.07, "tight_s": 28.57, "tempo": 1.012, "wps": 3.36}
+{"ts": "2026-12-11T23:08:17", "event": "subtitles_forced", "match": 1.0, "words": 96}
+{"ts": "2026-12-11T23:08:17", "event": "voice_acted", "duration_s": 32.87}
+{"ts": "2026-12-11T23:08:17", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-11T23:08:17", "event": "timeline", "method": "forced", "duration_s": 34.0, "cuts": [3.0, 9.63, 13.43, 16.63, 19.23, 23.47, 29.93]}
+{"ts": "2026-12-11T23:08:18", "event": "sfx_done"}
+{"ts": "2026-12-11T23:08:18", "event": "payoff", "at": [23.47]}
+{"ts": "2026-12-11T23:14:21", "event": "render_done", "seconds": 362.9}
+{"ts": "2026-12-11T23:14:56", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 71.9, "local_moving_pct": 71.8, "dead_pct": 28.1, "longest_dead_s": 0.07, "moving_area_pct": 15.9, "composition_change_s": 2.12, "hard_cuts": 8}, "duration_s": 34.0, "lufs": -14.3, "size_mb": 12.4}

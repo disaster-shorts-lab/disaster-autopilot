@@ -1,0 +1,108 @@
+{
+  "episode_id": "2026-12-12-captcha-robot-king-01-en",
+  "title": "Earl failed a CAPTCHA and became king of the robots",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 1.0,
+  "duration_s": 34.0,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 3.0
+    },
+    {
+      "id": "s2",
+      "start_s": 3.0,
+      "seconds": 6.63
+    },
+    {
+      "id": "s3",
+      "start_s": 9.63,
+      "seconds": 3.8
+    },
+    {
+      "id": "s4",
+      "start_s": 13.43,
+      "seconds": 3.2
+    },
+    {
+      "id": "s5",
+      "start_s": 16.63,
+      "seconds": 2.6
+    },
+    {
+      "id": "s6",
+      "start_s": 19.23,
+      "seconds": 4.23
+    },
+    {
+      "id": "s7",
+      "start_s": 23.47,
+      "seconds": 6.47
+    },
+    {
+      "id": "s8",
+      "start_s": 29.93,
+      "seconds": 4.07
+    }
+  ],
+  "sources": [
+    {
+      "id": "uci",
+      "title": "UC Irvine ICS — New Scientist: Bots are better at beating 'are you a robot?' tests than humans are (2023)",
+      "url": "https://ics.uci.edu/2023/08/10/new-scientist-bots-are-better-at-beating-are-you-a-robot-tests-than-humans-are/"
+    },
+    {
+      "id": "scripps",
+      "title": "Scripps News — Study finds bots are better than humans at 'Are you a robot?' tests",
+      "url": "https://www.scrippsnews.com/science-and-tech/artificial-intelligence/study-finds-bots-are-better-than-humans-at-are-you-a-robot-tests"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c2",
+      "text": "Bots are better and faster than humans at online CAPTCHA tests designed to keep them out of websites.",
+      "source_ids": [
+        "uci",
+        "scripps"
+      ]
+    },
+    {
+      "id": "c1",
+      "text": "Web developers have long used CAPTCHA, also called \"bot tests,\" \"are you a robot?\" tests, as a security tool to prevent automated bots from accessing their websites.",
+      "source_ids": [
+        "scripps"
+      ]
+    }
+  ],
+  "metadata": {
+    "youtube_title": "I Failed a CAPTCHA. Now I'm King of the Robots",
+    "hashtags": [
+      "#Captcha",
+      "#Funny",
+      "#Robots"
+    ]
+  },
+  "synthetic_media": true,
+  "cover_s": 1.48,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 71.9,
+      "local_moving_pct": 71.8,
+      "dead_pct": 28.1,
+      "longest_dead_s": 0.07,
+      "moving_area_pct": 15.9,
+      "composition_change_s": 2.12,
+      "hard_cuts": 8
+    },
+    "duration_s": 34.0,
+    "lufs": -14.3,
+    "size_mb": 12.4
+  }
+}
