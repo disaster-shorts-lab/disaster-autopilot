@@ -1,0 +1,113 @@
+{
+  "episode_id": "2026-12-12-bless-you-cult-01-en",
+  "title": "Earl said bless you once and got a cult",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 1.0,
+  "duration_s": 28.4,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 2.4
+    },
+    {
+      "id": "s2",
+      "start_s": 2.4,
+      "seconds": 4.4
+    },
+    {
+      "id": "s3",
+      "start_s": 6.8,
+      "seconds": 2.67
+    },
+    {
+      "id": "s4",
+      "start_s": 9.47,
+      "seconds": 2.67
+    },
+    {
+      "id": "s5",
+      "start_s": 12.13,
+      "seconds": 1.6
+    },
+    {
+      "id": "s6",
+      "start_s": 13.73,
+      "seconds": 2.97
+    },
+    {
+      "id": "s7",
+      "start_s": 16.7,
+      "seconds": 6.43
+    },
+    {
+      "id": "s8",
+      "start_s": 23.13,
+      "seconds": 5.27
+    }
+  ],
+  "sources": [
+    {
+      "id": "nbc",
+      "title": "NBC Chicago — Why do we say 'bless you' when we hear someone sneeze?",
+      "url": "https://www.nbcchicago.com/news/national-international/why-do-we-say-bless-you-when-we-hear-someone-sneeze/3309871/"
+    },
+    {
+      "id": "onepoll",
+      "title": "SWNS / OneNewsPage — Americans are fighting the urge to sneeze in public (OnePoll for Flonase, 2021)",
+      "url": "https://m.onenewspage.com/video/20210401/13773626/Americans-are-fighting-the-urge-to-sneeze-in.htm"
+    },
+    {
+      "id": "studyfinds",
+      "title": "StudyFinds — Most feel judged if they sneeze or cough in public (survey of 2,000 Americans)",
+      "url": "https://studyfinds.com/most-feel-judged-if-they-sneeze-cough-in-public/"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "text": "Saying bless you is so ingrained in the American culture that if you sneeze and no one near you acknowledges, it creates a very noticeable, weird feeling.",
+      "source_ids": [
+        "nbc"
+      ]
+    },
+    {
+      "id": "c2",
+      "text": "A OnePoll survey of 2,000 Americans for Flonase found six in 10 do immediately say \"Bless you\" - but only up to three consecutive sneezes.",
+      "source_ids": [
+        "onepoll",
+        "studyfinds"
+      ]
+    }
+  ],
+  "metadata": {
+    "youtube_title": "I Said Bless You Once. Now I Have a Cult",
+    "hashtags": [
+      "#BlessYou",
+      "#Funny",
+      "#Cult"
+    ]
+  },
+  "synthetic_media": true,
+  "cover_s": 1.62,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 93.7,
+      "local_moving_pct": 93.7,
+      "dead_pct": 6.3,
+      "longest_dead_s": 0.27,
+      "moving_area_pct": 13.3,
+      "composition_change_s": 3.15,
+      "hard_cuts": 7
+    },
+    "duration_s": 28.4,
+    "lufs": -14.2,
+    "size_mb": 14.0
+  }
+}
