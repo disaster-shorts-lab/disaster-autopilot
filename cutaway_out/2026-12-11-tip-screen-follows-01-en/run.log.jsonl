@@ -1,12 +1,12 @@
-{"ts": "2026-12-11T17:00:12", "event": "episode_valid", "episode": "2026-12-11-tip-screen-follows-01-en", "scenes": 8, "words": 98}
-{"ts": "2026-12-11T17:00:13", "event": "voice_models_available", "models": ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]}
-{"ts": "2026-12-11T17:00:29", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
-{"ts": "2026-12-11T17:00:29", "event": "voice_paced", "raw_s": 27.94, "tight_s": 27.74, "tempo": 0.962, "wps": 3.4}
-{"ts": "2026-12-11T17:00:35", "event": "subtitles_forced", "match": 1.0, "words": 98}
-{"ts": "2026-12-11T17:00:36", "event": "voice_acted", "duration_s": 28.79}
-{"ts": "2026-12-11T17:00:36", "event": "photos", "available": 0, "requested": 0}
-{"ts": "2026-12-11T17:00:36", "event": "timeline", "method": "forced", "duration_s": 29.93, "cuts": [3.1, 9.07, 11.57, 13.37, 15.53, 17.57, 21.07]}
-{"ts": "2026-12-11T17:00:36", "event": "sfx_done"}
-{"ts": "2026-12-11T17:00:36", "event": "payoff", "at": [21.07]}
-{"ts": "2026-12-11T17:06:54", "event": "render_done", "seconds": 377.9}
-{"ts": "2026-12-11T17:07:24", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 100.0, "local_moving_pct": 100.0, "dead_pct": 0.0, "longest_dead_s": 0.0, "moving_area_pct": 16.9, "composition_change_s": 2.72, "hard_cuts": 11}, "duration_s": 29.93, "lufs": -14.0, "size_mb": 11.2}
+{"ts": "2026-12-11T18:12:30", "event": "episode_valid", "episode": "2026-12-11-tip-screen-follows-01-en", "scenes": 8, "words": 98}
+{"ts": "2026-12-11T18:12:30", "event": "voice_models_available", "models": ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]}
+{"ts": "2026-12-11T18:12:39", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-11T18:12:40", "event": "voice_paced", "raw_s": 27.09, "tight_s": 27.07, "tempo": 0.939, "wps": 3.4}
+{"ts": "2026-12-11T18:12:46", "event": "subtitles_forced", "match": 1.0, "words": 98}
+{"ts": "2026-12-11T18:12:46", "event": "voice_acted", "duration_s": 28.59}
+{"ts": "2026-12-11T18:12:46", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-11T18:12:46", "event": "timeline", "method": "forced", "duration_s": 29.73, "cuts": [2.77, 8.37, 11.0, 12.77, 15.37, 17.63, 21.0]}
+{"ts": "2026-12-11T18:12:47", "event": "sfx_done"}
+{"ts": "2026-12-11T18:12:47", "event": "payoff", "at": [21.0]}
+{"ts": "2026-12-11T18:25:11", "event": "render_done", "seconds": 744.2}
+{"ts": "2026-12-11T18:25:48", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 100.0, "local_moving_pct": 100.0, "dead_pct": 0.0, "longest_dead_s": 0.0, "moving_area_pct": 18.9, "composition_change_s": 2.7, "hard_cuts": 10}, "duration_s": 29.73, "lufs": -14.1, "size_mb": 13.2}
