@@ -1,4 +1,5 @@
-import React from "react";
+import React, { useContext } from "react";
+import { SpeechCtx } from "./Speech";
 import { EASE, clamp } from "./util";
 
 /* ============================================================================================
@@ -109,7 +110,7 @@ export const Mike: React.FC<{ pose: MascotPose; mood: MascotMood; t: number; pro
  * ------------------------------------------------------------------------------------------- */
 const E_SKIN = "#f2b88f", E_HAIR = "#7a4a22", E_CAP = "#d6262e", E_SHIRT = "#c8282e", E_JEAN = "#3d5f99", E_BOOT = "#7a4a22";
 
-const EarlFace: React.FC<{ mood: MascotMood; t: number }> = ({ mood, t }) => {
+const EarlFace: React.FC<{ mood: MascotMood; t: number; open?: number }> = ({ mood, t, open = 0 }) => {
   const blink = Math.sin(t * 2.1) > 0.985 ? 0.15 : 1;
   const half = mood === "smug" || mood === "happy";   // párpados caídos: cara de «esto lo arreglo yo»
   const eye = (cx: number) => mood === "dead"
@@ -127,7 +128,15 @@ const EarlFace: React.FC<{ mood: MascotMood; t: number }> = ({ mood, t }) => {
     <ellipse cx={4} cy={22} rx={16} ry={13} fill="#f07a6a" stroke={INK} strokeWidth={4} />{/* nariz quemada */}
     {/* barba de tres días */}
     {[...Array(22)].map((_, i) => <circle key={i} cx={-62 + (i % 11) * 12.5} cy={58 + Math.floor(i / 11) * 16 + ((i * 7) % 5)} r={2.6} fill="#6a4a30" opacity={0.7} />)}
-    {grin
+    {open > 0.06
+      ? (grin   // hablando: la mandíbula baja con cada sílaba (dientes de arriba con el hueco, lengua)
+        ? <g><path d={`M -40 44 Q 0 ${70 + 46 * open} 42 44 Z`} fill="#5a1a1a" stroke={INK} strokeWidth={6} />
+          <ellipse cx={4} cy={52 + 24 * open} rx={18} ry={6 + 6 * open} fill="#e0606a" />
+          <path d="M -36 46 Q 0 56 38 46 L 38 44 L -36 44 Z" fill="#fff" /><rect x={-6} y={44} width={14} height={10} fill="#5a1a1a" /></g>
+        : <g><ellipse cx={0} cy={58 + 4 * open} rx={22 - 5 * open} ry={5 + 22 * open} fill="#5a1a1a" stroke={INK} strokeWidth={6} />
+          <ellipse cx={0} cy={62 + 14 * open} rx={12 - 3 * open} ry={3 + 5 * open} fill="#e0606a" />
+          <rect x={-10} y={53 - 18 * open} width={20} height={6} rx={2} fill="#fff" opacity={open > 0.3 ? 1 : 0} /></g>)
+      : grin
       ? <g><path d="M -40 44 Q 0 92 42 44 Z" fill="#fff" stroke={INK} strokeWidth={6} /><rect x={-6} y={44} width={14} height={20} fill={INK} />{/* le falta un diente */}
         <path d="M -40 44 Q 0 92 42 44" fill="none" stroke={INK} strokeWidth={6} /></g>
       : mood === "dead" ? <path d="M -20 60 L 20 60" stroke={INK} strokeWidth={7} strokeLinecap="round" />
@@ -172,13 +181,12 @@ export const Earl: React.FC<{ pose: MascotPose | string; mood: MascotMood; t: nu
   const sway = run || walk || pose === "sit" ? 0 : 5 * Math.sin(t * 1.1), squash = run || walk ? 1 - 0.03 * (1 - Math.abs(Math.sin(cyc))) : pose === "cheer" ? 1 + 0.05 * Math.cos(t * 10) : 1;
   const jit = pose === "panic" ? 5 * Math.sin(t * 40) : 0;
   const hipY = -130 + r.crouch * 4 - bob, sit = pose === "sit";
-  const mouthOpen = talk && mood !== "dead" ? Math.max(0, Math.sin(t * 13) * Math.sin(t * 5.3 + 1)) : 0;
+  const speech = useContext(SpeechCtx), mouthOpen = talk && mood !== "dead" ? speech : 0;   // boca sincronizada con la voz (Speech.ts)
   const head = (m: MascotMood) => <g>
-    <path d={`M -86 -10 Q ${-112 - 6 * Math.sin(t * 9)} 90 -70 ${130 + 8 * Math.sin(t * 9)} L 70 ${130 + 8 * Math.sin(t * 9 + 0.5)} Q ${112 + 6 * Math.sin(t * 9)} 90 86 -10 Z`} fill={E_HAIR} stroke={INK} strokeWidth={6} />
+    <path d={`M -86 -10 Q ${-112 - 6 * Math.sin(t * 9)} 90 -70 ${130 + 8 * Math.sin(t * 9) + 14 * mouthOpen} L 70 ${130 + 8 * Math.sin(t * 9 + 0.5) + 14 * mouthOpen} Q ${112 + 6 * Math.sin(t * 9)} 90 86 -10 Z`} fill={E_HAIR} stroke={INK} strokeWidth={6} />
     <circle r={94} fill={E_SKIN} stroke={INK} strokeWidth={7} />
     <circle cx={-94} cy={12} r={17} fill={E_SKIN} stroke={INK} strokeWidth={5} /><circle cx={94} cy={12} r={17} fill={E_SKIN} stroke={INK} strokeWidth={5} />
-    <EarlFace mood={m} t={t} />
-    {mouthOpen > 0.15 && (m === "happy" || m === "smug") ? <ellipse cx={0} cy={64} rx={24} ry={8 + 14 * mouthOpen} fill="#5a1a1a" stroke={INK} strokeWidth={5} /> : null}
+    <EarlFace mood={m} t={t} open={m === "dead" ? 0 : mouthOpen} />
     <path d="M -102 -40 Q -100 -150 0 -154 Q 100 -150 102 -40 Z" fill={E_CAP} stroke={INK} strokeWidth={7} />
     <path d="M -64 -44 Q -60 -140 0 -144 Q 60 -140 64 -44 Z" fill="#fff" stroke={INK} strokeWidth={5} />
     {[...Array(6)].map((_, i) => <line key={i} x1={-52 + i * 20} y1={-130} x2={-52 + i * 20} y2={-50} stroke="#ddd" strokeWidth={3} />)}

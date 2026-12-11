@@ -1,5 +1,6 @@
 import React from "react";
 import { CameraMotionBlur } from "@remotion/motion-blur";
+import { SpeechCtx, mouthAt } from "./Speech";
 import { AbsoluteFill, Sequence, continueRender, delayRender, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { noise2D } from "@remotion/noise";
 import { Card } from "./Card";
@@ -206,7 +207,10 @@ const Grain: React.FC = () => {
 
 export const Episode: React.FC<EpisodeProps> = (p) => {
   const titleFrames = Math.round((p.title?.seconds ?? 2.4) * p.fps);
+  const frame = useCurrentFrame();
+  const words = React.useMemo(() => p.scenes.flatMap((s) => s.words ?? []), [p.scenes]);
   return (
+    <SpeechCtx.Provider value={mouthAt(words, frame)}>
     <AbsoluteFill style={{ backgroundColor: "#000" }}>
       <TexDefs />
       {p.scenes.map((s, i) => (
@@ -222,5 +226,6 @@ export const Episode: React.FC<EpisodeProps> = (p) => {
       {p.header ? <Header text={p.header.text} label={p.header.label} /> : p.hookHeader ? <HookHeader text={p.hookHeader.text} hi={p.hookHeader.hi} /> : null}
       {p.watermark ? <div style={{ position: "absolute", top: 120, width: "100%", textAlign: "center", fontFamily: "Montserrat", fontWeight: 900, fontSize: 30, letterSpacing: 6, color: "rgba(255,255,255,.55)" }}>{p.watermark}</div> : null}
     </AbsoluteFill>
+    </SpeechCtx.Provider>
   );
 };
