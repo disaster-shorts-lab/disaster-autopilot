@@ -591,8 +591,19 @@
    "case": "Earl skips the tip and the tip screen follows him",
    "pillar": "comedy",
    "style": "infographic",
-   "status": "rendered",
-   "render_run": 48844379056
+   "status": "published",
+   "render_run": 48844379056,
+   "published_at": "2026-12-12T00:00+01:00",
+   "published": {
+    "mode": "later",
+    "networks": [
+     "youtube",
+     "instagram",
+     "tiktok"
+    ],
+    "hashtag_set": "B",
+    "publish_run": 48870952736
+   }
   }
  ],
  "series_pending": []
