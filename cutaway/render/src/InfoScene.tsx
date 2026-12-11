@@ -11,6 +11,7 @@ import { Vehicle, VEHICLE_LEN } from "./Vehicles";
 import { LEN2 } from "./Vehicles2";
 import { COMEDY_GRAPHICS, ComedyLayer } from "./Comedy";
 import { COMEDY_SETS } from "./ComedySets";
+import { Toon3D } from "./Toon3D";
 
 /* ============================================================================================
  * Estilo «infografía» (Mayday Atlas, 25-11-2026): gráficos planos + titular cinético que
@@ -56,6 +57,8 @@ const BG: Record<string, [string, string]> = {
   set_living: ["#7ec4f0", "#d7efff"],
   set_highway: ["#7ec4f0", "#d7efff"],
   set_forest: ["#7ec4f0", "#d7efff"],
+  toon_suburb: ["#7ec4f0", "#d7efff"],
+  toon_river: ["#93b4cc", "#e8d2a8"],
 };
 
 const Background: React.FC<{ bg: string; ground: boolean; t: number; uid: string }> = ({ bg, ground, t, uid }) => {
@@ -809,6 +812,11 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
     <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}>
       {prv && prv.bg !== cur.bg && xfade < 1 ? <Background bg={prv.bg} ground={prv.ground} t={t} uid={`${uid}-b0`} /> : null}
       <g opacity={prv && prv.bg !== cur.bg ? xfade : 1}><Background bg={cur.bg} ground={cur.ground} t={t} uid={`${uid}-b1`} /></g>
+    </svg>
+    {/* escenarios 3D de dibujos: lienzo transparente entre el cielo (SVG de detrás) y los personajes (SVG de delante) */}
+    {prv && prv.bg !== cur.bg && xfade < 1 && prv.bg.startsWith("toon_") ? <Toon3D name={prv.bg} t={t} /> : null}
+    {cur.bg.startsWith("toon_") ? <Toon3D name={cur.bg} t={t} opacity={prv && prv.bg !== cur.bg ? xfade : 1} /> : null}
+    <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}>
       <g transform={`${sway} translate(${SW / 2},${SH / 2}) scale(${push * punch}) translate(${-SW / 2},${-SH / 2})`}>
         {prv && cur.changed && xfade < 1 ? <g transform={`translate(${SW / 2},1000) scale(${1 + 0.12 * xfade}) translate(${-SW / 2},-1000)`}>{draw(prv, 1 - xfade, "o")}</g> : null}
         <g transform={cur.changed && xfade < 1 ? `translate(${SW / 2},1000) scale(${0.86 + 0.14 * EASE.out(xfade)}) translate(${-SW / 2},-1000)` : undefined}>{draw(cur, cur.changed ? xfade : 1, "c")}</g>

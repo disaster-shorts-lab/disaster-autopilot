@@ -422,7 +422,9 @@
     "set_nursery",
     "set_living",
     "set_highway",
-    "set_forest"
+    "set_forest",
+    "toon_suburb",
+    "toon_river"
   ],
   "info_tones": [
     "white",

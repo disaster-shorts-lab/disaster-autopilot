@@ -365,7 +365,12 @@ const ForestSet: React.FC<{ t: number }> = ({ t }) => <g>
   <Foreground t={t} c="#2e6a22" c2="#1f4e18" />
 </g>;
 
+/** Cielo SVG detrás de los escenarios 3D de dibujos (Toon3D.tsx dibuja el resto en un lienzo transparente encima). */
+const ToonSkySuburb: React.FC<{ t: number }> = ({ t }) => <g><Sky top="#6ebcf0" bot="#e2f3ff" t={t} /><Birds t={t} y={520} /></g>;
+const ToonSkyRiver: React.FC<{ t: number }> = ({ t }) => <g><Sky top="#93b4cc" bot="#e8d2a8" t={t} clouds={2} sx={240} sy={420} /><Birds t={t} n={3} y={600} c="#3a3a3a" /></g>;
+
 export const COMEDY_SETS: Record<string, React.FC<{ t: number; label?: string }>> = {
+  toon_suburb: ToonSkySuburb, toon_river: ToonSkyRiver,
   set_river: RiverSet, set_suburb: SuburbSet, set_corn: CornSet, set_airport: AirportSet, set_whitehouse: WhiteHouseSet,
   set_launch: LaunchSet, set_nursery: NurserySet, set_living: LivingSet, set_highway: HighwaySet, set_forest: ForestSet,
 };

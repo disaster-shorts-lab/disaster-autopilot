@@ -115,7 +115,10 @@ def tighten(voice_wav: Path, n_words: int, dest: Path, log: RunLogger) -> Path:
 
 def needs_webgl(props: Path) -> bool:
     try:
-        return any(s["visual"].get("kind") == "inv" for s in json.loads(Path(props).read_text(encoding="utf-8"))["scenes"])
+        scenes = json.loads(Path(props).read_text(encoding="utf-8"))["scenes"]
+        # 3D: estilo investigación y escenarios 3D de dibujos del humor (bg "toon_*")
+        return any(s["visual"].get("kind") == "inv" or str(s["visual"].get("bg", "")).startswith("toon_")
+                   or any(str(b.get("bg", "")).startswith("toon_") for b in s["visual"].get("beats", [])) for s in scenes)
     except (OSError, ValueError, KeyError):
         return False
 
