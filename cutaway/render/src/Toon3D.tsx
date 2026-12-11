@@ -171,7 +171,7 @@ type Built = { s: THREE.Scene; cam: THREE.PerspectiveCamera; ups: ((t: number) =
 // ------------------------------------------------------------------ cámara y normas comunes de tamaño (cutaway/engine/world_rules.py)
 // Una sola definición de cámara por escenario: la usan el render 3D y la colocación del personaje 2D, así Earl está DENTRO del mundo:
 // pisa el suelo a la profundidad `stand` y mide lo que mide una persona (1,8 m) junto a casas y coches de tamaño real.
-type CamDef = { pos: [number, number, number]; look: [number, number, number]; fov: number; stand: number; orbit?: number };
+type CamDef = { pos: [number, number, number]; look: [number, number, number]; fov: number; stand: number; orbit?: number; walk?: [number, number]; shots?: [number, number, number][] };   // walk: x permitidas al personaje (fuera de la calzada)
 const CAMS: Record<string, CamDef> = {
   toon_suburb: { pos: [0, 3.0, 11], look: [0, 2.1, 0], fov: 42, stand: 1.1 },
   toon_river: { pos: [0, 4.2, 11.5], look: [0, 1.6, -3], fov: 42, stand: 0.2 },
@@ -185,7 +185,7 @@ const CAMS: Record<string, CamDef> = {
   toon_launch: { pos: [0, 4, 16], look: [0, 12, -26], fov: 48, stand: 0.6 },
   toon_liftoff: { pos: [0, 4, 16], look: [0, 16, -26], fov: 50, stand: 0.6, orbit: 1.0 },
   toon_living: { pos: [0, 2.6, 8.5], look: [0, 1.6, -1.5], fov: 44, stand: 0.6, orbit: 0.9 },
-  toon_highway: { pos: [0, 2.8, 10], look: [4.0, 2.0, -8], fov: 42, stand: 1.0, orbit: 1.2 },
+  toon_highway: { pos: [0, 2.8, 10], look: [2.6, 2.0, -8], fov: 42, stand: 1.0, orbit: 1.2, walk: [-8, 1.3], shots: [[0, 0, 0], [-2.6, -0.8, 0], [1.0, 0.3, 0.3], [-1.4, -0.4, -0.5]] },
   toon_forest: { pos: [0, 3.0, 11], look: [0, 2.2, -3], fov: 42, stand: 1.0 },
 };
 /** Dirección del sol de cada escenario (la misma que su k.light): el personaje 2D se sombrea y proyecta sombra igual que el 3D. */
@@ -201,7 +201,7 @@ const camDef = (name: string) => CAMS[name] ?? CAMS.toon_suburb;
 // distancia (de lado o más baja), así Earl sigue al 33 % y el fondo cambia de verdad. [desplazamiento x, desvío de la mirada x, altura]
 const SHOTS: [number, number, number][] = [[0, 0, 0], [3.2, 1.0, 0], [-3.2, -1.0, 0], [1.6, 0.4, -0.5]];
 function poseCamera(c: THREE.PerspectiveCamera, d: CamDef, t: number, dy = 0, shot = 0) {
-  const [sx, lx, sy] = SHOTS[((shot % SHOTS.length) + SHOTS.length) % SHOTS.length];
+  const SH = d.shots ?? SHOTS, [sx, lx, sy] = SH[((shot % SH.length) + SH.length) % SH.length];
   c.fov = d.fov; c.aspect = W / H; c.near = 0.1; c.far = 400;
   c.position.set(d.pos[0] + sx + (d.orbit ?? 2.2) * 0.5 * Math.sin(t * 0.35), Math.max(0.6, d.pos[1] + dy + sy) + 0.15 * Math.sin(t * 0.5), d.pos[2] - 1.2 * Math.min(1, t / 5));
   c.lookAt(new THREE.Vector3(d.look[0] + lx, d.look[1] + dy + sy * 0.5, d.look[2])); c.updateProjectionMatrix(); c.updateMatrixWorld();
@@ -239,6 +239,7 @@ export function personWorld(name: string, fx: number, frac?: number, t = 0, shot
   a = toScreen(new THREE.Vector3(0, 0, f.Z)).x; b = toScreen(new THREE.Vector3(1, 0, f.Z)).x;
   const h = toScreen(new THREE.Vector3(X, 0, f.Z)).y - toScreen(new THREE.Vector3(X, PERSON_M, f.Z)).y, m = 0.32 * h + 40;
   const sx = a + X * (b - a); if (sx < m) X = (m - a) / (b - a); else if (sx > W - m) X = (W - m - a) / (b - a);
+  if (d.walk) X = Math.min(d.walk[1], Math.max(d.walk[0], X));   // nunca sobre la calzada
   return { X, Z: f.Z };
 }
 
@@ -247,7 +248,8 @@ export function personOnSet(name: string, t: number, fx: number, frac?: number, 
   const f = frac ? fitPerson(name, frac) : { Z: d.stand, dy: 0 }, Z = f.Z;
   poseCamera(PCAM, d, 0, f.dy);
   const a = toScreen(new THREE.Vector3(0, 0, Z)).x, b = toScreen(new THREE.Vector3(1, 0, Z)).x;
-  const X = (fx * W - a) / (b - a);   // x del mundo que en el plano de partida cae en fx
+  let X = (fx * W - a) / (b - a);   // x del mundo que en el plano de partida cae en fx
+  if (d.walk) X = Math.min(d.walk[1], Math.max(d.walk[0], X));   // nunca sobre la calzada
   poseCamera(PCAM, d, t, f.dy, shot);
   const feet = toScreen(new THREE.Vector3(X, 0, Z)), head = toScreen(new THREE.Vector3(X, PERSON_M, Z));
   const h = Math.min(feet.y - head.y, (frac ?? MAX_PERSON_FRAC) * H);
@@ -899,5 +901,19 @@ export const Toon3D: React.FC<{ name: string; t: number; opacity?: number; size?
 /** Comprobación sin navegador de todos los escenarios (tools/check_sets.mjs, test_world_rules.py): construye cada uno y deja que
  *  camera() aplique las normas (flotar, tamaño real, delante del personaje, calzada, objetos que se atraviesan en 40 s). */
 export function checkAllSets(): { name: string; error: string }[] {
-  return TOON_SETS.map((name) => { try { SETS[name](); return { name, error: "" }; } catch (e) { return { name, error: String((e as Error).message) }; } });
+  return TOON_SETS.map((name) => {
+    try {
+      const b = SETS[name]();
+      // el personaje tampoco pisa la calzada, esté donde esté (fx), en cualquier plano y momento
+      const roads: THREE.Box3[] = []; b.s.traverse((o) => { if (o.userData.road) roads.push(new THREE.Box3().setFromObject(o)); });
+      for (const size of [undefined, 0.33]) for (let fx = 0; fx <= 1.001; fx += 0.1) for (let shot = 0; shot < SHOTS.length; shot++) for (let t = 0; t <= 20; t += 2.5) {
+        const w = personWorld(name, fx, size, t, shot), r = roads.find((q) => w.X + 0.3 > q.min.x && w.X - 0.3 < q.max.x && w.Z + 0.2 > q.min.z && w.Z - 0.2 < q.max.z);
+        if (r) throw new Error(`${name}: el personaje pisa la calzada (fx ${fx.toFixed(1)}, plano ${shot}, x ${w.X.toFixed(1)}, z ${w.Z.toFixed(1)})`);
+        const f = size ? fitPerson(name, size) : { Z: camDef(name).stand, dy: 0 }; poseCamera(PCAM, camDef(name), t, f.dy, shot);
+        const feet = toScreen(new THREE.Vector3(w.X, 0, w.Z)), head = toScreen(new THREE.Vector3(w.X, PERSON_M, w.Z)), half = 0.25 * (feet.y - head.y);
+        if (feet.x - half < -5 || feet.x + half > W + 5) throw new Error(`${name}: el personaje se sale del encuadre (fx ${fx.toFixed(1)}, plano ${shot}, t ${t} s, x en pantalla ${feet.x.toFixed(0)})`);
+      }
+      return { name, error: "" };
+    } catch (e) { return { name, error: String((e as Error).message) }; }
+  });
 }
