@@ -356,6 +356,18 @@ se ignoran: los pone la cámara 3D (solo cuenta `x` o `move`).
 - **Cuenta atrás** arriba a la derecha con los segundos que quedan (rojo los 2 últimos).
 Los gráficos y escenarios NO siguen la referencia: escenarios 3D de dibujos y Earl 2D que habla (normas comunes de tamaño).
 
+### Qué ideas elige Luis para el humor (entrenamiento por tandas, 11-12-2026; se afina con cada tanda)
+**Sí:** un gesto cotidiano muy americano y reconocible (propinas, Costco, darse de baja del gimnasio, «no ice», «Bless you», Apple Watch,
+Tesla, gender reveal); la tecnología o un objeto de casa que se rebela contra Earl; una reacción desproporcionada de la gente o de las
+instituciones (FBI, cura, secta, funeral); la consecuencia se ve y crece en cada frase hasta un final absurdo y físico (caja del tamaño de
+Kansas, dragón, su propio funeral). Cada vídeo con una mecánica de chiste distinta.
+**No:** meterse con un estado o un sitio; «la comida o la cosa se hace gigante» (gastado); juicios, podcasts, historia de EE. UU.; animales
+influencers; transformaciones sin sentido (pirámide, girar); segundas partes de ideas; lo amargo (facturas médicas).
+**Elegidas:** gender reveal → dos estados en llamas · propina <20 % → el camarero le persigue · «no ice» → el FBI · baja del gimnasio → un cura ·
+nevera inteligente → dieta · Tesla → solo va a Ohio · «Bless you» → secta · Apple Watch → su funeral · sushi de gasolinera → viaja en el tiempo ·
+Amazon → caja del tamaño de Kansas · camioneta → pide el divorcio · Carolina Reaper → dragón · Costco → canoa, 400 perritos y esposa ·
+ensalada frita (comida «sana» en EE. UU.) · su casa le denuncia (en caricatura, sin violencia).
+
 ### Humor con Mayday Mike (Luis, 10-12-2026)
 Guías de supervivencia en broma al estilo de los Shorts de humor de personaje plano, en inglés y con chistes de EE. UU., pero con
 **personaje propio** (nunca copiar el de otro canal): Mayday Mike, socorrista torpe con casco amarillo, chaleco naranja y bigote
