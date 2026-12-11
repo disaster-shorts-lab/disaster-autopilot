@@ -1,0 +1,20 @@
+{
+  "episode_id": "2026-12-11-tip-screen-follows-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "post_id": "6b1c5f8db64bd9c0f1e618f2"
+    },
+    "tiktok": {
+      "ok": true,
+      "post_id": "6b1c5f8d8f298016c65ff40e"
+    },
+    "youtube": {
+      "ok": true,
+      "post_id": "6b1c5f8d493a6639d4948bc1"
+    }
+  },
+  "due_at": "2026-12-11T22:39:38.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1797021578/mayday/episodes/2026-12-11-tip-screen-follows-01-en/f8e2258a005a155efca6.mp4"
+}
