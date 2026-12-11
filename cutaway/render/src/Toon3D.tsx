@@ -101,6 +101,7 @@ class Kit {
     const b = this.mesh(drop(0.3, 0.95), 0xffd23a, 0, 0, 0.18, 0.0, g, 0.9);
     const c2 = this.mesh(drop(0.28, 0.9), 0xff8a1a, 0.42, 0, -0.1, 0.03, g, 0.8);
     this.ups.push((t) => { const k = 1 + 0.22 * Math.sin(t * 13 + i * 2) + 0.1 * Math.sin(t * 29 + i); a.scale.set(1 + 0.08 * Math.sin(t * 17 + i), k, 1); b.scale.set(1, 2 - k, 1); c2.scale.set(1, 0.8 + 0.3 * Math.sin(t * 11 + i * 3), 1); a.rotation.z = 0.12 * Math.sin(t * 7 + i); c2.rotation.z = -0.2 + 0.1 * Math.sin(t * 9 + i); });
+    return g;
   }
   smoke(x: number, y: number, z: number, c = 0x8a8a8a, i = 0) {
     const puffs = [0, 1, 2, 3, 4].map(() => { const m = new THREE.Mesh(new THREE.SphereGeometry(0.5, 14, 10), new THREE.MeshToonMaterial({ color: c, gradientMap: grad(), transparent: true })); m.userData.air = true; this.s.add(m); return m; });
@@ -113,16 +114,25 @@ type Built = { s: THREE.Scene; cam: THREE.PerspectiveCamera; ups: ((t: number) =
 // ------------------------------------------------------------------ cámara y normas comunes de tamaño (cutaway/engine/world_rules.py)
 // Una sola definición de cámara por escenario: la usan el render 3D y la colocación del personaje 2D, así Earl está DENTRO del mundo:
 // pisa el suelo a la profundidad `stand` y mide lo que mide una persona (1,8 m) junto a casas y coches de tamaño real.
-type CamDef = { pos: [number, number, number]; look: [number, number, number]; fov: number; stand: number };
+type CamDef = { pos: [number, number, number]; look: [number, number, number]; fov: number; stand: number; orbit?: number };
 const CAMS: Record<string, CamDef> = {
   toon_suburb: { pos: [0, 3.0, 11], look: [0, 2.1, 0], fov: 42, stand: 1.1 },
   toon_river: { pos: [0, 4.2, 11.5], look: [0, 1.6, -3], fov: 42, stand: 0.2 },
+  toon_nursery: { pos: [0, 2.6, 8.5], look: [0, 1.7, -1.5], fov: 44, stand: 0.6, orbit: 0.9 },
+  toon_corn: { pos: [0, 3.2, 11], look: [0, 2.0, -2], fov: 42, stand: 0.0 },
+  toon_airport: { pos: [0, 3.0, 11], look: [0, 2.0, -2], fov: 42, stand: 0.6 },
+  toon_whitehouse: { pos: [0, 3.0, 11], look: [0, 2.4, -3], fov: 42, stand: 0.0 },
+  toon_launch: { pos: [0, 3.4, 12], look: [0, 3.6, -4], fov: 48, stand: 0.6 },
+  toon_liftoff: { pos: [0, 3.4, 12], look: [0, 5.0, -4], fov: 50, stand: 0.6, orbit: 1.0 },
+  toon_living: { pos: [0, 2.6, 8.5], look: [0, 1.6, -1.5], fov: 44, stand: 0.6, orbit: 0.9 },
+  toon_highway: { pos: [0, 2.8, 10], look: [0, 1.8, -4], fov: 42, stand: 1.0, orbit: 1.2 },
+  toon_forest: { pos: [0, 3.0, 11], look: [0, 2.2, -3], fov: 42, stand: 1.0 },
 };
 export const PERSON_M = 1.8, MAX_PERSON_FRAC = 0.25;   // = world_rules.py: persona de 1,8 m y nunca más de 1/4 del alto de pantalla
 const camDef = (name: string) => CAMS[name] ?? CAMS.toon_suburb;
 function poseCamera(c: THREE.PerspectiveCamera, d: CamDef, t: number) {
   c.fov = d.fov; c.aspect = W / H; c.near = 0.1; c.far = 200;
-  c.position.set(d.pos[0] + 2.2 * Math.sin(t * 0.35), d.pos[1] + 0.15 * Math.sin(t * 0.5), d.pos[2] - 1.2 * Math.min(1, t / 5));
+  c.position.set(d.pos[0] + (d.orbit ?? 2.2) * Math.sin(t * 0.35), d.pos[1] + 0.15 * Math.sin(t * 0.5), d.pos[2] - 1.2 * Math.min(1, t / 5));
   c.lookAt(new THREE.Vector3(...d.look)); c.updateProjectionMatrix(); c.updateMatrixWorld();
 }
 const PCAM = new THREE.PerspectiveCamera();
@@ -212,7 +222,238 @@ function river(): Built {
   return camera(k, "toon_river");
 }
 
-const SETS: Record<string, () => Built> = { toon_suburb: suburb, toon_river: river };
+
+// ------------------------------------------------------------------ más escenarios (11-12-2026: todo el humor en 3D de dibujos)
+/** Cartel o pantalla con texto: plano con textura de lienzo (se apoya en la pieza que lo sostiene). */
+function label(k: Kit, text: string[], w: number, h: number, bg: string, fg: string, x: number, y: number, z: number, ry = 0, glow = false) {
+  const cv = document.createElement("canvas"); cv.width = 512; cv.height = Math.round(512 * h / w); const c = cv.getContext("2d")!;
+  c.fillStyle = bg; c.fillRect(0, 0, cv.width, cv.height); c.fillStyle = fg; c.textAlign = "center"; c.textBaseline = "middle";
+  text.forEach((t, i) => { const fs = Math.min(cv.height / (text.length + 0.4), 900 / Math.max(4, t.length)); c.font = `900 ${fs}px Montserrat, Arial`; c.fillText(t, cv.width / 2, cv.height * (i + 0.5 + 0.2 * (text.length > 1 ? (i ? -0.1 : 0.1) : 0)) / text.length); });
+  const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), glow ? new THREE.MeshBasicMaterial({ map: tex, toneMapped: false }) : new THREE.MeshToonMaterial({ map: tex, gradientMap: grad() }));
+  m.position.set(x, y, z); m.rotation.y = ry; k.s.add(m); return m;
+}
+const flat = (k: Kit, c: number, w: number, d: number, x: number, y: number, z: number) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), T(c)); m.rotation.x = -Math.PI / 2; m.position.set(x, y, z); m.receiveShadow = true; m.userData.plane = true; k.s.add(m); return m; };
+
+/** Paritorio: suelo de baldosa, pared con ventana (el río ardiendo fuera), cuna, monitor de latidos, fluorescente. */
+function nursery(): Built {
+  const k = new Kit(); k.light(0xffffff, 0xe8f4f0, 0xb8c8c0, 3, 9, 7, 1.6);
+  flat(k, 0xe6e0d4, 40, 30, 0, 0, -6);
+  for (let i = -10; i <= 10; i++) { const l = flat(k, 0xd2cabc, 0.04, 30, i * 0.9, 0.005, -6); l.receiveShadow = false; }
+  k.box(14, 10, 0.3, 0xcfe6e0, 0, 5, -3.2, 0.05);                       // pared del fondo
+  k.box(14, 0.3, 0.32, 0xa8c8c0, 0, 0.15, -3.0, 0.05);                    // zócalo
+  [-5.5, 5.5].forEach((x) => k.box(0.3, 10, 8, 0xc4ddd6, x, 5, 0.8, 0.05));   // paredes laterales
+  // ventana con el río ardiendo detrás
+  k.box(2.8, 2.0, 0.2, 0x9a8a7a, 2.2, 2.6, -3.0, 0.06);
+  label(k, [""], 2.4, 1.6, "#9fbcd2", "#000", 2.2, 2.6, -2.88);
+  k.box(2.4, 0.5, 0.05, 0x6a6a3e, 2.2, 1.95, -2.86, 0.02);
+  [1.4, 1.9, 2.4, 2.9].forEach((x, i) => { k.fire(x, -2.82, 0.32, i).position.y = 2.2; });
+  [1.5, 2.6].forEach((x) => k.box(0.3, 0.6, 0.04, 0x6a5a5a, x, 2.75, -2.87, 0.02));
+  k.box(0.08, 1.6, 0.06, 0x9a8a7a, 2.2, 2.6, -2.84, 0.02); k.box(2.4, 0.08, 0.06, 0x9a8a7a, 2.2, 2.6, -2.84, 0.02);
+  // cuna con su cartel
+  const crib = k.group(1.7, 0, -1.4);
+  [[-0.7, -0.4], [0.7, -0.4], [-0.7, 0.4], [0.7, 0.4]].forEach(([x, z]) => k.cyl(0.04, 0.04, 0.9, 0xb8bcc4, x, 0.45, z, crib));
+  k.box(1.5, 0.35, 0.9, 0xeaf6ff, 0, 0.95, 0, 0.04, crib); k.box(1.4, 0.12, 0.8, 0xbfe0ff, 0, 0.84, 0, 0.04, crib);
+  for (let x = -0.65; x <= 0.65; x += 0.13) k.box(0.03, 0.4, 0.03, 0xffffff, x, 1.25, 0.44, 0.01, crib);
+  k.box(1.5, 0.05, 0.05, 0xffffff, 0, 1.45, 0.44, 0.02, crib);
+  label(k, ["BABY: EARL"], 0.8, 0.22, "#ffffff", "#d6262e", 1.7, 1.2, -0.94);
+  // monitor de latidos con su pantalla viva
+  const mon = k.group(-2.6, 0, -1.6); k.cyl(0.05, 0.05, 1.5, 0x9aa0a8, 0, 0.75, 0, mon); k.cyl(0.35, 0.35, 0.05, 0x9aa0a8, 0, 0.03, 0, mon); k.box(0.8, 0.6, 0.3, 0x2a2e36, 0, 1.75, 0, 0.06, mon);
+  const cv = document.createElement("canvas"); cv.width = 256; cv.height = 160; const g2 = cv.getContext("2d")!; const tex = new THREE.CanvasTexture(cv);
+  const scr = new THREE.Mesh(new THREE.PlaneGeometry(0.66, 0.44), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false })); scr.position.set(-2.6, 1.75, -1.44); k.s.add(scr);
+  k.ups.push((t) => { g2.fillStyle = "#0b1a12"; g2.fillRect(0, 0, 256, 160); g2.strokeStyle = "#3aff7a"; g2.lineWidth = 6; g2.beginPath();
+    for (let x = 0; x <= 256; x += 4) { const p = ((x / 256) * 3 + t * 1.6) % 1; const y = 90 - (p > 0.45 && p < 0.5 ? 60 : p > 0.5 && p < 0.55 ? -30 : 0); x ? g2.lineTo(x, y) : g2.moveTo(x, y); }
+    g2.stroke(); g2.fillStyle = "#3aff7a"; g2.font = "900 34px Montserrat, Arial"; g2.fillText(String(118 + Math.round(6 * Math.sin(t))), 170, 40); tex.needsUpdate = true; });
+  // fluorescente pegado a la pared del fondo, arriba
+  k.box(3.2, 0.16, 0.3, 0xffffff, -0.6, 4.6, -2.9, 0.05);
+  return camera(k, "toon_nursery");
+}
+
+/** Maizal: hileras de maíz que se mecen, granero rojo, silo, molino que gira y tractor lejos. */
+function corn(): Built {
+  const k = new Kit(); k.light(0xfff0c8, 0xcfe6ff, 0x8a6a3a, -5, 10, 6, 2.1);
+  k.ground(0xb08c4e);
+  const stalk = (x: number, z: number, i: number) => {
+    const g = k.group(x, 0, z); const top = k.group(0, 0, 0, g);
+    k.cyl(0.04, 0.06, 2.2, 0x6a8a2a, 0, 1.1, 0, top);
+    [0.8, 1.3].forEach((y, j) => { const l = k.box(0.6, 0.05, 0.14, 0x7aa03a, (j ? -0.25 : 0.25), y, 0, 0.02, top); l.rotation.z = j ? 0.5 : -0.5; });
+    k.mesh(new THREE.CapsuleGeometry(0.07, 0.3, 4, 8), 0xf2c84a, 0.09, 1.5, 0.05, 0.02, top);
+    k.ups.push((t) => { top.rotation.z = 0.06 * Math.sin(t * 2 - x * 0.4 + i); });
+  };
+  let i = 0;
+  for (let z = -1.6; z > -9; z -= 1.1) for (let x = -7; x <= 7; x += 1.0) { if (Math.abs(x - 3.4) < 1.5 && z < -4.5) continue; stalk(x + 0.3 * rnd(i), z, i++); }
+  // granero y silo a la derecha
+  const barn = k.group(3.6, 0, -7);
+  k.box(3, 2.4, 2.6, 0xb8322a, 0, 1.2, 0, 0.08, barn);
+  const sh = new THREE.Shape(); sh.moveTo(-1.7, 0); sh.lineTo(0, 1.3); sh.lineTo(1.7, 0); sh.lineTo(-1.7, 0);
+  const rg = new THREE.ExtrudeGeometry(sh, { depth: 2.8, bevelEnabled: true, bevelSize: 0.05, bevelThickness: 0.05, bevelSegments: 2 }); rg.translate(0, 0, -1.4); k.mesh(rg, 0x8a2a22, 0, 2.4, 0, 0.03, barn);
+  k.box(1.1, 1.4, 0.08, 0xffffff, 0, 0.7, 1.32, 0.03, barn);
+  k.cyl(0.8, 0.8, 4.2, 0xc8ccd2, 2.4, 2.1, -0.2, barn); k.mesh(new THREE.SphereGeometry(0.82, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), 0x9aa0a8, 2.4, 4.2, -0.2, 0.03, barn);
+  // molino
+  const mill = k.group(-4.5, 0, -6);
+  k.cyl(0.1, 0.22, 4.4, 0x8a8e96, 0, 2.2, 0, mill);
+  const rot = k.group(0, 4.4, 0.25, mill);
+  for (let b = 0; b < 8; b++) { const bl = k.box(0.9, 0.18, 0.04, 0xd8dce2, 0.5, 0, 0, 0.02, k.group(0, 0, 0, rot)); bl.parent!.rotation.z = (b / 8) * Math.PI * 2; }
+  k.ball(0.14, 0x2a2a2e, 0, 0, 0.05, rot);
+  k.ups.push((t) => { rot.rotation.z = t * 2; });
+  // tractor lejos
+  const tr = k.group(0, 0, -11); k.box(1.4, 0.7, 1.0, 0x3a8a3a, 0, 0.9, 0, 0.12, tr); k.box(0.7, 0.7, 0.9, 0x3a8a3a, -0.4, 1.6, 0, 0.1, tr);
+  [[-0.5, 0.55, 0.55], [0.6, 0.35, 0.35]].forEach(([x, r]) => { [-0.55, 0.55].forEach((z) => { const w = k.cyl(r, r, 0.25, 0x2a2a2e, x, r, z, tr, 14); w.rotation.x = Math.PI / 2; }); });
+  k.ups.push((t) => { tr.position.x = ((t * 1.2) % 24) - 12; });
+  return camera(k, "toon_corn");
+}
+
+/** Aeropuerto: pista, terminal acristalada, torre con radar que gira y un avión que despega. */
+function airport(): Built {
+  const k = new Kit(); k.light();
+  k.ground(0x8fbf6a);
+  flat(k, 0x55585f, 80, 5, 0, 0.01, -3.5);
+  for (let x = -20; x < 20; x += 3) flat(k, 0xffffff, 1.6, 0.18, x, 0.02, -3.5);
+  flat(k, 0x6a6e76, 80, 2.4, 0, 0.012, -0.4);
+  // terminal
+  k.box(16, 2.6, 2.6, 0xdde2e8, 0, 1.3, -9, 0.08);
+  k.box(16.4, 0.3, 3.0, 0xc8ccd2, 0, 2.75, -9, 0.06);
+  for (let x = -7; x <= 7; x += 1.4) k.box(1.1, 1.2, 0.06, 0x8fcff8, x, 1.4, -7.68, 0.03);
+  label(k, ["CLEVELAND · DEPARTURES"], 6, 0.5, "#dde2e8", "#1d1d22", 0, 2.35, -7.68);
+  // torre de control
+  const tw = k.group(6.5, 0, -10); k.cyl(0.5, 0.6, 6, 0xc8ccd2, 0, 3, 0, tw); k.cyl(1.3, 1.0, 1.0, 0x8fcff8, 0, 6.5, 0, tw); k.cyl(1.4, 1.4, 0.2, 0x5a5e66, 0, 7.1, 0, tw);
+  const rad = k.group(0, 7.3, 0, tw); k.box(1.4, 0.3, 0.1, 0xe8e8e8, 0, 0.2, 0, 0.05, rad); k.cyl(0.05, 0.05, 0.3, 0x5a5e66, 0, 0, 0, rad);
+  k.ups.push((t) => { rad.rotation.y = t * 2.5; });
+  // avión que despega (vuela de verdad: air)
+  const pl = k.group(0, 0, -5); pl.userData.air = true;
+  k.mesh(new THREE.CapsuleGeometry(0.5, 4.5, 6, 14), 0xffffff, 0, 0, 0, 0.035, pl).rotation.z = Math.PI / 2;
+  k.box(1.4, 0.08, 6, 0x2a6ad6, -0.2, -0.1, 0, 0.04, pl); k.box(0.8, 1.2, 0.08, 0x2a6ad6, -2.4, 0.7, 0, 0.04, pl); k.box(0.6, 0.06, 2, 0x2a6ad6, -2.4, 0.1, 0, 0.03, pl);
+  for (let x = -1.6; x <= 1.8; x += 0.45) k.ball(0.09, 0x9ad6ff, x, 0.15, 0.48, pl);
+  k.ups.push((t) => { const p = (t * 0.16) % 1; pl.position.set(-14 + 30 * p, 0.6 + Math.max(0, p - 0.35) * 14, -5 - 4 * p); pl.rotation.z = p > 0.35 ? 0.18 : 0; });
+  // tractor de equipajes
+  const bt = k.car(0xf1c40f, 0, -1.2, 0, true); bt.g.scale.setScalar(0.7);
+  k.ups.push((t) => { bt.g.position.x = ((t * 2.2) % 26) - 13; bt.wheels.forEach((w) => (w.rotation.y = t * 7)); });
+  // luces de pista
+  const lights = [...Array(14)].map((_, i) => k.cyl(0.08, 0.1, 0.15, 0x2a6a3a, -13 + i * 2, 0.075, -1.8));
+  k.ups.push((t) => lights.forEach((l, i) => { l.material = T(Math.sin(t * 6 - i) > 0.3 ? 0x3aff7a : 0x2a6a3a, Math.sin(t * 6 - i) > 0.3 ? 0.8 : 0); }));
+  return camera(k, "toon_airport");
+}
+
+/** Casa Blanca: edificio con columnas y frontón, fuente con agua, césped y valla negra (detrás del personaje). */
+function whitehouse(): Built {
+  const k = new Kit(); k.light();
+  k.ground(0x74c456);
+  const wh = k.group(0, 0, -9);
+  k.box(14, 4.2, 4, 0xfbfbf6, 0, 2.1, 0, 0.08, wh); k.box(14.4, 0.4, 4.3, 0xeeeee6, 0, 4.4, 0, 0.06, wh);
+  k.box(5, 0.5, 2.2, 0xfbfbf6, 0, 0.25, 2.6, 0.06, wh);
+  for (let i = 0; i < 6; i++) k.cyl(0.24, 0.26, 3.7, 0xffffff, -2 + i * 0.8, 2.35, 3.1, wh, 16);
+  k.box(5.2, 0.4, 2.4, 0xfbfbf6, 0, 4.4, 2.6, 0.06, wh);
+  const sh = new THREE.Shape(); sh.moveTo(-2.7, 0); sh.lineTo(0, 1.2); sh.lineTo(2.7, 0); sh.lineTo(-2.7, 0);
+  const pg = new THREE.ExtrudeGeometry(sh, { depth: 0.5, bevelEnabled: false }); k.mesh(pg, 0xfbfbf6, 0, 4.6, 3.3, 0.03, wh);
+  [-6, -4.8, 4.8, 6].forEach((x) => [1.2, 2.9].forEach((y) => k.box(0.6, 0.9, 0.06, 0x8fcff8, x, y, 2.02, 0.03, wh)));
+  k.box(0.8, 1.6, 0.06, 0x7a4a2a, 0, 1.3, 1.98, 0.03, wh);
+  k.flag(0.6, -9.6, 7.2);
+  [-9, -6.5, 6.5, 9].forEach((x, i) => k.tree(x, -7.5, 1.3, 0x3f8a3a, i));
+  // fuente
+  const f = k.group(-3.2, 0, -3); k.cyl(1.4, 1.5, 0.4, 0xe8e8e8, 0, 0.2, 0, f); k.cyl(1.2, 1.2, 0.05, 0x7ac8f0, 0, 0.41, 0, f); k.cyl(0.12, 0.16, 1.1, 0xe8e8e8, 0, 0.75, 0, f);
+  const drops = [...Array(6)].map(() => { const d = k.ball(0.07, 0xbfe6ff, 0, 0, 0); d.userData.air = true; return d; });
+  k.ups.push((t) => drops.forEach((d, i) => { const p = (t * 1.2 + i / 6) % 1, a = (i / 6) * Math.PI * 2; d.position.set(-3.2 + Math.cos(a) * 0.9 * p, 1.3 + 1.2 * p - 2.2 * p * p, -3 + Math.sin(a) * 0.9 * p); }));
+  // valla negra entre la fuente y el personaje
+  for (let x = -12; x <= 12; x += 0.35) { k.box(0.06, 1.4, 0.06, 0x1d1d22, x, 0.7, -1.2, 0.01); k.mesh(new THREE.ConeGeometry(0.06, 0.15, 6), 0xc8a24a, x, 1.47, -1.2, 0); }
+  k.box(24.5, 0.08, 0.06, 0x1d1d22, 0, 1.25, -1.2, 0.01); k.box(24.5, 0.08, 0.06, 0x1d1d22, 0, 0.25, -1.2, 0.01);
+  return camera(k, "toon_whitehouse");
+}
+
+/** Plataforma de lanzamiento junto al mar: torre roja de servicio, foco, vapor y luz que parpadea. */
+function launch(liftoff = false): Built {
+  const k = new Kit(); k.light(0xffe2c0, 0xbfd8ff, 0x9a8a6a, -6, 8, 6, 2.0);
+  k.ground(0xd0c0a0);
+  const sea = new THREE.Mesh(new THREE.PlaneGeometry(80, 20, 40, 8), T(0x3fa9e6)); sea.rotation.x = -Math.PI / 2; sea.position.set(0, 0.03, -24); sea.userData.plane = true; k.s.add(sea);
+  const sb = sea.geometry.attributes.position.array.slice() as Float32Array;
+  k.ups.push((t) => { const p = sea.geometry.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, 0.08 * Math.sin(t * 1.8 + sb[i * 3] * 0.6 + sb[i * 3 + 1])); p.needsUpdate = true; });
+  k.box(9, 0.6, 7, 0x8a8e96, 0.6, 0.3, -7, 0.06);
+  const tw = k.group(1.6, 0.6, -8);
+  for (let y = 0; y < 10; y += 1.0) { k.box(1.2, 1.0, 1.2, 0xd6262e, 0, y + 0.5, 0, 0.03, tw); }
+  [3, 6, 8.5].forEach((y) => k.box(2.2, 0.15, 0.5, 0x5a5e66, -1.6, y, 0, 0.03, tw));
+  const beacon = k.ball(0.2, 0x7a1a1a, 0, 10.2, 0, tw);
+  k.ups.push((t) => { beacon.material = T(Math.sin(t * 4) > 0 ? 0xff3a3a : 0x7a1a1a, Math.sin(t * 4) > 0 ? 0.9 : 0); });
+  const lamp = k.group(-4.5, 0, -4); k.cyl(0.08, 0.1, 4.5, 0x8a8e96, 0, 2.25, 0, lamp); k.box(1.0, 0.4, 0.4, 0xe8e8e8, 0, 4.6, 0.1, 0.05, lamp);
+  k.smoke(1.8, 0.8, -6, 0xffffff, 0); k.smoke(1.0, 0.8, -6.5, 0xffffff, 2);
+  rocket(k, -0.8, 0.6, -6.6, liftoff);
+  return camera(k, liftoff ? "toon_liftoff" : "toon_launch");
+}
+
+/** Cohete de dibujos «BYE OHIO». Con `fly`, despega: sube acelerando con su llama y una nube de vapor abajo. */
+function rocket(k: Kit, x: number, y: number, z: number, fly: boolean) {
+  const r = k.group(x, y - 0.15, z); if (fly) r.userData.air = true;   // la base del cohete apoyada en la plataforma
+  k.mesh(new THREE.CapsuleGeometry(0.55, 3.2, 8, 20), 0xf4f4f4, 0, 2.3, 0, 0.035, r);
+  k.mesh(new THREE.ConeGeometry(0.56, 1.1, 20), 0xd6262e, 0, 4.6, 0, 0.035, r);
+  k.cyl(0.57, 0.57, 0.3, 0x2a3f8a, 0, 1.4, 0, r);
+  [0, 1, 2].forEach((i) => { const f = k.box(0.1, 0.9, 0.7, 0xd6262e, 0, 0.75, 0, 0.03, k.group(0, 0, 0, r)); f.parent!.rotation.y = (i / 3) * Math.PI * 2; f.position.x = 0.55; });
+  k.ball(0.22, 0x9ad6ff, 0, 3.4, 0.5, r).scale.z = 0.3;
+  label(k, ["BYE", "OHIO"], 0.7, 0.6, "#f4f4f4", "#d6262e", x, y + 2.5, z + 0.56).userData.air = true;
+  if (!fly) return;
+  const flame = k.mesh(new THREE.ConeGeometry(0.45, 1.6, 14), 0xff8a1a, 0, -0.3, 0, 0.03, r, 0.9); flame.rotation.x = Math.PI;
+  const lab = k.s.children[k.s.children.length - 1];
+  k.ups.push((t) => { const h = Math.max(0, t - 0.6); r.position.y = y - 0.15 + 4 * h * h; lab.position.y = y + 2.5 + 4 * h * h; flame.scale.set(1, 1 + 0.3 * Math.sin(t * 30), 1); });
+  k.smoke(x, y + 0.2, z + 0.6, 0xffffff, 1); k.smoke(x - 0.8, y + 0.2, z + 0.4, 0xffffff, 3); k.smoke(x + 0.8, y + 0.2, z + 0.4, 0xffffff, 4);
+}
+
+/** Salón de Earl: papel pintado, ventana con el atardecer, sofá, tele que parpadea, lámpara y latas en la alfombra. */
+function living(): Built {
+  const k = new Kit(); k.light(0xffe0b0, 0xf0d8b0, 0x7a5a3a, 4, 9, 6, 1.6);
+  flat(k, 0x8a6a4a, 40, 30, 0, 0, -6);
+  k.box(14, 10, 0.3, 0xd8c49a, 0, 5, -3.2, 0.05); k.box(14, 0.4, 0.34, 0xa8884a, 0, 0.2, -3.0, 0.05);
+  [-5.5, 5.5].forEach((x) => k.box(0.3, 10, 8, 0xcbb689, x, 5, 0.8, 0.05));
+  k.box(2.4, 1.8, 0.2, 0x7a5a3a, -2.6, 2.7, -3.0, 0.06); label(k, [""], 2.1, 1.5, "#ff9a5a", "#000", -2.6, 2.7, -2.88);
+  k.ball(0.35, 0xffe46b, -2.4, 2.8, -2.84).scale.z = 0.1;
+  k.box(0.9, 0.7, 0.06, 0x7a5a3a, 1.2, 3.0, -3.02, 0.03); label(k, ["🦅"], 0.75, 0.55, "#8fd3ff", "#5a3a1a", 1.2, 3.0, -2.98);
+  flat(k, 0xa83a2a, 4, 2.2, -0.8, 0.01, -0.6);
+  // sofá
+  const so = k.group(-2.4, 0, -2.0); k.box(3, 0.6, 1.1, 0x6a8a4a, 0, 0.3, 0, 0.18, so); k.box(3, 0.9, 0.35, 0x5a7a3a, 0, 1.0, -0.4, 0.15, so);
+  [-1.55, 1.55].forEach((x) => k.box(0.35, 0.8, 1.1, 0x5a7a3a, x, 0.4, 0, 0.15, so));
+  // tele con imagen que parpadea
+  const tv = k.group(2.3, 0, -2.2); k.box(1.6, 0.6, 0.6, 0x3a3e46, 0, 0.3, 0, 0.05, tv); k.box(1.6, 1.2, 0.7, 0x5a5e66, 0, 1.2, 0, 0.1, tv);
+  const tc = document.createElement("canvas"); tc.width = 256; tc.height = 180; const tg = tc.getContext("2d")!; const tt = new THREE.CanvasTexture(tc);
+  const scr = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 0.9), new THREE.MeshBasicMaterial({ map: tt, toneMapped: false })); scr.position.set(2.3, 1.2, -1.84); k.s.add(scr);
+  k.ups.push((t) => { const f = 0.7 + 0.3 * Math.sin(t * 9) * Math.sin(t * 2.3); tg.fillStyle = `rgb(${Math.round(150 * f)},${Math.round(200 * f)},${Math.round(240 * f)})`; tg.fillRect(0, 0, 256, 180);
+    tg.fillStyle = "#d6262e"; tg.font = "900 30px Montserrat, Arial"; tg.textAlign = "center"; tg.fillText("MONSTER", 128, 80); tg.fillText("TRUCKS", 128, 116);
+    tg.fillStyle = "rgba(255,255,255,.25)"; for (let i = 0; i < 6; i++) tg.fillRect(0, (i * 30 + t * 200) % 180, 256, 4); tt.needsUpdate = true; });
+  // lámpara de pie y latas
+  const lp = k.group(4.6, 0, -2.6); k.cyl(0.25, 0.3, 0.08, 0x1d1d22, 0, 0.04, 0, lp); k.cyl(0.03, 0.03, 2.6, 0x1d1d22, 0, 1.3, 0, lp); k.cyl(0.25, 0.4, 0.45, 0xf2e2a8, 0, 2.7, 0, lp);
+  [[-0.3, 0], [0.1, 0.3]].forEach(([x, z]) => k.cyl(0.07, 0.07, 0.2, 0xc9d3dc, x + 1.6, 0.1, z - 1.0));
+  const lying = k.cyl(0.07, 0.07, 0.2, 0xc9d3dc, 1.4, 0.07, -0.7); lying.rotation.z = Math.PI / 2;
+  return camera(k, "toon_living");
+}
+
+/** Carretera hacia el horizonte con el cartel «WELCOME TO OHIO», postes de teléfono y coches que vienen de frente. */
+function highway(): Built {
+  const k = new Kit(); k.light();
+  k.ground(0x80c25c);
+  flat(k, 0x4a4e56, 4.2, 80, 0, 0.01, -30);
+  for (let z = 4; z > -60; z -= 3) flat(k, 0xffd23a, 0.15, 1.3, 0, 0.02, z);
+  [-2.05, 2.05].forEach((x) => flat(k, 0xffffff, 0.1, 80, x, 0.02, -30));
+  for (let z = -2; z > -50; z -= 7) [-6, 6].forEach((x) => { k.cyl(0.08, 0.1, 4, 0x7a5a3a, x, 2, z); k.box(1.2, 0.1, 0.1, 0x7a5a3a, x, 3.6, z, 0.02); });
+  [[-12, -30], [10, -26], [-8, -45], [14, -50]].forEach(([x, z], i) => k.tree(x, z, 1.6, 0x4caf50, i));
+  const sg = k.group(2.2, 0, -4); k.cyl(0.08, 0.08, 2.4, 0x8a8e96, -0.9, 1.2, 0, sg); k.cyl(0.08, 0.08, 2.4, 0x8a8e96, 0.9, 1.2, 0, sg);
+  k.box(2.6, 1.6, 0.1, 0x2f7a3a, 0, 2.9, 0, 0.06, sg);
+  label(k, ["WELCOME TO", "OHIO"], 2.4, 1.4, "#2f7a3a", "#ffffff", 2.2, 2.9, -3.94);
+  const cars = [k.car(0xd6262e, 0.9, -20, -Math.PI / 2), k.car(0x2a6ad6, -0.9, -40, Math.PI / 2)];
+  k.ups.push((t) => { cars[0].g.position.z = -50 + ((t * 7) % 48); cars[1].g.position.z = 2 - ((t * 6) % 52); cars.forEach((c) => c.wheels.forEach((w) => (w.rotation.y = t * 9))); });
+  return camera(k, "toon_highway");
+}
+
+/** Bosque de pinos con varias filas, troncos caídos y hojas que caen. */
+function forest(): Built {
+  const k = new Kit(); k.light(0xfff4d8, 0xcfe8ff, 0x3f6a2a, 4, 10, 4, 2.0);
+  k.ground(0x6aae4a);
+  let i = 0;
+  for (let z = -4; z > -17; z -= 2.2) for (let x = -9; x <= 9; x += 2.4) { const xx = x + 1.2 * rnd(i) + (z % 2 ? 1 : 0); if (Math.abs(xx) < 1.6 && z > -6) { i++; continue; } k.pine(xx, z + rnd(i + 3), 1.4 + 0.8 * rnd(i + 5), [0x2e8b4a, 0x24963a, 0x3a7a4a][i % 3], i); i++; }
+  const log = k.cyl(0.3, 0.3, 2.4, 0x8a5a32, -2.6, 0.3, -1.6); log.rotation.z = Math.PI / 2;
+  const sq = k.group(2.8, 0, -1.4); k.ball(0.22, 0xb8743a, 0, 0.22, 0, sq); k.ball(0.14, 0xb8743a, 0.18, 0.5, 0, sq); k.mesh(new THREE.CapsuleGeometry(0.1, 0.3, 4, 8), 0xa8642a, -0.25, 0.4, -0.05, 0.02, sq).rotation.z = 0.6;
+  k.ups.push((t) => { sq.position.x = 2.8 + 0.3 * Math.sin(t * 3); });
+  const leaves = [...Array(10)].map((_, j) => { const l = k.box(0.12, 0.02, 0.08, j % 2 ? 0xe8a03a : 0xc8642a, 0, 0, 0, 0.01); l.userData.air = true; return l; });
+  k.ups.push((t) => leaves.forEach((l, j) => { const p = (t * 0.15 + rnd(j)) % 1; l.position.set(-5 + 10 * rnd(j + 2) + 0.6 * Math.sin(t * 2 + j), 6 - 6 * p, -2 - 4 * rnd(j + 7)); l.rotation.set(t * 3 + j, t * 2, j); }));
+  return camera(k, "toon_forest");
+}
+
+const SETS: Record<string, () => Built> = { toon_suburb: suburb, toon_river: river, toon_nursery: nursery, toon_corn: corn, toon_airport: airport,
+  toon_whitehouse: whitehouse, toon_launch: () => launch(false), toon_liftoff: () => launch(true), toon_living: living, toon_highway: highway, toon_forest: forest };
 export const TOON_SETS = Object.keys(SETS);
 
 export const Toon3D: React.FC<{ name: string; t: number; opacity?: number }> = ({ name, t, opacity = 1 }) => {

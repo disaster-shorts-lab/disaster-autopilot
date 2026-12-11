@@ -424,7 +424,16 @@
     "set_highway",
     "set_forest",
     "toon_suburb",
-    "toon_river"
+    "toon_river",
+    "toon_nursery",
+    "toon_corn",
+    "toon_airport",
+    "toon_whitehouse",
+    "toon_launch",
+    "toon_living",
+    "toon_highway",
+    "toon_forest",
+    "toon_liftoff"
   ],
   "info_tones": [
     "white",

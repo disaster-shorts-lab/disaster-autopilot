@@ -740,6 +740,37 @@ def _common(v: dict, where: str, errs: list[str]) -> None:
             errs.append(f"{where}.hud[{i}].format debe ser number o clock")
 
 
+# Objetos que son dibujos 2D del decorado (no rótulos ni cifras): en un vídeo con escenarios 3D tienen que ser 3D (Luis, 11-12-2026).
+FLAT_OBJECTS = {"fire_river", "rocket", "shark", "gull"}
+
+
+def _toon_rules(ep: dict, errs: list[str]) -> None:
+    """Escenarios 3D de dibujos (bg toon_*): todo el vídeo en 3D, sin mezclar fondos planos ni objetos 2D del decorado.
+    Luis, 11-12-2026: «al principio la habitación está en 2D, la cuna está en 2D… deberían ser normas aplicadas»."""
+    bgs, flat = [], []
+    for i, sc in enumerate(ep["scenes"]):
+        v = sc.get("visual", {})
+        if v.get("kind") != "info":
+            continue
+        bgs.append((i, v.get("bg", "")))
+        for b in v.get("beats", []):
+            bgs.append((i, b.get("bg", v.get("bg", ""))))
+            gs = b.get("graphic") or []
+            for g in gs if isinstance(gs, list) else [gs]:
+                if isinstance(g, dict) and g.get("type") in FLAT_OBJECTS:
+                    flat.append((i, g["type"]))
+                if isinstance(g, dict) and g.get("type") == "mascot" and g.get("pose") == "sit" and str(b.get("bg", v.get("bg", ""))).startswith("toon_"):
+                    flat.append((i, "sentado sin asiento 3D (flotaría): de pie"))
+    if not any(str(b).startswith("toon_") for _, b in bgs):
+        return
+    for i, b in bgs:
+        if not str(b).startswith("toon_"):
+            errs.append(f"scenes[{i}]: fondo «{b}» plano en un vídeo con escenarios 3D (todo el vídeo en toon_*)")
+            break
+    for i, t in flat:
+        errs.append(f"scenes[{i}]: objeto 2D «{t}» en un vídeo con escenarios 3D (tiene que estar en el escenario 3D)")
+
+
 def validate(ep: dict) -> list[str]:
     errs: list[str] = []
     for k in ("episode_id", "title", "scenes", "sources", "claims", "characters"):
@@ -757,6 +788,7 @@ def validate(ep: dict) -> list[str]:
     _viral_rules(ep, errs)
     _hook_header_rules(ep, errs)
     _variety_rules(ep, errs)
+    _toon_rules(ep, errs)
     for i, sc in enumerate(ep["scenes"]):   # voz que actúa (acting.py)
         if "pause_before" in sc and not (isinstance(sc["pause_before"], (int, float)) and 0 <= sc["pause_before"] <= 0.8):
             errs.append(f"scenes[{i}].pause_before: segundos entre 0 y 0,8")

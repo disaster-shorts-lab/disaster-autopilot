@@ -10,7 +10,7 @@
  "hook": {
   "type": "ending_first"
  },
- "experiment": "«What if…» con Earl en escenarios dibujados y rig articulado (v2 tras «animaciones malísimas»), tacos con pitido",
+ "experiment": "«What if…» con Earl 2D que habla sobre escenarios 3D de dibujos, normas comunes de tamaño, tacos con pitido",
  "protagonist": {
   "name": "Earl",
   "goal": "get out of Ohio"
@@ -103,7 +103,7 @@
    ],
    "visual": {
     "kind": "info",
-    "bg": "set_nursery",
+    "bg": "toon_nursery",
     "transition": "whip",
     "beats": [
      {
@@ -113,14 +113,13 @@
       "graphic": {
        "type": "mascot",
        "who": "earl",
-       "pose": "sit",
+       "pose": "stand",
        "mood": "shock",
        "x": 0.36,
        "y": 1500,
-       "scale": 1.0,
-       "seat": "crate"
+       "scale": 1.0
       },
-      "bg": "set_nursery",
+      "bg": "toon_nursery",
       "shake": true
      },
      {
@@ -129,10 +128,6 @@
       "hi": "ON FIRE",
       "hi_tone": "red",
       "graphic": [
-       {
-        "type": "fire_river",
-        "y": 1290
-       },
        {
         "type": "mascot",
         "who": "earl",
@@ -143,7 +138,7 @@
         "scale": 1.0
        }
       ],
-      "bg": "set_river"
+      "bg": "toon_river"
      }
     ]
    },
@@ -157,7 +152,7 @@
    ],
    "visual": {
     "kind": "info",
-    "bg": "set_suburb",
+    "bg": "toon_suburb",
     "transition": "whip",
     "beats": [
      {
@@ -177,7 +172,7 @@
         0.55
        ]
       },
-      "bg": "set_suburb"
+      "bg": "toon_suburb"
      },
      {
       "on": "out of",
@@ -198,7 +193,7 @@
        ],
        "move_s": 1.4
       },
-      "bg": "set_highway"
+      "bg": "toon_highway"
      },
      {
       "on": "can he",
@@ -213,7 +208,7 @@
        "y": 1500,
        "scale": 1.0
       },
-      "bg": "set_highway"
+      "bg": "toon_highway"
      }
     ]
    }
@@ -226,7 +221,7 @@
    ],
    "visual": {
     "kind": "info",
-    "bg": "set_nursery",
+    "bg": "toon_nursery",
     "transition": "whip",
     "beats": [
      {
@@ -235,24 +230,19 @@
       "graphic": {
        "type": "mascot",
        "who": "earl",
-       "pose": "sit",
+       "pose": "stand",
        "mood": "shock",
        "x": 0.36,
        "y": 1500,
-       "scale": 1.0,
-       "seat": "crate"
+       "scale": 1.0
       },
-      "bg": "set_nursery"
+      "bg": "toon_nursery"
      },
      {
       "on": "again",
       "head": "AGAIN",
       "hi_tone": "red",
       "graphic": [
-       {
-        "type": "fire_river",
-        "y": 1290
-       },
        {
         "type": "mascot",
         "who": "earl",
@@ -263,17 +253,13 @@
         "scale": 1.0
        }
       ],
-      "bg": "set_river"
+      "bg": "toon_river"
      },
      {
       "on": "thirteen",
       "head": "13",
       "hi": "TIMES",
       "graphic": [
-       {
-        "type": "fire_river",
-        "y": 1290
-       },
        {
         "type": "counter",
         "from": 0,
@@ -282,7 +268,7 @@
         "seconds": 1.2
        }
       ],
-      "bg": "set_river"
+      "bg": "toon_river"
      }
     ],
     "tag": "ATTEMPT 0"
@@ -296,7 +282,7 @@
    ],
    "visual": {
     "kind": "info",
-    "bg": "set_corn",
+    "bg": "toon_corn",
     "transition": "whip",
     "beats": [
      {
@@ -311,7 +297,7 @@
        "y": 1500,
        "scale": 1.0
       },
-      "bg": "set_corn",
+      "bg": "toon_corn",
       "shake": true
      },
      {
@@ -327,7 +313,7 @@
        "y": 1500,
        "scale": 1.0
       },
-      "bg": "set_corn"
+      "bg": "toon_corn"
      },
      {
       "on": "earl just",
@@ -336,14 +322,14 @@
       "graphic": {
        "type": "mascot",
        "who": "earl",
-       "pose": "sit",
+       "pose": "talk",
        "mood": "happy",
        "x": 0.3,
-       "y": 1460,
+       "y": 1500,
        "scale": 1.0,
        "prop": "beer"
       },
-      "bg": "set_living"
+      "bg": "toon_living"
      }
     ]
    }
@@ -356,7 +342,7 @@
    ],
    "visual": {
     "kind": "info",
-    "bg": "set_airport",
+    "bg": "toon_airport",
     "transition": "whip",
     "beats": [
      {
@@ -376,7 +362,7 @@
         0.55
        ]
       },
-      "bg": "set_airport"
+      "bg": "toon_airport"
      },
      {
       "on": "invented",
@@ -391,7 +377,7 @@
        "y": 1500,
        "scale": 1.0
       },
-      "bg": "set_airport"
+      "bg": "toon_airport"
      },
      {
       "on": "also from",
@@ -413,7 +399,7 @@
         "y": 1050
        }
       ],
-      "bg": "set_airport"
+      "bg": "toon_airport"
      }
     ],
     "tag": "ATTEMPT 1"
@@ -427,7 +413,7 @@
    ],
    "visual": {
     "kind": "info",
-    "bg": "set_whitehouse",
+    "bg": "toon_whitehouse",
     "transition": "whip",
     "beats": [
      {
@@ -443,7 +429,7 @@
        "scale": 1.0,
        "prop": "flag"
       },
-      "bg": "set_whitehouse"
+      "bg": "toon_whitehouse"
      },
      {
       "on": "seven",
@@ -456,7 +442,7 @@
        "lost": 0,
        "tone": "yellow"
       },
-      "bg": "set_whitehouse"
+      "bg": "toon_whitehouse"
      },
      {
       "on": "line",
@@ -472,7 +458,7 @@
        "y": 1500,
        "scale": 1.0
       },
-      "bg": "set_whitehouse"
+      "bg": "toon_whitehouse"
      }
     ],
     "tag": "ATTEMPT 2"
@@ -486,7 +472,7 @@
    ],
    "visual": {
     "kind": "info",
-    "bg": "set_river",
+    "bg": "toon_river",
     "transition": "whip",
     "beats": [
      {
@@ -501,16 +487,12 @@
        "y": 1500,
        "scale": 1.0
       },
-      "bg": "set_river"
+      "bg": "toon_river"
      },
      {
       "on": "bro",
       "head": "BRO.",
       "graphic": [
-       {
-        "type": "fire_river",
-        "y": 1290
-       },
        {
         "type": "mascot",
         "who": "earl",
@@ -521,7 +503,7 @@
         "scale": 1.0
        }
       ],
-      "bg": "set_river",
+      "bg": "toon_river",
       "shake": true
      },
      {
@@ -531,15 +513,11 @@
       "hi_tone": "red",
       "graphic": [
        {
-        "type": "fire_river",
-        "y": 1290
-       },
-       {
         "type": "cross",
         "y": 1050
        }
       ],
-      "bg": "set_river"
+      "bg": "toon_river"
      }
     ],
     "tag": "ATTEMPT 3"
@@ -553,7 +531,7 @@
    ],
    "visual": {
     "kind": "info",
-    "bg": "set_living",
+    "bg": "toon_living",
     "transition": "whip",
     "beats": [
      {
@@ -566,11 +544,11 @@
        "pose": "think",
        "mood": "smug",
        "x": 0.3,
-       "y": 1460,
+       "y": 1500,
        "scale": 1.0,
        "prop": "beer"
       },
-      "bg": "set_living"
+      "bg": "toon_living"
      },
      {
       "on": "twenty-four",
@@ -583,7 +561,7 @@
        "tone": "yellow",
        "seconds": 1.4
       },
-      "bg": "set_launch"
+      "bg": "toon_launch"
      },
      {
       "on": "armstrong",
@@ -598,7 +576,7 @@
        "y": 1500,
        "scale": 1.0
       },
-      "bg": "set_launch"
+      "bg": "toon_launch"
      }
     ]
    }
@@ -612,7 +590,7 @@
    ],
    "visual": {
     "kind": "info",
-    "bg": "set_launch",
+    "bg": "toon_launch",
     "transition": "whip",
     "beats": [
      {
@@ -629,18 +607,22 @@
        "scale": 1.0,
        "prop": "flag"
       },
-      "bg": "set_launch"
+      "bg": "toon_launch"
      },
      {
       "on": "only way",
       "head": "THE ONLY",
       "hi": "WAY OUT",
       "graphic": {
-       "type": "rocket",
-       "delay": 0.3,
-       "y": 1430
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "shock",
+       "x": 0.3,
+       "y": 1500,
+       "scale": 1.0
       },
-      "bg": "set_launch"
+      "bg": "toon_launch"
      },
      {
       "on": "planet",
@@ -648,11 +630,15 @@
       "hi": "PLANET",
       "hi_tone": "red",
       "graphic": {
-       "type": "rocket",
-       "delay": 0.0,
-       "y": 900
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "happy",
+       "x": 0.22,
+       "y": 1500,
+       "scale": 1.0
       },
-      "bg": "night"
+      "bg": "toon_liftoff"
      }
     ]
    },
@@ -667,7 +653,7 @@
    ],
    "visual": {
     "kind": "info",
-    "bg": "set_highway",
+    "bg": "toon_highway",
     "transition": "fade",
     "beats": [
      {
@@ -682,7 +668,7 @@
        "y": 1500,
        "scale": 1.0
       },
-      "bg": "set_highway"
+      "bg": "toon_highway"
      }
     ]
    }

@@ -369,8 +369,12 @@ const ForestSet: React.FC<{ t: number }> = ({ t }) => <g>
 const ToonSkySuburb: React.FC<{ t: number }> = ({ t }) => <g><Sky top="#6ebcf0" bot="#e2f3ff" t={t} /><Birds t={t} y={520} /></g>;
 const ToonSkyRiver: React.FC<{ t: number }> = ({ t }) => <g><Sky top="#93b4cc" bot="#e8d2a8" t={t} clouds={2} sx={240} sy={420} /><Birds t={t} n={3} y={600} c="#3a3a3a" /></g>;
 
+const ToonSkyLaunch: React.FC<{ t: number }> = ({ t }) => <g><Sky top="#3f86d2" bot="#ffd49a" t={t} clouds={2} sx={240} sy={500} /><Birds t={t} n={3} y={700} c="#3a3a4a" /></g>;
+const ToonWall: React.FC<{ t: number }> = () => <rect x={-100} y={-100} width={1280} height={2120} fill="#c8bfa8" />;
+
 export const COMEDY_SETS: Record<string, React.FC<{ t: number; label?: string }>> = {
-  toon_suburb: ToonSkySuburb, toon_river: ToonSkyRiver,
+  toon_suburb: ToonSkySuburb, toon_river: ToonSkyRiver, toon_corn: ToonSkySuburb, toon_airport: ToonSkySuburb, toon_whitehouse: ToonSkySuburb,
+  toon_highway: ToonSkySuburb, toon_forest: ToonSkySuburb, toon_launch: ToonSkyLaunch, toon_liftoff: ToonSkyLaunch, toon_nursery: ToonWall, toon_living: ToonWall,
   set_river: RiverSet, set_suburb: SuburbSet, set_corn: CornSet, set_airport: AirportSet, set_whitehouse: WhiteHouseSet,
   set_launch: LaunchSet, set_nursery: NurserySet, set_living: LivingSet, set_highway: HighwaySet, set_forest: ForestSet,
 };
