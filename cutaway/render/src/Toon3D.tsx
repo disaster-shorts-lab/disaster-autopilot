@@ -39,8 +39,13 @@ class Kit {
   box(w: number, h: number, d: number, c: number, x: number, y: number, z: number, r = 0.08, p?: THREE.Object3D) { return this.mesh(new RoundedBoxGeometry(w, h, d, 3, Math.min(r, w / 2.1, h / 2.1, d / 2.1)), c, x, y, z, 0.035, p); }
   ball(r: number, c: number, x: number, y: number, z: number, p?: THREE.Object3D) { return this.mesh(new THREE.SphereGeometry(r, 24, 16), c, x, y, z, 0.035, p); }
   cyl(r1: number, r2: number, h: number, c: number, x: number, y: number, z: number, p?: THREE.Object3D, seg = 20) { return this.mesh(new THREE.CylinderGeometry(r1, r2, h, seg), c, x, y, z, 0.03, p); }
+  /** Construye `fn` dentro de un grupo escalado `f` (posiciones incluidas): así los decorados se hacen a tamaño real y se alejan solos. */
+  zone(f: number, fn: () => void) {
+    const real = this.s, G = new THREE.Group(); real.add(G); this.s = G as unknown as THREE.Scene;
+    try { fn(); } finally { this.s = real; } G.scale.setScalar(f); G.userData.zone = true; return G;
+  }
   group(x = 0, y = 0, z = 0, p: THREE.Object3D = this.s) { const g = new THREE.Group(); g.position.set(x, y, z); p.add(g); return g; }
-  ground(c: number, y = 0, w = 80, d = 60, z = -10) { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), T(c)); m.rotation.x = -Math.PI / 2; m.position.set(0, y, z); m.receiveShadow = true; m.userData.plane = true; this.s.add(m); return m; }
+  ground(c: number, y = 0, w = 400, d = 400, z = -60) { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), T(c)); m.rotation.x = -Math.PI / 2; m.position.set(0, y, z); m.receiveShadow = true; m.userData.plane = true; this.s.add(m); return m; }
   light(sun = 0xfff1d6, amb = 0xbcd6ff, gnd = 0x6a7a4a, x = 6, y = 10, z = 6, k = 2.2) {
     this.s.add(new THREE.HemisphereLight(amb, gnd, 1.3));
     const d = new THREE.DirectionalLight(sun, k); d.position.set(x, y, z); d.castShadow = true; d.shadow.mapSize.set(1024, 1024);
@@ -49,7 +54,7 @@ class Kit {
   }
   // ---- piezas de dibujos
   tree(x: number, z: number, s = 1, c = 0x4caf50, i = 0) {
-    const g = this.group(x, 0, z); g.scale.setScalar(s);
+    const g = this.group(x, 0, z); g.scale.setScalar(s); g.userData.kind = "tree";
     this.cyl(0.14, 0.2, 1.2, 0x8a5a32, 0, 0.6, 0, g);
     const top = this.group(0, 1.2, 0, g);
     this.ball(0.75, c, 0, 0.55, 0, top); this.ball(0.55, c, -0.5, 0.25, 0.1, top); this.ball(0.55, c, 0.5, 0.3, -0.05, top); this.ball(0.45, c, 0.05, 1.05, 0, top);
@@ -57,14 +62,14 @@ class Kit {
     return g;
   }
   pine(x: number, z: number, s = 1, c = 0x2e8b4a, i = 0) {
-    const g = this.group(x, 0, z); g.scale.setScalar(s);
+    const g = this.group(x, 0, z); g.scale.setScalar(s); g.userData.kind = "tree";
     this.cyl(0.12, 0.16, 0.8, 0x7a4a2a, 0, 0.4, 0, g);
     const top = this.group(0, 0.6, 0, g);
     [0, 1, 2].forEach((k) => this.mesh(new THREE.ConeGeometry(0.9 - k * 0.22, 1.1, 10), c, 0, 0.5 + k * 0.62, 0, 0.035, top));
     this.ups.push((t) => { top.rotation.z = 0.03 * Math.sin(t * 1.3 + i); });
   }
   house(x: number, z: number, wall: number, roof: number, ry = 0, s = 1, chimney = false) {
-    const g = this.group(x, 0, z); g.rotation.y = ry; g.scale.setScalar(s);
+    const g = this.group(x, 0, z); g.rotation.y = ry; g.scale.setScalar(s); g.userData.kind = "house";
     this.box(2.6, 1.8, 2.2, wall, 0, 0.9, 0, 0.1, g);
     const shape = new THREE.Shape(); shape.moveTo(-1.55, 0); shape.lineTo(0, 1.25); shape.lineTo(1.55, 0); shape.lineTo(-1.55, 0);
     const rg = new THREE.ExtrudeGeometry(shape, { depth: 2.6, bevelEnabled: true, bevelSize: 0.06, bevelThickness: 0.06, bevelSegments: 2 }); rg.translate(0, 0, -1.3);
@@ -78,10 +83,13 @@ class Kit {
   car(c: number, x: number, z: number, ry = 0, truck = false) {
     const g = this.group(x, 0, z); g.rotation.y = ry;
     const body = this.group(0, 0, 0, g);
-    if (truck) { this.box(1.0, 0.7, 0.9, c, 0.55, 0.62, 0, 0.12, body); this.box(1.1, 0.4, 0.9, c, -0.5, 0.45, 0, 0.1, body); this.box(0.5, 0.32, 0.92, 0x9fd8ff, 0.6, 0.82, 0, 0.06, body); }
-    else { this.box(1.9, 0.45, 0.9, c, 0, 0.45, 0, 0.16, body); this.box(1.0, 0.42, 0.82, c, -0.1, 0.85, 0, 0.16, body); this.box(1.02, 0.3, 0.84, 0x9fd8ff, -0.1, 0.88, 0, 0.08, body); }
+    // escala real (norma común): turismo 4,3 × 1,8 × 1,45 m; pick-up 5,2 × 1,9 × 1,9 m
+    g.userData.kind = "car";
+    if (truck) { this.box(1.9, 1.3, 1.9, c, 1.4, 1.05, 0, 0.2, body); this.box(3.2, 0.75, 1.9, c, -1.05, 0.78, 0, 0.12, body); this.box(1.0, 0.5, 1.92, 0x9fd8ff, 1.55, 1.38, 0, 0.08, body); }
+    else { this.box(4.3, 0.7, 1.8, c, 0, 0.62, 0, 0.25, body); this.box(2.3, 0.58, 1.6, c, -0.2, 1.16, 0, 0.25, body); this.box(2.32, 0.4, 1.62, 0x9fd8ff, -0.2, 1.18, 0, 0.1, body); }
     const wheels: THREE.Object3D[] = [];
-    [[-0.6, 0.47], [0.6, 0.47], [-0.6, -0.47], [0.6, -0.47]].forEach(([wx, wz]) => { const w = this.cyl(0.22, 0.22, 0.16, 0x2a2a2e, wx, 0.22, wz, g, 14); w.rotation.x = Math.PI / 2; wheels.push(w); });
+    const wx0 = truck ? 1.6 : 1.35;
+    [[-wx0, 0.85], [wx0, 0.85], [-wx0, -0.85], [wx0, -0.85]].forEach(([wx, wz]) => { const w = this.cyl(0.36, 0.36, 0.26, 0x2a2a2e, wx, 0.36, wz, g, 16); w.rotation.x = Math.PI / 2; wheels.push(w); });
     return { g, body, wheels };
   }
   fence(x0: number, x1: number, z: number) { for (let x = x0; x <= x1; x += 0.45) this.box(0.14, 0.7, 0.06, 0xffffff, x, 0.35, z, 0.03); this.box(x1 - x0 + 0.3, 0.08, 0.05, 0xffffff, (x0 + x1) / 2, 0.5, z + 0.04, 0.02); }
@@ -122,9 +130,9 @@ const CAMS: Record<string, CamDef> = {
   toon_nursery: { pos: [0, 2.6, 8.5], look: [0, 1.7, -1.5], fov: 44, stand: 0.6, orbit: 0.9 },
   toon_corn: { pos: [0, 3.2, 11], look: [0, 2.0, -2], fov: 42, stand: 0.0 },
   toon_airport: { pos: [0, 3.0, 11], look: [0, 2.0, -2], fov: 42, stand: 0.6 },
-  toon_whitehouse: { pos: [0, 3.0, 11], look: [0, 2.4, -3], fov: 42, stand: 0.0 },
-  toon_launch: { pos: [0, 3.4, 12], look: [0, 3.6, -4], fov: 48, stand: 0.6 },
-  toon_liftoff: { pos: [0, 3.4, 12], look: [0, 5.0, -4], fov: 50, stand: 0.6, orbit: 1.0 },
+  toon_whitehouse: { pos: [0, 3.5, 26], look: [0, 6, -36], fov: 42, stand: 0.0 },
+  toon_launch: { pos: [0, 4, 16], look: [0, 12, -26], fov: 48, stand: 0.6 },
+  toon_liftoff: { pos: [0, 4, 16], look: [0, 16, -26], fov: 50, stand: 0.6, orbit: 1.0 },
   toon_living: { pos: [0, 2.6, 8.5], look: [0, 1.6, -1.5], fov: 44, stand: 0.6, orbit: 0.9 },
   toon_highway: { pos: [0, 2.8, 10], look: [0, 1.8, -4], fov: 42, stand: 1.0, orbit: 1.2 },
   toon_forest: { pos: [0, 3.0, 11], look: [0, 2.2, -3], fov: 42, stand: 1.0 },
@@ -199,13 +207,17 @@ function camera(k: Kit, name: string): Built {
   // (las que van sobre otra cosa o vuelan se marcan con userData.air). Si no, el render se para aquí con el nombre del escenario.
   k.s.updateMatrixWorld(true);
   // Apoyo: toca el suelo (y ≈ 0), o toca algo que ya está apoyado (tejado sobre la casa, tablero sobre los pilares, camión sobre el puente).
-  const items = k.s.children.filter((o) => (o instanceof THREE.Mesh || o instanceof THREE.Group) && !o.userData.air && !o.userData.plane)
+  const items = k.s.children.flatMap((o) => (o.userData.zone ? o.children : [o])).filter((o) => (o instanceof THREE.Mesh || o instanceof THREE.Group) && !o.userData.air && !o.userData.plane)
     .map((o) => ({ o, b: new THREE.Box3().setFromObject(o), ok: false })).filter((x) => !x.b.isEmpty());
   items.forEach((x) => { x.ok = x.b.min.y <= 0.03; });
   for (let changed = true; changed;) {
     changed = false;
     for (const x of items) if (!x.ok && items.some((y) => y.ok && y.b.clone().expandByScalar(0.03).intersectsBox(x.b))) { x.ok = true; changed = true; }
   }
+  // Norma común (escala real): cada pieza marcada mide lo que mide de verdad junto a una persona de 1,8 m (si no, el render se para).
+  const REAL: Record<string, [number, number]> = { car: [1.2, 2.2], house: [4.5, 12], tree: [3.5, 30] };
+  k.s.traverse((o) => { const r = REAL[o.userData.kind as string]; if (!r) return; const h = new THREE.Box3().setFromObject(o).getSize(new THREE.Vector3()).y;
+    if (h < r[0] || h > r[1]) throw new Error(`${name}: ${o.userData.kind} de ${h.toFixed(2)} m de alto (real: ${r[0]}–${r[1]} m)`); });
   const loose = items.filter((x) => !x.ok);
   if (loose.length) throw new Error(`${name}: ${loose.length} objeto(s) flotando, p. ej. a ${loose[0].b.min.y.toFixed(2)} m del suelo en x=${loose[0].b.min.x.toFixed(1)}`);
   // El personaje 2D se dibuja encima del 3D: nada puede quedar delante de él (si no, una valla le «atravesaría»).
@@ -218,17 +230,19 @@ function camera(k: Kit, name: string): Built {
 function suburb(): Built {
   const k = new Kit(); k.light();
   k.ground(0x7cc95a);
-  const road = new THREE.Mesh(new THREE.PlaneGeometry(80, 2.6), T(0x55585f)); road.rotation.x = -Math.PI / 2; road.position.set(0, 0.01, -2.2); road.receiveShadow = true; road.userData.plane = true; k.s.add(road);
-  for (let x = -20; x < 20; x += 2) { const l = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.12), T(0xffffff)); l.rotation.x = -Math.PI / 2; l.position.set(x, 0.02, -2.2); l.userData.plane = true; k.s.add(l); }
-  const walk = new THREE.Mesh(new THREE.PlaneGeometry(80, 0.8), T(0xd8d4cc)); walk.rotation.x = -Math.PI / 2; walk.position.set(0, 0.015, -0.6); walk.receiveShadow = true; walk.userData.plane = true; k.s.add(walk);
+  const road = new THREE.Mesh(new THREE.PlaneGeometry(80, 5.2), T(0x55585f)); road.rotation.x = -Math.PI / 2; road.position.set(0, 0.01, -3.3); road.receiveShadow = true; road.userData.plane = true; k.s.add(road);
+  for (let x = -20; x < 20; x += 2) { const l = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.12), T(0xffffff)); l.rotation.x = -Math.PI / 2; l.position.set(x, 0.02, -3.3); l.userData.plane = true; k.s.add(l); }
+  const walk = new THREE.Mesh(new THREE.PlaneGeometry(80, 0.7), T(0xd8d4cc)); walk.rotation.x = -Math.PI / 2; walk.position.set(0, 0.015, -0.35); walk.receiveShadow = true; walk.userData.plane = true; k.s.add(walk);
+  k.zone(2.2, () => {   // casas y árboles a tamaño real (puerta de 2 m)
   k.house(-3.8, -6.5, 0xf3e3c3, 0xc0392b, 0.25, 1, true); k.house(0.2, -7.2, 0xcfe3f5, 0x3f5a85, 0, 1.15); k.house(4.3, -6.5, 0xf6d0d6, 0x7a4a3a, -0.25);
   k.house(-9, -9, 0xe8f0c8, 0x8a3a2a, 0.3, 0.9); k.house(9, -9, 0xf0e0b0, 0x2a5a4a, -0.3, 0.9);
   [[-6.2, -5.2, 1.1], [2.3, -5.6, 0.9], [6.6, -5.0, 1.2], [-1.7, -9.5, 1.3], [7.5, -11, 1.4], [-7.5, -11, 1.4]].forEach(([x, z, s], i) => k.tree(x, z, s, [0x4caf50, 0x43a047, 0x5cbf5a][i % 3], i));
+  });
   k.fence(-6, 6, 0.2);
   k.flag(-4.2, -0.2, 2.6);
   const mb = k.group(4.6, 0, 0.6); k.cyl(0.05, 0.05, 1.0, 0x8a5a32, 0, 0.5, 0, mb); k.box(0.5, 0.36, 0.3, 0x3a4a9a, 0, 1.1, 0, 0.14, mb);
-  const cars = [k.car(0xe74c3c, 0, -2.7, 0), k.car(0x2e86de, 0, -1.7, Math.PI, true), k.car(0xf1c40f, 0, -2.7, 0)];
-  k.ups.push((t) => cars.forEach((c, i) => { const span = 34, dir = i === 1 ? -1 : 1; const p = ((t * 3.2 + i * 11) % span) - span / 2; c.g.position.x = dir * p; c.body.position.y = 0.02 * Math.sin(t * 18 + i); c.wheels.forEach((w) => (w.rotation.y = t * 9 * dir)); }));
+  const cars = [k.car(0xe74c3c, 0, -4.5, 0), k.car(0x2e86de, 0, -2.1, Math.PI, true), k.car(0xf1c40f, 0, -4.5, 0)];
+  k.ups.push((t) => cars.forEach((c, i) => { const span = 60, dir = i === 1 ? -1 : 1; const p = ((t * 6 + i * 20) % span) - span / 2; c.g.position.x = dir * p; c.body.position.y = 0.02 * Math.sin(t * 18 + i); c.wheels.forEach((w) => (w.rotation.y = t * 9 * dir)); }));
   return camera(k, "toon_suburb");
 }
 
@@ -243,6 +257,8 @@ function river(): Built {
   [...Array(9)].forEach((_, i) => { const x = -7 + i * 1.75 + 0.6 * rnd(i), z = -1.8 - rnd(i + 4) * 5.5; const o = new THREE.Mesh(new THREE.CircleGeometry(0.9, 18), T(0x2a2a3a)); o.rotation.x = -Math.PI / 2; o.position.set(x, 0.22, z); o.userData.plane = true; k.s.add(o); k.fire(x, z, 0.9 + 0.8 * rnd(i + 8), i); });
   k.box(40, 0.4, 0.6, 0x8a7a4a, 0, 0.1, -0.4, 0.1);   // borde de la orilla
   // fábricas al otro lado, más lejos
+  const B = -16, BY = 2.6;
+  k.zone(2.5, () => {   // fábricas y puente a tamaño real
   [[-6, -13, 0x9a6a5a], [-0.5, -14.5, 0x8a6a62], [5.5, -13, 0xa07a62]].forEach(([x, z, c], i) => {
     const X = x as number, Z = z as number;
     k.box(4, 2.8, 2.4, c as number, X, 1.4, Z, 0.1);
@@ -253,15 +269,15 @@ function river(): Built {
     k.smoke(X + 1.4, 6.1, Z - 0.4, 0x55555a, i);
   });
   // puente de celosía al fondo
-  const B = -16, BY = 2.6;
   k.box(60, 0.3, 1.2, 0x5a5e66, 0, BY, B, 0.05);
   for (let x = -24; x < 24; x += 1.4) { const b = k.box(0.12, 1.6, 0.12, 0x5a5e66, x, BY + 0.85, B, 0.03); b.rotation.z = (Math.round(x / 1.4) % 2 ? 1 : -1) * 0.6; }
   k.box(60, 0.14, 1.0, 0x5a5e66, 0, BY + 1.6, B, 0.03);
   [-7, 0, 7].forEach((x) => k.box(0.7, BY, 0.7, 0x6a6e76, x, BY / 2, B, 0.06));
-  const truck = k.car(0xf1c40f, 0, B, 0, true); truck.g.position.y = BY + 0.15;
-  k.ups.push((t) => { truck.g.position.x = ((t * 3) % 36) - 18; truck.wheels.forEach((w) => (w.rotation.y = t * 8)); });
+  });
+  const truck = k.car(0xf1c40f, 0, B * 2.5, 0, true); truck.g.position.y = BY * 2.5 + 0.38; truck.g.userData.air = true;   // sobre el tablero (zona ×2,5)
+  k.ups.push((t) => { truck.g.position.x = ((t * 6) % 80) - 40; truck.wheels.forEach((w) => (w.rotation.y = t * 8)); });
   [0, 1].forEach((i) => { const b = k.box(0.8, 0.28, 0.55, 0x9a7a4a, 0, 0.12, -3 - i * 2, 0.08); k.ups.push((t) => { b.position.x = ((t * 0.7 + i * 7) % 18) - 9; b.rotation.y = 0.3 * Math.sin(t + i); b.rotation.z = 0.1 * Math.sin(t * 2 + i); }); });
-  [[-5.4, 1.0, 1.0], [5.2, 0.6, 1.2]].forEach(([x, z, s], i) => k.tree(x, z, s, 0x6a8a3a, i));
+  [[-6.4, 0.2, 2.0], [6.2, -0.2, 2.3]].forEach(([x, z, s], i) => k.tree(x, z, s, 0x6a8a3a, i));
   return camera(k, "toon_river");
 }
 
@@ -326,6 +342,7 @@ function corn(): Built {
   let i = 0;
   for (let z = -1.6; z > -9; z -= 1.1) for (let x = -7; x <= 7; x += 1.0) { if (Math.abs(x - 3.4) < 1.5 && z < -4.5) continue; stalk(x + 0.3 * rnd(i), z, i++); }
   // granero y silo a la derecha
+  k.zone(2.2, () => {   // granero, silo, molino y tractor a tamaño real
   const barn = k.group(3.6, 0, -7);
   k.box(3, 2.4, 2.6, 0xb8322a, 0, 1.2, 0, 0.08, barn);
   const sh = new THREE.Shape(); sh.moveTo(-1.7, 0); sh.lineTo(0, 1.3); sh.lineTo(1.7, 0); sh.lineTo(-1.7, 0);
@@ -343,6 +360,7 @@ function corn(): Built {
   const tr = k.group(0, 0, -11); k.box(1.4, 0.7, 1.0, 0x3a8a3a, 0, 0.9, 0, 0.12, tr); k.box(0.7, 0.7, 0.9, 0x3a8a3a, -0.4, 1.6, 0, 0.1, tr);
   [[-0.5, 0.55, 0.55], [0.6, 0.35, 0.35]].forEach(([x, r]) => { [-0.55, 0.55].forEach((z) => { const w = k.cyl(r, r, 0.25, 0x2a2a2e, x, r, z, tr, 14); w.rotation.x = Math.PI / 2; }); });
   k.ups.push((t) => { tr.position.x = ((t * 1.2) % 24) - 12; });
+  });
   return camera(k, "toon_corn");
 }
 
@@ -354,6 +372,7 @@ function airport(): Built {
   for (let x = -20; x < 20; x += 3) flat(k, 0xffffff, 1.6, 0.18, x, 0.02, -3.5);
   flat(k, 0x6a6e76, 80, 2.4, 0, 0.012, -0.4);
   // terminal
+  k.zone(3, () => {   // terminal y torre a tamaño real
   k.box(16, 2.6, 2.6, 0xdde2e8, 0, 1.3, -9, 0.08);
   k.box(16.4, 0.3, 3.0, 0xc8ccd2, 0, 2.75, -9, 0.06);
   for (let x = -7; x <= 7; x += 1.4) k.box(1.1, 1.2, 0.06, 0x8fcff8, x, 1.4, -7.68, 0.03);
@@ -362,14 +381,17 @@ function airport(): Built {
   const tw = k.group(6.5, 0, -10); k.cyl(0.5, 0.6, 6, 0xc8ccd2, 0, 3, 0, tw); k.cyl(1.3, 1.0, 1.0, 0x8fcff8, 0, 6.5, 0, tw); k.cyl(1.4, 1.4, 0.2, 0x5a5e66, 0, 7.1, 0, tw);
   const rad = k.group(0, 7.3, 0, tw); k.box(1.4, 0.3, 0.1, 0xe8e8e8, 0, 0.2, 0, 0.05, rad); k.cyl(0.05, 0.05, 0.3, 0x5a5e66, 0, 0, 0, rad);
   k.ups.push((t) => { rad.rotation.y = t * 2.5; });
+  });
   // avión que despega (vuela de verdad: air)
+  k.zone(7, () => {   // avión de pasajeros a tamaño real (~35 m)
   const pl = k.group(0, 0, -5); pl.userData.air = true;
   k.mesh(new THREE.CapsuleGeometry(0.5, 4.5, 6, 14), 0xffffff, 0, 0, 0, 0.035, pl).rotation.z = Math.PI / 2;
   k.box(1.4, 0.08, 6, 0x2a6ad6, -0.2, -0.1, 0, 0.04, pl); k.box(0.8, 1.2, 0.08, 0x2a6ad6, -2.4, 0.7, 0, 0.04, pl); k.box(0.6, 0.06, 2, 0x2a6ad6, -2.4, 0.1, 0, 0.03, pl);
   for (let x = -1.6; x <= 1.8; x += 0.45) k.ball(0.09, 0x9ad6ff, x, 0.15, 0.48, pl);
   k.ups.push((t) => { const p = (t * 0.16) % 1; pl.position.set(-14 + 30 * p, 0.6 + Math.max(0, p - 0.35) * 14, -5 - 4 * p); pl.rotation.z = p > 0.35 ? 0.18 : 0; });
+  });
   // tractor de equipajes
-  const bt = k.car(0xf1c40f, 0, -1.2, 0, true); bt.g.scale.setScalar(0.7);
+  const bt = k.car(0xf1c40f, 0, -1.4, 0, true); bt.g.scale.setScalar(0.8);
   k.ups.push((t) => { bt.g.position.x = ((t * 2.2) % 26) - 13; bt.wheels.forEach((w) => (w.rotation.y = t * 7)); });
   // luces de pista
   const lights = [...Array(14)].map((_, i) => k.cyl(0.08, 0.1, 0.15, 0x2a6a3a, -13 + i * 2, 0.075, -1.8));
@@ -381,6 +403,7 @@ function airport(): Built {
 function whitehouse(): Built {
   const k = new Kit(); k.light();
   k.ground(0x74c456);
+  k.zone(4, () => {   // Casa Blanca a tamaño real (~50 m de fachada)
   const wh = k.group(0, 0, -9);
   k.box(14, 4.2, 4, 0xfbfbf6, 0, 2.1, 0, 0.08, wh); k.box(14.4, 0.4, 4.3, 0xeeeee6, 0, 4.4, 0, 0.06, wh);
   k.box(5, 0.5, 2.2, 0xfbfbf6, 0, 0.25, 2.6, 0.06, wh);
@@ -392,6 +415,7 @@ function whitehouse(): Built {
   k.box(0.8, 1.6, 0.06, 0x7a4a2a, 0, 1.3, 1.98, 0.03, wh);
   k.flag(0.6, -9.6, 7.2);
   [-9, -6.5, 6.5, 9].forEach((x, i) => k.tree(x, -7.5, 1.3, 0x3f8a3a, i));
+  });
   // fuente
   const f = k.group(-3.2, 0, -3); k.cyl(1.4, 1.5, 0.4, 0xe8e8e8, 0, 0.2, 0, f); k.cyl(1.2, 1.2, 0.05, 0x7ac8f0, 0, 0.41, 0, f); k.cyl(0.12, 0.16, 1.1, 0xe8e8e8, 0, 0.75, 0, f);
   const drops = [...Array(6)].map(() => { const d = k.ball(0.07, 0xbfe6ff, 0, 0, 0); d.userData.air = true; return d; });
@@ -406,6 +430,7 @@ function whitehouse(): Built {
 function launch(liftoff = false): Built {
   const k = new Kit(); k.light(0xffe2c0, 0xbfd8ff, 0x9a8a6a, -6, 8, 6, 2.0);
   k.ground(0xd0c0a0);
+  k.zone(4, () => {   // torre de lanzamiento y cohete a tamaño real
   const sea = new THREE.Mesh(new THREE.PlaneGeometry(80, 20, 40, 8), T(0x3fa9e6)); sea.rotation.x = -Math.PI / 2; sea.position.set(0, 0.03, -24); sea.userData.plane = true; k.s.add(sea);
   const sb = sea.geometry.attributes.position.array.slice() as Float32Array;
   k.ups.push((t) => { const p = sea.geometry.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, 0.08 * Math.sin(t * 1.8 + sb[i * 3] * 0.6 + sb[i * 3 + 1])); p.needsUpdate = true; });
@@ -418,6 +443,7 @@ function launch(liftoff = false): Built {
   const lamp = k.group(-4.5, 0, -4); k.cyl(0.08, 0.1, 4.5, 0x8a8e96, 0, 2.25, 0, lamp); k.box(1.0, 0.4, 0.4, 0xe8e8e8, 0, 4.6, 0.1, 0.05, lamp);
   k.smoke(1.8, 0.8, -6, 0xffffff, 0); k.smoke(1.0, 0.8, -6.5, 0xffffff, 2);
   rocket(k, -0.8, 0.6, -6.6, liftoff);
+  });
   return camera(k, liftoff ? "toon_liftoff" : "toon_launch");
 }
 
@@ -471,8 +497,10 @@ function highway(): Built {
   flat(k, 0x4a4e56, 4.2, 80, 0, 0.01, -30);
   for (let z = 4; z > -60; z -= 3) flat(k, 0xffd23a, 0.15, 1.3, 0, 0.02, z);
   [-2.05, 2.05].forEach((x) => flat(k, 0xffffff, 0.1, 80, x, 0.02, -30));
+  k.zone(2, () => {   // postes y árboles a tamaño real
   for (let z = -2; z > -50; z -= 7) [-6, 6].forEach((x) => { k.cyl(0.08, 0.1, 4, 0x7a5a3a, x, 2, z); k.box(1.2, 0.1, 0.1, 0x7a5a3a, x, 3.6, z, 0.02); });
   [[-12, -30], [10, -26], [-8, -45], [14, -50]].forEach(([x, z], i) => k.tree(x, z, 1.6, 0x4caf50, i));
+  });
   const sg = k.group(2.2, 0, -4); k.cyl(0.08, 0.08, 2.4, 0x8a8e96, -0.9, 1.2, 0, sg); k.cyl(0.08, 0.08, 2.4, 0x8a8e96, 0.9, 1.2, 0, sg);
   k.box(2.6, 1.6, 0.1, 0x2f7a3a, 0, 2.9, 0, 0.06, sg);
   label(k, ["WELCOME TO", "OHIO"], 2.4, 1.4, "#2f7a3a", "#ffffff", 2.2, 2.9, -3.94);
@@ -486,7 +514,9 @@ function forest(): Built {
   const k = new Kit(); k.light(0xfff4d8, 0xcfe8ff, 0x3f6a2a, 4, 10, 4, 2.0);
   k.ground(0x6aae4a);
   let i = 0;
+  k.zone(2.2, () => {   // pinos a tamaño real
   for (let z = -4; z > -17; z -= 2.2) for (let x = -9; x <= 9; x += 2.4) { const xx = x + 1.2 * rnd(i) + (z % 2 ? 1 : 0); if (Math.abs(xx) < 1.6 && z > -6) { i++; continue; } k.pine(xx, z + rnd(i + 3), 1.4 + 0.8 * rnd(i + 5), [0x2e8b4a, 0x24963a, 0x3a7a4a][i % 3], i); i++; }
+  });
   const log = k.cyl(0.3, 0.3, 2.4, 0x8a5a32, -2.6, 0.3, -1.6); log.rotation.z = Math.PI / 2;
   const sq = k.group(2.8, 0, -1.4); k.ball(0.22, 0xb8743a, 0, 0.22, 0, sq); k.ball(0.14, 0xb8743a, 0.18, 0.5, 0, sq); k.mesh(new THREE.CapsuleGeometry(0.1, 0.3, 4, 8), 0xa8642a, -0.25, 0.4, -0.05, 0.02, sq).rotation.z = 0.6;
   k.ups.push((t) => { sq.position.x = 2.8 + 0.3 * Math.sin(t * 3); });
