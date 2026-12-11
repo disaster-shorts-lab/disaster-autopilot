@@ -17,14 +17,21 @@ const grad = () => {
   if (!GRAD) { GRAD = new THREE.DataTexture(new Uint8Array([110, 110, 110, 255, 190, 190, 190, 255, 255, 255, 255, 255]), 3, 1, THREE.RGBAFormat); GRAD.minFilter = GRAD.magFilter = THREE.NearestFilter; GRAD.needsUpdate = true; }
   return GRAD;
 };
+/** Acabado: «toon» (3 tonos planos + contorno) o «clay» (prueba 11-12-2026 con los ajustes del taller de ChatGPT: luz de estudio suave,
+ *  plástico mate, bordes más redondeados, paleta algo apagada y contorno fino). */
+export const LOOK = "toon" as "toon" | "clay";
+const KEEP_COLORS = true;   // Luis: los colores dan igual, lo que importa es la forma
+const mute = (c: number) => { if (LOOK !== "clay" || KEEP_COLORS) return c; const r = (c >> 16) & 255, g = (c >> 8) & 255, b = c & 255, l = 0.3 * r + 0.59 * g + 0.11 * b, f = (v: number) => Math.round(v * 0.84 + l * 0.16); return (f(r) << 16) | (f(g) << 8) | f(b); };
 const mats = new Map<string, THREE.Material>();
-const T = (c: number, emissive = 0) => { const k = `${c}-${emissive}`; if (!mats.has(k)) mats.set(k, new THREE.MeshToonMaterial({ color: c, gradientMap: grad(), emissive: emissive ? c : 0x000000, emissiveIntensity: emissive })); return mats.get(k)!; };
-const OUTS = new Map<number, THREE.Material>();
+const T = (c: number, emissive = 0) => { const k = `${c}-${emissive}`; if (!mats.has(k)) mats.set(k, LOOK === "clay"
+  ? new THREE.MeshStandardMaterial({ color: mute(c), roughness: 0.62, metalness: 0, emissive: emissive ? c : 0x000000, emissiveIntensity: emissive })
+  : new THREE.MeshToonMaterial({ color: c, gradientMap: grad(), emissive: emissive ? c : 0x000000, emissiveIntensity: emissive })); return mats.get(k)!; };
+const OUTS = new Map<number, THREE.Material>(), OUTSET = new Set<THREE.Material>();
 const OUT = (w: number) => {
   if (!OUTS.has(w)) {
     const m = new THREE.MeshBasicMaterial({ color: 0x1d1d22, side: THREE.BackSide });
     m.onBeforeCompile = (sh) => { sh.vertexShader = sh.vertexShader.replace("#include <begin_vertex>", `vec3 transformed = position + normal * ${w.toFixed(4)};`); };
-    OUTS.set(w, m);
+    OUTS.set(w, m); OUTSET.add(m);
   }
   return OUTS.get(w)!;
 };
@@ -35,10 +42,10 @@ class Kit {
   ups: ((t: number) => void)[] = [];
   mesh(g: THREE.BufferGeometry, c: number, x: number, y: number, z: number, line = 0.035, parent: THREE.Object3D = this.s, em = 0) {
     const m = new THREE.Mesh(g, T(c, em)); m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true;
-    if (line > 0) m.add(new THREE.Mesh(g, OUT(line)));
+    if (line > 0) m.add(new THREE.Mesh(g, OUT(LOOK === "clay" ? line * 0.45 : line)));
     parent.add(m); return m;
   }
-  box(w: number, h: number, d: number, c: number, x: number, y: number, z: number, r = 0.08, p?: THREE.Object3D) { return this.mesh(new RoundedBoxGeometry(w, h, d, 3, Math.min(r, w / 2.1, h / 2.1, d / 2.1)), c, x, y, z, 0.035, p); }
+  box(w: number, h: number, d: number, c: number, x: number, y: number, z: number, r = 0.08, p?: THREE.Object3D) { const rr = Math.max(LOOK === "clay" ? Math.max(r, 0.06) * 1.6 : r, 0.16 * Math.min(w, h, d)); /* bisel proporcional (forma de juguete) */ return this.mesh(new RoundedBoxGeometry(w, h, d, 4, Math.min(rr, w / 2.1, h / 2.1, d / 2.1)), c, x, y, z, 0.035, p); }
   ball(r: number, c: number, x: number, y: number, z: number, p?: THREE.Object3D) { return this.mesh(new THREE.SphereGeometry(r, 24, 16), c, x, y, z, 0.035, p); }
   cyl(r1: number, r2: number, h: number, c: number, x: number, y: number, z: number, p?: THREE.Object3D, seg = 20) { return this.mesh(new THREE.CylinderGeometry(r1, r2, h, seg), c, x, y, z, 0.03, p); }
   /** Construye `fn` dentro de un grupo escalado `f` (posiciones incluidas): así los decorados se hacen a tamaño real y se alejan solos. */
@@ -49,8 +56,9 @@ class Kit {
   group(x = 0, y = 0, z = 0, p: THREE.Object3D = this.s) { const g = new THREE.Group(); g.position.set(x, y, z); p.add(g); return g; }
   ground(c: number, y = 0, w = 400, d = 400, z = -60) { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), T(c)); m.rotation.x = -Math.PI / 2; m.position.set(0, y, z); m.receiveShadow = true; m.userData.plane = true; m.userData.ground = c; this.s.add(m); return m; }
   light(sun = 0xfff1d6, amb = 0xbcd6ff, gnd = 0x6a7a4a, x = 6, y = 10, z = 6, k = 2.2) {
-    this.s.add(new THREE.HemisphereLight(amb, gnd, 1.3));
-    const d = new THREE.DirectionalLight(sun, k); d.position.set(x, y, z); d.castShadow = true; d.shadow.mapSize.set(2048, 2048);
+    this.s.add(new THREE.HemisphereLight(amb, gnd, LOOK === "clay" ? 2.1 : 1.3));
+    if (LOOK === "clay") { this.s.add(new THREE.AmbientLight(0xffffff, 0.35)); const f = new THREE.DirectionalLight(0xdfe8ff, 0.6); f.position.set(-x, y * 0.6, z); this.s.add(f); }
+    const d = new THREE.DirectionalLight(sun, LOOK === "clay" ? k * 0.75 : k); d.position.set(x, y, z); d.castShadow = true; d.shadow.mapSize.set(2048, 2048);
     const c = d.shadow.camera; c.left = -22; c.right = 22; c.top = 22; c.bottom = -22; c.near = 1; c.far = 70; d.shadow.bias = -0.0006; d.shadow.radius = 2;
     this.s.add(d);
   }
@@ -948,10 +956,49 @@ function buildEarl3D(k: Kit) {
   return { root, pose };
 }
 
+// ------------------------------------------------------------------ «cavity» (como el Workbench de Blender del taller de ChatGPT, 11-12-2026)
+// Pasada de normales + sombreador de curvatura: aclara los cantos convexos y oscurece los huecos, así cada forma se lee con volumen.
+export const CAVITY = LOOK === "clay";   // el acabado nuevo lleva cavity; el actual sigue igual hasta que Luis elija
+type Post = { rtC: THREE.WebGLRenderTarget; rtN: THREE.WebGLRenderTarget; quad: THREE.Mesh; scene: THREE.Scene; cam: THREE.OrthographicCamera; nmat: THREE.MeshNormalMaterial };
+function makePost(w: number, h: number): Post {
+  const opts = { type: THREE.HalfFloatType, samples: 4 } as const;
+  const rtC = new THREE.WebGLRenderTarget(w, h, opts), rtN = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, samples: 4 });
+  const mat = new THREE.ShaderMaterial({
+    uniforms: { tC: { value: rtC.texture }, tN: { value: rtN.texture }, px: { value: new THREE.Vector2(1 / w, 1 / h) } },
+    vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }",
+    fragmentShader: `uniform sampler2D tC; uniform sampler2D tN; uniform vec2 px; varying vec2 vUv;
+      vec4 N(vec2 o){ return texture2D(tN, vUv + o * px); }
+      void main(){
+        vec4 c = texture2D(tC, vUv); float k = 1.6;
+        vec4 r = N(vec2(k,0.)), l = N(vec2(-k,0.)), u = N(vec2(0.,k)), d = N(vec2(0.,-k));
+        float ok = step(0.5, min(min(r.a, l.a), min(u.a, d.a)));
+        float cv = ((r.x - l.x) + (u.y - d.y)) * ok;               // >0 canto convexo, <0 hueco
+        cv = clamp(cv * 2.2, -0.7, 0.7);
+        float m = cv > 0.0 ? 1.0 + cv * 0.42 : 1.0 + cv * 0.75;
+        gl_FragColor = vec4(c.rgb * m, c.a);
+        #include <colorspace_fragment>
+      }`,
+    depthTest: false, depthWrite: false, transparent: true,
+  });
+  const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat); const scene = new THREE.Scene(); scene.add(quad);
+  return { rtC, rtN, quad, scene, cam: new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), nmat: new THREE.MeshNormalMaterial() };
+}
+function renderCavity(r: THREE.WebGLRenderer, p: Post, s: THREE.Scene, c: THREE.Camera) {
+  r.setClearColor(0x000000, 0);
+  r.setRenderTarget(p.rtC); r.clear(); r.render(s, c);
+  // normales sin contornos, sin niebla y sin textos planos
+  const hidden: THREE.Object3D[] = []; s.traverse((o) => { const m = (o as THREE.Mesh).material as THREE.Material | undefined; if (o.visible && m && OUTSET.has(m)) { o.visible = false; hidden.push(o); } });
+  const fog = s.fog; s.fog = null; s.overrideMaterial = p.nmat;
+  r.setRenderTarget(p.rtN); r.clear(); r.render(s, c);
+  s.overrideMaterial = null; s.fog = fog; hidden.forEach((o) => (o.visible = true));
+  r.setRenderTarget(null); r.clear(); r.render(p.scene, p.cam);
+}
+
 export const Toon3D: React.FC<{ name: string; t: number; opacity?: number; size?: number; person?: Person3D | null; shot?: number; insert?: string }> = ({ name, t, opacity = 1, size, person, shot = 0, insert }) => {
   const mouth = useContext(SpeechCtx);
   const ref = useRef<HTMLCanvasElement>(null);
   const rRef = useRef<THREE.WebGLRenderer | null>(null);
+  const pRef = useRef<Post | null>(null);
   const b = useMemo(() => (SETS[name] ?? suburb)(), [name]);
   const e3 = useMemo(() => { const k = new Kit(); k.s = b.s; return buildEarl3D(k); }, [b]);
   useLayoutEffect(() => () => { rRef.current?.dispose(); rRef.current = null; }, []);
@@ -972,7 +1019,7 @@ export const Toon3D: React.FC<{ name: string; t: number; opacity?: number; size?
       c.position.copy(p).addScaledVector(n, Math.max(1.6, w * 2.4) * (1 - 0.06 * Math.min(1, t % 3))).add(new THREE.Vector3(0.08 * Math.sin(t * 0.9), 0.05, 0));
       c.fov = 40; c.updateProjectionMatrix(); c.lookAt(p); c.updateMatrixWorld(); e3.root.visible = false;
     }
-    rRef.current.render(b.s, c);
+    if (CAVITY) { if (!pRef.current) pRef.current = makePost(W * Q, H * Q); renderCavity(rRef.current, pRef.current, b.s, c); } else rRef.current.render(b.s, c);
   });
   return <canvas ref={ref} width={W * Q} height={H * Q} style={{ position: "absolute", inset: 0, width: W, height: H, opacity }} />;
 };
