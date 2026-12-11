@@ -8,7 +8,7 @@ import { SpeechCtx } from "./Speech";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 
-const W = 1080, H = 1920, Q = 1;
+const W = 1080, H = 1920, Q = 0.75;   // 3D a 810×1440 y escalado: igual a la vista (comparado) y −30 % de tiempo
 const shade = (c: number, k: number) => { const f = (v: number) => Math.max(0, Math.min(255, Math.round(v * k))); return (f(c >> 16) << 16) | (f((c >> 8) & 255) << 8) | f(c & 255); };
 const rnd = (i: number) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 
@@ -1088,8 +1088,13 @@ function renderCavity(r: THREE.WebGLRenderer, p: Post, s: THREE.Scene, c: THREE.
   r.setRenderTarget(null); r.clear(); r.render(p.scene, p.cam);
 }
 
-export const Toon3D: React.FC<{ name: string; t: number; opacity?: number; size?: number; person?: Person3D | null; shot?: number; insert?: string }> = ({ name, t, opacity = 1, size, person, shot = 0, insert }) => {
+/** Animación «a dos» (11-12-2026, velocidad): el 3D se dibuja a 15 imágenes por segundo, como los dibujos animados clásicos; el resto
+ *  (titulares, subtítulos, cuenta atrás) sigue a 30. En los fotogramas intermedios el lienzo conserva la imagen anterior. */
+export const ON_TWOS = true;
+export const Toon3D: React.FC<{ name: string; t: number; opacity?: number; size?: number; person?: Person3D | null; shot?: number; insert?: string }> = ({ name, t: tRaw, opacity = 1, size, person, shot = 0, insert }) => {
+  const t = ON_TWOS ? Math.floor(tRaw * 15 + 1e-4) / 15 : tRaw;
   const mouth = useContext(SpeechCtx);
+  const last = useRef("");
   const ref = useRef<HTMLCanvasElement>(null);
   const rRef = useRef<THREE.WebGLRenderer | null>(null);
   const pRef = useRef<Post | null>(null);
@@ -1098,6 +1103,9 @@ export const Toon3D: React.FC<{ name: string; t: number; opacity?: number; size?
   useLayoutEffect(() => () => { rRef.current?.dispose(); rRef.current = null; }, []);
   useLayoutEffect(() => {
     if (!ref.current) return;
+    const key = `${t}|${shot}|${insert}|${person ? `${person.fx}|${person.pose}|${person.mood}` : ""}|${size}`;
+    if (rRef.current && key === last.current) return;
+    last.current = key;
     if (!rRef.current) {
       const r = new THREE.WebGLRenderer({ canvas: ref.current, antialias: false, alpha: true, preserveDrawingBuffer: true });
       r.setSize(W * Q, H * Q, false); r.setPixelRatio(1); r.setClearColor(0x000000, 0); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; rRef.current = r;

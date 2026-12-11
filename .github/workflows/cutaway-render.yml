@@ -87,7 +87,7 @@ jobs:
       - name: Render
         env:
           CUTAWAY_CONCURRENCY: "1"   # una pestaña por Chrome (varias pestañas rompen el WebGL por software)
-          CUTAWAY_PROCS: "4"         # el 3D se reparte en 4 Chrome separados (runner público de 4 núcleos)
+          CUTAWAY_PROCS: "1"         # 11-12-2026: repartir en 4 Chrome fue MÁS lento en el runner (1073 s frente a 744 s): un solo proceso
         run: |
           set -e
           mkdir -p /tmp/pub

@@ -103,7 +103,8 @@ def test_render_stays_fast():
     assert "antialias: false" in s and "fxaa()" in s and "samples: 0" in s and "samples: 4" not in s
     assert "w / 2, h / 2" in s and "mergeStatic(k);" in s
     wf = (Path(__file__).resolve().parents[2] / ".github" / "workflows" / "cutaway-render.yml").read_text(encoding="utf-8")
-    assert "push_renders.py" in wf and "git checkout -B renders" not in wf and 'CUTAWAY_PROCS: "4"' in wf
+    assert "push_renders.py" in wf and "git checkout -B renders" not in wf and 'CUTAWAY_PROCS: "1"' in wf
+    assert "export const ON_TWOS = true" in s and "Q = 0.75" in s   # 3D «a dos» (15 imágenes/s) y a 810×1440: medido −58 % en local
     r = (Path(__file__).resolve().parents[1] / "engine" / "run.py").read_text(encoding="utf-8")
     assert "def render_split" in r and "--muted" in r   # 3D en varios Chrome separados (no pestañas: rompen el WebGL)
 
