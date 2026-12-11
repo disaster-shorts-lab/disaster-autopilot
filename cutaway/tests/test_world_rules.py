@@ -50,3 +50,10 @@ def test_earl_size_is_the_one_luis_chose_and_comes_from_the_camera():
     assert f"EARL_SIZE: number | undefined = {W.NARRATOR_FRAC}" in s and 'EARL_LOOK = "classic"' in s
     t = (SRC / "Toon3D.tsx").read_text(encoding="utf-8")
     assert "fitPerson" in t and "PERSON_M" in t   # se acerca a la cámara manteniendo 1,8 m
+
+
+def test_earl_boots_are_mirrored_not_deformed():
+    """La bota derecha salía rota (punta metida hacia dentro): Luis, 11-12-2026, «¿no ves esa pierna mal?»."""
+    s = (SRC / "Comedy.tsx").read_text(encoding="utf-8")
+    assert "18 + 30 * d" not in s   # la forma antigua que se deformaba con d = -1
+    assert "scale(${d},1)" in s      # la bota se refleja entera

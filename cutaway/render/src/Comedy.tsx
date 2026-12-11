@@ -232,7 +232,11 @@ export const Earl: React.FC<{ pose: MascotPose | string; mood: MascotMood; t: nu
     const p = seg(x, y, a[0], a[1], l1, l2, side);
     return <g>{limb(x, y, p.ex, p.ey, w, c)}{limb(p.ex, p.ey, p.hx, p.hy, w * 0.92, c)}<circle cx={p.ex} cy={p.ey} r={w / 2} fill={c} />{end(p.hx, p.hy, side * (a[0] + a[1]))}</g>;
   };
-  const boot = (hx: number, hy: number, ang: number, d: number) => <g transform={`translate(${hx},${hy}) rotate(${-ang * 0.3})`}><path d={`M -22 -14 L 18 -14 L ${18 + 30 * d} 0 L ${18 + 30 * d} 14 L -22 14 Z`} fill={E_BOOT} stroke={INK} strokeWidth={5} /></g>;
+  // Bota camperera: la misma forma, reflejada con scale(d) hacia el lado de la punta (antes la punta de la derecha se metía
+  // hacia dentro y la bota salía rota: «esa pierna mal», Luis 11-12-2026).
+  const boot = (hx: number, hy: number, ang: number, d: number) => <g transform={`translate(${hx},${hy}) rotate(${-ang * 0.3}) scale(${d},1) scale(${Math.sqrt(lk.limb)})`}>
+    <path d="M -20 -16 L 14 -16 Q 20 -4 40 -2 Q 54 0 54 12 L 54 16 L -20 16 Z" fill={E_BOOT} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+    <rect x={-22} y={12} width={22} height={8} rx={2} fill="#4a2a12" stroke={INK} strokeWidth={4} /><path d="M -16 -6 L 10 -6" stroke="#5a3418" strokeWidth={4} /></g>;
   const hw = 18 * Math.sqrt(lk.limb);
   const hand = (hx: number, hy: number) => <g transform={`translate(${hx},${hy})`}><ellipse rx={hw} ry={hw * 1.1} fill={E_SKIN} stroke={INK} strokeWidth={4} />
     <ellipse cx={hw * 0.85} cy={-hw * 0.35} rx={hw * 0.42} ry={hw * 0.62} transform={`rotate(-30 ${hw * 0.85} ${-hw * 0.35})`} fill={E_SKIN} stroke={INK} strokeWidth={4} /></g>;
@@ -242,8 +246,8 @@ export const Earl: React.FC<{ pose: MascotPose | string; mood: MascotMood; t: nu
     {sit && seat === "crate" ? <g><rect x={-90} y={-112} width={180} height={112} rx={6} fill="#c8963a" stroke={INK} strokeWidth={6} />{[-56, 0, 56].map((x) => <line key={x} x1={x} y1={-108} x2={x} y2={-4} stroke={INK} strokeWidth={4} opacity={0.4} />)}<rect x={-50} y={-76} width={100} height={36} fill="#f2e6c8" stroke={INK} strokeWidth={3} /><text x={0} y={-49} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={24} fill="#d6262e">BEER</text></g> : null}
     {sit ? <g>{limb(-26, -110, 74, -110, 32, E_JEAN)}{limb(26, -110, 94, -110, 32, E_JEAN)}{limb(74, -110, 74, -14, 30, E_JEAN)}{limb(94, -110, 100, -14, 30, E_JEAN)}</g>
       : <g>{/* las dos rodillas doblan hacia delante (antes la derecha doblaba al revés: la pierna «bugueada») */}
-        {L(-28 * lk.upper, hipY, r.ll, 62 * lk.leg, 64 * lk.leg, 1, 32 * lk.limb, E_JEAN, (hx, hy, a) => boot(hx, hy + 6, a, 1))}
-        {L(28 * lk.upper, hipY, r.rl, 62 * lk.leg, 64 * lk.leg, run || walk ? 1 : -1, 32 * lk.limb, E_JEAN, (hx, hy, a) => boot(hx, hy + 6, a, run || walk ? 1 : -1))}</g>}
+        {L(-34 * lk.upper, hipY, r.ll, 62 * lk.leg, 64 * lk.leg, 1, 32 * lk.limb, E_JEAN, (hx, hy, a) => boot(hx, hy + 6, a, run || walk ? 1 : -1))}
+        {L(34 * lk.upper, hipY, r.rl, 62 * lk.leg, 64 * lk.leg, run || walk ? 1 : -1, 32 * lk.limb, E_JEAN, (hx, hy, a) => boot(hx, hy + 6, a, 1))}</g>}   {/* de frente, punteras hacia fuera; andando, las dos hacia delante */}
     <g transform={`rotate(${r.lean} 0 ${hipY}) translate(0,${legDy + r.crouch * 4 - bob}) translate(0,-130) scale(${lk.upper}) translate(0,130)`}>
       {/* brazo de atrás */}
       {L(-66, -278 + breath * 0.5, r.la, 82, 78, -1, 26 * lk.limb, E_SKIN, (hx, hy) => hand(hx, hy))}
