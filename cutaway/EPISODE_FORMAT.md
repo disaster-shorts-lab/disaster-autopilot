@@ -356,16 +356,16 @@ se ignoran: los pone la cámara 3D (solo cuenta `x` o `move`).
 - **Cuenta atrás** arriba a la derecha con los segundos que quedan (rojo los 2 últimos).
 Los gráficos y escenarios NO siguen la referencia: escenarios 3D de dibujos y Earl 2D que habla (normas comunes de tamaño).
 
-### Qué ideas elige Luis para el humor (entrenamiento por tandas, 11-12-2026; se afina con cada tanda)
+### Qué ideas elige Luis para el humor (entrenamiento por tandas, 11-12-2026; 5.ª tanda: 7 de 10 aciertos)
 **Sí:** un gesto cotidiano muy americano y reconocible (propinas, Costco, darse de baja del gimnasio, «no ice», «Bless you», Apple Watch,
 Tesla, gender reveal); la tecnología o un objeto de casa que se rebela contra Earl; una reacción desproporcionada de la gente o de las
 instituciones (FBI, cura, secta, funeral); la consecuencia se ve y crece en cada frase hasta un final absurdo y físico (caja del tamaño de
 Kansas, dragón, su propio funeral). Cada vídeo con una mecánica de chiste distinta.
-**No:** meterse con un estado o un sitio; «la comida o la cosa se hace gigante» (gastado); juicios, podcasts, historia de EE. UU.; animales
+**No:** que alguien «se mude a su casa» (compañero, jefe); médicos y sanidad; meterse con un estado o un sitio; «la comida o la cosa se hace gigante» (gastado); juicios, podcasts, historia de EE. UU.; animales
 influencers; transformaciones sin sentido (pirámide, girar); segundas partes de ideas; lo amargo (facturas médicas).
 **Elegidas:** gender reveal → dos estados en llamas · propina <20 % → el camarero le persigue · «no ice» → el FBI · baja del gimnasio → un cura ·
 nevera inteligente → dieta · Tesla → solo va a Ohio · «Bless you» → secta · Apple Watch → su funeral · sushi de gasolinera → viaja en el tiempo ·
-Amazon → caja del tamaño de Kansas · camioneta → pide el divorcio · Carolina Reaper → dragón · Costco → canoa, 400 perritos y esposa ·
+Amazon → caja del tamaño de Kansas · timbre Ring que no deja entrar ni a Earl · «Accept All Cookies» → las cookies le aceptan a él · GPS → por un lago hasta Canadá · «expert» en LinkedIn → le llama la NASA · Alexa literal → le trae un caballo · alarma del coche → banda de vecinos de gira · un punto menos de crédito → el banco se lleva al perro y a la abuela · camioneta → pide el divorcio · Carolina Reaper → dragón · Costco → canoa, 400 perritos y esposa ·
 ensalada frita (comida «sana» en EE. UU.) · su casa le denuncia (en caricatura, sin violencia).
 
 ### Humor con Mayday Mike (Luis, 10-12-2026)
