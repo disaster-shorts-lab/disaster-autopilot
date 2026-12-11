@@ -12,7 +12,7 @@
  "hook": {
   "type": "ending_first"
  },
- "experiment": "Humor absurdo sin lógica: escalada a rey de los robots y final en tostadora; el dato real no salva a Earl",
+ "experiment": "Humor absurdo con 5 escenarios nuevos de la historia (garaje, caravana, Mall, Despacho Oval, cocina); final en tostadora",
  "protagonist": {
   "name": "Earl",
   "goal": "prove to a website that he is human"
@@ -61,7 +61,7 @@
    ],
    "visual": {
     "kind": "info",
-    "bg": "toon_living_captcha",
+    "bg": "toon_garage_captcha",
     "transition": "cut",
     "beats": [
      {
@@ -74,7 +74,7 @@
        "mood": "smug",
        "x": 0.36
       },
-      "bg": "toon_living_captcha",
+      "bg": "toon_garage_captcha",
       "insert": "tip"
      },
      {
@@ -90,7 +90,7 @@
        "x": 0.36,
        "prop": "crown"
       },
-      "bg": "toon_whitehouse_bots",
+      "bg": "toon_mall_bots",
       "shake": true
      }
     ]
@@ -105,7 +105,7 @@
    ],
    "visual": {
     "kind": "info",
-    "bg": "toon_living_captcha",
+    "bg": "toon_garage_captcha",
     "transition": "cut",
     "beats": [
      {
@@ -118,7 +118,7 @@
        "mood": "happy",
        "x": 0.36
       },
-      "bg": "toon_living_captcha"
+      "bg": "toon_garage_captcha"
      },
      {
       "on": "poles",
@@ -131,7 +131,7 @@
        "mood": "smug",
        "x": 0.36
       },
-      "bg": "toon_living_captcha",
+      "bg": "toon_garage_captcha",
       "insert": "tip"
      },
      {
@@ -145,7 +145,7 @@
        "mood": "shock",
        "x": 0.36
       },
-      "bg": "toon_living_captcha",
+      "bg": "toon_garage_captcha",
       "shake": true
      },
      {
@@ -159,7 +159,7 @@
        "mood": "scared",
        "x": 0.36
       },
-      "bg": "toon_living_captcha"
+      "bg": "toon_garage_captcha"
      }
     ]
    }
@@ -172,7 +172,7 @@
    ],
    "visual": {
     "kind": "info",
-    "bg": "toon_living_robot",
+    "bg": "toon_garage_robot",
     "transition": "cut",
     "beats": [
      {
@@ -185,7 +185,7 @@
        "mood": "angry",
        "x": 0.36
       },
-      "bg": "toon_living_robot"
+      "bg": "toon_garage_robot"
      },
      {
       "on": "robot",
@@ -199,7 +199,7 @@
        "mood": "shock",
        "x": 0.36
       },
-      "bg": "toon_living_robot",
+      "bg": "toon_garage_robot",
       "insert": "tip",
       "shake": true
      }
@@ -215,7 +215,7 @@
    ],
    "visual": {
     "kind": "info",
-    "bg": "toon_suburb_bots",
+    "bg": "toon_trailer_bots",
     "transition": "cut",
     "beats": [
      {
@@ -233,7 +233,7 @@
        ],
        "move_s": 2.0
       },
-      "bg": "toon_suburb_bots",
+      "bg": "toon_trailer_bots",
       "insert": "tip"
      },
      {
@@ -248,7 +248,7 @@
        "mood": "shock",
        "x": 0.36
       },
-      "bg": "toon_suburb_bots",
+      "bg": "toon_trailer_bots",
       "shake": true
      }
     ]
@@ -262,7 +262,7 @@
    ],
    "visual": {
     "kind": "info",
-    "bg": "toon_whitehouse_bots",
+    "bg": "toon_mall_bots",
     "transition": "cut",
     "beats": [
      {
@@ -277,7 +277,7 @@
        "x": 0.36,
        "prop": "crown"
       },
-      "bg": "toon_whitehouse_bots"
+      "bg": "toon_mall_bots"
      },
      {
       "on": "marched",
@@ -291,7 +291,7 @@
        "x": 0.36,
        "prop": "crown"
       },
-      "bg": "toon_whitehouse_bots",
+      "bg": "toon_mall_bots",
       "insert": "tip"
      }
     ]
@@ -306,7 +306,7 @@
    ],
    "visual": {
     "kind": "info",
-    "bg": "toon_whitehouse_ask",
+    "bg": "toon_oval_ask",
     "transition": "cut",
     "beats": [
      {
@@ -320,7 +320,7 @@
        "x": 0.36,
        "prop": "crown"
       },
-      "bg": "toon_whitehouse_ask"
+      "bg": "toon_oval_ask"
      },
      {
       "on": "click",
@@ -334,7 +334,7 @@
        "x": 0.36,
        "prop": "crown"
       },
-      "bg": "toon_whitehouse_ask",
+      "bg": "toon_oval_ask",
       "insert": "tip"
      },
      {
@@ -350,7 +350,7 @@
        "x": 0.36,
        "prop": "crown"
       },
-      "bg": "toon_whitehouse_ask",
+      "bg": "toon_oval_ask",
       "shake": true
      }
     ]
@@ -364,7 +364,7 @@
    ],
    "visual": {
     "kind": "info",
-    "bg": "toon_whitehouse_study",
+    "bg": "toon_oval_study",
     "transition": "cut",
     "beats": [
      {
@@ -378,7 +378,7 @@
        "x": 0.36,
        "prop": "crown"
       },
-      "bg": "toon_whitehouse_study"
+      "bg": "toon_oval_study"
      },
      {
       "on": "bots",
@@ -393,7 +393,7 @@
        "x": 0.36,
        "prop": "crown"
       },
-      "bg": "toon_whitehouse_study",
+      "bg": "toon_oval_study",
       "insert": "tip"
      },
      {
@@ -408,7 +408,7 @@
        "x": 0.36,
        "prop": "crown"
       },
-      "bg": "toon_whitehouse_study"
+      "bg": "toon_oval_study"
      }
     ]
    },
@@ -422,7 +422,7 @@
    ],
    "visual": {
     "kind": "info",
-    "bg": "toon_living_toast",
+    "bg": "toon_kitchen_toast",
     "transition": "cut",
     "beats": [
      {
@@ -435,7 +435,7 @@
        "mood": "shock",
        "x": 0.36
       },
-      "bg": "toon_living_toast",
+      "bg": "toon_kitchen_toast",
       "insert": "tip"
      },
      {
@@ -450,7 +450,7 @@
        "mood": "happy",
        "x": 0.36
       },
-      "bg": "toon_living_toast",
+      "bg": "toon_kitchen_toast",
       "insert": "tip"
      },
      {
@@ -464,7 +464,7 @@
        "mood": "smug",
        "x": 0.36
       },
-      "bg": "toon_living_toast",
+      "bg": "toon_kitchen_toast",
       "insert": "tip"
      }
     ]

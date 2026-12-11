@@ -297,6 +297,55 @@ def _variety_rules(ep: dict, errs: list[str]) -> None:
         errs.append("experiment: qué prueba este vídeo frente a los anteriores (8–140 caracteres), p. ej. «gancho ending_first + titular fijo en corte»")
 
 
+HUMOR_SETS_FROM = "2026-12-12"
+HUMOR_SETS_WINDOW = 3
+TOON_SITE_ALIAS = {"driveway": "suburb", "locked": "suburb", "cornroad": "corn", "liftoff": "launch"}
+
+
+def toon_sites(ep: dict) -> set[str]:
+    """Sitios 3D de dibujos que usa un episodio (toon_<sitio>[_<variante>] → <sitio>; variantes del mismo constructor cuentan igual)."""
+    out = set()
+    for sc in ep.get("scenes") or []:
+        v = sc.get("visual") or {}
+        for bg in [v.get("bg")] + [b.get("bg") for b in v.get("beats") or []]:
+            if isinstance(bg, str) and bg.startswith("toon_"):
+                site = bg[5:].split("_")[0]
+                out.add(TOON_SITE_ALIAS.get(site, site))
+    return out
+
+
+def _published_ids(root: Path) -> set[str]:
+    try:
+        return {e.get("id") for e in json.loads((root / "_produced.json").read_text()).get("episodes", []) if e.get("status") == "published"}
+    except (OSError, ValueError):
+        return set()
+
+
+def _humor_set_rules(ep: dict, errs: list[str]) -> None:
+    """Luis (12-12-2026): «siempre utilizas la Casa Blanca, la misma casa… no quiero eso». Un vídeo de humor no repite ningún sitio
+    de los 3 vídeos de humor anteriores: cada uno lleva escenarios hechos para su historia."""
+    eid = str(ep.get("episode_id", ""))
+    sites = toon_sites(ep)
+    root = Path(__file__).resolve().parents[2] / "episodes"
+    if eid[:10] < HUMOR_SETS_FROM or not sites or eid in _published_ids(root):   # lo ya publicado es historia
+        return
+    seen = 0
+    for f in sorted(root.glob("20*.json"), reverse=True):
+        if f.stem >= eid or _case_key(f.stem) == _case_key(eid):
+            continue
+        try:
+            prev = toon_sites(json.loads(f.read_text()))
+        except ValueError:
+            continue
+        if not prev:
+            continue
+        for site in sorted(sites & prev):
+            errs.append(f"escenarios: '{site}' ya salió en {f.stem}; cada vídeo de humor lleva escenarios nuevos de su historia (Luis, 12-12-2026)")
+        seen += 1
+        if seen == HUMOR_SETS_WINDOW:
+            break
+
+
 HOOK_HEADER_FROM = "2026-12-06"
 HOOK_HEADER_MAX = 24
 
@@ -807,6 +856,7 @@ def validate(ep: dict) -> list[str]:
     _viral_rules(ep, errs)
     _hook_header_rules(ep, errs)
     _variety_rules(ep, errs)
+    _humor_set_rules(ep, errs)
     _toon_rules(ep, errs)
     _humor_rules(ep, errs)
     for i, sc in enumerate(ep["scenes"]):   # voz que actúa (acting.py)

@@ -145,3 +145,19 @@ def test_humor_voice_breathes_between_sentences():
         if end == "?":
             assert pl[k] >= 0.35
     assert acting.needed(ep)
+
+
+def test_humor_videos_do_not_reuse_sets_from_the_last_three():
+    """Luis 12-12-2026: «siempre utilizas la Casa Blanca, la misma casa… no quiero eso». Un vídeo de humor nuevo no repite ningún
+    sitio 3D de los 3 vídeos de humor anteriores (las variantes del mismo sitio cuentan igual)."""
+    import json
+    from pathlib import Path
+    from cutaway.engine import validate
+    ep = json.loads(Path("episodes/2026-12-12-captcha-robot-king-01-en.json").read_text())
+    assert not [e for e in validate.validate(ep) if e.startswith("escenarios:")]
+    bad = json.loads(json.dumps(ep)); bad["episode_id"] = "2026-12-13-zz-test-01-en"
+    bad["scenes"][0]["visual"]["beats"][0]["bg"] = "toon_whitehouse_tip"   # la Casa Blanca otra vez
+    bad["scenes"][1]["visual"]["beats"][0]["bg"] = "toon_garage"            # y el garaje del vídeo anterior
+    errs = [e for e in validate.validate(bad) if e.startswith("escenarios:")]
+    assert any("'whitehouse'" in e for e in errs) and any("'garage'" in e for e in errs)
+    assert validate.toon_sites({"scenes": [{"visual": {"bg": "toon_driveway", "beats": [{"bg": "toon_suburb_bow"}]}}]}) == {"suburb"}

@@ -100,6 +100,18 @@ const BG: Record<string, [string, string]> = {
   toon_whitehouse_ask: ["#7ec4f0", "#d7efff"],
   toon_whitehouse_study: ["#7ec4f0", "#d7efff"],
   toon_living_toast: ["#7ec4f0", "#d7efff"],
+  toon_garage: ["#7ec4f0", "#d7efff"],
+  toon_garage_captcha: ["#7ec4f0", "#d7efff"],
+  toon_garage_robot: ["#7ec4f0", "#d7efff"],
+  toon_trailer: ["#7ec4f0", "#d7efff"],
+  toon_trailer_bots: ["#7ec4f0", "#d7efff"],
+  toon_mall: ["#7ec4f0", "#d7efff"],
+  toon_mall_bots: ["#7ec4f0", "#d7efff"],
+  toon_oval: ["#7ec4f0", "#d7efff"],
+  toon_oval_ask: ["#7ec4f0", "#d7efff"],
+  toon_oval_study: ["#7ec4f0", "#d7efff"],
+  toon_kitchen: ["#7ec4f0", "#d7efff"],
+  toon_kitchen_toast: ["#7ec4f0", "#d7efff"],
 };
 
 const Background: React.FC<{ bg: string; ground: boolean; t: number; uid: string }> = ({ bg, ground, t, uid }) => {

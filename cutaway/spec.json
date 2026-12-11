@@ -456,7 +456,19 @@
     "toon_whitehouse_bots",
     "toon_whitehouse_ask",
     "toon_whitehouse_study",
-    "toon_living_toast"
+    "toon_living_toast",
+    "toon_garage",
+    "toon_garage_captcha",
+    "toon_garage_robot",
+    "toon_trailer",
+    "toon_trailer_bots",
+    "toon_mall",
+    "toon_mall_bots",
+    "toon_oval",
+    "toon_oval_ask",
+    "toon_oval_study",
+    "toon_kitchen",
+    "toon_kitchen_toast"
   ],
   "info_tones": [
     "white",

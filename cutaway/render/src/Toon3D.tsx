@@ -222,12 +222,17 @@ const CAMS: Record<string, CamDef> = {
   toon_highway: { pos: [0, 2.8, 10], look: [2.6, 2.0, -8], fov: 42, stand: 1.0, orbit: 1.2, walk: [-8, 1.3], shots: [[0, 0, 0], [-2.6, -0.8, 0], [1.0, 0.3, 0.3], [-1.4, -0.4, -0.5]] },
   toon_forest: { pos: [0, 3.0, 11], look: [0, 2.2, -3], fov: 42, stand: 1.0 },
   toon_coffee: { pos: [0, 2.6, 8.5], look: [0, 1.7, -1.5], fov: 44, stand: 0.6, orbit: 0.9 },
+  toon_garage: { pos: [0, 2.6, 8.5], look: [0, 1.6, -1.5], fov: 44, stand: 0.6, orbit: 0.9 },
+  toon_trailer: { pos: [0, 3.0, 11], look: [0, 2.0, -1], fov: 42, stand: 1.1 },
+  toon_mall: { pos: [0, 3.2, 11], look: [0, 3.0, -20], fov: 44, stand: 0.0 },
+  toon_oval: { pos: [0, 2.6, 8.5], look: [0, 1.7, -1.5], fov: 44, stand: 0.6, orbit: 0.9 },
+  toon_kitchen: { pos: [0, 2.6, 8.5], look: [0, 1.6, -1.5], fov: 44, stand: 0.6, orbit: 0.9 },
 };
 /** Dirección del sol de cada escenario (la misma que su k.light): el personaje 2D se sombrea y proyecta sombra igual que el 3D. */
 const SUN: Record<string, [number, number, number]> = {
   toon_suburb: [6, 10, 6], toon_river: [-6, 9, 5], toon_nursery: [3, 9, 7], toon_corn: [-5, 10, 6], toon_airport: [6, 10, 6],
   toon_driveway: [6, 10, 6], toon_locked: [6, 10, 6], toon_cornroad: [-5, 10, 6],
-  toon_whitehouse: [6, 10, 6], toon_launch: [-6, 8, 6], toon_liftoff: [-6, 8, 6], toon_living: [4, 9, 6], toon_highway: [6, 10, 6], toon_forest: [4, 10, 4], toon_coffee: [3, 9, 7],
+  toon_whitehouse: [6, 10, 6], toon_launch: [-6, 8, 6], toon_liftoff: [-6, 8, 6], toon_living: [4, 9, 6], toon_highway: [6, 10, 6], toon_forest: [4, 10, 4], toon_coffee: [3, 9, 7], toon_garage: [4, 9, 6], toon_trailer: [6, 10, 6], toon_mall: [6, 10, 6], toon_oval: [3, 9, 7], toon_kitchen: [4, 9, 6],
 };
 export const sunOf = (name: string) => SUN[toonBase(name)] ?? SUN.toon_suburb;
 export const PERSON_M = 1.8, MAX_PERSON_FRAC = 0.25;   // = world_rules.py: persona de 1,8 m y nunca más de 1/4 del alto de pantalla
@@ -296,8 +301,8 @@ export function personOnSet(name: string, t: number, fx: number, frac?: number, 
 }
 
 /** Cielo de cada escenario abajo (= ComedySets): la niebla de distancia es de ese color, así el horizonte se funde con el cielo. */
-const HORIZON: Record<string, number> = { toon_river: 0xe8d2a8, toon_launch: 0xffd49a, toon_liftoff: 0xffd49a };
-const INDOOR = new Set(["toon_nursery", "toon_living", "toon_coffee"]);
+const HORIZON: Record<string, number> = { toon_mall: 0xdfe9f2, toon_river: 0xe8d2a8, toon_launch: 0xffd49a, toon_liftoff: 0xffd49a };
+const INDOOR = new Set(["toon_nursery", "toon_living", "toon_coffee", "toon_garage", "toon_oval", "toon_kitchen"]);
 const NO_HILLS = new Set(["toon_launch", "toon_liftoff"]);
 
 /** Colinas lejanas en dos capas (el horizonte deja de ser una raya verde contra el cielo). */
@@ -962,8 +967,8 @@ function botDesk(k: Kit) {
   if (BOT === "toast") toasterEarl(k, d);
 }
 /** Earl convertido en tostadora (final): tostadora cromada de 30 cm con su gorra USA, su mullet, su barba y su cara; suelta tostadas. */
-function toasterEarl(k: Kit, desk: THREE.Group) {
-  const g = k.group(0.38, 0.765, 0.05, desk); g.rotation.y = -0.15;
+function toasterEarl(k: Kit, parent: THREE.Object3D, x = 0.38, y = 0.765, z = 0.05) {
+  const g = k.group(x, y, z, parent); g.rotation.y = -0.15;
   k.box(0.3, 0.19, 0.18, 0xc8ccd2, 0, 0.095, 0, 0.05, g); k.box(0.31, 0.02, 0.19, 0x3a3e46, 0, 0.005, 0, 0.01, g);
   [-0.05, 0.05].forEach((z) => k.box(0.2, 0.01, 0.03, 0x1d1d22, 0, 0.19, z, 0.005, g));                       // ranuras
   k.box(0.02, 0.05, 0.03, 0x1d1d22, 0.16, 0.13, 0, 0.005, g);                                                    // palanca
@@ -1027,13 +1032,168 @@ function coffee(): Built {
   return camera(k, "toon_coffee");
 }
 
+
+// ------------------------------------------------------------------ escenarios hechos para el vídeo del CAPTCHA (Luis, 12-12-2026: «no quiero que siempre
+// metas la Casa Blanca, la misma casa…»): cada vídeo de humor lleva sitios de su historia; validate._humor_set_rules bloquea repetir.
+/** Pared de fondo y laterales de un interior (14 m × 10 m), con textura opcional. */
+function room(k: Kit, wall: number, side: number, tex?: THREE.Texture) {
+  const w = k.box(14, 10, 0.3, wall, 0, 5, -3.2, 0.05); if (tex) w.material = new THREE.MeshToonMaterial({ map: tex, gradientMap: grad() });
+  [-5.5, 5.5].forEach((x) => k.box(0.3, 10, 8, side, x, 5, 0.8, 0.05));
+}
+function canvasTex(size: number, draw: (c: CanvasRenderingContext2D) => void, rx: number, ry: number) {
+  const cv = document.createElement("canvas"); cv.width = cv.height = size; draw(cv.getContext("2d")!);
+  const t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+/** Garaje de Earl: suelo de hormigón con mancha de aceite, panel de herramientas, puerta basculante, nevera de cervezas, neumáticos,
+ *  bombilla colgando y la mesa con el ordenador viejo (CAPTCHA). En «robot», aspiradoras dando vueltas detrás de Earl. */
+function garage(): Built {
+  const k = new Kit(); k.light(0xfff0d0, 0xe8e0d0, 0x6a6a6a, 4, 9, 6, 1.6);
+  flat(k, 0x9a9a96, 40, 30, 0, 0, -6); const oil = flat(k, 0x5a5a5a, 1.4, 0.9, -2.2, 0.005, -0.6); oil.scale.set(1, 1, 1);
+  room(k, 0xd8d2c4, 0xc8c2b4, canvasTex(128, (c) => { c.fillStyle = "#d8d2c4"; c.fillRect(0, 0, 128, 128); c.fillStyle = "#c8c0b0"; for (let r = 0; r < 4; r++) c.fillRect(0, r * 32 + 30, 128, 2); for (let r = 0; r < 4; r++) c.fillRect((r % 2) * 32 + 62, r * 32, 2, 32); }, 7, 5));
+  // panel de herramientas
+  const pb = k.group(-2.6, 2.1, -3.02); k.box(2.6, 1.3, 0.05, 0xb08a5a, 0, 0, 0, 0.02, pb);
+  for (let i = 0; i < 6; i++) for (let j = 0; j < 3; j++) k.ball(0.015, 0x5a3a1a, -1.1 + i * 0.44, -0.45 + j * 0.45, 0.03, pb);
+  k.box(0.06, 0.5, 0.03, 0x8a8e96, -0.9, 0.1, 0.05, 0.01, pb); k.box(0.18, 0.08, 0.04, 0x8a8e96, -0.9, 0.36, 0.05, 0.01, pb);   // llave
+  k.box(0.05, 0.45, 0.04, 0x8a5a32, -0.4, 0.0, 0.05, 0.01, pb); k.box(0.22, 0.1, 0.06, 0x5a5e66, -0.4, 0.24, 0.05, 0.02, pb);  // martillo
+  k.box(0.6, 0.16, 0.02, 0xc8ccd2, 0.3, 0.2, 0.05, 0.01, pb); k.box(0.16, 0.14, 0.04, 0xd6262e, 0.02, 0.2, 0.05, 0.03, pb);    // serrucho
+  k.box(0.08, 0.32, 0.04, 0xf2c84a, 0.85, -0.2, 0.05, 0.02, pb); k.box(0.03, 0.2, 0.03, 0x8a8e96, 0.85, 0.06, 0.05, 0.01, pb); // destornillador
+  // puerta basculante con paneles
+  const gd = k.group(3.4, 0, -3.02); k.box(3.4, 2.5, 0.06, 0xeeeeea, 0, 1.25, 0, 0.03, gd); for (let y = 0.5; y < 2.5; y += 0.5) k.box(3.4, 0.03, 0.08, 0xc8c8c4, 0, y, 0, 0.01, gd);
+  k.box(3.6, 0.12, 0.1, 0x8a8e96, 0, 2.56, 0, 0.02, gd);
+  // nevera de cervezas, bandera, neumáticos y bombilla
+  const fr = k.solid(k.group(-4.4, 0, -2.5), "fridge"); k.box(0.62, 0.86, 0.6, 0xf4f4f4, 0, 0.43, 0, 0.06, fr); k.box(0.04, 0.3, 0.04, 0x8a8e96, 0.22, 0.6, 0.31, 0.01, fr);
+  label(k, ["BEER"], 0.4, 0.16, "#d6262e", "#ffffff", -4.4, 0.7, -2.19);
+  label(k, ["★ ★ ★", "U S A"], 1.0, 0.58, "#2a3f8a", "#ffffff", -4.4, 1.55, -3.02);   // por debajo de la franja del titular
+  [0.14, 0.38, 0.62].forEach((y) => { const tr = k.mesh(new THREE.TorusGeometry(0.3, 0.13, 12, 24), 0x2a2a2e, 4.7, y, -2.4, 0.03); tr.rotation.x = Math.PI / 2; });
+  const bulb = k.group(0.6, 3.6, -1.6); bulb.userData.air = true; k.cyl(0.008, 0.008, 1.2, 0x1d1d22, 0, 0.6, 0, bulb, 4); k.ball(0.07, 0xfff2b0, 0, -0.04, 0, bulb).material = T(0xfff2b0, 0.9);
+  k.ups.push((t) => { bulb.rotation.z = 0.05 * Math.sin(t * 1.3); });
+  botDesk(k);
+  if (BOT === "robot") { const vs = [0, 1, 2, 3].map((i) => k.vacuum(-1.2, 0.0, i)); k.ups.push((t) => vs.forEach((v, i) => { const a = t * 0.9 + (i * Math.PI) / 2; v.position.set(-1.2 + 0.6 * Math.cos(a), 0, -0.25 + 0.35 * Math.sin(a)); v.rotation.y = -a; })); }
+  return camera(k, "toon_garage");
+}
+/** Parque de caravanas: la caravana de Earl (14 × 4,2 m) con toldo, escalones y antena parabólica, gravilla, flamencos rosas,
+ *  tendedero, barbacoa y la fila de aspiradoras que le ha seguido hasta casa. */
+function trailer(): Built {
+  const k = new Kit(); k.light(); k.ground(0x9cc46a);
+  flat(k, 0xcbbfa8, 30, 9, 0, 0.006, -2.5);   // gravilla
+  for (let i = 0; i < 40; i++) k.box(0.08, 0.04, 0.07, 0x9a9488, -12 + 24 * rnd(i + 70), 0.02, -6.5 + 8 * rnd(i + 90), 0.01);
+  k.zone(1, () => {
+    const tr = k.solid(k.group(-1.5, 0, -8.0), "building");
+    k.box(14, 0.5, 4.0, 0x6a6a66, 0, 0.25, 0, 0.03, tr);                           // faldón
+    k.box(14, 2.6, 4.2, 0xf0ead8, 0, 1.8, 0, 0.1, tr); k.box(14.05, 0.35, 4.25, 0x4a8ac8, 0, 1.4, 0, 0.03, tr);   // carrocería y franja
+    k.box(14.2, 0.14, 4.4, 0xc8c2b0, 0, 3.15, 0, 0.04, tr);
+    [-5, -2.2, 3.4, 5.6].forEach((x) => { k.box(1.0, 0.8, 0.06, 0x9fd8ff, x, 2.1, 2.12, 0.03, tr); k.box(1.2, 0.08, 0.5, 0x2f7a3a, x, 2.62, 2.3, 0.02, tr).rotation.x = 0.3; });
+    k.box(0.9, 2.0, 0.06, 0xb87a4a, 0.6, 1.5, 2.12, 0.03, tr); k.ball(0.04, 0xf2c84a, 0.9, 1.5, 2.17, tr);
+    [0, 1, 2].forEach((i) => k.box(1.2, 0.17 * (i + 1), 0.35, 0x9a744a, 0.6, 0.085 * (i + 1), 2.8 - i * 0.35, 0.02, tr));   // escalones de madera
+    const dish = k.group(-4.5, 3.22, 0.6, tr); k.cyl(0.04, 0.04, 0.5, 0x8a8e96, 0, 0.25, 0, dish, 8);
+    const d = k.mesh(new THREE.SphereGeometry(0.45, 18, 8, 0, Math.PI * 2, 0, 0.9), 0xe8e8e8, 0, 0.6, 0.1, 0.02, dish); d.rotation.x = 1.2;
+    k.box(4.6, 0.06, 2.0, 0x2f7a3a, -3.6, 2.85, 3.0, 0.02, tr).rotation.x = -0.12;     // toldo
+    [-5.8, -1.4].forEach((x) => k.cyl(0.03, 0.03, 2.8, 0x8a8e96, x, 1.4, 3.9, tr, 8));
+  });
+  // flamencos rosas de plástico
+  [[2.6, -1.6, 0.3], [3.2, -1.9, -0.4]].forEach(([x, z, r]) => { const f = k.group(x, 0, z); f.rotation.y = r;
+    [-0.04, 0.04].forEach((lx) => k.cyl(0.008, 0.008, 0.55, 0x2a2a2e, lx, 0.275, 0, f, 4));
+    k.ball(0.14, 0xff7ab4, 0, 0.65, 0, f).scale.set(1.4, 0.9, 0.8); const n = k.cyl(0.025, 0.025, 0.35, 0xff7ab4, 0.16, 0.85, 0, f, 8); n.rotation.z = -0.3;
+    k.ball(0.06, 0xff7ab4, 0.22, 1.03, 0, f); k.mesh(new THREE.ConeGeometry(0.025, 0.08, 8), 0x1d1d22, 0.29, 1.01, 0, 0.01, f).rotation.z = -Math.PI / 2; });
+  // tendedero con ropa que ondea
+  [6.6, 10.0].forEach((x) => k.solid(k.cyl(0.04, 0.05, 1.9, 0x8a8e96, x, 0.95, -2.6, undefined, 8), "pole"));
+  const wire = k.cyl(0.006, 0.006, 3.4, 0xffffff, 8.3, 1.85, -2.6, undefined, 4); wire.rotation.z = Math.PI / 2; wire.userData.air = true;
+  const cl = [[7.1, 0xd6262e], [7.9, 0xffffff], [8.7, 0x2a6ad6], [9.4, 0xf2c84a]].map(([x, c]) => { const g = k.group(x, 1.85, -2.6); g.userData.air = true; k.box(0.5, 0.55, 0.02, c, 0, -0.3, 0, 0.02, g); return g; });
+  k.ups.push((t) => cl.forEach((g, i) => { g.rotation.x = 0.18 * Math.sin(t * 2.2 + i); }));
+  // barbacoa de bola
+  const gr = k.group(-4.6, 0, -2.2); [0, 2.1, 4.2].forEach((a) => { const l = k.cyl(0.015, 0.015, 0.7, 0x2a2a2e, 0.17 * Math.cos(a), 0.34, 0.17 * Math.sin(a), gr, 6); l.rotation.set(0.25 * Math.sin(a), 0, -0.25 * Math.cos(a)); });
+  k.mesh(new THREE.SphereGeometry(0.3, 18, 10, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), 0x1d1d22, 0, 0.92, 0, 0.03, gr); k.mesh(new THREE.SphereGeometry(0.3, 18, 10, 0, Math.PI * 2, 0, Math.PI / 2), 0x1d1d22, 0, 0.94, 0, 0.03, gr);
+  k.smoke(-4.6, 1.3, -2.2, 0xb8b8b8, 2);
+  [[-11.5, -11, 1.6], [8, -11, 1.8], [12, -6, 1.5], [-12, -3.6, 1.4]].forEach(([x, z, s], i) => k.tree(x, z, s, [0x4caf50, 0x43a047, 0x5cbf5a][i % 3], i));
+  [[-9.6, -1.6], [11.2, -1.4]].forEach(([x, z], i) => k.bush(x, z, 1.0, 0x3f9a44, i));
+  if (BOT === "bots") {   // fila de aspiradoras que le ha seguido hasta la caravana (detrás de él)
+    const vs = [...Array(9)].map((_, i) => ({ v: k.vacuum(0.2 + i * 0.45, 0.6, i), x: 0.2 + i * 0.45 }));
+    k.ups.push((t) => vs.forEach(({ v, x }, i) => { v.position.x = x + 0.12 * Math.sin(t * 3); v.rotation.y = -Math.PI / 2 + 0.15 * Math.sin(t * 5 + i); }));
+    const eye = k.group(0.2, 0.2, 0.6); eye.rotation.y = -Math.PI / 2 + 0.5; eye.userData.air = true; k.focus = eye;
+    k.ups.push((t) => { eye.position.x = 0.2 + 0.12 * Math.sin(t * 3); });
+  }
+  return camera(k, "toon_trailer");
+}
+/** National Mall: estanque reflectante, paseos de grava, olmos en fila, farolas, bancos y el obelisco de Washington (169 m) al fondo.
+ *  En «army», dos columnas de aspiradoras marchan por el paseo hacia el obelisco. */
+function mall(): Built {
+  const k = new Kit(); k.light(); k.ground(0x74c456);
+  const water = flat(k, 0x7cc4ea, 9, 300, 0, 0.03, -156); void water;
+  [-4.7, 4.7].forEach((x) => k.box(0.4, 0.3, 300, 0xe8e2d4, x, 0.15, -156, 0.04));   // bordillo de piedra del estanque
+  [-8.5, 8.5].forEach((x) => flat(k, 0xe4dcc4, 5, 300, x, 0.012, -150));
+  for (let z = -8; z > -200; z -= 11) [-12.5, 12.5].forEach((x, j) => k.tree(x, z, 2.4, [0x3f8a3a, 0x4a9a44][j], Math.round(-z) + j));
+  for (let z = -3; z > -120; z -= 14) [-6.3, 6.3].forEach((x) => { const l = k.solid(k.group(x, 0, z), "pole"); k.cyl(0.06, 0.08, 3.6, 0x1d1d22, 0, 1.8, 0, l, 8); k.ball(0.18, 0xfff6d8, 0, 3.75, 0, l); });
+  [[-10.6, -2.5], [10.6, -2.5]].forEach(([x, z]) => { const b = k.solid(k.group(x, 0, z), "bench"); k.box(1.6, 0.08, 0.45, 0x7a5634, 0, 0.45, 0, 0.02, b); k.box(1.6, 0.4, 0.06, 0x7a5634, 0, 0.72, -0.2, 0.02, b); [-0.7, 0.7].forEach((lx) => k.box(0.06, 0.45, 0.4, 0x1d1d22, lx, 0.22, 0, 0.01, b)); });
+  // obelisco a tamaño real al fondo del estanque
+  const ob = k.group(0, 0, -330); k.mesh(new THREE.CylinderGeometry(7.4, 11.9, 152, 4), 0xf2eee2, 0, 76, 0, 0.08, ob).rotation.y = Math.PI / 4;
+  k.mesh(new THREE.ConeGeometry(7.4, 17, 4), 0xf2eee2, 0, 160.5, 0, 0.08, ob).rotation.y = Math.PI / 4;
+  for (let i = 0; i < 16; i++) { const a = (i / 16) * Math.PI * 2; k.cyl(0.25, 0.25, 15, 0xb8bcc4, 30 * Math.cos(a), 7.5, -330 + 30 * Math.sin(a)); }
+  if (BOT === "army") {   // dos columnas de aspiradoras por el paseo derecho, hacia el obelisco
+    const all: THREE.Group[] = []; for (let r = 0; r < 18; r++) [7.6, 8.4, 9.2].forEach((x, j) => all.push(k.vacuum(x, -0.9 - r * 0.7, r * 3 + j)));
+    const z0 = all.map((v) => v.position.z); k.ups.push((t) => all.forEach((v, i) => { v.position.z = z0[i] - 0.12 * Math.abs(Math.sin(t * 2.4)); v.rotation.y = Math.PI + 0.1 * Math.sin(t * 6 + i); }));
+    const eye = k.group(8.4, 0.25, -0.75); eye.rotation.y = 0.12; eye.userData.air = true; k.focus = eye;
+  }
+  return camera(k, "toon_mall");
+}
+/** Despacho Oval: alfombra ovalada con el sello, ventanales con cortinas doradas, escritorio de madera con el monitor (CAPTCHA o
+ *  estudio), sillón, banderas, chimenea con un cuadro de paisaje y busto. Sin el Presidente en pantalla. */
+function oval(): Built {
+  const k = new Kit(); k.light(0xfff2d8, 0xf2e8d0, 0x8a7a5a, 3, 9, 7, 1.6);
+  flat(k, 0xffffff, 40, 30, 0, 0, -6).material = tiles("planks", "#8a6a44", "#7a5a38", 12);
+  room(k, 0xf4ecd2, 0xece2c4);
+  for (let x = -6.6; x < 7; x += 1.1) k.box(0.12, 4.2, 0.04, 0xe6dcbc, x, 2.4, -3.04, 0.01);   // pilastras
+  k.box(14, 0.2, 0.36, 0xd8ccaa, 0, 4.6, -3.0, 0.03);
+  const rug = new THREE.Mesh(new THREE.CircleGeometry(1, 48), T(0x2a3f6a)); rug.rotation.x = -Math.PI / 2; rug.scale.set(4.4, 2.8, 1); rug.position.set(0.2, 0.01, -0.4); rug.userData.plane = true; rug.receiveShadow = true; k.s.add(rug);
+  const ring = new THREE.Mesh(new THREE.RingGeometry(0.86, 0.9, 48), T(0xf2c84a)); ring.rotation.x = -Math.PI / 2; ring.scale.set(4.4, 2.8, 1); ring.position.set(0.2, 0.012, -0.4); ring.userData.plane = true; k.s.add(ring);
+  const seal = label(k, ["★"], 1.2, 1.2, "#2a3f6a", "#f2c84a", 0.2, 0.014, -0.4); seal.rotation.x = -Math.PI / 2;
+  [-0.4, 1.2, 2.8].forEach((x) => { k.box(1.1, 2.4, 0.06, 0xbfe2f8, x, 2.1, -3.02, 0.03); k.box(1.2, 0.06, 0.08, 0xffffff, x, 2.1, -3.0, 0.01); k.box(0.06, 2.4, 0.08, 0xffffff, x, 2.1, -3.0, 0.01); });
+  [-1.15, 3.55].forEach((x) => k.box(0.5, 3.2, 0.12, 0xd8a838, x, 2.1, -2.95, 0.06));   // cortinas doradas
+  // chimenea con cuadro y busto
+  const fp = k.solid(k.group(-3.8, 0, -2.85), "fireplace"); k.box(1.8, 1.3, 0.5, 0xf2eee2, 0, 0.65, 0, 0.04, fp); k.box(0.9, 0.7, 0.1, 0x2a1a12, 0, 0.45, 0.22, 0.03, fp); k.box(2.0, 0.08, 0.6, 0xe8e2d0, 0, 1.34, 0, 0.02, fp);
+  k.box(1.4, 1.0, 0.06, 0xc8a24a, -3.8, 2.3, -3.02, 0.03); label(k, [""], 1.25, 0.85, "#8ac0e0", "#000", -3.8, 2.3, -2.98);
+  k.ball(0.22, 0x3f8a3a, -3.8, 2.24, -2.96).scale.set(2.4, 0.5, 0.1);   // paisaje: colina
+  const bu = k.group(-4.4, 1.38, -2.8); k.box(0.2, 0.08, 0.2, 0xe8e2d0, 0, 0.04, 0, 0.02, bu); k.ball(0.11, 0xd8d2c0, 0, 0.18, 0, bu);   // busto genérico
+  // escritorio, sillón y banderas
+  const dk = k.solid(k.group(1.2, 0, -1.7), "desk"); k.box(2.2, 0.78, 1.05, 0x6a3a1e, 0, 0.39, 0, 0.05, dk); k.box(2.3, 0.05, 1.12, 0x5a2e16, 0, 0.8, 0, 0.02, dk);
+  k.box(0.6, 0.4, 0.04, 0x8a5a32, 0, 0.4, 0.53, 0.02, dk); label(k, ["★"], 0.3, 0.3, "#5a2e16", "#f2c84a", 1.2, 0.42, -1.14);
+  const ch = k.solid(k.group(1.2, 0, -2.55), "chair"); k.box(0.7, 0.5, 0.6, 0x2a2a2e, 0, 0.25, 0, 0.08, ch); k.box(0.7, 0.9, 0.18, 0x2a2a2e, 0, 0.95, -0.22, 0.08, ch);
+  const mon = k.group(1.0, 0.825, -1.85); mon.rotation.y = -0.25; k.box(0.24, 0.02, 0.16, 0x2a2c32, 0, 0.01, 0, 0.01, mon); k.box(0.05, 0.3, 0.05, 0x2a2c32, 0, 0.17, 0, 0.01, mon);
+  const scr = k.group(0, 0.46, 0.03, mon); k.box(0.66, 0.46, 0.04, 0x1d1d22, 0, 0, 0, 0.02, scr);
+  const cs = captchaScreen(k, 0.6, 0.4, BOT === "study" ? "study" : "ask"); cs.position.z = 0.025; scr.add(cs); k.focus = cs;
+  k.flag(-0.9, -2.6, 2.3); k.flag(3.0, -2.6, 2.3);
+  k.box(0.5, 0.06, 0.3, 0x1d1d22, 1.7, 0.855, -1.6, 0.02); k.cyl(0.05, 0.05, 0.12, 0xffffff, 0.6, 0.885, -1.5, undefined, 12);   // carpeta y taza
+  return camera(k, "toon_oval");
+}
+/** Cocina: azulejos blancos, armarios arriba y abajo, encimera con fregadero, fogón con olla, cafetera, frutero, nevera alta,
+ *  ventana con cortinas y, en la encimera, la tostadora-Earl (final). */
+function kitchen(): Built {
+  const k = new Kit(); k.light(0xfff2dc, 0xf0e8d8, 0x8a7a6a, 4, 9, 6, 1.7);
+  flat(k, 0xffffff, 40, 30, 0, 0, -6).material = tiles("check", "#e8e2d6", "#c84a3a", 16);
+  room(k, 0xffffff, 0xf2e2b8, canvasTex(64, (c) => { c.fillStyle = "#f6f6f2"; c.fillRect(0, 0, 64, 64); c.strokeStyle = "#c8ccd2"; c.lineWidth = 2; for (let r = 0; r < 4; r++) { c.strokeRect(((r % 2) * 16) - 16, r * 16, 32, 16); c.strokeRect(((r % 2) * 16) + 16, r * 16, 32, 16); } }, 28, 20));
+  const ct = k.solid(k.group(0, 0, -2.7), "counter"); k.box(7.4, 0.88, 0.65, 0x5a8ab8, -0.3, 0.44, 0, 0.04, ct); k.box(7.5, 0.05, 0.7, 0xece6d8, -0.3, 0.905, 0.02, 0.02, ct);
+  for (let x = -3.6; x < 3.4; x += 0.6) { k.box(0.56, 0.7, 0.02, 0x6a9ac8, x + 0.3, 0.45, 0.33, 0.02, ct); k.box(0.12, 0.03, 0.03, 0xd8dce2, x + 0.3, 0.68, 0.35, 0.01, ct); }
+  for (let x = -3.6; x < 3.4; x += 0.9) { const u = k.box(0.86, 0.8, 0.36, 0x5a8ab8, x + 0.45, 2.3, -2.98, 0.03); void u; k.box(0.12, 0.03, 0.03, 0xd8dce2, x + 0.45, 2.0, -2.79, 0.01); }
+  const sk = k.group(-1.8, 0.93, -2.7); k.box(0.8, 0.04, 0.45, 0xb8bcc4, 0, 0, 0, 0.02, sk); const tap = k.cyl(0.02, 0.02, 0.3, 0xc8ccd2, 0, 0.15, -0.2, sk, 8); void tap; k.box(0.02, 0.02, 0.18, 0xc8ccd2, 0, 0.29, -0.12, 0.005, sk);
+  k.box(1.1, 0.8, 0.06, 0xbfe2f8, -1.8, 1.65, -3.02, 0.03); [-2.45, -1.15].forEach((x) => k.box(0.28, 0.9, 0.06, 0xf2c84a, x, 1.65, -2.98, 0.04));
+  const st = k.group(1.9, 0.93, -2.7); k.box(0.7, 0.03, 0.55, 0x1d1d22, 0, 0, 0, 0.01, st); [[-0.17, -0.12], [0.17, 0.12]].forEach(([x, z]) => k.cyl(0.1, 0.1, 0.01, 0x5a5e66, x, 0.02, z, st, 16));
+  k.cyl(0.14, 0.13, 0.2, 0xd6262e, -0.17, 0.13, -0.12, st, 18); k.smoke(1.73, 1.2, -2.82, 0xeeeeee, 1);
+  const cm = k.group(-0.6, 0.93, -2.75); k.box(0.24, 0.34, 0.24, 0x2a2a2e, 0, 0.17, 0, 0.04, cm); k.cyl(0.07, 0.07, 0.12, 0xcfefff, 0, 0.07, 0.07, cm, 12);
+  const fb = k.group(-2.9, 0.93, -2.65); k.cyl(0.2, 0.12, 0.1, 0xf2e2b8, 0, 0.05, 0, fb, 18); [[0, 0xd6262e], [0.09, 0xf2c84a], [-0.09, 0x6ac83a]].forEach(([x, c]) => k.ball(0.06, c, x, 0.14, 0, fb));
+  label(k, ["ROBO", "O'S"], 0.2, 0.28, "#f2c84a", "#d6262e", 2.9, 1.07, -2.75);
+  const fr = k.solid(k.group(-4.6, 0, -2.6), "fridge"); k.box(0.9, 1.9, 0.75, 0xeef2f4, 0, 0.95, 0, 0.08, fr); k.box(0.92, 0.03, 0.77, 0xc8ccd2, 0, 1.3, 0, 0.01, fr); k.box(0.04, 0.4, 0.04, 0x8a8e96, 0.36, 1.0, 0.39, 0.01, fr);
+  if (BOT === "toast") toasterEarl(k, ct, 0.6, 0.93, 0.15); else k.box(0.3, 0.19, 0.18, 0xc8ccd2, 0.6, 1.025, -2.55, 0.05);
+  return camera(k, "toon_kitchen");
+}
+
 const SETS: Record<string, () => Built> = { toon_suburb: () => suburb(), toon_driveway: () => suburb("driveway"), toon_locked: () => suburb("locked"), toon_cornroad: () => corn(true), toon_river: river, toon_nursery: nursery, toon_corn: () => corn(), toon_airport: airport,
   toon_whitehouse: whitehouse, toon_launch: () => launch(false), toon_liftoff: () => launch(true), toon_living: living, toon_highway: highway, toon_forest: forest, toon_coffee: coffee,
   toon_suburb_tip: withTip(() => suburb("driveway"), "roll"), toon_living_tip: withTip(living), toon_airport_tip: withTip(airport), toon_whitehouse_tip: withTip(whitehouse), toon_liftoff_tip: withTip(() => launch(true)),
   toon_suburb_bow: withCult(() => suburb("driveway"), "bow"), toon_corn_cult: withCult(() => corn(), "crowd"), toon_corn_temple: withCult(() => corn(), "temple"), toon_corn_left: withCult(() => corn(), "left"),
   toon_highway_cult: withCult(highway, "board"), toon_whitehouse_cult: withCult(whitehouse, "lawn"), toon_coffee_survey: withCult(coffee, "survey"),
   toon_living_captcha: withBot(living, "grid"), toon_living_robot: withBot(living, "robot"), toon_suburb_bots: withBot(() => suburb(), "bots"),
-  toon_whitehouse_bots: withBot(whitehouse, "army"), toon_whitehouse_ask: withBot(whitehouse, "ask"), toon_whitehouse_study: withBot(whitehouse, "study"), toon_living_toast: withBot(living, "toast") };
+  toon_whitehouse_bots: withBot(whitehouse, "army"), toon_whitehouse_ask: withBot(whitehouse, "ask"), toon_whitehouse_study: withBot(whitehouse, "study"), toon_living_toast: withBot(living, "toast"),
+  toon_garage: garage, toon_garage_captcha: withBot(garage, "grid"), toon_garage_robot: withBot(garage, "robot"), toon_trailer: trailer, toon_trailer_bots: withBot(trailer, "bots"),
+  toon_mall: mall, toon_mall_bots: withBot(mall, "army"), toon_oval: oval, toon_oval_ask: withBot(oval, "ask"), toon_oval_study: withBot(oval, "study"), toon_kitchen: kitchen, toon_kitchen_toast: withBot(kitchen, "toast") };
 export const TOON_SETS = Object.keys(SETS);
 
 
