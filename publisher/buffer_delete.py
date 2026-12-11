@@ -19,7 +19,7 @@ def gql(query: str, key: str) -> dict:
 
 
 def main(ids: list[str]) -> int:
-    key = os.environ["BUFFER_API_KEY"]; bad = 0
+    key = os.environ["BUFFER_API_KEY"].strip(); bad = 0
     for pid in ids:
         st = post_status(pid, key)["status"]
         if st not in ("scheduled", "draft"):
