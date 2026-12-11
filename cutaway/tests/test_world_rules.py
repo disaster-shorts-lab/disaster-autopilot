@@ -93,3 +93,14 @@ def test_humor_3d_uses_the_clay_finish_luis_chose():
     """Luis (11-12-2026) eligió el acabado «clay»: sombreado suave, bisel proporcional, cavity y contorno fino (mismos colores)."""
     s = (SRC / "Toon3D.tsx").read_text(encoding="utf-8")
     assert 'export const LOOK = "clay"' in s and 'CAVITY = LOOK === "clay"' in s and "KEEP_COLORS = true" in s
+
+
+def test_render_stays_fast():
+    """Luis (11-12-2026): «los vídeos no deberían tardar más de 10 minutos». Medido en local (60 fotogramas 3D):
+    MSAA 4x en WebGL por software ≈ +60 % → FXAA en el sombreador final; normales del cavity a media resolución; piezas quietas
+    fundidas por material; y la rama renders se guarda sin descargarla entera (era 1 min por render)."""
+    s = (SRC / "Toon3D.tsx").read_text(encoding="utf-8")
+    assert "antialias: false" in s and "fxaa()" in s and "samples: 0" in s and "samples: 4" not in s
+    assert "w / 2, h / 2" in s and "mergeStatic(k);" in s
+    wf = (Path(__file__).resolve().parents[2] / ".github" / "workflows" / "cutaway-render.yml").read_text(encoding="utf-8")
+    assert "--filter=blob:none" in wf and "git checkout -B renders" not in wf

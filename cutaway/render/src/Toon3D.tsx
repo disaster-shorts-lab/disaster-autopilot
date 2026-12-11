@@ -6,6 +6,7 @@ import React, { useContext, useLayoutEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { SpeechCtx } from "./Speech";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
+import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 
 const W = 1080, H = 1920, Q = 1;
 const shade = (c: number, k: number) => { const f = (v: number) => Math.max(0, Math.min(255, Math.round(v * k))); return (f(c >> 16) << 16) | (f((c >> 8) & 255) << 8) | f(c & 255); };
@@ -320,6 +321,43 @@ function scatter(k: Kit, gc: number, stand: number, near: number, free: THREE.Bo
   put(rock, 0xa8a49a, 70, [0.5, 1.6], 91, 0.55);
 }
 
+/** Velocidad de render (Luis, 11-12-2026: «los vídeos no deberían tardar más de 10 minutos»): el coste es el número de piezas que se
+ *  dibujan en cada fotograma (WebGL por software). Todo lo que no se mueve ni cambia se funde en una sola malla por material.
+ *  Se detecta simulando el escenario: si en ningún momento cambia su posición, su geometría o su material, es estático. */
+function mergeStatic(k: Kit) {
+  const meshes: THREE.Mesh[] = [];
+  k.s.updateMatrixWorld(true);
+  k.s.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh && !(m as unknown as THREE.InstancedMesh).isInstancedMesh && m !== k.focus) meshes.push(m); });
+  const snap = () => meshes.map((m) => [m.matrixWorld.elements.join(","), m.material, (m.geometry.attributes.position as THREE.BufferAttribute).version, m.visible]);
+  const ref = snap(), moving = new Set<THREE.Mesh>();
+  for (const tt of [0.37, 1.9, 4.3, 7.7, 13.1, 23.9]) {
+    k.ups.forEach((u) => u(tt)); k.s.updateMatrixWorld(true);
+    snap().forEach((v, i) => { if (v[0] !== ref[i][0] || v[1] !== ref[i][1] || v[2] !== ref[i][2] || v[3] !== ref[i][3]) moving.add(meshes[i]); });
+  }
+  k.ups.forEach((u) => u(0)); k.s.updateMatrixWorld(true);
+  const groups = new Map<string, { mat: THREE.Material; cast: boolean; recv: boolean; geos: THREE.BufferGeometry[]; src: THREE.Mesh[] }>();
+  for (const m of meshes) {
+    if (moving.has(m) || !m.visible || Array.isArray(m.material)) continue;
+    let p: THREE.Object3D | null = m.parent, hidden = false; while (p) { if (!p.visible) hidden = true; p = p.parent; } if (hidden) continue;
+    const mat = m.material as THREE.Material, key = `${mat.uuid}|${m.castShadow}|${m.receiveShadow}`;
+    let g = m.geometry.index ? m.geometry.toNonIndexed() : m.geometry.clone();
+    g.applyMatrix4(m.matrixWorld);
+    for (const a of Object.keys(g.attributes)) if (!["position", "normal", "uv"].includes(a)) g.deleteAttribute(a);
+    if (!g.attributes.uv) g.setAttribute("uv", new THREE.Float32BufferAttribute(new Float32Array(g.attributes.position.count * 2), 2));
+    g.morphAttributes = {}; g.clearGroups();
+    if (!groups.has(key)) groups.set(key, { mat, cast: m.castShadow, recv: m.receiveShadow, geos: [], src: [] });
+    const G = groups.get(key)!; G.geos.push(g); G.src.push(m);
+  }
+  for (const G of groups.values()) {
+    if (G.src.length < 2) continue;
+    const merged = mergeGeometries(G.geos, false); if (!merged) continue;
+    const mm = new THREE.Mesh(merged, G.mat); mm.castShadow = G.cast; mm.receiveShadow = G.recv; mm.userData.merged = true; mm.matrixAutoUpdate = false;
+    k.s.add(mm);
+    // la pieza original deja de dibujarse (sigue en su sitio por si algo la usa de referencia)
+    G.src.forEach((m) => { m.layers.set(31); m.userData.mergedAway = true; });   // capa que la cámara no dibuja (sus hijos siguen visibles)
+  }
+}
+
 function camera(k: Kit, name: string): Built {
   const cam = new THREE.PerspectiveCamera(42, W / H, 0.1, 400);
   const d = camDef(name);
@@ -386,6 +424,7 @@ function camera(k: Kit, name: string): Built {
     items.forEach((x) => free.push(x.b));
     scatter(k, gc, d.stand, fitPerson(name, 0.33).Z, free);
   }
+  mergeStatic(k);
   return { s: k.s, cam, ups: k.ups, base: new THREE.Vector3(...d.pos), look: new THREE.Vector3(...d.look), name, focus: k.focus } as Built;
 }
 
@@ -961,15 +1000,29 @@ function buildEarl3D(k: Kit) {
 export const CAVITY = LOOK === "clay";   // el acabado nuevo lleva cavity; el actual sigue igual hasta que Luis elija
 type Post = { rtC: THREE.WebGLRenderTarget; rtN: THREE.WebGLRenderTarget; quad: THREE.Mesh; scene: THREE.Scene; cam: THREE.OrthographicCamera; nmat: THREE.MeshNormalMaterial };
 function makePost(w: number, h: number): Post {
-  const opts = { type: THREE.HalfFloatType, samples: 4 } as const;
-  const rtC = new THREE.WebGLRenderTarget(w, h, opts), rtN = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, samples: 4 });
+  const opts = { type: THREE.HalfFloatType, samples: 0 } as const;
+  const rtC = new THREE.WebGLRenderTarget(w, h, opts), rtN = new THREE.WebGLRenderTarget(w / 2, h / 2, { type: THREE.HalfFloatType, samples: 0 });   // normales a media resolución: la curvatura no necesita más
   const mat = new THREE.ShaderMaterial({
-    uniforms: { tC: { value: rtC.texture }, tN: { value: rtN.texture }, px: { value: new THREE.Vector2(1 / w, 1 / h) } },
+    uniforms: { tC: { value: rtC.texture }, tN: { value: rtN.texture }, px: { value: new THREE.Vector2(1 / w, 1 / h) }, pn: { value: new THREE.Vector2(2 / w, 2 / h) } },
     vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }",
-    fragmentShader: `uniform sampler2D tC; uniform sampler2D tN; uniform vec2 px; varying vec2 vUv;
-      vec4 N(vec2 o){ return texture2D(tN, vUv + o * px); }
+    fragmentShader: `uniform sampler2D tC; uniform sampler2D tN; uniform vec2 px; uniform vec2 pn; varying vec2 vUv;
+      vec4 N(vec2 o){ return texture2D(tN, vUv + o * pn); }
+      vec4 C(vec2 o){ return texture2D(tC, vUv + o * px); }
+      float L(vec4 c){ return dot(c.rgb, vec3(0.299, 0.587, 0.114)) + 0.35 * c.a; }
+      // FXAA ligero (como el render de Blender del taller): bordes suaves sin MSAA, que en WebGL por software duplica el tiempo
+      vec4 fxaa(){
+        vec4 nw = C(vec2(-1.,-1.)), ne = C(vec2(1.,-1.)), sw = C(vec2(-1.,1.)), se = C(vec2(1.,1.)), m = C(vec2(0.));
+        float a = L(nw), b = L(ne), c = L(sw), d = L(se), e = L(m);
+        float lo = min(e, min(min(a, b), min(c, d))), hi = max(e, max(max(a, b), max(c, d)));
+        vec2 dir = vec2(-((a + b) - (c + d)), (a + c) - (b + d));
+        float red = max((a + b + c + d) * 0.03125, 1.0 / 128.0), rcp = 1.0 / (min(abs(dir.x), abs(dir.y)) + red);
+        dir = clamp(dir * rcp, vec2(-8.0), vec2(8.0));
+        vec4 A = 0.5 * (C(dir * (1.0 / 3.0 - 0.5)) + C(dir * (2.0 / 3.0 - 0.5)));
+        vec4 B = A * 0.5 + 0.25 * (C(dir * -0.5) + C(dir * 0.5));
+        float lb = L(B); return (lb < lo || lb > hi) ? A : B;
+      }
       void main(){
-        vec4 c = texture2D(tC, vUv); float k = 1.6;
+        vec4 c = fxaa(); float k = 1.0;
         vec4 r = N(vec2(k,0.)), l = N(vec2(-k,0.)), u = N(vec2(0.,k)), d = N(vec2(0.,-k));
         float ok = step(0.5, min(min(r.a, l.a), min(u.a, d.a)));
         float cv = ((r.x - l.x) + (u.y - d.y)) * ok;               // >0 canto convexo, <0 hueco
@@ -1005,7 +1058,7 @@ export const Toon3D: React.FC<{ name: string; t: number; opacity?: number; size?
   useLayoutEffect(() => {
     if (!ref.current) return;
     if (!rRef.current) {
-      const r = new THREE.WebGLRenderer({ canvas: ref.current, antialias: true, alpha: true, preserveDrawingBuffer: true });
+      const r = new THREE.WebGLRenderer({ canvas: ref.current, antialias: false, alpha: true, preserveDrawingBuffer: true });
       r.setSize(W * Q, H * Q, false); r.setPixelRatio(1); r.setClearColor(0x000000, 0); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; rRef.current = r;
     }
     b.ups.forEach((u) => u(t));

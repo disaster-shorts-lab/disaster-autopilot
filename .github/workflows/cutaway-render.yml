@@ -103,13 +103,20 @@ jobs:
           [ -n "$(ls -A /tmp/pub 2>/dev/null)" ] || { echo "nada que guardar"; exit 0; }
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git fetch origin renders --depth=1 || true
-          if git rev-parse --verify origin/renders >/dev/null 2>&1; then git checkout -B renders origin/renders; else git checkout --orphan renders && git rm -rfq . ; fi
-          mkdir -p cutaway_out
-          for D in /tmp/pub/*; do ID=$(basename "$D"); rm -rf "cutaway_out/$ID"; cp -r "$D" "cutaway_out/$ID"; done
-          git add cutaway_out
-          git commit -qm "render: $(ls /tmp/pub | tr '\n' ' ')" || exit 0
-          git push -q origin renders
+          # Sin descargar la rama entera (>1 GB de vídeos): solo sus árboles, y el commit se arma con el índice (11-12-2026: 69 s → pocos s)
+          if git fetch -q --depth=1 --filter=blob:none origin renders; then
+            export GIT_INDEX_FILE="$RUNNER_TEMP/renders.idx"; git read-tree FETCH_HEAD; PARENT="-p $(git rev-parse FETCH_HEAD)"
+          else
+            export GIT_INDEX_FILE="$RUNNER_TEMP/renders.idx"; rm -f "$GIT_INDEX_FILE"; git read-tree --empty; PARENT=""
+          fi
+          for D in /tmp/pub/*; do ID=$(basename "$D")
+            git rm -r -q --cached --ignore-unmatch "cutaway_out/$ID"
+            (cd "$D" && find . -type f | sed 's|^\./||') | while read -r F; do
+              git update-index --add --cacheinfo "100644,$(git hash-object -w "$D/$F"),cutaway_out/$ID/$F"; done
+          done
+          TREE=$(git write-tree)
+          COMMIT=$(git commit-tree "$TREE" $PARENT -m "render: $(ls /tmp/pub | tr '\n' ' ')")
+          git push -q origin "$COMMIT:refs/heads/renders"
           for D in /tmp/pub/*; do ID=$(basename "$D")
             echo "- [$ID](https://github.com/${{ github.repository }}/blob/renders/cutaway_out/$ID/final.mp4) · [hoja de contacto](https://github.com/${{ github.repository }}/blob/renders/cutaway_out/$ID/contact.jpg)" >> "$GITHUB_STEP_SUMMARY"
           done

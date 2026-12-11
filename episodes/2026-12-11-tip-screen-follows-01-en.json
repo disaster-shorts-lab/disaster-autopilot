@@ -300,8 +300,9 @@
     "transition": "cut",
     "beats": [
      {
-      "head": "WHITE",
-      "hi": "HOUSE",
+      "head": "RAN TO THE",
+      "hi": "WHITE HOUSE",
+      "hi_tone": "red",
       "graphic": {
        "type": "mascot",
        "who": "earl",
@@ -426,6 +427,20 @@
       },
       "bg": "toon_coffee",
       "insert": "tip"
+     },
+     {
+      "on": "expected",
+      "head": "TIPS",
+      "hi": "EVERYWHERE",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "angry",
+       "x": 0.36
+      },
+      "bg": "toon_coffee"
      },
      {
       "on": "would",
