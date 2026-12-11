@@ -1,0 +1,109 @@
+{
+  "episode_id": "2026-12-11-car-only-drives-to-ohio-01-en",
+  "title": "Earl's car updated overnight and now only drives to Ohio",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.977,
+  "duration_s": 26.63,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 3.1
+    },
+    {
+      "id": "s2",
+      "start_s": 3.1,
+      "seconds": 4.03
+    },
+    {
+      "id": "s3",
+      "start_s": 7.13,
+      "seconds": 4.7
+    },
+    {
+      "id": "s4",
+      "start_s": 11.83,
+      "seconds": 3.13
+    },
+    {
+      "id": "s5",
+      "start_s": 14.97,
+      "seconds": 4.3
+    },
+    {
+      "id": "s6",
+      "start_s": 19.27,
+      "seconds": 3.63
+    },
+    {
+      "id": "s7",
+      "start_s": 22.9,
+      "seconds": 3.73
+    }
+  ],
+  "sources": [
+    {
+      "id": "cr",
+      "title": "Consumer Reports — OTA car software updates: are they safe and how do they work?",
+      "url": "https://www.consumerreports.org/cars/car-maintenance/ota-car-software-updates-are-they-safe-how-they-work-a4081157745/"
+    },
+    {
+      "id": "usda",
+      "title": "Syngenta market news — US corn area up from intentions (USDA acreage report, Ohio 3.2 million acres)",
+      "url": "https://www.syngenta.ca/market-news/us-corn-area-up-from-intentions--soybeans-to-decline"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "text": "Many newer cars allow owners to download software updates over the air, the same way you'd update a phone or laptop, without leaving your driveway; some cars can be set to perform updates automatically in the background.",
+      "source_ids": [
+        "cr"
+      ]
+    },
+    {
+      "id": "c2",
+      "text": "Corn planted area in Ohio in 2025 was estimated at 3.2 million acres (USDA acreage report).",
+      "source_ids": [
+        "usda"
+      ]
+    },
+    {
+      "id": "c3",
+      "text": "Consumer Reports advises: don't try to turn the car on or open any doors during the over-the-air update process.",
+      "source_ids": [
+        "cr"
+      ]
+    }
+  ],
+  "metadata": {
+    "youtube_title": "My Car Updated Overnight. Now It Only Drives Me to Ohio",
+    "hashtags": [
+      "#Ohio",
+      "#Funny",
+      "#Cars"
+    ]
+  },
+  "synthetic_media": true,
+  "cover_s": 2.05,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 96.7,
+      "local_moving_pct": 96.7,
+      "dead_pct": 3.3,
+      "longest_dead_s": 0.17,
+      "moving_area_pct": 9.7,
+      "composition_change_s": 4.43,
+      "hard_cuts": 1
+    },
+    "duration_s": 26.63,
+    "lufs": -14.2,
+    "size_mb": 9.7
+  }
+}
