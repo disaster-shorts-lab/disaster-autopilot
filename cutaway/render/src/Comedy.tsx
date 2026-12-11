@@ -1,6 +1,6 @@
 import React, { useContext } from "react";
 import { SpeechCtx } from "./Speech";
-import { personOnSet } from "./Toon3D";
+import { personOnSet, sunOf } from "./Toon3D";
 
 /** Escenario 3D bajo el personaje (bg "toon_*"): si existe, el personaje se coloca y se mide con la cámara 3D (normas comunes de tamaño). */
 export const GroundCtx = React.createContext<{ name: string; t: number } | null>(null);
@@ -281,6 +281,7 @@ export const Earl: React.FC<{ pose: MascotPose | string; mood: MascotMood; t: nu
 };
 
 const MascotG: React.FC<GP> = ({ g, bt, t }) => {
+  if (g.look === "3d") return null;   // lo dibuja Toon3D (Earl 3D)
   const mv = g.move as [number, number] | undefined, md = (g.move_s as number) ?? 1.6;
   const gd = useContext(GroundCtx);
   const fx = mv ? mv[0] + (mv[1] - mv[0]) * EASE.inOut(clamp(bt / md)) : (g.x as number ?? 0.5);
@@ -290,11 +291,30 @@ const MascotG: React.FC<GP> = ({ g, bt, t }) => {
   const s = on ? on.h / MASCOT_H : Math.min(((g.scale as number) ?? 1) * 1.25, MAX_PX / MASCOT_H);
   const k = EASE.out(clamp(bt / 0.28));
   const bob = g.pose === "run" && g.who !== "earl" ? 10 * Math.abs(Math.sin(t * 9)) : 0;   // norma común: los pies no se despegan del suelo (el rig ya hace los saltos)
+  const fig = (g.who as string) === "earl"
+    ? <Earl pose={(g.pose as string) ?? "stand"} mood={(g.mood as MascotMood) ?? "smug"} t={t} bt={bt} prop={g.prop as string | undefined} talk={g.talk !== false} seat={g.seat as string | undefined} look={(g.look as string) ?? EARL_LOOK} />
+    : <Mike pose={(g.pose as MascotPose) ?? "stand"} mood={(g.mood as MascotMood) ?? "happy"} t={t} prop={g.prop as string | undefined} />;
+  // En escenario 3D el personaje se «integra» (Luis, 11-12-2026: «entre el 3D y el personaje no pega»), con la luz del escenario:
+  // contorno grueso exterior como el casco invertido del 3D, sombreado de dibujo animado (2 tonos) en el lado contrario al sol y
+  // sombra proyectada en el suelo hacia donde caen las del 3D. `integrate: false` lo quita (para comparar).
+  const integ = !!gd && g.integrate !== false;
+  const sun = gd ? sunOf(gd.name) : [6, 10, 6];
+  const shadeLeft = sun[0] > 0, skew = Math.max(-1.2, Math.min(1.2, -sun[0] / sun[1] * 1.6)), id = `ig${Math.round(x)}${Math.round(fx * 1000)}`;
   return <g transform={`translate(${x},${y - bob}) scale(${(g.flip ? -1 : 1) * s * (0.85 + 0.15 * k)},${s * (0.85 + 0.15 * k)})`} opacity={clamp(bt / 0.12)}>
-    <ellipse cx={0} cy={6 + bob} rx={110 * (1 - Math.min(0.4, Math.abs(bob) / 120))} ry={18} fill="#000" opacity={0.22} />
-    {(g.who as string) === "earl"
-      ? <Earl pose={(g.pose as string) ?? "stand"} mood={(g.mood as MascotMood) ?? "smug"} t={t} bt={bt} prop={g.prop as string | undefined} talk={g.talk !== false} seat={g.seat as string | undefined} look={(g.look as string) ?? EARL_LOOK} />
-      : <Mike pose={(g.pose as MascotPose) ?? "stand"} mood={(g.mood as MascotMood) ?? "happy"} t={t} prop={g.prop as string | undefined} />}
+    {integ ? <defs>
+      <filter id={`${id}o`} x="-30%" y="-30%" width="160%" height="160%"><feMorphology in="SourceAlpha" operator="dilate" radius={7} result="d" />
+        <feFlood floodColor={INK} /><feComposite in2="d" operator="in" result="o" /><feMerge><feMergeNode in="o" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
+      <filter id={`${id}s`}><feColorMatrix type="matrix" values="0 0 0 0 0.12  0 0 0 0 0.12  0 0 0 0 0.16  0 0 0 0.26 0" /></filter>
+      <filter id={`${id}d`}><feColorMatrix type="matrix" values="0.62 0 0 0 0.02  0 0.6 0 0 0.03  0 0 0.7 0 0.08  0 0 0 1 0" /></filter>
+      <mask id={`${id}m`} maskUnits="userSpaceOnUse" x="-400" y="-900" width="800" height="1000">
+        <rect x={shadeLeft ? -400 : 30} y={-900} width={370} height={1000} fill="#fff" transform={`rotate(${shadeLeft ? -8 : 8} 0 -300)`} /></mask>
+    </defs> : null}
+    {integ
+      ? <g transform={`matrix(1,0,${skew},-0.32,0,0)`} filter={`url(#${id}s)`}>{fig}</g>   /* sombra proyectada, con la forma del cuerpo */
+      : <ellipse cx={0} cy={6 + bob} rx={110 * (1 - Math.min(0.4, Math.abs(bob) / 120))} ry={18} fill="#000" opacity={0.22} />}
+    {integ ? <ellipse cx={0} cy={6} rx={90} ry={14} fill="#000" opacity={0.28} /> : null}
+    <g filter={integ ? `url(#${id}o)` : undefined}>{fig}</g>
+    {integ ? <g mask={`url(#${id}m)`} filter={`url(#${id}d)`} opacity={0.55}>{fig}</g> : null}
   </g>;
 };
 

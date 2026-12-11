@@ -2,8 +2,9 @@
 // Three.js con sombreado «toon» (3 tonos planos), contorno negro por casco invertido y sombras arrojadas. El cielo es el SVG de
 // ComedySets (detrás) y Earl es SVG 2D (delante): este lienzo es transparente y va entre los dos.
 // Todo depende de `t` (determinista). Earl pisa en pantalla y ≈ 1500 px: la cámara está ajustada para que ahí caiga el césped (z ≈ 2).
-import React, { useLayoutEffect, useMemo, useRef } from "react";
+import React, { useContext, useLayoutEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
+import { SpeechCtx } from "./Speech";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 
 const W = 1080, H = 1920, Q = 0.5;
@@ -128,6 +129,12 @@ const CAMS: Record<string, CamDef> = {
   toon_highway: { pos: [0, 2.8, 10], look: [0, 1.8, -4], fov: 42, stand: 1.0, orbit: 1.2 },
   toon_forest: { pos: [0, 3.0, 11], look: [0, 2.2, -3], fov: 42, stand: 1.0 },
 };
+/** Dirección del sol de cada escenario (la misma que su k.light): el personaje 2D se sombrea y proyecta sombra igual que el 3D. */
+const SUN: Record<string, [number, number, number]> = {
+  toon_suburb: [6, 10, 6], toon_river: [-6, 9, 5], toon_nursery: [3, 9, 7], toon_corn: [-5, 10, 6], toon_airport: [6, 10, 6],
+  toon_whitehouse: [6, 10, 6], toon_launch: [-6, 8, 6], toon_liftoff: [-6, 8, 6], toon_living: [4, 9, 6], toon_highway: [6, 10, 6], toon_forest: [4, 10, 4],
+};
+export const sunOf = (name: string) => SUN[name] ?? SUN.toon_suburb;
 export const PERSON_M = 1.8, MAX_PERSON_FRAC = 0.25;   // = world_rules.py: persona de 1,8 m y nunca más de 1/4 del alto de pantalla
 const camDef = (name: string) => CAMS[name] ?? CAMS.toon_suburb;
 function poseCamera(c: THREE.PerspectiveCamera, d: CamDef, t: number, dy = 0) {
@@ -158,6 +165,13 @@ const PCAM = new THREE.PerspectiveCamera();
 const toScreen = (v: THREE.Vector3) => { const p = v.clone().project(PCAM); return { x: (p.x + 1) / 2 * W, y: (1 - p.y) / 2 * H }; };
 /** Dónde y de qué tamaño se dibuja una persona 2D en el escenario 3D: `fx` = posición horizontal pedida (0–1 del ancho, en el plano de partida).
  *  Devuelve pies en pantalla (x, y) y alto en píxeles de 1,8 m, limitado a 1/4 de la pantalla. */
+export function personWorld(name: string, fx: number, frac?: number) {
+  const d = camDef(name), f = frac ? fitPerson(name, frac) : { Z: d.stand, dy: 0 };
+  poseCamera(PCAM, d, 0, f.dy);
+  const a = toScreen(new THREE.Vector3(0, 0, f.Z)).x, b = toScreen(new THREE.Vector3(1, 0, f.Z)).x;
+  return { X: (fx * W - a) / (b - a), Z: f.Z };
+}
+
 export function personOnSet(name: string, t: number, fx: number, frac?: number): { x: number; y: number; h: number } {
   const d = camDef(name);
   const f = frac ? fitPerson(name, frac) : { Z: d.stand, dy: 0 }, Z = f.Z;
@@ -479,10 +493,100 @@ const SETS: Record<string, () => Built> = { toon_suburb: suburb, toon_river: riv
   toon_whitehouse: whitehouse, toon_launch: () => launch(false), toon_liftoff: () => launch(true), toon_living: living, toon_highway: highway, toon_forest: forest };
 export const TOON_SETS = Object.keys(SETS);
 
-export const Toon3D: React.FC<{ name: string; t: number; opacity?: number; size?: number }> = ({ name, t, opacity = 1, size }) => {
+
+// ------------------------------------------------------------------ Earl en 3D de dibujos (prototipo, 11-12-2026: «el personaje no pega con el 3D»)
+// El mismo diseño (gorra USA, mullet, barba, camisa de cuadros sin mangas, vaqueros, botas) hecho con las piezas y el sombreado de los
+// escenarios: así le da la misma luz, el mismo contorno y proyecta sombra de verdad. Mide 1,8 m. Cara en una textura que se redibuja
+// (ojos, cejas y boca que habla con la voz).
+export type Person3D = { fx: number; pose: string; mood: string; prop?: string; bt: number; size?: number; face?: number };
+const RIG: Record<string, [number, number, number, number, number, number]> = {   // brazo izq (hombro, codo), brazo der, inclinación cabeza, agacharse
+  stand: [8, 10, 8, 10, 0, 0], talk: [20, 60, -10, 5, 0, 0], point: [10, 15, 160, 10, -6, 0], think: [25, 120, 10, 20, -10, 0], shrug: [60, 110, 60, 110, 8, 0],
+  panic: [150, 30, 150, 30, 0, 6], cheer: [165, 10, 165, 10, -8, 0], facepalm: [10, 15, 120, 130, 14, 0], cross_arms: [60, 120, 60, 120, 0, 0], wave: [8, 10, 150, -40, 0, 0],
+};
+function plaid() {
+  const cv = document.createElement("canvas"); cv.width = cv.height = 128; const c = cv.getContext("2d")!;
+  c.fillStyle = "#c8282e"; c.fillRect(0, 0, 128, 128); c.fillStyle = "#7a1418";
+  for (let i = 0; i < 4; i++) { c.fillRect(i * 32 + 10, 0, 8, 128); c.fillRect(0, i * 32 + 10, 128, 8); }
+  const t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(2, 2); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+function buildEarl3D(k: Kit) {
+  const root = k.group(0, 0, 0); root.userData.air = true;   // se coloca en el suelo en cada fotograma
+  const body = k.group(0, 0, 0, root);
+  const P = new THREE.MeshToonMaterial({ map: plaid(), gradientMap: grad() });
+  const SK = 0xf2b88f, JE = 0x3d5f99, BO = 0x7a4a22, HA = 0x7a4a22;
+  const leg = (x: number) => { const hip = k.group(x, 0.7, 0, body); const th = k.cyl(0.095, 0.09, 0.34, JE, 0, -0.17, 0, hip); th.castShadow = true;
+    const knee = k.group(0, -0.34, 0, hip); k.cyl(0.09, 0.085, 0.3, JE, 0, -0.15, 0, knee); k.box(0.18, 0.1, 0.3, BO, 0, -0.31, 0.07, 0.05, knee); return { hip, knee }; };
+  const L = leg(-0.11), R = leg(0.11);
+  const torso = k.group(0, 0.7, 0, body);
+  const shirt = new THREE.Mesh(new THREE.CapsuleGeometry(0.26, 0.32, 6, 16), P); shirt.position.y = 0.33; shirt.scale.set(1.05, 1, 0.8); shirt.castShadow = true; shirt.add(new THREE.Mesh(shirt.geometry, OUT(0.035))); torso.add(shirt);
+  k.mesh(new THREE.SphereGeometry(0.2, 20, 14), 0xffffff, 0, 0.2, 0.1, 0.03, torso).scale.set(1.05, 1, 0.7);   // barriga con camiseta blanca
+  k.box(0.26, 0.42, 0.06, 0xffffff, 0, 0.42, 0.2, 0.03, torso);
+  k.box(0.56, 0.07, 0.44, 0x5a3a1a, 0, 0.04, 0.02, 0.02, torso); k.box(0.1, 0.08, 0.05, 0xd8b23a, 0, 0.04, 0.24, 0.01, torso);
+  const arm = (x: number) => { const sh = k.group(x, 0.6, 0, torso); k.cyl(0.06, 0.055, 0.3, SK, 0, -0.15, 0, sh);
+    const el = k.group(0, -0.3, 0, sh); k.cyl(0.055, 0.05, 0.28, SK, 0, -0.14, 0, el); const hand = k.ball(0.075, SK, 0, -0.31, 0, el); return { sh, el, hand }; };
+  const LA = arm(-0.33), RA = arm(0.33);
+  // cabeza
+  const head = k.group(0, 0.62, 0, torso); head.scale.setScalar(1.25);
+  const skull = k.ball(0.3, SK, 0, 0.3, 0, head);
+  [-0.29, 0.29].forEach((x) => k.ball(0.06, SK, x, 0.29, 0, head));
+  const beard = k.mesh(new THREE.SphereGeometry(0.306, 20, 14, Math.PI * 0.1, Math.PI * 0.8, Math.PI * 0.62, Math.PI * 0.36), HA, 0, 0.29, 0.02, 0.03, head);
+  k.mesh(new THREE.SphereGeometry(0.32, 20, 14, Math.PI * 1.15, Math.PI * 0.7, Math.PI * 0.3, Math.PI * 0.5), HA, 0, 0.26, -0.03, 0.03, head);   // mullet por detrás
+  k.ball(0.06, 0xf07a6a, 0, 0.28, 0.3, head);   // nariz quemada
+  const cap = k.mesh(new THREE.SphereGeometry(0.315, 22, 12, 0, Math.PI * 2, 0, Math.PI * 0.42), 0xd6262e, 0, 0.36, 0, 0.035, head);
+  k.box(0.42, 0.03, 0.3, 0xd6262e, 0, 0.47, 0.3, 0.015, head).rotation.x = 0.15;
+  label(k, ["USA"], 0.24, 0.12, "#ffffff", "#d6262e", 0, 0, 0).removeFromParent();
+  const usa = label(k, ["USA"], 0.22, 0.11, "#ffffff", "#d6262e", 0, 0.58, 0.27); usa.removeFromParent(); usa.rotation.x = -0.45; head.add(usa);
+  // cara: textura en un plano curvo delante de la calavera
+  const fc = document.createElement("canvas"); fc.width = 256; fc.height = 256; const fx = fc.getContext("2d")!; const ft = new THREE.CanvasTexture(fc); ft.colorSpace = THREE.SRGBColorSpace;
+  const face = new THREE.Mesh(new THREE.SphereGeometry(0.318, 24, 16, Math.PI * 0.32, Math.PI * 0.36, Math.PI * 0.32, Math.PI * 0.4), new THREE.MeshBasicMaterial({ map: ft, transparent: true }));
+  face.position.set(0, 0.3, 0); face.rotation.y = -Math.PI / 2 + Math.PI / 2; head.add(face);
+  const drawFace = (mood: string, open: number, t: number) => {
+    const c = fx; c.clearRect(0, 0, 256, 256); c.lineWidth = 7; c.strokeStyle = "#1d1d22";
+    const blink = Math.sin(t * 2.1) > 0.985;
+    [[86, 108], [170, 108]].forEach(([x, y], i) => {
+      c.fillStyle = "#fff"; c.beginPath(); c.ellipse(x, y, mood === "shock" ? 24 : 19, blink ? 3 : mood === "shock" ? 28 : 21, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+      if (!blink) { c.fillStyle = "#1d1d22"; c.beginPath(); c.arc(x + 2, y + 3, 8, 0, Math.PI * 2); c.fill(); }
+      const a = mood === "angry" ? 14 : mood === "scared" || mood === "shock" ? -12 : mood === "smug" ? -5 : 0, sg = i ? -1 : 1;
+      c.strokeStyle = "#7a4a22"; c.lineWidth = 11; c.beginPath(); c.moveTo(x - 22, y - 34 - (a * sg) / 2); c.lineTo(x + 22, y - 34 + (a * sg) / 2); c.stroke(); c.strokeStyle = "#1d1d22"; c.lineWidth = 7;
+    });
+    c.fillStyle = "#5a1a1a";
+    if (open > 0.06) { c.beginPath(); c.ellipse(128, 190, 30 - 6 * open, 6 + 26 * open, 0, 0, Math.PI * 2); c.fill(); c.stroke(); c.fillStyle = "#fff"; c.fillRect(110, 184 - 22 * open, 36, 7); }
+    else if (mood === "happy" || mood === "smug") { c.fillStyle = "#fff"; c.beginPath(); c.moveTo(92, 178); c.quadraticCurveTo(128, 222, 164, 178); c.closePath(); c.fill(); c.stroke(); c.fillStyle = "#1d1d22"; c.fillRect(122, 178, 12, 16); }
+    else { c.beginPath(); c.ellipse(128, 192, 16, mood === "shock" ? 20 : 11, 0, 0, Math.PI * 2); c.fill(); c.stroke(); }
+    ft.needsUpdate = true;
+  };
+  const deg = (a: number) => (a * Math.PI) / 180;
+  const pose = (p: Person3D, t: number, open: number, X: number, Z: number) => {
+    const run = p.pose === "run", walk = p.pose === "walk";
+    root.position.set(X, 0, Z);
+    body.rotation.y = run || walk ? Math.PI / 2.4 : 0.15 * Math.sin(t * 0.7);   // de lado al andar (hacia la derecha); de frente, girando un poco
+    const r = RIG[p.pose] ?? RIG.stand;
+    const kk = p.bt < 0.32 ? Math.min(1, p.bt / 0.32) : 1;
+    if (run || walk) {
+      const cyc = run ? t * 11 : t * 6.5, a = run ? 0.8 : 0.45, s1 = Math.sin(cyc);
+      L.hip.rotation.x = a * s1; R.hip.rotation.x = -a * s1; L.knee.rotation.x = -Math.max(0, -s1) * (run ? 1.2 : 0.5) * -1 * -1; R.knee.rotation.x = -Math.max(0, s1) * (run ? 1.2 : 0.5) * -1 * -1;
+      L.knee.rotation.x = Math.max(0, -s1) * (run ? 1.3 : 0.6); R.knee.rotation.x = Math.max(0, s1) * (run ? 1.3 : 0.6);
+      LA.sh.rotation.set(-a * s1, 0, 0); RA.sh.rotation.set(a * s1, 0, 0); LA.el.rotation.x = RA.el.rotation.x = -(run ? 1.4 : 0.3);
+      body.position.y = (run ? 0.06 : 0.025) * Math.abs(Math.sin(cyc)); torso.rotation.x = run ? 0.25 : 0.05;
+    } else {
+      L.hip.rotation.set(0, 0, -0.04); R.hip.rotation.set(0, 0, 0.04); L.knee.rotation.x = R.knee.rotation.x = 0; body.position.y = p.pose === "cheer" ? 0.12 * Math.abs(Math.sin(t * 5)) : 0; torso.rotation.x = 0;
+      LA.sh.rotation.set(0, 0, -deg(r[0]) * kk); LA.el.rotation.set(0, 0, -deg(r[1]) * kk); RA.sh.rotation.set(0, 0, deg(r[2]) * kk); RA.el.rotation.set(0, 0, deg(r[3]) * kk);
+    }
+    head.rotation.z = deg(r[4]) * kk * 0.6 + 0.03 * Math.sin(t * 3); head.position.y = 0.62 + 0.008 * Math.sin(t * 2.2);
+    torso.scale.set(1, 1 + 0.012 * Math.sin(t * 2.2), 1);
+    beard.position.y = 0.3 - 0.03 * open;
+    drawFace(p.mood, open, t);
+  };
+  root.visible = false;
+  return { root, pose };
+}
+
+export const Toon3D: React.FC<{ name: string; t: number; opacity?: number; size?: number; person?: Person3D | null }> = ({ name, t, opacity = 1, size, person }) => {
+  const mouth = useContext(SpeechCtx);
   const ref = useRef<HTMLCanvasElement>(null);
   const rRef = useRef<THREE.WebGLRenderer | null>(null);
   const b = useMemo(() => (SETS[name] ?? suburb)(), [name]);
+  const e3 = useMemo(() => { const k = new Kit(); k.s = b.s; return buildEarl3D(k); }, [b]);
   useLayoutEffect(() => () => { rRef.current?.dispose(); rRef.current = null; }, []);
   useLayoutEffect(() => {
     if (!ref.current) return;
@@ -491,6 +595,8 @@ export const Toon3D: React.FC<{ name: string; t: number; opacity?: number; size?
       r.setSize(W * Q, H * Q, false); r.setPixelRatio(1); r.setClearColor(0x000000, 0); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; rRef.current = r;
     }
     b.ups.forEach((u) => u(t));
+    e3.root.visible = !!person;
+    if (person) { const w = personWorld(b.name, person.fx, person.size ?? size); e3.pose(person, t, mouth, w.X, w.Z); }
     // cámara: deriva lateral lenta y acercamiento; el punto de mira no se mueve (el suelo bajo Earl casi no se desliza)
     const c = b.cam; poseCamera(c, camDef(b.name), t, size ? fitPerson(b.name, size).dy : 0);
     rRef.current.render(b.s, c);
