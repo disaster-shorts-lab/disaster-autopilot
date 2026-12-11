@@ -229,7 +229,15 @@ function camera(k: Kit, name: string): Built {
   const loose = items.filter((x) => !x.ok);
   if (loose.length) throw new Error(`${name}: ${loose.length} objeto(s) flotando, p. ej. a ${loose[0].b.min.y.toFixed(2)} m del suelo en x=${loose[0].b.min.x.toFixed(1)}`);
   // El personaje 2D se dibuja encima del 3D: nada puede quedar delante de él (si no, una valla le «atravesaría»).
-  const front = items.find((x) => x.b.max.z > d.stand - 0.25 && x.b.min.x < 3.5 && x.b.max.x > -3.5 && x.b.max.y > 0.05);
+  let front = items.find((x) => x.b.max.z > d.stand - 0.25 && x.b.min.x < 3.5 && x.b.max.x > -3.5 && x.b.max.y > 0.05);
+  // también en movimiento (11-12-2026: un coche de la carretera pasó por delante de Earl): se simulan 40 s del escenario
+  if (!front && k.ups.length) {
+    for (let tt = 0; tt <= 40 && !front; tt += 0.5) {
+      k.ups.forEach((u) => u(tt)); k.s.updateMatrixWorld(true);
+      front = items.map((x) => ({ ...x, b: new THREE.Box3().setFromObject(x.o) })).find((x) => !x.b.isEmpty() && x.b.max.z > d.stand - 0.25 && x.b.min.x < 3.5 && x.b.max.x > -3.5 && x.b.max.y > 0.05 && x.b.min.y < 2.5);
+    }
+    k.ups.forEach((u) => u(0)); k.s.updateMatrixWorld(true);
+  }
   if (front) throw new Error(`${name}: hay un objeto delante del personaje (z ${front.b.max.z.toFixed(2)} ≥ ${d.stand} − 0,25 en x ${front.b.min.x.toFixed(1)}…${front.b.max.x.toFixed(1)})`);
   return { s: k.s, cam, ups: k.ups, base: new THREE.Vector3(...d.pos), look: new THREE.Vector3(...d.look), name } as Built;
 }
@@ -531,7 +539,7 @@ function highway(): Built {
   k.box(2.6, 1.6, 0.1, 0x2f7a3a, 0, 2.9, 0, 0.06, sg);
   label(k, ["WELCOME TO", "OHIO"], 2.4, 1.4, "#2f7a3a", "#ffffff", 2.2, 2.9, -3.94);
   const cars = [k.car(0xd6262e, 0.9, -20, -Math.PI / 2), k.car(0x2a6ad6, -0.9, -40, Math.PI / 2)];
-  k.ups.push((t) => { cars[0].g.position.z = -50 + ((t * 7) % 48); cars[1].g.position.z = 2 - ((t * 6) % 52); cars.forEach((c) => c.wheels.forEach((w) => (w.rotation.y = t * 9))); });
+  k.ups.push((t) => { cars[0].g.position.z = -60 + ((t * 7) % 54); cars[1].g.position.z = -6 - ((t * 6) % 54); /* nunca llegan a la altura del personaje */ cars.forEach((c) => c.wheels.forEach((w) => (w.rotation.y = t * 9))); });
   return camera(k, "toon_highway");
 }
 
