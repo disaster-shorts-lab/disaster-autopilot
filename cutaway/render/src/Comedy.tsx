@@ -281,9 +281,11 @@ export const Earl: React.FC<{ pose: MascotPose | string; mood: MascotMood; t: nu
 };
 
 const MascotG: React.FC<GP> = ({ g, bt, t }) => {
-  if (g.look === "3d") return null;   // lo dibuja Toon3D (Earl 3D)
+  const gd0 = useContext(GroundCtx);
+  // En escenario 3D Earl es 3D (elegido por Luis, 11-12-2026): lo dibuja Toon3D con la luz y la sombra del escenario. look "2d" lo fuerza en dibujo plano.
+  if (g.look === "3d" || (gd0 && g.who === "earl" && g.look !== "2d")) return null;
   const mv = g.move as [number, number] | undefined, md = (g.move_s as number) ?? 1.6;
-  const gd = useContext(GroundCtx);
+  const gd = gd0;
   const fx = mv ? mv[0] + (mv[1] - mv[0]) * EASE.inOut(clamp(bt / md)) : (g.x as number ?? 0.5);
   // En escenario 3D: pies en el suelo a su profundidad y 1,8 m de alto a la escala del mundo. En 2D: tamaño pedido, con tope de 1/4 de pantalla.
   const on = gd ? personOnSet(gd.name, gd.t, fx, (g.size as number) ?? EARL_SIZE) : null;

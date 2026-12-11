@@ -13,7 +13,7 @@ import { COMEDY_GRAPHICS, ComedyLayer, GroundCtx, EARL_SIZE } from "./Comedy";
 // tamaño del personaje del plano (o el elegido para Earl): la cámara 3D se ajusta a él
 // Earl en 3D (prototipo 11-12-2026): el gráfico mascota con look "3d" lo dibuja el escenario 3D, no el SVG
 const person3d = (gr: Record<string, unknown>[], bt: number) => {
-  const g = gr.find((x) => x.type === "mascot" && x.look === "3d"); if (!g) return null;
+  const g = gr.find((x) => x.type === "mascot" && (x.look === "3d" || (x.who === "earl" && x.look !== "2d"))); if (!g) return null;   // Earl en 3D por defecto en escenarios 3D (Luis, 11-12-2026)
   const mv = g.move as [number, number] | undefined, md = (g.move_s as number) ?? 1.6, k = Math.min(1, Math.max(0, bt / md));
   const fx = mv ? mv[0] + (mv[1] - mv[0]) * (k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2) : ((g.x as number) ?? 0.5);
   return { fx, pose: (g.pose as string) ?? "stand", mood: (g.mood as string) ?? "smug", prop: g.prop as string | undefined, bt, size: g.size as number | undefined };
@@ -834,7 +834,7 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
       <g opacity={prv && prv.bg !== cur.bg ? xfade : 1}><Background bg={cur.bg} ground={cur.ground} t={t} uid={`${uid}-b1`} /></g>
     </svg>
     {/* escenarios 3D de dibujos: lienzo transparente entre el cielo (SVG de detrás) y los personajes (SVG de delante) */}
-    {prv && prv.bg !== cur.bg && xfade < 1 && prv.bg.startsWith("toon_") ? <Toon3D name={prv.bg} t={t} size={personSize(prv.gr)} /> : null}
+    {prv && prv.bg !== cur.bg && xfade < 1 && prv.bg.startsWith("toon_") ? <Toon3D name={prv.bg} t={t} size={personSize(prv.gr)} person={person3d(prv.gr, t - prv.gAt)} /> : null}
     {cur.bg.startsWith("toon_") ? <Toon3D name={cur.bg} t={t} size={personSize(cur.gr)} person={person3d(cur.gr, t - cur.gAt)} opacity={prv && prv.bg !== cur.bg ? xfade : 1} /> : null}
     <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}>
       <g transform={in3d ? undefined : `${sway} translate(${SW / 2},${SH / 2}) scale(${push * punch}) translate(${-SW / 2},${-SH / 2})`}>

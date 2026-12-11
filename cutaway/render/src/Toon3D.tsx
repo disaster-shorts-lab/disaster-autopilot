@@ -525,8 +525,17 @@ function buildEarl3D(k: Kit) {
   const arm = (x: number) => { const sh = k.group(x, 0.6, 0, torso); k.cyl(0.06, 0.055, 0.3, SK, 0, -0.15, 0, sh);
     const el = k.group(0, -0.3, 0, sh); k.cyl(0.055, 0.05, 0.28, SK, 0, -0.14, 0, el); const hand = k.ball(0.075, SK, 0, -0.31, 0, el); return { sh, el, hand }; };
   const LA = arm(-0.33), RA = arm(0.33);
+  // objetos en la mano del brazo más levantado (para que se vean)
+  const mkProps = (A: { el: THREE.Group }) => {
+    const beer = k.group(0, -0.36, 0.09, A.el); k.cyl(0.055, 0.055, 0.17, 0xc9d3dc, 0, 0, 0, beer); k.cyl(0.057, 0.057, 0.06, 0x2f6bd8, 0, -0.01, 0, beer);
+    const flag = k.group(0, -0.33, 0.05, A.el); k.cyl(0.014, 0.014, 0.9, 0x8a6a3a, 0, -0.1, 0, flag);
+    const f = label(k, [""], 0.5, 0.3, "#d6262e", "#fff", 0, 0, 0); f.removeFromParent(); f.position.set(0.26, -0.42, 0); f.rotation.z = Math.PI; flag.add(f);
+    const st = label(k, ["★★★"], 0.2, 0.15, "#2a3f8a", "#ffffff", 0, 0, 0); st.removeFromParent(); st.position.set(0.11, -0.5, 0.002); st.rotation.z = Math.PI; flag.add(st);
+    return { beer, flag };
+  };
+  const PL = mkProps(LA), PR = mkProps(RA);
   // cabeza
-  const head = k.group(0, 0.62, 0, torso); head.scale.setScalar(1.25);
+  const head = k.group(0, 0.62, 0, torso); head.scale.setScalar(1.38);
   const skull = k.ball(0.3, SK, 0, 0.3, 0, head);
   [-0.29, 0.29].forEach((x) => k.ball(0.06, SK, x, 0.29, 0, head));
   const beard = k.mesh(new THREE.SphereGeometry(0.306, 20, 14, Math.PI * 0.1, Math.PI * 0.8, Math.PI * 0.62, Math.PI * 0.36), HA, 0, 0.29, 0.02, 0.03, head);
@@ -538,19 +547,19 @@ function buildEarl3D(k: Kit) {
   const usa = label(k, ["USA"], 0.22, 0.11, "#ffffff", "#d6262e", 0, 0.58, 0.27); usa.removeFromParent(); usa.rotation.x = -0.45; head.add(usa);
   // cara: textura en un plano curvo delante de la calavera
   const fc = document.createElement("canvas"); fc.width = 256; fc.height = 256; const fx = fc.getContext("2d")!; const ft = new THREE.CanvasTexture(fc); ft.colorSpace = THREE.SRGBColorSpace;
-  const face = new THREE.Mesh(new THREE.SphereGeometry(0.318, 24, 16, Math.PI * 0.32, Math.PI * 0.36, Math.PI * 0.32, Math.PI * 0.4), new THREE.MeshBasicMaterial({ map: ft, transparent: true }));
+  const face = new THREE.Mesh(new THREE.SphereGeometry(0.318, 24, 16, Math.PI * 0.24, Math.PI * 0.52, Math.PI * 0.26, Math.PI * 0.5), new THREE.MeshBasicMaterial({ map: ft, transparent: true }));
   face.position.set(0, 0.3, 0); face.rotation.y = -Math.PI / 2 + Math.PI / 2; head.add(face);
   const drawFace = (mood: string, open: number, t: number) => {
     const c = fx; c.clearRect(0, 0, 256, 256); c.lineWidth = 7; c.strokeStyle = "#1d1d22";
     const blink = Math.sin(t * 2.1) > 0.985;
-    [[86, 108], [170, 108]].forEach(([x, y], i) => {
-      c.fillStyle = "#fff"; c.beginPath(); c.ellipse(x, y, mood === "shock" ? 24 : 19, blink ? 3 : mood === "shock" ? 28 : 21, 0, 0, Math.PI * 2); c.fill(); c.stroke();
-      if (!blink) { c.fillStyle = "#1d1d22"; c.beginPath(); c.arc(x + 2, y + 3, 8, 0, Math.PI * 2); c.fill(); }
+    [[92, 100], [164, 100]].forEach(([x, y], i) => {
+      c.fillStyle = "#fff"; c.beginPath(); c.ellipse(x, y, mood === "shock" ? 30 : 25, blink ? 4 : mood === "shock" ? 34 : 28, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+      if (!blink) { c.fillStyle = "#1d1d22"; c.beginPath(); c.arc(x + 3, y + 4, 11, 0, Math.PI * 2); c.fill(); c.fillStyle = "#fff"; c.beginPath(); c.arc(x + 7, y - 1, 4, 0, Math.PI * 2); c.fill(); }
       const a = mood === "angry" ? 14 : mood === "scared" || mood === "shock" ? -12 : mood === "smug" ? -5 : 0, sg = i ? -1 : 1;
       c.strokeStyle = "#7a4a22"; c.lineWidth = 11; c.beginPath(); c.moveTo(x - 22, y - 34 - (a * sg) / 2); c.lineTo(x + 22, y - 34 + (a * sg) / 2); c.stroke(); c.strokeStyle = "#1d1d22"; c.lineWidth = 7;
     });
     c.fillStyle = "#5a1a1a";
-    if (open > 0.06) { c.beginPath(); c.ellipse(128, 190, 30 - 6 * open, 6 + 26 * open, 0, 0, Math.PI * 2); c.fill(); c.stroke(); c.fillStyle = "#fff"; c.fillRect(110, 184 - 22 * open, 36, 7); }
+    if (open > 0.06) { c.beginPath(); c.ellipse(128, 186, 34 - 6 * open, 7 + 30 * open, 0, 0, Math.PI * 2); c.fill(); c.stroke(); c.fillStyle = "#e0606a"; c.beginPath(); c.ellipse(128, 196 + 14 * open, 16, 5 + 6 * open, 0, 0, Math.PI * 2); c.fill(); c.fillStyle = "#fff"; c.fillRect(108, 180 - 26 * open, 40, 9); c.fillStyle = "#5a1a1a"; c.fillRect(124, 180 - 26 * open, 10, 9); }
     else if (mood === "happy" || mood === "smug") { c.fillStyle = "#fff"; c.beginPath(); c.moveTo(92, 178); c.quadraticCurveTo(128, 222, 164, 178); c.closePath(); c.fill(); c.stroke(); c.fillStyle = "#1d1d22"; c.fillRect(122, 178, 12, 16); }
     else { c.beginPath(); c.ellipse(128, 192, 16, mood === "shock" ? 20 : 11, 0, 0, Math.PI * 2); c.fill(); c.stroke(); }
     ft.needsUpdate = true;
@@ -575,6 +584,8 @@ function buildEarl3D(k: Kit) {
     head.rotation.z = deg(r[4]) * kk * 0.6 + 0.03 * Math.sin(t * 3); head.position.y = 0.62 + 0.008 * Math.sin(t * 2.2);
     torso.scale.set(1, 1 + 0.012 * Math.sin(t * 2.2), 1);
     beard.position.y = 0.3 - 0.03 * open;
+    const useL = (run || walk) ? false : r[0] > r[2], Pp = useL ? PL : PR, Po = useL ? PR : PL;
+    Pp.beer.visible = p.prop === "beer"; Pp.flag.visible = p.prop === "flag"; Po.beer.visible = Po.flag.visible = false;
     drawFace(p.mood, open, t);
   };
   root.visible = false;

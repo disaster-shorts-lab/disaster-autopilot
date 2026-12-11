@@ -57,3 +57,11 @@ def test_earl_boots_are_mirrored_not_deformed():
     s = (SRC / "Comedy.tsx").read_text(encoding="utf-8")
     assert "18 + 30 * d" not in s   # la forma antigua que se deformaba con d = -1
     assert "scale(${d},1)" in s      # la bota se refleja entera
+
+
+def test_earl_is_3d_on_3d_sets():
+    """Luis eligió (11-12-2026) Earl en 3D de dibujos en los escenarios 3D: misma luz, contorno y sombra que el escenario."""
+    c = (SRC / "Comedy.tsx").read_text(encoding="utf-8")
+    assert 'gd0 && g.who === "earl" && g.look !== "2d"' in c   # el SVG no lo dibuja en 3D
+    t = (SRC / "Toon3D.tsx").read_text(encoding="utf-8")
+    assert "function buildEarl3D" in t and "SpeechCtx" in t   # el 3D lo dibuja y habla con la voz
