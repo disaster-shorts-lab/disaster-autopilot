@@ -165,11 +165,17 @@ const PCAM = new THREE.PerspectiveCamera();
 const toScreen = (v: THREE.Vector3) => { const p = v.clone().project(PCAM); return { x: (p.x + 1) / 2 * W, y: (1 - p.y) / 2 * H }; };
 /** Dónde y de qué tamaño se dibuja una persona 2D en el escenario 3D: `fx` = posición horizontal pedida (0–1 del ancho, en el plano de partida).
  *  Devuelve pies en pantalla (x, y) y alto en píxeles de 1,8 m, limitado a 1/4 de la pantalla. */
-export function personWorld(name: string, fx: number, frac?: number) {
+export function personWorld(name: string, fx: number, frac?: number, t = 0) {
   const d = camDef(name), f = frac ? fitPerson(name, frac) : { Z: d.stand, dy: 0 };
   poseCamera(PCAM, d, 0, f.dy);
-  const a = toScreen(new THREE.Vector3(0, 0, f.Z)).x, b = toScreen(new THREE.Vector3(1, 0, f.Z)).x;
-  return { X: (fx * W - a) / (b - a), Z: f.Z };
+  let a = toScreen(new THREE.Vector3(0, 0, f.Z)).x, b = toScreen(new THREE.Vector3(1, 0, f.Z)).x;
+  let X = (fx * W - a) / (b - a);
+  // nunca fuera del encuadre aunque la cámara gire (misma regla que el 2D): el cuerpo entero dentro de la pantalla
+  poseCamera(PCAM, d, t, f.dy);
+  a = toScreen(new THREE.Vector3(0, 0, f.Z)).x; b = toScreen(new THREE.Vector3(1, 0, f.Z)).x;
+  const h = toScreen(new THREE.Vector3(X, 0, f.Z)).y - toScreen(new THREE.Vector3(X, PERSON_M, f.Z)).y, m = 0.32 * h + 40;
+  const sx = a + X * (b - a); if (sx < m) X = (m - a) / (b - a); else if (sx > W - m) X = (W - m - a) / (b - a);
+  return { X, Z: f.Z };
 }
 
 export function personOnSet(name: string, t: number, fx: number, frac?: number): { x: number; y: number; h: number } {
@@ -588,6 +594,9 @@ function buildEarl3D(k: Kit) {
     Pp.beer.visible = p.prop === "beer"; Pp.flag.visible = p.prop === "flag"; Po.beer.visible = Po.flag.visible = false;
     drawFace(p.mood, open, t);
   };
+  root.updateMatrixWorld(true);
+  const hgt = new THREE.Box3().setFromObject(root).max.y;
+  root.scale.setScalar(PERSON_M / hgt);   // norma común: mide 1,8 m de las botas a la gorra
   root.visible = false;
   return { root, pose };
 }
@@ -607,7 +616,7 @@ export const Toon3D: React.FC<{ name: string; t: number; opacity?: number; size?
     }
     b.ups.forEach((u) => u(t));
     e3.root.visible = !!person;
-    if (person) { const w = personWorld(b.name, person.fx, person.size ?? size); e3.pose(person, t, mouth, w.X, w.Z); }
+    if (person) { const w = personWorld(b.name, person.fx, person.size ?? size, t); e3.pose(person, t, mouth, w.X, w.Z); }
     // cámara: deriva lateral lenta y acercamiento; el punto de mira no se mueve (el suelo bajo Earl casi no se desliza)
     const c = b.cam; poseCamera(c, camDef(b.name), t, size ? fitPerson(b.name, size).dy : 0);
     rRef.current.render(b.s, c);
