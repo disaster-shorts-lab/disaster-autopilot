@@ -577,6 +577,13 @@
     "duration_s": 49.33,
     "bleeps": 4
    }
+  },
+  {
+   "id": "2026-12-11-car-only-drives-to-ohio-01-en",
+   "case": "Earl: car only drives to Ohio (humor)",
+   "pillar": "comedy",
+   "style": "infographic",
+   "status": "drafted"
   }
  ],
  "series_pending": []

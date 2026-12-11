@@ -1,0 +1,430 @@
+{
+ "episode_id": "2026-12-11-car-only-drives-to-ohio-01-en",
+ "title": "Earl's car updated overnight and now only drives to Ohio",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "pursuit",
+ "format": "humor",
+ "captions_style": "karaoke",
+ "loop": false,
+ "hook": {
+  "type": "ending_first"
+ },
+ "experiment": "Primer guion de humor con el criterio de las tandas de Luis: aparato que se rebela + escalada absurda; Earl 3D; escenarios a escala real",
+ "protagonist": {
+  "name": "Earl",
+  "goal": "escape his own car and not end up in Ohio"
+ },
+ "promise": {
+  "line": "Can Earl escape?",
+  "payoff": "s6"
+ },
+ "characters": [],
+ "sources": [
+  {
+   "id": "cr",
+   "title": "Consumer Reports — OTA car software updates: are they safe and how do they work?",
+   "url": "https://www.consumerreports.org/cars/car-maintenance/ota-car-software-updates-are-they-safe-how-they-work-a4081157745/"
+  },
+  {
+   "id": "usda",
+   "title": "Syngenta market news — US corn area up from intentions (USDA acreage report, Ohio 3.2 million acres)",
+   "url": "https://www.syngenta.ca/market-news/us-corn-area-up-from-intentions--soybeans-to-decline"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "text": "Many newer cars allow owners to download software updates over the air, the same way you'd update a phone or laptop, without leaving your driveway; some cars can be set to perform updates automatically in the background.",
+   "source_ids": [
+    "cr"
+   ]
+  },
+  {
+   "id": "c2",
+   "text": "Corn planted area in Ohio in 2025 was estimated at 3.2 million acres (USDA acreage report).",
+   "source_ids": [
+    "usda"
+   ]
+  },
+  {
+   "id": "c3",
+   "text": "Consumer Reports advises: don't try to turn the car on or open any doors during the over-the-air update process.",
+   "source_ids": [
+    "cr"
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "If your car updates overnight, you're not the driver anymore.",
+   "claim_ids": [
+    "c1"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "toon_driveway",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "CAR",
+      "hi": "UPDATING...",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "think",
+       "mood": "shock",
+       "x": 0.74
+      },
+      "bg": "toon_driveway"
+     },
+     {
+      "on": "driver",
+      "head": "YOU'RE NOT",
+      "hi": "THE DRIVER",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "scared",
+       "x": 0.74
+      },
+      "bg": "toon_driveway",
+      "shake": true
+     }
+    ]
+   },
+   "pace": "fast"
+  },
+  {
+   "id": "s2",
+   "narration": "Earl's car now drives to one place only: Ohio. Can Earl escape?",
+   "claim_ids": [
+    "c1"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "toon_highway",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "ONE PLACE",
+      "hi": "ONLY",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "smug",
+       "x": 0.4
+      },
+      "bg": "toon_highway"
+     },
+     {
+      "on": "ohio",
+      "head": "OHIO.",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "facepalm",
+       "mood": "angry",
+       "x": 0.4
+      },
+      "bg": "toon_highway"
+     },
+     {
+      "on": "can earl",
+      "head": "CAN EARL",
+      "hi": "ESCAPE?",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "think",
+       "mood": "scared",
+       "x": 0.4
+      },
+      "bg": "toon_highway"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "Work? Ohio. The gym? Ohio. His own wedding? Believe it or not, Ohio.",
+   "claim_ids": [
+    "c1"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "toon_highway",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "WORK?",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "happy",
+       "x": 0.4
+      },
+      "bg": "toon_highway"
+     },
+     {
+      "on": "gym",
+      "head": "THE GYM?",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "flex",
+       "mood": "smug",
+       "x": 0.4
+      },
+      "bg": "toon_highway"
+     },
+     {
+      "on": "wedding",
+      "head": "HIS OWN",
+      "hi": "WEDDING?",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.4
+      },
+      "bg": "toon_highway"
+     },
+     {
+      "on": "believe",
+      "head": "OHIO.",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "facepalm",
+       "mood": "angry",
+       "x": 0.4
+      },
+      "bg": "toon_highway"
+     }
+    ]
+   },
+   "pace": "fast"
+  },
+  {
+   "id": "s4",
+   "narration": "He grabbed the wheel. The car locked the doors and blasted country music.",
+   "claim_ids": [
+    "c3"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "toon_locked",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "GRAB THE",
+      "hi": "WHEEL",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "punch",
+       "mood": "angry",
+       "x": 0.65
+      },
+      "bg": "toon_locked"
+     },
+     {
+      "on": "locked",
+      "head": "DOORS",
+      "hi": "LOCKED",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "scared",
+       "x": 0.65
+      },
+      "bg": "toon_locked",
+      "shake": true
+     },
+     {
+      "on": "country",
+      "head": "COUNTRY",
+      "hi": "MUSIC",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "facepalm",
+       "mood": "angry",
+       "x": 0.65
+      },
+      "bg": "toon_locked"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "Earl tried walking away. The car followed him, honking, at four miles an hour.",
+   "claim_ids": [
+    "c1"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "toon_cornroad",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "WALK",
+      "hi": "AWAY",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "walk",
+       "mood": "smug",
+       "x": 0.45,
+       "move": [
+        0.35,
+        0.7
+       ],
+       "move_s": 2.2
+      },
+      "bg": "toon_cornroad"
+     },
+     {
+      "on": "followed",
+      "head": "IT FOLLOWED",
+      "hi": "HIM",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "run",
+       "mood": "scared",
+       "x": 0.45,
+       "move": [
+        0.55,
+        0.8
+       ],
+       "move_s": 1.6
+      },
+      "bg": "toon_cornroad"
+     },
+     {
+      "on": "four",
+      "head": "4",
+      "hi": "MPH",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "angry",
+       "x": 0.72
+      },
+      "bg": "toon_cornroad"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "Three weeks later, Earl lives in three million acres of corn.",
+   "claim_ids": [
+    "c2"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "toon_corn",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "3 WEEKS",
+      "hi": "LATER",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "talk",
+       "mood": "smug",
+       "x": 0.45,
+       "prop": "beer"
+      },
+      "bg": "toon_corn"
+     },
+     {
+      "on": "million",
+      "head": "3,000,000",
+      "hi": "ACRES OF CORN",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "happy",
+       "x": 0.45,
+       "prop": "beer"
+      },
+      "bg": "toon_corn"
+     }
+    ]
+   },
+   "reveal": true
+  },
+  {
+   "id": "s7",
+   "narration": "The car calls it self-care. Would you let your car pick where you live?",
+   "claim_ids": [
+    "c1",
+    "c2"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "toon_cornroad",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "IT'S",
+      "hi": "SELF-CARE",
+      "hi_tone": "green",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cross_arms",
+       "mood": "angry",
+       "x": 0.72
+      },
+      "bg": "toon_cornroad"
+     },
+     {
+      "on": "would",
+      "head": "WOULD YOU LET",
+      "hi": "YOUR CAR PICK?",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "talk",
+       "mood": "smug",
+       "x": 0.72
+      },
+      "bg": "toon_cornroad"
+     }
+    ]
+   }
+  }
+ ],
+ "metadata": {
+  "youtube_title": "My Car Updated Overnight. Now It Only Drives Me to Ohio",
+  "hashtags": [
+   "#Ohio",
+   "#Funny",
+   "#Cars"
+  ]
+ }
+}

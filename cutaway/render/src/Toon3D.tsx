@@ -129,6 +129,9 @@ const CAMS: Record<string, CamDef> = {
   toon_river: { pos: [0, 4.2, 11.5], look: [0, 1.6, -3], fov: 42, stand: 0.2 },
   toon_nursery: { pos: [0, 2.6, 8.5], look: [0, 1.7, -1.5], fov: 44, stand: 0.6, orbit: 0.9 },
   toon_corn: { pos: [0, 3.2, 11], look: [0, 2.0, -2], fov: 42, stand: 0.0 },
+  toon_cornroad: { pos: [0, 3.2, 11], look: [0, 2.0, -2], fov: 42, stand: 1.4 },
+  toon_driveway: { pos: [0, 3.0, 11], look: [-1, 2.1, 0], fov: 42, stand: 1.1 },
+  toon_locked: { pos: [0, 3.0, 11], look: [-1, 2.1, 0], fov: 42, stand: 1.1, orbit: 1.0 },
   toon_airport: { pos: [0, 3.0, 11], look: [0, 2.0, -2], fov: 42, stand: 0.6 },
   toon_whitehouse: { pos: [0, 3.5, 26], look: [0, 6, -36], fov: 42, stand: 0.0 },
   toon_launch: { pos: [0, 4, 16], look: [0, 12, -26], fov: 48, stand: 0.6 },
@@ -140,6 +143,7 @@ const CAMS: Record<string, CamDef> = {
 /** Dirección del sol de cada escenario (la misma que su k.light): el personaje 2D se sombrea y proyecta sombra igual que el 3D. */
 const SUN: Record<string, [number, number, number]> = {
   toon_suburb: [6, 10, 6], toon_river: [-6, 9, 5], toon_nursery: [3, 9, 7], toon_corn: [-5, 10, 6], toon_airport: [6, 10, 6],
+  toon_driveway: [6, 10, 6], toon_locked: [6, 10, 6], toon_cornroad: [-5, 10, 6],
   toon_whitehouse: [6, 10, 6], toon_launch: [-6, 8, 6], toon_liftoff: [-6, 8, 6], toon_living: [4, 9, 6], toon_highway: [6, 10, 6], toon_forest: [4, 10, 4],
 };
 export const sunOf = (name: string) => SUN[name] ?? SUN.toon_suburb;
@@ -227,7 +231,7 @@ function camera(k: Kit, name: string): Built {
 }
 
 // ------------------------------------------------------------------ escenarios
-function suburb(): Built {
+function suburb(v: "" | "driveway" | "locked" = ""): Built {
   const k = new Kit(); k.light();
   k.ground(0x7cc95a);
   const road = new THREE.Mesh(new THREE.PlaneGeometry(80, 5.2), T(0x55585f)); road.rotation.x = -Math.PI / 2; road.position.set(0, 0.01, -3.3); road.receiveShadow = true; road.userData.plane = true; k.s.add(road);
@@ -238,12 +242,25 @@ function suburb(): Built {
   k.house(-9, -9, 0xe8f0c8, 0x8a3a2a, 0.3, 0.9); k.house(9, -9, 0xf0e0b0, 0x2a5a4a, -0.3, 0.9);
   [[-6.2, -5.2, 1.1], [2.3, -5.6, 0.9], [6.6, -5.0, 1.2], [-1.7, -9.5, 1.3], [7.5, -11, 1.4], [-7.5, -11, 1.4]].forEach(([x, z, s], i) => k.tree(x, z, s, [0x4caf50, 0x43a047, 0x5cbf5a][i % 3], i));
   });
-  k.fence(-6, 6, 0.2);
+  if (v) {   // entrada de casa con el coche eléctrico de Earl (vídeo del coche que solo va a Ohio)
+    k.fence(1.6, 8, 0.2);
+    flat(k, 0xbdb8ae, 3.4, 3.6, -1.4, 0.018, -1.6);
+    const ev = k.car(0xf4f4f4, -1.4, -1.9, 0.12);
+    k.box(2.0, 0.05, 1.5, 0x1d1d22, -0.2, 1.47, 0, 0.02, ev.body);   // techo de cristal negro
+    const lights = [0.8, -0.8].map((z) => k.box(0.06, 0.14, 0.4, 0xffffff, 2.16, 0.75, z, 0.02, ev.body));
+    k.ups.push((t) => lights.forEach((l) => { const on = v === "driveway" ? Math.sin(t * 5) > 0 : true; l.material = T(on ? 0x9ad6ff : 0xdddddd, on ? 0.9 : 0); }));
+    if (v === "locked") {
+      k.ups.push((t) => { ev.body.rotation.z = 0.035 * Math.sin(t * 22); ev.body.rotation.x = 0.03 * Math.sin(t * 17); });   // la música a todo volumen lo hace temblar
+      const notes = [...Array(6)].map((_, i) => { const g = k.group(0, 0, 0); g.userData.air = true;
+        k.ball(0.12, 0x1d1d22, 0, 0, 0, g).scale.set(1.2, 0.9, 0.6); k.box(0.03, 0.45, 0.03, 0x1d1d22, 0.12, 0.22, 0, 0.01, g); if (i % 2) k.box(0.22, 0.05, 0.03, 0x1d1d22, 0.22, 0.44, 0, 0.01, g); return g; });
+      k.ups.push((t) => notes.forEach((g, i) => { const p = (t * 0.6 + i / 6) % 1; g.position.set(-1.4 + (i - 2.5) * 0.5 + 0.4 * Math.sin(t * 3 + i), 1.6 + 3 * p, -1.9); g.rotation.z = 0.4 * Math.sin(t * 4 + i); g.scale.setScalar(p < 0.1 ? p * 10 : 1); }));
+    }
+  } else k.fence(-6, 6, 0.2);
   k.flag(-4.2, -0.2, 2.6);
   const mb = k.group(4.6, 0, 0.6); k.cyl(0.05, 0.05, 1.0, 0x8a5a32, 0, 0.5, 0, mb); k.box(0.5, 0.36, 0.3, 0x3a4a9a, 0, 1.1, 0, 0.14, mb);
   const cars = [k.car(0xe74c3c, 0, -4.5, 0), k.car(0x2e86de, 0, -2.1, Math.PI, true), k.car(0xf1c40f, 0, -4.5, 0)];
   k.ups.push((t) => cars.forEach((c, i) => { const span = 60, dir = i === 1 ? -1 : 1; const p = ((t * 6 + i * 20) % span) - span / 2; c.g.position.x = dir * p; c.body.position.y = 0.02 * Math.sin(t * 18 + i); c.wheels.forEach((w) => (w.rotation.y = t * 9 * dir)); }));
-  return camera(k, "toon_suburb");
+  return camera(k, v === "locked" ? "toon_locked" : v ? "toon_driveway" : "toon_suburb");
 }
 
 function river(): Built {
@@ -329,7 +346,7 @@ function nursery(): Built {
 }
 
 /** Maizal: hileras de maíz que se mecen, granero rojo, silo, molino que gira y tractor lejos. */
-function corn(): Built {
+function corn(follow = false): Built {
   const k = new Kit(); k.light(0xfff0c8, 0xcfe6ff, 0x8a6a3a, -5, 10, 6, 2.1);
   k.ground(0xb08c4e);
   const stalk = (x: number, z: number, i: number) => {
@@ -361,7 +378,12 @@ function corn(): Built {
   [[-0.5, 0.55, 0.55], [0.6, 0.35, 0.35]].forEach(([x, r]) => { [-0.55, 0.55].forEach((z) => { const w = k.cyl(r, r, 0.25, 0x2a2a2e, x, r, z, tr, 14); w.rotation.x = Math.PI / 2; }); });
   k.ups.push((t) => { tr.position.x = ((t * 1.2) % 24) - 12; });
   });
-  return camera(k, "toon_corn");
+  if (follow) {   // el coche eléctrico de Earl le sigue despacio por el camino del maizal
+    flat(k, 0x9a7a4a, 400, 2.4, 0, 0.015, -0.4);
+    const ev = k.car(0xf4f4f4, -8, -0.4, 0); k.box(2.0, 0.05, 1.5, 0x1d1d22, -0.2, 1.47, 0, 0.02, ev.body);
+    k.ups.push((t) => { ev.g.position.x = -4.6 + Math.min(t, 6) * 0.9; ev.wheels.forEach((w) => (w.rotation.y = Math.min(t, 6) * 3)); });
+  }
+  return camera(k, follow ? "toon_cornroad" : "toon_corn");
 }
 
 /** Aeropuerto: pista, terminal acristalada, torre con radar que gira y un avión que despega. */
@@ -525,7 +547,7 @@ function forest(): Built {
   return camera(k, "toon_forest");
 }
 
-const SETS: Record<string, () => Built> = { toon_suburb: suburb, toon_river: river, toon_nursery: nursery, toon_corn: corn, toon_airport: airport,
+const SETS: Record<string, () => Built> = { toon_suburb: () => suburb(), toon_driveway: () => suburb("driveway"), toon_locked: () => suburb("locked"), toon_cornroad: () => corn(true), toon_river: river, toon_nursery: nursery, toon_corn: () => corn(), toon_airport: airport,
   toon_whitehouse: whitehouse, toon_launch: () => launch(false), toon_liftoff: () => launch(true), toon_living: living, toon_highway: highway, toon_forest: forest };
 export const TOON_SETS = Object.keys(SETS);
 

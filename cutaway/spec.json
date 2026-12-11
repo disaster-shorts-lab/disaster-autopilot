@@ -433,7 +433,10 @@
     "toon_living",
     "toon_highway",
     "toon_forest",
-    "toon_liftoff"
+    "toon_liftoff",
+    "toon_driveway",
+    "toon_locked",
+    "toon_cornroad"
   ],
   "info_tones": [
     "white",
