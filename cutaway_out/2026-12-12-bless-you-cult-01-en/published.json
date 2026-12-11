@@ -1,0 +1,20 @@
+{
+  "episode_id": "2026-12-12-bless-you-cult-01-en",
+  "mode": "now",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "post_id": "6b1c795a1b20caaad502802f"
+    },
+    "tiktok": {
+      "ok": true,
+      "post_id": "6b1c7964a005c256b6185e4e"
+    },
+    "youtube": {
+      "ok": true,
+      "post_id": "6b1c7970a005c256b618666b"
+    }
+  },
+  "due_at": null,
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1797028184/mayday/episodes/2026-12-12-bless-you-cult-01-en/76cfe7f192fdb3d49761.mp4"
+}
