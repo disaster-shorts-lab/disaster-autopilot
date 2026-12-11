@@ -93,6 +93,13 @@ const BG: Record<string, [string, string]> = {
   toon_highway_cult: ["#7ec4f0", "#d7efff"],
   toon_whitehouse_cult: ["#7ec4f0", "#d7efff"],
   toon_coffee_survey: ["#7ec4f0", "#d7efff"],
+  toon_living_captcha: ["#7ec4f0", "#d7efff"],
+  toon_living_robot: ["#7ec4f0", "#d7efff"],
+  toon_suburb_bots: ["#7ec4f0", "#d7efff"],
+  toon_whitehouse_bots: ["#7ec4f0", "#d7efff"],
+  toon_whitehouse_ask: ["#7ec4f0", "#d7efff"],
+  toon_whitehouse_study: ["#7ec4f0", "#d7efff"],
+  toon_living_toast: ["#7ec4f0", "#d7efff"],
 };
 
 const Background: React.FC<{ bg: string; ground: boolean; t: number; uid: string }> = ({ bg, ground, t, uid }) => {

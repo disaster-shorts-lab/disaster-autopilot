@@ -96,6 +96,17 @@ class Kit {
     this.ups.push((t) => { b.rotation.x = bow + 0.05 * Math.sin(t * 3 + i); });   // se balancean al cantar
     return g;
   }
+  /** Aspiradora robot (vídeo del CAPTCHA, 12-12-2026): disco de 34 cm × 9 cm, parachoques, botón y luz azul que parpadea. Escala real. */
+  vacuum(x: number, z: number, i = 0) {
+    const g = this.solid(this.group(x, 0, z), "robot"); g.rotation.y = rnd(i + 9) * 6.28;
+    this.cyl(0.17, 0.17, 0.075, 0xf4f4f2, 0, 0.0475, 0, g, 28);
+    this.cyl(0.172, 0.172, 0.03, 0x2a2c32, 0, 0.03, 0, g, 28);                                  // parachoques
+    this.cyl(0.12, 0.12, 0.012, 0xc8ccd2, 0, 0.09, 0, g, 24);                                   // tapa
+    this.cyl(0.03, 0.03, 0.012, 0xc8ccd2, 0, 0.098, 0.07, g, 12);                               // botón
+    const led = this.ball(0.018, 0x3aa0ff, 0, 0.09, 0.13, g); led.material = T(0x3aa0ff, 0.9);
+    this.ups.push((t) => { led.visible = Math.sin(t * 6 + i) > -0.3; });
+    return g;
+  }
   bush(x: number, z: number, s = 1, c = 0x3f9a44, i = 0) {
     const g = this.group(x, 0, z); g.scale.setScalar(s); g.userData.kind = "plant";
     this.ball(0.45, shade(c, 0.85), -0.3, 0.32, 0, g); this.ball(0.5, c, 0.15, 0.38, 0.05, g); this.ball(0.36, shade(c, 1.12), 0.05, 0.62, 0.12, g);
@@ -478,6 +489,13 @@ function suburb(v: "" | "driveway" | "locked" = ""): Built {
   // cada carril en su sentido y a su velocidad: los coches del mismo carril nunca se alcanzan y los de carriles distintos no se tocan
   const cars = [k.car(0xe74c3c, 0, RZ - 1.6, 0), k.car(0x2e86de, 0, RZ + 1.6, Math.PI, true), k.car(0xf1c40f, 0, RZ - 1.6, 0)];
   k.ups.push((t) => cars.forEach((c, i) => { const span = 90, dir = i === 1 ? -1 : 1; const p = ((t * 6 + i * 30) % span) - span / 2; c.g.position.x = dir * p; c.body.position.y = 0.02 * Math.sin(t * 18 + i); c.wheels.forEach((w) => (w.rotation.y = t * 9 * dir)); }));
+  if (BOT === "bots") {   // fila de aspiradoras robot detrás de Earl, delante de la valla (antes del buzón: nunca lo tocan); avanzan a tirones
+    const vs = [...Array(8)].map((_, i) => ({ v: k.vacuum(0.2 + i * 0.45, 0.65, i), x: 0.2 + i * 0.45 }));
+    k.ups.push((t) => vs.forEach(({ v, x }, i) => { v.position.x = x + 0.12 * Math.sin(t * 3); v.rotation.y = -Math.PI / 2 + 0.15 * Math.sin(t * 5 + i); }));
+    // plano de detalle a ras de suelo: la cámara mira la fila desde su cabeza (34 cm a tamaño real no se leen en el plano general)
+    const eye = k.group(0.2, 0.2, 0.65); eye.rotation.y = -Math.PI / 2 + 0.5; eye.userData.air = true; k.focus = eye;
+    k.ups.push((t) => { eye.position.x = 0.2 + 0.12 * Math.sin(t * 3); });
+  }
   [[-8.5, -1.2], [8.2, -1.4], [-5.5, -2.0]].forEach(([x, z], i) => k.bush(x, z, 1.0, 0x3f9a44, i));
   return camera(k, v === "locked" ? "toon_locked" : v ? "toon_driveway" : "toon_suburb");
 }
@@ -718,6 +736,9 @@ function whitehouse(): Built {
   [-7.5, -4.5, 4.5, 7.5].forEach((x, j) => { flat(k, 0x6a4a2a, 2.4, 0.8, x, 0.012, -2.0); [-0.8, -0.3, 0.2, 0.7].forEach((fx, q) => k.ball(0.14, [0xd6262e, 0xffffff, 0x2a6ad6][(j + q) % 3], x + fx, 0.14, -2.0)); });
   [-10, -6, 6, 10].forEach((x, j) => k.bush(x, -2.6, 1.2, 0x3f8a3a, j));
   if (CULT === "lawn") [-2.4, -4.0].forEach((z, r) => [-1.0, 0.2, 1.4, 2.6, 3.8, 7.9].forEach((x, j) => { if (r === 1 && j === 5) return; k.cultist(x + r * 0.6, z, r * 20 + j, 0.25); }));
+  if (BOT === "army" || BOT === "ask" || BOT === "study") vacuumArmy(k, [-4.3, -3.85, -3.4, -2.95, -2.5, -2.05, -1.6, -1.15, -0.7, -0.25, 0.2, 0.65, 2.6, 3.05, 3.5, 3.95, 4.4], [-0.7]);   // junto a Earl, detrás de él (lejos no se verían: 34 cm)
+  if (BOT === "ask" || BOT === "study") lectern(k, CAMS.toon_whitehouse);
+  if (BOT === "army") { const eye = k.group(-0.25, 0.22, -0.7); eye.rotation.y = 1.15; eye.userData.air = true; k.focus = eye; }   // plano bajo del ejército
   // valla negra entre la fuente y el personaje
   for (let x = -12; x <= 12; x += 0.35) { k.box(0.06, 1.4, 0.06, 0x1d1d22, x, 0.7, -1.2, 0.01); k.mesh(new THREE.ConeGeometry(0.06, 0.15, 6), 0xc8a24a, x, 1.47, -1.2, 0); }
   k.box(24.5, 0.08, 0.06, 0x1d1d22, 0, 1.25, -1.2, 0.01); k.box(24.5, 0.08, 0.06, 0x1d1d22, 0, 0.25, -1.2, 0.01);
@@ -792,6 +813,10 @@ function living(): Built {
   const lp = k.group(4.6, 0, -2.6); k.cyl(0.25, 0.3, 0.08, 0x1d1d22, 0, 0.04, 0, lp); k.cyl(0.03, 0.03, 2.6, 0x1d1d22, 0, 1.3, 0, lp); k.cyl(0.25, 0.4, 0.45, 0xf2e2a8, 0, 2.7, 0, lp);
   [[-0.3, 0], [0.1, 0.3]].forEach(([x, z]) => k.cyl(0.07, 0.07, 0.2, 0xc9d3dc, x + 1.6, 0.1, z - 1.0));
   const lying = k.cyl(0.07, 0.07, 0.2, 0xc9d3dc, 1.4, 0.07, -0.7); lying.rotation.z = Math.PI / 2;
+  if (BOT) {   // vídeo del CAPTCHA: mesa con el ordenador; en «robot», tres aspiradoras dando vueltas detrás de Earl
+    botDesk(k);
+    if (BOT === "robot") { const vs = [0, 1, 2, 3].map((i) => k.vacuum(-1.2, 0.0, i)); k.ups.push((t) => vs.forEach((v, i) => { const a = t * 0.9 + (i * Math.PI) / 2; v.position.set(-1.2 + 0.6 * Math.cos(a), 0, -0.25 + 0.35 * Math.sin(a)); v.rotation.y = -a; })); }
+  }
   return camera(k, "toon_living");
 }
 
@@ -858,6 +883,8 @@ function forest(): Built {
 
 // ------------------------------------------------------------------ pantalla de propinas (vídeo de las propinas, 11-12-2026)
 let TIP: "" | "still" | "roll" = "";
+let BOT: "" | "grid" | "robot" | "bots" | "army" | "ask" | "study" | "toast" = "";   // vídeo del CAPTCHA (12-12-2026)
+const withBot = (fn: () => Built, mode: typeof BOT) => () => { BOT = mode; try { return fn(); } finally { BOT = ""; } };
 let CULT: "" | "bow" | "crowd" | "temple" | "board" | "lawn" | "survey" | "left" = "";
 const withCult = (fn: () => Built, mode: typeof CULT) => () => { CULT = mode; try { return fn(); } finally { CULT = ""; } };
 const withTip = (fn: () => Built, mode: "still" | "roll" = "still") => () => { TIP = mode; try { return fn(); } finally { TIP = ""; } };
@@ -891,6 +918,79 @@ function tipStand(k: Kit, d: CamDef, name: string) {
   const scr = tipScreen(k, 1.04, 0.74); scr.position.set(0, 0.36, 0.035); head.add(scr); k.focus = scr;
   const mover = TIP === "roll";   // en la calle llega rodando desde la izquierda, por detrás del personaje
   k.ups.push((t) => { g.rotation.y = -0.35 + 0.12 * Math.sin(t * 2.2); head.rotation.z = 0.05 * Math.sin(t * 6); if (mover) g.position.x = X - 3.4 * Math.max(0, 1 - t / 2.5); });
+}
+
+// ------------------------------------------------------------------ vídeo del CAPTCHA (12-12-2026)
+/** Pantalla «I'm not a robot»: cuadrícula 3×3 de semáforos con «WRONG» que salta, «ROBOT DETECTED» o el estudio real (UC Irvine). */
+function captchaScreen(k: Kit, w: number, h: number, mode: typeof BOT) {
+  const cv = document.createElement("canvas"); cv.width = 512; cv.height = Math.round(512 * h / w); const c = cv.getContext("2d")!; const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false })), H2 = cv.height;
+  const light = (x: number, y: number, s: number, on: number) => {   // semáforo de dibujo
+    c.fillStyle = "#555a62"; c.fillRect(x + s * 0.46, y + s * 0.55, s * 0.08, s * 0.45);
+    c.fillStyle = "#1d1d22"; c.fillRect(x + s * 0.34, y + s * 0.08, s * 0.32, s * 0.5);
+    ["#ff3a3a", "#ffd23a", "#3ad06a"].forEach((col, j) => { c.fillStyle = j === on ? col : "#3a3a3a"; c.beginPath(); c.arc(x + s * 0.5, y + s * (0.17 + j * 0.16), s * 0.06, 0, 6.3); c.fill(); });
+  };
+  k.ups.push((t) => {
+    c.textAlign = "center"; c.textBaseline = "middle";
+    if (mode === "robot") {
+      c.fillStyle = Math.sin(t * 7) > 0 ? "#d6262e" : "#8a1a1a"; c.fillRect(0, 0, 512, H2); c.fillStyle = "#fff";
+      c.font = "900 70px Montserrat, Arial"; c.fillText("ROBOT", 256, H2 * 0.38); c.fillText("DETECTED", 256, H2 * 0.62); tex.needsUpdate = true; return;
+    }
+    if (mode === "study") {
+      c.fillStyle = "#ffffff"; c.fillRect(0, 0, 512, H2); c.fillStyle = "#1d1d22"; c.font = "900 40px Montserrat, Arial"; c.fillText("REAL STUDY", 256, H2 * 0.16);
+      c.fillStyle = "#d6262e"; c.font = "900 66px Montserrat, Arial"; c.fillText("BOTS BEAT", 256, H2 * 0.42); c.fillText("HUMANS", 256, H2 * 0.64);
+      c.fillStyle = "#555a62"; c.font = "700 26px Montserrat, Arial"; c.fillText("UC Irvine, 2023", 256, H2 * 0.86); tex.needsUpdate = true; return;
+    }
+    c.fillStyle = "#ffffff"; c.fillRect(0, 0, 512, H2);
+    c.fillStyle = "#2a6ad6"; c.fillRect(0, 0, 512, H2 * 0.2); c.fillStyle = "#fff"; c.font = "700 24px Montserrat, Arial"; c.fillText("Select all images with", 256, H2 * 0.06); c.font = "900 36px Montserrat, Arial"; c.fillText("TRAFFIC LIGHTS", 256, H2 * 0.14);
+    const s0 = Math.min(512 / 3, H2 * 0.78 / 3), x0 = (512 - 3 * s0) / 2, y0 = H2 * 0.21;
+    for (let i = 0; i < 9; i++) { const x = x0 + (i % 3) * s0, y = y0 + Math.floor(i / 3) * s0; c.fillStyle = i % 2 ? "#a8d8f0" : "#bfe6ff"; c.fillRect(x + 3, y + 3, s0 - 6, s0 - 6); if ((i * 5) % 3 !== 1) light(x, y, s0, (i + Math.floor(t * 2)) % 3); else { c.fillStyle = "#7a8a9a"; c.fillRect(x + s0 * 0.47, y + s0 * 0.2, s0 * 0.06, s0 * 0.8); } }
+    const sel = Math.floor(t * 2.5) % 9; c.strokeStyle = "#2a6ad6"; c.lineWidth = 8; c.strokeRect(x0 + (sel % 3) * s0 + 6, y0 + Math.floor(sel / 3) * s0 + 6, s0 - 12, s0 - 12);
+    if (mode !== "ask" && t % 1.6 > 1.0) { c.fillStyle = "rgba(214,38,46,0.88)"; c.fillRect(0, H2 * 0.36, 512, H2 * 0.3); c.fillStyle = "#fff"; c.font = "900 80px Montserrat, Arial"; c.fillText("✗ WRONG", 256, H2 * 0.51); }
+    tex.needsUpdate = true;
+  });
+  return m;
+}
+/** Mesa de ordenador del salón (1,2 × 0,6 m, 75 cm) con monitor girado hacia Earl; en «toast», la tostadora-Earl encima. */
+function botDesk(k: Kit) {
+  const d = k.solid(k.group(0.6, 0, -1.6), "desk");
+  k.box(1.3, 0.05, 0.62, 0x9a744a, 0, 0.74, 0, 0.02, d); [[-0.6, -0.26], [0.6, -0.26], [-0.6, 0.26], [0.6, 0.26]].forEach(([x, z]) => k.box(0.05, 0.72, 0.05, 0x5a3a1a, x, 0.36, z, 0.01, d));
+  const mon = k.group(-0.2, 0.765, -0.05, d); mon.rotation.y = -0.25; k.box(0.24, 0.02, 0.16, 0x2a2c32, 0, 0.01, 0, 0.01, mon); k.box(0.05, 0.3, 0.05, 0x2a2c32, 0, 0.17, 0, 0.01, mon);
+  const scr = k.group(0, 0.46, 0.03, mon); k.box(0.66, 0.46, 0.04, 0x1d1d22, 0, 0, 0, 0.02, scr);
+  const cs = captchaScreen(k, 0.6, 0.4, BOT === "robot" ? "robot" : BOT === "toast" ? "robot" : "grid"); cs.position.z = 0.025; scr.add(cs); if (BOT !== "toast") k.focus = cs;
+  k.box(0.42, 0.02, 0.14, 0x3a3e46, -0.15, 0.775, 0.2, 0.005, d); k.box(0.07, 0.025, 0.1, 0x3a3e46, 0.18, 0.778, 0.22, 0.01, d);   // teclado y ratón
+  if (BOT === "toast") toasterEarl(k, d);
+}
+/** Earl convertido en tostadora (final): tostadora cromada de 30 cm con su gorra USA, su mullet, su barba y su cara; suelta tostadas. */
+function toasterEarl(k: Kit, desk: THREE.Group) {
+  const g = k.group(0.38, 0.765, 0.05, desk); g.rotation.y = -0.15;
+  k.box(0.3, 0.19, 0.18, 0xc8ccd2, 0, 0.095, 0, 0.05, g); k.box(0.31, 0.02, 0.19, 0x3a3e46, 0, 0.005, 0, 0.01, g);
+  [-0.05, 0.05].forEach((z) => k.box(0.2, 0.01, 0.03, 0x1d1d22, 0, 0.19, z, 0.005, g));                       // ranuras
+  k.box(0.02, 0.05, 0.03, 0x1d1d22, 0.16, 0.13, 0, 0.005, g);                                                    // palanca
+  const face = label(k, [""], 0.22, 0.15, "#c8ccd2", "#000", 0, 0, 0); face.removeFromParent(); face.position.set(0, 0.1, 0.092); g.add(face);
+  const cv = (face.material as THREE.MeshBasicMaterial).map!.image as HTMLCanvasElement, c = cv.getContext("2d")!;
+  k.ups.push((t) => { const W2 = cv.width, H3 = cv.height; c.fillStyle = "#c8ccd2"; c.fillRect(0, 0, W2, H3); c.fillStyle = "#7a4a22"; c.beginPath(); c.ellipse(W2 / 2, H3 * 0.85, W2 * 0.3, H3 * 0.25, 0, Math.PI, 0); c.fill();
+    c.fillStyle = "#1d1d22"; [0.36, 0.64].forEach((ex) => { c.beginPath(); c.arc(W2 * ex, H3 * 0.38, H3 * (Math.sin(t * 1.7) > 0.95 ? 0.01 : 0.08), 0, 6.3); c.fill(); });
+    c.strokeStyle = "#1d1d22"; c.lineWidth = H3 * 0.04; c.beginPath(); c.arc(W2 / 2, H3 * 0.55, W2 * 0.12, 0.2, Math.PI - 0.2); c.stroke(); (face.material as THREE.MeshBasicMaterial).map!.needsUpdate = true; });
+  const cap = k.mesh(new THREE.SphereGeometry(0.1, 18, 10, 0, Math.PI * 2, 0, Math.PI * 0.45), 0xd6262e, -0.06, 0.19, 0, 0.02, g); cap.scale.set(1, 0.8, 1);
+  k.box(0.12, 0.01, 0.08, 0xd6262e, -0.06, 0.2, 0.1, 0.005, g);
+  k.mesh(new THREE.SphereGeometry(0.06, 12, 8, 0, Math.PI * 2, Math.PI * 0.4, Math.PI * 0.4), 0x7a4a22, -0.06, 0.15, -0.08, 0.015, g);   // mullet por detrás
+  const toast = [-0.05, 0.05].map((z) => { const tt = k.box(0.14, 0.12, 0.02, 0xd8a050, 0.02, 0.16, z, 0.01, g); tt.userData.air = true; return tt; });
+  k.focus = g;
+  k.ups.push((t) => { const p = (t % 2.2) / 2.2, up = p < 0.18 ? Math.sin((p / 0.18) * Math.PI) * 0.14 : 0; toast.forEach((tt, i) => { tt.position.y = 0.13 + up * (1 + 0.2 * i); tt.rotation.x = up * 1.5 * (i ? 1 : -1); }); });
+}
+/** Atril de la Casa Blanca (1,2 m) con el sello y una pantalla encima: el CAPTCHA del Presidente o el estudio. */
+function lectern(k: Kit, d: CamDef) {
+  const g = k.solid(k.group(1.7, 0, d.stand - 0.74), "prop"); g.rotation.y = -0.3;
+  k.box(0.7, 1.15, 0.45, 0x5a3a24, 0, 0.575, 0, 0.04, g); k.box(0.8, 0.06, 0.55, 0x4a2a1a, 0, 1.18, 0, 0.02, g);
+  const seal = label(k, ["★"], 0.34, 0.34, "#2a3f8a", "#f2c84a", 0, 0, 0); seal.removeFromParent(); seal.position.set(0, 0.7, 0.23); g.add(seal);
+  const head = k.group(0, 1.25, -0.05, g); head.rotation.x = -0.35; k.box(0.82, 0.58, 0.05, 0x1d1d22, 0, 0.27, 0, 0.03, head);
+  const scr = captchaScreen(k, 0.76, 0.52, BOT === "study" ? "study" : "ask"); scr.position.set(0, 0.27, 0.03); head.add(scr); k.focus = scr;
+}
+/** Ejército de aspiradoras robot en filas sobre el césped (avanzan y retroceden a la vez: nunca se tocan). */
+function vacuumArmy(k: Kit, xs: number[], zs: number[]) {
+  const all: THREE.Group[] = []; zs.forEach((z, r) => xs.forEach((x, j) => all.push(k.vacuum(x + (r % 2) * 0.25, z, r * 30 + j))));
+  const z0 = all.map((v) => v.position.z); k.ups.push((t) => all.forEach((v, i) => { v.position.z = z0[i] + 0.025 * Math.sin(t * 2.4); }));
 }
 
 /** Cafetería: mostrador con pantalla de cobro girada hacia el cliente, cafetera, vitrina de dulces, pizarra de precios y lámparas. */
@@ -931,7 +1031,9 @@ const SETS: Record<string, () => Built> = { toon_suburb: () => suburb(), toon_dr
   toon_whitehouse: whitehouse, toon_launch: () => launch(false), toon_liftoff: () => launch(true), toon_living: living, toon_highway: highway, toon_forest: forest, toon_coffee: coffee,
   toon_suburb_tip: withTip(() => suburb("driveway"), "roll"), toon_living_tip: withTip(living), toon_airport_tip: withTip(airport), toon_whitehouse_tip: withTip(whitehouse), toon_liftoff_tip: withTip(() => launch(true)),
   toon_suburb_bow: withCult(() => suburb("driveway"), "bow"), toon_corn_cult: withCult(() => corn(), "crowd"), toon_corn_temple: withCult(() => corn(), "temple"), toon_corn_left: withCult(() => corn(), "left"),
-  toon_highway_cult: withCult(highway, "board"), toon_whitehouse_cult: withCult(whitehouse, "lawn"), toon_coffee_survey: withCult(coffee, "survey") };
+  toon_highway_cult: withCult(highway, "board"), toon_whitehouse_cult: withCult(whitehouse, "lawn"), toon_coffee_survey: withCult(coffee, "survey"),
+  toon_living_captcha: withBot(living, "grid"), toon_living_robot: withBot(living, "robot"), toon_suburb_bots: withBot(() => suburb(), "bots"),
+  toon_whitehouse_bots: withBot(whitehouse, "army"), toon_whitehouse_ask: withBot(whitehouse, "ask"), toon_whitehouse_study: withBot(whitehouse, "study"), toon_living_toast: withBot(living, "toast") };
 export const TOON_SETS = Object.keys(SETS);
 
 
@@ -986,6 +1088,10 @@ function buildEarl3D(k: Kit) {
   k.box(0.42, 0.03, 0.3, 0xd6262e, 0, 0.47, 0.3, 0.015, head).rotation.x = 0.15;
   label(k, ["USA"], 0.24, 0.12, "#ffffff", "#d6262e", 0, 0, 0).removeFromParent();
   const usa = label(k, ["USA"], 0.22, 0.11, "#ffffff", "#d6262e", 0, 0.58, 0.27); usa.removeFromParent(); usa.rotation.x = -0.45; head.add(usa);
+  // corona de cartón dorada (vídeo del CAPTCHA): encima de la gorra, solo con prop "crown"
+  const crown = k.group(0, 0.6, 0, head); crown.visible = false;
+  k.mesh(new THREE.CylinderGeometry(0.24, 0.22, 0.1, 24, 1, true), 0xf2c84a, 0, 0, 0, 0.02, crown).material = T(0xf2c84a);
+  for (let q = 0; q < 6; q++) { const a = (q / 6) * Math.PI * 2; const sp = k.mesh(new THREE.ConeGeometry(0.05, 0.12, 6), 0xf2c84a, 0.23 * Math.sin(a), 0.1, 0.23 * Math.cos(a), 0.015, crown); void sp; k.ball(0.025, [0xd6262e, 0x2a6ad6][q % 2], 0.235 * Math.sin(a), 0.0, 0.235 * Math.cos(a), crown); }
   // cara: textura en un plano curvo delante de la calavera
   const fc = document.createElement("canvas"); fc.width = 256; fc.height = 256; const fx = fc.getContext("2d")!; const ft = new THREE.CanvasTexture(fc); ft.colorSpace = THREE.SRGBColorSpace;
   const face = new THREE.Mesh(new THREE.SphereGeometry(0.318, 24, 16, Math.PI * 0.24, Math.PI * 0.52, Math.PI * 0.26, Math.PI * 0.5), new THREE.MeshBasicMaterial({ map: ft, transparent: true }));
@@ -1026,7 +1132,7 @@ function buildEarl3D(k: Kit) {
     torso.scale.set(1, 1 + 0.012 * Math.sin(t * 2.2), 1);
     beard.position.y = 0.3 - 0.03 * open;
     const useL = (run || walk) ? false : r[0] > r[2], Pp = useL ? PL : PR, Po = useL ? PR : PL;
-    Pp.beer.visible = p.prop === "beer"; Pp.flag.visible = p.prop === "flag"; Po.beer.visible = Po.flag.visible = false;
+    crown.visible = p.prop === "crown"; Pp.beer.visible = p.prop === "beer"; Pp.flag.visible = p.prop === "flag"; Po.beer.visible = Po.flag.visible = false;
     drawFace(p.mood, open, t);
   };
   root.updateMatrixWorld(true);

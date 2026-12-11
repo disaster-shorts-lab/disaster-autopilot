@@ -449,7 +449,14 @@
     "toon_corn_left",
     "toon_highway_cult",
     "toon_whitehouse_cult",
-    "toon_coffee_survey"
+    "toon_coffee_survey",
+    "toon_living_captcha",
+    "toon_living_robot",
+    "toon_suburb_bots",
+    "toon_whitehouse_bots",
+    "toon_whitehouse_ask",
+    "toon_whitehouse_study",
+    "toon_living_toast"
   ],
   "info_tones": [
     "white",
