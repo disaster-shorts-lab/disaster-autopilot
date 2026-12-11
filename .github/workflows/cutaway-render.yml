@@ -56,7 +56,15 @@ jobs:
           sudo rm -f /var/lib/man-db/auto-update
           sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends ffmpeg
 
+      - name: Caché de paquetes Python instalados (11-12-2026, la instalación tardaba ~47 s en cada render)
+        id: pycache
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.pythonLocation }}
+          key: pyenv-${{ runner.os }}-${{ env.pythonLocation }}-${{ hashFiles('cutaway/requirements.txt', 'cutaway/requirements-align.txt') }}
+
       - name: Dependencias Python
+        if: steps.pycache.outputs.cache-hit != 'true'
         run: |
           pip install -r cutaway/requirements.txt
           pip install -r cutaway/requirements-align.txt || echo "::warning::sin alineación forzada (se usará Whisper)"
