@@ -36,6 +36,27 @@ def _frozen(path: Path) -> list[float]:
     return [float(x) for x in re.findall(r"freeze_duration: ([\d.]+)", r.stderr)]
 
 
+def is_tiled(g) -> bool:
+    """Fotograma roto del WebGL por software en paralelo (11-12-2026): Chrome devuelve la franja de arriba repetida en bandas.
+    `g`: fotograma en gris (numpy, alto × ancho). Las tres primeras quintas partes son casi idénticas entre sí."""
+    import numpy as np
+    g = np.asarray(g, dtype=np.int16); h = g.shape[0] // 5
+    if g.std() <= 5:
+        return False
+    return float(np.abs(g[0:h] - g[h:2 * h]).mean()) < 4 and float(np.abs(g[h:2 * h] - g[2 * h:3 * h]).mean()) < 4
+
+
+def broken_frames(path: Path) -> list[int]:
+    """Índices de fotogramas rotos (imagen repetida en bandas). Lee el vídeo a 108×192 en gris con ffmpeg."""
+    import numpy as np
+    w, h = 108, 192
+    r = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-vf", f"scale={w}:{h}", "-pix_fmt", "gray", "-f", "rawvideo", "-"],
+                       capture_output=True, timeout=900)
+    a = np.frombuffer(r.stdout, dtype=np.uint8)
+    n = a.size // (w * h)
+    return [i for i in range(n) if is_tiled(a[i * w * h:(i + 1) * w * h].reshape(h, w))]
+
+
 def check(path: Path, expected_s: float | None, voice_engine: str, alignment: str, style: str = "cutaway") -> dict:
     info = _probe(path)
     v = next((s for s in info["streams"] if s["codec_type"] == "video"), None)
@@ -56,6 +77,9 @@ def check(path: Path, expected_s: float | None, voice_engine: str, alignment: st
     black = _black(path)
     if black:
         problems.append(f"tramos negros: {black[:3]}")
+    broken = broken_frames(path)
+    if broken:   # bloquea: fotogramas de «otra cosa» en medio del vídeo (Luis, 11-12-2026)
+        problems.append(f"fotogramas rotos (imagen repetida en bandas): {len(broken)}, p. ej. {broken[:5]}")
     frozen = _frozen(path)
     if frozen:
         warnings.append(f"imagen casi quieta ≥3 s ({len(frozen)} tramos)")

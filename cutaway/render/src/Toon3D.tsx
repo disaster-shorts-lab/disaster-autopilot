@@ -182,7 +182,7 @@ export const Toon3D: React.FC<{ name: string; t: number; opacity?: number }> = (
     }
     b.ups.forEach((u) => u(t));
     // cámara: deriva lateral lenta y acercamiento; el punto de mira no se mueve (el suelo bajo Earl casi no se desliza)
-    const c = b.cam; c.position.set(b.base.x + 0.9 * Math.sin(t * 0.3), b.base.y + 0.1 * Math.sin(t * 0.5), b.base.z - 0.5 * Math.min(1, t / 4)); c.lookAt(b.look); c.updateProjectionMatrix();
+    const c = b.cam; c.position.set(b.base.x + 2.2 * Math.sin(t * 0.35), b.base.y + 0.15 * Math.sin(t * 0.5), b.base.z - 1.2 * Math.min(1, t / 5)); c.lookAt(b.look); c.updateProjectionMatrix();
     rRef.current.render(b.s, c);
   });
   return <canvas ref={ref} width={W * Q} height={H * Q} style={{ position: "absolute", inset: 0, width: W, height: H, opacity }} />;

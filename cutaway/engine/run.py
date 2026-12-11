@@ -140,6 +140,15 @@ def render(props: Path, out: Path, log: RunLogger, frames: str | None = None) ->
         log.log("render_retry", reason="browser_crash", concurrency=1)
         cmd = [c for c in cmd if not c.startswith("--concurrency=")] + ["--concurrency=1"]
         subprocess.run(cmd, cwd=RENDER, check=True, timeout=3600)
+    if needs_webgl(props) and "--concurrency=1" not in cmd:
+        # WebGL por software con varias pestañas a la vez puede devolver fotogramas rotos (imagen repetida en bandas, 11-12-2026):
+        # si aparece alguno se repite el render con una sola pestaña, que no los produce.
+        from .qa import broken_frames
+        bad = broken_frames(out)
+        if bad:
+            log.log("render_retry", reason="broken_frames", n=len(bad), first=bad[:5], concurrency=1)
+            cmd = [c for c in cmd if not c.startswith("--concurrency=")] + ["--concurrency=1"]
+            subprocess.run(cmd, cwd=RENDER, check=True, timeout=5400)
     log.log("render_done", seconds=round(time.time() - t0, 1))
 
 
