@@ -5,58 +5,48 @@
   "brand": "MAYDAY ATLAS",
   "voice_engine": "gemini-3.8-flash-tts",
   "alignment": "forced",
-  "alignment_match": 0.986,
-  "duration_s": 49.33,
+  "alignment_match": 1.0,
+  "duration_s": 28.17,
   "scenes": [
     {
       "id": "s1",
       "start_s": 0.0,
-      "seconds": 3.43
+      "seconds": 2.4
     },
     {
       "id": "s2",
-      "start_s": 3.43,
-      "seconds": 4.73
+      "start_s": 2.4,
+      "seconds": 3.27
     },
     {
       "id": "s3",
-      "start_s": 8.17,
-      "seconds": 5.2
+      "start_s": 5.67,
+      "seconds": 4.1
     },
     {
       "id": "s4",
-      "start_s": 13.37,
-      "seconds": 4.97
+      "start_s": 9.77,
+      "seconds": 3.5
     },
     {
       "id": "s5",
-      "start_s": 18.33,
-      "seconds": 5.63
+      "start_s": 13.27,
+      "seconds": 3.97
     },
     {
       "id": "s6",
-      "start_s": 23.97,
-      "seconds": 5.7
+      "start_s": 17.23,
+      "seconds": 3.83
     },
     {
       "id": "s7",
-      "start_s": 29.67,
-      "seconds": 4.6
+      "start_s": 21.07,
+      "seconds": 3.97
     },
     {
       "id": "s8",
-      "start_s": 34.27,
-      "seconds": 6.5
-    },
-    {
-      "id": "s9",
-      "start_s": 40.77,
-      "seconds": 5.27
-    },
-    {
-      "id": "s10",
-      "start_s": 46.03,
-      "seconds": 3.3
+      "start_s": 25.03,
+      "seconds": 3.13
     }
   ],
   "sources": [
@@ -142,22 +132,22 @@
     ]
   },
   "synthetic_media": true,
-  "cover_s": 2.02,
+  "cover_s": 1.28,
   "qa": {
     "passed": true,
     "problems": [],
     "warnings": [],
     "motion": {
-      "any_moving_pct": 55.8,
-      "local_moving_pct": 55.3,
-      "dead_pct": 44.2,
-      "longest_dead_s": 2.53,
-      "moving_area_pct": 7.7,
-      "composition_change_s": 2.59,
-      "hard_cuts": 2
+      "any_moving_pct": 99.8,
+      "local_moving_pct": 99.8,
+      "dead_pct": 0.2,
+      "longest_dead_s": 0.03,
+      "moving_area_pct": 9.8,
+      "composition_change_s": 4.02,
+      "hard_cuts": 5
     },
-    "duration_s": 49.33,
-    "lufs": -13.9,
-    "size_mb": 13.6
+    "duration_s": 28.17,
+    "lufs": -14.1,
+    "size_mb": 9.3
   }
 }
