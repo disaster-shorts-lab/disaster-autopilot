@@ -3,7 +3,7 @@ import { SpeechCtx } from "./Speech";
 import { personOnSet, sunOf } from "./Toon3D";
 
 /** Escenario 3D bajo el personaje (bg "toon_*"): si existe, el personaje se coloca y se mide con la cámara 3D (normas comunes de tamaño). */
-export const GroundCtx = React.createContext<{ name: string; t: number } | null>(null);
+export const GroundCtx = React.createContext<{ name: string; t: number; shot?: number } | null>(null);
 /** Alto de Earl/Mike en su dibujo (de los pies a lo alto de la gorra), en unidades del SVG a escala 1. */
 export const MASCOT_H = 580;
 /** Aspecto y tamaño de Earl elegidos por Luis (prototipos del 11-12-2026: CLASSIC con rodilla arreglada y manos con pulgar, 33 %). */
@@ -288,7 +288,7 @@ const MascotG: React.FC<GP> = ({ g, bt, t }) => {
   const gd = gd0;
   const fx = mv ? mv[0] + (mv[1] - mv[0]) * EASE.inOut(clamp(bt / md)) : (g.x as number ?? 0.5);
   // En escenario 3D: pies en el suelo a su profundidad y 1,8 m de alto a la escala del mundo. En 2D: tamaño pedido, con tope de 1/4 de pantalla.
-  const on = gd ? personOnSet(gd.name, gd.t, fx, (g.size as number) ?? EARL_SIZE) : null;
+  const on = gd ? personOnSet(gd.name, gd.t, fx, (g.size as number) ?? EARL_SIZE, gd.shot ?? 0) : null;
   const x = on ? on.x : fx * SW, y = on ? on.y : (g.y as number) ?? 1330;
   const s = on ? on.h / MASCOT_H : Math.min(((g.scale as number) ?? 1) * 1.25, MAX_PX / MASCOT_H);
   const k = EASE.out(clamp(bt / 0.28));

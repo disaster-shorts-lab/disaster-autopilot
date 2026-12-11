@@ -824,7 +824,7 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
   const shake = cur.b.shake && bt < 0.6 ? 12 * (1 - bt / 0.6) * Math.sin(bt * 70) : 0;
   const push = 1 + 0.07 * EASE.inOut(clamp(t / Math.max(1, dur)));
   const sway = `translate(${14 * Math.sin(t * 0.45 + uid.length)},${10 * Math.sin(t * 0.6)})`;   // deriva lenta: el plano nunca queda quieto
-  const draw = (s: typeof cur, op: number, key: string) => <GroundCtx.Provider value={s.bg.startsWith("toon_") ? { name: s.bg, t } : null}>{s.gr.map((g, i) => {
+  const draw = (s: typeof cur, op: number, key: string) => <GroundCtx.Provider value={s.bg.startsWith("toon_") ? { name: s.bg, t, shot: s === cur ? k : k - 1 } : null}>{s.gr.map((g, i) => {
     const C = GRAPHICS[g.type]; if (!C) return null;
     const prevG = i < s.prev.length ? s.prev[i] : null;
     return <g key={`${key}${i}`} opacity={op}><C g={g} prev={prevG} bt={t - s.gAt} rt={t - s.runStart} dur={(k + 1 < st.length ? st[k + 1].at : dur) - s.at} t={t} uid={`${uid}-${key}${i}`} /></g>;
@@ -837,8 +837,8 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
       <g opacity={prv && prv.bg !== cur.bg ? xfade : 1}><Background bg={cur.bg} ground={cur.ground} t={t} uid={`${uid}-b1`} /></g>
     </svg>
     {/* escenarios 3D de dibujos: lienzo transparente entre el cielo (SVG de detrás) y los personajes (SVG de delante) */}
-    {prv && prv.bg !== cur.bg && xfade < 1 && prv.bg.startsWith("toon_") ? <Toon3D name={prv.bg} t={t} size={personSize(prv.gr)} person={person3d(prv.gr, t - prv.gAt)} /> : null}
-    {cur.bg.startsWith("toon_") ? <Toon3D name={cur.bg} t={t} size={personSize(cur.gr)} person={person3d(cur.gr, t - cur.gAt)} opacity={prv && prv.bg !== cur.bg ? xfade : 1} /> : null}
+    {prv && prv.bg !== cur.bg && xfade < 1 && prv.bg.startsWith("toon_") ? <Toon3D name={prv.bg} t={t} shot={k - 1} size={personSize(prv.gr)} person={person3d(prv.gr, t - prv.gAt)} /> : null}
+    {cur.bg.startsWith("toon_") ? <Toon3D name={cur.bg} t={t} shot={k} size={personSize(cur.gr)} person={person3d(cur.gr, t - cur.gAt)} opacity={prv && prv.bg !== cur.bg ? xfade : 1} /> : null}
     <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}>
       <g transform={in3d ? undefined : `${sway} translate(${SW / 2},${SH / 2}) scale(${push * punch}) translate(${-SW / 2},${-SH / 2})`}>
         {prv && cur.changed && xfade < 1 ? <g transform={in3d ? undefined : `translate(${SW / 2},1000) scale(${1 + 0.12 * xfade}) translate(${-SW / 2},-1000)`}>{draw(prv, 1 - xfade, "o")}</g> : null}
