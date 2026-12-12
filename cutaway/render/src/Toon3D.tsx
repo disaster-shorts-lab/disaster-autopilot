@@ -227,12 +227,16 @@ const CAMS: Record<string, CamDef> = {
   toon_mall: { pos: [0, 3.2, 11], look: [0, 3.0, -20], fov: 44, stand: 0.0 },
   toon_oval: { pos: [0, 2.6, 8.5], look: [0, 1.7, -1.5], fov: 44, stand: 0.6, orbit: 0.9 },
   toon_kitchen: { pos: [0, 2.6, 8.5], look: [0, 1.6, -1.5], fov: 44, stand: 0.6, orbit: 0.9 },
+  toon_gas: { pos: [0, 3.0, 11], look: [0, 2.4, -2], fov: 44, stand: 1.2 },
+  toon_bowling: { pos: [0, 2.4, 8.5], look: [0, 1.4, -6], fov: 46, stand: 0.8, orbit: 0.9 },
+  toon_laundro: { pos: [0, 2.6, 8.5], look: [0, 1.6, -1.5], fov: 44, stand: 0.6, orbit: 0.9 },
+  toon_rodeo: { pos: [0, 3.2, 11], look: [0, 3.2, -10], fov: 46, stand: 1.0 },
 };
 /** Dirección del sol de cada escenario (la misma que su k.light): el personaje 2D se sombrea y proyecta sombra igual que el 3D. */
 const SUN: Record<string, [number, number, number]> = {
   toon_suburb: [6, 10, 6], toon_river: [-6, 9, 5], toon_nursery: [3, 9, 7], toon_corn: [-5, 10, 6], toon_airport: [6, 10, 6],
   toon_driveway: [6, 10, 6], toon_locked: [6, 10, 6], toon_cornroad: [-5, 10, 6],
-  toon_whitehouse: [6, 10, 6], toon_launch: [-6, 8, 6], toon_liftoff: [-6, 8, 6], toon_living: [4, 9, 6], toon_highway: [6, 10, 6], toon_forest: [4, 10, 4], toon_coffee: [3, 9, 7], toon_garage: [4, 9, 6], toon_trailer: [6, 10, 6], toon_mall: [6, 10, 6], toon_oval: [3, 9, 7], toon_kitchen: [4, 9, 6],
+  toon_whitehouse: [6, 10, 6], toon_launch: [-6, 8, 6], toon_liftoff: [-6, 8, 6], toon_living: [4, 9, 6], toon_highway: [6, 10, 6], toon_forest: [4, 10, 4], toon_coffee: [3, 9, 7], toon_garage: [4, 9, 6], toon_trailer: [6, 10, 6], toon_mall: [6, 10, 6], toon_oval: [3, 9, 7], toon_kitchen: [4, 9, 6], toon_gas: [6, 10, 6], toon_bowling: [3, 9, 6], toon_laundro: [4, 9, 6], toon_rodeo: [-6, 12, 4],
 };
 export const sunOf = (name: string) => SUN[toonBase(name)] ?? SUN.toon_suburb;
 export const PERSON_M = 1.8, MAX_PERSON_FRAC = 0.25;   // = world_rules.py: persona de 1,8 m y nunca más de 1/4 del alto de pantalla
@@ -301,8 +305,8 @@ export function personOnSet(name: string, t: number, fx: number, frac?: number, 
 }
 
 /** Cielo de cada escenario abajo (= ComedySets): la niebla de distancia es de ese color, así el horizonte se funde con el cielo. */
-const HORIZON: Record<string, number> = { toon_mall: 0xdfe9f2, toon_river: 0xe8d2a8, toon_launch: 0xffd49a, toon_liftoff: 0xffd49a };
-const INDOOR = new Set(["toon_nursery", "toon_living", "toon_coffee", "toon_garage", "toon_oval", "toon_kitchen"]);
+const HORIZON: Record<string, number> = { toon_gas: 0xf2e2c4, toon_rodeo: 0xf0c890, toon_mall: 0xdfe9f2, toon_river: 0xe8d2a8, toon_launch: 0xffd49a, toon_liftoff: 0xffd49a };
+const INDOOR = new Set(["toon_nursery", "toon_living", "toon_coffee", "toon_garage", "toon_oval", "toon_kitchen", "toon_bowling", "toon_laundro"]);
 const NO_HILLS = new Set(["toon_launch", "toon_liftoff"]);
 
 /** Colinas lejanas en dos capas (el horizonte deja de ser una raya verde contra el cielo). */
@@ -1185,6 +1189,167 @@ function kitchen(): Built {
   return camera(k, "toon_kitchen");
 }
 
+
+// ------------------------------------------------------------------ vídeo del móvil al 1 % (12-12-2026): escenarios de su historia
+let PHONE: "" | "sold" | "strike" | "dryers" | "battery" | "count" | "found" = "";
+const withPhone = (fn: () => Built, mode: typeof PHONE) => () => { PHONE = mode; try { return fn(); } finally { PHONE = ""; } };
+/** Pantalla/cartel animado del vídeo del móvil: «CHARGERS SOLD OUT», marcador de bolera, «40 DRYERS · 0 OUTLETS», videomarcador del rodeo. */
+function phoneScreen(k: Kit, w: number, h: number, mode: typeof PHONE) {
+  const cv = document.createElement("canvas"); cv.width = 512; cv.height = Math.round(512 * h / w); const c = cv.getContext("2d")!, H2 = cv.height;
+  const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false }));
+  const battery = (x: number, y: number, bw: number, pct: number, on: boolean) => {
+    c.strokeStyle = "#fff"; c.lineWidth = bw * 0.06; c.strokeRect(x, y, bw, bw * 0.5); c.fillStyle = "#fff"; c.fillRect(x + bw, y + bw * 0.15, bw * 0.08, bw * 0.2);
+    if (on) { c.fillStyle = pct < 0.05 ? "#ff3a3a" : "#3ad06a"; c.fillRect(x + bw * 0.06, y + bw * 0.06, Math.max(bw * 0.04, (bw * 0.88) * pct), bw * 0.38); }
+  };
+  k.ups.push((t) => {
+    c.textAlign = "center"; c.textBaseline = "middle";
+    if (mode === "sold") {
+      c.fillStyle = "#fff6d8"; c.fillRect(0, 0, 512, H2); c.fillStyle = "#1d1d22"; c.font = "900 64px Montserrat, Arial"; c.fillText("PHONE", 256, H2 * 0.22); c.fillText("CHARGERS", 256, H2 * 0.45);
+      c.save(); c.translate(256, H2 * 0.72); c.rotate(-0.12); c.fillStyle = "#d6262e"; c.fillRect(-230, -50, 460, 100); c.fillStyle = "#fff"; c.font = "900 66px Montserrat, Arial"; c.fillText("SOLD OUT", 0, 4); c.restore();
+    } else if (mode === "strike") {
+      c.fillStyle = "#101830"; c.fillRect(0, 0, 512, H2); const on = Math.floor(t * 4) % 2 === 0;
+      c.fillStyle = on ? "#ffd23a" : "#ff4ab4"; c.font = "900 110px Montserrat, Arial"; c.fillText("STRIKE!", 256, H2 * 0.4);
+      c.fillStyle = "#7ad8ff"; c.font = "800 38px Montserrat, Arial"; c.fillText("OUTLET → BEHIND PINS", 256, H2 * 0.78);
+    } else if (mode === "dryers") {
+      c.fillStyle = "#fff"; c.fillRect(0, 0, 512, H2); c.fillStyle = "#2a6ad6"; c.font = "900 80px Montserrat, Arial"; c.fillText("40 DRYERS", 256, H2 * 0.3);
+      c.fillStyle = "#d6262e"; c.fillText("0 OUTLETS", 256, H2 * 0.68); c.strokeStyle = "#1d1d22"; c.lineWidth = 8; c.strokeRect(10, 10, 492, H2 - 20);
+    } else {   // videomarcador del rodeo: batería de Earl; en «count», cuenta atrás 3-2-1 %
+      c.fillStyle = "#0a0a12"; c.fillRect(0, 0, 512, H2);
+      const pct = mode === "count" ? Math.max(1, 3 - Math.floor((t % 3.3) / 1.1)) : mode === "found" ? 100 : 1;
+      c.fillStyle = "#fff"; c.font = "800 40px Montserrat, Arial"; c.fillText(mode === "found" ? "EARL IS CHARGING" : "EARL'S BATTERY", 256, H2 * 0.16);
+      battery(116, H2 * 0.3, 280, pct / 100, mode === "found" || Math.floor(t * 3) % 2 === 0);
+      c.fillStyle = pct <= 3 ? "#ff3a3a" : "#3ad06a"; c.font = "900 120px Montserrat, Arial"; c.fillText(`${pct}%`, 256, H2 * 0.82);
+    }
+    tex.needsUpdate = true;
+  });
+  return m;
+}
+/** Gasolinera: marquesina sobre pilares, dos surtidores con mangueras, tienda «FUEL MART» con cartel de cargadores agotados, poste de
+ *  precios, nevera de hielo, papelera, coche repostando. El aparcamiento no es calzada (se anda por él). */
+function gas(): Built {
+  const k = new Kit(); k.light(); k.ground(0x8cba5a);
+  flat(k, 0x8a8a8e, 34, 22, 0, 0.008, -3);   // explanada de hormigón
+  for (let x = -16; x < 17; x += 4) k.box(0.05, 0.003, 22, 0x7a7a7e, x, 0.012, -3, 0);
+  // tienda
+  k.zone(1, () => {
+    const st = k.solid(k.group(0, 0, -12), "building"); k.box(16, 4.2, 6, 0xf2ead8, 0, 2.1, 0, 0.1, st); k.box(16.4, 0.5, 6.4, 0xd6262e, 0, 4.35, 0, 0.05, st);
+    [-5.5, -2.5, 2.5, 5.5].forEach((x) => k.box(2.4, 2.0, 0.06, 0x9fd8ff, x, 1.6, 3.02, 0.03, st)); k.box(1.6, 2.4, 0.06, 0x6a8aa8, 0, 1.2, 3.02, 0.03, st);
+    const ice = k.group(5.5, 0, 3.7, st); k.box(1.6, 1.0, 0.8, 0x3a8ad6, 0, 0.5, 0, 0.06, ice); label(k, ["ICE"], 0.8, 0.35, "#3a8ad6", "#ffffff", 5.5, 0.62, -7.88);
+  });
+  // marquesina y surtidores
+  const can = k.group(0, 0, -4.6); [[-5.5, -1.6], [5.5, -1.6], [-5.5, 1.6], [5.5, 1.6]].forEach(([x, z]) => k.solid(k.box(0.4, 4.6, 0.4, 0xd8d8d4, x, 2.3, z, 0.04, can), "pole"));
+  const roof = k.box(13, 0.6, 5, 0xffffff, 0, 4.9, 0, 0.06, can); roof.userData.air = false; k.box(13.1, 0.25, 5.1, 0xd6262e, 0, 4.7, 0, 0.03, can);
+  [-2.6, 2.6].forEach((x, i) => {
+    const isl = k.group(x, 0, -4.6); k.box(1.0, 0.18, 3.0, 0xc8c8c4, 0, 0.09, 0, 0.04, isl);
+    const pu = k.solid(k.group(0, 0.18, 0, isl), "pump"); k.box(0.8, 1.7, 0.55, 0xf4f4f2, 0, 0.85, 0, 0.06, pu); k.box(0.82, 0.3, 0.57, 0xd6262e, 0, 1.55, 0, 0.03, pu);
+    k.box(0.5, 0.3, 0.02, 0x101830, 0, 1.15, 0.29, 0.01, pu); label(k, [`$${(3.49 + i * 0.4).toFixed(2)}`], 0.42, 0.18, "#101830", "#3ad06a", x, 1.33, -4.29);
+    [-0.3, 0.3].forEach((hx) => { k.box(0.06, 0.25, 0.08, 0x1d1d22, hx, 0.9, 0.3, 0.01, pu); const ho = k.cyl(0.015, 0.015, 0.9, 0x1d1d22, hx, 0.45, 0.34, pu, 6); void ho; });
+  });
+  k.car(0x2a6ad6, 0, -4.6, Math.PI / 2);   // repostando entre los dos surtidores
+  // poste de precios, papelera
+  const ps2 = k.solid(k.group(10.5, 0, -6), "pole"); k.box(0.4, 3.6, 0.4, 0x8a8e96, 0, 1.8, 0, 0.03, ps2); k.box(2.6, 2.2, 0.3, 0xffffff, 0, 4.7, 0, 0.05, ps2);
+  const ps = phoneScreen(k, 2.4, 2.0, "sold"); ps.position.set(0, 4.7, 0.16); ps2.add(ps); k.focus = ps;   // cartel junto a la carretera: «PHONE CHARGERS — SOLD OUT»
+  const bin = k.solid(k.group(-4.0, 0, -2.4), "prop"); k.cyl(0.25, 0.22, 0.85, 0x2f6a3a, 0, 0.425, 0, bin, 14);
+  [[-13, -16, 1.8], [13, -15, 1.7], [-15, -6, 1.5]].forEach(([x, z, sc], i) => k.tree(x, z, sc, [0x4caf50, 0x43a047, 0x5cbf5a][i % 3], i));
+  return camera(k, "toon_gas");
+}
+/** Bolera: pistas de madera de 18 m con canales, bolos al fondo que salen volando con cada pleno, retorno de bolas, marcadores
+ *  colgados (el central dice «STRIKE!»), neón rosa y azul y moqueta galáctica. */
+function bowling(): Built {
+  const k = new Kit(); k.light(0xffe8f2, 0x8a7aa8, 0x2a2440, 3, 9, 6, 1.4);
+  flat(k, 0xffffff, 40, 40, 0, 0, -6).material = new THREE.MeshToonMaterial({ gradientMap: grad(), map: canvasTex(128, (c) => { c.fillStyle = "#1a1440"; c.fillRect(0, 0, 128, 128); ["#ff4ab4", "#3ad0ff", "#ffd23a", "#7aff6a"].forEach((col, i) => { c.fillStyle = col; for (let j = 0; j < 5; j++) { c.beginPath(); c.arc(rnd(i * 9 + j) * 128, rnd(i * 7 + j + 40) * 128, 3 + (j % 3) * 2, 0, 6.3); c.fill(); } }); }, 10, 10) });
+  k.box(14, 10, 0.3, 0x241a4a, 0, 5, -20.5, 0.05); [-6.5, 6.5].forEach((x) => k.box(0.3, 10, 30, 0x2a2058, x, 5, -6, 0.05));   // sala honda: las pistas miden 18 m
+  const LX = [-3.4, 0, 3.4];
+  LX.forEach((lx, li) => {
+    const ln = flat(k, 0xffffff, 1.07, 18.3, lx, 0.01, -9.5); ln.material = tiles("planks", "#e8c890", "#d8b478", 18); ln.userData.plane = true;
+    [-0.7, 0.7].forEach((g) => flat(k, 0x3a3a46, 0.24, 18.3, lx + g, 0.008, -9.5));
+    for (let a = 0; a < 7; a++) k.mesh(new THREE.ConeGeometry(0.03, 0.08, 3), 0x5a3a1a, lx - 0.3 + a * 0.1, 0.012, -4.6, 0.005).rotation.x = -Math.PI / 2;   // flechas
+    // bolos (38 cm) en triángulo; en «strike» salen volando cada 2,4 s
+    const pins: { m: THREE.Group; x: number; z: number; i: number }[] = [];
+    let n = 0; for (let r = 0; r < 4; r++) for (let j = 0; j <= r; j++) { const x = lx + (j - r / 2) * 0.3, z = -18.4 - r * 0.26; const pin = k.group(x, 0, z); pin.userData.air = true;
+      k.cyl(0.03, 0.06, 0.22, 0xffffff, 0, 0.11, 0, pin, 10); k.ball(0.045, 0xffffff, 0, 0.27, 0, pin); k.cyl(0.032, 0.032, 0.03, 0xd6262e, 0, 0.2, 0, pin, 10); pins.push({ m: pin, x, z, i: n++ }); }
+    const ball = k.ball(0.11, [0xd6262e, 0x2a6ad6, 0x7a3ad6][li], lx, 0.11, -2); ball.userData.air = true;
+    k.ups.push((t) => { const cyc = (t + li * 0.8) % 2.4, roll = Math.min(1, cyc / 1.1);
+      ball.position.set(lx + 0.15 * Math.sin(roll * 3), 0.11, -1.0 - roll * 17.3); ball.visible = cyc < 1.15;
+      const hit = PHONE === "strike" || li !== 1 ? Math.max(0, cyc - 1.1) : 0;
+      pins.forEach((p) => { const a = rnd(p.i + li * 20) * 6.28, v = hit * (2.5 + rnd(p.i + 3) * 2); p.m.position.set(p.x + Math.cos(a) * v * 0.6, Math.max(0, v * 1.8 - 4.9 * hit * hit), p.z + Math.sin(a) * v * 0.3 - v * 0.4); p.m.rotation.set(hit * 9 * rnd(p.i), 0, hit * 7 * (rnd(p.i + 9) - 0.5)); });
+    });
+    // retorno de bolas
+    const rt = k.solid(k.group(lx + 1.25, 0, -1.6), "prop"); k.box(0.5, 0.75, 1.2, 0x3a3a46, 0, 0.375, 0, 0.06, rt); [0x2a6ad6, 0xffd23a, 0x3ad06a].forEach((c, i) => k.ball(0.11, c, 0, 0.86, -0.4 + i * 0.25, rt));
+    // marcador colgado
+    const sb = k.group(lx, 2.6, -9); sb.userData.air = true; k.box(2.0, 1.1, 0.12, 0x1d1d22, 0, 0, 0, 0.03, sb);
+    const sc = phoneScreen(k, 1.86, 0.98, li === 1 ? "strike" : ""); sc.position.z = 0.07; sb.add(sc); if (li === 1) k.focus = sc;
+    if (li !== 1) { (sc.material as THREE.MeshBasicMaterial).map = null; (sc.material as THREE.MeshBasicMaterial).color.set([0x2a6ad6, 0x7a3ad6][li ? 1 : 0]); }
+  });
+  // fondo de pistas: máquinas y neón
+  k.box(12.6, 2.2, 0.6, 0x14102a, 0, 1.1, -20.05, 0.03); k.box(10, 0.08, 0.08, 0xff4ab4, 0, 2.6, -20.31, 0.01).material = T(0xff4ab4, 0.95); k.box(10, 0.08, 0.08, 0x3ad0ff, 0, 2.8, -20.31, 0.01).material = T(0x3ad0ff, 0.95);
+  const ne = label(k, ["BOWL-O-RAMA"], 4.4, 0.9, "#241a4a", "#ff4ab4", 0, 3.8, -20.34); void ne;
+  return camera(k, "toon_bowling");
+}
+/** Lavandería: dos filas de secadoras (abajo lavadoras) con el tambor girando y ropa de colores dando vueltas, mesa de doblar con
+ *  cesta, sillas de plástico, máquina de cambio, cartel «40 DRYERS · 0 OUTLETS» y enchufe con cinta de «OUT OF ORDER». */
+function laundro(): Built {
+  const k = new Kit(); k.light(0xf2fbff, 0xe8f2f8, 0x8a98a8, 4, 9, 6, 1.7);
+  flat(k, 0xffffff, 40, 30, 0, 0, -6).material = tiles("check", "#f2f2ee", "#7ac8d8", 16);
+  room(k, 0xcfeff2, 0xbfe2e8);
+  const drums: THREE.Object3D[] = [];
+  for (let i = 0; i < 9; i++) for (let r = 0; r < 2; r++) {
+    const x = -4.4 + i * 0.86, y = 0.45 + r * 0.86, mc = k.group(x, y - 0.43, -2.7); if (r === 0) k.solid(mc, "machine");
+    k.box(0.82, 0.84, 0.7, r ? 0xf4f4f2 : 0xe8e8e4, 0, 0.42, 0, 0.05, mc);
+    k.cyl(0.29, 0.29, 0.04, 0xb8bcc4, 0, 0.42, 0.36, mc, 24).rotation.x = Math.PI / 2;
+    const win = k.cyl(0.24, 0.24, 0.02, 0x9fd8ff, 0, 0.42, 0.38, mc, 24); win.rotation.x = Math.PI / 2;
+    const dr = k.group(0, 0.42, 0.37, mc); dr.userData.air = true; [0xd6262e, 0xffd23a, 0x2a6ad6, 0x3ad06a, 0xff7ab4].forEach((c, j) => { const a = (j / 5) * 6.28; k.box(0.12, 0.08, 0.02, c, 0.13 * Math.cos(a), 0.13 * Math.sin(a), 0, 0.01, dr); });
+    drums.push(dr); k.box(0.3, 0.06, 0.02, 0x1d1d22, 0.18, 0.76, 0.36, 0.01, mc); k.ball(0.02, i % 3 ? 0x3ad06a : 0xff3a3a, -0.28, 0.76, 0.36, mc).material = T(i % 3 ? 0x3ad06a : 0xff3a3a, 0.9);
+  }
+  k.ups.push((t) => drums.forEach((d, i) => { d.rotation.z = t * (5 + (i % 4)) * (i % 2 ? 1 : -1); }));
+  const sg = phoneScreen(k, 1.6, 0.74, "dryers"); sg.position.set(0.6, 2.2, -3.03); k.s.add(sg); k.focus = sg;
+  const tb = k.solid(k.group(3.4, 0, -1.4), "table"); k.box(1.6, 0.06, 0.8, 0xf2e2b8, 0, 0.9, 0, 0.02, tb); [[-0.7, -0.32], [0.7, -0.32], [-0.7, 0.32], [0.7, 0.32]].forEach(([x, z]) => k.box(0.05, 0.88, 0.05, 0x8a8e96, x, 0.44, z, 0.01, tb));
+  const bk = k.group(-0.3, 0.93, 0, tb); k.cyl(0.25, 0.2, 0.28, 0x2a6ad6, 0, 0.14, 0, bk, 16); [0xd6262e, 0xffd23a, 0xffffff].forEach((c, i) => k.box(0.32, 0.05, 0.24, c, 0.4, 0.03 + i * 0.05, 0, 0.02, bk));
+  [-4.6, -3.9].forEach((x) => { const ch = k.solid(k.group(x, 0, -1.2), "chair"); k.box(0.45, 0.05, 0.45, 0xff7ab4, 0, 0.45, 0, 0.02, ch); k.box(0.45, 0.45, 0.05, 0xff7ab4, 0, 0.7, -0.2, 0.02, ch); [[-0.2, -0.2], [0.2, -0.2], [-0.2, 0.2], [0.2, 0.2]].forEach(([lx, lz]) => k.box(0.03, 0.44, 0.03, 0x8a8e96, lx, 0.22, lz, 0.01, ch)); });
+  const cm = k.solid(k.group(4.9, 0, -2.6), "machine"); k.box(0.6, 1.6, 0.5, 0x3a8ad6, 0, 0.8, 0, 0.05, cm); label(k, ["CHANGE"], 0.45, 0.16, "#3a8ad6", "#ffffff", 4.9, 1.35, -2.34);
+  const out = k.group(2.0, 0.6, -3.03); k.box(0.12, 0.18, 0.02, 0xf4f4f2, 0, 0, 0, 0.005, out); [-0.04, 0.04].forEach((y) => k.box(0.06, 0.03, 0.01, 0xd8a838, 0, y, 0.012, 0.005, out));
+  const tape = label(k, ["OUT OF ORDER"], 0.36, 0.07, "#ffd23a", "#1d1d22", 2.0, 0.6, -2.99); tape.rotation.z = 0.35;
+  return camera(k, "toon_laundro");
+}
+/** Rodeo: arena de tierra con valla de madera, gradas con público con sombrero que agita los brazos, focos, videomarcador con la
+ *  batería de Earl (1 % parpadeando; en «count», 3-2-1 %), toro mecánico que corcovea sobre su colchoneta, banderas y fuegos artificiales. */
+function rodeo(): Built {
+  const k = new Kit(); k.light(0xffe2b8, 0x9a7a6a, 0x5a3a2a, -6, 12, 4, 1.5); k.ground(0xc89a62);
+  flat(k, 0xb8854a, 60, 40, 0, 0.006, -6);
+  // valla de la arena (curva por tramos)
+  for (let i = 0; i < 26; i++) { const a = Math.PI * (0.08 + 0.84 * (i / 25)), x = 13 * Math.cos(a), z = -9 - 9 * Math.sin(a);
+    const po = k.solid(k.group(x, 0, z), "fence"); k.box(0.16, 1.5, 0.16, 0x7a5634, 0, 0.75, 0, 0.02, po);
+    if (i < 25) { const a2 = Math.PI * (0.08 + 0.84 * ((i + 1) / 25)), x2 = 13 * Math.cos(a2), z2 = -9 - 9 * Math.sin(a2), L = Math.hypot(x2 - x, z2 - z);
+      [0.5, 1.0, 1.4].forEach((y) => { const r = k.box(L, 0.12, 0.06, 0x9a7444, (x + x2) / 2, y, (z + z2) / 2, 0.01); r.rotation.y = -Math.atan2(z2 - z, x2 - x); }); } }
+  // gradas con público
+  const fans: THREE.Group[] = [];
+  for (let r = 0; r < 4; r++) { const z = -21 - r * 1.1, y = 0.5 + r * 0.6; k.box(30, 0.5 + r * 0.6, 1.1, 0x8a8e96, 0, y / 2, z, 0.02);
+    for (let i = 0; i < 26; i++) { const f = k.group(-13.5 + i * 1.08 + (r % 2) * 0.5, y, z); f.userData.air = false; const col = [0xd6262e, 0x2a6ad6, 0xf2c84a, 0x3ad06a, 0xffffff][(i + r) % 5];
+      k.cyl(0.2, 0.24, 0.6, col, 0, 0.3, 0, f, 8); k.ball(0.14, 0xe8b88a, 0, 0.74, 0, f); k.cyl(0.26, 0.26, 0.03, 0x7a4a22, 0, 0.84, 0, f, 12); k.cyl(0.12, 0.13, 0.14, 0x7a4a22, 0, 0.92, 0, f, 10);
+      const arm = k.group(0.2, 0.5, 0, f); k.cyl(0.04, 0.04, 0.4, 0xe8b88a, 0, 0.2, 0, arm, 6); fans.push(arm); } }
+  k.ups.push((t) => fans.forEach((a, i) => { a.rotation.z = -0.4 - 0.9 * Math.abs(Math.sin(t * (PHONE === "count" ? 7 : 3) + i * 0.7)); }));
+  // focos
+  [-14, 14].forEach((x) => { const tw = k.solid(k.group(x, 0, -17), "pole"); k.box(0.5, 14, 0.5, 0x8a8e96, 0, 7, 0, 0.03, tw); k.box(3.2, 1.6, 0.4, 0x3a3e46, 0, 14.2, 0, 0.03, tw);
+    for (let i = 0; i < 6; i++) k.box(0.4, 0.4, 0.1, 0xfff6d8, -1.2 + (i % 3) * 1.2, 13.8 + Math.floor(i / 3) * 0.7, 0.22, 0.02, tw).material = T(0xfff6d8, 0.95); });
+  // videomarcador
+  const jt = k.solid(k.group(9, 0, -27), "pole"); jt.rotation.y = -0.3; [-3, 3].forEach((x) => k.box(0.5, 3, 0.5, 0x3a3e46, x, 1.5, 0, 0.03, jt)); k.box(8.6, 5, 0.5, 0x1d1d22, 0, 5.5, 0, 0.06, jt);
+  const js = phoneScreen(k, 8, 4.4, PHONE === "count" ? "count" : PHONE === "found" ? "found" : "battery"); js.position.set(0, 5.5, 0.27); jt.add(js); k.focus = js;
+  // toro mecánico sobre colchoneta
+  flat(k, 0x2a6ad6, 4.2, 4.2, 3.4, 0.02, -4.2).userData.plane = true;
+  const base = k.solid(k.group(3.4, 0, -4.2), "machine"); k.cyl(0.35, 0.45, 0.5, 0x3a3e46, 0, 0.25, 0, base, 16);
+  const bull = k.group(0, 0.9, 0, base); bull.userData.air = true; k.box(1.5, 0.6, 0.6, 0x5a3a24, 0, 0, 0, 0.2, bull); k.box(0.5, 0.45, 0.45, 0x5a3a24, 0.85, 0.1, 0, 0.12, bull);
+  [-0.18, 0.18].forEach((z) => { const h = k.mesh(new THREE.ConeGeometry(0.05, 0.3, 8), 0xf2eee2, 1.0, 0.42, z, 0.01, bull); h.rotation.z = -0.6; });
+  k.cyl(0.08, 0.08, 0.4, 0x3a3e46, 0, -0.45, 0, bull, 8); k.box(0.5, 0.06, 0.62, 0x8a5a32, -0.1, 0.32, 0, 0.02, bull);
+  k.ups.push((t) => { bull.rotation.z = 0.32 * Math.sin(t * 5.2); bull.rotation.y = 0.6 * Math.sin(t * 2.1); bull.position.y = 0.9 + 0.08 * Math.abs(Math.sin(t * 5.2)); });
+  // banderas y fuegos artificiales
+  [-9, -4.5, 4.5, 9].forEach((x) => k.flag(x, -18.2, 2.6));
+  const fw: THREE.Mesh[] = []; for (let i = 0; i < 3; i++) for (let j = 0; j < 14; j++) { const sp = k.ball(0.25, [0xff4ab4, 0xffd23a, 0x3ad0ff][i], 0, 0, 0); sp.material = T([0xff4ab4, 0xffd23a, 0x3ad0ff][i], 0.95); sp.userData.air = true; fw.push(sp); }
+  k.ups.push((t) => fw.forEach((sp, n) => { const i = Math.floor(n / 14), j = n % 14, cyc = (t + i * 0.9) % 2.7, a = (j / 14) * 6.28, r = cyc * 5;
+    sp.position.set(-8 + i * 8 + Math.cos(a) * r, 22 + Math.sin(a) * r - cyc * cyc * 0.8, -34); sp.visible = cyc > 0.15 && cyc < 2.0; sp.scale.setScalar(Math.max(0.2, 1.4 - cyc * 0.6)); }));
+  return camera(k, "toon_rodeo");
+}
+
 const SETS: Record<string, () => Built> = { toon_suburb: () => suburb(), toon_driveway: () => suburb("driveway"), toon_locked: () => suburb("locked"), toon_cornroad: () => corn(true), toon_river: river, toon_nursery: nursery, toon_corn: () => corn(), toon_airport: airport,
   toon_whitehouse: whitehouse, toon_launch: () => launch(false), toon_liftoff: () => launch(true), toon_living: living, toon_highway: highway, toon_forest: forest, toon_coffee: coffee,
   toon_suburb_tip: withTip(() => suburb("driveway"), "roll"), toon_living_tip: withTip(living), toon_airport_tip: withTip(airport), toon_whitehouse_tip: withTip(whitehouse), toon_liftoff_tip: withTip(() => launch(true)),
@@ -1193,7 +1358,9 @@ const SETS: Record<string, () => Built> = { toon_suburb: () => suburb(), toon_dr
   toon_living_captcha: withBot(living, "grid"), toon_living_robot: withBot(living, "robot"), toon_suburb_bots: withBot(() => suburb(), "bots"),
   toon_whitehouse_bots: withBot(whitehouse, "army"), toon_whitehouse_ask: withBot(whitehouse, "ask"), toon_whitehouse_study: withBot(whitehouse, "study"), toon_living_toast: withBot(living, "toast"),
   toon_garage: garage, toon_garage_captcha: withBot(garage, "grid"), toon_garage_robot: withBot(garage, "robot"), toon_trailer: trailer, toon_trailer_bots: withBot(trailer, "bots"),
-  toon_mall: mall, toon_mall_bots: withBot(mall, "army"), toon_oval: oval, toon_oval_ask: withBot(oval, "ask"), toon_oval_study: withBot(oval, "study"), toon_kitchen: kitchen, toon_kitchen_toast: withBot(kitchen, "toast") };
+  toon_mall: mall, toon_mall_bots: withBot(mall, "army"), toon_oval: oval, toon_oval_ask: withBot(oval, "ask"), toon_oval_study: withBot(oval, "study"), toon_kitchen: kitchen, toon_kitchen_toast: withBot(kitchen, "toast"),
+  toon_gas: withPhone(gas, "sold"), toon_gas_found: withPhone(gas, "found"), toon_bowling: withPhone(bowling, "strike"), toon_laundro: withPhone(laundro, "dryers"),
+  toon_rodeo: withPhone(rodeo, "battery"), toon_rodeo_count: withPhone(rodeo, "count"), toon_rodeo_found: withPhone(rodeo, "found") };
 export const TOON_SETS = Object.keys(SETS);
 
 
@@ -1234,7 +1401,11 @@ function buildEarl3D(k: Kit) {
     const flag = k.group(0, -0.33, 0.05, A.el); k.cyl(0.014, 0.014, 0.9, 0x8a6a3a, 0, -0.1, 0, flag);
     const f = label(k, [""], 0.5, 0.3, "#d6262e", "#fff", 0, 0, 0); f.removeFromParent(); f.position.set(0.26, -0.42, 0); f.rotation.z = Math.PI; flag.add(f);
     const st = label(k, ["★★★"], 0.2, 0.15, "#2a3f8a", "#ffffff", 0, 0, 0); st.removeFromParent(); st.position.set(0.11, -0.5, 0.002); st.rotation.z = Math.PI; flag.add(st);
-    return { beer, flag };
+    const phone = k.group(0, -0.36, 0.06, A.el); k.box(0.075, 0.15, 0.01, 0x1d1d22, 0, 0, 0, 0.004, phone);
+    const scr = label(k, ["1%"], 0.064, 0.13, "#d6262e", "#ffffff", 0, 0, 0); scr.removeFromParent(); scr.position.set(0, 0, 0.006); scr.rotation.z = Math.PI; phone.add(scr);
+    const pbank = k.group(0, -0.36, 0.07, A.el); k.box(0.08, 0.14, 0.028, 0x2a6ad6, 0, 0, 0, 0.008, pbank); k.ball(0.008, 0x3aff7a, 0.02, -0.05, 0.015, pbank).material = T(0x3aff7a, 0.9);
+    k.cyl(0.004, 0.004, 0.25, 0xffffff, 0, 0.18, 0, pbank, 4);
+    return { beer, flag, phone, pbank };
   };
   const PL = mkProps(LA), PR = mkProps(RA);
   // cabeza
@@ -1292,7 +1463,7 @@ function buildEarl3D(k: Kit) {
     torso.scale.set(1, 1 + 0.012 * Math.sin(t * 2.2), 1);
     beard.position.y = 0.3 - 0.03 * open;
     const useL = (run || walk) ? false : r[0] > r[2], Pp = useL ? PL : PR, Po = useL ? PR : PL;
-    crown.visible = p.prop === "crown"; Pp.beer.visible = p.prop === "beer"; Pp.flag.visible = p.prop === "flag"; Po.beer.visible = Po.flag.visible = false;
+    crown.visible = p.prop === "crown"; Pp.beer.visible = p.prop === "beer"; Pp.flag.visible = p.prop === "flag"; Pp.phone.visible = p.prop === "phone"; Pp.pbank.visible = p.prop === "powerbank"; Po.beer.visible = Po.flag.visible = Po.phone.visible = Po.pbank.visible = false;
     drawFace(p.mood, open, t);
   };
   root.updateMatrixWorld(true);
@@ -1356,8 +1527,41 @@ function renderCavity(r: THREE.WebGLRenderer, p: Post, s: THREE.Scene, c: THREE.
 
 /** Animación «a dos» (11-12-2026, velocidad): el 3D se dibuja a 15 imágenes por segundo, como los dibujos animados clásicos; el resto
  *  (titulares, subtítulos, cuenta atrás) sigue a 30. En los fotogramas intermedios el lienzo conserva la imagen anterior. */
+/** Movimientos de cámara dentro del plano (Luis, 12-12-2026: «cambios de cámara en el mismo plano, mucho dinamismo, dopamina pura»).
+ *  Todos mantienen a Earl a su tamaño (≤ 1/3): giran, inclinan o estiran el fondo alrededor de él; los acercamientos fuertes solo van a
+ *  objetos (plano de detalle). u = segundos desde el inicio del beat, d = duración del beat. */
+export const CAM_MOVES = ["orbit", "vertigo", "crane", "dutch", "whip", "crash", "push", "spin", "track"] as const;
+const easeIO = (x: number) => { const v = Math.min(1, Math.max(0, x)); return v * v * (3 - 2 * v); };
+const easeOut = (x: number) => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
+function applyMove(c: THREE.PerspectiveCamera, move: string, u: number, d: number, pivot: THREE.Vector3, look: THREE.Vector3, insert: boolean) {
+  const q = Math.max(0.4, d), dir = look.clone().sub(c.position);
+  const yawAround = (a: number) => {   // gira cámara y mirada alrededor del eje vertical que pasa por Earl: él queda igual, el fondo gira
+    const rot = (v: THREE.Vector3) => { const x = v.x - pivot.x, z = v.z - pivot.z; v.x = pivot.x + x * Math.cos(a) - z * Math.sin(a); v.z = pivot.z + x * Math.sin(a) + z * Math.cos(a); };
+    rot(c.position); rot(look);
+  };
+  if (move === "orbit") yawAround(0.55 * (easeIO(u / q) - 0.5) * 2);
+  else if (move === "spin") yawAround(-0.9 * easeOut(u / q) + 0.45);
+  else if (move === "track") { const off = 1.0 * (easeIO(u / q) - 0.5); c.position.x += off; look.x += off; }
+  else if (move === "crane") { const h = -1.1 + 2.2 * easeIO(u / q); c.position.y = Math.max(0.45, c.position.y + h); look.y += h * 0.35; }
+  else if (move === "vertigo") {   // dolly-zoom: la cámara se aleja y cierra el zoom, Earl no cambia de tamaño y el fondo se estira
+    const d0 = c.position.distanceTo(pivot), k = 1 + 0.9 * easeIO(u / q), f0 = c.fov;
+    c.position.addScaledVector(dir.normalize(), -(k - 1) * d0); c.fov = (2 * Math.atan(Math.tan((f0 * Math.PI) / 360) / k) * 180) / Math.PI;
+  } else if (move === "crash" && insert) {   // zoom de choque al objeto, con rebote
+    const e = Math.min(1, u / 0.22), k = 1 + 2.2 * Math.pow(1 - e, 3) - 0.06 * Math.sin(Math.min(1, u / 0.5) * Math.PI);
+    const dist = c.position.distanceTo(look); c.position.copy(look).addScaledVector(dir.normalize(), -dist * k);   // la distancia ANTES de mover (si no, 0 → negro)
+  } else if (move === "push" && insert) { const k = 1 - 0.15 * easeIO(u / q), dist = c.position.distanceTo(look); c.position.copy(look).addScaledVector(dir.normalize(), -dist * k); }
+  c.lookAt(look);
+  if (move === "whip") {   // latigazo al entrar: barrido rápido de 0,25 s que frena justo en el encuadre
+    const e = Math.min(1, u / 0.25); c.rotateY(1.1 * Math.pow(1 - e, 2));
+  }
+  if (move === "dutch") c.rotateZ(0.22 * Math.sin(Math.min(1, u / q) * Math.PI) * (u < q / 2 ? 1 : 1));
+  c.updateProjectionMatrix(); c.updateMatrixWorld();
+}
+/** Desenfoque de barrido del latigazo (y del zoom de choque) en píxeles: solo los primeros instantes del beat. */
+export const moveBlur = (move: string | undefined, u: number) => (move === "whip" ? 9 * Math.max(0, 1 - u / 0.22) : move === "crash" ? 6 * Math.max(0, 1 - u / 0.2) : 0);
+
 export const ON_TWOS = true;
-export const Toon3D: React.FC<{ name: string; t: number; opacity?: number; size?: number; person?: Person3D | null; shot?: number; insert?: string }> = ({ name, t: tRaw, opacity = 1, size, person, shot = 0, insert }) => {
+export const Toon3D: React.FC<{ name: string; t: number; opacity?: number; size?: number; person?: Person3D | null; shot?: number; insert?: string; move?: string; bt?: number; bd?: number }> = ({ name, t: tRaw, opacity = 1, size, person, shot = 0, insert, move, bt = 0, bd = 2 }) => {
   const t = ON_TWOS ? Math.floor(tRaw * 15 + 1e-4) / 15 : tRaw;
   const mouth = useContext(SpeechCtx);
   const last = useRef("");
@@ -1369,7 +1573,8 @@ export const Toon3D: React.FC<{ name: string; t: number; opacity?: number; size?
   useLayoutEffect(() => () => { rRef.current?.dispose(); rRef.current = null; }, []);
   useLayoutEffect(() => {
     if (!ref.current) return;
-    const key = `${t}|${shot}|${insert}|${person ? `${person.fx}|${person.pose}|${person.mood}` : ""}|${size}`;
+    const btq = move ? (ON_TWOS ? Math.floor(bt * 15 + 1e-4) / 15 : bt) : 0;
+    const key = `${t}|${shot}|${insert}|${move}|${btq}|${person ? `${person.fx}|${person.pose}|${person.mood}` : ""}|${size}`;
     if (rRef.current && key === last.current) return;
     last.current = key;
     if (!rRef.current) {
@@ -1378,7 +1583,8 @@ export const Toon3D: React.FC<{ name: string; t: number; opacity?: number; size?
     }
     b.ups.forEach((u) => u(t));
     e3.root.visible = !!person;
-    if (person) { const w = personWorld(b.name, person.fx, person.size ?? size, t, shot); e3.pose(person, t, mouth, w.X, w.Z); }
+    let pivot: THREE.Vector3 | null = null;
+    if (person) { const w = personWorld(b.name, person.fx, person.size ?? size, t, shot); e3.pose(person, t, mouth, w.X, w.Z); pivot = new THREE.Vector3(w.X, 1.0, w.Z); }
     // cámara: deriva lateral lenta y acercamiento; el punto de mira no se mueve (el suelo bajo Earl casi no se desliza)
     const c = b.cam; poseCamera(c, camDef(b.name), t, size ? fitPerson(b.name, size).dy : 0, shot);
     if (insert && b.focus) {   // plano de detalle: la cámara se pone delante de la pantalla (cambia de composición de verdad)
@@ -1386,10 +1592,15 @@ export const Toon3D: React.FC<{ name: string; t: number; opacity?: number; size?
       const w = new THREE.Box3().setFromObject(b.focus).getSize(new THREE.Vector3()).x;
       c.position.copy(p).addScaledVector(n, Math.max(1.6, w * 2.9) * (1 - 0.06 * Math.min(1, t % 3))).add(new THREE.Vector3(0.08 * Math.sin(t * 0.9), 0.05, 0));
       c.fov = 40; c.updateProjectionMatrix(); c.lookAt(p); c.updateMatrixWorld(); e3.root.visible = false;
+      if (move) applyMove(c, move, btq, bd, p.clone(), p.clone(), true);
+    } else if (move) {
+      const look = new THREE.Vector3(0, 0, -1).applyQuaternion(c.quaternion).multiplyScalar(c.position.distanceTo(pivot ?? new THREE.Vector3(0, 1, 0))).add(c.position);
+      applyMove(c, move, btq, bd, pivot ?? look.clone(), look, false);
     }
     if (CAVITY) { if (!pRef.current) pRef.current = makePost(W * Q, H * Q); renderCavity(rRef.current, pRef.current, b.s, c); } else rRef.current.render(b.s, c);
   });
-  return <canvas ref={ref} width={W * Q} height={H * Q} style={{ position: "absolute", inset: 0, width: W, height: H, opacity }} />;
+  const blur = moveBlur(move, bt);
+  return <canvas ref={ref} width={W * Q} height={H * Q} style={{ position: "absolute", inset: 0, width: W, height: H, opacity, filter: blur > 0.3 ? `blur(${blur.toFixed(1)}px)` : undefined }} />;
 };
 
 /** Comprobación sin navegador de todos los escenarios (tools/check_sets.mjs, test_world_rules.py): construye cada uno y deja que

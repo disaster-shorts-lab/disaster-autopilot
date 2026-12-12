@@ -1,0 +1,508 @@
+{
+ "episode_id": "2026-12-12-phone-one-percent-01-en",
+ "title": "Earl's phone hit 1% and he ran through a rodeo",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "pursuit",
+ "format": "humor",
+ "captions_style": "karaoke",
+ "loop": false,
+ "hook": {
+  "type": "ending_first"
+ },
+ "experiment": "Cámara dinámica dentro de cada plano (latigazo, órbita, vértigo, zoom de choque, grúa) y 4 escenarios nuevos",
+ "protagonist": {
+  "name": "Earl",
+  "goal": "find a charger before his phone dies"
+ },
+ "promise": {
+  "line": "Will Earl find power before the screen dies?",
+  "payoff": "s7"
+ },
+ "variety_exception": "Luis 12-12-2026 09:09: «Prueba a hacer un vídeo nuevo de humor, usando elementos nuevos, cambios de plano distinto… dopamina pura»",
+ "characters": [],
+ "sources": [
+  {
+   "id": "bustle",
+   "title": "Bustle — What Is Low Battery Anxiety? It Affects A Surprisingly Huge Amount Of People (LG survey, 2016)",
+   "url": "https://www.bustle.com/articles/162358-what-is-low-battery-anxiety-it-affects-a-surprisingly-huge-amount-of-people-survey-shows"
+  },
+  {
+   "id": "newstalk",
+   "title": "Newstalk — Survey finds that \"low battery anxiety\" is real (LG, 2,000 people in the US)",
+   "url": "https://www.newstalk.com/Survey-finds-that-low-battery-anxiety-is-real"
+  },
+  {
+   "id": "heart",
+   "title": "Heart — 90% of smartphone users have 'Low Battery Anxiety' (LG survey)",
+   "url": "https://heart.co.uk/news/90-of-smartphone-users-have-low-battery-anxiety"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "text": "32% of people confessed they would \"drop everything\" and return home if their smartphone battery died while they were away from a charging outlet.",
+   "source_ids": [
+    "heart"
+   ]
+  },
+  {
+   "id": "c2",
+   "text": "found that nine out of 10 people surveyed reported feeling \"panic\" when their phone battery charge dropped under 20 percent.",
+   "source_ids": [
+    "bustle",
+    "newstalk"
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "Your phone hits one percent. Earl starts running.",
+   "claim_ids": [
+    "c1"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "toon_gas",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "ONE",
+      "hi": "PERCENT",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.36,
+       "prop": "phone"
+      },
+      "bg": "toon_gas",
+      "cam": "whip"
+     },
+     {
+      "on": "earl",
+      "head": "EARL STARTS",
+      "hi": "RUNNING",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "run",
+       "mood": "scared",
+       "x": 0.36,
+       "move": [
+        0.3,
+        0.55
+       ],
+       "move_s": 1.4
+      },
+      "bg": "toon_gas",
+      "cam": "track"
+     }
+    ]
+   },
+   "pace": "fast"
+  },
+  {
+   "id": "s2",
+   "narration": "The gas station? Chargers sold out. Will Earl find power before the screen dies?",
+   "claim_ids": [
+    "c1"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "toon_gas",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "THE GAS",
+      "hi": "STATION?",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "happy",
+       "x": 0.36
+      },
+      "bg": "toon_gas",
+      "cam": "orbit"
+     },
+     {
+      "on": "chargers",
+      "head": "CHARGERS",
+      "hi": "SOLD OUT",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "happy",
+       "x": 0.36
+      },
+      "bg": "toon_gas",
+      "insert": "tip",
+      "cam": "crash",
+      "shake": true
+     },
+     {
+      "on": "will",
+      "head": "WILL EARL FIND",
+      "hi": "POWER IN TIME?",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "scared",
+       "x": 0.36,
+       "prop": "phone"
+      },
+      "bg": "toon_gas",
+      "cam": "vertigo"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "He crashes into a bowling alley. Strike! The outlet is behind the pins.",
+   "claim_ids": [
+    "c1"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "toon_bowling",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "BOWLING",
+      "hi": "ALLEY",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "run",
+       "mood": "scared",
+       "x": 0.36,
+       "move": [
+        0.25,
+        0.45
+       ],
+       "move_s": 1.0
+      },
+      "bg": "toon_bowling",
+      "cam": "whip"
+     },
+     {
+      "on": "strike",
+      "head": "STRIKE!",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "happy",
+       "x": 0.36
+      },
+      "bg": "toon_bowling",
+      "insert": "tip",
+      "cam": "crash",
+      "shake": true
+     },
+     {
+      "on": "outlet",
+      "head": "OUTLET BEHIND",
+      "hi": "THE PINS",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "facepalm",
+       "mood": "angry",
+       "x": 0.36
+      },
+      "bg": "toon_bowling",
+      "cam": "dutch"
+     }
+    ]
+   },
+   "pace": "fast"
+  },
+  {
+   "id": "s4",
+   "narration": "A laundromat. Forty dryers. Zero outlets.",
+   "claim_ids": [
+    "c1"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "toon_laundro",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "A",
+      "hi": "LAUNDROMAT",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "smug",
+       "x": 0.36
+      },
+      "bg": "toon_laundro",
+      "cam": "spin"
+     },
+     {
+      "on": "forty",
+      "head": "40 DRYERS",
+      "hi": "0 OUTLETS",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "smug",
+       "x": 0.36
+      },
+      "bg": "toon_laundro",
+      "insert": "tip",
+      "cam": "push"
+     },
+     {
+      "on": "zero",
+      "head": "ZERO",
+      "hi": "OUTLETS",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "angry",
+       "x": 0.36
+      },
+      "bg": "toon_laundro",
+      "cam": "crane"
+     }
+    ]
+   },
+   "pace": "fast"
+  },
+  {
+   "id": "s5",
+   "narration": "He jumps into a rodeo. The giant screen shows his battery.",
+   "claim_ids": [
+    "c1"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "toon_rodeo",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "HE JUMPS INTO",
+      "hi": "A RODEO",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "happy",
+       "x": 0.36
+      },
+      "bg": "toon_rodeo",
+      "cam": "whip"
+     },
+     {
+      "on": "giant",
+      "head": "HIS BATTERY",
+      "hi": "ON THE BIG SCREEN",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "happy",
+       "x": 0.36
+      },
+      "bg": "toon_rodeo",
+      "insert": "tip",
+      "cam": "crash",
+      "shake": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "The whole crowd screams. His screen starts to die.",
+   "claim_ids": [
+    "c1"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "toon_rodeo_count",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "THE CROWD",
+      "hi": "SCREAMS",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.36,
+       "prop": "phone"
+      },
+      "bg": "toon_rodeo_count",
+      "cam": "orbit",
+      "shake": true
+     },
+     {
+      "on": "screen",
+      "head": "THE SCREEN",
+      "hi": "IS DYING",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.36,
+       "prop": "phone"
+      },
+      "bg": "toon_rodeo_count",
+      "insert": "tip",
+      "cam": "push"
+     }
+    ]
+   },
+   "pace": "fast"
+  },
+  {
+   "id": "s7",
+   "narration": "Real survey: nine in ten people panic at low battery. Then Earl checked his pocket. A full power bank.",
+   "claim_ids": [
+    "c2"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "toon_rodeo_found",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "9 IN 10",
+      "hi": "PANIC",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "think",
+       "mood": "scared",
+       "x": 0.36
+      },
+      "bg": "toon_rodeo_count",
+      "cam": "track"
+     },
+     {
+      "on": "low",
+      "head": "AT LOW",
+      "hi": "BATTERY",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "scared",
+       "x": 0.36
+      },
+      "bg": "toon_rodeo_count",
+      "cam": "orbit"
+     },
+     {
+      "on": "checked",
+      "head": "HIS",
+      "hi": "POCKET",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "think",
+       "mood": "shock",
+       "x": 0.36,
+       "prop": "powerbank"
+      },
+      "bg": "toon_rodeo_found",
+      "cam": "dutch"
+     },
+     {
+      "on": "full",
+      "head": "A FULL",
+      "hi": "POWER BANK",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "happy",
+       "x": 0.36,
+       "prop": "powerbank"
+      },
+      "bg": "toon_rodeo_found",
+      "cam": "spin"
+     }
+    ]
+   },
+   "reveal": true
+  },
+  {
+   "id": "s8",
+   "narration": "Earl ran forty miles for nothing. Would you have run too?",
+   "claim_ids": [
+    "c2"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "toon_gas_found",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "40 MILES",
+      "hi": "FOR NOTHING",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "facepalm",
+       "mood": "angry",
+       "x": 0.36,
+       "prop": "powerbank"
+      },
+      "bg": "toon_gas_found",
+      "cam": "crane"
+     },
+     {
+      "on": "would",
+      "head": "WOULD YOU",
+      "hi": "RUN TOO?",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "smug",
+       "x": 0.36,
+       "prop": "powerbank"
+      },
+      "bg": "toon_gas_found",
+      "cam": "orbit"
+     }
+    ]
+   }
+  }
+ ],
+ "metadata": {
+  "youtube_title": "My Phone Hit 1%. I Ran Through a Rodeo",
+  "hashtags": [
+   "#LowBattery",
+   "#Funny",
+   "#Phone"
+  ]
+ }
+}

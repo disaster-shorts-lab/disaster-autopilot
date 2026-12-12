@@ -321,6 +321,25 @@ def _published_ids(root: Path) -> set[str]:
         return set()
 
 
+CAM_MOVES = ("orbit", "vertigo", "crane", "dutch", "whip", "crash", "push", "spin", "track")   # = Toon3D.CAM_MOVES (test)
+
+
+def _cam_rules(ep: dict, errs: list[str]) -> None:
+    """Movimientos de cámara dentro del plano (Luis, 12-12-2026: «mucho dinamismo»): solo en escenarios 3D de dibujos y con nombre válido."""
+    for sc in ep.get("scenes") or []:
+        v = sc.get("visual") or {}
+        bg = v.get("bg")
+        for i, b in enumerate(v.get("beats") or []):
+            bg = b.get("bg", bg)
+            if "cam" in b:
+                if b["cam"] not in CAM_MOVES:
+                    errs.append(f"{sc.get('id')} beat {i}: cam '{b['cam']}' no existe ({', '.join(CAM_MOVES)})")
+                elif not (isinstance(bg, str) and bg.startswith("toon_")):
+                    errs.append(f"{sc.get('id')} beat {i}: cam solo funciona sobre escenarios toon_*")
+                elif b["cam"] in ("crash", "push") and not b.get("insert"):   # acercarse a Earl lo haría más grande que 1/3
+                    errs.append(f"{sc.get('id')} beat {i}: cam '{b['cam']}' acerca la cámara a un objeto: necesita insert")
+
+
 def _humor_set_rules(ep: dict, errs: list[str]) -> None:
     """Luis (12-12-2026): «siempre utilizas la Casa Blanca, la misma casa… no quiero eso». Un vídeo de humor no repite ningún sitio
     de los 3 vídeos de humor anteriores: cada uno lleva escenarios hechos para su historia."""
@@ -857,6 +876,7 @@ def validate(ep: dict) -> list[str]:
     _hook_header_rules(ep, errs)
     _variety_rules(ep, errs)
     _humor_set_rules(ep, errs)
+    _cam_rules(ep, errs)
     _toon_rules(ep, errs)
     _humor_rules(ep, errs)
     for i, sc in enumerate(ep["scenes"]):   # voz que actúa (acting.py)

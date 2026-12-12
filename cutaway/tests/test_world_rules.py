@@ -161,3 +161,30 @@ def test_humor_videos_do_not_reuse_sets_from_the_last_three():
     errs = [e for e in validate.validate(bad) if e.startswith("escenarios:")]
     assert any("'whitehouse'" in e for e in errs) and any("'garage'" in e for e in errs)
     assert validate.toon_sites({"scenes": [{"visual": {"bg": "toon_driveway", "beats": [{"bg": "toon_suburb_bow"}]}}]}) == {"suburb"}
+
+
+def test_camera_moves_match_the_renderer_and_keep_earl_size():
+    """Luis 12-12-2026: «cambios de cámara en el mismo plano, mucho dinamismo». Los nombres válidos son los mismos en el validador y en
+    Toon3D, y ningún movimiento acerca la cámara a Earl (los acercamientos fuertes solo van a objetos: crash/push con insert)."""
+    import re
+    from pathlib import Path
+    from cutaway.engine import validate
+    src = Path("cutaway/render/src/Toon3D.tsx").read_text()
+    ts = re.search(r"export const CAM_MOVES = \[(.*?)\] as const", src).group(1)
+    assert tuple(re.findall(r'"(\w+)"', ts)) == validate.CAM_MOVES
+    assert 'move === "crash" && insert' in src and 'move === "push" && insert' in src   # acercamientos solo en planos de detalle
+    assert "c.fov = (2 * Math.atan(Math.tan((f0 * Math.PI) / 360) / k)" in src   # vértigo: Earl no cambia de tamaño
+    ep = {"scenes": [{"id": "s1", "visual": {"bg": "toon_gas", "beats": [{"cam": "zoomzoom"}, {"cam": "crash"}, {"cam": "orbit"}]}}]}
+    errs = []; validate._cam_rules(ep, errs)
+    assert len(errs) == 2 and "zoomzoom" in errs[0] and "insert" in errs[1]
+
+
+def test_review_blocks_a_black_3d_frame():
+    """12-12-2026 (móvil al 1 %): los planos de detalle con zoom de choque salían en negro y la vista previa decía «0 avisos».
+    Ahora un fotograma 3D casi negro es un ERROR de la revisión (preflight → launch_render no lanza)."""
+    import numpy as np
+    from PIL import Image
+    from cutaway.engine import review
+    black = np.full((1920, 1080, 3), 22, np.uint8); black[100:250] = 255; black[1500:1600] = 255   # titular y subtítulos blancos
+    ok = np.full((1920, 1080, 3), 22, np.uint8); ok[400:1200, 100:900] = (120, 170, 220)
+    assert review.dark_3d(Image.fromarray(black)) and not review.dark_3d(Image.fromarray(ok))

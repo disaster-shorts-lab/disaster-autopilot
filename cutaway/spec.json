@@ -468,7 +468,14 @@
     "toon_oval_ask",
     "toon_oval_study",
     "toon_kitchen",
-    "toon_kitchen_toast"
+    "toon_kitchen_toast",
+    "toon_gas",
+    "toon_gas_found",
+    "toon_bowling",
+    "toon_laundro",
+    "toon_rodeo",
+    "toon_rodeo_count",
+    "toon_rodeo_found"
   ],
   "info_tones": [
     "white",

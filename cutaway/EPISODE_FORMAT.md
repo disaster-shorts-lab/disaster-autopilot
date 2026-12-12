@@ -598,3 +598,7 @@ Norma de Luis: «en los vídeos de avión siempre es la misma mesa, la misma pan
 - **Control**: `run` y `review` bloquean si el vídeo tiene menos de 10 sitios distintos o un escenario sin `loc` (`tests/test_locations.py`).
 - Opcional por escena: `"inserts": ["inflight", "cabin"]` fija qué escenarios se intercalan; `"inserts": []` no intercala ninguno.
 - Episodio: `"world": "air"|"sea"|"land"|"city"` fuerza el formato si no se deduce bien de los escenarios.
+
+
+### Cámara dinámica en el humor 3D (12-12-2026)
+Cada beat sobre un `toon_*` puede llevar `"cam"`: `whip`, `orbit`, `spin`, `track`, `crane`, `dutch`, `vertigo`; con `"insert"` también `crash` (zoom de choque) y `push`. Variar el movimiento en cada beat; el validador rechaza nombres desconocidos y acercamientos sin `insert` (Earl nunca pasa de 1/3).

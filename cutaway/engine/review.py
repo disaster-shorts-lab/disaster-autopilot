@@ -119,6 +119,13 @@ def pixel_checks(img: Image.Image, light: bool) -> list[str]:
     return w
 
 
+def dark_3d(img: Image.Image) -> bool:
+    """Escenario 3D en negro (12-12-2026, móvil al 1 %: el zoom de choque ponía la cámara dentro del objeto y la vista previa no lo
+    vio): entre el titular y los subtítulos casi todo es negro."""
+    g = np.asarray(img.convert("L"), dtype=np.float32)[330:1250]
+    return float(g.mean()) < 46 and float((g > 70).mean()) < 0.1
+
+
 def run(ep: dict, tl: dict, props_path: Path, out: Path, render_dir: Path) -> dict:
     picks = frames_for(tl)
     for f in out.glob("f*.jpg"):
@@ -153,6 +160,9 @@ def run(ep: dict, tl: dict, props_path: Path, out: Path, render_dir: Path) -> di
         sc = next(x for x in tl["scenes"] if x["id"] == sid)
         for w in pixel_checks(im, (sc["visual"].get("bg") in light_bgs)):
             warnings.append(f"{sid} (fotograma {f}): {w}")
+        v = sc["visual"]
+        if any(str(x).startswith("toon_") for x in [v.get("bg")] + [bb.get("bg") for bb in v.get("beats") or []]) and dark_3d(im):
+            errors.append(f"{sid} (fotograma {f}): escenario 3D en negro (¿cámara dentro o detrás de un objeto?)")
         tile = Image.new("RGB", (W, H + 70), "#111")
         tile.paste(im.resize((W, H)), (0, 0))
         d = ImageDraw.Draw(tile)
