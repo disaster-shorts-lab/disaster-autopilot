@@ -1,0 +1,112 @@
+{
+  "episode_id": "2026-12-12-self-checkout-swat-01-en",
+  "title": "Earl's self-checkout called a SWAT team over one banana",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 1.0,
+  "duration_s": 28.6,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 2.6
+    },
+    {
+      "id": "s2",
+      "start_s": 2.6,
+      "seconds": 3.4
+    },
+    {
+      "id": "s3",
+      "start_s": 6.0,
+      "seconds": 3.93
+    },
+    {
+      "id": "s4",
+      "start_s": 9.93,
+      "seconds": 3.47
+    },
+    {
+      "id": "s5",
+      "start_s": 13.4,
+      "seconds": 2.8
+    },
+    {
+      "id": "s6",
+      "start_s": 16.2,
+      "seconds": 3.43
+    },
+    {
+      "id": "s7",
+      "start_s": 19.63,
+      "seconds": 5.0
+    },
+    {
+      "id": "s8",
+      "start_s": 24.63,
+      "seconds": 3.97
+    }
+  ],
+  "sources": [
+    {
+      "id": "cbs",
+      "title": "CBS Minnesota (WCCO) — Survey finds 67% of shoppers had issues with self-checkout last year (2022)",
+      "url": "https://www.cbsnews.com/minnesota/news/survey-finds-67-of-shoppers-had-issues-with-self-checkout-last-year/"
+    },
+    {
+      "id": "ent",
+      "title": "Entrepreneur — Self-Checkout Was Supposed to Save Stores Time and Money. Turns Out It Does Neither. (2026)",
+      "url": "https://www.entrepreneur.com/business-news/self-checkout-was-supposed-to-save-stores-time-and-money-turns-out-it-does-neither"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "text": "According to a recent survey, 67% of shoppers surveyed last year said they had issues with self-checkout.",
+      "source_ids": [
+        "cbs"
+      ]
+    },
+    {
+      "id": "c2",
+      "text": "Shoppers scan slower and make more mistakes, and a 2021 survey found over two-thirds have hit snags at the machines.",
+      "source_ids": [
+        "ent"
+      ]
+    }
+  ],
+  "metadata": {
+    "youtube_title": "My Self-Checkout Called a SWAT Team on Me",
+    "hashtags": [
+      "#SelfCheckout",
+      "#Walmart",
+      "#Funny"
+    ]
+  },
+  "synthetic_media": true,
+  "cover_s": 1.35,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 81.3,
+      "local_moving_pct": 81.2,
+      "dead_pct": 18.7,
+      "longest_dead_s": 0.03,
+      "moving_area_pct": 22.5,
+      "composition_change_s": 2.2,
+      "hard_cuts": 0
+    },
+    "duration_s": 28.6,
+    "lufs": -14.2,
+    "size_mb": 11.5
+  },
+  "audio_sync": {
+    "cuts": 7,
+    "on_beat_pct": 57.1,
+    "median_offset_ms": 73
+  }
+}
