@@ -619,10 +619,12 @@
    "case": "Earl fails a CAPTCHA and becomes king of the robots (and a toaster); sets: garage, trailer, mall, oval, kitchen",
    "pillar": "comedy",
    "style": "infographic",
-   "status": "published_ig_tt",
+   "status": "published",
    "render_run": 48899586312,
    "published_at": "2026-12-12T00:06:42Z",
-   "note": "YouTube pendiente: sábado 12-12 21:50 Madrid (límite de 2 Shorts/24 h de Buffer)"
+   "note": "YouTube pendiente: sábado 12-12 21:50 Madrid (límite de 2 Shorts/24 h de Buffer)",
+   "youtube_published_at": "2026-12-12T22:36:30Z",
+   "youtube_via": "buffer"
   },
   {
    "id": "2026-12-12-phone-one-percent-01-en",
