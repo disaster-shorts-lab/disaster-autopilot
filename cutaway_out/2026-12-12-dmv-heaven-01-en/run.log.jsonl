@@ -1,0 +1,13 @@
+{"ts": "2026-12-12T20:58:39", "event": "episode_valid", "episode": "2026-12-12-dmv-heaven-01-en", "scenes": 8, "words": 90}
+{"ts": "2026-12-12T20:58:39", "event": "voice_models_available", "models": ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]}
+{"ts": "2026-12-12T20:58:49", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-12T20:58:49", "event": "voice_pauses", "before_s": 32.45, "after_s": 29.76, "removed_s": 2.69, "longest_gap_s": 0.16}
+{"ts": "2026-12-12T20:58:50", "event": "voice_paced", "raw_s": 32.45, "tight_s": 29.76, "tempo": 1.025, "wps": 3.1}
+{"ts": "2026-12-12T20:58:57", "event": "subtitles_forced", "match": 0.989, "words": 90}
+{"ts": "2026-12-12T20:58:57", "event": "voice_acted", "duration_s": 29.17}
+{"ts": "2026-12-12T20:58:57", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-12T20:58:57", "event": "timeline", "method": "forced", "duration_s": 30.3, "cuts": [4.0, 6.93, 10.6, 12.77, 17.3, 21.6, 26.13]}
+{"ts": "2026-12-12T20:58:58", "event": "sfx_done"}
+{"ts": "2026-12-12T20:58:58", "event": "payoff", "at": [21.6]}
+{"ts": "2026-12-12T21:07:25", "event": "render_done", "seconds": 507.1}
+{"ts": "2026-12-12T21:08:02", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 81.7, "local_moving_pct": 81.7, "dead_pct": 18.3, "longest_dead_s": 0.1, "moving_area_pct": 21.7, "composition_change_s": 2.33, "hard_cuts": 4}, "duration_s": 30.3, "lufs": -14.2, "size_mb": 14.4}
