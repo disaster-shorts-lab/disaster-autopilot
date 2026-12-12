@@ -1552,13 +1552,13 @@ function applyMove(c: THREE.PerspectiveCamera, move: string, u: number, d: numbe
   } else if (move === "push" && insert) { const k = 1 - 0.15 * easeIO(u / q), dist = c.position.distanceTo(look); c.position.copy(look).addScaledVector(dir.normalize(), -dist * k); }
   c.lookAt(look);
   if (move === "whip") {   // latigazo al entrar: barrido rápido de 0,25 s que frena justo en el encuadre
-    const e = Math.min(1, u / 0.25); c.rotateY(1.1 * Math.pow(1 - e, 2));
+    const e = Math.min(1, u / 0.25); c.rotateY(0.55 * Math.pow(1 - e, 2));   // 0,55 rad: con 1,1 se veía solo una pared lisa (el QA lo leyó como fotogramas rotos)
   }
   if (move === "dutch") c.rotateZ(0.22 * Math.sin(Math.min(1, u / q) * Math.PI) * (u < q / 2 ? 1 : 1));
   c.updateProjectionMatrix(); c.updateMatrixWorld();
 }
 /** Desenfoque de barrido del latigazo (y del zoom de choque) en píxeles: solo los primeros instantes del beat. */
-export const moveBlur = (move: string | undefined, u: number) => (move === "whip" ? 9 * Math.max(0, 1 - u / 0.22) : move === "crash" ? 6 * Math.max(0, 1 - u / 0.2) : 0);
+export const moveBlur = (move: string | undefined, u: number) => (move === "whip" ? 5 * Math.max(0, 1 - u / 0.22) : move === "crash" ? 6 * Math.max(0, 1 - u / 0.2) : 0);
 
 export const ON_TWOS = true;
 export const Toon3D: React.FC<{ name: string; t: number; opacity?: number; size?: number; person?: Person3D | null; shot?: number; insert?: string; move?: string; bt?: number; bd?: number }> = ({ name, t: tRaw, opacity = 1, size, person, shot = 0, insert, move, bt = 0, bd = 2 }) => {
