@@ -680,6 +680,14 @@
     }
    },
    "video": "https://github.com/disaster-shorts-lab/disaster-autopilot/blob/renders/cutaway_out/2026-12-12-self-checkout-swat-01-en/final.mp4"
+  },
+  {
+   "id": "2026-12-12-dmv-heaven-01-en",
+   "case": "Earl dies waiting at the DMV and heaven is also a DMV; sets: DMV office (and years later), heaven with angel queue",
+   "pillar": "comedy",
+   "style": "infographic",
+   "status": "queued",
+   "note": "Producción automática 00:00 (13-12 Madrid)"
   }
  ],
  "series_pending": []

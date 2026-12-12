@@ -487,7 +487,10 @@
     "toon_checkout_unexpected",
     "toon_checkout_alarm",
     "toon_lot",
-    "toon_lot_swat"
+    "toon_lot_swat",
+    "toon_dmv",
+    "toon_dmv_wait",
+    "toon_heaven"
   ],
   "info_tones": [
     "white",

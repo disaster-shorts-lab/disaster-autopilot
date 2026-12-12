@@ -238,12 +238,14 @@ const CAMS: Record<string, CamDef> = {
   toon_substation: { pos: [0, 3.0, 11], look: [0, 2.6, -5], fov: 44, stand: 0.9 },
   toon_checkout: { pos: [0, 2.4, 8.5], look: [0, 1.5, -6], fov: 46, stand: 0.6, orbit: 0.9 },
   toon_lot: { pos: [0, 3.2, 11], look: [0, 3.0, -8], fov: 44, stand: 1.1 },
+  toon_dmv: { pos: [0, 2.4, 8.5], look: [0, 1.6, -6], fov: 46, stand: 0.6, orbit: 0.9 },
+  toon_heaven: { pos: [0, 3.2, 11], look: [0, 3.0, -8], fov: 44, stand: 1.1 },
 };
 /** Dirección del sol de cada escenario (la misma que su k.light): el personaje 2D se sombrea y proyecta sombra igual que el 3D. */
 const SUN: Record<string, [number, number, number]> = {
   toon_suburb: [6, 10, 6], toon_river: [-6, 9, 5], toon_nursery: [3, 9, 7], toon_corn: [-5, 10, 6], toon_airport: [6, 10, 6],
   toon_driveway: [6, 10, 6], toon_locked: [6, 10, 6], toon_cornroad: [-5, 10, 6],
-  toon_whitehouse: [6, 10, 6], toon_launch: [-6, 8, 6], toon_liftoff: [-6, 8, 6], toon_living: [4, 9, 6], toon_highway: [6, 10, 6], toon_forest: [4, 10, 4], toon_coffee: [3, 9, 7], toon_garage: [4, 9, 6], toon_trailer: [6, 10, 6], toon_mall: [6, 10, 6], toon_oval: [3, 9, 7], toon_kitchen: [4, 9, 6], toon_gas: [6, 10, 6], toon_bowling: [3, 9, 6], toon_laundro: [4, 9, 6], toon_rodeo: [-6, 12, 4], toon_xmasyard: [5, 10, 7], toon_hardware: [3, 9, 6], toon_substation: [-5, 10, 6], toon_checkout: [3, 9, 6], toon_lot: [6, 10, 6],
+  toon_whitehouse: [6, 10, 6], toon_launch: [-6, 8, 6], toon_liftoff: [-6, 8, 6], toon_living: [4, 9, 6], toon_highway: [6, 10, 6], toon_forest: [4, 10, 4], toon_coffee: [3, 9, 7], toon_garage: [4, 9, 6], toon_trailer: [6, 10, 6], toon_mall: [6, 10, 6], toon_oval: [3, 9, 7], toon_kitchen: [4, 9, 6], toon_gas: [6, 10, 6], toon_bowling: [3, 9, 6], toon_laundro: [4, 9, 6], toon_rodeo: [-6, 12, 4], toon_xmasyard: [5, 10, 7], toon_hardware: [3, 9, 6], toon_substation: [-5, 10, 6], toon_checkout: [3, 9, 6], toon_lot: [6, 10, 6], toon_dmv: [3, 9, 6], toon_heaven: [5, 10, 7],
 };
 export const sunOf = (name: string) => SUN[toonBase(name)] ?? SUN.toon_suburb;
 export const PERSON_M = 1.8, MAX_PERSON_FRAC = 0.25;   // = world_rules.py: persona de 1,8 m y nunca más de 1/4 del alto de pantalla
@@ -312,7 +314,7 @@ export function personOnSet(name: string, t: number, fx: number, frac?: number, 
 }
 
 /** Cielo de cada escenario abajo (= ComedySets): la niebla de distancia es de ese color, así el horizonte se funde con el cielo. */
-const HORIZON: Record<string, number> = { toon_xmasyard: 0x26365e, toon_substation: 0x26365e, toon_gas: 0xf2e2c4, toon_rodeo: 0xf0c890, toon_mall: 0xdfe9f2, toon_river: 0xe8d2a8, toon_launch: 0xffd49a, toon_liftoff: 0xffd49a };
+const HORIZON: Record<string, number> = { toon_xmasyard: 0x26365e, toon_substation: 0x26365e, toon_gas: 0xf2e2c4, toon_rodeo: 0xf0c890, toon_mall: 0xdfe9f2, toon_heaven: 0xffe6ee, toon_river: 0xe8d2a8, toon_launch: 0xffd49a, toon_liftoff: 0xffd49a };
 /** Habitaciones completas (Luis, 12-12-2026: «si generas una habitación tienes que generar las 4 partes… desde el techo hasta los exteriores
  *  que se ven por la ventana»): paredes laterales hasta la pared de delante, pared de delante detrás de la cámara, techo con luces y, fuera,
  *  un patio con suelo, árboles, casas y cielo (cúpula) que se ve por las ventanas. La cámara nunca sale de la sala (camBounds). */
@@ -324,6 +326,7 @@ const ROOMS: Record<string, RoomDef> = {
   toon_bowling: { hx: 6.5, z0: -20.5, z1: 9.4, ceil: 4.6, side: 0x2a2058, ceilC: 0x1a1440 }, toon_laundro: { hx: 5.5, z0: -3.2, z1: 9.4, ceil: 4.0, side: 0xbfe2e8 },
   toon_hardware: { hx: 6.5, z0: -16.2, z1: 9.4, ceil: 4.8, side: 0xe8d8b8, ceilC: 0xf2eee6 },
   toon_checkout: { hx: 6.5, z0: -14.2, z1: 9.4, ceil: 4.6, side: 0xdfeee4, ceilC: 0xf4f6f2 },
+  toon_dmv: { hx: 6.5, z0: -12.2, z1: 9.4, ceil: 4.4, side: 0xd6d8c0, ceilC: 0xeeeee4 },
 };
 function skyDome(k: Kit, top = "#5aa8e8", bot = "#dff1ff") {
   const cv = document.createElement("canvas"); cv.width = 4; cv.height = 64; const c = cv.getContext("2d")!;
@@ -381,7 +384,7 @@ function completeRoom(k: Kit, r: RoomDef) {
   const ck = k.group(1.5, 2.6, r.z1 - 0.16); ck.rotation.y = Math.PI; k.cyl(0.25, 0.25, 0.05, 0xffffff, 0, 0, 0, ck, 20).rotation.x = Math.PI / 2; k.box(0.02, 0.16, 0.01, 0x1d1d22, 0, 0.06, -0.03, 0.005, ck);
   yard(k, r.z0 - 0.2); skyDome(k);
 }
-const INDOOR = new Set(["toon_nursery", "toon_living", "toon_coffee", "toon_garage", "toon_oval", "toon_kitchen", "toon_bowling", "toon_laundro", "toon_hardware", "toon_checkout"]);
+const INDOOR = new Set(["toon_nursery", "toon_living", "toon_coffee", "toon_garage", "toon_oval", "toon_kitchen", "toon_bowling", "toon_laundro", "toon_hardware", "toon_checkout", "toon_dmv"]);
 const NO_HILLS = new Set(["toon_launch", "toon_liftoff"]);
 
 /** Colinas lejanas en dos capas (el horizonte deja de ser una raya verde contra el cielo). */
@@ -1798,6 +1801,124 @@ function lot(): Built {
   return camera(k, "toon_lot");
 }
 
+// ------------------------------------------------------------------ vídeo de la DMV (12-12-2026, 00:00): Earl muere esperando y el cielo también es una DMV
+let DMV: "" | "wait" = "";
+const withDmv = (fn: () => Built, mode: typeof DMV) => () => { DMV = mode; try { return fn(); } finally { DMV = ""; } };
+/** Pantalla «NOW SERVING» (canvas): número que se atiende y el de Earl debajo; en el cielo, con letras doradas. */
+function servingScreen(k: Kit, w: number, h: number, now: string, heaven: boolean) {
+  const cv = document.createElement("canvas"); cv.width = 512; cv.height = Math.round(512 * h / w); const c = cv.getContext("2d")!, H2 = cv.height;
+  const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false }));
+  k.ups.push((t) => {
+    c.textAlign = "center"; c.textBaseline = "middle"; const blink = Math.floor(t * 2) % 2 === 0;
+    c.fillStyle = heaven ? "#fff8e6" : "#0a0a12"; c.fillRect(0, 0, 512, H2);
+    c.fillStyle = heaven ? "#c89a1a" : "#ff3a3a"; c.font = "900 58px Montserrat, Arial"; c.fillText("NOW SERVING", 256, H2 * 0.2);
+    c.fillStyle = heaven ? "#8a6a10" : (blink ? "#3aff7a" : "#1a8a3a"); c.font = "900 150px Montserrat, Arial"; c.fillText(now, 256, H2 * 0.55);
+    c.fillStyle = heaven ? "#5a4a2a" : "#ffd23a"; c.font = "800 44px Montserrat, Arial"; c.fillText("EARL: A-847", 256, H2 * 0.86);
+    tex.needsUpdate = true;
+  });
+  return m;
+}
+/** Fila de 4 sillas de plástico atornilladas a una barra (escala real: asiento a 45 cm, respaldo hasta 85 cm). */
+function chairRow(k: Kit, x: number, z: number, c: number, web = false) {
+  const g = k.solid(k.group(x, 0, z), "chairs");
+  k.box(2.4, 0.06, 0.08, 0x8a8e96, 0, 0.32, 0, 0.01, g); [-1.0, 1.0].forEach((lx) => k.box(0.06, 0.32, 0.4, 0x8a8e96, lx, 0.16, 0, 0.01, g));
+  for (let i = 0; i < 4; i++) { const sx = -0.9 + i * 0.6; k.box(0.5, 0.06, 0.45, c, sx, 0.45, 0, 0.03, g); k.box(0.5, 0.42, 0.06, c, sx, 0.68, -0.22, 0.03, g); k.box(0.04, 0.12, 0.04, 0x8a8e96, sx, 0.38, 0, 0.005, g);
+    if (web) { const w = k.box(0.48, 0.38, 0.005, 0xffffff, sx, 0.68, -0.18, 0.001, g); w.material = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.45 }); } }
+  return g;
+}
+/** Persona de 1,8 m con barba blanca larga (los que llevan años esperando) o, en el cielo, ángel: túnica blanca, alas y aureola. */
+function waiter(k: Kit, x: number, z: number, body: number, i: number, old: boolean, angel = false, ry = 0) {
+  const g = extra(k, x, z, body, angel ? 0xf4f4f2 : 0x2a3a5a, i, false, ry);
+  if (old) { const b = k.mesh(new THREE.ConeGeometry(0.13, 0.42, 10), 0xf4f4f2, 0, 1.36, 0.12, 0.01, g); b.rotation.x = Math.PI; }
+  if (angel) {
+    const h = k.mesh(new THREE.TorusGeometry(0.13, 0.025, 8, 24), 0xffd84a, 0, 1.93, 0, 0.01, g); h.rotation.x = Math.PI / 2; h.material = T(0xffd84a, 0.85);
+    [-1, 1].forEach((s) => { const w = k.ball(0.22, 0xffffff, s * 0.24, 1.3, -0.2, g); w.scale.set(0.7, 1.4, 0.25); w.rotation.z = s * 0.4; });
+  }
+  return g;
+}
+/** Oficina de la DMV: mostrador con 4 ventanillas (solo una abierta, con Brenda), pantalla «NOW SERVING A-12» colgada (plano de detalle),
+ *  máquina de números, filas de sillas de plástico, Boat Guy con su remo y el cartel «WAITING SINCE 2019», bandera, reloj y carteles.
+ *  «wait»: años después — telarañas, barbas blancas, calendario de 2047 y la pantalla avanza… a A-13. */
+function dmv(): Built {
+  const wait = DMV === "wait";
+  const k = new Kit(); k.light(0xfff6e0, 0xe8ecd8, 0x8a8a7a, 3, 9, 6, 1.6);
+  flat(k, 0xffffff, 40, 40, 0, 0, -4).material = tiles("check", "#e6e2d2", "#c8c6b2", 18);
+  k.box(14, 10, 0.3, 0xd6d8c0, 0, 5, -12.2, 0.05);
+  label(k, ["DEPARTMENT OF MOTOR VEHICLES"], 6.4, 0.6, "#1d4a8a", "#ffffff", 0, 3.75, -12.03);
+  label(k, [wait ? "DEC 2047" : "DEC 2026"], 1.0, 0.7, "#ffffff", "#d6262e", 4.6, 2.6, -12.03);
+  const ck = k.group(-4.6, 2.7, -12.03); k.cyl(0.32, 0.32, 0.05, 0xffffff, 0, 0, 0, ck, 20).rotation.x = Math.PI / 2; const hand = k.box(0.03, 0.26, 0.01, 0x1d1d22, 0, 0.1, 0.04, 0.005, ck);
+  k.ups.push((t) => { hand.rotation.z = -t * (wait ? 9 : 0.4); });   // en «wait» el reloj vuela (pasan años)
+  // mostrador con 4 ventanillas
+  const ct = k.solid(k.group(0, 0, -9.6), "counter"); k.box(11, 1.1, 0.8, 0x8a7a5a, 0, 0.55, 0, 0.04, ct); k.box(11.2, 0.06, 0.9, 0xd8d2c0, 0, 1.13, 0, 0.01, ct);
+  [-4.1, -1.4, 1.4, 4.1].forEach((x, i) => {
+    const gl = k.box(2.2, 1.1, 0.04, 0xcfe9ff, x, 1.75, 0.1, 0.01, ct); gl.material = new THREE.MeshBasicMaterial({ color: 0xcfe9ff, transparent: true, opacity: 0.35 });
+    k.box(0.08, 1.2, 0.1, 0x6a6e76, x - 1.3, 1.75, 0.1, 0.01, ct);
+    const n = label(k, [String(i + 1)], 0.4, 0.4, "#1d4a8a", "#ffffff", 0, 0, 0); n.removeFromParent(); n.position.set(x, 2.55, 0.1); ct.add(n);
+    if (i) { const cl = label(k, ["CLOSED"], 0.9, 0.28, "#d6262e", "#ffffff", 0, 0, 0); cl.removeFromParent(); cl.position.set(x, 1.6, 0.14); ct.add(cl); }
+  });
+  k.box(0.08, 1.2, 0.1, 0x6a6e76, 5.4, 1.75, 0.1, 0.01, ct);
+  for (let i = 0; i < 8; i++) k.box(0.3, 0.02, 0.22, 0xffffff, 2.6 + (i % 4) * 0.4, 1.17 + Math.floor(i / 4) * 0.02, 0.1, 0.002, ct);   // formularios
+  waiter(k, -4.1, -10.7, 0x7a3ad6, 2, wait);   // Brenda, la única ventanilla abierta
+  // pantalla NOW SERVING colgada del techo
+  const sg = k.group(3.0, 2.95, -6.5); sg.rotation.y = -0.25; sg.userData.air = true; k.box(2.6, 1.5, 0.14, 0x1d1d22, 0, 0, 0, 0.03, sg);
+  [-1.0, 1.0].forEach((x) => k.box(0.03, 0.5, 0.03, 0x8a8e96, x, 0.95, 0, 0.005, sg));
+  const sc = servingScreen(k, 2.4, 1.3, wait ? "A-13" : "A-12", false); sc.position.z = 0.08; sg.add(sc); k.focus = sc;
+  // máquina de números con su cartel
+  const tm = k.solid(k.group(4.9, 0, -1.8), "kiosk"); tm.rotation.y = -0.5; k.cyl(0.08, 0.12, 1.0, 0x8a8e96, 0, 0.5, 0, tm, 12); k.box(0.4, 0.45, 0.3, 0xd6262e, 0, 1.2, 0, 0.06, tm);
+  k.box(0.12, 0.08, 0.02, 0xffffff, 0, 1.05, 0.16, 0.003, tm);
+  const tk = label(k, ["TAKE A NUMBER"], 0.9, 0.24, "#ffd23a", "#1d1d22", 0, 0, 0); tk.removeFromParent(); tk.position.set(0, 1.6, 0); tm.add(tk); k.box(0.02, 0.18, 0.02, 0x8a8e96, 0, 1.45, 0, 0.003, tm);
+  // filas de sillas
+  [-3.2, -5.2, -7.2].forEach((z, j) => [-3.4, 3.4].forEach((x) => chairRow(k, x, z, [0x2a6ad6, 0xff8a1a, 0x2a6ad6][j], wait)));
+  // gente esperando de pie entre las filas; Boat Guy con remo, gorro de pesca y cartel
+  const bg = waiter(k, 2.0, -1.9, 0x3a8a5a, 1, wait, false, -0.3);
+  const oar = k.group(0.36, 0, 0.05, bg); k.cyl(0.025, 0.025, 1.6, 0xb08a5a, 0, 0.9, 0, oar, 8); k.box(0.16, 0.42, 0.03, 0xb08a5a, 0, 0.12, 0, 0.01, oar);
+  k.cyl(0.2, 0.17, 0.12, 0xc8b47a, 0, 1.8, -0.02, bg, 14);
+  const bs = label(k, ["WAITING", "SINCE 2019"], 0.6, 0.36, "#ffffff", "#1d1d22", 0, 0, 0); bs.removeFromParent(); bs.position.set(-0.05, 1.12, 0.2); bg.add(bs);
+  waiter(k, -4.8, -4.2, 0xd6262e, 3, wait, false, 0.4); waiter(k, 3.6, -6.2, 0xffd23a, 4, wait, false, -0.2); waiter(k, -1.6, -8.2, 0x2a6ad6, 5, wait);
+  // bandera y planta (seca con los años)
+  const fp = k.solid(k.group(-5.8, 0, -8.6), "pole"); k.cyl(0.03, 0.03, 2.6, 0xd8a838, 0, 1.3, 0, fp, 8); k.box(0.9, 0.55, 0.02, 0xd6262e, 0.46, 2.25, 0, 0.005, fp); k.box(0.36, 0.3, 0.025, 0x1d4a8a, 0.2, 2.37, 0, 0.005, fp);
+  const pl = k.solid(k.group(5.6, 0, -8.6), "plant"); k.cyl(0.25, 0.2, 0.45, 0xb05a3a, 0, 0.22, 0, pl, 12); k.ball(0.45, wait ? 0x9a7a4a : 0x3f9a44, 0, 0.85, 0, pl);
+  return camera(k, "toon_dmv");
+}
+/** El cielo, que también es una DMV: suelo de nubes, puerta dorada con arco y cartel, cabina «HEAVEN DMV» con ángel funcionario,
+ *  pantalla «NOW SERVING A-12» (plano de detalle), filas de ángeles con aureola entre cintas, máquina de números y nubes en 360°. */
+function heaven(): Built {
+  const k = new Kit(); k.light(0xfff2e0, 0xffe4f2, 0xf0e8ff, 5, 10, 7, 2.0); k.ground(0xf2f0fa);
+  // puerta del cielo
+  k.zone(1, () => {
+    const gt = k.solid(k.group(0, 0, -15), "gate");
+    [-3.2, 3.2].forEach((x) => { k.box(0.8, 5.2, 0.8, 0xfff8e6, x, 2.6, 0, 0.08, gt); k.ball(0.45, 0xffd84a, x, 5.5, 0, gt); });
+    for (let x = -2.6; x <= 2.7; x += 0.4) k.cyl(0.04, 0.04, 4.2, 0xffd84a, x, 2.1, 0, gt, 8);
+    const arc = k.mesh(new THREE.TorusGeometry(3.2, 0.12, 10, 40, Math.PI), 0xffd84a, 0, 4.6, 0, 0.02, gt); arc.material = T(0xffd84a, 0.4);
+    const hl = label(k, ["HEAVEN"], 2.4, 0.6, "#fff8e6", "#c89a1a", 0, 0, 0); hl.removeFromParent(); hl.position.set(0, 6.4, 0.1); gt.add(hl);
+  });
+  // cabina HEAVEN DMV
+  const bo = k.solid(k.group(0, 0, -9.5), "booth"); k.box(3.6, 1.1, 1.0, 0xfff8e6, 0, 0.55, 0, 0.05, bo); k.box(3.8, 0.06, 1.1, 0xffd84a, 0, 1.13, 0, 0.01, bo);
+  [-1.7, 1.7].forEach((x) => k.cyl(0.06, 0.06, 1.6, 0xffd84a, x, 1.9, 0, bo, 10)); k.box(4.0, 0.2, 1.4, 0xfff8e6, 0, 2.8, 0, 0.05, bo);
+  const bl = label(k, ["HEAVEN DMV"], 2.6, 0.45, "#1d4a8a", "#ffd84a", 0, 0, 0); bl.removeFromParent(); bl.position.set(0, 2.8, 0.72); bo.add(bl);
+  for (let i = 0; i < 6; i++) k.box(0.3, 0.02, 0.22, 0xffffff, -1.2 + i * 0.12, 1.17 + i * 0.02, 0.1, 0.002, bo);
+  waiter(k, 0, -10.6, 0xf4f4f2, 6, false, true);   // ángel funcionario
+  const sp = k.solid(k.group(2.6, 0, -8.0), "pole"); k.cyl(0.05, 0.05, 3.2, 0xffd84a, 0, 1.6, 0, sp, 8); k.box(2.2, 1.3, 0.14, 0xffd84a, 0, 3.6, 0, 0.03, sp);
+  const sc = servingScreen(k, 2.0, 1.1, "A-12", true); sc.position.set(0, 3.6, 0.08); sp.add(sc); k.focus = sc;
+  // dos filas de ángeles entre cintas
+  [-2.6, -5.6].forEach((lx, L) => {
+    [-0.62, 0.62].forEach((dx) => { const st = k.solid(k.group(lx + dx, 0, -5), "stanchion");
+      for (let z = -3.6; z <= 3.61; z += 1.8) { k.cyl(0.04, 0.04, 0.95, 0xffd84a, 0, 0.48, z, st, 8); k.cyl(0.13, 0.13, 0.04, 0xffd84a, 0, 0.02, z, st, 12); }
+      k.box(0.03, 0.06, 7.2, 0xd6262e, 0, 0.9, 0, 0.005, st); });
+    for (let i = 0; i < 4; i++) waiter(k, lx, -8.0 + i * 1.6, [0xf4f4f2, 0xeae6ff, 0xfff2e0][i % 3], 7 + i + L * 4, i % 2 === 1, true);
+  });
+  waiter(k, 4.8, -3.5, 0xf4f4f2, 20, true, true, -0.4);
+  const tm = k.solid(k.group(4.6, 0, -1.2), "kiosk"); tm.rotation.y = -0.5; k.cyl(0.08, 0.12, 1.0, 0xffd84a, 0, 0.5, 0, tm, 12); k.box(0.4, 0.45, 0.3, 0xfff8e6, 0, 1.2, 0, 0.06, tm);
+  const tk = label(k, ["TAKE A NUMBER"], 0.9, 0.24, "#ffd84a", "#1d1d22", 0, 0, 0); tk.removeFromParent(); tk.position.set(0, 1.6, 0); tm.add(tk); k.box(0.02, 0.18, 0.02, 0xffd84a, 0, 1.45, 0, 0.003, tm);
+  const ws = k.solid(k.group(-5.0, 0, -11), "sign"); k.cyl(0.04, 0.04, 2.0, 0xffd84a, 0, 1.0, 0, ws, 8);
+  const wl = label(k, ["WAIT TIME:", "ETERNITY"], 1.5, 0.7, "#fff8e6", "#d6262e", 0, 0, 0); wl.removeFromParent(); wl.position.set(0, 2.2, 0.05); ws.add(wl);
+  // nubes en 360°
+  for (let i = 0; i < 26; i++) { const a = (i / 26) * Math.PI * 2, R = 13 + 10 * rnd(i + 3); const x = Math.sin(a) * R, z = -Math.cos(a) * R - 3; if (Math.abs(x) < 9 && z > -24) continue;
+    const cg = k.group(x, 0, z); cg.userData.kind = "plant"; const s = 1 + rnd(i) * 1.4; [[0, 0.3, 0, 1], [0.8, 0.2, 0.2, 0.7], [-0.8, 0.2, -0.1, 0.75], [0.2, 0.9, 0, 0.6]].forEach(([cx, cy, cz, r]) => k.ball(r * s, 0xffffff, cx * s, cy * s, cz * s, cg)); }
+  return camera(k, "toon_heaven");
+}
+
 const SETS: Record<string, () => Built> = { toon_suburb: () => suburb(), toon_driveway: () => suburb("driveway"), toon_locked: () => suburb("locked"), toon_cornroad: () => corn(true), toon_river: river, toon_nursery: nursery, toon_corn: () => corn(), toon_airport: airport,
   toon_whitehouse: whitehouse, toon_launch: () => launch(false), toon_liftoff: () => launch(true), toon_living: living, toon_highway: highway, toon_forest: forest, toon_coffee: coffee,
   toon_suburb_tip: withTip(() => suburb("driveway"), "roll"), toon_living_tip: withTip(living), toon_airport_tip: withTip(airport), toon_whitehouse_tip: withTip(whitehouse), toon_liftoff_tip: withTip(() => launch(true)),
@@ -1812,7 +1933,8 @@ const SETS: Record<string, () => Built> = { toon_suburb: () => suburb(), toon_dr
   toon_xmasyard: withXmas(xmasyard, ""), toon_xmasyard_wrap: withXmas(xmasyard, "wrap"), toon_xmasyard_on: withXmas(xmasyard, "on"), toon_xmasyard_blackout: withXmas(xmasyard, "blackout"),
   toon_xmasyard_prize: withXmas(xmasyard, "prize"), toon_hardware: hardware, toon_substation: substation,
   toon_checkout: withShop(checkout, ""), toon_checkout_unexpected: withShop(checkout, "unexpected"), toon_checkout_alarm: withShop(checkout, "alarm"),
-  toon_lot: withShop(lot, ""), toon_lot_swat: withShop(lot, "swat") };
+  toon_lot: withShop(lot, ""), toon_lot_swat: withShop(lot, "swat"),
+  toon_dmv: withDmv(dmv, ""), toon_dmv_wait: withDmv(dmv, "wait"), toon_heaven: heaven };
 export const TOON_SETS = Object.keys(SETS);
 
 
@@ -1876,6 +1998,11 @@ function buildEarl3D(k: Kit) {
   const crown = k.group(0, 0.6, 0, head); crown.visible = false;
   k.mesh(new THREE.CylinderGeometry(0.24, 0.22, 0.1, 24, 1, true), 0xf2c84a, 0, 0, 0, 0.02, crown).material = T(0xf2c84a);
   for (let q = 0; q < 6; q++) { const a = (q / 6) * Math.PI * 2; const sp = k.mesh(new THREE.ConeGeometry(0.05, 0.12, 6), 0xf2c84a, 0.23 * Math.sin(a), 0.1, 0.23 * Math.cos(a), 0.015, crown); void sp; k.ball(0.025, [0xd6262e, 0x2a6ad6][q % 2], 0.235 * Math.sin(a), 0.0, 0.235 * Math.cos(a), crown); }
+  // aureola dorada (vídeo de la DMV del cielo): flota sobre la gorra, solo con prop "halo"
+  const halo = k.group(0, 0.78, 0, head); halo.visible = false;
+  k.mesh(new THREE.TorusGeometry(0.2, 0.035, 10, 32), 0xffd84a, 0, 0, 0, 0.015, halo).rotation.x = Math.PI / 2;
+  (halo.children[0] as THREE.Mesh).material = T(0xffd84a, 0.85);
+  k.ups.push((t) => { halo.position.y = 0.78 + 0.03 * Math.sin(t * 3); });
   // cara: textura en un plano curvo delante de la calavera
   const fc = document.createElement("canvas"); fc.width = 256; fc.height = 256; const fx = fc.getContext("2d")!; const ft = new THREE.CanvasTexture(fc); ft.colorSpace = THREE.SRGBColorSpace;
   const face = new THREE.Mesh(new THREE.SphereGeometry(0.318, 24, 16, Math.PI * 0.24, Math.PI * 0.52, Math.PI * 0.26, Math.PI * 0.5), new THREE.MeshBasicMaterial({ map: ft, transparent: true }));
@@ -1916,7 +2043,7 @@ function buildEarl3D(k: Kit) {
     torso.scale.set(1, 1 + 0.012 * Math.sin(t * 2.2), 1);
     beard.position.y = 0.3 - 0.03 * open;
     const useL = (run || walk) ? false : r[0] > r[2], Pp = useL ? PL : PR, Po = useL ? PR : PL;
-    crown.visible = p.prop === "crown"; Pp.beer.visible = p.prop === "beer"; Pp.flag.visible = p.prop === "flag"; Pp.phone.visible = p.prop === "phone"; Pp.pbank.visible = p.prop === "powerbank"; Pp.banana.visible = p.prop === "banana"; Po.beer.visible = Po.flag.visible = Po.phone.visible = Po.pbank.visible = Po.banana.visible = false;
+    crown.visible = p.prop === "crown"; halo.visible = p.prop === "halo"; Pp.beer.visible = p.prop === "beer"; Pp.flag.visible = p.prop === "flag"; Pp.phone.visible = p.prop === "phone"; Pp.pbank.visible = p.prop === "powerbank"; Pp.banana.visible = p.prop === "banana"; Po.beer.visible = Po.flag.visible = Po.phone.visible = Po.pbank.visible = Po.banana.visible = false;
     drawFace(p.mood, open, t);
   };
   root.updateMatrixWorld(true);

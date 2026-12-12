@@ -1,0 +1,459 @@
+{
+  "episode_id": "2026-12-12-dmv-heaven-01-en",
+  "title": "Earl died waiting at the DMV and heaven is also a DMV",
+  "style": "infographic",
+  "part": 1,
+  "parts": 1,
+  "pillar": "comedy",
+  "music": "pursuit",
+  "format": "humor",
+  "captions_style": "karaoke",
+  "loop": false,
+  "hook": {
+    "type": "ending_first"
+  },
+  "experiment": "Clímax primero (aureola en la DMV del cielo) + el tiempo pasa como mecánica; escenarios nuevos: DMV y cielo",
+  "protagonist": {
+    "name": "Earl",
+    "goal": "renew his driver's license at the DMV"
+  },
+  "promise": {
+    "line": "In and out, right?",
+    "payoff": "s7"
+  },
+  "variety_exception": "Luis 12-12-2026: «solo se renderizan vídeos de HUMOR con Earl» · máquina en automático, 3 vídeos de humor al día",
+  "characters": [],
+  "sources": [
+    {
+      "id": "dmvcom",
+      "title": "DMV.com — DMV Study: Why some states have longer wait times at the DMV (2018)",
+      "url": "https://www.dmv.com/blog/dmv-wait-time-study-520585"
+    },
+    {
+      "id": "govtech",
+      "title": "GovTech — The Wait We Hate the Most: Survey Finds DMV Tops the List (2010)",
+      "url": "https://www.govtech.com/dc/articles/the-wait-we-hate-the-most.html"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "text": "The study revealed that the average American will wait 44 minutes before receiving service at the DMV, while the average wait time for a given state is 34 minutes.",
+      "source_ids": [
+        "dmvcom"
+      ]
+    },
+    {
+      "id": "c2",
+      "text": "The survey found that consumers figure they are spending more than two days per year waiting in line for service",
+      "source_ids": [
+        "govtech"
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "id": "s1",
+      "narration": "You died waiting at the DMV. Heaven is also a DMV.",
+      "claim_ids": [
+        "c2"
+      ],
+      "visual": {
+        "kind": "info",
+        "bg": "toon_heaven",
+        "transition": "cut",
+        "beats": [
+          {
+            "head": "YOU DIED",
+            "hi": "AT THE DMV",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "panic",
+              "mood": "shock",
+              "x": 0.36,
+              "prop": "halo"
+            },
+            "bg": "toon_heaven",
+            "cam": "whip",
+            "hi_tone": "red"
+          },
+          {
+            "on": "heaven",
+            "head": "HEAVEN IS",
+            "hi": "ALSO A DMV",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "panic",
+              "mood": "scared",
+              "x": 0.36,
+              "prop": "halo"
+            },
+            "bg": "toon_heaven",
+            "cam": "crash",
+            "insert": "tip",
+            "shake": true,
+            "hi_tone": "red"
+          }
+        ]
+      },
+      "pace": "fast"
+    },
+    {
+      "id": "s2",
+      "narration": "Rewind. Earl needs one license renewal. In and out, right?",
+      "claim_ids": [
+        "c2"
+      ],
+      "visual": {
+        "kind": "info",
+        "bg": "toon_dmv",
+        "transition": "cut",
+        "beats": [
+          {
+            "head": "REWIND",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "point",
+              "mood": "smug",
+              "x": 0.36
+            },
+            "bg": "toon_dmv",
+            "cam": "spin"
+          },
+          {
+            "on": "needs",
+            "head": "ONE LICENSE",
+            "hi": "RENEWAL",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "point",
+              "mood": "happy",
+              "x": 0.36
+            },
+            "bg": "toon_dmv",
+            "cam": "track"
+          },
+          {
+            "on": "in",
+            "head": "IN AND OUT,",
+            "hi": "RIGHT?",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "think",
+              "mood": "smug",
+              "x": 0.36
+            },
+            "bg": "toon_dmv",
+            "cam": "orbit"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s3",
+      "narration": "He takes number A-847. The screen says: now serving A-12.",
+      "claim_ids": [
+        "c2"
+      ],
+      "visual": {
+        "kind": "info",
+        "bg": "toon_dmv",
+        "transition": "cut",
+        "beats": [
+          {
+            "head": "NUMBER",
+            "hi": "A-847",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "cheer",
+              "mood": "happy",
+              "x": 0.36
+            },
+            "bg": "toon_dmv",
+            "cam": "whip"
+          },
+          {
+            "on": "screen",
+            "head": "NOW SERVING",
+            "hi": "A-12",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "panic",
+              "mood": "shock",
+              "x": 0.36
+            },
+            "bg": "toon_dmv",
+            "cam": "crash",
+            "insert": "tip",
+            "shake": true,
+            "hi_tone": "red"
+          }
+        ]
+      },
+      "pace": "fast"
+    },
+    {
+      "id": "s4",
+      "narration": "The guy next to him has been waiting since 2019.",
+      "claim_ids": [
+        "c2"
+      ],
+      "visual": {
+        "kind": "info",
+        "bg": "toon_dmv",
+        "transition": "cut",
+        "beats": [
+          {
+            "head": "THE GUY",
+            "hi": "NEXT TO HIM",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "look",
+              "mood": "scared",
+              "x": 0.36
+            },
+            "bg": "toon_dmv",
+            "cam": "dutch"
+          },
+          {
+            "on": "waiting",
+            "head": "WAITING",
+            "hi": "SINCE 2019",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "facepalm",
+              "mood": "angry",
+              "x": 0.36
+            },
+            "bg": "toon_dmv",
+            "cam": "vertigo",
+            "hi_tone": "red"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s5",
+      "narration": "Years pass. Earl's license expires while he waits to renew it.",
+      "claim_ids": [
+        "c2"
+      ],
+      "visual": {
+        "kind": "info",
+        "bg": "toon_dmv_wait",
+        "transition": "cut",
+        "beats": [
+          {
+            "head": "YEARS",
+            "hi": "PASS",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "shrug",
+              "mood": "angry",
+              "x": 0.36
+            },
+            "bg": "toon_dmv_wait",
+            "cam": "crane"
+          },
+          {
+            "on": "license",
+            "head": "LICENSE",
+            "hi": "EXPIRES",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "panic",
+              "mood": "shock",
+              "x": 0.36
+            },
+            "bg": "toon_dmv_wait",
+            "cam": "orbit",
+            "shake": true,
+            "hi_tone": "red"
+          }
+        ]
+      },
+      "pace": "fast"
+    },
+    {
+      "id": "s6",
+      "narration": "The screen finally moves. To A-13. Earl dies of old age.",
+      "claim_ids": [
+        "c2"
+      ],
+      "visual": {
+        "kind": "info",
+        "bg": "toon_dmv_wait",
+        "transition": "cut",
+        "beats": [
+          {
+            "head": "FINALLY",
+            "hi": "MOVES",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "cheer",
+              "mood": "happy",
+              "x": 0.36
+            },
+            "bg": "toon_dmv_wait",
+            "cam": "whip"
+          },
+          {
+            "on": "to",
+            "head": "TO",
+            "hi": "A-13",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "facepalm",
+              "mood": "angry",
+              "x": 0.36
+            },
+            "bg": "toon_dmv_wait",
+            "cam": "crash",
+            "insert": "tip",
+            "shake": true,
+            "hi_tone": "red"
+          },
+          {
+            "on": "earl",
+            "head": "EARL DIES OF",
+            "hi": "OLD AGE",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "panic",
+              "mood": "scared",
+              "x": 0.36,
+              "prop": "halo"
+            },
+            "bg": "toon_heaven",
+            "cam": "spin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s7",
+      "narration": "Real fact: the average American waits forty-four minutes at the DMV. Earl got eternity.",
+      "claim_ids": [
+        "c1"
+      ],
+      "visual": {
+        "kind": "info",
+        "bg": "toon_dmv_wait",
+        "transition": "cut",
+        "beats": [
+          {
+            "head": "REAL",
+            "hi": "FACT",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "think",
+              "mood": "shock",
+              "x": 0.36
+            },
+            "bg": "toon_dmv_wait",
+            "cam": "orbit"
+          },
+          {
+            "on": "average",
+            "head": "44 MINUTES",
+            "hi": "AT THE DMV",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "think",
+              "mood": "shock",
+              "x": 0.36
+            },
+            "bg": "toon_dmv_wait",
+            "cam": "dutch",
+            "hi_tone": "red"
+          },
+          {
+            "on": "earl",
+            "head": "EARL GOT",
+            "hi": "ETERNITY",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "panic",
+              "mood": "scared",
+              "x": 0.36,
+              "prop": "halo"
+            },
+            "bg": "toon_heaven",
+            "cam": "vertigo",
+            "shake": true,
+            "hi_tone": "red"
+          }
+        ]
+      },
+      "reveal": true
+    },
+    {
+      "id": "s8",
+      "narration": "And heaven is now serving A-12. How long did the DMV keep you?",
+      "claim_ids": [
+        "c1"
+      ],
+      "visual": {
+        "kind": "info",
+        "bg": "toon_heaven",
+        "transition": "cut",
+        "beats": [
+          {
+            "head": "HEAVEN IS ON",
+            "hi": "A-12",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "facepalm",
+              "mood": "angry",
+              "x": 0.36,
+              "prop": "halo"
+            },
+            "bg": "toon_heaven",
+            "cam": "crane"
+          },
+          {
+            "on": "how",
+            "head": "HOW LONG DID",
+            "hi": "IT KEEP YOU?",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "shrug",
+              "mood": "smug",
+              "x": 0.36,
+              "prop": "halo"
+            },
+            "bg": "toon_heaven",
+            "cam": "spin"
+          }
+        ]
+      }
+    }
+  ],
+  "metadata": {
+    "youtube_title": "I Died Waiting at the DMV and Heaven Is Also a DMV",
+    "hashtags": [
+      "#DMV",
+      "#Funny",
+      "#Animation"
+    ]
+  }
+}
