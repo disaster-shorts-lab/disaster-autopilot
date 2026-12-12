@@ -173,7 +173,7 @@ def test_camera_moves_match_the_renderer_and_keep_earl_size():
     ts = re.search(r"export const CAM_MOVES = \[(.*?)\] as const", src).group(1)
     assert tuple(re.findall(r'"(\w+)"', ts)) == validate.CAM_MOVES
     assert 'move === "crash" && insert' in src and 'move === "push" && insert' in src   # acercamientos solo en planos de detalle
-    assert "c.fov = (2 * Math.atan(Math.tan((f0 * Math.PI) / 360) / k)" in src   # vértigo: Earl no cambia de tamaño
+    assert "c.fov = (2 * Math.atan(Math.tan((f0 * Math.PI) / 360) / kk)" in src   # vértigo: Earl no cambia de tamaño (con la distancia real)
     ep = {"scenes": [{"id": "s1", "visual": {"bg": "toon_gas", "beats": [{"cam": "zoomzoom"}, {"cam": "crash"}, {"cam": "orbit"}]}}]}
     errs = []; validate._cam_rules(ep, errs)
     assert len(errs) == 2 and "zoomzoom" in errs[0] and "insert" in errs[1]
