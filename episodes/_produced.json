@@ -649,8 +649,29 @@
    "case": "Earl's self-checkout says 'unexpected item' over one banana and calls SWAT; sets: self-checkout zone, supermarket parking lot",
    "pillar": "comedy",
    "style": "infographic",
-   "status": "queued",
-   "note": "Producción automática de las 21:30 (12-12-2026)"
+   "status": "scheduled",
+   "note": "Producción automática 21:30. YouTube pendiente: ya hay 2 Shorts de Buffer en 24 h y la subida directa no tiene refresh token (youtube-direct-check 12-12) → lo sube Luis",
+   "render_run": 49011130738,
+   "render": {
+    "qa": "passed",
+    "duration_s": 28.6,
+    "audio_sync_on_beat_pct": 57.1
+   },
+   "scheduled_at": "2026-12-12T21:31+01:00",
+   "published": {
+    "mode": "later",
+    "networks": [
+     "instagram",
+     "tiktok"
+    ],
+    "hashtag_set": "A",
+    "publish_run": 49012975483,
+    "buffer": {
+     "instagram": "6b1d990e466ad54a0785c7f4",
+     "tiktok": "6b1d990f669944ad5fee9442"
+    }
+   },
+   "video": "https://github.com/disaster-shorts-lab/disaster-autopilot/blob/renders/cutaway_out/2026-12-12-self-checkout-swat-01-en/final.mp4"
   }
  ],
  "series_pending": []
