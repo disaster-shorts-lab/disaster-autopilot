@@ -236,12 +236,14 @@ const CAMS: Record<string, CamDef> = {
   toon_xmasyard: { pos: [0, 3.0, 11], look: [0, 2.6, -4], fov: 44, stand: 1.1 },
   toon_hardware: { pos: [0, 2.4, 8.5], look: [0, 1.5, -6], fov: 46, stand: 0.6, orbit: 0.9 },
   toon_substation: { pos: [0, 3.0, 11], look: [0, 2.6, -5], fov: 44, stand: 0.9 },
+  toon_checkout: { pos: [0, 2.4, 8.5], look: [0, 1.5, -6], fov: 46, stand: 0.6, orbit: 0.9 },
+  toon_lot: { pos: [0, 3.2, 11], look: [0, 3.0, -8], fov: 44, stand: 1.1 },
 };
 /** Dirección del sol de cada escenario (la misma que su k.light): el personaje 2D se sombrea y proyecta sombra igual que el 3D. */
 const SUN: Record<string, [number, number, number]> = {
   toon_suburb: [6, 10, 6], toon_river: [-6, 9, 5], toon_nursery: [3, 9, 7], toon_corn: [-5, 10, 6], toon_airport: [6, 10, 6],
   toon_driveway: [6, 10, 6], toon_locked: [6, 10, 6], toon_cornroad: [-5, 10, 6],
-  toon_whitehouse: [6, 10, 6], toon_launch: [-6, 8, 6], toon_liftoff: [-6, 8, 6], toon_living: [4, 9, 6], toon_highway: [6, 10, 6], toon_forest: [4, 10, 4], toon_coffee: [3, 9, 7], toon_garage: [4, 9, 6], toon_trailer: [6, 10, 6], toon_mall: [6, 10, 6], toon_oval: [3, 9, 7], toon_kitchen: [4, 9, 6], toon_gas: [6, 10, 6], toon_bowling: [3, 9, 6], toon_laundro: [4, 9, 6], toon_rodeo: [-6, 12, 4], toon_xmasyard: [5, 10, 7], toon_hardware: [3, 9, 6], toon_substation: [-5, 10, 6],
+  toon_whitehouse: [6, 10, 6], toon_launch: [-6, 8, 6], toon_liftoff: [-6, 8, 6], toon_living: [4, 9, 6], toon_highway: [6, 10, 6], toon_forest: [4, 10, 4], toon_coffee: [3, 9, 7], toon_garage: [4, 9, 6], toon_trailer: [6, 10, 6], toon_mall: [6, 10, 6], toon_oval: [3, 9, 7], toon_kitchen: [4, 9, 6], toon_gas: [6, 10, 6], toon_bowling: [3, 9, 6], toon_laundro: [4, 9, 6], toon_rodeo: [-6, 12, 4], toon_xmasyard: [5, 10, 7], toon_hardware: [3, 9, 6], toon_substation: [-5, 10, 6], toon_checkout: [3, 9, 6], toon_lot: [6, 10, 6],
 };
 export const sunOf = (name: string) => SUN[toonBase(name)] ?? SUN.toon_suburb;
 export const PERSON_M = 1.8, MAX_PERSON_FRAC = 0.25;   // = world_rules.py: persona de 1,8 m y nunca más de 1/4 del alto de pantalla
@@ -321,6 +323,7 @@ const ROOMS: Record<string, RoomDef> = {
   toon_oval: { hx: 5.5, z0: -3.2, z1: 9.4, ceil: 4.8, side: 0xece2c4, ceilC: 0xf8f2e2 }, toon_kitchen: { hx: 5.5, z0: -3.2, z1: 9.4, ceil: 4.0, side: 0xf2e2b8 },
   toon_bowling: { hx: 6.5, z0: -20.5, z1: 9.4, ceil: 4.6, side: 0x2a2058, ceilC: 0x1a1440 }, toon_laundro: { hx: 5.5, z0: -3.2, z1: 9.4, ceil: 4.0, side: 0xbfe2e8 },
   toon_hardware: { hx: 6.5, z0: -16.2, z1: 9.4, ceil: 4.8, side: 0xe8d8b8, ceilC: 0xf2eee6 },
+  toon_checkout: { hx: 6.5, z0: -14.2, z1: 9.4, ceil: 4.6, side: 0xdfeee4, ceilC: 0xf4f6f2 },
 };
 function skyDome(k: Kit, top = "#5aa8e8", bot = "#dff1ff") {
   const cv = document.createElement("canvas"); cv.width = 4; cv.height = 64; const c = cv.getContext("2d")!;
@@ -378,7 +381,7 @@ function completeRoom(k: Kit, r: RoomDef) {
   const ck = k.group(1.5, 2.6, r.z1 - 0.16); ck.rotation.y = Math.PI; k.cyl(0.25, 0.25, 0.05, 0xffffff, 0, 0, 0, ck, 20).rotation.x = Math.PI / 2; k.box(0.02, 0.16, 0.01, 0x1d1d22, 0, 0.06, -0.03, 0.005, ck);
   yard(k, r.z0 - 0.2); skyDome(k);
 }
-const INDOOR = new Set(["toon_nursery", "toon_living", "toon_coffee", "toon_garage", "toon_oval", "toon_kitchen", "toon_bowling", "toon_laundro", "toon_hardware"]);
+const INDOOR = new Set(["toon_nursery", "toon_living", "toon_coffee", "toon_garage", "toon_oval", "toon_kitchen", "toon_bowling", "toon_laundro", "toon_hardware", "toon_checkout"]);
 const NO_HILLS = new Set(["toon_launch", "toon_liftoff"]);
 
 /** Colinas lejanas en dos capas (el horizonte deja de ser una raya verde contra el cielo). */
@@ -1630,6 +1633,171 @@ function substation(): Built {
   return camera(k, "toon_substation");
 }
 
+// ------------------------------------------------------------------ vídeo de la caja de autopago (12-12-2026, 21:30): escenarios de su historia
+let SHOP: "" | "unexpected" | "alarm" | "swat" = "";
+const withShop = (fn: () => Built, mode: typeof SHOP) => () => { SHOP = mode; try { return fn(); } finally { SHOP = ""; } };
+/** Pantalla de canvas del vídeo del autopago: caja (bienvenida / «UNEXPECTED ITEM» / llamando a los SWAT) y letrero LED de la tienda. */
+function shopScreen(k: Kit, w: number, h: number, mode: "welcome" | "unexpected" | "alarm" | "marquee") {
+  const cv = document.createElement("canvas"); cv.width = 512; cv.height = Math.round(512 * h / w); const c = cv.getContext("2d")!, H2 = cv.height;
+  const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false }));
+  k.ups.push((t) => {
+    c.textAlign = "center"; c.textBaseline = "middle"; const blink = Math.floor(t * 4) % 2 === 0;
+    if (mode === "welcome") {
+      c.fillStyle = "#eaf6ff"; c.fillRect(0, 0, 512, H2); c.fillStyle = "#2a6ad6"; c.fillRect(0, 0, 512, H2 * 0.2); c.fillStyle = "#fff"; c.font = "900 44px Montserrat, Arial"; c.fillText("FRESH MART", 256, H2 * 0.1);
+      c.fillStyle = "#1d1d22"; c.font = "800 40px Montserrat, Arial"; c.fillText("BANANA x1", 256, H2 * 0.38); c.fillStyle = "#2a8a4a"; c.font = "900 80px Montserrat, Arial"; c.fillText("$0.25", 256, H2 * 0.58);
+      c.fillStyle = "#3ad06a"; c.fillRect(96, H2 * 0.74, 320, H2 * 0.17); c.fillStyle = "#fff"; c.font = "900 40px Montserrat, Arial"; c.fillText("PAY", 256, H2 * 0.825);
+    } else if (mode === "unexpected") {
+      c.fillStyle = blink ? "#ffd23a" : "#ff3a3a"; c.fillRect(0, 0, 512, H2); c.fillStyle = "#1d1d22"; c.font = "900 62px Montserrat, Arial";
+      ["UNEXPECTED", "ITEM IN", "BAGGING", "AREA"].forEach((s, i) => c.fillText(s, 256, H2 * (0.18 + i * 0.2)));
+    } else if (mode === "alarm") {
+      c.fillStyle = "#14080a"; c.fillRect(0, 0, 512, H2); c.fillStyle = blink ? "#ff2a2a" : "#3a8aff"; c.font = "900 70px Montserrat, Arial"; c.fillText("CALLING", 256, H2 * 0.25); c.fillText("SWAT", 256, H2 * 0.48);
+      c.fillStyle = "#fff"; c.font = "800 34px Montserrat, Arial"; c.fillText("PLEASE STAY", 256, H2 * 0.7); c.fillText("WITH YOUR BANANA", 256, H2 * 0.84);
+    } else {   // letrero LED de la fachada
+      c.fillStyle = "#0a0a12"; c.fillRect(0, 0, 512, H2); c.fillStyle = blink ? "#ff3a3a" : "#ffd23a"; c.font = "900 64px Montserrat, Arial"; c.fillText("WANTED:", 256, H2 * 0.3);
+      c.fillText("BANANA MAN", 256, H2 * 0.68);
+    }
+    tex.needsUpdate = true;
+  });
+  return m;
+}
+/** Plátanos de verdad (racimo de 5 de ~19 cm), amarillos con la punta marrón. */
+function bananas(k: Kit, p: THREE.Object3D, x: number, y: number, z: number, n = 5, ry = 0) {
+  const g = k.group(x, y, z, p); g.rotation.y = ry;
+  for (let i = 0; i < n; i++) { const b = k.mesh(new THREE.TorusGeometry(0.09, 0.022, 8, 12, 2.0), 0xffd23a, (i - (n - 1) / 2) * 0.035, 0.02, 0, 0.01, g); b.rotation.set(Math.PI / 2, 0, 2.2 + (i - n / 2) * 0.12); }
+  return g;
+}
+/** Persona sencilla de 1,8 m (o 1,7): pantalones, camiseta o uniforme, cabeza y gorra o casco. Para la empleada adolescente y los SWAT. */
+function extra(k: Kit, x: number, z: number, body: number, legs: number, i = 0, helmet = false, ry = 0) {
+  const g = k.solid(k.group(x, 0, z), "person"); g.rotation.y = ry; const b = k.group(0, 0, 0, g);
+  [-0.1, 0.1].forEach((lx) => k.cyl(0.08, 0.08, 0.86, legs, lx, 0.43, 0, b, 10));
+  k.box(0.46, 0.62, 0.28, body, 0, 1.17, 0, 0.1, b); k.ball(0.15, 0xe8b88a, 0, 1.63, 0, b);
+  if (helmet) { k.mesh(new THREE.SphereGeometry(0.17, 14, 10, 0, Math.PI * 2, 0, 1.6), 0x1d2230, 0, 1.66, 0, 0.02, b); k.box(0.5, 0.36, 0.3, 0x2a3040, 0, 1.22, 0.02, 0.06, b);
+    const sh = label(k, ["SWAT"], 0.3, 0.1, "#2a3040", "#ffffff", 0, 0, 0); sh.removeFromParent(); sh.position.set(0, 1.25, 0.18); b.add(sh); }
+  else { k.ball(0.16, 0x5a3a24, 0, 1.7, -0.04, b); }
+  [-1, 1].forEach((s) => k.cyl(0.05, 0.05, 0.55, s > 0 && helmet ? 0x2a3040 : body, s * 0.29, 1.15, 0, b, 8));
+  k.ups.push((t) => { b.rotation.z = 0.04 * Math.sin(t * 2 + i); });
+  return g;
+}
+/** Caja de autopago: mueble con escáner de cristal, pantalla en su poste, zona de embolsado con báscula y bolsas, y luz numerada encima
+ *  (verde; roja parpadeando en la alarma). */
+function kiosk(k: Kit, x: number, z: number, n: number, mine: boolean) {
+  const g = k.solid(k.group(x, 0, z), "kiosk");
+  k.box(0.7, 0.9, 0.6, 0xe8ecf0, 0, 0.45, 0, 0.04, g); k.box(0.72, 0.04, 0.62, 0x3a3e46, 0, 0.92, 0, 0.01, g);
+  const gl = k.box(0.4, 0.02, 0.36, 0x9fd8ff, 0, 0.95, 0.02, 0.005, g); gl.material = T(0x9fd8ff, mine && SHOP ? 0.6 : 0.2);
+  const post = k.group(0, 0.94, -0.24, g); k.box(0.06, 0.55, 0.06, 0x8a8e96, 0, 0.27, 0, 0.01, post);
+  const sc = k.group(0, 0.62, 0.02, post); sc.rotation.x = -0.25; k.box(0.5, 0.4, 0.05, 0x1d1d22, 0, 0, 0, 0.02, sc);
+  const bag = k.group(0.68, 0, 0, g); k.box(0.62, 0.82, 0.56, 0xc8ccd4, 0, 0.41, 0, 0.03, bag); k.box(0.6, 0.04, 0.54, 0x8a8e96, 0, 0.84, 0, 0.01, bag);   // báscula
+  [-0.2, 0.2].forEach((bx) => k.box(0.02, 0.5, 0.02, 0x8a8e96, bx, 1.1, -0.2, 0.005, bag)); k.box(0.42, 0.02, 0.02, 0x8a8e96, 0, 1.34, -0.2, 0.005, bag);
+  k.box(0.36, 0.42, 0.24, 0xf8f8f4, 0, 1.1, -0.12, 0.08, bag);   // bolsa abierta (vacía)
+  const pole = k.group(-0.3, 0.92, -0.26, g); k.cyl(0.02, 0.02, 1.1, 0x8a8e96, 0, 0.55, 0, pole, 6);
+  const lamp = k.cyl(0.11, 0.11, 0.2, 0x3ad06a, 0, 1.2, 0, pole, 14); const red = SHOP === "alarm" || (mine && SHOP === "unexpected");
+  lamp.material = T(red ? 0xff2a2a : 0x3ad06a, 0.9); const num = label(k, [String(n)], 0.16, 0.12, "#1d1d22", "#ffffff", 0, 0, 0); num.removeFromParent(); num.position.set(0, 1.42, 0.01); pole.add(num);
+  if (red) { const off = T(0x5a1a1a); const on = lamp.material; k.ups.push((t) => { lamp.material = Math.floor(t * 5 + n) % 2 ? on : off; }); }
+  return { g, sc };
+}
+/** Zona de autopago del súper «FRESH MART»: 4 cajas en fila (la de Earl con un plátano en el escáner y la pantalla en primer plano),
+ *  atril de la empleada adolescente con el móvil, frutería al fondo (montañas de plátanos, manzanas y naranjas), pasillos con
+ *  estanterías llenas, columna de carros, cartel colgado «SELF CHECKOUT» y, en la alarma, rotativos rojos en el techo. */
+function checkout(): Built {
+  const alarm = SHOP === "alarm";
+  const k = new Kit(); if (alarm) k.light(0xffd0d0, 0xd8a0a8, 0x6a4a4a, 3, 9, 6, 1.6); else k.light(0xfffaf0, 0xe8eef2, 0x8a8a8a, 3, 9, 6, 1.7);
+  flat(k, 0xffffff, 40, 40, 0, 0, -4).material = tiles("check", "#f2f0ea", "#cfd8d2", 18);
+  k.box(14, 10, 0.3, 0xdfeee4, 0, 5, -14.2, 0.05);   // pared del fondo (laterales, techo y pared de delante en ROOMS)
+  label(k, ["FRESH MART"], 4.2, 0.7, "#2a8a4a", "#ffffff", 0, 2.75, -14.03);
+  // cuatro cajas de autopago
+  const XS = [-4.2, -1.4, 1.4, 4.2]; let my: THREE.Object3D | null = null;
+  XS.forEach((x, i) => { const { sc } = kiosk(k, x, -2.6, i + 1, i === 1); if (i === 1) my = sc; else { const d = label(k, [""], 0.44, 0.34, "#2a6ad6", "#fff", 0, 0, 0); d.removeFromParent(); d.position.z = 0.03; sc.add(d); } });
+  const ms = shopScreen(k, 0.44, 0.34, SHOP === "unexpected" ? "unexpected" : alarm ? "alarm" : "welcome"); ms.position.z = 0.03; (my as unknown as THREE.Object3D).add(ms); k.focus = ms;
+  const bn = k.group(-1.4, 0.97, -2.58); bn.userData.air = true; bananas(k, bn, 0, 0, 0, 1);   // EL plátano, en el escáner
+  const sign = k.group(0, 2.85, -3.4); sign.userData.air = true; k.box(3.2, 0.6, 0.08, 0x2a6ad6, 0, 0, 0, 0.02, sign);
+  const sl = label(k, ["SELF CHECKOUT"], 3.0, 0.5, "#2a6ad6", "#ffffff", 0, 0, 0); sl.removeFromParent(); sl.position.z = 0.05; sign.add(sl);
+  [-1.4, 1.4].forEach((x) => k.box(0.02, 1.4, 0.02, 0x8a8e96, x, 1.0, 0, 0.005, sign));
+  // atril de la empleada (16 años, mirando el móvil; en la alarma, encogida de hombros)
+  const pd = k.solid(k.group(5.3, 0, -0.6), "podium"); k.box(0.7, 1.1, 0.5, 0x2a8a4a, 0, 0.55, 0, 0.04, pd); k.box(0.8, 0.05, 0.6, 0xd8d2c6, 0, 1.12, 0, 0.01, pd);
+  const tn = extra(k, 5.3, -1.4, 0x2a8a4a, 0x2a3a5a, 3, false, -0.3);
+  const ph = k.box(0.08, 0.15, 0.02, 0x1d1d22, 0, 1.35, 0.25, 0.005, tn); ph.userData.air = true; ph.rotation.x = -0.6;
+  // columna de carros
+  for (let i = 0; i < 4; i++) { const cg = k.solid(k.group(-5.4, 0, -0.6 - i * 0.35), "cart"); if (i) cg.userData.kind = ""; k.box(0.6, 0.5, 0.8, 0xb8bcc4, 0, 0.75, 0, 0.02, cg);
+    [[-0.25, -0.34], [0.25, -0.34], [-0.25, 0.34], [0.25, 0.34]].forEach(([wx, wz]) => { k.box(0.03, 0.5, 0.03, 0x8a8e96, wx, 0.25, wz, 0.005, cg); k.cyl(0.06, 0.06, 0.04, 0x1d1d22, wx, 0.06, wz, cg, 10).rotation.z = Math.PI / 2; });
+    k.box(0.6, 0.04, 0.04, 0xd6262e, 0, 1.08, 0.42, 0.01, cg); }
+  // frutería al fondo
+  [[-2.6, -7.5, "banana"], [0, -7.5, "apple"], [2.6, -7.5, "orange"]].forEach(([x, z, f], i) => {
+    const tb = k.solid(k.group(x as number, 0, z as number), "stand"); k.box(2.0, 0.8, 1.2, 0x8a5a32, 0, 0.4, 0, 0.04, tb); k.box(2.1, 0.06, 1.3, 0x6a4422, 0, 0.82, 0, 0.01, tb);
+    if (f === "banana") for (let j = 0; j < 12; j++) bananas(k, tb, -0.75 + (j % 6) * 0.3, 0.88 + Math.floor(j / 6) * 0.08, -0.25 + Math.floor(j / 6) * 0.4, 5, j);
+    else for (let j = 0; j < 40; j++) k.ball(0.07, f === "apple" ? (j % 3 ? 0xd6262e : 0x7ac84a) : 0xff9a1a, -0.8 + (j % 10) * 0.18, 0.92 + 0.05 * Math.floor(j / 20), -0.4 + Math.floor(j / 10) % 4 * 0.26, tb);
+    const tag = label(k, [["BANANAS 25¢", "APPLES", "ORANGES"][i]], 1.0, 0.26, "#ffd23a", "#1d1d22", x as number, 1.25, (z as number) + 0.62); tag.userData.air = true;
+  });
+  // pasillos con estanterías llenas
+  [-5.0, 5.0].forEach((sx, si) => {
+    const sh = k.solid(k.group(sx, 0, -9.5), "shelf"); k.box(1.0, 2.2, 7, 0x8a96a4, 0, 1.1, 0, 0.03, sh);
+    for (let y = 0.3; y < 2.2; y += 0.5) { k.box(1.2, 0.05, 7, 0xc8ccd4, 0, y, 0, 0.01, sh);
+      for (let z = -3.2; z < 3.3; z += 0.4) k.box(0.3, 0.32, 0.3, [0xd6262e, 0xffd23a, 0x2a6ad6, 0x3ad06a, 0xff8ad6][Math.floor(rnd(z * 5 + y * 11 + si) * 5)], (si ? -1 : 1) * 0.42, y + 0.19, z, 0.03, sh); }
+  });
+  if (alarm) {   // rotativos rojos en el techo y cinta de «POLICE LINE» alrededor de la caja de Earl
+    [-3, 0, 3].forEach((x, i) => { const rg = k.group(x, 4.25, -1); rg.userData.air = true; k.cyl(0.18, 0.2, 0.2, 0x5a1a1a, 0, 0, 0, rg, 12);
+      const bm = new THREE.Mesh(new THREE.ConeGeometry(0.9, 3.2, 16, 1, true), new THREE.MeshBasicMaterial({ color: 0xff2a2a, transparent: true, opacity: 0.13, depthWrite: false, side: THREE.DoubleSide }));
+      bm.position.set(0, -0.2, 1.5); bm.rotation.x = -Math.PI / 2 + 0.5; bm.userData.decor = true; const piv = k.group(0, 0, 0, rg); piv.add(bm);
+      k.ups.push((t) => { piv.rotation.y = t * 6 + i * 2; }); });
+    const tp = k.box(3.6, 0.08, 0.01, 0xffd23a, -1.4, 1.0, -1.7, 0.002); tp.userData.air = true;
+    const tl = label(k, ["POLICE LINE · DO NOT CROSS"], 3.4, 0.08, "#ffd23a", "#1d1d22", -1.4, 1.0, -1.69); tl.userData.air = true;
+    [-3.2, 0.4].forEach((x) => k.solid(k.cyl(0.03, 0.03, 1.0, 0xff8a1a, x, 0.5, -1.7, undefined, 8), "pole"));
+  }
+  return camera(k, "toon_checkout");
+}
+/** Coche de policía (turismo a escala real) con barra de luces roja y azul que parpadea y «POLICE» en las puertas. */
+function policeCar(k: Kit, x: number, z: number, ry: number, i: number) {
+  const c = k.car(0xf4f4f2, x, z, ry); k.box(4.32, 0.3, 1.82, 0x1d1d22, 0, 0.62, 0, 0.1, c.body);
+  const R = k.box(0.5, 0.14, 0.3, 0xff2a2a, -0.2, 1.52, 0.35, 0.04, c.body), B = k.box(0.5, 0.14, 0.3, 0x2a6aff, -0.2, 1.52, -0.35, 0.04, c.body);
+  const rOn = T(0xff2a2a, 0.95), bOn = T(0x2a6aff, 0.95), off = T(0x3a3e46); k.box(0.3, 0.06, 1.1, 0x3a3e46, -0.2, 1.46, 0, 0.01, c.body);
+  k.ups.push((t) => { const a = Math.floor(t * 6 + i) % 2 === 0; R.material = a ? rOn : off; B.material = a ? off : bOn; });
+  [0.92, -0.92].forEach((s) => { const l = label(k, ["POLICE"], 1.2, 0.22, "#f4f4f2", "#1d1d22", 0, 0, 0); l.removeFromParent(); l.position.set(0.1, 0.85, s); if (s < 0) l.rotation.y = Math.PI; c.body.add(l); });
+  return c;
+}
+/** Aparcamiento del FRESH MART de día: fachada del súper con cristaleras, puertas y letrero LED, plazas pintadas, coches aparcados,
+ *  corral de carros, farolas, carritos sueltos y árboles. «swat»: coches de policía con luces en semicírculo, furgón SWAT, agentes,
+ *  helicóptero con el rotor girando y foco sobre Earl, y el letrero dice «WANTED: BANANA MAN» (plano de detalle). */
+function lot(): Built {
+  const swat = SHOP === "swat";
+  const k = new Kit(); k.light(); k.ground(0x7cc95a);
+  flat(k, 0x5a5e66, 44, 30, 0, 0.008, -4);   // asfalto del aparcamiento (se anda por él: no es calzada)
+  for (let x = -19; x <= 19; x += 2.8) [-9.5, 3.5].forEach((z) => flat(k, 0xf4f4f0, 0.1, 5, x, 0.012, z));   // plazas
+  // fachada del súper
+  k.zone(1, () => {
+    const st = k.solid(k.group(0, 0, -17), "building"); k.box(28, 6.5, 6, 0xf2ead8, 0, 3.25, 0, 0.1, st); k.box(28.4, 0.6, 6.4, 0x2a8a4a, 0, 6.6, 0, 0.05, st);
+    [-10, -6, 6, 10].forEach((x) => k.box(3.2, 2.6, 0.06, 0x9fd8ff, x, 1.6, 3.02, 0.03, st)); [-1.2, 1.2].forEach((x) => k.box(2.2, 2.6, 0.06, 0x6a8aa8, x, 1.3, 3.02, 0.03, st));
+    label(k, ["FRESH MART"], 6, 1.0, "#2a8a4a", "#ffffff", 0, 3.3, -13.9);
+  });
+  const led = k.solid(k.group(9.5, 0, -11.5), "pole"); k.box(0.4, 3.2, 0.4, 0x8a8e96, 0, 1.6, 0, 0.03, led); k.box(3.6, 1.8, 0.3, 0x1d1d22, 0, 4.0, 0, 0.05, led);
+  const ls = shopScreen(k, 3.4, 1.6, "marquee"); ls.position.set(0, 4.0, 0.16); led.add(ls); if (swat) k.focus = ls; else ls.visible = false;
+  if (!swat) { const sale = label(k, ["BANANAS 25¢"], 3.4, 1.6, "#ffd23a", "#1d1d22", 9.5, 4.0, -11.33); sale.userData.air = true; k.focus = sale; }
+  // corral de carros y farolas
+  const cr = k.solid(k.group(-11, 0, -6.5), "corral"); [[-1.2, 0], [1.2, 0]].forEach(([x]) => k.box(0.06, 1.0, 2.4, 0x8a8e96, x, 0.5, 0, 0.01, cr)); k.box(2.5, 0.06, 0.06, 0x8a8e96, 0, 1.0, -1.2, 0.01, cr);
+  label(k, ["CART RETURN"], 1.6, 0.35, "#2a6ad6", "#ffffff", -11, 1.3, -7.68).userData.air = true;
+  [[-12, -2], [12, -2], [-12, -13], [12, -13]].forEach(([x, z]) => streetLamp(k, x, z, false));
+  // coches aparcados
+  [[-16.8, -9.5, 0xd6262e], [-14, -9.5, 0x2a6ad6], [14, -9.5, 0xffd23a], [16.8, -9.5, 0x3ad06a], [-16.8, 3.5, 0x8a8e96], [16.8, 3.5, 0x7a3ad6]].forEach(([x, z, c]) => k.car(c, x, z, Math.PI / 2));
+  if (swat) {
+    policeCar(k, -5.2, -5.5, 0.5, 0); policeCar(k, 5.4, -5.8, -0.5, 1); policeCar(k, 0, -9.2, Math.PI / 2 + 0.1, 2);
+    const van = k.car(0x2a3040, -8.0, -1.2, 0.2, true); const vl = label(k, ["SWAT"], 1.4, 0.4, "#2a3040", "#ffffff", 0, 0, 0); vl.removeFromParent(); vl.position.set(-1.0, 0.85, 0.96); van.body.add(vl);
+    [[-4.2, -3.4, 0.3], [4.4, -3.6, -0.3], [-1.9, -7.0, 0.1], [2.1, -7.2, -0.1], [7.6, -3.2, -0.5]].forEach(([x, z, r], i) => extra(k, x, z, 0x2a3040, 0x1d2230, i, true, r));
+    // helicóptero: cabina, cola, patines y rotor girando; foco sobre Earl
+    const hc = k.group(4.6, 4.6, -10.5); hc.userData.air = true; hc.rotation.y = 0.4;
+    k.ball(1.2, 0x2a3040, 0, 0, 0, hc).scale.set(1.5, 1, 1); k.ball(0.7, 0x9fd8ff, 1.0, 0.1, 0, hc).scale.set(1, 0.9, 1.1); k.box(4, 0.35, 0.35, 0x2a3040, -3.0, 0.3, 0, 0.1, hc);
+    [-0.7, 0.7].forEach((z) => k.box(3, 0.08, 0.08, 0x1d1d22, 0, -1.3, z, 0.02, hc));
+    const rot = k.group(0, 1.15, 0, hc); [0, Math.PI / 2].forEach((a) => k.box(7, 0.05, 0.25, 0x1d1d22, 0, 0, 0, 0.02, rot).rotation.y = a);
+    const tr = k.group(-4.9, 0.45, 0.2, hc); k.box(0.05, 1.2, 0.15, 0x1d1d22, 0, 0, 0, 0.01, tr);
+    const cone = new THREE.Mesh(new THREE.ConeGeometry(1.8, 6.5, 24, 1, true), new THREE.MeshBasicMaterial({ color: 0xfff6c8, transparent: true, opacity: 0.16, depthWrite: false, side: THREE.DoubleSide }));
+    cone.position.set(2.4, 2.4, -6.2); cone.rotation.set(-0.5, 0, 0.5); cone.userData.decor = true; k.s.add(cone);
+    k.ups.push((t) => { rot.rotation.y = t * 22; tr.rotation.z = t * 30; hc.position.y = 4.6 + 0.3 * Math.sin(t * 1.5); });
+  } else {   // carritos sueltos y un cliente con su carro
+    const cg = k.solid(k.group(5.2, 0, -4.5), "cart"); cg.rotation.y = 0.6; k.box(0.6, 0.5, 0.8, 0xb8bcc4, 0, 0.75, 0, 0.02, cg); [[-0.25, -0.34], [0.25, -0.34], [-0.25, 0.34], [0.25, 0.34]].forEach(([wx, wz]) => k.box(0.03, 0.5, 0.03, 0x8a8e96, wx, 0.25, wz, 0.005, cg));
+    extra(k, -4.8, -7.5, 0x3a8ad6, 0x2a3a5a, 1, false, 0.4);
+  }
+  [[-20, -22, 1.8], [20, -21, 1.9], [-22, -4, 1.6], [22, -6, 1.7]].forEach(([x, z, s], i) => k.tree(x, z, s, [0x4caf50, 0x43a047, 0x5cbf5a][i % 3], i + 20));
+  return camera(k, "toon_lot");
+}
+
 const SETS: Record<string, () => Built> = { toon_suburb: () => suburb(), toon_driveway: () => suburb("driveway"), toon_locked: () => suburb("locked"), toon_cornroad: () => corn(true), toon_river: river, toon_nursery: nursery, toon_corn: () => corn(), toon_airport: airport,
   toon_whitehouse: whitehouse, toon_launch: () => launch(false), toon_liftoff: () => launch(true), toon_living: living, toon_highway: highway, toon_forest: forest, toon_coffee: coffee,
   toon_suburb_tip: withTip(() => suburb("driveway"), "roll"), toon_living_tip: withTip(living), toon_airport_tip: withTip(airport), toon_whitehouse_tip: withTip(whitehouse), toon_liftoff_tip: withTip(() => launch(true)),
@@ -1642,7 +1810,9 @@ const SETS: Record<string, () => Built> = { toon_suburb: () => suburb(), toon_dr
   toon_gas: withPhone(gas, "sold"), toon_gas_found: withPhone(gas, "found"), toon_bowling: withPhone(bowling, "strike"), toon_laundro: withPhone(laundro, "dryers"),
   toon_rodeo: withPhone(rodeo, "battery"), toon_rodeo_count: withPhone(rodeo, "count"), toon_rodeo_found: withPhone(rodeo, "found"),
   toon_xmasyard: withXmas(xmasyard, ""), toon_xmasyard_wrap: withXmas(xmasyard, "wrap"), toon_xmasyard_on: withXmas(xmasyard, "on"), toon_xmasyard_blackout: withXmas(xmasyard, "blackout"),
-  toon_xmasyard_prize: withXmas(xmasyard, "prize"), toon_hardware: hardware, toon_substation: substation };
+  toon_xmasyard_prize: withXmas(xmasyard, "prize"), toon_hardware: hardware, toon_substation: substation,
+  toon_checkout: withShop(checkout, ""), toon_checkout_unexpected: withShop(checkout, "unexpected"), toon_checkout_alarm: withShop(checkout, "alarm"),
+  toon_lot: withShop(lot, ""), toon_lot_swat: withShop(lot, "swat") };
 export const TOON_SETS = Object.keys(SETS);
 
 
@@ -1687,7 +1857,8 @@ function buildEarl3D(k: Kit) {
     const scr = label(k, ["1%"], 0.064, 0.13, "#d6262e", "#ffffff", 0, 0, 0); scr.removeFromParent(); scr.position.set(0, 0, 0.006); scr.rotation.z = Math.PI; phone.add(scr);
     const pbank = k.group(0, -0.36, 0.07, A.el); k.box(0.08, 0.14, 0.028, 0x2a6ad6, 0, 0, 0, 0.008, pbank); k.ball(0.008, 0x3aff7a, 0.02, -0.05, 0.015, pbank).material = T(0x3aff7a, 0.9);
     k.cyl(0.004, 0.004, 0.25, 0xffffff, 0, 0.18, 0, pbank, 4);
-    return { beer, flag, phone, pbank };
+    const banana = k.group(0, -0.36, 0.07, A.el); const bb = k.mesh(new THREE.TorusGeometry(0.1, 0.026, 8, 12, 2.0), 0xffd23a, 0, 0.05, 0, 0.01, banana); bb.rotation.set(0, Math.PI / 2, 2.2); banana.scale.setScalar(1.7);
+    return { beer, flag, phone, pbank, banana };
   };
   const PL = mkProps(LA), PR = mkProps(RA);
   // cabeza
@@ -1745,7 +1916,7 @@ function buildEarl3D(k: Kit) {
     torso.scale.set(1, 1 + 0.012 * Math.sin(t * 2.2), 1);
     beard.position.y = 0.3 - 0.03 * open;
     const useL = (run || walk) ? false : r[0] > r[2], Pp = useL ? PL : PR, Po = useL ? PR : PL;
-    crown.visible = p.prop === "crown"; Pp.beer.visible = p.prop === "beer"; Pp.flag.visible = p.prop === "flag"; Pp.phone.visible = p.prop === "phone"; Pp.pbank.visible = p.prop === "powerbank"; Po.beer.visible = Po.flag.visible = Po.phone.visible = Po.pbank.visible = false;
+    crown.visible = p.prop === "crown"; Pp.beer.visible = p.prop === "beer"; Pp.flag.visible = p.prop === "flag"; Pp.phone.visible = p.prop === "phone"; Pp.pbank.visible = p.prop === "powerbank"; Pp.banana.visible = p.prop === "banana"; Po.beer.visible = Po.flag.visible = Po.phone.visible = Po.pbank.visible = Po.banana.visible = false;
     drawFace(p.mood, open, t);
   };
   root.updateMatrixWorld(true);

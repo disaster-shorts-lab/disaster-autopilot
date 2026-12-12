@@ -482,7 +482,12 @@
     "toon_xmasyard_blackout",
     "toon_xmasyard_prize",
     "toon_hardware",
-    "toon_substation"
+    "toon_substation",
+    "toon_checkout",
+    "toon_checkout_unexpected",
+    "toon_checkout_alarm",
+    "toon_lot",
+    "toon_lot_swat"
   ],
   "info_tones": [
     "white",

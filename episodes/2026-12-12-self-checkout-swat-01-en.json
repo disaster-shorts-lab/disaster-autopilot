@@ -1,0 +1,439 @@
+{
+ "episode_id": "2026-12-12-self-checkout-swat-01-en",
+ "title": "Earl's self-checkout called a SWAT team over one banana",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "pursuit",
+ "format": "humor",
+ "captions_style": "karaoke",
+ "loop": false,
+ "hook": {
+  "type": "ending_first"
+ },
+ "experiment": "Clímax primero + gesto cotidiano de EE. UU. (autopago) + 2 escenarios nuevos: zona de autopago y aparcamiento con SWAT",
+ "protagonist": {
+  "name": "Earl",
+  "goal": "buy one banana at the self-checkout"
+ },
+ "promise": {
+  "line": "How hard can it be?",
+  "payoff": "s7"
+ },
+ "variety_exception": "Luis 12-12-2026: «solo se renderizan vídeos de HUMOR con Earl» · máquina en automático, 3 vídeos de humor al día",
+ "characters": [],
+ "sources": [
+  {
+   "id": "cbs",
+   "title": "CBS Minnesota (WCCO) — Survey finds 67% of shoppers had issues with self-checkout last year (2022)",
+   "url": "https://www.cbsnews.com/minnesota/news/survey-finds-67-of-shoppers-had-issues-with-self-checkout-last-year/"
+  },
+  {
+   "id": "ent",
+   "title": "Entrepreneur — Self-Checkout Was Supposed to Save Stores Time and Money. Turns Out It Does Neither. (2026)",
+   "url": "https://www.entrepreneur.com/business-news/self-checkout-was-supposed-to-save-stores-time-and-money-turns-out-it-does-neither"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "text": "According to a recent survey, 67% of shoppers surveyed last year said they had issues with self-checkout.",
+   "source_ids": [
+    "cbs"
+   ]
+  },
+  {
+   "id": "c2",
+   "text": "Shoppers scan slower and make more mistakes, and a 2021 survey found over two-thirds have hit snags at the machines.",
+   "source_ids": [
+    "ent"
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "Your self-checkout just called a SWAT team on you.",
+   "claim_ids": [
+    "c2"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "toon_lot_swat",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "SELF-CHECKOUT",
+      "hi": "CALLED SWAT",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.36,
+       "prop": "banana"
+      },
+      "bg": "toon_lot_swat",
+      "cam": "whip"
+     },
+     {
+      "on": "swat",
+      "head": "WANTED:",
+      "hi": "BANANA MAN",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "scared",
+       "x": 0.36
+      },
+      "bg": "toon_lot_swat",
+      "insert": "tip",
+      "cam": "crash",
+      "shake": true
+     }
+    ]
+   },
+   "pace": "fast"
+  },
+  {
+   "id": "s2",
+   "narration": "Rewind. Earl just wants one banana. How hard can it be?",
+   "claim_ids": [
+    "c2"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "toon_lot",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "REWIND",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "smug",
+       "x": 0.36
+      },
+      "bg": "toon_lot",
+      "cam": "spin"
+     },
+     {
+      "on": "wants",
+      "head": "ONE",
+      "hi": "BANANA",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "happy",
+       "x": 0.36
+      },
+      "bg": "toon_lot",
+      "cam": "track"
+     },
+     {
+      "on": "how",
+      "head": "HOW HARD",
+      "hi": "CAN IT BE?",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "think",
+       "mood": "smug",
+       "x": 0.36
+      },
+      "bg": "toon_lot",
+      "cam": "orbit"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "He scans it. The machine screams: unexpected item in bagging area.",
+   "claim_ids": [
+    "c2"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "toon_checkout",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "SCAN",
+      "hi": "ONE BANANA",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "happy",
+       "x": 0.36,
+       "prop": "banana"
+      },
+      "bg": "toon_checkout",
+      "cam": "whip"
+     },
+     {
+      "on": "unexpected",
+      "head": "UNEXPECTED",
+      "hi": "ITEM",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.36
+      },
+      "bg": "toon_checkout_unexpected",
+      "insert": "tip",
+      "cam": "crash",
+      "shake": true
+     }
+    ]
+   },
+   "pace": "fast"
+  },
+  {
+   "id": "s4",
+   "narration": "The bagging area is empty. Except for his hopes and dreams.",
+   "claim_ids": [
+    "c2"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "toon_checkout_unexpected",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "BAGGING AREA",
+      "hi": "IS EMPTY",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "angry",
+       "x": 0.36
+      },
+      "bg": "toon_checkout_unexpected",
+      "cam": "dutch"
+     },
+     {
+      "on": "hopes",
+      "head": "EXCEPT HIS",
+      "hi": "DREAMS",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "facepalm",
+       "mood": "angry",
+       "x": 0.36
+      },
+      "bg": "toon_checkout_unexpected",
+      "cam": "vertigo"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "He lifts the banana. Now it's two unexpected items.",
+   "claim_ids": [
+    "c2"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "toon_checkout_unexpected",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "LIFTS THE",
+      "hi": "BANANA",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "smug",
+       "x": 0.36,
+       "prop": "banana"
+      },
+      "bg": "toon_checkout_unexpected",
+      "cam": "crane"
+     },
+     {
+      "on": "two",
+      "head": "TWO UNEXPECTED",
+      "hi": "ITEMS",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.36
+      },
+      "bg": "toon_checkout_unexpected",
+      "cam": "orbit",
+      "shake": true
+     }
+    ]
+   },
+   "pace": "fast"
+  },
+  {
+   "id": "s6",
+   "narration": "The light starts flashing. The teenage attendant just shrugs.",
+   "claim_ids": [
+    "c2"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "toon_checkout_alarm",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "RED",
+      "hi": "LIGHTS",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "scared",
+       "x": 0.36
+      },
+      "bg": "toon_checkout_alarm",
+      "cam": "whip"
+     },
+     {
+      "on": "attendant",
+      "head": "THE ATTENDANT",
+      "hi": "SHRUGS",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "facepalm",
+       "mood": "angry",
+       "x": 0.36
+      },
+      "bg": "toon_checkout_alarm",
+      "cam": "track"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "Real fact: sixty-seven percent of shoppers had issues with self-checkout. Earl got a helicopter.",
+   "claim_ids": [
+    "c1"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "toon_checkout_alarm",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "REAL",
+      "hi": "FACT",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "think",
+       "mood": "shock",
+       "x": 0.36
+      },
+      "bg": "toon_checkout_alarm",
+      "cam": "orbit"
+     },
+     {
+      "on": "shoppers",
+      "head": "67% OF SHOPPERS",
+      "hi": "HAD ISSUES",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "think",
+       "mood": "shock",
+       "x": 0.36
+      },
+      "bg": "toon_checkout_alarm",
+      "cam": "dutch"
+     },
+     {
+      "on": "earl",
+      "head": "EARL GOT A",
+      "hi": "HELICOPTER",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "scared",
+       "x": 0.36
+      },
+      "bg": "toon_lot_swat",
+      "cam": "vertigo",
+      "shake": true
+     }
+    ]
+   },
+   "reveal": true
+  },
+  {
+   "id": "s8",
+   "narration": "And he still didn't get the banana. What did a self-checkout do to you?",
+   "claim_ids": [
+    "c1"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "toon_lot_swat",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "NO",
+      "hi": "BANANA",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "facepalm",
+       "mood": "angry",
+       "x": 0.36
+      },
+      "bg": "toon_lot_swat",
+      "cam": "crane"
+     },
+     {
+      "on": "what",
+      "head": "WHAT DID IT",
+      "hi": "DO TO YOU?",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "smug",
+       "x": 0.36
+      },
+      "bg": "toon_lot_swat",
+      "cam": "spin"
+     }
+    ]
+   }
+  }
+ ],
+ "metadata": {
+  "youtube_title": "My Self-Checkout Called a SWAT Team on Me",
+  "hashtags": [
+   "#SelfCheckout",
+   "#Walmart",
+   "#Funny"
+  ]
+ }
+}
