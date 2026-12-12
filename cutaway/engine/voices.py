@@ -34,7 +34,7 @@ def main() -> None:
             _, engine = run.synthesize(e, raw, "gemini", log)
         except Exception as err:  # noqa: BLE001 — una voz que falla no para las demás
             log.log("voice_sample_error", voice=v, error=str(err)[:200]); continue
-        wav = run.tighten(raw, n, out / f".{v}.wav", log, *((run.HUMOR_WPS, run.HUMOR_KEEP_PAUSE, run.HUMOR_MAX_TEMPO) if humor else ()))
+        wav = run.tighten(raw, n, out / f".{v}.wav", log, *((run.HUMOR_WPS, run.HUMOR_KEEP_PAUSE, run.HUMOR_MAX_TEMPO, run.HUMOR_MIN_TEMPO) if humor else ()))
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav), "-af", "loudnorm=I=-16:TP=-1.5", "-b:a", "128k", str(out / f"{v}.mp3")], check=True)
         done.append(v); log.log("voice_sample", voice=v, engine=engine)
     for f in out.glob(".*.wav"):

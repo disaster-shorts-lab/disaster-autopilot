@@ -17,7 +17,7 @@ def test_humor_voice_keeps_natural_pauses_and_no_scene_tempo():
     assert all(abs(t - 1) < 1e-6 for _, _, t in pl), "el humor no cambia el tempo por escena"
     assert all(p > 0 for _, p, _ in pl), "solo hay empalmes donde se mete una pausa (revelación)"
     assert len(pl) <= 2, f"demasiados empalmes en la voz del humor: {pl}"
-    assert run.HUMOR_KEEP_PAUSE >= 0.25 and run.HUMOR_MAX_TEMPO <= 1.12
+    assert run.HUMOR_KEEP_PAUSE >= 0.25 and run.HUMOR_MAX_TEMPO <= 1.12 and run.HUMOR_MIN_TEMPO >= 1.0
 
 
 def _sine(path: Path, secs: float, sr: int = 24000) -> list:
