@@ -133,6 +133,15 @@ deba taparlo. · **nada atraviesa nada** (tampoco en movimiento) · **nada que n
 subtítulos karaoke y cuenta atrás; escenarios 3D de dibujos con Earl 2D que habla. Earl elegido por Luis (11-12): versión CLASSIC (rodillas hacia delante, manos con pulgar) al 33 % del alto. En escenarios 3D Earl es **3D de dibujos** (`buildEarl3D` en `Toon3D.tsx`: misma luz, contorno y sombra que el escenario, cara que habla con la voz, se gira al andar), elegido por Luis frente al 2D integrado. Detalle en EPISODE_FORMAT.md («Estilo del humor»).
 **Acabado 3D «clay» (Luis, 11-12-2026, tras comparar con el taller de ChatGPT):** sombreado suave tipo plástico, bisel proporcional en cada caja, «cavity» (cantos claros, huecos oscuros) y contorno fino; los colores no cambian (`LOOK`/`CAVITY` en `Toon3D.tsx`, test). Lo que importa es la FORMA: objetos hechos de piezas a escala real (cajones, tiradores, juntas).
 **Cámara dinámica (Luis, 12-12-2026: «cambios de cámara en el mismo plano, mucho dinamismo, dopamina pura»):** cada beat puede llevar `cam`: `whip` (latigazo al entrar), `orbit`/`spin` (gira alrededor de Earl), `track`, `crane`, `dutch`, `vertigo` (dolly-zoom: Earl igual, el fondo se estira) y, solo en planos de detalle, `crash`/`push`. Con `cam` el cambio de beat es corte seco. Ninguno agranda a Earl.
+**Ideas aprobadas por Luis (12-12-2026, tras analizar Shorts virales de animación):**
+- **Empezar por el momento más loco** (fotograma 0 = el clímax, p. ej. Earl ya convertido en tostadora), luego volver al principio. Siempre.
+- **Efecto de sonido en cada movimiento de cámara** (whoosh en el latigazo, golpe en el zoom de choque, público…): a prueba.
+- **Earl exagerado tipo dibujo animado** (estirarse y aplastarse, ojos que saltan, sudor, piernas en remolino) cuando el vídeo lo pida.
+- **Gag que irrumpe** (algo inesperado entra en plano cada pocos segundos) cuando tenga sentido en la historia.
+- **Personaje secundario fijo** que le lleve la contraria a Earl (con su voz).
+- **Formato «¿Qué pasaría si…?»** («What if…»): la situación absurda llevada al extremo.
+- **Temas de actualidad en EE. UU.** (Navidad, Super Bowl, Hacienda…).
+- NO: pregunta final de dos opciones (Luis: no encaja en este estilo). Sin respuesta (no aplicar sin preguntar): bucle perfecto y bajar a 20–25 s.
 Luis irá ajustándolo: cada ajuste se añade ahí sin perder los anteriores.
 
 ## Normas de viralidad (Luis, 3-12-2026: «haz los cambios necesarios para que tengan la mayor probabilidad de hacerse virales»)
