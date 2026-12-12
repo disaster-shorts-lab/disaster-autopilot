@@ -188,3 +188,19 @@ def test_review_blocks_a_black_3d_frame():
     black = np.full((1920, 1080, 3), 22, np.uint8); black[100:250] = 255; black[1500:1600] = 255   # titular y subtítulos blancos
     ok = np.full((1920, 1080, 3), 22, np.uint8); ok[400:1200, 100:900] = (120, 170, 220)
     assert review.dark_3d(Image.fromarray(black)) and not review.dark_3d(Image.fromarray(ok))
+
+
+def test_sets_are_complete_3d_rooms_and_surroundings():
+    """Luis 12-12-2026: «si generas una habitación tienes que generar las 4 partes… desde el techo hasta los exteriores que se ven por la
+    ventana… no vale con que generes solo la parte que se ve». Cada interior tiene su sala completa (ROOMS → completeRoom: laterales,
+    pared de delante, techo, patio y cielo por las ventanas), la cámara no sale de ella (confine) y voidCheck lanza rayos desde cada
+    plano y movimiento: ninguno puede ir al vacío (lo ejecuta checkAllSets → test_every_toon_set_passes_the_common_rules_without_a_browser)."""
+    import re
+    from pathlib import Path
+    src = Path("cutaway/render/src/Toon3D.tsx").read_text()
+    indoor = re.findall(r'"(toon_\w+)"', re.search(r"const INDOOR = new Set\(\[(.*?)\]\)", src).group(1))
+    rooms = re.search(r"const ROOMS: Record<string, RoomDef> = \{(.*?)\n\};", src, re.S).group(1)
+    assert all(f"{n}:" in rooms for n in indoor), "cada interior necesita su sala completa en ROOMS"
+    assert "if (indoor) { ROOM_NAME = toonBase(name); completeRoom(" in src and "voidCheck(name, b)" in src
+    assert "confine(c.position, room)" in src                                   # la cámara no sale de la sala
+    assert "a = -Math.PI + (2 * Math.PI * i) / 30" in src                       # colinas en los 360°

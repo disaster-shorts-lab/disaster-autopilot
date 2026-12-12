@@ -55,7 +55,7 @@ class Kit {
     try { fn(); } finally { this.s = real; } G.scale.setScalar(f); G.userData.zone = true; return G;
   }
   group(x = 0, y = 0, z = 0, p: THREE.Object3D = this.s) { const g = new THREE.Group(); g.position.set(x, y, z); p.add(g); return g; }
-  ground(c: number, y = 0, w = 400, d = 400, z = -60) { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), T(c)); m.rotation.x = -Math.PI / 2; m.position.set(0, y, z); m.receiveShadow = true; m.userData.plane = true; m.userData.ground = c; this.s.add(m); return m; }
+  ground(c: number, y = 0, w = 1200, d = 1200, z = 0) { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), T(c)); m.rotation.x = -Math.PI / 2; m.position.set(0, y, z); m.receiveShadow = true; m.userData.plane = true; m.userData.ground = c; this.s.add(m); return m; }
   light(sun = 0xfff1d6, amb = 0xbcd6ff, gnd = 0x6a7a4a, x = 6, y = 10, z = 6, k = 2.2) {
     this.s.add(new THREE.HemisphereLight(amb, gnd, LOOK === "clay" ? 2.1 : 1.3));
     if (LOOK === "clay") { this.s.add(new THREE.AmbientLight(0xffffff, 0.35)); const f = new THREE.DirectionalLight(0xdfe8ff, 0.6); f.position.set(-x, y * 0.6, z); this.s.add(f); }
@@ -306,6 +306,72 @@ export function personOnSet(name: string, t: number, fx: number, frac?: number, 
 
 /** Cielo de cada escenario abajo (= ComedySets): la niebla de distancia es de ese color, así el horizonte se funde con el cielo. */
 const HORIZON: Record<string, number> = { toon_gas: 0xf2e2c4, toon_rodeo: 0xf0c890, toon_mall: 0xdfe9f2, toon_river: 0xe8d2a8, toon_launch: 0xffd49a, toon_liftoff: 0xffd49a };
+/** Habitaciones completas (Luis, 12-12-2026: «si generas una habitación tienes que generar las 4 partes… desde el techo hasta los exteriores
+ *  que se ven por la ventana»): paredes laterales hasta la pared de delante, pared de delante detrás de la cámara, techo con luces y, fuera,
+ *  un patio con suelo, árboles, casas y cielo (cúpula) que se ve por las ventanas. La cámara nunca sale de la sala (camBounds). */
+type RoomDef = { hx: number; z0: number; z1: number; ceil: number; side: number; ceilC?: number };
+const ROOMS: Record<string, RoomDef> = {
+  toon_nursery: { hx: 5.5, z0: -3.2, z1: 9.4, ceil: 4.0, side: 0xcfe6e0 }, toon_living: { hx: 5.5, z0: -3.2, z1: 9.4, ceil: 4.0, side: 0xd8c49a, ceilC: 0xf2e6cc },
+  toon_coffee: { hx: 5.5, z0: -3.2, z1: 9.4, ceil: 4.0, side: 0x5a3a2a, ceilC: 0x3a2a20 }, toon_garage: { hx: 5.5, z0: -3.2, z1: 9.4, ceil: 4.0, side: 0xc8c2b4, ceilC: 0xb8b4aa },
+  toon_oval: { hx: 5.5, z0: -3.2, z1: 9.4, ceil: 4.8, side: 0xece2c4, ceilC: 0xf8f2e2 }, toon_kitchen: { hx: 5.5, z0: -3.2, z1: 9.4, ceil: 4.0, side: 0xf2e2b8 },
+  toon_bowling: { hx: 6.5, z0: -20.5, z1: 9.4, ceil: 4.6, side: 0x2a2058, ceilC: 0x1a1440 }, toon_laundro: { hx: 5.5, z0: -3.2, z1: 9.4, ceil: 4.0, side: 0xbfe2e8 },
+};
+function skyDome(k: Kit, top = "#5aa8e8", bot = "#dff1ff") {
+  const cv = document.createElement("canvas"); cv.width = 4; cv.height = 64; const c = cv.getContext("2d")!;
+  const A = new THREE.Color(top), B = new THREE.Color(bot);
+  for (let y = 0; y < 64; y++) { c.fillStyle = `#${A.clone().lerp(B, Math.min(1, y / 35)).getHexString()}`; c.fillRect(0, y, 4, 1); }
+  const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
+  const m = new THREE.Mesh(new THREE.SphereGeometry(280, 24, 12), new THREE.MeshBasicMaterial({ map: tex, side: THREE.BackSide, fog: false, toneMapped: false }));
+  m.userData.decor = true; m.userData.dome = true; k.s.add(m);
+}
+/** Pared con huecos de ventana (paneles alrededor de cada hueco) y cristal casi transparente en el hueco. holes: [x, y, ancho, alto]. */
+function wallWithHoles(k: Kit, w: number, h: number, z: number, color: number, holes: [number, number, number, number][], tex?: THREE.Texture) {
+  const xs = [-w / 2, w / 2, ...holes.flatMap(([x, , hw]) => [x - hw / 2, x + hw / 2])].sort((a, b) => a - b);
+  const mat = tex ? new THREE.MeshToonMaterial({ map: tex, gradientMap: grad() }) : null;
+  for (let i = 0; i + 1 < xs.length; i++) {
+    const a = xs[i], b = xs[i + 1], cx = (a + b) / 2, ww = b - a; if (ww < 0.01) continue;
+    const hole = holes.find(([x, , hw]) => cx > x - hw / 2 && cx < x + hw / 2);
+    const segs: [number, number][] = hole ? [[0, hole[1] - hole[3] / 2], [hole[1] + hole[3] / 2, h]] : [[0, h]];
+    segs.forEach(([y0, y1]) => { if (y1 - y0 < 0.01) return; const m = k.box(ww, y1 - y0, 0.3, color, cx, (y0 + y1) / 2, z, 0.01); if (mat) m.material = mat; });
+  }
+  holes.forEach(([x, y, hw, hh]) => { const g = new THREE.Mesh(new THREE.PlaneGeometry(hw, hh), new THREE.MeshBasicMaterial({ color: 0xcfe9ff, transparent: true, opacity: 0.18, depthWrite: false }));
+    g.position.set(x, y, z + 0.12); g.userData.plane = true; g.userData.glass = true; k.s.add(g); });
+}
+/** Lo que se ve por las ventanas: patio con césped, valla, árboles y casas (escala real) detrás de la pared del fondo. */
+function yard(k: Kit, z0: number) {
+  const g = new THREE.Mesh(new THREE.PlaneGeometry(600, 300), T(0x7cc95a)); g.rotation.x = -Math.PI / 2; g.position.set(0, -0.01, z0 - 150.2); g.userData.plane = true; g.userData.decor = true; k.s.add(g);
+  for (let x = -12; x <= 12; x += 2.4) { const p = k.box(0.1, 1.1, 0.1, 0xf4f4f0, x, 0.55, z0 - 7, 0.01); p.userData.decor = true; }
+  [0.4, 0.85].forEach((y) => { const r = k.box(24, 0.08, 0.04, 0xf4f4f0, 0, y, z0 - 7, 0.01); r.userData.decor = true; });
+  [[-6, -11, 1.6], [3, -13, 1.9], [8, -10, 1.5], [-2, -18, 1.7], [-10, -15, 1.8]].forEach(([x, z, sc], i) => { const t = k.tree(x, z0 + z, sc, [0x4caf50, 0x43a047, 0x5cbf5a][i % 3], i + 50); if (t) (t as THREE.Object3D).userData.decor = true; });
+  [[-7, -26], [6, -28]].forEach(([x, z], i) => { const h = k.house(x, z0 + z, [0xf2e2c4, 0xc8dcf0][i], [0x8a3a2a, 0x3a4a6a][i]); if (h) (h as THREE.Object3D).userData.decor = true; });
+}
+let ROOM_NAME = "";
+const toonBaseOf = (_k: Kit) => ROOM_NAME;
+function completeRoom(k: Kit, r: RoomDef) {
+  const dep = r.z1 - r.z0;
+  [-r.hx, r.hx].forEach((x) => k.box(0.3, r.ceil + 0.4, dep, r.side, x, (r.ceil + 0.4) / 2, (r.z0 + r.z1) / 2, 0.02));
+  k.box(2 * r.hx + 0.3, r.ceil + 0.4, 0.3, r.side, 0, (r.ceil + 0.4) / 2, r.z1, 0.02);                      // pared de delante (detrás de la cámara)
+  const cl = k.box(2 * r.hx + 0.3, 0.2, dep + 0.3, r.ceilC ?? 0xf4f2ec, 0, r.ceil + 0.1, (r.z0 + r.z1) / 2, 0.01); cl.userData.air = true;   // techo
+  for (let z = r.z0 + 2; z < r.z1 - 1; z += 3.5) [-r.hx / 2, r.hx / 2].forEach((x) => { const l = k.box(1.2, 0.05, 0.5, 0xfff8e0, x, r.ceil - 0.03, z, 0.01); l.material = T(0xfff8e0, 0.9); l.userData.air = true; });
+  k.box(2 * r.hx, 0.12, 0.04, 0xe8e2d6, 0, 0.06, r.z1 - 0.17, 0.005);   // rodapié de la pared de delante
+  // paredes con detalle (nunca un panel liso: con los giros de cámara se ven enteras)
+  const trim = shade(r.side, 0.72), neon = toonBaseOf(k) === "toon_bowling";
+  [-1, 1].forEach((sgn) => {
+    const x = sgn * (r.hx - 0.16), ry = -sgn * Math.PI / 2;
+    k.box(0.04, 0.14, r.z1 - r.z0 - 0.4, trim, x, 0.07, (r.z0 + r.z1) / 2, 0.005);                       // rodapié
+    k.box(0.04, 0.06, r.z1 - r.z0 - 0.4, trim, x, 1.0, (r.z0 + r.z1) / 2, 0.005);                        // moldura
+    for (let z = r.z0 + 1.6, i = 0; z < r.z1 - 1.2; z += 2.6, i++) {
+      if (neon) { const n = k.box(0.03, 0.06, 1.8, [0xff4ab4, 0x3ad0ff, 0xffd23a][i % 3], x, 2.6 + 0.4 * (i % 2), z, 0.005); n.material = T([0xff4ab4, 0x3ad0ff, 0xffd23a][i % 3], 0.95); continue; }
+      const f = k.group(x, 1.85, z); f.rotation.y = ry; k.box(0.75, 0.55, 0.04, 0x5a3a24, 0, 0, 0, 0.01, f);
+      const pc = label(k, [""], 0.65, 0.45, ["#8ac0e0", "#f2c84a", "#e88a6a", "#9ad08a"][i % 4], "#000", 0, 0, 0); pc.removeFromParent(); pc.position.set(0, 0, 0.025); f.add(pc);
+      k.ball(0.12, [0x3f8a3a, 0xd6262e, 0x2a6ad6, 0xffffff][(i + 1) % 4], 0, -0.06, 0.03, f).scale.set(2.2, 0.6, 0.1);
+      if (i % 2) { const sc = k.group(x, 2.5, z + 1.3); sc.rotation.y = ry; k.box(0.12, 0.2, 0.08, 0x8a6a3a, 0, 0, 0.04, 0.01, sc); k.ball(0.08, 0xfff2b0, 0, 0.12, 0.1, sc).material = T(0xfff2b0, 0.9); }
+    }
+  });
+  const door = k.group(-r.hx + 1.6, 0, r.z1 - 0.16); door.rotation.y = Math.PI; k.box(1.0, 2.1, 0.05, shade(r.side, 0.6), 0, 1.05, 0, 0.02, door); k.box(1.12, 2.18, 0.03, trim, 0, 1.09, 0.02, 0.01, door); k.ball(0.035, 0xd8a838, 0.38, 1.0, -0.04, door);
+  const ck = k.group(1.5, 2.6, r.z1 - 0.16); ck.rotation.y = Math.PI; k.cyl(0.25, 0.25, 0.05, 0xffffff, 0, 0, 0, ck, 20).rotation.x = Math.PI / 2; k.box(0.02, 0.16, 0.01, 0x1d1d22, 0, 0.06, -0.03, 0.005, ck);
+  yard(k, r.z0 - 0.2); skyDome(k);
+}
 const INDOOR = new Set(["toon_nursery", "toon_living", "toon_coffee", "toon_garage", "toon_oval", "toon_kitchen", "toon_bowling", "toon_laundro"]);
 const NO_HILLS = new Set(["toon_launch", "toon_liftoff"]);
 
@@ -313,10 +379,10 @@ const NO_HILLS = new Set(["toon_launch", "toon_liftoff"]);
 function horizon(k: Kit, gc: number, name: string) {
   if (NO_HILLS.has(toonBase(name))) return;
   const base = new THREE.SphereGeometry(1, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2);
-  for (let i = 0; i < 30; i++) {
-    const far = i % 2, a = -1.9 + (3.8 * i) / 29 + 0.08 * rnd(i), R = far ? 190 + 25 * rnd(i + 3) : 135 + 20 * rnd(i + 5), r = 30 + 26 * rnd(i + 7);
+  for (let i = 0; i < 30; i++) {   // 360°: con los giros de cámara se ve todo el horizonte (Luis, 12-12-2026)
+    const far = i % 2, a = -Math.PI + (2 * Math.PI * i) / 30 + 0.08 * rnd(i), R = far ? 190 + 25 * rnd(i + 3) : 135 + 20 * rnd(i + 5), r = 30 + 26 * rnd(i + 7);
     const m = new THREE.Mesh(base, T(shade(far ? mix(gc, 0x8fb4d8, 0.45) : mix(gc, 0x3f6a3a, 0.25), 1)));
-    m.position.set(Math.sin(a) * R, -1, -40 - Math.cos(a) * R); m.scale.set(r, r * (0.22 + 0.16 * rnd(i + 9)), r * 0.8);
+    m.position.set(Math.sin(a) * R, -1, -Math.cos(a) * R); m.scale.set(r, r * (0.22 + 0.16 * rnd(i + 9)), r * 0.8);
     m.userData.decor = true; m.receiveShadow = false; k.s.add(m);
   }
 }
@@ -446,6 +512,7 @@ function camera(k: Kit, name: string): Built {
     if (c) throw new Error(`${name}: a los ${tt} s ${c}`);
   }
   k.ups.forEach((u) => u(0)); k.s.updateMatrixWorld(true);
+  if (indoor) { ROOM_NAME = toonBase(name); completeRoom(k, ROOMS[toonBase(name)] ?? ROOMS.toon_living); }
   // Acabado: niebla de distancia del color del horizonte, colinas lejanas y detalle del suelo (solo exteriores).
   if (!indoor) {
     const gnd = k.s.children.find((o) => o.userData.ground !== undefined) as THREE.Mesh | undefined;
@@ -1011,7 +1078,6 @@ function coffee(): Built {
   for (let r = 0; r < 8; r++) for (let q = 0; q < 4; q++) cb.fillRect(q * 32 + (r % 2 ? 16 : 0) - 16 + 2, r * 16 + 2, 28, 12);
   const bt = new THREE.CanvasTexture(cvb); bt.wrapS = bt.wrapT = THREE.RepeatWrapping; bt.repeat.set(7, 5); bt.colorSpace = THREE.SRGBColorSpace;
   const wall = k.box(14, 10, 0.3, 0xffffff, 0, 5, -3.2, 0.05); wall.material = new THREE.MeshToonMaterial({ map: bt, gradientMap: grad() });
-  [-5.5, 5.5].forEach((x) => k.box(0.3, 10, 8, 0x5a3a2a, x, 5, 0.8, 0.05));
   // pizarra con precios y cartel de propinas
   k.box(2.5, 1.3, 0.08, 0x3a2a1a, -3.3, 2.15, -3.02, 0.04);   // fuera de la franja del titular
   label(k, ["COFFEE  $7", "LATTE  $9", "WATER  $4"], 2.3, 1.1, "#22302a", "#f4f0e0", -3.3, 2.15, -2.97);
@@ -1040,9 +1106,10 @@ function coffee(): Built {
 // ------------------------------------------------------------------ escenarios hechos para el vídeo del CAPTCHA (Luis, 12-12-2026: «no quiero que siempre
 // metas la Casa Blanca, la misma casa…»): cada vídeo de humor lleva sitios de su historia; validate._humor_set_rules bloquea repetir.
 /** Pared de fondo y laterales de un interior (14 m × 10 m), con textura opcional. */
-function room(k: Kit, wall: number, side: number, tex?: THREE.Texture) {
+function room(k: Kit, wall: number, side: number, tex?: THREE.Texture, holes: [number, number, number, number][] = []) {
+  void side;   // las paredes laterales, la de delante y el techo los pone completeRoom (ROOMS) en camera()
+  if (holes.length) { wallWithHoles(k, 14, 10, -3.2, wall, holes, tex); return; }
   const w = k.box(14, 10, 0.3, wall, 0, 5, -3.2, 0.05); if (tex) w.material = new THREE.MeshToonMaterial({ map: tex, gradientMap: grad() });
-  [-5.5, 5.5].forEach((x) => k.box(0.3, 10, 8, side, x, 5, 0.8, 0.05));
 }
 function canvasTex(size: number, draw: (c: CanvasRenderingContext2D) => void, rx: number, ry: number) {
   const cv = document.createElement("canvas"); cv.width = cv.height = size; draw(cv.getContext("2d")!);
@@ -1144,13 +1211,13 @@ function mall(): Built {
 function oval(): Built {
   const k = new Kit(); k.light(0xfff2d8, 0xf2e8d0, 0x8a7a5a, 3, 9, 7, 1.6);
   flat(k, 0xffffff, 40, 30, 0, 0, -6).material = tiles("planks", "#8a6a44", "#7a5a38", 12);
-  room(k, 0xf4ecd2, 0xece2c4);
-  for (let x = -6.6; x < 7; x += 1.1) k.box(0.12, 4.2, 0.04, 0xe6dcbc, x, 2.4, -3.04, 0.01);   // pilastras
+  room(k, 0xf4ecd2, 0xece2c4, undefined, [[-0.4, 2.1, 1.1, 2.4], [1.2, 2.1, 1.1, 2.4], [2.8, 2.1, 1.1, 2.4]]);   // ventanas con jardín detrás
+  for (let x = -6.6; x < 7; x += 1.1) if (![-0.4, 1.2, 2.8].some((w) => Math.abs(x - w) < 0.7)) k.box(0.12, 4.2, 0.04, 0xe6dcbc, x, 2.4, -3.04, 0.01);   // pilastras
   k.box(14, 0.2, 0.36, 0xd8ccaa, 0, 4.6, -3.0, 0.03);
   const rug = new THREE.Mesh(new THREE.CircleGeometry(1, 48), T(0x2a3f6a)); rug.rotation.x = -Math.PI / 2; rug.scale.set(4.4, 2.8, 1); rug.position.set(0.2, 0.01, -0.4); rug.userData.plane = true; rug.receiveShadow = true; k.s.add(rug);
   const ring = new THREE.Mesh(new THREE.RingGeometry(0.86, 0.9, 48), T(0xf2c84a)); ring.rotation.x = -Math.PI / 2; ring.scale.set(4.4, 2.8, 1); ring.position.set(0.2, 0.012, -0.4); ring.userData.plane = true; k.s.add(ring);
   const seal = label(k, ["★"], 1.2, 1.2, "#2a3f6a", "#f2c84a", 0.2, 0.014, -0.4); seal.rotation.x = -Math.PI / 2;
-  [-0.4, 1.2, 2.8].forEach((x) => { k.box(1.1, 2.4, 0.06, 0xbfe2f8, x, 2.1, -3.02, 0.03); k.box(1.2, 0.06, 0.08, 0xffffff, x, 2.1, -3.0, 0.01); k.box(0.06, 2.4, 0.08, 0xffffff, x, 2.1, -3.0, 0.01); });
+  [-0.4, 1.2, 2.8].forEach((x) => { k.box(1.2, 0.06, 0.08, 0xffffff, x, 2.1, -3.0, 0.01); k.box(0.06, 2.4, 0.08, 0xffffff, x, 2.1, -3.0, 0.01); k.box(1.25, 0.08, 0.32, 0xffffff, x, 0.9, -3.05, 0.01); });   // marco y alféizar
   [-1.15, 3.55].forEach((x) => k.box(0.5, 3.2, 0.12, 0xd8a838, x, 2.1, -2.95, 0.06));   // cortinas doradas
   // chimenea con cuadro y busto
   const fp = k.solid(k.group(-3.8, 0, -2.85), "fireplace"); k.box(1.8, 1.3, 0.5, 0xf2eee2, 0, 0.65, 0, 0.04, fp); k.box(0.9, 0.7, 0.1, 0x2a1a12, 0, 0.45, 0.22, 0.03, fp); k.box(2.0, 0.08, 0.6, 0xe8e2d0, 0, 1.34, 0, 0.02, fp);
@@ -1173,12 +1240,13 @@ function oval(): Built {
 function kitchen(): Built {
   const k = new Kit(); k.light(0xfff2dc, 0xf0e8d8, 0x8a7a6a, 4, 9, 6, 1.7);
   flat(k, 0xffffff, 40, 30, 0, 0, -6).material = tiles("check", "#e8e2d6", "#c84a3a", 16);
-  room(k, 0xffffff, 0xf2e2b8, canvasTex(64, (c) => { c.fillStyle = "#f6f6f2"; c.fillRect(0, 0, 64, 64); c.strokeStyle = "#c8ccd2"; c.lineWidth = 2; for (let r = 0; r < 4; r++) { c.strokeRect(((r % 2) * 16) - 16, r * 16, 32, 16); c.strokeRect(((r % 2) * 16) + 16, r * 16, 32, 16); } }, 28, 20));
+  const kitchenHole: [number, number, number, number][] = [[-1.8, 1.65, 1.1, 0.8]];
+  room(k, 0xffffff, 0xf2e2b8, canvasTex(64, (c) => { c.fillStyle = "#f6f6f2"; c.fillRect(0, 0, 64, 64); c.strokeStyle = "#c8ccd2"; c.lineWidth = 2; for (let r = 0; r < 4; r++) { c.strokeRect(((r % 2) * 16) - 16, r * 16, 32, 16); c.strokeRect(((r % 2) * 16) + 16, r * 16, 32, 16); } }, 28, 20), kitchenHole);
   const ct = k.solid(k.group(0, 0, -2.7), "counter"); k.box(7.4, 0.88, 0.65, 0x5a8ab8, -0.3, 0.44, 0, 0.04, ct); k.box(7.5, 0.05, 0.7, 0xece6d8, -0.3, 0.905, 0.02, 0.02, ct);
   for (let x = -3.6; x < 3.4; x += 0.6) { k.box(0.56, 0.7, 0.02, 0x6a9ac8, x + 0.3, 0.45, 0.33, 0.02, ct); k.box(0.12, 0.03, 0.03, 0xd8dce2, x + 0.3, 0.68, 0.35, 0.01, ct); }
   for (let x = -3.6; x < 3.4; x += 0.9) { const u = k.box(0.86, 0.8, 0.36, 0x5a8ab8, x + 0.45, 2.3, -2.98, 0.03); void u; k.box(0.12, 0.03, 0.03, 0xd8dce2, x + 0.45, 2.0, -2.79, 0.01); }
   const sk = k.group(-1.8, 0.93, -2.7); k.box(0.8, 0.04, 0.45, 0xb8bcc4, 0, 0, 0, 0.02, sk); const tap = k.cyl(0.02, 0.02, 0.3, 0xc8ccd2, 0, 0.15, -0.2, sk, 8); void tap; k.box(0.02, 0.02, 0.18, 0xc8ccd2, 0, 0.29, -0.12, 0.005, sk);
-  k.box(1.1, 0.8, 0.06, 0xbfe2f8, -1.8, 1.65, -3.02, 0.03); [-2.45, -1.15].forEach((x) => k.box(0.28, 0.9, 0.06, 0xf2c84a, x, 1.65, -2.98, 0.04));
+  k.box(1.2, 0.06, 0.08, 0xffffff, -1.8, 1.65, -3.0, 0.01); k.box(0.06, 0.8, 0.08, 0xffffff, -1.8, 1.65, -3.0, 0.01);   // marco [-2.45, -1.15].forEach((x) => k.box(0.28, 0.9, 0.06, 0xf2c84a, x, 1.65, -2.98, 0.04));
   const st = k.group(1.9, 0.93, -2.7); k.box(0.7, 0.03, 0.55, 0x1d1d22, 0, 0, 0, 0.01, st); [[-0.17, -0.12], [0.17, 0.12]].forEach(([x, z]) => k.cyl(0.1, 0.1, 0.01, 0x5a5e66, x, 0.02, z, st, 16));
   k.cyl(0.14, 0.13, 0.2, 0xd6262e, -0.17, 0.13, -0.12, st, 18); k.smoke(1.73, 1.2, -2.82, 0xeeeeee, 1);
   const cm = k.group(-0.6, 0.93, -2.75); k.box(0.24, 0.34, 0.24, 0x2a2a2e, 0, 0.17, 0, 0.04, cm); k.cyl(0.07, 0.07, 0.12, 0xcfefff, 0, 0.07, 0.07, cm, 12);
@@ -1259,7 +1327,7 @@ function gas(): Built {
 function bowling(): Built {
   const k = new Kit(); k.light(0xffe8f2, 0x8a7aa8, 0x2a2440, 3, 9, 6, 1.4);
   flat(k, 0xffffff, 40, 40, 0, 0, -6).material = new THREE.MeshToonMaterial({ gradientMap: grad(), map: canvasTex(128, (c) => { c.fillStyle = "#1a1440"; c.fillRect(0, 0, 128, 128); ["#ff4ab4", "#3ad0ff", "#ffd23a", "#7aff6a"].forEach((col, i) => { c.fillStyle = col; for (let j = 0; j < 5; j++) { c.beginPath(); c.arc(rnd(i * 9 + j) * 128, rnd(i * 7 + j + 40) * 128, 3 + (j % 3) * 2, 0, 6.3); c.fill(); } }); }, 10, 10) });
-  k.box(14, 10, 0.3, 0x241a4a, 0, 5, -20.5, 0.05); [-6.5, 6.5].forEach((x) => k.box(0.3, 10, 30, 0x2a2058, x, 5, -6, 0.05));   // sala honda: las pistas miden 18 m
+  k.box(14, 10, 0.3, 0x241a4a, 0, 5, -20.5, 0.05); /* sala honda (las pistas miden 18 m): laterales, techo y pared de delante en ROOMS.toon_bowling */
   const LX = [-3.4, 0, 3.4];
   LX.forEach((lx, li) => {
     const ln = flat(k, 0xffffff, 1.07, 18.3, lx, 0.01, -9.5); ln.material = tiles("planks", "#e8c890", "#d8b478", 18); ln.userData.plane = true;
@@ -1533,7 +1601,12 @@ function renderCavity(r: THREE.WebGLRenderer, p: Post, s: THREE.Scene, c: THREE.
 export const CAM_MOVES = ["orbit", "vertigo", "crane", "dutch", "whip", "crash", "push", "spin", "track"] as const;
 const easeIO = (x: number) => { const v = Math.min(1, Math.max(0, x)); return v * v * (3 - 2 * v); };
 const easeOut = (x: number) => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
-function applyMove(c: THREE.PerspectiveCamera, move: string, u: number, d: number, pivot: THREE.Vector3, look: THREE.Vector3, insert: boolean) {
+/** La cámara nunca sale de una sala (Luis, 12-12-2026): se queda dentro de paredes, techo y suelo con 30 cm de margen. */
+function confine(p: THREE.Vector3, r?: RoomDef) {
+  if (!r) { p.y = Math.max(0.45, p.y); return; }
+  p.x = Math.min(r.hx - 0.3, Math.max(-r.hx + 0.3, p.x)); p.y = Math.min(r.ceil - 0.25, Math.max(0.45, p.y)); p.z = Math.min(r.z1 - 0.35, Math.max(r.z0 + 0.4, p.z));
+}
+function applyMove(c: THREE.PerspectiveCamera, move: string, u: number, d: number, pivot: THREE.Vector3, look: THREE.Vector3, insert: boolean, room?: RoomDef) {
   const q = Math.max(0.4, d), dir = look.clone().sub(c.position);
   const yawAround = (a: number) => {   // gira cámara y mirada alrededor del eje vertical que pasa por Earl: él queda igual, el fondo gira
     const rot = (v: THREE.Vector3) => { const x = v.x - pivot.x, z = v.z - pivot.z; v.x = pivot.x + x * Math.cos(a) - z * Math.sin(a); v.z = pivot.z + x * Math.sin(a) + z * Math.cos(a); };
@@ -1545,12 +1618,13 @@ function applyMove(c: THREE.PerspectiveCamera, move: string, u: number, d: numbe
   else if (move === "crane") { const h = -1.1 + 2.2 * easeIO(u / q); c.position.y = Math.max(0.45, c.position.y + h); look.y += h * 0.35; }
   else if (move === "vertigo") {   // dolly-zoom: la cámara se aleja y cierra el zoom, Earl no cambia de tamaño y el fondo se estira
     const d0 = c.position.distanceTo(pivot), k = 1 + 0.9 * easeIO(u / q), f0 = c.fov;
-    c.position.addScaledVector(dir.normalize(), -(k - 1) * d0); c.fov = (2 * Math.atan(Math.tan((f0 * Math.PI) / 360) / k) * 180) / Math.PI;
+    c.position.addScaledVector(dir.normalize(), -(k - 1) * d0); confine(c.position, room);   // dentro de la sala: el zoom se ajusta a la distancia real
+    const kk = c.position.distanceTo(pivot) / d0; c.fov = (2 * Math.atan(Math.tan((f0 * Math.PI) / 360) / kk) * 180) / Math.PI;
   } else if (move === "crash" && insert) {   // zoom de choque al objeto, con rebote
     const e = Math.min(1, u / 0.22), k = 1 + 2.2 * Math.pow(1 - e, 3) - 0.06 * Math.sin(Math.min(1, u / 0.5) * Math.PI);
     const dist = c.position.distanceTo(look); c.position.copy(look).addScaledVector(dir.normalize(), -dist * k);   // la distancia ANTES de mover (si no, 0 → negro)
   } else if (move === "push" && insert) { const k = 1 - 0.15 * easeIO(u / q), dist = c.position.distanceTo(look); c.position.copy(look).addScaledVector(dir.normalize(), -dist * k); }
-  c.lookAt(look);
+  confine(c.position, room); c.lookAt(look);
   if (move === "whip") {   // latigazo al entrar: barrido rápido de 0,25 s que frena justo en el encuadre
     const e = Math.min(1, u / 0.25); c.rotateY(0.55 * Math.pow(1 - e, 2));   // 0,55 rad: con 1,1 se veía solo una pared lisa (el QA lo leyó como fotogramas rotos)
   }
@@ -1587,15 +1661,16 @@ export const Toon3D: React.FC<{ name: string; t: number; opacity?: number; size?
     if (person) { const w = personWorld(b.name, person.fx, person.size ?? size, t, shot); e3.pose(person, t, mouth, w.X, w.Z); pivot = new THREE.Vector3(w.X, 1.0, w.Z); }
     // cámara: deriva lateral lenta y acercamiento; el punto de mira no se mueve (el suelo bajo Earl casi no se desliza)
     const c = b.cam; poseCamera(c, camDef(b.name), t, size ? fitPerson(b.name, size).dy : 0, shot);
+    const room = INDOOR.has(toonBase(b.name)) ? ROOMS[toonBase(b.name)] ?? ROOMS.toon_living : undefined;
     if (insert && b.focus) {   // plano de detalle: la cámara se pone delante de la pantalla (cambia de composición de verdad)
       b.s.updateMatrixWorld(true); const p = b.focus.getWorldPosition(new THREE.Vector3()), n = new THREE.Vector3(0, 0, 1).applyQuaternion(b.focus.getWorldQuaternion(new THREE.Quaternion()));
       const w = new THREE.Box3().setFromObject(b.focus).getSize(new THREE.Vector3()).x;
       c.position.copy(p).addScaledVector(n, Math.max(1.6, w * 2.9) * (1 - 0.06 * Math.min(1, t % 3))).add(new THREE.Vector3(0.08 * Math.sin(t * 0.9), 0.05, 0));
       c.fov = 40; c.updateProjectionMatrix(); c.lookAt(p); c.updateMatrixWorld(); e3.root.visible = false;
-      if (move) applyMove(c, move, btq, bd, p.clone(), p.clone(), true);
+      if (move) applyMove(c, move, btq, bd, p.clone(), p.clone(), true, room); else { confine(c.position, room); c.lookAt(p); c.updateMatrixWorld(); }
     } else if (move) {
       const look = new THREE.Vector3(0, 0, -1).applyQuaternion(c.quaternion).multiplyScalar(c.position.distanceTo(pivot ?? new THREE.Vector3(0, 1, 0))).add(c.position);
-      applyMove(c, move, btq, bd, pivot ?? look.clone(), look, false);
+      applyMove(c, move, btq, bd, pivot ?? look.clone(), look, false, room);
     }
     if (CAVITY) { if (!pRef.current) pRef.current = makePost(W * Q, H * Q); renderCavity(rRef.current, pRef.current, b.s, c); } else rRef.current.render(b.s, c);
   });
@@ -1603,6 +1678,37 @@ export const Toon3D: React.FC<{ name: string; t: number; opacity?: number; size?
   return <canvas ref={ref} width={W * Q} height={H * Q} style={{ position: "absolute", inset: 0, width: W, height: H, opacity, filter: blur > 0.3 ? `blur(${blur.toFixed(1)}px)` : undefined }} />;
 };
 
+/** Escenario completo en 3D (Luis, 12-12-2026: «lo que se genere tiene que ser completo… no vale con generar solo la parte que se ve»):
+ *  desde cada plano y con cada movimiento de cámara (giros, grúa, vértigo, latigazo, zoom de choque) se lanzan rayos por todo el encuadre.
+ *  Interior: todos tienen que chocar con algo (paredes, techo, suelo o, por la ventana, el patio y el cielo). Exterior: todo lo que mira
+ *  por debajo del horizonte tiene que chocar con el suelo o con algo. Un rayo al vacío para la comprobación (y el render). */
+const VOID_DONE = new Set<string>();
+function voidCheck(name: string, b: Built) {
+  const d = camDef(name), base = toonBase(name), indoor = INDOOR.has(base), room = indoor ? ROOMS[base] ?? ROOMS.toon_living : undefined;
+  const f = fitPerson(name, 0.33), rc = new THREE.Raycaster(), targets: THREE.Object3D[] = [];
+  b.s.traverse((o) => { if ((o as THREE.Mesh).isMesh && !(o as THREE.InstancedMesh).isInstancedMesh && !o.userData.glass && !o.userData.merged) targets.push(o); });   // piezas sueltas (rápido: cada una con su esfera); sin las matas de hierba   // sin las matas de hierba (miles de instancias): el suelo ya está debajo
+  b.s.updateMatrixWorld(true);
+  const moves: [string | null, number][] = [[null, 0], ["orbit", 0], ["orbit", 2], ["spin", 2], ["crane", 2], ["vertigo", 2], ["track", 0], ["whip", 0]];
+  const c = PCAM;
+  for (let shot = 0; shot < SHOTS.length; shot++) for (const [mv, u] of moves) for (const ins of b.focus ? [false, true] : [false]) {
+    if (ins && mv && !["crash", "push"].includes(mv) && mv !== null) continue;
+    for (const im of ins ? [null, "crash", "push"] : [mv]) {
+      poseCamera(c, d, 2, f.dy, shot); const w = personWorld(name, 0.36, 0.33, 2, shot), pivot = new THREE.Vector3(w.X, 1.0, w.Z);
+      if (ins && b.focus) {
+        const p = b.focus.getWorldPosition(new THREE.Vector3()), n = new THREE.Vector3(0, 0, 1).applyQuaternion(b.focus.getWorldQuaternion(new THREE.Quaternion()));
+        const wd = new THREE.Box3().setFromObject(b.focus).getSize(new THREE.Vector3()).x; c.position.copy(p).addScaledVector(n, Math.max(1.6, wd * 2.9)); c.fov = 40; c.updateProjectionMatrix(); c.lookAt(p); c.updateMatrixWorld();
+        if (im) applyMove(c, im, im === "crash" ? 0 : 2, 2, p.clone(), p.clone(), true, room); else { confine(c.position, room); c.lookAt(p); c.updateMatrixWorld(); }
+      } else if (im) { const look = new THREE.Vector3(0, 0, -1).applyQuaternion(c.quaternion).multiplyScalar(c.position.distanceTo(pivot)).add(c.position); applyMove(c, im, u, 2, pivot, look, false, room); }
+      c.updateMatrixWorld(); c.updateProjectionMatrix();
+      for (const nx of [-0.97, -0.35, 0.35, 0.97]) for (const ny of [-0.97, -0.45, 0.1, 0.55, 0.97]) {
+        rc.setFromCamera(new THREE.Vector2(nx, ny), c); rc.far = indoor ? 320 : 800; rc.layers.enableAll();
+        if (!indoor && rc.ray.direction.y > -0.03) continue;
+        if (!rc.intersectObjects(targets, false).length)
+          throw new Error(`${name}: escenario incompleto — por el ${nx < -0.3 ? "lado izquierdo" : nx > 0.3 ? "lado derecho" : "centro"} ${ny > 0.3 ? "de arriba" : ny < -0.3 ? "de abajo" : ""} del encuadre se ve el vacío (plano ${shot}, ${ins ? "detalle " : ""}${im ?? "sin movimiento"}, cámara ${c.position.toArray().map((v) => v.toFixed(1)).join(", ")})`);
+      }
+    }
+  }
+}
 /** Comprobación sin navegador de todos los escenarios (tools/check_sets.mjs, test_world_rules.py): construye cada uno y deja que
  *  camera() aplique las normas (flotar, tamaño real, delante del personaje, calzada, objetos que se atraviesan en 40 s). */
 export function checkAllSets(): { name: string; error: string }[] {
@@ -1618,6 +1724,7 @@ export function checkAllSets(): { name: string; error: string }[] {
         const feet = toScreen(new THREE.Vector3(w.X, 0, w.Z)), head = toScreen(new THREE.Vector3(w.X, PERSON_M, w.Z)), half = 0.25 * (feet.y - head.y);
         if (feet.x - half < -5 || feet.x + half > W + 5) throw new Error(`${name}: el personaje se sale del encuadre (fx ${fx.toFixed(1)}, plano ${shot}, t ${t} s, x en pantalla ${feet.x.toFixed(0)})`);
       }
+      if (!VOID_DONE.has(toonBase(name))) { VOID_DONE.add(toonBase(name)); voidCheck(name, b); }   // una vez por sitio: las variantes solo añaden piezas
       return { name, error: "" };
     } catch (e) { return { name, error: String((e as Error).message) }; }
   });
