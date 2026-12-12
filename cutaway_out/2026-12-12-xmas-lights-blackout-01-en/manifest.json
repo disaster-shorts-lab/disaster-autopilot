@@ -6,47 +6,47 @@
   "voice_engine": "gemini-3.8-flash-tts",
   "alignment": "forced",
   "alignment_match": 1.0,
-  "duration_s": 34.77,
+  "duration_s": 27.97,
   "scenes": [
     {
       "id": "s1",
       "start_s": 0.0,
-      "seconds": 3.9
+      "seconds": 3.47
     },
     {
       "id": "s2",
-      "start_s": 3.9,
-      "seconds": 4.7
+      "start_s": 3.47,
+      "seconds": 3.2
     },
     {
       "id": "s3",
-      "start_s": 8.6,
-      "seconds": 3.5
+      "start_s": 6.67,
+      "seconds": 3.4
     },
     {
       "id": "s4",
-      "start_s": 12.1,
-      "seconds": 4.1
+      "start_s": 10.07,
+      "seconds": 3.1
     },
     {
       "id": "s5",
-      "start_s": 16.2,
-      "seconds": 3.83
+      "start_s": 13.17,
+      "seconds": 3.1
     },
     {
       "id": "s6",
-      "start_s": 20.03,
-      "seconds": 2.7
+      "start_s": 16.27,
+      "seconds": 2.9
     },
     {
       "id": "s7",
-      "start_s": 22.73,
-      "seconds": 7.77
+      "start_s": 19.17,
+      "seconds": 5.73
     },
     {
       "id": "s8",
-      "start_s": 30.5,
-      "seconds": 4.27
+      "start_s": 24.9,
+      "seconds": 3.07
     }
   ],
   "sources": [
@@ -86,27 +86,27 @@
     ]
   },
   "synthetic_media": true,
-  "cover_s": 2.02,
+  "cover_s": 1.55,
   "qa": {
     "passed": true,
     "problems": [],
     "warnings": [],
     "motion": {
-      "any_moving_pct": 75.8,
-      "local_moving_pct": 75.6,
-      "dead_pct": 24.2,
-      "longest_dead_s": 0.1,
-      "moving_area_pct": 19.6,
-      "composition_change_s": 1.58,
-      "hard_cuts": 5
+      "any_moving_pct": 78.0,
+      "local_moving_pct": 77.9,
+      "dead_pct": 22.0,
+      "longest_dead_s": 0.03,
+      "moving_area_pct": 20.9,
+      "composition_change_s": 1.12,
+      "hard_cuts": 6
     },
-    "duration_s": 34.77,
+    "duration_s": 27.97,
     "lufs": -14.1,
-    "size_mb": 13.5
+    "size_mb": 11.5
   },
   "audio_sync": {
     "cuts": 7,
-    "on_beat_pct": 42.9,
-    "median_offset_ms": 100
+    "on_beat_pct": 28.6,
+    "median_offset_ms": 90
   }
 }
