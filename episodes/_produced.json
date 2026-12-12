@@ -650,7 +650,7 @@
    "pillar": "comedy",
    "style": "infographic",
    "status": "scheduled",
-   "note": "Producción automática 21:30. YouTube pendiente: ya hay 2 Shorts de Buffer en 24 h y la subida directa no tiene refresh token (youtube-direct-check 12-12) → lo sube Luis",
+   "note": "Producción automática 21:30. YouTube por la API directa (Luis puso el refresh token el 12-12): privado con publicación programada a las 21:30; sin auditoría de Google puede quedarse privado",
    "render_run": 49011130738,
    "render": {
     "qa": "passed",
@@ -662,13 +662,21 @@
     "mode": "later",
     "networks": [
      "instagram",
-     "tiktok"
+     "tiktok",
+     "youtube"
     ],
     "hashtag_set": "A",
     "publish_run": 49012975483,
     "buffer": {
      "instagram": "6b1d990e466ad54a0785c7f4",
      "tiktok": "6b1d990f669944ad5fee9442"
+    },
+    "youtube": {
+     "via": "direct",
+     "url": "https://youtube.com/shorts/qvVCDbPaDVc",
+     "privacy": "private",
+     "publish_at": "2026-12-12T20:30:52Z",
+     "publish_run": 49013953803
     }
    },
    "video": "https://github.com/disaster-shorts-lab/disaster-autopilot/blob/renders/cutaway_out/2026-12-12-self-checkout-swat-01-en/final.mp4"
