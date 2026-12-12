@@ -1,0 +1,115 @@
+{
+  "episode_id": "2026-12-12-phone-one-percent-01-en",
+  "title": "Earl's phone hit 1% and he ran through a rodeo",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 1.0,
+  "duration_s": 33.13,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 3.17
+    },
+    {
+      "id": "s2",
+      "start_s": 3.17,
+      "seconds": 5.13
+    },
+    {
+      "id": "s3",
+      "start_s": 8.3,
+      "seconds": 4.27
+    },
+    {
+      "id": "s4",
+      "start_s": 12.57,
+      "seconds": 3.3
+    },
+    {
+      "id": "s5",
+      "start_s": 15.87,
+      "seconds": 3.27
+    },
+    {
+      "id": "s6",
+      "start_s": 19.13,
+      "seconds": 3.33
+    },
+    {
+      "id": "s7",
+      "start_s": 22.47,
+      "seconds": 6.73
+    },
+    {
+      "id": "s8",
+      "start_s": 29.2,
+      "seconds": 3.93
+    }
+  ],
+  "sources": [
+    {
+      "id": "bustle",
+      "title": "Bustle — What Is Low Battery Anxiety? It Affects A Surprisingly Huge Amount Of People (LG survey, 2016)",
+      "url": "https://www.bustle.com/articles/162358-what-is-low-battery-anxiety-it-affects-a-surprisingly-huge-amount-of-people-survey-shows"
+    },
+    {
+      "id": "newstalk",
+      "title": "Newstalk — Survey finds that \"low battery anxiety\" is real (LG, 2,000 people in the US)",
+      "url": "https://www.newstalk.com/Survey-finds-that-low-battery-anxiety-is-real"
+    },
+    {
+      "id": "heart",
+      "title": "Heart — 90% of smartphone users have 'Low Battery Anxiety' (LG survey)",
+      "url": "https://heart.co.uk/news/90-of-smartphone-users-have-low-battery-anxiety"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "text": "32% of people confessed they would \"drop everything\" and return home if their smartphone battery died while they were away from a charging outlet.",
+      "source_ids": [
+        "heart"
+      ]
+    },
+    {
+      "id": "c2",
+      "text": "found that nine out of 10 people surveyed reported feeling \"panic\" when their phone battery charge dropped under 20 percent.",
+      "source_ids": [
+        "bustle",
+        "newstalk"
+      ]
+    }
+  ],
+  "metadata": {
+    "youtube_title": "My Phone Hit 1%. I Ran Through a Rodeo",
+    "hashtags": [
+      "#LowBattery",
+      "#Funny",
+      "#Phone"
+    ]
+  },
+  "synthetic_media": true,
+  "cover_s": 1.72,
+  "qa": {
+    "passed": false,
+    "problems": [
+      "fotogramas rotos (imagen repetida en bandas): 4, p. ej. [249, 250, 251, 252]"
+    ],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 84.5,
+      "local_moving_pct": 84.4,
+      "dead_pct": 15.5,
+      "longest_dead_s": 0.17,
+      "moving_area_pct": 19.8,
+      "composition_change_s": 2.07,
+      "hard_cuts": 6
+    },
+    "duration_s": 33.13,
+    "lufs": -14.0,
+    "size_mb": 12.9
+  }
+}
