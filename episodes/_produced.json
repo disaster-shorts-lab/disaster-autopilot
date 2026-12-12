@@ -629,10 +629,12 @@
    "case": "Earl's phone hits 1%: gas station, bowling alley, laundromat, rodeo; power bank in his pocket",
    "pillar": "comedy",
    "style": "infographic",
-   "status": "published_ig_tt",
+   "status": "published",
    "render_run": 48958890714,
    "published_at": "2026-12-12T12:12:05Z",
-   "note": "YouTube programado 21:47 Madrid (primero de hoy); CAPTCHA a las 23:35"
+   "note": "YouTube programado 21:47 Madrid (primero de hoy); CAPTCHA a las 23:35",
+   "youtube_published_at": "2026-12-12T20:49:00Z",
+   "youtube_via": "buffer"
   },
   {
    "id": "2026-12-12-xmas-lights-blackout-01-en",
