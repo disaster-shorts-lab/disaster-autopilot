@@ -1,0 +1,25 @@
+{
+  "episode_id": "2026-12-12-dmv-heaven-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b1db93df30f22d706ebb426"
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b1db93d669944ad5ff800fb"
+    },
+    "youtube": {
+      "ok": true,
+      "via": "direct",
+      "post_id": "LBlOgDwbwTg",
+      "url": "https://youtube.com/shorts/LBlOgDwbwTg",
+      "privacy": "private"
+    }
+  },
+  "due_at": "2026-12-12T23:01:34.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1797110075/mayday/episodes/2026-12-12-dmv-heaven-01-en/0bfe6e46b301871da8df.mp4"
+}
