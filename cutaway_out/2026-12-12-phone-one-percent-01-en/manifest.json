@@ -6,47 +6,47 @@
   "voice_engine": "gemini-3.8-flash-tts",
   "alignment": "forced",
   "alignment_match": 1.0,
-  "duration_s": 33.13,
+  "duration_s": 33.07,
   "scenes": [
     {
       "id": "s1",
       "start_s": 0.0,
-      "seconds": 3.17
+      "seconds": 2.83
     },
     {
       "id": "s2",
-      "start_s": 3.17,
-      "seconds": 5.13
+      "start_s": 2.83,
+      "seconds": 5.1
     },
     {
       "id": "s3",
-      "start_s": 8.3,
-      "seconds": 4.27
+      "start_s": 7.93,
+      "seconds": 4.57
     },
     {
       "id": "s4",
-      "start_s": 12.57,
-      "seconds": 3.3
+      "start_s": 12.5,
+      "seconds": 3.23
     },
     {
       "id": "s5",
-      "start_s": 15.87,
-      "seconds": 3.27
+      "start_s": 15.73,
+      "seconds": 3.3
     },
     {
       "id": "s6",
-      "start_s": 19.13,
-      "seconds": 3.33
+      "start_s": 19.03,
+      "seconds": 3.57
     },
     {
       "id": "s7",
-      "start_s": 22.47,
-      "seconds": 6.73
+      "start_s": 22.6,
+      "seconds": 6.47
     },
     {
       "id": "s8",
-      "start_s": 29.2,
-      "seconds": 3.93
+      "start_s": 29.07,
+      "seconds": 4.0
     }
   ],
   "sources": [
@@ -92,24 +92,24 @@
     ]
   },
   "synthetic_media": true,
-  "cover_s": 1.72,
+  "cover_s": 1.32,
   "qa": {
     "passed": false,
     "problems": [
-      "fotogramas rotos (imagen repetida en bandas): 4, p. ej. [249, 250, 251, 252]"
+      "fotogramas rotos (imagen repetida en bandas): 2, p. ej. [238, 239]"
     ],
     "warnings": [],
     "motion": {
-      "any_moving_pct": 84.5,
-      "local_moving_pct": 84.4,
-      "dead_pct": 15.5,
-      "longest_dead_s": 0.17,
-      "moving_area_pct": 19.8,
-      "composition_change_s": 2.07,
-      "hard_cuts": 6
+      "any_moving_pct": 85.5,
+      "local_moving_pct": 85.3,
+      "dead_pct": 14.5,
+      "longest_dead_s": 0.23,
+      "moving_area_pct": 20.4,
+      "composition_change_s": 2.2,
+      "hard_cuts": 8
     },
-    "duration_s": 33.13,
-    "lufs": -14.0,
-    "size_mb": 12.9
+    "duration_s": 33.07,
+    "lufs": -14.2,
+    "size_mb": 13.0
   }
 }
