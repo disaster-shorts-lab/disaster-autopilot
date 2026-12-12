@@ -639,9 +639,10 @@
    "case": "Earl's Christmas lights black out the whole town: hardware store, wrapped house/trees/car, power station; prize is a flashlight",
    "pillar": "comedy",
    "style": "infographic",
-   "status": "rendered",
-   "render_run": 49002357116,
-   "note": "Publicar IG/TT ya; YouTube lo sube Luis a mano"
+   "status": "published_ig_tt",
+   "render_run": 49007683197,
+   "note": "Voz Achird + pausas naturales. YouTube pendiente: lo sube Luis o la API directa cuando esté",
+   "published_at": "2026-12-12T18:20:00Z"
   }
  ],
  "series_pending": []
