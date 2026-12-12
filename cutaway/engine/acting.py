@@ -22,7 +22,13 @@ PACE = {"fast": 1.12, "slow": 0.9}
 MAX_PAUSE = 0.8
 # Respiración entre frases en el humor (Luis, 11-12-2026: «va demasiado seguido, no hay espacio entre frases»). Se SUMA al silencio
 # que deja `tighten` (0,12 s): punto ≈ 0,40 s, pregunta/exclamación ≈ 0,50 s, coma/dos puntos ≈ 0,22 s. La voz sigue rápida; solo respira.
-GAPS_HUMOR = {".": 0.28, "?": 0.38, "!": 0.34, ",": 0.10, ":": 0.14, ";": 0.12}
+GAPS_HUMOR = {".": 0.28, "?": 0.38, "!": 0.34, ",": 0.10, ":": 0.14, ";": 0.12}   # YA NO SE USA (ver abajo)
+# Luis (12-12-2026): «hay cortes malos, no suena natural». Trocear la voz en cada frase para meter silencio digital y cambiar el tempo
+# por escena sonaba a cortes. En el humor ya no se trocea: las pausas son las de la propia voz (run.tighten las deja hasta 0,3 s) y
+# solo se respeta la pausa de la revelación. Cada empalme cae en el punto más silencioso cerca del límite y lleva fundido de 12 ms.
+HUMOR_NATURAL = True
+FADE_S = 0.012
+SNAP_S = 0.06
 
 
 def gap_after(token: str, gaps: dict) -> float:
@@ -33,7 +39,8 @@ def gap_after(token: str, gaps: dict) -> float:
 def plan(ep: dict) -> list[tuple[int, float, float]]:
     """(índice de palabra global donde empieza el tramo, pausa antes, tempo del tramo)."""
     out: list[tuple[int, float, float]] = []
-    gaps = GAPS_HUMOR if ep.get("format") == "humor" else {}
+    humor = ep.get("format") == "humor"
+    gaps = {} if (humor and HUMOR_NATURAL) else (GAPS_HUMOR if humor else {})
     prev_tok = ""
     idx = 0
     for s in ep["scenes"]:
@@ -55,6 +62,8 @@ def plan(ep: dict) -> list[tuple[int, float, float]]:
                 if b.get("pause") and j:
                     out.append((idx + j, min(MAX_PAUSE, float(b["pause"])), tempo))
         idx += n
+    if humor and HUMOR_NATURAL:   # sin cambios de tempo por escena y sin empalmes que no metan una pausa
+        out = [(i, p, 1.0) for i, p, _ in out if p > 0]
     best: dict[int, tuple[float, float]] = {}
     for i, p, t in out:
         q = best.get(i)
@@ -90,6 +99,31 @@ def _tempo(seg: np.ndarray, sr: int, tempo: float) -> np.ndarray:
     return out
 
 
+def quietest(data: np.ndarray, sr: int, t: float, prev_end: float) -> float:
+    """Punto de corte: el tramo de 10 ms más silencioso entre el final de la palabra anterior y el inicio de la siguiente (±SNAP_S),
+    para no cortar nunca dentro de un sonido (el «corte malo» que se oía)."""
+    lo, hi = max(0.0, min(t, prev_end) - SNAP_S), min(len(data) / sr, t + SNAP_S)
+    w = max(1, int(0.01 * sr)); a, b = int(lo * sr), int(hi * sr)
+    if b - a <= w:
+        return t
+    mono = np.abs(data[a:b].astype(np.float32)).mean(axis=1) if data.ndim > 1 else np.abs(data[a:b].astype(np.float32))
+    energy = np.convolve(mono, np.ones(w, dtype=np.float32), mode="valid")
+    return (a + int(np.argmin(energy)) + w // 2) / sr
+
+
+def fade(seg: np.ndarray, sr: int, fin: bool, fout: bool) -> np.ndarray:
+    """Fundido corto en los extremos de un tramo empalmado: sin chasquidos al pegar trozos ni al meter silencio."""
+    n = min(int(FADE_S * sr), len(seg) // 4)
+    if n < 2:
+        return seg
+    out = seg.astype(np.float32).copy(); r = np.linspace(0.0, 1.0, n, dtype=np.float32)[:, None] if out.ndim > 1 else np.linspace(0.0, 1.0, n, dtype=np.float32)
+    if fin:
+        out[:n] *= r
+    if fout:
+        out[-n:] *= r[::-1]
+    return out.astype(seg.dtype)
+
+
 def perform(ep: dict, voice_wav: Path, timed: list, dest: Path) -> tuple[Path, list]:
     """Devuelve (wav nuevo, tiempos nuevos). Si el episodio no pide nada, devuelve lo mismo."""
     pl = [p for p in plan(ep) if p[0] < len(timed)]
@@ -98,16 +132,15 @@ def perform(ep: dict, voice_wav: Path, timed: list, dest: Path) -> tuple[Path, l
     data, sr, ch = _read(voice_wav)
     total = len(data) / sr
     # tramos [inicio, fin) en segundos del audio original; el corte cae 40 ms antes de la palabra (entre palabras)
-    cuts = [0.0] + [max(0.0, timed[i][0] - 0.04) for i, _, _ in pl[1:]] + [total]
     if pl[0][0] > 0:
         pl = [(0, 0.0, 1.0)] + pl
-        cuts = [0.0] + [max(0.0, timed[i][0] - 0.04) for i, _, _ in pl[1:]] + [total]
+    cuts = [0.0] + [quietest(data, sr, max(0.0, timed[i][0] - 0.04), timed[i - 1][1] if i > 0 else 0.0) for i, _, _ in pl[1:]] + [total]
     pieces, maps, t_out = [], [], 0.0
     for k, (_, pause, tempo) in enumerate(pl):
         a, b = cuts[k], max(cuts[k], cuts[k + 1])
         if pause > 0 and k > 0:
             pieces.append(np.zeros((int(pause * sr), ch), dtype=data.dtype)); t_out += pause
-        seg = _tempo(data[int(a * sr):int(b * sr)], sr, tempo)
+        seg = fade(_tempo(data[int(a * sr):int(b * sr)], sr, tempo), sr, k > 0, k < len(pl) - 1)
         maps.append((a, b, t_out, tempo))
         pieces.append(seg); t_out += len(seg) / sr
     _write(dest, np.concatenate(pieces), sr)

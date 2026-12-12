@@ -1,0 +1,44 @@
+name: Mayday Atlas - Muestras de voz
+
+# Genera el guion de un episodio con varias voces (sin imagen, sin render) para que Luis elija voz (12-12-2026).
+# Las muestras quedan en la rama "renders": cutaway_out/<episodio>-voces/<voz>.mp3. No publica nada.
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "Ruta del episodio (p. ej. episodes/2026-12-12-xmas-lights-blackout-01-en.json)"
+        required: true
+      voices:
+        description: "Voces de Gemini separadas por comas"
+        default: "Puck,Fenrir,Sadachbia,Achird,Zubenelgenubi"
+
+permissions:
+  contents: write
+
+jobs:
+  samples:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: cutaway/requirements.txt
+      - name: FFmpeg
+        run: |
+          sudo rm -f /var/lib/man-db/auto-update
+          sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends ffmpeg
+      - name: Dependencias Python
+        run: pip install -r cutaway/requirements.txt
+      - name: Muestras
+        run: |
+          ID=$(basename "${{ inputs.episode }}" .json)
+          python -m cutaway.engine.voices "${{ inputs.episode }}" "${{ inputs.voices }}" --out "/tmp/pub/$ID-voces"
+          ls -la "/tmp/pub/$ID-voces"
+      - name: Guardar en la rama renders
+        run: GITHUB_TOKEN="${{ github.token }}" python scripts/dev/push_renders.py /tmp/pub

@@ -35,10 +35,15 @@ STYLE = ("Gripping short-form documentary narrator in American English telling a
 # Humor de Earl (Luis, 11-12-2026, Short de referencia @elrizoloco): voz masculina muy animada, rapidísima y casi sin pausas
 # (medido: 96 % del tiempo hablando, una sola pausa de 0,28 s en 22,6 s), hablándole al espectador de tú y con remate en cada frase.
 HUMOR_STYLE = ("Fast, punchy comedic narrator talking straight to the viewer as 'you', in American English: animated and a bit sarcastic, "
-               "big pitch swings, rapid-fire delivery with almost no pauses between sentences, every sentence ends on a punchline; "
+               "big pitch swings, quick energetic delivery that still sounds like a real person talking, a short natural breath after every sentence "
+               "(never rushing one sentence into the next), every sentence ends on a punchline; "
                "deadpan on the joke, then straight into the next line, like a viral TikTok 'what would you do' explainer.")
 HUMOR_VOICE = "Puck"
-HUMOR_WPS = 3.4
+# Voz natural (Luis, 12-12-2026: «la voz no me convence, hay cortes malos, no suena natural»): el humor ya no recorta las pausas a 0,12 s
+# ni le mete silencios digitales por frase (acting); se quedan las respiraciones de la propia voz (hasta 0,3 s) y se acelera poco.
+HUMOR_WPS = 3.1
+HUMOR_KEEP_PAUSE = 0.30
+HUMOR_MAX_TEMPO = 1.10
 TARGET_WPS = 3.0      # punto medio pedido por Luis (24-11-2026) entre 2,0 (v1) y 3,6 (Shorts de referencia)
 MAX_TEMPO = 1.25      # nunca acelerar más que esto (suena natural hasta ~1,25 con atempo)
 MIN_TEMPO = 0.9       # ni frenar más que esto
@@ -60,7 +65,7 @@ def synthesize(ep: dict, dest: Path, mode: str, log: RunLogger) -> tuple[Path, s
     cfg = copy.deepcopy(load_config())
     humor = ep.get("format") == "humor"
     cfg["voice"]["style_default"] = cfg["voice"]["style_by_language"]["en"] = ep.get("voice", {}).get("style") or (HUMOR_STYLE if humor else STYLE)
-    sb = {"language": "en-US", "narration": {"full_text": narration_text(ep), "voice": {"voice_name": HUMOR_VOICE} if humor else {}}}
+    sb = {"language": "en-US", "narration": {"full_text": narration_text(ep), "voice": {"voice_name": ep.get("voice", {}).get("name") or HUMOR_VOICE} if humor else ({"voice_name": ep["voice"]["name"]} if ep.get("voice", {}).get("name") else {})}}
     engine = {"auto": None, "gemini": None, "kokoro": "kokoro", "silence": "silence"}[mode]
     return voice.synthesize(sb, cfg, dest, allow_fallback=mode != "gemini", log=log, engine=engine)
 
@@ -103,7 +108,7 @@ def word_times(ep: dict, audio: Path, log: RunLogger) -> tuple[list, str]:
     return timeline.proportional(words(script), audio_duration(audio)), "proportional"
 
 
-def tighten(voice_wav: Path, n_words: int, dest: Path, log: RunLogger, target_wps: float = TARGET_WPS, keep_pause: float = 0.3) -> Path:
+def tighten(voice_wav: Path, n_words: int, dest: Path, log: RunLogger, target_wps: float = TARGET_WPS, keep_pause: float = 0.3, max_tempo: float = MAX_TEMPO) -> Path:
     """Ritmo de Short: acorta los silencios (sin cortar palabras) y, si aún va lenta, acelera sin cambiar el tono."""
     tight = dest.with_name("voice_tight.wav")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(voice_wav), "-af",
@@ -111,7 +116,7 @@ def tighten(voice_wav: Path, n_words: int, dest: Path, log: RunLogger, target_wp
                     f"stop_periods=-1:stop_duration={keep_pause + 0.1:.2f}:stop_threshold=-42dB:stop_silence={keep_pause:.2f}", str(tight)], check=True)
     dur = audio_duration(tight)
     wps = n_words / max(dur, 0.1)
-    tempo = min(MAX_TEMPO, max(MIN_TEMPO, target_wps / max(wps, 0.1)))
+    tempo = min(max_tempo, max(MIN_TEMPO, target_wps / max(wps, 0.1)))
     if abs(tempo - 1) > 0.02:
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(tight), "-af", f"atempo={tempo:.3f}", str(dest)], check=True)
     else:
@@ -240,7 +245,7 @@ def produce(ep_path: Path, out: Path, voice_mode: str = "auto", do_render: bool 
 
     voice_raw, engine = synthesize(ep, out / "voice_raw.wav", voice_mode, log)
     log.log("voice_done", engine=engine)
-    voice_wav = (tighten(voice_raw, len(words(narration_text(ep))), out / "voice.wav", log, *((HUMOR_WPS, 0.12) if ep.get("format") == "humor" else ()))
+    voice_wav = (tighten(voice_raw, len(words(narration_text(ep))), out / "voice.wav", log, *((HUMOR_WPS, HUMOR_KEEP_PAUSE, HUMOR_MAX_TEMPO) if ep.get("format") == "humor" else ()))
                  if engine != "silence" else voice_raw)
     timed, method = word_times(ep, voice_wav, log)
     from . import acting   # pausas antes de revelaciones y ritmo por escena, sobre la voz ya alineada
