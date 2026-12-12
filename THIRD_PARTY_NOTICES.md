@@ -12,3 +12,11 @@
 - three.js 0.170.0 — MIT — https://github.com/mrdoob/three.js
 - Fuentes en `cutaway/render/public/fonts/`: Anton, Bitter, Crimson Text (SIL Open Font License 1.1, ver `OFL-*.txt`);
   DejaVu Sans Mono (licencia libre de Bitstream Vera / DejaVu, ver `LICENSE-DejaVu.txt`).
+
+## Añadidos el 12-12-2026
+- **librosa** (ISC) — https://github.com/librosa/librosa — ritmo del audio en `cutaway/engine/beats.py`.
+- **Rapier** (`@dimforge/rapier3d-compat`, Apache-2.0, Dimforge) — https://github.com/dimforge/rapier.js — física 3D en
+  `cutaway/render/src/rapier3d.ts` (es el motor de React Three Rapier; el envoltorio de React no se usa porque el 3D es Three.js directo).
+- **Lemo-Opuscar** (LemoLab; código MIT, guías CC BY-NC 4.0 con permiso para hacer vídeos propios, también comerciales) —
+  https://github.com/lemomo-ai/lemo-opuscar — NO se incluye en el repo: se descarga con `scripts/dev/fetch_opuscar.sh`.
+  Las notas de `cutaway/engine/opuscar.py` son nuestras. Clawd (Anthropic) y las voces de sus demos quedan excluidos.

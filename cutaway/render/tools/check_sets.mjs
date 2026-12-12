@@ -12,7 +12,8 @@ const ctx = new Proxy({}, { get: (_, k) => (k === "measureText" ? () => ({ width
 globalThis.document = { createElement: () => ({ width: 0, height: 0, getContext: () => ctx, style: {} }) };
 const out = path.join(mkdtempSync(path.join(os.tmpdir(), "sets-")), "sets.mjs");
 await build({ entryPoints: [path.join(here, "../src/Toon3D.tsx")], bundle: true, platform: "node", format: "esm", outfile: out, logLevel: "error", jsx: "automatic" });
-const { checkAllSets } = await import(pathToFileURL(out).href);
+const { checkAllSets, initPhysics } = await import(pathToFileURL(out).href);
+await initPhysics();   // Rapier (rapier3d.ts): los escenarios con escombros lo necesitan
 const res = checkAllSets();
 const bad = res.filter((r) => r.error);
 for (const r of res) console.log(`${r.error ? "FALLA" : "ok   "} ${r.name}${r.error ? " — " + r.error : ""}`);

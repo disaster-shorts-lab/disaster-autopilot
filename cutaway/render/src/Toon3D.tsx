@@ -3,6 +3,8 @@
 // ComedySets (detrás) y Earl es SVG 2D (delante): este lienzo es transparente y va entre los dos.
 // Todo depende de `t` (determinista). Earl pisa en pantalla y ≈ 1500 px: la cámara está ajustada para que ahí caiga el césped (z ≈ 2).
 import React, { useContext, useLayoutEffect, useMemo, useRef } from "react";
+import { initPhysics, usePhysics } from "./rapier3d";
+export { initPhysics };
 import * as THREE from "three";
 import { SpeechCtx } from "./Speech";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
@@ -500,13 +502,16 @@ function camera(k: Kit, name: string): Built {
     }
     return "";
   };
+  const physObjs: THREE.Object3D[] = []; k.s.traverse((o) => { if (o.userData.physics) physObjs.push(o); });
+  const physNow = () => physObjs.map((o) => ({ b: new THREE.Box3().setFromObject(o) }));
   const inFront = (bs: { b: THREE.Box3 }[]) => bs.find((x) => !x.b.isEmpty() && x.b.max.z > d.stand - 0.25 && x.b.min.x < 3.5 && x.b.max.x > -3.5 && x.b.max.y > 0.05 && x.b.min.y < 2.5);
   // El personaje se dibuja delante: nada puede quedar delante de él (si no, una valla le «atravesaría»). Se simulan 40 s del escenario.
   for (let tt = 0; tt <= 40; tt += 0.5) {
     if (tt > 0 && !k.ups.length) break;
     k.ups.forEach((u) => u(tt)); k.s.updateMatrixWorld(true);
     const now = items.map((x) => ({ ...x, b: new THREE.Box3().setFromObject(x.o) }));
-    const f = inFront(now) as { b: THREE.Box3 } | undefined;
+    const phys = physNow();   // escombros con física (rapier3d.ts): tampoco pueden acabar delante del personaje
+    const f = (inFront(now) ?? inFront(phys)) as { b: THREE.Box3 } | undefined;
     if (f) throw new Error(`${name}: hay un objeto delante del personaje a los ${tt} s (z ${f.b.max.z.toFixed(2)} ≥ ${d.stand} − 0,25 en x ${f.b.min.x.toFixed(1)}…${f.b.max.x.toFixed(1)})`);
     const c = clash(now.filter((x) => x.o.userData.kind));
     if (c) throw new Error(`${name}: a los ${tt} s ${c}`);
@@ -1635,7 +1640,10 @@ function applyMove(c: THREE.PerspectiveCamera, move: string, u: number, d: numbe
 export const moveBlur = (move: string | undefined, u: number) => (move === "whip" ? 5 * Math.max(0, 1 - u / 0.22) : move === "crash" ? 6 * Math.max(0, 1 - u / 0.2) : 0);
 
 export const ON_TWOS = true;
-export const Toon3D: React.FC<{ name: string; t: number; opacity?: number; size?: number; person?: Person3D | null; shot?: number; insert?: string; move?: string; bt?: number; bd?: number }> = ({ name, t: tRaw, opacity = 1, size, person, shot = 0, insert, move, bt = 0, bd = 2 }) => {
+type Toon3DProps = { name: string; t: number; opacity?: number; size?: number; person?: Person3D | null; shot?: number; insert?: string; move?: string; bt?: number; bd?: number };
+// Rapier (física 3D, rapier3d.ts) se carga antes de construir ningún escenario: así un escenario puede usar physicsDrop().
+export const Toon3D: React.FC<Toon3DProps> = (p) => (usePhysics() ? <Toon3DInner {...p} /> : null);
+const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, person, shot = 0, insert, move, bt = 0, bd = 2 }) => {
   const t = ON_TWOS ? Math.floor(tRaw * 15 + 1e-4) / 15 : tRaw;
   const mouth = useContext(SpeechCtx);
   const last = useRef("");

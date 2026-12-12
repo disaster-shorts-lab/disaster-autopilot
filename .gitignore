@@ -5,3 +5,6 @@ __pycache__/
 .cache/
 
 out/
+
+# Lemo-Opuscar (CC BY-NC en sus guías: no se comparte en este repo público; scripts/dev/fetch_opuscar.sh)
+vendor/lemo-opuscar/

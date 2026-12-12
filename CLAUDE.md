@@ -219,6 +219,18 @@ Objetivo: 2 vídeos/día al inicio, 3/día cuando el motor sea estable. Sin audi
 - `.github/workflows/video-engine.yml` producción diaria (cron) y pilotos (`experimental: true`).
 - Salidas de render: rama `renders` (`renders_out/` = producción, `experiments/` = pilotos). No está en `main`.
 
+## Repos añadidos (Luis, 12-12-2026)
+- **librosa** → `cutaway/engine/beats.py`: cada render guarda en manifest `audio_sync` (% de cortes que caen en un golpe de la voz; informativo,
+  no bloquea). `snap()` encaja cortes en golpes sin romper 0,6–2,2 s. Estudiar un Short de referencia: `python -m cutaway.engine.beats analyze ref.mp4`.
+- **Rapier** (motor de React Three Rapier; usamos el motor directo porque el 3D es Three.js sin React Three Fiber) → `cutaway/render/src/rapier3d.ts`:
+  `k.ups.push(physicsDrop(piezas, {seconds, start, push, spin}))` para escombros, derrumbes y caídas reales. La simulación se calcula al construir el
+  escenario (determinista; cada fotograma solo lee). Las piezas no pueden acabar delante del personaje (`Toon3D.camera`). Prueba: `node tools/check_rapier.mjs`.
+  OJO: ya existe `Physics.tsx` (Matter.js, 2D); no crear `physics.ts` (en macOS chocan por mayúsculas).
+- **Lemo-Opuscar** → `python -m cutaway.engine.opuscar list|show <slug>`: 99 estilos, selección del canal en `opuscar.py`. Sus guías son CC BY-NC:
+  NUNCA subirlas ni copiarlas al repo (público); se descargan con `scripts/dev/fetch_opuscar.sh` a `vendor/` (ignorado). Leerlas para diseñar un
+  estilo o técnica nueva sí. Nunca Clawd ni las voces de sus demos.
+- **Pendiente (Luis):** Blender MCP, para más adelante (necesita Blender abierto en un ordenador; encaja con el MacBook de la nave).
+
 ## Leer barato (el contexto se relee en cada turno: un archivo grande leído una vez se paga cientos de veces)
 - Nunca leas enteros: `Scene2D.tsx` (65 KB), `Composer.tsx` (42 KB), `publisher/backlog_v2_storyboards.py` (64 KB),
   `music.py` (33 KB), `scene_director.py`, `generator.py`, `Board2D.tsx`, `Scene3D.tsx`, `animation_director.py`, `Living.tsx`.

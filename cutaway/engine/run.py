@@ -309,6 +309,11 @@ def produce(ep_path: Path, out: Path, voice_mode: str = "auto", do_render: bool 
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{cover_at:.2f}", "-i", str(final), "-frames:v", "1", "-q:v", "2", str(out / "cover.jpg")], check=False)
         manifest["cover_s"] = cover_at
         manifest["qa"] = report
+        try:   # librosa (beats.py): % de cortes que caen en un golpe de la voz; informativo, nunca para el render
+            from cutaway.engine import beats
+            manifest["audio_sync"] = beats.sync(tl["cuts_s"], voice_wav)
+        except Exception as e:  # noqa: BLE001
+            manifest["audio_sync"] = {"error": str(e)[:200]}
         log.log("qa", **report)
     (out / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
     write_job_summary(f"### {ep['episode_id']}\n- duración: {manifest['duration_s']} s · voz: {engine} · alineación: {method}\n"
