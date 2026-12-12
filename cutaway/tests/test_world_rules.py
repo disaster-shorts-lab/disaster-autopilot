@@ -155,7 +155,7 @@ def test_humor_videos_do_not_reuse_sets_from_the_last_three():
     from cutaway.engine import validate
     ep = json.loads(Path("episodes/2026-12-12-captcha-robot-king-01-en.json").read_text())
     assert not [e for e in validate.validate(ep) if e.startswith("escenarios:")]
-    bad = json.loads(json.dumps(ep)); bad["episode_id"] = "2026-12-13-zz-test-01-en"
+    bad = json.loads(json.dumps(ep)); bad["episode_id"] = "2026-12-12-capu-test-01-en"   # justo después del CAPTCHA (la ventana no depende de los vídeos nuevos)
     bad["scenes"][0]["visual"]["beats"][0]["bg"] = "toon_whitehouse_tip"   # la Casa Blanca otra vez
     bad["scenes"][1]["visual"]["beats"][0]["bg"] = "toon_garage"            # y el garaje del vídeo anterior
     errs = [e for e in validate.validate(bad) if e.startswith("escenarios:")]

@@ -475,7 +475,14 @@
     "toon_laundro",
     "toon_rodeo",
     "toon_rodeo_count",
-    "toon_rodeo_found"
+    "toon_rodeo_found",
+    "toon_xmasyard",
+    "toon_xmasyard_wrap",
+    "toon_xmasyard_on",
+    "toon_xmasyard_blackout",
+    "toon_xmasyard_prize",
+    "toon_hardware",
+    "toon_substation"
   ],
   "info_tones": [
     "white",

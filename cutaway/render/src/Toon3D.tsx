@@ -233,12 +233,15 @@ const CAMS: Record<string, CamDef> = {
   toon_bowling: { pos: [0, 2.4, 8.5], look: [0, 1.4, -6], fov: 46, stand: 0.8, orbit: 0.9 },
   toon_laundro: { pos: [0, 2.6, 8.5], look: [0, 1.6, -1.5], fov: 44, stand: 0.6, orbit: 0.9 },
   toon_rodeo: { pos: [0, 3.2, 11], look: [0, 3.2, -10], fov: 46, stand: 1.0 },
+  toon_xmasyard: { pos: [0, 3.0, 11], look: [0, 2.6, -4], fov: 44, stand: 1.1 },
+  toon_hardware: { pos: [0, 2.4, 8.5], look: [0, 1.5, -6], fov: 46, stand: 0.6, orbit: 0.9 },
+  toon_substation: { pos: [0, 3.0, 11], look: [0, 2.6, -5], fov: 44, stand: 0.9 },
 };
 /** Dirección del sol de cada escenario (la misma que su k.light): el personaje 2D se sombrea y proyecta sombra igual que el 3D. */
 const SUN: Record<string, [number, number, number]> = {
   toon_suburb: [6, 10, 6], toon_river: [-6, 9, 5], toon_nursery: [3, 9, 7], toon_corn: [-5, 10, 6], toon_airport: [6, 10, 6],
   toon_driveway: [6, 10, 6], toon_locked: [6, 10, 6], toon_cornroad: [-5, 10, 6],
-  toon_whitehouse: [6, 10, 6], toon_launch: [-6, 8, 6], toon_liftoff: [-6, 8, 6], toon_living: [4, 9, 6], toon_highway: [6, 10, 6], toon_forest: [4, 10, 4], toon_coffee: [3, 9, 7], toon_garage: [4, 9, 6], toon_trailer: [6, 10, 6], toon_mall: [6, 10, 6], toon_oval: [3, 9, 7], toon_kitchen: [4, 9, 6], toon_gas: [6, 10, 6], toon_bowling: [3, 9, 6], toon_laundro: [4, 9, 6], toon_rodeo: [-6, 12, 4],
+  toon_whitehouse: [6, 10, 6], toon_launch: [-6, 8, 6], toon_liftoff: [-6, 8, 6], toon_living: [4, 9, 6], toon_highway: [6, 10, 6], toon_forest: [4, 10, 4], toon_coffee: [3, 9, 7], toon_garage: [4, 9, 6], toon_trailer: [6, 10, 6], toon_mall: [6, 10, 6], toon_oval: [3, 9, 7], toon_kitchen: [4, 9, 6], toon_gas: [6, 10, 6], toon_bowling: [3, 9, 6], toon_laundro: [4, 9, 6], toon_rodeo: [-6, 12, 4], toon_xmasyard: [5, 10, 7], toon_hardware: [3, 9, 6], toon_substation: [-5, 10, 6],
 };
 export const sunOf = (name: string) => SUN[toonBase(name)] ?? SUN.toon_suburb;
 export const PERSON_M = 1.8, MAX_PERSON_FRAC = 0.25;   // = world_rules.py: persona de 1,8 m y nunca más de 1/4 del alto de pantalla
@@ -307,7 +310,7 @@ export function personOnSet(name: string, t: number, fx: number, frac?: number, 
 }
 
 /** Cielo de cada escenario abajo (= ComedySets): la niebla de distancia es de ese color, así el horizonte se funde con el cielo. */
-const HORIZON: Record<string, number> = { toon_gas: 0xf2e2c4, toon_rodeo: 0xf0c890, toon_mall: 0xdfe9f2, toon_river: 0xe8d2a8, toon_launch: 0xffd49a, toon_liftoff: 0xffd49a };
+const HORIZON: Record<string, number> = { toon_xmasyard: 0x26365e, toon_substation: 0x26365e, toon_gas: 0xf2e2c4, toon_rodeo: 0xf0c890, toon_mall: 0xdfe9f2, toon_river: 0xe8d2a8, toon_launch: 0xffd49a, toon_liftoff: 0xffd49a };
 /** Habitaciones completas (Luis, 12-12-2026: «si generas una habitación tienes que generar las 4 partes… desde el techo hasta los exteriores
  *  que se ven por la ventana»): paredes laterales hasta la pared de delante, pared de delante detrás de la cámara, techo con luces y, fuera,
  *  un patio con suelo, árboles, casas y cielo (cúpula) que se ve por las ventanas. La cámara nunca sale de la sala (camBounds). */
@@ -317,6 +320,7 @@ const ROOMS: Record<string, RoomDef> = {
   toon_coffee: { hx: 5.5, z0: -3.2, z1: 9.4, ceil: 4.0, side: 0x5a3a2a, ceilC: 0x3a2a20 }, toon_garage: { hx: 5.5, z0: -3.2, z1: 9.4, ceil: 4.0, side: 0xc8c2b4, ceilC: 0xb8b4aa },
   toon_oval: { hx: 5.5, z0: -3.2, z1: 9.4, ceil: 4.8, side: 0xece2c4, ceilC: 0xf8f2e2 }, toon_kitchen: { hx: 5.5, z0: -3.2, z1: 9.4, ceil: 4.0, side: 0xf2e2b8 },
   toon_bowling: { hx: 6.5, z0: -20.5, z1: 9.4, ceil: 4.6, side: 0x2a2058, ceilC: 0x1a1440 }, toon_laundro: { hx: 5.5, z0: -3.2, z1: 9.4, ceil: 4.0, side: 0xbfe2e8 },
+  toon_hardware: { hx: 6.5, z0: -16.2, z1: 9.4, ceil: 4.8, side: 0xe8d8b8, ceilC: 0xf2eee6 },
 };
 function skyDome(k: Kit, top = "#5aa8e8", bot = "#dff1ff") {
   const cv = document.createElement("canvas"); cv.width = 4; cv.height = 64; const c = cv.getContext("2d")!;
@@ -374,7 +378,7 @@ function completeRoom(k: Kit, r: RoomDef) {
   const ck = k.group(1.5, 2.6, r.z1 - 0.16); ck.rotation.y = Math.PI; k.cyl(0.25, 0.25, 0.05, 0xffffff, 0, 0, 0, ck, 20).rotation.x = Math.PI / 2; k.box(0.02, 0.16, 0.01, 0x1d1d22, 0, 0.06, -0.03, 0.005, ck);
   yard(k, r.z0 - 0.2); skyDome(k);
 }
-const INDOOR = new Set(["toon_nursery", "toon_living", "toon_coffee", "toon_garage", "toon_oval", "toon_kitchen", "toon_bowling", "toon_laundro"]);
+const INDOOR = new Set(["toon_nursery", "toon_living", "toon_coffee", "toon_garage", "toon_oval", "toon_kitchen", "toon_bowling", "toon_laundro", "toon_hardware"]);
 const NO_HILLS = new Set(["toon_launch", "toon_liftoff"]);
 
 /** Colinas lejanas en dos capas (el horizonte deja de ser una raya verde contra el cielo). */
@@ -415,6 +419,7 @@ function scatter(k: Kit, gc: number, stand: number, near: number, free: THREE.Bo
   put(patch, shade(gc, 0.92), 260, [0.5, 1.8], 5, 1, 0, 0); put(patch, shade(gc, 1.06), 200, [0.4, 1.4], 23, 1, 0, 0);
   const blade = (a: number) => { const g = new THREE.ConeGeometry(0.025, 0.26, 3); g.translate(0, 0.13, 0); g.rotateZ(a); return g; };
   const tuft = mergeGeos([blade(-0.35), blade(0), blade(0.4)].map((g, i) => g.translate((i - 1) * 0.04, 0, 0)));
+  if (gc === SNOW_C) { const rk = new THREE.DodecahedronGeometry(0.16, 0); rk.translate(0, 0.06, 0); put(rk, 0x8a8e96, 70, [0.5, 1.4], 91, 0.55); return; }   // nieve: solo alguna piedra asomando
   put(tuft, shade(gc, 0.72), 900, [0.7, 1.3], 11); put(tuft, shade(gc, 1.15), 600, [0.6, 1.1], 37);
   const fl = new THREE.SphereGeometry(0.05, 6, 4); fl.translate(0, 0.06, 0);
   [0xffffff, 0xffd23a, 0xd88aff].forEach((c, i) => put(fl, c, 90, [0.8, 1.2], 70 + i * 13));
@@ -1423,6 +1428,208 @@ function rodeo(): Built {
   return camera(k, "toon_rodeo");
 }
 
+
+// ------------------------------------------------------------------ vídeo de las luces de Navidad (12-12-2026): escenarios de su historia
+let XMAS: "" | "wrap" | "on" | "blackout" | "prize" = "";
+const withXmas = (fn: () => Built, mode: typeof XMAS) => () => { XMAS = mode; try { return fn(); } finally { XMAS = ""; } };
+const SNOW_C = 0xeef3fa;
+const BULB_C = [0xff3a3a, 0x3ad06a, 0xffd23a, 0x3aa0ff];
+/** Tiras de luces de verdad: bombillas cada `gap` m sobre polilíneas (en metros, mundo). Encendidas: 4 colores que parpadean por turnos;
+ *  apagadas: bombillas grises. Una malla instanciada por color (un solo dibujo cada una). */
+function stringLights(k: Kit, lines: [number, number, number][][], on: boolean, gap = 0.28, r = 0.065, seed = 0) {
+  const pts: THREE.Vector3[] = [];
+  lines.forEach((ln) => { for (let i = 0; i + 1 < ln.length; i++) { const a = new THREE.Vector3(...ln[i]), b = new THREE.Vector3(...ln[i + 1]), n = Math.max(1, Math.round(a.distanceTo(b) / gap));
+    for (let j = 0; j < n; j++) pts.push(a.clone().lerp(b, j / n)); } const e = ln[ln.length - 1]; pts.push(new THREE.Vector3(...e)); });
+  const geo = new THREE.SphereGeometry(r, 8, 6), M = new THREE.Matrix4();
+  const cols = on ? BULB_C : [0x6a6a72];
+  const meshes = cols.map((c, ci) => { const mine = pts.filter((_, i) => (i + seed) % cols.length === ci);
+    const im = new THREE.InstancedMesh(geo, on ? T(c, 0.95) : T(c), Math.max(1, mine.length)); mine.forEach((p, i) => im.setMatrixAt(i, M.makeTranslation(p.x, p.y, p.z))); im.count = mine.length;
+    im.userData.air = true; im.userData.decor = true; k.s.add(im); return im; });
+  if (on) k.ups.push((t) => meshes.forEach((m, i) => { m.visible = ((t * 1.6 + i * 0.25) % 1) > 0.18; }));
+  return pts.length;
+}
+/** Rectángulo (marco) en el plano z, para contornear ventanas y puertas con luces. */
+const rect = (x: number, y: number, w: number, h: number, z: number): [number, number, number][] => [[x - w / 2, y - h / 2, z], [x + w / 2, y - h / 2, z], [x + w / 2, y + h / 2, z], [x - w / 2, y + h / 2, z], [x - w / 2, y - h / 2, z]];
+/** Contorno con luces de una casa de Kit.house en (X, Z), escala S, sin girar: aleros, hastial, cumbrera, esquinas, ventanas y puerta. */
+function houseLights(X: number, Z: number, S: number): [number, number, number][][] {
+  const w = (x: number, y: number, z: number): [number, number, number] => [X + x * S, y * S, Z + z * S];
+  const L: [number, number, number][][] = [[w(-1.66, 1.76, 1.44), w(0, 3.1, 1.44), w(1.66, 1.76, 1.44)], [w(-1.66, 1.76, 1.44), w(-1.66, 1.76, -1.4)], [w(1.66, 1.76, 1.44), w(1.66, 1.76, -1.4)],
+    [w(0, 3.12, 1.44), w(0, 3.12, -1.4)], [w(-1.33, 0.14, 1.14), w(-1.33, 1.74, 1.14)], [w(1.33, 0.14, 1.14), w(1.33, 1.74, 1.14)]];
+  [-0.82, 0.82].forEach((wx) => L.push(rect(wx, 1.12, 0.72, 0.66, 1.2).map(([x, y, z]) => w(x, y, z))));
+  L.push(rect(0, 0.62, 0.68, 1.08, 1.2).map(([x, y, z]) => w(x, y, z)));
+  return L;
+}
+/** Espiral de luces alrededor de un pino de Kit.pine (escala s). */
+const pineSpiral = (px: number, pz: number, s: number): [number, number, number][][] => [[...Array(60)].map((_, i) => { const u = i / 59, a = u * 6.28 * 5, rr = (0.95 - 0.85 * u) * s; return [px + rr * Math.cos(a), (0.75 + 2.0 * u) * s, pz + rr * Math.sin(a)] as [number, number, number]; })];
+/** Pantalla de canvas del vídeo de Navidad: contador de la luz que se dispara, tique de la caja, carga de la subestación, premio. */
+function xmasScreen(k: Kit, w: number, h: number, mode: "meter" | "receipt" | "load" | "prize") {
+  const cv = document.createElement("canvas"); cv.width = 512; cv.height = Math.round(512 * h / w); const c = cv.getContext("2d")!, H2 = cv.height;
+  const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false }));
+  k.ups.push((t) => {
+    c.textAlign = "center"; c.textBaseline = "middle";
+    if (mode === "meter") {   // contador de la luz: disco que gira como un ventilador y cifra de kWh que no para de subir
+      c.fillStyle = "#e8ece8"; c.fillRect(0, 0, 512, H2); c.fillStyle = "#1d1d22"; c.font = "800 40px Montserrat, Arial"; c.fillText("POWER METER", 256, H2 * 0.1);
+      const kwh = Math.floor(48213 + t * t * 900); c.fillStyle = "#101418"; c.fillRect(66, H2 * 0.17, 380, H2 * 0.16); c.fillStyle = "#ff4a3a"; c.font = "900 76px Montserrat, Arial"; c.fillText(String(kwh).padStart(7, "0"), 256, H2 * 0.255);
+      c.save(); c.translate(256, H2 * 0.62); c.rotate(t * 24); c.fillStyle = "#b8bcc4"; c.beginPath(); c.arc(0, 0, 150, 0, 6.3); c.fill(); c.fillStyle = "#d6262e"; c.fillRect(-12, -150, 24, 70); c.strokeStyle = "#5a5e66"; c.lineWidth = 6; c.stroke(); c.restore();
+      c.fillStyle = "#d6262e"; c.font = "900 46px Montserrat, Arial"; c.fillText(Math.floor(t * 3) % 2 ? "!!! WARNING !!!" : "", 256, H2 * 0.93);
+    } else if (mode === "receipt") {   // tique interminable de la caja
+      c.fillStyle = "#0a1a10"; c.fillRect(0, 0, 512, H2); c.fillStyle = "#3ad06a"; c.font = "800 34px Montserrat, Arial"; c.fillText("XMAS LIGHTS x 2,000", 256, H2 * 0.2);
+      c.fillText("EXTENSION CORDS x 300", 256, H2 * 0.36); c.font = "900 64px Montserrat, Arial"; c.fillStyle = "#ffd23a"; c.fillText(`TOTAL $${(4812 + Math.floor(t * 40)).toLocaleString("en-US")}`, 256, H2 * 0.66);
+      c.font = "800 30px Montserrat, Arial"; c.fillStyle = "#ff6a5a"; c.fillText("STORE IS NOW EMPTY", 256, H2 * 0.88);
+    } else if (mode === "load") {   // carga de la subestación disparada
+      c.fillStyle = "#14080a"; c.fillRect(0, 0, 512, H2); c.fillStyle = "#fff"; c.font = "800 38px Montserrat, Arial"; c.fillText("GRID LOAD", 256, H2 * 0.14);
+      const pct = Math.min(999, Math.floor(100 + t * t * 60)); c.fillStyle = "#3a3a3a"; c.fillRect(56, H2 * 0.28, 400, H2 * 0.18); c.fillStyle = Math.floor(t * 5) % 2 ? "#ff2a2a" : "#ffb02a"; c.fillRect(56, H2 * 0.28, 400 * Math.min(1, pct / 300), H2 * 0.18);
+      c.font = "900 110px Montserrat, Arial"; c.fillText(`${pct}%`, 256, H2 * 0.68); c.fillStyle = "#ff4a3a"; c.font = "900 40px Montserrat, Arial"; c.fillText("OVERLOAD", 256, H2 * 0.9);
+    } else {   // premio del concurso
+      c.fillStyle = "#1a2a5a"; c.fillRect(0, 0, 512, H2); c.strokeStyle = "#ffd23a"; c.lineWidth = 12; c.strokeRect(14, 14, 484, H2 - 28);
+      c.fillStyle = "#ffd23a"; c.font = "900 72px Montserrat, Arial"; c.fillText("1ST PLACE", 256, H2 * 0.24); c.fillStyle = "#fff"; c.font = "800 40px Montserrat, Arial"; c.fillText("BRIGHTEST HOUSE", 256, H2 * 0.44);
+      c.fillStyle = "#ff6a5a"; c.font = "900 60px Montserrat, Arial"; c.fillText("PRIZE:", 256, H2 * 0.63); c.fillText("FLASHLIGHT", 256, H2 * 0.8);
+    }
+    tex.needsUpdate = true;
+  });
+  return m;
+}
+/** Farola de calle (4 m) con bombilla que se apaga con el apagón. */
+function streetLamp(k: Kit, x: number, z: number, on: boolean) {
+  const g = k.solid(k.group(x, 0, z), "pole"); k.cyl(0.08, 0.11, 4.0, 0x2a2e36, 0, 2.0, 0, g, 10); k.box(0.9, 0.08, 0.08, 0x2a2e36, 0.4, 3.95, 0, 0.02, g);
+  const b = k.box(0.42, 0.2, 0.3, on ? 0xfff2b0 : 0x5a5e66, 0.8, 3.85, 0, 0.04, g); if (on) b.material = T(0xfff2b0, 0.95);
+  if (on) { const pool = new THREE.Mesh(new THREE.CircleGeometry(2.2, 24), new THREE.MeshBasicMaterial({ color: 0xfff2b0, transparent: true, opacity: 0.22, depthWrite: false }));
+    pool.rotation.x = -Math.PI / 2; pool.position.set(x + 0.8, 0.02, z); pool.userData.plane = true; pool.userData.decor = true; k.s.add(pool); }
+  return g;
+}
+/** Muñeco de nieve (1,7 m) con bufanda roja, nariz de zanahoria y sombrero. */
+function snowman(k: Kit, x: number, z: number) {
+  const g = k.solid(k.group(x, 0, z), "prop"); k.ball(0.5, 0xf8faff, 0, 0.45, 0, g); k.ball(0.36, 0xf8faff, 0, 1.08, 0, g); k.ball(0.25, 0xf8faff, 0, 1.52, 0, g);
+  k.mesh(new THREE.ConeGeometry(0.05, 0.25, 8), 0xff8a1a, 0, 1.53, 0.32, 0.01, g).rotation.x = Math.PI / 2;
+  [-0.08, 0.08].forEach((ex) => k.ball(0.03, 0x1d1d22, ex, 1.6, 0.22, g)); k.cyl(0.29, 0.31, 0.1, 0xd6262e, 0, 1.3, 0, g, 16);
+  k.cyl(0.26, 0.26, 0.03, 0x1d1d22, 0, 1.75, 0, g, 16); k.cyl(0.17, 0.17, 0.24, 0x1d1d22, 0, 1.88, 0, g, 16);
+  return g;
+}
+/** Jardín de Earl en Navidad, de noche y con nieve: su casa de dos alturas con camino, porche y buzón, su coche en la entrada, pinos,
+ *  muñeco de nieve, farolas y las casas de los vecinos con sus luces. «»: cajas de luces y escalera en el césped; «wrap»: todo cubierto
+ *  de luces apagadas (casa, pinos y coche); «on»: todo encendido y el contador de la luz girando; «blackout»: solo brilla la casa de Earl
+ *  (columna de luz al cielo), vecinos y farolas a oscuras; «prize»: apagón + mesa con el premio. */
+function xmasyard(): Built {
+  const mode = XMAS, lit = mode === "on" || mode === "blackout" || mode === "prize", dark = mode === "blackout" || mode === "prize";
+  const k = new Kit(); if (dark) k.light(0x8a9ad8, 0x3a4a88, 0x1a2040, 5, 10, 7, 0.9); else k.light(0xb8c8ff, 0x6a7ab8, 0x3a4060, 5, 10, 7, 1.5); k.ground(SNOW_C);
+  flat(k, 0xc8ccd4, 1.6, 8.5, 0, 0.012, -0.6);   // camino de entrada despejado
+  flat(k, 0xb8bcc4, 3.2, 9, -5.0, 0.01, -0.6);   // entrada del coche
+  const HX = 0, HZ = -7, S = 2.2;
+  k.house(HX, HZ, 0xf2e2c4, 0x8a2a2a, 0, S, true);
+  // casas de los vecinos (con luces de concurso; en el apagón, a oscuras)
+  [[-12, -9, 0.3, 0xcfe3f5, 0x3f5a85], [12, -9, -0.3, 0xf6d0d6, 0x5a3a2a]].forEach(([x, z, ry, wall, roof]) => {
+    k.house(x as number, z as number, wall as number, roof as number, ry as number, 2.0);
+    if (!dark) { const g = k.group(x as number, 0, z as number); g.rotation.y = ry as number; g.userData.air = true; g.userData.decor = true;
+      [-0.82, 0.82].forEach((wx) => { const p = new THREE.Mesh(new THREE.PlaneGeometry(0.5 * 2, 0.44 * 2), new THREE.MeshBasicMaterial({ color: 0xffd98a })); p.position.set(wx * 2, 1.12 * 2, 1.15 * 2); g.add(p); });
+      const sub = new Kit(); sub.s = g as unknown as THREE.Scene; stringLights(sub, houseLights(0, 0, 2.0), true, 0.4, 0.06, 1); sub.ups.forEach((u) => k.ups.push(u)); }
+  });
+  // la casa de Earl: luces de verdad sobre su contorno (o nada todavía)
+  if (mode) stringLights(k, houseLights(HX, HZ, S), lit, 0.22, 0.07);
+  if (dark) {   // columna de luz que sube al cielo desde su casa (se ve desde todo el pueblo)
+    const beam = new THREE.Mesh(new THREE.CylinderGeometry(2.5, 4.5, 120, 24, 1, true), new THREE.MeshBasicMaterial({ color: 0xfff2b0, transparent: true, opacity: 0.16, depthWrite: false, side: THREE.DoubleSide, fog: false }));
+    beam.position.set(HX, 64, HZ); beam.userData.air = true; beam.userData.decor = true; k.s.add(beam);
+    k.ups.push((t) => { (beam.material as THREE.MeshBasicMaterial).opacity = 0.13 + 0.05 * Math.sin(t * 7); });
+  }
+  if (lit) {   // ventanas de Earl encendidas
+    [-0.82, 0.82].forEach((wx) => { const p = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 0.97), new THREE.MeshBasicMaterial({ color: 0xffe9a8 })); p.position.set(HX + wx * S, 1.12 * S, HZ + 1.16 * S); p.userData.plane = true; k.s.add(p); });
+  }
+  // contador de la luz en la fachada (plano de detalle en «on»)
+  const mb = k.group(HX + 2.1, 1.3, HZ + 1.13 * S + 0.06); mb.userData.air = true; k.box(0.82, 1.1, 0.12, 0x8a8e96, 0, 0, 0, 0.03, mb);
+  const ms = xmasScreen(k, 0.72, 0.98, "meter"); ms.position.z = 0.07; mb.add(ms); if (mode === "on") k.focus = ms;
+  // pinos
+  const PINES: [number, number, number][] = [[6.6, -3.2, 1.6], [-6.5, -4.6, 1.4], [6.0, -6.8, 1.6], [-6.2, -12, 1.9]];
+  PINES.forEach(([x, z, s], i) => k.pine(x, z, s, 0x2e7a4a, i));
+  if (mode) stringLights(k, PINES.slice(0, 3).flatMap(([x, z, s]) => pineSpiral(x, z, s)), lit, 0.22, 0.06, 2);
+  // coche de Earl en la entrada (en «wrap» y después, cubierto de luces)
+  const car = k.car(0xd6262e, -5.0, -0.9, Math.PI / 2);
+  if (mode) { const cw = (lx: number, ly: number, lz: number): [number, number, number] => [-5.0 + lz, ly, -0.9 - lx];
+    stringLights(k, [[cw(2.15, 0.98, 0.92), cw(-2.15, 0.98, 0.92), cw(-2.15, 0.98, -0.92), cw(2.15, 0.98, -0.92), cw(2.15, 0.98, 0.92)],
+      [cw(0.9, 1.47, 0.82), cw(-1.3, 1.47, 0.82), cw(-1.3, 1.47, -0.82), cw(0.9, 1.47, -0.82), cw(0.9, 1.47, 0.82)]], lit, 0.22, 0.06, 3); }
+  void car;
+  snowman(k, 4.6, -1.0);
+  const post = k.solid(k.group(2.6, 0, -0.4), "mailbox"); k.cyl(0.05, 0.05, 1.0, 0x5a3a24, 0, 0.5, 0, post); k.box(0.5, 0.36, 0.3, 0x1d1d22, 0, 1.1, 0, 0.14, post);
+  streetLamp(k, -7.4, 1.2, !dark); streetLamp(k, 8.8, 0.4, !dark);
+  if (!mode) {   // antes de colgarlas: cajas de luces apiladas y escalera apoyada en la casa
+    const bx = k.solid(k.group(3.0, 0, -2.4), "prop"); [[0, 0], [0.62, 0], [0.3, 1]].forEach(([x, r], i) => { k.box(0.6, 0.36, 0.42, 0x2a8a4a, x, 0.18 + r * 0.36, 0, 0.03, bx); label(k, ["LIGHTS"], 0.5, 0.16, "#2a8a4a", "#ffffff", 3.0 + x, 0.2 + r * 0.36, -2.18); void i; });
+    const ld = k.solid(k.group(-2.6, 0, -2.0), "ladder");   // escalera de tijera, de pie (1,8 m)
+    [-1, 1].forEach((sd) => { const leg = k.group(0, 0, 0, ld); leg.rotation.x = sd * 0.22; [-0.25, 0.25].forEach((x) => k.box(0.05, 1.86, 0.05, 0xb8bcc4, x, 0.9, 0, 0.01, leg)); if (sd > 0) for (let y = 0.35; y < 1.7; y += 0.33) k.box(0.5, 0.04, 0.05, 0xb8bcc4, 0, y, 0, 0.005, leg); });
+  }
+  if (mode === "prize") {   // mesa del jurado con el premio: una linterna
+    const tb = k.solid(k.group(-2.6, 0, -2.0), "table"); k.box(1.6, 0.06, 0.8, 0xf2f2ee, 0, 0.82, 0, 0.02, tb); k.box(1.62, 0.6, 0.02, 0xd6262e, 0, 0.5, 0.4, 0.01, tb);
+    [[-0.7, -0.32], [0.7, -0.32], [-0.7, 0.32], [0.7, 0.32]].forEach(([x, z]) => k.box(0.05, 0.8, 0.05, 0x8a8e96, x, 0.4, z, 0.01, tb));
+    const fl = k.group(-0.2, 0.9, 0, tb); k.cyl(0.06, 0.06, 0.3, 0x1d1d22, 0, 0, 0, fl, 12).rotation.z = Math.PI / 2; k.cyl(0.09, 0.06, 0.1, 0xd8a838, 0.2, 0, 0, fl, 12).rotation.z = Math.PI / 2;
+    const sg = k.group(-2.6, 1.55, -2.35); sg.userData.air = true; const ps = xmasScreen(k, 0.9, 0.8, "prize"); sg.add(ps); k.focus = ps;
+    [-0.5, 0.5].forEach((x) => k.box(0.04, 0.75, 0.04, 0x8a8e96, x, -0.5, -0.02, 0.005, sg));
+  }
+  return camera(k, "toon_xmasyard");
+}
+/** Ferretería: pasillo largo de estanterías metálicas llenas de cajas de luces (vacías: se las ha llevado Earl), carro hasta arriba de
+ *  cajas, caja registradora con el tique y la cajera llorando, carteles colgados de pasillo, palés y suelo de baldosa. */
+function hardware(): Built {
+  const k = new Kit(); k.light(0xfffaf0, 0xe8eef2, 0x8a8a8a, 3, 9, 6, 1.7);
+  flat(k, 0xffffff, 40, 40, 0, 0, -6).material = tiles("check", "#e8e4dc", "#d8d2c6", 18);
+  k.box(13, 10, 0.3, 0xe8d8b8, 0, 5, -16.2, 0.05);   // pared del fondo (sala honda: laterales, techo y pared de delante en ROOMS)
+  label(k, ["HOLIDAY SUPER HARDWARE"], 7, 0.9, "#d6262e", "#ffffff", 0, 3.6, -16.03);
+  // dos pasillos de estanterías a cada lado del centro
+  [-3.6, 3.6].forEach((sx, si) => {
+    const sh = k.solid(k.group(sx, 0, -9), "shelf"); k.box(1.0, 2.4, 12, 0x8a96a4, 0, 1.2, 0, 0.03, sh);
+    for (let y = 0.3; y < 2.4; y += 0.55) { k.box(1.2, 0.05, 12, 0xc8ccd4, 0, y, 0, 0.01, sh);
+      for (let z = -5.6; z < 5.8; z += 0.55) if (rnd(z * 7 + y * 13 + si) > 0.86) k.box(0.4, 0.28, 0.45, [0x2a8a4a, 0xd6262e, 0x2a6ad6][Math.floor(rnd(z + y) * 3)], (si ? -1 : 1) * 0.42, y + 0.17, z, 0.03, sh); }   // casi vacías: quedan 3 cajas
+    const hs = k.group(sx * 0.55, 3.4, -6 - si * 3); hs.userData.air = true; k.box(2.0, 0.6, 0.06, 0x1d4a8a, 0, 0, 0, 0.02, hs);
+    const lb = label(k, [si ? "AISLE 9: EXTENSION CORDS" : "AISLE 7: XMAS LIGHTS"], 1.9, 0.5, "#1d4a8a", "#ffffff", 0, 0, 0); lb.removeFromParent(); lb.position.z = 0.04; hs.add(lb);
+    [-0.7, 0.7].forEach((x) => k.box(0.02, 0.9, 0.02, 0x8a8e96, x, 0.75, 0, 0.005, hs));
+  });
+  // carro de la compra hasta arriba de cajas de luces
+  const cart = k.solid(k.group(1.8, 0, -0.9), "cart"); cart.rotation.y = -0.4;
+  k.box(0.6, 0.5, 0.9, 0xb8bcc4, 0, 0.75, 0, 0.02, cart); [[-0.25, -0.38], [0.25, -0.38], [-0.25, 0.38], [0.25, 0.38]].forEach(([x, z]) => { k.box(0.03, 0.5, 0.03, 0x8a8e96, x, 0.25, z, 0.005, cart); k.cyl(0.06, 0.06, 0.04, 0x1d1d22, x, 0.06, z, cart, 10).rotation.z = Math.PI / 2; });
+  k.box(0.6, 0.04, 0.04, 0xd6262e, 0, 1.1, 0.48, 0.01, cart);
+  for (let i = 0; i < 14; i++) k.box(0.34, 0.2, 0.26, [0x2a8a4a, 0xd6262e, 0x2a6ad6, 0xffd23a][i % 4], -0.15 + (i % 2) * 0.3, 1.1 + Math.floor(i / 4) * 0.2, -0.3 + ((i >> 1) % 2) * 0.3, 0.02, cart);
+  // caja registradora con tique (plano de detalle) y la cajera
+  const ck = k.solid(k.group(-3.3, 0, -1.4), "counter"); ck.rotation.y = 0.5; k.box(1.8, 1.0, 0.8, 0xd6262e, 0, 0.5, 0, 0.04, ck); k.box(1.9, 0.06, 0.9, 0x3a3e46, 0, 1.03, 0, 0.01, ck);
+  const reg = k.group(0.4, 1.06, 0, ck); k.box(0.5, 0.18, 0.45, 0x3a3e46, 0, 0.09, 0, 0.03, reg); const scr = xmasScreen(k, 0.5, 0.34, "receipt"); scr.position.set(0, 0.42, 0.06); reg.add(scr); k.focus = scr;
+  k.box(0.04, 0.24, 0.04, 0x3a3e46, 0, 0.3, -0.02, 0.005, reg);
+  const tape = k.box(0.12, 0.6, 0.005, 0xffffff, -0.2, 1.4, 0.2, 0.002, ck); tape.userData.air = true;   // tique larguísimo colgando
+  const cs = k.solid(k.group(-3.9, 0, -2.4), "person"); k.cyl(0.18, 0.22, 0.85, 0x2a4a8a, 0, 0.42, 0, cs, 10); k.cyl(0.24, 0.24, 0.6, 0xd6262e, 0, 1.15, 0, cs, 12);
+  k.ball(0.16, 0xe8b88a, 0, 1.62, 0, cs); k.ball(0.17, 0x5a3a24, 0, 1.68, -0.04, cs);
+  const tears = [-0.06, 0.06].map((x) => { const d = k.ball(0.025, 0x7ac8ff, x, 1.6, 0.15, cs); d.userData.air = true; return d; });
+  k.ups.push((t) => tears.forEach((d, i) => { d.position.y = 1.6 - ((t * 0.8 + i * 0.5) % 1) * 0.4; }));
+  // palés con cajas al fondo
+  [[-1.2, -14], [1.4, -14.5]].forEach(([x, z]) => { const p = k.solid(k.group(x, 0, z), "pallet"); k.box(1.2, 0.14, 1.0, 0xb08a5a, 0, 0.07, 0, 0.02, p); k.box(1.0, 0.8, 0.8, 0xc8a87a, 0, 0.55, 0, 0.04, p); });
+  return camera(k, "toon_hardware");
+}
+/** Subestación eléctrica de noche: valla metálica con cartel de peligro, transformadores con aletas y aisladores, pórticos de celosía
+ *  con cables, panel de carga disparado (plano de detalle), chispas y humo saliendo del transformador. */
+function substation(): Built {
+  const k = new Kit(); k.light(0xb8c8ff, 0x5a6aa8, 0x2a3048, -5, 10, 6, 1.5); k.ground(SNOW_C);
+  flat(k, 0x8a8e96, 30, 16, 0, 0.008, -9);   // grava dentro del recinto
+  // valla del recinto
+  const fz = -1.2; for (let x = -14; x <= 14; x += 2) { const p = k.solid(k.group(x, 0, fz), "fence"); k.cyl(0.05, 0.05, 2.4, 0x8a8e96, 0, 1.2, 0, p, 8); }
+  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(28, 2.2), new THREE.MeshBasicMaterial({ map: canvasTex(64, (c) => { c.clearRect(0, 0, 64, 64); c.strokeStyle = "#b8bcc4"; c.lineWidth = 3; c.beginPath(); c.moveTo(0, 0); c.lineTo(64, 64); c.moveTo(64, 0); c.lineTo(0, 64); c.stroke(); }, 40, 3), transparent: true, side: THREE.DoubleSide }));
+  mesh.position.set(0, 1.2, fz); mesh.userData.plane = true; mesh.userData.decor = true; k.s.add(mesh);
+  const sgn = k.group(-2.6, 1.3, fz + 0.06); sgn.userData.air = true; k.box(1.1, 0.7, 0.03, 0xffd23a, 0, 0, 0, 0.01, sgn);
+  const ds = label(k, ["DANGER", "HIGH VOLTAGE"], 1.0, 0.6, "#ffd23a", "#1d1d22", 0, 0, 0); ds.removeFromParent(); ds.position.z = 0.02; sgn.add(ds);
+  // transformadores
+  [[-5, -6], [0, -7], [5, -6]].forEach(([x, z], i) => {
+    const tr = k.solid(k.group(x, 0, z), "transformer"); k.box(2.4, 0.3, 1.8, 0x5a5e66, 0, 0.15, 0, 0.02, tr); k.box(2.0, 2.2, 1.4, 0x7a8a7a, 0, 1.4, 0, 0.06, tr);
+    for (let f = -0.9; f <= 0.9; f += 0.2) k.box(0.05, 1.8, 0.3, 0x6a7a6a, f, 1.4, 0.82, 0.01, tr);
+    [-0.6, 0, 0.6].forEach((ix) => { for (let d = 0; d < 5; d++) k.cyl(0.13, 0.13, 0.08, 0xc8a87a, ix, 2.6 + d * 0.12, 0, tr, 12); k.cyl(0.03, 0.03, 0.7, 0x8a8e96, ix, 2.85, 0, tr, 6); });
+    if (i === 1) k.smoke(x, 3.6, z, 0x4a4a52, 2);
+  });
+  // pórticos de celosía con cables
+  [-9, 9].forEach((x) => { const tw = k.solid(k.group(x, 0, -9), "tower"); [-0.8, 0.8].forEach((lx) => k.box(0.16, 9, 0.16, 0x9aa0a8, lx, 4.5, 0, 0.01, tw)); for (let y = 0.8; y < 9; y += 0.9) { const b = k.box(1.8, 0.06, 0.06, 0x9aa0a8, 0, y, 0, 0.005, tw); b.rotation.z = (Math.round(y) % 2 ? 1 : -1) * 0.45; } k.box(4, 0.2, 0.2, 0x9aa0a8, 0, 9, 0, 0.01, tw); });
+  [-1.4, 0, 1.4].forEach((dx) => { const w = k.box(18, 0.03, 0.03, 0x2a2e36, dx * 0.2, 8.7, -9 + dx, 0.002); w.userData.air = true; });
+  // panel de carga (plano de detalle)
+  const pn = k.solid(k.group(4.6, 0, 0.0), "panel"); pn.rotation.y = -0.35; k.box(1.4, 2.0, 0.6, 0xb8bcc4, 0, 1.0, 0, 0.04, pn); const ls = xmasScreen(k, 1.1, 0.9, "load"); ls.position.set(0, 1.4, 0.31); pn.add(ls); k.focus = ls;
+  // chispas que saltan del transformador del centro
+  const sparks = [...Array(24)].map((_, i) => { const s = k.ball(0.06, i % 2 ? 0xffd23a : 0xffffff, 0, 0, 0); s.material = T(i % 2 ? 0xffd23a : 0xffffff, 0.95); s.userData.air = true; return s; });
+  k.ups.push((t) => sparks.forEach((s, i) => { const cyc = (t * 1.3 + rnd(i) * 3) % 1.1, a = rnd(i + 7) * 6.28, v = 2 + rnd(i + 3) * 3;
+    s.position.set(Math.cos(a) * v * cyc, 3.0 + v * cyc * 1.2 - 4.9 * cyc * cyc, -7 + Math.sin(a) * v * cyc * 0.5); s.visible = cyc < 0.8 && s.position.y > 0.1; }));
+  [[-12, -14, 2.0], [12, -15, 2.1], [-14, -4, 1.8]].forEach(([x, z, s], i) => k.pine(x, z, s, 0x2e6a44, i + 7));
+  streetLamp(k, -8, 1.4, true);
+  return camera(k, "toon_substation");
+}
+
 const SETS: Record<string, () => Built> = { toon_suburb: () => suburb(), toon_driveway: () => suburb("driveway"), toon_locked: () => suburb("locked"), toon_cornroad: () => corn(true), toon_river: river, toon_nursery: nursery, toon_corn: () => corn(), toon_airport: airport,
   toon_whitehouse: whitehouse, toon_launch: () => launch(false), toon_liftoff: () => launch(true), toon_living: living, toon_highway: highway, toon_forest: forest, toon_coffee: coffee,
   toon_suburb_tip: withTip(() => suburb("driveway"), "roll"), toon_living_tip: withTip(living), toon_airport_tip: withTip(airport), toon_whitehouse_tip: withTip(whitehouse), toon_liftoff_tip: withTip(() => launch(true)),
@@ -1433,7 +1640,9 @@ const SETS: Record<string, () => Built> = { toon_suburb: () => suburb(), toon_dr
   toon_garage: garage, toon_garage_captcha: withBot(garage, "grid"), toon_garage_robot: withBot(garage, "robot"), toon_trailer: trailer, toon_trailer_bots: withBot(trailer, "bots"),
   toon_mall: mall, toon_mall_bots: withBot(mall, "army"), toon_oval: oval, toon_oval_ask: withBot(oval, "ask"), toon_oval_study: withBot(oval, "study"), toon_kitchen: kitchen, toon_kitchen_toast: withBot(kitchen, "toast"),
   toon_gas: withPhone(gas, "sold"), toon_gas_found: withPhone(gas, "found"), toon_bowling: withPhone(bowling, "strike"), toon_laundro: withPhone(laundro, "dryers"),
-  toon_rodeo: withPhone(rodeo, "battery"), toon_rodeo_count: withPhone(rodeo, "count"), toon_rodeo_found: withPhone(rodeo, "found") };
+  toon_rodeo: withPhone(rodeo, "battery"), toon_rodeo_count: withPhone(rodeo, "count"), toon_rodeo_found: withPhone(rodeo, "found"),
+  toon_xmasyard: withXmas(xmasyard, ""), toon_xmasyard_wrap: withXmas(xmasyard, "wrap"), toon_xmasyard_on: withXmas(xmasyard, "on"), toon_xmasyard_blackout: withXmas(xmasyard, "blackout"),
+  toon_xmasyard_prize: withXmas(xmasyard, "prize"), toon_hardware: hardware, toon_substation: substation };
 export const TOON_SETS = Object.keys(SETS);
 
 
