@@ -11,8 +11,40 @@
       "ok": true,
       "via": "buffer",
       "post_id": "6b1d990f669944ad5fee9442"
+    },
+    "youtube": {
+      "ok": true,
+      "via": "direct",
+      "post_id": "qvVCDbPaDVc",
+      "url": "https://youtube.com/shorts/qvVCDbPaDVc",
+      "privacy": "private"
     }
   },
-  "due_at": "2026-12-12T20:31:16.000Z",
-  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1797101837/mayday/episodes/2026-12-12-self-checkout-swat-01-en/88cf4844dad08e73430c.mp4"
+  "due_at": "2026-12-12T20:30:52.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1797101837/mayday/episodes/2026-12-12-self-checkout-swat-01-en/88cf4844dad08e73430c.mp4",
+  "history": [
+    {
+      "mode": "later",
+      "due_at": "2026-12-12T20:31:16.000Z",
+      "posts": {
+        "instagram": {
+          "ok": true,
+          "via": "buffer",
+          "post_id": "6b1d990e466ad54a0785c7f4"
+        },
+        "tiktok": {
+          "ok": true,
+          "via": "buffer",
+          "post_id": "6b1d990f669944ad5fee9442"
+        },
+        "youtube": {
+          "ok": true,
+          "via": "direct",
+          "post_id": "qvVCDbPaDVc",
+          "url": "https://youtube.com/shorts/qvVCDbPaDVc",
+          "privacy": "private"
+        }
+      }
+    }
+  ]
 }
