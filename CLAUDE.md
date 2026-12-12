@@ -5,7 +5,12 @@ Responde a Luis en español. Proyecto: Shorts verticales en inglés sobre desast
 
 ## Reparto
 - **NORMA DE LUIS (12-12-2026, hasta nuevo aviso): solo se renderizan vídeos de HUMOR con Earl.** Nada de casos reales (corte transversal, infografía, 3D de investigación) aunque lo pida la regla de variedad o haya prisa. No decidir el formato por cuenta propia.
-- **PAUSA (Luis, 30-11-2026): producción automática desactivada.** No producir, renderizar ni publicar vídeos por iniciativa propia; esperar a que Luis lo pida.
+- **MÁQUINA EN AUTOMÁTICO (Luis, 12-12-2026; sustituye a la pausa del 30-11):** 3 vídeos de humor con Earl al día, uno por producción
+  programada (tareas «Mayday Atlas – humor HH:MM»). Publicación con **aprobación por defecto**: cada producción programa su vídeo en Buffer
+  para su hora y avisa a Luis al móvil con el enlace; si Luis responde «no»/«para» antes de la hora, se borra (`buffer-delete-posts.yml`);
+  si no dice nada, sale. Horas de salida (Madrid): **19:00, 21:30 y 00:00**. YouTube: Buffer gratis solo sube 2 Shorts/24 h, el 3.º va por la
+  API (`youtube_via=auto`) y queda privado hasta la auditoría de Google. Cada producción lanza el render de SU vídeo (+1 reintento al día en total).
+  Ideas de partida: `Astroman12454/nave` → `guiones/propuestos/mayday-atlas-humor/` (bot ideas_humor). Objetivos y ánimo: `nave/panel/objetivos.md`.
 - **Norma de Luis (24-11-2026): no lanzar ningún render en GitHub Actions sin que Luis lo pida.** Las mejoras se prueban con la vista previa local (`cutaway.engine.preview`) y renders locales; el workflow es solo manual.
 - **Excepción autorizada por Luis (24-11-2026, opción B):** la tarea programada diaria puede lanzar el render de sus **2 vídeos del día** (un vídeo de 2 partes son 2 renders; más 1 reintento al día si el QA falla). Ningún otro render sin permiso.
 - Registro de casos producidos y series pendientes: `episodes/_produced.json` (no repetir casos salvo la siguiente parte de una serie).
