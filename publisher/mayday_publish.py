@@ -17,6 +17,7 @@ from buffer_check import get_channels                     # noqa: E402
 from buffer_drafts import graphql, identify_accounts      # noqa: E402
 from buffer_preview import video_post_query                # noqa: E402
 import cloudinary_upload                                    # noqa: E402
+import youtube_upload                                       # noqa: E402
 
 
 def load_release(path):
@@ -55,6 +56,33 @@ def with_question(text: str, q: str) -> str:
     return f"{text.rstrip()}\n\n{line}"
 
 
+def direct_youtube(a, rel, due_at, buffer_error=None):
+    """Subida directa con la API de YouTube (respaldo de Buffer). Programado = privado con publishAt; borrador = privado."""
+    if not youtube_upload.configured():
+        return {"ok": False, "error": (f"Buffer: {buffer_error} · " if buffer_error else "") + "subida directa no configurada (faltan los secretos YT_OAUTH_*)"}
+    try:
+        r = youtube_upload.upload(a.video, rel["youtube"], publish_at=due_at, draft=a.mode == "draft")
+    except Exception as err:   # noqa: BLE001
+        return {"ok": False, "error": (f"Buffer: {buffer_error} · " if buffer_error else "") + f"directo: {err}"}
+    if buffer_error:
+        r["buffer_error"] = buffer_error
+    return r
+
+
+def publish_one(p, a, rel, video_url, ids, key, due_at):
+    """Una red. YouTube: Buffer primero y, si falla (límite diario, error), subida directa (--youtube-via auto)."""
+    if p == "youtube" and a.youtube_via == "direct":
+        return direct_youtube(a, rel, due_at)
+    q = video_post_query(p, rel[p], video_url, ids[p], save_to_draft=a.mode == "draft", share_now=a.mode == "now",
+                         due_at=due_at, category=str(rel["youtube"].get("category", "27")))
+    try:
+        return {"ok": True, "via": "buffer", "post_id": graphql(q, key)}
+    except Exception as err:   # noqa: BLE001 — una red no debe tumbar las otras
+        if p == "youtube" and a.youtube_via == "auto":
+            return direct_youtube(a, rel, due_at, buffer_error=str(err))
+        return {"ok": False, "error": str(err)}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--episode-id", required=True)
@@ -64,6 +92,8 @@ def main():
     ap.add_argument("--mode", choices=["now", "later", "queue", "draft"], default="draft")
     ap.add_argument("--delay-minutes", type=int, default=110, help="mode later: minutos desde ahora (parte 2 de un vídeo: ≤ 120)")
     ap.add_argument("--networks", default="instagram,tiktok,youtube", help="redes separadas por comas (p. ej. youtube para reintentar solo esa)")
+    ap.add_argument("--youtube-via", choices=["auto", "buffer", "direct"], default="auto",
+                    help="auto = Buffer y, si falla (p. ej. límite de 2 Shorts/24 h), subida directa con la API; direct = solo la API")
     ap.add_argument("--output", required=True)
     a = ap.parse_args()
     if os.environ.get("PUBLISH_CONFIRM") != "YES":
@@ -87,13 +117,10 @@ def main():
     if bad or not nets:
         ap.error(f"--networks no válido: {a.networks}")
     for p in nets:
-        q = video_post_query(p, rel[p], up["secure_url"], ids[p], save_to_draft=a.mode == "draft", share_now=a.mode == "now",
-                             due_at=due_at, category=str(rel["youtube"].get("category", "27")))
-        try:
-            out["posts"][p] = {"ok": True, "post_id": graphql(q, key)}
-        except Exception as err:   # noqa: BLE001 — una red no debe tumbar las otras
-            out["posts"][p] = {"ok": False, "error": str(err)}
-        print(p, "OK" if out["posts"][p]["ok"] else "ERROR: " + out["posts"][p]["error"])
+        out["posts"][p] = publish_one(p, a, rel, up["secure_url"], ids, key, due_at)
+        r = out["posts"][p]
+        print(p, ("OK" + (f" (directo: {r.get('url')})" if r.get("via") == "direct" else "") + (f" — AVISO: {r['warning']}" if r.get("warning") else ""))
+              if r["ok"] else "ERROR: " + r["error"])
     Path(a.output).write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
     return 0 if all(v["ok"] for v in out["posts"].values()) else 1
 

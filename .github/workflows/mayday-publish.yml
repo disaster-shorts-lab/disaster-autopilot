@@ -18,6 +18,10 @@ on:
         description: "redes (instagram,tiktok,youtube); p. ej. youtube para reintentar solo esa"
         required: false
         default: "instagram,tiktok,youtube"
+      youtube_via:
+        description: "YouTube: auto = Buffer y si falla subida directa; buffer; direct = solo la API"
+        required: false
+        default: "auto"
       confirm:
         description: "escribe PUBLICAR para confirmar"
         required: true
@@ -48,11 +52,15 @@ jobs:
           CLOUDINARY_API_KEY: ${{ secrets.CLOUDINARY_API_KEY }}
           CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          YT_OAUTH_CLIENT_ID: ${{ secrets.YT_OAUTH_CLIENT_ID }}
+          YT_OAUTH_CLIENT_SECRET: ${{ secrets.YT_OAUTH_CLIENT_SECRET }}
+          YT_OAUTH_REFRESH_TOKEN: ${{ secrets.YT_OAUTH_REFRESH_TOKEN }}
         run: |
           ID="$(basename "${{ inputs.episode }}" .json)"
           python3 publisher/mayday_publish.py --episode-id "$ID" --video /tmp/ep/final.mp4 --manifest /tmp/ep/manifest.json \
             --release "episodes/releases/$ID.json" --mode "${{ inputs.mode }}" --delay-minutes "${{ inputs.delay_minutes || 110 }}" \
-            --networks "${{ inputs.networks || 'instagram,tiktok,youtube' }}" --output /tmp/ep/published.json
+            --networks "${{ inputs.networks || 'instagram,tiktok,youtube' }}" --youtube-via "${{ inputs.youtube_via || 'auto' }}" \
+            --output /tmp/ep/published.json
       - name: Guardar el resultado en la rama renders
         if: always()
         run: |

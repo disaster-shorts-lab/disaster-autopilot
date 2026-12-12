@@ -72,6 +72,7 @@ Responde a Luis en español. Proyecto: Shorts verticales en inglés sobre desast
 - **Límite de Buffer (1-12-2026): el plan gratuito publica como mucho 2 YouTube Shorts por canal en 24 h móviles** (límite de Buffer, no de YouTube;
   el canal está verificado). Antes de programar, contar los Shorts enviados a YouTube por Buffer en las 24 h anteriores a la hora de salida;
   si ya hay 2, YouTube fallará («daily posting limit»): mover la salida o que Luis lo suba a mano. Pasó con el Edmund Fitzgerald (3.º en 24 h).
+- **Respaldo directo (Luis, 12-12-2026: «subir los vídeos directamente cuando Buffer no los consiga subir»):** `mayday-publish` con `youtube_via=auto` (por defecto) intenta Buffer y, si falla, sube con la API de YouTube (`publisher/youtube_upload.py`, secretos `YT_OAUTH_CLIENT_ID/SECRET/REFRESH_TOKEN`; `direct` = solo API; test `test_publish_fallback.py`). Hasta pasar la auditoría de la API, YouTube deja esos vídeos en privado (el log lo avisa). Comprobar credenciales: `youtube-direct-check.yml` (solo lectura).
 
 ## Antes de escribir y antes de renderizar (26-11-2026)
 - **Aniversarios primero:** `python -m cutaway.engine.anniversary` — si un caso pending/drafted cumple años HOY o en los próximos 2 días (★),
