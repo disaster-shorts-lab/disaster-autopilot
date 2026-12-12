@@ -1,0 +1,12 @@
+{"ts": "2026-12-12T17:16:01", "event": "episode_valid", "episode": "2026-12-12-xmas-lights-blackout-01-en", "scenes": 8, "words": 99}
+{"ts": "2026-12-12T17:16:01", "event": "voice_models_available", "models": ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]}
+{"ts": "2026-12-12T17:16:11", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-12T17:16:12", "event": "voice_paced", "raw_s": 31.44, "tight_s": 31.0, "tempo": 1.065, "wps": 3.4}
+{"ts": "2026-12-12T17:16:17", "event": "subtitles_forced", "match": 1.0, "words": 99}
+{"ts": "2026-12-12T17:16:17", "event": "voice_acted", "duration_s": 33.63}
+{"ts": "2026-12-12T17:16:17", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-12T17:16:17", "event": "timeline", "method": "forced", "duration_s": 34.77, "cuts": [3.9, 8.6, 12.1, 16.2, 20.03, 22.73, 30.5]}
+{"ts": "2026-12-12T17:16:18", "event": "sfx_done"}
+{"ts": "2026-12-12T17:16:18", "event": "payoff", "at": [22.73]}
+{"ts": "2026-12-12T17:23:21", "event": "render_done", "seconds": 422.7}
+{"ts": "2026-12-12T17:23:58", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 75.8, "local_moving_pct": 75.6, "dead_pct": 24.2, "longest_dead_s": 0.1, "moving_area_pct": 19.6, "composition_change_s": 1.58, "hard_cuts": 5}, "duration_s": 34.77, "lufs": -14.1, "size_mb": 13.5}

@@ -1,0 +1,112 @@
+{
+  "episode_id": "2026-12-12-xmas-lights-blackout-01-en",
+  "title": "Earl's Christmas lights blacked out the whole town",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 1.0,
+  "duration_s": 34.77,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 3.9
+    },
+    {
+      "id": "s2",
+      "start_s": 3.9,
+      "seconds": 4.7
+    },
+    {
+      "id": "s3",
+      "start_s": 8.6,
+      "seconds": 3.5
+    },
+    {
+      "id": "s4",
+      "start_s": 12.1,
+      "seconds": 4.1
+    },
+    {
+      "id": "s5",
+      "start_s": 16.2,
+      "seconds": 3.83
+    },
+    {
+      "id": "s6",
+      "start_s": 20.03,
+      "seconds": 2.7
+    },
+    {
+      "id": "s7",
+      "start_s": 22.73,
+      "seconds": 7.77
+    },
+    {
+      "id": "s8",
+      "start_s": 30.5,
+      "seconds": 4.27
+    }
+  ],
+  "sources": [
+    {
+      "id": "cgd",
+      "title": "Center for Global Development — US Holiday Lights Use More Electricity Than El Salvador Does In a Year (2015)",
+      "url": "https://www.cgdev.org/blog/us-holiday-lights-use-more-electricity-el-salvador-does-year"
+    },
+    {
+      "id": "voa",
+      "title": "VOA — US Holiday Lights Use More Electricity Than Some Countries",
+      "url": "https://www.voanews.com/amp/mht-holiday-lights-use-more-electricity-than-some-countries/3116985.html"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "text": "Writing in a blog post, the Center for Global Development said seasonal decorative lights account for 6.6 billion kilowatt hours of electricity, that is more than the national electricity consumption of El Salvador, Ethiopia, Tanzania, Nepal or Cambodia.",
+      "source_ids": [
+        "voa"
+      ]
+    },
+    {
+      "id": "c2",
+      "text": "It’s also more than the national electricity consumption of many developing countries, such as El Salvador, Ethiopia, Tanzania, Nepal, or Cambodia.",
+      "source_ids": [
+        "cgd"
+      ]
+    }
+  ],
+  "metadata": {
+    "youtube_title": "My Christmas Lights Blacked Out the Whole Town",
+    "hashtags": [
+      "#Christmas",
+      "#ChristmasLights",
+      "#Funny"
+    ]
+  },
+  "synthetic_media": true,
+  "cover_s": 2.02,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 75.8,
+      "local_moving_pct": 75.6,
+      "dead_pct": 24.2,
+      "longest_dead_s": 0.1,
+      "moving_area_pct": 19.6,
+      "composition_change_s": 1.58,
+      "hard_cuts": 5
+    },
+    "duration_s": 34.77,
+    "lufs": -14.1,
+    "size_mb": 13.5
+  },
+  "audio_sync": {
+    "cuts": 7,
+    "on_beat_pct": 42.9,
+    "median_offset_ms": 100
+  }
+}
