@@ -40,3 +40,22 @@ def test_spliced_voice_has_no_clicks(tmp_path):
         y0 = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32)
     jump, base = np.abs(np.diff(y)).max(), np.abs(np.diff(y0)).max()            # salto máximo de la propia señal
     assert jump <= base * 1.2, f"chasquido en un empalme: salto {jump:.0f} > {base:.0f}"
+
+
+def test_humor_gaps_are_shortened_smoothly(tmp_path):
+    """Luis 12-12-2026 18:50: «lo que más me preocupa son los silencios después de los puntos… de las comas». Ningún hueco del humor
+    pasa de pauses.MAX, los huecos cortos se quedan como están y la unión no mete chasquidos."""
+    from cutaway.engine import pauses
+    sr = 24000
+    def tone(s):
+        t = np.arange(int(s * sr)) / sr
+        return 0.5 * np.sin(2 * np.pi * 180 * t) * np.minimum(1, np.minimum(t, s - t) / 0.02)
+    y = np.concatenate([tone(0.8), np.zeros(int(0.6 * sr)), tone(0.6), np.zeros(int(0.05 * sr)), tone(0.7), np.zeros(int(0.3 * sr)), tone(0.5)])
+    src, dst = tmp_path / "a.wav", tmp_path / "b.wav"
+    pauses.write(src, y.astype(np.float32), sr)
+    info = pauses.compress(src, dst)
+    assert pauses.longest_gap(dst) <= pauses.MAX + 0.02, info
+    z, _ = pauses.read(dst)
+    assert abs(len(y) / sr - len(z) / sr - info["removed_s"]) < 0.02
+    assert np.abs(np.diff(z)).max() <= np.abs(np.diff(y)).max() * 1.2 + 1e-3, "chasquido en una unión"
+    assert run.HUMOR_VOICE == "Achird"

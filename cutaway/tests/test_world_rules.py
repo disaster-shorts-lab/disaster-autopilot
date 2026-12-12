@@ -132,10 +132,9 @@ def test_push_renders_builds_one_commit_on_top_without_cloning(tmp_path, monkeyp
 
 def test_humor_voice_breathes_between_sentences():
     """Luis (11-12-2026): «la voz va demasiado seguida, no hay espacio entre frases». Desde el 12-12-2026 («hay cortes malos, no suena
-    natural») la respiración no se mete troceando la voz: se le pide a la propia voz y tighten la conserva (hasta 0,3 s)."""
+    natural») la voz no se trocea; desde las 18:50 («silencios después de los puntos y las comas») los huecos se acortan con pauses.py."""
     from cutaway.engine import run
-    assert "breath after every sentence" in run.HUMOR_STYLE and "almost no pauses" not in run.HUMOR_STYLE
-    assert run.HUMOR_KEEP_PAUSE >= 0.25
+    assert "through commas without stopping" in run.HUMOR_STYLE and "no dramatic pauses" in run.HUMOR_STYLE
 
 
 def test_humor_videos_do_not_reuse_sets_from_the_last_three():

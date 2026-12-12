@@ -53,7 +53,7 @@ def plan(ep: dict) -> list[tuple[int, float, float]]:
             prev_tok = tok
         n = len(words(s["narration"]))
         reveal = bool(s.get("reveal"))
-        pause = min(MAX_PAUSE, float(s.get("pause_before", 0.45 if reveal else 0.0)))
+        pause = min(MAX_PAUSE, float(s.get("pause_before", (0.3 if humor else 0.45) if reveal else 0.0)))   # humor: pausa de remate corta
         tempo = PACE.get(s.get("pace") or ("slow" if reveal else ""), 1.0)
         out.append((idx, pause, tempo))
         v = s.get("visual") or {}
