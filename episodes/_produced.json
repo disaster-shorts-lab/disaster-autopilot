@@ -688,8 +688,36 @@
    "case": "Earl dies waiting at the DMV and heaven is also a DMV; sets: DMV office (and years later), heaven with angel queue",
    "pillar": "comedy",
    "style": "infographic",
-   "status": "queued",
-   "note": "Producción automática 00:00 (13-12 Madrid)"
+   "status": "scheduled",
+   "note": "Producción automática 00:00. YouTube por la API directa (ya había 2 Shorts por Buffer en 24 h): privado con publicación programada a las 00:01",
+   "render_run": 49025255424,
+   "render": {
+    "qa": "passed",
+    "duration_s": 30.3,
+    "audio_sync_on_beat_pct": 85.7
+   },
+   "scheduled_at": "2026-12-13T00:01+01:00",
+   "published": {
+    "mode": "later",
+    "networks": [
+     "instagram",
+     "tiktok",
+     "youtube"
+    ],
+    "hashtag_set": "B",
+    "publish_run": 49026939422,
+    "buffer": {
+     "instagram": "6b1db93df30f22d706ebb426",
+     "tiktok": "6b1db93d669944ad5ff800fb"
+    },
+    "youtube": {
+     "via": "direct",
+     "url": "https://youtube.com/shorts/LBlOgDwbwTg",
+     "privacy": "private",
+     "publish_at": "2026-12-12T23:01:34Z"
+    }
+   },
+   "video": "https://github.com/disaster-shorts-lab/disaster-autopilot/blob/renders/cutaway_out/2026-12-12-dmv-heaven-01-en/final.mp4"
   }
  ],
  "series_pending": []
