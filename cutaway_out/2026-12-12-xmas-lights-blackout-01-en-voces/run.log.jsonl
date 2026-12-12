@@ -1,0 +1,20 @@
+{"ts": "2026-12-12T17:37:51", "event": "voice_models_available", "models": ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]}
+{"ts": "2026-12-12T17:38:01", "event": "voice_paced", "raw_s": 29.34, "tight_s": 29.34, "tempo": 0.919, "wps": 3.1}
+{"ts": "2026-12-12T17:38:02", "event": "voice_sample", "voice": "Puck", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-12T17:38:11", "event": "voice_paced", "raw_s": 28.98, "tight_s": 28.98, "tempo": 0.907, "wps": 3.1}
+{"ts": "2026-12-12T17:38:11", "event": "voice_sample", "voice": "Fenrir", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-12T17:38:21", "event": "voice_paced", "raw_s": 30.87, "tight_s": 30.87, "tempo": 0.967, "wps": 3.1}
+{"ts": "2026-12-12T17:38:22", "event": "voice_sample", "voice": "Sadachbia", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-12T17:38:30", "event": "voice_paced", "raw_s": 28.42, "tight_s": 28.42, "tempo": 0.9, "wps": 3.14}
+{"ts": "2026-12-12T17:38:31", "event": "voice_sample", "voice": "Achird", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-12T17:38:31", "event": "voice_interactions_failed", "model": "gemini-3.8-flash-tts", "error": "Error code: 429 - {'error': {'message': 'Rate limit exceeded for model gemini-3.8-flash-tts (limit: 3 requests per minute on Free Tier). Please retry in 28s or upgrade your tier at https://ai.dev/rate-limit.', 'code': 'too_many_requests'}}"}
+{"ts": "2026-12-12T17:38:40", "event": "voice_paced", "raw_s": 32.39, "tight_s": 32.3, "tempo": 1.011, "wps": 3.07}
+{"ts": "2026-12-12T17:38:41", "event": "voice_sample", "voice": "Zubenelgenubi", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-12T17:38:41", "event": "voice_interactions_failed", "model": "gemini-3.8-flash-tts", "error": "Error code: 429 - {'error': {'message': 'Rate limit exceeded for model gemini-3.8-flash-tts (limit: 3 requests per minute on Free Tier). Please retry in 18s or upgrade your tier at https://ai.dev/rate-limit.', 'code': 'too_many_requests'}}"}
+{"ts": "2026-12-12T17:38:41", "event": "voice_rate_limited", "model": "gemini-3.8-flash-tts", "wait_s": 15, "error": "interactions: Error code: 429 - {'error': {'message': 'Rate limit exceeded for model gemini-3.8-flash-tts (limit: 3 requests per minute on Free Tier). Please retry in 18s or upgrade your tier at https"}
+{"ts": "2026-12-12T17:38:56", "event": "voice_interactions_failed", "model": "gemini-3.8-flash-tts", "error": "Error code: 429 - {'error': {'message': 'Rate limit exceeded for model gemini-3.8-flash-tts (limit: 10 requests per day on Free Tier). Please retry in 14h21m3s or upgrade your tier at https://ai.dev/rate-limit.', 'code': 'too_many_requests'}}"}
+{"ts": "2026-12-12T17:38:57", "event": "voice_model_exhausted", "model": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-12T17:38:57", "event": "voice_error", "model": "gemini-3.8-flash-tts", "error": "interactions: Error code: 429 - {'error': {'message': 'Rate limit exceeded for model gemini-3.8-flash-tts (limit: 10 requests per day on Free Tier). Please retry in 14h21m3s or upgrade your tier at https://ai.dev/r | generateContent: HTTP Error 429: Too Many Requests"}
+{"ts": "2026-12-12T17:39:01", "event": "voice_interactions_failed", "model": "gemini-3.8-flash-lite-tts", "error": "Error code: 503 - {'error': {'message': 'gemini-3.8-flash-lite-tts is currently experiencing high demand, spikes in demand are usually temporary. Please try again later.', 'code': 'service_unavailable'}}"}
+{"ts": "2026-12-12T17:39:06", "event": "voice_paced", "raw_s": 33.92, "tight_s": 33.08, "tempo": 1.036, "wps": 3.1}
+{"ts": "2026-12-12T17:39:07", "event": "voice_sample", "voice": "Algenib", "engine": "gemini-3.8-flash-lite-tts"}
