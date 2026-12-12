@@ -1,0 +1,18 @@
+{
+  "episode_id": "2026-12-12-xmas-lights-blackout-01-en",
+  "mode": "now",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b1d9079bc9ba00e327f6199"
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b1d9084f30f22d706dfc53a"
+    }
+  },
+  "due_at": null,
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1797099638/mayday/episodes/2026-12-12-xmas-lights-blackout-01-en/71a83a531fccd68d2293.mp4"
+}
