@@ -7,6 +7,12 @@ import pytest
 
 from cutaway.engine import release_rules as rr
 from cutaway.engine.validate import _viral_rules, MAX_WORDS
+from cutaway.tests.refdata import mayday_only  # noqa: E402
+
+# conjuntos de hashtags del canal donde corre el motor (Mayday Atlas u otro canal con el motor común)
+_SETS = rr.hashtag_sets()
+HA, HB = " ".join(_SETS["A"]), " ".join(_SETS["B"])
+
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -50,8 +56,8 @@ def test_old_episodes_untouched():
 def rel(**kw):
     r = {"question": "Would you have turned back for the airport?", "hashtag_set": "B",
          "yt_hook": {"event": "Plane Lands on a River", "people": "155 People"},
-         "youtube": {"title": "155 People, One Plane Lands on a River #shorts", "text": "x #DisasterStory #Documentary"},
-         "instagram": {"text": "x #DisasterStory #Documentary #Sully"}, "tiktok": {"text": "x #DisasterStory #Documentary"}}
+         "youtube": {"title": "155 People, One Plane Lands on a River #shorts", "text": f"x {HB}"},
+         "instagram": {"text": f"x {HB} #Sully"}, "tiktok": {"text": f"x {HB}"}}
     r.update(kw)
     return r
 
@@ -66,7 +72,7 @@ def test_good_release_passes(prev_is_a):
 
 
 def test_title_must_name_event_and_people(prev_is_a):
-    r = rel(youtube={"title": "The Tiny Crack Nobody Saw #shorts", "text": "x #DisasterStory #Documentary"})
+    r = rel(youtube={"title": "The Tiny Crack Nobody Saw #shorts", "text": f"x {HB}"})
     e = rr.check("2026-12-05-test-case-01-en", r, ep())
     assert any("yt_hook.event" in x for x in e) and any("tiny" in x for x in e)
 
@@ -78,9 +84,9 @@ def test_question_must_match_spoken_ending(prev_is_a):
 
 def test_hashtag_sets_alternate_and_dont_mix(prev_is_a):
     assert any("toca el otro" in x for x in rr.check("2026-12-05-test-case-01-en", rel(hashtag_set="A",
-               youtube={"title": "155 People, One Plane Lands on a River #shorts", "text": "x #TrueStory #MaydayAtlas"},
-               instagram={"text": "#TrueStory #MaydayAtlas"}, tiktok={"text": "#TrueStory #MaydayAtlas"}), ep()))
-    mixed = rel(tiktok={"text": "x #DisasterStory #Documentary #TrueStory"})
+               youtube={"title": "155 People, One Plane Lands on a River #shorts", "text": f"x {HA}"},
+               instagram={"text": f"{HA}"}, tiktok={"text": f"{HA}"}), ep()))
+    mixed = rel(tiktok={"text": f"x {HB} {_SETS['A'][0]}"})
     assert any("otro conjunto" in x for x in rr.check("2026-12-05-test-case-01-en", mixed, ep()))
 
 
@@ -104,6 +110,7 @@ def test_channel_sets_distinct():
     assert set(s) == {"A", "B"} and not set(s["A"]) & set(s["B"])
 
 
+@mayday_only
 def test_previous_set_follows_production_order():
     """Dos casos del mismo día: la melaza (B) se produjo antes que los Andes, aunque «andes» va antes por orden alfabético."""
     from cutaway.engine.release_rules import previous_set

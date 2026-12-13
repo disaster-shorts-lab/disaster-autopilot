@@ -5,9 +5,10 @@ import pytest
 
 from cutaway.engine import timeline
 from cutaway.engine.validate import words
+from cutaway.tests.refdata import ref  # episodios de referencia (motor común)
 
 ROOT = Path(__file__).resolve().parents[2]
-EP = json.loads((ROOT / "episodes" / "2026-11-25-tham-luang-cave-01-en.json").read_text())
+EP = json.loads(ref("2026-11-25-tham-luang-cave-01-en.json").read_text())
 
 
 def _timed(ep, per=0.35):

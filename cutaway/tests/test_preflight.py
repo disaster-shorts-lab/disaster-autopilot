@@ -1,5 +1,6 @@
 """El render de Actions solo se lanza tras el chequeo previo local (norma de Luis, 2-12-2026)."""
 from pathlib import Path
+from cutaway.tests.refdata import render_workflow  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -35,7 +36,7 @@ def test_preflight_keeps_safety_margin():
 def test_render_workflow_pins_runner():
     """10-12-2026: ubuntu-latest pasó a 26.04 y el render murió instalando ffmpeg (Indianapolis). El render va fijado a 24.04."""
     from pathlib import Path
-    wf = (Path(__file__).resolve().parents[2] / ".github/workflows/cutaway-render.yml").read_text()
+    wf = render_workflow().read_text(encoding="utf-8")
     assert "runs-on: ubuntu-24.04" in wf and "runs-on: ubuntu-latest" not in wf
 
 

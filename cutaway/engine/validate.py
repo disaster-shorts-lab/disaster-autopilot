@@ -814,6 +814,24 @@ def _common(v: dict, where: str, errs: list[str]) -> None:
 FLAT_OBJECTS = {"fire_river", "rocket", "shark", "gull"}
 
 
+NARRATORS = {"earl"}   # personajes de humor construidos en Toon3D.tsx (motor común; cada canal elige el suyo en channel.json → humor.narrator)
+
+
+def _channel_humor_rules(ep: dict, errs: list[str], ch: dict | None = None) -> None:
+    """Motor común para 2 canales (Luis, 13-12-2026): el humor solo se produce con el personaje del CANAL (channel.json →
+    humor.narrator). Un canal sin personaje construido no puede renderizar humor (ORYNAX hasta que Luis elija el suyo)."""
+    if ep.get("format") != "humor":
+        return
+    if ch is None:
+        try:
+            ch = json.loads((Path(__file__).resolve().parents[2] / "channel.json").read_text(encoding="utf-8"))
+        except FileNotFoundError:
+            return
+    n = (ch.get("humor") or {}).get("narrator")
+    if n not in NARRATORS:
+        errs.append(f"channel.json: el canal {ch.get('brand')} no tiene personaje de humor construido (humor.narrator={n!r}; hay: {sorted(NARRATORS)})")
+
+
 def _toon_rules(ep: dict, errs: list[str]) -> None:
     """Escenarios 3D de dibujos (bg toon_*): todo el vídeo en 3D, sin mezclar fondos planos ni objetos 2D del decorado.
     Luis, 11-12-2026: «al principio la habitación está en 2D, la cuna está en 2D… deberían ser normas aplicadas»."""
@@ -878,6 +896,7 @@ def validate(ep: dict) -> list[str]:
     _humor_set_rules(ep, errs)
     _cam_rules(ep, errs)
     _toon_rules(ep, errs)
+    _channel_humor_rules(ep, errs)
     _humor_rules(ep, errs)
     for i, sc in enumerate(ep["scenes"]):   # voz que actúa (acting.py)
         if "pause_before" in sc and not (isinstance(sc["pause_before"], (int, float)) and 0 <= sc["pause_before"] <= 0.8):

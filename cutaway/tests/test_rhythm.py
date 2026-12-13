@@ -11,6 +11,7 @@ from pathlib import Path
 from cutaway.engine import shots, timeline
 from cutaway.engine.run import narration_text
 from cutaway.engine.validate import words
+from cutaway.tests.refdata import mayday_only  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / "cutaway" / "render" / "src"
@@ -36,6 +37,7 @@ def test_plan_cuts_on_every_beat():
         assert b in ats
 
 
+@mayday_only
 def test_every_3d_episode_gets_a_valid_shot_plan():
     eps = [p for p in (ROOT / "episodes").glob("*.json") if not p.name.startswith("_")]
     eps += [ROOT / "cutaway" / "tests" / "fixtures" / "inv_demo_mh370.json"]

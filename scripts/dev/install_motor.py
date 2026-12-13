@@ -1,0 +1,112 @@
+"""Instala o actualiza el MOTOR COMÚN en el repo de otro canal (ORYNAX: Astroman12454/YouTube-autopilot).
+
+Deja en <repo>/motor/ el motor exportado (export_motor.py) y en <repo>/.github/workflows/ sus flujos:
+  motor-render.yml  (render de un episodio, mismo proceso y controles que Mayday Atlas)
+  motor-publish.yml (publicar con el Buffer del canal; YouTube con respaldo directo si hay credenciales)
+  motor-sync.yml    (trae cada día la última versión del motor desde Mayday Atlas, pasa los tests y la integra)
+No toca nada fuera de motor/ ni los flujos propios del canal. channel.json y episodes/ del canal se crean solo si no existen.
+Uso: python scripts/dev/install_motor.py <ruta_repo_canal>
+"""
+from __future__ import annotations
+
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "scripts" / "dev"))
+from export_motor import export  # noqa: E402
+
+PATHS = ("cutaway/", "episodes/", "scripts/", "publisher/", "channel.json")
+
+
+def motorize(wf: str, name: str, group: str) -> str:
+    """Adapta un flujo de Mayday Atlas para que trabaje dentro de motor/."""
+    wf = re.sub(r"^name: .*$", f"name: {name}", wf, count=1, flags=re.M)
+    wf = wf.replace("group: cutaway-render", f"group: {group}").replace("group: mayday-publish", f"group: {group}")
+    wf = re.sub(r"(\n    runs-on: [^\n]+\n)", r"\1    defaults:\n      run:\n        working-directory: motor\n", wf, count=1)
+    wf = wf.replace("working-directory: cutaway/render", "working-directory: motor/cutaway/render")
+    for p in ("cutaway/requirements.txt", "cutaway/requirements-align.txt", "cutaway/render/package-lock.json"):
+        wf = wf.replace(f"\n            {p}", f"\n            motor/{p}").replace(f": {p}", f": motor/{p}").replace(f"'{p}'", f"'motor/{p}'")
+    wf = wf.replace("-- 'episodes/*.json'", "-- 'episodes/*.json' | sed 's#^motor/##'").replace("git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'episodes",
+                                                                                          "git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'motor/episodes")
+    wf = wf.replace('git config user.name "mayday-bot"', 'git config user.name "motor-bot"')
+    # pasos que cambian de rama (renders) trabajan en la raíz del repo, no en motor/
+    wf = re.sub(r"(- name: Guardar el resultado en la rama renders\n(\s+)if: always\(\)\n)", r"\1\2working-directory: ${{ github.workspace }}\n", wf)
+    return wf
+
+
+SYNC = """name: Motor - Actualizar desde Mayday Atlas
+
+# Trae la última versión del MOTOR COMÚN (render, voz, validador, QA, publicación) desde el repo de Mayday Atlas,
+# pasa los tests del motor con los episodios de ESTE canal y, si todo está verde, la integra en main.
+# Lo propio del canal (motor/channel.json, motor/episodes/) nunca se toca.
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: motor-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Motor de Mayday Atlas (repo público)
+        run: git clone --depth 1 https://github.com/disaster-shorts-lab/disaster-autopilot /tmp/motor-src
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: FFmpeg
+        run: |
+          sudo rm -f /var/lib/man-db/auto-update
+          sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends ffmpeg
+      - name: Exportar el motor a motor/
+        run: python /tmp/motor-src/scripts/dev/install_motor.py "$GITHUB_WORKSPACE"
+      - name: Dependencias
+        working-directory: motor
+        run: pip install -q -r cutaway/requirements.txt
+      - name: Tests del motor con los episodios de este canal
+        working-directory: motor
+        run: python -m pytest cutaway/tests -q
+      - name: Integrar en main
+        run: |
+          git add -A motor .github/workflows/motor-*.yml
+          git diff --cached --quiet && { echo "El motor ya estaba al día"; exit 0; }
+          git config user.name "motor-bot"; git config user.email "actions@users.noreply.github.com"
+          git commit -qm "Motor: actualizado a $(cat motor/MOTOR_VERSION)"
+          git push -q origin HEAD:main
+"""
+
+
+def install(repo: Path) -> None:
+    motor = repo / "motor"
+    motor.mkdir(parents=True, exist_ok=True)
+    export(motor)
+    (motor / "episodes" / "releases").mkdir(parents=True, exist_ok=True)
+    prod = motor / "episodes" / "_produced.json"
+    if not prod.exists():
+        prod.write_text(json.dumps({"episodes": []}, indent=1) + "\n")
+    wfd = repo / ".github" / "workflows"
+    wfd.mkdir(parents=True, exist_ok=True)
+    src = ROOT / ".github" / "workflows"
+    (wfd / "motor-render.yml").write_text(motorize((src / "cutaway-render.yml").read_text(), "Motor - Render episodes", "motor-render"))
+    (wfd / "motor-publish.yml").write_text(motorize((src / "mayday-publish.yml").read_text(), "Motor - Publicar episodio", "motor-publish"))
+    (wfd / "motor-sync.yml").write_text(SYNC)
+    if not (motor / "channel.json").exists():
+        print("AVISO: falta motor/channel.json (identidad del canal): créalo antes de producir")
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 2:
+        raise SystemExit(__doc__)
+    install(Path(sys.argv[1]).resolve())
+    print("motor instalado en", Path(sys.argv[1]).resolve() / "motor")

@@ -6,6 +6,7 @@ from pathlib import Path
 
 from cutaway.engine import locations as L
 from cutaway.engine import timeline
+from cutaway.tests.refdata import mayday_only  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / "cutaway" / "render" / "src"
@@ -50,6 +51,7 @@ def _plan(path):
     return timeline.build(ep, timeline.proportional(ws, len(ws) / 3.0), 30)
 
 
+@mayday_only
 def test_every_3d_episode_changes_background_enough():
     n = 0
     for p in sorted((ROOT / "episodes").glob("20*.json")):

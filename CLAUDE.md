@@ -17,6 +17,14 @@ Responde a Luis en español. Proyecto: Shorts verticales en inglés sobre desast
 - Este canal lo lleva **solo Claude** (sin ChatGPT): investigación, guiones con fuentes, storyboards, render, QA y publicación.
 - Luis solo aprueba gastos, da permisos y crea cuentas. Trabajo **paso a paso**: un paso cada vez, el siguiente solo cuando el anterior está hecho.
 
+## Motor común para 2 canales (Luis, 13-12-2026: «el objetivo es llevar 2 canales»)
+- El motor (cutaway/ + partes de video_engine/ y publisher/) vive AQUÍ y se instala en ORYNAX (Astroman12454/YouTube-autopilot) en `motor/`
+  con `python scripts/dev/install_motor.py <repo>`; ORYNAX lo actualiza solo cada día con `motor-sync.yml` (tests verdes → main).
+- Lo de cada canal NO es motor: `channel.json` (marca, cuentas, hashtags, `humor.narrator` y `humor.voice`) y `episodes/`.
+- Todo cambio del motor se hace aquí y debe servir a los dos canales: nada de marca ni de Earl escritos a mano; los tests que usan
+  episodios de Mayday van por `cutaway/tests/refdata.py` (`ref()`, `mayday_only`), y `export_motor.py` copia esos episodios de referencia.
+- ORYNAX: humor con personaje PROPIO (no Earl), pendiente de que Luis lo elija; hasta entonces `validate._channel_humor_rules` bloquea su humor.
+
 ## Elegir caso (norma de Luis, 27-11-2026)
 - Lo que más se vuelve viral: gancho muy fuerte, accidente muy trágico (más víctimas), explicación clara y sencilla de la causa, y caso conocido en EE. UU.
   Valorar estos cuatro criterios por encima de la rotación de pilares al elegir caso (la rotación decide solo entre casos parecidos).

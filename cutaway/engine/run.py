@@ -66,7 +66,7 @@ def synthesize(ep: dict, dest: Path, mode: str, log: RunLogger) -> tuple[Path, s
     cfg = copy.deepcopy(load_config())
     humor = ep.get("format") == "humor"
     cfg["voice"]["style_default"] = cfg["voice"]["style_by_language"]["en"] = ep.get("voice", {}).get("style") or (HUMOR_STYLE if humor else STYLE)
-    sb = {"language": "en-US", "narration": {"full_text": narration_text(ep), "voice": {"voice_name": ep.get("voice", {}).get("name") or HUMOR_VOICE} if humor else ({"voice_name": ep["voice"]["name"]} if ep.get("voice", {}).get("name") else {})}}
+    sb = {"language": "en-US", "narration": {"full_text": narration_text(ep), "voice": {"voice_name": ep.get("voice", {}).get("name") or channel().get("humor", {}).get("voice") or HUMOR_VOICE} if humor else ({"voice_name": ep["voice"]["name"]} if ep.get("voice", {}).get("name") else {})}}
     engine = {"auto": None, "gemini": None, "kokoro": "kokoro", "silence": "silence"}[mode]
     return voice.synthesize(sb, cfg, dest, allow_fallback=mode != "gemini", log=log, engine=engine)
 

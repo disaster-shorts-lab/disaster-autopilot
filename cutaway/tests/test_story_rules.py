@@ -4,8 +4,9 @@ import json
 from pathlib import Path
 
 from cutaway.engine.validate import validate
+from cutaway.tests.refdata import ref  # episodios de referencia (motor común)
 
-EP = Path(__file__).resolve().parents[2] / "episodes" / "2026-12-01-edmund-fitzgerald-01-en.json"
+EP = ref("2026-12-01-edmund-fitzgerald-01-en.json")
 
 
 def _base():

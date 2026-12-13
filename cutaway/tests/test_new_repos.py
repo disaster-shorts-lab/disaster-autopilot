@@ -9,6 +9,7 @@ import wave
 from pathlib import Path
 
 import pytest
+from cutaway.tests.refdata import mayday_only  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 RENDER = ROOT / "cutaway" / "render"
@@ -57,6 +58,7 @@ def test_rapier_physics_is_deterministic_and_lands_on_the_ground():
     assert r.returncode == 0, r.stdout + r.stderr
 
 
+@mayday_only
 def test_opuscar_shortlist_is_valid_and_never_uses_clawd():
     from cutaway.engine import opuscar
     slugs = [s["slug"] for s in opuscar.SHORTLIST]

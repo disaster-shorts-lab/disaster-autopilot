@@ -5,9 +5,11 @@ from pathlib import Path
 
 from cutaway.engine import timeline
 from cutaway.engine.validate import beat_word_indices, validate, words
+from cutaway.tests.refdata import ref  # episodios de referencia (motor común)
+from cutaway.tests.refdata import mayday_only  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
-EP = json.loads((ROOT / "episodes" / "2026-11-26-united-232-01-en.json").read_text())
+EP = json.loads(ref("2026-11-26-united-232-01-en.json").read_text())
 
 
 def test_example_episode_is_valid():
@@ -103,6 +105,7 @@ def test_cockpit_demo_hook_loop_and_emotes():
     assert any("emote" in e for e in validate(bad))
 
 
+@mayday_only
 def test_learn_groups_by_feature():
     from cutaway.engine import learn
     perf = {"videos": [{"id": "2026-11-26-united-232-01-en", "stats": {"youtube": {"avg_view_pct": 71.0}}}]}
@@ -110,6 +113,7 @@ def test_learn_groups_by_feature():
     assert rep["videos"] == 1 and rep["by"]["style"]["youtube.avg_view_pct"][0]["value"] == "infographic"
 
 
+@mayday_only
 def test_learn_never_mixes_units_or_young_videos():
     """5-12-2026: antes un vídeo sin retención puntuaba con la suma de visitas (744) y se promediaba con porcentajes."""
     from cutaway.engine import learn
@@ -160,7 +164,7 @@ def test_release_question_and_moods():
 def test_hook_header_fixed_on_top():
     """5-12-2026: gancho fijo arriba desde el fotograma 0 en el corte transversal (primer fotograma sin contexto, ~4 s vistos en TikTok)."""
     from cutaway.engine.validate import hook_header
-    ep = json.loads((ROOT / "episodes" / "2026-12-04-boston-molasses-flood-01-en.json").read_text())
+    ep = json.loads(ref("2026-12-04-boston-molasses-flood-01-en.json").read_text())
     assert validate(ep) == []                       # los episodios anteriores al 6-12 no lo necesitan
     new = copy.deepcopy(ep); new["episode_id"] = "2026-12-06" + ep["episode_id"][10:]
     assert any("hook.header obligatorio" in e for e in validate(new))
@@ -172,7 +176,7 @@ def test_hook_header_fixed_on_top():
     assert any("1–24" in e for e in validate(bad))
     bad = copy.deepcopy(new); bad["hook"]["header_hi"] = "WHO SURVIVED?"
     assert any("pregunta" in e for e in validate(bad))
-    inv = json.loads((ROOT / "episodes" / "2026-12-04-andes-flight-571-01-en.json").read_text())
+    inv = json.loads(ref("2026-12-04-andes-flight-571-01-en.json").read_text())
     inv["hook"]["header"] = "PLANE HITS THE ANDES"
     assert hook_header(inv) is None                 # el 3D ya lleva titular propio en cada beat
 
@@ -180,7 +184,7 @@ def test_hook_header_fixed_on_top():
 def test_variety_never_three_in_a_row(monkeypatch):
     """Luis, 5-12-2026: nunca 3 vídeos seguidos del mismo pilar ni del mismo estilo; cada vídeo dice qué prueba."""
     from cutaway.engine import validate as V
-    ep = json.loads((ROOT / "episodes" / "2026-12-04-boston-molasses-flood-01-en.json").read_text())
+    ep = json.loads(ref("2026-12-04-boston-molasses-flood-01-en.json").read_text())
     ep["episode_id"] = "2026-12-06-test-case-01-en"; ep["hook"]["header"] = "A WAVE OF MOLASSES"
     ep["experiment"] = "corte transversal con titular fijo"
     monkeypatch.setattr(V, "previous_videos", lambda eid, n=2: [{"id": "a", "style": "cutaway", "pillar": "land"}, {"id": "b", "style": "cutaway", "pillar": "land"}])

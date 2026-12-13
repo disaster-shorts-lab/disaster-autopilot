@@ -12,5 +12,8 @@ python3 -m cutaway.engine.shotsheet "$ep" --check || { echo "Revisa la hoja de p
 REMOTION_BROWSER_EXECUTABLE="${REMOTION_BROWSER_EXECUTABLE:-/usr/bin/google-chrome}" python3 -m cutaway.engine.preflight "$ep" || { echo "Preflight NO superado: no se lanza el render"; exit 1; }
 git diff --quiet && git diff --cached --quiet || { echo "Hay cambios sin commit: súbelos antes de renderizar"; exit 1; }
 [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main 2>/dev/null || echo x)" ] || git push -q origin HEAD:main
-gh api -X POST repos/disaster-shorts-lab/disaster-autopilot/actions/workflows/cutaway-render.yml/dispatches -f ref=main -f "inputs[episode]=$ep"
-sleep 5; gh run list -R disaster-shorts-lab/disaster-autopilot -w cutaway-render.yml -L 1 --json databaseId,status
+# Repo y flujo según el canal: Mayday Atlas (cutaway-render.yml) u otro canal con el motor común en motor/ (motor-render.yml)
+REPO=$(git remote get-url origin | sed -E 's#(https://|git@)github.com[:/]##; s#\.git$##; s#^.*/git/##')
+WF=cutaway-render.yml; [ -f MOTOR_VERSION ] && WF=motor-render.yml
+gh api -X POST "repos/$REPO/actions/workflows/$WF/dispatches" -f ref=main -f "inputs[episode]=$ep"
+sleep 5; gh run list -R "$REPO" -w "$WF" -L 1 --json databaseId,status

@@ -5,10 +5,11 @@ from pathlib import Path
 import pytest
 
 from cutaway.engine.validate import validate
+from cutaway.tests.refdata import ref  # episodios de referencia (motor común)
 
 ROOT = Path(__file__).resolve().parents[2]
 EPISODES = sorted(p for p in (ROOT / "episodes").glob("*.json") if not p.name.startswith("_"))
-BASE = json.loads((ROOT / "episodes" / "2026-11-25-tham-luang-cave-01-en.json").read_text())
+BASE = json.loads(ref("2026-11-25-tham-luang-cave-01-en.json").read_text())
 
 
 @pytest.mark.parametrize("path", EPISODES, ids=lambda p: p.stem)
@@ -63,6 +64,6 @@ def test_ink_look_banned_for_new_episodes():
     import json
     from pathlib import Path
     from cutaway.engine.validate import validate
-    ep = json.loads((Path(__file__).resolve().parents[2] / "episodes" / "2026-12-03-juliane-koepcke-01-en.json").read_text())
+    ep = json.loads(ref("2026-12-03-juliane-koepcke-01-en.json").read_text())
     ep["look"] = "ink"
     assert any("ink" in e for e in validate(ep))

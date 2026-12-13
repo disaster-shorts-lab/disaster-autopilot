@@ -7,8 +7,9 @@ from pathlib import Path
 import numpy as np
 
 from cutaway.engine import acting, run
+from cutaway.tests.refdata import ref  # episodios de referencia (motor común)
 
-EP = Path("episodes/2026-12-12-xmas-lights-blackout-01-en.json")
+EP = ref("2026-12-12-xmas-lights-blackout-01-en.json")
 
 
 def test_humor_voice_keeps_natural_pauses_and_no_scene_tempo():

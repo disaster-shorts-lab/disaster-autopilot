@@ -1,9 +1,11 @@
 import json
 from pathlib import Path
+from cutaway.tests.refdata import mayday_only  # noqa: E402
 
 PILLARS = {"air", "sea", "land", "survival", "coldwar"}
 
 
+@mayday_only
 def test_backlog_is_consistent():
     d = json.loads(Path("episodes/_backlog.json").read_text())
     names = [c["case"] for c in d["cases"]]
