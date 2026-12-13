@@ -242,12 +242,14 @@ const CAMS: Record<string, CamDef> = {
   toon_heaven: { pos: [0, 3.2, 11], look: [0, 3.0, -8], fov: 44, stand: 1.1 },
   toon_cabin: { pos: [0, 1.85, 8.5], look: [0, 1.25, -6], fov: 46, stand: 0.7, orbit: 0.5 },
   toon_baggage: { pos: [0, 2.4, 8.5], look: [0, 1.4, -6], fov: 46, stand: 0.8, orbit: 0.9 },
+  toon_hoa: { pos: [0, 3.0, 11], look: [0, 2.4, -4], fov: 44, stand: 1.1 },
+  toon_clubhouse: { pos: [0, 2.4, 8.5], look: [0, 1.5, -6], fov: 46, stand: 0.6, orbit: 0.9 },
 };
 /** Dirección del sol de cada escenario (la misma que su k.light): el personaje 2D se sombrea y proyecta sombra igual que el 3D. */
 const SUN: Record<string, [number, number, number]> = {
   toon_suburb: [6, 10, 6], toon_river: [-6, 9, 5], toon_nursery: [3, 9, 7], toon_corn: [-5, 10, 6], toon_airport: [6, 10, 6],
   toon_driveway: [6, 10, 6], toon_locked: [6, 10, 6], toon_cornroad: [-5, 10, 6],
-  toon_whitehouse: [6, 10, 6], toon_launch: [-6, 8, 6], toon_liftoff: [-6, 8, 6], toon_living: [4, 9, 6], toon_highway: [6, 10, 6], toon_forest: [4, 10, 4], toon_coffee: [3, 9, 7], toon_garage: [4, 9, 6], toon_trailer: [6, 10, 6], toon_mall: [6, 10, 6], toon_oval: [3, 9, 7], toon_kitchen: [4, 9, 6], toon_gas: [6, 10, 6], toon_bowling: [3, 9, 6], toon_laundro: [4, 9, 6], toon_rodeo: [-6, 12, 4], toon_xmasyard: [5, 10, 7], toon_hardware: [3, 9, 6], toon_substation: [-5, 10, 6], toon_checkout: [3, 9, 6], toon_lot: [6, 10, 6], toon_dmv: [3, 9, 6], toon_heaven: [5, 10, 7], toon_cabin: [2, 9, 8], toon_baggage: [3, 9, 6],
+  toon_whitehouse: [6, 10, 6], toon_launch: [-6, 8, 6], toon_liftoff: [-6, 8, 6], toon_living: [4, 9, 6], toon_highway: [6, 10, 6], toon_forest: [4, 10, 4], toon_coffee: [3, 9, 7], toon_garage: [4, 9, 6], toon_trailer: [6, 10, 6], toon_mall: [6, 10, 6], toon_oval: [3, 9, 7], toon_kitchen: [4, 9, 6], toon_gas: [6, 10, 6], toon_bowling: [3, 9, 6], toon_laundro: [4, 9, 6], toon_rodeo: [-6, 12, 4], toon_xmasyard: [5, 10, 7], toon_hardware: [3, 9, 6], toon_substation: [-5, 10, 6], toon_checkout: [3, 9, 6], toon_lot: [6, 10, 6], toon_dmv: [3, 9, 6], toon_heaven: [5, 10, 7], toon_cabin: [2, 9, 8], toon_baggage: [3, 9, 6], toon_hoa: [6, 10, 6], toon_clubhouse: [3, 9, 6],
 };
 export const sunOf = (name: string) => SUN[toonBase(name)] ?? SUN.toon_suburb;
 export const PERSON_M = 1.8, MAX_PERSON_FRAC = 0.25;   // = world_rules.py: persona de 1,8 m y nunca más de 1/4 del alto de pantalla
@@ -331,6 +333,7 @@ const ROOMS: Record<string, RoomDef> = {
   toon_dmv: { hx: 6.5, z0: -12.2, z1: 9.4, ceil: 4.4, side: 0xd6d8c0, ceilC: 0xeeeee4 },
   toon_cabin: { hx: 1.9, z0: -14.2, z1: 9.4, ceil: 2.45, side: 0xeef0f2, ceilC: 0xf6f6f4, plane: true },
   toon_baggage: { hx: 6.5, z0: -12.2, z1: 9.4, ceil: 4.6, side: 0xdfe4ea, ceilC: 0xf2f4f6 },
+  toon_clubhouse: { hx: 6.5, z0: -12.2, z1: 9.4, ceil: 4.4, side: 0xe6dcc4, ceilC: 0xf4eee2 },
 };
 function skyDome(k: Kit, top = "#5aa8e8", bot = "#dff1ff") {
   const cv = document.createElement("canvas"); cv.width = 4; cv.height = 64; const c = cv.getContext("2d")!;
@@ -397,7 +400,7 @@ function completeRoom(k: Kit, r: RoomDef) {
   const ck = k.group(r.plane ? 1.0 : 1.5, Math.min(2.6, r.ceil - 0.55), r.z1 - 0.16); ck.rotation.y = Math.PI; k.cyl(0.25, 0.25, 0.05, 0xffffff, 0, 0, 0, ck, 20).rotation.x = Math.PI / 2; k.box(0.02, 0.16, 0.01, 0x1d1d22, 0, 0.06, -0.03, 0.005, ck);
   yard(k, r.z0 - 0.2); skyDome(k);
 }
-const INDOOR = new Set(["toon_nursery", "toon_living", "toon_coffee", "toon_garage", "toon_oval", "toon_kitchen", "toon_bowling", "toon_laundro", "toon_hardware", "toon_checkout", "toon_dmv", "toon_cabin", "toon_baggage"]);
+const INDOOR = new Set(["toon_nursery", "toon_living", "toon_coffee", "toon_garage", "toon_oval", "toon_kitchen", "toon_bowling", "toon_laundro", "toon_hardware", "toon_checkout", "toon_dmv", "toon_cabin", "toon_baggage", "toon_clubhouse"]);
 const NO_HILLS = new Set(["toon_launch", "toon_liftoff"]);
 
 /** Colinas lejanas en dos capas (el horizonte deja de ser una raya verde contra el cielo). */
@@ -2029,6 +2032,126 @@ function baggage(): Built {
   return camera(k, "toon_baggage");
 }
 
+// ------------------------------------------------------------------ vídeo de la HOA (13-12-2026, 21:30): la HOA multa el césped de Earl hasta asfaltarlo y cobrarle por aparcar en él
+let HOA: "" | "spy" | "paved" | "fines" = "";
+const withHoa = (fn: () => Built, mode: typeof HOA) => () => { HOA = mode; try { return fn(); } finally { HOA = ""; } };
+/** Gnomo de jardín (40 cm): botas, cuerpo azul, barba blanca, nariz y gorro rojo. cam: lleva una cámara de vigilancia con piloto rojo que parpadea. */
+function gnome(k: Kit, x: number, z: number, ry: number, cam: boolean) {
+  const g = k.solid(k.group(x, 0, z), "gnome"); g.rotation.y = ry;
+  k.box(0.2, 0.05, 0.14, 0x5a3a24, 0, 0.025, 0.01, 0.02, g); k.cyl(0.09, 0.11, 0.18, 0x2a6ad6, 0, 0.14, 0, g, 14);
+  k.ball(0.075, 0xf0c8a0, 0, 0.28, 0, g); k.ball(0.07, 0xffffff, 0, 0.23, 0.04, g).scale.set(1, 1.3, 0.8); k.ball(0.025, 0xe08a7a, 0, 0.28, 0.075, g);
+  k.mesh(new THREE.ConeGeometry(0.08, 0.2, 14), 0xd6262e, 0, 0.42, 0, 0.02, g);
+  if (cam) {
+    const c = k.group(0.0, 0.2, 0.11, g); k.box(0.12, 0.08, 0.1, 0x1d1d22, 0, 0, 0, 0.01, c); k.cyl(0.03, 0.03, 0.05, 0x3a3e46, 0, 0, 0.07, c, 12).rotation.x = Math.PI / 2;
+    const led = k.ball(0.015, 0xff2a2a, 0.04, 0.035, 0.05, c); k.ups.push((t) => { led.visible = Math.sin(t * 6) > 0; });
+    const tag = label(k, ["HOA"], 0.1, 0.04, "#ffd23a", "#1d1d22", 0, 0, 0); tag.removeFromParent(); tag.position.set(0, 0.14, 0.105); g.add(tag);
+    k.focus = c;
+  }
+  return g;
+}
+/** Buzón: poste y caja. loud: rojo con llamas y aleta de tiburón («demasiada personalidad»); si no, beige reglamentario. */
+function mailbox(k: Kit, x: number, z: number, loud: boolean) {
+  const post = k.solid(k.group(x, 0, z), "mailbox"); k.cyl(0.05, 0.05, 1.0, loud ? 0x1d1d22 : 0xd8ccb0, 0, 0.5, 0, post);
+  k.box(0.32, 0.34, 0.55, loud ? 0xd6262e : 0xd8ccb0, 0, 1.12, 0, 0.14, post);
+  if (loud) { [-1, 1].forEach((s) => { const f = label(k, ["▲▲▲▲"], 0.5, 0.18, "#d6262e", "#ffb02a", 0, 0, 0); f.removeFromParent(); f.position.set(s * 0.165, 1.08, 0); f.rotation.y = s * Math.PI / 2; post.add(f); });
+    k.mesh(new THREE.ConeGeometry(0.1, 0.22, 4), 0x2a6ad6, 0, 1.38, -0.05, 0.01, post); k.box(0.03, 0.18, 0.06, 0xffd23a, 0.18, 1.2, 0.15, 0.01, post); }
+  return post;
+}
+/** Soplador de hojas en manos de un vecino de la cuadrilla del amanecer (chaleco naranja, casco), con chorro de hojas que vuelan. */
+function blowerGuy(k: Kit, x: number, z: number, ry: number, i: number) {
+  const p = extra(k, x, z, 0xff8a1a, 0x3a4a6a, i, false, ry);
+  const bl = k.group(0.32, 0.95, 0.15, p); k.box(0.16, 0.22, 0.3, 0xffd23a, 0, 0, 0, 0.04, bl); k.cyl(0.04, 0.05, 0.7, 0xff8a1a, 0, -0.18, 0.4, bl, 10).rotation.x = 1.1;
+  const leaves = k.group(0, 0, 0, p); leaves.userData.air = true;
+  for (let j = 0; j < 6; j++) { const lf = k.box(0.08, 0.01, 0.06, [0xd88a2a, 0xc8562a, 0xe8b83a][j % 3], 0, 0.3, 0, 0.004, leaves);
+    k.ups.push((t) => { const u = ((t * 0.9 + j / 6) % 1); lf.position.set(0.5 + 0.2 * Math.sin(j), 0.15 + 0.6 * u, 0.9 + 1.4 * u); lf.rotation.set(t * 4 + j, t * 3, 0); }); }
+  return p;
+}
+/** El jardín de Earl en un cul-de-sac de una urbanización con HOA: su casa, césped, buzón con llamas, gnomo, cartel de la HOA con la regla 47,
+ *  vecino grabando con el móvil, casas de los vecinos y aspersores. «spy»: amanecer, gnomo con cámara de la HOA y cuadrilla de sopladores.
+ *  «paved»: el césped es un aparcamiento de hormigón con plazas pintadas, parquímetro, coches de los vecinos aparcados, buzón beige y un
+ *  cuadrado de césped de alquiler («GRASS $5/HR»). */
+function hoa(): Built {
+  const spy = HOA === "spy", paved = HOA === "paved";
+  const k = new Kit(); if (spy) k.light(0xffb88a, 0xc8b0d8, 0x6a6a5a, -6, 4, 6, 1.7); else k.light(); k.ground(0x7cc95a);
+  const HZ = -7, S = 2.2;
+  k.house(0, HZ, 0xf2e8d0, 0x3a5a7a, 0, S, true);
+  flat(k, 0xc8c4bc, 1.2, 3.6, 0, 0.012, -2.4);   // camino de la entrada
+  flat(k, 0xb8b4ac, 3.4, 10, -5.2, 0.011, -2.0);  // entrada del coche
+  // casas de los vecinos alrededor de la rotonda
+  [[-12, -10, 0.45, 0xe8d8f0, 0x5a3a6a], [12, -10, -0.45, 0xd8ecd8, 0x6a3a2a], [-15, 1.5, 1.2, 0xf6e0c8, 0x3a4a6a], [15, 1.5, -1.2, 0xd0e2f4, 0x8a3a2a]].forEach(([x, z, ry, w, r]) => k.house(x, z, w, r, ry, 2.0));
+  // cartel de la HOA en el césped (regla 47)
+  const sg = k.solid(k.group(-3.6, 0, -1.6), "sign"); sg.rotation.y = 0.35; [-0.5, 0.5].forEach((px) => k.box(0.06, 1.1, 0.06, 0xffffff, px, 0.55, 0, 0.01, sg));
+  k.box(1.3, 0.7, 0.05, 0x2a5a3a, 0, 1.25, 0, 0.02, sg);
+  const st = label(k, ["PINE MEADOWS HOA", "RULE 47: GRASS", "MAX 3 INCHES"], 1.2, 0.6, "#2a5a3a", "#ffffff", 0, 0, 0); st.removeFromParent(); st.position.set(0, 1.25, 0.03); sg.add(st);
+  if (paved) {
+    flat(k, 0xb8b8b4, 16, 7.4, 0, 0.009, -0.6);   // hormigón donde estaba el césped (se anda por él: no es calzada)
+    for (let x = -6.6; x <= 6.6; x += 2.6) flat(k, 0xf4f4f0, 0.1, 4.6, x, 0.013, -1.2);
+    // un cuadrado de césped de alquiler con su cartelito
+    flat(k, 0x5cbf5a, 1.4, 1.4, 3.9, 0.016, -2.0);
+    const gp = k.solid(k.group(4.5, 0, -2.75), "sign"); k.box(0.05, 0.7, 0.05, 0x8a8e96, 0, 0.35, 0, 0.01, gp); k.box(0.7, 0.36, 0.04, 0xffffff, 0, 0.82, 0, 0.01, gp);
+    const gl = label(k, ["GRASS", "$5 / HOUR"], 0.64, 0.32, "#ffffff", "#2a8a4a", 0, 0, 0); gl.removeFromParent(); gl.position.set(0, 0.82, 0.025); gp.add(gl);
+    // parquímetro (plano de detalle)
+    const pm = k.solid(k.group(2.3, 0, -0.9), "meter"); k.cyl(0.05, 0.06, 1.15, 0x5a5e66, 0, 0.575, 0, pm, 10); k.box(0.3, 0.42, 0.2, 0x2a6ad6, 0, 1.36, 0, 0.06, pm);
+    const ms = label(k, ["PAY TO PARK", "ON YOUR", "OWN LAWN", "$5/HR"], 0.24, 0.3, "#0a0a12", "#3aff7a", 0, 0, 0, 0, true); ms.removeFromParent(); ms.position.set(0, 1.4, 0.105); pm.add(ms); k.focus = ms;
+    k.car(0xffd23a, -6.6, -0.9, Math.PI / 2); k.car(0x8a8e96, 6.6, -1.2, Math.PI / 2, true);
+    mailbox(k, 3.4, 0.1, false);
+    const bz = k.solid(k.group(-2.6, 0, -2.6), "barrier"); [0, 1].forEach((i) => { k.box(0.5, 0.75, 0.25, [0xff8a1a, 0xffffff][i], i * 0.55, 0.375, 0, 0.04, bz); });   // barreras de obra
+  } else {
+    mailbox(k, 3.0, -0.4, true);
+    gnome(k, 1.6, -1.6, -0.5, spy);
+    // aspersor girando y matas
+    const sp = k.group(-1.6, 0, -3.0); k.cyl(0.04, 0.05, 0.12, 0x2a8a4a, 0, 0.06, 0, sp, 10);
+    const jet = k.group(0, 0.12, 0, sp); jet.userData.air = true; for (let j = 0; j < 5; j++) k.ball(0.03, 0x9fd8ff, 0.2 + j * 0.15, 0.06 + 0.12 * Math.sin((j / 5) * Math.PI), 0, jet);
+    k.ups.push((t) => { jet.rotation.y = t * 2.5; });
+    [[-8.2, -4.6], [6.4, -4.2]].forEach(([x, z], i) => k.bush(x, z, 1.1, 0x3f9a44, i));
+    k.pine(8.0, -3.6, 1.5, 0x2e7a4a, 1);
+    if (spy) { blowerGuy(k, -8.2, -2.0, 0.6, 1); blowerGuy(k, 5.4, -2.6, -0.6, 2); blowerGuy(k, 9.2, -1.6, -0.4, 3); }
+    else { const n = extra(k, 6.2, -1.4, 0x2a6ad6, 0x3a4a6a, 2, false, -0.8); const ph = k.group(-0.25, 1.35, 0.25, n); k.box(0.08, 0.15, 0.02, 0x1d1d22, 0, 0, 0, 0.004, ph); }   // vecino grabando
+  }
+  // coche de Earl en la entrada (en «paved» se lo ha llevado la grúa)
+  if (!paved) k.car(0xd6262e, -5.2, -4.6, Math.PI / 2, true);
+  [[-8, 3.5], [8, 3.5]].forEach(([x, z]) => streetLamp(k, x, z, spy));
+  return camera(k, "toon_hoa");
+}
+/** Casa club de la HOA: mostrador de multas con ventanilla «FINES», empleada, pilas de cartas de infracción, mesa de la junta con tres
+ *  miembros, tablón con el reglamento (900 páginas) y pantalla de multas. «fines»: cartas apiladas hasta el techo y la pantalla con la multa 4. */
+function clubhouse(): Built {
+  const fines = HOA === "fines";
+  const k = new Kit(); k.light(0xfff6e0, 0xeae4d8, 0x8a8070, 3, 9, 6, 1.6);
+  flat(k, 0xffffff, 40, 40, 0, 0, -4).material = tiles("planks", "#c89a6a", "#b48858", 14);
+  k.box(14, 10, 0.3, 0xe6dcc4, 0, 5, -12.2, 0.05);
+  label(k, ["PINE MEADOWS HOA · CLUBHOUSE"], 6.0, 0.55, "#2a5a3a", "#ffffff", 0, 3.75, -12.03);
+  const bd = k.group(-4.4, 2.2, -12.03); k.box(2.2, 1.5, 0.06, 0xb08a5a, 0, 0, 0, 0.02, bd);
+  const rb = label(k, ["RULEBOOK", "PAGE 1 OF 900", "RULE 47: GRASS", "RULE 48: JOY"], 2.0, 1.3, "#fff8e8", "#1d1d22", 0, 0, 0); rb.removeFromParent(); rb.position.set(0, 0, 0.04); bd.add(rb);
+  // mostrador de multas
+  const ct = k.solid(k.group(0, 0, -8.6), "counter"); k.box(7, 1.1, 0.8, 0x5a7a5a, 0, 0.55, 0, 0.04, ct); k.box(7.2, 0.06, 0.9, 0xe8e2d0, 0, 1.13, 0, 0.01, ct);
+  const gl = k.box(3.0, 1.1, 0.04, 0xcfe9ff, 0, 1.75, 0.1, 0.01, ct); gl.material = new THREE.MeshBasicMaterial({ color: 0xcfe9ff, transparent: true, opacity: 0.35 });
+  [-1.55, 1.55].forEach((x) => k.box(0.08, 1.2, 0.1, 0x6a6e76, x, 1.75, 0.1, 0.01, ct));
+  const fl = label(k, ["FINES"], 1.4, 0.4, "#d6262e", "#ffffff", 0, 0, 0); fl.removeFromParent(); fl.position.set(0, 2.55, 0.1); ct.add(fl);
+  const notice = label(k, ["VIOLATION", fines ? "FINE #4" : "FINE #1", fines ? "MAILBOX HAS" : "GRASS 1/8 IN", fines ? "TOO MUCH PERSONALITY" : "TOO TALL"], 0.62, 0.8, "#ffffff", "#d6262e", 0, 0, 0);
+  notice.removeFromParent(); notice.position.set(1.0, 1.58, 0.3); ct.add(notice); k.focus = notice;   // carta de multa de pie en su atril, de cara a la sala
+  k.box(0.66, 0.84, 0.03, 0x8a5a32, 1.0, 1.58, 0.28, 0.01, ct); k.box(0.3, 0.04, 0.12, 0x8a5a32, 1.0, 1.16, 0.28, 0.01, ct);
+  for (let i = 0; i < 10; i++) k.box(0.3, 0.02, 0.22, 0xffffff, -2.6 + (i % 5) * 0.4, 1.17 + Math.floor(i / 5) * 0.02, 0.1, 0.002, ct);
+  waiter(k, 0, -9.6, 0x7a3ad6, 2, false);   // Karen, presidenta de la HOA, en la ventanilla
+  // mesa de la junta con tres miembros de pie detrás
+  const tb = k.solid(k.group(4.2, 0, -5.4), "table"); tb.rotation.y = -0.4; k.box(2.6, 0.06, 1.0, 0x8a5a32, 0, 0.78, 0, 0.02, tb);
+  [[-1.2, -0.42], [1.2, -0.42], [-1.2, 0.42], [1.2, 0.42]].forEach(([x, z]) => k.box(0.06, 0.78, 0.06, 0x5a3a24, x, 0.39, z, 0.01, tb));
+  const gv = k.group(0.6, 0.81, 0.1, tb); k.cyl(0.04, 0.04, 0.2, 0x5a3a24, 0, 0.04, 0, gv, 10).rotation.z = Math.PI / 2; k.cyl(0.01, 0.01, 0.22, 0x5a3a24, 0.0, 0.05, 0.12, gv, 6).rotation.x = Math.PI / 2;   // mazo
+  [[3.0, -7.3], [4.3, -7.6], [5.6, -7.0]].forEach(([x, z], i) => waiter(k, x, z, [0x2a5a3a, 0x3a4a6a, 0x8a3a2a][i], 3 + i, false, false, -0.4));
+  // pilas de cartas de infracción
+  const stacks: [number, number, number][] = fines ? [[-5.6, -10.6, 2.6], [-4.6, -10.4, 1.8], [5.4, -10.6, 2.9], [4.3, -10.2, 2.2], [-5.4, -6.2, 2.0], [-5.8, -3.2, 1.4], [5.6, -2.8, 1.6], [-2.8, -10.6, 1.2]] : [[-5.6, -10.6, 0.8], [5.4, -10.6, 0.6]];
+  stacks.forEach(([x, z, h], i) => { const p = k.solid(k.group(x, 0, z), "papers"); p.rotation.y = 0.2 * rnd(i);
+    for (let y = 0; y < h; y += 0.3) k.box(0.42, 0.3, 0.32, y % 0.6 < 0.3 ? 0xffffff : 0xf2ecd8, 0.03 * Math.sin(i + y * 7), y + 0.15, 0.02 * Math.cos(i + y * 5), 0.03, p);
+    if (h > 1.0) { const v = label(k, ["VIOLATION"], 0.38, 0.1, "#ffffff", "#d6262e", 0, 0, 0); v.removeFromParent(); v.position.set(0, 0.8, 0.17); p.add(v); } });
+  if (fines) {   // pantalla de multas colgada
+    const sc = k.group(-2.6, 3.0, -6.2); sc.rotation.y = 0.25; sc.userData.air = true; k.box(2.6, 1.4, 0.14, 0x1d1d22, 0, 0, 0, 0.03, sc);
+    [-1.0, 1.0].forEach((x) => k.box(0.03, 0.4, 0.03, 0x8a8e96, x, 0.9, 0, 0.005, sc));
+    const s = label(k, ["EARL'S FINES", "#1 GRASS  $50", "#2 GRASS  $100", "#3 GRASS  $200", "#4 MAILBOX $400"], 2.4, 1.24, "#0a0a12", "#ff4a4a", 0, 0, 0, 0, true); s.removeFromParent(); s.position.z = 0.08; sc.add(s);
+  }
+  const pl = k.solid(k.group(-5.6, 0, -8.4), "plant"); k.cyl(0.25, 0.2, 0.45, 0xb05a3a, 0, 0.22, 0, pl, 12); k.ball(0.45, 0x3f9a44, 0, 0.85, 0, pl);
+  return camera(k, "toon_clubhouse");
+}
+
 const SETS: Record<string, () => Built> = { toon_suburb: () => suburb(), toon_driveway: () => suburb("driveway"), toon_locked: () => suburb("locked"), toon_cornroad: () => corn(true), toon_river: river, toon_nursery: nursery, toon_corn: () => corn(), toon_airport: airport,
   toon_whitehouse: whitehouse, toon_launch: () => launch(false), toon_liftoff: () => launch(true), toon_living: living, toon_highway: highway, toon_forest: forest, toon_coffee: coffee,
   toon_suburb_tip: withTip(() => suburb("driveway"), "roll"), toon_living_tip: withTip(living), toon_airport_tip: withTip(airport), toon_whitehouse_tip: withTip(whitehouse), toon_liftoff_tip: withTip(() => launch(true)),
@@ -2045,7 +2168,8 @@ const SETS: Record<string, () => Built> = { toon_suburb: () => suburb(), toon_dr
   toon_checkout: withShop(checkout, ""), toon_checkout_unexpected: withShop(checkout, "unexpected"), toon_checkout_alarm: withShop(checkout, "alarm"),
   toon_lot: withShop(lot, ""), toon_lot_swat: withShop(lot, "swat"),
   toon_dmv: withDmv(dmv, ""), toon_dmv_wait: withDmv(dmv, "wait"), toon_heaven: heaven,
-  toon_cabin: withArm(cabin, ""), toon_cabin_war: withArm(cabin, "war"), toon_baggage: withArm(baggage, ""), toon_baggage_row: withArm(baggage, "row") };
+  toon_cabin: withArm(cabin, ""), toon_cabin_war: withArm(cabin, "war"), toon_baggage: withArm(baggage, ""), toon_baggage_row: withArm(baggage, "row"),
+  toon_hoa: withHoa(hoa, ""), toon_hoa_spy: withHoa(hoa, "spy"), toon_hoa_paved: withHoa(hoa, "paved"), toon_clubhouse: withHoa(clubhouse, ""), toon_clubhouse_fines: withHoa(clubhouse, "fines") };
 export const TOON_SETS = Object.keys(SETS);
 
 
@@ -2091,7 +2215,9 @@ function buildEarl3D(k: Kit) {
     const pbank = k.group(0, -0.36, 0.07, A.el); k.box(0.08, 0.14, 0.028, 0x2a6ad6, 0, 0, 0, 0.008, pbank); k.ball(0.008, 0x3aff7a, 0.02, -0.05, 0.015, pbank).material = T(0x3aff7a, 0.9);
     k.cyl(0.004, 0.004, 0.25, 0xffffff, 0, 0.18, 0, pbank, 4);
     const banana = k.group(0, -0.36, 0.07, A.el); const bb = k.mesh(new THREE.TorusGeometry(0.1, 0.026, 8, 12, 2.0), 0xffd23a, 0, 0.05, 0, 0.01, banana); bb.rotation.set(0, Math.PI / 2, 2.2); banana.scale.setScalar(1.7);
-    return { beer, flag, phone, pbank, banana };
+    const ruler = k.group(0, -0.36, 0.07, A.el); k.box(0.035, 0.32, 0.008, 0xf2d24a, 0, -0.1, 0, 0.003, ruler);   // regla de 30 cm (vídeo de la HOA)
+    for (let q = 0; q < 6; q++) k.box(0.014, 0.003, 0.01, 0x1d1d22, 0.008, -0.24 + q * 0.05, 0.002, 0.001, ruler);
+    return { beer, flag, phone, pbank, banana, ruler };
   };
   const PL = mkProps(LA), PR = mkProps(RA);
   // cabeza
@@ -2154,7 +2280,7 @@ function buildEarl3D(k: Kit) {
     torso.scale.set(1, 1 + 0.012 * Math.sin(t * 2.2), 1);
     beard.position.y = 0.3 - 0.03 * open;
     const useL = (run || walk) ? false : r[0] > r[2], Pp = useL ? PL : PR, Po = useL ? PR : PL;
-    crown.visible = p.prop === "crown"; halo.visible = p.prop === "halo"; Pp.beer.visible = p.prop === "beer"; Pp.flag.visible = p.prop === "flag"; Pp.phone.visible = p.prop === "phone"; Pp.pbank.visible = p.prop === "powerbank"; Pp.banana.visible = p.prop === "banana"; Po.beer.visible = Po.flag.visible = Po.phone.visible = Po.pbank.visible = Po.banana.visible = false;
+    crown.visible = p.prop === "crown"; halo.visible = p.prop === "halo"; Pp.beer.visible = p.prop === "beer"; Pp.flag.visible = p.prop === "flag"; Pp.phone.visible = p.prop === "phone"; Pp.pbank.visible = p.prop === "powerbank"; Pp.banana.visible = p.prop === "banana"; Pp.ruler.visible = p.prop === "ruler"; Po.beer.visible = Po.flag.visible = Po.phone.visible = Po.pbank.visible = Po.banana.visible = Po.ruler.visible = false;
     drawFace(p.mood, open, t);
   };
   root.updateMatrixWorld(true);

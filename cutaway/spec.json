@@ -494,7 +494,12 @@
     "toon_cabin",
     "toon_cabin_war",
     "toon_baggage",
-    "toon_baggage_row"
+    "toon_baggage_row",
+    "toon_hoa",
+    "toon_hoa_spy",
+    "toon_hoa_paved",
+    "toon_clubhouse",
+    "toon_clubhouse_fines"
   ],
   "info_tones": [
     "white",

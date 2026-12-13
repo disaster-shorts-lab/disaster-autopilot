@@ -1,0 +1,454 @@
+{
+ "episode_id": "2026-12-13-hoa-paved-lawn-01-en",
+ "title": "Earl's HOA fined his grass until they paved his lawn and charged him to park on it",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "pursuit",
+ "format": "humor",
+ "captions_style": "karaoke",
+ "loop": false,
+ "hook": {
+  "type": "ending_first"
+ },
+ "experiment": "Clímax primero (césped asfaltado con parquímetro) + escalada de multas numeradas; jardín con HOA y casa club nuevos",
+ "protagonist": {
+  "name": "Earl",
+  "goal": "keep his grass legal"
+ },
+ "promise": {
+  "line": "A letter: your grass is one-eighth inch too tall.",
+  "payoff": "s8"
+ },
+ "variety_exception": "Luis 12-12-2026: «solo se renderizan vídeos de HUMOR con Earl» · máquina en automático, 3 vídeos de humor al día",
+ "characters": [],
+ "sources": [
+  {
+   "id": "fcar",
+   "title": "Foundation for Community Association Research — 2025 Statistical Review (press release, April 1, 2026)",
+   "url": "https://natlawreview.com/press-releases/us-surpasses-373000-community-associations-housing-model-reaches-new-heights"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "text": "78.1 million Americans, nearly 1 in 4, live in community associations and occupy 29.6 million housing units.",
+   "source_ids": [
+    "fcar"
+   ]
+  },
+  {
+   "id": "c2",
+   "text": "In 2025, 373,000 community associations operate across the U.S.",
+   "source_ids": [
+    "fcar"
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "Your HOA paved your lawn, Earl. Now you pay to park there.",
+   "claim_ids": [
+    "c2"
+   ],
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_hoa_paved",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "THEY PAVED",
+      "hi": "YOUR LAWN",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.5,
+       "prop": "ruler"
+      },
+      "bg": "toon_hoa_paved",
+      "cam": "whip",
+      "hi_tone": "red"
+     },
+     {
+      "on": "now",
+      "head": "PAY TO PARK",
+      "hi": "ON YOUR OWN LAWN",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "facepalm",
+       "mood": "angry",
+       "x": 0.5
+      },
+      "bg": "toon_hoa_paved",
+      "cam": "crash",
+      "insert": "tip",
+      "shake": true,
+      "hi_tone": "red"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "Rewind. A letter: your grass is one-eighth inch too tall.",
+   "claim_ids": [
+    "c2"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "toon_clubhouse",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "REWIND",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "smug",
+       "x": 0.5
+      },
+      "bg": "toon_clubhouse",
+      "cam": "spin"
+     },
+     {
+      "on": "letter",
+      "head": "FINE #1:",
+      "hi": "GRASS TOO TALL",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_clubhouse",
+      "cam": "crash",
+      "insert": "tip",
+      "hi_tone": "red"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "Earl trims it with kitchen scissors. One blade at a time.",
+   "claim_ids": [
+    "c2"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "toon_hoa",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "KITCHEN",
+      "hi": "SCISSORS",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "think",
+       "mood": "smug",
+       "x": 0.5,
+       "prop": "ruler"
+      },
+      "bg": "toon_hoa",
+      "cam": "orbit"
+     },
+     {
+      "on": "one",
+      "head": "ONE BLADE",
+      "hi": "AT A TIME",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "look",
+       "mood": "angry",
+       "x": 0.5,
+       "prop": "ruler"
+      },
+      "bg": "toon_hoa",
+      "cam": "whip"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "Overnight it grows back. Fine two: a gnome with a spy camera.",
+   "claim_ids": [
+    "c2"
+   ],
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_hoa_spy",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "IT GROWS",
+      "hi": "BACK",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_hoa_spy",
+      "cam": "spin"
+     },
+     {
+      "on": "fine",
+      "head": "FINE #2:",
+      "hi": "SPY GNOME",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "facepalm",
+       "mood": "scared",
+       "x": 0.5
+      },
+      "bg": "toon_hoa_spy",
+      "cam": "crash",
+      "insert": "tip",
+      "shake": true,
+      "hi_tone": "red"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "Fine three: leaf blowers at dawn. Earl fights back with a ruler.",
+   "claim_ids": [
+    "c2"
+   ],
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_hoa_spy",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "FINE #3:",
+      "hi": "LEAF BLOWERS AT DAWN",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "scared",
+       "x": 0.5
+      },
+      "bg": "toon_hoa_spy",
+      "cam": "orbit",
+      "hi_tone": "red"
+     },
+     {
+      "on": "earl",
+      "head": "EARL FIGHTS",
+      "hi": "WITH A RULER",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "angry",
+       "x": 0.5,
+       "prop": "ruler"
+      },
+      "bg": "toon_hoa_spy",
+      "cam": "whip"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "Fine four: his mailbox has too much personality.",
+   "claim_ids": [
+    "c2"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "toon_clubhouse_fines",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "FINE #4",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "angry",
+       "x": 0.5
+      },
+      "bg": "toon_clubhouse_fines",
+      "cam": "spin"
+     },
+     {
+      "on": "mailbox",
+      "head": "MAILBOX:",
+      "hi": "TOO MUCH PERSONALITY",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "facepalm",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_clubhouse_fines",
+      "cam": "push",
+      "insert": "tip",
+      "hi_tone": "red"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "Final fine: concrete. Earl rents his own grass, five bucks an hour.",
+   "claim_ids": [
+    "c2"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "toon_hoa_paved",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "FINAL FINE:",
+      "hi": "CONCRETE",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_hoa_paved",
+      "cam": "track",
+      "hi_tone": "red"
+     },
+     {
+      "on": "earl",
+      "head": "HIS OWN GRASS:",
+      "hi": "$5 AN HOUR",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "facepalm",
+       "mood": "angry",
+       "x": 0.5,
+       "prop": "ruler"
+      },
+      "bg": "toon_hoa_paved",
+      "cam": "crash",
+      "insert": "tip",
+      "hi_tone": "red"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "Real fact: seventy-eight million Americans live in community associations. Earl pays hourly.",
+   "claim_ids": [
+    "c1"
+   ],
+   "reveal": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_hoa_paved",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "REAL FACT",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "think",
+       "mood": "shock",
+       "x": 0.5,
+       "prop": "ruler"
+      },
+      "bg": "toon_hoa_paved",
+      "cam": "orbit"
+     },
+     {
+      "on": "seventy-eight",
+      "head": "78 MILLION AMERICANS",
+      "hi": "LIVE IN ONE",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "look",
+       "mood": "shock",
+       "x": 0.5,
+       "prop": "ruler"
+      },
+      "bg": "toon_hoa_paved",
+      "cam": "track"
+     },
+     {
+      "on": "earl",
+      "head": "EARL PAYS",
+      "hi": "HOURLY",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "smug",
+       "x": 0.5,
+       "prop": "ruler"
+      },
+      "bg": "toon_hoa_paved",
+      "cam": "vertigo",
+      "hi_tone": "red"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s9",
+   "narration": "What's the pettiest HOA fine you ever got?",
+   "claim_ids": [
+    "c2"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "toon_hoa",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "PETTIEST HOA FINE",
+      "hi": "YOU EVER GOT?",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "smug",
+       "x": 0.5,
+       "prop": "ruler"
+      },
+      "bg": "toon_hoa",
+      "cam": "spin"
+     }
+    ]
+   }
+  }
+ ],
+ "metadata": {
+  "youtube_title": "My HOA Paved My Lawn and Made Me Pay to Park on It",
+  "hashtags": [
+   "#HOA",
+   "#Funny",
+   "#Animation"
+  ]
+ }
+}
