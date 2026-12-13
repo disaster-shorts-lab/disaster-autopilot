@@ -240,12 +240,14 @@ const CAMS: Record<string, CamDef> = {
   toon_lot: { pos: [0, 3.2, 11], look: [0, 3.0, -8], fov: 44, stand: 1.1 },
   toon_dmv: { pos: [0, 2.4, 8.5], look: [0, 1.6, -6], fov: 46, stand: 0.6, orbit: 0.9 },
   toon_heaven: { pos: [0, 3.2, 11], look: [0, 3.0, -8], fov: 44, stand: 1.1 },
+  toon_cabin: { pos: [0, 1.85, 8.5], look: [0, 1.25, -6], fov: 46, stand: 0.7, orbit: 0.5 },
+  toon_baggage: { pos: [0, 2.4, 8.5], look: [0, 1.4, -6], fov: 46, stand: 0.8, orbit: 0.9 },
 };
 /** Dirección del sol de cada escenario (la misma que su k.light): el personaje 2D se sombrea y proyecta sombra igual que el 3D. */
 const SUN: Record<string, [number, number, number]> = {
   toon_suburb: [6, 10, 6], toon_river: [-6, 9, 5], toon_nursery: [3, 9, 7], toon_corn: [-5, 10, 6], toon_airport: [6, 10, 6],
   toon_driveway: [6, 10, 6], toon_locked: [6, 10, 6], toon_cornroad: [-5, 10, 6],
-  toon_whitehouse: [6, 10, 6], toon_launch: [-6, 8, 6], toon_liftoff: [-6, 8, 6], toon_living: [4, 9, 6], toon_highway: [6, 10, 6], toon_forest: [4, 10, 4], toon_coffee: [3, 9, 7], toon_garage: [4, 9, 6], toon_trailer: [6, 10, 6], toon_mall: [6, 10, 6], toon_oval: [3, 9, 7], toon_kitchen: [4, 9, 6], toon_gas: [6, 10, 6], toon_bowling: [3, 9, 6], toon_laundro: [4, 9, 6], toon_rodeo: [-6, 12, 4], toon_xmasyard: [5, 10, 7], toon_hardware: [3, 9, 6], toon_substation: [-5, 10, 6], toon_checkout: [3, 9, 6], toon_lot: [6, 10, 6], toon_dmv: [3, 9, 6], toon_heaven: [5, 10, 7],
+  toon_whitehouse: [6, 10, 6], toon_launch: [-6, 8, 6], toon_liftoff: [-6, 8, 6], toon_living: [4, 9, 6], toon_highway: [6, 10, 6], toon_forest: [4, 10, 4], toon_coffee: [3, 9, 7], toon_garage: [4, 9, 6], toon_trailer: [6, 10, 6], toon_mall: [6, 10, 6], toon_oval: [3, 9, 7], toon_kitchen: [4, 9, 6], toon_gas: [6, 10, 6], toon_bowling: [3, 9, 6], toon_laundro: [4, 9, 6], toon_rodeo: [-6, 12, 4], toon_xmasyard: [5, 10, 7], toon_hardware: [3, 9, 6], toon_substation: [-5, 10, 6], toon_checkout: [3, 9, 6], toon_lot: [6, 10, 6], toon_dmv: [3, 9, 6], toon_heaven: [5, 10, 7], toon_cabin: [2, 9, 8], toon_baggage: [3, 9, 6],
 };
 export const sunOf = (name: string) => SUN[toonBase(name)] ?? SUN.toon_suburb;
 export const PERSON_M = 1.8, MAX_PERSON_FRAC = 0.25;   // = world_rules.py: persona de 1,8 m y nunca más de 1/4 del alto de pantalla
@@ -318,7 +320,7 @@ const HORIZON: Record<string, number> = { toon_xmasyard: 0x26365e, toon_substati
 /** Habitaciones completas (Luis, 12-12-2026: «si generas una habitación tienes que generar las 4 partes… desde el techo hasta los exteriores
  *  que se ven por la ventana»): paredes laterales hasta la pared de delante, pared de delante detrás de la cámara, techo con luces y, fuera,
  *  un patio con suelo, árboles, casas y cielo (cúpula) que se ve por las ventanas. La cámara nunca sale de la sala (camBounds). */
-type RoomDef = { hx: number; z0: number; z1: number; ceil: number; side: number; ceilC?: number };
+type RoomDef = { hx: number; z0: number; z1: number; ceil: number; side: number; ceilC?: number; plane?: boolean };   // plane: cabina de avión (ventanillas ovaladas y portaequipajes en vez de cuadros)
 const ROOMS: Record<string, RoomDef> = {
   toon_nursery: { hx: 5.5, z0: -3.2, z1: 9.4, ceil: 4.0, side: 0xcfe6e0 }, toon_living: { hx: 5.5, z0: -3.2, z1: 9.4, ceil: 4.0, side: 0xd8c49a, ceilC: 0xf2e6cc },
   toon_coffee: { hx: 5.5, z0: -3.2, z1: 9.4, ceil: 4.0, side: 0x5a3a2a, ceilC: 0x3a2a20 }, toon_garage: { hx: 5.5, z0: -3.2, z1: 9.4, ceil: 4.0, side: 0xc8c2b4, ceilC: 0xb8b4aa },
@@ -327,6 +329,8 @@ const ROOMS: Record<string, RoomDef> = {
   toon_hardware: { hx: 6.5, z0: -16.2, z1: 9.4, ceil: 4.8, side: 0xe8d8b8, ceilC: 0xf2eee6 },
   toon_checkout: { hx: 6.5, z0: -14.2, z1: 9.4, ceil: 4.6, side: 0xdfeee4, ceilC: 0xf4f6f2 },
   toon_dmv: { hx: 6.5, z0: -12.2, z1: 9.4, ceil: 4.4, side: 0xd6d8c0, ceilC: 0xeeeee4 },
+  toon_cabin: { hx: 1.9, z0: -14.2, z1: 9.4, ceil: 2.45, side: 0xeef0f2, ceilC: 0xf6f6f4, plane: true },
+  toon_baggage: { hx: 6.5, z0: -12.2, z1: 9.4, ceil: 4.6, side: 0xdfe4ea, ceilC: 0xf2f4f6 },
 };
 function skyDome(k: Kit, top = "#5aa8e8", bot = "#dff1ff") {
   const cv = document.createElement("canvas"); cv.width = 4; cv.height = 64; const c = cv.getContext("2d")!;
@@ -372,6 +376,15 @@ function completeRoom(k: Kit, r: RoomDef) {
     const x = sgn * (r.hx - 0.16), ry = -sgn * Math.PI / 2;
     k.box(0.04, 0.14, r.z1 - r.z0 - 0.4, trim, x, 0.07, (r.z0 + r.z1) / 2, 0.005);                       // rodapié
     k.box(0.04, 0.06, r.z1 - r.z0 - 0.4, trim, x, 1.0, (r.z0 + r.z1) / 2, 0.005);                        // moldura
+    if (r.plane) {   // cabina: ventanillas ovaladas (cielo con nubes) cada 0,8 m y portaequipajes corridos encima
+      for (let z = r.z0 + 0.6, i = 0; z < r.z1 - 0.6; z += 0.8, i++) {
+        const w = k.group(x, 1.25, z); w.rotation.y = ry; const fr = k.ball(0.2, 0xd8dade, 0, 0, 0.0, w); fr.scale.set(0.9, 1.25, 0.12);
+        const gl = k.ball(0.15, 0x9fd0f4, 0, 0, 0.02, w); gl.scale.set(0.9, 1.25, 0.1); gl.material = T(i % 3 ? 0x9fd0f4 : 0xeaf6ff, 0.6);
+      }
+      const bin = k.box(0.55, 0.4, r.z1 - r.z0 - 0.6, 0xf4f4f2, x - sgn * 0.3, r.ceil - 0.32, (r.z0 + r.z1) / 2, 0.04); bin.userData.air = true;
+      for (let z = r.z0 + 1.0; z < r.z1 - 0.6; z += 1.6) { const ln = k.box(0.02, 0.36, 0.02, 0xb8bcc4, x - sgn * 0.58, r.ceil - 0.32, z, 0.004); ln.userData.air = true; }
+      return;
+    }
     for (let z = r.z0 + 1.6, i = 0; z < r.z1 - 1.2; z += 2.6, i++) {
       if (neon) { const n = k.box(0.03, 0.06, 1.8, [0xff4ab4, 0x3ad0ff, 0xffd23a][i % 3], x, 2.6 + 0.4 * (i % 2), z, 0.005); n.material = T([0xff4ab4, 0x3ad0ff, 0xffd23a][i % 3], 0.95); continue; }
       const f = k.group(x, 1.85, z); f.rotation.y = ry; k.box(0.75, 0.55, 0.04, 0x5a3a24, 0, 0, 0, 0.01, f);
@@ -381,10 +394,10 @@ function completeRoom(k: Kit, r: RoomDef) {
     }
   });
   const door = k.group(-r.hx + 1.6, 0, r.z1 - 0.16); door.rotation.y = Math.PI; k.box(1.0, 2.1, 0.05, shade(r.side, 0.6), 0, 1.05, 0, 0.02, door); k.box(1.12, 2.18, 0.03, trim, 0, 1.09, 0.02, 0.01, door); k.ball(0.035, 0xd8a838, 0.38, 1.0, -0.04, door);
-  const ck = k.group(1.5, 2.6, r.z1 - 0.16); ck.rotation.y = Math.PI; k.cyl(0.25, 0.25, 0.05, 0xffffff, 0, 0, 0, ck, 20).rotation.x = Math.PI / 2; k.box(0.02, 0.16, 0.01, 0x1d1d22, 0, 0.06, -0.03, 0.005, ck);
+  const ck = k.group(r.plane ? 1.0 : 1.5, Math.min(2.6, r.ceil - 0.55), r.z1 - 0.16); ck.rotation.y = Math.PI; k.cyl(0.25, 0.25, 0.05, 0xffffff, 0, 0, 0, ck, 20).rotation.x = Math.PI / 2; k.box(0.02, 0.16, 0.01, 0x1d1d22, 0, 0.06, -0.03, 0.005, ck);
   yard(k, r.z0 - 0.2); skyDome(k);
 }
-const INDOOR = new Set(["toon_nursery", "toon_living", "toon_coffee", "toon_garage", "toon_oval", "toon_kitchen", "toon_bowling", "toon_laundro", "toon_hardware", "toon_checkout", "toon_dmv"]);
+const INDOOR = new Set(["toon_nursery", "toon_living", "toon_coffee", "toon_garage", "toon_oval", "toon_kitchen", "toon_bowling", "toon_laundro", "toon_hardware", "toon_checkout", "toon_dmv", "toon_cabin", "toon_baggage"]);
 const NO_HILLS = new Set(["toon_launch", "toon_liftoff"]);
 
 /** Colinas lejanas en dos capas (el horizonte deja de ser una raya verde contra el cielo). */
@@ -1919,6 +1932,103 @@ function heaven(): Built {
   return camera(k, "toon_heaven");
 }
 
+// ------------------------------------------------------------------ vídeo del reposabrazos (13-12-2026, 19:00): Earl gana la guerra del reposabrazos y su fila acaba en la cinta de equipajes
+let ARM: "" | "war" | "row" = "";
+const withArm = (fn: () => Built, mode: typeof ARM) => () => { ARM = mode; try { return fn(); } finally { ARM = ""; } };
+/** Pasajero sentado (1,8 m de pie): torso, cabeza con pelo, muslos sobre el asiento, piernas hasta el suelo y brazos en los reposabrazos.
+ *  big: «linebacker» (hombros anchos y brazos gordos que invaden el reposabrazos). Mira hacia +z (morro del avión). */
+function seated(k: Kit, p: THREE.Object3D, x: number, body: number, i: number, big = false) {
+  const g = k.group(x, 0, 0, p); const w = big ? 0.56 : 0.4;
+  [-0.09, 0.09].forEach((lx) => { k.box(0.15, 0.14, 0.42, 0x3a4a6a, lx, 0.56, 0.08, 0.04, g); k.box(0.13, 0.5, 0.14, 0x3a4a6a, lx, 0.25, 0.3, 0.04, g); k.box(0.14, 0.08, 0.24, 0x2a2a2e, lx, 0.04, 0.36, 0.02, g); });
+  k.box(w, 0.6, 0.26, body, 0, 0.84, -0.1, 0.08, g); k.ball(big ? 0.17 : 0.15, 0xe8b88a, 0, 1.3, -0.08, g); k.ball(big ? 0.15 : 0.16, [0x5a3a24, 0x1d1d22, 0xc89a4a][i % 3], 0, 1.37, -0.13, g);
+  [-1, 1].forEach((s) => { const a = k.cyl(big ? 0.08 : 0.05, big ? 0.08 : 0.05, 0.42, body, s * (w / 2 + 0.04), 0.82, 0.02, g, 8); a.rotation.x = 0.9; });
+  return g;
+}
+/** Fila de 3 asientos de avión (ventanilla, medio, pasillo): bastidor, cojín, respaldo alto con reposacabezas, 4 reposabrazos.
+ *  tape: cinta roja en los dos reposabrazos del asiento del medio (la «frontera» de la azafata). Devuelve el grupo y el asiento del medio. */
+function seatRow(k: Kit, x: number, z: number, c: number, solid = true) {
+  const g = solid ? k.solid(k.group(x, 0, z), "seats") : k.group(x, 0, z);
+  k.box(1.42, 0.06, 0.06, 0x8a8e96, 0, 0.3, 0, 0.01, g); [-0.6, 0.6].forEach((lx) => k.box(0.05, 0.3, 0.44, 0x8a8e96, lx, 0.15, 0, 0.01, g));
+  const mids: THREE.Object3D[] = [];
+  for (let i = 0; i < 3; i++) { const sx = -0.47 + i * 0.47; const s = k.group(sx, 0, 0, g); mids.push(s);
+    k.box(0.44, 0.12, 0.48, c, 0, 0.42, 0.02, 0.05, s); k.box(0.44, 0.72, 0.12, c, 0, 0.82, -0.22, 0.05, s); k.box(0.36, 0.12, 0.13, 0xeef0f2, 0, 1.12, -0.21, 0.03, s); }
+  const arms = [-0.705, -0.235, 0.235, 0.705].map((ax) => { const a = k.group(ax, 0, 0, g); k.box(0.05, 0.04, 0.42, 0x6a6e76, 0, 0.64, 0.0, 0.01, a); k.box(0.04, 0.22, 0.04, 0x6a6e76, 0, 0.52, 0.16, 0.005, a); return a; });
+  return { g, mid: mids[1], arms };
+}
+/** Cabina de avión de pasillo único (3-3), vista desde la cocina delantera: filas de asientos hacia atrás, pasajeros, ventanillas,
+ *  portaequipajes, alfombra con franja de pasillo, cortina de la cocina y carrito. Fila 1 a la izquierda = la de Earl, con dos «linebackers»
+ *  y el asiento del medio vacío. «war»: cinta roja en los reposabrazos, muro de almohadas, banderita en el posavasos y la azafata. */
+function cabin(): Built {
+  const war = ARM === "war";
+  const k = new Kit(); k.light(0xfff6ea, 0xe6eef8, 0x8a8a8a, 2, 9, 8, 1.5);
+  flat(k, 0x4a5a7a, 4, 24, 0, 0.004, -2.4); flat(k, 0x8a2a3a, 0.5, 24, 0, 0.008, -2.4);
+  k.box(3.8, 2.6, 0.3, 0xeef0f2, 0, 1.3, -14.2, 0.04);   // mamparo trasero
+  label(k, ["LAVATORY", "OCCUPIED"], 0.9, 0.36, "#d6262e", "#ffffff", 0, 1.9, -14.03);
+  let hero: ReturnType<typeof seatRow> | null = null;
+  for (let r = 0; r < 15; r++) { const z = -0.55 - r * 0.86; [-1.1, 1.1].forEach((sx) => {
+    const row = seatRow(k, sx, z, r < 3 ? 0x2a4a8a : 0x3a5a9a);
+    if (r === 0 && sx < 0) { hero = row; seated(k, row.g, -0.47, 0xd6262e, 1, true); seated(k, row.g, 0.47, 0x2a8a4a, 2, true); return; }
+    [0, 1, 2].forEach((j) => { if (rnd(r * 7 + j + (sx > 0 ? 3 : 0)) < 0.62) seated(k, row.g, -0.47 + j * 0.47, [0xffd23a, 0x7a3ad6, 0x2aa8d6, 0xff8a1a, 0xe8e8e8][(r + j) % 5], r + j); });
+  }); }
+  const h = hero!;
+  if (war) {
+    [1, 2].forEach((ai) => { const t = k.box(0.07, 0.02, 0.44, 0xff2a2a, 0, 0.67, 0, 0.002, h.arms[ai]); t.material = T(0xff2a2a, 0.5);
+      [-0.12, 0.0, 0.12].forEach((tz) => { const c = k.box(0.075, 0.022, 0.03, 0xffffff, 0, 0.672, tz + 0.06, 0.002, h.arms[ai]); c.material = T(0xffffff, 0.4); }); });   // cinta roja con rayas de «frontera»
+    [-0.235, 0.235].forEach((px) => k.box(0.1, 0.4, 0.2, 0xffffff, px, 0.88, -0.12, 0.06, h.g));   // muro de almohadas detrás de la cinta
+    const fl = k.group(0.0, 0.48, 0.14, h.mid); k.cyl(0.008, 0.008, 0.32, 0x1d1d22, 0, 0.16, 0, fl, 6); k.box(0.26, 0.16, 0.006, 0xd6262e, 0.13, 0.24, 0, 0.002, fl); k.box(0.11, 0.08, 0.008, 0x1d4a8a, 0.055, 0.28, 0, 0.002, fl);
+    for (let i = 0; i < 3; i++) k.box(0.15, 0.012, 0.007, 0xffffff, 0.185, 0.2 + i * 0.03, 0, 0.001, fl);
+    const fa = extra(k, 0.0, -3.2, 0x1d3a6a, 0x1d3a6a, 4, false, 0.2); k.box(0.3, 0.12, 0.02, 0xd6262e, 0.0, 1.38, 0.15, 0.01, fa);   // azafata con pañuelo rojo
+    const rl = k.group(0.22, 1.1, 0.12, fa); k.cyl(0.03, 0.03, 0.12, 0xff2a2a, 0, 0, 0, rl, 10).rotation.x = Math.PI / 2;   // rollo de cinta en la mano
+  }
+  k.focus = k.group(0, war ? 0.78 : 0.7, 0.05, h.mid);   // plano de detalle a la altura del asiento (cinta, almohadas y bandera)
+  label(k, ["EXIT"], 0.45, 0.18, "#d6262e", "#ffffff", -1.2, 2.15, -14.03);
+  return camera(k, "toon_cabin");
+}
+/** Recogida de equipajes: cinta 3 ovalada que gira (maletas que dan vueltas), boca con cortinas de goma, cartel BAGGAGE CLAIM, pantalla
+ *  de llegadas, gente esperando y carritos. «row»: la fila de asientos de Earl (corona y banderita) da vueltas en la cinta con las maletas. */
+function baggage(): Built {
+  const row = ARM === "row";
+  const k = new Kit(); k.light(0xfff6ea, 0xe6eef8, 0x8a8a8a, 3, 9, 6, 1.6);
+  flat(k, 0xffffff, 40, 40, 0, 0, -4).material = tiles("check", "#d8dce2", "#c4c8d0", 20);
+  k.box(14, 10, 0.3, 0xdfe4ea, 0, 5, -12.2, 0.05);
+  label(k, ["BAGGAGE CLAIM"], 5.0, 0.7, "#1d1d22", "#ffd23a", 0, 3.85, -12.03);
+  // pantalla de llegadas
+  const ab = k.group(-4.2, 2.6, -12.03); k.box(2.6, 1.3, 0.1, 0x1d1d22, 0, 0, 0, 0.02, ab);
+  const at = label(k, ["ARRIVALS", "FLT 9  LANDED", "CAROUSEL 3"], 2.4, 1.1, "#0a0a12", "#3aff7a", 0, 0, 0); at.removeFromParent(); at.position.set(0, 0, 0.06); ab.add(at);
+  // cinta ovalada: isla central + cinta alrededor (8 m de recta, radio exterior 2,4 m)
+  const CZ = -6.2, L = 6, R = 1.95;
+  const cb = k.solid(k.group(0, 0, CZ), "carousel");
+  k.box(L, 0.42, 4.8, 0x8a8e96, 0, 0.21, 0, 0.04, cb); [-L / 2, L / 2].forEach((x) => k.cyl(2.4, 2.4, 0.42, 0x8a8e96, x, 0.21, 0, cb, 36));
+  k.box(L, 0.03, 4.6, 0x3a3e46, 0, 0.43, 0, 0.005, cb); [-L / 2, L / 2].forEach((x) => k.cyl(2.3, 2.3, 0.03, 0x3a3e46, x, 0.43, 0, cb, 36));
+  k.box(L, 0.5, 3.0, 0xb8bcc4, 0, 0.5, 0, 0.04, cb); [-L / 2, L / 2].forEach((x) => k.cyl(1.5, 1.5, 0.5, 0xb8bcc4, x, 0.5, 0, cb, 30));
+  const ch = k.group(0, 0.75, -0.6, cb); k.box(1.8, 1.6, 1.2, 0x8a8e96, 0, 0.8, 0, 0.04, ch);   // boca de salida con cortinas de goma
+  for (let i = 0; i < 6; i++) k.box(0.26, 0.9, 0.02, 0x1d1d22, -0.65 + i * 0.26, 0.55, 0.61, 0.004, ch);
+  const n3 = label(k, ["3"], 0.6, 0.6, "#ffd23a", "#1d1d22", 0, 0, 0); n3.removeFromParent(); n3.position.set(0, 1.9, 0.61); ch.add(n3);
+  // recorrido de la cinta (óvalo a mitad de la cinta): posición y giro para s en metros
+  const per = 2 * L + 2 * Math.PI * R;
+  const path = (s: number): [number, number, number] => { s = ((s % per) + per) % per;
+    if (s < L) return [-L / 2 + s, CZ + R, 0]; s -= L;
+    if (s < Math.PI * R) { const a = s / R; return [L / 2 + R * Math.sin(a), CZ + R * Math.cos(a), -a]; } s -= Math.PI * R;
+    if (s < L) return [L / 2 - s, CZ - R, -Math.PI]; s -= L; const a = s / R; return [-L / 2 - R * Math.sin(a), CZ - R * Math.cos(a), -Math.PI - a]; };
+  const ride = (o: THREE.Object3D, s0: number, v = 0.55) => { o.userData.air = true; const set = (t: number) => { const [x, z, ry] = path(s0 + v * t); o.position.set(x, 0.45, z); o.rotation.y = ry; }; set(0); k.ups.push(set); };
+  const bagC = [0xd6262e, 0x1d1d22, 0x2a6ad6, 0x3a8a5a, 0xffd23a, 0x7a3ad6, 0xff8a1a];
+  const nb = row ? 7 : 12;
+  for (let i = 0; i < nb; i++) { const s0 = (row ? 3.2 : 0) + i * (row ? (per - 3.2) / nb : per / nb); const b = k.group(0, 0, 0);
+    const w = 0.5 + 0.2 * rnd(i), hh = 0.32 + 0.12 * rnd(i + 2); k.box(w, hh, 0.3, bagC[i % bagC.length], 0, hh / 2, 0, 0.06, b); k.box(0.2, 0.04, 0.04, 0x1d1d22, 0, hh + 0.03, 0, 0.01, b); ride(b, s0); }
+  if (row) {   // la fila de Earl dando vueltas: tres asientos, corona en el del medio y banderita
+    const sr = seatRow(k, 0, 0, 0x2a4a8a, false); ride(sr.g, 0.2);
+    const cr = k.group(0, 0.5, 0.02, sr.mid); k.mesh(new THREE.CylinderGeometry(0.13, 0.12, 0.08, 20, 1, true), 0xf2c84a, 0, 0.04, 0, 0.015, cr).material = T(0xf2c84a, 0.4);
+    const fl = k.group(0.3, 0.48, 0.1, sr.mid); k.cyl(0.006, 0.006, 0.34, 0x1d1d22, 0, 0.17, 0, fl, 6); k.box(0.16, 0.1, 0.005, 0xd6262e, 0.08, 0.29, 0, 0.002, fl); k.box(0.07, 0.05, 0.006, 0x1d4a8a, 0.035, 0.315, 0, 0.002, fl);
+    k.focus = k.group(0, 0.62, 0.05, sr.mid);
+  } else k.focus = ch;
+  // gente esperando alrededor (lejos de la parte delantera, donde está Earl) y carritos de equipaje
+  extra(k, -5.6, -2.4, 0x2a6ad6, 0x3a4a6a, 1, false, 0.5); extra(k, 5.4, -2.6, 0xff8a1a, 0x3a4a6a, 2, false, -0.5);
+  extra(k, -3.0, -9.8, 0x7a3ad6, 0x2a2a2e, 3); extra(k, 3.2, -9.8, 0x3a8a5a, 0x2a2a2e, 5);
+  [[-5.9, -6.2], [5.9, -6.6]].forEach(([x, z]) => { const c = k.solid(k.group(x, 0, z), "cart"); k.box(0.6, 0.05, 1.0, 0x8a8e96, 0, 0.25, 0, 0.01, c); k.box(0.6, 0.8, 0.05, 0x8a8e96, 0, 0.65, -0.48, 0.01, c);
+    [-0.25, 0.25].forEach((wx) => [-0.4, 0.4].forEach((wz) => k.cyl(0.07, 0.07, 0.04, 0x1d1d22, wx, 0.07, wz, c, 10).rotation.z = Math.PI / 2)); k.box(0.5, 0.35, 0.7, bagC[(x > 0 ? 2 : 4)], 0, 0.45, 0.02, 0.06, c); });
+  return camera(k, "toon_baggage");
+}
+
 const SETS: Record<string, () => Built> = { toon_suburb: () => suburb(), toon_driveway: () => suburb("driveway"), toon_locked: () => suburb("locked"), toon_cornroad: () => corn(true), toon_river: river, toon_nursery: nursery, toon_corn: () => corn(), toon_airport: airport,
   toon_whitehouse: whitehouse, toon_launch: () => launch(false), toon_liftoff: () => launch(true), toon_living: living, toon_highway: highway, toon_forest: forest, toon_coffee: coffee,
   toon_suburb_tip: withTip(() => suburb("driveway"), "roll"), toon_living_tip: withTip(living), toon_airport_tip: withTip(airport), toon_whitehouse_tip: withTip(whitehouse), toon_liftoff_tip: withTip(() => launch(true)),
@@ -1934,7 +2044,8 @@ const SETS: Record<string, () => Built> = { toon_suburb: () => suburb(), toon_dr
   toon_xmasyard_prize: withXmas(xmasyard, "prize"), toon_hardware: hardware, toon_substation: substation,
   toon_checkout: withShop(checkout, ""), toon_checkout_unexpected: withShop(checkout, "unexpected"), toon_checkout_alarm: withShop(checkout, "alarm"),
   toon_lot: withShop(lot, ""), toon_lot_swat: withShop(lot, "swat"),
-  toon_dmv: withDmv(dmv, ""), toon_dmv_wait: withDmv(dmv, "wait"), toon_heaven: heaven };
+  toon_dmv: withDmv(dmv, ""), toon_dmv_wait: withDmv(dmv, "wait"), toon_heaven: heaven,
+  toon_cabin: withArm(cabin, ""), toon_cabin_war: withArm(cabin, "war"), toon_baggage: withArm(baggage, ""), toon_baggage_row: withArm(baggage, "row") };
 export const TOON_SETS = Object.keys(SETS);
 
 

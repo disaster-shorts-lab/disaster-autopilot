@@ -490,7 +490,11 @@
     "toon_lot_swat",
     "toon_dmv",
     "toon_dmv_wait",
-    "toon_heaven"
+    "toon_heaven",
+    "toon_cabin",
+    "toon_cabin_war",
+    "toon_baggage",
+    "toon_baggage_row"
   ],
   "info_tones": [
     "white",

@@ -1,0 +1,457 @@
+{
+ "episode_id": "2026-12-13-armrest-war-01-en",
+ "title": "Earl won the airplane armrest war and his row ended up on the baggage carousel",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "pursuit",
+ "format": "humor",
+ "captions_style": "karaoke",
+ "loop": false,
+ "hook": {
+  "type": "ending_first"
+ },
+ "experiment": "Clímax primero (fila de Earl en la cinta de equipajes) + escalada de una guerra diminuta; cabina de avión y equipajes nuevos",
+ "protagonist": {
+  "name": "Earl",
+  "goal": "win both middle-seat armrests"
+ },
+ "promise": {
+  "line": "His throne? The middle seat.",
+  "payoff": "s7"
+ },
+ "variety_exception": "Luis 12-12-2026: «solo se renderizan vídeos de HUMOR con Earl» · máquina en automático, 3 vídeos de humor al día",
+ "characters": [],
+ "sources": [
+  {
+   "id": "tpg",
+   "title": "The Points Guy — Airplane etiquette survey (YouGov for TPG, 2026)",
+   "url": "https://thepointsguy.com/news/airplane-etiquette-survey/"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "text": "Just 11% said the middle-seat passenger should automatically get both armrests.",
+   "source_ids": [
+    "tpg"
+   ]
+  },
+  {
+   "id": "c2",
+   "text": "The largest group (31%) said everyone should simply share the armrests equally.",
+   "source_ids": [
+    "tpg"
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "You won the armrest war, Earl. Now your row rides the baggage carousel.",
+   "claim_ids": [
+    "c2"
+   ],
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_baggage_row",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "YOU WON THE",
+      "hi": "ARMREST WAR",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "smug",
+       "x": 0.36,
+       "prop": "crown"
+      },
+      "bg": "toon_baggage_row",
+      "cam": "whip",
+      "hi_tone": "red"
+     },
+     {
+      "on": "row",
+      "head": "YOUR ROW IS",
+      "hi": "ON THE CAROUSEL",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.36,
+       "prop": "crown"
+      },
+      "bg": "toon_baggage_row",
+      "cam": "crash",
+      "insert": "tip",
+      "shake": true,
+      "hi_tone": "red"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "Rewind. Earl boards with Group nine. His throne? The middle seat.",
+   "claim_ids": [
+    "c2"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "toon_cabin",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "REWIND",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "smug",
+       "x": 0.5
+      },
+      "bg": "toon_cabin",
+      "cam": "spin"
+     },
+     {
+      "on": "boards",
+      "head": "BOARDING",
+      "hi": "GROUP 9",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "angry",
+       "x": 0.5
+      },
+      "bg": "toon_cabin",
+      "cam": "orbit"
+     },
+     {
+      "on": "his",
+      "head": "HIS THRONE:",
+      "hi": "MIDDLE SEAT",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "facepalm",
+       "mood": "scared",
+       "x": 0.5
+      },
+      "bg": "toon_cabin",
+      "cam": "whip",
+      "hi_tone": "red"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "Window guy: linebacker. Aisle guy: also a linebacker. Earl gets zero armrests.",
+   "claim_ids": [
+    "c2"
+   ],
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_cabin",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "WINDOW GUY:",
+      "hi": "LINEBACKER",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "look",
+       "mood": "scared",
+       "x": 0.5
+      },
+      "bg": "toon_cabin",
+      "cam": "spin"
+     },
+     {
+      "on": "aisle",
+      "head": "AISLE GUY:",
+      "hi": "ALSO LINEBACKER",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_cabin",
+      "cam": "orbit",
+      "shake": true
+     },
+     {
+      "on": "earl",
+      "head": "EARL'S ARMRESTS:",
+      "hi": "ZERO",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "facepalm",
+       "mood": "angry",
+       "x": 0.5
+      },
+      "bg": "toon_cabin",
+      "cam": "whip",
+      "hi_tone": "red"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "So he goes elbows out. The attendant tapes a border like a treaty.",
+   "claim_ids": [
+    "c2"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "toon_cabin_war",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "ELBOWS",
+      "hi": "OUT",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "angry",
+       "x": 0.5
+      },
+      "bg": "toon_cabin_war",
+      "cam": "orbit"
+     },
+     {
+      "on": "attendant",
+      "head": "SHE TAPES",
+      "hi": "A BORDER",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_cabin_war",
+      "cam": "crash",
+      "insert": "tip",
+      "shake": true,
+      "hi_tone": "red"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "Pillow wall. Tiny flag in the cupholder. Nobody pees for five hours.",
+   "claim_ids": [
+    "c2"
+   ],
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_cabin_war",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "PILLOW",
+      "hi": "WALL",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "think",
+       "mood": "smug",
+       "x": 0.5
+      },
+      "bg": "toon_cabin_war",
+      "cam": "spin"
+     },
+     {
+      "on": "tiny",
+      "head": "FLAG IN THE",
+      "hi": "CUPHOLDER",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "happy",
+       "x": 0.5
+      },
+      "bg": "toon_cabin_war",
+      "cam": "push",
+      "insert": "tip"
+     },
+     {
+      "on": "nobody",
+      "head": "NOBODY PEES",
+      "hi": "FOR 5 HOURS",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "angry",
+       "x": 0.5
+      },
+      "bg": "toon_cabin_war",
+      "cam": "whip",
+      "hi_tone": "red"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "He refuses to leave without a deed, so the airline mails him to baggage claim.",
+   "claim_ids": [
+    "c2"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "toon_cabin_war",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "NO LEAVING",
+      "hi": "WITHOUT A DEED",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "angry",
+       "x": 0.5
+      },
+      "bg": "toon_cabin_war",
+      "cam": "orbit",
+      "hi_tone": "red"
+     },
+     {
+      "on": "airline",
+      "head": "MAILED TO",
+      "hi": "BAGGAGE CLAIM",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.36,
+       "prop": "crown"
+      },
+      "bg": "toon_baggage_row",
+      "cam": "track",
+      "shake": true,
+      "hi_tone": "red"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "Real fact: only eleven percent say the middle seat gets both armrests. Earl took the whole row.",
+   "claim_ids": [
+    "c1"
+   ],
+   "reveal": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_baggage_row",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "REAL",
+      "hi": "FACT",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "think",
+       "mood": "shock",
+       "x": 0.36,
+       "prop": "crown"
+      },
+      "bg": "toon_baggage_row",
+      "cam": "orbit"
+     },
+     {
+      "on": "only",
+      "head": "ONLY 11% SAY",
+      "hi": "MIDDLE GETS BOTH",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "look",
+       "mood": "shock",
+       "x": 0.36,
+       "prop": "crown"
+      },
+      "bg": "toon_baggage_row",
+      "cam": "track",
+      "hi_tone": "red"
+     },
+     {
+      "on": "earl",
+      "head": "EARL TOOK",
+      "hi": "THE WHOLE ROW",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "smug",
+       "x": 0.36,
+       "prop": "crown"
+      },
+      "bg": "toon_baggage_row",
+      "cam": "vertigo",
+      "shake": true,
+      "hi_tone": "red"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "Who really owns the middle armrest?",
+   "claim_ids": [
+    "c1"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "toon_baggage",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "WHO OWNS THE",
+      "hi": "MIDDLE ARMREST?",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "smug",
+       "x": 0.36,
+       "prop": "crown"
+      },
+      "bg": "toon_baggage",
+      "cam": "spin"
+     }
+    ]
+   }
+  }
+ ],
+ "metadata": {
+  "youtube_title": "I Won the Airplane Armrest War and My Row Went to Baggage Claim",
+  "hashtags": [
+   "#AirplaneEtiquette",
+   "#Funny",
+   "#Animation"
+  ]
+ }
+}
