@@ -1,0 +1,23 @@
+{
+  "episode_id": "2026-12-14-car-wash-washed-earl-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b1f0e29bee0e9daae058384"
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b1f0e295f81751efe2f4928"
+    },
+    "youtube": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b1f0e2a5f81751efe2f492a"
+    }
+  },
+  "due_at": "2026-12-13T23:01:11.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1797197351/mayday/episodes/2026-12-14-car-wash-washed-earl-01-en/e1dccde2b959c40c4331.mp4"
+}
