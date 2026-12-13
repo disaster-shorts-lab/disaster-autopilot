@@ -154,15 +154,31 @@ subtítulos karaoke y cuenta atrás; escenarios 3D de dibujos con Earl 2D que ha
 **Acabado 3D «clay» (Luis, 11-12-2026, tras comparar con el taller de ChatGPT):** sombreado suave tipo plástico, bisel proporcional en cada caja, «cavity» (cantos claros, huecos oscuros) y contorno fino; los colores no cambian (`LOOK`/`CAVITY` en `Toon3D.tsx`, test). Lo que importa es la FORMA: objetos hechos de piezas a escala real (cajones, tiradores, juntas).
 **Cámara dinámica (Luis, 12-12-2026: «cambios de cámara en el mismo plano, mucho dinamismo, dopamina pura»):** cada beat puede llevar `cam`: `whip` (latigazo al entrar), `orbit`/`spin` (gira alrededor de Earl), `track`, `crane`, `dutch`, `vertigo` (dolly-zoom: Earl igual, el fondo se estira) y, solo en planos de detalle, `crash`/`push`. Con `cam` el cambio de beat es corte seco. Ninguno agranda a Earl.
 **Ideas aprobadas por Luis (12-12-2026, tras analizar Shorts virales de animación):**
-- **Empezar por el momento más loco** (fotograma 0 = el clímax, p. ej. Earl ya convertido en tostadora), luego volver al principio. Siempre.
+- ~~Empezar por el momento más loco. Siempre.~~ Desde el 14-12-2026 es una opción más de la entrada (`opening: climax_first`): ver «Experimentos del humor».
 - **Efecto de sonido en cada movimiento de cámara** (whoosh en el latigazo, golpe en el zoom de choque, público…): a prueba.
 - **Earl exagerado tipo dibujo animado** (estirarse y aplastarse, ojos que saltan, sudor, piernas en remolino) cuando el vídeo lo pida.
 - **Gag que irrumpe** (algo inesperado entra en plano cada pocos segundos) cuando tenga sentido en la historia.
 - **Personaje secundario fijo** que le lleve la contraria a Earl (con su voz).
 - **Formato «¿Qué pasaría si…?»** («What if…»): la situación absurda llevada al extremo.
 - **Temas de actualidad en EE. UU.** (Navidad, Super Bowl, Hacienda…).
-- NO: pregunta final de dos opciones (Luis: no encaja en este estilo). Sin respuesta (no aplicar sin preguntar): bucle perfecto y bajar a 20–25 s.
+- NO: pregunta final de dos opciones (Luis: no encaja en este estilo). Bucle perfecto y bajar a 20–25 s: desde el 14-12-2026 son opciones del banco (`ending: loop`, `length: short`; Luis: «probar 1000 cosas»).
 Luis irá ajustándolo: cada ajuste se añade ahí sin perder los anteriores.
+
+## Experimentos del humor (Luis, 14-12-2026: «si tocamos siempre la misma tecla no vamos a cambiar nada; 6 intentos al día, repetir lo que sobresale, analizar lo que va mal»)
+- Banco de variables en `cutaway/experiments.json` (motor, sirve a los dos canales): entrada, formato, final, dato real, duración, quién narra,
+  mecánica de chiste, ritmo, música, tema y estilo de título, cada una con muchas opciones. **Añadir opciones nuevas cada día** que se te ocurran
+  (con su `how`; `ready: false` si necesitan algo nuevo en el motor, y se construye antes de usarla).
+- Cada vídeo de humor desde el 14-12-2026 lleva `"exp": {pieza: opción}` (validador: `experiments.check`, la opción se cumple de verdad en el
+  guion y la ficha). Con `exp` ya NO son obligatorios en el humor: el dato real, la pregunta final, `ending_first`, protagonista/promesa ni
+  55–100 palabras; la duración la marca `exp.length`. Siguen todas las normas de calidad (tamaños, escenarios completos, cortes secos, karaoke,
+  tacos tapados, lo que se presente como dato real es verdad y con fuente).
+- Antes de escribir un vídeo: `python -m cutaway.engine.experiments plan` → combinación propuesta. 2 de cada 3 vídeos **explotan** (lo que va
+  ganando en cada pieza, cambiando solo una) y 1 de cada 3 **explora** (las opciones menos probadas). Se usa tal cual salvo que no encaje con la
+  idea; entonces se cambia la idea, no el experimento.
+- Medir: `python -m cutaway.engine.experiments report` (cada opción con sus vídeos y su puntuación: visitas y % visto relativos a la mediana del
+  canal, solo con ≥24 h de vida). Cifras en `_performance.json` (Buffer).
+- **Autopsia** de cada vídeo con puntuación < 0,5 (la mitad de la mediana): mirar el primer segundo, el título, el tema y la construcción, y apuntar
+  en `_performance.json` (`autopsy`) por qué falló. Lo que sobresalga (> 1,5) se repite al día siguiente cambiando una sola pieza.
 
 ## Normas de viralidad (Luis, 3-12-2026: «haz los cambios necesarios para que tengan la mayor probabilidad de hacerse virales»)
 Obligatorias desde el 3-12-2026 (Luis: «que se apliquen ya»); el validador (`_viral_rules`) y el publicador (`cutaway/engine/release_rules.py`) bloquean si no se cumplen.
