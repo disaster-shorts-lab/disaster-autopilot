@@ -1,0 +1,112 @@
+{
+  "episode_id": "2026-12-14-car-wash-washed-earl-01-en",
+  "title": "The car wash sensor thought Earl's trucker hat was a hood and washed him instead of his truck",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 1.0,
+  "duration_s": 30.53,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 4.23
+    },
+    {
+      "id": "s2",
+      "start_s": 4.23,
+      "seconds": 2.33
+    },
+    {
+      "id": "s3",
+      "start_s": 6.57,
+      "seconds": 2.3
+    },
+    {
+      "id": "s4",
+      "start_s": 8.87,
+      "seconds": 3.2
+    },
+    {
+      "id": "s5",
+      "start_s": 12.07,
+      "seconds": 3.7
+    },
+    {
+      "id": "s6",
+      "start_s": 15.77,
+      "seconds": 3.1
+    },
+    {
+      "id": "s7",
+      "start_s": 18.87,
+      "seconds": 3.67
+    },
+    {
+      "id": "s8",
+      "start_s": 22.53,
+      "seconds": 5.53
+    },
+    {
+      "id": "s9",
+      "start_s": 28.07,
+      "seconds": 2.47
+    }
+  ],
+  "sources": [
+    {
+      "id": "sherwood",
+      "title": "Sherwood News — Car wash subscriptions are big business (Oct 10, 2025), citing Mister Car Wash Q2 2025 results",
+      "url": "https://sherwood.news/business/carwash-subscriptions-bigbusiness/"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "text": "Mister Car Wash reported over 2.2 million members (Q2 2025).",
+      "source_ids": [
+        "sherwood"
+      ]
+    },
+    {
+      "id": "c2",
+      "text": "Subscriptions now account for 76% of wash sales at Mister Car Wash (Q2 2025).",
+      "source_ids": [
+        "sherwood"
+      ]
+    }
+  ],
+  "metadata": {
+    "youtube_title": "The Car Wash Washed Me Instead of My Truck",
+    "hashtags": [
+      "#CarWash",
+      "#Funny",
+      "#Animation"
+    ]
+  },
+  "synthetic_media": true,
+  "cover_s": 2.5,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 78.0,
+      "local_moving_pct": 77.9,
+      "dead_pct": 22.0,
+      "longest_dead_s": 0.23,
+      "moving_area_pct": 22.6,
+      "composition_change_s": 2.03,
+      "hard_cuts": 4
+    },
+    "duration_s": 30.53,
+    "lufs": -14.2,
+    "size_mb": 13.9
+  },
+  "audio_sync": {
+    "cuts": 8,
+    "on_beat_pct": 87.5,
+    "median_offset_ms": 59
+  }
+}

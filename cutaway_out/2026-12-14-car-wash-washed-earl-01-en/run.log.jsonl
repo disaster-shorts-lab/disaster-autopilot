@@ -1,0 +1,13 @@
+{"ts": "2026-12-13T21:13:45", "event": "episode_valid", "episode": "2026-12-14-car-wash-washed-earl-01-en", "scenes": 9, "words": 92}
+{"ts": "2026-12-13T21:13:46", "event": "voice_models_available", "models": ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]}
+{"ts": "2026-12-13T21:13:56", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-13T21:13:56", "event": "voice_pauses", "before_s": 30.26, "after_s": 29.13, "removed_s": 1.13, "longest_gap_s": 0.15}
+{"ts": "2026-12-13T21:13:56", "event": "voice_paced", "raw_s": 30.26, "tight_s": 29.13, "tempo": 1.0, "wps": 3.16}
+{"ts": "2026-12-13T21:14:01", "event": "subtitles_forced", "match": 1.0, "words": 92}
+{"ts": "2026-12-13T21:14:01", "event": "voice_acted", "duration_s": 29.37}
+{"ts": "2026-12-13T21:14:01", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-13T21:14:01", "event": "timeline", "method": "forced", "duration_s": 30.53, "cuts": [4.23, 6.57, 8.87, 12.07, 15.77, 18.87, 22.53, 28.07]}
+{"ts": "2026-12-13T21:14:02", "event": "sfx_done"}
+{"ts": "2026-12-13T21:14:02", "event": "payoff", "at": [22.53]}
+{"ts": "2026-12-13T21:20:52", "event": "render_done", "seconds": 410.2}
+{"ts": "2026-12-13T21:21:27", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 78.0, "local_moving_pct": 77.9, "dead_pct": 22.0, "longest_dead_s": 0.23, "moving_area_pct": 22.6, "composition_change_s": 2.03, "hard_cuts": 4}, "duration_s": 30.53, "lufs": -14.2, "size_mb": 13.9}
