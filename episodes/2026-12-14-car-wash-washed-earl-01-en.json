@@ -1,0 +1,453 @@
+{
+ "episode_id": "2026-12-14-car-wash-washed-earl-01-en",
+ "title": "The car wash sensor thought Earl's trucker hat was a hood and washed him instead of his truck",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "pursuit",
+ "format": "humor",
+ "captions_style": "karaoke",
+ "loop": false,
+ "hook": {
+  "type": "ending_first"
+ },
+ "experiment": "Clímax primero (Earl encerado, camioneta sucia) + la máquina te confunde con el coche; túnel y recinto de lavado nuevos",
+ "protagonist": {
+  "name": "Earl",
+  "goal": "get his truck washed"
+ },
+ "promise": {
+  "line": "Your truck stayed filthy.",
+  "payoff": "s8"
+ },
+ "variety_exception": "Luis 12-12-2026: «solo se renderizan vídeos de HUMOR con Earl» · máquina en automático, 3 vídeos de humor al día",
+ "characters": [],
+ "sources": [
+  {
+   "id": "sherwood",
+   "title": "Sherwood News — Car wash subscriptions are big business (Oct 10, 2025), citing Mister Car Wash Q2 2025 results",
+   "url": "https://sherwood.news/business/carwash-subscriptions-bigbusiness/"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "text": "Mister Car Wash reported over 2.2 million members (Q2 2025).",
+   "source_ids": [
+    "sherwood"
+   ]
+  },
+  {
+   "id": "c2",
+   "text": "Subscriptions now account for 76% of wash sales at Mister Car Wash (Q2 2025).",
+   "source_ids": [
+    "sherwood"
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "Your car wash waxed you, Earl. Your truck stayed filthy.",
+   "claim_ids": [
+    "c1"
+   ],
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_carwash_wax",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "THE CAR WASH",
+      "hi": "WASHED EARL",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_carwash_wax",
+      "cam": "whip",
+      "hi_tone": "red"
+     },
+     {
+      "on": "truck",
+      "head": "YOUR TRUCK:",
+      "hi": "STILL FILTHY",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "facepalm",
+       "mood": "angry",
+       "x": 0.5
+      },
+      "bg": "toon_washlot_mud",
+      "cam": "crash",
+      "insert": "tip",
+      "shake": true,
+      "hi_tone": "red"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "Rewind. You join the unlimited wash club.",
+   "claim_ids": [
+    "c1"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "toon_washlot",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "REWIND",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "smug",
+       "x": 0.5
+      },
+      "bg": "toon_washlot",
+      "cam": "spin"
+     },
+     {
+      "on": "unlimited",
+      "head": "UNLIMITED",
+      "hi": "WASH CLUB",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "happy",
+       "x": 0.5
+      },
+      "bg": "toon_washlot",
+      "cam": "track"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "The scanner reads your trucker hat as a hood.",
+   "claim_ids": [
+    "c1"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "toon_washlot_scan",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "THE SCANNER",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "look",
+       "mood": "smug",
+       "x": 0.5
+      },
+      "bg": "toon_washlot_scan",
+      "cam": "orbit"
+     },
+     {
+      "on": "hood",
+      "head": "YOUR HAT =",
+      "hi": "A HOOD",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_washlot_scan",
+      "cam": "crash",
+      "insert": "tip",
+      "hi_tone": "red"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "The brushes grab you. Turns out you're dirtier than the truck.",
+   "claim_ids": [
+    "c1"
+   ],
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_carwash",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "THE BRUSHES",
+      "hi": "GRAB EARL",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "scared",
+       "x": 0.5
+      },
+      "bg": "toon_carwash",
+      "cam": "whip",
+      "hi_tone": "red"
+     },
+     {
+      "on": "dirtier",
+      "head": "DIRTIER",
+      "hi": "THAN THE TRUCK",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "facepalm",
+       "mood": "angry",
+       "x": 0.5
+      },
+      "bg": "toon_carwash",
+      "cam": "dutch"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "Triple foam. Hot wax. Your mullet shines like a hubcap.",
+   "claim_ids": [
+    "c1"
+   ],
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_carwash_wax",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "TRIPLE FOAM",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_carwash",
+      "cam": "spin"
+     },
+     {
+      "on": "hot",
+      "head": "HOT WAX",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "scared",
+       "x": 0.5
+      },
+      "bg": "toon_carwash_wax",
+      "cam": "crane",
+      "hi_tone": "red"
+     },
+     {
+      "on": "mullet",
+      "head": "MULLET SHINES",
+      "hi": "LIKE A HUBCAP",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "smug",
+       "x": 0.5
+      },
+      "bg": "toon_carwash_wax",
+      "cam": "vertigo"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "You yell for help. Your truck honks back, jealous.",
+   "claim_ids": [
+    "c1"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "toon_washlot_bill",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "HELP!",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "scared",
+       "x": 0.5
+      },
+      "bg": "toon_washlot_bill",
+      "cam": "track"
+     },
+     {
+      "on": "truck",
+      "head": "TRUCK HONKS",
+      "hi": "JEALOUS",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "angry",
+       "x": 0.5
+      },
+      "bg": "toon_washlot_bill",
+      "cam": "orbit",
+      "hi_tone": "red"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "The attendant charges forty bucks. Human wash isn't in the plan.",
+   "claim_ids": [
+    "c1"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "toon_washlot_bill",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "THE ATTENDANT",
+      "hi": "CHARGES $40",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "angry",
+       "x": 0.5
+      },
+      "bg": "toon_washlot_bill",
+      "cam": "whip",
+      "hi_tone": "red"
+     },
+     {
+      "on": "human",
+      "head": "HUMAN WASH:",
+      "hi": "NOT IN PLAN",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "facepalm",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_washlot_bill",
+      "cam": "crash",
+      "insert": "tip",
+      "hi_tone": "red"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "Real fact: subscriptions are seventy-six percent of Mister Car Wash sales. Earl's a subscription now.",
+   "claim_ids": [
+    "c2"
+   ],
+   "reveal": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_washlot",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "REAL FACT",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "think",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_washlot",
+      "cam": "orbit"
+     },
+     {
+      "on": "seventy-six",
+      "head": "76% OF WASH SALES:",
+      "hi": "SUBSCRIPTIONS",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "look",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_washlot",
+      "cam": "track"
+     },
+     {
+      "on": "earl's",
+      "head": "EARL IS",
+      "hi": "A SUBSCRIPTION",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "smug",
+       "x": 0.5
+      },
+      "bg": "toon_carwash_wax",
+      "cam": "vertigo",
+      "hi_tone": "red"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s9",
+   "narration": "Would you let a car wash scrub you for free?",
+   "claim_ids": [
+    "c1"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "toon_carwash",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "WOULD YOU LET IT",
+      "hi": "SCRUB YOU?",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "smug",
+       "x": 0.5
+      },
+      "bg": "toon_carwash",
+      "cam": "spin"
+     }
+    ]
+   }
+  }
+ ],
+ "metadata": {
+  "youtube_title": "The Car Wash Washed Me Instead of My Truck",
+  "hashtags": [
+   "#CarWash",
+   "#Funny",
+   "#Animation"
+  ]
+ }
+}

@@ -776,6 +776,14 @@
     "url": "https://youtube.com/shorts/cDYrVqEBQkQ"
    },
    "video": "https://github.com/disaster-shorts-lab/disaster-autopilot/blob/renders/cutaway_out/2026-12-13-hoa-paved-lawn-01-en/final.mp4"
+  },
+  {
+   "id": "2026-12-14-car-wash-washed-earl-01-en",
+   "case": "The car wash sensor reads Earl's trucker hat as a hood and washes him instead of his truck; sets: car wash tunnel (and hot wax with his muddy truck at the exit), car wash lot with pay kiosk, vacuums and attendant booth (hood scan, human-wash bill, muddy truck)",
+   "pillar": "comedy",
+   "style": "infographic",
+   "status": "queued",
+   "note": "Producción automática 00:00 (salida 14-12 a las 00:00 Madrid)"
   }
  ],
  "series_pending": []
