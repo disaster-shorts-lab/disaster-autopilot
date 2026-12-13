@@ -244,12 +244,14 @@ const CAMS: Record<string, CamDef> = {
   toon_baggage: { pos: [0, 2.4, 8.5], look: [0, 1.4, -6], fov: 46, stand: 0.8, orbit: 0.9 },
   toon_hoa: { pos: [0, 3.0, 11], look: [0, 2.4, -4], fov: 44, stand: 1.1 },
   toon_clubhouse: { pos: [0, 2.4, 8.5], look: [0, 1.5, -6], fov: 46, stand: 0.6, orbit: 0.9 },
+  toon_curb: { pos: [0, 3.0, 11], look: [0, 2.2, -4], fov: 44, stand: 1.1 },
+  toon_attic: { pos: [0, 2.2, 8.5], look: [0, 1.4, -1.5], fov: 46, stand: 0.6, orbit: 0.9 },
 };
 /** Dirección del sol de cada escenario (la misma que su k.light): el personaje 2D se sombrea y proyecta sombra igual que el 3D. */
 const SUN: Record<string, [number, number, number]> = {
   toon_suburb: [6, 10, 6], toon_river: [-6, 9, 5], toon_nursery: [3, 9, 7], toon_corn: [-5, 10, 6], toon_airport: [6, 10, 6],
   toon_driveway: [6, 10, 6], toon_locked: [6, 10, 6], toon_cornroad: [-5, 10, 6],
-  toon_whitehouse: [6, 10, 6], toon_launch: [-6, 8, 6], toon_liftoff: [-6, 8, 6], toon_living: [4, 9, 6], toon_highway: [6, 10, 6], toon_forest: [4, 10, 4], toon_coffee: [3, 9, 7], toon_garage: [4, 9, 6], toon_trailer: [6, 10, 6], toon_mall: [6, 10, 6], toon_oval: [3, 9, 7], toon_kitchen: [4, 9, 6], toon_gas: [6, 10, 6], toon_bowling: [3, 9, 6], toon_laundro: [4, 9, 6], toon_rodeo: [-6, 12, 4], toon_xmasyard: [5, 10, 7], toon_hardware: [3, 9, 6], toon_substation: [-5, 10, 6], toon_checkout: [3, 9, 6], toon_lot: [6, 10, 6], toon_dmv: [3, 9, 6], toon_heaven: [5, 10, 7], toon_cabin: [2, 9, 8], toon_baggage: [3, 9, 6], toon_hoa: [6, 10, 6], toon_clubhouse: [3, 9, 6],
+  toon_whitehouse: [6, 10, 6], toon_launch: [-6, 8, 6], toon_liftoff: [-6, 8, 6], toon_living: [4, 9, 6], toon_highway: [6, 10, 6], toon_forest: [4, 10, 4], toon_coffee: [3, 9, 7], toon_garage: [4, 9, 6], toon_trailer: [6, 10, 6], toon_mall: [6, 10, 6], toon_oval: [3, 9, 7], toon_kitchen: [4, 9, 6], toon_gas: [6, 10, 6], toon_bowling: [3, 9, 6], toon_laundro: [4, 9, 6], toon_rodeo: [-6, 12, 4], toon_xmasyard: [5, 10, 7], toon_hardware: [3, 9, 6], toon_substation: [-5, 10, 6], toon_checkout: [3, 9, 6], toon_lot: [6, 10, 6], toon_dmv: [3, 9, 6], toon_heaven: [5, 10, 7], toon_cabin: [2, 9, 8], toon_baggage: [3, 9, 6], toon_hoa: [6, 10, 6], toon_clubhouse: [3, 9, 6], toon_curb: [5, 10, 7], toon_attic: [3, 9, 6],
 };
 export const sunOf = (name: string) => SUN[toonBase(name)] ?? SUN.toon_suburb;
 export const PERSON_M = 1.8, MAX_PERSON_FRAC = 0.25;   // = world_rules.py: persona de 1,8 m y nunca más de 1/4 del alto de pantalla
@@ -318,7 +320,7 @@ export function personOnSet(name: string, t: number, fx: number, frac?: number, 
 }
 
 /** Cielo de cada escenario abajo (= ComedySets): la niebla de distancia es de ese color, así el horizonte se funde con el cielo. */
-const HORIZON: Record<string, number> = { toon_xmasyard: 0x26365e, toon_substation: 0x26365e, toon_gas: 0xf2e2c4, toon_rodeo: 0xf0c890, toon_mall: 0xdfe9f2, toon_heaven: 0xffe6ee, toon_river: 0xe8d2a8, toon_launch: 0xffd49a, toon_liftoff: 0xffd49a };
+const HORIZON: Record<string, number> = { toon_curb: 0x26365e, toon_xmasyard: 0x26365e, toon_substation: 0x26365e, toon_gas: 0xf2e2c4, toon_rodeo: 0xf0c890, toon_mall: 0xdfe9f2, toon_heaven: 0xffe6ee, toon_river: 0xe8d2a8, toon_launch: 0xffd49a, toon_liftoff: 0xffd49a };
 /** Habitaciones completas (Luis, 12-12-2026: «si generas una habitación tienes que generar las 4 partes… desde el techo hasta los exteriores
  *  que se ven por la ventana»): paredes laterales hasta la pared de delante, pared de delante detrás de la cámara, techo con luces y, fuera,
  *  un patio con suelo, árboles, casas y cielo (cúpula) que se ve por las ventanas. La cámara nunca sale de la sala (camBounds). */
@@ -334,6 +336,7 @@ const ROOMS: Record<string, RoomDef> = {
   toon_cabin: { hx: 1.9, z0: -14.2, z1: 9.4, ceil: 2.45, side: 0xeef0f2, ceilC: 0xf6f6f4, plane: true },
   toon_baggage: { hx: 6.5, z0: -12.2, z1: 9.4, ceil: 4.6, side: 0xdfe4ea, ceilC: 0xf2f4f6 },
   toon_clubhouse: { hx: 6.5, z0: -12.2, z1: 9.4, ceil: 4.4, side: 0xe6dcc4, ceilC: 0xf4eee2 },
+  toon_attic: { hx: 5.5, z0: -3.2, z1: 9.4, ceil: 3.4, side: 0xb08a5a, ceilC: 0x8a6a44 },
 };
 function skyDome(k: Kit, top = "#5aa8e8", bot = "#dff1ff") {
   const cv = document.createElement("canvas"); cv.width = 4; cv.height = 64; const c = cv.getContext("2d")!;
@@ -400,7 +403,7 @@ function completeRoom(k: Kit, r: RoomDef) {
   const ck = k.group(r.plane ? 1.0 : 1.5, Math.min(2.6, r.ceil - 0.55), r.z1 - 0.16); ck.rotation.y = Math.PI; k.cyl(0.25, 0.25, 0.05, 0xffffff, 0, 0, 0, ck, 20).rotation.x = Math.PI / 2; k.box(0.02, 0.16, 0.01, 0x1d1d22, 0, 0.06, -0.03, 0.005, ck);
   yard(k, r.z0 - 0.2); skyDome(k);
 }
-const INDOOR = new Set(["toon_nursery", "toon_living", "toon_coffee", "toon_garage", "toon_oval", "toon_kitchen", "toon_bowling", "toon_laundro", "toon_hardware", "toon_checkout", "toon_dmv", "toon_cabin", "toon_baggage", "toon_clubhouse"]);
+const INDOOR = new Set(["toon_nursery", "toon_living", "toon_coffee", "toon_garage", "toon_oval", "toon_kitchen", "toon_bowling", "toon_laundro", "toon_hardware", "toon_checkout", "toon_dmv", "toon_cabin", "toon_baggage", "toon_clubhouse", "toon_attic"]);
 const NO_HILLS = new Set(["toon_launch", "toon_liftoff"]);
 
 /** Colinas lejanas en dos capas (el horizonte deja de ser una raya verde contra el cielo). */
@@ -2152,6 +2155,96 @@ function clubhouse(): Built {
   return camera(k, "toon_clubhouse");
 }
 
+// ------------------------------------------------------------------ ORYNAX, vídeo de prueba de Rocco (13-12-2026): el cubo de basura con Face ID
+let BIN: "" | "denied" | "welcome" | "cops" | "plate" = "";
+const withBin = (fn: () => Built, mode: typeof BIN) => () => { BIN = mode; try { return fn(); } finally { BIN = ""; } };
+/** Cubo de basura «inteligente» con ruedas (1,15 m): verde oscuro, tapa, asa, ruedas, cámara con piloto y pantalla en la tapa.
+ *  «»: SCAN FACE en azul · «denied»: ACCESS DENIED / RACCOON DETECTED en rojo con baliza girando · «welcome»: tapa abierta, WELCOME HOME, GARY
+ *  y cajas de pizza dentro · «cops»: OWNER: ROCCO / INTRUDER: GARY con la baliza. La pantalla es el plano de detalle (k.focus). */
+function smartBin(k: Kit, x: number, z: number, ry: number) {
+  const g = k.solid(k.group(x, 0, z), "bin"); g.rotation.y = ry;
+  k.box(0.66, 1.0, 0.74, 0x1f5a3a, 0, 0.56, 0, 0.06, g); k.box(0.7, 0.06, 0.08, 0x174a2e, 0, 1.0, -0.37, 0.02, g);   // cuerpo y asa
+  [-0.3, 0.3].forEach((wx) => { const w = k.cyl(0.11, 0.11, 0.07, 0x1d1d22, wx, 0.11, -0.36, g, 14); w.rotation.z = Math.PI / 2; });
+  const open = BIN === "welcome";
+  const lid = k.group(0, 1.06, -0.38, g); lid.rotation.x = open ? -1.9 : 0; k.box(0.72, 0.07, 0.8, 0x2a6a46, 0, 0.0, 0.4, 0.03, lid);
+  if (open) [0, 1, 2].forEach((i) => { k.box(0.5, 0.05, 0.5, i % 2 ? 0xf2e2c4 : 0xe8d0a8, 0.02 * i, 0.98 + i * 0.05, -0.02 * i, 0.01, g); });   // cajas de pizza dentro
+  const cam = k.group(0, 0.92, 0.375, g); k.box(0.16, 0.08, 0.04, 0x1d1d22, 0, 0, 0, 0.01, cam); k.ball(0.025, 0x3a8aff, 0, 0, 0.025, cam);
+  const red = BIN === "denied" || BIN === "cops", green = open;
+  const txt = BIN === "denied" ? ["ACCESS DENIED", "RACCOON", "DETECTED"] : open ? ["WELCOME HOME,", "GARY :)"] : BIN === "cops" ? ["OWNER: ROCCO", "INTRUDER:", "GARY"] : ["FACE ID", "SCAN FACE", "TO OPEN"];
+  const sc = label(k, txt, 0.52, 0.34, "#0a0a12", red ? "#ff4a4a" : green ? "#3aff7a" : "#5ac8ff", 0, 0, 0, 0, true); sc.removeFromParent(); sc.position.set(0, 0.68, 0.375); g.add(sc); k.focus = sc;
+  if (red) { const bc = k.group(0.24, 1.12, -0.2, g); k.cyl(0.05, 0.06, 0.04, 0x3a3e46, 0, 0, 0, bc, 10); const b = k.ball(0.06, 0xff2a2a, 0, 0.06, 0, bc); const on = T(0xff2a2a, 0.95), off = T(0x5a1a1a);
+    k.ups.push((t) => { b.material = Math.floor(t * 5) % 2 ? on : off; }); }
+  const lbl = label(k, ["SMART BIN"], 0.4, 0.09, "#1f5a3a", "#ffffff", 0, 0, 0); lbl.removeFromParent(); lbl.position.set(0, 0.38, 0.375); g.add(lbl);
+  return g;
+}
+/** La acera de Gary de noche, en una calle de casas de EE. UU.: su casa con luz en el porche y garaje, camino y entrada de hormigón, el cubo
+ *  inteligente junto al buzón, el cubo azul de reciclaje, setos, farolas, árboles y las casas de los vecinos (exterior completo en 360°).
+ *  «cops»: dos coches de policía con las luces en la entrada, un agente y Gary en pijama señalando el cubo. */
+function curb(): Built {
+  const cops = BIN === "cops";
+  const k = new Kit(); k.light(0xb8c8ff, 0x6a7ab8, 0x3a4060, 5, 10, 7, 1.5); k.ground(0x4f8a4a);
+  const HZ = -7, S = 2.2;
+  k.house(0, HZ, 0xe8dcc8, 0x4a4e5a, 0, S, true);
+  [-0.82, 0.82].forEach((wx) => { const p = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 0.97), new THREE.MeshBasicMaterial({ color: 0xffe2a0 })); p.position.set(wx * S, 1.12 * S, HZ + 1.16 * S); p.userData.plane = true; k.s.add(p); });
+  const pl = k.group(0, 2.3, HZ + 1.16 * S + 0.08); pl.userData.air = true; k.ball(0.09, 0xfff2b0, 0, 0, 0, pl).material = T(0xfff2b0, 0.95);   // luz del porche
+  flat(k, 0xc8c4bc, 1.2, 4.2, 0, 0.012, -2.6);    // camino
+  flat(k, 0xb4b0a8, 3.4, 9.5, -6.2, 0.011, -1.8);  // entrada del coche (no es calzada)
+  // garaje adosado con puerta basculante
+  const gg = k.solid(k.group(-6.2, 0, HZ + 0.6), "garage"); k.box(3.6, 2.8, 3.6, 0xe8dcc8, 0, 1.4, 0, 0.04, gg); k.box(3.7, 0.16, 3.7, 0x4a4e5a, 0, 2.88, 0, 0.02, gg);   // tejado plano
+  const gd = k.box(2.9, 2.2, 0.05, 0xf2f2ee, 0, 1.1, 1.82, 0.02, gg); void gd; for (let y = 0.5; y < 2.2; y += 0.5) k.box(2.9, 0.03, 0.07, 0xc8c8c4, 0, y, 1.83, 0.005, gg);
+  // vecinos alrededor (calle completa) con ventanas encendidas
+  [[-13, -9, 0.3, 0xcfe3f5, 0x3f5a85], [13, -9, -0.3, 0xf6d0d6, 0x5a3a2a], [-16, 2.5, 1.25, 0xf2e8c8, 0x5a4a3a], [16, 2.5, -1.25, 0xd8ecd8, 0x6a3a2a], [-9, 16, Math.PI, 0xe8d8f0, 0x3a3a5a], [9, 16, Math.PI, 0xf2dcc0, 0x5a2a2a]].forEach(([x, z, ry, w, r]) => k.house(x, z, w, r, ry, 2.0));
+  // el cubo inteligente y el de reciclaje, junto al buzón al borde del césped
+  smartBin(k, 2.4, -0.6, -0.15);
+  const rc = k.solid(k.group(3.4, 0, -0.9), "bin"); rc.rotation.y = -0.1; k.box(0.6, 0.95, 0.68, 0x2a5ad6, 0, 0.5, 0, 0.06, rc); k.box(0.64, 0.06, 0.72, 0x2a4ab0, 0, 1.0, 0, 0.02, rc);
+  const rl = label(k, ["♻"], 0.24, 0.24, "#2a5ad6", "#ffffff", 0, 0, 0); rl.removeFromParent(); rl.position.set(0, 0.6, 0.345); rc.add(rl);
+  const post = k.solid(k.group(4.6, 0, -0.2), "mailbox"); k.cyl(0.05, 0.05, 1.0, 0x5a3a24, 0, 0.5, 0, post); k.box(0.32, 0.34, 0.55, 0x1d1d22, 0, 1.12, 0, 0.14, post);
+  const nm = label(k, ["GARY"], 0.4, 0.12, "#ffffff", "#1d1d22", 0, 0, 0); nm.removeFromParent(); nm.position.set(0.17, 1.12, 0); nm.rotation.y = Math.PI / 2; post.add(nm);
+  [[-5.6, -3.4], [5.6, -2.6], [7.4, -4.6]].forEach(([x, z], i) => k.bush(x, z, 1.0, 0x2f7a3a, i));
+  [[8.5, -3.0, 1.7], [-9.5, -2.6, 1.5], [9.6, 7.0, 1.6], [-5.5, 9.5, 1.8]].forEach(([x, z, s], i) => k.pine(x, z, s, 0x24603a, i));
+  streetLamp(k, -8.0, 2.2, true); streetLamp(k, 8.0, 2.2, true);
+  if (cops) {
+    policeCar(k, -2.4, -1.7, 0, 0); policeCar(k, -6.4, 4.2, 0.25, 1);   // el primero, en el césped y en plano
+    const cop = extra(k, -5.4, -0.6, 0x1d2a4a, 0x1d2a4a, 2, false, 0.5); void cop;
+    const gary = extra(k, 3.9, -2.4, 0x9fc8ff, 0xf2f2f2, 3, false, -0.6);   // Gary en pijama
+    const arm = k.group(-0.3, 1.4, 0.1, gary); k.cyl(0.05, 0.05, 0.6, 0x9fc8ff, 0, 0, 0.3, arm, 8).rotation.x = Math.PI / 2;   // señala el cubo
+  }
+  return camera(k, "toon_curb");
+}
+/** Guarida de Rocco en el desván de Gary: vigas, aislante rosa, ventana redonda con la calle de noche, montones de cosas brillantes, cajas de
+ *  Navidad, colchón viejo, linterna colgando y una mesa de cajas con platos de papel y ceras. «plate»: en la mesa, el plato con la cara humana
+ *  dibujada (plano de detalle) y bocetos tirados por el suelo. */
+function attic(): Built {
+  const plate = BIN === "plate";
+  const k = new Kit(); k.light(0xffe2b0, 0xd8c0a0, 0x5a4a3a, 3, 9, 6, 1.4);
+  flat(k, 0xffffff, 40, 30, 0, 0, -6).material = tiles("planks", "#a07a4e", "#8e6a42", 12);
+  room(k, 0xb08a5a, 0x9a7448, canvasTex(128, (c) => { c.fillStyle = "#b08a5a"; c.fillRect(0, 0, 128, 128); c.fillStyle = "#9a7448"; for (let x = 0; x < 128; x += 16) c.fillRect(x, 0, 3, 128); }, 8, 5), [[0, 2.0, 1.0, 1.0]]);
+  for (let x = -4.5; x <= 4.5; x += 1.5) { const b = k.box(0.18, 0.22, 12.4, 0x7a5a36, x, 3.2, 3.1, 0.02); b.userData.air = true; }   // vigas del techo
+  [[-4.2, -3.0], [4.2, -3.0]].forEach(([x, z]) => k.box(1.6, 1.2, 0.2, 0xf2a8b8, x, 0.9, z, 0.08));   // aislante rosa
+  // montones de cosas brillantes (tapas, latas, llaves, un trofeo)
+  const hoard = k.solid(k.group(-3.4, 0, -1.8), "hoard");
+  for (let i = 0; i < 14; i++) { const c = [0xd8d8dc, 0xd8a838, 0xc0c4cc, 0xd6262e][i % 4]; k.cyl(0.08 + 0.03 * (i % 3), 0.08 + 0.03 * (i % 3), 0.05, c, -0.5 + (i % 5) * 0.25, 0.03 + Math.floor(i / 5) * 0.06, -0.2 + 0.12 * (i % 3), hoard, 12); }
+  const tr = k.group(0.6, 0, -0.2, hoard); k.cyl(0.08, 0.12, 0.05, 0xd8a838, 0, 0.03, 0, tr, 12); k.cyl(0.03, 0.03, 0.2, 0xd8a838, 0, 0.15, 0, tr, 8); k.ball(0.11, 0xd8a838, 0, 0.32, 0, tr).scale.set(1, 0.8, 1);
+  // cajas de Navidad apiladas y colchón viejo
+  const bx = k.solid(k.group(3.6, 0, -2.2), "boxes"); [[0, 0], [0.7, 0], [0.35, 1]].forEach(([x, r]) => { k.box(0.66, 0.5, 0.5, 0xc89a5a, x, 0.25 + r * 0.5, 0, 0.03, bx); });
+  const xl = label(k, ["XMAS"], 0.4, 0.14, "#c89a5a", "#d6262e", 0, 0, 0); xl.removeFromParent(); xl.position.set(0.35, 0.75, 0.26); bx.add(xl);
+  const ms = k.solid(k.group(-1.6, 0, -2.4), "mattress"); k.box(1.9, 0.22, 0.9, 0xe8dcc8, 0, 0.11, 0, 0.08, ms); k.box(0.5, 0.12, 0.35, 0xffffff, -0.6, 0.28, 0, 0.05, ms);
+  // mesa de cajas de cartón con platos de papel y ceras (taller de disfraces)
+  const tb = k.solid(k.group(1.6, 0, -1.4), "table"); k.box(1.4, 0.7, 0.7, 0xb88a52, 0, 0.35, 0, 0.03, tb); k.box(1.5, 0.04, 0.8, 0xc89a62, 0, 0.72, 0, 0.01, tb);
+  for (let i = 0; i < 4; i++) k.cyl(0.13, 0.11, 0.015, 0xffffff, -0.45 + i * 0.03, 0.75 + i * 0.015, 0.1, tb, 18);   // pila de platos
+  [0xd6262e, 0x2a6ad6, 0x1d1d22, 0xf2c84a].forEach((c, i) => { const cr = k.cyl(0.012, 0.012, 0.11, c, 0.15 + i * 0.06, 0.755, 0.22, tb, 6); cr.rotation.z = Math.PI / 2; });
+  if (plate) {
+    const fp = k.group(0.25, 0.9, 0.0, tb); fp.rotation.x = -0.35; k.cyl(0.17, 0.15, 0.015, 0xffffff, 0, 0, 0, fp, 24).rotation.x = Math.PI / 2;
+    const face = label(k, ["◉  ◉", "▲", "‿‿‿"], 0.24, 0.24, "#ffffff", "#1d1d22", 0, 0, 0); face.removeFromParent(); face.position.z = 0.01; fp.add(face); k.focus = face;
+    const hl = label(k, ["HUMAN", "FACE v7"], 0.22, 0.08, "#ffffff", "#d6262e", 0, 0, 0); hl.removeFromParent(); hl.position.set(0, -0.2, 0.01); fp.add(hl);
+    [[-0.6, -0.4], [2.8, 0.1], [0.9, -0.7]].forEach(([x, z], i) => { const sk = k.cyl(0.13, 0.11, 0.015, 0xffffff, x, 0.01, z, undefined, 18); sk.rotation.z = 0.2 * i; });   // bocetos fallidos por el suelo
+  }
+  const fl = k.group(-0.4, 3.0, -1.2); fl.userData.air = true; k.cyl(0.008, 0.008, 0.5, 0x1d1d22, 0, 0.25, 0, fl, 4); k.cyl(0.05, 0.04, 0.22, 0x2a2e36, 0, -0.1, 0, fl, 10); k.ball(0.05, 0xfff2b0, 0, -0.22, 0, fl).material = T(0xfff2b0, 0.95);
+  k.ups.push((t) => { fl.rotation.z = 0.06 * Math.sin(t * 1.4); });
+  const sg = label(k, ["ROCCO'S", "NO HUMANS"], 1.0, 0.5, "#8a6a44", "#ffd23a", -2.8, 2.3, -3.02); void sg;
+  return camera(k, "toon_attic");
+}
+
 const SETS: Record<string, () => Built> = { toon_suburb: () => suburb(), toon_driveway: () => suburb("driveway"), toon_locked: () => suburb("locked"), toon_cornroad: () => corn(true), toon_river: river, toon_nursery: nursery, toon_corn: () => corn(), toon_airport: airport,
   toon_whitehouse: whitehouse, toon_launch: () => launch(false), toon_liftoff: () => launch(true), toon_living: living, toon_highway: highway, toon_forest: forest, toon_coffee: coffee,
   toon_suburb_tip: withTip(() => suburb("driveway"), "roll"), toon_living_tip: withTip(living), toon_airport_tip: withTip(airport), toon_whitehouse_tip: withTip(whitehouse), toon_liftoff_tip: withTip(() => launch(true)),
@@ -2169,7 +2262,9 @@ const SETS: Record<string, () => Built> = { toon_suburb: () => suburb(), toon_dr
   toon_lot: withShop(lot, ""), toon_lot_swat: withShop(lot, "swat"),
   toon_dmv: withDmv(dmv, ""), toon_dmv_wait: withDmv(dmv, "wait"), toon_heaven: heaven,
   toon_cabin: withArm(cabin, ""), toon_cabin_war: withArm(cabin, "war"), toon_baggage: withArm(baggage, ""), toon_baggage_row: withArm(baggage, "row"),
-  toon_hoa: withHoa(hoa, ""), toon_hoa_spy: withHoa(hoa, "spy"), toon_hoa_paved: withHoa(hoa, "paved"), toon_clubhouse: withHoa(clubhouse, ""), toon_clubhouse_fines: withHoa(clubhouse, "fines") };
+  toon_hoa: withHoa(hoa, ""), toon_hoa_spy: withHoa(hoa, "spy"), toon_hoa_paved: withHoa(hoa, "paved"), toon_clubhouse: withHoa(clubhouse, ""), toon_clubhouse_fines: withHoa(clubhouse, "fines"),
+  toon_curb: withBin(curb, ""), toon_curb_denied: withBin(curb, "denied"), toon_curb_welcome: withBin(curb, "welcome"), toon_curb_cops: withBin(curb, "cops"),
+  toon_attic: withBin(attic, ""), toon_attic_plate: withBin(attic, "plate") };
 export const TOON_SETS = Object.keys(SETS);
 
 
@@ -2319,7 +2414,9 @@ function buildRocco3D(k: Kit) {
     const soda = k.group(0, -0.34, 0.09, A.el); k.cyl(0.05, 0.05, 0.15, 0xd6262e, 0, 0, 0, soda); k.cyl(0.052, 0.052, 0.03, 0xe8e8e8, 0, 0.07, 0, soda);
     const pizza = k.group(0, -0.34, 0.08, A.el); const sl = k.mesh(new THREE.ConeGeometry(0.16, 0.02, 3), 0xf2c060, 0, 0, 0, 0.005, pizza); sl.rotation.x = Math.PI / 2;
     [[0.02, 0.03], [-0.03, -0.02], [0.03, -0.05]].forEach(([x, y]) => k.cyl(0.022, 0.022, 0.012, 0xc8282e, x, 0.012, y, pizza, 10));
-    return { phone, banana, soda, pizza };
+    const plate = k.group(0, -0.36, 0.1, A.el); k.cyl(0.15, 0.13, 0.012, 0xffffff, 0, 0, 0, plate, 22).rotation.x = Math.PI / 2;   // plato con cara humana (vídeo del cubo)
+    const pf = label(k, ["◉  ◉", "▲", "‿‿‿"], 0.2, 0.2, "#ffffff", "#1d1d22", 0, 0, 0); pf.removeFromParent(); pf.position.z = 0.008; plate.add(pf);
+    return { phone, banana, soda, pizza, plate };
   };
   const PL = mkProps(LA), PR = mkProps(RA);
   // cabeza

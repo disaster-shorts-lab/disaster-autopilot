@@ -23,7 +23,9 @@ Responde a Luis en español. Proyecto: Shorts verticales en inglés sobre desast
 - Lo de cada canal NO es motor: `channel.json` (marca, cuentas, hashtags, `humor.narrator` y `humor.voice`) y `episodes/`.
 - Todo cambio del motor se hace aquí y debe servir a los dos canales: nada de marca ni de Earl escritos a mano; los tests que usan
   episodios de Mayday van por `cutaway/tests/refdata.py` (`ref()`, `mayday_only`), y `export_motor.py` copia esos episodios de referencia.
-- ORYNAX: humor con personaje PROPIO (no Earl), pendiente de que Luis lo elija; hasta entonces `validate._channel_humor_rules` bloquea su humor.
+- ORYNAX: humor con personaje PROPIO, **Rocco el mapache** (voz Puck, elegido por Luis el 13-12-2026). **Claude produce ORYNAX** igual que
+  Mayday Atlas (ChatGPT solo propone ideas en la nave). Los escenarios nuevos de ORYNAX también se construyen aquí (son motor) y llegan a
+  `motor/` con la sincronización o con `install_motor.py`. Primer vídeo de prueba: cubo con Face ID (`toon_curb*`, `toon_attic*`, 13-12-2026).
 
 ## Elegir caso (norma de Luis, 27-11-2026)
 - Lo que más se vuelve viral: gancho muy fuerte, accidente muy trágico (más víctimas), explicación clara y sencilla de la causa, y caso conocido en EE. UU.

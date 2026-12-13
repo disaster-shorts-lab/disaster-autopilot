@@ -499,7 +499,13 @@
     "toon_hoa_spy",
     "toon_hoa_paved",
     "toon_clubhouse",
-    "toon_clubhouse_fines"
+    "toon_clubhouse_fines",
+    "toon_curb",
+    "toon_curb_denied",
+    "toon_curb_welcome",
+    "toon_curb_cops",
+    "toon_attic",
+    "toon_attic_plate"
   ],
   "info_tones": [
     "white",
