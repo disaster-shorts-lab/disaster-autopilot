@@ -726,8 +726,37 @@
    "case": "Earl wins the airplane armrest war and his seat row ends up on the baggage carousel; sets: airplane cabin 3-3 (and taped-border war), baggage claim carousel (and his row riding it)",
    "pillar": "comedy",
    "style": "infographic",
-   "status": "queued",
-   "note": "Producción automática 19:00 (13-12-2026)"
+   "status": "scheduled",
+   "note": "Producción automática 19:00. YouTube por la API directa (ya había 2 Shorts por Buffer en 24 h; el post de YouTube en Buffer se borró antes de que fallara): privado con publicación programada a las 19:00",
+   "render_run": 49134419995,
+   "render": {
+    "qa": "passed",
+    "duration_s": 32.3,
+    "audio_sync_on_beat_pct": 100.0
+   },
+   "scheduled_at": "2026-12-13T19:00+01:00",
+   "published": {
+    "mode": "later",
+    "networks": [
+     "instagram",
+     "tiktok",
+     "youtube"
+    ],
+    "hashtag_set": "A",
+    "publish_run": 49136244951,
+    "buffer": {
+     "instagram": "6b1ecc5e57640054288c7cf2",
+     "tiktok": "6b1ecc5ecc218f1d97b7cffd"
+    },
+    "youtube": {
+     "via": "direct",
+     "url": "https://youtube.com/shorts/2ixwxN6A3IQ",
+     "privacy": "private",
+     "publish_at": "2026-12-13T18:00:37Z",
+     "publish_run": 49137002906
+    }
+   },
+   "video": "https://github.com/disaster-shorts-lab/disaster-autopilot/blob/renders/cutaway_out/2026-12-13-armrest-war-01-en/final.mp4"
   }
  ],
  "series_pending": []
