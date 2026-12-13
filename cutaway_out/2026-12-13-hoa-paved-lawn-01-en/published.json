@@ -1,0 +1,25 @@
+{
+  "episode_id": "2026-12-13-hoa-paved-lawn-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b1ef16c4e5641fbccdf3f9e"
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b1ef16d409ff957988bc608"
+    },
+    "youtube": {
+      "ok": true,
+      "via": "direct",
+      "post_id": "cDYrVqEBQkQ",
+      "url": "https://youtube.com/shorts/cDYrVqEBQkQ",
+      "privacy": "private"
+    }
+  },
+  "due_at": "2026-12-13T20:30:33.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1797189994/mayday/episodes/2026-12-13-hoa-paved-lawn-01-en/f348a6d48ce6c1f20df8.mp4"
+}
