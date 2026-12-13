@@ -14,10 +14,37 @@
     },
     "youtube": {
       "ok": true,
-      "via": "buffer",
-      "post_id": "6b1ecc5f4e5641fbccd3f18d"
+      "via": "direct",
+      "post_id": "2ixwxN6A3IQ",
+      "url": "https://youtube.com/shorts/2ixwxN6A3IQ",
+      "privacy": "private"
     }
   },
-  "due_at": "2026-12-13T18:00:28.000Z",
-  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1797180508/mayday/episodes/2026-12-13-armrest-war-01-en/1333d76ffc5e5f4e7bca.mp4"
+  "due_at": "2026-12-13T18:00:37.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1797180508/mayday/episodes/2026-12-13-armrest-war-01-en/1333d76ffc5e5f4e7bca.mp4",
+  "history": [
+    {
+      "mode": "later",
+      "due_at": "2026-12-13T18:00:28.000Z",
+      "posts": {
+        "instagram": {
+          "ok": true,
+          "via": "buffer",
+          "post_id": "6b1ecc5e57640054288c7cf2"
+        },
+        "tiktok": {
+          "ok": true,
+          "via": "buffer",
+          "post_id": "6b1ecc5ecc218f1d97b7cffd"
+        },
+        "youtube": {
+          "ok": true,
+          "via": "direct",
+          "post_id": "2ixwxN6A3IQ",
+          "url": "https://youtube.com/shorts/2ixwxN6A3IQ",
+          "privacy": "private"
+        }
+      }
+    }
+  ]
 }
