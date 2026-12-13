@@ -3,6 +3,7 @@
 Deja en <repo>/motor/ el motor exportado (export_motor.py) y en <repo>/.github/workflows/ sus flujos:
   motor-render.yml  (render de un episodio, mismo proceso y controles que Mayday Atlas)
   motor-publish.yml (publicar con el Buffer del canal; YouTube con respaldo directo si hay credenciales)
+  motor-buffer-delete.yml (borra posts programados en el Buffer del canal: aprobación por defecto)
   motor-sync.yml    (trae cada día la última versión del motor desde Mayday Atlas, pasa los tests y la integra)
 No toca nada fuera de motor/ ni los flujos propios del canal. channel.json y episodes/ del canal se crean solo si no existen.
 Uso: python scripts/dev/install_motor.py <ruta_repo_canal>
@@ -101,6 +102,8 @@ def install(repo: Path) -> None:
     (wfd / "motor-render.yml").write_text(motorize((src / "cutaway-render.yml").read_text(), "Motor - Render episodes", "motor-render"))
     (wfd / "motor-publish.yml").write_text(motorize((src / "mayday-publish.yml").read_text(), "Motor - Publicar episodio", "motor-publish"))
     (wfd / "motor-sync.yml").write_text(SYNC)
+    # borrar lo programado cuando Luis dice «no» antes de la salida (aprobación por defecto en los dos canales, 13-12-2026)
+    (wfd / "motor-buffer-delete.yml").write_text(motorize((src / "buffer-delete-posts.yml").read_text(), "Motor - Borrar posts de Buffer", "motor-buffer-delete"))
     if not (motor / "channel.json").exists():
         print("AVISO: falta motor/channel.json (identidad del canal): créalo antes de producir")
 
