@@ -1,0 +1,112 @@
+{
+  "episode_id": "2026-12-13-hoa-paved-lawn-01-en",
+  "title": "Earl's HOA fined his grass until they paved his lawn and charged him to park on it",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.979,
+  "duration_s": 31.33,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 3.87
+    },
+    {
+      "id": "s2",
+      "start_s": 3.87,
+      "seconds": 3.63
+    },
+    {
+      "id": "s3",
+      "start_s": 7.5,
+      "seconds": 2.57
+    },
+    {
+      "id": "s4",
+      "start_s": 10.07,
+      "seconds": 3.27
+    },
+    {
+      "id": "s5",
+      "start_s": 13.33,
+      "seconds": 3.6
+    },
+    {
+      "id": "s6",
+      "start_s": 16.93,
+      "seconds": 2.7
+    },
+    {
+      "id": "s7",
+      "start_s": 19.63,
+      "seconds": 4.37
+    },
+    {
+      "id": "s8",
+      "start_s": 24.0,
+      "seconds": 4.7
+    },
+    {
+      "id": "s9",
+      "start_s": 28.7,
+      "seconds": 2.63
+    }
+  ],
+  "sources": [
+    {
+      "id": "fcar",
+      "title": "Foundation for Community Association Research — 2025 Statistical Review (press release, April 1, 2026)",
+      "url": "https://natlawreview.com/press-releases/us-surpasses-373000-community-associations-housing-model-reaches-new-heights"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "text": "78.1 million Americans, nearly 1 in 4, live in community associations and occupy 29.6 million housing units.",
+      "source_ids": [
+        "fcar"
+      ]
+    },
+    {
+      "id": "c2",
+      "text": "In 2025, 373,000 community associations operate across the U.S.",
+      "source_ids": [
+        "fcar"
+      ]
+    }
+  ],
+  "metadata": {
+    "youtube_title": "My HOA Paved My Lawn and Made Me Pay to Park on It",
+    "hashtags": [
+      "#HOA",
+      "#Funny",
+      "#Animation"
+    ]
+  },
+  "synthetic_media": true,
+  "cover_s": 2.32,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 79.8,
+      "local_moving_pct": 79.8,
+      "dead_pct": 20.2,
+      "longest_dead_s": 0.03,
+      "moving_area_pct": 20.1,
+      "composition_change_s": 1.84,
+      "hard_cuts": 5
+    },
+    "duration_s": 31.33,
+    "lufs": -14.0,
+    "size_mb": 12.6
+  },
+  "audio_sync": {
+    "cuts": 8,
+    "on_beat_pct": 87.5,
+    "median_offset_ms": 37
+  }
+}

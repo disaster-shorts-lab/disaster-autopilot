@@ -1,0 +1,13 @@
+{"ts": "2026-12-13T19:11:29", "event": "episode_valid", "episode": "2026-12-13-hoa-paved-lawn-01-en", "scenes": 9, "words": 97}
+{"ts": "2026-12-13T19:11:29", "event": "voice_models_available", "models": ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]}
+{"ts": "2026-12-13T19:11:40", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-13T19:11:40", "event": "voice_pauses", "before_s": 35.92, "after_s": 30.0, "removed_s": 5.92, "longest_gap_s": 0.22}
+{"ts": "2026-12-13T19:11:41", "event": "voice_paced", "raw_s": 35.92, "tight_s": 30.0, "tempo": 1.0, "wps": 3.23}
+{"ts": "2026-12-13T19:11:49", "event": "subtitles_forced", "match": 0.979, "words": 97}
+{"ts": "2026-12-13T19:11:49", "event": "voice_acted", "duration_s": 30.18}
+{"ts": "2026-12-13T19:11:49", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-13T19:11:49", "event": "timeline", "method": "forced", "duration_s": 31.33, "cuts": [3.87, 7.5, 10.07, 13.33, 16.93, 19.63, 24.0, 28.7]}
+{"ts": "2026-12-13T19:11:50", "event": "sfx_done"}
+{"ts": "2026-12-13T19:11:50", "event": "payoff", "at": [24.0]}
+{"ts": "2026-12-13T19:23:25", "event": "render_done", "seconds": 694.2}
+{"ts": "2026-12-13T19:24:09", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 79.8, "local_moving_pct": 79.8, "dead_pct": 20.2, "longest_dead_s": 0.03, "moving_area_pct": 20.1, "composition_change_s": 1.84, "hard_cuts": 5}, "duration_s": 31.33, "lufs": -14.0, "size_mb": 12.6}
