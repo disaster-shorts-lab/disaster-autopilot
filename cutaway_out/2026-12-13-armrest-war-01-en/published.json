@@ -1,0 +1,23 @@
+{
+  "episode_id": "2026-12-13-armrest-war-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b1ecc5e57640054288c7cf2"
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b1ecc5ecc218f1d97b7cffd"
+    },
+    "youtube": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b1ecc5f4e5641fbccd3f18d"
+    }
+  },
+  "due_at": "2026-12-13T18:00:28.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1797180508/mayday/episodes/2026-12-13-armrest-war-01-en/1333d76ffc5e5f4e7bca.mp4"
+}
