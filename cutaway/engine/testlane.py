@@ -33,7 +33,7 @@ EAST = [(44.815, -66.95)]                                    # West Quoddy Head 
 WEST = [(48.16, -124.73), (38.95, -123.74), (32.72, -117.17)]  # Cape Alava (WA), Point Arena y San Diego (CA): último anochecer
 GAP_MAIN = timedelta(minutes=75)                             # sin pisar las salidas de los vídeos de verdad
 EVERY = timedelta(hours=2)
-MAX_TRIES = 4
+MAX_TRIES = 7   # 14-12-2026: la primera prueba bajó de 15 a 3 errores en 4 intentos; con más margen llega
 
 
 # ------------------------------------------------------------------ sol (ecuación de NOAA, precisión de ~1 min)
@@ -197,12 +197,21 @@ RELEASE FILE EXAMPLE (instagram/tiktok/youtube texts):
 
 HASHTAGS: the release must use "hashtag_set": "{hs}" and these hashtags: {tags}
 
+CHECKLIST (the validator rejects these most often):
+- On-screen headline (beats): change the headline at least every 11 spoken words (add beats).
+- "experiment": one sentence, 8–140 characters, saying what this video tests.
+- Respect the exact word range of the "length" option, and every option of the experiment literally (music, title style, ending…).
+- Comedy scenes that state no real fact: "framing": true (no claim_ids).
+- In 3D sets, never 2D objects: every object must be in the 3D set. No sitting pose without a 3D seat.
+- Release: yt_hook {{event, people}} and BOTH words must appear in the YouTube title.
+
 RECENT VIDEOS (do NOT repeat these ideas): {json.dumps([e.get('case') or e.get('title') for e in recent], ensure_ascii=False)}
 
 Answer with ONLY a JSON object: {{"episode": {{...}}, "release": {{...}}}}"""
     base = base.replace("{hs}", hs).replace("{tags}", " ".join(tags))
     if errors:
-        base += f"\n\nYOUR PREVIOUS ANSWER FAILED THE VALIDATOR. Fix ALL of these and answer again with the full JSON:\n- " + "\n- ".join(errors[:40])
+        base += ("\n\nYOUR PREVIOUS ANSWER FAILED THE VALIDATOR. Change ONLY what these errors mention and keep everything else exactly as it was "
+                 "(do not rewrite the jokes or the structure). Answer again with the full JSON:\n- " + "\n- ".join(errors[:40]))
         base += f"\n\nPrevious answer:\n{(prev or '')[:40000]}"
     return base
 
@@ -212,6 +221,26 @@ def _parse(txt: str) -> dict:
     if not m:
         raise ValueError("la respuesta no trae JSON")
     return json.loads(m.group(0))
+
+
+def autofix(ep: dict, rel: dict) -> None:
+    """Arreglos mecánicos que no tocan el guion: el conjunto de hashtags que toca y la frase del experimento."""
+    from . import release_rules
+    sets = release_rules.hashtag_sets()
+    prev = release_rules.previous_set(ep.get("episode_id", "x"))
+    hs = "B" if prev == "A" else "A"
+    other = {t.lower() for k, v in sets.items() if k != hs for t in v}
+    rel["hashtag_set"] = hs
+    for net in ("instagram", "tiktok", "youtube"):
+        t = (rel.get(net) or {}).get("text")
+        if not isinstance(t, str):
+            continue
+        t = re.sub(r"#\w+", lambda m: "" if m.group(0).lower() in other else m.group(0), t)
+        miss = [h for h in sets.get(hs, []) if h.lower() not in t.lower()]
+        rel[net]["text"] = re.sub(r"[ \t]{2,}", " ", t).rstrip() + ((" " + " ".join(miss)) if miss else "")
+    x = str(ep.get("experiment") or "").strip()
+    if len(x) > 140:
+        ep["experiment"] = x[:137].rstrip() + "…"
 
 
 def check(ep: dict, rel: dict) -> list[str]:
@@ -241,6 +270,7 @@ def write(slot: datetime) -> Path:
             ep, rel = out["episode"], out["release"]
             ep["lane"], ep["test_slot"], ep["exp"] = "test", slot.isoformat(), {**(ep.get("exp") or {}), **plan["exp"]}   # manda el plan
             ep["written_by"] = model
+            autofix(ep, rel)
             errors = check(ep, rel)
         except (ValueError, KeyError, TypeError) as e:
             errors = [f"JSON no válido: {e}"]
