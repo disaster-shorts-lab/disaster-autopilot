@@ -5,6 +5,10 @@
    {
     "episode": "2026-12-14-forever-trial-01-en",
     "why": "revisión visual: Overlapping on-screen text in several frames: in frames 1 and 2, 'OF' overlaps 'EXISTENCE'; in frames 11 and 12, the status text ('EXPIRED', 'PART TWO?') overlaps the 'ACME CORP' banner, making the latter difficult to read. · (revisado por gemini/gemini-3-flash-preview)"
+   },
+   {
+    "episode": "2026-12-14-forever-trial-r2-01-en",
+    "why": "QA NO superado: sin manifest"
    }
   ]
  },
