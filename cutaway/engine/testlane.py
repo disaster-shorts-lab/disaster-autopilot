@@ -261,6 +261,9 @@ def check(ep: dict, rel: dict) -> list[str]:
 def write(slot: datetime) -> Path:
     from . import experiments, free_ai
     plan = experiments.plan("explore", seed=slot.isoformat())
+    B = experiments.bank()
+    if "fact" in plan["exp"] and "none" in B.get("fact", {}).get("options", {}):
+        plan["exp"]["fact"] = "none"   # sin Claude nadie comprueba la fuente: las pruebas no afirman datos reales
     errors, prev, log = None, None, []
     for i in range(MAX_TRIES):
         txt, model, _ = free_ai.preguntar(build_prompt(slot, plan, errors, prev), timeout=400)
