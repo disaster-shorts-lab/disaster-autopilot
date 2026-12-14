@@ -13,6 +13,10 @@
    {
     "episode": "2026-12-14-forever-trial-r3-01-en",
     "why": "el render falló"
+   },
+   {
+    "episode": "2026-12-14-forever-trial-r4-01-en",
+    "why": "revisión visual: Broken 3D: several frames show floating/detached limbs (Gary's arms in frames 4, 9, and 12; the main character's arm in frame 12; cow legs in frames 1-3). · Overlapping on-screen text: 'RULE 1: NO DYING' is partially behind the silo in frame 2, and 'RULE 2' is behind the flagpoles in frames 4 and 5. · Text mismatch: frame 10 is missing the word 'four' from the script line 'Gary says rule four', and frame 3 is missing 'contract breach' from the script line 'dying is a contract br"
    }
   ]
  },
