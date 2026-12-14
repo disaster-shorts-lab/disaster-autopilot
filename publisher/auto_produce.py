@@ -90,7 +90,9 @@ def confirm(ep_id: str, statuses: dict[str, dict]) -> tuple[bool, dict]:
     e = _entry(d, ep_id)
     links = {n: s.get("externalLink") for n, s in statuses.items() if s.get("externalLink")}
     sent = all((s.get("status") or "").lower() == "sent" or s.get("via") == "direct" for s in statuses.values())
-    e.setdefault("published", {})["status_check"] = {n: s.get("status") or s.get("via") for n, s in statuses.items()}
+    if not isinstance(e.get("published"), dict):
+        e["published"] = {}
+    e["published"]["status_check"] = {n: s.get("status") or s.get("via") for n, s in statuses.items()}
     if links:
         e["published"]["links"] = links
     failed = [n for n, s in statuses.items() if (s.get("status") or "").lower() in ("error", "failed") or s.get("query_error")]
@@ -108,7 +110,8 @@ def due_unconfirmed(now: datetime | None = None) -> list[str]:
     now = now or datetime.now(timezone.utc)
     out = []
     for e in _load()["episodes"]:
-        due = (e.get("published") or {}).get("due_at")
+        pub = e.get("published")
+        due = pub.get("due_at") if isinstance(pub, dict) else None   # entradas antiguas: "published" era texto
         if e.get("status") != "scheduled" or not due:
             continue
         t = datetime.fromisoformat(due.replace("Z", "+00:00"))
