@@ -14,13 +14,10 @@ def graphql_string(s):
 
 def video_asset(platform, video_url, thumb_ms=None, thumb_url=None):
     """Vídeo para Buffer con su portada (Luis, 14-12-2026: el fotograma con el título en grande).
-    Instagram y TikTok: thumbnailOffset (ms dentro del vídeo). YouTube: thumbnailUrl (imagen pública)."""
+    Las tres redes: metadata.thumbnailOffset (ms dentro del vídeo). Buffer RECHAZA thumbnailUrl en vídeo (probado el 14-12-2026:
+    «social networks do not accept custom video thumbnail images»), así que thumb_url no se envía."""
     parts = ["url: " + graphql_string(video_url)]
-    if thumb_url and platform == "youtube":
-        u = urlsplit(thumb_url)
-        if u.scheme == "https" and u.hostname:
-            parts.append("thumbnailUrl: " + graphql_string(thumb_url))
-    if thumb_ms is not None and platform in ("instagram", "tiktok"):
+    if thumb_ms is not None:
         parts.append("metadata: { thumbnailOffset: " + str(max(0, int(thumb_ms))) + " }")
     return "{ video: { " + " ".join(parts) + " } }"
 
