@@ -83,6 +83,9 @@ Cambios grandes de aspecto (rediseñar personajes, estilo nuevo, personajes nuev
   parque temático, Comic-Con, almacén tipo Costco, Times Square, NASCAR, lucha libre, tailgate, gimnasio, mansión de reality, tienda de
   tecnología, graduación, Las Vegas, Hollywood, pantano, barbacoa de Texas, paseo marítimo, spring break, pickleball, streamer, piso
   diminuto, Black Friday): lista y piezas en `mejoras/backlog.md`.
+- **Espiral de giros** (`format: spiral`, fijado en `humor.focus_exp`; referencia @elrizoloco «¿Y si te pierdes en Fabrik?», 14-12-2026):
+  situación cotidiana → 4–5 giros absurdos → remate con sitio real. Caricaturas 3D `extras` (aspecto aprobado por Luis el 14-12-2026,
+  `humor.caricatures_approved`), gags `maze`/`xray`/`sfx_words`, música `club`/`stadium`. Detalle en EPISODE_FORMAT («Espiral de giros…»).
 - Escenarios 3D de dibujos (`toon_*`, `Toon3D.tsx`) y Earl 3D de dibujos (`buildEarl3D`) al 33 % del alto; acabado «clay»; objetos hechos de
   piezas a escala real.
 - Cámara dinámica por beat (`cam`): whip, orbit, spin, track, crane, dutch, vertigo; `crash`/`push` solo con `insert` (nunca a Earl).
