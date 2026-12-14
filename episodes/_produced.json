@@ -877,8 +877,27 @@
       "case": "Earl's three marriage proposals almost start a war; sets: army yard, drone park, fighter-jet park, MARRY ME cornfield (and news crew), firework backyard, December yard, tank-driver yard",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "queued",
-      "note": "Producción automática 19:00 (auto-produce.yml)"
+      "status": "scheduled",
+      "note": "Producción automática (GitHub) 19:00. QA superado (30.4 s, -14.0 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)",
+      "render_run": 49341484733,
+      "render": {
+        "qa": "passed",
+        "duration_s": 30.4,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 87.5
+      },
+      "scheduled_at": "2026-12-14T19:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok",
+          "youtube"
+        ],
+        "youtube_via": "buffer",
+        "due_at": "2026-12-14T17:59:33.000Z",
+        "publish_run": 49341484733
+      }
     }
   ],
   "series_pending": []
