@@ -66,6 +66,8 @@ def check(ep: dict) -> list[str]:
     B, x = bank(), ep["exp"]
     for d, spec in B.items():
         o = x.get(d)
+        if o is None and str(ep.get("episode_id", ""))[:10] < spec.get("since", "0000"):
+            continue   # pieza añadida después de este episodio
         if o not in spec["options"]:
             errs.append(f"exp.{d}: «{o}» no existe ({', '.join(spec['options'])})")
         elif spec["options"][o].get("ready") is False:
@@ -254,7 +256,9 @@ def plan(mode: str | None = None, seed: str | None = None) -> dict:
     def least(d: str, avoid: str | None = None) -> str:
         cands = [o for o in ready[d] if o != avoid] or ready[d]
         m = min(st[d][o]["n"] for o in cands)
-        return rnd.choice([o for o in cands if st[d][o]["n"] == m])
+        low = [o for o in cands if st[d][o]["n"] == m]
+        boost = [o for o in low if B[d]["options"][o].get("boost")]   # lo que Luis pide probar primero
+        return rnd.choice(boost or low)
 
     def best(d: str) -> str | None:
         sc = [(st[d][o]["score"], o) for o in ready[d] if st[d][o]["score"] is not None and len(st[d][o]["scored"]) >= 2]

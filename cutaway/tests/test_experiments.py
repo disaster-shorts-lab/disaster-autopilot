@@ -28,7 +28,7 @@ def _ep(lines: list[str], exp: dict, **kw) -> dict:
 
 
 EXP = {"opening": "mid_action", "format": "story", "ending": "twist", "fact": "none", "length": "short", "pov": "third",
-       "joke": "escalation", "pace": "fast", "music": "pursuit", "topic": "tech", "title": "i_statement"}
+       "joke": "escalation", "pace": "fast", "music": "pursuit", "topic": "tech", "title": "i_statement", "cast": "solo"}
 SHORT = ["Earl is stuck inside the car wash.", "The brushes think his hat is a hood.", "Triple foam hits him in the face.",
          "Hot wax turns his mullet into chrome.", "His truck drives out without him, sparkling clean.", "Earl waves goodbye from the dryer."]
 
@@ -104,3 +104,9 @@ def test_plan_never_picks_retired_options(monkeypatch):
     keep = list(B["opening"]["options"])[0]
     for mode in ("explore", "exploit"):
         assert X.plan(mode, seed="r")["exp"]["opening"] == keep
+
+
+def test_plan_tries_boosted_options_first():
+    B = X.bank()
+    boosted = {o for o, v in B["topic"]["options"].items() if v.get("boost")}
+    assert boosted and X.plan("explore", seed="b")["exp"]["topic"] in boosted
