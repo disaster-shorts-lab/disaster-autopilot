@@ -117,9 +117,10 @@
        "x": 0.5
       },
       "bg": "toon_proposal_park",
-      "cam": "dutch",
+      "cam": "push",
       "hi": "AIR BASE",
-      "hi_tone": "red"
+      "hi_tone": "red",
+      "insert": "tip"
      }
     ]
    }
@@ -158,8 +159,9 @@
        "x": 0.5
       },
       "bg": "toon_proposal_jets",
-      "cam": "track",
-      "hi": "CLINGY"
+      "cam": "crash",
+      "hi": "CLINGY",
+      "insert": "tip"
      }
     ]
    }
@@ -197,9 +199,10 @@
        "x": 0.5
       },
       "bg": "toon_proposal_corn",
-      "cam": "track",
+      "cam": "push",
       "hi": "FIRST CONTACT",
-      "hi_tone": "red"
+      "hi_tone": "red",
+      "insert": "tip"
      }
     ]
    }
@@ -404,10 +407,11 @@
        "x": 0.68
       },
       "bg": "toon_war_yes",
-      "cam": "crane",
+      "cam": "crash",
       "hi": "TANK DRIVER",
       "shake": true,
-      "hi_tone": "red"
+      "hi_tone": "red",
+      "insert": "tip"
      }
     ]
    },

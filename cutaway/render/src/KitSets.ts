@@ -107,6 +107,7 @@ export const PROPS: Record<string, PropFn> = {
     if (o.hair) { const h = C(o, "hairC", 0x6a3a1a); k.ball(0.21, h, 0, 1.66, -0.05, g); if (o.dress) k.box(0.36, 0.42, 0.14, h, 0, 1.45, -0.14, 0.07, g); }
     if (o.cap) { const c = C(o, "capC", 0x2a4a2a); k.cyl(0.21, 0.21, 0.12, c, 0, 1.76, 0, g, 16); k.box(0.3, 0.03, 0.18, 0x1d1d22, 0, 1.71, 0.18, 0.01, g); k.ball(0.035, 0xf2c84a, 0, 1.77, 0.21, g); }
     if (o.medals) for (let i = 0; i < 6; i++) k.ball(0.028, [0xf2c84a, 0xd6262e, 0x2a6ad6][i % 3], -0.14 + (i % 3) * 0.07, 1.25 - Math.floor(i / 3) * 0.08, 0.14, g);
+    if (o.focus) { k.focus = k.group(0, o.focusY ?? 1.25, 0, g); k.focus.userData.dist = 3.6; }   // plano de detalle (insert): busto
     if (o.veil) { const v = k.box(0.42, 0.5, 0.06, 0xffffff, 0, 1.55, -0.2, 0.03, g); void v; k.box(0.3, 0.05, 0.2, 0xffffff, 0, 1.8, -0.02, 0.02, g); } },
   tank(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "vehicle"); const c = C(o, "c", 0x6a7a3a), d = A.shade(c, 0.75);
     [-1, 1].forEach((s) => { k.box(3.6, 0.7, 0.5, 0x2a2a26, 0, 0.35, s * 0.85, 0.3, g); for (let i = -2; i <= 2; i++) k.cyl(0.24, 0.24, 0.52, 0x55554a, i * 0.68, 0.35, s * 0.85, g, 14).rotation.x = Math.PI / 2; });
@@ -119,6 +120,7 @@ export const PROPS: Record<string, PropFn> = {
     k.box(0.5, 0.18, 0.5, 0x3a3e46, 0, 0, 0, 0.07, g); const rots: O[] = []; [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => { k.box(0.06, 0.04, 0.42, 0x1d1d22, a * 0.3, 0.02, b * 0.3, 0.01, g).rotation.y = a * b * 0.78; const r = k.group(a * 0.46, 0.12, b * 0.46, g); k.box(0.46, 0.015, 0.05, 0x8a8e96, 0, 0, 0, 0.005, r); rots.push(r); });
     k.box(0.01, 0.35, 0.01, 0x1d1d22, 0, -0.26, 0, 0.001, g); k.box(0.3, 0.2, 0.22, 0xd6262e, 0, -0.52, 0, 0.04, g);
     const ring = new A.THREE.Mesh(new A.THREE.TorusGeometry(0.11, 0.028, 8, 20), A.T(0xf2c84a, 0.5)); ring.position.set(0, -0.33, 0); g.add(ring); k.ball(0.055, 0xdff8ff, 0, -0.2, 0, g);
+    k.focus = g;
     k.ups.push((t: number) => { g.position.y = (o.y ?? 3.0) + 0.12 * Math.sin(t * 2.4); g.position.x = x + 0.15 * Math.sin(t * 1.3); rots.forEach((r, i) => { r.rotation.y = t * 30 + i; }); }); },
   jet(A, k, x, z, ry, o) { const g = k.group(x, o.y ?? 4.2, z); g.userData.air = true; g.rotation.y = ry; g.scale.setScalar(o.s ?? 0.8); const c = 0x8a94a4;
     const body = k.cyl(0.28, 0.34, 2.6, c, 0, 0, 0, g, 14); body.rotation.z = Math.PI / 2; const nose = new A.THREE.Mesh(new A.THREE.ConeGeometry(0.28, 0.8, 14), A.T(c)); nose.rotation.z = -Math.PI / 2; nose.position.x = 1.7; g.add(nose);
