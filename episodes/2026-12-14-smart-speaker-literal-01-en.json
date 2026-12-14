@@ -1,6 +1,6 @@
 {
  "episode_id": "2026-12-14-smart-speaker-literal-01-en",
- "title": "What If Earl's Smart Speaker Took Everything Literally?",
+ "title": "What If Your Smart Speaker Took Everything Literally?",
  "style": "infographic",
  "part": 1,
  "parts": 1,
@@ -9,18 +9,18 @@
  "format": "humor",
  "captions_style": "karaoke",
  "loop": false,
- "experiment": "Tutorial falso de 3 pasos en tercera persona + altavoz literal, silencio inicial con titular, dato real colado y corte seco en pleno caos",
+ "experiment": "Sátira de EE. UU.: tutorial falso, altavoz literal, silencio inicial, dato colado y corte seco",
  "exp": {
   "opening": "silent_title",
   "format": "fake_tutorial",
   "ending": "hard_cut",
   "fact": "woven",
   "length": "medium",
-  "pov": "third",
+  "pov": "first",
   "joke": "literal_machine",
   "pace": "beat_pause",
   "music": "tension_v2",
-  "topic": "tech",
+  "topic": "us_satire",
   "title": "what_if",
   "cast": "crowd",
   "upgrade": "none"
@@ -46,7 +46,7 @@
  "scenes": [
   {
    "id": "s1",
-   "narration": "Earl's three-step guide to smart speakers.",
+   "narration": "My three-step guide to smart speakers.",
    "visual": {
     "kind": "info",
     "bg": "toon_speakerhome",
@@ -86,7 +86,7 @@
   },
   {
    "id": "s2",
-   "narration": "Step one: keep it simple. He said, play some rock. Goodbye, television.",
+   "narration": "Step one: keep it simple. I said, play some rock. Goodbye, television.",
    "visual": {
     "kind": "info",
     "bg": "toon_speakerhome",
@@ -106,7 +106,7 @@
       "hi": "KEEP IT SIMPLE"
      },
      {
-      "head": "HE SAID:",
+      "head": "I SAID:",
       "graphic": {
        "type": "mascot",
        "who": "earl",
@@ -143,7 +143,7 @@
   },
   {
    "id": "s3",
-   "narration": "Step two: be specific. He said, make it rain. His living room is a lake now.",
+   "narration": "Step two: be specific. I said, make it rain. My living room is a lake now.",
    "visual": {
     "kind": "info",
     "bg": "toon_speakerhome",
@@ -163,7 +163,7 @@
       "hi": "BE SPECIFIC"
      },
      {
-      "head": "HE SAID:",
+      "head": "I SAID:",
       "graphic": {
        "type": "mascot",
        "who": "earl",
@@ -197,7 +197,7 @@
   },
   {
    "id": "s4",
-   "narration": "One in three Americans owns one of these. The other two are on his lawn, filming.",
+   "narration": "One in three Americans owns one of these. The other two are on my lawn, filming.",
    "visual": {
     "kind": "info",
     "bg": "toon_speakerlawn",
