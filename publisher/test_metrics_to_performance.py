@@ -28,3 +28,11 @@ def test_youtube_api_wins_over_stale_buffer_figures(tmp_path: Path, monkeypatch)
     s = v["stats"]["youtube"]
     assert s["views"] == 900 and s["likes"] == 7 and s["source"] == "youtube_api" and s["engagement_rate"] == 1.5
     assert v["links"]["youtube"] == link and 0 not in [h.get("views") for h in s["history"]]
+
+
+def test_youtube_is_measured_from_stored_link_when_buffer_fails(tmp_path: Path, monkeypatch):
+    """Buffer responde 429 (14-12-2026): YouTube se mide igual con el enlace ya guardado."""
+    monkeypatch.setattr(M, "youtube_stats", lambda ids: {i: {"views": 50, "likes": 1, "comments": 0} for i in ids})
+    perf = {"videos": [{"id": "ep1", "published_at": "2026-12-13T23:01", "links": {"youtube": "https://www.youtube.com/shorts/55DhN76zG4Y"}, "stats": {}}]}
+    assert M.merge(perf, {}, tmp_path, "2026-12-14T15:23") == 1
+    assert perf["videos"][0]["stats"]["youtube"]["views"] == 50
