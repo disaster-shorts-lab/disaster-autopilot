@@ -1,0 +1,26 @@
+{
+  "episode_id": "2026-12-14-proposal-war-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2023484ffc4a8bbcdf4397",
+      "cover_s": 1.12
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2023494ffc4a8bbcdf43a0",
+      "cover_s": 1.12
+    },
+    "youtube": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b20234b4ffc4a8bbcdf43a2",
+      "cover_s": 1.12
+    }
+  },
+  "due_at": "2026-12-14T17:59:33.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1797268293/mayday/episodes/2026-12-14-proposal-war-01-en/382646e0b08ca02f861a.mp4"
+}
