@@ -1,0 +1,159 @@
+name: Carril de prueba (IG + TikTok, sin Claude)
+
+# Luis, 14-12-2026: vídeos de PRUEBA solo en Instagram y TikTok para probar ideas, formatos y estilos nuevos, cada 2 h mientras
+# es de día en EE. UU. y sin pisar los vídeos de verdad. Lo escribe una IA gratuita (cutaway/engine/testlane.py) con los escenarios
+# ya hechos; el render y el QA son los MISMOS de siempre, más una revisión visual. Si algo falla, no se publica.
+# Pausa: crea el archivo PAUSA_PRUEBAS en la raíz del repo (o desactiva este flujo en Actions).
+on:
+  schedule:
+    - cron: "5,35 * * * *"
+  workflow_dispatch:
+    inputs:
+      slot:
+        description: "forzar un hueco (ISO, p. ej. 2026-12-15T13:00:00+01:00); vacío = el que toque"
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: test-lane
+  cancel-in-progress: false
+
+jobs:
+  write:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      episode: ${{ steps.w.outputs.episode }}
+      sha: ${{ steps.c.outputs.sha }}
+      hhmm: ${{ steps.d.outputs.hhmm }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: ¿Toca prueba?
+        id: d
+        run: |
+          [ -f PAUSA_PRUEBAS ] && { echo "carril de prueba en pausa"; echo "slot=" >> "$GITHUB_OUTPUT"; exit 0; }
+          if [ -n "${{ inputs.slot }}" ]; then
+            echo "slot=${{ inputs.slot }}" >> "$GITHUB_OUTPUT"
+            python3 -c "from datetime import datetime;print('hhmm='+datetime.fromisoformat('${{ inputs.slot }}').strftime('%H:%M'))" >> "$GITHUB_OUTPUT"
+          else
+            pip install -q pyyaml numpy
+            python -m cutaway.engine.testlane due
+          fi
+      - uses: actions/setup-python@v5
+        if: steps.d.outputs.slot != ''
+        with:
+          python-version: "3.12"
+      - name: Guion con IA gratuita (validado por el motor)
+        id: w
+        if: steps.d.outputs.slot != ''
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          CEREBRAS_API_KEY: ${{ secrets.CEREBRAS_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+        run: |
+          pip install -q pyyaml numpy
+          python -m cutaway.engine.testlane write "${{ steps.d.outputs.slot }}"
+      - name: Subir el episodio
+        id: c
+        if: steps.w.outputs.episode != ''
+        run: |
+          EP="${{ steps.w.outputs.episode }}"; ID="$(basename "$EP" .json)"
+          git config user.name "mayday-bot"; git config user.email "actions@users.noreply.github.com"
+          git add "$EP" "episodes/releases/$ID.json"
+          git commit -qm "prueba: $ID (IA gratuita, ${{ steps.d.outputs.hhmm }})"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep $((i * 7)); done
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  render:
+    needs: write
+    if: needs.write.outputs.episode != ''
+    uses: ./.github/workflows/cutaway-render.yml
+    with:
+      episode: ${{ needs.write.outputs.episode }}
+      ref: ${{ needs.write.outputs.sha }}
+      voice: gemini   # sin voz de reserva: una prueba nunca sale con peor voz
+    secrets: inherit
+
+  gate:
+    needs: [write, render]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      ok: ${{ steps.v.outputs.ok }}
+      minutes: ${{ steps.slot.outputs.minutes }}
+      mode: ${{ steps.slot.outputs.mode }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: QA técnico (el mismo de siempre)
+        id: qa
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ID="$(basename "${{ needs.write.outputs.episode }}" .json)"; R="${{ github.repository }}"
+          gh api "repos/$R/contents/cutaway_out/$ID/manifest.json?ref=renders" -H "Accept: application/vnd.github.raw" > /tmp/manifest.json || echo '{}' > /tmp/manifest.json
+          gh api "repos/$R/contents/cutaway_out/$ID/contact.jpg?ref=renders" -H "Accept: application/vnd.github.raw" > /tmp/contact.jpg || true
+          python publisher/auto_produce.py gate /tmp/manifest.json
+      - name: Revisión visual (Gemini mira la hoja de contacto)
+        id: v
+        if: steps.qa.outputs.ok == 'true'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          pip install -q pyyaml numpy
+          python -m cutaway.engine.testlane review "$(basename "${{ needs.write.outputs.episode }}" .json)" /tmp/contact.jpg
+      - name: Minutos hasta la salida
+        id: slot
+        run: python publisher/auto_produce.py slot "${{ needs.write.outputs.hhmm }}"
+
+  publish:
+    needs: [write, gate]
+    if: needs.gate.outputs.ok == 'true'
+    uses: ./.github/workflows/mayday-publish.yml
+    with:
+      episode: ${{ needs.write.outputs.episode }}
+      mode: ${{ needs.gate.outputs.mode }}
+      delay_minutes: ${{ needs.gate.outputs.minutes }}
+      networks: instagram,tiktok   # las pruebas nunca van a YouTube
+      youtube_via: buffer
+      confirm: PUBLICAR
+    secrets: inherit
+
+  record:
+    needs: [write, gate, publish]
+    if: always() && needs.write.outputs.episode != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apuntar en _produced.json
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          EP="${{ needs.write.outputs.episode }}"; ID="$(basename "$EP" .json)"; R="${{ github.repository }}"
+          git config user.name "mayday-bot"; git config user.email "actions@users.noreply.github.com"
+          raw() { gh api "repos/$R/contents/cutaway_out/$ID/$1?ref=renders" -H "Accept: application/vnd.github.raw"; }
+          raw manifest.json > /tmp/manifest.json || echo '{}' > /tmp/manifest.json
+          for i in 1 2 3 4 5; do
+            git pull -q --rebase origin main
+            if [ "${{ needs.publish.result }}" = "success" ] && raw published.json > /tmp/published.json; then
+              python publisher/auto_produce.py record --episode "$EP" --manifest /tmp/manifest.json --published /tmp/published.json \
+                --slot "${{ needs.write.outputs.hhmm }}" --render-run "${{ github.run_id }}" --publish-run "${{ github.run_id }}" --mode "${{ needs.gate.outputs.mode }}"
+            else
+              python3 - "$ID" <<'PY'
+          import json, sys
+          p = "episodes/_produced.json"; d = json.load(open(p)); i = sys.argv[1]
+          e = next((x for x in d["episodes"] if x.get("id") == i), None) or (d["episodes"].append({"id": i}) or d["episodes"][-1])
+          e.update({"lane": "test", "status": "not_published", "note": "Prueba no publicada: QA técnico o revisión visual no superados (ver la ejecución)"})
+          json.dump(d, open(p, "w"), ensure_ascii=False, indent=2); open(p, "a").write("\n")
+          PY
+            fi
+            git add episodes/_produced.json; git diff --cached --quiet && break
+            git commit -qm "prueba: $ID (${{ needs.publish.result == 'success' && 'programada' || 'no publicada' }})"
+            git push -q origin HEAD:main && break
+            git reset -q --hard HEAD~1; sleep $((i * 7))
+          done

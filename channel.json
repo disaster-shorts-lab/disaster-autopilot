@@ -66,6 +66,11 @@
       "voice": "Iapetus",
       "style": "Uptight, prissy, passive-aggressive 'perfect neighbor' in American English: crisp precise diction, slightly nasal, reads every line like an official HOA complaint; fast and dry, never shouting.",
       "note": "Diseño aprobado por Luis (14-12-2026): el vecino perfecto que denuncia a Earl. Voz Iapetus elegida por Luis."
-    }
+    },
+    "slots": [
+      "19:00",
+      "21:30",
+      "00:00"
+    ]
   }
 }

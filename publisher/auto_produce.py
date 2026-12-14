@@ -72,7 +72,7 @@ def record(ep_id: str, manifest: dict, published: dict, slot: str, render_run: s
     e.update({
         "status": "scheduled",
         "render_run": int(render_run) if str(render_run).isdigit() else render_run,
-        "render": {"qa": "passed" if qa.get("passed") else "failed", "duration_s": qa.get("duration_s"),
+        "render": {"qa": "passed" if qa.get("passed") else "failed", "duration_s": qa.get("duration_s"), "voice": manifest.get("voice_engine"),
                    "audio_sync_on_beat_pct": (manifest.get("audio_sync") or {}).get("on_beat_pct")},
         "scheduled_at": slot_minutes(slot)[2].strftime("%Y-%m-%dT%H:%M%z") if mode == "later" else published.get("due_at"),
         "published": {"mode": mode, "networks": sorted(posts), "youtube_via": (posts.get("youtube") or {}).get("via"),
@@ -80,6 +80,12 @@ def record(ep_id: str, manifest: dict, published: dict, slot: str, render_run: s
         "note": f"Producción automática (GitHub) {slot}. " + gate(manifest)[1]
                 + "; redes: " + ", ".join(f"{n} {'ok' if p.get('ok') else 'FALLO'} ({p.get('via')})" for n, p in posts.items()),
     })
+    epf = ROOT / "episodes" / f"{ep_id}.json"
+    try:
+        if json.loads(epf.read_text(encoding="utf-8")).get("lane") == "test":
+            e["lane"] = "test"
+    except (OSError, ValueError):
+        pass
     _save(d)
     return e
 
