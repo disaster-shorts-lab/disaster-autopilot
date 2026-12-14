@@ -1,0 +1,534 @@
+{
+ "episode_id": "2026-12-14-megaclub-bottle-01-en",
+ "title": "Could You Escape a Las Vegas Megaclub?",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "club",
+ "format": "humor",
+ "captions_style": "karaoke",
+ "loop": true,
+ "experiment": "Espiral de giros en una megadiscoteca de Las Vegas: el cartel primero, el club trata a Earl como una botella, bucle y dato real al final",
+ "exp": {
+  "opening": "object_closeup",
+  "format": "spiral",
+  "ending": "loop",
+  "fact": "end",
+  "length": "long",
+  "pov": "third",
+  "joke": "role_reversal",
+  "pace": "build",
+  "music": "club",
+  "topic": "us_satire",
+  "title": "question",
+  "cast": "solo",
+  "upgrade": "none"
+ },
+ "variety_exception": "Luis 12-12-2026: «solo se renderizan vídeos de HUMOR con Earl» · máquina en automático, 3 vídeos de humor al día",
+ "characters": [],
+ "sources": [
+  {
+   "id": "niosh",
+   "title": "CDC/NIOSH Science Bulletin — Understanding Noise Exposure Limits: Occupational vs. General Environmental Noise (2016)",
+   "url": "https://www.cdc.gov/niosh/bulletin/2016/noise.html"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "text": "Average Sound Exposure Levels Needed to Reach the Maximum Allowable Daily Dose of 100%: 15 minutes — 100 dB(A). For every 3-dB increase in noise level, the allowable exposure time is reduced by half.",
+   "source_ids": [
+    "niosh"
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "Earl walked into a Vegas megaclub Friday, looking for one bathroom.",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_clubhall",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "ONE BATHROOM",
+      "hi": "HOW HARD?",
+      "bg": "toon_clubhall",
+      "cam": "push",
+      "insert": "sign",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "walk",
+        "mood": "smug",
+        "x": 0.5
+       }
+      ]
+     },
+     {
+      "head": "FRIDAY",
+      "hi": "NIGHT ONE",
+      "bg": "toon_clubhall",
+      "cam": "whip",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "look",
+        "mood": "happy",
+        "x": 0.5
+       }
+      ],
+      "on": "megaclub"
+     },
+     {
+      "head": "JUST ONE",
+      "hi": "BATHROOM",
+      "bg": "toon_clubhall",
+      "cam": "track",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "walk",
+        "mood": "smug",
+        "x": 0.5
+       }
+      ],
+      "on": "looking"
+     }
+    ]
+   },
+   "framing": true
+  },
+  {
+   "id": "s2",
+   "narration": "Door one said restrooms. Behind it: another dance floor, and a frat boy calling him bro-seph.",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_clubhall",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "DOOR #1",
+      "hi": "RESTROOMS?",
+      "bg": "toon_clubhall",
+      "cam": "dutch",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "point",
+        "mood": "smug",
+        "x": 0.62
+       }
+      ]
+     },
+     {
+      "head": "SURPRISE",
+      "hi": "DANCE FLOOR",
+      "bg": "toon_club",
+      "cam": "crane",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "panic",
+        "mood": "shock",
+        "x": 0.5
+       }
+      ],
+      "on": "Behind",
+      "shake": true
+     },
+     {
+      "head": "HIS NAME IS",
+      "hi": "BRO-SEPH",
+      "bg": "toon_club",
+      "cam": "orbit",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "look",
+        "mood": "scared",
+        "x": 0.5
+       }
+      ],
+      "on": "frat",
+      "extras": [
+       "frat:d6262e",
+       "frat:2a6ad6"
+      ]
+     }
+    ]
+   },
+   "framing": true
+  },
+  {
+   "id": "s3",
+   "narration": "By Saturday, the bass moved his bladder into his shoulder. Good news: no more bathroom.",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_club",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "SATURDAY",
+      "hi": "THE BASS",
+      "bg": "toon_club",
+      "cam": "vertigo",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "struggle",
+        "mood": "scared",
+        "x": 0.5
+       },
+       {
+        "type": "maze",
+        "label": "LOST SINCE",
+        "day": "SATURDAY",
+        "at": 0,
+        "seed": 7
+       }
+      ]
+     },
+     {
+      "head": "BLADDER",
+      "hi": "IN SHOULDER",
+      "bg": "toon_club",
+      "cam": "track",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "panic",
+        "mood": "shock",
+        "x": 0.5
+       },
+       {
+        "type": "xray",
+        "organ": "BLADDER",
+        "from": "belly",
+        "to": "shoulder"
+       }
+      ],
+      "on": "moved"
+     },
+     {
+      "head": "GOOD NEWS",
+      "hi": "NO BATHROOM",
+      "bg": "toon_club",
+      "cam": "orbit",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "cheer",
+        "mood": "happy",
+        "x": 0.5
+       }
+      ],
+      "on": "good"
+     }
+    ]
+   },
+   "framing": true
+  },
+  {
+   "id": "s4",
+   "narration": "A bouncer picks him up, shakes him, and adds him to the bottle menu. Nine hundred dollars.",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_clubhall",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "THE BOUNCER",
+      "hi": "SHAKES HIM",
+      "bg": "toon_clubhall",
+      "cam": "spin",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "fall",
+        "mood": "shock",
+        "x": 0.5
+       }
+      ],
+      "shake": true
+     },
+     {
+      "head": "NOW ON THE",
+      "hi": "MENU",
+      "bg": "toon_club",
+      "cam": "whip",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "stand",
+        "mood": "scared",
+        "x": 0.5
+       }
+      ],
+      "on": "adds",
+      "hi_tone": "red"
+     },
+     {
+      "head": "EARL: ONE BOTTLE",
+      "hi": "$900",
+      "bg": "toon_club",
+      "cam": "dutch",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "facepalm",
+        "mood": "angry",
+        "x": 0.5
+       },
+       {
+        "type": "sfx_words",
+        "words": [
+         "$900",
+         "$900"
+        ]
+       }
+      ],
+      "on": "Nine",
+      "hi_tone": "red",
+      "shake": true
+     }
+    ]
+   },
+   "framing": true
+  },
+  {
+   "id": "s5",
+   "narration": "Six strangers with sparklers parade him to VIP. An influencer asks if he comes chilled.",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_club",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "VIP DELIVERY",
+      "hi": "WITH SPARKLERS",
+      "bg": "toon_club",
+      "cam": "track",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "hang",
+        "mood": "scared",
+        "x": 0.5
+       }
+      ],
+      "extras": [
+       "gymbro:ffd23a",
+       "fan:ff3ad0"
+      ]
+     },
+     {
+      "head": "SHE ASKS:",
+      "hi": "IS HE CHILLED?",
+      "bg": "toon_club",
+      "cam": "orbit",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "look",
+        "mood": "angry",
+        "x": 0.5
+       }
+      ],
+      "on": "influencer",
+      "extras": [
+       "influencer:3ad0ff"
+      ]
+     }
+    ]
+   },
+   "framing": true,
+   "pace": "fast"
+  },
+  {
+   "id": "s6",
+   "narration": "Sunday, they pop his hat like a cork. Monday, he is returned for being flat.",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_club",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "SUNDAY",
+      "hi": "POP!",
+      "bg": "toon_club",
+      "cam": "dutch",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "jump",
+        "mood": "shock",
+        "x": 0.5
+       },
+       {
+        "type": "sfx_words",
+        "words": [
+         "UNTZ",
+         "POP",
+         "UNTZ"
+        ]
+       }
+      ],
+      "shake": true
+     },
+     {
+      "head": "MONDAY",
+      "hi": "RETURNED: FLAT",
+      "bg": "toon_clubhall",
+      "cam": "crane",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "facepalm",
+        "mood": "angry",
+        "x": 0.5
+       }
+      ],
+      "on": "Monday",
+      "hi_tone": "red"
+     }
+    ]
+   },
+   "framing": true,
+   "pace": "fast"
+  },
+  {
+   "id": "s7",
+   "narration": "Tuesday, he walks out in Barstow, only able to say untz.",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_desert",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "TUESDAY",
+      "hi": "BARSTOW?",
+      "bg": "toon_desert",
+      "cam": "crane",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "walk",
+        "mood": "shock",
+        "x": 0.5
+       }
+      ]
+     },
+     {
+      "head": "LAST WORDS:",
+      "hi": "UNTZ UNTZ",
+      "bg": "toon_desert",
+      "cam": "orbit",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "cheer",
+        "mood": "happy",
+        "x": 0.5
+       },
+       {
+        "type": "sfx_words",
+        "words": [
+         "UNTZ",
+         "UNTZ",
+         "UNTZ"
+        ]
+       }
+      ],
+      "on": "only"
+     }
+    ]
+   },
+   "framing": true,
+   "pace": "fast"
+  },
+  {
+   "id": "s8",
+   "narration": "Real fact: at a hundred decibels, your ears get fifteen minutes. Earl can't hear that, so on Friday,",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_clubhall",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "REAL FACT",
+      "hi": "100 DECIBELS",
+      "bg": "toon_clubhall",
+      "cam": "track",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "point",
+        "mood": "smug",
+        "x": 0.62
+       }
+      ]
+     },
+     {
+      "head": "YOUR EARS GET",
+      "hi": "15 MINUTES",
+      "bg": "toon_club",
+      "cam": "whip",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "cover",
+        "mood": "shock",
+        "x": 0.5
+       }
+      ],
+      "on": "fifteen",
+      "hi_tone": "red"
+     },
+     {
+      "head": "EARL CAN'T",
+      "hi": "HEAR THAT",
+      "bg": "toon_clubhall",
+      "cam": "orbit",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "look",
+        "mood": "happy",
+        "x": 0.5
+       }
+      ],
+      "on": "Earl"
+     }
+    ]
+   },
+   "pace": "fast",
+   "claim_ids": [
+    "c1"
+   ]
+  }
+ ]
+}

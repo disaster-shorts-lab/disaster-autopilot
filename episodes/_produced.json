@@ -925,6 +925,14 @@
         "due_at": "2026-12-14T20:28:52.000Z",
         "publish_run": 49367562040
       }
+    },
+    {
+      "id": "2026-12-14-megaclub-bottle-01-en",
+      "case": "Earl gets lost in a Las Vegas megaclub looking for a bathroom and ends up on the bottle service menu; sets: clubhall, club, desert",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "queued",
+      "note": "Producción automática 00:00: en cola de render (GitHub)"
     }
   ],
   "series_pending": []
