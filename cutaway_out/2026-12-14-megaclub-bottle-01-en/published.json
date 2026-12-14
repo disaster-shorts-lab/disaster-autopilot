@@ -1,0 +1,28 @@
+{
+  "episode_id": "2026-12-14-megaclub-bottle-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b20605395f1294aacdcf7de",
+      "cover_s": 1.15
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b20605495f1294aacdcf7f5",
+      "cover_s": 1.15
+    },
+    "youtube": {
+      "ok": true,
+      "via": "direct",
+      "post_id": "UHlrVjuIQNI",
+      "url": "https://youtube.com/shorts/UHlrVjuIQNI",
+      "privacy": "private",
+      "buffer_error": "Buffer did not return a created draft post ID: You have already scheduled the maximum number of posts YouTube allows in a day (2). Please consider scheduling this post for another day."
+    }
+  },
+  "due_at": "2026-12-14T22:59:59.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1797283920/mayday/episodes/2026-12-14-megaclub-bottle-01-en/916bf6cdd785f75de135.mp4"
+}
