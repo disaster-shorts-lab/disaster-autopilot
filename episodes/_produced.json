@@ -818,6 +818,13 @@
       "lane": "test",
       "status": "not_published",
       "note": "Prueba no publicada: QA técnico o revisión visual no superados (ver la ejecución)"
+    },
+    {
+      "id": "2026-12-14-cart-war-01-en",
+      "lane": "test",
+      "prueba": true,
+      "status": "not_published",
+      "note": "Prueba no publicada: revisión visual: In frame 4, the text at the top 'DAY 3: THE' is cut off at the frame edge. · In frame 2, the visual shows a 'BANANAS 25¢' sign, which does not match the script text about locking truck tires with grocery bag ties. · Several frames have overlapping text that makes it difficult to read, such as in frame 10 where 'ONE MASSIVE CART MOUNTAIN' overlaps the 'FRESH MART' sign, and in fram"
     }
   ],
   "series_pending": []
