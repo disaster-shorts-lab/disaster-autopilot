@@ -54,7 +54,7 @@ jobs:
         id: d
         if: inputs.episode == ''
         run: |
-          [ -f PAUSA_PRUEBAS ] && { echo "pruebas en pausa"; echo "slot=" >> "$GITHUB_OUTPUT"; exit 0; }
+          [ -f PAUSA_PRUEBAS ] && [ -z "${{ inputs.slot }}" ] && { echo "pruebas en pausa (a mano con slot sí se puede)"; echo "slot=" >> "$GITHUB_OUTPUT"; exit 0; }
           pip install -q pyyaml numpy
           if [ -n "${{ inputs.slot }}" ]; then
             echo "slot=${{ inputs.slot }}" >> "$GITHUB_OUTPUT"
