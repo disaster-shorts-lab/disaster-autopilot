@@ -607,7 +607,7 @@
     "toon_proposal_jets",
     "toon_proposal_corn",
     "toon_proposal_news",
-    "toon_proposal_firework"
+    "toon_proposal_firework", "toon_speakerhome", "toon_speakerrock", "toon_speakerflood", "toon_speakerlawn", "toon_speakerkitchen", "toon_speakerfuneral"
   ],
   "info_tones": [
     "white",

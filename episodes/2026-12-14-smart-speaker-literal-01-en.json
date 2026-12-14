@@ -1,0 +1,340 @@
+{
+ "episode_id": "2026-12-14-smart-speaker-literal-01-en",
+ "title": "What If Earl's Smart Speaker Took Everything Literally?",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "tension_v2",
+ "format": "humor",
+ "captions_style": "karaoke",
+ "loop": false,
+ "experiment": "Tutorial falso de 3 pasos en tercera persona + altavoz literal, silencio inicial con titular, dato real colado y corte seco en pleno caos",
+ "exp": {
+  "opening": "silent_title",
+  "format": "fake_tutorial",
+  "ending": "hard_cut",
+  "fact": "woven",
+  "length": "medium",
+  "pov": "third",
+  "joke": "literal_machine",
+  "pace": "beat_pause",
+  "music": "tension_v2",
+  "topic": "tech",
+  "title": "what_if",
+  "cast": "crowd",
+  "upgrade": "none"
+ },
+ "variety_exception": "Luis 12-12-2026: «solo se renderizan vídeos de HUMOR con Earl» · máquina en automático, 3 vídeos de humor al día",
+ "characters": [],
+ "sources": [
+  {
+   "id": "infdial",
+   "title": "Edison Research — The Infinite Dial 2025, Smart Speaker Ownership (total U.S. population 12+)",
+   "url": "https://ssrs.com/wp-content/uploads/The-Infinite-Dial-2025.pdf"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "text": "% owning a smart speaker, total U.S. population 12+ (2025): 35%, an estimated 101 million.",
+   "source_ids": [
+    "infdial"
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "Earl's three-step guide to smart speakers.",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_speakerhome",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "HOW TO TALK",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "smug",
+       "x": 0.62
+      },
+      "bg": "toon_speakerhome",
+      "cam": "whip",
+      "hi": "TO A SPEAKER"
+     },
+     {
+      "head": "3 EASY",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "happy",
+       "x": 0.5
+      },
+      "bg": "toon_speakerhome",
+      "cam": "orbit",
+      "hi": "STEPS",
+      "on": "guide"
+     }
+    ]
+   },
+   "framing": true,
+   "pause_before": 0.7
+  },
+  {
+   "id": "s2",
+   "narration": "Step one: keep it simple. He said, play some rock. Goodbye, television.",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_speakerhome",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "STEP 1",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "smug",
+       "x": 0.62
+      },
+      "bg": "toon_speakerhome",
+      "cam": "track",
+      "hi": "KEEP IT SIMPLE"
+     },
+     {
+      "head": "HE SAID:",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "happy",
+       "x": 0.5
+      },
+      "bg": "toon_speakerhome",
+      "cam": "push",
+      "hi": "PLAY ROCK",
+      "on": "said",
+      "insert": "tip"
+     },
+     {
+      "head": "GOODBYE",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.35
+      },
+      "bg": "toon_speakerrock",
+      "cam": "crash",
+      "hi": "TV",
+      "on": "Goodbye",
+      "hi_tone": "red",
+      "shake": true,
+      "insert": "tip"
+     }
+    ]
+   },
+   "framing": true
+  },
+  {
+   "id": "s3",
+   "narration": "Step two: be specific. He said, make it rain. His living room is a lake now.",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_speakerhome",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "STEP 2",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "smug",
+       "x": 0.5
+      },
+      "bg": "toon_speakerhome",
+      "cam": "dutch",
+      "hi": "BE SPECIFIC"
+     },
+     {
+      "head": "HE SAID:",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "happy",
+       "x": 0.62
+      },
+      "bg": "toon_speakerhome",
+      "cam": "orbit",
+      "hi": "MAKE IT RAIN",
+      "on": "said"
+     },
+     {
+      "head": "LIVING ROOM",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "scared",
+       "x": 0.5
+      },
+      "bg": "toon_speakerflood",
+      "cam": "crane",
+      "hi": "= LAKE",
+      "on": "living",
+      "hi_tone": "red"
+     }
+    ]
+   },
+   "framing": true
+  },
+  {
+   "id": "s4",
+   "narration": "One in three Americans owns one of these. The other two are on his lawn, filming.",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_speakerlawn",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "1 IN 3",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "look",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_speakerlawn",
+      "cam": "track",
+      "hi": "OWNS ONE"
+     },
+     {
+      "head": "THE OTHER 2",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "facepalm",
+       "mood": "angry",
+       "x": 0.5
+      },
+      "bg": "toon_speakerlawn",
+      "cam": "orbit",
+      "hi": "ARE FILMING",
+      "on": "other",
+      "hi_tone": "red"
+     }
+    ]
+   },
+   "claim_ids": [
+    "c1"
+   ]
+  },
+  {
+   "id": "s5",
+   "narration": "Step three: never say, I'm dying for a burger.",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_speakerkitchen",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "STEP 3",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "scared",
+       "x": 0.62
+      },
+      "bg": "toon_speakerkitchen",
+      "cam": "crane",
+      "hi": "NEVER SAY"
+     },
+     {
+      "head": "I'M DYING",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "happy",
+       "x": 0.55
+      },
+      "bg": "toon_speakerkitchen",
+      "cam": "push",
+      "hi": "FOR A BURGER",
+      "on": "dying",
+      "hi_tone": "red",
+      "insert": "tip"
+     }
+    ]
+   },
+   "framing": true
+  },
+  {
+   "id": "s6",
+   "narration": "Too late. The preacher's here, the coffin's full of fries, and Grandma brought ketchup.",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_speakerfuneral",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "TOO",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_speakerfuneral",
+      "cam": "whip",
+      "hi": "LATE",
+      "hi_tone": "red",
+      "shake": true
+     },
+     {
+      "head": "COFFIN",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "look",
+       "mood": "shock",
+       "x": 0.3
+      },
+      "bg": "toon_speakerfuneral",
+      "cam": "push",
+      "hi": "FULL OF FRIES",
+      "on": "coffin's",
+      "insert": "tip"
+     },
+     {
+      "head": "GRANDMA",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "facepalm",
+       "mood": "scared",
+       "x": 0.3
+      },
+      "bg": "toon_speakerfuneral",
+      "cam": "dutch",
+      "hi": "BROUGHT KETCHUP",
+      "on": "Grandma",
+      "hi_tone": "red"
+     }
+    ]
+   },
+   "framing": true,
+   "reveal": true
+  }
+ ]
+}

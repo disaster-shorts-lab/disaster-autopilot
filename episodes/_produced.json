@@ -898,6 +898,14 @@
         "due_at": "2026-12-14T17:59:33.000Z",
         "publish_run": 49341484733
       }
+    },
+    {
+      "id": "2026-12-14-smart-speaker-literal-01-en",
+      "case": "Earl's three-step guide to smart speakers: a boulder through the TV, a living-room lake and a fries funeral; sets: speakerhome, speakerrock, speakerflood, speakerlawn, speakerkitchen, speakerfuneral",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "queued",
+      "note": "Producción 21:30 (experimento: tutorial falso + máquina literal + corte seco)"
     }
   ],
   "series_pending": []

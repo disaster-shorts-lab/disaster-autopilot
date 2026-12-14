@@ -25,6 +25,8 @@ export function installKitSets(A: O) {
   const { THREE } = A;
   for (const p of KIT_PLACES) {
     const name = `toon_${p.name}`;
+    // «toon_<sitio>_<variante>» toma la cámara del sitio base (toonBase): un interior con guion bajo se vería con cámara de exterior
+    if (p.indoor && p.name.includes("_")) throw new Error(`kit_places: el interior ${p.name} no puede llevar «_» en el nombre`);
     if (A.SETS[name]) throw new Error(`kit_places: ${name} ya existe como escenario hecho a mano`);
     const huge = p.size === "arena";   // pabellón/estadio cubierto: sala enorme (30 × 35 m, techo alto) para gradas profesionales
     const deep = !!p.deep || huge, z0 = huge ? -26 : deep ? -12.2 : -3.2, hx = huge ? 15 : deep ? 6.5 : 5.5;
@@ -187,6 +189,8 @@ export const PROPS: Record<string, PropFn> = {
     if (o.cap) { const c = C(o, "capC", 0x2a4a2a); k.cyl(0.21, 0.21, 0.12, c, 0, 1.76, 0, g, 16); k.box(0.3, 0.03, 0.18, 0x1d1d22, 0, 1.71, 0.18, 0.01, g); k.ball(0.035, 0xf2c84a, 0, 1.77, 0.21, g); }
     if (o.medals) for (let i = 0; i < 6; i++) k.ball(0.028, [0xf2c84a, 0xd6262e, 0x2a6ad6][i % 3], -0.14 + (i % 3) * 0.07, 1.25 - Math.floor(i / 3) * 0.08, 0.14, g);
     if (o.focus) { k.focus = k.group(0, o.focusY ?? 1.25, 0, g); k.focus.userData.dist = 3.6; }   // plano de detalle (insert): busto
+    if (o.phone) { k.box(0.1, 0.3, 0.1, shirt, -0.2, 1.3, 0.16, 0.04, g).rotation.x = -1.1; k.box(0.17, 0.29, 0.03, 0x1d1d22, -0.17, 1.42, 0.31, 0.008, g); k.ball(0.022, 0xff3b30, -0.12, 1.53, 0.33, g); }
+    if (o.ketchup) { k.cyl(0.1, 0.11, 0.42, 0xd6262e, 0.42, 1.5, 0.14, g, 12); k.cyl(0.035, 0.065, 0.14, 0xf4f4f2, 0.42, 1.78, 0.14, g, 10); k.box(0.1, 0.45, 0.1, 0xe8b48a, 0.38, 1.22, 0.1, 0.04, g); }
     if (o.veil) { const v = k.box(0.42, 0.5, 0.06, 0xffffff, 0, 1.55, -0.2, 0.03, g); void v; k.box(0.3, 0.05, 0.2, 0xffffff, 0, 1.8, -0.02, 0.02, g); } },
   tank(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "vehicle"); const c = C(o, "c", 0x6a7a3a), d = A.shade(c, 0.75);
     [-1, 1].forEach((s) => { k.box(3.6, 0.7, 0.5, 0x2a2a26, 0, 0.35, s * 0.85, 0.3, g); for (let i = -2; i <= 2; i++) k.cyl(0.24, 0.24, 0.52, 0x55554a, i * 0.68, 0.35, s * 0.85, g, 14).rotation.x = Math.PI / 2; });
@@ -449,6 +453,23 @@ export const PROPS: Record<string, PropFn> = {
   shopping_cart(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "cart"); k.box(0.55, 0.45, 0.85, 0xb8bcc4, 0, 0.75, 0, 0.02, g); legs4(k, g, 0.5, 0.75, 0.53, 0x8a8e96, 0.03); k.box(0.55, 0.04, 0.04, 0xd6262e, 0, 1.0, 0.5, 0.01, g); void o; },
   conveyor(A, k, x, z, ry, o) { PROPS.counter(A, k, x, z, ry, { w: 2.4, c: "#2a2a30", top: "#1d1d22", register: true, ...o }); },
   crib(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "bed"); k.box(1.3, 0.1, 0.7, 0xf4f4f2, 0, 0.45, 0, 0.02, g); legs4(k, g, 1.3, 0.7, 1.0, 0xf4f4f2, 0.05); for (let i = -6; i <= 6; i++) [-1, 1].forEach((s) => k.box(0.025, 0.5, 0.025, 0xf4f4f2, i * 0.1, 0.75, s * 0.33, 0.005, g)); k.box(1.2, 0.12, 0.62, 0xbfe2f8, 0, 0.55, 0, 0.04, g); void o; },
+  // ---- tutorial del altavoz (Earl, 14-12-2026): altavoz literal, tele con un pedrusco, pato y ataúd lleno de patatas
+  speaker(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "table"); k.box(0.8, 0.06, 0.6, 0x8a5a34, 0, 0.7, 0, 0.02, g); legs4(k, g, 0.8, 0.6, 0.7, 0x6a4428);
+    k.cyl(0.21, 0.23, 0.55, 0x2a2c34, 0, 1.005, 0, g, 24); const ring = new A.THREE.Mesh(new A.THREE.TorusGeometry(0.2, 0.035, 10, 32), A.T(C(o, "c", 0x3ad0ff))); ring.rotation.x = Math.PI / 2; ring.position.y = 1.29; g.add(ring); glow(A, ring, C(o, "c", 0x3ad0ff), 0.9);
+    [-0.07, 0.07].forEach((e) => k.ball(0.028, 0xffffff, e, 1.1, 0.222, g)); k.box(0.14, 0.025, 0.02, 0xffffff, 0, 0.98, 0.225, 0.004, g);
+    k.focus = k.group(0, 1.05, 0.05, g); k.focus.userData.dist = 2.6; },
+  boulder_tv(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "tv"); k.box(1.7, 0.45, 0.55, 0x5a3a24, 0, 0.225, 0, 0.03, g); const scr = k.box(1.4, 0.85, 0.07, 0x1d1d22, -0.1, 0.9, -0.12, 0.02, g);
+    if (o.whole) { glow(A, k.box(1.28, 0.73, 0.01, 0x3a8ad6, -0.1, 0.9, -0.075, 0.005, g), 0x5ab0f0, 0.75); return; }
+    scr.rotation.z = 0.12;
+    const r = new A.THREE.Mesh(new A.THREE.DodecahedronGeometry(0.5, 0), A.T(0x8a8278)); r.position.set(0.12, 0.98, 0.08); r.scale.set(1.1, 0.95, 0.8); r.castShadow = true; g.add(r);
+    [[-0.75, 1.3, 0.3], [-0.5, 0.75, -0.6], [0.68, 1.35, -0.9], [0.8, 0.8, 0.7], [-0.62, 1.05, 1.2]].forEach(([a, b, c]) => { k.box(0.34, 0.035, 0.03, 0xdff4ff, a, b, -0.04, 0.004, g).rotation.z = c; });
+    k.focus = k.group(0, 0.95, 0.2, g); k.focus.userData.dist = 3.0; },
+  duck(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "prop"); const s = o.s ?? 1; const b = k.ball(0.26 * s, 0xffd23a, 0, 0.18 * s, 0, g); b.scale.set(1.25, 0.8, 1); k.ball(0.17 * s, 0xffd23a, 0.16 * s, 0.46 * s, 0, g); k.box(0.16 * s, 0.05 * s, 0.14 * s, 0xff7a1a, 0.34 * s, 0.43 * s, 0, 0.015, g); k.ball(0.028 * s, 0x1d1d22, 0.23 * s, 0.52 * s, 0.13 * s, g);
+    k.ups.push((t: number) => { g.position.y = 0.03 * (1 + Math.sin(t * 2 + x)); }); },
+  fry_coffin(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "prop"); [-0.7, 0.7].forEach((a) => k.box(0.12, 0.5, 0.6, 0x3a3a40, a, 0.25, 0, 0.02, g));
+    k.box(2.1, 0.42, 0.75, 0x6a3a1e, 0, 0.71, 0, 0.08, g); k.box(2.0, 0.05, 0.65, 0xf4f4f2, 0, 0.93, 0, 0.01, g); [-1, 1].forEach((s) => k.box(1.9, 0.07, 0.04, 0xd8b050, 0, 0.74, s * 0.39, 0.01, g));
+    for (let i = 0; i < 60; i++) { const a = -0.9 + ((i * 37) % 60) / 60 * 1.8, c = -0.26 + ((i * 17) % 23) / 23 * 0.52, h = 0.99 + 0.09 * ((i * 7) % 5) / 5 + 0.1 * (1 - Math.abs(a)); const f = k.box(0.055, 0.34, 0.055, i % 3 ? 0xf2c84a : 0xe8b030, a, h, c, 0.008, g); f.rotation.z = -0.9 + ((i * 13) % 19) / 10; f.rotation.x = -0.4 + ((i * 11) % 9) / 10; }
+    k.focus = k.group(0, 1.05, 0.2, g); k.focus.userData.dist = 3.0; void o; },
   // ---- guerra de nieve (ORYNAX, 14-12-2026)
   snowbot(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "prop"); const c = C(o, "c", 0xff6a1a); [-1, 1].forEach((s) => k.box(0.22, 0.34, 1.15, 0x23232a, s * 0.5, 0.17, 0, 0.1, g));
     k.box(0.85, 0.55, 0.85, c, 0, 0.55, -0.1, 0.14, g); const au = k.cyl(0.24, 0.24, 1.3, 0x8a8e96, 0, 0.27, 0.72, g, 14); au.rotation.z = Math.PI / 2;
