@@ -1,0 +1,12 @@
+{"ts": "2026-12-14T15:00:29", "event": "episode_valid", "episode": "2026-12-14-forever-trial-01-en", "scenes": 4, "words": 42}
+{"ts": "2026-12-14T15:00:29", "event": "voice_models_available", "models": ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]}
+{"ts": "2026-12-14T15:00:44", "event": "voice_dialogue", "turns": 4, "secondary_voice": "Iapetus"}
+{"ts": "2026-12-14T15:00:44", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-14T15:00:44", "event": "voice_pauses", "before_s": 19.33, "after_s": 17.85, "removed_s": 1.48, "longest_gap_s": 0.17}
+{"ts": "2026-12-14T15:00:45", "event": "voice_paced", "raw_s": 19.33, "tight_s": 17.85, "tempo": 1.1, "wps": 2.59}
+{"ts": "2026-12-14T15:00:49", "event": "subtitles_forced", "match": 0.929, "words": 42}
+{"ts": "2026-12-14T15:00:49", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-14T15:00:49", "event": "timeline", "method": "forced", "duration_s": 17.3, "cuts": [5.4, 9.5, 13.23]}
+{"ts": "2026-12-14T15:00:49", "event": "sfx_done"}
+{"ts": "2026-12-14T15:04:31", "event": "render_done", "seconds": 221.6}
+{"ts": "2026-12-14T15:04:51", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 77.6, "local_moving_pct": 77.6, "dead_pct": 22.4, "longest_dead_s": 0.03, "moving_area_pct": 14.9, "composition_change_s": 2.88, "hard_cuts": 3}, "duration_s": 17.3, "lufs": -13.7, "size_mb": 5.9}

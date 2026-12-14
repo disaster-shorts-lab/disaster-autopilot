@@ -1,0 +1,65 @@
+{
+  "episode_id": "2026-12-14-forever-trial-01-en",
+  "title": "I Subscribed to Life and Forgot to Cancel",
+  "part": null,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.929,
+  "duration_s": 17.3,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 5.4
+    },
+    {
+      "id": "s2",
+      "start_s": 5.4,
+      "seconds": 4.1
+    },
+    {
+      "id": "s3",
+      "start_s": 9.5,
+      "seconds": 3.73
+    },
+    {
+      "id": "s4",
+      "start_s": 13.23,
+      "seconds": 4.07
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {
+    "youtube_title": "I Subscribed to Life and Forgot to Cancel",
+    "hashtags": [
+      "#TrueStory",
+      "#MaydayAtlas"
+    ]
+  },
+  "synthetic_media": true,
+  "cover_s": 2.5,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 77.6,
+      "local_moving_pct": 77.6,
+      "dead_pct": 22.4,
+      "longest_dead_s": 0.03,
+      "moving_area_pct": 14.9,
+      "composition_change_s": 2.88,
+      "hard_cuts": 3
+    },
+    "duration_s": 17.3,
+    "lufs": -13.7,
+    "size_mb": 5.9
+  },
+  "audio_sync": {
+    "cuts": 3,
+    "on_beat_pct": 100.0,
+    "median_offset_ms": 3
+  }
+}
