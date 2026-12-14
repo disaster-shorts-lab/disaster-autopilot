@@ -1,0 +1,11 @@
+{"ts": "2026-12-14T13:27:12", "event": "episode_valid", "episode": "2026-12-14-cart-war-01-en", "scenes": 7, "words": 109}
+{"ts": "2026-12-14T13:27:12", "event": "voice_models_available", "models": ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]}
+{"ts": "2026-12-14T13:27:23", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-14T13:27:23", "event": "voice_pauses", "before_s": 34.49, "after_s": 32.89, "removed_s": 1.6, "longest_gap_s": 0.16}
+{"ts": "2026-12-14T13:27:23", "event": "voice_paced", "raw_s": 34.49, "tight_s": 32.89, "tempo": 1.0, "wps": 3.31}
+{"ts": "2026-12-14T13:27:30", "event": "subtitles_forced", "match": 0.991, "words": 109}
+{"ts": "2026-12-14T13:27:30", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-14T13:27:30", "event": "timeline", "method": "forced", "duration_s": 33.9, "cuts": [5.53, 9.73, 14.77, 18.93, 24.23, 29.53]}
+{"ts": "2026-12-14T13:27:30", "event": "sfx_done"}
+{"ts": "2026-12-14T13:35:44", "event": "render_done", "seconds": 493.6}
+{"ts": "2026-12-14T13:36:20", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 77.1, "local_moving_pct": 77.1, "dead_pct": 22.9, "longest_dead_s": 0.17, "moving_area_pct": 15.8, "composition_change_s": 4.23, "hard_cuts": 4}, "duration_s": 33.9, "lufs": -14.1, "size_mb": 12.3}
