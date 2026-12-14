@@ -1,0 +1,64 @@
+name: Prueba de portada en Buffer (borradores que se borran)
+
+# 14-12-2026 (Luis: «pruébalo»): crea BORRADORES privados en Buffer con la portada de un vídeo ya publicado,
+# comprueba que Buffer los acepta y los BORRA en seguida. No publica ni programa nada.
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "id de un episodio ya publicado (su vídeo ya está en Cloudinary)"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Portada de Cloudinary
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ID="${{ inputs.episode }}"; R="${{ github.repository }}"
+          gh api "repos/$R/contents/cutaway_out/$ID/published.json?ref=renders" -H "Accept: application/vnd.github.raw" > /tmp/pub.json
+          gh api "repos/$R/contents/cutaway_out/$ID/manifest.json?ref=renders" -H "Accept: application/vnd.github.raw" > /tmp/man.json
+          URL=$(python3 -c "import sys,json;sys.path.insert(0,'publisher');from mayday_publish import cover_url;print(cover_url(json.load(open('/tmp/pub.json'))['video_url'],json.load(open('/tmp/man.json'))['cover_s']))")
+          echo "$URL"
+          curl -sS -o /tmp/thumb/cover.jpg --create-dirs -w "HTTP %{http_code} %{content_type} %{size_download} bytes\n" "$URL"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: portada
+          path: /tmp/thumb/cover.jpg
+      - name: Borradores con portada en Buffer y borrado
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: |
+          cd publisher
+          python3 - "${{ inputs.episode }}" <<'PY'
+          import json, os, sys
+          from buffer_check import get_channels
+          from buffer_drafts import graphql, identify_accounts
+          from buffer_preview import video_post_query
+          from mayday_publish import cover_url
+          from buffer_delete import gql
+          ep = sys.argv[1]
+          pub, man = json.load(open("/tmp/pub.json")), json.load(open("/tmp/man.json"))
+          rel = json.load(open(f"../episodes/releases/{ep}.json"))
+          key = os.environ["BUFFER_API_KEY"].strip(); ids = identify_accounts(get_channels(key))
+          url, cs = pub["video_url"], man["cover_s"]
+          made, bad = [], 0
+          for p in ("instagram", "tiktok", "youtube"):
+              q = video_post_query(p, rel[p], url, ids[p], save_to_draft=True, category=str(rel["youtube"].get("category", "27")),
+                                   thumb_ms=round(cs * 1000), thumb_url=cover_url(url, cs))
+              try:
+                  pid = graphql(q, key); made.append(pid); print(p, "ACEPTADO con portada:", pid)
+              except Exception as e:  # noqa: BLE001
+                  bad += 1; print(p, "RECHAZADO:", e)
+          for pid in made:
+              out = gql("mutation { deletePost(input: { id: " + json.dumps(pid) + " }) { __typename } }", key)
+              print("borrado", pid, json.dumps(out)[:200])
+          sys.exit(1 if bad else 0)
+          PY

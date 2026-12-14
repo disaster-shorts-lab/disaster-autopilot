@@ -12,7 +12,20 @@ def graphql_string(s):
         raise ValueError("GraphQL string required")
     return json.dumps(s,ensure_ascii=True)
 
-def video_post_query(platform, data, video_url, channel_id, save_to_draft=True, due_at=None, share_now=False, category="24"):
+def video_asset(platform, video_url, thumb_ms=None, thumb_url=None):
+    """Vídeo para Buffer con su portada (Luis, 14-12-2026: el fotograma con el título en grande).
+    Instagram y TikTok: thumbnailOffset (ms dentro del vídeo). YouTube: thumbnailUrl (imagen pública)."""
+    parts = ["url: " + graphql_string(video_url)]
+    if thumb_url and platform == "youtube":
+        u = urlsplit(thumb_url)
+        if u.scheme == "https" and u.hostname:
+            parts.append("thumbnailUrl: " + graphql_string(thumb_url))
+    if thumb_ms is not None and platform in ("instagram", "tiktok"):
+        parts.append("metadata: { thumbnailOffset: " + str(max(0, int(thumb_ms))) + " }")
+    return "{ video: { " + " ".join(parts) + " } }"
+
+def video_post_query(platform, data, video_url, channel_id, save_to_draft=True, due_at=None, share_now=False, category="24",
+                     thumb_ms=None, thumb_url=None):
     if platform not in PLATFORMS:
         raise ValueError("Unsupported platform")
     u=urlsplit(video_url)
@@ -47,7 +60,7 @@ def video_post_query(platform, data, video_url, channel_id, save_to_draft=True, 
             "saveToDraft: "+("true" if save_to_draft else "false")+" needsApproval: false "
             "aiAssisted: true "
             "metadata: { "+meta+" } "
-            "assets: [{ video: { url: "+graphql_string(video_url)+" } }] "
+            "assets: ["+video_asset(platform, video_url, thumb_ms, thumb_url)+"] "
             "}) { ... on PostActionSuccess { post { id } } "
             "... on MutationError { message } } }")
 
