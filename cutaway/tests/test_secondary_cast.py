@@ -88,6 +88,7 @@ def test_dialogue_is_redone_with_one_model_when_a_model_runs_out(monkeypatch, tm
 
     orig = run.synthesize
     monkeypatch.setattr(run, "synthesize", fake)
+    monkeypatch.setattr(run, "secondary", lambda: {"voice": "Iapetus", "style": "dry"})   # no depende del canal (ORYNAX no tiene secundario)
     ep = {"format": "humor", "scenes": [{"narration": "a"}, {"narration": "b", "speaker": "secondary"}, {"narration": "c"}]}
 
     class L:
