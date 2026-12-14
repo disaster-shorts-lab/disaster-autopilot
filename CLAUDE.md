@@ -66,6 +66,9 @@ Cambios grandes de aspecto (rediseñar personajes, estilo nuevo, personajes nuev
 - `"format": "humor"`: remate en cada frase, voz rápida (voz del humor: **Achird**; Rocco: Puck), cortes secos, subtítulos karaoke, cuenta atrás.
   Detalle en `cutaway/EPISODE_FORMAT.md` (lee solo las secciones del humor: «Estilo del humor», «Experimentos del humor», «Personaje secundario», «Qué ideas elige Luis»,
   «Cámara dinámica en el humor 3D»).
+- **Kit de escenarios** (Luis, 14-12-2026: «una base de escenarios muy amplia»): 80 sitios genéricos completos (oficina, colegio, hospital, playa,
+  estadio, desierto…) descritos como datos en `cutaway/render/src/kit_places.json` y construidos con piezas a escala en `KitSets.ts`. Sitio nuevo =
+  entrada en el JSON (+ pieza en `PROPS` si hace falta) y pasar `check_sets.mjs`. Las pruebas automáticas los usan primero.
 - Escenarios 3D de dibujos (`toon_*`, `Toon3D.tsx`) y Earl 3D de dibujos (`buildEarl3D`) al 33 % del alto; acabado «clay»; objetos hechos de
   piezas a escala real.
 - Cámara dinámica por beat (`cam`): whip, orbit, spin, track, crane, dutch, vertigo; `crash`/`push` solo con `insert` (nunca a Earl).
