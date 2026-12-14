@@ -170,7 +170,7 @@ def build_prompt(slot: datetime, plan: dict, errors: list[str] | None = None, pr
     recent = _recent(25)
     eid = f"{slot.date().isoformat()}-<slug>-01-en"
     from . import release_rules
-    prev_set = release_rules.previous_set(eid.replace("<slug>", "zzz"))
+    prev_set = release_rules.previous_set(eid.replace("<slug>", "zzz"), "test")
     hs = "B" if prev_set == "A" else "A"
     tags = release_rules.hashtag_sets().get(hs, [])
     base = f"""You write ONE test episode (JSON) for the comedy YouTube Shorts / TikTok / Instagram channel «{ch.get('brand')}».
@@ -227,7 +227,7 @@ def autofix(ep: dict, rel: dict) -> None:
     """Arreglos mecánicos que no tocan el guion: el conjunto de hashtags que toca y la frase del experimento."""
     from . import release_rules
     sets = release_rules.hashtag_sets()
-    prev = release_rules.previous_set(ep.get("episode_id", "x"))
+    prev = release_rules.previous_set(ep.get("episode_id", "x"), "test")
     hs = "B" if prev == "A" else "A"
     other = {t.lower() for k, v in sets.items() if k != hs for t in v}
     rel["hashtag_set"] = hs
