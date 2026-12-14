@@ -94,3 +94,13 @@ def test_scores_are_relative_to_the_channel_median(monkeypatch):
     young = {k: {**v, "stats": {"youtube": {"views": 5, "measured_at": "2026-12-14T20:00"}}} for k, v in perf.items()}
     monkeypatch.setattr(X, "_perf", lambda: young)
     assert X.scores(eps) == {}   # menos de 24 h: no cuenta
+
+
+def test_plan_never_picks_retired_options(monkeypatch):
+    B = X.bank()
+    for o in list(B["opening"]["options"])[1:]:
+        B["opening"]["options"][o]["retired"] = True
+    monkeypatch.setattr(X, "bank", lambda: B)
+    keep = list(B["opening"]["options"])[0]
+    for mode in ("explore", "exploit"):
+        assert X.plan(mode, seed="r")["exp"]["opening"] == keep

@@ -249,7 +249,7 @@ def plan(mode: str | None = None, seed: str | None = None) -> dict:
     if mode is None:
         mode = "explore" if len(eps) % EXPLORE_EVERY == EXPLORE_EVERY - 1 or not any(st[d][o]["score"] is not None for d in st for o in st[d]) else "exploit"
     last = eps[-1]["exp"] if eps else {}
-    ready = {d: [o for o, v in spec["options"].items() if v.get("ready") is not False] for d, spec in B.items()}
+    ready = {d: [o for o, v in spec["options"].items() if v.get("ready") is not False and not v.get("retired")] for d, spec in B.items()}   # retired: descartada por el análisis diario
 
     def least(d: str, avoid: str | None = None) -> str:
         cands = [o for o in ready[d] if o != avoid] or ready[d]
