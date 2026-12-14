@@ -5,6 +5,7 @@ Deja en <repo>/motor/ el motor exportado (export_motor.py) y en <repo>/.github/w
   motor-publish.yml (publicar con el Buffer del canal; YouTube con respaldo directo si hay credenciales)
   motor-buffer-status.yml (comprueba si lo programado salió: solo lectura)
   motor-buffer-delete.yml (borra posts programados en el Buffer del canal: aprobación por defecto)
+  motor-pruebas-auto.yml (vídeos de prueba solo IG + TikTok, sin Claude)
   motor-sync.yml    (trae cada día la última versión del motor desde Mayday Atlas, pasa los tests y la integra)
 No toca nada fuera de motor/ ni los flujos propios del canal. channel.json y episodes/ del canal se crean solo si no existen.
 Uso: python scripts/dev/install_motor.py <ruta_repo_canal>
@@ -119,6 +120,11 @@ def install(repo: Path) -> None:
     conf = motorize_all((src / "auto-confirm.yml").read_text(), "Motor - Confirmar que los vídeos salieron")
     conf = conf.replace('    - cron: "7,37 * * * *"', '    - cron: "20 7,17,22 * * *"\n    - cron: "50 19 * * *"')
     (wfd / "motor-auto-confirm.yml").write_text(conf)
+    # pruebas automáticas solo IG + TikTok a las 13:00, 15:00 y 17:00 (encargo de Luis, 14-12-2026). Repo privado: menos crons
+    # (cada 30 min en la franja; el hueco se empieza hasta 2 h 50 min antes, así que el retraso de GitHub no lo deja sin hacer)
+    tl = motorize_all((src / "pruebas-auto.yml").read_text(), "Motor - Pruebas automáticas (IG + TikTok, sin Claude)")
+    tl = tl.replace('    - cron: "7,27,47 8-16 * * *"', '    - cron: "10,40 8-16 * * *"').replace("group: pruebas-auto", "group: motor-pruebas-auto")
+    (wfd / "motor-pruebas-auto.yml").write_text(tl)
     # borrar lo programado cuando Luis dice «no» antes de la salida (aprobación por defecto en los dos canales, 13-12-2026)
     (wfd / "motor-buffer-status.yml").write_text(motorize((src / "buffer-post-status.yml").read_text(), "Motor - Estado en Buffer (solo lectura)", "motor-buffer-status"))
     (wfd / "motor-buffer-delete.yml").write_text(motorize((src / "buffer-delete-posts.yml").read_text(), "Motor - Borrar posts de Buffer", "motor-buffer-delete"))

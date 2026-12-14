@@ -17,10 +17,13 @@ Luis vuelve a los casos reales. La tabla completa de errores está en `docs/erro
 ## Trabajo que hace GitHub sin IA (Luis, 14-12-2026: «que GitHub asuma más trabajo» sin perder calidad)
 - `auto-produce.yml`: tras el guion, `scripts/dev/launch_render.sh <ep> --slot HH:MM` → MISMO render (commit exacto aprobado) y QA → Buffer → `_produced.json`. `auto-confirm.yml` (cada 30 min) confirma la salida y guarda enlaces.
 - Portada: `cover_s` del manifest va a Buffer como `thumbnailOffset` en las 3 redes; si Buffer la rechaza, se publica sin ella.
-- **Carril de prueba** (`test-lane.yml`, `cutaway/engine/testlane.py`): vídeos de PRUEBA solo IG + TikTok cada 2 h con luz en EE. UU., sin pisar
-  las salidas de verdad (`channel.json → humor.slots`). Los escribe una IA gratuita con escenarios ya hechos (pueden repetirse: `lane: "test"`),
-  experimento en exploración, sin datos reales; mismo render y QA + revisión visual con Gemini; sin voz de reserva. Si falla algo, no se publica.
-  Pausa: archivo `PAUSA_PRUEBAS` en la raíz. Las ideas de prueba que destaquen las rehace Claude bien para YouTube.
+- **Pruebas automáticas** (`pruebas-auto.yml`; ORYNAX `motor-pruebas-auto.yml`; `cutaway/engine/testlane.py`; encargo en la nave
+  `bandeja/claude/pruebas-tiktok-ig.md`): vídeos de PRUEBA solo IG + TikTok (nunca YouTube) a las **13:00, 15:00 y 17:00** (`humor.test_slots`)
+  en los dos canales, sin Claude. Se empiezan hasta 2 h 50 min antes (crons con retraso); si llegan tarde salen en cuanto estén (hasta 1 h 40 min).
+  Idea sin usar de la nave (borrador o premisa, `humor.ideas_dirs`) → guion con `nave/bots/ia.py` → validador → mismo render y QA + revisión
+  visual con Gemini → sitio en el Buffer gratis (`humor.buffer_limit` 10, reserva 3) → Buffer. `"prueba": true` en el episodio, `_produced.json`
+  y `_performance.json`. Si algo falla no se publica y se avisa a Luis; 4 rondas de guion por hueco (`episodes/_testlane.json`).
+  Escenarios ya hechos (pueden repetirse: `lane: "test"`). Pausa: archivo `PAUSA_PRUEBAS` junto a `channel.json`. Lo que destaque lo rehace Claude para YouTube.
 
 ## Motor común para 2 canales (Luis, 13-12-2026)
 - El motor (`cutaway/` + partes de `video_engine/` y `publisher/`) vive AQUÍ y se instala en ORYNAX (`Astroman12454/YouTube-autopilot`, carpeta
