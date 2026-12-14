@@ -12,7 +12,7 @@ import placesData from "./kit_places.json";
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type O = Record<string, any>;
 export type KitPlace = {
-  name: string; desc: string; indoor: boolean; deep?: boolean;
+  name: string; desc: string; indoor: boolean; deep?: boolean; size?: "arena";
   wall?: string; side?: string; ceil?: string; floor?: string; floorTex?: [string, string, string]; ground?: string;
   sky?: [string, string]; horizon?: string; light?: [string, string, string, number]; windows?: boolean; ceilH?: number;
   sign?: [string, string, string]; signY?: number; signX?: number; bare?: boolean; props: [string, number, number, number?, O?][];
@@ -26,11 +26,12 @@ export function installKitSets(A: O) {
   for (const p of KIT_PLACES) {
     const name = `toon_${p.name}`;
     if (A.SETS[name]) throw new Error(`kit_places: ${name} ya existe como escenario hecho a mano`);
-    const deep = !!p.deep, z0 = deep ? -12.2 : -3.2, hx = deep ? 6.5 : 5.5;
+    const huge = p.size === "arena";   // pabellón/estadio cubierto: sala enorme (30 × 35 m, techo alto) para gradas profesionales
+    const deep = !!p.deep || huge, z0 = huge ? -26 : deep ? -12.2 : -3.2, hx = huge ? 15 : deep ? 6.5 : 5.5;
     if (p.indoor) {
-      A.ROOMS[name] = { hx, z0, z1: 9.4, ceil: p.ceilH ?? (deep ? 4.6 : 4.0), side: hex(p.side ?? p.wall, 0xe8e0cc), ceilC: hex(p.ceil, 0xf4f2ec) };
+      A.ROOMS[name] = { hx, z0, z1: 9.4, ceil: p.ceilH ?? (huge ? 17 : deep ? 4.6 : 4.0), side: hex(p.side ?? p.wall, 0xe8e0cc), ceilC: hex(p.ceil, 0xf4f2ec) };
       A.INDOOR.add(name);
-      A.CAMS[name] = deep ? { pos: [0, 2.6, 8.5], look: [0, 1.5, -5], fov: 46, stand: 0.8, orbit: 0.9 } : { pos: [0, 2.6, 8.5], look: [0, 1.6, -1.5], fov: 44, stand: 0.6, orbit: 0.9 };
+      A.CAMS[name] = huge ? { pos: [0, 2.6, 8.5], look: [0, 3.2, -8], fov: 48, stand: 0.8, orbit: 0.9 } : deep ? { pos: [0, 2.6, 8.5], look: [0, 1.5, -5], fov: 46, stand: 0.8, orbit: 0.9 } : { pos: [0, 2.6, 8.5], look: [0, 1.6, -1.5], fov: 44, stand: 0.6, orbit: 0.9 };
       A.SUN[name] = [4, 9, 6];
     } else {
       A.CAMS[name] = { pos: [0, 3.0, 11], look: [0, 2.1, -2], fov: 42, stand: 1.0 };
@@ -56,8 +57,9 @@ function build(A: O, p: KitPlace, name: string, z0: number, hx: number) {
     const wallUnits = p.props.filter(([, x, z]) => z < z0 + 0.9 && Math.abs(x) < 3.2).map(([, x]) => x);
     const free = (x: number) => !wallUnits.some((w) => Math.abs(w - x) < 1.1);
     const winX = deep ? [-hx / 2 - 0.4, hx / 2 + 0.4] : [-1.9, 1.9].filter(free);
-    if (p.windows && winX.length) A.wallWithHoles(k, 2 * hx + 3, 10, z0, wall, winX.map((x) => [x, 1.75, 1.5, 1.3]));
-    else k.box(2 * hx + 3, 10, 0.3, wall, 0, 5, z0, 0.05);
+    const wh = p.size === "arena" ? 18 : 10;   // sala enorme: la pared del fondo llega al techo alto
+    if (p.windows && winX.length) A.wallWithHoles(k, 2 * hx + 3, wh, z0, wall, winX.map((x) => [x, 1.75, 1.5, 1.3]));
+    else k.box(2 * hx + 3, wh, 0.3, wall, 0, wh / 2, z0, 0.05);
     k.box(2 * hx, 0.14, 0.04, A.shade(wall, 0.7), 0, 0.07, z0 + 0.17, 0.005);   // rodapié
     if (!deep) {   // la pared nunca lisa: cuadros y un reloj donde no hay ventana ni mueble alto
       const pics = [-1.9, 1.9].filter((x) => free(x) && !(p.windows && winX.includes(x)));
@@ -97,7 +99,84 @@ const books = (k: O, g: O, x0: number, x1: number, y: number, z: number, seed: n
 };
 const glow = (A: O, m: O, c: number, e = 0.85) => { m.material = A.T(c, e); return m; };
 
+
+// ------------------------------------------------------------------ público (Luis, 14-12-2026: sátira de EE. UU. → estadios, festivales, colas)
+// Cientos de personas a bajo coste: cada parte del cuerpo es UN InstancedMesh (torso, piernas, cabeza, pelo, 2 brazos, móvil) y se mueven
+// cambiando sus matrices en cada fotograma. anim: cheer (saltan y levantan los brazos), wave (la ola), boo (brazos al frente, abucheo),
+// idle (se balancean), phones (graban con el móvil en alto), clap. colors: colores de los bandos (parodia, nunca escudos oficiales).
+type Fan = { x: number; y: number; z: number; ry: number; ph: number; sit: boolean; c: number; skin: number; hair: number; legs: number };
+const SKINS = [0xf2c8a0, 0xe0a878, 0xc68a5a, 0x8a5a3a, 0x5a3a24, 0xf6d6b8];
+const HAIRS = [0x2a1a10, 0x5a3a1a, 0xc8a060, 0x1d1d22, 0x8a4a2a, 0xd8d8d8];
+const rnd1 = (i: number) => { const v = Math.sin(i * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
+function crowdMesh(A: O, k: O, parent: O, fans: Fan[], anim: string, phones: boolean) {
+  const { THREE } = A; const n = fans.length; if (!n) return;
+  const mk = (geo: O, col: (f: Fan) => number, cnt = n, emis = 0) => { const m = new THREE.InstancedMesh(geo, A.T(0xffffff, emis), cnt); m.castShadow = false; m.receiveShadow = false; m.frustumCulled = false;
+    const cc = new THREE.Color(); for (let i = 0; i < cnt; i++) m.setColorAt(i, cc.setHex(col(fans[i % n]))); parent.add(m); return m; };
+  const arm = new THREE.BoxGeometry(0.11, 0.55, 0.11); arm.translate(0, -0.27, 0);
+  const torso = mk(new THREE.BoxGeometry(0.42, 0.55, 0.26), (f) => f.c), legs = mk(new THREE.BoxGeometry(0.36, 0.8, 0.22), (f) => f.legs),
+    head = mk(new THREE.SphereGeometry(0.17, 12, 9), (f) => f.skin), hair = mk(new THREE.SphereGeometry(0.175, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2), (f) => f.hair),
+    armL = mk(arm, (f) => f.c), armR = mk(arm, (f) => f.c), phone = phones ? mk(new THREE.BoxGeometry(0.09, 0.16, 0.02), () => 0xdff4ff, n, 0.9) : null;
+  const M = new THREE.Matrix4(), P = new THREE.Matrix4(), Q = new THREE.Matrix4(), E = new THREE.Euler(), V = new THREE.Vector3(), S = new THREE.Vector3(1, 1, 1), R = new THREE.Quaternion();
+  const put = (m: O, i: number, x: number, y: number, z: number, rx = 0, rz = 0) => { Q.compose(V.set(x, y, z), R.setFromEuler(E.set(rx, 0, rz)), S); M.multiplyMatrices(P, Q); m.setMatrixAt(i, M); };
+  const pose = (t: number) => {
+    for (let i = 0; i < n; i++) {
+      const f = fans[i], ph = f.ph; let lift = 0, a = 0.12, fx = 0, sh = 0;
+      if (anim === "cheer") { lift = 0.13 * Math.max(0, Math.sin(t * 6.5 + ph)); a = 2.5 + 0.35 * Math.sin(t * 9 + ph); }
+      else if (anim === "wave") { const v = Math.pow(Math.max(0, Math.sin(t * 2.4 - f.x * 0.32)), 4); lift = v * (f.sit ? 0.42 : 0.25); a = 0.15 + v * 2.6; }
+      else if (anim === "boo") { fx = -1.25 - 0.15 * Math.sin(t * 5 + ph); sh = 0.08 * Math.sin(t * 7 + ph); }
+      else if (anim === "clap") { fx = -1.0; a = 0.25 + 0.2 * Math.abs(Math.sin(t * 9 + ph)); }
+      else if (anim === "phones") { lift = 0.02 * Math.sin(t * 2 + ph); }
+      else { lift = 0.02 * Math.sin(t * 1.6 + ph); sh = 0.04 * Math.sin(t * 1.1 + ph); }
+      if (f.sit && anim !== "wave") lift *= 0.4;
+      P.compose(V.set(f.x, f.y + lift, f.z), R.setFromEuler(E.set(0, f.ry, sh)), S);
+      const base = f.sit ? 0.12 : 0.8;   // sentado: sin piernas (las tapa la fila de delante)
+      if (f.sit) put(legs, i, 0, -50, 0); else put(legs, i, 0, 0.4, 0);
+      put(torso, i, 0, base + 0.275, 0); put(head, i, 0, base + 0.73, 0); put(hair, i, 0, base + 0.75, -0.01);
+      const sy = base + 0.5;
+      if (anim === "phones") { put(armL, i, -0.27, sy, 0, 0, -0.1); put(armR, i, 0.27, sy, 0, 0, Math.PI - 0.25); if (phone) put(phone, i, 0.27 + 0.55 * Math.sin(Math.PI - 0.25), sy + 0.62, 0.03); }
+      else { put(armL, i, -0.27, sy, 0, fx, -a); put(armR, i, 0.27, sy, 0, fx, a); if (phone) put(phone, i, 0, -50, 0); }
+    }
+    for (const m of [torso, legs, head, hair, armL, armR, phone]) if (m) { m.instanceMatrix.needsUpdate = true; m.computeBoundingBox(); m.computeBoundingSphere(); }
+  };
+  pose(0); k.ups.push(pose);
+}
+const fanColors = (o: O) => ((o.colors as string[] | undefined) ?? ["#2e8b3a", "#f4f4f2", "#5a2a8a", "#f2c84a"]).map((c) => hex(c, 0xd6262e));
+const mkFan = (i: number, x: number, y: number, z: number, ry: number, sit: boolean, cs: number[], c?: number): Fan =>
+  ({ x, y, z, ry, sit, ph: rnd1(i) * 6.28, c: c ?? cs[Math.floor(rnd1(i + 7) * cs.length)], skin: SKINS[Math.floor(rnd1(i + 3) * SKINS.length)], hair: HAIRS[Math.floor(rnd1(i + 5) * HAIRS.length)], legs: [0x2a3a5a, 0x3a3a40, 0x6a7a8a, 0x2a2a2e][Math.floor(rnd1(i + 9) * 4)] });
+
 export const PROPS: Record<string, PropFn> = {
+  // público de pie: w (ancho, m) × r filas; fill 0–1; anim; colors; signs: textos de pancartas que sujetan algunos; phones
+  fans(A, k, x, z, ry, o) { const w = o.w ?? 8, r = o.r ?? 3, gap = o.gap ?? 0.62, cs = fanColors(o), g = G(k, x, z, ry, "crowd"); const fans: Fan[] = []; let i = 0;
+    for (let j = 0; j < r; j++) for (let px = -w / 2 + 0.3 + (j % 2) * gap / 2; px <= w / 2 - 0.3; px += gap, i++) if (rnd1(i + 11) < (o.fill ?? 0.9)) fans.push(mkFan(i, px + (rnd1(i + 2) - 0.5) * 0.12, 0, -j * 0.7, (rnd1(i + 4) - 0.5) * 0.3, false, cs));
+    k.box(w, 0.02, r * 0.7, 0x55555a, 0, 0.01, -(r - 1) * 0.35, 0.002, g);   // suelo pisado (ancla el grupo al suelo)
+    crowdMesh(A, k, g, fans, o.anim ?? "cheer", !!o.phones || o.anim === "phones");
+    (o.signs as string[] | undefined ?? []).forEach((t, si) => { const f = fans[Math.floor((si + 0.5) * fans.length / ((o.signs as string[]).length))]; if (!f) return; const sg = k.group(f.x, 0, f.z + 0.12, g);
+      k.box(0.05, 2.3, 0.05, 0x8a6a4a, 0, 1.15, 0, 0.005, sg); const b = A.label(k, [t], 1.2, 0.6, "#ffffff", "#1d1d22", 0, 0, 0); b.removeFromParent(); b.position.set(0, 2.5, 0.04); sg.add(b); k.box(1.24, 0.64, 0.03, 0xffffff, 0, 2.5, 0.0, 0.005, sg);
+      k.ups.push((t2: number) => { sg.position.y = 0.08 * Math.max(0, Math.sin(t2 * 5 + si)); }); }); },
+  // gradas profesionales: decks pisos × rows filas, gente sentada en sección de colores; ribbon: cinta LED en el frente de cada piso
+  pro_stands(A, k, x, z, ry, o) { const w = o.w ?? 24, decks = o.decks ?? 3, rows = o.rows ?? 5, rd = o.rd ?? 0.8, rise = o.rise ?? 0.5, lift = o.lift ?? 1.6, cs = fanColors(o);
+    const g = G(k, x, z, ry, "seats"); const fans: Fan[] = []; const conc = C(o, "c", 0x5a5e66), seat = C(o, "seat", 0x2a2e36); let idx = 0, top = 0.6, n = 0;
+    for (let d = 0; d < decks; d++) {
+      if (d) { top += lift; const fz = -idx * rd + rd / 2; k.box(w, top, 0.12, 0x1d1d22, 0, top / 2, fz + 0.06, 0.01, g);
+        if (o.ribbon) { const l = A.label(k, [o.ribbon], w * 0.98, 0.55, o.ribbonBg ?? "#1d1d22", o.ribbonFg ?? "#ffd23a", 0, 0, 0, 0, true); l.removeFromParent(); l.position.set(0, top - 0.55, fz + 0.14); g.add(l); } }
+      for (let j = 0; j < rows; j++, idx++) { top += rise; const zc = -idx * rd;
+        k.box(w, top, rd, conc, 0, top / 2, zc, 0.01, g); k.box(w, 0.45, 0.08, seat, 0, top + 0.22, zc - rd / 2 + 0.06, 0.01, g);
+        for (let px = -w / 2 + 0.3 + (idx % 2) * 0.27; px <= w / 2 - 0.3; px += 0.55, n++) if (rnd1(n + 13) < (o.fill ?? 0.88)) { const sec = Math.floor((px + w / 2) / (o.section ?? 4));
+          fans.push(mkFan(n, px, top, zc - 0.1, 0, true, cs, o.mix ? undefined : cs[sec % cs.length])); } }
+    }
+    k.box(w, 1.0, 0.12, 0x1d1d22, 0, 0.5, rd / 2 + 0.06, 0.01, g);   // muro de la primera fila
+    crowdMesh(A, k, g, fans, o.anim ?? "cheer", !!o.phones); },
+  // pantalla gigante: hang (colgada del techo, 4 caras) o de pie sobre postes; text: líneas; kiss: marco de corazones (kiss cam)
+  jumbotron(A, k, x, z, ry, o) { const w = o.w ?? 5, h = o.h ?? 3; const txt = (o.text as string[] | undefined) ?? ["MAKE SOME NOISE!"];
+    if (o.hang) { const y = o.y ?? 9.5; const g = k.group(x, y, z); g.userData.air = true; g.rotation.y = ry;
+      k.box(w + 0.3, h + 0.3, w + 0.3, 0x1d1d22, 0, 0, 0, 0.05, g); k.box(w + 0.5, 0.35, w + 0.5, 0x2a2e36, 0, h / 2 + 0.3, 0, 0.03, g); k.box(w * 0.7, 0.3, w * 0.7, 0x2a2e36, 0, -h / 2 - 0.3, 0, 0.03, g);
+      [-1, 1].forEach((s) => k.box(0.05, (o.ceil ?? 17) - y - h / 2, 0.05, 0x3a3e46, s * w * 0.35, ((o.ceil ?? 17) - y + h / 2) / 2, 0, 0.005, g));
+      for (let f = 0; f < 4; f++) { const a = f * Math.PI / 2; const l = A.label(k, txt, w, h, o.bg ?? "#0a1a3a", o.fg ?? "#ffd23a", 0, 0, 0, 0, true); l.removeFromParent(); l.position.set(Math.sin(a) * (w / 2 + 0.17), 0, Math.cos(a) * (w / 2 + 0.17)); l.rotation.y = a; g.add(l);
+        if (f === 0) { k.focus = l; } }
+      return; }
+    const g = G(k, x, z, ry, "pole"); const py = o.y ?? 6; [-1, 1].forEach((s) => k.box(0.4, py, 0.4, 0x6a6e76, s * w * 0.3, py / 2, 0, 0.03, g)); k.box(w + 0.4, h + 0.4, 0.4, 0x1d1d22, 0, py + h / 2, 0, 0.05, g);
+    k.focus = A.label(k, txt, w, h, o.bg ?? "#0a1a3a", o.fg ?? "#ffd23a", x + Math.sin(ry) * 0.22, py + h / 2, z + Math.cos(ry) * 0.22, ry, true); },
+
   // ---- vídeo «proposal war» (14-12-2026): gente, tanque, maizal y cosas que vuelan (userData.air)
   figure(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "person"); const shirt = C(o, "c", 0xe8508a), skin = 0xe8b48a, pants = C(o, "pants", 0x2a3a5a);
     if (o.dress) { [-0.1, 0.1].forEach((s) => k.box(0.09, 0.45, 0.09, skin, s, 0.225, 0, 0.03, g)); const d = new A.THREE.Mesh(new A.THREE.ConeGeometry(0.36, 0.95, 16), A.T(shirt)); d.position.y = 0.87; d.castShadow = true; g.add(d); }
@@ -320,7 +399,7 @@ export const PROPS: Record<string, PropFn> = {
     k.box(w, 0.45 * r + 0.1, 0.08, 0x8a8e96, 0, (0.45 * r + 0.1) / 2, -(r - 1) * 0.7 - 0.3, 0.01, g); if (o.crowd) for (let j = 0; j < r; j++) for (let i = 0; i < w / 0.7; i++) if ((i * 7 + j * 3) % 4 === 0) { const c = [0xd6262e, 0x2a6ad6, 0xffd23a, 0x3a9a4a][(i + j) % 4]; k.box(0.32, 0.45, 0.25, c, -w / 2 + 0.35 + i * 0.7, 0.72 + j * 0.45, -j * 0.7, 0.08, g); k.ball(0.13, 0xe8b890, -w / 2 + 0.35 + i * 0.7, 1.08 + j * 0.45, -j * 0.7, g); } },
   scoreboard(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "pole"); [-1, 1].forEach((s) => k.box(0.25, 4.0, 0.25, 0x6a6e76, s * 1.6, 2.0, 0, 0.02, g)); k.box(4.4, 2.0, 0.3, 0x1d1d22, 0, 5.0, 0, 0.05, g);
     A.label(k, o.text ?? ["HOME 0  AWAY 0"], 4.0, 1.4, "#1d1d22", "#ffd23a", x + Math.sin(ry) * 0.16, 5.0, z + Math.cos(ry) * 0.16, ry, true); },
-  court_lines(A, k, x, z, ry, o) { const c = C(o, "c", 0xffffff); A.flat(k, c, o.w ?? 14, 0.08, x, 0.02, z); A.flat(k, c, 0.08, o.d ?? 8, x, 0.02, z - (o.d ?? 8) / 2); const ci = new A.THREE.Mesh(new A.THREE.RingGeometry(1.7, 1.78, 40), A.T(c)); ci.rotation.x = -Math.PI / 2; ci.position.set(x, 0.021, z); ci.userData.plane = true; k.s.add(ci); void ry; },
+  court_lines(A, k, x, z, ry, o) { const c = C(o, "c", 0xffffff); A.flat(k, c, o.w ?? 14, o.lw ?? 0.08, x, 0.02, z); if (o.d !== 0) A.flat(k, c, 0.08, o.d ?? 8, x, 0.02, z - (o.d ?? 8) / 2); if (o.circle === false) return; const ci = new A.THREE.Mesh(new A.THREE.RingGeometry(1.7, 1.78, 40), A.T(c)); ci.rotation.x = -Math.PI / 2; ci.position.set(x, 0.021, o.cz ?? z); ci.userData.plane = true; k.s.add(ci); void ry; },
   golf_flag(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "pole"); k.cyl(0.02, 0.02, 2.2, 0xf4f4f2, 0, 1.1, 0, g, 6); const f = k.box(0.6, 0.38, 0.01, C(o, "c", 0xd6262e), 0.3, 1.98, 0, 0.002, g); k.ups.push((t: number) => { f.rotation.y = 0.2 * Math.sin(t * 3); }); A.flat(k, 0x1d1d22, 0.12, 0.12, x, 0.015, z); },
   pool(A, k, x, z, ry, o) { const w = o.w ?? 8, d = o.d ?? 4; const g = G(k, x, z, ry, "pool"); [[0, -1], [0, 1]].forEach(([, b]) => k.box(w + 0.6, 0.12, 0.3, 0xe8e2d6, 0, 0.06, b * (d / 2 + 0.15), 0.02, g)); [-1, 1].forEach((s) => k.box(0.3, 0.12, d, 0xe8e2d6, s * (w / 2 + 0.15), 0.06, 0, 0.02, g));
     const wt = k.box(w, 0.04, d, 0x4ac0e8, 0, 0.04, 0, 0.005, g); wt.material = A.T(0x4ac0e8, 0.3); const ld = k.group(w / 2 - 0.6, 0, -d / 2 - 0.15, g); [-0.25, 0.25].forEach((s) => { const r = k.cyl(0.025, 0.025, 1.0, 0xb8bcc4, s, 0.5, 0, ld, 8); void r; }); },

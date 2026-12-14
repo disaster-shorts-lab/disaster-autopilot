@@ -36,9 +36,9 @@ directos); personajes nuevos (el YouTuber millonario inventado, la mascota) se p
 Piezas del motor (por orden; casi todos los escenarios nuevos las necesitan):
 | # | Nombre | Qué es | Estado |
 |---|---|---|---|
-| S1 | `crowd_live` | Público animado: gente de pie (no solo bloques en gradas) que salta, aplaude, levanta los brazos, hace la ola y abuchea según el beat; colores por bando | pendiente |
-| S2 | `big_stands` | Gradas profesionales de 3 pisos llenas, palcos y asientos a pie de pista (escala de pabellón/estadio, no de instituto) | pendiente |
-| S3 | `jumbotron` | Pantalla gigante con texto/imagen del propio vídeo (kiss cam, «MAKE SOME NOISE», repetición del ridículo de Earl) | pendiente |
+| S1 | `crowd_live` | Público animado: gente de pie (no solo bloques en gradas) que salta, aplaude, levanta los brazos, hace la ola y abuchea según el beat; colores por bando | hecho 14-12 (piezas `fans`, `pro_stands`, `jumbotron`) |
+| S2 | `big_stands` | Gradas profesionales de 3 pisos llenas, palcos y asientos a pie de pista (escala de pabellón/estadio, no de instituto) | hecho 14-12 (piezas `fans`, `pro_stands`, `jumbotron`) |
+| S3 | `jumbotron` | Pantalla gigante con texto/imagen del propio vídeo (kiss cam, «MAKE SOME NOISE», repetición del ridículo de Earl) | hecho 14-12 (piezas `fans`, `pro_stands`, `jumbotron`) |
 | S4 | `parody_kit` | Camisetas, bufandas, banderas y escudos de PARODIA por equipo (colores reconocibles + dibujo propio: trébol cambiado, estrella deformada); Earl y extras pueden llevarlos | pendiente |
 | S5 | `queue_crowd` | Colas largas de gente (tienda, barbacoa, entradas) que se pierden en el horizonte | pendiente |
 | S6 | `phones_up` | Público con móviles en alto grabando (festival, concierto, famoso en la calle) | pendiente |
@@ -50,8 +50,8 @@ Piezas del motor (por orden; casi todos los escenarios nuevos las necesitan):
 Escenarios nuevos (por cuántas ideas desbloquean / cuánto rinden):
 | Escenario | Qué tiene | Ideas | Estado |
 |---|---|---|---|
-| `pro_arena` | Pabellón NBA: pista, gradas de 3 pisos llenas, jumbotron, asientos a pie de pista, túnel de vestuarios | Celtics, Lakers, kiss cam | pendiente |
-| `pro_stadium` | Estadio NFL: gradas enormes, césped, porterías, jumbotron, zona de prensa | Cowboys, Eagles, tailgate | pendiente |
+| `pro_arena` → **`toon_arena`** | Pabellón NBA: pista, gradas de 3 pisos llenas, jumbotron, asientos a pie de pista, túnel de vestuarios | Celtics, Lakers, kiss cam | hecho 14-12 |
+| `pro_stadium` → **`toon_stadium`** | Estadio NFL: gradas enormes, césped, porterías, jumbotron, zona de prensa | Cowboys, Eagles, tailgate | hecho 14-12 |
 | `festival_stage` | Escenario de festival en el desierto: pantalla LED, foso de público de pie, palmeras, noria al fondo | Coachella | pendiente |
 | `theme_park` | Parque temático de parodia: castillo propio, montaña rusa, colas en zigzag, cartel de espera | parque temático | pendiente |
 | `warehouse_club` | Almacén gigante tipo club: estanterías de 6 m, palés, puestos de muestras, carros enormes | muestras gratis | pendiente |

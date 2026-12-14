@@ -75,6 +75,10 @@ Cambios grandes de aspecto (rediseñar personajes, estilo nuevo, personajes nuev
 - **Kit de escenarios** (Luis, 14-12-2026: «una base de escenarios muy amplia»): 80 sitios genéricos completos (oficina, colegio, hospital, playa,
   estadio, desierto…) descritos como datos en `cutaway/render/src/kit_places.json` y construidos con piezas a escala en `KitSets.ts`. Sitio nuevo =
   entrada en el JSON (+ pieza en `PROPS` si hace falta) y pasar `check_sets.mjs`. Las pruebas automáticas los usan primero.
+- **Público** (14-12-2026): piezas `fans` (gente de pie), `pro_stands` (gradas profesionales con gente sentada) y `jumbotron` (pantalla
+  gigante, colgada con `hang` o sobre postes); `anim`: cheer, wave, boo, clap, phones, idle; `colors`: colores de los bandos (parodia);
+  `signs`: pancartas. Instanciadas (cientos de personas sin frenar el render). Sitios `toon_arena` (pabellón NBA, `size: "arena"`) y
+  `toon_stadium` (estadio NFL). Los nombres de sitio son UNA palabra (`toonBase` corta en el segundo `_`).
 - Escenarios 3D de dibujos (`toon_*`, `Toon3D.tsx`) y Earl 3D de dibujos (`buildEarl3D`) al 33 % del alto; acabado «clay»; objetos hechos de
   piezas a escala real.
 - Cámara dinámica por beat (`cam`): whip, orbit, spin, track, crane, dutch, vertigo; `crash`/`push` solo con `insert` (nunca a Earl).
