@@ -812,6 +812,12 @@
           "youtube": "https://www.youtube.com/shorts/55DhN76zG4Y"
         }
       }
+    },
+    {
+      "id": "2026-12-14-brain-chip-01-en",
+      "lane": "test",
+      "status": "not_published",
+      "note": "Prueba no publicada: QA técnico o revisión visual no superados (ver la ejecución)"
     }
   ],
   "series_pending": []
