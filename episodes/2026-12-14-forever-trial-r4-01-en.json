@@ -1,0 +1,271 @@
+{
+ "episode_id": "2026-12-14-forever-trial-r4-01-en",
+ "title": "I Subscribed to Life and Forgot to Cancel",
+ "lane": "test",
+ "test_slot": "2026-12-14T17:00:00+01:00",
+ "style": "infographic",
+ "pillar": "comedy",
+ "music": "dread",
+ "format": "humor",
+ "captions_style": "karaoke",
+ "loop": false,
+ "hook": {
+  "type": "ending_first"
+ },
+ "experiment": "The camera field of view narrows by 5 degrees at every time jump to simulate claustrophobic dread.",
+ "protagonist": {
+  "name": "Earl",
+  "goal": "survive his eternal subscription"
+ },
+ "promise": {
+  "line": "Rule one: dying is a contract breach.",
+  "payoff": "s4"
+ },
+ "variety_exception": "Luis 12-12-2026: «solo se renderizan vídeos de HUMOR con Earl»",
+ "characters": [],
+ "sources": [],
+ "claims": [],
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "POV: You started a life trial in 1442. Rule one: dying is a contract breach.",
+   "pace": "fast",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_farm",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "POV: LIFE",
+      "hi": "TRIAL",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "think",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_farm",
+      "cam": "whip",
+      "hi_tone": "red"
+     },
+     {
+      "on": "1442",
+      "head": "RULE 1:",
+      "hi": "NO DYING",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "scared",
+       "x": 0.5
+      },
+      "bg": "toon_farm",
+      "cam": "spin",
+      "hi_tone": "red"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "speaker": "secondary",
+   "narration": "1700. Gary says rule two: plague requires a premium subscription. Sign here.",
+   "pace": "fast",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_courtroom",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "1700",
+      "hi": "RULE 2",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "facepalm",
+        "mood": "angry",
+        "x": 0.3
+       },
+       {
+        "type": "mascot",
+        "who": "secondary",
+        "pose": "stand",
+        "mood": "smug",
+        "x": 0.72,
+        "prop": "clipboard"
+       }
+      ],
+      "bg": "toon_courtroom",
+      "cam": "track",
+      "hi_tone": "red"
+     },
+     {
+      "on": "sign",
+      "head": "SIGN",
+      "hi": "HERE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "panic",
+        "mood": "shock",
+        "x": 0.3
+       },
+       {
+        "type": "mascot",
+        "who": "secondary",
+        "pose": "point",
+        "mood": "smug",
+        "x": 0.72,
+        "prop": "clipboard"
+       }
+      ],
+      "bg": "toon_courtroom",
+      "cam": "orbit",
+      "hi_tone": "red"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "2026. Rule three: late fees are mandatory for peasants.",
+   "pace": "fast",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_boardroom",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "2026",
+      "hi": "RULE 3",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "shock",
+       "x": 0.5,
+       "prop": "phone"
+      },
+      "bg": "toon_boardroom",
+      "cam": "push",
+      "insert": "tip",
+      "hi_tone": "red"
+     },
+     {
+      "on": "peasants",
+      "head": "LATE",
+      "hi": "FEES",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "angry",
+       "x": 0.5
+      },
+      "bg": "toon_boardroom",
+      "cam": "dutch",
+      "hi_tone": "red"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "speaker": "secondary",
+   "narration": "2100. Gary says rule four: you are now King of Debt. Part 2?",
+   "pace": "fast",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_bank",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "2100",
+      "hi": "KING OF DEBT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "cheer",
+        "mood": "smug",
+        "x": 0.3
+       },
+       {
+        "type": "mascot",
+        "who": "secondary",
+        "pose": "shrug",
+        "mood": "smug",
+        "x": 0.72,
+        "prop": "none"
+       }
+      ],
+      "bg": "toon_bank",
+      "cam": "orbit",
+      "hi_tone": "red"
+     },
+     {
+      "on": "part",
+      "head": "PART",
+      "hi": "TWO?",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "shrug",
+        "mood": "smug",
+        "x": 0.3
+       },
+       {
+        "type": "mascot",
+        "who": "secondary",
+        "pose": "point",
+        "mood": "smug",
+        "x": 0.72,
+        "prop": "none"
+       }
+      ],
+      "bg": "toon_bank",
+      "cam": "whip",
+      "hi_tone": "red"
+     }
+    ]
+   }
+  }
+ ],
+ "metadata": {
+  "youtube_title": "I Subscribed to Life and Forgot to Cancel",
+  "hashtags": [
+   "#DisasterStory",
+   "#Documentary"
+  ]
+ },
+ "exp": {
+  "opening": "pov",
+  "format": "rules",
+  "ending": "cliffhanger",
+  "fact": "none",
+  "length": "short",
+  "pov": "second",
+  "joke": "deadpan",
+  "pace": "fast",
+  "music": "dread",
+  "topic": "alt_life",
+  "title": "i_statement",
+  "cast": "secondary",
+  "upgrade": "none"
+ },
+ "written_by": "gemini/gemini-3.5-flash-lite",
+ "prueba": true,
+ "idea": {
+  "key": "mayday-atlas-humor/borradores/2026-12-13/what-if-you-could-never-cancel-a-free-tr.json",
+  "title": "Earl could never cancel a free trial"
+ },
+ "fixes": "2026-12-14-forever-trial-r3-01-en"
+}
