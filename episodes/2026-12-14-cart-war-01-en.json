@@ -1,0 +1,359 @@
+{
+ "episode_id": "2026-12-14-cart-war-01-en",
+ "lane": "test",
+ "test_slot": "2026-12-14T17:00:00+01:00",
+ "title": "POV: I Started a Shopping Cart War in the Parking Lot",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "tension_v2",
+ "format": "humor",
+ "captions_style": "karaoke",
+ "loop": false,
+ "experiment": "POV diary format with a dynamic escalating rivalry counter and beat-locked headlines.",
+ "exp": {
+  "opening": "mid_action",
+  "format": "diary",
+  "ending": "callback",
+  "fact": "none",
+  "length": "long",
+  "pov": "first",
+  "joke": "petty_war",
+  "pace": "build",
+  "music": "tension_v2",
+  "topic": "rivalry",
+  "title": "pov",
+  "cast": "crowd",
+  "upgrade": "none"
+ },
+ "protagonist": {
+  "name": "Earl",
+  "goal": "win the shopping cart feud"
+ },
+ "promise": {
+  "line": "I left my cart in spot four.",
+  "payoff": "s7"
+ },
+ "variety_exception": "Luis 12-12-2026: «solo se renderizan vídeos de HUMOR con Earl»",
+ "characters": [],
+ "sources": [],
+ "claims": [],
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "I left my cart in spot four. The manager locked my truck tires with grocery bag ties.",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_lot",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "DAY 1: THE CART",
+      "hi": "LEFT BEHIND",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "smug",
+       "x": 0.5
+      },
+      "bg": "toon_lot",
+      "cam": "orbit",
+      "framing": true
+     },
+     {
+      "on": "manager",
+      "head": "MANAGER LOCKS",
+      "hi": "TRUCK TIRES",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_lot",
+      "cam": "crash",
+      "insert": "tip",
+      "shake": true,
+      "framing": true,
+      "hi_tone": "red"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "Day two. I returned forty stray carts and stacked them right against his office door.",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_checkout",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "DAY 2: FORTY",
+      "hi": "STRAY CARTS",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "smug",
+       "x": 0.5
+      },
+      "bg": "toon_checkout",
+      "cam": "whip",
+      "framing": true
+     },
+     {
+      "on": "stacked",
+      "head": "OFFICE",
+      "hi": "BLOCKADE",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "happy",
+       "x": 0.5
+      },
+      "bg": "toon_checkout",
+      "cam": "track",
+      "framing": true,
+      "hi_tone": "red"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "Day three. He built a brick wall around my truck using eighty-five rusty returned carts.",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_lot",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "DAY 3: THE",
+      "hi": "CART WALL",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "scared",
+       "x": 0.5
+      },
+      "bg": "toon_lot",
+      "cam": "spin",
+      "framing": true
+     },
+     {
+      "on": "using",
+      "head": "85 RUSTY CARTS",
+      "hi": "ENCASE TRUCK",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "facepalm",
+       "mood": "angry",
+       "x": 0.5
+      },
+      "bg": "toon_lot",
+      "cam": "dutch",
+      "framing": true,
+      "hi_tone": "red"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "Day four. I used a laser pointer to guide fifty robot carts into his parking spot.",
+   "pace": "fast",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_lot_swat",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "DAY 4: LASER",
+      "hi": "POINTER TRICK",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "smug",
+       "x": 0.5
+      },
+      "bg": "toon_lot_swat",
+      "cam": "orbit",
+      "framing": true
+     },
+     {
+      "on": "fifty",
+      "head": "ROBOT CARTS",
+      "hi": "IN HIS SPOT",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "happy",
+       "x": 0.5
+      },
+      "bg": "toon_lot_swat",
+      "cam": "vertigo",
+      "framing": true,
+      "hi_tone": "red"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "Day five. The crowd watched as he unleashed the giant industrial strength shopping cart magnet.",
+   "pace": "fast",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_mall",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "DAY 5: THE",
+      "hi": "CROWD WATCHES",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "look",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_mall",
+      "cam": "crane",
+      "framing": true
+     },
+     {
+      "on": "unleashed",
+      "head": "GIANT INDUSTRIAL",
+      "hi": "CART MAGNET",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "scared",
+       "x": 0.5
+      },
+      "bg": "toon_mall",
+      "cam": "crash",
+      "insert": "tip",
+      "shake": true,
+      "framing": true,
+      "hi_tone": "red"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "Day six. The magnet pulled my truck and one hundred carts into one massive mountain.",
+   "pace": "fast",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_lot_swat",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "DAY 6: TOTAL",
+      "hi": "METAL CHAOS",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_lot_swat",
+      "cam": "spin",
+      "framing": true
+     },
+     {
+      "on": "one",
+      "head": "ONE MASSIVE",
+      "hi": "CART MOUNTAIN",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "facepalm",
+       "mood": "angry",
+       "x": 0.5
+      },
+      "bg": "toon_lot_swat",
+      "cam": "whip",
+      "framing": true,
+      "hi_tone": "red"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "Day seven. Now I have to pay fifty bucks just to get my original cart back.",
+   "pace": "fast",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_checkout_alarm",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "DAY 7: THE",
+      "hi": "RECKONING",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "think",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_checkout_alarm",
+      "cam": "track",
+      "framing": true
+     },
+     {
+      "on": "just",
+      "head": "$50 TO GET",
+      "hi": "ORIGINAL CART BACK",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "smug",
+       "x": 0.5
+      },
+      "bg": "toon_checkout_alarm",
+      "cam": "vertigo",
+      "framing": true,
+      "hi_tone": "red"
+     }
+    ]
+   }
+  }
+ ],
+ "metadata": {
+  "youtube_title": "POV: I Started a Shopping Cart War in the Parking Lot",
+  "hashtags": [
+   "#DisasterStory",
+   "#Documentary"
+  ]
+ },
+ "written_by": "gemini/gemini-3-flash-preview",
+ "prueba": true,
+ "idea": {
+  "key": "mayday-atlas-humor/borradores/2026-12-13/what-if-you-didn-t-return-your-shopping-.json",
+  "title": "Earl's cart got its own parking spot"
+ }
+}
