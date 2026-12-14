@@ -931,8 +931,27 @@
       "case": "Earl gets lost in a Las Vegas megaclub looking for a bathroom and ends up on the bottle service menu; sets: clubhall, club, desert",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "queued",
-      "note": "Producción automática 00:00: en cola de render (GitHub)"
+      "status": "scheduled",
+      "note": "Producción automática (GitHub) 00:00. QA superado (35.2 s, -14.2 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (direct)",
+      "render_run": 49394768221,
+      "render": {
+        "qa": "passed",
+        "duration_s": 35.2,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 71.4
+      },
+      "scheduled_at": "2026-12-15T00:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok",
+          "youtube"
+        ],
+        "youtube_via": "direct",
+        "due_at": "2026-12-14T22:59:59.000Z",
+        "publish_run": 49394768221
+      }
     }
   ],
   "series_pending": []
