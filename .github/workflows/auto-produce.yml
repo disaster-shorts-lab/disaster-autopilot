@@ -81,7 +81,7 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           ID="$(basename "${{ inputs.episode }}" .json)"
-          python publisher/auto_produce.py notify "What If Earl: NO se publica $ID" "${{ steps.qa.outputs.msg }}" \
+          python publisher/auto_produce.py notify "NO se publica $ID" "${{ steps.qa.outputs.msg }}" \
             --url "https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           exit 1
 
@@ -116,7 +116,7 @@ jobs:
           raw() { gh api "repos/$R/contents/cutaway_out/$ID/$1?ref=renders" -H "Accept: application/vnd.github.raw"; }
           raw manifest.json > /tmp/manifest.json
           if ! raw published.json > /tmp/published.json || [ "${{ needs.publish.result }}" != "success" ]; then
-            python publisher/auto_produce.py notify "What If Earl: FALLÓ la programación de $ID" \
+            python publisher/auto_produce.py notify "FALLÓ la programación de $ID" \
               "El render está bien pero Buffer/YouTube no lo programó. Hay que revisarlo." --url "https://github.com/$R/actions/runs/${{ github.run_id }}"
             exit 1
           fi
@@ -132,7 +132,7 @@ jobs:
             git reset -q --hard HEAD~1; sleep $((i * 7))
           done
           TITLE=$(python -c "import json;print(json.load(open('/tmp/manifest.json')).get('title','$ID'))")
-          python publisher/auto_produce.py notify "What If Earl: $TITLE · sale a las ${{ inputs.slot }}" \
+          python publisher/auto_produce.py notify "$TITLE · sale a las ${{ inputs.slot }}" \
             "${{ needs.gate.outputs.msg }}. Si no quieres que salga, dilo antes de esa hora (o lanza buffer-delete-posts.yml)." \
             --url "https://github.com/$R/blob/renders/cutaway_out/$ID/final.mp4"
           echo "- $TITLE · sale a las ${{ inputs.slot }} · [vídeo](https://github.com/$R/blob/renders/cutaway_out/$ID/final.mp4)" >> "$GITHUB_STEP_SUMMARY"

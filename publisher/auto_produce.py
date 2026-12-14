@@ -129,6 +129,11 @@ def due_unconfirmed(now: datetime | None = None) -> list[str]:
 def notify(title: str, text: str, url: str = "") -> list[str]:
     """Aviso al móvil sin IA. ntfy (secreto NTFY_TOPIC) y/o Telegram (TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID). Sin secretos: nada."""
     done = []
+    try:
+        brand = json.loads((ROOT / "channel.json").read_text(encoding="utf-8")).get("brand") or ""
+    except (OSError, ValueError):
+        brand = ""
+    title = f"{brand}: {title}" if brand and not title.startswith(brand) else title
     topic = (os.environ.get("NTFY_TOPIC") or "").strip()
     if topic:
         req = urllib.request.Request(f"https://ntfy.sh/{topic}", data=text.encode(), method="POST",

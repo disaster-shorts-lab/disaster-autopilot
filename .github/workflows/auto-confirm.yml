@@ -58,8 +58,8 @@ jobs:
             done
             if grep -q "sent=true" /tmp/c.txt; then
               LINKS=$(python3 -c "import json;print(' '.join(f'{n}: {s.get(\"externalLink\")}' for n,s in json.load(open('/tmp/st.json')).items()))")
-              python publisher/auto_produce.py notify "What If Earl: publicado $ID" "$LINKS"
+              python publisher/auto_produce.py notify "publicado $ID" "$LINKS"
             elif grep -q "failed=true" /tmp/c.txt; then
-              python publisher/auto_produce.py notify "What If Earl: FALLÓ la salida de $ID" "$(head -c 600 /tmp/st.json)"
+              python publisher/auto_produce.py notify "FALLÓ la salida de $ID" "$(head -c 600 /tmp/st.json)"
             fi
           done

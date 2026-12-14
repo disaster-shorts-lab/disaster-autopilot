@@ -39,6 +39,17 @@ def motorize(wf: str, name: str, group: str) -> str:
     return wf
 
 
+def motorize_all(wf: str, name: str) -> str:
+    """Flujos de varios trabajos (producción automática): todos trabajan en motor/ y llaman a los flujos motor-*."""
+    wf = re.sub(r"^name: .*$", f"name: {name}", wf, count=1, flags=re.M)
+    wf = wf.replace("./.github/workflows/cutaway-render.yml", "./.github/workflows/motor-render.yml")
+    wf = wf.replace("./.github/workflows/mayday-publish.yml", "./.github/workflows/motor-publish.yml")
+    wf = wf.replace('git config user.name "mayday-bot"', 'git config user.name "motor-bot"')
+    wf = wf.replace("cutaway_out/$ID/", "cutaway_out/$ID/")
+    wf = re.sub(r"\npermissions:", "\ndefaults:\n  run:\n    working-directory: motor\n\npermissions:", wf, count=1)
+    return wf
+
+
 SYNC = """name: Motor - Actualizar desde Mayday Atlas
 
 # Trae la última versión del MOTOR COMÚN (render, voz, validador, QA, publicación) desde el repo de Mayday Atlas,
@@ -103,6 +114,11 @@ def install(repo: Path) -> None:
     (wfd / "motor-render.yml").write_text(motorize((src / "cutaway-render.yml").read_text(), "Motor - Render episodes", "motor-render"))
     (wfd / "motor-publish.yml").write_text(motorize((src / "mayday-publish.yml").read_text(), "Motor - Publicar episodio", "motor-publish"))
     (wfd / "motor-sync.yml").write_text(SYNC)
+    (wfd / "motor-auto-produce.yml").write_text(motorize_all((src / "auto-produce.yml").read_text(), "Motor - Producción automática (render → QA → Buffer)"))
+    # repo privado: los minutos de Actions cuentan; se confirma poco después de cada salida (18:00, 20:30 y 23:00 de Madrid) y por la mañana
+    conf = motorize_all((src / "auto-confirm.yml").read_text(), "Motor - Confirmar que los vídeos salieron")
+    conf = conf.replace('    - cron: "7,37 * * * *"', '    - cron: "20 7,17,22 * * *"\n    - cron: "50 19 * * *"')
+    (wfd / "motor-auto-confirm.yml").write_text(conf)
     # borrar lo programado cuando Luis dice «no» antes de la salida (aprobación por defecto en los dos canales, 13-12-2026)
     (wfd / "motor-buffer-status.yml").write_text(motorize((src / "buffer-post-status.yml").read_text(), "Motor - Estado en Buffer (solo lectura)", "motor-buffer-status"))
     (wfd / "motor-buffer-delete.yml").write_text(motorize((src / "buffer-delete-posts.yml").read_text(), "Motor - Borrar posts de Buffer", "motor-buffer-delete"))
