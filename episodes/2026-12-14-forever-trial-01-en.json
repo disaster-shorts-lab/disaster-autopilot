@@ -1,0 +1,258 @@
+{
+ "episode_id": "2026-12-14-forever-trial-01-en",
+ "title": "I Subscribed to Life and Forgot to Cancel",
+ "lane": "test",
+ "test_slot": "2026-12-14T17:00:00+01:00",
+ "style": "infographic",
+ "pillar": "comedy",
+ "music": "dread",
+ "format": "humor",
+ "captions_style": "karaoke",
+ "loop": false,
+ "hook": {
+  "type": "ending_first"
+ },
+ "experiment": "Periodic color grading shifts that transition from sepia to neon as Earl jumps through time periods.",
+ "protagonist": {
+  "name": "Earl",
+  "goal": "cancel a free trial"
+ },
+ "promise": {
+  "line": "Rule one: Never cancel.",
+  "payoff": "s4"
+ },
+ "variety_exception": "Luis 12-12-2026: «solo se renderizan vídeos de HUMOR con Earl»",
+ "characters": [],
+ "sources": [],
+ "claims": [],
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "POV: You started a free trial of existence. 1442. Rule one: Never cancel.",
+   "pace": "fast",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_farm",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "POV: FREE TRIAL",
+      "hi": "OF EXISTENCE",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "think",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_farm",
+      "cam": "whip",
+      "hi_tone": "red"
+     },
+     {
+      "on": "1442",
+      "head": "1442:",
+      "hi": "RULE 1",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "scared",
+       "x": 0.5
+      },
+      "bg": "toon_farm",
+      "cam": "spin",
+      "hi_tone": "red"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "speaker": "secondary",
+   "narration": "1600. Rule two: Peasant upgrades are mandatory. Sign the complaint, Earl.",
+   "pace": "fast",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_museum",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "1600:",
+      "hi": "RULE 2",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "facepalm",
+        "mood": "angry",
+        "x": 0.3
+       },
+       {
+        "type": "mascot",
+        "who": "secondary",
+        "pose": "stand",
+        "mood": "smug",
+        "x": 0.72,
+        "prop": "clipboard"
+       }
+      ],
+      "bg": "toon_museum",
+      "cam": "track",
+      "hi_tone": "red"
+     },
+     {
+      "on": "complaint",
+      "head": "GARY'S",
+      "hi": "COMPLAINT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "panic",
+        "mood": "shock",
+        "x": 0.3
+       },
+       {
+        "type": "mascot",
+        "who": "secondary",
+        "pose": "point",
+        "mood": "smug",
+        "x": 0.72,
+        "prop": "clipboard"
+       }
+      ],
+      "bg": "toon_museum",
+      "cam": "orbit",
+      "hi_tone": "red"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "2026. Rule three: You're now the CEO of Late Fees.",
+   "pace": "fast",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_boardroom",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "2026:",
+      "hi": "RULE 3",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "smug",
+       "x": 0.5
+      },
+      "bg": "toon_boardroom",
+      "cam": "crane",
+      "hi_tone": "red"
+     },
+     {
+      "on": "CEO",
+      "head": "CEO OF",
+      "hi": "LATE FEES",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "flex",
+       "mood": "happy",
+       "x": 0.5
+      },
+      "bg": "toon_boardroom",
+      "cam": "dutch",
+      "hi_tone": "red"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "speaker": "secondary",
+   "narration": "Your subscription to existence just expired. Part two?",
+   "pace": "fast",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_office",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "STATUS:",
+      "hi": "EXPIRED",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "dead",
+        "mood": "dead",
+        "x": 0.3
+       },
+       {
+        "type": "mascot",
+        "who": "secondary",
+        "pose": "shrug",
+        "mood": "smug",
+        "x": 0.72,
+        "prop": "none"
+       }
+      ],
+      "bg": "toon_office",
+      "cam": "track",
+      "hi_tone": "red"
+     },
+     {
+      "on": "part",
+      "head": "PART TWO?",
+      "graphic": {
+       "type": "mascot",
+       "who": "secondary",
+       "pose": "point",
+       "mood": "smug",
+       "x": 0.5,
+       "prop": "phone"
+      },
+      "bg": "toon_office",
+      "cam": "whip",
+      "hi_tone": "red"
+     }
+    ]
+   }
+  }
+ ],
+ "metadata": {
+  "youtube_title": "I Subscribed to Life and Forgot to Cancel",
+  "hashtags": [
+   "#TrueStory",
+   "#MaydayAtlas"
+  ]
+ },
+ "exp": {
+  "opening": "pov",
+  "format": "rules",
+  "ending": "cliffhanger",
+  "fact": "none",
+  "length": "short",
+  "pov": "second",
+  "joke": "deadpan",
+  "pace": "fast",
+  "music": "dread",
+  "topic": "alt_life",
+  "title": "i_statement",
+  "cast": "secondary",
+  "upgrade": "none"
+ },
+ "written_by": "gemini/gemini-3-flash-preview",
+ "prueba": true,
+ "idea": {
+  "key": "mayday-atlas-humor/borradores/2026-12-13/what-if-you-could-never-cancel-a-free-tr.json",
+  "title": "Earl could never cancel a free trial"
+ }
+}
