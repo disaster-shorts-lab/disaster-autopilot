@@ -168,6 +168,11 @@ Luis irá ajustándolo: cada ajuste se añade ahí sin perder los anteriores.
 Análisis TODOS los días y fijarse en todos los detalles: tarea programada «Análisis diario de los canales» (07:52 Madrid) → `analisis/AAAA-MM-DD.md`
 con cada vídeo, cada red y cada cifra, autopsias, lo que hacen los virales del día y cambios concretos en el banco de experimentos.
 
+## Taller de mejora nocturno (Luis, 14-12-2026: «que el bot se vaya automejorando solo»)
+Cada noche (01:37 Madrid) una tarea construye UNA mejora del motor de `mejoras/backlog.md`, detrás de un nombre (`upgrades.ts` + `spec.json`
+→ `upgrades` + opción de la pieza `upgrade` del banco; el episodio la activa con `"upgrades": [...]`), con pruebas y antes/después para Luis.
+Entra como experimento: la audiencia decide si se queda. Cambios grandes de aspecto (rediseñar personajes, estilo nuevo) solo con Luis.
+
 ## Experimentos del humor (Luis, 14-12-2026: «si tocamos siempre la misma tecla no vamos a cambiar nada; 6 intentos al día, repetir lo que sobresale, analizar lo que va mal»)
 - Banco de variables en `cutaway/experiments.json` (motor, sirve a los dos canales): entrada, formato, final, dato real, duración, quién narra,
   mecánica de chiste, ritmo, música, tema y estilo de título, cada una con muchas opciones. **Añadir opciones nuevas cada día** que se te ocurran
