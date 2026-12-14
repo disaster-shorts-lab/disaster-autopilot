@@ -1,0 +1,20 @@
+{
+  "episode_id": "2026-12-14-forever-trial-r4-01-en",
+  "mode": "now",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b201c3e1dbe0d41261d951b",
+      "cover_s": 2.42
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b201c493cf0e43677316f1e",
+      "cover_s": 2.42
+    }
+  },
+  "due_at": null,
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1797266492/mayday/episodes/2026-12-14-forever-trial-r4-01-en/42a3ed83933337a04ee3.mp4"
+}
