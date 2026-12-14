@@ -14,6 +14,14 @@ Luis vuelve a los casos reales. La tabla completa de errores está en `docs/erro
 - Luis aprueba gastos, permisos, cuentas y el aspecto de personajes y estilos. Trabajo paso a paso.
 - Tareas programadas con modelo Sonnet (Luis, 14-12-2026, para ahorrar): producciones, análisis diario y taller.
 
+## Trabajo que hace GitHub sin IA (Luis, 14-12-2026: «que GitHub asuma más trabajo» sin perder calidad)
+- `auto-produce.yml`: tras el guion, `scripts/dev/launch_render.sh <ep> --slot HH:MM` → MISMO render (commit exacto aprobado) y QA → Buffer → `_produced.json`. `auto-confirm.yml` (cada 30 min) confirma la salida y guarda enlaces.
+- Portada: `cover_s` del manifest va a Buffer como `thumbnailOffset` en las 3 redes; si Buffer la rechaza, se publica sin ella.
+- **Carril de prueba** (`test-lane.yml`, `cutaway/engine/testlane.py`): vídeos de PRUEBA solo IG + TikTok cada 2 h con luz en EE. UU., sin pisar
+  las salidas de verdad (`channel.json → humor.slots`). Los escribe una IA gratuita con escenarios ya hechos (pueden repetirse: `lane: "test"`),
+  experimento en exploración, sin datos reales; mismo render y QA + revisión visual con Gemini; sin voz de reserva. Si falla algo, no se publica.
+  Pausa: archivo `PAUSA_PRUEBAS` en la raíz. Las ideas de prueba que destaquen las rehace Claude bien para YouTube.
+
 ## Motor común para 2 canales (Luis, 13-12-2026)
 - El motor (`cutaway/` + partes de `video_engine/` y `publisher/`) vive AQUÍ y se instala en ORYNAX (`Astroman12454/YouTube-autopilot`, carpeta
   `motor/`) con `python scripts/dev/install_motor.py <repo>`; ORYNAX lo actualiza cada día con `motor-sync.yml`.
