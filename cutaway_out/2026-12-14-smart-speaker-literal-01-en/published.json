@@ -1,0 +1,28 @@
+{
+  "episode_id": "2026-12-14-smart-speaker-literal-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2040e4a2864d6aa8d3718c",
+      "cover_s": 0.8
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2040e59db49fb932eb65c6",
+      "cover_s": 0.8
+    },
+    "youtube": {
+      "ok": true,
+      "via": "direct",
+      "post_id": "TVtFjqb_ziE",
+      "url": "https://youtube.com/shorts/TVtFjqb_ziE",
+      "privacy": "private",
+      "buffer_error": "Buffer did not return a created draft post ID: You have already scheduled the maximum number of posts YouTube allows in a day (2). Please consider scheduling this post for another day."
+    }
+  },
+  "due_at": "2026-12-14T20:28:52.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1797275873/mayday/episodes/2026-12-14-smart-speaker-literal-01-en/4563c52ea14cbea66302.mp4"
+}
