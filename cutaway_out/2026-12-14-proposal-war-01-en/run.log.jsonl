@@ -1,0 +1,13 @@
+{"ts": "2026-12-14T17:02:08", "event": "episode_valid", "episode": "2026-12-14-proposal-war-01-en", "scenes": 9, "words": 106}
+{"ts": "2026-12-14T17:02:08", "event": "voice_models_available", "models": ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]}
+{"ts": "2026-12-14T17:02:18", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-14T17:02:18", "event": "voice_pauses", "before_s": 31.84, "after_s": 29.19, "removed_s": 2.65, "longest_gap_s": 0.19}
+{"ts": "2026-12-14T17:02:18", "event": "voice_paced", "raw_s": 31.84, "tight_s": 29.19, "tempo": 1.0, "wps": 3.63}
+{"ts": "2026-12-14T17:02:24", "event": "subtitles_forced", "match": 1.0, "words": 106}
+{"ts": "2026-12-14T17:02:24", "event": "voice_acted", "duration_s": 29.27}
+{"ts": "2026-12-14T17:02:24", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-14T17:02:24", "event": "timeline", "method": "forced", "duration_s": 30.4, "cuts": [3.53, 6.7, 10.13, 14.27, 17.03, 21.5, 24.3, 27.9]}
+{"ts": "2026-12-14T17:02:25", "event": "sfx_done"}
+{"ts": "2026-12-14T17:02:25", "event": "payoff", "at": [27.9]}
+{"ts": "2026-12-14T17:08:27", "event": "render_done", "seconds": 361.7}
+{"ts": "2026-12-14T17:09:00", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 70.1, "local_moving_pct": 70.1, "dead_pct": 29.9, "longest_dead_s": 0.43, "moving_area_pct": 19.7, "composition_change_s": 3.37, "hard_cuts": 6}, "duration_s": 30.4, "lufs": -14.0, "size_mb": 13.5}

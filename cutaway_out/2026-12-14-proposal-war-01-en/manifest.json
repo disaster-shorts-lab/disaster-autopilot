@@ -1,0 +1,98 @@
+{
+  "episode_id": "2026-12-14-proposal-war-01-en",
+  "title": "Three ways Earl's marriage proposal almost started a war",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 1.0,
+  "duration_s": 30.4,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 3.53
+    },
+    {
+      "id": "s2",
+      "start_s": 3.53,
+      "seconds": 3.17
+    },
+    {
+      "id": "s3",
+      "start_s": 6.7,
+      "seconds": 3.43
+    },
+    {
+      "id": "s4",
+      "start_s": 10.13,
+      "seconds": 4.13
+    },
+    {
+      "id": "s5",
+      "start_s": 14.27,
+      "seconds": 2.77
+    },
+    {
+      "id": "s6",
+      "start_s": 17.03,
+      "seconds": 4.47
+    },
+    {
+      "id": "s7",
+      "start_s": 21.5,
+      "seconds": 2.8
+    },
+    {
+      "id": "s8",
+      "start_s": 24.3,
+      "seconds": 3.6
+    },
+    {
+      "id": "s9",
+      "start_s": 27.9,
+      "seconds": 2.5
+    }
+  ],
+  "sources": [
+    {
+      "id": "theknot",
+      "title": "The Knot — This Was the Most Popular Day to Get Engaged Last Year (updated May 11, 2020)",
+      "url": "https://www.theknot.com/content/popular-day-to-get-engaged"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "text": "December is the most popular month to get engaged as 19 percent of all proposals happen during this time frame.",
+      "source_ids": [
+        "theknot"
+      ]
+    }
+  ],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 1.12,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 70.1,
+      "local_moving_pct": 70.1,
+      "dead_pct": 29.9,
+      "longest_dead_s": 0.43,
+      "moving_area_pct": 19.7,
+      "composition_change_s": 3.37,
+      "hard_cuts": 6
+    },
+    "duration_s": 30.4,
+    "lufs": -14.0,
+    "size_mb": 13.5
+  },
+  "audio_sync": {
+    "cuts": 8,
+    "on_beat_pct": 87.5,
+    "median_offset_ms": 45
+  }
+}
