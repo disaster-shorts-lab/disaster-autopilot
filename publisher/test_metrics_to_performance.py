@@ -36,3 +36,12 @@ def test_youtube_is_measured_from_stored_link_when_buffer_fails(tmp_path: Path, 
     perf = {"videos": [{"id": "ep1", "published_at": "2026-12-13T23:01", "links": {"youtube": "https://www.youtube.com/shorts/55DhN76zG4Y"}, "stats": {}}]}
     assert M.merge(perf, {}, tmp_path, "2026-12-14T15:23") == 1
     assert perf["videos"][0]["stats"]["youtube"]["views"] == 50
+
+
+def test_buffer_age_uses_the_time_of_the_data(tmp_path: Path):
+    """Un dato de Buffer de hace horas no cuenta como si fuera de ahora (la puntuación exige 24 h de vida reales)."""
+    from cutaway.engine import experiments as X
+    perf = {"videos": [{"id": "ep1", "published_at": "2026-12-13T18:00", "links": {}, "stats": {}}]}
+    M.merge(perf, {"ep1": {"tiktok": {"updated": "2026-12-13T19:52:09.583Z", "metrics": {"views": 67}}}}, tmp_path, "2026-12-15T06:00")
+    v = perf["videos"][0]
+    assert v["stats"]["tiktok"]["data_at"] == "2026-12-13T19:52" and X._age_h(v, v["stats"]["tiktok"]) < 2

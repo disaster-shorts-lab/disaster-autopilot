@@ -30,6 +30,11 @@ Análisis TODOS los días y fijarse en todos los detalles: tarea «Análisis dia
   TikTok ~250–340 visitas y solo 11–13 % visto (3–4 s): el primer segundo es el problema.
 - El análisis diario añade aquí 3 líneas por día bajo «Análisis AAAA-MM-DD (humor)».
 
+**Análisis 2026-12-14 (humor)**
+- El fotograma 0 salía sin personaje ni titular con `cam: whip` (arreglado en el motor); vigilar si sube el % visto de TikTok (11–14 %).
+- CAPTCHA 2,61 (IG 1.330, 49 %): abrir con un objeto conocido a pantalla llena → opción nueva `object_closeup`. YouTube estable en 900–1.400.
+- Sin datos de experimentos aún. Ojo: Buffer refresca una vez al día; TikTok/IG de vídeos con pocas horas no sirven.
+
 ## Experimentos del humor (Luis, 14-12-2026: «probar 1000 cosas; repetir lo que sobresale, analizar lo que va mal»)
 - Banco en `cutaway/experiments.json`: entrada, formato, final, dato real, duración, narrador, chiste, ritmo, música, tema, título, reparto y
   mejora en prueba. Añadir opciones nuevas (con `how`; `ready: false` si falta motor; `boost: true` si Luis quiere probarla pronto; `retired`).

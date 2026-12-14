@@ -21,3 +21,8 @@ cambiar el estilo, personajes nuevos) NO: se proponen a Luis. Quien añade ideas
 | 7 | `impact_particles` | Polvo, confeti, chispas o estrellitas al chocar, caer o explotar algo (con `physicsDrop` cuando haya caídas) | Escenas más ricas y físicas | pendiente |
 | 8 | `rim_light` | Luz de contorno y un ligero bloom en el personaje para separarlo del fondo | Más calidad de imagen; el personaje se ve mejor en pantallas pequeñas | pendiente |
 | 9 | `secondary_char` | Personaje secundario con voz propia (vecino Gary / humano de Rocco) | Pedido por Luis; **espera a que Luis apruebe el diseño** | espera a Luis |
+
+## Arreglos vistos por el análisis diario (van directos, sin nombre de upgrade)
+- [pendiente] 14-12: interior de avión (`toon_*` de cabina, vídeo de los reposabrazos, 4–13 s): media pantalla es una pared gris lisa; encuadrar asientos y pasillo.
+- [pendiente] 14-12: el titular puede pisar carteles del escenario (BAGGAGE CLAIM bajo «ARMREST WAR»).
+- [hecho] 14-12: fotograma 0 sin Earl ni titular (latigazo en el primer beat).
