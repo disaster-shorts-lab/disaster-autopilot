@@ -839,6 +839,13 @@
       "prueba": true,
       "status": "not_published",
       "note": "Prueba no publicada: QA NO superado: sin manifest"
+    },
+    {
+      "id": "2026-12-14-forever-trial-r3-01-en",
+      "lane": "test",
+      "prueba": true,
+      "status": "not_published",
+      "note": "Prueba no publicada: el render falló"
     }
   ],
   "series_pending": []

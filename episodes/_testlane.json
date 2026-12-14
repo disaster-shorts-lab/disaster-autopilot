@@ -9,6 +9,10 @@
    {
     "episode": "2026-12-14-forever-trial-r2-01-en",
     "why": "QA NO superado: sin manifest"
+   },
+   {
+    "episode": "2026-12-14-forever-trial-r3-01-en",
+    "why": "el render falló"
    }
   ]
  },
