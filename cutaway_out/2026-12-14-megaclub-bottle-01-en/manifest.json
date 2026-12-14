@@ -1,0 +1,93 @@
+{
+  "episode_id": "2026-12-14-megaclub-bottle-01-en",
+  "title": "Could You Escape a Las Vegas Megaclub?",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 1.0,
+  "duration_s": 35.2,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 3.77
+    },
+    {
+      "id": "s2",
+      "start_s": 3.77,
+      "seconds": 5.27
+    },
+    {
+      "id": "s3",
+      "start_s": 9.03,
+      "seconds": 4.3
+    },
+    {
+      "id": "s4",
+      "start_s": 13.33,
+      "seconds": 4.83
+    },
+    {
+      "id": "s5",
+      "start_s": 18.17,
+      "seconds": 4.33
+    },
+    {
+      "id": "s6",
+      "start_s": 22.5,
+      "seconds": 3.87
+    },
+    {
+      "id": "s7",
+      "start_s": 26.37,
+      "seconds": 3.53
+    },
+    {
+      "id": "s8",
+      "start_s": 29.9,
+      "seconds": 5.3
+    }
+  ],
+  "sources": [
+    {
+      "id": "niosh",
+      "title": "CDC/NIOSH Science Bulletin — Understanding Noise Exposure Limits: Occupational vs. General Environmental Noise (2016)",
+      "url": "https://www.cdc.gov/niosh/bulletin/2016/noise.html"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "text": "Average Sound Exposure Levels Needed to Reach the Maximum Allowable Daily Dose of 100%: 15 minutes — 100 dB(A). For every 3-dB increase in noise level, the allowable exposure time is reduced by half.",
+      "source_ids": [
+        "niosh"
+      ]
+    }
+  ],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 1.15,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 78.0,
+      "local_moving_pct": 77.8,
+      "dead_pct": 22.0,
+      "longest_dead_s": 0.03,
+      "moving_area_pct": 17.6,
+      "composition_change_s": 2.71,
+      "hard_cuts": 8
+    },
+    "duration_s": 35.2,
+    "lufs": -14.2,
+    "size_mb": 11.5
+  },
+  "audio_sync": {
+    "cuts": 7,
+    "on_beat_pct": 71.4,
+    "median_offset_ms": 51
+  }
+}

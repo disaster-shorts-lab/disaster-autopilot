@@ -1,0 +1,11 @@
+{"ts": "2026-12-14T21:20:59", "event": "episode_valid", "episode": "2026-12-14-megaclub-bottle-01-en", "scenes": 8, "words": 118}
+{"ts": "2026-12-14T21:20:59", "event": "voice_models_available", "models": ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]}
+{"ts": "2026-12-14T21:21:11", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-14T21:21:11", "event": "voice_pauses", "before_s": 36.53, "after_s": 34.06, "removed_s": 2.47, "longest_gap_s": 0.16}
+{"ts": "2026-12-14T21:21:11", "event": "voice_paced", "raw_s": 36.53, "tight_s": 34.06, "tempo": 1.0, "wps": 3.46}
+{"ts": "2026-12-14T21:21:17", "event": "subtitles_forced", "match": 1.0, "words": 118}
+{"ts": "2026-12-14T21:21:17", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-14T21:21:17", "event": "timeline", "method": "forced", "duration_s": 35.2, "cuts": [3.77, 9.03, 13.33, 18.17, 22.5, 26.37, 29.9]}
+{"ts": "2026-12-14T21:21:18", "event": "sfx_done"}
+{"ts": "2026-12-14T21:28:43", "event": "render_done", "seconds": 444.9}
+{"ts": "2026-12-14T21:29:19", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 78.0, "local_moving_pct": 77.8, "dead_pct": 22.0, "longest_dead_s": 0.03, "moving_area_pct": 17.6, "composition_change_s": 2.71, "hard_cuts": 8}, "duration_s": 35.2, "lufs": -14.2, "size_mb": 11.5}
