@@ -16,3 +16,15 @@ def test_merge_saves_buffer_metrics_with_retention(tmp_path: Path):
     assert s["views"] == 100 and s["likes"] == 4 and s["avg_view_pct"] == 25.0 and s["measured_at"] == "2026-12-15T18:00"
     M.merge(perf, {"ep1": {"instagram": {"metrics": {"views": 300}}}}, tmp_path, "2026-12-16T18:00")
     assert [h["views"] for h in perf["videos"][0]["stats"]["instagram"]["history"]] == [100, 300]
+
+
+def test_youtube_api_wins_over_stale_buffer_figures(tmp_path: Path, monkeypatch):
+    """Un vídeo que sale por Buffer también se mide con la API de YouTube (Buffer deja en 0 los recién publicados)."""
+    monkeypatch.setattr(M, "youtube_stats", lambda ids: {i: {"views": 900, "likes": 7, "comments": 1} for i in ids})
+    perf = {"videos": []}
+    link = "https://www.youtube.com/shorts/55DhN76zG4Y"
+    M.merge(perf, {"ep1": {"youtube": {"link": link, "metrics": {"views": 0, "reactions": 0, "engagementRate": 1.5}}}}, tmp_path, "2026-12-15T06:00")
+    v = perf["videos"][0]
+    s = v["stats"]["youtube"]
+    assert s["views"] == 900 and s["likes"] == 7 and s["source"] == "youtube_api" and s["engagement_rate"] == 1.5
+    assert v["links"]["youtube"] == link and 0 not in [h.get("views") for h in s["history"]]
