@@ -25,6 +25,9 @@ on:
       ref:   # commit exacto aprobado (hoja de planos y preflight): otra producción puede haber tocado el motor después
         type: string
         default: ""
+      key:   # "pruebas": voz con la clave de Gemini de las pruebas (otra cuota): las pruebas nunca gastan la voz de los vídeos de verdad
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -38,7 +41,7 @@ jobs:
     runs-on: ubuntu-24.04   # fijado (10-12-2026): ubuntu-latest pasó a 26.04 y ahí apt no encuentra ffmpeg
     timeout-minutes: 75
     env:
-      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_API_KEY: ${{ inputs.key == 'pruebas' && secrets.GEMINI_API_KEY_PRUEBAS || (inputs.key != 'pruebas' && secrets.GEMINI_API_KEY || '') }}   # una prueba nunca cae en la clave de verdad
       PYTHONUNBUFFERED: "1"
     steps:
       - uses: actions/checkout@v4

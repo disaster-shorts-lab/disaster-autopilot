@@ -25,6 +25,8 @@ Luis vuelve a los casos reales. La tabla completa de errores está en `docs/erro
   y `_performance.json`. **Se arregla solo** (Luis, 14-12-2026: «que el motor arregle los fallos y lo suba él; yo solo miro TikTok e IG»):
   vídeo rechazado → la IA corrige ESE guion con los fallos concretos y se renderiza otra vez (3 vídeos por hueco); Buffer → se reintenta la
   publicación. Nunca se publica algo que no pasó. Solo si el hueco se pierde del todo llega un aviso. Estado en `episodes/_testlane.json`.
+  **Clave propia**: todo Gemini de las pruebas (guion, voz, revisión) va con el secreto `GEMINI_API_KEY_PRUEBAS` (otro proyecto de Google): la voz
+  gratis da ~10 peticiones/día y con la misma clave las pruebas dejaban sin voz a los vídeos de verdad (14-12-2026). Sin ese secreto no hay pruebas.
   Escenarios ya hechos (pueden repetirse: `lane: "test"`). Pausa: archivo `PAUSA_PRUEBAS` junto a `channel.json`. Lo que destaque lo rehace Claude para YouTube.
 
 ## Motor común para 2 canales (Luis, 13-12-2026)
