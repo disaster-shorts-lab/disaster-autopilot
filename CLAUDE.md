@@ -46,12 +46,12 @@ Cambios grandes de aspecto (rediseñar personajes, estilo nuevo, personajes nuev
 
 ## Humor de Earl (Luis, 11–12-12-2026)
 - `"format": "humor"`: remate en cada frase, voz rápida (voz del humor: **Achird**; Rocco: Puck), cortes secos, subtítulos karaoke, cuenta atrás.
-  Detalle en `cutaway/EPISODE_FORMAT.md` (lee solo las secciones del humor: «Estilo del humor», «Experimentos del humor», «Qué ideas elige Luis»,
+  Detalle en `cutaway/EPISODE_FORMAT.md` (lee solo las secciones del humor: «Estilo del humor», «Experimentos del humor», «Personaje secundario», «Qué ideas elige Luis»,
   «Cámara dinámica en el humor 3D»).
 - Escenarios 3D de dibujos (`toon_*`, `Toon3D.tsx`) y Earl 3D de dibujos (`buildEarl3D`) al 33 % del alto; acabado «clay»; objetos hechos de
   piezas a escala real.
 - Cámara dinámica por beat (`cam`): whip, orbit, spin, track, crane, dutch, vertigo; `crash`/`push` solo con `insert` (nunca a Earl).
-- Ideas aprobadas: Earl exagerado tipo dibujo animado, gag que irrumpe, personaje secundario fijo (pendiente del diseño de Luis), «What if…»,
+- Ideas aprobadas: Earl exagerado tipo dibujo animado, gag que irrumpe, personaje secundario fijo (**Gary**, vecino perfecto, voz Iapetus; `cast: secondary`, ver «Personaje secundario» en EPISODE_FORMAT), «What if…»,
   actualidad de EE. UU., efectos de sonido por movimiento de cámara. NO: pregunta final de dos opciones.
 - **Escenarios:** cada historia lleva los suyos, pensados para ella; no se repiten los de los 3 vídeos de humor anteriores. Si la historia
   coincide de verdad (dos historias que pasan dentro de una casa), se puede reutilizar, justificándolo en `"set_reuse": {sitio: por qué}`.

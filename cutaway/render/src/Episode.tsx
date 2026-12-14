@@ -1,8 +1,8 @@
-import { setNarrator } from "./Toon3D";
+import { setNarrator, setSecondary } from "./Toon3D";
 import { setUpgrades } from "./upgrades";
 import React from "react";
 import { CameraMotionBlur } from "@remotion/motion-blur";
-import { SpeechCtx, mouthAt } from "./Speech";
+import { SpeechCtx, SpeakerCtx, mouthAt } from "./Speech";
 import { AbsoluteFill, Sequence, continueRender, delayRender, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { noise2D } from "@remotion/noise";
 import { Card } from "./Card";
@@ -229,13 +229,15 @@ const Grain: React.FC = () => {
 };
 
 export const Episode: React.FC<EpisodeProps> = (p) => {
-  setNarrator((p as { narrator?: string }).narrator);   // personaje de humor del canal (motor común, 13-12-2026)
+  setNarrator((p as { narrator?: string }).narrator);
+  setSecondary((p as { secondary?: string }).secondary);   // personaje secundario del canal (cast: secondary, 14-12-2026)   // personaje de humor del canal (motor común, 13-12-2026)
   setUpgrades((p as { upgrades?: string[] }).upgrades);   // mejoras en prueba del taller nocturno (14-12-2026)
   const titleFrames = Math.round((p.title?.seconds ?? 2.4) * p.fps);
   const frame = useCurrentFrame();
   const words = React.useMemo(() => p.scenes.flatMap((s) => s.words ?? []), [p.scenes]);
   return (
     <SpeechCtx.Provider value={mouthAt(words, frame)}>
+    <SpeakerCtx.Provider value={((p.scenes.find((s) => frame >= s.start && frame < s.start + s.frames) as { speaker?: string } | undefined)?.speaker) ?? "main"}>
     <AbsoluteFill style={{ backgroundColor: "#000" }}>
       <TexDefs />
       {p.scenes.map((s, i) => (
@@ -252,6 +254,7 @@ export const Episode: React.FC<EpisodeProps> = (p) => {
       {p.header ? <Header text={p.header.text} label={p.header.label} /> : p.hookHeader ? <HookHeader text={p.hookHeader.text} hi={p.hookHeader.hi} /> : null}
       {p.watermark ? <div style={{ position: "absolute", top: 120, width: "100%", textAlign: "center", fontFamily: "Montserrat", fontWeight: 900, fontSize: 30, letterSpacing: 6, color: "rgba(255,255,255,.55)" }}>{p.watermark}</div> : null}
     </AbsoluteFill>
+    </SpeakerCtx.Provider>
     </SpeechCtx.Provider>
   );
 };
