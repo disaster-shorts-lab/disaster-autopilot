@@ -111,3 +111,15 @@ def test_plan_tries_boosted_options_first(monkeypatch):
     B = X.bank()
     boosted = {o for o, v in B["topic"]["options"].items() if v.get("boost")}
     assert boosted and X.plan("explore", seed="b")["exp"]["topic"] in boosted
+
+
+def test_channel_focus_fixes_the_option(monkeypatch):
+    monkeypatch.setattr(X, "focus", lambda: {"topic": "us_satire"})
+    for mode in ("explore", "exploit"):
+        for seed in ("a", "b", "c"):
+            assert X.plan(mode, seed=seed)["exp"]["topic"] == "us_satire"
+
+
+def test_focus_ignores_unknown_options(monkeypatch):
+    monkeypatch.setattr(X, "focus", lambda: {"topic": "does_not_exist"})
+    assert X.plan("explore", seed="z")["exp"]["topic"] in X.bank()["topic"]["options"]

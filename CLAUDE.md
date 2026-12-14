@@ -56,6 +56,10 @@ Análisis TODOS los días y fijarse en todos los detalles: tarea «Análisis dia
 - Cada vídeo de humor lleva `"exp"` (pídelo con `python -m cutaway.engine.experiments plan`; el validador comprueba que se cumple). Con `exp` NO
   son obligatorios: dato real, pregunta final, `ending_first`, protagonista/promesa, 55–100 palabras. Se elige la idea que encaje con el plan.
 - Medir: `python -m cutaway.engine.experiments report`. Autopsia (`autopsy` en `_performance.json`) de lo que saque < 0,5; lo > 1,5 se repite.
+- **Formato fijado (Luis, 14-12-2026): sátira de la vida en EE. UU.** (`topic: us_satire`, fijado con `humor.focus_exp` en `channel.json`:
+  todos los vídeos lo llevan hasta que Luis diga otra cosa; quitarlo de ahí para volver a explorar). Ideas primero de la nave
+  `foco-us_satire.json`. Earl hace el ridículo, cada bando caricaturizado por igual; marcas nombradas, logos solo de parodia; famosos
+  reales nunca con su cara ni su voz (personaje inventado parecido).
 - Ideas locas que Luis quiere (14-12-2026): vida alternativa en otra época con ascenso épico, ciencia ficción cotidiana, guerra con el vecino,
   pareja absurda, la vida entera en 45 s. Nunca chistes con la esclavitud ni con víctimas reales.
 

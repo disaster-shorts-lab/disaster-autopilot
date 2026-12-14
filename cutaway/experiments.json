@@ -230,6 +230,10 @@
     "romance": {
      "how": "Pareja o cita absurda (primera cita, conocer a los suegros, aniversario) llevada al extremo.",
      "boost": true
+    },
+    "us_satire": {
+     "how": "Sátira de la vida cotidiana en EE. UU. en primera persona («What if you woke up at Coachella?», «What if you were a Boston Celtics fan?», «What if you ran into a mega-YouTuber on the street?»). Se ríe de tipos de gente y costumbres lo justo para que se rían los aludidos Y sus rivales: el que hace el ridículo es Earl (el fan más intenso, el que paga de más); exagerar precios, colas, obsesiones y rivalidades, cada bando caricaturizado por igual. Nada de política, religión ni aspecto físico. Marcas, festivales y equipos se pueden NOMBRAR en texto; en pantalla solo logos de parodia parecidos, nunca el oficial. Famosos reales: nunca su cara ni su voz, solo un personaje inventado parecido («the billionaire YouTuber»).",
+     "boost": true
     }
    }
   },
