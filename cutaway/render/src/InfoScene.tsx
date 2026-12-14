@@ -876,7 +876,9 @@ export const INFO_GRAPHICS = Object.keys(GRAPHICS);
 const asList = (g: InfoGraphic | InfoGraphic[] | null | undefined): G[] => (g ? (Array.isArray(g) ? g : [g]) : []) as G[];
 
 // --------------------------------------------------------------------------------- escena
-export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: string }> = ({ v, t, dur, uid }) => {
+/** opener = primera escena del vídeo (14-12-2026): el fotograma 0 es la portada en TikTok/Reels y decide si la gente sigue. En su
+ *  primer beat no hay latigazo de cámara (en el fotograma 0 miraba a un lado y Earl no salía), ni destello, y el titular ya está entero. */
+export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: string; opener?: boolean }> = ({ v, t, dur, uid, opener }) => {
   const beats = v.beats;
   // estado heredado por beat: etiqueta, fondo, suelo y gráfico persisten hasta que otro beat los cambia
   const st = useMemo(() => {
@@ -897,7 +899,9 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
   const bt = t - cur.at, rt = t - cur.runStart;
   const nextAt = k + 1 < st.length ? st[k + 1].at : dur;
   const xfade = clamp(bt / 0.4);
-  const camMove = (cur.b as { cam?: string }).cam;   // movimiento de cámara del beat (Toon3D.CAM_MOVES); con él, corte seco en vez de fundido
+  const open0 = !!opener && k === 0;
+  const beatCam = (cur.b as { cam?: string }).cam;   // movimiento de cámara del beat (Toon3D.CAM_MOVES); con él, corte seco en vez de fundido
+  const camMove = open0 && beatCam === "whip" ? undefined : beatCam;
   const punch = 1 + 0.025 * Math.exp(-bt * 5) * (k > 0 ? 1 : 0);
   const shake = cur.b.shake && bt < 0.6 ? 12 * (1 - bt / 0.6) * Math.sin(bt * 70) : 0;
   const push = 1 + 0.07 * EASE.inOut(clamp(t / Math.max(1, dur)));
@@ -924,8 +928,8 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
       </g>
     </svg>
     {prv && bt < 0.16 ? <Headline b={prv.b} tag={prv.tag} bt={9} out={1 - bt / 0.16} light={LIGHT.has(prv.bg)} /> : null}
-    <Headline b={cur.b} tag={cur.tag} bt={Math.max(0, bt - 0.12)} out={clamp((nextAt - t) / 0.12 + 0.0001)} light={LIGHT.has(cur.bg)} />
+    <Headline b={cur.b} tag={cur.tag} bt={open0 ? bt + 1 : Math.max(0, bt - 0.12)} out={clamp((nextAt - t) / 0.12 + 0.0001)} light={LIGHT.has(cur.bg)} />
     {cur.b.pop ? <Pop s={cur.b.pop} bt={bt} /> : null}
-    {cur.b.flash && bt < 0.25 ? <div style={{ position: "absolute", inset: 0, background: "#fff", opacity: 0.55 * (1 - bt / 0.25) }} /> : null}
+    {cur.b.flash && !open0 && bt < 0.25 ? <div style={{ position: "absolute", inset: 0, background: "#fff", opacity: 0.55 * (1 - bt / 0.25) }} /> : null}
   </div>;
 };
