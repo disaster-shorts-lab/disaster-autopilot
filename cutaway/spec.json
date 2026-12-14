@@ -234,13 +234,16 @@
     "text",
     "compare"
   ],
+  "caricatures": ["tourist", "texan", "frat", "karen", "gymbro", "fan", "florida", "influencer"],
   "music": [
     "dread",
     "mystery",
     "pursuit",
     "tension_v2",
     "cold_case",
-    "conspiracy"
+    "conspiracy",
+    "club",
+    "stadium"
   ],
   "limits": {
     "min_words": 60,
@@ -394,7 +397,10 @@
     "cross",
     "gull",
     "fire_river",
-    "rocket"
+    "rocket",
+    "maze",
+    "xray",
+    "sfx_words"
   ],
   "info_backgrounds": [
     "navy",
