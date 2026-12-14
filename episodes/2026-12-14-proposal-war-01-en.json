@@ -1,0 +1,417 @@
+{
+ "episode_id": "2026-12-14-proposal-war-01-en",
+ "title": "Three ways Earl's marriage proposal almost started a war",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "pursuit",
+ "format": "humor",
+ "captions_style": "karaoke",
+ "loop": false,
+ "experiment": "Lista de 3 en primera persona + romance con instituciones que se pasan (Ejército, NASA, Casa Blanca) y giro final; video largo que acelera",
+ "exp": {
+  "opening": "list_promise",
+  "format": "what_if_escalation",
+  "ending": "twist",
+  "fact": "end",
+  "length": "long",
+  "pov": "first",
+  "joke": "institution_overreacts",
+  "pace": "build",
+  "music": "pursuit",
+  "topic": "romance",
+  "title": "question",
+  "cast": "solo",
+  "upgrade": "none"
+ },
+ "variety_exception": "Luis 12-12-2026: «solo se renderizan vídeos de HUMOR con Earl» · máquina en automático, 3 vídeos de humor al día",
+ "characters": [],
+ "sources": [
+  {
+   "id": "theknot",
+   "title": "The Knot — This Was the Most Popular Day to Get Engaged Last Year (updated May 11, 2020)",
+   "url": "https://www.theknot.com/content/popular-day-to-get-engaged"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "text": "December is the most popular month to get engaged as 19 percent of all proposals happen during this time frame.",
+   "source_ids": [
+    "theknot"
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "Three ways I proposed to my girlfriend and almost started a war.",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_war_yard",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "3 PROPOSALS",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_war_yard",
+      "cam": "whip",
+      "hi": "= WAR",
+      "hi_tone": "red"
+     },
+     {
+      "on": "girlfriend",
+      "head": "MY GIRLFRIEND",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "facepalm",
+       "mood": "scared",
+       "x": 0.5
+      },
+      "bg": "toon_war_yard",
+      "cam": "orbit",
+      "hi": "VS. THE ARMY"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "One. I hid the ring on a drone. It flew over an Air Force base.",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_proposal_park",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "#1",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "smug",
+       "x": 0.5
+      },
+      "bg": "toon_proposal_park",
+      "cam": "track",
+      "hi": "RING DRONE"
+     },
+     {
+      "on": "flew",
+      "head": "OVER AN",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "look",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_proposal_park",
+      "cam": "dutch",
+      "hi": "AIR BASE",
+      "hi_tone": "red"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "They sent two fighter jets. A general named it Operation Clingy.",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_proposal_jets",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "TWO",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "scared",
+       "x": 0.5
+      },
+      "bg": "toon_proposal_jets",
+      "cam": "crane",
+      "hi": "FIGHTER JETS",
+      "hi_tone": "red"
+     },
+     {
+      "on": "general",
+      "head": "OPERATION",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "facepalm",
+       "mood": "angry",
+       "x": 0.5
+      },
+      "bg": "toon_proposal_jets",
+      "cam": "track",
+      "hi": "CLINGY"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "Two. I mowed marry me into a cornfield. NASA declared first contact.",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_proposal_corn",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "#2",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "happy",
+       "x": 0.28
+      },
+      "bg": "toon_proposal_corn",
+      "cam": "crane",
+      "hi": "CROP LETTERS"
+     },
+     {
+      "on": "NASA",
+      "head": "NASA:",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "look",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_proposal_corn",
+      "cam": "track",
+      "hi": "FIRST CONTACT",
+      "hi_tone": "red"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "The White House wrote back: we just want to stay friends.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_proposal_news",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "WHITE HOUSE",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "look",
+       "mood": "shock",
+       "x": 0.28
+      },
+      "bg": "toon_proposal_news",
+      "cam": "crane",
+      "hi": "REPLIED"
+     },
+     {
+      "on": "friends",
+      "head": "JUST",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "facepalm",
+       "mood": "angry",
+       "x": 0.5
+      },
+      "bg": "toon_proposal_news",
+      "cam": "track",
+      "hi": "FRIENDS",
+      "shake": true,
+      "hi_tone": "red"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "Three. One tiny firework. Just one. The Pentagon raised DEFCON to banjo.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_proposal_firework",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "#3",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "smug",
+       "x": 0.5
+      },
+      "bg": "toon_proposal_firework",
+      "cam": "whip",
+      "hi": "ONE TINY ONE"
+     },
+     {
+      "on": "Pentagon",
+      "head": "DEFCON",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_proposal_firework",
+      "cam": "spin",
+      "hi": "BANJO",
+      "hi_tone": "red"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "Now two tanks are on my lawn, so I yell, will you marry me?",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_war_yard",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "2 TANKS",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "scared",
+       "x": 0.5
+      },
+      "bg": "toon_war_yard",
+      "cam": "whip",
+      "hi": "ON MY LAWN",
+      "hi_tone": "red"
+     },
+     {
+      "on": "yell",
+      "head": "WILL YOU",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "happy",
+       "x": 0.68
+      },
+      "bg": "toon_war_yard",
+      "cam": "crane",
+      "hi": "MARRY ME?"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "Real fact: December is the most popular month to get engaged.",
+   "claim_ids": [
+    "c1"
+   ],
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_war_december",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "REAL FACT",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "smug",
+       "x": 0.5
+      },
+      "bg": "toon_war_december",
+      "cam": "track",
+      "hi": "DECEMBER"
+     },
+     {
+      "on": "popular",
+      "head": "#1 MONTH",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "happy",
+       "x": 0.5
+      },
+      "bg": "toon_war_december",
+      "cam": "orbit",
+      "hi": "TO PROPOSE"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s9",
+   "narration": "And she said yes. To the tank driver.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_war_yes",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "SHE SAID",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "happy",
+       "x": 0.68
+      },
+      "bg": "toon_war_yes",
+      "cam": "track",
+      "hi": "YES!"
+     },
+     {
+      "on": "tank",
+      "head": "TO THE",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "facepalm",
+       "mood": "shock",
+       "x": 0.68
+      },
+      "bg": "toon_war_yes",
+      "cam": "crane",
+      "hi": "TANK DRIVER",
+      "shake": true,
+      "hi_tone": "red"
+     }
+    ]
+   },
+   "reveal": true
+  }
+ ]
+}
