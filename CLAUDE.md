@@ -22,7 +22,9 @@ Luis vuelve a los casos reales. La tabla completa de errores está en `docs/erro
   en los dos canales, sin Claude. Se empiezan hasta 2 h 50 min antes (crons con retraso); si llegan tarde salen en cuanto estén (hasta 1 h 40 min).
   Idea sin usar de la nave (borrador o premisa, `humor.ideas_dirs`) → guion con `nave/bots/ia.py` → validador → mismo render y QA + revisión
   visual con Gemini → sitio en el Buffer gratis (`humor.buffer_limit` 10, reserva 3) → Buffer. `"prueba": true` en el episodio, `_produced.json`
-  y `_performance.json`. Si algo falla no se publica y se avisa a Luis; 4 rondas de guion por hueco (`episodes/_testlane.json`).
+  y `_performance.json`. **Se arregla solo** (Luis, 14-12-2026: «que el motor arregle los fallos y lo suba él; yo solo miro TikTok e IG»):
+  vídeo rechazado → la IA corrige ESE guion con los fallos concretos y se renderiza otra vez (3 vídeos por hueco); Buffer → se reintenta la
+  publicación. Nunca se publica algo que no pasó. Solo si el hueco se pierde del todo llega un aviso. Estado en `episodes/_testlane.json`.
   Escenarios ya hechos (pueden repetirse: `lane: "test"`). Pausa: archivo `PAUSA_PRUEBAS` junto a `channel.json`. Lo que destaque lo rehace Claude para YouTube.
 
 ## Motor común para 2 canales (Luis, 13-12-2026)
