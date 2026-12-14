@@ -1,0 +1,83 @@
+{
+  "episode_id": "2026-12-14-smart-speaker-literal-01-en",
+  "title": "What If Your Smart Speaker Took Everything Literally?",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 1.0,
+  "duration_s": 21.6,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 2.3
+    },
+    {
+      "id": "s2",
+      "start_s": 2.3,
+      "seconds": 3.77
+    },
+    {
+      "id": "s3",
+      "start_s": 6.07,
+      "seconds": 4.37
+    },
+    {
+      "id": "s4",
+      "start_s": 10.43,
+      "seconds": 3.9
+    },
+    {
+      "id": "s5",
+      "start_s": 14.33,
+      "seconds": 2.87
+    },
+    {
+      "id": "s6",
+      "start_s": 17.2,
+      "seconds": 4.4
+    }
+  ],
+  "sources": [
+    {
+      "id": "infdial",
+      "title": "Edison Research — The Infinite Dial 2025, Smart Speaker Ownership (total U.S. population 12+)",
+      "url": "https://ssrs.com/wp-content/uploads/The-Infinite-Dial-2025.pdf"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "text": "% owning a smart speaker, total U.S. population 12+ (2025): 35%, an estimated 101 million.",
+      "source_ids": [
+        "infdial"
+      ]
+    }
+  ],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 0.8,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 79.1,
+      "local_moving_pct": 79.0,
+      "dead_pct": 20.9,
+      "longest_dead_s": 0.03,
+      "moving_area_pct": 19.1,
+      "composition_change_s": 2.16,
+      "hard_cuts": 7
+    },
+    "duration_s": 21.6,
+    "lufs": -14.1,
+    "size_mb": 7.9
+  },
+  "audio_sync": {
+    "cuts": 5,
+    "on_beat_pct": 80.0,
+    "median_offset_ms": 19
+  }
+}

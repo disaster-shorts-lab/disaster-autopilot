@@ -1,0 +1,13 @@
+{"ts": "2026-12-14T19:08:23", "event": "episode_valid", "episode": "2026-12-14-smart-speaker-literal-01-en", "scenes": 6, "words": 73}
+{"ts": "2026-12-14T19:08:23", "event": "voice_models_available", "models": ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]}
+{"ts": "2026-12-14T19:08:31", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-14T19:08:31", "event": "voice_pauses", "before_s": 21.47, "after_s": 20.22, "removed_s": 1.25, "longest_gap_s": 0.13}
+{"ts": "2026-12-14T19:08:31", "event": "voice_paced", "raw_s": 21.47, "tight_s": 20.22, "tempo": 1.0, "wps": 3.61}
+{"ts": "2026-12-14T19:08:38", "event": "subtitles_forced", "match": 1.0, "words": 73}
+{"ts": "2026-12-14T19:08:38", "event": "voice_acted", "duration_s": 20.46}
+{"ts": "2026-12-14T19:08:38", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-14T19:08:38", "event": "timeline", "method": "forced", "duration_s": 21.6, "cuts": [2.3, 6.07, 10.43, 14.33, 17.2]}
+{"ts": "2026-12-14T19:08:39", "event": "sfx_done"}
+{"ts": "2026-12-14T19:08:39", "event": "payoff", "at": [17.2]}
+{"ts": "2026-12-14T19:15:14", "event": "render_done", "seconds": 395.2}
+{"ts": "2026-12-14T19:15:45", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 79.1, "local_moving_pct": 79.0, "dead_pct": 20.9, "longest_dead_s": 0.03, "moving_area_pct": 19.1, "composition_change_s": 2.16, "hard_cuts": 7}, "duration_s": 21.6, "lufs": -14.1, "size_mb": 7.9}
