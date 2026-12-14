@@ -40,9 +40,9 @@ Piezas del motor (por orden; casi todos los escenarios nuevos las necesitan):
 | S2 | `big_stands` | Gradas profesionales de 3 pisos llenas, palcos y asientos a pie de pista (escala de pabellón/estadio, no de instituto) | hecho 14-12 (piezas `fans`, `pro_stands`, `jumbotron`) |
 | S3 | `jumbotron` | Pantalla gigante con texto/imagen del propio vídeo (kiss cam, «MAKE SOME NOISE», repetición del ridículo de Earl) | hecho 14-12 (piezas `fans`, `pro_stands`, `jumbotron`) |
 | S4 | `parody_kit` | Camisetas, bufandas, banderas y escudos de PARODIA por equipo (colores reconocibles + dibujo propio: trébol cambiado, estrella deformada); Earl y extras pueden llevarlos | pendiente |
-| S5 | `queue_crowd` | Colas largas de gente (tienda, barbacoa, entradas) que se pierden en el horizonte | pendiente |
-| S6 | `phones_up` | Público con móviles en alto grabando (festival, concierto, famoso en la calle) | pendiente |
-| S7 | `stage_fx` | Luces de concierto, humo, confeti y pirotecnia de escenario | pendiente |
+| S5 | `queue_crowd` (hecho con `fans` + `queue_rails`) | Colas largas de gente (tienda, barbacoa, entradas) que se pierden en el horizonte | pendiente |
+| S6 | `phones_up` (hecho: `anim: phones`) | Público con móviles en alto grabando (festival, concierto, famoso en la calle) | pendiente |
+| S7 | `stage_fx` (en parte: `truss_lights`, `dance_floor`, `disco_ball`, `neon`) | Luces de concierto, humo, confeti y pirotecnia de escenario | pendiente |
 | S8 | `fan_props` | Mano de espuma gigante, pancartas con texto, cubos de palomitas, vasos de cerveza, nachos, perritos, alitas | pendiente |
 | S9 | `mascot` | Mascota disfrazada de equipo (diseño propio) — **proponer a Luis** | espera a Luis |
 | S10 | `youtuber_character` | «The billionaire YouTuber», famoso inventado (nunca uno real) con su equipo de cámaras — **proponer a Luis** | espera a Luis |
@@ -52,20 +52,29 @@ Escenarios nuevos (por cuántas ideas desbloquean / cuánto rinden):
 |---|---|---|---|
 | `pro_arena` → **`toon_arena`** | Pabellón NBA: pista, gradas de 3 pisos llenas, jumbotron, asientos a pie de pista, túnel de vestuarios | Celtics, Lakers, kiss cam | hecho 14-12 |
 | `pro_stadium` → **`toon_stadium`** | Estadio NFL: gradas enormes, césped, porterías, jumbotron, zona de prensa | Cowboys, Eagles, tailgate | hecho 14-12 |
-| `festival_stage` | Escenario de festival en el desierto: pantalla LED, foso de público de pie, palmeras, noria al fondo | Coachella | pendiente |
-| `theme_park` | Parque temático de parodia: castillo propio, montaña rusa, colas en zigzag, cartel de espera | parque temático | pendiente |
-| `warehouse_club` | Almacén gigante tipo club: estanterías de 6 m, palés, puestos de muestras, carros enormes | muestras gratis | pendiente |
-| `times_square` | Plaza de neones con pantallas gigantes, multitud, la bola de Nochevieja | Nochevieja | pendiente |
-| `speedway` | Óvalo de carreras con coches, gradas inmensas y boxes | carrera de coches | pendiente |
-| `wrestling_arena` | Ring de lucha libre con cuerdas, rampa de entrada con fuego, sillas plegables | lucha libre | pendiente |
-| `tailgate_lot` | Aparcamiento del estadio con camionetas, barbacoas, toldos y banderas de parodia | tailgate | pendiente |
-| `convention_hall` | Feria de cómics: stands, disfraces, colas de firmas | Comic-Con | pendiente |
-| `fitness_gym` | Gimnasio comercial: máquinas, espejos, pesas, trípodes de móvil | gym bros | pendiente |
-| `reality_villa` | Mansión con piscina, sofás de exterior, cámaras de reality | programa de citas | pendiente |
-| `tech_store` | Tienda de tecnología minimalista de cristal con mesas de móviles | lanzamiento de móvil | pendiente |
-| `graduation_stage` / `college_campus` | Escenario de graduación con birretes y campus | préstamos de estudiante | pendiente |
-| `concert_arena` | Concierto en estadio con escenario y público | entradas del concierto | pendiente |
-| `vegas_strip` | Avenida de casinos con neones, capilla de bodas exprés | Las Vegas | pendiente |
-| `hollywood_street` | Paseo de estrellas, bus turístico, verjas de mansiones | Lakers | pendiente |
-| `everglades` | Pantano con caimanes, hidrodeslizador, manglares | Florida | pendiente |
-| `bbq_joint`, `boardwalk_stage`, `beach_party`, `store_doors_crowd`, `pickleball_court`, `streamer_room`, `tiny_apartment`, `festival_camp` | Mejoran ideas que ya se pueden hacer con escenarios actuales | varias | pendiente |
+| `festival_stage` | Escenario de festival en el desierto: pantalla LED, foso de público de pie, palmeras, noria al fondo | Coachella | hecho 14-12 |
+| `theme_park` | Parque temático de parodia: castillo propio, montaña rusa, colas en zigzag, cartel de espera | parque temático | hecho 14-12 |
+| `warehouse_club` | Almacén gigante tipo club: estanterías de 6 m, palés, puestos de muestras, carros enormes | muestras gratis | hecho 14-12 |
+| `times_square` | Plaza de neones con pantallas gigantes, multitud, la bola de Nochevieja | Nochevieja | hecho 14-12 |
+| `speedway` | Óvalo de carreras con coches, gradas inmensas y boxes | carrera de coches | hecho 14-12 |
+| `wrestling_arena` | Ring de lucha libre con cuerdas, rampa de entrada con fuego, sillas plegables | lucha libre | hecho 14-12 |
+| `tailgate_lot` | Aparcamiento del estadio con camionetas, barbacoas, toldos y banderas de parodia | tailgate | hecho 14-12 |
+| `convention_hall` | Feria de cómics: stands, disfraces, colas de firmas | Comic-Con | hecho 14-12 |
+| `fitness_gym` | Gimnasio comercial: máquinas, espejos, pesas, trípodes de móvil | gym bros | hecho 14-12 |
+| `reality_villa` | Mansión con piscina, sofás de exterior, cámaras de reality | programa de citas | hecho 14-12 |
+| `tech_store` | Tienda de tecnología minimalista de cristal con mesas de móviles | lanzamiento de móvil | hecho 14-12 |
+| `graduation_stage` / `college_campus` | Escenario de graduación con birretes y campus | préstamos de estudiante | hecho 14-12 |
+| `concert_arena` | Concierto en estadio con escenario y público | entradas del concierto | hecho 14-12 |
+| `vegas_strip` | Avenida de casinos con neones, capilla de bodas exprés | Las Vegas | hecho 14-12 |
+| `hollywood_street` | Paseo de estrellas, bus turístico, verjas de mansiones | Lakers | hecho 14-12 |
+| `everglades` | Pantano con caimanes, hidrodeslizador, manglares | Florida | hecho 14-12 |
+| `bbq_joint`, `boardwalk_stage`, `beach_party`, `store_doors_crowd`, `pickleball_court`, `streamer_room`, `tiny_apartment`, `festival_camp` | Mejoran ideas que ya se pueden hacer con escenarios actuales | varias | hecho 14-12 |
+
+Hecho el 14-12 (Luis: «quiero poder hacer las 50 situaciones; faltan conciertos, festivales, discotecas, pasillos»): 28 sitios nuevos
+(`toon_festival`, `festcamp`, `concert`, `club`, `clubhall`, `backstage`, `concourse`, `themepark`, `convention`, `warehouse`,
+`timesquare`, `speedway`, `wrestling`, `tailgate`, `fitness`, `villa`, `techstore`, `graduation`, `vegas`, `hollywood`, `swamp`, `bbq`,
+`boardwalk`, `springbreak`, `pickleball`, `streamer`, `tinyflat`, `doorbuster`) y piezas `truss_lights`, `speaker_stack`, `dj_booth`,
+`dance_floor`, `disco_ball`, `neon`, `velvet_rope`, `door`, `road_case`, `rack`, `sample_stand`, `coaster`, `castle`, `queue_rails`, `ring`,
+`race_car`, `canopy`, `smoker`, `net`, `ring_light`, `billboard_tower`, `gator`, `airboat`, `star_tile`, `tour_bus`, `contest_table`,
+`glass_table`, `squat_rack`. Las 60 ideas de `foco-us_satire.json` están listas. Pulido pendiente (para el taller): `streamer` y `clubhall`
+algo oscuros; castillo de `themepark` demasiado grande; pantalla de `techstore` en blanco; rótulo de `hollywood` muy alto.

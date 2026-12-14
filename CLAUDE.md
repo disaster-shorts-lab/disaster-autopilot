@@ -79,6 +79,10 @@ Cambios grandes de aspecto (rediseñar personajes, estilo nuevo, personajes nuev
   gigante, colgada con `hang` o sobre postes); `anim`: cheer, wave, boo, clap, phones, idle; `colors`: colores de los bandos (parodia);
   `signs`: pancartas. Instanciadas (cientos de personas sin frenar el render). Sitios `toon_arena` (pabellón NBA, `size: "arena"`) y
   `toon_stadium` (estadio NFL). Los nombres de sitio son UNA palabra (`toonBase` corta en el segundo `_`).
+  + 28 sitios de la sátira de EE. UU. (festival, concierto, discoteca y su pasillo, túneles del pabellón, zona de comida del estadio,
+  parque temático, Comic-Con, almacén tipo Costco, Times Square, NASCAR, lucha libre, tailgate, gimnasio, mansión de reality, tienda de
+  tecnología, graduación, Las Vegas, Hollywood, pantano, barbacoa de Texas, paseo marítimo, spring break, pickleball, streamer, piso
+  diminuto, Black Friday): lista y piezas en `mejoras/backlog.md`.
 - Escenarios 3D de dibujos (`toon_*`, `Toon3D.tsx`) y Earl 3D de dibujos (`buildEarl3D`) al 33 % del alto; acabado «clay»; objetos hechos de
   piezas a escala real.
 - Cámara dinámica por beat (`cam`): whip, orbit, spin, track, crane, dutch, vertigo; `crash`/`push` solo con `insert` (nunca a Earl).

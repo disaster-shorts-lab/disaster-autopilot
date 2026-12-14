@@ -147,6 +147,79 @@ const mkFan = (i: number, x: number, y: number, z: number, ry: number, sit: bool
   ({ x, y, z, ry, sit, ph: rnd1(i) * 6.28, c: c ?? cs[Math.floor(rnd1(i + 7) * cs.length)], skin: SKINS[Math.floor(rnd1(i + 3) * SKINS.length)], hair: HAIRS[Math.floor(rnd1(i + 5) * HAIRS.length)], legs: [0x2a3a5a, 0x3a3a40, 0x6a7a8a, 0x2a2a2e][Math.floor(rnd1(i + 9) * 4)] });
 
 export const PROPS: Record<string, PropFn> = {
+  // ---- sátira de EE. UU. (14-12-2026): conciertos, festivales, discotecas, parques, tiendas gigantes, Las Vegas, Hollywood…
+  truss_lights(A, k, x, z, ry, o) { const w = o.w ?? 10, h = o.h ?? 6.5, cs = ((o.colors as string[] | undefined) ?? ["#ff3ad0", "#3ad0ff", "#ffd23a", "#7a3aff"]).map((c) => hex(c, 0xffffff));
+    const g = G(k, x, z, ry, "pole"); [-1, 1].forEach((s) => k.box(0.35, h, 0.35, 0x3a3e46, s * w / 2, h / 2, 0, 0.02, g)); k.box(w + 0.35, 0.35, 0.35, 0x3a3e46, 0, h, 0, 0.02, g);
+    const n = Math.max(3, Math.round(w / 1.6)); const beams = k.group(x, 0, z); beams.userData.air = true; beams.rotation.y = ry;
+    for (let i = 0; i < n; i++) { const bx = -w / 2 + 0.8 + i * (w - 1.6) / (n - 1); k.cyl(0.14, 0.18, 0.32, 0x1d1d22, bx, h - 0.35, 0, g, 10);
+      const piv = k.group(bx, h - 0.5, 0, beams); const c = cs[i % cs.length]; const b = new A.THREE.Mesh(new A.THREE.CylinderGeometry(0.03, 0.22, 7, 8), A.T(c, 1.2)); b.position.y = -3.5; b.castShadow = false; piv.add(b); b.userData.decor = true;
+      k.ups.push((t: number) => { piv.rotation.z = 0.5 * Math.sin(t * 1.3 + i * 1.7); piv.rotation.x = 0.35 + 0.25 * Math.sin(t * 0.9 + i); }); } },
+  speaker_stack(A, k, x, z, ry, o) { const n = o.n ?? 3, g = G(k, x, z, ry, "speaker"); for (let i = 0; i < n; i++) { k.box(1.1, 0.9, 0.8, 0x1d1d22, 0, 0.45 + i * 0.92, 0, 0.03, g); k.cyl(0.3, 0.3, 0.05, 0x3a3e46, 0, 0.45 + i * 0.92, 0.41, g, 18).rotation.x = Math.PI / 2; k.cyl(0.1, 0.1, 0.06, 0x6a6e76, 0, 0.45 + i * 0.92, 0.43, g, 12).rotation.x = Math.PI / 2; } },
+  dj_booth(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "counter"); k.box(2.6, 1.1, 0.9, 0x1d1d22, 0, 0.55, 0, 0.03, g); [-0.6, 0.6].forEach((s) => { k.cyl(0.22, 0.22, 0.04, 0x3a3e46, s, 1.13, 0, g, 20); k.box(0.04, 0.03, 0.25, 0xf2f2ee, s, 1.16, 0, 0.005, g); });
+    k.box(0.4, 0.05, 0.3, 0x3a3e46, 0, 1.13, 0, 0.01, g); const l = A.label(k, [o.text ?? "DJ"], 2.4, 0.7, "#1d1d22", "#3ad0ff", 0, 0, 0, 0, true); l.removeFromParent(); l.position.set(0, 0.6, 0.46); g.add(l); k.focus = l; },
+  dance_floor(A, k, x, z, ry, o) { const w = o.w ?? 6, d = o.d ?? 4, cs = [0xff3ad0, 0x3ad0ff, 0xffd23a, 0x7a3aff, 0x3aff7a]; const tiles: [O, number][] = [];
+    for (let i = 0; i < w; i++) for (let j = 0; j < d; j++) { const m = A.flat(k, cs[(i + j) % cs.length], 0.94, 0.94, x - w / 2 + 0.5 + i, 0.015, z - d / 2 + 0.5 + j); m.material = A.T(cs[(i + j) % cs.length], 0.6); tiles.push([m, i * 3 + j * 7]); }
+    k.ups.push((t: number) => { const s = Math.floor(t * 2.5); tiles.forEach(([m, q]) => { m.material = A.T(cs[(q + s) % cs.length], 0.6); }); }); void ry; },
+  disco_ball(A, k, x, z, ry, o) { const y = o.y ?? 3.2; const g = k.group(x, y, z); g.userData.air = true; k.box(0.02, (o.ceil ?? 4.6) - y, 0.02, 0x8a8e96, 0, ((o.ceil ?? 4.6) - y) / 2, 0, 0.001, g);
+    const b = new A.THREE.Mesh(new A.THREE.IcosahedronGeometry(o.r ?? 0.45, 1), A.T(0xd8dce4, 0.35)); b.castShadow = true; g.add(b); k.ups.push((t: number) => { b.rotation.y = t * 1.2; }); void ry; },
+  neon(A, k, x, z, ry, o) { const w = o.w ?? 2.4, h = o.h ?? 0.8; const g = k.group(x, o.y ?? 2.6, z); g.userData.air = true; g.rotation.y = ry;
+    const l = A.label(k, Array.isArray(o.text) ? o.text : [o.text ?? "OPEN"], w, h, o.bg ?? "#14101c", o.fg ?? "#ff3ad0", 0, 0, 0, 0, true); l.removeFromParent(); g.add(l); if (o.focus !== false) k.focus = l;
+    k.ups.push((t: number) => { l.visible = !(o.flicker && Math.sin(t * 13) > 0.97); }); },
+  velvet_rope(A, k, x, z, ry, o) { const w = o.w ?? 3, n = Math.max(2, Math.round(w / 1.2) + 1), g = G(k, x, z, ry, "barrier");
+    for (let i = 0; i < n; i++) { const px = -w / 2 + i * w / (n - 1); k.cyl(0.03, 0.03, 0.95, 0xd8b04a, px, 0.47, 0, g, 8); k.cyl(0.15, 0.15, 0.04, 0xd8b04a, px, 0.02, 0, g, 12); k.ball(0.05, 0xd8b04a, px, 0.97, 0, g);
+      if (i < n - 1) k.box(w / (n - 1) - 0.08, 0.05, 0.05, 0xb0202a, px + w / (n - 1) / 2, 0.78, 0, 0.02, g); } },
+  door(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "door"); k.box(1.2, 2.25, 0.12, 0x2a2e36, 0, 1.125, 0, 0.02, g); k.box(1.0, 2.1, 0.05, C(o, "c", 0x5a5e6a), 0, 1.05, 0.08, 0.02, g); k.box(0.06, 0.25, 0.06, 0xd8dce4, 0.38, 1.05, 0.14, 0.01, g);
+    if (o.text) { const l = A.label(k, [o.text], 0.9, 0.32, o.bg ?? "#d6262e", o.fg ?? "#ffffff", 0, 0, 0, 0, true); l.removeFromParent(); l.position.set(0, 1.75, 0.12); g.add(l); } },
+  road_case(A, k, x, z, ry, o) { const n = o.n ?? 2, g = G(k, x, z, ry, "box"); for (let i = 0; i < n; i++) { k.box(1.2, 0.8, 0.7, 0x1d1d22, 0, 0.4 + i * 0.82, 0, 0.03, g); [-0.55, 0.55].forEach((s) => k.box(0.06, 0.82, 0.72, 0xb8bcc4, s, 0.4 + i * 0.82, 0, 0.01, g)); }
+    if (o.text) { const l = A.label(k, [o.text], 1.0, 0.25, "#ffffff", "#1d1d22", 0, 0, 0); l.removeFromParent(); l.position.set(0, 0.4, 0.36); g.add(l); } },
+  rack(A, k, x, z, ry, o) { const w = o.w ?? 6, h = o.h ?? 5, lv = o.levels ?? 3, g = G(k, x, z, ry, "shelf"); const cs = [0xc89a62, 0xb07a48, 0xe8d8b8, 0x8a6a3a];
+    for (let s = -1; s <= 1; s += 2) [-0.5, 0.5].forEach((dz) => k.box(0.12, h, 0.12, 0xe8862a, s * w / 2, h / 2, dz, 0.01, g));
+    for (let l = 0; l < lv; l++) { const y = 0.15 + l * (h - 0.4) / lv; [-0.5, 0.5].forEach((dz) => k.box(w, 0.14, 0.1, 0x2a6ad6, 0, y, dz, 0.01, g)); k.box(w - 0.2, 0.12, 1.0, 0xc89a62, 0, y + 0.13, 0, 0.01, g);
+      for (let b = 0; b < Math.floor(w / 1.1); b++) { const bh = 0.6 + 0.4 * rnd1(l * 13 + b); k.box(0.95, bh, 0.9, cs[(l + b) % 4], -w / 2 + 0.6 + b * 1.1, y + 0.19 + bh / 2, 0, 0.02, g); } } },
+  sample_stand(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "counter"); k.box(1.2, 0.9, 0.6, 0xf2f2ee, 0, 0.45, 0, 0.02, g); k.box(1.25, 0.05, 0.65, 0xd6262e, 0, 0.92, 0, 0.01, g); for (let i = 0; i < 6; i++) k.cyl(0.05, 0.04, 0.06, 0xf2f2ee, -0.4 + (i % 3) * 0.4, 0.98, -0.12 + Math.floor(i / 3) * 0.24, g, 10);
+    const l = A.label(k, [o.text ?? "FREE SAMPLES"], 1.1, 0.3, "#d6262e", "#ffffff", 0, 0, 0); l.removeFromParent(); l.position.set(0, 0.6, 0.31); g.add(l); k.focus = l; },
+  coaster(A, k, x, z, ry, o) { const w = o.w ?? 30, H = o.h ?? 14, g = G(k, x, z, ry, "ride"); const c = C(o, "c", 0xd6262e); const y = (u: number) => 3 + (H - 3) * Math.pow(Math.max(0, Math.sin(u * Math.PI * 1.5 + 0.4)), 2);
+    for (let u = 0; u < 1; u += 0.025) { const px = -w / 2 + u * w, py = y(u), py2 = y(u + 0.025), seg = k.box(w * 0.025 + 0.1, 0.25, 1.4, c, px + w * 0.0125, (py + py2) / 2, 0, 0.02, g); seg.rotation.z = Math.atan2(py2 - py, w * 0.025);
+      if (Math.round(u * 40) % 3 === 0) k.box(0.2, py, 0.2, 0xf2f2ee, px, py / 2, 0, 0.01, g); }
+    const car = k.group(0, 0, 0, g); k.box(1.4, 0.6, 1.2, 0xffd23a, 0, 0.4, 0, 0.05, car); car.userData.air = true;
+    k.ups.push((t: number) => { const u = ((t * 0.08) % 1), py = y(u); car.position.set(-w / 2 + u * w, py, 0); }); },
+  castle(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "building"); const c = C(o, "c", 0xf4d8e8), r = C(o, "roof", 0x3a6ad6); k.box(10, 7, 6, c, 0, 3.5, 0, 0.1, g); k.box(3, 4, 0.3, 0x3a2a4a, 0, 2, 3.05, 0.05, g);
+    [[-5, 3, 1.6, 12], [5, 3, 1.6, 12], [-2.5, -1, 1.3, 15], [2.5, -1, 1.3, 15], [0, -1.5, 1.8, 20]].forEach(([tx, tz, tr, th]) => { k.cyl(tr, tr, th, c, tx, th / 2, tz, g, 18); const cn = new A.THREE.Mesh(new A.THREE.ConeGeometry(tr * 1.25, tr * 2.6, 18), A.T(r)); cn.position.set(tx, th + tr * 1.3, tz); cn.castShadow = true; g.add(cn); }); },
+  queue_rails(A, k, x, z, ry, o) { const w = o.w ?? 6, n = o.n ?? 3, g = G(k, x, z, ry, "barrier"); for (let j = 0; j <= n; j++) { const zz = -j * 1.1; for (let i = 0; i <= Math.round(w / 1.5); i++) { const px = -w / 2 + i * 1.5; k.cyl(0.03, 0.03, 0.95, 0x8a8e96, px, 0.47, zz, g, 8); k.cyl(0.14, 0.14, 0.03, 0x3a3e46, px, 0.015, zz, g, 10); }
+    k.box(w, 0.05, 0.04, 0x2a4ad6, 0, 0.85, zz, 0.01, g); } },
+  ring(A, k, x, z, ry, o) { const w = o.w ?? 6, g = G(k, x, z, ry, "stage"); k.box(w, 1.0, w, 0x1d1d22, 0, 0.5, 0, 0.03, g); k.box(w - 0.1, 0.06, w - 0.1, 0xf2f2ee, 0, 1.03, 0, 0.02, g);
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => k.cyl(0.08, 0.08, 1.5, 0x8a8e96, a * (w / 2 - 0.1), 1.75, b * (w / 2 - 0.1), g, 10));
+    [1.45, 1.85, 2.25].forEach((ry2, i) => { const rc = [0xd6262e, 0xf2f2ee, 0x2a6ad6][i]; [-1, 1].forEach((s) => { k.box(w - 0.2, 0.05, 0.05, rc, 0, ry2, s * (w / 2 - 0.1), 0.01, g); k.box(0.05, 0.05, w - 0.2, rc, s * (w / 2 - 0.1), ry2, 0, 0.01, g); }); });
+    if (o.text) { const l = A.label(k, [o.text], w * 0.8, 0.6, "#1d1d22", "#ffd23a", 0, 0, 0, 0, true); l.removeFromParent(); l.position.set(0, 0.5, w / 2 + 0.02); g.add(l); } },
+  race_car(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "car"); const c = C(o, "c", 0xd6262e); k.box(4.6, 0.6, 1.9, c, 0, 0.55, 0, 0.12, g); k.box(1.8, 0.5, 1.6, A.shade(c, 0.8), -0.3, 1.1, 0, 0.12, g); k.box(1.4, 0.4, 1.55, 0x1d2a3a, -0.3, 1.12, 0, 0.08, g);
+    k.box(0.12, 0.35, 1.8, 0x1d1d22, -2.25, 1.0, 0, 0.02, g); [[-1.5, -1], [-1.5, 1], [1.5, -1], [1.5, 1]].forEach(([a, b]) => k.cyl(0.35, 0.35, 0.3, 0x1d1d22, a, 0.35, b * 0.95, g, 16).rotation.x = Math.PI / 2);
+    const l = A.label(k, [String(o.num ?? 3)], 0.8, 0.6, "#ffffff", "#1d1d22", 0, 0, 0); l.removeFromParent(); l.position.set(0.6, 0.6, 0.96); g.add(l); },
+  canopy(A, k, x, z, ry, o) { const w = o.w ?? 3, g = G(k, x, z, ry, "tent"); const c = C(o, "c", 0x2a6ad6); [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => k.box(0.06, 2.4, 0.06, 0xb8bcc4, a * (w / 2 - 0.05), 1.2, b * (w / 2 - 0.05), 0.01, g));
+    const t = new A.THREE.Mesh(new A.THREE.ConeGeometry(w * 0.72, 0.6, 4), A.T(c)); t.rotation.y = Math.PI / 4; t.position.y = 2.7; t.castShadow = true; g.add(t); k.box(w, 0.25, 0.04, c, 0, 2.3, w / 2, 0.01, g); },
+  smoker(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "grill"); [-0.8, 0.8].forEach((s) => k.box(0.08, 0.8, 0.8, 0x2a2a2e, s, 0.4, 0, 0.01, g)); const b = k.cyl(0.5, 0.5, 2.0, 0x1d1d22, 0, 1.25, 0, g, 18); b.rotation.z = Math.PI / 2;
+    k.box(0.8, 0.8, 0.8, 0x2a2a2e, 1.4, 1.0, 0, 0.03, g); k.cyl(0.1, 0.1, 1.5, 0x2a2a2e, -0.8, 2.3, 0, g, 10); void o; },
+  net(A, k, x, z, ry, o) { const w = o.w ?? 6, g = G(k, x, z, ry, "fence"); [-1, 1].forEach((s) => k.cyl(0.04, 0.04, 0.95, 0x3a3e46, s * w / 2, 0.47, 0, g, 8)); k.box(w, 0.6, 0.02, 0x1d1d22, 0, 0.6, 0, 0.002, g); k.box(w, 0.06, 0.04, 0xf2f2ee, 0, 0.92, 0, 0.005, g); void o; },
+  ring_light(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "lamp"); k.cyl(0.02, 0.02, 1.6, 0x1d1d22, 0, 0.8, 0, g, 8); [0, 2.1, 4.2].forEach((a) => k.box(0.03, 0.03, 0.5, 0x1d1d22, Math.sin(a) * 0.2, 0.08, Math.cos(a) * 0.2, 0.002, g).rotation.y = a);
+    const r = new A.THREE.Mesh(new A.THREE.TorusGeometry(0.3, 0.04, 8, 28), A.T(0xffffff, 1.2)); r.position.y = 1.75; g.add(r); void o; },
+  billboard_tower(A, k, x, z, ry, o) { const w = o.w ?? 8, h = o.h ?? 24, g = G(k, x, z, ry, "building"); k.box(w, h, 6, C(o, "c", 0x3a3e4a), 0, h / 2, 0, 0.05, g);
+    const ts = (o.screens as string[][] | undefined) ?? [["SALE"], ["NEW!"]]; const cols = ["#d6262e", "#2a6ad6", "#ffd23a", "#ff3ad0", "#3ad06a"];
+    ts.forEach((t, i) => { const sh = Math.min(5, (h - 4) / ts.length - 0.6); const l = A.label(k, t, w - 0.6, sh, cols[(i + (o.seed ?? 0)) % 5], "#ffffff", 0, 0, 0, 0, true); l.removeFromParent(); l.position.set(0, h - 2 - i * (sh + 0.6) - sh / 2, 3.02); g.add(l); });
+    if (o.ball) { const b = k.ball(1.2, 0xd8dce4, 0, h + 2.4, 0, g); b.material = A.T(0xd8dce4, 0.5); k.cyl(0.15, 0.15, 2.4, 0x6a6e76, 0, h + 1.0, 0, g, 8); } },
+  gator(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "animal"); const c = 0x4a6a2a; k.box(2.0, 0.35, 0.6, c, 0, 0.2, 0, 0.12, g); k.box(1.0, 0.22, 0.38, c, 1.4, 0.15, 0, 0.08, g); k.box(1.3, 0.2, 0.3, c, -1.5, 0.12, 0, 0.08, g);
+    [-0.12, 0.12].forEach((s) => { k.ball(0.07, 0xf2f2ee, 1.05, 0.36, s, g); k.ball(0.035, 0x1d1d22, 1.1, 0.38, s, g); }); [[-0.6, -1], [-0.6, 1], [0.6, -1], [0.6, 1]].forEach(([a, b]) => k.box(0.15, 0.15, 0.15, c, a, 0.08, b * 0.35, 0.03, g)); void o; },
+  airboat(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "boat"); k.box(4.0, 0.4, 2.0, 0xb8bcc4, 0, 0.2, 0, 0.08, g); k.box(0.6, 1.0, 0.6, 0x2a6ad6, 0.6, 0.9, 0, 0.04, g); k.box(0.2, 1.8, 1.8, 0x3a3e46, -1.4, 1.3, 0, 0.02, g);
+    const fan = k.group(-1.25, 1.4, 0, g); [0, 1.05, 2.1].forEach((a) => { k.box(0.05, 1.5, 0.14, 0x1d1d22, 0, 0, 0, 0.01, fan).rotation.x = a; }); fan.rotation.y = Math.PI / 2; k.ups.push((t: number) => { fan.rotation.z = t * 18; }); void o; },
+  star_tile(A, k, x, z, ry, o) { const l = A.label(k, ["★", o.text ?? "EARL"], 1.0, 1.0, "#e8a8b8", "#8a6a2a", 0, 0, 0); l.rotation.set(-Math.PI / 2, 0, ry); l.position.set(x, 0.02, z); l.userData.plane = true; },
+  tour_bus(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "bus"); const c = C(o, "c", 0xd6262e); k.box(8, 2.4, 2.5, c, 0, 1.6, 0, 0.12, g); k.box(7.6, 0.8, 2.52, 0x1d2a3a, 0, 2.1, 0, 0.04, g); [[-2.8, -1], [-2.8, 1], [2.8, -1], [2.8, 1]].forEach(([a, b]) => k.cyl(0.45, 0.45, 0.3, 0x1d1d22, a, 0.45, b * 1.2, g, 16).rotation.x = Math.PI / 2);
+    if (o.text) { const l = A.label(k, [o.text], 5, 0.6, "#ffd23a", "#1d1d22", 0, 0, 0); l.removeFromParent(); l.position.set(0, 1.2, 1.27); g.add(l); } },
+  contest_table(A, k, x, z, ry, o) { const w = o.w ?? 6, g = G(k, x, z, ry, "table"); k.box(w, 0.06, 0.9, 0xf2f2ee, 0, 1.0, 0, 0.01, g); legs4(k, g, w, 0.9, 1.0, 0x8a8e96); k.box(w, 0.7, 0.02, 0x2a4ad6, 0, 0.62, 0.45, 0.005, g);
+    for (let i = 0; i < Math.floor(w / 0.35); i++) { k.cyl(0.04, 0.04, 0.3, 0xd88a5a, -w / 2 + 0.25 + i * 0.35, 1.08, 0, g, 8).rotation.z = Math.PI / 2; }
+    if (o.text) { const l = A.label(k, [o.text], w * 0.8, 0.5, "#2a4ad6", "#ffffff", 0, 0, 0); l.removeFromParent(); l.position.set(0, 0.62, 0.47); g.add(l); } },
+  glass_table(A, k, x, z, ry, o) { const w = o.w ?? 4, g = G(k, x, z, ry, "table"); k.box(w, 0.08, 1.1, 0xd8c0a0, 0, 0.9, 0, 0.02, g); legs4(k, g, w, 1.1, 0.9, 0xd8c0a0, 0.08);
+    for (let i = 0; i < Math.floor(w / 0.6); i++) { const p = k.box(0.16, 0.02, 0.3, 0x1d1d22, -w / 2 + 0.35 + i * 0.6, 0.95, 0, 0.005, g); void p; k.box(0.14, 0.005, 0.27, 0x8ad0ff, -w / 2 + 0.35 + i * 0.6, 0.962, 0, 0.001, g).material = A.T(0x8ad0ff, 0.8); } void o; },
+  squat_rack(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "gym"); [[-0.6, -0.5], [0.6, -0.5], [-0.6, 0.5], [0.6, 0.5]].forEach(([a, b]) => k.box(0.08, 2.3, 0.08, 0x1d1d22, a, 1.15, b, 0.01, g)); k.box(1.4, 0.08, 1.1, 0x1d1d22, 0, 2.3, 0, 0.01, g);
+    k.cyl(0.025, 0.025, 2.1, 0xb8bcc4, 0, 1.4, 0.45, g, 8).rotation.z = Math.PI / 2; [-0.85, 0.85].forEach((s) => k.cyl(0.25, 0.25, 0.08, 0x1d1d22, s, 1.4, 0.45, g, 16).rotation.z = Math.PI / 2); void o; },
+
   // público de pie: w (ancho, m) × r filas; fill 0–1; anim; colors; signs: textos de pancartas que sujetan algunos; phones
   fans(A, k, x, z, ry, o) { const w = o.w ?? 8, r = o.r ?? 3, gap = o.gap ?? 0.62, cs = fanColors(o), g = G(k, x, z, ry, "crowd"); const fans: Fan[] = []; let i = 0;
     for (let j = 0; j < r; j++) for (let px = -w / 2 + 0.3 + (j % 2) * gap / 2; px <= w / 2 - 0.3; px += gap, i++) if (rnd1(i + 11) < (o.fill ?? 0.9)) fans.push(mkFan(i, px + (rnd1(i + 2) - 0.5) * 0.12, 0, -j * 0.7, (rnd1(i + 4) - 0.5) * 0.3, false, cs));
