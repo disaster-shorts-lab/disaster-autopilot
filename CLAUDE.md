@@ -164,6 +164,10 @@ subtítulos karaoke y cuenta atrás; escenarios 3D de dibujos con Earl 2D que ha
 - NO: pregunta final de dos opciones (Luis: no encaja en este estilo). Bucle perfecto y bajar a 20–25 s: desde el 14-12-2026 son opciones del banco (`ending: loop`, `length: short`; Luis: «probar 1000 cosas»).
 Luis irá ajustándolo: cada ajuste se añade ahí sin perder los anteriores.
 
+## Lema (Luis, 14-12-2026): «Hay que hacer más de lo que hace el resto para conseguir más de lo que consigue el resto.»
+Análisis TODOS los días y fijarse en todos los detalles: tarea programada «Análisis diario de los canales» (07:52 Madrid) → `analisis/AAAA-MM-DD.md`
+con cada vídeo, cada red y cada cifra, autopsias, lo que hacen los virales del día y cambios concretos en el banco de experimentos.
+
 ## Experimentos del humor (Luis, 14-12-2026: «si tocamos siempre la misma tecla no vamos a cambiar nada; 6 intentos al día, repetir lo que sobresale, analizar lo que va mal»)
 - Banco de variables en `cutaway/experiments.json` (motor, sirve a los dos canales): entrada, formato, final, dato real, duración, quién narra,
   mecánica de chiste, ritmo, música, tema y estilo de título, cada una con muchas opciones. **Añadir opciones nuevas cada día** que se te ocurran
