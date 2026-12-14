@@ -851,8 +851,26 @@
       "id": "2026-12-14-forever-trial-r4-01-en",
       "lane": "test",
       "prueba": true,
-      "status": "not_published",
-      "note": "Prueba no publicada: no pasó la puerta de calidad"
+      "status": "scheduled",
+      "note": "Producción automática (GitHub) 17:00. QA superado (22.3 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
+      "render_run": 49336856653,
+      "render": {
+        "qa": "passed",
+        "duration_s": 22.3,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 66.7
+      },
+      "scheduled_at": null,
+      "published": {
+        "mode": "now",
+        "networks": [
+          "instagram",
+          "tiktok"
+        ],
+        "youtube_via": null,
+        "due_at": null,
+        "publish_run": 49336856653
+      }
     },
     {
       "id": "2026-12-14-proposal-war-01-en",
