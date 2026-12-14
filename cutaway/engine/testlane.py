@@ -193,10 +193,13 @@ def pick_idea(ch: dict | None = None) -> dict | None:
             for i, idea in enumerate(d.get("ideas") or [] if isinstance(d, dict) else d):
                 key = f"{sub}/{f.name}#{i}"
                 title = idea.get("title") or ""
-                if idea.get("usado_por") or key in keys or _taken(title, words):
-                    continue
-                return {"key": key, "title": title, "premise": idea.get("premise") or "", "cold_open": idea.get("cold_open") or "",
-                        "beats": idea.get("beats") or []}
+                if idea.get("usado_por") or idea.get("ready") is False or key in keys or _taken(title, words):
+                    continue   # ready: false → espera a que el motor tenga sus escenarios nuevos (sets_nuevos)
+                out = {"key": key, "title": title, "premise": idea.get("premise") or "", "cold_open": idea.get("cold_open") or "",
+                       "beats": idea.get("beats") or []}
+                if idea.get("sets"):
+                    out["sets"] = idea["sets"]
+                return out
         return None
 
     for sub in ((ch.get("humor") or {}).get("ideas_dirs") or IDEA_DIRS):
