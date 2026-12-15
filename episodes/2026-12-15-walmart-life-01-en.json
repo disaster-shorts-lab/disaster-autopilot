@@ -1,0 +1,318 @@
+{
+ "episode_id": "2026-12-15-walmart-life-01-en",
+ "lane": "test",
+ "test_slot": "2026-12-15T13:00:00+01:00",
+ "title": "Earl Spent $5,000 at Walmart",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "club",
+ "format": "humor",
+ "captions_style": "word",
+ "loop": true,
+ "frame": "rec",
+ "upgrades": [
+  "pop_words"
+ ],
+ "experiment": "Life story satire: Walmart setting, FBI overreaction, game HUD and pop_words upgrade",
+ "exp": {
+  "opening": "absurd_question",
+  "format": "life_story",
+  "ending": "loop",
+  "fact": "none",
+  "length": "medium",
+  "pov": "third",
+  "joke": "institution_overreacts",
+  "pace": "build",
+  "music": "club",
+  "topic": "us_satire",
+  "title": "number",
+  "cast": "solo",
+  "upgrade": "pop_words",
+  "camera": "closeup",
+  "frame": "rec",
+  "hud": "game",
+  "captions": "word"
+ },
+ "characters": [],
+ "sources": [],
+ "claims": [],
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "What if Earl spent his entire life inside a Walmart?",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_grocery",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "WHAT IF",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_grocery",
+      "cam": "whip",
+      "hi": "WHAT IF"
+     },
+     {
+      "head": "WALMART LIFE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "point",
+        "mood": "smug",
+        "x": 0.5
+       },
+       {
+        "type": "mission",
+        "text": "MISSION: MILK"
+       }
+      ],
+      "bg": "toon_grocery",
+      "cam": "face",
+      "hi": "LIFE",
+      "on": "entire"
+     }
+    ]
+   },
+   "framing": true
+  },
+  {
+   "id": "s2",
+   "narration": "In 2005, eighteen-year-old Earl went in at three a.m. for milk.",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_grocery",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "YEAR 2005",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "look",
+       "mood": "scared",
+       "x": 0.5
+      },
+      "bg": "toon_grocery",
+      "cam": "track",
+      "hi": "AGE 18",
+      "on": "2005"
+     },
+     {
+      "head": "3:00 AM",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_grocery",
+      "cam": "orbit",
+      "hi": "FOR MILK",
+      "on": "milk"
+     }
+    ]
+   },
+   "framing": true
+  },
+  {
+   "id": "s3",
+   "narration": "By age twenty-five, he moved into patio furniture and married a blender.",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_warehouse",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "AGE 25",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "happy",
+       "x": 0.5
+      },
+      "bg": "toon_warehouse",
+      "cam": "crane",
+      "hi": "PATIO LIFE",
+      "on": "twenty-five"
+     },
+     {
+      "head": "BLENDER WIFE",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "smug",
+       "x": 0.5
+      },
+      "bg": "toon_warehouse",
+      "cam": "dutch",
+      "hi": "MARRIED",
+      "on": "blender"
+     }
+    ]
+   },
+   "framing": true
+  },
+  {
+   "id": "s4",
+   "narration": "At thirty-five, the FBI declared his tent an illegal sovereign nation.",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_police",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "AGE 35",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "panic",
+        "mood": "scared",
+        "x": 0.5
+       },
+       {
+        "type": "scan",
+        "text": "ILLEGAL NATION",
+        "x": 0.3,
+        "y": 0.4,
+        "w": 300,
+        "h": 450,
+        "color": "red"
+       }
+      ],
+      "bg": "toon_police",
+      "cam": "whip",
+      "hi": "FBI RAID",
+      "on": "thirty-five"
+     },
+     {
+      "head": "ILLEGAL NATION",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "recoil",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_police",
+      "cam": "push",
+      "hi": "NATION",
+      "on": "nation",
+      "insert": "tip"
+     }
+    ]
+   },
+   "framing": true,
+   "pace": "fast"
+  },
+  {
+   "id": "s5",
+   "narration": "At forty-five, a SWAT team raided aisle nine over unpaid cheese.",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_checkout",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "AGE 45",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "panic",
+        "mood": "scared",
+        "x": 0.5
+       },
+       {
+        "type": "boss",
+        "name": "FINAL BOSS",
+        "sub": "SWAT TEAM",
+        "hp": 1,
+        "drain": 0.8
+       }
+      ],
+      "bg": "toon_checkout",
+      "cam": "spin",
+      "hi": "SWAT TEAM",
+      "on": "forty-five"
+     },
+     {
+      "head": "UNPAID CHEESE",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "facepalm",
+       "mood": "angry",
+       "x": 0.5
+      },
+      "bg": "toon_checkout",
+      "cam": "orbit",
+      "hi": "CHEESE",
+      "on": "cheese"
+     }
+    ]
+   },
+   "framing": true,
+   "pace": "fast"
+  },
+  {
+   "id": "s6",
+   "narration": "Now eighty-year-old Earl hides in electronics, eternally wondering...",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_grocery",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "AGE 80",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "plead",
+       "mood": "scared",
+       "x": 0.5
+      },
+      "bg": "toon_grocery",
+      "cam": "track",
+      "hi": "ELECTRONICS",
+      "on": "electronics"
+     },
+     {
+      "head": "ETERNALLY",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "facepalm",
+       "mood": "sad",
+       "x": 0.5
+      },
+      "bg": "toon_grocery",
+      "cam": "face",
+      "hi": "WONDERING",
+      "on": "wondering"
+     }
+    ]
+   },
+   "framing": true,
+   "pace": "fast"
+  }
+ ],
+ "written_by": "gemini/gemini-3.5-flash",
+ "prueba": true,
+ "idea": {
+  "key": "mayday-atlas-humor/foco-us_satire.json#0",
+  "title": "What if you went to Walmart at 3 a.m.?"
+ }
+}
