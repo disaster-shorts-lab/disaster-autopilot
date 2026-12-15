@@ -293,6 +293,10 @@
    "label": "Mejora del motor en prueba",
    "since": "2026-12-14",
    "options": {
+    "cam_sfx": {
+     "how": "Activa cam_sfx en upgrades. Usa whip después del arranque o crash con insert y reserva la palabra clave del último titular para el remate.",
+     "boost": true
+    },
     "none": {
      "how": "Sin mejora en prueba."
     }

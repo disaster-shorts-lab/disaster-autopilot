@@ -961,5 +961,5 @@
     "train",
     "person"
   ],
-  "upgrades": []
+  "upgrades": ["cam_sfx"]
 }
