@@ -119,3 +119,13 @@ Haz primero la comparación gratuita de fotogramas con `lookbook`. Genera los fr
 En el aeropuerto y la estación de tren, la opción local `clay_depth` protege la lectura del titular cuando detrás aparece otro letrero. La franja difumina las letras del decorado bajo el título. Respeta las tomas de detalle y los primeros planos. Antes de añadir un escenario a `signs` en `HeadlineBand.ts`, comprueba si puedes recolocar el letrero físico sin perder el sentido del lugar. Compara los mismos fotogramas y revisa el coste local.
 
 Para repetir la prueba del aeropuerto con el episodio del 15 de diciembre, genera primero `props.json` con `preview`. Elige después `--frames 0,101,139,178` en `lookbook`. Asegúrate de que se distinguen los ojos y de que ninguna letra del panel amarillo se confunde con el coste de los zapatos o del cinturón.
+
+## Medir sin montar un vídeo completo
+
+Con Chrome disponible localmente, usa los parámetros que ha generado la revisión del episodio. Este comando toma únicamente las 60 primeras imágenes de una pieza de más de dos segundos. Se ejecuta en local y necesita el mismo permiso para vistas previas que los fragmentos. Cierra otros trabajos de vídeo y pruebas intensivas para comparar en las mismas condiciones.
+
+```bash
+python -m cutaway.engine.visual_cost "out/preview/$(basename "$EP" .json)/direccion/props.json"
+```
+
+La variable `EP` es la misma que se definió al principio. La salida JSON da el tiempo de cada pasada, el valor central por perfil y la huella de los parámetros. Cada variante usa Remotion, Chrome, WebGL por software, una pestaña, 1080 × 1920 y JPEG de calidad 92. El reloj incluye el arranque y se para antes de verificar los 60 JPEG. El motor comprueba tamaño, bandas y negros. Las imágenes se eliminan al terminar. Para probar fluidez en vez de luz, usa `--upgrade hook_30`. Para confirmar una tendencia usa `--pares 2` y se invierte el orden en la segunda pareja. No extrapoles el tiempo de inicio del navegador a cada segundo del vídeo.
