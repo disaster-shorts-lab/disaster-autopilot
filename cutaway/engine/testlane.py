@@ -509,6 +509,8 @@ def write(slot: datetime) -> Path:
         try:
             out = _parse(txt)
             ep, rel = out["episode"], out["release"]
+            if not isinstance(ep, dict) or not isinstance(rel, dict) or not isinstance(ep.get("scenes"), list):
+                raise ValueError("se esperan episode, release y una lista de escenas")
             ep["lane"], ep["test_slot"], ep["exp"] = "test", slot.isoformat(), {**(ep.get("exp") or {}), **plan["exp"]}   # manda el plan
             ep["written_by"] = model
             ep["prueba"] = True   # Luis: se comparan aparte de los vídeos de verdad
@@ -518,7 +520,7 @@ def write(slot: datetime) -> Path:
                 ep["fixes"] = fx["episode"]   # arreglo automático de este episodio rechazado
             autofix(ep, rel)
             errors = check(ep, rel)
-        except (ValueError, KeyError, TypeError) as e:
+        except (ValueError, KeyError, TypeError, AttributeError, IndexError) as e:
             errors = [f"JSON no válido: {e}"]
         log.append(f"intento {i + 1} ({model}): {len(errors)} errores")
         print(log[-1], *errors[:8], sep="\n  ")

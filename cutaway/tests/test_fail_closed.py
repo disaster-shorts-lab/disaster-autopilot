@@ -34,3 +34,19 @@ def test_workflows_stop_after_last_failed_push():
         for loop in loops:
             guard = loop.split("sleep")[0]
             assert 'if [ "$i" = 5 ]' in guard and "::error::" in guard and "exit 1" in guard
+
+
+def test_malformed_script_reaches_the_correction_round(tmp_path, monkeypatch):
+    from datetime import datetime
+    answers = []
+    def reply(prompt, **kwargs):
+        answers.append(prompt)
+        return '{"episode":[],"release":{}}', "prueba", {}
+    monkeypatch.setattr(t, "ask", reply)
+    monkeypatch.setattr(t, "EP_DIR", tmp_path)
+    monkeypatch.setattr(t, "pick_idea", lambda: None)
+    monkeypatch.setattr(t, "MAX_TRIES", 2)
+    with pytest.raises(SystemExit, match="2 intentos"):
+        t.write(datetime.fromisoformat("2026-12-19T13:00:00+01:00"))
+    assert "lista de escenas" in answers[1]
+    assert not list(tmp_path.iterdir())
