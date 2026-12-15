@@ -1073,8 +1073,26 @@
    "case": "Earl builds his kid's Christmas playhouse at 3 a.m. and loses a petty war to the manual; locks himself in. Real fact: 2 in 3 parents pull a holiday all-nighter (Talker Research/HP 2024). Sets: bedroom, basement, dining, autoshop, backyard",
    "pillar": "comedy",
    "style": "infographic",
-   "status": "queued",
-   "note": "Producción automática 21:30 (Claude)"
+   "status": "scheduled",
+   "note": "Producción automática (GitHub) 21:30. QA superado (26.33 s); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)",
+   "render_run": 49619789460,
+   "render": {
+    "qa": "passed",
+    "duration_s": 26.33,
+    "audio_sync_on_beat_pct": 80.0
+   },
+   "scheduled_at": "2026-12-15T21:30+0100",
+   "published": {
+    "mode": "later",
+    "networks": [
+     "instagram",
+     "tiktok",
+     "youtube"
+    ],
+    "youtube_via": "buffer",
+    "due_at": "2026-12-15T20:30:28.000Z",
+    "publish_run": 49622764971
+   }
   }
  ],
  "series_pending": []
