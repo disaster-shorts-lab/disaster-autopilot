@@ -22,6 +22,7 @@ const person3d = (gr: Record<string, unknown>[], bt: number) => {
 const person3d2 = (gr: Record<string, unknown>[], bt: number) => person3d(gr.filter((x) => x.who === "secondary").map((x) => ({ ...x, who: "earl", look: "3d" })), bt);
 const personSize = (gr: Record<string, unknown>[]) => (gr.find((g) => g.type === "mascot")?.size as number | undefined) ?? EARL_SIZE;
 import { COMEDY_SETS } from "./ComedySets";
+import { Impact } from "./Impact";
 import { has } from "./upgrades";
 import { personOnSet, Toon3D } from "./Toon3D";
 
@@ -910,7 +911,8 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
   const beatCam = (cur.b as { cam?: string }).cam;   // movimiento de cámara del beat (Toon3D.CAM_MOVES); con él, corte seco en vez de fundido
   const camMove = open0 && beatCam === "whip" ? undefined : beatCam;
   const punch = 1 + 0.025 * Math.exp(-bt * 5) * (k > 0 ? 1 : 0);
-  const shake = cur.b.shake && bt < 0.6 ? 12 * (1 - bt / 0.6) * Math.sin(bt * 70) : 0;
+  const impact = has("impact_frame") && !open0 && cur.bg.startsWith("toon_") && k === (v.reveal ? 0 : st.length - 1);
+  const shake = impact && bt < 0.1 ? [9, -6, 3][Math.floor(bt * 30)] : cur.b.shake && bt < 0.6 ? 12 * (1 - bt / 0.6) * Math.sin(bt * 70) : 0;
   const push = 1 + 0.07 * EASE.inOut(clamp(t / Math.max(1, dur)));
   const sway = `translate(${14 * Math.sin(t * 0.45 + uid.length)},${10 * Math.sin(t * 0.6)})`;   // deriva lenta: el plano nunca queda quieto
   const draw = (s: typeof cur, op: number, key: string) => <GroundCtx.Provider value={s.bg.startsWith("toon_") ? { name: s.bg, t, shot: s === cur ? k : k - 1 } : null}>{s.gr.map((g, i) => {
@@ -943,6 +945,7 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
         <g transform={cur.changed && xfade < 1 && !in3d ? `translate(${SW / 2},1000) scale(${0.86 + 0.14 * EASE.out(xfade)}) translate(${-SW / 2},-1000)` : undefined}>{draw(cur, cur.changed ? xfade : 1, "c")}</g>
       </g>
     </svg>
+    {impact ? <Impact seconds={bt} /> : null}
     {anchor ? <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}>
       <g transform={`translate(${anchor.x + side * (0.32 * anchor.h + 12 * Math.sin(t * 18))},${anchor.y - anchor.h * 0.73}) scale(${side},1)`}>
         <path d="M 0 0 L 50 -100 L 67 -68 Q 155 -132 225 -74 Q 147 -86 95 -29 L 121 -2 Z"
@@ -952,6 +955,6 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
     {prv && !in3d && bt < 0.16 ? <Headline b={prv.b} tag={prv.tag} bt={9} out={1 - bt / 0.16} light={LIGHT.has(prv.bg)} /> : null}
     <Headline cover={cover} b={cur.b} tag={cur.tag} bt={open0 ? bt + 1 : in3d ? bt + 0.16 : Math.max(0, bt - 0.12)} out={clamp((nextAt - t) / 0.12 + 0.0001)} light={LIGHT.has(cur.bg)} />
     {cur.b.pop ? <Pop s={cur.b.pop} bt={bt} /> : null}
-    {cur.b.flash && !open0 && bt < 0.25 ? <div style={{ position: "absolute", inset: 0, background: "#fff", opacity: 0.55 * (1 - bt / 0.25) }} /> : null}
+    {cur.b.flash && !open0 && !impact && bt < 0.25 ? <div style={{ position: "absolute", inset: 0, background: "#fff", opacity: 0.55 * (1 - bt / 0.25) }} /> : null}
   </div>;
 };

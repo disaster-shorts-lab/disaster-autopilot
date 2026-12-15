@@ -38,6 +38,8 @@ def build(ep: dict, timed: list[tuple[float, float, str]], fps: int = 30) -> dic
         idx += c
         vis = resolve_beats(s, ws, frames[i], fps)
         nf = max(1, frames[i + 1] - frames[i])
+        if ep.get("format") == "humor" and s.get("reveal") and i > 0:
+            vis["reveal"] = True
         if vis.get("kind") == "inv":   # director de planos del 3D: corte en cada beat y como mucho cada 2 s (ver shots.py)
             from . import shots as _shots
             if vis.get("plan"):   # plano a plano escrito a mano (norma de Luis, 2-12-2026): cada plano con su sitio según la frase
