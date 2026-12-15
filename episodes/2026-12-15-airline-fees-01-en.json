@@ -1,0 +1,272 @@
+{
+ "episode_id": "2026-12-15-airline-fees-01-en",
+ "title": "POV: You Fly Home on Christmas Eve",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "stadium",
+ "format": "humor",
+ "upgrades": [
+  "cam_sfx"
+ ],
+ "captions_style": "karaoke",
+ "loop": false,
+ "experiment": "Apertura en plena acción, POV en 2.ª persona, tasas que crecen con humor deadpan, Gary de agente, final en suspense",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "cliffhanger",
+  "fact": "none",
+  "length": "short",
+  "pov": "second",
+  "joke": "deadpan",
+  "pace": "fast",
+  "music": "stadium",
+  "topic": "us_satire",
+  "title": "pov",
+  "cast": "secondary",
+  "upgrade": "cam_sfx",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke"
+ },
+ "variety_exception": "Luis 12-12-2026: «solo se renderizan vídeos de HUMOR con Earl» · máquina en automático, 3 vídeos de humor al día",
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "POV: You fly home on Christmas Eve. One bag costs your house.",
+   "pace": "fast",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_airport",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "ONE BAG",
+      "hi": "YOUR HOUSE",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "scared",
+       "x": 0.5
+      },
+      "cam": "whip",
+      "bg": "toon_airport",
+      "hi_tone": "red"
+     },
+     {
+      "on": "house",
+      "head": "BAG FEE:",
+      "hi": "YOUR HOUSE",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "plead",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "cam": "dutch",
+      "bg": "toon_airport",
+      "hi_tone": "red"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "Shoe fee. Belt fee. Sign here, Earl.",
+   "pace": "fast",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_trainstation",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "SHOE FEE",
+      "hi": "BELT FEE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "recoil",
+        "mood": "angry",
+        "x": 0.3
+       },
+       {
+        "type": "mascot",
+        "who": "secondary",
+        "pose": "stand",
+        "mood": "smug",
+        "x": 0.72,
+        "prop": "clipboard"
+       }
+      ],
+      "cam": "track",
+      "bg": "toon_trainstation",
+      "hi_tone": "red"
+     },
+     {
+      "on": "Sign",
+      "head": "SIGN",
+      "hi": "HERE, EARL",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "facepalm",
+        "mood": "angry",
+        "x": 0.3
+       },
+       {
+        "type": "mascot",
+        "who": "secondary",
+        "pose": "point",
+        "mood": "smug",
+        "x": 0.72,
+        "prop": "clipboard"
+       }
+      ],
+      "cam": "orbit",
+      "bg": "toon_trainstation",
+      "hi_tone": "red"
+     }
+    ]
+   },
+   "speaker": "secondary"
+  },
+  {
+   "id": "s3",
+   "narration": "Boarding Group nine charges for your name. Sitting costs extra.",
+   "pace": "fast",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_subway",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "GROUP 9",
+      "hi": "NAME FEE",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "think",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "cam": "crane",
+      "bg": "toon_subway",
+      "hi_tone": "red"
+     },
+     {
+      "on": "Sitting",
+      "head": "SITTING",
+      "hi": "COSTS EXTRA",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "angry",
+       "x": 0.5
+      },
+      "cam": "dutch",
+      "bg": "toon_subway",
+      "hi_tone": "red"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "Landing fee. Exit fee. The door opens when you pay.",
+   "pace": "fast",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_elevator",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "LANDING FEE",
+      "hi": "EXIT FEE",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "angry",
+       "x": 0.5
+      },
+      "cam": "track",
+      "bg": "toon_elevator",
+      "hi_tone": "red"
+     },
+     {
+      "on": "door",
+      "head": "DOOR OPENS",
+      "hi": "WHEN YOU PAY",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "scared",
+       "x": 0.5
+      },
+      "cam": "spin",
+      "bg": "toon_elevator",
+      "hi_tone": "red"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "Grandma waves outside. Her hug costs a fee. Part two?",
+   "pace": "fast",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_snowyard",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "GRANDMA'S",
+      "hi": "HUG FEE",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "wave",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "cam": "crane",
+      "bg": "toon_snowyard",
+      "hi_tone": "red"
+     },
+     {
+      "on": "Part",
+      "head": "PART TWO?",
+      "hi": "HUG FEE",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "plead",
+       "mood": "scared",
+       "x": 0.5
+      },
+      "cam": "whip",
+      "bg": "toon_snowyard",
+      "hi_tone": "red"
+     }
+    ]
+   }
+  }
+ ]
+}
