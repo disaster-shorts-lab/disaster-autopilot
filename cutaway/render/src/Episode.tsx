@@ -228,6 +228,18 @@ const Grain: React.FC = () => {
   return <AbsoluteFill style={{ pointerEvents: "none", background: "radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,.42) 100%)", opacity: 0.9 + 0.1 * noise2D("g", f / 3, 0) }} />;
 };
 
+/** Marco de grabadora (pieza frame «rec», 15-12-2026, referencia de 300.000 likes): punto rojo REC que parpadea, esquinas y contador. */
+const RecFrame: React.FC<{ fps: number }> = ({ fps }) => {
+  const f = useCurrentFrame(); const s = Math.floor(f / fps); const tc = `00:${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+  const c = (x: number, y: number, sx: number, sy: number) => <path d={`M ${x} ${y + sy * 70} V ${y} H ${x + sx * 70}`} stroke="#fff" strokeWidth={7} fill="none" opacity={0.85} />;
+  return <svg width={1080} height={1920} style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
+    {c(50, 220, 1, 1)}{c(1030, 220, -1, 1)}{c(50, 1830, 1, -1)}{c(1030, 1830, -1, -1)}
+    <circle cx={92} cy={268} r={14} fill="#ff2a2a" opacity={Math.floor(f / (fps / 2)) % 2 ? 0.25 : 1} />
+    <text x={118} y={281} fontFamily="Montserrat" fontWeight={900} fontSize={36} fill="#fff" opacity={0.9}>REC</text>
+    <text x={1000} y={281} textAnchor="end" fontFamily="monospace" fontWeight={700} fontSize={32} fill="#fff" opacity={0.85}>{tc}</text>
+  </svg>;
+};
+
 export const Episode: React.FC<EpisodeProps> = (p) => {
   setNarrator((p as { narrator?: string }).narrator);
   setSecondary((p as { secondary?: string }).secondary);   // personaje secundario del canal (cast: secondary, 14-12-2026)   // personaje de humor del canal (motor común, 13-12-2026)
@@ -250,6 +262,7 @@ export const Episode: React.FC<EpisodeProps> = (p) => {
       <Grain />
       {p.title ? <Sequence from={0} durationInFrames={titleFrames}><Title text={p.title.text} part={p.title.part} frames={titleFrames} /></Sequence> : null}
       {(p as { countdown?: boolean }).countdown ? <Countdown total={p.total_frames} fps={p.fps} /> : null}
+      {(p as { frame?: string }).frame === "rec" ? <RecFrame fps={p.fps} /> : null}
       {p.captions ? <Captions scenes={p.scenes} mode={p.captionsStyle} pos={p.captionsPosition} /> : null}
       {p.header ? <Header text={p.header.text} label={p.header.label} /> : p.hookHeader ? <HookHeader text={p.hookHeader.text} hi={p.hookHeader.hi} /> : null}
       {p.watermark ? <div style={{ position: "absolute", top: 120, width: "100%", textAlign: "center", fontFamily: "Montserrat", fontWeight: 900, fontSize: 30, letterSpacing: 6, color: "rgba(255,255,255,.55)" }}>{p.watermark}</div> : null}

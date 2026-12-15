@@ -86,6 +86,9 @@
       "topic": "us_satire",
       "format": "spiral"
     },
-    "caricatures_approved": true
+    "caricatures_approved": true,
+    "test_focus_exp": {
+      "topic": "us_satire"
+    }
   }
 }

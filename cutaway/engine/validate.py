@@ -334,7 +334,7 @@ def _published_ids(root: Path) -> set[str]:
         return set()
 
 
-CAM_MOVES = ("orbit", "vertigo", "crane", "dutch", "whip", "crash", "push", "spin", "track")   # = Toon3D.CAM_MOVES (test)
+CAM_MOVES = ("orbit", "vertigo", "crane", "dutch", "whip", "crash", "push", "spin", "track", "face")   # = Toon3D.CAM_MOVES (test)
 
 
 def _cam_rules(ep: dict, errs: list[str]) -> None:
@@ -913,8 +913,10 @@ def _humor_rules(ep: dict, errs: list[str]) -> None:
         for i, sc in enumerate(ep["scenes"][1:], 1):
             if sc.get("visual", {}).get("transition", "cut") != "cut":
                 errs.append(f"scenes[{i}]: humor con cortes secos entre escenas (transition: cut)")
-        if ep.get("captions_style") != "karaoke":
-            errs.append("humor: captions_style karaoke (subtítulos de 2–3 palabras con la que suena en amarillo)")
+        if ep.get("captions_style") != (ep["exp"].get("captions") or "karaoke"):
+            errs.append(f"humor: captions_style {ep['exp'].get('captions') or 'karaoke'} (lo marca exp.captions)")
+        if ep.get("frame") not in (None, "rec"):
+            errs.append("frame: solo \"rec\" (marco de grabadora)")
         return
     first = re.split(r"(?<=[.!?])\s+", ep["scenes"][0]["narration"].strip())[0].lower()
     if not re.search(r"\byou('re|'ve|'d|'ll)?\b|\byour\b", first):

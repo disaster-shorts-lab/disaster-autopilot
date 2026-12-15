@@ -86,6 +86,10 @@ Cambios grandes de aspecto (rediseñar personajes, estilo nuevo, personajes nuev
 - **Espiral de giros** (`format: spiral`, fijado en `humor.focus_exp`; referencia @elrizoloco «¿Y si te pierdes en Fabrik?», 14-12-2026):
   situación cotidiana → 4–5 giros absurdos → remate con sitio real. Caricaturas 3D `extras` (aspecto aprobado por Luis el 14-12-2026,
   `humor.caricatures_approved`), gags `maze`/`xray`/`sfx_words`, música `club`/`stadium`. Detalle en EPISODE_FORMAT («Espiral de giros…»).
+- **Solo en PRUEBAS** (Luis, 15-12-2026: «esto es para los vídeos de prueba; todas estas cosas hay que ir probándolas»; referencia de
+  300.000 likes «vas a la tienda a por agua»): opciones `test_only` del banco (formato `pov_paranoia`, `camera: closeup` con `cam: face`,
+  `frame: rec`, `hud: game` con gráficos mission/scan/boss, `captions: word`). Las pruebas usan `experiments.plan(..., lane="test")` y su
+  foco `humor.test_focus_exp` (solo el tema): exploran formatos (también `spiral`); los vídeos de YouTube siguen con `focus_exp`.
 - Escenarios 3D de dibujos (`toon_*`, `Toon3D.tsx`) y Earl 3D de dibujos (`buildEarl3D`) al 33 % del alto; acabado «clay»; objetos hechos de
   piezas a escala real.
 - Cámara dinámica por beat (`cam`): whip, orbit, spin, track, crane, dutch, vertigo; `crash`/`push` solo con `insert` (nunca a Earl).

@@ -400,7 +400,10 @@
     "rocket",
     "maze",
     "xray",
-    "sfx_words"
+    "sfx_words",
+    "mission",
+    "scan",
+    "boss"
   ],
   "info_backgrounds": [
     "navy",

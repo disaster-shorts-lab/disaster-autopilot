@@ -173,7 +173,7 @@ def _taken(title: str, words: list[set[str]]) -> bool:
 
 def _focus() -> dict:
     from . import experiments
-    return experiments.focus()
+    return experiments.focus("test")
 
 
 def pick_idea(ch: dict | None = None) -> dict | None:
@@ -453,7 +453,7 @@ def fix_prompt(slot: datetime, plan: dict, fx: dict, errors: list[str] | None = 
 
 def write(slot: datetime) -> Path:
     from . import experiments
-    plan = experiments.plan("explore", seed=slot.isoformat())
+    plan = experiments.plan("explore", seed=slot.isoformat(), lane="test")
     B = experiments.bank()
     if "fact" in plan["exp"] and "none" in B.get("fact", {}).get("options", {}):
         plan["exp"]["fact"] = "none"   # sin Claude nadie comprueba la fuente: las pruebas no afirman datos reales

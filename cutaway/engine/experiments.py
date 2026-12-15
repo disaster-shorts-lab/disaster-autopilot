@@ -26,11 +26,14 @@ EXPLORE_EVERY = 3                                         # 1 de cada 3 vídeos 
 MIN_AGE_H = 24                                            # cifras con al menos 24 h de vida
 
 
-def focus() -> dict:
+def focus(lane: str = "main") -> dict:
     """Opciones fijadas por el canal (channel.json → humor.focus_exp, p. ej. {"topic": "us_satire"}): el plan las usa SIEMPRE
     mientras estén ahí (Luis, 14-12-2026: «que los siguientes vídeos sean de este estilo»). Se quitan del channel.json para volver a explorar."""
     try:
-        f = (json.loads((ROOT / "channel.json").read_text(encoding="utf-8")).get("humor") or {}).get("focus_exp") or {}
+        h = json.loads((ROOT / "channel.json").read_text(encoding="utf-8")).get("humor") or {}
+        # las PRUEBAS (Luis, 15-12-2026: «esto es para los vídeos de prueba; todas estas cosas hay que ir probándolas») tienen su propio
+        # foco (humor.test_focus_exp, por defecto solo el tema) para que exploren formatos, cámaras, marcos y subtítulos
+        f = (h.get("test_focus_exp") if lane == "test" and "test_focus_exp" in h else h.get("focus_exp")) or {}
     except (OSError, ValueError):
         return {}
     return f if isinstance(f, dict) else {}
@@ -116,6 +119,29 @@ def word_range(ep: dict) -> tuple[int, int] | None:
     return tuple(o["words"]) if "words" in o else None
 
 
+def _look_errors(ep: dict, x: dict) -> list[str]:
+    """Cámara, marco, rótulos y subtítulos (piezas del 15-12-2026)."""
+    errs: list[str] = []
+    beats = [b for s in ep.get("scenes") or [] for b in (s.get("visual") or {}).get("beats") or []]
+    if "camera" in x:
+        nf = sum(1 for b in beats if b.get("cam") == "face")
+        if x["camera"] == "closeup" and not (nf >= 2 and nf * 3 <= max(3, len(beats))):
+            errs.append(f"exp.camera closeup: cam «face» en 2 o más beats y como mucho 1 de cada 3 (hay {nf} de {len(beats)})")
+        if x["camera"] == "normal" and nf:
+            errs.append("exp.camera normal: sin cam «face» (eso es camera closeup)")
+    if "frame" in x and (ep.get("frame") == "rec") != (x["frame"] == "rec"):
+        errs.append("exp.frame rec: \"frame\": \"rec\"" if x["frame"] == "rec" else "exp.frame none: sin \"frame\"")
+    if "hud" in x:
+        gs = [g for b in beats for g in (b.get("graphic") if isinstance(b.get("graphic"), list) else [b.get("graphic")]) if isinstance(g, dict) and g.get("type") in ("mission", "scan", "boss")]
+        if x["hud"] == "game" and len(gs) < 2:
+            errs.append("exp.hud game: graphic mission/scan/boss en 2 o más beats")
+        if x["hud"] == "none" and gs:
+            errs.append("exp.hud none: sin graphic mission/scan/boss")
+    if "captions" in x and ep.get("captions_style") != x["captions"]:
+        errs.append(f"exp.captions {x['captions']}: captions_style «{x['captions']}»")
+    return errs
+
+
 def check(ep: dict) -> list[str]:
     """Que la combinación exista y que el guion haga de verdad lo que dice cada opción."""
     errs: list[str] = []
@@ -149,6 +175,7 @@ def check(ep: dict) -> list[str]:
     f_low = first.lower()
     nar_all = " ".join(s.get("narration", "") for s in sc)
     n = len(_words(nar_all))
+    errs += _look_errors(ep, x)
     # entrada
     op = x["opening"]
     if op == "climax_first" and (ep.get("hook") or {}).get("type") != "ending_first":
@@ -310,7 +337,7 @@ def option_stats(eps: list[dict] | None = None) -> dict[str, dict[str, dict]]:
     return st
 
 
-def plan(mode: str | None = None, seed: str | None = None) -> dict:
+def plan(mode: str | None = None, seed: str | None = None, lane: str = "main") -> dict:
     eps = _episodes()
     B = bank()
     st = option_stats(eps)
@@ -318,7 +345,7 @@ def plan(mode: str | None = None, seed: str | None = None) -> dict:
     if mode is None:
         mode = "explore" if len(eps) % EXPLORE_EVERY == EXPLORE_EVERY - 1 or not any(st[d][o]["score"] is not None for d in st for o in st[d]) else "exploit"
     last = eps[-1]["exp"] if eps else {}
-    ready = {d: [o for o, v in spec["options"].items() if v.get("ready") is not False and not v.get("retired")] for d, spec in B.items()}   # retired: descartada por el análisis diario
+    ready = {d: [o for o, v in spec["options"].items() if v.get("ready") is not False and not v.get("retired") and (lane == "test" or not v.get("test_only"))] for d, spec in B.items()}   # test_only: solo en los vídeos de prueba   # retired: descartada por el análisis diario
     if "cast" in ready and not has_secondary():   # canal sin personaje secundario (aún): esa opción no se le pide
         ready["cast"] = [o for o in ready["cast"] if o != "secondary"] or ready["cast"]
 
@@ -343,7 +370,7 @@ def plan(mode: str | None = None, seed: str | None = None) -> dict:
     else:
         for d in B:
             pick[d], why[d] = least(d, last.get(d)), "la menos probada"
-    for d, o in focus().items():   # formato fijado por el canal: manda sobre explorar/explotar
+    for d, o in focus(lane).items():   # formato fijado por el canal: manda sobre explorar/explotar
         if d in ready and o in ready[d]:
             pick[d], why[d] = o, "fijada por el canal (humor.focus_exp)"
     return {"mode": mode, "exp": pick, "why": why, "how": {d: B[d]["options"][o]["how"] for d, o in pick.items()}}

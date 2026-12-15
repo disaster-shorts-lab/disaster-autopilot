@@ -380,6 +380,16 @@ sitio real cercano. Piezas para contarlo (todas en beats de escenarios `toon_*`)
 - `"graphic": {"type": "sfx_words", "words": ["UNTZ", "UNTZ", "UNTZ"]}`: onomatopeyas de colores que se amontonan (cánticos, ruido).
 - Música: `club` (discoteca, festival, Vegas) o `stadium` (deporte, estadio, 4 de julio), además de las de siempre.
 
+**POV paranoia, primeros planos, marco REC, rótulos de videojuego y subtítulos de una palabra (Luis, 15-12-2026: «esto es para los
+vídeos de prueba; todas estas cosas hay que ir probándolas»; referencia de 300.000 likes «vas a la tienda a por agua»).** Solo salen en
+las pruebas (opciones `test_only` del banco):
+- `"cam": "face"`: primer plano de la cara de Earl con gran angular (beats de reacción; 2+ beats y como mucho 1 de cada 3).
+- `"frame": "rec"` en el episodio: punto REC, esquinas y contador todo el vídeo.
+- `"graphic": {"type": "mission", "text": "MISSION: WATER"}` (se escribe letra a letra) · `{"type": "scan", "text": "SUSPECT", "x": 0.3,
+  "y": 0.5, "w": 300, "h": 500, "color": "red"}` (recuadro sobre alguien; verde = «SCANNING…») · `{"type": "boss", "name": "FINAL BOSS",
+  "sub": "CASHIER", "hp": 1, "drain": 0.6}` (cartel con barra de vida que baja).
+- `"captions_style": "word"`: una palabra cada vez, grande.
+
 ### Personaje secundario (pieza «cast: secondary», 14-12-2026)
 - Cada canal declara el suyo en `channel.json → humor.secondary` (`character`, `voice`, `style`). What If Earl: **Gary**, el vecino perfecto
   que denuncia a Earl (polo salmón por dentro, caquis, gafas, raya al lado, carpeta de denuncias; voz **Iapetus**). Diseño aprobado por Luis.
