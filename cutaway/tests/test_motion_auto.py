@@ -96,3 +96,22 @@ def test_take_uses_final_mix_and_preserves_input(tmp_path, monkeypatch):
         with pytest.raises(SystemExit):
             mb.main(args + extra)
     assert len(calls) == 2
+    calls.clear()
+    assert mb.main(args[:-2] + ["--perfiles"]) == 0
+    assert calls == [[], ["clay_depth"], ["clay_depth", "hook_30"], ["clay_depth", "hook_freeze"]]
+    assert out.read_text().count("data:video/mp4;base64,") == 4
+    with pytest.raises(SystemExit):
+        mb.main(args + ["--perfiles"])
+
+
+def test_opening_profiles_compare_one_change_at_a_time():
+    p = {"upgrades":["hook_freeze","rim_light","smooth_30","clay_depth","hook_30"], "scenes":[1,2]}
+    variants = mb.opening_profiles(p)
+    assert [v["upgrades"] for v in variants] == [
+        ["rim_light"], ["rim_light","clay_depth"],
+        ["rim_light","clay_depth","hook_30"], ["rim_light","clay_depth","hook_freeze"]]
+    assert all(v["scenes"] == p["scenes"] for v in variants)
+    assert len(p["upgrades"]) == 5
+    html = mb.viewer("clay_depth", b"a", b"b", b"c", b"d")
+    assert html.count('button data-index=') == html.count("data:video/mp4;base64,") == 4
+    assert "B con C y D" in html

@@ -78,11 +78,31 @@ def check_inputs(props: dict, audio: Path, last: int, upgrade: str) -> None:
         raise ValueError("elige una sola opción de movimiento en cada comparación")
 
 
-def viewer(label: str, a: bytes, b: bytes) -> str:
+def opening_profiles(props: dict) -> list[dict]:
+    """La iluminación solo cambia de A a B. C y D son alternativas independientes a B."""
+    controlled = {"smooth_30", "hook_30", "hook_freeze", "clay_depth"}
+    shared = [u for u in props.get("upgrades") or [] if u not in controlled]
+    return [{**props, "upgrades": shared + changes} for changes in (
+        [], ["clay_depth"], ["clay_depth", "hook_30"], ["clay_depth", "hook_freeze"]
+    )]
+
+
+def viewer(label: str, a: bytes, b: bytes, *options: bytes) -> str:
     """Un único reproductor impide que se solapen las voces. El HTML viaja sin el guion."""
+    labels = ["Base", label]
+    help_text = "Compara el primer gesto, el fondo y la lectura del titular."
+    if options:
+        if len(options) != 2:
+            raise ValueError("el visor admite dos o cuatro aperturas")
+        labels = ["Base", "Luz y materiales", "Luz y 30 FPS iniciales", "Luz y pausa de 0,4 s"]
+        help_text = "Compara A con B para valorar la luz. Después compara B con C y D para valorar el gesto y el movimiento."
+    buttons = "\n".join(
+        f'<button data-index="{i}" aria-pressed="{str(i == 0).lower()}">{letter} · {html.escape(name)}</button>'
+        for i, (letter, name) in enumerate(zip("ABCD", labels))
+    )
     return """<!doctype html><html lang="es"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dos aperturas con la misma voz</title>
+<title>Aperturas con la misma voz</title>
 <style>
 *{box-sizing:border-box}body{margin:0 auto;width:min(94%,820px);color:#fff;background:#11182a;font:16px/1.5 system-ui}
 main{min-height:100vh;display:flex;align-items:center;gap:4vw}video{width:min(44vw,42vh);border-radius:16px;aspect-ratio:9/16;background:#050812}
@@ -92,14 +112,13 @@ button[aria-pressed=true]{color:#11182a;background:#c5f78e}
 @media(max-width:640px){main{flex-direction:column;padding:14px 0;gap:8px}video{width:min(88vw,30vh)}}
 </style><main><video controls playsinline preload="auto" aria-label="Fragmento con voz"></video>
 <section><strong>COMPARACIÓN LOCAL</strong><h1>Un cambio, la misma voz</h1>
-<p>Compara el primer gesto, el fondo y la lectura del titular. Pausa y activa «Mismo instante» para alternar sin perder el encuadre.</p>
-<button data-index="0" aria-pressed="true">A · Base</button>
-<button data-index="1" aria-pressed="false">B · """ + html.escape(label) + """</button>
+<p>""" + help_text + """ Pausa y activa «Mismo instante» para alternar sin perder el encuadre.</p>
+""" + buttons + """
 <br><button id="lock" aria-pressed="false">Mismo instante</button>
 <button id="slow" aria-pressed="false">Velocidad ½</button>
 <p role="status"></p></section></main>
 <script>
-const files=""" + json.dumps(["data:video/mp4;base64," + base64.b64encode(x).decode("ascii") for x in (a,b)]) + """;
+const files=""" + json.dumps(["data:video/mp4;base64," + base64.b64encode(x).decode("ascii") for x in (a,b,*options)]) + """;
 const player=document.querySelector('video'), modes=document.querySelectorAll('[data-index]'), speed=document.querySelector('#slow');
 const lock=document.querySelector('#lock');
 let rate=1, locked=false;
@@ -126,7 +145,9 @@ def main(argv=None) -> int:
     ap.add_argument("--last", type=int, help="último fotograma incluido, de 29 a 119")
     ap.add_argument("--take", type=Path, help="carpeta de montaje con props.json y final.mp4 para corte automático")
     ap.add_argument("--out", type=Path, required=True)
-    ap.add_argument("--upgrade", choices=[u for u in SPEC["upgrades"] if u != "cam_sfx"], default="clay_depth")
+    modes = ap.add_mutually_exclusive_group()
+    modes.add_argument("--perfiles", action="store_true", help="cuatro fragmentos locales para comparar luz, fluidez y pausa")
+    modes.add_argument("--upgrade", choices=[u for u in SPEC["upgrades"] if u != "cam_sfx"], default="clay_depth")
     args = ap.parse_args(argv)
     if args.take is not None:
         if args.props or args.audio or args.last is not None:
@@ -147,7 +168,8 @@ def main(argv=None) -> int:
     clips = []
     with TemporaryDirectory() as tmp:
         spec = Path(tmp) / "props.json"
-        for i, variant in enumerate(lookbook.variants(props, args.upgrade)):
+        variants = opening_profiles(props) if args.perfiles else lookbook.variants(props, args.upgrade)
+        for i, variant in enumerate(variants):
             spec.write_text(json.dumps(variant), encoding="utf-8")
             output = Path(tmp) / f"{i}.mp4"
             code = clip.main([str(spec), str(args.audio.resolve()), str(output), "--frames", f"0-{args.last}"])
@@ -161,7 +183,7 @@ def main(argv=None) -> int:
             clips.append(output.read_bytes())
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(viewer(args.upgrade, *clips), encoding="utf-8")
-    print(f"Dos aperturas de {args.last + 1} fotogramas en {args.out}")
+    print(f"{len(clips)} aperturas de {args.last + 1} fotogramas en {args.out}")
     return 0
 
 
