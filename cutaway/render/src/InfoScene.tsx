@@ -22,7 +22,8 @@ const person3d = (gr: Record<string, unknown>[], bt: number) => {
 const person3d2 = (gr: Record<string, unknown>[], bt: number) => person3d(gr.filter((x) => x.who === "secondary").map((x) => ({ ...x, who: "earl", look: "3d" })), bt);
 const personSize = (gr: Record<string, unknown>[]) => (gr.find((g) => g.type === "mascot")?.size as number | undefined) ?? EARL_SIZE;
 import { COMEDY_SETS } from "./ComedySets";
-import { Toon3D } from "./Toon3D";
+import { has } from "./upgrades";
+import { personOnSet, Toon3D } from "./Toon3D";
 
 /* ============================================================================================
  * Estilo «infografía» (Mayday Atlas, 25-11-2026): gráficos planos + titular cinético que
@@ -212,7 +213,7 @@ const Line: React.FC<{ s: string; size: number; color: string; q: number; i: num
   return <div style={{ ...FONT, fontSize: fs, lineHeight: 1.04, color, textShadow: light ? "0 3px 0 rgba(0,0,0,.08)" : SHADOW, opacity: k, transform: `translateY(${(1 - k) * 46}px) scale(${0.9 + 0.1 * k})` }}>{s}</div>;
 };
 
-const Headline: React.FC<{ b: InfoBeat; tag?: string; bt: number; out: number; light?: boolean }> = ({ b, tag, bt, out, light }) => {
+const Headline: React.FC<{ b: InfoBeat; tag?: string; bt: number; out: number; light?: boolean; cover?: boolean }> = ({ b, tag, bt, out, light, cover }) => {
   const W0 = light ? "#1b1f25" : "#fff"; const Y0 = light ? "#d99a00" : TONES.yellow;
   const tn = (t: string | undefined, d: "w" | "y") => (t === "white" && light ? W0 : t === "yellow" && light ? Y0 : t ? tone(t) : d === "w" ? W0 : Y0);
   const q = clamp(bt / 0.5);
@@ -227,10 +228,10 @@ const Headline: React.FC<{ b: InfoBeat; tag?: string; bt: number; out: number; l
       <div style={{ ...FONT, fontWeight: 800, fontSize: 30, color: "#111", background: "#ffcf3a", borderRadius: 40, padding: "8px 30px", letterSpacing: 2,
         transform: `scale(${0.85 + 0.15 * pill})`, boxShadow: "0 4px 16px rgba(0,0,0,.35)" }}>{tag.toUpperCase()}</div>
     </div> : null}
-    <div style={{ position: "absolute", top: 350, left: 40, right: 40, textAlign: "center", transform: `translateY(${4 * Math.sin(bt * 1.6)}px) scale(${1 + 0.012 * Math.sin(bt * 2.1)})` }}>
+    <div style={{ position: "absolute", top: cover && !tag ? 303 : 350, left: 40, right: 40, textAlign: "center", transform: `translateY(${4 * Math.sin(bt * 1.6)}px) scale(${1 + 0.012 * Math.sin(bt * 2.1)})` }}>
       {pre.map((s) => <Line key={`p${s}`} s={s} size={58} color={W0} q={q} i={i++} light={light} />)}
-      {head.map((s) => <Line key={`h${s}`} s={s} size={pre.length ? 104 : 118} color={tn(b.tone, "w")} q={q} i={i++} light={light} />)}
-      {hi.map((s) => <Line key={`x${s}`} s={s} size={112} color={tn(b.hi_tone, "y")} q={q} i={i++} light={light} />)}
+      {head.map((s) => <Line key={`h${s}`} s={s} size={pre.length ? 104 : cover ? 139 : 118} color={tn(b.tone, "w")} q={q} i={i++} light={light} />)}
+      {hi.map((s) => <Line key={`x${s}`} s={s} size={cover ? 132 : 112} color={tn(b.hi_tone, "y")} q={q} i={i++} light={light} />)}
     </div>
     {sub.length || b.note ? <div style={{ position: "absolute", top: 1418, left: 60, right: 60, textAlign: "center" }}>
       {sub.map((s, j) => <Line key={`s${s}`} s={s} size={56} color={W0} q={clamp((bt - 0.25) / 0.5)} i={j} light={light} />)}
@@ -919,6 +920,15 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
   })}</GroundCtx.Provider>;
   // En escenario 3D la cámara la lleva el 3D: el personaje no se desliza ni crece por su cuenta (se quedaría flotando sobre el suelo).
   const in3d = cur.bg.startsWith("toon_");
+  // Congelar solo el mundo. La voz, el karaoke y el reloj nunca se detienen.
+  const freeze = open0 && in3d && has("hook_freeze");
+  const cover = freeze && t < 0.4;
+  const recover = clamp((t - 0.4) / Math.max(0.01, Math.min(1, nextAt) - 0.4));
+  const worldT = freeze ? 2 / 15 + Math.max(0, t - 0.4) + (0.4 - 2 / 15) * recover : t;
+  const hero = person3d(cur.gr, worldT - cur.gAt);
+  const anchor = cover && hero && camMove !== "face"
+    ? personOnSet(cur.bg, worldT, cur.b.extras?.length ? 0.5 : hero.fx, personSize(cur.gr)) : null;
+  const side = anchor && anchor.x > SW / 2 ? -1 : 1;
   return <div style={{ position: "absolute", inset: 0, transform: `translate(${shake}px,${shake * 0.4}px)` }}>
     <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}>
       {prv && prv.bg !== cur.bg && xfade < 1 ? <Background bg={prv.bg} ground={prv.ground} t={t} uid={`${uid}-b0`} /> : null}
@@ -926,15 +936,21 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
     </svg>
     {/* escenarios 3D de dibujos: lienzo transparente entre el cielo (SVG de detrás) y los personajes (SVG de delante) */}
     {prv && prv.bg !== cur.bg && xfade < 1 && prv.bg.startsWith("toon_") && !camMove ? <Toon3D name={prv.bg} t={t} shot={k - 1} size={personSize(prv.gr)} person={person3d(prv.gr, t - prv.gAt)} person2={person3d2(prv.gr, t - prv.gAt)} /> : null}
-    {cur.bg.startsWith("toon_") ? <Toon3D name={cur.bg} t={t} shot={k} insert={(cur.b as { insert?: string }).insert} extras={(cur.b as { extras?: string[] }).extras} move={camMove} bt={bt} bd={nextAt - cur.at} size={personSize(cur.gr)} person={person3d(cur.gr, t - cur.gAt)} person2={person3d2(cur.gr, t - cur.gAt)} opacity={prv && prv.bg !== cur.bg && !camMove ? xfade : 1} /> : null}
+    {cur.bg.startsWith("toon_") ? <Toon3D name={cur.bg} t={worldT} shot={k} insert={(cur.b as { insert?: string }).insert} extras={(cur.b as { extras?: string[] }).extras} move={camMove} bt={worldT - cur.at} bd={nextAt - cur.at} size={personSize(cur.gr)} person={hero} person2={person3d2(cur.gr, worldT - cur.gAt)} opacity={prv && prv.bg !== cur.bg && !camMove ? xfade : 1} /> : null}
     <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}>
       <g transform={in3d ? undefined : `${sway} translate(${SW / 2},${SH / 2}) scale(${push * punch}) translate(${-SW / 2},${-SH / 2})`}>
         {prv && cur.changed && xfade < 1 ? <g transform={in3d ? undefined : `translate(${SW / 2},1000) scale(${1 + 0.12 * xfade}) translate(${-SW / 2},-1000)`}>{draw(prv, 1 - xfade, "o")}</g> : null}
         <g transform={cur.changed && xfade < 1 && !in3d ? `translate(${SW / 2},1000) scale(${0.86 + 0.14 * EASE.out(xfade)}) translate(${-SW / 2},-1000)` : undefined}>{draw(cur, cur.changed ? xfade : 1, "c")}</g>
       </g>
     </svg>
-    {prv && bt < 0.16 ? <Headline b={prv.b} tag={prv.tag} bt={9} out={1 - bt / 0.16} light={LIGHT.has(prv.bg)} /> : null}
-    <Headline b={cur.b} tag={cur.tag} bt={open0 ? bt + 1 : Math.max(0, bt - 0.12)} out={clamp((nextAt - t) / 0.12 + 0.0001)} light={LIGHT.has(cur.bg)} />
+    {anchor ? <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}>
+      <g transform={`translate(${anchor.x + side * (0.32 * anchor.h + 12 * Math.sin(t * 18))},${anchor.y - anchor.h * 0.73}) scale(${side},1)`}>
+        <path d="M 0 0 L 50 -100 L 67 -68 Q 155 -132 225 -74 Q 147 -86 95 -29 L 121 -2 Z"
+          fill="#ff312d" stroke="#fff" strokeWidth={11} strokeLinejoin="round" />
+      </g>
+    </svg> : null}
+    {prv && !in3d && bt < 0.16 ? <Headline b={prv.b} tag={prv.tag} bt={9} out={1 - bt / 0.16} light={LIGHT.has(prv.bg)} /> : null}
+    <Headline cover={cover} b={cur.b} tag={cur.tag} bt={open0 ? bt + 1 : in3d ? bt + 0.16 : Math.max(0, bt - 0.12)} out={clamp((nextAt - t) / 0.12 + 0.0001)} light={LIGHT.has(cur.bg)} />
     {cur.b.pop ? <Pop s={cur.b.pop} bt={bt} /> : null}
     {cur.b.flash && !open0 && bt < 0.25 ? <div style={{ position: "absolute", inset: 0, background: "#fff", opacity: 0.55 * (1 - bt / 0.25) }} /> : null}
   </div>;

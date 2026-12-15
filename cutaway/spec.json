@@ -961,5 +961,5 @@
     "train",
     "person"
   ],
-  "upgrades": ["cam_sfx"]
+  "upgrades": ["cam_sfx", "hook_freeze"]
 }
