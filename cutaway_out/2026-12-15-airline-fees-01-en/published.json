@@ -1,6 +1,6 @@
 {
   "episode_id": "2026-12-15-airline-fees-01-en",
-  "mode": "later",
+  "mode": "now",
   "posts": {
     "instagram": {
       "ok": true,
@@ -16,11 +16,39 @@
     },
     "youtube": {
       "ok": true,
-      "via": "buffer",
-      "post_id": "6b216646666984ea225dcc2a",
-      "cover_s": 2.5
+      "via": "direct",
+      "post_id": "yS7zTOKBUuM",
+      "url": "https://youtube.com/shorts/yS7zTOKBUuM",
+      "privacy": "public"
     }
   },
-  "due_at": "2026-12-15T17:58:37.000Z",
-  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1797350978/mayday/episodes/2026-12-15-airline-fees-01-en/17d69cbf2b28c4e77f06.mp4"
+  "due_at": null,
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1797350978/mayday/episodes/2026-12-15-airline-fees-01-en/17d69cbf2b28c4e77f06.mp4",
+  "history": [
+    {
+      "mode": "later",
+      "due_at": "2026-12-15T17:58:37.000Z",
+      "posts": {
+        "instagram": {
+          "ok": true,
+          "via": "buffer",
+          "post_id": "6b2166442b8294be757cb173",
+          "cover_s": 2.5
+        },
+        "tiktok": {
+          "ok": true,
+          "via": "buffer",
+          "post_id": "6b216645060ce71071705d75",
+          "cover_s": 2.5
+        },
+        "youtube": {
+          "ok": true,
+          "via": "direct",
+          "post_id": "yS7zTOKBUuM",
+          "url": "https://youtube.com/shorts/yS7zTOKBUuM",
+          "privacy": "public"
+        }
+      }
+    }
+  ]
 }
