@@ -1,0 +1,311 @@
+{
+ "episode_id": "2026-12-15-times-square-war-01-en",
+ "lane": "test",
+ "test_slot": "2026-12-15T15:00:00+01:00",
+ "title": "Can You Survive Times Square on New Year's Eve?",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "stadium",
+ "format": "humor",
+ "upgrades": [
+  "cartoon_face"
+ ],
+ "captions_style": "karaoke",
+ "loop": false,
+ "experiment": "List promise opening, spiral format, callback ending, cartoon face upgrade, stadium music",
+ "exp": {
+  "opening": "list_promise",
+  "format": "spiral",
+  "ending": "callback",
+  "fact": "none",
+  "length": "long",
+  "pov": "first",
+  "joke": "petty_war",
+  "pace": "beat_pause",
+  "music": "stadium",
+  "topic": "us_satire",
+  "title": "question",
+  "cast": "crowd",
+  "upgrade": "cartoon_face",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke"
+ },
+ "variety_exception": "Luis 14-12-2026: prueba de espiral con caricaturas y caricatura cartoon_face",
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "3 ways I fought a Times Square barricade on New Year's Eve.",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_timesquare",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "TIMES SQUARE",
+      "hi": "BARRICADE WAR",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "scared",
+       "x": 0.5
+      },
+      "bg": "toon_timesquare",
+      "cam": "orbit"
+     },
+     {
+      "head": "NEW YEAR",
+      "hi": "TRAPPED IN LINE",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "recoil",
+       "mood": "angry",
+       "x": 0.35
+      },
+      "bg": "toon_timesquare",
+      "cam": "track",
+      "on": "New"
+     }
+    ]
+   },
+   "framing": true
+  },
+  {
+   "id": "s2",
+   "narration": "First, at eight AM, a guard locked my metal pen. He refused to let me exit for a hot dog.",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_timesquare",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "8:00 AM",
+      "hi": "PEN LOCKED",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "angry",
+       "x": 0.5
+      },
+      "bg": "toon_timesquare",
+      "cam": "crane"
+     },
+     {
+      "head": "NO EXIT",
+      "hi": "FOR MY HOT DOG",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "plead",
+       "mood": "scared",
+       "x": 0.5
+      },
+      "bg": "toon_timesquare",
+      "cam": "dutch",
+      "on": "He",
+      "hi_tone": "red"
+     }
+    ]
+   },
+   "framing": true
+  },
+  {
+   "id": "s3",
+   "narration": "By six PM, two giant Florida tourists adopted me. They declared my left sneaker their sacred territory.",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_timesquare",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "6:00 PM",
+      "hi": "FLORIDA ADOPTION",
+      "extras": [
+       "florida",
+       "florida"
+      ],
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "recoil",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_timesquare",
+      "cam": "orbit"
+     },
+     {
+      "head": "MY SNEAKER",
+      "hi": "THEIR TERRITORY",
+      "extras": [
+       "florida",
+       "florida"
+      ],
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "facepalm",
+       "mood": "angry",
+       "x": 0.5
+      },
+      "bg": "toon_timesquare",
+      "cam": "track",
+      "on": "They",
+      "hi_tone": "red"
+     }
+    ]
+   },
+   "framing": true
+  },
+  {
+   "id": "s4",
+   "narration": "By ten, the subwoofers shook my organs so hard an X-ray moved my liver directly into my shoulder.",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_timesquare",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "10:00 PM",
+      "hi": "SUBWOOFER BLAST",
+      "graphic": {
+       "type": "sfx_words",
+       "words": [
+        "BASS",
+        "BASS",
+        "BOOM"
+       ]
+      },
+      "bg": "toon_timesquare",
+      "cam": "spin"
+     },
+     {
+      "head": "ORGAN SHIFT",
+      "hi": "LIVER TO SHOULDER",
+      "graphic": {
+       "type": "xray",
+       "organ": "LIVER",
+       "from": "belly",
+       "to": "shoulder"
+      },
+      "bg": "toon_timesquare",
+      "cam": "dutch",
+      "on": "an"
+     }
+    ]
+   },
+   "framing": true
+  },
+  {
+   "id": "s5",
+   "narration": "Third, at midnight, the crowd cheered so loud the maze trapped us inside until Tuesday.",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_timesquare",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "MIDNIGHT",
+      "hi": "AT 12 AM",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "recoil",
+       "mood": "scared",
+       "x": 0.5
+      },
+      "bg": "toon_timesquare",
+      "cam": "crane"
+     },
+     {
+      "head": "CHEERING",
+      "hi": "SO LOUD",
+      "graphic": {
+       "type": "sfx_words",
+       "words": [
+        "CHEER",
+        "COUNTDOWN"
+       ]
+      },
+      "bg": "toon_timesquare",
+      "cam": "orbit",
+      "on": "cheered"
+     },
+     {
+      "head": "LOST IN MAZE",
+      "hi": "UNTIL TUESDAY",
+      "graphic": {
+       "type": "maze",
+       "label": "TRAPPED SINCE",
+       "day": "TUESDAY",
+       "at": 0,
+       "seed": 7
+      },
+      "bg": "toon_timesquare",
+      "cam": "track",
+      "on": "trapped"
+     }
+    ]
+   },
+   "framing": true
+  },
+  {
+   "id": "s6",
+   "narration": "I finally escaped to Brooklyn four days later, but my hot dog was still inside that fence.",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_downtown",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "BROOKLYN",
+      "hi": "4 DAYS LATER",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "run",
+       "mood": "happy",
+       "x": 0.5
+      },
+      "bg": "toon_downtown",
+      "cam": "track"
+     },
+     {
+      "head": "HOT DOG",
+      "hi": "STILL INSIDE",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "facepalm",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_timesquare",
+      "cam": "crash",
+      "on": "but",
+      "hi_tone": "red",
+      "insert": "tip"
+     }
+    ]
+   },
+   "framing": true,
+   "pause_before": 0.5,
+   "reveal": true
+  }
+ ],
+ "written_by": "gemini/gemini-3.5-flash",
+ "prueba": true,
+ "idea": {
+  "key": "mayday-atlas-humor/foco-us_satire.json#1",
+  "title": "What if you got lost in Times Square on New Year's Eve?"
+ }
+}
