@@ -1,0 +1,11 @@
+{"ts": "2026-12-15T12:36:11", "event": "episode_valid", "episode": "2026-12-15-walmart-life-01-en", "scenes": 6, "words": 63}
+{"ts": "2026-12-15T12:36:11", "event": "voice_models_available", "models": ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]}
+{"ts": "2026-12-15T12:36:19", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-15T12:36:19", "event": "voice_pauses", "before_s": 21.08, "after_s": 19.86, "removed_s": 1.22, "longest_gap_s": 0.16}
+{"ts": "2026-12-15T12:36:19", "event": "voice_paced", "raw_s": 21.08, "tight_s": 19.86, "tempo": 1.0, "wps": 3.17}
+{"ts": "2026-12-15T12:36:25", "event": "subtitles_forced", "match": 0.984, "words": 63}
+{"ts": "2026-12-15T12:36:25", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-15T12:36:25", "event": "timeline", "method": "forced", "duration_s": 20.77, "cuts": [2.93, 6.07, 9.8, 13.27, 16.67]}
+{"ts": "2026-12-15T12:36:25", "event": "sfx_done", "cam_sfx": false}
+{"ts": "2026-12-15T12:43:28", "event": "render_done", "seconds": 422.6}
+{"ts": "2026-12-15T12:43:57", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 79.7, "local_moving_pct": 79.7, "dead_pct": 20.3, "longest_dead_s": 0.1, "moving_area_pct": 15.2, "composition_change_s": 1.73, "hard_cuts": 4}, "duration_s": 20.77, "lufs": -14.1, "size_mb": 7.5}

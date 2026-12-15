@@ -1,0 +1,69 @@
+{
+  "episode_id": "2026-12-15-walmart-life-01-en",
+  "title": "Earl Spent $5,000 at Walmart",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.984,
+  "duration_s": 20.77,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 2.93
+    },
+    {
+      "id": "s2",
+      "start_s": 2.93,
+      "seconds": 3.13
+    },
+    {
+      "id": "s3",
+      "start_s": 6.07,
+      "seconds": 3.73
+    },
+    {
+      "id": "s4",
+      "start_s": 9.8,
+      "seconds": 3.47
+    },
+    {
+      "id": "s5",
+      "start_s": 13.27,
+      "seconds": 3.4
+    },
+    {
+      "id": "s6",
+      "start_s": 16.67,
+      "seconds": 4.1
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 0.8,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 79.7,
+      "local_moving_pct": 79.7,
+      "dead_pct": 20.3,
+      "longest_dead_s": 0.1,
+      "moving_area_pct": 15.2,
+      "composition_change_s": 1.73,
+      "hard_cuts": 4
+    },
+    "duration_s": 20.77,
+    "lufs": -14.1,
+    "size_mb": 7.5
+  },
+  "audio_sync": {
+    "cuts": 5,
+    "on_beat_pct": 80.0,
+    "median_offset_ms": 50
+  }
+}
