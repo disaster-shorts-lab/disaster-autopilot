@@ -1,0 +1,28 @@
+{
+  "episode_id": "2026-12-15-free-meatball-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b21afe01392dd0f2a7fd1f8",
+      "cover_s": 1.85
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b21afe089adba12af69aa2f",
+      "cover_s": 1.85
+    },
+    "youtube": {
+      "ok": true,
+      "via": "direct",
+      "post_id": "EGwq9LaKSG4",
+      "url": "https://youtube.com/shorts/EGwq9LaKSG4",
+      "privacy": "private",
+      "buffer_error": "Buffer did not return a created draft post ID: You have already scheduled the maximum number of posts YouTube allows in a day (1). Please consider scheduling this post for another day."
+    }
+  },
+  "due_at": "2026-12-15T22:59:42.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1797369822/mayday/episodes/2026-12-15-free-meatball-01-en/b98f1009e84889df9402.mp4"
+}
