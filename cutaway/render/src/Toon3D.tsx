@@ -3,7 +3,7 @@
 // ComedySets (detrás) y Earl es SVG 2D (delante): este lienzo es transparente y va entre los dos.
 // Todo depende de `t` (determinista). Earl pisa en pantalla y ≈ 1500 px: la cámara está ajustada para que ahí caiga el césped (z ≈ 2).
 import React, { useContext, useLayoutEffect, useMemo, useRef } from "react";
-import { squash } from "./Acting";
+import { expression, squash } from "./Acting";
 import { has } from "./upgrades";
 import { installKitSets } from "./KitSets";
 import { initPhysics, usePhysics } from "./rapier3d";
@@ -2594,11 +2594,18 @@ function buildEarl3D(k: Kit) {
     const c = fx; c.clearRect(0, 0, 256, 256); c.lineWidth = 7; c.strokeStyle = "#1d1d22";
     const blink = Math.sin(t * 2.1) > 0.985;
     [[92, 100], [164, 100]].forEach(([x, y], i) => {
+      c.save();
+      if (has("cartoon_face") && !blink && (mood === "shock" || mood === "scared")) {
+        const pop = 1 + 0.14 * Math.max(0, Math.sin(t * 13));
+        c.translate(x, y); c.scale(pop, pop); c.translate(-x, -y);
+      }
       c.fillStyle = "#fff"; c.beginPath(); c.ellipse(x, y, mood === "shock" ? 30 : 25, blink ? 4 : mood === "shock" ? 34 : 28, 0, 0, Math.PI * 2); c.fill(); c.stroke();
       if (!blink) { c.fillStyle = "#1d1d22"; c.beginPath(); c.arc(x + 3, y + 4, 11, 0, Math.PI * 2); c.fill(); c.fillStyle = "#fff"; c.beginPath(); c.arc(x + 7, y - 1, 4, 0, Math.PI * 2); c.fill(); }
       const a = mood === "angry" ? 14 : mood === "scared" || mood === "shock" ? -12 : mood === "smug" ? -5 : 0, sg = i ? -1 : 1;
       c.strokeStyle = "#7a4a22"; c.lineWidth = 11; c.beginPath(); c.moveTo(x - 22, y - 34 - (a * sg) / 2); c.lineTo(x + 22, y - 34 + (a * sg) / 2); c.stroke(); c.strokeStyle = "#1d1d22"; c.lineWidth = 7;
+      c.restore();
     });
+    if (has("cartoon_face")) expression(c, mood, t);
     c.fillStyle = "#5a1a1a";
     if (open > 0.06) { c.beginPath(); c.ellipse(128, 186, 34 - 6 * open, 7 + 30 * open, 0, 0, Math.PI * 2); c.fill(); c.stroke(); c.fillStyle = "#e0606a"; c.beginPath(); c.ellipse(128, 196 + 14 * open, 16, 5 + 6 * open, 0, 0, Math.PI * 2); c.fill(); c.fillStyle = "#fff"; c.fillRect(108, 180 - 26 * open, 40, 9); c.fillStyle = "#5a1a1a"; c.fillRect(124, 180 - 26 * open, 10, 9); }
     else if (mood === "happy" || mood === "smug") { c.fillStyle = "#fff"; c.beginPath(); c.moveTo(92, 178); c.quadraticCurveTo(128, 222, 164, 178); c.closePath(); c.fill(); c.stroke(); c.fillStyle = "#1d1d22"; c.fillRect(122, 178, 12, 16); }
@@ -2690,12 +2697,19 @@ function buildRocco3D(k: Kit) {
     c.fillStyle = "#2b2d33"; c.beginPath(); c.moveTo(18, 92); c.quadraticCurveTo(128, 60, 238, 92); c.quadraticCurveTo(246, 140, 196, 146); c.quadraticCurveTo(128, 120, 60, 146); c.quadraticCurveTo(10, 140, 18, 92); c.fill();   // antifaz
     const blink = Math.sin(t * 2.3 + 1) > 0.985;
     [[88, 108], [168, 108]].forEach(([x, y], i) => {
+      c.save();
+      if (has("cartoon_face") && !blink && (mood === "shock" || mood === "scared")) {
+        const pop = 1 + 0.14 * Math.max(0, Math.sin(t * 13));
+        c.translate(x, y); c.scale(pop, pop); c.translate(-x, -y);
+      }
       c.fillStyle = "#fff"; c.lineWidth = 5; c.strokeStyle = "#111";
       c.beginPath(); c.ellipse(x, y, mood === "shock" ? 28 : 24, blink ? 4 : mood === "shock" ? 32 : 26, 0, 0, Math.PI * 2); c.fill(); c.stroke();
       if (!blink) { c.fillStyle = "#3a2a12"; c.beginPath(); c.arc(x + 2, y + 3, 12, 0, Math.PI * 2); c.fill(); c.fillStyle = "#111"; c.beginPath(); c.arc(x + 2, y + 3, 6, 0, Math.PI * 2); c.fill(); c.fillStyle = "#fff"; c.beginPath(); c.arc(x + 7, y - 3, 4, 0, Math.PI * 2); c.fill(); }
       const a = mood === "angry" ? 14 : mood === "scared" || mood === "shock" ? -12 : mood === "smug" ? -6 : 0, sg = i ? -1 : 1;
       c.strokeStyle = "#ece9e0"; c.lineWidth = 9; c.beginPath(); c.moveTo(x - 22, y - 38 - (a * sg) / 2); c.lineTo(x + 22, y - 38 + (a * sg) / 2); c.stroke();
+      c.restore();
     });
+    if (has("cartoon_face")) expression(c, mood, t);
     c.strokeStyle = "#111"; c.lineWidth = 6; c.fillStyle = "#4a1a1a";
     if (open > 0.06) { c.beginPath(); c.ellipse(128, 206, 26 - 4 * open, 6 + 22 * open, 0, 0, Math.PI * 2); c.fill(); c.stroke(); c.fillStyle = "#fff"; c.fillRect(118, 200 - 22 * open * 0.5, 9, 10); c.fillRect(129, 200 - 22 * open * 0.5, 9, 10); }   // dos paletas
     else if (mood === "happy" || mood === "smug") { c.beginPath(); c.moveTo(98, 200); c.quadraticCurveTo(128, 232, 158, 200); c.stroke(); c.fillStyle = "#fff"; c.fillRect(119, 206, 8, 10); c.fillRect(129, 206, 8, 10); }
@@ -2783,12 +2797,19 @@ function buildGary3D(k: Kit) {
     const c = fx; c.clearRect(0, 0, 256, 256); c.lineWidth = 6; c.strokeStyle = "#1d1d22";
     const blink = Math.sin(t * 1.7 + 1) > 0.985;
     [[94, 104], [162, 104]].forEach(([x, y], i) => {
+      c.save();
+      if (has("cartoon_face") && !blink && (mood === "shock" || mood === "scared")) {
+        const pop = 1 + 0.14 * Math.max(0, Math.sin(t * 13));
+        c.translate(x, y); c.scale(pop, pop); c.translate(-x, -y);
+      }
       c.fillStyle = "#fff"; c.beginPath(); c.ellipse(x, y, mood === "shock" ? 22 : 17, blink ? 3 : mood === "shock" ? 24 : mood === "smug" ? 12 : 18, 0, 0, Math.PI * 2); c.fill(); c.stroke();
       if (!blink) { c.fillStyle = "#1d1d22"; c.beginPath(); c.arc(x + 2, y + 2, 8, 0, Math.PI * 2); c.fill(); c.fillStyle = "#fff"; c.beginPath(); c.arc(x + 5, y - 2, 3, 0, Math.PI * 2); c.fill(); }
       c.lineWidth = 5; c.beginPath(); c.arc(x, y, 30, 0, Math.PI * 2); c.stroke(); c.lineWidth = 6;   // gafas redondas
       const a = mood === "angry" ? 16 : mood === "scared" || mood === "shock" ? -12 : mood === "smug" ? 10 : 4, sg = i ? -1 : 1;   // siempre un poco de desaprobación
       c.strokeStyle = "#8a7a4a"; c.lineWidth = 7; c.beginPath(); c.moveTo(x - 20, y - 40 - (a * sg) / 2); c.lineTo(x + 20, y - 40 + (a * sg) / 2); c.stroke(); c.strokeStyle = "#1d1d22"; c.lineWidth = 6;
+      c.restore();
     });
+    if (has("cartoon_face")) expression(c, mood, t);
     c.lineWidth = 5; c.beginPath(); c.moveTo(124, 104); c.lineTo(132, 104); c.stroke(); c.lineWidth = 6;   // puente de las gafas
     c.fillStyle = "#5a1a1a";
     if (open > 0.06) { c.beginPath(); c.ellipse(128, 190, 24 - 4 * open, 5 + 22 * open, 0, 0, Math.PI * 2); c.fill(); c.stroke(); c.fillStyle = "#fff"; c.fillRect(112, 186 - 20 * open, 32, 7); }

@@ -310,6 +310,10 @@
      "how": "Activa squash_stretch en upgrades para comprimir el torso y recuperar la altura al reaccionar con panic, cheer, recoil, shock o scared.",
      "boost": true
     },
+    "cartoon_face": {
+     "how": "Activa cartoon_face en upgrades. Con shock o scared saltan los ojos y cae una gota, angry marca la vena y happy o smug colorean las mejillas.",
+     "boost": true
+    },
     "none": {
      "how": "Sin mejora en prueba."
     }

@@ -2,7 +2,7 @@
  *  Cada mejora nueva se construye detrás de un nombre: solo se activa en los episodios que la piden en "upgrades" (y la pieza
  *  "upgrade" del banco de experimentos), así la audiencia decide si se queda. Uso en cualquier componente: `if (has("squash")) …`.
  *  Los nombres válidos están en spec.json → "upgrades" (un test exige que coincidan con UPGRADES). */
-export const UPGRADES: string[] = ["cam_sfx", "hook_freeze", "impact_frame", "squash_stretch"];
+export const UPGRADES: string[] = ["cam_sfx", "hook_freeze", "impact_frame", "squash_stretch", "cartoon_face"];
 let ACTIVE = new Set<string>();
 export const setUpgrades = (u?: string[] | null) => { ACTIVE = new Set(u ?? []); };
 export const has = (name: string) => ACTIVE.has(name);
