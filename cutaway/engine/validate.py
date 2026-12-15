@@ -905,12 +905,37 @@ def _toon_rules(ep: dict, errs: list[str]) -> None:
         errs.append(f"scenes[{i}]: objeto 2D «{t}» en un vídeo con escenarios 3D (tiene que estar en el escenario 3D)")
 
 
+def _opening_errors(ep: dict) -> list[str]:
+    """La cámara de detalle oculta al protagonista incluso si hay mascota en el JSON."""
+    if str(ep.get("episode_id", ""))[:10] < "2026-12-15" and "hook_freeze" not in (ep.get("upgrades") or []):
+        return []  # conservar la validación de los episodios históricos
+    v = (ep.get("scenes") or [{}])[0].get("visual") or {}
+    b = (v.get("beats") or [{}])[0]
+    errs = []
+    if v.get("kind") != "info" or not str(b.get("bg", v.get("bg"))).startswith("toon_"):
+        errs.append("arranque: la primera imagen debe ser una escena toon_*")
+    if b.get("insert") or ep.get("title_card"):
+        errs.append("arranque: muestra al protagonista antes del detalle, sin insert ni title_card")
+    if not any(str(b.get(f) or "").strip() for f in ("head", "hi")):
+        errs.append("arranque: falta un titular legible desde el fotograma 0 (head o hi)")
+    g = b.get("graphic")
+    hero = next((x for x in (g if isinstance(g, list) else [g]) if isinstance(x, dict)
+                 and x.get("type") == "mascot" and x.get("who") != "secondary"
+                 and (x.get("look") == "3d" or (x.get("who") in NARRATORS and x.get("look") != "2d"))), None)
+    if not hero:
+        errs.append("arranque: falta el protagonista (mascot con look 3d)")
+    elif hero.get("pose") not in {"panic", "run", "point", "cheer", "shrug", "facepalm", "wave", "recoil", "plead"}:
+        errs.append("arranque: empieza en plena acción (panic, run, point, cheer, shrug, facepalm, wave, recoil o plead)")
+    return errs
+
+
 def _humor_rules(ep: dict, errs: list[str]) -> None:
     """Humor de Earl (Luis, 11-12-2026, referencia @elrizoloco): de tú al espectador, corto, cortes secos, subtítulos karaoke."""
     if ep.get("format") != "humor":
         return
     from .story import story_errors
     errs.extend(story_errors(ep))
+    errs.extend(_opening_errors(ep))
     if _exp.active(ep):   # primera frase y duración: las decide exp (experiments.check)
         for i, sc in enumerate(ep["scenes"][1:], 1):
             if sc.get("visual", {}).get("transition", "cut") != "cut":

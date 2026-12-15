@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import copy
 
-from .validate import beat_word_indices, words
+from .validate import NARRATORS, beat_word_indices, words
 
 LEAD_S = 0.25        # silencio antes de la primera palabra
 TAIL_S = 0.9         # respiro tras la última palabra
@@ -70,6 +70,11 @@ def resolve_beats(scene: dict, ws: list[dict], start: int, fps: int) -> dict:
     idx = beat_word_indices(scene["narration"], v["beats"])
     last = 0.0
     for k, (b, j) in enumerate(zip(v["beats"], idx)):
+        graphics = b.get("graphic")
+        if str(b.get("bg", v.get("bg"))).startswith("toon_"):
+            for g in graphics if isinstance(graphics, list) else [graphics]:
+                if isinstance(g, dict) and g.get("type") == "mascot" and g.get("who") in NARRATORS:
+                    g.setdefault("look", "3d")
         if k == 0:
             b["at"] = 0.0
             continue
@@ -85,6 +90,11 @@ def resolve_plan(scene: dict, ws: list[dict], start: int, fps: int) -> list[dict
     plan = copy.deepcopy(scene["visual"]["plan"])
     idx = beat_word_indices(scene["narration"], plan)
     for k, (p, j) in enumerate(zip(plan, idx)):
+        graphics = b.get("graphic")
+        if str(b.get("bg", v.get("bg"))).startswith("toon_"):
+            for g in graphics if isinstance(graphics, list) else [graphics]:
+                if isinstance(g, dict) and g.get("type") == "mascot" and g.get("who") in NARRATORS:
+                    g.setdefault("look", "3d")
         if k == 0:
             p["at"] = 0.0
             continue

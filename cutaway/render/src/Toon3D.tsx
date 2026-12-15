@@ -2517,9 +2517,15 @@ export const TOON_SETS = Object.keys(SETS);
 // (ojos, cejas y boca que habla con la voz).
 export type Person3D = { fx: number; pose: string; mood: string; prop?: string; bt: number; size?: number; face?: number };
 const RIG: Record<string, [number, number, number, number, number, number]> = {   // brazo izq (hombro, codo), brazo der, inclinación cabeza, agacharse
+  recoil: [71, 48, 85, 40, -17, 0], plead: [33, 86, 33, 86, 12, 0], look: [8, 10, 31, 75, -16, 0],
   stand: [8, 10, 8, 10, 0, 0], talk: [20, 60, -10, 5, 0, 0], point: [10, 15, 160, 10, -6, 0], think: [25, 120, 10, 20, -10, 0], shrug: [60, 110, 60, 110, 8, 0],
   panic: [150, 30, 150, 30, 0, 6], cheer: [165, 10, 165, 10, -8, 0], facepalm: [10, 15, 120, 130, 14, 0], cross_arms: [60, 120, 60, 120, 0, 0], wave: [8, 10, 150, -40, 0, 0],
 };
+// En un corte ya vemos la intención del gesto. Frenada suave sin depender del fotograma anterior.
+function gesture(bt: number, t: number) {
+  const u = Math.min(1, Math.max(0, bt / 0.32));
+  return 1 - (t < 0.32 ? 0.3 : 1) * (1 - u) ** 2 * (1 + 2 * u);
+}
 function plaid() {
   const cv = document.createElement("canvas"); cv.width = cv.height = 128; const c = cv.getContext("2d")!;
   c.fillStyle = "#c8282e"; c.fillRect(0, 0, 128, 128); c.fillStyle = "#7a1418";
@@ -2603,9 +2609,9 @@ function buildEarl3D(k: Kit) {
     root.position.set(X, 0, Z);
     body.rotation.y = run || walk ? Math.PI / 2.4 : 0.15 * Math.sin(t * 0.7);   // de lado al andar (hacia la derecha); de frente, girando un poco
     const r = RIG[p.pose] ?? RIG.stand;
-    const kk = p.bt < 0.32 ? Math.min(1, p.bt / 0.32) : 1;
+    const kk = gesture(p.bt, t);
     if (run || walk) {
-      const cyc = run ? t * 11 : t * 6.5, a = run ? 0.8 : 0.45, s1 = Math.sin(cyc);
+      const cyc = run ? t * 11 + 0.9 : t * 6.5, a = run ? 0.8 : 0.45, s1 = Math.sin(cyc);
       L.hip.rotation.x = a * s1; R.hip.rotation.x = -a * s1; L.knee.rotation.x = -Math.max(0, -s1) * (run ? 1.2 : 0.5) * -1 * -1; R.knee.rotation.x = -Math.max(0, s1) * (run ? 1.2 : 0.5) * -1 * -1;
       L.knee.rotation.x = Math.max(0, -s1) * (run ? 1.3 : 0.6); R.knee.rotation.x = Math.max(0, s1) * (run ? 1.3 : 0.6);
       LA.sh.rotation.set(-a * s1, 0, 0); RA.sh.rotation.set(a * s1, 0, 0); LA.el.rotation.x = RA.el.rotation.x = -(run ? 1.4 : 0.3);
@@ -2700,9 +2706,9 @@ function buildRocco3D(k: Kit) {
     root.position.set(X, 0, Z);
     body.rotation.y = run || walk ? Math.PI / 2.4 : 0.15 * Math.sin(t * 0.7);
     const r = RIG[p.pose] ?? RIG.stand;
-    const kk = p.bt < 0.32 ? Math.min(1, p.bt / 0.32) : 1;
+    const kk = gesture(p.bt, t);
     if (run || walk) {
-      const cyc = run ? t * 11 : t * 6.5, a = run ? 0.8 : 0.45, s1 = Math.sin(cyc);
+      const cyc = run ? t * 11 + 0.9 : t * 6.5, a = run ? 0.8 : 0.45, s1 = Math.sin(cyc);
       L.hip.rotation.x = a * s1; R.hip.rotation.x = -a * s1;
       L.knee.rotation.x = Math.max(0, -s1) * (run ? 1.3 : 0.6); R.knee.rotation.x = Math.max(0, s1) * (run ? 1.3 : 0.6);   // rodillas siempre hacia delante
       LA.sh.rotation.set(-a * s1, 0, 0); RA.sh.rotation.set(a * s1, 0, 0); LA.el.rotation.x = RA.el.rotation.x = -(run ? 1.4 : 0.3);
@@ -2793,9 +2799,9 @@ function buildGary3D(k: Kit) {
     root.position.set(X, 0, Z);
     body.rotation.y = run || walk ? -Math.PI / 2.4 : -0.12 - 0.1 * Math.sin(t * 0.6);   // mira un poco hacia Earl (que está a su izquierda)
     const r = RIG[p.pose] ?? RIG.stand;
-    const kk = p.bt < 0.32 ? Math.min(1, p.bt / 0.32) : 1;
+    const kk = gesture(p.bt, t);
     if (run || walk) {
-      const cyc = run ? t * 11 : t * 6.5, a = run ? 0.8 : 0.45, s1 = Math.sin(cyc);
+      const cyc = run ? t * 11 + 0.9 : t * 6.5, a = run ? 0.8 : 0.45, s1 = Math.sin(cyc);
       L.hip.rotation.x = a * s1; R.hip.rotation.x = -a * s1;
       L.knee.rotation.x = Math.max(0, -s1) * (run ? 1.3 : 0.6); R.knee.rotation.x = Math.max(0, s1) * (run ? 1.3 : 0.6);
       LA.sh.rotation.set(-a * s1, 0, 0); RA.sh.rotation.set(a * s1, 0, 0); LA.el.rotation.x = RA.el.rotation.x = -(run ? 1.4 : 0.3);
