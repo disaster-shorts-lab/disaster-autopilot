@@ -1,0 +1,345 @@
+{
+ "episode_id": "2026-12-15-playhouse-manual-01-en",
+ "title": "I Lost a War to a Playhouse Manual on Christmas Eve",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "dread",
+ "format": "humor",
+ "upgrades": [
+  "impact_frame"
+ ],
+ "captions_style": "karaoke",
+ "loop": false,
+ "experiment": "Gancho climax_first (Earl encerrado) + dato real al inicio + guerra mezquina contra el manual, música dread, título en primera persona",
+ "exp": {
+  "opening": "climax_first",
+  "format": "spiral",
+  "ending": "question",
+  "fact": "start",
+  "length": "medium",
+  "pov": "third",
+  "joke": "petty_war",
+  "pace": "beat_pause",
+  "music": "dread",
+  "topic": "us_satire",
+  "title": "i_statement",
+  "cast": "crowd",
+  "upgrade": "impact_frame",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke"
+ },
+ "hook": {
+  "type": "ending_first"
+ },
+ "variety_exception": "Luis 12-12-2026: «solo se renderizan vídeos de HUMOR con Earl» · máquina en automático, 3 vídeos de humor al día",
+ "characters": [],
+ "claims": [
+  {
+   "id": "c1",
+   "text": "Two in three parents have pulled an all-nighter in the spirit of holiday magic.",
+   "source_ids": [
+    "talker"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "talker",
+   "title": "Talker Research for HP: What parents do to make the holidays memorable (2024, 2,000 US parents)",
+   "url": "https://talkerresearch.com/what-parents-do-to-make-the-holidays-memorable/"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "Earl is locked inside his kid's playhouse, paying rent. Rewind.",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_bedroom",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "LOCKED IN",
+      "hi": "PAYING RENT",
+      "bg": "toon_bedroom",
+      "cam": "whip",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "plead",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "hi_tone": "red"
+     },
+     {
+      "head": "REWIND",
+      "hi": "",
+      "bg": "toon_bedroom",
+      "cam": "dutch",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "scared",
+       "x": 0.5
+      },
+      "on": "Rewind"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "Real fact: two in three parents pull a holiday all-nighter. Earl just opened the box.",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_basement",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "REAL FACT",
+      "hi": "2 IN 3 PARENTS",
+      "bg": "toon_basement",
+      "cam": "track",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "smug",
+       "x": 0.62
+      },
+      "hi_tone": "red"
+     },
+     {
+      "head": "HOLIDAY",
+      "hi": "ALL-NIGHTER",
+      "bg": "toon_basement",
+      "cam": "orbit",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "on": "all-nighter"
+     },
+     {
+      "head": "EARL JUST",
+      "hi": "OPENED THE BOX",
+      "bg": "toon_basement",
+      "cam": "crane",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "scared",
+       "x": 0.5
+      },
+      "on": "Earl"
+     }
+    ]
+   },
+   "claim_ids": [
+    "c1"
+   ]
+  },
+  {
+   "id": "s3",
+   "narration": "Forty-seven panels explode. One lands in the tree. The manual says: normal.",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_dining",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "47 PANELS",
+      "hi": "EXPLODE",
+      "bg": "toon_dining",
+      "cam": "whip",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "recoil",
+        "mood": "shock",
+        "x": 0.5
+       },
+       {
+        "type": "sfx_words",
+        "words": [
+         "CRASH",
+         "BOOM",
+         "CLACK"
+        ]
+       }
+      ],
+      "hi_tone": "red"
+     },
+     {
+      "head": "MANUAL SAYS:",
+      "hi": "NORMAL",
+      "bg": "toon_dining",
+      "cam": "dutch",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "facepalm",
+       "mood": "angry",
+       "x": 0.5
+      },
+      "on": "manual"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "The Allen key is doll-sized. Earl builds a wall backwards with a butter knife.",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_autoshop",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "DOLL-SIZED",
+      "hi": "ALLEN KEY",
+      "bg": "toon_autoshop",
+      "cam": "track",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "think",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "hi_tone": "red"
+     },
+     {
+      "head": "BUTTER KNIFE",
+      "hi": "WALL BACKWARDS",
+      "bg": "toon_autoshop",
+      "cam": "vertigo",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "struggle",
+       "mood": "angry",
+       "x": 0.5
+      },
+      "on": "Earl"
+     },
+     {
+      "head": "THE WALL",
+      "hi": "IS BACKWARDS",
+      "bg": "toon_autoshop",
+      "cam": "crane",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "happy",
+       "x": 0.5
+      },
+      "on": "wall"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "Dawn. The door only opens inward. Earl built himself a tiny Christmas prison.",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_backyard",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "DAWN",
+      "hi": "DOOR OPENS INWARD",
+      "bg": "toon_backyard",
+      "cam": "crane",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "plead",
+       "mood": "scared",
+       "x": 0.5
+      },
+      "on": "Dawn"
+     },
+     {
+      "head": "TINY CHRISTMAS",
+      "hi": "PRISON",
+      "bg": "toon_backyard",
+      "cam": "orbit",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "on": "tiny",
+      "hi_tone": "red",
+      "extras": [
+       "karen"
+      ]
+     }
+    ]
+   },
+   "reveal": true
+  },
+  {
+   "id": "s6",
+   "narration": "His kid knocks. Earl whispers, Merry Christmas, landlord. Would you build it at midnight?",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_bedroom",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "MERRY CHRISTMAS",
+      "hi": "LANDLORD",
+      "bg": "toon_bedroom",
+      "cam": "whip",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "wave",
+       "mood": "happy",
+       "x": 0.5
+      },
+      "on": "whispers"
+     },
+     {
+      "head": "BUILD IT AT",
+      "hi": "MIDNIGHT?",
+      "bg": "toon_bedroom",
+      "cam": "track",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "on": "Would",
+      "hi_tone": "red"
+     }
+    ]
+   }
+  }
+ ]
+}
