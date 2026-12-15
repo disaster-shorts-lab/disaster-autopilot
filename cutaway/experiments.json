@@ -23,6 +23,7 @@
      "how": "Primera frase anuncia una lista («3 ways your car wash hates you.») y el vídeo la cumple."
     },
     "object_closeup": {
+     "retired": true,
      "how": "Fotograma 0 = el objeto cotidiano del chiste a pantalla llena (pantalla, cartel o aparato que se lee sin sonido, \"insert\" en el primer beat) y el titular; Earl entra en el segundo beat, antes de 1,5 s. Sale del CAPTCHA del 12-12 (2,6 veces la mediana)."
     },
     "silent_title": {
@@ -293,6 +294,44 @@
    "label": "Mejora del motor en prueba",
    "since": "2026-12-14",
    "options": {
+    "cam_sfx": {
+     "how": "Activa cam_sfx en upgrades. Usa whip después del arranque o crash con insert y reserva la palabra clave del último titular para el remate.",
+     "boost": true
+    },
+    "hook_freeze": {
+     "how": "En upgrades, hook_freeze mantiene el gesto durante 0,4 s y lo señala en rojo. Titular corto, protagonista solo, de frente, sin insert.",
+     "boost": true
+    },
+    "impact_frame": {
+     "how": "En upgrades, impact_frame acentúa la revelación o el último beat con líneas radiales, una vibración y un destello de tres fotogramas.",
+     "boost": true
+    },
+    "squash_stretch": {
+     "how": "Activa squash_stretch en upgrades para comprimir el torso y recuperar la altura al reaccionar con panic, cheer, recoil, shock o scared.",
+     "boost": true
+    },
+    "cartoon_face": {
+     "how": "Activa cartoon_face en upgrades. Con shock o scared saltan los ojos y cae una gota, angry marca la vena y happy o smug colorean las mejillas.",
+     "boost": true
+    },
+    "hook_30": {
+     "test_only": true,
+     "how": "Activa hook_30 en upgrades para calcular el mundo y la cámara a 30 imágenes por segundo solo en el primer segundo. Abre en plena acción.",
+     "boost": true
+    },
+    "smooth_30": {
+     "ready": false,
+     "how": "Solo para medir en local. En upgrades, smooth_30 calcula mundo, cámara, personaje y boca cada fotograma a 30 FPS. No planificar hasta verificar el coste en Actions.",
+     "boost": true
+    },
+    "rim_light": {
+     "how": "Activa rim_light en upgrades para separar las siluetas del fondo con un filo de luz suave en el material de plastilina.",
+     "boost": true
+    },
+    "pop_words": {
+     "how": "Activa pop_words en upgrades para destacar la última palabra hablada de cada escena en una pegatina en lugar de superponerla al karaoke.",
+     "boost": true
+    },
     "none": {
      "how": "Sin mejora en prueba."
     }

@@ -12,7 +12,7 @@ from pathlib import Path
 
 from . import timeline
 from .run import RENDER, ROOT, narration_text, narrator, secondary
-from .validate import hook_header, load_and_validate, words
+from .validate import SPEC, hook_header, load_and_validate, words
 
 
 def main(argv=None) -> int:
@@ -20,8 +20,14 @@ def main(argv=None) -> int:
     ap.add_argument("episode")
     ap.add_argument("--out", default=None)
     ap.add_argument("--motion", action="store_true", help="además, render de baja resolución y control de movimiento")
+    ap.add_argument("--upgrade", choices=SPEC["upgrades"], action="append",
+                    help="solo vista local de humor, sustituye las mejoras sin modificar el episodio. Se puede repetir")
     a = ap.parse_args(argv)
     ep = load_and_validate(Path(a.episode))
+    if a.upgrade:
+        if ep.get("format") != "humor":
+            ap.error("--upgrade solo está disponible en humor")
+        ep["upgrades"] = a.upgrade
     out = (Path(a.out) if a.out else ROOT / "out" / "preview" / Path(a.episode).stem).resolve()
     out.mkdir(parents=True, exist_ok=True)
     ws = words(narration_text(ep))
