@@ -914,7 +914,7 @@
       "case": "Earl's three-step guide to smart speakers: a boulder through the TV, a living-room lake and a fries funeral; sets: speakerhome, speakerrock, speakerflood, speakerlawn, speakerkitchen, speakerfuneral",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "publish_failed",
       "note": "Producción automática (GitHub) 21:30. QA superado (21.6 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (direct)",
       "render_run": 49367562040,
       "render": {
@@ -933,7 +933,19 @@
         ],
         "youtube_via": "direct",
         "due_at": "2026-12-14T20:28:52.000Z",
-        "publish_run": 49367562040
+        "publish_run": 49367562040,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent",
+          "youtube": null
+        },
+        "links": {
+          "instagram": "https://www.instagram.com/reel/Dg8UIxhBfLz/",
+          "tiktok": "https://tiktok.com/@mayday.atlas/video/7719259469313608999"
+        },
+        "failed": {
+          "youtube": "GraphQL: Variable \"$input\" got invalid value \"TVtFjqb_ziE\" at \"input.id\"; Invalid PostId format."
+        }
       }
     },
     {
