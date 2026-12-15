@@ -340,7 +340,7 @@
   "camera": {
    "label": "Cámara",
    "binary": true,
-   "since": "2026-12-15",
+   "since": "2026-12-16",
    "options": {
     "normal": {
      "how": "Planos de siempre: Earl a 1/3 del alto."
@@ -355,7 +355,7 @@
   "frame": {
    "label": "Marco",
    "binary": true,
-   "since": "2026-12-15",
+   "since": "2026-12-16",
    "options": {
     "none": {
      "how": "Sin marco."
@@ -370,7 +370,7 @@
   "hud": {
    "label": "Rótulos de videojuego",
    "binary": true,
-   "since": "2026-12-15",
+   "since": "2026-12-16",
    "options": {
     "none": {
      "how": "Sin rótulos de videojuego."
@@ -385,7 +385,7 @@
   "captions": {
    "label": "Subtítulos",
    "binary": true,
-   "since": "2026-12-15",
+   "since": "2026-12-16",
    "options": {
     "karaoke": {
      "how": "Subtítulos de 2–3 palabras con la que suena en amarillo."
