@@ -319,6 +319,10 @@
      "how": "Solo para medir en local. En upgrades, smooth_30 calcula mundo, cámara, personaje y boca cada fotograma a 30 FPS. No planificar hasta verificar el coste en Actions.",
      "boost": true
     },
+    "rim_light": {
+     "how": "Activa rim_light en upgrades para separar las siluetas del fondo con un filo de luz suave en el material de plastilina.",
+     "boost": true
+    },
     "none": {
      "how": "Sin mejora en prueba."
     }

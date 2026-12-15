@@ -2946,6 +2946,31 @@ export function buildCaricature(k: Kit, type: string, tint?: number) {
 /** Personaje de humor del canal (channel.json → humor.narrator), lo fija Episode.tsx con las props del render. */
 let NARRATOR = "earl";
 export const setNarrator = (n?: string | null) => { if (n) NARRATOR = n; };
+// Luz de borde solo sobre la plastilina del reparto. Conserva los materiales
+// compartidos del escenario y no necesita otra pasada ni otro mapa de sombras.
+function rimLight(root: THREE.Object3D) {
+  if (!has("rim_light")) return;
+  const copies = new Map<THREE.MeshStandardMaterial, THREE.MeshStandardMaterial>();
+  root.traverse((obj) => {
+    if (!(obj instanceof THREE.Mesh) || !(obj.material instanceof THREE.MeshStandardMaterial)) return;
+    const source = obj.material;
+    let lit = copies.get(source);
+    if (!lit) {
+      lit = source.clone();
+      lit.onBeforeCompile = (shader) => {
+        shader.fragmentShader = shader.fragmentShader.replace("#include <opaque_fragment>", `
+          float edge = 1.0 - clamp(dot(normalize(vViewPosition), normal), 0.0, 1.0);
+          float sky = smoothstep(-0.45, 0.9, dot(normal, vec3(-0.6, 0.8, 0.0)));
+          outgoingLight += vec3(0.52, 0.67, 0.85) * edge * edge * sky;
+          #include <opaque_fragment>
+        `);
+      };
+      copies.set(source, lit);
+    }
+    obj.material = lit;
+  });
+}
+
 export const NARRATORS = { earl: buildEarl3D, rocco: buildRocco3D } as const;
 const buildNarrator = (k: Kit) => (NARRATORS[NARRATOR as keyof typeof NARRATORS] ?? buildEarl3D)(k);
 /** Personaje secundario fijo del canal (channel.json → humor.secondary.character; pieza «cast: secondary», 14-12-2026). Sale con el gráfico
@@ -3078,11 +3103,11 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
   const rRef = useRef<THREE.WebGLRenderer | null>(null);
   const pRef = useRef<Post | null>(null);
   const b = useMemo(() => (SETS[name] ?? suburb)(), [name]);
-  const e3 = useMemo(() => { const k = new Kit(); k.s = b.s; return buildNarrator(k); }, [b]);
-  const e2 = useMemo(() => { const k = new Kit(); k.s = b.s; return buildSecondary(k); }, [b]);
+  const e3 = useMemo(() => { const k = new Kit(); k.s = b.s; const actor = buildNarrator(k); if (actor) rimLight(actor.root); return actor; }, [b]);
+  const e2 = useMemo(() => { const k = new Kit(); k.s = b.s; const actor = buildSecondary(k); if (actor) rimLight(actor.root); return actor; }, [b]);
   // caricaturas a los lados de Earl (beat.extras, máx. 2; no con el secundario en plano)
   const exKey = (extras ?? []).slice(0, 2).join(",");
-  const ex = useMemo(() => exKey ? exKey.split(",").map((ty) => { const [tp, tc] = ty.split(":"); const k = new Kit(); k.s = b.s; return buildCaricature(k, tp, tc ? parseInt(tc, 16) : undefined); }) : [], [b, exKey]);
+  const ex = useMemo(() => exKey ? exKey.split(",").map((ty) => { const [tp, tc] = ty.split(":"); const k = new Kit(); k.s = b.s; const actor = buildCaricature(k, tp, tc ? parseInt(tc, 16) : undefined); if (actor) rimLight(actor.root); return actor; }) : [], [b, exKey]);
   // Si cambia el reparto sin cambiar el fondo, retirar las mallas previas.
   useLayoutEffect(() => {
     ex.forEach(({root}) => b.s.add(root));
