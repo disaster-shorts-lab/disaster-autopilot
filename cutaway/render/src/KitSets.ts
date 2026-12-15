@@ -146,7 +146,21 @@ const fanColors = (o: O) => ((o.colors as string[] | undefined) ?? ["#2e8b3a", "
 const mkFan = (i: number, x: number, y: number, z: number, ry: number, sit: boolean, cs: number[], c?: number): Fan =>
   ({ x, y, z, ry, sit, ph: rnd1(i) * 6.28, c: c ?? cs[Math.floor(rnd1(i + 7) * cs.length)], skin: SKINS[Math.floor(rnd1(i + 3) * SKINS.length)], hair: HAIRS[Math.floor(rnd1(i + 5) * HAIRS.length)], legs: [0x2a3a5a, 0x3a3a40, 0x6a7a8a, 0x2a2a2e][Math.floor(rnd1(i + 9) * 4)] });
 
+const CASES = [0xd6262e, 0x2a6ad6, 0x3a3a40, 0x3a9a4a, 0xffb02a, 0x8a4ac8, 0x2ab8b8, 0xe8508a];
+/** Maleta apoyada en y = 0 del grupo que devuelve: cuerpo, asa y dos correas. */
+const suitcase = (k: O, parent: O, w: number, h: number, d: number, c: number) => { const g = k.group(0, 0, 0, parent); k.box(w, h, d, c, 0, h / 2, 0, 0.06, g);
+  k.box(w * 0.34, 0.035, 0.05, 0x1d1d22, 0, h + 0.045, 0, 0.008, g); [-1, 1].forEach((s) => { k.box(0.03, 0.05, 0.04, 0x1d1d22, s * w * 0.14, h + 0.02, 0, 0.004, g); k.box(0.05, h + 0.005, d + 0.01, 0x1d1d22, s * w * 0.28, h / 2, 0, 0.004, g); }); return g; };
+
 export const PROPS: Record<string, PropFn> = {
+  // ---- maleta perdida (Rocco, 15-12-2026): cinta con maletas que pasan, estanterías de maletas, maleta abierta y etiqueta de precio
+  bag_belt(A, k, x, z, ry, o) { const w = o.w ?? 4.6, g = G(k, x, z, ry, "counter"); k.box(w, 0.6, 0.9, 0x8a8e96, 0, 0.3, 0, 0.04, g); k.box(w, 0.04, 0.8, 0x2a2c34, 0, 0.62, 0, 0.005, g);
+    const n = 5, step = (w - 0.7) / n; for (let i = 0; i < n; i++) { const c = suitcase(k, g, 0.5, 0.36, 0.34, CASES[i % CASES.length]); const set = (t: number) => c.position.set(-(w - 0.7) / 2 + ((i * step + t * 0.45) % (w - 0.7)), 0.64, 0); set(0); k.ups.push(set); } void A; },
+  case_shelf(A, k, x, z, ry, o) { const w = o.w ?? 2.4, lv = o.levels ?? 3, g = G(k, x, z, ry, "shelf"); [-1, 1].forEach((s) => k.box(0.08, lv * 0.62 + 0.1, 0.5, 0x6a6e76, s * w / 2, (lv * 0.62 + 0.1) / 2, 0, 0.01, g));
+    for (let l = 0; l < lv; l++) { const y = 0.1 + l * 0.62; k.box(w, 0.05, 0.52, 0x8a6a4a, 0, y, 0, 0.005, g); const n = Math.floor(w / 0.58); for (let i = 0; i < n; i++) suitcase(k, g, 0.48, 0.34 + 0.12 * rnd1(l * 9 + i), 0.34, CASES[(l * 2 + i + (o.seed ?? 0)) % CASES.length]).position.set(-w / 2 + 0.34 + i * ((w - 0.2) / n), y + 0.025, 0); } void A; },
+  case_stack(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "pile"); let y = 0; for (let i = 0; i < (o.n ?? 3); i++) { const w = 0.9 - i * 0.14, h = 0.38 - i * 0.03; const c = suitcase(k, g, w, h, 0.5 - i * 0.05, CASES[(i + (o.seed ?? 0)) % CASES.length]); c.position.set((rnd1(i + 3) - 0.5) * 0.12, y, 0); y += h + 0.07; } void A; },
+  open_case(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "counter"), c = C(o, "c", 0xd6262e); k.box(1.3, 0.55, 0.8, 0x6a4a2a, 0, 0.275, 0, 0.03, g); k.box(1.2, 0.22, 0.7, c, 0, 0.66, 0, 0.05, g); const lid = k.box(1.2, 0.75, 0.09, c, 0, 1.12, -0.38, 0.04, g); lid.rotation.x = -0.18;
+    [[-0.38, 0xf4f4f2], [-0.08, 0x2a6ad6], [0.22, 0xffd23a], [0.42, 0x3ad06a]].forEach(([xx, cc], i) => { const sk = k.group(xx as number, 0.79, 0.06 - (i % 2) * 0.16, g); k.box(0.11, 0.07, 0.34, cc as number, 0, 0, 0, 0.03, sk); k.box(0.19, 0.07, 0.11, cc as number, 0.05, 0, 0.15, 0.03, sk); sk.rotation.y = (i - 1.5) * 0.35; }); void A; },
+  tag_sign(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "pole"); k.box(0.07, 1.9, 0.07, 0x8a8e96, 0, 0.95, 0, 0.01, g); k.box(0.45, 0.04, 0.45, 0x8a8e96, 0, 0.02, 0, 0.01, g); k.box(1.0, 0.62, 0.06, 0xf2c84a, 0, 2.15, 0, 0.03, g); A.label(k, [o.text ?? "$12"], 0.88, 0.5, "#f2c84a", "#b01a1a", x + Math.sin(ry) * 0.05, 2.15, z + Math.cos(ry) * 0.05, ry); },
   // ---- sátira de EE. UU. (14-12-2026): conciertos, festivales, discotecas, parques, tiendas gigantes, Las Vegas, Hollywood…
   truss_lights(A, k, x, z, ry, o) { const w = o.w ?? 10, h = o.h ?? 6.5, cs = ((o.colors as string[] | undefined) ?? ["#ff3ad0", "#3ad0ff", "#ffd23a", "#7a3aff"]).map((c) => hex(c, 0xffffff));
     const g = G(k, x, z, ry, "pole"); [-1, 1].forEach((s) => k.box(0.35, h, 0.35, 0x3a3e46, s * w / 2, h / 2, 0, 0.02, g)); k.box(w + 0.35, 0.35, 0.35, 0x3a3e46, 0, h, 0, 0.02, g);
