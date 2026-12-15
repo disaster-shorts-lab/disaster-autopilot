@@ -10080,7 +10080,8 @@
      -10.4,
      0.5
     ]
-   ]
+   ],
+   "signY": 2.3
   },
   {
    "name": "promgym",
@@ -10281,11 +10282,6 @@
     "#b88a5a"
    ],
    "ceilH": 6.0,
-   "sign": [
-    "BOOKED BY MOM",
-    "#d6262e",
-    "#ffffff"
-   ],
    "props": [
     [
      "stage",
