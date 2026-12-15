@@ -66,3 +66,24 @@ assert(icing.boundingBox.max.x < 0.19);
     src = (RENDER / "src/Toon3D.tsx").read_text()
     assert "ROOMS.toon_coffee.ceil - lamp.position.y" in src
     assert "0.25 + pastry.center" in src
+
+
+def test_sky_surrounds_day_sets_but_leaves_the_night_clear():
+    if not (RENDER / "node_modules/esbuild").exists():
+        pytest.skip("sin dependencias del render")
+    subprocess.run(["node", "-e", """
+const assert=require("node:assert/strict"), T=require("three");
+const {outputFiles}=require("esbuild").buildSync({entryPoints:["src/ClaySky.ts"],bundle:true,format:"cjs",platform:"node",external:["three"],write:false});
+const {cloudRing}=new Function("module","require",outputFiles[0].text+"; return module.exports;")({},require);
+assert.equal(cloudRing("#0a1030","#2a3a7a"), undefined);
+const clouds=cloudRing("#5aa8e8","#dff1ff");
+assert(clouds.isInstancedMesh && clouds.userData.air && clouds.userData.decor);
+const arcs=new Set();
+for (let i=0;i<clouds.count;i++) {
+ const m=new T.Matrix4(); clouds.getMatrixAt(i,m);
+ const v=new T.Vector3().setFromMatrixPosition(m);
+ assert(v.y>20 && v.length()<200);
+ arcs.add(Math.floor((Math.atan2(v.z,v.x)+Math.PI)*4/Math.PI));
+}
+assert.equal(arcs.size,8);
+"""], cwd=RENDER,check=True)

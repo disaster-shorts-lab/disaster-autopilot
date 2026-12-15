@@ -4,6 +4,7 @@
 // Todo depende de `t` (determinista). Earl pisa en pantalla y ≈ 1500 px: la cámara está ajustada para que ahí caiga el césped (z ≈ 2).
 import React, { useContext, useLayoutEffect, useMemo, useRef } from "react";
 import { expression, squash } from "./Acting";
+import { cloudRing } from "./ClaySky";
 import { brickFinish, pastryParts, sunsetPrint } from "./ClayDecor";
 import { setStudio, studioShader, studioUniforms } from "./ClayDepth";
 import { frameCast } from "./Framing";
@@ -386,10 +387,12 @@ const ROOMS: Record<string, RoomDef> = {
   toon_stash: { hx: 5.5, z0: -3.2, z1: 9.4, ceil: 4.0, side: 0x8a98a8, ceilC: 0x6a7484 },
   toon_attic: { hx: 5.5, z0: -3.2, z1: 9.4, ceil: 3.4, side: 0xb08a5a, ceilC: 0x8a6a44 },
 };
-function skyDome(k: Kit, top = "#5aa8e8", bot = "#dff1ff") {
+function skyDome(k: Kit, top = "#5aa8e8", bot = "#dff1ff", outdoor = false) {
+  const clay = outdoor && has("clay_depth");
+  if (clay) { const clouds = cloudRing(top, bot); if (clouds) k.s.add(clouds); }
   const cv = document.createElement("canvas"); cv.width = 4; cv.height = 64; const c = cv.getContext("2d")!;
   const A = new THREE.Color(top), B = new THREE.Color(bot);
-  for (let y = 0; y < 64; y++) { c.fillStyle = `#${A.clone().lerp(B, Math.min(1, y / 35)).getHexString()}`; c.fillRect(0, y, 4, 1); }
+  for (let y = 0; y < 64; y++) { c.fillStyle = `#${A.clone().lerp(B, clay ? THREE.MathUtils.smoothstep(y, 22, 33) : Math.min(1, y / 35)).getHexString()}`; c.fillRect(0, y, 4, 1); }
   const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
   const m = new THREE.Mesh(new THREE.SphereGeometry(280, 24, 12), new THREE.MeshBasicMaterial({ map: tex, side: THREE.BackSide, fog: false, toneMapped: false }));
   m.userData.decor = true; m.userData.dome = true; k.s.add(m);
