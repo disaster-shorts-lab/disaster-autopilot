@@ -3052,7 +3052,8 @@ export const Toon3D: React.FC<Toon3DProps> = (p) => (usePhysics() ? <Toon3DInner
 const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, person, person2, shot = 0, insert, move: move0, bt = 0, bd = 2, extras }) => {
   // con los dos personajes en plano, girar alrededor (orbit/spin) pone a uno detrás del otro: se cambia por un travelling lateral
   const move = person && person2 && (move0 === "orbit" || move0 === "spin") ? "track" : move0;
-  const t = ON_TWOS ? Math.floor(tRaw * 15 + 1e-4) / 15 : tRaw;
+  const onTwos = ON_TWOS && !has("smooth_30");
+  const t = onTwos ? Math.floor(tRaw * 15 + 1e-4) / 15 : tRaw;
   const speech = useContext(SpeechCtx), speaker = useContext(SpeakerCtx);
   const mouth = speaker === "secondary" ? 0 : speech, mouth2 = speaker === "secondary" ? speech : 0;   // solo habla quien tiene la frase
   const last = useRef("");
@@ -3074,7 +3075,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
   useLayoutEffect(() => () => { rRef.current?.dispose(); rRef.current = null; }, []);
   useLayoutEffect(() => {
     if (!ref.current) return;
-    const btq = move ? (ON_TWOS ? Math.floor(bt * 15 + 1e-4) / 15 : bt) : 0;
+    const btq = move ? (onTwos ? Math.floor(bt * 15 + 1e-4) / 15 : bt) : 0;
     const key = `${t}|${shot}|${insert}|${move}|${btq}|${person ? `${person.fx}|${person.pose}|${person.mood}` : ""}|${person2 ? `${person2.fx}|${person2.pose}|${person2.mood}` : ""}|${speaker}|${size}|${exKey}`;
     if (rRef.current && key === last.current) return;
     last.current = key;
