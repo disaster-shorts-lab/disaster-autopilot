@@ -48,3 +48,21 @@ assert.equal(u.roomLimits.value.w,0);
 assert(u.colors.value.every(c=>c.getHex()===0));
 assert(u.marks.value.every(v=>v.x>500));
 """], cwd=RENDER,check=True)
+
+
+def test_display_rings_rest_on_tray_and_do_not_intersect():
+    if not (RENDER / "node_modules/esbuild").exists():
+        pytest.skip("sin dependencias del render")
+    subprocess.run(["node", "-e", """
+const assert = require("node:assert/strict");
+const {outputFiles} = require("esbuild").buildSync({entryPoints:["src/ClayDecor.ts"],bundle:true,format:"cjs",platform:"node",external:["three"],write:false});
+const {pastryParts}=new Function("module","require",outputFiles[0].text+"; return module.exports;")({},require);
+const {dough, icing, center} = pastryParts();
+dough.computeBoundingBox(); icing.computeBoundingBox();
+assert(Math.abs(dough.boundingBox.min.y + center) < 1e-6);
+assert(Math.abs(dough.boundingBox.max.y - icing.boundingBox.min.y) < 1e-6);
+assert(icing.boundingBox.max.x < 0.19);
+"""], cwd=RENDER,check=True)
+    src = (RENDER / "src/Toon3D.tsx").read_text()
+    assert "ROOMS.toon_coffee.ceil - lamp.position.y" in src
+    assert "0.25 + pastry.center" in src

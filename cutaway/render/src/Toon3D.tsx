@@ -4,6 +4,7 @@
 // Todo depende de `t` (determinista). Earl pisa en pantalla y ≈ 1500 px: la cámara está ajustada para que ahí caiga el césped (z ≈ 2).
 import React, { useContext, useLayoutEffect, useMemo, useRef } from "react";
 import { expression, squash } from "./Acting";
+import { brickFinish, pastryParts, sunsetPrint } from "./ClayDecor";
 import { setStudio, studioShader, studioUniforms } from "./ClayDepth";
 import { frameCast } from "./Framing";
 import { has } from "./upgrades";
@@ -949,12 +950,24 @@ function living(): Built {
   for (let x = -6.6; x < 7; x += 0.6) k.box(0.18, 8.6, 0.02, 0xcbb689, x, 5.5, -3.04, 0.01);                 // papel pintado a rayas
   k.box(14, 0.1, 0.36, 0x8a6a3a, 0, 1.2, -3.02, 0.02); void wp;
   // estantería con trofeos de pesca, reloj de cuco, mesita con lámpara y planta
-  const sh = k.group(-0.3, 0, -2.85); k.box(1.2, 2.0, 0.36, 0x7a5634, 0, 1.0, 0, 0.04, sh); [0.5, 1.1, 1.7].forEach((y) => k.box(1.1, 0.05, 0.34, 0x5a3a1a, 0, y, 0.02, 0.01, sh));
-  [[-0.35, 0.53, 0xf2c84a], [0.05, 0.53, 0xd6262e], [0.3, 1.13, 0x2a6ad6], [-0.3, 1.13, 0x3f9a44], [0.2, 1.73, 0xf2c84a]].forEach(([x, y, c]) => k.box(0.18, 0.3, 0.2, c, x, y + 0.15, 0.04, 0.04, sh));
+  const sh = k.group(-0.3, 0, -2.85);
+  if (has("clay_depth")) {
+    // Fondo y costados separados para que los libros se vean desde el sofá.
+    k.box(1.2, 2, 0.05, 0x553826, 0, 1, -0.155, 0.02, sh);
+    for (const side of [-1, 1]) k.box(0.06, 2, 0.31, 0x875731, side * 0.57, 1, 0.025, 0.02, sh);
+    k.box(1.08, 0.06, 0.31, 0x79502c, 0, 0.03, 0.025, 0.02, sh);
+    for (let i = 0; i < 6; i++) {
+      const h = 0.27 + 0.035 * (i % 4);
+      k.box(0.114, h, 0.21, [0x367787, 0xd2523a, 0xedb449][i%3], -0.45 + i * 0.126, 0.06 + h/2, 0.04, 0.009, sh);
+    }
+  } else k.box(1.2, 2.0, 0.36, 0x7a5634, 0, 1.0, 0, 0.04, sh);
+  [0.5, 1.1, 1.7].forEach((y) => k.box(has("clay_depth") ? 1.08 : 1.1, 0.05, has("clay_depth") ? 0.30 : 0.34, 0x5a3a1a, 0, y, 0.02, 0.01, sh));
+  [[-0.35, 0.53, 0xf2c84a], [0.05, 0.53, 0xd6262e], [0.3, 1.13, 0x2a6ad6], [-0.3, 1.13, 0x3f9a44], [0.2, 1.73, 0xf2c84a]].forEach(([x, y, c]) => k.box(0.18, 0.3, 0.2, c, x, y + (has("clay_depth") ? 0.145 : 0.15), 0.04, 0.04, sh));
   const st = k.group(3.9, 0, -2.6); k.box(0.7, 0.6, 0.5, 0x7a5634, 0, 0.3, 0, 0.04, st); k.cyl(0.12, 0.16, 0.08, 0x1d1d22, 0, 0.64, 0, st); k.cyl(0.02, 0.02, 0.4, 0x1d1d22, 0, 0.86, 0, st); k.cyl(0.14, 0.24, 0.26, 0xf2e2a8, 0, 1.12, 0, st);
   const pl = k.group(-4.7, 0, -2.5); k.cyl(0.26, 0.2, 0.46, 0x8a5a32, 0, 0.23, 0, pl); [[0, 0.95], [0.2, 1.25], [-0.2, 1.2]].forEach(([x, y]) => k.ball(0.3, 0x3f9a44, x, y, 0, pl)); k.box(14, 0.4, 0.34, 0xa8884a, 0, 0.2, -3.0, 0.05);
   [-5.5, 5.5].forEach((x) => k.box(0.3, 10, 8, 0xcbb689, x, 5, 0.8, 0.05));
-  k.box(2.4, 1.8, 0.2, 0x7a5a3a, -2.6, 2.7, -3.0, 0.06); label(k, [""], 2.1, 1.5, "#ff9a5a", "#000", -2.6, 2.7, -2.88);
+  k.box(2.4, 1.8, 0.2, 0x7a5a3a, -2.6, 2.7, -3.0, 0.06); const art = label(k, [""], 2.1, 1.5, "#ff9a5a", "#000", -2.6, 2.7, -2.88);
+  if (has("clay_depth")) art.material = sunsetPrint();
   k.ball(0.35, 0xffe46b, -2.4, 2.8, -2.84).scale.z = 0.1;
   k.box(0.9, 0.7, 0.06, 0x7a5a3a, 1.2, 3.0, -3.02, 0.03); label(k, ["🦅"], 0.75, 0.55, "#8fd3ff", "#5a3a1a", 1.2, 3.0, -2.98);
   flat(k, 0xffffff, 4, 2.2, -0.8, 0.01, -0.6).material = tiles("rug", "#a83a2a", "#f2c84a", 1);
@@ -1159,6 +1172,7 @@ function coffee(): Built {
   const cvb = document.createElement("canvas"); cvb.width = cvb.height = 128; const cb = cvb.getContext("2d")!;
   cb.fillStyle = "#e8dccb"; cb.fillRect(0, 0, 128, 128); cb.fillStyle = "#b25a3a";
   for (let r = 0; r < 8; r++) for (let q = 0; q < 4; q++) cb.fillRect(q * 32 + (r % 2 ? 16 : 0) - 16 + 2, r * 16 + 2, 28, 12);
+  if (has("clay_depth")) brickFinish(cb);
   const bt = new THREE.CanvasTexture(cvb); bt.wrapS = bt.wrapT = THREE.RepeatWrapping; bt.repeat.set(7, 5); bt.colorSpace = THREE.SRGBColorSpace;
   const wall = k.box(14, 10, 0.3, 0xffffff, 0, 5, -3.2, 0.05); wall.material = new THREE.MeshToonMaterial({ map: bt, gradientMap: grad() });
   // pizarra con precios y cartel de propinas
@@ -1172,15 +1186,42 @@ function coffee(): Built {
   // cafetera, tazas, vitrina y bote de propinas sobre el mostrador
   const em = k.group(-2.2, 1.08, -1.75); k.box(0.9, 0.7, 0.5, 0xc8ccd2, 0, 0.35, 0, 0.06, em); k.box(0.7, 0.12, 0.3, 0x3a3e46, 0, 0.62, 0.12, 0.03, em);
   [-0.2, 0.2].forEach((x) => k.cyl(0.07, 0.06, 0.12, 0xffffff, x, 0.06, 0.18, em, 12));
-  const pc = k.group(-0.6, 1.08, -1.6); k.box(1.3, 0.5, 0.6, 0x9fd8ff, 0, 0.25, 0, 0.04, pc);
-  [[-0.4, 0xd88a4a], [0, 0xf6b8c8], [0.4, 0x8a5a32]].forEach(([x, c]) => { const dn = k.mesh(new THREE.TorusGeometry(0.1, 0.05, 8, 16), c, x, 0.12, 0, 0.015, pc); dn.rotation.x = Math.PI / 2; });
+  const pc = k.group(has("clay_depth") ? -1.05 : -0.6, 1.08, -1.6);
+  if (has("clay_depth")) {
+    // Una bandeja sobre un expositor con pie. La antigua caja opaca ocultaba el producto.
+    k.box(1.05, 0.20, 0.48, 0x185d62, 0, 0.10, 0, 0.03, pc);
+    k.box(1.3, 0.05, 0.6, 0xffd49a, 0, 0.225, 0, 0.02, pc);
+    const pastry = pastryParts();
+    [0xf99936, 0xff779b, 0x772e1f].forEach((color, i) => {
+      const x = (i - 1) * 0.38;
+      k.mesh(pastry.dough, 0xcb7737, x, 0.25 + pastry.center, 0, 0.008, pc);
+      k.mesh(pastry.icing, color, x, 0.25 + pastry.center, 0, 0.008, pc);
+    });
+  } else {
+    k.box(1.3, 0.5, 0.6, 0x9fd8ff, 0, 0.25, 0, 0.04, pc);
+    [[-0.4, 0xd88a4a], [0, 0xf6b8c8], [0.4, 0x8a5a32]].forEach(([x, c]) => { const dn = k.mesh(new THREE.TorusGeometry(0.1, 0.05, 8, 16), c, x, 0.12, 0, 0.015, pc); dn.rotation.x = Math.PI / 2; });
+  }
   const jar = k.group(2.4, 1.08, -1.5); k.cyl(0.13, 0.13, 0.3, 0xcfefff, 0, 0.15, 0, jar, 14); label(k, ["TIPS"], 0.22, 0.1, "#ffffff", "#2f7a3a", 2.4, 1.24, -1.36);
   // pantalla de cobro en el mostrador, girada hacia el cliente
   const pos = k.group(1.1, 1.08, -1.45); k.cyl(0.04, 0.06, 0.3, 0x3a3e46, 0, 0.15, 0, pos, 10);
   const ph = k.group(0, 0.5, 0, pos); k.box(0.9, 0.66, 0.05, 0x1d1d22, 0, 0, 0, 0.04, ph); const sc = tipScreen(k, 0.82, 0.58); sc.position.z = 0.03; ph.add(sc); k.focus = sc;
   k.ups.push((t) => { const p = Math.min(1, Math.max(0, (t - 0.4) / 0.5)); ph.rotation.y = Math.PI * (1 - p) + 0.06 * Math.sin(t * 3); ph.rotation.x = -0.25; });   // se da la vuelta hacia Earl
   // lámparas colgantes (cuelgan del techo: air) y planta
+  if (has("clay_depth")) {
+    for (const x of [-1.62, 1.62]) {
+      const lamp = k.group(x, 2.52, -2.28); lamp.userData.air = true;
+      const length = ROOMS.toon_coffee.ceil - lamp.position.y;
+      k.cyl(0.013, 0.013, length, 0x402c30, 0, length / 2, 0, lamp, 8);
+      k.cyl(0.068, 0.105, 0.12, 0xc98b44, 0, -0.06, 0, lamp);
+      k.mesh(new THREE.CylinderGeometry(0.105, 0.33, 0.21, 24, 1, true), 0x146f70, 0, -0.225, 0, 0.018, lamp);
+      k.cyl(0.33, 0.33, 0.032, 0xfdbd5c, 0, -0.346, 0, lamp, 24);
+      const bulb = k.mesh(new THREE.SphereGeometry(0.119, 18, 8, 0, Math.PI*2, Math.PI/2, Math.PI/2),
+        0xffe59c, 0, -0.362, 0, 0, lamp, 1.15);
+      bulb.castShadow = false;
+    }
+  } else {
   [-2.4, 0, 2.4].forEach((x) => { const l = k.group(x, 4.2, -1.8); l.userData.air = true; k.cyl(0.01, 0.01, 1.4, 0x1d1d22, 0, 0.7, 0, l, 4); k.mesh(new THREE.ConeGeometry(0.3, 0.3, 16, 1, true), 0x2f7a3a, 0, -0.05, 0, 0.02, l); k.ball(0.09, 0xfff2b0, 0, -0.16, 0, l).material = T(0xfff2b0, 0.9); });
+  }
   const pl = k.group(-4.5, 0, -2.4); k.cyl(0.28, 0.2, 0.5, 0xc8643a, 0, 0.25, 0, pl); [[0, 0.95], [0.2, 1.25], [-0.2, 1.2]].forEach(([x, y]) => k.ball(0.32, 0x3f9a44, x, y, 0, pl));
   return camera(k, "toon_coffee");
 }
@@ -2951,7 +2992,7 @@ export const setNarrator = (n?: string | null) => { if (n) NARRATOR = n; };
 // Luz de borde solo sobre la plastilina del reparto. Conserva los materiales
 // compartidos del escenario y no necesita otra pasada ni otro mapa de sombras.
 function rimLight(root: THREE.Object3D) {
-  if (!has("rim_light")) return;
+  if (!has("rim_light") && !has("clay_depth")) return;
   const copies = new Map<THREE.MeshStandardMaterial, THREE.MeshStandardMaterial>();
   root.traverse((obj) => {
     if (!(obj instanceof THREE.Mesh) || !(obj.material instanceof THREE.MeshStandardMaterial)) return;
