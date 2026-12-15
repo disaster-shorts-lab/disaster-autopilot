@@ -413,6 +413,23 @@ def autofix(ep: dict, rel: dict) -> None:
         for b in (sc.get("visual") or {}).get("beats") or []:
             if b.get("cam") in ("crash", "push") and not b.get("insert"):
                 b["cam"] = "orbit"
+    # Campos que dicta el plan y no tocan el guion (15-12-2026: la ronda de las 13:00 falló 7 veces por «exp.pace build»):
+    # ritmo por escena, música, subtítulos, marco y como mucho 1 de cada 3 primeros planos.
+    xp = ep.get("exp") or {}; scs = ep.get("scenes") or []
+    if xp.get("pace") == "fast":
+        for sc in scs: sc["pace"] = "fast"
+    elif xp.get("pace") == "build" and len(scs) >= 2:
+        for i, sc in enumerate(scs):
+            if i < len(scs) // 2: sc.pop("pace", None)
+            else: sc["pace"] = "fast"
+    if xp.get("music"): ep["music"] = xp["music"]
+    if xp.get("captions"): ep["captions_style"] = xp["captions"]
+    if xp.get("frame") == "rec": ep["frame"] = "rec"
+    elif xp.get("frame") == "none": ep.pop("frame", None)
+    beats = [b for sc in scs for b in (sc.get("visual") or {}).get("beats") or []]
+    faces = [b for b in beats if b.get("cam") == "face"]
+    for b in (faces if xp.get("camera") == "normal" else faces[max(1, len(beats) // 3):]):
+        b["cam"] = "orbit"
     x = str(ep.get("experiment") or "").strip()
     if len(x) > 140:
         ep["experiment"] = x[:137].rstrip() + "…"
