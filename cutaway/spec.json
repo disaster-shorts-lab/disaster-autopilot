@@ -961,5 +961,5 @@
     "train",
     "person"
   ],
-  "upgrades": ["cam_sfx", "hook_freeze", "impact_frame", "squash_stretch", "cartoon_face", "smooth_30", "rim_light", "pop_words"]
+  "upgrades": ["cam_sfx", "hook_freeze", "impact_frame", "squash_stretch", "cartoon_face", "hook_30", "smooth_30", "rim_light", "pop_words"]
 }

@@ -198,6 +198,7 @@ export interface Character { id: string; label?: string; color: string; style?: 
   pants?: string }                                   // tamaño: niño 0,68 · adolescente 0,82 · adulto 1
 
 export interface EpisodeProps extends Record<string, unknown> {
+  upgrades?: string[];
   voiceLevel?: number[];
   fps: number; width: number; height: number; total_frames: number;
   title?: { text: string; part?: number; seconds?: number };

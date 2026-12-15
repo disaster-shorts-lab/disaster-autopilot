@@ -314,6 +314,11 @@
      "how": "Activa cartoon_face en upgrades. Con shock o scared saltan los ojos y cae una gota, angry marca la vena y happy o smug colorean las mejillas.",
      "boost": true
     },
+    "hook_30": {
+     "test_only": true,
+     "how": "Activa hook_30 en upgrades para calcular el mundo y la cámara a 30 imágenes por segundo solo en el primer segundo. Abre en plena acción.",
+     "boost": true
+    },
     "smooth_30": {
      "ready": false,
      "how": "Solo para medir en local. En upgrades, smooth_30 calcula mundo, cámara, personaje y boca cada fotograma a 30 FPS. No planificar hasta verificar el coste en Actions.",

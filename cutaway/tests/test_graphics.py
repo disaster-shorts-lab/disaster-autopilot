@@ -71,3 +71,22 @@ assert.deepEqual(karaoke(ws,2).labels, ["EXPIRED"]);
 assert.ok(karaoke(ws,3).fontSize * 12 * 1.206 + 24 <= 900);
 assert.deepEqual(karaoke(ws,4).labels, ["#$%!"]);
 """], cwd=SRC.parent, check=True)
+
+
+def test_smooth_opening_is_test_only_and_does_not_restart():
+    import subprocess
+    import pytest
+    assert experiments.bank()["upgrade"]["options"]["hook_30"]["test_only"]
+    if not (SRC.parent / "node_modules/esbuild").exists():
+        pytest.skip("sin dependencias del render")
+    subprocess.run(["node", "-e", """
+const {outputFiles} = require("esbuild").buildSync({entryPoints:["src/upgrades.ts"],write:false,bundle:true,format:"cjs"});
+const {has,setUpgrades} = new Function("module", outputFiles[0].text + "; return module.exports;")({});
+const assert = require("node:assert/strict");
+for (const frame of [0,29,30,31,90,8]) {
+  setUpgrades(["hook_30"], frame, 30);
+  assert.equal(has("smooth_30"),frame < 30);
+  setUpgrades([],frame,30);
+  assert.equal(has("smooth_30"),false);
+}
+"""], cwd=SRC.parent, check=True)

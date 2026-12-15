@@ -264,9 +264,9 @@ function overlap(next?: SceneProps) {
 export const Episode: React.FC<EpisodeProps> = (p) => {
   setNarrator((p as { narrator?: string }).narrator);
   setSecondary((p as { secondary?: string }).secondary);   // personaje secundario del canal (cast: secondary, 14-12-2026)   // personaje de humor del canal (motor común, 13-12-2026)
-  setUpgrades((p as { upgrades?: string[] }).upgrades);   // mejoras en prueba del taller nocturno (14-12-2026)
   const titleFrames = Math.round((p.title?.seconds ?? 2.4) * p.fps);
   const frame = useCurrentFrame();
+  setUpgrades(p.upgrades, frame, p.fps);
   const words = React.useMemo(() => p.scenes.flatMap((s) => s.words ?? []), [p.scenes]);
   return (
     <SpeechCtx.Provider value={mouthAt(words, frame, p.voiceLevel?.[frame])}>
