@@ -1,0 +1,121 @@
+# Dirección visual para Claude · humor en 3D
+
+El acabado `clay_depth` es un prototipo local. Está apagado en el plan y en el validador de producción. No lo escribas en un episodio, ni siquiera de pruebas. Esta guía describe cómo revisarlo sin crear una producción, sin voz nueva y sin tocar los datos del canal.
+
+## Procedimiento para dirigir el próximo episodio
+
+Con el motor instalado, ejecuta desde la raíz donde estén `cutaway/` y `episodes/` los comandos siguientes. En el canal que recibe la copia, esa raíz es `motor/`. La carpeta de trabajo, el intérprete Python y las dependencias de Node son los mismos que en la vista previa normal.
+
+**Antes de pedir voz**, selecciona el episodio propio del canal. Cambia la ruta de Chrome si está instalado en otra ubicación.
+
+```bash
+export REMOTION_BROWSER_EXECUTABLE=/usr/bin/chromium
+EP=episodes/2026-12-15-free-meatball-01-en.json
+python -m cutaway.engine.preview "$EP" --direccion
+```
+
+El motor valida el guion original y activa `clay_depth` solo en una copia en memoria. Respeta las otras mejoras. Genera en `out/preview/<id>/direccion/` una hoja de control, `review.json`, `direccion.html` y una lista de tomas `direccion.json`. Si usas `--out CARPETA`, busca los archivos en `CARPETA/direccion/`. No se modifica la hoja normal. Si falla el control, corrige el problema indicado antes de usar cualquier comparación antigua.
+
+Abre `direccion.html`. La primera pareja compara la portada, las dos siguientes el medio segundo y el final de la apertura. Después el motor incluye una vista de cada lugar distinto hasta un máximo de doce pares. Las dos columnas conservan cámara y acción. Se reutilizan las capturas revisadas de esta ejecución. Revisa también la hoja completa, especialmente cuando un episodio tiene más lugares que el comparador.
+
+**Si ya hay un montaje con voz**, usa su carpeta de salida original. No hace falta abrir el JSON, preparar otra pista, medir silencios ni unir archivos de vídeo.
+
+```bash
+python -m cutaway.engine.motion_book --take /ruta/al/montaje --perfiles --out out/revision/aperturas.html
+```
+
+La carpeta debe contener `props.json` y `final.mp4` de la misma toma del motor, con tiempos reales y `voiceLevel`. La vista previa muda carece de esos datos. El comando usa el audio final y los tiempos de la voz limpia. Busca un fin de frase o, si no hay puntuación útil, una separación entre palabras con al menos tres fotogramas de energía baja. Si no puede cortar entre uno y cuatro segundos sin meterse en otra palabra o terminar el episodio, se detiene. Comprueba al oído que la unidad de sentido sea completa. Si la toma es antigua y no incluye la energía de la voz, conserva el audio y trabaja con la comparación de imágenes.
+
+| Botón | Cambio en la imagen | Comparación útil |
+|---|---|---|
+| A | Base del montaje sin los perfiles de luz y velocidad | Mirar el fondo y el gesto |
+| B | Materiales, luz y contacto con el suelo | A y B para decidir sobre el aspecto |
+| C | B con 30 actualizaciones del mundo 3D durante el primer segundo | B y C a velocidad normal y luego a la mitad |
+| D | B con 0,4 s de gesto fijo y flecha | B y D para decidir si se entiende mejor |
+
+Las cuatro versiones se calculan localmente con el comando de fragmentos del motor. El resto de los ajustes se conserva. El visor usa un reproductor y una sola pista a la vez. Activa «Mismo instante» en pausa para observar el mismo encuadre. Para reducir el trabajo a dos versiones, omite `--perfiles` y usa `--upgrade clay_depth` o `--upgrade hook_30`. Los fragmentos son opcionales y solo deben generarse cuando se hayan autorizado muestras locales.
+
+**Antes de aprobar** comprueba que la frase sea visible en la actuación. Si la voz dice que se esconde debajo de una mesa y aparece de pie, reescribe la frase para que el personaje reaccione al motivo del escondite o elige otra escena. El validador reconoce algunas expresiones literales en inglés. No deduce el significado de todos los guiones. Los dos visores son locales, sin red ni publicación.
+
+## Materiales automáticos en escenarios nuevos
+
+El motor estudia las piezas del kit al construir una habitación. Los nombres de los lugares y el canal son irrelevantes. Añade objetos porque la historia los necesita. No añadas un objeto solo para forzar un acabado.
+
+| Mobiliario observado | Selección automática |
+|---|---|
+| Cámara de televisión, foco de estudio o pie de micrófono | `acoustic` con paneles y luz de color |
+| Bola de discoteca, máquina tragaperras o recreativa | `deco` con molduras y patrón en las baldosas |
+| Estanterías industriales, taller, muestras o equipo de almacén | `panel` con protección baja, juntas y anclajes |
+| Sin indicios suficientes | Se respetan los colores y superficies originales |
+
+En una sala compatible, `finish` explícito manda sobre las reglas. Por ejemplo, `"finish": "oak"` viste la sala con madera y `"finish": "plain"` mantiene el acabado original de pared y suelo. Las ventanas, pabellones, exteriores y suelos con textura propia quedan fuera de esta selección. Esta opción no cambia ninguna medida ni el lugar de los muebles. La luz y la perspectiva exterior se calculan aparte. Los focos de color personalizados se configuran en `ClayDepth.ts`, en metros, cuando el lugar justifica una fuente concreta.
+
+## Empieza por lo que se debe entender
+
+1. **Un gesto y una causa.** Al tapar los subtítulos y silenciar el teléfono tiene que quedar claro quién se ha metido en un lío y qué lo provoca. En un chiste de propinas, por ejemplo, abre con susto en la caja y deja el plano del importe para el siguiente corte.
+2. **Tres distancias.** Reserva el frente para el protagonista. Pon el objeto que explica el chiste detrás y a un lado de su silueta. En el fondo muestra un rasgo del lugar, como una cafetera y ladrillo, una grada o un neón. Nada invade el espacio del personaje. La lente acompaña el gesto sin cruzar paredes.
+3. **La mirada tiene un recorrido.** Titular corto arriba, ojos en el centro, palabra hablada abajo. Evita que dos carteles, una lámpara y el titular ocupen el mismo hueco. Si compiten, cambia la cámara, la posición o la frase. Evita encoger el texto para que quepa todo.
+4. **Escala.** Mantén los objetos en metros, con suelo en y = 0 y persona de referencia de 1,8 m. El personaje ocupa como máximo un tercio de pantalla salvo el primer plano autorizado en pruebas. La cámara puede mostrar una cara en ese carril como máximo una vez de cada tres beats.
+5. **Una decisión por prueba.** Compara primero el material y la luz en la misma imagen. Después compara arranques usando el mismo audio y el mismo encuadre. No atribuyas a la iluminación una diferencia entre dos historias distintas.
+
+## Comparaciones manuales para investigar un plano
+
+Desde la raíz del motor, con Chromium y las dependencias del proyecto disponibles, usa un episodio de humor de ese mismo canal. El ejemplo corresponde al repositorio común.
+
+```bash
+export REMOTION_BROWSER_EXECUTABLE=/usr/bin/chromium
+EP=episodes/2026-12-14-brain-chip-01-en.json
+python -m cutaway.engine.preview "$EP" --out out/revision/base
+python -m cutaway.engine.lookbook out/revision/base/props.json --out out/revision/planos.html
+python -m cutaway.engine.lookbook out/revision/base/props.json --frames 0,15,29,60 --upgrade clay_depth --out out/revision/entrada.html
+python -m cutaway.engine.preview "$EP" --upgrade clay_depth --out out/revision/luz
+node cutaway/render/tools/check_sets.mjs --upgrade clay_depth
+```
+
+Abre `planos.html` para revisar la portada y otros lugares del episodio en dos columnas. `entrada.html` compara los mismos instantes de la apertura. La opción `--frames` acepta hasta 12 índices de fotograma. El comparador conserva los demás ajustes del archivo y genera un HTML autónomo con las capturas. No edita los archivos de origen. La revisión de imagen es muda y aproxima la boca si el archivo carece de información de audio. Para comparar la voz usa una toma disponible y sus tiempos reales.
+
+Para probar las variantes de entrada, usa `preview --upgrade clay_depth --upgrade hook_30` o sustituye la segunda opción por `hook_freeze`. Las fotos permiten comprobar el encuadre. Hace falta movimiento para decidir entre 15 y 30 imágenes distintas. Si ya hay un archivo de parámetros de una toma real y su audio de montaje alineado desde el segundo cero, el procedimiento de fragmentos es el siguiente.
+
+```bash
+python -m cutaway.engine.clip /ruta/params-con-voz.json /ruta/mezcla-alineada.wav out/revision/arranque.mp4 --frames 0-59
+```
+
+No uses la toma bruta sin alinear en ese comando. En el motor, `timeline.build` determina el margen inicial y `lips.envelope` lee la voz limpia tras las pausas. Los subtítulos, la boca y la mezcla deben compartir esa referencia. Si el primer segundo termina a mitad de frase, amplía el fragmento hasta el primer silencio natural. No envíes una prueba muda como ejemplo de actuación.
+
+## Qué hace cada pieza
+
+| Archivo de `cutaway/render/src` | Cómo ampliarlo |
+|---|---|
+| `ClayDepth.ts` | La pasada final reconstruye un punto en metros a partir de la profundidad y la cámara. Usa hasta dos focos de color por lugar. Cada fila contiene X, Y, Z, radio en metros y color hexadecimal. Empieza cerca de una lámpara o del letrero que justifica el color. Comprueba los negros y las letras claras. |
+| `KitSurfaces.ts` y `kit_places.json` | La regla `roomFinish` usa las piezas del kit. El campo opcional `finish` selecciona un material. `acoustic` añade paneles y tiras de luz, `deco` molduras y baldosas, `oak` listones de madera. Se aplica a la superficie existente de una sala sin ventanas ni textura de suelo propia. Conserva los demás campos. No tapes un hueco de ventana. |
+| `ClayDecor.ts` y `Toon3D.tsx` | La luz de la cafetería nace de lámparas suspendidas del techo. El expositor usa una bandeja con piezas modeladas. En el salón, estantes, libros y cuadro se distinguen en la vista frontal. Las piezas deben tocar su apoyo sin atravesarlo. |
+| `ClaySky.ts` | Las nubes del kit diurno forman un anillo de geometría 3D instanciada. El color procede del cielo del lugar. Se respetan las paletas nocturnas. Comprueba las esquinas en giros de cámara. |
+| `Toon3D.tsx` | El perfil aprovecha el contorno de luz del reparto, la proyección ya corregida y el posprocesado de suavizado existente. Una toma de detalle sin personaje no conserva su sombra. |
+
+## Criterios para escoger el acabado
+
+- Mira las imágenes cero, 15 y 29 y un cambio real de cámara. Comprueba que la sombra permanezca en los pies y que la iluminación quede anclada al escenario durante el giro.
+- En el móvil, lee el titular en una mirada. Comprueba que ojos, manos, carteles y la última palabra no queden ocultos. Evita que un cartel accesorio cuente una historia diferente.
+- Usa el resultado de `python -m pytest cutaway/tests -q`, TypeScript y `check_sets.mjs` en los dos modos. Revisa la hoja de contacto y todos los avisos. Un resultado verde no sustituye la decisión visual.
+- Mide los mismos 60 fotogramas con la misma máquina, cámara, voces y resolución. Alterna el orden y repite antes de afirmar que se ha ganado velocidad. Un resultado local no garantiza los diez minutos en Actions.
+- La aprobación de aspecto y la comprobación de coste son independientes. No habilites la opción automáticamente, no cambies el archivo de pausa, no ejecutes flujos y no publiques sin la orden correspondiente. Mantén el motor común en su repositorio. La copia del otro canal se actualiza mediante la sincronización normal.
+
+## Dos aperturas con la misma voz
+
+Usa `motion_book` para comparar una sola mejora con el audio del montaje. Se ejecuta en local y llama dos veces al comando de fragmentos. Necesita un `props.json` de 30 FPS con palabras y energía de voz limpia, además de la mezcla alineada con el segundo cero. Elige el último fotograma de una frase completa, entre 29 y 119 inclusive. El ejemplo recorta 69 imágenes, equivalentes a 2,30 s.
+
+```bash
+export REMOTION_BROWSER_EXECUTABLE=/usr/bin/chromium
+python -m cutaway.engine.motion_book /ruta/params-con-voz.json /ruta/mezcla-alineada.wav \
+    --last 68 --upgrade clay_depth --out out/revision/apertura.html
+```
+
+El HTML autónomo contiene los dos fragmentos con sonido. Se puede pausar, activar «Mismo instante» y alternar A y B para ver un detalle. Prueba después a media velocidad. Si necesitas revisar la fluidez, sustituye `clay_depth` por `hook_30`. Conserva las demás opciones de partida y evita mezclar dos perfiles de movimiento. Elige una pista que ya contenga la voz. El control de silencio detecta una pista vacía, pero no distingue una voz de la música.
+
+Haz primero la comparación gratuita de fotogramas con `lookbook`. Genera los fragmentos locales solo para las propuestas finalistas. Mantén estos HTML fuera de los repositorios públicos porque incluyen las imágenes y el audio. En la tienda revisa el titular cerca de las lámparas y en los exteriores deja las pistas importantes lejos de los bordes que pueden recortarse en vertical.
+
+## Cuando se cruzan dos textos
+
+En el aeropuerto y la estación de tren, la opción local `clay_depth` protege la lectura del titular cuando detrás aparece otro letrero. La franja difumina las letras del decorado bajo el título. Respeta las tomas de detalle y los primeros planos. Antes de añadir un escenario a `signs` en `HeadlineBand.ts`, comprueba si puedes recolocar el letrero físico sin perder el sentido del lugar. Compara los mismos fotogramas y revisa el coste local.
+
+Para repetir la prueba del aeropuerto con el episodio del 15 de diciembre, genera primero `props.json` con `preview`. Elige después `--frames 0,101,139,178` en `lookbook`. Asegúrate de que se distinguen los ojos y de que ninguna letra del panel amarillo se confunde con el coste de los zapatos o del cinturón.
