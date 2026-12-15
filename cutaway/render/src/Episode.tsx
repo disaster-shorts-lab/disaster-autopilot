@@ -1,3 +1,4 @@
+import { karaoke } from "./Karaoke";
 import { setNarrator, setSecondary } from "./Toon3D";
 import { has, setUpgrades } from "./upgrades";
 import React from "react";
@@ -69,14 +70,11 @@ const Captions: React.FC<{ scenes: SceneProps[]; mode?: string; pos?: string }> 
     const ws = vis.flatMap((s) => s.words);
     const i = ws.findIndex((x, j) => frame >= x.s && frame < (ws[j + 1]?.s ?? x.e + 6) && frame <= x.e + 10);
     if (i < 0) return null;
-    // grupos de hasta 3 palabras que nunca cruzan el final de una frase o una coma
-    let a = 0; for (let j = 0, n = 0; j <= i; j++) { if (n === 3 || (j > 0 && /[.!?,:]$/.test(ws[j - 1].w))) { a = j; n = 0; } n++; }
-    let e = a; while (e < ws.length && e - a < 3 && (e === a || !/[.!?,:]$/.test(ws[e - 1].w))) e++;
-    const grp = ws.slice(a, e);
+    const {start: a, labels, fontSize} = karaoke(ws, i);
     const k = EASE.out(clamp((frame - ws[a].s) / 3));
     return <div style={{ position: "absolute", left: 40, right: 40, top: 1600, textAlign: "center", transform: `scale(${0.85 + 0.15 * k})` }}>
-      {grp.map((w, j) => <span key={j} style={{ fontFamily: "Montserrat", fontWeight: 900, fontSize: 74, margin: "0 12px", color: a + j === i ? "#FFE14D" : "#fff",
-        WebkitTextStroke: "12px #000", paintOrder: "stroke fill", textShadow: "0 5px 0 rgba(0,0,0,.5)" }}>{w.w.replace(/^\^/, "").replace(/[.,;:!?"]+$/g, "").toUpperCase().replace(/^(\w)\w*$/, (m) => (w.w.startsWith("^") ? m[0] + "#$%!" : m))}</span>)}
+      {labels.map((label, j) => <span key={j} style={{ fontFamily: "Montserrat", fontWeight: 900, fontSize, whiteSpace: "nowrap", fontKerning: "none", margin: "0 12px", color: a + j === i ? "#FFE14D" : "#fff",
+        WebkitTextStroke: "12px #000", paintOrder: "stroke fill", textShadow: "0 5px 0 rgba(0,0,0,.5)" }}>{label}</span>)}
     </div>;
   }
   if (mode === "word") {   // una sola palabra cada vez, grande y amarilla (medido en explicativos virales: obliga a seguir mirando)

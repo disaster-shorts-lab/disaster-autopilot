@@ -53,3 +53,21 @@ def test_local_fps_cannot_be_smuggled_into_production():
     assert any("solo se puede medir" in err for err in validate(ep))
     ep["upgrades"] = ["rim_light"]
     assert any("única mejora" in err for err in validate(ep))
+
+
+def test_long_caption_never_spills_out_of_the_phone():
+    import subprocess
+    import pytest
+    if not (SRC.parent / "node_modules/esbuild").exists():
+        pytest.skip("sin dependencias del render")
+    subprocess.run(["node", "-e", """
+const {outputFiles} = require("esbuild").buildSync({entryPoints:["src/Karaoke.ts"],write:false,bundle:true,format:"cjs"});
+const {karaoke} = new Function("module", outputFiles[0].text + "; return module.exports;")({});
+const assert = require("node:assert/strict");
+const ws = ["His","subscription","expired.","WWWWWWWWWWWW","^secret"].map(w=>({w}));
+assert.deepEqual(karaoke(ws,0).labels, ["HIS","SUBSCRIPTION"]);
+assert.deepEqual(karaoke(ws,0), karaoke(ws,1));
+assert.deepEqual(karaoke(ws,2).labels, ["EXPIRED"]);
+assert.ok(karaoke(ws,3).fontSize * 12 * 1.206 + 24 <= 900);
+assert.deepEqual(karaoke(ws,4).labels, ["#$%!"]);
+"""], cwd=SRC.parent, check=True)
