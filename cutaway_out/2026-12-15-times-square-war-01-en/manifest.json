@@ -1,0 +1,69 @@
+{
+  "episode_id": "2026-12-15-times-square-war-01-en",
+  "title": "Can You Survive Times Square on New Year's Eve?",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.99,
+  "duration_s": 33.0,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 4.03
+    },
+    {
+      "id": "s2",
+      "start_s": 4.03,
+      "seconds": 5.77
+    },
+    {
+      "id": "s3",
+      "start_s": 9.8,
+      "seconds": 6.37
+    },
+    {
+      "id": "s4",
+      "start_s": 16.17,
+      "seconds": 6.37
+    },
+    {
+      "id": "s5",
+      "start_s": 22.53,
+      "seconds": 5.6
+    },
+    {
+      "id": "s6",
+      "start_s": 28.13,
+      "seconds": 4.87
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 2.5,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 67.9,
+      "local_moving_pct": 67.7,
+      "dead_pct": 32.1,
+      "longest_dead_s": 0.03,
+      "moving_area_pct": 14.6,
+      "composition_change_s": 1.94,
+      "hard_cuts": 4
+    },
+    "duration_s": 33.0,
+    "lufs": -14.3,
+    "size_mb": 13.4
+  },
+  "audio_sync": {
+    "cuts": 5,
+    "on_beat_pct": 100.0,
+    "median_offset_ms": 39
+  }
+}
