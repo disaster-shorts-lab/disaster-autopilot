@@ -9,13 +9,13 @@
  * ========================================================================================== */
 import placesData from "./kit_places.json";
 import { has } from "./upgrades";
-import { finishRoom, type RoomFinish } from "./KitSurfaces";
+import { finishRoom, roomFinish, type RoomFinish } from "./KitSurfaces";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type O = Record<string, any>;
 export type KitPlace = {
   name: string; desc: string; indoor: boolean; deep?: boolean; size?: "arena";
-  finish?: RoomFinish;
+  finish?: RoomFinish | "plain";
   wall?: string; side?: string; ceil?: string; floor?: string; floorTex?: [string, string, string]; ground?: string;
   sky?: [string, string]; horizon?: string; light?: [string, string, string, number]; windows?: boolean; ceilH?: number;
   sign?: [string, string, string]; signY?: number; signX?: number; bare?: boolean; props: [string, number, number, number?, O?][];
@@ -67,8 +67,9 @@ function build(A: O, p: KitPlace, name: string, z0: number, hx: number) {
     if (p.windows && winX.length) A.wallWithHoles(k, 2 * hx + 3, wh, z0, wall, winX.map((x) => [x, 1.75, 1.5, 1.3]));
     else {
       const back = k.box(2 * hx + 3, wh, 0.3, wall, 0, wh / 2, z0, 0.05);
-      if (p.finish && !p.floorTex && has("clay_depth")) {
-        finishRoom(p.finish, back, fl, 2 * hx + 3, wh, A.ROOMS[name].ceil, floorSize);
+      const finish = has("clay_depth") ? roomFinish(p) : undefined;
+      if (finish) {
+        finishRoom(finish, back, fl, 2 * hx + 3, wh, A.ROOMS[name].ceil, floorSize);
       }
     }
     k.box(2 * hx, 0.14, 0.04, A.shade(wall, 0.7), 0, 0.07, z0 + 0.17, 0.005);   // rodapié

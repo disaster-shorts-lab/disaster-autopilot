@@ -2,7 +2,25 @@
  * centro de la pared a ras de suelo. Se pintan una vez al construir la habitación. */
 import * as THREE from "three";
 
-export type RoomFinish = "acoustic" | "deco" | "oak";
+export type RoomFinish = "acoustic" | "deco" | "oak" | "panel";
+type Room = {
+  indoor: boolean; finish?: RoomFinish | "plain"; windows?: boolean; floorTex?: unknown;
+  size?: string; props: readonly (readonly [string, ...unknown[]])[];
+};
+
+/** Se decide una vez al construir la sala. El mobiliario funciona también en escenarios nuevos.
+ * Nunca se pinta sobre un hueco, un suelo propio o la grada de un pabellón. */
+export function roomFinish(p: Room): RoomFinish | undefined {
+  if (!p.indoor || p.windows || p.floorTex || p.size === "arena" || p.finish === "plain") return;
+  if (p.finish) return p.finish;
+  const props = new Set(p.props.map(([kind]) => kind));
+  if (props.has("tv_camera") || props.has("studio_light") || props.has("mic_stand")) return "acoustic";
+  if (props.has("disco_ball") || props.has("slot_machine") || props.has("arcade")) return "deco";
+  if (["rack", "tool_wall", "car_lift", "road_case", "shopping_cart", "tp_stack",
+       "sample_stand", "sauce_pot", "meatball_tower"].some(kind => props.has(kind))) return "panel";
+  // Ninguna pista suficiente para elegir un material. Conservar la superficie del artista.
+  return;
+}
 type Brush = CanvasRenderingContext2D;
 type Surface = THREE.Mesh<THREE.BufferGeometry, THREE.MeshStandardMaterial | THREE.MeshToonMaterial>;
 
@@ -89,6 +107,30 @@ function oak(c: Brush, halfWidth: number, height: number) {
   c.fillRect(-halfWidth, 0.8, halfWidth * 2, 0.06);
 }
 
+/** Paneles prefabricados de 1,20 m con juntas, zócalo de protección y anclajes.
+ * Los tonos son translúcidos y conservan la paleta elegida para cada habitación. */
+function panel(c: Brush, halfWidth: number, height: number) {
+  const pitch = 1.2;
+  for (let i = -Math.ceil(halfWidth / pitch); i * pitch < halfWidth; i++) {
+    const x = (i + 0.5) * pitch;
+    c.fillStyle = "rgba(32,34,52,.21)";
+    c.fillRect(x - 0.014, 0, 0.019, height);
+    c.fillStyle = "rgba(255,255,255,.32)";
+    c.fillRect(x + 0.005, 0, 0.012, height);
+    for (let y = 0.35; y < height; y += 0.95) {
+      for (const sign of [-1, 1]) {
+        c.fillStyle = "rgba(38,40,52,.3)";
+        c.beginPath(); c.arc(x + 0.055 * sign, y, 0.015, 0, 2 * Math.PI); c.fill();
+      }
+    }
+  }
+  c.fillStyle = "rgba(23,39,67,.2)";
+  c.fillRect(-halfWidth, 0, 2 * halfWidth, 0.84);
+  c.fillRect(-halfWidth, 0.96, 2 * halfWidth, 0.06);
+  c.fillStyle = "rgba(255,248,218,.35)";
+  c.fillRect(-halfWidth, 1.02, 2 * halfWidth, 0.024);
+}
+
 function flooring(c: Brush, kind: RoomFinish) {
   // Módulo de 2,4 × 2,4 m. El centro permanece tranquilo para leer las piernas y los pies.
   const planks = kind === "acoustic", step = planks ? 0.4 : 1.2;
@@ -136,6 +178,6 @@ function paint(mesh: Surface, wall: boolean, metersX: number, metersY: number, r
 
 export function finishRoom(kind: RoomFinish, wall: Surface, floor: Surface, wallWidth: number, wallHeight: number, ceil: number, floorSize: readonly [number, number]) {
   const brush = paint(wall, true, wallWidth, ceil, 1, wallHeight / ceil);
-  ({ acoustic, deco, oak })[kind](brush, wallWidth / 2, ceil);
+  ({ acoustic, deco, oak, panel })[kind](brush, wallWidth / 2, ceil);
   flooring(paint(floor, false, 2.4, 2.4, floorSize[0] / 2.4, floorSize[1] / 2.4), kind);
 }

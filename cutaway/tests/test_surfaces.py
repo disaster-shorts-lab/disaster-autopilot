@@ -14,7 +14,7 @@ def test_finished_rooms_have_a_continuous_wall_and_an_unpainted_floor():
     for name, kind in {"streamer": "acoustic", "clubhall": "deco", "techstore": "oak"}.items():
         assert rooms[name]["finish"] == kind
     for p in rooms.values():
-        assert p["finish"] in ("acoustic", "deco", "oak")
+        assert p["finish"] in ("acoustic", "deco", "oak", "panel", "plain")
         assert p["indoor"] and not p.get("windows") and not p.get("floorTex")
 
 
@@ -43,7 +43,7 @@ const tools = {Kit, THREE:T, SETS:{}, ROOMS:{}, SUN:{}, CAMS:{}, INDOOR:new Set(
   flat:(k,c,w,d)=>k.floor=mesh(w,d,0), shade:()=>0, camera:k=>k};
 // Aislar el acabado en la construcción del kit sin muebles, ventanas ni carteles.
 kit.KIT_PLACES.splice(0, kit.KIT_PLACES.length,
-  ...["acoustic","deco","oak"].map(finish=>({name:finish,finish,indoor:true,deep:true,props:[]})));
+  ...["acoustic","deco","oak","panel"].map(finish=>({name:finish,finish,indoor:true,deep:true,props:[]})));
 kit.installKitSets(tools);
 for (const build of Object.values(tools.SETS)) {
   kit.setUpgrades([]);
@@ -69,3 +69,26 @@ for (const build of Object.values(tools.SETS)) {
   assert.deepEqual(room.back.material.map.repeat.toArray(),[1,10/4.6]);
 }
 """], cwd=RENDER, check=True)
+
+
+def test_new_rooms_pick_a_finish_by_furniture_not_by_name():
+    if not (RENDER / "node_modules/esbuild").exists():
+        pytest.skip("sin dependencias del render")
+    subprocess.run(["node", "-e", """
+const assert=require("node:assert/strict");
+const {outputFiles}=require("esbuild").buildSync({entryPoints:["src/KitSurfaces.ts"],
+    bundle:true,format:"cjs",platform:"node",external:["three"],write:false});
+const {roomFinish}=new Function("module","require",outputFiles[0].text+"; return module.exports;")({},require);
+const room = {name:"escenario_inventado",indoor:true,props:[["rack",0,-3]]};
+assert.equal(roomFinish(room),"panel");
+assert.equal(roomFinish({...room, finish:"oak"}),"oak");
+for(const opt of [{finish:"plain"},{windows:true},{floorTex:["tiles"]},{size:"arena"},{indoor:false},{props:[]}])
+  assert.equal(roomFinish({...room,...opt}),undefined);
+for(const [kind,want] of [["tv_camera","acoustic"],["arcade","deco"],["plant",undefined]])
+  assert.equal(roomFinish({...room,props:[[kind,0,-1]]}),want);
+const all=require("./src/kit_places.json").places;
+for (const p of all) if (p.finish && p.finish!=="plain") assert.equal(roomFinish(p),p.finish);
+const summary={};
+for(const p of all) if(!p.finish && roomFinish(p)) (summary[roomFinish(p)]??=[]).push(p.name);
+console.log(JSON.stringify(summary));
+"""], cwd=RENDER,check=True)
