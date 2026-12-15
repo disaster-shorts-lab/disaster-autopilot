@@ -36,3 +36,38 @@ def test_changes_only_the_chosen_option_and_exports_no_script(tmp_path, monkeypa
     assert calls[0] == {**calls[1], "upgrades": ["rim_light"]}
     assert "NO EXPORTAR" not in report.read_text()
     assert report.read_text().count("data:image/jpeg;base64") == 4
+
+
+def test_direction_compares_the_opening_and_each_new_background(tmp_path, monkeypatch):
+    props = sample()
+    # El escenario puede cambiar dentro de una escena.
+    props["scenes"][1]["visual"]["beats"].append(dict(at=1, bg="toon_cinema"))
+    reviewed = [0, 49, 78, 107, 163, 199, 282]
+    plan = lookbook.direction_frames(props, reviewed)
+    assert list(plan) == [0, 15, 29, 107, 163, 199, 282]
+    assert plan[107] == "toon_cinema"
+    for frame in reviewed:
+        (tmp_path / f"f{frame:05}.jpg").write_bytes(b"revisado")
+    calls = []
+
+    def stills(cmd, **kwargs):
+        data = json.loads(Path(cmd[2]).read_text())
+        calls.append((data["upgrades"], cmd[4]))
+        for frame in cmd[4].split(","):
+            (Path(cmd[3]) / f"f{int(frame):05}.jpg").write_bytes(b"nuevo")
+
+    monkeypatch.setattr(lookbook.subprocess, "run", stills)
+    report = lookbook.direction(props, reviewed, tmp_path)
+    assert calls == [(["rim_light"], "0,15,29,107,163,199,282"), (["rim_light", "clay_depth"], "15,29")]
+    assert report.read_text().count("data:image/jpeg;base64,") == 14
+    assert props["upgrades"] == ["rim_light", "clay_depth"]
+    assert json.loads((tmp_path / "direccion.json").read_text())["planos"][-1]["escenario"] == "toon_streamer"
+
+
+def test_direction_requires_3d_and_limits_the_number_of_pairs():
+    p = sample()
+    p["scenes"][0]["visual"]["bg"] = "paper"
+    with pytest.raises(ValueError, match="toon_"):
+        lookbook.direction_frames(p, [0])
+    p["scenes"] = [dict(start=i*10, frames=10, visual=dict(bg=f"toon_{i}")) for i in range(30)]
+    assert len(lookbook.direction_frames(p, list(range(5, 300, 10)))) == 12

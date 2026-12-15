@@ -50,25 +50,78 @@ def variants(props: dict, upgrade: str) -> tuple[dict, dict]:
     return ({**props, "upgrades": base}, {**props, "upgrades": base + [upgrade]})
 
 
-def comparison(props: dict, upgrade: str, frames: list[int]) -> str:
+def direction_frames(props: dict, reviewed: list[int]) -> dict[int, str]:
+    """Portada, medio segundo, fin del arranque y un plano ya revisado por cada lugar.
+
+    La hoja de control recorre todos los cortes. La comparación se limita a doce pares.
+    """
+    fps, total = props["fps"], props["total_frames"]
+    def place(f):
+        for scene in props["scenes"]:
+            pos = f - scene["start"]
+            if not 0 <= pos < scene["frames"]:
+                continue
+            v = scene["visual"]
+            bg = v.get("bg")
+            for beat in v.get("beats", []):
+                if beat.get("at", 0) * fps > pos + .001:
+                    break
+                bg = beat.get("bg") or bg
+            return bg or ""
+        return ""
+    frames = {f: place(f) for f in (0, fps // 2, fps - 1) if f < total}
+    if not frames[0].startswith("toon_"):
+        raise ValueError("la dirección visual necesita una apertura de humor en un escenario toon_*")
+    for f in reviewed:
+        if len(frames) >= 12:
+            break
+        name = place(f)
+        if name.startswith("toon_") and name not in frames.values():
+            frames[f] = name
+    return dict(sorted(frames.items()))
+
+
+def direction(props: dict, reviewed: list[int], folder: Path) -> Path:
+    """Usa solo los fotogramas de la revisión que acaba de superar la variante local."""
+    plan = direction_frames(props, reviewed)
+    saved = {f: (folder / f"f{f:05}.jpg").read_bytes() for f in plan if f in reviewed}
+    report = comparison(props, "clay_depth", list(plan), reviewed_images=saved, labels=plan)
+    dest = folder / "direccion.html"
+    dest.write_text(report, encoding="utf-8")
+    (folder / "direccion.json").write_text(json.dumps({
+        "perfil": "clay_depth", "fps": props["fps"], "solo_local": True,
+        "planos": [{"fotograma": f, "escenario": bg} for f, bg in plan.items()]
+    }, ensure_ascii=False, indent=2), encoding="utf-8")
+    return dest
+
+
+def comparison(props: dict, upgrade: str, frames: list[int], *,
+               reviewed_images: dict[int, bytes] | None = None, labels: dict[int, str] | None = None) -> str:
     """Incluye solo los JPEG de comparación. No incorpora el guion ni las rutas del equipo."""
     pairs = []
+    saved = reviewed_images or {}
+    if saved and upgrade not in (props.get("upgrades") or []):
+        raise ValueError("las capturas existentes no corresponden a la mejora")
     with TemporaryDirectory() as tmp:
         for i, data in enumerate(variants(props, upgrade)):
             folder = Path(tmp) / str(i)
             folder.mkdir()
             spec = folder / "props.json"
             spec.write_text(json.dumps(data), encoding="utf-8")
-            subprocess.run(["node", "tools/stills.mjs", str(spec), str(folder), ",".join(map(str, frames))],
+            missing = frames if i == 0 else [f for f in frames if f not in saved]
+            if not missing:
+                continue
+            subprocess.run(["node", "tools/stills.mjs", str(spec), str(folder), ",".join(map(str, missing))],
                            cwd=RENDER, check=True, timeout=900)
         for f in frames:
             images = []
             for i, caption in enumerate(("Base", upgrade)):
-                image = (Path(tmp) / str(i) / f"f{f:05}.jpg").read_bytes()
+                image = saved[f] if i and f in saved else (Path(tmp) / str(i) / f"f{f:05}.jpg").read_bytes()
                 src = base64.b64encode(image).decode("ascii")
                 images.append(f'<figure><figcaption>{html.escape(caption)}</figcaption>'
                               f'<img alt="{html.escape(caption)}" src="data:image/jpeg;base64,{src}"></figure>')
-            pairs.append(f'<article><h2>Fotograma {f} · {f / props["fps"]:.2f} s</h2>'
+            place = " · " + html.escape(labels[f]) if labels else ""
+            pairs.append(f'<article><h2>Fotograma {f} · {f / props["fps"]:.2f} s{place}</h2>'
                          f'<div>{"".join(images)}</div></article>')
     return """<!doctype html><html lang="es"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
