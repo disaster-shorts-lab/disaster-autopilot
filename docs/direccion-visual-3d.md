@@ -51,3 +51,17 @@ No uses la toma bruta sin alinear en ese comando. En el motor, `timeline.build` 
 - Usa el resultado de `python -m pytest cutaway/tests -q`, TypeScript y `check_sets.mjs` en los dos modos. Revisa la hoja de contacto y todos los avisos. Un resultado verde no sustituye la decisión visual.
 - Mide los mismos 60 fotogramas con la misma máquina, cámara, voces y resolución. Alterna el orden y repite antes de afirmar que se ha ganado velocidad. Un resultado local no garantiza los diez minutos en Actions.
 - La aprobación de aspecto y la comprobación de coste son independientes. No habilites la opción automáticamente, no cambies el archivo de pausa, no ejecutes flujos y no publiques sin la orden correspondiente. Mantén el motor común en su repositorio. La copia del otro canal se actualiza mediante la sincronización normal.
+
+## Dos aperturas con la misma voz
+
+Usa `motion_book` para comparar una sola mejora con el audio del montaje. Se ejecuta en local y llama dos veces al comando de fragmentos. Necesita un `props.json` de 30 FPS con palabras y energía de voz limpia, además de la mezcla alineada con el segundo cero. Elige el último fotograma de una frase completa, entre 29 y 119 inclusive. El ejemplo recorta 69 imágenes, equivalentes a 2,30 s.
+
+```bash
+export REMOTION_BROWSER_EXECUTABLE=/usr/bin/chromium
+python -m cutaway.engine.motion_book /ruta/params-con-voz.json /ruta/mezcla-alineada.wav \
+    --last 68 --upgrade clay_depth --out out/revision/apertura.html
+```
+
+El HTML autónomo contiene los dos fragmentos con sonido. Se puede pausar, activar «Mismo instante» y alternar A y B para ver un detalle. Prueba después a media velocidad. Si necesitas revisar la fluidez, sustituye `clay_depth` por `hook_30`. Conserva las demás opciones de partida y evita mezclar dos perfiles de movimiento. Elige una pista que ya contenga la voz. El control de silencio detecta una pista vacía, pero no distingue una voz de la música.
+
+Haz primero la comparación gratuita de fotogramas con `lookbook`. Genera los fragmentos locales solo para las propuestas finalistas. Mantén estos HTML fuera de los repositorios públicos porque incluyen las imágenes y el audio. En la tienda revisa el titular cerca de las lámparas y en los exteriores deja las pistas importantes lejos de los bordes que pueden recortarse en vertical.

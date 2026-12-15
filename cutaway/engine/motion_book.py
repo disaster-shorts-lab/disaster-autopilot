@@ -1,0 +1,112 @@
+"""Compara dos aperturas cortas con el mismo audio local, sin generar una voz nueva.
+
+python -m cutaway.engine.motion_book props.json mezcla.wav --last 68 --out apertura.html
+"""
+from __future__ import annotations
+
+import argparse
+import base64
+import html
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from . import clip, lookbook, qa
+from .validate import SPEC
+
+
+def check_inputs(props: dict, audio: Path, last: int, upgrade: str) -> None:
+    fps = props["fps"]
+    if fps != 30 or not 29 <= last < min(4 * fps, props["total_frames"] - 1):
+        raise ValueError("elige entre uno y cuatro segundos de una toma de 30 FPS, sin incluir el episodio entero")
+    lookbook.frames_for(props, None)
+    if not clip.words_in(props, 0, last):
+        raise ValueError("se necesitan tiempos de voz en la apertura")
+    if len(props.get("voiceLevel") or []) <= last or not any(props["voiceLevel"][:last+1]):
+        raise ValueError("falta la energía de la voz limpia para sincronizar la boca")
+    if not audio.is_file() or qa.duration(audio) + .001 < (last + 1) / fps:
+        raise ValueError("la pista local debe cubrir toda la apertura desde el instante cero")
+    flags = set(props.get("upgrades") or []) - {upgrade}
+    if upgrade in {"hook_freeze", "hook_30", "smooth_30"} and flags & {"hook_freeze", "hook_30", "smooth_30"}:
+        raise ValueError("elige una sola opción de movimiento en cada comparación")
+
+
+def viewer(label: str, a: bytes, b: bytes) -> str:
+    """Un único reproductor impide que se solapen las voces. El HTML viaja sin el guion."""
+    return """<!doctype html><html lang="es"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dos aperturas con la misma voz</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;width:min(94%,820px);color:#fff;background:#11182a;font:16px/1.5 system-ui}
+main{min-height:100vh;display:flex;align-items:center;gap:4vw}video{width:min(44vw,42vh);border-radius:16px;aspect-ratio:9/16;background:#050812}
+h1{font-size:clamp(23px,3vw,40px);line-height:1.08;margin:10px 0}p{color:#c1cde3}
+button{font:inherit;padding:10px 12px;color:inherit;background:#253050;border:1px solid #495269;border-radius:10px;cursor:pointer;margin:4px 0}
+button[aria-pressed=true]{color:#11182a;background:#c5f78e}
+@media(max-width:640px){main{flex-direction:column;padding:14px 0;gap:8px}video{width:min(88vw,30vh)}}
+</style><main><video controls playsinline preload="auto" aria-label="Fragmento con voz"></video>
+<section><strong>COMPARACIÓN LOCAL</strong><h1>Un cambio, la misma voz</h1>
+<p>Compara el primer gesto, el fondo y la lectura del titular. Pausa y activa «Mismo instante» para alternar sin perder el encuadre.</p>
+<button data-index="0" aria-pressed="true">A · Base</button>
+<button data-index="1" aria-pressed="false">B · """ + html.escape(label) + """</button>
+<br><button id="lock" aria-pressed="false">Mismo instante</button>
+<button id="slow" aria-pressed="false">Velocidad ½</button>
+<p role="status"></p></section></main>
+<script>
+const files=""" + json.dumps(["data:video/mp4;base64," + base64.b64encode(x).decode("ascii") for x in (a,b)]) + """;
+const player=document.querySelector('video'), modes=document.querySelectorAll('[data-index]'), speed=document.querySelector('#slow');
+const lock=document.querySelector('#lock');
+let rate=1, locked=false;
+lock.onclick=()=>{locked=!locked;lock.setAttribute('aria-pressed',String(locked))};
+function select(i,play){
+  const when=locked ? player.currentTime : 0, paused=player.paused;
+  player.pause();
+  player.onloadedmetadata=()=>{if(when>0)player.currentTime=when};
+  player.src=files[i];
+  player.playbackRate=rate;
+  modes.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
+  if(play && (!locked || !paused))player.play().catch(()=>{document.querySelector('[role=status]').textContent='Pulsa el botón de reproducción del vídeo.'});
+}
+modes.forEach((b,i)=>b.onclick=()=>select(i,true));
+speed.onclick=()=>{rate=(rate===1 ? .5 : 1);player.playbackRate=rate;speed.setAttribute('aria-pressed',String(rate===.5))};
+select(0,false);
+</script></html>"""
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("props", type=Path)
+    ap.add_argument("audio", type=Path)
+    ap.add_argument("--last", type=int, required=True, help="último fotograma incluido, de 29 a 119")
+    ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--upgrade", choices=[u for u in SPEC["upgrades"] if u != "cam_sfx"], default="clay_depth")
+    args = ap.parse_args(argv)
+    if args.out.suffix.lower() != ".html" or args.out.resolve() in (args.props.resolve(), args.audio.resolve()):
+        ap.error("elige un archivo de salida .html independiente")
+    props = json.loads(args.props.read_text(encoding="utf-8"))
+    try:
+        check_inputs(props, args.audio, args.last, args.upgrade)
+    except ValueError as exc:
+        ap.error(str(exc))
+    clips = []
+    with TemporaryDirectory() as tmp:
+        spec = Path(tmp) / "props.json"
+        for i, variant in enumerate(lookbook.variants(props, args.upgrade)):
+            spec.write_text(json.dumps(variant), encoding="utf-8")
+            output = Path(tmp) / f"{i}.mp4"
+            code = clip.main([str(spec), str(args.audio.resolve()), str(output), "--frames", f"0-{args.last}"])
+            if code:
+                return code
+            streams = qa._probe(output)["streams"]
+            if not any(s["codec_type"] == "audio" for s in streams) or not any(
+                s["codec_type"] == "video" and int(s.get("nb_frames", 0)) == args.last + 1 for s in streams
+            ) or qa._black(output) or (qa._loudness(output) or -100) <= -70:
+                raise ValueError("el fragmento está incompleto, en silencio o contiene imágenes negras")
+            clips.append(output.read_bytes())
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(viewer(args.upgrade, *clips), encoding="utf-8")
+    print(f"Dos aperturas de {args.last + 1} fotogramas en {args.out}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
