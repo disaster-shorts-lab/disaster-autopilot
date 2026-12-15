@@ -555,7 +555,10 @@ def review(ep_id: str, contact: Path) -> tuple[bool, list[str]]:
     script = [(s.get("id"), s.get("narration")) for s in ep.get("scenes") or []]
     txt, model, _ = free_ai.preguntar(REVIEW.format(script=json.dumps(script, ensure_ascii=False)), imagenes=[contact.read_bytes()], timeout=200)
     r = _parse(txt)
-    return bool(r.get("ok")), [str(x) for x in r.get("problems") or []] + [f"(revisado por {model})"]
+    problems = r.get("problems")
+    if type(r.get("ok")) is not bool or not isinstance(problems, list) or not all(isinstance(x, str) for x in problems):
+        raise ValueError("respuesta visual incompleta o sin veredicto booleano")
+    return r["ok"] and not problems, problems + [f"(revisado por {model})"]
 
 
 # ------------------------------------------------------------------ Buffer: sitio libre (plan gratis)
@@ -572,14 +575,20 @@ def _buffer(query: str, key: str) -> dict:
 def buffer_scheduled(key: str) -> int:
     """Publicaciones programadas ahora mismo en el Buffer del canal (todas sus organizaciones). Solo lectura."""
     n = 0
-    for org in (_buffer("query { account { organizations { id } } }", key).get("account") or {}).get("organizations") or []:
+    orgs = (_buffer("query { account { organizations { id } } }", key).get("account") or {}).get("organizations")
+    if not isinstance(orgs, list) or not orgs:
+        raise ValueError("Buffer no devolvió las organizaciones")
+    for org in orgs:
         q = ('query { posts(input: { organizationId: %s, filter: { status: [scheduled] } }%s) '
              '{ edges { node { id } } } }')
         try:
             data = _buffer(q % (json.dumps(str(org["id"])), ", first: 100"), key)
         except RuntimeError:   # por si la API no acepta «first»: la página por defecto basta para saber si hay sitio
             data = _buffer(q % (json.dumps(str(org["id"])), ""), key)
-        n += len(((data.get("posts") or {}).get("edges")) or [])
+        edges = (data.get("posts") or {}).get("edges")
+        if not isinstance(edges, list):
+            raise ValueError("Buffer no devolvió las publicaciones programadas")
+        n += len(edges)
     return n
 
 
