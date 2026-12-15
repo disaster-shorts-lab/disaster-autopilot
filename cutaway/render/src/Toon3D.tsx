@@ -4,6 +4,7 @@
 // Todo depende de `t` (determinista). Earl pisa en pantalla y ≈ 1500 px: la cámara está ajustada para que ahí caiga el césped (z ≈ 2).
 import React, { useContext, useLayoutEffect, useMemo, useRef } from "react";
 import { expression, squash } from "./Acting";
+import { drawEyes, faceSurface } from "./ClayEyes";
 import { cloudRing } from "./ClaySky";
 import { brickFinish, pastryParts, sunsetPrint } from "./ClayDecor";
 import { setStudio, studioShader, studioUniforms } from "./ClayDepth";
@@ -2640,12 +2641,15 @@ function buildEarl3D(k: Kit) {
   k.ups.push((t) => { halo.position.y = 0.78 + 0.03 * Math.sin(t * 3); });
   // cara: textura en un plano curvo delante de la calavera
   const fc = document.createElement("canvas"); fc.width = 256; fc.height = 256; const fx = fc.getContext("2d")!; const ft = new THREE.CanvasTexture(fc); ft.colorSpace = THREE.SRGBColorSpace;
-  const face = new THREE.Mesh(new THREE.SphereGeometry(0.318, 24, 16, Math.PI * 0.24, Math.PI * 0.52, Math.PI * 0.26, Math.PI * 0.5), new THREE.MeshBasicMaterial({ map: ft, transparent: true }));
+  const eyes = { x: 92, y: 100, rx: 25, ry: 28, iris: "#475465", brow: "#7a4a22", thickness: 11 };
+  const face = new THREE.Mesh(faceSurface(eyes, 0.318, Math.PI * 0.24, Math.PI * 0.52, Math.PI * 0.26, Math.PI * 0.5), new THREE.MeshBasicMaterial({ map: ft, transparent: true }));
   face.position.set(0, 0.3, 0); face.rotation.y = -Math.PI / 2 + Math.PI / 2; head.add(face);
-  const drawFace = (mood: string, open: number, t: number) => {
+  const drawFace = (p: Person3D, open: number, t: number) => {
+    const { mood } = p;
     const c = fx; c.clearRect(0, 0, 256, 256); c.lineWidth = 7; c.strokeStyle = "#1d1d22";
     const blink = Math.sin(t * 2.1) > 0.985;
-    [[92, 100], [164, 100]].forEach(([x, y], i) => {
+    if (has("clay_depth")) drawEyes(c, eyes, p, t, open);
+    else [[92, 100], [164, 100]].forEach(([x, y], i) => {
       c.save();
       if (has("cartoon_face") && !blink && (mood === "shock" || mood === "scared")) {
         const pop = 1 + 0.14 * Math.max(0, Math.sin(t * 13));
@@ -2687,7 +2691,7 @@ function buildEarl3D(k: Kit) {
     beard.position.y = 0.3 - 0.03 * open;
     const useL = (run || walk) ? false : r[0] > r[2], Pp = useL ? PL : PR, Po = useL ? PR : PL;
     crown.visible = p.prop === "crown"; halo.visible = p.prop === "halo"; Pp.beer.visible = p.prop === "beer"; Pp.flag.visible = p.prop === "flag"; Pp.phone.visible = p.prop === "phone"; Pp.pbank.visible = p.prop === "powerbank"; Pp.banana.visible = p.prop === "banana"; Pp.ruler.visible = p.prop === "ruler"; Po.beer.visible = Po.flag.visible = Po.phone.visible = Po.pbank.visible = Po.banana.visible = Po.ruler.visible = false;
-    drawFace(p.mood, open, t);
+    drawFace(p, open, t);
   };
   root.updateMatrixWorld(true);
   const hgt = new THREE.Box3().setFromObject(root).max.y;
@@ -2740,15 +2744,18 @@ function buildRocco3D(k: Kit) {
   });
   const nose = k.ball(0.055, 0x1d1d22, 0, 0.24, 0.31, head); nose.scale.set(1.2, 0.85, 1);
   const fc = document.createElement("canvas"); fc.width = 256; fc.height = 256; const fx = fc.getContext("2d")!; const ft = new THREE.CanvasTexture(fc); ft.colorSpace = THREE.SRGBColorSpace;
-  const face = new THREE.Mesh(new THREE.SphereGeometry(0.312, 24, 16, Math.PI * 0.2, Math.PI * 0.6, Math.PI * 0.24, Math.PI * 0.56), new THREE.MeshBasicMaterial({ map: ft, transparent: true }));
+  const eyes = { x: 88, y: 108, rx: 24, ry: 26, iris: "#8a5025", brow: "#ece9e0", thickness: 18 };
+  const face = new THREE.Mesh(faceSurface(eyes, 0.312, Math.PI * 0.2, Math.PI * 0.6, Math.PI * 0.24, Math.PI * 0.56), new THREE.MeshBasicMaterial({ map: ft, transparent: true }));
   face.position.set(0, 0.3, 0); face.scale.set(1.08, 0.98, 1); head.add(face);
-  const drawFace = (mood: string, open: number, t: number) => {
+  const drawFace = (p: Person3D, open: number, t: number) => {
+    const { mood } = p;
     const c = fx; c.clearRect(0, 0, 256, 256);
     c.fillStyle = "#ece9e0"; c.beginPath(); c.ellipse(128, 188, 62, 48, 0, 0, Math.PI * 2); c.fill();            // hocico claro
-    c.fillStyle = "#ece9e0"; [[86, 56], [170, 56]].forEach(([x, y]) => { c.beginPath(); c.ellipse(x, y, 30, 14, 0, 0, Math.PI * 2); c.fill(); });   // cejas claras
+    if (!has("clay_depth")) [[86, 56], [170, 56]].forEach(([x, y]) => { c.beginPath(); c.ellipse(x, y, 30, 14, 0, 0, Math.PI * 2); c.fill(); });   // cejas claras
     c.fillStyle = "#2b2d33"; c.beginPath(); c.moveTo(18, 92); c.quadraticCurveTo(128, 60, 238, 92); c.quadraticCurveTo(246, 140, 196, 146); c.quadraticCurveTo(128, 120, 60, 146); c.quadraticCurveTo(10, 140, 18, 92); c.fill();   // antifaz
     const blink = Math.sin(t * 2.3 + 1) > 0.985;
-    [[88, 108], [168, 108]].forEach(([x, y], i) => {
+    if (has("clay_depth")) drawEyes(c, eyes, p, t, open);
+    else [[88, 108], [168, 108]].forEach(([x, y], i) => {
       c.save();
       if (has("cartoon_face") && !blink && (mood === "shock" || mood === "scared")) {
         const pop = 1 + 0.14 * Math.max(0, Math.sin(t * 13));
@@ -2793,7 +2800,7 @@ function buildRocco3D(k: Kit) {
     nose.position.y = 0.24 + 0.01 * open;
     const useL = (run || walk) ? false : r[0] > r[2], Pp = useL ? PL : PR, Po = useL ? PR : PL;
     (Object.keys(Pp) as (keyof typeof Pp)[]).forEach((n) => { Pp[n].visible = p.prop === n; Po[n].visible = false; });
-    drawFace(p.mood, open, t);
+    drawFace(p, open, t);
   };
   root.updateMatrixWorld(true);
   const hgt = new THREE.Box3().setFromObject(root).max.y;
