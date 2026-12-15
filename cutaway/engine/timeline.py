@@ -100,11 +100,6 @@ def resolve_plan(scene: dict, ws: list[dict], start: int, fps: int) -> list[dict
     plan = copy.deepcopy(scene["visual"]["plan"])
     idx = beat_word_indices(scene["narration"], plan)
     for k, (p, j) in enumerate(zip(plan, idx)):
-        graphics = b.get("graphic")
-        if str(b.get("bg", v.get("bg"))).startswith("toon_"):
-            for g in graphics if isinstance(graphics, list) else [graphics]:
-                if isinstance(g, dict) and g.get("type") == "mascot" and g.get("who") in NARRATORS:
-                    g.setdefault("look", "3d")
         if k == 0:
             p["at"] = 0.0
             continue

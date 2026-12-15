@@ -2832,7 +2832,7 @@ function buildGary3D(k: Kit) {
       LA.sh.rotation.set(-a * s1, 0, 0); RA.sh.rotation.set(a * s1, 0, 0); LA.el.rotation.x = RA.el.rotation.x = -(run ? 1.4 : 0.3);
       body.position.y = (run ? 0.06 : 0.025) * Math.abs(Math.sin(cyc)); torso.rotation.x = run ? 0.25 : 0.02;
     } else {
-      L.hip.rotation.set(0, 0, -0.02); R.hip.rotation.set(0, 0, 0.02); L.knee.rotation.x = R.knee.rotation.x = 0; body.position.y = p.pose === "cheer" ? 0.1 * Math.abs(Math.sin(t * 5)) : 0; torso.rotation.x = 0;
+      L.hip.rotation.set(0, 0, -0.02); R.hip.rotation.set(0, 0, 0.02); L.knee.rotation.x = R.knee.rotation.x = 0; body.position.y = 0; torso.rotation.x = 0;
       LA.sh.rotation.set(0, 0, -deg(r[0]) * kk); LA.el.rotation.set(0, 0, -deg(r[1]) * kk); RA.sh.rotation.set(0, 0, deg(r[2]) * kk); RA.el.rotation.set(0, 0, deg(r[3]) * kk);
       if (r[0] < 25 && r[2] < 25 && (p.prop ?? "clipboard") === "clipboard") { LA.sh.rotation.set(-0.5, 0, -0.15); LA.el.rotation.set(-1.25, 0, 0); }   // de pie: la carpeta contra el pecho
     }
@@ -2873,7 +2873,7 @@ export function buildCaricature(k: Kit, type: string, tint?: number) {
   const sp = { ...(CARICATURES[type] ?? CARICATURES.tourist) }; if (tint !== undefined) { sp.shirt = tint; if (sp.paint !== undefined) sp.paint = tint; }
   const root = k.group(0, 0, 0); root.userData.air = true; const body = k.group(0, 0, 0, root);
   const legC = sp.shorts ? sp.skin : sp.pants, hipY = 0.62;
-  const legs = [-1, 1].map((s) => { const hip = k.group(s * 0.16 * sp.w, hipY, 0, body); k.cyl(0.11, 0.1, 0.34, sp.pants, 0, -0.12, 0, hip, 14); k.cyl(0.085, 0.08, 0.3, legC, 0, -0.36, 0, hip, 12);
+  [-1, 1].forEach((s) => { const hip = k.group(s * 0.16 * sp.w, hipY, 0, body); k.cyl(0.11, 0.1, 0.34, sp.pants, 0, -0.12, 0, hip, 14); k.cyl(0.085, 0.08, 0.3, legC, 0, -0.36, 0, hip, 12);
     if (sp.socks) k.cyl(0.088, 0.088, 0.12, 0xffffff, 0, -0.5, 0, hip, 12); k.box(0.18, 0.09, 0.3, sp.shoes, 0, -0.57, 0.06, 0.04, hip); return hip; });
   const torso = k.group(0, hipY, 0, body);
   const R0 = sp.belly; const tb = new THREE.Mesh(new THREE.SphereGeometry(R0, 28, 20), T(sp.paint ?? sp.shirt)); tb.scale.set(sp.w, 1.15 * sp.h, 0.95); tb.position.y = R0 * 1.05; tb.castShadow = true; tb.add(new THREE.Mesh(tb.geometry, OUT(0.025))); torso.add(tb);
