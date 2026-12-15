@@ -8,11 +8,14 @@
  * (mesa con sillas, escritorio con su silla) son UNA pieza.
  * ========================================================================================== */
 import placesData from "./kit_places.json";
+import { has } from "./upgrades";
+import { finishRoom, type RoomFinish } from "./KitSurfaces";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type O = Record<string, any>;
 export type KitPlace = {
   name: string; desc: string; indoor: boolean; deep?: boolean; size?: "arena";
+  finish?: RoomFinish;
   wall?: string; side?: string; ceil?: string; floor?: string; floorTex?: [string, string, string]; ground?: string;
   sky?: [string, string]; horizon?: string; light?: [string, string, string, number]; windows?: boolean; ceilH?: number;
   sign?: [string, string, string]; signY?: number; signX?: number; bare?: boolean; props: [string, number, number, number?, O?][];
@@ -52,7 +55,8 @@ function build(A: O, p: KitPlace, name: string, z0: number, hx: number) {
   const L = p.light;
   if (p.indoor) {
     k.light(hex(L?.[0], 0xfff4e0), hex(L?.[1], 0xe8eef6), hex(L?.[2], 0x8a8478), 4, 9, 6, L?.[3] ?? 1.8);
-    const fl = A.flat(k, hex(p.floor, 0xd8c8a8), 40, 30 + (-z0 - 3.2), 0, 0, -6 + (z0 + 3.2) / 2);
+    const floorSize = [40, 30 + (-z0 - 3.2)] as const;
+    const fl = A.flat(k, hex(p.floor, 0xd8c8a8), ...floorSize, 0, 0, -6 + (z0 + 3.2) / 2);
     if (p.floorTex) fl.material = A.tiles(p.floorTex[0], p.floorTex[1], p.floorTex[2], 16);
     const wall = hex(p.wall, 0xe8e0cc);
     // composición (pantalla vertical): de la pared del fondo solo se ven ±2,5 m; el centro lo tapa el personaje
@@ -61,7 +65,12 @@ function build(A: O, p: KitPlace, name: string, z0: number, hx: number) {
     const winX = deep ? [-hx / 2 - 0.4, hx / 2 + 0.4] : [-1.9, 1.9].filter(free);
     const wh = p.size === "arena" ? 18 : 10;   // sala enorme: la pared del fondo llega al techo alto
     if (p.windows && winX.length) A.wallWithHoles(k, 2 * hx + 3, wh, z0, wall, winX.map((x) => [x, 1.75, 1.5, 1.3]));
-    else k.box(2 * hx + 3, wh, 0.3, wall, 0, wh / 2, z0, 0.05);
+    else {
+      const back = k.box(2 * hx + 3, wh, 0.3, wall, 0, wh / 2, z0, 0.05);
+      if (p.finish && !p.floorTex && has("clay_depth")) {
+        finishRoom(p.finish, back, fl, 2 * hx + 3, wh, A.ROOMS[name].ceil, floorSize);
+      }
+    }
     k.box(2 * hx, 0.14, 0.04, A.shade(wall, 0.7), 0, 0.07, z0 + 0.17, 0.005);   // rodapié
     if (!deep) {   // la pared nunca lisa: cuadros y un reloj donde no hay ventana ni mueble alto
       const pics = [-1.9, 1.9].filter((x) => free(x) && !(p.windows && winX.includes(x)));
