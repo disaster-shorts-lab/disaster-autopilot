@@ -1,0 +1,13 @@
+{"ts": "2026-12-15T18:55:26", "event": "episode_valid", "episode": "2026-12-15-playhouse-manual-01-en", "scenes": 6, "words": 78}
+{"ts": "2026-12-15T18:55:26", "event": "voice_models_available", "models": ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]}
+{"ts": "2026-12-15T18:55:36", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-15T18:55:36", "event": "voice_pauses", "before_s": 29.95, "after_s": 26.43, "removed_s": 3.52, "longest_gap_s": 0.21}
+{"ts": "2026-12-15T18:55:37", "event": "voice_paced", "raw_s": 29.95, "tight_s": 26.43, "tempo": 1.051, "wps": 3.1}
+{"ts": "2026-12-15T18:55:42", "event": "subtitles_forced", "match": 1.0, "words": 78}
+{"ts": "2026-12-15T18:55:42", "event": "voice_acted", "duration_s": 25.35}
+{"ts": "2026-12-15T18:55:42", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-15T18:55:42", "event": "timeline", "method": "forced", "duration_s": 26.33, "cuts": [3.93, 8.4, 12.6, 16.7, 21.53]}
+{"ts": "2026-12-15T18:55:43", "event": "sfx_done", "cam_sfx": false}
+{"ts": "2026-12-15T18:55:43", "event": "payoff", "at": [16.7]}
+{"ts": "2026-12-15T19:00:45", "event": "render_done", "seconds": 302.2}
+{"ts": "2026-12-15T19:01:13", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 64.3, "local_moving_pct": 64.3, "dead_pct": 35.7, "longest_dead_s": 0.47, "moving_area_pct": 12.9, "composition_change_s": 1.75, "hard_cuts": 1}, "duration_s": 26.33, "lufs": -14.5, "size_mb": 8.8}

@@ -1,0 +1,83 @@
+{
+  "episode_id": "2026-12-15-playhouse-manual-01-en",
+  "title": "I Lost a War to a Playhouse Manual on Christmas Eve",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 1.0,
+  "duration_s": 26.33,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 3.93
+    },
+    {
+      "id": "s2",
+      "start_s": 3.93,
+      "seconds": 4.47
+    },
+    {
+      "id": "s3",
+      "start_s": 8.4,
+      "seconds": 4.2
+    },
+    {
+      "id": "s4",
+      "start_s": 12.6,
+      "seconds": 4.1
+    },
+    {
+      "id": "s5",
+      "start_s": 16.7,
+      "seconds": 4.83
+    },
+    {
+      "id": "s6",
+      "start_s": 21.53,
+      "seconds": 4.8
+    }
+  ],
+  "sources": [
+    {
+      "id": "talker",
+      "title": "Talker Research for HP: What parents do to make the holidays memorable (2024, 2,000 US parents)",
+      "url": "https://talkerresearch.com/what-parents-do-to-make-the-holidays-memorable/"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "text": "Two in three parents have pulled an all-nighter in the spirit of holiday magic.",
+      "source_ids": [
+        "talker"
+      ]
+    }
+  ],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 2.5,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 64.3,
+      "local_moving_pct": 64.3,
+      "dead_pct": 35.7,
+      "longest_dead_s": 0.47,
+      "moving_area_pct": 12.9,
+      "composition_change_s": 1.75,
+      "hard_cuts": 1
+    },
+    "duration_s": 26.33,
+    "lufs": -14.5,
+    "size_mb": 8.8
+  },
+  "audio_sync": {
+    "cuts": 5,
+    "on_beat_pct": 80.0,
+    "median_offset_ms": 75
+  }
+}
