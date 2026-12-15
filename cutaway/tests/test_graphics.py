@@ -10,7 +10,7 @@ def test_native_motion_uses_the_same_clock_for_camera_and_world():
     assert 'ON_TWOS && !has("smooth_30")' in code
     assert "t = onTwos ?" in code and "btq = move ? (onTwos ?" in code
     assert experiments.bank()["upgrade"]["options"]["smooth_30"]["ready"] is False
-    assert "height > 1 / 3" in code
+    assert "frameCast(c, cast, PERSON_M)" in code
     assert "r.shadowMap.enabled = shadows" in code
     assert "root.removeFromParent()" in code
 
@@ -32,3 +32,13 @@ def test_word_captions_and_impact_are_visible_but_never_cover_opener():
     assert 'has("hook_freeze")' in info and 'freeze && t < 0.4' in info
     assert 'shot?.k ?? k' in info and 't={worldT}' in info
     assert 'p.voiceLevel?.[frame]' in ep
+
+
+def test_face_needs_test_lane_and_no_insert_even_on_old_scripts():
+    from cutaway.engine.validate import _cam_rules
+    for lane, insert in [("main", None), ("test", "sign"), ("test", None)]:
+        ep = {"lane": lane, "exp": {"camera": "closeup"}, "scenes": [
+              {"visual": {"bg": "toon_club", "beats": [{"cam": "face", "insert": insert}]}}]}
+        errs = []
+        _cam_rules(ep, errs)
+        assert bool(errs) == (lane != "test" or bool(insert))

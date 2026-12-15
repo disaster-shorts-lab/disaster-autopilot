@@ -4,6 +4,7 @@
 // Todo depende de `t` (determinista). Earl pisa en pantalla y ≈ 1500 px: la cámara está ajustada para que ahí caiga el césped (z ≈ 2).
 import React, { useContext, useLayoutEffect, useMemo, useRef } from "react";
 import { expression, squash } from "./Acting";
+import { frameCast } from "./Framing";
 import { has } from "./upgrades";
 import { installKitSets } from "./KitSets";
 import { initPhysics, usePhysics } from "./rapier3d";
@@ -3065,7 +3066,7 @@ function applyMove(c: THREE.PerspectiveCamera, move: string, u: number, d: numbe
   else if (move === "face" && !insert) {   // primer plano de la cara de Earl con gran angular (pieza camera closeup, 15-12-2026): la cara llena la pantalla
     const head = new THREE.Vector3(pivot.x, pivot.y + 0.3, pivot.z), back = c.position.clone().sub(head).setY(0).normalize();   // altura de los ojos de Earl
     const dist = 1.15 - 0.12 * easeIO(u / q);   // se acerca un poco durante el beat
-    c.position.copy(head).addScaledVector(back, dist); c.position.y = head.y - 0.08; look.copy(head); look.y -= 0.05; c.fov = 66;
+    c.position.copy(head).addScaledVector(back, dist); c.position.y = head.y - 0.08; look.copy(head); look.y += 0.11; c.fov = 66;   // dejar la frente por debajo del titular
   }
   else if (move === "track") { const off = 1.0 * (easeIO(u / q) - 0.5); c.position.x += off; look.x += off; }
   else if (move === "crane") { const h = -1.1 + 2.2 * easeIO(u / q); c.position.y = Math.max(0.45, c.position.y + h); look.y += h * 0.35; }
@@ -3157,17 +3158,13 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
       const look = new THREE.Vector3(0, 0, -1).applyQuaternion(c.quaternion).multiplyScalar(c.position.distanceTo(pivot ?? new THREE.Vector3(0, 1, 0))).add(c.position);
       applyMove(c, move, btq, bd, pivot ?? look.clone(), look, false, room);
     }
-    if (!insert && move !== "face" && (w1 || w2)) {
-      // La deriva y el travelling pueden superar el tercio aun con el tamaño inicial correcto.
-      let height = 0;
-      for (const w of [w1, w2]) if (w) {
-        const base = new THREE.Vector3(w.X, 0, w.Z).project(c).y;
-        height = Math.max(height, (new THREE.Vector3(w.X, PERSON_M, w.Z).project(c).y - base) / 2);
+    if (!insert && move !== "face" && (move !== "whip" || btq >= 0.25)) {
+      const cast = [w1, w2].flatMap(w => w ? [w] : []);
+      for (const actor of ex) if (actor.root.visible) {
+        const {x, z} = actor.root.position;
+        cast.push({X: x, Z: z});
       }
-      if (height > 1 / 3) {
-        c.fov = Math.atan(Math.tan(c.fov * Math.PI / 360) * height * 3) * 360 / Math.PI;
-        c.updateProjectionMatrix();
-      }
+      frameCast(c, cast, PERSON_M);
     }
     if (CAVITY) { if (!pRef.current) pRef.current = makePost(W * Q, H * Q); renderCavity(rRef.current, pRef.current, b.s, c); } else rRef.current.render(b.s, c);
   });
@@ -3220,6 +3217,18 @@ export function checkAllSets(): { name: string; error: string }[] {
         const f = size ? fitPerson(name, size) : { Z: camDef(name).stand, dy: 0 }; poseCamera(PCAM, camDef(name), t, f.dy, shot);
         const feet = toScreen(new THREE.Vector3(w.X, 0, w.Z)), head = toScreen(new THREE.Vector3(w.X, PERSON_M, w.Z)), half = 0.25 * (feet.y - head.y);
         if (feet.x - half < -5 || feet.x + half > W + 5) throw new Error(`${name}: el personaje se sale del encuadre (fx ${fx.toFixed(1)}, plano ${shot}, t ${t} s, x en pantalla ${feet.x.toFixed(0)})`);
+      }
+      // Tras el travelling, la lente debe dejar margen para brazos y no superar el tercio.
+      for (const fx of [0.25, 0.75]) for (let shot = 0; shot < SHOTS.length; shot++) for (const t of [0, 1, 2]) {
+        const w = personWorld(name, fx, 0.33, t, shot);
+        poseCamera(PCAM, camDef(name), t, fitPerson(name, 0.33).dy, shot);
+        const pivot = new THREE.Vector3(w.X, 1, w.Z);
+        const look = PCAM.getWorldDirection(new THREE.Vector3()).multiplyScalar(PCAM.position.distanceTo(pivot)).add(PCAM.position);
+        applyMove(PCAM, "track", t, 2, pivot, look, false, ROOMS[toonBase(name)]);
+        frameCast(PCAM, [w], PERSON_M);
+        const feet = toScreen(new THREE.Vector3(w.X, 0, w.Z)), head = toScreen(new THREE.Vector3(w.X, PERSON_M, w.Z));
+        if (feet.y - head.y > H / 3 + 0.01 || Math.abs(head.x - W / 2) > 0.266 * W)
+          throw new Error(`${name}: el travelling recorta o agranda al personaje (plano ${shot})`);
       }
       // pareja (cast: secondary): Earl a la izquierda y el secundario a la derecha, separados, los dos enteros en pantalla y fuera de la calzada
       if (!NO_PAIR.has(toonBase(name))) for (let shot = 0; shot < SHOTS.length; shot++) for (let t = 0; t <= 20; t += 5) {

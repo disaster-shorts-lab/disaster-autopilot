@@ -349,6 +349,8 @@ def _cam_rules(ep: dict, errs: list[str]) -> None:
                     errs.append(f"{sc.get('id')} beat {i}: cam '{b['cam']}' no existe ({', '.join(CAM_MOVES)})")
                 elif not (isinstance(bg, str) and bg.startswith("toon_")):
                     errs.append(f"{sc.get('id')} beat {i}: cam solo funciona sobre escenarios toon_*")
+                elif b["cam"] == "face" and (ep.get("lane") != "test" or (ep.get("exp") or {}).get("camera") != "closeup" or b.get("insert")):
+                    errs.append(f"{sc.get('id')} beat {i}: face solo en pruebas con exp.camera closeup y sin insert")
                 elif b["cam"] in ("crash", "push") and not b.get("insert"):   # acercarse a Earl lo haría más grande que 1/3
                     errs.append(f"{sc.get('id')} beat {i}: cam '{b['cam']}' acerca la cámara a un objeto: necesita insert")
 
