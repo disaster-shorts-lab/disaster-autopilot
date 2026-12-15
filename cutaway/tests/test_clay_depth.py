@@ -102,3 +102,29 @@ def test_bookshelf_clears_the_wall_trim_and_the_sofa():
     x, z = map(float, placement.groups())
     assert z - 0.18 >= max(-3.0 + 0.34 / 2, -3.02 + 0.36 / 2) + 0.019
     assert x - 0.60 > -2.4 + 1.55 + 0.35 / 2
+
+
+def test_headline_never_blurs_closeups_details_or_actors():
+    if not (RENDER / "node_modules/esbuild").exists():
+        pytest.skip("sin dependencias del render")
+    subprocess.run(["node", "-e", """
+const assert=require("node:assert/strict");
+const {outputFiles}=require("esbuild").buildSync({entryPoints:["src/HeadlineBand.ts"],bundle:true,format:"cjs",platform:"node",write:false});
+const {headlineBand,protectTitle}=new Function("module","require",outputFiles[0].text+"; return module.exports;")({},require);
+for (const name of ["toon_airport","toon_trainstation"]) {
+  assert(protectTitle(name,true,"orbit"));
+  assert(!protectTitle(name,false));
+  assert(!protectTitle(name,true,"face"));
+  assert(!protectTitle(name,true,"crash","board"));
+}
+assert(!protectTitle("toon_living",true));
+assert(!headlineBand(0,false,false));
+for(const rows of [1,2,3,4]) for(const tag of [false,true]) for(const cover of [false,true]) {
+  const b=headlineBand(rows,tag,cover);
+  assert(b.top>=0 && b.top + b.height <= 780);
+  assert(b.top+110 <= (tag?268:cover?303:350));
+  assert(b.backdropFilter.startsWith("blur("));
+}
+"""], cwd=RENDER,check=True)
+    src = (RENDER / "src/InfoScene.tsx").read_text()
+    assert 'protectTitle(cur.bg, has("clay_depth")' in src and "...band" in src

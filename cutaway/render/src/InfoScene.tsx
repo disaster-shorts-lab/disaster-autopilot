@@ -23,6 +23,7 @@ const person3d2 = (gr: Record<string, unknown>[], bt: number) => person3d(gr.fil
 const personSize = (gr: Record<string, unknown>[]) => (gr.find((g) => g.type === "mascot")?.size as number | undefined) ?? EARL_SIZE;
 import { COMEDY_SETS } from "./ComedySets";
 import { Impact } from "./Impact";
+import { headlineBand, protectTitle } from "./HeadlineBand";
 import { has } from "./upgrades";
 import { personOnSet, Toon3D } from "./Toon3D";
 
@@ -214,7 +215,7 @@ const Line: React.FC<{ s: string; size: number; color: string; q: number; i: num
   return <div style={{ ...FONT, fontSize: fs, lineHeight: 1.04, color, textShadow: light ? "0 3px 0 rgba(0,0,0,.08)" : SHADOW, opacity: k, transform: `translateY(${(1 - k) * 46}px) scale(${0.9 + 0.1 * k})` }}>{s}</div>;
 };
 
-const Headline: React.FC<{ b: InfoBeat; tag?: string; bt: number; out: number; light?: boolean; cover?: boolean }> = ({ b, tag, bt, out, light, cover }) => {
+const Headline: React.FC<{ b: InfoBeat; tag?: string; bt: number; out: number; light?: boolean; cover?: boolean; protect?: boolean }> = ({ b, tag, bt, out, light, cover, protect }) => {
   const W0 = light ? "#1b1f25" : "#fff"; const Y0 = light ? "#d99a00" : TONES.yellow;
   const tn = (t: string | undefined, d: "w" | "y") => (t === "white" && light ? W0 : t === "yellow" && light ? Y0 : t ? tone(t) : d === "w" ? W0 : Y0);
   const q = clamp(bt / 0.5);
@@ -228,8 +229,9 @@ const Headline: React.FC<{ b: InfoBeat; tag?: string; bt: number; out: number; l
   let i = 0;
   // velo oscuro detrás del titular (15-12-2026: la revisión rechazó 2 pruebas de Rocco por titulares encima de rótulos del escenario 3D,
   // «DEPARTMENT OF MOTOR VEHICLES», «BURGER BARN»): el titular se lee siempre, sin tapar al personaje (acaba antes de su cabeza)
+  const band = protect ? headlineBand(rows, !!tag, !!cover) : undefined;
   const veil = !light && rows ? <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: 380 + rows * 120,
-    background: "linear-gradient(180deg, rgba(10,12,18,.0) 0%, rgba(10,12,18,.55) 22%, rgba(10,12,18,.5) 62%, rgba(10,12,18,0) 100%)" }} /> : null;
+    background: "linear-gradient(180deg, rgba(10,12,18,.0) 0%, rgba(10,12,18,.55) 22%, rgba(10,12,18,.5) 62%, rgba(10,12,18,0) 100%)", ...band }} /> : null;
   return <div style={{ position: "absolute", inset: 0, opacity: out }}>
     {veil}
     {tag ? <div style={{ position: "absolute", top: 268, width: "100%", display: "flex", justifyContent: "center" }}>
@@ -962,7 +964,7 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
       </g>
     </svg> : null}
     {prv && !in3d && bt < 0.16 ? <Headline b={prv.b} tag={prv.tag} bt={9} out={1 - bt / 0.16} light={LIGHT.has(prv.bg)} /> : null}
-    <Headline cover={cover} b={cur.b} tag={cur.tag} bt={open0 ? bt + 1 : in3d ? bt + 0.16 : Math.max(0, bt - 0.12)} out={clamp((nextAt - t) / 0.12 + 0.0001)} light={LIGHT.has(cur.bg)} />
+    <Headline protect={protectTitle(cur.bg, has("clay_depth"), camMove, (cur.b as { insert?: string }).insert)} cover={cover} b={cur.b} tag={cur.tag} bt={open0 ? bt + 1 : in3d ? bt + 0.16 : Math.max(0, bt - 0.12)} out={clamp((nextAt - t) / 0.12 + 0.0001)} light={LIGHT.has(cur.bg)} />
     {cur.b.pop ? <Pop s={cur.b.pop} bt={bt} /> : null}
     {cur.b.flash && !open0 && !impact && bt < 0.25 ? <div style={{ position: "absolute", inset: 0, background: "#fff", opacity: 0.55 * (1 - bt / 0.25) }} /> : null}
   </div>;

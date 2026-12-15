@@ -65,3 +65,9 @@ python -m cutaway.engine.motion_book /ruta/params-con-voz.json /ruta/mezcla-alin
 El HTML autónomo contiene los dos fragmentos con sonido. Se puede pausar, activar «Mismo instante» y alternar A y B para ver un detalle. Prueba después a media velocidad. Si necesitas revisar la fluidez, sustituye `clay_depth` por `hook_30`. Conserva las demás opciones de partida y evita mezclar dos perfiles de movimiento. Elige una pista que ya contenga la voz. El control de silencio detecta una pista vacía, pero no distingue una voz de la música.
 
 Haz primero la comparación gratuita de fotogramas con `lookbook`. Genera los fragmentos locales solo para las propuestas finalistas. Mantén estos HTML fuera de los repositorios públicos porque incluyen las imágenes y el audio. En la tienda revisa el titular cerca de las lámparas y en los exteriores deja las pistas importantes lejos de los bordes que pueden recortarse en vertical.
+
+## Cuando se cruzan dos textos
+
+En el aeropuerto y la estación de tren, la opción local `clay_depth` protege la lectura del titular cuando detrás aparece otro letrero. La franja difumina las letras del decorado bajo el título. Respeta las tomas de detalle y los primeros planos. Antes de añadir un escenario a `signs` en `HeadlineBand.ts`, comprueba si puedes recolocar el letrero físico sin perder el sentido del lugar. Compara los mismos fotogramas y revisa el coste local.
+
+Para repetir la prueba del aeropuerto con el episodio del 15 de diciembre, genera primero `props.json` con `preview`. Elige después `--frames 0,101,139,178` en `lookbook`. Asegúrate de que se distinguen los ojos y de que ninguna letra del panel amarillo se confunde con el coste de los zapatos o del cinturón.
