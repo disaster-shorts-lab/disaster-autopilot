@@ -986,6 +986,33 @@
           "youtube": "GraphQL: Variable \"$input\" got invalid value \"UHlrVjuIQNI\" at \"input.id\"; Invalid PostId format."
         }
       }
+    },
+    {
+      "id": "2026-12-15-walmart-life-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 49540025946,
+      "render": {
+        "qa": "passed",
+        "duration_s": 20.77,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 80.0
+      },
+      "scheduled_at": null,
+      "published": {
+        "mode": "now",
+        "networks": [
+          "instagram",
+          "tiktok"
+        ],
+        "youtube_via": null,
+        "due_at": null,
+        "publish_run": 49540025946
+      },
+      "note": "Producción automática (GitHub) 13:00. QA superado (20.77 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
+      "lane": "test",
+      "prueba": true
     }
   ],
   "series_pending": []
