@@ -1,5 +1,6 @@
 """Compara dos aperturas cortas con el mismo audio local, sin generar una voz nueva.
 
+python -m cutaway.engine.motion_book --take out/montaje --out apertura.html
 python -m cutaway.engine.motion_book props.json mezcla.wav --last 68 --out apertura.html
 """
 from __future__ import annotations
@@ -13,6 +14,52 @@ from tempfile import TemporaryDirectory
 
 from . import clip, lookbook, qa
 from .validate import SPEC
+
+
+def source_take(folder: Path) -> tuple[Path, Path, int]:
+    """Localiza una toma de run.produce y devuelve el último fotograma incluido en la muestra."""
+    spec, audio = folder / "props.json", folder / "final.mp4"
+    if not spec.is_file() or not audio.is_file():
+        raise ValueError("elige una carpeta de montaje con props.json y final.mp4 de la misma toma")
+    try:
+        props = json.loads(spec.read_text(encoding="utf-8"))
+        total, levels = props["total_frames"], props.get("voiceLevel")
+        # timeline.build guarda tiempos absolutos, incluso al cambiar de escena.
+        words = [w for scene in props["scenes"] for w in scene["words"]]
+        if props["fps"] != 30 or type(total) is not int or total <= 30:
+            raise ValueError("el montaje debe durar más de un segundo a 30 FPS")
+        if (not isinstance(levels, list) or len(levels) != total or not any(levels[:120])
+                or not all(isinstance(v, (float, int)) and 0 <= v <= 1 for v in levels[:121])):
+            raise ValueError("usa un montaje con voz del motor actualizado que incluya voiceLevel en props.json")
+        if (not words or any(type(w["s"]) is not int or type(w["e"]) is not int
+                             or not 0 <= w["s"] < w["e"] <= total for w in words)
+                or any(a["s"] > b["s"] for a, b in zip(words, words[1:]))):
+            raise ValueError("faltan tiempos válidos de las palabras del montaje")
+    except (KeyError, TypeError, json.JSONDecodeError) as exc:
+        raise ValueError("props.json no contiene los datos de una toma del motor") from exc
+
+    # La mezcla incluye música. Buscamos el centro de un silencio en la voz limpia,
+    # rodeado por un fotograma tranquilo a cada lado y fuera de TODAS las palabras.
+    end = 0
+    fallback = None
+    for word, following in zip(words, words[1:]):
+        end = max(end, word["e"])
+        if end >= 119:
+            break
+        candidates = range(max(29, end + 1), min(120, following["s"] - 1))
+        if not candidates or not any(levels[:end]):
+            continue
+        middle = (candidates.start + candidates.stop - 1) / 2
+        last = min(candidates, key=lambda f: (max(levels[f-1:f+2]), abs(f - middle)))
+        if max(levels[last-1:last+2]) > 0.16:
+            continue
+        if str(word.get("w", "")).rstrip("\"'”’)]").endswith((".", "!", "?", "…")):
+            return spec, audio, last
+        if fallback is None:
+            fallback = last
+    if fallback is None:
+        raise ValueError("sin pausa segura entre palabras en los primeros cuatro segundos, elige otra toma")
+    return spec, audio, fallback
 
 
 def check_inputs(props: dict, audio: Path, last: int, upgrade: str) -> None:
@@ -74,12 +121,22 @@ select(0,false);
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("props", type=Path)
-    ap.add_argument("audio", type=Path)
-    ap.add_argument("--last", type=int, required=True, help="último fotograma incluido, de 29 a 119")
+    ap.add_argument("props", type=Path, nargs="?")
+    ap.add_argument("audio", type=Path, nargs="?")
+    ap.add_argument("--last", type=int, help="último fotograma incluido, de 29 a 119")
+    ap.add_argument("--take", type=Path, help="carpeta de montaje con props.json y final.mp4 para corte automático")
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--upgrade", choices=[u for u in SPEC["upgrades"] if u != "cam_sfx"], default="clay_depth")
     args = ap.parse_args(argv)
+    if args.take is not None:
+        if args.props or args.audio or args.last is not None:
+            ap.error("--take selecciona los archivos y el corte automáticamente, omite props, audio y --last")
+        try:
+            args.props, args.audio, args.last = source_take(args.take)
+        except (ValueError, OSError) as exc:
+            ap.error(str(exc))
+    elif not args.props or not args.audio or args.last is None:
+        ap.error("indica --take CARPETA o bien los dos archivos y --last")
     if args.out.suffix.lower() != ".html" or args.out.resolve() in (args.props.resolve(), args.audio.resolve()):
         ap.error("elige un archivo de salida .html independiente")
     props = json.loads(args.props.read_text(encoding="utf-8"))
