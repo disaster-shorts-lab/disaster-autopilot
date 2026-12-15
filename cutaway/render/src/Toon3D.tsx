@@ -951,9 +951,10 @@ function living(): Built {
   flat(k, 0xffffff, 40, 30, 0, 0, -6).material = tiles("planks", "#9a744a", "#7a5634", 14);
   const wp = k.box(14, 10, 0.3, 0xd8c49a, 0, 5, -3.2, 0.05);
   for (let x = -6.6; x < 7; x += 0.6) k.box(0.18, 8.6, 0.02, 0xcbb689, x, 5.5, -3.04, 0.01);                 // papel pintado a rayas
-  k.box(14, 0.1, 0.36, 0x8a6a3a, 0, 1.2, -3.02, 0.02); void wp;
+  const rail = k.box(14, 0.1, 0.36, 0x8a6a3a, 0, 1.2, -3.02, 0.02); void wp;
   // estantería con trofeos de pesca, reloj de cuco, mesita con lámpara y planta
-  const sh = k.group(-0.3, 0, -2.85);
+  // La trasera deja 2 cm hasta el rodapié y el lateral 7,5 cm hasta el brazo del sofá.
+  const sh = has("clay_depth") ? k.group(0, 0, -2.63) : k.group(-0.3, 0, -2.85);
   if (has("clay_depth")) {
     // Fondo y costados separados para que los libros se vean desde el sofá.
     k.box(1.2, 2, 0.05, 0x553826, 0, 1, -0.155, 0.02, sh);
@@ -967,7 +968,8 @@ function living(): Built {
   [0.5, 1.1, 1.7].forEach((y) => k.box(has("clay_depth") ? 1.08 : 1.1, 0.05, has("clay_depth") ? 0.30 : 0.34, 0x5a3a1a, 0, y, 0.02, 0.01, sh));
   [[-0.35, 0.53, 0xf2c84a], [0.05, 0.53, 0xd6262e], [0.3, 1.13, 0x2a6ad6], [-0.3, 1.13, 0x3f9a44], [0.2, 1.73, 0xf2c84a]].forEach(([x, y, c]) => k.box(0.18, 0.3, 0.2, c, x, y + (has("clay_depth") ? 0.145 : 0.15), 0.04, 0.04, sh));
   const st = k.group(3.9, 0, -2.6); k.box(0.7, 0.6, 0.5, 0x7a5634, 0, 0.3, 0, 0.04, st); k.cyl(0.12, 0.16, 0.08, 0x1d1d22, 0, 0.64, 0, st); k.cyl(0.02, 0.02, 0.4, 0x1d1d22, 0, 0.86, 0, st); k.cyl(0.14, 0.24, 0.26, 0xf2e2a8, 0, 1.12, 0, st);
-  const pl = k.group(-4.7, 0, -2.5); k.cyl(0.26, 0.2, 0.46, 0x8a5a32, 0, 0.23, 0, pl); [[0, 0.95], [0.2, 1.25], [-0.2, 1.2]].forEach(([x, y]) => k.ball(0.3, 0x3f9a44, x, y, 0, pl)); k.box(14, 0.4, 0.34, 0xa8884a, 0, 0.2, -3.0, 0.05);
+  const pl = k.group(-4.7, 0, -2.5); k.cyl(0.26, 0.2, 0.46, 0x8a5a32, 0, 0.23, 0, pl); [[0, 0.95], [0.2, 1.25], [-0.2, 1.2]].forEach(([x, y]) => k.ball(0.3, 0x3f9a44, x, y, 0, pl));
+  const skirting = k.box(14, 0.4, 0.34, 0xa8884a, 0, 0.2, -3.0, 0.05);
   [-5.5, 5.5].forEach((x) => k.box(0.3, 10, 8, 0xcbb689, x, 5, 0.8, 0.05));
   k.box(2.4, 1.8, 0.2, 0x7a5a3a, -2.6, 2.7, -3.0, 0.06); const art = label(k, [""], 2.1, 1.5, "#ff9a5a", "#000", -2.6, 2.7, -2.88);
   if (has("clay_depth")) art.material = sunsetPrint();
@@ -977,6 +979,10 @@ function living(): Built {
   // sofá
   const so = k.group(-2.4, 0, -2.0); k.box(3, 0.6, 1.1, 0x6a8a4a, 0, 0.3, 0, 0.18, so); k.box(3, 0.9, 0.35, 0x5a7a3a, 0, 1.0, -0.4, 0.15, so);
   [-1.55, 1.55].forEach((x) => k.box(0.35, 0.8, 1.1, 0x5a7a3a, x, 0.4, 0, 0.15, so));
+  if (has("clay_depth")) {
+    k.solid(rail, "moldura"); k.solid(skirting, "rodapié");
+    k.solid(sh, "estantería"); k.solid(so, "sofá");
+  }
   // tele con imagen que parpadea
   const tv = k.group(2.3, 0, -2.2); k.box(1.6, 0.6, 0.6, 0x3a3e46, 0, 0.3, 0, 0.05, tv); k.box(1.6, 1.2, 0.7, 0x5a5e66, 0, 1.2, 0, 0.1, tv);
   const tc = document.createElement("canvas"); tc.width = 256; tc.height = 180; const tg = tc.getContext("2d")!; const tt = new THREE.CanvasTexture(tc);

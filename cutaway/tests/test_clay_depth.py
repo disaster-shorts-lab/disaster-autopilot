@@ -87,3 +87,18 @@ for (let i=0;i<clouds.count;i++) {
 }
 assert.equal(arcs.size,8);
 """], cwd=RENDER,check=True)
+
+
+def test_bookshelf_clears_the_wall_trim_and_the_sofa():
+    """Mantén estos cuatro objetos dentro del control de choques del escenario."""
+    text = (RENDER / "src/Toon3D.tsx").read_text()
+    room = text.split("function living(): Built {")[1].split("return camera(k,")[0]
+    for item in ["rail", "skirting", "sh", "so"]:
+        assert f"k.solid({item}," in room
+    # El fondo del mueble queda delante de las dos molduras. Su lateral deja libre el sofá.
+    import re
+    placement = re.search(r'has\("clay_depth"\) \? k.group\(([-.\d]+), 0, ([-.\d]+)\)', room)
+    assert placement
+    x, z = map(float, placement.groups())
+    assert z - 0.18 >= max(-3.0 + 0.34 / 2, -3.02 + 0.36 / 2) + 0.019
+    assert x - 0.60 > -2.4 + 1.55 + 0.35 / 2
