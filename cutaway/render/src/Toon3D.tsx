@@ -2878,7 +2878,24 @@ export function buildCaricature(k: Kit, type: string, tint?: number) {
   const torso = k.group(0, hipY, 0, body);
   const R0 = sp.belly; const tb = new THREE.Mesh(new THREE.SphereGeometry(R0, 28, 20), T(sp.paint ?? sp.shirt)); tb.scale.set(sp.w, 1.15 * sp.h, 0.95); tb.position.y = R0 * 1.05; tb.castShadow = true; tb.add(new THREE.Mesh(tb.geometry, OUT(0.025))); torso.add(tb);
   if (sp.paint !== undefined) { const nv = k.ball(R0 * 0.08, 0xd8a080, 0, R0 * 0.7, R0 * 0.93, torso); void nv; }
-  if (sp.shirt2) for (let i = 0; i < 7; i++) { const a = rnd(i + 3) * Math.PI * 1.2 - 0.6, yy = R0 * (0.4 + 1.3 * rnd(i + 9)); k.ball(R0 * 0.16, sp.shirt2, Math.sin(a) * R0 * sp.w * 0.9, yy, Math.cos(a) * R0 * 0.84, torso).scale.set(1, 1, 0.35); }   // estampado (flores, rayas)
+  if (sp.shirt2) {
+    // Estampado sobre la superficie de la barriga. Las antiguas piezas se hundían dentro de la camisa.
+    const cv = document.createElement("canvas"); cv.width = 512; cv.height = 256;
+    const ctx = cv.getContext("2d")!;
+    ctx.fillStyle = "#" + sp.shirt.toString(16).padStart(6, "0"); ctx.fillRect(0, 0, 512, 256);
+    for (let row = 0; row < 5; row++) for (let col = 0; col < 10; col++) {
+      ctx.save(); ctx.translate(col * 51.2 + (row % 2 ? 36 : 16), row * 42 + 44);
+      ctx.rotate(row + col);
+      ctx.fillStyle = "#" + sp.shirt2.toString(16).padStart(6, "0");
+      for (let petal = 0; petal < 5; petal++) {
+        ctx.rotate(Math.PI * 0.4); ctx.beginPath(); ctx.ellipse(0, 8, 5, 8, 0, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.fillStyle = "#ff7040"; ctx.beginPath(); ctx.arc(0, 0, 5, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+    const map = new THREE.CanvasTexture(cv); map.colorSpace = THREE.SRGBColorSpace;
+    tb.material = new THREE.MeshStandardMaterial({ map, roughness: 0.72 });
+  }
   if (sp.buckle) k.box(0.2, 0.13, 0.04, 0xf2c84a, 0, R0 * 0.22, R0 * 0.93, 0.02, torso);
   if (sp.tank) [-1, 1].forEach((s) => k.box(0.06, 0.3, 0.06, sp.shirt, s * 0.18 * sp.w, R0 * 2.0, R0 * 0.45, 0.02, torso));
   const shY = R0 * 1.75, armC = sp.tank || sp.paint !== undefined ? sp.skin : sp.shirt;
@@ -2914,10 +2931,10 @@ export function buildCaricature(k: Kit, type: string, tint?: number) {
   const pose = (t: number, X: number, Z: number, side: number, ph: number) => {
     root.position.set(X, 0, Z); body.rotation.y = -side * 0.25;
     const L = arms[0], Rr = arms[1]; const tt = t * 1 + ph;
-    if (sp.mode === "cheer") { const up = 2.6 + 0.3 * Math.sin(tt * 9); L.sh.rotation.set(0, 0, -up); Rr.sh.rotation.set(0, 0, up); L.el.rotation.set(0, 0, -0.2); Rr.el.rotation.set(0, 0, 0.2); body.position.y = 0.1 * Math.abs(Math.sin(tt * 4.5)); }
-    else if (sp.mode === "point") { L.sh.rotation.set(0, 0, -0.15); Rr.sh.rotation.set(-1.3, 0, 0.3 * side); Rr.el.rotation.set(0, 0, 0); body.position.y = 0; body.rotation.z = 0.05 * Math.sin(tt * 3); }
-    else { L.sh.rotation.set(0, 0, -0.2 - 0.1 * Math.sin(tt * 2)); Rr.sh.rotation.set(0, 0, sp.prop === "selfie" ? 2.7 : 0.6 + 0.2 * Math.sin(tt * 2)); body.rotation.z = 0.08 * Math.sin(tt * 1.8); body.position.y = 0; }
-    legs.forEach((h, i) => { h.rotation.x = sp.mode === "cheer" ? 0.15 * Math.sin(tt * 9 + i * Math.PI) : 0; });
+    if (sp.mode === "cheer") { const up = 2.6 + 0.3 * Math.sin(tt * 9); L.sh.rotation.set(0, 0, -up); Rr.sh.rotation.set(0, 0, up); L.el.rotation.set(0, 0, -0.2); Rr.el.rotation.set(0, 0, 0.2); body.position.y = 0; torso.rotation.z = 0.06 * Math.sin(tt * 4.5); }
+    else if (sp.mode === "point") { L.sh.rotation.set(0, 0, -0.15); Rr.sh.rotation.set(-1.3, 0, 0.3 * side); Rr.el.rotation.set(0, 0, 0); body.position.y = 0; torso.rotation.z = 0.05 * Math.sin(tt * 3); }
+    else { L.sh.rotation.set(0, 0, -0.2 - 0.1 * Math.sin(tt * 2)); Rr.sh.rotation.set(0, 0, sp.prop === "selfie" ? 2.7 : 0.6 + 0.2 * Math.sin(tt * 2)); torso.rotation.z = 0.08 * Math.sin(tt * 1.8); body.position.y = 0; }
+    head.rotation.z = 0.08 * Math.sin(tt * 4);
     drawFace(0.35 + 0.35 * Math.abs(Math.sin(tt * 6)));
   };
   root.updateMatrixWorld(true);
