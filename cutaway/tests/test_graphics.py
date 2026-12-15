@@ -1,0 +1,34 @@
+"""Contratos entre las props del motor, el lienzo 3D y la capa de texto."""
+from pathlib import Path
+from cutaway.engine import experiments
+
+SRC = Path(__file__).parents[1] / "render/src"
+
+
+def test_native_motion_uses_the_same_clock_for_camera_and_world():
+    code = (SRC / "Toon3D.tsx").read_text()
+    assert 'ON_TWOS && !has("smooth_30")' in code
+    assert "t = onTwos ?" in code and "btq = move ? (onTwos ?" in code
+    assert experiments.bank()["upgrade"]["options"]["smooth_30"]["ready"] is False
+    assert "height > 1 / 3" in code
+    assert "r.shadowMap.enabled = shadows" in code
+    assert "root.removeFromParent()" in code
+
+
+def test_faces_patterns_and_gesture_are_on_the_3d_models():
+    code = (SRC / "Toon3D.tsx").read_text()
+    assert code.count("gesture(p.bt, t)") == 3
+    assert code.count("expression(c, mood, t)") == 3
+    assert "CanvasTexture(cv)" in code.split("function buildCaricature")[1].split("const shY")[0]
+    assert "body.position.y = p.pose ===" not in code
+    assert "rimLight(actor.root)" in code and "squash(p.bt" in code
+
+
+def test_word_captions_and_impact_are_visible_but_never_cover_opener():
+    ep = (SRC / "Episode.tsx").read_text()
+    info = (SRC / "InfoScene.tsx").read_text()
+    assert 'mode === "karaoke" || mode === "word" ? scenes' in ep
+    assert 'has("impact_frame") && !open0' in info
+    assert 'has("hook_freeze")' in info and 'freeze && t < 0.4' in info
+    assert 'shot?.k ?? k' in info and 't={worldT}' in info
+    assert 'p.voiceLevel?.[frame]' in ep
