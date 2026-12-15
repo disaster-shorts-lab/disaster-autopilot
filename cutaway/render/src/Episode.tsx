@@ -255,7 +255,7 @@ export const Episode: React.FC<EpisodeProps> = (p) => {
   const frame = useCurrentFrame();
   const words = React.useMemo(() => p.scenes.flatMap((s) => s.words ?? []), [p.scenes]);
   return (
-    <SpeechCtx.Provider value={mouthAt(words, frame)}>
+    <SpeechCtx.Provider value={mouthAt(words, frame, p.voiceLevel?.[frame])}>
     <SpeakerCtx.Provider value={((p.scenes.find((s) => frame >= s.start && frame < s.start + s.frames) as { speaker?: string } | undefined)?.speaker) ?? "main"}>
     <AbsoluteFill style={{ backgroundColor: "#000" }}>
       <TexDefs />
