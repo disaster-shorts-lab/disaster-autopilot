@@ -1,5 +1,5 @@
 import { setNarrator, setSecondary } from "./Toon3D";
-import { setUpgrades } from "./upgrades";
+import { has, setUpgrades } from "./upgrades";
 import React from "react";
 import { CameraMotionBlur } from "@remotion/motion-blur";
 import { SpeechCtx, SpeakerCtx, mouthAt } from "./Speech";
@@ -48,7 +48,23 @@ function chunks(words: CaptionWord[]): CaptionWord[][] {
 
 const Captions: React.FC<{ scenes: SceneProps[]; mode?: string; pos?: string }> = ({ scenes, mode, pos }) => {
   const frame = useCurrentFrame();
-  const vis = mode === "karaoke" ? scenes : scenes.filter((s) => s.visual.kind !== "info");   // en infografía el titular ya cuenta la historia (salvo humor)
+  const vis = mode === "karaoke" || mode === "word" ? scenes : scenes.filter((s) => s.visual.kind !== "info");   // en infografía el titular ya cuenta la historia (salvo humor)
+  if (has("pop_words") && (mode === "karaoke" || mode === "word")) {
+    const scene = vis.find(s => frame >= s.start && frame < s.start + s.frames);
+    const word = scene?.words[scene.words.length - 1];
+    if (word && frame >= word.s && frame < word.e && !word.w.startsWith("^")) {
+      const text = word.w.replace(/[.,;:!?"]+$/g, "").toUpperCase();
+      const elapsed = frame - word.s;
+      const pop = 1 + 0.12 * Math.sin(Math.min(1, elapsed / 7) * Math.PI);
+      return <div style={{ position: "absolute", top: 1550, width: 1080, textAlign: "center",
+        transform: `scale(${pop}) rotate(-3deg)` }}>
+        <span style={{ display: "inline-block", background: "#ffd536", color: "#161022",
+          border: "9px solid #161022", borderRadius: 28, padding: "4px 26px",
+          boxShadow: "0 9px 0 #fff", fontFamily: "Montserrat", fontWeight: 900,
+          fontSize: Math.min(115, 810 / Math.max(1, text.length)) }}>{text}</span>
+      </div>;
+    }
+  }
   if (mode === "karaoke") {   // humor (referencia @elrizoloco, 11-12-2026): 2–3 palabras bajo el personaje, la que suena en amarillo
     const ws = vis.flatMap((s) => s.words);
     const i = ws.findIndex((x, j) => frame >= x.s && frame < (ws[j + 1]?.s ?? x.e + 6) && frame <= x.e + 10);
@@ -68,9 +84,9 @@ const Captions: React.FC<{ scenes: SceneProps[]; mode?: string; pos?: string }> 
     const w = ws.find((x, i) => frame >= x.s && frame < (ws[i + 1]?.s ?? x.e + 6) && frame <= x.e + 10);
     if (!w) return null;
     const k = EASE.out(clamp((frame - w.s) / 3));
-    const txt = w.w.replace(/[.,;:!?"]+$/g, "").toUpperCase();
-    return <div style={{ position: "absolute", left: 40, right: 40, top: pos === "top" ? 250 : 1300, textAlign: "center", transform: `scale(${0.8 + 0.2 * k}) rotate(${-2 + 2 * k}deg)` }}>
-      <span style={{ fontFamily: "Montserrat", fontWeight: 900, fontStyle: "italic", fontSize: Math.min(pos === "top" ? 96 : 120, 1500 / Math.max(4, txt.length)), color: pos === "top" ? "#fff" : "#FFE14D",
+    const txt = w.w.startsWith("^") ? "#$%!" : w.w.replace(/[.,;:!?"]+$/g, "").toUpperCase();
+    return <div style={{ position: "absolute", left: 40, right: 40, top: pos === "top" ? 250 : vis.some(s => s.visual.kind === "info") ? 1560 : 1300, textAlign: "center", transform: `scale(${0.8 + 0.2 * k}) rotate(${-2 + 2 * k}deg)` }}>
+      <span style={{ fontFamily: "Montserrat", fontWeight: 900, fontStyle: "italic", fontSize: Math.min(pos === "top" ? 96 : 120, 950 / Math.max(4, txt.length)), color: pos === "top" ? "#fff" : "#FFE14D",
         WebkitTextStroke: "14px #000", paintOrder: "stroke fill", textShadow: "0 6px 0 rgba(0,0,0,.55)" }}>{txt}</span></div>;
   }
   const all = vis.flatMap((s) => chunks(s.words));

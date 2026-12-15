@@ -323,6 +323,10 @@
      "how": "Activa rim_light en upgrades para separar las siluetas del fondo con un filo de luz suave en el material de plastilina.",
      "boost": true
     },
+    "pop_words": {
+     "how": "Activa pop_words en upgrades para destacar la última palabra hablada de cada escena en una pegatina en lugar de superponerla al karaoke.",
+     "boost": true
+    },
     "none": {
      "how": "Sin mejora en prueba."
     }

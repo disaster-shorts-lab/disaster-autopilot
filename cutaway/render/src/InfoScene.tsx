@@ -223,6 +223,8 @@ const Headline: React.FC<{ b: InfoBeat; tag?: string; bt: number; out: number; l
   const hi = b.hi ? wrap(b.hi.toUpperCase(), 14) : [];
   const sub = b.sub ? wrap(b.sub.toUpperCase(), 20) : [];
   const pill = EASE.out(clamp(bt / 0.3));
+  const rows = pre.length + head.length + hi.length;
+  const cap = rows >= 3 ? 290 / rows : Infinity;
   let i = 0;
   return <div style={{ position: "absolute", inset: 0, opacity: out }}>
     {tag ? <div style={{ position: "absolute", top: 268, width: "100%", display: "flex", justifyContent: "center" }}>
@@ -231,8 +233,8 @@ const Headline: React.FC<{ b: InfoBeat; tag?: string; bt: number; out: number; l
     </div> : null}
     <div style={{ position: "absolute", top: cover && !tag ? 303 : 350, left: 40, right: 40, textAlign: "center", transform: `translateY(${4 * Math.sin(bt * 1.6)}px) scale(${1 + 0.012 * Math.sin(bt * 2.1)})` }}>
       {pre.map((s) => <Line key={`p${s}`} s={s} size={58} color={W0} q={q} i={i++} light={light} />)}
-      {head.map((s) => <Line key={`h${s}`} s={s} size={pre.length ? 104 : cover ? 139 : 118} color={tn(b.tone, "w")} q={q} i={i++} light={light} />)}
-      {hi.map((s) => <Line key={`x${s}`} s={s} size={cover ? 132 : 112} color={tn(b.hi_tone, "y")} q={q} i={i++} light={light} />)}
+      {head.map((s) => <Line key={`h${s}`} s={s} size={Math.min(cap, pre.length ? 104 : cover ? 139 : 118)} color={tn(b.tone, "w")} q={q} i={i++} light={light} />)}
+      {hi.map((s) => <Line key={`x${s}`} s={s} size={Math.min(cap, cover ? 132 : 112)} color={tn(b.hi_tone, "y")} q={q} i={i++} light={light} />)}
     </div>
     {sub.length || b.note ? <div style={{ position: "absolute", top: 1418, left: 60, right: 60, textAlign: "center" }}>
       {sub.map((s, j) => <Line key={`s${s}`} s={s} size={56} color={W0} q={clamp((bt - 0.25) / 0.5)} i={j} light={light} />)}
@@ -903,7 +905,7 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
     });
   }, [beats, v.tag, v.bg, v.ground, dur]);
   let k = 0; for (let i = 0; i < st.length; i++) if (t >= st[i].at) k = i;
-  const shot = v.shots?.reduce((active, candidate) => t >= candidate.at ? candidate : active);
+  const shot = v.shots?.length ? v.shots.reduce((active, candidate) => t >= candidate.at ? candidate : active) : undefined;
   if (shot) k = shot.beat;
   const cur = st[k], prv = k > 0 ? st[k - 1] : null;
   const bt = Math.max(0, t - cur.at), rt = t - cur.runStart;
