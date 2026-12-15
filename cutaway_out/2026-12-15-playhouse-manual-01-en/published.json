@@ -1,0 +1,26 @@
+{
+  "episode_id": "2026-12-15-playhouse-manual-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b218f85775bf43bef04c561",
+      "cover_s": 2.5
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b218f86f3e0f254b8fc64ea",
+      "cover_s": 2.5
+    },
+    "youtube": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b218f86354c4ab9172a75c4",
+      "cover_s": 2.5
+    }
+  },
+  "due_at": "2026-12-15T20:30:28.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1797361529/mayday/episodes/2026-12-15-playhouse-manual-01-en/2fc6105afe2604f85f3b.mp4"
+}
