@@ -124,8 +124,9 @@ def _look_errors(ep: dict, x: dict) -> list[str]:
     errs: list[str] = []
     beats = [b for s in ep.get("scenes") or [] for b in (s.get("visual") or {}).get("beats") or []]
     if "camera" in x:
-        nf = sum(1 for b in beats if b.get("cam") == "face")
-        if x["camera"] == "closeup" and not (nf >= 2 and nf * 3 <= max(3, len(beats))):
+        faces = [i for i, b in enumerate(beats) if b.get("cam") == "face"]
+        nf = len(faces)
+        if x["camera"] == "closeup" and (nf < 2 or nf * 3 > len(beats) or any(b - a < 3 for a, b in zip(faces, faces[1:]))):
             errs.append(f"exp.camera closeup: cam «face» en 2 o más beats y como mucho 1 de cada 3 (hay {nf} de {len(beats)})")
         if x["camera"] == "normal" and nf:
             errs.append("exp.camera normal: sin cam «face» (eso es camera closeup)")
@@ -158,6 +159,8 @@ def check(ep: dict) -> list[str]:
             continue   # pieza añadida después de este episodio
         if o not in spec["options"]:
             errs.append(f"exp.{d}: «{o}» no existe ({', '.join(spec['options'])})")
+        elif spec["options"][o].get("test_only") and ep.get("lane") != "test":
+            errs.append(f"exp.{d} {o}: solo en el carril de pruebas (lane: test)")
         elif spec["options"][o].get("ready") is False:
             errs.append(f"exp.{d}: «{o}» aún no está construido en el motor (ready: false)")
     for d in x:
