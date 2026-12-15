@@ -306,6 +306,10 @@
      "how": "En upgrades, impact_frame acentúa la revelación o el último beat con líneas radiales, una vibración y un destello de tres fotogramas.",
      "boost": true
     },
+    "squash_stretch": {
+     "how": "Activa squash_stretch en upgrades para comprimir el torso y recuperar la altura al reaccionar con panic, cheer, recoil, shock o scared.",
+     "boost": true
+    },
     "none": {
      "how": "Sin mejora en prueba."
     }
