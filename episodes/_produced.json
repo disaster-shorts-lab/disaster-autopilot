@@ -1046,7 +1046,7 @@
    "case": "POV: Earl flies home on Christmas Eve and every step of the trip (bag, shoes, boarding, landing, Grandma's hug) comes with a fee; Gary as the agent; sets: airport, trainstation, subway, elevator, snowyard",
    "pillar": "comedy",
    "style": "infographic",
-   "status": "scheduled",
+   "status": "published",
    "render_run": 49583252728,
    "render": {
     "qa": "passed",
@@ -1066,7 +1066,7 @@
     "due_at": "2026-12-15T17:58:37.000Z",
     "publish_run": 49583252728
    },
-   "note": "Producción automática (GitHub) 19:00. QA superado (17.07 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)"
+   "note": "Producción automática (GitHub) 19:00. QA superado (17.07 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer) · YouTube: Buffer lo rechazó (límite diario); subido a las 19:36 por la API directa https://youtube.com/shorts/yS7zTOKBUuM (run 49616787922); IG https://www.instagram.com/reel/Dg-nqWSO4i7/, TikTok https://tiktok.com/@mayday.atlas/video/7719591803669794087"
   },
   {
    "id": "2026-12-15-playhouse-manual-01-en",
