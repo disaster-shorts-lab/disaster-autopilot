@@ -44,6 +44,10 @@ def build(ep: dict, timed: list[tuple[float, float, str]], fps: int = 30) -> dic
         nf = max(1, frames[i + 1] - frames[i])
         if ep.get("format") == "humor" and s.get("reveal") and i > 0:
             vis["reveal"] = True
+        if vis.get("kind") == "info" and str(vis.get("bg")).startswith("toon_"):
+            from .shots import toon_plan
+            pov = (ep.get("exp") or {}).get("format") == "pov_paranoia"
+            vis["shots"] = toon_plan(vis, ws, frames[i], nf, fps, pov)
         if vis.get("kind") == "inv":   # director de planos del 3D: corte en cada beat y como mucho cada 2 s (ver shots.py)
             from . import shots as _shots
             if vis.get("plan"):   # plano a plano escrito a mano (norma de Luis, 2-12-2026): cada plano con su sitio según la frase

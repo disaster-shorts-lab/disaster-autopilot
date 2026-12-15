@@ -163,7 +163,7 @@ export interface InfoBeat {
   bg?: InfoBg; ground?: boolean; flash?: boolean; shake?: boolean;
   pop?: "?" | "!" | "?!";                  // signo que salta sobre la escena
 }
-export interface InfoVisual { reveal?: boolean; kind: "info"; bg?: InfoBg; ground?: boolean; tag?: string; beats: InfoBeat[]; transition?: string }
+export interface InfoVisual { shots?: { at: number; k: number; beat: number; extra: boolean }[]; reveal?: boolean; kind: "info"; bg?: InfoBg; ground?: boolean; tag?: string; beats: InfoBeat[]; transition?: string }
 
 /** Estilo «investigación» (InvScene.tsx + Inv3D.tsx, 1-12-2026). Ver EPISODE_FORMAT.md («Tercer estilo»). */
 export type InvScreen =

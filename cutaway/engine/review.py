@@ -97,7 +97,8 @@ def frames_for(tl: dict, fps: int = 30) -> list[tuple[int, str, str]]:
         if v.get("kind") in ("info", "inv"):
             if not out and str((v.get("beats") or [{}])[0].get("bg", v.get("bg"))).startswith("toon_"):
                 out.append((0, s["id"], "Portada · sin sonido"))
-            ats = [float(b.get("at", 0)) for b in v.get("beats") or []] + [dur]
+            marks = v.get("shots") if v.get("kind") == "info" and v.get("shots") else v.get("beats")
+            ats = [float(b.get("at", 0)) for b in marks or []] + [dur]
             spans = list(zip(ats, ats[1:]))
         else:
             n = max(1, round(dur / 2.5)); spans = [(dur * i / n, dur * (i + 1) / n) for i in range(n)]
