@@ -4,6 +4,7 @@
 // Todo depende de `t` (determinista). Earl pisa en pantalla y ≈ 1500 px: la cámara está ajustada para que ahí caiga el césped (z ≈ 2).
 import React, { useContext, useLayoutEffect, useMemo, useRef } from "react";
 import { expression, squash } from "./Acting";
+import { setStudio, studioShader, studioUniforms } from "./ClayDepth";
 import { frameCast } from "./Framing";
 import { has } from "./upgrades";
 import { installKitSets } from "./KitSets";
@@ -2984,14 +2985,17 @@ const buildSecondary = (k: Kit) => { const f = SECONDARIES[SECONDARY as keyof ty
 // ------------------------------------------------------------------ «cavity» (como el Workbench de Blender del taller de ChatGPT, 11-12-2026)
 // Pasada de normales + sombreador de curvatura: aclara los cantos convexos y oscurece los huecos, así cada forma se lee con volumen.
 export const CAVITY = LOOK === "clay";   // el acabado nuevo lleva cavity; el actual sigue igual hasta que Luis elija
-type Post = { rtC: THREE.WebGLRenderTarget; rtN: THREE.WebGLRenderTarget; quad: THREE.Mesh; scene: THREE.Scene; cam: THREE.OrthographicCamera; nmat: THREE.MeshNormalMaterial };
+type Post = { studio?: ReturnType<typeof studioUniforms>; rtC: THREE.WebGLRenderTarget; rtN: THREE.WebGLRenderTarget; quad: THREE.Mesh; scene: THREE.Scene; cam: THREE.OrthographicCamera; nmat: THREE.MeshNormalMaterial };
 function makePost(w: number, h: number): Post {
   const opts = { type: THREE.HalfFloatType, samples: 0 } as const;
   const rtC = new THREE.WebGLRenderTarget(w, h, opts), rtN = new THREE.WebGLRenderTarget(w / 2, h / 2, { type: THREE.HalfFloatType, samples: 0 });   // normales a media resolución: la curvatura no necesita más
+  const studio = has("clay_depth") ? studioUniforms(new THREE.DepthTexture(w, h, THREE.UnsignedIntType)) : undefined;
+  if (studio) rtC.depthTexture = studio.depthMap.value;
   const mat = new THREE.ShaderMaterial({
-    uniforms: { tC: { value: rtC.texture }, tN: { value: rtN.texture }, px: { value: new THREE.Vector2(1 / w, 1 / h) }, pn: { value: new THREE.Vector2(2 / w, 2 / h) } },
+    uniforms: { ...studio, tC: { value: rtC.texture }, tN: { value: rtN.texture }, px: { value: new THREE.Vector2(1 / w, 1 / h) }, pn: { value: new THREE.Vector2(2 / w, 2 / h) } },
     vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }",
     fragmentShader: `uniform sampler2D tC; uniform sampler2D tN; uniform vec2 px; uniform vec2 pn; varying vec2 vUv;
+      ${studio ? studioShader : ""}
       vec4 N(vec2 o){ return texture2D(tN, vUv + o * pn); }
       vec4 C(vec2 o){ return texture2D(tC, vUv + o * px); }
       float L(vec4 c){ return dot(c.rgb, vec3(0.299, 0.587, 0.114)) + 0.35 * c.a; }
@@ -3014,13 +3018,13 @@ function makePost(w: number, h: number): Post {
         float cv = ((r.x - l.x) + (u.y - d.y)) * ok;               // >0 canto convexo, <0 hueco
         cv = clamp(cv * 2.2, -0.7, 0.7);
         float m = cv > 0.0 ? 1.0 + cv * 0.42 : 1.0 + cv * 0.75;
-        gl_FragColor = vec4(c.rgb * m, c.a);
+        gl_FragColor = vec4(${studio ? "studio(c.rgb * m)" : "c.rgb * m"}, c.a);
         #include <colorspace_fragment>
       }`,
     depthTest: false, depthWrite: false, transparent: true,
   });
   const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat); const scene = new THREE.Scene(); scene.add(quad);
-  return { rtC, rtN, quad, scene, cam: new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), nmat: new THREE.MeshNormalMaterial() };
+  return { studio, rtC, rtN, quad, scene, cam: new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), nmat: new THREE.MeshNormalMaterial() };
 }
 function renderCavity(r: THREE.WebGLRenderer, p: Post, s: THREE.Scene, c: THREE.Camera) {
   r.setClearColor(0x000000, 0);
@@ -3158,15 +3162,20 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
       const look = new THREE.Vector3(0, 0, -1).applyQuaternion(c.quaternion).multiplyScalar(c.position.distanceTo(pivot ?? new THREE.Vector3(0, 1, 0))).add(c.position);
       applyMove(c, move, btq, bd, pivot ?? look.clone(), look, false, room);
     }
-    if (!insert && move !== "face" && (move !== "whip" || btq >= 0.25)) {
-      const cast = [w1, w2].flatMap(w => w ? [w] : []);
-      for (const actor of ex) if (actor.root.visible) {
-        const {x, z} = actor.root.position;
-        cast.push({X: x, Z: z});
-      }
-      frameCast(c, cast, PERSON_M);
+    const cast = [w1, w2].flatMap(w => w ? [w] : []);
+    for (const actor of ex) if (actor.root.visible) {
+      const {x, z} = actor.root.position;
+      cast.push({X: x, Z: z});
     }
-    if (CAVITY) { if (!pRef.current) pRef.current = makePost(W * Q, H * Q); renderCavity(rRef.current, pRef.current, b.s, c); } else rRef.current.render(b.s, c);
+    if (!insert && move !== "face" && (move !== "whip" || btq >= 0.25)) frameCast(c, cast, PERSON_M);
+    if (CAVITY) {
+      const p = pRef.current ??= makePost(W * Q, H * Q);
+      if (p.studio) {
+        const base = toonBase(b.name);
+        setStudio(p.studio, c, base, room, HORIZON[base] ?? 0xe2f3ff, insert && b.focus ? [] : cast);
+      }
+      renderCavity(rRef.current, p, b.s, c);
+    } else rRef.current.render(b.s, c);
   });
   const blur = moveBlur(move, bt);
   return <canvas ref={ref} width={W * Q} height={H * Q} style={{ position: "absolute", inset: 0, width: W, height: H, opacity, filter: blur > 0.3 ? `blur(${blur.toFixed(1)}px)` : undefined }} />;

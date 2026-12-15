@@ -1,0 +1,50 @@
+"""Luz en coordenadas 3D y acceso solo por la vista previa local."""
+import json
+from pathlib import Path
+import subprocess
+
+import pytest
+
+from cutaway.engine import experiments, validate
+from cutaway.tests.refdata import ref
+
+RENDER = Path(__file__).parents[1] / "render"
+
+
+def test_preview_only_studio():
+    ep = json.loads(ref("2026-12-14-brain-chip-01-en.json").read_text())
+    for lane in ["main", "test"]:
+        ep.update(lane=lane, upgrades=["clay_depth"])
+        assert any("clay_depth solo" in msg for msg in validate.validate(ep))
+        assert not experiments.bank()["upgrade"]["options"]["clay_depth"]["ready"]
+    code = (RENDER / "src/Toon3D.tsx").read_text()
+    assert "return { studio, rtC, rtN" in code
+    assert "if (p.studio)" in code and "setStudio(p.studio" in code
+    assert "insert && b.focus ? [] : cast" in code
+
+
+def test_reconstructs_floor_positions_and_clears_previous_lights():
+    if not (RENDER / "node_modules/esbuild").exists():
+        pytest.skip("sin dependencias del render")
+    subprocess.run(["node", "-e", """
+const assert = require("node:assert/strict");
+const T = require("three");
+const {outputFiles} = require("esbuild").buildSync({entryPoints:["src/ClayDepth.ts"],bundle:true,format:"cjs",platform:"node",external:["three"],write:false});
+const {studioUniforms,setStudio}=new Function("module","require",outputFiles[0].text+"; return module.exports;")({},require);
+const u=studioUniforms(new T.DepthTexture(810,1440));
+const c=new T.PerspectiveCamera(42,9/16,0.1,400);
+for (const x of [-3,0,2]) {
+  c.position.set(x,2.4,8); c.lookAt(0,1.4,-1); c.updateMatrixWorld();
+  c.updateProjectionMatrix(); c.projectionMatrix.elements[8]+=0.12;
+  c.projectionMatrixInverse.copy(c.projectionMatrix).invert();
+  setStudio(u,c,"toon_clubhall",{hx:5.5,ceil:4,z0:-3.2,z1:9.4},0,[{X:0.73,Z:0.5}]);
+  const pos=new T.Vector3(0.73,0,0.5), q=pos.clone().project(c).applyMatrix4(u.toWorld.value);
+  assert(q.distanceTo(pos)<1e-8);
+  assert.deepEqual(u.marks.value[0].toArray(), [0.73,0.5]);
+  assert(u.colors.value[0].r > 0);
+}
+setStudio(u,c,"toon_suburb",undefined,0xe2f3ff,[]);
+assert.equal(u.roomLimits.value.w,0);
+assert(u.colors.value.every(c=>c.getHex()===0));
+assert(u.marks.value.every(v=>v.x>500));
+"""], cwd=RENDER,check=True)

@@ -986,6 +986,8 @@ def validate(ep: dict) -> list[str]:
     ups = ep.get("upgrades", [])
     if not isinstance(ups, list) or any(u not in SPEC.get("upgrades", []) for u in ups):
         errs.append(f"upgrades: mejoras desconocidas {ups} (válidas: {SPEC.get('upgrades', [])})")
+    elif "clay_depth" in ups:
+        errs.append("clay_depth solo se puede comparar con preview --upgrade clay_depth hasta aprobar el acabado y medirlo")
     elif "hook_30" in ups and ep.get("lane") != "test":
         errs.append("hook_30 solo se puede usar en pruebas")
     elif "smooth_30" in ups:
