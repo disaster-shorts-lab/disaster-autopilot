@@ -1,0 +1,20 @@
+{
+  "episode_id": "2026-12-15-walmart-life-01-en",
+  "mode": "now",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b21371daa2253115b70f457",
+      "cover_s": 0.8
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2137284cf9744b83bcec15",
+      "cover_s": 0.8
+    }
+  },
+  "due_at": null,
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1797338907/mayday/episodes/2026-12-15-walmart-life-01-en/b51959c4d7f2e504fbf5.mp4"
+}
