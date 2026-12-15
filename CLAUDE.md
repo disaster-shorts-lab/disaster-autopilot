@@ -18,8 +18,8 @@ Luis vuelve a los casos reales. La tabla completa de errores está en `docs/erro
 - `auto-produce.yml`: tras el guion, `scripts/dev/launch_render.sh <ep> --slot HH:MM` → MISMO render (commit exacto aprobado) y QA → Buffer → `_produced.json`. `auto-confirm.yml` (cada 30 min) confirma la salida y guarda enlaces.
 - Portada: `cover_s` del manifest va a Buffer como `thumbnailOffset` en las 3 redes; si Buffer la rechaza, se publica sin ella.
 - **Pruebas automáticas** (`pruebas-auto.yml`; ORYNAX `motor-pruebas-auto.yml`; `cutaway/engine/testlane.py`; encargo en la nave
-  `bandeja/claude/pruebas-tiktok-ig.md`): vídeos de PRUEBA solo IG + TikTok (nunca YouTube) a las **13:00, 15:00 y 17:00** (`humor.test_slots`)
-  en los dos canales, sin Claude. Se empiezan hasta 2 h 50 min antes (crons con retraso); si llegan tarde salen en cuanto estén (hasta 1 h 40 min).
+  `bandeja/claude/pruebas-tiktok-ig.md`): vídeos de PRUEBA solo IG + TikTok (nunca YouTube) a horas alternas (Luis, 15-12-2026: «una hora cada uno»): Earl **14:00, 16:00 y 18:00**, ORYNAX 13:00, 15:00 y 17:00 (`humor.test_slots`);
+  las lanza la tarea programada «Lanzar las pruebas…» a y 47 de la hora anterior, porque el reloj de GitHub llega con horas de retraso, sin Claude. Se empiezan hasta 2 h 50 min antes (crons con retraso); si llegan tarde salen en cuanto estén (hasta 1 h 40 min).
   Idea sin usar de la nave (borrador o premisa, `humor.ideas_dirs`) → guion con `nave/bots/ia.py` → validador → mismo render y QA + revisión
   visual con Gemini → sitio en el Buffer gratis (`humor.buffer_limit` 10, reserva 3) → Buffer. `"prueba": true` en el episodio, `_produced.json`
   y `_performance.json`. **Se arregla solo** (Luis, 14-12-2026: «que el motor arregle los fallos y lo suba él; yo solo miro TikTok e IG»):
