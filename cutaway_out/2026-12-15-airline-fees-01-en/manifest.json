@@ -1,0 +1,64 @@
+{
+  "episode_id": "2026-12-15-airline-fees-01-en",
+  "title": "POV: You Fly Home on Christmas Eve",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 1.0,
+  "duration_s": 17.07,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 3.67
+    },
+    {
+      "id": "s2",
+      "start_s": 3.67,
+      "seconds": 3.13
+    },
+    {
+      "id": "s3",
+      "start_s": 6.8,
+      "seconds": 3.6
+    },
+    {
+      "id": "s4",
+      "start_s": 10.4,
+      "seconds": 2.77
+    },
+    {
+      "id": "s5",
+      "start_s": 13.17,
+      "seconds": 3.9
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 2.5,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 67.3,
+      "local_moving_pct": 67.3,
+      "dead_pct": 32.7,
+      "longest_dead_s": 0.03,
+      "moving_area_pct": 13.2,
+      "composition_change_s": 1.7,
+      "hard_cuts": 3
+    },
+    "duration_s": 17.07,
+    "lufs": -14.1,
+    "size_mb": 5.2
+  },
+  "audio_sync": {
+    "cuts": 4,
+    "on_beat_pct": 75.0,
+    "median_offset_ms": 67
+  }
+}
