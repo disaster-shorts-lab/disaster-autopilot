@@ -909,6 +909,8 @@ def _humor_rules(ep: dict, errs: list[str]) -> None:
     """Humor de Earl (Luis, 11-12-2026, referencia @elrizoloco): de tú al espectador, corto, cortes secos, subtítulos karaoke."""
     if ep.get("format") != "humor":
         return
+    from .story import story_errors
+    errs.extend(story_errors(ep))
     if _exp.active(ep):   # primera frase y duración: las decide exp (experiments.check)
         for i, sc in enumerate(ep["scenes"][1:], 1):
             if sc.get("visual", {}).get("transition", "cut") != "cut":
