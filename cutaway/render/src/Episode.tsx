@@ -240,6 +240,13 @@ const RecFrame: React.FC<{ fps: number }> = ({ fps }) => {
   </svg>;
 };
 
+// No mantener vivo un segundo mundo WebGL invisible detrás de un corte seco.
+function overlap(next?: SceneProps) {
+  if (!next) return 0;
+  const tr = (next.visual as { transition?: string }).transition;
+  return tr === "cut" ? 0 : tr === "morph" ? MORPH : FADE;
+}
+
 export const Episode: React.FC<EpisodeProps> = (p) => {
   setNarrator((p as { narrator?: string }).narrator);
   setSecondary((p as { secondary?: string }).secondary);   // personaje secundario del canal (cast: secondary, 14-12-2026)   // personaje de humor del canal (motor común, 13-12-2026)
@@ -253,7 +260,7 @@ export const Episode: React.FC<EpisodeProps> = (p) => {
     <AbsoluteFill style={{ backgroundColor: "#000" }}>
       <TexDefs />
       {p.scenes.map((s, i) => (
-        <Sequence key={s.id} from={s.start} durationInFrames={s.frames + (i < p.scenes.length - 1 ? ((p.scenes[i + 1].visual as { transition?: string }).transition === "morph" ? MORPH : FADE) : 0)} layout="none">
+        <Sequence key={s.id} from={s.start} durationInFrames={s.frames + overlap(p.scenes[i + 1])} layout="none">
           <Scene s={s} p={p} first={i === 0} />
         </Sequence>
       ))}

@@ -2981,13 +2981,22 @@ function makePost(w: number, h: number): Post {
 }
 function renderCavity(r: THREE.WebGLRenderer, p: Post, s: THREE.Scene, c: THREE.Camera) {
   r.setClearColor(0x000000, 0);
-  r.setRenderTarget(p.rtC); r.clear(); r.render(s, c);
+  // El color ya calcula las sombras. Repetir el mapa 2048² para las normales
+  // no cambia un solo píxel (MeshNormalMaterial ignora las luces).
+  r.setRenderTarget(p.rtC); r.render(s, c);
   // normales sin contornos, sin niebla y sin textos planos
   const hidden: THREE.Object3D[] = []; s.traverse((o) => { const m = (o as THREE.Mesh).material as THREE.Material | undefined; if (o.visible && m && OUTSET.has(m)) { o.visible = false; hidden.push(o); } });
   const fog = s.fog; s.fog = null; s.overrideMaterial = p.nmat;
-  r.setRenderTarget(p.rtN); r.clear(); r.render(s, c);
-  s.overrideMaterial = null; s.fog = fog; hidden.forEach((o) => (o.visible = true));
-  r.setRenderTarget(null); r.clear(); r.render(p.scene, p.cam);
+  const shadows = r.shadowMap.enabled;
+  try {
+    r.shadowMap.enabled = false;
+    r.setRenderTarget(p.rtN); r.render(s, c);
+  } finally {
+    r.shadowMap.enabled = shadows;
+    s.overrideMaterial = null; s.fog = fog; hidden.forEach((o) => (o.visible = true));
+    r.setRenderTarget(null);
+  }
+  r.render(p.scene, p.cam);
 }
 
 /** Animación «a dos» (11-12-2026, velocidad): el 3D se dibuja a 15 imágenes por segundo, como los dibujos animados clásicos; el resto
@@ -3056,6 +3065,11 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
   // caricaturas a los lados de Earl (beat.extras, máx. 2; no con el secundario en plano)
   const exKey = (extras ?? []).slice(0, 2).join(",");
   const ex = useMemo(() => exKey ? exKey.split(",").map((ty) => { const [tp, tc] = ty.split(":"); const k = new Kit(); k.s = b.s; return buildCaricature(k, tp, tc ? parseInt(tc, 16) : undefined); }) : [], [b, exKey]);
+  // Si cambia el reparto sin cambiar el fondo, retirar las mallas previas.
+  useLayoutEffect(() => {
+    ex.forEach(({root}) => b.s.add(root));
+    return () => { ex.forEach(({root}) => root.removeFromParent()); };
+  }, [b, ex]);
   const solids = useMemo(() => { b.s.updateMatrixWorld(true); return b.s.children.filter((o) => o.userData.kind && !o.userData.air).map((o) => new THREE.Box3().setFromObject(o)); }, [b]);
   useLayoutEffect(() => () => { rRef.current?.dispose(); rRef.current = null; }, []);
   useLayoutEffect(() => {
@@ -3099,6 +3113,18 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
     } else if (move) {
       const look = new THREE.Vector3(0, 0, -1).applyQuaternion(c.quaternion).multiplyScalar(c.position.distanceTo(pivot ?? new THREE.Vector3(0, 1, 0))).add(c.position);
       applyMove(c, move, btq, bd, pivot ?? look.clone(), look, false, room);
+    }
+    if (!insert && move !== "face" && (w1 || w2)) {
+      // La deriva y el travelling pueden superar el tercio aun con el tamaño inicial correcto.
+      let height = 0;
+      for (const w of [w1, w2]) if (w) {
+        const base = new THREE.Vector3(w.X, 0, w.Z).project(c).y;
+        height = Math.max(height, (new THREE.Vector3(w.X, PERSON_M, w.Z).project(c).y - base) / 2);
+      }
+      if (height > 1 / 3) {
+        c.fov = Math.atan(Math.tan(c.fov * Math.PI / 360) * height * 3) * 360 / Math.PI;
+        c.updateProjectionMatrix();
+      }
     }
     if (CAVITY) { if (!pRef.current) pRef.current = makePost(W * Q, H * Q); renderCavity(rRef.current, pRef.current, b.s, c); } else rRef.current.render(b.s, c);
   });
