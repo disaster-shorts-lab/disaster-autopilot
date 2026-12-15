@@ -347,8 +347,9 @@ def produce(ep_path: Path, out: Path, voice_mode: str = "auto", do_render: bool 
     sfx_wav = None
     if ep.get("sfx", True):
         from cutaway.engine import sfx
-        sfx_wav = sfx.write(tl["scenes"], FPS, tl["duration_s"] + 0.5, out / "sfx.wav")
-        log.log("sfx_done")
+        cam_sfx = ep.get("format") == "humor" and "cam_sfx" in (ep.get("upgrades") or [])
+        sfx_wav = sfx.write(tl["scenes"], FPS, tl["duration_s"] + 0.5, out / "sfx.wav", cam_sfx=cam_sfx)
+        log.log("sfx_done", cam_sfx=cam_sfx)
     from cutaway.engine import payoff
     reveals = payoff.apply(ep, tl, FPS, music_wav, sfx_wav)   # silencio antes de la revelación y golpe en ella
     if reveals:
