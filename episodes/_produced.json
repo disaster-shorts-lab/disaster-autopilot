@@ -953,7 +953,7 @@
       "case": "Earl gets lost in a Las Vegas megaclub looking for a bathroom and ends up on the bottle service menu; sets: clubhall, club, desert",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "publish_failed",
       "note": "Producción automática (GitHub) 00:00. QA superado (35.2 s, -14.2 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (direct)",
       "render_run": 49394768221,
       "render": {
@@ -972,7 +972,19 @@
         ],
         "youtube_via": "direct",
         "due_at": "2026-12-14T22:59:59.000Z",
-        "publish_run": 49394768221
+        "publish_run": 49394768221,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent",
+          "youtube": null
+        },
+        "links": {
+          "instagram": "https://www.instagram.com/reel/Dg8lb1is8Jj/",
+          "tiktok": "https://tiktok.com/@mayday.atlas/video/7719298328353164583"
+        },
+        "failed": {
+          "youtube": "GraphQL: Variable \"$input\" got invalid value \"UHlrVjuIQNI\" at \"input.id\"; Invalid PostId format."
+        }
       }
     }
   ],
