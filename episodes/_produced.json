@@ -1093,6 +1093,14 @@
     "due_at": "2026-12-15T20:30:28.000Z",
     "publish_run": 49622764971
    }
+  },
+  {
+   "id": "2026-12-15-free-meatball-01-en",
+   "case": "Earl takes one free meatball at Costco; ends up living behind the toilet paper, crowned meatball king, caught by Gary. Sets: meatstand, tpfort, meatthrone, memberdesk, saucelab, storeexit",
+   "pillar": "comedy",
+   "style": "infographic",
+   "status": "queued",
+   "note": "Producción 00:00 (tarea programada)"
   }
  ],
  "series_pending": []
