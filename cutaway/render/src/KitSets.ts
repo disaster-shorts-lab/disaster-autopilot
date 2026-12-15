@@ -11,6 +11,7 @@ import placesData from "./kit_places.json";
 import { has } from "./upgrades";
 import { packaging } from "./ClayPackaging";
 import { finishRoom, roomFinish, type RoomFinish } from "./KitSurfaces";
+import { clayFigure } from "./ClayFigures";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type O = Record<string, any>;
@@ -307,16 +308,20 @@ export const PROPS: Record<string, PropFn> = {
 
   // ---- vídeo «proposal war» (14-12-2026): gente, tanque, maizal y cosas que vuelan (userData.air)
   figure(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "person"); const shirt = C(o, "c", 0xe8508a), skin = 0xe8b48a, pants = C(o, "pants", 0x2a3a5a);
-    if (o.dress) { [-0.1, 0.1].forEach((s) => k.box(0.09, 0.45, 0.09, skin, s, 0.225, 0, 0.03, g)); const d = new A.THREE.Mesh(new A.THREE.ConeGeometry(0.36, 0.95, 16), A.T(shirt)); d.position.y = 0.87; d.castShadow = true; g.add(d); }
-    else [-0.12, 0.12].forEach((s) => k.box(0.18, 0.85, 0.2, pants, s, 0.425, 0, 0.05, g));
-    k.box(0.44, 0.55, 0.26, shirt, 0, 1.12, 0, 0.1, g); [-1, 1].forEach((s) => k.box(0.1, 0.55, 0.1, o.dress ? skin : shirt, s * 0.29, 1.08, 0, 0.04, g).rotation.z = s * 0.14);
-    k.ball(0.2, skin, 0, 1.58, 0, g); [-0.07, 0.07].forEach((e) => k.ball(0.025, 0x1d1d22, e, 1.61, 0.19, g)); k.box(0.1, 0.02, 0.02, 0x8a2a2a, 0, 1.5, 0.19, 0.005, g);
-    if (o.hair) { const h = C(o, "hairC", 0x6a3a1a); k.ball(0.21, h, 0, 1.66, -0.05, g); if (o.dress) k.box(0.36, 0.42, 0.14, h, 0, 1.45, -0.14, 0.07, g); }
+    const clay = has("clay_depth");
+    if (clay) clayFigure(g, o, A.T, shirt, pants, skin, C(o, "hairC", 0x6a3a1a));
+    else {
+      if (o.dress) { [-0.1, 0.1].forEach((s) => k.box(0.09, 0.45, 0.09, skin, s, 0.225, 0, 0.03, g)); const d = new A.THREE.Mesh(new A.THREE.ConeGeometry(0.36, 0.95, 16), A.T(shirt)); d.position.y = 0.87; d.castShadow = true; g.add(d); }
+      else [-0.12, 0.12].forEach((s) => k.box(0.18, 0.85, 0.2, pants, s, 0.425, 0, 0.05, g));
+      k.box(0.44, 0.55, 0.26, shirt, 0, 1.12, 0, 0.1, g); [-1, 1].forEach((s) => k.box(0.1, 0.55, 0.1, o.dress ? skin : shirt, s * 0.29, 1.08, 0, 0.04, g).rotation.z = s * 0.14);
+      k.ball(0.2, skin, 0, 1.58, 0, g); [-0.07, 0.07].forEach((e) => k.ball(0.025, 0x1d1d22, e, 1.61, 0.19, g)); k.box(0.1, 0.02, 0.02, 0x8a2a2a, 0, 1.5, 0.19, 0.005, g);
+      if (o.hair) { const h = C(o, "hairC", 0x6a3a1a); k.ball(0.21, h, 0, 1.66, -0.05, g); if (o.dress) k.box(0.36, 0.42, 0.14, h, 0, 1.45, -0.14, 0.07, g); }
+    }
     if (o.cap) { const c = C(o, "capC", 0x2a4a2a); k.cyl(0.21, 0.21, 0.12, c, 0, 1.76, 0, g, 16); k.box(0.3, 0.03, 0.18, 0x1d1d22, 0, 1.71, 0.18, 0.01, g); k.ball(0.035, 0xf2c84a, 0, 1.77, 0.21, g); }
     if (o.medals) for (let i = 0; i < 6; i++) k.ball(0.028, [0xf2c84a, 0xd6262e, 0x2a6ad6][i % 3], -0.14 + (i % 3) * 0.07, 1.25 - Math.floor(i / 3) * 0.08, 0.14, g);
     if (o.focus) { k.focus = k.group(0, o.focusY ?? 1.25, 0, g); k.focus.userData.dist = 3.6; }   // plano de detalle (insert): busto
-    if (o.phone) { k.box(0.1, 0.3, 0.1, shirt, -0.2, 1.3, 0.16, 0.04, g).rotation.x = -1.1; k.box(0.17, 0.29, 0.03, 0x1d1d22, -0.17, 1.42, 0.31, 0.008, g); k.ball(0.022, 0xff3b30, -0.12, 1.53, 0.33, g); }
-    if (o.ketchup) { k.cyl(0.1, 0.11, 0.42, 0xd6262e, 0.42, 1.5, 0.14, g, 12); k.cyl(0.035, 0.065, 0.14, 0xf4f4f2, 0.42, 1.78, 0.14, g, 10); k.box(0.1, 0.45, 0.1, 0xe8b48a, 0.38, 1.22, 0.1, 0.04, g); }
+    if (o.phone) { if (!clay) k.box(0.1, 0.3, 0.1, shirt, -0.2, 1.3, 0.16, 0.04, g).rotation.x = -1.1; k.box(0.17, 0.29, 0.03, 0x1d1d22, -0.17, 1.42, 0.31, 0.008, g); k.ball(0.022, 0xff3b30, -0.12, 1.53, 0.33, g); }
+    if (o.ketchup) { k.cyl(0.1, 0.11, 0.42, 0xd6262e, 0.42, 1.5, 0.14, g, 12); k.cyl(0.035, 0.065, 0.14, 0xf4f4f2, 0.42, 1.78, 0.14, g, 10); if (!clay) k.box(0.1, 0.45, 0.1, 0xe8b48a, 0.38, 1.22, 0.1, 0.04, g); }
     if (o.veil) { const v = k.box(0.42, 0.5, 0.06, 0xffffff, 0, 1.55, -0.2, 0.03, g); void v; k.box(0.3, 0.05, 0.2, 0xffffff, 0, 1.8, -0.02, 0.02, g); } },
   tank(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "vehicle"); const c = C(o, "c", 0x6a7a3a), d = A.shade(c, 0.75);
     [-1, 1].forEach((s) => { k.box(3.6, 0.7, 0.5, 0x2a2a26, 0, 0.35, s * 0.85, 0.3, g); for (let i = -2; i <= 2; i++) k.cyl(0.24, 0.24, 0.52, 0x55554a, i * 0.68, 0.35, s * 0.85, g, 14).rotation.x = Math.PI / 2; });
