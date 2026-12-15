@@ -4,7 +4,7 @@ Luis (14-12-2026): «que el bot se vaya automejorando solo: mejores gráficos, m
 nocturno» construye UNA mejora de esta lista (la primera `pendiente`, salvo que el análisis diario haya subido otra arriba), la mete detrás
 de un nombre en `cutaway/render/src/upgrades.ts` + `spec.json` → `upgrades` + opción de la pieza `upgrade` de `cutaway/experiments.json`
 (con `boost: true`), saca un antes/después y se lo manda a Luis. La audiencia decide: `python -m cutaway.engine.experiments report`.
-La prioridad del plan se calcula por mediana frente al carril. Para convertir una mejora en permanente hay que revisar aparte el resultado frente a `none` y anotar la decisión aquí.
+La prioridad del plan se calcula por mediana frente al carril. Para convertir una mejora en permanente se conserva el criterio del taller de al menos tres vídeos y una puntuación media superior a 1,2 frente a `none`. Anota aquí la decisión y respeta las aprobaciones de aspecto.
 
 Reglas: una mejora por noche · nunca rompe las normas comunes (tamaños, Earl ≤1/3, nada flota ni atraviesa, escenarios completos) ·
 nada que haga el render >10 min (medir 60 fotogramas en local antes y después) · cambios grandes de aspecto (rediseñar a Earl o a Rocco,
