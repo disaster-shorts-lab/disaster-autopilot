@@ -1,0 +1,20 @@
+{
+  "episode_id": "2026-12-15-times-square-war-01-en",
+  "mode": "now",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2151086a6b90f60ddab1e0",
+      "cover_s": 2.5
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2151130272c4ba7c51c16a",
+      "cover_s": 2.5
+    }
+  },
+  "due_at": null,
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1797345542/mayday/episodes/2026-12-15-times-square-war-01-en/9e80cb6e1a335549b998.mp4"
+}
