@@ -42,3 +42,14 @@ def test_face_needs_test_lane_and_no_insert_even_on_old_scripts():
         errs = []
         _cam_rules(ep, errs)
         assert bool(errs) == (lane != "test" or bool(insert))
+
+
+def test_local_fps_cannot_be_smuggled_into_production():
+    from cutaway.engine.validate import validate
+    from cutaway.tests.refdata import ref
+    import json
+    ep = json.loads(ref("2026-12-14-brain-chip-01-en.json").read_text())
+    ep["upgrades"] = ["smooth_30"]
+    assert any("solo se puede medir" in err for err in validate(ep))
+    ep["upgrades"] = ["rim_light"]
+    assert any("única mejora" in err for err in validate(ep))

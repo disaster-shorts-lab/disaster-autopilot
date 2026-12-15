@@ -986,6 +986,12 @@ def validate(ep: dict) -> list[str]:
     ups = ep.get("upgrades", [])
     if not isinstance(ups, list) or any(u not in SPEC.get("upgrades", []) for u in ups):
         errs.append(f"upgrades: mejoras desconocidas {ups} (válidas: {SPEC.get('upgrades', [])})")
+    elif "smooth_30" in ups:
+        errs.append("smooth_30 solo se puede medir en local con preview --upgrade smooth_30, pendiente de verificar el tiempo en Actions")
+    elif ep.get("format") == "humor" and isinstance(ep.get("exp"), dict) and ep["exp"].get("upgrade"):
+        up = ep["exp"]["upgrade"]
+        if ups != ([] if up == "none" else [up]):
+            errs.append("exp.upgrade debe coincidir con la única mejora en upgrades para poder comparar resultados")
     for i, sc in enumerate(ep["scenes"]):   # voz que actúa (acting.py)
         if "pause_before" in sc and not (isinstance(sc["pause_before"], (int, float)) and 0 <= sc["pause_before"] <= 0.8):
             errs.append(f"scenes[{i}].pause_before: segundos entre 0 y 0,8")
