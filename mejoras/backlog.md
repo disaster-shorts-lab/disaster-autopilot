@@ -4,7 +4,7 @@ Luis (14-12-2026): «que el bot se vaya automejorando solo: mejores gráficos, m
 nocturno» construye UNA mejora de esta lista (la primera `pendiente`, salvo que el análisis diario haya subido otra arriba), la mete detrás
 de un nombre en `cutaway/render/src/upgrades.ts` + `spec.json` → `upgrades` + opción de la pieza `upgrade` de `cutaway/experiments.json`
 (con `boost: true`), saca un antes/después y se lo manda a Luis. La audiencia decide: `python -m cutaway.engine.experiments report`.
-Cuando una mejora gana (≥3 vídeos con puntuación media > 1,2 frente a `none`) pasa a ser lo normal (activada siempre) y se anota aquí.
+La prioridad del plan se calcula por mediana frente al carril. Para convertir una mejora en permanente hay que revisar aparte el resultado frente a `none` y anotar la decisión aquí.
 
 Reglas: una mejora por noche · nunca rompe las normas comunes (tamaños, Earl ≤1/3, nada flota ni atraviesa, escenarios completos) ·
 nada que haga el render >10 min (medir 60 fotogramas en local antes y después) · cambios grandes de aspecto (rediseñar a Earl o a Rocco,
@@ -12,15 +12,17 @@ cambiar el estilo, personajes nuevos) NO: se proponen a Luis. Quien añade ideas
 
 | # | Nombre (`upgrades`) | Qué es | Por qué | Estado |
 |---|---|---|---|---|
-| 1 | `impact_frame` | En cada remate (`reveal` o último beat de escena): 2–3 fotogramas de impacto (destello blanco, líneas de velocidad radiales, sacudida corta) | Los Shorts de animación virales marcan el chiste con un golpe visual; nuestros remates pasan sin énfasis | pendiente |
-| 2 | `squash_stretch` | El personaje se estira y se aplasta como en los dibujos animados al saltar, al asustarse y en los remates (idea aprobada por Luis el 12-12) | Personaje más vivo y exagerado; idea aprobada que aún no está construida | pendiente |
-| 3 | `cartoon_face` | Ojos que saltan, gotas de sudor, venas de enfado y mejillas rojas según `mood` | La cara se lee mejor en el móvil y transmite la emoción sin sonido | pendiente |
-| 4 | `cam_sfx` | Efecto de sonido en cada movimiento de cámara (whoosh en `whip`, golpe en `crash`, risas o público en el remate) (idea de Luis del 12-12, «a prueba») | Ritmo y dopamina; muchos virales lo usan | pendiente |
-| 5 | `hook_freeze` | Fotograma 0: congelado de 0,4 s con el titular gigante y un círculo rojo o una flecha sobre lo absurdo, luego arranca | TikTok: la gente se va a los 3–4 s; el primer segundo tiene que explicar el chiste sin sonido | pendiente |
-| 6 | `pop_words` | Palabras clave del remate que saltan en grande con un emoji o pegatina (aparte del karaoke) | Refuerza el chiste para quien lo ve sin sonido | pendiente |
+| 1 | `impact_frame` | En cada remate (`reveal` o último beat de escena): 2–3 fotogramas de impacto (destello blanco, líneas de velocidad radiales, sacudida corta) | Los Shorts de animación virales marcan el chiste con un golpe visual; nuestros remates pasan sin énfasis | en prueba |
+| 2 | `squash_stretch` | El personaje se estira y se aplasta como en los dibujos animados al saltar, al asustarse y en los remates (idea aprobada por Luis el 12-12) | Personaje más vivo y exagerado; idea aprobada que aún no está construida | en prueba |
+| 3 | `cartoon_face` | Ojos que saltan, gotas de sudor, venas de enfado y mejillas rojas según `mood` | La cara se lee mejor en el móvil y transmite la emoción sin sonido | en prueba |
+| 4 | `cam_sfx` | Efecto de sonido en cada movimiento de cámara (whoosh en `whip`, golpe en `crash`, risas o público en el remate) (idea de Luis del 12-12, «a prueba») | Ritmo y dopamina; muchos virales lo usan | en prueba |
+| 5 | `hook_freeze` | Fotograma 0: congelado de 0,4 s con el titular gigante y un círculo rojo o una flecha sobre lo absurdo, luego arranca | TikTok: la gente se va a los 3–4 s; el primer segundo tiene que explicar el chiste sin sonido | en prueba |
+| 6 | `pop_words` | Palabras clave del remate que saltan en grande con un emoji o pegatina (aparte del karaoke) | Refuerza el chiste para quien lo ve sin sonido | en prueba |
 | 7 | `impact_particles` | Polvo, confeti, chispas o estrellitas al chocar, caer o explotar algo (con `physicsDrop` cuando haya caídas) | Escenas más ricas y físicas | pendiente |
-| 8 | `rim_light` | Luz de contorno y un ligero bloom en el personaje para separarlo del fondo | Más calidad de imagen; el personaje se ve mejor en pantallas pequeñas | pendiente |
+| 8 | `rim_light` | Luz de contorno y un ligero bloom en el personaje para separarlo del fondo | Más calidad de imagen; el personaje se ve mejor en pantallas pequeñas | en prueba |
 | 9 | `secondary_char` | Personaje secundario con voz propia (vecino Gary / humano de Rocco) | Pedido por Luis; **espera a que Luis apruebe el diseño** | espera a Luis |
+
+En prueba significa disponible en el banco, aún sin resultados. El contorno de `rim_light` se calcula sobre el material, sin bloom. `pop_words` sustituye al karaoke en la última palabra. `cam_sfx` usa barridos y golpes. `hook_30` solo se ofrece en pruebas. La fluidez completa `smooth_30` se mide solo en local.
 
 ## Arreglos vistos por el análisis diario (van directos, sin nombre de upgrade)
 - [pendiente] 14-12: interior de avión (`toon_*` de cabina, vídeo de los reposabrazos, 4–13 s): media pantalla es una pared gris lisa; encuadrar asientos y pasillo.
@@ -76,5 +78,4 @@ Hecho el 14-12 (Luis: «quiero poder hacer las 50 situaciones; faltan conciertos
 `boardwalk`, `springbreak`, `pickleball`, `streamer`, `tinyflat`, `doorbuster`) y piezas `truss_lights`, `speaker_stack`, `dj_booth`,
 `dance_floor`, `disco_ball`, `neon`, `velvet_rope`, `door`, `road_case`, `rack`, `sample_stand`, `coaster`, `castle`, `queue_rails`, `ring`,
 `race_car`, `canopy`, `smoker`, `net`, `ring_light`, `billboard_tower`, `gator`, `airboat`, `star_tile`, `tour_bus`, `contest_table`,
-`glass_table`, `squat_rack`. Las 60 ideas de `foco-us_satire.json` están listas. Pulido pendiente (para el taller): `streamer` y `clubhall`
-algo oscuros; castillo de `themepark` demasiado grande; pantalla de `techstore` en blanco; rótulo de `hollywood` muy alto.
+`glass_table`, `squat_rack`. Las 60 ideas de `foco-us_satire.json` están listas. Pulido incluido en la propuesta del motor. Se iluminaron `streamer` y `clubhall`, se alejó el castillo de `themepark`, se llenó la pantalla de `techstore` y se bajó el rótulo de `hollywood`.

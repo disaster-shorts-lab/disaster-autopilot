@@ -365,6 +365,17 @@ El validador comprueba que el guion y la ficha cumplan cada opción (p. ej. `fac
 `hook`, `protagonist`/`promise` y `yt_hook` pasan a ser opcionales en el humor. `question` en la ficha solo es obligatoria con `ending: question`
 (si no, puede ir solo en el texto de las redes).
 
+**Portada y mejoras del motor.** Desde el 15-12-2026 abre en un escenario `toon_*` con titular y el personaje del canal
+en plena acción. Usa una mascota 3D con pose `panic`, `run`, `point`, `cheer`, `shrug`, `facepalm`, `wave`, `recoil` o `plead`.
+Reserva `insert` para después. La primera imagen va sin `title_card` y se revisa en la hoja. En espiral o POV escribe cuatro
+consecuencias distintas tras la entrada. Cambiar solo la fecha o la cifra no cuenta. No cierres con una disyuntiva.
+La cámara subdivide las composiciones largas junto a la voz, sin duplicar la acción o el titular.
+
+Activa una sola mejora por vídeo. Si `exp.upgrade` es `none`, deja `"upgrades": []`. Con `cartoon_face` usa
+`"upgrades": ["cartoon_face"]` y elige una emoción legible. `hook_30` solo en pruebas. `smooth_30` solo en
+`preview --upgrade smooth_30`. Para comparar en local se puede repetir `--upgrade` sin guardar cambios en el episodio.
+Consulta [la guía del motor](../docs/guia-para-claudio.md) antes de proponer una mejora permanente.
+
 **Espiral de giros, caricaturas y gags gráficos (Luis, 14-12-2026; referencia @elrizoloco «¿Y si te pierdes en Fabrik?», 22 s):**
 situación cotidiana → 4–5 giros cada vez más absurdos, con saltos de tiempo, gente exagerada y un dato físico imposible → remate con un
 sitio real cercano. Piezas para contarlo (todas en beats de escenarios `toon_*`):
