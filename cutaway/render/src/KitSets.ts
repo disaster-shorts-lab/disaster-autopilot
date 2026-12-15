@@ -9,6 +9,7 @@
  * ========================================================================================== */
 import placesData from "./kit_places.json";
 import { has } from "./upgrades";
+import { packaging } from "./ClayPackaging";
 import { finishRoom, roomFinish, type RoomFinish } from "./KitSurfaces";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -203,10 +204,31 @@ export const PROPS: Record<string, PropFn> = {
     [-1, 1].forEach((s) => { k.box(0.1, 2.2, 0.1, 0xb8bcc4, s * 1.2, 1.15, 0, 0.01, g); k.box(0.1, 2.2, 0.1, 0xb8bcc4, 0, 1.15, s * 1.2, 0.01, g); k.box(0.04, 2.1, 1.0, gl, s * 1.22, 1.12, 0.62, 0.01, g); k.box(0.04, 2.1, 1.0, gl, s * 1.22, 1.12, -0.62, 0.01, g); }); },
   road_case(A, k, x, z, ry, o) { const n = o.n ?? 2, g = G(k, x, z, ry, "box"); for (let i = 0; i < n; i++) { k.box(1.2, 0.8, 0.7, 0x1d1d22, 0, 0.4 + i * 0.82, 0, 0.03, g); [-0.55, 0.55].forEach((s) => k.box(0.06, 0.82, 0.72, 0xb8bcc4, s, 0.4 + i * 0.82, 0, 0.01, g)); }
     if (o.text) { const l = A.label(k, [o.text], 1.0, 0.25, "#ffffff", "#1d1d22", 0, 0, 0); l.removeFromParent(); l.position.set(0, 0.4, 0.36); g.add(l); } },
-  rack(A, k, x, z, ry, o) { const w = o.w ?? 6, h = o.h ?? 5, lv = o.levels ?? 3, g = G(k, x, z, ry, "shelf"); const cs = [0xc89a62, 0xb07a48, 0xe8d8b8, 0x8a6a3a];
-    for (let s = -1; s <= 1; s += 2) [-0.5, 0.5].forEach((dz) => k.box(0.12, h, 0.12, 0xe8862a, s * w / 2, h / 2, dz, 0.01, g));
-    for (let l = 0; l < lv; l++) { const y = 0.15 + l * (h - 0.4) / lv; [-0.5, 0.5].forEach((dz) => k.box(w, 0.14, 0.1, 0x2a6ad6, 0, y, dz, 0.01, g)); k.box(w - 0.2, 0.12, 1.0, 0xc89a62, 0, y + 0.13, 0, 0.01, g);
-      for (let b = 0; b < Math.floor(w / 1.1); b++) { const bh = 0.6 + 0.4 * rnd1(l * 13 + b); k.box(0.95, bh, 0.9, cs[(l + b) % 4], -w / 2 + 0.6 + b * 1.1, y + 0.19 + bh / 2, 0, 0.02, g); } } },
+  rack(A, k, x, z, ry, o) {
+    const w = o.w ?? 6, h = o.h ?? 5, lv = o.levels ?? 3, g = G(k, x, z, ry, "shelf");
+    const cs = [0xc89a62, 0xb07a48, 0xe8d8b8, 0x8a6a3a];
+    const stock = has("clay_depth") ? packaging(cs, true) : undefined;
+    const step = (h - 0.4) / lv;
+    // La bandeja pierde 10 cm en cada extremo. Cada caja ocupa 95 cm, con 15 cm entre cajas.
+    const count = Math.floor((w - 0.2 + 0.15) / 1.1);
+    for (const s of [-1, 1]) for (const dz of [-0.5, 0.5]) {
+      k.box(0.12, h, 0.12, 0xe8862a, s * w / 2, h / 2, dz, 0.01, g);
+    }
+    for (let l = 0; l < lv; l++) {
+      const y = 0.15 + l * step, base = y + 0.19;
+      for (const dz of [-0.5, 0.5]) k.box(w - 0.12, 0.14, 0.1, 0x2a6ad6, 0, y, dz, 0.01, g);
+      k.box(w - 0.2, 0.12, 1.0, 0xc89a62, 0, y + 0.13, 0, 0.01, g);
+      // Altura libre hasta el siguiente travesaño o el extremo superior del poste.
+      const limit = (l + 1 < lv ? y + step - 0.07 : h) - base - 0.02;
+      if (limit < 0.1) throw new Error("rack: demasiadas baldas para la altura disponible");
+      for (let b = 0; b < count; b++) {
+        const bh = Math.min(limit, 0.6 + 0.4 * rnd1(l * 13 + b));
+        const xx = (b - (count - 1) / 2) * 1.1;
+        if (stock) stock(g, l + b, xx, base, 0, 0.95, bh, 0.9);
+        else k.box(0.95, bh, 0.9, cs[(l + b) % 4], xx, base + bh / 2, 0, 0.02, g);
+      }
+    }
+  },
   sample_stand(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "counter"); k.box(1.2, 0.9, 0.6, 0xf2f2ee, 0, 0.45, 0, 0.02, g); k.box(1.25, 0.05, 0.65, 0xd6262e, 0, 0.92, 0, 0.01, g); for (let i = 0; i < 6; i++) k.cyl(0.05, 0.04, 0.06, 0xf2f2ee, -0.4 + (i % 3) * 0.4, 0.98, -0.12 + Math.floor(i / 3) * 0.24, g, 10);
     const l = A.label(k, [o.text ?? "FREE SAMPLES"], 1.1, 0.3, "#d6262e", "#ffffff", 0, 0, 0); l.removeFromParent(); l.position.set(0, 0.6, 0.31); g.add(l); k.focus = l; },
   coaster(A, k, x, z, ry, o) { const w = o.w ?? 30, H = o.h ?? 14, g = G(k, x, z, ry, "ride"); const c = C(o, "c", 0xd6262e); const y = (u: number) => 3 + (H - 3) * Math.pow(Math.max(0, Math.sin(u * Math.PI * 1.5 + 0.4)), 2);
@@ -355,9 +377,28 @@ export const PROPS: Record<string, PropFn> = {
     const mo = k.group(0.8, 0, -0.8, g); k.cyl(0.02, 0.02, 1.4, 0x8a8e96, 0, 0.7, 0, mo, 6); k.cyl(0.22, 0.22, 0.03, 0x8a8e96, 0, 0.02, 0, mo, 10); k.box(0.4, 0.3, 0.12, 0x2a2a30, 0, 1.5, 0, 0.02, mo); glow(A, k.box(0.34, 0.24, 0.01, 0x1a3a2a, 0, 1.5, 0.065, 0.005, mo), 0x3ad06a, 0.6); },
   bookshelf(A, k, x, z, ry, o) { const w = o.w ?? 1.6, h = o.h ?? 2.0, c = C(o, "c", 0x8a5a34); const g = G(k, x, z, ry, "shelf"); k.box(w, h, 0.05, A.shade(c, 0.8), 0, h / 2, -0.15, 0.01, g); [-1, 1].forEach((s) => k.box(0.05, h, 0.35, c, s * (w / 2 - 0.025), h / 2, 0, 0.01, g));
     for (let y = 0.05, i = 0; y < h; y += h / 5, i++) { k.box(w, 0.04, 0.35, c, 0, y, 0, 0.005, g); if (y + 0.3 < h) books(k, g, -w / 2 + 0.06, w / 2 - 0.06, y + 0.02, 0, i * 5 + (o.seed ?? 0)); } },
-  store_shelf(A, k, x, z, ry, o) { const w = o.w ?? 2.4, h = o.h ?? 1.7; const g = G(k, x, z, ry, "shelf"); k.box(w, h, 0.1, 0xe8e8e4, 0, h / 2, 0, 0.01, g); k.box(w, 0.12, 0.9, 0xd8d8d4, 0, 0.06, 0, 0.01, g);
-    const cs = o.colors ? o.colors.map((s: string) => hex(s, 0)) : [0xd6262e, 0xffd23a, 0x2a6ad6, 0x3ad06a, 0xff7ab4, 0xe8862a];
-    for (let y = 0.15, r = 0; y < h - 0.2; y += 0.42, r++) [-1, 1].forEach((s) => { k.box(w, 0.03, 0.4, 0xc8c8c4, 0, y, s * 0.24, 0.005, g); for (let xx = -w / 2 + 0.15, i = 0; xx < w / 2 - 0.1; xx += 0.22, i++) k.box(0.17, 0.24 + 0.06 * (i % 2), 0.28, cs[(i + r * 2) % cs.length], xx + 0.05, y + 0.15 + 0.03 * (i % 2), s * 0.24, 0.02, g); }); },
+  store_shelf(A, k, x, z, ry, o) {
+    const w = o.w ?? 2.4, h = o.h ?? 1.7, g = G(k, x, z, ry, "shelf");
+    k.box(w, 0.12, 0.9, 0xd8d8d4, 0, 0.06, 0, 0.01, g);
+    k.box(w, h - 0.12, 0.1, 0xe8e8e4, 0, (h + 0.12) / 2, 0, 0.01, g);
+    const cs = o.colors?.length ? o.colors.map((s: string) => hex(s, 0)) : [0xd6262e, 0xffd23a, 0x2a6ad6, 0x3ad06a, 0xff7ab4, 0xe8862a];
+    const stock = has("clay_depth") ? packaging(cs, false) : undefined;
+    for (let y = 0.15, r = 0; y < h - 0.2; y += 0.42, r++) {
+      const base = y + 0.015;
+      for (const s of [-1, 1]) {
+        k.box(w, 0.03, 0.39, 0xc8c8c4, 0, y, s * 0.245, 0.005, g);
+        for (let xx = -w / 2 + 0.2, i = 0; xx + 0.085 <= w / 2; xx += 0.22, i++) {
+          const bh = 0.24 + 0.06 * (i % 2);
+          if (stock) {
+            // Bloques de la misma referencia como en un lineal real.
+            const sku = Math.floor(i / 3) + r * 2;
+            if (r % 2) stock(g, sku, xx, base, s * 0.32, 0.13, 0.31, 0.13, true);
+            else stock(g, sku, xx, base, s * 0.28, 0.17, bh, 0.19);
+          } else k.box(0.17, bh, 0.28, cs[(i + r * 2) % cs.length], xx, base + bh / 2, s * 0.24, 0.02, g);
+        }
+      }
+    }
+  },
   counter(A, k, x, z, ry, o) { const w = o.w ?? 3.0, c = C(o, "c", 0x8a5a34), top = C(o, "top", 0xe8e2d6); const g = G(k, x, z, ry, "counter"); k.box(w, 1.0, 0.7, c, 0, 0.5, 0, 0.04, g); k.box(w + 0.1, 0.06, 0.8, top, 0, 1.03, 0, 0.02, g);
     if (o.register) { k.box(0.4, 0.22, 0.35, 0x2a2a30, w / 2 - 0.5, 1.17, 0, 0.03, g); glow(A, k.box(0.28, 0.14, 0.02, 0x3ad06a, w / 2 - 0.5, 1.36, -0.05, 0.005, g), 0x3ad06a, 0.7); }
     if (o.bell) k.ball(0.06, 0xd8a838, -w / 2 + 0.4, 1.08, 0.1, g);
