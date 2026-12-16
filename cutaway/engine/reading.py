@@ -1,4 +1,4 @@
-"""Revisión orientativa del texto por plano. Solo se usa en la vista local de dirección."""
+"""Sincronía de cifras en 3D y revisión orientativa del texto por plano."""
 from __future__ import annotations
 
 from html import escape
@@ -8,7 +8,7 @@ import re
 from . import review
 
 # No comparar fragmentos de horarios, decimales, modelos o números compuestos.
-FIGURE = re.compile(r"(?<![\w:.,$#-])[$#]?\d+(?:,\d{3})*%?(?![\w:%-]|[.,]\d)")
+FIGURE = re.compile(r"(?<![\w:.,$#/-])(?:[$#]\d+(?:,\d{3})*|\d+(?:,\d{3})*%?)(?![\w:%/-]|[.,]\d)")
 NUMBER_WORDS = set(review.UNITS) | set(review.TENS) | set(review.SCALES)
 
 
@@ -34,6 +34,8 @@ def _amounts(words: list[dict]) -> list[tuple[int, int, str]]:
             value = figures.pop()
         else:
             continue
+        if (first and tokens[first - 1] in ("point", "minus", "negative")) or (i < len(tokens) and tokens[i] == "point"):
+            continue
         unit = tokens[i] if i < len(tokens) else ""
         kind = "$" if token.startswith("$") or unit in ("dollar", "dollars", "bucks") else (
             "%" if token.endswith("%") or unit == "percent" else "")
@@ -41,7 +43,44 @@ def _amounts(words: list[dict]) -> list[tuple[int, int, str]]:
     return result
 
 
-def _tips(lines: tuple[str, ...], start: int, end: int, fps: int, amounts: list) -> list[str]:
+def sync_amounts(visual: dict, words: list[dict], start: int, frames: int, fps: int) -> None:
+    """Marca solo la segunda línea de la copia de render. El contexto y los cortes no se mueven."""
+    shots = visual["shots"]
+    cuts = [round(shot["at"] * fps) for shot in shots] + [frames]
+    for i, shot in enumerate(shots):
+        k = shot["beat"]
+        beat = visual["beats"][k]
+        if (start == 0 and k == 0) or shot.get("extra") or beat.get("cam") == "face":
+            continue
+        head = str(beat.get("head") or "").strip()
+        hi = str(beat.get("hi") or "")
+        labels = FIGURE.findall(hi)
+        if not head or len(labels) != 1:
+            continue
+        if re.search(r"\d", str(beat.get("pre") or "") + head + hi.replace(labels[0], "", 1)):
+            continue
+        label = labels[0]
+        unit = "$" if label.startswith("$") else "%" if label.endswith("%") else ""
+        if not unit and not label.startswith("#"):
+            continue
+        value = int(label.strip("#$%").replace(",", ""))
+        left, right = cuts[i:i + 2]
+        # La coincidencia debe ser única en todo el beat, aunque cambie la cámara.
+        end = next((cuts[j] for j in range(i + 1, len(shots)) if shots[j]["beat"] != k), frames)
+        spoken = [w for w in words if left <= w["s"] - start < end]
+        hits = [f for f, n, u in _amounts(spoken) if value == n and unit == u]
+        if len(hits) != 1:
+            continue
+        at = hits[0] - start
+        if not (.17 <= (at - left) / fps <= .70 and (right - at) / fps >= .50):
+            continue
+        if any(re.search(r"""[.!?;]["')]*$""", w["w"]) for w in spoken if w["s"] < hits[0]):
+            continue
+        beat["hiFrame"] = at
+
+
+def _tips(lines: tuple[str, ...], start: int, end: int, fps: int, amounts: list,
+          signal: int | None = None) -> list[str]:
     tips = []
     normal = [re.sub(r"\s+", " ", line.casefold()).strip(" .!?:") for line in lines]
     if len(set(normal)) < len(normal):
@@ -56,7 +95,7 @@ def _tips(lines: tuple[str, ...], start: int, end: int, fps: int, amounts: list)
             continue
         unit = "$" if label.startswith("$") else "%" if label.endswith("%") else ""
         heard = next((f for f, n, u in amounts if value == n and (not unit or unit == u)), None)
-        if heard is not None and (heard - start) / fps >= .6:
+        if heard is not None and heard != signal and (heard - start) / fps >= .6:
             tips.append(f"«{label}» aparece {(heard-start)/fps:.2f} s antes de la voz. Si es el remate, muéstralo al decirlo.")
     return tips
 
@@ -79,6 +118,10 @@ def analyse(props: dict) -> list[dict]:
                   for shot in shots]
         for i, lines in enumerate(titles):
             start, end = cuts[i:i+2]
+            beat = beats[shots[i]["beat"]]
+            signal = scene["start"] + beat["hiFrame"] if "hiFrame" in beat else None
+            if signal is not None and not start <= signal < end:
+                signal = None
             # Si cambia la cámara pero se mantiene el titular, no se vuelve a leer de cero.
             held = i > 0 and lines == titles[i-1]
             through = i + 1
@@ -86,7 +129,7 @@ def analyse(props: dict) -> list[dict]:
                 through += 1
             voice = " ".join(w["w"] for w in words if start <= w["s"] < end)
             rows.append({"start": start, "end": end, "lines": lines, "held": held, "voice": voice,
-                         "tips": [] if held else _tips(lines, start, cuts[through], fps, amounts)})
+                         "signal": signal, "tips": [] if held else _tips(lines, start, cuts[through], fps, amounts, signal)})
     return rows
 
 
@@ -98,6 +141,8 @@ def report(props: dict, folder: Path) -> Path:
     for i, row in enumerate(rows, 1):
         a, b = row["start"], row["end"]
         title = "<br>".join(escape(s) for s in row["lines"]) or "Sin titular"
+        if (signal := row["signal"]) is not None:
+            title += f"<small>La cifra entra con la voz a los {signal/fps:.2f} s · Fotograma {signal}</small>"
         voice = escape(row["voice"]) or "No empieza ninguna palabra en este plano."
         tips = "".join(f"<li>{escape(t)}</li>" for t in row["tips"])
         state = " · Continúa el titular" if row["held"] else ""
