@@ -27,6 +27,10 @@
    {
     "episode": "2026-12-16-stadium-kiss-cam-01-en",
     "why": "revisión visual: Two overlay headlines are drawn directly on top of each other in frame 5 (0:16) and frame 7 (0:12). · (revisado por gemini/gemini-3.5-flash)"
+   },
+   {
+    "episode": "2026-12-16-stadium-kiss-cam-r2-01-en",
+    "why": "QA NO superado: sin manifest"
    }
   ]
  },

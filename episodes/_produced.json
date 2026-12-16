@@ -1184,6 +1184,13 @@
       "prueba": true,
       "status": "not_published",
       "note": "Prueba no publicada: revisión visual: Two overlay headlines are drawn directly on top of each other in frame 5 (0:16) and frame 7 (0:12). · (revisado por gemini/gemini-3.5-flash)"
+    },
+    {
+      "id": "2026-12-16-stadium-kiss-cam-r2-01-en",
+      "lane": "test",
+      "prueba": true,
+      "status": "not_published",
+      "note": "Prueba no publicada: QA NO superado: sin manifest"
     }
   ],
   "series_pending": []
