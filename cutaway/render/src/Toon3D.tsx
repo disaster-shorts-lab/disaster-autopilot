@@ -9,6 +9,7 @@ import { cloudRing } from "./ClaySky";
 import { brickFinish, pastryParts, sunsetPrint } from "./ClayDecor";
 import { roomKey, lightGrid, panelCeiling } from "./ClayInterior";
 import { setStudio, studioShader, studioUniforms } from "./ClayDepth";
+import { coverage } from "./RayCoverage";
 import { frameCast } from "./Framing";
 import { has } from "./upgrades";
 import { installKitSets } from "./KitSets";
@@ -3256,6 +3257,7 @@ function voidCheck(name: string, b: Built) {
   const f = fitPerson(name, 0.33), rc = new THREE.Raycaster(), targets: THREE.Object3D[] = [];
   b.s.traverse((o) => { if ((o as THREE.Mesh).isMesh && !(o as THREE.InstancedMesh).isInstancedMesh && !o.userData.glass && !o.userData.merged) targets.push(o); });   // piezas sueltas (rápido: cada una con su esfera); sin las matas de hierba   // sin las matas de hierba (miles de instancias): el suelo ya está debajo
   b.s.updateMatrixWorld(true);
+  const covered = coverage(targets);
   const moves: [string | null, number][] = [[null, 0], ["orbit", 0], ["orbit", 2], ["spin", 2], ["crane", 2], ["vertigo", 2], ["track", 0], ["whip", 0]];
   const c = PCAM;
   for (let shot = 0; shot < SHOTS.length; shot++) for (const [mv, u] of moves) for (const ins of b.focus ? [false, true] : [false]) {
@@ -3271,7 +3273,7 @@ function voidCheck(name: string, b: Built) {
       for (const nx of [-0.97, -0.35, 0.35, 0.97]) for (const ny of [-0.97, -0.45, 0.1, 0.55, 0.97]) {
         rc.setFromCamera(new THREE.Vector2(nx, ny), c); rc.far = indoor ? 320 : 800; rc.layers.enableAll();
         if (!indoor && rc.ray.direction.y > -0.03) continue;
-        if (!rc.intersectObjects(targets, false).length)
+        if (!covered(rc))
           throw new Error(`${name}: escenario incompleto — por el ${nx < -0.3 ? "lado izquierdo" : nx > 0.3 ? "lado derecho" : "centro"} ${ny > 0.3 ? "de arriba" : ny < -0.3 ? "de abajo" : ""} del encuadre se ve el vacío (plano ${shot}, ${ins ? "detalle " : ""}${im ?? "sin movimiento"}, cámara ${c.position.toArray().map((v) => v.toFixed(1)).join(", ")})`);
       }
     }
