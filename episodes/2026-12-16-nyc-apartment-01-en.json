@@ -1,0 +1,372 @@
+{
+ "episode_id": "2026-12-16-nyc-apartment-01-en",
+ "lane": "test",
+ "test_slot": "2026-12-16T14:00:00+01:00",
+ "title": "What If You Rented an Apartment in New York?",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "pursuit",
+ "format": "humor",
+ "upgrades": [
+  "cam_sfx"
+ ],
+ "captions_style": "karaoke",
+ "loop": false,
+ "experiment": "POV paranoia sobre alquilar un apartamento en NYC con afirmación inicial absurda y remate de golpe físico.",
+ "exp": {
+  "opening": "bold_claim",
+  "format": "pov_paranoia",
+  "ending": "twist",
+  "fact": "none",
+  "length": "long",
+  "pov": "first",
+  "joke": "escalation",
+  "pace": "beat_pause",
+  "music": "pursuit",
+  "topic": "us_satire",
+  "title": "what_if",
+  "cast": "crowd",
+  "upgrade": "cam_sfx",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "I am legally a toaster appliance in New York City. I just paid three grand for a Manhattan studio.",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_tinyflat",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "TOASTER APPLIANCE",
+      "hi": "IN NYC",
+      "bg": "toon_tinyflat",
+      "cam": "dutch",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.33
+      },
+      "hi_tone": "red"
+     },
+     {
+      "head": "NEW YORK CITY",
+      "hi": "MANHATTAN",
+      "bg": "toon_tinyflat",
+      "cam": "orbit",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "recoil",
+       "mood": "scared",
+       "x": 0.33
+      },
+      "on": "in"
+     },
+     {
+      "head": "THREE GRAND",
+      "hi": "FOR A STUDIO",
+      "bg": "toon_tinyflat",
+      "cam": "whip",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "plead",
+       "mood": "shock",
+       "x": 0.33
+      },
+      "on": "I"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "The landlord opened the front door and my bed was inside the oven. The realtor stared at me like a secret agent.",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_bedroom",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "LANDLORD OPENED",
+      "hi": "THE DOOR",
+      "bg": "toon_bedroom",
+      "cam": "track",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "shock",
+       "x": 0.33
+      }
+     },
+     {
+      "head": "BED INSIDE",
+      "hi": "THE OVEN",
+      "bg": "toon_bedroom",
+      "cam": "dutch",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "recoil",
+       "mood": "scared",
+       "x": 0.33
+      },
+      "on": "and",
+      "hi_tone": "red"
+     },
+     {
+      "head": "REALTOR STARED",
+      "hi": "LIKE A SPY",
+      "bg": "toon_bedroom",
+      "cam": "orbit",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "facepalm",
+       "mood": "scared",
+       "x": 0.33
+      },
+      "on": "The",
+      "extras": [
+       "karen"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "Everyone in the hallway was watching my every move. I tried to act normal and store my socks in the fridge.",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_hallway",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "EVERYONE IN",
+      "hi": "THE HALLWAY",
+      "bg": "toon_hallway",
+      "cam": "spin",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "plead",
+       "mood": "scared",
+       "x": 0.33
+      },
+      "extras": [
+       "tourist"
+      ]
+     },
+     {
+      "head": "WATCHING MY",
+      "hi": "EVERY MOVE",
+      "bg": "toon_hallway",
+      "cam": "track",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "recoil",
+       "mood": "shock",
+       "x": 0.33
+      },
+      "on": "was",
+      "hi_tone": "red",
+      "extras": [
+       "karen"
+      ]
+     },
+     {
+      "head": "ACT NORMAL",
+      "hi": "NO PANIC",
+      "bg": "toon_hallway",
+      "cam": "crane",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "think",
+       "mood": "scared",
+       "x": 0.33
+      },
+      "on": "I"
+     },
+     {
+      "head": "SOCKS IN",
+      "hi": "THE FRIDGE",
+      "bg": "toon_hallway",
+      "cam": "whip",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "angry",
+       "x": 0.33
+      },
+      "on": "and"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "The shower head is inside the microwave. I rehearsed my speech for the broker: just taking a bath.",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_tinyflat",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "SHOWER INSIDE",
+      "hi": "MICROWAVE",
+      "bg": "toon_tinyflat",
+      "cam": "vertigo",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "struggle",
+       "mood": "shock",
+       "x": 0.33
+      },
+      "hi_tone": "red"
+     },
+     {
+      "head": "REHEARSED MY",
+      "hi": "SECRET SPEECH",
+      "bg": "toon_tinyflat",
+      "cam": "track",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "think",
+       "mood": "scared",
+       "x": 0.33
+      },
+      "on": "I"
+     },
+     {
+      "head": "JUST TAKING",
+      "hi": "A BATH",
+      "bg": "toon_tinyflat",
+      "cam": "orbit",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "wave",
+       "mood": "happy",
+       "x": 0.33
+      },
+      "on": "for"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "He raised one eyebrow. That was a coded signal.",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_tinyflat",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "ONE EYEBROW",
+      "hi": "CODED SIGNAL",
+      "bg": "toon_tinyflat",
+      "cam": "dutch",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "recoil",
+       "mood": "shock",
+       "x": 0.33
+      },
+      "hi_tone": "red",
+      "extras": [
+       "karen"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "I grabbed my lease, sprinted out in complete paranoia, and knocked myself out cold on the ceiling lamp.",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_tinyflat",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "GRABBED LEASE",
+      "hi": "RUN AWAY",
+      "bg": "toon_tinyflat",
+      "cam": "whip",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "scared",
+       "x": 0.33
+      }
+     },
+     {
+      "head": "SPRINTED OUT",
+      "hi": "IN PARANOIA",
+      "bg": "toon_tinyflat",
+      "cam": "orbit",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "run",
+       "mood": "scared",
+       "x": 0.33
+      },
+      "on": "sprinted"
+     },
+     {
+      "head": "KNOCKED OUT",
+      "hi": "BY CEILING LAMP",
+      "bg": "toon_tinyflat",
+      "cam": "crash",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "facepalm",
+       "mood": "shock",
+       "x": 0.33
+      },
+      "on": "and",
+      "hi_tone": "red",
+      "insert": true
+     }
+    ]
+   },
+   "reveal": true
+  }
+ ],
+ "written_by": "gemini/gemini-3.5-flash",
+ "prueba": true,
+ "idea": {
+  "key": "mayday-atlas-humor/foco-us_satire.json#2",
+  "title": "What if you rented an apartment in New York?"
+ }
+}
