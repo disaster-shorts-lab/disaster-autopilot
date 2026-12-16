@@ -1191,6 +1191,13 @@
       "prueba": true,
       "status": "not_published",
       "note": "Prueba no publicada: QA NO superado: sin manifest"
+    },
+    {
+      "id": "2026-12-16-stadium-kiss-cam-r3-01-en",
+      "lane": "test",
+      "prueba": true,
+      "status": "not_published",
+      "note": "Prueba no publicada: QA NO superado: sin manifest"
     }
   ],
   "series_pending": []
