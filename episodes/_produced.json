@@ -1177,6 +1177,13 @@
       "note": "Producción automática (GitHub) 14:00. QA superado (32.53 s, -14.4 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
       "lane": "test",
       "prueba": true
+    },
+    {
+      "id": "2026-12-16-stadium-kiss-cam-01-en",
+      "lane": "test",
+      "prueba": true,
+      "status": "not_published",
+      "note": "Prueba no publicada: revisión visual: Two overlay headlines are drawn directly on top of each other in frame 5 (0:16) and frame 7 (0:12). · (revisado por gemini/gemini-3.5-flash)"
     }
   ],
   "series_pending": []
