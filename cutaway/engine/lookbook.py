@@ -121,8 +121,14 @@ def comparison(props: dict, upgrade: str, frames: list[int], *,
     return inspect_pairs(pairs, ("Base", upgrade))
 
 
-def inspect_pairs(pairs: list[tuple[str, bytes, bytes]], names: tuple[str, str]) -> str:
+def inspect_pairs(pairs: list[tuple[str, bytes, bytes]], names: tuple[str, str], *,
+                  transitions: bool = False) -> str:
     """Lupa sincronizada sobre las imágenes ya calculadas. Funciona sin conexión."""
+    heading = "El corte, fotograma a fotograma" if transitions else "El mismo plano, dos acabados"
+    hint = ("Izquierda, la última imagen antes del cambio. Derecha, la primera del nuevo plano o la cifra. "
+            "Comprueba dónde mirabas, si se ve al protagonista y si el texto se puede leer al instante."
+            if transitions else "Comprueba primero el gesto y el titular. Luego compara la luz, el fondo y el apoyo "
+            "de los pies. Las dos columnas corresponden al mismo instante del guion.")
     cards = []
     for title, left, right in pairs:
         images = []
@@ -136,7 +142,7 @@ def inspect_pairs(pairs: list[tuple[str, bytes, bytes]], names: tuple[str, str])
         cards.append(f'<article><h2>{html.escape(title)}</h2><div>{"".join(images)}</div></article>')
     return """<!doctype html><html lang="es"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Comparación de acabados 3D</title>
+<title>""" + heading + """</title>
 <style>body{margin:0 auto;padding:18px;max-width:1020px;background:#11182a;color:#fff;font:16px system-ui}
 h1{font-size:clamp(23px,4vw,36px)}p{color:#c1cde3;line-height:1.55}h2{font-size:17px}
 article{margin:2em 0;padding-top:.7em;border-top:1px solid #495269}
@@ -146,9 +152,8 @@ button{display:block;width:100%;padding:0;border:0;border-radius:6px;overflow:hi
 button:focus-visible{outline:3px solid #c5f78e;outline-offset:3px}
 img{display:block;width:100%;height:auto;transform-origin:var(--x,50%) var(--y,50%)}
 .zoom button{cursor:zoom-out}.zoom img{transform:scale(2.6)}</style>
-<h1>El mismo plano, dos acabados</h1>
-<p>Comprueba primero el gesto y el titular. Luego compara la luz, el fondo y el apoyo de los pies.
-Las dos columnas usan la misma cámara y el mismo instante del guion.
+<h1>""" + heading + """</h1>
+<p>""" + hint + """
 Estas capturas permiten revisar la imagen. La fluidez se compara en movimiento.</p><p><strong>Detalle a la vez en las dos imágenes.</strong> Toca los ojos, los pies o el objeto del chiste.
 Toca otra vez para volver al encuadre. Con teclado, usa Intro para ampliar el centro y Escape para salir.</p>
 """ + "".join(cards) + """
