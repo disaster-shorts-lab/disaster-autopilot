@@ -5,6 +5,7 @@
 import React, { useContext, useLayoutEffect, useMemo, useRef } from "react";
 import { clayArm, poseArm, strideArms } from "./ClayArms";
 import { expression, squash } from "./Acting";
+import { drawLips, shapeLips } from "./ClaySpeech";
 import { drawEyes, faceSurface } from "./ClayEyes";
 import { cloudRing } from "./ClaySky";
 import { brickFinish, pastryParts, sunsetPrint } from "./ClayDecor";
@@ -2655,7 +2656,8 @@ function buildEarl3D(k: Kit) {
   const fc = document.createElement("canvas"); fc.width = 256; fc.height = 256; const fx = fc.getContext("2d")!; const ft = new THREE.CanvasTexture(fc); ft.colorSpace = THREE.SRGBColorSpace;
   const eyes = { x: 92, y: 100, rx: 25, ry: 28, iris: "#475465", brow: "#7a4a22", thickness: 11 };
   const face = new THREE.Mesh(faceSurface(eyes, 0.318, Math.PI * 0.24, Math.PI * 0.52, Math.PI * 0.26, Math.PI * 0.5), new THREE.MeshBasicMaterial({ map: ft, transparent: true }));
-  face.position.set(0, 0.3, 0); face.rotation.y = -Math.PI / 2 + Math.PI / 2; head.add(face);
+  if (has("clay_depth")) shapeLips(face.geometry);
+  face.position.set(0, 0.3, 0); head.add(face);
   const drawFace = (p: Person3D, open: number, t: number) => {
     const { mood } = p;
     const c = fx; c.clearRect(0, 0, 256, 256); c.lineWidth = 7; c.strokeStyle = "#1d1d22";
@@ -2674,10 +2676,13 @@ function buildEarl3D(k: Kit) {
       c.restore();
     });
     if (has("cartoon_face")) expression(c, mood, t);
-    c.fillStyle = "#5a1a1a";
-    if (open > 0.06) { c.beginPath(); c.ellipse(128, 186, 34 - 6 * open, 7 + 30 * open, 0, 0, Math.PI * 2); c.fill(); c.stroke(); c.fillStyle = "#e0606a"; c.beginPath(); c.ellipse(128, 196 + 14 * open, 16, 5 + 6 * open, 0, 0, Math.PI * 2); c.fill(); c.fillStyle = "#fff"; c.fillRect(108, 180 - 26 * open, 40, 9); c.fillStyle = "#5a1a1a"; c.fillRect(124, 180 - 26 * open, 10, 9); }
-    else if (mood === "happy" || mood === "smug") { c.fillStyle = "#fff"; c.beginPath(); c.moveTo(92, 178); c.quadraticCurveTo(128, 222, 164, 178); c.closePath(); c.fill(); c.stroke(); c.fillStyle = "#1d1d22"; c.fillRect(122, 178, 12, 16); }
-    else { c.beginPath(); c.ellipse(128, 192, 16, mood === "shock" ? 20 : 11, 0, 0, Math.PI * 2); c.fill(); c.stroke(); }
+    if (has("clay_depth")) drawLips(c, "beard", open, mood);
+    else {
+      c.fillStyle = "#5a1a1a";
+      if (open > 0.06) { c.beginPath(); c.ellipse(128, 186, 34 - 6 * open, 7 + 30 * open, 0, 0, Math.PI * 2); c.fill(); c.stroke(); c.fillStyle = "#e0606a"; c.beginPath(); c.ellipse(128, 196 + 14 * open, 16, 5 + 6 * open, 0, 0, Math.PI * 2); c.fill(); c.fillStyle = "#fff"; c.fillRect(108, 180 - 26 * open, 40, 9); c.fillStyle = "#5a1a1a"; c.fillRect(124, 180 - 26 * open, 10, 9); }
+      else if (mood === "happy" || mood === "smug") { c.fillStyle = "#fff"; c.beginPath(); c.moveTo(92, 178); c.quadraticCurveTo(128, 222, 164, 178); c.closePath(); c.fill(); c.stroke(); c.fillStyle = "#1d1d22"; c.fillRect(122, 178, 12, 16); }
+      else { c.beginPath(); c.ellipse(128, 192, 16, mood === "shock" ? 20 : 11, 0, 0, Math.PI * 2); c.fill(); c.stroke(); }
+    }
     ft.needsUpdate = true;
   };
   const deg = (a: number) => (a * Math.PI) / 180;
@@ -2790,11 +2795,14 @@ function buildRocco3D(k: Kit) {
       c.restore();
     });
     if (has("cartoon_face")) expression(c, mood, t);
-    c.strokeStyle = "#111"; c.lineWidth = 6; c.fillStyle = "#4a1a1a";
-    if (open > 0.06) { c.beginPath(); c.ellipse(128, 206, 26 - 4 * open, 6 + 22 * open, 0, 0, Math.PI * 2); c.fill(); c.stroke(); c.fillStyle = "#fff"; c.fillRect(118, 200 - 22 * open * 0.5, 9, 10); c.fillRect(129, 200 - 22 * open * 0.5, 9, 10); }   // dos paletas
-    else if (mood === "happy" || mood === "smug") { c.beginPath(); c.moveTo(98, 200); c.quadraticCurveTo(128, 232, 158, 200); c.stroke(); c.fillStyle = "#fff"; c.fillRect(119, 206, 8, 10); c.fillRect(129, 206, 8, 10); }
-    else { c.beginPath(); c.ellipse(128, 210, 12, mood === "shock" ? 16 : 8, 0, 0, Math.PI * 2); c.fill(); c.stroke(); }
-    c.beginPath(); c.moveTo(128, 168); c.lineTo(128, 192); c.stroke();
+    if (has("clay_depth")) drawLips(c, "muzzle", open, mood);
+    else {
+      c.strokeStyle = "#111"; c.lineWidth = 6; c.fillStyle = "#4a1a1a";
+      if (open > 0.06) { c.beginPath(); c.ellipse(128, 206, 26 - 4 * open, 6 + 22 * open, 0, 0, Math.PI * 2); c.fill(); c.stroke(); c.fillStyle = "#fff"; c.fillRect(118, 200 - 22 * open * 0.5, 9, 10); c.fillRect(129, 200 - 22 * open * 0.5, 9, 10); }   // dos paletas
+      else if (mood === "happy" || mood === "smug") { c.beginPath(); c.moveTo(98, 200); c.quadraticCurveTo(128, 232, 158, 200); c.stroke(); c.fillStyle = "#fff"; c.fillRect(119, 206, 8, 10); c.fillRect(129, 206, 8, 10); }
+      else { c.beginPath(); c.ellipse(128, 210, 12, mood === "shock" ? 16 : 8, 0, 0, Math.PI * 2); c.fill(); c.stroke(); }
+      c.beginPath(); c.moveTo(128, 168); c.lineTo(128, 192); c.stroke();
+    }
     ft.needsUpdate = true;
   };
   const deg = (a: number) => (a * Math.PI) / 180;
