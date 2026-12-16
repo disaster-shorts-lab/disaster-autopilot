@@ -114,15 +114,26 @@ def comparison(props: dict, upgrade: str, frames: list[int], *,
             subprocess.run(["node", "tools/stills.mjs", str(spec), str(folder), ",".join(map(str, missing))],
                            cwd=RENDER, check=True, timeout=900)
         for f in frames:
-            images = []
-            for i, caption in enumerate(("Base", upgrade)):
-                image = saved[f] if i and f in saved else (Path(tmp) / str(i) / f"f{f:05}.jpg").read_bytes()
-                src = base64.b64encode(image).decode("ascii")
-                images.append(f'<figure><figcaption>{html.escape(caption)}</figcaption>'
-                              f'<img alt="{html.escape(caption)}" src="data:image/jpeg;base64,{src}"></figure>')
-            place = " · " + html.escape(labels[f]) if labels else ""
-            pairs.append(f'<article><h2>Fotograma {f} · {f / props["fps"]:.2f} s{place}</h2>'
-                         f'<div>{"".join(images)}</div></article>')
+            place = " · " + labels[f] if labels else ""
+            pairs.append((f'Fotograma {f} · {f / props["fps"]:.2f} s{place}',
+                          (Path(tmp) / "0" / f"f{f:05}.jpg").read_bytes(),
+                          saved[f] if f in saved else (Path(tmp) / "1" / f"f{f:05}.jpg").read_bytes()))
+    return inspect_pairs(pairs, ("Base", upgrade))
+
+
+def inspect_pairs(pairs: list[tuple[str, bytes, bytes]], names: tuple[str, str]) -> str:
+    """Lupa sincronizada sobre las imágenes ya calculadas. Funciona sin conexión."""
+    cards = []
+    for title, left, right in pairs:
+        images = []
+        for image, name in zip((left, right), names):
+            caption = html.escape(name)
+            data = base64.b64encode(image).decode("ascii")
+            images.append(f'<figure><figcaption>{caption}</figcaption>'
+                          f'<button type="button" aria-label="Ampliar ambas imágenes desde {caption}" '
+                          f'aria-pressed="false"><img alt="{caption}" src="data:image/jpeg;base64,{data}">'
+                          '</button></figure>')
+        cards.append(f'<article><h2>{html.escape(title)}</h2><div>{"".join(images)}</div></article>')
     return """<!doctype html><html lang="es"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Comparación de acabados 3D</title>
@@ -131,11 +142,36 @@ h1{font-size:clamp(23px,4vw,36px)}p{color:#c1cde3;line-height:1.55}h2{font-size:
 article{margin:2em 0;padding-top:.7em;border-top:1px solid #495269}
 div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 figure{margin:0}figcaption{font-weight:bold;font-size:14px;color:#c5f78e;margin-bottom:8px}
-img{display:block;width:100%;height:auto;border-radius:6px}</style>
+button{display:block;width:100%;padding:0;border:0;border-radius:6px;overflow:hidden;cursor:zoom-in}
+button:focus-visible{outline:3px solid #c5f78e;outline-offset:3px}
+img{display:block;width:100%;height:auto;transform-origin:var(--x,50%) var(--y,50%)}
+.zoom button{cursor:zoom-out}.zoom img{transform:scale(2.6)}</style>
 <h1>El mismo plano, dos acabados</h1>
 <p>Comprueba primero el gesto y el titular. Luego compara la luz, el fondo y el apoyo de los pies.
 Las dos columnas usan la misma cámara y el mismo instante del guion.
-Estas capturas permiten revisar la imagen. La fluidez se compara en movimiento.</p>""" + "".join(pairs) + "</html>"
+Estas capturas permiten revisar la imagen. La fluidez se compara en movimiento.</p><p><strong>Detalle a la vez en las dos imágenes.</strong> Toca los ojos, los pies o el objeto del chiste.
+Toca otra vez para volver al encuadre. Con teclado, usa Intro para ampliar el centro y Escape para salir.</p>
+""" + "".join(cards) + """
+<script>
+const cards = document.querySelectorAll('article');
+function zoom(card, on, x = 50, y = 50) {
+  card.style.setProperty('--x', x + '%');
+  card.style.setProperty('--y', y + '%');
+  card.classList.toggle('zoom', on);
+  for (const button of card.querySelectorAll('button')) button.setAttribute('aria-pressed', String(on));
+}
+for (const card of cards) {
+  for (const button of card.querySelectorAll('button')) button.addEventListener('click', event => {
+    if (card.classList.contains('zoom')) return zoom(card, false);
+    if (!event.detail) return zoom(card, true);
+    const rect = button.getBoundingClientRect();
+    zoom(card, true, (event.clientX - rect.left) * 100 / rect.width, (event.clientY - rect.top) * 100 / rect.height);
+  });
+}
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') for (const card of cards) zoom(card, false);
+});
+</script></html>"""
 
 
 def main(argv=None) -> int:

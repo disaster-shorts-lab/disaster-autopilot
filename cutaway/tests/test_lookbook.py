@@ -71,3 +71,12 @@ def test_direction_requires_3d_and_limits_the_number_of_pairs():
         lookbook.direction_frames(p, [0])
     p["scenes"] = [dict(start=i*10, frames=10, visual=dict(bg=f"toon_{i}")) for i in range(30)]
     assert len(lookbook.direction_frames(p, list(range(5, 300, 10)))) == 12
+
+
+def test_inspection_is_offline_and_escapes_all_labels():
+    report = lookbook.inspect_pairs([("<lugar>", b"izquierda", b"derecha")], ("A", '"<b>"'))
+    assert report.count("data:image/jpeg;base64,") == 2
+    assert "<lugar>" not in report and "&lt;lugar&gt;" in report and "<b>" not in report
+    assert report.count('aria-pressed="false"') == 2
+    assert "getBoundingClientRect()" in report and "Escape" in report
+    assert "https://" not in report and "http://" not in report
