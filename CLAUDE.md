@@ -119,7 +119,7 @@ existentes que más afectan al humor: prohibido esperar Actions con `sleep` (usa
 
 ## Dirección visual de humor en 3D
 
-- Antes de elegir el encuadre, lee [la guía incluida en el motor](cutaway/DIRECCION_VISUAL.md). En una revisión local autorizada, `python -m cutaway.engine.preview episodes/<id>.json --direccion` compara la portada, el primer segundo y los escenarios sin gastar voz. Abre `out/preview/<id>/direccion/direccion.html` y la hoja completa.
+- Antes de elegir el encuadre, lee [la guía incluida en el motor](cutaway/DIRECCION_VISUAL.md). En una revisión local autorizada, `python -m cutaway.engine.preview episodes/<id>.json --direccion` compara la portada, el primer segundo y los escenarios sin gastar voz. Abre `out/preview/<id>/direccion/direccion.html`, `lectura.html` y la hoja completa. Para comparar justo antes y después de cada cambio elegido por el motor, usa `python -m cutaway.engine.cuts out/preview/<id>/direccion/props.json`. En el guion separa el contexto en `head` del remate en `hi` y elige `on` de la propia frase. No escribas marcas internas de fotograma.
 - Si ya hay un montaje con voz y se han pedido muestras locales, `python -m cutaway.engine.motion_book --take RUTA_DEL_MONTAJE --perfiles --out out/revision/aperturas.html` compara luz, movimiento y pausa usando su mezcla. No escribas `clay_depth` en episodios ni lo actives en los carriles. Falta aprobar el aspecto y medir su coste en Actions. Estas comparaciones no sustituyen el control habitual ni la hoja aprobada.
 
 ## Leer barato y pruebas

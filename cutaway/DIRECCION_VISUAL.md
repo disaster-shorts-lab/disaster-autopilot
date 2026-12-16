@@ -14,9 +14,9 @@ EP=episodes/2026-12-15-free-meatball-01-en.json
 python -m cutaway.engine.preview "$EP" --direccion
 ```
 
-El motor valida el guion original y activa `clay_depth` solo en una copia en memoria. Respeta las otras mejoras. Genera en `out/preview/<id>/direccion/` una hoja de control, `review.json`, `direccion.html` y una lista de tomas `direccion.json`. Si usas `--out CARPETA`, busca los archivos en `CARPETA/direccion/`. No se modifica la hoja normal. Si falla el control, corrige el problema indicado antes de usar cualquier comparación antigua.
+El motor valida el guion original y activa `clay_depth` solo en una copia en memoria. Respeta las otras mejoras. Genera en `out/preview/<id>/direccion/` una hoja de control, `review.json`, `lectura.html`, `direccion.html` y una lista de tomas `direccion.json`. Si usas `--out CARPETA`, busca los archivos en `CARPETA/direccion/`. No se modifica la hoja normal. Si falla el control, corrige el problema indicado antes de usar cualquier comparación antigua.
 
-Abre `direccion.html`. La primera pareja compara la portada, las dos siguientes el medio segundo y el final de la apertura. Después el motor incluye una vista de cada lugar distinto hasta un máximo de doce pares. Las dos columnas conservan cámara y acción. Se reutilizan las capturas revisadas de esta ejecución. Revisa también la hoja completa, especialmente cuando un episodio tiene más lugares que el comparador.
+Abre `direccion.html`. La primera pareja compara la portada, las dos siguientes el medio segundo y el final de la apertura. Después el motor incluye una vista de cada lugar distinto hasta un máximo de doce pares. Las dos columnas comparan la misma acción al mismo instante. Los ajustes del perfil pueden corregir el encuadre. Se reutilizan las capturas revisadas de esta ejecución. Revisa también la hoja completa, especialmente cuando un episodio tiene más lugares que el comparador.
 
 **Si ya hay un montaje con voz**, usa su carpeta de salida original. No hace falta abrir el JSON, preparar otra pista, medir silencios ni unir archivos de vídeo.
 
@@ -29,13 +29,48 @@ La carpeta debe contener `props.json` y `final.mp4` de la misma toma del motor, 
 | Botón | Cambio en la imagen | Comparación útil |
 |---|---|---|
 | A | Base del montaje sin los perfiles de luz y velocidad | Mirar el fondo y el gesto |
-| B | Materiales, luz y contacto con el suelo | A y B para decidir sobre el aspecto |
+| B | Materiales, luz, rótulos, montaje y contacto con el suelo | A y B para decidir sobre el aspecto |
 | C | B con 30 actualizaciones del mundo 3D durante el primer segundo | B y C a velocidad normal y luego a la mitad |
 | D | B con 0,4 s de gesto fijo y flecha | B y D para decidir si se entiende mejor |
 
 Las cuatro versiones se calculan localmente con el comando de fragmentos del motor. El resto de los ajustes se conserva. El visor usa un reproductor y una sola pista a la vez. Activa «Mismo instante» en pausa para observar el mismo encuadre. Para reducir el trabajo a dos versiones, omite `--perfiles` y usa `--upgrade clay_depth` o `--upgrade hook_30`. Los fragmentos son opcionales y solo deben generarse cuando se hayan autorizado muestras locales.
 
 **Antes de aprobar** comprueba que la frase sea visible en la actuación. Si la voz dice que se esconde debajo de una mesa y aparece de pie, reescribe la frase para que el personaje reaccione al motivo del escondite o elige otra escena. El validador reconoce algunas expresiones literales en inglés. No deduce el significado de todos los guiones. Los dos visores son locales, sin red ni publicación.
+
+## Montaje y lectura de cada chiste
+
+**En la primera pasada, mira el teléfono sin sonido.** La imagen debe dejar claro qué intenta hacer el protagonista y qué le estorba. El titular orienta, la segunda línea cambia el sentido y la voz completa la broma. Si hay que leer tres veces, acorta el texto o cambia lo que se ve. No añadas un párrafo.
+
+| Momento | Campo del guion | Ejemplo posible en inglés | Qué debe mostrar el mundo |
+|---|---|---|---|
+| Apertura | `head` y `hi` | `3:00 AM` y `ONE BOTTLE` | La mano señala una botella en la tienda. El gesto ya ha empezado |
+| Complicación | `head` y `hi` | `STEP 2` y `ASK FOR HELP` | El empleado reacciona al problema del comprador |
+| Remate | `head` y `hi` | `YOUR TOTAL` y `$400` | El protagonista mira la cuenta mientras la voz pronuncia «four hundred dollars» |
+
+Son ejemplos de escritura. Cada guion debe tener sus propios lugares, gestos y cifras coherentes. El motor conserva la ortografía de los importes. No uses una cifra inventada como dato real.
+
+**Escribe las marcas de tiempo con los campos que ya acepta el guion.** Usa `on` con las palabras exactas de la frase que provocan el cambio. Escoge `transition: "cut"` para el humor. Si un ángulo de refuerzo conserva el texto, no repitas el titular en otro beat. Al cambiar de lugar con un corte explícito el motor deja de mezclar los dos mundos 3D, también sin el perfil en prueba. El resto de cambios de aspecto que siguen pertenecen a `clay_depth`.
+
+- El motor usa el mismo fotograma para el cambio de cámara y los subtítulos. Durante un latigazo de 0,24 s la cámara gira alrededor del reparto y se actualiza en cada fotograma de la salida a 30 FPS. La apertura sigue sin arrancar con un latigazo. El primer plano sigue reservado al carril autorizado.
+- Horas, días y pasos breves pasan a una etiqueta. El texto usa las medidas de Anton local. Los apuntes secundarios van debajo del titular. Si el título queda pequeño, elimina información secundaria. Los nombres de los lugares siguen en inglés y los logotipos deben ser de parodia.
+- Elige `head` para el contexto y `hi` para la cifra. La línea de tiempo busca un solo entero marcado con `$`, `%` o `#`, pronunciado una sola vez en el mismo beat y con la unidad correspondiente. Si se dice entre 0,17 y 0,70 s después de entrar y queda al menos medio segundo antes del siguiente plano, el dato aparece con la primera palabra de la cifra. La línea superior se queda en su sitio. La apertura, los primeros planos, los decimales y los casos ambiguos mantienen el texto desde el corte. No escribas `hiFrame` en episodios. El motor lo calcula a partir de los tiempos disponibles al construir el montaje.
+- El karaoke separa las pausas, mantiene juntas las cantidades cortas y respeta los cambios de plano y la censura. El subrayado sigue el avance de la palabra. En paranoia conserva el modo de una palabra. Las placas del kit se adaptan al mobiliario y al hueco de pared. No repitas literalmente el texto de un letrero en el titular si ambos se leen a la vez.
+- Usa un solo gráfico explicativo por plano. El cántico muestra un golpe de texto cada vez. La radiografía resume el órgano y su desplazamiento. Laberinto, misión y jefe final comparten una franja. Verifica que la explicación se entiende y que no compite con una cara o con otro cartel. No basta con pasar la comprobación física de los objetos.
+
+### Revisión sin pedir otra voz
+
+Después de `preview --direccion`, abre también `lectura.html` junto a la hoja. Indica el tiempo disponible por plano, las palabras previstas, los títulos que continúan y los avisos de repetición, anticipación de cifras o exceso de texto. Los umbrales de cuatro palabras o veinte caracteres por segundo son orientativos. Solo se estiman los tiempos cuando aún no hay voz. Los avisos de lectura son independientes de los errores y avisos de `review.json`.
+
+Para inspeccionar las transiciones en una segunda pasada local, sustituye la carpeta por la del episodio revisado.
+
+```bash
+CARPETA="out/preview/$(basename "$EP" .json)/direccion"
+python -m cutaway.engine.cuts "$CARPETA/props.json"
+```
+
+Abre `cortes.html`. La izquierda muestra la última imagen anterior al cambio. La derecha muestra la primera imagen nueva. La lupa sigue el mismo punto en ambas. El motor selecciona hasta seis pares y prioriza un ejemplo de cada tipo. Comprueba los ojos, las manos, el objeto del chiste y el instante en que aparece el importe. Son hasta doce imágenes adicionales. También puedes pasar el `props.json` de un montaje existente para revisar sus tiempos reales. Esta herramienta reproduce las opciones guardadas en ese archivo. Una toma antigua no contiene las nuevas señales de cifra.
+
+En la muestra del almacén, la señal de «40% MARINARA» se ve en el fotograma 326 con los tiempos estimados. El contexto ya está en pantalla en el 325. El aviso de «DOCTORS ARE WORRIED» indica que solo hay 0,90 s de lectura. Para un guion nuevo se podría condensar en «DOCS PANIC» si coincide con la actuación. No cambies un episodio ya publicado.
 
 ## Materiales automáticos en escenarios nuevos
 
