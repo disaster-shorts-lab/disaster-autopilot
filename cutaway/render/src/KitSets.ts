@@ -10,6 +10,7 @@
 import placesData from "./kit_places.json";
 import { has } from "./upgrades";
 import { buffet, pyramid, radius, rolls, servings } from "./ClayDisplays";
+import { shopSign, signLayout, signWidth } from "./ClaySigns";
 import { packaging } from "./ClayPackaging";
 import { finishRoom, roomFinish, type RoomFinish } from "./KitSurfaces";
 import { clayFigure } from "./ClayFigures";
@@ -82,7 +83,16 @@ function build(A: O, p: KitPlace, name: string, z0: number, hx: number) {
       pics.forEach((x, i) => { const f = k.box(1.0, 0.75, 0.05, 0x5a3a24, x, 2.05, z0 + 0.17, 0.01); void f; const pc = A.label(k, [""], 0.86, 0.6, art[(i + p.name.length) % 4], "#000", x, 2.05, z0 + 0.2); void pc; });
       if (free(0) && !p.sign) { const ck = k.group(0, 2.35, z0 + 0.17); k.cyl(0.22, 0.22, 0.05, 0xffffff, 0, 0, 0, ck, 20).rotation.x = Math.PI / 2; k.box(0.02, 0.14, 0.01, 0x1d1d22, 0, 0.05, 0.03, 0.002, ck); k.box(0.1, 0.02, 0.01, 0x1d1d22, 0.04, 0, 0.03, 0.002, ck); }
     }
-    if (p.sign) k.focus = A.label(k, [p.sign[0]], Math.min(4, 0.6 + p.sign[0].length * 0.3), 0.6, p.sign[1], p.sign[2], p.signX ?? 0, p.signY ?? (deep ? 3.1 : 2.55), z0 + 0.16);   // signY: por encima de telones y pantallas; insert: plano de detalle del cartel
+    if (p.sign) {
+      const x = p.signX ?? 0, y = p.signY ?? (deep ? 3.1 : 2.55);
+      const w = Math.min(4, 0.6 + p.sign[0].length * 0.3);
+      if (has("clay_depth")) {
+        const panel = shopSign(p.sign, signWidth(w, x, y, p.windows ? winX : []), signLayout(p.props));
+        panel.position.set(x, y, z0 + 0.16);
+        k.s.add(panel);
+        k.focus = k.solid(panel, "sign");
+      } else k.focus = A.label(k, [p.sign[0]], w, 0.6, p.sign[1], p.sign[2], x, y, z0 + 0.16);
+    }
   } else {
     k.light(); k.ground(hex(p.ground, 0x7cc95a));
     A.skyDome(k, p.sky?.[0] ?? "#5aa8e8", p.sky?.[1] ?? "#dff1ff", true);
