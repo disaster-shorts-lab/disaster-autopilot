@@ -6,6 +6,7 @@ import { getLength, getPointAtLength, getTangentAtLength } from "@remotion/paths
 import countries50 from "world-atlas/countries-50m.json";
 import countries110 from "world-atlas/countries-110m.json";
 import { InfoBeat, InfoGraphic, InfoTone, InfoVisual } from "./types";
+import { onFrame, worldMix } from "./CutMotion";
 import { EASE, clamp, rand } from "./util";
 import { Vehicle, VEHICLE_LEN } from "./Vehicles";
 import { LEN2 } from "./Vehicles2";
@@ -895,13 +896,15 @@ const asList = (g: InfoGraphic | InfoGraphic[] | null | undefined): G[] => (g ? 
 // --------------------------------------------------------------------------------- escena
 /** opener = primera escena del vídeo (14-12-2026): el fotograma 0 es la portada en TikTok/Reels y decide si la gente sigue. En su
  *  primer beat no hay latigazo de cámara (en el fotograma 0 miraba a un lado y Earl no salía), ni destello, y el titular ya está entero. */
-export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: string; opener?: boolean }> = ({ v, t, dur, uid, opener }) => {
+export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: string; opener?: boolean; fps?: number }> = ({ v, t, dur, uid, opener, fps = 30 }) => {
   const beats = v.beats;
+  const timed = has("clay_depth") && v.bg?.startsWith("toon_");
   // estado heredado por beat: etiqueta, fondo, suelo y gráfico persisten hasta que otro beat los cambia
   const st = useMemo(() => {
     let tag = v.tag, bg = v.bg ?? "navy", ground = !!v.ground, gr: G[] = [], runStart = 0, gAt = 0, gPrev: G[] = [];
     return beats.map((b, k) => {
-      const at = k === 0 ? 0 : (b.at ?? (dur * k) / beats.length);
+      const raw = k === 0 ? 0 : (b.at ?? (dur * k) / beats.length);
+      const at = timed ? onFrame(raw, fps) : raw;
       if (b.tag !== undefined) tag = b.tag || undefined;
       if (b.bg) bg = b.bg; if (b.ground !== undefined) ground = b.ground;
       const prev = gr;
@@ -910,14 +913,14 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
       if (!sameType && b.graphic !== undefined) runStart = at;
       return { b, at, tag, bg, ground, gr, prev: b.graphic !== undefined ? prev : gPrev, gAt, runStart, changed: b.graphic !== undefined && !sameType };
     });
-  }, [beats, v.tag, v.bg, v.ground, dur]);
+  }, [beats, v.tag, v.bg, v.ground, dur, timed, fps]);
   let k = 0; for (let i = 0; i < st.length; i++) if (t >= st[i].at) k = i;
-  const shot = v.shots?.length ? v.shots.reduce((active, candidate) => t >= candidate.at ? candidate : active) : undefined;
+  const shot = v.shots?.length ? v.shots.reduce((active, candidate) => t >= (timed ? onFrame(candidate.at, fps) : candidate.at) ? candidate : active) : undefined;
   if (shot) k = shot.beat;
   const cur = st[k], prv = k > 0 ? st[k - 1] : null;
   const bt = Math.max(0, t - cur.at), rt = t - cur.runStart;
   const nextAt = k + 1 < st.length ? st[k + 1].at : dur;
-  const xfade = clamp(bt / 0.4);
+  const xfade = worldMix(cur.bg, v.transition, has("clay_depth"), bt);
   const open0 = !!opener && k === 0;
   const beatCam = shot?.extra ? undefined : (cur.b as { cam?: string }).cam;   // movimiento de cámara del beat (Toon3D.CAM_MOVES); con él, corte seco en vez de fundido
   const camMove = open0 && beatCam === "whip" ? undefined : beatCam;

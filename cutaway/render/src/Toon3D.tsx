@@ -12,6 +12,7 @@ import { brickFinish, pastryParts, sunsetPrint } from "./ClayDecor";
 import { roomKey, lightGrid, panelCeiling } from "./ClayInterior";
 import { setStudio, studioShader, studioUniforms } from "./ClayDepth";
 import { coverage } from "./RayCoverage";
+import { sweep, SWEEP } from "./CutMotion";
 import { frameCast } from "./Framing";
 import { has } from "./upgrades";
 import { installKitSets } from "./KitSets";
@@ -3158,7 +3159,8 @@ function applyMove(c: THREE.PerspectiveCamera, move: string, u: number, d: numbe
     const rot = (v: THREE.Vector3) => { const x = v.x - pivot.x, z = v.z - pivot.z; v.x = pivot.x + x * Math.cos(a) - z * Math.sin(a); v.z = pivot.z + x * Math.sin(a) + z * Math.cos(a); };
     rot(c.position); rot(look);
   };
-  if (move === "orbit") yawAround(0.55 * (easeIO(u / q) - 0.5) * 2);
+  if (move === "whip" && has("clay_depth")) yawAround(sweep(u).angle);
+  else if (move === "orbit") yawAround(0.55 * (easeIO(u / q) - 0.5) * 2);
   else if (move === "spin") yawAround(-0.9 * easeOut(u / q) + 0.45);
   else if (move === "face" && !insert) {   // primer plano de la cara de Earl con gran angular (pieza camera closeup, 15-12-2026): la cara llena la pantalla
     const head = new THREE.Vector3(pivot.x, pivot.y + 0.3, pivot.z), back = c.position.clone().sub(head).setY(0).normalize();   // altura de los ojos de Earl
@@ -3176,14 +3178,14 @@ function applyMove(c: THREE.PerspectiveCamera, move: string, u: number, d: numbe
     const dist = c.position.distanceTo(look); c.position.copy(look).addScaledVector(dir.normalize(), -dist * k);   // la distancia ANTES de mover (si no, 0 → negro)
   } else if (move === "push" && insert) { const k = 1 - 0.15 * easeIO(u / q), dist = c.position.distanceTo(look); c.position.copy(look).addScaledVector(dir.normalize(), -dist * k); }
   confine(c.position, room); c.lookAt(look);
-  if (move === "whip") {   // latigazo al entrar: barrido rápido de 0,25 s que frena justo en el encuadre
+  if (move === "whip" && !has("clay_depth")) {   // latigazo al entrar: barrido rápido de 0,25 s que frena justo en el encuadre
     const e = Math.min(1, u / 0.25); c.rotateY(0.55 * Math.pow(1 - e, 2));   // 0,55 rad: con 1,1 se veía solo una pared lisa (el QA lo leyó como fotogramas rotos)
   }
   if (move === "dutch") c.rotateZ(0.22 * Math.sin(Math.min(1, u / q) * Math.PI) * (u < q / 2 ? 1 : 1));
   c.updateProjectionMatrix(); c.updateMatrixWorld();
 }
 /** Desenfoque de barrido del latigazo (y del zoom de choque) en píxeles: solo los primeros instantes del beat. */
-export const moveBlur = (move: string | undefined, u: number) => (move === "whip" ? 5 * Math.max(0, 1 - u / 0.22) : move === "crash" ? 6 * Math.max(0, 1 - u / 0.2) : 0);
+export const moveBlur = (move: string | undefined, u: number) => (move === "whip" ? (has("clay_depth") ? sweep(u).blur : 5 * Math.max(0, 1 - u / 0.22)) : move === "crash" ? 6 * Math.max(0, 1 - u / 0.2) : 0);
 
 export const ON_TWOS = true;
 type Toon3DProps = { name: string; t: number; opacity?: number; size?: number; person?: Person3D | null; person2?: Person3D | null; shot?: number; insert?: string; move?: string; bt?: number; bd?: number; extras?: string[] };
@@ -3192,7 +3194,8 @@ export const Toon3D: React.FC<Toon3DProps> = (p) => (usePhysics() ? <Toon3DInner
 const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, person, person2, shot = 0, insert, move: move0, bt = 0, bd = 2, extras }) => {
   // con los dos personajes en plano, girar alrededor (orbit/spin) pone a uno detrás del otro: se cambia por un travelling lateral
   const move = person && person2 && (move0 === "orbit" || move0 === "spin") ? "track" : move0;
-  const onTwos = ON_TWOS && !has("smooth_30");
+  const fastSweep = has("clay_depth") && move === "whip" && bt < SWEEP;
+  const onTwos = ON_TWOS && !has("smooth_30") && !fastSweep;
   const t = onTwos ? Math.floor(tRaw * 15 + 1e-4) / 15 : tRaw;
   const speech = useContext(SpeechCtx), speaker = useContext(SpeakerCtx);
   const mouth = speaker === "secondary" ? 0 : speech, mouth2 = speaker === "secondary" ? speech : 0;   // solo habla quien tiene la frase
@@ -3216,7 +3219,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
   useLayoutEffect(() => {
     if (!ref.current) return;
     const btq = move ? (onTwos ? Math.floor(bt * 15 + 1e-4) / 15 : bt) : 0;
-    const key = `${t}|${shot}|${insert}|${move}|${btq}|${person ? `${person.fx}|${person.pose}|${person.mood}` : ""}|${person2 ? `${person2.fx}|${person2.pose}|${person2.mood}` : ""}|${speaker}|${size}|${exKey}`;
+    const key = `${name}|${person?.prop}|${person2?.prop}|${t}|${shot}|${insert}|${move}|${btq}|${person ? `${person.fx}|${person.pose}|${person.mood}` : ""}|${person2 ? `${person2.fx}|${person2.pose}|${person2.mood}` : ""}|${speaker}|${size}|${exKey}`;
     if (rRef.current && key === last.current) return;
     last.current = key;
     if (!rRef.current) {
@@ -3260,7 +3263,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
       const {x, z} = actor.root.position;
       cast.push({X: x, Z: z});
     }
-    if (!insert && move !== "face" && (move !== "whip" || btq >= 0.25)) frameCast(c, cast, PERSON_M);
+    if (!insert && move !== "face" && (has("clay_depth") || move !== "whip" || btq >= 0.25)) frameCast(c, cast, PERSON_M);
     if (CAVITY) {
       const p = pRef.current ??= makePost(W * Q, H * Q);
       if (p.studio) {
@@ -3321,17 +3324,19 @@ export function checkAllSets(): { name: string; error: string }[] {
         const feet = toScreen(new THREE.Vector3(w.X, 0, w.Z)), head = toScreen(new THREE.Vector3(w.X, PERSON_M, w.Z)), half = 0.25 * (feet.y - head.y);
         if (feet.x - half < -5 || feet.x + half > W + 5) throw new Error(`${name}: el personaje se sale del encuadre (fx ${fx.toFixed(1)}, plano ${shot}, t ${t} s, x en pantalla ${feet.x.toFixed(0)})`);
       }
-      // Tras el travelling, la lente debe dejar margen para brazos y no superar el tercio.
-      for (const fx of [0.25, 0.75]) for (let shot = 0; shot < SHOTS.length; shot++) for (const t of [0, 1, 2]) {
+      // Mantener el margen para los brazos y el tercio incluso al inicio del barrido.
+      const checks: [string, number][] = [["track", 0], ["track", 1], ["track", 2]];
+      if (has("clay_depth")) checks.push(["whip", 0], ["whip", .10], ["whip", SWEEP]);
+      for (const fx of [0.25, 0.75]) for (let shot = 0; shot < SHOTS.length; shot++) for (const [motion, t] of checks) {
         const w = personWorld(name, fx, 0.33, t, shot);
         poseCamera(PCAM, camDef(name), t, fitPerson(name, 0.33).dy, shot);
         const pivot = new THREE.Vector3(w.X, 1, w.Z);
         const look = PCAM.getWorldDirection(new THREE.Vector3()).multiplyScalar(PCAM.position.distanceTo(pivot)).add(PCAM.position);
-        applyMove(PCAM, "track", t, 2, pivot, look, false, ROOMS[toonBase(name)]);
+        applyMove(PCAM, motion, t, 2, pivot, look, false, ROOMS[toonBase(name)]);
         frameCast(PCAM, [w], PERSON_M);
         const feet = toScreen(new THREE.Vector3(w.X, 0, w.Z)), head = toScreen(new THREE.Vector3(w.X, PERSON_M, w.Z));
         if (feet.y - head.y > H / 3 + 0.01 || Math.abs(head.x - W / 2) > 0.266 * W)
-          throw new Error(`${name}: el travelling recorta o agranda al personaje (plano ${shot})`);
+          throw new Error(`${name}: ${motion} recorta o agranda al personaje (plano ${shot})`);
       }
       // pareja (cast: secondary): Earl a la izquierda y el secundario a la derecha, separados, los dos enteros en pantalla y fuera de la calzada
       if (!NO_PAIR.has(toonBase(name))) for (let shot = 0; shot < SHOTS.length; shot++) for (let t = 0; t <= 20; t += 5) {
