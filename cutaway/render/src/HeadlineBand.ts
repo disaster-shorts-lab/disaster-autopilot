@@ -1,3 +1,9 @@
+import data from "./kit_places.json";
+
+// El rótulo de la pared ocupa la franja justo debajo del titular.
+const plaques = new Set(data.places.filter(p=>p.indoor && p.sign).map(p=>"toon_"+p.name));
+export const hasPlaque = (bg:string) => plaques.has(bg);
+
 /** Lugares donde las letras del propio decorado pasan detrás de un titular.
  * El paño sigue el texto en pantalla, sin alterar los carteles del escenario. */
 const signs = new Set(["toon_airport", "toon_trainstation"]);

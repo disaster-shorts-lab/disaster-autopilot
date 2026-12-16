@@ -25,7 +25,7 @@ const person3d2 = (gr: Record<string, unknown>[], bt: number) => person3d(gr.fil
 const personSize = (gr: Record<string, unknown>[]) => (gr.find((g) => g.type === "mascot")?.size as number | undefined) ?? EARL_SIZE;
 import { COMEDY_SETS } from "./ComedySets";
 import { Impact } from "./Impact";
-import { headlineBand, protectTitle } from "./HeadlineBand";
+import { headlineBand, hasPlaque, protectTitle } from "./HeadlineBand";
 import { has } from "./upgrades";
 import { personOnSet, Toon3D } from "./Toon3D";
 
@@ -970,7 +970,7 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
     {prv && !in3d && bt < 0.16 ? <Headline b={prv.b} tag={prv.tag} bt={9} out={1 - bt / 0.16} light={LIGHT.has(prv.bg)} /> : null}
     {in3d && has("clay_depth") ?
       <ClayTitles b={cur.b} tag={cur.tag} uid={uid} protect={protectTitle(cur.bg, true, camMove, (cur.b as { insert?: string }).insert)}
-        compact={camMove === "face" || !!(cur.b as { insert?: string }).insert} upperCaption={upperCaption}
+        compact={hasPlaque(cur.bg) || camMove === "face" || !!(cur.b as { insert?: string }).insert} upperCaption={upperCaption}
         frame={Math.round(t * fps)} fps={fps} opener={open0} elapsed={bt} /> :
       <Headline protect={protectTitle(cur.bg, has("clay_depth"), camMove, (cur.b as { insert?: string }).insert)} cover={cover} b={cur.b} tag={cur.tag} bt={open0 ? bt + 1 : in3d ? bt + 0.16 : Math.max(0, bt - 0.12)} out={clamp((nextAt - t) / 0.12 + 0.0001)} light={LIGHT.has(cur.bg)} />}
     {cur.b.pop ? <Pop s={cur.b.pop} bt={bt} /> : null}
