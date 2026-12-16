@@ -1,0 +1,83 @@
+{
+  "episode_id": "2026-12-16-white-elephant-war-01-en",
+  "title": "POV: You Stole One White Elephant Gift",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.915,
+  "duration_s": 15.0,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 2.13
+    },
+    {
+      "id": "s2",
+      "start_s": 2.13,
+      "seconds": 2.73
+    },
+    {
+      "id": "s3",
+      "start_s": 4.87,
+      "seconds": 2.27
+    },
+    {
+      "id": "s4",
+      "start_s": 7.13,
+      "seconds": 3.1
+    },
+    {
+      "id": "s5",
+      "start_s": 10.23,
+      "seconds": 1.43
+    },
+    {
+      "id": "s6",
+      "start_s": 11.67,
+      "seconds": 3.33
+    }
+  ],
+  "sources": [
+    {
+      "id": "wiki",
+      "title": "Wikipedia: White elephant gift exchange",
+      "url": "https://en.wikipedia.org/wiki/White_elephant_gift_exchange"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "text": "A white elephant gift exchange, Yankee swap or Dirty Santa is a party game where amusing and impractical gifts are exchanged during Christmas festivities.",
+      "source_ids": [
+        "wiki"
+      ]
+    }
+  ],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 0.88,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 69.0,
+      "local_moving_pct": 69.0,
+      "dead_pct": 31.0,
+      "longest_dead_s": 0.23,
+      "moving_area_pct": 13.9,
+      "composition_change_s": 1.15,
+      "hard_cuts": 0
+    },
+    "duration_s": 15.0,
+    "lufs": -14.2,
+    "size_mb": 4.9
+  },
+  "audio_sync": {
+    "cuts": 5,
+    "on_beat_pct": 80.0,
+    "median_offset_ms": 44
+  }
+}

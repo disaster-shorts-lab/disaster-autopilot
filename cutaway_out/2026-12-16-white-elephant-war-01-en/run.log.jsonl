@@ -1,0 +1,11 @@
+{"ts": "2026-12-16T16:16:58", "event": "episode_valid", "episode": "2026-12-16-white-elephant-war-01-en", "scenes": 6, "words": 47}
+{"ts": "2026-12-16T16:16:58", "event": "voice_models_available", "models": ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]}
+{"ts": "2026-12-16T16:17:05", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-16T16:17:05", "event": "voice_pauses", "before_s": 16.47, "after_s": 14.16, "removed_s": 2.31, "longest_gap_s": 0.22}
+{"ts": "2026-12-16T16:17:05", "event": "voice_paced", "raw_s": 16.47, "tight_s": 14.16, "tempo": 1.0, "wps": 3.32}
+{"ts": "2026-12-16T16:17:11", "event": "subtitles_forced", "match": 0.915, "words": 47}
+{"ts": "2026-12-16T16:17:11", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-16T16:17:11", "event": "timeline", "method": "forced", "duration_s": 15.0, "cuts": [2.13, 4.87, 7.13, 10.23, 11.67]}
+{"ts": "2026-12-16T16:17:12", "event": "sfx_done", "cam_sfx": false}
+{"ts": "2026-12-16T16:21:49", "event": "render_done", "seconds": 277.1}
+{"ts": "2026-12-16T16:22:11", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 69.0, "local_moving_pct": 69.0, "dead_pct": 31.0, "longest_dead_s": 0.23, "moving_area_pct": 13.9, "composition_change_s": 1.15, "hard_cuts": 0}, "duration_s": 15.0, "lufs": -14.2, "size_mb": 4.9}
