@@ -3,6 +3,7 @@
 // ComedySets (detrás) y Earl es SVG 2D (delante): este lienzo es transparente y va entre los dos.
 // Todo depende de `t` (determinista). Earl pisa en pantalla y ≈ 1500 px: la cámara está ajustada para que ahí caiga el césped (z ≈ 2).
 import React, { useContext, useLayoutEffect, useMemo, useRef } from "react";
+import { clayArm, poseArm, strideArms } from "./ClayArms";
 import { expression, squash } from "./Acting";
 import { drawEyes, faceSurface } from "./ClayEyes";
 import { cloudRing } from "./ClaySky";
@@ -2609,7 +2610,9 @@ function buildEarl3D(k: Kit) {
   k.mesh(new THREE.SphereGeometry(0.2, 20, 14), 0xffffff, 0, 0.2, 0.1, 0.03, torso).scale.set(1.05, 1, 0.7);   // barriga con camiseta blanca
   k.box(0.26, 0.42, 0.06, 0xffffff, 0, 0.42, 0.2, 0.03, torso);
   k.box(0.56, 0.07, 0.44, 0x5a3a1a, 0, 0.04, 0.02, 0.02, torso); k.box(0.1, 0.08, 0.05, 0xd8b23a, 0, 0.04, 0.24, 0.01, torso);
-  const arm = (x: number) => { const sh = k.group(x, 0.6, 0, torso); k.cyl(0.06, 0.055, 0.3, SK, 0, -0.15, 0, sh);
+  const arm = (x: number) => {
+    if (has("clay_depth")) return clayArm(k, torso, x, 0.6, .30, 0xc8282e, SK, SK);
+    const sh = k.group(x, 0.6, 0, torso); k.cyl(0.06, 0.055, 0.3, SK, 0, -0.15, 0, sh);
     const el = k.group(0, -0.3, 0, sh); k.cyl(0.055, 0.05, 0.28, SK, 0, -0.14, 0, el); const hand = k.ball(0.075, SK, 0, -0.31, 0, el); return { sh, el, hand }; };
   const LA = arm(-0.33), RA = arm(0.33);
   // objetos en la mano del brazo más levantado (para que se vean)
@@ -2688,11 +2691,18 @@ function buildEarl3D(k: Kit) {
       const cyc = run ? t * 11 + 0.9 : t * 6.5, a = run ? 0.8 : 0.45, s1 = Math.sin(cyc);
       L.hip.rotation.x = a * s1; R.hip.rotation.x = -a * s1; L.knee.rotation.x = -Math.max(0, -s1) * (run ? 1.2 : 0.5) * -1 * -1; R.knee.rotation.x = -Math.max(0, s1) * (run ? 1.2 : 0.5) * -1 * -1;
       L.knee.rotation.x = Math.max(0, -s1) * (run ? 1.3 : 0.6); R.knee.rotation.x = Math.max(0, s1) * (run ? 1.3 : 0.6);
-      LA.sh.rotation.set(-a * s1, 0, 0); RA.sh.rotation.set(a * s1, 0, 0); LA.el.rotation.x = RA.el.rotation.x = -(run ? 1.4 : 0.3);
+      LA.sh.rotation.set(-a * s1, 0, 0); RA.sh.rotation.set(a * s1, 0, 0);
+      if (has("clay_depth")) strideArms(LA, RA, run);
+      else LA.el.rotation.x = RA.el.rotation.x = -(run ? 1.4 : 0.3);
       body.position.y = (run ? 0.06 : 0.025) * Math.abs(Math.sin(cyc)); torso.rotation.x = run ? 0.25 : 0.05;
     } else {
       L.hip.rotation.set(0, 0, -0.04); R.hip.rotation.set(0, 0, 0.04); L.knee.rotation.x = R.knee.rotation.x = 0; body.position.y = 0; torso.rotation.x = 0;
-      LA.sh.rotation.set(0, 0, -deg(r[0]) * kk); LA.el.rotation.set(0, 0, -deg(r[1]) * kk); RA.sh.rotation.set(0, 0, deg(r[2]) * kk); RA.el.rotation.set(0, 0, deg(r[3]) * kk);
+      if (has("clay_depth")) {
+        poseArm(LA, -1, r[0], r[1], kk);
+        poseArm(RA, 1, r[2], r[3], kk);
+      } else {
+        LA.sh.rotation.set(0, 0, -deg(r[0]) * kk); LA.el.rotation.set(0, 0, -deg(r[1]) * kk); RA.sh.rotation.set(0, 0, deg(r[2]) * kk); RA.el.rotation.set(0, 0, deg(r[3]) * kk);
+      }
     }
     head.rotation.z = deg(r[4]) * kk * 0.6 + 0.03 * Math.sin(t * 3); head.position.y = 0.62 + 0.008 * Math.sin(t * 2.2);
     const squeeze = has("squash_stretch") ? squash(p.bt, p.pose, p.mood) : 0;
@@ -2729,7 +2739,9 @@ function buildRocco3D(k: Kit) {
   // cola anillada (gris oscuro y claro), curvada hacia arriba por detrás
   const tail = k.group(0, 0.12, -0.2, torso);
   for (let i = 0; i < 7; i++) { const a = -0.3 - i * 0.2; k.mesh(new THREE.SphereGeometry(0.1 - i * 0.004, 14, 10), i % 2 ? DARK : LIGHT, 0, -0.05 + i * 0.07 + Math.max(0, i - 3) * 0.03, -0.08 - i * 0.07 * Math.cos(a), 0.02, tail).scale.set(1, 1.25, 1); }
-  const arm = (x: number) => { const sh = k.group(x, 0.55, 0, torso); k.cyl(0.07, 0.062, 0.28, HOOD, 0, -0.14, 0, sh);
+  const arm = (x: number) => {
+    if (has("clay_depth")) return clayArm(k, torso, x, 0.55, .28, HOOD, FUR, DARK);
+    const sh = k.group(x, 0.55, 0, torso); k.cyl(0.07, 0.062, 0.28, HOOD, 0, -0.14, 0, sh);
     const el = k.group(0, -0.28, 0, sh); k.cyl(0.058, 0.05, 0.26, FUR, 0, -0.13, 0, el); const hand = k.ball(0.07, DARK, 0, -0.29, 0, el); return { sh, el, hand }; };
   const LA = arm(-0.34), RA = arm(0.34);
   const mkProps = (A: { el: THREE.Group }) => {
@@ -2796,11 +2808,18 @@ function buildRocco3D(k: Kit) {
       const cyc = run ? t * 11 + 0.9 : t * 6.5, a = run ? 0.8 : 0.45, s1 = Math.sin(cyc);
       L.hip.rotation.x = a * s1; R.hip.rotation.x = -a * s1;
       L.knee.rotation.x = Math.max(0, -s1) * (run ? 1.3 : 0.6); R.knee.rotation.x = Math.max(0, s1) * (run ? 1.3 : 0.6);   // rodillas siempre hacia delante
-      LA.sh.rotation.set(-a * s1, 0, 0); RA.sh.rotation.set(a * s1, 0, 0); LA.el.rotation.x = RA.el.rotation.x = -(run ? 1.4 : 0.3);
+      LA.sh.rotation.set(-a * s1, 0, 0); RA.sh.rotation.set(a * s1, 0, 0);
+      if (has("clay_depth")) strideArms(LA, RA, run);
+      else LA.el.rotation.x = RA.el.rotation.x = -(run ? 1.4 : 0.3);
       body.position.y = (run ? 0.06 : 0.025) * Math.abs(Math.sin(cyc)); torso.rotation.x = run ? 0.25 : 0.05;
     } else {
       L.hip.rotation.set(0, 0, -0.04); R.hip.rotation.set(0, 0, 0.04); L.knee.rotation.x = R.knee.rotation.x = 0; body.position.y = 0; torso.rotation.x = 0;
-      LA.sh.rotation.set(0, 0, -deg(r[0]) * kk); LA.el.rotation.set(0, 0, -deg(r[1]) * kk); RA.sh.rotation.set(0, 0, deg(r[2]) * kk); RA.el.rotation.set(0, 0, deg(r[3]) * kk);
+      if (has("clay_depth")) {
+        poseArm(LA, -1, r[0], r[1], kk);
+        poseArm(RA, 1, r[2], r[3], kk);
+      } else {
+        LA.sh.rotation.set(0, 0, -deg(r[0]) * kk); LA.el.rotation.set(0, 0, -deg(r[1]) * kk); RA.sh.rotation.set(0, 0, deg(r[2]) * kk); RA.el.rotation.set(0, 0, deg(r[3]) * kk);
+      }
     }
     tail.rotation.set(0.15 * Math.sin(t * 2.4), 0.35 * Math.sin(t * (run ? 9 : 3.1)), 0);   // la cola no para
     head.rotation.z = deg(r[4]) * kk * 0.6 + 0.03 * Math.sin(t * 3); head.position.y = 0.66 + 0.008 * Math.sin(t * 2.2);
