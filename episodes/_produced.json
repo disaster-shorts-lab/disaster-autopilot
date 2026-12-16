@@ -1204,8 +1204,27 @@
       "case": "Earl steals a candle at the office White Elephant; Accounting and HR go to war over him and the intern steals him. Sets: giftparty, acctdept, hrtrench, acctanks, cakefort, undertree",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "queued",
-      "note": "Producción 19:00 (tarea programada)"
+      "status": "scheduled",
+      "note": "Producción automática (GitHub) 19:00. QA superado (15.0 s, -14.2 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)",
+      "render_run": 49842286615,
+      "render": {
+        "qa": "passed",
+        "duration_s": 15.0,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 80.0
+      },
+      "scheduled_at": "2026-12-16T19:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok",
+          "youtube"
+        ],
+        "youtube_via": "buffer",
+        "due_at": "2026-12-16T17:58:33.000Z",
+        "publish_run": 49842286615
+      }
     }
   ],
   "series_pending": []
