@@ -6,6 +6,7 @@ import { getLength, getPointAtLength, getTangentAtLength } from "@remotion/paths
 import countries50 from "world-atlas/countries-50m.json";
 import countries110 from "world-atlas/countries-110m.json";
 import { InfoBeat, InfoGraphic, InfoTone, InfoVisual } from "./types";
+import { ClayTitles } from "./ClayTitles";
 import { onFrame, worldMix } from "./CutMotion";
 import { EASE, clamp, rand } from "./util";
 import { Vehicle, VEHICLE_LEN } from "./Vehicles";
@@ -896,7 +897,7 @@ const asList = (g: InfoGraphic | InfoGraphic[] | null | undefined): G[] => (g ? 
 // --------------------------------------------------------------------------------- escena
 /** opener = primera escena del vídeo (14-12-2026): el fotograma 0 es la portada en TikTok/Reels y decide si la gente sigue. En su
  *  primer beat no hay latigazo de cámara (en el fotograma 0 miraba a un lado y Earl no salía), ni destello, y el titular ya está entero. */
-export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: string; opener?: boolean; fps?: number }> = ({ v, t, dur, uid, opener, fps = 30 }) => {
+export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: string; opener?: boolean; fps?: number; upperCaption?: boolean }> = ({ v, t, dur, uid, opener, fps = 30, upperCaption = false }) => {
   const beats = v.beats;
   const timed = has("clay_depth") && v.bg?.startsWith("toon_");
   // estado heredado por beat: etiqueta, fondo, suelo y gráfico persisten hasta que otro beat los cambia
@@ -967,7 +968,11 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
       </g>
     </svg> : null}
     {prv && !in3d && bt < 0.16 ? <Headline b={prv.b} tag={prv.tag} bt={9} out={1 - bt / 0.16} light={LIGHT.has(prv.bg)} /> : null}
-    <Headline protect={protectTitle(cur.bg, has("clay_depth"), camMove, (cur.b as { insert?: string }).insert)} cover={cover} b={cur.b} tag={cur.tag} bt={open0 ? bt + 1 : in3d ? bt + 0.16 : Math.max(0, bt - 0.12)} out={clamp((nextAt - t) / 0.12 + 0.0001)} light={LIGHT.has(cur.bg)} />
+    {in3d && has("clay_depth") ?
+      <ClayTitles b={cur.b} tag={cur.tag} uid={uid} protect={protectTitle(cur.bg, true, camMove, (cur.b as { insert?: string }).insert)}
+        compact={camMove === "face" || !!(cur.b as { insert?: string }).insert} upperCaption={upperCaption}
+        frame={Math.round(t * fps)} fps={fps} opener={open0} elapsed={bt} /> :
+      <Headline protect={protectTitle(cur.bg, has("clay_depth"), camMove, (cur.b as { insert?: string }).insert)} cover={cover} b={cur.b} tag={cur.tag} bt={open0 ? bt + 1 : in3d ? bt + 0.16 : Math.max(0, bt - 0.12)} out={clamp((nextAt - t) / 0.12 + 0.0001)} light={LIGHT.has(cur.bg)} />}
     {cur.b.pop ? <Pop s={cur.b.pop} bt={bt} /> : null}
     {cur.b.flash && !open0 && !impact && bt < 0.25 ? <div style={{ position: "absolute", inset: 0, background: "#fff", opacity: 0.55 * (1 - bt / 0.25) }} /> : null}
   </div>;
