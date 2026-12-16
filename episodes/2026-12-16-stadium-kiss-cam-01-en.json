@@ -1,0 +1,350 @@
+{
+ "episode_id": "2026-12-16-stadium-kiss-cam-01-en",
+ "lane": "test",
+ "test_slot": "2026-12-16T16:00:00+01:00",
+ "title": "POV: You Get Caught on the Arena Kiss Cam",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "mystery",
+ "format": "humor",
+ "upgrades": [
+  "hook_30"
+ ],
+ "frame": "rec",
+ "captions_style": "word",
+ "loop": false,
+ "experiment": "Tutorial Kiss Cam con Gary, HUD de juego, 2 closeups de cara, hard cut y corrección de extensión",
+ "exp": {
+  "opening": "mid_action",
+  "format": "fake_tutorial",
+  "ending": "hard_cut",
+  "fact": "none",
+  "length": "medium",
+  "pov": "second",
+  "joke": "role_reversal",
+  "pace": "fast",
+  "music": "mystery",
+  "topic": "us_satire",
+  "title": "pov",
+  "cast": "secondary",
+  "upgrade": "hook_30",
+  "camera": "closeup",
+  "frame": "rec",
+  "hud": "game",
+  "captions": "word"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "POV: You get caught on the stadium Kiss Cam with neighbor Gary.",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_arena",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "POV: KISS CAM",
+      "hi": "ARENA NIGHT",
+      "bg": "toon_arena",
+      "cam": "track",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "panic",
+        "mood": "shock",
+        "x": 0.3
+       },
+       {
+        "type": "mascot",
+        "who": "secondary",
+        "pose": "point",
+        "mood": "angry",
+        "x": 0.72,
+        "prop": "clipboard"
+       },
+       {
+        "type": "mission",
+        "text": "MISSION: KISS CAM"
+       }
+      ],
+      "hi_tone": "red"
+     },
+     {
+      "head": "WATCH OUT",
+      "hi": "CAMERA LOCK",
+      "bg": "toon_arena",
+      "cam": "orbit",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "recoil",
+        "mood": "scared",
+        "x": 0.3
+       },
+       {
+        "type": "mascot",
+        "who": "secondary",
+        "pose": "shrug",
+        "mood": "smug",
+        "x": 0.72,
+        "prop": "clipboard"
+       }
+      ],
+      "on": "stadium"
+     }
+    ]
+   },
+   "pace": "fast"
+  },
+  {
+   "id": "s2",
+   "speaker": "secondary",
+   "narration": "STEP 1: Maintain professional boundaries!",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_arena",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "STEP 1",
+      "hi": "BOUNDARIES",
+      "bg": "toon_arena",
+      "cam": "face",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "plead",
+        "mood": "shock",
+        "x": 0.3
+       },
+       {
+        "type": "mascot",
+        "who": "secondary",
+        "pose": "point",
+        "mood": "angry",
+        "x": 0.72,
+        "prop": "clipboard"
+       }
+      ],
+      "on": "Maintain"
+     }
+    ]
+   },
+   "pace": "fast"
+  },
+  {
+   "id": "s3",
+   "narration": "STEP 2: Look at the Jumbotron. The Kiss Cam is scanning your soul.",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_arena",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "STEP 2",
+      "hi": "JUMBOTRON",
+      "bg": "toon_arena",
+      "cam": "whip",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "on": "Look"
+     },
+     {
+      "head": "SCANNING...",
+      "hi": "YOUR SOUL",
+      "bg": "toon_arena",
+      "cam": "dutch",
+      "graphic": {
+       "type": "scan",
+       "text": "TARGET",
+       "x": 0.5,
+       "y": 0.4,
+       "w": 300,
+       "h": 450,
+       "color": "red"
+      },
+      "on": "scanning"
+     }
+    ]
+   },
+   "pace": "fast"
+  },
+  {
+   "id": "s4",
+   "speaker": "secondary",
+   "narration": "STEP 3: Kiss the mascot instead!",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_arena",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "STEP 3",
+      "hi": "THE MASCOT",
+      "bg": "toon_arena",
+      "cam": "spin",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "recoil",
+        "mood": "scared",
+        "x": 0.3
+       },
+       {
+        "type": "mascot",
+        "who": "secondary",
+        "pose": "shrug",
+        "mood": "angry",
+        "x": 0.72,
+        "prop": "whistle"
+       }
+      ],
+      "on": "Kiss"
+     }
+    ]
+   },
+   "pace": "fast"
+  },
+  {
+   "id": "s5",
+   "narration": "The mascot is kissing me, and twenty thousand fans are placing bets!",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_arena",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "FINAL BOSS",
+      "hi": "ARENA MASCOT",
+      "bg": "toon_arena",
+      "cam": "face",
+      "graphic": {
+       "type": "boss",
+       "name": "FINAL BOSS",
+       "sub": "THE MASCOT",
+       "hp": 1,
+       "drain": 0.7
+      },
+      "on": "mascot",
+      "hi_tone": "red"
+     },
+     {
+      "head": "$20,000",
+      "hi": "BETS PLACED",
+      "bg": "toon_arena",
+      "cam": "crane",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "on": "twenty"
+     }
+    ]
+   },
+   "pace": "fast"
+  },
+  {
+   "id": "s6",
+   "speaker": "secondary",
+   "narration": "I am filing an HOA violation on your stadium wedding!",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_arena",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "HOA FINE",
+      "hi": "VIOLATION",
+      "bg": "toon_arena",
+      "cam": "track",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "facepalm",
+        "mood": "scared",
+        "x": 0.3
+       },
+       {
+        "type": "mascot",
+        "who": "secondary",
+        "pose": "cheer",
+        "mood": "smug",
+        "x": 0.72,
+        "prop": "clipboard"
+       }
+      ],
+      "on": "filing"
+     }
+    ]
+   },
+   "pace": "fast"
+  },
+  {
+   "id": "s7",
+   "narration": "The Jumbotron camera just put a ring on my—",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_arena",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "MARRIED!",
+      "hi": "BY CAMERA",
+      "bg": "toon_arena",
+      "cam": "vertigo",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "panic",
+        "mood": "shock",
+        "x": 0.3
+       },
+       {
+        "type": "mascot",
+        "who": "secondary",
+        "pose": "shrug",
+        "mood": "shock",
+        "x": 0.72,
+        "prop": "none"
+       }
+      ],
+      "on": "camera"
+     }
+    ]
+   },
+   "pace": "fast"
+  }
+ ],
+ "written_by": "gemini/gemini-3-flash-preview",
+ "prueba": true,
+ "idea": {
+  "key": "mayday-atlas-humor/foco-us_satire.json#3",
+  "title": "What if you got caught on the kiss cam?"
+ }
+}
