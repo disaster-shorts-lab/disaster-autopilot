@@ -1,0 +1,74 @@
+{
+  "episode_id": "2026-12-16-stadium-kiss-cam-01-en",
+  "title": "POV: You Get Caught on the Arena Kiss Cam",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.955,
+  "duration_s": 24.67,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 3.87
+    },
+    {
+      "id": "s2",
+      "start_s": 3.87,
+      "seconds": 3.2
+    },
+    {
+      "id": "s3",
+      "start_s": 7.07,
+      "seconds": 3.57
+    },
+    {
+      "id": "s4",
+      "start_s": 10.63,
+      "seconds": 2.73
+    },
+    {
+      "id": "s5",
+      "start_s": 13.37,
+      "seconds": 3.8
+    },
+    {
+      "id": "s6",
+      "start_s": 17.17,
+      "seconds": 4.4
+    },
+    {
+      "id": "s7",
+      "start_s": 21.57,
+      "seconds": 3.1
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 1.18,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 68.5,
+      "local_moving_pct": 68.5,
+      "dead_pct": 31.5,
+      "longest_dead_s": 0.23,
+      "moving_area_pct": 11.2,
+      "composition_change_s": 4.93,
+      "hard_cuts": 1
+    },
+    "duration_s": 24.67,
+    "lufs": -13.9,
+    "size_mb": 19.4
+  },
+  "audio_sync": {
+    "cuts": 6,
+    "on_beat_pct": 83.3,
+    "median_offset_ms": 16
+  }
+}

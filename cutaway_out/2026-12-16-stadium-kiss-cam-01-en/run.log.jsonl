@@ -1,0 +1,12 @@
+{"ts": "2026-12-16T13:56:36", "event": "episode_valid", "episode": "2026-12-16-stadium-kiss-cam-01-en", "scenes": 7, "words": 67}
+{"ts": "2026-12-16T13:56:36", "event": "voice_models_available", "models": ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]}
+{"ts": "2026-12-16T13:57:04", "event": "voice_dialogue", "turns": 7, "secondary_voice": "Iapetus"}
+{"ts": "2026-12-16T13:57:04", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-16T13:57:04", "event": "voice_pauses", "before_s": 27.72, "after_s": 26.16, "removed_s": 1.56, "longest_gap_s": 0.17}
+{"ts": "2026-12-16T13:57:04", "event": "voice_paced", "raw_s": 27.72, "tight_s": 26.16, "tempo": 1.1, "wps": 2.82}
+{"ts": "2026-12-16T13:57:11", "event": "subtitles_forced", "match": 0.955, "words": 67}
+{"ts": "2026-12-16T13:57:11", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-16T13:57:11", "event": "timeline", "method": "forced", "duration_s": 24.67, "cuts": [3.87, 7.07, 10.63, 13.37, 17.17, 21.57]}
+{"ts": "2026-12-16T13:57:12", "event": "sfx_done", "cam_sfx": false}
+{"ts": "2026-12-16T14:05:19", "event": "render_done", "seconds": 487.7}
+{"ts": "2026-12-16T14:05:53", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 68.5, "local_moving_pct": 68.5, "dead_pct": 31.5, "longest_dead_s": 0.23, "moving_area_pct": 11.2, "composition_change_s": 4.93, "hard_cuts": 1}, "duration_s": 24.67, "lufs": -13.9, "size_mb": 19.4}
