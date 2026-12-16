@@ -1147,7 +1147,7 @@
       "id": "2026-12-16-nyc-apartment-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "published",
       "render_run": 49789610758,
       "render": {
         "qa": "passed",
@@ -1164,7 +1164,15 @@
         ],
         "youtube_via": null,
         "due_at": "2026-12-16T12:57:51.000Z",
-        "publish_run": 49789610758
+        "publish_run": 49789610758,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent"
+        },
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhAqICmibkW/",
+          "tiktok": "https://tiktok.com/@mayday.atlas/video/7719885437627534625"
+        }
       },
       "note": "Producción automática (GitHub) 14:00. QA superado (32.53 s, -14.4 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
       "lane": "test",
