@@ -7,6 +7,7 @@ import { expression, squash } from "./Acting";
 import { drawEyes, faceSurface } from "./ClayEyes";
 import { cloudRing } from "./ClaySky";
 import { brickFinish, pastryParts, sunsetPrint } from "./ClayDecor";
+import { roomKey, lightGrid, panelCeiling } from "./ClayInterior";
 import { setStudio, studioShader, studioUniforms } from "./ClayDepth";
 import { frameCast } from "./Framing";
 import { has } from "./upgrades";
@@ -426,7 +427,14 @@ function completeRoom(k: Kit, r: RoomDef) {
   [-r.hx, r.hx].forEach((x) => k.box(0.3, r.ceil + 0.4, dep, r.side, x, (r.ceil + 0.4) / 2, (r.z0 + r.z1) / 2, 0.02));
   k.box(2 * r.hx + 0.3, r.ceil + 0.4, 0.3, r.side, 0, (r.ceil + 0.4) / 2, r.z1, 0.02);                      // pared de delante (detrás de la cámara)
   const cl = k.box(2 * r.hx + 0.3, 0.2, dep + 0.3, r.ceilC ?? 0xf4f2ec, 0, r.ceil + 0.1, (r.z0 + r.z1) / 2, 0.01); cl.userData.air = true;   // techo
-  for (let z = r.z0 + 2; z < r.z1 - 1; z += 3.5) [-r.hx / 2, r.hx / 2].forEach((x) => { const l = k.box(1.2, 0.05, 0.5, 0xfff8e0, x, r.ceil - 0.03, z, 0.01); l.material = T(0xfff8e0, 0.9); l.userData.air = true; });
+  const studio = has("clay_depth") && !r.plane;
+  if (studio) roomKey(k.s, cl, r);
+  const diffuser = studio ? panelCeiling(cl, r, r.ceilC ?? 0xf4f2ec) : T(0xfff8e0, 0.9);
+  for (const {x,y,z} of lightGrid(r)) {
+    const l = k.box(1.2, 0.05, 0.5, 0xfff8e0, x, studio ? y : r.ceil - 0.03, z, 0.01);
+    l.material = diffuser; l.userData.air = true;
+    if (studio) l.castShadow = l.receiveShadow = false;
+  }
   k.box(2 * r.hx, 0.12, 0.04, 0xe8e2d6, 0, 0.06, r.z1 - 0.17, 0.005);   // rodapié de la pared de delante
   // paredes con detalle (nunca un panel liso: con los giros de cámara se ven enteras)
   const trim = shade(r.side, 0.72), neon = toonBaseOf(k) === "toon_bowling" || toonBaseOf(k) === "toon_carwash";
