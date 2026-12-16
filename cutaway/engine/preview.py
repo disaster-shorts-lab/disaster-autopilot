@@ -22,7 +22,7 @@ def main(argv=None) -> int:
     ap.add_argument("--motion", action="store_true", help="además, render de baja resolución y control de movimiento")
     style = ap.add_mutually_exclusive_group()
     style.add_argument("--direccion", action="store_true",
-                       help="revisa el acabado 3D y compara automáticamente apertura y lugares con la base")
+                       help="revisa la lectura por plano y compara el acabado 3D de la apertura y los lugares con la base")
     style.add_argument("--upgrade", choices=SPEC["upgrades"], action="append",
                     help="solo vista local de humor, sustituye las mejoras sin modificar el episodio. Se puede repetir")
     a = ap.parse_args(argv)
@@ -58,10 +58,11 @@ def main(argv=None) -> int:
     if rep["errors"]:
         return 1
     if a.direccion:
-        from . import lookbook
+        from . import lookbook, reading
         reviewed = [f for f, _, _ in review.frames_for(tl)]
         try:
             print(lookbook.direction(props, reviewed, out))
+            print(reading.report(props, out))
         except ValueError as exc:
             ap.error(str(exc))
     if a.motion:   # vídeo de 270x480 (rápido) y control de movimiento con los umbrales de los Shorts virales
