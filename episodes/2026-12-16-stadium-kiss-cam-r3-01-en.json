@@ -1,0 +1,352 @@
+{
+ "episode_id": "2026-12-16-stadium-kiss-cam-r3-01-en",
+ "lane": "test",
+ "test_slot": "2026-12-16T16:00:00+01:00",
+ "title": "POV: You Get Caught on the Arena Kiss Cam",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "mystery",
+ "format": "humor",
+ "upgrades": [
+  "hook_30"
+ ],
+ "frame": "rec",
+ "captions_style": "word",
+ "loop": false,
+ "experiment": "Tutorial Kiss Cam, Gary secondary, HUD game, 2 closeups, fix overlapping headlines, hard cut.",
+ "exp": {
+  "opening": "mid_action",
+  "format": "fake_tutorial",
+  "ending": "hard_cut",
+  "fact": "none",
+  "length": "medium",
+  "pov": "second",
+  "joke": "role_reversal",
+  "pace": "fast",
+  "music": "mystery",
+  "topic": "us_satire",
+  "title": "pov",
+  "cast": "secondary",
+  "upgrade": "hook_30",
+  "camera": "closeup",
+  "frame": "rec",
+  "hud": "game",
+  "captions": "word"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "POV: You are trapped on the Kiss Cam with Gary.",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_arena",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "KISS CAM",
+      "hi": "TRAPPED",
+      "bg": "toon_arena",
+      "cam": "track",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "panic",
+        "mood": "shock",
+        "x": 0.3
+       },
+       {
+        "type": "mascot",
+        "who": "secondary",
+        "pose": "shrug",
+        "mood": "angry",
+        "x": 0.72,
+        "prop": "none"
+       },
+       {
+        "type": "mission",
+        "text": "MISSION: KISS CAM"
+       }
+      ],
+      "hi_tone": "red"
+     },
+     {
+      "head": "WATCH",
+      "hi": "ABOVE",
+      "bg": "toon_arena",
+      "cam": "orbit",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "recoil",
+        "mood": "scared",
+        "x": 0.3
+       },
+       {
+        "type": "mascot",
+        "who": "secondary",
+        "pose": "point",
+        "mood": "smug",
+        "x": 0.72,
+        "prop": "clipboard"
+       }
+      ],
+      "on": "with"
+     }
+    ]
+   },
+   "pace": "fast"
+  },
+  {
+   "id": "s2",
+   "speaker": "secondary",
+   "narration": "STEP 1: Stop breathing or it counts as a date!",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_arena",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "STEP 1",
+      "hi": "STAY STILL",
+      "bg": "toon_arena",
+      "cam": "face",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "plead",
+        "mood": "shock",
+        "x": 0.3
+       },
+       {
+        "type": "mascot",
+        "who": "secondary",
+        "pose": "point",
+        "mood": "angry",
+        "x": 0.72,
+        "prop": "clipboard"
+       }
+      ],
+      "on": "Stop"
+     }
+    ]
+   },
+   "pace": "fast"
+  },
+  {
+   "id": "s3",
+   "narration": "STEP 2: Hide in your soda. The Jumbotron is scanning for love.",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_arena",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "STEP 2",
+      "hi": "HIDE",
+      "bg": "toon_arena",
+      "cam": "whip",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "on": "Hide"
+     },
+     {
+      "head": "SCANNING",
+      "hi": "TARGET",
+      "bg": "toon_arena",
+      "cam": "dutch",
+      "graphic": {
+       "type": "scan",
+       "text": "LOVE SCAN",
+       "x": 0.5,
+       "y": 0.4,
+       "w": 300,
+       "h": 450,
+       "color": "red"
+      },
+      "on": "scanning"
+     }
+    ]
+   },
+   "pace": "fast"
+  },
+  {
+   "id": "s4",
+   "speaker": "secondary",
+   "narration": "STEP 3: Show the camera my HOA handbook!",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_arena",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "STEP 3",
+      "hi": "HOA RULES",
+      "bg": "toon_arena",
+      "cam": "spin",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "recoil",
+        "mood": "scared",
+        "x": 0.3
+       },
+       {
+        "type": "mascot",
+        "who": "secondary",
+        "pose": "point",
+        "mood": "angry",
+        "x": 0.72,
+        "prop": "clipboard"
+       }
+      ],
+      "on": "Show"
+     }
+    ]
+   },
+   "pace": "fast"
+  },
+  {
+   "id": "s5",
+   "narration": "The mascot just served me divorce papers and a hot dog!",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_arena",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "BOSS",
+      "hi": "MASCOT",
+      "bg": "toon_arena",
+      "cam": "face",
+      "graphic": {
+       "type": "boss",
+       "name": "FINAL BOSS",
+       "sub": "THE MASCOT",
+       "hp": 1,
+       "drain": 0.8
+      },
+      "on": "mascot",
+      "hi_tone": "red"
+     },
+     {
+      "head": "HOT DOG",
+      "hi": "DIVORCE",
+      "bg": "toon_arena",
+      "cam": "crane",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "on": "divorce"
+     }
+    ]
+   },
+   "pace": "fast"
+  },
+  {
+   "id": "s6",
+   "speaker": "secondary",
+   "narration": "I am citing this hug as an unapproved backyard structure!",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_arena",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "HOA",
+      "hi": "VIOLATION",
+      "bg": "toon_arena",
+      "cam": "track",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "facepalm",
+        "mood": "scared",
+        "x": 0.3
+       },
+       {
+        "type": "mascot",
+        "who": "secondary",
+        "pose": "shrug",
+        "mood": "smug",
+        "x": 0.72,
+        "prop": "clipboard"
+       }
+      ],
+      "on": "citing"
+     }
+    ]
+   },
+   "pace": "fast"
+  },
+  {
+   "id": "s7",
+   "narration": "Wait, the Kiss Cam is legally merging our assets.",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_arena",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "LEGAL",
+      "hi": "MERGER",
+      "bg": "toon_arena",
+      "cam": "vertigo",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "panic",
+        "mood": "shock",
+        "x": 0.3
+       },
+       {
+        "type": "mascot",
+        "who": "secondary",
+        "pose": "shrug",
+        "mood": "shock",
+        "x": 0.72,
+        "prop": "none"
+       }
+      ],
+      "on": "legally"
+     }
+    ]
+   },
+   "pace": "fast"
+  }
+ ],
+ "written_by": "gemini/gemini-3.5-flash-lite",
+ "prueba": true,
+ "manifest": true,
+ "idea": {
+  "key": "mayday-atlas-humor/foco-us_satire.json#3",
+  "title": "What if you got caught on the kiss cam?"
+ },
+ "fixes": "2026-12-16-stadium-kiss-cam-r2-01-en"
+}
