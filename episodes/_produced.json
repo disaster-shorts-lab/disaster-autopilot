@@ -1198,6 +1198,14 @@
       "prueba": true,
       "status": "not_published",
       "note": "Prueba no publicada: QA NO superado: sin manifest"
+    },
+    {
+      "id": "2026-12-16-white-elephant-war-01-en",
+      "case": "Earl steals a candle at the office White Elephant; Accounting and HR go to war over him and the intern steals him. Sets: giftparty, acctdept, hrtrench, acctanks, cakefort, undertree",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "queued",
+      "note": "Producción 19:00 (tarea programada)"
     }
   ],
   "series_pending": []

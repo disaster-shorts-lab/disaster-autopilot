@@ -1,0 +1,324 @@
+{
+ "episode_id": "2026-12-16-white-elephant-war-01-en",
+ "title": "POV: You Stole One White Elephant Gift",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "stadium",
+ "format": "humor",
+ "upgrades": [
+  "cartoon_face"
+ ],
+ "captions_style": "karaoke",
+ "loop": false,
+ "experiment": "Pregunta absurda + espiral corta a dos bandos (Contabilidad contra RR. HH.), dato colado en un chiste, giro final y música de estadio",
+ "exp": {
+  "opening": "absurd_question",
+  "format": "spiral",
+  "ending": "twist",
+  "fact": "woven",
+  "length": "short",
+  "pov": "second",
+  "joke": "two_sides",
+  "pace": "fast",
+  "music": "stadium",
+  "topic": "us_satire",
+  "title": "pov",
+  "cast": "solo",
+  "upgrade": "cartoon_face",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke"
+ },
+ "variety_exception": "Luis 12-12-2026: «solo se renderizan vídeos de HUMOR con Earl» · máquina en automático, 3 vídeos de humor al día",
+ "characters": [],
+ "claims": [
+  {
+   "id": "c1",
+   "text": "A white elephant gift exchange, Yankee swap or Dirty Santa is a party game where amusing and impractical gifts are exchanged during Christmas festivities.",
+   "source_ids": [
+    "wiki"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "wiki",
+   "title": "Wikipedia: White elephant gift exchange",
+   "url": "https://en.wikipedia.org/wiki/White_elephant_gift_exchange"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "What if you stole one White Elephant gift?",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_giftparty",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "YOU STOLE",
+      "hi": "ONE GIFT",
+      "cam": "track",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "smug",
+       "x": 0.5
+      },
+      "bg": "toon_giftparty",
+      "hi_tone": "red"
+     },
+     {
+      "head": "THE OFFICE",
+      "hi": "GOES SILENT",
+      "cam": "dutch",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "on": "White",
+      "bg": "toon_giftparty"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "It was a candle. Accounting wants you fired.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_acctdept",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "IT WAS",
+      "hi": "A CANDLE",
+      "cam": "whip",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "happy",
+       "x": 0.5
+      },
+      "bg": "toon_acctdept",
+      "hi_tone": "red"
+     },
+     {
+      "head": "ACCOUNTING",
+      "hi": "WANTS YOU OUT",
+      "cam": "crane",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "recoil",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "on": "Accounting",
+      "bg": "toon_acctdept"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "HR saves you, and digs you a trench.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_hrtrench",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "HR TAKES",
+      "hi": "YOUR SIDE",
+      "cam": "orbit",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "happy",
+       "x": 0.5
+      },
+      "bg": "toon_hrtrench",
+      "hi_tone": "red"
+     },
+     {
+      "head": "THEY DUG",
+      "hi": "A TRENCH",
+      "cam": "track",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "scared",
+       "x": 0.5
+      },
+      "on": "trench",
+      "bg": "toon_hrtrench"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "Some call it Dirty Santa. Accounting calls in tanks.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_acctanks",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "SOME CALL IT",
+      "hi": "DIRTY SANTA",
+      "cam": "dutch",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "smug",
+       "x": 0.5
+      },
+      "bg": "toon_acctanks",
+      "hi_tone": "red"
+     },
+     {
+      "head": "ACCOUNTING",
+      "hi": "BRINGS TANKS",
+      "cam": "whip",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "panic",
+        "mood": "scared",
+        "x": 0.5
+       },
+       {
+        "type": "sfx_words",
+        "words": [
+         "BOOM",
+         "BOOM",
+         "BOOM"
+        ]
+       }
+      ],
+      "on": "Accounting",
+      "bg": "toon_acctanks"
+     }
+    ]
+   },
+   "claim_ids": [
+    "c1"
+   ]
+  },
+  {
+   "id": "s5",
+   "narration": "HR fires back with fruitcake.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_cakefort",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "HR FIRES",
+      "hi": "BACK",
+      "cam": "crane",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "smug",
+       "x": 0.5
+      },
+      "bg": "toon_cakefort",
+      "hi_tone": "red"
+     },
+     {
+      "head": "WEAPON:",
+      "hi": "FRUITCAKE",
+      "cam": "track",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "recoil",
+        "mood": "shock",
+        "x": 0.5
+       },
+       {
+        "type": "sfx_words",
+        "words": [
+         "THUD",
+         "THUD",
+         "THUD"
+        ]
+       }
+      ],
+      "on": "fruitcake",
+      "bg": "toon_cakefort"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "By Monday, you're wrapped up. The intern steals you.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_undertree",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "MONDAY",
+      "hi": "YOU'RE THE GIFT",
+      "cam": "orbit",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_undertree",
+      "hi_tone": "red"
+     },
+     {
+      "head": "THE INTERN",
+      "hi": "STEALS YOU",
+      "cam": "whip",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "scared",
+       "x": 0.5
+      },
+      "on": "intern",
+      "bg": "toon_undertree"
+     }
+    ]
+   }
+  }
+ ]
+}

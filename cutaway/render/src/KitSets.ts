@@ -152,6 +152,25 @@ const suitcase = (k: O, parent: O, w: number, h: number, d: number, c: number) =
   k.box(w * 0.34, 0.035, 0.05, 0x1d1d22, 0, h + 0.045, 0, 0.008, g); [-1, 1].forEach((s) => { k.box(0.03, 0.05, 0.04, 0x1d1d22, s * w * 0.14, h + 0.02, 0, 0.004, g); k.box(0.05, h + 0.005, d + 0.01, 0x1d1d22, s * w * 0.28, h / 2, 0, 0.004, g); }); return g; };
 
 export const PROPS: Record<string, PropFn> = {
+  // ---- guerra del amigo invisible (Earl, 16-12-2026): árbol, vela, sacos terreros y catapulta de pastel de frutas
+  xmas_tree(A, k, x, z, ry, o) { const s = o.s ?? 1, g = G(k, x, z, ry, "prop"); k.cyl(0.16 * s, 0.18 * s, 0.5 * s, 0x6a4a2a, 0, 0.25 * s, 0, g, 10);
+    [[1.15, 1.2, 1.0], [0.9, 1.1, 1.7], [0.62, 0.95, 2.38]].forEach(([r, h, y]) => { const c = new A.THREE.Mesh(new A.THREE.ConeGeometry(r * s, h * s, 18), A.T(0x1f7a3a)); c.position.y = y * s; c.castShadow = true; g.add(c); });
+    for (let i = 0; i < 18; i++) { const t = i / 18, a = i * 2.4, y = 0.65 + t * 2.0, r = y < 1.6 ? 1.15 * (1.6 - y) / 1.2 + 0.12 : y < 2.25 ? 0.9 * (2.25 - y) / 1.1 + 0.12 : 0.62 * (2.85 - y) / 0.95 + 0.06;
+      const c = [0xd6262e, 0xffd23a, 0x3ad0ff, 0xffffff][i % 4]; glow(A, k.ball(0.075 * s, c, Math.sin(a) * r * s, y * s, Math.cos(a) * r * s, g), c, 0.6); }
+    glow(A, k.ball(0.14 * s, 0xffd23a, 0, 2.98 * s, 0, g), 0xffd23a, 0.9); },
+  candle_table(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "table"); k.cyl(0.42, 0.42, 0.06, 0xf4f4f2, 0, 0.8, 0, g, 24); k.cyl(0.05, 0.05, 0.8, 0x6a6e76, 0, 0.4, 0, g, 8); k.cyl(0.28, 0.3, 0.04, 0x6a6e76, 0, 0.02, 0, g, 16);
+    k.cyl(0.2, 0.2, 0.42, C(o, "c", 0xf2b0c0), 0, 1.04, 0, g, 24); k.cyl(0.215, 0.215, 0.05, 0xd8a838, 0, 1.27, 0, g, 24); k.box(0.24, 0.17, 0.02, 0xffffff, 0, 1.03, 0.2, 0.004, g);
+    const f = glow(A, k.ball(0.07, 0xffc41a, 0, 1.39, 0, g), 0xffc41a, 1.0); f.scale.set(0.8, 1.6, 0.8); k.ups.push((t: number) => { f.scale.set(0.8 + 0.08 * Math.sin(t * 11), 1.6 + 0.25 * Math.sin(t * 8), 0.8); }); },
+  sandbags(A, k, x, z, ry, o) { const w = o.w ?? 3.2, rows = o.rows ?? 3, g = G(k, x, z, ry, "barrier"); const n = Math.max(2, Math.round(w / 0.55));
+    for (let j = 0; j < rows; j++) for (let i = 0; i < n - (j % 2); i++) k.box(0.54, 0.24, 0.4, j % 2 ? 0xc8b07a : 0xb89c66, -w / 2 + 0.28 + i * (w / n) + (j % 2) * (w / n / 2), 0.12 + j * 0.23, 0, 0.11, g); },
+  flying_cake(A, k, x, z, ry, o) { const g = k.group(x, o.y ?? 2.0, z); g.userData.air = true; g.rotation.y = ry; k.box(0.6, 0.34, 0.42, 0x8a4a1e, 0, 0, 0, 0.13, g);
+    [[-0.18, 0xd6262e], [-0.04, 0x3a9a4a], [0.1, 0xd6262e], [0.2, 0xffd23a]].forEach(([a, c], i) => k.ball(0.065, c, a, 0.18, (i % 2 ? 0.08 : -0.06), g));
+    k.ups.push((t: number) => { g.position.y = (o.y ?? 2.0) + 0.22 * Math.sin(t * 4 + x); g.rotation.z = t * 3 * (x < 0 ? -1 : 1); }); },
+  catapult(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "prop"); const wood = 0x8a5a34; [-0.45, 0.45].forEach((s) => { k.box(0.14, 0.16, 1.6, wood, s, 0.2, 0, 0.03, g); k.box(0.12, 0.8, 0.14, wood, s, 0.6, 0.1, 0.02, g); });
+    [-0.55, 0.55].forEach((s) => [-0.6, 0.6].forEach((d) => { k.cyl(0.16, 0.16, 0.1, 0x3a3a40, s, 0.16, d, g, 14).rotation.z = Math.PI / 2; })); k.box(1.0, 0.1, 0.1, 0x6a3a1e, 0, 0.98, 0.1, 0.02, g);
+    const arm = k.group(0, 0.6, 0.1, g); k.box(0.12, 0.1, 1.3, wood, 0, 0, -0.45, 0.02, arm); k.box(0.46, 0.08, 0.46, 0x6a3a1e, 0, 0.05, -1.1, 0.03, arm);
+    k.box(0.58, 0.36, 0.44, 0x7a3a1a, 0, 0.27, -1.1, 0.12, arm); [[-0.1, 0xd6262e], [0.04, 0x3a9a4a], [0.13, 0xd6262e], [-0.02, 0xffd23a]].forEach(([a, c], i) => k.ball(0.07, c, a * 1.4, 0.47, -1.1 + (i - 1.5) * 0.09, arm));
+    k.ups.push((t: number) => { arm.rotation.x = 0.25 + 0.3 * Math.pow(Math.max(0, Math.sin(t * 3.2)), 3); }); },
   // ---- nevera lista que manda (Rocco, 16-12-2026): nevera con pantalla (y cadena), estantes llenos y mesa de quesos de vecinos
   smart_fridge(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "appliance"), c = C(o, "c", 0xc8ccd4); k.box(1.2, 2.1, 0.75, c, 0, 1.05, 0, 0.08, g); k.box(0.02, 2.0, 0.02, 0x6a6e76, 0, 1.05, 0.385, 0.004, g);
     [-0.1, 0.1].forEach((s) => k.box(0.05, 0.7, 0.06, 0x6a6e76, s, 1.0, 0.41, 0.015, g)); glow(A, k.box(0.46, 0.6, 0.02, 0x3ad0ff, 0.32, 1.48, 0.39, 0.01, g), 0x3ad0ff, 0.7);
