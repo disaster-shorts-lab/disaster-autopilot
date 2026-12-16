@@ -129,3 +129,27 @@ python -m cutaway.engine.visual_cost "out/preview/$(basename "$EP" .json)/direcc
 ```
 
 La variable `EP` es la misma que se definió al principio. La salida JSON da el tiempo de cada pasada, el valor central por perfil y la huella de los parámetros. Cada variante usa Remotion, Chrome, WebGL por software, una pestaña, 1080 × 1920 y JPEG de calidad 92. El reloj incluye el arranque y se para antes de verificar los 60 JPEG. El motor comprueba tamaño, bandas y negros. Las imágenes se eliminan al terminar. Para probar fluidez en vez de luz, usa `--upgrade hook_30`. Para confirmar una tendencia usa `--pares 2` y se invierte el orden en la segunda pareja. No extrapoles el tiempo de inicio del navegador a cada segundo del vídeo.
+
+## Comprobar el detalle en el próximo guion
+
+El comparador de `preview --direccion` lleva una lupa sincronizada. Toca una imagen en el punto que quieras comprobar y las dos columnas amplían ese punto 2,6 veces. Toca de nuevo o pulsa Escape para recuperar el plano. Intro amplía el centro. No hace falta pedir otro fotograma ni cambiar la cámara del episodio.
+
+1. Mira en tamaño pequeño si se distinguen la mano y el objeto del chiste antes de leer el subtítulo. Después amplía las caras. En el perfil local, la mirada acompaña el gesto y el parpadeo deja libres el primer segundo y el comienzo de cada reacción.
+2. En un corte, mira el hombro y la muñeca. Al pasar de señalar a correr, el antebrazo debe dejar de señalar. Los dos modelos usan `ClayArms.ts`. Las manos conservan la posición de agarre local respecto al codo.
+3. En una toma ya montada, comprueba los dientes en una vocal y el cierre en una P, B o M. `ClaySpeech.ts` usa la apertura que ya produce `Speech.ts` y da espacio a los labios delante de la barba. Una vista previa muda solo estima las sílabas. No deduzcas de ella la sincronía de voz.
+4. Amplía la unión de cada mueble con el suelo. En `ClayInterior.ts`, la luz de estudio llega a los actores y a los objetos, aunque la habitación tenga techo. La cabina del avión conserva su iluminación. Usa el visor a velocidad normal para descartar saltos de las sombras.
+5. Comprueba el fondo en el segundo corte. Si una etiqueta distrae más que la cara, cambia la orientación o el lugar del estante. El tamaño y la dirección de la mirada se juzgan finalmente con la imagen completa.
+
+## Piezas reutilizables para fondos del kit
+
+No hay que dibujar estas piezas a mano ni cargar imágenes externas. En `kit_places.json`, cada elemento de `props` sigue la forma `[tipo, x, z, giro, opciones]`. Las coordenadas usan metros y el giro usa radianes. El motor calcula el acabado en la construcción del escenario. Comprueba siempre los huecos y choques con los demás muebles.
+
+| Pieza existente | Uso de dirección |
+|---|---|
+| `rack` | `w`, `h` y `levels` definen la carga disponible. El motor centra las cajas y limita su altura antes de aplicar la cinta y la etiqueta. |
+| `store_shelf` | `colors` puede indicar una paleta del lugar. El perfil agrupa envases por familias, alterna cajas y botellas y usa un material por estante. |
+| `figure` | Conserva los accesorios que justifican el papel del figurante. `phone` y `ketchup` usan una de las dos manos. No convierte a un figurante en un nuevo protagonista. |
+| `meatball_tower` | `n` de 1 a 5 define la altura. Para una torre mayor habría que dimensionar otra bandeja y repetir la comprobación física. |
+| `tp_stack` | `rows` y `cols` definen la pila. Cada fila suma 40 cm. La banda se imprime sobre la superficie de los rollos huecos. |
+
+Los apoyos de cajas, envases y pilas se corrigen en ambos modos. Los materiales, los modelos detallados y la iluminación de esta sección se revisan con `clay_depth`. Las piezas repetidas de una torre o una pila se dibujan por instancias. La comprobación de huecos usa los mismos rayos de antes y se detiene al encontrar la primera superficie real en cada rayo. Ningún cambio permite saltarse el control de planos, de escala o de coste.
