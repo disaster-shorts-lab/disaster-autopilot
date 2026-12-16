@@ -199,6 +199,28 @@ export const PROPS: Record<string, PropFn> = {
     [-0.22, 0.22].forEach((sx) => k.box(0.05, 0.09, 0.05, 0x1d1d22, sx, 0.62, 0.39, 0.006, g)); k.box(0.5, 0.05, 0.06, 0x1d1d22, 0, 0.66, 0.41, 0.01, g);   // asa
     [[-0.38, 0xf4f4f2], [-0.08, 0x2a6ad6], [0.22, 0xffd23a], [0.45, 0x3ad06a]].forEach(([xx, cc], i) => { const sk = k.group(xx as number, 0.83, 0.02 - (i % 2) * 0.12, g); sk.rotation.y = (i - 1.5) * 0.35; k.box(0.13, 0.08, 0.34, cc as number, 0, 0, 0, 0.035, sk); k.box(0.22, 0.08, 0.13, cc as number, 0.05, 0.005, 0.15, 0.035, sk); k.box(0.135, 0.085, 0.05, 0xd6262e, 0, 0, -0.14, 0.01, sk); }); },
   tag_sign(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "pole"); k.box(0.07, 1.9, 0.07, 0x8a8e96, 0, 0.95, 0, 0.01, g); k.box(0.45, 0.04, 0.45, 0x8a8e96, 0, 0.02, 0, 0.01, g); k.box(1.0, 0.62, 0.06, 0xf2c84a, 0, 2.15, 0, 0.03, g); A.label(k, [o.text ?? "$12"], 0.88, 0.5, "#f2c84a", "#b01a1a", x + Math.sin(ry) * 0.05, 2.15, z + Math.cos(ry) * 0.05, ry); },
+  // ---- reglas de la casa de sus padres (Rocco, 16-12-2026): termostato vigilado, toallas «buenas», mesa del jamón y escalera con el padre
+  thermostat(A, k, x, z, ry, o) { const g = k.group(x, o.y ?? 1.75, z); g.userData.air = true; g.rotation.y = ry; k.box(0.62, 0.62, 0.05, 0xd8b04a, 0, 0, 0, 0.04, g); k.box(0.52, 0.52, 0.06, 0xf6f2e8, 0, 0, 0.01, 0.04, g);
+    const ring = new A.THREE.Mesh(new A.THREE.TorusGeometry(0.2, 0.025, 8, 28), A.T(C(o, "c", 0x3ad0ff), 0.8)); ring.position.z = 0.05; g.add(ring); k.ups.push((t: number) => { ring.scale.setScalar(1 + 0.05 * Math.sin(t * 4)); });
+    const l = A.label(k, [o.text ?? "62°"], 0.3, 0.2, "#10202c", "#7ae8ff", 0, 0, 0, 0, true); l.removeFromParent(); l.position.set(0, 0, 0.055); g.add(l); l.userData.dist = 2.4; k.focus = l; },
+  towel_rack(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "rack"); const c = C(o, "c", 0xf2c84a); [-0.6, 0.6].forEach((s) => { k.box(0.06, 1.5, 0.06, 0xd8b04a, s, 0.75, 0, 0.01, g); k.box(0.3, 0.04, 0.3, 0xd8b04a, s, 0.02, 0, 0.01, g); }); k.box(1.26, 0.05, 0.05, 0xd8b04a, 0, 1.5, 0, 0.01, g);
+    [-0.34, 0.06, 0.4].forEach((px, i) => { k.box(0.32, 0.72, 0.09, i === 1 ? 0xfaf6ee : c, px, 1.17, 0, 0.03, g); k.box(0.33, 0.07, 0.1, 0xb0202a, px, 0.95, 0, 0.01, g); }); },
+  holiday_table(A, k, x, z, ry, o) { const w = o.w ?? 3.4, g = G(k, x, z, ry, "table"); k.box(w, 0.07, 1.0, 0xb0202a, 0, 0.76, 0, 0.02, g); legs4(k, g, w - 0.1, 0.9, 0.74, 0x6a3a1e, 0.07);
+    [-w / 2 + 0.45, w / 2 - 0.45].forEach((cx) => chairIn(k, g, cx, -0.8, 0, 0x6a3a1e));
+    const hx = o.hx ?? -1.0; k.cyl(0.55, 0.55, 0.04, 0xe8e8f0, hx, 0.82, 0, g, 24); const ham = k.ball(0.4, 0xc8605a, hx, 1.14, 0, g); ham.scale.set(1.25, 0.85, 0.95); const glaze = k.ball(0.34, 0xa8482a, hx, 1.26, 0, g); glaze.scale.set(1.2, 0.6, 0.9);
+    const bone = k.cyl(0.07, 0.07, 0.36, 0xfaf4e4, hx + 0.55, 1.3, 0, g, 10); bone.rotation.z = -1.0; k.ball(0.1, 0xfaf4e4, hx + 0.71, 1.4, 0, g);
+    [[0.3, 0x3f9a44], [0.9, 0xf2e2b0], [1.35, 0x8a2a6a]].forEach(([px, c]) => { k.cyl(0.2, 0.15, 0.13, 0xffffff, px, 0.86, 0.05, g, 16); k.ball(0.14, c, px, 0.93, 0.05, g).scale.set(1, 0.55, 1); });
+    [-0.3, 0.6].forEach((px) => { k.cyl(0.025, 0.025, 0.32, 0xfaf4e4, px, 0.96, -0.3, g, 8); const f = glow(A, k.ball(0.04, 0xffc41a, px, 1.17, -0.3, g), 0xffc41a, 1.0); k.ups.push((t: number) => f.scale.set(1, 1.5 + 0.3 * Math.sin(t * 9 + px), 1)); }); },
+  /** Escalera contra la pared con la puerta de arriba encendida y el padre en bata en el rellano. */
+  dad_stairs(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "prop"); const n = 6, sw = 0.28, sh = 0.17, x0 = -1.7;
+    for (let i = 0; i < n; i++) k.box(sw, sh * (i + 1), 0.8, i % 2 ? 0x8a5a34 : 0x9a6a3e, x0 + sw * (i + 0.5), sh * (i + 1) / 2, 0, 0.01, g);
+    const top = n * sh, lx = x0 + n * sw; k.box(1.2, top, 0.8, 0x9a6a3e, lx + 0.6, top / 2, 0, 0.01, g);
+    const lit = glow(A, k.box(0.95, 1.95, 0.05, 0xffe27a, lx + 0.62, top + 0.98, -0.34, 0.01, g), 0xffe27a, 1.0); k.ups.push((t: number) => { lit.visible = t > (o.on ?? 0.5); });
+    k.box(1.1, 2.05, 0.03, 0x4a2a1a, lx + 0.62, top + 1.02, -0.38, 0.01, g);
+    const d = k.group(lx + 0.6, top, 0.05, g); const robe = C(o, "c", 0x8a2a2a), skin = 0xe8b48a;
+    [-0.11, 0.11].forEach((s) => k.box(0.14, 0.35, 0.16, skin, s, 0.175, 0, 0.04, d)); const body = new A.THREE.Mesh(new A.THREE.CylinderGeometry(0.22, 0.34, 1.05, 16), A.T(robe)); body.position.y = 0.87; body.castShadow = true; d.add(body);
+    k.box(0.1, 0.55, 0.1, robe, -0.3, 1.08, 0, 0.04, d).rotation.z = -0.35; k.box(0.1, 0.55, 0.1, robe, 0.3, 1.08, 0, 0.04, d).rotation.z = 0.35; k.ball(0.22, skin, 0, 1.6, 0, d);
+    [-0.08, 0.08].forEach((e) => { k.ball(0.028, 0x1d1d22, e, 1.63, 0.2, d); k.box(0.11, 0.03, 0.02, 0x4a3a2a, e, 1.71, 0.2, 0.005, d).rotation.z = e > 0 ? 0.35 : -0.35; }); k.box(0.2, 0.055, 0.04, 0x6a5a4a, 0, 1.52, 0.21, 0.02, d); },
   // ---- sátira de EE. UU. (14-12-2026): conciertos, festivales, discotecas, parques, tiendas gigantes, Las Vegas, Hollywood…
   truss_lights(A, k, x, z, ry, o) { const w = o.w ?? 10, h = o.h ?? 6.5, cs = ((o.colors as string[] | undefined) ?? ["#ff3ad0", "#3ad0ff", "#ffd23a", "#7a3aff"]).map((c) => hex(c, 0xffffff));
     const g = G(k, x, z, ry, "pole"); [-1, 1].forEach((s) => k.box(0.35, h, 0.35, 0x3a3e46, s * w / 2, h / 2, 0, 0.02, g)); k.box(w + 0.35, 0.35, 0.35, 0x3a3e46, 0, h, 0, 0.02, g);
