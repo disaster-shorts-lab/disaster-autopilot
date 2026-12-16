@@ -9,6 +9,7 @@
  * ========================================================================================== */
 import placesData from "./kit_places.json";
 import { has } from "./upgrades";
+import { buffet, pyramid, radius, rolls, servings } from "./ClayDisplays";
 import { packaging } from "./ClayPackaging";
 import { finishRoom, roomFinish, type RoomFinish } from "./KitSurfaces";
 import { clayFigure } from "./ClayFigures";
@@ -605,11 +606,29 @@ export const PROPS: Record<string, PropFn> = {
   tire_stack(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "pile"); for (let i = 0; i < (o.n ?? 4); i++) { const t = new A.THREE.Mesh(new A.THREE.TorusGeometry(0.33, 0.13, 8, 20), A.T(0x1d1d22)); t.rotation.x = Math.PI / 2; t.position.y = 0.13 + i * 0.26; g.add(t); } },
   shopping_cart(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "cart"); k.box(0.55, 0.45, 0.85, 0xb8bcc4, 0, 0.75, 0, 0.02, g); legs4(k, g, 0.5, 0.75, 0.53, 0x8a8e96, 0.03); k.box(0.55, 0.04, 0.04, 0xd6262e, 0, 1.0, 0.5, 0.01, g); void o; },
   // ---- albóndigas gratis en el almacén (Earl, 15-12-2026): torre de muestras, muro de papel higiénico, canoa y olla de salsa
-  meatball_tower(A, k, x, z, ry, o) { const n = o.n ?? 4, g = G(k, x, z, ry, "counter"); k.box(1.2, 0.7, 0.8, C(o, "c", 0xd6262e), 0, 0.35, 0, 0.03, g); k.box(1.3, 0.05, 0.9, 0xf2f2ee, 0, 0.72, 0, 0.02, g);
-    for (let j = 0; j < n; j++) { const m = n - j; for (let a = 0; a < m; a++) for (let b = 0; b < Math.min(m, 3); b++) k.ball(0.11, (a + b + j) % 3 ? 0x8a4a26 : 0x9c5830, (a - (m - 1) / 2) * 0.21, 0.85 + j * 0.17, (b - (Math.min(m, 3) - 1) / 2) * 0.2, g); }
-    k.cyl(0.008, 0.008, 0.25, 0xf0d8a0, 0, 0.95 + n * 0.17, 0, g, 6); k.box(0.16, 0.09, 0.01, 0x2a8a4a, 0.08, 1.04 + n * 0.17, 0, 0.002, g); void A; },
-  tp_stack(A, k, x, z, ry, o) { const cols = o.cols ?? 4, rows = o.rows ?? 5, g = G(k, x, z, ry, "pile"); for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) { const xx = (i - (cols - 1) / 2) * 0.46, y = 0.2 + j * 0.4;
-      k.cyl(0.21, 0.21, 0.38, (i + j) % 2 ? 0xffffff : 0xeef2f8, xx, y, 0, g, 18); k.cyl(0.215, 0.215, 0.1, (i + j) % 2 ? 0x4a9ad8 : 0x6ab0e8, xx, y, 0, g, 18); } void A; },
+  meatball_tower(A, k, x, z, ry, o) {
+    const g = G(k, x, z, ry, "counter"), tint = C(o, "c", 0xd6262e);
+    const counter = k.box(1.2, 0.7, 0.8, tint, 0, 0.35, 0, 0.03, g);
+    k.box(1.3, 0.05, 0.9, 0xf2f2ee, 0, 0.725, 0, 0.01, g);
+    const {parts, top} = pyramid(o.n ?? 4);
+    if (has("clay_depth")) {
+      counter.material = buffet(tint);
+      g.add(servings(parts));
+    } else {
+      for (const p of parts) k.ball(radius, p.flavor ? 0x8a4a26 : 0x9c5830, p.x, p.y, p.z, g);
+    }
+    k.cyl(0.008, 0.008, 0.25, 0xf0d8a0, 0, top + 0.125, 0, g, 8);
+    k.box(0.16, 0.09, 0.01, 0x2a8a4a, 0.088, top + 0.205, 0, 0.002, g);
+  },
+  tp_stack(A, k, x, z, ry, o) {
+    const cols = o.cols ?? 4, rows = o.rows ?? 5, g = G(k, x, z, ry, "pile");
+    if (has("clay_depth")) { g.add(rolls(cols,rows)); return; }
+    for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) {
+      const xx = (i - (cols - 1) / 2) * 0.46, y = 0.2 + j * 0.4;
+      for (const dy of [-.125,.125]) k.cyl(0.21, 0.21, 0.15, (i + j) % 2 ? 0xffffff : 0xeef2f8, xx, y+dy, 0, g, 18);
+      k.cyl(0.215, 0.215, 0.1, (i + j) % 2 ? 0x4a9ad8 : 0x6ab0e8, xx, y, 0, g, 18);
+    }
+  },
   canoe(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "boat"), c = C(o, "c", 0x2a8a5a); const hull = k.ball(0.5, c, 0, 0.28, 0, g); hull.scale.set(3.0, 0.55, 0.9); k.box(2.3, 0.05, 0.6, 0x6a4428, 0, 0.55, 0, 0.02, g); [-0.6, 0.6].forEach((s) => k.box(0.14, 0.06, 0.66, 0xd8b07a, s, 0.59, 0, 0.01, g)); [-1, 1].forEach((s) => { const tip = k.box(0.55, 0.22, 0.2, c, s * 1.4, 0.55, 0, 0.09, g); tip.rotation.z = s * 0.6; }); const pad = k.box(1.5, 0.05, 0.07, 0xd8a05a, 0.1, 0.66, 0.18, 0.02, g); pad.rotation.y = 0.25; k.box(0.34, 0.04, 0.22, 0xd8a05a, 0.85, 0.66, 0.02, 0.02, g); void A; },
   sauce_pot(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "counter"); k.box(1.0, 0.75, 0.8, 0x8a8e96, 0, 0.375, 0, 0.03, g); k.cyl(0.45, 0.4, 0.6, 0xb8bcc4, 0, 1.05, 0, g, 24); k.cyl(0.42, 0.42, 0.03, 0xc8261e, 0, 1.36, 0, g, 24); [-0.15, 0.1, 0.22].forEach((s, i) => k.ball(0.09, 0xd63a28, s, 1.38, (i - 1) * 0.15, g)); void A; void o; },
   conveyor(A, k, x, z, ry, o) { PROPS.counter(A, k, x, z, ry, { w: 2.4, c: "#2a2a30", top: "#1d1d22", register: true, ...o }); },
