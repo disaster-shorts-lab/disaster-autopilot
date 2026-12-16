@@ -1109,7 +1109,7 @@
       "case": "Earl takes one free meatball at Costco; ends up living behind the toilet paper, crowned meatball king, caught by Gary. Sets: meatstand, tpfort, meatthrone, memberdesk, saucelab, storeexit",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "publish_failed",
       "note": "Producción 00:00 (tarea programada). QA superado (15.47 s); instagram ok (buffer), tiktok ok (buffer), youtube ok (directo, privado con publishAt: límite diario de Buffer)",
       "render_run": 49647403834,
       "render": {
@@ -1128,7 +1128,19 @@
         "youtube_via": "direct",
         "youtube_url": "https://youtube.com/shorts/EGwq9LaKSG4",
         "due_at": "2026-12-15T22:59:42.000Z",
-        "publish_run": 49650744962
+        "publish_run": 49650744962,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent",
+          "youtube": null
+        },
+        "links": {
+          "instagram": "https://www.instagram.com/reel/Dg_KG4iOeR8/",
+          "tiktok": "https://tiktok.com/@mayday.atlas/video/7719669362516315425"
+        },
+        "failed": {
+          "youtube": "GraphQL: Variable \"$input\" got invalid value \"EGwq9LaKSG4\" at \"input.id\"; Invalid PostId format."
+        }
       }
     }
   ],
