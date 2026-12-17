@@ -1,0 +1,209 @@
+{
+ "episode_id": "2026-12-17-gas-station-sushi-war-01-en",
+ "title": "POV: You Ate Gas Station Sushi",
+ "lane": "test",
+ "test_slot": "2026-12-17T16:00:00+01:00",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "tension_v2",
+ "format": "humor",
+ "upgrades": [
+  "impact_frame"
+ ],
+ "captions_style": "word",
+ "loop": false,
+ "frame": "rec",
+ "experiment": "POV con marco REC, HUD de videojuego y máquina literal: app de recibos tramita divorcio corporal por sushi",
+ "exp": {
+  "opening": "mid_action",
+  "format": "what_if_escalation",
+  "ending": "question",
+  "fact": "none",
+  "length": "short",
+  "pov": "second",
+  "joke": "literal_machine",
+  "pace": "fast",
+  "music": "tension_v2",
+  "topic": "us_satire",
+  "title": "pov",
+  "cast": "solo",
+  "upgrade": "impact_frame",
+  "camera": "closeup",
+  "frame": "rec",
+  "hud": "game",
+  "captions": "word"
+ },
+ "variety_exception": "Luis 12-12-2026: «solo se renderizan vídeos de HUMOR con Earl»",
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "POV: Your gas station sushi fights back on your first bite.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_gas",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "GAS STATION",
+      "hi": "SUSHI",
+      "cam": "face",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "panic",
+        "mood": "scared",
+        "x": 0.5
+       },
+       {
+        "type": "mission",
+        "text": "MISSION: DIGEST"
+       }
+      ],
+      "bg": "toon_gas",
+      "hi_tone": "red"
+     },
+     {
+      "head": "BODY",
+      "hi": "REJECTS",
+      "cam": "whip",
+      "graphic": {
+       "type": "scan",
+       "text": "TOXIC",
+       "x": 0.3,
+       "y": 0.5,
+       "w": 300,
+       "h": 500,
+       "color": "red"
+      },
+      "on": "fights",
+      "bg": "toon_gas"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "The receipt app takes your pain literally and files for divorce.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_gas_found",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "APP TAKES",
+      "hi": "IT LITERALLY",
+      "cam": "orbit",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_gas_found",
+      "hi_tone": "red"
+     },
+     {
+      "head": "LEGAL",
+      "hi": "DIVORCE",
+      "cam": "face",
+      "graphic": {
+       "type": "boss",
+       "name": "FINAL BOSS",
+       "sub": "LITIGATION",
+       "hp": 1,
+       "drain": 0.7
+      },
+      "on": "files",
+      "bg": "toon_gas_found"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "Your organs pack bags and call an Uber to the airport.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_gas",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "ORGANS",
+      "hi": "ARE LEAVING",
+      "cam": "track",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "run",
+       "mood": "angry",
+       "x": 0.5
+      },
+      "bg": "toon_gas",
+      "hi_tone": "red"
+     },
+     {
+      "head": "UBER",
+      "hi": "TO AIRPORT",
+      "cam": "whip",
+      "graphic": {
+       "type": "sfx_words",
+       "words": [
+        "BEEP",
+        "BEEP",
+        "BYE"
+       ]
+      },
+      "on": "Uber",
+      "bg": "toon_gas"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "Would you eat road sushi for five dollars?",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_gas",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "FIVE DOLLAR",
+      "hi": "MISTAKE",
+      "cam": "orbit",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "plead",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_gas",
+      "hi_tone": "red"
+     }
+    ]
+   }
+  }
+ ],
+ "written_by": "gemini/gemini-3.5-flash",
+ "prueba": true,
+ "idea": {
+  "key": "mayday-atlas-humor/foco-us_satire.json#5",
+  "title": "What if you ate gas station sushi?"
+ }
+}
