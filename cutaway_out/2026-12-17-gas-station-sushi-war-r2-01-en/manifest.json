@@ -1,0 +1,61 @@
+{
+  "episode_id": "2026-12-17-gas-station-sushi-war-r2-01-en",
+  "title": "POV: You Ate Gas Station Sushi",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 1.0,
+  "duration_s": 14.1,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 3.83
+    },
+    {
+      "id": "s2",
+      "start_s": 3.83,
+      "seconds": 4.3
+    },
+    {
+      "id": "s3",
+      "start_s": 8.13,
+      "seconds": 3.37
+    },
+    {
+      "id": "s4",
+      "start_s": 11.5,
+      "seconds": 2.6
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 2.5,
+  "qa": {
+    "passed": false,
+    "problems": [
+      "duración 14.1s fuera de 15–180 s"
+    ],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 77.0,
+      "local_moving_pct": 77.0,
+      "dead_pct": 23.0,
+      "longest_dead_s": 0.03,
+      "moving_area_pct": 17.9,
+      "composition_change_s": 1.08,
+      "hard_cuts": 3
+    },
+    "duration_s": 14.1,
+    "lufs": -14.2,
+    "size_mb": 5.2
+  },
+  "audio_sync": {
+    "cuts": 3,
+    "on_beat_pct": 66.7,
+    "median_offset_ms": 64
+  }
+}

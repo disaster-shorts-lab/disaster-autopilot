@@ -1,0 +1,11 @@
+{"ts": "2026-12-17T15:30:30", "event": "episode_valid", "episode": "2026-12-17-gas-station-sushi-war-r2-01-en", "scenes": 4, "words": 42}
+{"ts": "2026-12-17T15:30:30", "event": "voice_models_available", "models": ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]}
+{"ts": "2026-12-17T15:30:38", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-17T15:30:38", "event": "voice_pauses", "before_s": 13.32, "after_s": 13.21, "removed_s": 0.11, "longest_gap_s": 0.1}
+{"ts": "2026-12-17T15:30:38", "event": "voice_paced", "raw_s": 13.32, "tight_s": 13.21, "tempo": 1.0, "wps": 3.18}
+{"ts": "2026-12-17T15:30:42", "event": "subtitles_forced", "match": 1.0, "words": 42}
+{"ts": "2026-12-17T15:30:42", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-17T15:30:42", "event": "timeline", "method": "forced", "duration_s": 14.1, "cuts": [3.83, 8.13, 11.5]}
+{"ts": "2026-12-17T15:30:42", "event": "sfx_done", "cam_sfx": false}
+{"ts": "2026-12-17T15:33:25", "event": "render_done", "seconds": 162.5}
+{"ts": "2026-12-17T15:33:41", "event": "qa", "passed": false, "problems": ["duración 14.1s fuera de 15–180 s"], "warnings": [], "motion": {"any_moving_pct": 77.0, "local_moving_pct": 77.0, "dead_pct": 23.0, "longest_dead_s": 0.03, "moving_area_pct": 17.9, "composition_change_s": 1.08, "hard_cuts": 3}, "duration_s": 14.1, "lufs": -14.2, "size_mb": 5.2}
