@@ -1237,6 +1237,13 @@
           "youtube": "The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later."
         }
       }
+    },
+    {
+      "id": "2026-12-17-gas-station-sushi-war-01-en",
+      "lane": "test",
+      "prueba": true,
+      "status": "not_published",
+      "note": "Prueba no publicada: QA NO superado: duración 13.6s fuera de 15–180 s"
     }
   ],
   "series_pending": []
