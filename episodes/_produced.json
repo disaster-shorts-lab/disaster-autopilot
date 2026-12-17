@@ -1244,6 +1244,13 @@
       "prueba": true,
       "status": "not_published",
       "note": "Prueba no publicada: QA NO superado: duración 13.6s fuera de 15–180 s"
+    },
+    {
+      "id": "2026-12-17-gas-station-sushi-war-r2-01-en",
+      "lane": "test",
+      "prueba": true,
+      "status": "not_published",
+      "note": "Prueba no publicada: QA NO superado: duración 14.1s fuera de 15–180 s"
     }
   ],
   "series_pending": []
