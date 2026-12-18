@@ -61,11 +61,13 @@
             },
             "time_of_day": "night",
             "bg": "toon_beerbar",
-            "hi_tone": "red"
+            "hi_tone": "red",
+            "cam": "track"
           },
           {
             "head": "ONE MORE",
             "hi": "BEER",
+            "cam": "orbit",
             "graphic": {
               "type": "mascot",
               "who": "earl",
@@ -137,6 +139,7 @@
           {
             "head": "THE CANS",
             "hi": "STAND UP",
+            "cam": "crane",
             "graphic": {
               "type": "mascot",
               "who": "earl",
@@ -151,6 +154,7 @@
           {
             "head": "YOU'RE",
             "hi": "CAPTAIN",
+            "cam": "orbit",
             "graphic": {
               "type": "mascot",
               "who": "earl",
@@ -179,6 +183,7 @@
           {
             "head": "EGO WANTS",
             "hi": "A CROWN",
+            "cam": "crane",
             "graphic": {
               "type": "mascot",
               "who": "earl",
@@ -210,6 +215,7 @@
           {
             "head": "EGO WINS.",
             "hi": "INVADE OHIO",
+            "cam": "dutch",
             "graphic": {
               "type": "mascot",
               "who": "earl",
@@ -247,6 +253,7 @@
           {
             "head": "YOU WAKE UP",
             "hi": "COOLER EMPEROR",
+            "cam": "orbit",
             "graphic": {
               "type": "mascot",
               "who": "earl",
