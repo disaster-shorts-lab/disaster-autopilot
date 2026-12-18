@@ -1421,8 +1421,24 @@
       "id": "2026-12-19-zaza-date-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "queued",
-      "note": "Producción automática 00:00 (Earl, zaza en primera cita)"
+      "status": "scheduled",
+      "note": "Producción automática 00:00. QA superado (17.0 s, -14.4 LUFS); redes: instagram ok, tiktok ok, youtube ok (buffer/auto)",
+      "scheduled_at": "2026-12-19T00:00+0100",
+      "render_run": 50388182068,
+      "render": {
+        "qa": "passed",
+        "duration_s": 17.0
+      },
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok",
+          "youtube"
+        ],
+        "youtube_via": "auto",
+        "publish_run": 50391315378
+      }
     }
   ],
   "series_pending": []
