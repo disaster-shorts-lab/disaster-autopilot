@@ -1,0 +1,371 @@
+{
+ "episode_id": "2026-12-18-jet-engine-slurpee-01-en",
+ "title": "What If You Bought a Slurpee?",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "pursuit",
+ "format": "humor",
+ "lane": "test",
+ "test_slot": "2026-12-18T14:00:00+01:00",
+ "upgrades": [
+  "impact_particles"
+ ],
+ "captions_style": "karaoke",
+ "loop": false,
+ "experiment": "POV Paranoia test: long format, beat_pause reveal, US satire topic, and first-person POV.",
+ "exp": {
+  "opening": "bold_claim",
+  "format": "pov_paranoia",
+  "ending": "twist",
+  "fact": "none",
+  "length": "long",
+  "pov": "first",
+  "joke": "escalation",
+  "pace": "beat_pause",
+  "music": "pursuit",
+  "topic": "us_satire",
+  "title": "what_if",
+  "cast": "crowd",
+  "upgrade": "impact_particles",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke"
+ },
+ "variety_exception": "Luis 15-12-2026: 'POV paranoia experiments for testing beat_pause and US satire long format'",
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "I am legally a car now. My mission is simple: buy one blue frozen drink. Act normal. Target acquired.",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_gas",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "I AM LEGALLY",
+      "hi": "A CAR",
+      "cam": "track",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "scared",
+       "x": 0.5
+      },
+      "bg": "toon_gas"
+     },
+     {
+      "head": "MISSION:",
+      "hi": "BLUE DRINK",
+      "cam": "whip",
+      "on": "mission",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_gas"
+     },
+     {
+      "head": "ACT",
+      "hi": "NORMAL",
+      "cam": "orbit",
+      "on": "normal",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "scared",
+       "x": 0.5
+      },
+      "bg": "toon_gas"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "The trucker by the jerky just blinked twice. That is a signal. The security guard is scanning bread. He is deep-cover.",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_gas",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "TRUCKER",
+      "hi": "BLINKED",
+      "cam": "track",
+      "extras": [
+       "tourist"
+      ],
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "recoil",
+       "mood": "shock",
+       "x": 0.3
+      },
+      "bg": "toon_gas"
+     },
+     {
+      "head": "IT IS A",
+      "hi": "SIGNAL",
+      "cam": "dutch",
+      "on": "signal",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "scared",
+       "x": 0.3
+      },
+      "bg": "toon_gas"
+     },
+     {
+      "head": "DEEP",
+      "hi": "COVER",
+      "cam": "whip",
+      "on": "deep-cover",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "shock",
+       "x": 0.3
+      },
+      "bg": "toon_gas"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "Blue cap or green cap? If I choose wrong, the National Guard arrives. My palms are sweatier than a Florida swamp.",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_grocery",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "CHOOSE",
+      "hi": "CAPS",
+      "cam": "dutch",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "scared",
+       "x": 0.5
+      },
+      "bg": "toon_grocery"
+     },
+     {
+      "head": "THE GUARD",
+      "hi": "IS COMING",
+      "cam": "track",
+      "on": "National",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "scared",
+       "x": 0.5
+      },
+      "bg": "toon_grocery"
+     },
+     {
+      "head": "FLORIDA",
+      "hi": "SWAMP",
+      "cam": "orbit",
+      "on": "swamp",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "recoil",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_grocery"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "I rehearse the script: Just this, please. I reach the Final Boss. The cashier. He stares into my soul.",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_checkout",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "REHEARSE",
+      "hi": "THE SCRIPT",
+      "cam": "track",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "scared",
+       "x": 0.5
+      },
+      "bg": "toon_checkout"
+     },
+     {
+      "head": "FINAL",
+      "hi": "BOSS",
+      "cam": "orbit",
+      "on": "Boss",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_checkout"
+     },
+     {
+      "head": "MY",
+      "hi": "SOUL",
+      "cam": "whip",
+      "on": "soul",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "recoil",
+       "mood": "scared",
+       "x": 0.5
+      },
+      "bg": "toon_checkout"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "He says: How are you? I reply: Your fly is open. I panic and offer him my actual car keys.",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_checkout_alarm",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "HE",
+      "hi": "TALKED",
+      "cam": "dutch",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shock",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_checkout_alarm"
+     },
+     {
+      "head": "CRITICAL",
+      "hi": "FAILURE",
+      "cam": "track",
+      "on": "fly",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "facepalm",
+       "mood": "scared",
+       "x": 0.5
+      },
+      "bg": "toon_checkout_alarm"
+     },
+     {
+      "head": "OFFER",
+      "hi": "CAR KEYS",
+      "cam": "whip",
+      "on": "keys",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "scared",
+       "x": 0.5
+      },
+      "bg": "toon_checkout_alarm"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "I headbutt the automatic door. It was a mirror. I am actually in a car wash lobby.",
+   "framing": true,
+   "reveal": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_carwash",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "I HEADBUTT",
+      "hi": "THE DOOR",
+      "cam": "orbit",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "recoil",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_carwash"
+     },
+     {
+      "head": "IT WAS",
+      "hi": "A MIRROR",
+      "cam": "track",
+      "on": "mirror",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shock",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_carwash"
+     },
+     {
+      "head": "CAR WASH",
+      "hi": "LOBBY",
+      "cam": "whip",
+      "on": "car",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "scared",
+       "x": 0.5
+      },
+      "bg": "toon_carwash"
+     }
+    ]
+   }
+  }
+ ],
+ "written_by": "gemini/gemini-3.5-flash",
+ "prueba": true,
+ "idea": {
+  "key": "mayday-atlas-humor/foco-us_satire.json#6",
+  "title": "What if you were a Boston Celtics fan?"
+ }
+}
