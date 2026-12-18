@@ -1366,8 +1366,8 @@
       "id": "2026-12-18-beer-army-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "queued",
-      "note": "Producción automática 19:00 (fact none: fuente no comprobable)"
+      "status": "not_published",
+      "note": "No publicado: QA NO superado en el reintento (cambio de composición cada s = 5.76, objetivo <= 4.95); el primer render falló por bug de grillos (arreglado)"
     }
   ],
   "series_pending": []
