@@ -91,6 +91,10 @@ Cambios grandes de aspecto (rediseñar personajes, estilo nuevo, personajes nuev
   300.000 likes «vas a la tienda a por agua»): opciones `test_only` del banco (formato `pov_paranoia`, `camera: closeup` con `cam: face`,
   `frame: rec`, `hud: game` con gráficos mission/scan/boss, `captions: word`). Las pruebas usan `experiments.plan(..., lane="test")` y su
   foco `humor.test_focus_exp` (solo el tema): exploran formatos (también `spiral`); los vídeos de YouTube siguen con `focus_exp`.
+- **Familia y mascotas** (Luis, 18-12-2026: «su padre, su madre, hermano y hermana, novia, un perrete y un gato … cuando sea necesario»):
+  gráfico mascota `who: dad|mom|brother|sister|girlfriend|dog|cat` (hueco del secundario: uno por beat, solo 3D `toon_`), `speaker: <el mismo>`
+  con su voz (`channel.json → humor.family`); las mascotas no hablan. Solo cuando la historia lo pida. Bloqueado hasta que Luis apruebe el
+  aspecto (`humor.family_approved`). Construidos en `Toon3D.tsx` (`FAMILY`, `PETS`); control `validate._family_rules`.
 - Escenarios 3D de dibujos (`toon_*`, `Toon3D.tsx`) y Earl 3D de dibujos (`buildEarl3D`) al 33 % del alto; acabado «clay»; objetos hechos de
   piezas a escala real.
 - Cámara dinámica por beat (`cam`): whip, orbit, spin, track, crane, dutch, vertigo; `crash`/`push` solo con `insert` (nunca a Earl).

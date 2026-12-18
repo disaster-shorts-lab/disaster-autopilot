@@ -89,6 +89,41 @@
     "caricatures_approved": true,
     "test_focus_exp": {
       "topic": "us_satire"
+    },
+    "family_approved": false,
+    "family": {
+      "note": "Familia de Earl (Luis, 18-12-2026: «su padre, su madre, hermano y hermana, novia, un perrete y un gato … cuando sea necesario»). Aspecto y voces pendientes de que Luis los apruebe (family_approved). Las mascotas no hablan.",
+      "dad": {
+        "name": "Earl Sr.",
+        "voice": "Algenib",
+        "style": "Gruff old-school American dad, gravelly and deadpan, short sentences, unimpressed by everything."
+      },
+      "mom": {
+        "name": "Linda",
+        "voice": "Sulafat",
+        "style": "Warm, chatty American mom, sweet but passive-aggressive, always worried, fast and bright."
+      },
+      "brother": {
+        "name": "Danny",
+        "voice": "Fenrir",
+        "style": "Hyped younger brother, slacker energy, excitable and loud, talks like a streamer."
+      },
+      "sister": {
+        "name": "Kayla",
+        "voice": "Leda",
+        "style": "Sarcastic teenage sister, dry and quick, unimpressed eye-roll delivery."
+      },
+      "girlfriend": {
+        "name": "Brittany",
+        "voice": "Aoede",
+        "style": "Confident girlfriend, playful and sharp, teasing Earl with a smile, quick American delivery."
+      },
+      "dog": {
+        "name": "Biscuit"
+      },
+      "cat": {
+        "name": "Mr. Whiskers"
+      }
     }
   }
 }
