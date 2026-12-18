@@ -958,6 +958,26 @@ def _toon_base(bg: str) -> str:
     return "_".join(parts[:2])
 
 
+def _path_rules(ep: dict, errs: list[str]) -> None:
+    """`path` del gráfico mascota (andar de verdad por el escenario, 18-12-2026): 2–6 puntos [x de pantalla 0–1, profundidad −8…1,5 m],
+    solo en 3D. Con pose walk/run sin path el personaje ya anda solo hacia el centro."""
+    for s in ep.get("scenes") or []:
+        for b in ((s.get("visual") or {}).get("beats") or []):
+            gs = b.get("graphic")
+            for g in gs if isinstance(gs, list) else [gs] if gs else []:
+                if not isinstance(g, dict) or "path" not in g:
+                    continue
+                pth, bg = g["path"], str(b.get("bg") or (s.get("visual") or {}).get("bg") or "")
+                ok = isinstance(pth, list) and 2 <= len(pth) <= 6 and all(
+                    isinstance(q, list) and len(q) == 2 and 0 <= q[0] <= 1 and -8 <= q[1] <= 1.5 for q in pth)
+                if not ok:
+                    errs.append(f"escena {s.get('id')}: path = 2–6 puntos [x 0–1, profundidad −8…1,5 m]")
+                elif not bg.startswith("toon_"):
+                    errs.append(f"escena {s.get('id')}: path solo en escenarios 3D (toon_)")
+                elif g.get("move"):
+                    errs.append(f"escena {s.get('id')}: path o move, no los dos")
+
+
 def _atmos_rules(ep: dict, errs: list[str]) -> None:
     """Campos `weather` (rain|snow|storm|wind, solo exteriores 3D) y `time_of_day` (sunset|night, 3D) del beat."""
     indoor = None
@@ -1161,6 +1181,7 @@ def validate(ep: dict) -> list[str]:
     _outfit_rules(ep, errs)
     _drop_rules(ep, errs)
     _atmos_rules(ep, errs)
+    _path_rules(ep, errs)
     _humor_rules(ep, errs)
     errs.extend(_exp.check(ep))
     ups = ep.get("upgrades", [])

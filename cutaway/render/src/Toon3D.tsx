@@ -312,6 +312,33 @@ const PCAM = new THREE.PerspectiveCamera();
 const toScreen = (v: THREE.Vector3) => { const p = v.clone().project(PCAM); return { x: (p.x + 1) / 2 * W, y: (1 - p.y) / 2 * H }; };
 /** Dónde y de qué tamaño se dibuja una persona 2D en el escenario 3D: `fx` = posición horizontal pedida (0–1 del ancho, en el plano de partida).
  *  Devuelve pies en pantalla (x, y) y alto en píxeles de 1,8 m, limitado a 1/4 de la pantalla. */
+/** Andar de verdad por el escenario (Luis, 18-12-2026: «que el personaje se mueva de verdad por la tienda, no en su sitio con la
+ *  cámara moviéndose»). Con pose walk/run (o con `path` en el gráfico) el personaje recorre el sitio a su velocidad real (andar 1,3 m/s,
+ *  correr 3,4 m/s), mirando hacia donde va, con los pasos al ritmo de lo que avanza (sin patinar), y la cámara le sigue (el 80 %: se nota
+ *  que él se mueve y que el sitio pasa). `path`: [[x de pantalla 0–1, profundidad en m (0 = su sitio, negativo = hacia el fondo)], …].
+ *  Sin path, camina hacia el centro del plano. Al llegar se para (pose stand). Nunca sale de la sala ni pisa la calzada. */
+export type Travel = { X: number; Z: number; X0: number; Z0: number; heading: number; dist: number; arrived: boolean };
+const WALK_MS = 1.3, RUN_MS = 3.4;
+export function travelWorld(name: string, p: Person3D, frac: number | undefined, shot: number, room?: RoomDef): Travel | null {
+  const run = p.pose === "run", walk = p.pose === "walk";
+  if (p.fixed || (!p.path && !run && !walk)) return null;   // `move` (deslizamiento antiguo en pantalla) manda: no se suma
+  const d = camDef(name), base = personWorld(name, p.fx, frac, 0, shot);
+  const lim = (X: number, Z: number): [number, number] => {
+    if (room) return [Math.min(room.hx - 0.7, Math.max(-room.hx + 0.7, X)), Math.min(room.z1 - 1.4, Math.max(room.z0 + 0.8, Z))];
+    const w = d.walk ?? [-30, 30]; return [Math.min(w[1], Math.max(w[0], X)), Math.max(-40, Math.min(base.Z + 1.5, Z))];
+  };
+  const speed = run ? RUN_MS : WALK_MS;
+  let pts: [number, number][];
+  if (p.path && p.path.length >= 2) pts = p.path.map(([fx, dz]) => lim(personWorld(name, fx, frac, 0, shot).X, base.Z + (dz ?? 0)));
+  else { const dir = p.fx <= 0.5 ? 1 : -1; pts = [lim(base.X, base.Z), lim(base.X + dir * speed * (p.dur ?? 2), base.Z)]; }
+  const seg = pts.slice(1).map((q, i) => Math.hypot(q[0] - pts[i][0], q[1] - pts[i][1])), L = seg.reduce((a, b) => a + b, 0);
+  const tRamp = 0.25, sAt = (tt: number) => (tt < tRamp ? (speed * tt * tt) / (2 * tRamp) : speed * (tt - tRamp / 2));   // arranca en 0,25 s
+  const s = Math.min(L, sAt(Math.max(0, p.bt)));
+  let acc = 0, i = 0; while (i < seg.length - 1 && acc + seg[i] < s) { acc += seg[i]; i++; }
+  const a = pts[i], b = pts[i + 1] ?? pts[i], u = seg[i] ? Math.min(1, (s - acc) / seg[i]) : 1;
+  const dx = b[0] - a[0], dz = b[1] - a[1], heading = Math.max(-2.4, Math.min(2.4, Math.atan2(dx, dz || 1e-6)));
+  return { X: a[0] + dx * u, Z: a[1] + dz * u, X0: pts[0][0], Z0: pts[0][1], heading: L > 0.05 ? heading : 0, dist: s, arrived: s >= L - 1e-3 };
+}
 export function personWorld(name: string, fx: number, frac?: number, t = 0, shot = 0) {
   const d = camDef(name), f = frac ? fitPerson(name, frac) : { Z: d.stand, dy: 0 };
   poseCamera(PCAM, d, 0, f.dy);
@@ -2588,7 +2615,8 @@ export const TOON_SETS = Object.keys(SETS);
 // escenarios: así le da la misma luz, el mismo contorno y proyecta sombra de verdad. Mide 1,8 m. Cara en una textura que se redibuja
 // (ojos, cejas y boca que habla con la voz).
 export type Outfit = { kind?: "jersey"; c1?: string; c2?: string; num?: string; scarf?: boolean };
-export type Person3D = { fx: number; pose: string; mood: string; prop?: string; bt: number; size?: number; face?: number; outfit?: Outfit };
+export type Person3D = { fx: number; pose: string; mood: string; prop?: string; bt: number; size?: number; face?: number; outfit?: Outfit;
+  path?: [number, number][]; dur?: number; heading?: number; dist?: number; fixed?: boolean };
 const RIG: Record<string, [number, number, number, number, number, number]> = {   // brazo izq (hombro, codo), brazo der, inclinación cabeza, agacharse
   recoil: [71, 48, 85, 40, -17, 0], plead: [33, 86, 33, 86, 12, 0], look: [8, 10, 31, 75, -16, 0],
   stand: [8, 10, 8, 10, 0, 0], talk: [20, 60, -10, 5, 0, 0], point: [10, 15, 160, 10, -6, 0], think: [25, 120, 10, 20, -10, 0], shrug: [60, 110, 60, 110, 8, 0],
@@ -2790,11 +2818,11 @@ function buildEarl3D(k: Kit) {
   const pose = (p: Person3D, t: number, open: number, X: number, Z: number) => {
     const run = p.pose === "run", walk = p.pose === "walk";
     root.position.set(X, 0, Z);
-    body.rotation.y = run || walk ? Math.PI / 2.4 : 0.15 * Math.sin(t * 0.7);   // de lado al andar (hacia la derecha); de frente, girando un poco
+    body.rotation.y = run || walk ? (p.heading ?? Math.PI / 2.4) : 0.15 * Math.sin(t * 0.7);   // de lado al andar (hacia la derecha); de frente, girando un poco
     const r = RIG[p.pose] ?? RIG.stand;
     const kk = gesture(p.bt, t);
     if (run || walk) {
-      const cyc = run ? t * 11 + 0.9 : t * 8.5, a = run ? 0.8 : 0.45, s1 = Math.sin(cyc);
+      const cyc = p.dist !== undefined ? p.dist * (run ? 3.5 : 5.0) + 0.9 : run ? t * 11 + 0.9 : t * 8.5, a = run ? 0.8 : 0.45, s1 = Math.sin(cyc);
       L.hip.rotation.x = a * s1; R.hip.rotation.x = -a * s1; L.knee.rotation.x = -Math.max(0, -s1) * (run ? 1.2 : 0.5) * -1 * -1; R.knee.rotation.x = -Math.max(0, s1) * (run ? 1.2 : 0.5) * -1 * -1;
       L.knee.rotation.x = Math.max(0, -s1) * (run ? 1.3 : 0.6); R.knee.rotation.x = Math.max(0, s1) * (run ? 1.3 : 0.6);
       LA.sh.rotation.set(-a * s1, 0, 0); RA.sh.rotation.set(a * s1, 0, 0);
@@ -2932,11 +2960,11 @@ function buildRocco3D(k: Kit, v: RaccoonVar = {}) {
   const pose = (p: Person3D, t: number, open: number, X: number, Z: number) => {
     const run = p.pose === "run", walk = p.pose === "walk";
     root.position.set(X, 0, Z);
-    body.rotation.y = run || walk ? Math.PI / 2.4 : 0.15 * Math.sin(t * 0.7);
+    body.rotation.y = run || walk ? (p.heading ?? Math.PI / 2.4) : 0.15 * Math.sin(t * 0.7);
     const r = RIG[p.pose] ?? RIG.stand;
     const kk = gesture(p.bt, t);
     if (run || walk) {
-      const cyc = run ? t * 11 + 0.9 : t * 8.5, a = run ? 0.8 : 0.45, s1 = Math.sin(cyc);
+      const cyc = p.dist !== undefined ? p.dist * (run ? 3.5 : 5.0) + 0.9 : run ? t * 11 + 0.9 : t * 8.5, a = run ? 0.8 : 0.45, s1 = Math.sin(cyc);
       L.hip.rotation.x = a * s1; R.hip.rotation.x = -a * s1;
       L.knee.rotation.x = Math.max(0, -s1) * (run ? 1.3 : 0.6); R.knee.rotation.x = Math.max(0, s1) * (run ? 1.3 : 0.6);   // rodillas siempre hacia delante
       LA.sh.rotation.set(-a * s1, 0, 0); RA.sh.rotation.set(a * s1, 0, 0);
@@ -3043,11 +3071,11 @@ function buildGary3D(k: Kit) {
   const pose = (p: Person3D, t: number, open: number, X: number, Z: number) => {
     const run = p.pose === "run", walk = p.pose === "walk";
     root.position.set(X, 0, Z);
-    body.rotation.y = run || walk ? -Math.PI / 2.4 : -0.12 - 0.1 * Math.sin(t * 0.6);   // mira un poco hacia Earl (que está a su izquierda)
+    body.rotation.y = run || walk ? (p.heading ?? -Math.PI / 2.4) : -0.12 - 0.1 * Math.sin(t * 0.6);   // mira un poco hacia Earl (que está a su izquierda)
     const r = RIG[p.pose] ?? RIG.stand;
     const kk = gesture(p.bt, t);
     if (run || walk) {
-      const cyc = run ? t * 11 + 0.9 : t * 8.5, a = run ? 0.8 : 0.45, s1 = Math.sin(cyc);
+      const cyc = p.dist !== undefined ? p.dist * (run ? 3.5 : 5.0) + 0.9 : run ? t * 11 + 0.9 : t * 8.5, a = run ? 0.8 : 0.45, s1 = Math.sin(cyc);
       L.hip.rotation.x = a * s1; R.hip.rotation.x = -a * s1;
       L.knee.rotation.x = Math.max(0, -s1) * (run ? 1.3 : 0.6); R.knee.rotation.x = Math.max(0, s1) * (run ? 1.3 : 0.6);
       LA.sh.rotation.set(-a * s1, 0, 0); RA.sh.rotation.set(a * s1, 0, 0); LA.el.rotation.x = RA.el.rotation.x = -(run ? 1.4 : 0.3);
@@ -3173,10 +3201,10 @@ function buildFamily3D(k: Kit, who: string) {
   const pose = (p: Person3D, t: number, open: number, X: number, Z: number) => {
     const run = p.pose === "run", walk = p.pose === "walk";
     root.position.set(X, 0, Z);
-    body.rotation.y = run || walk ? -Math.PI / 2.4 : -0.12 - 0.1 * Math.sin(t * 0.6 + who.length);   // mira un poco hacia Earl
+    body.rotation.y = run || walk ? (p.heading ?? -Math.PI / 2.4) : -0.12 - 0.1 * Math.sin(t * 0.6 + who.length);   // mira un poco hacia Earl
     const r = RIG[p.pose] ?? RIG.stand, kk = gesture(p.bt, t);
     if (run || walk) {
-      const cyc = run ? t * 11 + 0.9 : t * 8.5, a = run ? 0.8 : 0.45, s1 = Math.sin(cyc);
+      const cyc = p.dist !== undefined ? p.dist * (run ? 3.5 : 5.0) + 0.9 : run ? t * 11 + 0.9 : t * 8.5, a = run ? 0.8 : 0.45, s1 = Math.sin(cyc);
       L.hip.rotation.x = a * s1; R.hip.rotation.x = -a * s1;
       L.knee.rotation.x = Math.max(0, -s1) * (run ? 1.3 : 0.6); R.knee.rotation.x = Math.max(0, s1) * (run ? 1.3 : 0.6);
       LA.sh.rotation.set(-a * s1, 0, 0); RA.sh.rotation.set(a * s1, 0, 0);
@@ -3589,8 +3617,12 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
     let pivot: THREE.Vector3 | null = null;
     const pair = person && e2 && person2 ? pairWorld(b.name, person.fx, person2.fx, person.size ?? size, t, shot) : null;   // nunca uno encima del otro
     const exOn = ex.length > 0 && !person2;   // con caricaturas, Earl en el centro y ellas a los lados (como los alemanes de la referencia)
-    const w1 = pair ? pair[0] : person ? personWorld(b.name, exOn ? 0.5 : person.fx, person.size ?? size, t, shot) : null, w2 = pair ? pair[1] : null;
-    if (person && w1) { e3.pose(person, t, mouth, w1.X, w1.Z); pivot = new THREE.Vector3(w1.X, 1.0, w1.Z); }
+    let w1 = pair ? pair[0] : person ? personWorld(b.name, exOn ? 0.5 : person.fx, person.size ?? size, t, shot) : null; const w2 = pair ? pair[1] : null;
+    const roomT = INDOOR.has(toonBase(b.name)) ? ROOMS[toonBase(b.name)] ?? ROOMS.toon_living : undefined;
+    const trav = person && !pair && !exOn && !insert ? travelWorld(b.name, { ...person, dur: person.dur ?? bd }, person.size ?? size, shot, roomT) : null;
+    let hero = person;
+    if (person && trav) { w1 = { X: trav.X, Z: trav.Z }; hero = { ...person, heading: trav.heading, dist: trav.dist, pose: trav.arrived && !person.path ? person.pose : trav.arrived ? "stand" : person.pose === "run" ? "run" : "walk" }; }
+    if (hero && w1) { e3.pose(hero, t, mouth, w1.X, w1.Z); pivot = new THREE.Vector3(w1.X, 1.0, w1.Z); }
     ex.forEach((c, i) => {   // a ±0,95 m de Earl y un poco por detrás; se esconde si choca con algo del escenario
       c.root.visible = false; if (!exOn || !w1 || insert) return;
       const side = ex.length === 1 ? 1 : i ? 1 : -1, X = w1.X + side * 0.95, Z = w1.Z - 0.35;
@@ -3606,6 +3638,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
     // cámara: deriva lateral lenta y acercamiento; el punto de mira no se mueve (el suelo bajo Earl casi no se desliza)
     const c = b.cam; poseCamera(c, camDef(b.name), t, size ? fitPerson(b.name, size).dy : 0, shot);
     const room = INDOOR.has(toonBase(b.name)) ? ROOMS[toonBase(b.name)] ?? ROOMS.toon_living : undefined;
+    if (trav) { c.position.x += 0.8 * (trav.X - trav.X0); c.position.z += 0.8 * (trav.Z - trav.Z0); confine(c.position, room); c.updateMatrixWorld(); }   // la cámara le sigue
     if (insert && b.focus) {   // plano de detalle: la cámara se pone delante de la pantalla (cambia de composición de verdad)
       b.s.updateMatrixWorld(true); const p = b.focus.getWorldPosition(new THREE.Vector3()), n = new THREE.Vector3(0, 0, 1).applyQuaternion(b.focus.getWorldQuaternion(new THREE.Quaternion()));
       const w = new THREE.Box3().setFromObject(b.focus).getSize(new THREE.Vector3()).x;
