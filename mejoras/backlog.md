@@ -18,7 +18,7 @@ cambiar el estilo, personajes nuevos) NO: se proponen a Luis. Quien añade ideas
 | 4 | `cam_sfx` | Efecto de sonido en cada movimiento de cámara (whoosh en `whip`, golpe en `crash`, risas o público en el remate) (idea de Luis del 12-12, «a prueba») | Ritmo y dopamina; muchos virales lo usan | en prueba |
 | 5 | `hook_freeze` | Fotograma 0: congelado de 0,4 s con el titular gigante y un círculo rojo o una flecha sobre lo absurdo, luego arranca | TikTok: la gente se va a los 3–4 s; el primer segundo tiene que explicar el chiste sin sonido | en prueba |
 | 6 | `pop_words` | Palabras clave del remate que saltan en grande con un emoji o pegatina (aparte del karaoke) | Refuerza el chiste para quien lo ve sin sonido | en prueba |
-| 7 | `impact_particles` | Polvo, confeti, chispas o estrellitas al chocar, caer o explotar algo (con `physicsDrop` cuando haya caídas) | Escenas más ricas y físicas | pendiente |
+| 7 | `impact_particles` | Polvo y estrellitas al asustarse o recibir un golpe, confeti al celebrar y chispas al señalar: ráfagas 3D de 0,7 s pegadas al protagonista, nunca en la portada ni delante de la cara | Escenas más ricas y físicas | en prueba (2026-12-18) |
 | 8 | `rim_light` | Luz de contorno y un ligero bloom en el personaje para separarlo del fondo | Más calidad de imagen; el personaje se ve mejor en pantallas pequeñas | en prueba |
 | 9 | `secondary_char` | Personaje secundario con voz propia (vecino Gary / humano de Rocco) | Pedido por Luis; **espera a que Luis apruebe el diseño** | espera a Luis |
 
