@@ -1,0 +1,26 @@
+{
+  "episode_id": "2026-12-19-zaza-date-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b25a5191b94594abeb5f0bc",
+      "cover_s": 0.95
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b25a5191b94594abeb5f0c6",
+      "cover_s": 0.95
+    },
+    "youtube": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b25a51abbeddcdd504d96ab",
+      "cover_s": 0.95
+    }
+  },
+  "due_at": "2026-12-18T23:02:45.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1797629207/mayday/episodes/2026-12-19-zaza-date-01-en/75c6e3e8889ee1e8dac4.mp4"
+}
