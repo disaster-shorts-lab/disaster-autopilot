@@ -1422,7 +1422,7 @@
       "pillar": "comedy",
       "style": "infographic",
       "status": "scheduled",
-      "note": "Producción automática 00:00. QA superado (17.0 s, -14.4 LUFS); redes: instagram ok, tiktok ok, youtube ok (buffer/auto)",
+      "note": "Producción automática 00:00. QA superado (17.0 s, -14.4 LUFS); redes: instagram ok, tiktok ok, youtube ok (buffer)",
       "scheduled_at": "2026-12-19T00:00+0100",
       "render_run": 50388182068,
       "render": {
@@ -1436,7 +1436,7 @@
           "tiktok",
           "youtube"
         ],
-        "youtube_via": "auto",
+        "youtube_via": "buffer",
         "publish_run": 50391315378
       }
     }
