@@ -18,6 +18,9 @@ Luis vio «POV: You Got Cooked On Zaza» y dijo: «Me encanta, quiero que los v�
   Nunca se dice «marijuana», «weed», «cannabis» ni nada parecido: siempre «zaza» («absolutely cooked on zaza»). Para el alcohol: «hammered»,
   «wasted», «one beer too many», sin nombrar marcas reales de bebida en pantalla (parodia). Cada vídeo con su situación distinta (boda,
   barbacoa, Black Friday, viaje en avión, cita, oficina…) y sin repetir los nachos, Taco Bell ni Canadá del de la zaza.
+- **Uno de los de Earl de hoy (el primero que se produzca, 19:00) es idea de Luis (14:46): uno de cerveza que acaba con Earl al mando de un
+  EJÉRCITO DE CERVEZAS** (latas y botellas con cara, brazos y casco marchando en formación; usa `fans`/piezas en fila o construye la pieza
+  `beer_soldier` como el `nacho_cop`). La espiral sube de «una cerveza más» hasta que el ejército es suyo (o le da un golpe de estado).
 - Límites: nada de conducir borracho o colocado, nada de menores ni de dosis/cantidades; Earl/Rocco hacen el ridículo, nunca se hace daño a nadie.
   Sin marcas en pantalla (parodias), solo nombradas en la voz.
 
