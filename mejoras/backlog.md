@@ -79,3 +79,6 @@ Hecho el 14-12 (Luis: «quiero poder hacer las 50 situaciones; faltan conciertos
 `dance_floor`, `disco_ball`, `neon`, `velvet_rope`, `door`, `road_case`, `rack`, `sample_stand`, `coaster`, `castle`, `queue_rails`, `ring`,
 `race_car`, `canopy`, `smoker`, `net`, `ring_light`, `billboard_tower`, `gator`, `airboat`, `star_tile`, `tour_bus`, `contest_table`,
 `glass_table`, `squat_rack`. Las 60 ideas de `foco-us_satire.json` están listas. Pulido incluido en la propuesta del motor. Se iluminaron `streamer` y `clubhall`, se alejó el castillo de `themepark`, se llenó la pantalla de `techstore` y se bajó el rótulo de `hollywood`.
+
+- [en prueba 2026-12-18] `punch_sfx`: efecto de dibujos en la palabra del remate según el gesto (bocina, frenazo de disco, silbato que cae, campanita, muelle) y ba-dum-tss al final; uno cada 2 s como mucho. Punto 6 de la lista de Luis.
+- [hecho 2026-12-18] Un solo cambio por vídeo en `experiments.plan` y comparación «UN SOLO CAMBIO» en `report`. Punto 5 de la lista de Luis. Falta la retención segundo a segundo: necesita el token de YouTube con `yt-analytics.readonly` (pendiente de Luis).
