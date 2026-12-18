@@ -1394,6 +1394,13 @@
         "due_at": "2026-12-18T20:30:42.000Z",
         "publish_run": 50359507839
       }
+    },
+    {
+      "id": "2026-12-19-zaza-date-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "queued",
+      "note": "Producción automática 00:00 (Earl, zaza en primera cita)"
     }
   ],
   "series_pending": []

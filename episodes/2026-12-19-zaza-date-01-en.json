@@ -1,0 +1,335 @@
+{
+  "episode_id": "2026-12-19-zaza-date-01-en",
+  "title": "POV: You Got Cooked On Zaza On A First Date",
+  "style": "infographic",
+  "part": 1,
+  "parts": 1,
+  "pillar": "comedy",
+  "music": "stadium",
+  "format": "humor",
+  "upgrades": [
+    "pop_words"
+  ],
+  "captions_style": "karaoke",
+  "loop": false,
+  "experiment": "Espiral sin sentido corazón contra boca en una primera cita, sin dato real; único cambio: pop_words",
+  "exp": {
+    "opening": "absurd_question",
+    "format": "spiral",
+    "ending": "twist",
+    "fact": "none",
+    "length": "short",
+    "pov": "second",
+    "joke": "two_sides",
+    "pace": "fast",
+    "music": "stadium",
+    "topic": "us_satire",
+    "title": "pov",
+    "cast": "solo",
+    "upgrade": "pop_words",
+    "camera": "normal",
+    "frame": "none",
+    "hud": "none",
+    "captions": "karaoke",
+    "mix": "quiet",
+    "places": "many"
+  },
+  "variety_exception": "Luis 18-12-2026: vídeo de locura sobre ir «hasta arriba de zaza», sin nombrar nunca la planta",
+  "characters": [],
+  "claims": [],
+  "sources": [],
+  "scenes": [
+    {
+      "id": "s1",
+      "narration": "What if you got cooked on zaza on a first date?",
+      "framing": true,
+      "pace": "fast",
+      "visual": {
+        "kind": "info",
+        "bg": "toon_datebistro",
+        "transition": "cut",
+        "beats": [
+          {
+            "head": "WHAT IF YOU'RE",
+            "hi": "COOKED",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "shrug",
+              "mood": "bored",
+              "x": 0.5
+            },
+            "time_of_day": "night",
+            "hi_tone": "red",
+            "bg": "toon_datebistro"
+          },
+          {
+            "head": "ON",
+            "hi": "ZAZA",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "dance",
+              "mood": "love",
+              "x": 0.5
+            },
+            "cam": "orbit",
+            "on": "zaza",
+            "time_of_day": "night",
+            "bg": "toon_datebistro"
+          },
+          {
+            "head": "ON A",
+            "hi": "FIRST DATE",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "jump",
+              "mood": "happy",
+              "x": 0.5
+            },
+            "cam": "crane",
+            "on": "date",
+            "time_of_day": "night",
+            "bg": "toon_datebistro"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s2",
+      "narration": "Heart says play it cool. Mouth says the candle's a ghost.",
+      "framing": true,
+      "pace": "fast",
+      "visual": {
+        "kind": "info",
+        "bg": "toon_candleghost",
+        "transition": "cut",
+        "beats": [
+          {
+            "head": "HEART SAYS",
+            "hi": "PLAY IT COOL",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "cheer",
+              "mood": "smug",
+              "x": 0.4
+            },
+            "cam": "track",
+            "time_of_day": "night",
+            "hi_tone": "red",
+            "bg": "toon_candleghost"
+          },
+          {
+            "head": "MOUTH SAYS",
+            "hi": "CANDLE'S A GHOST",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "panic",
+              "mood": "scared",
+              "x": 0.6,
+              "prop": "coffee"
+            },
+            "cam": "whip",
+            "on": "Mouth",
+            "time_of_day": "night",
+            "bg": "toon_candleghost"
+          },
+          {
+            "head": "IT'S A",
+            "hi": "GHOST",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "fall",
+              "mood": "shock",
+              "x": 0.5
+            },
+            "cam": "dutch",
+            "on": "ghost",
+            "time_of_day": "night",
+            "bg": "toon_candleghost"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s3",
+      "narration": "Mouth wins. You propose to a fortune cookie. It says yes, crunchily.",
+      "framing": true,
+      "pace": "fast",
+      "visual": {
+        "kind": "info",
+        "bg": "toon_cookiealtar",
+        "transition": "cut",
+        "beats": [
+          {
+            "head": "MOUTH",
+            "hi": "WINS",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "cheer",
+              "mood": "evil",
+              "x": 0.35
+            },
+            "cam": "orbit",
+            "hi_tone": "red",
+            "bg": "toon_cookiealtar"
+          },
+          {
+            "head": "YOU PROPOSE TO",
+            "hi": "A COOKIE",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "run",
+              "mood": "love",
+              "x": 0.5,
+              "path": [
+                [
+                  0.2,
+                  -3
+                ],
+                [
+                  0.6,
+                  -8
+                ]
+              ]
+            },
+            "cam": "track",
+            "on": "propose",
+            "bg": "toon_cookiealtar"
+          },
+          {
+            "head": "IT SAYS YES",
+            "hi": "CRUNCHILY",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "dance",
+              "mood": "happy",
+              "x": 0.55
+            },
+            "cam": "crane",
+            "on": "crunchily",
+            "bg": "toon_cookiealtar"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s4",
+      "narration": "Heart says run. Mouth gives a speech. You wake up buffet mayor.",
+      "framing": true,
+      "pace": "fast",
+      "visual": {
+        "kind": "info",
+        "bg": "toon_buffetcity",
+        "transition": "cut",
+        "beats": [
+          {
+            "head": "HEART SAYS",
+            "hi": "RUN",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "run",
+              "mood": "scared",
+              "x": 0.5,
+              "path": [
+                [
+                  0.8,
+                  -2
+                ],
+                [
+                  0.2,
+                  -6
+                ]
+              ]
+            },
+            "cam": "whip",
+            "hi_tone": "red",
+            "bg": "toon_buffetcity"
+          },
+          {
+            "head": "MOUTH GIVES",
+            "hi": "A SPEECH",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "point",
+              "mood": "smug",
+              "x": 0.4,
+              "prop": "megaphone"
+            },
+            "cam": "orbit",
+            "on": "speech",
+            "bg": "toon_buffetcity"
+          },
+          {
+            "head": "YOU WAKE UP",
+            "hi": "BUFFET MAYOR",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "cheer",
+              "mood": "love",
+              "x": 0.6,
+              "prop": "trophy"
+            },
+            "cam": "crane",
+            "on": "mayor",
+            "bg": "toon_buffetcity"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s5",
+      "narration": "Fortune says: you're paying.",
+      "framing": true,
+      "pace": "fast",
+      "visual": {
+        "kind": "info",
+        "bg": "toon_billroom",
+        "transition": "cut",
+        "beats": [
+          {
+            "head": "THE FORTUNE",
+            "hi": "SAYS",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "look",
+              "mood": "confused",
+              "x": 0.5
+            },
+            "cam": "track",
+            "time_of_day": "sunset",
+            "hi_tone": "red",
+            "bg": "toon_billroom"
+          },
+          {
+            "head": "YOU'RE",
+            "hi": "PAYING",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "fall",
+              "mood": "cry",
+              "x": 0.5
+            },
+            "cam": "dutch",
+            "on": "paying",
+            "time_of_day": "sunset",
+            "drop": "money",
+            "bg": "toon_billroom"
+          }
+        ]
+      }
+    }
+  ]
+}
