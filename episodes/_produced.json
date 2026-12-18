@@ -1383,7 +1383,7 @@
       "id": "2026-12-18-beer-army-r2-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "publish_failed",
       "note": "Producción automática (GitHub) 21:30. QA superado (16.5 s, -14.2 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (direct)",
       "render_run": 50359507839,
       "render": {
@@ -1402,7 +1402,19 @@
         ],
         "youtube_via": "direct",
         "due_at": "2026-12-18T20:30:42.000Z",
-        "publish_run": 50359507839
+        "publish_run": 50359507839,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent",
+          "youtube": null
+        },
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhGnpYosvDR/",
+          "tiktok": "https://tiktok.com/@mayday.atlas/video/7720744509952314657"
+        },
+        "failed": {
+          "youtube": "GraphQL: Variable \"$input\" got invalid value \"G21K1uxfmvI\" at \"input.id\"; Invalid PostId format."
+        }
       }
     },
     {
