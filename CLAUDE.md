@@ -96,6 +96,7 @@ Cambios grandes de aspecto (rediseñar personajes, estilo nuevo, personajes nuev
   gráfico mascota `who: dad|mom|brother|sister|girlfriend|dog|cat` (hueco del secundario: uno por beat, solo 3D `toon_`), `speaker: <el mismo>`
   con su voz (`channel.json → humor.family`); las mascotas no hablan. Solo cuando la historia lo pida. Bloqueado hasta que Luis apruebe el
   aspecto (`humor.family_approved`). Construidos en `Toon3D.tsx` (`FAMILY`, `PETS`); control `validate._family_rules`.
+- **Equipación de parodia** (18-12-2026): en el gráfico mascota de Earl/Rocco, `"outfit": {"kind": "jersey", "c1": "#552583", "c2": "#fdb927", "num": "23", "scarf": true}` (colores del equipo y número; nunca escudo ni nombre oficial). Para fans de la NBA, NFL, NASCAR…
 - Escenarios 3D de dibujos (`toon_*`, `Toon3D.tsx`) y Earl 3D de dibujos (`buildEarl3D`) al 33 % del alto; acabado «clay»; objetos hechos de
   piezas a escala real.
 - Cámara dinámica por beat (`cam`): whip, orbit, spin, track, crane, dutch, vertigo; `crash`/`push` solo con `insert` (nunca a Earl).

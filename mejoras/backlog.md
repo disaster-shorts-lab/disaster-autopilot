@@ -26,7 +26,7 @@ En prueba significa disponible en el banco, aún sin resultados. El contorno de 
 
 ## Arreglos vistos por el análisis diario (van directos, sin nombre de upgrade)
 - [hecho 18-12: control de plano vacío] 14-12: interior de avión (`toon_*` de cabina, vídeo de los reposabrazos, 4–13 s): media pantalla es una pared gris lisa; encuadrar asientos y pasillo.
-- [pendiente] 14-12: el titular puede pisar carteles del escenario (BAGGAGE CLAIM bajo «ARMREST WAR»).
+- [hecho 18-12: titular protegido de los letreros (Codex, `cutFix`)] 14-12: el titular puede pisar carteles del escenario (BAGGAGE CLAIM bajo «ARMREST WAR»).
 - [hecho] 14-12: fotograma 0 sin Earl ni titular (latigazo en el primer beat).
 
 ## Sátira de la vida en EE. UU. — escenarios y piezas que faltan (Luis, 14-12-2026)
@@ -41,7 +41,7 @@ Piezas del motor (por orden; casi todos los escenarios nuevos las necesitan):
 | S1 | `crowd_live` | Público animado: gente de pie (no solo bloques en gradas) que salta, aplaude, levanta los brazos, hace la ola y abuchea según el beat; colores por bando | hecho 14-12 (piezas `fans`, `pro_stands`, `jumbotron`) |
 | S2 | `big_stands` | Gradas profesionales de 3 pisos llenas, palcos y asientos a pie de pista (escala de pabellón/estadio, no de instituto) | hecho 14-12 (piezas `fans`, `pro_stands`, `jumbotron`) |
 | S3 | `jumbotron` | Pantalla gigante con texto/imagen del propio vídeo (kiss cam, «MAKE SOME NOISE», repetición del ridículo de Earl) | hecho 14-12 (piezas `fans`, `pro_stands`, `jumbotron`) |
-| S4 | `parody_kit` | Camisetas, bufandas, banderas y escudos de PARODIA por equipo (colores reconocibles + dibujo propio: trébol cambiado, estrella deformada); Earl y extras pueden llevarlos | pendiente |
+| S4 | `parody_kit` | Equipación de PARODIA para Earl/Rocco: camiseta con los colores del equipo y un número, ribetes y bufanda (`outfit` del gráfico mascota). Sin escudos ni nombres | hecho (2026-12-18) |
 | S5 | `queue_crowd` (hecho con `fans` + `queue_rails`) | Colas largas de gente (tienda, barbacoa, entradas) que se pierden en el horizonte | pendiente |
 | S6 | `phones_up` (hecho: `anim: phones`) | Público con móviles en alto grabando (festival, concierto, famoso en la calle) | pendiente |
 | S7 | `stage_fx` (en parte: `truss_lights`, `dance_floor`, `disco_ball`, `neon`) | Luces de concierto, humo, confeti y pirotecnia de escenario | pendiente |
