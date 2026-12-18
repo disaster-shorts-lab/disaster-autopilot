@@ -1298,7 +1298,7 @@
       "id": "2026-12-18-zaza-cooked-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "published",
       "render_run": 50297076904,
       "render": {
         "qa": "passed",
@@ -1316,7 +1316,17 @@
         ],
         "youtube_via": "buffer",
         "due_at": "2026-12-18T19:15:00.000Z",
-        "publish_run": 50297076904
+        "publish_run": 50297076904,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent",
+          "youtube": "sent"
+        },
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhGe1hJuIEN/",
+          "tiktok": "https://tiktok.com/@mayday.atlas/video/7720724866709753127",
+          "youtube": "https://www.youtube.com/shorts/khW_q6iHGyI"
+        }
       },
       "note": "Producción automática (GitHub) 20:15. QA superado (16.07 s, -14.0 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)"
     },
