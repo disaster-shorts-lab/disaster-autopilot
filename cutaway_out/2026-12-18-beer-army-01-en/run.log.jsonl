@@ -1,8 +1,11 @@
-{"ts": "2026-12-18T16:33:03", "event": "episode_valid", "episode": "2026-12-18-beer-army-01-en", "scenes": 5, "words": 50}
-{"ts": "2026-12-18T16:33:03", "event": "voice_models_available", "models": ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]}
-{"ts": "2026-12-18T16:33:12", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
-{"ts": "2026-12-18T16:33:12", "event": "voice_pauses", "before_s": 22.64, "after_s": 16.63, "removed_s": 6.01, "longest_gap_s": 0.22}
-{"ts": "2026-12-18T16:33:12", "event": "voice_paced", "raw_s": 22.64, "tight_s": 16.63, "tempo": 1.031, "wps": 3.1}
-{"ts": "2026-12-18T16:33:20", "event": "subtitles_forced", "match": 1.0, "words": 50}
-{"ts": "2026-12-18T16:33:20", "event": "photos", "available": 0, "requested": 0}
-{"ts": "2026-12-18T16:33:20", "event": "timeline", "method": "forced", "duration_s": 17.0, "cuts": [2.57, 6.07, 8.77, 12.77]}
+{"ts": "2026-12-18T17:13:13", "event": "episode_valid", "episode": "2026-12-18-beer-army-01-en", "scenes": 5, "words": 50}
+{"ts": "2026-12-18T17:13:14", "event": "voice_models_available", "models": ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]}
+{"ts": "2026-12-18T17:13:21", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-18T17:13:21", "event": "voice_pauses", "before_s": 19.13, "after_s": 16.38, "removed_s": 2.75, "longest_gap_s": 0.18}
+{"ts": "2026-12-18T17:13:21", "event": "voice_paced", "raw_s": 19.13, "tight_s": 16.38, "tempo": 1.015, "wps": 3.05}
+{"ts": "2026-12-18T17:13:28", "event": "subtitles_forced", "match": 1.0, "words": 50}
+{"ts": "2026-12-18T17:13:28", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-18T17:13:28", "event": "timeline", "method": "forced", "duration_s": 17.3, "cuts": [2.1, 5.4, 7.97, 12.37]}
+{"ts": "2026-12-18T17:13:28", "event": "sfx_done", "cam_sfx": false, "punch_sfx": false}
+{"ts": "2026-12-18T17:22:11", "event": "render_done", "seconds": 522.4}
+{"ts": "2026-12-18T17:22:56", "event": "qa", "passed": false, "problems": ["movimiento: cambio de composición cada s = 5.76 (objetivo <= 4.95)"], "warnings": [], "motion": {"any_moving_pct": 91.7, "local_moving_pct": 91.7, "dead_pct": 8.3, "longest_dead_s": 0.4, "moving_area_pct": 21.1, "composition_change_s": 5.76, "hard_cuts": 3}, "duration_s": 17.3, "lufs": -14.2, "size_mb": 12.2}
