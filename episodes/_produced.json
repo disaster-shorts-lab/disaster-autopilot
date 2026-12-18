@@ -1345,6 +1345,13 @@
       "note": "Producción automática (GitHub) 16:00. QA superado (33.3 s, -14.6 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
       "lane": "test",
       "prueba": true
+    },
+    {
+      "id": "2026-12-18-beer-army-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "queued",
+      "note": "Producción automática 19:00 (fact none: fuente no comprobable)"
     }
   ],
   "series_pending": []

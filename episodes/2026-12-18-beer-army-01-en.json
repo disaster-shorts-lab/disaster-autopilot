@@ -1,0 +1,286 @@
+{
+  "episode_id": "2026-12-18-beer-army-01-en",
+  "title": "POV: You Had One More Beer",
+  "style": "infographic",
+  "part": 1,
+  "parts": 1,
+  "pillar": "comedy",
+  "music": "stadium",
+  "format": "humor",
+  "upgrades": [
+    "impact_particles"
+  ],
+  "captions_style": "karaoke",
+  "loop": false,
+  "experiment": "Espiral hígado/sed y ego/cartera hasta ejército de latas; cambio: impact_particles; sin dato real",
+  "exp": {
+    "opening": "absurd_question",
+    "format": "spiral",
+    "ending": "twist",
+    "fact": "none",
+    "length": "short",
+    "pov": "second",
+    "joke": "two_sides",
+    "pace": "fast",
+    "music": "stadium",
+    "topic": "us_satire",
+    "title": "pov",
+    "cast": "solo",
+    "upgrade": "impact_particles",
+    "camera": "normal",
+    "frame": "none",
+    "hud": "none",
+    "captions": "karaoke",
+    "mix": "loud",
+    "places": "few"
+  },
+  "variety_exception": "Luis 18-12-2026: vídeo de cerveza que acaba con Earl al mando de un ejército de cervezas; fact none (fuente no comprobable)",
+  "characters": [],
+  "claims": [],
+  "sources": [],
+  "scenes": [
+    {
+      "id": "s1",
+      "narration": "What if you had one more beer?",
+      "framing": true,
+      "pace": "fast",
+      "visual": {
+        "kind": "info",
+        "bg": "toon_beerbar",
+        "transition": "cut",
+        "beats": [
+          {
+            "head": "WHAT IF YOU HAD",
+            "hi": "ONE MORE",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "shrug",
+              "mood": "smug",
+              "x": 0.5
+            },
+            "time_of_day": "night",
+            "bg": "toon_beerbar",
+            "hi_tone": "red"
+          },
+          {
+            "head": "ONE MORE",
+            "hi": "BEER",
+            "cam": "orbit",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "cheer",
+              "mood": "happy",
+              "x": 0.5
+            },
+            "on": "beer",
+            "time_of_day": "night",
+            "bg": "toon_beerbar"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s2",
+      "narration": "Liver says go home. Thirst says one more. Thirst wins.",
+      "framing": true,
+      "pace": "fast",
+      "visual": {
+        "kind": "info",
+        "bg": "toon_beerbar",
+        "transition": "cut",
+        "beats": [
+          {
+            "head": "LIVER SAYS",
+            "hi": "GO HOME",
+            "cam": "track",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "point",
+              "mood": "scared",
+              "x": 0.5
+            },
+            "time_of_day": "night",
+            "bg": "toon_beerbar",
+            "hi_tone": "red"
+          },
+          {
+            "head": "THIRST SAYS",
+            "hi": "ONE MORE",
+            "cam": "whip",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "dance",
+              "mood": "evil",
+              "x": 0.5
+            },
+            "on": "Thirst",
+            "time_of_day": "night",
+            "drop": "cans",
+            "bg": "toon_beerbar"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s3",
+      "narration": "The cans stand up. They make you captain. You hiccup.",
+      "framing": true,
+      "pace": "fast",
+      "visual": {
+        "kind": "info",
+        "bg": "toon_beerbar",
+        "transition": "cut",
+        "beats": [
+          {
+            "head": "THE CANS",
+            "hi": "STAND UP",
+            "cam": "crane",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "jump",
+              "mood": "shock",
+              "x": 0.5
+            },
+            "time_of_day": "night",
+            "bg": "toon_beerbar",
+            "hi_tone": "red"
+          },
+          {
+            "head": "YOU'RE",
+            "hi": "CAPTAIN",
+            "cam": "orbit",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "cheer",
+              "mood": "smug",
+              "x": 0.5,
+              "prop": "megaphone"
+            },
+            "on": "captain",
+            "time_of_day": "night",
+            "bg": "toon_beerbar"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s4",
+      "narration": "Ego wants a crown. Wallet wants the tab. Ego wins. Invade Ohio.",
+      "framing": true,
+      "pace": "fast",
+      "visual": {
+        "kind": "info",
+        "bg": "toon_beerparade",
+        "transition": "cut",
+        "beats": [
+          {
+            "head": "EGO WANTS",
+            "hi": "A CROWN",
+            "cam": "crane",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "point",
+              "mood": "smug",
+              "x": 0.5,
+              "prop": "trophy"
+            },
+            "time_of_day": "sunset",
+            "bg": "toon_beerparade",
+            "hi_tone": "red"
+          },
+          {
+            "head": "WALLET WANTS",
+            "hi": "THE TAB",
+            "cam": "track",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "panic",
+              "mood": "cry",
+              "x": 0.5,
+              "prop": "cash"
+            },
+            "on": "Wallet",
+            "time_of_day": "sunset",
+            "bg": "toon_beerparade"
+          },
+          {
+            "head": "EGO WINS.",
+            "hi": "INVADE OHIO",
+            "cam": "dutch",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "run",
+              "mood": "evil",
+              "x": 0.5,
+              "path": [
+                [
+                  0.2,
+                  0.5
+                ],
+                [
+                  0.7,
+                  -3.5
+                ]
+              ]
+            },
+            "on": "Ohio",
+            "time_of_day": "sunset",
+            "bg": "toon_beerparade"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s5",
+      "narration": "You wake up cooler emperor. Ten thousand cans want health insurance.",
+      "framing": true,
+      "pace": "fast",
+      "visual": {
+        "kind": "info",
+        "bg": "toon_beerparade",
+        "transition": "cut",
+        "beats": [
+          {
+            "head": "YOU WAKE UP",
+            "hi": "COOLER EMPEROR",
+            "cam": "orbit",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "cheer",
+              "mood": "love",
+              "x": 0.5
+            },
+            "time_of_day": "sunset",
+            "bg": "toon_beerparade",
+            "hi_tone": "red"
+          },
+          {
+            "head": "10,000 CANS WANT",
+            "hi": "HEALTH INSURANCE",
+            "cam": "whip",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "fall",
+              "mood": "confused",
+              "x": 0.5
+            },
+            "on": "insurance",
+            "time_of_day": "sunset",
+            "bg": "toon_beerparade"
+          }
+        ]
+      }
+    }
+  ]
+}
