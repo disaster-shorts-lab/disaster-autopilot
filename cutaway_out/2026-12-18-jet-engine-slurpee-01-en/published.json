@@ -1,0 +1,20 @@
+{
+  "episode_id": "2026-12-18-jet-engine-slurpee-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b25229d60466eaf3e6ee9f8",
+      "cover_s": 2.05
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b25229e3eb12fc3b6eed786",
+      "cover_s": 2.05
+    }
+  },
+  "due_at": "2026-12-18T12:58:00.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1797595801/mayday/episodes/2026-12-18-jet-engine-slurpee-01-en/48b26b0dfa0f9a3ab7ce.mp4"
+}
