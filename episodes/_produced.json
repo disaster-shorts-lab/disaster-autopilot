@@ -1263,7 +1263,7 @@
       "id": "2026-12-18-jet-engine-slurpee-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "published",
       "render_run": 50289123499,
       "render": {
         "qa": "passed",
@@ -1280,7 +1280,15 @@
         ],
         "youtube_via": null,
         "due_at": "2026-12-18T12:58:00.000Z",
-        "publish_run": 50289123499
+        "publish_run": 50289123499,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent"
+        },
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhFzoXHBEJA/",
+          "tiktok": "https://tiktok.com/@mayday.atlas/video/7720627563290217767"
+        }
       },
       "note": "Producción automática (GitHub) 14:00. QA superado (36.03 s, -13.9 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
       "lane": "test",
