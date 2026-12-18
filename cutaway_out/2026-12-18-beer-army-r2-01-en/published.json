@@ -1,0 +1,28 @@
+{
+  "episode_id": "2026-12-18-beer-army-r2-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b257db681f4f96425e0b70a",
+      "cover_s": 1.05
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b257db6582f23ac1bfd5ddf",
+      "cover_s": 1.05
+    },
+    "youtube": {
+      "ok": true,
+      "via": "direct",
+      "post_id": "G21K1uxfmvI",
+      "url": "https://youtube.com/shorts/G21K1uxfmvI",
+      "privacy": "private",
+      "buffer_error": "Buffer did not return a created draft post ID: You have already scheduled the maximum number of posts YouTube allows in a day (1). Please consider scheduling this post for another day."
+    }
+  },
+  "due_at": "2026-12-18T20:30:42.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1797619123/mayday/episodes/2026-12-18-beer-army-r2-01-en/15d16875af05a48081a4.mp4"
+}
