@@ -55,6 +55,7 @@ Análisis TODOS los días y fijarse en todos los detalles: tarea «Análisis dia
   mejora en prueba. Añadir opciones nuevas (con `how`; `ready: false` si falta motor; `boost: true` si Luis quiere probarla pronto; `retired`).
 - Cada vídeo de humor lleva `"exp"` (pídelo con `python -m cutaway.engine.experiments plan`; el validador comprueba que se cumple). Con `exp` NO
   son obligatorios: dato real, pregunta final, `ending_first`, protagonista/promesa, 55–100 palabras. Se elige la idea que encaje con el plan.
+- Entrada `action_open` (18-12-2026, `boost`): fotograma 0 con el protagonista ya en plena acción y el objeto del chiste (pose de acción + prop o insert, sin `cam`, titular ≤ 4 palabras); el render pone el gesto entero, líneas de impacto y, en pruebas, el primer segundo a 30 imágenes.
 - Medir: `python -m cutaway.engine.experiments report`. Autopsia (`autopsy` en `_performance.json`) de lo que saque < 0,5; lo > 1,5 se repite.
 - **Formato fijado (Luis, 14-12-2026): sátira de la vida en EE. UU.** (`topic: us_satire`, fijado con `humor.focus_exp` en `channel.json`:
   todos los vídeos lo llevan hasta que Luis diga otra cosa; quitarlo de ahí para volver a explorar). Ideas primero de la nave
