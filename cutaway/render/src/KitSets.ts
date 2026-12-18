@@ -863,4 +863,13 @@ export const PROPS: Record<string, PropFn> = {
     [-0.14, 0.14].forEach((e) => { k.ball(0.09, 0xffffff, e, 0.4, 0.4, b); k.ball(0.045, 0x1d1d22, e, 0.4, 0.47, b); }); k.box(0.2, 0.035, 0.02, 0x8a2a3a, 0, 0.22, 0.42, 0.005, b);
     if (bride) { const v = new A.THREE.Mesh(new A.THREE.ConeGeometry(0.6, 1.3, 18, 1, true), new A.THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.5, side: A.THREE.DoubleSide, depthWrite: false })); v.position.set(0, 0.3, -0.05); b.add(v); k.ball(0.09, 0xff7ab4, 0.65, -0.3, 0.2, b); }
     const ph = x + z; k.ups.push((t: number) => { b.rotation.z = 0.06 * Math.sin(t * 1.6 + ph); }); void ry; },
+  // ---- «cooked on zaza at the airport» (Rocco, 18-12-2026): cacahuete piloto con cara, gorra y alas; saca pecho y saluda
+  peanut_pilot(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "mascot"); const s = o.s ?? 1, b = k.group(0, 0, 0, g); b.scale.setScalar(s);
+    const shell = 0xd8a868; const lo = k.ball(0.34, shell, 0, 0.6, 0, b); lo.scale.set(1, 1.15, 0.85); const hi = k.ball(0.28, shell, 0, 1.2, 0, b); hi.scale.set(1, 1.1, 0.85);
+    [[-0.12, 0.5], [0.15, 0.7], [-0.08, 0.95], [0.1, 1.35]].forEach(([dx, dy]) => k.ball(0.03, 0xb88848, dx, dy, 0.27, b));
+    [-0.1, 0.1].forEach((e) => { k.ball(0.075, 0xffffff, e, 1.25, 0.21, b); k.ball(0.035, 0x1d1d22, e + 0.01, 1.25, 0.27, b); }); k.box(0.14, 0.025, 0.02, 0x7a3a1a, 0, 1.1, 0.24, 0.005, b);
+    k.cyl(0.26, 0.3, 0.12, 0x1f3a7a, 0, 1.47, 0, b, 16); k.box(0.34, 0.03, 0.2, 0x1d1d22, 0, 1.42, 0.2, 0.005, b); k.ball(0.04, 0xffd23a, 0, 1.5, 0.27, b);
+    [-1, 1].forEach((sd) => { k.box(0.16, 0.05, 0.02, 0xffd23a, sd * 0.2, 0.85, 0.25, 0.004, b).rotation.z = sd * 0.4; k.cyl(0.04, 0.04, 0.3, 0x5a5a62, sd * 0.12, 0.15, 0, b, 8); k.box(0.14, 0.05, 0.2, 0x1d1d22, sd * 0.12, 0.02, 0.05, 0.01, b); });
+    const arms = [-1, 1].map((sd) => { const a = k.group(sd * 0.34, 0.8, 0, b); k.cyl(0.03, 0.03, 0.36, shell, 0, -0.18, 0, a, 8); k.ball(0.05, 0xffffff, 0, -0.38, 0, a); a.rotation.z = sd * 0.6; return a; });
+    const ph = x * 1.1 + z; k.ups.push((t: number) => { b.rotation.z = 0.05 * Math.sin(t * 2.6 + ph); arms.forEach((a, i) => (a.rotation.z = (i ? 1 : -1) * (0.6 + 0.35 * Math.sin(t * 4 + ph + i)))); }); },
 };
