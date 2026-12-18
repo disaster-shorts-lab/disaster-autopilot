@@ -1,0 +1,64 @@
+{
+  "episode_id": "2026-12-19-zaza-date-01-en",
+  "title": "POV: You Got Cooked On Zaza On A First Date",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.96,
+  "duration_s": 17.0,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 2.83
+    },
+    {
+      "id": "s2",
+      "start_s": 2.83,
+      "seconds": 3.7
+    },
+    {
+      "id": "s3",
+      "start_s": 6.53,
+      "seconds": 4.33
+    },
+    {
+      "id": "s4",
+      "start_s": 10.87,
+      "seconds": 4.13
+    },
+    {
+      "id": "s5",
+      "start_s": 15.0,
+      "seconds": 2.0
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 0.95,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 96.7,
+      "local_moving_pct": 96.5,
+      "dead_pct": 3.3,
+      "longest_dead_s": 0.17,
+      "moving_area_pct": 31.3,
+      "composition_change_s": 2.83,
+      "hard_cuts": 5
+    },
+    "duration_s": 17.0,
+    "lufs": -14.4,
+    "size_mb": 12.0
+  },
+  "audio_sync": {
+    "cuts": 4,
+    "on_beat_pct": 100.0,
+    "median_offset_ms": 43
+  }
+}

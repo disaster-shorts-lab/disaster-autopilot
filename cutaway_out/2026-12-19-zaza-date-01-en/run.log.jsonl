@@ -1,0 +1,11 @@
+{"ts": "2026-12-18T21:07:48", "event": "episode_valid", "episode": "2026-12-19-zaza-date-01-en", "scenes": 5, "words": 50}
+{"ts": "2026-12-18T21:07:48", "event": "voice_models_available", "models": ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]}
+{"ts": "2026-12-18T21:07:55", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-18T21:07:55", "event": "voice_pauses", "before_s": 17.71, "after_s": 16.7, "removed_s": 1.01, "longest_gap_s": 0.11}
+{"ts": "2026-12-18T21:07:55", "event": "voice_paced", "raw_s": 17.71, "tight_s": 16.7, "tempo": 1.035, "wps": 3.1}
+{"ts": "2026-12-18T21:08:00", "event": "subtitles_forced", "match": 0.96, "words": 50}
+{"ts": "2026-12-18T21:08:00", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-18T21:08:00", "event": "timeline", "method": "forced", "duration_s": 17.0, "cuts": [2.83, 6.53, 10.87, 15.0]}
+{"ts": "2026-12-18T21:08:00", "event": "sfx_done", "cam_sfx": false, "punch_sfx": false}
+{"ts": "2026-12-18T21:12:43", "event": "render_done", "seconds": 282.4}
+{"ts": "2026-12-18T21:13:10", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 96.7, "local_moving_pct": 96.5, "dead_pct": 3.3, "longest_dead_s": 0.17, "moving_area_pct": 31.3, "composition_change_s": 2.83, "hard_cuts": 5}, "duration_s": 17.0, "lufs": -14.4, "size_mb": 12.0}
