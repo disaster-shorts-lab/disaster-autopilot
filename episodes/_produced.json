@@ -1311,6 +1311,13 @@
         "publish_run": 50297076904
       },
       "note": "Producción automática (GitHub) 20:15. QA superado (16.07 s, -14.0 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)"
+    },
+    {
+      "id": "2026-12-18-car-earl-gas-01-en",
+      "lane": "test",
+      "prueba": true,
+      "status": "not_published",
+      "note": "Prueba no publicada: QA NO superado: movimiento: cambio de composición cada s = 5.24 (objetivo <= 4.95)"
     }
   ],
   "series_pending": []

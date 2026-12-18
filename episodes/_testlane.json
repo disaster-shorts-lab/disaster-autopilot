@@ -51,6 +51,12 @@
     "episode": "2026-12-17-gas-station-sushi-war-r3-01-en",
     "why": "revisión visual: In frame 10 (0:04), two overlay headlines ('UBER TO AIRPORT' and 'BAGGAGE CLAIM') are drawn directly on top of each other, overlapping and making the text cluttered and unreadable. · (revisado por gemini/gemini-3.5-flash)"
    }
+  ],
+  "2026-12-18T16:00:00+01:00": [
+   {
+    "episode": "2026-12-18-car-earl-gas-01-en",
+    "why": "QA NO superado: movimiento: cambio de composición cada s = 5.24 (objetivo <= 4.95)"
+   }
   ]
  },
  "pubfails": {}
