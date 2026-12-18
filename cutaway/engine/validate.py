@@ -1172,7 +1172,7 @@ def validate(ep: dict) -> list[str]:
         errs.append("loop: true o false")
     if ep.get("captions_position", "bottom") not in ("bottom", "top"):
         errs.append("captions_position: bottom o top")
-    if ep.get("captions_style", "chunk") not in ("chunk", "word", "karaoke"):
+    if ep.get("captions_style", "chunk") not in ("chunk", "word", "karaoke", "none"):
         errs.append("captions_style: chunk (bloques), word (una palabra) o karaoke (2–3 palabras con la que suena en amarillo)")
     if ep.get("look", "clean") not in SPEC.get("looks", ["clean"]):
         errs.append(f"look: {' o '.join(SPEC.get('looks', ['clean']))}")
