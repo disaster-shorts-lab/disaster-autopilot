@@ -1,0 +1,20 @@
+{
+  "episode_id": "2026-12-18-car-earl-gas-r2-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2543af15249c6a807a815b",
+      "cover_s": 2.28
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2543af75873f59cbfaa331",
+      "cover_s": 2.28
+    }
+  },
+  "due_at": "2026-12-18T14:59:07.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1797604268/mayday/episodes/2026-12-18-car-earl-gas-r2-01-en/ef9fe1c738c7f2317d43.mp4"
+}
