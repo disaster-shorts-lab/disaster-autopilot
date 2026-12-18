@@ -1,0 +1,394 @@
+{
+ "episode_id": "2026-12-18-car-earl-gas-r2-01-en",
+ "lane": "test",
+ "test_slot": "2026-12-18T16:00:00+01:00",
+ "title": "What If You Were a Sedan at a Gas Station?",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "pursuit",
+ "format": "humor",
+ "upgrades": [
+  "punch_sfx"
+ ],
+ "captions_style": "karaoke",
+ "loop": false,
+ "experiment": "102-word 1st person POV paranoia with 3 beats per scene evenly spaced with on markers",
+ "exp": {
+  "opening": "bold_claim",
+  "format": "pov_paranoia",
+  "ending": "twist",
+  "fact": "none",
+  "length": "long",
+  "pov": "first",
+  "joke": "escalation",
+  "pace": "beat_pause",
+  "music": "pursuit",
+  "topic": "us_satire",
+  "title": "what_if",
+  "cast": "crowd",
+  "upgrade": "punch_sfx",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "few"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "I am legally a car now. My top-secret stealth mission is simple: buy one water and act natural.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_gas",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "I AM LEGALLY",
+      "hi": "A CAR NOW",
+      "cam": "track",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "scared",
+       "x": 0.5
+      },
+      "bg": "toon_gas",
+      "hi_tone": "yellow",
+      "sfx": "boing"
+     },
+     {
+      "head": "STEALTH MISSION:",
+      "hi": "BUY WATER",
+      "cam": "orbit",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "on": "top-secret",
+      "bg": "toon_gas"
+     },
+     {
+      "head": "ACT COMPLETELY",
+      "hi": "NATURAL",
+      "cam": "crane",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "confused",
+       "x": 0.5
+      },
+      "on": "buy",
+      "bg": "toon_gas"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "The twitchy cashier stares into my soul. He is definitely a deep-cover federal agent watching me.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_checkout",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "TWITCHY CASHIER",
+      "hi": "STARES HARD",
+      "cam": "whip",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "recoil",
+       "mood": "scared",
+       "x": 0.5
+      },
+      "extras": [
+       "karen"
+      ],
+      "bg": "toon_checkout",
+      "hi_tone": "yellow",
+      "sfx": "brake"
+     },
+     {
+      "head": "STARES INTO",
+      "hi": "MY SOUL",
+      "cam": "track",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "scared",
+       "x": 0.5
+      },
+      "on": "soul",
+      "bg": "toon_checkout"
+     },
+     {
+      "head": "DEEP COVER",
+      "hi": "FEDERAL AGENT",
+      "cam": "orbit",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "look",
+       "mood": "scared",
+       "x": 0.5
+      },
+      "on": "deep-cover",
+      "bg": "toon_checkout"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "I panic, grab two identical blue bottles, and return one to confuse high-tech security cameras.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_checkout",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "I PANIC & GRAB",
+      "hi": "TWO BOTTLES",
+      "cam": "orbit",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_checkout",
+      "hi_tone": "yellow"
+     },
+     {
+      "head": "RETURN ONE BOTTLE",
+      "hi": "TO SHELF",
+      "cam": "dutch",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "confused",
+       "x": 0.5
+      },
+      "on": "bottles",
+      "bg": "toon_checkout"
+     },
+     {
+      "head": "CONFUSE SECURITY",
+      "hi": "CAMERAS",
+      "cam": "track",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "scared",
+       "x": 0.5
+      },
+      "on": "confuse",
+      "bg": "toon_checkout"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "The grandma buying lottery tickets blinks twice fast. That is an encrypted covert signal to SWAT.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_checkout",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "LOTTERY GRANDMA",
+      "hi": "SPOTTED ME",
+      "cam": "track",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "look",
+       "mood": "scared",
+       "x": 0.5
+      },
+      "extras": [
+       "tourist"
+      ],
+      "bg": "toon_checkout",
+      "hi_tone": "yellow"
+     },
+     {
+      "head": "BLINKS TWICE",
+      "hi": "VERY FAST",
+      "cam": "dutch",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "recoil",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "on": "blinks",
+      "bg": "toon_checkout"
+     },
+     {
+      "head": "ENCRYPTED SIGNAL",
+      "hi": "TO SWAT",
+      "cam": "crane",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "scared",
+       "x": 0.5
+      },
+      "on": "encrypted",
+      "bg": "toon_checkout",
+      "sfx": "ding"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "I rehearse my cover line: just water, chief. Cashier asks how I am. I scream: you too, partner!",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_checkout",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "REHEARSE:",
+      "hi": "JUST WATER CHIEF",
+      "cam": "spin",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "plead",
+       "mood": "confused",
+       "x": 0.5
+      },
+      "bg": "toon_checkout",
+      "hi_tone": "yellow",
+      "sfx": "spring"
+     },
+     {
+      "head": "CASHIER ASKS:",
+      "hi": "HOW ARE YOU?",
+      "cam": "track",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "recoil",
+       "mood": "scared",
+       "x": 0.5
+      },
+      "on": "just",
+      "bg": "toon_checkout"
+     },
+     {
+      "head": "I SCREAM:",
+      "hi": "YOU TOO PARTNER!",
+      "cam": "whip",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "facepalm",
+       "mood": "scared",
+       "x": 0.5
+      },
+      "on": "scream",
+      "bg": "toon_checkout"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "I sprint away, smash into the glass door, and try to fill my ears with unleaded fuel.",
+   "framing": true,
+   "pace": "slow",
+   "reveal": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_gas",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "I SPRINT AWAY",
+      "hi": "IN PANIC",
+      "cam": "whip",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "run",
+       "mood": "scared",
+       "x": 0.5
+      },
+      "bg": "toon_gas",
+      "hi_tone": "yellow"
+     },
+     {
+      "head": "SMASH INTO",
+      "hi": "GLASS DOOR",
+      "cam": "dutch",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "fall",
+       "mood": "confused",
+       "x": 0.5
+      },
+      "on": "smash",
+      "bg": "toon_gas",
+      "sfx": "whistle"
+     },
+     {
+      "head": "FILL EARS WITH",
+      "hi": "UNLEADED FUEL",
+      "cam": "orbit",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "scared",
+       "x": 0.5
+      },
+      "on": "fill",
+      "bg": "toon_gas",
+      "sfx": "ba_dum_tss"
+     }
+    ]
+   }
+  }
+ ],
+ "written_by": "gemini/gemini-3.5-flash",
+ "prueba": true,
+ "idea": {
+  "key": "mayday-atlas-humor/foco-us_satire.json#7",
+  "title": "What if you woke up at Coachella?"
+ },
+ "fixes": "2026-12-18-car-earl-gas-01-en"
+}
