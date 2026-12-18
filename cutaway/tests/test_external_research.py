@@ -33,3 +33,12 @@ def test_music_level_and_color():
 
 def test_old_episodes_need_no_new_pieces():
     assert not any("exp.mix" in e or "exp.places" in e for e in experiments.check(EP))
+
+
+def test_short_humor_renders_on_ones():
+    from cutaway.engine import validate
+    ups = validate.hook_upgrades(EP)                       # 50 palabras
+    assert "smooth_30" in ups and "clay_depth" in ups
+    long = copy.deepcopy(EP)
+    long["scenes"][0]["narration"] += " word" * 20
+    assert "smooth_30" not in validate.hook_upgrades(long)

@@ -412,7 +412,22 @@ def hook_upgrades(ep: dict) -> list:
         ups.append("clay_depth")
     if action_open(ep) and ep.get("lane") == "test" and "hook_30" not in ups:
         ups.append("hook_30")
+    if smooth_on(ep) and "smooth_30" not in ups:
+        ups.append("smooth_30")
     return ups
+
+
+SMOOTH_MAX_WORDS = 55   # ≈ 20 s de voz rápida: el 3D a 30 imágenes cuesta ~2× y así el render sigue por debajo de 10 min
+
+
+def smooth_on(ep: dict) -> bool:
+    """Luis, 18-12-2026: «que los gráficos y los renders sean los mejores, que se vea una mejora hoy». En el humor 3D corto
+    (≤ 55 palabras) todo el 3D va a 30 imágenes por segundo (personajes, cámara y boca en cada fotograma, como los virales
+    medidos, que animan «on ones»); los largos siguen a 15 para no pasar de 10 min de render."""
+    if not clay_on(ep):
+        return False
+    words = sum(len(str(s.get("narration") or "").split()) for s in ep.get("scenes") or [])
+    return 0 < words <= SMOOTH_MAX_WORDS
 
 
 def hook_header(ep: dict) -> dict | None:

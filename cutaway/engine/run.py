@@ -355,7 +355,7 @@ def mix(video: Path, voice_wav: Path, music_wav: Path, dest: Path, duration: flo
         inputs = ["-i", str(video), "-i", str(voice_wav), "-i", str(music_wav)]
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *inputs,
                     "-filter_complex", graph, "-map", "0:v", "-map", "[a]", "-t", f"{duration:.3f}",
-                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-maxrate", MAX_VIDEO_RATE, "-bufsize", "16M", "-pix_fmt", "yuv420p",
+                    "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-maxrate", MAX_VIDEO_RATE, "-bufsize", "16M", "-pix_fmt", "yuv420p",
                     *BT709,
                     "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", str(dest)], check=True, timeout=1800)
 
