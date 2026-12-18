@@ -1,0 +1,11 @@
+{"ts": "2026-12-18T18:25:37", "event": "episode_valid", "episode": "2026-12-18-beer-army-r2-01-en", "scenes": 5, "words": 48}
+{"ts": "2026-12-18T18:25:37", "event": "voice_models_available", "models": ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]}
+{"ts": "2026-12-18T18:25:46", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-18T18:25:46", "event": "voice_pauses", "before_s": 17.91, "after_s": 15.59, "removed_s": 2.32, "longest_gap_s": 0.22}
+{"ts": "2026-12-18T18:25:47", "event": "voice_paced", "raw_s": 17.91, "tight_s": 15.59, "tempo": 1.007, "wps": 3.08}
+{"ts": "2026-12-18T18:25:53", "event": "subtitles_forced", "match": 0.979, "words": 48}
+{"ts": "2026-12-18T18:25:53", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-18T18:25:53", "event": "timeline", "method": "forced", "duration_s": 16.5, "cuts": [2.23, 5.43, 8.57, 12.7]}
+{"ts": "2026-12-18T18:25:53", "event": "sfx_done", "cam_sfx": false, "punch_sfx": false}
+{"ts": "2026-12-18T18:34:05", "event": "render_done", "seconds": 491.8}
+{"ts": "2026-12-18T18:34:49", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 97.6, "local_moving_pct": 97.4, "dead_pct": 2.4, "longest_dead_s": 0.1, "moving_area_pct": 29.0, "composition_change_s": 1.37, "hard_cuts": 11}, "duration_s": 16.5, "lufs": -14.2, "size_mb": 12.8}

@@ -1,0 +1,64 @@
+{
+  "episode_id": "2026-12-18-beer-army-r2-01-en",
+  "title": "POV: You Had One More Beer",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.979,
+  "duration_s": 16.5,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 2.23
+    },
+    {
+      "id": "s2",
+      "start_s": 2.23,
+      "seconds": 3.2
+    },
+    {
+      "id": "s3",
+      "start_s": 5.43,
+      "seconds": 3.13
+    },
+    {
+      "id": "s4",
+      "start_s": 8.57,
+      "seconds": 4.13
+    },
+    {
+      "id": "s5",
+      "start_s": 12.7,
+      "seconds": 3.8
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 1.05,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 97.6,
+      "local_moving_pct": 97.4,
+      "dead_pct": 2.4,
+      "longest_dead_s": 0.1,
+      "moving_area_pct": 29.0,
+      "composition_change_s": 1.37,
+      "hard_cuts": 11
+    },
+    "duration_s": 16.5,
+    "lufs": -14.2,
+    "size_mb": 12.8
+  },
+  "audio_sync": {
+    "cuts": 4,
+    "on_beat_pct": 100.0,
+    "median_offset_ms": 58
+  }
+}
