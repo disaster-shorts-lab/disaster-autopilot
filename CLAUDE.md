@@ -5,6 +5,17 @@ que usa también ORYNAX (Rocco el mapache). Normas adelgazadas el 14-12-2026 par
 (análisis, corte transversal, infografía, 3D de investigación, viralidad de casos, nicho, partes) está en `docs/historico.md`; léelo solo si
 Luis vuelve a los casos reales. La tabla completa de errores está en `docs/errores.md`.
 
+## ⭐ Dirección de Luis para HOY, 18-12-2026 (todas las producciones de hoy, Earl y ORYNAX; caduca el 19-12)
+Luis vio «POV: You Got Cooked On Zaza» y dijo: «Me encanta, quiero que los vídeos de hoy sean del mismo rollo de guion». Modelo:
+`episodes/2026-12-18-zaza-cooked-01-en.json` (léelo entero antes de escribir). Copia la CONSTRUCCIÓN, no el tema:
+- Pregunta absurda de una situación cotidiana de EE. UU. → 4 giros, cada frase más loca y sin sentido, con saltos de tiempo y de sitio
+  («You arrive Thursday», «You wake up in Canada») → final que no tiene nada que ver con el principio («married to a nacho»).
+- Dos bandos que se pelean por Earl/Rocco frase a frase (allí el estómago contra el cerebro; busca otros: tu ego contra tu cartera, tu
+  madre contra tu GPS…), y un dato real colado en mitad de un chiste.
+- 40–50 palabras, 5 escenas, escenarios nuevos hechos para cada frase (si el plan pide `places: few`, como mucho 2) con un gag visual en cada
+  uno (objetos absurdos con cara, como los nachos policía), caras exageradas (`mood`) y poses de cuerpo entero (`dance`, `fall`, `jump`).
+- NO repetir el tema de la zaza ni hablar de drogas: otro tema. Sin marcas en pantalla (parodias), solo nombradas en la voz.
+
 ## Reparto y producción
 - **Solo vídeos de HUMOR** (Luis, 12-12-2026, hasta nuevo aviso): nada de casos reales. **3 vídeos al día por canal** (Luis, 14-12-2026).
 - Máquina en automático con **aprobación por defecto**: cada producción programada hace su vídeo, lo programa en Buffer y avisa a Luis;
