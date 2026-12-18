@@ -1,0 +1,26 @@
+{
+  "episode_id": "2026-12-18-zaza-cooked-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b252c1c3eb12fc3b6f219b8",
+      "cover_s": 1.82
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b252c1c60466eaf3e723a30",
+      "cover_s": 1.82
+    },
+    "youtube": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b252c1d170ef80f0f21bd88",
+      "cover_s": 1.82
+    }
+  },
+  "due_at": "2026-12-18T14:50:33.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1797598233/mayday/episodes/2026-12-18-zaza-cooked-01-en/f27eea4535bb7dbe537b.mp4"
+}
