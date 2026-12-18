@@ -82,3 +82,4 @@ Hecho el 14-12 (Luis: «quiero poder hacer las 50 situaciones; faltan conciertos
 
 - [en prueba 2026-12-18] `punch_sfx`: efecto de dibujos en la palabra del remate según el gesto (bocina, frenazo de disco, silbato que cae, campanita, muelle) y ba-dum-tss al final; uno cada 2 s como mucho. Punto 6 de la lista de Luis.
 - [hecho 2026-12-18] Un solo cambio por vídeo en `experiments.plan` y comparación «UN SOLO CAMBIO» en `report`. Punto 5 de la lista de Luis. Falta la retención segundo a segundo: necesita el token de YouTube con `yt-analytics.readonly` (pendiente de Luis).
+- [hecho 2026-12-18] Clima y hora del día en el 3D: `weather` (rain, snow, storm, wind) y `time_of_day` (sunset, night) en el beat. Retención segundo a segundo de YouTube aparcada por Luis (18-12-2026): «dejémoslo para después».
