@@ -245,7 +245,7 @@ def check(ep: dict) -> list[str]:
         errs.append(f"exp.ending {en}: no acabes con pregunta (eso es ending question)")
     if en == "loop" and not ep.get("loop"):
         errs.append("exp.ending loop: loop: true (la última frase enlaza con la primera)")
-    if en == "loop" and not _loop_tail_ok(last):
+    if en == "loop" and str(ep.get("episode_id", "9999"))[:10] >= "2026-12-18" and not _loop_tail_ok(last):   # vídeos anteriores: regla vieja
         errs.append("exp.ending loop: la última frase se queda a medias para que la primera la termine "
                     "(acaba en «…which is why», «…and that's how», «because» o «—», sin punto final)")
     # dato real

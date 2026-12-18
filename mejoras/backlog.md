@@ -44,8 +44,8 @@ Piezas del motor (por orden; casi todos los escenarios nuevos las necesitan):
 | S4 | `parody_kit` | Equipación de PARODIA para Earl/Rocco: camiseta con los colores del equipo y un número, ribetes y bufanda (`outfit` del gráfico mascota). Sin escudos ni nombres | hecho (2026-12-18) |
 | S5 | `queue_crowd` (hecho con `fans` + `queue_rails`) | Colas largas de gente (tienda, barbacoa, entradas) que se pierden en el horizonte | pendiente |
 | S6 | `phones_up` (hecho: `anim: phones`) | Público con móviles en alto grabando (festival, concierto, famoso en la calle) | pendiente |
-| S7 | `stage_fx` (en parte: `truss_lights`, `dance_floor`, `disco_ball`, `neon`) | Luces de concierto, humo, confeti y pirotecnia de escenario | pendiente |
-| S8 | `fan_props` | Mano de espuma gigante, pancartas con texto, cubos de palomitas, vasos de cerveza, nachos, perritos, alitas | pendiente |
+| S7 | `stage_fx` | Humo bajo, chorros de fuego a ritmo y cañones de confeti cada 4 s (concierto y festival) | hecho (2026-12-18) |
+| S8 | `fan_props` | `gear` en `fans`/`pro_stands`: manos de espuma del color del equipo, vasos y cubos de palomitas en la mano (pabellón, estadio, lucha, tailgate, NASCAR) | hecho (2026-12-18) |
 | S9 | `mascot` | Mascota disfrazada de equipo (diseño propio) — **proponer a Luis** | espera a Luis |
 | S10 | `youtuber_character` | «The billionaire YouTuber», famoso inventado (nunca uno real) con su equipo de cámaras — **proponer a Luis** | espera a Luis |
 
