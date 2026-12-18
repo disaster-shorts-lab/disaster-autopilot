@@ -1258,6 +1258,33 @@
       "prueba": true,
       "status": "not_published",
       "note": "Prueba no publicada: revisión visual: In frame 10 (0:04), two overlay headlines ('UBER TO AIRPORT' and 'BAGGAGE CLAIM') are drawn directly on top of each other, overlapping and making the text cluttered and unreadable. · (revisado por gemini/gemini-3.5-flash)"
+    },
+    {
+      "id": "2026-12-18-jet-engine-slurpee-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 50289123499,
+      "render": {
+        "qa": "passed",
+        "duration_s": 36.03,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 40.0
+      },
+      "scheduled_at": "2026-12-18T14:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok"
+        ],
+        "youtube_via": null,
+        "due_at": "2026-12-18T12:58:00.000Z",
+        "publish_run": 50289123499
+      },
+      "note": "Producción automática (GitHub) 14:00. QA superado (36.03 s, -13.9 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
+      "lane": "test",
+      "prueba": true
     }
   ],
   "series_pending": []
