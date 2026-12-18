@@ -1331,7 +1331,7 @@
       "id": "2026-12-18-car-earl-gas-r2-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "published",
       "render_run": 50312801136,
       "render": {
         "qa": "passed",
@@ -1348,7 +1348,15 @@
         ],
         "youtube_via": null,
         "due_at": "2026-12-18T14:59:07.000Z",
-        "publish_run": 50312801136
+        "publish_run": 50312801136,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent"
+        },
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhGBlUCKBrQ/",
+          "tiktok": "https://tiktok.com/@mayday.atlas/video/7720658816441781543"
+        }
       },
       "note": "Producción automática (GitHub) 16:00. QA superado (33.3 s, -14.6 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
       "lane": "test",
