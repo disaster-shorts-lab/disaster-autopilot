@@ -133,7 +133,7 @@
       "pace": "fast",
       "visual": {
         "kind": "info",
-        "bg": "toon_beerbar",
+        "bg": "toon_beerparade",
         "transition": "cut",
         "beats": [
           {
@@ -147,8 +147,8 @@
               "mood": "shock",
               "x": 0.5
             },
-            "time_of_day": "night",
-            "bg": "toon_beerbar",
+            "time_of_day": "sunset",
+            "bg": "toon_beerparade",
             "hi_tone": "red"
           },
           {
@@ -164,8 +164,8 @@
               "prop": "megaphone"
             },
             "on": "captain",
-            "time_of_day": "night",
-            "bg": "toon_beerbar"
+            "time_of_day": "sunset",
+            "bg": "toon_beerparade"
           }
         ]
       }
@@ -177,7 +177,7 @@
       "pace": "fast",
       "visual": {
         "kind": "info",
-        "bg": "toon_beerparade",
+        "bg": "toon_beerbar",
         "transition": "cut",
         "beats": [
           {
@@ -192,8 +192,8 @@
               "x": 0.5,
               "prop": "trophy"
             },
-            "time_of_day": "sunset",
-            "bg": "toon_beerparade",
+            "time_of_day": "night",
+            "bg": "toon_beerbar",
             "hi_tone": "red"
           },
           {
@@ -209,8 +209,8 @@
               "prop": "cash"
             },
             "on": "Wallet",
-            "time_of_day": "sunset",
-            "bg": "toon_beerparade"
+            "time_of_day": "night",
+            "bg": "toon_beerbar"
           },
           {
             "head": "EGO WINS.",
@@ -234,8 +234,8 @@
               ]
             },
             "on": "Ohio",
-            "time_of_day": "sunset",
-            "bg": "toon_beerparade"
+            "time_of_day": "night",
+            "bg": "toon_beerbar"
           }
         ]
       }
