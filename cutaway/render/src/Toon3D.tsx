@@ -2579,7 +2579,7 @@ const SETS: Record<string, () => Built> = { toon_suburb: () => suburb(), toon_dr
   toon_attic: withBin(attic, ""), toon_attic_plate: withBin(attic, "plate"),
   toon_saucerlot: withUfo(saucerlot, ""), toon_saucerlot_film: withUfo(saucerlot, "film"), toon_saucerlot_owner: withUfo(saucerlot, "owner"), toon_stash: withUfo(stash, ""), toon_stash_tax: withUfo(stash, "tax"), toon_stash_raid: withUfo(stash, "raid") };
 // Kit de escenarios (Luis, 14-12-2026): 80 sitios descritos como datos (kit_places.json) y construidos con piezas a escala (KitSets.ts)
-installKitSets({ THREE, Kit, camera, label, T, shade, flat, tiles, wallWithHoles, skyDome, streetLamp, SETS, CAMS, ROOMS, INDOOR, SUN, HORIZON, BARE });
+installKitSets({ THREE, Kit, camera, label, T, shade, flat, tiles, wallWithHoles, skyDome, streetLamp, policeCar, SETS, CAMS, ROOMS, INDOOR, SUN, HORIZON, BARE });
 export const TOON_SETS = Object.keys(SETS);
 
 
