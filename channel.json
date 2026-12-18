@@ -90,9 +90,9 @@
     "test_focus_exp": {
       "topic": "us_satire"
     },
-    "family_approved": false,
+    "family_approved": true,
     "family": {
-      "note": "Familia de Earl (Luis, 18-12-2026: «su padre, su madre, hermano y hermana, novia, un perrete y un gato … cuando sea necesario»). Aspecto y voces pendientes de que Luis los apruebe (family_approved). Las mascotas no hablan.",
+      "note": "Familia de Earl (Luis, 18-12-2026: «su padre, su madre, hermano y hermana, novia, un perrete y un gato … cuando sea necesario»). Aspecto y voces aprobados por Luis el 18-12-2026 («me convence todo»). Las mascotas no hablan.",
       "dad": {
         "name": "Earl Sr.",
         "voice": "Algenib",

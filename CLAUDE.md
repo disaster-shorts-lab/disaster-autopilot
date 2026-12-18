@@ -94,8 +94,8 @@ Cambios grandes de aspecto (rediseñar personajes, estilo nuevo, personajes nuev
   foco `humor.test_focus_exp` (solo el tema): exploran formatos (también `spiral`); los vídeos de YouTube siguen con `focus_exp`.
 - **Familia y mascotas** (Luis, 18-12-2026: «su padre, su madre, hermano y hermana, novia, un perrete y un gato … cuando sea necesario»):
   gráfico mascota `who: dad|mom|brother|sister|girlfriend|dog|cat` (hueco del secundario: uno por beat, solo 3D `toon_`), `speaker: <el mismo>`
-  con su voz (`channel.json → humor.family`); las mascotas no hablan. Solo cuando la historia lo pida. Bloqueado hasta que Luis apruebe el
-  aspecto (`humor.family_approved`). Construidos en `Toon3D.tsx` (`FAMILY`, `PETS`); control `validate._family_rules`.
+  con su voz (`channel.json → humor.family`); las mascotas no hablan. Solo cuando la historia lo pida. Aspecto y voces aprobados por Luis el
+  18-12-2026 (`humor.family_approved`). Construidos en `Toon3D.tsx` (`FAMILY`, `PETS`); control `validate._family_rules`.
 - **Equipación de parodia** (18-12-2026): en el gráfico mascota de Earl/Rocco, `"outfit": {"kind": "jersey", "c1": "#552583", "c2": "#fdb927", "num": "23", "scarf": true}` (colores del equipo y número; nunca escudo ni nombre oficial). Para fans de la NBA, NFL, NASCAR…
 - Escenarios 3D de dibujos (`toon_*`, `Toon3D.tsx`) y Earl 3D de dibujos (`buildEarl3D`) al 33 % del alto; acabado «clay»; objetos hechos de
   piezas a escala real.
