@@ -423,7 +423,14 @@ export const PROPS: Record<string, PropFn> = {
     if (o.focus) { k.focus = k.group(0, o.focusY ?? 1.25, 0, g); k.focus.userData.dist = 3.6; }   // plano de detalle (insert): busto
     if (o.phone) { if (!clay) k.box(0.1, 0.3, 0.1, shirt, -0.2, 1.3, 0.16, 0.04, g).rotation.x = -1.1; k.box(0.17, 0.29, 0.03, 0x1d1d22, -0.17, 1.42, 0.31, 0.008, g); k.ball(0.022, 0xff3b30, -0.12, 1.53, 0.33, g); }
     if (o.ketchup) { k.cyl(0.1, 0.11, 0.42, 0xd6262e, 0.42, 1.5, 0.14, g, 12); k.cyl(0.035, 0.065, 0.14, 0xf4f4f2, 0.42, 1.78, 0.14, g, 10); if (!clay) k.box(0.1, 0.45, 0.1, 0xe8b48a, 0.38, 1.22, 0.1, 0.04, g); }
-    if (o.veil) { const v = k.box(0.42, 0.5, 0.06, 0xffffff, 0, 1.55, -0.2, 0.03, g); void v; k.box(0.3, 0.05, 0.2, 0xffffff, 0, 1.8, -0.02, 0.02, g); } },
+    if (o.veil) { const v = k.box(0.42, 0.5, 0.06, 0xffffff, 0, 1.55, -0.2, 0.03, g); void v; k.box(0.3, 0.05, 0.2, 0xffffff, 0, 1.8, -0.02, 0.02, g); }
+    // Nadie quieto del todo (virales medidos, 18-12-2026): respira, se balancea y gira el cuerpo hacia otro lado cada ~2,5 s.
+    // `still: true` lo deja fijo (maniquíes, estatuas). Determinista: cada figura con su fase según su sitio.
+    if (!o.still) { const ph = Math.abs(x * 3.7 + z * 1.3) % 6.28;
+      k.ups.push((t: number) => { const k2 = Math.floor((t + ph) / 2.5), u = ((t + ph) % 2.5) / 2.5, e = u < 0.25 ? (u / 0.25) ** 2 * (3 - 2 * u / 0.25) : 1;
+        const turn = (a: number) => 0.22 * Math.sin(a * 12.9898 + ph * 7.1);   // a dónde mira en cada tramo
+        g.rotation.y = ry + turn(k2 - 1) + (turn(k2) - turn(k2 - 1)) * e + 0.03 * Math.sin(t * 1.3 + ph);
+        g.scale.set(1, 1 + 0.01 * Math.sin(t * 2.2 + ph), 1); }); } },
   tank(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "vehicle"); const c = C(o, "c", 0x6a7a3a), d = A.shade(c, 0.75);
     [-1, 1].forEach((s) => { k.box(3.6, 0.7, 0.5, 0x2a2a26, 0, 0.35, s * 0.85, 0.3, g); for (let i = -2; i <= 2; i++) k.cyl(0.24, 0.24, 0.52, 0x55554a, i * 0.68, 0.35, s * 0.85, g, 14).rotation.x = Math.PI / 2; });
     k.box(3.8, 0.55, 1.75, c, 0, 0.92, 0, 0.14, g); k.box(1.9, 0.6, 1.4, c, -0.2, 1.47, 0, 0.2, g); const gun = k.cyl(0.11, 0.11, 2.2, d, 1.7, 1.52, 0, g, 12); gun.rotation.z = Math.PI / 2; k.cyl(0.15, 0.15, 0.25, d, 2.75, 1.52, 0, g, 12).rotation.z = Math.PI / 2;

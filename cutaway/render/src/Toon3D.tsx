@@ -3618,7 +3618,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
     let pivot: THREE.Vector3 | null = null;
     const pair = person && e2 && person2 ? pairWorld(b.name, person.fx, person2.fx, person.size ?? size, t, shot) : null;   // nunca uno encima del otro
     const exOn = ex.length > 0 && !person2;   // con caricaturas, Earl en el centro y ellas a los lados (como los alemanes de la referencia)
-    let w1 = pair ? pair[0] : person ? personWorld(b.name, exOn ? 0.5 : person.fx, person.size ?? size, t, shot) : null; const w2 = pair ? pair[1] : null;
+    let w1 = pair ? pair[0] : person ? personWorld(b.name, exOn ? 0.5 : person.fx, person.size ?? size, t, shot) : null; let w2 = pair ? pair[1] : null;
     const roomT = INDOOR.has(toonBase(b.name)) ? ROOMS[toonBase(b.name)] ?? ROOMS.toon_living : undefined;
     const trav = person && (!pair || person.path) && !exOn && !insert ? travelWorld(b.name, { ...person, dur: person.dur ?? bd }, person.size ?? size, shot, roomT) : null;
     let hero = person;
@@ -3633,6 +3633,11 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
         hero = done ? { ...person, pose: "fall", bt: tf, heading: trav.heading } : { ...person, pose: "run", heading: trav.heading, dist: trav.dist };
       } else hero = { ...person, heading: trav.heading, dist: trav.dist, pose: trav.arrived && !person.path ? person.pose : done ? "stand" : person.pose === "run" ? "run" : "walk" };
     }
+    // el acompañante también puede andar (path en su gráfico): hacia Earl/Rocco, irse al fondo…
+    const roomT2 = roomT;
+    const trav2 = person2 && pair && person2.path && !insert ? travelWorld(b.name, { ...person2, dur: person2.dur ?? bd }, person?.size ?? size, shot, roomT2) : null;
+    let mate = person2;
+    if (person2 && trav2) { w2 = { X: trav2.X, Z: trav2.Z }; mate = { ...person2, heading: trav2.heading, dist: trav2.dist, pose: trav2.arrived ? "stand" : person2.pose === "run" ? "run" : "walk" }; }
     // Relacionarse (18-12-2026): con dos en plano se miran (3/4, la cara sigue de cara al público); el que anda va hacia el otro
     if (hero && w1 && w2 && !(hero.pose === "walk" || hero.pose === "run")) hero = { ...hero, turn: 0.5 * Math.atan2(w2.X - w1.X, w2.Z - w1.Z) };
     if (hero && w1) { e3.pose(hero, t, mouth, w1.X, w1.Z); pivot = new THREE.Vector3(w1.X, 1.0, w1.Z); }
@@ -3645,13 +3650,19 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
     });
     if (e2) e2.root.visible = !!person2;
     if (e2 && person2 && w2) {   // el secundario: mismo suelo, misma escala; la cámara mira al punto medio entre los dos
-      e2.pose(w1 ? { ...person2, turn: 0.6 * Math.atan2(w1.X - w2.X, w1.Z - w2.Z) } : person2, t, mouth2, w2.X, w2.Z);
+      const m2 = mate ?? person2;
+      e2.pose(w1 && !(m2.pose === "walk" || m2.pose === "run") ? { ...m2, turn: 0.6 * Math.atan2(w1.X - w2.X, w1.Z - w2.Z) } : m2, t, mouth2, w2.X, w2.Z);
       pivot = pivot ? pivot.add(new THREE.Vector3(w2.X, 1.0, w2.Z)).multiplyScalar(0.5) : new THREE.Vector3(w2.X, 1.0, w2.Z);
     }
     // cámara: deriva lateral lenta y acercamiento; el punto de mira no se mueve (el suelo bajo Earl casi no se desliza)
     const c = b.cam; poseCamera(c, camDef(b.name), t, size ? fitPerson(b.name, size).dy : 0, shot);
     const room = INDOOR.has(toonBase(b.name)) ? ROOMS[toonBase(b.name)] ?? ROOMS.toon_living : undefined;
     if (trav) { c.position.x += 0.8 * (trav.X - trav.X0); c.position.z += 0.8 * (trav.Z - trav.Z0); confine(c.position, room); c.updateMatrixWorld(); }   // la cámara le sigue
+    // Golpe de cámara al caer (virales medidos: 6–7 fotogramas, cambia de lado en CADA fotograma, se apaga solo)
+    if (hero && hero.pose === "fall" && !insert) {
+      const fb = hero.bt - 0.32, f = Math.floor(fb * 30);
+      if (fb >= 0 && f < 7) { const k = (1 - f / 7) * (f % 2 ? -1 : 1); c.position.x += 0.035 * k; c.position.y += 0.02 * k; c.rotateZ(0.006 * k); c.updateMatrixWorld(); }
+    }
     if (insert && b.focus) {   // plano de detalle: la cámara se pone delante de la pantalla (cambia de composición de verdad)
       b.s.updateMatrixWorld(true); const p = b.focus.getWorldPosition(new THREE.Vector3()), n = new THREE.Vector3(0, 0, 1).applyQuaternion(b.focus.getWorldQuaternion(new THREE.Quaternion()));
       const w = new THREE.Box3().setFromObject(b.focus).getSize(new THREE.Vector3()).x;

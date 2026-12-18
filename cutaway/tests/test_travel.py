@@ -33,3 +33,11 @@ def test_momentum_fall_and_facing_each_other():
     assert "inercia: corre, resbala al llegar" in ts and "tArrive" in ts
     assert ts.count("(p.turn ??") == 4                                                  # se giran hacia el otro
     assert "turn: 0.6 * Math.atan2(w1.X - w2.X" in ts and "turn: 0.5 * Math.atan2(w2.X - w1.X" in ts
+
+
+def test_companion_walks_figures_breathe_and_fall_kick():
+    ts = (SRC / "Toon3D.tsx").read_text(encoding="utf-8")
+    assert "const trav2 = person2 && pair && person2.path" in ts          # el acompañante también anda
+    assert "Golpe de cámara al caer" in ts
+    kit = (SRC / "KitSets.ts").read_text(encoding="utf-8")
+    assert "Nadie quieto del todo" in kit and "o.still" in kit            # la gente de los escenarios respira y mira a otro lado
