@@ -1,0 +1,11 @@
+{"ts": "2026-12-18T12:43:28", "event": "episode_valid", "episode": "2026-12-18-zaza-cooked-01-en", "scenes": 5, "words": 50}
+{"ts": "2026-12-18T12:43:29", "event": "voice_models_available", "models": ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]}
+{"ts": "2026-12-18T12:43:36", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-18T12:43:36", "event": "voice_pauses", "before_s": 16.75, "after_s": 15.17, "removed_s": 1.58, "longest_gap_s": 0.15}
+{"ts": "2026-12-18T12:43:36", "event": "voice_paced", "raw_s": 16.75, "tight_s": 15.17, "tempo": 1.0, "wps": 3.3}
+{"ts": "2026-12-18T12:43:43", "event": "subtitles_forced", "match": 0.98, "words": 50}
+{"ts": "2026-12-18T12:43:43", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-18T12:43:43", "event": "timeline", "method": "forced", "duration_s": 16.07, "cuts": [2.53, 5.5, 9.23, 13.57]}
+{"ts": "2026-12-18T12:43:43", "event": "sfx_done", "cam_sfx": false, "punch_sfx": false}
+{"ts": "2026-12-18T12:48:40", "event": "render_done", "seconds": 297.0}
+{"ts": "2026-12-18T12:49:06", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 65.3, "local_moving_pct": 64.4, "dead_pct": 34.7, "longest_dead_s": 0.43, "moving_area_pct": 13.7, "composition_change_s": 2.29, "hard_cuts": 3}, "duration_s": 16.07, "lufs": -14.0, "size_mb": 5.6}

@@ -1,0 +1,78 @@
+{
+  "episode_id": "2026-12-18-zaza-cooked-01-en",
+  "title": "POV: You Got Cooked On Zaza",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.98,
+  "duration_s": 16.07,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 2.53
+    },
+    {
+      "id": "s2",
+      "start_s": 2.53,
+      "seconds": 2.97
+    },
+    {
+      "id": "s3",
+      "start_s": 5.5,
+      "seconds": 3.73
+    },
+    {
+      "id": "s4",
+      "start_s": 9.23,
+      "seconds": 4.33
+    },
+    {
+      "id": "s5",
+      "start_s": 13.57,
+      "seconds": 2.5
+    }
+  ],
+  "sources": [
+    {
+      "id": "wiki",
+      "title": "Wikipedia: Doritos",
+      "url": "https://en.wikipedia.org/wiki/Doritos"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "text": "Doritos originated at Casa de Fritos, a Frito-Lay restaurant at Disneyland, in the early 1960s.",
+      "source_ids": [
+        "wiki"
+      ]
+    }
+  ],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 1.82,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 65.3,
+      "local_moving_pct": 64.4,
+      "dead_pct": 34.7,
+      "longest_dead_s": 0.43,
+      "moving_area_pct": 13.7,
+      "composition_change_s": 2.29,
+      "hard_cuts": 3
+    },
+    "duration_s": 16.07,
+    "lufs": -14.0,
+    "size_mb": 5.6
+  },
+  "audio_sync": {
+    "cuts": 4,
+    "on_beat_pct": 100.0,
+    "median_offset_ms": 52
+  }
+}
