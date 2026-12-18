@@ -14,7 +14,12 @@ Luis vio «POV: You Got Cooked On Zaza» y dijo: «Me encanta, quiero que los v�
   madre contra tu GPS…), y un dato real colado en mitad de un chiste.
 - 40–50 palabras, 5 escenas, escenarios nuevos hechos para cada frase (si el plan pide `places: few`, como mucho 2) con un gag visual en cada
   uno (objetos absurdos con cara, como los nachos policía), caras exageradas (`mood`) y poses de cuerpo entero (`dance`, `fall`, `jump`).
-- NO repetir el tema de la zaza ni hablar de drogas: otro tema. Sin marcas en pantalla (parodias), solo nombradas en la voz.
+- **TEMA (Luis, 14:45): todos los de hoy van de ir hasta arriba de ZAZA o de ALCOHOL** (alternando: unos de zaza, otros de borrachera).
+  Nunca se dice «marijuana», «weed», «cannabis» ni nada parecido: siempre «zaza» («absolutely cooked on zaza»). Para el alcohol: «hammered»,
+  «wasted», «one beer too many», sin nombrar marcas reales de bebida en pantalla (parodia). Cada vídeo con su situación distinta (boda,
+  barbacoa, Black Friday, viaje en avión, cita, oficina…) y sin repetir los nachos, Taco Bell ni Canadá del de la zaza.
+- Límites: nada de conducir borracho o colocado, nada de menores ni de dosis/cantidades; Earl/Rocco hacen el ridículo, nunca se hace daño a nadie.
+  Sin marcas en pantalla (parodias), solo nombradas en la voz.
 
 ## Reparto y producción
 - **Solo vídeos de HUMOR** (Luis, 12-12-2026, hasta nuevo aviso): nada de casos reales. **3 vídeos al día por canal** (Luis, 14-12-2026).
