@@ -1373,8 +1373,27 @@
       "id": "2026-12-18-beer-army-r2-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "queued",
-      "note": "Producción 21:30 (reintento beer-army, apertura action_open, más cortes)"
+      "status": "scheduled",
+      "note": "Producción automática (GitHub) 21:30. QA superado (16.5 s, -14.2 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (direct)",
+      "render_run": 50359507839,
+      "render": {
+        "qa": "passed",
+        "duration_s": 16.5,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 100.0
+      },
+      "scheduled_at": "2026-12-18T21:30+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok",
+          "youtube"
+        ],
+        "youtube_via": "direct",
+        "due_at": "2026-12-18T20:30:42.000Z",
+        "publish_run": 50359507839
+      }
     }
   ],
   "series_pending": []
