@@ -125,7 +125,12 @@ existentes que más afectan al humor: prohibido esperar Actions con `sleep` (usa
 ## Dirección visual de humor en 3D
 
 - Antes de elegir el encuadre, lee [la guía incluida en el motor](cutaway/DIRECCION_VISUAL.md). En una revisión local autorizada, `python -m cutaway.engine.preview episodes/<id>.json --direccion` compara la portada, el primer segundo y los escenarios sin gastar voz. Abre `out/preview/<id>/direccion/direccion.html`, `lectura.html` y la hoja completa. Para comparar justo antes y después de cada cambio elegido por el motor, usa `python -m cutaway.engine.cuts out/preview/<id>/direccion/props.json`. En el guion separa el contexto en `head` del remate en `hi` y elige `on` de la propia frase. No escribas marcas internas de fotograma.
-- Si ya hay un montaje con voz y se han pedido muestras locales, `python -m cutaway.engine.motion_book --take RUTA_DEL_MONTAJE --perfiles --out out/revision/aperturas.html` compara luz, movimiento y pausa usando su mezcla. No escribas `clay_depth` en episodios ni lo actives en los carriles. Falta aprobar el aspecto y medir su coste en Actions. Estas comparaciones no sustituyen el control habitual ni la hoja aprobada.
+- **Acabado de Codex = NORMA** (Luis, 18-12-2026: «integrarlas en todos los escenarios que ya tenemos y aplicarlas como norma para los que se
+  vayan haciendo»): `clay_depth` (luz y sombras reales, materiales y suelos, nubes, ojos con relieve, labios, brazos unidos, titulares en relieve,
+  estanterías con producto, cifras sincronizadas con la voz) va SIEMPRE en todo el humor 3D (`validate.clay_on` → props), en YouTube y en pruebas,
+  en los dos canales. No se escribe en el episodio. Todo escenario, pieza o personaje nuevo se hace y se comprueba con ese acabado: `check_sets.mjs`
+  ya lo prueba por defecto (`--base` para el aspecto antiguo) y los personajes nuevos usan `clayArm`/`poseArm`, `drawEyes` y `drawLips` como Earl.
+  Coste medido en GitHub (`coste-visual.yml`): el vídeo más largo ~437 s de render (cabe en 10 min).
 
 ## Leer barato y pruebas
 - No leas enteros archivos grandes (`Toon3D.tsx`, `EPISODE_FORMAT.md`, `Scene2D.tsx`, `Composer.tsx`…): `grep -n` y luego el tramo.
