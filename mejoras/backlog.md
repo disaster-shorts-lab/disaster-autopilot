@@ -25,7 +25,7 @@ cambiar el estilo, personajes nuevos) NO: se proponen a Luis. Quien añade ideas
 En prueba significa disponible en el banco, aún sin resultados. El contorno de `rim_light` se calcula sobre el material, sin bloom. `pop_words` sustituye al karaoke en la última palabra. `cam_sfx` usa barridos y golpes. `hook_30` solo se ofrece en pruebas. La fluidez completa `smooth_30` se mide solo en local.
 
 ## Arreglos vistos por el análisis diario (van directos, sin nombre de upgrade)
-- [pendiente] 14-12: interior de avión (`toon_*` de cabina, vídeo de los reposabrazos, 4–13 s): media pantalla es una pared gris lisa; encuadrar asientos y pasillo.
+- [hecho 18-12: control de plano vacío] 14-12: interior de avión (`toon_*` de cabina, vídeo de los reposabrazos, 4–13 s): media pantalla es una pared gris lisa; encuadrar asientos y pasillo.
 - [pendiente] 14-12: el titular puede pisar carteles del escenario (BAGGAGE CLAIM bajo «ARMREST WAR»).
 - [hecho] 14-12: fotograma 0 sin Earl ni titular (latigazo en el primer beat).
 
