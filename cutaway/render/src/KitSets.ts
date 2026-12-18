@@ -830,4 +830,20 @@ export const PROPS: Record<string, PropFn> = {
     [-1, 1].forEach((sd) => k.cyl(0.07, 0.07, 1.8, 0xf4f4f2, sd * w / 2, 0.9, 0, g, 10));
     const top = new A.THREE.Mesh(new A.THREE.TorusGeometry(w / 2, 0.07, 8, 24, Math.PI), A.T(0xf4f4f2)); top.position.y = 1.8; top.castShadow = true; g.add(top);
     for (let i = 0; i <= 10; i++) { const a = (i / 10) * Math.PI; k.ball(0.11, [0xff7ab4, 0xffffff, 0xff3a6a][i % 3], Math.cos(a) * w / 2, 1.8 + Math.sin(a) * w / 2, 0.05, g); } },
+  // ---- «hammered at a wedding» (Rocco, 18-12-2026): tarta de bodas con cara y lámpara de araña con cara (novia con velo si `bride`, en un pie)
+  face_cake(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "mascot"); const s = o.s ?? 1, b = k.group(0, 0, 0, g); b.scale.setScalar(s);
+    k.cyl(0.55, 0.55, 0.9, 0x8a5a3a, 0, 0.45, 0, b, 8); [[0.62, 0.34, 0.3, 0xfff4f8], [0.46, 0.3, 0.64, 0xffd0e4], [0.3, 0.26, 0.94, 0xfff4f8]].forEach(([r, h, y, c]) => k.cyl(r as number, r as number, h as number, c as number, 0, 0.9 + (y as number) - 0.2, 0, b, 24));
+    [[-0.55, 1.12], [0.5, 1.2], [0, 1.0]].forEach(([dx, dy]) => k.ball(0.07, 0xd6262e, dx, dy, 0.38, b));
+    [-0.1, 0.1].forEach((e) => { k.ball(0.075, 0xffffff, e, 1.86, 0.27, b); k.ball(0.035, 0x1d1d22, e, 1.86, 0.33, b); }); k.box(0.14, 0.03, 0.02, 0x8a2a3a, 0, 1.72, 0.29, 0.005, b);
+    k.ball(0.07, 0xff7ab4, 0, 2.18, 0, b); k.cyl(0.015, 0.015, 0.12, 0xfaf4e4, 0, 2.12, 0, b, 8);
+    const arms = [-1, 1].map((sd) => { const a = k.group(sd * 0.3, 1.5, 0.1, b); k.cyl(0.03, 0.03, 0.42, 0xfff4f8, sd * 0.1, -0.2, 0, a, 8); k.ball(0.06, 0xffffff, sd * 0.2, -0.4, 0, a); a.rotation.z = sd * 0.9; return a; });
+    const ph = x * 1.3 + z; k.ups.push((t: number) => { b.rotation.z = 0.05 * Math.sin(t * 3 + ph); arms.forEach((a, i) => (a.rotation.z = (i ? 1 : -1) * (0.9 + 0.3 * Math.sin(t * 5 + ph + i)))); }); },
+  chandelier(A, k, x, z, ry, o) { const bride = !!o.bride; const g = bride ? G(k, x, z, ry, "mascot") : k.group(x, 0, z); if (!bride) { g.userData.air = true; g.rotation.y = ry; }
+    const y0 = bride ? 1.1 : (o.y ?? 3.0), b = k.group(0, y0, 0, g); b.scale.setScalar(o.s ?? 1);
+    if (bride) k.cyl(0.04, 0.09, y0 - 0.3, 0x8a8e96, 0, -(y0 - 0.3) / 2 - 0.3, 0, b, 10); else k.cyl(0.015, 0.015, 1.2, 0x3a3e46, 0, 0.85, 0, b, 6);
+    k.cyl(0.1, 0.1, 0.3, 0xd8b04a, 0, 0, 0, b, 12); k.ball(0.45, 0xffe8a0, 0, 0.35, 0, b).scale.set(1, 0.7, 1);
+    for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3; const cx = Math.cos(a) * 0.55, cz = Math.sin(a) * 0.55; k.cyl(0.012, 0.012, 0.5, 0xd8b04a, cx / 2, 0.15, cz / 2, b, 6).rotation.z = 0; k.cyl(0.04, 0.04, 0.16, 0xfafafa, cx, 0.6, cz, b, 8); glow(A, k.ball(0.05, 0xffd23a, cx, 0.74, cz, b), 0xffd23a, 0.9); k.ball(0.05, 0xcdf0ff, cx, 0.0, cz, b); }
+    [-0.14, 0.14].forEach((e) => { k.ball(0.09, 0xffffff, e, 0.4, 0.4, b); k.ball(0.045, 0x1d1d22, e, 0.4, 0.47, b); }); k.box(0.2, 0.035, 0.02, 0x8a2a3a, 0, 0.22, 0.42, 0.005, b);
+    if (bride) { const v = new A.THREE.Mesh(new A.THREE.ConeGeometry(0.6, 1.3, 18, 1, true), new A.THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.5, side: A.THREE.DoubleSide, depthWrite: false })); v.position.set(0, 0.3, -0.05); b.add(v); k.ball(0.09, 0xff7ab4, 0.65, -0.3, 0.2, b); }
+    const ph = x + z; k.ups.push((t: number) => { b.rotation.z = 0.06 * Math.sin(t * 1.6 + ph); }); void ry; },
 };
