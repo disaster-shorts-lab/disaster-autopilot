@@ -176,3 +176,10 @@ def test_gags_drive_cover():
     plain = {"graphic": {"type": "mascot", "pose": "stand"}}
     assert _punch({"fx": "boom", **plain}) > _punch(plain)
     assert _punch({"graphic": {"type": "mascot", "pose": "stand", "take": "eyes_pop"}}) > _punch(plain)
+
+
+def test_seventh_batch():
+    cart = (SRC / "Cartoon.ts").read_text()
+    assert "export function buildBirds" in cart and "export function buildStepDust" in cart
+    toon = (SRC / "Toon3D.tsx").read_text()
+    assert "birds.update(" in toon and "stepDust.update(" in toon and "flareLight()" in toon

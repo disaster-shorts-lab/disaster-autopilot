@@ -286,6 +286,10 @@ Cambios grandes de aspecto (rediseñar personajes, estilo nuevo, personajes nuev
   insert/stage ni si el campo ya está; `"auto_gags": false` lo apaga; queda en `visual.auto_gags`. Nuevos en el beat: `"news": "TITULAR"`
   (periódico que entra girando, ≤ 40), `"achievement": "TEXTO"` (logro desbloqueado, ≤ 30), `"receipt": [["PRETZEL", "$9"], ["TOTAL", "$84"]]`
   (ticket que sale línea a línea, 1–5) y `"travel": ["VEGAS", "OHIO"]` (mapa de aventuras con línea roja y avión, 2–4 paradas); `take: "tiny"` (se encoge).
+- **Séptima tanda** (19-12-2026 20:21: «sigue mejorando todo lo que puedas»). Arreglo: lo que monta un beat (vehículo, tarta, explosión, clones,
+  fuegos, rayos) se quita al pasar al beat siguiente de la misma escena (`owned()`; antes se quedaba congelado en pantalla; las fotos
+  sueltas no lo veían: comprobar con fotogramas seguidos). Solos: pájaros en V cruzando el cielo (exteriores de día), polvo en cada pisada al
+  andar o correr y destellos del sol en la lente (exteriores soleados, solo si el sol se ve).
 - **Objetos de mano** (18-12-2026): además de los de cada personaje, Earl, Rocco y Gary pueden llevar `prop`: burger, hotdog, coffee, taco, bag, megaphone, trophy, cash, popcorn, foam_finger (`COMMON_PROPS`, tamaño de dibujo animado). Van en la mano del brazo levantado (megáfono, trofeo y mano de espuma lucen con `point`/`cheer`).
 - **Equipación de parodia** (18-12-2026): en el gráfico mascota de Earl/Rocco, `"outfit": {"kind": "jersey", "c1": "#552583", "c2": "#fdb927", "num": "23", "scarf": true}` (colores del equipo y número; nunca escudo ni nombre oficial). Para fans de la NBA, NFL, NASCAR…
 - Escenarios 3D de dibujos (`toon_*`, `Toon3D.tsx`) y Earl 3D de dibujos (`buildEarl3D`) al 33 % del alto; acabado «clay»; objetos hechos de
