@@ -1479,6 +1479,33 @@
       "prueba": true,
       "status": "not_published",
       "note": "Prueba no publicada: revisión visual: s1: the action 'mounted a colander on my roof' is not shown; the character is standing on a sidewalk with other people in the background · s4: the action 'wrapped my house in aluminum foil' is not shown; the house in the background is normal · s5: the action 'projecting my secret diary across the night sky' is not shown; the billboards in the sky show '2027' · (revisado por gemini"
+    },
+    {
+      "id": "2026-12-19-space-wifi-r3-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 50510548131,
+      "render": {
+        "qa": "passed",
+        "duration_s": 28.6,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 83.3
+      },
+      "scheduled_at": null,
+      "published": {
+        "mode": "now",
+        "networks": [
+          "instagram",
+          "tiktok"
+        ],
+        "youtube_via": null,
+        "due_at": null,
+        "publish_run": 50510548131
+      },
+      "note": "Producción automática (GitHub) 18:00. QA superado (28.6 s, -14.2 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
+      "lane": "test",
+      "prueba": true
     }
   ],
   "series_pending": []
