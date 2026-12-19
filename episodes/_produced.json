@@ -1521,7 +1521,7 @@
       "id": "2026-12-19-glowing-mushroom-hero-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "published",
       "note": "Producción automática (GitHub) 21:30. QA superado (22.87 s, -14.5 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)",
       "scheduled_at": "2026-12-19T21:30+0100",
       "render_run": 50526889188,
@@ -1540,7 +1540,17 @@
         ],
         "youtube_via": "buffer",
         "due_at": "2026-12-19T20:29:21.000Z",
-        "publish_run": 50526889188
+        "publish_run": 50526889188,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent",
+          "youtube": "sent"
+        },
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhJMGBThq0f/",
+          "tiktok": "https://tiktok.com/@mayday.atlas/video/7721115027951865127",
+          "youtube": "https://www.youtube.com/shorts/iqdTW9Bp98w"
+        }
       }
     },
     {
