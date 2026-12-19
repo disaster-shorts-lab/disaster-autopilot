@@ -1,0 +1,366 @@
+{
+ "episode_id": "2026-12-19-space-wifi-r2-01-en",
+ "lane": "test",
+ "test_slot": "2026-12-19T18:00:00+01:00",
+ "title": "What If You Stole Space Internet?",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "pursuit",
+ "format": "humor",
+ "upgrades": [
+  "impact_particles"
+ ],
+ "captions_style": "karaoke",
+ "loop": false,
+ "experiment": "POV paranoia space wifi action_open with reveal pause beat_pause",
+ "exp": {
+  "opening": "action_open",
+  "format": "pov_paranoia",
+  "ending": "twist",
+  "fact": "none",
+  "length": "free",
+  "pov": "first",
+  "joke": "escalation",
+  "pace": "beat_pause",
+  "music": "pursuit",
+  "topic": "us_satire",
+  "title": "what_if",
+  "cast": "crowd",
+  "upgrade": "impact_particles",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "quiet",
+  "places": "many"
+ },
+ "variety_exception": "POV paranoia: Earl roba wifi espacial y termina de astrólogo para gatos.",
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "I mounted a colander on my roof to steal free space internet.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_rooftop",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "STEALING SPACE",
+      "hi": "WI-FI",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "happy",
+       "x": 0.5,
+       "prop": "colander"
+      },
+      "bg": "toon_rooftop"
+     },
+     {
+      "head": "I MOUNTED A",
+      "hi": "COLANDER",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "smug",
+       "x": 0.5,
+       "prop": "colander"
+      },
+      "cam": "orbit",
+      "on": "colander",
+      "bg": "toon_rooftop"
+     },
+     {
+      "head": "FOR FREE",
+      "hi": "INTERNET",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "love",
+       "x": 0.5,
+       "prop": "colander"
+      },
+      "cam": "track",
+      "on": "internet",
+      "bg": "toon_rooftop"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "The satellite blinked twice, signaling that NASA was tracking me.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_bedroom",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "THE SATELLITE",
+      "hi": "BLINKED TWICE",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "scared",
+       "x": 0.4
+      },
+      "cam": "track",
+      "hi_tone": "red",
+      "bg": "toon_bedroom"
+     },
+     {
+      "head": "SIGNALING THAT",
+      "hi": "NASA WAS WATCHING",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "recoil",
+       "mood": "shock",
+       "x": 0.6
+      },
+      "cam": "whip",
+      "on": "NASA",
+      "bg": "toon_bedroom"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "I rehearsed my cover story to the microwave: just heating soup.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_speakerkitchen",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "I REHEARSED MY",
+      "hi": "COVER STORY",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "plead",
+       "mood": "confused",
+       "x": 0.35
+      },
+      "cam": "orbit",
+      "bg": "toon_speakerkitchen"
+     },
+     {
+      "head": "TO THE",
+      "hi": "MICROWAVE",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "smug",
+       "x": 0.55
+      },
+      "cam": "track",
+      "on": "microwave",
+      "bg": "toon_speakerkitchen"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "To block surveillance, I wrapped my house in aluminum foil.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_suburbstreet",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "TO BLOCK",
+      "hi": "SURVEILLANCE",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "scared",
+       "x": 0.4
+      },
+      "cam": "dutch",
+      "hi_tone": "red",
+      "bg": "toon_suburbstreet"
+     },
+     {
+      "head": "WRAPPED HOUSE IN",
+      "hi": "ALUMINUM FOIL",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "bored",
+       "x": 0.6
+      },
+      "cam": "track",
+      "on": "foil",
+      "bg": "toon_suburbstreet"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "My signal hot-wired a weather satellite, projecting my secret diary across the night sky.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_timesquare",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "MY SIGNAL",
+      "hi": "HOT-WIRED",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.35
+      },
+      "cam": "whip",
+      "bg": "toon_timesquare"
+     },
+     {
+      "head": "A WEATHER",
+      "hi": "SATELLITE",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "recoil",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "cam": "orbit",
+      "on": "satellite",
+      "bg": "toon_timesquare"
+     },
+     {
+      "head": "PROJECTING MY DIARY",
+      "hi": "IN THE SKY",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "facepalm",
+       "mood": "cry",
+       "x": 0.65
+      },
+      "cam": "crane",
+      "on": "sky",
+      "bg": "toon_timesquare"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "I sprinted to cut the power and ran into the front door full speed.",
+   "framing": true,
+   "reveal": true,
+   "pace": "slow",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_downtown",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "I SPRINTED TO",
+      "hi": "CUT POWER",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "run",
+       "mood": "scared",
+       "x": 0.3
+      },
+      "cam": "track",
+      "bg": "toon_downtown"
+     },
+     {
+      "head": "AND SMASHED INTO THE",
+      "hi": "FRONT DOOR",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "recoil",
+       "mood": "shock",
+       "x": 0.6
+      },
+      "cam": "dutch",
+      "on": "door",
+      "reveal": true,
+      "bg": "toon_downtown"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "Now a luxury cat magazine hired me as their chief astrologer.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_ceooffice",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "NOW A CAT MAGAZINE",
+      "hi": "HIRED ME",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "happy",
+       "x": 0.4
+      },
+      "cam": "orbit",
+      "bg": "toon_ceooffice"
+     },
+     {
+      "head": "AS THEIR CHIEF",
+      "hi": "ASTROLOGER",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "smug",
+       "x": 0.6
+      },
+      "cam": "crane",
+      "on": "astrologer",
+      "bg": "toon_ceooffice"
+     }
+    ]
+   }
+  }
+ ],
+ "written_by": "gemini/gemini-3.5-flash",
+ "prueba": true,
+ "idea": {
+  "key": "tendencias/2026-12-19.json#0",
+  "title": "POV: You try getting free space internet to avoid your cable bill"
+ },
+ "fixes": "2026-12-19-space-wifi-01-en"
+}
