@@ -16,11 +16,39 @@
     },
     "youtube": {
       "ok": true,
-      "via": "buffer",
-      "post_id": "6b22bb09f209b1738cd3b7b6",
-      "cover_s": 0.88
+      "via": "direct",
+      "post_id": "CAO3Y9hdE78",
+      "url": "https://youtube.com/shorts/CAO3Y9hdE78",
+      "privacy": "private"
     }
   },
-  "due_at": "2026-12-16T17:58:33.000Z",
-  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1797438213/mayday/episodes/2026-12-16-white-elephant-war-01-en/aefcda33bf16b1170210.mp4"
+  "due_at": "2026-12-19T11:02:39.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1797438213/mayday/episodes/2026-12-16-white-elephant-war-01-en/aefcda33bf16b1170210.mp4",
+  "history": [
+    {
+      "mode": "later",
+      "due_at": "2026-12-16T17:58:33.000Z",
+      "posts": {
+        "instagram": {
+          "ok": true,
+          "via": "buffer",
+          "post_id": "6b22bb075ddaeb3d8c49e78a",
+          "cover_s": 0.88
+        },
+        "tiktok": {
+          "ok": true,
+          "via": "buffer",
+          "post_id": "6b22bb0802c5bea5ba0f6b69",
+          "cover_s": 0.88
+        },
+        "youtube": {
+          "ok": true,
+          "via": "direct",
+          "post_id": "CAO3Y9hdE78",
+          "url": "https://youtube.com/shorts/CAO3Y9hdE78",
+          "privacy": "private"
+        }
+      }
+    }
+  ]
 }
