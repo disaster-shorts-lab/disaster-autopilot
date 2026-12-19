@@ -23,3 +23,8 @@ def test_background_people_vary_and_move():
         assert name in fig
     ts = (SRC / "Toon3D.tsx").read_text(encoding="utf-8")
     assert "function bodyBox" in ts                                 # el brazo que gesticula no cuenta como «atravesar» la mesa
+
+
+def test_dark_rooms_get_light():
+    kit = (SRC / "KitSets.ts").read_text(encoding="utf-8")
+    assert "lightDarkRoom(A, k, p, z0, hx);" in kit and '"mood" === "dark"' not in kit and '(p as O).mood === "dark"' in kit

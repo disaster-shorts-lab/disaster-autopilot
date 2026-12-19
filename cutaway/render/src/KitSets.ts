@@ -58,12 +58,36 @@ export function installKitSets(A: O) {
   void THREE;
 }
 
+/** Luz de las salas oscuras (19-12-2026, Luis: «mejora la luz de los escenarios»; la sala de servidores, el bar o el casino salían
+ *  casi negros en el móvil). Cuanto más oscuras son la pared y el suelo, más relleno: luz ambiente cálida y lámparas colgadas del techo
+ *  sobre la pared del fondo que la iluminan (con su bombilla que brilla). El color y el ambiente del sitio se mantienen; solo se ve.
+ *  `"mood": "dark"` en el sitio lo deja como está (para un sótano de miedo a propósito). */
+function lightDarkRoom(A: O, k: O, p: KitPlace, z0: number, hx: number) {
+  const { THREE } = A;
+  if ((p as O).mood === "dark") return 0;
+  const lum = (h: number) => { const c = new THREE.Color(h); return 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b; };
+  const L = 0.6 * lum(hex(p.wall, 0xe8e0cc)) + 0.4 * lum(hex(p.floor, 0xd8c8a8));
+  const dark = Math.min(1, Math.max(0, (0.42 - L) / 0.32));
+  if (dark <= 0) return 0;
+  k.s.add(new THREE.AmbientLight(0xfff0dc, 0.8 * dark));
+  const ceil = p.ceilH ?? (p.size === "arena" ? 17 : p.deep ? 4.6 : 4.0), y = Math.min(ceil - 0.35, 3.6);
+  for (const x of [-hx * 0.55, 0, hx * 0.55]) {
+    const pl = new THREE.PointLight(0xffd9a0, 9 * dark, 10, 1.4); pl.position.set(x, y - 0.3, z0 + 1.6); k.s.add(pl);
+    const g = k.group(x, y, z0 + 1.6); g.userData.air = true; g.name = "lámpara";
+    k.cyl(0.012, 0.012, Math.max(0.05, ceil - y), 0x2a2a30, 0, (ceil - y) / 2, 0, g, 6);
+    k.cyl(0.05, 0.26, 0.2, 0x2a2a30, 0, -0.05, 0, g, 16);
+    const bulb = k.ball(0.07, 0xfff2c8, 0, -0.16, 0, g); bulb.material = A.T(0xfff2c8, 1.0);
+  }
+  return dark;
+}
+
 function build(A: O, p: KitPlace, name: string, z0: number, hx: number) {
   const { Kit, THREE } = A;
   const k = new Kit(), deep = !!p.deep;
   const L = p.light;
   if (p.indoor) {
     k.light(hex(L?.[0], 0xfff4e0), hex(L?.[1], 0xe8eef6), hex(L?.[2], 0x8a8478), 4, 9, 6, L?.[3] ?? 1.8);
+    lightDarkRoom(A, k, p, z0, hx);
     const floorSize = [40, 30 + (-z0 - 3.2)] as const;
     const fl = A.flat(k, hex(p.floor, 0xd8c8a8), ...floorSize, 0, 0, -6 + (z0 + 3.2) / 2);
     if (p.floorTex) fl.material = A.tiles(p.floorTex[0], p.floorTex[1], p.floorTex[2], 16);

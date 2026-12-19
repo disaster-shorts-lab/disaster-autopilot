@@ -111,6 +111,8 @@ Cambios grandes de aspecto (rediseñar personajes, estilo nuevo, personajes nuev
   lados (|x| ≥ 1,8) para no tapar el centro del fondo. `"dress": false` en el sitio lo desactiva. Los figurantes (`figure`) salen cada uno
   distinto (piel, peinado: corto/largo/moño/afro/pinchos/calvo, gafas, barba, ropa, altura 1,45–1,94 m), la mitad habla con las manos y
   tienen piernas que andan (grupos `gesto`, `piernaL/R` en `ClayFigures.ts`; el brazo que gesticula no cuenta para «atravesar», `bodyBox`).
+  **Luz de las salas oscuras** (19-12-2026): cuanto más oscuras la pared y el suelo del sitio, más luz ambiente cálida y 3 lámparas colgadas
+  sobre la pared del fondo (`lightDarkRoom` en `KitSets.ts`); `"mood": "dark"` en el sitio lo deja oscuro a propósito.
 - **Kit de escenarios** (Luis, 14-12-2026: «una base de escenarios muy amplia»): 80 sitios genéricos completos (oficina, colegio, hospital, playa,
   estadio, desierto…) descritos como datos en `cutaway/render/src/kit_places.json` y construidos con piezas a escala en `KitSets.ts`. Sitio nuevo =
   entrada en el JSON (+ pieza en `PROPS` si hace falta) y pasar `check_sets.mjs`. Las pruebas automáticas los usan primero.
