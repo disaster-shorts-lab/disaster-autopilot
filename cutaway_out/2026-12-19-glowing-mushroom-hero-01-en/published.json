@@ -1,0 +1,26 @@
+{
+  "episode_id": "2026-12-19-glowing-mushroom-hero-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b26d753544619e160b78114",
+      "cover_s": 4.77
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b26d753c7a6e541bde39d3b",
+      "cover_s": 4.77
+    },
+    "youtube": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b26d754cdca2b4c2a3239b1",
+      "cover_s": 4.77
+    }
+  },
+  "due_at": "2026-12-19T20:29:21.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1797707601/mayday/episodes/2026-12-19-glowing-mushroom-hero-01-en/cb95b250033bf12a42a9.mp4"
+}
