@@ -382,7 +382,11 @@ Primer beat sin insert ni whip. graphic de tipo mascot con pose activa (run, poi
 Cada beat cambia la composición al pronunciar una palabra clave ("on" literal y en orden desde el segundo beat).
 Poses del personaje (pose del gráfico mascota): {", ".join(POSES_3D)}; elige la que haga literalmente lo que dice la frase (llama → phone,
 paga → give, firma → write, se desmaya/duerme → lie, se esconde → hide, abraza → hug, besa → kiss, grita → scream, tiene frío → shiver,
-roba → grab, tira de algo → pull, come → eat, saluda militar → salute, presume → flex, aplaude → clap, de puntillas → sneak).
+roba → grab, tira de algo → pull, come → eat, saluda militar → salute, presume → flex, aplaude → clap, de puntillas → sneak, aprueba → thumbs_up).
+Recursos de dibujos (úsalos cuando encajen, como mucho 1–2 de cada por vídeo): en un beat `"freeze": "YEP. THAT'S ME."` (imagen congelada con
+rótulo y flecha, para el giro); en la mascota `"pov": true` (plano en primera persona: «you grab…», «you eat…»), `"sides": {{"left": "EGO",
+"right": "WALLET", "talk": "left"}}` (dos bandos discutiendo sobre sus hombros), `"glance": "left|right|up|down|cam"`; y `"grade": "party|boss|power|sad|night|sunset|warm|cool"`
+en el beat para cambiar el color del momento.
 Unas 6 palabras por beat como máximo. Usa solo escenarios 3D toon_* que muestren lo dicho. Prohibido mezclar objetos
 2D o sentarse sin asiento 3D. Reserva insert, crash y push para un cartel o pantalla del escenario que encaje.
 ESCENARIO = LO QUE SE DICE (la revisión visual rechaza si no cuadra): antes de elegir cada bg lee su descripción y comprueba que

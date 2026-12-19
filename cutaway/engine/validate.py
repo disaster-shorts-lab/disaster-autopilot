@@ -1007,7 +1007,7 @@ STAGE_FROM = "2026-12-19"
 POSES_3D = ("stand", "talk", "point", "think", "shrug", "jump", "fall", "dance", "panic", "cheer", "facepalm", "cross_arms", "wave",
             "recoil", "plead", "look", "walk", "run", "sit", "stand_up", "drink", "open_door", "kneel", "flex", "scream", "salute", "stretch",
             "hang", "hide", "bow", "kiss", "sneak", "spin", "lie", "shiver", "punch", "hug", "phone", "cover", "clap", "give", "grab", "write",
-            "pull", "eat")
+            "pull", "eat", "thumbs_up")
 HUMOR_TR = ("cut", "auto", "whippan", "punch", "spin", "swipe", "glitch", "iris", "smash", "blink", "whipv", "star")   # transiciones del humor (19-12-2026)
 _KIT_INDOOR: dict[str, bool] | None = None
 
@@ -1029,6 +1029,37 @@ def _kit_props() -> set[str]:
         src = (STAGES_FILE.parent / "KitSets.ts").read_text(encoding="utf-8")
         _KIT_PROPS = set(re.findall(r"^  ([a-z_0-9]+)\(A, k", src, re.M))
     return _KIT_PROPS
+
+
+LOOK_GRADES = ("base", "party", "boss", "power", "sad", "night", "sunset", "warm", "cool", "none")   # = Toon3D.GRADES
+GLANCES = ("left", "right", "up", "down", "cam")
+
+
+def _look_rules(ep: dict, errs: list[str]) -> None:
+    """Acabado de dibujos (19-12-2026): `freeze` («ese soy yo», texto ≤ 40), `grade` (color del momento), y en la mascota `pov`
+    (plano en primera persona), `sides` (dos bandos sobre los hombros) y `glance` (a dónde mira). Solo en escenarios 3D."""
+    for s in ep.get("scenes") or []:
+        v = s.get("visual") or {}
+        for i, b in enumerate(v.get("beats") or []):
+            where = f"escena {s.get('id')} beat {i}"
+            in3d = str(b.get("bg") or v.get("bg") or "").startswith("toon_")
+            fz = b.get("freeze")
+            if fz is not None and (not isinstance(fz, str) or not 2 <= len(fz) <= 40 or not in3d):
+                errs.append(f"{where}: freeze es el rótulo del «ese soy yo» (2–40 letras) y solo en escenarios 3D")
+            if b.get("grade") is not None and b["grade"] not in LOOK_GRADES:
+                errs.append(f"{where}: grade «{b['grade']}» no existe (hay: {', '.join(LOOK_GRADES)})")
+            gs = b.get("graphic") if isinstance(b.get("graphic"), list) else [b.get("graphic")]
+            for g in gs:
+                if not isinstance(g, dict) or g.get("type") != "mascot":
+                    continue
+                if g.get("glance") is not None and g["glance"] not in GLANCES:
+                    errs.append(f"{where}: glance «{g['glance']}» no existe (hay: {', '.join(GLANCES)})")
+                sd = g.get("sides")
+                if sd is not None and (not isinstance(sd, dict) or not sd.get("left") or not sd.get("right") or sd.get("talk") not in (None, "left", "right")
+                                       or len(str(sd["left"])) > 14 or len(str(sd["right"])) > 14 or not in3d):
+                    errs.append(f"{where}: sides = {{\"left\": \"EGO\", \"right\": \"WALLET\", \"talk\": \"left|right\"}} (≤ 14 letras cada uno, solo 3D)")
+                if g.get("pov") and (not in3d or b.get("insert") or b.get("stage")):
+                    errs.append(f"{where}: pov solo en escenarios 3D, sin insert ni stage")
 
 
 def _stage_rules(ep: dict, errs: list[str]) -> None:
@@ -1332,6 +1363,7 @@ def validate(ep: dict) -> list[str]:
     _lights_rules(ep, errs)
     _door_rules(ep, errs)
     _stage_rules(ep, errs)
+    _look_rules(ep, errs)
     errs.extend(narrated_actions(ep))
     _path_rules(ep, errs)
     _humor_rules(ep, errs)

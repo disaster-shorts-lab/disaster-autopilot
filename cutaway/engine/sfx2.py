@@ -262,6 +262,17 @@ def render_sound(name: str, dur: float, seed: int) -> np.ndarray:
     return ONESHOTS[name](seed)
 
 
+def record_scratch(seed: int = 0) -> np.ndarray:
+    """Disco rayado del meme «ese soy yo» (19-12-2026): ruido filtrado con un barrido de tono adelante-atrás, 0,32 s."""
+    rng = np.random.default_rng(seed); n = int(SR * 0.32); tt = np.arange(n) / SR
+    f = 380 + 1500 * np.abs(np.sin(tt / 0.32 * math.pi * 1.5))
+    ph = 2 * math.pi * np.cumsum(f) / SR
+    x = np.sin(ph) * 0.5 + rng.standard_normal(n) * 0.35
+    x = np.convolve(x, np.ones(6) / 6, mode="same")
+    env = np.minimum(1, tt / 0.01) * np.exp(-tt * 5)
+    return (x * env * 0.6).astype(np.float32)
+
+
 def chiptune(mode: str, seed: int = 0) -> np.ndarray:
     """Sonido de marcador retro inventado (19-12-2026): arpegio de onda cuadrada que sube (level_up, extra_life, player1, combo),
     baja (game_over) o un «tin» de puntos (hud). Notas propias, ninguna melodía de juegos reales."""
@@ -319,6 +330,8 @@ def scene_extras(buf: np.ndarray, v: dict, si: int, start: float, dur: float) ->
         for k, b in enumerate(v.get("beats") or []):
             at = float(b.get("at", 0.0))
             gs = b.get("graphic") if isinstance(b.get("graphic"), list) else ([b["graphic"]] if b.get("graphic") else [])
+            if b.get("freeze"):   # «ese soy yo»: disco rayado justo cuando se congela la imagen
+                place(record_scratch(si * 31 + k), at + 0.38, 0.4)
             if b.get("bg") == "storm" or (k == 0 and v.get("bg") == "storm"):
                 place(_fade(render_sound("rain", min(dur - at, 6.0), si * 7 + k)), at, 0.35); place(render_sound("thunder", 2.5, si * 9 + k), at + 0.4, 0.5)
             for j, g in enumerate(gs):

@@ -18,6 +18,7 @@ import { setStudio, studioShader, studioUniforms } from "./ClayDepth";
 import { coverage } from "./RayCoverage";
 import { sweep, SWEEP } from "./CutMotion";
 import { frameCast } from "./Framing";
+import { buildMotes, cartoonPass, popScale } from "./Cartoon";
 import { has, cutFix } from "./upgrades";
 import { installKitSets, kitPiece, CROWD, type CrowdUp } from "./KitSets";
 import { animateStage, buildStage, fitStage, placeStage, stageFocus, stageStep, STAGES } from "./Stage3D";
@@ -2631,7 +2632,7 @@ export const TOON_SETS = Object.keys(SETS);
 export type Outfit = { kind?: "jersey" | "hero"; c1?: string; c2?: string; num?: string; scarf?: boolean };
 export type Person3D = { fx: number; pose: string; mood: string; prop?: string; bt: number; size?: number; face?: number; outfit?: Outfit;
   path?: [number, number][]; dur?: number; heading?: number; dist?: number; fixed?: boolean; turn?: number;
-  from?: string };   // pose del beat anterior: la nueva se alcanza desde ella con un muelle (19-12-2026, movimiento de dibujos)
+  from?: string; glance?: string; pov?: boolean; sides?: { left: string; right: string; talk?: string } };   // pose del beat anterior: la nueva se alcanza desde ella con un muelle (19-12-2026, movimiento de dibujos)
 const RIG: Record<string, [number, number, number, number, number, number]> = {   // brazo izq (hombro, codo), brazo der, inclinación cabeza, agacharse
   recoil: [71, 48, 85, 40, -17, 0], plead: [33, 86, 33, 86, 12, 0], look: [8, 10, 31, 75, -16, 0],
   stand: [8, 10, 8, 10, 0, 0], talk: [20, 60, -10, 5, 0, 0], point: [10, 15, 160, 10, -6, 0], think: [25, 120, 10, 20, -10, 0], shrug: [60, 110, 60, 110, 8, 0],
@@ -2639,7 +2640,7 @@ const RIG: Record<string, [number, number, number, number, number, number]> = { 
   panic: [150, 30, 150, 30, 0, 6], cheer: [165, 10, 165, 10, -8, 0], facepalm: [10, 15, 120, 130, 14, 0], cross_arms: [60, 120, 60, 120, 0, 0], wave: [8, 10, 150, -40, 0, 0],
   kneel: [10, 20, 75, 25, 10, 0],   // de rodilla (pedida): el brazo derecho adelante con el anillo
   // movimientos nuevos (19-12-2026, Luis: «mira el canal, haz la lista de los que faltan y añádelos»)
-  flex: [95, 120, 95, 120, -4, 0], scream: [125, 20, 125, 20, -20, 0], salute: [8, 10, 72, 165, -4, 0], stretch: [170, 5, 170, 5, -12, 0],
+  flex: [95, 120, 95, 120, -4, 0], scream: [125, 20, 125, 20, -20, 0], salute: [8, 10, 72, 165, -4, 0], thumbs_up: [8, 10, 40, 118, -6, 0], stretch: [170, 5, 170, 5, -12, 0],
   hang: [172, 0, 172, 0, -6, 0], hide: [150, 110, 150, 110, 12, 0], bow: [20, 30, 30, 80, 14, 0], kiss: [15, 40, 15, 40, -6, 0],
   sneak: [70, 100, 70, 100, 6, 0], spin: [100, 10, 100, 10, 0, 0], lie: [30, 10, 30, 10, 0, 0], shiver: [12, 10, 12, 10, 6, 0],
   punch: [8, 10, 8, 10, -4, 0], hug: [8, 10, 8, 10, -4, 0], phone: [8, 10, 8, 10, 10, 0], cover: [8, 10, 8, 10, 12, 0], clap: [8, 10, 8, 10, -4, 0],
@@ -2655,7 +2656,7 @@ export const POSE_ALIAS: Record<string, string> = { dead: "lie", faint: "lie", s
   pay: "give", sign: "write", yawn: "stretch", duck: "hide", tiptoe: "sneak", twirl: "spin", hold: "give", steal: "grab", cold: "shiver" };
 export const POSES_3D = ["stand", "talk", "point", "think", "shrug", "jump", "fall", "dance", "panic", "cheer", "facepalm", "cross_arms", "wave",
   "recoil", "plead", "look", "walk", "run", "sit", "stand_up", "drink", "open_door", "kneel", "flex", "scream", "salute", "stretch", "hang", "hide",
-  "bow", "kiss", "sneak", "spin", "lie", "shiver", "punch", "hug", "phone", "cover", "clap", "give", "grab", "write", "pull", "eat"] as const;
+  "bow", "kiss", "sneak", "spin", "lie", "shiver", "punch", "hug", "phone", "cover", "clap", "give", "grab", "write", "pull", "eat", "thumbs_up"] as const;
 /** Acciones de la vida diaria (19-12-2026, Luis: «que puedan estar sentados, que se levanten, abrir una puerta, beber agua…»).
  *  `sit` (sentado en una silla que aparece debajo: nunca flota), `stand_up` (se levanta de la silla en 0,7 s), `drink` (se lleva la
  *  botella o el vaso a la boca, echa la cabeza atrás y baja; en bucle de 2,2 s) y `open_door` (alarga el brazo y empuja la puerta del
@@ -2918,7 +2919,7 @@ function buildEarl3D(k: Kit) {
   const torso = k.group(0, 0.7, 0, body);
   const shirt = new THREE.Mesh(new THREE.CapsuleGeometry(0.26, 0.32, 6, 16), P); shirt.position.y = 0.33; shirt.scale.set(1.05, 1, 0.8); shirt.castShadow = true; shirt.add(new THREE.Mesh(shirt.geometry, OUT(0.035))); torso.add(shirt);
   const kit = teamKit(k, torso, 0.26, 0.33, 1.08, 0.98);   // equipación de parodia (S4)
-  k.mesh(new THREE.SphereGeometry(0.2, 20, 14), 0xffffff, 0, 0.2, 0.1, 0.03, torso).scale.set(1.05, 1, 0.7);   // barriga con camiseta blanca
+  const belly = k.mesh(new THREE.SphereGeometry(0.2, 20, 14), 0xffffff, 0, 0.2, 0.1, 0.03, torso); belly.scale.set(1.05, 1, 0.7); belly.userData.jig = "belly";   // barriga con camiseta blanca (con inercia, Cartoon.ts)
   k.box(0.26, 0.42, 0.06, 0xffffff, 0, 0.42, 0.2, 0.03, torso);
   k.box(0.56, 0.07, 0.44, 0x5a3a1a, 0, 0.04, 0.02, 0.02, torso); k.box(0.1, 0.08, 0.05, 0xd8b23a, 0, 0.04, 0.24, 0.01, torso);
   const arm = (x: number) => {
@@ -2949,10 +2950,11 @@ function buildEarl3D(k: Kit) {
   const beard = k.mesh(new THREE.SphereGeometry(0.306, 20, 14, Math.PI * 0.1, Math.PI * 0.8, Math.PI * 0.62, Math.PI * 0.36), HA, 0, 0.29, 0.02, 0.03, head);
   k.mesh(new THREE.SphereGeometry(0.32, 20, 14, Math.PI * 1.15, Math.PI * 0.7, Math.PI * 0.3, Math.PI * 0.5), HA, 0, 0.26, -0.03, 0.03, head);   // mullet por detrás
   k.ball(0.06, 0xf07a6a, 0, 0.28, 0.3, head);   // nariz quemada
-  const cap = k.mesh(new THREE.SphereGeometry(0.315, 22, 12, 0, Math.PI * 2, 0, Math.PI * 0.42), 0xd6262e, 0, 0.36, 0, 0.035, head);
-  k.box(0.42, 0.03, 0.3, 0xd6262e, 0, 0.47, 0.3, 0.015, head).rotation.x = 0.15;
+  const capG = k.group(0, 0.3, 0, head); capG.userData.jig = "hat";   // gorra con inercia (Cartoon.ts): gira sobre la cabeza
+  const cap = k.mesh(new THREE.SphereGeometry(0.315, 22, 12, 0, Math.PI * 2, 0, Math.PI * 0.42), 0xd6262e, 0, 0.06, 0, 0.035, capG);
+  k.box(0.42, 0.03, 0.3, 0xd6262e, 0, 0.17, 0.3, 0.015, capG).rotation.x = 0.15;
   label(k, ["USA"], 0.24, 0.12, "#ffffff", "#d6262e", 0, 0, 0).removeFromParent();
-  const usa = label(k, ["USA"], 0.22, 0.11, "#ffffff", "#d6262e", 0, 0.58, 0.27); usa.removeFromParent(); usa.rotation.x = -0.45; head.add(usa);
+  const usa = label(k, ["USA"], 0.22, 0.11, "#ffffff", "#d6262e", 0, 0.28, 0.27); usa.removeFromParent(); usa.rotation.x = -0.45; capG.add(usa);
   // corona de cartón dorada (vídeo del CAPTCHA): encima de la gorra, solo con prop "crown"
   const crown = k.group(0, 0.6, 0, head); crown.visible = false;
   k.mesh(new THREE.CylinderGeometry(0.24, 0.22, 0.1, 24, 1, true), 0xf2c84a, 0, 0, 0, 0.02, crown).material = T(0xf2c84a);
@@ -3657,10 +3659,11 @@ function makePost(w: number, h: number): Post {
   const studio = has("clay_depth") ? studioUniforms(new THREE.DepthTexture(w, h, THREE.UnsignedIntType)) : undefined;
   if (studio) rtC.depthTexture = studio.depthMap.value;
   const mat = new THREE.ShaderMaterial({
-    uniforms: { ...studio, tC: { value: rtC.texture }, tN: { value: rtN.texture }, px: { value: new THREE.Vector2(1 / w, 1 / h) }, pn: { value: new THREE.Vector2(2 / w, 2 / h) } },
+    uniforms: { ...studio, tC: { value: rtC.texture }, tN: { value: rtN.texture }, px: { value: new THREE.Vector2(1 / w, 1 / h) }, pn: { value: new THREE.Vector2(2 / w, 2 / h) }, ...lookUniforms() },
     vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }",
     fragmentShader: `uniform sampler2D tC; uniform sampler2D tN; uniform vec2 px; uniform vec2 pn; varying vec2 vUv;
       ${studio ? studioShader : ""}
+      ${LOOK_GLSL_HEAD}
       vec4 N(vec2 o){ return texture2D(tN, vUv + o * pn); }
       vec4 C(vec2 o){ return texture2D(tC, vUv + o * px); }
       float L(vec4 c){ return dot(c.rgb, vec3(0.299, 0.587, 0.114)) + 0.35 * c.a; }
@@ -3676,14 +3679,15 @@ function makePost(w: number, h: number): Post {
         vec4 B = A * 0.5 + 0.25 * (C(dir * -0.5) + C(dir * 0.5));
         float lb = L(B); return (lb < lo || lb > hi) ? A : B;
       }
+      ${studio ? LOOK_GLSL_DEPTH : "vec4 dof(vec4 c){ return c; } vec3 rayLight(){ return vec3(0.); }"}
       void main(){
-        vec4 c = fxaa(); float k = 1.0;
+        vec4 c = dof(fxaa()); float k = 1.0;
         vec4 r = N(vec2(k,0.)), l = N(vec2(-k,0.)), u = N(vec2(0.,k)), d = N(vec2(0.,-k));
         float ok = step(0.5, min(min(r.a, l.a), min(u.a, d.a)));
         float cv = ((r.x - l.x) + (u.y - d.y)) * ok;               // >0 canto convexo, <0 hueco
         cv = clamp(cv * 2.2, -0.7, 0.7);
         float m = cv > 0.0 ? 1.0 + cv * 0.42 : 1.0 + cv * 0.75;
-        gl_FragColor = vec4(${studio ? "studio(c.rgb * m)" : "c.rgb * m"}, c.a);
+        gl_FragColor = vec4(look(${studio ? "studio(c.rgb * m)" : "c.rgb * m"} + rayLight()), c.a);
         #include <colorspace_fragment>
       }`,
     depthTest: false, depthWrite: false, transparent: true,
@@ -3691,6 +3695,84 @@ function makePost(w: number, h: number): Post {
   const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat); const scene = new THREE.Scene(); scene.add(quad);
   return { studio, rtC, rtN, quad, scene, cam: new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), nmat: new THREE.MeshNormalMaterial() };
 }
+// Acabado de cine (19-12-2026, Luis: «haz las 10»): desenfoque de fondo en los primeros planos, color según el momento, rayos de luz
+// entre los huecos del cielo y fotograma de impacto (blanco y negro con rayos) en golpes, caídas y gritos. Todo en el mismo pase final.
+type LookIn = { hero: { X: number; Z: number; pose: string; bt: number; mood: string } | null; close: boolean; base: string; indoor: boolean;
+  tod?: string; party: boolean; grade?: string; stage: string };
+/** Color según el momento: [saturación, calidez, contraste, exposición] y tinte. `grade` del beat manda si lo escribe el guion. */
+export const GRADES: Record<string, [number, number, number, number, [number, number, number]]> = {
+  base: [1.06, 0.15, 1.03, 1, [1, 1, 1]], party: [1.25, 0.5, 1.08, 1, [1.05, 0.95, 1.1]], boss: [1.15, 0.3, 1.12, 0.98, [1.12, 0.92, 0.9]],
+  power: [1.4, 0.4, 1.06, 1.06, [1.05, 1, 1.08]], sad: [0.6, -0.5, 0.95, 0.95, [0.92, 0.97, 1.08]], night: [0.92, -0.3, 1.05, 1, [0.95, 0.98, 1.1]],
+  sunset: [1.12, 0.6, 1.04, 1, [1.06, 0.98, 0.94]], warm: [1.1, 0.7, 1.03, 1.02, [1.06, 1, 0.94]], cool: [0.95, -0.5, 1.04, 1, [0.94, 1, 1.08]], none: [1, 0, 1, 1, [1, 1, 1]],
+};
+export function gradeFor(i: Pick<LookIn, "hero" | "base" | "tod" | "party" | "grade" | "stage">): string {
+  if (i.grade && GRADES[i.grade]) return i.grade;
+  const [st, step] = i.stage.split(":");
+  if (st === "powerup" && step !== "eat") return "power";
+  if (st === "boss_fight" || i.base === "toon_bosslair") return "boss";
+  if (i.party) return "party";
+  if (i.hero && (i.hero.mood === "sad" || i.hero.mood === "cry")) return "sad";
+  if (i.tod === "night") return "night";
+  if (i.tod === "sunset") return "sunset";
+  return "base";
+}
+/** Fotograma de impacto: 1 = blanco y negro, 2 = invertido; 0 = normal. Dos imágenes (a 15 por segundo) al empezar el golpe. */
+export function impactAt(pose: string, bt: number, stage = ""): number {
+  const [st, step, sbt] = stage.split(":");
+  const u = st === "boss_fight" && step === "hit" ? Number(sbt) - 0.12 : pose === "fall" ? bt - 0.32 : pose === "punch" || pose === "scream" ? bt - 0.1 : -1;
+  return u >= 0 && u < 1 / 15 ? 1 : u >= 1 / 15 && u < 2 / 15 ? 2 : 0;
+}
+const MOTE_SETS = new Set(["toon_mushroomwoods", "toon_bosslair", "toon_forest", "toon_attic", "toon_garage", "toon_cabin", "toon_clubhall", "toon_karaoke", "toon_stash"]);
+const RAY_SETS: Record<string, number> = { toon_mushroomwoods: 0.5, toon_forest: 0.45, toon_swamp: 0.4, toon_campsite: 0.4 };
+function setLook(u: Record<string, THREE.IUniform>, c: THREE.PerspectiveCamera, i: LookIn) {
+  const g = GRADES[gradeFor(i)];
+  (u.grade.value as THREE.Vector4).set(g[0], g[1], g[2], g[3]); (u.tint.value as THREE.Vector3).set(...g[4]);
+  const head = i.hero ? new THREE.Vector3(i.hero.X, 1.45, i.hero.Z) : null;
+  u.dofFocus.value = head ? c.position.distanceTo(head) : 0;
+  u.dofAmt.value = head && i.close ? 7 : 0;
+  const imp = i.hero ? impactAt(i.hero.pose, i.hero.bt, i.stage) : 0;
+  u.impact.value = imp;
+  if (imp && head) { const q = head.clone().project(c); (u.impC.value as THREE.Vector2).set(q.x * 0.5 + 0.5, q.y * 0.5 + 0.5); }
+  u.rays.value = !i.indoor && i.tod !== "night" ? RAY_SETS[i.base] ?? 0 : 0;
+}
+function lookUniforms() {
+  return { dofFocus: { value: 0 }, dofAmt: { value: 0 }, grade: { value: new THREE.Vector4(1, 0, 1, 1) }, tint: { value: new THREE.Vector3(1, 1, 1) },
+    impact: { value: 0 }, impC: { value: new THREE.Vector2(0.5, 0.5) }, sunUv: { value: new THREE.Vector2(0.8, 0.95) }, rays: { value: 0 } };
+}
+const LOOK_GLSL_HEAD = `uniform float dofFocus; uniform float dofAmt; uniform vec4 grade; uniform vec3 tint; uniform float impact; uniform vec2 impC; uniform vec2 sunUv; uniform float rays;
+  vec3 look(vec3 rgb){
+    rgb *= grade.w * tint;
+    rgb = mix(vec3(0.18), rgb, grade.z);
+    float l = dot(rgb, vec3(0.2126, 0.7152, 0.0722));
+    rgb = max(vec3(0.), mix(vec3(l), rgb, grade.x));
+    rgb += vec3(0.04, 0.01, -0.03) * grade.y;
+    if (impact > 0.5) {
+      vec2 d = vUv - impC; float a = atan(d.y, d.x * 0.5625), r = length(d * vec2(1., 1.78));
+      float v = step(0.22, dot(rgb, vec3(0.2126, 0.7152, 0.0722)));
+      float line = step(0.82, fract(a * 6.3662 + 0.37 * fract(sin(floor(a * 6.3662) * 91.7) * 43758.5))) * smoothstep(0.18, 0.42, r);
+      v = clamp(v - line, 0., 1.);
+      rgb = vec3(impact > 1.5 ? 1. - v : v);
+    }
+    return rgb;
+  }`;
+const LOOK_GLSL_DEPTH = `float dist3(vec2 uv){ float d = texture2D(depthMap, uv).x; if (d >= 1.) return 1000.; vec4 q = toWorld * vec4(vec3(uv, d) * 2. - 1., 1.); return length(q.xyz / q.w - eye); }
+  vec4 dof(vec4 c){
+    if (dofAmt <= 0.) return c;
+    float d = dist3(vUv);
+    float coc = clamp((d - dofFocus) / max(dofFocus, 0.5) - 0.18, 0., 1.) * dofAmt;
+    if (coc < 0.6) return c;
+    vec4 acc = c; float n = 1.;
+    for (int i = 0; i < 12; i++) { float a = float(i) * 2.39996; float rr = sqrt((float(i) + 0.5) / 12.); vec2 o = vec2(cos(a), sin(a)) * rr * coc;
+      vec2 uv = vUv + o * px; if (dist3(uv) > dofFocus * 1.05) { acc += texture2D(tC, uv); n += 1.; } }
+    return acc / n;
+  }
+  vec3 rayLight(){
+    if (rays <= 0.) return vec3(0.);
+    vec2 dl = (sunUv - vUv) / 14.; vec2 uv = vUv; float acc = 0.; float w = 1.;
+    for (int i = 0; i < 14; i++) { uv += dl; float sky = step(1., texture2D(depthMap, clamp(uv, 0.001, 0.999)).x); acc += sky * w; w *= 0.9; }
+    float shaft = max(0., acc / 6.5 - 0.35);   // solo donde algo tapa parte del cielo (entre árboles): rayos, no velo
+    return vec3(1.0, 0.86, 0.6) * shaft * 0.45 * rays * smoothstep(1.1, 0.15, length((vUv - sunUv) * vec2(1., 1.78)));
+  }`;
 function renderCavity(r: THREE.WebGLRenderer, p: Post, s: THREE.Scene, c: THREE.Camera) {
   r.setClearColor(0x000000, 0);
   // El color ya calcula las sombras. Repetir el mapa 2048² para las normales
@@ -3784,10 +3866,10 @@ function buildDrop(k: Kit, kind: string, X: number, Z: number, seed: number) {
   return { g, step };
 }
 export const ON_TWOS = true;
-type Toon3DProps = { name: string; t: number; opacity?: number; size?: number; person?: Person3D | null; person2?: Person3D | null; shot?: number; insert?: string; move?: string; bt?: number; bd?: number; extras?: string[]; weather?: string; tod?: string; lights?: string; burst?: { kind: Burst; bt: number; seed: number }; who2?: string; drop?: { kind: string; bt: number; seed: number }; door?: string; stage?: { spec: string; bt: number; bd: number; partner?: string }; egg?: { kind: string; seed: number } };
+type Toon3DProps = { name: string; t: number; opacity?: number; size?: number; person?: Person3D | null; person2?: Person3D | null; shot?: number; insert?: string; move?: string; bt?: number; bd?: number; extras?: string[]; weather?: string; tod?: string; lights?: string; burst?: { kind: Burst; bt: number; seed: number }; who2?: string; drop?: { kind: string; bt: number; seed: number }; door?: string; stage?: { spec: string; bt: number; bd: number; partner?: string }; egg?: { kind: string; seed: number }; grade?: string };
 // Rapier (física 3D, rapier3d.ts) se carga antes de construir ningún escenario: así un escenario puede usar physicsDrop().
 export const Toon3D: React.FC<Toon3DProps> = (p) => (usePhysics() ? <Toon3DInner {...p} /> : null);
-const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, person, person2, shot = 0, insert, move: move0, bt = 0, bd = 2, extras, burst, who2, drop, weather, tod, lights, door, stage, egg }) => {
+const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, person, person2, shot = 0, insert, move: move0, bt = 0, bd = 2, extras, burst, who2, drop, weather, tod, lights, door, stage, egg, grade }) => {
   // con los dos personajes en plano, girar alrededor (orbit/spin) pone a uno detrás del otro: se cambia por un travelling lateral
   const move = person && person2 && (move0 === "orbit" || move0 === "spin") ? "track" : move0;
   const fastSweep = cutFix() && move === "whip" && bt < SWEEP;
@@ -3802,6 +3884,33 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
   const pRef = useRef<Post | null>(null);
   const b = useMemo(() => (SETS[name] ?? suburb)(), [name]);
   const e3 = useMemo(() => { const k = new Kit(); k.s = b.s; const actor = buildNarrator(k); if (actor) rimLight(actor.root); return actor; }, [b]);
+  // Dos bandos en pantalla (19-12-2026): dos mini protagonistas sobre los hombros, cada uno con su cartel, discutiendo
+  const sidesKey = person?.sides ? `${person.sides.left}|${person.sides.right}` : "";
+  const sides = useMemo(() => {
+    if (!sidesKey) return null;
+    const [lt, rt] = sidesKey.split("|");
+    return [[lt, "#d6262e"], [rt, "#2a8a4a"]].map(([txt, bg]) => {
+      const k = new Kit(); k.s = b.s; const a = buildNarrator(k); if (!a) return null; rimLight(a.root);
+      const tag = label(k, [String(txt).toUpperCase().slice(0, 14)], 0.62, 0.2, bg, "#ffffff", 0, 0, 0, 0, true);
+      return { a, tag, s0: a.root.scale.x };
+    });
+  }, [b, sidesKey]);
+  useLayoutEffect(() => () => { sides?.forEach((q) => { q?.a.root.removeFromParent(); q?.tag.removeFromParent(); }); }, [sides]);
+  const motes = useMemo(() => { const m = buildMotes(b.s); OUTSET.add(m.mat); return m; }, [b]);   // fuera del pase de normales (si no, salen como manchas oscuras)   // motas de polvo en la luz (salas oscuras, fiesta, bosque de setas, guarida)
+  // Plano en primera persona (19-12-2026, «POV»): brazos del protagonista vistos desde sus ojos, con lo que lleva en la mano
+  const pov = useMemo(() => {
+    const k = new Kit(); k.s = b.s; const g = k.group(0, 0, 0, b.s); g.visible = false; g.userData.air = true;
+    const col = NARRATOR === "rocco" ? [0x22a39a, 0x8e939c, 0x3a3d44] : [0xc8282e, 0xf2b88f, 0xf2b88f];
+    const arm = (side: number) => {
+      const a = k.group(0.3 * side, -0.55, -0.45, g); a.rotation.set(-1.05, 0, side * 0.16);
+      k.cyl(0.072, 0.062, 0.3, col[0], 0, 0.15, 0, a); k.cyl(0.056, 0.05, 0.2, col[1], 0, 0.38, 0, a);
+      const hand = k.group(0, 0.5, 0, a); const palm = k.ball(0.07, col[2], 0, 0, 0, hand); palm.scale.set(1, 1.1, 0.85);
+      return { a, hand };
+    };
+    const L = arm(-1), R = arm(1);
+    const props = commonProps(k, R.hand, 0.06) as Record<string, THREE.Object3D>;
+    return { g, L, R, props };
+  }, [b]);
   // hueco 2: el secundario del canal o, si el gráfico lo pide, alguien de la familia o la mascota (18-12-2026)
   const fam2 = who2 && (FAMILY_WHO as readonly string[]).includes(who2) ? who2 : "";
   const e2 = useMemo(() => { const k = new Kit(); k.s = b.s; const actor = fam2 ? buildCast2(k, fam2) : buildSecondary(k); if (actor) rimLight(actor.root); return actor; }, [b, fam2]);
@@ -3951,8 +4060,23 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
       hero = { ...hero, pose: sh.pose ?? hero.pose, mood: sh.mood ?? hero.mood, prop: sh.prop ?? hero.prop, bt: stS.sbt, turn: ps ? 0.5 * Math.atan2(ps.X - w1.X, ps.Z - w1.Z) : hero.turn };
       if (mate && w2) mate = { ...mate, pose: stS.step.roles?.partner === "cheer" ? "cheer" : mate.pose };
       animateStage(stObj!, stS.step, t, stS.sbt, w1);
+      if (stS.i === 0) stObj!.pieces.forEach((q) => { const s0 = (q.g.userData.s0 ??= q.g.scale.x) as number; q.g.scale.setScalar(s0 * Math.max(0.001, popScale(stage!.bt))); });   // las piezas aparecen con rebote
     }
-    if (hero && w1) { e3.pose(hero, t, mouth, w1.X, w1.Z); pivot = new THREE.Vector3(w1.X, 1.0, w1.Z); }
+    if (hero && w1) {
+      // mirada viva (19-12-2026): al otro personaje, a lo que cae del cielo
+      if (!hero.glance) { if (drop) hero = { ...hero, glance: "up" }; else if (w2 && person2) hero = { ...hero, glance: w2.X > w1.X ? "right" : "left" }; }
+      e3.pose(hero, t, mouth, w1.X, w1.Z); pivot = new THREE.Vector3(w1.X, 1.0, w1.Z);
+      const ju = hero.pose === "jump" ? (hero.bt % 1) : -1, air = ju > 0.18 && ju < 0.78 ? Math.sin(((ju - 0.18) / 0.6) * Math.PI) * 0.5 : 0;
+      cartoonPass(e3.root, hero, t, rigFor, air);   // manos con forma, estirones e inercia (Cartoon.ts)
+    }
+    sides?.forEach((q, i) => {
+      if (!q) return; const on = !!(hero?.sides && w1 && !insert && !hero.pov); q.a.root.visible = on; q.tag.visible = on; if (!on) return;
+      const side = i ? 1 : -1, talk = hero!.sides!.talk === (i ? "right" : "left"), X = w1!.X + side * 0.62, Z = w1!.Z + 0.12;
+      const mp: Person3D = { fx: 0.5, pose: talk ? (Math.floor(t * 1.3 + i) % 2 ? "point" : "plead") : "cross_arms", mood: talk ? (i ? "smug" : "angry") : "bored", bt: hero!.bt, from: "stand", turn: -side * 0.55, glance: i ? "left" : "right" };
+      q.a.pose(mp, t, talk ? mouth : 0, X, Z + 0.25); q.a.root.scale.setScalar(q.s0 * 0.36 * (talk ? 1.08 : 1));
+      const hover = 1.18 + 0.04 * Math.sin(t * 3 + i * 2); q.a.root.position.y = hover;
+      q.tag.position.set(X, hover - 0.12, Z + 0.45); q.tag.rotation.set(0, 0, 0);
+    });
     { // la gente del sitio mira al protagonista cuando hace algo gordo (19-12-2026)
       const big = !!hero && !insert && (["fall", "dance", "jump", "cheer", "scared"].includes(String(hero.pose)) || ["shock", "angry", "scared", "evil", "love"].includes(String(hero.mood)) || !!drop);
       CROWD.on = big && !!w1; CROWD.x = w1?.X ?? 0; CROWD.z = w1?.Z ?? 0; CROWD.since = t - (hero?.bt ?? 0);
@@ -3969,7 +4093,8 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
     if (e2) e2.root.visible = !!person2;
     if (e2 && person2 && w2) {   // el secundario: mismo suelo, misma escala; la cámara mira al punto medio entre los dos
       const m2 = mate ?? person2;
-      e2.pose(w1 && !(m2.pose === "walk" || m2.pose === "run") ? { ...m2, turn: 0.6 * Math.atan2(w1.X - w2.X, w1.Z - w2.Z) } : m2, t, mouth2, w2.X, w2.Z);
+      const p2 = w1 && !(m2.pose === "walk" || m2.pose === "run") ? { ...m2, turn: 0.6 * Math.atan2(w1.X - w2.X, w1.Z - w2.Z), glance: m2.glance ?? (w1.X > w2.X ? "right" : "left") } : m2;
+      e2.pose(p2, t, mouth2, w2.X, w2.Z); cartoonPass(e2.root, p2, t, rigFor);
       pivot = pivot ? pivot.add(new THREE.Vector3(w2.X, 1.0, w2.Z)).multiplyScalar(0.5) : new THREE.Vector3(w2.X, 1.0, w2.Z);
     }
     // cámara: deriva lateral lenta y acercamiento; el punto de mira no se mueve (el suelo bajo Earl casi no se desliza)
@@ -4010,6 +4135,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
     }
     if (dropSet) { dropSet.g.visible = !!drop; if (drop) dropSet.step(drop.bt); }
     const cast = [w1, w2].flatMap(w => w ? [w] : []);
+    if (sides && hero?.sides && w1 && !hero.pov) [-1, 1].forEach((sd) => cast.push({ X: w1.X + sd * 0.8, Z: w1.Z }));   // los dos bandos entran en plano
     if (stS && stSlots) {   // encuadre de la acción: wide = toda la gente; two = el protagonista y su pareja (o el primer papel)
       const ids = Object.keys(stS.def.roles), two = stS.step.shot === "two";
       const pick = two ? [stSlots.partner ?? stSlots[ids[0]]] : ids.map((i) => stSlots![i]);
@@ -4020,7 +4146,19 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
       cast.push({X: x, Z: z});
     }
     if (!insert && !stF && move !== "face" && (cutFix() || move !== "whip" || btq >= 0.25)) frameCast(c, cast, PERSON_M);
+    pov.g.visible = false;
+    if (hero?.pov && w1 && !insert && !stF) {   // POV: cámara en sus ojos mirando hacia el sitio; él no sale, sus brazos sí
+      c.position.set(w1.X, 1.6, w1.Z); confine(c.position, room); c.fov = 66; c.updateProjectionMatrix();
+      c.lookAt(w1.X + 0.15 * Math.sin(t * 0.6), 1.32 + 0.03 * Math.sin(t * 1.7), w1.Z - 5); c.updateMatrixWorld();
+      e3.root.visible = false; pov.g.visible = true; pov.g.position.copy(c.position); pov.g.quaternion.copy(c.quaternion);
+      const up = ["eat", "drink", "phone"].includes(String(hero.pose)) ? Math.min(1, hero.bt / 0.4) * (0.75 + 0.25 * Math.sin(t * 4.2)) : 0;
+      const bob = hero.pose === "walk" || hero.pose === "run" ? Math.sin(t * (hero.pose === "run" ? 11 : 7)) : 0;
+      pov.R.a.rotation.set(-1.05 - 0.35 * up + 0.08 * bob, 0, 0.16 + 0.3 * up); pov.L.a.rotation.set(-1.05 - 0.08 * bob + 0.05 * Math.sin(t * 2.3), 0, -0.16);
+      Object.entries(pov.props).forEach(([kk, o]) => { o.visible = kk === hero!.prop; });
+      pov.g.updateMatrixWorld(true);
+    }
     const haze = atm.update(b.s, weather, tod, !!room, c, t);
+    motes.update(c, t, !insert && !weather && (MOTE_SETS.has(toonBase(b.name)) || lights === "party" || tod === "night" && !!room));
     party.update(b.s, (lights === "party" || stS?.step.lights === "party") && !insert, t, w1?.X ?? 0, w1?.Z ?? 0, room ? room.ceil : 7, room ? room.hx : 6, c, !!room);
     const sb = !burst && stS?.step.burst && !stF ? { kind: stS.step.burst as Burst, bt: stS.sbt, seed: 7 } : burst;
     fx.update(sb && w1 && !insert ? sb.kind : null, sb?.bt ?? 0, w1?.X ?? 0, w1?.Z ?? 0, c, sb?.seed ?? 0, PERSON_M);
@@ -4030,6 +4168,12 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
         const base = toonBase(b.name);
         setStudio(p.studio, c, base, room, haze ?? HORIZON[base] ?? 0xe2f3ff, insert && b.focus ? [] : cast);
       }
+      setLook((p.quad.material as THREE.ShaderMaterial).uniforms, c, {
+        hero: hero && w1 && !insert ? { X: w1.X, Z: w1.Z, pose: String(hero.pose), bt: hero.bt, mood: String(hero.mood) } : null,
+        close: !insert && (move === "face" || !!hero?.pov || (stS ? stS.step.shot !== "wide" : false) || (size ?? 0) >= 0.4),
+        base: toonBase(b.name), indoor: !!room, tod, party: lights === "party" || stS?.step.lights === "party", grade,
+        stage: stS ? `${stS.def === STAGES.boss_fight ? "boss_fight" : stS.def === STAGES.powerup ? "powerup" : ""}:${stS.step.n}:${stS.sbt.toFixed(3)}` : "",
+      });
       renderCavity(rRef.current, p, b.s, c);
     } else rRef.current.render(b.s, c);
     stOcc.forEach((o) => { o.visible = true; });

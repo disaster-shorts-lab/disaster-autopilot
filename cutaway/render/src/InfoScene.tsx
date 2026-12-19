@@ -15,12 +15,31 @@ import { LEN2 } from "./Vehicles2";
 import { COMEDY_GRAPHICS, ComedyLayer, GroundCtx, EARL_SIZE } from "./Comedy";
 // tamaño del personaje del plano (o el elegido para Earl): la cámara 3D se ajusta a él
 // Earl en 3D (prototipo 11-12-2026): el gráfico mascota con look "3d" lo dibuja el escenario 3D, no el SVG
+/** Rótulo del «ese soy yo»: velo cálido de foto congelada, cartel blanco que entra de golpe y flecha roja a la cabeza. */
+const FreezeTag: React.FC<{ text: string; at: { x: number; y: number; h: number }; bt: number }> = ({ text, at, bt }) => {
+  const k = Math.min(1, bt / 0.12), side = at.x > SW / 2 ? -1 : 1, hx = at.x, hy = at.y - at.h * 0.85;
+  const words0 = String(text).toUpperCase().slice(0, 40), fs = Math.min(56, 820 / Math.max(8, words0.length)), bw = Math.min(520, words0.length * fs * 0.62 + 70);
+  const bx = Math.max(bw / 2 + 30, Math.min(SW - bw / 2 - 30, hx + side * 240)), by = Math.max(720, hy - 170);
+  return <>
+    <div style={{ position: "absolute", inset: 0, background: "rgba(255,214,150,0.16)", mixBlendMode: "multiply" }} />
+    <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}>
+      <g transform={`translate(${bx},${by}) scale(${0.6 + 0.4 * k}) rotate(${-3 * side})`} opacity={k}>
+        <rect x={-bw / 2} y={-52} width={bw} height={104} rx={10} fill="#fff" stroke="#111" strokeWidth={8} />
+        <text y={20} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={fs} fill="#111">{words0}</text>
+      </g>
+      <path d={`M ${bx - side * bw * 0.3} ${by + 56} Q ${bx - side * bw * 0.45} ${(by + hy) / 2 + 40} ${hx + side * 70} ${hy}`} fill="none" stroke="#ff312d" strokeWidth={14} strokeLinecap="round"
+        strokeDasharray={900} strokeDashoffset={900 * (1 - Math.min(1, bt / 0.25))} />
+      {bt > 0.22 ? <path d={`M ${hx + side * 70} ${hy} l ${side * 4} ${-46} M ${hx + side * 70} ${hy} l ${side * 44} ${-10}`} stroke="#ff312d" strokeWidth={14} strokeLinecap="round" /> : null}
+    </svg>
+  </>;
+};
 const person3d = (gr: Record<string, unknown>[], bt: number) => {
   const g = gr.find((x) => x.type === "mascot" && !CAST2.includes(String(x.who)) && (x.look === "3d" || (x.who === "earl" && x.look !== "2d"))); if (!g) return null;   // Earl en 3D por defecto en escenarios 3D (Luis, 11-12-2026)
   const mv = g.move as [number, number] | undefined, md = (g.move_s as number) ?? 1.6, k = Math.min(1, Math.max(0, bt / md));
   const fx = mv ? mv[0] + (mv[1] - mv[0]) * (k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2) : ((g.x as number) ?? 0.5);
   return { fx, pose: (g.pose as string) ?? "stand", mood: (g.mood as string) ?? "smug", prop: (g.prop as string | undefined) ?? ({ drink: "water", eat: "burger", phone: "smartphone", call: "smartphone", give: "cash", pay: "cash" } as Record<string, string>)[String(g.pose)], bt, size: g.size as number | undefined, outfit: g.outfit as Outfit | undefined,
-    path: g.path as [number, number][] | undefined, dur: g.move_s as number | undefined, fixed: !!mv };
+    path: g.path as [number, number][] | undefined, dur: g.move_s as number | undefined, fixed: !!mv,
+    pov: !!g.pov, sides: g.sides as { left: string; right: string; talk?: string } | undefined, glance: g.glance as string | undefined };
 };
 // personaje secundario (cast: secondary, 14-12-2026): gráfico mascota con who "secondary", siempre en 3D
 export const CAST2 = ["secondary", "dad", "mom", "brother", "sister", "girlfriend", "dog", "cat", "cop", "boss", "doctor", "cashier", "grandma"];   // + reparto nuevo 19-12-2026   // familia y mascotas: 18-12-2026
@@ -963,7 +982,10 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
   const freeze = open0 && in3d && has("hook_freeze");
   const cover = freeze && t < 0.4;
   const recover = clamp((t - 0.4) / Math.max(0.01, Math.min(1, nextAt) - 0.4));
-  const worldT = freeze ? 2 / 15 + Math.max(0, t - 0.4) + (0.4 - 2 / 15) * recover : t;
+  // «Ese soy yo» (19-12-2026): `"freeze": "YEP. THAT'S ME."` en un beat 3D congela el mundo a los 0,45 s (la voz sigue), con rótulo y flecha
+  const fz = in3d ? (cur.b as { freeze?: string }).freeze : undefined;
+  const worldT0 = freeze ? 2 / 15 + Math.max(0, t - 0.4) + (0.4 - 2 / 15) * recover : t;
+  const worldT = fz ? Math.min(worldT0, cur.at + 0.45) : worldT0;
   const hero0 = person3d(cur.gr, worldT - cur.gAt + (actionOpen ? 0.4 : 0));   // action_open: el gesto ya está completo en el fotograma 0
   // movimiento de dibujos (19-12-2026): la pose nueva sale desde la del beat anterior (o desde estar de pie), con muelle
   const hero = hero0 ? { ...hero0, from: (prv ? person3d(prv.gr, 0)?.pose : undefined) ?? "stand" } : hero0;
@@ -982,7 +1004,7 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
     </svg>
     {/* escenarios 3D de dibujos: lienzo transparente entre el cielo (SVG de detrás) y los personajes (SVG de delante) */}
     {prv && prv.bg !== cur.bg && xfade < 1 && prv.bg.startsWith("toon_") && !camMove ? <Toon3D name={prv.bg} t={t} shot={k - 1} size={personSize(prv.gr)} person={person3d(prv.gr, t - prv.gAt)} person2={person3d2(prv.gr, t - prv.gAt)} who2={who2Of(prv.gr)} /> : null}
-    {cur.bg.startsWith("toon_") ? <Toon3D name={cur.bg} t={worldT} shot={shot?.k ?? k} insert={shot?.extra ? undefined : (cur.b as { insert?: string }).insert} extras={(cur.b as { extras?: string[] }).extras} move={camMove} bt={Math.max(0, worldT - cur.at)} bd={nextAt - cur.at} size={personSize(cur.gr)} person={hero} person2={((q) => q ? { ...q, from: (prv ? person3d2(prv.gr, 0)?.pose : undefined) ?? "stand" } : q)(person3d2(cur.gr, worldT - cur.gAt))} who2={who2Of(cur.gr)} weather={(cur.b as { weather?: string }).weather} tod={(cur.b as { time_of_day?: string }).time_of_day} lights={(cur.b as { lights?: string }).lights} door={(cur.b as { door?: string }).door} egg={(v as { egg?: { kind: string; seed: number } }).egg} stage={(cur.b as { stage?: string }).stage ? { spec: (cur.b as { stage?: string }).stage!, bt: Math.max(0, worldT - cur.at), bd: nextAt - cur.at, partner: (cur.b as { stage_partner?: string }).stage_partner } : undefined} drop={(cur.b as { drop?: string }).drop ? { kind: (cur.b as { drop?: string }).drop!, bt, seed: k * 7 + uid.length } : undefined} burst={burst ? { kind: burst, bt, seed: k * 13 + uid.length } : undefined} opacity={prv && prv.bg !== cur.bg && !camMove ? xfade : 1} /> : null}
+    {cur.bg.startsWith("toon_") ? <Toon3D name={cur.bg} t={worldT} shot={shot?.k ?? k} insert={shot?.extra ? undefined : (cur.b as { insert?: string }).insert} extras={(cur.b as { extras?: string[] }).extras} move={camMove} bt={Math.max(0, worldT - cur.at)} bd={nextAt - cur.at} size={personSize(cur.gr)} person={hero} person2={((q) => q ? { ...q, from: (prv ? person3d2(prv.gr, 0)?.pose : undefined) ?? "stand" } : q)(person3d2(cur.gr, worldT - cur.gAt))} who2={who2Of(cur.gr)} weather={(cur.b as { weather?: string }).weather} tod={(cur.b as { time_of_day?: string }).time_of_day} lights={(cur.b as { lights?: string }).lights} door={(cur.b as { door?: string }).door} egg={(v as { egg?: { kind: string; seed: number } }).egg} grade={(cur.b as { grade?: string }).grade} stage={(cur.b as { stage?: string }).stage ? { spec: (cur.b as { stage?: string }).stage!, bt: Math.max(0, worldT - cur.at), bd: nextAt - cur.at, partner: (cur.b as { stage_partner?: string }).stage_partner } : undefined} drop={(cur.b as { drop?: string }).drop ? { kind: (cur.b as { drop?: string }).drop!, bt, seed: k * 7 + uid.length } : undefined} burst={burst ? { kind: burst, bt, seed: k * 13 + uid.length } : undefined} opacity={prv && prv.bg !== cur.bg && !camMove ? xfade : 1} /> : null}
     <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}>
       <g transform={in3d ? undefined : `${sway} translate(${SW / 2},${SH / 2}) scale(${push * punch}) translate(${-SW / 2},${-SH / 2})`}>
         {prv && cur.changed && xfade < 1 ? <g transform={in3d ? undefined : `translate(${SW / 2},1000) scale(${1 + 0.12 * xfade}) translate(${-SW / 2},-1000)`}>{draw(prv, 1 - xfade, "o")}</g> : null}
@@ -1003,6 +1025,7 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
         frame={Math.round(t * fps)} fps={fps} opener={open0} elapsed={bt} /> :
       <Headline protect={protectTitle(cur.bg, cutFix(), camMove, (cur.b as { insert?: string }).insert)} cover={cover} b={cur.b} tag={cur.tag} bt={open0 ? bt + 1 : in3d ? bt + 0.16 : Math.max(0, bt - 0.12)} out={clamp((nextAt - t) / 0.12 + 0.0001)} light={LIGHT.has(cur.bg)} />}
     {cur.b.pop ? <Pop s={cur.b.pop} bt={bt} /> : null}
+    {fz && hero && bt >= 0.45 ? <FreezeTag text={fz} at={personOnSet(cur.bg, worldT, hero.fx, personSize(cur.gr))} bt={bt - 0.45} /> : null}
     {cur.b.flash && !open0 && !impact && bt < 0.25 ? <div style={{ position: "absolute", inset: 0, background: "#fff", opacity: 0.55 * (1 - bt / 0.25) }} /> : null}
   </div>;
 };

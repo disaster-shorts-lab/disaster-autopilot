@@ -243,6 +243,15 @@ Cambios grandes de aspecto (rediseñar personajes, estilo nuevo, personajes nuev
   dar), `grab` (robar, coger), `write` (firmar), `pull` (tirar de algo), `eat`. Alias: dead/faint/sleep→lie, struggle→pull, call→phone,
   pay→give, sign→write… (`POSE_ALIAS`). Los de brazos hacia delante giran el cuerpo 3/4 para que se lean de perfil. Lista en
   `validate.POSES_3D` = `Toon3D.POSES_3D`; objeto por defecto: eat→burger, phone→smartphone, give→cash.
+- **12 mejoras visuales** (Luis, 19-12-2026: «haz las 10»; `Cartoon.ts`, pase final de `Toon3D.tsx`, `FreezeTag` en InfoScene, control `validate._look_rules`):
+  solas (sin escribir nada): manos con forma (puño, señalar, pulgar, abierta; pose nueva `thumbs_up`), estirones del brazo en gestos rápidos,
+  inercia de gorra y barriga, mirada que sigue al otro personaje y a lo que cae (`drop`), fotograma de impacto en blanco y negro con rayos
+  (punch, scream, fall, golpe del `boss_fight`), fondo desenfocado en planos cerrados (`stage` two/detail, POV, tamaño ≥ 0,4), color según el
+  momento (fiesta, jefe, transformación, triste, noche, atardecer), rayos de luz entre árboles (bosques), motas de polvo en salas oscuras,
+  fiesta y guarida, y piezas de `stage` que aparecen con rebote. En el guion: beat `"freeze": "YEP. THAT'S ME."` (congela a los 0,45 s,
+  rótulo, flecha y disco rayado), `"grade": "party|boss|power|sad|night|sunset|warm|cool|none"`; en la mascota `"pov": true` (plano en primera
+  persona con sus brazos y lo que lleva; sin insert ni stage), `"sides": {"left": "EGO", "right": "WALLET", "talk": "left"}` (dos mini
+  protagonistas con cartel sobre los hombros, para los guiones de dos bandos) y `"glance": "left|right|up|down|cam"`.
 - **Objetos de mano** (18-12-2026): además de los de cada personaje, Earl, Rocco y Gary pueden llevar `prop`: burger, hotdog, coffee, taco, bag, megaphone, trophy, cash, popcorn, foam_finger (`COMMON_PROPS`, tamaño de dibujo animado). Van en la mano del brazo levantado (megáfono, trofeo y mano de espuma lucen con `point`/`cheer`).
 - **Equipación de parodia** (18-12-2026): en el gráfico mascota de Earl/Rocco, `"outfit": {"kind": "jersey", "c1": "#552583", "c2": "#fdb927", "num": "23", "scarf": true}` (colores del equipo y número; nunca escudo ni nombre oficial). Para fans de la NBA, NFL, NASCAR…
 - Escenarios 3D de dibujos (`toon_*`, `Toon3D.tsx`) y Earl 3D de dibujos (`buildEarl3D`) al 33 % del alto; acabado «clay»; objetos hechos de
