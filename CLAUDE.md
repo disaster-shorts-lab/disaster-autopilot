@@ -237,6 +237,11 @@ Cambios grandes de aspecto (rediseñar personajes, estilo nuevo, personajes nuev
   anticipación de 2 fotogramas, arco rápido y rebote del ~10 % que se asienta en 0,35 s (`spring`); en las poses quietas los brazos derivan
   2–4° y el del gesto marca el ritmo de la voz (`alive`); el peso pasa de un pie a otro, la cabeza asiente al hablar y al llegar andando las
   piernas se asientan (`settle`); al andar y correr los hombros giran contra las piernas. Vale para Earl, Rocco, Gary, la familia y el reparto.
+- **Acabado de la imagen** (Luis, 19-12-2026 21:59: «sigue mejorando cómo se ven los vídeos»; revisado sobre el vídeo de las setas): en todo
+  el 3D, viñeta suave (las esquinas bajan un 20 % y la vista va al personaje), sombras un pelo frías y resplandor de lo que brilla con color
+  (setas luminosas, gemas, neones, focos; el cielo y el blanco casi no, `glow()` en el pase final). El cartel grande del marcador `arcade`
+  ya no repite el titular («FINAL BOSS» bajo «FINAL BOSS YOUR LANDLORD», «PLAYER 1» bajo «PLAYER ONE», «+1 LIFE» bajo «BONUS HEART +1»:
+  `arcadeDupe`); si no coinciden, sale.
 - **Mejores movimientos** (Luis, 19-12-2026 21:43: «quiero mejores en los movimientos»; revisado con fotogramas seguidos): al andar y correr
   el cuerpo va 3/4 de cara a la cámara (`cheat3q`: antes iba de perfil o casi de espaldas), brazos con más vaivén y codo que se dobla al ir
   delante (`strideArms(…, s1)`), rodillas más altas, vaivén de cadera, y en la carrera más inclinación y vuelo en cada zancada; baile con
