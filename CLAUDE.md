@@ -294,6 +294,9 @@ Cambios grandes de aspecto (rediseñar personajes, estilo nuevo, personajes nuev
   o steam la cámara se acerca de golpe a su cara), el acompañante reacciona al `take` del protagonista (asco con ojos de corazón, susto con
   vapor o diablo, saluda si se va con globos…), la gente del sitio y el público se giran también con los gags (take, boom, zap, clones,
   fuegos, smash) y la explosión y lo que se rompe tienen su fotograma de impacto en blanco y negro.
+- **Sombreros y gafas** (19-12-2026): en la mascota `"hat": "cowboy|chef|party|helmet|grad|sunglasses"` (sombrero vaquero, gorro de cocinero,
+  gorro de fiesta, casco de astronauta, birrete, gafas de sol); van pegados a la cabeza y, salvo las gafas, sustituyen a la gorra mientras
+  duran (`Cartoon.hatPass`). Para el rodeo, la cocina, el cumpleaños, el espacio, la graduación, la playa…
 - **Objetos de mano** (18-12-2026): además de los de cada personaje, Earl, Rocco y Gary pueden llevar `prop`: burger, hotdog, coffee, taco, bag, megaphone, trophy, cash, popcorn, foam_finger (`COMMON_PROPS`, tamaño de dibujo animado). Van en la mano del brazo levantado (megáfono, trofeo y mano de espuma lucen con `point`/`cheer`).
 - **Equipación de parodia** (18-12-2026): en el gráfico mascota de Earl/Rocco, `"outfit": {"kind": "jersey", "c1": "#552583", "c2": "#fdb927", "num": "23", "scarf": true}` (colores del equipo y número; nunca escudo ni nombre oficial). Para fans de la NBA, NFL, NASCAR…
 - Escenarios 3D de dibujos (`toon_*`, `Toon3D.tsx`) y Earl 3D de dibujos (`buildEarl3D`) al 33 % del alto; acabado «clay»; objetos hechos de
