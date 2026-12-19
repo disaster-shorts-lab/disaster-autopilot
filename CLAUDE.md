@@ -5,6 +5,17 @@ que usa también ORYNAX (Rocco el mapache). Normas adelgazadas el 14-12-2026 par
 (análisis, corte transversal, infografía, 3D de investigación, viralidad de casos, nicho, partes) está en `docs/historico.md`; léelo solo si
 Luis vuelve a los casos reales. La tabla completa de errores está en `docs/errores.md`.
 
+## ⭐⭐ SERIE «SE COME ALGO RARO → HÉROE DE VIDEOJUEGO INVENTADO» (Luis, 19-12-2026 18:43: «haz más vídeos de este estilo»)
+Vale para las producciones que quedan del 19-12 (ORYNAX 23:00, Earl 00:00) y TODAS las del 20-12, en los dos canales, salvo que Luis diga otra cosa
+(manda sobre la dirección del 18-12 de zaza/alcohol). Idea: la primera sin `usado_por` de `ideas/serie/*.json` del canal (márcala con
+`"usado_por": "<episode_id>"` al usarla; las pruebas automáticas también tiran de ahí). Misma construcción que el de las setas: algo raro que
+se come (seta brillante, perrito de gasolinera, muestra gratis sin etiqueta, burrito de 11 minutos, chicle brillante, galleta de la suerte)
+→ `stage: powerup` → traje `hero` + gráfico `arcade` → espiral de 4–5 giros sin sentido → jefe final con `stage: boss_fight` y `arcade mode boss`
+→ final que no tiene nada que ver. Mismas prohibiciones de Mario/Nintendo y de juegos reales. Cada vídeo, además de los 3 sitios del videojuego
+(`toon_mushroomwoods`, `toon_pixelworld`, `toon_bosslair`; reutilizarlos se justifica en `"set_reuse"` como «serie videojuego»), lleva el sitio
+real de SU historia (gasolinera, almacén, cocina, centro comercial, restaurante… del kit). Varía el jefe (casero, encargado, HOA, guarda del
+centro comercial, la cuenta…), los giros y el final; nunca dos iguales.
+
 ## ⭐⭐ SIGUIENTE VÍDEO DE EARL (21:30 del 19-12-2026; idea de Luis, 18:24): «se come unas setas en el monte y se convierte en… → locura sin sentido»
 Luis pidió que acabara convertido en Mario Bros. **Mario es un personaje protegido de Nintendo: NO se dibuja ni se imita** (nada de
 gorra roja con letra, peto azul, bigote de fontanero, tuberías verdes, setas con puntos de power-up, monedas que suenan, bloques «?»,

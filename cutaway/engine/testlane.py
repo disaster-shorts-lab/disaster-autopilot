@@ -202,6 +202,12 @@ def pick_idea(ch: dict | None = None) -> dict | None:
                 return out
         return None
 
+    # Serie que pide Luis (19-12-2026: «haz más vídeos de este estilo»): ideas/serie/*.json del canal van antes que todo
+    serie = ROOT / "ideas" / "serie"
+    if serie.is_dir():
+        got = premises(serie, "serie", sorted(serie.glob("*.json"), reverse=True))
+        if got:
+            return got
     # Temas del día de EE. UU. (19-12-2026, mejora 8): las premisas de hoy y de ayer van antes que todo lo demás
     from .trends import recent
     for f in recent(ROOT):
