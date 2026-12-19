@@ -177,6 +177,13 @@ Cambios grandes de aspecto (rediseñar personajes, estilo nuevo, personajes nuev
   quieto en ese beat. **Control** `validate.narrated_actions`: si la narración de una escena 3D cuenta una acción del catálogo (por sus
   `triggers`) y ningún beat la monta (`stage`), la enseña el escenario (`shows`) o una forma `alt` (luces de fiesta, trofeo en la mano…),
   el episodio se rechaza con el arreglo exacto. La revisión visual de las pruebas también rechaza acciones narradas que no se ven.
+- **Transiciones entre escenas** (Luis, 19-12-2026: «transiciones chulas, que no sea un corte y ya está, que sigan el dinamismo»):
+  `cutaway/engine/transitions.py` elige para cada escena del humor (desde el 19-12) `whippan` (barrido con líneas de velocidad en la
+  dirección en que corría), `punch` (zoom de impacto: caídas, sustos, `drop`), `spin` (saltos de tiempo: «you wake up», «Thursday»),
+  `swipe` (franjas de colores en diagonal: de dentro a fuera), `glitch` (fiesta, borrachera, zaza, tormenta), `smash` (destello y golpe:
+  gag que irrumpe, `reveal`) e `iris` (el remate final, como en los dibujos clásicos), sin repetir las dos anteriores. Se animan las DOS
+  escenas a la vez y una capa de efecto encima (`Transitions.tsx`: `TrWrap`, `TrFx`), con su sonido (`sfx2.HUMOR_SOUNDS`). En el guion:
+  `transition: auto` o una a mano; corte seco solo con `"hard_cut": true` en la escena. Titulares y subtítulos se leen durante la transición.
 - **Objetos de mano** (18-12-2026): además de los de cada personaje, Earl, Rocco y Gary pueden llevar `prop`: burger, hotdog, coffee, taco, bag, megaphone, trophy, cash, popcorn, foam_finger (`COMMON_PROPS`, tamaño de dibujo animado). Van en la mano del brazo levantado (megáfono, trofeo y mano de espuma lucen con `point`/`cheer`).
 - **Equipación de parodia** (18-12-2026): en el gráfico mascota de Earl/Rocco, `"outfit": {"kind": "jersey", "c1": "#552583", "c2": "#fdb927", "num": "23", "scarf": true}` (colores del equipo y número; nunca escudo ni nombre oficial). Para fans de la NBA, NFL, NASCAR…
 - Escenarios 3D de dibujos (`toon_*`, `Toon3D.tsx`) y Earl 3D de dibujos (`buildEarl3D`) al 33 % del alto; acabado «clay»; objetos hechos de
