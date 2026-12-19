@@ -352,6 +352,15 @@ def scene_extras(buf: np.ndarray, v: dict, si: int, start: float, dur: float) ->
                 place(_fade(S.hiss(int(S.SR * 1.4), sd0, dark=False)), at, 0.3)
                 for j in range(4):
                     place(S.crack(sd0 + j) * 0.5, at + 0.1 + j * 0.3, 0.3)
+            if b.get("crack_screen"):   # cristal que se raja
+                place(S.crack(sd0 + 21), at + 0.1, 0.6); place(S.ping(sd0 + 21) * 0.5, at + 0.12, 0.25)
+            if b.get("tbc"):
+                place(record_scratch(sd0 + 22), at + 0.3, 0.4)
+            if b.get("dream"):
+                place(S.sparkle(sd0 + 23), at + 0.05, 0.3)
+            if b.get("fx") == "clones":
+                for j in range(6):
+                    place(_fade(S.whoosh(sd0 + 30 + j, 0.25)), at + 0.12 * j, 0.18)
             if b.get("spotlight"):
                 place(S.click(sd0), at, 0.45); place(_fade(S.rubble(sd0 + 3, 0.6)) * 0.3, at, 0.15)
             if b.get("fx") == "fireworks":   # = Cartoon.FIREWORK_TIMES
@@ -371,6 +380,12 @@ def scene_extras(buf: np.ndarray, v: dict, si: int, start: float, dur: float) ->
                 if g.get("pose") == "throw":   # = Cartoon.THROW_AT
                     place(_fade(S.whoosh(sd0 + 5, 0.5)), at + 0.33, 0.4)
                 tk = g.get("take")
+                if tk == "frozen":
+                    place(S.crack(sd0 + 40), at, 0.5); place(_fade(S.hiss(int(S.SR * 0.6), sd0 + 40)), at, 0.2)
+                elif tk in ("angel",):
+                    place(S.sparkle(sd0 + 41), at, 0.35)
+                elif tk == "devil":
+                    place(S.boom(sd0 + 42) * 0.3, at, 0.3)
                 if tk == "soul":
                     place(_fade(S.whoosh(sd0 + 9, 1.0)), at + 0.2, 0.3)
                 elif tk == "bighead":

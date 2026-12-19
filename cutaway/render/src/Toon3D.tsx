@@ -18,7 +18,7 @@ import { setStudio, studioShader, studioUniforms } from "./ClayDepth";
 import { coverage } from "./RayCoverage";
 import { sweep, SWEEP } from "./CutMotion";
 import { frameCast } from "./Framing";
-import { BOOM_AT, buildBoom, buildShock, buildSoul, buildStream, buildSweat, buildThink, buildZap, STREAMS, sweatOn, buildCrack, buildDizzy, buildEmanata, buildFireworks, buildMotes, buildPoof, buildRide, buildSmash, buildSpeed, cartoonPass, crackAt, dizzyOn, headWorld, popScale, takePass, throwArc, THROW_AT } from "./Cartoon";
+import { buildClones, buildCostumes, BOOM_AT, buildBoom, buildShock, buildSoul, buildStream, buildSweat, buildThink, buildZap, STREAMS, sweatOn, buildCrack, buildDizzy, buildEmanata, buildFireworks, buildMotes, buildPoof, buildRide, buildSmash, buildSpeed, cartoonPass, crackAt, dizzyOn, headWorld, popScale, takePass, throwArc, THROW_AT } from "./Cartoon";
 import { has, cutFix } from "./upgrades";
 import { installKitSets, kitPiece, CROWD, type CrowdUp } from "./KitSets";
 import { animateStage, buildStage, fitStage, placeStage, stageFocus, stageStep, STAGES } from "./Stage3D";
@@ -3703,7 +3703,8 @@ type LookIn = { spot?: boolean; zap?: boolean; t?: number; hero: { X: number; Z:
 export const GRADES: Record<string, [number, number, number, number, [number, number, number]]> = {
   base: [1.06, 0.15, 1.03, 1, [1, 1, 1]], party: [1.25, 0.5, 1.08, 1, [1.05, 0.95, 1.1]], boss: [1.15, 0.3, 1.12, 0.98, [1.12, 0.92, 0.9]],
   power: [1.4, 0.4, 1.06, 1.06, [1.05, 1, 1.08]], sad: [0.6, -0.5, 0.95, 0.95, [0.92, 0.97, 1.08]], night: [0.92, -0.3, 1.05, 1, [0.95, 0.98, 1.1]],
-  sunset: [1.12, 0.6, 1.04, 1, [1.06, 0.98, 0.94]], warm: [1.1, 0.7, 1.03, 1.02, [1.06, 1, 0.94]], cool: [0.95, -0.5, 1.04, 1, [0.94, 1, 1.08]], none: [1, 0, 1, 1, [1, 1, 1]],
+  sunset: [1.12, 0.6, 1.04, 1, [1.06, 0.98, 0.94]], sepia: [0.12, 0.8, 1.08, 1.02, [1.12, 0.98, 0.78]], dream: [1.15, 0.35, 0.88, 1.08, [1.04, 1, 1.08]],
+  oldfilm: [0.0, 0.6, 1.2, 0.98, [1.08, 1, 0.86]], warm: [1.1, 0.7, 1.03, 1.02, [1.06, 1, 0.94]], cool: [0.95, -0.5, 1.04, 1, [0.94, 1, 1.08]], none: [1, 0, 1, 1, [1, 1, 1]],
 };
 export function gradeFor(i: Pick<LookIn, "hero" | "base" | "tod" | "party" | "grade" | "stage">): string {
   if (i.grade && GRADES[i.grade]) return i.grade;
@@ -3908,6 +3909,8 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
   const stream = useMemo(() => fxKind && STREAMS[fxKind] ? buildStream(b.s, OUTSET, fxKind) : null, [b, fxKind]);
   const shock = useMemo(() => buildShock(b.s, OUTSET), [b]);
   const soul = useMemo(() => e3 ? buildSoul(b.s, e3.root) : null, [b, e3]);
+  const clones = useMemo(() => e3 && fxKind === "clones" ? buildClones(b.s, e3.root) : null, [b, e3, fxKind]);
+  const costumes = useMemo(() => e3 ? buildCostumes(b.s, e3.root) : null, [b, e3]);
   const thrown = useMemo(() => { const k = new Kit(); k.s = b.s; const g = k.group(0, 0, 0, b.s); g.visible = false; g.userData.air = true;
     const props = commonProps(k, g, 0) as Record<string, THREE.Object3D>; g.scale.setScalar(1.3); return { g, props }; }, [b]);
   const poof = useMemo(() => buildPoof(b.s), [b]);
@@ -4111,6 +4114,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
       const posed = ride && !insert ? { ...thr, pose: moving ? "stand" : thr.pose, turn: moving ? thr.turn : (thr.turn ?? 0) + 0.35 } : thr;
       e3.pose(posed, t, mouth, w1.X, w1.Z); pivot = new THREE.Vector3(w1.X, 1.0, w1.Z);
       if (ride && !insert) e3.root.position.y += ride.lift;
+      if (costumes && !insert) e3.root.position.y += costumes.lift(hero.take, hero.bt);   // globos: se lo llevan hacia arriba
       ride?.update(!insert, w1.X, w1.Z, moving ? (hero.heading ?? 0) : (posed.turn ?? 0), hero.dist ?? t * (moving ? 3 : 0));
       speed?.update(!insert && !ride && hero.pose === "run", w1.X, w1.Z, hero.heading ?? Math.PI / 2, hero.bt, t);
       const pu = hero.poof ?? (stS && stS.def === STAGES.powerup && stS.step.n === "transform" ? stS.sbt : -1);
@@ -4129,6 +4133,8 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
       zap?.update(!insert, w1.X, w1.Z, t);
       stream?.update(!insert, hw, t);
       soul?.update(!insert && hero.take === "soul", hero.bt, t);
+      costumes?.update(insert ? undefined : hero.take, hero.bt, t);
+      clones?.update(!insert, bt);
       fireworks?.update(!insert, w1.X, w1.Z, bt);
       { const from = new THREE.Vector3(w1.X + 0.3, 1.75, w1.Z), to = w2 && person2 ? new THREE.Vector3(w2.X, 1.3, w2.Z) : new THREE.Vector3(w1.X + (hero.fx > 0.5 ? -3 : 3), 0.2, w1.Z - 2.5);
         const ap = hero.pose === "throw" && !insert ? throwArc(from, to, hero.bt) : null; thrown.g.visible = !!ap;
@@ -4140,7 +4146,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
         e3.root.updateMatrixWorld(true); e3.root.traverse((o) => { if (o.userData.handRig) { const q = o.getWorldPosition(new THREE.Vector3()); if (q.y > hy) { hy = q.y; hp.copy(q); } } });
         signObj.visible = !insert; signObj.position.set(hp.x, hp.y + 0.3, hp.z + 0.05); signObj.rotation.set(0, 0, 0.06 * Math.sin(t * 2.5));
       }
-    } else { think?.update(null, 0, 1); sweat.update(false, null, t); boom?.update(false, 0, 0, 1, 0); zap?.update(false, 0, 0, t); stream?.update(false, null, t); shock.update(0, 0, -1); soul?.update(false, 0, t); dizzy.update(false, null, t); ema.update(undefined, null, 0, 1); crack.update(false, 0, 0, -1); fireworks?.update(false, 0, 0, 0); thrown.g.visible = false; ride?.update(false, 0, 0, 0, 0); speed?.update(false, 0, 0, 0, 0, t); poof.update(false, 0, 0, -1); smashObj?.update(false, 0, 0, 0); if (signObj) signObj.visible = false; if (tvObj) tvObj.visible = false; }
+    } else { costumes?.update(undefined, 0, t); clones?.update(false, 0); think?.update(null, 0, 1); sweat.update(false, null, t); boom?.update(false, 0, 0, 1, 0); zap?.update(false, 0, 0, t); stream?.update(false, null, t); shock.update(0, 0, -1); soul?.update(false, 0, t); dizzy.update(false, null, t); ema.update(undefined, null, 0, 1); crack.update(false, 0, 0, -1); fireworks?.update(false, 0, 0, 0); thrown.g.visible = false; ride?.update(false, 0, 0, 0, 0); speed?.update(false, 0, 0, 0, 0, t); poof.update(false, 0, 0, -1); smashObj?.update(false, 0, 0, 0); if (signObj) signObj.visible = false; if (tvObj) tvObj.visible = false; }
     sides?.forEach((q, i) => {
       if (!q) return; const on = !!(hero?.sides && w1 && !insert && !hero.pov); q.a.root.visible = on; q.tag.visible = on; if (!on) return;
       const side = i ? 1 : -1, talk = hero!.sides!.talk === (i ? "right" : "left"), X = w1!.X + side * 0.62, Z = w1!.Z + 0.12;

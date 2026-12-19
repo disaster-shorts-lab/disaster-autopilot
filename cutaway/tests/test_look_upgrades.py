@@ -14,7 +14,7 @@ def test_render_wiring():
     assert '"thumbs_up"' in toon and "thumbs_up" in V.POSES_3D
     assert set(V.LOOK_GRADES) == set(__import__("re").findall(r"\b(\w+): \[[\d.-]+, [\d.-]+, [\d.-]+, [\d.-]+, \[", toon.split("export const GRADES")[1].split("};")[0]))
     info = (SRC / "InfoScene.tsx").read_text()
-    assert "FreezeTag" in info and "pov: !!g.pov" in info and "grade={(cur.b" in info
+    assert "FreezeTag" in info and "pov: !!g.pov" in info and "grade={tbc && bt" in info
     arms = (SRC / "ClayArms.ts").read_text()
     assert "handRig" in arms and "armSide" in arms
     eyes = (SRC / "ClayEyes.ts").read_text()
@@ -111,3 +111,22 @@ def test_fourth_batch():
     assert e(_ep({"spotlight": True})) == []
     assert e(_ep({}, {"think": "FREE SNACK?"})) == [] and e(_ep({}, {"think": "x" * 40}))
     assert e(_ep({}, {"take": "soul"})) == [] and e(_ep({}, {"take": "bighead"})) == []
+
+
+def test_fifth_batch():
+    """Quinta tanda (19-12-2026 19:55): clones, hielo, tiznado, globos, ángel, diablo, pantalla rota, TO BE CONTINUED, sueño y película antigua."""
+    cart = (SRC / "Cartoon.ts").read_text()
+    assert "export function buildClones" in cart and "export function buildCostumes" in cart
+    toon = (SRC / "Toon3D.tsx").read_text()
+    assert "clones?.update(" in toon and "costumes?.update(" in toon and "costumes.lift(" in toon
+    info = (SRC / "InfoScene.tsx").read_text()
+    for k in ("ScreenCrack", "ToBeContinued", "DreamFrame", "OldFilm"):
+        assert k in info, k
+    e = lambda ep: (lambda errs: (V._look_rules(ep, errs), errs)[1])([])
+    for tk in ("frozen", "burnt", "float", "angel", "devil"):
+        assert e(_ep({}, {"take": tk})) == []
+    assert e(_ep({"fx": "clones"})) == []
+    for fl in ("crack_screen", "tbc", "dream"):
+        assert e(_ep({fl: True})) == [] and e(_ep({fl: "yes"}))
+    assert e(_ep({"tbc": True, "freeze": "YEP. THAT'S ME."}))
+    assert e(_ep({"grade": "oldfilm"})) == [] and e(_ep({"grade": "sepia"})) == []

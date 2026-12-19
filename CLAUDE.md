@@ -271,6 +271,12 @@ Cambios grandes de aspecto (rediseñar personajes, estilo nuevo, personajes nuev
   (explosión de dibujos detrás con humo y temblor), `zap` (electrocutado: rayos azules y parpadeo) y `hearts|notes|zzz|cash` (cosas que
   suben flotando alrededor); `"spotlight": true` (foco de teatro: todo a oscuras menos él) y `"lines": "speed|focus"` (líneas de manga:
   velocidad por los bordes o rayas que convergen en el momento dramático).
+- **Quinta tanda visual** (Luis, 19-12-2026 19:55: «sigue»; `Cartoon.ts`, overlays en InfoScene). En la mascota, `take` nuevos: `frozen`
+  (bloque de hielo con carámbanos), `burnt` (tiznado de negro con humo en la cabeza, tras un `boom`), `float` (globos que se lo llevan hacia
+  arriba), `angel` (aureola y alas) y `devil` (cuernos y cola). En el beat: `"fx": "clones"` (seis copias suyas detrás, a todo color),
+  `"crack_screen": true` (se raja el cristal de la cámara), `"tbc": true` (se congela en sepia con la flecha «TO BE CONTINUED»; no con
+  freeze/slowmo), `"dream": true` (borde de nubes de sueño) y `"grade": "oldfilm"` (película antigua en blanco y negro con grano y rayas;
+  también `sepia` y `dream`).
 - **Objetos de mano** (18-12-2026): además de los de cada personaje, Earl, Rocco y Gary pueden llevar `prop`: burger, hotdog, coffee, taco, bag, megaphone, trophy, cash, popcorn, foam_finger (`COMMON_PROPS`, tamaño de dibujo animado). Van en la mano del brazo levantado (megáfono, trofeo y mano de espuma lucen con `point`/`cheer`).
 - **Equipación de parodia** (18-12-2026): en el gráfico mascota de Earl/Rocco, `"outfit": {"kind": "jersey", "c1": "#552583", "c2": "#fdb927", "num": "23", "scarf": true}` (colores del equipo y número; nunca escudo ni nombre oficial). Para fans de la NBA, NFL, NASCAR…
 - Escenarios 3D de dibujos (`toon_*`, `Toon3D.tsx`) y Earl 3D de dibujos (`buildEarl3D`) al 33 % del alto; acabado «clay»; objetos hechos de

@@ -113,7 +113,7 @@ const rnd = (i: number, k: number) => { const v = Math.sin(i * 127.1 + k * 311.7
 
 /** Reacciones extremas de dibujos sobre la cabeza: ojos que se salen, mandíbula al suelo, vapor por las orejas, ojos de corazón o de
  *  dinero; y `flat` (aplastado como una tortita, vuelve con «boing»). Campo `take` del gráfico mascota. */
-export const TAKES = ["eyes_pop", "jaw_drop", "steam", "heart_eyes", "money_eyes", "flat", "soul", "bighead"] as const;
+export const TAKES = ["eyes_pop", "jaw_drop", "steam", "heart_eyes", "money_eyes", "flat", "soul", "bighead", "frozen", "burnt", "float", "angel", "devil"] as const;
 function iconTex(kind: "heart" | "money") {
   const cv = document.createElement("canvas"); cv.width = cv.height = 128; const c = cv.getContext("2d")!;
   if (kind === "heart") { c.fillStyle = "#ff2a5a"; c.beginPath(); c.moveTo(64, 112); c.bezierCurveTo(-20, 50, 30, -10, 64, 34); c.bezierCurveTo(98, -10, 148, 50, 64, 112); c.fill(); c.lineWidth = 8; c.strokeStyle = "#1d1d22"; c.stroke(); }
@@ -149,7 +149,7 @@ export function takePass(root: THREE.Object3D, take: string | undefined, bt: num
   if (take === "flat") { const sq = 1 + (1 - root.scale.y / base) * 0.6; root.scale.x = root.scale.z = base * sq; } else root.scale.x = root.scale.z = base;
   if (!head) return;
   const hs = memo(head, "hs", () => head.scale.x); head.scale.setScalar(take === "bighead" ? hs * bigHeadScale(bt) : hs);   // cabezón
-  if (!take || take === "flat" || take === "soul" || take === "bighead") { const r0 = MEMO.get(root)?.take as TakeRig | undefined; if (r0) r0.g.visible = false; return; }
+  if (!take || ["flat", "soul", "bighead", "frozen", "burnt", "float", "angel", "devil"].includes(take)) { const r0 = MEMO.get(root)?.take as TakeRig | undefined; if (r0) r0.g.visible = false; return; }
   const rig = memo(root, "take", () => takeRig(head));
   rig.g.visible = !!take && take !== "flat";
   if (!rig.g.visible) return;
@@ -472,3 +472,52 @@ export function buildSoul(scene: THREE.Scene, root: THREE.Object3D) {
 
 /** 10. Cabezón (`take: "bighead"`): la cabeza crece de golpe ×1,8 con rebote. Se aplica dentro de takePass. */
 export function bigHeadScale(bt: number): number { return 1 + 0.8 * popScale(bt); }
+
+
+// ======================= Quinta tanda (Luis, 19-12-2026 19:55: «sigue») =======================
+/** Ejército de clones (`fx: "clones"`): seis copias suyas a todo color detrás de él, haciendo lo mismo; aparecen una a una con rebote. */
+export function buildClones(scene: THREE.Scene, root: THREE.Object3D) {
+  const OFF: [number, number][] = [[-1.15, -0.9], [1.15, -0.9], [-2.2, -1.9], [2.2, -1.9], [-0.6, -2.4], [0.6, -2.4]];
+  const cl = OFF.map(() => { let c: THREE.Object3D; try { c = root.clone(true); } catch { return null; }
+    const a: THREE.Object3D[] = [], b: THREE.Object3D[] = []; root.traverse((o) => a.push(o)); c.traverse((o) => b.push(o));
+    c.visible = false; c.userData.air = true; scene.add(c); return { c, a, b }; });
+  return { update(on: boolean, bt: number) {
+    cl.forEach((q, i) => { if (!q) return; q.c.visible = on && bt > 0.12 * i; if (!q.c.visible) return;
+      q.a.forEach((o, j) => { const d = q.b[j]; d.position.copy(o.position); d.quaternion.copy(o.quaternion); d.scale.copy(o.scale); d.visible = o.visible; });
+      q.c.visible = true; q.c.position.set(root.position.x + OFF[i][0], root.position.y, root.position.z + OFF[i][1]); q.c.scale.multiplyScalar(popScale(bt - 0.12 * i)); });
+  } };
+}
+
+/** Disfraces de reacción (take): `frozen` (bloque de hielo con carámbanos), `burnt` (tiznado de negro con humo en la cabeza), `float`
+ *  (globos que se lo llevan hacia arriba), `angel` (aureola y alas que aletean), `devil` (cuernos y cola). Siguen al protagonista. */
+export function buildCostumes(scene: THREE.Scene, root: THREE.Object3D) {
+  const ice = new THREE.Group(); ice.visible = false; ice.userData.air = true; scene.add(ice);
+  const iceM = new THREE.MeshToonMaterial({ color: 0x9ae0ff, transparent: true, opacity: 0.45, depthWrite: false });
+  const blk = new THREE.Mesh(new THREE.BoxGeometry(1.05, 2.15, 0.8), iceM); blk.position.y = 1.07; ice.add(blk);
+  [-0.4, -0.15, 0.1, 0.35].forEach((x, i) => { const c = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.22 + 0.08 * (i % 2), 8), iceM); c.rotation.x = Math.PI; c.position.set(x, 2.05, 0.41); ice.add(c); });
+  const soot = ghostOf(scene, root, 0x14100c, 0.55);
+  const smokeM = toon(0x55555c); const smoke = [...Array(6)].map(() => { const b = ball(0.09, smokeM); b.visible = false; b.userData.air = true; scene.add(b); return b; });
+  const bal = new THREE.Group(); bal.visible = false; bal.userData.air = true; scene.add(bal);
+  const strM = new THREE.LineBasicMaterial({ color: 0x1d1d22 });
+  [0xff3a5a, 0x3a8ad6, 0xffd23a, 0x3ad06a, 0xd27aff].forEach((c, i) => { const a = (i - 2) * 0.32, top = new THREE.Vector3(Math.sin(a) * 0.9, 2.9 + 0.2 * (i % 2), 0.1);
+    const b = new THREE.Mesh(new THREE.SphereGeometry(0.22, 16, 12), toon(c)); b.scale.y = 1.2; b.position.copy(top); bal.add(b);
+    const g = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0.25, 1.45, 0.1), top.clone().setY(top.y - 0.26)]); bal.add(new THREE.Line(g, strM)); });
+  const angel = new THREE.Group(); angel.visible = false; angel.userData.air = true; scene.add(angel);
+  const halo = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.035, 10, 32), toon(0xffd84a, 0.8)); halo.rotation.x = Math.PI / 2; angel.add(halo);
+  const wingM = toon(0xffffff); const wings = [-1, 1].map((sd) => { const w = new THREE.Group(); const f = new THREE.Mesh(new THREE.SphereGeometry(0.4, 14, 10), wingM); f.scale.set(1, 0.55, 0.12); f.position.x = sd * 0.38; w.add(f); angel.add(w); w.userData.sd = sd; return w; });
+  const devil = new THREE.Group(); devil.visible = false; devil.userData.air = true; scene.add(devil);
+  const redM = toon(0xd6262e); const horns = [-1, 1].map((sd) => { const h = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.32, 10), redM); h.rotation.z = -sd * 0.35; h.position.x = sd * 0.2; devil.add(h); return h; });
+  const tail = new THREE.Mesh(new THREE.TorusGeometry(0.25, 0.025, 8, 20, Math.PI * 1.3), redM); devil.add(tail); const tip = new THREE.Mesh(new THREE.ConeGeometry(0.07, 0.14, 4), redM); devil.add(tip);
+  void horns;
+  return { lift(take: string | undefined, bt: number) { return take === "float" ? Math.min(1.4, Math.max(0, bt - 0.2) * 0.55) : 0; },
+    update(take: string | undefined, bt: number, t: number) {
+      const on = (k: string) => take === k;
+      ice.visible = on("frozen"); if (ice.visible) { ice.position.set(root.position.x, 0, root.position.z); ice.rotation.y = 0; ice.scale.setScalar(Math.max(0.01, popScale(bt))); }
+      if (soot) { soot.cl.visible = on("burnt"); if (on("burnt")) { soot.sync(); soot.cl.position.copy(root.position); soot.cl.scale.copy(root.scale).multiplyScalar(1.004); } }
+      const hp = headWorld(root);
+      smoke.forEach((m, i) => { m.visible = on("burnt") && !!hp; if (!m.visible || !hp) return; const u = (t * 0.9 + i / 6) % 1; m.position.set(hp.x + 0.15 * Math.sin(i * 2 + t * 2), hp.y + 0.05 + 0.9 * u, hp.z); m.scale.setScalar(0.6 + 2.2 * u); });
+      bal.visible = on("float"); if (bal.visible) { bal.position.set(root.position.x, root.position.y, root.position.z); bal.rotation.z = 0.06 * Math.sin(t * 1.7); }
+      angel.visible = on("angel") && !!hp; if (angel.visible && hp) { angel.position.set(hp.x, hp.y - 0.55, hp.z - 0.25); halo.position.set(0, 0.78 + 0.03 * Math.sin(t * 3), 0.25); wings.forEach((w) => { w.rotation.y = (w.userData.sd as number) * (0.35 + 0.3 * Math.sin(t * 9)); }); }
+      devil.visible = on("devil") && !!hp; if (devil.visible && hp) { devil.position.set(hp.x, hp.y - 0.05, hp.z); horns.forEach((h, i) => { h.position.set((i ? 1 : -1) * 0.2, 0.08 * popScale(bt), 0.04); h.scale.setScalar(Math.max(0.01, popScale(bt))); }); tail.position.set(0, -0.95, -0.32); tail.rotation.set(0, 0, Math.PI * 0.6 + 0.25 * Math.sin(t * 3)); tip.position.set(-0.22, -0.72 + 0.05 * Math.sin(t * 3), -0.32); }
+    } };
+}

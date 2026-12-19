@@ -15,6 +15,42 @@ import { LEN2 } from "./Vehicles2";
 import { COMEDY_GRAPHICS, ComedyLayer, GroundCtx, EARL_SIZE } from "./Comedy";
 // tamaño del personaje del plano (o el elegido para Earl): la cámara 3D se ajusta a él
 // Earl en 3D (prototipo 11-12-2026): el gráfico mascota con look "3d" lo dibuja el escenario 3D, no el SVG
+/** Pantalla rota (19-12-2026, `"crack_screen": true`): el cristal de la cámara se raja desde un punto, con astillas blancas. */
+const ScreenCrack: React.FC<{ bt: number }> = ({ bt }) => {
+  const cx = SW * 0.63, cy = 760, k = Math.min(1, bt / 0.08), r = (i: number, j: number) => { const v = Math.sin(i * 91.7 + j * 47.3) * 43758.5453; return v - Math.floor(v); };
+  return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}>
+    {[...Array(14)].map((_, i) => { let x = cx, y = cy, a = (i / 14) * Math.PI * 2 + r(i, 0) * 0.4; const pts = [`${x},${y}`];
+      for (let j = 0; j < 6; j++) { a += (r(i, j + 1) - 0.5) * 0.7; const L = (70 + 140 * r(i, j + 9)) * k; x += Math.cos(a) * L; y += Math.sin(a) * L; pts.push(`${x},${y}`); }
+      return <g key={i}><polyline points={pts.join(" ")} fill="none" stroke="#111" strokeWidth={6} opacity={0.55} /><polyline points={pts.join(" ")} fill="none" stroke="#fff" strokeWidth={3} /></g>; })}
+    {[1, 2, 3].map((q) => <circle key={q} cx={cx} cy={cy} r={q * 38 * k} fill="none" stroke="#fff" strokeWidth={2.5} opacity={0.8} />)}
+    <circle cx={cx} cy={cy} r={16} fill="#fff" opacity={0.9} />
+  </svg>;
+};
+/** «TO BE CONTINUED» con flecha que entra desde la izquierda (el mundo ya está congelado en sepia). */
+const ToBeContinued: React.FC<{ bt: number }> = ({ bt }) => {
+  const k = EASE.out(clamp(bt / 0.3));
+  return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}>
+    <g transform={`translate(${-560 + 620 * k},1420)`}>
+      <path d="M 0 -62 L 470 -62 L 470 -96 L 560 0 L 470 96 L 470 62 L 0 62 Z" fill="#f2e6c8" stroke="#3a2a14" strokeWidth={10} strokeLinejoin="round" />
+      <text x={240} y={-4} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={46} fill="#3a2a14">TO BE</text>
+      <text x={240} y={42} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={46} fill="#3a2a14">CONTINUED</text>
+    </g></svg>;
+};
+/** Sueño (`"dream": true`): borde de nubes blancas que respira alrededor de la imagen. */
+const DreamFrame: React.FC<{ t: number }> = ({ t }) => <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}>
+  <defs><radialGradient id="dreamv" cx="50%" cy="50%" r="70%"><stop offset="60%" stopColor="#fff" stopOpacity={0} /><stop offset="100%" stopColor="#fff" stopOpacity={0.75} /></radialGradient></defs>
+  <rect width={SW} height={SH} fill="url(#dreamv)" />
+  {[...Array(30)].map((_, i) => { const u = i / 30, per = 2 * (SW + SH), d = u * per, [x, y] = d < SW ? [d, 0] : d < SW + SH ? [SW, d - SW] : d < 2 * SW + SH ? [SW - (d - SW - SH), SH] : [0, SH - (d - 2 * SW - SH)];
+    return <circle key={i} cx={x} cy={y} r={120 + 30 * Math.sin(t * 1.6 + i * 1.3)} fill="#ffffff" opacity={0.92} />; })}
+</svg>;
+/** Película antigua (`grade: "oldfilm"`): grano, rayas verticales que saltan, viñeta y parpadeo. */
+const OldFilm: React.FC<{ t: number }> = ({ t }) => { const f = Math.floor(t * 15), r = (i: number) => { const v = Math.sin(i * 12.9898 + f * 78.233) * 43758.5453; return v - Math.floor(v); };
+  return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}>
+    <defs><radialGradient id="ofv" cx="50%" cy="50%" r="72%"><stop offset="55%" stopColor="#000" stopOpacity={0} /><stop offset="100%" stopColor="#1a1005" stopOpacity={0.75} /></radialGradient></defs>
+    <rect width={SW} height={SH} fill="url(#ofv)" /><rect width={SW} height={SH} fill="#fff" opacity={0.04 * r(99)} />
+    {[0, 1, 2].map((i) => r(i) < 0.6 ? <rect key={i} x={r(i + 10) * SW} y={0} width={2 + 3 * r(i + 20)} height={SH} fill={i % 2 ? "#fff" : "#2a1a0a"} opacity={0.35} /> : null)}
+    {[...Array(40)].map((_, i) => <circle key={`g${i}`} cx={r(i + 40) * SW} cy={r(i + 90) * SH} r={1.5 + 2.5 * r(i + 140)} fill={i % 2 ? "#fff" : "#000"} opacity={0.35} />)}
+  </svg>; };
 /** Líneas de manga (19-12-2026): `"lines": "speed"` (rayas de velocidad horizontales por los bordes) o `"focus"` (rayas que convergen
  *  hacia el centro, momento dramático). Cambian 15 veces por segundo, como dibujadas a mano. */
 const MangaLines: React.FC<{ kind: string; t: number }> = ({ kind, t }) => {
@@ -1012,7 +1048,8 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
   // «Ese soy yo» (19-12-2026): `"freeze": "YEP. THAT'S ME."` en un beat 3D congela el mundo a los 0,45 s (la voz sigue), con rótulo y flecha
   const fz = in3d ? (cur.b as { freeze?: string }).freeze : undefined;
   const worldT0 = freeze ? 2 / 15 + Math.max(0, t - 0.4) + (0.4 - 2 / 15) * recover : t;
-  const worldT = fz ? Math.min(worldT0, cur.at + 0.45) : slowmo ? cur.at + Math.min(bt, 0.15) + Math.max(0, bt - 0.15) * 0.25 : worldT0;
+  const tbc = in3d && !!(cur.b as { tbc?: boolean }).tbc;   // «TO BE CONTINUED» (19-12-2026): se congela a los 0,35 s en sepia con la flecha
+  const worldT = tbc ? Math.min(worldT0, cur.at + 0.35) : fz ? Math.min(worldT0, cur.at + 0.45) : slowmo ? cur.at + Math.min(bt, 0.15) + Math.max(0, bt - 0.15) * 0.25 : worldT0;
   const hero0 = person3d(cur.gr, worldT - cur.gAt + (actionOpen ? 0.4 : 0));   // action_open: el gesto ya está completo en el fotograma 0
   // movimiento de dibujos (19-12-2026): la pose nueva sale desde la del beat anterior (o desde estar de pie), con muelle
   const prevKit = prv ? person3d(prv.gr, 0)?.outfit?.kind : undefined;
@@ -1033,7 +1070,7 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
     </svg>
     {/* escenarios 3D de dibujos: lienzo transparente entre el cielo (SVG de detrás) y los personajes (SVG de delante) */}
     {prv && prv.bg !== cur.bg && xfade < 1 && prv.bg.startsWith("toon_") && !camMove ? <Toon3D name={prv.bg} t={t} shot={k - 1} size={personSize(prv.gr)} person={person3d(prv.gr, t - prv.gAt)} person2={person3d2(prv.gr, t - prv.gAt)} who2={who2Of(prv.gr)} /> : null}
-    {cur.bg.startsWith("toon_") ? <Toon3D name={cur.bg} t={worldT} shot={shot?.k ?? k} insert={shot?.extra ? undefined : (cur.b as { insert?: string }).insert} extras={(cur.b as { extras?: string[] }).extras} move={camMove} bt={slowmo ? bt : Math.max(0, worldT - cur.at)} bd={nextAt - cur.at} size={personSize(cur.gr)} person={hero} person2={((q) => q ? { ...q, from: (prv ? person3d2(prv.gr, 0)?.pose : undefined) ?? "stand" } : q)(person3d2(cur.gr, worldT - cur.gAt))} who2={who2Of(cur.gr)} weather={(cur.b as { weather?: string }).weather} tod={(cur.b as { time_of_day?: string }).time_of_day} lights={(cur.b as { lights?: string }).lights} door={(cur.b as { door?: string }).door} egg={(v as { egg?: { kind: string; seed: number } }).egg} grade={(cur.b as { grade?: string }).grade} smash={(cur.b as { smash?: string }).smash} fx={(cur.b as { fx?: string }).fx} spotlight={!!(cur.b as { spotlight?: boolean }).spotlight} tv={(cur.b as { tv?: string }).tv} stage={(cur.b as { stage?: string }).stage ? { spec: (cur.b as { stage?: string }).stage!, bt: Math.max(0, worldT - cur.at), bd: nextAt - cur.at, partner: (cur.b as { stage_partner?: string }).stage_partner } : undefined} drop={(cur.b as { drop?: string }).drop ? { kind: (cur.b as { drop?: string }).drop!, bt, seed: k * 7 + uid.length } : undefined} burst={burst ? { kind: burst, bt, seed: k * 13 + uid.length } : undefined} opacity={prv && prv.bg !== cur.bg && !camMove ? xfade : 1} /> : null}
+    {cur.bg.startsWith("toon_") ? <Toon3D name={cur.bg} t={worldT} shot={shot?.k ?? k} insert={shot?.extra ? undefined : (cur.b as { insert?: string }).insert} extras={(cur.b as { extras?: string[] }).extras} move={camMove} bt={slowmo ? bt : Math.max(0, worldT - cur.at)} bd={nextAt - cur.at} size={personSize(cur.gr)} person={hero} person2={((q) => q ? { ...q, from: (prv ? person3d2(prv.gr, 0)?.pose : undefined) ?? "stand" } : q)(person3d2(cur.gr, worldT - cur.gAt))} who2={who2Of(cur.gr)} weather={(cur.b as { weather?: string }).weather} tod={(cur.b as { time_of_day?: string }).time_of_day} lights={(cur.b as { lights?: string }).lights} door={(cur.b as { door?: string }).door} egg={(v as { egg?: { kind: string; seed: number } }).egg} grade={tbc && bt >= 0.35 ? "sepia" : (cur.b as { grade?: string }).grade} smash={(cur.b as { smash?: string }).smash} fx={(cur.b as { fx?: string }).fx} spotlight={!!(cur.b as { spotlight?: boolean }).spotlight} tv={(cur.b as { tv?: string }).tv} stage={(cur.b as { stage?: string }).stage ? { spec: (cur.b as { stage?: string }).stage!, bt: Math.max(0, worldT - cur.at), bd: nextAt - cur.at, partner: (cur.b as { stage_partner?: string }).stage_partner } : undefined} drop={(cur.b as { drop?: string }).drop ? { kind: (cur.b as { drop?: string }).drop!, bt, seed: k * 7 + uid.length } : undefined} burst={burst ? { kind: burst, bt, seed: k * 13 + uid.length } : undefined} opacity={prv && prv.bg !== cur.bg && !camMove ? xfade : 1} /> : null}
     <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}>
       <g transform={in3d ? undefined : `${sway} translate(${SW / 2},${SH / 2}) scale(${push * punch}) translate(${-SW / 2},${-SH / 2})`}>
         {prv && cur.changed && xfade < 1 ? <g transform={in3d ? undefined : `translate(${SW / 2},1000) scale(${1 + 0.12 * xfade}) translate(${-SW / 2},-1000)`}>{draw(prv, 1 - xfade, "o")}</g> : null}
@@ -1055,6 +1092,10 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
       <Headline protect={protectTitle(cur.bg, cutFix(), camMove, (cur.b as { insert?: string }).insert)} cover={cover} b={cur.b} tag={cur.tag} bt={open0 ? bt + 1 : in3d ? bt + 0.16 : Math.max(0, bt - 0.12)} out={clamp((nextAt - t) / 0.12 + 0.0001)} light={LIGHT.has(cur.bg)} />}
     {cur.b.pop ? <Pop s={cur.b.pop} bt={bt} /> : null}
     {in3d && (cur.b as { lines?: string }).lines ? <MangaLines kind={(cur.b as { lines?: string }).lines!} t={t} /> : null}
+    {in3d && (cur.b as { dream?: boolean }).dream ? <DreamFrame t={t} /> : null}
+    {in3d && (cur.b as { grade?: string }).grade === "oldfilm" ? <OldFilm t={t} /> : null}
+    {in3d && (cur.b as { crack_screen?: boolean }).crack_screen && bt >= 0.1 ? <ScreenCrack bt={bt - 0.1} /> : null}
+    {tbc && bt >= 0.35 ? <ToBeContinued bt={bt - 0.35} /> : null}
     {in3d && hero && (cur.b as { panels?: number }).panels ? [1, 2].slice(0, Math.min(2, ((cur.b as { panels?: number }).panels ?? 1) - 1)).map((j) => {   // viñetas de cómic (19-12-2026)
       const bx = j === 1 ? { x: 36, r: -2.5 } : { x: 556, r: 2.5 }, w = 488, h = 520, kk = EASE.out(clamp((bt - 0.12 * j) / 0.22)), sc = 0.6;
       return <div key={`pnl${j}`} style={{ position: "absolute", left: bx.x, top: 1000, width: w, height: h, overflow: "hidden", border: "10px solid #fff", outline: "6px solid #111",
