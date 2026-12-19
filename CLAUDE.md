@@ -12,7 +12,7 @@ Vale para las producciones que quedan del 19-12 (ORYNAX 23:00, Earl 00:00) y TOD
 se come (seta brillante, perrito de gasolinera, muestra gratis sin etiqueta, burrito de 11 minutos, chicle brillante, galleta de la suerte)
 → `stage: powerup` → traje `hero` + gráfico `arcade` → espiral de 4–5 giros sin sentido → jefe final con `stage: boss_fight` y `arcade mode boss`
 → final que no tiene nada que ver. Mismas prohibiciones de Mario/Nintendo y de juegos reales. Cada vídeo, además de los 3 sitios del videojuego
-(`toon_mushroomwoods`, `toon_pixelworld`, `toon_bosslair`; reutilizarlos se justifica en `"set_reuse"` como «serie videojuego»), lleva el sitio
+(`toon_mushroomwoods`, `toon_pixelworld`, `toon_bosslair`; reutilizarlos se justifica en `"set_reuse": {"mushroomwoods": "serie del héroe de videojuego inventado", …}` — clave SIN `toon_` y motivo de 20+ letras, si no el validador lo rechaza), lleva el sitio
 real de SU historia (gasolinera, almacén, cocina, centro comercial, restaurante… del kit). Varía el jefe (casero, encargado, HOA, guarda del
 centro comercial, la cuenta…), los giros y el final; nunca dos iguales.
 
@@ -260,6 +260,11 @@ Cambios grandes de aspecto (rediseñar personajes, estilo nuevo, personajes nuev
   en la mano, ≤ 18). En el beat: `"slowmo": true` (acción a 1/4 con la cámara girando; no con freeze), `"smash": "vase|tv|cake|plate"` (se
   rompe en pedazos a los 0,25 s sobre una mesita a su lado), `"tv": "TEXTO"` (tele con el chiste, ≤ 22), `"panels": 2|3` (viñetas de cómic
   con primer plano y otro ángulo) y `"texts": [{"from": "MOM", "msg": "WHERE ARE YOU"}]` (1–3 notificaciones del móvil con su «ding»).
+- **Tercera tanda visual** (Luis, 19-12-2026 19:35: «sigue con mejoras»; `Cartoon.ts`). Solas: estrellas de mareo dando vueltas sobre la
+  cabeza (tras `fall`, tumbado o `take: flat`), símbolo que salta sobre la cabeza al empezar el beat según la cara («!» shock, «!!» scared,
+  «?» confused, «#!» angry, «♥» love) y grieta en el suelo al caer o aplastarse. En el guion: pose `throw` (coge impulso, suelta a los 0,35 s
+  y el `prop` vuela en arco hasta el otro personaje o a un lado; sin prop lanza `ball`) y beat `"fx": "fireworks"` (5 palmeras de colores en el
+  cielo detrás, con sus estallidos; mejor con `time_of_day: night`).
 - **Objetos de mano** (18-12-2026): además de los de cada personaje, Earl, Rocco y Gary pueden llevar `prop`: burger, hotdog, coffee, taco, bag, megaphone, trophy, cash, popcorn, foam_finger (`COMMON_PROPS`, tamaño de dibujo animado). Van en la mano del brazo levantado (megáfono, trofeo y mano de espuma lucen con `point`/`cheer`).
 - **Equipación de parodia** (18-12-2026): en el gráfico mascota de Earl/Rocco, `"outfit": {"kind": "jersey", "c1": "#552583", "c2": "#fdb927", "num": "23", "scarf": true}` (colores del equipo y número; nunca escudo ni nombre oficial). Para fans de la NBA, NFL, NASCAR…
 - Escenarios 3D de dibujos (`toon_*`, `Toon3D.tsx`) y Earl 3D de dibujos (`buildEarl3D`) al 33 % del alto; acabado «clay»; objetos hechos de

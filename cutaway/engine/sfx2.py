@@ -346,6 +346,9 @@ def scene_extras(buf: np.ndarray, v: dict, si: int, start: float, dur: float) ->
             sd0 = si * 41 + k * 3
             if b.get("smash"):   # se rompe en pedazos (Cartoon.SMASH_AT = 0,25 s)
                 place(S.crack(sd0), at + 0.25, 0.55); place(_fade(S.rubble(sd0, 0.9)), at + 0.3, 0.35)
+            if b.get("fx") == "fireworks":   # = Cartoon.FIREWORK_TIMES
+                for j, ft in enumerate((0.1, 0.55, 0.9, 1.35, 1.8)):
+                    place(S.boom(sd0 + j) * 0.5, at + ft + 0.05, 0.28); place(S.sparkle(sd0 + 11 + j), at + ft + 0.15, 0.2)
             if b.get("slowmo"):
                 place(_fade(S.whoosh(sd0, 1.2)), at + 0.12, 0.35)
             for j, it in enumerate((b.get("texts") or [])[:3]):   # notificaciones del móvil
@@ -357,6 +360,8 @@ def scene_extras(buf: np.ndarray, v: dict, si: int, start: float, dur: float) ->
                 if k and kit != _prev_kit.get(si, ""):   # ¡puf! al cambiar de traje
                     place(_fade(S.whoosh(sd0 + 7, 0.35)), at, 0.35); place(S.sparkle(sd0 + 7), at + 0.12, 0.3)
                 _prev_kit[si] = kit
+                if g.get("pose") == "throw":   # = Cartoon.THROW_AT
+                    place(_fade(S.whoosh(sd0 + 5, 0.5)), at + 0.33, 0.4)
                 tk = g.get("take")
                 if tk == "eyes_pop":
                     place(S.hit(sd0) * 0.4, at + 0.02, 0.4); place(S.ping(sd0), at + 0.05, 0.25)

@@ -1007,7 +1007,7 @@ STAGE_FROM = "2026-12-19"
 POSES_3D = ("stand", "talk", "point", "think", "shrug", "jump", "fall", "dance", "panic", "cheer", "facepalm", "cross_arms", "wave",
             "recoil", "plead", "look", "walk", "run", "sit", "stand_up", "drink", "open_door", "kneel", "flex", "scream", "salute", "stretch",
             "hang", "hide", "bow", "kiss", "sneak", "spin", "lie", "shiver", "punch", "hug", "phone", "cover", "clap", "give", "grab", "write",
-            "pull", "eat", "thumbs_up")
+            "pull", "eat", "thumbs_up", "throw")
 HUMOR_TR = ("cut", "auto", "whippan", "punch", "spin", "swipe", "glitch", "iris", "smash", "blink", "whipv", "star")   # transiciones del humor (19-12-2026)
 _KIT_INDOOR: dict[str, bool] | None = None
 
@@ -1060,6 +1060,8 @@ def _look_rules(ep: dict, errs: list[str]) -> None:
             tx = b.get("texts")
             if tx is not None and (not isinstance(tx, list) or not 1 <= len(tx) <= 3 or any(not isinstance(x, dict) or not x.get("from") or not x.get("msg") or len(str(x["msg"])) > 34 for x in tx)):
                 errs.append(f"{where}: texts = 1–3 notificaciones {{\"from\": \"MOM\", \"msg\": \"≤ 34 letras\"}}")
+            if b.get("fx") is not None and (b["fx"] != "fireworks" or not in3d):
+                errs.append(f"{where}: fx «{b['fx']}» no existe (hay: fireworks), solo 3D")
             if b.get("grade") is not None and b["grade"] not in LOOK_GRADES:
                 errs.append(f"{where}: grade «{b['grade']}» no existe (hay: {', '.join(LOOK_GRADES)})")
             gs = b.get("graphic") if isinstance(b.get("graphic"), list) else [b.get("graphic")]

@@ -266,3 +266,95 @@ export function buildRide(scene: THREE.Scene, kind: string) {
     wheels.forEach((w) => { w.rotation.x = dist / 0.12; });
   } };
 }
+
+// ======================= Tercera tanda (Luis, 19-12-2026 19:35: «sigue con mejoras») =======================
+/** Posición de la cabeza en el mundo (para estrellas, símbolos…). */
+export function headWorld(root: THREE.Object3D): THREE.Vector3 | null {
+  const head = memo(root, "head", () => { let h: THREE.Object3D | null = null; root.traverse((o) => { if (!h && o.userData.head) h = o; }); return h as THREE.Object3D | null; });
+  if (!head) return null; head.updateWorldMatrix(true, false);
+  const box = new THREE.Box3().setFromObject(head); return new THREE.Vector3((box.min.x + box.max.x) / 2, box.max.y, (box.min.z + box.max.z) / 2);
+}
+function starGeo() { const s = new THREE.Shape(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + (i * Math.PI) / 5, r = i % 2 ? 0.035 : 0.08; (i ? s.lineTo : s.moveTo).call(s, Math.cos(a) * r, -Math.sin(a) * r); } return new THREE.ExtrudeGeometry(s, { depth: 0.02, bevelEnabled: false }); }
+
+/** Estrellas que dan vueltas sobre la cabeza (mareado): tras caerse, aplastarse o tumbado. */
+export function buildDizzy(scene: THREE.Scene) {
+  const g = new THREE.Group(); g.visible = false; g.userData.air = true; scene.add(g);
+  const geo = starGeo(), m = toon(0xffd23a, 0.5); const stars = [...Array(5)].map(() => { const s = new THREE.Mesh(geo, m); g.add(s); return s; });
+  return { update(on: boolean, p: THREE.Vector3 | null, t: number) {
+    g.visible = on && !!p; if (!g.visible || !p) return; g.position.set(p.x, p.y + 0.12, p.z);
+    stars.forEach((s, i) => { const a = t * 5 + (i * Math.PI * 2) / 5; s.position.set(Math.cos(a) * 0.32, 0.05 * Math.sin(a * 2), Math.sin(a) * 0.32); s.rotation.set(0, -a, 0); });
+  } };
+}
+export const dizzyOn = (pose: string, take: string | undefined, bt: number) =>
+  (pose === "fall" && bt > 0.9) || pose === "lie" || (take === "flat" && bt > 0.75 && bt < 2.5);
+
+/** Símbolos de dibujos que saltan sobre la cabeza al empezar el beat: «!» (susto), «?» (confuso), «#!» (enfado), «♥» (amor). */
+const EMA: Record<string, [string, string]> = { shock: ["!", "#ff2a2a"], scared: ["!!", "#ff2a2a"], confused: ["?", "#2a8ad6"], angry: ["#!", "#1d1d22"], love: ["♥", "#ff3a7a"] };
+export function buildEmanata(scene: THREE.Scene, hide: Set<THREE.Material>) {
+  const sprites: Record<string, THREE.Sprite> = {};
+  Object.entries(EMA).forEach(([k, [txt, col]]) => {
+    const cv = document.createElement("canvas"); cv.width = cv.height = 128; const c = cv.getContext("2d")!;
+    c.font = "900 104px Arial"; c.textAlign = "center"; c.textBaseline = "middle"; c.lineWidth = 12; c.strokeStyle = "#ffffff"; c.strokeText(txt, 64, 68); c.fillStyle = col; c.fillText(txt, 64, 68);
+    const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
+    const mat = new THREE.SpriteMaterial({ map: tex, depthTest: false, toneMapped: false }); hide.add(mat);
+    const s = new THREE.Sprite(mat); s.visible = false; s.userData.air = true; s.renderOrder = 10; scene.add(s); sprites[k] = s;
+  });
+  return { update(mood: string | undefined, p: THREE.Vector3 | null, bt: number, side: number) {
+    Object.entries(sprites).forEach(([k, s]) => {
+      s.visible = !!p && k === mood && bt < 1.1; if (!s.visible || !p) return;
+      const sp = popScale(bt * 1.4), out = bt > 0.85 ? Math.max(0, 1 - (bt - 0.85) / 0.25) : 1;
+      s.position.set(p.x + side * 0.28, p.y + 0.18 + 0.12 * sp, p.z + 0.1); s.scale.setScalar(0.42 * sp * out);
+    });
+  } };
+}
+
+/** Grieta en el suelo al caer o aplastarse (marca plana bajo el personaje). */
+export function buildCrack(scene: THREE.Scene, hide: Set<THREE.Material>) {
+  const cv = document.createElement("canvas"); cv.width = cv.height = 256; const c = cv.getContext("2d")!;
+  c.strokeStyle = "rgba(25,18,14,0.85)"; c.lineCap = "round";
+  for (let i = 0; i < 9; i++) { let x = 128, y = 128, a = (i / 9) * Math.PI * 2 + rnd(i, 1) * 0.5; c.lineWidth = 7; c.beginPath(); c.moveTo(x, y);
+    for (let j = 0; j < 5; j++) { a += (rnd(i, j + 2) - 0.5) * 0.9; x += Math.cos(a) * 22; y += Math.sin(a) * 22; c.lineTo(x, y); c.lineWidth = 7 - j; } c.stroke(); }
+  const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
+  const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }); hide.add(mat);
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 1.6), mat); m.rotation.x = -Math.PI / 2; m.visible = false; m.userData.air = true; scene.add(m);
+  return { update(on: boolean, X: number, Z: number, u: number) {
+    m.visible = on && u >= 0; if (!m.visible) return; m.position.set(X, 0.012, Z); m.scale.setScalar(Math.min(1, 0.3 + u / 0.08));
+  } };
+}
+export function crackAt(pose: string, take: string | undefined, bt: number): number {
+  if (take === "flat") return bt - 0.06;
+  if (pose === "fall") return bt - 0.32;
+  return -1;
+}
+
+/** Fuegos artificiales en el cielo (campo del beat `fx: "fireworks"`): 5 palmeras de colores detrás del protagonista. */
+export const FIREWORK_TIMES = [0.1, 0.55, 0.9, 1.35, 1.8];
+function dotTex() { const cv = document.createElement("canvas"); cv.width = cv.height = 64; const c = cv.getContext("2d")!; const gr = c.createRadialGradient(32, 32, 0, 32, 32, 32);
+  gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(0.35, "rgba(255,255,255,0.9)"); gr.addColorStop(1, "rgba(255,255,255,0)"); c.fillStyle = gr; c.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(cv); }
+export function buildFireworks(scene: THREE.Scene, hide: Set<THREE.Material>) {
+  const dot = dotTex();
+  const cols = [0xff3a5a, 0xffd23a, 0x3ad6ff, 0x7aff5a, 0xd27aff];
+  const bursts = FIREWORK_TIMES.map((_, b) => {
+    const n = 46, pos = new Float32Array(n * 3), dir = [...Array(n)].map((_, i) => new THREE.Vector3(rnd(i, b) - 0.5, rnd(i, b + 9) - 0.5, rnd(i, b + 17) - 0.5).normalize());
+    const geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    const mat = new THREE.PointsMaterial({ color: cols[b % cols.length], map: dot, size: 1.1, fog: false, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false }); hide.add(mat);
+    const pts = new THREE.Points(geo, mat); pts.frustumCulled = false; pts.visible = false; pts.userData.air = true; scene.add(pts);
+    return { pts, pos, dir, mat, geo, off: new THREE.Vector3((b % 2 ? 1 : -1) * (3 + 4 * rnd(b, 3)), 8 + 3 * rnd(b, 4), -16 - 4 * rnd(b, 5)) };
+  });
+  return { update(on: boolean, X: number, Z: number, bt: number) {
+    bursts.forEach((q, b) => {
+      const u = bt - FIREWORK_TIMES[b]; q.pts.visible = on && u > 0 && u < 1.6; if (!q.pts.visible) return;
+      const k = 1 - Math.exp(-u * 4), r = 6.5 * k, fall = 0.9 * u * u;
+      q.dir.forEach((d, i) => { q.pos[i * 3] = X + q.off.x + d.x * r; q.pos[i * 3 + 1] = q.off.y + d.y * r - fall; q.pos[i * 3 + 2] = Z + q.off.z + d.z * r; });
+      q.geo.attributes.position.needsUpdate = true; q.mat.opacity = u < 1 ? 1 : 1 - (u - 1) / 0.6;
+    });
+  } };
+}
+
+/** Lanzar algo (pose `throw`): coge impulso con el brazo atrás, a los 0,35 s lo suelta y el objeto vuela en arco hacia el otro personaje o
+ *  hacia un lado, girando. Devuelve la posición del objeto en vuelo. */
+export const THROW_AT = 0.35;
+export function throwArc(from: THREE.Vector3, to: THREE.Vector3, bt: number, dur = 0.7): THREE.Vector3 | null {
+  const u = (bt - THROW_AT) / dur; if (u < 0 || u > 1) return null;
+  const p = from.clone().lerp(to, u); p.y += Math.sin(u * Math.PI) * 1.1; return p;
+}

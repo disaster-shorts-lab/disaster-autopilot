@@ -80,3 +80,16 @@ def test_viseme_shapes():
     sp = (SRC / "ClaySpeech.ts").read_text()
     for k in ('A: [1, 1]', 'O: [', 'E: [', 'M: [1, 0]'):
         assert k in sp
+
+
+def test_third_batch():
+    """Tercera tanda (19-12-2026 19:35): mareo, símbolos, grieta, fuegos artificiales y lanzar."""
+    cart = (SRC / "Cartoon.ts").read_text()
+    for k in ("export function buildDizzy", "export function buildEmanata", "export function buildCrack", "export function buildFireworks", "export function throwArc"):
+        assert k in cart, k
+    toon = (SRC / "Toon3D.tsx").read_text()
+    for k in ("dizzy.update(", "ema.update(", "crack.update(", "fireworks?.update(", "throwArc(from, to"):
+        assert k in toon, k
+    assert "throw" in V.POSES_3D and '"throw"] as const' in toon
+    e = lambda ep: (lambda errs: (V._look_rules(ep, errs), errs)[1])([])
+    assert e(_ep({"fx": "fireworks"})) == [] and e(_ep({"fx": "lasers"}))
