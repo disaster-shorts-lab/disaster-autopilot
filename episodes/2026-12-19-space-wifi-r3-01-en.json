@@ -1,0 +1,366 @@
+{
+ "episode_id": "2026-12-19-space-wifi-r3-01-en",
+ "lane": "test",
+ "test_slot": "2026-12-19T18:00:00+01:00",
+ "title": "What If You Stole Space Internet?",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "pursuit",
+ "format": "humor",
+ "upgrades": [
+  "impact_particles"
+ ],
+ "captions_style": "karaoke",
+ "loop": false,
+ "experiment": "POV paranoia space wifi fix: removed secondary cast, fixed word count in s3",
+ "exp": {
+  "opening": "action_open",
+  "format": "pov_paranoia",
+  "ending": "twist",
+  "fact": "none",
+  "length": "free",
+  "pov": "first",
+  "joke": "escalation",
+  "pace": "beat_pause",
+  "music": "pursuit",
+  "topic": "us_satire",
+  "title": "what_if",
+  "cast": "crowd",
+  "upgrade": "impact_particles",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "quiet",
+  "places": "many"
+ },
+ "variety_exception": "POV paranoia: Earl roba wifi y termina de alien para gatos.",
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "I taped a colander to my grill to steal free space internet.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_backyard",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "STEALING SPACE",
+      "hi": "WI-FI",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "happy",
+       "x": 0.5,
+       "prop": "colander"
+      },
+      "bg": "toon_backyard"
+     },
+     {
+      "head": "I TAPED A",
+      "hi": "COLANDER",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "smug",
+       "x": 0.5,
+       "prop": "colander"
+      },
+      "cam": "orbit",
+      "on": "colander",
+      "bg": "toon_backyard"
+     },
+     {
+      "head": "TO THE",
+      "hi": "GRILL",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "love",
+       "x": 0.5,
+       "prop": "colander"
+      },
+      "cam": "track",
+      "on": "grill",
+      "bg": "toon_backyard"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "My neighbor blinked twice. He is definitely a NASA spy.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_suburbstreet",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "NEIGHBOR IS",
+      "hi": "WATCHING",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "scared",
+       "x": 0.5
+      },
+      "cam": "track",
+      "hi_tone": "red",
+      "bg": "toon_suburbstreet"
+     },
+     {
+      "head": "HE'S A",
+      "hi": "NASA SPY",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "recoil",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "cam": "whip",
+      "on": "spy",
+      "bg": "toon_suburbstreet"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "I rehearsed my alibi with the smart speaker: just making hot dogs.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_speakerkitchen",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "REHEARSING",
+      "hi": "ALIBI",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "plead",
+       "mood": "confused",
+       "x": 0.5
+      },
+      "cam": "orbit",
+      "bg": "toon_speakerkitchen"
+     },
+     {
+      "head": "TO THE",
+      "hi": "SMART SPEAKER",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "smug",
+       "x": 0.5
+      },
+      "cam": "track",
+      "on": "speaker",
+      "bg": "toon_speakerkitchen"
+     },
+     {
+      "head": "JUST MAKING",
+      "hi": "HOT DOGS",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "happy",
+       "x": 0.5
+      },
+      "cam": "crane",
+      "on": "dogs",
+      "bg": "toon_speakerkitchen"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "I locked myself in a bunker to dodge the orbital laser scan.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_bunker",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "HIDING IN THE",
+      "hi": "BUNKER",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "scared",
+       "x": 0.5
+      },
+      "cam": "dutch",
+      "hi_tone": "red",
+      "bg": "toon_bunker"
+     },
+     {
+      "head": "DODGING THE",
+      "hi": "LASER SCAN",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "recoil",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "cam": "track",
+      "on": "scan",
+      "bg": "toon_bunker"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "My signal hot-wired a satellite, broadcasting my diary to every screen in Times Square.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_timesquare",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "SIGNAL",
+      "hi": "HOT-WIRED",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.35
+      },
+      "cam": "whip",
+      "bg": "toon_timesquare"
+     },
+     {
+      "head": "DIARY ON",
+      "hi": "EVERY SCREEN",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "facepalm",
+       "mood": "cry",
+       "x": 0.5
+      },
+      "cam": "orbit",
+      "on": "screen",
+      "bg": "toon_timesquare"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "I sprinted to pull the plug and hugged the revolving door at full speed.",
+   "framing": true,
+   "reveal": true,
+   "pace": "slow",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_hotelrevolve",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "SPRINTING TO",
+      "hi": "PULL PLUG",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "run",
+       "mood": "scared",
+       "x": 0.3
+      },
+      "cam": "track",
+      "bg": "toon_hotelrevolve"
+     },
+     {
+      "head": "HUGGED THE",
+      "hi": "REVOLVING DOOR",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "recoil",
+       "mood": "shock",
+       "x": 0.6
+      },
+      "cam": "dutch",
+      "on": "door",
+      "reveal": true,
+      "bg": "toon_hotelrevolve"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "Now a luxury cat magazine hired me as their professional alien.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_ceooffice",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "THE CAT MAGAZINE",
+      "hi": "HIRED ME",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "happy",
+       "x": 0.4
+      },
+      "cam": "orbit",
+      "bg": "toon_ceooffice"
+     },
+     {
+      "head": "AS THEIR",
+      "hi": "PROFESSIONAL ALIEN",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "smug",
+       "x": 0.6
+      },
+      "cam": "crane",
+      "on": "alien",
+      "bg": "toon_ceooffice"
+     }
+    ]
+   }
+  }
+ ],
+ "written_by": "gemini/gemini-3.5-flash-lite",
+ "prueba": true,
+ "idea": {
+  "key": "tendencias/2026-12-19.json#0",
+  "title": "POV: You try getting free space internet to avoid your cable bill"
+ },
+ "fixes": "2026-12-19-space-wifi-r2-01-en"
+}
