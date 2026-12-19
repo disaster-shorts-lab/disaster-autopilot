@@ -1,4 +1,5 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useContext, useEffect, useMemo, useState } from "react";
+import { NoTitlesCtx } from "./Speech";
 import { continueRender, delayRender, staticFile } from "remotion";
 import { geoGraticule10, geoMercator, geoOrthographic, geoPath } from "d3-geo";
 import { feature } from "topojson-client";
@@ -915,6 +916,7 @@ const asList = (g: InfoGraphic | InfoGraphic[] | null | undefined): G[] => (g ? 
 /** opener = primera escena del vídeo (14-12-2026): el fotograma 0 es la portada en TikTok/Reels y decide si la gente sigue. En su
  *  primer beat no hay latigazo de cámara (en el fotograma 0 miraba a un lado y Earl no salía), ni destello, y el titular ya está entero. */
 export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: string; opener?: boolean; action?: boolean; fps?: number; upperCaption?: boolean }> = ({ v, t, dur, uid, opener, action = false, fps = 30, upperCaption = false }) => {
+  const noTitles = useContext(NoTitlesCtx);
   const beats = v.beats;
   const timed = cutFix() && v.bg?.startsWith("toon_");
   // estado heredado por beat: etiqueta, fondo, suelo y gráfico persisten hasta que otro beat los cambia
@@ -992,8 +994,8 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
           fill="#ff312d" stroke="#fff" strokeWidth={11} strokeLinejoin="round" />
       </g>
     </svg> : null}
-    {prv && !in3d && bt < 0.16 ? <Headline b={prv.b} tag={prv.tag} bt={9} out={1 - bt / 0.16} light={LIGHT.has(prv.bg)} /> : null}
-    {in3d && has("clay_depth") ?
+    {prv && !in3d && !noTitles && bt < 0.16 ? <Headline b={prv.b} tag={prv.tag} bt={9} out={1 - bt / 0.16} light={LIGHT.has(prv.bg)} /> : null}
+    {noTitles ? null : in3d && has("clay_depth") ?
       <ClayTitles b={cur.b} tag={cur.tag} uid={uid} protect={protectTitle(cur.bg, true, camMove, (cur.b as { insert?: string }).insert)}
         compact={hasPlaque(cur.bg) || camMove === "face" || !!(cur.b as { insert?: string }).insert} upperCaption={upperCaption}
         frame={Math.round(t * fps)} fps={fps} opener={open0} elapsed={bt} /> :
