@@ -981,6 +981,23 @@ def _path_rules(ep: dict, errs: list[str]) -> None:
 LIGHTS = ("party",)
 
 
+DOORS = ("slide", "swing")
+
+
+def _door_rules(ep: dict, errs: list[str]) -> None:
+    """Campo `door` del beat (19-12-2026): `slide` (automáticas de cristal, se abren al acercarse) o `swing` (la abre él)."""
+    for s in ep.get("scenes") or []:
+        for b in ((s.get("visual") or {}).get("beats") or []):
+            v = b.get("door")
+            if v is None:
+                continue
+            bg = str(b.get("bg") or (s.get("visual") or {}).get("bg") or "")
+            if v not in DOORS:
+                errs.append(f"escena {s.get('id')}: door «{v}» no existe (hay: {list(DOORS)})")
+            elif not bg.startswith("toon_") or b.get("insert"):
+                errs.append(f"escena {s.get('id')}: door solo en escenarios 3D (toon_) y sin insert")
+
+
 def _lights_rules(ep: dict, errs: list[str]) -> None:
     """Campo `lights` del beat (19-12-2026): `party` = focos de colores, bola de espejos y sala en penumbra; solo 3D y sin insert."""
     for s in ep.get("scenes") or []:
@@ -1089,8 +1106,7 @@ def _toon_rules(ep: dict, errs: list[str]) -> None:
             for g in gs if isinstance(gs, list) else [gs]:
                 if isinstance(g, dict) and g.get("type") in FLAT_OBJECTS:
                     flat.append((i, g["type"]))
-                if isinstance(g, dict) and g.get("type") == "mascot" and g.get("pose") == "sit" and str(b.get("bg", v.get("bg", ""))).startswith("toon_"):
-                    flat.append((i, "sentado sin asiento 3D (flotaría): de pie"))
+                # 19-12-2026: `sit` ya lleva su silla debajo en 3D (Actions3D.buildSeat): no flota
     if not any(str(b).startswith("toon_") for _, b in bgs):
         return
     for i, b in bgs:
@@ -1199,6 +1215,7 @@ def validate(ep: dict) -> list[str]:
     _drop_rules(ep, errs)
     _atmos_rules(ep, errs)
     _lights_rules(ep, errs)
+    _door_rules(ep, errs)
     _path_rules(ep, errs)
     _humor_rules(ep, errs)
     errs.extend(_exp.check(ep))

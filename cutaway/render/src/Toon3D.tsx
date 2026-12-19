@@ -11,6 +11,7 @@ import { buildParticles, type Burst } from "./Particles";
 import { cloudRing } from "./ClaySky";
 import { buildAtmos } from "./Atmos";
 import { buildParty } from "./Party";
+import { avoid, buildDoor, buildSeat, type DoorKind } from "./Actions3D";
 import { brickFinish, pastryParts, sunsetPrint } from "./ClayDecor";
 import { roomKey, lightGrid, panelCeiling } from "./ClayInterior";
 import { setStudio, studioShader, studioUniforms } from "./ClayDepth";
@@ -320,7 +321,7 @@ const toScreen = (v: THREE.Vector3) => { const p = v.clone().project(PCAM); retu
  *  Sin path, camina hacia el centro del plano. Al llegar se para (pose stand). Nunca sale de la sala ni pisa la calzada. */
 export type Travel = { X: number; Z: number; X0: number; Z0: number; heading: number; dist: number; arrived: boolean; tArrive: number };
 const WALK_MS = 1.3, RUN_MS = 3.4;
-export function travelWorld(name: string, p: Person3D, frac: number | undefined, shot: number, room?: RoomDef): Travel | null {
+export function travelWorld(name: string, p: Person3D, frac: number | undefined, shot: number, room?: RoomDef, obst?: { x0: number; x1: number; z0: number; z1: number }[]): Travel | null {
   const run = p.pose === "run" || (p.pose === "fall" && !!p.path), walk = p.pose === "walk";   // fall con path: corre y resbala al llegar
   if (p.fixed || (!p.path && !run && !walk)) return null;   // `move` (deslizamiento antiguo en pantalla) manda: no se suma
   const d = camDef(name), base = personWorld(name, p.fx, frac, 0, shot);
@@ -332,6 +333,7 @@ export function travelWorld(name: string, p: Person3D, frac: number | undefined,
   let pts: [number, number][];
   if (p.path && p.path.length >= 2) pts = p.path.map(([fx, dz]) => lim(personWorld(name, fx, frac, 0, shot).X, base.Z + (dz ?? 0)));
   else { const dir = p.fx <= 0.5 ? 1 : -1; pts = [lim(base.X, base.Z), lim(base.X + dir * speed * (p.dur ?? 2), base.Z)]; }
+  if (obst && obst.length) pts = avoid(pts, obst).map(([x, z]) => lim(x, z));   // rodea muebles y gente (19-12-2026): nunca los atraviesa
   const seg = pts.slice(1).map((q, i) => Math.hypot(q[0] - pts[i][0], q[1] - pts[i][1])), L = seg.reduce((a, b) => a + b, 0);
   const tRamp = 0.25, sAt = (tt: number) => (tt < tRamp ? (speed * tt * tt) / (2 * tRamp) : speed * (tt - tRamp / 2));   // arranca en 0,25 s
   const s = Math.min(L, sAt(Math.max(0, p.bt)));
@@ -2637,8 +2639,38 @@ const RIG: Record<string, [number, number, number, number, number, number]> = { 
 /** Poses de cuerpo entero de dibujos animados (18-12-2026): `jump` (salto con impulso, en bucle de 1 s), `fall` (resbalón: cae de lado
  *  y patalea en el suelo) y `dance` (baile de celebración). Las usan todos los humanos 3D (Earl, Rocco, Gary, la familia); los brazos
  *  salen de RIG y aquí se mueven el cuerpo y las piernas. Con cualquier otra pose deja el cuerpo derecho. */
-export const BIG_POSES = ["jump", "fall", "dance"] as const;
+export const BIG_POSES = ["jump", "fall", "dance", "sit", "stand_up", "drink", "open_door"] as const;
+/** Acciones de la vida diaria (19-12-2026, Luis: «que puedan estar sentados, que se levanten, abrir una puerta, beber agua…»).
+ *  `sit` (sentado en una silla que aparece debajo: nunca flota), `stand_up` (se levanta de la silla en 0,7 s), `drink` (se lleva la
+ *  botella o el vaso a la boca, echa la cabeza atrás y baja; en bucle de 2,2 s) y `open_door` (alarga el brazo y empuja la puerta del
+ *  beat `door`). Brazos y cabeza salen de aquí; piernas y cuerpo, de bigPose. */
+type ArmPair = { sh: THREE.Object3D; el: THREE.Object3D };
+/** Lo que el plano frontal de RIG no puede: llevar la mano hacia delante (a la boca, al pomo, a las rodillas). */
+export function actArms(p: { pose: string; bt: number }, LA: ArmPair, RA: ArmPair) {
+  if (p.pose === "drink") {
+    const u = (Math.max(0, p.bt) % 2.2) / 2.2, up = u < 0.22 ? u / 0.22 : u < 0.68 ? 1 : u < 0.9 ? 1 - (u - 0.68) / 0.22 : 0, e = up * up * (3 - 2 * up);
+    RA.sh.rotation.set(-1.05 * e - 0.15, 0, 0.18 + 0.1 * e); RA.el.rotation.set(-1.85 * e - 0.2, 0, -0.25 * e);
+  } else if (p.pose === "open_door") {
+    const e = Math.min(1, Math.max(0, p.bt / 0.45));
+    RA.sh.rotation.set(-1.35 * e, 0, 0.1); RA.el.rotation.set(-0.25 * e, 0, 0);
+  } else if (p.pose === "sit" || p.pose === "stand_up") {
+    const e = p.pose === "sit" ? 1 : 1 - Math.min(1, Math.max(0, p.bt / 0.7));
+    for (const [A, s] of [[LA, -1], [RA, 1]] as const) { A.sh.rotation.set(-0.55 * e, 0, s * 0.12); A.el.rotation.set(-0.7 * e, 0, 0); }
+  }
+}
+export function rigFor(p: { pose: string; bt: number }, t: number): [number, number, number, number, number, number] {
+  void t;
+  if (p.pose === "sit") return [18, 62, 18, 62, 0, 0];
+  if (p.pose === "stand_up") { const e = Math.min(1, Math.max(0, p.bt / 0.7)); return [18 - 10 * e, 62 - 52 * e, 18 - 10 * e, 62 - 52 * e, 0, 0]; }
+  if (p.pose === "drink") {
+    const u = (Math.max(0, p.bt) % 2.2) / 2.2, up = u < 0.22 ? u / 0.22 : u < 0.68 ? 1 : u < 0.9 ? 1 - (u - 0.68) / 0.22 : 0, e = up * up * (3 - 2 * up);
+    return [10, 14, 12, 16, -18 * e, 0];   // el brazo lo lleva a la boca actArms; aquí la cabeza atrás
+  }
+  if (p.pose === "open_door") { const e = Math.min(1, Math.max(0, p.bt / 0.45)); return [8, 12, 12, 14, -4 * e, 0]; }
+  return RIG[p.pose] ?? RIG.stand;
+}
 type Leg = { hip: THREE.Object3D; knee: THREE.Object3D };
+export const SIT_DROP = 0.3;   // cuánto baja la cadera al sentarse (medidas de los personajes antes de escalarlos a 1,8 m)
 function bigPose(pose: string, bt: number, t: number, body: THREE.Object3D, torso: THREE.Object3D, L: Leg, R: Leg, X = 0) {
   body.rotation.x = 0; body.rotation.z = 0; torso.rotation.y = 0;
   if (pose === "jump") {
@@ -2654,6 +2686,11 @@ function bigPose(pose: string, bt: number, t: number, body: THREE.Object3D, tors
     const kick = bt > 0.4 ? Math.sin(t * 16) : 0;
     L.hip.rotation.x = -1.0 * land + 0.3 * kick; R.hip.rotation.x = -1.35 * land - 0.3 * kick;
     L.knee.rotation.x = 0.6 * land; R.knee.rotation.x = 0.25 * land;
+  } else if (pose === "sit" || pose === "stand_up") {
+    // sentado: muslos al frente y piernas abajo, cadera a la altura del asiento (la silla la pone Toon3D debajo)
+    const e = pose === "sit" ? 1 : 1 - Math.min(1, Math.max(0, bt / 0.7)), k = e * e * (3 - 2 * e);
+    L.hip.rotation.x = R.hip.rotation.x = -1.5 * k; L.knee.rotation.x = R.knee.rotation.x = 1.5 * k;
+    body.position.y = -SIT_DROP * k; torso.rotation.x = pose === "stand_up" ? 0.25 * Math.sin(Math.PI * Math.min(1, bt / 0.7)) : 0.04;   // al levantarse se inclina hacia delante
   } else if (pose === "dance") {
     const b = Math.abs(Math.sin(t * 7.5));
     body.position.y = 0.05 * b; body.rotation.z = 0.12 * Math.sin(t * 3.75); torso.rotation.y = 0.35 * Math.sin(t * 3.75);
@@ -2663,7 +2700,7 @@ function bigPose(pose: string, bt: number, t: number, body: THREE.Object3D, tors
 // En un corte ya vemos la intención del gesto. Frenada suave sin depender del fotograma anterior.
 /** Objetos de mano comunes (18-12-2026) para Earl, Rocco y Gary: `prop` del gráfico mascota. Comida y cosas de la sátira de EE. UU.,
  *  a escala real (la mano mide ~15 cm) y hechos de piezas, como el resto. Cada personaje conserva además los suyos. */
-export const COMMON_PROPS = ["burger", "hotdog", "coffee", "taco", "bag", "megaphone", "trophy", "cash", "popcorn", "foam_finger"] as const;
+export const COMMON_PROPS = ["burger", "hotdog", "coffee", "taco", "bag", "megaphone", "trophy", "cash", "popcorn", "foam_finger", "water", "cup"] as const;
 function commonProps(k: Kit, el: THREE.Object3D, y = -0.36) {
   const g = (z = 0.08) => k.group(0, y, z, el);
   const burger = g(); [[0.085, 0.035, 0xd89a4a, 0.05], [0.09, 0.012, 0x6ac04a, 0.025], [0.09, 0.03, 0x6a3a1a, 0.0], [0.09, 0.008, 0xf2c84a, -0.02], [0.085, 0.03, 0xd89a4a, -0.04]]
@@ -2687,7 +2724,11 @@ function commonProps(k: Kit, el: THREE.Object3D, y = -0.36) {
   const foam_finger = g(0.08); foam_finger.rotation.z = Math.PI;   // el dedo sigue al brazo
   k.box(0.22, 0.24, 0.08, 0x2a6ad6, 0, -0.04, 0, 0.035, foam_finger); k.box(0.075, 0.3, 0.07, 0x2a6ad6, 0.045, 0.22, 0, 0.03, foam_finger);
   k.box(0.07, 0.08, 0.06, 0x2a6ad6, -0.12, 0.02, 0, 0.025, foam_finger);
-  const out = { burger, hotdog, coffee, taco, bag, megaphone, trophy, cash, popcorn, foam_finger };
+  // botella de agua y vaso (19-12-2026: `drink`); la boca de la botella hacia la punta del brazo, para beber
+  const water = g(0.09); water.rotation.z = Math.PI; const wb = k.mesh(new THREE.CylinderGeometry(0.04, 0.042, 0.2, 16), 0xbfe6ff, 0, 0.02, 0, 0.008, water); wb.material = T(0xbfe6ff, 0.15);
+  k.cyl(0.043, 0.043, 0.06, 0x2a7ad6, 0, 0.0, 0, water, 16); k.cyl(0.018, 0.022, 0.04, 0xbfe6ff, 0, 0.14, 0, water, 12); k.cyl(0.02, 0.02, 0.02, 0x2a6ad6, 0, 0.17, 0, water, 12);
+  const solo = g(0.09); solo.rotation.z = Math.PI; k.cyl(0.05, 0.038, 0.12, 0xd6262e, 0, 0.04, 0, solo, 16); k.cyl(0.051, 0.051, 0.012, 0xf4f4f2, 0, 0.1, 0, solo, 16);
+  const out = { burger, hotdog, coffee, taco, bag, megaphone, trophy, cash, popcorn, foam_finger, water, cup: solo };
   Object.values(out).forEach((o) => { o.visible = false; o.scale.multiplyScalar(1.7); });   // tamaño de dibujo animado (a escala real no se leían en el móvil)
   return out;
 }
@@ -2830,7 +2871,7 @@ function buildEarl3D(k: Kit) {
     const run = p.pose === "run", walk = p.pose === "walk";
     root.position.set(X, 0, Z);
     body.rotation.y = run || walk || (p.pose === "fall" && p.heading !== undefined) ? (p.heading ?? Math.PI / 2.4) : (p.turn ?? 0) + 0.15 * Math.sin(t * 0.7);   // de lado al andar (hacia la derecha); de frente, girando un poco
-    const r = RIG[p.pose] ?? RIG.stand;
+    const r = rigFor(p, t);
     const kk = gesture(p.bt, t);
     if (run || walk) {
       const cyc = p.dist !== undefined ? p.dist * (run ? 3.5 : 5.0) + 0.9 : run ? t * 11 + 0.9 : t * 8.5, a = run ? 0.8 : 0.45, s1 = Math.sin(cyc);
@@ -2849,6 +2890,7 @@ function buildEarl3D(k: Kit) {
         LA.sh.rotation.set(0, 0, -deg(r[0]) * kk); LA.el.rotation.set(0, 0, -deg(r[1]) * kk); RA.sh.rotation.set(0, 0, deg(r[2]) * kk); RA.el.rotation.set(0, 0, deg(r[3]) * kk);
       }
     }
+    actArms(p, LA, RA);   // brazos hacia delante de las acciones (beber, abrir la puerta, sentado)
     head.rotation.z = deg(r[4]) * kk * 0.6 + 0.03 * Math.sin(t * 3); head.position.y = 0.62 + 0.008 * Math.sin(t * 2.2);
     const squeeze = has("squash_stretch") ? squash(p.bt, p.pose, p.mood) : 0;
     torso.scale.set(1 + squeeze * 0.4, 1 + 0.012 * Math.sin(t * 2.2) - squeeze, 1 + squeeze * 0.4);
@@ -2972,7 +3014,7 @@ function buildRocco3D(k: Kit, v: RaccoonVar = {}) {
     const run = p.pose === "run", walk = p.pose === "walk";
     root.position.set(X, 0, Z);
     body.rotation.y = run || walk || (p.pose === "fall" && p.heading !== undefined) ? (p.heading ?? Math.PI / 2.4) : (p.turn ?? 0) + 0.15 * Math.sin(t * 0.7);
-    const r = RIG[p.pose] ?? RIG.stand;
+    const r = rigFor(p, t);
     const kk = gesture(p.bt, t);
     if (run || walk) {
       const cyc = p.dist !== undefined ? p.dist * (run ? 3.5 : 5.0) + 0.9 : run ? t * 11 + 0.9 : t * 8.5, a = run ? 0.8 : 0.45, s1 = Math.sin(cyc);
@@ -2992,6 +3034,7 @@ function buildRocco3D(k: Kit, v: RaccoonVar = {}) {
       }
     }
     tail.rotation.set(0.15 * Math.sin(t * 2.4), 0.35 * Math.sin(t * (run ? 9 : 3.1)), 0);   // la cola no para
+    actArms(p, LA, RA);   // brazos hacia delante de las acciones (beber, abrir la puerta, sentado)
     head.rotation.z = deg(r[4]) * kk * 0.6 + 0.03 * Math.sin(t * 3); head.position.y = 0.66 + 0.008 * Math.sin(t * 2.2);
     const squeeze = has("squash_stretch") ? squash(p.bt, p.pose, p.mood) : 0;
     torso.scale.set(1 + squeeze * 0.4, 1 + 0.012 * Math.sin(t * 2.2) - squeeze, 1 + squeeze * 0.4);
@@ -3083,7 +3126,7 @@ function buildGary3D(k: Kit) {
     const run = p.pose === "run", walk = p.pose === "walk";
     root.position.set(X, 0, Z);
     body.rotation.y = run || walk || (p.pose === "fall" && p.heading !== undefined) ? (p.heading ?? -Math.PI / 2.4) : (p.turn ?? -0.12) - 0.1 * Math.sin(t * 0.6);   // mira un poco hacia Earl (que está a su izquierda)
-    const r = RIG[p.pose] ?? RIG.stand;
+    const r = rigFor(p, t);
     const kk = gesture(p.bt, t);
     if (run || walk) {
       const cyc = p.dist !== undefined ? p.dist * (run ? 3.5 : 5.0) + 0.9 : run ? t * 11 + 0.9 : t * 8.5, a = run ? 0.8 : 0.45, s1 = Math.sin(cyc);
@@ -3096,6 +3139,7 @@ function buildGary3D(k: Kit) {
       LA.sh.rotation.set(0, 0, -deg(r[0]) * kk); LA.el.rotation.set(0, 0, -deg(r[1]) * kk); RA.sh.rotation.set(0, 0, deg(r[2]) * kk); RA.el.rotation.set(0, 0, deg(r[3]) * kk);
       if (r[0] < 25 && r[2] < 25 && (p.prop ?? "clipboard") === "clipboard") { LA.sh.rotation.set(-0.5, 0, -0.15); LA.el.rotation.set(-1.25, 0, 0); }   // de pie: la carpeta contra el pecho
     }
+    actArms(p, LA, RA);   // brazos hacia delante de las acciones (beber, abrir la puerta, sentado)
     head.rotation.z = deg(r[4]) * kk * 0.6 + 0.02 * Math.sin(t * 2.6); head.position.y = 0.62 + 0.006 * Math.sin(t * 2.0); head.rotation.x = -0.05;   // barbilla alta
     torso.scale.set(1, 1 + 0.01 * Math.sin(t * 2.0), 1);
     const prop = p.prop ?? "clipboard";
@@ -3213,7 +3257,7 @@ function buildFamily3D(k: Kit, who: string) {
     const run = p.pose === "run", walk = p.pose === "walk";
     root.position.set(X, 0, Z);
     body.rotation.y = run || walk || (p.pose === "fall" && p.heading !== undefined) ? (p.heading ?? -Math.PI / 2.4) : (p.turn ?? -0.12) - 0.1 * Math.sin(t * 0.6 + who.length);   // mira un poco hacia Earl
-    const r = RIG[p.pose] ?? RIG.stand, kk = gesture(p.bt, t);
+    const r = rigFor(p, t), kk = gesture(p.bt, t);
     if (run || walk) {
       const cyc = p.dist !== undefined ? p.dist * (run ? 3.5 : 5.0) + 0.9 : run ? t * 11 + 0.9 : t * 8.5, a = run ? 0.8 : 0.45, s1 = Math.sin(cyc);
       L.hip.rotation.x = a * s1; R.hip.rotation.x = -a * s1;
@@ -3227,6 +3271,7 @@ function buildFamily3D(k: Kit, who: string) {
       if (has("clay_depth")) { poseArm(LA, -1, r[0], r[1], kk); poseArm(RA, 1, r[2], r[3], kk); }
       else { LA.sh.rotation.set(0, 0, -deg(r[0]) * kk); LA.el.rotation.set(0, 0, -deg(r[1]) * kk); RA.sh.rotation.set(0, 0, deg(r[2]) * kk); RA.el.rotation.set(0, 0, deg(r[3]) * kk); }
     }
+    actArms(p, LA, RA);   // brazos hacia delante de las acciones (beber, abrir la puerta, sentado)
     head.rotation.z = deg(r[4]) * kk * 0.6 + 0.02 * Math.sin(t * 2.4); head.position.y = 0.62 + 0.006 * Math.sin(t * 2.0);
     torso.scale.set(1, 1 + 0.012 * Math.sin(t * 2.0), 1);
     drawFace(p, open, t);
@@ -3572,10 +3617,10 @@ function buildDrop(k: Kit, kind: string, X: number, Z: number, seed: number) {
   return { g, step };
 }
 export const ON_TWOS = true;
-type Toon3DProps = { name: string; t: number; opacity?: number; size?: number; person?: Person3D | null; person2?: Person3D | null; shot?: number; insert?: string; move?: string; bt?: number; bd?: number; extras?: string[]; weather?: string; tod?: string; lights?: string; burst?: { kind: Burst; bt: number; seed: number }; who2?: string; drop?: { kind: string; bt: number; seed: number } };
+type Toon3DProps = { name: string; t: number; opacity?: number; size?: number; person?: Person3D | null; person2?: Person3D | null; shot?: number; insert?: string; move?: string; bt?: number; bd?: number; extras?: string[]; weather?: string; tod?: string; lights?: string; burst?: { kind: Burst; bt: number; seed: number }; who2?: string; drop?: { kind: string; bt: number; seed: number }; door?: string };
 // Rapier (física 3D, rapier3d.ts) se carga antes de construir ningún escenario: así un escenario puede usar physicsDrop().
 export const Toon3D: React.FC<Toon3DProps> = (p) => (usePhysics() ? <Toon3DInner {...p} /> : null);
-const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, person, person2, shot = 0, insert, move: move0, bt = 0, bd = 2, extras, burst, who2, drop, weather, tod, lights }) => {
+const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, person, person2, shot = 0, insert, move: move0, bt = 0, bd = 2, extras, burst, who2, drop, weather, tod, lights, door }) => {
   // con los dos personajes en plano, girar alrededor (orbit/spin) pone a uno detrás del otro: se cambia por un travelling lateral
   const move = person && person2 && (move0 === "orbit" || move0 === "spin") ? "track" : move0;
   const fastSweep = cutFix() && move === "whip" && bt < SWEEP;
@@ -3614,11 +3659,16 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
     return () => { ex.forEach(({root}) => root.removeFromParent()); };
   }, [b, ex]);
   const solids = useMemo(() => { b.s.updateMatrixWorld(true); return b.s.children.filter((o) => o.userData.kind && !o.userData.air).map((o) => new THREE.Box3().setFromObject(o)); }, [b]);
+  // obstáculos en planta para los recorridos (lo colgado y lo enorme no cuenta)
+  const obst = useMemo(() => solids.filter((q) => q.min.y < 1.0 && q.max.x - q.min.x < 14 && q.max.z - q.min.z < 14).map((q) => ({ x0: q.min.x, x1: q.max.x, z0: q.min.z, z1: q.max.z })), [solids]);
+  const seat = useMemo(() => buildSeat(T), [b]);
+  const doorObj = useMemo(() => (door === "slide" || door === "swing" ? buildDoor(T, door as DoorKind, INDOOR.has(toonBase(b.name))) : null), [b, door]);
+  useLayoutEffect(() => { b.s.add(seat); if (doorObj) b.s.add(doorObj.g); return () => { seat.removeFromParent(); doorObj?.g.removeFromParent(); }; }, [b, seat, doorObj]);
   useLayoutEffect(() => () => { rRef.current?.dispose(); rRef.current = null; }, []);
   useLayoutEffect(() => {
     if (!ref.current) return;
     const btq = move ? (onTwos ? Math.floor(bt * 15 + 1e-4) / 15 : bt) : 0;
-    const key = `${name}|${person?.prop}|${person2?.prop}|${t}|${shot}|${insert}|${move}|${btq}|${person ? `${person.fx}|${person.pose}|${person.mood}` : ""}|${person2 ? `${person2.fx}|${person2.pose}|${person2.mood}` : ""}|${speaker}|${size}|${exKey}|${weather}|${tod}|${lights}|${who2 ?? ""}|${drop ? `${drop.kind}|${Math.round(drop.bt * 30)}` : ""}|${burst ? `${burst.kind}|${Math.round(burst.bt * 30)}` : ""}`;
+    const key = `${name}|${person?.prop}|${person2?.prop}|${t}|${shot}|${insert}|${move}|${btq}|${person ? `${person.fx}|${person.pose}|${person.mood}` : ""}|${person2 ? `${person2.fx}|${person2.pose}|${person2.mood}` : ""}|${speaker}|${size}|${exKey}|${weather}|${tod}|${lights}|${door}|${who2 ?? ""}|${drop ? `${drop.kind}|${Math.round(drop.bt * 30)}` : ""}|${burst ? `${burst.kind}|${Math.round(burst.bt * 30)}` : ""}`;
     if (rRef.current && key === last.current) return;
     last.current = key;
     if (!rRef.current) {
@@ -3632,7 +3682,14 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
     const exOn = ex.length > 0 && !person2;   // con caricaturas, Earl en el centro y ellas a los lados (como los alemanes de la referencia)
     let w1 = pair ? pair[0] : person ? personWorld(b.name, exOn ? 0.5 : person.fx, person.size ?? size, t, shot) : null; let w2 = pair ? pair[1] : null;
     const roomT = INDOOR.has(toonBase(b.name)) ? ROOMS[toonBase(b.name)] ?? ROOMS.toon_living : undefined;
-    const trav = person && (!pair || person.path) && !exOn && !insert ? travelWorld(b.name, { ...person, dur: person.dur ?? bd }, person.size ?? size, shot, roomT) : null;
+    // puerta del beat: delante del protagonista (en la pared del fondo dentro; a 4,5 m en la calle) y, si anda sin recorrido, va hacia ella
+    let doorAt: { X: number; Z: number } | null = null;
+    if (doorObj && person && !insert) {
+      const st = personWorld(b.name, person.fx, person.size ?? size, 0, shot);
+      doorAt = { X: Math.max(-3, Math.min(3, st.X)), Z: roomT ? roomT.z0 + 0.26 : st.Z - 4.5 };   // dentro: pegada a la pared (por delante)
+      if ((person.pose === "walk" || person.pose === "run") && !person.path) person = { ...person, path: [[person.fx, 0], [person.fx, doorAt.Z - st.Z + (roomT ? 0.95 : 0.9)]] };
+    }
+    const trav = person && (!pair || person.path) && !exOn && !insert ? travelWorld(b.name, { ...person, dur: person.dur ?? bd }, person.size ?? size, shot, roomT, obst) : null;
     let hero = person;
     if (person && trav) {
       w1 = { X: trav.X, Z: trav.Z };
@@ -3647,11 +3704,29 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
     }
     // el acompañante también puede andar (path en su gráfico): hacia Earl/Rocco, irse al fondo…
     const roomT2 = roomT;
-    const trav2 = person2 && pair && person2.path && !insert ? travelWorld(b.name, { ...person2, dur: person2.dur ?? bd }, person?.size ?? size, shot, roomT2) : null;
+    const trav2 = person2 && pair && person2.path && !insert ? travelWorld(b.name, { ...person2, dur: person2.dur ?? bd }, person?.size ?? size, shot, roomT2, obst) : null;
     let mate = person2;
     if (person2 && trav2) { w2 = { X: trav2.X, Z: trav2.Z }; mate = { ...person2, heading: trav2.heading, dist: trav2.dist, pose: trav2.arrived ? "stand" : person2.pose === "run" ? "run" : "walk" }; }
     // Relacionarse (18-12-2026): con dos en plano se miran (3/4, la cara sigue de cara al público); el que anda va hacia el otro
     if (hero && w1 && w2 && !(hero.pose === "walk" || hero.pose === "run")) hero = { ...hero, turn: 0.5 * Math.atan2(w2.X - w1.X, w2.Z - w1.Z) };
+    // puerta: las automáticas se abren al acercarse; la de madera la abre él con la mano al llegar (o con pose open_door)
+    if (doorObj) {
+      doorObj.g.visible = !!doorAt;
+      if (doorAt && hero && w1) {
+        doorObj.g.position.set(doorAt.X, 0, doorAt.Z);
+        if (door === "slide") { doorObj.update((2.3 - Math.hypot(w1.X - doorAt.X, w1.Z - doorAt.Z)) / 0.9); if (trav?.arrived) hero = { ...hero, pose: "stand", turn: Math.PI }; }   // al llegar, de cara a la puerta
+        else {
+          // alarga la mano medio segundo antes de llegar y la puerta empieza a abrirse justo al llegar
+          const t0 = trav ? trav.tArrive - 0.45 : 0, bt0 = (person?.bt ?? 0) - t0, reach = trav ? bt0 >= 0 : hero.pose === "open_door";
+          if (trav && reach) hero = { ...hero, pose: "open_door", bt: bt0, turn: Math.PI };
+          doorObj.update(reach ? (bt0 - 0.35) / 0.6 : 0);
+        }
+      }
+    }
+    // silla debajo del que se sienta o se levanta (nunca sentado en el aire)
+    const sitting = !!hero && (hero.pose === "sit" || hero.pose === "stand_up") && !insert;
+    seat.visible = sitting && !!w1;
+    if (sitting && w1) { seat.position.set(w1.X, 0, w1.Z - 0.1); seat.rotation.y = hero?.turn ?? 0; }
     if (hero && w1) { e3.pose(hero, t, mouth, w1.X, w1.Z); pivot = new THREE.Vector3(w1.X, 1.0, w1.Z); }
     { // la gente del sitio mira al protagonista cuando hace algo gordo (19-12-2026)
       const big = !!hero && !insert && (["fall", "dance", "jump", "cheer", "scared"].includes(String(hero.pose)) || ["shock", "angry", "scared", "evil", "love"].includes(String(hero.mood)) || !!drop);
