@@ -1198,8 +1198,8 @@
       "case": "Earl steals a candle at the office White Elephant; Accounting and HR go to war over him and the intern steals him. Sets: giftparty, acctdept, hrtrench, acctanks, cakefort, undertree",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "publish_failed",
-      "note": "Producción automática (GitHub) 19:00. QA superado (15.0 s, -14.2 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)",
+      "status": "published",
+      "note": "Producción automática (GitHub) 19:00. QA superado (15.0 s, -14.2 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer) · YouTube resubido directo el 19-12 (antes: límite diario de Buffer).",
       "render_run": 49842286615,
       "render": {
         "qa": "passed",
@@ -1215,20 +1215,18 @@
           "tiktok",
           "youtube"
         ],
-        "youtube_via": "buffer",
+        "youtube_via": "direct (reintento 19-12)",
         "due_at": "2026-12-16T17:58:33.000Z",
         "publish_run": 49842286615,
         "status_check": {
           "instagram": "sent",
           "tiktok": "sent",
-          "youtube": "error"
+          "youtube": "direct"
         },
         "links": {
           "instagram": "https://www.instagram.com/reel/DhBMjTDNga8/",
-          "tiktok": "https://tiktok.com/@mayday.atlas/video/7719962906581830951"
-        },
-        "failed": {
-          "youtube": "The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later."
+          "tiktok": "https://tiktok.com/@mayday.atlas/video/7719962906581830951",
+          "youtube": "https://youtube.com/shorts/CAO3Y9hdE78"
         }
       }
     },
@@ -1413,8 +1411,8 @@
       "id": "2026-12-19-zaza-date-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "publish_failed",
-      "note": "Producción automática 00:00. QA superado (17.0 s, -14.4 LUFS); redes: instagram ok, tiktok ok, youtube ok (buffer)",
+      "status": "published",
+      "note": "Producción automática 00:00. QA superado (17.0 s, -14.4 LUFS); redes: instagram ok, tiktok ok, youtube ok (buffer) · YouTube resubido directo el 19-12 (antes: límite diario de Buffer).",
       "scheduled_at": "2026-12-19T00:00+0100",
       "render_run": 50388182068,
       "render": {
@@ -1428,19 +1426,17 @@
           "tiktok",
           "youtube"
         ],
-        "youtube_via": "buffer",
+        "youtube_via": "direct (reintento 19-12)",
         "publish_run": 50391315378,
         "status_check": {
           "instagram": "sent",
           "tiktok": "sent",
-          "youtube": "error"
+          "youtube": "direct"
         },
         "links": {
           "instagram": "https://www.instagram.com/reel/DhG5Md7BdQz/",
-          "tiktok": "https://tiktok.com/@mayday.atlas/video/7720783810622704935"
-        },
-        "failed": {
-          "youtube": "The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later."
+          "tiktok": "https://tiktok.com/@mayday.atlas/video/7720783810622704935",
+          "youtube": "https://youtube.com/shorts/Z0QYrkGzx6k"
         }
       }
     }
