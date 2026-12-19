@@ -896,7 +896,8 @@ def _common(v: dict, where: str, errs: list[str]) -> None:
 FLAT_OBJECTS = {"fire_river", "rocket", "shark", "gull"}
 
 
-FAMILY_PEOPLE = {"dad", "mom", "brother", "sister", "girlfriend"}   # familia de Toon3D.tsx (FAMILY; 18-12-2026)
+CAST_NEW = {"cop", "boss", "doctor", "cashier", "grandma"}   # reparto nuevo (19-12-2026): necesita humor.cast_approved
+FAMILY_PEOPLE = {"dad", "mom", "brother", "sister", "girlfriend"} | CAST_NEW   # familia de Toon3D.tsx (FAMILY; 18-12-2026)
 FAMILY_PETS = {"dog", "cat"}   # mascotas de Toon3D.tsx (PETS): salen pero no hablan
 FAMILY_WHO = FAMILY_PEOPLE | FAMILY_PETS
 SECONDARIES = {"gary"}   # personajes secundarios construidos en Toon3D.tsx (cast: secondary, 14-12-2026; channel.json → humor.secondary.character)
@@ -1074,8 +1075,10 @@ def _family_rules(ep: dict, errs: list[str], ch: dict | None = None) -> None:
         except FileNotFoundError:
             ch = {}
     h = ch.get("humor") or {}
-    if not h.get("family_approved"):
-        errs.append(f"familia {sorted(used | spk)}: falta que Luis apruebe su aspecto (channel.json → humor.family_approved)")
+    if (used | spk) - CAST_NEW and not h.get("family_approved"):
+        errs.append(f"familia {sorted((used | spk) - CAST_NEW)}: falta que Luis apruebe su aspecto (channel.json → humor.family_approved)")
+    if (used | spk) & CAST_NEW and not h.get("cast_approved"):
+        errs.append(f"reparto nuevo {sorted((used | spk) & CAST_NEW)}: falta que Luis apruebe su aspecto y voz (channel.json → humor.cast_approved)")
     for w in sorted(spk & FAMILY_PETS):
         errs.append(f"speaker {w}: las mascotas no hablan (salen y reaccionan)")
     for w in sorted(spk & FAMILY_PEOPLE):

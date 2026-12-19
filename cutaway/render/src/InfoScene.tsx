@@ -23,7 +23,7 @@ const person3d = (gr: Record<string, unknown>[], bt: number) => {
     path: g.path as [number, number][] | undefined, dur: g.move_s as number | undefined, fixed: !!mv };
 };
 // personaje secundario (cast: secondary, 14-12-2026): gráfico mascota con who "secondary", siempre en 3D
-export const CAST2 = ["secondary", "dad", "mom", "brother", "sister", "girlfriend", "dog", "cat"];   // familia y mascotas: 18-12-2026
+export const CAST2 = ["secondary", "dad", "mom", "brother", "sister", "girlfriend", "dog", "cat", "cop", "boss", "doctor", "cashier", "grandma"];   // + reparto nuevo 19-12-2026   // familia y mascotas: 18-12-2026
 // Reacciones de fondo (18-12-2026): si el guion no da pose al acompañante (familia, Gary, mascotas), reacciona solo al gesto del
 // protagonista, un cuarto de segundo después (el tiempo de la reacción en los dibujos): se asusta con él, se tapa la cara, celebra…
 const REACT: Record<string, [string, string]> = {

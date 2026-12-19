@@ -44,3 +44,20 @@ for(let i=0;i<p.length-1;i++) if(hit(p[i],p[i+1])) throw new Error("atraviesa "+
 if (p.length < 3) throw new Error("no rodea");
 """
     subprocess.run(["node", "-e", js], cwd=SRC.parent, check=True)
+
+
+def test_new_cast_needs_approval():
+    """Reparto nuevo (19-12-2026): construido, pero no se usa hasta que Luis apruebe aspecto y voces."""
+    def ep(who):
+        return {"format": "humor", "scenes": [{"id": 1, "speaker": who, "visual": {"bg": "toon_bank", "beats": [{"at": 0, "graphic": [
+            {"type": "mascot", "who": "earl"}, {"type": "mascot", "who": who}]}]}}]}
+    ch = {"humor": {"family_approved": True, "family": {w: {"voice": "X"} for w in validate.CAST_NEW}}}
+    errs = []
+    validate._family_rules(ep("cop"), errs, ch)
+    assert any("cast_approved" in e for e in errs)
+    errs = []
+    validate._family_rules(ep("cop"), errs, {"humor": {**ch["humor"], "cast_approved": True}})
+    assert not any("cast_approved" in e for e in errs)
+    ts = (SRC / "Toon3D.tsx").read_text(encoding="utf-8")
+    for w in validate.CAST_NEW:
+        assert f"  {w}: {{ h:" in ts and f"  {w}: {{ fur:" in ts or f"  {w}: {{ hood:" in ts
