@@ -252,6 +252,10 @@ Cambios grandes de aspecto (rediseñar personajes, estilo nuevo, personajes nuev
   mueven (`rigBase` con tiempo + `bigPose`): `panic` agita los brazos sin control y patalea en el sitio temblando, `wave` saluda de verdad
   (la mano va y viene), `cheer` bombea los puños botando, `shrug` sube hombros y palmas con la cabeza ladeada y vuelve cada 1,7 s, y al
   hablar (`talk`, `point`, `shrug`, `stand`…) las manos marcan la voz y cada ~2,3 s abren las palmas para remarcar (`alive`). Para todos.
+- **Gestos que se entienden** (Luis, 19-12-2026 22:45: «sigue mejorando los personajes»): `think` lleva la mano a la barbilla dando
+  golpecitos con el otro brazo cruzado, `facepalm` pone la palma en la frente y niega, `plead` junta las manos delante temblando y encorvado,
+  `recoil` da un respingo hacia atrás (`actArms`/`bigPose`). El cartel `sign` no va con poses de manos a la cara o delante (el validador lo
+  rechaza: lo tapaba). Arreglo: con dos personajes en plano el acompañante ya no sale de espaldas al mirar a Earl (`faceTurn`, como mucho 3/4).
 - **22 movimientos nuevos** (Luis, 19-12-2026: «mira el canal, haz la lista de los que faltan y añádelos»; salen de lo que pedían los guiones
   y en 3D salía «de pie»): `flex`, `scream`, `salute`, `stretch`, `hang`, `hide` (agachado tapándose), `bow`, `kiss`, `sneak` (de puntillas),
   `spin`, `lie` (tumbado: desmayarse, dormir), `shiver`, `punch` (al aire), `hug`, `phone`, `cover` (manos a la cara), `clap`, `give` (pagar,
