@@ -1444,7 +1444,7 @@
       "id": "2026-12-19-vegas-flight-hammered-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "published",
       "note": "Producción automática (GitHub) 19:00. QA superado (16.53 s, -14.0 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (direct)",
       "scheduled_at": "2026-12-19T19:00+0100",
       "render_run": 50510582294,
@@ -1463,7 +1463,17 @@
         ],
         "youtube_via": "direct",
         "due_at": "2026-12-19T17:59:09.000Z",
-        "publish_run": 50510582294
+        "publish_run": 50510582294,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent",
+          "youtube": "direct"
+        },
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhI65dapx4T/",
+          "tiktok": "https://tiktok.com/@mayday.atlas/video/7721076290052295975",
+          "youtube": "https://youtube.com/shorts/ry5BnqPOfUw"
+        }
       }
     },
     {
