@@ -1,0 +1,11 @@
+{"ts": "2026-12-19T19:03:51", "event": "episode_valid", "episode": "2026-12-19-glowing-mushroom-hero-01-en", "scenes": 5, "words": 73}
+{"ts": "2026-12-19T19:03:51", "event": "voice_models_available", "models": ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]}
+{"ts": "2026-12-19T19:03:59", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-19T19:03:59", "event": "voice_pauses", "before_s": 23.15, "after_s": 21.38, "removed_s": 1.77, "longest_gap_s": 0.15}
+{"ts": "2026-12-19T19:03:59", "event": "voice_paced", "raw_s": 23.15, "tight_s": 21.38, "tempo": 1.0, "wps": 3.41}
+{"ts": "2026-12-19T19:04:04", "event": "subtitles_forced", "match": 1.0, "words": 73}
+{"ts": "2026-12-19T19:04:04", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-19T19:04:04", "event": "timeline", "method": "forced", "duration_s": 22.87, "cuts": [4.27, 8.77, 13.37, 16.77]}
+{"ts": "2026-12-19T19:04:05", "event": "sfx_done", "cam_sfx": false, "punch_sfx": false}
+{"ts": "2026-12-19T19:10:20", "event": "render_done", "seconds": 375.0}
+{"ts": "2026-12-19T19:11:04", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 73.7, "local_moving_pct": 73.0, "dead_pct": 26.3, "longest_dead_s": 0.1, "moving_area_pct": 15.7, "composition_change_s": 2.28, "hard_cuts": 0}, "duration_s": 22.87, "lufs": -14.5, "size_mb": 16.5}
