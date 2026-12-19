@@ -165,9 +165,9 @@ Cambios grandes de aspecto (rediseñar personajes, estilo nuevo, personajes nuev
   recorridos (`walk`/`run`/`path`, también el del acompañante) rodean muebles y gente (`Actions3D.avoid`): nunca los atraviesan.
   `rigFor`/`actArms` en `Toon3D.tsx`, `Actions3D.ts`, control `validate._door_rules`.
 - **Lo que se narra se ve** (Luis, 19-12-2026: «si se casa un tío debería aparecer un cura, las dos personas y la acción de casarse… al
-  detalle, en cambios de plano, cambios de cámara»): campo del beat `"stage": "<acción>"` o `"<acción>:<paso>"` (19 acciones en
+  detalle, en cambios de plano, cambios de cámara»): campo del beat `"stage": "<acción>"` o `"<acción>:<paso>"` (25 acciones en
   `cutaway/render/src/stages.json`: wedding, proposal, arrest, trial, funeral, birth, graduation, fired, hired, checkout, date, award, news,
-  speech, concert, party, doctor, bbq, army). `Stage3D.ts` monta alrededor del protagonista la gente con su ropa (cura con alzacuellos,
+  speech, concert, party, doctor, bbq, army, dunk, touchdown, workout, eating_contest, flight, black_friday). `Stage3D.ts` monta alrededor del protagonista la gente con su ropa (cura con alzacuellos,
   novia con velo y ramo, policías con esposas, juez con toga y mazo sobre su tarima, doctora con fonendo…), su objeto en la mano, las piezas
   (arco de flores, estrado, ataúd, caja registradora…) y los gestos por pasos (votos → anillos → beso con confeti y corazón). Cada paso es un
   plano: `wide` (todos), `two` (él y su pareja) o `detail` (el objeto de cerca, de frente a quien lo enseña; lo que se cruza delante no sale
