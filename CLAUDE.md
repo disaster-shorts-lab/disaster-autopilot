@@ -63,7 +63,9 @@ Luis vio «POV: You Got Cooked On Zaza» y dijo: «Me encanta, quiero que los v�
 - Escenarios nuevos de ORYNAX también se construyen aquí (son motor).
 
 ## Lema (Luis, 14-12-2026): «Hay que hacer más de lo que hace el resto para conseguir más de lo que consigue el resto.»
-Análisis TODOS los días y fijarse en todos los detalles: tarea «Análisis diario de los canales» (07:52 Madrid) → `analisis/AAAA-MM-DD.md`.
+Análisis TODOS los días y fijarse en todos los detalles. Desde el 19-12-2026 lo hace **GitHub sin IA** tras las cifras de la mañana
+(`metrics-daily.yml` → `python -m cutaway.engine.daily_report` → `analisis/AAAA-MM-DD.md` + aviso a Luis con las alertas: caídas/subidas por red,
+mejor y peor, rechazos del QA por motivo, fallos de publicación, experimentos). La tarea con Claude dejó de correr el 14-12 (límite de uso).
 
 ## Análisis de rendimiento
 - Cifras automáticas: `metrics-daily.yml` (06:23 y 15:23 UTC, Buffer + API de YouTube) → `episodes/_performance.json` (ORYNAX: `motor-metrics.yml`).
