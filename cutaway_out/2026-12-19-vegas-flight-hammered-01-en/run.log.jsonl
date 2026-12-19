@@ -1,0 +1,11 @@
+{"ts": "2026-12-19T16:28:48", "event": "episode_valid", "episode": "2026-12-19-vegas-flight-hammered-01-en", "scenes": 5, "words": 56}
+{"ts": "2026-12-19T16:28:49", "event": "voice_models_available", "models": ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]}
+{"ts": "2026-12-19T16:28:58", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-19T16:28:58", "event": "voice_pauses", "before_s": 17.03, "after_s": 15.8, "removed_s": 1.23, "longest_gap_s": 0.2}
+{"ts": "2026-12-19T16:28:58", "event": "voice_paced", "raw_s": 17.03, "tight_s": 15.8, "tempo": 1.0, "wps": 3.54}
+{"ts": "2026-12-19T16:29:08", "event": "subtitles_forced", "match": 0.982, "words": 56}
+{"ts": "2026-12-19T16:29:08", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-19T16:29:08", "event": "timeline", "method": "forced", "duration_s": 16.53, "cuts": [2.33, 6.6, 9.77, 12.63]}
+{"ts": "2026-12-19T16:29:08", "event": "sfx_done", "cam_sfx": false, "punch_sfx": false}
+{"ts": "2026-12-19T16:36:03", "event": "render_done", "seconds": 415.2}
+{"ts": "2026-12-19T16:36:49", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 75.6, "local_moving_pct": 75.6, "dead_pct": 24.4, "longest_dead_s": 0.03, "moving_area_pct": 20.8, "composition_change_s": 2.75, "hard_cuts": 0}, "duration_s": 16.53, "lufs": -14.0, "size_mb": 11.1}

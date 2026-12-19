@@ -1,0 +1,64 @@
+{
+  "episode_id": "2026-12-19-vegas-flight-hammered-01-en",
+  "title": "POV: You Got Hammered On A Flight To Vegas",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.982,
+  "duration_s": 16.53,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 2.33
+    },
+    {
+      "id": "s2",
+      "start_s": 2.33,
+      "seconds": 4.27
+    },
+    {
+      "id": "s3",
+      "start_s": 6.6,
+      "seconds": 3.17
+    },
+    {
+      "id": "s4",
+      "start_s": 9.77,
+      "seconds": 2.87
+    },
+    {
+      "id": "s5",
+      "start_s": 12.63,
+      "seconds": 3.9
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 8.3,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 75.6,
+      "local_moving_pct": 75.6,
+      "dead_pct": 24.4,
+      "longest_dead_s": 0.03,
+      "moving_area_pct": 20.8,
+      "composition_change_s": 2.75,
+      "hard_cuts": 0
+    },
+    "duration_s": 16.53,
+    "lufs": -14.0,
+    "size_mb": 11.1
+  },
+  "audio_sync": {
+    "cuts": 4,
+    "on_beat_pct": 100.0,
+    "median_offset_ms": 38
+  }
+}
