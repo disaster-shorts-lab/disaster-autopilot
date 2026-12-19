@@ -660,5 +660,13 @@ Norma de Luis: «en los vídeos de avión siempre es la misma mesa, la misma pan
 - Episodio: `"world": "air"|"sea"|"land"|"city"` fuerza el formato si no se deduce bien de los escenarios.
 
 
+### Lo que se narra se ve: `stage` (19-12-2026)
+Si la frase cuenta una acción (casarse, que te detengan, un juicio, un funeral, un parto, una graduación, un despido, pagar en caja, una
+cita, un premio, salir en las noticias, un mitin, un concierto, una fiesta, el médico, una barbacoa, un ejército), el beat de esa frase
+lleva `"stage": "wedding"` (catálogo y pasos en `render/src/stages.json`). Un beat por paso (`"wedding:vows"`, `"wedding:rings"`,
+`"wedding:kiss"`) = un cambio de plano: general, el objeto de cerca, la pareja. El protagonista no anda en ese beat. `"stage_partner"`:
+pieza del kit como pareja. `"shows": "<acción>"` solo si el escenario hecho a mano ya la enseña entera. El validador rechaza la escena
+que narra una acción del catálogo sin montarla.
+
 ### Cámara dinámica en el humor 3D (12-12-2026)
 Cada beat sobre un `toon_*` puede llevar `"cam"`: `whip`, `orbit`, `spin`, `track`, `crane`, `dutch`, `vertigo`; con `"insert"` también `crash` (zoom de choque) y `push`. Variar el movimiento en cada beat; el validador rechaza nombres desconocidos y acercamientos sin `insert` (Earl nunca pasa de 1/3).

@@ -33,7 +33,13 @@ export const KIT_PLACES: KitPlace[] = (placesData as unknown as { places: KitPla
 const hex = (s: string | undefined, d: number) => (s ? parseInt(s.replace("#", ""), 16) : d);
 
 /** Instala los sitios del kit en los registros de Toon3D (SETS, CAMS, ROOMS, INDOOR, SUN, HORIZON). */
+let KA: O | null = null;
+/** Una pieza del kit fuera de un sitio (acciones narradas, Stage3D). */
+export function kitPiece(kind: string, k: O, x: number, z: number, ry: number, o: O) {
+  const f = PROPS[kind]; if (!f || !KA) throw new Error(`kitPiece: «${kind}» no existe en el kit`); f(KA, k, x, z, ry, o);
+}
 export function installKitSets(A: O) {
+  KA = A;
   const { THREE } = A;
   for (const p of KIT_PLACES) {
     const name = `toon_${p.name}`;

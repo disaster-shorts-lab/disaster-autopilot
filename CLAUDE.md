@@ -164,6 +164,19 @@ Cambios grandes de aspecto (rediseñar personajes, estilo nuevo, personajes nuev
   acercarse; en la calle con su fachada) o `"swing"` (puerta de madera en la pared del fondo: llega, alarga la mano y la abre). Los
   recorridos (`walk`/`run`/`path`, también el del acompañante) rodean muebles y gente (`Actions3D.avoid`): nunca los atraviesan.
   `rigFor`/`actArms` en `Toon3D.tsx`, `Actions3D.ts`, control `validate._door_rules`.
+- **Lo que se narra se ve** (Luis, 19-12-2026: «si se casa un tío debería aparecer un cura, las dos personas y la acción de casarse… al
+  detalle, en cambios de plano, cambios de cámara»): campo del beat `"stage": "<acción>"` o `"<acción>:<paso>"` (19 acciones en
+  `cutaway/render/src/stages.json`: wedding, proposal, arrest, trial, funeral, birth, graduation, fired, hired, checkout, date, award, news,
+  speech, concert, party, doctor, bbq, army). `Stage3D.ts` monta alrededor del protagonista la gente con su ropa (cura con alzacuellos,
+  novia con velo y ramo, policías con esposas, juez con toga y mazo sobre su tarima, doctora con fonendo…), su objeto en la mano, las piezas
+  (arco de flores, estrado, ataúd, caja registradora…) y los gestos por pasos (votos → anillos → beso con confeti y corazón). Cada paso es un
+  plano: `wide` (todos), `two` (él y su pareja) o `detail` (el objeto de cerca, de frente a quien lo enseña; lo que se cruza delante no sale
+  en ese plano). Sin paso escrito el beat recorre los pasos con cortes (≥ 0,9 s cada uno); para elegir cada plano, un beat por paso.
+  Pose `kneel`, objetos `ring`, `diploma`, `mic`. `"stage_partner": "nacho_cop"` = una pieza del kit hace de pareja. Sonido por paso
+  (aplauso, mazo, destello, clic de esposas: `sfx._toon_stage`). Lo del escenario que estorba se oculta mientras dura; el protagonista
+  quieto en ese beat. **Control** `validate.narrated_actions`: si la narración de una escena 3D cuenta una acción del catálogo (por sus
+  `triggers`) y ningún beat la monta (`stage`), la enseña el escenario (`shows`) o una forma `alt` (luces de fiesta, trofeo en la mano…),
+  el episodio se rechaza con el arreglo exacto. La revisión visual de las pruebas también rechaza acciones narradas que no se ven.
 - **Objetos de mano** (18-12-2026): además de los de cada personaje, Earl, Rocco y Gary pueden llevar `prop`: burger, hotdog, coffee, taco, bag, megaphone, trophy, cash, popcorn, foam_finger (`COMMON_PROPS`, tamaño de dibujo animado). Van en la mano del brazo levantado (megáfono, trofeo y mano de espuma lucen con `point`/`cheer`).
 - **Equipación de parodia** (18-12-2026): en el gráfico mascota de Earl/Rocco, `"outfit": {"kind": "jersey", "c1": "#552583", "c2": "#fdb927", "num": "23", "scarf": true}` (colores del equipo y número; nunca escudo ni nombre oficial). Para fans de la NBA, NFL, NASCAR…
 - Escenarios 3D de dibujos (`toon_*`, `Toon3D.tsx`) y Earl 3D de dibujos (`buildEarl3D`) al 33 % del alto; acabado «clay»; objetos hechos de
