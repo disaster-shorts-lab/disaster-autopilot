@@ -158,7 +158,7 @@ existentes que más afectan al humor: prohibido esperar Actions con `sleep` (usa
 `python -m cutaway.engine.clip` (con voz) · `install_motor.py` conserva node_modules · `learn`/`experiments` miden cada red en sus unidades.
 
 ## Publicación
-- `mayday-publish.yml` (mode `later`, `youtube_via=auto`: Buffer y, si falla o ya hay 2 Shorts en 24 h, API de YouTube). Estado real:
+- `mayday-publish.yml` (mode `later`, `youtube_via=auto`: Buffer y, si falla o ya hay 1 Short de YouTube por Buffer a menos de 24 h —Buffer solo deja 1 al día desde dic-2026, `buffer_youtube_busy`—, API de YouTube). Estado real:
   `buffer-post-status.yml`. Cuentas en `channel.json` (YouTube `@Whatiifearl`, nombre «What If Earl»; TikTok e Instagram aún `@mayday.atlas`).
 - Token de YouTube: permisos upload + readonly (+ cloud-platform colado). Para retención y para editar el canal falta regenerarlo con
   `yt-analytics.readonly` y `youtube.force-ssl` (pendiente de Luis).
