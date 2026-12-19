@@ -1,0 +1,13 @@
+{"ts": "2026-12-19T16:10:24", "event": "episode_valid", "episode": "2026-12-19-space-wifi-r2-01-en", "scenes": 7, "words": 82}
+{"ts": "2026-12-19T16:10:24", "event": "voice_models_available", "models": ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]}
+{"ts": "2026-12-19T16:10:34", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-19T16:10:34", "event": "voice_pauses", "before_s": 30.27, "after_s": 28.36, "removed_s": 1.91, "longest_gap_s": 0.16}
+{"ts": "2026-12-19T16:10:34", "event": "voice_paced", "raw_s": 30.27, "tight_s": 28.36, "tempo": 1.072, "wps": 3.1}
+{"ts": "2026-12-19T16:10:40", "event": "subtitles_forced", "match": 1.0, "words": 82}
+{"ts": "2026-12-19T16:10:40", "event": "voice_acted", "duration_s": 26.71}
+{"ts": "2026-12-19T16:10:40", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-19T16:10:40", "event": "timeline", "method": "forced", "duration_s": 27.67, "cuts": [3.93, 7.7, 10.7, 13.77, 19.57, 23.27]}
+{"ts": "2026-12-19T16:10:42", "event": "sfx_done", "cam_sfx": false, "punch_sfx": false}
+{"ts": "2026-12-19T16:10:42", "event": "payoff", "at": [19.57]}
+{"ts": "2026-12-19T16:20:15", "event": "render_done", "seconds": 573.5}
+{"ts": "2026-12-19T16:21:26", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 79.4, "local_moving_pct": 79.1, "dead_pct": 20.6, "longest_dead_s": 0.1, "moving_area_pct": 18.9, "composition_change_s": 1.63, "hard_cuts": 3}, "duration_s": 27.67, "lufs": -14.2, "size_mb": 18.0}
