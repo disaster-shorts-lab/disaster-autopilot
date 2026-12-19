@@ -1,0 +1,377 @@
+{
+  "episode_id": "2026-12-19-glowing-mushroom-hero-01-en",
+  "title": "POV: You Ate A Glowing Mushroom On A Hike",
+  "style": "infographic",
+  "part": 1,
+  "parts": 1,
+  "pillar": "comedy",
+  "music": "stadium",
+  "format": "humor",
+  "upgrades": [
+    "pop_words"
+  ],
+  "captions_style": "karaoke",
+  "loop": true,
+  "experiment": "Espiral: seta brillante → héroe de videojuego inventado → jefe casero; bucle; cambio: opening teaser",
+  "exp": {
+    "opening": "teaser",
+    "format": "spiral",
+    "ending": "loop",
+    "fact": "none",
+    "length": "free",
+    "pov": "second",
+    "joke": "two_sides",
+    "pace": "fast",
+    "music": "stadium",
+    "topic": "us_satire",
+    "title": "pov",
+    "cast": "solo",
+    "upgrade": "pop_words",
+    "camera": "normal",
+    "frame": "none",
+    "hud": "none",
+    "captions": "karaoke",
+    "mix": "quiet",
+    "places": "many"
+  },
+  "variety_exception": "Luis 19-12-2026: serie del vídeo de las setas (héroe de videojuego inventado); sitios del videojuego reutilizados: serie videojuego",
+  "set_reuse": {
+    "toon_mushroomwoods": "serie videojuego",
+    "toon_pixelworld": "serie videojuego",
+    "toon_bosslair": "serie videojuego"
+  },
+  "characters": [],
+  "claims": [],
+  "sources": [],
+  "scenes": [
+    {
+      "id": "s1",
+      "narration": "You ate the glowing thing on that hike. Rule one: don't.",
+      "framing": true,
+      "pace": "fast",
+      "visual": {
+        "kind": "info",
+        "bg": "toon_mushroomwoods",
+        "transition": "cut",
+        "beats": [
+          {
+            "head": "YOU ATE",
+            "hi": "THE GLOWING THING",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "point",
+              "mood": "scared",
+              "x": 0.5
+            },
+            "hi_tone": "red",
+            "bg": "toon_mushroomwoods"
+          },
+          {
+            "head": "RULE ONE",
+            "hi": "DON'T",
+            "cam": "whip",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "eat",
+              "mood": "confused",
+              "x": 0.5,
+              "prop": "mushroom"
+            },
+            "on": "Rule",
+            "bg": "toon_mushroomwoods"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s2",
+      "narration": "Too late. You glow, you grow a cape, and the screen says player one.",
+      "framing": true,
+      "pace": "fast",
+      "visual": {
+        "kind": "info",
+        "bg": "toon_mushroomwoods",
+        "transition": "smash",
+        "beats": [
+          {
+            "head": "TOO LATE",
+            "hi": "YOU GLOW",
+            "stage": "powerup:glow",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "shiver",
+              "mood": "shock",
+              "x": 0.5
+            },
+            "bg": "toon_mushroomwoods"
+          },
+          {
+            "head": "YOU GROW",
+            "hi": "A CAPE",
+            "stage": "powerup:transform",
+            "cam": "orbit",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "flex",
+              "mood": "happy",
+              "x": 0.5,
+              "outfit": {
+                "kind": "hero",
+                "c1": "#8a2ad6",
+                "c2": "#ffd23a"
+              }
+            },
+            "on": "grow",
+            "bg": "toon_mushroomwoods"
+          },
+          {
+            "head": "PLAYER",
+            "hi": "ONE",
+            "graphic": [
+              {
+                "type": "mascot",
+                "who": "earl",
+                "pose": "jump",
+                "mood": "happy",
+                "x": 0.5,
+                "outfit": {
+                  "kind": "hero",
+                  "c1": "#8a2ad6",
+                  "c2": "#ffd23a"
+                }
+              },
+              {
+                "type": "arcade",
+                "mode": "player1",
+                "lives": 3,
+                "score": 0
+              }
+            ],
+            "hi_tone": "red",
+            "on": "screen",
+            "bg": "toon_mushroomwoods"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s3",
+      "narration": "You jump so high you land in Ohio. A toaster robot asks for your ID.",
+      "framing": true,
+      "pace": "fast",
+      "visual": {
+        "kind": "info",
+        "bg": "toon_pixelworld",
+        "transition": "whipv",
+        "beats": [
+          {
+            "head": "YOU JUMP SO HIGH",
+            "hi": "YOU LAND IN OHIO",
+            "cam": "track",
+            "graphic": [
+              {
+                "type": "mascot",
+                "who": "earl",
+                "pose": "jump",
+                "mood": "happy",
+                "x": 0.5,
+                "outfit": {
+                  "kind": "hero",
+                  "c1": "#8a2ad6",
+                  "c2": "#ffd23a"
+                }
+              },
+              {
+                "type": "arcade",
+                "mode": "level_up",
+                "lives": 3,
+                "score": 1200,
+                "add": 800
+              }
+            ],
+            "bg": "toon_pixelworld"
+          },
+          {
+            "head": "A TOASTER ROBOT",
+            "hi": "WANTS YOUR ID",
+            "cam": "dutch",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "sneak",
+              "mood": "scared",
+              "x": 0.5,
+              "outfit": {
+                "kind": "hero",
+                "c1": "#8a2ad6",
+                "c2": "#ffd23a"
+              }
+            },
+            "on": "toaster",
+            "bg": "toon_pixelworld"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s4",
+      "narration": "You earn a bonus heart and spend it on a forty-pound tub of pickles.",
+      "framing": true,
+      "pace": "fast",
+      "visual": {
+        "kind": "info",
+        "bg": "toon_warehouse",
+        "transition": "glitch",
+        "beats": [
+          {
+            "head": "BONUS HEART",
+            "hi": "+1",
+            "graphic": [
+              {
+                "type": "mascot",
+                "who": "earl",
+                "pose": "cheer",
+                "mood": "happy",
+                "x": 0.5,
+                "outfit": {
+                  "kind": "hero",
+                  "c1": "#8a2ad6",
+                  "c2": "#ffd23a"
+                }
+              },
+              {
+                "type": "arcade",
+                "mode": "extra_life",
+                "lives": 4,
+                "score": 2000
+              }
+            ],
+            "bg": "toon_warehouse"
+          },
+          {
+            "head": "SPENT ON",
+            "hi": "40 LB OF PICKLES",
+            "cam": "crane",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "give",
+              "mood": "smug",
+              "x": 0.5,
+              "outfit": {
+                "kind": "hero",
+                "c1": "#8a2ad6",
+                "c2": "#ffd23a"
+              },
+              "prop": "cash"
+            },
+            "on": "tub",
+            "bg": "toon_warehouse"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s5",
+      "narration": "Your landlord is the final boss. Your cape says fight, his lease says pay. You win, and that's how",
+      "framing": true,
+      "pace": "fast",
+      "visual": {
+        "kind": "info",
+        "bg": "toon_bosslair",
+        "transition": "iris",
+        "beats": [
+          {
+            "head": "FINAL BOSS",
+            "hi": "YOUR LANDLORD",
+            "stage": "boss_fight:face_off",
+            "graphic": [
+              {
+                "type": "mascot",
+                "who": "earl",
+                "pose": "flex",
+                "mood": "angry",
+                "x": 0.5,
+                "outfit": {
+                  "kind": "hero",
+                  "c1": "#8a2ad6",
+                  "c2": "#ffd23a"
+                }
+              },
+              {
+                "type": "arcade",
+                "mode": "boss",
+                "name": "LANDLORD",
+                "hp": 10,
+                "drain": 0
+              }
+            ],
+            "hi_tone": "red",
+            "bg": "toon_bosslair"
+          },
+          {
+            "head": "YOUR CAPE",
+            "hi": "SAYS FIGHT",
+            "stage": "boss_fight:hit",
+            "cam": "whip",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "punch",
+              "mood": "evil",
+              "x": 0.5,
+              "outfit": {
+                "kind": "hero",
+                "c1": "#8a2ad6",
+                "c2": "#ffd23a"
+              }
+            },
+            "on": "cape",
+            "bg": "toon_bosslair"
+          },
+          {
+            "head": "HIS LEASE",
+            "hi": "SAYS PAY",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "point",
+              "mood": "smug",
+              "x": 0.5,
+              "outfit": {
+                "kind": "hero",
+                "c1": "#8a2ad6",
+                "c2": "#ffd23a"
+              }
+            },
+            "on": "lease",
+            "bg": "toon_bosslair"
+          },
+          {
+            "head": "YOU WIN",
+            "hi": "AND THAT'S HOW",
+            "stage": "boss_fight:win",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "cheer",
+              "mood": "confused",
+              "x": 0.5,
+              "outfit": {
+                "kind": "hero",
+                "c1": "#8a2ad6",
+                "c2": "#ffd23a"
+              }
+            },
+            "on": "win",
+            "bg": "toon_bosslair"
+          }
+        ]
+      }
+    }
+  ]
+}
