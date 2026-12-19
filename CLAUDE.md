@@ -5,6 +5,17 @@ que usa también ORYNAX (Rocco el mapache). Normas adelgazadas el 14-12-2026 par
 (análisis, corte transversal, infografía, 3D de investigación, viralidad de casos, nicho, partes) está en `docs/historico.md`; léelo solo si
 Luis vuelve a los casos reales. La tabla completa de errores está en `docs/errores.md`.
 
+## ⭐⭐ SIGUIENTE VÍDEO DE EARL (21:30 del 19-12-2026; idea de Luis, 18:24): «se come unas setas en el monte y se convierte en… → locura sin sentido»
+Luis pidió que acabara convertido en Mario Bros. **Mario es un personaje protegido de Nintendo: NO se dibuja ni se imita** (nada de
+gorra roja con letra, peto azul, bigote de fontanero, tuberías verdes, setas con puntos de power-up, monedas que suenan, bloques «?»,
+princesa ni castillo; ni el nombre en pantalla ni en la voz). En su lugar, una transformación ORIGINAL: Earl se come unas setas
+brillantes raras en el monte (`toon_forest` u otro bosque del kit; nunca setas reales identificables, nada de «magic»/«shrooms», sin
+dosis) y se convierte en **héroe de un videojuego retro inventado** (titular tipo «PLAYER 1», contador de vidas, salto exagerado con
+`jump`, `spin`, `flex`, `hud: game` si el plan lo permite, `glitch` en las transiciones) → espiral sin sentido de 4–5 giros cada uno más
+loco (salta tan alto que aterriza en otro estado, le da un «jefe final» que es su casero, gana una vida extra y se la gasta en Costco…) →
+final que no tiene nada que ver. Usa las poses nuevas (`hang`, `sneak`, `hide`, `scream`, `lie`, `punch` al aire) y `stage` si narra una
+acción del catálogo. Solo para ESE vídeo; luego se vuelve al plan normal.
+
 ## ⭐ Dirección de Luis para HOY, 18-12-2026 (todas las producciones de hoy, Earl y ORYNAX; caduca el 19-12)
 Luis vio «POV: You Got Cooked On Zaza» y dijo: «Me encanta, quiero que los vídeos de hoy sean del mismo rollo de guion». Modelo:
 `episodes/2026-12-18-zaza-cooked-01-en.json` (léelo entero antes de escribir). Copia la CONSTRUCCIÓN, no el tema:
@@ -206,6 +217,12 @@ Cambios grandes de aspecto (rediseñar personajes, estilo nuevo, personajes nuev
   anticipación de 2 fotogramas, arco rápido y rebote del ~10 % que se asienta en 0,35 s (`spring`); en las poses quietas los brazos derivan
   2–4° y el del gesto marca el ritmo de la voz (`alive`); el peso pasa de un pie a otro, la cabeza asiente al hablar y al llegar andando las
   piernas se asientan (`settle`); al andar y correr los hombros giran contra las piernas. Vale para Earl, Rocco, Gary, la familia y el reparto.
+- **22 movimientos nuevos** (Luis, 19-12-2026: «mira el canal, haz la lista de los que faltan y añádelos»; salen de lo que pedían los guiones
+  y en 3D salía «de pie»): `flex`, `scream`, `salute`, `stretch`, `hang`, `hide` (agachado tapándose), `bow`, `kiss`, `sneak` (de puntillas),
+  `spin`, `lie` (tumbado: desmayarse, dormir), `shiver`, `punch` (al aire), `hug`, `phone`, `cover` (manos a la cara), `clap`, `give` (pagar,
+  dar), `grab` (robar, coger), `write` (firmar), `pull` (tirar de algo), `eat`. Alias: dead/faint/sleep→lie, struggle→pull, call→phone,
+  pay→give, sign→write… (`POSE_ALIAS`). Los de brazos hacia delante giran el cuerpo 3/4 para que se lean de perfil. Lista en
+  `validate.POSES_3D` = `Toon3D.POSES_3D`; objeto por defecto: eat→burger, phone→smartphone, give→cash.
 - **Objetos de mano** (18-12-2026): además de los de cada personaje, Earl, Rocco y Gary pueden llevar `prop`: burger, hotdog, coffee, taco, bag, megaphone, trophy, cash, popcorn, foam_finger (`COMMON_PROPS`, tamaño de dibujo animado). Van en la mano del brazo levantado (megáfono, trofeo y mano de espuma lucen con `point`/`cheer`).
 - **Equipación de parodia** (18-12-2026): en el gráfico mascota de Earl/Rocco, `"outfit": {"kind": "jersey", "c1": "#552583", "c2": "#fdb927", "num": "23", "scarf": true}` (colores del equipo y número; nunca escudo ni nombre oficial). Para fans de la NBA, NFL, NASCAR…
 - Escenarios 3D de dibujos (`toon_*`, `Toon3D.tsx`) y Earl 3D de dibujos (`buildEarl3D`) al 33 % del alto; acabado «clay»; objetos hechos de
