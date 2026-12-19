@@ -914,7 +914,7 @@
       "case": "Earl's three-step guide to smart speakers: a boulder through the TV, a living-room lake and a fries funeral; sets: speakerhome, speakerrock, speakerflood, speakerlawn, speakerkitchen, speakerfuneral",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "publish_failed",
+      "status": "published",
       "note": "Producción automática (GitHub) 21:30. QA superado (21.6 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (direct)",
       "render_run": 49367562040,
       "render": {
@@ -937,14 +937,12 @@
         "status_check": {
           "instagram": "sent",
           "tiktok": "sent",
-          "youtube": null
+          "youtube": "direct"
         },
         "links": {
           "instagram": "https://www.instagram.com/reel/Dg8UIxhBfLz/",
-          "tiktok": "https://tiktok.com/@mayday.atlas/video/7719259469313608999"
-        },
-        "failed": {
-          "youtube": "GraphQL: Variable \"$input\" got invalid value \"TVtFjqb_ziE\" at \"input.id\"; Invalid PostId format."
+          "tiktok": "https://tiktok.com/@mayday.atlas/video/7719259469313608999",
+          "youtube": "https://youtube.com/shorts/TVtFjqb_ziE"
         }
       }
     },
@@ -953,7 +951,7 @@
       "case": "Earl gets lost in a Las Vegas megaclub looking for a bathroom and ends up on the bottle service menu; sets: clubhall, club, desert",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "publish_failed",
+      "status": "published",
       "note": "Producción automática (GitHub) 00:00. QA superado (35.2 s, -14.2 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (direct)",
       "render_run": 49394768221,
       "render": {
@@ -976,14 +974,12 @@
         "status_check": {
           "instagram": "sent",
           "tiktok": "sent",
-          "youtube": null
+          "youtube": "direct"
         },
         "links": {
           "instagram": "https://www.instagram.com/reel/Dg8lb1is8Jj/",
-          "tiktok": "https://tiktok.com/@mayday.atlas/video/7719298328353164583"
-        },
-        "failed": {
-          "youtube": "GraphQL: Variable \"$input\" got invalid value \"UHlrVjuIQNI\" at \"input.id\"; Invalid PostId format."
+          "tiktok": "https://tiktok.com/@mayday.atlas/video/7719298328353164583",
+          "youtube": "https://youtube.com/shorts/UHlrVjuIQNI"
         }
       }
     },
@@ -1109,7 +1105,7 @@
       "case": "Earl takes one free meatball at Costco; ends up living behind the toilet paper, crowned meatball king, caught by Gary. Sets: meatstand, tpfort, meatthrone, memberdesk, saucelab, storeexit",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "publish_failed",
+      "status": "published",
       "note": "Producción 00:00 (tarea programada). QA superado (15.47 s); instagram ok (buffer), tiktok ok (buffer), youtube ok (directo, privado con publishAt: límite diario de Buffer)",
       "render_run": 49647403834,
       "render": {
@@ -1132,14 +1128,12 @@
         "status_check": {
           "instagram": "sent",
           "tiktok": "sent",
-          "youtube": null
+          "youtube": "direct"
         },
         "links": {
           "instagram": "https://www.instagram.com/reel/Dg_KG4iOeR8/",
-          "tiktok": "https://tiktok.com/@mayday.atlas/video/7719669362516315425"
-        },
-        "failed": {
-          "youtube": "GraphQL: Variable \"$input\" got invalid value \"EGwq9LaKSG4\" at \"input.id\"; Invalid PostId format."
+          "tiktok": "https://tiktok.com/@mayday.atlas/video/7719669362516315425",
+          "youtube": "https://youtube.com/shorts/EGwq9LaKSG4"
         }
       }
     },
@@ -1383,7 +1377,7 @@
       "id": "2026-12-18-beer-army-r2-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "publish_failed",
+      "status": "published",
       "note": "Producción automática (GitHub) 21:30. QA superado (16.5 s, -14.2 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (direct)",
       "render_run": 50359507839,
       "render": {
@@ -1406,14 +1400,12 @@
         "status_check": {
           "instagram": "sent",
           "tiktok": "sent",
-          "youtube": null
+          "youtube": "direct"
         },
         "links": {
           "instagram": "https://www.instagram.com/reel/DhGnpYosvDR/",
-          "tiktok": "https://tiktok.com/@mayday.atlas/video/7720744509952314657"
-        },
-        "failed": {
-          "youtube": "GraphQL: Variable \"$input\" got invalid value \"G21K1uxfmvI\" at \"input.id\"; Invalid PostId format."
+          "tiktok": "https://tiktok.com/@mayday.atlas/video/7720744509952314657",
+          "youtube": "https://youtube.com/shorts/G21K1uxfmvI"
         }
       }
     },
