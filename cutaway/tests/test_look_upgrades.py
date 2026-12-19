@@ -161,3 +161,11 @@ def test_auto_gags():
     assert gags.apply({"format": "humor", "auto_gags": False}, [sc("it explodes")]) == 0
     many = [sc("it explodes") for _ in range(6)]
     assert gags.apply(ep, many) == gags.MAX_PER_VIDEO
+
+
+def test_beat_objects_are_removed():
+    """Lo que monta un beat (vehículo, tarta, explosión, clones…) se quita al pasar al beat siguiente de la misma escena (19-12-2026)."""
+    toon = (SRC / "Toon3D.tsx").read_text()
+    for n in ("fireworks", "boom", "zap", "stream", "clones", "smashObj", "ride"):
+        assert f"const {n} = useMemo(() => owned(b.s," in toon, n
+    assert "[fireworks, boom, zap, stream, clones, smashObj, ride].forEach((o) => drop_(o))" in toon

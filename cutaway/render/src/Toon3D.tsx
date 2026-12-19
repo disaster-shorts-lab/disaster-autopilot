@@ -3800,6 +3800,14 @@ function renderCavity(r: THREE.WebGLRenderer, p: Post, s: THREE.Scene, c: THREE.
   r.render(p.scene, p.cam);
 }
 
+/** Construye algo que añade piezas a la escena y recuerda cuáles, para poder quitarlas todas cuando ya no se usa. */
+function owned<T extends object>(scene: THREE.Scene, f: () => T | null): (T & { __nodes?: THREE.Object3D[] }) | null {
+  const before = new Set(scene.children); const o = f() as (T & { __nodes?: THREE.Object3D[] }) | null;
+  const added = scene.children.filter((c) => !before.has(c));
+  if (!o) { added.forEach((n) => n.removeFromParent()); return null; }
+  o.__nodes = added; return o;
+}
+const drop_ = (o: { __nodes?: THREE.Object3D[] } | null) => o?.__nodes?.forEach((n) => n.removeFromParent());
 /** Animación «a dos» (11-12-2026, velocidad): el 3D se dibuja a 15 imágenes por segundo, como los dibujos animados clásicos; el resto
  *  (titulares, subtítulos, cuenta atrás) sigue a 30. En los fotogramas intermedios el lienzo conserva la imagen anterior. */
 /** Movimientos de cámara dentro del plano (Luis, 12-12-2026: «cambios de cámara en el mismo plano, mucho dinamismo, dopamina pura»).
@@ -3898,25 +3906,27 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
   const dizzy = useMemo(() => buildDizzy(b.s), [b]);
   const ema = useMemo(() => buildEmanata(b.s, OUTSET), [b]);
   const crack = useMemo(() => buildCrack(b.s, OUTSET), [b]);
-  const fireworks = useMemo(() => fxKind === "fireworks" ? buildFireworks(b.s, OUTSET) : null, [b, fxKind]);
+  const fireworks = useMemo(() => owned(b.s, () => fxKind === "fireworks" ? buildFireworks(b.s, OUTSET) : null), [b, fxKind]);
   // Cuarta tanda (19:46): pensamiento, sudor, explosión, rayos, cosas que suben, onda en el suelo, alma que se sale
   const thinkKey = person?.think ?? "";
   const think = useMemo(() => thinkKey ? buildThink(b.s, OUTSET, thinkKey) : null, [b, thinkKey]);
   useLayoutEffect(() => () => { think?.s.removeFromParent(); }, [think]);
   const sweat = useMemo(() => buildSweat(b.s), [b]);
-  const boom = useMemo(() => fxKind === "boom" ? buildBoom(b.s) : null, [b, fxKind]);
-  const zap = useMemo(() => fxKind === "zap" ? buildZap(b.s, OUTSET) : null, [b, fxKind]);
-  const stream = useMemo(() => fxKind && STREAMS[fxKind] ? buildStream(b.s, OUTSET, fxKind) : null, [b, fxKind]);
+  const boom = useMemo(() => owned(b.s, () => fxKind === "boom" ? buildBoom(b.s) : null), [b, fxKind]);
+  const zap = useMemo(() => owned(b.s, () => fxKind === "zap" ? buildZap(b.s, OUTSET) : null), [b, fxKind]);
+  const stream = useMemo(() => owned(b.s, () => fxKind && STREAMS[fxKind] ? buildStream(b.s, OUTSET, fxKind) : null), [b, fxKind]);
   const shock = useMemo(() => buildShock(b.s, OUTSET), [b]);
   const soul = useMemo(() => e3 ? buildSoul(b.s, e3.root) : null, [b, e3]);
-  const clones = useMemo(() => e3 && fxKind === "clones" ? buildClones(b.s, e3.root) : null, [b, e3, fxKind]);
+  const clones = useMemo(() => owned(b.s, () => e3 && fxKind === "clones" ? buildClones(b.s, e3.root) : null), [b, e3, fxKind]);
   const costumes = useMemo(() => e3 ? buildCostumes(b.s, e3.root) : null, [b, e3]);
   const thrown = useMemo(() => { const k = new Kit(); k.s = b.s; const g = k.group(0, 0, 0, b.s); g.visible = false; g.userData.air = true;
     const props = commonProps(k, g, 0) as Record<string, THREE.Object3D>; g.scale.setScalar(1.3); return { g, props }; }, [b]);
   const poof = useMemo(() => buildPoof(b.s), [b]);
-  const smashObj = useMemo(() => smash ? buildSmash(b.s, smash) : null, [b, smash]);
+  const smashObj = useMemo(() => owned(b.s, () => smash ? buildSmash(b.s, smash) : null), [b, smash]);
   const rideKind = person?.ride;
-  const ride = useMemo(() => rideKind ? buildRide(b.s, rideKind) : null, [b, rideKind]);
+  const ride = useMemo(() => owned(b.s, () => rideKind ? buildRide(b.s, rideKind) : null), [b, rideKind]);
+  // al cambiar de beat dentro de la misma escena, lo del beat anterior se quita del todo (si no, se quedaba congelado a la vista)
+  useLayoutEffect(() => () => { [fireworks, boom, zap, stream, clones, smashObj, ride].forEach((o) => drop_(o)); }, [fireworks, boom, zap, stream, clones, smashObj, ride]);
   const signKey = person?.sign ?? "";
   const signObj = useMemo(() => { if (!signKey) return null; const k = new Kit(); k.s = b.s; const g = k.group(0, 0, 0, b.s); g.userData.air = true;
     const board = label(k, [signKey.toUpperCase().slice(0, 18)], 0.9, 0.5, "#ffffff", "#1d1d22", 0, 0, 0); board.removeFromParent(); board.position.y = 0.3; g.add(board);
