@@ -187,6 +187,20 @@ Cambios grandes de aspecto (rediseñar personajes, estilo nuevo, personajes nuev
   el impacto `smash` justo en el corte). Se animan las DOS
   escenas a la vez y una capa de efecto encima (`Transitions.tsx`: `TrWrap`, `TrFx`), con su sonido (`sfx2.HUMOR_SOUNDS`). En el guion:
   `transition: auto` o una a mano; corte seco solo con `"hard_cut": true` en la escena. Titulares y subtítulos se leen durante la transición.
+- **10 mejoras de viralidad** (Luis, 19-12-2026: «haz las 10»):
+  1. `opening: teaser` (boost): 0,8 s del plano más loco del vídeo congelado con «⏪ REWIND», golpe y rebobinado, y luego la historia
+     (`timeline.teaser`, `TeaserOpen` en Episode.tsx; el guion no cambia). 2. En PRUEBAS el único cambio de cada vídeo va primero al gancho
+     (`opening`) hasta tener 3 medidos de cada uno (TikTok, % visto); el gancho que gane claro (×1,2) pasa solo a YouTube (`experiments.test_winner`).
+  3. Final en bucle por defecto en YouTube (`focus_exp.ending: loop` en los dos canales). 4. Retención segundo a segundo (`retention.py`,
+     YouTube Analytics `audienceWatchRatio`): dónde se va la gente, con segundo, escena y frase, en el análisis diario; necesita el permiso
+     `yt-analytics.readonly` del token (paso pendiente de Luis). 5. Sobresalto cada 2–3 s: en un beat largo sin cambio el render mete un
+     golpe de zoom con su sonido (`timeline.nudges`). 6. `cast: recurring` (boost): un personaje fijo dice su coletilla tal cual
+     (`channel.json → humor.catchphrases`). 7. `ending: spot_it` (boost): `"easter_egg": "duck"` en el episodio y el motor esconde ese objeto
+     en un rincón libre de cada escena 3D; la última frase pregunta si lo han visto. 8. Temas del día: `trends-daily.yml` (10:17) lee las
+     tendencias de EE. UU. (Google Trends RSS), quita lo trágico y escribe premisas en `ideas/tendencias/`, que las pruebas usan primero.
+  9. Portada = el beat con más acción y cara más exagerada (`packaging.cover_time`, nunca el avance); título puntuado (`packaging.score_title`,
+     mínimo 55/100 desde el 20-12, con consejos). 10. Hora por red: el análisis diario calcula la mejor franja de TikTok e Instagram y, con datos
+     claros (≥ 5 vídeos por franja y +25 %), guarda `humor.network_offsets` (±4 h; YouTube nunca se mueve) que usa la publicación (`best_hours.py`).
 - **Objetos de mano** (18-12-2026): además de los de cada personaje, Earl, Rocco y Gary pueden llevar `prop`: burger, hotdog, coffee, taco, bag, megaphone, trophy, cash, popcorn, foam_finger (`COMMON_PROPS`, tamaño de dibujo animado). Van en la mano del brazo levantado (megáfono, trofeo y mano de espuma lucen con `point`/`cheer`).
 - **Equipación de parodia** (18-12-2026): en el gráfico mascota de Earl/Rocco, `"outfit": {"kind": "jersey", "c1": "#552583", "c2": "#fdb927", "num": "23", "scarf": true}` (colores del equipo y número; nunca escudo ni nombre oficial). Para fans de la NBA, NFL, NASCAR…
 - Escenarios 3D de dibujos (`toon_*`, `Toon3D.tsx`) y Earl 3D de dibujos (`buildEarl3D`) al 33 % del alto; acabado «clay»; objetos hechos de
