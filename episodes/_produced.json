@@ -1557,7 +1557,7 @@
       "id": "2026-12-19-hotdog-hero-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "published",
       "note": "Producción automática (GitHub) 00:00. QA superado (26.37 s, -14.4 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (direct)",
       "render_run": 50540163337,
       "render": {
@@ -1576,7 +1576,17 @@
         ],
         "youtube_via": "direct",
         "due_at": "2026-12-19T22:59:48.000Z",
-        "publish_run": 50540163337
+        "publish_run": 50540163337,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent",
+          "youtube": "direct"
+        },
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhJdWf2MBcz/",
+          "tiktok": "https://tiktok.com/@mayday.atlas/video/7721153874496654625",
+          "youtube": "https://youtube.com/shorts/APAuZCEAyuM"
+        }
       }
     }
   ],
