@@ -146,9 +146,9 @@ Cambios grandes de aspecto (rediseñar personajes, estilo nuevo, personajes nuev
   gráfico mascota `who: dad|mom|brother|sister|girlfriend|dog|cat` (hueco del secundario: uno por beat, solo 3D `toon_`), `speaker: <el mismo>`
   con su voz (`channel.json → humor.family`); las mascotas no hablan. Solo cuando la historia lo pida. Aspecto y voces aprobados por Luis el
   18-12-2026 (`humor.family_approved`). Construidos en `Toon3D.tsx` (`FAMILY`, `PETS`); control `validate._family_rules`.
-- **Reparto nuevo** (19-12-2026, propuesta de Claude a Luis, PENDIENTE DE APROBAR): `who: cop` (Officer Doug, voz Alnilam), `boss` (Mr. Hargrove,
+- **Reparto nuevo** (19-12-2026, APROBADO por Luis a las 15:50): `who: cop` (Officer Doug, voz Alnilam), `boss` (Mr. Hargrove,
   Charon), `doctor` (Dr. Reyes, Kore), `cashier` (Tasha, Despina), `grandma` (Grandma June, Gacrux); en ORYNAX, mapaches con su ropa. Van en el
-  hueco del secundario como la familia. El validador los bloquea hasta `humor.cast_approved: true` en `channel.json` (lo pone solo Luis).
+  hueco del secundario como la familia. `humor.cast_approved: true` ya puesto en los dos canales; solo cuando la historia los pida.
 - **Reacciones de fondo** (18-12-2026): si el guion NO pone `pose` al acompañante (familia, Gary, mascotas), reacciona solo al gesto del protagonista 0,25 s después (`REACT` en `InfoScene.tsx`: se asusta, se tapa la cara, celebra…). Con `pose` escrita manda el guion. Público: `gear: true` en `fans`/`pro_stands` (manos de espuma, vasos, palomitas) y pieza `stage_fx` (humo, fuego, confeti) en conciertos.
 - **Caídas con física** (18-12-2026): `"drop": "boxes|cans|balls|presents|money|pizza"` en un beat 3D: lluvia de objetos que caen a los lados y por detrás del protagonista y rebotan (Rapier, `buildDrop`). Para el gag que irrumpe: la tarta, los regalos, el dinero…
 - **Clima y hora del día** (18-12-2026): en un beat 3D, `"weather": "rain|snow|storm|wind"` (lluvia, nieve con el suelo cubierto, tormenta con relámpagos, hojas volando; solo exteriores) y `"time_of_day": "sunset|night"` (cielo, luz y niebla de atardecer o noche con estrellas; también interiores). Con su sonido (`sfx._toon_weather`: lluvia, trueno en cada relámpago, viento, grillos de noche) y ventanas encendidas de noche. Solo cuando la historia lo pida (Black Friday nevando, barbacoa bajo la lluvia…). `Atmos.ts`, control `validate._atmos_rules`.
@@ -181,7 +181,10 @@ Cambios grandes de aspecto (rediseñar personajes, estilo nuevo, personajes nuev
   `cutaway/engine/transitions.py` elige para cada escena del humor (desde el 19-12) `whippan` (barrido con líneas de velocidad en la
   dirección en que corría), `punch` (zoom de impacto: caídas, sustos, `drop`), `spin` (saltos de tiempo: «you wake up», «Thursday»),
   `swipe` (franjas de colores en diagonal: de dentro a fuera), `glitch` (fiesta, borrachera, zaza, tormenta), `smash` (destello y golpe:
-  gag que irrumpe, `reveal`) e `iris` (el remate final, como en los dibujos clásicos), sin repetir las dos anteriores. Se animan las DOS
+  gag que irrumpe, `reveal`), `iris` (el remate final, como en los dibujos clásicos), `blink` (párpados: despertarse, desmayarse, soñar),
+  `whipv` (barrido vertical: saltar, volar, tejado, cohete) y `star` (estrella desde el protagonista: ganar, fama, bodas, premios), sin
+  repetir las dos anteriores. Van CENTRADAS en el corte (la mitad antes, con la escena nueva quieta en su primer fotograma con `Freeze`;
+  el impacto `smash` justo en el corte). Se animan las DOS
   escenas a la vez y una capa de efecto encima (`Transitions.tsx`: `TrWrap`, `TrFx`), con su sonido (`sfx2.HUMOR_SOUNDS`). En el guion:
   `transition: auto` o una a mano; corte seco solo con `"hard_cut": true` en la escena. Titulares y subtítulos se leen durante la transición.
 - **Objetos de mano** (18-12-2026): además de los de cada personaje, Earl, Rocco y Gary pueden llevar `prop`: burger, hotdog, coffee, taco, bag, megaphone, trophy, cash, popcorn, foam_finger (`COMMON_PROPS`, tamaño de dibujo animado). Van en la mano del brazo levantado (megáfono, trofeo y mano de espuma lucen con `point`/`cheer`).
