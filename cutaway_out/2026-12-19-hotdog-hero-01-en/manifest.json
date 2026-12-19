@@ -1,0 +1,69 @@
+{
+  "episode_id": "2026-12-19-hotdog-hero-01-en",
+  "title": "POV: You Ate The Gas Station Hot Dog From 2019",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.966,
+  "duration_s": 26.37,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 2.17
+    },
+    {
+      "id": "s2",
+      "start_s": 2.17,
+      "seconds": 4.67
+    },
+    {
+      "id": "s3",
+      "start_s": 6.83,
+      "seconds": 1.63
+    },
+    {
+      "id": "s4",
+      "start_s": 8.47,
+      "seconds": 5.8
+    },
+    {
+      "id": "s5",
+      "start_s": 14.27,
+      "seconds": 4.77
+    },
+    {
+      "id": "s6",
+      "start_s": 19.03,
+      "seconds": 7.33
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 2.67,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 73.8,
+      "local_moving_pct": 73.4,
+      "dead_pct": 26.2,
+      "longest_dead_s": 0.03,
+      "moving_area_pct": 14.6,
+      "composition_change_s": 1.25,
+      "hard_cuts": 4
+    },
+    "duration_s": 26.37,
+    "lufs": -14.4,
+    "size_mb": 16.7
+  },
+  "audio_sync": {
+    "cuts": 5,
+    "on_beat_pct": 60.0,
+    "median_offset_ms": 56
+  }
+}

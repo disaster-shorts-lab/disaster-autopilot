@@ -1,0 +1,12 @@
+{"ts": "2026-12-19T21:14:29", "event": "episode_valid", "episode": "2026-12-19-hotdog-hero-01-en", "scenes": 6, "words": 89}
+{"ts": "2026-12-19T21:14:29", "event": "voice_models_available", "models": ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]}
+{"ts": "2026-12-19T21:14:42", "event": "voice_dialogue", "turns": 3, "voices": {"cashier": "Despina"}, "secondary_voice": "Iapetus"}
+{"ts": "2026-12-19T21:14:42", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-19T21:14:42", "event": "voice_pauses", "before_s": 27.9, "after_s": 25.48, "removed_s": 2.42, "longest_gap_s": 0.21}
+{"ts": "2026-12-19T21:14:42", "event": "voice_paced", "raw_s": 27.9, "tight_s": 25.48, "tempo": 1.0, "wps": 3.49}
+{"ts": "2026-12-19T21:14:48", "event": "subtitles_forced", "match": 0.966, "words": 89}
+{"ts": "2026-12-19T21:14:48", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-19T21:14:48", "event": "timeline", "method": "forced", "duration_s": 26.37, "cuts": [2.17, 6.83, 8.47, 14.27, 19.03]}
+{"ts": "2026-12-19T21:14:48", "event": "sfx_done", "cam_sfx": false, "punch_sfx": false}
+{"ts": "2026-12-19T21:22:12", "event": "render_done", "seconds": 443.7}
+{"ts": "2026-12-19T21:22:58", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 73.8, "local_moving_pct": 73.4, "dead_pct": 26.2, "longest_dead_s": 0.03, "moving_area_pct": 14.6, "composition_change_s": 1.25, "hard_cuts": 4}, "duration_s": 26.37, "lufs": -14.4, "size_mb": 16.7}
