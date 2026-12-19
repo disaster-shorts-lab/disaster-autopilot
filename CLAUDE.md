@@ -281,7 +281,8 @@ Cambios grandes de aspecto (rediseñar personajes, estilo nuevo, personajes nuev
   frase de un beat 3D cuenta algo con efecto de dibujos y el guion no lo puso, el motor lo pone solo (explota → `fx: boom`, electrocutado →
   `zap`, clones → `clones`, se duerme → `zzz`, canta → `notes`, se enamora → `heart_eyes`, jackpot/millonario → `money_eyes`, se muere/se
   desmaya → `soul`, se congela → `frozen`, globos → `float`, cielo → `angel`, infierno → `devil`, mind blown → `bighead`, aplastado → `flat`,
-  furioso → `steam`, sin palabras → `jaw_drop`, sueña → `dream`, flashback/años 40–60 → `oldfilm`). Máx. 1 por beat y 3 por vídeo, nunca con
+  furioso → `steam`, sin palabras → `jaw_drop`, sueña → `dream`, flashback/años 40–60 → `oldfilm`, fuegos artificiales → `fireworks`, «make it
+  rain» → `cash`, lotería → `money_eyes`, se encoge → `tiny`, en llamas → `burnt`). Los gags cuentan para elegir la portada y el avance (`timeline._gag_punch`). Máx. 1 por beat y 3 por vídeo, nunca con
   insert/stage ni si el campo ya está; `"auto_gags": false` lo apaga; queda en `visual.auto_gags`. Nuevos en el beat: `"news": "TITULAR"`
   (periódico que entra girando, ≤ 40), `"achievement": "TEXTO"` (logro desbloqueado, ≤ 30), `"receipt": [["PRETZEL", "$9"], ["TOTAL", "$84"]]`
   (ticket que sale línea a línea, 1–5) y `"travel": ["VEGAS", "OHIO"]` (mapa de aventuras con línea roja y avión, 2–4 paradas); `take: "tiny"` (se encoge).

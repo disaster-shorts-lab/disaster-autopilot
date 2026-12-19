@@ -169,3 +169,10 @@ def test_beat_objects_are_removed():
     for n in ("fireworks", "boom", "zap", "stream", "clones", "smashObj", "ride"):
         assert f"const {n} = useMemo(() => owned(b.s," in toon, n
     assert "[fireworks, boom, zap, stream, clones, smashObj, ride].forEach((o) => drop_(o))" in toon
+
+
+def test_gags_drive_cover():
+    from cutaway.engine.timeline import _punch
+    plain = {"graphic": {"type": "mascot", "pose": "stand"}}
+    assert _punch({"fx": "boom", **plain}) > _punch(plain)
+    assert _punch({"graphic": {"type": "mascot", "pose": "stand", "take": "eyes_pop"}}) > _punch(plain)
