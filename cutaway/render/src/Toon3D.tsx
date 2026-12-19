@@ -131,7 +131,7 @@ class Kit {
   bush(x: number, z: number, s = 1, c = 0x3f9a44, i = 0) {
     const g = this.group(x, 0, z); g.scale.setScalar(s); g.userData.kind = "plant";
     this.ball(0.45, shade(c, 0.85), -0.3, 0.32, 0, g); this.ball(0.5, c, 0.15, 0.38, 0.05, g); this.ball(0.36, shade(c, 1.12), 0.05, 0.62, 0.12, g);
-    if (i % 2) [-0.2, 0.25, 0].forEach((fx, j) => this.ball(0.06, [0xff6a8a, 0xffffff, 0xffd23a][(i + j) % 3], fx, 0.5 + 0.12 * j, 0.42, g));
+    if (i % 2) [-0.2, 0.25, 0].forEach((fx, j) => this.ball(0.06, [0xff6a8a, 0xffffff, 0xffd23a][(((i + j) % 3) + 3) % 3], fx, 0.5 + 0.12 * j, 0.42, g));
     return g;
   }
   pine(x: number, z: number, s = 1, c = 0x2e8b4a, i = 0) {
@@ -554,6 +554,15 @@ function scatter(k: Kit, gc: number, stand: number, near: number, free: THREE.Bo
 /** Velocidad de render (Luis, 11-12-2026: «los vídeos no deberían tardar más de 10 minutos»): el coste es el número de piezas que se
  *  dibujan en cada fotograma (WebGL por software). Todo lo que no se mueve ni cambia se funde en una sola malla por material.
  *  Se detecta simulando el escenario: si en ningún momento cambia su posición, su geometría o su material, es estático. */
+/** Caja de una pieza para las normas (flotar, atravesar, delante). En los figurantes no cuenta el brazo que gesticula
+ *  (19-12-2026): al hablar con las manos el brazo pasa por encima de la mesa, no la atraviesa. */
+function bodyBox(o: THREE.Object3D): THREE.Box3 {
+  if (o.userData.kind !== "person" || !o.getObjectByName("gesto")) return new THREE.Box3().setFromObject(o);
+  const b = new THREE.Box3(); o.updateWorldMatrix(true, true);
+  o.traverse((m) => { const me = m as THREE.Mesh; if (!me.isMesh) return; let p: THREE.Object3D | null = me; while (p && p !== o) { if (p.name === "gesto") return; p = p.parent; } b.union(new THREE.Box3().setFromObject(me)); });
+  return b;
+}
+
 function mergeStatic(k: Kit) {
   const meshes: THREE.Mesh[] = [];
   k.s.updateMatrixWorld(true);
@@ -598,7 +607,7 @@ function camera(k: Kit, name: string): Built {
   k.s.updateMatrixWorld(true);
   // Apoyo: toca el suelo (y ≈ 0), o toca algo que ya está apoyado (tejado sobre la casa, tablero sobre los pilares, camión sobre el puente).
   const items = k.s.children.flatMap((o) => (o.userData.zone ? o.children : [o])).filter((o) => (o instanceof THREE.Mesh || o instanceof THREE.Group) && !o.userData.air && !o.userData.plane && !o.userData.decor)
-    .map((o) => ({ o, b: new THREE.Box3().setFromObject(o), ok: false })).filter((x) => !x.b.isEmpty());
+    .map((o) => ({ o, b: bodyBox(o), ok: false })).filter((x) => !x.b.isEmpty());
   items.forEach((x) => { x.ok = x.b.min.y <= 0.03; });
   for (let changed = true; changed;) {
     changed = false;
@@ -638,7 +647,7 @@ function camera(k: Kit, name: string): Built {
   for (let tt = 0; tt <= 40; tt += 0.5) {
     if (tt > 0 && !k.ups.length) break;
     k.ups.forEach((u) => u(tt)); k.s.updateMatrixWorld(true);
-    const now = items.map((x) => ({ ...x, b: new THREE.Box3().setFromObject(x.o) }));
+    const now = items.map((x) => ({ ...x, b: bodyBox(x.o) }));
     const phys = physNow();   // escombros con física (rapier3d.ts): tampoco pueden acabar delante del personaje
     const f = (inFront(now) ?? inFront(phys)) as { b: THREE.Box3 } | undefined;
     if (f) throw new Error(`${name}: hay un objeto delante del personaje a los ${tt} s (z ${f.b.max.z.toFixed(2)} ≥ ${d.stand} − 0,25 en x ${f.b.min.x.toFixed(1)}…${f.b.max.x.toFixed(1)})`);

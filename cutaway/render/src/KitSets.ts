@@ -14,6 +14,7 @@ import { shopSign, signLayout, signWidth } from "./ClaySigns";
 import { packaging } from "./ClayPackaging";
 import { finishRoom, roomFinish, type RoomFinish } from "./KitSurfaces";
 import { clayFigure } from "./ClayFigures";
+import { dress } from "./Dressing";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type O = Record<string, any>;
@@ -109,6 +110,9 @@ function build(A: O, p: KitPlace, name: string, z0: number, hx: number) {
     if (!f) throw new Error(`${name}: objeto «${kind}» no existe en el kit (KitSets.ts → PROPS)`);
     f(A, k, x, z, ry ?? 0, o ?? {});
   }
+  // relleno automático si la franja que se ve detrás del protagonista está pobre (19-12-2026)
+  const cam = A.CAMS[name] as { stand: number };
+  dress(A, k, PROPS, p as unknown as { name: string; desc: string; dress?: boolean; props: unknown[] }, { indoor: !!p.indoor, hx, z0, stand: cam?.stand ?? 0.8 });
   return A.camera(k, name);
 }
 
@@ -422,9 +426,22 @@ export const PROPS: Record<string, PropFn> = {
     k.focus = A.label(k, txt, w, h, o.bg ?? "#0a1a3a", o.fg ?? "#ffd23a", x + Math.sin(ry) * 0.22, py + h / 2, z + Math.cos(ry) * 0.22, ry, true); },
 
   // ---- vídeo «proposal war» (14-12-2026): gente, tanque, maizal y cosas que vuelan (userData.air)
-  figure(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "person"); const shirt = C(o, "c", 0xe8508a), skin = 0xe8b48a, pants = C(o, "pants", 0x2a3a5a);
+  figure(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "person");
+    // Variedad (19-12-2026, Luis: «mejora los personajes de fondo»): sin datos en el sitio, cada figurante sale distinto pero siempre igual
+    // (semilla = su posición): tono de piel, pelo y peinado, altura y complexión, gafas, barba, colores de ropa.
+    const sd = Math.abs(Math.round(x * 13.7 + z * 7.9 + (ry ?? 0) * 3.1)) + 1, rr = (j: number) => rnd1(sd * 7 + j);
+    const SHIRTS = [0xe8508a, 0x3a7ad6, 0x2e9b5a, 0xf2a32a, 0x8a4ad6, 0xd6262e, 0xf4f4f2, 0x2a2a35, 0x4ab8c8, 0xc87a3a];
+    const shirt = C(o, "c", SHIRTS[Math.floor(rr(1) * SHIRTS.length)]), pants = C(o, "pants", [0x2a3a5a, 0x3a3a40, 0x6a5a4a, 0x1d1d22, 0x5a6a8a][Math.floor(rr(2) * 5)]);
+    const skin = o.skin ? hex(String(o.skin), 0xe8b48a) : SKINS[Math.floor(rr(3) * SKINS.length)];
+    const hairC = o.hairC ? C(o, "hairC", 0x6a3a1a) : HAIRS[Math.floor(rr(4) * HAIRS.length)];
+    const look = { ...o, hair: o.hair ?? !o.cap, style: o.style ?? (o.dress ? ["long", "bun", "puff", "long"] : ["short", "short", "puff", "spiky", "bald", "bun"])[Math.floor(rr(5) * (o.dress ? 4 : 6))],
+      glasses: o.glasses ?? rr(6) < 0.25, beard: o.beard ?? (!o.dress && rr(7) < 0.3) };
+    const sizeVar = !o.fixedSize; const hv = 0.93 + rr(8) * 0.1, wv = 0.97 + rr(9) * 0.06;
     const clay = has("clay_depth");
-    if (clay) clayFigure(g, o, A.T, shirt, pants, skin, C(o, "hairC", 0x6a3a1a));
+    let gesto: { rotation: { x: number; z: number } } | null = null;
+    const fitSize = () => { if (!sizeVar) return; g.scale.set(1, 1, 1); g.updateMatrixWorld(true); const h0 = new A.THREE.Box3().setFromObject(g).getSize(new A.THREE.Vector3()).y || 1.8;
+      const h = Math.min(hv, 1.94 / h0, 1.06), w = wv; g.scale.set(w, Math.max(h, 1.45 / h0), w); };   // escala real: 1,45–1,94 m con pelo o gorra
+    if (clay) gesto = clayFigure(g, look, A.T, shirt, pants, skin, hairC);
     else {
       if (o.dress) { [-0.1, 0.1].forEach((s) => k.box(0.09, 0.45, 0.09, skin, s, 0.225, 0, 0.03, g)); const d = new A.THREE.Mesh(new A.THREE.ConeGeometry(0.36, 0.95, 16), A.T(shirt)); d.position.y = 0.87; d.castShadow = true; g.add(d); }
       else [-0.12, 0.12].forEach((s) => k.box(0.18, 0.85, 0.2, pants, s, 0.425, 0, 0.05, g));
@@ -440,11 +457,16 @@ export const PROPS: Record<string, PropFn> = {
     if (o.veil) { const v = k.box(0.42, 0.5, 0.06, 0xffffff, 0, 1.55, -0.2, 0.03, g); void v; k.box(0.3, 0.05, 0.2, 0xffffff, 0, 1.8, -0.02, 0.02, g); }
     // Nadie quieto del todo (virales medidos, 18-12-2026): respira, se balancea y gira el cuerpo hacia otro lado cada ~2,5 s.
     // `still: true` lo deja fijo (maniquíes, estatuas). Determinista: cada figura con su fase según su sitio.
-    if (!o.still && k.ups) { const ph = Math.abs(x * 3.7 + z * 1.3) % 6.28;
+    fitSize();
+    if (!o.still && k.ups) { const ph = Math.abs(x * 3.7 + z * 1.3) % 6.28, sy0 = g.scale.y, talker = !o.phone && rr(10) < 0.55;
       const idle = (t: number) => { const k2 = Math.floor((t + ph) / 2.5), u = ((t + ph) % 2.5) / 2.5, e = u < 0.25 ? (u / 0.25) ** 2 * (3 - 2 * u / 0.25) : 1;
         const turn = (a: number) => 0.22 * Math.sin(a * 12.9898 + ph * 7.1);   // a dónde mira en cada tramo
         g.rotation.y = ry + turn(k2 - 1) + (turn(k2) - turn(k2 - 1)) * e + 0.03 * Math.sin(t * 1.3 + ph);
-        g.rotation.x = 0; g.scale.set(1, 1 + 0.01 * Math.sin(t * 2.2 + ph), 1); };
+        g.rotation.x = 0; g.scale.y = sy0 * (1 + 0.01 * Math.sin(t * 2.2 + ph));
+        if (gesto) {   // uno de cada dos habla con las manos: sube el antebrazo y gesticula a ratos
+          const talk = Math.max(0, Math.sin(t * 0.9 + ph * 3)), on = talker ? talk * talk : 0;
+          gesto.rotation.x = -on * (0.9 + 0.25 * Math.sin(t * 5.3 + ph)); gesto.rotation.z = on * (0.25 + 0.12 * Math.sin(t * 3.7 + ph));
+        } };
       // El sitio reacciona (19-12-2026): cuando el protagonista hace algo gordo (caerse, bailar, saltar, gritar, lluvia de objetos)
       // la gente cercana se gira a mirarle con un retraso distinto cada uno y se echa un poco hacia atrás. Lo activa Toon3D (CROWD).
       const look = (t: number) => { idle(t);
