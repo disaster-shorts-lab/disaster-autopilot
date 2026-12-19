@@ -294,6 +294,11 @@ Cambios grandes de aspecto (rediseñar personajes, estilo nuevo, personajes nuev
   o steam la cámara se acerca de golpe a su cara), el acompañante reacciona al `take` del protagonista (asco con ojos de corazón, susto con
   vapor o diablo, saluda si se va con globos…), la gente del sitio y el público se giran también con los gags (take, boom, zap, clones,
   fuegos, smash) y la explosión y lo que se rompe tienen su fotograma de impacto en blanco y negro.
+- **Décima tanda: rótulos de la sátira** (19-12-2026 21:00, `InfoScene.tsx`). En el beat 3D: `"stamp": "DENIED"` (sello de goma que cae de
+  golpe con rebote; verde si es APPROVED/PASSED/HIRED, ≤ 14), `"rating": {"stars": 1, "text": "WORST NAP EVER"}` (reseña: estrellas que se
+  llenan una a una, texto ≤ 22 opcional), `"chat": ["W EARL", "bro is cooked"]` (chat de directo con LIVE, espectadores y nombres
+  inventados, 1–6 mensajes ≤ 22) y `"loading": "BRAIN"` (barra que sube a 99 %, se atasca y da «ERROR: BRAIN NOT FOUND»). Cada uno con su
+  sonido. Para el DMV, la HOA, los streamers, las reseñas de Yelp…
 - **Sombreros y gafas** (19-12-2026): en la mascota `"hat": "cowboy|chef|party|helmet|grad|sunglasses"` (sombrero vaquero, gorro de cocinero,
   gorro de fiesta, casco de astronauta, birrete, gafas de sol); van pegados a la cabeza y, salvo las gafas, sustituyen a la gorra mientras
   duran (`Cartoon.hatPass`). Para el rodeo, la cocina, el cumpleaños, el espacio, la graduación, la playa…
