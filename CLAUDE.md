@@ -299,6 +299,10 @@ Cambios grandes de aspecto (rediseñar personajes, estilo nuevo, personajes nuev
   llenan una a una, texto ≤ 22 opcional), `"chat": ["W EARL", "bro is cooked"]` (chat de directo con LIVE, espectadores y nombres
   inventados, 1–6 mensajes ≤ 22) y `"loading": "BRAIN"` (barra que sube a 99 %, se atasca y da «ERROR: BRAIN NOT FOUND»). Cada uno con su
   sonido. Para el DMV, la HOA, los streamers, las reseñas de Yelp…
+- **Undécima tanda: más rótulos** (19-12-2026 21:10, `InfoScene.tsx`). En el beat 3D: `"poll": {"q": "SHOULD EARL?", "a": ["YES", "NO"], "win": 0}`
+  (encuesta tipo sticker: las barras se llenan y gana una), `"chart": "up|down|crash"` (gráfica de bolsa que sube, baja o se hunde a pique),
+  `"vs": ["EGO", "WALLET"]` (cartel VS de juego de lucha inventado: para los guiones de dos bandos) y `"timecard": "THURSDAY 3:12 AM"` (salto
+  de tiempo con reloj de agujas locas). Cada uno con su sonido.
 - **Sombreros y gafas** (19-12-2026): en la mascota `"hat": "cowboy|chef|party|helmet|grad|sunglasses"` (sombrero vaquero, gorro de cocinero,
   gorro de fiesta, casco de astronauta, birrete, gafas de sol); van pegados a la cabeza y, salvo las gafas, sustituyen a la gorra mientras
   duran (`Cartoon.hatPass`). Para el rodeo, la cocina, el cumpleaños, el espacio, la graduación, la playa…
