@@ -17,6 +17,10 @@ import { clayFigure } from "./ClayFigures";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type O = Record<string, any>;
+/** Hacia dónde mira la gente del escenario (lo rellena Toon3D en cada fotograma, antes de llamar a las ups marcadas `crowd`). */
+export const CROWD = { on: false, x: 0, z: 0, since: 0, strong: false };
+export type CrowdUp = ((t: number) => void) & { crowd?: boolean };
+
 export type KitPlace = {
   name: string; desc: string; indoor: boolean; deep?: boolean; size?: "arena";
   finish?: RoomFinish | "plain";
@@ -153,9 +157,12 @@ function crowdMesh(A: O, k: O, parent: O, fans: Fan[], anim: string, phones: boo
   const pop = gear ? mk(popG, () => 0xf2f2ee) : null, popTop = gear ? mk(new THREE.SphereGeometry(0.1, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2), () => 0xffe08a) : null;
   const M = new THREE.Matrix4(), P = new THREE.Matrix4(), Q = new THREE.Matrix4(), E = new THREE.Euler(), V = new THREE.Vector3(), S = new THREE.Vector3(1, 1, 1), R = new THREE.Quaternion();
   const put = (m: O, i: number, x: number, y: number, z: number, rx = 0, rz = 0) => { Q.compose(V.set(x, y, z), R.setFromEuler(E.set(rx, 0, rz)), S); M.multiplyMatrices(P, Q); m.setMatrixAt(i, M); };
+  const HL = new THREE.Vector3();
   const pose = (t: number) => {
+    // el público reacciona al protagonista (19-12-2026): se gira a mirarle y, si es gordo (caída, susto, lluvia de objetos), manos a la cabeza
+    const look = CROWD.on; if (look) { HL.set(CROWD.x, 0, CROWD.z); parent.updateWorldMatrix(true, false); parent.worldToLocal(HL); }
     for (let i = 0; i < n; i++) {
-      const f = fans[i], ph = f.ph; let lift = 0, a = 0.12, fx = 0, sh = 0;
+      const f = fans[i], ph = f.ph; let lift = 0, a = 0.12, fx = 0, sh = 0, ry = f.ry, lean = 0;
       if (anim === "cheer") { lift = 0.13 * Math.max(0, Math.sin(t * 6.5 + ph)); a = 2.5 + 0.35 * Math.sin(t * 9 + ph); }
       else if (anim === "wave") { const v = Math.pow(Math.max(0, Math.sin(t * 2.4 - f.x * 0.32)), 4); lift = v * (f.sit ? 0.42 : 0.25); a = 0.15 + v * 2.6; }
       else if (anim === "boo") { fx = -1.25 - 0.15 * Math.sin(t * 5 + ph); sh = 0.08 * Math.sin(t * 7 + ph); }
@@ -163,7 +170,14 @@ function crowdMesh(A: O, k: O, parent: O, fans: Fan[], anim: string, phones: boo
       else if (anim === "phones") { lift = 0.02 * Math.sin(t * 2 + ph); }
       else { lift = 0.02 * Math.sin(t * 1.6 + ph); sh = 0.04 * Math.sin(t * 1.1 + ph); }
       if (f.sit && anim !== "wave") lift *= 0.4;
-      P.compose(V.set(f.x, f.y + lift, f.z), R.setFromEuler(E.set(0, f.ry, sh)), S);
+      if (look) {
+        const dx = HL.x - f.x, dz = HL.z - f.z, d = Math.hypot(dx, dz);
+        const lag = 0.15 + (ph % 1) * 0.3 + Math.min(d, 20) * 0.02, e0 = Math.min(1, Math.max(0, (t - CROWD.since - lag) / 0.3)), e = e0 * e0 * (3 - 2 * e0);
+        let w = Math.atan2(dx, dz) - f.ry; w = Math.atan2(Math.sin(w), Math.cos(w)); w = Math.max(-1.1, Math.min(1.1, w));   // como mucho de lado
+        ry = f.ry + w * e;
+        if (CROWD.strong) { a = a + (2.75 + 0.08 * Math.sin(t * 7 + ph) - a) * e; fx = fx * (1 - e); lift *= 1 - e; lean = -0.14 * e; }
+      }
+      P.compose(V.set(f.x, f.y + lift, f.z), R.setFromEuler(E.set(lean, ry, sh)), S);
       const base = f.sit ? 0.12 : 0.8;   // sentado: sin piernas (las tapa la fila de delante)
       if (f.sit) put(legs, i, 0, -50, 0); else put(legs, i, 0, 0.4, 0);
       put(torso, i, 0, base + 0.275, 0); put(head, i, 0, base + 0.73, 0); put(hair, i, 0, base + 0.75, -0.01);
@@ -177,7 +191,7 @@ function crowdMesh(A: O, k: O, parent: O, fans: Fan[], anim: string, phones: boo
     }
     for (const m of [torso, legs, head, hair, armL, armR, phone, foam, finger, cup, pop, popTop]) if (m) { m.instanceMatrix.needsUpdate = true; m.computeBoundingBox(); m.computeBoundingSphere(); }
   };
-  pose(0); k.ups.push(pose);
+  (pose as CrowdUp).crowd = true; pose(0); k.ups.push(pose);
 }
 const fanColors = (o: O) => ((o.colors as string[] | undefined) ?? ["#2e8b3a", "#f4f4f2", "#5a2a8a", "#f2c84a"]).map((c) => hex(c, 0xd6262e));
 const mkFan = (i: number, x: number, y: number, z: number, ry: number, sit: boolean, cs: number[], c?: number): Fan =>
@@ -427,10 +441,19 @@ export const PROPS: Record<string, PropFn> = {
     // Nadie quieto del todo (virales medidos, 18-12-2026): respira, se balancea y gira el cuerpo hacia otro lado cada ~2,5 s.
     // `still: true` lo deja fijo (maniquíes, estatuas). Determinista: cada figura con su fase según su sitio.
     if (!o.still && k.ups) { const ph = Math.abs(x * 3.7 + z * 1.3) % 6.28;
-      k.ups.push((t: number) => { const k2 = Math.floor((t + ph) / 2.5), u = ((t + ph) % 2.5) / 2.5, e = u < 0.25 ? (u / 0.25) ** 2 * (3 - 2 * u / 0.25) : 1;
+      const idle = (t: number) => { const k2 = Math.floor((t + ph) / 2.5), u = ((t + ph) % 2.5) / 2.5, e = u < 0.25 ? (u / 0.25) ** 2 * (3 - 2 * u / 0.25) : 1;
         const turn = (a: number) => 0.22 * Math.sin(a * 12.9898 + ph * 7.1);   // a dónde mira en cada tramo
         g.rotation.y = ry + turn(k2 - 1) + (turn(k2) - turn(k2 - 1)) * e + 0.03 * Math.sin(t * 1.3 + ph);
-        g.scale.set(1, 1 + 0.01 * Math.sin(t * 2.2 + ph), 1); }); } },
+        g.rotation.x = 0; g.scale.set(1, 1 + 0.01 * Math.sin(t * 2.2 + ph), 1); };
+      // El sitio reacciona (19-12-2026): cuando el protagonista hace algo gordo (caerse, bailar, saltar, gritar, lluvia de objetos)
+      // la gente cercana se gira a mirarle con un retraso distinto cada uno y se echa un poco hacia atrás. Lo activa Toon3D (CROWD).
+      const look = (t: number) => { idle(t);
+        const F = CROWD; if (!F.on) return;
+        const dx = F.x - g.position.x, dz = F.z - g.position.z, d = Math.hypot(dx, dz); if (d > 13 || d < 0.6) return;
+        const lag = 0.18 + (ph % 1) * 0.35 + d * 0.03, e0 = Math.min(1, Math.max(0, (t - F.since - lag) / 0.3)), e = e0 * e0 * (3 - 2 * e0);
+        let want = Math.atan2(dx, dz) - g.rotation.y; want = Math.atan2(Math.sin(want), Math.cos(want));
+        g.rotation.y += want * e; g.rotation.x = -0.1 * e * (F.strong ? 1 : 0.5); };
+      (look as CrowdUp).crowd = true; k.ups.push(look); } },
   tank(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "vehicle"); const c = C(o, "c", 0x6a7a3a), d = A.shade(c, 0.75);
     [-1, 1].forEach((s) => { k.box(3.6, 0.7, 0.5, 0x2a2a26, 0, 0.35, s * 0.85, 0.3, g); for (let i = -2; i <= 2; i++) k.cyl(0.24, 0.24, 0.52, 0x55554a, i * 0.68, 0.35, s * 0.85, g, 14).rotation.x = Math.PI / 2; });
     k.box(3.8, 0.55, 1.75, c, 0, 0.92, 0, 0.14, g); k.box(1.9, 0.6, 1.4, c, -0.2, 1.47, 0, 0.2, g); const gun = k.cyl(0.11, 0.11, 2.2, d, 1.7, 1.52, 0, g, 12); gun.rotation.z = Math.PI / 2; k.cyl(0.15, 0.15, 0.25, d, 2.75, 1.52, 0, g, 12).rotation.z = Math.PI / 2;

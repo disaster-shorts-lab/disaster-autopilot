@@ -18,7 +18,7 @@ import { coverage } from "./RayCoverage";
 import { sweep, SWEEP } from "./CutMotion";
 import { frameCast } from "./Framing";
 import { has, cutFix } from "./upgrades";
-import { installKitSets } from "./KitSets";
+import { installKitSets, CROWD, type CrowdUp } from "./KitSets";
 import { initPhysics, physicsDrop, usePhysics } from "./rapier3d";
 export { initPhysics };
 import * as THREE from "three";
@@ -3644,6 +3644,12 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
     // Relacionarse (18-12-2026): con dos en plano se miran (3/4, la cara sigue de cara al público); el que anda va hacia el otro
     if (hero && w1 && w2 && !(hero.pose === "walk" || hero.pose === "run")) hero = { ...hero, turn: 0.5 * Math.atan2(w2.X - w1.X, w2.Z - w1.Z) };
     if (hero && w1) { e3.pose(hero, t, mouth, w1.X, w1.Z); pivot = new THREE.Vector3(w1.X, 1.0, w1.Z); }
+    { // la gente del sitio mira al protagonista cuando hace algo gordo (19-12-2026)
+      const big = !!hero && !insert && (["fall", "dance", "jump", "cheer", "scared"].includes(String(hero.pose)) || ["shock", "angry", "scared", "evil", "love"].includes(String(hero.mood)) || !!drop);
+      CROWD.on = big && !!w1; CROWD.x = w1?.X ?? 0; CROWD.z = w1?.Z ?? 0; CROWD.since = t - (hero?.bt ?? 0);
+      CROWD.strong = !!hero && (hero.pose === "fall" || hero.mood === "shock" || !!drop);
+      if (CROWD.on) b.ups.forEach((u) => { if ((u as CrowdUp).crowd) u(t); });
+    }
     ex.forEach((c, i) => {   // a ±0,95 m de Earl y un poco por detrás; se esconde si choca con algo del escenario
       c.root.visible = false; if (!exOn || !w1 || insert) return;
       const side = ex.length === 1 ? 1 : i ? 1 : -1, X = w1.X + side * 0.95, Z = w1.Z - 0.35;
