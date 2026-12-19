@@ -369,6 +369,11 @@ Primer beat sin insert ni whip. graphic de tipo mascot con pose activa (run, poi
 Cada beat cambia la composición al pronunciar una palabra clave ("on" literal y en orden desde el segundo beat).
 Unas 6 palabras por beat como máximo. Usa solo escenarios 3D toon_* que muestren lo dicho. Prohibido mezclar objetos
 2D o sentarse sin asiento 3D. Reserva insert, crash y push para un cartel o pantalla del escenario que encaje.
+ESCENARIO = LO QUE SE DICE (la revisión visual rechaza si no cuadra): antes de elegir cada bg lee su descripción y comprueba que
+muestra el sitio y las cosas de la frase (el espacio, un caballo, un barco…). Si ningún escenario lo muestra, cambia la frase por algo
+que sí se vea; nunca pongas un sitio cualquiera (una gasolinera para «year 3000», una granja sin caballo para «his horse»).
+Un recuadro de escaneo (hud) solo apunta a algo que esté en el escenario. Sin cam "dutch" en exteriores con edificios
+(inclinados parecen flotar).
 {_sets_text()}
 
 MUESTRA DE ESTRUCTURA DEL CANAL (ignora su historia, plan y pausas)
