@@ -1,0 +1,74 @@
+{
+  "episode_id": "2026-12-19-space-wifi-r3-01-en",
+  "title": "What If You Stole Space Internet?",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.953,
+  "duration_s": 28.6,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 3.9
+    },
+    {
+      "id": "s2",
+      "start_s": 3.9,
+      "seconds": 4.03
+    },
+    {
+      "id": "s3",
+      "start_s": 7.93,
+      "seconds": 2.97
+    },
+    {
+      "id": "s4",
+      "start_s": 10.9,
+      "seconds": 3.17
+    },
+    {
+      "id": "s5",
+      "start_s": 14.07,
+      "seconds": 6.17
+    },
+    {
+      "id": "s6",
+      "start_s": 20.23,
+      "seconds": 4.27
+    },
+    {
+      "id": "s7",
+      "start_s": 24.5,
+      "seconds": 4.1
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 1.83,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 79.7,
+      "local_moving_pct": 79.2,
+      "dead_pct": 20.3,
+      "longest_dead_s": 0.17,
+      "moving_area_pct": 19.2,
+      "composition_change_s": 1.43,
+      "hard_cuts": 2
+    },
+    "duration_s": 28.6,
+    "lufs": -14.2,
+    "size_mb": 20.0
+  },
+  "audio_sync": {
+    "cuts": 6,
+    "on_beat_pct": 83.3,
+    "median_offset_ms": 56
+  }
+}
