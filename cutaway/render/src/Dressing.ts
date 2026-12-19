@@ -182,6 +182,7 @@ export function dress(A: O, k: O, PROPS: Record<string, (A: O, k: O, x: number, 
     for (const [kind, o] of queue) {
       if (have + added >= want) break;
       const f = PROPS[kind]; if (!f) continue;
+      if (!b.indoor && /^(store_shelf|bookshelf|desk_pc|water_cooler|vending|arcade|slot_machine|school_desk|armchair|food_shelf|display_case|bed)$/.test(kind)) continue;   // muebles de interior, no en la calle
       const TALL = /^(tree|pine|palm|lamp|bookshelf|store_shelf|vending|arcade|slot_machine|porta_potty|dumpster|stall|display_case|ticket_booth|studio_light|rack)$/.test(kind);
       for (let tries = 0; tries < 6 && si < slots.length; tries++, si++) {
         const [x, z] = slots[si];

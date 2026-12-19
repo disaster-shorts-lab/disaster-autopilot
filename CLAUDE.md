@@ -113,6 +113,10 @@ Cambios grandes de aspecto (rediseñar personajes, estilo nuevo, personajes nuev
   tienen piernas que andan (grupos `gesto`, `piernaL/R` en `ClayFigures.ts`; el brazo que gesticula no cuenta para «atravesar», `bodyBox`).
   **Luz de las salas oscuras** (19-12-2026): cuanto más oscuras la pared y el suelo del sitio, más luz ambiente cálida y 3 lámparas colgadas
   sobre la pared del fondo (`lightDarkRoom` en `KitSets.ts`); `"mood": "dark"` en el sitio lo deja oscuro a propósito.
+- **100 escenarios nuevos** (Luis, 19-12-2026: «piensa en 100 historias y sus 100 escenarios y déjalos en el motor para GitHub»): lista de
+  historias → escenario en `mejoras/historias-100.md` (DMV, HOA, jurado, DMV, bolera, escape room, comisaría de impuestos, Costco, drive-in,
+  rodeo, crucero, plató de concurso, Mission Control…). En el kit como el resto (lo principal al centro del fondo); las pruebas los usan por su descripción.
+  Iterar rápido con un escenario: `node cutaway/render/tools/check_sets.mjs --only toon_a,toon_b`.
 - **Kit de escenarios** (Luis, 14-12-2026: «una base de escenarios muy amplia»): 80 sitios genéricos completos (oficina, colegio, hospital, playa,
   estadio, desierto…) descritos como datos en `cutaway/render/src/kit_places.json` y construidos con piezas a escala en `KitSets.ts`. Sitio nuevo =
   entrada en el JSON (+ pieza en `PROPS` si hace falta) y pasar `check_sets.mjs`. Las pruebas automáticas los usan primero.

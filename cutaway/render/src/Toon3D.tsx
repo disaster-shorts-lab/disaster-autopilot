@@ -3748,8 +3748,8 @@ function voidCheck(name: string, b: Built) {
 }
 /** Comprobación sin navegador de todos los escenarios (tools/check_sets.mjs, test_world_rules.py): construye cada uno y deja que
  *  camera() aplique las normas (flotar, tamaño real, delante del personaje, calzada, objetos que se atraviesan en 40 s). */
-export function checkAllSets(): { name: string; error: string }[] {
-  return TOON_SETS.map((name) => {
+export function checkAllSets(only?: string[]): { name: string; error: string }[] {
+  return TOON_SETS.filter((n) => !only || only.includes(n)).map((name) => {
     try {
       const b = SETS[name]();
       // el personaje tampoco pisa la calzada, esté donde esté (fx), en cualquier plano y momento

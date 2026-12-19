@@ -28,3 +28,17 @@ def test_background_people_vary_and_move():
 def test_dark_rooms_get_light():
     kit = (SRC / "KitSets.ts").read_text(encoding="utf-8")
     assert "lightDarkRoom(A, k, p, z0, hx);" in kit and '"mood" === "dark"' not in kit and '(p as O).mood === "dark"' in kit
+
+
+def test_hundred_new_places_registered():
+    """19-12-2026: 100 escenarios nuevos (mejoras/historias-100.md) en el kit y en spec.json."""
+    import json
+    kit = json.loads((SRC / "kit_places.json").read_text(encoding="utf-8"))["places"]
+    spec = json.loads((SRC.parents[1] / "spec.json").read_text(encoding="utf-8"))["info_backgrounds"]
+    names = [p["name"] for p in kit]
+    assert len(names) == len(set(names)) and len(names) >= 293
+    for n in ("dmvline", "gameshow", "carwashlot", "spacecenter", "rodeoarena"):
+        assert n in names and f"toon_{n}" in spec
+    assert all(f"toon_{n}" in spec for n in names)
+    doc = (SRC.parents[2] / "mejoras" / "historias-100.md").read_text(encoding="utf-8")
+    assert doc.count("| `toon_") == 100
