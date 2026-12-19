@@ -765,7 +765,9 @@
     "toon_buffetline",
     "toon_dmvtest",
     "toon_courtroomtv",
-    "toon_gameshow"
+    "toon_gameshow",
+    "toon_buttonlift",
+    "toon_towerroof"
   ],
   "info_tones": [
     "white",
