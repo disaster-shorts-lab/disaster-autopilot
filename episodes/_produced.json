@@ -1439,6 +1439,14 @@
           "youtube": "https://youtube.com/shorts/Z0QYrkGzx6k"
         }
       }
+    },
+    {
+      "id": "2026-12-19-vegas-flight-hammered-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "queued",
+      "note": "Producción automática 19:00 (sin render aún)",
+      "scheduled_at": "2026-12-19T19:00+0100"
     }
   ],
   "series_pending": []

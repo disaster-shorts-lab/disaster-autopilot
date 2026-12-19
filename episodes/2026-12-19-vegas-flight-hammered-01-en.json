@@ -1,0 +1,279 @@
+{
+  "episode_id": "2026-12-19-vegas-flight-hammered-01-en",
+  "title": "POV: You Got Hammered On A Flight To Vegas",
+  "style": "infographic",
+  "part": 1,
+  "parts": 1,
+  "pillar": "comedy",
+  "music": "stadium",
+  "format": "humor",
+  "upgrades": [
+    "hook_freeze"
+  ],
+  "captions_style": "karaoke",
+  "loop": true,
+  "experiment": "Espiral sin sentido ego contra cartera en un avión a Vegas, final en bucle, sin dato real; único cambio: hook_freeze",
+  "exp": {
+    "opening": "absurd_question",
+    "format": "spiral",
+    "ending": "loop",
+    "fact": "none",
+    "length": "free",
+    "pov": "second",
+    "joke": "two_sides",
+    "pace": "fast",
+    "music": "stadium",
+    "topic": "us_satire",
+    "title": "pov",
+    "cast": "solo",
+    "upgrade": "hook_freeze",
+    "camera": "normal",
+    "frame": "none",
+    "hud": "none",
+    "captions": "karaoke",
+    "mix": "quiet",
+    "places": "many"
+  },
+  "variety_exception": "Luis 18-12-2026: vídeo de locura de borrachera (tema de hoy: zaza o alcohol), sin conducir ni cantidades",
+  "characters": [],
+  "claims": [],
+  "sources": [],
+  "scenes": [
+    {
+      "id": "s1",
+      "narration": "What if you got hammered on a flight to Vegas?",
+      "framing": true,
+      "pace": "fast",
+      "visual": {
+        "kind": "info",
+        "bg": "toon_planecabin",
+        "transition": "cut",
+        "beats": [
+          {
+            "head": "WHAT IF YOU GOT",
+            "hi": "HAMMERED",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "shrug",
+              "mood": "bored",
+              "x": 0.5
+            },
+            "bg": "toon_planecabin",
+            "hi_tone": "red"
+          },
+          {
+            "head": "ON A FLIGHT",
+            "hi": "TO VEGAS",
+            "cam": "orbit",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "dance",
+              "mood": "happy",
+              "x": 0.5
+            },
+            "on": "Vegas",
+            "bg": "toon_planecabin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s2",
+      "narration": "Your ego orders the whole drink cart. Your wallet says, nine dollars a pretzel.",
+      "framing": true,
+      "pace": "fast",
+      "visual": {
+        "kind": "info",
+        "bg": "toon_drinkcart",
+        "transition": "cut",
+        "beats": [
+          {
+            "head": "YOUR EGO ORDERS",
+            "hi": "THE WHOLE CART",
+            "cam": "track",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "point",
+              "mood": "smug",
+              "x": 0.5
+            },
+            "bg": "toon_drinkcart",
+            "hi_tone": "red"
+          },
+          {
+            "head": "YOUR WALLET",
+            "hi": "SAYS…",
+            "cam": "whip",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "look",
+              "mood": "scared",
+              "x": 0.5
+            },
+            "on": "wallet",
+            "bg": "toon_drinkcart"
+          },
+          {
+            "head": "NINE DOLLARS",
+            "hi": "A PRETZEL",
+            "cam": "dutch",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "panic",
+              "mood": "cry",
+              "x": 0.5
+            },
+            "on": "pretzel",
+            "bg": "toon_drinkcart"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s3",
+      "narration": "Ego wins. You land Tuesday, riding the baggage belt.",
+      "framing": true,
+      "pace": "fast",
+      "visual": {
+        "kind": "info",
+        "bg": "toon_baggageloop",
+        "transition": "cut",
+        "beats": [
+          {
+            "head": "EGO",
+            "hi": "WINS",
+            "cam": "track",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "cheer",
+              "mood": "happy",
+              "x": 0.5,
+              "prop": "trophy"
+            },
+            "bg": "toon_baggageloop",
+            "hi_tone": "red"
+          },
+          {
+            "head": "YOU LAND",
+            "hi": "TUESDAY",
+            "cam": "dutch",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "fall",
+              "mood": "confused",
+              "x": 0.5
+            },
+            "on": "Tuesday",
+            "bg": "toon_baggageloop",
+            "drop": "boxes"
+          },
+          {
+            "head": "RIDING THE",
+            "hi": "BAGGAGE BELT",
+            "cam": "orbit",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "dance",
+              "mood": "love",
+              "x": 0.5
+            },
+            "on": "baggage",
+            "bg": "toon_baggageloop"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s4",
+      "narration": "Your wallet hires a lawyer. The judge is a slot machine.",
+      "framing": true,
+      "pace": "fast",
+      "visual": {
+        "kind": "info",
+        "bg": "toon_slotcourt",
+        "transition": "cut",
+        "beats": [
+          {
+            "head": "WALLET HIRES",
+            "hi": "A LAWYER",
+            "cam": "crane",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "look",
+              "mood": "scared",
+              "x": 0.5
+            },
+            "bg": "toon_slotcourt",
+            "hi_tone": "red"
+          },
+          {
+            "head": "THE JUDGE IS",
+            "hi": "A SLOT MACHINE",
+            "cam": "whip",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "panic",
+              "mood": "shock",
+              "x": 0.5
+            },
+            "on": "slot",
+            "bg": "toon_slotcourt",
+            "drop": "money"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s5",
+      "narration": "You wake up mayor of Reno, and the only question left is",
+      "framing": true,
+      "pace": "fast",
+      "visual": {
+        "kind": "info",
+        "bg": "toon_renomayor",
+        "transition": "cut",
+        "beats": [
+          {
+            "head": "YOU WAKE UP",
+            "hi": "MAYOR OF RENO",
+            "cam": "crane",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "cheer",
+              "mood": "love",
+              "x": 0.5
+            },
+            "on": "Reno",
+            "bg": "toon_renomayor",
+            "hi_tone": "red"
+          },
+          {
+            "head": "THE ONLY QUESTION",
+            "hi": "LEFT IS…",
+            "cam": "track",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "shrug",
+              "mood": "confused",
+              "x": 0.5
+            },
+            "on": "question",
+            "bg": "toon_renomayor"
+          }
+        ]
+      }
+    }
+  ]
+}
