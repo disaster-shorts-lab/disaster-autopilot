@@ -16,11 +16,39 @@
     },
     "youtube": {
       "ok": true,
-      "via": "buffer",
-      "post_id": "6b25a51abbeddcdd504d96ab",
-      "cover_s": 0.95
+      "via": "direct",
+      "post_id": "Z0QYrkGzx6k",
+      "url": "https://youtube.com/shorts/Z0QYrkGzx6k",
+      "privacy": "private"
     }
   },
-  "due_at": "2026-12-18T23:02:45.000Z",
-  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1797629207/mayday/episodes/2026-12-19-zaza-date-01-en/75c6e3e8889ee1e8dac4.mp4"
+  "due_at": "2026-12-19T10:00:52.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1797629207/mayday/episodes/2026-12-19-zaza-date-01-en/75c6e3e8889ee1e8dac4.mp4",
+  "history": [
+    {
+      "mode": "later",
+      "due_at": "2026-12-18T23:02:45.000Z",
+      "posts": {
+        "instagram": {
+          "ok": true,
+          "via": "buffer",
+          "post_id": "6b25a5191b94594abeb5f0bc",
+          "cover_s": 0.95
+        },
+        "tiktok": {
+          "ok": true,
+          "via": "buffer",
+          "post_id": "6b25a5191b94594abeb5f0c6",
+          "cover_s": 0.95
+        },
+        "youtube": {
+          "ok": true,
+          "via": "direct",
+          "post_id": "Z0QYrkGzx6k",
+          "url": "https://youtube.com/shorts/Z0QYrkGzx6k",
+          "privacy": "private"
+        }
+      }
+    }
+  ]
 }
