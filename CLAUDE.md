@@ -303,6 +303,10 @@ Cambios grandes de aspecto (rediseñar personajes, estilo nuevo, personajes nuev
   (encuesta tipo sticker: las barras se llenan y gana una), `"chart": "up|down|crash"` (gráfica de bolsa que sube, baja o se hunde a pique),
   `"vs": ["EGO", "WALLET"]` (cartel VS de juego de lucha inventado: para los guiones de dos bandos) y `"timecard": "THURSDAY 3:12 AM"` (salto
   de tiempo con reloj de agujas locas). Cada uno con su sonido.
+- **Duodécima tanda: el móvil y el día a día** (19-12-2026 21:20, `InfoScene.tsx`). En el beat 3D: `"call": "MOM"` (llamada entrante que vibra
+  y él cuelga a los 1,6 s), `"typing": "MOM"` («MOM IS TYPING… (7 MIN)» con los tres puntos que no acaban), `"gps": "RECALCULATING"` (navegador
+  con la flecha dando vueltas: «tu madre contra tu GPS») y `"calendar": ["MON", "TUE", "WED"]` (hojas de calendario que se arrancan y salen
+  volando: saltos de días). Con sonido. **Como mucho 2 rótulos por beat** (el validador lo rechaza: se tapan y no se leen).
 - **Sombreros y gafas** (19-12-2026): en la mascota `"hat": "cowboy|chef|party|helmet|grad|sunglasses"` (sombrero vaquero, gorro de cocinero,
   gorro de fiesta, casco de astronauta, birrete, gafas de sol); van pegados a la cabeza y, salvo las gafas, sustituyen a la gorra mientras
   duran (`Cartoon.hatPass`). Para el rodeo, la cocina, el cumpleaños, el espacio, la graduación, la playa…
