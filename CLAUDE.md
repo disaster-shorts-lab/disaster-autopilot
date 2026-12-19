@@ -248,6 +248,10 @@ Cambios grandes de aspecto (rediseñar personajes, estilo nuevo, personajes nuev
   tres coreografías que se turnan cada 2 s (`danceArms`: brazos alternos, «disco», manos arriba) con bote de rodillas y paso a los lados;
   salto en parábola de verdad (0,85, el doble de alto) con brazos atrás al coger impulso y arriba en el aire (`jumpArms`); al bailar o
   saltar el objeto no cambia de mano; estela de la carrera discreta (2 copias muy transparentes, antes 3 blancas que ensuciaban).
+- **Gestos con vida** (Luis, 19-12-2026 22:09: «sigue mejorando cómo se mueven los personajes»): cinco poses que eran una foto fija ahora se
+  mueven (`rigBase` con tiempo + `bigPose`): `panic` agita los brazos sin control y patalea en el sitio temblando, `wave` saluda de verdad
+  (la mano va y viene), `cheer` bombea los puños botando, `shrug` sube hombros y palmas con la cabeza ladeada y vuelve cada 1,7 s, y al
+  hablar (`talk`, `point`, `shrug`, `stand`…) las manos marcan la voz y cada ~2,3 s abren las palmas para remarcar (`alive`). Para todos.
 - **22 movimientos nuevos** (Luis, 19-12-2026: «mira el canal, haz la lista de los que faltan y añádelos»; salen de lo que pedían los guiones
   y en 3D salía «de pie»): `flex`, `scream`, `salute`, `stretch`, `hang`, `hide` (agachado tapándose), `bow`, `kiss`, `sneak` (de puntillas),
   `spin`, `lie` (tumbado: desmayarse, dormir), `shiver`, `punch` (al aire), `hug`, `phone`, `cover` (manos a la cara), `clap`, `give` (pagar,
