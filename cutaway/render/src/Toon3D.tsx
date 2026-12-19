@@ -18,7 +18,7 @@ import { setStudio, studioShader, studioUniforms } from "./ClayDepth";
 import { coverage } from "./RayCoverage";
 import { sweep, SWEEP } from "./CutMotion";
 import { frameCast } from "./Framing";
-import { buildMotes, cartoonPass, popScale } from "./Cartoon";
+import { buildMotes, buildPoof, buildRide, buildSmash, buildSpeed, cartoonPass, popScale, takePass } from "./Cartoon";
 import { has, cutFix } from "./upgrades";
 import { installKitSets, kitPiece, CROWD, type CrowdUp } from "./KitSets";
 import { animateStage, buildStage, fitStage, placeStage, stageFocus, stageStep, STAGES } from "./Stage3D";
@@ -2632,7 +2632,7 @@ export const TOON_SETS = Object.keys(SETS);
 export type Outfit = { kind?: "jersey" | "hero"; c1?: string; c2?: string; num?: string; scarf?: boolean };
 export type Person3D = { fx: number; pose: string; mood: string; prop?: string; bt: number; size?: number; face?: number; outfit?: Outfit;
   path?: [number, number][]; dur?: number; heading?: number; dist?: number; fixed?: boolean; turn?: number;
-  from?: string; glance?: string; pov?: boolean; sides?: { left: string; right: string; talk?: string } };   // pose del beat anterior: la nueva se alcanza desde ella con un muelle (19-12-2026, movimiento de dibujos)
+  from?: string; glance?: string; take?: string; ride?: string; poof?: number; sign?: string; pov?: boolean; sides?: { left: string; right: string; talk?: string } };   // pose del beat anterior: la nueva se alcanza desde ella con un muelle (19-12-2026, movimiento de dibujos)
 const RIG: Record<string, [number, number, number, number, number, number]> = {   // brazo izq (hombro, codo), brazo der, inclinación cabeza, agacharse
   recoil: [71, 48, 85, 40, -17, 0], plead: [33, 86, 33, 86, 12, 0], look: [8, 10, 31, 75, -16, 0],
   stand: [8, 10, 8, 10, 0, 0], talk: [20, 60, -10, 5, 0, 0], point: [10, 15, 160, 10, -6, 0], think: [25, 120, 10, 20, -10, 0], shrug: [60, 110, 60, 110, 8, 0],
@@ -2944,7 +2944,7 @@ function buildEarl3D(k: Kit) {
   };
   const PL = mkProps(LA), PR = mkProps(RA);
   // cabeza
-  const head = k.group(0, 0.62, 0, torso); head.scale.setScalar(1.38);
+  const head = k.group(0, 0.62, 0, torso); head.scale.setScalar(1.38); head.userData.head = true;
   const skull = k.ball(0.3, SK, 0, 0.3, 0, head);
   [-0.29, 0.29].forEach((x) => k.ball(0.06, SK, x, 0.29, 0, head));
   const beard = k.mesh(new THREE.SphereGeometry(0.306, 20, 14, Math.PI * 0.1, Math.PI * 0.8, Math.PI * 0.62, Math.PI * 0.36), HA, 0, 0.29, 0.02, 0.03, head);
@@ -3095,7 +3095,7 @@ function buildRocco3D(k: Kit, v: RaccoonVar = {}) {
   };
   const PL = mkProps(LA), PR = mkProps(RA);
   // cabeza
-  const head = k.group(0, 0.66, 0, torso); head.scale.setScalar(1.42);
+  const head = k.group(0, 0.66, 0, torso); head.scale.setScalar(1.42); head.userData.head = true;
   k.ball(0.3, FUR, 0, 0.3, 0, head).scale.set(1.08, 0.98, 1);
   [-1, 1].forEach((s) => {   // mechones de las mejillas y orejas redondas con el interior oscuro
     const ch = k.mesh(new THREE.ConeGeometry(0.09, 0.2, 8), LIGHT, s * 0.3, 0.2, 0.02, 0.02, head); ch.rotation.z = s * 1.9;
@@ -3225,7 +3225,7 @@ function buildGary3D(k: Kit) {
   };
   const PL = mkProps(LA), PR = mkProps(RA);
   // cabeza: alargada, raya al lado bien peinada
-  const head = k.group(0, 0.62, 0, torso); head.scale.setScalar(1.3);
+  const head = k.group(0, 0.62, 0, torso); head.scale.setScalar(1.3); head.userData.head = true;
   const skull = k.ball(0.27, SK, 0, 0.3, 0, head); skull.scale.set(0.95, 1.1, 0.95);
   [-0.26, 0.26].forEach((x) => k.ball(0.05, SK, x, 0.28, 0, head));
   const hair = k.mesh(new THREE.SphereGeometry(0.28, 22, 12, 0, Math.PI * 2, 0, Math.PI * 0.4), HAIR, 0, 0.33, -0.01, 0.03, head); hair.scale.set(0.98, 1.15, 0.98);
@@ -3359,7 +3359,7 @@ function buildFamily3D(k: Kit, who: string) {
     const el = k.group(0, -0.29, 0, sh); k.cyl(0.047, 0.043, 0.27, sp.hoodie ? sp.top : SK, 0, -0.135, 0, el); const hand = k.ball(0.062, SK, 0, -0.29, 0, el); return { sh, el, hand }; };
   const LA = arm(-0.27), RA = arm(0.27);
   // cabeza grande de dibujo (como Earl y Gary)
-  const head = k.group(0, 0.62, 0, torso); head.scale.setScalar(1.3);
+  const head = k.group(0, 0.62, 0, torso); head.scale.setScalar(1.3); head.userData.head = true;
   const skull = k.ball(0.27, SK, 0, 0.3, 0, head); skull.scale.set(1.0, 1.05, 0.96);
   [-0.265, 0.265].forEach((x) => k.ball(0.05, SK, x, 0.28, 0, head));
   if (sp.earrings) [-0.27, 0.27].forEach((x) => k.ball(0.022, sp.earrings!, x, 0.21, 0.01, head));
@@ -3697,7 +3697,7 @@ function makePost(w: number, h: number): Post {
 }
 // Acabado de cine (19-12-2026, Luis: «haz las 10»): desenfoque de fondo en los primeros planos, color según el momento, rayos de luz
 // entre los huecos del cielo y fotograma de impacto (blanco y negro con rayos) en golpes, caídas y gritos. Todo en el mismo pase final.
-type LookIn = { hero: { X: number; Z: number; pose: string; bt: number; mood: string } | null; close: boolean; base: string; indoor: boolean;
+type LookIn = { hero: { X: number; Z: number; pose: string; bt: number; mood: string } | null; focus2?: { X: number; Z: number } | null; two?: boolean; close: boolean; base: string; indoor: boolean;
   tod?: string; party: boolean; grade?: string; stage: string };
 /** Color según el momento: [saturación, calidez, contraste, exposición] y tinte. `grade` del beat manda si lo escribe el guion. */
 export const GRADES: Record<string, [number, number, number, number, [number, number, number]]> = {
@@ -3728,8 +3728,10 @@ function setLook(u: Record<string, THREE.IUniform>, c: THREE.PerspectiveCamera, 
   const g = GRADES[gradeFor(i)];
   (u.grade.value as THREE.Vector4).set(g[0], g[1], g[2], g[3]); (u.tint.value as THREE.Vector3).set(...g[4]);
   const head = i.hero ? new THREE.Vector3(i.hero.X, 1.45, i.hero.Z) : null;
-  u.dofFocus.value = head ? c.position.distanceTo(head) : 0;
-  u.dofAmt.value = head && i.close ? 7 : 0;
+  // cambio de enfoque: con dos personajes enfoca al que habla (el fondo se desenfoca un poco)
+  const fp = i.focus2 ? new THREE.Vector3(i.focus2.X, 1.45, i.focus2.Z) : head;
+  u.dofFocus.value = fp ? c.position.distanceTo(fp) : 0;
+  u.dofAmt.value = head && i.close ? 7 : head && i.two ? 3.5 : 0;
   const imp = i.hero ? impactAt(i.hero.pose, i.hero.bt, i.stage) : 0;
   u.impact.value = imp;
   if (imp && head) { const q = head.clone().project(c); (u.impC.value as THREE.Vector2).set(q.x * 0.5 + 0.5, q.y * 0.5 + 0.5); }
@@ -3866,10 +3868,10 @@ function buildDrop(k: Kit, kind: string, X: number, Z: number, seed: number) {
   return { g, step };
 }
 export const ON_TWOS = true;
-type Toon3DProps = { name: string; t: number; opacity?: number; size?: number; person?: Person3D | null; person2?: Person3D | null; shot?: number; insert?: string; move?: string; bt?: number; bd?: number; extras?: string[]; weather?: string; tod?: string; lights?: string; burst?: { kind: Burst; bt: number; seed: number }; who2?: string; drop?: { kind: string; bt: number; seed: number }; door?: string; stage?: { spec: string; bt: number; bd: number; partner?: string }; egg?: { kind: string; seed: number }; grade?: string };
+type Toon3DProps = { name: string; t: number; opacity?: number; size?: number; person?: Person3D | null; person2?: Person3D | null; shot?: number; insert?: string; move?: string; bt?: number; bd?: number; extras?: string[]; weather?: string; tod?: string; lights?: string; burst?: { kind: Burst; bt: number; seed: number }; who2?: string; drop?: { kind: string; bt: number; seed: number }; door?: string; stage?: { spec: string; bt: number; bd: number; partner?: string }; egg?: { kind: string; seed: number }; grade?: string; smash?: string; tv?: string };
 // Rapier (física 3D, rapier3d.ts) se carga antes de construir ningún escenario: así un escenario puede usar physicsDrop().
 export const Toon3D: React.FC<Toon3DProps> = (p) => (usePhysics() ? <Toon3DInner {...p} /> : null);
-const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, person, person2, shot = 0, insert, move: move0, bt = 0, bd = 2, extras, burst, who2, drop, weather, tod, lights, door, stage, egg, grade }) => {
+const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, person, person2, shot = 0, insert, move: move0, bt = 0, bd = 2, extras, burst, who2, drop, weather, tod, lights, door, stage, egg, grade, smash, tv }) => {
   // con los dos personajes en plano, girar alrededor (orbit/spin) pone a uno detrás del otro: se cambia por un travelling lateral
   const move = person && person2 && (move0 === "orbit" || move0 === "spin") ? "track" : move0;
   const fastSweep = cutFix() && move === "whip" && bt < SWEEP;
@@ -3884,6 +3886,21 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
   const pRef = useRef<Post | null>(null);
   const b = useMemo(() => (SETS[name] ?? suburb)(), [name]);
   const e3 = useMemo(() => { const k = new Kit(); k.s = b.s; const actor = buildNarrator(k); if (actor) rimLight(actor.root); return actor; }, [b]);
+  // Segunda tanda de dibujos (19-12-2026 19:14, «mete todo»): estela de velocidad, nube de humo, cosas que se rompen, vehículos,
+  // cartel en la mano y tele con el chiste
+  const speed = useMemo(() => e3 ? buildSpeed(b.s, e3.root) : null, [b, e3]);
+  const poof = useMemo(() => buildPoof(b.s), [b]);
+  const smashObj = useMemo(() => smash ? buildSmash(b.s, smash) : null, [b, smash]);
+  const rideKind = person?.ride;
+  const ride = useMemo(() => rideKind ? buildRide(b.s, rideKind) : null, [b, rideKind]);
+  const signKey = person?.sign ?? "";
+  const signObj = useMemo(() => { if (!signKey) return null; const k = new Kit(); k.s = b.s; const g = k.group(0, 0, 0, b.s); g.userData.air = true;
+    const board = label(k, [signKey.toUpperCase().slice(0, 18)], 0.9, 0.5, "#ffffff", "#1d1d22", 0, 0, 0); board.removeFromParent(); board.position.y = 0.3; g.add(board);
+    k.box(0.92, 0.52, 0.03, 0x1d1d22, 0, 0.3, -0.02, 0.01, g); k.cyl(0.015, 0.015, 0.55, 0x8a6a3a, 0, -0.1, -0.03, g); return g; }, [b, signKey]);
+  const tvObj = useMemo(() => { if (!tv) return null; const k = new Kit(); k.s = b.s; const g = k.group(0, 0, 0, b.s); g.userData.air = true;
+    k.box(0.5, 0.7, 0.4, 0x5a3a22, 0, 0.35, 0, 0.02, g); k.box(1.0, 0.62, 0.08, 0x1d1d22, 0, 1.05, 0, 0.02, g);
+    const scr = label(k, [tv.toUpperCase().slice(0, 22)], 0.9, 0.52, "#2a6ad6", "#ffffff", 0, 0, 0, 0, true); scr.removeFromParent(); scr.position.set(0, 1.05, 0.045); g.add(scr); return g; }, [b, tv]);
+  useLayoutEffect(() => () => { [signObj, tvObj].forEach((o) => o?.removeFromParent()); }, [signObj, tvObj]);
   // Dos bandos en pantalla (19-12-2026): dos mini protagonistas sobre los hombros, cada uno con su cartel, discutiendo
   const sidesKey = person?.sides ? `${person.sides.left}|${person.sides.right}` : "";
   const sides = useMemo(() => {
@@ -4065,10 +4082,27 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
     if (hero && w1) {
       // mirada viva (19-12-2026): al otro personaje, a lo que cae del cielo
       if (!hero.glance) { if (drop) hero = { ...hero, glance: "up" }; else if (w2 && person2) hero = { ...hero, glance: w2.X > w1.X ? "right" : "left" }; }
-      e3.pose(hero, t, mouth, w1.X, w1.Z); pivot = new THREE.Vector3(w1.X, 1.0, w1.Z);
+      if (hero.take === "eyes_pop" || hero.take === "jaw_drop") hero = { ...hero, mood: hero.mood === "smug" ? "shock" : hero.mood };
+      const moving = hero.pose === "walk" || hero.pose === "run";
+      // en un vehículo las piernas no andan: se mueve el vehículo (y queda de 3/4 para que se lea)
+      const posed = ride && !insert ? { ...hero, pose: moving ? "stand" : hero.pose, turn: moving ? hero.turn : (hero.turn ?? 0) + 0.35 } : hero;
+      e3.pose(posed, t, mouth, w1.X, w1.Z); pivot = new THREE.Vector3(w1.X, 1.0, w1.Z);
+      if (ride && !insert) e3.root.position.y += ride.lift;
+      ride?.update(!insert, w1.X, w1.Z, moving ? (hero.heading ?? 0) : (posed.turn ?? 0), hero.dist ?? t * (moving ? 3 : 0));
+      speed?.update(!insert && !ride && hero.pose === "run", w1.X, w1.Z, hero.heading ?? Math.PI / 2, hero.bt, t);
+      const pu = hero.poof ?? (stS && stS.def === STAGES.powerup && stS.step.n === "transform" ? stS.sbt : -1);
+      poof.update(!insert && pu >= 0, w1.X, w1.Z, pu);
+      smashObj?.update(!insert, w1.X + (hero.fx > 0.5 ? -0.85 : 0.85), w1.Z - 0.1, bt);
+      if (tvObj) { tvObj.visible = !insert; tvObj.position.set(w1.X + (hero.fx > 0.5 ? -1.1 : 1.1) * (smashObj ? -1 : 1), 0, w1.Z - 0.4); tvObj.rotation.y = (hero.fx > 0.5 ? 1 : -1) * (smashObj ? -0.35 : 0.35); }
+      takePass(e3.root, hero.take, hero.bt, t);   // reacciones extremas y aplastado
       const ju = hero.pose === "jump" ? (hero.bt % 1) : -1, air = ju > 0.18 && ju < 0.78 ? Math.sin(((ju - 0.18) / 0.6) * Math.PI) * 0.5 : 0;
       cartoonPass(e3.root, hero, t, rigFor, air);   // manos con forma, estirones e inercia (Cartoon.ts)
-    }
+      if (signObj) {   // cartel en la mano más alta
+        let hy = -1; const hp = new THREE.Vector3(w1.X + 0.35, 1.6, w1.Z);
+        e3.root.updateMatrixWorld(true); e3.root.traverse((o) => { if (o.userData.handRig) { const q = o.getWorldPosition(new THREE.Vector3()); if (q.y > hy) { hy = q.y; hp.copy(q); } } });
+        signObj.visible = !insert; signObj.position.set(hp.x, hp.y + 0.3, hp.z + 0.05); signObj.rotation.set(0, 0, 0.06 * Math.sin(t * 2.5));
+      }
+    } else { ride?.update(false, 0, 0, 0, 0); speed?.update(false, 0, 0, 0, 0, t); poof.update(false, 0, 0, -1); smashObj?.update(false, 0, 0, 0); if (signObj) signObj.visible = false; if (tvObj) tvObj.visible = false; }
     sides?.forEach((q, i) => {
       if (!q) return; const on = !!(hero?.sides && w1 && !insert && !hero.pov); q.a.root.visible = on; q.tag.visible = on; if (!on) return;
       const side = i ? 1 : -1, talk = hero!.sides!.talk === (i ? "right" : "left"), X = w1!.X + side * 0.62, Z = w1!.Z + 0.12;
@@ -4094,7 +4128,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
     if (e2 && person2 && w2) {   // el secundario: mismo suelo, misma escala; la cámara mira al punto medio entre los dos
       const m2 = mate ?? person2;
       const p2 = w1 && !(m2.pose === "walk" || m2.pose === "run") ? { ...m2, turn: 0.6 * Math.atan2(w1.X - w2.X, w1.Z - w2.Z), glance: m2.glance ?? (w1.X > w2.X ? "right" : "left") } : m2;
-      e2.pose(p2, t, mouth2, w2.X, w2.Z); cartoonPass(e2.root, p2, t, rigFor);
+      e2.pose(p2, t, mouth2, w2.X, w2.Z); cartoonPass(e2.root, p2, t, rigFor); takePass(e2.root, p2.take, p2.bt, t);
       pivot = pivot ? pivot.add(new THREE.Vector3(w2.X, 1.0, w2.Z)).multiplyScalar(0.5) : new THREE.Vector3(w2.X, 1.0, w2.Z);
     }
     // cámara: deriva lateral lenta y acercamiento; el punto de mira no se mueve (el suelo bajo Earl casi no se desliza)
@@ -4146,6 +4180,10 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
       cast.push({X: x, Z: z});
     }
     if (!insert && !stF && move !== "face" && (cutFix() || move !== "whip" || btq >= 0.25)) frameCast(c, cast, PERSON_M);
+    // cámara en mano: tiembla un poco con el pánico, al huir y con los sustos (19-12-2026)
+    if (hero && !insert && !stF && (["panic", "run", "scream", "shiver"].includes(String(hero.pose)) || ["scared", "shock"].includes(String(hero.mood)))) {
+      const a = 0.016; c.position.x += a * (Math.sin(t * 13.1) + 0.5 * Math.sin(t * 27.3)); c.position.y += a * 0.7 * Math.sin(t * 17.7 + 1); c.rotateZ(0.004 * Math.sin(t * 11)); c.updateMatrixWorld();
+    }
     pov.g.visible = false;
     if (hero?.pov && w1 && !insert && !stF) {   // POV: cámara en sus ojos mirando hacia el sitio; él no sale, sus brazos sí
       c.position.set(w1.X, 1.6, w1.Z); confine(c.position, room); c.fov = 66; c.updateProjectionMatrix();
@@ -4170,6 +4208,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
       }
       setLook((p.quad.material as THREE.ShaderMaterial).uniforms, c, {
         hero: hero && w1 && !insert ? { X: w1.X, Z: w1.Z, pose: String(hero.pose), bt: hero.bt, mood: String(hero.mood) } : null,
+        focus2: second && person2 && w2 && !insert ? { X: w2.X, Z: w2.Z } : null, two: !!(person2 && w2 && !insert),
         close: !insert && (move === "face" || !!hero?.pov || (stS ? stS.step.shot !== "wide" : false) || (size ?? 0) >= 0.4),
         base: toonBase(b.name), indoor: !!room, tod, party: lights === "party" || stS?.step.lights === "party", grade,
         stage: stS ? `${stS.def === STAGES.boss_fight ? "boss_fight" : stS.def === STAGES.powerup ? "powerup" : ""}:${stS.step.n}:${stS.sbt.toFixed(3)}` : "",

@@ -39,3 +39,44 @@ def test_look_rules():
 
 def test_sounds():
     assert len(sfx2.record_scratch()) > 0
+
+
+def test_second_batch_rules():
+    """Segunda tanda (19-12-2026 19:14, «mete todo»)."""
+    e = lambda ep: (lambda errs: (V._look_rules(ep, errs), errs)[1])([])
+    for tk in V.TAKES:
+        assert e(_ep({}, {"take": tk})) == []
+    assert e(_ep({}, {"take": "explode"}))
+    assert e(_ep({}, {"ride": "cart"})) == [] and e(_ep({}, {"ride": "tank"}))
+    assert e(_ep({}, {"sign": "I REGRET NOTHING"})) == [] and e(_ep({}, {"sign": "x" * 30}))
+    assert e(_ep({"smash": "cake"})) == [] and e(_ep({"smash": "car"}))
+    assert e(_ep({"tv": "BREAKING: EARL WINS"})) == []
+    assert e(_ep({"slowmo": True})) == [] and e(_ep({"slowmo": True, "freeze": "YEP. THAT'S ME."}))
+    assert e(_ep({"panels": 3})) == [] and e(_ep({"panels": 5}))
+    assert e(_ep({"texts": [{"from": "MOM", "msg": "WHERE ARE YOU"}]})) == [] and e(_ep({"texts": [{"from": "MOM"}]}))
+
+
+def test_second_batch_wiring():
+    cart = (SRC / "Cartoon.ts").read_text()
+    for k in ("export function takePass", "export function buildPoof", "export function buildSpeed", "export function buildSmash", "export function buildRide"):
+        assert k in cart, k
+    import re
+    def ts_list(name):
+        return tuple(re.findall(r'"(\w+)"', cart.split(f"export const {name} = [")[1].split("]")[0]))
+    assert ts_list("TAKES") == V.TAKES and ts_list("RIDES") == V.RIDES and ts_list("SMASHES") == V.SMASHES
+    toon = (SRC / "Toon3D.tsx").read_text()
+    for k in ("takePass(e3.root", "speed?.update(", "poof.update(", "smashObj?.update(", "ride?.update(", "signObj", "tvObj", "focus2:", "cámara en mano"):
+        assert k in toon, k
+    info = (SRC / "InfoScene.tsx").read_text()
+    for k in ("slowmo", "pnl", "Notifs", "poof:"):
+        assert k in info, k
+    assert "visemeAt" in (SRC / "Speech.ts").read_text() and "setViseme(visemeAt" in (SRC / "Episode.tsx").read_text()
+    assert len(sfx2.boing()) > 0
+
+
+def test_viseme_shapes():
+    import subprocess, json as _j
+    # la lógica de la boca es simple y vive en TS; aquí se comprueba que las 4 formas existen
+    sp = (SRC / "ClaySpeech.ts").read_text()
+    for k in ('A: [1, 1]', 'O: [', 'E: [', 'M: [1, 0]'):
+        assert k in sp

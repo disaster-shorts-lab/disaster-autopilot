@@ -386,7 +386,9 @@ roba → grab, tira de algo → pull, come → eat, saluda militar → salute, p
 Recursos de dibujos (úsalos cuando encajen, como mucho 1–2 de cada por vídeo): en un beat `"freeze": "YEP. THAT'S ME."` (imagen congelada con
 rótulo y flecha, para el giro); en la mascota `"pov": true` (plano en primera persona: «you grab…», «you eat…»), `"sides": {{"left": "EGO",
 "right": "WALLET", "talk": "left"}}` (dos bandos discutiendo sobre sus hombros), `"glance": "left|right|up|down|cam"`; y `"grade": "party|boss|power|sad|night|sunset|warm|cool"`
-en el beat para cambiar el color del momento.
+en el beat para cambiar el color del momento. Más: mascota `"take": "eyes_pop|jaw_drop|steam|heart_eyes|money_eyes|flat"` (reacción
+extrema), `"ride": "cart|scooter|bumper|golf"`, `"sign": "TEXT"`; beat `"slowmo": true`, `"smash": "vase|tv|cake|plate"`, `"tv": "TEXT"`,
+`"panels": 2` o 3 (viñetas de cómic) y `"texts": [{{"from": "MOM", "msg": "WHERE ARE YOU"}}]` (notificaciones del móvil).
 Unas 6 palabras por beat como máximo. Usa solo escenarios 3D toon_* que muestren lo dicho. Prohibido mezclar objetos
 2D o sentarse sin asiento 3D. Reserva insert, crash y push para un cartel o pantalla del escenario que encaje.
 ESCENARIO = LO QUE SE DICE (la revisión visual rechaza si no cuadra): antes de elegir cada bg lee su descripción y comprueba que

@@ -21,6 +21,8 @@ function shapes(upper: number, lower: number) {
 }
 const profiles = new Map<number, ReturnType<typeof shapes>>();
 const handShape = new THREE.SphereGeometry(1, 18, 12);
+/** Dedos de cada mano (fuera de userData: así el personaje se puede clonar). */
+export const HAND_RIG = new WeakMap<THREE.Object3D, { index: THREE.Object3D; thumb: THREE.Object3D; sx: number; sy: number; sz: number; side: number }>();
 const fingerShape = new THREE.CapsuleGeometry(1, 1, 4, 8);
 
 export function clayArm(k: Builder, torso: THREE.Group, x: number, y: number, length: number,
@@ -37,7 +39,7 @@ export function clayArm(k: Builder, torso: THREE.Group, x: number, y: number, le
   // Manos con forma (19-12-2026): dedo índice y pulgar que aparecen según el gesto (puño, señalar, pulgar arriba, abierta)
   const index = k.mesh(fingerShape, palm, 0, -grip - .1, .015, .1, el); index.scale.set(.02, .022, .02); index.visible = false;
   const thumb = k.mesh(fingerShape, palm, .06 * (Math.sign(x) || 1), -grip + .02, .03, .1, el); thumb.scale.set(.02, .017, .02); thumb.rotation.z = -.6 * (Math.sign(x) || 1); thumb.visible = false;
-  hand.userData.handRig = { index, thumb, sx: .075, sy: .082, sz: .071, side: Math.sign(x) || 1 };
+  HAND_RIG.set(hand, { index, thumb, sx: .075, sy: .082, sz: .071, side: Math.sign(x) || 1 }); hand.userData.handRig = true;
   sh.userData.armSide = Math.sign(x) || 1;
   return { sh, el, hand };
 }

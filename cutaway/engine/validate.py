@@ -1033,6 +1033,9 @@ def _kit_props() -> set[str]:
 
 LOOK_GRADES = ("base", "party", "boss", "power", "sad", "night", "sunset", "warm", "cool", "none")   # = Toon3D.GRADES
 GLANCES = ("left", "right", "up", "down", "cam")
+TAKES = ("eyes_pop", "jaw_drop", "steam", "heart_eyes", "money_eyes", "flat")   # = Cartoon.TAKES
+RIDES = ("cart", "scooter", "bumper", "golf")   # = Cartoon.RIDES
+SMASHES = ("vase", "tv", "cake", "plate")   # = Cartoon.SMASHES
 
 
 def _look_rules(ep: dict, errs: list[str]) -> None:
@@ -1046,12 +1049,29 @@ def _look_rules(ep: dict, errs: list[str]) -> None:
             fz = b.get("freeze")
             if fz is not None and (not isinstance(fz, str) or not 2 <= len(fz) <= 40 or not in3d):
                 errs.append(f"{where}: freeze es el rótulo del «ese soy yo» (2–40 letras) y solo en escenarios 3D")
+            if b.get("smash") is not None and (b["smash"] not in SMASHES or not in3d):
+                errs.append(f"{where}: smash «{b['smash']}» no existe o no es 3D (hay: {', '.join(SMASHES)})")
+            if b.get("tv") is not None and (not isinstance(b["tv"], str) or not 1 <= len(b["tv"]) <= 22 or not in3d):
+                errs.append(f"{where}: tv es el texto de la tele (1–22 letras), solo 3D")
+            if b.get("slowmo") and (not in3d or fz):
+                errs.append(f"{where}: slowmo solo en 3D y no junto a freeze")
+            if b.get("panels") is not None and (b["panels"] not in (2, 3) or not in3d or b.get("insert")):
+                errs.append(f"{where}: panels = 2 o 3 viñetas, solo 3D y sin insert")
+            tx = b.get("texts")
+            if tx is not None and (not isinstance(tx, list) or not 1 <= len(tx) <= 3 or any(not isinstance(x, dict) or not x.get("from") or not x.get("msg") or len(str(x["msg"])) > 34 for x in tx)):
+                errs.append(f"{where}: texts = 1–3 notificaciones {{\"from\": \"MOM\", \"msg\": \"≤ 34 letras\"}}")
             if b.get("grade") is not None and b["grade"] not in LOOK_GRADES:
                 errs.append(f"{where}: grade «{b['grade']}» no existe (hay: {', '.join(LOOK_GRADES)})")
             gs = b.get("graphic") if isinstance(b.get("graphic"), list) else [b.get("graphic")]
             for g in gs:
                 if not isinstance(g, dict) or g.get("type") != "mascot":
                     continue
+                if g.get("take") is not None and g["take"] not in TAKES:
+                    errs.append(f"{where}: take «{g['take']}» no existe (hay: {', '.join(TAKES)})")
+                if g.get("ride") is not None and (g["ride"] not in RIDES or not in3d):
+                    errs.append(f"{where}: ride «{g['ride']}» no existe o no es 3D (hay: {', '.join(RIDES)})")
+                if g.get("sign") is not None and (not isinstance(g["sign"], str) or not 1 <= len(g["sign"]) <= 18):
+                    errs.append(f"{where}: sign es el texto del cartel en la mano (1–18 letras)")
                 if g.get("glance") is not None and g["glance"] not in GLANCES:
                     errs.append(f"{where}: glance «{g['glance']}» no existe (hay: {', '.join(GLANCES)})")
                 sd = g.get("sides")

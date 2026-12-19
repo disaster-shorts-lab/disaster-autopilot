@@ -252,6 +252,14 @@ Cambios grandes de aspecto (rediseñar personajes, estilo nuevo, personajes nuev
   rótulo, flecha y disco rayado), `"grade": "party|boss|power|sad|night|sunset|warm|cool|none"`; en la mascota `"pov": true` (plano en primera
   persona con sus brazos y lo que lleva; sin insert ni stage), `"sides": {"left": "EGO", "right": "WALLET", "talk": "left"}` (dos mini
   protagonistas con cartel sobre los hombros, para los guiones de dos bandos) y `"glance": "left|right|up|down|cam"`.
+- **Segunda tanda visual** (Luis, 19-12-2026 19:14: «mete todo»; `Cartoon.ts`, control `validate._look_rules`). Solas: estela de velocidad al
+  correr (3 copias, polvo al arrancar y remolino en las piernas), nube de humo «¡puf!» al cambiar de traje y en el `transform` de `powerup`,
+  cámara en mano (pánico, huir, sustos), cambio de enfoque al que habla con dos personajes, y boca según el sonido (O, E, M, A; `Speech.visemeAt`).
+  En la mascota: `"take": "eyes_pop|jaw_drop|steam|heart_eyes|money_eyes|flat"` (reacciones extremas; `flat` = aplastado como una tortita y
+  vuelve con «boing»), `"ride": "cart|scooter|bumper|golf"` (va dentro del vehículo y se mueve con walk/run/path) y `"sign": "TEXTO"` (cartel
+  en la mano, ≤ 18). En el beat: `"slowmo": true` (acción a 1/4 con la cámara girando; no con freeze), `"smash": "vase|tv|cake|plate"` (se
+  rompe en pedazos a los 0,25 s sobre una mesita a su lado), `"tv": "TEXTO"` (tele con el chiste, ≤ 22), `"panels": 2|3` (viñetas de cómic
+  con primer plano y otro ángulo) y `"texts": [{"from": "MOM", "msg": "WHERE ARE YOU"}]` (1–3 notificaciones del móvil con su «ding»).
 - **Objetos de mano** (18-12-2026): además de los de cada personaje, Earl, Rocco y Gary pueden llevar `prop`: burger, hotdog, coffee, taco, bag, megaphone, trophy, cash, popcorn, foam_finger (`COMMON_PROPS`, tamaño de dibujo animado). Van en la mano del brazo levantado (megáfono, trofeo y mano de espuma lucen con `point`/`cheer`).
 - **Equipación de parodia** (18-12-2026): en el gráfico mascota de Earl/Rocco, `"outfit": {"kind": "jersey", "c1": "#552583", "c2": "#fdb927", "num": "23", "scarf": true}` (colores del equipo y número; nunca escudo ni nombre oficial). Para fans de la NBA, NFL, NASCAR…
 - Escenarios 3D de dibujos (`toon_*`, `Toon3D.tsx`) y Earl 3D de dibujos (`buildEarl3D`) al 33 % del alto; acabado «clay»; objetos hechos de

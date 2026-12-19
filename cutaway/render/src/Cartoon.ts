@@ -1,4 +1,7 @@
 import * as THREE from "three";
+import { HAND_RIG } from "./ClayArms";
+const MEMO = new WeakMap<THREE.Object3D, Record<string, unknown>>();   // cachés por personaje (fuera de userData: clonable)
+const memo = <T,>(o: THREE.Object3D, k: string, f: () => T): T => { const m = MEMO.get(o) ?? {}; MEMO.set(o, m); if (!(k in m)) m[k] = f(); return m[k] as T; };
 
 /** Capa de dibujos animados sobre cualquier personaje 3D (Luis, 19-12-2026: «haz las 10»). Sin estado entre fotogramas:
  *  todo sale de la pose, de su tiempo (bt) y del reloj, así que cualquier fotograma se puede renderizar suelto.
@@ -37,17 +40,17 @@ export function smearAmount(prev: Rig6, now: Rig6, side: number, dt: number): nu
 }
 
 export function cartoonPass(root: THREE.Object3D, p: P, t: number, rig: (q: P, t: number) => Rig6, airY = 0) {
-  const c: Cache = root.userData.cartoon ??= ((): Cache => {
+  const c: Cache = memo(root, "cartoon", (): Cache => {
     const hands: THREE.Mesh[] = [], arms: THREE.Object3D[] = [], jig: THREE.Object3D[] = [];
     root.traverse((o) => { if (o.userData.handRig) hands.push(o as THREE.Mesh); if (o.userData.armSide) arms.push(o); if (o.userData.jig) jig.push(o); });
     return { hands, arms, jig };
-  })();
+  });
   // manos: la más alta es la del gesto
   if (c.hands.length) {
     root.updateMatrixWorld(true);
     const ys = c.hands.map((h) => h.getWorldPosition(new THREE.Vector3()).y), top = Math.max(...ys);
     c.hands.forEach((h, i) => {
-      const r = h.userData.handRig as HandRig, raised = ys[i] >= top - 1e-3 && c.hands.length > 1 ? true : c.hands.length === 1;
+      const r = HAND_RIG.get(h) as HandRig, raised = ys[i] >= top - 1e-3 && c.hands.length > 1 ? true : c.hands.length === 1;
       const s = handShapeFor(p.pose, p.prop, raised);
       const f = s === "open" ? [1, 1, 1] : [0.96, 0.8, 1.08];
       h.scale.set(r.sx * f[0], r.sy * f[1], r.sz * f[2]);
@@ -69,7 +72,7 @@ export function cartoonPass(root: THREE.Object3D, p: P, t: number, rig: (q: P, t
   if (c.jig.length) {
     const s = jiggle(p, t, airY);
     c.jig.forEach((o) => {
-      const base = (o.userData.jigBase ??= { rx: o.rotation.x, sx: o.scale.x, sy: o.scale.y, sz: o.scale.z }) as { rx: number; sx: number; sy: number; sz: number };
+      const base = memo(o, "jig", () => ({ rx: o.rotation.x, sx: o.scale.x, sy: o.scale.y, sz: o.scale.z }));
       if (o.userData.jig === "hat") o.rotation.x = base.rx - 0.16 * s;
       else { o.scale.set(base.sx * (1 - 0.03 * s), base.sy * (1 + 0.06 * s), base.sz * (1 - 0.03 * s)); }
     });
@@ -101,4 +104,165 @@ export function buildMotes(scene: THREE.Scene) {
       geo.attributes.position.needsUpdate = true;
     },
   };
+}
+
+// ======================= Segunda tanda (Luis, 19-12-2026 19:14: «mete todo») =======================
+const toon = (c: number, emissive = 0) => new THREE.MeshToonMaterial({ color: c, emissive: emissive ? c : 0x000000, emissiveIntensity: emissive });
+const ball = (r: number, m: THREE.Material) => new THREE.Mesh(new THREE.SphereGeometry(r, 14, 10), m);
+const rnd = (i: number, k: number) => { const v = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return v - Math.floor(v); };
+
+/** Reacciones extremas de dibujos sobre la cabeza: ojos que se salen, mandíbula al suelo, vapor por las orejas, ojos de corazón o de
+ *  dinero; y `flat` (aplastado como una tortita, vuelve con «boing»). Campo `take` del gráfico mascota. */
+export const TAKES = ["eyes_pop", "jaw_drop", "steam", "heart_eyes", "money_eyes", "flat"] as const;
+function iconTex(kind: "heart" | "money") {
+  const cv = document.createElement("canvas"); cv.width = cv.height = 128; const c = cv.getContext("2d")!;
+  if (kind === "heart") { c.fillStyle = "#ff2a5a"; c.beginPath(); c.moveTo(64, 112); c.bezierCurveTo(-20, 50, 30, -10, 64, 34); c.bezierCurveTo(98, -10, 148, 50, 64, 112); c.fill(); c.lineWidth = 8; c.strokeStyle = "#1d1d22"; c.stroke(); }
+  else { c.fillStyle = "#3ad06a"; c.beginPath(); c.arc(64, 64, 56, 0, Math.PI * 2); c.fill(); c.lineWidth = 8; c.strokeStyle = "#1d1d22"; c.stroke(); c.fillStyle = "#fff"; c.font = "900 92px Arial"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("$", 64, 70); }
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+type TakeRig = { g: THREE.Group; pop: THREE.Group[]; jaw: THREE.Group; steam: THREE.Mesh[]; icons: THREE.Mesh[][]; R: number; c: THREE.Vector3 };
+function takeRig(head: THREE.Object3D): TakeRig {
+  head.updateWorldMatrix(true, true);   // con los padres al día: si no, el centro sale desplazado
+  const box = new THREE.Box3().setFromObject(head), wc = box.getCenter(new THREE.Vector3()), ws = head.getWorldScale(new THREE.Vector3()).x;
+  const c = head.worldToLocal(wc.clone()), R = (box.max.y - box.min.y) / 2 / ws;
+  const g = new THREE.Group(); head.add(g); g.visible = false;
+  const white = toon(0xffffff), black = toon(0x1d1d22), dark = toon(0x431020), pink = toon(0xf36c77), steamM = toon(0xf4f4f8);
+  const pop = [-1, 1].map((sd) => { const e = new THREE.Group(); e.position.set(c.x + sd * 0.33 * R, c.y + 0.12 * R, c.z + 0.8 * R); const w = ball(0.17 * R, white); e.add(w);
+    const pu = ball(0.08 * R, black); pu.position.z = 0.13 * R; e.add(pu); g.add(e); return e; });
+  const jaw = new THREE.Group(); jaw.position.set(c.x, c.y - 0.55 * R, c.z + 1.05 * R); g.add(jaw);
+  const mouth = ball(0.42 * R, dark); mouth.scale.set(1, 1.7, 0.45); jaw.add(mouth); const tongue = ball(0.3 * R, pink); tongue.position.set(0, -0.45 * R, 0.1 * R); tongue.scale.set(1, 0.6, 0.5); jaw.add(tongue);
+  const steam = [...Array(10)].map((_, i) => { const m = ball(0.26 * R, steamM); g.add(m); m.userData.side = i % 2 ? 1 : -1; return m; });
+  const icons = (["heart", "money"] as const).map((k) => [-1, 1].map((sd) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(0.42 * R, 0.42 * R), new THREE.MeshBasicMaterial({ map: iconTex(k), transparent: true, toneMapped: false }));
+    m.position.set(c.x + sd * 0.33 * R, c.y + 0.12 * R, c.z + 1.02 * R); g.add(m); return m; }));
+  return { g, pop, jaw, steam, icons, R, c };
+}
+/** Escala vertical del aplastado: baja de golpe, se queda plano y vuelve con rebote a los 0,8 s. */
+export function flatScale(bt: number): number {
+  if (bt < 0.06) return 1 - (bt / 0.06) * 0.85;
+  if (bt < 0.8) return 0.15;
+  const u = bt - 0.8; return u > 0.7 ? 1 : 1 - 0.85 * Math.exp(-u * 7) * Math.cos(u * 18);
+}
+export function takePass(root: THREE.Object3D, take: string | undefined, bt: number, t: number) {
+  const head = memo(root, "head", () => { let h: THREE.Object3D | null = null; root.traverse((o) => { if (!h && o.userData.head) h = o; }); return h as THREE.Object3D | null; });
+  const base = memo(root, "flat", () => root.scale.y);
+  root.scale.y = take === "flat" ? base * flatScale(bt) : base;
+  if (take === "flat") { const sq = 1 + (1 - root.scale.y / base) * 0.6; root.scale.x = root.scale.z = base * sq; } else root.scale.x = root.scale.z = base;
+  if (!head) return;
+  if (!take || take === "flat") { const r0 = MEMO.get(root)?.take as TakeRig | undefined; if (r0) r0.g.visible = false; return; }
+  const rig = memo(root, "take", () => takeRig(head));
+  rig.g.visible = !!take && take !== "flat";
+  if (!rig.g.visible) return;
+  const sp = popScale(bt), R = rig.R, c = rig.c;
+  rig.pop.forEach((e, i) => { e.visible = take === "eyes_pop"; e.position.z = c.z + 0.8 * R + 1.6 * R * sp; e.scale.setScalar(0.7 + 0.9 * sp + 0.05 * Math.sin(t * 30 + i)); });
+  rig.jaw.visible = take === "jaw_drop";
+  if (take === "jaw_drop") { const ws = head.getWorldScale(new THREE.Vector3()).x, hy = head.getWorldPosition(new THREE.Vector3()).y; const drop = Math.min(2.2 * R, Math.max(0, (hy - 0.15) / ws - 0.55 * R)) * sp; /* hasta la barriga: se ve entera */ rig.jaw.position.y = c.y - 0.5 * R - drop / 2; rig.jaw.position.z = c.z + 1.05 * R; const H = drop + 0.6 * R; const [mo, tg] = rig.jaw.children; mo.scale.set(1, H / (0.84 * R), 0.45); tg.position.y = -H / 2 + 0.25 * R; }
+  rig.steam.forEach((m, i) => { m.visible = take === "steam"; if (!m.visible) return; const u = ((t * 1.6 + i * 0.25) % 1); m.position.set(c.x + m.userData.side * (1.25 * R + 0.5 * R * u), c.y + 1.8 * R * u, c.z + 0.2 * R); m.scale.setScalar((0.7 + 1.6 * u) * (u > 0.8 ? (1 - u) * 5 : 1)); });
+  rig.icons.forEach((pair, k) => pair.forEach((m, i) => { m.visible = take === (k ? "money_eyes" : "heart_eyes"); m.scale.setScalar(sp * (1 + 0.18 * Math.abs(Math.sin(t * 9 + i)))); }));
+}
+
+/** Nube de humo «¡puf!» con estrellas (transformación, cambio de traje): 0,55 s. */
+export function buildPoof(scene: THREE.Scene) {
+  const g = new THREE.Group(); g.visible = false; g.userData.air = true; scene.add(g);
+  const m = toon(0xffffff), st = toon(0xffd23a, 0.6);
+  const puffs = [...Array(16)].map((_, i) => { const b = ball(0.22, m); g.add(b); b.userData.d = new THREE.Vector3(Math.cos(i * 2.4), 0.3 + 1.1 * rnd(i, 1), Math.sin(i * 2.4) * 0.6); return b; });
+  const stars = [...Array(6)].map((_, i) => { const s = new THREE.Mesh(new THREE.OctahedronGeometry(0.09), st); g.add(s); s.userData.d = new THREE.Vector3(Math.cos(i * 1.05), 1.2 + rnd(i, 3), Math.sin(i * 1.05) * 0.5); return s; });
+  return { update(on: boolean, X: number, Z: number, u: number) {
+    g.visible = on && u >= 0 && u < 0.6; if (!g.visible) return; g.position.set(X, 0, Z + 0.15);
+    const k = Math.min(1, u / 0.18), fade = u < 0.35 ? 1 : Math.max(0, 1 - (u - 0.35) / 0.25);
+    puffs.forEach((b, i) => { const d = b.userData.d as THREE.Vector3; b.position.set(d.x * 0.7 * k, 0.9 + (d.y - 0.6) * k, d.z * 0.5 * k); b.scale.setScalar((0.6 + 1.1 * k) * fade * (0.8 + 0.4 * rnd(i, 2))); });
+    stars.forEach((s) => { const d = s.userData.d as THREE.Vector3; s.position.set(d.x * 1.2 * k, 0.4 + d.y * k, d.z * k); s.rotation.set(u * 9, u * 7, 0); s.scale.setScalar(fade); });
+  } };
+}
+
+/** Velocidad de dibujos al correr: tres copias suyas detrás (cada vez más transparentes), nube de polvo al arrancar y un remolino en las piernas. */
+export function buildSpeed(scene: THREE.Scene, root: THREE.Object3D, n = 3) {
+  const ghosts = [...Array(n)].map((_, i) => {
+    const mat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.32 - i * 0.09, depthWrite: false });
+    let cl: THREE.Object3D; try { cl = root.clone(true); } catch { return null; }
+    const pairs: [THREE.Object3D, THREE.Object3D][] = [];
+    const a: THREE.Object3D[] = [], b: THREE.Object3D[] = []; root.traverse((o) => a.push(o)); cl.traverse((o) => b.push(o));
+    a.forEach((o, j) => { pairs.push([o, b[j]]); const mm = (b[j] as THREE.Mesh).material as THREE.Material | undefined;
+      if (mm) { if (mm.side === THREE.BackSide || (b[j] as unknown as THREE.Points).isPoints) b[j].visible = false; else (b[j] as THREE.Mesh).material = mat; } });
+    cl.visible = false; cl.userData.air = true; scene.add(cl); return { cl, pairs, mat };
+  }).filter((x): x is NonNullable<typeof x> => !!x);
+  const dustM = toon(0xd8c8a8), dust = new THREE.Group(); dust.visible = false; dust.userData.air = true; scene.add(dust);
+  const puffs = [...Array(9)].map((_, i) => { const b = ball(0.14, dustM); dust.add(b); return b; });
+  const swirlM = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.55, depthWrite: false, side: THREE.DoubleSide });
+  const swirl = new THREE.Group(); swirl.visible = false; swirl.userData.air = true; scene.add(swirl);
+  [0, 1, 2].forEach((i) => { const m = new THREE.Mesh(new THREE.TorusGeometry(0.34, 0.025, 6, 24, 2.2), swirlM); m.rotation.z = i * 2.1; swirl.add(m); });
+  return { update(on: boolean, X: number, Z: number, heading: number, bt: number, t: number) {
+    const dir = new THREE.Vector3(Math.sin(heading), 0, Math.cos(heading));
+    ghosts.forEach((gh, i) => { gh.cl.visible = on; if (!on) return;
+      gh.pairs.forEach(([o, c]) => { c.position.copy(o.position); c.quaternion.copy(o.quaternion); c.scale.copy(o.scale); if (c !== gh.cl && (c as THREE.Mesh).material === gh.mat) c.visible = o.visible; });
+      gh.cl.position.set(X - dir.x * 0.34 * (i + 1), root.position.y, Z - dir.z * 0.34 * (i + 1)); });
+    swirl.visible = on; if (on) { swirl.position.set(X, 0.38, Z); swirl.rotation.set(0, heading + Math.PI / 2, 0); swirl.children.forEach((m, i) => { m.rotation.z = -t * 22 + i * 2.1; }); }
+    dust.visible = on && bt < 0.7; if (!dust.visible) return;
+    dust.position.set(X - dir.x * 0.3, 0, Z - dir.z * 0.3); const k = bt / 0.7;
+    puffs.forEach((b, i) => { b.position.set((rnd(i, 4) - 0.5) * 0.9 * k - dir.x * k * 0.6, 0.1 + 0.35 * k * rnd(i, 5), (rnd(i, 6) - 0.5) * 0.6 * k - dir.z * k * 0.6); b.scale.setScalar((0.6 + 1.4 * k) * (1 - k)); });
+  } };
+}
+
+/** Cosas que se rompen (campo del beat `smash`): sobre una mesita al lado del protagonista; a los 0,25 s salta en pedazos que caen y rebotan
+ *  (cálculo cerrado por tiempo: el mismo fotograma sale siempre igual). */
+export const SMASHES = ["vase", "tv", "cake", "plate"] as const;
+export const SMASH_AT = 0.25;
+export function buildSmash(scene: THREE.Scene, kind: string) {
+  const g = new THREE.Group(); g.visible = false; g.userData.air = true; scene.add(g);
+  const tableM = toon(0x8a5a32); const top = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.05, 0.5), tableM); top.position.y = 0.72; g.add(top);
+  [[-0.25, -0.2], [0.25, -0.2], [-0.25, 0.2], [0.25, 0.2]].forEach(([x, z]) => { const l = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.7, 0.05), tableM); l.position.set(x, 0.35, z); g.add(l); });
+  const pal: Record<string, number[]> = { vase: [0x2a6ad6, 0xffffff, 0x2a6ad6], tv: [0x1d1d22, 0x3a3a44, 0x6ab0ff], cake: [0xffffff, 0xff8ab4, 0xfff2d8], plate: [0xffffff, 0xe8e8f0, 0x3a8ad6] };
+  const cols = pal[kind] ?? pal.vase;
+  const dims = kind === "tv" ? [4, 3, 2, 0.16, 0.12, 0.08] : kind === "plate" ? [4, 1, 4, 0.08, 0.02, 0.08] : kind === "cake" ? [3, 3, 3, 0.11, 0.08, 0.11] : [3, 4, 3, 0.08, 0.09, 0.08];
+  const [nx, ny, nz, sx, sy, sz] = dims; const pieces: { m: THREE.Mesh; p: THREE.Vector3; v: THREE.Vector3; w: THREE.Vector3 }[] = []; let i = 0;
+  for (let a = 0; a < nx; a++) for (let b = 0; b < ny; b++) for (let c = 0; c < nz; c++) {
+    if (kind !== "tv" && kind !== "plate") { const dx = a - (nx - 1) / 2, dz = c - (nz - 1) / 2; if (Math.hypot(dx, dz) > nx / 2) continue; }
+    const m = new THREE.Mesh(new THREE.BoxGeometry(sx * 0.96, sy * 0.96, sz * 0.96), toon(cols[(a + b * 2 + c) % cols.length])); g.add(m);
+    const p = new THREE.Vector3((a - (nx - 1) / 2) * sx, 0.745 + sy / 2 + b * sy, (c - (nz - 1) / 2) * sz);
+    const v = new THREE.Vector3((rnd(i, 1) - 0.5) * 3 + (p.x) * 6, 1.5 + 2.5 * rnd(i, 2), (rnd(i, 3) - 0.2) * 2.4 + p.z * 4);
+    pieces.push({ m, p, v, w: new THREE.Vector3(rnd(i, 4) * 14, rnd(i, 5) * 12, 0) }); i++;
+  }
+  if (kind === "tv") { const scr = new THREE.Mesh(new THREE.PlaneGeometry(nx * sx * 0.8, ny * sy * 0.75), toon(0x6ab0ff, 0.8)); scr.position.set(0, 0.745 + ny * sy / 2, nz * sz / 2 + 0.002); g.add(scr); pieces.push({ m: scr, p: scr.position.clone(), v: new THREE.Vector3(0.5, 2.2, 2.4), w: new THREE.Vector3(6, 3, 2) }); }
+  return { update(on: boolean, X: number, Z: number, bt: number) {
+    g.visible = on; if (!on) return; g.position.set(X, 0, Z);
+    const u = bt - SMASH_AT;
+    pieces.forEach((q) => {
+      if (u <= 0) { q.m.position.copy(q.p); q.m.rotation.set(0, 0, 0); return; }
+      const G = 9.8, tUp = (q.v.y + Math.sqrt(q.v.y * q.v.y + 2 * G * q.p.y)) / G, tf = Math.min(u, tUp);   // vuelo hasta el suelo
+      const x = q.p.x + q.v.x * tf, z = q.p.z + q.v.z * tf; let y = q.p.y + q.v.y * tf - 0.5 * G * tf * tf;
+      let sx2 = x, sz2 = z;
+      if (u > tUp) { const r = u - tUp, vb = 0.35 * G * tUp * 0.3; y = Math.max(0, vb * r - 0.5 * G * r * r); const slide = Math.min(r, 0.4); sx2 += q.v.x * 0.4 * slide; sz2 += q.v.z * 0.4 * slide; }
+      q.m.position.set(sx2, Math.max(sy / 2, y), sz2); const sp = Math.min(u, tUp + 0.3); q.m.rotation.set(q.w.x * sp, q.w.y * sp, q.w.z * sp);
+    });
+  } };
+}
+
+/** Vehículos con el protagonista dentro (campo `ride` de la mascota): carrito del súper (de pie dentro), patinete, coche de choque y
+ *  carrito de golf. Se mueven con él (walk/run/path) y las ruedas giran con la distancia. `lift` = cuánto sube el personaje. */
+export const RIDES = ["cart", "scooter", "bumper", "golf"] as const;
+export function buildRide(scene: THREE.Scene, kind: string) {
+  const g = new THREE.Group(); g.visible = false; g.userData.air = true; scene.add(g);
+  const metal = toon(0xc8ccd4), dark = toon(0x1d1d22), red = toon(0xd6262e), white = toon(0xffffff), green = toon(0x2a8a4a);
+  const box = (w: number, h: number, d: number, m: THREE.Material, x: number, y: number, z: number) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); b.position.set(x, y, z); b.castShadow = true; g.add(b); return b; };
+  const wheels: THREE.Mesh[] = []; const wheel = (r: number, x: number, z: number) => { const w = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 0.06, 16), dark); w.rotation.z = Math.PI / 2; w.position.set(x, r, z); g.add(w); wheels.push(w); };
+  let lift = 0;
+  if (kind === "cart") {   // carrito del súper: cesta de rejilla (marcos), él de pie dentro
+    lift = 0.42; const y0 = 0.42;
+    [[0, y0, 0, 0.62, 0.03, 0.9], [-0.3, y0 + 0.28, 0, 0.03, 0.56, 0.9], [0.3, y0 + 0.28, 0, 0.03, 0.56, 0.9], [0, y0 + 0.28, 0.44, 0.62, 0.56, 0.03], [0, y0 + 0.28, -0.44, 0.62, 0.56, 0.03]]
+      .forEach(([x, y, z, w, h, d]) => { const p = box(w, h, d, new THREE.MeshToonMaterial({ color: 0xc8ccd4, transparent: true, opacity: 0.55 }), x, y, z); void p; });
+    [-0.12, 0.12].forEach((x) => box(0.012, 0.56, 0.9, metal, x, y0 + 0.28, 0)); box(0.66, 0.04, 0.04, red, 0, y0 + 0.65, -0.5); box(0.03, 0.4, 0.03, metal, -0.28, 0.2, 0.4); box(0.03, 0.4, 0.03, metal, 0.28, 0.2, 0.4);
+    box(0.03, 0.4, 0.03, metal, -0.28, 0.2, -0.4); box(0.03, 0.4, 0.03, metal, 0.28, 0.2, -0.4); [[-0.28, 0.4], [0.28, 0.4], [-0.28, -0.4], [0.28, -0.4]].forEach(([x, z]) => wheel(0.06, x, z));
+  } else if (kind === "scooter") {
+    lift = 0.12; box(0.2, 0.05, 0.8, red, 0, 0.1, 0); box(0.04, 0.95, 0.04, metal, 0, 0.55, 0.38); box(0.5, 0.04, 0.04, dark, 0, 1.02, 0.38); wheel(0.08, 0, 0.42); wheel(0.08, 0, -0.38);
+  } else if (kind === "bumper") {   // coche de choque: carrocería redonda con goma, le tapa las piernas
+    lift = 0.05; const body = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.66, 0.5, 24), red); body.position.y = 0.38; g.add(body);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.68, 0.08, 10, 32), dark); ring.rotation.x = Math.PI / 2; ring.position.y = 0.2; g.add(ring);
+    const pole = box(0.03, 1.6, 0.03, metal, 0, 1.1, -0.5); void pole; box(0.3, 0.04, 0.04, dark, 0, 0.75, 0.42); const spark = new THREE.Mesh(new THREE.OctahedronGeometry(0.06), toon(0xffd23a, 0.9)); spark.position.set(0, 1.92, -0.5); g.add(spark);
+  } else {   // golf: carrito con techo blanco
+    lift = 0.22; box(0.95, 0.35, 1.3, white, 0, 0.38, 0); box(0.9, 0.05, 1.3, white, 0, 1.95, 0); [[-0.42, 0.6], [0.42, 0.6], [-0.42, -0.6], [0.42, -0.6]].forEach(([x, z]) => { box(0.04, 1.4, 0.04, metal, x, 1.25, z); wheel(0.16, x, z); });
+    box(0.9, 0.08, 0.5, green, 0, 0.6, -0.3); box(0.35, 0.04, 0.04, dark, 0, 0.95, 0.5);
+  }
+  return { lift, update(on: boolean, X: number, Z: number, heading: number, dist: number) {
+    g.visible = on; if (!on) return; g.position.set(X, 0, Z); g.rotation.y = heading;
+    wheels.forEach((w) => { w.rotation.x = dist / 0.12; });
+  } };
 }
