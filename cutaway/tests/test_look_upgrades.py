@@ -130,3 +130,34 @@ def test_fifth_batch():
         assert e(_ep({fl: True})) == [] and e(_ep({fl: "yes"}))
     assert e(_ep({"tbc": True, "freeze": "YEP. THAT'S ME."}))
     assert e(_ep({"grade": "oldfilm"})) == [] and e(_ep({"grade": "sepia"})) == []
+
+
+def test_sixth_batch_overlays():
+    info = (SRC / "InfoScene.tsx").read_text()
+    for k in ("Newspaper", "Achievement", "Receipt", "TravelMap"):
+        assert f"const {k}: React.FC" in info, k
+    e = lambda ep: (lambda errs: (V._look_rules(ep, errs), errs)[1])([])
+    assert e(_ep({"news": "EARL BANNED FROM COSTCO"})) == [] and e(_ep({"news": "x" * 60}))
+    assert e(_ep({"achievement": "ATE THE SAMPLE"})) == []
+    assert e(_ep({"receipt": [["PRETZEL", "$9"], ["TOTAL", "$84"]]})) == [] and e(_ep({"receipt": [["A"]]}))
+    assert e(_ep({"travel": ["VEGAS", "OHIO"]})) == [] and e(_ep({"travel": ["VEGAS"]}))
+    assert e(_ep({}, {"take": "tiny"})) == []
+
+
+def test_auto_gags():
+    from cutaway.engine import gags
+    def sc(text, **beat):
+        ws = [{"w": w, "s": i * 10, "e": i * 10 + 8} for i, w in enumerate(text.split())]
+        return {"start": 0, "words": ws, "visual": {"kind": "info", "bg": "toon_office", "beats": [{"at": 0.0, "graphic": {"type": "mascot", "who": "earl", "pose": "stand"}, **beat}]}}
+    ep = {"format": "humor"}
+    s1, s2, s3, s4 = sc("Your microwave explodes"), sc("You fall in love with a cashier"), sc("You dream of tacos"), sc("Nothing happens here")
+    assert gags.apply(ep, [s1, s2, s3, s4]) == 3
+    b = lambda s: s["visual"]["beats"][0]
+    assert b(s1)["fx"] == "boom" and b(s2)["graphic"]["take"] == "heart_eyes" and b(s3)["dream"] is True and "fx" not in b(s4)
+    s5 = sc("Your microwave explodes", fx="fireworks")   # lo escrito manda
+    assert gags.apply(ep, [s5]) == 0 and b(s5)["fx"] == "fireworks"
+    s6 = sc("Your microwave explodes", stage="party")
+    assert gags.apply(ep, [s6]) == 0
+    assert gags.apply({"format": "humor", "auto_gags": False}, [sc("it explodes")]) == 0
+    many = [sc("it explodes") for _ in range(6)]
+    assert gags.apply(ep, many) == gags.MAX_PER_VIDEO

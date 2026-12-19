@@ -113,7 +113,7 @@ const rnd = (i: number, k: number) => { const v = Math.sin(i * 127.1 + k * 311.7
 
 /** Reacciones extremas de dibujos sobre la cabeza: ojos que se salen, mandíbula al suelo, vapor por las orejas, ojos de corazón o de
  *  dinero; y `flat` (aplastado como una tortita, vuelve con «boing»). Campo `take` del gráfico mascota. */
-export const TAKES = ["eyes_pop", "jaw_drop", "steam", "heart_eyes", "money_eyes", "flat", "soul", "bighead", "frozen", "burnt", "float", "angel", "devil"] as const;
+export const TAKES = ["eyes_pop", "jaw_drop", "steam", "heart_eyes", "money_eyes", "flat", "soul", "bighead", "frozen", "burnt", "float", "angel", "devil", "tiny"] as const;
 function iconTex(kind: "heart" | "money") {
   const cv = document.createElement("canvas"); cv.width = cv.height = 128; const c = cv.getContext("2d")!;
   if (kind === "heart") { c.fillStyle = "#ff2a5a"; c.beginPath(); c.moveTo(64, 112); c.bezierCurveTo(-20, 50, 30, -10, 64, 34); c.bezierCurveTo(98, -10, 148, 50, 64, 112); c.fill(); c.lineWidth = 8; c.strokeStyle = "#1d1d22"; c.stroke(); }
@@ -147,9 +147,10 @@ export function takePass(root: THREE.Object3D, take: string | undefined, bt: num
   const base = memo(root, "flat", () => root.scale.y);
   root.scale.y = take === "flat" ? base * flatScale(bt) : base;
   if (take === "flat") { const sq = 1 + (1 - root.scale.y / base) * 0.6; root.scale.x = root.scale.z = base * sq; } else root.scale.x = root.scale.z = base;
+  if (take === "tiny") root.scale.setScalar(base * (1 - 0.6 * popScale(bt)));   // se encoge (sale con rebote)
   if (!head) return;
   const hs = memo(head, "hs", () => head.scale.x); head.scale.setScalar(take === "bighead" ? hs * bigHeadScale(bt) : hs);   // cabezón
-  if (!take || ["flat", "soul", "bighead", "frozen", "burnt", "float", "angel", "devil"].includes(take)) { const r0 = MEMO.get(root)?.take as TakeRig | undefined; if (r0) r0.g.visible = false; return; }
+  if (!take || ["flat", "soul", "bighead", "frozen", "burnt", "float", "angel", "devil", "tiny"].includes(take)) { const r0 = MEMO.get(root)?.take as TakeRig | undefined; if (r0) r0.g.visible = false; return; }
   const rig = memo(root, "take", () => takeRig(head));
   rig.g.visible = !!take && take !== "flat";
   if (!rig.g.visible) return;

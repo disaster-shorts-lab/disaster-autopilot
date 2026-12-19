@@ -277,6 +277,14 @@ Cambios grandes de aspecto (rediseñar personajes, estilo nuevo, personajes nuev
   `"crack_screen": true` (se raja el cristal de la cámara), `"tbc": true` (se congela en sepia con la flecha «TO BE CONTINUED»; no con
   freeze/slowmo), `"dream": true` (borde de nubes de sueño) y `"grade": "oldfilm"` (película antigua en blanco y negro con grano y rayas;
   también `sepia` y `dream`).
+- **Sexta tanda** (Luis, 19-12-2026 20:12: «sigue con mejoras»). **Gags automáticos** (`cutaway/engine/gags.py`, en `timeline.build`): si la
+  frase de un beat 3D cuenta algo con efecto de dibujos y el guion no lo puso, el motor lo pone solo (explota → `fx: boom`, electrocutado →
+  `zap`, clones → `clones`, se duerme → `zzz`, canta → `notes`, se enamora → `heart_eyes`, jackpot/millonario → `money_eyes`, se muere/se
+  desmaya → `soul`, se congela → `frozen`, globos → `float`, cielo → `angel`, infierno → `devil`, mind blown → `bighead`, aplastado → `flat`,
+  furioso → `steam`, sin palabras → `jaw_drop`, sueña → `dream`, flashback/años 40–60 → `oldfilm`). Máx. 1 por beat y 3 por vídeo, nunca con
+  insert/stage ni si el campo ya está; `"auto_gags": false` lo apaga; queda en `visual.auto_gags`. Nuevos en el beat: `"news": "TITULAR"`
+  (periódico que entra girando, ≤ 40), `"achievement": "TEXTO"` (logro desbloqueado, ≤ 30), `"receipt": [["PRETZEL", "$9"], ["TOTAL", "$84"]]`
+  (ticket que sale línea a línea, 1–5) y `"travel": ["VEGAS", "OHIO"]` (mapa de aventuras con línea roja y avión, 2–4 paradas); `take: "tiny"` (se encoge).
 - **Objetos de mano** (18-12-2026): además de los de cada personaje, Earl, Rocco y Gary pueden llevar `prop`: burger, hotdog, coffee, taco, bag, megaphone, trophy, cash, popcorn, foam_finger (`COMMON_PROPS`, tamaño de dibujo animado). Van en la mano del brazo levantado (megáfono, trofeo y mano de espuma lucen con `point`/`cheer`).
 - **Equipación de parodia** (18-12-2026): en el gráfico mascota de Earl/Rocco, `"outfit": {"kind": "jersey", "c1": "#552583", "c2": "#fdb927", "num": "23", "scarf": true}` (colores del equipo y número; nunca escudo ni nombre oficial). Para fans de la NBA, NFL, NASCAR…
 - Escenarios 3D de dibujos (`toon_*`, `Toon3D.tsx`) y Earl 3D de dibujos (`buildEarl3D`) al 33 % del alto; acabado «clay»; objetos hechos de

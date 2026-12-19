@@ -15,6 +15,57 @@ import { LEN2 } from "./Vehicles2";
 import { COMEDY_GRAPHICS, ComedyLayer, GroundCtx, EARL_SIZE } from "./Comedy";
 // tamaño del personaje del plano (o el elegido para Earl): la cámara 3D se ajusta a él
 // Earl en 3D (prototipo 11-12-2026): el gráfico mascota con look "3d" lo dibuja el escenario 3D, no el SVG
+/** Periódico que entra girando y se para de golpe con el titular (`"news": "EARL BANNED FROM COSTCO"`), como en las pelis antiguas. */
+const Newspaper: React.FC<{ text: string; bt: number }> = ({ text, bt }) => {
+  const k = EASE.out(clamp(bt / 0.55)), rot = (1 - k) * 720 - 4, sc = 0.08 + 0.92 * k;
+  const words = text.toUpperCase().slice(0, 40).split(" "); const lines: string[] = []; let l = "";
+  for (const w of words) { if ((l + " " + w).trim().length > 14) { lines.push(l.trim()); l = w; } else l += " " + w; } lines.push(l.trim());
+  return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g transform={`translate(${SW / 2},900) rotate(${rot}) scale(${sc})`}>
+    <rect x={-400} y={-300} width={800} height={600} fill="#f4efe2" stroke="#2a2a2a" strokeWidth={6} />
+    <text y={-225} textAnchor="middle" fontFamily="Georgia, serif" fontWeight={900} fontSize={64} fill="#1d1d22">THE DAILY GAZETTE</text>
+    <line x1={-370} x2={370} y1={-195} y2={-195} stroke="#1d1d22" strokeWidth={5} />
+    {lines.slice(0, 3).map((ln, i) => <text key={i} y={-110 + i * 92} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={82} fill="#111">{ln}</text>)}
+    {[0, 1, 2, 3, 4].map((i) => <rect key={i} x={-370} y={170 + i * 22} width={i % 2 ? 720 : 610} height={10} fill="#9a958a" />)}
+  </g></svg>;
+};
+/** Logro desbloqueado (`"achievement": "ATE THE MYSTERY SAMPLE"`): aviso que sube por abajo con trofeo y su sonido. */
+const Achievement: React.FC<{ text: string; bt: number }> = ({ text, bt }) => {
+  const k = EASE.out(clamp((bt - 0.1) / 0.25)) * (1 - EASE.inOut(clamp((bt - 2.4) / 0.3)));
+  return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g transform={`translate(${SW / 2},${1580 - 200 * k})`} opacity={k}>
+    <rect x={-440} y={-75} width={880} height={150} rx={75} fill="#1d1d22" opacity={0.92} stroke="#3ad06a" strokeWidth={5} />
+    <circle cx={-365} cy={0} r={54} fill="#3ad06a" /><text x={-365} y={22} textAnchor="middle" fontSize={62}>🏆</text>
+    <text x={-290} y={-14} fontFamily="Montserrat" fontWeight={700} fontSize={30} fill="#9ae8b0">ACHIEVEMENT UNLOCKED</text>
+    <text x={-290} y={34} fontFamily="Montserrat" fontWeight={900} fontSize={38} fill="#fff">{text.toUpperCase().slice(0, 30)}</text>
+  </g></svg>;
+};
+/** Ticket de compra que sale de la impresora línea a línea (`"receipt": [["PRETZEL", "$9"], ["TOTAL", "$84"]]`). */
+const Receipt: React.FC<{ items: [string, string][]; bt: number }> = ({ items, bt }) => {
+  const its = items.slice(0, 5), shown = Math.min(its.length, Math.floor(bt / 0.3) + 1), h = 140 + shown * 70;
+  return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g transform={`translate(${SW - 330},640) rotate(3)`}>
+    <rect x={-220} y={0} width={440} height={h} fill="#fbfbf6" stroke="#cfcfc4" strokeWidth={3} />
+    <path d={`M -220 ${h} ${[...Array(11)].map((_, i) => `L ${-220 + (i + 0.5) * 40} ${h + 16} L ${-220 + (i + 1) * 40} ${h}`).join(" ")}`} fill="#fbfbf6" stroke="#cfcfc4" strokeWidth={3} />
+    <text y={62} textAnchor="middle" fontFamily="monospace" fontWeight={900} fontSize={38} fill="#1d1d22">*** RECEIPT ***</text>
+    {its.slice(0, shown).map(([a, b], i) => { const tot = /total/i.test(a); return <g key={i}>
+      <text x={-190} y={138 + i * 70} fontFamily="monospace" fontWeight={tot ? 900 : 700} fontSize={tot ? 40 : 34} fill={tot ? "#d6262e" : "#1d1d22"}>{String(a).toUpperCase().slice(0, 12)}</text>
+      <text x={190} y={138 + i * 70} textAnchor="end" fontFamily="monospace" fontWeight={900} fontSize={tot ? 40 : 34} fill={tot ? "#d6262e" : "#1d1d22"}>{String(b).slice(0, 9)}</text></g>; })}
+  </g></svg>;
+};
+/** Mapa de viaje (`"travel": ["VEGAS", "OHIO"]`): papel de mapa inventado, línea roja de puntos que avanza y un avioncito, como en las pelis de aventuras. */
+const TravelMap: React.FC<{ stops: string[]; bt: number }> = ({ stops, bt }) => {
+  const st = stops.slice(0, 4), pts = st.map((_, i) => [180 + (i * 720) / Math.max(1, st.length - 1), 1050 + (i % 2 ? -170 : 120) - i * 30]);
+  const k = clamp((bt - 0.2) / 1.2), seg = k * (st.length - 1), j = Math.min(st.length - 2, Math.floor(seg)), u = seg - j;
+  const plane = st.length > 1 ? [pts[j][0] + (pts[j + 1][0] - pts[j][0]) * u, pts[j][1] + (pts[j + 1][1] - pts[j][1]) * u] : pts[0];
+  const len = (a: number[], b: number[]) => Math.hypot(b[0] - a[0], b[1] - a[1]);
+  return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g opacity={EASE.out(clamp(bt / 0.2))}>
+    <rect x={60} y={720} width={960} height={620} rx={18} fill="#efe1b8" stroke="#8a6a3a" strokeWidth={8} opacity={0.95} />
+    <path d="M 140 820 Q 300 760 460 830 T 820 800 Q 960 860 940 1000 Q 900 1150 980 1260 L 140 1260 Q 100 1100 160 1000 Z" fill="#cfe0a0" stroke="#8a9a5a" strokeWidth={4} opacity={0.8} />
+    {pts.slice(0, -1).map((p, i) => { const q = pts[i + 1], L = len(p, q), d = clamp(seg - i) * L;
+      return <line key={i} x1={p[0]} y1={p[1]} x2={q[0]} y2={q[1]} stroke="#d6262e" strokeWidth={10} strokeDasharray={`${d} ${L}`} strokeLinecap="round" />; })}
+    {pts.map((p, i) => <g key={`p${i}`}><circle cx={p[0]} cy={p[1]} r={16} fill="#d6262e" stroke="#fff" strokeWidth={5} />
+      <text x={p[0]} y={p[1] - 32} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={40} fill="#3a2a14">{String(st[i]).toUpperCase().slice(0, 12)}</text></g>)}
+    <text x={plane[0]} y={plane[1] + 18} textAnchor="middle" fontSize={56}>✈️</text>
+  </g></svg>;
+};
 /** Pantalla rota (19-12-2026, `"crack_screen": true`): el cristal de la cámara se raja desde un punto, con astillas blancas. */
 const ScreenCrack: React.FC<{ bt: number }> = ({ bt }) => {
   const cx = SW * 0.63, cy = 760, k = Math.min(1, bt / 0.08), r = (i: number, j: number) => { const v = Math.sin(i * 91.7 + j * 47.3) * 43758.5453; return v - Math.floor(v); };
@@ -1096,6 +1147,10 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
     {in3d && (cur.b as { grade?: string }).grade === "oldfilm" ? <OldFilm t={t} /> : null}
     {in3d && (cur.b as { crack_screen?: boolean }).crack_screen && bt >= 0.1 ? <ScreenCrack bt={bt - 0.1} /> : null}
     {tbc && bt >= 0.35 ? <ToBeContinued bt={bt - 0.35} /> : null}
+    {in3d && (cur.b as { news?: string }).news ? <Newspaper text={(cur.b as { news?: string }).news!} bt={bt} /> : null}
+    {in3d && (cur.b as { achievement?: string }).achievement ? <Achievement text={(cur.b as { achievement?: string }).achievement!} bt={bt} /> : null}
+    {in3d && (cur.b as { receipt?: [string, string][] }).receipt ? <Receipt items={(cur.b as { receipt?: [string, string][] }).receipt!} bt={bt} /> : null}
+    {in3d && (cur.b as { travel?: string[] }).travel ? <TravelMap stops={(cur.b as { travel?: string[] }).travel!} bt={bt} /> : null}
     {in3d && hero && (cur.b as { panels?: number }).panels ? [1, 2].slice(0, Math.min(2, ((cur.b as { panels?: number }).panels ?? 1) - 1)).map((j) => {   // viñetas de cómic (19-12-2026)
       const bx = j === 1 ? { x: 36, r: -2.5 } : { x: 556, r: 2.5 }, w = 488, h = 520, kk = EASE.out(clamp((bt - 0.12 * j) / 0.22)), sc = 0.6;
       return <div key={`pnl${j}`} style={{ position: "absolute", left: bx.x, top: 1000, width: w, height: h, overflow: "hidden", border: "10px solid #fff", outline: "6px solid #111",

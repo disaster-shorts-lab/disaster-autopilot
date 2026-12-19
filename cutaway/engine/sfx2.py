@@ -352,6 +352,14 @@ def scene_extras(buf: np.ndarray, v: dict, si: int, start: float, dur: float) ->
                 place(_fade(S.hiss(int(S.SR * 1.4), sd0, dark=False)), at, 0.3)
                 for j in range(4):
                     place(S.crack(sd0 + j) * 0.5, at + 0.1 + j * 0.3, 0.3)
+            if b.get("news"):   # periódico que gira y se para de golpe
+                place(_fade(S.whoosh(sd0 + 50, 0.55)), at, 0.4); place(S.hit(sd0 + 50) * 0.6, at + 0.55, 0.45)
+            if b.get("achievement"):
+                place(chiptune("extra_life", sd0 + 51), at + 0.1, 0.3)
+            for j in range(min(5, len(b.get("receipt") or []))):   # impresora del ticket
+                place(S.click(sd0 + 52 + j), at + 0.3 * j, 0.3)
+            if b.get("travel"):
+                place(_fade(S.whoosh(sd0 + 58, 1.2)), at + 0.2, 0.3)
             if b.get("crack_screen"):   # cristal que se raja
                 place(S.crack(sd0 + 21), at + 0.1, 0.6); place(S.ping(sd0 + 21) * 0.5, at + 0.12, 0.25)
             if b.get("tbc"):

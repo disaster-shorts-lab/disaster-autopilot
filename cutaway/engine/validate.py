@@ -1033,7 +1033,7 @@ def _kit_props() -> set[str]:
 
 LOOK_GRADES = ("base", "party", "boss", "power", "sad", "night", "sunset", "warm", "cool", "none", "sepia", "dream", "oldfilm")   # = Toon3D.GRADES
 GLANCES = ("left", "right", "up", "down", "cam")
-TAKES = ("eyes_pop", "jaw_drop", "steam", "heart_eyes", "money_eyes", "flat", "soul", "bighead", "frozen", "burnt", "float", "angel", "devil")
+TAKES = ("eyes_pop", "jaw_drop", "steam", "heart_eyes", "money_eyes", "flat", "soul", "bighead", "frozen", "burnt", "float", "angel", "devil", "tiny")
 FX = ("fireworks", "boom", "zap", "hearts", "notes", "zzz", "cash", "clones")   # fireworks/boom/zap + Cartoon.STREAMS
 LINES = ("speed", "focus")   # = Cartoon.TAKES
 RIDES = ("cart", "scooter", "bumper", "golf")   # = Cartoon.RIDES
@@ -1069,6 +1069,16 @@ def _look_rules(ep: dict, errs: list[str]) -> None:
                     errs.append(f"{where}: {fl} es true/false, solo 3D")
             if b.get("tbc") and (fz or b.get("slowmo")):
                 errs.append(f"{where}: tbc no va junto a freeze ni slowmo (ya congela la imagen)")
+            if b.get("news") is not None and (not isinstance(b["news"], str) or not 3 <= len(b["news"]) <= 40 or not in3d):
+                errs.append(f"{where}: news es el titular del periódico que entra girando (3–40 letras), solo 3D")
+            if b.get("achievement") is not None and (not isinstance(b["achievement"], str) or not 3 <= len(b["achievement"]) <= 30 or not in3d):
+                errs.append(f"{where}: achievement es el logro desbloqueado (3–30 letras), solo 3D")
+            rc = b.get("receipt")
+            if rc is not None and (not in3d or not isinstance(rc, list) or not 1 <= len(rc) <= 5 or any(not isinstance(x, list) or len(x) != 2 for x in rc)):
+                errs.append(f"{where}: receipt = 1–5 líneas [[\"PRETZEL\", \"$9\"], [\"TOTAL\", \"$84\"]], solo 3D")
+            tv_ = b.get("travel")
+            if tv_ is not None and (not in3d or not isinstance(tv_, list) or not 2 <= len(tv_) <= 4 or any(not isinstance(x, str) or len(x) > 12 for x in tv_)):
+                errs.append(f"{where}: travel = 2–4 paradas de ≤ 12 letras [\"VEGAS\", \"OHIO\"], solo 3D")
             if b.get("lines") is not None and (b["lines"] not in LINES or not in3d):
                 errs.append(f"{where}: lines «{b['lines']}» no existe (hay: speed, focus), solo 3D")
             if b.get("spotlight") is not None and (not isinstance(b["spotlight"], bool) or not in3d):
