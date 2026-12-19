@@ -14,7 +14,16 @@ dosis) y se convierte en **héroe de un videojuego retro inventado** (titular ti
 `jump`, `spin`, `flex`, `hud: game` si el plan lo permite, `glitch` en las transiciones) → espiral sin sentido de 4–5 giros cada uno más
 loco (salta tan alto que aterriza en otro estado, le da un «jefe final» que es su casero, gana una vida extra y se la gasta en Costco…) →
 final que no tiene nada que ver. Usa las poses nuevas (`hang`, `sneak`, `hide`, `scream`, `lie`, `punch` al aire) y `stage` si narra una
-acción del catálogo. Solo para ESE vídeo; luego se vuelve al plan normal.
+acción del catálogo. **Hecho para este vídeo (19-12, 19:00; Luis: «añade todas las animaciones que puedas»), úsalo:** sitios
+`toon_mushroomwoods` (bosque al anochecer con setas gigantes con cara y setas brillantes), `toon_pixelworld` (nivel de videojuego inventado:
+plataformas flotantes, gemas que giran, muelle, árboles de cubos, colinas de bloques, portal EXIT y tostadoras-robot enemigas) y `toon_bosslair`
+(guarida del jefe final con cartel FINAL BOSS y barra de vida); `stage: powerup` (eat → glow → transform: se come la seta, brilla y saca
+músculo con confeti) y `stage: boss_fight` (face_off → hit → win: el CASERO con chaqueta de punto y contrato es el jefe); `prop: mushroom`;
+traje de héroe inventado `"outfit": {"kind": "hero", "c1": "#8a2ad6", "c2": "#ffd23a"}` (capa que ondea, cinta y estrella en el pecho; solo Earl);
+gráfico `{"type": "arcade", "mode": "player1|level_up|extra_life|combo|boss|game_over|hud", "lives": 3, "score": 1200, "add": 800}` (marcador 1UP
+con corazones y puntos + cartel que entra de golpe; `boss` con `name`, `hp`, `drain` = barra de vida por bloques) con su sonido chiptune propio.
+En YouTube usa `arcade mode boss`, NO el gráfico `boss` (es `hud: game`, solo pruebas). Probado en hoja de planos el 19-12.
+Solo para ESE vídeo; luego se vuelve al plan normal.
 
 ## ⭐ Dirección de Luis para HOY, 18-12-2026 (todas las producciones de hoy, Earl y ORYNAX; caduca el 19-12)
 Luis vio «POV: You Got Cooked On Zaza» y dijo: «Me encanta, quiero que los vídeos de hoy sean del mismo rollo de guion». Modelo:

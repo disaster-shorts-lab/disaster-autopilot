@@ -1056,6 +1056,8 @@ def _stage_rules(ep: dict, errs: list[str]) -> None:
             if not bg.startswith("toon_") or b.get("insert"):
                 errs.append(f"{where}: stage solo en escenarios 3D (toon_) y sin insert")
             g = b.get("graphic") or {}
+            if isinstance(g, list):   # varios gráficos en el beat (mascota + marcador): manda el de la mascota
+                g = next((x for x in g if isinstance(x, dict) and x.get("type") == "mascot"), {})
             if g.get("pose") in ("walk", "run") or g.get("path"):
                 errs.append(f"{where}: con stage el protagonista está en la acción (sin walk/run/path en ese beat; que ande en el beat anterior)")
             sp = b.get("stage_partner")
@@ -1149,6 +1151,12 @@ def _outfit_rules(ep: dict, errs: list[str]) -> None:
             for m in g if isinstance(g, list) else [g] if g else []:
                 o = m.get("outfit") if isinstance(m, dict) else None
                 if o is None:
+                    continue
+                if isinstance(o, dict) and o.get("kind") == "hero":   # héroe de videojuego inventado (19-12-2026): capa y cinta
+                    if set(o) - {"kind", "c1", "c2"} or any(not _re.fullmatch(r"#[0-9a-fA-F]{6}", str(o.get(c, "#000000"))) for c in ("c1", "c2")):
+                        errs.append(f"escena {s.get('id')}: outfit hero: solo kind, c1 (capa) y c2 (cinta) en #rrggbb")
+                    elif m.get("who") not in (None, "earl"):
+                        errs.append(f"escena {s.get('id')}: el traje de héroe solo lo lleva el personaje del canal")
                     continue
                 bad = (not isinstance(o, dict) or o.get("kind") != "jersey"
                        or any(not _re.fullmatch(r"#[0-9a-fA-F]{6}", str(o.get(c, "#000000"))) for c in ("c1", "c2"))

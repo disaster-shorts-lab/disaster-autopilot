@@ -2628,7 +2628,7 @@ export const TOON_SETS = Object.keys(SETS);
 // El mismo diseño (gorra USA, mullet, barba, camisa de cuadros sin mangas, vaqueros, botas) hecho con las piezas y el sombreado de los
 // escenarios: así le da la misma luz, el mismo contorno y proyecta sombra de verdad. Mide 1,8 m. Cara en una textura que se redibuja
 // (ojos, cejas y boca que habla con la voz).
-export type Outfit = { kind?: "jersey"; c1?: string; c2?: string; num?: string; scarf?: boolean };
+export type Outfit = { kind?: "jersey" | "hero"; c1?: string; c2?: string; num?: string; scarf?: boolean };
 export type Person3D = { fx: number; pose: string; mood: string; prop?: string; bt: number; size?: number; face?: number; outfit?: Outfit;
   path?: [number, number][]; dur?: number; heading?: number; dist?: number; fixed?: boolean; turn?: number;
   from?: string };   // pose del beat anterior: la nueva se alcanza desde ella con un muelle (19-12-2026, movimiento de dibujos)
@@ -2805,7 +2805,7 @@ function bigPose(pose0: string, bt: number, t: number, body: THREE.Object3D, tor
 // En un corte ya vemos la intención del gesto. Frenada suave sin depender del fotograma anterior.
 /** Objetos de mano comunes (18-12-2026) para Earl, Rocco y Gary: `prop` del gráfico mascota. Comida y cosas de la sátira de EE. UU.,
  *  a escala real (la mano mide ~15 cm) y hechos de piezas, como el resto. Cada personaje conserva además los suyos. */
-export const COMMON_PROPS = ["burger", "hotdog", "coffee", "taco", "bag", "megaphone", "trophy", "cash", "popcorn", "foam_finger", "water", "cup", "ring", "diploma", "mic", "ball", "football", "smartphone"] as const;
+export const COMMON_PROPS = ["burger", "hotdog", "coffee", "taco", "bag", "megaphone", "trophy", "cash", "popcorn", "foam_finger", "water", "cup", "ring", "diploma", "mic", "ball", "football", "smartphone", "mushroom"] as const;
 function commonProps(k: Kit, el: THREE.Object3D, y = -0.36) {
   const g = (z = 0.08) => k.group(0, y, z, el);
   const burger = g(); [[0.085, 0.035, 0xd89a4a, 0.05], [0.09, 0.012, 0x6ac04a, 0.025], [0.09, 0.03, 0x6a3a1a, 0.0], [0.09, 0.008, 0xf2c84a, -0.02], [0.085, 0.03, 0xd89a4a, -0.04]]
@@ -2840,7 +2840,8 @@ function commonProps(k: Kit, el: THREE.Object3D, y = -0.36) {
   const ball = g(0.11); k.ball(0.12, 0xe8761a, 0, 0, 0, ball); [0, Math.PI / 2].forEach((r) => { const l = k.mesh(new THREE.TorusGeometry(0.121, 0.006, 6, 24), 0x1d1d22, 0, 0, 0, 0.002, ball); l.rotation.y = r; });
   const football = g(0.1); const fb = k.ball(0.1, 0x7a3e1a, 0, 0, 0, football); fb.scale.set(0.62, 1, 0.62); k.box(0.012, 0.09, 0.012, 0xffffff, 0, 0, 0.062, 0.002, football);
   const smartphone = g(0.09); k.box(0.075, 0.15, 0.012, 0x1d1d22, 0, 0, 0.0, 0.01, smartphone); k.box(0.064, 0.13, 0.004, 0x5ac8fa, 0, 0, 0.008, 0.002, smartphone);
-  const out = { burger, hotdog, coffee, taco, bag, megaphone, trophy, cash, popcorn, foam_finger, water, cup: solo, ring, diploma, mic, ball, football, smartphone };
+  const mushroom = g(0.1); k.cyl(0.028, 0.035, 0.09, 0xf4ecd8, 0, -0.02, 0, mushroom, 10); const mc = new THREE.Mesh(new THREE.SphereGeometry(0.07, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2), T(0x3ad6c8, 0.6)); mc.position.y = 0.025; mc.scale.y = 0.8; mushroom.add(mc);
+  const out = { burger, hotdog, coffee, taco, bag, megaphone, trophy, cash, popcorn, foam_finger, water, cup: solo, ring, diploma, mic, ball, football, smartphone, mushroom };
   Object.values(out).forEach((o) => { o.visible = false; o.scale.multiplyScalar(1.7); });   // tamaño de dibujo animado (a escala real no se leían en el móvil)
   return out;
 }
@@ -2876,8 +2877,23 @@ function teamKit(k: Kit, torso: THREE.Group, r: number, y: number, sx: number, s
   const scarfA = new THREE.MeshToonMaterial({ color: 0x2e8b3a, gradientMap: grad() });
   const scarf = new THREE.Mesh(new THREE.TorusGeometry(r * 0.78, 0.055, 10, 24), scarfA); scarf.rotation.x = Math.PI / 2; scarf.position.set(0, y + 0.31, 0.02); g.add(scarf);
   const tail = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.3, 0.03), trim); tail.position.set(0.19, y + 0.16, r * sz + 0.02); tail.rotation.z = 0.18;   // al lado: nunca encima del número g.add(tail);
+  // héroe de videojuego INVENTADO (19-12-2026, vídeo de las setas): capa que ondea, cinta en la cintura y emblema de estrella en el pecho.
+  // Nada de peto, gorra con letra ni bigote de fontanero: es un héroe propio de Earl/Rocco.
+  const hero = new THREE.Group(); torso.add(hero); hero.visible = false;
+  const capeM = new THREE.MeshToonMaterial({ color: 0x8a2ad6, gradientMap: grad(), side: THREE.DoubleSide }), sashM = new THREE.MeshToonMaterial({ color: 0xffd23a, gradientMap: grad() });
+  const cape = new THREE.Mesh(new THREE.PlaneGeometry(r * 2.1, 0.78, 4, 8), capeM); cape.position.set(0, y - 0.12, -r * sz - 0.05); cape.castShadow = true; hero.add(cape);
+  const capePos = (cape.geometry as THREE.BufferGeometry).attributes.position as THREE.BufferAttribute, cape0 = Float32Array.from(capePos.array as Float32Array);
+  const sash = new THREE.Mesh(new THREE.TorusGeometry(r * 1.02, 0.035, 8, 28), sashM); sash.rotation.x = Math.PI / 2; sash.scale.set(sx, sz, 1); sash.position.y = y - 0.2; hero.add(sash);
+  const starS = new THREE.Shape(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + (i * Math.PI) / 5, rr = i % 2 ? 0.035 : 0.08; (i ? starS.lineTo : starS.moveTo).call(starS, Math.cos(a) * rr, -Math.sin(a) * rr); }
+  const star = new THREE.Mesh(new THREE.ShapeGeometry(starS), new THREE.MeshBasicMaterial({ color: 0xffd23a })); star.position.set(0, y + 0.12, r * sz * 1.05 + 0.01); hero.add(star);
   let key = "";
-  const set = (o?: Outfit) => {
+  const set = (o?: Outfit, t = 0) => {
+    hero.visible = o?.kind === "hero";
+    if (hero.visible && o) {
+      capeM.color.set(o.c1 ?? "#8a2ad6"); sashM.color.set(o.c2 ?? "#ffd23a");
+      for (let i = 0; i < capePos.count; i++) { const yy = cape0[i * 3 + 1], down = (0.39 - yy) / 0.78; capePos.setZ(i, cape0[i * 3 + 2] - 0.12 * down * down - 0.05 * down * Math.sin(t * 6 + cape0[i * 3] * 4)); }
+      capePos.needsUpdate = true;
+    }
     g.visible = o?.kind === "jersey";
     if (!g.visible || !o) return;
     scarf.visible = tail.visible = o.scarf !== false;
@@ -3010,7 +3026,7 @@ function buildEarl3D(k: Kit) {
     beard.position.y = 0.3 - 0.03 * open;
     const useL = (run || walk) ? false : r[0] > r[2], Pp = useL ? PL : PR, Po = useL ? PR : PL;
     crown.visible = p.prop === "crown"; halo.visible = p.prop === "halo"; Pp.beer.visible = p.prop === "beer"; Pp.flag.visible = p.prop === "flag"; Pp.phone.visible = p.prop === "phone"; Pp.pbank.visible = p.prop === "powerbank"; Pp.banana.visible = p.prop === "banana"; Pp.ruler.visible = p.prop === "ruler"; Po.beer.visible = Po.flag.visible = Po.phone.visible = Po.pbank.visible = Po.banana.visible = Po.ruler.visible = false; for (const n of COMMON_PROPS) { Pp[n].visible = p.prop === n; Po[n].visible = false; }
-    kit(p.outfit);
+    kit(p.outfit, t);
     drawFace(p, open, t);
     if (p.pose !== "run" && p.pose !== "walk") bigPose(p.pose, p.bt, t, body, torso, L, R, X);   // jump / fall / dance
     moodBody(p.mood, t, head, torso);   // lenguaje corporal de la actitud
@@ -3161,7 +3177,7 @@ function buildRocco3D(k: Kit, v: RaccoonVar = {}) {
     nose.position.y = 0.24 + 0.01 * open;
     const useL = (run || walk) ? false : r[0] > r[2], Pp = useL ? PL : PR, Po = useL ? PR : PL;
     (Object.keys(Pp) as (keyof typeof Pp)[]).forEach((n) => { Pp[n].visible = p.prop === n; Po[n].visible = false; });
-    kit(p.outfit);
+    kit(p.outfit, t);
     drawFace(p, open, t);
     if (p.pose !== "run" && p.pose !== "walk") bigPose(p.pose, p.bt, t, body, torso, L, R, X);   // jump / fall / dance
     moodBody(p.mood, t, head, torso);   // lenguaje corporal de la actitud

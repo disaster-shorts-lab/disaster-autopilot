@@ -262,6 +262,21 @@ def render_sound(name: str, dur: float, seed: int) -> np.ndarray:
     return ONESHOTS[name](seed)
 
 
+def chiptune(mode: str, seed: int = 0) -> np.ndarray:
+    """Sonido de marcador retro inventado (19-12-2026): arpegio de onda cuadrada que sube (level_up, extra_life, player1, combo),
+    baja (game_over) o un «tin» de puntos (hud). Notas propias, ninguna melodía de juegos reales."""
+    seqs = {"level_up": [60, 64, 67, 72, 76, 79, 84], "extra_life": [72, 76, 79, 84, 88], "player1": [55, 60, 64, 67, 72],
+            "combo": [67, 71, 74, 79], "boss": [48, 49, 48, 49, 43], "game_over": [67, 63, 60, 55, 51, 48], "hud": [84, 91]}
+    notes = seqs.get(mode, seqs["hud"]); step = 0.11 if mode != "game_over" else 0.19
+    out = np.zeros(int(SR * (step * len(notes) + 0.25)), dtype=np.float32)
+    for i, n in enumerate(notes):
+        f = 440.0 * 2 ** ((n - 69) / 12); L = int(SR * (step * (2.2 if i == len(notes) - 1 else 1.0)))
+        tt = np.arange(L) / SR; w = np.sign(np.sin(2 * math.pi * f * tt)) * 0.5 + 0.25 * np.sign(np.sin(2 * math.pi * f * 2 * tt + seed))
+        env = np.minimum(1.0, tt / 0.004) * np.exp(-tt * (6 if i == len(notes) - 1 else 14))
+        a0 = int(SR * step * i); seg = (w * env * 0.35).astype(np.float32); out[a0:a0 + len(seg)] += seg[: len(out) - a0]
+    return out
+
+
 def _fade(x: np.ndarray, sec=0.25) -> np.ndarray:
     m = min(len(x) // 2, _n(sec))
     if m > 1:
@@ -309,7 +324,9 @@ def scene_extras(buf: np.ndarray, v: dict, si: int, start: float, dur: float) ->
             for j, g in enumerate(gs):
                 t = g.get("type"); sd = si * 101 + k * 7 + j
                 snd = lambda typ, a0, d, gain: place(_fade(render_sound(typ, max(0.3, d), sd)), at + a0, gain)
-                if t == "clock":
+                if t == "arcade":
+                    place(chiptune(str(g.get("mode", "hud")), sd), at + 0.05, 0.32)
+                elif t == "clock":
                     snd("clock_tick", 0.2, float(g.get("seconds", 2.4)), 0.45)
                 elif t == "thermo":
                     snd("hiss", 0.2, float(g.get("seconds", 1.8)), 0.3)
