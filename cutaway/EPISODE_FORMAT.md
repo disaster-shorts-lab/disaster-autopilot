@@ -348,7 +348,7 @@ se ignoran: los pone la cámara 3D (solo cuenta `x` o `move`).
 `"format": "humor"` activa el perfil (y el validador `_humor_rules` lo exige):
 - **Guion de tú al espectador**: la primera frase empieza la situación con «you» («If you're born in Ohio…»); cada frase es un paso o un dato
   con su **remate** (chiste de autocrítica o de EE. UU.); el final remata con un callback y la pregunta de comentarios («So, would you…?»).
-  **55–100 palabras** (20–32 s; la referencia dura 22,6 s con ~65 palabras). Tacos tapados con `^palabra`.
+  **Duración libre** (Luis, 19-12-2026: lo que necesite la historia para entenderse y rematar bien, sin relleno; 25–500 palabras, tope ≈ 170 s de un Short; la referencia dura 22,6 s con ~65 palabras). Tacos tapados con `^palabra`.
 - **Voz**: masculina muy animada (`Puck`), rápida y casi sin pausas (medido en la referencia: 96 % del tiempo hablando, una sola pausa
   de 0,28 s); `run.HUMOR_STYLE`, 3,4 palabras/s y pausas recortadas a 0,12 s.
 - **Transiciones**: cortes secos entre escenas (`transition: cut`) cada 3–4 s, con un titular nuevo arriba en cada paso.

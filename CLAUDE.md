@@ -87,6 +87,10 @@ mejor y peor, rechazos del QA por motivo, fallos de publicación, experimentos).
 - **Final en bucle** (`ending: loop`, `loop: true`, `boost`, 18-12-2026): la última frase queda a medias y la primera la termina (control `_loop_tail_ok`); el motor funde imagen y música del final con el principio (`run.loop_music`) y quita el ba-dum-tss.
 - **Un solo cambio por vídeo** (18-12-2026): `plan` deja todo igual que el vídeo anterior del mismo carril (o la ganadora con datos) y cambia UNA pieza (`changed`; primero lo `boost` sin probar). `report` muestra «UN SOLO CAMBIO»: cada vídeo frente al anterior cuando solo difieren en una pieza.
 - **Aprendido de repos externos** (18-12-2026, `claude/investigacion-github-dic-2026.md` del proyecto): piezas nuevas `mix` (loud: música ~11 dB bajo la voz, `boost`), `places` (few: ≤ 2 escenarios por vídeo con otros ángulos, `boost`), `captions: none` (solo titulares) y formatos `in_this_town` e `invention_ladder`. El motor deja **un solo latigazo por vídeo** (`timeline.whip_budget`: los demás pasan a `track`), parpadeo cada 0,5–2,3 s (`ClayEyes.blinkAt`), paso con el pie apoyado y bote, y el vídeo final lleva etiquetas de color BT.709.
+- **Duración libre** (Luis, 19-12-2026: «si para que un guion se explique bien el vídeo tiene que ser más largo, sin limitaciones»): `length: free`
+  fijado en `focus_exp` y `test_focus_exp` de los dos canales. El guion dura lo que pida la historia (25–500 palabras, `validate.HUMOR_WORDS`;
+  único tope: YouTube Shorts ≤ 3 min), sin relleno. Al medir se apunta la banda real (`experiments.real_length`: short/medium/long/xlong).
+  El render crece con la duración (≈ 10 s de render por segundo de vídeo; ≤ 55 palabras sigue a 30 imágenes/s): nunca se baja calidad por durar más.
 - Medir: `python -m cutaway.engine.experiments report`. Autopsia (`autopsy` en `_performance.json`) de lo que saque < 0,5; lo > 1,5 se repite.
 - **Formato fijado (Luis, 14-12-2026): sátira de la vida en EE. UU.** (`topic: us_satire`, fijado con `humor.focus_exp` en `channel.json`:
   todos los vídeos lo llevan hasta que Luis diga otra cosa; quitarlo de ahí para volver a explorar). Ideas primero de la nave

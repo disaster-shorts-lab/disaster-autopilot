@@ -417,6 +417,7 @@ def hook_upgrades(ep: dict) -> list:
     return ups
 
 
+HUMOR_WORDS = (25, 500)   # duración libre (Luis, 19-12-2026): ≈ 8 s mínimo, ≈ 170 s máximo (Shorts ≤ 3 min)
 SMOOTH_MAX_WORDS = 55   # ≈ 20 s de voz rápida: el 3D a 30 imágenes cuesta ~2× y así el render sigue por debajo de 10 min
 
 
@@ -1183,8 +1184,8 @@ def _humor_rules(ep: dict, errs: list[str]) -> None:
     if not re.search(r"\byou('re|'ve|'d|'ll)?\b|\byour\b", first):
         errs.append("humor: la primera frase le habla al espectador de tú («you…», «if you…»)")
     n = sum(len(s["narration"].split()) for s in ep["scenes"])
-    if not 55 <= n <= 100:
-        errs.append(f"humor: {n} palabras; entre 55 y 100 (20–32 s como el Short de referencia)")
+    if not HUMOR_WORDS[0] <= n <= HUMOR_WORDS[1]:   # 19-12-2026 (Luis): sin límite fijo; lo que pida la historia hasta el tope de un Short
+        errs.append(f"humor: {n} palabras; entre {HUMOR_WORDS[0]} y {HUMOR_WORDS[1]} (tope de YouTube Shorts ≈ 170 s)")
     for i, sc in enumerate(ep["scenes"][1:], 1):
         if sc.get("visual", {}).get("transition", "cut") != "cut":
             errs.append(f"scenes[{i}]: humor con cortes secos entre escenas (transition: cut)")
