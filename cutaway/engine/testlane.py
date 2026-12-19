@@ -36,6 +36,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[2]
+SERIE_DIR: Path | None = None   # ideas/serie del canal (las pruebas lo cambian)
 EP_DIR = ROOT / "episodes"
 STATE = EP_DIR / "_testlane.json"
 MADRID = ZoneInfo("Europe/Madrid")
@@ -203,7 +204,7 @@ def pick_idea(ch: dict | None = None) -> dict | None:
         return None
 
     # Serie que pide Luis (19-12-2026: «haz más vídeos de este estilo»): ideas/serie/*.json del canal van antes que todo
-    serie = ROOT / "ideas" / "serie"
+    serie = SERIE_DIR or ROOT / "ideas" / "serie"
     if serie.is_dir():
         got = premises(serie, "serie", sorted(serie.glob("*.json"), reverse=True))
         if got:
