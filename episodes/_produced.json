@@ -1447,6 +1447,13 @@
       "status": "queued",
       "note": "Producción automática 19:00 (sin render aún)",
       "scheduled_at": "2026-12-19T19:00+0100"
+    },
+    {
+      "id": "2026-12-19-space-wifi-01-en",
+      "lane": "test",
+      "prueba": true,
+      "status": "not_published",
+      "note": "Prueba no publicada: revisión visual: Scene s6: the script says 'ate the front door full speed', but the character simply ran into/smashed into the door without eating it. · (revisado por gemini/gemini-3.5-flash-lite)"
     }
   ],
   "series_pending": []
