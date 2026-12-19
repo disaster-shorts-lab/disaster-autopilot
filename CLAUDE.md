@@ -237,6 +237,12 @@ Cambios grandes de aspecto (rediseñar personajes, estilo nuevo, personajes nuev
   anticipación de 2 fotogramas, arco rápido y rebote del ~10 % que se asienta en 0,35 s (`spring`); en las poses quietas los brazos derivan
   2–4° y el del gesto marca el ritmo de la voz (`alive`); el peso pasa de un pie a otro, la cabeza asiente al hablar y al llegar andando las
   piernas se asientan (`settle`); al andar y correr los hombros giran contra las piernas. Vale para Earl, Rocco, Gary, la familia y el reparto.
+- **Mejores movimientos** (Luis, 19-12-2026 21:43: «quiero mejores en los movimientos»; revisado con fotogramas seguidos): al andar y correr
+  el cuerpo va 3/4 de cara a la cámara (`cheat3q`: antes iba de perfil o casi de espaldas), brazos con más vaivén y codo que se dobla al ir
+  delante (`strideArms(…, s1)`), rodillas más altas, vaivén de cadera, y en la carrera más inclinación y vuelo en cada zancada; baile con
+  tres coreografías que se turnan cada 2 s (`danceArms`: brazos alternos, «disco», manos arriba) con bote de rodillas y paso a los lados;
+  salto en parábola de verdad (0,85, el doble de alto) con brazos atrás al coger impulso y arriba en el aire (`jumpArms`); al bailar o
+  saltar el objeto no cambia de mano; estela de la carrera discreta (2 copias muy transparentes, antes 3 blancas que ensuciaban).
 - **22 movimientos nuevos** (Luis, 19-12-2026: «mira el canal, haz la lista de los que faltan y añádelos»; salen de lo que pedían los guiones
   y en 3D salía «de pie»): `flex`, `scream`, `salute`, `stretch`, `hang`, `hide` (agachado tapándose), `bow`, `kiss`, `sneak` (de puntillas),
   `spin`, `lie` (tumbado: desmayarse, dormir), `shiver`, `punch` (al aire), `hug`, `phone`, `cover` (manos a la cara), `clap`, `give` (pagar,
