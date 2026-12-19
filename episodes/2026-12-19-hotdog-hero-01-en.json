@@ -1,0 +1,441 @@
+{
+  "episode_id": "2026-12-19-hotdog-hero-01-en",
+  "title": "POV: You Ate The Gas Station Hot Dog From 2019",
+  "style": "infographic",
+  "part": 1,
+  "parts": 1,
+  "pillar": "comedy",
+  "music": "stadium",
+  "format": "humor",
+  "upgrades": [
+    "pop_words"
+  ],
+  "captions_style": "karaoke",
+  "loop": true,
+  "experiment": "Perrito de gasolinera → héroe de videojuego inventado; cambio: cast recurring (Tasha, su coletilla)",
+  "exp": {
+    "opening": "absurd_question",
+    "format": "spiral",
+    "ending": "loop",
+    "fact": "none",
+    "length": "free",
+    "pov": "second",
+    "joke": "two_sides",
+    "pace": "fast",
+    "music": "stadium",
+    "topic": "us_satire",
+    "title": "pov",
+    "cast": "recurring",
+    "upgrade": "pop_words",
+    "camera": "normal",
+    "frame": "none",
+    "hud": "none",
+    "captions": "karaoke",
+    "mix": "quiet",
+    "places": "many"
+  },
+  "variety_exception": "Luis 19-12-2026: serie héroe de videojuego inventado; sitios del videojuego reutilizados",
+  "set_reuse": {
+    "pixelworld": "serie del héroe de videojuego inventado",
+    "bosslair": "serie del héroe de videojuego inventado"
+  },
+  "characters": [],
+  "claims": [],
+  "sources": [],
+  "scenes": [
+    {
+      "id": "s1",
+      "narration": "What if you ate that gas station hot dog from 2019?",
+      "framing": true,
+      "pace": "fast",
+      "visual": {
+        "kind": "info",
+        "bg": "toon_gasstation",
+        "transition": "cut",
+        "beats": [
+          {
+            "head": "3 AM",
+            "hi": "HOT DOG SINCE 2019",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "point",
+              "mood": "scared",
+              "x": 0.5
+            },
+            "bg": "toon_gasstation",
+            "hi_tone": "red"
+          },
+          {
+            "head": "YOU EAT",
+            "hi": "THE HOT DOG",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "eat",
+              "mood": "confused",
+              "x": 0.5,
+              "prop": "hotdog"
+            },
+            "bg": "toon_gasstation",
+            "cam": "whip",
+            "on": "ate"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s2",
+      "narration": "It glows. You grow a cape, and every bad decision is plus one hundred points.",
+      "framing": true,
+      "pace": "fast",
+      "visual": {
+        "kind": "info",
+        "bg": "toon_gasstation",
+        "transition": "smash",
+        "beats": [
+          {
+            "head": "IT GLOWS",
+            "hi": "",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "shiver",
+              "mood": "shock",
+              "x": 0.5
+            },
+            "bg": "toon_gasstation",
+            "stage": "powerup:glow",
+            "on": "glows"
+          },
+          {
+            "head": "YOU GROW",
+            "hi": "A CAPE",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "flex",
+              "mood": "happy",
+              "x": 0.5,
+              "outfit": {
+                "kind": "hero",
+                "c1": "#8a2ad6",
+                "c2": "#ffd23a"
+              }
+            },
+            "bg": "toon_gasstation",
+            "stage": "powerup:transform",
+            "cam": "orbit",
+            "on": "cape"
+          },
+          {
+            "head": "BAD DECISION",
+            "hi": "+100",
+            "graphic": [
+              {
+                "type": "mascot",
+                "who": "earl",
+                "pose": "jump",
+                "mood": "happy",
+                "x": 0.5,
+                "outfit": {
+                  "kind": "hero",
+                  "c1": "#8a2ad6",
+                  "c2": "#ffd23a"
+                }
+              },
+              {
+                "type": "arcade",
+                "mode": "combo",
+                "lives": 3,
+                "score": 100,
+                "add": 100
+              }
+            ],
+            "bg": "toon_gasstation",
+            "hi_tone": "red",
+            "on": "points"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s3",
+      "narration": "Paper or plastic, sweetie?",
+      "framing": true,
+      "pace": "fast",
+      "visual": {
+        "kind": "info",
+        "bg": "toon_gasstation",
+        "transition": "punch",
+        "beats": [
+          {
+            "head": "PAPER OR PLASTIC",
+            "hi": "SWEETIE?",
+            "graphic": [
+              {
+                "type": "mascot",
+                "who": "earl",
+                "pose": "sneak",
+                "mood": "confused",
+                "x": 0.3,
+                "outfit": {
+                  "kind": "hero",
+                  "c1": "#8a2ad6",
+                  "c2": "#ffd23a"
+                }
+              },
+              {
+                "type": "mascot",
+                "who": "cashier",
+                "pose": "stand",
+                "mood": "smug",
+                "x": 0.72,
+                "prop": "bag"
+              }
+            ],
+            "bg": "toon_gasstation",
+            "cam": "track"
+          }
+        ]
+      },
+      "speaker": "cashier"
+    },
+    {
+      "id": "s4",
+      "narration": "You pick pixels. You jump so high you land in Delaware, and a slushie machine asks for your autograph.",
+      "framing": true,
+      "pace": "fast",
+      "visual": {
+        "kind": "info",
+        "bg": "toon_pixelworld",
+        "transition": "whipv",
+        "beats": [
+          {
+            "head": "YOU PICK",
+            "hi": "PIXELS",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "spin",
+              "mood": "smug",
+              "x": 0.5,
+              "outfit": {
+                "kind": "hero",
+                "c1": "#8a2ad6",
+                "c2": "#ffd23a"
+              }
+            },
+            "bg": "toon_pixelworld",
+            "on": "pixels"
+          },
+          {
+            "head": "YOU JUMP SO HIGH",
+            "hi": "DELAWARE",
+            "graphic": [
+              {
+                "type": "mascot",
+                "who": "earl",
+                "pose": "jump",
+                "mood": "happy",
+                "x": 0.5,
+                "outfit": {
+                  "kind": "hero",
+                  "c1": "#8a2ad6",
+                  "c2": "#ffd23a"
+                }
+              },
+              {
+                "type": "arcade",
+                "mode": "level_up",
+                "lives": 3,
+                "score": 1500,
+                "add": 800
+              }
+            ],
+            "bg": "toon_pixelworld",
+            "cam": "track",
+            "on": "Delaware"
+          },
+          {
+            "head": "SLUSHIE MACHINE",
+            "hi": "WANTS AUTOGRAPH",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "write",
+              "mood": "smug",
+              "x": 0.5,
+              "outfit": {
+                "kind": "hero",
+                "c1": "#8a2ad6",
+                "c2": "#ffd23a"
+              }
+            },
+            "bg": "toon_pixelworld",
+            "cam": "dutch",
+            "on": "autograph"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s5",
+      "narration": "You lose two lives at a church raffle, win a lawn flamingo, and he files your taxes.",
+      "framing": true,
+      "pace": "fast",
+      "visual": {
+        "kind": "info",
+        "bg": "toon_church",
+        "transition": "glitch",
+        "beats": [
+          {
+            "head": "TWO LIVES LOST",
+            "hi": "CHURCH RAFFLE",
+            "graphic": [
+              {
+                "type": "mascot",
+                "who": "earl",
+                "pose": "fall",
+                "mood": "cry",
+                "x": 0.5,
+                "outfit": {
+                  "kind": "hero",
+                  "c1": "#8a2ad6",
+                  "c2": "#ffd23a"
+                }
+              },
+              {
+                "type": "arcade",
+                "mode": "extra_life",
+                "lives": 1,
+                "score": 1400
+              }
+            ],
+            "bg": "toon_church",
+            "hi_tone": "red",
+            "on": "raffle"
+          },
+          {
+            "head": "YOU WIN",
+            "hi": "A FLAMINGO",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "cheer",
+              "mood": "love",
+              "x": 0.5,
+              "outfit": {
+                "kind": "hero",
+                "c1": "#8a2ad6",
+                "c2": "#ffd23a"
+              }
+            },
+            "bg": "toon_church",
+            "on": "flamingo"
+          },
+          {
+            "head": "HE FILES",
+            "hi": "YOUR TAXES",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "point",
+              "mood": "smug",
+              "x": 0.5,
+              "outfit": {
+                "kind": "hero",
+                "c1": "#8a2ad6",
+                "c2": "#ffd23a"
+              }
+            },
+            "bg": "toon_church",
+            "cam": "crane",
+            "on": "taxes"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s6",
+      "narration": "The final boss is the night manager. He swings a clipboard, you swing a cape. You win, and the only question left is",
+      "framing": true,
+      "pace": "fast",
+      "visual": {
+        "kind": "info",
+        "bg": "toon_bosslair",
+        "transition": "iris",
+        "beats": [
+          {
+            "head": "FINAL BOSS",
+            "hi": "NIGHT MANAGER",
+            "graphic": [
+              {
+                "type": "mascot",
+                "who": "earl",
+                "pose": "flex",
+                "mood": "angry",
+                "x": 0.5,
+                "outfit": {
+                  "kind": "hero",
+                  "c1": "#8a2ad6",
+                  "c2": "#ffd23a"
+                }
+              },
+              {
+                "type": "arcade",
+                "mode": "boss",
+                "name": "NIGHT MANAGER",
+                "hp": 10,
+                "drain": 0
+              }
+            ],
+            "bg": "toon_bosslair",
+            "stage": "boss_fight:face_off",
+            "hi_tone": "red",
+            "on": "boss"
+          },
+          {
+            "head": "HE SWINGS",
+            "hi": "A CLIPBOARD",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "punch",
+              "mood": "evil",
+              "x": 0.5,
+              "outfit": {
+                "kind": "hero",
+                "c1": "#8a2ad6",
+                "c2": "#ffd23a"
+              }
+            },
+            "bg": "toon_bosslair",
+            "stage": "boss_fight:hit",
+            "cam": "whip",
+            "on": "clipboard"
+          },
+          {
+            "head": "YOU WIN",
+            "hi": "THE ONLY QUESTION",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "cheer",
+              "mood": "confused",
+              "x": 0.5,
+              "outfit": {
+                "kind": "hero",
+                "c1": "#8a2ad6",
+                "c2": "#ffd23a"
+              }
+            },
+            "bg": "toon_bosslair",
+            "stage": "boss_fight:win",
+            "on": "win"
+          }
+        ]
+      }
+    }
+  ]
+}
