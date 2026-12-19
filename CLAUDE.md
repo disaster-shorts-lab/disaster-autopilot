@@ -290,6 +290,10 @@ Cambios grandes de aspecto (rediseñar personajes, estilo nuevo, personajes nuev
   fuegos, rayos) se quita al pasar al beat siguiente de la misma escena (`owned()`; antes se quedaba congelado en pantalla; las fotos
   sueltas no lo veían: comprobar con fotogramas seguidos). Solos: pájaros en V cruzando el cielo (exteriores de día), polvo en cada pisada al
   andar o correr y destellos del sol en la lente (exteriores soleados, solo si el sol se ve).
+- **Octava tanda** (19-12-2026 20:42, solas, sin escribir nada): zoom de reacción (con `take` eyes_pop, jaw_drop, heart/money_eyes, bighead
+  o steam la cámara se acerca de golpe a su cara), el acompañante reacciona al `take` del protagonista (asco con ojos de corazón, susto con
+  vapor o diablo, saluda si se va con globos…), la gente del sitio y el público se giran también con los gags (take, boom, zap, clones,
+  fuegos, smash) y la explosión y lo que se rompe tienen su fotograma de impacto en blanco y negro.
 - **Objetos de mano** (18-12-2026): además de los de cada personaje, Earl, Rocco y Gary pueden llevar `prop`: burger, hotdog, coffee, taco, bag, megaphone, trophy, cash, popcorn, foam_finger (`COMMON_PROPS`, tamaño de dibujo animado). Van en la mano del brazo levantado (megáfono, trofeo y mano de espuma lucen con `point`/`cheer`).
 - **Equipación de parodia** (18-12-2026): en el gráfico mascota de Earl/Rocco, `"outfit": {"kind": "jersey", "c1": "#552583", "c2": "#fdb927", "num": "23", "scarf": true}` (colores del equipo y número; nunca escudo ni nombre oficial). Para fans de la NBA, NFL, NASCAR…
 - Escenarios 3D de dibujos (`toon_*`, `Toon3D.tsx`) y Earl 3D de dibujos (`buildEarl3D`) al 33 % del alto; acabado «clay»; objetos hechos de
