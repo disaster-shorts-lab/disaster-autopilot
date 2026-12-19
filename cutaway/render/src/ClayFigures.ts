@@ -51,10 +51,21 @@ export function clayFigure(groupIn: THREE.Group, o: Shape, material: (color: num
     // pierna en un grupo con eje en la cadera (19-12-2026): los figurantes que pasan andando mueven las piernas
     const hipY = knee, hip = new THREE.Group(); hip.name = s < 0 ? "piernaL" : "piernaR"; hip.position.set(x, hipY, 0); group.add(hip);
     const host0 = group; group = hip as unknown as THREE.Group;
-    part("suela", sole, dark, [0, .016 - hipY, .043], [.086, .032, .139]);
-    part("zapato", oval, dark, [0, .064 - hipY, .043], [.086, .061, .139]);
-    part("pierna", limb, o.dress ? skin : pants, [0, (knee + .1) / 2 - hipY, 0],
-         [o.dress ? .06 : .085, knee - .1, o.dress ? .06 : .09]);
+    if (o.dress) {
+      part("suela", sole, dark, [0, .016 - hipY, .043], [.086, .032, .139]);
+      part("zapato", oval, dark, [0, .064 - hipY, .043], [.086, .061, .139]);
+      part("pierna", limb, skin, [0, (knee + .1) / 2 - hipY, 0], [.06, knee - .1, .06]);
+    } else {
+      // muslo y, en su propio grupo con eje en la rodilla, la espinilla y el zapato: pueden sentarse (19-12-2026)
+      const kneeY = .47;
+      part("muslo", limb, pants, [0, (hipY + kneeY) / 2 - hipY, 0], [.088, hipY - kneeY + .04, .092]);
+      const kn = new THREE.Group(); kn.name = s < 0 ? "rodillaL" : "rodillaR"; kn.position.set(0, kneeY - hipY, 0); hip.add(kn);
+      group = kn as unknown as THREE.Group;
+      part("rodilla", oval, pants, [0, 0, 0], [.085, .06, .088]);
+      part("pierna", limb, pants, [0, (kneeY + .1) / 2 - kneeY - .0, 0], [.082, kneeY - .1, .086]);
+      part("suela", sole, dark, [0, .016 - kneeY, .043], [.086, .032, .139]);
+      part("zapato", oval, dark, [0, .064 - kneeY, .043], [.086, .061, .139]);
+    }
     group = host0;
 
     // Una sola cadena hombro-codo-mano por lado. Al levantar un objeto se

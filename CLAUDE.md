@@ -111,6 +111,9 @@ Cambios grandes de aspecto (rediseñar personajes, estilo nuevo, personajes nuev
   lados (|x| ≥ 1,8) para no tapar el centro del fondo. `"dress": false` en el sitio lo desactiva. Los figurantes (`figure`) salen cada uno
   distinto (piel, peinado: corto/largo/moño/afro/pinchos/calvo, gafas, barba, ropa, altura 1,45–1,94 m), la mitad habla con las manos y
   tienen piernas que andan (grupos `gesto`, `piernaL/R` en `ClayFigures.ts`; el brazo que gesticula no cuenta para «atravesar», `bodyBox`).
+  Actividades de los figurantes (19-12-2026): `figure` con `"sit": true` (sentado en su propia silla; rodillas `rodillaL/R`) y `"act": "drink"|"eat"|"read"`
+  (vaso, hamburguesa o libro en la mano, que se lleva a la boca cada ~3,4 s). El relleno ya los usa por tema (bar: beben; restaurante: comen sentados;
+  oficina y sala de espera: sentados, leyendo).
   **Luz de las salas oscuras** (19-12-2026): cuanto más oscuras la pared y el suelo del sitio, más luz ambiente cálida y 3 lámparas colgadas
   sobre la pared del fondo (`lightDarkRoom` en `KitSets.ts`); `"mood": "dark"` en el sitio lo deja oscuro a propósito.
 - **100 escenarios nuevos** (Luis, 19-12-2026: «piensa en 100 historias y sus 100 escenarios y déjalos en el motor para GitHub»): lista de

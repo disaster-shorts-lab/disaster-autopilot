@@ -10,11 +10,11 @@ type O = Record<string, any>; // eslint-disable-line @typescript-eslint/no-expli
 type Theme = { keys: RegExp; props: string[]; figs: O[]; rug?: string[] | null };
 
 const THEMES: Theme[] = [
-  { keys: /\b(bar|pub|beer|saloon|tavern|lounge|wine|cocktails?)s?\b/i, props: ["stool", "table", "plant", "stool", "bench"], figs: [{ phone: true }, {}, { dress: true }], rug: null },
-  { keys: /club|disco|rave|dance|party|prom/i, props: ["speaker", "plant", "velvet_rope", "speaker"], figs: [{}, { dress: true }, {}, { phone: true }], rug: null },
+  { keys: /\b(bar|pub|beer|saloon|tavern|lounge|wine|cocktails?)s?\b/i, props: ["stool", "table", "plant", "stool", "bench"], figs: [{ act: "drink" }, { sit: true, act: "drink" }, { dress: true, act: "drink" }, { phone: true }], rug: null },
+  { keys: /club|disco|rave|dance|party|prom/i, props: ["speaker", "plant", "velvet_rope", "speaker"], figs: [{ act: "drink" }, { dress: true, act: "drink" }, {}, { phone: true }], rug: null },
   { keys: /desert|canyon|dune|mesa/i, props: ["cactus", "rock", "cactus", "rock", "cactus"], figs: [{ cap: true }], rug: null },
   { keys: /construction|building site|work site|roadwork/i, props: ["cone", "barrier", "girders", "porta_potty", "cone"], figs: [{ cap: true, capC: "#f2c21a" }, { cap: true, capC: "#f2c21a" }], rug: null },
-  { keys: /concourse|stadium|arena|ballpark|food court|section/i, props: ["trash_can", "vending", "plant", "trash_can"], figs: [{ phone: true }, {}, { ketchup: true }, { dress: true }], rug: null },
+  { keys: /concourse|stadium|arena|ballpark|food court|section/i, props: ["trash_can", "vending", "plant", "trash_can"], figs: [{ phone: true }, { act: "eat" }, { ketchup: true }, { dress: true, act: "drink" }], rug: null },
   { keys: /basement|garage|attic|storage/i, props: ["case_stack", "plant", "armchair", "tire_stack"], figs: [{}], rug: ["#7a4a3a", "#c89a6a"] },
   { keys: /alley|back street|dumpster/i, props: ["dumpster", "trash_can", "cone", "hydrant"], figs: [{ phone: true }], rug: null },
   { keys: /convention|comic|expo|con\b|booth|fair/i, props: ["stall", "display_case", "plant", "stall"], figs: [{ phone: true }, { dress: true }, {}, { cap: true }], rug: ["#2a3a8a", "#ffd23a"] },
@@ -29,17 +29,17 @@ const THEMES: Theme[] = [
   { keys: /\b(bus|street|city|sidewalk|town|downtown|square|plaza|suburb)\b/i, props: ["lamp", "trash_can", "hydrant", "mailbox", "park_bench", "tree"], figs: [{ phone: true }, {}, { dress: true }], rug: null },
   { keys: /cemetery|graveyard|funeral/i, props: ["gravestone", "gravestone", "tree", "gravestone", "bush"], figs: [{ dress: true }, {}], rug: null },
   { keys: /church|chapel|wedding/i, props: ["pew", "plant", "pew", "plant"], figs: [{ dress: true }, {}, { dress: true }], rug: ["#a01a2a", "#f2e2b0"] },
-  { keys: /\b(office|cubicle|corporate|hr|accounting|accountants?|meeting|boardroom|desks?)\b/i, props: ["plant", "water_cooler", "desk_pc", "bookshelf"], figs: [{ phone: true }, {}, { dress: true }], rug: ["#3a4a6a", "#8aa0c8"] },
-  { keys: /kitchen|restaurant|diner|bistro|cafe|café|bakery|fast ?food|burger|pizza|taco|nacho/i, props: ["table", "plant", "chair", "table"], figs: [{}, { dress: true }, { phone: true }], rug: null },
+  { keys: /\b(office|cubicle|corporate|hr|accounting|accountants?|meeting|boardroom|desks?)\b/i, props: ["plant", "water_cooler", "desk_pc", "bookshelf"], figs: [{ sit: true }, { act: "drink" }, { dress: true }, { phone: true }], rug: ["#3a4a6a", "#8aa0c8"] },
+  { keys: /kitchen|restaurant|diner|bistro|cafe|café|bakery|fast ?food|burger|pizza|taco|nacho/i, props: ["table", "plant", "chair", "table"], figs: [{ sit: true, act: "eat" }, { dress: true, act: "drink" }, { sit: true, act: "drink" }, { phone: true }], rug: null },
   { keys: /store|shop|mall|market|costco|warehouse|black friday|aisle/i, props: ["store_shelf", "shopping_cart", "plant", "store_shelf"], figs: [{ phone: true }, {}, { dress: true }], rug: null },
-  { keys: /hospital|clinic|dentist|doctor/i, props: ["plant", "water_cooler", "bench"], figs: [{}, { dress: true }], rug: ["#2a8a7a", "#bfe8e0"] },
-  { keys: /school|class|college|graduat/i, props: ["school_desk", "bookshelf", "plant", "school_desk"], figs: [{}, { dress: true }], rug: ["#2a4a8a", "#f2c84a"] },
+  { keys: /hospital|clinic|dentist|doctor/i, props: ["plant", "water_cooler", "bench"], figs: [{ sit: true, act: "read" }, { dress: true }, { sit: true }], rug: ["#2a8a7a", "#bfe8e0"] },
+  { keys: /school|class|college|graduat/i, props: ["school_desk", "bookshelf", "plant", "school_desk"], figs: [{ sit: true, act: "read" }, { dress: true }, { sit: true }], rug: ["#2a4a8a", "#f2c84a"] },
   { keys: /hotel|lobby|reception/i, props: ["plant", "armchair", "luggage_cart", "bench"], figs: [{ phone: true }, { dress: true }], rug: ["#6a1a2a", "#e8c07a"] },
   { keys: /\b(home|house|living|bedroom|apartment|den)\b/i, props: ["plant", "armchair", "bookshelf", "plant"], figs: [{}], rug: ["#7a3a5a", "#e8c8a0"] },
   { keys: /farm|barn|ranch|rodeo/i, props: ["hay", "hay", "fence", "tree"], figs: [{ cap: true }], rug: null },
 ];
-const GENERIC_IN: Theme = { keys: /./, props: ["plant", "bench", "plant", "water_cooler"], figs: [{}, { phone: true }], rug: null };
-const GENERIC_OUT: Theme = { keys: /./, props: ["tree", "bush", "lamp", "park_bench", "trash_can"], figs: [{}, { phone: true }], rug: null };
+const GENERIC_IN: Theme = { keys: /./, props: ["plant", "bench", "plant", "water_cooler"], figs: [{}, { phone: true }, { act: "drink" }, { sit: true, act: "read" }], rug: null };
+const GENERIC_OUT: Theme = { keys: /./, props: ["tree", "bush", "lamp", "park_bench", "trash_can"], figs: [{}, { phone: true }, { act: "drink" }, { act: "eat" }], rug: null };
 
 const rnd = (i: number) => { const v = Math.sin(i * 91.7 + 17.3) * 43758.5453; return v - Math.floor(v); };
 const seedOf = (s: string) => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
@@ -137,7 +137,7 @@ function walkers(A: O, k: O, PROPS: Record<string, (A: O, k: O, x: number, z: nu
     const dir = (seed + n) % 2 ? 1 : -1, sp = 1.05 + ((seed + n) % 3) * 0.12, off = ((seed * 7 + n * 13) % 100) / 100 * 2 * L;
     const f = th.figs[(seed + n) % th.figs.length] ?? {};
     const n0 = k.s.children.length;
-    PROPS.figure(A, k, 0, z, dir * Math.PI / 2, { ...f, phone: false, ketchup: false, still: true });
+    PROPS.figure(A, k, 0, z, dir * Math.PI / 2, { ...f, phone: false, ketchup: false, sit: false, act: undefined, still: true });
     const g = k.s.children[n0] as THREE.Object3D | undefined;
     if (!g) continue;
     const legL = g.getObjectByName("piernaL"), legR = g.getObjectByName("piernaR"), y0 = g.position.y;

@@ -450,7 +450,7 @@ export const PROPS: Record<string, PropFn> = {
     k.focus = A.label(k, txt, w, h, o.bg ?? "#0a1a3a", o.fg ?? "#ffd23a", x + Math.sin(ry) * 0.22, py + h / 2, z + Math.cos(ry) * 0.22, ry, true); },
 
   // ---- vídeo «proposal war» (14-12-2026): gente, tanque, maizal y cosas que vuelan (userData.air)
-  figure(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "person");
+  figure(A, k, x, z, ry, o) { const g = G(k, x, z, ry, o.sit && !o.dress ? "seated" : "person");   // sentado: otra norma de altura
     // Variedad (19-12-2026, Luis: «mejora los personajes de fondo»): sin datos en el sitio, cada figurante sale distinto pero siempre igual
     // (semilla = su posición): tono de piel, pelo y peinado, altura y complexión, gafas, barba, colores de ropa.
     const sd = Math.abs(Math.round(x * 13.7 + z * 7.9 + (ry ?? 0) * 3.1)) + 1, rr = (j: number) => rnd1(sd * 7 + j);
@@ -460,10 +460,10 @@ export const PROPS: Record<string, PropFn> = {
     const hairC = o.hairC ? C(o, "hairC", 0x6a3a1a) : HAIRS[Math.floor(rr(4) * HAIRS.length)];
     const look = { ...o, hair: o.hair ?? !o.cap, style: o.style ?? (o.dress ? ["long", "bun", "puff", "long"] : ["short", "short", "puff", "spiky", "bald", "bun"])[Math.floor(rr(5) * (o.dress ? 4 : 6))],
       glasses: o.glasses ?? rr(6) < 0.25, beard: o.beard ?? (!o.dress && rr(7) < 0.3) };
-    const sizeVar = !o.fixedSize; const hv = 0.93 + rr(8) * 0.1, wv = 0.97 + rr(9) * 0.06;
+    const sizeVar = !o.fixedSize; const hv = 0.93 + rr(8) * 0.1, wv = 0.95 + rr(9) * 0.04;
     const clay = has("clay_depth");
     let gesto: { rotation: { x: number; z: number } } | null = null;
-    const fitSize = () => { if (!sizeVar) return; g.scale.set(1, 1, 1); g.updateMatrixWorld(true); const h0 = new A.THREE.Box3().setFromObject(g).getSize(new A.THREE.Vector3()).y || 1.8;
+    const fitSize = () => { if (!sizeVar || (o.sit && !o.dress)) return; g.scale.set(1, 1, 1); g.updateMatrixWorld(true); const h0 = new A.THREE.Box3().setFromObject(g).getSize(new A.THREE.Vector3()).y || 1.8;
       const h = Math.min(hv, 1.94 / h0, 1.06), w = wv; g.scale.set(w, Math.max(h, 1.45 / h0), w); };   // escala real: 1,45–1,94 m con pelo o gorra
     if (clay) gesto = clayFigure(g, look, A.T, shirt, pants, skin, hairC);
     else {
@@ -472,6 +472,24 @@ export const PROPS: Record<string, PropFn> = {
       k.box(0.44, 0.55, 0.26, shirt, 0, 1.12, 0, 0.1, g); [-1, 1].forEach((s) => k.box(0.1, 0.55, 0.1, o.dress ? skin : shirt, s * 0.29, 1.08, 0, 0.04, g).rotation.z = s * 0.14);
       k.ball(0.2, skin, 0, 1.58, 0, g); [-0.07, 0.07].forEach((e) => k.ball(0.025, 0x1d1d22, e, 1.61, 0.19, g)); k.box(0.1, 0.02, 0.02, 0x8a2a2a, 0, 1.5, 0.19, 0.005, g);
       if (o.hair) { const h = C(o, "hairC", 0x6a3a1a); k.ball(0.21, h, 0, 1.66, -0.05, g); if (o.dress) k.box(0.36, 0.42, 0.14, h, 0, 1.45, -0.14, 0.07, g); }
+    }
+    // Actividades (19-12-2026, Luis: «mejora mucho los personajes de fondo»): sentado en su silla, bebiendo, comiendo o leyendo
+    const sits = !!o.sit && !o.dress && clay;
+    if (sits) {
+      const lo = 0.36;   // la cadera baja hasta el asiento
+      for (const n of ["piernaL", "piernaR"]) { const h = g.getObjectByName(n); if (h) h.rotation.x = -1.5; }
+      for (const n of ["rodillaL", "rodillaR"]) { const kn = g.getObjectByName(n); if (kn) kn.rotation.x = 1.5; }
+      g.children.forEach((c: O) => { c.position.y -= lo; });
+      const chC = C(o, "chairC", [0x8a5a34, 0x2a2a35, 0xd6262e, 0x3a6ad6][Math.floor(rr(11) * 4)]);
+      k.box(0.48, 0.06, 0.46, chC, 0, 0.45, -0.06, 0.02, g); [[-0.2, -0.25], [0.2, -0.25], [-0.2, 0.13], [0.2, 0.13]].forEach(([a, b]) => k.box(0.05, 0.43, 0.05, 0x3a3a40, a, 0.215, b, 0.01, g));
+      k.box(0.48, 0.55, 0.05, chC, 0, 0.75, -0.28, 0.02, g);
+    }
+    const act = (o.act as string | undefined) ?? undefined;
+    if (act && gesto) {   // la mano del brazo que gesticula lleva el objeto
+      const h = k.group(0.08, -0.5, 0.12, gesto as unknown as O);
+      if (act === "drink") { k.cyl(0.045, 0.036, 0.13, 0xd6262e, 0, 0, 0, h, 14); k.cyl(0.046, 0.046, 0.012, 0xf4f4f2, 0, 0.06, 0, h, 14); }
+      else if (act === "eat") { k.cyl(0.07, 0.07, 0.03, 0xd89a4a, 0, 0, 0, h, 14); k.cyl(0.072, 0.072, 0.02, 0x6a3a1a, 0, -0.025, 0, h, 14); }
+      else if (act === "read") { const bk = k.box(0.22, 0.28, 0.03, [0x2a6ad6, 0xd6262e, 0xf2c84a][Math.floor(rr(12) * 3)], 0, 0.05, 0.05, 0.01, h); bk.rotation.x = -0.5; }
     }
     if (o.cap) { const c = C(o, "capC", 0x2a4a2a); k.cyl(0.21, 0.21, 0.12, c, 0, 1.76, 0, g, 16); k.box(0.3, 0.03, 0.18, 0x1d1d22, 0, 1.71, 0.18, 0.01, g); k.ball(0.035, 0xf2c84a, 0, 1.77, 0.21, g); }
     if (o.medals) for (let i = 0; i < 6; i++) k.ball(0.028, [0xf2c84a, 0xd6262e, 0x2a6ad6][i % 3], -0.14 + (i % 3) * 0.07, 1.25 - Math.floor(i / 3) * 0.08, 0.14, g);
@@ -482,7 +500,7 @@ export const PROPS: Record<string, PropFn> = {
     // Nadie quieto del todo (virales medidos, 18-12-2026): respira, se balancea y gira el cuerpo hacia otro lado cada ~2,5 s.
     // `still: true` lo deja fijo (maniquíes, estatuas). Determinista: cada figura con su fase según su sitio.
     fitSize();
-    if (!o.still && k.ups) { const ph = Math.abs(x * 3.7 + z * 1.3) % 6.28, sy0 = g.scale.y, talker = !o.phone && rr(10) < 0.55;
+    if (!o.still && k.ups) { const ph = Math.abs(x * 3.7 + z * 1.3) % 6.28, sy0 = g.scale.y, talker = !o.phone && !act && rr(10) < 0.55;
       const idle = (t: number) => { const k2 = Math.floor((t + ph) / 2.5), u = ((t + ph) % 2.5) / 2.5, e = u < 0.25 ? (u / 0.25) ** 2 * (3 - 2 * u / 0.25) : 1;
         const turn = (a: number) => 0.22 * Math.sin(a * 12.9898 + ph * 7.1);   // a dónde mira en cada tramo
         g.rotation.y = ry + turn(k2 - 1) + (turn(k2) - turn(k2 - 1)) * e + 0.03 * Math.sin(t * 1.3 + ph);
@@ -490,6 +508,10 @@ export const PROPS: Record<string, PropFn> = {
         if (gesto) {   // uno de cada dos habla con las manos: sube el antebrazo y gesticula a ratos
           const talk = Math.max(0, Math.sin(t * 0.9 + ph * 3)), on = talker ? talk * talk : 0;
           gesto.rotation.x = -on * (0.9 + 0.25 * Math.sin(t * 5.3 + ph)); gesto.rotation.z = on * (0.25 + 0.12 * Math.sin(t * 3.7 + ph));
+          if (act === "drink" || act === "eat") {   // se lo lleva a la boca cada pocos segundos
+            const u = ((t + ph) % 3.4) / 3.4, up = u < 0.15 ? u / 0.15 : u < 0.45 ? 1 : u < 0.6 ? 1 - (u - 0.45) / 0.15 : 0, e = up * up * (3 - 2 * up);
+            gesto.rotation.x = -0.35 - 1.75 * e; gesto.rotation.z = -0.3 * e;
+          } else if (act === "read") { gesto.rotation.x = -1.0 - 0.05 * Math.sin(t * 0.7 + ph); gesto.rotation.z = -0.25; }
         } };
       // El sitio reacciona (19-12-2026): cuando el protagonista hace algo gordo (caerse, bailar, saltar, gritar, lluvia de objetos)
       // la gente cercana se gira a mirarle con un retraso distinto cada uno y se echa un poco hacia atrás. Lo activa Toon3D (CROWD).
