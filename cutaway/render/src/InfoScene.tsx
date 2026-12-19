@@ -15,6 +15,20 @@ import { LEN2 } from "./Vehicles2";
 import { COMEDY_GRAPHICS, ComedyLayer, GroundCtx, EARL_SIZE } from "./Comedy";
 // tamaño del personaje del plano (o el elegido para Earl): la cámara 3D se ajusta a él
 // Earl en 3D (prototipo 11-12-2026): el gráfico mascota con look "3d" lo dibuja el escenario 3D, no el SVG
+/** Líneas de manga (19-12-2026): `"lines": "speed"` (rayas de velocidad horizontales por los bordes) o `"focus"` (rayas que convergen
+ *  hacia el centro, momento dramático). Cambian 15 veces por segundo, como dibujadas a mano. */
+const MangaLines: React.FC<{ kind: string; t: number }> = ({ kind, t }) => {
+  const f = Math.floor(t * 15), r = (i: number, k: number) => { const v = Math.sin(i * 127.1 + k * 311.7 + f * 17.3) * 43758.5453; return v - Math.floor(v); };
+  if (kind === "speed") return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}>{[...Array(26)].map((_, i) => {
+    const y = 120 + r(i, 1) * (SH - 240), left = i % 2 === 0, len = 180 + r(i, 2) * 320, w = 3 + r(i, 3) * 7;
+    if (y > 620 && y < 1500 && r(i, 4) < 0.7) return null;
+    return <rect key={i} x={left ? -20 : SW - len + 20} y={y} width={len} height={w} rx={w / 2} fill="#ffffff" opacity={0.75} />; })}</svg>;
+  const cx = SW / 2, cy = 960;
+  return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}>{[...Array(64)].map((_, i) => {
+    const a = (i / 64) * Math.PI * 2 + r(i, 1) * 0.05, R0 = 470 + r(i, 2) * 240, R1 = 1400, w = 12 + r(i, 3) * 24;
+    const p = (R: number) => `${cx + Math.cos(a) * R},${cy + Math.sin(a) * R * 1.25}`;
+    return <polygon key={i} points={`${p(R1)} ${cx + Math.cos(a + w / 1400) * R1},${cy + Math.sin(a + w / 1400) * R1 * 1.25} ${p(R0)}`} fill="#111" opacity={0.85} />; })}</svg>;
+};
 /** Notificaciones del móvil (19-12-2026): `"texts": [{"from": "MOM", "msg": "WHERE ARE YOU"}]` en el beat, una cada 0,45 s, con su «ding». */
 const Notifs: React.FC<{ items: { from: string; msg: string }[]; bt: number }> = ({ items, bt }) => <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}>
   {items.slice(0, 3).map((it, i) => { const u = bt - 0.15 - i * 0.45; if (u < 0) return null; const k = EASE.out(clamp(u / 0.18)), y = 700 + i * 150;
@@ -50,7 +64,7 @@ const person3d = (gr: Record<string, unknown>[], bt: number) => {
   const fx = mv ? mv[0] + (mv[1] - mv[0]) * (k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2) : ((g.x as number) ?? 0.5);
   return { fx, pose: (g.pose as string) ?? "stand", mood: (g.mood as string) ?? "smug", prop: (g.prop as string | undefined) ?? ({ drink: "water", eat: "burger", throw: "ball", phone: "smartphone", call: "smartphone", give: "cash", pay: "cash" } as Record<string, string>)[String(g.pose)], bt, size: g.size as number | undefined, outfit: g.outfit as Outfit | undefined,
     path: g.path as [number, number][] | undefined, dur: g.move_s as number | undefined, fixed: !!mv,
-    take: g.take as string | undefined, ride: g.ride as string | undefined, sign: g.sign as string | undefined,
+    take: g.take as string | undefined, think: g.think as string | undefined, ride: g.ride as string | undefined, sign: g.sign as string | undefined,
     pov: !!g.pov, sides: g.sides as { left: string; right: string; talk?: string } | undefined, glance: g.glance as string | undefined };
 };
 // personaje secundario (cast: secondary, 14-12-2026): gráfico mascota con who "secondary", siempre en 3D
@@ -1019,7 +1033,7 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
     </svg>
     {/* escenarios 3D de dibujos: lienzo transparente entre el cielo (SVG de detrás) y los personajes (SVG de delante) */}
     {prv && prv.bg !== cur.bg && xfade < 1 && prv.bg.startsWith("toon_") && !camMove ? <Toon3D name={prv.bg} t={t} shot={k - 1} size={personSize(prv.gr)} person={person3d(prv.gr, t - prv.gAt)} person2={person3d2(prv.gr, t - prv.gAt)} who2={who2Of(prv.gr)} /> : null}
-    {cur.bg.startsWith("toon_") ? <Toon3D name={cur.bg} t={worldT} shot={shot?.k ?? k} insert={shot?.extra ? undefined : (cur.b as { insert?: string }).insert} extras={(cur.b as { extras?: string[] }).extras} move={camMove} bt={slowmo ? bt : Math.max(0, worldT - cur.at)} bd={nextAt - cur.at} size={personSize(cur.gr)} person={hero} person2={((q) => q ? { ...q, from: (prv ? person3d2(prv.gr, 0)?.pose : undefined) ?? "stand" } : q)(person3d2(cur.gr, worldT - cur.gAt))} who2={who2Of(cur.gr)} weather={(cur.b as { weather?: string }).weather} tod={(cur.b as { time_of_day?: string }).time_of_day} lights={(cur.b as { lights?: string }).lights} door={(cur.b as { door?: string }).door} egg={(v as { egg?: { kind: string; seed: number } }).egg} grade={(cur.b as { grade?: string }).grade} smash={(cur.b as { smash?: string }).smash} fx={(cur.b as { fx?: string }).fx} tv={(cur.b as { tv?: string }).tv} stage={(cur.b as { stage?: string }).stage ? { spec: (cur.b as { stage?: string }).stage!, bt: Math.max(0, worldT - cur.at), bd: nextAt - cur.at, partner: (cur.b as { stage_partner?: string }).stage_partner } : undefined} drop={(cur.b as { drop?: string }).drop ? { kind: (cur.b as { drop?: string }).drop!, bt, seed: k * 7 + uid.length } : undefined} burst={burst ? { kind: burst, bt, seed: k * 13 + uid.length } : undefined} opacity={prv && prv.bg !== cur.bg && !camMove ? xfade : 1} /> : null}
+    {cur.bg.startsWith("toon_") ? <Toon3D name={cur.bg} t={worldT} shot={shot?.k ?? k} insert={shot?.extra ? undefined : (cur.b as { insert?: string }).insert} extras={(cur.b as { extras?: string[] }).extras} move={camMove} bt={slowmo ? bt : Math.max(0, worldT - cur.at)} bd={nextAt - cur.at} size={personSize(cur.gr)} person={hero} person2={((q) => q ? { ...q, from: (prv ? person3d2(prv.gr, 0)?.pose : undefined) ?? "stand" } : q)(person3d2(cur.gr, worldT - cur.gAt))} who2={who2Of(cur.gr)} weather={(cur.b as { weather?: string }).weather} tod={(cur.b as { time_of_day?: string }).time_of_day} lights={(cur.b as { lights?: string }).lights} door={(cur.b as { door?: string }).door} egg={(v as { egg?: { kind: string; seed: number } }).egg} grade={(cur.b as { grade?: string }).grade} smash={(cur.b as { smash?: string }).smash} fx={(cur.b as { fx?: string }).fx} spotlight={!!(cur.b as { spotlight?: boolean }).spotlight} tv={(cur.b as { tv?: string }).tv} stage={(cur.b as { stage?: string }).stage ? { spec: (cur.b as { stage?: string }).stage!, bt: Math.max(0, worldT - cur.at), bd: nextAt - cur.at, partner: (cur.b as { stage_partner?: string }).stage_partner } : undefined} drop={(cur.b as { drop?: string }).drop ? { kind: (cur.b as { drop?: string }).drop!, bt, seed: k * 7 + uid.length } : undefined} burst={burst ? { kind: burst, bt, seed: k * 13 + uid.length } : undefined} opacity={prv && prv.bg !== cur.bg && !camMove ? xfade : 1} /> : null}
     <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}>
       <g transform={in3d ? undefined : `${sway} translate(${SW / 2},${SH / 2}) scale(${push * punch}) translate(${-SW / 2},${-SH / 2})`}>
         {prv && cur.changed && xfade < 1 ? <g transform={in3d ? undefined : `translate(${SW / 2},1000) scale(${1 + 0.12 * xfade}) translate(${-SW / 2},-1000)`}>{draw(prv, 1 - xfade, "o")}</g> : null}
@@ -1040,6 +1054,7 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
         frame={Math.round(t * fps)} fps={fps} opener={open0} elapsed={bt} /> :
       <Headline protect={protectTitle(cur.bg, cutFix(), camMove, (cur.b as { insert?: string }).insert)} cover={cover} b={cur.b} tag={cur.tag} bt={open0 ? bt + 1 : in3d ? bt + 0.16 : Math.max(0, bt - 0.12)} out={clamp((nextAt - t) / 0.12 + 0.0001)} light={LIGHT.has(cur.bg)} />}
     {cur.b.pop ? <Pop s={cur.b.pop} bt={bt} /> : null}
+    {in3d && (cur.b as { lines?: string }).lines ? <MangaLines kind={(cur.b as { lines?: string }).lines!} t={t} /> : null}
     {in3d && hero && (cur.b as { panels?: number }).panels ? [1, 2].slice(0, Math.min(2, ((cur.b as { panels?: number }).panels ?? 1) - 1)).map((j) => {   // viñetas de cómic (19-12-2026)
       const bx = j === 1 ? { x: 36, r: -2.5 } : { x: 556, r: 2.5 }, w = 488, h = 520, kk = EASE.out(clamp((bt - 0.12 * j) / 0.22)), sc = 0.6;
       return <div key={`pnl${j}`} style={{ position: "absolute", left: bx.x, top: 1000, width: w, height: h, overflow: "hidden", border: "10px solid #fff", outline: "6px solid #111",

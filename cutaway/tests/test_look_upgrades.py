@@ -93,3 +93,21 @@ def test_third_batch():
     assert "throw" in V.POSES_3D and '"throw"] as const' in toon
     e = lambda ep: (lambda errs: (V._look_rules(ep, errs), errs)[1])([])
     assert e(_ep({"fx": "fireworks"})) == [] and e(_ep({"fx": "lasers"}))
+
+
+def test_fourth_batch():
+    """Cuarta tanda (19-12-2026 19:46): pensamiento, sudor, explosión, rayos, cosas que suben, onda, alma, cabezón, foco y líneas de manga."""
+    cart = (SRC / "Cartoon.ts").read_text()
+    for k in ("buildThink", "buildSweat", "buildBoom", "buildZap", "buildStream", "buildShock", "buildSoul", "bigHeadScale"):
+        assert f"export function {k}" in cart, k
+    toon = (SRC / "Toon3D.tsx").read_text()
+    for k in ("think?.update(", "sweat.update(", "boom?.update(", "zap?.update(", "stream?.update(", "shock.update(", "soul?.update(", "spot.z > 0.5"):
+        assert k in toon, k
+    assert "MangaLines" in (SRC / "InfoScene.tsx").read_text()
+    e = lambda ep: (lambda errs: (V._look_rules(ep, errs), errs)[1])([])
+    for fx in V.FX:
+        assert e(_ep({"fx": fx})) == []
+    assert e(_ep({"lines": "focus"})) == [] and e(_ep({"lines": "zigzag"}))
+    assert e(_ep({"spotlight": True})) == []
+    assert e(_ep({}, {"think": "FREE SNACK?"})) == [] and e(_ep({}, {"think": "x" * 40}))
+    assert e(_ep({}, {"take": "soul"})) == [] and e(_ep({}, {"take": "bighead"})) == []

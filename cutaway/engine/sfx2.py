@@ -346,6 +346,14 @@ def scene_extras(buf: np.ndarray, v: dict, si: int, start: float, dur: float) ->
             sd0 = si * 41 + k * 3
             if b.get("smash"):   # se rompe en pedazos (Cartoon.SMASH_AT = 0,25 s)
                 place(S.crack(sd0), at + 0.25, 0.55); place(_fade(S.rubble(sd0, 0.9)), at + 0.3, 0.35)
+            if b.get("fx") == "boom":   # = Cartoon.BOOM_AT
+                place(S.boom(sd0) , at + 0.15, 0.7); place(_fade(S.rubble(sd0, 1.2)), at + 0.3, 0.3)
+            if b.get("fx") == "zap":
+                place(_fade(S.hiss(int(S.SR * 1.4), sd0, dark=False)), at, 0.3)
+                for j in range(4):
+                    place(S.crack(sd0 + j) * 0.5, at + 0.1 + j * 0.3, 0.3)
+            if b.get("spotlight"):
+                place(S.click(sd0), at, 0.45); place(_fade(S.rubble(sd0 + 3, 0.6)) * 0.3, at, 0.15)
             if b.get("fx") == "fireworks":   # = Cartoon.FIREWORK_TIMES
                 for j, ft in enumerate((0.1, 0.55, 0.9, 1.35, 1.8)):
                     place(S.boom(sd0 + j) * 0.5, at + ft + 0.05, 0.28); place(S.sparkle(sd0 + 11 + j), at + ft + 0.15, 0.2)
@@ -363,6 +371,10 @@ def scene_extras(buf: np.ndarray, v: dict, si: int, start: float, dur: float) ->
                 if g.get("pose") == "throw":   # = Cartoon.THROW_AT
                     place(_fade(S.whoosh(sd0 + 5, 0.5)), at + 0.33, 0.4)
                 tk = g.get("take")
+                if tk == "soul":
+                    place(_fade(S.whoosh(sd0 + 9, 1.0)), at + 0.2, 0.3)
+                elif tk == "bighead":
+                    place(boing(sd0 + 2), at, 0.4)
                 if tk == "eyes_pop":
                     place(S.hit(sd0) * 0.4, at + 0.02, 0.4); place(S.ping(sd0), at + 0.05, 0.25)
                 elif tk == "jaw_drop":

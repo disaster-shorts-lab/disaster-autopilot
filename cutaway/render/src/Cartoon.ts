@@ -113,7 +113,7 @@ const rnd = (i: number, k: number) => { const v = Math.sin(i * 127.1 + k * 311.7
 
 /** Reacciones extremas de dibujos sobre la cabeza: ojos que se salen, mandíbula al suelo, vapor por las orejas, ojos de corazón o de
  *  dinero; y `flat` (aplastado como una tortita, vuelve con «boing»). Campo `take` del gráfico mascota. */
-export const TAKES = ["eyes_pop", "jaw_drop", "steam", "heart_eyes", "money_eyes", "flat"] as const;
+export const TAKES = ["eyes_pop", "jaw_drop", "steam", "heart_eyes", "money_eyes", "flat", "soul", "bighead"] as const;
 function iconTex(kind: "heart" | "money") {
   const cv = document.createElement("canvas"); cv.width = cv.height = 128; const c = cv.getContext("2d")!;
   if (kind === "heart") { c.fillStyle = "#ff2a5a"; c.beginPath(); c.moveTo(64, 112); c.bezierCurveTo(-20, 50, 30, -10, 64, 34); c.bezierCurveTo(98, -10, 148, 50, 64, 112); c.fill(); c.lineWidth = 8; c.strokeStyle = "#1d1d22"; c.stroke(); }
@@ -148,7 +148,8 @@ export function takePass(root: THREE.Object3D, take: string | undefined, bt: num
   root.scale.y = take === "flat" ? base * flatScale(bt) : base;
   if (take === "flat") { const sq = 1 + (1 - root.scale.y / base) * 0.6; root.scale.x = root.scale.z = base * sq; } else root.scale.x = root.scale.z = base;
   if (!head) return;
-  if (!take || take === "flat") { const r0 = MEMO.get(root)?.take as TakeRig | undefined; if (r0) r0.g.visible = false; return; }
+  const hs = memo(head, "hs", () => head.scale.x); head.scale.setScalar(take === "bighead" ? hs * bigHeadScale(bt) : hs);   // cabezón
+  if (!take || take === "flat" || take === "soul" || take === "bighead") { const r0 = MEMO.get(root)?.take as TakeRig | undefined; if (r0) r0.g.visible = false; return; }
   const rig = memo(root, "take", () => takeRig(head));
   rig.g.visible = !!take && take !== "flat";
   if (!rig.g.visible) return;
@@ -358,3 +359,116 @@ export function throwArc(from: THREE.Vector3, to: THREE.Vector3, bt: number, dur
   const u = (bt - THROW_AT) / dur; if (u < 0 || u > 1) return null;
   const p = from.clone().lerp(to, u); p.y += Math.sin(u * Math.PI) * 1.1; return p;
 }
+
+// ======================= Cuarta tanda (Luis, 19-12-2026 19:46: «otras 10 mejoras y añadidos visuales») =======================
+function glyphTex(txt: string, col: string, size = 128) {
+  const cv = document.createElement("canvas"); cv.width = cv.height = size; const c = cv.getContext("2d")!;
+  c.font = `900 ${size * 0.78}px Arial`; c.textAlign = "center"; c.textBaseline = "middle"; c.lineWidth = size * 0.09; c.strokeStyle = "#ffffff";
+  c.strokeText(txt, size / 2, size * 0.54); c.fillStyle = col; c.fillText(txt, size / 2, size * 0.54);
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+const sprite = (map: THREE.Texture, hide: Set<THREE.Material>, scene: THREE.Scene) => {
+  const m = new THREE.SpriteMaterial({ map, transparent: true, depthWrite: false, toneMapped: false }); hide.add(m);
+  const s = new THREE.Sprite(m); s.visible = false; s.userData.air = true; scene.add(s); return s;
+};
+
+/** 1. Bocadillo de pensamiento sobre la cabeza (`think: "TEXTO"` en la mascota): nube con burbujitas que sale con rebote. */
+export function buildThink(scene: THREE.Scene, hide: Set<THREE.Material>, text: string) {
+  const cv = document.createElement("canvas"); cv.width = 512; cv.height = 360; const c = cv.getContext("2d")!;
+  c.fillStyle = "#fff"; c.strokeStyle = "#1d1d22"; c.lineWidth = 10;
+  const blobs = [[256, 150, 150, 105], [140, 150, 85, 75], [372, 150, 85, 75], [200, 95, 80, 60], [312, 95, 80, 60]];
+  blobs.forEach(([x, y, rx, ry]) => { c.beginPath(); c.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); c.stroke(); });
+  blobs.forEach(([x, y, rx, ry]) => { c.beginPath(); c.ellipse(x, y, rx - 5, ry - 5, 0, 0, Math.PI * 2); c.fill(); });
+  [[150, 285, 26], [105, 330, 15]].forEach(([x, y, r]) => { c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill(); c.stroke(); });
+  const words = text.toUpperCase().slice(0, 24).split(" "); const lines: string[] = []; let l = "";
+  for (const w of words) { if ((l + " " + w).trim().length > 12) { lines.push(l.trim()); l = w; } else l += " " + w; } lines.push(l.trim());
+  c.fillStyle = "#1d1d22"; c.textAlign = "center"; c.textBaseline = "middle"; const fs = lines.length > 1 ? 50 : 62; c.font = `900 ${fs}px Montserrat, Arial`;
+  lines.slice(0, 2).forEach((ln, i) => c.fillText(ln, 256, 150 + (i - (Math.min(2, lines.length) - 1) / 2) * fs * 1.05));
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; const s = sprite(t, hide, scene);
+  return { s, update(p: THREE.Vector3 | null, bt: number, side: number) {
+    s.visible = !!p; if (!p) return; const k = popScale(bt * 1.2);
+    s.position.set(p.x + side * 0.62, p.y + 0.3, p.z + 0.15); s.scale.set(0.95 * k, 0.67 * k, 1);   /* nunca en negativo: el texto saldría al revés */
+  } };
+}
+
+/** 2. Gotas de sudor que salen volando de la cabeza (solas con susto, pánico, huida o temblor). */
+export function buildSweat(scene: THREE.Scene) {
+  const g = new THREE.Group(); g.visible = false; g.userData.air = true; scene.add(g);
+  const m = new THREE.MeshToonMaterial({ color: 0x7ad0ff, emissive: 0x2a8ad6, emissiveIntensity: 0.3 });
+  const drops = [...Array(6)].map(() => { const d = new THREE.Mesh(new THREE.SphereGeometry(0.035, 10, 8), m); d.scale.set(1, 1.5, 1); g.add(d); return d; });
+  return { update(on: boolean, p: THREE.Vector3 | null, t: number) {
+    g.visible = on && !!p; if (!g.visible || !p) return; g.position.copy(p);
+    drops.forEach((d, i) => { const u = (t * 1.8 + i / 6) % 1, sd = i % 2 ? 1 : -1, a = 0.6 + 0.5 * rnd(i, 3);
+      d.position.set(sd * (0.15 + 0.45 * u * a), -0.05 + 0.35 * u - 0.6 * u * u, 0.12); d.scale.setScalar(u > 0.85 ? (1 - u) * 6 : 1); d.scale.y *= 1.5; });
+  } };
+}
+export const sweatOn = (pose: string, mood: string) => mood === "scared" || pose === "panic" || pose === "shiver" || (pose === "run" && mood !== "happy");
+
+/** 5. Explosión de dibujos (`fx: "boom"`): bola de fuego naranja que crece detrás, se vuelve humo negro y se va. */
+export function buildBoom(scene: THREE.Scene) {
+  const g = new THREE.Group(); g.visible = false; g.userData.air = true; scene.add(g);
+  const cols = [0xffd23a, 0xff8a1a, 0xff3a1a], fire = cols.map((c) => new THREE.MeshToonMaterial({ color: c, emissive: c, emissiveIntensity: 0.8 })), smoke = new THREE.MeshToonMaterial({ color: 0x3a3a40 });
+  const balls = [...Array(14)].map((_, i) => { const b = new THREE.Mesh(new THREE.SphereGeometry(0.45, 14, 10), fire[i % 3]); g.add(b); b.userData.d = new THREE.Vector3(rnd(i, 1) - 0.5, rnd(i, 2) * 0.8 + 0.1, rnd(i, 3) - 0.5).multiplyScalar(2.4); return b; });
+  return { update(on: boolean, X: number, Z: number, side: number, bt: number) {
+    const u = bt - 0.15; g.visible = on && u >= 0 && u < 1.6; if (!g.visible) return; g.position.set(X + side * 1.4, 0, Z - 1.6);
+    const k = 1 - Math.exp(-u * 7), fade = u < 0.9 ? 1 : Math.max(0, 1 - (u - 0.9) / 0.7);
+    balls.forEach((b, i) => { const d = b.userData.d as THREE.Vector3; b.position.set(d.x * k, 0.6 + d.y * k + u * 0.6, d.z * k);
+      b.material = u > 0.45 + 0.05 * (i % 4) ? smoke : fire[i % 3]; b.scale.setScalar((0.4 + 1.4 * k) * fade * (0.7 + 0.5 * rnd(i, 5))); });
+  } };
+}
+export const BOOM_AT = 0.15;
+
+/** 6. Electrocutado (`fx: "zap"`): rayos azules en zigzag alrededor del cuerpo que cambian 15 veces por segundo. */
+export function buildZap(scene: THREE.Scene, hide: Set<THREE.Material>) {
+  const g = new THREE.Group(); g.visible = false; g.userData.air = true; scene.add(g);
+  const mat = new THREE.LineBasicMaterial({ color: 0x9ae8ff, transparent: true, opacity: 0.95, toneMapped: false }); hide.add(mat);
+  const lines = [...Array(9)].map(() => { const geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(8 * 3), 3)); const l = new THREE.Line(geo, mat); g.add(l); return l; });
+  return { update(on: boolean, X: number, Z: number, t: number) {
+    g.visible = on; if (!on) return; g.position.set(X, 0, Z); const f = Math.floor(t * 15);
+    lines.forEach((l, i) => { const a = l.geometry.attributes.position as THREE.BufferAttribute; let x = (rnd(i, f) - 0.5) * 0.9, y = 0.2 + rnd(i, f + 3) * 1.4, z = 0.25 + rnd(i, f + 5) * 0.2;
+      for (let j = 0; j < 8; j++) { a.setXYZ(j, x, y, z); x += (rnd(i * 8 + j, f) - 0.5) * 0.28; y += (rnd(i * 8 + j, f + 1) - 0.4) * 0.22; z += (rnd(i * 8 + j, f + 2) - 0.5) * 0.08; } a.needsUpdate = true; });
+  } };
+}
+
+/** 7. Cosas que suben flotando a su alrededor (`fx: "hearts|notes|zzz|cash"`): corazones, notas, zetas de dormir o billetes. */
+export const STREAMS: Record<string, [string, string]> = { hearts: ["♥", "#ff3a7a"], notes: ["♪", "#7a3ad6"], zzz: ["Z", "#2a6ad6"], cash: ["$", "#2a9a4a"] };
+export function buildStream(scene: THREE.Scene, hide: Set<THREE.Material>, kind: string) {
+  const [txt, col] = STREAMS[kind] ?? STREAMS.hearts, tex = glyphTex(txt, col);
+  const ss = [...Array(9)].map(() => sprite(tex, hide, scene));
+  return { update(on: boolean, p: THREE.Vector3 | null, t: number) {
+    ss.forEach((s, i) => { s.visible = on && !!p; if (!s.visible || !p) return; const u = (t * 0.55 + i / 9) % 1, sd = (i % 3) - 1;
+      s.position.set(p.x + sd * 0.35 + 0.12 * Math.sin(t * 3 + i), p.y - 0.3 + 1.4 * u, p.z + 0.15); const k = u < 0.15 ? u / 0.15 : u > 0.8 ? (1 - u) / 0.2 : 1; s.scale.setScalar(0.4 * k * (kind === "zzz" ? 0.7 + u : 1)); });
+  } };
+}
+
+/** 8. Onda expansiva en el suelo al caer o aplastarse (anillo que se abre y se apaga). */
+export function buildShock(scene: THREE.Scene, hide: Set<THREE.Material>) {
+  const mat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, depthWrite: false, toneMapped: false }); hide.add(mat);
+  const r = new THREE.Mesh(new THREE.RingGeometry(0.9, 1.0, 40), mat); r.rotation.x = -Math.PI / 2; r.visible = false; r.userData.air = true; scene.add(r);
+  return { update(X: number, Z: number, u: number) {
+    r.visible = u >= 0 && u < 0.45; if (!r.visible) return; r.position.set(X, 0.02, Z); r.scale.setScalar(0.3 + 2.2 * (u / 0.45)); mat.opacity = 0.85 * (1 - u / 0.45);
+  } };
+}
+
+/** Copia transparente del personaje (estela, alma) que copia su pose en cada fotograma. */
+function ghostOf(scene: THREE.Scene, root: THREE.Object3D, color: number, opacity: number) {
+  const mat = new THREE.MeshBasicMaterial({ color, transparent: true, opacity, depthWrite: false });
+  let cl: THREE.Object3D; try { cl = root.clone(true); } catch { return null; }
+  const a: THREE.Object3D[] = [], b: THREE.Object3D[] = []; root.traverse((o) => a.push(o)); cl.traverse((o) => b.push(o));
+  a.forEach((o, j) => { const mm = (b[j] as THREE.Mesh).material as THREE.Material | undefined; if (mm) { if (mm.side === THREE.BackSide || (b[j] as unknown as THREE.Points).isPoints) b[j].visible = false; else (b[j] as THREE.Mesh).material = mat; } });
+  cl.visible = false; cl.userData.air = true; scene.add(cl);
+  return { cl, mat, sync() { a.forEach((o, j) => { const c = b[j]; c.position.copy(o.position); c.quaternion.copy(o.quaternion); c.scale.copy(o.scale); if (c !== cl && (c as THREE.Mesh).material === mat) c.visible = o.visible; }); } };
+}
+
+/** 9. Se le sale el alma (`take: "soul"`): una copia blanca transparente sube despacio desde su cuerpo, balanceándose. */
+export function buildSoul(scene: THREE.Scene, root: THREE.Object3D) {
+  const gh = ghostOf(scene, root, 0xe8f4ff, 0.42);
+  return { update(on: boolean, bt: number, t: number) {
+    if (!gh) return; gh.cl.visible = on; if (!on) return; gh.sync();
+    const u = Math.max(0, bt - 0.2); gh.cl.position.set(root.position.x + 0.12 * Math.sin(t * 2.2), root.position.y + Math.min(1.6, u * 0.7), root.position.z - 0.05);
+    gh.mat.opacity = 0.42 * Math.min(1, u / 0.3);
+  } };
+}
+
+/** 10. Cabezón (`take: "bighead"`): la cabeza crece de golpe ×1,8 con rebote. Se aplica dentro de takePass. */
+export function bigHeadScale(bt: number): number { return 1 + 0.8 * popScale(bt); }

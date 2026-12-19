@@ -389,7 +389,8 @@ rótulo y flecha, para el giro); en la mascota `"pov": true` (plano en primera p
 en el beat para cambiar el color del momento. Más: mascota `"take": "eyes_pop|jaw_drop|steam|heart_eyes|money_eyes|flat"` (reacción
 extrema), `"ride": "cart|scooter|bumper|golf"`, `"sign": "TEXT"`; beat `"slowmo": true`, `"smash": "vase|tv|cake|plate"`, `"tv": "TEXT"`,
 `"panels": 2` o 3 (viñetas de cómic), `"texts": [{{"from": "MOM", "msg": "WHERE ARE YOU"}}]` (notificaciones del móvil) y `"fx": "fireworks"`;
-pose `throw` para lanzar el `prop` (lanza → throw).
+pose `throw` para lanzar el `prop` (lanza → throw). Además `"fx": "boom|zap|hearts|notes|zzz|cash"`, `"spotlight": true`,
+`"lines": "speed|focus"` en el beat; en la mascota `"think": "TEXT"` y `take` `soul`/`bighead`.
 Unas 6 palabras por beat como máximo. Usa solo escenarios 3D toon_* que muestren lo dicho. Prohibido mezclar objetos
 2D o sentarse sin asiento 3D. Reserva insert, crash y push para un cartel o pantalla del escenario que encaje.
 ESCENARIO = LO QUE SE DICE (la revisión visual rechaza si no cuadra): antes de elegir cada bg lee su descripción y comprueba que

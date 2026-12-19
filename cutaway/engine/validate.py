@@ -1033,7 +1033,9 @@ def _kit_props() -> set[str]:
 
 LOOK_GRADES = ("base", "party", "boss", "power", "sad", "night", "sunset", "warm", "cool", "none")   # = Toon3D.GRADES
 GLANCES = ("left", "right", "up", "down", "cam")
-TAKES = ("eyes_pop", "jaw_drop", "steam", "heart_eyes", "money_eyes", "flat")   # = Cartoon.TAKES
+TAKES = ("eyes_pop", "jaw_drop", "steam", "heart_eyes", "money_eyes", "flat", "soul", "bighead")
+FX = ("fireworks", "boom", "zap", "hearts", "notes", "zzz", "cash")   # fireworks/boom/zap + Cartoon.STREAMS
+LINES = ("speed", "focus")   # = Cartoon.TAKES
 RIDES = ("cart", "scooter", "bumper", "golf")   # = Cartoon.RIDES
 SMASHES = ("vase", "tv", "cake", "plate")   # = Cartoon.SMASHES
 
@@ -1060,8 +1062,12 @@ def _look_rules(ep: dict, errs: list[str]) -> None:
             tx = b.get("texts")
             if tx is not None and (not isinstance(tx, list) or not 1 <= len(tx) <= 3 or any(not isinstance(x, dict) or not x.get("from") or not x.get("msg") or len(str(x["msg"])) > 34 for x in tx)):
                 errs.append(f"{where}: texts = 1–3 notificaciones {{\"from\": \"MOM\", \"msg\": \"≤ 34 letras\"}}")
-            if b.get("fx") is not None and (b["fx"] != "fireworks" or not in3d):
-                errs.append(f"{where}: fx «{b['fx']}» no existe (hay: fireworks), solo 3D")
+            if b.get("fx") is not None and (b["fx"] not in FX or not in3d):
+                errs.append(f"{where}: fx «{b['fx']}» no existe (hay: {', '.join(FX)}), solo 3D")
+            if b.get("lines") is not None and (b["lines"] not in LINES or not in3d):
+                errs.append(f"{where}: lines «{b['lines']}» no existe (hay: speed, focus), solo 3D")
+            if b.get("spotlight") is not None and (not isinstance(b["spotlight"], bool) or not in3d):
+                errs.append(f"{where}: spotlight es true/false, solo 3D")
             if b.get("grade") is not None and b["grade"] not in LOOK_GRADES:
                 errs.append(f"{where}: grade «{b['grade']}» no existe (hay: {', '.join(LOOK_GRADES)})")
             gs = b.get("graphic") if isinstance(b.get("graphic"), list) else [b.get("graphic")]
@@ -1072,6 +1078,8 @@ def _look_rules(ep: dict, errs: list[str]) -> None:
                     errs.append(f"{where}: take «{g['take']}» no existe (hay: {', '.join(TAKES)})")
                 if g.get("ride") is not None and (g["ride"] not in RIDES or not in3d):
                     errs.append(f"{where}: ride «{g['ride']}» no existe o no es 3D (hay: {', '.join(RIDES)})")
+                if g.get("think") is not None and (not isinstance(g["think"], str) or not 1 <= len(g["think"]) <= 24):
+                    errs.append(f"{where}: think es el texto del bocadillo de pensamiento (1–24 letras)")
                 if g.get("sign") is not None and (not isinstance(g["sign"], str) or not 1 <= len(g["sign"]) <= 18):
                     errs.append(f"{where}: sign es el texto del cartel en la mano (1–18 letras)")
                 if g.get("glance") is not None and g["glance"] not in GLANCES:
