@@ -1,0 +1,27 @@
+{
+  "episode_id": "2026-12-19-hotdog-hero-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b26f65eba690c34a1fe1e22",
+      "cover_s": 2.67
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b26f65e8853afb10bea6730",
+      "cover_s": 2.67
+    },
+    "youtube": {
+      "ok": true,
+      "via": "direct",
+      "post_id": "APAuZCEAyuM",
+      "url": "https://youtube.com/shorts/APAuZCEAyuM",
+      "privacy": "private"
+    }
+  },
+  "due_at": "2026-12-19T22:59:48.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1797715548/mayday/episodes/2026-12-19-hotdog-hero-01-en/222fdd41babcc9a63f44.mp4"
+}
