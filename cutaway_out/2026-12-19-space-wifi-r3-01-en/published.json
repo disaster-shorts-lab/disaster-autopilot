@@ -1,0 +1,20 @@
+{
+  "episode_id": "2026-12-19-space-wifi-r3-01-en",
+  "mode": "now",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b26b7968853afb10bd39c65",
+      "cover_s": 1.83
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b26b7a18853afb10bd3a0f6",
+      "cover_s": 1.83
+    }
+  },
+  "due_at": null,
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1797699476/mayday/episodes/2026-12-19-space-wifi-r3-01-en/d7b6e7ba51f04e9170d4.mp4"
+}
