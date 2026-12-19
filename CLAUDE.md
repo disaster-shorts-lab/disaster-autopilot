@@ -201,6 +201,11 @@ Cambios grandes de aspecto (rediseñar personajes, estilo nuevo, personajes nuev
   9. Portada = el beat con más acción y cara más exagerada (`packaging.cover_time`, nunca el avance); título puntuado (`packaging.score_title`,
      mínimo 55/100 desde el 20-12, con consejos). 10. Hora por red: el análisis diario calcula la mejor franja de TikTok e Instagram y, con datos
      claros (≥ 5 vídeos por franja y +25 %), guarda `humor.network_offsets` (±4 h; YouTube nunca se mueve) que usa la publicación (`best_hours.py`).
+- **Movimiento de dibujos que se ve bien** (Luis, 19-12-2026: «que parezcan de dibujos y se vean bien; que el movimiento no te eche para atrás»):
+  cada pose nueva sale DESDE la del beat anterior (`Person3D.from`; antes los brazos bajaban a cero y volvían a subir en cada beat) con
+  anticipación de 2 fotogramas, arco rápido y rebote del ~10 % que se asienta en 0,35 s (`spring`); en las poses quietas los brazos derivan
+  2–4° y el del gesto marca el ritmo de la voz (`alive`); el peso pasa de un pie a otro, la cabeza asiente al hablar y al llegar andando las
+  piernas se asientan (`settle`); al andar y correr los hombros giran contra las piernas. Vale para Earl, Rocco, Gary, la familia y el reparto.
 - **Objetos de mano** (18-12-2026): además de los de cada personaje, Earl, Rocco y Gary pueden llevar `prop`: burger, hotdog, coffee, taco, bag, megaphone, trophy, cash, popcorn, foam_finger (`COMMON_PROPS`, tamaño de dibujo animado). Van en la mano del brazo levantado (megáfono, trofeo y mano de espuma lucen con `point`/`cheer`).
 - **Equipación de parodia** (18-12-2026): en el gráfico mascota de Earl/Rocco, `"outfit": {"kind": "jersey", "c1": "#552583", "c2": "#fdb927", "num": "23", "scarf": true}` (colores del equipo y número; nunca escudo ni nombre oficial). Para fans de la NBA, NFL, NASCAR…
 - Escenarios 3D de dibujos (`toon_*`, `Toon3D.tsx`) y Earl 3D de dibujos (`buildEarl3D`) al 33 % del alto; acabado «clay»; objetos hechos de
