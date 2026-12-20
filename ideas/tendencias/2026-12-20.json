@@ -1,0 +1,73 @@
+{
+ "date": "2026-12-20",
+ "trends": [
+  "colts vs titans",
+  "who is mackenzie scott",
+  "charlton athletic women vs arsenal w.f.c. standings",
+  "knicks mikal bridges trade rumors",
+  "crystal palace",
+  "darío osorio",
+  "national weather service",
+  "santa barbara half marathon",
+  "cedric doumbe",
+  "noaa"
+ ],
+ "ideas": [
+  {
+   "title": "POV: You're trying to find the NFL game on TV",
+   "premise": "What if the quest to find which streaming service is airing the football game became a national treasure hunt?",
+   "cold_open": "Why is the game on a cooking channel?!",
+   "beats": [
+    "Earl subscribes to fourteen different streaming services just to find the kick-off.",
+    "He discovers the game is actually only airing on a smart-fridge proprietary app.",
+    "To bypass the blackout, he builds a 50-foot antenna out of recycled soda cans and aluminum foil.",
+    "The signal is so strong he accidentally intercepts top-secret communications from a submarine.",
+    "He ends up coaching a professional water polo team in Nebraska by mistake."
+   ],
+   "trend": "colts vs titans",
+   "source": "google-trends-us · gemini/gemini-3-flash-preview"
+  },
+  {
+   "title": "POV: You're waiting for the Northern Lights",
+   "premise": "What if a suburban dad became obsessed with a NOAA aurora alert and turned his backyard into an observatory?",
+   "cold_open": "The sky is about to get spicy!",
+   "beats": [
+    "Earl cuts the power to the entire neighborhood to eliminate 'light pollution.'",
+    "He mistakes his neighbor’s new LED bug zapper for a rare G5 geomagnetic storm.",
+    "He starts a livestream claiming he can talk to the aurora using a kazoo.",
+    "A group of confused tourists arrive in his driveway thinking his house is a portal to Norway.",
+    "Earl retires from society to become a full-time professional cloud-shouter."
+   ],
+   "trend": "noaa",
+   "source": "google-trends-us · gemini/gemini-3-flash-preview"
+  },
+  {
+   "title": "POV: Your office starts 'NBA-style' trading",
+   "premise": "What if everyday corporate employees were subject to the same 'up for grabs' trade rumors as professional basketball players?",
+   "cold_open": "I just got traded for a toaster!",
+   "beats": [
+    "Earl hears a rumor he’s being traded to the 'Breakroom Replenishment' team for a box of paperclips.",
+    "He hires a high-profile agent to negotiate his 'performance-based' coffee break incentives.",
+    "He gets 'scouted' by a rival lemonade stand run by an ambitious poodle.",
+    "The trade falls through because he failed his physical due to 'excessive bagel consumption.'",
+    "He ends up as a professional competitive sleeper in a mattress store window."
+   ],
+   "trend": "knicks mikal bridges trade rumors",
+   "source": "google-trends-us · gemini/gemini-3-flash-preview"
+  },
+  {
+   "title": "POV: You take 'Organic Hydration' too far",
+   "premise": "What if the hallucinations from a half-marathon were actually caused by a 'wellness' drink made of swamp water and positive vibes?",
+   "cold_open": "It’s not a hallucination, it’s a vision!",
+   "beats": [
+    "Earl signs up for a marathon but forgets to train, relying entirely on 'bio-hacking' gummies.",
+    "At mile three, he starts seeing the finish line as a giant, talking gluten-free muffin.",
+    "He tries to 'draft' behind a passing pigeon to save his aerobic energy.",
+    "He accidentally wins the race because he thought he was being chased by a sentient lawnmower.",
+    "He is disqualified after it’s discovered his 'running shoes' were actually just two hollowed-out loaves of sourdough."
+   ],
+   "trend": "santa barbara half marathon",
+   "source": "google-trends-us · gemini/gemini-3-flash-preview"
+  }
+ ]
+}
