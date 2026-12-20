@@ -160,6 +160,7 @@ La tarea programada «Mejora del motor por bloques» hace cada hora UNA tarea de
 personajes, escenarios, cámara, acciones, fluidez, sonido, gancho, robustez, datos). Ese archivo es la memoria entre ejecuciones: candado
 (`EN CURSO`/`LIBRE`), ramas en espera `taller/<nombre>` cuando hay producción en marcha, y diario. Al acabarse las tareas, revisión nueva y
 ciclo nuevo. Cualquier sesión que mejore el motor a mano: mira el candado antes y apunta lo hecho en el diario. Pausa: archivo `mejoras/PAUSA_MEJORAS`.
+- B9 (20-12): **guardar estado desde un flujo** = hacer el commit y `bash scripts/dev/git_save.sh "mensaje de error"` (nunca un bucle de `git pull --rebase` a mano: se atasca con un conflicto). Mezcla `_testlane.json`, `_produced.json` y `_performance.json` por estructura (`json_merge.py`). En ORYNAX los flujos `motor-*.yml` cambiados se instalan a mano con `install_motor.py`.
 - B9 (20-12): `cutaway/tests/test_errores_controles.py` = controles de errores de `docs/errores.md` que solo tenían instrucción: listas de reparto iguales en validador/`Toon3D`/`InfoScene`/`Comedy`, pruebas sin `dutch` en exteriores del kit (`testlane.autofix` → `orbit`) y render con el commit revisado (`prod/<id>`, `inputs.sha`).
 
 ## Humor de Earl (Luis, 11–12-12-2026)

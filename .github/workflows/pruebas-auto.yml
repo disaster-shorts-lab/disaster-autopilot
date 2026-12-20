@@ -104,11 +104,8 @@ jobs:
           else
             git add episodes/_testlane.json; git commit -qm "prueba ${{ steps.d.outputs.hhmm }}: ronda de guion fallida" || true
           fi
-          for i in 1 2 3 4 5; do
-            git pull -q --rebase origin main && git push -q origin HEAD:main && break
-            if [ "$i" = 5 ]; then echo "::error::No se guardó el guion o su estado en main"; exit 1; fi
-            sleep $((i * 7))
-          done
+          # 19-12-2026: el bucle de «pull --rebase» se atascaba con un conflicto en _testlane.json; git_save.sh lo mezcla por estructura
+          bash scripts/dev/git_save.sh "No se guardó el guion o su estado en main"
           [ -n "$EP" ] && echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT" || true
       - name: Ronda de guion fallida → otra ronda ya (sin esperar al cron, que llega con horas de retraso)
         # 15-12-2026: Gemini dio 503 (saturado) en la ronda 1 de la prueba de las 17:00 y la ronda 2 dependía del cron.

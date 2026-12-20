@@ -9,7 +9,7 @@ y lo apunta aquí. Este archivo es la memoria entre ejecuciones: cada sesión em
 ## Candado
 <!-- Una sola línea. La ejecución que empieza escribe «EN CURSO desde AAAA-MM-DDTHH:MM (Madrid): <tarea>» y la sube ANTES de trabajar;
      al acabar la deja en «LIBRE». Un «EN CURSO» de hace más de 90 min se considera caído y se puede pisar. -->
-EN CURSO desde 2026-12-20T23:50 (Madrid): B9 · fallos de producción de los últimos 7 días
+LIBRE
 
 ## Ramas en espera
 <!-- Cambios de gráficos terminados que no se pudieron subir a main porque había una producción en marcha (`prod_busy.py` = 1).
@@ -83,7 +83,10 @@ Marcas: `[ ]` pendiente · `[x] AAAA-MM-DD qué se hizo` · `[~] a medias: qué 
 - [ ] Controles que faltan de `docs/errores.md`: prueba de texto de `install_motor.py`/`motor-sync` (integra solo `motor/` y reintenta con `pull --rebase`), de `pruebas-auto.yml` (relanzar solo con `busy`) y que ningún script/flujo nuevo espere Actions con bucles de `sleep`.
 - [ ] `validate`: avisar (no bloquear) de `cam: dutch` en exteriores del kit también en los guiones de YouTube, con el arreglo (`orbit`/`track`).
 - [ ] Código duplicado o sistemas que se pisan en `cutaway/render/src` (dos sitios que deciden la misma cosa): lista y unificar el peor.
-- [ ] Fallos de producción de los últimos 7 días (runs de Actions en rojo, QA que rechazó): causa de cada uno y arreglo de la más repetida.
+- [x] 2026-12-20 19 runs en rojo en 7 días (Earl). Producción: 4 por QA (18-12 ×2 «cambio de composición»/duración; 20-12 ×2 «1 fotograma roto» de la transición `blink`) y 1 por hoja de planos (main se movió): los tres ya estaban arreglados (filas del 19 y 20-12 de `errores.md`); los 2 de «Publicar» del 20-12 son la puerta del QA haciendo su trabajo. **Sin arreglar hasta hoy:** guardado de estado atascado por conflicto en `_testlane.json` (19-12) → `git_save.sh` + `json_merge.py`. Pruebas 14–17-12: 5 `record` en rojo = pruebas rechazadas (aviso), no fallo.
+- [ ] Pasar a `git_save.sh` los otros bucles de «commit → pull --rebase → push» (`trends-daily.yml`, `viral-analyze.yml`, `viral-weekly.yml`) y revisar que los de «pull → cambiar → push» (`auto-produce`, `auto-confirm`, `record` de pruebas) no pueden atascarse.
+- [ ] ORYNAX: instalar los flujos cambiados (`python scripts/dev/install_motor.py <repo>`) para que `motor-pruebas-auto.yml` use `git_save.sh`, y repetir allí el repaso de runs en rojo (necesita acceso al repo).
+- [ ] Que el job `record` de las pruebas no salga en rojo cuando solo apunta una prueba rechazada que se va a corregir sola (ensucia la lista de fallos y esconde los de verdad).
 - [ ] Tiempo de las pruebas (`pytest`, `tsc`, `check_sets`): si pasan de 5 min, acelerarlas sin quitar controles.
 
 ### B10 · Datos → cambios (`episodes/_performance.json`, `experiments.py`, `ideas/virales/`)
@@ -110,3 +113,4 @@ Cuando no quede ninguna tarea `[ ]` (las `[?]` no cuentan), la ejecución de esa
 - 2026-12-20 23:35 · B9 · errores sin control automático (se saltó B1–B8: esta ejecución no tenía acceso a ORYNAX para `prod_busy`/pruebas con Rocco, así que nada de gráficos) · subido a main; **sin lanzar `motor-sync`** (sin acceso): lo recogerá la sincronización diaria · ver commit «B9: controles de errores»
 - 2026-12-20 23:42 · B10 · experiments report (Earl) · nada que retirar; el informe marca la franja de ruido y la cifra plana · subido a main (sin `motor-sync`: sin acceso a ORYNAX) · ver commit «B10: franja de ruido»
 - 2026-12-20 23:48 · B10 · cifra objetivo de producción = % visto · subido a main (sin `motor-sync`: sin acceso a ORYNAX) · ver commit «B10: producción se puntúa con el % visto»
+- 2026-12-20 23:52 · B9 · fallos de producción de 7 días · lo repetido ya estaba arreglado; arreglado el guardado de estado atascado (`git_save.sh` + `json_merge.py`) · subido a main (sin `motor-sync`: sin acceso a ORYNAX) · ver commit «B9: guardado de estado»

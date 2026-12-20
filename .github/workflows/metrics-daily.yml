@@ -65,5 +65,4 @@ jobs:
           git add episodes/_performance.json analisis/ channel.json 2>/dev/null || git add episodes/_performance.json
           git diff --cached --quiet && { echo "sin cambios"; exit 0; }
           git commit -qm "Cifras diarias: _performance.json"
-          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 5; done
-          exit 1
+          bash scripts/dev/git_save.sh "No se guardaron las cifras del día en main" 3
