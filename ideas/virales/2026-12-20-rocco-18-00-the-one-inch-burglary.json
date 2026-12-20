@@ -1,0 +1,388 @@
+{
+  "url": "https://www.youtube.com/shorts/nzbkkEZFM8g",
+  "slot": "rocco-18:00",
+  "model": "gemini/gemini-3-flash-preview",
+  "title": "The One-Inch Burglary",
+  "duration_s": 59.0,
+  "why_viral": "The premise is a unique psychological prank that feels both genius and absurd. Fast-paced narration and clear visual escalation maintain high engagement. The twist ending provides a satisfying 'ah-ha' moment for the viewer.",
+  "hook": {
+    "first_seconds": "A masked figure sneaks into a house window.",
+    "on_screen_text": "snuck",
+    "technique": "Narrative mystery and immediate conflict."
+  },
+  "structure": [
+    {
+      "part": "hook",
+      "t0": 0.0,
+      "t1": 2.4,
+      "what": "Burglar enters house; premise is introduced."
+    },
+    {
+      "part": "setup",
+      "t0": 2.4,
+      "t1": 8.0,
+      "what": "Explaining the one-inch movement and initial lack of notice."
+    },
+    {
+      "part": "escalation 1",
+      "t0": 8.0,
+      "t1": 22.3,
+      "what": "Furniture blocks doors; police are called and skeptical."
+    },
+    {
+      "part": "escalation 2",
+      "t0": 22.3,
+      "t1": 33.6,
+      "what": "Locks don't work; bed moves; daughter hears noises."
+    },
+    {
+      "part": "escalation 3",
+      "t0": 33.6,
+      "t1": 43.6,
+      "what": "Dad stays up with a bat but wakes up moved."
+    },
+    {
+      "part": "explanation",
+      "t0": 43.6,
+      "t1": 47.5,
+      "what": "Family breaks down and sells the house."
+    },
+    {
+      "part": "payoff",
+      "t0": 47.5,
+      "t1": 57.5,
+      "what": "Burglar reveals himself as the buyer with a key."
+    },
+    {
+      "part": "loop",
+      "t0": 57.5,
+      "t1": 59.0,
+      "what": "Burglar enjoys the house, restarting the sequence."
+    }
+  ],
+  "shots": [
+    {
+      "t0": 0.0,
+      "t1": 1.0,
+      "shot": "wide",
+      "camera": "static",
+      "who": "Masked figure in black",
+      "where": "Outside house at night",
+      "action": "Sneaking near AC unit",
+      "text": "snuck (yellow)",
+      "narration": "Man sneaks into a house every night.",
+      "words": 7,
+      "sound": "Night ambient",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 1.0,
+      "t1": 2.0,
+      "shot": "medium",
+      "camera": "push in",
+      "who": "Masked figure",
+      "where": "Window frame",
+      "action": "Climbing into the house",
+      "text": "house (yellow)",
+      "narration": "He moves everything one inch left.",
+      "words": 6,
+      "sound": "Window slide",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 2.0,
+      "t1": 4.1,
+      "shot": "medium",
+      "camera": "glide left",
+      "who": "Masked figure",
+      "where": "Living room",
+      "action": "Pushing a red sofa",
+      "text": "single (yellow)",
+      "narration": "He moves every single thing one inch.",
+      "words": 7,
+      "sound": "Sofa drag",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 4.1,
+      "t1": 5.6,
+      "shot": "close",
+      "camera": "static",
+      "who": "Masked figure's hand",
+      "where": "Floor",
+      "action": "Measuring sofa leg with ruler",
+      "text": "inch (yellow)",
+      "narration": "Moves it exactly one inch left.",
+      "words": 6,
+      "sound": "Tick",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 5.6,
+      "t1": 8.5,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Dad, Cat, Mom",
+      "where": "Living room",
+      "action": "Watching TV obliviously",
+      "text": "notices (yellow)",
+      "narration": "First night, nobody notices the change.",
+      "words": 6,
+      "sound": "TV mumbles",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 8.5,
+      "t1": 14.5,
+      "shot": "wide",
+      "camera": "static",
+      "who": "Dad",
+      "where": "Kitchen",
+      "action": "Staring at fridge blocking door",
+      "text": "DON'T MOVE! (sign)",
+      "narration": "By week's end, fridge blocks the door.",
+      "words": 7,
+      "sound": "Thud",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 14.5,
+      "t1": 18.0,
+      "shot": "medium",
+      "camera": "whip",
+      "who": "Police officer",
+      "where": "Living room",
+      "action": "Checking the sofa leg",
+      "text": "officer (yellow)",
+      "narration": "Police officer inspects the furniture movement.",
+      "words": 7,
+      "sound": "Whip sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 18.0,
+      "t1": 22.1,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Police officer",
+      "where": "Living room",
+      "action": "Laughing at the dad",
+      "text": "laughs (yellow)",
+      "narration": "Officer laughs and leaves the scene.",
+      "words": 6,
+      "sound": "Laughter",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 22.1,
+      "t1": 25.4,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Mom and Dad",
+      "where": "Living room window",
+      "action": "Locking windows frantically",
+      "text": "door (yellow)",
+      "narration": "They lock every single door nightly.",
+      "words": 6,
+      "sound": "Lock click",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 25.4,
+      "t1": 30.2,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Mom and Dad",
+      "where": "Bedroom",
+      "action": "Waking up as bed hits wall",
+      "text": "further (yellow)",
+      "narration": "Furniture still creeps further each morning.",
+      "words": 7,
+      "sound": "Wall bump",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 30.2,
+      "t1": 33.6,
+      "shot": "medium",
+      "camera": "zoom punch",
+      "who": "Daughter",
+      "where": "Daughter's bedroom",
+      "action": "Hiding under covers",
+      "text": "3:00 am (clock)",
+      "narration": "Daughter hears sliding sounds at 3am.",
+      "words": 6,
+      "sound": "Eerie slide",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 33.6,
+      "t1": 38.6,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Dad with baseball bat",
+      "where": "Living room sofa",
+      "action": "Waiting in the dark",
+      "text": "baseball (yellow)",
+      "narration": "Dad camps on sofa with bat.",
+      "words": 6,
+      "sound": "Owl hoot",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 38.6,
+      "t1": 42.1,
+      "shot": "close",
+      "camera": "static",
+      "who": "Sofa legs",
+      "where": "Floor",
+      "action": "Sofa moving with Dad on it",
+      "text": "inch (yellow)",
+      "narration": "Sofa moves an inch with him.",
+      "words": 6,
+      "sound": "Creak",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 42.1,
+      "t1": 46.5,
+      "shot": "aerial",
+      "camera": "pull out",
+      "who": "Dad",
+      "where": "Living room",
+      "action": "Couch now in middle of room",
+      "text": "month (yellow)",
+      "narration": "Couch is halfway across the room.",
+      "words": 6,
+      "sound": "Fast forward effect",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 46.5,
+      "t1": 49.6,
+      "shot": "wide",
+      "camera": "static",
+      "who": "Dad",
+      "where": "Front yard",
+      "action": "Putting up 'For Sale' sign",
+      "text": "FOR SALE (sign)",
+      "narration": "They sell the house for half.",
+      "words": 6,
+      "sound": "Hammering",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 49.6,
+      "t1": 53.3,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Dad and Burglar (unmasked)",
+      "where": "Front yard",
+      "action": "Shaking hands over sale",
+      "text": "him (yellow)",
+      "narration": "The buyer is the original seller.",
+      "words": 6,
+      "sound": "Cash register",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 53.3,
+      "t1": 56.5,
+      "shot": "insert",
+      "camera": "push in",
+      "who": "Burglar's hand",
+      "where": "Black background",
+      "action": "Holding a spare house key",
+      "text": "key (yellow)",
+      "narration": "He kept a spare key secretly.",
+      "words": 6,
+      "sound": "Sparkle chime",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 56.5,
+      "t1": 59.0,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Burglar and Cat",
+      "where": "Living room sofa",
+      "action": "Burglar relaxing on sofa",
+      "text": "half (yellow)",
+      "narration": "He bought it back at half-price.",
+      "words": 6,
+      "sound": "Sigh",
+      "transition_out": "none"
+    }
+  ],
+  "pacing": {
+    "words_per_second": 2.9,
+    "cuts": 17,
+    "avg_shot_s": 3.4,
+    "longest_shot_s": 6.0,
+    "camera_never_still": true,
+    "captions": "Fast-appearing, single-word or short-phrase captions, bottom-center, yellow text.",
+    "voice": "Narrative, energetic, rhythmic, and deadpan.",
+    "music": "Quirky, low-fi rhythmic track with subtle suspense."
+  },
+  "characters": [
+    {
+      "role": "hero",
+      "look": "Black-clad burglar with a mask, later a bearded man in a yellow jacket.",
+      "acting": "Methodical, sneaky, and ultimately smug."
+    },
+    {
+      "role": "victim",
+      "look": "Tall stick-figure man with glasses and green shirt.",
+      "acting": "Starts oblivious, ends paranoid and defeated."
+    }
+  ],
+  "locations": [
+    "Residential front yard",
+    "Animated living room",
+    "Checkered kitchen",
+    "Bedroom"
+  ],
+  "props_and_gags": [
+    "Ruler for measuring movement",
+    "Fridge blocking a door",
+    "Bed pressed against a wall",
+    "Baseball bat and headlamp",
+    "For Sale sign"
+  ],
+  "recreate_needs": {
+    "sets": [
+      "Suburban house exterior",
+      "Standard living room",
+      "Kitchen",
+      "Master bedroom"
+    ],
+    "secondary_characters": [
+      "Wife",
+      "Daughter",
+      "Cat",
+      "Police Officer"
+    ],
+    "props": [
+      "Sofa",
+      "Refrigerator",
+      "Gold key",
+      "Measuring tape"
+    ],
+    "effects": [
+      "Sliding dust trails",
+      "Day-to-night transitions"
+    ]
+  },
+  "recipe": [
+    "Establish a weird, small recurring action immediately.",
+    "Show the victim's confusion through visual 'proof' (ruler).",
+    "Use a time-lapse effect to show cumulative changes.",
+    "Incorporate a skeptical authority figure for humor.",
+    "Raise the stakes with a nighttime 'confrontation' that fails.",
+    "Use a breaking point (selling the house) as the climax.",
+    "Reveal the perpetrator's motive in a quick flashback.",
+    "Show the perpetrator's cleverness as the final 'win'.",
+    "Match fast narration to quick visual cuts.",
+    "End with a circular reference to the start."
+  ]
+}

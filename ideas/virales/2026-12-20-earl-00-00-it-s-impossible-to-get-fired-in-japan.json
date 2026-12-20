@@ -1,0 +1,268 @@
+{
+  "url": "https://www.youtube.com/shorts/0m6G8pDtzNs",
+  "slot": "earl-00:00",
+  "model": "gemini/gemini-3.5-flash",
+  "title": "It's Impossible to Get Fired in Japan",
+  "duration_s": 60.0,
+  "why_viral": "Explores a shocking cultural phenomenon about corporate isolation rooms. Dynamic animation and a sudden tone shift from dream job to psychological isolation keep viewers engaged until the end.",
+  "hook": {
+    "first_seconds": "Red employee fire button pushed, ejecting worker through roof.",
+    "on_screen_text": "impossible / fired",
+    "technique": "Absurd visual gag paired with a bold provocative premise."
+  },
+  "structure": [
+    {
+      "part": "hook",
+      "t0": 0.0,
+      "t1": 4.5,
+      "what": "Japan firing law myth vs reality hook."
+    },
+    {
+      "part": "setup",
+      "t0": 4.5,
+      "t1": 17.5,
+      "what": "Employee escorted to the empty isolation room."
+    },
+    {
+      "part": "escalation 1",
+      "t0": 17.5,
+      "t1": 28.5,
+      "what": "Initial joy turns to subtle social ostracization."
+    },
+    {
+      "part": "escalation 2",
+      "t0": 28.5,
+      "t1": 42.5,
+      "what": "Bonding with long-term isolation roommate."
+    },
+    {
+      "part": "escalation 3",
+      "t0": 42.5,
+      "t1": 49.0,
+      "what": "Roommate mysteriously vanishes."
+    },
+    {
+      "part": "explanation",
+      "t0": 49.0,
+      "t1": 60.0,
+      "what": "Explaining the legal loophole and psychological quitting tactic."
+    }
+  ],
+  "shots": [
+    {
+      "t0": 0.0,
+      "t1": 1.5,
+      "shot": "medium",
+      "camera": "push in",
+      "who": "Boss pressing big red button",
+      "where": "Office",
+      "action": "Employee chair ejects into ceiling",
+      "text": "center yellow bold captions",
+      "narration": "Impossible to get fired in Japan",
+      "words": 6,
+      "sound": "ejection sound sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 1.5,
+      "t1": 4.5,
+      "shot": "close",
+      "camera": "static",
+      "who": "Smiling boss with key",
+      "where": "Executive office",
+      "action": "Boss holds up storage room key mischievously",
+      "text": "center yellow captions",
+      "narration": "Companies found something way worse",
+      "words": 5,
+      "sound": "key jingle sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 4.5,
+      "t1": 7.5,
+      "shot": "medium",
+      "camera": "glide right",
+      "who": "Boss and employee stick figures",
+      "where": "Office hallway to isolated room",
+      "action": "Boss leads employee to door marked Career Development Room",
+      "text": "center yellow captions",
+      "narration": "Boss walks employee to a tiny room",
+      "words": 7,
+      "sound": "footsteps sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 7.5,
+      "t1": 13.5,
+      "shot": "wide",
+      "camera": "push in",
+      "who": "Employee and phone-scrolling worker",
+      "where": "Banishment room",
+      "action": "Worker sits feet up scrolling phone without tasks",
+      "text": "center yellow captions",
+      "narration": "No computer, no work, just a clock and scrolling worker",
+      "words": 10,
+      "sound": "clock ticking sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 13.5,
+      "t1": 17.5,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Boss holding empty box",
+      "where": "Banishment room doorway",
+      "action": "Boss opens empty box showing duties are nothing",
+      "text": "center yellow captions",
+      "narration": "Your job is to sit here until six doing nothing",
+      "words": 10,
+      "sound": "pop sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 17.5,
+      "t1": 21.5,
+      "shot": "medium",
+      "camera": "zoom punch",
+      "who": "Employee and worker lounging",
+      "where": "Banishment room",
+      "action": "Both lay back happily enjoying getting paid",
+      "text": "center yellow captions",
+      "narration": "At first it feels like paid vacation paradise",
+      "words": 7,
+      "sound": "cheering sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 21.5,
+      "t1": 28.5,
+      "shot": "medium",
+      "camera": "glide left",
+      "who": "Employee walking past former peers",
+      "where": "Main office floor",
+      "action": "Coworkers stare, inbox shows empty, old desk reassigned",
+      "text": "center yellow captions",
+      "narration": "Coworkers stare, emails vanish, desk given away",
+      "words": 7,
+      "sound": "cricket sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 28.5,
+      "t1": 33.0,
+      "shot": "close",
+      "camera": "push in",
+      "who": "Boss peeking through doorway",
+      "where": "Banishment room door",
+      "action": "Boss grins and asks how new role is going",
+      "text": "center yellow captions",
+      "narration": "Boss checks in with a smile every Friday",
+      "words": 8,
+      "sound": "creak sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 33.0,
+      "t1": 42.5,
+      "shot": "wide",
+      "camera": "static",
+      "who": "Two employees with tropical drinks",
+      "where": "Banishment room desk",
+      "action": "Both toast cocktails feeling content staying put",
+      "text": "center yellow captions",
+      "narration": "Roommate did this for years and seemed happy",
+      "words": 8,
+      "sound": "clink sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 42.5,
+      "t1": 49.0,
+      "shot": "medium",
+      "camera": "push in",
+      "who": "Employee standing alone",
+      "where": "Empty banishment room",
+      "action": "Roommate's desk cleared out unexpectedly",
+      "text": "center yellow captions",
+      "narration": "One day roommate vanishes without explanation",
+      "words": 6,
+      "sound": "dramatic sting sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 49.0,
+      "t1": 60.0,
+      "shot": "close",
+      "camera": "glide down",
+      "who": "Boss flipping electrical switches",
+      "where": "Breaker panel outside room",
+      "action": "Boss turns off switches labeled Hope, Wi-Fi, Friends",
+      "text": "center yellow captions",
+      "narration": "Labor law prevents firing so companies break morale until quitting",
+      "words": 10,
+      "sound": "switch flip sfx",
+      "transition_out": "none"
+    }
+  ],
+  "pacing": {
+    "words_per_second": 2.1,
+    "cuts": 10,
+    "avg_shot_s": 5.4,
+    "longest_shot_s": 11.0,
+    "camera_never_still": false,
+    "captions": "Center bottom yellow single-word bold animated captions",
+    "voice": "Upbeat, energetic storytelling male narrator",
+    "music": "Light comedic background track building to subtle mystery"
+  },
+  "characters": [
+    {
+      "role": "hero",
+      "look": "Minimalist blue-shirt stick figure with ID badge",
+      "acting": "Confused, happy, then lonely"
+    },
+    {
+      "role": "mocker",
+      "look": "Stick figure boss in black suit and red tie",
+      "acting": "Scheming smile and sly gestures"
+    }
+  ],
+  "locations": [
+    "Japanese office space",
+    "Career Development isolation room"
+  ],
+  "props_and_gags": [
+    "Ejection seat fire button",
+    "Empty box presentation",
+    "Cocktails at work desk",
+    "Breaker box switches labeled Hope and Wi-Fi"
+  ],
+  "recreate_needs": {
+    "sets": [
+      "Corporate open office floor",
+      "Windowless green storage room"
+    ],
+    "secondary_characters": [
+      "Phone scrolling roommate",
+      "Replaced desk worker"
+    ],
+    "props": [
+      "Fire button desk",
+      "Tropical cocktails",
+      "Custom labeled breaker box"
+    ],
+    "effects": [
+      "Ceiling ejection pop effect",
+      "Switch flip UI elements"
+    ]
+  },
+  "recipe": [
+    "Start with a bizarre law or cultural myth hook.",
+    "Introduce an unexpected loop-hole solution.",
+    "Present initial situation as a dream/win.",
+    "Escalate with subtle negative social consequences.",
+    "Add a partner character who normalizes the absurd setup.",
+    "Deliver a sudden turn when the partner disappears.",
+    "Explain the dark strategic truth behind the system.",
+    "End with a punchy conclusion on human psychology."
+  ]
+}

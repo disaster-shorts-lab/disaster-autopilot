@@ -1,0 +1,269 @@
+{
+  "url": "https://www.youtube.com/shorts/LC8hYwUZ-kU",
+  "slot": "rocco-23:00",
+  "model": "gemini/gemini-3.5-flash",
+  "title": "The Fastest Gun in the West",
+  "duration_s": 56.0,
+  "why_viral": "Engaging storytelling subverts classic Western tropes using psychological science. Visual cartoon style keeps energy high. Clear, satisfying explanation creates strong rewatch value.",
+  "hook": {
+    "first_seconds": "Red cowboy shoots gun rapid fire while bullet zips.",
+    "on_screen_text": "fastest had one Never first",
+    "technique": "Action start with immediate core premise state."
+  },
+  "structure": [
+    {
+      "part": "hook",
+      "t0": 0.0,
+      "t1": 3.7,
+      "what": "Introduce the golden rule: never draw first."
+    },
+    {
+      "part": "setup",
+      "t0": 3.7,
+      "t1": 13.5,
+      "what": "Showdown with Slow Eddie offering 'After you'."
+    },
+    {
+      "part": "escalation 1",
+      "t0": 13.5,
+      "t1": 25.5,
+      "what": "Fastest drawer instantly loses despite Eddie's slowness."
+    },
+    {
+      "part": "escalation 2",
+      "t0": 25.5,
+      "t1": 30.7,
+      "what": "Outlaws from afar suffer the exact same defeat."
+    },
+    {
+      "part": "explanation",
+      "t0": 30.7,
+      "t1": 50.8,
+      "what": "Analogy of reflex catching a falling phone vs conscious choice delay."
+    },
+    {
+      "part": "payoff",
+      "t0": 50.8,
+      "t1": 56.0,
+      "what": "Eddie relies purely on involuntary reaction time."
+    }
+  ],
+  "shots": [
+    {
+      "t0": 0.0,
+      "t1": 1.3,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Red cowboy stick figure",
+      "where": "Western town street",
+      "action": "Fires revolver fast.",
+      "text": "1-2 words yellow bottom",
+      "narration": "Fastest gun in the West had one rule.",
+      "words": 8,
+      "sound": "gunshot sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 1.3,
+      "t1": 3.7,
+      "shot": "medium",
+      "camera": "glide right",
+      "who": "Slow Eddie stick figure",
+      "where": "Town street",
+      "action": "Bullet flies past standing Eddie.",
+      "text": "1-2 words yellow bottom",
+      "narration": "Never draw first.",
+      "words": 3,
+      "sound": "bullet whiz sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 3.7,
+      "t1": 6.8,
+      "shot": "wide",
+      "camera": "push in",
+      "who": "Red cowboy and Slow Eddie",
+      "where": "Main street dusty town",
+      "action": "Standcoming for high noon duel.",
+      "text": "1-2 words yellow bottom",
+      "narration": "Imagine standing in the street staring down Slow Eddie.",
+      "words": 9,
+      "sound": "wind blowing sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 6.8,
+      "t1": 13.5,
+      "shot": "close",
+      "camera": "static",
+      "who": "Slow Eddie",
+      "where": "Town street",
+      "action": "Nods calm with straw in mouth.",
+      "text": "1-2 words yellow bottom",
+      "narration": "Hands at sides, nods and says 'After you.'",
+      "words": 8,
+      "sound": "dramatic tone",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 13.5,
+      "t1": 20.3,
+      "shot": "medium",
+      "camera": "shake",
+      "who": "Red cowboy",
+      "where": "Town street",
+      "action": "Draws intensely, falls face down instantly.",
+      "text": "1-2 words yellow bottom",
+      "narration": "You draw fast but hit the dirt before unholstering.",
+      "words": 9,
+      "sound": "thud sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 20.3,
+      "t1": 25.5,
+      "shot": "wide",
+      "camera": "glide left",
+      "who": "Slow Eddie and beer carrier",
+      "where": "Saloon exterior",
+      "action": "Eddie walks slow, gets passed in race.",
+      "text": "1-2 words yellow bottom",
+      "narration": "Eddie is slow, loses races walking to saloon.",
+      "words": 8,
+      "sound": "upbeat guitar line",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 25.5,
+      "t1": 30.7,
+      "shot": "wide",
+      "camera": "static",
+      "who": "Three outlaw cowboys and Eddie",
+      "where": "Street at sunset",
+      "action": "Outlaws ride in, end up instantly knocked out.",
+      "text": "1-2 words yellow bottom",
+      "narration": "Duelists arrive from far away, all defeated identical way.",
+      "words": 9,
+      "sound": "dramatic hit sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 30.7,
+      "t1": 36.6,
+      "shot": "close",
+      "camera": "push in",
+      "who": "Red cowboy and Eddie",
+      "where": "Town street",
+      "action": "Eddie stares strictly at rival's gun hand.",
+      "text": "1-2 words yellow bottom",
+      "narration": "Eddie never looks at face, only stares at hand.",
+      "words": 9,
+      "sound": "suspenseful drone",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 36.6,
+      "t1": 44.5,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Red cowboy and saloon patrons",
+      "where": "Inside saloon table",
+      "action": "Catches falling phone instinctively.",
+      "text": "1-2 words yellow bottom",
+      "narration": "Like catching a falling phone automatically without conscious decision.",
+      "words": 9,
+      "sound": "slide and catch sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 44.5,
+      "t1": 50.8,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Telegraph clerk stick figure",
+      "where": "Telegraph station looking out porthole",
+      "action": "Thinks before pressing key.",
+      "text": "1-2 words yellow bottom",
+      "narration": "Deciding to act introduces brain lag slowing hand down.",
+      "words": 9,
+      "sound": "telegraph click sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 50.8,
+      "t1": 56.0,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Red cowboy and Slow Eddie",
+      "where": "Night town street",
+      "action": "Eddie reacts instantly upon opponent hand twitch.",
+      "text": "1-2 words yellow bottom",
+      "narration": "Eddie waits for opponent twitch, letting reflex react fast.",
+      "words": 9,
+      "sound": "gunshot final snap",
+      "transition_out": "none"
+    }
+  ],
+  "pacing": {
+    "words_per_second": 3.0,
+    "cuts": 10,
+    "avg_shot_s": 5.1,
+    "longest_shot_s": 7.9,
+    "camera_never_still": false,
+    "captions": "Single or double word centered yellow text bottom alignment.",
+    "voice": "Narrative breakdown voice, steady pacing, articulate story delivery.",
+    "music": "Acoustic western style with subtle tension drones."
+  },
+  "characters": [
+    {
+      "role": "hero",
+      "look": "Mustachioed cowboy stick figure with teal shirt, brown vest, white hat.",
+      "acting": "Calm, stoic, motionless, relies on pure reflex."
+    },
+    {
+      "role": "victim",
+      "look": "Red shirt stick cowboy with black hat, mustache.",
+      "acting": "Overconfident, hyper-focused, fails due to cognitive lag."
+    }
+  ],
+  "locations": [
+    "Dusty Western town main street",
+    "Saloon interior",
+    "Telegraph room"
+  ],
+  "props_and_gags": [
+    "Revolver and holsters",
+    "Smartphone falling off saloon table",
+    "Beers being carried"
+  ],
+  "recreate_needs": {
+    "sets": [
+      "Western town street",
+      "Saloon table",
+      "Telegraph station office"
+    ],
+    "secondary_characters": [
+      "Saloon patrons",
+      "Challenging outlaws"
+    ],
+    "props": [
+      "Revolvers",
+      "Smartphone",
+      "Beer mugs"
+    ],
+    "effects": [
+      "Muzzle flashes",
+      "Dust clouds",
+      "Bullet trail animations"
+    ]
+  },
+  "recipe": [
+    "State an intriguing paradoxical rule at the start.",
+    "Establish a conflict with an apparently underdog character.",
+    "Demonstrate dramatic defeat repeated under same condition.",
+    "Highlight a specific subtle detail character observes.",
+    "Use a modern relatable real-world physical analogy.",
+    "Explain psychological or physiological cause behind phenomenon.",
+    "Conclude with final quick demonstration validating theory."
+  ]
+}
