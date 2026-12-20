@@ -1619,7 +1619,7 @@
       "id": "2026-12-20-red-button-town-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "published",
       "note": "Producción automática (GitHub) 21:30. QA superado (53.07 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)",
       "scheduled_at": "2026-12-20T21:30+0100",
       "render_run": 50669635803,
@@ -1638,7 +1638,17 @@
         ],
         "youtube_via": "buffer",
         "due_at": "2026-12-20T20:29:43.000Z",
-        "publish_run": 50669635803
+        "publish_run": 50669635803,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent",
+          "youtube": "sent"
+        },
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhLw73ICppv/",
+          "tiktok": "https://tiktok.com/@mayday.atlas/video/7721486170663832865",
+          "youtube": "https://www.youtube.com/shorts/3GOwyevVe0I"
+        }
       }
     },
     {
