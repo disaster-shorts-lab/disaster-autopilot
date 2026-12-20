@@ -430,6 +430,9 @@ existentes que más afectan al humor: prohibido esperar Actions con `sleep` (usa
   negro con reloj de la transición `blink` ya no cuenta como roto (`is_tiled`: las 3 franjas tienen que tener imagen). Lo tumbó dos veces el 20-12.
 - **Pruebas que exploran más**: en el carril de pruebas el único cambio se reparte entre gancho, `captions: word` y `camera: closeup`
   (`experiments.TEST_PRIORITY`) hasta tener 3 medidos de cada uno; lo que gane claro (×1,2, TikTok) pasa solo a YouTube aunque fuera «solo pruebas».
+- **Pruebas que recrean virales** (`testlane.pick_viral`): la 1.ª y la 3.ª prueba del día de Earl copian la construcción de una ficha de
+  `ideas/virales/` que ningún episodio haya usado (primero las de la semana), con `viral_ref` puesto; la búsqueda semanal solo coge Shorts en
+  inglés, ≤ 75 s y sin series protegidas. ORYNAX aún no (las fichas viven en este repo).
 - **Cielo pintado en los exteriores hechos a mano** (antes solo los del kit), con el color de su horizonte.
 - **Avisos que llegan**: sin ntfy ni Telegram, `auto_produce.notify` abre un «issue» con etiqueta `aviso` en el repo (GitHub avisa al móvil).
 - **Personaje burlón** `who: mocker` (Brayden en Earl, Dex en ORYNAX, voz Fenrir, coletilla «Bro, I'm literally crying.») y pose `laugh`
