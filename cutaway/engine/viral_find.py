@@ -29,6 +29,10 @@ def english(sn: dict) -> bool:
     """Para público de EE. UU.: audio o idioma en inglés; si el vídeo no lo dice, el título casi todo en letras latinas sin acentos
     raros y con palabras inglesas comunes (20-12-2026: salían vídeos en hindi e indonesio)."""
     lang = (sn.get("defaultAudioLanguage") or sn.get("defaultLanguage") or "").lower()
+    # 20-12-2026: un Short en hindi venía marcado «en»: palabras típicas de hindi/urdu e indonesio lo descartan igual
+    foreign = {"ki", "ka", "ke", "ne", "hai", "bhai", "aur", "nahi", "kya", "yang", "dan", "nya", "kok", "udah", "juga", "begitu", "kalo", "sih"}
+    if foreign & set(re.sub(r"[^\w\s']", " ", sn.get("title", "").lower()).split()):
+        return False
     if lang:
         return lang.startswith("en")
     t = re.sub(r"#\w+|[^\w\s']", " ", sn.get("title", "")).lower()
