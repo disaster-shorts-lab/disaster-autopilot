@@ -289,13 +289,13 @@
   },
   {
    "id": "s6",
-   "narration": "You drive two hours to the lottery office.",
+   "narration": "You run two hours to the lottery office.",
    "framing": true,
    "pace": "fast",
    "visual": {
     "kind": "info",
     "bg": "toon_roadtrip",
-    "transition": "whippan",
+    "transition": "punch",
     "beats": [
      {
       "head": "2 HOURS",
@@ -303,10 +303,9 @@
       "graphic": {
        "type": "mascot",
        "who": "earl",
-       "pose": "point",
+       "pose": "run",
        "mood": "happy",
        "x": 0.5,
-       "ride": "golf",
        "path": [
         [
          0.2,
