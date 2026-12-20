@@ -378,6 +378,10 @@ existentes que más afectan al humor: prohibido esperar Actions con `sleep` (usa
   ya lo prueba por defecto (`--base` para el aspecto antiguo) y los personajes nuevos usan `clayArm`/`poseArm`, `drawEyes` y `drawLips` como Earl.
   Coste medido en GitHub (`coste-visual.yml`): el vídeo más largo ~437 s de render (cabe en 10 min).
 
+## Revisión completa del motor (Luis, 20-12-2026 03:20: «dibujos animados de verdad y más virales»)
+- **Coste del render 3D medido por partes** (fotograma de 0,61 s en 2 núcleos: escena 0,10 · sombras 0,03 · normales 0,06 · pase final 0,13 · captura de Remotion 0,27): el resplandor pasa a un pase a 1/4 de resolución (−14 % por fotograma, misma imagen) y **30 imágenes/s hasta 80 palabras** (`validate.SMOOTH_MAX_WORDS`, antes 55). Para subirlo más: `coste-visual.yml` antes.
+- **Tinta de dibujos, 2.ª tanda** (`INK_GLSL`): grosor que varía (2,5 px cerca → 1,15 px lejos, más peso en el lado en sombra), silueta casi negra y pliegues interiores en el color de la pieza oscurecido, bandas más limpias y sombras violetas en vez de grises.
+
 ## Leer barato y pruebas
 - No leas enteros archivos grandes (`Toon3D.tsx`, `EPISODE_FORMAT.md`, `Scene2D.tsx`, `Composer.tsx`…): `grep -n` y luego el tramo.
   Salidas de comandos cortas (`| tail`, `-q`). Para vídeo, hojas de contacto. No releas lo que ya está en el contexto.
