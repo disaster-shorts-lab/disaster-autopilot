@@ -52,3 +52,12 @@ def test_hero_plus_blocked_until_approved():
     errs: list[str] = []
     v._outfit_rules(ep, errs)
     assert any("hero_plus" in e for e in errs)
+
+
+def test_testlane_recreates_viral_every_other_slot():
+    from datetime import datetime
+    from cutaway.engine import testlane as t
+    assert t.pick_viral(datetime(2026, 12, 21, 15, 0)) is None          # hora impar: prueba normal
+    v = t.pick_viral(datetime(2026, 12, 21, 14, 0))
+    if v:   # en el repo de Earl hay fichas
+        assert v[0].startswith("ideas/virales/") and "RECREA" in t._viral_txt(*v)
