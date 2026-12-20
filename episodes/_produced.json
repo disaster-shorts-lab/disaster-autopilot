@@ -1593,8 +1593,27 @@
       "id": "2026-12-20-mom-lottery-sting-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "not_published",
-      "note": "QA no superado 2 veces: fotograma roto (imagen repetida en bandas) en [619] y [644]; sin reintentos diarios"
+      "status": "scheduled",
+      "note": "Producción automática (GitHub) 21:05. QA superado (47.8 s, -13.9 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (direct)",
+      "render_run": 50670967768,
+      "render": {
+        "qa": "passed",
+        "duration_s": 47.8,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 63.6
+      },
+      "scheduled_at": null,
+      "published": {
+        "mode": "now",
+        "networks": [
+          "instagram",
+          "tiktok",
+          "youtube"
+        ],
+        "youtube_via": "direct",
+        "due_at": null,
+        "publish_run": 50670967768
+      }
     },
     {
       "id": "2026-12-20-red-button-town-01-en",
