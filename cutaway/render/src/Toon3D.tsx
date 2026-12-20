@@ -3102,7 +3102,7 @@ function buildEarl3D(k: Kit) {
   const pose = (p: Person3D, t: number, open: number, X: number, Z: number) => {
     const run = p.pose === "run", walk = p.pose === "walk";
     root.position.set(X, 0, Z);
-    body.rotation.y = run || walk || (p.pose === "fall" && p.heading !== undefined) ? cheat3q(p.heading ?? Math.PI / 2.4) : (p.turn ?? 0) + 0.15 * Math.sin(t * 0.7);   // de lado al andar (hacia la derecha); de frente, girando un poco
+    body.rotation.y = run || walk || (p.pose === "fall" && p.heading !== undefined) ? cheat3q(p.heading ?? Math.PI / 2.4) : (p.turn ?? 0) + 0.15 * noise(t * 0.32, seedOf(p.fx, t - p.bt) + 50);   // gira un poco, sin vaivén de péndulo (20-12-2026)   // de lado al andar (hacia la derecha); de frente, girando un poco
     const r = alive(rigFor(p, t), p, t, open);
     const kk = gesture(p.bt, t, p.from);
     if (run || walk) {
@@ -3253,7 +3253,7 @@ function buildRocco3D(k: Kit, v: RaccoonVar = {}) {
   const pose = (p: Person3D, t: number, open: number, X: number, Z: number) => {
     const run = p.pose === "run", walk = p.pose === "walk";
     root.position.set(X, 0, Z);
-    body.rotation.y = run || walk || (p.pose === "fall" && p.heading !== undefined) ? cheat3q(p.heading ?? Math.PI / 2.4) : (p.turn ?? 0) + 0.15 * Math.sin(t * 0.7);
+    body.rotation.y = run || walk || (p.pose === "fall" && p.heading !== undefined) ? cheat3q(p.heading ?? Math.PI / 2.4) : (p.turn ?? 0) + 0.15 * noise(t * 0.32, seedOf(p.fx, t - p.bt) + 50);   // gira un poco, sin vaivén de péndulo (20-12-2026)
     const r = alive(rigFor(p, t), p, t, open);
     const kk = gesture(p.bt, t, p.from);
     if (run || walk) {
