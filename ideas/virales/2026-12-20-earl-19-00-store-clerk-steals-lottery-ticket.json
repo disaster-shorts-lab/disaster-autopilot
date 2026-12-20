@@ -1,0 +1,344 @@
+{
+  "url": "https://www.youtube.com/shorts/VKsamN3Fk4U",
+  "slot": "earl-19:00",
+  "model": "gemini/gemini-3.5-flash",
+  "title": "Store Clerk Steals Lottery Ticket",
+  "duration_s": 57.7,
+  "why_viral": "Fast-paced storytelling with a dramatic twist keeps viewers hooked. The sting operation reveal provides a satisfying conclusion. Relatable theme of greed getting punished drives engagement and shares.",
+  "hook": {
+    "first_seconds": "Cashier scans customer's lottery ticket secretly worth $1,000,000.",
+    "on_screen_text": "a ticket, had won",
+    "technique": "Immediate high-stakes dilemma and deception."
+  },
+  "structure": [
+    {
+      "part": "hook",
+      "t0": 0.0,
+      "t1": 0.5,
+      "what": "Clerk scans ticket and discovers big win."
+    },
+    {
+      "part": "setup",
+      "t0": 0.5,
+      "t1": 16.8,
+      "what": "Clerk lies to customer, steals winning ticket from trash."
+    },
+    {
+      "part": "escalation 1",
+      "t0": 16.8,
+      "t1": 22.5,
+      "what": "Clerk fantasizes about rich lifestyle."
+    },
+    {
+      "part": "escalation 2",
+      "t0": 22.5,
+      "t1": 32.4,
+      "what": "Clerk drives to lottery office to claim prize."
+    },
+    {
+      "part": "payoff",
+      "t0": 32.4,
+      "t1": 43.7,
+      "what": "Undercover agent and police confront clerk."
+    },
+    {
+      "part": "explanation",
+      "t0": 43.7,
+      "t1": 57.7,
+      "what": "Explaining the real-life sting operation process."
+    }
+  ],
+  "shots": [
+    {
+      "t0": 0.0,
+      "t1": 0.9,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Stick figure cashier (Kyle)",
+      "where": "Bait store counter",
+      "action": "Kyle scans lottery ticket.",
+      "text": "1-2 words, yellow bottom text",
+      "narration": "He scanned customer lottery ticket.",
+      "words": 5,
+      "sound": "Scanner beep, upbeat music",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 0.9,
+      "t1": 3.4,
+      "shot": "close",
+      "camera": "push in",
+      "who": "Kyle and lottery ticket",
+      "where": "Bait store counter",
+      "action": "Ticket shows $1,000,000 win, Kyle sweats.",
+      "text": "1-2 words, yellow bottom text",
+      "narration": "Saw customer won one million dollars.",
+      "words": 6,
+      "sound": "Dramatic sting sound",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 3.4,
+      "t1": 5.7,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Kyle",
+      "where": "Bait store counter",
+      "action": "Kyle lies to customer.",
+      "text": "1-2 words, yellow bottom text",
+      "narration": "Said sorry man not a winner.",
+      "words": 6,
+      "sound": "Dialogue voiceover",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 5.7,
+      "t1": 9.9,
+      "shot": "medium",
+      "camera": "pull out",
+      "who": "Customer in bucket hat",
+      "where": "Bait store counter",
+      "action": "Customer shrugs and walks away.",
+      "text": "1-2 words, yellow bottom text",
+      "narration": "Guy shrugs says story of my life and leaves.",
+      "words": 9,
+      "sound": "Footsteps sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 9.9,
+      "t1": 11.9,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Kyle",
+      "where": "Bait store counter",
+      "action": "Kyle dives headfirst into trash can.",
+      "text": "1-2 words, yellow bottom text",
+      "narration": "Cashier digs deep into trash can.",
+      "words": 6,
+      "sound": "Rustling trash sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 11.9,
+      "t1": 13.9,
+      "shot": "pov",
+      "camera": "static",
+      "who": "Kyle",
+      "where": "Inside trash can looking up",
+      "action": "Kyle grabs ticket happily.",
+      "text": "1-2 words, yellow bottom text",
+      "narration": "Fishes ticket back out.",
+      "words": 4,
+      "sound": "Triumphant sound",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 13.9,
+      "t1": 16.8,
+      "shot": "close",
+      "camera": "static",
+      "who": "Kyle",
+      "where": "Counter",
+      "action": "Kyle puts ticket into wallet.",
+      "text": "1-2 words, yellow bottom text",
+      "narration": "Tucks ticket into wallet.",
+      "words": 4,
+      "sound": "Wallet closing sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 16.8,
+      "t1": 22.5,
+      "shot": "wide",
+      "camera": "glide right",
+      "who": "Kyle, friends",
+      "where": "Yacht near ocean mansion",
+      "action": "Kyle living luxurious boat life.",
+      "text": "1-2 words, yellow bottom text",
+      "narration": "Fantasizes buying boat mansion new friends.",
+      "words": 6,
+      "sound": "Party cheer sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 22.5,
+      "t1": 23.6,
+      "shot": "medium",
+      "camera": "push in",
+      "who": "Kyle",
+      "where": "Bedroom",
+      "action": "Kyle wakes up happy on floor mattress.",
+      "text": "1-2 words, yellow bottom text",
+      "narration": "Wakes up next morning.",
+      "words": 4,
+      "sound": "Snore fade out",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 23.6,
+      "t1": 25.8,
+      "shot": "medium",
+      "camera": "glide right",
+      "who": "Kyle",
+      "where": "Highway drive",
+      "action": "Kyle drives car smiling.",
+      "text": "1-2 words, yellow bottom text",
+      "narration": "Drives two hours to lottery office.",
+      "words": 6,
+      "sound": "Car engine sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 25.8,
+      "t1": 32.4,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Kyle, lottery clerk",
+      "where": "Lottery claim counter",
+      "action": "Kyle turns in ticket, clerk congratulates him.",
+      "text": "1-2 words, yellow bottom text",
+      "narration": "Submits ticket clerk congratulates him asks to wait.",
+      "words": 8,
+      "sound": "Button press chime",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 32.4,
+      "t1": 36.4,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Kyle",
+      "where": "Waiting area",
+      "action": "Kyle waits anxiously as time passes.",
+      "text": "1-2 words, yellow bottom text",
+      "narration": "Waits five then ten minutes.",
+      "words": 5,
+      "sound": "Clock ticking sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 36.4,
+      "t1": 43.7,
+      "shot": "wide",
+      "camera": "push in",
+      "who": "Kyle, customer/agent, police",
+      "where": "Waiting area",
+      "action": "Customer steps out in suit with police officers.",
+      "text": "1-2 words, yellow bottom text",
+      "narration": "Undercover agent and police walk out to arrest him.",
+      "words": 9,
+      "sound": "Dramatic bust music hit",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 43.7,
+      "t1": 50.9,
+      "shot": "wide",
+      "camera": "glide left",
+      "who": "Narrator illustration",
+      "where": "Pinboard statistics room",
+      "action": "Shows pinboard tracking clerk win rates.",
+      "text": "1-2 words, yellow bottom text",
+      "narration": "Explains lottery noticed clerks winning suspiciously often.",
+      "words": 7,
+      "sound": "Explanatory background tune",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 50.9,
+      "t1": 53.9,
+      "shot": "medium",
+      "camera": "push in",
+      "who": "None",
+      "where": "Lottery safe vault",
+      "action": "Cabinet opens showing winning bait tickets.",
+      "text": "1-2 words, yellow bottom text",
+      "narration": "They printed winning tickets as bait.",
+      "words": 6,
+      "sound": "Safe door opens",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 53.9,
+      "t1": 57.7,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Undercover customer, rookie clerk",
+      "where": "Bait store",
+      "action": "Agent walks into store to sting next clerk.",
+      "text": "1-2 words, yellow bottom text",
+      "narration": "Sent undercover agents pretending to be regular buyers.",
+      "words": 8,
+      "sound": "Door chime, music finish",
+      "transition_out": "none"
+    }
+  ],
+  "pacing": {
+    "words_per_second": 3.1,
+    "cuts": 15,
+    "avg_shot_s": 3.6,
+    "longest_shot_s": 7.3,
+    "camera_never_still": false,
+    "captions": "Center-bottom, yellow text, 1-3 words per frame.",
+    "voice": "Energetic, clear, comedic story-teller.",
+    "music": "Playful cartoon background track with dramatic sound effects."
+  },
+  "characters": [
+    {
+      "role": "hero",
+      "look": "Store clerk stick figure with swept hair and red uniform.",
+      "acting": "Greedy, sneaky, overly optimistic, then terrified."
+    },
+    {
+      "role": "victim",
+      "look": "Undercover agent dressed like fisherman with mustache.",
+      "acting": "Casual, indifferent, authoritative in final reveal."
+    }
+  ],
+  "locations": [
+    "Bait Shop Counter",
+    "Ocean Yacht",
+    "Lottery Office Counter",
+    "Lottery Office Waiting Room",
+    "Evidence Pinboard Room"
+  ],
+  "props_and_gags": [
+    "Scratched winning lottery ticket",
+    "Trash can diving",
+    "Yacht named 'Finders Keepers'",
+    "Badge reveal behind coat"
+  ],
+  "recreate_needs": {
+    "sets": [
+      "Convenience store counter",
+      "Yacht deck visual",
+      "Lottery claim window",
+      "Waiting room",
+      "Investigation board"
+    ],
+    "secondary_characters": [
+      "Lottery claim clerk",
+      "Police officers"
+    ],
+    "props": [
+      "Barcode scanner",
+      "Lottery tickets",
+      "Wallet",
+      "Badge"
+    ],
+    "effects": [
+      "Sweat drops",
+      "Clock fast-forward text"
+    ]
+  },
+  "recipe": [
+    "Hook with immediate moral dilemma.",
+    "Show protagonist committing wrongdoing successfully.",
+    "Escalate with fantasy sequence of rewards.",
+    "Build tension during claim process.",
+    "Deliver twist: victim is undercover sting agent.",
+    "Explain real-world context/facts behind the sting.",
+    "Keep narration fast and captions sync'd word-for-word."
+  ]
+}

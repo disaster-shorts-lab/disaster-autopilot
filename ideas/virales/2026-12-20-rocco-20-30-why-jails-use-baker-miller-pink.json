@@ -1,0 +1,413 @@
+{
+  "url": "https://www.youtube.com/shorts/HxqtHI62otM",
+  "slot": "rocco-20:30",
+  "model": "gemini/gemini-3-flash-preview",
+  "title": "Why Jails Use Baker-Miller Pink",
+  "duration_s": 64.8,
+  "why_viral": "Leverages psychological curiosity and 'fact-checking' popular myths. Uses visual irony where a strong character loses to a weak one. Features a high-stakes twist regarding a time limit.",
+  "hook": {
+    "first_seconds": "Guard painting a prison cell bright pink.",
+    "on_screen_text": "painted pink",
+    "technique": "Visual absurdity and immediate mystery."
+  },
+  "structure": [
+    {
+      "part": "hook",
+      "t0": 0.0,
+      "t1": 3.0,
+      "what": "Initial reveal of pink prison cell."
+    },
+    {
+      "part": "setup",
+      "t0": 3.0,
+      "t1": 14.3,
+      "what": "Precision of the paint mixture and guard reactions."
+    },
+    {
+      "part": "escalation 1",
+      "t0": 14.3,
+      "t1": 22.1,
+      "what": "Scientist introduces the strict 15-minute rule."
+    },
+    {
+      "part": "escalation 2",
+      "t0": 22.1,
+      "t1": 38.6,
+      "what": "The 'Big Inmate' test and shocking arm-wrestling loss."
+    },
+    {
+      "part": "escalation 3",
+      "t0": 38.6,
+      "t1": 42.8,
+      "what": "Mass adoption across the country."
+    },
+    {
+      "part": "explanation",
+      "t0": 42.8,
+      "t1": 52.6,
+      "what": "Guard forgets the timer, leading to inmate rage."
+    },
+    {
+      "part": "payoff",
+      "t0": 52.6,
+      "t1": 64.8,
+      "what": "Scientist explains the temporary nature of the effect."
+    }
+  ],
+  "shots": [
+    {
+      "t0": 0.0,
+      "t1": 1.7,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Stick-figure guard",
+      "where": "Prison cell",
+      "action": "Painting wall pink",
+      "text": "painted (center)",
+      "narration": "They painted the jail cell pink.",
+      "words": 6,
+      "sound": "Brush strokes",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 1.7,
+      "t1": 3.7,
+      "shot": "insert",
+      "camera": "static",
+      "who": "Instruction card",
+      "where": "Wall",
+      "action": "Zoom on text",
+      "text": "just (center)",
+      "narration": "Specific pink recipe from a scientist.",
+      "words": 6,
+      "sound": "Paper rustle",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 3.7,
+      "t1": 5.9,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Scientist character",
+      "where": "Paint shop",
+      "action": "Mixing paint",
+      "text": "exactly (center)",
+      "narration": "Scientist mixes one pint red into white.",
+      "words": 7,
+      "sound": "Stirring",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 5.9,
+      "t1": 7.8,
+      "shot": "close",
+      "camera": "static",
+      "who": "Paint can",
+      "where": "Table",
+      "action": "Red paint pouring",
+      "text": "pint (center)",
+      "narration": "Exact measurements are required.",
+      "words": 4,
+      "sound": "Glug sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 7.8,
+      "t1": 11.4,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Two guards",
+      "where": "Pink hallway",
+      "action": "Repainting walls",
+      "text": "the whole thing (center)",
+      "narration": "Guards must redo the entire job.",
+      "words": 6,
+      "sound": "Wet paint sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 11.4,
+      "t1": 14.3,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Two guards",
+      "where": "Mess hall",
+      "action": "Eating and laughing",
+      "text": "thrilled (center)",
+      "narration": "The guards enjoy the new color.",
+      "words": 6,
+      "sound": "Laughing",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 14.3,
+      "t1": 17.6,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Scientist",
+      "where": "Cell door",
+      "action": "Standing by door",
+      "text": "strange (center)",
+      "narration": "He gives one strange rule.",
+      "words": 5,
+      "sound": "Footsteps",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 17.6,
+      "t1": 19.8,
+      "shot": "close",
+      "camera": "static",
+      "who": "Scientist",
+      "where": "Cell door",
+      "action": "Holding stopwatch",
+      "text": "15 (center)",
+      "narration": "Prisoners must leave after fifteen minutes.",
+      "words": 6,
+      "sound": "Ticking clock",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 19.8,
+      "t1": 22.1,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Scientist and guard",
+      "where": "Cell door",
+      "action": "Waiting with watch",
+      "text": "a stopwatch (center)",
+      "narration": "He waits at the door.",
+      "words": 5,
+      "sound": "Silence",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 22.1,
+      "t1": 28.7,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Giant muscular inmate",
+      "where": "Pink cell",
+      "action": "Cracking floor/walls",
+      "text": "inmate (center)",
+      "narration": "Massive inmate laughs at the walls.",
+      "words": 6,
+      "sound": "Deep laughing/Cracking",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 28.7,
+      "t1": 30.8,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Scientist and guard",
+      "where": "Cell door",
+      "action": "Letting inmate out",
+      "text": "15 (center)",
+      "narration": "They pull him out later.",
+      "words": 5,
+      "sound": "Door creak",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 30.8,
+      "t1": 38.6,
+      "shot": "two-shot",
+      "camera": "static",
+      "who": "Giant inmate and skinny guard",
+      "where": "Mess hall",
+      "action": "Arm wrestling",
+      "text": "wait what (center)",
+      "narration": "Skinny guard easily beats the giant.",
+      "words": 6,
+      "sound": "Slamming sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 38.6,
+      "t1": 42.8,
+      "shot": "aerial",
+      "camera": "glide right",
+      "who": "Trucks/Buildings",
+      "where": "Various cities",
+      "action": "Trucks delivering paint",
+      "text": "truckload (center)",
+      "narration": "Jails nationwide adopt the color.",
+      "words": 5,
+      "sound": "Truck engine",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 42.8,
+      "t1": 46.1,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Guard at desk",
+      "where": "Control room",
+      "action": "Ignoring timer",
+      "text": "night (center)",
+      "narration": "A guard forgets the guy inside.",
+      "words": 6,
+      "sound": "Ticking",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 46.1,
+      "t1": 47.5,
+      "shot": "close",
+      "camera": "static",
+      "who": "Thin inmate",
+      "where": "Pink cell",
+      "action": "Sitting calmly",
+      "text": "quietly (center)",
+      "narration": "At 15 minutes, he is calm.",
+      "words": 6,
+      "sound": "Ambient hum",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 47.5,
+      "t1": 49.3,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Thin inmate",
+      "where": "Pink cell",
+      "action": "Pacing nervously",
+      "text": "pacing (center)",
+      "narration": "At 20 minutes, he is pacing.",
+      "words": 6,
+      "sound": "Rapid footsteps",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 49.3,
+      "t1": 52.6,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Thin inmate",
+      "where": "Pink cell",
+      "action": "Destroying bench",
+      "text": "the floor (center)",
+      "narration": "He tries to rip up furniture.",
+      "words": 6,
+      "sound": "Metal straining",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 52.6,
+      "t1": 56.9,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Scientist",
+      "where": "Cell door",
+      "action": "Explaining to guards",
+      "text": "the fight (center)",
+      "narration": "Pink drains the fight temporarily.",
+      "words": 5,
+      "sound": "Scientist voice",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 56.9,
+      "t1": 60.0,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Big inmate",
+      "where": "Pink cell",
+      "action": "Knitting scarf",
+      "text": "prisoners (center)",
+      "narration": "Used to calm violent criminals.",
+      "words": 5,
+      "sound": "Clicking needles",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 60.0,
+      "t1": 64.8,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Big inmate",
+      "where": "Pink cell",
+      "action": "Snapping knitting needles",
+      "text": "opposite (center)",
+      "narration": "Past 15 minutes, it has reverse effects.",
+      "words": 7,
+      "sound": "Snap sfx",
+      "transition_out": "none"
+    }
+  ],
+  "pacing": {
+    "words_per_second": 2.2,
+    "cuts": 19,
+    "avg_shot_s": 3.2,
+    "longest_shot_s": 7.8,
+    "camera_never_still": false,
+    "captions": "Dynamic single-word or short phrase center-aligned captions.",
+    "voice": "Casual, fast-paced, storyteller vibe with clear enunciation.",
+    "music": "Lo-fi or low-tempo upbeat background track with sfx hits."
+  },
+  "characters": [
+    {
+      "role": "scientist",
+      "look": "White shirt, tie, professional hair",
+      "acting": "Stoic, methodical, observational"
+    },
+    {
+      "role": "guard",
+      "look": "Blue uniform, mustache, simple hat",
+      "acting": "Varied from skeptical to joyful to careless"
+    },
+    {
+      "role": "victim",
+      "look": "Muscular inmate with tattoos vs skinny inmate",
+      "acting": "Starts calm/weak, ends in extreme rage"
+    }
+  ],
+  "locations": [
+    "Prison Cell",
+    "Paint Shop",
+    "Mess Hall",
+    "Control Room"
+  ],
+  "props_and_gags": [
+    "Pink paint roller",
+    "Instruction card",
+    "Stopwatch",
+    "Knitting needles",
+    "Arm wrestling table"
+  ],
+  "recreate_needs": {
+    "sets": [
+      "Sterile blue prison hallway",
+      "Pink-washed cell",
+      "Scientist's lab table"
+    ],
+    "secondary_characters": [
+      "Generic guards",
+      "Strong and weak inmates"
+    ],
+    "props": [
+      "Paint cans",
+      "Stopwatch",
+      "Heavy bolted bench"
+    ],
+    "effects": [
+      "Cracking wall decals",
+      "Psychological color shifts"
+    ]
+  },
+  "recipe": [
+    "Start with a bizarre visual contradiction.",
+    "Provide pseudo-scientific precision for world-building.",
+    "Set a countdown or specific rule early on.",
+    "Use a test subject to prove the premise.",
+    "Include a visual gag where power dynamics flip.",
+    "Show rapid expansion or success of the idea.",
+    "Introduce a failure point based on the initial rule.",
+    "Escalate the failure into physical destruction.",
+    "Conclude with the 'lesson' or core scientific irony.",
+    "Keep narration energy high and rhythmic.",
+    "Use 1-2 word captions to drive focus.",
+    "Ensure every scene has a clear sound effect."
+  ]
+}
