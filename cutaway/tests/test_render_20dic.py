@@ -33,3 +33,11 @@ def test_30_fps_covers_videos_up_to_80_words():
         assert validate.smooth_on(ep)
         ep["scenes"][0]["narration"] += "word"
         assert not validate.smooth_on(ep)
+
+
+def test_teaser_moves_in_slow_motion_and_stays_inside_its_scene():
+    ep = (Path(__file__).parents[1] / "render/src/Episode.tsx").read_text(encoding="utf-8")
+    assert "Math.max(0, Math.min(sceneFrames - 1, at - 4 + Math.round(f * 0.5)))" in ep
+    local = lambda at, f, n: max(0, min(n - 1, at - 4 + round(f * 0.5)))   # misma cuenta que teaserLocal
+    assert local(14, 0, 200) == 10 and local(14, 23, 200) > local(14, 0, 200)   # avanza: no es una foto
+    assert local(2, 0, 200) == 0 and local(198, 23, 200) == 199                  # nunca fuera de la escena
