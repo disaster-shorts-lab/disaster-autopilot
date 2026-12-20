@@ -408,6 +408,25 @@ existentes que más afectan al humor: prohibido esperar Actions con `sleep` (usa
 - **Interiores** (Luis, 20-12-2026: «escenarios… mucho más detallados»): las salas del kit sin acabado propio (`roomFinish`) llevan suelo de madera, baldosa, linóleo o moqueta según su color y pared con matices, friso de madera de 1 m y rodapié (`finishPlainRoom` en `Ground.ts`); los cuadros que eran rótulos de un color llevan pintura (paisaje, mar, ciudad, bodegón, abstracto: `Art.ts`), en la pared del fondo del kit y en las laterales.
 - **Avance inicial vivo**: el `teaser` ya no es una foto fija 0,7 s; el plano sigue moviéndose a media velocidad (`teaserLocal` en `Episode.tsx`), sin salirse de su escena.
 
+## 10 mejoras del 20-12-2026 (Luis, 19:05: «haz las 10 mejoras»)
+- **Recreaciones de virales medidas**: el análisis diario (`daily_report`) compara los vídeos con `viral_ref` con el resto (14 días) y avisa
+  si rinden ≥ ×1,2 o ≤ ×0,8. **Ritmo de la referencia** (`validate._viral_ref_rules`, desde el 21-12): con `viral_ref`, palabras y planos
+  (escenas + beats) a ±25 % de la ficha (`.json` junto al `.md`); el 20-12 una recreación llevó un 37 % más de palabras.
+- **Virales de la semana** (`viral-weekly.yml`, lunes 07:13 UTC, `cutaway/engine/viral_find.py`): busca con la API de YouTube Shorts de
+  animación y humor de las 3 últimas semanas con ≥ 1 M de visitas, ordena por visitas al día (≤ 2 por canal, sin repetir analizados) y
+  Gemini deja la ficha de 6 en `ideas/virales/` + resumen `semana-AAAA-MM-DD.md`. Banco de referencias para cuando se recree un viral.
+- **QA con segunda opinión** (`qa.second_opinion`): si el control ve 1–3 fotogramas «rotos», Gemini mira ese fotograma con el de antes y
+  el de después; solo libera si dice NORMAL en todos (transición, negro, destello). Sin Gemini o con dudas, se rechaza como siempre. Y el
+  negro con reloj de la transición `blink` ya no cuenta como roto (`is_tiled`: las 3 franjas tienen que tener imagen). Lo tumbó dos veces el 20-12.
+- **Pruebas que exploran más**: en el carril de pruebas el único cambio se reparte entre gancho, `captions: word` y `camera: closeup`
+  (`experiments.TEST_PRIORITY`) hasta tener 3 medidos de cada uno; lo que gane claro (×1,2, TikTok) pasa solo a YouTube aunque fuera «solo pruebas».
+- **Cielo pintado en los exteriores hechos a mano** (antes solo los del kit), con el color de su horizonte.
+- **Avisos que llegan**: sin ntfy ni Telegram, `auto_produce.notify` abre un «issue» con etiqueta `aviso` en el repo (GitHub avisa al móvil).
+- **Personaje burlón** `who: mocker` (Brayden en Earl, Dex en ORYNAX, voz Fenrir, coletilla «Bro, I'm literally crying.») y pose `laugh`
+  (mano en la barriga y le señala, temblando de risa). **Bloqueado** hasta que Luis apruebe (`humor.mocker_approved`).
+- **Traje de héroe grande** `outfit.kind: "hero_plus"` (mono del color de la capa, emblema redondo con estrella, cuello, cinturón con hebilla,
+  capa más larga). **Bloqueado** hasta que Luis apruebe (`humor.hero_plus_approved`); mientras, `hero` como siempre.
+
 ## Leer barato y pruebas
 - No leas enteros archivos grandes (`Toon3D.tsx`, `EPISODE_FORMAT.md`, `Scene2D.tsx`, `Composer.tsx`…): `grep -n` y luego el tramo.
   Salidas de comandos cortas (`| tail`, `-q`). Para vídeo, hojas de contacto. No releas lo que ya está en el contexto.
