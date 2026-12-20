@@ -9,7 +9,7 @@ y lo apunta aquí. Este archivo es la memoria entre ejecuciones: cada sesión em
 ## Candado
 <!-- Una sola línea. La ejecución que empieza escribe «EN CURSO desde AAAA-MM-DDTHH:MM (Madrid): <tarea>» y la sube ANTES de trabajar;
      al acabar la deja en «LIBRE». Un «EN CURSO» de hace más de 90 min se considera caído y se puede pisar. -->
-LIBRE
+EN CURSO desde 2026-12-20T23:36 (Madrid): B9 · errores.md sin control automático (sin acceso a ORYNAX: no se tocan gráficos)
 
 ## Ramas en espera
 <!-- Cambios de gráficos terminados que no se pudieron subir a main porque había una producción en marcha (`prod_busy.py` = 1).
