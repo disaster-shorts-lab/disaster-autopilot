@@ -1,0 +1,101 @@
+{
+  "episode_id": "2026-12-20-mom-lottery-sting-01-en",
+  "title": "POV: Your Mom Is The Lottery Sting",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.981,
+  "duration_s": 45.73,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 4.77
+    },
+    {
+      "id": "s2",
+      "start_s": 4.77,
+      "seconds": 4.6
+    },
+    {
+      "id": "s3",
+      "start_s": 9.37,
+      "seconds": 5.8
+    },
+    {
+      "id": "s4",
+      "start_s": 15.17,
+      "seconds": 5.47
+    },
+    {
+      "id": "s5",
+      "start_s": 20.63,
+      "seconds": 1.4
+    },
+    {
+      "id": "s6",
+      "start_s": 22.03,
+      "seconds": 1.4
+    },
+    {
+      "id": "s7",
+      "start_s": 23.43,
+      "seconds": 3.23
+    },
+    {
+      "id": "s8",
+      "start_s": 26.67,
+      "seconds": 3.63
+    },
+    {
+      "id": "s9",
+      "start_s": 30.3,
+      "seconds": 3.93
+    },
+    {
+      "id": "s10",
+      "start_s": 34.23,
+      "seconds": 5.23
+    },
+    {
+      "id": "s11",
+      "start_s": 39.47,
+      "seconds": 2.37
+    },
+    {
+      "id": "s12",
+      "start_s": 41.83,
+      "seconds": 3.9
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 15.67,
+  "qa": {
+    "passed": false,
+    "problems": [
+      "fotogramas rotos (imagen repetida en bandas): 1, p. ej. [619]"
+    ],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 80.4,
+      "local_moving_pct": 80.2,
+      "dead_pct": 19.6,
+      "longest_dead_s": 0.03,
+      "moving_area_pct": 18.1,
+      "composition_change_s": 2.29,
+      "hard_cuts": 1
+    },
+    "duration_s": 45.73,
+    "lufs": -14.2,
+    "size_mb": 30.4
+  },
+  "audio_sync": {
+    "cuts": 11,
+    "on_beat_pct": 72.7,
+    "median_offset_ms": 72
+  }
+}

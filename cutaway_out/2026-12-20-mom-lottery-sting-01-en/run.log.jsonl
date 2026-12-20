@@ -1,0 +1,11 @@
+{"ts": "2026-12-20T16:42:45", "event": "episode_valid", "episode": "2026-12-20-mom-lottery-sting-01-en", "scenes": 12, "words": 161}
+{"ts": "2026-12-20T16:42:46", "event": "voice_models_available", "models": ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]}
+{"ts": "2026-12-20T16:43:00", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-20T16:43:00", "event": "voice_pauses", "before_s": 50.7, "after_s": 44.86, "removed_s": 5.84, "longest_gap_s": 0.21}
+{"ts": "2026-12-20T16:43:00", "event": "voice_paced", "raw_s": 50.7, "tight_s": 44.86, "tempo": 1.0, "wps": 3.59}
+{"ts": "2026-12-20T16:43:06", "event": "subtitles_forced", "match": 0.981, "words": 161}
+{"ts": "2026-12-20T16:43:06", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-20T16:43:06", "event": "timeline", "method": "forced", "duration_s": 45.73, "cuts": [4.77, 9.37, 15.17, 20.63, 22.03, 23.43, 26.67, 30.3, 34.23, 39.47, 41.83]}
+{"ts": "2026-12-20T16:43:06", "event": "sfx_done", "cam_sfx": false, "punch_sfx": true}
+{"ts": "2026-12-20T16:56:50", "event": "render_done", "seconds": 824.0}
+{"ts": "2026-12-20T16:58:16", "event": "qa", "passed": false, "problems": ["fotogramas rotos (imagen repetida en bandas): 1, p. ej. [619]"], "warnings": [], "motion": {"any_moving_pct": 80.4, "local_moving_pct": 80.2, "dead_pct": 19.6, "longest_dead_s": 0.03, "moving_area_pct": 18.1, "composition_change_s": 2.29, "hard_cuts": 1}, "duration_s": 45.73, "lufs": -14.2, "size_mb": 30.4}
