@@ -9,7 +9,7 @@ y lo apunta aquí. Este archivo es la memoria entre ejecuciones: cada sesión em
 ## Candado
 <!-- Una sola línea. La ejecución que empieza escribe «EN CURSO desde AAAA-MM-DDTHH:MM (Madrid): <tarea>» y la sube ANTES de trabajar;
      al acabar la deja en «LIBRE». Un «EN CURSO» de hace más de 90 min se considera caído y se puede pisar. -->
-EN CURSO desde 2026-12-20T23:45 (Madrid): B10 · experiments report (qué gana y qué pierde)
+LIBRE
 
 ## Ramas en espera
 <!-- Cambios de gráficos terminados que no se pudieron subir a main porque había una producción en marcha (`prod_busy.py` = 1).
@@ -87,7 +87,11 @@ Marcas: `[ ]` pendiente · `[x] AAAA-MM-DD qué se hizo` · `[~] a medias: qué 
 - [ ] Tiempo de las pruebas (`pytest`, `tsc`, `check_sets`): si pasan de 5 min, acelerarlas sin quitar controles.
 
 ### B10 · Datos → cambios (`episodes/_performance.json`, `experiments.py`, `ideas/virales/`)
-- [ ] `experiments report` de los dos canales: qué opción gana y cuál pierde; retirar lo que lleve ≥ 4 vídeos claramente peor y proponer a Luis lo que gane.
+- [x] 2026-12-20 informe de Earl (ORYNAX sin acceso): **nada que retirar ni ganador claro**. Ninguna opción tiene ≥ 4 vídeos medidos claramente peor. Motivo de fondo: YouTube da ~1.000 visitas a casi todo (la mitad de los vídeos entre 880 y 1.040; se paran a las ~24 h) y TikTok ~240–260: las visitas son el reparto inicial, no una señal. Los índices bajos de `loop` (0,52, n=2), `mix quiet`, `places many` y `hook_freeze` son vídeos de 24–48 h aún creciendo + el megaclub (305), no la opción. El informe ya marca la franja de ruido y «CIFRA PLANA» (`experiments.spread`).
+- [ ] Mismo informe en ORYNAX cuando la ejecución tenga acceso a su repo.
+- [ ] Cambiar la cifra objetivo de producción: de `youtube.views` (plana) a una que varíe — % visto de Instagram/TikTok hoy (IG 21–100 %, TikTok 6–36 %) y retención de YouTube cuando Luis regenere el token con `yt-analytics.readonly`. Probar con los datos actuales que ordena distinto y que `_eligible`/`test_winner` siguen bien.
+- [ ] Comparar a la MISMA edad: guardar en `_performance.json` la cifra a las 48 h (del `history`) y puntuar con ella, para que un vídeo de 25 h no parezca peor que uno de 7 días.
+- [?] espera a Luis: regenerar el token de YouTube con `yt-analytics.readonly` (sin retención de YouTube los experimentos de producción van a ciegas).
 - [ ] Comparar nuestros vídeos con las fichas de `ideas/virales/` (ritmo de cortes, texto en pantalla, duración) y convertir la mayor diferencia en una tarea de B1–B8.
 - [ ] Autopsia visual del peor vídeo de la semana de cada canal: qué se ve feo o confuso → tarea nueva en su bloque.
 
@@ -103,3 +107,4 @@ Cuando no quede ninguna tarea `[ ]` (las `[?]` no cuentan), la ejecución de esa
 <!-- AAAA-MM-DD HH:MM · Bn · tarea · resultado (subido a main / rama taller/x / descartado / nada que hacer) · commit -->
 - 2026-12-20 22:40 · — · se crea la lista de bloques (ciclo 1) · subido a main
 - 2026-12-20 23:55 · B9 · errores sin control automático (se saltó B1–B8: esta ejecución no tenía acceso a ORYNAX para `prod_busy`/pruebas con Rocco, así que nada de gráficos) · subido a main; **sin lanzar `motor-sync`** (sin acceso): lo recogerá la sincronización diaria · ver commit «B9: controles de errores»
+- 2026-12-21 00:05 · B10 · experiments report (Earl) · nada que retirar; el informe marca la franja de ruido y la cifra plana · subido a main (sin `motor-sync`: sin acceso a ORYNAX) · ver commit «B10: franja de ruido»

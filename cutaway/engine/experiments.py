@@ -29,6 +29,7 @@ EXPLORE_EVERY = 3                                         # 1 de cada 3 vídeos 
 MIN_AGE_H = 24
 MIN_SAMPLE = 3
 TARGET = {"main": "youtube.views", "test": "tiktok.avg_view_pct"}
+FLAT_BAND = 0.3   # si la mitad central de los vídeos cabe en ±15 % de la mediana, la cifra apenas distingue un vídeo de otro
 
 
 def focus(lane: str = "main") -> dict:
@@ -416,6 +417,20 @@ def _relative(values: dict[str, dict], target: str) -> dict[str, float]:
     return {eid: v / med for eid, v in data.items()} if med else {}
 
 
+def spread(lane: str = "main", eps: list[dict] | None = None) -> dict | None:
+    """Cuánto varía de un vídeo a otro la cifra con la que se puntúa (20-12-2026: en YouTube casi todos los vídeos sacan las mismas
+    ~1.000 visitas, así que un índice de 0,9 o de 1,1 no dice nada). Devuelve la mediana, los cuartiles y la franja de índice que es ruido."""
+    data = sorted(row[TARGET[lane]] for row in _sample(eps, lane)[1].values() if TARGET[lane] in row)
+    if len(data) < 4:
+        return None
+    med = statistics.median(data)
+    q1, _, q3 = statistics.quantiles(data, n=4, method="inclusive")
+    if not med:
+        return None
+    return {"n": len(data), "median": med, "q1": q1, "q3": q3, "lo": round(q1 / med, 2), "hi": round(q3 / med, 2),
+            "flat": (q3 - q1) / med < FLAT_BAND}
+
+
 def scores(eps: list[dict] | None = None, lane: str = "main") -> dict[str, float]:
     return _relative(_sample(eps, lane)[1], TARGET[lane])
 
@@ -570,6 +585,11 @@ def report() -> str:
         st = option_stats(lane=lane)
         _, paused = _eligible(st, lane)
         lines.append(f"\n{label} · medianas a partir de {MIN_AGE_H} h · índice 1 = mediana de {TARGET[lane]}")
+        sp = spread(lane)
+        if sp:
+            lines.append(f"  {TARGET[lane]}: mediana {sp['median']:g}; la mitad de los {sp['n']} vídeos está entre {sp['q1']:g} y {sp['q3']:g}"
+                         f" → un índice entre {sp['lo']:.2f} y {sp['hi']:.2f} es ruido"
+                         + (" · ⚠ CIFRA PLANA: casi todos sacan lo mismo; fíjate en el % visto, no en este índice" if sp["flat"] else ""))
         for d, spec in bank().items():
             lines.append(f"\n{spec['label']} ({d})")
             for o, item in st[d].items():
