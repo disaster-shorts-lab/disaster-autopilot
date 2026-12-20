@@ -1,0 +1,43 @@
+# Analizador de vídeos virales (Luis, 20-12-2026): Gemini ve cada vídeo y deja su ficha plano a plano en ideas/virales/ para recrearlo.
+name: Analizar vídeos virales
+on:
+  workflow_dispatch:
+    inputs:
+      urls:
+        description: "Enlaces separados por comas (YouTube Shorts)"
+        required: true
+      slots:
+        description: "Para qué salida es cada uno, separados por comas (p. ej. earl-19:00,rocco-18:00)"
+        required: false
+        default: ""
+permissions:
+  contents: write
+concurrency:
+  group: viral-analyze
+  cancel-in-progress: false
+jobs:
+  analyze:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Ver y analizar
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY_PRUEBAS }}
+          URLS: ${{ inputs.urls }}
+          SLOTS: ${{ inputs.slots }}
+        run: |
+          args=()
+          [ -n "$SLOTS" ] && args+=(--slot "$SLOTS")
+          python -m cutaway.engine.viral "$URLS" "${args[@]}"
+      - name: Guardar
+        if: always()
+        run: |
+          git config user.name "viral-bot"; git config user.email "viral-bot@users.noreply.github.com"
+          git add ideas/virales/ 2>/dev/null || exit 0
+          git diff --cached --quiet && exit 0
+          git commit -qm "Fichas de vídeos virales para recrear"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin main && break; sleep 5; done

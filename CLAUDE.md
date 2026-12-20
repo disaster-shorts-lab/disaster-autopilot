@@ -5,6 +5,26 @@ que usa también ORYNAX (Rocco el mapache). Normas adelgazadas el 14-12-2026 par
 (análisis, corte transversal, infografía, 3D de investigación, viralidad de casos, nicho, partes) está en `docs/historico.md`; léelo solo si
 Luis vuelve a los casos reales. La tabla completa de errores está en `docs/errores.md`.
 
+## ⭐⭐⭐ HOY, 20-12-2026: RECREAR VÍDEOS VIRALES (Luis, 10:10; MANDA sobre la serie del videojuego para todas las producciones de hoy)
+Luis: «antes de subir cada vídeo busca vídeos virales de nuestro tipo y copia la idea: el tiempo, los cambios de plano, todo… vamos a
+intentar recrear vídeos virales para que aprendas a hacerlos; si hay que crear escenarios o personajes secundarios, créalos».
+- Cada salida tiene su vídeo viral de referencia ya analizado plano a plano en `ideas/virales/2026-12-20-<canal>-<hora>-*.md` (lo hace
+  `viral-analyze.yml`: Gemini ve el vídeo y saca tiempos, planos, cámara, gancho, escaladas, ritmo y lo que hace falta construir). Léela ENTERA.
+  Si tu ficha no está, analiza tú un vídeo: `gh workflow run viral-analyze.yml -f urls=<enlace> -f slots=<canal>-<hora>` (o elige otro de
+  la misma lista de la ficha del día) y espera con `send_later`, nunca con sleep.
+- **Qué se copia:** duración total (±10 %), número de planos y el tiempo de cada uno (±0,3 s), tipo de plano y movimiento de cámara de
+  cada uno (`cam`, `stage` con sus planos wide/two/detail, `insert`, `pov`), el gancho de los 3 primeros segundos, la escalada (cuántas veces
+  se pone más raro), el giro, el final y el ritmo de palabras (palabras por segundo de la ficha) y de subtítulos. Un beat por plano.
+- **Qué NO se copia (derechos y que no nos marquen como copia):** la narración, las frases, los chistes, los personajes, los nombres y el
+  dibujo de otro canal. Historia nueva NUESTRA con Earl (sátira de EE. UU.) o Rocco, en inglés, con la misma construcción.
+- Construye los sitios que falten (kit + `check_sets.mjs`) y los personajes secundarios que pida la referencia con el reparto que ya hay
+  (familia, Gary, cop, boss, doctor, cashier, grandma, `figure` con su ropa, `stage_partner`); si de verdad hace falta un personaje nuevo,
+  constrúyelo (Luis lo autoriza hoy) y enséñalo en el aviso.
+- En el episodio: `"viral_ref": "ideas/virales/<ficha>.md"` y en `"experiment"` «recreación de <título> (<visitas>)». En el aviso a Luis, una
+  línea con el vídeo de referencia y qué se copió. El experimento (`exp`) se sigue pidiendo y cumpliendo; si choca con la referencia, manda
+  la referencia y apúntalo en `experiment`.
+- Mismas normas de calidad y de siempre (comprobaciones, hoja de planos, un render por producción + reintento diario).
+
 ## ⭐⭐ SERIE «SE COME ALGO RARO → HÉROE DE VIDEOJUEGO INVENTADO» (Luis, 19-12-2026 18:43: «haz más vídeos de este estilo»)
 Vale para las producciones que quedan del 19-12 (ORYNAX 23:00, Earl 00:00) y TODAS las del 20-12, en los dos canales, salvo que Luis diga otra cosa
 (manda sobre la dirección del 18-12 de zaza/alcohol). Idea: la primera sin `usado_por` de `ideas/serie/*.json` del canal (márcala con
