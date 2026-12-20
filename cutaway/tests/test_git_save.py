@@ -78,11 +78,27 @@ def test_two_workflows_touching_the_state_file_both_get_saved(tmp_path):
     assert st.read_text() == dump(json.loads(st.read_text()))
 
 
-def test_workflows_save_state_with_git_save_and_it_is_exported():
+def test_every_workflow_that_saves_to_main_cannot_get_stuck_or_fail_silently():
+    """Luis (20-12-2026): «quiero que se aplique en todo». Ningún flujo guarda en main con un bucle de «commit → pull --rebase → push»
+    hecho a mano (se atasca con un conflicto y, con 3 intentos sin `exit 1`, perdía el cambio en silencio), y los bucles de
+    «pull → cambiar → push» fallan en voz alta al quinto intento."""
     assert "git rebase --abort" in (DEV / "git_save.sh").read_text(encoding="utf-8")
     exp = (DEV / "export_motor.py").read_text(encoding="utf-8")
-    assert '"scripts/dev/git_save.sh"' in exp and '"scripts/dev/json_merge.py"' in exp   # sin ellos, el flujo de ORYNAX no podría guardar
+    assert '"scripts/dev/git_save.sh"' in exp and '"scripts/dev/json_merge.py"' in exp   # sin ellos, los flujos de ORYNAX no podrían guardar
+    inst = (DEV / "install_motor.py").read_text(encoding="utf-8")
+    assert "bash motor/scripts/dev/git_save.sh" in inst and "pull -q --rebase origin main ||" not in inst   # motor-sync de ORYNAX
     wf = ROOT / ".github" / "workflows"
-    if (wf / "pruebas-auto.yml").exists():   # en otro canal los flujos viven fuera de motor/
-        for name in ("pruebas-auto.yml", "metrics-daily.yml"):
-            assert "scripts/dev/git_save.sh" in (wf / name).read_text(encoding="utf-8"), name
+    if not (wf / "pruebas-auto.yml").exists():   # en otro canal los flujos viven fuera de motor/
+        return
+    savers = 0
+    for f in sorted(wf.glob("*.yml")):
+        t = f.read_text(encoding="utf-8")
+        assert "--rebase origin main && git push" not in t, f"{f.name}: usa scripts/dev/git_save.sh"
+        loops = t.count("git push -q origin HEAD:main && break")
+        assert t.count('if [ "$i" = 5 ]; then echo "::error::') >= loops, f"{f.name}: un guardado puede fallar sin avisar"
+        pushes_main = [ln for ln in t.splitlines() if "git push" in ln and "main" in ln]
+        assert len(pushes_main) == loops, f"{f.name}: push a main fuera de git_save.sh o de un bucle con aviso: {pushes_main}"
+        savers += loops + t.count("scripts/dev/git_save.sh")
+    for name in ("pruebas-auto.yml", "metrics-daily.yml", "trends-daily.yml", "viral-analyze.yml", "viral-weekly.yml"):
+        assert "scripts/dev/git_save.sh" in (wf / name).read_text(encoding="utf-8"), name
+    assert savers >= 8

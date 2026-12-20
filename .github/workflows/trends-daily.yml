@@ -33,4 +33,4 @@ jobs:
           git add ideas/tendencias/ 2>/dev/null || exit 0
           git diff --cached --quiet && exit 0
           git commit -qm "Tendencias del día: premisas de sátira"
-          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin main && break; sleep 5; done
+          bash scripts/dev/git_save.sh "No se guardaron las tendencias del día en main" 3   # antes: 3 intentos y, si fallaban, se perdía en silencio

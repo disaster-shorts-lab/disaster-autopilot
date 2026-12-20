@@ -59,6 +59,7 @@ jobs:
               git diff --cached --quiet && break
               git commit -qm "estado de salida: $ID"
               git push -q origin HEAD:main && break
+              if [ "$i" = 5 ]; then echo "::error::No se guardó el estado de salida de $ID (se reintenta en la siguiente pasada)"; exit 1; fi
               git reset -q --hard HEAD~1; sleep $((i * 7))
             done
             if grep -q "sent=true" /tmp/c.txt; then
