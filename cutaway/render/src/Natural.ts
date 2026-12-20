@@ -50,9 +50,10 @@ export function envelope(u: number) {
   const a = (u - 0.6) / 0.4; return 1 - a * a * (3 - 2 * a);
 }
 /** Lo que el gesto al hablar suma a los brazos en el tiempo `bt` del beat. `talk` = cuánto habla ahora (0–1). */
-export function talkGesture(bt: number, seed: number, talk: number): Arms {
+export function talkGesture(bt: number, seed: number, talk: number, cues?: [number, string][]): Arms {
   const r: Arms = [0, 0, 0, 0, 0, 0]; if (talk <= 0.02) return r;
   for (const h of hits(bt, seed)) {
+    if (nearCue(h.at, cues)) continue;
     const e = envelope((bt - h.at) / h.dur) * h.amp * Math.min(1, talk * 2.5 + 0.25), g = GESTURES[h.kind];
     for (let i = 0; i < 6; i++) r[i] += g[i] * e;
   }
@@ -75,3 +76,25 @@ export const swell = (t: number, seed: number) => 0.92 + 0.23 * noise(t * 0.6, s
 export function idle(t: number, seed: number): Arms {
   return [2.8 * noise(t * 0.55, seed + 1), 4.5 * noise(t * 0.7, seed + 2), 2.8 * noise(t * 0.5, seed + 3), 4.5 * noise(t * 0.75, seed + 4), 0, 0];
 }
+
+/** Gestos con significado (gestures.py los marca en la palabra exacta): postura completa a la que van los brazos. */
+export const CUE_POSE: Record<string, Arms> = {
+  you: [12, 20, 96, 8, -4, 0],       // brazo estirado hacia delante: «tú»
+  count: [10, 15, 72, 122, -4, 0],   // antebrazo arriba con la mano a la altura de la cara: contar con los dedos
+  big: [118, 18, 118, 18, -8, 0],    // brazos muy abiertos: algo enorme
+  small: [32, 104, 32, 104, 6, 0],   // manos juntas delante: algo diminuto
+  me: [10, 15, 40, 126, 4, 0],       // mano al pecho
+  bad: [142, 136, 142, 136, 12, 0],  // manos a la cabeza: mala noticia
+  ask: [62, 112, 62, 112, 9, 0],     // palmas arriba: pregunta
+  stop: [10, 15, 88, 58, -4, 0],     // palma delante: «espera»
+};
+export const CUE_LEAD = 0.14, CUE_DUR = 0.95;
+/** Cuánto pesa ahora el gesto con significado (0–1) y hacia qué postura. Entra un poco antes de la palabra, como hace la gente. */
+export function cueArms(bt: number, cues?: [number, string][]): { e: number; to: Arms } | null {
+  if (!cues?.length) return null;
+  let best: { e: number; to: Arms } | null = null;
+  for (const [at, kind] of cues) { const to = CUE_POSE[kind]; if (!to) continue; const e = envelope((bt - at + CUE_LEAD) / CUE_DUR); if (e > (best?.e ?? 0)) best = { e, to }; }
+  return best;
+}
+/** ¿Hay un gesto con significado cerca de este instante? Entonces no se pone uno al azar encima. */
+export const nearCue = (t: number, cues?: [number, string][]) => !!cues?.some(([at]) => Math.abs(at - t) < 1.1);

@@ -11,7 +11,7 @@ import { buildParticles, type Burst } from "./Particles";
 import { cloudRing, farBackdrop, farKind, paintedSky } from "./ClaySky";
 import { groundMaterial } from "./Ground";
 import { paintPlate } from "./Art";
-import { hash, headNod, headTilt, idle, noise, seedOf, swell, talkGesture, warp } from "./Natural";
+import { cueArms, hash, headNod, headTilt, idle, noise, seedOf, swell, talkGesture, warp } from "./Natural";
 import { buildAtmos } from "./Atmos";
 import { buildParty } from "./Party";
 import { avoid, buildDoor, buildSeat, type DoorKind } from "./Actions3D";
@@ -2653,7 +2653,7 @@ export const TOON_SETS = Object.keys(SETS);
 export type Outfit = { kind?: "jersey" | "hero" | "hero_plus"; c1?: string; c2?: string; num?: string; scarf?: boolean };
 export type Person3D = { fx: number; pose: string; mood: string; prop?: string; bt: number; size?: number; face?: number; outfit?: Outfit;
   path?: [number, number][]; dur?: number; heading?: number; dist?: number; fixed?: boolean; turn?: number;
-  from?: string; glance?: string; hat?: string; think?: string; take?: string; ride?: string; poof?: number; sign?: string; pov?: boolean; sides?: { left: string; right: string; talk?: string } };   // pose del beat anterior: la nueva se alcanza desde ella con un muelle (19-12-2026, movimiento de dibujos)
+  from?: string; glance?: string; cues?: [number, string][]; hat?: string; think?: string; take?: string; ride?: string; poof?: number; sign?: string; pov?: boolean; sides?: { left: string; right: string; talk?: string } };   // pose del beat anterior: la nueva se alcanza desde ella con un muelle (19-12-2026, movimiento de dibujos)
 const RIG: Record<string, [number, number, number, number, number, number]> = {   // brazo izq (hombro, codo), brazo der, inclinación cabeza, agacharse
   recoil: [71, 48, 85, 40, -17, 0], plead: [33, 86, 33, 86, 12, 0], look: [8, 10, 31, 75, -16, 0],
   stand: [8, 10, 8, 10, 0, 0], talk: [20, 60, -10, 5, 0, 0], point: [10, 15, 160, 10, -6, 0], think: [25, 120, 10, 20, -10, 0], shrug: [60, 110, 60, 110, 8, 0],
@@ -2747,14 +2747,17 @@ export function rigFor(p: { pose: string; bt: number; from?: string }, t: number
 }
 /** Vida en las poses quietas: los brazos nunca están congelados (deriva lenta de 2–4°), y al hablar el brazo del gesto marca el ritmo
  *  de la voz (sube con cada sílaba fuerte, como los presentadores de dibujos). */
-export function alive(r: [number, number, number, number, number, number], p: { pose: string; bt: number; fx?: number }, t: number, open: number) {
+export function alive(r: [number, number, number, number, number, number], p: { pose: string; bt: number; fx?: number; cues?: [number, string][] }, t: number, open: number) {
   if (BIG_POSES.includes(p.pose as never) || p.pose === "run" || p.pose === "walk") return r;
   // 20-12-2026 (Luis: «que no repitan el mismo gesto»): gestos al hablar a intervalos irregulares y distintos cada vez (Natural.ts)
   const seed = seedOf(p.fx, t - p.bt), talky = ["talk", "point", "shrug", "plead", "stand", "think", "wave", "cross_arms"].includes(p.pose);
   const beat = talky ? Math.min(1, open * 1.8) : 0, id = idle(t, seed);
-  const g = talky && p.pose !== "cross_arms" ? talkGesture(p.bt, seed, 0.35 + 0.65 * Math.min(1, open * 3)) : [0, 0, 0, 0, 0, 0];
-  return [r[0] + id[0] + g[0], r[1] + id[1] + 8 * beat + g[1], r[2] + id[2] + 22 * beat + g[2],
+  const g = talky && p.pose !== "cross_arms" ? talkGesture(p.bt, seed, 0.35 + 0.65 * Math.min(1, open * 3), p.cues) : [0, 0, 0, 0, 0, 0];
+  const out = [r[0] + id[0] + g[0], r[1] + id[1] + 8 * beat + g[1], r[2] + id[2] + 22 * beat + g[2],
     r[3] + id[3] + 30 * beat + g[3], r[4] + 4 * beat * noise(t * 9, seed) + g[4], r[5]] as [number, number, number, number, number, number];
+  const c = talky ? cueArms(p.bt, p.cues) : null;   // gesto que entiende la frase (gestures.py): manda sobre el resto mientras dura
+  if (c) for (let i = 0; i < 5; i++) out[i] += (c.to[i] + id[i] - out[i]) * Math.max(0, c.e);
+  return out;
 }
 /** Cuerpo vivo: balanceo del peso de un pie a otro, cabeza que asiente al hablar y, al llegar andando, las piernas se asientan en vez de
  *  quedarse rectas de golpe. */
