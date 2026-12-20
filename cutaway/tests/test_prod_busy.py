@@ -14,3 +14,10 @@ def test_busy_only_today_and_real_productions(tmp_path):
     now = dt.datetime(2026, 12, 20, 20, 0)
     assert pb.busy(f, now) == ["2026-12-20-a-01-en"]
     assert pb.busy(tmp_path / "no.json", now) == []
+
+
+
+def test_export_includes_prod_busy():
+    # 20-12-2026: sin este archivo en motor/scripts/dev, esta misma prueba tumbaba la sincronización de ORYNAX
+    exp = (Path(__file__).resolve().parents[2] / "scripts/dev/export_motor.py").read_text(encoding="utf-8")
+    assert '"scripts/dev/prod_busy.py"' in exp
