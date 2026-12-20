@@ -1,0 +1,492 @@
+{
+ "episode_id": "2026-12-21-gym-cancel-01-en",
+ "title": "POV: You Can Never Cancel Your Gym",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "club",
+ "format": "humor",
+ "upgrades": [
+  "punch_sfx"
+ ],
+ "captions_style": "karaoke",
+ "loop": true,
+ "viral_ref": "ideas/virales/2026-12-20-earl-00-00-it-s-impossible-to-get-fired-in-japan.md",
+ "experiment": "recreación de «It's Impossible to Get Fired in Japan» (60 s, 11 planos); cambio: música club",
+ "variety_exception": "Luis 20-12-2026: recreación de viral manda sobre variedad de estilo y pilar",
+ "exp": {
+  "opening": "absurd_question",
+  "format": "spiral",
+  "ending": "loop",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "two_sides",
+  "pace": "fast",
+  "music": "club",
+  "topic": "us_satire",
+  "title": "pov",
+  "cast": "solo",
+  "upgrade": "punch_sfx",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "quiet",
+  "places": "many"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "What if you could never cancel your gym membership?",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_gym",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "YOUR GYM",
+      "hi": "MEMBERSHIP",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "jump",
+        "mood": "shock",
+        "x": 0.5
+       }
+      ],
+      "bg": "toon_gym",
+      "on": "What",
+      "stamp": "CANCEL DENIED"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "Gyms invented something worse: the Cancellation Department.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_memberdesk",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE CANCELLATION",
+      "hi": "DEPARTMENT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "plead",
+        "mood": "scared",
+        "x": 0.3
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "pose": "stand",
+        "mood": "evil",
+        "x": 0.74
+       }
+      ],
+      "bg": "toon_memberdesk",
+      "on": "Gyms",
+      "hi_tone": "red"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "Chad, your trainer, walks you to a door marked Member Retention.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_hallway",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "MEMBER",
+      "hi": "RETENTION",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "walk",
+        "mood": "confused",
+        "x": 0.3,
+        "path": [
+         [
+          0.2,
+          0
+         ],
+         [
+          0.5,
+          0
+         ]
+        ]
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "pose": "walk",
+        "mood": "smug",
+        "x": 0.74,
+        "path": [
+         [
+          0.6,
+          0
+         ],
+         [
+          0.85,
+          0
+         ]
+        ]
+       }
+      ],
+      "bg": "toon_hallway",
+      "on": "Chad",
+      "cam": "track"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "Inside: a ticking clock, and Dale, feet up, scrolling.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_cubicle",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "A TICKING CLOCK",
+      "hi": "AND DALE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "stand",
+        "mood": "bored",
+        "x": 0.3
+       },
+       {
+        "type": "mascot",
+        "who": "gary",
+        "pose": "phone",
+        "mood": "happy",
+        "x": 0.74
+       }
+      ],
+      "bg": "toon_cubicle",
+      "on": "Inside",
+      "cam": "crane"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "Your job: sit until the manager arrives. He's in a meeting.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_boardroom",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "SIT HERE",
+      "hi": "UNTIL THE MANAGER",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "sit",
+        "mood": "confused",
+        "x": 0.3
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "pose": "give",
+        "mood": "smug",
+        "x": 0.74
+       }
+      ],
+      "bg": "toon_boardroom",
+      "on": "Your",
+      "achievement": "MANAGER IN A MEETING"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "At first it's a vacation. Free towels, free smoothies, free Wi-Fi.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_spaday",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "FREE TOWELS",
+      "hi": "FREE SMOOTHIES",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "cheer",
+        "mood": "happy",
+        "x": 0.3
+       },
+       {
+        "type": "mascot",
+        "who": "gary",
+        "pose": "drink",
+        "mood": "happy",
+        "x": 0.74
+       }
+      ],
+      "bg": "toon_spaday",
+      "on": "At",
+      "cam": "orbit"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "Your locker gets a new owner, but they still charge you.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_lockerroom",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "NEW OWNER",
+      "hi": "STILL CHARGED",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "panic",
+        "mood": "scared",
+        "x": 0.5,
+        "take": "eyes_pop"
+       }
+      ],
+      "bg": "toon_lockerroom",
+      "on": "Your",
+      "cam": "track",
+      "receipt": [
+       [
+        "GYM",
+        "$39.99"
+       ],
+       [
+        "CANCELLED",
+        "$39.99"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "Fridays the manager asks: how's the cancelling? Wonderful. Next month.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_ceooffice",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "HOW'S THE",
+      "hi": "CANCELLING?",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "think",
+        "mood": "confused",
+        "x": 0.3
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "pose": "talk",
+        "mood": "evil",
+        "x": 0.74
+       }
+      ],
+      "bg": "toon_ceooffice",
+      "on": "Fridays",
+      "hi_tone": "red"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s9",
+   "narration": "Dale's been cancelling since twenty nineteen. Your wallet says leave. Your couch says one more week.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_cafeteria",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "DALE",
+      "hi": "SINCE TWENTY NINETEEN",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "cheer",
+        "mood": "smug",
+        "x": 0.3
+       },
+       {
+        "type": "mascot",
+        "who": "gary",
+        "pose": "cheer",
+        "mood": "happy",
+        "x": 0.74
+       }
+      ],
+      "bg": "toon_cafeteria",
+      "on": "Dale's"
+     },
+     {
+      "head": "WALLET VS",
+      "hi": "COUCH",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "shrug",
+        "mood": "bored",
+        "x": 0.5
+       }
+      ],
+      "bg": "toon_cafeteria",
+      "on": "Your",
+      "vs": [
+       "WALLET",
+       "COUCH"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s10",
+   "narration": "One Monday, Dale's chair is empty. Sticky note: renewed three years.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_basement",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "DALE'S CHAIR",
+      "hi": "EMPTY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "stand",
+        "mood": "shock",
+        "x": 0.5,
+        "glance": "down"
+       }
+      ],
+      "bg": "toon_basement",
+      "on": "One",
+      "cam": "crane",
+      "stamp": "RENEWED"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s11",
+   "narration": "Signing up took thirty seconds. Quitting takes forever. He slides you a contract, and the only thing he asks you is",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_ceooffice",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "SIGNING UP",
+      "hi": "30 SECONDS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "shrug",
+        "mood": "bored",
+        "x": 0.3
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "pose": "stand",
+        "mood": "smug",
+        "x": 0.74
+       }
+      ],
+      "bg": "toon_ceooffice",
+      "on": "Signing",
+      "cam": "crane"
+     },
+     {
+      "head": "THE ONLY THING",
+      "hi": "HE ASKS YOU",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "plead",
+        "mood": "scared",
+        "x": 0.3
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "pose": "give",
+        "mood": "evil",
+        "x": 0.74
+       }
+      ],
+      "bg": "toon_ceooffice",
+      "on": "a"
+     }
+    ]
+   }
+  }
+ ]
+}
