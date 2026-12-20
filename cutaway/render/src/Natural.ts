@@ -98,3 +98,14 @@ export function cueArms(bt: number, cues?: [number, string][]): { e: number; to:
 }
 /** ¿Hay un gesto con significado cerca de este instante? Entonces no se pone uno al azar encima. */
 export const nearCue = (t: number, cues?: [number, string][]) => !!cues?.some(([at]) => Math.abs(at - t) < 1.1);
+
+/** Cara que acompaña al gesto con significado (solo cara y lenguaje corporal; el `mood` del beat, que mueve al público, no cambia):
+ *  sorpresa con algo enorme, susto con una mala noticia, duda en la pregunta, chulería con «me/you» o algo diminuto. Corta (0,85 s),
+ *  nunca en el primer 0,4 s del beat (ahí salta el símbolo de la cara del beat) y no pisa caras fuertes (llorar, amor, malvado). */
+export const CUE_MOOD: Record<string, string> = { big: "shock", bad: "scared", ask: "confused", stop: "shock", small: "smug", me: "smug", you: "smug" };
+const KEEP_MOOD = ["cry", "love", "evil", "sad"];
+export function cueMood(bt: number, cues: [number, string][] | undefined, base: string) {
+  if (!cues?.length || bt < 0.4 || KEEP_MOOD.includes(base)) return base;
+  for (const [at, kind] of cues) if (CUE_MOOD[kind] && bt >= at - 0.1 && bt <= at + 0.75) return CUE_MOOD[kind];
+  return base;
+}

@@ -11,7 +11,7 @@ import { buildParticles, type Burst } from "./Particles";
 import { cloudRing, farBackdrop, farKind, paintedSky } from "./ClaySky";
 import { groundMaterial } from "./Ground";
 import { paintPlate } from "./Art";
-import { cueArms, hash, headNod, headTilt, idle, noise, seedOf, swell, talkGesture, warp } from "./Natural";
+import { cueArms, cueMood, hash, headNod, headTilt, idle, noise, seedOf, swell, talkGesture, warp } from "./Natural";
 import { buildAtmos } from "./Atmos";
 import { buildParty } from "./Party";
 import { avoid, buildDoor, buildSeat, type DoorKind } from "./Actions3D";
@@ -2747,6 +2747,8 @@ export function rigFor(p: { pose: string; bt: number; from?: string }, t: number
 }
 /** Vida en las poses quietas: los brazos nunca están congelados (deriva lenta de 2–4°), y al hablar el brazo del gesto marca el ritmo
  *  de la voz (sube con cada sílaba fuerte, como los presentadores de dibujos). */
+/** La cara del personaje en este instante: la del gesto con significado si hay uno, si no la del beat (Natural.cueMood). */
+const faceOf = <P extends { mood: string; bt: number; cues?: [number, string][] }>(p: P): P => { const m = cueMood(p.bt, p.cues, p.mood); return m === p.mood ? p : { ...p, mood: m }; };
 export function alive(r: [number, number, number, number, number, number], p: { pose: string; bt: number; fx?: number; cues?: [number, string][] }, t: number, open: number) {
   if (BIG_POSES.includes(p.pose as never) || p.pose === "run" || p.pose === "walk") return r;
   // 20-12-2026 (Luis: «que no repitan el mismo gesto»): gestos al hablar a intervalos irregulares y distintos cada vez (Natural.ts)
@@ -3073,7 +3075,7 @@ function buildEarl3D(k: Kit) {
     const { mood } = p;
     const c = fx; c.clearRect(0, 0, 256, 256); c.lineWidth = 7; c.strokeStyle = "#1d1d22";
     const blink = Math.sin(t * 2.1) > 0.985;
-    if (has("clay_depth")) drawEyes(c, eyes, p, t, open);
+    if (has("clay_depth")) drawEyes(c, eyes, faceOf(p), t, open);
     else [[92, 100], [164, 100]].forEach(([x, y], i) => {
       c.save();
       if (has("cartoon_face") && !blink && (mood === "shock" || mood === "scared")) {
@@ -3128,9 +3130,9 @@ function buildEarl3D(k: Kit) {
     const useL = (run || walk || p.pose === "dance" || p.pose === "jump") ? false : r[0] > r[2], Pp = useL ? PL : PR, Po = useL ? PR : PL;
     crown.visible = p.prop === "crown"; halo.visible = p.prop === "halo"; Pp.beer.visible = p.prop === "beer"; Pp.flag.visible = p.prop === "flag"; Pp.phone.visible = p.prop === "phone"; Pp.pbank.visible = p.prop === "powerbank"; Pp.banana.visible = p.prop === "banana"; Pp.ruler.visible = p.prop === "ruler"; Po.beer.visible = Po.flag.visible = Po.phone.visible = Po.pbank.visible = Po.banana.visible = Po.ruler.visible = false; for (const n of COMMON_PROPS) { Pp[n].visible = p.prop === n; Po[n].visible = false; }
     kit(p.outfit, t);
-    drawFace(p, open, t);
+    drawFace(faceOf(p), open, t);
     if (p.pose !== "run" && p.pose !== "walk") bigPose(p.pose, p.bt, t, body, torso, L, R, X);   // jump / fall / dance
-    moodBody(p.mood, t, head, torso);   // lenguaje corporal de la actitud
+    moodBody(faceOf(p).mood, t, head, torso);   // lenguaje corporal de la actitud
     settle(p, t, open, body, head, L, R);   // peso, cabeza al hablar y piernas que se asientan (19-12-2026)
   };
   root.updateMatrixWorld(true);
@@ -3217,7 +3219,7 @@ function buildRocco3D(k: Kit, v: RaccoonVar = {}) {
     if (!has("clay_depth")) [[86, 56], [170, 56]].forEach(([x, y]) => { c.beginPath(); c.ellipse(x, y, 30, 14, 0, 0, Math.PI * 2); c.fill(); });   // cejas claras
     c.fillStyle = "#2b2d33"; c.beginPath(); c.moveTo(18, 92); c.quadraticCurveTo(128, 60, 238, 92); c.quadraticCurveTo(246, 140, 196, 146); c.quadraticCurveTo(128, 120, 60, 146); c.quadraticCurveTo(10, 140, 18, 92); c.fill();   // antifaz
     const blink = Math.sin(t * 2.3 + 1) > 0.985;
-    if (has("clay_depth")) { drawEyes(c, eyes, p, t, open);
+    if (has("clay_depth")) { drawEyes(c, eyes, faceOf(p), t, open);
       [[88, 108], [168, 108]].forEach(([x, y], i) => {
         if (v.lashes) { c.strokeStyle = "#111"; c.lineWidth = 4; [-1, 0, 1].forEach((j) => { c.beginPath(); c.moveTo(x + j * 9 + (i ? 4 : -4), y - 24); c.lineTo(x + j * 12 + (i ? 9 : -9), y - 36); c.stroke(); }); }
         if (v.glasses) { c.strokeStyle = "#d8c07a"; c.lineWidth = 6; c.beginPath(); c.arc(x, y, 34, 0, Math.PI * 2); c.stroke(); }
@@ -3280,9 +3282,9 @@ function buildRocco3D(k: Kit, v: RaccoonVar = {}) {
     const useL = (run || walk || p.pose === "dance" || p.pose === "jump") ? false : r[0] > r[2], Pp = useL ? PL : PR, Po = useL ? PR : PL;
     (Object.keys(Pp) as (keyof typeof Pp)[]).forEach((n) => { Pp[n].visible = p.prop === n; Po[n].visible = false; });
     kit(p.outfit, t);
-    drawFace(p, open, t);
+    drawFace(faceOf(p), open, t);
     if (p.pose !== "run" && p.pose !== "walk") bigPose(p.pose, p.bt, t, body, torso, L, R, X);   // jump / fall / dance
-    moodBody(p.mood, t, head, torso);   // lenguaje corporal de la actitud
+    moodBody(faceOf(p).mood, t, head, torso);   // lenguaje corporal de la actitud
     settle(p, t, open, body, head, L, R);   // peso, cabeza al hablar y piernas que se asientan (19-12-2026)
   };
   root.updateMatrixWorld(true);
@@ -3385,9 +3387,9 @@ function buildGary3D(k: Kit) {
     const standClip = !(run || walk) && r[0] < 25 && r[2] < 25 && prop === "clipboard";
     const useL = standClip ? true : (run || walk || p.pose === "dance" || p.pose === "jump") ? false : r[0] > r[2], Pp = useL ? PL : PR, Po = useL ? PR : PL;
     (Object.keys(Pp) as (keyof typeof Pp)[]).forEach((n) => { Pp[n].visible = prop === n; Po[n].visible = false; });
-    drawFace(p.mood, open, t);
+    drawFace(faceOf(p).mood, open, t);
     if (p.pose !== "run" && p.pose !== "walk") bigPose(p.pose, p.bt, t, body, torso, L, R, X);   // jump / fall / dance
-    moodBody(p.mood, t, head, torso);   // lenguaje corporal de la actitud
+    moodBody(faceOf(p).mood, t, head, torso);   // lenguaje corporal de la actitud
     settle(p, t, open, body, head, L, R);   // peso, cabeza al hablar y piernas que se asientan (19-12-2026)
   };
   root.updateMatrixWorld(true);
@@ -3490,11 +3492,11 @@ function buildFamily3D(k: Kit, who: string) {
   if (has("clay_depth")) shapeLips(face.geometry);
   face.position.set(0, 0.3, 0); face.scale.set(1.0, 1.05, 0.96); head.add(face);
   const drawFace = (p: Person3D, open: number, t: number) => {
-    const mood = p.mood;
+    const mood = faceOf(p).mood;
     const c = fx; c.clearRect(0, 0, 256, 256); c.lineWidth = 6; c.strokeStyle = "#1d1d22";
     const blink = Math.sin(t * 1.9 + who.length) > 0.985;
     const clay = has("clay_depth");
-    if (clay) drawEyes(c, eyes, p, t, open);   // ojos con relieve que miran hacia el gesto (Codex)
+    if (clay) drawEyes(c, eyes, faceOf(p), t, open);   // ojos con relieve que miran hacia el gesto (Codex)
     [[94, 106], [162, 106]].forEach(([x, y], i) => {
       if (clay) {   // encima de los ojos de Codex: pestañas y gafas de cada uno
         if (sp.lashes) { c.lineWidth = 4; [-1, 0, 1].forEach((j) => { c.beginPath(); c.moveTo(x + j * 9 + (i ? 4 : -4), y - 19); c.lineTo(x + j * 12 + (i ? 9 : -9), y - 30); c.stroke(); }); c.lineWidth = 6; }
@@ -3545,9 +3547,9 @@ function buildFamily3D(k: Kit, who: string) {
     actArms(p, LA, RA);   // brazos hacia delante de las acciones (beber, abrir la puerta, sentado)
     head.rotation.z = deg(r[4]) * kk * 0.6 + 0.02 * Math.sin(t * 2.4); head.position.y = 0.62 + 0.006 * Math.sin(t * 2.0);
     torso.scale.set(1, 1 + 0.012 * Math.sin(t * 2.0), 1);
-    drawFace(p, open, t);
+    drawFace(faceOf(p), open, t);
     if (p.pose !== "run" && p.pose !== "walk") bigPose(p.pose, p.bt, t, body, torso, L, R, X);   // jump / fall / dance
-    moodBody(p.mood, t, head, torso);   // lenguaje corporal de la actitud
+    moodBody(faceOf(p).mood, t, head, torso);   // lenguaje corporal de la actitud
     settle(p, t, open, body, head, L, R);   // peso, cabeza al hablar y piernas que se asientan (19-12-2026)
   };
   root.updateMatrixWorld(true);
