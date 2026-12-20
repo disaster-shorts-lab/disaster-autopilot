@@ -1,0 +1,643 @@
+{
+ "episode_id": "2026-12-20-mom-lottery-sting-01-en",
+ "title": "POV: Your Mom Is The Lottery Sting",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "stadium",
+ "format": "humor",
+ "upgrades": [
+  "punch_sfx"
+ ],
+ "captions_style": "karaoke",
+ "loop": true,
+ "viral_ref": "ideas/virales/2026-12-20-earl-19-00-store-clerk-steals-lottery-ticket.md",
+ "experiment": "recreaci\u00f3n de \u00abStore Clerk Steals Lottery Ticket\u00bb (57,7 s); cambio: punch_sfx",
+ "variety_exception": "Luis 20-12-2026: recreaci\u00f3n de viral manda sobre variedad de estilo y pilar",
+ "exp": {
+  "opening": "absurd_question",
+  "format": "spiral",
+  "ending": "loop",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "two_sides",
+  "pace": "fast",
+  "music": "stadium",
+  "topic": "us_satire",
+  "title": "pov",
+  "cast": "solo",
+  "upgrade": "punch_sfx",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "quiet",
+  "places": "many"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "What if you scanned a million dollar ticket? It says winner. You say, sorry buddy, loser.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_bodega",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "THE SCAN",
+      "hi": "",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_bodega",
+      "on": "What"
+     },
+     {
+      "head": "JACKPOT",
+      "hi": "WINNER",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "phone",
+       "mood": "scared",
+       "x": 0.5
+      },
+      "bg": "toon_bodega",
+      "on": "scanned",
+      "cam": "orbit",
+      "hi_tone": "red"
+     },
+     {
+      "head": "YOU LIE",
+      "hi": "SORRY BUDDY",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "talk",
+       "mood": "smug",
+       "x": 0.5
+      },
+      "bg": "toon_bodega",
+      "on": "say"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "The customer shrugs, whispers, story of my life, and leaves. Weird mustache.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_bodega",
+    "transition": "punch",
+    "beats": [
+     {
+      "head": "STORY OF",
+      "hi": "MY LIFE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "stand",
+        "mood": "smug",
+        "x": 0.3
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "pose": "shrug",
+        "mood": "bored",
+        "x": 0.72,
+        "hat": "sunglasses"
+       }
+      ],
+      "bg": "toon_bodega",
+      "on": "customer",
+      "cam": "track"
+     },
+     {
+      "head": "WEIRD",
+      "hi": "MUSTACHE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "point",
+        "mood": "confused",
+        "x": 0.3
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "pose": "walk",
+        "mood": "bored",
+        "x": 0.72,
+        "hat": "sunglasses",
+        "path": [
+         [
+          0.8,
+          0
+         ],
+         [
+          0.95,
+          0
+         ]
+        ]
+       }
+      ],
+      "bg": "toon_bodega",
+      "on": "Weird"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "You dive into the dumpster headfirst. Found it, under a lasagna. You tuck it in your wallet, next to a coupon for nothing.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_alley",
+    "transition": "whippan",
+    "beats": [
+     {
+      "head": "HEADFIRST",
+      "hi": "",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "jump",
+       "mood": "happy",
+       "x": 0.5
+      },
+      "bg": "toon_alley",
+      "on": "dive"
+     },
+     {
+      "head": "UNDER A",
+      "hi": "LASAGNA",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "grab",
+       "mood": "happy",
+       "x": 0.5
+      },
+      "bg": "toon_alley",
+      "on": "Found",
+      "cam": "crane"
+     },
+     {
+      "head": "IN THE",
+      "hi": "WALLET",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "grab",
+       "mood": "smug",
+       "x": 0.5,
+       "prop": "cash"
+      },
+      "bg": "toon_alley",
+      "on": "tuck"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "You imagine a yacht, a mansion, and forty new friends who all call you Captain Earl.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_harbor",
+    "transition": "star",
+    "beats": [
+     {
+      "head": "YACHT",
+      "hi": "MANSION",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "flex",
+       "mood": "love",
+       "x": 0.5,
+       "take": "money_eyes"
+      },
+      "bg": "toon_harbor",
+      "on": "imagine",
+      "fx": "cash",
+      "cam": "track"
+     },
+     {
+      "head": "CAPTAIN",
+      "hi": "EARL",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "happy",
+       "x": 0.5,
+       "hat": "sunglasses"
+      },
+      "bg": "toon_harbor",
+      "on": "forty"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "You wake up.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_bedroom",
+    "transition": "blink",
+    "beats": [
+     {
+      "head": "NEXT MORNING",
+      "hi": "",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "stretch",
+       "mood": "happy",
+       "x": 0.5
+      },
+      "bg": "toon_bedroom",
+      "on": "wake"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "You drive two hours to the lottery office.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_roadtrip",
+    "transition": "whippan",
+    "beats": [
+     {
+      "head": "2 HOURS",
+      "hi": "",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "happy",
+       "x": 0.5,
+       "ride": "golf",
+       "path": [
+        [
+         0.2,
+         0
+        ],
+        [
+         0.8,
+         0
+        ]
+       ]
+      },
+      "bg": "toon_roadtrip",
+      "on": "drive",
+      "cam": "track"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "The clerk says congrats, take a number, it will be five minutes. Maybe ten.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_postoffice",
+    "transition": "swipe",
+    "beats": [
+     {
+      "head": "CONGRATS",
+      "hi": "TAKE A NUMBER",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "give",
+        "mood": "happy",
+        "x": 0.3
+       },
+       {
+        "type": "mascot",
+        "who": "cashier",
+        "pose": "stand",
+        "mood": "happy",
+        "x": 0.72
+       }
+      ],
+      "bg": "toon_postoffice",
+      "on": "clerk",
+      "cam": "track"
+     },
+     {
+      "head": "FIVE MINUTES",
+      "hi": "MAYBE TEN",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "stand",
+        "mood": "confused",
+        "x": 0.3
+       },
+       {
+        "type": "mascot",
+        "who": "cashier",
+        "pose": "shrug",
+        "mood": "smug",
+        "x": 0.72
+       }
+      ],
+      "bg": "toon_postoffice",
+      "on": "it"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "You wait. Five minutes. Ten minutes. Your knee starts doing the cha-cha.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_waitingroom",
+    "transition": "glitch",
+    "beats": [
+     {
+      "head": "5 MINUTES",
+      "hi": "",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "sit",
+       "mood": "bored",
+       "x": 0.5
+      },
+      "bg": "toon_waitingroom",
+      "on": "wait",
+      "timecard": "10 MINUTES LATER"
+     },
+     {
+      "head": "YOUR KNEE",
+      "hi": "CHA-CHA",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shiver",
+       "mood": "scared",
+       "x": 0.5
+      },
+      "bg": "toon_waitingroom",
+      "on": "knee",
+      "cam": "dutch"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s9",
+   "narration": "Out walks a mustache with two cops. It is Mom. It was always Mom.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_waitingroom",
+    "transition": "smash",
+    "beats": [
+     {
+      "head": "OUT WALKS",
+      "hi": "A MUSTACHE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "recoil",
+        "mood": "shock",
+        "x": 0.28
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "pose": "walk",
+        "mood": "smug",
+        "x": 0.72,
+        "hat": "sunglasses"
+       }
+      ],
+      "bg": "toon_waitingroom",
+      "on": "Out"
+     },
+     {
+      "head": "IT WAS",
+      "hi": "MOM",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "cover",
+        "mood": "shock",
+        "x": 0.28
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "pose": "point",
+        "mood": "evil",
+        "x": 0.72,
+        "hat": "sunglasses"
+       }
+      ],
+      "bg": "toon_waitingroom",
+      "on": "It",
+      "stamp": "BUSTED",
+      "hi_tone": "red"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s10",
+   "narration": "She says the ticket came from her kitchen printer. She has a pinboard of every lie since two thousand nine.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_police",
+    "transition": "whippan",
+    "beats": [
+     {
+      "head": "KITCHEN",
+      "hi": "PRINTER",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "hide",
+        "mood": "scared",
+        "x": 0.28
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "pose": "talk",
+        "mood": "smug",
+        "x": 0.72
+       }
+      ],
+      "bg": "toon_police",
+      "on": "She",
+      "cam": "track"
+     },
+     {
+      "head": "EVERY LIE",
+      "hi": "SINCE 2009",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "scream",
+        "mood": "cry",
+        "x": 0.28
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "pose": "point",
+        "mood": "evil",
+        "x": 0.72
+       }
+      ],
+      "bg": "toon_police",
+      "on": "has"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s11",
+   "narration": "Her vault holds eleven thousand fake tickets.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_bankvault",
+    "transition": "punch",
+    "beats": [
+     {
+      "head": "11,000",
+      "hi": "FAKE TICKETS",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "scream",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_bankvault",
+      "on": "vault"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s12",
+   "narration": "Now she tests every clerk in Ohio, and the only thing Mom asks you now is",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_bodega",
+    "transition": "iris",
+    "beats": [
+     {
+      "head": "NEXT CLERK",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "stand",
+        "mood": "confused",
+        "x": 0.3
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "pose": "walk",
+        "mood": "smug",
+        "x": 0.72,
+        "hat": "sunglasses",
+        "path": [
+         [
+          0.95,
+          0
+         ],
+         [
+          0.6,
+          0
+         ]
+        ]
+       }
+      ],
+      "bg": "toon_bodega",
+      "on": "Now",
+      "cam": "crane"
+     },
+     {
+      "head": "MOM ASKS",
+      "hi": "YOU NOW",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "point",
+        "mood": "scared",
+        "x": 0.3
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "pose": "point",
+        "mood": "evil",
+        "x": 0.72,
+        "hat": "sunglasses"
+       }
+      ],
+      "bg": "toon_bodega",
+      "on": "and"
+     }
+    ]
+   }
+  }
+ ]
+}
