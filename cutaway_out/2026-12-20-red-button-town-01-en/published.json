@@ -1,0 +1,26 @@
+{
+  "episode_id": "2026-12-20-red-button-town-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b28324b0a2e7b2b4291a88a",
+      "cover_s": 30.7
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b28324c8a72b0de190a2203",
+      "cover_s": 30.7
+    },
+    "youtube": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b28324d1ade8fa540bce402",
+      "cover_s": 30.7
+    }
+  },
+  "due_at": "2026-12-20T20:29:43.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1797796424/mayday/episodes/2026-12-20-red-button-town-01-en/3c164f6f4319d682e45b.mp4"
+}
