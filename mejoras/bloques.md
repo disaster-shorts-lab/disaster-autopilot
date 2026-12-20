@@ -9,7 +9,7 @@ y lo apunta aquí. Este archivo es la memoria entre ejecuciones: cada sesión em
 ## Candado
 <!-- Una sola línea. La ejecución que empieza escribe «EN CURSO desde AAAA-MM-DDTHH:MM (Madrid): <tarea>» y la sube ANTES de trabajar;
      al acabar la deja en «LIBRE». Un «EN CURSO» de hace más de 90 min se considera caído y se puede pisar. -->
-EN CURSO desde 2026-12-20T23:36 (Madrid): B9 · errores.md sin control automático (sin acceso a ORYNAX: no se tocan gráficos)
+LIBRE
 
 ## Ramas en espera
 <!-- Cambios de gráficos terminados que no se pudieron subir a main porque había una producción en marcha (`prod_busy.py` = 1).
@@ -79,7 +79,9 @@ Marcas: `[ ]` pendiente · `[x] AAAA-MM-DD qué se hizo` · `[~] a medias: qué 
 - [ ] Portada: variantes automáticas y elegir la de más contraste y cara más expresiva.
 
 ### B9 · Robustez y limpieza del código (`validate.py`, `qa`, `docs/errores.md`, pruebas)
-- [ ] Repasar `docs/errores.md`: cada error con su control automático; lista de los que no lo tienen y añadir 3.
+- [x] 2026-12-20 repasada la tabla (100 filas): 3 controles nuevos en `test_errores_controles.py` (listas de reparto iguales en 4 sitios; `dutch` en exteriores del kit se cambia solo en las pruebas; el render usa el commit revisado). Siguen sin control: esperar Actions con `sleep` (fila 1), `motor-sync` con `pull --rebase` (15-12, vive en ORYNAX), relanzado de pruebas solo con `busy` en el flujo (15-12) y fotograma 0 del 3D de casos reales (formato parado).
+- [ ] Controles que faltan de `docs/errores.md`: prueba de texto de `install_motor.py`/`motor-sync` (integra solo `motor/` y reintenta con `pull --rebase`), de `pruebas-auto.yml` (relanzar solo con `busy`) y que ningún script/flujo nuevo espere Actions con bucles de `sleep`.
+- [ ] `validate`: avisar (no bloquear) de `cam: dutch` en exteriores del kit también en los guiones de YouTube, con el arreglo (`orbit`/`track`).
 - [ ] Código duplicado o sistemas que se pisan en `cutaway/render/src` (dos sitios que deciden la misma cosa): lista y unificar el peor.
 - [ ] Fallos de producción de los últimos 7 días (runs de Actions en rojo, QA que rechazó): causa de cada uno y arreglo de la más repetida.
 - [ ] Tiempo de las pruebas (`pytest`, `tsc`, `check_sets`): si pasan de 5 min, acelerarlas sin quitar controles.
@@ -100,3 +102,4 @@ Cuando no quede ninguna tarea `[ ]` (las `[?]` no cuentan), la ejecución de esa
 ## Diario (una línea por ejecución, la más nueva abajo; se guardan las últimas 60)
 <!-- AAAA-MM-DD HH:MM · Bn · tarea · resultado (subido a main / rama taller/x / descartado / nada que hacer) · commit -->
 - 2026-12-20 22:40 · — · se crea la lista de bloques (ciclo 1) · subido a main
+- 2026-12-20 23:55 · B9 · errores sin control automático (se saltó B1–B8: esta ejecución no tenía acceso a ORYNAX para `prod_busy`/pruebas con Rocco, así que nada de gráficos) · subido a main; **sin lanzar `motor-sync`** (sin acceso): lo recogerá la sincronización diaria · ver commit «B9: controles de errores»
