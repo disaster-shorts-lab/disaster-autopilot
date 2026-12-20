@@ -1,0 +1,27 @@
+{
+  "episode_id": "2026-12-21-gym-cancel-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2846730a2e7b2b4299e083",
+      "cover_s": 19.93
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2846740a2e7b2b4299e08c",
+      "cover_s": 19.93
+    },
+    "youtube": {
+      "ok": true,
+      "via": "direct",
+      "post_id": "EnitkNCFm5A",
+      "url": "https://youtube.com/shorts/EnitkNCFm5A",
+      "privacy": "private"
+    }
+  },
+  "due_at": "2026-12-20T22:59:44.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1797801585/mayday/episodes/2026-12-21-gym-cancel-01-en/4056934cce58c9ec27ae.mp4"
+}
