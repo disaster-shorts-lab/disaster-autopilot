@@ -1,0 +1,662 @@
+{
+ "episode_id": "2026-12-20-red-button-town-01-en",
+ "title": "POV: You Accidentally Delete Your Town",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "stadium",
+ "format": "humor",
+ "upgrades": [
+  "punch_sfx"
+ ],
+ "captions_style": "karaoke",
+ "loop": true,
+ "viral_ref": "ideas/virales/2026-12-20-earl-21-30-the-secret-button-town.md",
+ "experiment": "recreación de «The Secret Button Town» (65 s, 8 planos); cambio: punch_sfx",
+ "variety_exception": "Luis 20-12-2026: recreación de viral manda sobre variedad de estilo y pilar",
+ "exp": {
+  "opening": "absurd_question",
+  "format": "spiral",
+  "ending": "loop",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "two_sides",
+  "pace": "fast",
+  "music": "stadium",
+  "topic": "us_satire",
+  "title": "pov",
+  "cast": "solo",
+  "upgrade": "punch_sfx",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "quiet",
+  "places": "many"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "What if your town had one button nobody may press?",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_buttonplaza",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "YOUR TOWN",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "point",
+        "mood": "scared",
+        "x": 0.3
+       },
+       {
+        "type": "mascot",
+        "who": "cop",
+        "pose": "stand",
+        "mood": "bored",
+        "x": 0.74
+       }
+      ],
+      "bg": "toon_buttonplaza",
+      "on": "What"
+     },
+     {
+      "head": "ONE RED BUTTON",
+      "hi": "NOBODY MAY PRESS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "shrug",
+        "mood": "confused",
+        "x": 0.3
+       },
+       {
+        "type": "mascot",
+        "who": "cop",
+        "pose": "point",
+        "mood": "evil",
+        "x": 0.74
+       }
+      ],
+      "bg": "toon_buttonplaza",
+      "on": "one",
+      "hi_tone": "red"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "Our whole neighborhood is built in circles around it, behind glass, guarded by two security cops, twenty four seven, even on Thanksgiving. Last year a guard sneezed and we hid in the basement.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_suburbstreet",
+    "transition": "whippan",
+    "beats": [
+     {
+      "head": "BUILT IN",
+      "hi": "CIRCLES",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "stand",
+        "mood": "happy",
+        "x": 0.3
+       },
+       {
+        "type": "mascot",
+        "who": "cop",
+        "pose": "stand",
+        "mood": "bored",
+        "x": 0.74
+       }
+      ],
+      "bg": "toon_suburbstreet",
+      "on": "Our",
+      "cam": "crane"
+     },
+     {
+      "head": "BEHIND",
+      "hi": "GLASS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "point",
+        "mood": "confused",
+        "x": 0.3
+       },
+       {
+        "type": "mascot",
+        "who": "cop",
+        "pose": "point",
+        "mood": "evil",
+        "x": 0.74
+       }
+      ],
+      "bg": "toon_suburbstreet",
+      "on": "behind"
+     },
+     {
+      "head": "GUARDED",
+      "hi": "24/7",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "shrug",
+        "mood": "bored",
+        "x": 0.3
+       },
+       {
+        "type": "mascot",
+        "who": "cop",
+        "pose": "stand",
+        "mood": "evil",
+        "x": 0.74
+       }
+      ],
+      "bg": "toon_suburbstreet",
+      "on": "twenty",
+      "cam": "orbit"
+     },
+     {
+      "head": "ONE SNEEZE",
+      "hi": "EVERYONE HID",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "hide",
+        "mood": "scared",
+        "x": 0.3
+       },
+       {
+        "type": "mascot",
+        "who": "cop",
+        "pose": "scream",
+        "mood": "shock",
+        "x": 0.74
+       }
+      ],
+      "bg": "toon_suburbstreet",
+      "on": "Last",
+      "cam": "track"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "A giant wall hides the sky. The glowing ring up there gets dimmer every year. The HOA calls that normal, and fines you for asking.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_ringwall",
+    "transition": "whipv",
+    "beats": [
+     {
+      "head": "GIANT WALL",
+      "hi": "HIDES THE SKY",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "shock",
+       "x": 0.5,
+       "glance": "up"
+      },
+      "bg": "toon_ringwall",
+      "on": "giant",
+      "cam": "crane"
+     },
+     {
+      "head": "THE SKY RING",
+      "hi": "DIMMER EVERY YEAR",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "scared",
+       "x": 0.5,
+       "glance": "up"
+      },
+      "bg": "toon_ringwall",
+      "on": "glowing",
+      "hi_tone": "red"
+     },
+     {
+      "head": "THE HOA",
+      "hi": "FINES YOU FOR ASKING",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "bored",
+       "x": 0.5
+      },
+      "bg": "toon_ringwall",
+      "on": "calls",
+      "cam": "track"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "You find forty seven scratches around the button, and the founder statue looks exactly like Mr. Hargrove, your HOA president, who has never aged.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_townsquare",
+    "transition": "punch",
+    "beats": [
+     {
+      "head": "47 SCRATCHES",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "think",
+        "mood": "confused",
+        "x": 0.3,
+        "think": "WAIT?"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "pose": "stand",
+        "mood": "smug",
+        "x": 0.74
+       }
+      ],
+      "bg": "toon_townsquare",
+      "on": "You",
+      "cam": "track",
+      "achievement": "47 SCRATCHES"
+     },
+     {
+      "head": "FOUNDER STATUE",
+      "hi": "SAME FACE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "point",
+        "mood": "shock",
+        "x": 0.3
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "pose": "stand",
+        "mood": "smug",
+        "x": 0.74
+       }
+      ],
+      "bg": "toon_townsquare",
+      "on": "founder"
+     },
+     {
+      "head": "NEVER",
+      "hi": "AGED",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "recoil",
+        "mood": "shock",
+        "x": 0.3
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "pose": "talk",
+        "mood": "evil",
+        "x": 0.74
+       }
+      ],
+      "bg": "toon_townsquare",
+      "on": "president",
+      "cam": "orbit",
+      "hi_tone": "red"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "Gary bets you five bucks. Your brain says no. Your wallet says yes.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_rooftop",
+    "transition": "swipe",
+    "beats": [
+     {
+      "head": "FIVE BUCKS",
+      "hi": "BRAIN VS WALLET",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "plead",
+        "mood": "scared",
+        "x": 0.3
+       },
+       {
+        "type": "mascot",
+        "who": "gary",
+        "pose": "give",
+        "mood": "smug",
+        "x": 0.74
+       }
+      ],
+      "bg": "toon_rooftop",
+      "on": "Gary",
+      "vs": [
+       "BRAIN",
+       "WALLET"
+      ]
+     },
+     {
+      "head": "YOUR WALLET",
+      "hi": "SAYS YES",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "flex",
+        "mood": "love",
+        "x": 0.3,
+        "take": "money_eyes"
+       },
+       {
+        "type": "mascot",
+        "who": "gary",
+        "pose": "cheer",
+        "mood": "happy",
+        "x": 0.74
+       }
+      ],
+      "bg": "toon_rooftop",
+      "on": "wallet",
+      "cam": "track"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "At night, during the thirty second guard swap, you lift the glass, you press it, and nothing happens. Nothing. Your heart is a drum solo.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_buttonplaza",
+    "transition": "smash",
+    "beats": [
+     {
+      "head": "GUARD SWAP",
+      "hi": "30 SECONDS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "sneak",
+        "mood": "scared",
+        "x": 0.3
+       },
+       {
+        "type": "mascot",
+        "who": "cop",
+        "pose": "walk",
+        "mood": "bored",
+        "x": 0.74,
+        "path": [
+         [
+          0.74,
+          0
+         ],
+         [
+          0.98,
+          0
+         ]
+        ]
+       }
+      ],
+      "bg": "toon_buttonplaza",
+      "on": "At",
+      "cam": "track",
+      "time_of_day": "night"
+     },
+     {
+      "head": "YOU LIFT",
+      "hi": "THE GLASS",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "grab",
+       "mood": "scared",
+       "x": 0.5
+      },
+      "bg": "toon_buttonplaza",
+      "on": "lift",
+      "time_of_day": "night"
+     },
+     {
+      "head": "NOTHING",
+      "hi": "HAPPENS",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "punch",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_buttonplaza",
+      "on": "happens",
+      "time_of_day": "night",
+      "cam": "orbit"
+     },
+     {
+      "head": "YOUR HEART",
+      "hi": "DRUM SOLO",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shiver",
+       "mood": "scared",
+       "x": 0.5
+      },
+      "bg": "toon_buttonplaza",
+      "on": "heart",
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "You walk home. The sky ring glows so bright the dogs start saluting. Every porch light turns off, even the Wi-Fi.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_suburbstreet",
+    "transition": "whippan",
+    "beats": [
+     {
+      "head": "YOU WALK",
+      "hi": "HOME",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "walk",
+       "mood": "confused",
+       "x": 0.3,
+       "path": [
+        [
+         0.2,
+         0
+        ],
+        [
+         0.6,
+         0
+        ]
+       ]
+      },
+      "bg": "toon_suburbstreet",
+      "on": "You",
+      "cam": "track",
+      "time_of_day": "night"
+     },
+     {
+      "head": "THE SKY RING",
+      "hi": "GLOWS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "walk",
+        "mood": "scared",
+        "x": 0.3,
+        "path": [
+         [
+          0.6,
+          0
+         ],
+         [
+          0.85,
+          0
+         ]
+        ]
+       },
+       {
+        "type": "mascot",
+        "who": "dog",
+        "pose": "stand",
+        "mood": "shock",
+        "x": 0.8
+       }
+      ],
+      "bg": "toon_suburbstreet",
+      "on": "sky",
+      "time_of_day": "night",
+      "grade": "power",
+      "cam": "orbit"
+     },
+     {
+      "head": "LIGHTS OUT",
+      "hi": "EVEN THE WI-FI",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_suburbstreet",
+      "on": "Every",
+      "time_of_day": "night",
+      "grade": "power"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "You wake in an empty field. No town. No wall. Mr. Hargrove hands you a clipboard, forty eight violations, and a new button, and the only thing he asks you is",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_buttonfield",
+    "transition": "iris",
+    "beats": [
+     {
+      "head": "EMPTY FIELD",
+      "hi": "NO TOWN",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "lie",
+       "mood": "confused",
+       "x": 0.5
+      },
+      "bg": "toon_buttonfield",
+      "on": "You",
+      "cam": "crane"
+     },
+     {
+      "head": "MR. HARGROVE",
+      "hi": "CLIPBOARD",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "scream",
+        "mood": "shock",
+        "x": 0.3
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "pose": "point",
+        "mood": "evil",
+        "x": 0.74
+       }
+      ],
+      "bg": "toon_buttonfield",
+      "on": "Hargrove",
+      "stamp": "VIOLATION 48",
+      "hi_tone": "red"
+     },
+     {
+      "head": "NEW BUTTON",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "plead",
+        "mood": "scared",
+        "x": 0.3
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "pose": "give",
+        "mood": "smug",
+        "x": 0.74
+       }
+      ],
+      "bg": "toon_buttonfield",
+      "on": "new",
+      "cam": "track"
+     }
+    ]
+   }
+  }
+ ]
+}
