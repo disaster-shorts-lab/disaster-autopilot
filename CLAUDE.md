@@ -149,6 +149,11 @@ Cambios grandes de aspecto (rediseñar personajes, estilo nuevo, personajes nuev
   Actividades de los figurantes (19-12-2026): `figure` con `"sit": true` (sentado en su propia silla; rodillas `rodillaL/R`) y `"act": "drink"|"eat"|"read"`
   (vaso, hamburguesa o libro en la mano, que se lleva a la boca cada ~3,4 s). El relleno ya los usa por tema (bar: beben; restaurante: comen sentados;
   oficina y sala de espera: sentados, leyendo).
+  **Los lados también** (Luis, 20-12-2026 02:46: «cuando la cámara balancea a izquierda y derecha se ve que el escenario está más vacío que
+  en el centro; no se pueden ver vacíos en ningún momento»): `sideFill` rellena las dos franjas laterales (de 2,9 m hasta la pared, o hasta
+  10 m en la calle; de la pared del fondo hasta la altura del protagonista) con piezas del tema, gente y, en la calle, coches, farolas,
+  bocas de riego y árboles; `sideWallDecor` cuelga cuadros en las paredes laterales y `sideGround` pone manchas y grietas suaves en el
+  suelo de los lados en exteriores. Comprobar con los extremos del giro de cámara (`orbit` ±0,55 rad), no con el plano central.
   **Luz de las salas oscuras** (19-12-2026): cuanto más oscuras la pared y el suelo del sitio, más luz ambiente cálida y 3 lámparas colgadas
   sobre la pared del fondo (`lightDarkRoom` en `KitSets.ts`); `"mood": "dark"` en el sitio lo deja oscuro a propósito.
 - **100 escenarios nuevos** (Luis, 19-12-2026: «piensa en 100 historias y sus 100 escenarios y déjalos en el motor para GitHub»): lista de
