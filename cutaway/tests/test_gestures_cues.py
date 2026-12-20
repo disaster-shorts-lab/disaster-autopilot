@@ -42,3 +42,13 @@ def test_render_reads_cues_and_they_win_over_random_hits():
     assert "if (nearCue(h.at, cues)) continue;" in nat                        # sin gesto al azar encima
     assert "cueArms(p.bt, p.cues)" in toon and "cues: g.cues as [number, string][] | undefined" in info
     assert "gestures.apply(ep, scenes, fps)" in (Path(__file__).parents[1] / "engine/timeline.py").read_text(encoding="utf-8")
+
+
+def test_hero_blinks_at_the_end_of_each_sentence_in_any_pose():
+    sc = _scene("You run. You fall! Why?", pose="run")
+    gestures.apply({"format": "humor"}, [sc])
+    g = sc["visual"]["beats"][0]["graphic"]
+    assert g["pauses"] == [round(22 / 30, 2), round(46 / 30, 2), round(58 / 30, 2)]   # fin de «run.», «fall!» y «Why?»
+    assert "cues" not in g                                                             # corriendo: sin gestos, pero sí parpadeo
+    eyes = (Path(__file__).parents[1] / "render/src/ClayEyes.ts").read_text(encoding="utf-8")
+    assert "Math.max(blinkAt(t, fx), atPause)" in eyes and "ease((bt - 1.0) / 0.06)" in eyes   # nunca en el primer segundo del plano

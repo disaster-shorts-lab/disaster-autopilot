@@ -2653,7 +2653,7 @@ export const TOON_SETS = Object.keys(SETS);
 export type Outfit = { kind?: "jersey" | "hero" | "hero_plus"; c1?: string; c2?: string; num?: string; scarf?: boolean };
 export type Person3D = { fx: number; pose: string; mood: string; prop?: string; bt: number; size?: number; face?: number; outfit?: Outfit;
   path?: [number, number][]; dur?: number; heading?: number; dist?: number; fixed?: boolean; turn?: number;
-  from?: string; glance?: string; cues?: [number, string][]; listen?: [number, string][]; hat?: string; think?: string; take?: string; ride?: string; poof?: number; sign?: string; pov?: boolean; sides?: { left: string; right: string; talk?: string } };   // pose del beat anterior: la nueva se alcanza desde ella con un muelle (19-12-2026, movimiento de dibujos)
+  from?: string; glance?: string; cues?: [number, string][]; listen?: [number, string][]; pauses?: number[]; hat?: string; think?: string; take?: string; ride?: string; poof?: number; sign?: string; pov?: boolean; sides?: { left: string; right: string; talk?: string } };   // pose del beat anterior: la nueva se alcanza desde ella con un muelle (19-12-2026, movimiento de dibujos)
 const RIG: Record<string, [number, number, number, number, number, number]> = {   // brazo izq (hombro, codo), brazo der, inclinación cabeza, agacharse
   recoil: [71, 48, 85, 40, -17, 0], plead: [33, 86, 33, 86, 12, 0], look: [8, 10, 31, 75, -16, 0],
   stand: [8, 10, 8, 10, 0, 0], talk: [20, 60, -10, 5, 0, 0], point: [10, 15, 160, 10, -6, 0], think: [25, 120, 10, 20, -10, 0], shrug: [60, 110, 60, 110, 8, 0],

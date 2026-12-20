@@ -296,7 +296,7 @@ const person3d = (gr: Record<string, unknown>[], bt: number) => {
     path: g.path as [number, number][] | undefined, dur: g.move_s as number | undefined, fixed: !!mv,
     take: g.take as string | undefined, hat: g.hat as string | undefined, think: g.think as string | undefined, ride: g.ride as string | undefined, sign: g.sign as string | undefined,
     pov: !!g.pov, sides: g.sides as { left: string; right: string; talk?: string } | undefined, glance: g.glance as string | undefined,
-    cues: g.cues as [number, string][] | undefined, listen: g.listen as [number, string][] | undefined };   // gestos que entienden la frase (gestures.py, 20-12-2026)
+    cues: g.cues as [number, string][] | undefined, listen: g.listen as [number, string][] | undefined, pauses: g.pauses as number[] | undefined };   // gestos que entienden la frase (gestures.py, 20-12-2026)
 };
 // personaje secundario (cast: secondary, 14-12-2026): gráfico mascota con who "secondary", siempre en 3D
 export const CAST2 = ["secondary", "dad", "mom", "brother", "sister", "girlfriend", "dog", "cat", "cop", "boss", "doctor", "cashier", "grandma", "mocker"];   // + reparto nuevo 19-12-2026, burlón 20-12-2026   // familia y mascotas: 18-12-2026

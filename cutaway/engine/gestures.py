@@ -49,12 +49,16 @@ def apply(ep: dict, scenes: list[dict], fps: int = 30) -> int:
         beats, ws, you_used = vis.get("beats") or [], sc.get("words") or [], False
         for k, b in enumerate(beats):
             m = _hero(b)
-            if not m or not str(b.get("bg") or vis.get("bg") or "").startswith("toon_") or b.get("stage") or b.get("insert") or "cues" in m:
-                continue
-            if m.get("pose") not in TALKY or m.get("pov") or m.get("sign"):
+            if not m or not str(b.get("bg") or vis.get("bg") or "").startswith("toon_") or b.get("stage") or b.get("insert"):
                 continue
             a = sc["start"] + round(float(b.get("at", 0.0)) * fps)
             z = sc["start"] + round(float(beats[k + 1].get("at", 0.0)) * fps) if k + 1 < len(beats) else 10 ** 9
+            # parpadeo al acabar cada frase (20-12-2026), en cualquier pose: instante (s del beat) en que termina una palabra con . ! ?
+            ends = [round((w["e"] - a) / fps, 2) for w in ws if a <= w["s"] < z and w["w"].rstrip("\"')").endswith((".", "!", "?"))]
+            if ends and "pauses" not in m:
+                m["pauses"] = ends
+            if m.get("pose") not in TALKY or m.get("pov") or m.get("sign") or "cues" in m:
+                continue
             cues: list[list] = []
             for w in ws:
                 if not (a <= w["s"] < z):
@@ -73,4 +77,5 @@ def apply(ep: dict, scenes: list[dict], fps: int = 30) -> int:
                     cues.append([t, kd]); you_used = you_used or kd == "you"
             if cues:
                 m["cues"] = cues; n += len(cues)
+
     return n
