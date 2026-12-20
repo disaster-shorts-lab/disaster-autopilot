@@ -1,0 +1,28 @@
+{
+  "episode_id": "2026-12-20-mom-lottery-sting-01-en",
+  "mode": "now",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2839b9c7a6e541bd611cd6",
+      "cover_s": 16.37
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2839c4c7a6e541bd611eb7",
+      "cover_s": 16.37
+    },
+    "youtube": {
+      "ok": true,
+      "via": "direct",
+      "post_id": "NsYXemFOygM",
+      "url": "https://youtube.com/shorts/NsYXemFOygM",
+      "privacy": "public",
+      "buffer_error": "Buffer did not return a created draft post ID: You have already scheduled the maximum number of posts YouTube allows in a day (1). Please consider scheduling this post for another day."
+    }
+  },
+  "due_at": null,
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1797798327/mayday/episodes/2026-12-20-mom-lottery-sting-01-en/03f4220f839f3f17bd5f.mp4"
+}
