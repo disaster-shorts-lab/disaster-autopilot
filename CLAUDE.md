@@ -379,7 +379,7 @@ existentes que más afectan al humor: prohibido esperar Actions con `sleep` (usa
   Coste medido en GitHub (`coste-visual.yml`): el vídeo más largo ~437 s de render (cabe en 10 min).
 
 ## Revisión completa del motor (Luis, 20-12-2026 03:20: «dibujos animados de verdad y más virales»)
-- **Coste del render 3D medido por partes** (fotograma de 0,61 s en 2 núcleos: escena 0,10 · sombras 0,03 · normales 0,06 · pase final 0,13 · captura de Remotion 0,27): el resplandor pasa a un pase a 1/4 de resolución (−14 % por fotograma, misma imagen) y **30 imágenes/s hasta 80 palabras** (`validate.SMOOTH_MAX_WORDS`, antes 55). Para subirlo más: `coste-visual.yml` antes.
+- **Coste del render 3D medido por partes** (fotograma de 0,61 s en 2 núcleos: escena 0,10 · sombras 0,03 · normales 0,06 · pase final 0,13 · captura de Remotion 0,27): el resplandor pasa a un pase a 1/4 de resolución (−14 % por fotograma, misma imagen) y **30 imágenes/s hasta 110 palabras** (`validate.SMOOTH_MAX_WORDS`, antes 55): en el runner de GitHub cuesta ×1,10 (`coste-visual.yml`, 282 s → 311 s). Para subirlo más: medir antes.
 - **Tinta de dibujos, 2.ª tanda** (`INK_GLSL`): grosor que varía (2,5 px cerca → 1,15 px lejos, más peso en el lado en sombra), silueta casi negra y pliegues interiores en el color de la pieza oscurecido, bandas más limpias y sombras violetas en vez de grises.- **Avance inicial vivo**: el `teaser` ya no es una foto fija 0,7 s; el plano sigue moviéndose a media velocidad (`teaserLocal` en `Episode.tsx`), sin salirse de su escena.
 
 ## Leer barato y pruebas
