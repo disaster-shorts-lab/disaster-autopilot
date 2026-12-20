@@ -1,0 +1,299 @@
+{
+  "url": "https://www.youtube.com/shorts/T89HdvXnUd8",
+  "slot": "semana-6",
+  "model": "gemini/gemini-3-flash-preview",
+  "title": "Grandpa's first love",
+  "duration_s": 20.2,
+  "why_viral": "The video uses a tragic bait-and-switch, contrasting silly Roblox visuals with a heartbreaking narrative. The emotional music and fast-paced flashback create a compelling story arc in seconds. High-quality animation for the genre keeps viewers invested.",
+  "hook": {
+    "first_seconds": "A character in an orange bird hat opens boxes.",
+    "on_screen_text": "Grandpa's first love",
+    "technique": "Curiosity gap regarding the content of the boxes and the title."
+  },
+  "structure": [
+    {
+      "part": "hook",
+      "t0": 0.0,
+      "t1": 3.0,
+      "what": "Character finds a pink bow in a moving box."
+    },
+    {
+      "part": "setup",
+      "t0": 3.0,
+      "t1": 5.5,
+      "what": "Grandpa reacts as the character wears the bow."
+    },
+    {
+      "part": "explanation",
+      "t0": 5.5,
+      "t1": 12.5,
+      "what": "Flashback montage of Grandpa's youthful romance."
+    },
+    {
+      "part": "payoff",
+      "t0": 12.5,
+      "t1": 17.0,
+      "what": "Sudden tragic accident involving a truck and the bow."
+    },
+    {
+      "part": "loop",
+      "t0": 17.0,
+      "t1": 20.2,
+      "what": "Grandpa looks somber in the present day."
+    }
+  ],
+  "shots": [
+    {
+      "t0": 0.0,
+      "t1": 1.8,
+      "shot": "close",
+      "camera": "push in",
+      "who": "Roblox boy in orange bird hat",
+      "where": "storage room",
+      "action": "digging through boxes",
+      "text": "white title top center",
+      "narration": "none",
+      "words": 0,
+      "sound": "acoustic guitar intro",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 1.8,
+      "t1": 3.0,
+      "shot": "insert",
+      "camera": "static",
+      "who": "none",
+      "where": "inside box",
+      "action": "reveals a pink bow",
+      "text": "same title",
+      "narration": "none",
+      "words": 0,
+      "sound": "music continues",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 3.0,
+      "t1": 3.8,
+      "shot": "close",
+      "camera": "static",
+      "who": "grumpy bald old man",
+      "where": "kitchen",
+      "action": "looking annoyed",
+      "text": "same title",
+      "narration": "none",
+      "words": 0,
+      "sound": "music continues",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 3.8,
+      "t1": 5.0,
+      "shot": "medium",
+      "camera": "push in",
+      "who": "boy in bird hat",
+      "where": "kitchen",
+      "action": "wearing the pink bow",
+      "text": "same title",
+      "narration": "none",
+      "words": 0,
+      "sound": "music picks up",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 5.0,
+      "t1": 6.0,
+      "shot": "close",
+      "camera": "push in",
+      "who": "old man",
+      "where": "kitchen",
+      "action": "gasps in shock",
+      "text": "same title",
+      "narration": "none",
+      "words": 0,
+      "sound": "sharp inhale",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 6.0,
+      "t1": 7.0,
+      "shot": "two-shot",
+      "camera": "static",
+      "who": "young man and woman",
+      "where": "cinema",
+      "action": "eating popcorn together",
+      "text": "none",
+      "narration": "none",
+      "words": 0,
+      "sound": "emotional J-rock vocals start",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 7.0,
+      "t1": 8.5,
+      "shot": "two-shot",
+      "camera": "glide right",
+      "who": "young man and woman",
+      "where": "front yard",
+      "action": "man gives woman roses",
+      "text": "none",
+      "narration": "none",
+      "words": 0,
+      "sound": "vocals continue",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 8.5,
+      "t1": 9.5,
+      "shot": "medium",
+      "camera": "static",
+      "who": "young man in vest",
+      "where": "night street",
+      "action": "dancing happily",
+      "text": "none",
+      "narration": "none",
+      "words": 0,
+      "sound": "vocals continue",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 9.5,
+      "t1": 11.0,
+      "shot": "medium",
+      "camera": "static",
+      "who": "woman with scarf",
+      "where": "night street",
+      "action": "waving and smiling",
+      "text": "none",
+      "narration": "none",
+      "words": 0,
+      "sound": "vocals continue",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 11.0,
+      "t1": 12.5,
+      "shot": "medium",
+      "camera": "static",
+      "who": "young man",
+      "where": "night street",
+      "action": "holding up the pink bow",
+      "text": "none",
+      "narration": "none",
+      "words": 0,
+      "sound": "vocals continue",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 12.5,
+      "t1": 14.5,
+      "shot": "medium",
+      "camera": "static",
+      "who": "woman and truck",
+      "where": "road",
+      "action": "woman hit by oncoming truck",
+      "text": "none",
+      "narration": "none",
+      "words": 0,
+      "sound": "truck horn/impact",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 14.5,
+      "t1": 17.0,
+      "shot": "close",
+      "camera": "push in",
+      "who": "young man crying",
+      "where": "road",
+      "action": "sobbing while holding the bow",
+      "text": "none",
+      "narration": "none",
+      "words": 0,
+      "sound": "crying sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 17.0,
+      "t1": 20.2,
+      "shot": "close",
+      "camera": "static",
+      "who": "old man",
+      "where": "kitchen",
+      "action": "looking down sadly",
+      "text": "none",
+      "narration": "none",
+      "words": 0,
+      "sound": "music fades",
+      "transition_out": "none"
+    }
+  ],
+  "pacing": {
+    "words_per_second": 0.0,
+    "cuts": 12,
+    "avg_shot_s": 1.5,
+    "longest_shot_s": 3.2,
+    "camera_never_still": true,
+    "captions": "Single static title at top for 25% of video",
+    "voice": "No voiceover; music and sfx drive narrative",
+    "music": "Melancholic J-rock with dramatic vocal swells"
+  },
+  "characters": [
+    {
+      "role": "victim",
+      "look": "Old man with grey hair and sweater",
+      "acting": "Goes from annoyed to shocked to grieving"
+    },
+    {
+      "role": "hero",
+      "look": "Young man in a black vest and tie",
+      "acting": "Happy dancing, then intense crying"
+    },
+    {
+      "role": "hero",
+      "look": "Young woman in a beret and scarf",
+      "acting": "Smiling and waving until the accident"
+    }
+  ],
+  "locations": [
+    "cluttered kitchen",
+    "movie theater",
+    "suburban house",
+    "night city street"
+  ],
+  "props_and_gags": [
+    "pink bow",
+    "cardboard boxes",
+    "roses",
+    "truck"
+  ],
+  "recreate_needs": {
+    "sets": [
+      "Roblox-style kitchen and street",
+      "Cinematic flashback scenes"
+    ],
+    "secondary_characters": [
+      "Grandson",
+      "Young Grandpa",
+      "Love Interest"
+    ],
+    "props": [
+      "Moving boxes",
+      "Specific recurring accessory"
+    ],
+    "effects": [
+      "Vehicle impact animation",
+      "Lighting shifts for flashbacks"
+    ]
+  },
+  "recipe": [
+    "Start with a character finding a mystery object.",
+    "Assign sentimental value via an older character's reaction.",
+    "Use a fast-paced 'happy montage' to build attachment.",
+    "Include a sudden, dramatic tragedy.",
+    "Sync music shifts to emotional beats.",
+    "The item must appear in both past and present.",
+    "Avoid dialogue; rely on facial expressions.",
+    "Use lighting to distinguish memory from reality.",
+    "End on a quiet, lingering shot of grief.",
+    "Keep the total duration under 25 seconds."
+  ]
+}

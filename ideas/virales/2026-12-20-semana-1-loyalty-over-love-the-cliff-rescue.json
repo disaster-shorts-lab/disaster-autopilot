@@ -1,0 +1,185 @@
+{
+  "url": "https://www.youtube.com/shorts/Bbt49beNZds",
+  "slot": "semana-1",
+  "model": "gemini/gemini-3-flash-preview",
+  "title": "Loyalty Over Love: The Cliff Rescue",
+  "duration_s": 20.0,
+  "why_viral": "The video uses a relatable betrayal-and-loyalty trope with striking AI-generated animal humanoids. The dramatic cliffside stakes create immediate tension. The emotional payoff highlights friendship's superiority over fair-weather romance.",
+  "hook": {
+    "first_seconds": "Humanoid lions admire a mountain view before the male slips off a cliff.",
+    "on_screen_text": "None",
+    "technique": "Sudden physical peril combined with high-contrast AI visuals."
+  },
+  "structure": [
+    {
+      "part": "hook",
+      "t0": 0.0,
+      "t1": 3.2,
+      "what": "Lion couple walks; male lion slips off a cliff edge."
+    },
+    {
+      "part": "escalation 1",
+      "t0": 3.2,
+      "t1": 9.8,
+      "what": "Lion begs for help; lioness refuses, fearing her own safety."
+    },
+    {
+      "part": "payoff",
+      "t0": 9.8,
+      "t1": 17.5,
+      "what": "A tiger friend intervenes, saves the lion, and critiques the lioness."
+    },
+    {
+      "part": "loop",
+      "t0": 17.5,
+      "t1": 20.0,
+      "what": "The lion and tiger embrace, celebrating true brotherhood."
+    }
+  ],
+  "shots": [
+    {
+      "t0": 0.0,
+      "t1": 2.8,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Humanoid lion in a gold suit and lioness in a saree.",
+      "where": "Cliffside road with mountain backdrop.",
+      "action": "Walking and pointing at scenery.",
+      "text": "None",
+      "narration": "The male lion admires the beautiful mountain view.",
+      "words": 7,
+      "sound": "Dramatic synth music",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 2.8,
+      "t1": 4.5,
+      "shot": "wide",
+      "camera": "static",
+      "who": "Male lion falling.",
+      "where": "Cliff edge.",
+      "action": "Lion slips and catches the edge with one hand.",
+      "text": "None",
+      "narration": "He falls and screams for help.",
+      "words": 6,
+      "sound": "Slipping/falling SFX",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 4.5,
+      "t1": 9.8,
+      "shot": "two-shot",
+      "camera": "static",
+      "who": "Male lion hanging; lioness looking down.",
+      "where": "Cliff edge.",
+      "action": "Lioness backs away while the lion pleads.",
+      "text": "None",
+      "narration": "He begs for rescue; she refuses to risk falling herself.",
+      "words": 10,
+      "sound": "Emotional strings",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 9.8,
+      "t1": 13.0,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Humanoid tiger in a suit and male lion.",
+      "where": "Cliff edge.",
+      "action": "Tiger runs in and pulls the lion to safety.",
+      "text": "None",
+      "narration": "The tiger friend rescues the lion immediately.",
+      "words": 8,
+      "sound": "Rushing wind SFX",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 13.0,
+      "t1": 17.5,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Tiger and lion standing; lioness in background.",
+      "where": "Roadside.",
+      "action": "Tiger reassures the lion of his loyalty.",
+      "text": "None",
+      "narration": "The tiger offers his life for his friend.",
+      "words": 9,
+      "sound": "Heartfelt melody",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 17.5,
+      "t1": 20.0,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Tiger and lion hugging.",
+      "where": "Roadside.",
+      "action": "The two embrace warmly.",
+      "text": "None",
+      "narration": "The lion acknowledges the tiger as his true friend.",
+      "words": 10,
+      "sound": "Warm musical swell",
+      "transition_out": "none"
+    }
+  ],
+  "pacing": {
+    "words_per_second": 2.5,
+    "cuts": 5,
+    "avg_shot_s": 3.3,
+    "longest_shot_s": 5.3,
+    "camera_never_still": false,
+    "captions": "No on-screen captions used.",
+    "voice": "High-drama, emotional, distinct character voices.",
+    "music": "Starts with tension, shifts to emotional strings, ends with uplifting melody."
+  },
+  "characters": [
+    {
+      "role": "victim",
+      "look": "Humanoid lion in a white and gold tuxedo.",
+      "acting": "Desperate, pleading, then grateful."
+    },
+    {
+      "role": "mocker",
+      "look": "Humanoid lioness in a gold traditional saree.",
+      "acting": "Selfish, fearful, and hesitant."
+    },
+    {
+      "role": "hero",
+      "look": "Humanoid tiger in a black business suit.",
+      "acting": "Decisive, brave, and loyal."
+    }
+  ],
+  "locations": [
+    "Mountainous cliffside road"
+  ],
+  "props_and_gags": [
+    "Cliff ledge",
+    "Luxury black SUV in background"
+  ],
+  "recreate_needs": {
+    "sets": [
+      "High-altitude scenic road with a sheer drop."
+    ],
+    "secondary_characters": [
+      "Humanoid tiger and lioness."
+    ],
+    "props": [
+      "Formal attire for animals",
+      "Luxury vehicle."
+    ],
+    "effects": [
+      "AI-driven facial animation",
+      "Dust and debris SFX."
+    ]
+  },
+  "recipe": [
+    "Start with a scenic walk that turns into a disaster.",
+    "Create a life-or-death situation via a cliffhanger.",
+    "Feature a betrayal by a close companion (partner/spouse).",
+    "Introduce a heroic third party (friend) for the rescue.",
+    "Use AI-generated anthropomorphic characters for visual novelty.",
+    "Keep camera angles static to focus on character performance.",
+    "Deliver a moralistic dialogue about true loyalty.",
+    "End with a physical embrace to signify emotional resolution."
+  ]
+}
