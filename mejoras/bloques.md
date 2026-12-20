@@ -9,7 +9,7 @@ y lo apunta aquí. Este archivo es la memoria entre ejecuciones: cada sesión em
 ## Candado
 <!-- Una sola línea. La ejecución que empieza escribe «EN CURSO desde AAAA-MM-DDTHH:MM (Madrid): <tarea>» y la sube ANTES de trabajar;
      al acabar la deja en «LIBRE». Un «EN CURSO» de hace más de 90 min se considera caído y se puede pisar. -->
-EN CURSO desde 2026-12-21T00:25 (Madrid): B2/B3 · fallo de Luis: sentado salen dos personajes uno encima de otro
+LIBRE
 
 ## Ramas en espera
 <!-- Cambios de gráficos terminados que no se pudieron subir a main porque había una producción en marcha (`prod_busy.py` = 1).
@@ -39,6 +39,11 @@ Marcas: `[ ]` pendiente · `[x] AAAA-MM-DD qué se hizo` · `[~] a medias: qué 
 - [ ] Líneas interiores en la cara y en la ropa de Earl y Rocco (arrugas, costuras) que se lean en el móvil sin ensuciar.
 
 ### B2 · Personajes y actuación (`Natural.ts`, `Acting.ts`, `ClayArms.ts`, `ClayEyes.ts`, `ClaySpeech.ts`, `gestures.py`)
+- [x] 2026-12-21 (fallo señalado por Luis) personajes encimados: `keepApart`, `stackedBehind`, alias `gary` → `secondary`, nunca muñeco plano en 3D, `validate._who_rules`. Antes/después enviado.
+- [ ] Hoja de planos: en escenas con dos personajes o con `walk`/`path`/`sit`, añadir un fotograma de CADA plano (también los `extra` que parte `shots.py`) y el último fotograma de la escena; el fallo del pasillo solo se veía en el 2.º plano.
+- [ ] Control automático en `check_sets.mjs`/`review`: medir en cada plano la distancia en pantalla entre las cabezas de los dos personajes principales y bloquear si se solapan.
+- [ ] El acompañante que llega andando (`path`) se queda medio de espaldas en el plano siguiente (pasillo del gimnasio): al llegar, girarlo hacia el protagonista (`faceTurn`).
+- [ ] Sentado junto a una mesa del escenario: la silla de Earl aparece delante de la mesa, de cara a cámara; sentarlo EN una silla libre del sitio cuando la haya.
 - [ ] (de `viral_gap`) **Huecos donde solo se ve la acción**: los virales contados van a 1,8 palabras/s porque callan mientras pasa el gag; nosotros hablamos sin parar a 2,85. Campo de beat `"hold": 0.6–1.5` (silencio con la acción y el efecto de sonido, sin narración) en `timeline.py` + voz, y usarlo en el remate visual de cada escena.
 - [ ] Labios: comprobar fotograma a fotograma la sincronía boca–voz en 2 episodios (Earl y Rocco) y corregir desfases o bocas que se quedan abiertas en los silencios.
 - [ ] Ciclo de andar y correr de dibujos (rebote, brazos, pies que no patinan sobre el suelo) en `walk`/`run` y en los desplazamientos entre marcas.
@@ -120,3 +125,4 @@ Cuando no quede ninguna tarea `[ ]` (las `[?]` no cuentan), la ejecución de esa
 - 2026-12-20 23:52 · B9 · fallos de producción de 7 días · lo repetido ya estaba arreglado; arreglado el guardado de estado atascado (`git_save.sh` + `json_merge.py`) · subido a main (sin `motor-sync`: sin acceso a ORYNAX) · ver commit «B9: guardado de estado»
 - 2026-12-20 23:58 · B9 · `git_save.sh` en todos los flujos que guardan en main · subido a main; en ORYNAX falta instalar los flujos (sin acceso) · ver commit «B9: guardado robusto en todos los flujos»
 - 2026-12-21 00:12 · B10 · comparación con virales (`viral_gap`) + corrección de la cifra de retención (ya no premia a los cortos) · subido a main (sin `motor-sync`: sin acceso a ORYNAX) · ver commit «B10: viral_gap»
+- 2026-12-21 00:48 · B2/B3 · fallo de Luis: dos personajes uno encima de otro (3 causas) · subido a main (sin `motor-sync`: sin acceso a ORYNAX) · ver commit «Personajes que no se pisan»
