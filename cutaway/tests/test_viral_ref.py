@@ -57,7 +57,8 @@ def test_hero_plus_blocked_until_approved():
 def test_testlane_recreates_viral_every_other_slot():
     from datetime import datetime
     from cutaway.engine import testlane as t
-    assert t.pick_viral(datetime(2026, 12, 21, 15, 0)) is None          # hora impar: prueba normal
-    v = t.pick_viral(datetime(2026, 12, 21, 14, 0))
+    sl = t.slots(datetime(2026, 12, 21).date())
+    assert t.pick_viral(sl[1]) is None          # la 2.ª prueba del día: normal
+    v = t.pick_viral(sl[0])
     if v:   # en el repo de Earl hay fichas
         assert v[0].startswith("ideas/virales/") and "RECREA" in t._viral_txt(*v)

@@ -338,7 +338,11 @@ def pick_viral(slot: datetime) -> tuple[str, dict] | None:
     """Recrear virales en las pruebas (Luis, 20-12-2026: «vamos a intentar recrear vídeos virales para que aprendas a hacerlos»):
     una de cada dos pruebas copia la construcción de una ficha de ideas/virales/ que ningún episodio haya usado aún (primero las
     de la semana). Devuelve (ruta relativa de la ficha .md, datos) o None."""
-    if slot.hour % 2:
+    try:   # la 1.ª y la 3.ª prueba del día recrean, la 2.ª no (Earl 14:00 y 18:00)
+        idx = [x.strftime("%H:%M") for x in slots(slot.date())].index(slot.strftime("%H:%M"))
+    except (ValueError, Exception):   # noqa: BLE001
+        idx = slot.hour
+    if idx % 2:
         return None
     root = Path(__file__).resolve().parents[2]
     vdir = root / "ideas" / "virales"
