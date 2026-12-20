@@ -1,0 +1,65 @@
+name: Medir el render con 1, 2 y 3 Chrome (sin voz ni publicación)
+
+# Luis, 20-12-2026: «el render está tardando demasiado». Mide EN ESTE RUNNER cuánto tarda el mismo tramo de un vídeo ya renderizado
+# con uno o varios Chrome a la vez y si salen fotogramas rotos. No genera vídeo para publicar, no gasta voz, no toca episodios.
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "id ya renderizado en la rama renders (vacío = el último con props.json)"
+        required: false
+      frames:
+        description: "fotogramas a dibujar en cada prueba"
+        required: false
+        default: "240"
+      procs:
+        description: "procesos a probar, separados por comas"
+        required: false
+        default: "1,2,3"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: medir-procesos
+  cancel-in-progress: false
+
+jobs:
+  medir:
+    runs-on: ubuntu-24.04   # el mismo que el render de producción
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Toma ya renderizada (rama renders, solo su props.json)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ID="${{ inputs.episode }}"
+          [ -n "$ID" ] || { echo "falta el id"; exit 1; }
+          gh api "repos/${{ github.repository }}/contents/cutaway_out/$ID/props.json?ref=renders" -H "Accept: application/vnd.github.raw" > /tmp/props.json
+          echo "nproc=$(nproc)"; free -g | head -2
+      - name: FFmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: cutaway/requirements.txt
+      - name: Dependencias
+        run: pip install -q -r cutaway/requirements.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: cutaway/render/package-lock.json
+      - name: Dependencias del render
+        working-directory: cutaway/render
+        run: npm ci --no-audit --no-fund
+      - name: Medir
+        env:
+          REMOTION_BROWSER_EXECUTABLE: /usr/bin/google-chrome
+        run: |
+          python -m cutaway.engine.procs_cost /tmp/props.json --frames "${{ inputs.frames || '240' }}" --procs "${{ inputs.procs || '1,2,3' }}" | tee /tmp/r.json
+          echo '```' >> "$GITHUB_STEP_SUMMARY"; tail -1 /tmp/r.json >> "$GITHUB_STEP_SUMMARY"; echo '```' >> "$GITHUB_STEP_SUMMARY"
