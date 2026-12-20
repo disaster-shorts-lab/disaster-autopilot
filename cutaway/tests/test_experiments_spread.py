@@ -60,3 +60,16 @@ def test_falls_back_to_views_without_watch_pct():
 def test_test_lane_keeps_its_own_metric():
     assert experiments.TARGET["test"] == "tiktok.avg_view_pct"
     assert experiments._target_values({"a": {"tiktok.avg_view_pct": 12.0}}, "tiktok.avg_view_pct") == ({"a": 12.0}, "tiktok.avg_view_pct")
+
+
+def test_short_videos_do_not_win_by_arithmetic():
+    """20-12-2026: en TikTok se ven 3–6 s dure lo que dure el vídeo, así que el % visto premiaba al corto (15 s → 25 %, 33 s → 10 %).
+    Con los segundos vistos al lado, dos vídeos que retienen los mismos segundos ya no quedan a ×2,5 de distancia."""
+    rows = {"corto": {"tiktok.avg_view_pct": 25.0, "tiktok.avg_view_s": 3.75},
+            "medio": {"tiktok.avg_view_pct": 15.0, "tiktok.avg_view_s": 3.75},
+            "largo": {"tiktok.avg_view_pct": 10.0, "tiktok.avg_view_s": 3.75},
+            "bueno": {"tiktok.avg_view_pct": 15.0, "tiktok.avg_view_s": 7.5}}   # mismo % que el medio, el doble de segundos
+    vals, used = experiments._target_values(rows, "retention")
+    assert used == "retention"
+    assert vals["corto"] / vals["largo"] < 1.8   # solo con el %: ×2,5
+    assert vals["bueno"] > vals["corto"] > vals["medio"] > vals["largo"]

@@ -9,7 +9,7 @@ y lo apunta aquí. Este archivo es la memoria entre ejecuciones: cada sesión em
 ## Candado
 <!-- Una sola línea. La ejecución que empieza escribe «EN CURSO desde AAAA-MM-DDTHH:MM (Madrid): <tarea>» y la sube ANTES de trabajar;
      al acabar la deja en «LIBRE». Un «EN CURSO» de hace más de 90 min se considera caído y se puede pisar. -->
-EN CURSO desde 2026-12-21T00:00 (Madrid): B10 · comparar nuestros vídeos con las fichas de virales
+LIBRE
 
 ## Ramas en espera
 <!-- Cambios de gráficos terminados que no se pudieron subir a main porque había una producción en marcha (`prod_busy.py` = 1).
@@ -39,6 +39,7 @@ Marcas: `[ ]` pendiente · `[x] AAAA-MM-DD qué se hizo` · `[~] a medias: qué 
 - [ ] Líneas interiores en la cara y en la ropa de Earl y Rocco (arrugas, costuras) que se lean en el móvil sin ensuciar.
 
 ### B2 · Personajes y actuación (`Natural.ts`, `Acting.ts`, `ClayArms.ts`, `ClayEyes.ts`, `ClaySpeech.ts`, `gestures.py`)
+- [ ] (de `viral_gap`) **Huecos donde solo se ve la acción**: los virales contados van a 1,8 palabras/s porque callan mientras pasa el gag; nosotros hablamos sin parar a 2,85. Campo de beat `"hold": 0.6–1.5` (silencio con la acción y el efecto de sonido, sin narración) en `timeline.py` + voz, y usarlo en el remate visual de cada escena.
 - [ ] Labios: comprobar fotograma a fotograma la sincronía boca–voz en 2 episodios (Earl y Rocco) y corregir desfases o bocas que se quedan abiertas en los silencios.
 - [ ] Ciclo de andar y correr de dibujos (rebote, brazos, pies que no patinan sobre el suelo) en `walk`/`run` y en los desplazamientos entre marcas.
 - [ ] Anticipación y exageración en las acciones grandes (saltar, caerse, salir corriendo, susto): preparación antes y rebote después.
@@ -52,6 +53,8 @@ Marcas: `[ ]` pendiente · `[x] AAAA-MM-DD qué se hizo` · `[~] a medias: qué 
 - [ ] Interiores: lo que se ve por ventanas y puertas (calle, jardín, pasillo) en todas las salas del kit.
 
 ### B4 · Cámara y montaje (`shots.py`, `timeline.py`, `Transitions.tsx`, `transitions.py`)
+- [ ] (de `viral_gap`) **Cámara quieta**: los virales dejan la cámara fija en la mitad de los planos; nosotros la movemos en el 97 % de los beats. Aviso en `validate` si más del 60 % de los beats lleva `cam`, instrucción en el prompt de las pruebas y revisar que un beat sin `cam` no queda muerto (deriva suave).
+- [ ] (de `viral_gap`) **Primeros planos en producción**: 0 % frente a 19–48 %. Hoy `camera: closeup`/`cam: face` es solo de pruebas (Luis, 15-12). Preparar antes/después con un plano de reacción a la cara en el remate y [?] preguntar a Luis si pasa a YouTube.
 - [ ] Planos de reacción y contraplanos automáticos cuando habla un secundario o cae un remate.
 - [ ] Zoom con golpe en la palabra del remate, sincronizado con el efecto de sonido.
 - [ ] Buscar segundos muertos: medir en 5 renders cuánto pasa sin cambio de plano ni acción y poner un control en `validate.py` (norma de Luis: la pantalla nunca quieta).
@@ -92,11 +95,12 @@ Marcas: `[ ]` pendiente · `[x] AAAA-MM-DD qué se hizo` · `[~] a medias: qué 
 ### B10 · Datos → cambios (`episodes/_performance.json`, `experiments.py`, `ideas/virales/`)
 - [x] 2026-12-20 informe de Earl (ORYNAX sin acceso): **nada que retirar ni ganador claro**. Ninguna opción tiene ≥ 4 vídeos medidos claramente peor. Motivo de fondo: YouTube da ~1.000 visitas a casi todo (la mitad de los vídeos entre 880 y 1.040; se paran a las ~24 h) y TikTok ~240–260: las visitas son el reparto inicial, no una señal. Los índices bajos de `loop` (0,52, n=2), `mix quiet`, `places many` y `hook_freeze` son vídeos de 24–48 h aún creciendo + el megaclub (305), no la opción. El informe ya marca la franja de ruido y «CIFRA PLANA» (`experiments.spread`).
 - [ ] Mismo informe en ORYNAX cuando la ejecución tenga acceso a su repo.
-- [x] 2026-12-21 producción se puntúa con el % visto (cada red frente a su mediana; `experiments._target_values`), con vuelta a las visitas si no hay % visto. Con los datos de hoy ya ordena: guion corto 1,13 > medio 0,88 > largo 0,69; segunda persona 1,13 vs tercera 0,58; ritmo `fast` 1,13 vs `build` 0,69; dato real al final 0,69 (todo con n pequeño: son pistas, no veredictos).
-- [ ] Con 3+ vídeos más por opción, revisar si se confirma «corto y en segunda persona retiene más» y, si sí, proponérselo a Luis como foco (hoy `length: free`).
+- [x] 2026-12-21 producción se puntúa con el % visto (cada red frente a su mediana; `experiments._target_values`), con vuelta a las visitas si no hay % visto. **Corregido el mismo día:** solo con el % visto ganaban los cortos por aritmética (en TikTok se ven 3–6 s dure lo que dure); ahora cada red puntúa con la media de % visto y segundos vistos. Con eso corto = medio = 1,00 y largo 0,93: la duración NO decide. Queda como pista (n pequeño): tercera persona 0,74 frente a segunda 1,00.
+- [ ] Con 3+ vídeos más por opción, revisar si se confirma que la tercera persona retiene menos que la segunda.
 - [ ] Comparar a la MISMA edad: guardar en `_performance.json` la cifra a las 48 h (del `history`) y puntuar con ella, para que un vídeo de 25 h no parezca peor que uno de 7 días.
 - [?] APLAZADO por Luis (20-12, 23:59: «déjalo para después»): regenerar el token de YouTube con `yt-analytics.readonly`. No volver a pedírselo; se trabaja con el % visto de Instagram y TikTok.
-- [ ] Comparar nuestros vídeos con las fichas de `ideas/virales/` (ritmo de cortes, texto en pantalla, duración) y convertir la mayor diferencia en una tarea de B1–B8.
+- [x] 2026-12-21 herramienta `python -m cutaway.engine.viral_gap` (11 fichas). Frente a los virales CONTADOS: duración ×0,30 (17 s vs 59 s), palabras/s ×1,62 (2,85 vs 1,76), plano 1,6 s vs 3,4 s, cámara quieta 3 % vs 50 %, primeros planos 0 % vs 19 %. Frente a los MUDOS (15–22 s, sin narrador): primeros planos 0 % vs 48 %. Tareas nuevas en B4, B2 y B8.
+- [ ] Añadir la tabla de `viral_gap` al análisis diario (`daily_report`) una vez por semana y falta por medir: texto en pantalla (palabras de titular por plano) frente a las fichas.
 - [ ] Autopsia visual del peor vídeo de la semana de cada canal: qué se ve feo o confuso → tarea nueva en su bloque.
 
 ## Cuando se acaba un ciclo
@@ -115,3 +119,4 @@ Cuando no quede ninguna tarea `[ ]` (las `[?]` no cuentan), la ejecución de esa
 - 2026-12-20 23:48 · B10 · cifra objetivo de producción = % visto · subido a main (sin `motor-sync`: sin acceso a ORYNAX) · ver commit «B10: producción se puntúa con el % visto»
 - 2026-12-20 23:52 · B9 · fallos de producción de 7 días · lo repetido ya estaba arreglado; arreglado el guardado de estado atascado (`git_save.sh` + `json_merge.py`) · subido a main (sin `motor-sync`: sin acceso a ORYNAX) · ver commit «B9: guardado de estado»
 - 2026-12-20 23:58 · B9 · `git_save.sh` en todos los flujos que guardan en main · subido a main; en ORYNAX falta instalar los flujos (sin acceso) · ver commit «B9: guardado robusto en todos los flujos»
+- 2026-12-21 00:12 · B10 · comparación con virales (`viral_gap`) + corrección de la cifra de retención (ya no premia a los cortos) · subido a main (sin `motor-sync`: sin acceso a ORYNAX) · ver commit «B10: viral_gap»

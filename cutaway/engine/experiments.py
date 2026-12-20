@@ -33,9 +33,12 @@ MIN_SAMPLE = 3
 # las redes que tenga el vídeo. YouTube entra solo cuando haya retención (token con yt-analytics). Sin % visto se vuelve a las visitas.
 TARGET = {"main": "retention", "test": "tiktok.avg_view_pct"}
 RETENTION = ("youtube.avg_view_pct", "instagram.avg_view_pct", "tiktok.avg_view_pct")
+# El % visto solo premia a los vídeos cortos por pura aritmética (en TikTok la gente ve 3–6 s dure lo que dure: 15 s → 25 %, 33 s → 10 %)
+# y los segundos vistos premian un poco a los largos: cada red puntúa con la media de los dos, cada uno frente a su mediana.
+RETENTION_S = {"instagram.avg_view_pct": "instagram.avg_view_s", "tiktok.avg_view_pct": "tiktok.avg_view_s"}
 FALLBACK = {"retention": "youtube.views"}
 RATIO_CAP = 2.0
-TARGET_NAMES = {"retention": "% visto (cada red frente a su mediana)"}
+TARGET_NAMES = {"retention": "retención (% visto y segundos vistos, cada red frente a su mediana)"}
 FLAT_BAND = 0.3   # si la mitad central de los vídeos cabe en ±15 % de la mediana, la cifra apenas distingue un vídeo de otro
 
 
@@ -422,16 +425,23 @@ def _target_values(values: dict[str, dict], target: str) -> tuple[dict[str, floa
     con dato; si menos de la mitad de los vídeos medidos tiene % visto (canal solo con YouTube, datos viejos), se usan las visitas."""
     if target not in FALLBACK:
         return {eid: row[target] for eid, row in values.items() if target in row}, target
-    meds = {}
-    for m in RETENTION:
+    def med(m: str) -> float | None:
         vals = [row[m] for row in values.values() if m in row]
-        if len(vals) >= MIN_SAMPLE and statistics.median(vals) > 0:
-            meds[m] = statistics.median(vals)
+        return statistics.median(vals) if len(vals) >= MIN_SAMPLE and statistics.median(vals) > 0 else None
+    meds = {m: med(m) for m in (*RETENTION, *RETENTION_S.values())}
     comp = {}
     for eid, row in values.items():
-        rel = [min(row[m] / meds[m], RATIO_CAP) for m in meds if m in row]   # un 100 % suelto de Instagram no decide solo
-        if rel:
-            comp[eid] = sum(rel) / len(rel)
+        nets = []
+        for m in RETENTION:
+            if not meds[m] or m not in row:
+                continue
+            parts = [min(row[m] / meds[m], RATIO_CAP)]   # un 100 % suelto de Instagram no decide solo
+            sec = RETENTION_S.get(m)
+            if sec and meds.get(sec) and sec in row:
+                parts.append(min(row[sec] / meds[sec], RATIO_CAP))
+            nets.append(sum(parts) / len(parts))
+        if nets:
+            comp[eid] = sum(nets) / len(nets)
     fb = {eid: row[FALLBACK[target]] for eid, row in values.items() if FALLBACK[target] in row}
     if len(comp) >= MIN_SAMPLE and len(comp) >= len(fb) / 2:
         return comp, target
