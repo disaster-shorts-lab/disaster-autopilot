@@ -1,0 +1,102 @@
+# Mejora continua del motor por bloques
+
+Luis (20-12-2026, 22:26): «divide todo lo que estamos haciendo en bloques y que cada hora salte un aviso automático para seguir
+mejorándolo todo, sin que yo tenga que estar detrás; cuando se acaben las partes, nueva revisión, partes nuevas y a aplicarlas otra vez».
+
+La tarea programada «Mejora del motor por bloques» se despierta cada hora, coge UNA tarea de esta lista, la hace, la comprueba, la sube
+y lo apunta aquí. Este archivo es la memoria entre ejecuciones: cada sesión empieza de cero y solo sabe lo que pone aquí y en `CLAUDE.md`.
+
+## Candado
+<!-- Una sola línea. La ejecución que empieza escribe «EN CURSO desde AAAA-MM-DDTHH:MM (Madrid): <tarea>» y la sube ANTES de trabajar;
+     al acabar la deja en «LIBRE». Un «EN CURSO» de hace más de 90 min se considera caído y se puede pisar. -->
+LIBRE
+
+## Ramas en espera
+<!-- Cambios de gráficos terminados que no se pudieron subir a main porque había una producción en marcha (`prod_busy.py` = 1).
+     Formato: `taller/<nombre>` · qué es · fecha. La siguiente ejecución con las producciones libres las sube ANTES de empezar nada. -->
+(ninguna)
+
+## Cómo se elige la tarea
+1. Primero, las «Ramas en espera» (si las producciones están libres).
+2. Después, la primera tarea `[ ]` del bloque que toca. Los bloques rotan: el que toca es el siguiente al de la última línea del «Diario»
+   (B1 → B2 → … → B10 → B1). Si ese bloque no tiene tareas `[ ]`, el siguiente que tenga.
+3. Si hay una producción en marcha, se elige una tarea que no toque gráficos (bloques B7–B10, o auditoría/medición de cualquier bloque) o se
+   deja el cambio en una rama `taller/<nombre>` apuntada arriba.
+4. Antes de hacer una tarea: `grep` en `CLAUDE.md` y en el código por si ya existe. Si ya está hecha, se marca `[x] ya estaba` y se pasa a la
+   siguiente (no cuenta como trabajo de esa hora).
+5. Si una tarea es demasiado grande para una hora, se parte: se hace el primer trozo y se añaden los demás como tareas nuevas debajo.
+6. Tareas que cambian el aspecto de Earl/Rocco, un estilo o añaden personajes: detrás de un nombre en `upgrades` con `ready: false`,
+   antes/después a Luis y `[?] espera a Luis`. Nunca se activan solas.
+
+Marcas: `[ ]` pendiente · `[x] AAAA-MM-DD qué se hizo` · `[~] a medias: qué falta` · `[?] espera a Luis` · `[-] descartada: por qué`.
+
+## Ciclo 1 (empieza el 20-12-2026)
+
+### B1 · Aspecto de dibujos animados (`Toon3D.tsx` → `INK_GLSL`, pase final, materiales, luz)
+- [ ] Auditoría con fotogramas reales de los 3 últimos renders de cada canal: dónde el personaje y el fondo no parecen del mismo dibujo (materiales «plástico», brillos, sombras grises). Lista corta aquí debajo y arreglar el peor.
+- [ ] Paleta de serie de dibujos: revisar la saturación y el contraste por escenario (interiores apagados, exteriores lavados) y unificar con una corrección de color por tipo de sitio.
+- [ ] Luz de dibujos: contraluz y sombra de color en el personaje en todos los escenarios, no solo en los que ya lo llevan; comprobar de noche y en interiores oscuros.
+- [ ] Líneas interiores en la cara y en la ropa de Earl y Rocco (arrugas, costuras) que se lean en el móvil sin ensuciar.
+
+### B2 · Personajes y actuación (`Natural.ts`, `Acting.ts`, `ClayArms.ts`, `ClayEyes.ts`, `ClaySpeech.ts`, `gestures.py`)
+- [ ] Labios: comprobar fotograma a fotograma la sincronía boca–voz en 2 episodios (Earl y Rocco) y corregir desfases o bocas que se quedan abiertas en los silencios.
+- [ ] Ciclo de andar y correr de dibujos (rebote, brazos, pies que no patinan sobre el suelo) en `walk`/`run` y en los desplazamientos entre marcas.
+- [ ] Anticipación y exageración en las acciones grandes (saltar, caerse, salir corriendo, susto): preparación antes y rebote después.
+- [ ] Reparto y figurantes: que los secundarios que escuchan reaccionen al remate (risa, susto, mirar al protagonista) y no se queden en bucle.
+
+### B3 · Escenarios (`KitSets.ts`, `kit_places.json`, `Dressing.ts`, `Ground.ts`, `ClaySky.ts`, `check_sets.mjs`)
+- [ ] Pasar todos los escenarios por los extremos de cámara (`orbit`/`spin` ±0,55 rad, `whip`, `track`) y sacar la lista de los que enseñan hueco, borde o vacío; arreglar los 5 peores. Repetir la tarea hasta que no quede ninguno.
+- [ ] Que `check_sets.mjs` falle solo cuando un escenario enseña vacío en un extremo de cámara (control automático, para que no vuelva a pasar).
+- [ ] Fondo vivo: gente y cosas que hacen algo detrás (coches que pasan, pájaros, gente que camina, pantallas que cambian) en los 10 escenarios más usados.
+- [ ] Clima y hora del día por historia (lluvia, nieve, atardecer, noche) aplicables a cualquier exterior desde el guion.
+- [ ] Interiores: lo que se ve por ventanas y puertas (calle, jardín, pasillo) en todas las salas del kit.
+
+### B4 · Cámara y montaje (`shots.py`, `timeline.py`, `Transitions.tsx`, `transitions.py`)
+- [ ] Planos de reacción y contraplanos automáticos cuando habla un secundario o cae un remate.
+- [ ] Zoom con golpe en la palabra del remate, sincronizado con el efecto de sonido.
+- [ ] Buscar segundos muertos: medir en 5 renders cuánto pasa sin cambio de plano ni acción y poner un control en `validate.py` (norma de Luis: la pantalla nunca quieta).
+- [ ] Variedad: que un vídeo no repita el mismo movimiento de cámara ni la misma transición dos veces seguidas.
+
+### B5 · Lo que se narra se ve (`Stage3D.ts`, `stages.json`, `Cartoon.ts`)
+- [ ] Repasar los 10 últimos guiones: lista de acciones que se narraron y no se vieron en pantalla; construir las 3 más repetidas como `stages`.
+- [ ] Objetos en la mano y uso de objetos (comer, beber, móvil, volante, micrófono) bien agarrados, sin flotar ni atravesar.
+- [ ] Control en `validate.py`: una frase con verbo de acción sin `stage`, gag ni pose que la muestre da aviso al escribir el guion.
+
+### B6 · Fluidez y coste del render (`coste-visual.yml`, `validate.SMOOTH_MAX_WORDS`, render por trozos)
+- [ ] Medir por partes el coste actual por fotograma (como en la revisión del 20-12) y atacar la parte más cara (hoy la captura de Remotion, 0,27 s).
+- [ ] Render por trozos en varios jobs en paralelo y unión sin costura, para dar 30 imágenes/s a los vídeos de más de 110 palabras dentro de los ~10 min.
+- [ ] Caché de lo que no cambia entre fotogramas (fondo lejano, sombras fijas, texturas).
+
+### B7 · Sonido (`sfx2.py`, mezcla, voz, música)
+- [ ] Escuchar/medir 3 renders: niveles de voz, efectos y música (LUFS, ducking); corregir lo que tape la voz o suene flojo.
+- [ ] Ambiente por escenario (estadio, calle, oficina, bosque, discoteca) debajo de la voz en todos los sitios del kit.
+- [ ] Efectos pegados a la acción que se ve (pasos, puertas, golpes, caídas), no solo a los movimientos de cámara.
+
+### B8 · Gancho, portada, títulos y subtítulos (`packaging.py`, `InfoScene.tsx`, `experiments.json`)
+- [ ] Primer segundo: mirar el fotograma 0 y el de 1 s de los 10 últimos vídeos; ¿se entiende sin sonido?; arreglar el patrón que más falle.
+- [ ] Subtítulos: tamaño, zona segura de TikTok/Reels/Shorts y que nunca tapen la cara ni la acción.
+- [ ] Final en bucle: que el último plano enlace con el primero.
+- [ ] Portada: variantes automáticas y elegir la de más contraste y cara más expresiva.
+
+### B9 · Robustez y limpieza del código (`validate.py`, `qa`, `docs/errores.md`, pruebas)
+- [ ] Repasar `docs/errores.md`: cada error con su control automático; lista de los que no lo tienen y añadir 3.
+- [ ] Código duplicado o sistemas que se pisan en `cutaway/render/src` (dos sitios que deciden la misma cosa): lista y unificar el peor.
+- [ ] Fallos de producción de los últimos 7 días (runs de Actions en rojo, QA que rechazó): causa de cada uno y arreglo de la más repetida.
+- [ ] Tiempo de las pruebas (`pytest`, `tsc`, `check_sets`): si pasan de 5 min, acelerarlas sin quitar controles.
+
+### B10 · Datos → cambios (`episodes/_performance.json`, `experiments.py`, `ideas/virales/`)
+- [ ] `experiments report` de los dos canales: qué opción gana y cuál pierde; retirar lo que lleve ≥ 4 vídeos claramente peor y proponer a Luis lo que gane.
+- [ ] Comparar nuestros vídeos con las fichas de `ideas/virales/` (ritmo de cortes, texto en pantalla, duración) y convertir la mayor diferencia en una tarea de B1–B8.
+- [ ] Autopsia visual del peor vídeo de la semana de cada canal: qué se ve feo o confuso → tarea nueva en su bloque.
+
+## Cuando se acaba un ciclo
+Cuando no quede ninguna tarea `[ ]` (las `[?]` no cuentan), la ejecución de esa hora NO mejora nada: hace la **revisión nueva**:
+1. Renderiza en local hojas de contacto de los últimos vídeos de los dos canales y mira fotogramas SEGUIDOS de cada bloque.
+2. Lee `_performance.json`, `experiments report`, `docs/errores.md` y las fichas de virales nuevas.
+3. Mueve el ciclo terminado a `mejoras/ciclos/ciclo-N.md` (resumen de 10 líneas: qué se hizo, qué funcionó) y escribe aquí el
+   «Ciclo N+1» con 3–5 tareas concretas por bloque, de mayor a menor impacto. Puede añadir, partir o quitar bloques.
+4. Manda a Luis el resumen del ciclo y la lista nueva.
+
+## Diario (una línea por ejecución, la más nueva abajo; se guardan las últimas 60)
+<!-- AAAA-MM-DD HH:MM · Bn · tarea · resultado (subido a main / rama taller/x / descartado / nada que hacer) · commit -->
+- 2026-12-20 22:40 · — · se crea la lista de bloques (ciclo 1) · subido a main

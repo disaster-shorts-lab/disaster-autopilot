@@ -155,6 +155,12 @@ Cada noche (01:37) UNA mejora de `mejoras/backlog.md`, detrás de un nombre (`cu
 opción de la pieza `upgrade`; el episodio la activa con `"upgrades": [...]`), con pruebas y antes/después para Luis. La audiencia decide.
 Cambios grandes de aspecto (rediseñar personajes, estilo nuevo, personajes nuevos) solo con Luis.
 
+## Mejora continua por bloques (Luis, 20-12-2026 22:26: «cada hora, sin que yo esté detrás»)
+La tarea programada «Mejora del motor por bloques» hace cada hora UNA tarea de `mejoras/bloques.md` (10 bloques que rotan: dibujos,
+personajes, escenarios, cámara, acciones, fluidez, sonido, gancho, robustez, datos). Ese archivo es la memoria entre ejecuciones: candado
+(`EN CURSO`/`LIBRE`), ramas en espera `taller/<nombre>` cuando hay producción en marcha, y diario. Al acabarse las tareas, revisión nueva y
+ciclo nuevo. Cualquier sesión que mejore el motor a mano: mira el candado antes y apunta lo hecho en el diario. Pausa: archivo `mejoras/PAUSA_MEJORAS`.
+
 ## Humor de Earl (Luis, 11–12-12-2026)
 - `"format": "humor"`: remate en cada frase, voz rápida (voz del humor: **Achird**; Rocco: Puck), cortes secos, subtítulos karaoke, cuenta atrás.
   Detalle en `cutaway/EPISODE_FORMAT.md` (lee solo las secciones del humor: «Estilo del humor», «Experimentos del humor», «Personaje secundario», «Qué ideas elige Luis»,
