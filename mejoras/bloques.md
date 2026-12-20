@@ -9,7 +9,7 @@ y lo apunta aquí. Este archivo es la memoria entre ejecuciones: cada sesión em
 ## Candado
 <!-- Una sola línea. La ejecución que empieza escribe «EN CURSO desde AAAA-MM-DDTHH:MM (Madrid): <tarea>» y la sube ANTES de trabajar;
      al acabar la deja en «LIBRE». Un «EN CURSO» de hace más de 90 min se considera caído y se puede pisar. -->
-LIBRE
+EN CURSO desde 2026-12-20T23:50 (Madrid): B9 · fallos de producción de los últimos 7 días
 
 ## Ramas en espera
 <!-- Cambios de gráficos terminados que no se pudieron subir a main porque había una producción en marcha (`prod_busy.py` = 1).
@@ -107,6 +107,6 @@ Cuando no quede ninguna tarea `[ ]` (las `[?]` no cuentan), la ejecución de esa
 ## Diario (una línea por ejecución, la más nueva abajo; se guardan las últimas 60)
 <!-- AAAA-MM-DD HH:MM · Bn · tarea · resultado (subido a main / rama taller/x / descartado / nada que hacer) · commit -->
 - 2026-12-20 22:40 · — · se crea la lista de bloques (ciclo 1) · subido a main
-- 2026-12-20 23:55 · B9 · errores sin control automático (se saltó B1–B8: esta ejecución no tenía acceso a ORYNAX para `prod_busy`/pruebas con Rocco, así que nada de gráficos) · subido a main; **sin lanzar `motor-sync`** (sin acceso): lo recogerá la sincronización diaria · ver commit «B9: controles de errores»
-- 2026-12-21 00:05 · B10 · experiments report (Earl) · nada que retirar; el informe marca la franja de ruido y la cifra plana · subido a main (sin `motor-sync`: sin acceso a ORYNAX) · ver commit «B10: franja de ruido»
-- 2026-12-21 00:25 · B10 · cifra objetivo de producción = % visto · subido a main (sin `motor-sync`: sin acceso a ORYNAX) · ver commit «B10: producción se puntúa con el % visto»
+- 2026-12-20 23:35 · B9 · errores sin control automático (se saltó B1–B8: esta ejecución no tenía acceso a ORYNAX para `prod_busy`/pruebas con Rocco, así que nada de gráficos) · subido a main; **sin lanzar `motor-sync`** (sin acceso): lo recogerá la sincronización diaria · ver commit «B9: controles de errores»
+- 2026-12-20 23:42 · B10 · experiments report (Earl) · nada que retirar; el informe marca la franja de ruido y la cifra plana · subido a main (sin `motor-sync`: sin acceso a ORYNAX) · ver commit «B10: franja de ruido»
+- 2026-12-20 23:48 · B10 · cifra objetivo de producción = % visto · subido a main (sin `motor-sync`: sin acceso a ORYNAX) · ver commit «B10: producción se puntúa con el % visto»
