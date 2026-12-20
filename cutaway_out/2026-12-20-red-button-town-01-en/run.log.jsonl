@@ -1,0 +1,11 @@
+{"ts": "2026-12-20T19:32:17", "event": "episode_valid", "episode": "2026-12-20-red-button-town-01-en", "scenes": 8, "words": 182}
+{"ts": "2026-12-20T19:32:17", "event": "voice_models_available", "models": ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]}
+{"ts": "2026-12-20T19:32:32", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-20T19:32:32", "event": "voice_pauses", "before_s": 57.46, "after_s": 52.26, "removed_s": 5.2, "longest_gap_s": 0.46}
+{"ts": "2026-12-20T19:32:32", "event": "voice_paced", "raw_s": 57.46, "tight_s": 52.26, "tempo": 1.0, "wps": 3.48}
+{"ts": "2026-12-20T19:32:41", "event": "subtitles_forced", "match": 1.0, "words": 182}
+{"ts": "2026-12-20T19:32:41", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-20T19:32:41", "event": "timeline", "method": "forced", "duration_s": 53.07, "cuts": [2.93, 12.17, 19.87, 28.0, 31.57, 38.77, 45.1]}
+{"ts": "2026-12-20T19:32:42", "event": "sfx_done", "cam_sfx": false, "punch_sfx": true}
+{"ts": "2026-12-20T19:48:48", "event": "render_done", "seconds": 966.3}
+{"ts": "2026-12-20T19:50:20", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 69.2, "local_moving_pct": 68.8, "dead_pct": 30.8, "longest_dead_s": 0.03, "moving_area_pct": 15.9, "composition_change_s": 3.54, "hard_cuts": 1}, "duration_s": 53.07, "lufs": -14.1, "size_mb": 36.3}
