@@ -1,0 +1,204 @@
+{
+  "url": "https://www.youtube.com/shorts/KbfivraM98I",
+  "slot": "semana-5",
+  "model": "gemini/gemini-3.5-flash",
+  "title": "POV: recreating Gingerbread Man Animations",
+  "duration_s": 21.5,
+  "why_viral": "The video leverages popular gingerbread man animation memes recreated in real life. The absurd visual gags create quick comedy hits. Fast pacing and split side-by-side structure keep viewer engagement high. The comparison between human action and animated original drives rewatches.",
+  "hook": {
+    "first_seconds": "Man lies on floor while whipping cream is sprayed onto his face.",
+    "on_screen_text": "POV: recreating Gingerbread Man Animations",
+    "technique": "Absurd visual comedy visual hook"
+  },
+  "structure": [
+    {
+      "part": "hook",
+      "t0": 0.0,
+      "t1": 0.05,
+      "what": "Real life recreation of whipped cream animation"
+    },
+    {
+      "part": "escalation 1",
+      "t0": 0.05,
+      "t1": 0.11,
+      "what": "Dancing animation side-by-side comparison"
+    },
+    {
+      "part": "escalation 2",
+      "t0": 0.11,
+      "t1": 0.16,
+      "what": "Contemplation scene recreation with gingerbread face"
+    },
+    {
+      "part": "payoff",
+      "t0": 0.16,
+      "t1": 0.21,
+      "what": "Split-face death transition scene"
+    }
+  ],
+  "shots": [
+    {
+      "t0": 0.0,
+      "t1": 0.03,
+      "shot": "close",
+      "camera": "static",
+      "who": "Man lying down wearing blue cap",
+      "where": "Indoors on wooden floor",
+      "action": "Getting whipped cream sprayed over face",
+      "text": "Creaming",
+      "narration": "Man making creaming sound effect",
+      "words": 1,
+      "sound": "Whipped cream spray noise",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 0.03,
+      "t1": 0.05,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Animated gingerbread man",
+      "where": "3D space",
+      "action": "Getting covered in icing cream",
+      "text": "Creaming",
+      "narration": "Gingerbread man giggling",
+      "words": 0,
+      "sound": "Squirting sound",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 0.05,
+      "t1": 0.08,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Man in blue hat",
+      "where": "Hallway",
+      "action": "Dancing in sync to music",
+      "text": "Dancing",
+      "narration": "Background music beat",
+      "words": 0,
+      "sound": "Upbeat rhythm music",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 0.08,
+      "t1": 0.11,
+      "shot": "POV",
+      "camera": "shake",
+      "who": "Gingerbread mascot",
+      "where": "Supermarket aisle",
+      "action": "Dancing behind freezer glass door",
+      "text": "Dancing",
+      "narration": "Person laughing while pointing camera",
+      "words": 8,
+      "sound": "Laughter",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 0.11,
+      "t1": 0.13,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Man in blue hat",
+      "where": "Floor",
+      "action": "Lying still staring at ceiling",
+      "text": "Contemplating",
+      "narration": "None",
+      "words": 0,
+      "sound": "Ambient sound",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 0.13,
+      "t1": 0.16,
+      "shot": "close",
+      "camera": "push in",
+      "who": "Gingerbread cookie face",
+      "where": "Table top",
+      "action": "Close up of realistic cookie face",
+      "text": "Contemplating",
+      "narration": "Dramatic music sting",
+      "words": 0,
+      "sound": "Dramatic sting",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 0.16,
+      "t1": 0.19,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Man smiling",
+      "where": "Room",
+      "action": "Pops up smiling then splits in half vertically",
+      "text": "Dying",
+      "narration": "Man says Hi",
+      "words": 1,
+      "sound": "Pop sound effect",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 0.19,
+      "t1": 0.21,
+      "shot": "close",
+      "camera": "static",
+      "who": "Gingerbread cookie",
+      "where": "Hands holding cookie",
+      "action": "Cookie snapped in half",
+      "text": "Dying",
+      "narration": "Voiceover mentions cookie",
+      "words": 3,
+      "sound": "Snap sound",
+      "transition_out": "none"
+    }
+  ],
+  "pacing": {
+    "words_per_second": 0.6,
+    "cuts": 7,
+    "avg_shot_s": 2.7,
+    "longest_shot_s": 3.0,
+    "camera_never_still": false,
+    "captions": "Top centered bold text with category labels",
+    "voice": "Minimal voice, relies on sfx and short reaction phrases",
+    "music": "Short snippets matching each animated clip"
+  },
+  "characters": [
+    {
+      "role": "hero",
+      "look": "Asian male wearing brown shirt and blue cap",
+      "acting": "Comedic exaggerated recreations of animations"
+    }
+  ],
+  "locations": [
+    "Home interior floor/hallway",
+    "Supermarket freezer section"
+  ],
+  "props_and_gags": [
+    "Whipped cream can",
+    "Gingerbread cookie with realistic face",
+    "Split-screen editing effect"
+  ],
+  "recreate_needs": {
+    "sets": [
+      "Simple home floor/hallway"
+    ],
+    "secondary_characters": [
+      "Mascot/animated character reference clips"
+    ],
+    "props": [
+      "Whipped cream can",
+      "Custom gingerbread cookies"
+    ],
+    "effects": [
+      "Vertical split screen transition"
+    ]
+  },
+  "recipe": [
+    "Select viral animated or meme video clips",
+    "Recreate each scene in real life low-budget style",
+    "Sequence as real-life shot followed by reference shot",
+    "Add bold top overlay text establishing theme",
+    "Keep each segment under 3 seconds",
+    "Use silly physical props for comedy",
+    "Match movement and posture closely to source",
+    "End with a dramatic or surprising visual edit"
+  ]
+}

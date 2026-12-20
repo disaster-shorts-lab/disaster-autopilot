@@ -1,0 +1,327 @@
+{
+  "url": "https://www.youtube.com/shorts/6kRF8zEsOd4",
+  "slot": "semana-2",
+  "model": "gemini/gemini-3-flash-preview",
+  "title": "Nerd Girl Class Reunion Glow-up",
+  "duration_s": 22.4,
+  "why_viral": "Leverages the universal 'glow-up' trope. Uses high-contrast character designs and exaggerated Roblox meme faces. Fast-paced editing synced to a catchy pop remix keeps engagement high.",
+  "hook": {
+    "first_seconds": "Man in fish hat shows a nerdy photo",
+    "on_screen_text": "When the nerd girl shows up after 10 years",
+    "technique": "Relatable social scenario combined with visual irony."
+  },
+  "structure": [
+    {
+      "part": "hook",
+      "t0": 0.0,
+      "t1": 1.5,
+      "what": "Introduction of the 'nerd' via phone photo."
+    },
+    {
+      "part": "setup",
+      "t0": 1.5,
+      "t1": 5.2,
+      "what": "Men mocking the old appearance at the reunion."
+    },
+    {
+      "part": "escalation 1",
+      "t0": 5.2,
+      "t1": 8.0,
+      "what": "The 'nerd girl' enters with a stylish new look."
+    },
+    {
+      "part": "escalation 2",
+      "t0": 8.0,
+      "t1": 11.5,
+      "what": "Close-up reveal and men's initial shock."
+    },
+    {
+      "part": "explanation",
+      "t0": 11.5,
+      "t1": 17.2,
+      "what": "Flashback to childhood bullying and her original look."
+    },
+    {
+      "part": "payoff",
+      "t0": 17.2,
+      "t1": 21.0,
+      "what": "Extreme meme-face reactions to her transformation."
+    },
+    {
+      "part": "loop",
+      "t0": 21.0,
+      "t1": 22.4,
+      "what": "Final shocked pose leading back to start."
+    }
+  ],
+  "shots": [
+    {
+      "t0": 0.0,
+      "t1": 1.1,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Fish-hat man in suit",
+      "where": "Formal hall",
+      "action": "Looks at phone",
+      "text": "Top centered, white sans-serif",
+      "narration": "Music starts with upbeat pop vocals.",
+      "words": 0,
+      "sound": "Music intro",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 1.1,
+      "t1": 2.2,
+      "shot": "close",
+      "camera": "push in",
+      "who": "Phone screen",
+      "where": "Formal hall",
+      "action": "Shows Instagram post of nerdy girl",
+      "text": "Instagram UI elements",
+      "narration": "Lyrics about love and memory.",
+      "words": 0,
+      "sound": "Swoosh",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 2.2,
+      "t1": 4.8,
+      "shot": "two-shot",
+      "camera": "shake",
+      "who": "Two men in suits",
+      "where": "Formal hall",
+      "action": "Laughing hysterically with drinks",
+      "text": "None",
+      "narration": "Upbeat rhythm continues.",
+      "words": 0,
+      "sound": "Laughing sound effect",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 4.8,
+      "t1": 5.5,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Fish-hat man",
+      "where": "Formal hall",
+      "action": "Confused expression with question mark",
+      "text": "Floating question mark",
+      "narration": "Beat drop transition.",
+      "words": 0,
+      "sound": "Confused beep",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 5.5,
+      "t1": 6.8,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Three men in suits",
+      "where": "Formal hall",
+      "action": "Looking toward entrance",
+      "text": "None",
+      "narration": "Song enters main chorus.",
+      "words": 0,
+      "sound": "Dramatic boom",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 6.8,
+      "t1": 8.5,
+      "shot": "low-angle",
+      "camera": "glide right",
+      "who": "Tall woman in black",
+      "where": "Red carpet",
+      "action": "Walking confidently with bag",
+      "text": "None",
+      "narration": "Lyrics focus on affection.",
+      "words": 0,
+      "sound": "Heel clicks",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 8.5,
+      "t1": 9.7,
+      "shot": "close",
+      "camera": "static",
+      "who": "Woman with long black hair",
+      "where": "Formal hall",
+      "action": "Stares coldly at camera",
+      "text": "None",
+      "narration": "Vocals peak.",
+      "words": 0,
+      "sound": "Sparkle effect",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 9.7,
+      "t1": 11.2,
+      "shot": "medium",
+      "camera": "zoom punch",
+      "who": "Fish-hat man",
+      "where": "Formal hall",
+      "action": "Shocked, sweating face",
+      "text": "None",
+      "narration": "Rhythmic vocal chops.",
+      "words": 0,
+      "sound": "Gasp",
+      "transition_out": "match cut"
+    },
+    {
+      "t0": 11.2,
+      "t1": 13.5,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Two boys in school clothes",
+      "where": "Classroom",
+      "action": "Mocking dance",
+      "text": "Nostalgic filter",
+      "narration": "Muffled flashback audio.",
+      "words": 0,
+      "sound": "School bell",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 13.5,
+      "t1": 15.2,
+      "shot": "medium",
+      "camera": "shake",
+      "who": "Boy and nerd girl",
+      "where": "Classroom",
+      "action": "Boy points and laughs",
+      "text": "Nostalgic filter",
+      "narration": "Vocals emphasize the past.",
+      "words": 0,
+      "sound": "Laughter",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 15.2,
+      "t1": 17.0,
+      "shot": "close",
+      "camera": "static",
+      "who": "Fish-hat man as kid",
+      "where": "Classroom",
+      "action": "Exaggerated grin face",
+      "text": "None",
+      "narration": "Beat intensifies.",
+      "words": 0,
+      "sound": "Ping",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 17.0,
+      "t1": 19.1,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Fish-hat man and woman",
+      "where": "Formal hall",
+      "action": "Woman walks past him; he is stunned",
+      "text": "None",
+      "narration": "Full chorus.",
+      "words": 0,
+      "sound": "Wind whoosh",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 19.1,
+      "t1": 20.8,
+      "shot": "extreme close",
+      "camera": "static",
+      "who": "Fish-hat man",
+      "where": "Formal hall",
+      "action": "Distorted 'surprised' meme face",
+      "text": "None",
+      "narration": "Final vocal flourish.",
+      "words": 0,
+      "sound": "High-pitched ding",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 20.8,
+      "t1": 22.4,
+      "shot": "medium",
+      "camera": "zoom punch",
+      "who": "Fish-hat man",
+      "where": "Formal hall",
+      "action": "Utter disbelief",
+      "text": "None",
+      "narration": "Music fades.",
+      "words": 0,
+      "sound": "Heartbeat",
+      "transition_out": "none"
+    }
+  ],
+  "pacing": {
+    "words_per_second": 0.0,
+    "cuts": 13,
+    "avg_shot_s": 1.6,
+    "longest_shot_s": 2.6,
+    "camera_never_still": false,
+    "captions": "Minimal text; only the main hook at the top.",
+    "voice": "No narrator; purely musical storytelling.",
+    "music": "High-energy pop remix with clear beat drops for cuts."
+  },
+  "characters": [
+    {
+      "role": "mocker",
+      "look": "Suit with a red fish hat",
+      "acting": "Exaggerated laughing and shock"
+    },
+    {
+      "role": "hero",
+      "look": "Tall woman, stylish black outfit",
+      "acting": "Cold, confident walking"
+    },
+    {
+      "role": "victim",
+      "look": "Blocky girl, messy black hair",
+      "acting": "Passive, being mocked"
+    },
+    {
+      "role": "crowd",
+      "look": "Generic men in black suits",
+      "acting": "Reacting in sync with mocker"
+    }
+  ],
+  "locations": [
+    "Formal banquet hall",
+    "Colorful elementary classroom"
+  ],
+  "props_and_gags": [
+    "Instagram phone screen",
+    "Red fish hat",
+    "Distorted face memes"
+  ],
+  "recreate_needs": {
+    "sets": [
+      "Elegant ballroom",
+      "Stylized schoolroom"
+    ],
+    "secondary_characters": [
+      "Two suited laughing buddies",
+      "Schoolyard bully"
+    ],
+    "props": [
+      "Smartphone",
+      "Martini glass"
+    ],
+    "effects": [
+      "Glow-up sparkle",
+      "Sweat droplets",
+      "Meme face overlays"
+    ]
+  },
+  "recipe": [
+    "Start with a '10 years later' premise.",
+    "Show a physical 'nerd' anchor in the first 2 seconds.",
+    "Use exaggerated laughter to establish the conflict.",
+    "Transition to a high-fashion reveal of the same character.",
+    "Sync reveal shots to a heavy beat drop.",
+    "Include a brief, desaturated flashback for context.",
+    "Use 'low-angle' shots to show power and confidence.",
+    "End with distorted meme faces for comedic shock.",
+    "Keep cuts under 2 seconds to maintain energy.",
+    "Ensure the character transformation is visually extreme."
+  ]
+}
