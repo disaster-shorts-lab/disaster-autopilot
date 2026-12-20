@@ -237,6 +237,10 @@ Cambios grandes de aspecto (rediseñar personajes, estilo nuevo, personajes nuev
   anticipación de 2 fotogramas, arco rápido y rebote del ~10 % que se asienta en 0,35 s (`spring`); en las poses quietas los brazos derivan
   2–4° y el del gesto marca el ritmo de la voz (`alive`); el peso pasa de un pie a otro, la cabeza asiente al hablar y al llegar andando las
   piernas se asientan (`settle`); al andar y correr los hombros giran contra las piernas. Vale para Earl, Rocco, Gary, la familia y el reparto.
+- **Acabado de dibujos animados `cartoon_ink`** (Luis, 20-12-2026 02:24: «que se acabe viendo como si fuera dibujos animados explicando
+  historias locas»): contorno de tinta (siluetas y cantos, nada a ras de suelo, más tenue a lo lejos), sombras en 3 tonos planos (cel) y
+  colores un poco más vivos, en el pase final (`INK_GLSL` en `Toon3D.tsx`): vale para personajes, fondos y objetos sin tocar modelos. Mismo
+  tiempo de render. **EN PRUEBA: solo con `"upgrades": ["cartoon_ink"]` hasta que Luis apruebe el aspecto** (cambio de estilo = Luis).
 - **Acabado de la imagen** (Luis, 19-12-2026 21:59: «sigue mejorando cómo se ven los vídeos»; revisado sobre el vídeo de las setas): en todo
   el 3D, viñeta suave (las esquinas bajan un 20 % y la vista va al personaje), sombras un pelo frías y resplandor de lo que brilla con color
   (setas luminosas, gemas, neones, focos; el cielo y el blanco casi no, `glow()` en el pase final). El cartel grande del marcador `arcade`
