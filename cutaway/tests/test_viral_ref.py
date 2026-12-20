@@ -39,14 +39,20 @@ def test_test_lane_shares_changes_beyond_opening():
     assert e.TEST_PRIORITY == ("opening", "captions", "camera")
 
 
-def test_mocker_blocked_until_approved():
+def test_mocker_blocked_until_approved(tmp_path, monkeypatch):
+    import json
     from cutaway.engine import validate as v, experiments as e
     assert "mocker" in v.FAMILY_PEOPLE and "laugh" in v.POSES_3D
+    (tmp_path / "channel.json").write_text(json.dumps({"humor": {"catchphrases": {"mocker": "x", "mom": "y"}}}))
+    monkeypatch.setattr(e, "ROOT", tmp_path)
     assert "mocker" not in e.catchphrases()   # sin aprobar no se ofrece como personaje fijo
+    (tmp_path / "channel.json").write_text(json.dumps({"humor": {"mocker_approved": True, "catchphrases": {"mocker": "x"}}}))
+    assert "mocker" in e.catchphrases()
 
 
-def test_hero_plus_blocked_until_approved():
+def test_hero_plus_blocked_until_approved(monkeypatch):
     from cutaway.engine import validate as v
+    monkeypatch.setattr(v, "_channel", lambda: {"humor": {}})
     ep = {"scenes": [{"id": "s1", "visual": {"bg": "toon_pixelworld", "beats": [{"graphic": {"type": "mascot", "who": "earl",
           "outfit": {"kind": "hero_plus", "c1": "#8a2ad6", "c2": "#ffd23a"}}}]}}]}
     errs: list[str] = []

@@ -436,9 +436,9 @@ existentes que más afectan al humor: prohibido esperar Actions con `sleep` (usa
 - **Cielo pintado en los exteriores hechos a mano** (antes solo los del kit), con el color de su horizonte.
 - **Avisos que llegan**: sin ntfy ni Telegram, `auto_produce.notify` abre un «issue» con etiqueta `aviso` en el repo (GitHub avisa al móvil).
 - **Personaje burlón** `who: mocker` (Brayden en Earl, Dex en ORYNAX, voz Fenrir, coletilla «Bro, I'm literally crying.») y pose `laugh`
-  (mano en la barriga y le señala, temblando de risa). **Bloqueado** hasta que Luis apruebe (`humor.mocker_approved`).
+  (mano en la barriga y le señala, temblando de risa). **APROBADO por Luis el 20-12-2026 (20:04)**: `humor.mocker_approved: true` en los dos canales; solo cuando la historia lo pida.
 - **Traje de héroe grande** `outfit.kind: "hero_plus"` (mono del color de la capa, emblema redondo con estrella, cuello, cinturón con hebilla,
-  capa más larga). **Bloqueado** hasta que Luis apruebe (`humor.hero_plus_approved`); mientras, `hero` como siempre.
+  capa más larga). **APROBADO por Luis el 20-12-2026 (20:04)**: en la serie del héroe se usa `hero_plus` en vez de `hero`.
 
 ## Leer barato y pruebas
 - No leas enteros archivos grandes (`Toon3D.tsx`, `EPISODE_FORMAT.md`, `Scene2D.tsx`, `Composer.tsx`…): `grep -n` y luego el tramo.
