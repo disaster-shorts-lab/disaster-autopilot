@@ -382,6 +382,7 @@ existentes que más afectan al humor: prohibido esperar Actions con `sleep` (usa
 - **Coste del render 3D medido por partes** (fotograma de 0,61 s en 2 núcleos: escena 0,10 · sombras 0,03 · normales 0,06 · pase final 0,13 · captura de Remotion 0,27): el resplandor pasa a un pase a 1/4 de resolución (−14 % por fotograma, misma imagen) y **30 imágenes/s hasta 110 palabras** (`validate.SMOOTH_MAX_WORDS`, antes 55): en el runner de GitHub cuesta ×1,10 (`coste-visual.yml`, 282 s → 311 s). Para subirlo más: medir antes.
 - **Tinta de dibujos, 2.ª tanda** (`INK_GLSL`): grosor que varía (2,5 px cerca → 1,15 px lejos, más peso en el lado en sombra), silueta casi negra y pliegues interiores en el color de la pieza oscurecido, bandas más limpias y sombras violetas en vez de grises.
 - **Nitidez** (`crisp()` en el pase final): devuelve el detalle fino que se pierde al dibujar al 75 % y ampliar (acotado, antes del desenfoque de fondo). Probado con Earl y con Rocco.
+- **`tight_frame` (EN PRUEBA, sin activar; pendiente de Luis)**: plano un 19 % más cerrado (personaje ~0,39 del alto, menos suelo vacío). Cambia la norma de tamaño: `ready: false` hasta que Luis lo apruebe; ojo, los pies llegan a rozar los subtítulos.
 - **Avance inicial vivo**: el `teaser` ya no es una foto fija 0,7 s; el plano sigue moviéndose a media velocidad (`teaserLocal` en `Episode.tsx`), sin salirse de su escena.
 
 ## Leer barato y pruebas
