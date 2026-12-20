@@ -4,7 +4,7 @@ from cutaway.engine import experiments
 
 
 def _fake(vals):
-    return lambda eps, lane: ([], {f"v{i}": {experiments.TARGET[lane]: v} for i, v in enumerate(vals)})
+    return lambda eps, lane: ([], {f"v{i}": {"youtube.views": v} for i, v in enumerate(vals)})
 
 
 def test_flat_metric_is_flagged(monkeypatch):
@@ -29,3 +29,34 @@ def test_report_shows_the_noise_band(monkeypatch):
     monkeypatch.setattr(experiments, "spread", lambda lane, eps=None: {"n": 9, "median": 1032, "q1": 1014, "q3": 1039, "lo": 0.98, "hi": 1.01, "flat": True})
     txt = experiments.report()
     assert "un índice entre 0.98 y 1.01 es ruido" in txt and "CIFRA PLANA" in txt
+
+
+# 21-12-2026: producción se puntúa con el % visto (cada red frente a su mediana), no con las visitas de YouTube, que son planas.
+def _rows():
+    return {"a": {"youtube.views": 1000, "instagram.avg_view_pct": 40.0, "tiktok.avg_view_pct": 20.0},
+            "b": {"youtube.views": 1010, "instagram.avg_view_pct": 20.0, "tiktok.avg_view_pct": 10.0},
+            "c": {"youtube.views": 990, "instagram.avg_view_pct": 60.0, "tiktok.avg_view_pct": 30.0},
+            "d": {"youtube.views": 1005, "instagram.avg_view_pct": 100.0}}   # sin TikTok: cuenta solo con la red que tiene
+
+
+def test_production_scores_by_watch_pct_not_flat_views():
+    vals, used = experiments._target_values(_rows(), experiments.TARGET["main"])
+    assert used == "retention"
+    assert vals["b"] < vals["a"] < vals["c"]   # las visitas de YouTube los dejaban a todos en 1,0
+    assert abs(vals["a"] - (40 / 50 + 20 / 20) / 2) < 1e-9   # cada red frente a SU mediana, sin mezclar unidades
+    assert vals["d"] == experiments.RATIO_CAP   # un 100 % suelto no vale más que el tope
+    rel = experiments._relative(_rows(), "retention")
+    assert rel["c"] > 1 > rel["b"]
+
+
+def test_falls_back_to_views_without_watch_pct():
+    rows = {k: {"youtube.views": v} for k, v in zip("abcd", (100, 200, 300, 400))}
+    vals, used = experiments._target_values(rows, "retention")
+    assert used == "youtube.views" and vals["d"] == 400
+    rows["a"]["instagram.avg_view_pct"] = 50.0   # un solo vídeo con % visto no cambia la cifra de todos
+    assert experiments._target_values(rows, "retention")[1] == "youtube.views"
+
+
+def test_test_lane_keeps_its_own_metric():
+    assert experiments.TARGET["test"] == "tiktok.avg_view_pct"
+    assert experiments._target_values({"a": {"tiktok.avg_view_pct": 12.0}}, "tiktok.avg_view_pct") == ({"a": 12.0}, "tiktok.avg_view_pct")
