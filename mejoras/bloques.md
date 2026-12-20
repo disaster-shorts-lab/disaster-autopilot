@@ -9,7 +9,7 @@ y lo apunta aquí. Este archivo es la memoria entre ejecuciones: cada sesión em
 ## Candado
 <!-- Una sola línea. La ejecución que empieza escribe «EN CURSO desde AAAA-MM-DDTHH:MM (Madrid): <tarea>» y la sube ANTES de trabajar;
      al acabar la deja en «LIBRE». Un «EN CURSO» de hace más de 90 min se considera caído y se puede pisar. -->
-LIBRE
+EN CURSO desde 2026-12-21T00:10 (Madrid): B10 · cifra objetivo de producción = % visto
 
 ## Ramas en espera
 <!-- Cambios de gráficos terminados que no se pudieron subir a main porque había una producción en marcha (`prod_busy.py` = 1).
@@ -91,7 +91,7 @@ Marcas: `[ ]` pendiente · `[x] AAAA-MM-DD qué se hizo` · `[~] a medias: qué 
 - [ ] Mismo informe en ORYNAX cuando la ejecución tenga acceso a su repo.
 - [ ] Cambiar la cifra objetivo de producción: de `youtube.views` (plana) a una que varíe — % visto de Instagram/TikTok hoy (IG 21–100 %, TikTok 6–36 %) y retención de YouTube cuando Luis regenere el token con `yt-analytics.readonly`. Probar con los datos actuales que ordena distinto y que `_eligible`/`test_winner` siguen bien.
 - [ ] Comparar a la MISMA edad: guardar en `_performance.json` la cifra a las 48 h (del `history`) y puntuar con ella, para que un vídeo de 25 h no parezca peor que uno de 7 días.
-- [?] espera a Luis: regenerar el token de YouTube con `yt-analytics.readonly` (sin retención de YouTube los experimentos de producción van a ciegas).
+- [?] APLAZADO por Luis (20-12, 23:59: «déjalo para después»): regenerar el token de YouTube con `yt-analytics.readonly`. No volver a pedírselo; se trabaja con el % visto de Instagram y TikTok.
 - [ ] Comparar nuestros vídeos con las fichas de `ideas/virales/` (ritmo de cortes, texto en pantalla, duración) y convertir la mayor diferencia en una tarea de B1–B8.
 - [ ] Autopsia visual del peor vídeo de la semana de cada canal: qué se ve feo o confuso → tarea nueva en su bloque.
 
