@@ -1,0 +1,251 @@
+{
+  "url": "https://www.youtube.com/shorts/SSy93RN42W4",
+  "slot": "semana-6",
+  "model": "gemini/gemini-3-flash-preview",
+  "title": "Witty Alien Chess Revenge",
+  "duration_s": 23.3,
+  "why_viral": "Leverages chess community memes and famous personalities. Rapid-fire narration maintains high engagement. Surreal visual escalation creates a memorable, humorous climax.",
+  "hook": {
+    "first_seconds": "Character at PC watching a chess stream intensely.",
+    "on_screen_text": "You just f***ing watched Gotham Chess",
+    "technique": "Relatable activity followed by immediate high-energy conflict."
+  },
+  "structure": [
+    {
+      "part": "hook",
+      "t0": 0.0,
+      "t1": 3.0,
+      "what": "Establishes the chess-watching context and motivation."
+    },
+    {
+      "part": "setup",
+      "t0": 3.0,
+      "t1": 8.5,
+      "what": "Character challenges an expert and the game begins."
+    },
+    {
+      "part": "escalation 1",
+      "t0": 8.5,
+      "t1": 13.0,
+      "what": "Character mocks the expert by blocking their signature move."
+    },
+    {
+      "part": "escalation 2",
+      "t0": 13.0,
+      "t1": 18.0,
+      "what": "The expert reacts with supernatural intensity and threats."
+    },
+    {
+      "part": "payoff",
+      "t0": 18.0,
+      "t1": 23.3,
+      "what": "The game transitions to a literal house defense on a chessboard."
+    }
+  ],
+  "shots": [
+    {
+      "t0": 0.0,
+      "t1": 1.8,
+      "shot": "wide",
+      "camera": "static",
+      "who": "Blonde male character in blue shirt",
+      "where": "Bedroom with desk",
+      "action": "Sitting at computer looking at monitors",
+      "text": "Yellow/White bold, center bottom",
+      "narration": "Watching Gotham Chess defeat Witty Alien in a match.",
+      "words": 7,
+      "sound": "Fast synth beat",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 1.8,
+      "t1": 3.5,
+      "shot": "insert",
+      "camera": "push in",
+      "who": "Hands on keyboard/mouse",
+      "where": "Desk",
+      "action": "Rapid clicking and typing",
+      "text": "Yellow/White bold, center bottom",
+      "narration": "Deciding to take on the challenge yourself.",
+      "words": 8,
+      "sound": "Keyboard clicking",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 3.5,
+      "t1": 5.2,
+      "shot": "medium",
+      "camera": "orbit",
+      "who": "Blonde male character",
+      "where": "Bedroom",
+      "action": "Standing and gesturing excitedly",
+      "text": "Yellow/White bold, center bottom",
+      "narration": "Sending a challenge on Chess.com which he accepts.",
+      "words": 9,
+      "sound": "Notification chime",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 5.2,
+      "t1": 7.0,
+      "shot": "over-the-shoulder",
+      "camera": "static",
+      "who": "Character and monitor",
+      "where": "Bedroom",
+      "action": "Staring at the screen intensely",
+      "text": "Yellow/White bold, center bottom",
+      "narration": "Predicting the opponent's favorite opening gambit.",
+      "words": 8,
+      "sound": "Steady beat",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 7.0,
+      "t1": 8.8,
+      "shot": "wide",
+      "camera": "glide left",
+      "who": "Blonde male character",
+      "where": "Bedroom center",
+      "action": "Jumping and floating mid-air",
+      "text": "Yellow/White bold, center bottom",
+      "narration": "Acting playfully to annoy the opponent.",
+      "words": 6,
+      "sound": "Whoosh sound",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 8.8,
+      "t1": 12.8,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Blonde male character",
+      "where": "Bedroom",
+      "action": "Talking directly to camera, hands on hips",
+      "text": "Yellow/White bold, center bottom",
+      "narration": "Preventing the gambit as a joke.",
+      "words": 10,
+      "sound": "Laughter",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 12.8,
+      "t1": 14.8,
+      "shot": "insert",
+      "camera": "zoom punch",
+      "who": "Monitor showing chessboard",
+      "where": "Desk",
+      "action": "Chess pieces moving quickly",
+      "text": "Yellow/White bold, center bottom",
+      "narration": "The move is blocked successfully.",
+      "words": 5,
+      "sound": "Wood click",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 14.8,
+      "t1": 18.1,
+      "shot": "insert",
+      "camera": "whip",
+      "who": "Webcam view of opponent",
+      "where": "Monitor screen",
+      "action": "Opponent screaming with lightning effects",
+      "text": "Yellow/White bold, center bottom",
+      "narration": "Opponent rages and promises punishment.",
+      "words": 11,
+      "sound": "Distorted screaming, thunder",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 18.1,
+      "t1": 20.1,
+      "shot": "wide",
+      "camera": "aerial",
+      "who": "Chess pawns and a house",
+      "where": "Giant chessboard dimension",
+      "action": "Pawns surrounding the character's house",
+      "text": "Yellow/White bold, center bottom",
+      "narration": "Fortifying the house against the attack.",
+      "words": 7,
+      "sound": "Low rumble",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 20.1,
+      "t1": 23.3,
+      "shot": "wide",
+      "camera": "push in",
+      "who": "Giant Knight chess piece",
+      "where": "Giant chessboard dimension",
+      "action": "Knight jumps over pawns and crushes the house",
+      "text": "Yellow/White bold, center bottom",
+      "narration": "The Knight bypasses defense for a checkmate.",
+      "words": 9,
+      "sound": "Heavy thud, explosion",
+      "transition_out": "none"
+    }
+  ],
+  "pacing": {
+    "words_per_second": 3.4,
+    "cuts": 9,
+    "avg_shot_s": 2.3,
+    "longest_shot_s": 4.0,
+    "camera_never_still": true,
+    "captions": "Center-aligned, popping on per-word or short phrase.",
+    "voice": "High energy, fast, enthusiastic narrator.",
+    "music": "Driving electronic track with syncopated SFX."
+  },
+  "characters": [
+    {
+      "role": "hero",
+      "look": "Blonde male, blue t-shirt, casual jeans.",
+      "acting": "Hyperactive, expressive, confident."
+    },
+    {
+      "role": "mocker",
+      "look": "Young man in headset (webcam footage).",
+      "acting": "Exaggerated rage, screaming."
+    }
+  ],
+  "locations": [
+    "Modern virtual bedroom",
+    "Infinite checkerboard dimension"
+  ],
+  "props_and_gags": [
+    "Gaming PC with dual monitors",
+    "Floating lightbulb",
+    "Giant chess pieces",
+    "House as a king piece substitute"
+  ],
+  "recreate_needs": {
+    "sets": [
+      "Bedroom with PC setup",
+      "Abstract chessboard plane"
+    ],
+    "secondary_characters": [
+      "Raging streamer (video insert)"
+    ],
+    "props": [
+      "Generic chess pieces",
+      "Toy-style house model"
+    ],
+    "effects": [
+      "Lightning eyes",
+      "Screen shake",
+      "Floating physics"
+    ]
+  },
+  "recipe": [
+    "Start with a character consuming niche digital content.",
+    "Translate that content into an immediate personal challenge.",
+    "Use exaggerated, non-natural movement for the hero.",
+    "Show the 'real' world via screen-in-screen inserts.",
+    "Break the 4th wall or logic with a visual joke.",
+    "Introduce a high-stakes reaction from the antagonist.",
+    "Shift the environment to an abstract version of the theme.",
+    "End with a literal interpretation of a game mechanic.",
+    "Maintain a word rate above 3 per second.",
+    "Keep camera motion constant (pans, zooms, or drifts).",
+    "Sync bass hits to physical impacts.",
+    "Use bright, high-contrast captions."
+  ]
+}

@@ -1,0 +1,251 @@
+{
+  "url": "https://www.youtube.com/shorts/2Z3dP53yvSk",
+  "slot": "semana-3",
+  "model": "gemini/gemini-3.5-flash",
+  "title": "How mom and dad fell in love with each other",
+  "duration_s": 14.0,
+  "why_viral": "Uses comedic Roblox animations, contrast between high-fashion fantasy vs absurd reality, and fast-paced meme audio to keep viewers hooked till the punchline.",
+  "hook": {
+    "first_seconds": "Roblox character enters room with heading text above.",
+    "on_screen_text": "How mom and dad fell in love with each other",
+    "technique": "Relatable comedic scenario with instant visual curiosity."
+  },
+  "structure": [
+    {
+      "part": "hook",
+      "t0": 0.0,
+      "t1": 3.0,
+      "what": "Kid character walks into room seeing a picture frame."
+    },
+    {
+      "part": "setup",
+      "t0": 3.0,
+      "t1": 5.0,
+      "what": "Close up of picture and mother's reaction."
+    },
+    {
+      "part": "escalation 1",
+      "t0": 5.0,
+      "t1": 8.0,
+      "what": "Flashback showing Mom's glamorous model past."
+    },
+    {
+      "part": "escalation 2",
+      "t0": 8.0,
+      "t1": 12.0,
+      "what": "Flashback showing Dad's cool athletic past."
+    },
+    {
+      "part": "payoff",
+      "t0": 12.0,
+      "t1": 14.0,
+      "what": "Return to present day shocked faces."
+    }
+  ],
+  "shots": [
+    {
+      "t0": 0.0,
+      "t1": 1.0,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Roblox character with dinosaur/shark headpiece",
+      "where": "Bedroom hallway",
+      "action": "Walks forward into doorway",
+      "text": "How mom and dad fell in love with each other",
+      "narration": "None",
+      "words": 0,
+      "sound": "Upbeat background music",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 1.0,
+      "t1": 2.0,
+      "shot": "close",
+      "camera": "push in",
+      "who": "Character resting on bed desk with sunglasses",
+      "where": "Bedroom desk",
+      "action": "Lying face down dramatically",
+      "text": "How mom and dad fell in love with each other",
+      "narration": "None",
+      "words": 0,
+      "sound": "Music continues",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 2.0,
+      "t1": 3.0,
+      "shot": "close",
+      "camera": "static",
+      "who": "Character with silly face",
+      "where": "Bedroom",
+      "action": "Stares blankly with funny face expression",
+      "text": "How mom and dad fell in love with each other",
+      "narration": "None",
+      "words": 0,
+      "sound": "Music continues",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 3.0,
+      "t1": 4.0,
+      "shot": "insert",
+      "camera": "push in",
+      "who": "Photo frame",
+      "where": "Bookshelf",
+      "action": "Frame displaying 'MODEL' poster",
+      "text": "How mom and dad fell in love with each other",
+      "narration": "None",
+      "words": 0,
+      "sound": "Music swell",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 4.0,
+      "t1": 5.0,
+      "shot": "close",
+      "camera": "static",
+      "who": "Red-haired Roblox mom character",
+      "where": "Room",
+      "action": "Smiling happily",
+      "text": "How mom and dad fell in love with each other",
+      "narration": "None",
+      "words": 0,
+      "sound": "Vocal track starts",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 5.0,
+      "t1": 7.0,
+      "shot": "medium",
+      "camera": "glide right",
+      "who": "Glamorous female Roblox avatar in black gown",
+      "where": "Model runway / Studio",
+      "action": "Poses elegantly as a high-fashion model",
+      "text": "Mom:",
+      "narration": "None",
+      "words": 0,
+      "sound": "Dramatic vocal music",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 7.0,
+      "t1": 8.0,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Male Roblox avatar in white suit",
+      "where": "Studio",
+      "action": "Poses in formal suit",
+      "text": "Mom:",
+      "narration": "None",
+      "words": 0,
+      "sound": "Vocal music continues",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 8.0,
+      "t1": 10.0,
+      "shot": "medium",
+      "camera": "push in",
+      "who": "Male avatar in athletic wear",
+      "where": "Sports arena / court",
+      "action": "Performs basketball dunk and soccer skill",
+      "text": "Dad:",
+      "narration": "None",
+      "words": 0,
+      "sound": "Vocal music climax",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 10.0,
+      "t1": 12.0,
+      "shot": "medium",
+      "camera": "push in",
+      "who": "Stylish female avatar in sunglasses",
+      "where": "Stadium stands",
+      "action": "Poses coolly looking into camera",
+      "text": "Dad:",
+      "narration": "None",
+      "words": 0,
+      "sound": "Vocal music ends",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 12.0,
+      "t1": 14.0,
+      "shot": "close",
+      "camera": "static",
+      "who": "Dino hat kid and red-haired mom",
+      "where": "Living room / bedroom",
+      "action": "Shocked meme faces looking at each other",
+      "text": "None",
+      "narration": "None",
+      "words": 0,
+      "sound": "Funny impact sound",
+      "transition_out": "hard cut"
+    }
+  ],
+  "pacing": {
+    "words_per_second": 0.0,
+    "cuts": 9,
+    "avg_shot_s": 1.4,
+    "longest_shot_s": 2.0,
+    "camera_never_still": false,
+    "captions": "Static bold text centered at the top, role markers on left.",
+    "music": "Trendy dramatic vocal background music synced to visual cuts."
+  },
+  "characters": [
+    {
+      "role": "hero",
+      "look": "Roblox kid wearing dinosaur hat",
+      "acting": "Curious then shocked"
+    },
+    {
+      "role": "hero",
+      "look": "Red-haired Roblox mother",
+      "acting": "Proud, happy, then surprised"
+    },
+    {
+      "role": "hero",
+      "look": "Glamorous versions of parents in model outfits",
+      "acting": "High-fashion modeling and athletic stunts"
+    }
+  ],
+  "locations": [
+    "Suburban Roblox house",
+    "Model studio",
+    "Sports stadium"
+  ],
+  "props_and_gags": [
+    "Framed picture labeled MODEL",
+    "Basketball dunking action",
+    "Derpy facial expression meme swap"
+  ],
+  "recreate_needs": {
+    "sets": [
+      "Bedroom/hallway set",
+      "Sleek runway studio",
+      "Outdoor sports stadium"
+    ],
+    "secondary_characters": [
+      "Model Roblox avatars"
+    ],
+    "props": [
+      "Picture frame",
+      "Basketball",
+      "Soccer ball"
+    ],
+    "effects": [
+      "Studio lighting glowing lines",
+      "Fast cut transitions"
+    ]
+  },
+  "recipe": [
+    "Start with a high-concept premise text overlay.",
+    "Establish a grounded domestic setting with goofy characters.",
+    "Zoom into a photo prop to trigger the story sequence.",
+    "Cut rapidly between idealized flashback scenes.",
+    "Use stylized music that matches the glamorous visual shift.",
+    "Subvert expectations with character outfit choices.",
+    "End abruptly on extreme close-ups of silly reaction faces."
+  ]
+}
