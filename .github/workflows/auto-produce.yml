@@ -22,8 +22,11 @@ on:
         description: "commit aprobado (lo pone launch_render.sh): se renderiza EXACTAMENTE ese código"
         required: true
 
+env:
+  GH_TOKEN_AVISO: ${{ github.token }}
 permissions:
   contents: write
+  issues: write
 
 jobs:
   check:

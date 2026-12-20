@@ -24,8 +24,11 @@ on:
         description: "retomar un episodio de prueba YA renderizado (episodes/<id>.json): solo revisión y publicación"
         required: false
 
+env:
+  GH_TOKEN_AVISO: ${{ github.token }}
 permissions:
   contents: write
+  issues: write
   actions: write   # relanzarse sola para arreglar una prueba rechazada
 
 concurrency:
