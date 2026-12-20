@@ -1,0 +1,11 @@
+{"ts": "2026-12-20T21:01:01", "event": "episode_valid", "episode": "2026-12-21-gym-cancel-01-en", "scenes": 11, "words": 127}
+{"ts": "2026-12-20T21:01:01", "event": "voice_models_available", "models": ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]}
+{"ts": "2026-12-20T21:01:14", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-20T21:01:14", "event": "voice_pauses", "before_s": 44.75, "after_s": 41.56, "removed_s": 3.19, "longest_gap_s": 0.41}
+{"ts": "2026-12-20T21:01:14", "event": "voice_paced", "raw_s": 44.75, "tight_s": 41.56, "tempo": 1.0, "wps": 3.06}
+{"ts": "2026-12-20T21:01:20", "event": "subtitles_forced", "match": 0.984, "words": 127}
+{"ts": "2026-12-20T21:01:20", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-20T21:01:20", "event": "timeline", "method": "forced", "duration_s": 42.13, "cuts": [2.67, 5.83, 9.33, 12.37, 16.0, 19.43, 21.93, 26.23, 31.7, 35.73]}
+{"ts": "2026-12-20T21:01:21", "event": "sfx_done", "cam_sfx": false, "punch_sfx": true}
+{"ts": "2026-12-20T21:15:30", "event": "render_done", "seconds": 849.7}
+{"ts": "2026-12-20T21:16:54", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 83.4, "local_moving_pct": 83.1, "dead_pct": 16.6, "longest_dead_s": 0.03, "moving_area_pct": 16.3, "composition_change_s": 3.24, "hard_cuts": 0}, "duration_s": 42.13, "lufs": -14.1, "size_mb": 31.2}
