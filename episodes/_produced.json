@@ -1593,8 +1593,8 @@
    "id": "2026-12-20-mom-lottery-sting-01-en",
    "pillar": "comedy",
    "style": "infographic",
-   "status": "queued",
-   "note": "Producción automática 19:00 (recreación viral)"
+   "status": "not_published",
+   "note": "QA no superado 2 veces: fotograma roto (imagen repetida en bandas) en [619] y [644]; sin reintentos diarios"
   }
  ],
  "series_pending": []
