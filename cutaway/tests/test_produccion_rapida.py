@@ -1,9 +1,11 @@
 """Producción más rápida sin tocar la calidad (Luis, 20-12-2026: «el render está tardando demasiado»)."""
 from pathlib import Path
 
+import pytest
 import yaml
 
 WF = Path(__file__).resolve().parents[2] / ".github" / "workflows"
+pytestmark = pytest.mark.skipif(not (WF / "auto-produce.yml").exists(), reason="flujos de este canal (en ORYNAX el motor va en motor/)")
 
 
 def _load(name):
