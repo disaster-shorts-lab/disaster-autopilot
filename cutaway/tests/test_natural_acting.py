@@ -100,3 +100,13 @@ console.log(JSON.stringify({ quiet, up, rest, max: Math.max(...v), n: v.length }
     assert r["quiet"] == 0                    # callado, cejas en reposo
     assert r["up"] > 15 and r["rest"] > 60    # se levantan a golpes y descansan entre medias
     assert 2 < r["max"] < 10                  # unos píxeles, nada de cejas volando
+
+
+def test_background_people_react_to_the_weather():
+    kit = (SRC / "KitSets.ts").read_text(encoding="utf-8")
+    toon = (SRC / "Toon3D.tsx").read_text(encoding="utf-8")
+    assert 'export const WEATHER = { w: "" }' in kit
+    assert "const u = umb ?? makeUmb()" in kit             # el paraguas se construye al llover: no cuenta para la altura ni para check_sets
+    assert "Math.hypot(f.x - x, f.z - z) < 1.15" in kit      # nunca dos paraguas que se atraviesen
+    assert "weather(t, ph); };" in kit                       # cada fotograma, después del resto del gesto
+    assert '!INDOOR.has(toonBase(b.name)) && !insert ? weather : ""' in toon   # solo en exteriores
