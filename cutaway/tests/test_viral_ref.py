@@ -32,3 +32,8 @@ def test_viral_ref_reads_real_sheet():
         pytest.skip("las fichas viven en el repo de What If Earl")
     t = v.viral_ref_target({"viral_ref": "ideas/virales/2026-12-20-rocco-18-00-the-one-inch-burglary.md"})
     assert t and t["shots"] >= 10 and 100 < t["words"] < 250
+
+
+def test_test_lane_shares_changes_beyond_opening():
+    from cutaway.engine import experiments as e
+    assert e.TEST_PRIORITY == ("opening", "captions", "camera")
