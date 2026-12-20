@@ -109,3 +109,11 @@ export function cueMood(bt: number, cues: [number, string][] | undefined, base: 
   for (const [at, kind] of cues) if (CUE_MOOD[kind] && bt >= at - 0.1 && bt <= at + 0.75) return CUE_MOOD[kind];
   return base;
 }
+
+/** El que escucha asiente en los golpes de la frase del otro (sus gestos con significado), con un pelo de retraso. Radianes. */
+export function listenNod(bt: number, listen?: [number, string][]) {
+  if (!listen?.length) return 0;
+  let n = 0;
+  for (const [at] of listen) { const u = (bt - at - 0.12) / 0.45; if (u > 0 && u < 1) n += Math.sin(u * Math.PI) * 0.08; }
+  return n;
+}

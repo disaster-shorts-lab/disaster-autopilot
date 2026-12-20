@@ -11,7 +11,7 @@ import { buildParticles, type Burst } from "./Particles";
 import { cloudRing, farBackdrop, farKind, paintedSky } from "./ClaySky";
 import { groundMaterial } from "./Ground";
 import { paintPlate } from "./Art";
-import { cueArms, cueMood, hash, headNod, headTilt, idle, noise, seedOf, swell, talkGesture, warp } from "./Natural";
+import { cueArms, cueMood, hash, headNod, listenNod, headTilt, idle, noise, seedOf, swell, talkGesture, warp } from "./Natural";
 import { buildAtmos } from "./Atmos";
 import { buildParty } from "./Party";
 import { avoid, buildDoor, buildSeat, type DoorKind } from "./Actions3D";
@@ -2653,7 +2653,7 @@ export const TOON_SETS = Object.keys(SETS);
 export type Outfit = { kind?: "jersey" | "hero" | "hero_plus"; c1?: string; c2?: string; num?: string; scarf?: boolean };
 export type Person3D = { fx: number; pose: string; mood: string; prop?: string; bt: number; size?: number; face?: number; outfit?: Outfit;
   path?: [number, number][]; dur?: number; heading?: number; dist?: number; fixed?: boolean; turn?: number;
-  from?: string; glance?: string; cues?: [number, string][]; hat?: string; think?: string; take?: string; ride?: string; poof?: number; sign?: string; pov?: boolean; sides?: { left: string; right: string; talk?: string } };   // pose del beat anterior: la nueva se alcanza desde ella con un muelle (19-12-2026, movimiento de dibujos)
+  from?: string; glance?: string; cues?: [number, string][]; listen?: [number, string][]; hat?: string; think?: string; take?: string; ride?: string; poof?: number; sign?: string; pov?: boolean; sides?: { left: string; right: string; talk?: string } };   // pose del beat anterior: la nueva se alcanza desde ella con un muelle (19-12-2026, movimiento de dibujos)
 const RIG: Record<string, [number, number, number, number, number, number]> = {   // brazo izq (hombro, codo), brazo der, inclinación cabeza, agacharse
   recoil: [71, 48, 85, 40, -17, 0], plead: [33, 86, 33, 86, 12, 0], look: [8, 10, 31, 75, -16, 0],
   stand: [8, 10, 8, 10, 0, 0], talk: [20, 60, -10, 5, 0, 0], point: [10, 15, 160, 10, -6, 0], think: [25, 120, 10, 20, -10, 0], shrug: [60, 110, 60, 110, 8, 0],
@@ -2763,11 +2763,12 @@ export function alive(r: [number, number, number, number, number, number], p: { 
 }
 /** Cuerpo vivo: balanceo del peso de un pie a otro, cabeza que asiente al hablar y, al llegar andando, las piernas se asientan en vez de
  *  quedarse rectas de golpe. */
-export function settle(p: { pose: string; bt: number; fx?: number; from?: string }, t: number, open: number, body: THREE.Object3D, head: THREE.Object3D, L?: Leg, R?: Leg) {
+export function settle(p: { pose: string; bt: number; fx?: number; from?: string; listen?: [number, string][] }, t: number, open: number, body: THREE.Object3D, head: THREE.Object3D, L?: Leg, R?: Leg) {
   if (BIG_POSES.includes(p.pose as never) || p.pose === "run" || p.pose === "walk") return;
   const seed = seedOf(p.fx, t - p.bt);
   body.rotation.z += 0.02 * noise(t * 0.6, seed + 40);   // el peso pasa de un pie a otro sin ritmo fijo
   head.rotation.x += headNod(p.bt, seed, Math.min(1, open * 1.6));   // asiente en los golpes de la frase, no en bucle
+  if (open < 0.05) head.rotation.x += listenNod(p.bt, p.listen);       // y si escucha, asiente en los golpes de la frase del otro
   head.rotation.z += headTilt(p.bt, seed);
   if (L && R && (p.from === "walk" || p.from === "run") && p.bt < 0.35) {
     const a = (1 - p.bt / 0.35) ** 2 * (p.from === "run" ? 0.5 : 0.3), s1 = Math.sin(p.bt * 14);

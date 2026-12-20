@@ -63,3 +63,13 @@ console.log(JSON.stringify({ a: cueMood(1.05, c, "smug"), b: cueMood(2.6, c, "sm
     assert r == {"a": "shock", "b": "confused", "before": "smug", "far": "smug", "keep": "cry", "none": "happy"}
     assert "drawEyes(c, eyes, faceOf(p), t, open)" in TOON and "moodBody(faceOf(p).mood, t, head, torso);" in TOON
     assert "ema.update(insert ? undefined : String(hero.mood)" in TOON   # el símbolo y el público siguen con el mood del beat
+
+
+def test_listener_nods_on_the_speakers_beats():
+    r = _run_ts("""
+const L: [number, string][] = [[1.0, "count"]];
+console.log(JSON.stringify({ before: listenNod(0.9, L), during: listenNod(1.35, L), after: listenNod(2.0, L), none: listenNod(1.35, undefined) }));
+""")
+    assert r["before"] == 0 and r["during"] > 0.05 and r["after"] == 0 and r["none"] == 0
+    info = (SRC / "InfoScene.tsx").read_text(encoding="utf-8")
+    assert "listen: hero?.cues" in info and "if (open < 0.05) head.rotation.x += listenNod(p.bt, p.listen);" in TOON
