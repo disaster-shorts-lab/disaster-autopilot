@@ -375,6 +375,13 @@ Cifras en `cutaway/engine/world_rules.py`: persona de 1,8 m y todo a escala real
 apoya toca el suelo · el personaje no se despega · nada delante del personaje · nada atraviesa nada (tampoco en movimiento) · nada que no sea
 vehículo sobre la calzada (carril 3,5–3,7 m) · escenarios completos (4 paredes, techo, exteriores en 360°).
 
+## Producciones en marcha: no tocar los gráficos (20-12-2026)
+Varias sesiones mejorando el motor a la vez rompieron producciones: cada cambio en `cutaway/render/src`, `shots.py`, `timeline.py` o
+`locations.py` invalida la hoja de planos aprobada. Antes de subir cambios ahí o de lanzar `motor-sync`, `python3 scripts/dev/prod_busy.py`
+(Earl) y `python3 scripts/dev/prod_busy.py <ORYNAX>/motor/episodes/_produced.json`: si sale 1, se espera a que salgan (o se deja el
+commit local). `motor-sync.yml` ya se salta sola con una producción en marcha (`force: true` para forzar). Y `launch_render.sh` guarda el
+commit revisado en la rama `prod/<id>` y el render usa ese, aunque main vaya por delante.
+
 ## Errores que NO se repiten (tabla completa en `docs/errores.md`: repásala antes de dar un vídeo por bueno)
 Regla: cuando Luis señala un error, se arregla la causa + control automático que bloquee + fila en `docs/errores.md`. Los controles ya
 existentes que más afectan al humor: prohibido esperar Actions con `sleep` (usar `send_later`) · renders solo con
