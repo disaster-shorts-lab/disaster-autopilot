@@ -6,96 +6,94 @@
   "voice_engine": "gemini-3.8-flash-tts",
   "alignment": "forced",
   "alignment_match": 0.994,
-  "duration_s": 49.23,
+  "duration_s": 47.8,
   "scenes": [
     {
       "id": "s1",
       "start_s": 0.0,
-      "seconds": 5.2
+      "seconds": 4.8
     },
     {
       "id": "s2",
-      "start_s": 5.2,
-      "seconds": 5.03
+      "start_s": 4.8,
+      "seconds": 4.27
     },
     {
       "id": "s3",
-      "start_s": 10.23,
-      "seconds": 6.37
+      "start_s": 9.07,
+      "seconds": 6.8
     },
     {
       "id": "s4",
-      "start_s": 16.6,
-      "seconds": 4.87
+      "start_s": 15.87,
+      "seconds": 5.27
     },
     {
       "id": "s5",
-      "start_s": 21.47,
+      "start_s": 21.13,
       "seconds": 1.4
     },
     {
       "id": "s6",
-      "start_s": 22.87,
+      "start_s": 22.53,
       "seconds": 1.4
     },
     {
       "id": "s7",
-      "start_s": 24.27,
-      "seconds": 3.77
+      "start_s": 23.93,
+      "seconds": 3.33
     },
     {
       "id": "s8",
-      "start_s": 28.03,
-      "seconds": 3.93
+      "start_s": 27.27,
+      "seconds": 4.23
     },
     {
       "id": "s9",
-      "start_s": 31.97,
-      "seconds": 3.93
+      "start_s": 31.5,
+      "seconds": 4.57
     },
     {
       "id": "s10",
-      "start_s": 35.9,
-      "seconds": 6.07
+      "start_s": 36.07,
+      "seconds": 5.0
     },
     {
       "id": "s11",
-      "start_s": 41.97,
-      "seconds": 2.5
+      "start_s": 41.07,
+      "seconds": 2.47
     },
     {
       "id": "s12",
-      "start_s": 44.47,
-      "seconds": 4.77
+      "start_s": 43.53,
+      "seconds": 4.27
     }
   ],
   "sources": [],
   "claims": [],
   "metadata": {},
   "synthetic_media": true,
-  "cover_s": 17.1,
+  "cover_s": 16.37,
   "qa": {
-    "passed": false,
-    "problems": [
-      "fotogramas rotos (imagen repetida en bandas): 1, p. ej. [644]"
-    ],
+    "passed": true,
+    "problems": [],
     "warnings": [],
     "motion": {
-      "any_moving_pct": 82.5,
-      "local_moving_pct": 82.5,
-      "dead_pct": 17.5,
+      "any_moving_pct": 80.9,
+      "local_moving_pct": 80.9,
+      "dead_pct": 19.1,
       "longest_dead_s": 0.03,
       "moving_area_pct": 18.4,
-      "composition_change_s": 2.46,
+      "composition_change_s": 2.39,
       "hard_cuts": 1
     },
-    "duration_s": 49.23,
-    "lufs": -14.1,
-    "size_mb": 33.0
+    "duration_s": 47.8,
+    "lufs": -13.9,
+    "size_mb": 32.6
   },
   "audio_sync": {
     "cuts": 11,
-    "on_beat_pct": 81.8,
-    "median_offset_ms": 63
+    "on_beat_pct": 63.6,
+    "median_offset_ms": 68
   }
 }
