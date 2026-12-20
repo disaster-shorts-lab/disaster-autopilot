@@ -678,6 +678,14 @@ function camera(k: Kit, name: string): Built {
     const gc = (gnd?.userData.ground as number) ?? 0x7cc95a;
     k.s.fog = new THREE.Fog(HORIZON[toonBase(name)] ?? 0xe2f3ff, 45, 230);
     horizon(k, gc, name);
+    // Cielo pintado también en los exteriores hechos a mano (Luis, 20-12-2026, mejora 6 de 10): antes solo los del kit lo llevaban y
+    // aquí se veía el degradado plano de detrás del lienzo. Franja luminosa en el horizonte y nubes altas, con el color de su horizonte.
+    if (has("clay_depth") && !k.s.children.some((o) => o.userData.dome)) {
+      const hz = new THREE.Color(HORIZON[toonBase(name)] ?? 0xe2f3ff), night = hz.r + hz.g + hz.b < 0.9;
+      const top = night ? `#${hz.clone().multiplyScalar(0.55).getHexString()}` : "#5aa8e8";
+      const m = new THREE.Mesh(new THREE.SphereGeometry(280, 32, 16), new THREE.MeshBasicMaterial({ map: paintedSky(top, `#${hz.getHexString()}`, name.length), side: THREE.BackSide, fog: false, toneMapped: false }));
+      m.userData.decor = true; m.userData.dome = true; m.userData.handSky = true; k.s.add(m);
+    }
     const free: THREE.Box3[] = [];
     k.s.traverse((o) => { if ((o.userData.plane && o.userData.ground === undefined) || (o.userData.kind && !o.userData.air)) free.push(new THREE.Box3().setFromObject(o)); });
     items.forEach((x) => free.push(x.b));
