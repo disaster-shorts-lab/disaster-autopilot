@@ -1,0 +1,40 @@
+# Buscador semanal de virales (Luis, 20-12-2026, mejora 2 de 10): busca Shorts de animación y humor que están reventando,
+# y Gemini deja su ficha plano a plano en ideas/virales/ (más el resumen semana-AAAA-MM-DD.md). Sin Claude.
+name: Virales de la semana
+on:
+  schedule:
+    - cron: "13 7 * * 1"
+  workflow_dispatch:
+    inputs:
+      n:
+        description: "Cuántos analizar"
+        default: "6"
+permissions:
+  contents: write
+concurrency:
+  group: viral-analyze
+  cancel-in-progress: false
+jobs:
+  find:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Buscar y analizar
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY_PRUEBAS }}
+          YT_OAUTH_CLIENT_ID: ${{ secrets.YT_OAUTH_CLIENT_ID }}
+          YT_OAUTH_CLIENT_SECRET: ${{ secrets.YT_OAUTH_CLIENT_SECRET }}
+          YT_OAUTH_REFRESH_TOKEN: ${{ secrets.YT_OAUTH_REFRESH_TOKEN }}
+        run: python -m cutaway.engine.viral_find --n "${{ inputs.n || '6' }}"
+      - name: Guardar
+        if: always()
+        run: |
+          git config user.name "viral-bot"; git config user.email "viral-bot@users.noreply.github.com"
+          git add ideas/virales/ 2>/dev/null || exit 0
+          git diff --cached --quiet && exit 0
+          git commit -qm "virales de la semana"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
