@@ -85,8 +85,9 @@ def test_every_workflow_that_saves_to_main_cannot_get_stuck_or_fail_silently():
     assert "git rebase --abort" in (DEV / "git_save.sh").read_text(encoding="utf-8")
     exp = (DEV / "export_motor.py").read_text(encoding="utf-8")
     assert '"scripts/dev/git_save.sh"' in exp and '"scripts/dev/json_merge.py"' in exp   # sin ellos, los flujos de ORYNAX no podrían guardar
-    inst = (DEV / "install_motor.py").read_text(encoding="utf-8")
-    assert "bash motor/scripts/dev/git_save.sh" in inst and "pull -q --rebase origin main ||" not in inst   # motor-sync de ORYNAX
+    if (DEV / "install_motor.py").exists():   # el instalador no viaja a ORYNAX (sin esto, motor-sync se tumbaba a sí misma, 20-12-2026)
+        inst = (DEV / "install_motor.py").read_text(encoding="utf-8")
+        assert "bash motor/scripts/dev/git_save.sh" in inst and "pull -q --rebase origin main ||" not in inst   # motor-sync de ORYNAX
     wf = ROOT / ".github" / "workflows"
     if not (wf / "pruebas-auto.yml").exists():   # en otro canal los flujos viven fuera de motor/
         return
