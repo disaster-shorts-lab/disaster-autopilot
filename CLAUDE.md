@@ -10,7 +10,7 @@ Luis: «antes de subir cada vídeo busca vídeos virales de nuestro tipo y copia
 intentar recrear vídeos virales para que aprendas a hacerlos; si hay que crear escenarios o personajes secundarios, créalos».
 - Cada salida tiene su vídeo viral de referencia ya analizado plano a plano en `ideas/virales/2026-12-20-<canal>-<hora>-*.md` (lo hace
   `viral-analyze.yml`: Gemini ve el vídeo y saca tiempos, planos, cámara, gancho, escaladas, ritmo y lo que hace falta construir). Léela ENTERA.
-  Si tu ficha no está, analiza tú un vídeo: `gh workflow run viral-analyze.yml -f urls=<enlace> -f slots=<canal>-<hora>` (o elige otro de
+  Si tu ficha no está, analiza tú un vídeo: `gh api -X POST repos/disaster-shorts-lab/disaster-autopilot/actions/workflows/viral-analyze.yml/dispatches -f ref=main -f "inputs[urls]=<enlace>" -f "inputs[slots]=<canal>-<hora>"` (o elige otro de
   la misma lista de la ficha del día) y espera con `send_later`, nunca con sleep.
 - **Qué se copia:** duración total (±10 %), número de planos y el tiempo de cada uno (±0,3 s), tipo de plano y movimiento de cámara de
   cada uno (`cam`, `stage` con sus planos wide/two/detail, `insert`, `pov`), el gancho de los 3 primeros segundos, la escalada (cuántas veces
