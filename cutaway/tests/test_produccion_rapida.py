@@ -30,3 +30,31 @@ def test_publish_fetches_only_the_video_not_the_whole_renders_branch():
     block = pub[i:pub.index("- name:", i + 10)]
     assert 'contents/cutaway_out/$ID/$1?ref=renders' in block
     assert block.index("raw final.mp4") < block.index("git fetch origin renders")   # la rama entera solo si falla la API
+
+
+def test_parallel_renders_do_not_lose_each_others_commit(tmp_path, monkeypatch):
+    """Dos renders a la vez: si la rama renders se movió entre medias (422), se rehace el commit sobre la nueva punta
+    sin volver a subir los archivos."""
+    import importlib.util
+    import urllib.error
+    spec = importlib.util.spec_from_file_location("pr", Path(__file__).resolve().parents[2] / "scripts" / "dev" / "push_renders.py")
+    pr = importlib.util.module_from_spec(spec); spec.loader.exec_module(pr)
+    ep = tmp_path / "ep1"; ep.mkdir(); (ep / "final.mp4").write_bytes(b"x")
+    calls, tip = [], {"n": 0}
+    def fake(method, path, body=None):
+        calls.append((method, path))
+        if path == "/git/ref/heads/renders": return {"object": {"sha": f"tip{tip['n']}"}}
+        if path.startswith("/git/commits/"): return {"tree": {"sha": "t"}}
+        if path.startswith("/git/trees/"): return {"tree": []}
+        if path == "/git/blobs": return {"sha": "b"}
+        if path == "/git/trees": return {"sha": "nt"}
+        if path == "/git/commits": return {"sha": "c" * 7}
+        if method == "PATCH" and tip["n"] == 0:
+            tip["n"] = 1; raise urllib.error.HTTPError("u", 422, "not fast forward", {}, None)
+        return {}
+    monkeypatch.setattr(pr, "call", fake); monkeypatch.setattr("time.sleep", lambda s: None)
+    pr.main(tmp_path)
+    assert sum(1 for c in calls if c == ("POST", "/git/blobs")) == 1      # el vídeo se sube una vez
+    assert sum(1 for c in calls if c[0] == "PATCH") == 2                  # y el commit se repite sobre la nueva punta
+    rn = (WF / "cutaway-render.yml").read_text(encoding="utf-8")
+    assert "group: cutaway-render-${{ inputs.episode" in rn             # un render por episodio, no todos en fila
