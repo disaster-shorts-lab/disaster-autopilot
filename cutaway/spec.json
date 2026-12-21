@@ -771,7 +771,9 @@
     "toon_towerroof",
     "toon_buttonplaza",
     "toon_ringwall",
-    "toon_buttonfield"
+    "toon_buttonfield",
+    "toon_clubloo",
+    "toon_pantsad"
   ],
   "info_tones": [
     "white",
