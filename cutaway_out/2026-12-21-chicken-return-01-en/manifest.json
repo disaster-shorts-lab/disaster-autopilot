@@ -1,0 +1,74 @@
+{
+  "episode_id": "2026-12-21-chicken-return-01-en",
+  "title": "What If You Returned an Eaten Chicken?",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 1.0,
+  "duration_s": 26.27,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 4.73
+    },
+    {
+      "id": "s2",
+      "start_s": 4.73,
+      "seconds": 3.5
+    },
+    {
+      "id": "s3",
+      "start_s": 8.23,
+      "seconds": 4.03
+    },
+    {
+      "id": "s4",
+      "start_s": 12.27,
+      "seconds": 3.17
+    },
+    {
+      "id": "s5",
+      "start_s": 15.43,
+      "seconds": 3.5
+    },
+    {
+      "id": "s6",
+      "start_s": 18.93,
+      "seconds": 3.67
+    },
+    {
+      "id": "s7",
+      "start_s": 22.6,
+      "seconds": 3.67
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 5.23,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 90.2,
+      "local_moving_pct": 89.8,
+      "dead_pct": 9.8,
+      "longest_dead_s": 0.4,
+      "moving_area_pct": 23.6,
+      "composition_change_s": 1.75,
+      "hard_cuts": 0
+    },
+    "duration_s": 26.27,
+    "lufs": -14.5,
+    "size_mb": 22.5
+  },
+  "audio_sync": {
+    "cuts": 6,
+    "on_beat_pct": 100.0,
+    "median_offset_ms": 28
+  }
+}
