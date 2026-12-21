@@ -1,0 +1,94 @@
+{
+  "episode_id": "2026-12-21-club-shart-01-en",
+  "title": "POV: You Sharted At The Club",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.993,
+  "duration_s": 44.67,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 2.57
+    },
+    {
+      "id": "s2",
+      "start_s": 2.57,
+      "seconds": 2.63
+    },
+    {
+      "id": "s3",
+      "start_s": 5.2,
+      "seconds": 4.4
+    },
+    {
+      "id": "s4",
+      "start_s": 9.6,
+      "seconds": 4.37
+    },
+    {
+      "id": "s5",
+      "start_s": 13.97,
+      "seconds": 3.77
+    },
+    {
+      "id": "s6",
+      "start_s": 17.73,
+      "seconds": 4.23
+    },
+    {
+      "id": "s7",
+      "start_s": 21.97,
+      "seconds": 3.9
+    },
+    {
+      "id": "s8",
+      "start_s": 25.87,
+      "seconds": 4.13
+    },
+    {
+      "id": "s9",
+      "start_s": 30.0,
+      "seconds": 4.13
+    },
+    {
+      "id": "s10",
+      "start_s": 34.13,
+      "seconds": 4.73
+    },
+    {
+      "id": "s11",
+      "start_s": 38.87,
+      "seconds": 5.8
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 4.07,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 69.3,
+      "local_moving_pct": 68.7,
+      "dead_pct": 30.7,
+      "longest_dead_s": 0.27,
+      "moving_area_pct": 18.6,
+      "composition_change_s": 1.94,
+      "hard_cuts": 1
+    },
+    "duration_s": 44.67,
+    "lufs": -14.3,
+    "size_mb": 48.8
+  },
+  "audio_sync": {
+    "cuts": 10,
+    "on_beat_pct": 60.0,
+    "median_offset_ms": 58
+  }
+}

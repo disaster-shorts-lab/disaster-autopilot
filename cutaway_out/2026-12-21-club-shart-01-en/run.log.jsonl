@@ -1,0 +1,11 @@
+{"ts": "2026-12-21T18:00:40", "event": "episode_valid", "episode": "2026-12-21-club-shart-01-en", "scenes": 11, "words": 144}
+{"ts": "2026-12-21T18:00:41", "event": "voice_models_available", "models": ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]}
+{"ts": "2026-12-21T18:00:54", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-21T18:00:54", "event": "voice_pauses", "before_s": 47.08, "after_s": 43.77, "removed_s": 3.31, "longest_gap_s": 0.46}
+{"ts": "2026-12-21T18:00:54", "event": "voice_paced", "raw_s": 47.08, "tight_s": 43.77, "tempo": 1.0, "wps": 3.29}
+{"ts": "2026-12-21T18:01:05", "event": "subtitles_forced", "match": 0.993, "words": 144}
+{"ts": "2026-12-21T18:01:05", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-21T18:01:05", "event": "timeline", "method": "forced", "duration_s": 44.67, "cuts": [2.57, 5.2, 9.6, 13.97, 17.73, 21.97, 25.87, 30.0, 34.13, 38.87]}
+{"ts": "2026-12-21T18:01:06", "event": "sfx_done", "cam_sfx": false, "punch_sfx": false}
+{"ts": "2026-12-21T18:40:09", "event": "render_done", "seconds": 2342.9}
+{"ts": "2026-12-21T18:42:52", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 69.3, "local_moving_pct": 68.7, "dead_pct": 30.7, "longest_dead_s": 0.27, "moving_area_pct": 18.6, "composition_change_s": 1.94, "hard_cuts": 1}, "duration_s": 44.67, "lufs": -14.3, "size_mb": 48.8}
