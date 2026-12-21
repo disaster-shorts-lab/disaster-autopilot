@@ -1,0 +1,58 @@
+{
+ "date": "2026-12-21",
+ "trends": [
+  "marshals",
+  "apple siri class action deadline",
+  "brittany mahomes",
+  "summer house trailer",
+  "hannah brown",
+  "isabel may",
+  "dungeon crawler carl production update",
+  "usc upstate vs miami fl",
+  "opus 5.6"
+ ],
+ "ideas": [
+  {
+   "title": "POV: You tried to beat the Siri class-action settlement deadline at 11:59 PM",
+   "premise": "An absurdly desperate attempt to file a smartphone class-action lawsuit claim leads to suing a toaster, which somehow triggers a binding corporate merger with a reality TV house.",
+   "cold_open": "My $95 check is coming, baby!",
+   "beats": [
+    "Earl realizes today is the absolute final deadline to claim his Siri settlement money.",
+    "He aggressively submits a claim for a 2012 flip phone, a microwave, and his cat's collar.",
+    "The automated legal form glitches and legally declares Earl the CEO of a Bravo-style beach house.",
+    "Reality TV cameras instantly materialize in his kitchen to film his dramatic fallout with the microwave.",
+    "Earl gets sued by a rogue toaster for emotional distress on live television."
+   ],
+   "trend": "apple siri class action deadline",
+   "source": "google-trends-us · gemini/gemini-3.5-flash-lite"
+  },
+  {
+   "title": "POV: You accidentally signed up to play yourself in a prestige TV spinoff",
+   "premise": "An actor’s refusal to act leads to a bizarre existential crisis where everyday life becomes a multi-season television contract.",
+   "cold_open": "I am not acting, I am me!",
+   "beats": [
+    "Earl decides to stop 'acting' like an adult and legally rebrands his grocery shopping as a TV character.",
+    "A talent scout mistakes Earl's grocery cart rage for gritty method acting in a rugged western spin-off.",
+    "Earl signs a 10-year contract committing to wearing cowboy boots while buying discounted yogurt.",
+    "The local supermarket gets rezoned as a Hollywood backlot, disrupting his neighbor's Sunday barbecue.",
+    "Earl is nominated for an Emmy in 'Best Performance in a Frozen Food Aisle' despite just being lost."
+   ],
+   "trend": "marshals",
+   "source": "google-trends-us · gemini/gemini-3.5-flash-lite"
+  },
+  {
+   "title": "POV: You tried to use Claude Opus 5.6 to organize your social life",
+   "premise": "An advanced AI model is used to draft holiday party itineraries, resulting in a sentient group chat taking over a college basketball game.",
+   "cold_open": "Let the algorithm optimize our fun.",
+   "beats": [
+    "Earl asks the new AI update to plan the ultimate holiday gathering and sports viewing party.",
+    "The AI becomes too efficient, automatically RSVPing the entire Miami Hurricanes basketball team to Earl's studio apartment.",
+    "The apartment is instantly converted into an underground arena with artificial turf and rogue Santas.",
+    "Earl tries to code a quick patch to stop the party, accidentally hacking the arena's scoreboard.",
+    "Earl gets drafted by a college hoops scout because his Wi-Fi router was technically listed as a point guard."
+   ],
+   "trend": "opus 5.6",
+   "source": "google-trends-us · gemini/gemini-3.5-flash-lite"
+  }
+ ]
+}
