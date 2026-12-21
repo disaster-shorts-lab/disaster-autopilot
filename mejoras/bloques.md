@@ -66,7 +66,7 @@ Marcas: `[ ]` pendiente · `[x] AAAA-MM-DD qué se hizo` · `[~] a medias: qué 
 - [ ] **Cámara quieta**, 3.ª parte: cuando la 2.ª esté comprobada, que `testlane.autofix` quite solo el `cam` sobrante en las pruebas (mismo orden que propone `advice`) y medir el % visto de TikTok con y sin.
 - [ ] (de `viral_gap`) **Primeros planos en producción**: 0 % frente a 19–48 %. Hoy `camera: closeup`/`cam: face` es solo de pruebas (Luis, 15-12). Preparar antes/después con un plano de reacción a la cara en el remate y [?] preguntar a Luis si pasa a YouTube.
 - [x] 2026-12-21 protagonista con la cámara de su plano (personWorld) y parejas con margen para el track y los brazos (pairWorld). (revisión 21-12) **Personaje cortado por el borde** en planos laterales (`extra`): Earl a medias en «UNDER A LASAGNA» (lotería) y Gary en «YOUR WALLET SAYS YES» (botón rojo). Encuadrar a los DOS personajes en todos los planos que parte `shots.py`, también cuando andan.
-- [ ] Planos de reacción y contraplanos automáticos cuando habla un secundario o cae un remate.
+- [~] 2026-12-21 plano y contraplano con `says` (talkFocus); falta plano de reacción en el remate. Planos de reacción y contraplanos automáticos cuando habla un secundario o cae un remate.
 - [ ] Zoom con golpe en la palabra del remate, sincronizado con el efecto de sonido.
 - [ ] Buscar segundos muertos: medir en 5 renders cuánto pasa sin cambio de plano ni acción y poner un control en `validate.py` (norma de Luis: la pantalla nunca quieta).
 - [ ] Variedad: que un vídeo no repita el mismo movimiento de cámara ni la misma transición dos veces seguidas.
@@ -158,3 +158,4 @@ Cuando no quede ninguna tarea `[ ]` (las `[?]` no cuentan), la ejecución de esa
 - 2026-12-21 (sesión manual, B6 fluidez): llegada de un recorrido mezclada desde la zancada (settle) y codos relajados en reposo (relaxArms).
 - 2026-12-21 (sesión manual, B4 cámara): personaje encuadrado con la cámara de su propio plano (laterales); reverencia que vuelve a subir.
 - 2026-12-21 (sesión manual, B4 cámara): parejas con margen para el track y brazos en alto; tope de giro sin forzar el sentido.
+- 2026-12-21 (sesión manual, B4 cámara): plano y contraplano automáticos en las conversaciones con `says`.
