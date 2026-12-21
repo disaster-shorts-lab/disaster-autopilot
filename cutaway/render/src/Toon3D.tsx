@@ -2887,7 +2887,7 @@ function rigBase(p0: { pose: string; bt: number; fx?: number }, t0: number): [nu
 type Leg = { hip: THREE.Object3D; knee: THREE.Object3D };
 export const SIT_DROP = 0.3;   // cuánto baja la cadera al sentarse (medidas de los personajes antes de escalarlos a 1,8 m)
 function bigPose(pose0: string, bt: number, t: number, body: THREE.Object3D, torso: THREE.Object3D, L: Leg, R: Leg, X = 0) {
-  body.rotation.x = 0; body.rotation.z = 0; torso.rotation.y = 0;
+  body.rotation.x = 0; body.rotation.z = 0; torso.rotation.y = 0; torso.rotation.z = 0;
   const pose = POSE_ALIAS[pose0] ?? pose0, e = spring(Math.max(0, bt) + 0.06), ez = Math.min(1, Math.max(0, bt / 0.35));
   switch (pose) {   // cuerpo y piernas de los movimientos nuevos (19-12-2026)
     case "lie": {   // tumbado boca arriba (desmayarse, dormir, «muerto»): cae hacia atrás y respira
@@ -2895,21 +2895,22 @@ function bigPose(pose0: string, bt: number, t: number, body: THREE.Object3D, tor
     case "hang": body.position.y = 0.22 * e + 0.02 * Math.sin(t * 1.9); body.rotation.z = 0.07 * Math.sin(t * 1.9);
       L.hip.rotation.x = 0.18 * Math.sin(t * 1.9 + 0.5); R.hip.rotation.x = 0.18 * Math.sin(t * 1.9 + 1.5); L.knee.rotation.x = R.knee.rotation.x = 0.25; return;
     case "hide": body.position.y = -0.4 * e; L.hip.rotation.x = R.hip.rotation.x = -1.25 * e; L.knee.rotation.x = R.knee.rotation.x = 2.0 * e;
-      torso.rotation.x = 0.35 * e; body.position.x = 0.006 * Math.sin(t * 50); return;
+      torso.rotation.x = 0.35 * e; torso.rotation.z = 0.012 * Math.sin(t * 50); return;
     case "sneak": { const c = Math.sin(t * 3.2); body.position.y = -0.07 + 0.02 * Math.abs(c); torso.rotation.x = 0.22;
       L.hip.rotation.x = -0.35 - 0.45 * Math.max(0, c); R.hip.rotation.x = -0.35 - 0.45 * Math.max(0, -c); L.knee.rotation.x = 0.55 + 0.6 * Math.max(0, c); R.knee.rotation.x = 0.55 + 0.6 * Math.max(0, -c); return; }
     case "spin": body.rotation.y += Math.max(0, bt) * 9; body.position.y = 0.03 * Math.abs(Math.sin(t * 9)); return;
     case "bow": torso.rotation.x = 0.75 * e; return;
     case "kiss": torso.rotation.x = 0.28 * e; body.position.y = 0.04 * e; return;
-    case "pull": body.rotation.y += -0.75 * e; body.rotation.x = -0.28 * e; body.position.x = 0.012 * Math.sin(t * 30); L.hip.rotation.x = -0.55 * e; L.knee.rotation.x = 0.3 * e; R.hip.rotation.x = 0.35 * e; return;
-    case "shiver": body.rotation.y += -0.35 * e; body.position.x = 0.009 * Math.sin(t * 55); torso.rotation.x = 0.1; L.knee.rotation.x = R.knee.rotation.x = 0.12; return;
-    case "scream": torso.rotation.x = -0.16 * e; body.position.y = bt < 0.25 ? 0.08 * Math.sin((bt / 0.25) * Math.PI) : 0; body.position.x = 0.005 * Math.sin(t * 40); return;
+    case "pull": body.rotation.y += -0.75 * e; body.rotation.x = -0.28 * e; torso.rotation.z = 0.02 * Math.sin(t * 30); L.hip.rotation.x = -0.55 * e; L.knee.rotation.x = 0.3 * e; R.hip.rotation.x = 0.35 * e; return;
+    // 21-12-2026 (Luis: «se mueven sin estar haciendo nada»): los temblores van en el tronco (torso), no en el cuerpo entero: los pies no resbalan
+    case "shiver": body.rotation.y += -0.35 * e; torso.rotation.z = 0.016 * Math.sin(t * 55); torso.rotation.x = 0.1; L.knee.rotation.x = R.knee.rotation.x = 0.12; return;
+    case "scream": torso.rotation.x = -0.16 * e; body.position.y = bt < 0.25 ? 0.08 * Math.sin((bt / 0.25) * Math.PI) : 0; torso.rotation.z = 0.009 * Math.sin(t * 40); return;
     case "stretch": torso.rotation.x = -0.14 * e; body.position.y = 0.03 * e; return;
     case "flex": body.position.y = 0.02 * Math.abs(Math.sin(t * 4)); torso.rotation.y = 0.12 * Math.sin(t * 2); return;
     case "punch": { const c = (Math.max(0, bt) * 3.2) % 1, jab = c < 0.25 ? c / 0.25 : 1 - (c - 0.25) / 0.75; body.rotation.y += -0.8 * e; torso.rotation.y = -0.35 * jab; L.hip.rotation.x = -0.25; R.hip.rotation.x = 0.2; return; }
     // brazos hacia delante: de frente no se leen (apuntan a la cámara) → el cuerpo se gira 3/4 y el gesto se ve de perfil
     case "hug": case "give": case "grab": case "write": case "eat": body.rotation.y += -0.75 * e; return;
-    case "panic": { const f = t * 13; body.position.y = 0.035 * Math.abs(Math.sin(f)); body.position.x = 0.012 * Math.sin(t * 37); body.rotation.z = 0.05 * Math.sin(t * 6.5);
+    case "panic": { const f = t * 13; body.position.y = 0.035 * Math.abs(Math.sin(f)); torso.rotation.z = 0.02 * Math.sin(t * 37); body.rotation.z = 0.05 * Math.sin(t * 6.5);
       L.hip.rotation.x = -0.45 * Math.max(0, Math.sin(f)); R.hip.rotation.x = -0.45 * Math.max(0, -Math.sin(f)); L.knee.rotation.x = 0.8 * Math.max(0, Math.sin(f)); R.knee.rotation.x = 0.8 * Math.max(0, -Math.sin(f)); return; }   // patalea en el sitio
     case "cheer": { const s2 = Math.abs(Math.sin(t * 6.2)); body.position.y = 0.045 * s2; L.knee.rotation.x = R.knee.rotation.x = 0.18 * (1 - s2); L.hip.rotation.x = R.hip.rotation.x = -0.09 * (1 - s2); torso.rotation.x = -0.05 * s2; return; }
     case "shrug": { const u = (Math.max(0, bt) % 1.7) / 1.7, e2 = u < 0.18 ? u / 0.18 : u < 0.62 ? 1 : u < 0.8 ? 1 - (u - 0.62) / 0.18 : 0; body.position.y = 0.025 * e2; torso.rotation.x = -0.04 * e2; return; }
@@ -2918,7 +2919,7 @@ function bigPose(pose0: string, bt: number, t: number, body: THREE.Object3D, tor
       body.position.y = 0.018 * k; L.knee.rotation.x = R.knee.rotation.x = 0.08 * (1 - k); return; }
     case "facepalm": body.rotation.y += -0.3 * e; torso.rotation.x = 0.14 * e; torso.rotation.y = 0.06 * Math.sin(t * 2.4) * e; return;   // se dobla un poco y niega
     case "think": body.rotation.y += -0.35 * e; torso.rotation.x = -0.04 * e; body.position.y = 0.006 * Math.sin(t * 1.6); return;
-    case "plead": body.rotation.y += -0.3 * e; torso.rotation.x = 0.12 * e; body.position.y = -0.03 * e + 0.01 * Math.sin(bt * 13); L.knee.rotation.x = R.knee.rotation.x = 0.2 * e; return;   // encorvado, rodillas flojas
+    case "plead": body.rotation.y += -0.3 * e; torso.rotation.x = 0.12 * e + 0.025 * Math.sin(bt * 13); body.position.y = -0.03 * e; L.knee.rotation.x = R.knee.rotation.x = 0.2 * e; return;   // encorvado, rodillas flojas
     case "recoil": { const k = Math.min(1, Math.max(0, bt) / 0.18); torso.rotation.x = -0.2 * k; body.position.y = 0.02 * Math.sin(Math.min(1, bt / 0.25) * Math.PI); L.hip.rotation.x = 0.25 * k; L.knee.rotation.x = 0.15 * k; return; }   // da un respingo hacia atrás
   }
   if (pose === "jump") {
@@ -4524,7 +4525,10 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
     // cámara en mano: tiembla un poco con el pánico, al huir y con los sustos (19-12-2026)
     const boomShake = fxKind === "boom" && bt > BOOM_AT && bt < BOOM_AT + 0.6 ? 0.08 * (1 - (bt - BOOM_AT) / 0.6) : 0;
     if (hero && !insert && !stF && (boomShake > 0 || fxKind === "zap" || ["panic", "run", "scream", "shiver"].includes(String(hero.pose)) || ["scared", "shock"].includes(String(hero.mood)))) {
-      const a = 0.016 + boomShake + (fxKind === "zap" ? 0.012 : 0); c.position.x += a * (Math.sin(t * 13.1) + 0.5 * Math.sin(t * 27.3)); c.position.y += a * 0.7 * Math.sin(t * 17.7 + 1); c.rotateZ(0.004 * Math.sin(t * 11)); c.updateMatrixWorld();
+      // 21-12-2026 (Luis: «falso movimiento»): con susto, grito o frío la cámara solo tiembla al empezar (0,7 s que se apagan); temblar todo el
+      // beat con el personaje quieto parecía que se movía el suelo. Pánico, huir, rayo y explosión siguen temblando mientras duran.
+      const keep = boomShake > 0 || fxKind === "zap" || ["panic", "run"].includes(String(hero.pose)), burst = keep ? 1 : Math.max(0, 1 - hero.bt / 0.7);
+      const a = (0.016 + (fxKind === "zap" ? 0.012 : 0)) * burst + boomShake; c.position.x += a * (Math.sin(t * 13.1) + 0.5 * Math.sin(t * 27.3)); c.position.y += a * 0.7 * Math.sin(t * 17.7 + 1); c.rotateZ(0.004 * burst * Math.sin(t * 11)); c.updateMatrixWorld();
     }
     // zoom de reacción (19-12-2026): con una reacción extrema la cámara se acerca de golpe a su cara y se queda ahí
     if (hero && w1 && !insert && !stF && !hero.pov && REACT_ZOOM.has(String(hero.take))) {

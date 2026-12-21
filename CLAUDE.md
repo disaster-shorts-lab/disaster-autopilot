@@ -442,6 +442,9 @@ existentes que más afectan al humor: prohibido esperar Actions con `sleep` (usa
   movimiento»): `poseCamera` ya no deriva (antes ±1,1 m de lado, ±0,15 m de alto y 1,2 m hacia delante en 5 s en TODOS los planos, también
   sin `cam`: el suelo se deslizaba por paralaje y, cerca del borde, el ajuste al encuadre movía al personaje). Medido en el vídeo del gimnasio:
   el suelo de delante pasaba de ~0,75 px/fotograma a 0. La cámara se mueve solo con `cam`, al andar (le sigue) o en los golpes.
+  Temblores sin resbalar (misma petición): tiritar, gritar, tirar, esconderse, pánico y suplicar tiemblan con el TRONCO (`torso.rotation`), no
+  con el cuerpo entero (los zapatos se deslizaban hasta 9 px); y la cámara en mano con susto, grito o frío solo tiembla al empezar el beat
+  (0,7 s que se apagan), no todo el rato (pánico, huir, rayo y explosión sí mientras duran). Medido con 25 poses sin cámara: zapatos ≤ 0,6 px.
 - **Avance inicial vivo**: el `teaser` ya no es una foto fija 0,7 s; el plano sigue moviéndose a media velocidad (`teaserLocal` en `Episode.tsx`), sin salirse de su escena.
 
 ## 10 mejoras del 20-12-2026 (Luis, 19:05: «haz las 10 mejoras»)

@@ -145,3 +145,16 @@ def test_base_camera_is_still_without_cam():
     i = src.index("function poseCamera(")
     body = src[i:src.index("\n}\n", i)]
     assert "Math.sin(t" not in body and "t / 5" not in body
+
+
+def test_trembles_move_the_torso_not_the_feet():
+    """21-12-2026: los temblores (tiritar, gritar, tirar, esconderse, pánico, suplicar) movían el cuerpo entero y los pies resbalaban; y la
+    cámara en mano temblaba todo el beat con el personaje quieto."""
+    i = TOON.index("function bigPose(")
+    body = TOON[i:TOON.index("\n}\n", i)]
+    assert "torso.rotation.z = 0;" in body
+    for pose in ("shiver", "scream", "pull", "hide", "panic"):
+        k = body.index(f'case "{pose}"')
+        assert "body.position.x" not in body[k:body.index("return", k)], pose
+    assert "0.01 * Math.sin(bt * 13)" not in body
+    assert "burst = keep ? 1 : Math.max(0, 1 - hero.bt / 0.7)" in TOON
