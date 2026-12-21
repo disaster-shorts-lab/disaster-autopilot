@@ -1,0 +1,11 @@
+{"ts": "2026-12-21T18:29:59", "event": "episode_valid", "episode": "2026-12-21-diner-hashbrowns-01-en", "scenes": 7, "words": 117}
+{"ts": "2026-12-21T18:29:59", "event": "voice_models_available", "models": ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]}
+{"ts": "2026-12-21T18:30:09", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-21T18:30:09", "event": "voice_pauses", "before_s": 30.26, "after_s": 27.99, "removed_s": 2.27, "longest_gap_s": 0.46}
+{"ts": "2026-12-21T18:30:09", "event": "voice_paced", "raw_s": 30.26, "tight_s": 27.99, "tempo": 1.0, "wps": 4.18}
+{"ts": "2026-12-21T18:30:18", "event": "subtitles_forced", "match": 0.991, "words": 117}
+{"ts": "2026-12-21T18:30:18", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-21T18:30:18", "event": "timeline", "method": "forced", "duration_s": 28.8, "cuts": [2.23, 6.33, 9.6, 14.6, 19.77, 24.2]}
+{"ts": "2026-12-21T18:30:19", "event": "sfx_done", "cam_sfx": false, "punch_sfx": false}
+{"ts": "2026-12-21T18:45:44", "event": "render_done", "seconds": 925.7}
+{"ts": "2026-12-21T18:47:07", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 84.4, "local_moving_pct": 84.4, "dead_pct": 15.6, "longest_dead_s": 0.1, "moving_area_pct": 11.8, "composition_change_s": 2.62, "hard_cuts": 0}, "duration_s": 28.8, "lufs": -14.2, "size_mb": 15.6}

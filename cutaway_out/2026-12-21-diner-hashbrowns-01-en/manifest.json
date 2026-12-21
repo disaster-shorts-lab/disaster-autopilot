@@ -1,0 +1,74 @@
+{
+  "episode_id": "2026-12-21-diner-hashbrowns-01-en",
+  "title": "POV: You Send Back Your Hash Browns at 3 AM",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.991,
+  "duration_s": 28.8,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 2.23
+    },
+    {
+      "id": "s2",
+      "start_s": 2.23,
+      "seconds": 4.1
+    },
+    {
+      "id": "s3",
+      "start_s": 6.33,
+      "seconds": 3.27
+    },
+    {
+      "id": "s4",
+      "start_s": 9.6,
+      "seconds": 5.0
+    },
+    {
+      "id": "s5",
+      "start_s": 14.6,
+      "seconds": 5.17
+    },
+    {
+      "id": "s6",
+      "start_s": 19.77,
+      "seconds": 4.43
+    },
+    {
+      "id": "s7",
+      "start_s": 24.2,
+      "seconds": 4.6
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 5.03,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 84.4,
+      "local_moving_pct": 84.4,
+      "dead_pct": 15.6,
+      "longest_dead_s": 0.1,
+      "moving_area_pct": 11.8,
+      "composition_change_s": 2.62,
+      "hard_cuts": 0
+    },
+    "duration_s": 28.8,
+    "lufs": -14.2,
+    "size_mb": 15.6
+  },
+  "audio_sync": {
+    "cuts": 6,
+    "on_beat_pct": 83.3,
+    "median_offset_ms": 62
+  }
+}
