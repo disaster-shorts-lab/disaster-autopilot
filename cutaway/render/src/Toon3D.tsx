@@ -3171,7 +3171,8 @@ function buildEarl3D(k: Kit) {
   const shirt = new THREE.Mesh(new THREE.CapsuleGeometry(0.26, 0.32, 6, 16), P); shirt.position.y = 0.33; shirt.scale.set(1.05, 1, 0.8); shirt.castShadow = true; shirt.add(new THREE.Mesh(shirt.geometry, OUT(0.035))); torso.add(shirt);
   const kit = teamKit(k, torso, 0.26, 0.33, 1.08, 0.98);   // equipación de parodia (S4)
   const belly = k.mesh(new THREE.SphereGeometry(0.2, 20, 14), 0xffffff, 0, 0.2, 0.1, 0.03, torso); belly.scale.set(1.05, 1, 0.7); belly.userData.jig = "belly";   // barriga con camiseta blanca (con inercia, Cartoon.ts)
-  k.box(0.26, 0.42, 0.06, 0xffffff, 0, 0.42, 0.2, 0.03, torso);
+  if (has("cast_v2")) { const tee = new THREE.Mesh(new THREE.CapsuleGeometry(0.26, 0.32, 6, 16), T(0xffffff)); tee.position.set(0, 0.35, 0.025); tee.scale.set(0.4, 0.98, 0.83); torso.add(tee); }   // camiseta que asoma por la chaqueta, redondeada
+  else k.box(0.26, 0.42, 0.06, 0xffffff, 0, 0.42, 0.2, 0.03, torso);
   k.box(0.56, 0.07, 0.44, 0x5a3a1a, 0, 0.04, 0.02, 0.02, torso); k.box(0.1, 0.08, 0.05, 0xd8b23a, 0, 0.04, 0.24, 0.01, torso);
   const arm = (x: number) => {
     if (has("clay_depth")) return clayArm(k, torso, x, 0.6, .30, 0xc8282e, SK, SK);
@@ -3588,18 +3589,27 @@ function buildFamily3D(k: Kit, who: string) {
   shirt.add(new THREE.Mesh(shirt.geometry, OUT(0.035))); torso.add(shirt);
   if (sp.skirt) { const sk = k.cyl(0.2 * sp.belly, 0.3, 0.42, sp.bottom, 0, -0.12, 0, torso, 24); sk.scale.z = 0.8; }   // falda acampanada hasta la rodilla
   else k.box(0.42 * sp.belly, 0.06, 0.31 * sp.belly, 0x3a2a1a, 0, 0.03, 0, 0.02, torso);   // cinturón
-  if (sp.top2 && !sp.hoodie && !sp.suspenders) [-1, 1].forEach((sd) => k.box(0.1, 0.5, 0.03, sp.top2!, 0.11 * sd * sp.belly, 0.34, 0.13 * sp.belly, 0.01, torso));   // rebeca abierta
+  const V2 = has("cast_v2");   // propuesta 21-12-2026 (Luis: «mejorar cómo se ven los personajes, las caras, los cuerpos… de todos»)
+  // ropa encima de la camisa como una capa redondeada que se abre por delante (antes dos tablas planas pegadas al pecho)
+  const overShell = (color: number, y: number, len: number, front: number) => {
+    const sh = new THREE.Mesh(new THREE.CapsuleGeometry(0.2, len, 6, 16), T(color)); sh.position.y = y; sh.scale.set(sp.belly * 1.07, 1, 0.76 * sp.belly); sh.castShadow = true;
+    sh.add(new THREE.Mesh(sh.geometry, OUT(0.035))); torso.add(sh);
+    const st = new THREE.Mesh(new THREE.CapsuleGeometry(0.2, len, 6, 16), T(front)); st.position.set(0, y, 0.02); st.scale.set(sp.belly * 0.42, 1.005, 0.78 * sp.belly); torso.add(st);
+  };
+  if (V2 && sp.top2 && !sp.hoodie && !sp.suspenders) overShell(sp.top2, 0.34, 0.34, sp.top);
+  else if (sp.top2 && !sp.hoodie && !sp.suspenders) [-1, 1].forEach((sd) => k.box(0.1, 0.5, 0.03, sp.top2!, 0.11 * sd * sp.belly, 0.34, 0.13 * sp.belly, 0.01, torso));   // rebeca abierta
   else if (sp.top2 && sp.suspenders) k.box(0.16, 0.12, 0.02, sp.top2, 0, 0.5, 0.15 * sp.belly, 0.01, torso);   // bolsillo de la camisa
   if (sp.hoodie) { const hood = k.mesh(new THREE.TorusGeometry(0.14, 0.05, 10, 20), sp.top2 ?? sp.top, 0, 0.66, -0.06, 0.02, torso); hood.rotation.x = Math.PI / 2.4;
     k.box(0.22, 0.12, 0.02, sp.top2 ?? sp.top, 0, 0.18, 0.145 * sp.belly, 0.01, torso); }   // capucha y bolsillo canguro
   if (sp.suspenders) [-1, 1].forEach((s) => k.box(0.035, 0.56, 0.02, sp.suspenders!, 0.09 * s, 0.32, 0.15 * sp.belly, 0.005, torso));
   // uniformes y ropa de trabajo (reparto nuevo, 19-12-2026)
-  if (sp.coat) {   // chaqueta de traje o bata: dos paños abiertos por delante, hasta la cadera (bata hasta medio muslo)
+  if (sp.coat && V2) { const long = sp.coat === 0xf6f6f4; overShell(sp.coat, long ? 0.22 : 0.32, long ? 0.62 : 0.38, sp.top); }
+  else if (sp.coat) {   // chaqueta de traje o bata: dos paños abiertos por delante, hasta la cadera (bata hasta medio muslo)
     const long = sp.coat === 0xf6f6f4;
     [-1, 1].forEach((sd) => { const pn = k.box(0.2 * sp.belly, long ? 0.82 : 0.6, 0.05, sp.coat!, 0.12 * sd * sp.belly, long ? 0.2 : 0.3, 0.135 * sp.belly, 0.02, torso); pn.rotation.y = -0.18 * sd; });
     k.box(0.44 * sp.belly, long ? 0.82 : 0.6, 0.3 * sp.belly, sp.coat, 0, long ? 0.2 : 0.3, -0.03, 0.06, torso).scale.set(1, 1, 0.9);
   }
-  if (sp.tie) { k.box(0.07, 0.36, 0.02, sp.tie, 0, 0.4, 0.155 * sp.belly, 0.008, torso); k.box(0.09, 0.06, 0.025, sp.tie, 0, 0.6, 0.155 * sp.belly, 0.008, torso); }
+  if (sp.tie) { const tz = (V2 ? 0.17 : 0.155) * sp.belly; k.box(0.07, 0.36, 0.02, sp.tie, 0, 0.4, tz, 0.008, torso); k.box(0.09, 0.06, 0.025, sp.tie, 0, 0.6, tz, 0.008, torso); }
   if (sp.apron) { k.box(0.34 * sp.belly, 0.62, 0.02, sp.apron, 0, 0.18, 0.155 * sp.belly, 0.01, torso); k.box(0.2, 0.1, 0.022, A_shade(sp.apron), 0, 0.12, 0.17 * sp.belly, 0.005, torso); }
   if (sp.tag) { k.box(0.12, 0.05, 0.02, 0xf4f4f2, -0.1, 0.5, 0.17 * sp.belly, 0.005, torso); }
   if (sp.badge) { const b = k.mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.02, 6), 0xf2c84a, -0.1, 0.5, 0.15 * sp.belly, 0.005, torso); b.rotation.x = Math.PI / 2; b.material = T(0xf2c84a, 0.2);
@@ -3620,6 +3630,8 @@ function buildFamily3D(k: Kit, who: string) {
   if (sp.hair === "bald") { [-1, 1].forEach((s) => { const tuft = k.ball(0.11, HC, 0.22 * s, 0.33, -0.06, head); tuft.scale.set(0.6, 0.9, 1.2); }); }   // calvo con pelo a los lados
   else {
     const cap = k.mesh(new THREE.SphereGeometry(0.285, 22, 12, 0, Math.PI * 2, 0, Math.PI * (sp.hair === "spiky" ? 0.36 : 0.37)), HC, 0, 0.33, -0.015, 0.03, head); cap.scale.set(1.02, 1.12, 1.02);   // flequillo por encima de las cejas: los ojos siempre a la vista
+    if (V2 && sp.hair !== "spiky") [-0.14, 0.0, 0.14].forEach((fx, i) => { const lock = k.ball(0.115, HC, fx, 0.505 - 0.12 * Math.abs(fx), 0.175 - 0.25 * Math.abs(fx), head); lock.scale.set(1.25, 0.55, 0.78); lock.rotation.z = -fx * 1.8 + (i === 1 ? 0.12 : 0); });   // flequillo con volumen (3 mechones)
+    if (V2) [-1, 1].forEach((sd) => { const sb = k.ball(0.06, HC, 0.255 * sd, 0.38, 0.04, head); sb.scale.set(0.55, 1.3, 0.8); });   // patillas: el pelo baja hasta la oreja
     if (sp.hair === "bun") { k.ball(0.12, HC, 0, 0.66, -0.12, head); }
     if (sp.hair === "spiky") for (let i = 0; i < 7; i++) { const sx = -0.18 + i * 0.06, sp1 = k.mesh(new THREE.ConeGeometry(0.05, 0.16, 8), HC, sx, 0.6 + 0.02 * Math.sin(i * 2), 0.02, 0.02, head); sp1.rotation.z = -sx * 1.4; sp1.rotation.x = -0.3; }
     if (sp.hair === "ponytail") { const pt = k.mesh(new THREE.CapsuleGeometry(0.07, 0.3, 4, 10), HC, 0, 0.32, -0.3, 0.03, head); pt.rotation.x = 0.5; k.ball(0.045, 0xff6ab4, 0, 0.5, -0.27, head); }
@@ -3633,7 +3645,8 @@ function buildFamily3D(k: Kit, who: string) {
     const vis = k.mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.02, 20, 1, false, -Math.PI / 2, Math.PI), 0x1d1d22, 0, 0.53, 0.2, 0.01, head); vis.rotation.x = 0.2;
     const bd = k.mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.015, 6), 0xf2c84a, 0, 0.62, 0.29, 0.004, head); bd.rotation.x = Math.PI / 2; bd.material = T(0xf2c84a, 0.2);
   }
-  const eyes = { x: 94, y: 106, rx: 19, ry: 21, iris: sp.lashes ? "#5a7a4a" : "#475465", brow: "#" + sp.hairC.toString(16).padStart(6, "0"), thickness: 9 };
+  const eyes = V2 ? { x: 92, y: 110, rx: 24, ry: 27, iris: sp.lashes ? "#5a7a4a" : "#475465", brow: "#" + sp.hairC.toString(16).padStart(6, "0"), thickness: 11 }
+    : { x: 94, y: 106, rx: 19, ry: 21, iris: sp.lashes ? "#5a7a4a" : "#475465", brow: "#" + sp.hairC.toString(16).padStart(6, "0"), thickness: 9 };
   const face = new THREE.Mesh(has("clay_depth") ? faceSurface(eyes, 0.3, Math.PI * 0.24, Math.PI * 0.52, Math.PI * 0.22, Math.PI * 0.55)
     : new THREE.SphereGeometry(0.29, 24, 16, Math.PI * 0.24, Math.PI * 0.52, Math.PI * 0.22, Math.PI * 0.55), new THREE.MeshBasicMaterial({ map: ft, transparent: true }));
   if (has("clay_depth")) shapeLips(face.geometry);

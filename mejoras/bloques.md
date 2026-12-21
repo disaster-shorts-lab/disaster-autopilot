@@ -159,3 +159,4 @@ Cuando no quede ninguna tarea `[ ]` (las `[?]` no cuentan), la ejecución de esa
 - 2026-12-21 (sesión manual, B4 cámara): personaje encuadrado con la cámara de su propio plano (laterales); reverencia que vuelve a subir.
 - 2026-12-21 (sesión manual, B4 cámara): parejas con margen para el track y brazos en alto; tope de giro sin forzar el sentido.
 - 2026-12-21 (sesión manual, B4 cámara): plano y contraplano automáticos en las conversaciones con `says`.
+- 2026-12-21 (sesión manual, B2 personajes): propuesta de aspecto `cast_v2` (ojos, flequillo, ropa redondeada, camiseta de Earl), inactiva hasta que Luis la apruebe.
