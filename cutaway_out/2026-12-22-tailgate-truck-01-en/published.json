@@ -1,0 +1,26 @@
+{
+  "episode_id": "2026-12-22-tailgate-truck-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b29b893a198fe3b77ba5a1d",
+      "cover_s": 14.37
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b29b8948ce2727aa105d0c5",
+      "cover_s": 14.37
+    },
+    "youtube": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b29b895b3fbd43a6399bfbc",
+      "cover_s": 14.37
+    }
+  },
+  "due_at": "2026-12-22T00:20:56.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1797896337/mayday/episodes/2026-12-22-tailgate-truck-01-en/59d3fa6110e5bb4cf670.mp4"
+}
