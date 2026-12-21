@@ -82,6 +82,12 @@
     "episode": "2026-12-21-honest-elevator-01-en",
     "why": "QA NO superado: sin manifest"
    }
+  ],
+  "2026-12-21T16:00:00+01:00": [
+   {
+    "episode": "2026-12-21-chicken-return-01-en",
+    "why": "revisión visual: In frame 7, the script says the character 'hid on a roof', but the visual shows him in an alleyway or parking lot at ground level (indicated by the trash can and street lamp). · In frame 10, the headline says 'NOW I'M A CHICKEN' and the caption says 'I BECAME', but the character still appears in his human form; the chicken transformation only appears in subsequent frames. · (revisado por gemini/gemini-3-flash-preview)"
+   }
   ]
  },
  "pubfails": {
