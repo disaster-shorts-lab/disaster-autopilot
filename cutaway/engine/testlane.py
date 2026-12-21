@@ -919,6 +919,11 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(pick_idea(), ensure_ascii=False, indent=1))
     elif a.cmd == "write":
         slot = datetime.fromisoformat(a.slot)
+        if writer() == "claude" and slot.isoformat() in produced_slots():
+            # el reloj de GitHub y la tarea que lanza las pruebas pueden pedir el mismo hueco dos veces: no se gasta otro guion de la cola
+            print("este hueco ya tiene su episodio de prueba: no se saca otro guion de la cola")
+            put(episode="", failed="false", giveup="false", msg="", busy="false")
+            return 0
         try:
             p = write(slot)
         except SystemExit as e:   # ronda fallida: se apunta y el siguiente cron lo reintenta (hasta MAX_ROUNDS)

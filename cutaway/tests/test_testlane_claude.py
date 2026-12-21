@@ -97,3 +97,14 @@ def test_same_slug_twice_gets_a_new_id(lane):
     _queue(lane, "2026-12-14-b.json", _script("same"))
     assert T.write(_now(13)).name == "2026-12-15-same-01-en.json"
     assert T.write(_now(15)).name == "2026-12-15-same-2-01-en.json"
+
+
+def test_same_slot_asked_twice_does_not_spend_another_script(lane, monkeypatch, capsys):
+    monkeypatch.delenv("GITHUB_OUTPUT", raising=False)
+    _queue(lane, "2026-12-14-a.json", _script("one"))
+    _queue(lane, "2026-12-14-b.json", _script("two"))
+    T.write(_now(13))
+    assert T.main(["write", _now(13).isoformat()]) == 0      # la tarea y el reloj de GitHub piden el mismo hueco
+    out = capsys.readouterr().out
+    assert len(T.queue()) == 1 and "giveup=false" in out and "episode=\n" in out
+    assert not (lane / "_testlane.json").exists()            # no cuenta como ronda fallida ni avisa
