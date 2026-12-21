@@ -1,0 +1,11 @@
+{"ts": "2026-12-21T16:12:55", "event": "episode_valid", "episode": "2026-12-21-superbowl-host-01-en", "scenes": 7, "words": 92}
+{"ts": "2026-12-21T16:12:55", "event": "voice_models_available", "models": ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]}
+{"ts": "2026-12-21T16:13:05", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-21T16:13:05", "event": "voice_pauses", "before_s": 25.29, "after_s": 23.46, "removed_s": 1.83, "longest_gap_s": 0.42}
+{"ts": "2026-12-21T16:13:05", "event": "voice_paced", "raw_s": 25.29, "tight_s": 23.46, "tempo": 1.0, "wps": 3.92}
+{"ts": "2026-12-21T16:13:12", "event": "subtitles_forced", "match": 0.978, "words": 92}
+{"ts": "2026-12-21T16:13:12", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-21T16:13:12", "event": "timeline", "method": "forced", "duration_s": 24.33, "cuts": [2.87, 5.67, 9.2, 12.27, 15.07, 19.73]}
+{"ts": "2026-12-21T16:13:13", "event": "sfx_done", "cam_sfx": false, "punch_sfx": false}
+{"ts": "2026-12-21T16:35:24", "event": "render_done", "seconds": 1331.3}
+{"ts": "2026-12-21T16:36:47", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 89.3, "local_moving_pct": 89.3, "dead_pct": 10.7, "longest_dead_s": 0.17, "moving_area_pct": 13.4, "composition_change_s": 2.21, "hard_cuts": 0}, "duration_s": 24.33, "lufs": -14.1, "size_mb": 18.3}
