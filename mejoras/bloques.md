@@ -153,3 +153,4 @@ Cuando no quede ninguna tarea `[ ]` (las `[?]` no cuentan), la ejecución de esa
 - 2026-12-21 (sesión manual, B7 sonido): conversaciones con voces distintas: `says` dentro de la escena (frase en estilo directo con la voz y la boca del personaje), rechazo desde el 22-12 del diálogo contado de alguien en plano y de dos que hablen con la misma voz.
 - 2026-12-21 (sesión manual, B4 cámara): cámara de base quieta (quitada la deriva de poseCamera que deslizaba el suelo bajo personajes parados); voz del burlón a Sadachbia en los dos canales.
 - 2026-12-21 (sesión manual, B6 fluidez): temblores en el tronco y no en el cuerpo entero (pies quietos), cámara en mano solo 0,7 s al empezar el susto; medido con 25 poses sin cámara.
+- 2026-12-21 (sesión manual, B5 acciones): pies que pisan al andar/correr (gaitLegs + flatFoot + legsToTravel); medido con tools/foot_skate.mjs: de ~1,4 m/s de patinazo a 0.
