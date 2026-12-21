@@ -1,0 +1,252 @@
+{
+  "url": "https://www.youtube.com/shorts/pqzU7WzghcI",
+  "slot": "semana-1",
+  "model": "gemini/gemini-3-flash-preview",
+  "title": "Animated Baby and Snake Wall Scare",
+  "duration_s": 18.0,
+  "why_viral": "Combines physical slapstick with a relatable jump-scare. Features high-contrast, bright 3D characters. The subversion of the 'cool' character being easily scared creates a satisfying comedic payoff.",
+  "hook": {
+    "first_seconds": "A blue-haired baby panics on a wall while a snake approaches.",
+    "on_screen_text": "None",
+    "technique": "Immediate life-threatening scenario for a toddler character."
+  },
+  "structure": [
+    {
+      "part": "hook",
+      "t0": 0.0,
+      "t1": 2.5,
+      "what": "Baby trapped on wall with snake behind him."
+    },
+    {
+      "part": "setup",
+      "t0": 2.5,
+      "t1": 10.7,
+      "what": "Baby recruits his older, cool-looking brother for help."
+    },
+    {
+      "part": "escalation 1",
+      "t0": 10.7,
+      "t1": 15.0,
+      "what": "Brother investigates the wall while acting tough."
+    },
+    {
+      "part": "payoff",
+      "t0": 15.0,
+      "t1": 18.0,
+      "what": "Snake jump-scares the brother, who falls over in terror."
+    }
+  ],
+  "shots": [
+    {
+      "t0": 0.0,
+      "t1": 1.8,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Blue-haired baby in diaper",
+      "where": "Brick wall in yard",
+      "action": "Crying and looking back",
+      "text": "None",
+      "narration": "Baby screams about a snake.",
+      "words": 2,
+      "sound": "Panicked crying, snake hiss",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 1.8,
+      "t1": 2.5,
+      "shot": "pov",
+      "camera": "push in",
+      "who": "Snake",
+      "where": "Top of wall",
+      "action": "Snake slithers toward camera",
+      "text": "None",
+      "narration": "None",
+      "words": 0,
+      "sound": "Slithering SFX",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 2.5,
+      "t1": 4.4,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Cool teen with blue hair and shades",
+      "where": "Behind a building corner",
+      "action": "Peeking out looking stylish",
+      "text": "None",
+      "narration": "None",
+      "words": 0,
+      "sound": "Ambient outdoor noise",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 4.4,
+      "t1": 5.3,
+      "shot": "close",
+      "camera": "static",
+      "who": "Baby",
+      "where": "Yard",
+      "action": "Calling out to brother",
+      "text": "None",
+      "narration": "Baby asks brother to stop.",
+      "words": 2,
+      "sound": "Child voice",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 5.3,
+      "t1": 6.5,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Teen",
+      "where": "Building corner",
+      "action": "Asking what happened",
+      "text": "None",
+      "narration": "Brother asks what's wrong.",
+      "words": 3,
+      "sound": "Male voice",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 6.5,
+      "t1": 9.1,
+      "shot": "close",
+      "camera": "static",
+      "who": "Baby",
+      "where": "Brick wall background",
+      "action": "Pointing frantically at wall",
+      "text": "None",
+      "narration": "Baby warns about the snake on the wall.",
+      "words": 8,
+      "sound": "High pitched voice",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 9.1,
+      "t1": 10.7,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Teen",
+      "where": "Building corner",
+      "action": "Agreeing to look",
+      "text": "None",
+      "narration": "Brother says let's go.",
+      "words": 1,
+      "sound": "Determined tone",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 10.7,
+      "t1": 13.8,
+      "shot": "two-shot",
+      "camera": "static",
+      "who": "Baby and Teen",
+      "where": "Near the wall",
+      "action": "Brother looking around confused",
+      "text": "None",
+      "narration": "Brother asks where it is.",
+      "words": 3,
+      "sound": "Confusion",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 13.8,
+      "t1": 15.0,
+      "shot": "close",
+      "camera": "static",
+      "who": "Baby",
+      "where": "Wall side",
+      "action": "Pointing up",
+      "text": "None",
+      "narration": "Baby points to the spot.",
+      "words": 2,
+      "sound": "Pointing sound",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 15.0,
+      "t1": 15.6,
+      "shot": "insert",
+      "camera": "static",
+      "who": "Top of wall",
+      "where": "Brick wall",
+      "action": "Empty wall space",
+      "text": "None",
+      "narration": "None",
+      "words": 0,
+      "sound": "Suspenseful silence",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 15.6,
+      "t1": 18.0,
+      "shot": "close",
+      "camera": "zoom punch",
+      "who": "Teen and Snake",
+      "where": "Wall edge",
+      "action": "Snake head pops up; teen falls over",
+      "text": "None",
+      "narration": "Teen screams in fear.",
+      "words": 1,
+      "sound": "Loud jump scare, laughter track",
+      "transition_out": "none"
+    }
+  ],
+  "pacing": {
+    "words_per_second": 1.2,
+    "cuts": 10,
+    "avg_shot_s": 1.6,
+    "longest_shot_s": 3.1,
+    "camera_never_still": false,
+    "captions": "No captions used, relies on visuals and audio dialogue.",
+    "voice": "Animated child and teen voices, high energy and pitch.",
+    "music": "None, uses environmental SFX and laugh tracks."
+  },
+  "characters": [
+    {
+      "role": "victim",
+      "look": "Blue-haired baby in a diaper, large expressive eyes.",
+      "acting": "Hysterical, frantic pointing."
+    },
+    {
+      "role": "mocker",
+      "look": "Blue-haired teen, tropical shirt, strawberry pants, sunglasses.",
+      "acting": "Overconfident, then exaggerated terror."
+    }
+  ],
+  "locations": [
+    "Vibrant 3D suburban backyard with brick walls and colorful houses."
+  ],
+  "props_and_gags": [
+    "Realistic snake prop",
+    "Exaggerated ragdoll fall",
+    "Jump-scare reveal"
+  ],
+  "recreate_needs": {
+    "sets": [
+      "Brick wall boundary",
+      "Stylized neighborhood background"
+    ],
+    "secondary_characters": [
+      "CGI Snake with basic movement"
+    ],
+    "props": [
+      "Sunglasses",
+      "Gold necklace"
+    ],
+    "effects": [
+      "Laughter track",
+      "Zoom punch effect"
+    ]
+  },
+  "recipe": [
+    "Open with a character in immediate distress.",
+    "Show the source of fear within 2 seconds.",
+    "Introduce a helper who acts overconfident.",
+    "Maintain high-contrast 3D aesthetic.",
+    "Use quick cuts for dialogue exchanges.",
+    "Build suspense by showing an empty area before the reveal.",
+    "End with a loud jump scare.",
+    "Deflate the tension with a character fail and laugh track."
+  ]
+}

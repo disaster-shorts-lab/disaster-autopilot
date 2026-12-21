@@ -1,0 +1,308 @@
+{
+  "url": "https://www.youtube.com/shorts/9NvraQwGIdI",
+  "slot": "semana-3",
+  "model": "gemini/gemini-3-flash-preview",
+  "title": "A LITTLE KINDNESS CAN CHANGE A LIFE! ❤️",
+  "duration_s": 28.0,
+  "why_viral": "The transformation from rags to riches provides high emotional satisfaction. It uses silent storytelling to cross language barriers. The full-circle reunion at the end rewards the viewer's empathy.",
+  "hook": {
+    "first_seconds": "A boy drops a coin for a homeless man in the rain.",
+    "on_screen_text": "A LITTLE KINDNESS CAN CHANGE A LIFE! ❤️",
+    "technique": "Immediate emotional stakes through a selfless character interaction."
+  },
+  "structure": [
+    {
+      "part": "hook",
+      "t0": 0.0,
+      "t1": 3.2,
+      "what": "Initial act of kindness and boy walking away."
+    },
+    {
+      "part": "setup",
+      "t0": 3.2,
+      "t1": 6.5,
+      "what": "Boy purchases stock for a new venture."
+    },
+    {
+      "part": "escalation 1",
+      "t0": 6.5,
+      "t1": 14.8,
+      "what": "Boy provides man with tools and capital to sell umbrellas."
+    },
+    {
+      "part": "payoff",
+      "t0": 14.8,
+      "t1": 21.2,
+      "what": "Man succeeds during a storm and accumulates wealth."
+    },
+    {
+      "part": "loop",
+      "t0": 21.2,
+      "t1": 28.0,
+      "what": "Time jump shows the man's shop and a heartwarming reunion."
+    }
+  ],
+  "shots": [
+    {
+      "t0": 0.0,
+      "t1": 2.3,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Boy in blue hoodie and homeless man",
+      "where": "City street",
+      "action": "Boy drops coin; man looks up.",
+      "text": "Top header only",
+      "narration": "No dialogue",
+      "words": 0,
+      "sound": "Soft piano",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 2.3,
+      "t1": 3.2,
+      "shot": "close",
+      "camera": "static",
+      "who": "Homeless man",
+      "where": "City street",
+      "action": "Man looks surprised and grateful.",
+      "text": "Top header only",
+      "narration": "No dialogue",
+      "words": 0,
+      "sound": "Piano continues",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 3.2,
+      "t1": 4.5,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Boy",
+      "where": "Rainy street",
+      "action": "Boy walks away as man watches.",
+      "text": "Top header only",
+      "narration": "No dialogue",
+      "words": 0,
+      "sound": "Rain sounds",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 4.5,
+      "t1": 6.5,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Boy and shopkeeper",
+      "where": "Grocery store",
+      "action": "Boy buys a box of umbrellas.",
+      "text": "Top header only",
+      "narration": "No dialogue",
+      "words": 0,
+      "sound": "Register ding",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 6.5,
+      "t1": 8.5,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Boy and homeless man",
+      "where": "City street",
+      "action": "Boy returns with a box of umbrellas.",
+      "text": "Top header only",
+      "narration": "No dialogue",
+      "words": 0,
+      "sound": "Piano swells",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 8.5,
+      "t1": 11.2,
+      "shot": "medium",
+      "camera": "push in",
+      "who": "Boy and homeless man",
+      "where": "City street",
+      "action": "Boy sets up umbrella display and a $5 sign.",
+      "text": "UMBRELLAS $5",
+      "narration": "No dialogue",
+      "words": 0,
+      "sound": "Piano continues",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 11.2,
+      "t1": 13.5,
+      "shot": "close",
+      "camera": "static",
+      "who": "Boy's hand and man's hand",
+      "where": "City street",
+      "action": "Boy hands over a $100 bill.",
+      "text": "Top header only",
+      "narration": "No dialogue",
+      "words": 0,
+      "sound": "Paper rustle",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 13.5,
+      "t1": 15.0,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Boy",
+      "where": "City street",
+      "action": "Boy walks away with one umbrella.",
+      "text": "Top header only",
+      "narration": "No dialogue",
+      "words": 0,
+      "sound": "Rain intensifies",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 15.0,
+      "t1": 17.5,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Man and businessman",
+      "where": "Rainy street",
+      "action": "Man sells umbrella to a wet pedestrian.",
+      "text": "Top header only",
+      "narration": "No dialogue",
+      "words": 0,
+      "sound": "Piano beat",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 17.5,
+      "t1": 18.8,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Man and woman",
+      "where": "Rainy street",
+      "action": "Man hands umbrella to another customer.",
+      "text": "Top header only",
+      "narration": "No dialogue",
+      "words": 0,
+      "sound": "Swoosh",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 18.8,
+      "t1": 19.8,
+      "shot": "extreme close",
+      "camera": "static",
+      "who": "Man's hands",
+      "where": "City street",
+      "action": "Man holds a large stack of cash.",
+      "text": "Top header only",
+      "narration": "No dialogue",
+      "words": 0,
+      "sound": "Money hit",
+      "transition_out": "fade"
+    },
+    {
+      "t0": 19.8,
+      "t1": 22.6,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Man (well-dressed)",
+      "where": "Shop front",
+      "action": "Man stands proudly in front of his new store.",
+      "text": "RAINY DAY SHOP",
+      "narration": "No dialogue",
+      "words": 0,
+      "sound": "Triumphant chord",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 22.6,
+      "t1": 24.8,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Customers and Man",
+      "where": "Shop front",
+      "action": "Man assists customers; '1 Year Later' text appears.",
+      "text": "1 YEAR LATER",
+      "narration": "No dialogue",
+      "words": 0,
+      "sound": "Piano continues",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 24.8,
+      "t1": 28.0,
+      "shot": "two-shot",
+      "camera": "static",
+      "who": "Grown boy and man",
+      "where": "Shop entrance",
+      "action": "They recognize each other and embrace.",
+      "text": "Top header only",
+      "narration": "No dialogue",
+      "words": 0,
+      "sound": "Emotional climax",
+      "transition_out": "none"
+    }
+  ],
+  "pacing": {
+    "words_per_second": 0.0,
+    "cuts": 13,
+    "avg_shot_s": 2.0,
+    "longest_shot_s": 3.2,
+    "camera_never_still": false,
+    "captions": "Static top banner throughout; minimal environmental text.",
+    "voice": "None; purely musical narrative.",
+    "music": "Emotional piano score that builds from melancholic to triumphant."
+  },
+  "characters": [
+    {
+      "role": "hero",
+      "look": "Young boy in blue hoodie; later a tall young man in a black coat.",
+      "acting": "Subtle, determined, and compassionate."
+    },
+    {
+      "role": "victim",
+      "look": "Elderly, scruffy homeless man; later a polished shop owner in a yellow coat.",
+      "acting": "Expressions shift from despair to amazement to pride."
+    }
+  ],
+  "locations": [
+    "Gloomy city sidewalk",
+    "Brightly lit grocery interior",
+    "Boutique umbrella storefront"
+  ],
+  "props_and_gags": [
+    "Cardboard 'Anything Helps' sign",
+    "Box of multi-colored umbrellas",
+    "$100 bill",
+    "Store sign change"
+  ],
+  "recreate_needs": {
+    "sets": [
+      "Urban street corner",
+      "Convenience store counter",
+      "Custom storefront"
+    ],
+    "secondary_characters": [
+      "Shopkeeper",
+      "Rainy day pedestrians"
+    ],
+    "props": [
+      "Umbrellas",
+      "Signage",
+      "Cash stack"
+    ],
+    "effects": [
+      "Digital rain",
+      "Lighting shifts from blue to warm gold"
+    ]
+  },
+  "recipe": [
+    "Start with a small charitable act.",
+    "Show the protagonist providing means, not just money.",
+    "Use rain as a symbolic and literal obstacle.",
+    "Feature a 'setup' montage of the recipient working.",
+    "Include a visual 'money' hit to show success.",
+    "Use a 'Time Later' jump to prove longevity.",
+    "Contrast early dark lighting with later warm lighting.",
+    "Finish with a silent, emotional character reunion.",
+    "Keep the camera mostly static for cinematic weight.",
+    "Rely on a building musical score for emotional cues."
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "url": "https://www.youtube.com/shorts/LNOOekvS7lc",
+  "slot": "semana-4",
+  "model": "gemini/gemini-3-flash-preview",
+  "title": "Recreating Santa Animations",
+  "duration_s": 16.0,
+  "why_viral": "Combines low-budget DIY humor with nostalgic or recognizable source clips. The fast-paced 'comparison' format exploits curiosity. It ends on an unexpected creepy note for high engagement.",
+  "hook": {
+    "first_seconds": "Man in Santa hat dives into a bag.",
+    "on_screen_text": "POV: recreating Santa Animations Chimneying",
+    "technique": "Action-oriented DIY recreation."
+  },
+  "structure": [
+    {
+      "part": "hook",
+      "t0": 0.0,
+      "t1": 2.8,
+      "what": "Low-budget chimney dive recreation."
+    },
+    {
+      "part": "setup",
+      "t0": 2.8,
+      "t1": 4.9,
+      "what": "Source animation of Santa on a roof."
+    },
+    {
+      "part": "escalation 1",
+      "t0": 4.9,
+      "t1": 11.6,
+      "what": "Physical slapstick fall vs real-world fail video."
+    },
+    {
+      "part": "payoff",
+      "t0": 11.6,
+      "t1": 16.0,
+      "what": "Unsettling 'creeping' comparison."
+    }
+  ],
+  "shots": [
+    {
+      "t0": 0.0,
+      "t1": 2.8,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Man in beard and Santa hat",
+      "where": "Interior hallway",
+      "action": "Dives headfirst into a striped laundry bag.",
+      "text": "Yellow and white text, centered, 'Chimneying'",
+      "narration": "Laughing and shouting celebratory holiday phrases.",
+      "words": 4,
+      "sound": "Joyful laughter",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 2.8,
+      "t1": 4.9,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Animated Santa Claus",
+      "where": "Snowy rooftop",
+      "action": "Santa enters a chimney headfirst.",
+      "text": "None",
+      "narration": "Classic holiday music cues.",
+      "words": 0,
+      "sound": "Jingle bells",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 4.9,
+      "t1": 7.3,
+      "shot": "wide",
+      "camera": "static",
+      "who": "Man in Santa accessories",
+      "where": "Hallway",
+      "action": "Legs appear from ceiling and fall to floor.",
+      "text": "Yellow text 'Falling'",
+      "narration": "A loud, exaggerated falling scream.",
+      "words": 1,
+      "sound": "Cartoonish scream",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 7.3,
+      "t1": 11.6,
+      "shot": "wide",
+      "camera": "static",
+      "who": "Man in Santa suit",
+      "where": "Outdoor driveway",
+      "action": "Santa falls through a car windshield.",
+      "text": "None",
+      "narration": "Crowd reacts to a physical accident.",
+      "words": 2,
+      "sound": "Glass breaking",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 11.6,
+      "t1": 13.6,
+      "shot": "close",
+      "camera": "push in",
+      "who": "Man in Santa beard",
+      "where": "Doorway",
+      "action": "Peeks around door with wide eyes.",
+      "text": "Yellow text 'Creeping'",
+      "narration": "Child-like gibberish sounds.",
+      "words": 2,
+      "sound": "Eerie giggle",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 13.6,
+      "t1": 16.0,
+      "shot": "extreme close",
+      "camera": "static",
+      "who": "Creepy animated Santa",
+      "where": "Dark snowy area",
+      "action": "Stares intensely into the lens.",
+      "text": "None",
+      "narration": "Low-pitched, distorted baby talk.",
+      "words": 2,
+      "sound": "Deep distorted voice",
+      "transition_out": "none"
+    }
+  ],
+  "pacing": {
+    "words_per_second": 0.7,
+    "cuts": 5,
+    "avg_shot_s": 2.7,
+    "longest_shot_s": 4.3,
+    "camera_never_still": false,
+    "captions": "Thematic headers identify each action segment.",
+    "voice": "Varies from energetic to comedic to creepy.",
+    "music": "Switching between festive and eerie soundscapes."
+  },
+  "characters": [
+    {
+      "role": "hero",
+      "look": "Adult male with fake white beard and Santa hat.",
+      "acting": "Energetic, slapstick, and expressive."
+    },
+    {
+      "role": "victim",
+      "look": "Person in full Santa suit falling from height.",
+      "acting": "Limp, clumsy physical failure."
+    }
+  ],
+  "locations": [
+    "Home hallway",
+    "Animated rooftop",
+    "Garage driveway",
+    "CGI snowy field"
+  ],
+  "props_and_gags": [
+    "Striped laundry bag",
+    "Santa hat",
+    "Falling through windshield",
+    "Creepy stare"
+  ],
+  "recreate_needs": {
+    "sets": [
+      "Standard domestic hallway",
+      "Outdoor garage space"
+    ],
+    "secondary_characters": [
+      "Animated Santa model"
+    ],
+    "props": [
+      "Large laundry hamper",
+      "Santa costume"
+    ],
+    "effects": [
+      "Green screen for falling legs",
+      "CGI Santa animations"
+    ]
+  },
+  "recipe": [
+    "Start with high-energy physical action.",
+    "Use 'POV: recreating' as a primary hook.",
+    "Alternate between DIY shots and source clips.",
+    "Maintain a fast-cut rhythm (under 3s per shot).",
+    "Match the user's framing to the source video.",
+    "Use vibrant, centered text labels for sections.",
+    "Exaggerate vocal sounds and sound effects.",
+    "Transition from comedic to absurd/creepy.",
+    "Keep props simple and relatable.",
+    "Ensure a 1:1 movement match for better 'flow'."
+  ]
+}

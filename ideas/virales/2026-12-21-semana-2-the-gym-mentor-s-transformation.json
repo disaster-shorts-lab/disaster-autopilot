@@ -1,0 +1,307 @@
+{
+  "url": "https://www.youtube.com/shorts/rfK53XdxcvA",
+  "slot": "semana-2",
+  "model": "gemini/gemini-3-flash-preview",
+  "title": "The Gym Mentor's Transformation",
+  "duration_s": 35.0,
+  "why_viral": "Satisfying 'glow-up' trope combined with a wholesome mentorship narrative. Fast-paced visual progress keeps viewers hooked. High emotional payoff via the final confrontation.",
+  "hook": {
+    "first_seconds": "Muscular man exits gym; bullies mock a kid.",
+    "on_screen_text": "GYM",
+    "technique": "Immediate conflict and power disparity."
+  },
+  "structure": [
+    {
+      "part": "hook",
+      "t0": 0.0,
+      "t1": 5.5,
+      "what": "Muscle man confronts bullies harassing a small kid."
+    },
+    {
+      "part": "setup",
+      "t0": 5.6,
+      "t1": 8.5,
+      "what": "Mentor gives kid a gym pass."
+    },
+    {
+      "part": "escalation 1",
+      "t0": 8.6,
+      "t1": 14.0,
+      "what": "Early wake-up and initial training struggles."
+    },
+    {
+      "part": "escalation 2",
+      "t0": 14.1,
+      "t1": 20.0,
+      "what": "Diet and intense lifting montage over 12 months."
+    },
+    {
+      "part": "payoff",
+      "t0": 20.1,
+      "t1": 31.0,
+      "what": "Jacked duo walks past shocked bullies."
+    },
+    {
+      "part": "loop",
+      "t0": 31.1,
+      "t1": 35.0,
+      "what": "Emotional fist bump and slow zoom."
+    }
+  ],
+  "shots": [
+    {
+      "t0": 0.0,
+      "t1": 0.5,
+      "shot": "wide",
+      "camera": "static",
+      "who": "Hyper-muscular white stick figure.",
+      "where": "Outside a gym at sunset.",
+      "action": "Bodybuilder walks out with a gym bag.",
+      "text": "GYM (neon sign)",
+      "narration": "None",
+      "words": 0,
+      "sound": "Synth beat starts",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 0.6,
+      "t1": 2.0,
+      "shot": "wide",
+      "camera": "static",
+      "who": "Small kid and four laughing bullies.",
+      "where": "City sidewalk.",
+      "action": "Bullies mock the dejected kid.",
+      "text": "None",
+      "narration": "None",
+      "words": 0,
+      "sound": "Laughter sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 2.1,
+      "t1": 5.5,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Bodybuilder, kid, and bullies.",
+      "where": "City sidewalk.",
+      "action": "Bodybuilder looms over bullies; they freeze in fear.",
+      "text": "None",
+      "narration": "None",
+      "words": 0,
+      "sound": "Intimidating drone",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 5.6,
+      "t1": 8.5,
+      "shot": "insert",
+      "camera": "static",
+      "who": "Bodybuilder's hand.",
+      "where": "Close up background.",
+      "action": "Hands a yellow gym pass to the kid.",
+      "text": "GYM PASS MEMBER",
+      "narration": "None",
+      "words": 0,
+      "sound": "Sparkle chime",
+      "transition_out": "fade"
+    },
+    {
+      "t0": 8.6,
+      "t1": 10.0,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Kid in bed.",
+      "where": "Bedroom.",
+      "action": "Kid hits alarm at 5:00 AM with determination.",
+      "text": "STRONG (poster), 5:00",
+      "narration": "None",
+      "words": 0,
+      "sound": "Alarm beep",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 10.1,
+      "t1": 12.0,
+      "shot": "wide",
+      "camera": "glide right",
+      "who": "Kid and Bodybuilder.",
+      "where": "Park path.",
+      "action": "They jog together; kid is struggling.",
+      "text": "None",
+      "narration": "None",
+      "words": 0,
+      "sound": "Running footsteps",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 12.1,
+      "t1": 14.0,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Kid and Bodybuilder.",
+      "where": "Gym interior.",
+      "action": "Kid struggles with pull-ups; mentor assists.",
+      "text": "None",
+      "narration": "None",
+      "words": 0,
+      "sound": "Effort grunts",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 14.1,
+      "t1": 15.5,
+      "shot": "pov",
+      "camera": "static",
+      "who": "Hands holding glasses.",
+      "where": "Dining table.",
+      "action": "Mentor and kid cheers with milk; healthy meal shown.",
+      "text": "None",
+      "narration": "None",
+      "words": 0,
+      "sound": "Glass clink",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 15.6,
+      "t1": 20.0,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Kid and Bodybuilder.",
+      "where": "Gym.",
+      "action": "Montage of lifting weights; kid grows visibly larger.",
+      "text": "MONTH 3, 9, 12",
+      "narration": "None",
+      "words": 0,
+      "sound": "Weight clanking",
+      "transition_out": "whip"
+    },
+    {
+      "t0": 20.1,
+      "t1": 23.0,
+      "shot": "two-shot",
+      "camera": "push in",
+      "who": "Two massive bodybuilders.",
+      "where": "Gym doorway.",
+      "action": "The transformed kid and mentor stand side-by-side.",
+      "text": "None",
+      "narration": "None",
+      "words": 0,
+      "sound": "Power surge sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 23.1,
+      "t1": 27.0,
+      "shot": "wide",
+      "camera": "glide left",
+      "who": "Duo and bullies.",
+      "where": "Sidewalk.",
+      "action": "They walk past the bullies who look terrified.",
+      "text": "None",
+      "narration": "None",
+      "words": 0,
+      "sound": "Heavy footsteps",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 27.1,
+      "t1": 31.0,
+      "shot": "close",
+      "camera": "static",
+      "who": "Transformed kid.",
+      "where": "Sidewalk.",
+      "action": "Kid smiles confidently at the camera.",
+      "text": "None",
+      "narration": "None",
+      "words": 0,
+      "sound": "Musical peak",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 31.1,
+      "t1": 35.0,
+      "shot": "two-shot",
+      "camera": "zoom punch",
+      "who": "Mentor and kid.",
+      "where": "Sidewalk.",
+      "action": "They perform a stylized fist bump.",
+      "text": "None",
+      "narration": "None",
+      "words": 0,
+      "sound": "Explosion sfx",
+      "transition_out": "none"
+    }
+  ],
+  "pacing": {
+    "words_per_second": 0.0,
+    "cuts": 12,
+    "avg_shot_s": 2.9,
+    "longest_shot_s": 4.4,
+    "camera_never_still": false,
+    "captions": "Minimal text for time progression and location markers.",
+    "voice": "No narration; purely visual storytelling.",
+    "music": "High-energy synth-wave with motivational build."
+  },
+  "characters": [
+    {
+      "role": "hero",
+      "look": "White stick figure, extreme muscularity, black tank top.",
+      "acting": "Protective, disciplined, stoic."
+    },
+    {
+      "role": "victim",
+      "look": "Small brown-haired boy, green shirt, grows muscular.",
+      "acting": "Determined, evolving from timid to confident."
+    },
+    {
+      "role": "mocker",
+      "look": "Four diverse stick figures in street wear.",
+      "acting": "Arrogant, then cowardly."
+    }
+  ],
+  "locations": [
+    "Neon-lit Gym Exterior",
+    "City Sidewalk at Sunset",
+    "Minimalist Bedroom",
+    "Dark Industrial Gym",
+    "Wooden Dining Table"
+  ],
+  "props_and_gags": [
+    "Gym pass with sparkle effect",
+    "Oversized dumbbells",
+    "Alarm clock gag",
+    "Massive meal plates"
+  ],
+  "recreate_needs": {
+    "sets": [
+      "City street backdrop",
+      "Weight room",
+      "Simple bedroom"
+    ],
+    "secondary_characters": [
+      "Street bullies"
+    ],
+    "props": [
+      "Gym bag",
+      "Membership card",
+      "Barbells"
+    ],
+    "effects": [
+      "Glow/aura around muscles",
+      "Time-lapse month indicators",
+      "Impact dust on footsteps"
+    ]
+  },
+  "recipe": [
+    "Start with a clear power dynamic (bully vs victim).",
+    "Introduce a high-status mentor character immediately.",
+    "Use a 'call to action' prop (the gym pass).",
+    "Show the first step of discipline (early wake-up).",
+    "Deploy a fast-paced training montage with time markers.",
+    "Show physical evolution in distinct stages.",
+    "Use synchronized movements between mentor and student.",
+    "Create a 'full circle' moment by revisiting the bullies.",
+    "End on a high-energy celebratory gesture.",
+    "Maintain a consistent, upbeat musical tempo."
+  ]
+}

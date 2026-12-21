@@ -1,0 +1,229 @@
+{
+  "url": "https://www.youtube.com/shorts/aBhDXiY25cE",
+  "slot": "semana-5",
+  "model": "gemini/gemini-3-flash-preview",
+  "title": "Flying Bird - Umbrella Man Comparison",
+  "duration_s": 28.6,
+  "why_viral": "Split-screen comparison of live-action vs. high-quality animation. The 'oblivious protagonist' slapstick humor creates engaging visual payoffs. Rhythmic editing to music keeps viewers hooked through multiple gags.",
+  "hook": {
+    "first_seconds": "Man walks past woman who falls into a manhole.",
+    "on_screen_text": "Flying Bird",
+    "technique": "Visual irony and split-screen comparison."
+  },
+  "structure": [
+    {
+      "part": "hook",
+      "t0": 0.0,
+      "t1": 2.8,
+      "what": "Woman falls into manhole while man walks by."
+    },
+    {
+      "part": "escalation 1",
+      "t0": 2.8,
+      "t1": 6.8,
+      "what": "Laundry falls on man in narrow alley."
+    },
+    {
+      "part": "escalation 2",
+      "t0": 6.8,
+      "t1": 12.8,
+      "what": "Subway rats and taxi-hailing mishaps."
+    },
+    {
+      "part": "escalation 3",
+      "t0": 12.8,
+      "t1": 24.8,
+      "what": "Sports, splashing water, and spilling cargo."
+    },
+    {
+      "part": "payoff",
+      "t0": 24.8,
+      "t1": 28.6,
+      "what": "Man 'helps' an artist by ruining a painting."
+    }
+  ],
+  "shots": [
+    {
+      "t0": 0.0,
+      "t1": 2.8,
+      "shot": "medium-wide",
+      "camera": "glide right",
+      "who": "Tall man in black, woman in red",
+      "where": "City sidewalk",
+      "action": "Woman falls into manhole; man stays oblivious.",
+      "text": "Watermark top-left",
+      "narration": "None",
+      "words": 0,
+      "sound": "Whimsical music",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 2.8,
+      "t1": 6.8,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Tall man, woman on balcony",
+      "where": "Narrow brick alley",
+      "action": "Laundry falls onto man's umbrella/head.",
+      "text": "Watermark",
+      "narration": "None",
+      "words": 0,
+      "sound": "Music beat",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 6.8,
+      "t1": 9.8,
+      "shot": "medium",
+      "camera": "glide left",
+      "who": "Tall man, rat",
+      "where": "Subway entrance",
+      "action": "Man drinks coffee; rat drags giant pizza slice.",
+      "text": "Watermark",
+      "narration": "None",
+      "words": 0,
+      "sound": "Accordion hit",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 9.8,
+      "t1": 12.8,
+      "shot": "medium-wide",
+      "camera": "static",
+      "who": "Tall man, taxi driver, passenger",
+      "where": "Museum exterior",
+      "action": "Man hails cab; passenger gets hit by door/umbrella.",
+      "text": "Watermark",
+      "narration": "None",
+      "words": 0,
+      "sound": "Music swells",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 12.8,
+      "t1": 16.8,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Tall man, basketball players",
+      "where": "Urban court",
+      "action": "Umbrella tip blocks a basketball shot perfectly.",
+      "text": "Watermark",
+      "narration": "None",
+      "words": 0,
+      "sound": "Music rhythm",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 16.8,
+      "t1": 20.8,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Tall man, woman in red",
+      "where": "Residential street",
+      "action": "Man opens umbrella, dumping water on a pedestrian.",
+      "text": "Watermark",
+      "narration": "None",
+      "words": 0,
+      "sound": "Vocals in track",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 20.8,
+      "t1": 24.8,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Tall man",
+      "where": "Street with delivery van",
+      "action": "Man uses umbrella to open van; oranges spill out.",
+      "text": "Watermark",
+      "narration": "None",
+      "words": 0,
+      "sound": "Music continues",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 24.8,
+      "t1": 28.6,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Tall man, elderly painter",
+      "where": "Riverfront walkway",
+      "action": "Man paints a smiley face on a professional canvas.",
+      "text": "Watermark",
+      "narration": "None",
+      "words": 0,
+      "sound": "Final chord",
+      "transition_out": "fade"
+    }
+  ],
+  "pacing": {
+    "words_per_second": 0.0,
+    "cuts": 7,
+    "avg_shot_s": 3.5,
+    "longest_shot_s": 4.0,
+    "camera_never_still": false,
+    "captions": "Minimal text; focus on visual comparison.",
+    "voice": "N/A",
+    "music": "Upbeat, whimsical French accordion style."
+  },
+  "characters": [
+    {
+      "role": "hero",
+      "look": "Tall, lanky man in black suit with umbrella and coffee.",
+      "acting": "Oblivious, calm, rhythmic walking."
+    },
+    {
+      "role": "victim",
+      "look": "Various pedestrians (woman in red, taxi passenger).",
+      "acting": "Shocked, falling, or inconvenienced."
+    }
+  ],
+  "locations": [
+    "London-style city streets",
+    "Brick alleyway",
+    "Basketball court",
+    "Thames riverbank"
+  ],
+  "props_and_gags": [
+    "Long black umbrella",
+    "Takeout coffee cup",
+    "Manhole fall",
+    "Falling laundry",
+    "Pizza rat",
+    "Orange spill"
+  ],
+  "recreate_needs": {
+    "sets": [
+      "Urban European street",
+      "Basketball court",
+      "Riverfront"
+    ],
+    "secondary_characters": [
+      "Painter",
+      "Pedestrians",
+      "Basketball players"
+    ],
+    "props": [
+      "Umbrella",
+      "Easel/Canvas",
+      "Delivery van with fruit"
+    ],
+    "effects": [
+      "Digital split-screen",
+      "Water splash",
+      "Falling laundry physics"
+    ]
+  },
+  "recipe": [
+    "Use a split-screen layout comparing two styles.",
+    "Protagonist must remain totally oblivious to the chaos.",
+    "Center the action around a recurring prop (like an umbrella).",
+    "Maintain a consistent walking pace/rhythm.",
+    "Gags should be visual and slapstick.",
+    "Sync cuts and actions to an upbeat, whimsical soundtrack.",
+    "End on a gag that shows intentional but misguided 'help'.",
+    "Use high-contrast character designs.",
+    "Keep scenes under 4 seconds to maintain momentum.",
+    "Focus on 'accidental' interactions with the environment."
+  ]
+}
