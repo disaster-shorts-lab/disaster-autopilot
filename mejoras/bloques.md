@@ -9,7 +9,7 @@ y lo apunta aquí. Este archivo es la memoria entre ejecuciones: cada sesión em
 ## Candado
 <!-- Una sola línea. La ejecución que empieza escribe «EN CURSO desde AAAA-MM-DDTHH:MM (Madrid): <tarea>» y la sube ANTES de trabajar;
      al acabar la deja en «LIBRE». Un «EN CURSO» de hace más de 90 min se considera caído y se puede pisar. -->
-EN CURSO desde 2026-12-21T01:00 (Madrid): revisión visual plano a plano de los 3 vídeos de hoy (Luis)
+LIBRE
 
 ## Ramas en espera
 <!-- Cambios de gráficos terminados que no se pudieron subir a main porque había una producción en marcha (`prod_busy.py` = 1).
@@ -33,6 +33,7 @@ Marcas: `[ ]` pendiente · `[x] AAAA-MM-DD qué se hizo` · `[~] a medias: qué 
 ## Ciclo 1 (empieza el 20-12-2026)
 
 ### B1 · Aspecto de dibujos animados (`Toon3D.tsx` → `INK_GLSL`, pase final, materiales, luz)
+- [ ] (revisión 21-12) **De noche las caras quedan casi negras** (botón rojo, escena del cambio de guardia): luz de relleno/contraluz en los personajes con `time_of_day: night` para que la cara se lea en el móvil.
 - [ ] Auditoría con fotogramas reales de los 3 últimos renders de cada canal: dónde el personaje y el fondo no parecen del mismo dibujo (materiales «plástico», brillos, sombras grises). Lista corta aquí debajo y arreglar el peor.
 - [ ] Paleta de serie de dibujos: revisar la saturación y el contraste por escenario (interiores apagados, exteriores lavados) y unificar con una corrección de color por tipo de sitio.
 - [ ] Luz de dibujos: contraluz y sombra de color en el personaje en todos los escenarios, no solo en los que ya lo llevan; comprobar de noche y en interiores oscuros.
@@ -40,6 +41,8 @@ Marcas: `[ ]` pendiente · `[x] AAAA-MM-DD qué se hizo` · `[~] a medias: qué 
 
 ### B2 · Personajes y actuación (`Natural.ts`, `Acting.ts`, `ClayArms.ts`, `ClayEyes.ts`, `ClaySpeech.ts`, `gestures.py`)
 - [x] 2026-12-21 (fallo señalado por Luis) personajes encimados: `keepApart`, `stackedBehind`, alias `gary` → `secondary`, nunca muñeco plano en 3D, `validate._who_rules`. Antes/después enviado.
+- [ ] (revisión 21-12) Figurante justo detrás de un protagonista que ANDA (muro gigante del botón rojo): hoy solo se ocultan cuando está parado; usar el punto de llegada del recorrido.
+- [ ] (revisión 21-12) El vecino con `phone`/`drink` se gira de perfil dando la espalda a Earl (cubículo): que los gestos de brazos hacia delante giren hacia el otro personaje.
 - [ ] Hoja de planos: en escenas con dos personajes o con `walk`/`path`/`sit`, añadir un fotograma de CADA plano (también los `extra` que parte `shots.py`) y el último fotograma de la escena; el fallo del pasillo solo se veía en el 2.º plano.
 - [ ] Control automático en `check_sets.mjs`/`review`: medir en cada plano la distancia en pantalla entre las cabezas de los dos personajes principales y bloquear si se solapan.
 - [ ] El acompañante que llega andando (`path`) se queda medio de espaldas en el plano siguiente (pasillo del gimnasio): al llegar, girarlo hacia el protagonista (`faceTurn`).
@@ -60,6 +63,7 @@ Marcas: `[ ]` pendiente · `[x] AAAA-MM-DD qué se hizo` · `[~] a medias: qué 
 ### B4 · Cámara y montaje (`shots.py`, `timeline.py`, `Transitions.tsx`, `transitions.py`)
 - [ ] (de `viral_gap`) **Cámara quieta**: los virales dejan la cámara fija en la mitad de los planos; nosotros la movemos en el 97 % de los beats. Aviso en `validate` si más del 60 % de los beats lleva `cam`, instrucción en el prompt de las pruebas y revisar que un beat sin `cam` no queda muerto (deriva suave).
 - [ ] (de `viral_gap`) **Primeros planos en producción**: 0 % frente a 19–48 %. Hoy `camera: closeup`/`cam: face` es solo de pruebas (Luis, 15-12). Preparar antes/después con un plano de reacción a la cara en el remate y [?] preguntar a Luis si pasa a YouTube.
+- [ ] (revisión 21-12) **Personaje cortado por el borde** en planos laterales (`extra`): Earl a medias en «UNDER A LASAGNA» (lotería) y Gary en «YOUR WALLET SAYS YES» (botón rojo). Encuadrar a los DOS personajes en todos los planos que parte `shots.py`, también cuando andan.
 - [ ] Planos de reacción y contraplanos automáticos cuando habla un secundario o cae un remate.
 - [ ] Zoom con golpe en la palabra del remate, sincronizado con el efecto de sonido.
 - [ ] Buscar segundos muertos: medir en 5 renders cuánto pasa sin cambio de plano ni acción y poner un control en `validate.py` (norma de Luis: la pantalla nunca quieta).
@@ -81,6 +85,8 @@ Marcas: `[ ]` pendiente · `[x] AAAA-MM-DD qué se hizo` · `[~] a medias: qué 
 - [ ] Efectos pegados a la acción que se ve (pasos, puertas, golpes, caídas), no solo a los movimientos de cámara.
 
 ### B8 · Gancho, portada, títulos y subtítulos (`packaging.py`, `InfoScene.tsx`, `experiments.json`)
+- [ ] (revisión 21-12) **Titular encima del letrero del sitio** en los 3 vídeos («MY LIFE» sobre DELI GROCERY, «CHA-CHA» sobre DR. FINE, sobre CEO, CAFETERIA, POLICE, VAULT, SERENITY SPA): el letrero asoma por debajo de la placa. Bajar el letrero del kit fuera de la zona del titular o taparlo del todo cuando coinciden; control en `review` (texto del sitio dentro de la caja del titular).
+- [ ] (revisión 21-12) Dos rótulos en la misma franja (sello + VS, o con `timecard`) se pisarían: repartirlos o rechazarlo en `validate._look_rules`.
 - [ ] Primer segundo: mirar el fotograma 0 y el de 1 s de los 10 últimos vídeos; ¿se entiende sin sonido?; arreglar el patrón que más falle.
 - [ ] Subtítulos: tamaño, zona segura de TikTok/Reels/Shorts y que nunca tapen la cara ni la acción.
 - [ ] Final en bucle: que el último plano enlace con el primero.
@@ -126,3 +132,4 @@ Cuando no quede ninguna tarea `[ ]` (las `[?]` no cuentan), la ejecución de esa
 - 2026-12-20 23:58 · B9 · `git_save.sh` en todos los flujos que guardan en main · subido a main; en ORYNAX falta instalar los flujos (sin acceso) · ver commit «B9: guardado robusto en todos los flujos»
 - 2026-12-21 00:12 · B10 · comparación con virales (`viral_gap`) + corrección de la cifra de retención (ya no premia a los cortos) · subido a main (sin `motor-sync`: sin acceso a ORYNAX) · ver commit «B10: viral_gap»
 - 2026-12-21 00:48 · B2/B3 · fallo de Luis: dos personajes uno encima de otro (3 causas) · subido a main (sin `motor-sync`: sin acceso a ORYNAX) · ver commit «Personajes que no se pisan»
+- 2026-12-21 01:10 · B1/B4/B8 · revisión plano a plano de los 3 vídeos del día (197 fotogramas) · arreglados rótulos sobre el personaje, impacto de noche, mueble que atraviesa y figurantes pegados; 6 tareas nuevas · subido a main (sin `motor-sync`: sin acceso a ORYNAX) · ver commit «Revisión de los vídeos del día»

@@ -2690,14 +2690,21 @@ export const BIG_POSES = ["jump", "fall", "dance", "sit", "stand_up", "drink", "
 /** Nombres que ya usan los guiones del canal (2D) y que en 3D eran «de pie»: ahora tienen su movimiento. */
 /** Figurantes del escenario (`person`/`seated`) que quedan pegados detrás de un personaje principal: a menos de ~0,6 m a los lados
  *  (algo más cuanto más al fondo) y hasta 3,2 m por detrás. Son los que en pantalla parecen un segundo personaje encima del primero. */
-export const STACK = { side: 0.62, grow: 0.12, back: 3.2, front: 0.5 };
+export const STACK = { side: 0.8, grow: 0.12, back: 3.2, front: 0.5 };   // 0,62 dejaba figurantes rozando el hombro (revisión del 21-12)
 export function stackedBehind(set: THREE.Object3D, mains: { X: number; Z: number }[]): THREE.Object3D[] {
   if (!mains.length) return [];
   const out: THREE.Object3D[] = [], bx = new THREE.Box3(), c = new THREE.Vector3();
   set.updateMatrixWorld(true);
   for (const o of set.children) {
-    if (!o.visible || (o.userData.kind !== "person" && o.userData.kind !== "seated")) continue;
+    if (!o.visible || !o.userData.kind) continue;
     bx.setFromObject(o); if (bx.isEmpty()) continue; bx.getCenter(c);
+    if (o.userData.kind !== "person" && o.userData.kind !== "seated") {
+      // mueble u objeto del sitio que ATRAVIESA a un personaje principal (el vecino dentro de la estantería del cubículo, 21-12-2026):
+      // fuera mientras esté ahí; nunca piezas grandes (> 6 m: paredes, tarimas, suelos) ni lo que queda a ras de suelo.
+      if (bx.max.x - bx.min.x > 6 || bx.max.z - bx.min.z > 6 || bx.max.y < 0.25) continue;
+      if (mains.some((p) => bx.intersectsBox(new THREE.Box3(new THREE.Vector3(p.X - 0.34, 0.3, p.Z - 0.3), new THREE.Vector3(p.X + 0.34, 1.7, p.Z + 0.3))))) out.push(o);
+      continue;
+    }
     if (mains.some((p) => { const dz = p.Z - c.z; return dz > -STACK.front && dz < STACK.back && Math.abs(c.x - p.X) < STACK.side + STACK.grow * Math.max(0, dz); })) out.push(o);
   }
   return out;
@@ -3896,6 +3903,9 @@ function setLook(u: Record<string, THREE.IUniform>, c: THREE.PerspectiveCamera, 
   const ev = i.evBt ?? -1, eu = ev - (i.evAt ?? 0);   // explosión o algo que se rompe: también su fotograma de impacto
   const imp = i.hero ? (impactAt(i.hero.pose, i.hero.bt, i.stage) || (eu >= 0 && eu < 1 / 15 ? 1 : eu >= 1 / 15 && eu < 2 / 15 ? 2 : 0)) : 0;
   u.impact.value = imp;
+  // 21-12-2026: de noche casi todo queda por debajo del umbral fijo (0,22) y el fotograma de impacto salía negro o blanco LISO
+  // («NOTHING HAPPENS» del botón rojo: parecía un fallo del vídeo, y es lo que el QA marcaba como fotograma roto). El umbral baja con la luz.
+  u.impThr.value = i.tod === "night" ? 0.055 : i.spot || i.party ? 0.1 : i.tod === "sunset" ? 0.16 : 0.22;
   if (imp && head) { const q = head.clone().project(c); (u.impC.value as THREE.Vector2).set(q.x * 0.5 + 0.5, q.y * 0.5 + 0.5); }
   (u.spot.value as THREE.Vector3).set(0.5, 0.5, 0);
   if (i.spot && head) { const q = head.clone().project(c); (u.spot.value as THREE.Vector3).set(q.x * 0.5 + 0.5, q.y * 0.5 + 0.5 - 0.06, 1); }
@@ -3905,9 +3915,9 @@ function setLook(u: Record<string, THREE.IUniform>, c: THREE.PerspectiveCamera, 
 }
 function lookUniforms() {
   return { dofFocus: { value: 0 }, dofAmt: { value: 0 }, grade: { value: new THREE.Vector4(1, 0, 1, 1) }, tint: { value: new THREE.Vector3(1, 1, 1) },
-    impact: { value: 0 }, flare: { value: 0 }, spot: { value: new THREE.Vector3(0.5, 0.5, 0) }, impC: { value: new THREE.Vector2(0.5, 0.5) }, sunUv: { value: new THREE.Vector2(0.8, 0.95) }, rays: { value: 0 } };
+    impact: { value: 0 }, impThr: { value: 0.22 }, flare: { value: 0 }, spot: { value: new THREE.Vector3(0.5, 0.5, 0) }, impC: { value: new THREE.Vector2(0.5, 0.5) }, sunUv: { value: new THREE.Vector2(0.8, 0.95) }, rays: { value: 0 } };
 }
-const LOOK_GLSL_HEAD = `uniform float dofFocus; uniform float dofAmt; uniform vec4 grade; uniform vec3 tint; uniform float impact; uniform vec2 impC; uniform vec2 sunUv; uniform float rays; uniform vec3 spot; uniform float flare;
+const LOOK_GLSL_HEAD = `uniform float dofFocus; uniform float dofAmt; uniform vec4 grade; uniform vec3 tint; uniform float impact; uniform float impThr; uniform vec2 impC; uniform vec2 sunUv; uniform float rays; uniform vec3 spot; uniform float flare;
   vec3 look(vec3 rgb){
     rgb *= grade.w * tint;
     if (spot.z > 0.5) { float sd = length((vUv - spot.xy) * vec2(1., 1.78)); rgb *= mix(0.13, 1.08, smoothstep(0.42, 0.24, sd)); }   // foco de teatro
@@ -3919,7 +3929,7 @@ const LOOK_GLSL_HEAD = `uniform float dofFocus; uniform float dofAmt; uniform ve
     rgb *= mix(0.8, 1.0, smoothstep(0.98, 0.42, length((vUv - vec2(0.5, 0.52)) * vec2(1.0, 1.3))));   // viñeta suave: las esquinas bajan y la vista va al personaje
     if (impact > 0.5) {
       vec2 d = vUv - impC; float a = atan(d.y, d.x * 0.5625), r = length(d * vec2(1., 1.78));
-      float v = step(0.22, dot(rgb, vec3(0.2126, 0.7152, 0.0722)));
+      float v = step(impThr, dot(rgb, vec3(0.2126, 0.7152, 0.0722)));
       float line = step(0.82, fract(a * 6.3662 + 0.37 * fract(sin(floor(a * 6.3662) * 91.7) * 43758.5))) * smoothstep(0.18, 0.42, r);
       v = clamp(v - line, 0., 1.);
       rgb = vec3(impact > 1.5 ? 1. - v : v);
