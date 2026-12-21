@@ -1755,7 +1755,7 @@
       "id": "2026-12-21-superbowl-host-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "published",
       "note": "Producción automática 19:00 (guion de Claude). QA superado (24.33 s, -14.1 LUFS). YouTube por la API directa (Buffer sin cupo), Instagram y TikTok por Buffer Premium: programados 19:00.",
       "scheduled_at": "2026-12-21T19:00:00+01:00",
       "published": {
@@ -1772,7 +1772,18 @@
           "via": "direct",
           "url": "https://youtube.com/shorts/N5xawbHuFFY"
         },
-        "publish_run": 50858367955
+        "publish_run": 50858367955,
+        "status_check": {
+          "youtube": "direct",
+          "instagram": "sent",
+          "tiktok": "sent"
+        },
+        "confirm_tries": 1,
+        "links": {
+          "youtube": "https://youtube.com/shorts/N5xawbHuFFY",
+          "instagram": "https://www.instagram.com/reel/DhOEdtQhswQ/",
+          "tiktok": "https://tiktok.com/@mayday.atlas/video/7721818421528218913"
+        }
       }
     },
     {
