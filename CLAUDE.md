@@ -453,6 +453,9 @@ existentes que más afectan al humor: prohibido esperar Actions con `sleep` (usa
   **Gestos sostenidos con vida** (`hold` en `actArms`): dar, teléfono, abrazar y tirar ya no se quedan como un maniquí; el brazo deriva
   suave, baja un poco tras ~1 s y al dar vuelve a ofrecerlo cada ~1,9 s. **Sin nuca a cámara**: el giro extra de los gestos hacia delante va
   hacia donde ya mira el personaje y como mucho 0,95 rad (`bigPose` → `bigPoseInner`); el acompañante girado hacia Earl enseñaba la nuca.
+  **Llegar sin saltos** (`settle`): al acabar un recorrido andando o corriendo parte de la zancada en que iba y junta las piernas en 0,4 s,
+  girando del rumbo a la postura de quieto y enderezando la inclinación de la carrera (antes pasaba a «de pie» en un fotograma).
+  **Brazos relajados** (`relaxArms`): con el brazo abajo el codo se dobla ~17° hacia delante y la mano se adelanta un poco (colgaban rectos).
 - **Avance inicial vivo**: el `teaser` ya no es una foto fija 0,7 s; el plano sigue moviéndose a media velocidad (`teaserLocal` en `Episode.tsx`), sin salirse de su escena.
 
 ## 10 mejoras del 20-12-2026 (Luis, 19:05: «haz las 10 mejoras»)
