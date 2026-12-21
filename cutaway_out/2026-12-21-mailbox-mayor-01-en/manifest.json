@@ -1,0 +1,74 @@
+{
+  "episode_id": "2026-12-21-mailbox-mayor-01-en",
+  "title": "What If You Voted Yes by Accident?",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 1.0,
+  "duration_s": 25.9,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 5.0
+    },
+    {
+      "id": "s2",
+      "start_s": 5.0,
+      "seconds": 2.73
+    },
+    {
+      "id": "s3",
+      "start_s": 7.73,
+      "seconds": 3.1
+    },
+    {
+      "id": "s4",
+      "start_s": 10.83,
+      "seconds": 2.73
+    },
+    {
+      "id": "s5",
+      "start_s": 13.57,
+      "seconds": 4.23
+    },
+    {
+      "id": "s6",
+      "start_s": 17.8,
+      "seconds": 4.43
+    },
+    {
+      "id": "s7",
+      "start_s": 22.23,
+      "seconds": 3.67
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 4.03,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 78.0,
+      "local_moving_pct": 77.1,
+      "dead_pct": 22.0,
+      "longest_dead_s": 0.63,
+      "moving_area_pct": 20.9,
+      "composition_change_s": 1.99,
+      "hard_cuts": 0
+    },
+    "duration_s": 25.9,
+    "lufs": -13.8,
+    "size_mb": 19.4
+  },
+  "audio_sync": {
+    "cuts": 6,
+    "on_beat_pct": 66.7,
+    "median_offset_ms": 66
+  }
+}
