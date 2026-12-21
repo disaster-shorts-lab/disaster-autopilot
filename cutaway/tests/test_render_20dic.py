@@ -137,3 +137,11 @@ def test_parking_lots_get_their_own_dressing_theme():
     i = dr.index("const THEMES: Theme[] = [")
     first = dr[i:dr.index("\n  {", dr.index("\n  {", i) + 1)]
     assert "parking|" in first and '"car"' in first     # primero de la lista: gana a «tienda» y a «estadio»
+
+
+def test_base_camera_is_still_without_cam():
+    """Luis, 21-12-2026: con los personajes parados el suelo se deslizaba (la cámara de base derivaba siempre)."""
+    src = TOON
+    i = src.index("function poseCamera(")
+    body = src[i:src.index("\n}\n", i)]
+    assert "Math.sin(t" not in body and "t / 5" not in body

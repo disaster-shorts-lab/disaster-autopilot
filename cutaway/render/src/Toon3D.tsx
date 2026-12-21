@@ -302,7 +302,12 @@ function poseCamera(c: THREE.PerspectiveCamera, d: CamDef, t: number, dy = 0, sh
   // tight_frame (NORMA desde el 20-12-2026, aprobado por Luis 09:57; lo añade validate.hook_upgrades): plano un 19 % más cerrado. El personaje pasa de ~1/3 a ~0,39 del alto y queda
   // menos suelo vacío bajo los pies; la cabeza no sube (sigue bajo el titular). Cambia la norma de tamaño: solo con su nombre.
   c.fov = d.fov * (has("tight_frame") ? 0.84 : 1); c.aspect = W / H; c.near = 0.1; c.far = 400;
-  c.position.set(d.pos[0] + sx + (d.orbit ?? 2.2) * 0.5 * Math.sin(t * 0.35), Math.max(0.6, d.pos[1] + dy + sy) + 0.15 * Math.sin(t * 0.5), d.pos[2] - 1.2 * Math.min(1, t / 5));
+  // Cámara QUIETA de base (Luis, 21-12-2026: «aunque los personajes estén parados, se mueve el suelo debajo o se mueven ellos: sensación
+  // de falso movimiento»). Antes derivaba siempre ±1,1 m de lado, ±0,15 m de alto y se acercaba 1,2 m en 5 s, también en los planos sin `cam`:
+  // con la mirada fija en el personaje, el suelo de delante se deslizaba bajo sus pies (paralaje) y, cerca del borde, el ajuste al encuadre
+  // le movía a él. Ahora la cámara solo se mueve cuando el beat pide un movimiento (`cam`), cuando el personaje anda (le sigue) o en los golpes.
+  void t;
+  c.position.set(d.pos[0] + sx, Math.max(0.6, d.pos[1] + dy + sy), d.pos[2]);
   // con el plano cerrado se mira 0,28 m más abajo: el mundo sube un 4 % y los pies no rozan los subtítulos (la cabeza sigue bajo el titular)
   // 21-12-2026: en una sala, el plano lateral (±3,2 m) tampoco saca la cámara fuera de las paredes (en la cabina del avión, de 3,8 m de
   // ancho, los planos 1 y 2 enseñaban el exterior entre dos paredes); se queda dentro y sigue mirando al mismo punto
@@ -4467,7 +4472,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
       e2.pose(p2, t, mouth2, w2.X, w2.Z); cartoonPass(e2.root, p2, t, rigFor); takePass(e2.root, p2.take, p2.bt, t);
       pivot = pivot ? pivot.add(new THREE.Vector3(w2.X, 1.0, w2.Z)).multiplyScalar(0.5) : new THREE.Vector3(w2.X, 1.0, w2.Z);
     }
-    // cámara: deriva lateral lenta y acercamiento; el punto de mira no se mueve (el suelo bajo Earl casi no se desliza)
+    // cámara: quieta de base (21-12-2026); los movimientos solo con `cam`, al andar o en los golpes
     const c = b.cam; poseCamera(c, camDef(b.name), t, size ? fitPerson(b.name, size).dy : 0, shot, INDOOR.has(toonBase(b.name)) ? ROOMS[toonBase(b.name)] ?? ROOMS.toon_living : undefined);
     const room = INDOOR.has(toonBase(b.name)) ? ROOMS[toonBase(b.name)] ?? ROOMS.toon_living : undefined;
     if (trav) { c.position.x += 0.8 * (trav.X - trav.X0); c.position.z += 0.8 * (trav.Z - trav.Z0); confine(c.position, room); c.updateMatrixWorld(); }   // la cámara le sigue
