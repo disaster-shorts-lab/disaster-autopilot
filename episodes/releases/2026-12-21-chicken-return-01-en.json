@@ -1,15 +1,326 @@
 {
- "question": "Would YOU return a chicken you already ate?",
- "hashtag_set": "A",
- "instagram": {
-  "text": "What if you returned a chicken you already ate? 🍗 The bone is your intern now. #Funny #WhatIf #Shorts #TrueStory #MaydayAtlas"
+ "episode_id": "2026-12-21-chicken-return-01-en",
+ "lane": "test",
+ "test_slot": "2026-12-21T16:00:00+01:00",
+ "title": "What If You Returned an Eaten Chicken?",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "pursuit",
+ "format": "humor",
+ "upgrades": [
+  "impact_particles"
+ ],
+ "captions_style": "karaoke",
+ "loop": false,
+ "experiment": "escritura a mano por Claude tras fallar las IAs gratuitas (429/503)",
+ "exp": {
+  "opening": "teaser",
+  "format": "pov_paranoia",
+  "ending": "twist",
+  "fact": "none",
+  "length": "free",
+  "pov": "first",
+  "joke": "escalation",
+  "pace": "beat_pause",
+  "music": "pursuit",
+  "topic": "us_satire",
+  "title": "what_if",
+  "cast": "crowd",
+  "upgrade": "impact_particles",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "quiet",
+  "places": "many"
  },
- "tiktok": {
-  "text": "returned a chicken i already ate and became the chicken boss 🍗 #Costco #Funny #WhatIf #TrueStory #MaydayAtlas"
- },
- "youtube": {
-  "title": "What If You Returned a Chicken You Already Ate?",
-  "category": "23",
-  "text": "Earl returns a rotisserie chicken he already ate and ends up running Costco chicken. A made-up comedy story.\n\n#Funny #WhatIf #Shorts #TrueStory #MaydayAtlas"
+ "variety_exception": "POV paranoia: Earl devuelve un pollo ya comido y acaba de jefe del pollo.",
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "I tried returning a rotisserie chicken I had already eaten.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_memberdesk",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "RETURNING A",
+      "hi": "CHICKEN",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "plead",
+       "mood": "smug",
+       "x": 0.5
+      },
+      "bg": "toon_memberdesk"
+     },
+     {
+      "head": "I ALREADY",
+      "hi": "ATE IT",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "smug",
+       "x": 0.5
+      },
+      "bg": "toon_memberdesk",
+      "cam": "orbit",
+      "on": "already"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "The manager sniffed my breath and sounded the alarm.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_warehouse",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "THE MANAGER",
+      "hi": "SNIFFS",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "recoil",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_warehouse",
+      "cam": "track"
+     },
+     {
+      "head": "ALARM",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "scared",
+       "x": 0.5
+      },
+      "bg": "toon_warehouse",
+      "on": "sounded"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "I sprinted across the parking lot clutching one bare bone.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_costcolot",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "SPRINTING",
+      "hi": "FAST",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "run",
+       "mood": "scared",
+       "x": 0.5,
+       "prop": "bag"
+      },
+      "bg": "toon_costcolot",
+      "cam": "track"
+     },
+     {
+      "head": "ONE BARE",
+      "hi": "BONE",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "scared",
+       "x": 0.5
+      },
+      "bg": "toon_costcolot",
+      "on": "clutching"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "I hid in the dark and the bone started talking.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_towerroof",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "HIDING IN",
+      "hi": "THE DARK",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "hide",
+       "mood": "scared",
+       "x": 0.5
+      },
+      "bg": "toon_towerroof",
+      "cam": "crane"
+     },
+     {
+      "head": "THE BONE",
+      "hi": "TALKS",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "recoil",
+       "mood": "confused",
+       "x": 0.5
+      },
+      "bg": "toon_towerroof",
+      "on": "bone"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "It sued me for emotional damages in front of everyone.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_timesquare",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "THE BONE",
+      "hi": "SUES ME",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "plead",
+       "mood": "cry",
+       "x": 0.5
+      },
+      "bg": "toon_timesquare",
+      "cam": "orbit"
+     },
+     {
+      "head": "IN FRONT OF",
+      "hi": "EVERYONE",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cover",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_timesquare",
+      "on": "everyone"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "I spun in a revolving door until I became a chicken.",
+   "framing": true,
+   "pace": "slow",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_hotelrevolve",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "SPINNING",
+      "hi": "FAST",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "spin",
+       "mood": "scared",
+       "x": 0.5
+      },
+      "bg": "toon_hotelrevolve",
+      "cam": "spin"
+     },
+     {
+      "head": "NOW I'M",
+      "hi": "A CHICKEN",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "flex",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_hotelrevolve",
+      "on": "became"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "Now I run Costco chicken and the bone is my intern.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_ceooffice",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "I RUN",
+      "hi": "THE CHICKEN",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "smug",
+       "x": 0.5
+      },
+      "bg": "toon_ceooffice",
+      "cam": "orbit"
+     },
+     {
+      "head": "THE BONE IS",
+      "hi": "MY INTERN",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "smug",
+       "x": 0.5
+      },
+      "bg": "toon_ceooffice",
+      "cam": "crane",
+      "on": "intern"
+     }
+    ]
+   },
+   "reveal": true
+  }
+ ],
+ "written_by": "claude (a mano, a petición de Luis)",
+ "prueba": true,
+ "idea": {
+  "key": "manual/2026-12-21-chicken",
+  "title": "POV: You return a rotisserie chicken you already ate"
  }
 }

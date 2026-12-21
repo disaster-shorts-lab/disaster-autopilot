@@ -160,7 +160,7 @@
   },
   {
    "id": "s4",
-   "narration": "I hid on a roof and the bone started talking.",
+   "narration": "I hid in the dark and the bone started talking.",
    "framing": true,
    "pace": "fast",
    "visual": {
@@ -169,8 +169,8 @@
     "transition": "cut",
     "beats": [
      {
-      "head": "HIDING ON A",
-      "hi": "ROOF",
+      "head": "HIDING IN",
+      "hi": "THE DARK",
       "graphic": {
        "type": "mascot",
        "who": "earl",
