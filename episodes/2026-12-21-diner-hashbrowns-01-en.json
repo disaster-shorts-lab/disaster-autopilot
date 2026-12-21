@@ -1,0 +1,477 @@
+{
+ "episode_id": "2026-12-21-diner-hashbrowns-01-en",
+ "title": "POV: You Send Back Your Hash Browns at 3 AM",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "club",
+ "format": "humor",
+ "captions_style": "karaoke",
+ "loop": true,
+ "experiment": "un solo cambio: places few (solo diner y su aparcamiento); petty_war con la camarera; bucle",
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor hasta nuevo aviso (mismo estilo y pilar)",
+ "exp": {
+  "opening": "absurd_question",
+  "format": "spiral",
+  "ending": "loop",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "petty_war",
+  "pace": "fast",
+  "music": "club",
+  "topic": "us_satire",
+  "title": "pov",
+  "cast": "solo",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "quiet",
+  "places": "few"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "What if you sent back your hash browns at three a.m.?",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_diner",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "3 A.M.",
+      "hi": "HASH BROWNS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "point",
+        "mood": "angry",
+        "x": 0.5
+       }
+      ],
+      "on": "What",
+      "time_of_day": "night",
+      "stamp": "RETURNED",
+      "bg": "toon_diner"
+     },
+     {
+      "head": "SENT BACK",
+      "hi": "THE HASH BROWNS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "give",
+        "mood": "smug",
+        "x": 0.3
+       },
+       {
+        "type": "mascot",
+        "who": "cashier",
+        "pose": "stand",
+        "mood": "shock",
+        "x": 0.74
+       }
+      ],
+      "on": "sent",
+      "time_of_day": "night",
+      "bg": "toon_diner"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "The waitress takes it personally. She sends them back burnt in the shape of your face.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_diner",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "SHE TAKES",
+      "hi": "IT PERSONALLY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "shrug",
+        "mood": "confused",
+        "x": 0.3
+       },
+       {
+        "type": "mascot",
+        "who": "cashier",
+        "pose": "point",
+        "mood": "angry",
+        "x": 0.74
+       }
+      ],
+      "on": "takes",
+      "time_of_day": "night",
+      "bg": "toon_diner"
+     },
+     {
+      "head": "BURNT",
+      "hi": "IN YOUR FACE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "panic",
+        "mood": "scared",
+        "x": 0.3,
+        "take": "eyes_pop"
+       },
+       {
+        "type": "mascot",
+        "who": "cashier",
+        "pose": "give",
+        "mood": "evil",
+        "x": 0.74,
+        "prop": "burger"
+       }
+      ],
+      "on": "burnt",
+      "time_of_day": "night",
+      "bg": "toon_diner"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "You leave her one star. She leaves you one star, in front of everybody.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_diner",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOUR REVIEW",
+      "hi": "ONE STAR",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "write",
+        "mood": "evil",
+        "x": 0.5
+       }
+      ],
+      "on": "leave",
+      "rating": {
+       "stars": 1,
+       "text": "COLD HASH BROWNS"
+      },
+      "time_of_day": "night",
+      "bg": "toon_diner"
+     },
+     {
+      "head": "HER REVIEW",
+      "hi": "OF YOU",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "plead",
+        "mood": "shock",
+        "x": 0.3
+       },
+       {
+        "type": "mascot",
+        "who": "cashier",
+        "pose": "cheer",
+        "mood": "smug",
+        "x": 0.74
+       }
+      ],
+      "on": "leaves",
+      "rating": {
+       "stars": 1,
+       "text": "WORST CUSTOMER EVER"
+      },
+      "time_of_day": "night",
+      "bg": "toon_diner"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "Thursday, you order forty waffles to go and never pick them up. She mails every one to your mother.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_diner",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THURSDAY",
+      "hi": "40 WAFFLES",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "sneak",
+        "mood": "evil",
+        "x": 0.5
+       }
+      ],
+      "on": "Thursday",
+      "timecard": "THURSDAY 3:12 AM",
+      "time_of_day": "night",
+      "bg": "toon_diner"
+     },
+     {
+      "head": "YOU NEVER",
+      "hi": "PICK THEM UP",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "shrug",
+        "mood": "smug",
+        "x": 0.5
+       }
+      ],
+      "on": "never",
+      "bg": "toon_diner",
+      "time_of_day": "night"
+     },
+     {
+      "head": "SHE MAILS",
+      "hi": "THEM TO MOM",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "facepalm",
+        "mood": "shock",
+        "x": 0.3
+       },
+       {
+        "type": "mascot",
+        "who": "cashier",
+        "pose": "grab",
+        "mood": "smug",
+        "x": 0.74
+       }
+      ],
+      "on": "mails",
+      "call": "MOM",
+      "time_of_day": "night",
+      "bg": "toon_diner"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "You get the whole parking lot to boo. She gets the whole parking lot to hum, and the jukebox picks a side.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_mallparking",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE WHOLE LOT",
+      "hi": "BOOS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "scream",
+        "mood": "angry",
+        "x": 0.5
+       }
+      ],
+      "on": "boo",
+      "time_of_day": "night",
+      "lines": "speed",
+      "bg": "toon_mallparking"
+     },
+     {
+      "head": "SHE GETS THEM",
+      "hi": "TO HUM",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "facepalm",
+        "mood": "shock",
+        "x": 0.3
+       },
+       {
+        "type": "mascot",
+        "who": "cashier",
+        "pose": "cheer",
+        "mood": "smug",
+        "x": 0.74
+       }
+      ],
+      "on": "She",
+      "bg": "toon_mallparking",
+      "time_of_day": "night"
+     },
+     {
+      "head": "THE JUKEBOX",
+      "hi": "PICKS A SIDE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "shrug",
+        "mood": "scared",
+        "x": 0.3
+       },
+       {
+        "type": "mascot",
+        "who": "cashier",
+        "pose": "dance",
+        "mood": "happy",
+        "x": 0.74
+       }
+      ],
+      "on": "jukebox",
+      "time_of_day": "night",
+      "bg": "toon_mallparking"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "By sunrise the police are there, and they pick a side too. The side is hash browns.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_mallparking",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE POLICE",
+      "hi": "ARRIVE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "hide",
+        "mood": "scared",
+        "x": 0.3
+       },
+       {
+        "type": "mascot",
+        "who": "cop",
+        "pose": "point",
+        "mood": "angry",
+        "x": 0.74
+       }
+      ],
+      "on": "police",
+      "time_of_day": "sunset",
+      "bg": "toon_mallparking"
+     },
+     {
+      "head": "THEIR SIDE",
+      "hi": "HASH BROWNS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "plead",
+        "mood": "cry",
+        "x": 0.3
+       },
+       {
+        "type": "mascot",
+        "who": "cop",
+        "pose": "eat",
+        "mood": "happy",
+        "x": 0.74
+       }
+      ],
+      "on": "side",
+      "time_of_day": "sunset",
+      "stamp": "DENIED",
+      "bg": "toon_mallparking"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "Years later, you still eat across from her, and the only thing either of you ever says is",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_diner",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YEARS LATER",
+      "hi": "SAME BOOTH",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "eat",
+        "mood": "bored",
+        "x": 0.3
+       },
+       {
+        "type": "mascot",
+        "who": "cashier",
+        "pose": "sit",
+        "mood": "bored",
+        "x": 0.74
+       }
+      ],
+      "on": "Years",
+      "bg": "toon_diner"
+     },
+     {
+      "head": "THE ONLY THING",
+      "hi": "YOU SAY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "stand",
+        "mood": "smug",
+        "x": 0.3
+       },
+       {
+        "type": "mascot",
+        "who": "cashier",
+        "pose": "stand",
+        "mood": "smug",
+        "x": 0.74
+       }
+      ],
+      "on": "only",
+      "bg": "toon_diner"
+     }
+    ]
+   }
+  }
+ ]
+}
