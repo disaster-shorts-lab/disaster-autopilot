@@ -9,7 +9,7 @@ y lo apunta aquí. Este archivo es la memoria entre ejecuciones: cada sesión em
 ## Candado
 <!-- Una sola línea. La ejecución que empieza escribe «LIBRE
      al acabar la deja en «LIBRE». Un «EN CURSO» de hace más de 90 min se considera caído y se puede pisar. -->
-EN CURSO desde 2026-12-21T07:14 (Madrid): B6 · medir por partes el coste por fotograma
+LIBRE
 
 ## Ramas en espera
 <!-- Cambios de gráficos terminados que no se pudieron subir a main porque había una producción en marcha (`prod_busy.py` = 1).
@@ -79,7 +79,12 @@ Marcas: `[ ]` pendiente · `[x] AAAA-MM-DD qué se hizo` · `[~] a medias: qué 
 - [ ] Añadir al análisis diario cuántos avisos de «acción narrada sin verse» llevaba cada vídeo publicado y cruzarlo con el % visto.
 
 ### B6 · Fluidez y coste del render (`coste-visual.yml`, `validate.SMOOTH_MAX_WORDS`, render por trozos)
-- [ ] Medir por partes el coste actual por fotograma (como en la revisión del 20-12) y atacar la parte más cara (hoy la captura de Remotion, 0,27 s).
+- [x] 2026-12-21 **Medido por partes** con herramienta nueva `python -m cutaway.engine.pass_cost <props.json>` (no toca `src`: copia, cronometra y borra). Vídeo del gimnasio (21-12, 127 palabras), 3 tramos, máquina local de 2 núcleos, ms por fotograma DIBUJADO: pase final 236 · captura de Remotion 202 · color 159 · sombras 56 · normales 41 · resplandor 12 = **705**. Un fotograma repetido (3D «a dos») cuesta solo la captura (~200). Lo nuevo frente al 20-12: (1) el pase final ya es lo más caro (tinta 2.ª tanda, nitidez, desenfoque); (2) el color cuesta lo mismo con 460.000 que con 1.000.000 de triángulos → lo que cuesta son los PÍXELES (810 × 1440 con 4–8 luces), no la geometría; (3) `gl.finish()` no espera en Chrome: las medidas antiguas con él no valen, hay que leer 1 píxel. **Ojo:** ese vídeo tardó 849,7 s de render en GitHub (tope ~600).
+- [ ] **Pase final (236 ms, 33 %)**: `inkEdge` reconstruye la distancia 5 veces por píxel con una matriz 4×4 (`dist3`) y `cartoon`/`dof`/`rayLight` la vuelven a pedir. Guardar la distancia lineal UNA vez (canal libre o textura pequeña) y reutilizarla; medir con `pass_cost` y comparar imagen píxel a píxel (misma imagen o se descarta). Gráficos: producciones libres y probar con Rocco.
+- [ ] **Captura (202 ms en TODOS los fotogramas, también los repetidos)**: en un vídeo «a dos» son ~1/3 del render. Probar con `pass_cost`: captura en PNG/JPEG a otra calidad, `--scale`, lienzo 3D sin `preserveDrawingBuffer`, y si Remotion puede saltarse el pantallazo cuando nada cambió (ni rótulos ni subtítulos). Calidad final idéntica o se descarta.
+- [ ] **Color (159 ms, no depende de los triángulos)**: medir con `pass_cost` el mismo plano con 4 y con 8 luces (las 3 lámparas de `lightDarkRoom`, focos de fiesta): si cada luz cuesta > 10 ms, fundir las de relleno en una sola hemisférica con el mismo aspecto.
+- [ ] **Vídeos de > 110 palabras fuera de tiempo**: el del gimnasio (127 palabras, 42 s) tardó 849,7 s (14 min). Con las cifras de arriba, calcular en `validate`/`preflight` el render estimado (dibujados × coste + repetidos × captura, × factor del runner) y avisar antes de lanzar si pasa de 10 min.
+- [ ] Añadir `pass_cost` a `coste-visual.yml` (entrada `partes: true`) para tener las mismas cifras EN EL RUNNER de GitHub (4 núcleos), no solo en local.
 - [ ] Render por trozos en varios jobs en paralelo y unión sin costura, para dar 30 imágenes/s a los vídeos de más de 110 palabras dentro de los ~10 min.
 - [ ] Caché de lo que no cambia entre fotogramas (fondo lejano, sombras fijas, texturas).
 
@@ -141,3 +146,4 @@ Cuando no quede ninguna tarea `[ ]` (las `[?]` no cuentan), la ejecución de esa
 - 2026-12-21 03:20 · B3 · (chat de Luis) suelo de delante con detalle según el tipo de suelo, en todos los escenarios · subido a main
 - 2026-12-21 03:30 · B4 · cámara quieta, 1.ª parte: aviso no bloqueante en `validate.advice` + vista previa + prompt de las pruebas (sin tocar gráficos: esta ejecución no tenía acceso a ORYNAX ni a la nave; `PARAR` no se pudo mirar) · subido a main (sin `motor-sync`: sin acceso a ORYNAX) · ver commit «B4: aviso de cámara quieta»
 - 2026-12-21 05:35 · B5 · aviso de acción narrada que no se ve (24 verbos, `validate.advice`) + arreglo del aviso de cámara (`graphic`) · sin tocar gráficos (esta ejecución no tenía acceso a ORYNAX ni a la nave; `PARAR` no se pudo mirar; el candado de las 03:14 se había quedado puesto) · subido a main (sin `motor-sync`: sin acceso a ORYNAX) · ver commit «B5: acción narrada sin verse»
+- 2026-12-21 07:50 · B6 · coste del render por partes: herramienta `pass_cost` + cifras (pase final 236, captura 202, color 159, sombras 56, normales 41 ms) y 5 tareas nuevas en B6 · sin tocar gráficos (sin acceso a ORYNAX ni a la nave; `PARAR` no se pudo mirar) · subido a main (sin `motor-sync`: sin acceso a ORYNAX) · ver commit «B6: coste por partes»
