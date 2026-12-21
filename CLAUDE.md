@@ -18,7 +18,7 @@ YouTube y los de prueba de TikTok e Instagram».
   (`testlane.take_queued`) y GitHub hace lo demás (render, QA, revisión visual, Buffer). Vídeo rechazado → sale el siguiente de la cola.
   **Cadena del día** (Luis: «que lo cree todo y lo publique a las horas que hagan falta»): la tarea deja la cola y lanza la primera prueba
   de cada canal; al acabar cada una, `pruebas-auto.yml` lanza la siguiente de hoy (`testlane next`): se renderizan por la mañana y Buffer
-  las publica a su hora. Ya no hace falta la tarea «Lanzar las pruebas…» cada hora (apagada el 21-12-2026); el reloj de GitHub queda de reserva.
+  las publica a su hora. La tarea «Lanzar las pruebas…» de cada hora ya no hace falta (pendiente de que Luis la apague; si lanza un hueco que ya tiene episodio no pasa nada); el reloj de GitHub queda de reserva.
   **Sin guion de Claude no hay prueba** (aviso): `TEST_WRITER = "claude"` en `testlane.py`; las IAs gratuitas no escriben (tests en
   `test_testlane_claude.py`). Antes de subir un guion a la cola: `python -m cutaway.engine.testlane queue-check <archivo> --out /tmp/ep.json`.
 - Lo que SÍ siguen haciendo las IAs gratuitas: voz, revisión visual de la hoja de contacto, temas del día (`ideas/tendencias/`, solo como
@@ -115,7 +115,7 @@ Luis vio «POV: You Got Cooked On Zaza» y dijo: «Me encanta, quiero que los v�
 - Portada: `cover_s` del manifest va a Buffer como `thumbnailOffset` en las 3 redes; si Buffer la rechaza, se publica sin ella.
 - **Pruebas automáticas** (`pruebas-auto.yml`; ORYNAX `motor-pruebas-auto.yml`; `cutaway/engine/testlane.py`; encargo en la nave
   `bandeja/claude/pruebas-tiktok-ig.md`): vídeos de PRUEBA solo IG + TikTok (nunca YouTube) a horas alternas (Luis, 15-12-2026: «una hora cada uno»): Earl **14:00, 16:00 y 18:00**, ORYNAX 13:00, 15:00 y 17:00 (`humor.test_slots`);
-  desde el 21-12-2026 las lanza la cadena del día (arriba), no la tarea «Lanzar las pruebas…». Se empiezan hasta 2 h 50 min antes (crons con retraso); si llegan tarde salen en cuanto estén (hasta 1 h 40 min).
+  desde el 21-12-2026 las lanza la cadena del día (arriba). Se empiezan hasta 2 h 50 min antes (crons con retraso); si llegan tarde salen en cuanto estén (hasta 1 h 40 min).
   **Guion de Claude** sacado de `episodes/cola/` (21-12-2026; antes: idea de la nave → guion con `nave/bots/ia.py`) → validador → mismo render y QA + revisión
   visual con Gemini → sitio en el Buffer gratis (`humor.buffer_limit` 10, reserva 3) → Buffer. `"prueba": true` en el episodio, `_produced.json`
   y `_performance.json`. **Se arregla solo** (Luis, 14-12-2026: «que el motor arregle los fallos y lo suba él; yo solo miro TikTok e IG»):
