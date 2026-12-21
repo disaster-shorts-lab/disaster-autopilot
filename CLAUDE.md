@@ -445,6 +445,11 @@ existentes que más afectan al humor: prohibido esperar Actions con `sleep` (usa
   Temblores sin resbalar (misma petición): tiritar, gritar, tirar, esconderse, pánico y suplicar tiemblan con el TRONCO (`torso.rotation`), no
   con el cuerpo entero (los zapatos se deslizaban hasta 9 px); y la cámara en mano con susto, grito o frío solo tiembla al empezar el beat
   (0,7 s que se apagan), no todo el rato (pánico, huir, rayo y explosión sí mientras duran). Medido con 25 poses sin cámara: zapatos ≤ 0,6 px.
+  **Pies que pisan al andar y correr** (`gaitLegs` en `Toon3D.tsx`, los 4 tipos de personaje): cada pie tiene fase de apoyo (se queda quieto
+  en el suelo mientras el cuerpo avanza) y de vuelo (vuelve en arco); cadera y rodilla salen de resolver la pierna de dos huesos, el zapato
+  gira por el tobillo y queda plano (`flatFoot`) y las piernas van en la dirección del recorrido aunque el cuerpo vaya 3/4 (`legsToTravel`).
+  Antes el pie apoyado resbalaba ~1,4 m/s andando a 1,3 y se hundía hasta 7 cm. Cadencia al andar `WALK_K` 6,0 (2,5 pasos/s = `sfx.STEP_HZ`).
+  Medir: `node cutaway/render/tools/foot_skate.mjs` (0,00–0,01 m/s, 0 cm; lo comprueba `test_feet_stay_planted_when_walking_and_running`).
 - **Avance inicial vivo**: el `teaser` ya no es una foto fija 0,7 s; el plano sigue moviéndose a media velocidad (`teaserLocal` en `Episode.tsx`), sin salirse de su escena.
 
 ## 10 mejoras del 20-12-2026 (Luis, 19:05: «haz las 10 mejoras»)
