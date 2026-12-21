@@ -40,3 +40,9 @@ def test_render_pieces_exist():
 def test_sounds():
     for x in (sfx2.fart(1), sfx2.squelch(2), sfx2.fly_buzz(1.2, 3)):
         assert x.ndim == 1 and len(x) > 1000 and abs(x).max() <= 1.0 + 1e-6
+
+
+def test_big_renders_go_through_git():
+    """21-12-2026: final.mp4 de 45 MB (HD + CRF 16) lo rechazaba la API de blobs (422): los grandes se suben con git."""
+    src = (ROOT.parent / "scripts/dev/push_renders.py").read_text()
+    assert "def _git_blob(" in src and "BIG = 25_000_000" in src and "_git_blob(f) if f.stat().st_size > BIG" in src
