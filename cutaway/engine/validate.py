@@ -1670,6 +1670,48 @@ def validate(ep: dict) -> list[str]:
     return errs
 
 
+STILL_CAM_MAX = 0.60        # parte de los beats 3D que puede llevar `cam`; por encima, aviso (los virales contados: 50 % de planos quietos)
+_SELF_MOVING = ("stage", "drop", "smash", "fx", "slowmo", "freeze", "panels", "door")   # el beat ya se mueve solo: ahí sobra la cámara
+_MOVING_POSES = ("walk", "run", "jump", "fall", "dance", "panic", "spin", "throw", "punch", "sneak", "cheer")
+
+
+def _beat_moves_alone(b: dict) -> bool:
+    if any(b.get(k) for k in _SELF_MOVING):
+        return True
+    return any(isinstance(g, dict) and (g.get("pose") in _MOVING_POSES or g.get("take") or g.get("path") or g.get("ride"))
+               for g in b.get("graphics") or [])
+
+
+def advice(ep: dict) -> list[str]:
+    """Avisos que NO bloquean (B4, 21-12-2026): lo que nos separa de los virales y se arregla al escribir el guion.
+
+    Cámara quieta (`viral_gap`): los virales contados dejan la cámara fija en la mitad de los planos; nosotros la movíamos en el 97 %
+    de los beats. Con más del 60 % de los beats 3D con `cam`, se dice cuántos sobran y en cuáles quitarla primero (donde la acción
+    ya mueve el plano). Las recreaciones (`viral_ref`) copian la cámara de su ficha: no se avisa.
+    """
+    out: list[str] = []
+    if ep.get("format") != "humor" or ep.get("viral_ref"):
+        return out
+    beats: list[tuple[str, int, dict]] = []
+    for sc in ep.get("scenes") or []:
+        v = sc.get("visual") or {}
+        bg = v.get("bg")
+        for i, b in enumerate(v.get("beats") or []):
+            bg = b.get("bg", bg)
+            if isinstance(bg, str) and bg.startswith("toon_"):
+                beats.append((str(sc.get("id")), i, b))
+    moving = [(sid, i, b) for sid, i, b in beats if b.get("cam")]
+    if len(beats) >= 4 and len(moving) / len(beats) > STILL_CAM_MAX:
+        spare = len(moving) - int(len(beats) * STILL_CAM_MAX)
+        first = [f"{sid} beat {i}" for sid, i, b in moving if _beat_moves_alone(b) and b["cam"] != "whip"]
+        rest = [f"{sid} beat {i}" for sid, i, b in moving if not _beat_moves_alone(b) and b["cam"] in ("orbit", "track", "dutch")]
+        where = (first + rest)[:spare]
+        out.append(f"cámara: {len(moving)} de {len(beats)} beats llevan `cam` ({len(moving) / len(beats):.0%}); los virales dejan la cámara "
+                   f"quieta en la mitad. Quita `cam` en {spare} beat(s) (máx. {STILL_CAM_MAX:.0%})"
+                   + (f", primero donde la acción ya mueve el plano: {', '.join(where)}" if where else ""))
+    return out
+
+
 def load_and_validate(path: Path) -> dict:
     ep = json.loads(Path(path).read_text(encoding="utf-8"))
     errs = validate(ep)

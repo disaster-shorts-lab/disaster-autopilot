@@ -7,7 +7,7 @@ La tarea programada «Mejora del motor por bloques» se despierta cada hora, cog
 y lo apunta aquí. Este archivo es la memoria entre ejecuciones: cada sesión empieza de cero y solo sabe lo que pone aquí y en `CLAUDE.md`.
 
 ## Candado
-<!-- Una sola línea. La ejecución que empieza escribe «EN CURSO desde AAAA-MM-DDTHH:MM (Madrid): <tarea>» y la sube ANTES de trabajar;
+<!-- Una sola línea. La ejecución que empieza escribe «LIBRE
      al acabar la deja en «LIBRE». Un «EN CURSO» de hace más de 90 min se considera caído y se puede pisar. -->
 EN CURSO desde 2026-12-21T03:14 (Madrid): B4 · cámara quieta (aviso en validate + prompt de las pruebas)
 
@@ -61,7 +61,9 @@ Marcas: `[ ]` pendiente · `[x] AAAA-MM-DD qué se hizo` · `[~] a medias: qué 
 - [ ] Interiores: lo que se ve por ventanas y puertas (calle, jardín, pasillo) en todas las salas del kit.
 
 ### B4 · Cámara y montaje (`shots.py`, `timeline.py`, `Transitions.tsx`, `transitions.py`)
-- [ ] (de `viral_gap`) **Cámara quieta**: los virales dejan la cámara fija en la mitad de los planos; nosotros la movemos en el 97 % de los beats. Aviso en `validate` si más del 60 % de los beats lleva `cam`, instrucción en el prompt de las pruebas y revisar que un beat sin `cam` no queda muerto (deriva suave).
+- [x] 2026-12-21 (de `viral_gap`) **Cámara quieta**, 1.ª parte: `validate.advice(ep)` (avisos que no bloquean) avisa si > 60 % de los beats 3D lleva `cam`, con cuántos sobran y en cuáles quitarla primero; sale en los avisos de la vista previa (`review`) y el prompt de las pruebas pide la mitad de los beats sin `cam`. Hoy lo dispara todo guion que no sea recreación (91–100 %).
+- [ ] **Cámara quieta**, 2.ª parte (gráficos; necesita mirar fotogramas seguidos y probar con Rocco): comprobar que un beat sin `cam` no queda muerto (deriva suave de la cámara) con el mismo episodio con y sin `cam` en la mitad de los beats; antes/después a Luis.
+- [ ] **Cámara quieta**, 3.ª parte: cuando la 2.ª esté comprobada, que `testlane.autofix` quite solo el `cam` sobrante en las pruebas (mismo orden que propone `advice`) y medir el % visto de TikTok con y sin.
 - [ ] (de `viral_gap`) **Primeros planos en producción**: 0 % frente a 19–48 %. Hoy `camera: closeup`/`cam: face` es solo de pruebas (Luis, 15-12). Preparar antes/después con un plano de reacción a la cara en el remate y [?] preguntar a Luis si pasa a YouTube.
 - [ ] (revisión 21-12) **Personaje cortado por el borde** en planos laterales (`extra`): Earl a medias en «UNDER A LASAGNA» (lotería) y Gary en «YOUR WALLET SAYS YES» (botón rojo). Encuadrar a los DOS personajes en todos los planos que parte `shots.py`, también cuando andan.
 - [ ] Planos de reacción y contraplanos automáticos cuando habla un secundario o cae un remate.
@@ -135,3 +137,4 @@ Cuando no quede ninguna tarea `[ ]` (las `[?]` no cuentan), la ejecución de esa
 - 2026-12-21 01:10 · B1/B4/B8 · revisión plano a plano de los 3 vídeos del día (197 fotogramas) · arreglados rótulos sobre el personaje, impacto de noche, mueble que atraviesa y figurantes pegados; 6 tareas nuevas · subido a main (sin `motor-sync`: sin acceso a ORYNAX) · ver commit «Revisión de los vídeos del día»
 - 2026-12-21 02:40 · B3 · (chat de Luis) cámara en los extremos del giro: cabina del avión, ático, árbol de la calle; control en check_sets · subido a main
 - 2026-12-21 03:20 · B3 · (chat de Luis) suelo de delante con detalle según el tipo de suelo, en todos los escenarios · subido a main
+- 2026-12-21 03:30 · B4 · cámara quieta, 1.ª parte: aviso no bloqueante en `validate.advice` + vista previa + prompt de las pruebas (sin tocar gráficos: esta ejecución no tenía acceso a ORYNAX ni a la nave; `PARAR` no se pudo mirar) · subido a main (sin `motor-sync`: sin acceso a ORYNAX) · ver commit «B4: aviso de cámara quieta»
