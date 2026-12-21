@@ -1860,6 +1860,32 @@
         "publish_run": 50899519243
       },
       "note": "Producción automática (GitHub) 19:00. QA superado (40.03 s, -14.5 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (auto)"
+    },
+    {
+      "id": "2026-12-22-tailgate-truck-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 50921883204,
+      "render": {
+        "qa": "passed",
+        "duration_s": 51.3,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 83.3
+      },
+      "scheduled_at": "2026-12-22T01:23+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok",
+          "youtube"
+        ],
+        "youtube_via": "buffer",
+        "due_at": "2026-12-22T00:20:56.000Z",
+        "publish_run": 50921883204
+      },
+      "note": "Producción automática (GitHub) 01:23. QA superado (51.3 s, -13.9 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)"
     }
   ],
   "series_pending": []
