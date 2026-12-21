@@ -456,6 +456,8 @@ existentes que más afectan al humor: prohibido esperar Actions con `sleep` (usa
   **Llegar sin saltos** (`settle`): al acabar un recorrido andando o corriendo parte de la zancada en que iba y junta las piernas en 0,4 s,
   girando del rumbo a la postura de quieto y enderezando la inclinación de la carrera (antes pasaba a «de pie» en un fotograma).
   **Brazos relajados** (`relaxArms`): con el brazo abajo el codo se dobla ~17° hacia delante y la mano se adelanta un poco (colgaban rectos).
+  **Encuadre en los planos laterales**: el sitio del personaje en pantalla (fx) se toma con la cámara de su plano (`personWorld`), no con la del
+  central: en los laterales (±3,2 m) Earl quedaba a medias en el borde (lotería, «UNDER A LASAGNA»). La reverencia (`bow`) vuelve a subir.
 - **Avance inicial vivo**: el `teaser` ya no es una foto fija 0,7 s; el plano sigue moviéndose a media velocidad (`teaserLocal` en `Episode.tsx`), sin salirse de su escena.
 
 ## 10 mejoras del 20-12-2026 (Luis, 19:05: «haz las 10 mejoras»)

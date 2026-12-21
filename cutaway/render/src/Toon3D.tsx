@@ -368,7 +368,9 @@ export function travelWorld(name: string, p: Person3D, frac: number | undefined,
 }
 export function personWorld(name: string, fx: number, frac?: number, t = 0, shot = 0) {
   const d = camDef(name), f = frac ? fitPerson(name, frac) : { Z: d.stand, dy: 0 };
-  poseCamera(PCAM, d, 0, f.dy);
+  // 21-12-2026 (revisión: Earl a medias en el borde en los planos laterales): el sitio en pantalla (fx) se toma con la cámara de ESE plano;
+  // antes se tomaba con la del plano central y en los laterales (±3,2 m) el personaje acababa pegado al borde, cortado
+  poseCamera(PCAM, d, 0, f.dy, shot);
   let a = toScreen(new THREE.Vector3(0, 0, f.Z)).x, b = toScreen(new THREE.Vector3(1, 0, f.Z)).x;
   let X = (fx * W - a) / (b - a);
   // nunca fuera del encuadre aunque la cámara gire (misma regla que el 2D): el cuerpo entero dentro de la pantalla
