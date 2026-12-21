@@ -229,6 +229,7 @@ ciclo nuevo. Cualquier sesión que mejore el motor a mano: mira el candado antes
   redondeadas que dejan ver la camisa (`overShell`), y la camiseta de Earl sin la tabla plana del pecho. Lo añade `validate.hook_upgrades`;
   `check_sets` lo prueba. **Cuerpo `body_v2` = NORMA** (aprobado por Luis, 21-12-2026 15:09; lo añade `validate.hook_upgrades`): torso con forma (`torsoShape`), más ancho, hombros redondos,
   piernas con volumen, manos más grandes y zapatos con puntera; Earl, Rocco y Gary no cambian.
+  **Propuesta `hero_body`** (21-12-2026, pendiente de Luis; `ready: false`, no se activa sola): ese cuerpo en Earl, Rocco y Gary: piernas y brazos con más volumen, botas/zapatillas redondas con suela (`roundShoe`, misma altura de suela), hombros redondos y manos ×1,22 (`bigHands`); Gary además con el torso con forma y el cinturón a su medida.
   **Cinturones pegados al cuerpo** (Luis, 21-12-2026: «los cinturones se ven rarísimos, sobresalen del cuerpo»): `waistBelt` = aro elíptico
   que abraza la cintura con la hebilla delante, en Earl, Gary, la familia y el cinturón de servicio del policía (antes cajas más anchas y
   hondas que el tronco, como una bandeja).

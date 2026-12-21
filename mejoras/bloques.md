@@ -162,3 +162,4 @@ Cuando no quede ninguna tarea `[ ]` (las `[?]` no cuentan), la ejecución de esa
 - 2026-12-21 (sesión manual, B2 personajes): propuesta de aspecto `cast_v2` (ojos, flequillo, ropa redondeada, camiseta de Earl), inactiva hasta que Luis la apruebe.
 - 2026-12-21 (sesión manual, B2 personajes): cast_v2 aprobado y puesto de norma; propuesta body_v2 (cuerpos) inactiva hasta que Luis la apruebe.
 - 2026-12-21 (sesión manual, B2 personajes): body_v2 aprobado por Luis y puesto de norma.
+- 21-12-2026 15:50 · propuesta `hero_body` (cuerpo de Earl, Rocco y Gary) detrás de su nombre, sin activar; imagen antes/después enviada a Luis. 574 pruebas verdes.
