@@ -456,6 +456,8 @@ def hook_upgrades(ep: dict) -> list:
         ups.append("cast_v2")
     if clay_on(ep) and "body_v2" not in ups:   # cuerpos con forma (torso, hombros, piernas, manos, zapatos): norma desde el 21-12-2026 (aprobado por Luis, 15:09)
         ups.append("body_v2")
+    if clay_on(ep) and "hero_body" not in ups:   # el mismo cuerpo en Earl, Rocco y Gary: norma desde el 21-12-2026 (aprobado por Luis, 15:39)
+        ups.append("hero_body")
     return ups
 
 

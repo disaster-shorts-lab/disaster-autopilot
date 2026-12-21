@@ -34,6 +34,10 @@ import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeom
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 
 const W = 1080, H = 1920, Q = 0.75;   // 3D a 810×1440 y escalado: igual a la vista (comparado) y −30 % de tiempo
+/** `hd_3d` (21-12-2026, Luis: «que los vídeos se vean de más calidad»): el 3D se dibuja a la resolución final (1080×1920) en vez de al 75 %
+ *  y ampliado. Los efectos que se miden en píxeles (tinta, resplandor, nitidez, desenfoque) siguen en píxeles de 810 de ancho: se ven igual de
+ *  gruesos, solo que más finos y limpios. */
+const Qr = () => (has("hd_3d") ? 1 : Q);
 const shade = (c: number, k: number) => { const f = (v: number) => Math.max(0, Math.min(255, Math.round(v * k))); return (f(c >> 16) << 16) | (f((c >> 8) & 255) << 8) | f(c & 255); };
 const rnd = (i: number) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 
@@ -3974,13 +3978,14 @@ const buildSecondary = (k: Kit) => { const f = SECONDARIES[SECONDARY as keyof ty
 export const CAVITY = LOOK === "clay";   // el acabado nuevo lleva cavity; el actual sigue igual hasta que Luis elija
 type Post = { studio?: ReturnType<typeof studioUniforms>; rtC: THREE.WebGLRenderTarget; rtN: THREE.WebGLRenderTarget; rtG: THREE.WebGLRenderTarget; gmat: THREE.ShaderMaterial; mat: THREE.ShaderMaterial; quad: THREE.Mesh; scene: THREE.Scene; cam: THREE.OrthographicCamera; nmat: THREE.MeshNormalMaterial };
 function makePost(w: number, h: number): Post {
+  const rw = Math.min(w, W * Q), rh = Math.min(h, H * Q);   // píxel de referencia de los efectos (hd_3d: igual que a 810 de ancho)
   const opts = { type: THREE.HalfFloatType, samples: 0 } as const;
   const rtC = new THREE.WebGLRenderTarget(w, h, opts), rtN = new THREE.WebGLRenderTarget(w / 2, h / 2, { type: THREE.HalfFloatType, samples: 0 });   // normales a media resolución: la curvatura no necesita más
   // Resplandor a un cuarto de resolución (20-12-2026): es una mancha ancha y suave, así que calcularla en 1/16 de los píxeles y
   // ampliarla da la misma imagen (más limpia: sin el grano de las 12 muestras) y quita ~20 % del tiempo de cada fotograma 3D.
   const rtG = new THREE.WebGLRenderTarget(Math.round(w / 4), Math.round(h / 4), opts);
   const gmat = new THREE.ShaderMaterial({
-    uniforms: { tC: { value: rtC.texture }, px: { value: new THREE.Vector2(1 / w, 1 / h) } },
+    uniforms: { tC: { value: rtC.texture }, px: { value: new THREE.Vector2(1 / rw, 1 / rh) } },
     vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }",
     fragmentShader: `uniform sampler2D tC; uniform vec2 px; varying vec2 vUv;
       // lo que brilla (setas, gemas, neones, focos): 12 muestras en espiral de lo que pasa del umbral (19-12-2026)
@@ -3994,7 +3999,7 @@ function makePost(w: number, h: number): Post {
   const ink = !!studio && has("cartoon_ink");   // acabado de dibujos animados (20-12-2026, en prueba hasta que Luis lo apruebe)
   if (studio) rtC.depthTexture = studio.depthMap.value;
   const mat = new THREE.ShaderMaterial({
-    uniforms: { ...studio, tG: { value: rtG.texture }, tC: { value: rtC.texture }, tN: { value: rtN.texture }, px: { value: new THREE.Vector2(1 / w, 1 / h) }, pn: { value: new THREE.Vector2(2 / w, 2 / h) }, ...lookUniforms() },
+    uniforms: { ...studio, tG: { value: rtG.texture }, tC: { value: rtC.texture }, tN: { value: rtN.texture }, px: { value: new THREE.Vector2(1 / rw, 1 / rh) }, pn: { value: new THREE.Vector2(2 / rw, 2 / rh) }, ...lookUniforms() },
     vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }",
     fragmentShader: `uniform sampler2D tC; uniform sampler2D tN; uniform sampler2D tG; uniform vec2 px; uniform vec2 pn; varying vec2 vUv;
       ${studio ? studioShader : ""}
@@ -4446,7 +4451,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
     last.current = key;
     if (!rRef.current) {
       const r = new THREE.WebGLRenderer({ canvas: ref.current, antialias: false, alpha: true, preserveDrawingBuffer: true });
-      r.setSize(W * Q, H * Q, false); r.setPixelRatio(1); r.setClearColor(0x000000, 0); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; rRef.current = r;
+      r.setSize(W * Qr(), H * Qr(), false); r.setPixelRatio(1); r.setClearColor(0x000000, 0); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; rRef.current = r;
     }
     WEATHER.w = weather && !INDOOR.has(toonBase(b.name)) && !insert ? weather : "";   // la gente de fondo reacciona al tiempo (20-12-2026)
     b.ups.forEach((u) => u(t));
@@ -4720,7 +4725,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
     // fotograma (truco de rodaje): si no, el plano cercano lo corta y media pantalla se ve negra. Nunca paredes, suelos ni personajes.
     c.updateMatrixWorld(); for (const o of camBlockers(b.s, c.position, [e3.root, ...(e2 ? [e2.root] : [])])) if (o.visible) { o.visible = false; stOcc.push(o); }
     if (CAVITY) {
-      const p = pRef.current ??= makePost(W * Q, H * Q);
+      const p = pRef.current ??= makePost(W * Qr(), H * Qr());
       if (p.studio) {
         const base = toonBase(b.name);
         setStudio(p.studio, c, base, room, haze ?? HORIZON[base] ?? 0xe2f3ff, insert && b.focus ? [] : cast);
@@ -4739,7 +4744,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
     stOcc.forEach((o) => { o.visible = true; });
   });
   const blur = moveBlur(move, bt);
-  return <canvas ref={ref} width={W * Q} height={H * Q} style={{ position: "absolute", inset: 0, width: W, height: H, opacity, filter: blur > 0.3 ? `blur(${blur.toFixed(1)}px)` : undefined }} />;
+  return <canvas ref={ref} width={W * Qr()} height={H * Qr()} style={{ position: "absolute", inset: 0, width: W, height: H, opacity, filter: blur > 0.3 ? `blur(${blur.toFixed(1)}px)` : undefined }} />;
 };
 
 /** Escenario completo en 3D (Luis, 12-12-2026: «lo que se genere tiene que ser completo… no vale con generar solo la parte que se ve»):
