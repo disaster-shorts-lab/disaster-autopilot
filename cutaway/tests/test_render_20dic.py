@@ -252,3 +252,9 @@ def test_capture_and_final_encode_quality():
     assert run.CAPTURE_Q == ["--jpeg-quality=95", "--crf=12"]
     src = Path(run.__file__).read_text()
     assert '"-preset", "slow", "-crf", "16"' in src and src.count("*CAPTURE_Q") == 2
+
+
+def test_hd_3d_norm_keeps_effects_in_reference_pixels():
+    """21-12-2026: el 3D se dibuja a tamaño final; tinta, resplandor y nitidez se miden en píxeles de 810 de ancho."""
+    assert 'const Qr = () => (has("hd_3d") ? 1 : Q);' in TOON and "W * Q," not in TOON.replace("Math.min(w, W * Q)", "")
+    assert "const rw = Math.min(w, W * Q), rh = Math.min(h, H * Q);" in TOON and TOON.count("1 / rw, 1 / rh") == 2

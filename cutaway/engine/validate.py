@@ -458,6 +458,8 @@ def hook_upgrades(ep: dict) -> list:
         ups.append("body_v2")
     if clay_on(ep) and "hero_body" not in ups:   # el mismo cuerpo en Earl, Rocco y Gary: norma desde el 21-12-2026 (aprobado por Luis, 15:39)
         ups.append("hero_body")
+    if clay_on(ep) and "hd_3d" not in ups:   # 3D dibujado a 1080×1920 (antes al 75 % y ampliado): norma desde el 21-12-2026 (aprobado por Luis, 15:57)
+        ups.append("hd_3d")
     return ups
 
 
