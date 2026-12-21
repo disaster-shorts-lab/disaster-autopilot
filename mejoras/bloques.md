@@ -151,3 +151,4 @@ Cuando no quede ninguna tarea `[ ]` (las `[?]` no cuentan), la ejecución de esa
 - 2026-12-21 09:30 · B3 · (chat de Luis) tablas de las casas sin aros; peli en la pantalla del autocine · subido a main
 - 2026-12-21 (sesión manual, B3): aparcamientos (centro comercial, estadio, tailgate, autocine) con tema propio de relleno: coches, carritos, farolas y gente.
 - 2026-12-21 (sesión manual, B7 sonido): conversaciones con voces distintas: `says` dentro de la escena (frase en estilo directo con la voz y la boca del personaje), rechazo desde el 22-12 del diálogo contado de alguien en plano y de dos que hablen con la misma voz.
+- 2026-12-21 (sesión manual, B4 cámara): cámara de base quieta (quitada la deriva de poseCamera que deslizaba el suelo bajo personajes parados); voz del burlón a Sadachbia en los dos canales.
