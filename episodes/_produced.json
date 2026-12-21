@@ -1740,7 +1740,7 @@
       "lane": "test",
       "prueba": true,
       "status": "not_published",
-      "note": "Prueba no publicada: revisión visual: The location in frame 7 (a large crowd with stage lights) clearly contradicts the script's 'I hid on a roof', as the visual shows the character in an exposed, public setting rather than a secluded one. · (revisado por gemini/gemini-3-flash-preview)"
+      "note": "Prueba no publicada: no se pudo contar lo programado en Buffer: HTTP Error 429: Too Many Requests"
     },
     {
       "id": "2026-12-21-superbowl-host-01-en",
