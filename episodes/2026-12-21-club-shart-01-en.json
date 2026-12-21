@@ -1,0 +1,606 @@
+{
+ "episode_id": "2026-12-21-club-shart-01-en",
+ "title": "POV: You Sharted At The Club",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "club",
+ "format": "humor",
+ "captions_style": "karaoke",
+ "loop": true,
+ "experiment": "idea de Luis: cagarse en la discoteca; guerra mezquina con la encargada del baño; acciones nuevas (mancha, aguantarse, andar de pato, peste)",
+ "exp": {
+  "opening": "absurd_question",
+  "format": "spiral",
+  "ending": "loop",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "petty_war",
+  "pace": "fast",
+  "music": "club",
+  "topic": "us_satire",
+  "title": "pov",
+  "cast": "solo",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "quiet",
+  "places": "many"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "What if you sharted at the club?",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_club",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "WHAT IF YOU",
+      "hi": "SHARTED AT THE CLUB",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "panic",
+        "mood": "shock",
+        "x": 0.5
+       }
+      ],
+      "on": "What",
+      "lights": "party",
+      "bg": "toon_club"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "The bass drops. So does everything else.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_club",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE BASS",
+      "hi": "DROPS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "dance",
+        "mood": "happy",
+        "x": 0.5
+       }
+      ],
+      "on": "The",
+      "lights": "party",
+      "cam": "orbit",
+      "bg": "toon_club"
+     },
+     {
+      "head": "SO DOES",
+      "hi": "EVERYTHING ELSE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "clench",
+        "mood": "shock",
+        "x": 0.5,
+        "pants": "soiling",
+        "take": "eyes_pop"
+       }
+      ],
+      "on": "So",
+      "lights": "party",
+      "bg": "toon_club"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "You try to dance it off. The whole dance floor clears out like a fire drill.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_club",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU TRY TO",
+      "hi": "DANCE IT OFF",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "dance",
+        "mood": "smug",
+        "x": 0.5,
+        "pants": "soiled"
+       }
+      ],
+      "on": "You",
+      "lights": "party",
+      "fx": "stink",
+      "bg": "toon_club"
+     },
+     {
+      "head": "THE DANCE FLOOR",
+      "hi": "CLEARS OUT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "shrug",
+        "mood": "confused",
+        "x": 0.5,
+        "pants": "soiled"
+       }
+      ],
+      "on": "The",
+      "lights": "party",
+      "fx": "stink",
+      "cam": "crane",
+      "bg": "toon_club"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "The bathroom line is forty people deep. You waddle past every single one of them.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_clubhall",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE LINE IS",
+      "hi": "40 PEOPLE DEEP",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "clench",
+        "mood": "scared",
+        "x": 0.35,
+        "pants": "soiled"
+       }
+      ],
+      "on": "The",
+      "fx": "stink",
+      "bg": "toon_clubhall"
+     },
+     {
+      "head": "YOU WADDLE",
+      "hi": "PAST ALL OF THEM",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "walk",
+        "gait": "waddle",
+        "mood": "smug",
+        "x": 0.3,
+        "pants": "soiled",
+        "path": [
+         [
+          0.3,
+          0
+         ],
+         [
+          0.62,
+          -0.6
+         ]
+        ]
+       }
+      ],
+      "on": "You",
+      "fx": "stink",
+      "bg": "toon_clubhall"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "Inside, the bathroom attendant wants twenty bucks for one wet wipe.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_clubloo",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "ONE WET WIPE",
+      "hi": "20 BUCKS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "shrug",
+        "mood": "angry",
+        "x": 0.66,
+        "pants": "soiled"
+       }
+      ],
+      "on": "Inside",
+      "receipt": [
+       [
+        "1 WET WIPE",
+        "$20"
+       ],
+       [
+        "SERVICE FEE",
+        "$8"
+       ],
+       [
+        "TOTAL",
+        "$28"
+       ]
+      ],
+      "bg": "toon_clubloo"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "So you declare war. You steal every roll of toilet paper in the building.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_clubloo",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU DECLARE",
+      "hi": "WAR",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "point",
+        "mood": "angry",
+        "x": 0.66,
+        "pants": "soiled"
+       }
+      ],
+      "on": "So",
+      "vs": [
+       "EARL",
+       "HER"
+      ],
+      "bg": "toon_clubloo"
+     },
+     {
+      "head": "YOU STEAL",
+      "hi": "EVERY ROLL",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "grab",
+        "mood": "evil",
+        "x": 0.66,
+        "pants": "soiled"
+       }
+      ],
+      "on": "You",
+      "drop": "tp",
+      "bg": "toon_clubloo"
+     },
+     {
+      "head": "OF TOILET PAPER",
+      "hi": "IN THE BUILDING",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "cheer",
+        "mood": "evil",
+        "x": 0.66,
+        "pants": "soiled"
+       }
+      ],
+      "on": "toilet",
+      "bg": "toon_clubloo"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "She gets revenge. Your face goes up on the big screen: CODE BROWN.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_club",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "SHE GETS",
+      "hi": "REVENGE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "recoil",
+        "mood": "scared",
+        "x": 0.5,
+        "pants": "soiled"
+       }
+      ],
+      "on": "She",
+      "lights": "party",
+      "bg": "toon_club"
+     },
+     {
+      "head": "ON THE BIG SCREEN",
+      "hi": "CODE BROWN",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "cover",
+        "mood": "cry",
+        "x": 0.5,
+        "pants": "soiled"
+       }
+      ],
+      "on": "Your",
+      "lights": "party",
+      "tv": "CODE BROWN",
+      "fx": "stink",
+      "bg": "toon_club"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "Then the whole club starts copying your waddle. They call it the Brown Slide.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_club",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE WHOLE CLUB",
+      "hi": "COPIES YOUR WADDLE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "walk",
+        "gait": "waddle",
+        "mood": "happy",
+        "x": 0.32,
+        "pants": "soiled",
+        "path": [
+         [
+          0.32,
+          0
+         ],
+         [
+          0.66,
+          0
+         ]
+        ]
+       }
+      ],
+      "on": "Then",
+      "lights": "party",
+      "bg": "toon_club",
+      "fx": "clones"
+     },
+     {
+      "head": "THEY CALL IT",
+      "hi": "THE BROWN SLIDE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "cheer",
+        "mood": "smug",
+        "x": 0.5,
+        "pants": "soiled"
+       }
+      ],
+      "on": "They",
+      "lights": "party",
+      "chat": [
+       "THE BROWN SLIDE",
+       "bro is cooked",
+       "W EARL"
+      ],
+      "bg": "toon_club"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s9",
+   "narration": "Ten million views. A pants company wants you on late-night TV.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_club",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "TEN MILLION",
+      "hi": "VIEWS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "flex",
+        "mood": "smug",
+        "x": 0.5,
+        "pants": "soiled",
+        "take": "money_eyes"
+       }
+      ],
+      "on": "Ten",
+      "lights": "party",
+      "chart": "up",
+      "bg": "toon_club"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s10",
+   "narration": "But the attendant sues you for the toilet paper. The judge takes one sniff and rules for her.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_courtroom",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE ATTENDANT",
+      "hi": "SUES YOU",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "plead",
+        "mood": "scared",
+        "x": 0.5,
+        "pants": "soiled"
+       }
+      ],
+      "on": "But",
+      "stage": "trial:accused",
+      "bg": "toon_courtroom"
+     },
+     {
+      "head": "FOR THE",
+      "hi": "TOILET PAPER",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "shrug",
+        "mood": "confused",
+        "x": 0.5,
+        "pants": "soiled"
+       }
+      ],
+      "on": "for",
+      "bg": "toon_courtroom",
+      "stage": "trial:accused",
+      "fx": "stink"
+     },
+     {
+      "head": "THE JUDGE TAKES",
+      "hi": "ONE SNIFF",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "recoil",
+        "mood": "shock",
+        "x": 0.5,
+        "pants": "soiled"
+       }
+      ],
+      "on": "The",
+      "bg": "toon_courtroom",
+      "stage": "trial:gavel"
+     },
+     {
+      "head": "AND RULES",
+      "hi": "FOR HER",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "facepalm",
+        "mood": "cry",
+        "x": 0.5,
+        "pants": "soiled"
+       }
+      ],
+      "on": "rules",
+      "bg": "toon_courtroom",
+      "stamp": "GUILTY",
+      "stage": "trial:verdict"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s11",
+   "narration": "Now you sell stain-proof pants at 3 a.m. And every Friday, back at the club, you still wonder—",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_pantsad",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "STAIN-PROOF",
+      "hi": "PANTS AT 3 A.M.",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "point",
+        "mood": "smug",
+        "x": 0.5
+       }
+      ],
+      "on": "Now",
+      "bg": "toon_pantsad"
+     },
+     {
+      "head": "EVERY FRIDAY",
+      "hi": "YOU STILL WONDER",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "think",
+        "mood": "evil",
+        "x": 0.5
+       }
+      ],
+      "on": "And",
+      "bg": "toon_club",
+      "lights": "party"
+     }
+    ]
+   }
+  }
+ ],
+ "variety_exception": "Luis 21-12-2026: guion pedido por él (te cagas en una discoteca) para el hueco de Earl de las 00:00"
+}

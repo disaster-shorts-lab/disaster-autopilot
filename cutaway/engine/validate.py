@@ -1023,7 +1023,7 @@ def _channel_humor_rules(ep: dict, errs: list[str], ch: dict | None = None) -> N
         errs.append(f"channel.json: humor.secondary necesita character construido ({sorted(SECONDARIES)}) y voice")
 
 
-DROPS = {"boxes", "cans", "balls", "presents", "money", "pizza"}   # = Toon3D.tsx DROPS (caídas con física, 18-12-2026)
+DROPS = {"boxes", "cans", "balls", "presents", "money", "pizza", "tp"}   # = Toon3D.tsx DROPS (caídas con física, 18-12-2026)
 
 
 def _drop_rules(ep: dict, errs: list[str]) -> None:
@@ -1107,7 +1107,9 @@ STAGE_FROM = "2026-12-19"
 POSES_3D = ("stand", "talk", "point", "think", "shrug", "jump", "fall", "dance", "panic", "cheer", "facepalm", "cross_arms", "wave",
             "recoil", "plead", "look", "walk", "run", "sit", "stand_up", "drink", "open_door", "kneel", "flex", "scream", "salute", "stretch",
             "hang", "hide", "bow", "kiss", "sneak", "spin", "lie", "shiver", "punch", "hug", "phone", "cover", "clap", "give", "grab", "write",
-            "pull", "eat", "thumbs_up", "throw", "laugh")
+            "pull", "eat", "thumbs_up", "throw", "laugh", "clench")
+PANTS = ("soiling", "soiled")   # pantalón manchado (21-12-2026): crece en el beat / ya está
+GAITS = ("waddle",)   # andar de pato con pose walk (21-12-2026)
 HUMOR_TR = ("cut", "auto", "whippan", "punch", "spin", "swipe", "glitch", "iris", "smash", "blink", "whipv", "star")   # transiciones del humor (19-12-2026)
 _KIT_INDOOR: dict[str, bool] | None = None
 
@@ -1134,7 +1136,7 @@ def _kit_props() -> set[str]:
 LOOK_GRADES = ("base", "party", "boss", "power", "sad", "night", "sunset", "warm", "cool", "none", "sepia", "dream", "oldfilm")   # = Toon3D.GRADES
 GLANCES = ("left", "right", "up", "down", "cam")
 TAKES = ("eyes_pop", "jaw_drop", "steam", "heart_eyes", "money_eyes", "flat", "soul", "bighead", "frozen", "burnt", "float", "angel", "devil", "tiny")
-FX = ("fireworks", "boom", "zap", "hearts", "notes", "zzz", "cash", "clones")   # fireworks/boom/zap + Cartoon.STREAMS
+FX = ("fireworks", "boom", "zap", "hearts", "notes", "zzz", "cash", "clones", "stink")   # stink: peste con moscas (21-12-2026)   # fireworks/boom/zap + Cartoon.STREAMS
 LINES = ("speed", "focus")
 HATS = ("cowboy", "chef", "party", "helmet", "grad", "sunglasses")   # = Cartoon.HATS   # = Cartoon.TAKES
 RIDES = ("cart", "scooter", "bumper", "golf")   # = Cartoon.RIDES
@@ -1227,6 +1229,10 @@ def _look_rules(ep: dict, errs: list[str]) -> None:
                     errs.append(f"{where}: take «{g['take']}» no existe (hay: {', '.join(TAKES)})")
                 if g.get("ride") is not None and (g["ride"] not in RIDES or not in3d):
                     errs.append(f"{where}: ride «{g['ride']}» no existe o no es 3D (hay: {', '.join(RIDES)})")
+                if g.get("pants") is not None and (g["pants"] not in PANTS or not in3d or g.get("who", "earl") not in ("earl", "rocco", "main")):
+                    errs.append(f"{where}: pants «{g['pants']}»: solo {', '.join(PANTS)}, en 3D y en el protagonista")
+                if g.get("gait") is not None and (g["gait"] not in GAITS or g.get("pose") != "walk"):
+                    errs.append(f"{where}: gait «{g['gait']}»: solo {', '.join(GAITS)} y con pose walk")
                 if g.get("hat") is not None and g["hat"] not in HATS:
                     errs.append(f"{where}: hat «{g['hat']}» no existe (hay: {', '.join(HATS)})")
                 if g.get("think") is not None and (not isinstance(g["think"], str) or not 1 <= len(g["think"]) <= 24):

@@ -22,7 +22,7 @@ import { setStudio, studioShader, studioUniforms } from "./ClayDepth";
 import { coverage } from "./RayCoverage";
 import { sweep, SWEEP } from "./CutMotion";
 import { frameCast } from "./Framing";
-import { hatPass, SMASH_AT, buildBirds, buildStepDust, buildClones, buildCostumes, BOOM_AT, buildBoom, buildShock, buildSoul, buildStream, buildSweat, buildThink, buildZap, STREAMS, sweatOn, buildCrack, buildDizzy, buildEmanata, buildFireworks, buildMotes, buildPoof, buildRide, buildSmash, buildSpeed, cartoonPass, crackAt, dizzyOn, headWorld, popScale, takePass, throwArc, THROW_AT } from "./Cartoon";
+import { hatPass, SMASH_AT, buildBirds, buildStepDust, buildClones, buildCostumes, BOOM_AT, buildBoom, buildShock, buildSoul, buildStream, buildStink, buildSweat, buildThink, buildZap, STREAMS, sweatOn, buildCrack, buildDizzy, buildEmanata, buildFireworks, buildMotes, buildPoof, buildRide, buildSmash, buildSpeed, cartoonPass, crackAt, dizzyOn, headWorld, popScale, takePass, throwArc, THROW_AT } from "./Cartoon";
 import { has, cutFix } from "./upgrades";
 import { installKitSets, kitPiece, CROWD, WEATHER, type CrowdUp } from "./KitSets";
 import { animateStage, buildStage, fitStage, placeStage, stageFocus, stageStep, STAGES } from "./Stage3D";
@@ -347,7 +347,7 @@ const toScreen = (v: THREE.Vector3) => { const p = v.clone().project(PCAM); retu
  *  que él se mueve y que el sitio pasa). `path`: [[x de pantalla 0–1, profundidad en m (0 = su sitio, negativo = hacia el fondo)], …].
  *  Sin path, camina hacia el centro del plano. Al llegar se para (pose stand). Nunca sale de la sala ni pisa la calzada. */
 export type Travel = { X: number; Z: number; X0: number; Z0: number; heading: number; dist: number; arrived: boolean; tArrive: number };
-const WALK_MS = 1.3, RUN_MS = 3.4;
+const WALK_MS = 1.3, RUN_MS = 3.4, WADDLE_MS = 0.8;
 export function travelWorld(name: string, p: Person3D, frac: number | undefined, shot: number, room?: RoomDef, obst?: { x0: number; x1: number; z0: number; z1: number }[]): Travel | null {
   const run = p.pose === "run" || (p.pose === "fall" && !!p.path), walk = p.pose === "walk";   // fall con path: corre y resbala al llegar
   if (p.fixed || (!p.path && !run && !walk)) return null;   // `move` (deslizamiento antiguo en pantalla) manda: no se suma
@@ -356,7 +356,7 @@ export function travelWorld(name: string, p: Person3D, frac: number | undefined,
     if (room) return [Math.min(room.hx - 0.7, Math.max(-room.hx + 0.7, X)), Math.min(room.z1 - 1.4, Math.max(room.z0 + 0.8, Z))];
     const w = d.walk ?? [-30, 30]; return [Math.min(w[1], Math.max(w[0], X)), Math.max(-40, Math.min(base.Z + 1.5, Z))];
   };
-  const speed = run ? RUN_MS : WALK_MS;
+  const speed = run ? RUN_MS : p.gait === "waddle" ? WADDLE_MS : WALK_MS;   // andar de pato: más despacio
   let pts: [number, number][];
   if (p.path && p.path.length >= 2) pts = p.path.map(([fx, dz]) => lim(personWorld(name, fx, frac, 0, shot).X, base.Z + (dz ?? 0)));
   else { const dir = p.fx <= 0.5 ? 1 : -1; pts = [lim(base.X, base.Z), lim(base.X + dir * speed * (p.dur ?? 2), base.Z)]; }
@@ -2705,9 +2705,10 @@ export const TOON_SETS = Object.keys(SETS);
 export type Outfit = { kind?: "jersey" | "hero" | "hero_plus"; c1?: string; c2?: string; num?: string; scarf?: boolean };
 export type Person3D = { fx: number; pose: string; mood: string; prop?: string; bt: number; size?: number; face?: number; outfit?: Outfit;
   path?: [number, number][]; dur?: number; heading?: number; dist?: number; fixed?: boolean; turn?: number;
-  from?: string; glance?: string; cues?: [number, string][]; listen?: [number, string][]; pauses?: number[]; hat?: string; think?: string; take?: string; ride?: string; poof?: number; sign?: string; pov?: boolean; sides?: { left: string; right: string; talk?: string } };   // pose del beat anterior: la nueva se alcanza desde ella con un muelle (19-12-2026, movimiento de dibujos)
+  from?: string; glance?: string; cues?: [number, string][]; listen?: [number, string][]; pauses?: number[]; hat?: string; think?: string; take?: string; ride?: string; poof?: number; sign?: string; pov?: boolean; sides?: { left: string; right: string; talk?: string }; pants?: string; gait?: string };   // pose del beat anterior: la nueva se alcanza desde ella con un muelle (19-12-2026, movimiento de dibujos)
 const RIG: Record<string, [number, number, number, number, number, number]> = {   // brazo izq (hombro, codo), brazo der, inclinación cabeza, agacharse
   recoil: [71, 48, 85, 40, -17, 0], plead: [33, 86, 33, 86, 12, 0], look: [8, 10, 31, 75, -16, 0],
+  clench: [14, 20, 14, 20, 6, 0],   // aguantarse (21-12-2026): las manos van atrás en actArms; piernas juntas en bigPose
   stand: [8, 10, 8, 10, 0, 0], talk: [20, 60, -10, 5, 0, 0], point: [10, 15, 160, 10, -6, 0], think: [25, 120, 10, 20, -10, 0], shrug: [60, 110, 60, 110, 8, 0],
   jump: [165, 10, 165, 10, -8, 0], fall: [125, 40, 125, 40, 12, 0], dance: [135, 95, 40, 70, -10, 0],
   panic: [150, 30, 150, 30, 0, 6], cheer: [165, 10, 165, 10, -8, 0], facepalm: [10, 15, 120, 130, 14, 0], cross_arms: [60, 120, 60, 120, 0, 0], wave: [8, 10, 150, -40, 0, 0],
@@ -2723,7 +2724,7 @@ const RIG: Record<string, [number, number, number, number, number, number]> = { 
  *  y patalea en el suelo) y `dance` (baile de celebración). Las usan todos los humanos 3D (Earl, Rocco, Gary, la familia); los brazos
  *  salen de RIG y aquí se mueven el cuerpo y las piernas. Con cualquier otra pose deja el cuerpo derecho. */
 export const BIG_POSES = ["jump", "fall", "dance", "sit", "stand_up", "drink", "open_door", "kneel",
-  "lie", "hang", "hide", "sneak", "spin", "bow", "kiss", "pull", "shiver", "scream", "stretch", "flex", "punch"] as const;
+  "lie", "hang", "hide", "sneak", "spin", "bow", "kiss", "pull", "shiver", "scream", "stretch", "flex", "punch", "clench"] as const;
 /** Nombres que ya usan los guiones del canal (2D) y que en 3D eran «de pie»: ahora tienen su movimiento. */
 /** Figurantes del escenario (`person`/`seated`) que quedan pegados detrás de un personaje principal: a menos de ~0,6 m a los lados
  *  (algo más cuanto más al fondo) y hasta 3,2 m por detrás. Son los que en pantalla parecen un segundo personaje encima del primero. */
@@ -2748,16 +2749,56 @@ export function stackedBehind(set: THREE.Object3D, mains: { X: number; Z: number
 }
 
 export const POSE_ALIAS: Record<string, string> = { dead: "lie", faint: "lie", sleep: "lie", struggle: "pull", shock: "recoil", call: "phone",
-  pay: "give", sign: "write", yawn: "stretch", duck: "hide", tiptoe: "sneak", twirl: "spin", hold: "give", steal: "grab", cold: "shiver" };
+  pay: "give", sign: "write", yawn: "stretch", duck: "hide", tiptoe: "sneak", twirl: "spin", hold: "give", steal: "grab", cold: "shiver", hold_it: "clench", clutch: "clench" };
 export const POSES_3D = ["stand", "talk", "point", "think", "shrug", "jump", "fall", "dance", "panic", "cheer", "facepalm", "cross_arms", "wave",
   "recoil", "plead", "look", "walk", "run", "sit", "stand_up", "drink", "open_door", "kneel", "flex", "scream", "salute", "stretch", "hang", "hide",
-  "bow", "kiss", "sneak", "spin", "lie", "shiver", "punch", "hug", "phone", "cover", "clap", "give", "grab", "write", "pull", "eat", "thumbs_up", "throw", "laugh"] as const;
+  "bow", "kiss", "sneak", "spin", "lie", "shiver", "punch", "hug", "phone", "cover", "clap", "give", "grab", "write", "pull", "eat", "thumbs_up", "throw", "laugh", "clench"] as const;
 /** Acciones de la vida diaria (19-12-2026, Luis: «que puedan estar sentados, que se levanten, abrir una puerta, beber agua…»).
  *  `sit` (sentado en una silla que aparece debajo: nunca flota), `stand_up` (se levanta de la silla en 0,7 s), `drink` (se lleva la
  *  botella o el vaso a la boca, echa la cabeza atrás y baja; en bucle de 2,2 s) y `open_door` (alarga el brazo y empuja la puerta del
  *  beat `door`). Brazos y cabeza salen de aquí; piernas y cuerpo, de bigPose. */
 type ArmPair = { sh: THREE.Object3D; el: THREE.Object3D };
 /** Lo que el plano frontal de RIG no puede: llevar la mano hacia delante (a la boca, al pomo, a las rodillas). */
+/** Andar de pato (`"gait": "waddle"` con `pose: walk`, 21-12-2026): piernas abiertas y rígidas, el cuerpo se balancea de lado a lado
+ *  en cada paso y los brazos se abren para no perder el equilibrio. Se aplica encima del paso normal (los pies siguen pisando). */
+export function waddle(p: Person3D, body: THREE.Object3D, torso: THREE.Object3D, L: Leg, R: Leg, LA: ArmPair, RA: ArmPair) {
+  if (p.gait !== "waddle" || p.pose !== "walk") return;
+  const c = Math.sin((p.dist ?? 0) * WALK_K + 0.9);
+  L.hip.rotation.z -= 0.2; R.hip.rotation.z += 0.2; L.knee.rotation.x *= 0.35; R.knee.rotation.x *= 0.35;
+  body.rotation.z = 0.15 * c; torso.rotation.z = -0.06 * c; torso.rotation.x = 0.08;
+  LA.sh.rotation.z = -0.55 - 0.1 * c; RA.sh.rotation.z = 0.55 - 0.1 * c; LA.el.rotation.z = 0.35; RA.el.rotation.z = -0.35;
+}
+/** Pantalón manchado (`"pants": "soiling" | "soiled"`, 21-12-2026, vídeo de la discoteca): mancha marrón en el culo y por detrás y
+ *  por dentro de los muslos, con churretes que bajan por las piernas. Con `soiling` crece en el beat (0,9 s) y gotea; con `soiled` ya está.
+ *  Se ve de frente (franja por dentro de las piernas) y de lado/espaldas (el culo y los churretes). */
+export function soilPants(k: Kit, body: THREE.Object3D, L: Leg, R: Leg, hipY: number, legX: number, thighR: number, thighLen: number) {
+  const C = 0x8a561c, g: THREE.Object3D[] = [], drips: THREE.Object3D[] = [];
+  const seat = k.ball(0.2, C, 0, hipY - 0.03, -0.1, body); seat.scale.set(1.25, 0.72, 0.62); g.push(seat);
+  const bulge = k.ball(0.11, C, 0, hipY - 0.07, -0.17, body); bulge.scale.set(1.1, 0.9, 0.8); g.push(bulge);   // el bulto
+  [[-0.09, 0.02, -0.16], [0.1, -0.05, -0.15], [0.02, -0.12, -0.17], [-0.12, -0.1, -0.13]].forEach(([bx, by, bz], i) => { const sp = k.ball(0.045 + 0.012 * i, 0x4a2a0c, bx, hipY + by, bz, body); sp.scale.set(1.3, 0.8, 0.5); g.push(sp); });   // manchurrones más oscuros
+  ([[L, 1], [R, -1]] as [Leg, number][]).forEach(([lg, side]) => {
+    // manga marrón por detrás y por dentro del muslo (de dentro-delante a fuera-detrás): de frente se ve la franja de dentro
+    const a0 = side > 0 ? Math.PI * 0.32 : Math.PI * 0.62, geo = new THREE.CylinderGeometry(thighR * 1.07, thighR * 1.03, thighLen * 0.8, 18, 1, true, a0, Math.PI * 1.06);
+    geo.translate(0, -thighLen * 0.4, 0);
+    const m = new THREE.Mesh(geo, T(C)); m.material.side = THREE.DoubleSide; m.castShadow = true; lg.hip.add(m); g.push(m);
+    for (let i = 0; i < 2; i++) {   // churretes que bajan por la pierna
+      const d = k.mesh(new THREE.CapsuleGeometry(0.022, 0.16, 4, 8), C, side * (0.035 + 0.05 * i), 0, -thighR * (0.75 - 0.3 * i), 0.01, lg.knee);
+      d.userData.y0 = -0.02 - 0.05 * i; drips.push(d); g.push(d);
+    }
+  });
+  g.forEach((o) => { o.visible = false; });
+  return (p: Person3D, t: number) => {
+    const on = p.pants === "soiling" || p.pants === "soiled"; g.forEach((o) => { o.visible = on; }); if (!on) return;
+    if (p.pants === "soiling" && !["walk", "run"].includes(p.pose)) {   // se da la vuelta para mirarse el culo: así se ve la mancha y vuelve (0,45–1,9 s)
+      const b0 = p.bt, k1 = Math.min(1, Math.max(0, (b0 - 0.45) / 0.3)), k2 = Math.min(1, Math.max(0, (b0 - 1.6) / 0.3)), kk = k1 * (1 - k2);
+      body.rotation.y += (Math.PI * 0.78) * (kk * kk * (3 - 2 * kk)); }
+    const u = p.pants === "soiling" ? Math.min(1, Math.max(0, (p.bt - 0.15) / 0.9)) : 1, e = u * u * (3 - 2 * u);
+    seat.scale.set(1.25 * (0.3 + 0.7 * e), 0.72 * (0.3 + 0.7 * e), 0.62 * (0.5 + 0.5 * e)); bulge.scale.setScalar(Math.max(0.01, e));
+    g.forEach((o) => { if ((o as THREE.Mesh).geometry instanceof THREE.CylinderGeometry) o.scale.set(1, Math.max(0.01, e), 1); });
+    drips.forEach((d, i) => { const run = Math.max(0, Math.min(1, (p.bt - 0.6 - 0.25 * i) / 1.2 + (p.pants === "soiled" ? 1 : 0)));
+      d.visible = run > 0.02; d.scale.set(1, Math.max(0.05, run), 1); d.position.y = (d.userData.y0 as number) - 0.09 * run + 0.004 * Math.sin(t * 2 + i); });
+  };
+}
 export function actArms(p0: { pose: string; bt: number }, LA: ArmPair, RA: ArmPair) {
   const p = POSE_ALIAS[p0.pose] ? { ...p0, pose: POSE_ALIAS[p0.pose] } : p0;
   const e = spring(Math.max(0, p.bt) + 0.06), bt = Math.max(0, p.bt), both = (f: (A: ArmPair, s: number) => void) => { f(LA, -1); f(RA, 1); };
@@ -2793,6 +2834,8 @@ export function actArms(p0: { pose: string; bt: number }, LA: ArmPair, RA: ArmPa
       LA.sh.rotation.set(-0.1 * e, 0, -0.2); LA.el.rotation.set(-0.35 * e, 0, 0); return;   // la palma en la frente; el otro brazo cuelga
     case "think": RA.sh.rotation.set(-0.88 * e - 0.1, 0, 0.3 * e); RA.el.rotation.set(-2.2 * e + 0.06 * Math.sin(bt * 5), 0, -0.4 * e);   // la mano en la barbilla, dando golpecitos
       LA.sh.rotation.set(-0.5 * e, 0, -0.22 * e); LA.el.rotation.set(-1.55 * e, 0, 0.55 * e); return;   // el otro brazo cruzado debajo
+    case "clench": both((A, s) => { const q = 0.05 * Math.sin(bt * 29 + s);   // aguantarse (21-12-2026): las dos manos al trasero, temblando
+      A.sh.rotation.set(0.62 * e + q, 0, s * 0.22 * e); A.el.rotation.set(0.32 * e, 0, -s * 0.85 * e); }); return;
     case "plead": both((A, s) => { A.sh.rotation.set(-1.2 * e, 0, s * 0.12); A.el.rotation.set(-0.95 * e + 0.12 * Math.sin(bt * 13), 0, -s * 0.42 * e); }); return;   // manos juntas delante, temblando «please»
   }
   if (p.pose === "drink") {
@@ -3013,6 +3056,10 @@ function bigPoseInner(pose0: string, bt: number, t: number, body: THREE.Object3D
       const k = ez * ez * (3 - 2 * ez); body.rotation.x = -1.5 * k; body.position.y = 0.17 * k + 0.004 * Math.sin(t * 2); L.hip.rotation.x = R.hip.rotation.x = -0.05 * k; return; }
     case "hang": body.position.y = 0.22 * e + 0.02 * Math.sin(t * 1.9); body.rotation.z = 0.07 * Math.sin(t * 1.9);
       L.hip.rotation.x = 0.18 * Math.sin(t * 1.9 + 0.5); R.hip.rotation.x = 0.18 * Math.sin(t * 1.9 + 1.5); L.knee.rotation.x = R.knee.rotation.x = 0.25; return;
+    case "clench": {   // aguantarse (21-12-2026): rodillas juntas, un poco agachado, de puntillas a ratos y temblando de arriba abajo
+      const sq = Math.max(0, Math.sin(bt * 5.3)) ** 3, k2 = e * (1 - 0.6 * sq);
+      L.hip.rotation.set(-0.16 * k2, 0, 0.13 * e); R.hip.rotation.set(-0.16 * k2, 0, -0.13 * e); L.knee.rotation.x = R.knee.rotation.x = 0.3 * k2;
+      body.position.y = -0.03 * k2 + 0.035 * sq + 0.006 * Math.sin(bt * 41); torso.rotation.x = 0.1 * e; torso.rotation.z = 0.02 * Math.sin(bt * 33); return; }
     case "hide": body.position.y = -0.4 * e; L.hip.rotation.x = R.hip.rotation.x = -1.25 * e; L.knee.rotation.x = R.knee.rotation.x = 2.0 * e;
       torso.rotation.x = 0.35 * e; torso.rotation.z = 0.012 * Math.sin(t * 50); return;
     case "sneak": { const c = Math.sin(t * 3.2); body.position.y = -0.07 + 0.02 * Math.abs(c); torso.rotation.x = 0.22;
@@ -3204,6 +3251,7 @@ function buildEarl3D(k: Kit) {
     const knee = k.group(0, -0.34, 0, hip); k.cyl(HB ? 0.1 : 0.09, HB ? 0.088 : 0.085, 0.3, JE, 0, -0.15, 0, knee);
     if (HB) roundShoe(k, knee, BO, -0.36, 0.07, 0.08, 0.17); else k.box(0.18, 0.1, 0.3, BO, 0, -0.31, 0.07, 0.05, knee); return { hip, knee }; };
   const L = leg(-0.11), R = leg(0.11);
+  const soil = soilPants(k, body, L, R, 0.7, 0.11, HB ? 0.118 : 0.095, 0.34);   // pantalón manchado (21-12-2026)
   const torso = k.group(0, 0.7, 0, body);
   const shirt = new THREE.Mesh(new THREE.CapsuleGeometry(0.26, 0.32, 6, 16), P); shirt.position.y = 0.33; shirt.scale.set(1.05, 1, 0.8); shirt.castShadow = true; shirt.add(new THREE.Mesh(shirt.geometry, OUT(0.035))); torso.add(shirt);
   const kit = teamKit(k, torso, 0.26, 0.33, 1.08, 0.98);   // equipación de parodia (S4)
@@ -3311,6 +3359,8 @@ function buildEarl3D(k: Kit) {
       }
     }
     actArms(p, LA, RA);   // brazos hacia delante de las acciones (beber, abrir la puerta, sentado)
+    waddle(p, body, torso, L, R, LA, RA);   // andar de pato (21-12-2026)
+    soil(p, t);   // pantalón manchado
     head.rotation.z = deg(r[4]) * kk * 0.6 + 0.03 * Math.sin(t * 3); head.position.y = 0.62 + 0.008 * Math.sin(t * 2.2);
     const squeeze = has("squash_stretch") ? squash(p.bt, p.pose, p.mood) : 0;
     torso.scale.set(1 + squeeze * 0.4, 1 + 0.012 * Math.sin(t * 2.2) - squeeze, 1 + squeeze * 0.4);
@@ -3358,6 +3408,7 @@ function buildRocco3D(k: Kit, v: RaccoonVar = {}) {
     const knee = k.group(0, -0.3, 0, hip); k.cyl(HB ? 0.1 : 0.095, HB ? 0.085 : 0.08, 0.26, FUR, 0, -0.13, 0, knee);
     if (HB) roundShoe(k, knee, DARK, -0.31, 0.06, 0.068, 0.15); else k.box(0.17, 0.08, 0.26, DARK, 0, -0.27, 0.06, 0.04, knee); return { hip, knee }; };
   const L = leg(-0.12), R = leg(0.12);
+  const soil = soilPants(k, body, L, R, 0.62, 0.12, HB ? 0.115 : 0.1, 0.3);   // pantalón manchado (21-12-2026)
   const torso = k.group(0, 0.62, 0, body);
   const hoodie = new THREE.Mesh(new THREE.CapsuleGeometry(0.27, 0.3, 6, 16), T(HOOD)); hoodie.position.y = 0.33; hoodie.scale.set(1.08, 1, 0.85); hoodie.castShadow = true;
   hoodie.add(new THREE.Mesh(hoodie.geometry, OUT(0.035))); torso.add(hoodie);
@@ -3465,6 +3516,8 @@ function buildRocco3D(k: Kit, v: RaccoonVar = {}) {
     }
     tail.rotation.set(0.15 * Math.sin(t * 2.4), 0.35 * Math.sin(t * (run ? 9 : 3.1)), 0);   // la cola no para
     actArms(p, LA, RA);   // brazos hacia delante de las acciones (beber, abrir la puerta, sentado)
+    waddle(p, body, torso, L, R, LA, RA);   // andar de pato (21-12-2026)
+    soil(p, t);   // pantalón manchado
     head.rotation.z = deg(r[4]) * kk * 0.6 + 0.03 * Math.sin(t * 3); head.position.y = 0.66 + 0.008 * Math.sin(t * 2.2);
     const squeeze = has("squash_stretch") ? squash(p.bt, p.pose, p.mood) : 0;
     torso.scale.set(1 + squeeze * 0.4, 1 + 0.012 * Math.sin(t * 2.2) - squeeze, 1 + squeeze * 0.4);
@@ -3575,6 +3628,7 @@ function buildGary3D(k: Kit) {
       if (r[0] < 25 && r[2] < 25 && (p.prop ?? "clipboard") === "clipboard") { LA.sh.rotation.set(-0.5, 0, -0.15); LA.el.rotation.set(-1.25, 0, 0); }   // de pie: la carpeta contra el pecho
     }
     actArms(p, LA, RA);   // brazos hacia delante de las acciones (beber, abrir la puerta, sentado)
+    waddle(p, body, torso, L, R, LA, RA);   // andar de pato (21-12-2026)
     head.rotation.z = deg(r[4]) * kk * 0.6 + 0.02 * Math.sin(t * 2.6); head.position.y = 0.62 + 0.006 * Math.sin(t * 2.0); head.rotation.x = -0.05;   // barbilla alta
     torso.scale.set(1, 1 + 0.01 * Math.sin(t * 2.0), 1);
     const prop = p.prop ?? "clipboard";
@@ -3764,6 +3818,7 @@ function buildFamily3D(k: Kit, who: string) {
       else { LA.sh.rotation.set(0, 0, -deg(r[0]) * kk); LA.el.rotation.set(0, 0, -deg(r[1]) * kk); RA.sh.rotation.set(0, 0, deg(r[2]) * kk); RA.el.rotation.set(0, 0, deg(r[3]) * kk); relaxArms(LA, RA, r, kk); }
     }
     actArms(p, LA, RA);   // brazos hacia delante de las acciones (beber, abrir la puerta, sentado)
+    waddle(p, body, torso, L, R, LA, RA);   // andar de pato (21-12-2026)
     head.rotation.z = deg(r[4]) * kk * 0.6 + 0.02 * Math.sin(t * 2.4); head.position.y = 0.62 + 0.006 * Math.sin(t * 2.0);
     torso.scale.set(1, 1 + 0.012 * Math.sin(t * 2.0), 1);
     drawFace(faceOf(p), open, t);
@@ -4280,7 +4335,7 @@ export const moveBlur = (move: string | undefined, u: number) => (move === "whip
 /** Caídas con física de verdad (18-12-2026, punto 4: «objetos que caen y rebotan»): campo `drop` del beat. Una lluvia de objetos del
  *  chiste cae desde 3–5 m a los lados y por detrás del protagonista (nunca delante ni encima de él), rebota en el suelo y se queda.
  *  La simulación (Rapier) se calcula entera al construir: mismo resultado en cada trozo del render y en Actions. */
-export const DROPS = ["boxes", "cans", "balls", "presents", "money", "pizza"] as const;
+export const DROPS = ["boxes", "cans", "balls", "presents", "money", "pizza", "tp"] as const;
 function buildDrop(k: Kit, kind: string, X: number, Z: number, seed: number) {
   const g = k.group(0, 0, 0); g.userData.air = true;
   const r = (i: number) => { const v = Math.sin((seed + 1) * 91.7 + i * 12.9898) * 43758.5453; return v - Math.floor(v); };
@@ -4294,6 +4349,7 @@ function buildDrop(k: Kit, kind: string, X: number, Z: number, seed: number) {
     else if (kind === "presents") { m = k.box(0.38, 0.3, 0.38, [0xd6262e, 0x2e8b3a, 0x2a6ad6][i % 3], x, y, z, 0.03, g); k.box(0.4, 0.06, 0.08, 0xffd23a, 0, 0, 0, 0.01, m); k.box(0.08, 0.32, 0.4, 0xffd23a, 0, 0, 0, 0.01, m); }
     else if (kind === "money") m = k.box(0.3, 0.02, 0.14, 0x5aa04a, x, y, z, 0.005, g);
     else if (kind === "pizza") m = k.box(0.5, 0.06, 0.5, 0xd8b08a, x, y, z, 0.02, g);
+    else if (kind === "tp") { m = k.cyl(0.075, 0.075, 0.12, 0xfaf8f2, x, y, z, g, 16); k.cyl(0.026, 0.026, 0.125, 0x9a7a5a, 0, 0, 0, m as THREE.Group, 10); }   // rollos de papel higiénico (21-12-2026)
     else m = k.box(0.42, 0.34, 0.42, 0xc8955a, x, y, z, 0.03, g);   // cajas de cartón
     m.rotation.set(r(i + 5) * 3, r(i + 7) * 3, r(i + 9) * 3);
     objs.push(m);
@@ -4336,6 +4392,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
   const boom = useMemo(() => owned(b.s, () => fxKind === "boom" ? buildBoom(b.s) : null), [b, fxKind]);
   const zap = useMemo(() => owned(b.s, () => fxKind === "zap" ? buildZap(b.s, OUTSET) : null), [b, fxKind]);
   const stream = useMemo(() => owned(b.s, () => fxKind && STREAMS[fxKind] ? buildStream(b.s, OUTSET, fxKind) : null), [b, fxKind]);
+  const stink = useMemo(() => owned(b.s, () => fxKind === "stink" ? buildStink(b.s, OUTSET) : null), [b, fxKind]);   // peste (21-12-2026)
   const shock = useMemo(() => buildShock(b.s, OUTSET), [b]);
   const soul = useMemo(() => e3 ? buildSoul(b.s, e3.root) : null, [b, e3]);
   const clones = useMemo(() => owned(b.s, () => e3 && fxKind === "clones" ? buildClones(b.s, e3.root) : null), [b, e3, fxKind]);
@@ -4586,6 +4643,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
       boom?.update(!insert, w1.X, w1.Z, hero.fx > 0.5 ? -1 : 1, bt);
       zap?.update(!insert, w1.X, w1.Z, t);
       stream?.update(!insert, hw, t);
+      stink?.update(!insert, w1.X, w1.Z, t);
       soul?.update(!insert && hero.take === "soul", hero.bt, t);
       costumes?.update(insert ? undefined : hero.take, hero.bt, t);
       clones?.update(!insert, bt);
@@ -4600,7 +4658,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
         e3.root.updateMatrixWorld(true); e3.root.traverse((o) => { if (o.userData.handRig) { const q = o.getWorldPosition(new THREE.Vector3()); if (q.y > hy) { hy = q.y; hp.copy(q); } } });
         signObj.visible = !insert; signObj.position.set(hp.x, hp.y + 0.3, hp.z + 0.05); signObj.rotation.set(0, 0, 0.06 * Math.sin(t * 2.5));
       }
-    } else { stepDust.update(false, 0, 0, 0, false, t); costumes?.update(undefined, 0, t); clones?.update(false, 0); think?.update(null, 0, 1); sweat.update(false, null, t); boom?.update(false, 0, 0, 1, 0); zap?.update(false, 0, 0, t); stream?.update(false, null, t); shock.update(0, 0, -1); soul?.update(false, 0, t); dizzy.update(false, null, t); ema.update(undefined, null, 0, 1); crack.update(false, 0, 0, -1); fireworks?.update(false, 0, 0, 0); thrown.g.visible = false; ride?.update(false, 0, 0, 0, 0); speed?.update(false, 0, 0, 0, 0, t); poof.update(false, 0, 0, -1); smashObj?.update(false, 0, 0, 0); if (signObj) signObj.visible = false; if (tvObj) tvObj.visible = false; }
+    } else { stepDust.update(false, 0, 0, 0, false, t); costumes?.update(undefined, 0, t); clones?.update(false, 0); think?.update(null, 0, 1); sweat.update(false, null, t); boom?.update(false, 0, 0, 1, 0); zap?.update(false, 0, 0, t); stream?.update(false, null, t); stink?.update(false, 0, 0, t); shock.update(0, 0, -1); soul?.update(false, 0, t); dizzy.update(false, null, t); ema.update(undefined, null, 0, 1); crack.update(false, 0, 0, -1); fireworks?.update(false, 0, 0, 0); thrown.g.visible = false; ride?.update(false, 0, 0, 0, 0); speed?.update(false, 0, 0, 0, 0, t); poof.update(false, 0, 0, -1); smashObj?.update(false, 0, 0, 0); if (signObj) signObj.visible = false; if (tvObj) tvObj.visible = false; }
     sides?.forEach((q, i) => {
       if (!q) return; const on = !!(hero?.sides && w1 && !insert && !hero.pov); q.a.root.visible = on; q.tag.visible = on; if (!on) return;
       const side = i ? 1 : -1, talk = hero!.sides!.talk === (i ? "right" : "left"), X = w1!.X + side * 0.62, Z = w1!.Z + 0.12;
@@ -4610,10 +4668,11 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
       q.tag.position.set(X, hover - 0.12, Z + 0.45); q.tag.rotation.set(0, 0, 0);
     });
     { // la gente del sitio mira al protagonista cuando hace algo gordo (19-12-2026)
-      const gagBig = !!hero && (!!hero.take || ["boom", "zap", "clones", "fireworks"].includes(String(fxKind)) || !!smash);   // los gags también hacen girarse a la gente (19-12-2026)
+      const gagBig = !!hero && (!!hero.take || ["boom", "zap", "clones", "fireworks", "stink"].includes(String(fxKind)) || !!smash);   // los gags también hacen girarse a la gente (19-12-2026)
       const big = !!hero && !insert && (gagBig || ["fall", "dance", "jump", "cheer", "scared"].includes(String(hero.pose)) || ["shock", "angry", "scared", "evil", "love"].includes(String(hero.mood)) || !!drop);
       CROWD.on = big && !!w1; CROWD.x = w1?.X ?? 0; CROWD.z = w1?.Z ?? 0; CROWD.since = t - (hero?.bt ?? 0);
-      CROWD.strong = !!hero && (hero.pose === "fall" || hero.mood === "shock" || !!drop || fxKind === "boom" || fxKind === "zap" || !!smash);
+      CROWD.stink = !!hero && !insert && fxKind === "stink";   // con peste la gente se aparta tapándose la nariz (21-12-2026)
+      CROWD.strong = !CROWD.stink && !!hero && (hero.pose === "fall" || hero.mood === "shock" || !!drop || fxKind === "boom" || fxKind === "zap" || !!smash);
       if (CROWD.on) b.ups.forEach((u) => { if ((u as CrowdUp).crowd) u(t); });
     }
     ex.forEach((c, i) => {   // a ±0,95 m de Earl y un poco por detrás; se esconde si choca con algo del escenario

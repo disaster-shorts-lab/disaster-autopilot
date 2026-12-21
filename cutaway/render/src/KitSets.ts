@@ -22,7 +22,7 @@ import { noise } from "./Natural";
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type O = Record<string, any>;
 /** Hacia dónde mira la gente del escenario (lo rellena Toon3D en cada fotograma, antes de llamar a las ups marcadas `crowd`). */
-export const CROWD = { on: false, x: 0, z: 0, since: 0, strong: false };
+export const CROWD = { on: false, x: 0, z: 0, since: 0, strong: false, stink: false };   // stink: se apartan tapándose la nariz (21-12-2026)
 /** Clima del beat en un exterior (lo pone Toon3D antes de animar el sitio): la gente de fondo reacciona a la lluvia, la nieve y el viento. */
 export const WEATHER = { w: "" };
 export type CrowdUp = ((t: number) => void) & { crowd?: boolean };
@@ -235,6 +235,7 @@ function crowdMesh(A: O, k: O, parent: O, fans: Fan[], anim: string, phones: boo
         let w = Math.atan2(dx, dz) - f.ry; w = Math.atan2(Math.sin(w), Math.cos(w)); w = Math.max(-1.1, Math.min(1.1, w));   // como mucho de lado
         ry = f.ry + w * e;
         if (CROWD.strong) { a = a + (2.75 + 0.08 * Math.sin(t * 7 + ph) - a) * e; fx = fx * (1 - e); lift *= 1 - e; lean = -0.14 * e; }
+        if (CROWD.stink && d < 10) { ry = f.ry + (w - Math.sign(w || 1) * 1.6) * e; lift *= 1 - e; fx = -2.2 * e; a = 0.3 * e + a * (1 - e); }   // sin inclinarse: el grupo no crece y no choca con lo de al lado   // peste: se giran y se tapan la nariz
       }
       P.compose(V.set(f.x, f.y + lift, f.z), R.setFromEuler(E.set(lean, ry, sh)), S);
       const base = f.sit ? 0.12 : 0.8;   // sentado: sin piernas (las tapa la fila de delante)
@@ -631,6 +632,10 @@ export const PROPS: Record<string, PropFn> = {
         const dx = F.x - g.position.x, dz = F.z - g.position.z, d = Math.hypot(dx, dz); if (d > 13 || d < 0.6) return;
         const lag = 0.18 + (ph % 1) * 0.35 + d * 0.03, e0 = Math.min(1, Math.max(0, (t - F.since - lag) / 0.3)), e = e0 * e0 * (3 - 2 * e0);
         let want = Math.atan2(dx, dz) - g.rotation.y; want = Math.atan2(Math.sin(want), Math.cos(want));
+        if (F.stink && d < 9) {   // peste (21-12-2026): le dan la espalda a medias, se echan hacia atrás y se tapan la nariz
+          const away = want + (want > 0 ? -1 : 1) * Math.PI * 0.62; g.rotation.y += away * e; g.rotation.x = 0.14 * e;
+          if (gesto) { gesto.rotation.x = -2.35 * e - 0.05 * Math.sin(t * 9 + ph); gesto.rotation.z = -0.45 * e; }
+          return; }
         g.rotation.y += want * e; g.rotation.x = -0.1 * e * (F.strong ? 1 : 0.5); };
       (look as CrowdUp).crowd = true; k.ups.push(look); } },
   tank(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "vehicle"); const c = C(o, "c", 0x6a7a3a), d = A.shade(c, 0.75);
@@ -770,6 +775,34 @@ export const PROPS: Record<string, PropFn> = {
   dumbbells(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "rack"); k.box(1.6, 0.8, 0.5, 0x2a2a30, 0, 0.4, 0, 0.03, g); for (let i = 0; i < 6; i++) { const xx = -0.65 + i * 0.26; const b = k.cyl(0.02, 0.02, 0.3, 0xb8bcc4, xx, 0.9, 0, g, 8); b.rotation.x = Math.PI / 2; [-1, 1].forEach((s) => k.ball(0.06, 0x1d1d22, xx, 0.9, s * 0.15, g)); } void o; },
   hoop(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "pole"); k.box(0.18, 3.0, 0.18, 0x6a6e76, 0, 1.5, 0, 0.02, g); k.box(0.12, 0.12, 0.7, 0x6a6e76, 0, 2.95, 0.35, 0.02, g); k.box(1.8, 1.05, 0.05, 0xf4f4f2, 0, 3.3, 0.72, 0.02, g); k.box(0.6, 0.45, 0.02, 0xd6262e, 0, 3.15, 0.75, 0.005, g);
     const r = new A.THREE.Mesh(new A.THREE.TorusGeometry(0.23, 0.02, 8, 24), A.T(0xff6a1a)); r.rotation.x = Math.PI / 2; r.position.set(0, 3.05, 1.0); g.add(r); void o; },
+  // Baño de la discoteca (21-12-2026, vídeo de Earl «What if you sharted at the club?»)
+  loo_stalls(A, k, x, z, ry, o) { const n = o.n ?? 4, w = 1.05, g = G(k, x, z, ry, "fixture"), P = C(o, "c", 0x2a1f3a), D = C(o, "door", 0x3f2c5e);
+    for (let i = 0; i <= n; i++) { const px = (i - n / 2) * w; k.box(0.05, 1.85, 1.4, P, px, 1.08, 0, 0.01, g); k.cyl(0.03, 0.03, 0.16, 0xb8bcc4, px, 0.08, 0.66, g, 8); k.cyl(0.03, 0.03, 0.16, 0xb8bcc4, px, 0.08, -0.66, g, 8); }
+    k.box(n * w + 0.05, 0.05, 0.06, 0xb8bcc4, 0, 2.03, 0.72, 0.01, g);
+    for (let i = 0; i < n; i++) { const cx = (i - (n - 1) / 2) * w, broken = i === (o.broken ?? 1);
+      k.box(w - 0.08, 1.8, 0.05, D, cx, 1.06, 0.7, 0.02, g); k.box(w - 0.06, 0.03, 0.06, 0xff3ad0, cx, 1.97, 0.71, 0.005, g); glow(A, k.box(w - 0.06, 0.03, 0.06, 0xff3ad0, cx, 0.17, 0.71, 0.005, g), 0xff3ad0, 0.8);
+      k.box(0.03, 0.12, 0.05, 0xd8dade, cx + w / 2 - 0.16, 1.05, 0.74, 0.005, g);
+      const lb = A.label(k, broken ? ["OUT OF", "ORDER"] : [String(i + 1)], broken ? 0.62 : 0.24, broken ? 0.34 : 0.24, broken ? "#ffd23a" : "#ff3ad0", "#1d1d22", 0, 0, 0); lb.removeFromParent(); lb.position.set(cx, 1.5, 0.735); lb.rotation.z = broken ? 0.12 : 0; g.add(lb);
+      const tl = k.group(cx, 0, -0.3, g); k.box(0.4, 0.4, 0.5, 0xf8f8f6, 0, 0.2, 0.05, 0.12, tl); k.cyl(0.22, 0.2, 0.08, 0xf8f8f6, 0, 0.44, 0.1, tl, 18); }
+  },
+  hand_dryer(A, k, x, z, ry, o) { const g = k.group(x, o.y ?? 1.25, z); g.userData.air = true; g.rotation.y = ry;
+    k.box(0.32, 0.34, 0.2, 0xc8ccd2, 0, 0, 0, 0.06, g); k.cyl(0.04, 0.05, 0.1, 0x8a8e96, 0, -0.2, 0.04, g, 12); k.box(0.12, 0.05, 0.01, 0x1d1d22, 0, 0.05, 0.105, 0.005, g);
+    const lb = A.label(k, [o.text ?? "PUSH"], 0.22, 0.08, "#d6262e", "#ffffff", 0, 0, 0); lb.removeFromParent(); lb.position.set(0, -0.06, 0.105); g.add(lb); },
+  attendant_tray(A, k, x, z, ry, o) { const w = o.w ?? 1.5, g = G(k, x, z, ry, "counter");
+    k.box(w, 0.95, 0.55, C(o, "c", 0x1d1a28), 0, 0.475, 0, 0.03, g); k.box(w + 0.04, 0.04, 0.6, 0xd8b04a, 0, 0.97, 0, 0.01, g);
+    const cols = [0x3a7ad6, 0xd6262e, 0xffd23a, 0x8a4ad6, 0x2e9b5a];
+    for (let i = 0; i < 5; i++) { const bx = -w / 2 + 0.18 + i * 0.12; k.cyl(0.035, 0.04, 0.16, cols[i], bx, 1.07, -0.12, g, 10); k.cyl(0.015, 0.015, 0.04, 0x1d1d22, bx, 1.17, -0.12, g, 8); }   // colonias
+    k.cyl(0.11, 0.08, 0.07, 0xf4f4f2, 0.05, 1.03, 0.1, g, 16); for (let i = 0; i < 6; i++) k.ball(0.022, [0xffffff, 0x8ad0ff][i % 2], 0.05 + 0.05 * Math.cos(i), 1.08, 0.1 + 0.05 * Math.sin(i), g);   // caramelos de menta
+    for (let i = 0; i < 4; i++) { k.cyl(0.006, 0.006, 0.14, 0xffffff, w / 2 - 0.55 + i * 0.05, 1.06, 0.12, g, 6); k.ball(0.03, [0xff3ad0, 0x3ad0ff, 0xffd23a, 0x8aff6a][i], w / 2 - 0.55 + i * 0.05, 1.14, 0.12, g); }   // piruletas
+    for (let i = 0; i < 3; i++) k.box(0.26, 0.05, 0.18, 0xfaf6ee, w / 2 - 0.25, 1.01 + i * 0.05, -0.12, 0.02, g);   // toallitas
+    const jar = new A.THREE.Mesh(new A.THREE.CylinderGeometry(0.09, 0.09, 0.2, 16), A.T(0xcfe9ff, 0.35)); jar.position.set(w / 2 - 0.22, 1.09, 0.14); g.add(jar); k.box(0.1, 0.07, 0.03, 0x5aa04a, w / 2 - 0.22, 1.04, 0.14, 0.005, g);
+    const tag = A.label(k, [o.text ?? "TIPS"], 0.2, 0.09, "#ffffff", "#1d1d22", 0, 0, 0); tag.removeFromParent(); tag.position.set(w / 2 - 0.22, 1.1, 0.235); g.add(tag);
+    const price = A.label(k, o.price ?? ["1 WET WIPE", "$20"], 0.5, 0.3, "#ffd23a", "#d6262e", 0, 0, 0); price.removeFromParent(); price.position.set(-w / 2 + 0.35, 0.68, 0.285); g.add(price); },
+  pants_display(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "rack"); const cols = [C(o, "c", 0xc8a46a), 0x3d5f99, 0x6a5a4a];
+    k.box(2.2, 0.08, 0.6, 0xd8dade, 0, 0.04, 0, 0.02, g);
+    cols.forEach((c, i) => { const px = (i - 1) * 0.72; k.cyl(0.02, 0.02, 0.2, 0xb8bcc4, px, 0.18, 0, g, 8);
+      [-1, 1].forEach((sd) => k.cyl(0.075, 0.065, 0.82, c, px + sd * 0.09, 0.7, 0, g, 12)); k.box(0.36, 0.2, 0.2, c, px, 1.18, 0, 0.06, g); k.box(0.37, 0.04, 0.21, 0x3a2a1a, px, 1.25, 0, 0.01, g); });
+    const lb = A.label(k, o.text ?? ["STAIN", "PROOF"], 0.9, 0.36, "#d6262e", "#ffffff", 0, 0, 0); lb.removeFromParent(); lb.position.set(0, 1.55, 0.05); lb.userData.air = true; g.add(lb); },
   toilet(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "fixture"); k.box(0.4, 0.4, 0.5, 0xf8f8f6, 0, 0.2, 0.05, 0.12, g); k.cyl(0.22, 0.2, 0.08, 0xf8f8f6, 0, 0.44, 0.1, g, 18); k.box(0.45, 0.4, 0.18, 0xf8f8f6, 0, 0.62, -0.2, 0.05, g); void o; },
   bathtub(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "fixture"); k.box(1.7, 0.55, 0.8, 0xf8f8f6, 0, 0.275, 0, 0.15, g); const w = k.box(1.5, 0.02, 0.6, 0x8ac8f0, 0, 0.5, 0, 0.005, g); w.material = A.T(0x9fd8ff, 0.3); k.cyl(0.02, 0.02, 0.25, 0xb8bcc4, -0.75, 0.65, 0, g, 8); void o; },
   sink_vanity(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "counter"); k.box(1.0, 0.85, 0.5, C(o, "c", 0xf2f2ee), 0, 0.425, 0, 0.03, g); k.cyl(0.18, 0.15, 0.06, 0xf8f8f6, 0, 0.88, 0.02, g, 18); k.cyl(0.015, 0.015, 0.2, 0xb8bcc4, 0, 0.98, -0.18, g, 8);
