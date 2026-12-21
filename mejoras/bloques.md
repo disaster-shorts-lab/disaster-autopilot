@@ -167,3 +167,4 @@ Cuando no quede ninguna tarea `[ ]` (las `[?]` no cuentan), la ejecución de esa
 - 21-12-2026 16:00 · `hero_body` = NORMA (Luis 15:39); calidad de codificación: captura JPEG 95 %, intermedio CRF 12, final CRF 16 slow 10 Mb/s; propuesta `hd_3d` (3D a 1080×1920) sin activar. 575 pruebas, check_sets 0.
 - 21-12-2026 16:10 · `hd_3d` = NORMA (Luis 15:57): 3D a 1080×1920, efectos en píxeles de referencia; producciones adelantadas 1 h (3 h 29 min antes de cada salida). 576 pruebas, check_sets 0.
 - 21-12-2026 17:00 · vídeo de la discoteca (idea de Luis): pantalón manchado, clench, waddle, fx stink con moscas y gente tapándose la nariz, drop tp, sitios clubloo y pantsad, sonidos.
+- 21-12-2026 20:40 · Papá Noel (idea de Luis): reparto `santa`, gorro `santa`, renos, trineo, chimenea, elfos y sitios xmasden/santayard/elfcourt; auto-produce publica desde el commit revisado. Vídeo santa-burglar para el 22-12 a las 19:00.
