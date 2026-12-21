@@ -1,0 +1,323 @@
+{
+ "episode_id": "2026-12-21-honest-elevator-01-en",
+ "lane": "test",
+ "test_slot": "2026-12-21T18:00:00+01:00",
+ "title": "What If an Elevator Read Your History?",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "pursuit",
+ "format": "humor",
+ "upgrades": [
+  "impact_particles"
+ ],
+ "captions_style": "karaoke",
+ "loop": false,
+ "experiment": "escritura a mano por Claude tras fallar las IAs gratuitas (429/503)",
+ "exp": {
+  "opening": "action_open",
+  "format": "pov_paranoia",
+  "ending": "twist",
+  "fact": "none",
+  "length": "free",
+  "pov": "first",
+  "joke": "escalation",
+  "pace": "beat_pause",
+  "music": "pursuit",
+  "topic": "us_satire",
+  "title": "what_if",
+  "cast": "crowd",
+  "upgrade": "impact_particles",
+  "camera": "closeup",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "quiet",
+  "places": "many"
+ },
+ "variety_exception": "POV paranoia con primeros planos: Earl atrapado con un altavoz sincero.",
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "I got stuck in an elevator with a brutally honest speaker.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_elevator",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "STUCK",
+      "hi": "HERE",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "scared",
+       "x": 0.5,
+       "prop": "coffee"
+      },
+      "bg": "toon_elevator"
+     },
+     {
+      "head": "A HONEST",
+      "hi": "SPEAKER",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "recoil",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_elevator",
+      "cam": "face",
+      "on": "honest"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "It read my search history out loud to my boss.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_office",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "MY SEARCH",
+      "hi": "HISTORY",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "plead",
+       "mood": "scared",
+       "x": 0.5
+      },
+      "bg": "toon_office"
+     },
+     {
+      "head": "READ TO",
+      "hi": "MY BOSS",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "facepalm",
+       "mood": "cry",
+       "x": 0.5
+      },
+      "bg": "toon_office",
+      "on": "boss"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "I escaped through the vents and landed in a gas station.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_gasstation",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "CRAWLING",
+      "hi": "IN VENTS",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "sneak",
+       "mood": "scared",
+       "x": 0.5
+      },
+      "bg": "toon_gasstation"
+     },
+     {
+      "head": "LANDING IN",
+      "hi": "A GAS STATION",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "fall",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_gasstation",
+      "cam": "face",
+      "on": "landed"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "A chef flipped shrimp until they spelled my credit score.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_hibachi",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "SHRIMP SPELLS",
+      "hi": "MY SCORE",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "confused",
+       "x": 0.5
+      },
+      "bg": "toon_hibachi"
+     },
+     {
+      "head": "CREDIT",
+      "hi": "SCORE",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cry",
+       "mood": "sad",
+       "x": 0.5
+      },
+      "bg": "toon_hibachi",
+      "on": "credit"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "NASA launched my embarrassment into space on a tiny rocket.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_spacecenter",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "NASA LAUNCHES",
+      "hi": "MY SHAME",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_spacecenter"
+     },
+     {
+      "head": "ON A TINY",
+      "hi": "ROCKET",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "scared",
+       "x": 0.5
+      },
+      "bg": "toon_spacecenter",
+      "cam": "face",
+      "on": "tiny"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "I landed on a beach and a crab asked for my password.",
+   "framing": true,
+   "pace": "slow",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_beach",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "LANDING ON",
+      "hi": "A BEACH",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "fall",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_beach"
+     },
+     {
+      "head": "A CRAB WANTS",
+      "hi": "MY PASSWORD",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "plead",
+       "mood": "confused",
+       "x": 0.5
+      },
+      "bg": "toon_beach",
+      "on": "crab"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "Now the elevator works for me and charges rent.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_ceooffice",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "THE ELEVATOR",
+      "hi": "WORKS FOR ME",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "smug",
+       "x": 0.5
+      },
+      "bg": "toon_ceooffice"
+     },
+     {
+      "head": "AND CHARGES",
+      "hi": "RENT",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "flex",
+       "mood": "evil",
+       "x": 0.5
+      },
+      "bg": "toon_ceooffice",
+      "cam": "face",
+      "on": "rent"
+     }
+    ]
+   },
+   "reveal": true
+  }
+ ],
+ "written_by": "claude (a mano, a petición de Luis)",
+ "prueba": true,
+ "idea": {
+  "key": "manual/2026-12-21-elevator",
+  "title": "POV: A brutally honest elevator speaker reads your search history"
+ }
+}

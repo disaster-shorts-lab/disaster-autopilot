@@ -1,0 +1,326 @@
+{
+ "episode_id": "2026-12-21-mailbox-mayor-01-en",
+ "lane": "test",
+ "test_slot": "2026-12-21T14:00:00+01:00",
+ "title": "What If You Voted Yes by Accident?",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "pursuit",
+ "format": "humor",
+ "upgrades": [
+  "impact_particles"
+ ],
+ "captions_style": "karaoke",
+ "loop": false,
+ "experiment": "escritura a mano por Claude tras fallar las IAs gratuitas (429/503)",
+ "exp": {
+  "opening": "teaser",
+  "format": "pov_paranoia",
+  "ending": "twist",
+  "fact": "none",
+  "length": "free",
+  "pov": "first",
+  "joke": "escalation",
+  "pace": "beat_pause",
+  "music": "pursuit",
+  "topic": "us_satire",
+  "title": "what_if",
+  "cast": "crowd",
+  "upgrade": "impact_particles",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "quiet",
+  "places": "many"
+ },
+ "variety_exception": "POV paranoia: Earl vota sin querer y acaba viviendo en su buzón.",
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "I accidentally voted yes on a law about my mailbox.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_hoahall",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "VOTING YES",
+      "hi": "ON A LAW",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "confused",
+       "x": 0.5
+      },
+      "bg": "toon_hoahall"
+     },
+     {
+      "head": "ABOUT MY",
+      "hi": "MAILBOX",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_hoahall",
+      "cam": "orbit",
+      "on": "mailbox"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "My neighbor photographed it like a crime scene.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_suburbstreet",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "PHOTOGRAPHING",
+      "hi": "MY MAILBOX",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "recoil",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_suburbstreet",
+      "cam": "track"
+     },
+     {
+      "head": "A CRIME",
+      "hi": "SCENE",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "scared",
+       "x": 0.5
+      },
+      "bg": "toon_suburbstreet",
+      "on": "crime"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "I ran across lawns while sprinklers chased me.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_frontyard",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "RUNNING ACROSS",
+      "hi": "LAWNS",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "run",
+       "mood": "scared",
+       "x": 0.5
+      },
+      "bg": "toon_frontyard",
+      "cam": "track"
+     },
+     {
+      "head": "SPRINKLERS",
+      "hi": "CHASING ME",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "scared",
+       "x": 0.5
+      },
+      "bg": "toon_frontyard",
+      "on": "sprinklers"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "A gas station hot dog offered me legal advice.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_gasstation",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "A HOT DOG",
+      "hi": "GIVES ADVICE",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "think",
+       "mood": "confused",
+       "x": 0.5,
+       "prop": "hotdog"
+      },
+      "bg": "toon_gasstation",
+      "cam": "orbit"
+     },
+     {
+      "head": "LEGAL",
+      "hi": "ADVICE",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "smug",
+       "x": 0.5
+      },
+      "bg": "toon_gasstation",
+      "on": "legal"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "The whole DMV line cheered and made me mayor of the mailbox.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_dmvline",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "THE DMV LINE",
+      "hi": "CHEERS",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "happy",
+       "x": 0.5
+      },
+      "bg": "toon_dmvline",
+      "cam": "crane"
+     },
+     {
+      "head": "MAYOR OF",
+      "hi": "THE MAILBOX",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "flex",
+       "mood": "smug",
+       "x": 0.5
+      },
+      "bg": "toon_dmvline",
+      "on": "mayor"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "The mailbox won the election and exiled me from my lawn.",
+   "framing": true,
+   "pace": "slow",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_townsquare",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "THE MAILBOX",
+      "hi": "WINS",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "scream",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_townsquare",
+      "cam": "orbit"
+     },
+     {
+      "head": "EXILED FROM",
+      "hi": "MY LAWN",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cry",
+       "mood": "sad",
+       "x": 0.5
+      },
+      "bg": "toon_townsquare",
+      "on": "exiled"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "Now I live inside the mailbox and pay it rent.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_frontyard",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "LIVING IN",
+      "hi": "THE MAILBOX",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "hide",
+       "mood": "smug",
+       "x": 0.5
+      },
+      "bg": "toon_frontyard",
+      "cam": "crane"
+     },
+     {
+      "head": "PAYING IT",
+      "hi": "RENT",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "give",
+       "mood": "cry",
+       "x": 0.5
+      },
+      "bg": "toon_frontyard",
+      "on": "rent"
+     }
+    ]
+   },
+   "reveal": true
+  }
+ ],
+ "written_by": "claude (a mano, a petición de Luis)",
+ "prueba": true,
+ "idea": {
+  "key": "manual/2026-12-21-mailbox",
+  "title": "POV: You vote yes on a law about your mailbox"
+ }
+}
