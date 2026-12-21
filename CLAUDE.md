@@ -12,7 +12,7 @@ YouTube y los de prueba de TikTok e Instagram».
   de lo que Luis quiere (las secciones ⭐ de arriba que sigan vigentes, «Humor de Earl», «Qué ideas elige Luis para el humor» de
   `cutaway/EPISODE_FORMAT.md`, el experimento del plan y lo que funcionó en `_performance.json`). Las premisas, borradores y guiones de las
   IAs gratuitas de la nave y de ChatGPT (`guiones/propuestos/…`) **ya no se usan como guion ni como premisa**: como mucho se miran para
-  no repetir un tema. Una idea que dé Luis en persona manda siempre.
+  no repetir un tema. Sí valen como lista de ideas las que escribió Claude y aprobó Luis (`foco-us_satire.json`, `ideas/serie/`). Una idea que dé Luis en persona manda siempre.
 - **Pruebas (solo TikTok e Instagram)**: también las escribe Claude. Su tarea diaria «Guiones de las pruebas» deja los guiones en
   `episodes/cola/` (ORYNAX: `motor/episodes/cola/`), 3 del día + 1 de reserva por canal; cada hueco coge el más antiguo
   (`testlane.take_queued`) y GitHub hace lo demás (render, QA, revisión visual, Buffer). Vídeo rechazado → sale el siguiente de la cola.
