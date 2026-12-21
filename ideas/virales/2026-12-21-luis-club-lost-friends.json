@@ -1,0 +1,264 @@
+{
+ "url": "(vídeo de TikTok mandado por Luis, @decoded.universe)",
+ "slot": "earl-19:00-23dic",
+ "model": "Claude (fotogramas + subtítulos; sin audio transcrito)",
+ "title": "POV: drunk and lost your friends at the club",
+ "duration_s": 70.9,
+ "why_viral": "POV en segunda persona con una decisión tonta que escala sin parar (barra → bailarín → público → micro → 400 amigos → rueda de reconocimiento → conga → piso lleno) y un giro final por mensaje del móvil con cifra absurda. Plano nuevo cada ~1,5 s, subtítulo palabra a palabra enorme, gentío en casi todos los planos.",
+ "hook": {
+  "first_seconds": "Vista cenital de la pista llena de gente; él solo en medio.",
+  "on_screen_text": "una palabra cada vez",
+  "technique": "situación reconocible (perder a los amigos) + decisión tonta inmediata"
+ },
+ "structure": [
+  {
+   "t0": 0,
+   "label": "hook",
+   "what": "borracho y perdido en la discoteca, sin amigos"
+  },
+  {
+   "t0": 5,
+   "label": "decisión tonta",
+   "what": "se sube a la barra para verlo todo, cero segundos pensando"
+  },
+  {
+   "t0": 13,
+   "label": "malentendido",
+   "what": "la discoteca cree que es bailarín: billetes, el portero tira 20"
+  },
+  {
+   "t0": 20,
+   "label": "escalada 1",
+   "what": "grita a sus amigos, nadie entiende, se tira al público"
+  },
+  {
+   "t0": 27,
+   "label": "escalada 2",
+   "what": "el público le lleva al DJ, coge el micro, para la música"
+  },
+  {
+   "t0": 33,
+   "label": "escalada 3",
+   "what": "400 desconocidos dicen ser sus amigos; ronda a su cuenta"
+  },
+  {
+   "t0": 41,
+   "label": "escalada 4",
+   "what": "el portero los pone en fila como en comisaría: él es el sospechoso"
+  },
+  {
+   "t0": 47,
+   "label": "escalada 5",
+   "what": "cierran, 400 le siguen a casa en conga; un poli también"
+  },
+  {
+   "t0": 55,
+   "label": "escalada 6",
+   "what": "se meten en su piso diminuto: alguien en su ducha"
+  },
+  {
+   "t0": 61,
+   "label": "giro",
+   "what": "le vibra el móvil: sus amigos se fueron hace 2 h; 400 amigos y cuenta de 3.000 $"
+  }
+ ],
+ "pacing": {
+  "words_per_second": 2.47,
+  "cuts": 47,
+  "avg_shot_s": 1.51,
+  "camera_always_moving": false,
+  "captions": "centro, una palabra, mayúsculas, blanca con la palabra clave en amarillo",
+  "voice": "narrador rápido y seco, tacos",
+  "music": "sin música marcada; ambiente de discoteca"
+ },
+ "shots": [
+  {
+   "t0": 0.0,
+   "t1": 0.97
+  },
+  {
+   "t0": 0.97,
+   "t1": 2.9
+  },
+  {
+   "t0": 2.9,
+   "t1": 3.97
+  },
+  {
+   "t0": 3.97,
+   "t1": 5
+  },
+  {
+   "t0": 5,
+   "t1": 6.4
+  },
+  {
+   "t0": 6.4,
+   "t1": 7.6
+  },
+  {
+   "t0": 7.6,
+   "t1": 9.37
+  },
+  {
+   "t0": 9.37,
+   "t1": 10.4
+  },
+  {
+   "t0": 10.4,
+   "t1": 11.13
+  },
+  {
+   "t0": 11.13,
+   "t1": 12.8
+  },
+  {
+   "t0": 12.8,
+   "t1": 14.27
+  },
+  {
+   "t0": 14.27,
+   "t1": 15.87
+  },
+  {
+   "t0": 15.87,
+   "t1": 16.67
+  },
+  {
+   "t0": 16.67,
+   "t1": 17.6
+  },
+  {
+   "t0": 17.6,
+   "t1": 18.57
+  },
+  {
+   "t0": 18.57,
+   "t1": 20.1
+  },
+  {
+   "t0": 20.1,
+   "t1": 21.93
+  },
+  {
+   "t0": 21.93,
+   "t1": 23.53
+  },
+  {
+   "t0": 23.53,
+   "t1": 24.73
+  },
+  {
+   "t0": 24.73,
+   "t1": 26.5
+  },
+  {
+   "t0": 26.5,
+   "t1": 27.7
+  },
+  {
+   "t0": 27.7,
+   "t1": 28.7
+  },
+  {
+   "t0": 28.7,
+   "t1": 30.27
+  },
+  {
+   "t0": 30.27,
+   "t1": 32.4
+  },
+  {
+   "t0": 32.4,
+   "t1": 33.7
+  },
+  {
+   "t0": 33.7,
+   "t1": 35.87
+  },
+  {
+   "t0": 35.87,
+   "t1": 37.13
+  },
+  {
+   "t0": 37.13,
+   "t1": 38.73
+  },
+  {
+   "t0": 38.73,
+   "t1": 41.13
+  },
+  {
+   "t0": 41.13,
+   "t1": 42.57
+  },
+  {
+   "t0": 42.57,
+   "t1": 43.6
+  },
+  {
+   "t0": 43.6,
+   "t1": 45.83
+  },
+  {
+   "t0": 45.83,
+   "t1": 46.67
+  },
+  {
+   "t0": 46.67,
+   "t1": 48.5
+  },
+  {
+   "t0": 48.5,
+   "t1": 50.3
+  },
+  {
+   "t0": 50.3,
+   "t1": 51.3
+  },
+  {
+   "t0": 51.3,
+   "t1": 52.17
+  },
+  {
+   "t0": 52.17,
+   "t1": 53.77
+  },
+  {
+   "t0": 53.77,
+   "t1": 55.87
+  },
+  {
+   "t0": 55.87,
+   "t1": 57.3
+  },
+  {
+   "t0": 57.3,
+   "t1": 59.07
+  },
+  {
+   "t0": 59.07,
+   "t1": 60.1
+  },
+  {
+   "t0": 60.1,
+   "t1": 60.83
+  },
+  {
+   "t0": 60.83,
+   "t1": 62.33
+  },
+  {
+   "t0": 62.33,
+   "t1": 64.43
+  },
+  {
+   "t0": 64.43,
+   "t1": 66.9
+  },
+  {
+   "t0": 66.9,
+   "t1": 70.9
+  }
+ ]
+}
