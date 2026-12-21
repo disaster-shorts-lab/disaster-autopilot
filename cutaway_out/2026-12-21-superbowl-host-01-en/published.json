@@ -8,8 +8,53 @@
       "post_id": "N5xawbHuFFY",
       "url": "https://youtube.com/shorts/N5xawbHuFFY",
       "privacy": "private"
+    },
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b29621623b8fbe7248aed48",
+      "cover_s": 6.9
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b29621721c36aa74b519cf8",
+      "cover_s": 6.9
     }
   },
-  "due_at": "2026-12-21T17:57:30.000Z",
-  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1797871051/mayday/episodes/2026-12-21-superbowl-host-01-en/043c84032c986ce30445.mp4"
+  "due_at": "2026-12-21T17:58:56.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1797871051/mayday/episodes/2026-12-21-superbowl-host-01-en/043c84032c986ce30445.mp4",
+  "buffer_channels": {
+    "tiktok": "6b05ae0e8541f09ecb8b6c2a",
+    "instagram": "6b05ad748541f09ecb8b6569",
+    "youtube": "6b05ac708541f09ecb8b5935",
+    "_org": "6b05ac27e0a49f2581de88a0"
+  },
+  "history": [
+    {
+      "mode": "later",
+      "due_at": "2026-12-21T17:57:30.000Z",
+      "posts": {
+        "youtube": {
+          "ok": true,
+          "via": "direct",
+          "post_id": "N5xawbHuFFY",
+          "url": "https://youtube.com/shorts/N5xawbHuFFY",
+          "privacy": "private"
+        },
+        "instagram": {
+          "ok": true,
+          "via": "buffer",
+          "post_id": "6b29621623b8fbe7248aed48",
+          "cover_s": 6.9
+        },
+        "tiktok": {
+          "ok": true,
+          "via": "buffer",
+          "post_id": "6b29621721c36aa74b519cf8",
+          "cover_s": 6.9
+        }
+      }
+    }
+  ]
 }
