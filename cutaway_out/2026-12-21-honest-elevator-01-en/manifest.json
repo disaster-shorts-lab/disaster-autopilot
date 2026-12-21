@@ -1,0 +1,74 @@
+{
+  "episode_id": "2026-12-21-honest-elevator-01-en",
+  "title": "What If an Elevator Read Your History?",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.986,
+  "duration_s": 26.17,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 4.47
+    },
+    {
+      "id": "s2",
+      "start_s": 4.47,
+      "seconds": 3.8
+    },
+    {
+      "id": "s3",
+      "start_s": 8.27,
+      "seconds": 2.73
+    },
+    {
+      "id": "s4",
+      "start_s": 11.0,
+      "seconds": 4.23
+    },
+    {
+      "id": "s5",
+      "start_s": 15.23,
+      "seconds": 3.8
+    },
+    {
+      "id": "s6",
+      "start_s": 19.03,
+      "seconds": 3.87
+    },
+    {
+      "id": "s7",
+      "start_s": 22.9,
+      "seconds": 3.27
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 9.83,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 86.6,
+      "local_moving_pct": 86.6,
+      "dead_pct": 13.4,
+      "longest_dead_s": 0.43,
+      "moving_area_pct": 19.1,
+      "composition_change_s": 1.63,
+      "hard_cuts": 1
+    },
+    "duration_s": 26.17,
+    "lufs": -14.3,
+    "size_mb": 19.0
+  },
+  "audio_sync": {
+    "cuts": 6,
+    "on_beat_pct": 66.7,
+    "median_offset_ms": 73
+  }
+}
