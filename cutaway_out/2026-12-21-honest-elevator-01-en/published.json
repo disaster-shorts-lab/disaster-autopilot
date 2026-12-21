@@ -1,0 +1,20 @@
+{
+  "episode_id": "2026-12-21-honest-elevator-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2946069adc5e355801eb08",
+      "cover_s": 9.83
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b294607bf68bf060f5f89cb",
+      "cover_s": 9.83
+    }
+  },
+  "due_at": "2026-12-21T16:58:09.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1797867010/mayday/episodes/2026-12-21-honest-elevator-01-en/67413be2eeb73158d790.mp4"
+}
