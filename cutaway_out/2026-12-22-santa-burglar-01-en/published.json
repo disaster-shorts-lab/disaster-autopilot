@@ -1,0 +1,26 @@
+{
+  "episode_id": "2026-12-22-santa-burglar-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b299563ea0c81de37554da7",
+      "cover_s": 15.13
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b299563d1fda78298b99ca2",
+      "cover_s": 15.13
+    },
+    "youtube": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b299564bbee64b4564b7573",
+      "cover_s": 15.13
+    }
+  },
+  "due_at": "2026-12-22T17:57:48.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1797887329/mayday/episodes/2026-12-22-santa-burglar-01-en/8e114e737edd829ae264.mp4"
+}
