@@ -183,8 +183,14 @@ def main():
                                   os.getenv("CLOUDINARY_API_SECRET", ""), execute=True, prefix="mayday")
     out["video_url"] = up["secure_url"]
     key = os.getenv("BUFFER_API_KEY", "").strip()
-    ids = identify_accounts(get_channels(key))
     nets = [n.strip() for n in a.networks.split(",") if n.strip()]
+    try:
+        ids = identify_accounts(get_channels(key))
+    except Exception as err:   # noqa: BLE001 — 21-12-2026: Buffer agotó su cuota de API (429, ~3 días); YouTube directo no necesita Buffer
+        if "youtube" not in nets or a.youtube_via == "buffer":
+            raise
+        print("AVISO: Buffer no responde (", err, ") — YouTube sigue por la API directa; las demás redes fallarán")
+        ids = {}
     bad = [n for n in nets if n not in ("instagram", "tiktok", "youtube")]
     if bad or not nets:
         ap.error(f"--networks no válido: {a.networks}")
