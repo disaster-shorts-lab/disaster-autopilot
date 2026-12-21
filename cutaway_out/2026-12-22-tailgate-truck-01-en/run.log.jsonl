@@ -1,0 +1,12 @@
+{"ts": "2026-12-21T23:10:53", "event": "episode_valid", "episode": "2026-12-22-tailgate-truck-01-en", "scenes": 13, "words": 176}
+{"ts": "2026-12-21T23:10:53", "event": "voice_models_available", "models": ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]}
+{"ts": "2026-12-21T23:11:11", "event": "voice_dialogue", "turns": 2, "voices": {"girlfriend": "Aoede"}, "secondary_voice": "Iapetus"}
+{"ts": "2026-12-21T23:11:11", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-21T23:11:11", "event": "voice_pauses", "before_s": 55.06, "after_s": 50.45, "removed_s": 4.61, "longest_gap_s": 0.46}
+{"ts": "2026-12-21T23:11:11", "event": "voice_paced", "raw_s": 55.06, "tight_s": 50.45, "tempo": 1.0, "wps": 3.49}
+{"ts": "2026-12-21T23:11:18", "event": "subtitles_forced", "match": 1.0, "words": 176}
+{"ts": "2026-12-21T23:11:18", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-21T23:11:18", "event": "timeline", "method": "forced", "duration_s": 51.3, "cuts": [3.9, 8.3, 11.87, 16.13, 19.43, 23.23, 27.03, 31.6, 35.9, 38.8, 43.97, 46.03]}
+{"ts": "2026-12-21T23:11:19", "event": "sfx_done", "cam_sfx": false, "punch_sfx": false}
+{"ts": "2026-12-21T23:36:21", "event": "render_done", "seconds": 1502.0}
+{"ts": "2026-12-21T23:38:12", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 72.8, "local_moving_pct": 72.8, "dead_pct": 27.2, "longest_dead_s": 0.3, "moving_area_pct": 13.1, "composition_change_s": 1.97, "hard_cuts": 5}, "duration_s": 51.3, "lufs": -13.9, "size_mb": 45.3}

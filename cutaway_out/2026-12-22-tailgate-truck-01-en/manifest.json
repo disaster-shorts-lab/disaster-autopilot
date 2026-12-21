@@ -1,0 +1,104 @@
+{
+  "episode_id": "2026-12-22-tailgate-truck-01-en",
+  "title": "POV: You Lost Your Truck At The Tailgate",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 1.0,
+  "duration_s": 51.3,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 3.9
+    },
+    {
+      "id": "s2",
+      "start_s": 3.9,
+      "seconds": 4.4
+    },
+    {
+      "id": "s3",
+      "start_s": 8.3,
+      "seconds": 3.57
+    },
+    {
+      "id": "s4",
+      "start_s": 11.87,
+      "seconds": 4.27
+    },
+    {
+      "id": "s5",
+      "start_s": 16.13,
+      "seconds": 3.3
+    },
+    {
+      "id": "s6",
+      "start_s": 19.43,
+      "seconds": 3.8
+    },
+    {
+      "id": "s7",
+      "start_s": 23.23,
+      "seconds": 3.8
+    },
+    {
+      "id": "s8",
+      "start_s": 27.03,
+      "seconds": 4.57
+    },
+    {
+      "id": "s9",
+      "start_s": 31.6,
+      "seconds": 4.3
+    },
+    {
+      "id": "s10",
+      "start_s": 35.9,
+      "seconds": 2.9
+    },
+    {
+      "id": "s11",
+      "start_s": 38.8,
+      "seconds": 5.17
+    },
+    {
+      "id": "s12",
+      "start_s": 43.97,
+      "seconds": 2.07
+    },
+    {
+      "id": "s13",
+      "start_s": 46.03,
+      "seconds": 5.27
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 14.37,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 72.8,
+      "local_moving_pct": 72.8,
+      "dead_pct": 27.2,
+      "longest_dead_s": 0.3,
+      "moving_area_pct": 13.1,
+      "composition_change_s": 1.97,
+      "hard_cuts": 5
+    },
+    "duration_s": 51.3,
+    "lufs": -13.9,
+    "size_mb": 45.3
+  },
+  "audio_sync": {
+    "cuts": 12,
+    "on_beat_pct": 83.3,
+    "median_offset_ms": 58
+  }
+}
