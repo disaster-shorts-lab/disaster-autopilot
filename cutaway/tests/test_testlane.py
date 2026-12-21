@@ -20,6 +20,7 @@ def _sin_tendencias_reales(monkeypatch):
     monkeypatch.setattr(trends, "recent", lambda *a, **k: [])
     from cutaway.engine import testlane as _T
     monkeypatch.setattr(_T, "SERIE_DIR", Path("/nonexistent-serie"))
+    monkeypatch.setattr(_T, "TEST_WRITER", "free")   # este archivo prueba el camino antiguo (IAs gratuitas); el de Claude: test_testlane_claude.py
 
 
 def _now(h, m=0, d=15):

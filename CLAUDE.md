@@ -5,6 +5,22 @@ que usa también ORYNAX (Rocco el mapache). Normas adelgazadas el 14-12-2026 par
 (análisis, corte transversal, infografía, 3D de investigación, viralidad de casos, nicho, partes) está en `docs/historico.md`; léelo solo si
 Luis vuelve a los casos reales. La tabla completa de errores está en `docs/errores.md`.
 
+## ⭐⭐⭐ LOS GUIONES LOS ESCRIBE CLAUDE (Luis, 21-12-2026; norma fija en los DOS canales, manda sobre cualquier encargo anterior)
+Luis: «quiero que a partir de ahora seas tú quien genera los guiones, las IAs gratis no están generando buenos guiones. Todos: los de
+YouTube y los de prueba de TikTok e Instagram».
+- **Vídeos de verdad (YouTube + TikTok + Instagram)**: la producción de Claude escribe ELLA la idea, la premisa y el guion entero, a partir
+  de lo que Luis quiere (las secciones ⭐ de arriba que sigan vigentes, «Humor de Earl», «Qué ideas elige Luis para el humor» de
+  `cutaway/EPISODE_FORMAT.md`, el experimento del plan y lo que funcionó en `_performance.json`). Las premisas, borradores y guiones de las
+  IAs gratuitas de la nave y de ChatGPT (`guiones/propuestos/…`) **ya no se usan como guion ni como premisa**: como mucho se miran para
+  no repetir un tema. Una idea que dé Luis en persona manda siempre.
+- **Pruebas (solo TikTok e Instagram)**: también las escribe Claude. Su tarea diaria «Guiones de las pruebas» deja los guiones en
+  `episodes/cola/` (ORYNAX: `motor/episodes/cola/`), 3 del día + 1 de reserva por canal; cada hueco coge el más antiguo
+  (`testlane.take_queued`) y GitHub hace lo demás (render, QA, revisión visual, Buffer). Vídeo rechazado → sale el siguiente de la cola.
+  **Sin guion de Claude no hay prueba** (aviso): `TEST_WRITER = "claude"` en `testlane.py`; las IAs gratuitas no escriben (tests en
+  `test_testlane_claude.py`). Antes de subir un guion a la cola: `python -m cutaway.engine.testlane queue-check <archivo> --out /tmp/ep.json`.
+- Lo que SÍ siguen haciendo las IAs gratuitas: voz, revisión visual de la hoja de contacto, temas del día (`ideas/tendencias/`, solo como
+  tema) y los bots de datos de la nave (explorador, analista, estadístico). Nunca el texto de un guion.
+
 ## ⭐⭐⭐ HOY, 20-12-2026: RECREAR VÍDEOS VIRALES (Luis, 10:10; MANDA sobre la serie del videojuego para todas las producciones de hoy)
 Luis: «antes de subir cada vídeo busca vídeos virales de nuestro tipo y copia la idea: el tiempo, los cambios de plano, todo… vamos a
 intentar recrear vídeos virales para que aprendas a hacerlos; si hay que crear escenarios o personajes secundarios, créalos».
@@ -87,7 +103,7 @@ Luis vio «POV: You Got Cooked On Zaza» y dijo: «Me encanta, quiero que los v�
 - Máquina en automático con **aprobación por defecto**: cada producción programada hace su vídeo, lo programa en Buffer y avisa a Luis;
   si Luis responde «no»/«para» antes de la hora, se borra (`buffer-delete-posts.yml`). Salidas (Madrid): Earl **19:00, 21:30 y 00:00**;
   ORYNAX 18:00, 20:30 y 23:00. Cada producción lanza SU render (+1 reintento al día en total por canal); ningún otro render sin permiso de Luis.
-- Ideas de partida en `Astroman12454/nave` → `guiones/propuestos/mayday-atlas-humor/` (bot ideas_humor). Registro: `episodes/_produced.json`.
+- Idea y guion: los escribe Claude (norma del 21-12-2026, arriba). `guiones/propuestos/mayday-atlas-humor/` de la nave ya no es el punto de partida. Registro: `episodes/_produced.json`.
 - Luis aprueba gastos, permisos, cuentas y el aspecto de personajes y estilos. Trabajo paso a paso.
 - Tareas programadas con modelo Sonnet (Luis, 14-12-2026, para ahorrar): producciones, análisis diario y taller.
 
@@ -96,11 +112,11 @@ Luis vio «POV: You Got Cooked On Zaza» y dijo: «Me encanta, quiero que los v�
 - Portada: `cover_s` del manifest va a Buffer como `thumbnailOffset` en las 3 redes; si Buffer la rechaza, se publica sin ella.
 - **Pruebas automáticas** (`pruebas-auto.yml`; ORYNAX `motor-pruebas-auto.yml`; `cutaway/engine/testlane.py`; encargo en la nave
   `bandeja/claude/pruebas-tiktok-ig.md`): vídeos de PRUEBA solo IG + TikTok (nunca YouTube) a horas alternas (Luis, 15-12-2026: «una hora cada uno»): Earl **14:00, 16:00 y 18:00**, ORYNAX 13:00, 15:00 y 17:00 (`humor.test_slots`);
-  las lanza la tarea programada «Lanzar las pruebas…» a y 47 de la hora anterior, porque el reloj de GitHub llega con horas de retraso, sin Claude. Se empiezan hasta 2 h 50 min antes (crons con retraso); si llegan tarde salen en cuanto estén (hasta 1 h 40 min).
-  Idea sin usar de la nave (borrador o premisa, `humor.ideas_dirs`) → guion con `nave/bots/ia.py` → validador → mismo render y QA + revisión
+  las lanza la tarea programada «Lanzar las pruebas…» a y 47 de la hora anterior, porque el reloj de GitHub llega con horas de retraso. Se empiezan hasta 2 h 50 min antes (crons con retraso); si llegan tarde salen en cuanto estén (hasta 1 h 40 min).
+  **Guion de Claude** sacado de `episodes/cola/` (21-12-2026; antes: idea de la nave → guion con `nave/bots/ia.py`) → validador → mismo render y QA + revisión
   visual con Gemini → sitio en el Buffer gratis (`humor.buffer_limit` 10, reserva 3) → Buffer. `"prueba": true` en el episodio, `_produced.json`
   y `_performance.json`. **Se arregla solo** (Luis, 14-12-2026: «que el motor arregle los fallos y lo suba él; yo solo miro TikTok e IG»):
-  vídeo rechazado → la IA corrige ESE guion con los fallos concretos y se renderiza otra vez (3 vídeos por hueco); Buffer → se reintenta la
+  vídeo rechazado → sale el siguiente guion de la cola de Claude y se renderiza (3 vídeos por hueco); Buffer → se reintenta la
   publicación. Nunca se publica algo que no pasó. Solo si el hueco se pierde del todo llega un aviso. Estado en `episodes/_testlane.json`.
   **Clave propia**: todo Gemini de las pruebas (guion, voz, revisión) va con el secreto `GEMINI_API_KEY_PRUEBAS` (otro proyecto de Google): la voz
   gratis da ~10 peticiones/día y con la misma clave las pruebas dejaban sin voz a los vídeos de verdad (14-12-2026). Sin ese secreto no hay pruebas.
