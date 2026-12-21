@@ -133,3 +133,4 @@ Cuando no quede ninguna tarea `[ ]` (las `[?]` no cuentan), la ejecución de esa
 - 2026-12-21 00:12 · B10 · comparación con virales (`viral_gap`) + corrección de la cifra de retención (ya no premia a los cortos) · subido a main (sin `motor-sync`: sin acceso a ORYNAX) · ver commit «B10: viral_gap»
 - 2026-12-21 00:48 · B2/B3 · fallo de Luis: dos personajes uno encima de otro (3 causas) · subido a main (sin `motor-sync`: sin acceso a ORYNAX) · ver commit «Personajes que no se pisan»
 - 2026-12-21 01:10 · B1/B4/B8 · revisión plano a plano de los 3 vídeos del día (197 fotogramas) · arreglados rótulos sobre el personaje, impacto de noche, mueble que atraviesa y figurantes pegados; 6 tareas nuevas · subido a main (sin `motor-sync`: sin acceso a ORYNAX) · ver commit «Revisión de los vídeos del día»
+- 2026-12-21 02:40 · B3 · (chat de Luis) cámara en los extremos del giro: cabina del avión, ático, árbol de la calle; control en check_sets · subido a main
