@@ -989,7 +989,7 @@ def _common(v: dict, where: str, errs: list[str]) -> None:
 FLAT_OBJECTS = {"fire_river", "rocket", "shark", "gull"}
 
 
-CAST_NEW = {"cop", "boss", "doctor", "cashier", "grandma"}   # reparto nuevo (19-12-2026): necesita humor.cast_approved
+CAST_NEW = {"cop", "boss", "doctor", "cashier", "grandma", "santa"}   # reparto nuevo (19-12-2026): necesita humor.cast_approved
 MOCKER = {"mocker"}   # personaje burlón (20-12-2026): necesita humor.mocker_approved
 FAMILY_PEOPLE = {"dad", "mom", "brother", "sister", "girlfriend"} | CAST_NEW | MOCKER   # familia de Toon3D.tsx (FAMILY; 18-12-2026)
 FAMILY_PETS = {"dog", "cat"}   # mascotas de Toon3D.tsx (PETS): salen pero no hablan
@@ -1138,7 +1138,7 @@ GLANCES = ("left", "right", "up", "down", "cam")
 TAKES = ("eyes_pop", "jaw_drop", "steam", "heart_eyes", "money_eyes", "flat", "soul", "bighead", "frozen", "burnt", "float", "angel", "devil", "tiny")
 FX = ("fireworks", "boom", "zap", "hearts", "notes", "zzz", "cash", "clones", "stink")   # stink: peste con moscas (21-12-2026)   # fireworks/boom/zap + Cartoon.STREAMS
 LINES = ("speed", "focus")
-HATS = ("cowboy", "chef", "party", "helmet", "grad", "sunglasses")   # = Cartoon.HATS   # = Cartoon.TAKES
+HATS = ("cowboy", "chef", "party", "helmet", "grad", "sunglasses", "santa")   # = Cartoon.HATS   # = Cartoon.TAKES
 RIDES = ("cart", "scooter", "bumper", "golf")   # = Cartoon.RIDES
 SMASHES = ("vase", "tv", "cake", "plate")   # = Cartoon.SMASHES
 
@@ -1419,7 +1419,7 @@ SAYS_ROLE = {   # cómo llama la narración a cada personaje con voz (en inglés
     "cop": r"cop|officer|police(?:man|woman)?|sheriff|deputy|doug", "boss": r"boss|manager|supervisor|hargrove|ceo",
     "doctor": r"doctor|doc|nurse|dr\.? reyes|reyes", "cashier": r"cashier|clerk|tasha|teller", "grandma": r"grandma|granny|grandmother|june",
     "mom": r"mom|mother|mama|linda", "dad": r"dad|father|pops", "brother": r"brother|danny", "sister": r"sister|kayla",
-    "girlfriend": r"girlfriend|brittany|date", "mocker": r"brayden|dex", "secondary": r"gary|neighbou?r",
+    "girlfriend": r"girlfriend|brittany|date", "mocker": r"brayden|dex", "santa": r"santa|saint nick|st\.? nick|ho,? ho", "secondary": r"gary|neighbou?r",
 }
 SAYS_VERB = r"says?|said|asks?|asked|yells?|screams?|shouts?|whispers?|tells? (?:you|me|him|earl|rocco)|goes|replies|snaps|mutters|sighs"
 

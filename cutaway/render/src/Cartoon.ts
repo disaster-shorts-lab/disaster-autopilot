@@ -590,7 +590,7 @@ export function buildStepDust(scene: THREE.Scene) {
 
 /** Sombreros y gafas (campo `hat` de la mascota, 19-12-2026): cowboy, chef, party, helmet (casco de astronauta), grad (birrete),
  *  sunglasses. Van pegados a la cabeza (siguen cada gesto); salvo las gafas, sustituyen a la gorra mientras duran. */
-export const HATS = ["cowboy", "chef", "party", "helmet", "grad", "sunglasses"] as const;
+export const HATS = ["cowboy", "chef", "party", "helmet", "grad", "sunglasses", "santa"] as const;
 export function hatPass(root: THREE.Object3D, hat: string | undefined, bt: number) {
   const head = memo(root, "head", () => { let h: THREE.Object3D | null = null; root.traverse((o) => { if (!h && o.userData.head) h = o; }); return h as THREE.Object3D | null; });
   if (!head) return;
@@ -617,6 +617,10 @@ export function hatPass(root: THREE.Object3D, hat: string | undefined, bt: numbe
     { const g = mk(); g.position.set(c.x, c.y + 0.12 * R, c.z + 0.98 * R); const blk = toon(0x111114);
       [-1, 1].forEach((sd) => { const l = new THREE.Mesh(new THREE.BoxGeometry(0.34 * R, 0.2 * R, 0.04 * R), blk); l.position.x = sd * 0.2 * R; g.add(l); });
       const br = new THREE.Mesh(new THREE.BoxGeometry(0.1 * R, 0.04 * R, 0.03 * R), blk); g.add(br); out.sunglasses = g; }
+    { const g = mk(); const red = toon(0xd6262e), w = toon(0xf6f6f2);   // gorro de Papá Noel (21-12-2026): cono rojo caído, ribete blanco y borla
+      const brim = new THREE.Mesh(new THREE.TorusGeometry(0.4 * R, 0.1 * R, 10, 26), w); brim.rotation.x = Math.PI / 2; g.add(brim);
+      const cone = new THREE.Mesh(new THREE.ConeGeometry(0.4 * R, 1.0 * R, 22), red); cone.position.set(0.12 * R, 0.42 * R, -0.05 * R); cone.rotation.z = -0.5; g.add(cone);
+      const pom = ball(0.14 * R, w); pom.position.set(0.55 * R, 0.72 * R, -0.08 * R); g.add(pom); out.santa = g; }
     return out;
   });
   if (cap) cap.visible = !hat || hat === "sunglasses";
