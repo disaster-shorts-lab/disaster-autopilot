@@ -149,3 +149,4 @@ Cuando no quede ninguna tarea `[ ]` (las `[?]` no cuentan), la ejecución de esa
 - 2026-12-21 07:50 · B6 · coste del render por partes: herramienta `pass_cost` + cifras (pase final 236, captura 202, color 159, sombras 56, normales 41 ms) y 5 tareas nuevas en B6 · sin tocar gráficos (sin acceso a ORYNAX ni a la nave; `PARAR` no se pudo mirar) · subido a main (sin `motor-sync`: sin acceso a ORYNAX) · ver commit «B6: coste por partes»
 - 2026-12-21 08:50 · B3 · (chat de Luis) humo sin borde de tinta; suelo de delante según el suelo real · subido a main
 - 2026-12-21 09:30 · B3 · (chat de Luis) tablas de las casas sin aros; peli en la pantalla del autocine · subido a main
+- 2026-12-21 (sesión manual, B3): aparcamientos (centro comercial, estadio, tailgate, autocine) con tema propio de relleno: coches, carritos, farolas y gente.
