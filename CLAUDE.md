@@ -227,7 +227,7 @@ ciclo nuevo. Cualquier sesión que mejore el motor a mano: mira el candado antes
 - **Aspecto del reparto `cast_v2` = NORMA** (aprobado por Luis, 21-12-2026 14:32: «me parece bien las caras que has hecho nuevas»): en la
   familia y el reparto, ojos más grandes con brillo, flequillo de 3 mechones y patillas (tapa la línea de la frente), chaqueta, rebeca y bata
   redondeadas que dejan ver la camisa (`overShell`), y la camiseta de Earl sin la tabla plana del pecho. Lo añade `validate.hook_upgrades`;
-  `check_sets` lo prueba. **Propuesta de cuerpo `body_v2`** (pendiente de Luis): torso con forma (`torsoShape`), más ancho, hombros redondos,
+  `check_sets` lo prueba. **Cuerpo `body_v2` = NORMA** (aprobado por Luis, 21-12-2026 15:09; lo añade `validate.hook_upgrades`): torso con forma (`torsoShape`), más ancho, hombros redondos,
   piernas con volumen, manos más grandes y zapatos con puntera; Earl, Rocco y Gary no cambian.
   **Cinturones pegados al cuerpo** (Luis, 21-12-2026: «los cinturones se ven rarísimos, sobresalen del cuerpo»): `waistBelt` = aro elíptico
   que abraza la cintura con la hebilla delante, en Earl, Gary, la familia y el cinturón de servicio del policía (antes cajas más anchas y
