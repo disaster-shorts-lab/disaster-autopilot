@@ -31,7 +31,7 @@ def test_recreations_other_formats_and_tiny_scripts_are_left_alone():
 def test_it_points_first_at_beats_where_the_action_already_moves():
     ep = _ep(["orbit"] * 10)
     beats = ep["scenes"][0]["visual"]["beats"]
-    beats[7]["graphics"] = [{"type": "mascot", "pose": "run"}]
+    beats[7]["graphic"] = [{"type": "mascot", "pose": "run"}]
     beats[8]["stage"] = "wedding"
     beats[9]["cam"], beats[9]["drop"] = "whip", "boxes"             # el único latigazo no se propone
     msg = V.advice(ep)[0]

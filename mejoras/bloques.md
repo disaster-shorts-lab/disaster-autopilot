@@ -9,7 +9,7 @@ y lo apunta aquí. Este archivo es la memoria entre ejecuciones: cada sesión em
 ## Candado
 <!-- Una sola línea. La ejecución que empieza escribe «LIBRE
      al acabar la deja en «LIBRE». Un «EN CURSO» de hace más de 90 min se considera caído y se puede pisar. -->
-EN CURSO desde 2026-12-21T05:15 (Madrid): B5 · aviso de acción narrada que no se ve (validate.advice)
+LIBRE
 
 ## Ramas en espera
 <!-- Cambios de gráficos terminados que no se pudieron subir a main porque había una producción en marcha (`prod_busy.py` = 1).
@@ -72,9 +72,11 @@ Marcas: `[ ]` pendiente · `[x] AAAA-MM-DD qué se hizo` · `[~] a medias: qué 
 - [ ] Variedad: que un vídeo no repita el mismo movimiento de cámara ni la misma transición dos veces seguidas.
 
 ### B5 · Lo que se narra se ve (`Stage3D.ts`, `stages.json`, `Cartoon.ts`)
-- [ ] Repasar los 10 últimos guiones: lista de acciones que se narraron y no se vieron en pantalla; construir las 3 más repetidas como `stages`.
+- [ ] Repasar los 10 últimos guiones: lista de acciones que se narraron y no se vieron en pantalla; construir las 3 más repetidas como `stages`. **Lista ya medida (21-12, 16 guiones, `validate._unseen_actions`):** despertarse 5, coger/robar 5, gritar 2, beber 2, esconderse 2, pagar 1, comer 1, abrazar 1, llamar 1. Las dos primeras ya tienen pose (`lie`/`stand_up`, `grab`): lo que falta es un `stage: wake_up` (tumbado → se incorpora → mira alrededor) y que `grab` coja un objeto del sitio (gráficos: necesita producciones libres y probar con Rocco).
 - [ ] Objetos en la mano y uso de objetos (comer, beber, móvil, volante, micrófono) bien agarrados, sin flotar ni atravesar.
-- [ ] Control en `validate.py`: una frase con verbo de acción sin `stage`, gag ni pose que la muestre da aviso al escribir el guion.
+- [x] 2026-12-21 `validate.advice` avisa (sin bloquear, máx. 4 por guion, también en recreaciones) de 24 verbos de la vida diaria narrados en una escena 3D que ningún beat enseña (tabla `validate._SEEN`), con el arreglo exacto; sale en la vista previa (`review`). De paso: el aviso de cámara leía `graphics` en vez de `graphic` (no veía las poses de movimiento).
+- [ ] Que las pruebas automáticas se corrijan solas con ese aviso: `testlane.autofix` pone la pose que propone `_SEEN` en el beat cuya frase (`on`) lleva el verbo, cuando ese beat tiene una pose de hablar (`talk`/`stand`/`point`).
+- [ ] Añadir al análisis diario cuántos avisos de «acción narrada sin verse» llevaba cada vídeo publicado y cruzarlo con el % visto.
 
 ### B6 · Fluidez y coste del render (`coste-visual.yml`, `validate.SMOOTH_MAX_WORDS`, render por trozos)
 - [ ] Medir por partes el coste actual por fotograma (como en la revisión del 20-12) y atacar la parte más cara (hoy la captura de Remotion, 0,27 s).
@@ -138,3 +140,4 @@ Cuando no quede ninguna tarea `[ ]` (las `[?]` no cuentan), la ejecución de esa
 - 2026-12-21 02:40 · B3 · (chat de Luis) cámara en los extremos del giro: cabina del avión, ático, árbol de la calle; control en check_sets · subido a main
 - 2026-12-21 03:20 · B3 · (chat de Luis) suelo de delante con detalle según el tipo de suelo, en todos los escenarios · subido a main
 - 2026-12-21 03:30 · B4 · cámara quieta, 1.ª parte: aviso no bloqueante en `validate.advice` + vista previa + prompt de las pruebas (sin tocar gráficos: esta ejecución no tenía acceso a ORYNAX ni a la nave; `PARAR` no se pudo mirar) · subido a main (sin `motor-sync`: sin acceso a ORYNAX) · ver commit «B4: aviso de cámara quieta»
+- 2026-12-21 05:35 · B5 · aviso de acción narrada que no se ve (24 verbos, `validate.advice`) + arreglo del aviso de cámara (`graphic`) · sin tocar gráficos (esta ejecución no tenía acceso a ORYNAX ni a la nave; `PARAR` no se pudo mirar; el candado de las 03:14 se había quedado puesto) · subido a main (sin `motor-sync`: sin acceso a ORYNAX) · ver commit «B5: acción narrada sin verse»
