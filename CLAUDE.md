@@ -450,6 +450,9 @@ existentes que más afectan al humor: prohibido esperar Actions con `sleep` (usa
   gira por el tobillo y queda plano (`flatFoot`) y las piernas van en la dirección del recorrido aunque el cuerpo vaya 3/4 (`legsToTravel`).
   Antes el pie apoyado resbalaba ~1,4 m/s andando a 1,3 y se hundía hasta 7 cm. Cadencia al andar `WALK_K` 6,0 (2,5 pasos/s = `sfx.STEP_HZ`).
   Medir: `node cutaway/render/tools/foot_skate.mjs` (0,00–0,01 m/s, 0 cm; lo comprueba `test_feet_stay_planted_when_walking_and_running`).
+  **Gestos sostenidos con vida** (`hold` en `actArms`): dar, teléfono, abrazar y tirar ya no se quedan como un maniquí; el brazo deriva
+  suave, baja un poco tras ~1 s y al dar vuelve a ofrecerlo cada ~1,9 s. **Sin nuca a cámara**: el giro extra de los gestos hacia delante va
+  hacia donde ya mira el personaje y como mucho 0,95 rad (`bigPose` → `bigPoseInner`); el acompañante girado hacia Earl enseñaba la nuca.
 - **Avance inicial vivo**: el `teaser` ya no es una foto fija 0,7 s; el plano sigue moviéndose a media velocidad (`teaserLocal` en `Episode.tsx`), sin salirse de su escena.
 
 ## 10 mejoras del 20-12-2026 (Luis, 19:05: «haz las 10 mejoras»)
