@@ -1,0 +1,390 @@
+{
+ "episode_id": "2026-12-21-superbowl-host-01-en",
+ "title": "POV: Your Brother Steals Your Super Bowl Seat",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "club",
+ "format": "humor",
+ "captions_style": "karaoke",
+ "loop": true,
+ "experiment": "un solo cambio: chiste petty_war (guerra mezquina con su hermano por un asiento); final en bucle",
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor hasta nuevo aviso (mismo estilo y pilar)",
+ "exp": {
+  "opening": "absurd_question",
+  "format": "spiral",
+  "ending": "loop",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "petty_war",
+  "pace": "fast",
+  "music": "club",
+  "topic": "us_satire",
+  "title": "pov",
+  "cast": "solo",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "quiet",
+  "places": "many"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "What if your brother took your seat at your big game party?",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_superbowlden",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "YOUR BROTHER",
+      "hi": "TOOK YOUR SEAT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "jump",
+        "mood": "shock",
+        "x": 0.5
+       }
+      ],
+      "bg": "toon_superbowlden",
+      "on": "What",
+      "stamp": "MY SEAT"
+     },
+     {
+      "head": "YOUR BIG GAME",
+      "hi": "PARTY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "dance",
+        "mood": "happy",
+        "x": 0.3
+       },
+       {
+        "type": "mascot",
+        "who": "brother",
+        "pose": "stand",
+        "mood": "smug",
+        "x": 0.74
+       }
+      ],
+      "bg": "toon_superbowlden",
+      "on": "at"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "So you put a sign on it. He brings his own recliner.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_tvroom",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "A SIGN",
+      "hi": "RESERVED",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "stand",
+        "mood": "smug",
+        "x": 0.5,
+        "sign": "RESERVED"
+       }
+      ],
+      "bg": "toon_tvroom",
+      "on": "So"
+     },
+     {
+      "head": "HE BRINGS",
+      "hi": "HIS RECLINER",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "think",
+        "mood": "shock",
+        "x": 0.3
+       },
+       {
+        "type": "mascot",
+        "who": "brother",
+        "pose": "sit",
+        "mood": "happy",
+        "x": 0.74
+       }
+      ],
+      "bg": "toon_tvroom",
+      "on": "He"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "You hide the remote. He brings a projector the size of a billboard.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_dining",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU HIDE",
+      "hi": "THE REMOTE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "sneak",
+        "mood": "evil",
+        "x": 0.5
+       }
+      ],
+      "bg": "toon_dining",
+      "on": "You"
+     },
+     {
+      "head": "A PROJECTOR",
+      "hi": "SIZE OF A BILLBOARD",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "panic",
+        "mood": "scared",
+        "x": 0.3,
+        "take": "eyes_pop"
+       },
+       {
+        "type": "mascot",
+        "who": "brother",
+        "pose": "give",
+        "mood": "smug",
+        "x": 0.74
+       }
+      ],
+      "bg": "toon_dining",
+      "on": "He"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "You cut the power. He rolls in a generator and a hot tub.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_backyard",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "POWER",
+      "hi": "CUT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "point",
+        "mood": "evil",
+        "x": 0.5
+       }
+      ],
+      "bg": "toon_backyard",
+      "on": "You",
+      "time_of_day": "night"
+     },
+     {
+      "head": "HE BRINGS",
+      "hi": "A HOT TUB",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "shrug",
+        "mood": "confused",
+        "x": 0.3
+       },
+       {
+        "type": "mascot",
+        "who": "brother",
+        "pose": "cheer",
+        "mood": "happy",
+        "x": 0.74
+       }
+      ],
+      "bg": "toon_backyard",
+      "on": "He",
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "You buy every wing in the county. He buys the county.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_grocery",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "EVERY WING",
+      "hi": "IN THE COUNTY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "give",
+        "mood": "smug",
+        "x": 0.5
+       }
+      ],
+      "bg": "toon_grocery",
+      "on": "You",
+      "receipt": [
+       [
+        "ALL THE WINGS",
+        "$4,000"
+       ],
+       [
+        "BROTHER: THE COUNTY",
+        "$9,999,999"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "Halftime: you and your brother on the fifty yard line, still fighting over one chair.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_stadium",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "HALFTIME",
+      "hi": "50 YARD LINE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "point",
+        "mood": "angry",
+        "x": 0.3
+       },
+       {
+        "type": "mascot",
+        "who": "brother",
+        "pose": "point",
+        "mood": "angry",
+        "x": 0.74
+       }
+      ],
+      "bg": "toon_stadium",
+      "on": "Halftime"
+     },
+     {
+      "head": "ONE",
+      "hi": "CHAIR",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "punch",
+        "mood": "angry",
+        "x": 0.3
+       },
+       {
+        "type": "mascot",
+        "who": "brother",
+        "pose": "punch",
+        "mood": "angry",
+        "x": 0.74
+       }
+      ],
+      "bg": "toon_stadium",
+      "on": "still"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "Monday, nobody remembers the score, and the only thing your brother ever says to you is",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_porchhome",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "MONDAY",
+      "hi": "NO SCORE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "stand",
+        "mood": "bored",
+        "x": 0.5
+       }
+      ],
+      "bg": "toon_porchhome",
+      "on": "Monday"
+     },
+     {
+      "head": "THE ONLY THING",
+      "hi": "YOUR BROTHER SAYS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "plead",
+        "mood": "scared",
+        "x": 0.3
+       },
+       {
+        "type": "mascot",
+        "who": "brother",
+        "pose": "stand",
+        "mood": "smug",
+        "x": 0.74
+       }
+      ],
+      "bg": "toon_porchhome",
+      "on": "and"
+     }
+    ]
+   }
+  }
+ ]
+}
