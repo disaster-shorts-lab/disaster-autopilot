@@ -1,0 +1,565 @@
+{
+ "episode_id": "2026-12-22-santa-burglar-01-en",
+ "title": "POV: You Caught Santa Breaking In",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "club",
+ "format": "humor",
+ "captions_style": "karaoke",
+ "loop": true,
+ "experiment": "idea de Luis: pillas a un ladrón y es Papá Noel; renos, tribunal del Polo Norte, acabas siendo Papá Noel",
+ "exp": {
+  "opening": "absurd_question",
+  "format": "spiral",
+  "ending": "loop",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "petty_war",
+  "pace": "fast",
+  "music": "club",
+  "topic": "us_satire",
+  "title": "pov",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "quiet",
+  "places": "many"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "variety_exception": "Luis 21-12-2026: guion pedido por él (pillas a Papá Noel) para el hueco de Earl de las 19:00 del 22-12",
+ "set_reuse": {
+  "xmasden": "la historia vuelve a casa de Earl: misma noche de Nochebuena",
+  "santayard": "el jardín de Earl es el sitio de los renos y del trineo en toda la noche"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "What if you caught a burglar on Christmas Eve?",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xmasden",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "WHAT IF YOU",
+      "hi": "CAUGHT A BURGLAR",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "recoil",
+        "mood": "scared",
+        "x": 0.5
+       }
+      ],
+      "on": "What",
+      "bg": "toon_xmasden"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "A big guy in red pops out of your fireplace. You tackle him.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xmasden",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "A BIG GUY",
+      "hi": "IN RED",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "recoil",
+        "mood": "shock",
+        "x": 0.3
+       },
+       {
+        "type": "mascot",
+        "who": "santa",
+        "pose": "stand",
+        "mood": "happy",
+        "x": 0.68
+       }
+      ],
+      "on": "A",
+      "bg": "toon_xmasden"
+     },
+     {
+      "head": "YOU",
+      "hi": "TACKLE HIM",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "punch",
+        "mood": "angry",
+        "x": 0.36
+       },
+       {
+        "type": "mascot",
+        "who": "santa",
+        "pose": "fall",
+        "mood": "shock",
+        "x": 0.68
+       }
+      ],
+      "on": "You",
+      "bg": "toon_xmasden"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "You call the cops. Santa sighs: Kid, I have one job.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xmasden",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU CALL",
+      "hi": "THE COPS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "phone",
+        "mood": "smug",
+        "x": 0.3
+       },
+       {
+        "type": "mascot",
+        "who": "santa",
+        "pose": "sit",
+        "mood": "sad",
+        "x": 0.7
+       }
+      ],
+      "on": "You",
+      "bg": "toon_xmasden"
+     },
+     {
+      "head": "KID, I HAVE",
+      "hi": "ONE JOB",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "stand",
+        "mood": "confused",
+        "x": 0.3
+       },
+       {
+        "type": "mascot",
+        "who": "santa",
+        "pose": "sit",
+        "mood": "bored",
+        "x": 0.7
+       }
+      ],
+      "on": "Kid,",
+      "bg": "toon_xmasden"
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "santa",
+     "text": "Kid, I have one job."
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "narration": "Then eight reindeer land on your roof. They want their boss back.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_santayard",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "REINDEER LAND",
+      "hi": "ON YOUR ROOF",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "stand",
+        "mood": "shock",
+        "x": 0.5,
+        "glance": "up"
+       }
+      ],
+      "on": "Then",
+      "bg": "toon_santayard",
+      "cam": "crane"
+     },
+     {
+      "head": "THEY WANT",
+      "hi": "THEIR BOSS BACK",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "panic",
+        "mood": "scared",
+        "x": 0.5
+       }
+      ],
+      "on": "They",
+      "bg": "toon_santayard"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "Your HOA fines you for an unapproved sleigh.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_santayard",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOUR HOA",
+      "hi": "FINES YOU",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "shrug",
+        "mood": "angry",
+        "x": 0.5,
+        "take": "jaw_drop"
+       }
+      ],
+      "on": "Your",
+      "bg": "toon_santayard",
+      "stamp": "FINED"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "Next thing you know, you're on trial at the North Pole.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_elfcourt",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "ON TRIAL AT",
+      "hi": "THE NORTH POLE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "plead",
+        "mood": "scared",
+        "x": 0.4
+       }
+      ],
+      "on": "Next",
+      "bg": "toon_elfcourt",
+      "shows": "trial"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "The judge is a reindeer. He has never been this angry.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_elfcourt",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE JUDGE IS",
+      "hi": "A REINDEER",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "point",
+        "mood": "shock",
+        "x": 0.3,
+        "glance": "right"
+       }
+      ],
+      "on": "The",
+      "bg": "toon_elfcourt",
+      "shows": "trial"
+     },
+     {
+      "head": "NEVER BEEN",
+      "hi": "THIS ANGRY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "cover",
+        "mood": "scared",
+        "x": 0.4
+       }
+      ],
+      "on": "He",
+      "bg": "toon_elfcourt",
+      "shows": "trial",
+      "lines": "focus"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "Verdict: guilty of grand theft Santa.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_elfcourt",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "GUILTY OF",
+      "hi": "GRAND THEFT SANTA",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "facepalm",
+        "mood": "sad",
+        "x": 0.4
+       }
+      ],
+      "on": "Verdict:",
+      "bg": "toon_elfcourt",
+      "shows": "trial",
+      "stamp": "GUILTY"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s9",
+   "narration": "Your sentence? You deliver every present tonight.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_santayard",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOUR",
+      "hi": "SENTENCE?",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "shrug",
+        "mood": "confused",
+        "x": 0.4
+       }
+      ],
+      "on": "Your",
+      "bg": "toon_elfcourt",
+      "shows": "trial"
+     },
+     {
+      "head": "DELIVER EVERY",
+      "hi": "PRESENT TONIGHT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "cheer",
+        "mood": "scared",
+        "x": 0.5,
+        "hat": "santa"
+       }
+      ],
+      "on": "You",
+      "bg": "toon_santayard",
+      "drop": "presents"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s10",
+   "narration": "You fly to forty states. You get stuck in nine chimneys. You eat six thousand cookies.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_santayard",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU FLY TO",
+      "hi": "FORTY STATES",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "cheer",
+        "mood": "happy",
+        "x": 0.5,
+        "hat": "santa"
+       }
+      ],
+      "on": "You",
+      "bg": "toon_santayard",
+      "travel": [
+       "OHIO",
+       "TEXAS",
+       "ALASKA"
+      ]
+     },
+     {
+      "head": "STUCK IN",
+      "hi": "NINE CHIMNEYS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "hang",
+        "mood": "angry",
+        "x": 0.5,
+        "hat": "santa"
+       }
+      ],
+      "on": "You",
+      "bg": "toon_santayard",
+      "lines": "speed"
+     },
+     {
+      "head": "SIX THOUSAND",
+      "hi": "COOKIES",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "eat",
+        "mood": "happy",
+        "x": 0.5,
+        "hat": "santa",
+        "take": "bighead"
+       }
+      ],
+      "on": "You",
+      "bg": "toon_xmasden"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s11",
+   "narration": "At dawn, Santa retires to Florida. You're the new Santa now.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_santayard",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "SANTA RETIRES",
+      "hi": "TO FLORIDA",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "santa",
+        "pose": "wave",
+        "mood": "happy",
+        "x": 0.5
+       }
+      ],
+      "on": "At",
+      "bg": "toon_santayard",
+      "time_of_day": "sunset",
+      "travel": [
+       "NORTH POLE",
+       "FLORIDA"
+      ]
+     },
+     {
+      "head": "YOU'RE THE",
+      "hi": "NEW SANTA NOW",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "stand",
+        "mood": "cry",
+        "x": 0.5,
+        "hat": "santa"
+       }
+      ],
+      "on": "You're",
+      "bg": "toon_xmasden"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s12",
+   "narration": "And every Christmas Eve, you still wonder—",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xmasden",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "AND YOU",
+      "hi": "STILL WONDER",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "think",
+        "mood": "confused",
+        "x": 0.5,
+        "hat": "santa"
+       }
+      ],
+      "on": "And",
+      "bg": "toon_xmasden"
+     }
+    ]
+   }
+  }
+ ]
+}

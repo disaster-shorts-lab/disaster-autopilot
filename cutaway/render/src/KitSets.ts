@@ -547,7 +547,7 @@ export const PROPS: Record<string, PropFn> = {
     const clay = has("clay_depth");
     let gesto: { rotation: { x: number; z: number } } | null = null;
     const fitSize = () => { if (!sizeVar || (o.sit && !o.dress)) return; g.scale.set(1, 1, 1); g.updateMatrixWorld(true); const h0 = new A.THREE.Box3().setFromObject(g).getSize(new A.THREE.Vector3()).y || 1.8;
-      const h = Math.min(hv, 1.94 / h0, 1.06), w = wv; g.scale.set(w, Math.max(h, 1.45 / h0), w); };   // escala real: 1,45–1,94 m con pelo o gorra
+      const h = o.elf ? 1.46 / h0 : Math.min(hv, 1.94 / h0, 1.06), w = o.elf ? 0.92 : wv; g.scale.set(w, Math.max(h, 1.45 / h0), w); };   // elfo: bajito (1,46 m con gorro)   // escala real: 1,45–1,94 m con pelo o gorra
     if (clay) gesto = clayFigure(g, look, A.T, shirt, pants, skin, hairC);
     else {
       if (o.dress) { [-0.1, 0.1].forEach((s) => k.box(0.09, 0.45, 0.09, skin, s, 0.225, 0, 0.03, g)); const d = new A.THREE.Mesh(new A.THREE.ConeGeometry(0.36, 0.95, 16), A.T(shirt)); d.position.y = 0.87; d.castShadow = true; g.add(d); }
@@ -573,6 +573,11 @@ export const PROPS: Record<string, PropFn> = {
       if (act === "drink") { k.cyl(0.045, 0.036, 0.13, 0xd6262e, 0, 0, 0, h, 14); k.cyl(0.046, 0.046, 0.012, 0xf4f4f2, 0, 0.06, 0, h, 14); }
       else if (act === "eat") { k.cyl(0.07, 0.07, 0.03, 0xd89a4a, 0, 0, 0, h, 14); k.cyl(0.072, 0.072, 0.02, 0x6a3a1a, 0, -0.025, 0, h, 14); }
       else if (act === "read") { const bk = k.box(0.22, 0.28, 0.03, [0x2a6ad6, 0xd6262e, 0xf2c84a][Math.floor(rr(12) * 3)], 0, 0.05, 0.05, 0.01, h); bk.rotation.x = -0.5; }
+    }
+    if (o.elf) {   // elfo de Papá Noel (21-12-2026): gorro verde puntiagudo con ribete blanco y cascabel, orejas en punta
+      k.cyl(0.215, 0.215, 0.07, 0xf6f6f2, 0, 1.72, 0, g, 18); const cn = k.cyl(0.01, 0.2, 0.42, 0x2e9b4a, 0.03, 1.96, -0.02, g, 16); cn.rotation.z = -0.25;
+      k.ball(0.045, 0xf2c84a, 0.14, 2.14, -0.03, g);
+      [-1, 1].forEach((sd) => { const e = k.cyl(0.005, 0.045, 0.16, skin, 0.2 * sd, 1.62, 0, g, 8); e.rotation.z = -1.1 * sd; });
     }
     if (o.cap) { const c = C(o, "capC", 0x2a4a2a); k.cyl(0.21, 0.21, 0.12, c, 0, 1.76, 0, g, 16); k.box(0.3, 0.03, 0.18, 0x1d1d22, 0, 1.71, 0.18, 0.01, g); k.ball(0.035, 0xf2c84a, 0, 1.77, 0.21, g); }
     if (o.medals) for (let i = 0; i < 6; i++) k.ball(0.028, [0xf2c84a, 0xd6262e, 0x2a6ad6][i % 3], -0.14 + (i % 3) * 0.07, 1.25 - Math.floor(i / 3) * 0.08, 0.14, g);
@@ -775,6 +780,52 @@ export const PROPS: Record<string, PropFn> = {
   dumbbells(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "rack"); k.box(1.6, 0.8, 0.5, 0x2a2a30, 0, 0.4, 0, 0.03, g); for (let i = 0; i < 6; i++) { const xx = -0.65 + i * 0.26; const b = k.cyl(0.02, 0.02, 0.3, 0xb8bcc4, xx, 0.9, 0, g, 8); b.rotation.x = Math.PI / 2; [-1, 1].forEach((s) => k.ball(0.06, 0x1d1d22, xx, 0.9, s * 0.15, g)); } void o; },
   hoop(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "pole"); k.box(0.18, 3.0, 0.18, 0x6a6e76, 0, 1.5, 0, 0.02, g); k.box(0.12, 0.12, 0.7, 0x6a6e76, 0, 2.95, 0.35, 0.02, g); k.box(1.8, 1.05, 0.05, 0xf4f4f2, 0, 3.3, 0.72, 0.02, g); k.box(0.6, 0.45, 0.02, 0xd6262e, 0, 3.15, 0.75, 0.005, g);
     const r = new A.THREE.Mesh(new A.THREE.TorusGeometry(0.23, 0.02, 8, 24), A.T(0xff6a1a)); r.rotation.x = Math.PI / 2; r.position.set(0, 3.05, 1.0); g.add(r); void o; },
+  // Navidad (21-12-2026, vídeo de Earl «pillas a un ladrón y es Papá Noel»)
+  reindeer(A, k, x, z, ry, o) { const fly = o.y ?? 0, g = fly ? k.group(x, fly, z) : G(k, x, z, ry, "animal"); if (fly) { g.userData.air = true; g.rotation.y = ry; }
+    const B = 0x8a5a34, L = 0xd8c0a0, s = o.s ?? 1; g.scale.setScalar(s);
+    const body = k.mesh(new A.THREE.CapsuleGeometry(0.3, 0.75, 8, 16), B, 0, 1.05, 0, 0.04, g); body.rotation.z = Math.PI / 2;
+    k.ball(0.22, L, 0, 0.98, 0.02, g).scale.set(2.2, 0.8, 1.15);   // vientre claro
+    const legs: O[] = []; [[-0.38, -0.16], [-0.38, 0.16], [0.38, -0.16], [0.38, 0.16]].forEach(([lx, lz], i) => { const lg = k.group(lx, 0.88, lz, g);
+      k.cyl(0.06, 0.045, 0.82, B, 0, -0.41, 0, lg, 10); k.cyl(0.055, 0.06, 0.07, 0x2a1a12, 0, -0.85, 0, lg, 10); legs.push(lg); void i; });
+    const nk = k.group(0.55, 1.2, 0, g); const neck = k.mesh(new A.THREE.CapsuleGeometry(0.14, 0.35, 6, 12), B, 0.08, 0.2, 0, 0.03, nk); neck.rotation.z = -0.6;
+    k.ball(0.32, 0xf6f6f2, 0.02, 0.05, 0, nk).scale.set(0.9, 0.7, 1.0);   // pechera de pelo
+    const hd = k.group(0.32, 0.5, 0, nk); k.ball(0.17, B, 0, 0, 0, hd).scale.set(1.3, 1, 0.95); k.ball(0.11, L, 0.2, -0.04, 0, hd).scale.set(1.2, 0.8, 0.9);
+    k.ball(0.05, 0x1d1d22, 0.33, -0.02, 0, hd);   // nariz negra
+    [-1, 1].forEach((sd) => { k.ball(0.035, 0x1d1d22, 0.08, 0.06, 0.13 * sd, hd); k.ball(0.012, 0xffffff, 0.1, 0.075, 0.14 * sd, hd);
+      const ear = k.mesh(new A.THREE.ConeGeometry(0.05, 0.16, 8), B, -0.06, 0.12, 0.15 * sd, 0.01, hd); ear.rotation.x = 1.1 * sd;
+      const ant = k.group(-0.05, 0.14, 0.08 * sd, hd); const a0 = k.cyl(0.02, 0.025, 0.42, 0x6a4a2a, 0, 0.2, 0, ant, 6); void a0; ant.rotation.x = 0.45 * sd; ant.rotation.z = 0.25;
+      [0.12, 0.26, 0.36].forEach((ty, j) => { const t2 = k.cyl(0.013, 0.016, 0.16, 0x6a4a2a, 0.04, ty, 0, ant, 6); t2.rotation.z = -0.9 - 0.2 * j; });
+      if (o.angry) { const br = k.box(0.09, 0.02, 0.02, 0x1d1d22, 0.1, 0.12, 0.13 * sd, 0.005, hd); br.rotation.x = 0.5 * sd; } });
+    if (o.lamp) { k.cyl(0.19, 0.19, 0.05, 0xf2c84a, -0.02, 0.1, 0, hd, 16); const lp = k.cyl(0.05, 0.06, 0.07, 0xffffff, 0.12, 0.13, 0, hd, 12); lp.rotation.z = Math.PI / 2; lp.material = A.T(0xfff4c0, 0.95); }   // Kevin: casco de minero (el reno nuestro)
+    k.ball(0.07, 0xf6f6f2, -0.62, 1.15, 0, g);   // rabito
+    const harn = k.cyl(0.33, 0.33, 0.1, 0xd6262e, 0.1, 1.05, 0, g, 18); harn.rotation.z = Math.PI / 2; harn.scale.set(1, 1, 1.05);
+    for (let i = 0; i < 3; i++) k.ball(0.04, 0xf2c84a, 0.1, 0.78 + 0.08 * i, 0.3, g);   // cascabeles
+    const ph = (o.ph ?? x * 1.7 + z) as number;
+    k.ups.push((t: number) => { const gal = !!fly || o.gallop;
+      legs.forEach((lg, i) => { lg.rotation.z = gal ? 0.55 * Math.sin(t * 9 + ph + (i < 2 ? 0 : Math.PI)) : 0.04 * Math.sin(t * 1.3 + ph + i); });
+      hd.rotation.z = 0.08 * Math.sin(t * (o.angry ? 5 : 1.1) + ph); nk.rotation.z = (o.angry ? -0.25 : 0) + 0.03 * Math.sin(t * 0.9 + ph);
+      if (fly) g.position.y = fly + 0.15 * Math.sin(t * 3 + ph); }); },
+  sleigh(A, k, x, z, ry, o) { const fly = o.y ?? 0, g = fly ? k.group(x, fly, z) : G(k, x, z, ry, "vehicle"); if (fly) { g.userData.air = true; g.rotation.y = ry; }
+    const R = C(o, "c", 0xc0202a), Gd = 0xf2c84a;
+    k.box(2.0, 0.55, 1.15, R, 0, 0.62, 0, 0.18, g); k.box(0.6, 0.95, 1.15, R, -0.8, 0.85, 0, 0.18, g);   // caja y respaldo alto
+    k.box(2.04, 0.07, 1.19, Gd, 0, 0.9, 0, 0.02, g); k.box(0.64, 0.07, 1.19, Gd, -0.8, 1.33, 0, 0.02, g);
+    k.box(0.5, 0.18, 0.95, 0x4a2a6a, -0.45, 0.92, 0, 0.06, g);   // asiento de terciopelo
+    [-0.5, 0.5].forEach((rz) => { k.box(2.3, 0.06, 0.06, Gd, 0.1, 0.12, rz, 0.02, g); const cur = k.mesh(new A.THREE.TorusGeometry(0.22, 0.03, 8, 16, Math.PI), Gd, 1.25, 0.34, rz, 0.01, g); cur.rotation.z = -Math.PI / 2;
+      [-0.6, 0.0, 0.6].forEach((sx) => k.box(0.05, 0.36, 0.05, Gd, sx, 0.3, rz, 0.01, g)); });
+    if (o.sack !== false) { k.ball(0.38, 0x8a5a3a, -0.6, 1.35, 0.15, g).scale.set(1, 1.15, 1); k.box(0.3, 0.25, 0.3, 0x2e9b4a, -0.95, 1.65, -0.25, 0.03, g); k.box(0.26, 0.22, 0.26, 0xd6262e, -0.35, 1.6, -0.3, 0.03, g); }
+    if (fly) k.ups.push((t: number) => { g.position.y = fly + 0.15 * Math.sin(t * 3 + 0.6); }); },
+  fireplace(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "fixture"); const Bk = C(o, "c", 0xa84a32);
+    k.box(1.7, 1.25, 0.5, Bk, 0, 0.625, 0, 0.03, g); k.box(1.0, 0.75, 0.1, 0x1d1412, 0, 0.42, 0.22, 0.02, g);   // ladrillo y hueco negro
+    for (let r = 0; r < 5; r++) for (let c = 0; c < 4; c++) if (!(r < 3 && c > 0 && c < 3)) k.box(0.36, 0.015, 0.012, 0x7a2a1a, -0.6 + c * 0.4 + (r % 2) * 0.2 - 0.1, 0.12 + r * 0.24, 0.255, 0.002, g);
+    k.box(1.95, 0.1, 0.62, 0xf2ecdc, 0, 1.3, 0.03, 0.02, g);   // repisa
+    if (o.fire !== false) { const f1 = k.mesh(new A.THREE.ConeGeometry(0.16, 0.42, 10), 0xff8a1a, -0.1, 0.3, 0.12, 0.01, g); f1.material = A.T(0xff8a1a, 0.95); const f2 = k.mesh(new A.THREE.ConeGeometry(0.11, 0.3, 10), 0xffd23a, 0.12, 0.26, 0.14, 0.01, g); f2.material = A.T(0xffd23a, 0.95);
+      k.ups.push((t: number) => { f1.scale.y = 1 + 0.15 * Math.sin(t * 13); f2.scale.y = 1 + 0.2 * Math.sin(t * 17 + 1); }); }
+    [-0.6, -0.2, 0.2, 0.6].forEach((sx, i) => { const st = k.group(sx, 1.2, 0.33, g); k.box(0.16, 0.3, 0.06, [0xd6262e, 0x2e9b4a, 0xd6262e, 0x2e9b4a][i], 0, -0.15, 0, 0.03, st); k.box(0.17, 0.07, 0.07, 0xf6f6f2, 0, -0.01, 0, 0.01, st); k.box(0.12, 0.08, 0.06, [0xd6262e, 0x2e9b4a, 0xd6262e, 0x2e9b4a][i], 0.06, -0.3, 0, 0.02, st); });   // calcetines
+    if (o.chimney) k.box(1.1, 1.6, 0.45, Bk, 0, 2.15, -0.02, 0.02, g); },
+  chimney(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "fixture"); const Bk = C(o, "c", 0xa84a32);
+    k.box(0.9, o.h ?? 1.3, 0.9, Bk, 0, (o.h ?? 1.3) / 2, 0, 0.03, g); k.box(1.05, 0.14, 1.05, 0x7a3a2a, 0, (o.h ?? 1.3) + 0.07, 0, 0.02, g);
+    k.box(1.06, 0.12, 1.06, 0xf6f8fa, 0, (o.h ?? 1.3) + 0.2, 0, 0.05, g);   // nieve encima
+    for (let r = 0; r < 4; r++) k.box(0.92, 0.015, 0.92, 0x7a2a1a, 0, 0.2 + r * 0.3, 0, 0.002, g); },
   // Baño de la discoteca (21-12-2026, vídeo de Earl «What if you sharted at the club?»)
   loo_stalls(A, k, x, z, ry, o) { const n = o.n ?? 4, w = 1.05, g = G(k, x, z, ry, "fixture"), P = C(o, "c", 0x2a1f3a), D = C(o, "door", 0x3f2c5e);
     for (let i = 0; i <= n; i++) { const px = (i - n / 2) * w; k.box(0.05, 1.85, 1.4, P, px, 1.08, 0, 0.01, g); k.cyl(0.03, 0.03, 0.16, 0xb8bcc4, px, 0.08, 0.66, g, 8); k.cyl(0.03, 0.03, 0.16, 0xb8bcc4, px, 0.08, -0.66, g, 8); }

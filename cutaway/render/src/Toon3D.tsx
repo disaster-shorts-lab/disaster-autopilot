@@ -3397,6 +3397,7 @@ export const RACCOON_FAMILY: Record<string, RaccoonVar> = {
   doctor: { fur: 0x9a9ea6, hood: 0xf6f6f4, scarf: 0x6ac0d8, glasses: true, lashes: true, h: 0.96 },
   cashier: { hood: 0xd6262e, scarf: 0x2a6ad6, cap: 0xd6262e, lashes: true, h: 0.96 },
   mocker: { fur: 0x9ca0a8, hood: 0x2ecc71, scarf: null, cap: 0xffd23a, glasses: true, h: 1.03 },
+  santa: { fur: 0xa8acb4, hood: 0xd6262e, scarf: 0xf6f6f2, cap: 0xd6262e, stache: true, h: 1.04 },   // Papá Noel mapache (21-12-2026)
   grandma: { fur: 0xc4c6cc, hood: 0x8a5ab0, scarf: null, glasses: true, lashes: true, pearls: true, bow: 0xe8d8f0, h: 0.9 },
 };
 function buildRocco3D(k: Kit, v: RaccoonVar = {}) {
@@ -3653,7 +3654,7 @@ function buildGary3D(k: Kit) {
 // channel.json → humor.family). Mismo acabado, contorno, poses (RIG) y escala real que Earl; los animales a su tamaño real.
 type FamSpec = { h: number; skin: number; top: number; top2?: number; bottom: number; skirt?: boolean; shoes: number; belly: number;
   hair: "bald" | "bun" | "spiky" | "ponytail" | "long" | "short"; hairC: number; glasses?: boolean; stache?: number; lashes?: boolean; lips?: string;
-  pearls?: boolean; hoodie?: boolean; suspenders?: number; earrings?: number 
+  pearls?: boolean; hoodie?: boolean; suspenders?: number; earrings?: number; santa?: boolean 
   hat?: "police" | "none"; hatC?: number; badge?: boolean; tie?: number; coat?: number; apron?: number; tag?: boolean; steth?: boolean; };
 export const FAMILY: Record<string, FamSpec> = {
   dad: { h: 1.8, skin: 0xf0b48c, top: 0x4a7a4a, top2: 0x2e5a2e, bottom: 0x7a6a50, shoes: 0x5a3a1a, belly: 1.25, hair: "bald", hairC: 0xb8b8b8, glasses: true, stache: 0xb0b0b0, suspenders: 0xa83232 },
@@ -3670,9 +3671,12 @@ export const FAMILY: Record<string, FamSpec> = {
   // personaje burlón (20-12-2026, mejora 7 de 10; patrón de los virales analizados): el vecino chulo que se ríe de cada desastre.
   // Bloqueado hasta que Luis apruebe su aspecto y su voz (channel.json → humor.mocker_approved; validate._family_rules)
   mocker: { h: 1.84, skin: 0xf2c09a, top: 0x2ecc71, top2: 0x1e9a52, bottom: 0x8a8f98, shoes: 0xf4f4f2, belly: 0.9, hair: "spiky", hairC: 0xe8c860, glasses: true, hoodie: true, earrings: 0xffd23a },
+  // Papá Noel (21-12-2026, idea de Luis: «pillas a un ladrón y es Papá Noel»): traje rojo con ribete blanco, cinturón negro con hebilla
+  // dorada, barba y bigote blancos de algodón, gorro con borla, guantes blancos y botas negras. Personaje libre (tradición popular).
+  santa: { h: 1.78, skin: 0xf4c2a8, top: 0xd6262e, bottom: 0xd6262e, shoes: 0x1d1d22, belly: 1.42, hair: "short", hairC: 0xf4f4f2, santa: true },
   grandma: { h: 1.6, skin: 0xf0c8b0, top: 0xe8d8f0, top2: 0x8a5ab0, bottom: 0x8a5ab0, skirt: true, shoes: 0x5a3a2a, belly: 1.05, hair: "bun", hairC: 0xe8e8e8, glasses: true, pearls: true, lips: "#c8607a" },
 };
-export const CAST_NEW = ["cop", "boss", "doctor", "cashier", "grandma", "mocker"] as const;
+export const CAST_NEW = ["cop", "boss", "doctor", "cashier", "grandma", "mocker", "santa"] as const;
 const A_shade = (c: number) => shade(c, 0.8);
 function buildFamily3D(k: Kit, who: string) {
   const sp = FAMILY[who] ?? FAMILY.brother;
@@ -3696,7 +3700,12 @@ function buildFamily3D(k: Kit, who: string) {
   else { shirt.position.y = 0.34; shirt.scale.set(sp.belly, 1, 0.72 * sp.belly); shirt.castShadow = true; }
   shirt.add(new THREE.Mesh(shirt.geometry, OUT(0.035))); torso.add(shirt);
   if (sp.skirt) { const sk = k.cyl(0.2 * sp.belly, 0.3, 0.42, sp.bottom, 0, -0.12, 0, torso, 24); sk.scale.z = 0.8; }   // falda acampanada hasta la rodilla
-  else waistBelt(k, torso, (BODY2 ? 0.185 * 1.14 : 0.152) * sp.belly, (BODY2 ? 0.185 * 0.78 : 0.152 * 0.72) * sp.belly, BODY2 ? 0.035 : 0.03, 0x3a2a1a);   // cinturón pegado al cuerpo
+  else waistBelt(k, torso, (BODY2 ? 0.185 * 1.14 : 0.152) * sp.belly, (BODY2 ? 0.185 * 0.78 : 0.152 * 0.72) * sp.belly, BODY2 ? 0.035 : 0.03, sp.santa ? 0x1d1d22 : 0x3a2a1a, sp.santa ? 0.09 : undefined, sp.santa ? 0xf2c84a : undefined);
+  if (sp.santa) {   // ribete blanco de algodón: franja delante y bajo de la chaqueta
+    const fz = (BODY2 ? 0.185 * 0.78 : 0.152 * 0.72) * sp.belly;
+    k.box(0.1, 0.62, 0.04, 0xf6f6f2, 0, 0.34, fz * 1.02 + 0.02, 0.02, torso);
+    const hem = k.mesh(new THREE.TorusGeometry(1, 0.26, 8, 28), 0xf6f6f2, 0, -0.03, 0, 0.01, torso); hem.rotation.x = Math.PI / 2; hem.scale.set((BODY2 ? 0.185 * 1.14 : 0.152) * sp.belly + 0.01, fz + 0.01, 0.2);
+  }   // cinturón pegado al cuerpo
   const V2 = has("cast_v2");   // propuesta 21-12-2026 (Luis: «mejorar cómo se ven los personajes, las caras, los cuerpos… de todos»)
   // ropa encima de la camisa como una capa redondeada que se abre por delante (antes dos tablas planas pegadas al pecho)
   const overShell = (color: number, y: number, len: number, front: number) => {
@@ -3727,7 +3736,7 @@ function buildFamily3D(k: Kit, who: string) {
     waistBelt(k, torso, bx + 0.008, bz + 0.008, 0.04, 0x1d1d22, 0.07, 0xb8bcc4); k.box(0.08, 0.12, 0.06, 0x1d1d22, bx * 0.85, 0.0, bz * 0.6, 0.02, torso); }   // cinturón de servicio y funda, pegados al cuerpo
   if (sp.steth) { const tb = k.mesh(new THREE.TorusGeometry(0.12, 0.012, 6, 20, Math.PI * 1.2), 0x1d1d22, 0, 0.56, 0.1, 0.004, torso); tb.rotation.z = Math.PI * 1.4; k.ball(0.03, 0xb8bcc4, 0.05, 0.42, 0.15 * sp.belly, torso); }
   if (sp.pearls) for (let i = 0; i < 9; i++) { const a = Math.PI * (0.15 + 0.7 * (i / 8)); k.ball(0.018, 0xf6f2e8, Math.cos(a) * 0.12, 0.62 - Math.sin(a) * 0.06, 0.12, torso); }
-  const arm = (x: number) => { if (has("clay_depth")) return clayArm(k, torso, x * sp.belly, 0.6, .29, sp.top, sp.hoodie ? sp.top : SK, SK);   // acabado de Codex (norma)
+  const arm = (x: number) => { if (has("clay_depth")) return clayArm(k, torso, x * sp.belly, 0.6, .29, sp.top, sp.hoodie || sp.santa ? sp.top : SK, sp.santa ? 0xf6f6f2 : SK);   // acabado de Codex (norma)
     const sh = k.group(x * sp.belly, 0.6, 0, torso); k.cyl(0.065, 0.06, 0.14, sp.top, 0, -0.06, 0, sh); k.cyl(0.05, 0.047, 0.2, sp.hoodie ? sp.top : SK, 0, -0.18, 0, sh);
     const el = k.group(0, -0.29, 0, sh); k.cyl(0.047, 0.043, 0.27, sp.hoodie ? sp.top : SK, 0, -0.135, 0, el); const hand = k.ball(0.062, SK, 0, -0.29, 0, el); return { sh, el, hand }; };
   const LA = arm(BODY2 ? -0.3 : -0.27), RA = arm(BODY2 ? 0.3 : 0.27);
@@ -3753,6 +3762,15 @@ function buildFamily3D(k: Kit, who: string) {
       [-1, 1].forEach((s) => { const side = k.mesh(new THREE.CapsuleGeometry(0.07, 0.36, 4, 10), HC, 0.25 * s, 0.12, 0.04, 0.03, head); side.rotation.z = 0.08 * s; }); }
   }
   const fc = document.createElement("canvas"); fc.width = 256; fc.height = 256; const fx = fc.getContext("2d")!; const ft = new THREE.CanvasTexture(fc); ft.colorSpace = THREE.SRGBColorSpace;
+  if (sp.santa) {   // barba blanca de algodón que baja al pecho, bigote, cejas pobladas y gorro con borla
+    const W = 0xf6f6f2;
+    const beard = k.mesh(new THREE.SphereGeometry(0.31, 22, 14, Math.PI * 0.05, Math.PI * 0.9, Math.PI * 0.55, Math.PI * 0.45), W, 0, 0.29, 0.02, 0.03, head); beard.scale.set(1.08, 1.15, 1.05);
+    const hang = k.mesh(new THREE.SphereGeometry(0.2, 16, 12), W, 0, 0.02, 0.17, 0.03, head); hang.scale.set(1.2, 1.25, 0.75);
+    [-1, 1].forEach((sd) => { const m = k.ball(0.07, W, 0.075 * sd, 0.22, 0.285, head); m.scale.set(1.5, 0.62, 0.7); m.rotation.z = 0.25 * sd; });
+    const R = 0xd6262e, brim = k.mesh(new THREE.TorusGeometry(0.285, 0.065, 10, 28), W, 0, 0.52, -0.01, 0.01, head); brim.rotation.x = Math.PI / 2 - 0.08;
+    const cone = k.mesh(new THREE.ConeGeometry(0.29, 0.62, 22), R, 0.08, 0.8, -0.06, 0.03, head); cone.rotation.z = -0.45;
+    k.ball(0.075, W, 0.36, 1.02, -0.08, head);
+  }
   if (sp.hat === "police") {   // gorra de policía con visera y placa
     const hc = sp.hatC ?? 0x1a2444;
     k.cyl(0.29, 0.3, 0.16, hc, 0, 0.6, -0.01, head, 24); const top = k.cyl(0.33, 0.29, 0.06, hc, 0, 0.7, -0.03, head, 24); top.rotation.x = -0.08;
@@ -3894,7 +3912,7 @@ function buildPet3D(k: Kit, who: string) {
   root.visible = false;
   return { root, pose };
 }
-export const FAMILY_WHO = ["dad", "mom", "brother", "sister", "girlfriend", "dog", "cat", "cop", "boss", "doctor", "cashier", "grandma", "mocker"] as const;
+export const FAMILY_WHO = ["dad", "mom", "brother", "sister", "girlfriend", "dog", "cat", "cop", "boss", "doctor", "cashier", "grandma", "mocker", "santa"] as const;
 const buildCast2 = (k: Kit, who: string) => who in PETS ? buildPet3D(k, who)
   : NARRATOR === "rocco" && who in RACCOON_FAMILY ? buildRocco3D(k, RACCOON_FAMILY[who])   // en ORYNAX la familia es de mapaches
   : who in FAMILY ? buildFamily3D(k, who) : null;
