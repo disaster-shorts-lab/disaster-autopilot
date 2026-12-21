@@ -1686,6 +1686,13 @@
           "youtube": "https://youtube.com/shorts/EnitkNCFm5A"
         }
       }
+    },
+    {
+      "id": "2026-12-21-mailbox-mayor-01-en",
+      "lane": "test",
+      "prueba": true,
+      "status": "not_published",
+      "note": "Prueba no publicada: Buffer no la programó en Instagram y TikTok"
     }
   ],
   "series_pending": []
