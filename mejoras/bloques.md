@@ -155,3 +155,4 @@ Cuando no quede ninguna tarea `[ ]` (las `[?]` no cuentan), la ejecución de esa
 - 2026-12-21 (sesión manual, B6 fluidez): temblores en el tronco y no en el cuerpo entero (pies quietos), cámara en mano solo 0,7 s al empezar el susto; medido con 25 poses sin cámara.
 - 2026-12-21 (sesión manual, B5 acciones): pies que pisan al andar/correr (gaitLegs + flatFoot + legsToTravel); medido con tools/foot_skate.mjs: de ~1,4 m/s de patinazo a 0.
 - 2026-12-21 (sesión manual, B2 personajes): gestos sostenidos con deriva y peso (hold) y giro de los gestos hacia delante limitado a 0,95 rad (el acompañante enseñaba la nuca).
+- 2026-12-21 (sesión manual, B6 fluidez): llegada de un recorrido mezclada desde la zancada (settle) y codos relajados en reposo (relaxArms).
