@@ -19,7 +19,7 @@ COLS = ["views", "reach", "impressions", "reactions", "comments", "shares", "sav
 
 def recent(ep_id, days):
     """21-12-2026: antes se preguntaba por TODOS los vídeos publicados (≈ 75 × 3 redes, dos veces al día = ~450 llamadas diarias
-    de un cupo de ~100/día). Las cifras de un vídeo de hace más de `days` días ya no cambian: se quedan las guardadas."""
+    de un cupo de ~100/día). Las cifras de un vídeo de hace más de `days` días ya casi no cambian: se quedan las guardadas."""
     import datetime as dt
     try:
         d = dt.date.fromisoformat(ep_id[:10])
@@ -29,7 +29,7 @@ def recent(ep_id, days):
 
 
 def main():
-    days = int(os.environ.get("METRICS_DAYS") or 7)
+    days = int(os.environ.get("METRICS_DAYS") or 2)
     key = (os.environ.get("BUFFER_API_KEY") or "").strip()
     if not key:
         sys.exit("Falta BUFFER_API_KEY")

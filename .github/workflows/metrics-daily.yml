@@ -42,7 +42,7 @@ jobs:
           YT_OAUTH_CLIENT_SECRET: ${{ secrets.YT_OAUTH_CLIENT_SECRET }}
           YT_OAUTH_REFRESH_TOKEN: ${{ secrets.YT_OAUTH_REFRESH_TOKEN }}
         run: |
-          # 21-12-2026: Buffer refresca las cifras una vez al día y su API tiene cupo mensual: solo por la mañana y solo los últimos 7 días
+          # 21-12-2026: Buffer refresca las cifras una vez al día y su API tiene cupo mensual: solo por la mañana y solo los últimos 2 días
           if [ "$(date -u +%H)" -lt 12 ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             python3 publisher/buffer_post_metrics.py /tmp/pub | tail -n 40
           else
