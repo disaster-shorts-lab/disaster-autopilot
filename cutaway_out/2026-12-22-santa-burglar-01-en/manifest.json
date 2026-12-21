@@ -1,0 +1,99 @@
+{
+  "episode_id": "2026-12-22-santa-burglar-01-en",
+  "title": "POV: You Caught Santa Breaking In",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 1.0,
+  "duration_s": 40.03,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 2.4
+    },
+    {
+      "id": "s2",
+      "start_s": 2.4,
+      "seconds": 4.1
+    },
+    {
+      "id": "s3",
+      "start_s": 6.5,
+      "seconds": 4.77
+    },
+    {
+      "id": "s4",
+      "start_s": 11.27,
+      "seconds": 3.37
+    },
+    {
+      "id": "s5",
+      "start_s": 14.63,
+      "seconds": 2.53
+    },
+    {
+      "id": "s6",
+      "start_s": 17.17,
+      "seconds": 2.47
+    },
+    {
+      "id": "s7",
+      "start_s": 19.63,
+      "seconds": 3.27
+    },
+    {
+      "id": "s8",
+      "start_s": 22.9,
+      "seconds": 2.73
+    },
+    {
+      "id": "s9",
+      "start_s": 25.63,
+      "seconds": 2.67
+    },
+    {
+      "id": "s10",
+      "start_s": 28.3,
+      "seconds": 5.5
+    },
+    {
+      "id": "s11",
+      "start_s": 33.8,
+      "seconds": 3.63
+    },
+    {
+      "id": "s12",
+      "start_s": 37.43,
+      "seconds": 2.6
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 15.13,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 73.3,
+      "local_moving_pct": 73.3,
+      "dead_pct": 26.7,
+      "longest_dead_s": 0.73,
+      "moving_area_pct": 13.2,
+      "composition_change_s": 1.82,
+      "hard_cuts": 3
+    },
+    "duration_s": 40.03,
+    "lufs": -14.5,
+    "size_mb": 33.8
+  },
+  "audio_sync": {
+    "cuts": 11,
+    "on_beat_pct": 72.7,
+    "median_offset_ms": 66
+  }
+}
