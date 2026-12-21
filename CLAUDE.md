@@ -459,7 +459,7 @@ existentes que más afectan al humor: prohibido esperar Actions con `sleep` (usa
   **Encuadre en los planos laterales**: el sitio del personaje en pantalla (fx) se toma con la cámara de su plano (`personWorld`), no con la del
   central: en los laterales (±3,2 m) Earl quedaba a medias en el borde (lotería, «UNDER A LASAGNA»). La reverencia (`bow`) vuelve a subir.
   Con dos en plano (`pairWorld`) el margen al borde cuenta el medio recorrido del `track` y un brazo en alto, hasta donde caben los dos con su
-  hueco (Gary salía cortado en «YOUR WALLET SAYS YES»). El tope de giro de los gestos (0,95 rad) ya no fuerza el sentido: con «flex» Earl
+  hueco; si no caben donde pide el guion se acercan entre sí (nunca a menos de 1 m) antes que salirse (Gary salía cortado en «YOUR WALLET SAYS YES»). El tope de giro de los gestos (0,95 rad) ya no fuerza el sentido: con «flex» Earl
   salía de espaldas al mirar a Gary.
 - **Avance inicial vivo**: el `teaser` ya no es una foto fija 0,7 s; el plano sigue moviéndose a media velocidad (`teaserLocal` en `Episode.tsx`), sin salirse de su escena.
 
