@@ -1747,15 +1747,23 @@
    "pillar": "comedy",
    "style": "infographic",
    "status": "scheduled",
-   "note": "Producción automática 19:00. QA superado (24.33 s, -14.1 LUFS). Buffer agotó su cuota de API (429, reinicio ~24-12) → solo YouTube, subida directa programada 19:00: https://youtube.com/shorts/N5xawbHuFFY. Instagram y TikTok pendientes.",
+   "note": "Producción automática 19:00 (guion de Claude). QA superado (24.33 s, -14.1 LUFS). YouTube por la API directa (Buffer sin cupo), Instagram y TikTok por Buffer Premium: programados 19:00.",
    "scheduled_at": "2026-12-21T19:00:00+01:00",
    "published": {
     "mode": "later",
+    "networks": [
+     "instagram",
+     "tiktok",
+     "youtube"
+    ],
+    "youtube_via": "direct",
+    "due_at": "2026-12-21T17:58:56.000Z",
     "youtube": {
      "ok": true,
      "via": "direct",
      "url": "https://youtube.com/shorts/N5xawbHuFFY"
-    }
+    },
+    "publish_run": 50858367955
    }
   },
   {
