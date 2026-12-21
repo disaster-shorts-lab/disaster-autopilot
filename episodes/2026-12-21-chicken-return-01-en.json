@@ -165,7 +165,7 @@
    "pace": "fast",
    "visual": {
     "kind": "info",
-    "bg": "toon_rooftop",
+    "bg": "toon_towerroof",
     "transition": "cut",
     "beats": [
      {
@@ -178,7 +178,7 @@
        "mood": "scared",
        "x": 0.5
       },
-      "bg": "toon_rooftop",
+      "bg": "toon_towerroof",
       "cam": "crane"
      },
      {
@@ -191,7 +191,7 @@
        "mood": "confused",
        "x": 0.5
       },
-      "bg": "toon_rooftop",
+      "bg": "toon_towerroof",
       "on": "bone"
      }
     ]
