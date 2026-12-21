@@ -5,6 +5,20 @@ que usa también ORYNAX (Rocco el mapache). Normas adelgazadas el 14-12-2026 par
 (análisis, corte transversal, infografía, 3D de investigación, viralidad de casos, nicho, partes) está en `docs/historico.md`; léelo solo si
 Luis vuelve a los casos reales. La tabla completa de errores está en `docs/errores.md`.
 
+## ⭐⭐⭐ TODO LO QUE SE NARRA SE VE, Y SIN DATOS REALES (Luis, 21-12-2026 19:03; norma fija en los DOS canales)
+Luis: «cada cosa que se diga en el guion se vea representada; eso es lo que le da la viralidad… si usas una analogía de un chef y unas
+gambas, que se vea un chef friendo gambas. No tiene que ser todo 3D: gráficos, notas o recetas pueden verse en 2D». Y: «eliminar por
+completo los datos reales; cortan el rollo de humor y no hacen nada; no usarlos nunca más».
+- **Cada frase, su plano**: una escena 3D lleva al menos un beat por frase (`on` = palabra de esa frase) y ese beat ENSEÑA lo que la frase
+  cuenta: la acción (pose, `stage`, `take`, `drop`, `fx`…), el objeto o la comparación (`prop`, `insert`, `tv`, `receipt`, `news`, rótulos,
+  `figure` o pieza del kit haciendo eso) y, si es una analogía o algo que no está en el sitio, un corte a otro escenario o un gráfico 2D.
+  Si no hay manera de enseñarlo, se reescribe la frase. Antes de lanzar, repasar la hoja de planos frase a frase: «¿se ve lo que dice?».
+- Control (`validate._seen_rules`, bloquea desde el 22-12): verbo de acción narrado que ningún beat de su escena enseña (`_SEEN`; un uso
+  figurado se declara en la escena con `"figurative": ["fights"]`) y escena 3D con más frases que beats.
+- **Sin datos reales nunca**: `fact: none` fijado en `focus_exp` y `test_focus_exp` de los dos canales, las opciones end/start/woven
+  retiradas del banco y `validate._no_facts` (desde el 22-12) rechaza `exp.fact` ≠ none, `claims` y «real fact/fun fact…» en la voz.
+  Las menciones a «dato real» de secciones antiguas de este archivo ya no valen.
+
 ## ⭐⭐⭐ LOS GUIONES LOS ESCRIBE CLAUDE (Luis, 21-12-2026; norma fija en los DOS canales, manda sobre cualquier encargo anterior)
 Luis: «quiero que a partir de ahora seas tú quien genera los guiones, las IAs gratis no están generando buenos guiones. Todos: los de
 YouTube y los de prueba de TikTok e Instagram».
