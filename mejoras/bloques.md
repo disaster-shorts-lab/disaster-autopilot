@@ -165,3 +165,4 @@ Cuando no quede ninguna tarea `[ ]` (las `[?]` no cuentan), la ejecución de esa
 - 21-12-2026 15:50 · propuesta `hero_body` (cuerpo de Earl, Rocco y Gary) detrás de su nombre, sin activar; imagen antes/después enviada a Luis. 574 pruebas verdes.
 - 21-12-2026 20:00 · Norma de Luis: todo lo narrado se ve (validate._seen_rules: un beat por frase y verbos enseñados) y nunca datos reales (fact none fijado, opciones retiradas, validate._no_facts); desde el 22-12. push_renders sube con git los archivos de >25 MB.
 - 21-12-2026 16:00 · `hero_body` = NORMA (Luis 15:39); calidad de codificación: captura JPEG 95 %, intermedio CRF 12, final CRF 16 slow 10 Mb/s; propuesta `hd_3d` (3D a 1080×1920) sin activar. 575 pruebas, check_sets 0.
+- 21-12-2026 16:10 · `hd_3d` = NORMA (Luis 15:57): 3D a 1080×1920, efectos en píxeles de referencia; producciones adelantadas 1 h (3 h 29 min antes de cada salida). 576 pruebas, check_sets 0.
