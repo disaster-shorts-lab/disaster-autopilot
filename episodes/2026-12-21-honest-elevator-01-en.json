@@ -203,7 +203,7 @@
    "pace": "fast",
    "visual": {
     "kind": "info",
-    "bg": "toon_spacecenter",
+    "bg": "toon_towerroof",
     "transition": "cut",
     "beats": [
      {
@@ -216,7 +216,7 @@
        "mood": "shock",
        "x": 0.5
       },
-      "bg": "toon_spacecenter"
+      "bg": "toon_towerroof"
      },
      {
       "head": "ON A TINY",
@@ -228,7 +228,7 @@
        "mood": "scared",
        "x": 0.5
       },
-      "bg": "toon_spacecenter",
+      "bg": "toon_towerroof",
       "cam": "face",
       "on": "tiny"
      }
