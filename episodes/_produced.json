@@ -1693,6 +1693,13 @@
       "prueba": true,
       "status": "not_published",
       "note": "Prueba no publicada: Buffer no la programó en Instagram y TikTok"
+    },
+    {
+      "id": "2026-12-21-honest-elevator-01-en",
+      "lane": "test",
+      "prueba": true,
+      "status": "not_published",
+      "note": "Prueba no publicada: QA NO superado: sin manifest"
     }
   ],
   "series_pending": []
