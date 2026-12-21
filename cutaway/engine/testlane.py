@@ -857,6 +857,30 @@ def buffer_scheduled(key: str) -> int:
     return n
 
 
+def registry_scheduled(now: datetime | None = None) -> int:
+    """Publicaciones de Buffer que siguen pendientes de salir, contadas desde NUESTRO registro (`_produced.json`), sin preguntar a Buffer
+    (21-12-2026, Luis: «Buffer solo para subir los vídeos»: cada cuenta de cada pasada gastaba cupo de la API y lo agotó).
+    Cuenta una por red (YouTube directo no ocupa sitio en Buffer) de cada episodio «scheduled» cuya hora aún no llegó."""
+    now = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
+    prod = json.loads((EP_DIR / "_produced.json").read_text(encoding="utf-8")).get("episodes") or []
+    n = 0
+    for e in prod:
+        pub = e.get("published") if isinstance(e.get("published"), dict) else {}
+        if e.get("status") != "scheduled" or not pub.get("networks"):
+            continue
+        due = pub.get("due_at") or e.get("scheduled_at")
+        try:
+            t = datetime.fromisoformat(str(due).replace("Z", "+00:00"))
+        except ValueError:
+            continue
+        if t.tzinfo is None:
+            t = t.replace(tzinfo=MADRID)
+        if t.astimezone(timezone.utc) < now:
+            continue   # su hora ya pasó: ya no ocupa sitio
+        n += sum(1 for net in pub["networks"] if not (net == "youtube" and pub.get("youtube_via") == "direct"))
+    return n
+
+
 def wait_room(slot: datetime, need: int = 2, key: str | None = None, poll: int = 300) -> tuple[bool, str]:
     """Espera (como mucho hasta que el hueco caduque) a que el Buffer gratis tenga sitio para la prueba y la reserva."""
     key = (key or os.environ.get("BUFFER_API_KEY", "")).strip()   # el secreto puede traer un salto de línea al final
@@ -865,9 +889,9 @@ def wait_room(slot: datetime, need: int = 2, key: str | None = None, poll: int =
         return False, "falta el secreto BUFFER_API_KEY"
     while True:
         try:
-            n = buffer_scheduled(key)
+            n = registry_scheduled()
         except Exception as e:   # noqa: BLE001  (sin poder contar no se programa: el límite manda)
-            return False, f"no se pudo contar lo programado en Buffer: {e}"
+            return False, f"no se pudo contar lo programado: {e}"
         if n + need + BUFFER_RESERVE <= limit:
             return True, f"Buffer: {n} programadas + {need} de la prueba (límite {limit}, reserva {BUFFER_RESERVE})"
         if datetime.now(MADRID) + timedelta(seconds=poll) > slot + LATE:

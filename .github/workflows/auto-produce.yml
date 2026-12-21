@@ -183,7 +183,7 @@ jobs:
             git pull -q --rebase origin main
             python publisher/auto_produce.py record --episode "$EP" --manifest /tmp/manifest.json --published /tmp/published.json \
               --slot "${{ inputs.slot }}" --render-run "${{ github.run_id }}" --publish-run "${{ github.run_id }}" --mode "${{ needs.gate.outputs.mode }}"
-            git add episodes/_produced.json
+            git add episodes/_produced.json episodes/_buffer_channels.json 2>/dev/null
             git diff --cached --quiet && break
             git commit -qm "programado: $ID (${{ inputs.slot }}, producción automática)"
             git push -q origin HEAD:main && break
