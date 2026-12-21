@@ -108,3 +108,24 @@ def test_same_slot_asked_twice_does_not_spend_another_script(lane, monkeypatch, 
     out = capsys.readouterr().out
     assert len(T.queue()) == 1 and "giveup=false" in out and "episode=\n" in out
     assert not (lane / "_testlane.json").exists()            # no cuenta como ronda fallida ni avisa
+
+
+def test_chain_gives_the_next_slot_of_today_while_there_are_scripts(lane, monkeypatch):
+    assert T.next_slot(_now(9, 30)) is None                 # sin guiones no hay cadena
+    for n in "abc":
+        _queue(lane, f"2026-12-15-{n}.json", _script(n))
+    assert T.next_slot(_now(9, 30)) == _now(13)             # por la mañana, sin esperar a la ventana de 2 h 50 min
+    T.write(_now(13))
+    assert T.next_slot(_now(9, 45)) == _now(15)
+    T.write(_now(15)); T.write(_now(17))
+    assert T.next_slot(_now(10, 15)) is None                # los tres huecos de hoy ya tienen episodio (y la cola quedó vacía)
+    _queue(lane, "2026-12-15-d.json", _script("d"))
+    assert T.next_slot(_now(10, 15)) is None                # el guion de reserva no abre un cuarto hueco
+
+
+def test_chain_step_in_the_workflow_does_not_race_a_retry():
+    src = (T.ROOT / ".github/workflows/pruebas-auto.yml")
+    if not src.exists():
+        pytest.skip("flujo del canal de Earl")
+    y = src.read_text()
+    assert "testlane next" in y and "steps.rec.outputs.act != 'rewrite'" in y and "steps.rec.outputs.act != 'republish'" in y

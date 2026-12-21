@@ -24,6 +24,7 @@ Uso:
   python -m cutaway.engine.testlane due                    ¿toca producir ahora? (hueco en la ventana y sin producir)
   python -m cutaway.engine.testlane write <ISO del slot>   saca de la cola el guion de Claude y deja el episodio y su ficha (episodes/, lane "test")
   python -m cutaway.engine.testlane queue                  guiones de Claude en cola
+  python -m cutaway.engine.testlane next                   siguiente hueco de hoy sin episodio (cadena: se renderiza ya y sale a su hora)
   python -m cutaway.engine.testlane queue-check <archivo> [--out <episodio.json>]   los mismos filtros que pasará al salir de la cola
   python -m cutaway.engine.testlane review <id> <contact.jpg>  revisión visual (sale 1 si hay algo roto)
   python -m cutaway.engine.testlane gate <id> <manifest> <contact.jpg> <ISO del slot>  QA + revisión + sitio en Buffer + modo
@@ -147,6 +148,22 @@ def due(now: datetime | None = None) -> datetime | None:
                 if claude and not waiting and s - now > LAST_CALL:
                     continue   # Claude aún no ha dejado el guion: se espera (solo se avisa si falta poco y sigue sin haberlo)
                 return s
+    return None
+
+
+def next_slot(now: datetime | None = None) -> datetime | None:
+    """Cadena del día (Luis, 21-12-2026: «que lo cree todo y lo publique a las horas que hagan falta»): con guiones de Claude en la
+    cola, el siguiente hueco de HOY que aún no tiene episodio, sin esperar a la ventana de 2 h 50 min: se renderiza ya y Buffer lo
+    publica a su hora. Así las pruebas no dependen del reloj de GitHub ni de una tarea de Claude cada hora. None si no queda nada."""
+    now = (now or datetime.now(timezone.utc)).astimezone(MADRID)
+    if writer() != "claude" or not queue():
+        return None
+    st = _state()
+    done, rounds, fails = produced_slots(), st.get("rounds", {}), st.get("fails", {})
+    for s in slots(now.date()):
+        k = s.isoformat()
+        if s - now >= -LATE and k not in done and rounds.get(k, 0) < MAX_ROUNDS and len(fails.get(k, [])) < MAX_RENDERS:
+            return s
     return None
 
 
@@ -895,6 +912,7 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("idea")
     w = sub.add_parser("write"); w.add_argument("slot")
     sub.add_parser("queue")
+    sub.add_parser("next")
     qc = sub.add_parser("queue-check"); qc.add_argument("file"); qc.add_argument("--out")
     r = sub.add_parser("review"); r.add_argument("episode"); r.add_argument("contact")
     fl = sub.add_parser("fail"); fl.add_argument("slot"); fl.add_argument("episode"); fl.add_argument("why")
@@ -938,6 +956,9 @@ def main(argv: list[str] | None = None) -> int:
                 busy=str(_ai_busy(str(e.code))).lower())
             return 0
         put(episode=p.relative_to(ROOT).as_posix(), failed="false", giveup="false", msg="")
+    elif a.cmd == "next":
+        s_ = next_slot() if main_voice_ok() else None
+        put(slot=s_.isoformat() if s_ else "", hhmm=f"{s_:%H:%M}" if s_ else "")
     elif a.cmd == "queue":
         q = queue()
         print(f"{len(q)} guiones de Claude en cola" + (":" if q else ""), *[f"  {f.name}" for f in q], sep="\n")
