@@ -9,7 +9,7 @@ y lo apunta aquí. Este archivo es la memoria entre ejecuciones: cada sesión em
 ## Candado
 <!-- Una sola línea. La ejecución que empieza escribe «LIBRE
      al acabar la deja en «LIBRE». Un «EN CURSO» de hace más de 90 min se considera caído y se puede pisar. -->
-EN CURSO desde 2026-12-21T03:14 (Madrid): B4 · cámara quieta (aviso en validate + prompt de las pruebas)
+EN CURSO desde 2026-12-21T05:15 (Madrid): B5 · aviso de acción narrada que no se ve (validate.advice)
 
 ## Ramas en espera
 <!-- Cambios de gráficos terminados que no se pudieron subir a main porque había una producción en marcha (`prod_busy.py` = 1).
