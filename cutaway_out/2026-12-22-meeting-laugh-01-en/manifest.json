@@ -1,0 +1,89 @@
+{
+  "episode_id": "2026-12-22-meeting-laugh-01-en",
+  "title": "POV: You Can't Stop Laughing In The Big Meeting",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.989,
+  "duration_s": 28.63,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 5.07
+    },
+    {
+      "id": "s2",
+      "start_s": 5.07,
+      "seconds": 3.43
+    },
+    {
+      "id": "s3",
+      "start_s": 8.5,
+      "seconds": 3.07
+    },
+    {
+      "id": "s4",
+      "start_s": 11.57,
+      "seconds": 3.13
+    },
+    {
+      "id": "s5",
+      "start_s": 14.7,
+      "seconds": 2.9
+    },
+    {
+      "id": "s6",
+      "start_s": 17.6,
+      "seconds": 1.8
+    },
+    {
+      "id": "s7",
+      "start_s": 19.4,
+      "seconds": 2.43
+    },
+    {
+      "id": "s8",
+      "start_s": 21.83,
+      "seconds": 2.6
+    },
+    {
+      "id": "s9",
+      "start_s": 24.43,
+      "seconds": 2.57
+    },
+    {
+      "id": "s10",
+      "start_s": 27.0,
+      "seconds": 1.63
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 25.53,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 81.2,
+      "local_moving_pct": 81.2,
+      "dead_pct": 18.8,
+      "longest_dead_s": 0.57,
+      "moving_area_pct": 14.7,
+      "composition_change_s": 1.36,
+      "hard_cuts": 3
+    },
+    "duration_s": 28.63,
+    "lufs": -13.9,
+    "size_mb": 24.7
+  },
+  "audio_sync": {
+    "cuts": 9,
+    "on_beat_pct": 66.7,
+    "median_offset_ms": 65
+  }
+}
