@@ -3,6 +3,7 @@
 // ComedySets (detrás) y Earl es SVG 2D (delante): este lienzo es transparente y va entre los dos.
 // Todo depende de `t` (determinista). Earl pisa en pantalla y ≈ 1500 px: la cámara está ajustada para que ahí caiga el césped (z ≈ 2).
 import React, { useContext, useLayoutEffect, useMemo, useRef } from "react";
+import { buildCrowd } from "./Crowd3D";
 import { clayArm, poseArm, strideArms, HAND_RIG } from "./ClayArms";
 import { expression, squash, moodBody } from "./Acting";
 import { drawLips, shapeLips } from "./ClaySpeech";
@@ -4376,10 +4377,10 @@ function buildDrop(k: Kit, kind: string, X: number, Z: number, seed: number) {
   return { g, step };
 }
 export const ON_TWOS = true;
-type Toon3DProps = { name: string; t: number; opacity?: number; size?: number; person?: Person3D | null; person2?: Person3D | null; shot?: number; insert?: string; move?: string; bt?: number; bd?: number; extras?: string[]; weather?: string; tod?: string; lights?: string; burst?: { kind: Burst; bt: number; seed: number }; who2?: string; drop?: { kind: string; bt: number; seed: number }; door?: string; stage?: { spec: string; bt: number; bd: number; partner?: string }; egg?: { kind: string; seed: number }; grade?: string; smash?: string; tv?: string; fx?: string; spotlight?: boolean };
+type Toon3DProps = { name: string; t: number; opacity?: number; size?: number; person?: Person3D | null; person2?: Person3D | null; shot?: number; insert?: string; move?: string; bt?: number; bd?: number; extras?: string[]; weather?: string; tod?: string; lights?: string; burst?: { kind: Burst; bt: number; seed: number }; who2?: string; drop?: { kind: string; bt: number; seed: number }; door?: string; stage?: { spec: string; bt: number; bd: number; partner?: string }; egg?: { kind: string; seed: number }; grade?: string; smash?: string; tv?: string; fx?: string; spotlight?: boolean; crowd?: string };
 // Rapier (física 3D, rapier3d.ts) se carga antes de construir ningún escenario: así un escenario puede usar physicsDrop().
 export const Toon3D: React.FC<Toon3DProps> = (p) => (usePhysics() ? <Toon3DInner {...p} /> : null);
-const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, person, person2, shot = 0, insert, move: move0, bt = 0, bd = 2, extras, burst, who2, drop, weather, tod, lights, door, stage, egg, grade, smash, tv, fx: fxKind, spotlight }) => {
+const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, person, person2, shot = 0, insert, move: move0, bt = 0, bd = 2, extras, burst, who2, drop, weather, tod, lights, door, stage, egg, grade, smash, tv, fx: fxKind, crowd: crowdSpec, spotlight }) => {
   // con los dos personajes en plano, girar alrededor (orbit/spin) pone a uno detrás del otro: se cambia por un travelling lateral
   const move = person && person2 && (move0 === "orbit" || move0 === "spin") ? "track" : move0;
   const fastSweep = cutFix() && move === "whip" && bt < SWEEP;
@@ -4420,9 +4421,10 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
   const poof = useMemo(() => buildPoof(b.s), [b]);
   const smashObj = useMemo(() => owned(b.s, () => smash ? buildSmash(b.s, smash) : null), [b, smash]);
   const rideKind = person?.ride;
+  const crowd = useMemo(() => owned(b.s, () => crowdSpec ? buildCrowd(b.s, crowdSpec, []) : null), [b, crowdSpec]);   // gente que hace lo que dice la frase (22-12-2026)
   const ride = useMemo(() => owned(b.s, () => rideKind ? buildRide(b.s, rideKind) : null), [b, rideKind]);
   // al cambiar de beat dentro de la misma escena, lo del beat anterior se quita del todo (si no, se quedaba congelado a la vista)
-  useLayoutEffect(() => () => { [fireworks, boom, zap, stream, clones, smashObj, ride].forEach((o) => drop_(o)); }, [fireworks, boom, zap, stream, clones, smashObj, ride]);
+  useLayoutEffect(() => () => { [fireworks, boom, zap, stream, clones, smashObj, ride].forEach((o) => drop_(o)); crowd?.group.removeFromParent(); }, [fireworks, boom, zap, stream, clones, smashObj, ride, crowd]);
   const signKey = person?.sign ?? "";
   const signObj = useMemo(() => { if (!signKey) return null; const k = new Kit(); k.s = b.s; const g = k.group(0, 0, 0, b.s); g.userData.air = true;
     const board = label(k, [signKey.toUpperCase().slice(0, 18)], 0.9, 0.5, "#ffffff", "#1d1d22", 0, 0, 0); board.removeFromParent(); board.position.y = 0.3; g.add(board);
@@ -4638,9 +4640,11 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
       // en un vehículo las piernas no andan: se mueve el vehículo (y queda de 3/4 para que se lea)
       const released = hero.pose === "throw" && hero.bt >= THROW_AT;   // lanzar: coge impulso y suelta; luego el brazo queda estirado
       const thr = hero.pose === "throw" ? { ...hero, pose: released ? "point" : "throw", prop: released ? undefined : hero.prop } : hero;
-      const posed = ride && !insert ? { ...thr, pose: moving ? "stand" : thr.pose, turn: moving ? thr.turn : (thr.turn ?? 0) + 0.35 } : thr;
+      const posed0 = ride && !insert ? { ...thr, pose: moving ? "stand" : thr.pose, turn: moving ? thr.turn : (thr.turn ?? 0) + 0.35 } : thr;
+      const posed = crowd?.act === "lift" && !insert ? { ...posed0, pose: "lie" } : posed0;   // en volandas: tumbado sobre las manos de la gente
       e3.pose(posed, t, mouth, w1.X, w1.Z); pivot = new THREE.Vector3(w1.X, 1.0, w1.Z);
-      if (ride && !insert) e3.root.position.y += ride.lift;
+      if (ride && !insert) { const c = Math.min(1, bt / 0.5); e3.root.position.y += ride.lift * (ride.climb ? c * c * (3 - 2 * c) : 1); }
+      if (crowd && !insert) { crowd.update(true, w1.X, w1.Z, moving ? (hero.heading ?? 0) : 0, t, bt, w2 ? [{ x: w2.X, z: w2.Z }] : []); e3.root.position.y += crowd.lift * Math.min(1, bt / 0.4); }
       if (costumes && !insert) e3.root.position.y += costumes.lift(hero.take, hero.bt);   // globos: se lo llevan hacia arriba
       ride?.update(!insert, w1.X, w1.Z, moving ? (hero.heading ?? 0) : (posed.turn ?? 0), hero.dist ?? t * (moving ? 3 : 0));
       stepDust.update(!insert && !ride && moving, w1.X, w1.Z, hero.heading ?? Math.PI / 2, hero.pose === "run", t);
@@ -4676,7 +4680,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
         e3.root.updateMatrixWorld(true); e3.root.traverse((o) => { if (o.userData.handRig) { const q = o.getWorldPosition(new THREE.Vector3()); if (q.y > hy) { hy = q.y; hp.copy(q); } } });
         signObj.visible = !insert; signObj.position.set(hp.x, hp.y + 0.3, hp.z + 0.05); signObj.rotation.set(0, 0, 0.06 * Math.sin(t * 2.5));
       }
-    } else { stepDust.update(false, 0, 0, 0, false, t); costumes?.update(undefined, 0, t); clones?.update(false, 0); think?.update(null, 0, 1); sweat.update(false, null, t); boom?.update(false, 0, 0, 1, 0); zap?.update(false, 0, 0, t); stream?.update(false, null, t); stink?.update(false, 0, 0, t); shock.update(0, 0, -1); soul?.update(false, 0, t); dizzy.update(false, null, t); ema.update(undefined, null, 0, 1); crack.update(false, 0, 0, -1); fireworks?.update(false, 0, 0, 0); thrown.g.visible = false; ride?.update(false, 0, 0, 0, 0); speed?.update(false, 0, 0, 0, 0, t); poof.update(false, 0, 0, -1); smashObj?.update(false, 0, 0, 0); if (signObj) signObj.visible = false; if (tvObj) tvObj.visible = false; }
+    } else { stepDust.update(false, 0, 0, 0, false, t); costumes?.update(undefined, 0, t); clones?.update(false, 0); think?.update(null, 0, 1); sweat.update(false, null, t); boom?.update(false, 0, 0, 1, 0); zap?.update(false, 0, 0, t); stream?.update(false, null, t); stink?.update(false, 0, 0, t); shock.update(0, 0, -1); soul?.update(false, 0, t); dizzy.update(false, null, t); ema.update(undefined, null, 0, 1); crack.update(false, 0, 0, -1); fireworks?.update(false, 0, 0, 0); thrown.g.visible = false; ride?.update(false, 0, 0, 0, 0); crowd?.update(false, 0, 0, 0, t, 0, []); speed?.update(false, 0, 0, 0, 0, t); poof.update(false, 0, 0, -1); smashObj?.update(false, 0, 0, 0); if (signObj) signObj.visible = false; if (tvObj) tvObj.visible = false; }
     sides?.forEach((q, i) => {
       if (!q) return; const on = !!(hero?.sides && w1 && !insert && !hero.pov); q.a.root.visible = on; q.tag.visible = on; if (!on) return;
       const side = i ? 1 : -1, talk = hero!.sides!.talk === (i ? "right" : "left"), X = w1!.X + side * 0.62, Z = w1!.Z + 0.12;
@@ -4688,7 +4692,8 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
     { // la gente del sitio mira al protagonista cuando hace algo gordo (19-12-2026)
       const gagBig = !!hero && (!!hero.take || ["boom", "zap", "clones", "fireworks", "stink"].includes(String(fxKind)) || !!smash);   // los gags también hacen girarse a la gente (19-12-2026)
       const big = !!hero && !insert && (gagBig || ["fall", "dance", "jump", "cheer", "scared"].includes(String(hero.pose)) || ["shock", "angry", "scared", "evil", "love"].includes(String(hero.mood)) || !!drop);
-      CROWD.on = big && !!w1; CROWD.x = w1?.X ?? 0; CROWD.z = w1?.Z ?? 0; CROWD.since = t - (hero?.bt ?? 0);
+      CROWD.act = crowd && !insert ? crowd.act : "";   // la gente del escenario también hace lo que dice la frase (22-12-2026)
+      CROWD.on = (big || !!CROWD.act) && !!w1; CROWD.x = w1?.X ?? 0; CROWD.z = w1?.Z ?? 0; CROWD.since = t - (hero?.bt ?? 0);
       CROWD.stink = !!hero && !insert && fxKind === "stink";   // con peste la gente se aparta tapándose la nariz (21-12-2026)
       CROWD.strong = !CROWD.stink && !!hero && (hero.pose === "fall" || hero.mood === "shock" || !!drop || fxKind === "boom" || fxKind === "zap" || !!smash);
       if (CROWD.on) b.ups.forEach((u) => { if ((u as CrowdUp).crowd) u(t); });

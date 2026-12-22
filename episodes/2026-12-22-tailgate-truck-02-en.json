@@ -1,0 +1,941 @@
+{
+ "episode_id": "2026-12-22-tailgate-truck-02-en",
+ "title": "POV: You Lost Your Truck At The Tailgate",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "stadium",
+ "format": "humor",
+ "captions_style": "karaoke",
+ "viral_ref": "ideas/virales/2026-12-21-luis-club-lost-friends.md",
+ "experiment": "recreación de POV borracho sin amigos en la discoteca (@decoded.universe), con Earl perdido en el tailgate",
+ "variety_exception": "Luis 21-12-2026: pide recrear este viral con Earl",
+ "set_reuse": {
+  "stadium": "la historia pasa en un partido de fútbol americano: del tailgate al estadio"
+ },
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "twist",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "petty_war",
+  "pace": "fast",
+  "music": "stadium",
+  "topic": "us_satire",
+  "title": "pov",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "quiet",
+  "places": "many"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "You're three hot dogs deep and you can't find your truck. Classic tailgate.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_tailgate",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "YOU CAN'T FIND",
+      "hi": "YOUR TRUCK",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "panic",
+        "mood": "scared",
+        "x": 0.5,
+        "prop": "hotdog"
+       }
+      ],
+      "on": "You're",
+      "bg": "toon_tailgate"
+     },
+     {
+      "head": "THREE",
+      "hi": "HOT DOGS DEEP",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "eat",
+        "mood": "happy",
+        "x": 0.5,
+        "prop": "hotdog"
+       }
+      ],
+      "on": "three",
+      "bg": "toon_tailgate"
+     },
+     {
+      "head": "WHERE IS",
+      "hi": "MY TRUCK?",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "shrug",
+        "mood": "confused",
+        "x": 0.5,
+        "glance": "left"
+       }
+      ],
+      "on": "and",
+      "bg": "toon_tailgate"
+     },
+     {
+      "head": "CLASSIC",
+      "hi": "TAILGATE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "stand",
+        "mood": "bored",
+        "x": 0.5,
+        "prop": "hotdog"
+       }
+      ],
+      "on": "Classic",
+      "bg": "toon_tailgate"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "So you climb onto a stranger's pickup to look around. Zero seconds of planning.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_tailgate",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU CLIMB",
+      "hi": "A STRANGER'S PICKUP",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "stand",
+        "mood": "smug",
+        "x": 0.5,
+        "ride": "truck"
+       }
+      ],
+      "on": "So",
+      "bg": "toon_tailgate"
+     },
+     {
+      "head": "TO LOOK",
+      "hi": "AROUND",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "salute",
+        "mood": "confused",
+        "x": 0.5,
+        "glance": "right",
+        "ride": "truck"
+       }
+      ],
+      "on": "to",
+      "bg": "toon_tailgate"
+     },
+     {
+      "head": "ZERO SECONDS",
+      "hi": "OF PLANNING",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "flex",
+        "mood": "smug",
+        "x": 0.5,
+        "ride": "truck"
+       }
+      ],
+      "on": "Zero",
+      "bg": "toon_tailgate",
+      "freeze": "ZERO SECONDS"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "Everybody thinks you're the hype man. They chant your name. Now you have a foam finger.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_tailgate",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "EVERYBODY THINKS",
+      "hi": "YOU'RE THE HYPE MAN",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "shrug",
+        "mood": "shock",
+        "x": 0.5,
+        "ride": "truck"
+       }
+      ],
+      "on": "Everybody",
+      "bg": "toon_tailgate",
+      "crowd": "point"
+     },
+     {
+      "head": "THEY CHANT",
+      "hi": "YOUR NAME",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "cheer",
+        "mood": "happy",
+        "x": 0.5,
+        "ride": "truck"
+       }
+      ],
+      "on": "They",
+      "bg": "toon_tailgate",
+      "crowd": "chant",
+      "chat": [
+       "EARL EARL EARL",
+       "W HYPE MAN"
+      ]
+     },
+     {
+      "head": "NOW YOU HAVE",
+      "hi": "A FOAM FINGER",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "point",
+        "mood": "happy",
+        "x": 0.5,
+        "prop": "foam_finger",
+        "ride": "truck"
+       }
+      ],
+      "on": "Now",
+      "bg": "toon_tailgate",
+      "crowd": "cheer"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "So you dance. Badly. The whole parking lot dances with you.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_tailgate",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "SO",
+      "hi": "YOU DANCE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "dance",
+        "mood": "happy",
+        "x": 0.5
+       }
+      ],
+      "on": "So",
+      "bg": "toon_tailgate"
+     },
+     {
+      "head": "BADLY",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "dance",
+        "mood": "confused",
+        "x": 0.5
+       }
+      ],
+      "on": "Badly.",
+      "bg": "toon_tailgate",
+      "crowd": "laugh"
+     },
+     {
+      "head": "THE WHOLE LOT",
+      "hi": "DANCES WITH YOU",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "dance",
+        "mood": "love",
+        "x": 0.5
+       }
+      ],
+      "on": "The",
+      "bg": "toon_tailgate",
+      "cam": "crane",
+      "crowd": "dance:24"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "The crowd lifts you up and carries you straight into the stadium.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_tailgate",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE CROWD",
+      "hi": "LIFTS YOU UP",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "lie",
+        "mood": "shock",
+        "x": 0.5
+       }
+      ],
+      "on": "The",
+      "bg": "toon_tailgate",
+      "crowd": "lift"
+     },
+     {
+      "head": "AND CARRIES YOU",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "lie",
+        "mood": "happy",
+        "x": 0.5
+       }
+      ],
+      "on": "and",
+      "bg": "toon_tailgate",
+      "crowd": "lift:10"
+     },
+     {
+      "head": "STRAIGHT INTO",
+      "hi": "THE STADIUM",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "lie",
+        "mood": "happy",
+        "x": 0.5
+       }
+      ],
+      "on": "straight",
+      "bg": "toon_stadium",
+      "crowd": "lift:10"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "You land on the jumbotron. You grab the mic and say: I lost my truck.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_stadium",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU LAND ON",
+      "hi": "THE JUMBOTRON",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "jump",
+        "mood": "smug",
+        "x": 0.5
+       }
+      ],
+      "on": "You",
+      "bg": "toon_stadium",
+      "tv": "EARL ON SCREEN"
+     },
+     {
+      "head": "YOU GRAB",
+      "hi": "THE MIC",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "grab",
+        "mood": "smug",
+        "x": 0.5,
+        "prop": "megaphone"
+       }
+      ],
+      "on": "You",
+      "bg": "toon_stadium"
+     },
+     {
+      "head": "I LOST",
+      "hi": "MY TRUCK",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "point",
+        "mood": "sad",
+        "x": 0.5,
+        "prop": "megaphone"
+       }
+      ],
+      "on": "I",
+      "bg": "toon_stadium",
+      "tv": "I LOST MY TRUCK"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "Sixty thousand people say they'll help. They all buy nachos on your card.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_stadium",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "SIXTY THOUSAND",
+      "hi": "PEOPLE HELP",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "shrug",
+        "mood": "happy",
+        "x": 0.5
+       }
+      ],
+      "on": "Sixty",
+      "bg": "toon_stadium",
+      "crowd": "cheer:30"
+     },
+     {
+      "head": "THEY'LL",
+      "hi": "HELP",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "thumbs_up",
+        "mood": "happy",
+        "x": 0.5
+       }
+      ],
+      "on": "say",
+      "bg": "toon_stadium"
+     },
+     {
+      "head": "NACHOS",
+      "hi": "ON YOUR CARD",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "facepalm",
+        "mood": "sad",
+        "x": 0.5
+       }
+      ],
+      "on": "They",
+      "bg": "toon_concourse",
+      "receipt": [
+       [
+        "NACHOS x60,000",
+        "$720K"
+       ],
+       [
+        "TOTAL",
+        "$720K"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "Security lines up every guy in a red cap. You're in the middle. You're suspect number six.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_lineup",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "SECURITY LINES UP",
+      "hi": "EVERY RED CAP",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "stand",
+        "mood": "scared",
+        "x": 0.5
+       }
+      ],
+      "on": "Security",
+      "bg": "toon_lineup",
+      "crowd": "lineup:6"
+     },
+     {
+      "head": "YOU'RE IN",
+      "hi": "THE MIDDLE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "stand",
+        "mood": "bored",
+        "x": 0.5,
+        "sign": "6"
+       }
+      ],
+      "on": "You're",
+      "bg": "toon_lineup",
+      "crowd": "lineup:6"
+     },
+     {
+      "head": "SUSPECT",
+      "hi": "NUMBER SIX",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "shrug",
+        "mood": "confused",
+        "x": 0.32,
+        "sign": "6"
+       },
+       {
+        "type": "mascot",
+        "who": "cop",
+        "pose": "point",
+        "mood": "angry",
+        "x": 0.72
+       }
+      ],
+      "on": "suspect",
+      "bg": "toon_lineup",
+      "stamp": "SUSPECT"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s9",
+   "narration": "Then the game ends, and sixty thousand fans follow you home in a conga line.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_stadium",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE GAME",
+      "hi": "ENDS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "cheer",
+        "mood": "happy",
+        "x": 0.5
+       }
+      ],
+      "on": "Then",
+      "bg": "toon_stadium",
+      "fx": "fireworks",
+      "time_of_day": "night"
+     },
+     {
+      "head": "SIXTY THOUSAND",
+      "hi": "FANS FOLLOW YOU",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "walk",
+        "mood": "shock",
+        "x": 0.5,
+        "glance": "left"
+       }
+      ],
+      "on": "and",
+      "bg": "toon_parade",
+      "crowd": "follow:12"
+     },
+     {
+      "head": "A CONGA LINE",
+      "hi": "TO YOUR HOUSE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "walk",
+        "mood": "happy",
+        "x": 0.5
+       }
+      ],
+      "on": "conga",
+      "bg": "toon_parade",
+      "crowd": "follow:14",
+      "gps": "CONGA ROUTE"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s10",
+   "narration": "A cop tries to stop it. Now he's in the conga line too.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_suburbstreet",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "A COP",
+      "hi": "TRIES TO STOP IT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "dance",
+        "mood": "smug",
+        "x": 0.35
+       },
+       {
+        "type": "mascot",
+        "who": "cop",
+        "pose": "point",
+        "mood": "angry",
+        "x": 0.72
+       }
+      ],
+      "on": "A",
+      "bg": "toon_suburbstreet"
+     },
+     {
+      "head": "STOP",
+      "hi": "RIGHT THERE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "plead",
+        "mood": "scared",
+        "x": 0.35
+       },
+       {
+        "type": "mascot",
+        "who": "cop",
+        "pose": "salute",
+        "mood": "angry",
+        "x": 0.72
+       }
+      ],
+      "on": "stop",
+      "bg": "toon_suburbstreet"
+     },
+     {
+      "head": "NOW HE'S",
+      "hi": "IN THE CONGA LINE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "dance",
+        "mood": "happy",
+        "x": 0.35
+       },
+       {
+        "type": "mascot",
+        "who": "cop",
+        "pose": "dance",
+        "mood": "happy",
+        "x": 0.72
+       }
+      ],
+      "on": "Now",
+      "bg": "toon_suburbstreet",
+      "crowd": "dance"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s11",
+   "narration": "They squeeze into your tiny apartment. Your neighbors start screaming. Grandma June is eating your cereal.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_tinyflat",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THEY SQUEEZE INTO",
+      "hi": "YOUR TINY APARTMENT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "hide",
+        "mood": "scared",
+        "x": 0.5
+       }
+      ],
+      "on": "They",
+      "bg": "toon_tinyflat",
+      "crowd": "dance:12"
+     },
+     {
+      "head": "YOUR NEIGHBORS",
+      "hi": "START SCREAMING",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "cover",
+        "mood": "disgust",
+        "x": 0.5
+       }
+      ],
+      "on": "Your",
+      "bg": "toon_tinyflat",
+      "crowd": "panic:8"
+     },
+     {
+      "head": "GRANDMA JUNE",
+      "hi": "EATS YOUR CEREAL",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "facepalm",
+        "mood": "angry",
+        "x": 0.32,
+        "take": "steam"
+       },
+       {
+        "type": "mascot",
+        "who": "grandma",
+        "pose": "eat",
+        "mood": "happy",
+        "x": 0.72
+       }
+      ],
+      "on": "Grandma",
+      "bg": "toon_tinyflat"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s12",
+   "narration": "Then your phone buzzes. It's your girlfriend.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_tinyflat",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOUR PHONE",
+      "hi": "BUZZES",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "phone",
+        "mood": "shock",
+        "x": 0.5
+       }
+      ],
+      "on": "Then",
+      "bg": "toon_tinyflat",
+      "call": "BABE"
+     },
+     {
+      "head": "BZZZ",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "shiver",
+        "mood": "shock",
+        "x": 0.5
+       }
+      ],
+      "on": "buzzes.",
+      "bg": "toon_tinyflat"
+     },
+     {
+      "head": "IT'S YOUR",
+      "hi": "GIRLFRIEND",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "phone",
+        "mood": "scared",
+        "x": 0.5
+       }
+      ],
+      "on": "It's",
+      "bg": "toon_tinyflat",
+      "texts": [
+       {
+        "from": "BABE",
+        "msg": "WHERE ARE YOU"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s13",
+   "narration": "Babe, you took the bus. And you owe seven hundred grand in nachos.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_tinyflat",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "BABE, YOU",
+      "hi": "TOOK THE BUS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "stand",
+        "mood": "shock",
+        "x": 0.32
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "pose": "talk",
+        "mood": "angry",
+        "x": 0.72
+       }
+      ],
+      "on": "Babe,",
+      "bg": "toon_tinyflat"
+     },
+     {
+      "head": "YOU",
+      "hi": "TOOK THE BUS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "facepalm",
+        "mood": "sad",
+        "x": 0.32
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "pose": "point",
+        "mood": "angry",
+        "x": 0.72
+       }
+      ],
+      "on": "took",
+      "bg": "toon_tinyflat"
+     },
+     {
+      "head": "SEVEN HUNDRED GRAND",
+      "hi": "IN NACHOS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "lie",
+        "mood": "cry",
+        "x": 0.5,
+        "take": "soul"
+       }
+      ],
+      "on": "And",
+      "bg": "toon_tinyflat",
+      "receipt": [
+       [
+        "NACHOS",
+        "$720,000"
+       ],
+       [
+        "TIP",
+        "$0"
+       ]
+      ]
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "girlfriend",
+     "text": "Babe, you took the bus. And you owe seven hundred grand in nachos."
+    }
+   ]
+  }
+ ]
+}

@@ -13,6 +13,16 @@ completo los datos reales; cortan el rollo de humor y no hacen nada; no usarlos 
   cuenta: la acción (pose, `stage`, `take`, `drop`, `fx`…), el objeto o la comparación (`prop`, `insert`, `tv`, `receipt`, `news`, rótulos,
   `figure` o pieza del kit haciendo eso) y, si es una analogía o algo que no está en el sitio, un corte a otro escenario o un gráfico 2D.
   Si no hay manera de enseñarlo, se reescribe la frase. Antes de lanzar, repasar la hoja de planos frase a frase: «¿se ve lo que dice?».
+- **La gente del sitio también hace lo que dice la frase** (Luis, 22-12-2026 08:23: «dice que se sube a una camioneta y no se sube; que toda
+  la discoteca baila y nadie baila; que hay una reunión y no hay nadie»): beat `"crowd": "<acto>"` o `"<acto>:<n>"` (3–40; `Crowd3D.ts`):
+  dance, cheer, chant, stare, laugh, point, clap, panic, follow (conga detrás de él), lift (le llevan en volandas: va tumbado encima),
+  sit_around (sentados en las sillas del sitio o en sillas propias: reuniones, clases) y lineup (rueda de reconocimiento a sus lados con
+  gorra roja). Salen alrededor y detrás de él, nunca delante, ni dentro de un mueble, ni al otro lado de una pared; en sitios pequeños, a los
+  lados; con la sala llena, sentados en las sillas. La gente del escenario (`figure`, `fans`) se suma al acto. Subirse a algo: en la mascota
+  `"ride": "truck|bar|table"` (aparece debajo y sube encima en 0,5 s). **Control** `validate._crowd_rules` (bloquea desde el 22-12): frase
+  con un grupo (everybody, the whole room/lot/club…, people, fans, strangers, «60,000 fans»…) haciendo algo sin `crowd` de ese acto; «climb/jump
+  onto a truck/bar/table» sin `ride`; «meeting/class/party/wedding» en un sitio sin gente y sin `crowd`. **No usar `figurative` para saltarse
+  esto**: el 22-12 se usó en «the crowd lifts you up» y salió Earl solo.
 - Control (`validate._seen_rules`, bloquea desde el 22-12): verbo de acción narrado que ningún beat de su escena enseña (`_SEEN`; un uso
   figurado se declara en la escena con `"figurative": ["fights"]`) y escena 3D con más frases que beats.
 - **Sin datos reales nunca**: `fact: none` fijado en `focus_exp` y `test_focus_exp` de los dos canales, las opciones end/start/woven

@@ -22,7 +22,7 @@ import { noise } from "./Natural";
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type O = Record<string, any>;
 /** Hacia dónde mira la gente del escenario (lo rellena Toon3D en cada fotograma, antes de llamar a las ups marcadas `crowd`). */
-export const CROWD = { on: false, x: 0, z: 0, since: 0, strong: false, stink: false };   // stink: se apartan tapándose la nariz (21-12-2026)
+export const CROWD = { on: false, x: 0, z: 0, since: 0, strong: false, stink: false, act: "" };   // act: el acto del campo «crowd» del beat (22-12-2026)   // stink: se apartan tapándose la nariz (21-12-2026)
 /** Clima del beat en un exterior (lo pone Toon3D antes de animar el sitio): la gente de fondo reacciona a la lluvia, la nieve y el viento. */
 export const WEATHER = { w: "" };
 export type CrowdUp = ((t: number) => void) & { crowd?: boolean };
@@ -196,7 +196,7 @@ type Fan = { x: number; y: number; z: number; ry: number; ph: number; sit: boole
 const SKINS = [0xf2c8a0, 0xe0a878, 0xc68a5a, 0x8a5a3a, 0x5a3a24, 0xf6d6b8];
 const HAIRS = [0x2a1a10, 0x5a3a1a, 0xc8a060, 0x1d1d22, 0x8a4a2a, 0xd8d8d8];
 const rnd1 = (i: number) => { const v = Math.sin(i * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
-function crowdMesh(A: O, k: O, parent: O, fans: Fan[], anim: string, phones: boolean, gear = false) {
+function crowdMesh(A: O, k: O, parent: O, fans: Fan[], anim0: string, phones: boolean, gear = false) {
   const { THREE } = A; const n = fans.length; if (!n) return;
   const mk = (geo: O, col: (f: Fan) => number, cnt = n, emis = 0) => { const m = new THREE.InstancedMesh(geo, A.T(0xffffff, emis), cnt); m.castShadow = false; m.receiveShadow = false; m.frustumCulled = false;
     const cc = new THREE.Color(); for (let i = 0; i < cnt; i++) m.setColorAt(i, cc.setHex(col(fans[i % n]))); parent.add(m); return m; };
@@ -222,6 +222,7 @@ function crowdMesh(A: O, k: O, parent: O, fans: Fan[], anim: string, phones: boo
     const look = CROWD.on; if (look) { HL.set(CROWD.x, 0, CROWD.z); parent.updateWorldMatrix(true, false); parent.worldToLocal(HL); }
     for (let i = 0; i < n; i++) {
       const f = fans[i], ph = f.ph; let lift = 0, a = 0.12, fx = 0, sh = 0, ry = f.ry, lean = 0;
+      const ac = CROWD.on ? CROWD.act : "", anim = ["dance", "cheer", "chant", "panic", "lift", "follow"].includes(ac) ? "cheer" : ac === "clap" ? "clap" : ac === "laugh" || ac === "point" ? "boo" : anim0;
       if (anim === "cheer") { lift = 0.13 * Math.max(0, Math.sin(t * 6.5 + ph)); a = 2.5 + 0.35 * Math.sin(t * 9 + ph); }
       else if (anim === "wave") { const v = Math.pow(Math.max(0, Math.sin(t * 2.4 - f.x * 0.32)), 4); lift = v * (f.sit ? 0.42 : 0.25); a = 0.15 + v * 2.6; }
       else if (anim === "boo") { fx = -1.25 - 0.15 * Math.sin(t * 5 + ph); sh = 0.08 * Math.sin(t * 7 + ph); }
@@ -641,7 +642,10 @@ export const PROPS: Record<string, PropFn> = {
           const away = want + (want > 0 ? -1 : 1) * Math.PI * 0.62; g.rotation.y += away * e; g.rotation.x = 0.14 * e;
           if (gesto) { gesto.rotation.x = -2.35 * e - 0.05 * Math.sin(t * 9 + ph); gesto.rotation.z = -0.45 * e; }
           return; }
-        g.rotation.y += want * e; g.rotation.x = -0.1 * e * (F.strong ? 1 : 0.5); };
+        g.rotation.y += want * e; g.rotation.x = -0.1 * e * (F.strong ? 1 : 0.5);
+        if (gesto && ["dance", "cheer", "chant", "lift", "follow", "panic"].includes(F.act)) {   // el sitio se suma: brazo arriba al ritmo
+          gesto.rotation.x = -(2.4 + 0.4 * Math.sin(t * 6 + ph)) * e; gesto.rotation.z = 0.25 * Math.sin(t * 3 + ph) * e; g.rotation.z = 0.08 * Math.sin(t * 3 + ph) * e; }
+        else if (gesto && (F.act === "laugh" || F.act === "point")) { gesto.rotation.x = -1.5 * e; gesto.rotation.z = 0; g.rotation.x = (F.act === "laugh" ? 0.12 + 0.05 * Math.sin(t * 14 + ph) : 0) * e; } };
       (look as CrowdUp).crowd = true; k.ups.push(look); } },
   tank(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "vehicle"); const c = C(o, "c", 0x6a7a3a), d = A.shade(c, 0.75);
     [-1, 1].forEach((s) => { k.box(3.6, 0.7, 0.5, 0x2a2a26, 0, 0.35, s * 0.85, 0.3, g); for (let i = -2; i <= 2; i++) k.cyl(0.24, 0.24, 0.52, 0x55554a, i * 0.68, 0.35, s * 0.85, g, 14).rotation.x = Math.PI / 2; });
@@ -780,6 +784,13 @@ export const PROPS: Record<string, PropFn> = {
   dumbbells(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "rack"); k.box(1.6, 0.8, 0.5, 0x2a2a30, 0, 0.4, 0, 0.03, g); for (let i = 0; i < 6; i++) { const xx = -0.65 + i * 0.26; const b = k.cyl(0.02, 0.02, 0.3, 0xb8bcc4, xx, 0.9, 0, g, 8); b.rotation.x = Math.PI / 2; [-1, 1].forEach((s) => k.ball(0.06, 0x1d1d22, xx, 0.9, s * 0.15, g)); } void o; },
   hoop(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "pole"); k.box(0.18, 3.0, 0.18, 0x6a6e76, 0, 1.5, 0, 0.02, g); k.box(0.12, 0.12, 0.7, 0x6a6e76, 0, 2.95, 0.35, 0.02, g); k.box(1.8, 1.05, 0.05, 0xf4f4f2, 0, 3.3, 0.72, 0.02, g); k.box(0.6, 0.45, 0.02, 0xd6262e, 0, 3.15, 0.75, 0.005, g);
     const r = new A.THREE.Mesh(new A.THREE.TorusGeometry(0.23, 0.02, 8, 24), A.T(0xff6a1a)); r.rotation.x = Math.PI / 2; r.position.set(0, 3.05, 1.0); g.add(r); void o; },
+  // Rueda de reconocimiento (22-12-2026, «security lines up every guy in a red cap»): pared con la regla de alturas y los números encima
+  height_wall(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "fixture"); const w = o.w ?? 9, n = o.n ?? 7;
+    k.box(w, 2.9, 0.06, 0xe8e6de, 0, 1.45, 0, 0.01, g);
+    for (let f = 4; f <= 7; f++) { const y = f * 0.3048; k.box(w, 0.035, 0.07, 0x1d1d22, 0, y, 0.02, 0.002, g);
+      A.label(k, [`${f}'`], 0.4, 0.26, "#e8e6de", "#1d1d22", x - w / 2 + 0.35, y + 0.16, z + 0.05, ry); }
+    for (let f = 4; f < 7; f++) k.box(w, 0.012, 0.065, 0x6a6a70, 0, (f + 0.5) * 0.3048, 0.02, 0.002, g);
+    for (let i = 0; i < n; i++) { const px = -w / 2 + (i + 0.5) * (w / n); A.label(k, [String(i + 1)], 0.5, 0.42, "#1d1d22", "#ffffff", x + px, 2.55, z + 0.05, ry); } },
   // Navidad (21-12-2026, vídeo de Earl «pillas a un ladrón y es Papá Noel»)
   reindeer(A, k, x, z, ry, o) { const fly = o.y ?? 0, g = fly ? k.group(x, fly, z) : G(k, x, z, ry, "animal"); if (fly) { g.userData.air = true; g.rotation.y = ry; }
     const B = 0x8a5a34, L = 0xd8c0a0, s = o.s ?? 1; g.scale.setScalar(s);

@@ -1,0 +1,61 @@
+"""Multitudes que hacen lo que dice la frase y subirse a cosas (Luis, 22-12-2026 08:23: «dice que se sube a una camioneta y no se sube;
+dice que toda la discoteca baila y nadie baila; dice que hay una reunión y no hay nadie»)."""
+import re
+from pathlib import Path
+
+from cutaway.engine import validate as v
+
+SRC = Path(__file__).resolve().parents[1] / "render" / "src"
+
+
+def _ep(narr, beat_extra=None, mascot_extra=None, bg="toon_tailgate"):
+    g = {"type": "mascot", "who": "earl", "pose": "stand", **(mascot_extra or {})}
+    beats = [{"head": "A", "hi": "B", "on": narr.split()[0], "bg": bg, "graphic": [g], **(beat_extra or {})}]
+    for i, s in enumerate(re.split(r"(?<=[.!?])\s+", narr)[1:]):
+        beats.append({"head": "A", "hi": "B", "on": s.split()[0], "bg": bg, "graphic": [dict(g)], **(beat_extra or {})})
+    return {"episode_id": "2026-12-23-x-01-en", "format": "humor", "scenes": [{"id": "s1", "narration": narr, "visual": {"bg": bg, "beats": beats}}]}
+
+
+def _errs(ep):
+    e = []
+    v._crowd_rules(ep, e)
+    return e
+
+
+def test_acts_match_render():
+    ts = (SRC / "Crowd3D.ts").read_text(encoding="utf-8")
+    acts = re.findall(r'"(\w+)"', re.search(r"CROWD_ACTS = \[([^\]]*)\]", ts).group(1))
+    assert tuple(acts) == v.CROWD_ACTS
+
+
+def test_group_doing_something_needs_crowd():
+    assert _errs(_ep("The whole parking lot dances with you."))
+    assert not _errs(_ep("The whole parking lot dances with you.", {"crowd": "dance:20"}))
+    assert _errs(_ep("Sixty thousand fans follow you home."))
+    assert not _errs(_ep("Sixty thousand fans follow you home.", {"crowd": "follow"}))
+    assert _errs(_ep("The whole room stares at you.", {"crowd": "dance"}))   # el acto tiene que cuadrar
+
+
+def test_climbing_onto_something_needs_ride():
+    assert _errs(_ep("So you climb onto a stranger's pickup to look around."))
+    assert not _errs(_ep("So you climb onto a stranger's pickup to look around.", mascot_extra={"ride": "truck"}))
+    assert _errs(_ep("You jump onto the bar and scream."))
+
+
+def test_meeting_needs_people():
+    assert _errs(_ep("It's the most serious meeting of the year.", bg="toon_boardroom"))
+    assert not _errs(_ep("It's the most serious meeting of the year.", {"crowd": "sit_around"}, bg="toon_boardroom"))
+
+
+def test_bad_crowd_value_rejected():
+    assert _errs(_ep("You stand there.", {"crowd": "moonwalk"}))
+    assert _errs(_ep("You stand there.", {"crowd": "dance:99"}))
+
+
+def test_render_wiring():
+    t3 = (SRC / "Toon3D.tsx").read_text(encoding="utf-8")
+    assert "buildCrowd(b.s, crowdSpec" in t3 and 'crowd?.act === "lift"' in t3 and "CROWD.act = crowd" in t3
+    assert "crowd={(cur.b as { crowd?: string }).crowd}" in (SRC / "InfoScene.tsx").read_text(encoding="utf-8")
+    cr = (SRC / "Crowd3D.ts").read_text(encoding="utf-8")
+    assert "z > Z - 0.45" in cr and "RAY.intersectBox" in cr   # nunca delante de él ni al otro lado de una pared
+    assert '"truck"' in (SRC / "Cartoon.ts").read_text(encoding="utf-8") and "truck" in v.RIDES

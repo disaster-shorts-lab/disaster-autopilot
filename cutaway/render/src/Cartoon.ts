@@ -246,7 +246,7 @@ export function buildSmash(scene: THREE.Scene, kind: string) {
 
 /** Vehículos con el protagonista dentro (campo `ride` de la mascota): carrito del súper (de pie dentro), patinete, coche de choque y
  *  carrito de golf. Se mueven con él (walk/run/path) y las ruedas giran con la distancia. `lift` = cuánto sube el personaje. */
-export const RIDES = ["cart", "scooter", "bumper", "golf"] as const;
+export const RIDES = ["cart", "scooter", "bumper", "golf", "truck", "bar", "table"] as const;
 export function buildRide(scene: THREE.Scene, kind: string) {
   const g = new THREE.Group(); g.visible = false; g.userData.air = true; scene.add(g);
   const metal = toon(0xc8ccd4), dark = toon(0x1d1d22), red = toon(0xd6262e), white = toon(0xffffff), green = toon(0x2a8a4a);
@@ -265,11 +265,22 @@ export function buildRide(scene: THREE.Scene, kind: string) {
     lift = 0.05; const body = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.66, 0.5, 24), red); body.position.y = 0.38; g.add(body);
     const ring = new THREE.Mesh(new THREE.TorusGeometry(0.68, 0.08, 10, 32), dark); ring.rotation.x = Math.PI / 2; ring.position.y = 0.2; g.add(ring);
     const pole = box(0.03, 1.6, 0.03, metal, 0, 1.1, -0.5); void pole; box(0.3, 0.04, 0.04, dark, 0, 0.75, 0.42); const spark = new THREE.Mesh(new THREE.OctahedronGeometry(0.06), toon(0xffd23a, 0.9)); spark.position.set(0, 1.92, -0.5); g.add(spark);
+  } else if (kind === "truck") {   // subirse a una pickup (22-12-2026: «dice que se sube a una camioneta y no se sube»): de pie en la caja
+    lift = 1.02; const red = toon(0xc0202a), glass = toon(0x9ad0f0);
+    box(1.9, 0.55, 4.6, red, 0, 0.62, -0.4); box(1.86, 0.72, 1.5, red, 0, 1.22, -1.55); box(1.7, 0.42, 0.05, glass, 0, 1.3, -0.79);
+    box(1.9, 0.06, 2.4, dark, 0, 0.98, 0.55); [-0.93, 0.93].forEach((x) => box(0.06, 0.4, 2.4, red, x, 1.15, 0.55)); box(1.9, 0.4, 0.06, red, 0, 1.15, 1.75);
+    [[-0.9, 1.1], [0.9, 1.1], [-0.9, -1.6], [0.9, -1.6]].forEach(([x, z]) => wheel(0.42, x, z));
+    box(0.3, 0.12, 0.05, toon(0xffe9a0, 0.6), -0.7, 0.7, -2.72); box(0.3, 0.12, 0.05, toon(0xffe9a0, 0.6), 0.7, 0.7, -2.72);
+  } else if (kind === "bar" || kind === "table") {   // subirse a la barra o a una mesa
+    const hgt = kind === "bar" ? 1.08 : 0.76; lift = hgt;
+    box(kind === "bar" ? 2.6 : 1.4, 0.08, kind === "bar" ? 0.75 : 0.9, toon(0x6a4022), 0, hgt - 0.04, 0);
+    if (kind === "bar") box(2.5, hgt - 0.08, 0.6, toon(0x3a2416), 0, (hgt - 0.08) / 2, -0.02); else [[-0.6, -0.38], [0.6, -0.38], [-0.6, 0.38], [0.6, 0.38]].forEach(([x, z]) => box(0.06, hgt - 0.08, 0.06, toon(0x4a2c18), x, (hgt - 0.08) / 2, z));
   } else {   // golf: carrito con techo blanco
     lift = 0.22; box(0.95, 0.35, 1.3, white, 0, 0.38, 0); box(0.9, 0.05, 1.3, white, 0, 1.95, 0); [[-0.42, 0.6], [0.42, 0.6], [-0.42, -0.6], [0.42, -0.6]].forEach(([x, z]) => { box(0.04, 1.4, 0.04, metal, x, 1.25, z); wheel(0.16, x, z); });
     box(0.9, 0.08, 0.5, green, 0, 0.6, -0.3); box(0.35, 0.04, 0.04, dark, 0, 0.95, 0.5);
   }
-  return { lift, update(on: boolean, X: number, Z: number, heading: number, dist: number) {
+  const climb = kind === "truck" || kind === "bar" || kind === "table";   // subirse: sube en 0,5 s al empezar el beat
+  return { lift, climb, update(on: boolean, X: number, Z: number, heading: number, dist: number) {
     g.visible = on; if (!on) return; g.position.set(X, 0, Z); g.rotation.y = heading;
     wheels.forEach((w) => { w.rotation.x = dist / 0.12; });
   } };

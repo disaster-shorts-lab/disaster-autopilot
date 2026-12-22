@@ -1,0 +1,496 @@
+{
+ "episode_id": "2026-12-22-meeting-laugh-02-en",
+ "title": "POV: You Can't Stop Laughing In The Big Meeting",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "club",
+ "format": "humor",
+ "captions_style": "karaoke",
+ "viral_ref": "ideas/virales/2026-12-22-luis-cant-stop-laughing.md",
+ "experiment": "recreación de POV no puedes parar de reírte (@friedmoments): Earl fumado de zaza en la reunión más seria; cara stoned",
+ "variety_exception": "Luis 22-12-2026: pide recrear este viral con Earl",
+ "set_reuse": {
+  "boardroom": "la historia pasa en una reunión de trabajo y la sala de reuniones es su sitio"
+ },
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "twist",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "petty_war",
+  "pace": "fast",
+  "music": "club",
+  "topic": "us_satire",
+  "title": "pov",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "quiet",
+  "places": "few"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "You got absolutely cooked on zaza at lunch. Now you're in the most serious meeting of the year.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_boardroom",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "COOKED",
+      "hi": "ON ZAZA",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "shrug",
+        "mood": "stoned",
+        "x": 0.5
+       }
+      ],
+      "on": "You",
+      "bg": "toon_boardroom",
+      "crowd": "sit_around"
+     },
+     {
+      "head": "THE MOST",
+      "hi": "SERIOUS MEETING",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "sit",
+        "mood": "stoned",
+        "x": 0.35
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "pose": "talk",
+        "mood": "angry",
+        "x": 0.72
+       }
+      ],
+      "on": "Now",
+      "bg": "toon_boardroom",
+      "crowd": "sit_around"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "Your boss says: we are in big trouble, people.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_boardroom",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "WE ARE IN",
+      "hi": "BIG TROUBLE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "sit",
+        "mood": "stoned",
+        "x": 0.35
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "pose": "point",
+        "mood": "angry",
+        "x": 0.72
+       }
+      ],
+      "on": "we",
+      "bg": "toon_boardroom",
+      "crowd": "sit_around"
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "boss",
+     "text": "we are in big trouble, people."
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "narration": "Then he looks right at you. His tie has a tiny duck on it.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_boardroom",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "HE LOOKS",
+      "hi": "RIGHT AT YOU",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "sit",
+        "mood": "stoned",
+        "x": 0.35
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "pose": "point",
+        "mood": "angry",
+        "x": 0.72
+       }
+      ],
+      "on": "Then",
+      "bg": "toon_boardroom",
+      "crowd": "sit_around"
+     },
+     {
+      "head": "A TINY DUCK",
+      "hi": "ON HIS TIE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "sit",
+        "mood": "stoned",
+        "x": 0.35,
+        "glance": "right",
+        "think": "A DUCK?!"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "pose": "stand",
+        "mood": "bored",
+        "x": 0.72
+       }
+      ],
+      "on": "His",
+      "bg": "toon_boardroom",
+      "crowd": "sit_around"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "You laugh. Loud. The whole room stares.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_boardroom",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU",
+      "hi": "LAUGH",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "laugh",
+        "mood": "stoned",
+        "x": 0.5
+       }
+      ],
+      "on": "You",
+      "bg": "toon_boardroom",
+      "crowd": "stare"
+     },
+     {
+      "head": "THE WHOLE ROOM",
+      "hi": "STARES",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "laugh",
+        "mood": "stoned",
+        "x": 0.35
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "pose": "stand",
+        "mood": "angry",
+        "x": 0.72,
+        "take": "steam"
+       }
+      ],
+      "on": "The",
+      "bg": "toon_boardroom",
+      "crowd": "stare"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "You can't stop. You're shaking. You're crying.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_boardroom",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU",
+      "hi": "CAN'T STOP",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "laugh",
+        "mood": "cry",
+        "x": 0.5
+       }
+      ],
+      "on": "You",
+      "bg": "toon_boardroom",
+      "crowd": "stare"
+     },
+     {
+      "head": "SHAKING",
+      "hi": "AND CRYING",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "shiver",
+        "mood": "cry",
+        "x": 0.5
+       }
+      ],
+      "on": "You're",
+      "bg": "toon_boardroom",
+      "crowd": "stare"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "So your boss throws you out the window.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_boardroom",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOUR BOSS",
+      "hi": "THROWS YOU",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "laugh",
+        "mood": "cry",
+        "x": 0.35
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "pose": "throw",
+        "mood": "angry",
+        "x": 0.72
+       }
+      ],
+      "on": "So",
+      "bg": "toon_boardroom",
+      "crowd": "stare"
+     },
+     {
+      "head": "OUT THE",
+      "hi": "WINDOW",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "fall",
+        "mood": "happy",
+        "x": 0.5
+       }
+      ],
+      "on": "out",
+      "bg": "toon_boardroom",
+      "crowd": "stare",
+      "crack_screen": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "You land on the sidewalk. You're still laughing.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_downtown",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU LAND ON",
+      "hi": "THE SIDEWALK",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "lie",
+        "mood": "happy",
+        "x": 0.5
+       }
+      ],
+      "on": "You",
+      "bg": "toon_downtown"
+     },
+     {
+      "head": "STILL",
+      "hi": "LAUGHING",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "laugh",
+        "mood": "cry",
+        "x": 0.5
+       }
+      ],
+      "on": "You're",
+      "bg": "toon_downtown"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "You laugh so hard the windows shatter.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_downtown",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE WINDOWS",
+      "hi": "SHATTER",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "laugh",
+        "mood": "stoned",
+        "x": 0.5
+       }
+      ],
+      "on": "You",
+      "bg": "toon_downtown",
+      "crack_screen": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s9",
+   "narration": "The building shakes. Bricks rain down.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_downtown",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE BUILDING",
+      "hi": "SHAKES",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "laugh",
+        "mood": "stoned",
+        "x": 0.5
+       }
+      ],
+      "on": "The",
+      "bg": "toon_downtown",
+      "fx": "boom"
+     },
+     {
+      "head": "BRICKS",
+      "hi": "RAIN DOWN",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "laugh",
+        "mood": "cry",
+        "x": 0.5
+       }
+      ],
+      "on": "Bricks",
+      "bg": "toon_downtown",
+      "drop": "boxes"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s10",
+   "narration": "And you're still laughing.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_downtown",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "AND YOU'RE",
+      "hi": "STILL LAUGHING",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "laugh",
+        "mood": "stoned",
+        "x": 0.5,
+        "take": "burnt"
+       }
+      ],
+      "on": "And",
+      "bg": "toon_downtown",
+      "tbc": true
+     }
+    ]
+   }
+  }
+ ]
+}

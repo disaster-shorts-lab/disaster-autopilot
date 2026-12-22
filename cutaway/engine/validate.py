@@ -1139,7 +1139,7 @@ TAKES = ("eyes_pop", "jaw_drop", "steam", "heart_eyes", "money_eyes", "flat", "s
 FX = ("fireworks", "boom", "zap", "hearts", "notes", "zzz", "cash", "clones", "stink")   # stink: peste con moscas (21-12-2026)   # fireworks/boom/zap + Cartoon.STREAMS
 LINES = ("speed", "focus")
 HATS = ("cowboy", "chef", "party", "helmet", "grad", "sunglasses", "santa")   # = Cartoon.HATS   # = Cartoon.TAKES
-RIDES = ("cart", "scooter", "bumper", "golf")   # = Cartoon.RIDES
+RIDES = ("cart", "scooter", "bumper", "golf", "truck", "bar", "table")   # = Cartoon.RIDES
 SMASHES = ("vase", "tv", "cake", "plate")   # = Cartoon.SMASHES
 
 
@@ -1639,6 +1639,7 @@ def validate(ep: dict) -> list[str]:
     _family_rules(ep, errs)
     _says_rules(ep, errs)
     _seen_rules(ep, errs)
+    _crowd_rules(ep, errs)
     _no_facts(ep, errs)
     _outfit_rules(ep, errs)
     _drop_rules(ep, errs)
@@ -1881,7 +1882,16 @@ def _action_seen(row: tuple, beats: list[dict]) -> bool:
         for g in _mascots(b):
             if g.get("pose") in poses or any(g.get(k) for k in mkeys) or (row[0] == "llorar" and g.get("mood") in ("cry", "sad")):
                 return True
+            if row[0].startswith("trepar") and g.get("ride") in ("truck", "bar", "table"):   # subirse encima (22-12-2026)
+                return True
+        act = str(b.get("crowd") or "").split(":")[0]   # lo hace la gente de alrededor (22-12-2026)
+        if act and act in _CROWD_SHOWS.get(row[0], ()):
+            return True
     return False
+
+
+_CROWD_SHOWS = {"gritar": ("panic", "cheer", "chant"), "bailar": ("dance", "follow"), "reírse": ("laugh",), "aplaudir / celebrar": ("clap", "cheer", "dance"),
+                "correr": ("panic", "follow"), "sentarse": ("sit_around",)}
 
 
 def _unseen_actions(ep: dict) -> list[str]:
@@ -1926,6 +1936,86 @@ def _seen_rules(ep: dict, errs: list[str]) -> None:
         if len(beats) < len(sents):
             errs.append(f"lo que se narra se ve: escena {sc.get('id')} tiene {len(sents)} frases y {len(beats)} beat(s); cada frase "
                         "necesita su beat (on = una palabra de esa frase) que enseñe lo que cuenta")
+
+
+# Multitudes y subirse a cosas (Luis, 22-12-2026 08:23: «el audio dice que se subió a una camioneta y no se sube; se dice que toda la
+# discoteca empezó a bailar y nadie empieza a bailar; dice que hay una reunión y no hay nadie»). Campo del beat «crowd» (Crowd3D.ts):
+# gente alrededor y detrás del protagonista haciendo el acto; «ride: truck|bar|table» le sube encima. Control: si la frase de una escena
+# 3D cuenta que un grupo hace algo, que se sube a algo o que hay una reunión/clase/fiesta, algún beat de esa escena lo tiene que enseñar.
+CROWD_ACTS = ("dance", "cheer", "chant", "stare", "laugh", "point", "clap", "panic", "follow", "lift", "sit_around", "lineup")   # = Crowd3D.CROWD_ACTS
+CROWD_FROM = "2026-12-22"
+_GROUP = (r"\b(?:every(?:body|one)|the (?:whole |entire )?(?:crowd|room|club|party|bar|office|stadium|lot|parking lot|team|class|town|audience|"
+          r"neighborhood|street|internet|restaurant|store|plane|bus)|people|the fans|fans|strangers|they all|all of them|the guests|coworkers|"
+          r"\d[\d,]* (?:people|fans|strangers|guys|men|women|kids|coworkers)|(?:sixty|forty|ten|two|five)? ?(?:hundred|thousand|million)s? (?:of )?(?:people|fans|strangers))\b")
+_CROWD_VERBS = [   # (verbo narrado, actos que lo enseñan)
+    (r"danc\w*|conga|party|parties|twerk\w*", ("dance", "follow")),
+    (r"cheer\w*|chant\w*|scream\w* your name|go(?:es)? wild|celebrat\w*", ("cheer", "chant", "dance")),
+    (r"star(?:e|es|ed|ing)|look\w* at|watch\w*|turn\w* around|gasp\w*|freez\w*", ("stare", "laugh", "point", "sit_around")),
+    (r"laugh\w*|crying laughing|giggl\w*", ("laugh",)),
+    (r"point\w*", ("point", "laugh")),
+    (r"clap\w*|applaud\w*", ("clap", "cheer")),
+    (r"follow\w*|chas\w*", ("follow", "panic")),
+    (r"carr(?:y|ies|ied)|lift\w*|crowd.?surf\w*", ("lift",)),
+    (r"panic\w*|run\w*|flee\w*|scream\w*", ("panic", "cheer")),
+    (r"lines? up|line-?up|squeez\w*|pack\w* into|flood\w*|pile\w* into", ("lineup", "dance", "stare", "panic", "cheer", "follow")),
+]
+_CLIMB = re.compile(r"\b(?:climb|jump|hop|stand|get|got)s?(?:ed|ing)? (?:up )?on(?:to)? (?:\w+'s |a |an |the |your |some )*\w*\s*(truck|pickup|car|bar|counter|table|desk|hood)\b", re.I)
+_GATHER = re.compile(r"\b(meeting|class|lecture|board ?room|seminar|interview panel|wedding|funeral|party)\b", re.I)
+
+
+def _place_people(bg: str) -> int:
+    try:
+        kit = json.loads((Path(__file__).resolve().parents[1] / "render" / "src" / "kit_places.json").read_text(encoding="utf-8"))
+    except Exception:
+        return 99
+    for pl in kit.get("places", []):
+        if f"toon_{pl.get('name')}" == bg:
+            return sum(1 for pr in pl.get("props", []) if pr and pr[0] in ("figure", "fans", "pro_stands"))
+    return 99   # escenario hecho a mano: no se sabe, no se bloquea
+
+
+def _crowd_rules(ep: dict, errs: list[str]) -> None:
+    if ep.get("format") != "humor":
+        return
+    for sc in ep.get("scenes") or []:
+        v = sc.get("visual") or {}
+        beats = [b for b in v.get("beats") or [] if isinstance(b, dict)]
+        for b in beats:
+            c = b.get("crowd")
+            if c is None:
+                continue
+            act, _, n = str(c).partition(":")
+            if act not in CROWD_ACTS or (n and not (n.isdigit() and 3 <= int(n) <= 40)):
+                errs.append(f"escena {sc.get('id')}: crowd «{c}» no vale (acto: {', '.join(CROWD_ACTS)}; opcional «:n» 3–40)")
+            if not str(b.get("bg") or v.get("bg") or "").startswith("toon_"):
+                errs.append(f"escena {sc.get('id')}: crowd solo en escenarios 3D (toon_)")
+        if str(ep.get("episode_id", ""))[:10] < CROWD_FROM or ep.get("seen_legacy"):
+            continue
+        if not any(str(b.get("bg") or v.get("bg") or "").startswith("toon_") for b in beats):
+            continue
+        acts = {str(b.get("crowd", "")).partition(":")[0] for b in beats if b.get("crowd")}
+        staged = any(b.get("stage") or b.get("shows") for b in beats)
+        rides = {str(g.get("ride")) for b in beats for g in (b.get("graphic") or []) if isinstance(g, dict) and g.get("ride")}
+        figurative = {str(w).lower() for w in sc.get("figurative") or []}
+        for sent in re.split(r"(?<=[.!?])\s+", str(sc.get("narration", ""))):
+            low = sent.lower()
+            if re.search(_GROUP, low) and not staged:
+                for verb, ok in _CROWD_VERBS:
+                    m = re.search(r"\b(?:" + verb + r")\b", low)
+                    if m and m.group(0) not in figurative and not (acts & set(ok)):
+                        errs.append(f"lo que se narra se ve: escena {sc.get('id')} dice «{sent.strip()}» y nadie del grupo lo hace; "
+                                    f"pon en ese beat \"crowd\": \"{ok[0]}\" (la gente lo hace alrededor de él)")
+                        break
+            mc = _CLIMB.search(sent)
+            if mc and not rides & {"truck", "bar", "table"} and mc.group(1).lower() not in figurative:
+                kind = {"truck": "truck", "pickup": "truck", "car": "truck", "hood": "truck", "bar": "bar", "counter": "bar"}.get(mc.group(1).lower(), "table")
+                errs.append(f"lo que se narra se ve: escena {sc.get('id')} dice «{sent.strip()}» y no se sube a nada; "
+                            f"pon en la mascota \"ride\": \"{kind}\" (aparece debajo y él sube encima)")
+            mg = _GATHER.search(sent)
+            if mg and not staged and not acts and all(_place_people(str(b.get("bg") or v.get("bg") or "")) < 3 for b in beats) \
+                    and mg.group(1).lower() not in figurative:
+                errs.append(f"lo que se narra se ve: escena {sc.get('id')} habla de «{mg.group(1)}» y en el sitio no hay nadie; "
+                            "pon \"crowd\": \"sit_around\" (o \"stare\") en un beat")
 
 
 # Sin datos reales (Luis, 21-12-2026 19:03: «cortan el rollo de humor y no hacen nada; no usarlos nunca más»): desde SEEN_FROM un vídeo
