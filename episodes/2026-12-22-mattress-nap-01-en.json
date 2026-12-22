@@ -1,0 +1,439 @@
+{
+ "episode_id": "2026-12-22-mattress-nap-01-en",
+ "title": "What If You Fell Asleep in a Mattress Store?",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "pursuit",
+ "format": "humor",
+ "upgrades": [
+  "impact_particles"
+ ],
+ "captions_style": "none",
+ "loop": false,
+ "experiment": "POV paranoia sin subtítulos: solo titulares; siesta en la tienda de colchones y voz del padre",
+ "exp": {
+  "opening": "teaser",
+  "format": "pov_paranoia",
+  "ending": "twist",
+  "fact": "none",
+  "length": "free",
+  "pov": "first",
+  "joke": "escalation",
+  "pace": "beat_pause",
+  "music": "pursuit",
+  "topic": "us_satire",
+  "title": "what_if",
+  "cast": "crowd",
+  "upgrade": "impact_particles",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "none",
+  "mix": "quiet",
+  "places": "many"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "I only came in to test one mattress. Ten seconds, tops.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_mattress",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "JUST TESTING",
+      "hi": "ONE MATTRESS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "point",
+        "x": 0.5,
+        "mood": "smug"
+       }
+      ],
+      "on": "I",
+      "bg": "toon_mattress"
+     },
+     {
+      "head": "TEN SECONDS,",
+      "hi": "TOPS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "thumbs_up",
+        "x": 0.5,
+        "mood": "happy"
+       }
+      ],
+      "on": "Ten",
+      "bg": "toon_mattress"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "The salesman is watching me. Act normal. I lie down like a normal person.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_mattress",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE SALESMAN",
+      "hi": "IS WATCHING",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "stand",
+        "x": 0.32,
+        "mood": "scared",
+        "glance": "right"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "pose": "cross_arms",
+        "x": 0.74,
+        "mood": "bored"
+       }
+      ],
+      "on": "The",
+      "bg": "toon_mattress"
+     },
+     {
+      "head": "ACT",
+      "hi": "NORMAL",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "salute",
+        "x": 0.5,
+        "mood": "scared"
+       }
+      ],
+      "on": "Act",
+      "bg": "toon_mattress"
+     },
+     {
+      "head": "I LIE DOWN",
+      "hi": "LIKE A NORMAL PERSON",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "lie",
+        "x": 0.5,
+        "mood": "scared"
+       }
+      ],
+      "on": "lie",
+      "bg": "toon_mattress"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "It feels like a cloud that does my taxes. I close my eyes for one second.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_mattress",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "A CLOUD THAT",
+      "hi": "DOES MY TAXES",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "lie",
+        "x": 0.5,
+        "mood": "love",
+        "take": "heart_eyes"
+       }
+      ],
+      "on": "It",
+      "bg": "toon_mattress"
+     },
+     {
+      "head": "EYES CLOSED",
+      "hi": "ONE SECOND",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "lie",
+        "x": 0.5,
+        "mood": "happy"
+       }
+      ],
+      "on": "close",
+      "fx": "zzz",
+      "bg": "toon_mattress"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "I wake up. It's Thursday. The store is closed.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_mattress",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "I",
+      "hi": "WAKE UP",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "stand_up",
+        "x": 0.5,
+        "mood": "shock"
+       }
+      ],
+      "on": "I",
+      "bg": "toon_mattress"
+     },
+     {
+      "head": "IT'S",
+      "hi": "THURSDAY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "recoil",
+        "x": 0.5,
+        "mood": "shock"
+       }
+      ],
+      "on": "Thursday.",
+      "timecard": "THURSDAY 3:12 AM",
+      "time_of_day": "night",
+      "bg": "toon_mattress"
+     },
+     {
+      "head": "THE STORE",
+      "hi": "IS CLOSED",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "panic",
+        "x": 0.5,
+        "mood": "scared"
+       }
+      ],
+      "on": "The",
+      "time_of_day": "night",
+      "stamp": "CLOSED",
+      "bg": "toon_mattress"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "Somebody put a price tag on me. Nine ninety-nine. On sale.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_mattress",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "A PRICE TAG",
+      "hi": "ON ME",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "look",
+        "x": 0.5,
+        "mood": "confused",
+        "sign": "$999",
+        "glance": "down"
+       }
+      ],
+      "on": "Somebody",
+      "time_of_day": "night",
+      "bg": "toon_mattress"
+     },
+     {
+      "head": "NINE",
+      "hi": "NINETY-NINE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "shrug",
+        "x": 0.5,
+        "mood": "sad",
+        "sign": "$999"
+       }
+      ],
+      "on": "Nine",
+      "time_of_day": "night",
+      "bg": "toon_mattress"
+     },
+     {
+      "head": "ON",
+      "hi": "SALE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "facepalm",
+        "x": 0.5,
+        "mood": "cry"
+       }
+      ],
+      "on": "On",
+      "stamp": "ON SALE",
+      "time_of_day": "night",
+      "bg": "toon_mattress"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "In the morning a family tests me. The dad says: We'll take it.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_mattress",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "A FAMILY",
+      "hi": "TESTS ME",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "lie",
+        "x": 0.32,
+        "mood": "scared"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "pose": "think",
+        "x": 0.72,
+        "mood": "happy"
+       }
+      ],
+      "on": "In",
+      "bg": "toon_mattress"
+     },
+     {
+      "head": "WE'LL",
+      "hi": "TAKE IT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "lie",
+        "x": 0.32,
+        "mood": "shock"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "pose": "point",
+        "x": 0.72,
+        "mood": "happy"
+       }
+      ],
+      "on": "dad",
+      "stamp": "SOLD",
+      "bg": "toon_mattress"
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "dad",
+     "text": "We'll take it."
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "narration": "Now I live in their guest room. Great lumbar support.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_bedroom",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "NOW I LIVE",
+      "hi": "IN THEIR GUEST ROOM",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "lie",
+        "x": 0.5,
+        "mood": "happy"
+       }
+      ],
+      "on": "Now",
+      "bg": "toon_bedroom"
+     },
+     {
+      "head": "GREAT",
+      "hi": "LUMBAR SUPPORT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "thumbs_up",
+        "x": 0.5,
+        "mood": "smug"
+       }
+      ],
+      "on": "Great",
+      "rating": {
+       "stars": 5,
+       "text": "GREAT LUMBAR SUPPORT"
+      },
+      "bg": "toon_bedroom"
+     }
+    ]
+   },
+   "reveal": true
+  }
+ ],
+ "lane": "test",
+ "test_slot": "2026-12-22T14:00:00+01:00",
+ "prueba": true
+}
