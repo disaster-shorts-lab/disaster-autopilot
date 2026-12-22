@@ -1,0 +1,681 @@
+{
+ "episode_id": "2026-12-22-times-square-suit-01-en",
+ "title": "POV: You Flew To Times Square In A Homemade Suit",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "stadium",
+ "format": "humor",
+ "captions_style": "none",
+ "loop": true,
+ "experiment": "idea de Luis: armadura casera con sopladores de hojas en la Nochevieja de Times Square; \u00fanico cambio: sin subt\u00edtulos",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "loop",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "petty_war",
+  "pace": "fast",
+  "music": "stadium",
+  "topic": "us_satire",
+  "title": "pov",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "none",
+  "mix": "quiet",
+  "places": "many"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "variety_exception": "Luis 22-12-2026 14:45: v\u00eddeo pedido por \u00e9l (Nochevieja en Times Square con traje casero) para el hueco de Earl de las 21:30",
+ "set_reuse": {
+  "timesquare": "la historia entera pasa en Times Square la noche de fin de a\u00f1o",
+  "frontyard": "es la casa de Earl: despega de su entrada y Gary es el vecino",
+  "nyeroof": "la azotea de la bola: la cuenta atr\u00e1s y la ca\u00edda pasan ah\u00ed",
+  "basement": "el taller de Earl donde fabrica el traje",
+  "hospital": "despierta y acaba en el mismo hospital"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "You're flying over Times Square in a suit made of moving boxes.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_timesquare",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "FLYING OVER",
+      "hi": "TIMES SQUARE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "outfit": {
+         "kind": "armor"
+        },
+        "pose": "cheer",
+        "mood": "happy",
+        "fly": "hover",
+        "prop": "foam_finger"
+       }
+      ],
+      "on": "You're",
+      "bg": "toon_timesquare",
+      "crowd": "stare:14"
+     },
+     {
+      "head": "A SUIT OF",
+      "hi": "MOVING BOXES",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "outfit": {
+         "kind": "armor"
+        },
+        "pose": "flex",
+        "mood": "smug",
+        "fly": "hover"
+       }
+      ],
+      "on": "suit",
+      "bg": "toon_timesquare",
+      "crowd": "stare:14"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "You built it yourself: duct tape and two leaf blowers from Home Depot.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_basement",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU BUILT",
+      "hi": "IT YOURSELF",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "pull",
+        "mood": "smug",
+        "prop": "duct_tape"
+       }
+      ],
+      "on": "You",
+      "bg": "toon_basement",
+      "drop": "boxes"
+     },
+     {
+      "head": "DUCT",
+      "hi": "TAPE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "outfit": {
+         "kind": "armor"
+        },
+        "pose": "pull",
+        "mood": "happy",
+        "prop": "duct_tape"
+       }
+      ],
+      "on": "duct",
+      "bg": "toon_basement"
+     },
+     {
+      "head": "TWO",
+      "hi": "LEAF BLOWERS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "outfit": {
+         "kind": "armor"
+        },
+        "pose": "flex",
+        "mood": "smug",
+        "fly": "up"
+       }
+      ],
+      "on": "two",
+      "bg": "toon_basement"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "You take off from your driveway in New Jersey.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_frontyard",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "TAKE OFF FROM",
+      "hi": "NEW JERSEY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "outfit": {
+         "kind": "armor"
+        },
+        "pose": "cheer",
+        "mood": "happy",
+        "fly": "up"
+       }
+      ],
+      "on": "You",
+      "bg": "toon_frontyard",
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "Your neighbors point and film the whole thing.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_frontyard",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOUR NEIGHBORS",
+      "hi": "FILM IT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "outfit": {
+         "kind": "armor"
+        },
+        "pose": "wave",
+        "mood": "happy",
+        "fly": "hover"
+       }
+      ],
+      "on": "Your",
+      "bg": "toon_frontyard",
+      "time_of_day": "night",
+      "crowd": "point:6"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "You land in Times Square at eleven fifty-eight.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_timesquare",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU LAND AT",
+      "hi": "11:58 PM",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "outfit": {
+         "kind": "armor"
+        },
+        "pose": "stand",
+        "mood": "smug",
+        "fly": "land"
+       }
+      ],
+      "on": "You",
+      "bg": "toon_timesquare",
+      "timecard": "11:58 PM",
+      "crowd": "stare:14"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "A cop walks up: Sir, you need a permit.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_timesquare",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "A COP",
+      "hi": "WALKS UP",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.32,
+        "outfit": {
+         "kind": "armor"
+        },
+        "pose": "stand",
+        "mood": "smug"
+       },
+       {
+        "type": "mascot",
+        "x": 0.72,
+        "who": "cop",
+        "pose": "walk",
+        "mood": "angry",
+        "path": [
+         [
+          0.92,
+          -0.6
+         ],
+         [
+          0.68,
+          0.0
+         ]
+        ]
+       }
+      ],
+      "on": "A",
+      "bg": "toon_timesquare"
+     },
+     {
+      "head": "YOU NEED",
+      "hi": "A PERMIT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.32,
+        "outfit": {
+         "kind": "armor"
+        },
+        "pose": "shrug",
+        "mood": "confused"
+       },
+       {
+        "type": "mascot",
+        "x": 0.66,
+        "who": "cop",
+        "pose": "point",
+        "mood": "angry"
+       }
+      ],
+      "on": "Sir",
+      "bg": "toon_timesquare"
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "cop",
+     "text": "Sir, you need a permit."
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "narration": "You bribe him with a hot dog. It works.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_timesquare",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "BRIBE",
+      "hi": "WITH A HOT DOG",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.34,
+        "outfit": {
+         "kind": "armor"
+        },
+        "pose": "give",
+        "mood": "smug",
+        "prop": "hotdog"
+       },
+       {
+        "type": "mascot",
+        "x": 0.66,
+        "who": "cop",
+        "pose": "stand",
+        "mood": "confused"
+       }
+      ],
+      "on": "You",
+      "bg": "toon_timesquare"
+     },
+     {
+      "head": "IT",
+      "hi": "WORKS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.34,
+        "outfit": {
+         "kind": "armor"
+        },
+        "pose": "thumbs_up",
+        "mood": "happy"
+       },
+       {
+        "type": "mascot",
+        "x": 0.66,
+        "who": "cop",
+        "pose": "eat",
+        "mood": "happy",
+        "prop": "hotdog"
+       }
+      ],
+      "on": "It",
+      "bg": "toon_timesquare"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "At eleven fifty-nine, the whole crowd starts chanting your name.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_timesquare",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE CROWD",
+      "hi": "CHANTS YOUR NAME",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "outfit": {
+         "kind": "armor"
+        },
+        "pose": "cheer",
+        "mood": "happy",
+        "fly": "up"
+       }
+      ],
+      "on": "At",
+      "bg": "toon_timesquare",
+      "crowd": "chant:20",
+      "timecard": "11:59 PM"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s9",
+   "narration": "Ten seconds left. Your left leaf blower runs out of gas.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_nyeroof",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "TEN",
+      "hi": "SECONDS LEFT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "outfit": {
+         "kind": "armor"
+        },
+        "pose": "cheer",
+        "mood": "happy",
+        "fly": "hover"
+       }
+      ],
+      "on": "Ten",
+      "bg": "toon_nyeroof"
+     },
+     {
+      "head": "OUT",
+      "hi": "OF GAS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "outfit": {
+         "kind": "armor"
+        },
+        "pose": "panic",
+        "mood": "scared",
+        "fly": "sputter"
+       }
+      ],
+      "on": "Your",
+      "bg": "toon_nyeroof"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s10",
+   "narration": "You spin straight into the giant ball.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_nyeroof",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "STRAIGHT INTO",
+      "hi": "THE GIANT BALL",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.42,
+        "outfit": {
+         "kind": "armor"
+        },
+        "pose": "spin",
+        "mood": "scared",
+        "fly": "hover"
+       }
+      ],
+      "on": "You",
+      "bg": "toon_nyeroof",
+      "lines": "speed"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s11",
+   "narration": "Midnight. The ball drops, and so do you.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_nyeroof",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "MIDNIGHT",
+      "hi": "THE BALL DROPS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.38,
+        "outfit": {
+         "kind": "armor"
+        },
+        "pose": "hang",
+        "mood": "shock",
+        "fly": "hover"
+       }
+      ],
+      "on": "Midnight",
+      "bg": "toon_nyeroof",
+      "ball": "drop"
+     },
+     {
+      "head": "SO",
+      "hi": "DO YOU",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "outfit": {
+         "kind": "armor"
+        },
+        "pose": "fall",
+        "mood": "scared",
+        "fly": "crash"
+       }
+      ],
+      "on": "so",
+      "bg": "toon_timesquare",
+      "crowd": "cheer:20",
+      "fx": "fireworks"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s12",
+   "narration": "You wake up in a Jersey hospital, still inside the box.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_frontyard",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU WAKE UP",
+      "hi": "STILL IN THE BOX",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "outfit": {
+         "kind": "armor"
+        },
+        "pose": "lie",
+        "mood": "confused"
+       }
+      ],
+      "on": "You",
+      "bg": "toon_hospital"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s13",
+   "narration": "Your neighbors' video has ninety million views.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_hospital",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "NINETY MILLION",
+      "hi": "VIEWS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "outfit": {
+         "kind": "armor"
+        },
+        "pose": "phone",
+        "mood": "shock",
+        "prop": "smartphone"
+       }
+      ],
+      "on": "Your",
+      "bg": "toon_hospital",
+      "chart": "up"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s14",
+   "narration": "And that's exactly why, this New Year's Eve\u2014",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_hospital",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "AND THAT'S",
+      "hi": "EXACTLY WHY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "outfit": {
+         "kind": "armor"
+        },
+        "pose": "stand_up",
+        "mood": "smug"
+       }
+      ],
+      "on": "And",
+      "bg": "toon_hospital"
+     }
+    ]
+   }
+  }
+ ]
+}
