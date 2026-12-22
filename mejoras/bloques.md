@@ -179,3 +179,4 @@ Cuando no quede ninguna tarea `[ ]` (las `[?]` no cuentan), la ejecución de esa
 - 2026-12-22 13:40 · a mano · pósteres de pared según el sitio (adiós barras que parecían gráficas) · subido a main · 66c621c
 - 2026-12-22 11:55 · a mano · repaso fotograma a fotograma de las pruebas (Luis): acciones `email`, `bank_teller`, `sponsor`; microondas con `crowd`; concurso de comer en plano `two` · subido a main
 - 2026-12-22 14:20 · a mano · baile por parejas y grupo en sitios pequeños sin espaldas a cámara · subido a main · 15367a5
+- 2026-12-22 16:55 · a mano · Nochevieja en Times Square (idea de Luis): armadura casera original `outfit armor`, vuelo `fly` con chorros y zumbido, azotea `toon_nyeroof` con `ball: drop`, `prop: duct_tape`; episodio lanzado para las 21:30 · subido a main
