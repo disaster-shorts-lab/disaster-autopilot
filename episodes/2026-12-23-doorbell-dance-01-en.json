@@ -116,13 +116,13 @@
         "type": "mascot",
         "who": "earl",
         "x": 0.5,
-        "pose": "stand",
+        "pose": "plead",
         "mood": "scared"
        }
       ],
       "on": "Recording.",
       "bg": "toon_darkporch",
-      "stage": "doorbell:frozen"
+      "cam": "orbit"
      }
     ]
    }
@@ -151,7 +151,8 @@
       ],
       "on": "Earl",
       "bg": "toon_darkporch",
-      "stage": "doorbell:frozen"
+      "stage": "doorbell:frozen",
+      "cam": "orbit"
      },
      {
       "head": "THEN HE",
