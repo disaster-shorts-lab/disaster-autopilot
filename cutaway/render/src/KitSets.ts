@@ -123,7 +123,7 @@ function build(A: O, p: KitPlace, name: string, z0: number, hx: number) {
     if (!deep) {   // la pared nunca lisa: cuadros y un reloj donde no hay ventana ni mueble alto
       const pics = [-1.9, 1.9].filter((x) => free(x) && !(p.windows && winX.includes(x)));
       const art = ["#8ac0e0", "#f2c84a", "#e88a6a", "#9ad08a"];
-      pics.forEach((x, i) => { const f = k.box(1.0, 0.75, 0.05, 0x5a3a24, x, 2.05, z0 + 0.17, 0.01); void f; const pc = A.label(k, [""], 0.86, 0.6, art[(i + p.name.length) % 4], "#000", x, 2.05, z0 + 0.2); if (has("clay_depth")) paintPlate(pc, art[(i + p.name.length) % 4], p.name.length * 3 + i); });
+      pics.forEach((x, i) => { const f = k.box(1.0, 0.75, 0.05, 0x5a3a24, x, 2.05, z0 + 0.17, 0.01); void f; const pc = A.label(k, [""], 0.86, 0.6, art[(i + p.name.length) % 4], "#000", x, 2.05, z0 + 0.2); if (has("clay_depth")) paintPlate(pc, art[(i + p.name.length) % 4], p.name.length * 3 + i, `${p.name} ${p.desc ?? ""}`); });
       if (free(0) && !p.sign) { const ck = k.group(0, 2.35, z0 + 0.17); k.cyl(0.22, 0.22, 0.05, 0xffffff, 0, 0, 0, ck, 20).rotation.x = Math.PI / 2; k.box(0.02, 0.14, 0.01, 0x1d1d22, 0, 0.05, 0.03, 0.002, ck); k.box(0.1, 0.02, 0.01, 0x1d1d22, 0.04, 0, 0.03, 0.002, ck); }
     }
     if (p.sign) {

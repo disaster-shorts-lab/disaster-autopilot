@@ -5,6 +5,7 @@
  *  las sigue comprobando `camera()` como siempre. En interiores pone además una alfombra o marcas en el suelo de delante (plana: no tapa).
  *  Determinista (semilla = nombre del sitio). El sitio puede pedir `"dress": false` para quedarse como está. */
 import * as THREE from "three";
+import { drawPoster, posterTheme } from "./Art";
 import { groundKind } from "./Ground";
 
 type O = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
@@ -175,7 +176,7 @@ export function foreGround(A: O, k: O, stand: number, seed: number, kind: Surfac
 }
 
 /** Pared del fondo: cuadros, pósteres y estantes donde está libre (una pared lisa se ve vacía en vertical). */
-function wallDecor(A: O, k: O, b: DressBounds, seed: number): number {
+function wallDecor(A: O, k: O, b: DressBounds, seed: number, theme = ""): number {
   const wallZ = b.z0 + 0.17, busy: THREE.Box3[] = [];
   k.s.updateMatrixWorld(true);
   k.s.traverse((o: THREE.Object3D) => { const me = o as THREE.Mesh; if (!me.isMesh) return; const bx = new THREE.Box3().setFromObject(me); const sz = bx.getSize(new THREE.Vector3());
@@ -190,9 +191,10 @@ function wallDecor(A: O, k: O, b: DressBounds, seed: number): number {
     const g = k.group(x, y, wallZ); g.userData.air = true; g.name = "cuadro";
     k.box(w + 0.08, h + 0.08, 0.04, 0x3a2a1e, 0, 0, 0, 0.01, g);
     const pic = canvasMesh(A, w, h, (c) => {
+      if (drawPoster(c, theme, seed + n, pal)) return;   // lo que tendría ese sitio en la pared
       c.fillStyle = pal[2]; c.fillRect(0, 0, 256, 192);
       if (style === 0) { c.fillStyle = pal[0]; c.beginPath(); c.arc(170, 80, 40, 0, Math.PI * 2); c.fill(); c.fillStyle = pal[1]; c.beginPath(); c.moveTo(0, 192); c.lineTo(90, 70); c.lineTo(170, 192); c.fill(); c.beginPath(); c.moveTo(110, 192); c.lineTo(200, 100); c.lineTo(256, 192); c.fill(); }
-      else if (style === 1) { for (let j = 0; j < 5; j++) { c.fillStyle = pal[j % 2]; c.fillRect(20 + j * 45, 40 + (j % 2) * 30, 34, 110 - (j % 2) * 30); } }
+      else if (style === 1) { c.fillStyle = pal[0]; c.beginPath(); c.arc(70, 60, 26, 0, Math.PI * 2); c.fill(); c.fillStyle = pal[1]; c.beginPath(); c.moveTo(0, 192); c.quadraticCurveTo(128, 70, 256, 192); c.fill(); }   // colina con sol (las barras parecían gráficas)
       else { c.fillStyle = pal[0]; c.beginPath(); c.arc(90, 96, 60, 0, Math.PI * 2); c.fill(); c.fillStyle = pal[1]; c.beginPath(); c.arc(170, 96, 44, 0, Math.PI * 2); c.fill(); }
     }, 256, 192);
     (pic.material as THREE.MeshStandardMaterial).transparent = false; pic.position.z = 0.025; g.add(pic);
@@ -246,7 +248,7 @@ function sideFill(A: O, k: O, PROPS: Record<string, (A: O, k: O, x: number, z: n
 }
 
 /** Paredes de los lados: cuadros y pósteres mirando hacia dentro (al balancear la cámara se veía la pared lisa). */
-function sideWallDecor(A: O, k: O, b: DressBounds, seed: number): number {
+function sideWallDecor(A: O, k: O, b: DressBounds, seed: number, theme = ""): number {
   if (b.hx < 3.2) return 0;
   const busy: THREE.Box3[] = [];
   k.s.updateMatrixWorld(true);
@@ -265,9 +267,10 @@ function sideWallDecor(A: O, k: O, b: DressBounds, seed: number): number {
       const g = k.group(wx, y, z); g.userData.air = true; g.name = "cuadro"; g.rotation.y = -side * Math.PI / 2;
       k.box(w + 0.08, h + 0.08, 0.04, 0x3a2a1e, 0, 0, 0, 0.01, g);
       const pic = canvasMesh(A, w, h, (c) => {
+        if (drawPoster(c, theme, seed + n + 2, pal)) return;
         c.fillStyle = pal[2]; c.fillRect(0, 0, 256, 192);
         if ((seed + i) % 2) { c.fillStyle = pal[0]; c.beginPath(); c.arc(128, 96, 64, 0, Math.PI * 2); c.fill(); c.fillStyle = pal[1]; c.fillRect(40, 140, 176, 30); }
-        else { for (let j = 0; j < 4; j++) { c.fillStyle = pal[j % 2]; c.fillRect(30 + j * 52, 50 + (j % 2) * 25, 40, 100 - (j % 2) * 25); } }
+        else { c.fillStyle = pal[0]; c.beginPath(); c.arc(190, 50, 22, 0, Math.PI * 2); c.fill(); c.fillStyle = pal[1]; c.fillRect(0, 120, 256, 72); c.fillStyle = "rgba(255,255,255,.5)"; c.fillRect(30, 150, 80, 4); c.fillRect(140, 165, 90, 4); }   // mar
       }, 256, 192);
       (pic.material as THREE.MeshStandardMaterial).transparent = false; pic.position.z = 0.025; g.add(pic);
       busy.push(me); n++; m++;
@@ -360,8 +363,8 @@ export function dress(A: O, k: O, PROPS: Record<string, (A: O, k: O, x: number, 
   if (b.indoor) {
     if (big || !th.rug) floorMarks(A, k, b.stand, seed, big);
     else rug(A, k, th.rug ?? GENERIC_IN.rug!, 0, b.stand - 0.2, 4.6, 3.2);
-    added += wallDecor(A, k, b, seed);
-    added += sideWallDecor(A, k, b, seed);
+    added += wallDecor(A, k, b, seed, posterTheme(text));
+    added += sideWallDecor(A, k, b, seed, posterTheme(text));
   } else { groundDetail(A, k, b.stand, seed, /desert|beach|sand|dune/i.test(text)); sideGround(A, k, b.stand, seed); }
   const hx2 = (v?: string) => (v && /^#?[0-9a-f]{6}$/i.test(v) ? parseInt(v.replace("#", ""), 16) : undefined);
   if (p.fore !== false) foreGround(A, k, b.stand, seed, surfaceOf(text, b.indoor, hx2(p.ground), hx2(p.floor)));   // "fore": false = el sitio pinta su propio suelo (pista de pickleball reglamentaria)
