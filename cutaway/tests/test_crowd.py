@@ -70,3 +70,23 @@ def test_small_groups_are_detailed_characters():
     acts = set(re.findall(r"(\w+): \[\"", ts.split("ACT_POSE")[1].split("};")[0]))
     assert acts == set(v.CROWD_ACTS)   # cada acto, su pose del reparto
     assert "p.g.visible = ok && !detailed" in ts   # el monigote no sale a la vez que el personaje
+
+
+def test_group_members_do_their_own_thing():
+    """Luis, 22-12-2026 09:45: «que cada uno baile distinto, nunca dos sincronizados; en la reunión uno con el ordenador, otro con papel y
+    boli; en el campo bebida, palomitas, animando, pancarta». Y 09:55: «en la reunión, orientados a la mesa, no todos a cámara»."""
+    t3 = (SRC / "Toon3D.tsx").read_text(encoding="utf-8")
+    ts = (SRC / "Crowd3D.ts").read_text(encoding="utf-8")
+    roles = t3.split("export const CROWD_ROLES")[1].split("\n};")[0]
+    for need in ("laptop", "notes", "coffee", "popcorn", "sign", "foam", "cup", "dance_cup", "film"):
+        assert f'"{need}"' in roles
+    for kind in ("office", "stadium", "club", "casual"):
+        for lst in re.findall(kind + r": \{(.*?)\}", roles, re.S):
+            for L in re.findall(r"\[([^\]]*)\]", lst):
+                items = re.findall(r'"(\w+)"', L)
+                pairs = list(zip(items, items[1:] + items[:1]))
+                assert all(a != b or a == "dance" for a, b in pairs), (kind, items)   # vecinos con papeles distintos
+    assert "fx: seed" in t3 and "spd" in t3   # cada uno con su semilla y su ritmo: nadie va sincronizado
+    assert "held.forEach" in t3   # el vaso y el papel se quedan derechos en la mano
+    assert "c.f" in ts and "Math.cos(b.f ?? 0)" in ts   # sentados mirando a la mesa, primero los del otro lado
+    assert "q.userData.air || skip.includes(q)" in ts   # las piernas de la gente no cuentan como sillas

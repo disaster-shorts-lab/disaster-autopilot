@@ -75,16 +75,16 @@ const ACT_POSE: Record<string, [string, string[]]> = {   // acto → pose y cara
   sit_around: ["sit", ["bored", "confused", "smug", "bored"]], lineup: ["stand", ["bored", "angry", "confused"]],
 };
 
-export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3D[], maker?: (i: number) => Member | null): CrowdObj | null {
+export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3D[], maker?: (i: number, j: number) => Member | null): CrowdObj | null {
   const [act, nTxt] = spec.split(":");
   if (!(CROWD_ACTS as readonly string[]).includes(act)) return null;
   const n = Math.max(3, Math.min(40, Number(nTxt) || (act === "lift" ? 8 : act === "follow" ? 10 : act === "sit_around" ? 6 : 16)));
   const group = new THREE.Group(); group.userData.air = true; scene.add(group);
   const detailed = !!maker && n <= DETAIL_MAX;
   const people = Array.from({ length: n }, (_, i) => { const p = person(i * 7 + act.length, act === "lineup"); if (!detailed) group.add(p.g); if (act === "sit_around") { p.chair = chairFor(); group.add(p.chair); } return p; });
-  const members = detailed ? Array.from({ length: n }, (_, i) => { const m = maker!(i * 3 + act.length); if (m) { m.root.userData.s0 = m.root.scale.x; skip.push(m.root); } return m; }) : [];
+  const members = detailed ? Array.from({ length: n }, (_, i) => { const m = maker!(i * 3 + act.length, i); if (m) { m.root.userData.s0 = m.root.scale.x; skip.push(m.root); } return m; }) : [];
   let rooms: THREE.Box3[] = [], solids: THREE.Box3[] = [];
-  let boxes: THREE.Box3[] | null = null, anchorKey = "", spots: { x: number; z: number; ok: boolean; seat?: boolean }[] = [];
+  let boxes: THREE.Box3[] | null = null, anchorKey = "", spots: { x: number; z: number; ok: boolean; seat?: boolean; face?: number }[] = [];
   const PB = new THREE.Box3(), V0 = new THREE.Vector3(), V1 = new THREE.Vector3();
   const RAY = new THREE.Ray(), HIT = new THREE.Vector3();
   let hx = 0, hz = 0;
@@ -99,14 +99,27 @@ export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3
     return !others.some((o) => Math.hypot(o.x - x, o.z - z) < 0.72);
   };
   const seats = (X: number, Z: number, taken: { x: number; z: number }[]) => {   // reunión, clase: en las sillas que ya tiene el sitio (las más cercanas)
-      const C = new THREE.Vector3(), SZ = new THREE.Vector3(), BB = new THREE.Box3(), found: { x: number; z: number }[] = [];
+      const C = new THREE.Vector3(), SZ = new THREE.Vector3(), BB = new THREE.Box3(), found: { x: number; z: number; f?: number }[] = [], tables: { x: number; z: number }[] = [];
       scene.traverse((o) => {   // una silla = grupo pequeño (asiento + respaldo + patas) de ~0,45 × 0,95 m
         if ((o as THREE.Mesh).isMesh || o === group || o.children.length < 4) return;
+        for (let q: THREE.Object3D | null = o; q; q = q.parent) if (q.userData.air || skip.includes(q)) return;   // ni personas ni objetos en el aire (las piernas de la gente parecían sillas)
         BB.setFromObject(o); if (BB.isEmpty()) return; BB.getSize(SZ);
-        if (SZ.y > 0.7 && SZ.y < 1.2 && BB.min.y < 0.12 && SZ.x > 0.3 && SZ.x < 0.85 && SZ.z > 0.3 && SZ.z < 0.85) { BB.getCenter(C); found.push({ x: C.x, z: C.z }); }
+        if (SZ.y > 0.7 && SZ.y < 1.2 && BB.min.y < 0.12 && SZ.x > 0.3 && SZ.x < 0.85 && SZ.z > 0.3 && SZ.z < 0.85) { BB.getCenter(C);
+          // hacia dónde mira la silla: del respaldo (la pieza más alta) al centro del asiento
+          let top: THREE.Object3D | null = null, ty = -1; const PB2 = new THREE.Box3(), BC = new THREE.Vector3();
+          o.children.forEach((ch) => { PB2.setFromObject(ch); if (!PB2.isEmpty() && PB2.max.y > ty) { ty = PB2.max.y; top = ch; } });
+          let f: number | undefined; if (top) { PB2.setFromObject(top).getCenter(BC); const dx = C.x - BC.x, dz = C.z - BC.z; if (Math.hypot(dx, dz) > 0.08) f = Math.atan2(dx, dz); }
+          found.push({ x: C.x, z: C.z, f }); }
+        else if (SZ.y > 0.55 && SZ.y < 0.95 && BB.min.y < 0.12 && Math.max(SZ.x, SZ.z) > 1.0) { BB.getCenter(C); tables.push({ x: C.x, z: C.z }); }   // mesa
       });
-      found.filter((c) => c.z < Z - 0.3 && Math.hypot(c.x - X, c.z - Z) < 7).sort((a, b) => Math.hypot(a.x - X, a.z - Z) - Math.hypot(b.x - X, b.z - Z))
-        .forEach((c) => { if (spots.length >= n || taken.some((o) => Math.hypot(o.x - c.x, o.z - c.z) < 0.4)) return; taken.push(c); spots.push({ x: c.x, z: c.z, ok: true, seat: true }); });
+      found.filter((c) => c.z < Z - 0.3 && Math.hypot(c.x - X, c.z - Z) < 7)
+        // primero las sillas del otro lado de la mesa (miran hacia la cámara: se les ve la cara y lo que hacen), luego las de espaldas
+        .sort((a, b) => (Math.cos(b.f ?? 0) > 0.3 ? 1 : 0) - (Math.cos(a.f ?? 0) > 0.3 ? 1 : 0) || Math.hypot(a.x - X, a.z - Z) - Math.hypot(b.x - X, b.z - Z))
+        .forEach((c) => { if (spots.length >= n || taken.some((o) => Math.hypot(o.x - c.x, o.z - c.z) < 0.4)) return; taken.push(c);
+          // sentado mirando a la mesa que tiene al lado, como en una reunión de verdad (Luis, 22-12-2026 09:55: «todos orientados a la mesa,
+          // no mirando a cámara: el mundo le acompaña con normalidad»); sin mesa, hacia el centro del grupo
+          const tb = tables.filter((tt) => Math.hypot(tt.x - c.x, tt.z - c.z) < 2.6).sort((a, b) => Math.hypot(a.x - c.x, a.z - c.z) - Math.hypot(b.x - c.x, b.z - c.z))[0];
+          spots.push({ x: c.x, z: c.z, ok: true, seat: true, face: tb ? Math.atan2(tb.x - c.x, tb.z - c.z) : c.f }); });
   };
   const layout = (X: number, Z: number, avoid: { x: number; z: number }[]) => {
     hx = X; hz = Z;
@@ -162,7 +175,8 @@ export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3
         PB.set(V0.set(x - 0.22, 0.05, z - 0.22), V1.set(x + 0.22, 1.8, z + 0.22)); ok = !solids.some((bx) => bx.intersectsBox(PB));
       } else { const s = spots[i]; if (!s) { p.g.visible = false; if (p.chair) p.chair.visible = false; return; } x = s.x; z = s.z; if (s.seat && p.chair) { p.chair.removeFromParent(); p.chair = undefined; } }
       p.g.visible = ok && !detailed; if (p.chair) p.chair.visible = ok && act === "sit_around";
-      const face = act === "follow" ? heading : act === "lineup" ? 0 : Math.atan2(X - x, Z - z);
+      const sf = act === "follow" ? undefined : spots[i]?.face;
+      const face = act === "follow" ? heading : act === "lineup" ? 0 : sf ?? Math.atan2(X - x, Z - z);
       const ph = p.ph, sp = 0.9 + 0.25 * Math.sin(ph * 3);
       let y = 0, lean = 0, sway = 0, aL = 0.15, aR = 0.15, fL = 0, fR = 0, legA = 0, mouthO = 0.3;
       if (act === "dance") {
@@ -194,7 +208,7 @@ export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3
         const mood = moods[(i * 7 + 3) % moods.length];
         m.root.visible = ok;
         if (ok) {
-          m.pose({ fx: 0.5, pose: seated ? "sit" : pz, mood, bt: bt + 0.13 * i, turn: face, from: "stand", heading: act === "follow" ? heading : undefined,
+          m.pose({ fx: 0.5, pose: seated ? "sit" : pz, mood, bt: bt + 0.13 * i, turn: face, fixed: sf !== undefined, from: "stand", heading: act === "follow" ? heading : undefined,
             dist: act === "follow" ? t * 1.3 + i * 0.4 : undefined }, t + i * 0.37, act === "chant" || act === "cheer" || act === "laugh" ? 0.5 + 0.5 * Math.abs(Math.sin(t * 7 + i)) : 0, x, z);
           if (seated) m.root.position.z += -0.06 * Math.cos(face);
           const s0 = m.root.userData.s0 as number; m.root.scale.setScalar(s0 * Math.max(0.001, ease * (1 + 0.1 * Math.sin(Math.min(1, bt / 0.5) * Math.PI))));
