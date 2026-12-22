@@ -120,15 +120,17 @@ function sideGround(A: O, k: O, stand: number, seed: number) {
  *  hay en ese suelo de verdad: grietas, manchas de aceite, una tapa de alcantarilla y una raya pintada en el asfalto; tréboles, flores y
  *  hojas en la hierba; huellas y conchas en la arena; pisadas en la nieve; rozaduras, un papel caído y un charco de luz en un interior.
  *  Sutil (no compite con el personaje) y plana (no tapa nada). Determinista por sitio. */
-export type SurfaceKind = "paved" | "grass" | "sand" | "snow" | "dirt" | "court" | "floor";
+export type SurfaceKind = "paved" | "grass" | "sand" | "snow" | "dirt" | "court" | "floor" | "none";
 export function surfaceOf(text: string, indoor: boolean, ground?: number, floor?: number): SurfaceKind {
-  if (/court|pickleball|tennis|gym|rink|arena|stadium field/i.test(text)) return "court";
+  if (/pickleball/i.test(text)) return "none";   // la pista de pickleball pinta su propio suelo reglamentario: sin calcomanía de «pista» (arco de baloncesto) delante
+  if (/court|tennis|gym|rink|arena|stadium field/i.test(text)) return "court";
   if (indoor) return "floor";
   const g = groundKind(floor ?? ground ?? 0x7cc95a);
   if (g === "sand" && !/beach|sea|coast|island|ocean|shore|lake|pool|spring/i.test(text)) return "dirt";   // arena de rodeo o desierto: sin conchas
   return g === "paved" ? "paved" : g;
 }
 export function foreGround(A: O, k: O, stand: number, seed: number, kind: SurfaceKind, y = 0.016) {
+  if (kind === "none") return;
   const R = (i: number) => rnd(seed * 7 + i * 13.37);
   const m = canvasMesh(A, 8, 4.6, (c) => {
     c.clearRect(0, 0, 512, 296);
@@ -305,7 +307,7 @@ function walkers(A: O, k: O, PROPS: Record<string, (A: O, k: O, x: number, z: nu
 export type DressBounds = { indoor: boolean; hx: number; z0: number; stand: number };
 
 export function dress(A: O, k: O, PROPS: Record<string, (A: O, k: O, x: number, z: number, ry: number, o: O) => void>,
-                      p: { name: string; desc: string; dress?: boolean; props: unknown[]; ground?: string; floor?: string }, b: DressBounds): number {
+                      p: { name: string; desc: string; dress?: boolean; fore?: boolean; props: unknown[]; ground?: string; floor?: string }, b: DressBounds): number {
   if (p.dress === false || !k.s || !k.ups) return 0;   // kits de prueba sin escena: nada que rellenar
   const text = `${p.name} ${p.desc}`;
   const th = THEMES.find((t) => t.keys.test(text)) ?? (b.indoor ? GENERIC_IN : GENERIC_OUT);
@@ -362,7 +364,7 @@ export function dress(A: O, k: O, PROPS: Record<string, (A: O, k: O, x: number, 
     added += sideWallDecor(A, k, b, seed);
   } else { groundDetail(A, k, b.stand, seed, /desert|beach|sand|dune/i.test(text)); sideGround(A, k, b.stand, seed); }
   const hx2 = (v?: string) => (v && /^#?[0-9a-f]{6}$/i.test(v) ? parseInt(v.replace("#", ""), 16) : undefined);
-  foreGround(A, k, b.stand, seed, surfaceOf(text, b.indoor, hx2(p.ground), hx2(p.floor)));
+  if (p.fore !== false) foreGround(A, k, b.stand, seed, surfaceOf(text, b.indoor, hx2(p.ground), hx2(p.floor)));   // "fore": false = el sitio pinta su propio suelo (pista de pickleball reglamentaria)
   if ((globalThis as O).__DRESS_LOG) console.log(`dress ${p.name}: tenía ${have}, añade ${added}`);
   boxes = []; void boxes;
   return added;

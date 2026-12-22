@@ -175,3 +175,4 @@ Cuando no quede ninguna tarea `[ ]` (las `[?]` no cuentan), la ejecución de esa
 - 2026-12-22 11:55 · a mano · grupos en clase/boda/restaurante/gimnasio, sin espaldas a cámara, rueda solo en toon_lineup · subido a main · a0f0df7
 - 2026-12-22 12:30 · a mano · grupo continuo entre beats y respingo con caídas/gritos/takes · subido a main · fbdca63
 - 2026-12-22 13:05 · a mano · grupos que miran a Earl y charlan entre ellos · subido a main · e10ee8d
+- 2026-12-22 10:55 · a mano · pista de pickleball reglamentaria (`pickleball_court`, `toon_pickleball` rehecho) y cola de `tip_screen` con `crowd` (Luis: «no parece una pista de pickleball», «que la gente sea como los cambios de antes») · subido a main

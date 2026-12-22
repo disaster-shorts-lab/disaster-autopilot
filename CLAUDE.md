@@ -43,6 +43,11 @@ montar todo eso; si hay batalla de la propina hay que crearlo… escenas que pon
   paquete: sneak, caught —el timbre de cerca—, frozen, dance, wave), `microwave` (microondas con el pescado dando vueltas: heat, spin, stink)
   y `eating_contest` ampliado (pirámides de perritos, marcador, campeón; pasos nuevos arrive y stare). Piezas: `pb_ball`, `tip_tablet`,
   `doorbell_door`, `parcel`, `microwave_cart`, `hotdog_tower`, `score_sign`; ropa `granny`, `champ`, `barista`; gestos `swing`, `stare`.
+- **Pista de pickleball reglamentaria** (Luis, 22-12 10:30: «la pista no parece una pista de pickleball»): pieza `pickleball_court` (13,4 × 6,1 m,
+  cocina naranja de 2,13 m a cada lado de la red, líneas blancas, red de banda a banda; vista como en la tele: la red cruza en z y él queda
+  delante) y sitio `toon_pickleball` rehecho con tres pistas, `"dress": false` (nadie del relleno en la pista) y sin la calcomanía de «pista»
+  con arco de baloncesto (`surfaceOf` → `none`). En `stage: pickleball` la rival juega al otro lado de la red. La gente de una acción la pone
+  `crowd` (personajes con detalle), no papeles `figure` de la acción: en `tip_screen` solo queda quien cobra (Luis: «que la gente sea como los cambios de antes»).
 - Un paso sin `hero` deja la pose al guion. El plano de detalle mira a lo que la pieza enseña (`k.focus`) y ya no la oculta (antes las
   piezas con `focus: "piece:N"` se tapaban a sí mismas). Para que el secundario con voz (`says`) sea el mismo que juega, el papel se llama `partner`.
 - **Control** `validate._boss_rules` (bloquea desde el 22-12): rótulo `boss` sin jefe en plano (otra mascota o `stage`).
