@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 
 from cutaway.engine import validate as v
+from cutaway.tests.refdata import mayday_only
 
 ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / "cutaway/render/src"
@@ -26,6 +27,7 @@ def test_xmas_sets_and_props_exist():
         assert p in ks
 
 
+@mayday_only   # el flujo auto-produce solo está en este repo (en ORYNAX es motor-*.yml)
 def test_auto_produce_publishes_from_reviewed_commit():
     wf = (ROOT / ".github/workflows/auto-produce.yml").read_text()
     assert "ref: ${{ inputs.sha }}" in wf

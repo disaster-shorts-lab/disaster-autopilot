@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 from cutaway.engine import sfx2, validate as V
+from cutaway.tests.refdata import mayday_only
 
 ROOT = Path(__file__).resolve().parents[1]
 TOON = (ROOT / "render/src/Toon3D.tsx").read_text()
@@ -12,6 +13,7 @@ KIT = (ROOT / "render/src/KitSets.ts").read_text()
 EP = ROOT.parent / "episodes/2026-12-21-club-shart-01-en.json"
 
 
+@mayday_only   # usa un episodio de Earl: en ORYNAX tumbaba motor-sync (22-12-2026)
 def test_episode_valid_and_uses_new_actions():
     ep = json.loads(EP.read_text())
     assert V.validate(ep) == []
@@ -20,6 +22,7 @@ def test_episode_valid_and_uses_new_actions():
         assert k in s, k
 
 
+@mayday_only   # usa un episodio de Earl: en ORYNAX tumbaba motor-sync (22-12-2026)
 def test_validator_rejects_bad_pants_and_gait():
     ep = json.loads(EP.read_text())
     bad = copy.deepcopy(ep)
