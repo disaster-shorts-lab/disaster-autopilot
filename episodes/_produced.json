@@ -1790,7 +1790,7 @@
       "id": "2026-12-21-diner-hashbrowns-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "published",
       "note": "Producción 21:30 (Claude). QA superado (28.8 s, -14.2 LUFS, 6 cortes 83% en ritmo). exp: places few. Publicación programada: instagram, tiktok y youtube OK (youtube_via auto; Buffer sin cuota API puede forzar API directa).",
       "scheduled_at": "2026-12-21T21:30+0100",
       "render_run": 50869589528,
@@ -1806,7 +1806,18 @@
           "youtube"
         ],
         "youtube_via": "auto",
-        "publish_run": 50875137904
+        "publish_run": 50875137904,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent",
+          "youtube": "sent"
+        },
+        "confirm_tries": 1,
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhOWGldhqyn/",
+          "tiktok": "https://tiktok.com/@mayday.atlas/video/7721857882349702433",
+          "youtube": "https://www.youtube.com/shorts/jztFT_fulME"
+        }
       }
     },
     {
