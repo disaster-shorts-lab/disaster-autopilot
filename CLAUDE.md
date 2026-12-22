@@ -5,6 +5,19 @@ que usa también ORYNAX (Rocco el mapache). Normas adelgazadas el 14-12-2026 par
 (análisis, corte transversal, infografía, 3D de investigación, viralidad de casos, nicho, partes) está en `docs/historico.md`; léelo solo si
 Luis vuelve a los casos reales. La tabla completa de errores está en `docs/errores.md`.
 
+## ⭐⭐⭐ ANTES DE NADA: `NORMAS.md` (Luis, 22-12-2026 19:13)
+Luis: «cuando envíes el chat le envíes las normas; si tiene que crear algo nuevo, que lo cree… debería verse cada cosa que se narra, al
+detalle en la pantalla, siempre». Cada chat nuevo (producción, guiones de prueba, mejora) lee primero [`NORMAS.md`](NORMAS.md): una
+página con las normas fijas de los dos canales. Manda sobre el texto de cualquier tarea programada más antigua. Nuevo el 22-12:
+- **Objetos narrados** (`validate._object_rules`, bloquea desde el 23-12): el objeto que la frase mete en la historia («brings his own
+  recliner», «hide the remote», «rolls in a generator and a hot tub») tiene que estar en la escena (`prop`, `insert`, pieza del sitio o
+  de la acción). Otra pieza que lo enseña: `"seen": {"recliner": "armchair"}`; figurado: `"figurative"`. Si no existe, se construye.
+- **Portada** (misma regla): si el gancho nombra a una persona («your brother…»), está en el beat 0. Nunca el protagonista solo ante un fondo vacío.
+- **Primer plano en YouTube**: `cam: face` ya vale fuera de las pruebas (1–3 por vídeo, nunca dos seguidos, sin `insert`): la reacción
+  del remate. `validate.advice` avisa si un vídeo no tiene ni un primer plano ni un `insert`.
+- **Luz de cara de noche** (`Atmos.buildNightKey`): con `time_of_day: night` un foco suave desde la cámara ilumina a los protagonistas.
+- Pendiente (no hecho): letrero del sitio asomando bajo el titular en los interiores con `sign`; figurantes cortados por el borde.
+
 ## ⭐⭐⭐ TODO LO QUE SE NARRA SE VE, Y SIN DATOS REALES (Luis, 21-12-2026 19:03; norma fija en los DOS canales)
 Luis: «cada cosa que se diga en el guion se vea representada; eso es lo que le da la viralidad… si usas una analogía de un chef y unas
 gambas, que se vea un chef friendo gambas. No tiene que ser todo 3D: gráficos, notas o recetas pueden verse en 2D». Y: «eliminar por

@@ -1,0 +1,46 @@
+# NORMAS FIJAS DE LUIS — léelas antes de escribir o producir cualquier vídeo
+
+Valen para los DOS canales (What If Earl y ORYNAX/Rocco), para los vídeos de YouTube y para las pruebas de TikTok e Instagram.
+**Mandan sobre cualquier encargo programado más antiguo**: si el texto de una tarea dice otra cosa (dato real, «no construyas
+escenarios», «primer plano solo en pruebas»…), vale esto. El detalle de cada norma está en `CLAUDE.md` y `cutaway/EPISODE_FORMAT.md`.
+Registro de mejoras y su estado: documento «Registro de mejoras» del proyecto Youtube Studio de Luis.
+
+## 1. Todo lo que se narra se ve, al detalle, siempre
+- Cada frase tiene su plano y ese plano ENSEÑA lo que dice: la acción, **el objeto**, la persona y la gente del sitio.
+- **Objetos** (22-12-2026): si la frase mete un objeto («he brings his own recliner», «you hide the remote», «he rolls in a generator
+  and a hot tub»), el objeto está en pantalla en esa escena: en la mano (`prop`), de cerca (`insert`), como pieza del sitio o de la acción.
+  Si lo enseña una pieza con otro nombre: `"seen": {"recliner": "armchair"}` en la escena. Figurado: `"figurative": ["…"]`.
+- **Si el motor no lo tiene, se construye antes de mandar el guion** (sitio en `kit_places.json`, pieza en `KitSets.ts`, acción en
+  `stages.json`). También en las pruebas. Nunca se cambia la historia por comodidad ni se reutiliza siempre el mismo sitio.
+- Si de verdad no hay manera de enseñarlo, se reescribe la frase.
+- Control: `validate._seen_rules` (verbos), `_crowd_rules` (gente), `_boss_rules` y `_object_rules` (objetos y portada; bloquea desde el 23-12-2026).
+
+## 2. La portada y el primer segundo enseñan el chiste sin sonido
+- El primer plano lleva a la persona que nombra el gancho («what if your brother…» → el hermano está en el beat 0, haciendo lo que dice
+  la frase) y el objeto o la situación del chiste. Nunca el protagonista solo delante de una pared, una pizarra o un fondo vacío.
+- El sitio del primer plano es el de la historia (una fiesta en casa empieza en el salón con la fiesta, no en un sitio genérico).
+
+## 3. Planos
+- Plano normal: personaje algo más de 1/3 del alto (norma del 20-12). La pantalla nunca quieta, pero la cámara no se mueve en todos los beats.
+- **Variedad** (22-12-2026): primer plano de la reacción en el remate (`cam: face`, 1–3 por vídeo, nunca dos seguidos; ya vale en
+  YouTube) y plano del objeto (`insert`) cuando la frase va de un objeto. No todo el vídeo en el mismo plano medio de frente.
+- Escenarios completos (4 paredes, techo, exteriores en todas direcciones), detallados, nunca vacíos por los lados.
+
+## 4. Imagen
+- Acabado de dibujos animados (contorno de tinta, sombras planas), `clay_depth`, cuerpo nuevo, 3D en HD. La calidad de vídeo y audio no baja nunca.
+- De noche las caras se tienen que leer: el motor pone una luz de cara (`Atmos.buildNightKey`, 22-12-2026). Si en la hoja de planos una
+  cara queda en silueta, se arregla antes de lanzar.
+- El titular no pisa letreros del sitio; nadie cortado por el borde del plano; nada flota ni atraviesa.
+
+## 5. Gente
+- La gente de alrededor se ve con detalle (personajes distintos, no monigotes) y se comporta con normalidad según el sitio: cada uno
+  a lo suyo, nada sincronizado, no todos mirando a cámara. Lo surrealista le pasa al protagonista; el mundo sigue normal.
+- Reparto aprobado: Earl, Rocco, Gary, la familia de Earl y la familia mapache de Rocco, y las caricaturas 3D.
+
+## 6. Guion
+- Los guiones los escribe Claude. Sin datos reales nunca (`fact: none`). Sin límite de duración: lo que el guion necesite.
+- Vídeos de ir fumado (zaza): ojos muy rojos y cara de bobo marcada (`mood: stoned`).
+
+## 7. Antes de lanzar
+- Hoja de planos frase a frase: «¿se ve lo que dice?». Cada versión nueva conserva todas las correcciones ya aprobadas.
+- Un render por producción. Ningún render fuera de las producciones programadas sin que Luis lo pida.
