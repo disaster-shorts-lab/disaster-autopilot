@@ -1850,7 +1850,7 @@
       "id": "2026-12-22-santa-burglar-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "published",
       "render_run": 50877764140,
       "render": {
         "qa": "passed",
@@ -1868,7 +1868,18 @@
         ],
         "youtube_via": "auto",
         "due_at": "2026-12-22T19:00+0100",
-        "publish_run": 50899519243
+        "publish_run": 50899519243,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent",
+          "youtube": "direct"
+        },
+        "confirm_tries": 1,
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhQpJkZhGXb/",
+          "tiktok": "https://tiktok.com/@mayday.atlas/video/7722189261071486241",
+          "youtube": "https://youtube.com/shorts/y4vLZ0ZsDs0"
+        }
       },
       "note": "Producción automática (GitHub) 19:00. QA superado (40.03 s, -14.5 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (auto)"
     },
