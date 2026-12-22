@@ -2076,7 +2076,7 @@
       "id": "2026-12-22-times-square-suit-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "published",
       "render_run": 51102048793,
       "render": {
         "qa": "passed",
@@ -2094,7 +2094,18 @@
         ],
         "youtube_via": "direct",
         "due_at": "2026-12-22T20:27:34.000Z",
-        "publish_run": 51102048793
+        "publish_run": 51102048793,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent",
+          "youtube": "direct"
+        },
+        "confirm_tries": 1,
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhQ6R9ghwIz/",
+          "tiktok": "https://tiktok.com/@mayday.atlas/video/7722227841517096225",
+          "youtube": "https://youtube.com/shorts/k2uROtJhsB8"
+        }
       },
       "note": "Producción automática (GitHub) 21:30. QA superado (39.6 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (direct)"
     }
