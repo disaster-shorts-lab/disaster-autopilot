@@ -159,6 +159,7 @@ Luis vio «POV: You Got Cooked On Zaza» y dijo: «Me encanta, quiero que los v�
 - Máquina en automático con **aprobación por defecto**: cada producción programada hace su vídeo, lo programa en Buffer y avisa a Luis;
   si Luis responde «no»/«para» antes de la hora, se borra (`buffer-delete-posts.yml`). Salidas (Madrid): Earl **19:00, 21:30 y 00:00**;
   ORYNAX 18:00, 20:30 y 23:00. Cada producción lanza SU render (+1 reintento al día en total por canal); ningún otro render sin permiso de Luis.
+- **Vídeo que falla = se sube igual y se avisa** (Luis, 22-12-2026 19:26, norma fija en los DOS canales): ningún vídeo se queda sin subir. Antes de avisar se prueban todas las vías: Buffer (premium en los dos canales) y, en Earl, la API de YouTube (`youtube_via=direct`; ORYNAX aún no tiene API). Ojo con el tope de Buffer para Shorts de YouTube: **3 por canal en 24 h móviles** (el 22-12 Papá Noel de Earl rebotó porque las 00:00 salieron tarde y duplicadas; el 4.º de ORYNAX también): si un vídeo choca, se reprograma unos minutos después de que caduque el más antiguo de las 24 h, o por la API. Y SIEMPRE un mensaje a Luis cuando algo falla, diciendo qué falló y cómo quedó.
 - Idea y guion: los escribe Claude (norma del 21-12-2026, arriba). `guiones/propuestos/mayday-atlas-humor/` de la nave ya no es el punto de partida. Registro: `episodes/_produced.json`.
 - Luis aprueba gastos, permisos, cuentas y el aspecto de personajes y estilos. Trabajo paso a paso.
 - Tareas programadas con modelo Sonnet (Luis, 14-12-2026, para ahorrar): producciones, análisis diario y taller.
