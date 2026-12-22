@@ -1876,7 +1876,7 @@
       "id": "2026-12-22-tailgate-truck-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "published",
       "render_run": 50921883204,
       "render": {
         "qa": "passed",
@@ -1894,7 +1894,18 @@
         ],
         "youtube_via": "buffer",
         "due_at": "2026-12-22T00:20:56.000Z",
-        "publish_run": 50921883204
+        "publish_run": 50921883204,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent",
+          "youtube": "sent"
+        },
+        "confirm_tries": 1,
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhOwL3JhoK0/",
+          "tiktok": "https://tiktok.com/@mayday.atlas/video/7721916740128574759",
+          "youtube": "https://www.youtube.com/shorts/jDJqSNHWN-4"
+        }
       },
       "note": "Producción automática (GitHub) 01:23. QA superado (51.3 s, -13.9 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)"
     },
