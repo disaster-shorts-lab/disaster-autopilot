@@ -1,0 +1,70 @@
+{
+ "date": "2026-12-22",
+ "trends": [
+  "daniel jones",
+  "nvidia news",
+  "diego maradona",
+  "patriots veteran hurt kansas city",
+  "jerry o'connell",
+  "2027 fed rate hike forecast",
+  "darius slayton"
+ ],
+ "ideas": [
+  {
+   "title": "POV: You're fleeing the city for 'authentic' small-town life",
+   "premise": "Earl decides to move to a rural town because he heard it's the new 'it' spot for celebrities, but he brings too much Hollywood baggage.",
+   "cold_open": "Goodbye traffic, hello authentic dirt living!",
+   "beats": [
+    "Earl tries to 'network' with a local tractor by offering it a sugar-free latte.",
+    "He realizes all the 'farmers' are actually just failed actors in overalls pretending to plant kale.",
+    "Earl tries to start a 'red carpet' event at the local grain silo using a red garden hose.",
+    "The townsfolk stage a 'gentrification intervention' by making him live in a hollowed-out pumpkin.",
+    "Ending: Earl accidentally wins a goat-milking contest but gets disqualified for using a Dyson vacuum."
+   ],
+   "trend": "jerry o'connell",
+   "source": "google-trends-us · gemini/gemini-3-flash-preview"
+  },
+  {
+   "title": "What if your household appliances needed security clearances?",
+   "premise": "Due to new chip export controls, Earl’s high-tech blender thinks it’s a classified military asset and refuses to make smoothies.",
+   "cold_open": "Identify yourself before making that protein shake!",
+   "beats": [
+    "Earl has to pass a polygraph test just to toast a frozen waffle.",
+    "The smart-fridge suspects the milk is a double agent and locks it in the crisper 'interrogation' drawer.",
+    "Earl tries to 'hack' his own toaster with a paperclip, triggering a neighborhood-wide blackout.",
+    "A government drone arrives to confiscate Earl’s 'weaponized' smart-toothbrush.",
+    "Ending: Earl is forced to live in the woods and communicate via smoke signals made from burnt toast."
+   ],
+   "trend": "nvidia news",
+   "source": "google-trends-us · gemini/gemini-3-flash-preview"
+  },
+  {
+   "title": "POV: You run your personal life like a desperate NFL team",
+   "premise": "Earl starts 'benching' his friends and family members every time they make a minor social mistake, seeking a 'starting' replacement.",
+   "cold_open": "You're benched! Next grandma, step up!",
+   "beats": [
+    "Earl signs a random mailman to be his 'QB1 Best Friend' because his old friend forgot to text back.",
+    "He holds a televised 'post-game' press conference to explain why his date went poorly.",
+    "He tries to trade his pet hamster for a 'veteran' golden retriever to improve his social stats.",
+    "The HOA 'waives' Earl because his lawn-mowing performance has hit an all-time low.",
+    "Ending: Earl ends up coaching a group of pigeons in the park on how to properly 'scramble' for breadcrumbs."
+   ],
+   "trend": "daniel jones",
+   "source": "google-trends-us · gemini/gemini-3-flash-preview"
+  },
+  {
+   "title": "What if you tried to pay for everything in 2027 currency?",
+   "premise": "Earl becomes so obsessed with future interest rates that he tries to buy groceries today using a 'predicted' currency system.",
+   "cold_open": "The 2027 economy starts right now!",
+   "beats": [
+    "Earl tries to pay for gas using 'future-credits' written on the back of old napkins.",
+    "He starts a 'vibes-based' mortgage where he pays the bank in compliments and interpretive dance.",
+    "The bank manager tries to foreclose on Earl's 'imaginary' mansion located in the metaverse.",
+    "Earl accidentally causes hyper-inflation at a lemonade stand by paying with a 'legendary' bottle cap.",
+    "Ending: Earl gets stuck in a temporal loop trying to find a store that accepts 'standardized hugs' as legal tender."
+   ],
+   "trend": "2027 fed rate hike forecast",
+   "source": "google-trends-us · gemini/gemini-3-flash-preview"
+  }
+ ]
+}
