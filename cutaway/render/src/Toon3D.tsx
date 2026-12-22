@@ -634,24 +634,45 @@ function mergeStatic(k: Kit) {
     snap().forEach((v, i) => { if (v[0] !== ref[i][0] || v[1] !== ref[i][1] || v[2] !== ref[i][2] || v[3] !== ref[i][3]) moving.add(meshes[i]); });
   }
   k.ups.forEach((u) => u(0)); k.s.updateMatrixWorld(true);
-  const groups = new Map<string, { mat: THREE.Material; cast: boolean; recv: boolean; geos: THREE.BufferGeometry[]; src: THREE.Mesh[] }>();
+  // PIEZAS QUE SE PUEDEN OCULTAR (22-12-2026, Luis: «mira que atraviesan las sillas los personajes»). `stackedBehind` quita el mueble o
+  // el figurante que queda pegado a un personaje poniendo `visible = false` en su grupo… pero aquí sus mallas ya se habían fundido en
+  // una malla común del escenario, así que NO desaparecía nada (solo funcionaba con lo que se mueve, que no se funde). Ahora cada
+  // pieza con `kind` de la zona donde actúan los personajes se funde POR SEPARADO y su malla fundida cuelga de la propia pieza:
+  // ocultar la pieza la oculta de verdad. Lo de fuera de esa zona (fondo, lados lejanos) sigue fundiéndose todo junto.
+  const spanC = new Map<THREE.Object3D, THREE.Box3>();
+  const boxOf = (o: THREE.Object3D) => { let bx = spanC.get(o); if (!bx) { bx = new THREE.Box3().setFromObject(o); spanC.set(o, bx); } return bx; };
+  const span = (o: THREE.Object3D) => { const bx = boxOf(o); return Math.max(bx.max.x - bx.min.x, bx.max.z - bx.min.z); };
+  const inZone = (o: THREE.Object3D) => { const bx = boxOf(o); return !bx.isEmpty() && bx.max.x > -5.5 && bx.min.x < 5.5 && bx.max.z > -5 && bx.min.z < 3.5; };
+  const pieceC = new Map<THREE.Object3D, THREE.Object3D | null>();
+  const pieceOf = (m: THREE.Mesh): THREE.Object3D | null => {
+    let top: THREE.Object3D = m; while (top.parent && top.parent !== k.s) top = top.parent;
+    if (top === m || !top.userData.kind || top.parent !== k.s) return null;
+    if (!pieceC.has(top)) pieceC.set(top, span(top) <= 6 && inZone(top) ? top : null);
+    const t = pieceC.get(top); if (!t) return null;
+    if (!(top.children.length > 3 && span(top) > 2)) return top;
+    let ch: THREE.Object3D = m; while (ch.parent && ch.parent !== top) ch = ch.parent;   // conjunto grande (mesa con sus sillas): pieza = cada hijo
+    return ch === m ? null : ch;
+  };
+  const groups = new Map<string, { mat: THREE.Material; cast: boolean; recv: boolean; geos: THREE.BufferGeometry[]; src: THREE.Mesh[]; piece: THREE.Object3D | null }>();
   for (const m of meshes) {
     if (moving.has(m) || !m.visible || Array.isArray(m.material)) continue;
     let p: THREE.Object3D | null = m.parent, hidden = false; while (p) { if (!p.visible) hidden = true; p = p.parent; } if (hidden) continue;
-    const mat = m.material as THREE.Material, key = `${mat.uuid}|${m.castShadow}|${m.receiveShadow}`;
+    const piece = pieceOf(m);
+    const mat = m.material as THREE.Material, key = `${mat.uuid}|${m.castShadow}|${m.receiveShadow}|${piece ? piece.uuid : ""}`;
     let g = m.geometry.index ? m.geometry.toNonIndexed() : m.geometry.clone();
     g.applyMatrix4(m.matrixWorld);
     for (const a of Object.keys(g.attributes)) if (!["position", "normal", "uv"].includes(a)) g.deleteAttribute(a);
     if (!g.attributes.uv) g.setAttribute("uv", new THREE.Float32BufferAttribute(new Float32Array(g.attributes.position.count * 2), 2));
     g.morphAttributes = {}; g.clearGroups();
-    if (!groups.has(key)) groups.set(key, { mat, cast: m.castShadow, recv: m.receiveShadow, geos: [], src: [] });
+    if (!groups.has(key)) groups.set(key, { mat, cast: m.castShadow, recv: m.receiveShadow, geos: [], src: [], piece });
     const G = groups.get(key)!; G.geos.push(g); G.src.push(m);
   }
   for (const G of groups.values()) {
     if (G.src.length < 2) continue;
     const merged = mergeGeometries(G.geos, false); if (!merged) continue;
     const mm = new THREE.Mesh(merged, G.mat); mm.castShadow = G.cast; mm.receiveShadow = G.recv; mm.userData.merged = true; mm.matrixAutoUpdate = false;
-    k.s.add(mm);
+    if (G.piece) { G.piece.updateWorldMatrix(true, false); mm.matrix.copy(G.piece.matrixWorld).invert(); G.piece.add(mm); }   // cuelga de su pieza: se oculta con ella
+    else k.s.add(mm);
     // la pieza original deja de dibujarse (sigue en su sitio por si algo la usa de referencia)
     G.src.forEach((m) => { m.layers.set(31); m.userData.mergedAway = true; });   // capa que la cámara no dibuja (sus hijos siguen visibles)
   }
@@ -2731,6 +2752,8 @@ export const BIG_POSES = ["jump", "fall", "dance", "sit", "stand_up", "drink", "
 /** Figurantes del escenario (`person`/`seated`) que quedan pegados detrás de un personaje principal: a menos de ~0,6 m a los lados
  *  (algo más cuanto más al fondo) y hasta 3,2 m por detrás. Son los que en pantalla parecen un segundo personaje encima del primero. */
 export const STACK = { side: 0.8, grow: 0.12, back: 3.2, front: 0.5 };   // 0,62 dejaba figurantes rozando el hombro (revisión del 21-12)
+export const SEAT_BACK = 0.14;
+export const NEAR = { max: 1.3, back: 2.0, side: 0.55 };
 export function stackedBehind(set: THREE.Object3D, mains: { X: number; Z: number }[]): THREE.Object3D[] {
   if (!mains.length) return [];
   const out: THREE.Object3D[] = [], bx = new THREE.Box3(), c = new THREE.Vector3();
@@ -2742,11 +2765,18 @@ export function stackedBehind(set: THREE.Object3D, mains: { X: number; Z: number
       // mueble u objeto del sitio que ATRAVIESA a un personaje principal (el vecino dentro de la estantería del cubículo, 21-12-2026):
       // fuera mientras esté ahí; nunca piezas grandes (> 6 m: paredes, tarimas, suelos) ni lo que queda a ras de suelo.
       if (bx.max.x - bx.min.x > 6 || bx.max.z - bx.min.z > 6 || bx.max.y < 0.25) continue;
-      const hits = (B: THREE.Box3, back = 0.3) => mains.some((p) => B.intersectsBox(new THREE.Box3(new THREE.Vector3(p.X - 0.34, 0.3, p.Z - back), new THREE.Vector3(p.X + 0.34, 1.7, p.Z + 0.3))));
-      if (!hits(bx)) continue;
+      const hits = (B: THREE.Box3, back = 0.3, side = 0.34) => mains.some((p) => B.intersectsBox(new THREE.Box3(new THREE.Vector3(p.X - side, 0.3, p.Z - back), new THREE.Vector3(p.X + side, 1.7, p.Z + 0.3))));
+      // Mueble pequeño JUSTO detrás (Luis, 22-12-2026 23:47: «mira que atraviesan las sillas los personajes»). Medido en el vídeo del
+      // Super Bowl: la mesita estaba a 1,4 m de la espalda de Earl y las sillas del comedor a 1 m; no le tocaban, pero con la cámara
+      // alta y el teleobjetivo sus patas salen por los lados de las piernas y en el móvil se lee «está metido en la silla». Los muebles
+      // de menos de NEAR.max m (sillas, taburetes, mesitas, papeleras) se quitan mientras el personaje está delante: hasta NEAR.back m
+      // por detrás y NEAR.side a los lados. Los grandes (sofá, mesa, estantería, mostrador) solo si le atraviesan de verdad.
+      const small = (B: THREE.Box3) => Math.max(B.max.x - B.min.x, B.max.z - B.min.z) < NEAR.max;
+      const near = (B: THREE.Box3, back: number) => (small(B) ? hits(B, NEAR.back, NEAR.side) : hits(B, back));
+      if (!near(bx, 0.3) && !(o.children.length > 3 && hits(bx, NEAR.back, NEAR.side))) continue;
       // conjunto grande (mesa de reunión con sus sillas, 22-12-2026): solo se quita la pieza que le atraviesa, no la mesa entera
-      if (o.children.length > 3 && Math.max(bx.max.x - bx.min.x, bx.max.z - bx.min.z) > 2) { const cb = new THREE.Box3(); o.children.forEach((ch) => { if (ch.visible && hits(cb.setFromObject(ch), 0.1)) out.push(ch); }); }
-      else out.push(o);
+      if (o.children.length > 3 && Math.max(bx.max.x - bx.min.x, bx.max.z - bx.min.z) > 2) { const cb = new THREE.Box3(); o.children.forEach((ch) => { if (ch.visible && near(cb.setFromObject(ch), 0.1)) out.push(ch); }); }
+      else if (near(bx, 0.3)) out.push(o);
       continue;
     }
     if (mains.some((p) => { const dz = p.Z - c.z; return dz > -STACK.front && dz < STACK.back && Math.abs(c.x - p.X) < STACK.side + STACK.grow * Math.max(0, dz); })) out.push(o);
@@ -4830,11 +4860,12 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
     // silla debajo del que se sienta o se levanta (nunca sentado en el aire)
     const sitting = !!hero && (hero.pose === "sit" || hero.pose === "stand_up") && !insert;
     seat.visible = sitting && !!w1;
-    if (sitting && w1) { seat.position.set(w1.X, 0, w1.Z - 0.1); seat.rotation.y = hero?.turn ?? 0; }
+    // la silla va DETRÁS de las caderas según hacia dónde mira (antes siempre 0,1 m hacia el fondo: de lado, el respaldo le cortaba el cuerpo)
+    if (sitting && w1) { seat.position.set(w1.X - Math.sin(hero?.turn ?? 0) * SEAT_BACK, 0, w1.Z - Math.cos(hero?.turn ?? 0) * SEAT_BACK); seat.rotation.y = hero?.turn ?? 0; }
     // …y debajo del segundo personaje (Luis, 22-12-2026: «sale el hermano sentado sobre el aire»): la silla solo se ponía al protagonista
     const sitting2 = !!mate && (mate.pose === "sit" || mate.pose === "stand_up") && !insert;
     seat2.visible = sitting2 && !!w2;
-    if (sitting2 && w2) { seat2.position.set(w2.X, 0, w2.Z - 0.1); seat2.rotation.y = mate?.turn ?? 0; }
+    if (sitting2 && w2) { const ty = mate?.turn ?? 0; seat2.position.set(w2.X - Math.sin(ty) * SEAT_BACK, 0, w2.Z - Math.cos(ty) * SEAT_BACK); seat2.rotation.y = ty; }
     if (stS && hero && w1) {   // el protagonista hace lo que pide el paso (pose, cara y objeto) y mira a su pareja
       const sh = stS.step.hero ?? {}; const ps = stSlots?.partner;
       hero = { ...hero, pose: sh.pose ?? hero.pose, mood: sh.mood ?? hero.mood, prop: sh.prop ?? hero.prop, bt: stS.sbt, turn: ps ? faceTurn(ps.X - w1.X, ps.Z - w1.Z) : hero.turn };
