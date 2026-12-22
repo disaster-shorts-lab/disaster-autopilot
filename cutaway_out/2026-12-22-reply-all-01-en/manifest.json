@@ -1,0 +1,79 @@
+{
+  "episode_id": "2026-12-22-reply-all-01-en",
+  "title": "What If You Hit Reply All?",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.988,
+  "duration_s": 31.03,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 3.47
+    },
+    {
+      "id": "s2",
+      "start_s": 3.47,
+      "seconds": 4.63
+    },
+    {
+      "id": "s3",
+      "start_s": 8.1,
+      "seconds": 3.2
+    },
+    {
+      "id": "s4",
+      "start_s": 11.3,
+      "seconds": 5.63
+    },
+    {
+      "id": "s5",
+      "start_s": 16.93,
+      "seconds": 5.07
+    },
+    {
+      "id": "s6",
+      "start_s": 22.0,
+      "seconds": 3.3
+    },
+    {
+      "id": "s7",
+      "start_s": 25.3,
+      "seconds": 3.37
+    },
+    {
+      "id": "s8",
+      "start_s": 28.67,
+      "seconds": 2.37
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 4.7,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 84.0,
+      "local_moving_pct": 83.9,
+      "dead_pct": 16.0,
+      "longest_dead_s": 0.43,
+      "moving_area_pct": 13.0,
+      "composition_change_s": 1.19,
+      "hard_cuts": 6
+    },
+    "duration_s": 31.03,
+    "lufs": -13.6,
+    "size_mb": 31.2
+  },
+  "audio_sync": {
+    "cuts": 7,
+    "on_beat_pct": 100.0,
+    "median_offset_ms": 41
+  }
+}
