@@ -142,9 +142,11 @@ export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3
     people.forEach((p, i) => {
       let x: number, z: number, ok = true;
       if (act === "follow") {   // conga: en fila detrás, siguiendo hacia donde va él, cada uno con su paso
-        const back = 0.78 * (i + 1), side = 0.18 * Math.sin(i * 1.7);
-        x = X - Math.sin(heading) * back + Math.cos(heading) * side; z = Z - Math.cos(heading) * back - Math.sin(heading) * side;
-        if (z > Z + 0.2) { z = Z - back; x = X + side; }   // la fila nunca pasa por delante de él
+        // la fila va hacia atrás de por donde viene, pero SIEMPRE hacia el fondo (nunca entre él y la cámara)
+        let dx = -Math.sin(heading), dz = -Math.abs(Math.cos(heading)) - 0.45; const L = Math.hypot(dx, dz); dx /= L; dz /= L;
+        const back = 0.8 * (i + 1), side = 0.15 * Math.sin(i * 1.7);
+        x = X + dx * back - dz * side; z = Z + dz * back + dx * side;
+        if (Math.abs(x - X) < 0.75 && z > Z - 0.9) z = Z - 0.9;   // el primero, bien detrás de él
         PB.set(V0.set(x - 0.22, 0.05, z - 0.22), V1.set(x + 0.22, 1.8, z + 0.22)); ok = !solids.some((bx) => bx.intersectsBox(PB));
       } else { const s = spots[i]; if (!s) { p.g.visible = false; if (p.chair) p.chair.visible = false; return; } x = s.x; z = s.z; if (s.seat && p.chair) { p.chair.removeFromParent(); p.chair = undefined; } }
       p.g.visible = ok; if (p.chair) p.chair.visible = ok && act === "sit_around";
