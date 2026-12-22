@@ -1972,6 +1972,13 @@
       "note": "Producción automática (GitHub) 14:00. QA superado (29.2 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
       "lane": "test",
       "prueba": true
+    },
+    {
+      "id": "2026-12-22-pickleball-grandma-01-en",
+      "lane": "test",
+      "prueba": true,
+      "status": "not_published",
+      "note": "Prueba no publicada: el render falló"
     }
   ],
   "series_pending": []
