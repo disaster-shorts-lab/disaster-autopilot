@@ -2051,6 +2051,32 @@
       "note": "Producción automática (GitHub) 18:00. QA superado (31.03 s, -13.6 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
       "lane": "test",
       "prueba": true
+    },
+    {
+      "id": "2026-12-22-times-square-suit-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 51102048793,
+      "render": {
+        "qa": "passed",
+        "duration_s": 39.6,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 84.6
+      },
+      "scheduled_at": "2026-12-22T21:30+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok",
+          "youtube"
+        ],
+        "youtube_via": "direct",
+        "due_at": "2026-12-22T20:27:34.000Z",
+        "publish_run": 51102048793
+      },
+      "note": "Producción automática (GitHub) 21:30. QA superado (39.6 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (direct)"
     }
   ],
   "series_pending": []
