@@ -1,0 +1,27 @@
+{
+  "episode_id": "2026-12-22-times-square-suit-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2aa40969aa9ffa36b15095",
+      "cover_s": 3.97
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2aa40a792299fc650eb239",
+      "cover_s": 3.97
+    },
+    "youtube": {
+      "ok": true,
+      "via": "direct",
+      "post_id": "k2uROtJhsB8",
+      "url": "https://youtube.com/shorts/k2uROtJhsB8",
+      "privacy": "private"
+    }
+  },
+  "due_at": "2026-12-22T20:27:34.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1797956615/mayday/episodes/2026-12-22-times-square-suit-01-en/5b72dd7d3d58d4c081a0.mp4"
+}
