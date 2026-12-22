@@ -1993,7 +1993,7 @@
       "id": "2026-12-22-pickleball-granny-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "published",
       "render_run": 51047498306,
       "render": {
         "qa": "passed",
@@ -2010,7 +2010,16 @@
         ],
         "youtube_via": null,
         "due_at": "2026-12-22T14:57:27.000Z",
-        "publish_run": 51047498306
+        "publish_run": 51047498306,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent"
+        },
+        "confirm_tries": 1,
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhQUfQXKeCS/",
+          "tiktok": "https://tiktok.com/@mayday.atlas/video/7722142706226482471"
+        }
       },
       "note": "Producción automática (GitHub) 16:00. QA superado (31.17 s, -14.5 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
       "lane": "test",
