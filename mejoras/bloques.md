@@ -169,3 +169,4 @@ Cuando no quede ninguna tarea `[ ]` (las `[?]` no cuentan), la ejecución de esa
 - 21-12-2026 17:00 · vídeo de la discoteca (idea de Luis): pantalón manchado, clench, waddle, fx stink con moscas y gente tapándose la nariz, drop tp, sitios clubloo y pantsad, sonidos.
 - 21-12-2026 20:40 · Papá Noel (idea de Luis): reparto `santa`, gorro `santa`, renos, trineo, chimenea, elfos y sitios xmasden/santayard/elfcourt; auto-produce publica desde el commit revisado. Vídeo santa-burglar para el 22-12 a las 19:00.
 - 22-12-2026 · Multitudes que actúan (`crowd`: dance/cheer/chant/stare/laugh/point/clap/panic/follow/lift/sit_around/lineup, Crowd3D.ts), subirse a cosas (`ride: truck|bar|table`), sitio `toon_lineup` y control `_crowd_rules` (Luis: «dice que se sube a una camioneta y no se sube»).
+- 2026-12-22 10:40 · a mano · grupos de hasta 24 (`crowd`) con personajes del reparto con detalle, pose y cara por acto (Luis: «no monigotes iguales») · subido a main · 5b478fd
