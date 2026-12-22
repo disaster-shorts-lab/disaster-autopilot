@@ -1,0 +1,74 @@
+{
+  "episode_id": "2026-12-22-mattress-nap-01-en",
+  "title": "What If You Fell Asleep in a Mattress Store?",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 1.0,
+  "duration_s": 29.2,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 4.43
+    },
+    {
+      "id": "s2",
+      "start_s": 4.43,
+      "seconds": 4.53
+    },
+    {
+      "id": "s3",
+      "start_s": 8.97,
+      "seconds": 4.53
+    },
+    {
+      "id": "s4",
+      "start_s": 13.5,
+      "seconds": 3.43
+    },
+    {
+      "id": "s5",
+      "start_s": 16.93,
+      "seconds": 4.13
+    },
+    {
+      "id": "s6",
+      "start_s": 21.07,
+      "seconds": 4.6
+    },
+    {
+      "id": "s7",
+      "start_s": 25.67,
+      "seconds": 3.53
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 9.47,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 72.7,
+      "local_moving_pct": 72.6,
+      "dead_pct": 27.3,
+      "longest_dead_s": 0.87,
+      "moving_area_pct": 10.5,
+      "composition_change_s": 2.92,
+      "hard_cuts": 2
+    },
+    "duration_s": 29.2,
+    "lufs": -14.1,
+    "size_mb": 24.6
+  },
+  "audio_sync": {
+    "cuts": 6,
+    "on_beat_pct": 100.0,
+    "median_offset_ms": 40
+  }
+}

@@ -1,0 +1,14 @@
+{"ts": "2026-12-22T08:36:18", "event": "episode_valid", "episode": "2026-12-22-mattress-nap-01-en", "scenes": 7, "words": 84}
+{"ts": "2026-12-22T08:36:18", "event": "voice_models_available", "models": ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]}
+{"ts": "2026-12-22T08:36:32", "event": "voice_dialogue", "turns": 3, "voices": {"dad": "Algenib"}, "secondary_voice": "Iapetus"}
+{"ts": "2026-12-22T08:36:32", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-22T08:36:32", "event": "voice_pauses", "before_s": 31.44, "after_s": 27.19, "removed_s": 4.25, "longest_gap_s": 0.46}
+{"ts": "2026-12-22T08:36:32", "event": "voice_paced", "raw_s": 31.44, "tight_s": 27.19, "tempo": 1.0, "wps": 3.09}
+{"ts": "2026-12-22T08:36:38", "event": "subtitles_forced", "match": 1.0, "words": 84}
+{"ts": "2026-12-22T08:36:38", "event": "voice_acted", "duration_s": 27.39}
+{"ts": "2026-12-22T08:36:38", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-22T08:36:38", "event": "timeline", "method": "forced", "duration_s": 29.2, "cuts": [4.43, 8.97, 13.5, 16.93, 21.07, 25.67]}
+{"ts": "2026-12-22T08:36:39", "event": "sfx_done", "cam_sfx": false, "punch_sfx": false}
+{"ts": "2026-12-22T08:36:39", "event": "payoff", "at": [25.67]}
+{"ts": "2026-12-22T08:57:02", "event": "render_done", "seconds": 1223.4}
+{"ts": "2026-12-22T08:57:59", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 72.7, "local_moving_pct": 72.6, "dead_pct": 27.3, "longest_dead_s": 0.87, "moving_area_pct": 10.5, "composition_change_s": 2.92, "hard_cuts": 2}, "duration_s": 29.2, "lufs": -14.1, "size_mb": 24.6}
