@@ -1,0 +1,11 @@
+{"ts": "2026-12-22T20:52:40", "event": "episode_valid", "episode": "2026-12-23-doorbell-dance-01-en", "scenes": 8, "words": 82}
+{"ts": "2026-12-22T20:52:40", "event": "voice_models_available", "models": ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]}
+{"ts": "2026-12-22T20:52:49", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-22T20:52:49", "event": "voice_pauses", "before_s": 26.76, "after_s": 24.62, "removed_s": 2.14, "longest_gap_s": 0.15}
+{"ts": "2026-12-22T20:52:49", "event": "voice_paced", "raw_s": 26.76, "tight_s": 24.62, "tempo": 1.0, "wps": 3.33}
+{"ts": "2026-12-22T20:52:53", "event": "subtitles_forced", "match": 0.988, "words": 82}
+{"ts": "2026-12-22T20:52:53", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-22T20:52:54", "event": "timeline", "method": "forced", "duration_s": 25.57, "cuts": [3.3, 5.97, 8.97, 12.1, 15.33, 18.27, 20.93]}
+{"ts": "2026-12-22T20:52:54", "event": "sfx_done", "cam_sfx": false, "punch_sfx": false}
+{"ts": "2026-12-22T21:16:03", "event": "render_done", "seconds": 1389.0}
+{"ts": "2026-12-22T21:17:04", "event": "qa", "passed": false, "problems": ["movimiento: tramo quieto más largo s = 0.97 (objetivo <= 0.9)"], "warnings": [], "motion": {"any_moving_pct": 86.4, "local_moving_pct": 86.4, "dead_pct": 13.6, "longest_dead_s": 0.97, "moving_area_pct": 15.4, "composition_change_s": 2.84, "hard_cuts": 1}, "duration_s": 25.57, "lufs": -13.9, "size_mb": 24.7}
