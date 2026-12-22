@@ -510,6 +510,7 @@ existentes que más afectan al humor: prohibido esperar Actions con `sleep` (usa
 ## Publicación
 - `mayday-publish.yml` (mode `later`, `youtube_via=auto`: Buffer y, si falla o ya hay 1 Short de YouTube por Buffer a menos de 24 h —Buffer solo deja 1 al día desde dic-2026, `buffer_youtube_busy`—, API de YouTube). Estado real:
   `buffer-post-status.yml`. Cuentas en `channel.json` (YouTube `@Whatiifearl`, nombre «What If Earl»; TikTok e Instagram aún `@mayday.atlas`).
+- **Cupo de YouTube leído en vivo** (22-12-2026, `youtube_slot` en `mayday_publish.py`): antes de programar YouTube por Buffer se leen de Buffer los Shorts del canal en las 24 h anteriores. Con API (Earl) y alguno ya en Buffer → subida directa; sin API (ORYNAX) y 3 en la ventana → se programa en Buffer 6 min después de que caduque el más antiguo. Las pruebas (`"prueba": true`) nunca van a YouTube aunque se pida (`nets`).
 - Token de YouTube: permisos upload + readonly (+ cloud-platform colado). Para retención y para editar el canal falta regenerarlo con
   `yt-analytics.readonly` y `youtube.force-ssl` (pendiente de Luis).
 

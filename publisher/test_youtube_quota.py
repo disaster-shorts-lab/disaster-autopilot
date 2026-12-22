@@ -1,0 +1,34 @@
+"""Cupo de Shorts de YouTube en Buffer leído en vivo (22-12-2026: Papá Noel de Earl rebotó; norma de Luis: ningún vídeo sin subir)."""
+import os
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import mayday_publish as mp  # noqa: E402
+
+YT = "yt1"
+
+
+def posts(*times, chan=YT, status="sent"):
+    return {str(i): {"id": str(i), "channelId": chan, "status": status, "sentAt": t} for i, t in enumerate(times)}
+
+
+def test_with_api_any_buffer_post_goes_direct():
+    assert mp.youtube_slot(YT, "k", "2026-12-22T17:57:00Z", True, posts("2026-12-22T00:20:00Z")) == ("direct", "2026-12-22T17:57:00Z")
+    assert mp.youtube_slot(YT, "k", "2026-12-22T17:57:00Z", True, posts())[0] == "buffer"
+
+
+def test_without_api_full_quota_moves_after_oldest_expires():
+    p = posts("2026-12-21T19:30:00Z", "2026-12-21T22:00:00Z", "2026-12-22T17:13:00Z")
+    via, due = mp.youtube_slot(YT, "k", "2026-12-22T19:28:00Z", False, p)
+    assert via == "buffer" and due.startswith("2026-12-22T19:36")
+    # con dos en la ventana, sale a su hora
+    assert mp.youtube_slot(YT, "k", "2026-12-22T19:28:00Z", False, posts("2026-12-21T22:00:00Z", "2026-12-22T17:13:00Z")) == ("buffer", "2026-12-22T19:28:00Z")
+
+
+def test_other_channels_and_errors_dont_count():
+    p = {**posts("2026-12-22T10:00:00Z", chan="ig"), **{"e": {"channelId": YT, "status": "error", "dueAt": "2026-12-22T11:00:00Z"}}}
+    assert mp.buffer_youtube_window(YT, "k", "2026-12-22T12:00:00Z", p) == []
+
+
+def test_tests_never_go_to_youtube():
+    src = open(mp.__file__, encoding="utf-8").read()
+    assert 'get("prueba") and "youtube" in nets' in src
