@@ -1,0 +1,561 @@
+{
+ "episode": {
+  "episode_id": "2026-12-22-reply-all-01-en",
+  "title": "What If You Hit Reply All?",
+  "style": "infographic",
+  "part": 1,
+  "parts": 1,
+  "pillar": "comedy",
+  "music": "pursuit",
+  "format": "humor",
+  "upgrades": [
+   "impact_particles"
+  ],
+  "captions_style": "karaoke",
+  "loop": false,
+  "experiment": "Final primero + acciones a medida (correo en pantalla, microondas) y oficina con gente con detalle",
+  "exp": {
+   "opening": "climax_first",
+   "format": "pov_paranoia",
+   "ending": "twist",
+   "fact": "none",
+   "length": "free",
+   "pov": "first",
+   "joke": "escalation",
+   "pace": "beat_pause",
+   "music": "pursuit",
+   "topic": "us_satire",
+   "title": "what_if",
+   "cast": "crowd",
+   "upgrade": "impact_particles",
+   "camera": "normal",
+   "frame": "none",
+   "hud": "none",
+   "captions": "karaoke",
+   "mix": "quiet",
+   "places": "many"
+  },
+  "characters": [],
+  "claims": [],
+  "sources": [],
+  "written_by": "claude",
+  "scenes": [
+   {
+    "id": "s1",
+    "narration": "I got fired, promoted and fired again before lunch.",
+    "framing": true,
+    "pace": "fast",
+    "visual": {
+     "kind": "info",
+     "bg": "toon_cubicle",
+     "transition": "auto",
+     "beats": [
+      {
+       "head": "FIRED",
+       "hi": "BEFORE LUNCH",
+       "graphic": [
+        {
+         "type": "mascot",
+         "who": "earl",
+         "pose": "shrug",
+         "x": 0.5,
+         "mood": "cry"
+        }
+       ],
+       "on": "I",
+       "stage": "fired:out",
+       "bg": "toon_cubicle"
+      },
+      {
+       "head": "THEN",
+       "hi": "PROMOTED",
+       "graphic": [
+        {
+         "type": "mascot",
+         "who": "earl",
+         "pose": "cheer",
+         "x": 0.5,
+         "mood": "happy"
+        }
+       ],
+       "on": "promoted",
+       "achievement": "PROMOTED",
+       "bg": "toon_cubicle"
+      },
+      {
+       "head": "THEN FIRED",
+       "hi": "AGAIN",
+       "graphic": [
+        {
+         "type": "mascot",
+         "who": "earl",
+         "pose": "facepalm",
+         "x": 0.5,
+         "mood": "cry"
+        }
+       ],
+       "on": "again",
+       "stamp": "FIRED AGAIN",
+       "bg": "toon_cubicle"
+      }
+     ]
+    }
+   },
+   {
+    "id": "s2",
+    "narration": "Here's how. I typed: who keeps microwaving fish? And I hit reply all.",
+    "framing": true,
+    "pace": "fast",
+    "visual": {
+     "kind": "info",
+     "bg": "toon_cubicle",
+     "transition": "auto",
+     "beats": [
+      {
+       "head": "HERE'S",
+       "hi": "HOW",
+       "graphic": [
+        {
+         "type": "mascot",
+         "who": "earl",
+         "pose": "point",
+         "x": 0.5,
+         "mood": "smug"
+        }
+       ],
+       "on": "Here's",
+       "bg": "toon_cubicle"
+      },
+      {
+       "head": "I",
+       "hi": "TYPED",
+       "graphic": [
+        {
+         "type": "mascot",
+         "who": "earl",
+         "pose": "write",
+         "x": 0.5,
+         "mood": "angry"
+        }
+       ],
+       "on": "I",
+       "stage": "email:type",
+       "bg": "toon_cubicle"
+      },
+      {
+       "head": "WHO KEEPS",
+       "hi": "MICROWAVING FISH?",
+       "graphic": [
+        {
+         "type": "mascot",
+         "who": "earl",
+         "pose": "write",
+         "x": 0.5,
+         "mood": "angry"
+        }
+       ],
+       "on": "who",
+       "stage": "email:screen",
+       "bg": "toon_cubicle"
+      },
+      {
+       "head": "I HIT",
+       "hi": "REPLY ALL",
+       "graphic": [
+        {
+         "type": "mascot",
+         "who": "earl",
+         "pose": "point",
+         "x": 0.5,
+         "mood": "shock"
+        }
+       ],
+       "on": "And",
+       "stage": "email:sent",
+       "stamp": "REPLY ALL",
+       "bg": "toon_cubicle"
+      }
+     ]
+    }
+   },
+   {
+    "id": "s3",
+    "narration": "Four thousand phones buzz. Every head in the meeting turns to me.",
+    "framing": true,
+    "pace": "fast",
+    "visual": {
+     "kind": "info",
+     "bg": "toon_boardroom",
+     "transition": "auto",
+     "beats": [
+      {
+       "head": "4,000 PHONES",
+       "hi": "BUZZ",
+       "graphic": [
+        {
+         "type": "mascot",
+         "who": "earl",
+         "pose": "shiver",
+         "x": 0.5,
+         "mood": "scared"
+        }
+       ],
+       "on": "Four",
+       "crowd": "sit_around:9",
+       "texts": [
+        {
+         "from": "ALL STAFF",
+         "msg": "WHO IS EARL"
+        },
+        {
+         "from": "LEGAL",
+         "msg": "WE NEED TO TALK"
+        }
+       ],
+       "bg": "toon_boardroom"
+      },
+      {
+       "head": "EVERY HEAD",
+       "hi": "TURNS TO ME",
+       "graphic": [
+        {
+         "type": "mascot",
+         "who": "earl",
+         "pose": "hide",
+         "x": 0.5,
+         "mood": "scared"
+        }
+       ],
+       "on": "Every",
+       "crowd": "stare:9",
+       "typing": "THE BOSS",
+       "bg": "toon_boardroom"
+      }
+     ]
+    }
+   },
+   {
+    "id": "s4",
+    "narration": "The boss stands up: It was me. I like fish. Then he fires me.",
+    "framing": true,
+    "pace": "fast",
+    "visual": {
+     "kind": "info",
+     "bg": "toon_boardroom",
+     "transition": "auto",
+     "beats": [
+      {
+       "head": "THE BOSS",
+       "hi": "STANDS UP",
+       "graphic": [
+        {
+         "type": "mascot",
+         "who": "earl",
+         "pose": "plead",
+         "x": 0.32,
+         "mood": "scared"
+        },
+        {
+         "type": "mascot",
+         "who": "boss",
+         "pose": "stand_up",
+         "x": 0.74,
+         "mood": "angry"
+        }
+       ],
+       "on": "The",
+       "crowd": "stare:9",
+       "bg": "toon_boardroom"
+      },
+      {
+       "head": "IT WAS ME.",
+       "hi": "I LIKE FISH.",
+       "graphic": [
+        {
+         "type": "mascot",
+         "who": "earl",
+         "pose": "recoil",
+         "x": 0.32,
+         "mood": "shock"
+        },
+        {
+         "type": "mascot",
+         "who": "boss",
+         "pose": "point",
+         "x": 0.74,
+         "mood": "angry"
+        }
+       ],
+       "on": "It",
+       "bg": "toon_boardroom"
+      },
+      {
+       "head": "THEN HE",
+       "hi": "FIRES ME",
+       "graphic": [
+        {
+         "type": "mascot",
+         "who": "earl",
+         "pose": "stand",
+         "x": 0.5,
+         "mood": "cry",
+         "prop": "bag"
+        }
+       ],
+       "on": "Then",
+       "stage": "fired:out",
+       "bg": "toon_boardroom"
+      }
+     ]
+    },
+    "says": [
+     {
+      "who": "boss",
+      "text": "It was me. I like fish."
+     }
+    ]
+   },
+   {
+    "id": "s5",
+    "narration": "But the whole office hates the fish. They chant my name. They carry me to the corner office.",
+    "framing": true,
+    "pace": "fast",
+    "visual": {
+     "kind": "info",
+     "bg": "toon_boardroom",
+     "transition": "auto",
+     "beats": [
+      {
+       "head": "THE WHOLE OFFICE",
+       "hi": "HATES THE FISH",
+       "graphic": [
+        {
+         "type": "mascot",
+         "who": "earl",
+         "pose": "shrug",
+         "x": 0.5,
+         "mood": "confused"
+        }
+       ],
+       "on": "But",
+       "crowd": "clap:9",
+       "bg": "toon_boardroom"
+      },
+      {
+       "head": "THEY CHANT",
+       "hi": "MY NAME",
+       "graphic": [
+        {
+         "type": "mascot",
+         "who": "earl",
+         "pose": "cheer",
+         "x": 0.5,
+         "mood": "happy"
+        }
+       ],
+       "on": "They",
+       "crowd": "chant:9",
+       "chat": [
+        "EARL EARL EARL",
+        "NO MORE FISH"
+       ],
+       "bg": "toon_boardroom"
+      },
+      {
+       "head": "THEY CARRY ME",
+       "hi": "TO THE CORNER OFFICE",
+       "graphic": [
+        {
+         "type": "mascot",
+         "who": "earl",
+         "pose": "lie",
+         "x": 0.5,
+         "mood": "shock"
+        }
+       ],
+       "on": "carry",
+       "crowd": "lift",
+       "bg": "toon_ceooffice"
+      }
+     ]
+    }
+   },
+   {
+    "id": "s6",
+    "narration": "Now I'm vice president of microwaves.",
+    "framing": true,
+    "pace": "fast",
+    "visual": {
+     "kind": "info",
+     "bg": "toon_ceooffice",
+     "transition": "auto",
+     "beats": [
+      {
+       "head": "VICE PRESIDENT",
+       "hi": "OF MICROWAVES",
+       "graphic": [
+        {
+         "type": "mascot",
+         "who": "earl",
+         "pose": "flex",
+         "x": 0.5,
+         "mood": "smug",
+         "hat": "sunglasses"
+        }
+       ],
+       "on": "Now",
+       "achievement": "VP OF MICROWAVES",
+       "crowd": "clap:8",
+       "bg": "toon_ceooffice"
+      }
+     ]
+    }
+   },
+   {
+    "id": "s7",
+    "narration": "To celebrate, I heat up my lunch. It's salmon.",
+    "framing": true,
+    "pace": "fast",
+    "visual": {
+     "kind": "info",
+     "bg": "toon_cubicle",
+     "transition": "auto",
+     "beats": [
+      {
+       "head": "TO",
+       "hi": "CELEBRATE",
+       "graphic": [
+        {
+         "type": "mascot",
+         "who": "earl",
+         "pose": "cheer",
+         "x": 0.5,
+         "mood": "happy",
+         "hat": "party"
+        }
+       ],
+       "on": "To",
+       "bg": "toon_cubicle"
+      },
+      {
+       "head": "I HEAT UP",
+       "hi": "MY LUNCH",
+       "graphic": [
+        {
+         "type": "mascot",
+         "who": "earl",
+         "pose": "stand",
+         "x": 0.5,
+         "mood": "happy",
+         "glance": "right"
+        }
+       ],
+       "on": "heat",
+       "stage": "microwave:heat",
+       "crowd": "stare:6",
+       "bg": "toon_cubicle"
+      },
+      {
+       "head": "TWO MINUTES",
+       "hi": "ON HIGH",
+       "graphic": [
+        {
+         "type": "mascot",
+         "who": "earl",
+         "pose": "stand",
+         "x": 0.5,
+         "mood": "happy"
+        }
+       ],
+       "on": "lunch.",
+       "stage": "microwave:spin",
+       "bg": "toon_cubicle"
+      },
+      {
+       "head": "IT'S",
+       "hi": "SALMON",
+       "graphic": [
+        {
+         "type": "mascot",
+         "who": "earl",
+         "pose": "recoil",
+         "x": 0.5,
+         "mood": "disgust"
+        }
+       ],
+       "on": "It's",
+       "stage": "microwave:stink",
+       "fx": "stink",
+       "crowd": "stare:6",
+       "bg": "toon_cubicle"
+      }
+     ]
+    }
+   },
+   {
+    "id": "s8",
+    "narration": "Fired again. Before lunch.",
+    "framing": true,
+    "pace": "fast",
+    "visual": {
+     "kind": "info",
+     "bg": "toon_cubicle",
+     "transition": "auto",
+     "beats": [
+      {
+       "head": "FIRED",
+       "hi": "AGAIN",
+       "graphic": [
+        {
+         "type": "mascot",
+         "who": "earl",
+         "pose": "stand",
+         "x": 0.5,
+         "mood": "cry",
+         "prop": "bag"
+        }
+       ],
+       "on": "Fired",
+       "stage": "fired:out",
+       "bg": "toon_cubicle"
+      },
+      {
+       "head": "BEFORE",
+       "hi": "LUNCH",
+       "graphic": [
+        {
+         "type": "mascot",
+         "who": "earl",
+         "pose": "shrug",
+         "x": 0.5,
+         "mood": "sad",
+         "prop": "bag"
+        }
+       ],
+       "on": "Before",
+       "stamp": "FIRED AGAIN",
+       "bg": "toon_cubicle"
+      }
+     ]
+    },
+    "reveal": true
+   }
+  ],
+  "hook": {
+   "type": "ending_first"
+  }
+ },
+ "release": {
+  "youtube": {
+   "title": "What If You Hit Reply All?",
+   "category": "23",
+   "text": "Earl asks who keeps microwaving fish and hits Reply All. A comedy short."
+  },
+  "instagram": {
+   "text": "One email. Four thousand phones. 📧🐟"
+  },
+  "tiktok": {
+   "text": "hit reply all. it was the boss 🐟"
+  }
+ }
+}
