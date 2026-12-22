@@ -1,0 +1,12 @@
+{"ts": "2026-12-22T15:56:24", "event": "episode_valid", "episode": "2026-12-22-times-square-suit-01-en", "scenes": 14, "words": 130}
+{"ts": "2026-12-22T15:56:24", "event": "voice_models_available", "models": ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]}
+{"ts": "2026-12-22T15:56:41", "event": "voice_dialogue", "turns": 3, "voices": {"cop": "Alnilam"}, "secondary_voice": "Iapetus"}
+{"ts": "2026-12-22T15:56:41", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-22T15:56:41", "event": "voice_pauses", "before_s": 42.84, "after_s": 38.73, "removed_s": 4.12, "longest_gap_s": 0.46}
+{"ts": "2026-12-22T15:56:41", "event": "voice_paced", "raw_s": 42.84, "tight_s": 38.73, "tempo": 1.0, "wps": 3.36}
+{"ts": "2026-12-22T15:56:47", "event": "subtitles_forced", "match": 0.992, "words": 130}
+{"ts": "2026-12-22T15:56:47", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-22T15:56:47", "event": "timeline", "method": "forced", "duration_s": 39.6, "cuts": [3.47, 7.3, 9.0, 11.3, 13.77, 17.27, 19.33, 22.0, 25.13, 27.37, 30.27, 33.3, 36.27]}
+{"ts": "2026-12-22T15:56:48", "event": "sfx_done", "cam_sfx": false, "punch_sfx": false}
+{"ts": "2026-12-22T16:20:40", "event": "render_done", "seconds": 1432.0}
+{"ts": "2026-12-22T16:22:43", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 70.0, "local_moving_pct": 69.8, "dead_pct": 30.0, "longest_dead_s": 0.63, "moving_area_pct": 14.2, "composition_change_s": 1.65, "hard_cuts": 0}, "duration_s": 39.6, "lufs": -14.1, "size_mb": 39.7}
