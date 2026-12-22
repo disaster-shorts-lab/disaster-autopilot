@@ -1886,6 +1886,32 @@
         "publish_run": 50921883204
       },
       "note": "Producción automática (GitHub) 01:23. QA superado (51.3 s, -13.9 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)"
+    },
+    {
+      "id": "2026-12-22-meeting-laugh-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 50928035817,
+      "render": {
+        "qa": "passed",
+        "duration_s": 28.63,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 66.7
+      },
+      "scheduled_at": "2026-12-22T01:44+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok",
+          "youtube"
+        ],
+        "youtube_via": "direct",
+        "due_at": "2026-12-22T00:42:04.000Z",
+        "publish_run": 50928035817
+      },
+      "note": "Producción automática (GitHub) 01:44. QA superado (28.63 s, -13.9 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (direct)"
     }
   ],
   "series_pending": []
