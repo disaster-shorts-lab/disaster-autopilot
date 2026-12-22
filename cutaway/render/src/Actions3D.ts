@@ -9,11 +9,32 @@ const box = (M: Mat, w: number, h: number, d: number, c: number, x: number, y: n
   const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), M(c, e)); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; p.add(m); return m;
 };
 
+export const SEAT_TOP = 0.48;   // altura del asiento sin escalar
+/** La silla se ajusta a QUIEN se sienta (Luis, 23-12-2026: «pone el culo debajo de donde está el asiento»): cada personaje tiene las
+ *  piernas de un largo distinto y al sentarse su cadera queda a otra altura; con la silla siempre a 0,48 m el cuerpo se hundía en el
+ *  asiento. Se mide la cadera ya sentada (articulación marcada `sitHip` por la pose) y el asiento queda justo bajo el muslo. */
+export function fitSeat(seat: THREE.Object3D, root: THREE.Object3D, thigh = 0.085, fwd = -0.03) {
+  if (!seat.visible) return;
+  let hip: THREE.Object3D | null = null;
+  root.traverse((o) => { if (!hip && o.userData.sitHip) hip = o; });
+  const back = seat.userData.back as THREE.Object3D | undefined;
+  if (!hip || !(hip as THREE.Object3D).parent) { seat.scale.set(1, 1, 1); if (back) { back.scale.y = 1; back.position.y = 0.74; } return; }
+  const h = hip as THREE.Object3D, body = h.parent as THREE.Object3D;
+  root.updateWorldMatrix(true, true);
+  // centro de las caderas y hacia dónde mira el cuerpo AHORA (el giro para mirar al otro se decide después de colocar la silla)
+  const c = body.localToWorld(new THREE.Vector3(0, h.position.y, h.position.z));
+  const d = new THREE.Vector3(0, 0, 1).transformDirection(body.matrixWorld); d.y = 0; if (d.lengthSq() < 1e-6) d.set(0, 0, 1); d.normalize();
+  seat.position.set(c.x + d.x * fwd, 0, c.z + d.z * fwd); seat.rotation.y = Math.atan2(d.x, d.z);
+  const sy = Math.min(1.25, Math.max(0.35, (c.y - thigh) / SEAT_TOP));
+  seat.scale.set(1, sy, 1);
+  if (back) { back.scale.y = 1 / sy; back.position.y = (SEAT_TOP * sy + 0.26) / sy; }   // el respaldo conserva su alto
+}
 export function buildSeat(M: Mat) {
   const g = new THREE.Group(); g.userData.air = true; g.visible = false; g.name = "silla";
-  box(M, 0.48, 0.06, 0.46, 0x8a5a34, 0, 0.45, 0, g);
-  for (const [x, z] of [[-0.2, -0.19], [0.2, -0.19], [-0.2, 0.19], [0.2, 0.19]]) box(M, 0.05, 0.43, 0.05, 0x5a3a22, x, 0.215, z, g);
-  box(M, 0.48, 0.52, 0.05, 0x8a5a34, 0, 0.74, -0.21, g);
+  // asiento algo más hondo y respaldo más atrás (23-12-2026): el que se sienta apoya los muslos enteros y el respaldo no le corta
+  box(M, 0.5, 0.06, 0.52, 0x8a5a34, 0, 0.45, 0, g);
+  for (const [x, z] of [[-0.21, -0.22], [0.21, -0.22], [-0.21, 0.22], [0.21, 0.22]]) box(M, 0.05, 0.43, 0.05, 0x5a3a22, x, 0.215, z, g);
+  g.userData.back = box(M, 0.5, 0.52, 0.05, 0x8a5a34, 0, 0.74, -0.25, g);
   return g;
 }
 

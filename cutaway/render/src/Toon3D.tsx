@@ -16,7 +16,7 @@ import { paintPlate } from "./Art";
 import { cueArms, cueMood, hash, headNod, listenNod, headTilt, idle, noise, seedOf, swell, talkGesture, warp } from "./Natural";
 import { buildAtmos, buildNightKey } from "./Atmos";
 import { buildParty } from "./Party";
-import { avoid, buildDoor, buildSeat, type DoorKind } from "./Actions3D";
+import { avoid, buildDoor, buildSeat, fitSeat, type DoorKind } from "./Actions3D";
 import { brickFinish, pastryParts, sunsetPrint } from "./ClayDecor";
 import { roomKey, lightGrid, panelCeiling } from "./ClayInterior";
 import { setStudio, studioShader, studioUniforms } from "./ClayDepth";
@@ -2752,7 +2752,7 @@ export const BIG_POSES = ["jump", "fall", "dance", "sit", "stand_up", "drink", "
 /** Figurantes del escenario (`person`/`seated`) que quedan pegados detrás de un personaje principal: a menos de ~0,6 m a los lados
  *  (algo más cuanto más al fondo) y hasta 3,2 m por detrás. Son los que en pantalla parecen un segundo personaje encima del primero. */
 export const STACK = { side: 0.8, grow: 0.12, back: 3.2, front: 0.5 };   // 0,62 dejaba figurantes rozando el hombro (revisión del 21-12)
-export const SEAT_BACK = 0.14;
+export const SEAT_BACK = -0.08;   // centro del asiento 8 cm POR DELANTE de la cadera: los muslos quedan encima (antes, detrás: se sentaba en el borde y el cuerpo quedaba fuera)
 export const NEAR = { max: 1.3, back: 2.0, side: 0.55 };
 export function stackedBehind(set: THREE.Object3D, mains: { X: number; Z: number }[]): THREE.Object3D[] {
   if (!mains.length) return [];
@@ -3144,6 +3144,7 @@ function bigPoseInner(pose0: string, bt: number, t: number, body: THREE.Object3D
     // sentado: muslos al frente y piernas abajo, cadera a la altura del asiento (la silla la pone Toon3D debajo)
     const e = pose === "sit" ? 1 : 1 - Math.min(1, Math.max(0, bt / 0.7)), k = e * e * (3 - 2 * e);
     L.hip.rotation.x = R.hip.rotation.x = -1.5 * k; L.knee.rotation.x = R.knee.rotation.x = 1.5 * k;
+    L.hip.userData.sitHip = true;   // para ajustar la silla a su cadera (Actions3D.fitSeat)
     body.position.y = -SIT_DROP * k; torso.rotation.x = pose === "stand_up" ? 0.25 * Math.sin(Math.PI * Math.min(1, bt / 0.7)) : 0.04;   // al levantarse se inclina hacia delante
   } else if (pose === "kneel") {
     // una rodilla en el suelo (pedida de mano): la izquierda adelante en ángulo recto, la derecha apoyada; la cadera baja
@@ -4886,6 +4887,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
       const posed0 = ride && !insert ? { ...thr, pose: moving ? "stand" : thr.pose, turn: moving ? thr.turn : (thr.turn ?? 0) + 0.35 } : thr;
       const posed = crowd?.act === "lift" && !insert ? { ...posed0, pose: "lie" } : posed0;   // en volandas: tumbado sobre las manos de la gente
       e3.pose(posed, t, mouth, w1.X, w1.Z); pivot = new THREE.Vector3(w1.X, 1.0, w1.Z);
+      fitSeat(seat, e3.root);
       if (ride && !insert) { const c = Math.min(1, bt / 0.5); e3.root.position.y += ride.lift * (ride.climb ? c * c * (3 - 2 * c) : 1); }
       if (crowd && !insert) { crowd.update(true, w1.X, w1.Z, moving ? (hero.heading ?? 0) : 0, t, crowdT ?? bt, w2 ? [{ x: w2.X, z: w2.Z }] : [], !!drop || !!hero.take || ["fall", "scream", "panic", "punch", "throw"].includes(String(hero.pose)) ? bt : -1); e3.root.position.y += crowd.lift * Math.min(1, (crowdT ?? bt) / 0.4); }
       if (costumes && !insert) e3.root.position.y += costumes.lift(hero.take, hero.bt);   // globos: se lo llevan hacia arriba
@@ -4957,6 +4959,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
       const m2 = mate ?? person2;
       const p2 = w1 && !(m2.pose === "walk" || m2.pose === "run") ? { ...m2, turn: faceTurn(w1.X - w2.X, w1.Z - w2.Z), glance: m2.glance ?? (w1.X > w2.X ? "right" : "left") } : m2;
       e2.pose(p2, t, mouth2, w2.X, w2.Z); cartoonPass(e2.root, p2, t, rigFor); takePass(e2.root, p2.take, p2.bt, t);
+      fitSeat(seat2, e2.root);
       pivot = pivot ? pivot.add(new THREE.Vector3(w2.X, 1.0, w2.Z)).multiplyScalar(0.5) : new THREE.Vector3(w2.X, 1.0, w2.Z);
     }
     // cámara: quieta de base (21-12-2026); los movimientos solo con `cam`, al andar o en los golpes
