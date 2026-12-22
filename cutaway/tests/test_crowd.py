@@ -59,3 +59,14 @@ def test_render_wiring():
     cr = (SRC / "Crowd3D.ts").read_text(encoding="utf-8")
     assert "z > Z - 0.45" in cr and "RAY.intersectBox" in cr   # nunca delante de él ni al otro lado de una pared
     assert '"truck"' in (SRC / "Cartoon.ts").read_text(encoding="utf-8") and "truck" in v.RIDES
+
+
+def test_small_groups_are_detailed_characters():
+    """Luis, 22-12-2026: «si son una reunión y 8 personajes, deberían verse con detalle, no monigotes iguales»."""
+    ts = (SRC / "Crowd3D.ts").read_text(encoding="utf-8")
+    t3 = (SRC / "Toon3D.tsx").read_text(encoding="utf-8")
+    assert int(re.search(r"DETAIL_MAX = (\d+)", ts).group(1)) >= 16
+    assert "crowdMaker(" in t3 and "buildFamily3D(k, \"crowd\", crowdSpec(i, kind))" in t3
+    acts = set(re.findall(r"(\w+): \[\"", ts.split("ACT_POSE")[1].split("};")[0]))
+    assert acts == set(v.CROWD_ACTS)   # cada acto, su pose del reparto
+    assert "p.g.visible = ok && !detailed" in ts   # el monigote no sale a la vez que el personaje

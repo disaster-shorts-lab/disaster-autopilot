@@ -3656,7 +3656,7 @@ function buildGary3D(k: Kit) {
 type FamSpec = { h: number; skin: number; top: number; top2?: number; bottom: number; skirt?: boolean; shoes: number; belly: number;
   hair: "bald" | "bun" | "spiky" | "ponytail" | "long" | "short"; hairC: number; glasses?: boolean; stache?: number; lashes?: boolean; lips?: string;
   pearls?: boolean; hoodie?: boolean; suspenders?: number; earrings?: number; santa?: boolean 
-  hat?: "police" | "none"; hatC?: number; badge?: boolean; tie?: number; coat?: number; apron?: number; tag?: boolean; steth?: boolean; };
+  hat?: "police" | "cap" | "none"; hatC?: number; badge?: boolean; tie?: number; coat?: number; apron?: number; tag?: boolean; steth?: boolean; };
 export const FAMILY: Record<string, FamSpec> = {
   dad: { h: 1.8, skin: 0xf0b48c, top: 0x4a7a4a, top2: 0x2e5a2e, bottom: 0x7a6a50, shoes: 0x5a3a1a, belly: 1.25, hair: "bald", hairC: 0xb8b8b8, glasses: true, stache: 0xb0b0b0, suspenders: 0xa83232 },
   mom: { h: 1.68, skin: 0xf4c4a4, top: 0xd86a8a, top2: 0x9a3a5a, bottom: 0x8a5ab0, skirt: true, shoes: 0x8a3a5a, belly: 1.08, hair: "bun", hairC: 0x8a6a4a, glasses: true, lashes: true, lips: "#c8406a", pearls: true },
@@ -3679,8 +3679,8 @@ export const FAMILY: Record<string, FamSpec> = {
 };
 export const CAST_NEW = ["cop", "boss", "doctor", "cashier", "grandma", "mocker", "santa"] as const;
 const A_shade = (c: number) => shade(c, 0.8);
-function buildFamily3D(k: Kit, who: string) {
-  const sp = FAMILY[who] ?? FAMILY.brother;
+function buildFamily3D(k: Kit, who: string, spec?: FamSpec) {
+  const sp = spec ?? FAMILY[who] ?? FAMILY.brother;
   const root = k.group(0, 0, 0); root.userData.air = true;
   const body = k.group(0, 0, 0, root);
   const SK = sp.skin;
@@ -3771,6 +3771,11 @@ function buildFamily3D(k: Kit, who: string) {
     const R = 0xd6262e, brim = k.mesh(new THREE.TorusGeometry(0.285, 0.065, 10, 28), W, 0, 0.52, -0.01, 0.01, head); brim.rotation.x = Math.PI / 2 - 0.08;
     const cone = k.mesh(new THREE.ConeGeometry(0.29, 0.62, 22), R, 0.08, 0.8, -0.06, 0.03, head); cone.rotation.z = -0.45;
     k.ball(0.075, W, 0.36, 1.02, -0.08, head);
+  }
+  if (sp.hat === "cap") {   // gorra de béisbol (grupos: la rueda de reconocimiento, aficionados)
+    const hc = sp.hatC ?? 0xd02a2a;
+    k.mesh(new THREE.SphereGeometry(0.3, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), hc, 0, 0.5, -0.01, 0.02, head).scale.set(1, 0.75, 1);
+    const vis = k.mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.02, 20, 1, false, -Math.PI / 2, Math.PI), hc, 0, 0.52, 0.2, 0.01, head); vis.rotation.x = 0.12;
   }
   if (sp.hat === "police") {   // gorra de policía con visera y placa
     const hc = sp.hatC ?? 0x1a2444;
@@ -3913,6 +3918,30 @@ function buildPet3D(k: Kit, who: string) {
   root.visible = false;
   return { root, pose };
 }
+/** Gente de los grupos con el detalle del reparto (Luis, 22-12-2026: «si es una reunión de 8 personajes, deberían verse bien, con detalle,
+ *  no ser todos monigotes iguales»): cada uno distinto (piel, peinado y color, altura, complexión, ropa según el sitio, gafas, bigote…). */
+const CR_SKINS = [0xf6d2b8, 0xf0c09a, 0xe0a878, 0xc68a5a, 0xa06a42, 0x7a4e30, 0x5a3a24];
+const CR_HAIR = [0x1d1414, 0x3a2214, 0x6a4a22, 0xa87a3a, 0xd8b060, 0x8a2a1a, 0xb8b8b8, 0xe8e8e8];
+const CR_TOPS = [0xd6262e, 0x2a6ad6, 0x3a9a4a, 0xffb02a, 0x8a4ac8, 0x2ab8b8, 0xe8508a, 0xf4f4f2, 0x3a3a40, 0x6a8ab8, 0xc87a3a, 0x9ac83a];
+const CR_HAIRS: FamSpec["hair"][] = ["short", "long", "bun", "ponytail", "spiky", "bald", "short", "long"];
+export function crowdSpec(i: number, kind: string): FamSpec {
+  const r = (k: number) => { const x = Math.sin((i + 1) * 91.7 + k * 37.3) * 43758.5453; return x - Math.floor(x); };
+  const pick = <T,>(a: T[], k: number) => a[Math.floor(r(k) * a.length) % a.length];
+  const fem = r(1) < 0.48, hair = fem ? pick(["long", "bun", "ponytail", "short"] as FamSpec["hair"][], 2) : pick(["short", "spiky", "bald", "short", "long"] as FamSpec["hair"][], 2);
+  const top = pick(CR_TOPS, 3), office = kind === "office";
+  const sp: FamSpec = { h: (fem ? 1.6 : 1.72) + 0.16 * r(4), skin: pick(CR_SKINS, 5), top: office ? pick([0xf4f4f2, 0xdfe8f4, 0xf2e8d8, 0xe8d0e0], 6) : top,
+    bottom: office ? pick([0x2a2a35, 0x3a3e46, 0x4a3a2a], 7) : pick([0x2a3a5a, 0x3a3a40, 0x6a7a8a, 0x5a4a3a, 0x2a2a2e], 7), skirt: fem && r(8) < (office ? 0.45 : 0.3),
+    shoes: pick([0x1d1d22, 0x5a3a1a, 0xf4f4f2, 0x8a3a2a], 9), belly: 0.88 + 0.4 * r(10) * r(10), hair, hairC: pick(CR_HAIR, 11),
+    glasses: r(12) < 0.3, stache: !fem && r(13) < 0.22 ? pick(CR_HAIR, 11) : undefined, lashes: fem, lips: fem && r(14) < 0.6 ? pick(["#c8406a", "#a83a4a", "#d0506a"], 15) : undefined,
+    earrings: fem && r(16) < 0.4 ? 0xffd23a : undefined };
+  if (office) { if (!fem || r(17) < 0.5) { sp.coat = pick([0x3a3e46, 0x2a3a5a, 0x5a4a3a, 0x1d1d22], 18); sp.top2 = undefined; if (!fem) sp.tie = pick([0xc8202a, 0x2a6ad6, 0x3a9a4a, 0x8a4ac8], 19); } }
+  else if (r(20) < 0.3) { sp.hoodie = true; sp.top2 = A_shade(top); }
+  else if (r(21) < 0.3) sp.top2 = pick(CR_TOPS, 22);
+  if (kind === "suspect") { sp.hat = "cap"; sp.hatC = 0xd02a2a; sp.top = pick([0x3a3a40, 0x5a6a7a, 0x2a3a5a, 0x6a4a3a], 23); sp.hoodie = false; sp.skirt = false; sp.lashes = false; sp.lips = undefined; sp.earrings = undefined; if (sp.hair === "long" || sp.hair === "bun" || sp.hair === "ponytail") sp.hair = "short"; }
+  return sp;
+}
+export const crowdMaker = (scene: THREE.Scene, kind: string) => (i: number) => { const k = new Kit(); k.s = scene; return buildFamily3D(k, "crowd", crowdSpec(i, kind)); };
+
 export const FAMILY_WHO = ["dad", "mom", "brother", "sister", "girlfriend", "dog", "cat", "cop", "boss", "doctor", "cashier", "grandma", "mocker", "santa"] as const;
 const buildCast2 = (k: Kit, who: string) => who in PETS ? buildPet3D(k, who)
   : NARRATOR === "rocco" && who in RACCOON_FAMILY ? buildRocco3D(k, RACCOON_FAMILY[who])   // en ORYNAX la familia es de mapaches
@@ -4421,10 +4450,10 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
   const poof = useMemo(() => buildPoof(b.s), [b]);
   const smashObj = useMemo(() => owned(b.s, () => smash ? buildSmash(b.s, smash) : null), [b, smash]);
   const rideKind = person?.ride;
-  const crowd = useMemo(() => owned(b.s, () => crowdSpec ? buildCrowd(b.s, crowdSpec, []) : null), [b, crowdSpec]);   // gente que hace lo que dice la frase (22-12-2026)
+  const crowd = useMemo(() => owned(b.s, () => crowdSpec ? buildCrowd(b.s, crowdSpec, [], crowdMaker(b.s, crowdSpec.startsWith("lineup") ? "suspect" : /board|office|meeting|ceo|cubicle|class|court/.test(name) ? "office" : "casual")) : null), [b, crowdSpec, name]);   // gente que hace lo que dice la frase (22-12-2026)
   const ride = useMemo(() => owned(b.s, () => rideKind ? buildRide(b.s, rideKind) : null), [b, rideKind]);
   // al cambiar de beat dentro de la misma escena, lo del beat anterior se quita del todo (si no, se quedaba congelado a la vista)
-  useLayoutEffect(() => () => { [fireworks, boom, zap, stream, clones, smashObj, ride].forEach((o) => drop_(o)); crowd?.group.removeFromParent(); }, [fireworks, boom, zap, stream, clones, smashObj, ride, crowd]);
+  useLayoutEffect(() => () => { [fireworks, boom, zap, stream, clones, smashObj, ride].forEach((o) => drop_(o)); crowd?.group.removeFromParent(); crowd?.members?.forEach((m) => m?.root.removeFromParent()); }, [fireworks, boom, zap, stream, clones, smashObj, ride, crowd]);
   const signKey = person?.sign ?? "";
   const signObj = useMemo(() => { if (!signKey) return null; const k = new Kit(); k.s = b.s; const g = k.group(0, 0, 0, b.s); g.userData.air = true;
     const board = label(k, [signKey.toUpperCase().slice(0, 18)], 0.9, 0.5, "#ffffff", "#1d1d22", 0, 0, 0); board.removeFromParent(); board.position.y = 0.3; g.add(board);

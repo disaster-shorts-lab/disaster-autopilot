@@ -18,7 +18,7 @@ completo los datos reales; cortan el rollo de humor y no hacen nada; no usarlos 
   dance, cheer, chant, stare, laugh, point, clap, panic, follow (conga detrás de él), lift (le llevan en volandas: va tumbado encima),
   sit_around (sentados en las sillas del sitio o en sillas propias: reuniones, clases) y lineup (rueda de reconocimiento a sus lados con
   gorra roja). Salen alrededor y detrás de él, nunca delante, ni dentro de un mueble, ni al otro lado de una pared; en sitios pequeños, a los
-  lados; con la sala llena, sentados en las sillas. La gente del escenario (`figure`, `fans`) se suma al acto. Subirse a algo: en la mascota
+  lados; con la sala llena, sentados en las sillas. La gente del escenario (`figure`, `fans`) se suma al acto. **Grupos de hasta 24 con detalle** (Luis, 22-12-2026 09:30: «en una reunión de 8, que se vean bien, no monigotes iguales»): cada persona del `crowd` es un personaje del reparto (cara cast_v2, peinado, ropa, gafas, bigote, altura y complexión distintas; en oficinas camisa y traje, en la rueda gorra roja; `crowdSpec`/`crowdMaker` en `Toon3D.tsx`) con pose y cara propias por acto (`ACT_POSE` en `Crowd3D.ts`); los monigotes simples solo pasan de 24 (`DETAIL_MAX`) y las gradas siguen instanciadas. Coste medido: +7 % en los fotogramas con grupo. Subirse a algo: en la mascota
   `"ride": "truck|bar|table"` (aparece debajo y sube encima en 0,5 s). **Control** `validate._crowd_rules` (bloquea desde el 22-12): frase
   con un grupo (everybody, the whole room/lot/club…, people, fans, strangers, «60,000 fans»…) haciendo algo sin `crowd` de ese acto; «climb/jump
   onto a truck/bar/table» sin `ride`; «meeting/class/party/wedding» en un sitio sin gente y sin `crowd`. **No usar `figurative` para saltarse
