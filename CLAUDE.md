@@ -48,6 +48,11 @@ montar todo eso; si hay batalla de la propina hay que crearlo… escenas que pon
   delante) y sitio `toon_pickleball` rehecho con tres pistas, `"dress": false` (nadie del relleno en la pista) y sin la calcomanía de «pista»
   con arco de baloncesto (`surfaceOf` → `none`). En `stage: pickleball` la rival juega al otro lado de la red. La gente de una acción la pone
   `crowd` (personajes con detalle), no papeles `figure` de la acción: en `tip_screen` solo queda quien cobra (Luis: «que la gente sea como los cambios de antes»).
+- Más acciones a medida (22-12, repaso fotograma a fotograma): `email` (mesa con el monitor y el correo «TO: ALL STAFF» + botón REPLY ALL: type,
+  screen —la pantalla de cerca—, sent), `bank_teller` (mostrador de caja con quien atiende detrás: deposit, signal, approved) y `sponsor` (cubo
+  de la marca en su peana, mesita con el contrato y representante: sign, face). Piezas `email_desk`, `brand_can`, `contract_table`. En
+  `eating_contest` los pasos arrive, eat y win van en plano `two` (en `wide` quedaban diminutos). En `toon_cubicle` y `toon_office` el `crowd`
+  se sienta en mesas que quedan fuera de plano: las reacciones de «toda la oficina» se ruedan en `toon_boardroom` / `toon_ceooffice`.
 - Un paso sin `hero` deja la pose al guion. El plano de detalle mira a lo que la pieza enseña (`k.focus`) y ya no la oculta (antes las
   piezas con `focus: "piece:N"` se tapaban a sí mismas). Para que el secundario con voz (`says`) sea el mismo que juega, el papel se llama `partner`.
 - **Control** `validate._boss_rules` (bloquea desde el 22-12): rótulo `boss` sin jefe en plano (otra mascota o `stage`).

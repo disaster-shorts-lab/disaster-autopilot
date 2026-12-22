@@ -177,3 +177,4 @@ Cuando no quede ninguna tarea `[ ]` (las `[?]` no cuentan), la ejecución de esa
 - 2026-12-22 13:05 · a mano · grupos que miran a Earl y charlan entre ellos · subido a main · e10ee8d
 - 2026-12-22 10:55 · a mano · pista de pickleball reglamentaria (`pickleball_court`, `toon_pickleball` rehecho) y cola de `tip_screen` con `crowd` (Luis: «no parece una pista de pickleball», «que la gente sea como los cambios de antes») · subido a main
 - 2026-12-22 13:40 · a mano · pósteres de pared según el sitio (adiós barras que parecían gráficas) · subido a main · 66c621c
+- 2026-12-22 11:55 · a mano · repaso fotograma a fotograma de las pruebas (Luis): acciones `email`, `bank_teller`, `sponsor`; microondas con `crowd`; concurso de comer en plano `two` · subido a main
