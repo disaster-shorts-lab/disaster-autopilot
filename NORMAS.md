@@ -21,7 +21,8 @@ Registro de mejoras y su estado: documento «Registro de mejoras» del proyecto 
 - El sitio del primer plano es el de la historia (una fiesta en casa empieza en el salón con la fiesta, no en un sitio genérico).
 
 ## 3. Planos
-- Plano normal: personaje algo más de 1/3 del alto (norma del 20-12). La pantalla nunca quieta, pero la cámara no se mueve en todos los beats.
+- Plano normal: personaje ≈ 0,40 del alto (Luis, 22-12-2026 19:35, con antes y después; antes ≈ 1/3): zoom ×1,2 sobre los pies
+  (`Framing.ts`, `BIG`), los pies siguen sobre los subtítulos y sobra menos suelo. La pantalla nunca quieta, pero la cámara no se mueve en todos los beats.
 - **Variedad** (22-12-2026): primer plano de la reacción en el remate (`cam: face`, 1–3 por vídeo, nunca dos seguidos; ya vale en
   YouTube) y plano del objeto (`insert`) cuando la frase va de un objeto. No todo el vídeo en el mismo plano medio de frente.
 - Escenarios completos (4 paredes, techo, exteriores en todas direcciones), detallados, nunca vacíos por los lados.
@@ -31,6 +32,9 @@ Registro de mejoras y su estado: documento «Registro de mejoras» del proyecto 
 - De noche las caras se tienen que leer: el motor pone una luz de cara (`Atmos.buildNightKey`, 22-12-2026). Si en la hoja de planos una
   cara queda en silueta, se arregla antes de lanzar.
 - El titular no pisa letreros del sitio; nadie cortado por el borde del plano; nada flota ni atraviesa.
+- **Los detalles se arreglan en el motor, no se dejan pasar** (Luis, 22-12-2026: «esos son los tipos de detalles que hay que solucionar»):
+  nadie sentado en el aire (silla también para el segundo personaje), y con `take: eyes_pop` la cara no lleva otro par de ojos debajo.
+  Si en la hoja de planos ves algo así (algo flota, se duplica, se corta o atraviesa), se corrige el motor antes de lanzar y se apunta.
 
 ## 5. Gente
 - La gente de alrededor se ve con detalle (personajes distintos, no monigotes) y se comporta con normalidad según el sitio: cada uno

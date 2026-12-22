@@ -22,7 +22,7 @@ import { roomKey, lightGrid, panelCeiling } from "./ClayInterior";
 import { setStudio, studioShader, studioUniforms } from "./ClayDepth";
 import { coverage } from "./RayCoverage";
 import { sweep, SWEEP } from "./CutMotion";
-import { frameCast } from "./Framing";
+import { frameCast, BIG } from "./Framing";
 import { buildJets, flyLift, flyTilt } from "./Flight";
 import { hatPass, SMASH_AT, buildBirds, buildStepDust, buildClones, buildCostumes, BOOM_AT, buildBoom, buildShock, buildSoul, buildStream, buildStink, buildSweat, buildThink, buildZap, STREAMS, sweatOn, buildCrack, buildDizzy, buildEmanata, buildFireworks, buildMotes, buildPoof, buildRide, buildSmash, buildSpeed, cartoonPass, crackAt, dizzyOn, headWorld, popScale, takePass, throwArc, THROW_AT } from "./Cartoon";
 import { has, cutFix } from "./upgrades";
@@ -4722,8 +4722,9 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
   // obstáculos en planta para los recorridos (lo colgado y lo enorme no cuenta)
   const obst = useMemo(() => solids.filter((q) => q.min.y < 1.0 && q.max.x - q.min.x < 14 && q.max.z - q.min.z < 14).map((q) => ({ x0: q.min.x, x1: q.max.x, z0: q.min.z, z1: q.max.z })), [solids]);
   const seat = useMemo(() => buildSeat(T), [b]);
+  const seat2 = useMemo(() => buildSeat(T), [b]);   // silla del segundo personaje (22-12-2026)
   const doorObj = useMemo(() => (door === "slide" || door === "swing" ? buildDoor(T, door as DoorKind, INDOOR.has(toonBase(b.name))) : null), [b, door]);
-  useLayoutEffect(() => { b.s.add(seat); if (doorObj) b.s.add(doorObj.g); return () => { seat.removeFromParent(); doorObj?.g.removeFromParent(); }; }, [b, seat, doorObj]);
+  useLayoutEffect(() => { b.s.add(seat); b.s.add(seat2); if (doorObj) b.s.add(doorObj.g); return () => { seat.removeFromParent(); seat2.removeFromParent(); doorObj?.g.removeFromParent(); }; }, [b, seat, seat2, doorObj]);
   useLayoutEffect(() => () => { rRef.current?.dispose(); rRef.current = null; }, []);
   useLayoutEffect(() => {
     if (!ref.current) return;
@@ -4830,6 +4831,10 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
     const sitting = !!hero && (hero.pose === "sit" || hero.pose === "stand_up") && !insert;
     seat.visible = sitting && !!w1;
     if (sitting && w1) { seat.position.set(w1.X, 0, w1.Z - 0.1); seat.rotation.y = hero?.turn ?? 0; }
+    // …y debajo del segundo personaje (Luis, 22-12-2026: «sale el hermano sentado sobre el aire»): la silla solo se ponía al protagonista
+    const sitting2 = !!mate && (mate.pose === "sit" || mate.pose === "stand_up") && !insert;
+    seat2.visible = sitting2 && !!w2;
+    if (sitting2 && w2) { seat2.position.set(w2.X, 0, w2.Z - 0.1); seat2.rotation.y = mate?.turn ?? 0; }
     if (stS && hero && w1) {   // el protagonista hace lo que pide el paso (pose, cara y objeto) y mira a su pareja
       const sh = stS.step.hero ?? {}; const ps = stSlots?.partner;
       hero = { ...hero, pose: sh.pose ?? hero.pose, mood: sh.mood ?? hero.mood, prop: sh.prop ?? hero.prop, bt: stS.sbt, turn: ps ? faceTurn(ps.X - w1.X, ps.Z - w1.Z) : hero.turn };
@@ -5106,7 +5111,7 @@ export function checkAllSets(only?: string[]): { name: string; error: string }[]
         applyMove(PCAM, motion, t, 2, pivot, look, false, ROOMS[toonBase(name)]);
         frameCast(PCAM, [w], PERSON_M);
         const feet = toScreen(new THREE.Vector3(w.X, 0, w.Z)), head = toScreen(new THREE.Vector3(w.X, PERSON_M, w.Z));
-        if (feet.y - head.y > H / 3 + 0.01 || Math.abs(head.x - W / 2) > 0.266 * W)
+        if (feet.y - head.y > H / 3 * (has("tight_frame") ? BIG : 1) + 0.5 || Math.abs(head.x - W / 2) > 0.266 * W)   // plano lleno (22-12-2026): ≈ 0,40 del alto
           throw new Error(`${name}: ${motion} recorta o agranda al personaje (plano ${shot})`);
       }
       // pareja (cast: secondary): Earl a la izquierda y el secundario a la derecha, separados, los dos enteros en pantalla y fuera de la calzada

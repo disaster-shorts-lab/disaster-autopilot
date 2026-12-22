@@ -16,6 +16,8 @@ página con las normas fijas de los dos canales. Manda sobre el texto de cualqui
 - **Primer plano en YouTube**: `cam: face` ya vale fuera de las pruebas (1–3 por vídeo, nunca dos seguidos, sin `insert`): la reacción
   del remate. `validate.advice` avisa si un vídeo no tiene ni un primer plano ni un `insert`.
 - **Luz de cara de noche** (`Atmos.buildNightKey`): con `time_of_day: night` un foco suave desde la cámara ilumina a los protagonistas.
+- **Plano lleno** (aprobado por Luis el 22-12 a las 19:35): `Framing.frameCast` hace un zoom ×1,2 (`BIG`) sobre los pies; el personaje queda en ≈ 0,40 del alto. Sustituye al «≈ 1/3» de las secciones antiguas. No se cambia `size` ni `fitPerson`: es óptico.
+- **Detalles** (Luis, 22-12 19:35): silla también bajo el segundo personaje que se sienta (`seat2`); con `take: eyes_pop` la textura de la cara pinta cuencas vacías (`ClayEyes.drawEyes`).
 - Pendiente (no hecho): letrero del sitio asomando bajo el titular en los interiores con `sign`; figurantes cortados por el borde.
 
 ## ⭐⭐⭐ TODO LO QUE SE NARRA SE VE, Y SIN DATOS REALES (Luis, 21-12-2026 19:03; norma fija en los DOS canales)
