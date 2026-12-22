@@ -29,6 +29,25 @@ completo los datos reales; cortan el rollo de humor y no hacen nada; no usarlos 
   retiradas del banco y `validate._no_facts` (desde el 22-12) rechaza `exp.fact` ≠ none, `claims` y «real fact/fun fact…» en la voz.
   Las menciones a «dato real» de secciones antiguas de este archivo ya no valen.
 
+## ⭐⭐⭐ CADA GUION, SUS ESCENARIOS Y SUS ACCIONES A MEDIDA (Luis, 22-12-2026 09:35; norma fija en los DOS canales, también en las pruebas)
+Luis: «para todos los guiones hay que crear sus escenarios personalizados si no están creados y sus acciones personalizadas… todo al
+detalle. Si hay un juego de pickleball, la pista y las acciones de jugar entre él y su abuela; si hay un concurso de perritos hay que
+montar todo eso; si hay batalla de la propina hay que crearlo… escenas que pones que está batallando contra un jefe y no sale ningún jefe».
+- Al escribir un guion (YouTube o prueba): por cada cosa que se narra, si el motor no tiene el sitio, el objeto o la ACCIÓN exactos, **se
+  construyen antes de mandar el guion** (ya no vale «las pruebas usan solo lo que existe»): sitio en `kit_places.json`, pieza en `KitSets.ts`
+  (`PROPS`), acción en `stages.json` (piezas + papeles con su ropa y objeto + pasos con su plano) y, si hace falta, ropa/objeto/gesto en
+  `Stage3D.ts` u objeto de mano en `Toon3D.tsx` (`commonProps`). Luego hoja de planos y fotogramas sueltos (`node tools/stills.mjs <props> <dir> <n,n>`).
+- Hechas el 22-12: `stage: pickleball` (red, pelota que va y viene, palas; pasos serve, rally, smash, lose; la pareja juega con
+  `prop: "paddle"`, que vale para Earl, Rocco, Gary y la familia), `tip_screen` (mostrador con la tableta «ADD A TIP? 25% 30% 50%», quien cobra
+  y la cola: flip, choose —la pantalla de cerca—, watch, zero, judged, hero), `doorbell` (puerta con timbre-cámara que parpadea, felpudo y
+  paquete: sneak, caught —el timbre de cerca—, frozen, dance, wave), `microwave` (microondas con el pescado dando vueltas: heat, spin, stink)
+  y `eating_contest` ampliado (pirámides de perritos, marcador, campeón; pasos nuevos arrive y stare). Piezas: `pb_ball`, `tip_tablet`,
+  `doorbell_door`, `parcel`, `microwave_cart`, `hotdog_tower`, `score_sign`; ropa `granny`, `champ`, `barista`; gestos `swing`, `stare`.
+- Un paso sin `hero` deja la pose al guion. El plano de detalle mira a lo que la pieza enseña (`k.focus`) y ya no la oculta (antes las
+  piezas con `focus: "piece:N"` se tapaban a sí mismas). Para que el secundario con voz (`says`) sea el mismo que juega, el papel se llama `partner`.
+- **Control** `validate._boss_rules` (bloquea desde el 22-12): rótulo `boss` sin jefe en plano (otra mascota o `stage`).
+- En ORYNAX lo nuevo no existe hasta que corre `motor-sync.yml`: lanzarla (y esperar con `send_later`) antes de meter en su cola un guion que lo use.
+
 ## ⭐⭐⭐ LOS GUIONES LOS ESCRIBE CLAUDE (Luis, 21-12-2026; norma fija en los DOS canales, manda sobre cualquier encargo anterior)
 Luis: «quiero que a partir de ahora seas tú quien genera los guiones, las IAs gratis no están generando buenos guiones. Todos: los de
 YouTube y los de prueba de TikTok e Instagram».

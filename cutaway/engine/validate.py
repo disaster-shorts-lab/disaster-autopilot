@@ -1285,6 +1285,27 @@ def _stage_rules(ep: dict, errs: list[str]) -> None:
                 errs.append(f"{where}: stage_partner «{sp}» tiene que ser una pieza del kit (p. ej. nacho_cop, beer_soldier) y la acción tener pareja")
 
 
+BOSS_FROM = "2026-12-22"
+
+
+def _boss_rules(ep: dict, errs: list[str]) -> None:
+    """Luis, 22-12-2026: «hay escenas que de repente pones que está batallando contra un jefe y no sale ningún jefe». El rótulo
+    `boss` (cartel FINAL BOSS con barra de vida) solo vale si el jefe SE VE en ese beat: otro personaje en plano (mascota con otro
+    `who`) o una acción montada (`stage`) con su gente. El cartel solo, con el protagonista solo, se rechaza."""
+    if ep.get("format") != "humor" or str(ep.get("episode_id", ""))[:10] < BOSS_FROM or ep.get("seen_legacy"):
+        return
+    for s in ep.get("scenes") or []:
+        for b in ((s.get("visual") or {}).get("beats") or []):
+            g = b.get("graphic")
+            gl = [x for x in (g if isinstance(g, list) else [g]) if isinstance(x, dict)]
+            if not any(x.get("type") == "boss" for x in gl):
+                continue
+            who = [x.get("who") for x in gl if x.get("type") == "mascot"]
+            if len(who) < 2 and not b.get("stage") and not b.get("stage_partner"):
+                errs.append(f"escena {s.get('id')}: el rótulo «boss» sale sin jefe: pon al jefe en ese beat (otra mascota: who boss, cop, "
+                            f"cashier, cat…) o monta la acción con \"stage\" (boss_fight, eating_contest:stare…); el cartel solo no vale")
+
+
 def _already_out(eid: str) -> bool:
     """Los vídeos ya programados o publicados no se tocan (la norma vale para los que se hagan a partir de ahora)."""
     try:
@@ -1647,6 +1668,7 @@ def validate(ep: dict) -> list[str]:
     _lights_rules(ep, errs)
     _door_rules(ep, errs)
     _stage_rules(ep, errs)
+    _boss_rules(ep, errs)
     _look_rules(ep, errs)
     errs.extend(narrated_actions(ep))
     _path_rules(ep, errs)

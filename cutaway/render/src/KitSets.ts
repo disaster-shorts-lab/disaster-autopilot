@@ -1064,6 +1064,41 @@ export const PROPS: Record<string, PropFn> = {
     const r = new A.THREE.Mesh(new A.THREE.DodecahedronGeometry(0.5, 0), A.T(0x8a8278)); r.position.set(0.12, 0.98, 0.08); r.scale.set(1.1, 0.95, 0.8); r.castShadow = true; g.add(r);
     [[-0.75, 1.3, 0.3], [-0.5, 0.75, -0.6], [0.68, 1.35, -0.9], [0.8, 0.8, 0.7], [-0.62, 1.05, 1.2]].forEach(([a, b, c]) => { k.box(0.34, 0.035, 0.03, 0xdff4ff, a, b, -0.04, 0.004, g).rotation.z = c; });
     k.focus = k.group(0, 0.95, 0.2, g); k.focus.userData.dist = 3.0; },
+  // ---- 22-12-2026 (Luis: «para cada guion hay que crear sus escenarios y sus acciones al detalle»): piezas de las acciones nuevas
+  pb_ball(A, k, x, z, ry, o) { const g = k.group(x, 0, z); g.rotation.y = ry; g.userData.air = true; const half = (o.span ?? 2.0) / 2;   // pelota de pickleball que va y viene por encima de la red
+    const b = k.mesh(new A.THREE.SphereGeometry(0.075, 16, 12), 0xf2f03a, 0, 1.3, 0, 0.02, g, 0.25); [[0.03, 0.05, 0.06], [-0.04, 0.02, 0.06], [0.0, -0.045, 0.062]].forEach(([hx, hy, hz]) => k.ball(0.014, 0x8a8a1a, hx, hy, hz, b));
+    const up = (t: number) => { const u = (t * 0.95) % 2, v = u < 1 ? u : 2 - u; b.position.set(-half + 2 * half * v, 1.15 + 1.0 * Math.sin(Math.PI * v), 0); b.rotation.z = -t * 9; }; up(0); k.ups.push(up); },
+  tip_tablet(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "counter");   // mostrador pequeño con la tableta de cobro girada hacia el cliente
+    k.box(1.1, 1.0, 0.6, C(o, "c", 0x8a5a34), 0, 0.5, 0, 0.04, g); k.box(1.2, 0.06, 0.7, 0xe8e2d6, 0, 1.03, 0, 0.02, g);
+    k.cyl(0.11, 0.14, 0.05, 0x2a2a30, 0, 1.085, 0.05, g, 16); k.box(0.07, 0.3, 0.07, 0x2a2a30, 0, 1.24, 0.05, 0.02, g);
+    const scr = k.group(0, 1.52, 0.1, g); scr.rotation.x = -0.18; scr.scale.setScalar(0.74); k.box(1.0, 0.72, 0.06, 0x1d1d22, 0, 0, 0, 0.04, scr);
+    const l = A.label(k, Array.isArray(o.text) ? o.text : ["ADD A TIP?", "25%  30%  50%"], 0.9, 0.62, "#f4f6fa", "#1d3a8a", 0, 0, 0, 0, true); l.removeFromParent(); l.position.set(0, 0, 0.036); scr.add(l);
+    const nt = A.label(k, [o.no ?? "no tip"], 0.3, 0.07, "#d8dce4", "#6a6e78", 0, 0, 0); nt.removeFromParent(); nt.position.set(0.26, -0.27, 0.04); scr.add(nt); k.focus = l; },
+  doorbell_door(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "door");   // trozo de fachada con la puerta de casa, felpudo, farol y el timbre con cámara
+    k.box(2.6, 2.7, 0.16, C(o, "wall", 0xe8dcc0), 0, 1.35, 0, 0.03, g); k.box(1.16, 2.24, 0.08, 0xf4f2ec, -0.25, 1.12, 0.07, 0.02, g); k.box(1.0, 2.1, 0.07, C(o, "c", 0xb03a2e), -0.25, 1.05, 0.11, 0.03, g);
+    [[1.55, 0.5], [0.62, 0.62]].forEach(([y, h]) => k.box(0.7, h, 0.02, 0x8a2a22, -0.25, y, 0.15, 0.03, g)); k.ball(0.05, 0xf2c84a, 0.12, 1.02, 0.17, g);
+    k.box(1.3, 0.03, 0.7, 0x6a4a2a, -0.25, 0.015, 0.5, 0.01, g); const mat = A.label(k, ["WELCOME"], 1.0, 0.3, "#6a4a2a", "#f2e8c8", 0, 0, 0); mat.removeFromParent(); mat.rotation.x = -Math.PI / 2; mat.position.set(-0.25, 0.035, 0.5); g.add(mat);
+    k.box(0.16, 0.3, 0.14, 0x1d1d22, 0.98, 2.2, 0.14, 0.03, g); k.mesh(new A.THREE.SphereGeometry(0.09, 14, 10), 0xffe8a8, 0.98, 2.02, 0.14, 0.02, g, 0.9);
+    const cam = k.group(-1.02, 1.32, 0.1, g); k.box(0.26, 0.48, 0.08, 0x1d1d22, 0, 0, 0, 0.05, cam); k.cyl(0.085, 0.085, 0.04, 0x2a3a5a, 0, 0.1, 0.05, cam, 20).rotation.x = Math.PI / 2;
+    k.mesh(new A.THREE.SphereGeometry(0.045, 14, 10), 0x0a0a10, 0, 0.1, 0.07, 0.01, cam, 0); const ring = k.mesh(new A.THREE.TorusGeometry(0.075, 0.016, 8, 24), 0x3ad0ff, 0, -0.12, 0.05, 0.01, cam, 0.9); void ring;
+    const led = k.mesh(new A.THREE.SphereGeometry(0.03, 10, 8), 0xff2a2a, 0.08, 0.2, 0.05, 0.01, cam, 1); k.ups.push((t: number) => { led.visible = Math.sin(t * 7) > -0.2; });
+    const rec = A.label(k, ["● REC"], 0.5, 0.17, "#1d1d22", "#ff3a3a", 0, 0, 0, 0, true); rec.removeFromParent(); rec.position.set(-1.02, 1.72, 0.1); g.add(rec); k.focus = cam; },
+  parcel(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "prop"); const s = o.s ?? 1;   // paquete de cartón con cinta y etiqueta
+    k.box(0.62 * s, 0.46 * s, 0.5 * s, 0xc89a5a, 0, 0.23 * s, 0, 0.03, g); k.box(0.64 * s, 0.47 * s, 0.1 * s, 0xe8d8a8, 0, 0.23 * s, 0, 0.01, g); k.box(0.1 * s, 0.47 * s, 0.52 * s, 0xe8d8a8, 0, 0.23 * s, 0, 0.01, g);
+    const l = A.label(k, [o.text ?? "FRAGILE"], 0.34 * s, 0.14 * s, "#ffffff", "#d6262e", 0, 0, 0); l.removeFromParent(); l.position.set(0.12 * s, 0.3 * s, 0.256 * s); g.add(l); },
+  microwave_cart(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "counter");   // mueble de la cocina de la oficina con el microondas encendido y el plato dando vueltas
+    k.box(1.3, 0.95, 0.6, C(o, "c", 0xdcd8d0), 0, 0.475, 0, 0.04, g); k.box(1.4, 0.06, 0.7, 0x5a5e6a, 0, 0.98, 0, 0.02, g); [-0.32, 0.32].forEach((dx) => k.box(0.03, 0.3, 0.03, 0x8a8e96, dx, 0.55, 0.31, 0.01, g));
+    k.box(1.0, 0.58, 0.5, 0xeef0f2, 0, 1.3, 0, 0.05, g); k.box(0.64, 0.42, 0.02, 0x1d1d22, -0.13, 1.3, 0.255, 0.03, g); k.mesh(new A.THREE.BoxGeometry(0.56, 0.34, 0.02), 0xffb03a, -0.13, 1.3, 0.262, 0.01, g, 0.85);
+    const plate = k.group(-0.13, 1.19, 0.28, g); k.cyl(0.17, 0.17, 0.015, 0xf4f4f2, 0, 0, 0, plate, 18); const fish = k.ball(0.1, 0xf28a6a, 0, 0.05, 0, plate); fish.scale.set(1.5, 0.45, 0.7); k.box(0.02, 0.1, 0.12, 0xf28a6a, -0.17, 0.05, 0, 0.01, plate); k.ball(0.015, 0x1d1d22, 0.1, 0.07, 0.04, plate);
+    k.ups.push((t: number) => { plate.rotation.y = t * 1.6; }); k.box(0.2, 0.42, 0.02, 0x3a3e46, 0.37, 1.3, 0.255, 0.02, g);
+    const l = A.label(k, [o.text ?? "0:30"], 0.17, 0.09, "#0a1a10", "#4af28a", 0, 0, 0, 0, true); l.removeFromParent(); l.position.set(0.37, 1.44, 0.268); g.add(l);
+    for (let i = 0; i < 6; i++) k.box(0.04, 0.04, 0.01, 0x8a8e96, 0.32 + (i % 2) * 0.1, 1.32 - Math.floor(i / 2) * 0.07, 0.268, 0.008, g); k.focus = plate; },
+  hotdog_tower(A, k, x, z, ry, o) { const g = k.group(x, o.y ?? 1.03, z); g.rotation.y = ry; g.userData.air = true; const n = o.n ?? 4;   // bandeja con la pirámide de perritos (va encima de la mesa del concurso)
+    k.cyl(0.36, 0.36, 0.03, 0xf4f4f2, 0, 0.015, 0, g, 20);
+    for (let lv = 0; lv < n; lv++) for (let i = 0; i < n - lv; i++) { const d = k.group((i - (n - lv - 1) / 2) * 0.15, 0.07 + lv * 0.085, 0, g); d.rotation.x = Math.PI / 2;
+      const bun = k.cyl(0.045, 0.045, 0.36, 0xe0a860, 0, 0, 0, d, 10); bun.scale.set(1.2, 1, 0.8); k.cyl(0.026, 0.026, 0.4, 0xb8442a, 0, 0, -0.025, d, 8); } },
+  score_sign(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "pole"); k.box(0.08, 2.3, 0.08, 0x8a8e96, 0, 1.15, 0, 0.01, g); k.box(0.5, 0.05, 0.5, 0x8a8e96, 0, 0.025, 0, 0.01, g);   // marcador del concurso en un poste
+    k.box(1.3, 0.85, 0.08, 0x1d1d22, 0, 2.55, 0, 0.03, g); const l = A.label(k, Array.isArray(o.text) ? o.text : [o.text ?? "61"], 1.15, 0.7, "#14101c", "#ffd23a", 0, 0, 0, 0, true); l.removeFromParent(); l.position.set(0, 2.55, 0.045); g.add(l); },
   duck(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "prop"); const s = o.s ?? 1; const b = k.ball(0.26 * s, 0xffd23a, 0, 0.18 * s, 0, g); b.scale.set(1.25, 0.8, 1); k.ball(0.17 * s, 0xffd23a, 0.16 * s, 0.46 * s, 0, g); k.box(0.16 * s, 0.05 * s, 0.14 * s, 0xff7a1a, 0.34 * s, 0.43 * s, 0, 0.015, g); k.ball(0.028 * s, 0x1d1d22, 0.23 * s, 0.52 * s, 0.13 * s, g);
     k.ups.push((t: number) => { g.position.y = 0.03 * (1 + Math.sin(t * 2 + x)); }); },
   fry_coffin(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "prop"); [-0.7, 0.7].forEach((a) => k.box(0.12, 0.5, 0.6, 0x3a3a40, a, 0.25, 0, 0.02, g));
