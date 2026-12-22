@@ -2947,6 +2947,30 @@ export function settle(p: { pose: string; bt: number; fx?: number; from?: string
 /** Al andar o correr, el cuerpo se gira 3/4 hacia la cámara (como en los dibujos: se le ve la cara aunque cruce de lado). De espaldas no se toca. */
 /** Giro para mirar al otro personaje sin dar la espalda a la cámara (19-12-2026): si el otro estaba un poco más atrás o más delante,
  *  el atan2 daba hasta ±1,5 rad y el acompañante (Gary, la familia, el reparto) salía de espaldas. Como mucho 3/4 (±0,65 rad). */
+/** LA CARA, HACIA EL PÚBLICO (Luis, 23-12-2026 00:31: «se le ve como una doble cara… pasa en vídeos y en más personajes»). La cara es
+ *  una calcomanía plana sobre la cabeza: con la cabeza muy girada (cuerpo 3/4 hacia el otro + gesto + estar a un lado del plano, ~55°
+ *  de la cámara) el ojo y la boca del lado lejano llegan al borde y sus trazos negros corren pegados al contorno: se lee una segunda
+ *  cara dentro de la primera. Como en los dibujos animados, el cuerpo se gira y la cabeza «hace trampa» hacia la cámara: la cara nunca
+ *  queda a más de FACE_CAM.max rad de la cámara (el cuello corrige como mucho FACE_CAM.neck). De espaldas a propósito no se toca.
+ *  Es idempotente: fija el giro de la cabeza, no lo acumula. */
+export const FACE_CAM = { max: 0.42, neck: 0.75, away: 1.7 };
+export function cheatToCamera(root: THREE.Object3D, cam: THREE.Camera) {
+  let head: THREE.Object3D | null = null;
+  root.traverse((o) => { if (!head && o.userData.head) head = o; });
+  const h = head as THREE.Object3D | null;
+  if (!h || !h.parent || !root.visible) return;
+  root.updateWorldMatrix(true, true);
+  const hp = h.getWorldPosition(new THREE.Vector3());
+  const yawOf = (v: THREE.Vector3) => Math.atan2(v.x, v.z);
+  const toCam = yawOf(new THREE.Vector3(cam.position.x - hp.x, 0, cam.position.z - hp.z));
+  const par = yawOf(new THREE.Vector3(0, 0, 1).transformDirection(h.parent.matrixWorld));
+  let rel = par - toCam; rel = Math.atan2(Math.sin(rel), Math.cos(rel));   // giro del cuerpo respecto a la cámara
+  if (Math.abs(rel) > FACE_CAM.away) return;
+  const face = rel + h.rotation.y;
+  if (Math.abs(face) <= FACE_CAM.max) return;
+  const want = Math.sign(face) * FACE_CAM.max - rel;
+  h.rotation.y = Math.max(-FACE_CAM.neck, Math.min(FACE_CAM.neck, want));
+}
 export function faceTurn(dx: number, dz: number) { const a = Math.atan2(dx, Math.max(0.6, Math.abs(dz))); return Math.max(-0.65, Math.min(0.65, 0.75 * a)); }
 /** Brazos relajados (21-12-2026, Luis: «mejorar la forma de los movimientos y cómo se ven los personajes»): el rig es de plano frontal y,
  *  con el brazo abajo, colgaba recto como un palo. Un brazo de verdad en reposo dobla el codo hacia delante (~17°) y adelanta un poco la
@@ -4487,6 +4511,14 @@ const LOOK_GLSL_DEPTH = `float dist3(vec2 uv){ float d = texture2D(depthMap, uv)
     float shaft = max(0., acc / 6.5 - 0.35);   // solo donde algo tapa parte del cielo (entre árboles): rayos, no velo
     return flareLight() + vec3(1.0, 0.86, 0.6) * shaft * 0.45 * rays * smoothstep(1.1, 0.15, length((vUv - sunUv) * vec2(1., 1.78)));
   }`;
+/** La cara es una calcomanía (un casquete con la textura de ojos y boca, casi pegado a la cabeza). En el pase de normales su BORDE
+ *  contaba como una arista y el contorno de tinta lo repasaba: con la cabeza girada 3/4 se veía una segunda línea de la sien a la
+ *  barbilla, «como una doble cara» (Luis, 23-12-2026 00:31, en el hermano y en más personajes). La calcomanía no entra en ese pase: el
+ *  contorno sale solo de la cabeza. Se reconoce por su material: básico, transparente y con la textura de la cara (`faceTex`). */
+function isFaceDecal(o: THREE.Object3D): boolean {
+  const m = (o as THREE.Mesh).material as (THREE.MeshBasicMaterial & { isMeshBasicMaterial?: boolean }) | undefined;
+  return !!m && !!m.isMeshBasicMaterial && m.transparent && !!m.map && !!(m.map as THREE.Texture & { isCanvasTexture?: boolean }).isCanvasTexture && (o as THREE.Mesh).geometry?.type === "SphereGeometry";
+}
 function renderCavity(r: THREE.WebGLRenderer, p: Post, s: THREE.Scene, c: THREE.Camera) {
   r.setClearColor(0x000000, 0);
   // El color ya calcula las sombras. Repetir el mapa 2048² para las normales
@@ -4494,7 +4526,7 @@ function renderCavity(r: THREE.WebGLRenderer, p: Post, s: THREE.Scene, c: THREE.
   r.setRenderTarget(p.rtC); r.render(s, c);
   p.quad.material = p.gmat; r.setRenderTarget(p.rtG); r.render(p.scene, p.cam); p.quad.material = p.mat;
   // normales sin contornos, sin niebla y sin textos planos
-  const hidden: THREE.Object3D[] = []; s.traverse((o) => { const m = (o as THREE.Mesh).material as THREE.Material | undefined; if (o.visible && m && (OUTSET.has(m) || (m.transparent && m.opacity < 0.9))) { o.visible = false; hidden.push(o); } });   // 21-12-2026: humo, vapor y cristales sin contorno de tinta (el humo de la parrilla salía como globos con borde)
+  const hidden: THREE.Object3D[] = []; s.traverse((o) => { const m = (o as THREE.Mesh).material as THREE.Material | undefined; if (o.visible && m && (OUTSET.has(m) || (m.transparent && m.opacity < 0.9) || isFaceDecal(o))) { o.visible = false; hidden.push(o); } });   // 21-12-2026: humo, vapor y cristales sin contorno de tinta (el humo de la parrilla salía como globos con borde)
   const fog = s.fog; s.fog = null; s.overrideMaterial = p.nmat;
   const shadows = r.shadowMap.enabled;
   try {
@@ -5024,6 +5056,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
       cast.push({X: x, Z: z});
     }
     if (!insert && !stF && !talkFocus && move !== "face" && (cutFix() || move !== "whip" || btq >= 0.25)) frameCast(c, cast, PERSON_M);   // en el plano del que habla no se abre para meter a los dos
+    if (!insert) { cheatToCamera(e3.root, c); if (e2) cheatToCamera(e2.root, c); }   // la cara, hacia el público (23-12-2026)
     // cámara en mano: tiembla un poco con el pánico, al huir y con los sustos (19-12-2026)
     const boomShake = fxKind === "boom" && bt > BOOM_AT && bt < BOOM_AT + 0.6 ? 0.08 * (1 - (bt - BOOM_AT) / 0.6) : 0;
     if (hero && !insert && !stF && (boomShake > 0 || fxKind === "zap" || ["panic", "run", "scream", "shiver"].includes(String(hero.pose)) || ["scared", "shock"].includes(String(hero.mood)))) {
