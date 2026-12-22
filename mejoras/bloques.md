@@ -172,3 +172,4 @@ Cuando no quede ninguna tarea `[ ]` (las `[?]` no cuentan), la ejecución de esa
 - 2026-12-22 10:40 · a mano · grupos de hasta 24 (`crowd`) con personajes del reparto con detalle, pose y cara por acto (Luis: «no monigotes iguales») · subido a main · 5b478fd
 - 2026-12-22 10:12 · a mano · acciones a medida para los guiones de prueba (Luis: «hay que crearlo todo para cada guion»): stages pickleball, tip_screen, doorbell, microwave y eating_contest ampliado; pala en la mano; control `_boss_rules`; el plano de detalle ya no oculta su pieza · subido a main
 - 2026-12-22 11:20 · a mano · grupos con papeles por sitio, ritmo propio y sentados mirando a la mesa (Luis 09:45/09:55) · subido a main · 9f2a827
+- 2026-12-22 11:55 · a mano · grupos en clase/boda/restaurante/gimnasio, sin espaldas a cámara, rueda solo en toon_lineup · subido a main · a0f0df7
