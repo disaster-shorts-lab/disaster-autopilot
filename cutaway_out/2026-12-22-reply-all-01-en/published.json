@@ -1,0 +1,20 @@
+{
+  "episode_id": "2026-12-22-reply-all-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2a758a8c14d634a8683494",
+      "cover_s": 4.7
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2a7591f8057d7efad2d67e",
+      "cover_s": 4.7
+    }
+  },
+  "due_at": "2026-12-22T16:58:11.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1797944711/mayday/episodes/2026-12-22-reply-all-01-en/298f276023646297e794.mp4"
+}
