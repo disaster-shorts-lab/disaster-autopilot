@@ -1,0 +1,20 @@
+{
+  "episode_id": "2026-12-22-mattress-nap-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2a3be82d3c6270e2bbb19e",
+      "cover_s": 9.47
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2a3be9ab866dbb53ec12c8",
+      "cover_s": 9.47
+    }
+  },
+  "due_at": "2026-12-22T12:58:17.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1797929958/mayday/episodes/2026-12-22-mattress-nap-01-en/f1b992a7c3b33e828f98.mp4"
+}
