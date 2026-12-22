@@ -147,7 +147,7 @@ def youtube_slot(yt_channel, key, due_at, has_api, posts=None):
         return "buffer", due_at
     win = buffer_youtube_window(yt_channel, key, due_at, posts)
     if win is None:
-        return ("direct" if has_api else "buffer"), due_at
+        return "buffer", due_at   # sin lectura: Buffer y, si rebota, la API (fallback de publish_one)
     if has_api and len(win) >= BUFFER_YT_PER_DAY:
         return "direct", due_at
     if len(win) >= BUFFER_YT_LIMIT:
