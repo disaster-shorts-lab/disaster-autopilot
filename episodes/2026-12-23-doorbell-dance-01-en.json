@@ -1,0 +1,406 @@
+{
+ "episode_id": "2026-12-23-doorbell-dance-01-en",
+ "title": "POV: Earl Just Wanted His Package Back",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "stadium",
+ "format": "humor",
+ "captions_style": "none",
+ "loop": true,
+ "experiment": "Cambio: narración en tercera persona; guerra del paquete y timbre con cámara",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "loop",
+  "fact": "none",
+  "length": "free",
+  "pov": "third",
+  "joke": "petty_war",
+  "pace": "fast",
+  "music": "stadium",
+  "topic": "us_satire",
+  "title": "pov",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "none",
+  "mix": "quiet",
+  "places": "many"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "set_reuse": {},
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor en 3D hasta nuevo aviso (norma fija), todos infographic/comedy",
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "Earl tiptoes onto a porch to take back his own package.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_darkporch",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "EARL TIPTOES",
+      "hi": "ONTO A PORCH",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "point",
+        "mood": "evil"
+       }
+      ],
+      "on": "Earl",
+      "bg": "toon_darkporch",
+      "stage": "doorbell:sneak"
+     },
+     {
+      "head": "TAKING BACK",
+      "hi": "HIS PACKAGE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "sneak",
+        "mood": "smug"
+       }
+      ],
+      "on": "take",
+      "bg": "toon_darkporch",
+      "stage": "doorbell:sneak"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "The doorbell camera lights up red. Recording.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_darkporch",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "DOORBELL CAM",
+      "hi": "LIGHTS UP",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ],
+      "on": "The",
+      "bg": "toon_darkporch",
+      "stage": "doorbell:caught"
+     },
+     {
+      "head": "RED LIGHT",
+      "hi": "RECORDING",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "scared"
+       }
+      ],
+      "on": "Recording.",
+      "bg": "toon_darkporch",
+      "stage": "doorbell:frozen"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "Earl freezes. Then he dances, so it looks natural.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_darkporch",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "EARL",
+      "hi": "FREEZES",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "scared"
+       }
+      ],
+      "on": "Earl",
+      "bg": "toon_darkporch",
+      "stage": "doorbell:frozen"
+     },
+     {
+      "head": "THEN HE",
+      "hi": "DANCES",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "dance",
+        "mood": "confused"
+       }
+      ],
+      "on": "dances,",
+      "bg": "toon_darkporch",
+      "stage": "doorbell:dance"
+     },
+     {
+      "head": "SO IT LOOKS",
+      "hi": "NATURAL",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "dance",
+        "mood": "smug"
+       }
+      ],
+      "on": "natural.",
+      "bg": "toon_darkporch",
+      "stage": "doorbell:dance"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "The doorbell app texts the owner: One idiot on your porch.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_darkporch",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE APP TEXTS",
+      "hi": "THE OWNER",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "dance",
+        "mood": "confused"
+       }
+      ],
+      "on": "The",
+      "bg": "toon_darkporch",
+      "texts": [
+       {
+        "from": "DOORBELL",
+        "msg": "ONE IDIOT ON YOUR PORCH"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "The owner posts the clip. Four million views before sunrise.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_darkporch",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE OWNER",
+      "hi": "POSTS THE CLIP",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "dance",
+        "mood": "smug"
+       }
+      ],
+      "on": "The",
+      "bg": "toon_darkporch",
+      "tv": "EARL DANCES ON PORCH"
+     },
+     {
+      "head": "FOUR MILLION",
+      "hi": "VIEWS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "dance",
+        "mood": "happy"
+       }
+      ],
+      "on": "Four",
+      "bg": "toon_darkporch",
+      "chart": "up"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "By morning, strangers crowd the lawn and dance with Earl.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_speakerlawn",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "BY MORNING",
+      "hi": "STRANGERS CROWD",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "dance",
+        "mood": "happy"
+       }
+      ],
+      "on": "By",
+      "bg": "toon_speakerlawn",
+      "crowd": "dance:14"
+     },
+     {
+      "head": "EARL",
+      "hi": "STILL DANCING",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "dance",
+        "mood": "happy"
+       }
+      ],
+      "on": "dance",
+      "bg": "toon_speakerlawn",
+      "crowd": "dance:14"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "A soda company offers Earl a contract, and he signs.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_darkporch",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "A SODA COMPANY",
+      "hi": "OFFERS A DEAL",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "happy"
+       }
+      ],
+      "on": "A",
+      "bg": "toon_darkporch",
+      "stage": "sponsor:sign"
+     },
+     {
+      "head": "EARL",
+      "hi": "SIGNS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "write",
+        "mood": "smug"
+       }
+      ],
+      "on": "signs.",
+      "bg": "toon_darkporch",
+      "stage": "sponsor:face"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "Earl made a million dollars and never got his package, and that's exactly why—",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_darkporch",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "A MILLION",
+      "hi": "DOLLARS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ],
+      "on": "Earl",
+      "bg": "toon_darkporch",
+      "drop": "money"
+     },
+     {
+      "head": "STILL NO",
+      "hi": "PACKAGE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "shrug",
+        "mood": "sad"
+       }
+      ],
+      "on": "never",
+      "bg": "toon_darkporch",
+      "stage": "doorbell:wave"
+     }
+    ]
+   }
+  }
+ ]
+}
