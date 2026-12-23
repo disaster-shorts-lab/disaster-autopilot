@@ -1,0 +1,379 @@
+{
+ "episode": {
+  "episode_id": "2026-12-23-costco-locked-01-en",
+  "title": "What If You Got Locked In The Warehouse Store?",
+  "style": "infographic",
+  "part": 1,
+  "parts": 1,
+  "pillar": "comedy",
+  "music": "pursuit",
+  "format": "humor",
+  "upgrades": [
+   "impact_particles"
+  ],
+  "captions_style": "karaoke",
+  "loop": false,
+  "experiment": "Elegida por Luis (E10). Plan de pruebas: cl\u00edmax primero + rewind, POV paranoia de noche en el almac\u00e9n, primeros planos de reacci\u00f3n",
+  "exp": {
+   "opening": "climax_first",
+   "format": "pov_paranoia",
+   "ending": "twist",
+   "fact": "none",
+   "length": "free",
+   "pov": "first",
+   "joke": "escalation",
+   "pace": "beat_pause",
+   "music": "pursuit",
+   "topic": "us_satire",
+   "title": "what_if",
+   "cast": "crowd",
+   "upgrade": "impact_particles",
+   "camera": "closeup",
+   "frame": "none",
+   "hud": "none",
+   "captions": "karaoke",
+   "mix": "quiet",
+   "places": "many"
+  },
+  "characters": [],
+  "claims": [],
+  "sources": [],
+  "written_by": "claude",
+  "scenes": [
+   {
+    "id": "s1",
+    "narration": "The sample ladies cheered for their new warehouse king: me.",
+    "framing": true,
+    "pace": "fast",
+    "visual": {
+     "kind": "info",
+     "bg": "toon_meatthrone",
+     "transition": "cut",
+     "beats": [
+      {
+       "head": "THE SAMPLE LADIES",
+       "hi": "CHEER",
+       "graphic": [
+        {
+         "type": "mascot",
+         "who": "earl",
+         "x": 0.5,
+         "pose": "cheer",
+         "mood": "smug"
+        }
+       ],
+       "on": "sample",
+       "bg": "toon_meatthrone",
+       "crowd": "cheer:8"
+      },
+      {
+       "head": "THEIR NEW KING:",
+       "hi": "ME",
+       "graphic": [
+        {
+         "type": "mascot",
+         "who": "earl",
+         "x": 0.5,
+         "pose": "flex",
+         "mood": "smug"
+        }
+       ],
+       "on": "king",
+       "bg": "toon_meatthrone",
+       "cam": "face"
+      }
+     ]
+    }
+   },
+   {
+    "id": "s2",
+    "narration": "Rewind. I only came in for the dollar fifty hot dog.",
+    "framing": true,
+    "pace": "fast",
+    "visual": {
+     "kind": "info",
+     "bg": "toon_warehouse",
+     "transition": "auto",
+     "beats": [
+      {
+       "head": "REWIND",
+       "hi": "",
+       "graphic": [
+        {
+         "type": "mascot",
+         "who": "earl",
+         "x": 0.5,
+         "pose": "point",
+         "mood": "confused"
+        }
+       ],
+       "on": "Rewind",
+       "bg": "toon_warehouse",
+       "timecard": "YESTERDAY 8:58 PM"
+      },
+      {
+       "head": "THE $1.50",
+       "hi": "HOT DOG",
+       "graphic": [
+        {
+         "type": "mascot",
+         "who": "earl",
+         "x": 0.5,
+         "pose": "give",
+         "mood": "happy",
+         "prop": "hotdog"
+        }
+       ],
+       "on": "hot",
+       "bg": "toon_warehouse"
+      }
+     ]
+    }
+   },
+   {
+    "id": "s3",
+    "narration": "I hide in the toilet paper fort to finish it in peace.",
+    "framing": true,
+    "pace": "fast",
+    "visual": {
+     "kind": "info",
+     "bg": "toon_tpfort",
+     "transition": "auto",
+     "beats": [
+      {
+       "head": "I HIDE IN THE",
+       "hi": "TOILET PAPER FORT",
+       "graphic": [
+        {
+         "type": "mascot",
+         "who": "earl",
+         "x": 0.5,
+         "pose": "hide",
+         "mood": "scared",
+         "prop": "hotdog"
+        }
+       ],
+       "on": "hide",
+       "bg": "toon_tpfort"
+      },
+      {
+       "head": "TO FINISH IT",
+       "hi": "IN PEACE",
+       "graphic": [
+        {
+         "type": "mascot",
+         "who": "earl",
+         "x": 0.5,
+         "pose": "eat",
+         "mood": "happy",
+         "prop": "hotdog"
+        }
+       ],
+       "on": "finish",
+       "bg": "toon_tpfort"
+      }
+     ]
+    }
+   },
+   {
+    "id": "s4",
+    "narration": "The lights go off. The doors lock.",
+    "framing": true,
+    "pace": "fast",
+    "visual": {
+     "kind": "info",
+     "bg": "toon_warehouse",
+     "transition": "auto",
+     "beats": [
+      {
+       "head": "THE LIGHTS",
+       "hi": "GO OFF",
+       "graphic": [
+        {
+         "type": "mascot",
+         "who": "earl",
+         "x": 0.5,
+         "pose": "recoil",
+         "mood": "shock"
+        }
+       ],
+       "on": "lights",
+       "bg": "toon_warehouse",
+       "spotlight": true
+      },
+      {
+       "head": "THE DOORS",
+       "hi": "LOCK",
+       "graphic": [
+        {
+         "type": "mascot",
+         "who": "earl",
+         "x": 0.5,
+         "pose": "panic",
+         "mood": "scared"
+        }
+       ],
+       "on": "doors",
+       "bg": "toon_warehouse",
+       "stamp": "LOCKED IN"
+      }
+     ]
+    }
+   },
+   {
+    "id": "s5",
+    "narration": "By midnight I have eaten every single free sample.",
+    "framing": true,
+    "pace": "fast",
+    "visual": {
+     "kind": "info",
+     "bg": "toon_warehouse",
+     "transition": "auto",
+     "beats": [
+      {
+       "head": "BY MIDNIGHT",
+       "hi": "EVERY FREE SAMPLE",
+       "graphic": [
+        {
+         "type": "mascot",
+         "who": "earl",
+         "x": 0.5,
+         "pose": "eat",
+         "mood": "love"
+        }
+       ],
+       "on": "midnight",
+       "bg": "toon_warehouse",
+       "timecard": "12:00 AM"
+      }
+     ]
+    }
+   },
+   {
+    "id": "s6",
+    "narration": "By three, I have a kingdom made of paper towels.",
+    "framing": true,
+    "pace": "fast",
+    "visual": {
+     "kind": "info",
+     "bg": "toon_tpfort",
+     "transition": "auto",
+     "beats": [
+      {
+       "head": "BY 3 AM",
+       "hi": "A KINGDOM",
+       "graphic": [
+        {
+         "type": "mascot",
+         "who": "earl",
+         "x": 0.5,
+         "pose": "flex",
+         "mood": "happy"
+        }
+       ],
+       "on": "three",
+       "bg": "toon_tpfort",
+       "timecard": "3:00 AM"
+      },
+      {
+       "head": "MADE OF",
+       "hi": "PAPER TOWELS",
+       "graphic": [
+        {
+         "type": "mascot",
+         "who": "earl",
+         "x": 0.5,
+         "pose": "cheer",
+         "mood": "smug"
+        }
+       ],
+       "on": "towels",
+       "bg": "toon_tpfort"
+      }
+     ]
+    }
+   },
+   {
+    "id": "s7",
+    "narration": "At opening, the manager scans my card. It expired yesterday.",
+    "framing": true,
+    "pace": "fast",
+    "visual": {
+     "kind": "info",
+     "bg": "toon_meatthrone",
+     "transition": "auto",
+     "beats": [
+      {
+       "head": "THE MANAGER",
+       "hi": "SCANS MY CARD",
+       "graphic": [
+        {
+         "type": "mascot",
+         "who": "earl",
+         "x": 0.32,
+         "pose": "give",
+         "mood": "smug"
+        },
+        {
+         "type": "mascot",
+         "who": "boss",
+         "x": 0.72,
+         "pose": "stand",
+         "mood": "angry"
+        }
+       ],
+       "on": "manager",
+       "bg": "toon_meatthrone"
+      },
+      {
+       "head": "IT EXPIRED",
+       "hi": "YESTERDAY",
+       "graphic": [
+        {
+         "type": "mascot",
+         "who": "earl",
+         "x": 0.32,
+         "pose": "recoil",
+         "mood": "shock"
+        },
+        {
+         "type": "mascot",
+         "who": "boss",
+         "x": 0.72,
+         "pose": "point",
+         "mood": "angry"
+        }
+       ],
+       "on": "expired",
+       "bg": "toon_meatthrone",
+       "stamp": "EXPIRED",
+       "cam": "face"
+      }
+     ]
+    },
+    "reveal": true
+   }
+  ],
+  "hook": {
+   "type": "ending_first"
+  },
+  "set_reuse": {
+   "meatthrone": "el trono de las se\u00f1oras de las muestras es el reino que acaba teniendo",
+   "warehouse": "el almac\u00e9n donde se queda encerrado toda la noche",
+   "tpfort": "el fuerte de papel higi\u00e9nico donde se esconde dentro del almac\u00e9n"
+  }
+ },
+ "release": {
+  "youtube": {
+   "title": "What If You Got Locked In The Warehouse Store?",
+   "category": "23",
+   "text": "Earl hides in the toilet paper fort to eat his hot dog and gets locked in the warehouse store all night. A comedy short."
+  },
+  "instagram": {
+   "text": "came in for the $1.50 hot dog. left as king \ud83d\udc51\ud83c\udf2d"
+  },
+  "tiktok": {
+   "text": "locked in the warehouse store overnight \ud83c\udf2d\ud83e\uddfb"
+  }
+ }
+}

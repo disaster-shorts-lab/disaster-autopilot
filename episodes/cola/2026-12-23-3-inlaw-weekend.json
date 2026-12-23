@@ -1,0 +1,387 @@
+{
+ "episode": {
+  "episode_id": "2026-12-23-inlaw-weekend-01-en",
+  "title": "What If Her Mom Stayed Just One Weekend?",
+  "style": "infographic",
+  "part": 1,
+  "parts": 1,
+  "pillar": "comedy",
+  "music": "pursuit",
+  "format": "humor",
+  "upgrades": [
+   "impact_particles"
+  ],
+  "captions_style": "karaoke",
+  "loop": false,
+  "experiment": "Elegida por Luis (E24). Plan de pruebas: titular en silencio, POV paranoia, espiral de tiempo de un fin de semana a seis meses",
+  "exp": {
+   "opening": "silent_title",
+   "format": "pov_paranoia",
+   "ending": "twist",
+   "fact": "none",
+   "length": "free",
+   "pov": "first",
+   "joke": "escalation",
+   "pace": "beat_pause",
+   "music": "pursuit",
+   "topic": "us_satire",
+   "title": "what_if",
+   "cast": "crowd",
+   "upgrade": "impact_particles",
+   "camera": "normal",
+   "frame": "none",
+   "hud": "none",
+   "captions": "karaoke",
+   "mix": "quiet",
+   "places": "many"
+  },
+  "characters": [],
+  "claims": [],
+  "sources": [],
+  "written_by": "claude",
+  "scenes": [
+   {
+    "id": "s1",
+    "narration": "My girlfriend's mom shows up with eleven suitcases. Just one weekend, she says.",
+    "framing": true,
+    "pace": "fast",
+    "visual": {
+     "kind": "info",
+     "bg": "toon_inlawporch",
+     "transition": "auto",
+     "beats": [
+      {
+       "head": "HER MOM",
+       "hi": "+ 11 SUITCASES",
+       "graphic": [
+        {
+         "type": "mascot",
+         "who": "earl",
+         "x": 0.32,
+         "pose": "recoil",
+         "mood": "shock"
+        },
+        {
+         "type": "mascot",
+         "who": "mom",
+         "x": 0.72,
+         "pose": "wave",
+         "mood": "happy",
+         "prop": "bag"
+        }
+       ],
+       "on": "suitcases",
+       "bg": "toon_inlawporch"
+      },
+      {
+       "head": "JUST ONE",
+       "hi": "WEEKEND",
+       "graphic": [
+        {
+         "type": "mascot",
+         "who": "earl",
+         "x": 0.32,
+         "pose": "stand",
+         "mood": "confused"
+        },
+        {
+         "type": "mascot",
+         "who": "mom",
+         "x": 0.72,
+         "pose": "talk",
+         "mood": "smug",
+         "prop": "bag"
+        }
+       ],
+       "on": "weekend",
+       "bg": "toon_inlawporch"
+      }
+     ]
+    },
+    "says": [
+     {
+      "who": "mom",
+      "text": "Just one weekend, she says."
+     }
+    ],
+    "pause_before": 0.6
+   },
+   {
+    "id": "s2",
+    "narration": "Day one, she moves my couch. Day two, she moves my girlfriend's opinions.",
+    "framing": true,
+    "pace": "fast",
+    "visual": {
+     "kind": "info",
+     "bg": "toon_inlawden",
+     "transition": "auto",
+     "beats": [
+      {
+       "head": "DAY ONE:",
+       "hi": "MY COUCH",
+       "graphic": [
+        {
+         "type": "mascot",
+         "who": "earl",
+         "x": 0.32,
+         "pose": "facepalm",
+         "mood": "sad"
+        },
+        {
+         "type": "mascot",
+         "who": "mom",
+         "x": 0.72,
+         "pose": "pull",
+         "mood": "smug"
+        }
+       ],
+       "on": "one",
+       "bg": "toon_inlawden",
+       "calendar": [
+        "THU",
+        "FRI"
+       ]
+      },
+      {
+       "head": "DAY TWO:",
+       "hi": "HER OPINIONS",
+       "graphic": [
+        {
+         "type": "mascot",
+         "who": "earl",
+         "x": 0.32,
+         "pose": "shrug",
+         "mood": "confused"
+        },
+        {
+         "type": "mascot",
+         "who": "girlfriend",
+         "x": 0.72,
+         "pose": "point",
+         "mood": "angry"
+        }
+       ],
+       "on": "two",
+       "bg": "toon_inlawdining",
+       "calendar": [
+        "FRI",
+        "SAT"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "s3",
+    "narration": "Week three, she leads the house meeting. Everybody votes me out of my own bathroom.",
+    "framing": true,
+    "pace": "fast",
+    "visual": {
+     "kind": "info",
+     "bg": "toon_inlawdining",
+     "transition": "auto",
+     "beats": [
+      {
+       "head": "WEEK THREE:",
+       "hi": "HOUSE MEETING",
+       "graphic": [
+        {
+         "type": "mascot",
+         "who": "earl",
+         "x": 0.5,
+         "pose": "sit",
+         "mood": "scared"
+        }
+       ],
+       "on": "three",
+       "bg": "toon_inlawdining",
+       "crowd": "sit_around:6",
+       "timecard": "WEEK 3"
+      },
+      {
+       "head": "VOTED OUT OF",
+       "hi": "MY BATHROOM",
+       "graphic": [
+        {
+         "type": "mascot",
+         "who": "earl",
+         "x": 0.32,
+         "pose": "plead",
+         "mood": "cry"
+        },
+        {
+         "type": "mascot",
+         "who": "mom",
+         "x": 0.72,
+         "pose": "point",
+         "mood": "evil"
+        }
+       ],
+       "on": "votes",
+       "bg": "toon_inlawbath",
+       "stamp": "DENIED"
+      }
+     ]
+    }
+   },
+   {
+    "id": "s4",
+    "narration": "Month six, I sleep on the porch. The neighbors bring me cocoa.",
+    "framing": true,
+    "pace": "fast",
+    "visual": {
+     "kind": "info",
+     "bg": "toon_inlawporch",
+     "transition": "auto",
+     "beats": [
+      {
+       "head": "MONTH SIX:",
+       "hi": "PORCH LIFE",
+       "graphic": [
+        {
+         "type": "mascot",
+         "who": "earl",
+         "x": 0.5,
+         "pose": "lie",
+         "mood": "sad"
+        }
+       ],
+       "on": "sleep",
+       "bg": "toon_inlawporch",
+       "timecard": "MONTH 6",
+       "weather": "snow",
+       "time_of_day": "night"
+      },
+      {
+       "head": "THE NEIGHBORS",
+       "hi": "BRING COCOA",
+       "graphic": [
+        {
+         "type": "mascot",
+         "who": "earl",
+         "x": 0.5,
+         "pose": "drink",
+         "mood": "cry",
+         "prop": "coffee"
+        }
+       ],
+       "on": "cocoa",
+       "bg": "toon_inlawporch",
+       "crowd": "stare:5",
+       "time_of_day": "night"
+      }
+     ]
+    }
+   },
+   {
+    "id": "s5",
+    "narration": "Then she finally leaves. My girlfriend leaves with her.",
+    "framing": true,
+    "pace": "fast",
+    "visual": {
+     "kind": "info",
+     "bg": "toon_inlawporch",
+     "transition": "auto",
+     "beats": [
+      {
+       "head": "SHE FINALLY",
+       "hi": "LEAVES",
+       "graphic": [
+        {
+         "type": "mascot",
+         "who": "earl",
+         "x": 0.32,
+         "pose": "cheer",
+         "mood": "happy"
+        },
+        {
+         "type": "mascot",
+         "who": "mom",
+         "x": 0.72,
+         "pose": "walk",
+         "mood": "smug",
+         "prop": "bag"
+        }
+       ],
+       "on": "leaves",
+       "bg": "toon_inlawporch"
+      },
+      {
+       "head": "MY GIRLFRIEND",
+       "hi": "LEAVES WITH HER",
+       "graphic": [
+        {
+         "type": "mascot",
+         "who": "earl",
+         "x": 0.32,
+         "pose": "stand",
+         "mood": "shock"
+        },
+        {
+         "type": "mascot",
+         "who": "girlfriend",
+         "x": 0.72,
+         "pose": "wave",
+         "mood": "happy",
+         "prop": "bag"
+        }
+       ],
+       "on": "girlfriend",
+       "bg": "toon_inlawporch"
+      }
+     ]
+    }
+   },
+   {
+    "id": "s6",
+    "narration": "And the suitcases? They stay. All eleven.",
+    "framing": true,
+    "pace": "fast",
+    "visual": {
+     "kind": "info",
+     "bg": "toon_inlawden",
+     "transition": "auto",
+     "beats": [
+      {
+       "head": "THE SUITCASES",
+       "hi": "STAY",
+       "graphic": [
+        {
+         "type": "mascot",
+         "who": "earl",
+         "x": 0.5,
+         "pose": "shrug",
+         "mood": "bored"
+        }
+       ],
+       "on": "suitcases",
+       "bg": "toon_inlawden",
+       "cam": "face",
+       "drop": "boxes"
+      }
+     ]
+    },
+    "reveal": true
+   }
+  ],
+  "set_reuse": {
+   "inlawporch": "el porche de su casa donde llega y se va la suegra",
+   "inlawden": "el sal\u00f3n de su casa donde la suegra mueve el sof\u00e1",
+   "inlawdining": "el comedor de su casa donde se hacen las reuniones",
+   "inlawbath": "el ba\u00f1o de su propia casa del que le echan"
+  }
+ },
+ "release": {
+  "youtube": {
+   "title": "What If Her Mom Stayed Just One Weekend?",
+   "category": "23",
+   "text": "Her mom shows up with eleven suitcases for just one weekend. Six months later Earl sleeps on the porch. A comedy short."
+  },
+  "instagram": {
+   "text": "\"just one weekend\" \ud83e\uddf3\ud83e\uddf3\ud83e\uddf3\ud83e\uddf3\ud83e\uddf3\ud83e\uddf3\ud83e\uddf3\ud83e\uddf3\ud83e\uddf3\ud83e\uddf3\ud83e\uddf3"
+  },
+  "tiktok": {
+   "text": "she said one weekend. it's been six months \ud83e\uddf3"
+  }
+ }
+}
