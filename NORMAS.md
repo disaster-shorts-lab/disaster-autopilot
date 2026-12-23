@@ -22,7 +22,7 @@ Registro de mejoras y su estado: documento «Registro de mejoras» del proyecto 
 - **Por qué manda esto (datos del 12 al 22-12, los dos canales):** YouTube da ~1.000 visitas a cada vídeo y TikTok ~250 (la tanda de
   prueba) y ninguno pasa de ahí; en TikTok se van a los 3,5 s (Earl) y 5,8 s (Rocco) con cualquier guion. Las 56 aperturas medidas eran
   iguales: el protagonista solo, de pie, quieto mientras la voz acaba la primera frase; lo que provoca el lío llegaba a los ~2,5 s.
-  Desde el 24-12 el validador lo bloquea (`validate._opening_scene_rules`):
+  Desde el 23-12 el validador lo bloquea (`validate._opening_scene_rules`):
   - **Fotograma 0 = la situación entera:** el protagonista Y lo que provoca el lío (el otro personaje, gente con `crowd`, un `stage`
     o el objeto del gancho con `"seen"` en la escena 1), ya en plena acción. Santa ya está placado en la chimenea en el primer
     fotograma, no aparece en el segundo 3.
