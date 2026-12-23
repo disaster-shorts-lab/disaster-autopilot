@@ -79,6 +79,7 @@ Registro de mejoras y su estado: documento «Registro de mejoras» del proyecto 
   Escribe `mood` solo cuando la cara deba ser otra.
 - **El acompañante reacciona solo** a lo que hace el protagonista si no le pones `pose` (40 acciones). Pónsela solo si hace otra cosa.
 - **Comer:** con `pose: eat` y su `prop`, mastica y la comida mengua.
+- **Contacto:** con `hug`, `kiss`, `punch`, `give`, `grab` o `pull` y dos personajes, se acercan solos hasta tocarse durante el gesto.
 - **Rótulos 2D:** todos van bajo el titular o junto a la cabeza; ninguno tapa el cuerpo ni los subtítulos. No hay que colocarlos a mano.
 - **Primer plano del remate:** si el vídeo no lleva ningún `cam: face`, el último beat lo lleva solo cuando es un plano limpio del
   protagonista (sin gente, rótulos, objetos cayendo ni vehículo). Mejor ponlo tú donde cae la reacción.
