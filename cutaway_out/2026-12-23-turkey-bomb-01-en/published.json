@@ -1,0 +1,20 @@
+{
+  "episode_id": "2026-12-23-turkey-bomb-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2bc248cdc497646c7b8433",
+      "cover_s": 0.5
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2bc24993abdf75b0ff7600",
+      "cover_s": 0.5
+    }
+  },
+  "due_at": "2026-12-23T12:59:52.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798029893/mayday/episodes/2026-12-23-turkey-bomb-01-en/d73c5674fa747515d6ce.mp4"
+}
