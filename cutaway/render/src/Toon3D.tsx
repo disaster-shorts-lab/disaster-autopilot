@@ -5008,10 +5008,10 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
       animateStage(stObj!, stS.step, t, stS.sbt, w1);
       if (stS.i === 0) stObj!.pieces.forEach((q) => { const s0 = (q.g.userData.s0 ??= q.g.scale.x) as number; q.g.scale.setScalar(s0 * Math.max(0.001, popScale(stage!.bt))); });   // las piezas aparecen con rebote
     }
-    { const go = launch === "go" ? Math.max(0, bt - 0.35) : 0;   // `"launch": "go"`: humo, llamarada y el cohete sube cada vez más rápido
-      rocketParts.forEach((o) => { if (o.userData.rocketBody) o.position.y = 2.2 * go * go + 0.6 * go + (go > 0 ? 0.04 * Math.sin(t * 60) : 0);
+    { const go = launch === "go" ? Math.max(0, bt - 0.05) : 0;   // `"launch": "go"`: humo, llamarada y el cohete sube cada vez más rápido
+      rocketParts.forEach((o) => { if (o.userData.rocketBody) o.position.y = 14 * go * go + 4 * go + (go > 0 ? 0.04 * Math.sin(t * 60) : 0);
         else if (o.userData.rocketFlame) { o.visible = go > 0; o.scale.set(1, 0.8 + 0.25 * Math.sin(t * 45), 1); }
-        else if (o.userData.rocketSmoke) { o.visible = launch === "go" && bt > 0.15; const u = Math.min(1, Math.max(0, bt - 0.15) / 1.6); o.children.forEach((c, j) => { const p0 = c.userData.p0 as THREE.Vector3 | undefined; if (!p0) return; c.position.set(p0.x * (1 + 1.4 * u), p0.y + 0.6 * u * (j % 3), p0.z * (1 + 0.8 * u)); c.scale.setScalar(0.3 + 1.1 * u); }); } }); }
+        else if (o.userData.rocketSmoke) { o.visible = launch === "go"; const u = Math.min(1, 0.35 + bt / 1.2); o.children.forEach((c, j) => { const p0 = c.userData.p0 as THREE.Vector3 | undefined; if (!p0) return; c.position.set(p0.x * (1 + 1.4 * u), p0.y + 0.6 * u * (j % 3), p0.z * (1 + 0.8 * u)); c.scale.setScalar(0.3 + 1.1 * u); }); } }); }
     nyeBalls.forEach((o) => { const u = ball === "drop" ? Math.min(1, Math.max(0, (bt - 0.3) / 2.4)) : ball === "down" ? 1 : 0, e = u * u * (3 - 2 * u);   // `"ball": "drop"`: baja por el mástil
       o.position.y = (o.userData.y0 as number) + ((o.userData.y1 as number) - (o.userData.y0 as number)) * e; });
     if (hero && w1) {
