@@ -117,6 +117,11 @@ const rnd = (i: number, k: number) => { const v = Math.sin(i * 127.1 + k * 311.7
 /** Reacciones extremas de dibujos sobre la cabeza: ojos que se salen, mandíbula al suelo, vapor por las orejas, ojos de corazón o de
  *  dinero; y `flat` (aplastado como una tortita, vuelve con «boing»). Campo `take` del gráfico mascota. */
 export const JAW_DROP = 0.5;   // cuánto cae la mandíbula de `take: jaw_drop`, en radios de cabeza
+/** OJOS SALTONES CON ALGUIEN AL LADO (23-12-2026, «la casa equivocada»: los ojos salían hacia la abuela y le tapaban la cabeza). Con un
+ *  segundo personaje en el plano salen menos y crecen menos: [cuánto salen, cuánto crecen] (solo: 1,6 y 0,9). */
+export const EYES_NEAR: [number, number] = [0.7, 0.45];
+let takeNear = false;
+export const setTakeNear = (v: boolean) => { takeNear = v; };
 export const TAKES = ["eyes_pop", "jaw_drop", "steam", "heart_eyes", "money_eyes", "flat", "soul", "bighead", "frozen", "burnt", "float", "angel", "devil", "tiny", "grow"] as const;
 function iconTex(kind: "heart" | "money") {
   const cv = document.createElement("canvas"); cv.width = cv.height = 128; const c = cv.getContext("2d")!;
@@ -165,7 +170,7 @@ export function takePass(root: THREE.Object3D, take: string | undefined, bt: num
   rig.g.visible = !!take && take !== "flat";
   if (!rig.g.visible) return;
   const sp = popScale(bt), R = rig.R, c = rig.c;
-  rig.pop.forEach((e, i) => { e.visible = take === "eyes_pop"; e.position.z = c.z + 0.8 * R + 1.6 * R * sp; e.scale.setScalar(0.7 + 0.9 * sp + 0.05 * Math.sin(t * 30 + i)); });
+  rig.pop.forEach((e, i) => { e.visible = take === "eyes_pop"; e.position.z = c.z + 0.8 * R + (takeNear ? EYES_NEAR[0] : 1.6) * R * sp; e.scale.setScalar(0.7 + (takeNear ? EYES_NEAR[1] : 0.9) * sp + 0.05 * Math.sin(t * 30 + i)); });
   rig.jaw.visible = take === "jaw_drop";
   if (take === "jaw_drop") { const ws = head.getWorldScale(new THREE.Vector3()).x, hy = head.getWorldPosition(new THREE.Vector3()).y; const drop = Math.min(JAW_DROP * R, Math.max(0, (hy - 0.15) / ws - 0.55 * R)) * sp; /* hasta el pecho (23-12-2026: con 2,2 llegaba por debajo de las rodillas y se leía como una mancha negra tapando el cuerpo) */ rig.jaw.position.y = c.y - 0.5 * R - drop / 2; rig.jaw.position.z = c.z + 1.05 * R; const H = drop + 0.4 * R; const [mo, tg] = rig.jaw.children; mo.scale.set(1, H / (0.84 * R), 0.45); tg.position.y = -H / 2 + 0.25 * R; }
   rig.steam.forEach((m, i) => { m.visible = take === "steam"; if (!m.visible) return; const u = ((t * 1.6 + i * 0.25) % 1); m.position.set(c.x + m.userData.side * (1.25 * R + 0.5 * R * u), c.y + 1.8 * R * u, c.z + 0.2 * R); m.scale.setScalar((0.7 + 1.6 * u) * (u > 0.8 ? (1 - u) * 5 : 1)); });
