@@ -1,0 +1,360 @@
+{
+ "episode_id": "2026-12-23-turkey-video-01-en",
+ "title": "What If You Cooked The Turkey From A Video?",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "pursuit",
+ "format": "humor",
+ "upgrades": [
+  "impact_particles"
+ ],
+ "captions_style": "karaoke",
+ "loop": false,
+ "experiment": "Elegida por Luis (E5). Plan de pruebas: clímax primero + rewind, POV paranoia, primeros planos de reacción, bomberos a medida",
+ "exp": {
+  "opening": "climax_first",
+  "format": "pov_paranoia",
+  "ending": "twist",
+  "fact": "none",
+  "length": "free",
+  "pov": "first",
+  "joke": "escalation",
+  "pace": "beat_pause",
+  "music": "pursuit",
+  "topic": "us_satire",
+  "title": "what_if",
+  "cast": "crowd",
+  "upgrade": "impact_particles",
+  "camera": "closeup",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "quiet",
+  "places": "many"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "Two firefighters ate Christmas dinner at my table.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_thanksgiving",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "TWO FIREFIGHTERS",
+      "hi": "AT MY TABLE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "shrug",
+        "mood": "happy",
+        "prop": "turkey"
+       }
+      ],
+      "on": "Two",
+      "bg": "toon_thanksgiving",
+      "stage": "firefighters:dinner"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "Rewind. My mission: cook the turkey with one online video.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_cookiekitchen",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "REWIND",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "point",
+        "mood": "confused"
+       }
+      ],
+      "on": "Rewind",
+      "bg": "toon_cookiekitchen",
+      "timecard": "3 HOURS EARLIER"
+     },
+     {
+      "head": "COOK THE TURKEY",
+      "hi": "WITH ONE VIDEO",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "give",
+        "mood": "scared",
+        "prop": "turkey"
+       }
+      ],
+      "on": "turkey",
+      "bg": "toon_cookiekitchen",
+      "tv": "HOW TO COOK A TURKEY"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "The video says brine it for two days. I have forty minutes.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_cookiekitchen",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "BRINE IT",
+      "hi": "FOR TWO DAYS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "phone",
+        "mood": "shock",
+        "prop": "smartphone"
+       }
+      ],
+      "on": "brine",
+      "bg": "toon_cookiekitchen",
+      "tv": "BRINE IT 2 DAYS"
+     },
+     {
+      "head": "I HAVE",
+      "hi": "40 MINUTES",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "panic",
+        "mood": "scared"
+       }
+      ],
+      "on": "forty",
+      "bg": "toon_cookiekitchen",
+      "cam": "face",
+      "timecard": "40 MINUTES LEFT"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "My whole family watches me like I'm defusing a bomb.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_thanksgiving",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "MY WHOLE FAMILY",
+      "hi": "WATCHES ME",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "shiver",
+        "mood": "scared"
+       }
+      ],
+      "on": "family",
+      "bg": "toon_thanksgiving",
+      "crowd": "stare:6"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "The oven beeps. I panic and crank it to five hundred.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_cookiekitchen",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE OVEN",
+      "hi": "BEEPS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ],
+      "on": "oven",
+      "bg": "toon_cookiekitchen"
+     },
+     {
+      "head": "CRANK IT",
+      "hi": "TO 500",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "pull",
+        "mood": "evil"
+       }
+      ],
+      "on": "crank",
+      "bg": "toon_cookiekitchen",
+      "stamp": "500°"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "The turkey explodes. Then the firefighters arrive.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_cookiekitchen",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE TURKEY",
+      "hi": "EXPLODES",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "fall",
+        "mood": "shock"
+       }
+      ],
+      "on": "explodes",
+      "bg": "toon_cookiekitchen",
+      "fx": "boom"
+     },
+     {
+      "head": "THE FIREFIGHTERS",
+      "hi": "ARRIVE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "panic",
+        "mood": "scared"
+       }
+      ],
+      "on": "firefighters",
+      "bg": "toon_cookiekitchen",
+      "stage": "firefighters:spray"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "Grandma takes one bite: Best turkey I ever had.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_thanksgiving",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "GRANDMA",
+      "hi": "TAKES ONE BITE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.32,
+        "pose": "give",
+        "mood": "scared",
+        "prop": "turkey"
+       },
+       {
+        "type": "mascot",
+        "who": "grandma",
+        "x": 0.72,
+        "pose": "eat",
+        "mood": "happy"
+       }
+      ],
+      "on": "Grandma",
+      "bg": "toon_thanksgiving"
+     },
+     {
+      "head": "BEST TURKEY",
+      "hi": "I EVER HAD",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.32,
+        "pose": "cheer",
+        "mood": "shock"
+       },
+       {
+        "type": "mascot",
+        "who": "grandma",
+        "x": 0.72,
+        "pose": "thumbs_up",
+        "mood": "love"
+       }
+      ],
+      "on": "Best",
+      "bg": "toon_thanksgiving",
+      "cam": "face"
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "grandma",
+     "text": "Best turkey I ever had."
+    }
+   ],
+   "reveal": true
+  }
+ ],
+ "hook": {
+  "type": "ending_first"
+ },
+ "set_reuse": {
+  "thanksgiving": "es el comedor de la cena de Navidad de la familia, donde acaban los bomberos",
+  "cookiekitchen": "la cocina donde intenta asar el pavo con el vídeo"
+ },
+ "lane": "test",
+ "test_slot": "2026-12-23T14:00:00+01:00",
+ "prueba": true
+}
