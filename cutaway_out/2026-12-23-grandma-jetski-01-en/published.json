@@ -1,0 +1,27 @@
+{
+  "episode_id": "2026-12-23-grandma-jetski-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2c121d33bf98afa2f5d1ec",
+      "cover_s": 8.93
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2c121dfed285a1a8f5c1d1",
+      "cover_s": 8.93
+    },
+    "youtube": {
+      "ok": true,
+      "via": "direct",
+      "post_id": "-1B66Jgbf0o",
+      "url": "https://youtube.com/shorts/-1B66Jgbf0o",
+      "privacy": "private"
+    }
+  },
+  "due_at": "2026-12-23T20:29:30.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798050331/mayday/episodes/2026-12-23-grandma-jetski-01-en/ddbedbfe20df2a3664c1.mp4"
+}
