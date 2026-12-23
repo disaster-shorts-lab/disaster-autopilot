@@ -2108,6 +2108,33 @@
         }
       },
       "note": "Producción automática (GitHub) 21:30. QA superado (39.6 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (direct)"
+    },
+    {
+      "id": "2026-12-23-turkey-video-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 51278037905,
+      "render": {
+        "qa": "passed",
+        "duration_s": 24.13,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 66.7
+      },
+      "scheduled_at": "2026-12-23T14:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok"
+        ],
+        "youtube_via": null,
+        "due_at": "2026-12-23T12:58:02.000Z",
+        "publish_run": 51278037905
+      },
+      "note": "Producción automática (GitHub) 14:00. QA superado (24.13 s, -14.3 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
+      "lane": "test",
+      "prueba": true
     }
   ],
   "series_pending": []
