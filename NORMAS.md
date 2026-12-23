@@ -84,3 +84,12 @@ Registro de mejoras y su estado: documento «Registro de mejoras» del proyecto 
 - **Primer plano del remate:** si el vídeo no lleva ningún `cam: face`, el último beat lo lleva solo cuando es un plano limpio del
   protagonista (sin gente, rótulos, objetos cayendo ni vehículo). Mejor ponlo tú donde cae la reacción.
 
+- **Objetos en la mano (23-12-2026 noche):** el objeto no cambia de mano dentro de un gesto ni se vuelca; lo grande (pavo, jamón,
+  bandeja) se lleva con las dos manos. Al comer o beber llega a la boca; de un recipiente (palomitas, patatas, galletas) sube el trozo.
+  Quien come sin `prop` prueba lo que lleva el otro personaje (muslo del pavo, galleta del plato).
+- **Coger algo:** `pose: grab` con `prop` es agacharse y recogerlo del suelo: el objeto está en el suelo a su lado desde el primer
+  fotograma y sube con la mano. Úsalo cuando la frase diga que lo coge, lo encuentra o lo recoge.
+- **Plano corto del objeto:** `cam: "prop"` acerca la cámara a lo que lleva en la mano (se ven el objeto, la mano y el pecho). Además,
+  en los cortes de relleno el motor lo hace solo cuando la frase nombra el objeto. Para objetos del decorado sigue siendo `insert`.
+- **El objeto reacciona:** con `recoil`, `scream`, `panic`, `jump`, `fall` o `cover` lo que lleva da un bote y se ladea; corriendo, se bambolea.
+- **Sentados a la mesa:** quien se sienta en una silla con mesa va sobre un cojín, para que la comida no le tape la cara. No hay que hacer nada.
