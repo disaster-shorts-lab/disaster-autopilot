@@ -1,0 +1,20 @@
+{
+  "episode_id": "2026-12-23-turkey-video-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2b83f957461fe614235c2b",
+      "cover_s": 0.5
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2b83faf7116d976074e7eb",
+      "cover_s": 0.5
+    }
+  },
+  "due_at": "2026-12-23T12:58:02.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798013943/mayday/episodes/2026-12-23-turkey-video-01-en/0edde06e2df65e9601d2.mp4"
+}
