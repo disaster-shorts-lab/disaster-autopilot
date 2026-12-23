@@ -1,0 +1,74 @@
+{
+  "episode_id": "2026-12-23-costco-kingdom-01-en",
+  "title": "What If You Got Locked In The Warehouse Store?",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 1.0,
+  "duration_s": 25.27,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 4.37
+    },
+    {
+      "id": "s2",
+      "start_s": 4.37,
+      "seconds": 3.53
+    },
+    {
+      "id": "s3",
+      "start_s": 7.9,
+      "seconds": 2.8
+    },
+    {
+      "id": "s4",
+      "start_s": 10.7,
+      "seconds": 2.47
+    },
+    {
+      "id": "s5",
+      "start_s": 13.17,
+      "seconds": 3.7
+    },
+    {
+      "id": "s6",
+      "start_s": 16.87,
+      "seconds": 3.83
+    },
+    {
+      "id": "s7",
+      "start_s": 20.7,
+      "seconds": 4.57
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 11.2,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 79.8,
+      "local_moving_pct": 79.7,
+      "dead_pct": 20.2,
+      "longest_dead_s": 0.43,
+      "moving_area_pct": 13.3,
+      "composition_change_s": 2.29,
+      "hard_cuts": 2
+    },
+    "duration_s": 25.27,
+    "lufs": -14.4,
+    "size_mb": 26.1
+  },
+  "audio_sync": {
+    "cuts": 6,
+    "on_beat_pct": 66.7,
+    "median_offset_ms": 76
+  }
+}

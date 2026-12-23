@@ -1,0 +1,13 @@
+{"ts": "2026-12-23T10:31:54", "event": "episode_valid", "episode": "2026-12-23-costco-kingdom-01-en", "scenes": 7, "words": 69}
+{"ts": "2026-12-23T10:31:54", "event": "voice_models_available", "models": ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]}
+{"ts": "2026-12-23T10:32:02", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-23T10:32:02", "event": "voice_pauses", "before_s": 26.3, "after_s": 24.04, "removed_s": 2.26, "longest_gap_s": 0.46}
+{"ts": "2026-12-23T10:32:02", "event": "voice_paced", "raw_s": 26.3, "tight_s": 24.04, "tempo": 1.0, "wps": 2.87}
+{"ts": "2026-12-23T10:32:08", "event": "subtitles_forced", "match": 1.0, "words": 69}
+{"ts": "2026-12-23T10:32:08", "event": "voice_acted", "duration_s": 24.3}
+{"ts": "2026-12-23T10:32:08", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-23T10:32:08", "event": "timeline", "method": "forced", "duration_s": 25.27, "cuts": [4.37, 7.9, 10.7, 13.17, 16.87, 20.7]}
+{"ts": "2026-12-23T10:32:09", "event": "sfx_done", "cam_sfx": false, "punch_sfx": false}
+{"ts": "2026-12-23T10:32:09", "event": "payoff", "at": [20.7]}
+{"ts": "2026-12-23T10:51:23", "event": "render_done", "seconds": 1154.1}
+{"ts": "2026-12-23T10:52:34", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 79.8, "local_moving_pct": 79.7, "dead_pct": 20.2, "longest_dead_s": 0.43, "moving_area_pct": 13.3, "composition_change_s": 2.29, "hard_cuts": 2}, "duration_s": 25.27, "lufs": -14.4, "size_mb": 26.1}
