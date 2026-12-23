@@ -1,0 +1,27 @@
+{
+  "episode_id": "2026-12-23-wrong-house-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2be07bcec113a4e076237e",
+      "cover_s": 20.4
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2be07b371954722004d663",
+      "cover_s": 20.4
+    },
+    "youtube": {
+      "ok": true,
+      "via": "direct",
+      "post_id": "09qjLn-7_6s",
+      "url": "https://youtube.com/shorts/09qjLn-7_6s",
+      "privacy": "private"
+    }
+  },
+  "due_at": "2026-12-23T17:59:44.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798037624/mayday/episodes/2026-12-23-wrong-house-01-en/5409e8f3ec428561cafa.mp4"
+}
