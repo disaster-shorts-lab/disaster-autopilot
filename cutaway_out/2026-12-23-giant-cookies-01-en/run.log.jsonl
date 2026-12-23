@@ -1,0 +1,11 @@
+{"ts": "2026-12-23T18:13:56", "event": "episode_valid", "episode": "2026-12-23-giant-cookies-01-en", "scenes": 7, "words": 50}
+{"ts": "2026-12-23T18:13:56", "event": "voice_models_available", "models": ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]}
+{"ts": "2026-12-23T18:14:03", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-23T18:14:03", "event": "voice_pauses", "before_s": 18.36, "after_s": 16.9, "removed_s": 1.46, "longest_gap_s": 0.15}
+{"ts": "2026-12-23T18:14:04", "event": "voice_paced", "raw_s": 18.36, "tight_s": 16.9, "tempo": 1.0, "wps": 2.96}
+{"ts": "2026-12-23T18:14:10", "event": "subtitles_forced", "match": 0.98, "words": 50}
+{"ts": "2026-12-23T18:14:10", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-23T18:14:10", "event": "timeline", "method": "forced", "duration_s": 17.77, "cuts": [3.87, 6.0, 7.8, 9.93, 11.83, 14.33]}
+{"ts": "2026-12-23T18:14:11", "event": "sfx_done", "cam_sfx": false, "punch_sfx": false}
+{"ts": "2026-12-23T18:29:49", "event": "render_done", "seconds": 938.2}
+{"ts": "2026-12-23T18:30:54", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 99.8, "local_moving_pct": 99.8, "dead_pct": 0.2, "longest_dead_s": 0.03, "moving_area_pct": 19.7, "composition_change_s": 1.97, "hard_cuts": 0}, "duration_s": 17.77, "lufs": -14.1, "size_mb": 18.3}
