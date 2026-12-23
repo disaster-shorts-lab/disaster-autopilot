@@ -3301,7 +3301,7 @@ function commonProps(k: Kit, el: THREE.Object3D, y = -0.36) {
   k.box(0.08, 0.06, 0.02, 0xf2d23a, 0.1, -0.24, 0.15, 0.005, trash_bag);   // un calcetín amarillo que asoma
   const card = g(0.09); k.box(0.13, 0.085, 0.006, 0x2a6ad6, 0, 0.02, 0, 0.008, card); k.box(0.13, 0.018, 0.007, 0xd6262e, 0, 0.045, 0, 0.002, card); k.box(0.04, 0.03, 0.007, 0xf2c84a, -0.035, 0.005, 0.001, 0.003, card);
   const scanner = g(0.08); k.box(0.05, 0.13, 0.05, 0x2a2a30, 0, -0.02, 0, 0.012, scanner); const hd = k.box(0.09, 0.06, 0.07, 0xf2c22a, 0, 0.07, 0.03, 0.015, scanner); void hd;
-  const beam = k.box(0.004, 0.004, 0.5, 0xff2a2a, 0, 0.07, 0.32, 0, scanner); (beam as THREE.Mesh).material = new THREE.MeshBasicMaterial({ color: 0xff2a2a, transparent: true, opacity: 0.85 });
+  const beam = k.box(0.07, 0.012, 0.006, 0xff2a2a, 0, 0.1, 0.067, 0, scanner); (beam as THREE.Mesh).material = new THREE.MeshBasicMaterial({ color: 0xff2a2a });   // ventanita roja encendida (un rayo largo se leía como un palo)
   const string_lights = g(0.06); { const cs = [0xff3a3a, 0x3ad06a, 0xffd23a, 0x3a8aff, 0xff7ad0]; for (let q = 0; q < 14; q++) { const yy = -0.05 - q * 0.05, xx = 0.05 * Math.sin(q * 0.9);
     k.cyl(0.004, 0.004, 0.055, 0x2a5a2a, xx, yy, 0, string_lights, 5); const bl = k.ball(0.02, cs[q % 5], xx + 0.02, yy, 0.01, string_lights); bl.scale.set(0.8, 1.3, 0.8); (bl as THREE.Mesh).material = new THREE.MeshBasicMaterial({ color: cs[q % 5] }); } }
   const mug = g(0.1); k.cyl(0.055, 0.05, 0.12, 0xd6262e, 0, 0.02, 0, mug, 16); k.cyl(0.05, 0.05, 0.01, 0x6a3a1e, 0, 0.08, 0, mug, 16); [0, 1, 2].forEach((q) => k.ball(0.016, 0xffffff, -0.018 + q * 0.018, 0.09, 0.01 * (q - 1), mug));
