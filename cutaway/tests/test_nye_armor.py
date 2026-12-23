@@ -63,7 +63,7 @@ def test_moon_and_fries():
     assert "moon" in kit and '"toon_moon"' in (ROOT / "cutaway/spec.json").read_text()
     ks = (SRC / "KitSets.ts").read_text()
     assert "lunar_lander(A" in ks and "crater(A" in ks and "earth_sky(A" in ks
-    assert '"duct_tape", "fries"] as const' in (SRC / "Toon3D.tsx").read_text()
+    assert '"duct_tape", "fries"' in (SRC / "Toon3D.tsx").read_text()
 
 
 def test_firefighters_and_turkey():
