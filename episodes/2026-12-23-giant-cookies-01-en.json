@@ -1,0 +1,277 @@
+{
+ "episode_id": "2026-12-23-giant-cookies-01-en",
+ "title": "POV: Earl Ate 47 Christmas Cookies",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "mystery",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "none",
+ "loop": true,
+ "experiment": "Idea elegida por Luis (Earl 7): gigante de galletas; guerra con los vecinos que le decoran; único cambio pov third",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "loop",
+  "fact": "none",
+  "length": "free",
+  "pov": "third",
+  "joke": "petty_war",
+  "pace": "fast",
+  "music": "mystery",
+  "topic": "us_satire",
+  "title": "pov",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "none",
+  "mix": "quiet",
+  "places": "many"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "Earl finds Grandma's Christmas cookies, cooked on zaza.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_grandmakitchen",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "GRANDMA'S COOKIES",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.4,
+        "pose": "cheer",
+        "prop": "cookies",
+        "mood": "stoned"
+       }
+      ],
+      "on": "cookies",
+      "bg": "toon_grandmakitchen"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "He eats forty-seven of them.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_grandmakitchen",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "HE EATS",
+      "hi": "47 COOKIES",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.4,
+        "pose": "eat",
+        "prop": "cookies",
+        "mood": "stoned"
+       }
+      ],
+      "on": "eats",
+      "bg": "toon_grandmakitchen",
+      "achievement": "47 COOKIES EATEN"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "Then he starts to grow.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_giantyard",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THEN HE",
+      "hi": "STARTS TO GROW",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "recoil",
+        "mood": "shock",
+        "take": "grow",
+        "scale": 4.2
+       }
+      ],
+      "on": "grow",
+      "bg": "toon_giantyard",
+      "weather": "snow"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "By dinnertime, he's as big as a house.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_giantyard",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "BIG AS",
+      "hi": "A HOUSE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "shrug",
+        "scale": 4.2,
+        "mood": "stoned"
+       }
+      ],
+      "on": "dinnertime",
+      "bg": "toon_giantyard",
+      "weather": "snow"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "The neighbors think he's a decoration.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_giantyard",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE NEIGHBORS THINK",
+      "hi": "HE'S A DECORATION",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "scale": 4.2,
+        "mood": "stoned"
+       }
+      ],
+      "on": "decoration",
+      "bg": "toon_giantyard",
+      "weather": "snow"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "So they hang Christmas lights on him.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_giantyard",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THEY HANG",
+      "hi": "LIGHTS ON HIM",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "scale": 4.2,
+        "lights": true,
+        "mood": "happy"
+       }
+      ],
+      "on": "lights",
+      "bg": "toon_giantyard",
+      "weather": "snow"
+     }
+    ]
+   },
+   "seen": {
+    "lights": "lights"
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "Now he's the best yard on the block, and that's how",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_giantyard",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "BEST YARD",
+      "hi": "ON THE BLOCK",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "cheer",
+        "scale": 4.2,
+        "lights": true,
+        "mood": "happy"
+       }
+      ],
+      "on": "best",
+      "bg": "toon_giantyard",
+      "fx": "fireworks",
+      "weather": "snow"
+     },
+     {
+      "head": "AND THAT'S",
+      "hi": "HOW",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "scale": 4.2,
+        "lights": true,
+        "mood": "stoned"
+       }
+      ],
+      "on": "how",
+      "bg": "toon_giantyard",
+      "weather": "snow"
+     }
+    ]
+   }
+  }
+ ],
+ "auto_gags": false,
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal"
+}

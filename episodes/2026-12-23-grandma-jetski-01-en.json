@@ -1,0 +1,352 @@
+{
+ "episode_id": "2026-12-23-grandma-jetski-01-en",
+ "title": "POV: Earl Stole Grandma's Gift",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "mystery",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "none",
+ "loop": true,
+ "experiment": "Idea elegida por Luis (Earl 5): guerra con la abuela por el regalo; único cambio pov third",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "loop",
+  "fact": "none",
+  "length": "free",
+  "pov": "third",
+  "joke": "petty_war",
+  "pace": "fast",
+  "music": "mystery",
+  "topic": "us_satire",
+  "title": "pov",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "none",
+  "mix": "quiet",
+  "places": "many"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "Earl shows up to the family gift swap absolutely hammered.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_giftswap",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "GIFT SWAP",
+      "hi": "HAMMERED",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.4,
+        "pose": "cheer",
+        "prop": "cup",
+        "mood": "happy"
+       }
+      ],
+      "on": "hammered",
+      "bg": "toon_giftswap",
+      "crowd": "stare:5",
+      "crowd_cast": [
+       "grandma",
+       "mom",
+       "dad",
+       "brother",
+       "sister"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "He steals Grandma's gift.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_giftswap",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "HE STEALS",
+      "hi": "GRANDMA'S GIFT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.35,
+        "pose": "grab",
+        "prop": "gift",
+        "mood": "smug"
+       },
+       {
+        "type": "mascot",
+        "who": "grandma",
+        "x": 0.78,
+        "pose": "point",
+        "mood": "angry"
+       }
+      ],
+      "on": "steals",
+      "bg": "toon_giftswap"
+     }
+    ]
+   },
+   "seen": {
+    "gift": "mega_gift"
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "It's a jet ski.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_giftopen",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "IT'S A",
+      "hi": "JET SKI",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "cheer",
+        "ride": "jetski",
+        "mood": "happy"
+       }
+      ],
+      "on": "jet",
+      "bg": "toon_giftopen",
+      "crowd": "stare:5",
+      "crowd_cast": [
+       "grandma",
+       "mom",
+       "dad",
+       "brother",
+       "sister"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "He rides it straight out onto the frozen lake.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_frozenlake",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "STRAIGHT ONTO",
+      "hi": "THE FROZEN LAKE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "run",
+        "ride": "jetski",
+        "path": [
+         [
+          0.1,
+          -1.0
+         ],
+         [
+          0.85,
+          -0.6
+         ]
+        ],
+        "mood": "happy"
+       }
+      ],
+      "on": "rides",
+      "bg": "toon_frozenlake",
+      "weather": "snow"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "The whole family chases him on sleds.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_frozenlake",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE FAMILY",
+      "hi": "CHASES HIM",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "run",
+        "ride": "jetski",
+        "path": [
+         [
+          0.15,
+          -1.2
+         ],
+         [
+          0.8,
+          -0.8
+         ]
+        ],
+        "mood": "shock"
+       }
+      ],
+      "on": "chases",
+      "bg": "toon_frozenlake",
+      "crowd": "sled:5",
+      "crowd_cast": [
+       "grandma",
+       "mom",
+       "dad",
+       "brother",
+       "sister"
+      ],
+      "weather": "snow"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "Grandma is gaining on him.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_frozenlake",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "GRANDMA",
+      "hi": "IS GAINING",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "run",
+        "ride": "jetski",
+        "path": [
+         [
+          0.2,
+          -1.0
+         ],
+         [
+          0.75,
+          -0.7
+         ]
+        ],
+        "mood": "scared",
+        "glance": "right"
+       }
+      ],
+      "on": "Grandma",
+      "bg": "toon_frozenlake",
+      "crowd": "sled:4",
+      "crowd_cast": [
+       "grandma",
+       "dad",
+       "mom",
+       "brother"
+      ],
+      "weather": "snow"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "Now Earl is banned from Christmas until 2040, and that's how",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_giftswap",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "BANNED",
+      "hi": "UNTIL 2040",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.4,
+        "pose": "shrug",
+        "mood": "sad"
+       }
+      ],
+      "on": "banned",
+      "bg": "toon_giftswap",
+      "crowd": "point:5",
+      "crowd_cast": [
+       "grandma",
+       "mom",
+       "dad",
+       "brother",
+       "sister"
+      ]
+     },
+     {
+      "head": "AND THAT'S",
+      "hi": "HOW",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.4,
+        "pose": "dance",
+        "prop": "cup",
+        "mood": "happy"
+       }
+      ],
+      "on": "how",
+      "bg": "toon_giftswap",
+      "crowd": "stare:5",
+      "crowd_cast": [
+       "grandma",
+       "mom",
+       "dad",
+       "brother",
+       "sister"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "auto_gags": false,
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal"
+}
