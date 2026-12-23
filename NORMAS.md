@@ -26,6 +26,8 @@ Registro de mejoras y su estado: documento «Registro de mejoras» del proyecto 
   - **Fotograma 0 = la situación entera:** el protagonista Y lo que provoca el lío (el otro personaje, gente con `crowd`, un `stage`
     o el objeto del gancho con `"seen"` en la escena 1), ya en plena acción. Santa ya está placado en la chimenea en el primer
     fotograma, no aparece en el segundo 3.
+    El render ya pone los gestos de los dos enteros en el fotograma 0 (antes arrancaban de pie y el gesto llegaba a los 0,3 s):
+    elige para el beat 0 las poses del momento más fuerte (`punch` + `fall`, no `stand` + `stand`).
   - **Segunda imagen antes de la 6.ª palabra** de la escena 1 (otro beat: otra pose, otro plano, lo siguiente que pasa).
   - **Primera frase de 10 palabras como mucho**, y que diga lo que pasa (mejor afirmación que planteamiento).
   - Los guiones de 95–130 palabras (`length: long`) ya no se planifican: retuvieron 10–20 puntos menos. La duración
