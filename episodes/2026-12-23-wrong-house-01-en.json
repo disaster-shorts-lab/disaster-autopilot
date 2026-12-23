@@ -123,14 +123,14 @@
         "type": "mascot",
         "who": "earl",
         "x": 0.5,
-        "pose": "open_door",
+        "pose": "walk",
         "prop": "cookies",
         "mood": "stoned"
        }
       ],
-      "on": "door",
-      "bg": "toon_neighbordining",
-      "door": "swing"
+      "on": "open",
+      "bg": "toon_neighborhall",
+      "door": "enter"
      }
     ]
    }
@@ -152,20 +152,26 @@
        {
         "type": "mascot",
         "who": "earl",
-        "x": 0.35,
+        "x": 0.2,
         "pose": "wave",
         "mood": "stoned"
        },
        {
         "type": "mascot",
         "who": "grandma",
-        "x": 0.68,
-        "pose": "hug",
-        "mood": "love"
+        "x": 0.82,
+        "pose": "wave",
+        "mood": "happy"
        }
       ],
       "on": "Grandma",
-      "bg": "toon_neighbordining"
+      "bg": "toon_neighbordining",
+      "crowd": "sit_around:3",
+      "crowd_cast": [
+       "n_mom",
+       "n_dad",
+       "n_brother"
+      ]
      },
      {
       "head": "MOM",
@@ -174,20 +180,26 @@
        {
         "type": "mascot",
         "who": "earl",
-        "x": 0.35,
+        "x": 0.2,
         "pose": "wave",
         "mood": "stoned"
        },
        {
         "type": "mascot",
-        "who": "mom",
-        "x": 0.68,
+        "who": "grandma",
+        "x": 0.82,
         "pose": "wave",
         "mood": "happy"
        }
       ],
       "on": "Mom",
-      "bg": "toon_neighbordining"
+      "bg": "toon_neighbordining",
+      "crowd": "sit_around:3",
+      "crowd_cast": [
+       "n_mom",
+       "n_dad",
+       "n_brother"
+      ]
      },
      {
       "head": "DAD",
@@ -196,20 +208,26 @@
        {
         "type": "mascot",
         "who": "earl",
-        "x": 0.35,
+        "x": 0.2,
         "pose": "wave",
         "mood": "stoned"
        },
        {
         "type": "mascot",
-        "who": "dad",
-        "x": 0.68,
-        "pose": "point",
+        "who": "grandma",
+        "x": 0.82,
+        "pose": "wave",
         "mood": "happy"
        }
       ],
       "on": "Dad",
-      "bg": "toon_neighbordining"
+      "bg": "toon_neighbordining",
+      "crowd": "sit_around:3",
+      "crowd_cast": [
+       "n_mom",
+       "n_dad",
+       "n_brother"
+      ]
      },
      {
       "head": "YOUR LITTLE",
@@ -218,20 +236,26 @@
        {
         "type": "mascot",
         "who": "earl",
-        "x": 0.35,
+        "x": 0.2,
         "pose": "wave",
         "mood": "stoned"
        },
        {
         "type": "mascot",
-        "who": "brother",
-        "x": 0.68,
-        "pose": "cheer",
+        "who": "grandma",
+        "x": 0.82,
+        "pose": "wave",
         "mood": "happy"
        }
       ],
       "on": "brother",
-      "bg": "toon_neighbordining"
+      "bg": "toon_neighbordining",
+      "crowd": "sit_around:3",
+      "crowd_cast": [
+       "n_mom",
+       "n_dad",
+       "n_brother"
+      ]
      }
     ]
    }
@@ -253,20 +277,27 @@
        {
         "type": "mascot",
         "who": "earl",
-        "x": 0.35,
-        "pose": "sit",
+        "x": 0.2,
+        "pose": "look",
+        "glance": "right",
         "mood": "stoned"
        },
        {
         "type": "mascot",
         "who": "grandma",
-        "x": 0.68,
+        "x": 0.8,
         "pose": "talk",
         "mood": "happy"
        }
       ],
       "on": "Grandma",
-      "bg": "toon_neighbordining"
+      "bg": "toon_neighbordining",
+      "crowd": "sit_around:3",
+      "crowd_cast": [
+       "n_mom",
+       "n_dad",
+       "n_brother"
+      ]
      }
     ]
    },
@@ -295,13 +326,12 @@
         "type": "mascot",
         "who": "earl",
         "x": 0.5,
-        "pose": "sit",
-        "prop": "ham",
         "mood": "stoned"
        }
       ],
       "on": "stare",
-      "bg": "toon_neighbordining"
+      "bg": "toon_neighbordining",
+      "insert": "ham"
      },
      {
       "head": "9 MINUTES",
@@ -310,17 +340,27 @@
        {
         "type": "mascot",
         "who": "earl",
-        "x": 0.5,
-        "pose": "sit",
-        "prop": "ham",
+        "x": 0.2,
+        "pose": "look",
+        "glance": "right",
         "mood": "stoned"
        }
       ],
       "on": "nine",
       "bg": "toon_neighbordining",
-      "timecard": "9 MINUTES LATER"
+      "timecard": "9 MINUTES LATER",
+      "crowd": "sit_around:4",
+      "crowd_cast": [
+       "grandma",
+       "n_mom",
+       "n_dad",
+       "n_brother"
+      ]
      }
     ]
+   },
+   "seen": {
+    "ham": "family_table"
    }
   },
   {
@@ -340,13 +380,20 @@
        {
         "type": "mascot",
         "who": "earl",
-        "x": 0.5,
+        "x": 0.2,
         "pose": "think",
-        "mood": "stoned"
+        "mood": "confused"
        }
       ],
       "on": "brain",
-      "bg": "toon_neighbordining"
+      "bg": "toon_neighbordining",
+      "crowd": "sit_around:4",
+      "crowd_cast": [
+       "grandma",
+       "n_mom",
+       "n_dad",
+       "n_brother"
+      ]
      },
      {
       "head": "YOUR STOMACH",
@@ -355,14 +402,21 @@
        {
         "type": "mascot",
         "who": "earl",
-        "x": 0.5,
+        "x": 0.2,
         "pose": "eat",
         "prop": "ham",
         "mood": "stoned"
        }
       ],
       "on": "stomach",
-      "bg": "toon_neighbordining"
+      "bg": "toon_neighbordining",
+      "crowd": "sit_around:4",
+      "crowd_cast": [
+       "grandma",
+       "n_mom",
+       "n_dad",
+       "n_brother"
+      ]
      }
     ]
    }
@@ -384,7 +438,7 @@
        {
         "type": "mascot",
         "who": "earl",
-        "x": 0.4,
+        "x": 0.2,
         "pose": "phone",
         "mood": "confused"
        }
@@ -400,6 +454,13 @@
         "from": "MOM",
         "msg": "WHERE ARE YOU??"
        }
+      ],
+      "crowd": "sit_around:4",
+      "crowd_cast": [
+       "grandma",
+       "n_mom",
+       "n_dad",
+       "n_brother"
       ]
      },
      {
@@ -409,7 +470,7 @@
        {
         "type": "mascot",
         "who": "earl",
-        "x": 0.35,
+        "x": 0.2,
         "pose": "recoil",
         "take": "eyes_pop",
         "mood": "shock"
@@ -417,13 +478,19 @@
        {
         "type": "mascot",
         "who": "grandma",
-        "x": 0.68,
+        "x": 0.8,
         "pose": "shrug",
         "mood": "happy"
        }
       ],
       "on": "door",
-      "bg": "toon_neighbordining"
+      "bg": "toon_neighbordining",
+      "crowd": "sit_around:3",
+      "crowd_cast": [
+       "n_mom",
+       "n_dad",
+       "n_brother"
+      ]
      }
     ]
    }
@@ -445,9 +512,16 @@
        {
         "type": "mascot",
         "who": "earl",
-        "x": 0.5,
+        "x": 0.35,
         "pose": "facepalm",
         "mood": "stoned"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.82,
+        "pose": "phone",
+        "mood": "angry"
        }
       ],
       "on": "neighbors",
@@ -476,21 +550,27 @@
        {
         "type": "mascot",
         "who": "earl",
-        "x": 0.35,
-        "pose": "sit",
+        "x": 0.2,
+        "pose": "eat",
         "prop": "ham",
         "mood": "stoned"
        },
        {
         "type": "mascot",
         "who": "grandma",
-        "x": 0.68,
+        "x": 0.8,
         "pose": "hug",
         "mood": "love"
        }
       ],
       "on": "Stay",
-      "bg": "toon_neighbordining"
+      "bg": "toon_neighbordining",
+      "crowd": "sit_around:3",
+      "crowd_cast": [
+       "n_mom",
+       "n_dad",
+       "n_brother"
+      ]
      },
      {
       "head": "OURS NEVER",
@@ -499,21 +579,27 @@
        {
         "type": "mascot",
         "who": "earl",
-        "x": 0.35,
-        "pose": "sit",
+        "x": 0.2,
+        "pose": "eat",
         "prop": "ham",
         "mood": "stoned"
        },
        {
         "type": "mascot",
         "who": "grandma",
-        "x": 0.68,
+        "x": 0.8,
         "pose": "talk",
         "mood": "sad"
        }
       ],
       "on": "visits",
-      "bg": "toon_neighbordining"
+      "bg": "toon_neighbordining",
+      "crowd": "sit_around:3",
+      "crowd_cast": [
+       "n_mom",
+       "n_dad",
+       "n_brother"
+      ]
      }
     ]
    },
@@ -542,14 +628,21 @@
        {
         "type": "mascot",
         "who": "earl",
-        "x": 0.5,
+        "x": 0.2,
         "pose": "cheer",
         "prop": "ham",
         "mood": "stoned"
        }
       ],
       "on": "every",
-      "bg": "toon_neighbordining"
+      "bg": "toon_neighbordining",
+      "crowd": "sit_around:4",
+      "crowd_cast": [
+       "grandma",
+       "n_mom",
+       "n_dad",
+       "n_brother"
+      ]
      }
     ]
    }

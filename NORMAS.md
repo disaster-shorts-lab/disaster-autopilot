@@ -63,5 +63,9 @@ Registro de mejoras y su estado: documento «Registro de mejoras» del proyecto 
   Lo que aparezca se arregla en el motor con su control (lista en `cutaway/tests/test_review_22dec.py`).
 
 ## 7. Antes de lanzar
+- **Nada sale a render hasta que esté todo construido y revisado** (Luis, 23-12-2026 14:27: «antes de mandar el render tienes que crear
+  todas las acciones y todo lo posible para que el vídeo salga bien; tiene que ser el mejor vídeo posible, me da igual que tardes más»):
+  cada acción, sitio, objeto y persona que pide el guion se construye antes; nada dado la vuelta (sillas, mesas, muebles mirando a donde
+  toca), nada que no se lea claro, nadie atravesando nada. Se revisa con fotogramas seguidos de cada plano, no solo con la hoja.
 - Hoja de planos frase a frase: «¿se ve lo que dice?». Cada versión nueva conserva todas las correcciones ya aprobadas.
 - Un render por producción. Ningún render fuera de las producciones programadas sin que Luis lo pida.
