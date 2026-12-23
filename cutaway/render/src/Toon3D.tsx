@@ -2912,7 +2912,7 @@ export function actArms(p0: { pose: string; bt: number }, LA: ArmPair, RA: ArmPa
   // LO GRANDE SE LLEVA CON LAS DOS MANOS (23-12-2026): una bandeja con un pavo colgando de una mano junto a la cadera no se sostiene.
   // Si lleva algo de TWO_HANDS y está de pie, hablando o mirando, lo sujeta delante con los dos antebrazos, a la altura de la barriga.
   const held = (p0 as { prop?: string }).prop;
-  if (held && TWO_HANDS.has(held) && CARRY_IDLE.has(p.pose)) { both((A, s) => { A.sh.rotation.set(-0.5 * e, 0, s * 0.06 * e); A.el.rotation.set(-1.2 * e, 0, -s * 0.42 * e); hold(A, s, 0.3); }); return; }
+  if (held && TWO_HANDS.has(held) && CARRY_IDLE.has(p.pose)) { both((A, s) => { A.sh.rotation.set(-0.5, 0, s * 0.06); A.el.rotation.set(-1.2, 0, -s * 0.42); hold(A, s, 0.3); }); return; }   // sin «subida» al empezar el beat: lo lleva ya cogido (si no, el pavo caía al suelo en cada cambio de frase)
   switch (p.pose) {   // movimientos con los brazos hacia delante (19-12-2026)
     case "punch": { const c = (bt * 3.2) % 1, jab = c < 0.25 ? c / 0.25 : 1 - (c - 0.25) / 0.75;
       RA.sh.rotation.set(-1.5 * e, 0, 0.05); RA.el.rotation.set(-(1 - jab) * 1.7 * e, 0, 0); LA.sh.rotation.set(-0.95 * e, 0, -0.18); LA.el.rotation.set(-1.9 * e, 0, 0); return; }
@@ -3370,7 +3370,7 @@ function bigPoseInner(pose0: string, bt: number, t: number, body: THREE.Object3D
 // En un corte ya vemos la intención del gesto. Frenada suave sin depender del fotograma anterior.
 /** Objetos de mano comunes (18-12-2026) para Earl, Rocco y Gary: `prop` del gráfico mascota. Comida y cosas de la sátira de EE. UU.,
  *  a escala real (la mano mide ~15 cm) y hechos de piezas, como el resto. Cada personaje conserva además los suyos. */
-export const COMMON_PROPS = ["burger", "hotdog", "coffee", "taco", "bag", "megaphone", "trophy", "cash", "popcorn", "foam_finger", "water", "cup", "ring", "diploma", "mic", "ball", "football", "smartphone", "mushroom", "paddle", "duct_tape", "fries", "turkey", "cookies", "ham", "trash_bag", "card", "scanner", "string_lights", "mug", "sample_tray", "bomb", "book", "watering_can", "fishing_rod", "gift"] as const;
+export const COMMON_PROPS = ["burger", "hotdog", "coffee", "taco", "bag", "megaphone", "trophy", "cash", "popcorn", "foam_finger", "water", "cup", "ring", "diploma", "mic", "ball", "football", "smartphone", "mushroom", "paddle", "duct_tape", "fries", "turkey", "cookies", "ham", "trash_bag", "card", "scanner", "string_lights", "mug", "sample_tray", "bomb", "book", "watering_can", "fishing_rod", "gift", "drumstick", "cookie"] as const;
 /** Pala de pickleball (22-12-2026): mango y cara redonda con borde; cuelga de la mano y sigue al brazo. */
 function paddleMesh(k: Kit, parent: THREE.Object3D, y: number) {
   const g = k.group(0, y, 0.08, parent); k.cyl(0.016, 0.016, 0.1, 0x1d1d22, 0, -0.02, 0, g, 8);
@@ -3453,7 +3453,10 @@ function commonProps(k: Kit, el: THREE.Object3D, y = -0.36) {
     k.cyl(0.005, 0.005, 0.7, 0xf4f4f2, 0, ty - 0.35, tz, fishing_rod, 4); k.ball(0.045, 0xd6262e, 0, ty - 0.72, tz, fishing_rod); k.ball(0.04, 0xf4f4f2, 0, ty - 0.68, tz, fishing_rod).scale.y = 0.6; }   // caña de pescar con carrete y sedal
   const gift = g(0.2); { k.box(0.5, 0.4, 0.42, 0xd6262e, 0, 0, 0, 0.03, gift); k.box(0.08, 0.41, 0.43, 0xffd23a, 0, 0, 0, 0.01, gift); k.box(0.51, 0.41, 0.08, 0xffd23a, 0, 0, 0, 0.01, gift);
     [-1, 1].forEach((sd) => { const lp = k.mesh(new THREE.TorusGeometry(0.07, 0.025, 6, 14), 0xffd23a, sd * 0.07, 0.24, 0, 0.005, gift); lp.rotation.y = Math.PI / 2; lp.rotation.x = sd * 0.5; }); }   // el regalo de la abuela: caja roja con lazo dorado
-  const out = { burger, hotdog, coffee, taco, bag, megaphone, trophy, cash, popcorn, foam_finger, water, cup: solo, ring, diploma, mic, ball, football, smartphone, mushroom, paddle, duct_tape, fries, turkey, cookies, ham, trash_bag, card, scanner, string_lights, mug, sample_tray, bomb, book, watering_can, fishing_rod, gift };
+  // muslo de pavo y galleta sueltos (23-12-2026): lo que come quien prueba el pavo o las galletas de otro (antes sacaba una hamburguesa)
+  const drumstick = g(0.09); k.ball(0.07, 0xa85a22, 0, 0.05, 0, drumstick).scale.set(1, 1.35, 1); k.cyl(0.018, 0.018, 0.13, 0xf2ead8, 0, -0.08, 0, drumstick, 8); k.ball(0.028, 0xf2ead8, 0, -0.15, 0, drumstick);
+  const cookie = g(0.09); const ck = k.cyl(0.075, 0.075, 0.02, 0xc98a4a, 0, 0, 0, cookie, 18); ck.rotation.x = Math.PI / 2; [[-0.03, 0.02], [0.03, 0.03], [0.0, -0.03], [0.035, -0.02]].forEach(([x, y]) => k.ball(0.013, 0x4a2a14, x, y, 0.012, cookie));
+  const out = { burger, hotdog, coffee, taco, bag, megaphone, trophy, cash, popcorn, foam_finger, water, cup: solo, ring, diploma, mic, ball, football, smartphone, mushroom, paddle, duct_tape, fries, turkey, cookies, ham, trash_bag, card, scanner, string_lights, mug, sample_tray, bomb, book, watering_can, fishing_rod, gift, drumstick, cookie };
   Object.entries(out).forEach(([n, o]) => { o.visible = false; o.scale.multiplyScalar(1.7); o.userData.upright = !FOLLOW_HAND.has(n); o.userData.propName = n; });   // tamaño de dibujo animado (a escala real no se leían en el móvil)
   return out;
 }
@@ -4808,6 +4811,10 @@ const drop_ = (o: { __nodes?: THREE.Object3D[] } | null) => o?.__nodes?.forEach(
 /** Movimientos de cámara dentro del plano (Luis, 12-12-2026: «cambios de cámara en el mismo plano, mucho dinamismo, dopamina pura»).
  *  Todos mantienen a Earl a su tamaño (≤ 1/3): giran, inclinan o estiran el fondo alrededor de él; los acercamientos fuertes solo van a
  *  objetos (plano de detalle). u = segundos desde el inicio del beat, d = duración del beat. */
+/** PRIMER PLANO CON RÓTULO (23-12-2026, vista previa del vídeo del pavo: la tarjeta «40 MINUTES LEFT» tapaba la gorra y media frente).
+ *  Si el beat lleva un rótulo de franja, la cámara se retira FACE_BAND_BACK m y la cabeza baja hasta quedar por debajo del rótulo. */
+export const FACE_BAND_BACK = 0.55, FACE_BAND_LOW = 120;   // px de más para la gorra, que de cerca abulta más
+let faceBand = false;
 export const FACE_DIST = 1.62;   // m de la cámara a la cara en el primer plano (cuerpo nuevo)
 export const CAM_MOVES = ["orbit", "vertigo", "crane", "dutch", "whip", "crash", "push", "spin", "track", "face"] as const;
 const easeIO = (x: number) => { const v = Math.min(1, Math.max(0, x)); return v * v * (3 - 2 * v); };
@@ -4850,7 +4857,7 @@ function applyMove(c: THREE.PerspectiveCamera, move: string, u: number, d: numbe
     const head = new THREE.Vector3(pivot.x, pivot.y + 0.3, pivot.z), back = c.position.clone().sub(head).setY(0).normalize();   // altura de los ojos de Earl
     // 23-12-2026 (vídeo real de Costco): con el cuerpo nuevo de cabeza grande, a 1,15 m la cara no cabía: se veían solo ojos y nariz, la
     // corona quedaba detrás del titular y el subtítulo tapaba la boca. FACE_DIST deja la cabeza entera entre el titular y los subtítulos.
-    const dist = (has("body_v2") ? FACE_DIST : 1.15) - 0.12 * easeIO(u / q);   // se acerca un poco durante el beat
+    const dist = (has("body_v2") ? FACE_DIST : 1.15) + (faceBand ? FACE_BAND_BACK : 0) - 0.12 * easeIO(u / q);   // se acerca un poco durante el beat
     c.position.copy(head).addScaledVector(back, dist); c.position.y = head.y - 0.08; look.copy(head); look.y += 0.11; c.fov = 66;   // dejar la frente por debajo del titular
   }
   else if (move === "track") { const off = 1.0 * (easeIO(u / q) - 0.5); c.position.x += off; look.x += off; }
@@ -5327,6 +5334,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ punch, lowTitle, name, t: tRaw, op
       if (move) applyMove(c, move, btq, bd, p.clone(), p.clone(), true, room); else { confine(c.position, room); c.lookAt(p); c.updateMatrixWorld(); }
     } else if (move) {
       const look = new THREE.Vector3(0, 0, -1).applyQuaternion(c.quaternion).multiplyScalar(c.position.distanceTo(pivot ?? new THREE.Vector3(0, 1, 0))).add(c.position);
+      faceBand = !!wide;
       applyMove(c, move, btq, bd, pivot ?? look.clone(), look, false, room);
     }
     // Plano y contraplano en las conversaciones (21-12-2026, Luis: «ponte a probar eso»): con `says`, mientras el otro dice su frase la cámara
@@ -5360,7 +5368,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ punch, lowTitle, name, t: tRaw, op
     if (punch && !insert && !stF && !stS && !talkFocus && !move && !hero?.pov && cast.length && cast.length <= 2) punchIn(c, cast, PERSON_M * giantFrame(hero));   // corte de relleno = plano medio (con rótulos de franja también: lo decide InfoScene.bandOnly)
     if (noCaptions() && !insert && !hero?.pov && cast.length && giantK(hero) <= 1) punchIn(c, cast, PERSON_M, NOCAP_K);   // sin subtítulos, el personaje ocupa el hueco de abajo
     if (!insert) { cheatToCamera(e3.root, c); if (e2) cheatToCamera(e2.root, c); }   // la cara, hacia el público (23-12-2026)
-    if (!insert && !hero?.pov) keepHeadsBelowTitle(c, [person ? e3.root : null, person2 && e2 ? e2.root : null], 1920, wide ? OVERLAY_SAFE_Y : lowTitle ? TITLE_CARD_SAFE_Y : undefined);   // nadie con la cabeza debajo del titular
+    if (!insert && !hero?.pov) keepHeadsBelowTitle(c, [person ? e3.root : null, person2 && e2 ? e2.root : null], 1920, wide ? OVERLAY_SAFE_Y + (move === "face" ? FACE_BAND_LOW : 0) : lowTitle ? TITLE_CARD_SAFE_Y : undefined);   // nadie con la cabeza debajo del titular
     // LETRERO DE PARED DETRÁS DEL TITULAR (23-12-2026, pendiente desde el 22-12): en 132 interiores el rótulo del sitio («THANKFUL»,
     // «COOKIE HQ», «FIRST BANK») queda justo en la franja del titular y asomaba cortado por debajo de las letras en casi todos los
     // planos. Cuando su centro cae en esa franja se quita; en los planos donde se ve entero (más abajo o de lado) se queda.

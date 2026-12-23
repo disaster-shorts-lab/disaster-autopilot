@@ -70,7 +70,7 @@ def test_wall_sign_hides_behind_the_headline_and_overlays_clear_the_head():
     assert "(inZone(top) || top.userData.wallSign || top.userData.kind === \"sign\")" in SRC                 # pieza propia: si se funde con el escenario no se puede ocultar
     assert "if (o.userData.wallSign || o.userData.kind === \"sign\") {" in SRC and "export const SIGN_BAND" in SRC
     fr = (src / "Framing.ts").read_text(encoding="utf-8")
-    assert "export const OVERLAY_SAFE_Y = 1010;" in fr and "wide ? OVERLAY_SAFE_Y : lowTitle ? TITLE_CARD_SAFE_Y : undefined" in SRC
+    assert "export const OVERLAY_SAFE_Y = 1010;" in fr and "wide ? OVERLAY_SAFE_Y + (move === \"face\" ? FACE_BAND_LOW : 0) : lowTitle ? TITLE_CARD_SAFE_Y : undefined" in SRC
 
 
 def test_chart_sits_under_the_title_and_no_blurry_paper_on_the_floor():
