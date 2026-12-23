@@ -69,3 +69,17 @@ Registro de mejoras y su estado: documento «Registro de mejoras» del proyecto 
   toca), nada que no se lea claro, nadie atravesando nada. Se revisa con fotogramas seguidos de cada plano, no solo con la hoja.
 - Hoja de planos frase a frase: «¿se ve lo que dice?». Cada versión nueva conserva todas las correcciones ya aprobadas.
 - Un render por producción. Ningún render fuera de las producciones programadas sin que Luis lo pida.
+
+## 8. Acciones y rótulos (23-12-2026, «haz las 20»)
+
+- **Cada acción tiene su figura.** Elige la pose por lo que dice la frase: `panic` (manos a la cabeza), `scream` (manos en las mejillas),
+  `recoil` (manos delante), `shrug`, `cross_arms`, `laugh` (manos a la barriga), `flex`, `stretch` (bostezo), `salute`, `look`, `sneak`,
+  `dance`, `lie` (en el suelo, de lado a cámara). No pongas `cheer` a todo: media historia con los brazos en alto no cuenta nada.
+- **La cara va con la acción.** Sin `mood` (o con `neutral`) la pose trae la suya (reír → alegre, gritar → asustado, besar → enamorado).
+  Escribe `mood` solo cuando la cara deba ser otra.
+- **El acompañante reacciona solo** a lo que hace el protagonista si no le pones `pose` (40 acciones). Pónsela solo si hace otra cosa.
+- **Comer:** con `pose: eat` y su `prop`, mastica y la comida mengua.
+- **Rótulos 2D:** todos van bajo el titular o junto a la cabeza; ninguno tapa el cuerpo ni los subtítulos. No hay que colocarlos a mano.
+- **Primer plano del remate:** si el vídeo no lleva ningún `cam: face`, el último beat lo lleva solo cuando es un plano limpio del
+  protagonista (sin gente, rótulos, objetos cayendo ni vehículo). Mejor ponlo tú donde cae la reacción.
+
