@@ -28,7 +28,7 @@ Registro de mejoras y su estado: documento «Registro de mejoras» del proyecto 
     fotograma, no aparece en el segundo 3.
     El render ya pone los gestos de los dos enteros en el fotograma 0 (antes arrancaban de pie y el gesto llegaba a los 0,3 s):
     elige para el beat 0 las poses del momento más fuerte (`punch` + `fall`, no `stand` + `stand`).
-  - **Segunda imagen antes de la 6.ª palabra** de la escena 1 (otro beat: otra pose, otro plano, lo siguiente que pasa).
+  - Cuándo entra la segunda imagen no es norma: medido en los 57 vídeos reales, que cambie antes o después de 1 s no mueve la retención.
   - **Primera frase de 10 palabras como mucho**, y que diga lo que pasa (mejor afirmación que planteamiento).
   - Los guiones de 95–130 palabras (`length: long`) ya no se planifican: retuvieron 10–20 puntos menos. La duración
     libre sigue, pero cada frase que no hace avanzar el lío se quita.

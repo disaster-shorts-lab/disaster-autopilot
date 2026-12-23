@@ -12,7 +12,7 @@ página con las normas fijas de los dos canales. Manda sobre el texto de cualqui
 - **Arranque (Luis, 23-12: «analiza por qué los vídeos no se están haciendo virales y haz los cambios necesarios»;
   `validate._opening_scene_rules`, bloquea desde el 24-12):** todos los vídeos se quedaban en la tanda de prueba (~1.000 en YouTube,
   ~250 en TikTok, la gente fuera a los 3,5–5,8 s) y todos abrían igual, con el protagonista solo y quieto. Ahora: fotograma 0 con la
-  situación entera (él y lo que provoca el lío), segunda imagen antes de la 6.ª palabra, primera frase ≤10 palabras. `length: long`
+  situación entera (él y lo que provoca el lío), con los gestos ya completos, y primera frase ≤10 palabras. `length: long`
   deja de planificarse. Detalle y cifras en `NORMAS.md` §2. Si falta el personaje, el objeto o la acción para abrir así, se construye.
 - **Objetos narrados** (`validate._object_rules`, bloquea desde el 23-12): el objeto que la frase mete en la historia («brings his own
   recliner», «hide the remote», «rolls in a generator and a hot tub») tiene que estar en la escena (`prop`, `insert`, pieza del sitio o

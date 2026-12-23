@@ -42,16 +42,11 @@ def test_crowd_stage_or_seen_object_count_as_company():
     assert not any("sale solo" in e for e in _errs(ep))
 
 
-def test_second_image_by_word_six():
-    ep = _ep()
-    ep["scenes"][0]["visual"]["beats"][1]["on"] = "tonight"   # palabra 7
-    assert any("segunda imagen" in e for e in _errs(ep))
+def test_no_rule_on_when_the_second_image_enters():
+    """Medido el 23-12 en los 57 vídeos: que la imagen cambie antes o después de 1 s no mueve la retención. No se bloquea por eso."""
     one = _ep()
     one["scenes"][0]["visual"]["beats"].pop()
-    assert any("segunda imagen" in e for e in _errs(one))
-    short = _ep(narration="You tackled Santa. Oops.")
-    short["scenes"][0]["visual"]["beats"].pop()
-    assert not any("segunda imagen" in e for e in _errs(short))
+    assert _errs(one) == []
 
 
 def test_first_sentence_is_short():
