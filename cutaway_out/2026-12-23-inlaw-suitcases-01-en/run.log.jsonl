@@ -1,0 +1,14 @@
+{"ts": "2026-12-23T10:26:09", "event": "episode_valid", "episode": "2026-12-23-inlaw-suitcases-01-en", "scenes": 6, "words": 69}
+{"ts": "2026-12-23T10:26:09", "event": "voice_models_available", "models": ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]}
+{"ts": "2026-12-23T10:26:24", "event": "voice_dialogue", "turns": 3, "voices": {"mom": "Sulafat"}, "secondary_voice": "Iapetus"}
+{"ts": "2026-12-23T10:26:24", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-23T10:26:24", "event": "voice_pauses", "before_s": 31.75, "after_s": 27.94, "removed_s": 3.81, "longest_gap_s": 0.46}
+{"ts": "2026-12-23T10:26:24", "event": "voice_paced", "raw_s": 31.75, "tight_s": 27.94, "tempo": 1.1, "wps": 2.72}
+{"ts": "2026-12-23T10:26:31", "event": "subtitles_forced", "match": 1.0, "words": 69}
+{"ts": "2026-12-23T10:26:31", "event": "voice_acted", "duration_s": 25.67}
+{"ts": "2026-12-23T10:26:31", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-23T10:26:31", "event": "timeline", "method": "forced", "duration_s": 27.17, "cuts": [5.7, 10.43, 15.2, 19.13, 23.07]}
+{"ts": "2026-12-23T10:26:32", "event": "sfx_done", "cam_sfx": false, "punch_sfx": false}
+{"ts": "2026-12-23T10:26:32", "event": "payoff", "at": [23.07]}
+{"ts": "2026-12-23T10:46:42", "event": "render_done", "seconds": 1209.8}
+{"ts": "2026-12-23T10:47:53", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 94.2, "local_moving_pct": 94.2, "dead_pct": 5.8, "longest_dead_s": 0.17, "moving_area_pct": 14.3, "composition_change_s": 1.7, "hard_cuts": 5}, "duration_s": 27.17, "lufs": -15.0, "size_mb": 26.8}
