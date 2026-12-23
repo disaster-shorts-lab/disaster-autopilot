@@ -1,0 +1,27 @@
+{
+  "episode_id": "2026-12-23-giant-cookies-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2c141933bf98afa2f67aef",
+      "cover_s": 6.5
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2c141a9f775da137f0e5f4",
+      "cover_s": 6.5
+    },
+    "youtube": {
+      "ok": true,
+      "via": "direct",
+      "post_id": "b5_GPw9hQMU",
+      "url": "https://youtube.com/shorts/b5_GPw9hQMU",
+      "privacy": "private"
+    }
+  },
+  "due_at": "2026-12-23T22:59:59.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798050839/mayday/episodes/2026-12-23-giant-cookies-01-en/3908824e1458059dbcfa.mp4"
+}
