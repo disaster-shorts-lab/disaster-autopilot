@@ -1,0 +1,559 @@
+{
+ "episode_id": "2026-12-23-wrong-house-01-en",
+ "title": "POV: You Spent Christmas Eve With the Wrong Family",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "mystery",
+ "format": "humor",
+ "upgrades": [
+  "cartoon_face"
+ ],
+ "captions_style": "none",
+ "loop": true,
+ "experiment": "Idea de Luis: Nochebuena fumado en la casa equivocada; prueba cartoon_face; música mystery",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "loop",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "petty_war",
+  "pace": "fast",
+  "music": "mystery",
+  "topic": "us_satire",
+  "title": "pov",
+  "cast": "crowd",
+  "upgrade": "cartoon_face",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "none",
+  "mix": "quiet",
+  "places": "many"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "You show up to Christmas Eve dinner cooked on zaza.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xmasevestreet",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "CHRISTMAS EVE",
+      "hi": "FULLY COOKED",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.38,
+        "pose": "cheer",
+        "prop": "cookies",
+        "mood": "stoned"
+       },
+       {
+        "type": "mascot",
+        "who": "grandma",
+        "x": 0.66,
+        "pose": "wave",
+        "mood": "happy"
+       }
+      ],
+      "on": "show",
+      "bg": "toon_xmasevestreet",
+      "time_of_day": "night",
+      "weather": "snow"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "You walk up to the house and open the door.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xmasevestreet",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU WALK",
+      "hi": "UP TO THE HOUSE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "walk",
+        "prop": "cookies",
+        "path": [
+         [
+          0.5,
+          -2.0
+         ],
+         [
+          0.5,
+          -5.0
+         ]
+        ],
+        "mood": "stoned"
+       }
+      ],
+      "on": "walk",
+      "bg": "toon_xmasevestreet",
+      "time_of_day": "night",
+      "weather": "snow"
+     },
+     {
+      "head": "AND OPEN",
+      "hi": "THE DOOR",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "open_door",
+        "prop": "cookies",
+        "mood": "stoned"
+       }
+      ],
+      "on": "door",
+      "bg": "toon_neighbordining",
+      "door": "swing"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "Grandma. Mom. Dad. Your little brother.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_neighbordining",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "GRANDMA",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.35,
+        "pose": "wave",
+        "mood": "stoned"
+       },
+       {
+        "type": "mascot",
+        "who": "grandma",
+        "x": 0.68,
+        "pose": "hug",
+        "mood": "love"
+       }
+      ],
+      "on": "Grandma",
+      "bg": "toon_neighbordining"
+     },
+     {
+      "head": "MOM",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.35,
+        "pose": "wave",
+        "mood": "stoned"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.68,
+        "pose": "wave",
+        "mood": "happy"
+       }
+      ],
+      "on": "Mom",
+      "bg": "toon_neighbordining"
+     },
+     {
+      "head": "DAD",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.35,
+        "pose": "wave",
+        "mood": "stoned"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "x": 0.68,
+        "pose": "point",
+        "mood": "happy"
+       }
+      ],
+      "on": "Dad",
+      "bg": "toon_neighbordining"
+     },
+     {
+      "head": "YOUR LITTLE",
+      "hi": "BROTHER",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.35,
+        "pose": "wave",
+        "mood": "stoned"
+       },
+       {
+        "type": "mascot",
+        "who": "brother",
+        "x": 0.68,
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ],
+      "on": "brother",
+      "bg": "toon_neighbordining"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "Grandma asks: How was your year, sweetie?",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_neighbordining",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "GRANDMA ASKS",
+      "hi": "HOW WAS YOUR YEAR?",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.35,
+        "pose": "sit",
+        "mood": "stoned"
+       },
+       {
+        "type": "mascot",
+        "who": "grandma",
+        "x": 0.68,
+        "pose": "talk",
+        "mood": "happy"
+       }
+      ],
+      "on": "Grandma",
+      "bg": "toon_neighbordining"
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "grandma",
+     "text": "How was your year, sweetie?"
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "narration": "You stare at the ham for nine minutes.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_neighbordining",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU STARE",
+      "hi": "AT THE HAM",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "sit",
+        "prop": "ham",
+        "mood": "stoned"
+       }
+      ],
+      "on": "stare",
+      "bg": "toon_neighbordining"
+     },
+     {
+      "head": "9 MINUTES",
+      "hi": "LATER",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "sit",
+        "prop": "ham",
+        "mood": "stoned"
+       }
+      ],
+      "on": "nine",
+      "bg": "toon_neighbordining",
+      "timecard": "9 MINUTES LATER"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "Your brain says something is off. Your stomach says ham.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_neighbordining",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOUR BRAIN:",
+      "hi": "SOMETHING'S OFF",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "think",
+        "mood": "stoned"
+       }
+      ],
+      "on": "brain",
+      "bg": "toon_neighbordining"
+     },
+     {
+      "head": "YOUR STOMACH",
+      "hi": "SAYS HAM",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "eat",
+        "prop": "ham",
+        "mood": "stoned"
+       }
+      ],
+      "on": "stomach",
+      "bg": "toon_neighbordining"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "Then your phone buzzes. It's your mom: we're next door, where are you?",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_neighbordining",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOUR PHONE",
+      "hi": "BUZZES",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.4,
+        "pose": "phone",
+        "mood": "confused"
+       }
+      ],
+      "on": "phone",
+      "bg": "toon_neighbordining",
+      "texts": [
+       {
+        "from": "MOM",
+        "msg": "WE'RE NEXT DOOR"
+       },
+       {
+        "from": "MOM",
+        "msg": "WHERE ARE YOU??"
+       }
+      ]
+     },
+     {
+      "head": "WE'RE",
+      "hi": "NEXT DOOR",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.35,
+        "pose": "recoil",
+        "take": "eyes_pop",
+        "mood": "shock"
+       },
+       {
+        "type": "mascot",
+        "who": "grandma",
+        "x": 0.68,
+        "pose": "shrug",
+        "mood": "happy"
+       }
+      ],
+      "on": "door",
+      "bg": "toon_neighbordining"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "These are your neighbors.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xmasevestreet",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THESE ARE",
+      "hi": "YOUR NEIGHBORS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "facepalm",
+        "mood": "stoned"
+       }
+      ],
+      "on": "neighbors",
+      "bg": "toon_xmasevestreet",
+      "time_of_day": "night",
+      "weather": "snow",
+      "stamp": "WRONG HOUSE"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s9",
+   "narration": "Their grandma says: Stay, sweetie. Ours never visits.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_neighbordining",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "STAY,",
+      "hi": "SWEETIE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.35,
+        "pose": "sit",
+        "prop": "ham",
+        "mood": "stoned"
+       },
+       {
+        "type": "mascot",
+        "who": "grandma",
+        "x": 0.68,
+        "pose": "hug",
+        "mood": "love"
+       }
+      ],
+      "on": "Stay",
+      "bg": "toon_neighbordining"
+     },
+     {
+      "head": "OURS NEVER",
+      "hi": "VISITS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.35,
+        "pose": "sit",
+        "prop": "ham",
+        "mood": "stoned"
+       },
+       {
+        "type": "mascot",
+        "who": "grandma",
+        "x": 0.68,
+        "pose": "talk",
+        "mood": "sad"
+       }
+      ],
+      "on": "visits",
+      "bg": "toon_neighbordining"
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "grandma",
+     "text": "Stay, sweetie. Ours never visits."
+    }
+   ],
+   "reveal": true
+  },
+  {
+   "id": "s10",
+   "narration": "Now you go there every year, and that's how",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_neighbordining",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "EVERY YEAR",
+      "hi": "AND THAT'S HOW",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "cheer",
+        "prop": "ham",
+        "mood": "stoned"
+       }
+      ],
+      "on": "every",
+      "bg": "toon_neighbordining"
+     }
+    ]
+   }
+  }
+ ],
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal"
+}
