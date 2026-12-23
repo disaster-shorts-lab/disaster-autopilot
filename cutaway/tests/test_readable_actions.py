@@ -82,3 +82,10 @@ def test_chart_sits_under_the_title_and_no_blurry_paper_on_the_floor():
     y, k = re.search(r"export const CHART_Y = (\d+), CHART_K = ([\d.]+);", info).groups()
     assert int(y) + 190 * float(k) <= 900 and int(y) - 190 * float(k) >= 660      # entre el titular y la cabeza
     assert "fillRect(-18, -24, 36, 48)" not in (src / "Dressing.ts").read_text(encoding="utf-8")
+
+
+def test_crowd_members_cut_by_the_frame_edge_are_removed():
+    """23-12-2026 (vídeo real del apagón): los vecinos de los lados salían con media cara."""
+    assert "export const EDGE_MIN = 0.6, EDGE_HALF_M = 0.38;" in SRC
+    assert "if (f > 0 && f < EDGE_MIN) m.root.visible = false;" in SRC
+    assert 'crowd.act !== "sit_around" && crowd.act !== "lineup"' in SRC       # las filas y los sentados se quedan como están
