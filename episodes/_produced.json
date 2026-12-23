@@ -2142,6 +2142,20 @@
       "prueba": true,
       "status": "cancelled",
       "note": "Prueba no publicada: el render falló"
+    },
+    {
+      "id": "2026-12-23-wrong-house-01-en",
+      "status": "scheduled",
+      "slot": "19:00",
+      "date": "2026-12-23",
+      "hashtag_set": "B",
+      "idea": "Luis",
+      "due_at": "2026-12-23T18:00:00Z",
+      "posts": {
+        "instagram": "6b2be07bcec113a4e076237e",
+        "tiktok": "6b2be07b371954722004d663",
+        "youtube": "https://youtube.com/shorts/09qjLn-7_6s"
+      }
     }
   ],
   "series_pending": []
