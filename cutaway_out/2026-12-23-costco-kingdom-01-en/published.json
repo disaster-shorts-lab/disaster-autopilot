@@ -1,0 +1,20 @@
+{
+  "episode_id": "2026-12-23-costco-kingdom-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2bc3164433b48641e978d4",
+      "cover_s": 11.2
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2bc3164433b48641e978ec",
+      "cover_s": 11.2
+    }
+  },
+  "due_at": "2026-12-23T14:59:18.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798030099/mayday/episodes/2026-12-23-costco-kingdom-01-en/a63b047d6f4aff982e64.mp4"
+}
