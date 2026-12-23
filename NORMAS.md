@@ -19,6 +19,17 @@ Registro de mejoras y su estado: documento «Registro de mejoras» del proyecto 
 - El primer plano lleva a la persona que nombra el gancho («what if your brother…» → el hermano está en el beat 0, haciendo lo que dice
   la frase) y el objeto o la situación del chiste. Nunca el protagonista solo delante de una pared, una pizarra o un fondo vacío.
 - El sitio del primer plano es el de la historia (una fiesta en casa empieza en el salón con la fiesta, no en un sitio genérico).
+- **Por qué manda esto (datos del 12 al 22-12, los dos canales):** YouTube da ~1.000 visitas a cada vídeo y TikTok ~250 (la tanda de
+  prueba) y ninguno pasa de ahí; en TikTok se van a los 3,5 s (Earl) y 5,8 s (Rocco) con cualquier guion. Las 56 aperturas medidas eran
+  iguales: el protagonista solo, de pie, quieto mientras la voz acaba la primera frase; lo que provoca el lío llegaba a los ~2,5 s.
+  Desde el 24-12 el validador lo bloquea (`validate._opening_scene_rules`):
+  - **Fotograma 0 = la situación entera:** el protagonista Y lo que provoca el lío (el otro personaje, gente con `crowd`, un `stage`
+    o el objeto del gancho con `"seen"` en la escena 1), ya en plena acción. Santa ya está placado en la chimenea en el primer
+    fotograma, no aparece en el segundo 3.
+  - **Segunda imagen antes de la 6.ª palabra** de la escena 1 (otro beat: otra pose, otro plano, lo siguiente que pasa).
+  - **Primera frase de 10 palabras como mucho**, y que diga lo que pasa (mejor afirmación que planteamiento).
+  - Los guiones de 95–130 palabras (`length: long`) ya no se planifican: retuvieron 10–20 puntos menos. La duración
+    libre sigue, pero cada frase que no hace avanzar el lío se quita.
 
 ## 3. Planos
 - Plano normal: personaje ≈ 0,40 del alto (Luis, 22-12-2026 19:35, con antes y después; antes ≈ 1/3): zoom ×1,2 sobre los pies
