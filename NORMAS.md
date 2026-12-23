@@ -45,6 +45,10 @@ Registro de mejoras y su estado: documento «Registro de mejoras» del proyecto 
 - Los guiones los escribe Claude. Sin datos reales nunca (`fact: none`). Sin límite de duración: lo que el guion necesite.
 - Vídeos de ir fumado (zaza): ojos muy rojos y cara de bobo marcada (`mood: stoned`).
 
+- En la hoja de planos se busca SIEMPRE, sin que Luis lo pida: cabeza bajo el titular, rótulo sobre la cara o el cuerpo, alguien justo
+  detrás de la cabeza, personaje metido en un mueble, sentado o tumbado donde no hay asiento o cama, gente sin cara, cartel tapado.
+  Lo que aparezca se arregla en el motor con su control (lista en `cutaway/tests/test_review_22dec.py`).
+
 ## 7. Antes de lanzar
 - Hoja de planos frase a frase: «¿se ve lo que dice?». Cada versión nueva conserva todas las correcciones ya aprobadas.
 - Un render por producción. Ningún render fuera de las producciones programadas sin que Luis lo pida.
