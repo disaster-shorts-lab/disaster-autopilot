@@ -1,0 +1,74 @@
+{
+  "episode_id": "2026-12-23-turkey-bomb-01-en",
+  "title": "What If You Cooked The Turkey From A Video?",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 1.0,
+  "duration_s": 24.5,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 3.23
+    },
+    {
+      "id": "s2",
+      "start_s": 3.23,
+      "seconds": 4.0
+    },
+    {
+      "id": "s3",
+      "start_s": 7.23,
+      "seconds": 3.57
+    },
+    {
+      "id": "s4",
+      "start_s": 10.8,
+      "seconds": 2.8
+    },
+    {
+      "id": "s5",
+      "start_s": 13.6,
+      "seconds": 3.3
+    },
+    {
+      "id": "s6",
+      "start_s": 16.9,
+      "seconds": 3.4
+    },
+    {
+      "id": "s7",
+      "start_s": 20.3,
+      "seconds": 4.2
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 0.5,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 93.2,
+      "local_moving_pct": 93.2,
+      "dead_pct": 6.8,
+      "longest_dead_s": 0.1,
+      "moving_area_pct": 17.9,
+      "composition_change_s": 1.75,
+      "hard_cuts": 0
+    },
+    "duration_s": 24.5,
+    "lufs": -14.1,
+    "size_mb": 24.5
+  },
+  "audio_sync": {
+    "cuts": 6,
+    "on_beat_pct": 83.3,
+    "median_offset_ms": 64
+  }
+}
