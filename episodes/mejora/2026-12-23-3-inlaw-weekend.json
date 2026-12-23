@@ -71,7 +71,8 @@
         }
        ],
        "on": "suitcases",
-       "bg": "toon_inlawporch"
+       "bg": "toon_inlawporch",
+       "drop": "suitcases"
       },
       {
        "head": "JUST ONE",
@@ -136,11 +137,7 @@
         }
        ],
        "on": "one",
-       "bg": "toon_inlawden",
-       "calendar": [
-        "THU",
-        "FRI"
-       ]
+       "bg": "toon_inlawden"
       },
       {
        "head": "DAY TWO:",
@@ -162,11 +159,37 @@
         }
        ],
        "on": "two",
+       "bg": "toon_inlawdining"
+      },
+      {
+       "head": "WHO'S",
+       "hi": "RIGHT?",
+       "graphic": [
+        {
+         "type": "mascot",
+         "who": "earl",
+         "x": 0.32,
+         "pose": "plead",
+         "mood": "sad"
+        },
+        {
+         "type": "mascot",
+         "who": "mom",
+         "x": 0.72,
+         "pose": "point",
+         "mood": "smug"
+        }
+       ],
+       "on": "opinions",
        "bg": "toon_inlawdining",
-       "calendar": [
-        "FRI",
-        "SAT"
-       ]
+       "poll": {
+        "q": "WHO'S RIGHT?",
+        "a": [
+         "MOM",
+         "EARL"
+        ],
+        "win": 0
+       }
       }
      ]
     }
@@ -199,7 +222,23 @@
        "timecard": "WEEK 3"
       },
       {
-       "head": "VOTED OUT OF",
+       "head": "EVERYBODY",
+       "hi": "VOTES",
+       "graphic": [
+        {
+         "type": "mascot",
+         "who": "earl",
+         "x": 0.5,
+         "pose": "plead",
+         "mood": "scared"
+        }
+       ],
+       "on": "votes",
+       "bg": "toon_inlawdining",
+       "crowd": "vote:6"
+      },
+      {
+       "head": "OUT OF",
        "hi": "MY BATHROOM",
        "graphic": [
         {
@@ -217,7 +256,7 @@
          "mood": "evil"
         }
        ],
-       "on": "votes",
+       "on": "bathroom",
        "bg": "toon_inlawbath",
        "stamp": "DENIED"
       }
@@ -260,15 +299,34 @@
          "type": "mascot",
          "who": "earl",
          "x": 0.5,
+         "pose": "cover",
+         "mood": "cry"
+        }
+       ],
+       "on": "neighbors",
+       "bg": "toon_inlawporch",
+       "crowd": "offer:5",
+       "time_of_day": "night",
+       "weather": "snow"
+      },
+      {
+       "head": "HOT",
+       "hi": "COCOA",
+       "graphic": [
+        {
+         "type": "mascot",
+         "who": "earl",
+         "x": 0.5,
          "pose": "drink",
          "mood": "cry",
-         "prop": "coffee"
+         "prop": "mug"
         }
        ],
        "on": "cocoa",
        "bg": "toon_inlawporch",
-       "crowd": "stare:5",
-       "time_of_day": "night"
+       "crowd": "offer:5",
+       "time_of_day": "night",
+       "weather": "snow"
       }
      ]
     }
@@ -356,8 +414,22 @@
        ],
        "on": "suitcases",
        "bg": "toon_inlawden",
-       "cam": "face",
-       "drop": "boxes"
+       "drop": "suitcases"
+      },
+      {
+       "head": "ALL",
+       "hi": "ELEVEN",
+       "graphic": [
+        {
+         "type": "mascot",
+         "who": "earl",
+         "x": 0.35,
+         "pose": "facepalm",
+         "mood": "cry"
+        }
+       ],
+       "on": "eleven",
+       "bg": "toon_inlawden"
       }
      ]
     },

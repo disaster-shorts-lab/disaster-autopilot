@@ -59,7 +59,8 @@
          "who": "earl",
          "x": 0.5,
          "pose": "cheer",
-         "mood": "smug"
+         "mood": "smug",
+         "hat": "crown"
         }
        ],
        "on": "sample",
@@ -75,11 +76,13 @@
          "who": "earl",
          "x": 0.5,
          "pose": "flex",
-         "mood": "smug"
+         "mood": "smug",
+         "hat": "crown"
         }
        ],
        "on": "king",
        "bg": "toon_meatthrone",
+       "crowd": "cheer:8",
        "cam": "face"
       }
      ]
@@ -194,11 +197,13 @@
          "who": "earl",
          "x": 0.5,
          "pose": "recoil",
-         "mood": "shock"
+         "mood": "shock",
+         "prop": "hotdog"
         }
        ],
        "on": "lights",
        "bg": "toon_warehouse",
+       "time_of_day": "night",
        "spotlight": true
       },
       {
@@ -208,14 +213,14 @@
         {
          "type": "mascot",
          "who": "earl",
-         "x": 0.5,
+         "x": 0.62,
          "pose": "panic",
          "mood": "scared"
         }
        ],
        "on": "doors",
-       "bg": "toon_warehouse",
-       "stamp": "LOCKED IN"
+       "bg": "toon_warehouseexit",
+       "time_of_day": "night"
       }
      ]
     }
@@ -239,12 +244,31 @@
          "who": "earl",
          "x": 0.5,
          "pose": "eat",
-         "mood": "love"
+         "mood": "love",
+         "prop": "sample_tray"
         }
        ],
        "on": "midnight",
        "bg": "toon_warehouse",
-       "timecard": "12:00 AM"
+       "timecard": "12:00 AM",
+       "time_of_day": "night"
+      },
+      {
+       "head": "EVERY",
+       "hi": "SINGLE ONE",
+       "graphic": [
+        {
+         "type": "mascot",
+         "who": "earl",
+         "x": 0.5,
+         "pose": "cheer",
+         "mood": "happy"
+        }
+       ],
+       "on": "sample",
+       "bg": "toon_warehouse",
+       "drop": "samples",
+       "time_of_day": "night"
       }
      ]
     }
@@ -256,7 +280,7 @@
     "pace": "fast",
     "visual": {
      "kind": "info",
-     "bg": "toon_tpfort",
+     "bg": "toon_towelkingdom",
      "transition": "auto",
      "beats": [
       {
@@ -266,14 +290,16 @@
         {
          "type": "mascot",
          "who": "earl",
-         "x": 0.5,
+         "x": 0.3,
          "pose": "flex",
-         "mood": "happy"
+         "mood": "happy",
+         "hat": "crown"
         }
        ],
        "on": "three",
-       "bg": "toon_tpfort",
-       "timecard": "3:00 AM"
+       "bg": "toon_towelkingdom",
+       "timecard": "3:00 AM",
+       "time_of_day": "night"
       },
       {
        "head": "MADE OF",
@@ -282,13 +308,15 @@
         {
          "type": "mascot",
          "who": "earl",
-         "x": 0.5,
+         "x": 0.3,
          "pose": "cheer",
-         "mood": "smug"
+         "mood": "smug",
+         "hat": "crown"
         }
        ],
        "on": "towels",
-       "bg": "toon_tpfort"
+       "bg": "toon_towelkingdom",
+       "time_of_day": "night"
       }
      ]
     }
@@ -300,7 +328,7 @@
     "pace": "fast",
     "visual": {
      "kind": "info",
-     "bg": "toon_meatthrone",
+     "bg": "toon_towelkingdom",
      "transition": "auto",
      "beats": [
       {
@@ -312,18 +340,21 @@
          "who": "earl",
          "x": 0.32,
          "pose": "give",
-         "mood": "smug"
+         "mood": "smug",
+         "prop": "card",
+         "hat": "crown"
         },
         {
          "type": "mascot",
          "who": "boss",
          "x": 0.72,
-         "pose": "stand",
-         "mood": "angry"
+         "pose": "give",
+         "mood": "angry",
+         "prop": "scanner"
         }
        ],
        "on": "manager",
-       "bg": "toon_meatthrone"
+       "bg": "toon_towelkingdom"
       },
       {
        "head": "IT EXPIRED",
@@ -334,7 +365,9 @@
          "who": "earl",
          "x": 0.32,
          "pose": "recoil",
-         "mood": "shock"
+         "mood": "shock",
+         "prop": "card",
+         "hat": "crown"
         },
         {
          "type": "mascot",
@@ -345,7 +378,7 @@
         }
        ],
        "on": "expired",
-       "bg": "toon_meatthrone",
+       "bg": "toon_towelkingdom",
        "stamp": "EXPIRED",
        "cam": "face"
       }
@@ -360,7 +393,8 @@
   "set_reuse": {
    "meatthrone": "el trono de las se\u00f1oras de las muestras es el reino que acaba teniendo",
    "warehouse": "el almac\u00e9n donde se queda encerrado toda la noche",
-   "tpfort": "el fuerte de papel higi\u00e9nico donde se esconde dentro del almac\u00e9n"
+   "tpfort": "el fuerte de papel higi\u00e9nico donde se esconde dentro del almac\u00e9n",
+   "towelkingdom": "su reino de papel de cocina dentro del almac\u00e9n, donde le pilla el encargado"
   }
  },
  "release": {
