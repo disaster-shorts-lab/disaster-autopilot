@@ -228,7 +228,7 @@
         {
          "type": "mascot",
          "who": "earl",
-         "x": 0.5,
+         "x": 0.28,
          "pose": "plead",
          "mood": "scared"
         }
@@ -429,7 +429,8 @@
         }
        ],
        "on": "eleven",
-       "bg": "toon_inlawden"
+       "bg": "toon_inlawden",
+       "drop": "suitcases"
       }
      ]
     },
