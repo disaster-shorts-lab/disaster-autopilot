@@ -1990,10 +1990,28 @@ def _action_seen(row: tuple, beats: list[dict]) -> bool:
                 return True
             if row[0].startswith("trepar") and g.get("ride") in ("truck", "bar", "table"):   # subirse encima (22-12-2026)
                 return True
+        if _stage_role_shows(row[0], str(b.get("stage") or "")):   # lo hace la gente de la acción (bomberos cenando, 23-12-2026)
+            return True
         act = str(b.get("crowd") or "").split(":")[0]   # lo hace la gente de alrededor (22-12-2026)
         if act and act in _CROWD_SHOWS.get(row[0], ()):
             return True
     return False
+
+
+_STAGE_ROLE_ACTS = {"comer": ("eat",), "beber": ("drink",), "bailar": ("dance",), "aplaudir / celebrar": ("clap", "cheer"), "llorar": ("cry",)}
+
+
+def _stage_role_shows(act: str, spec: str) -> bool:
+    """¿Algún papel del paso de la acción (`stage: nombre:paso`) hace ese gesto? Sin paso, cualquiera de sus pasos."""
+    want = _STAGE_ROLE_ACTS.get(act)
+    if not want or not spec:
+        return False
+    try:
+        st = json.loads(STAGES_FILE.read_text(encoding="utf-8")).get("stages", {}).get(spec.split(":")[0]) or {}
+    except (OSError, ValueError):
+        return False
+    step = spec.split(":")[1] if ":" in spec else None
+    return any(g in want for s in st.get("steps") or [] if step in (None, s.get("n")) for g in (s.get("roles") or {}).values())
 
 
 _CROWD_SHOWS = {"gritar": ("panic", "cheer", "chant"), "bailar": ("dance", "follow"), "reírse": ("laugh",), "aplaudir / celebrar": ("clap", "cheer", "dance"),
