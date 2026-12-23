@@ -1,0 +1,392 @@
+{
+ "episode_id": "2026-12-23-wrap-2358-01-en",
+ "title": "What If You Wrapped Every Gift At 11:58 PM?",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "stadium",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "none",
+ "loop": true,
+ "experiment": "E1 envolver a \u00faltima hora; \u00fanico cambio: t\u00edtulo What If frente al POV",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "loop",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "petty_war",
+  "pace": "fast",
+  "music": "stadium",
+  "topic": "us_satire",
+  "title": "what_if",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "none",
+  "mix": "quiet",
+  "places": "many"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "It's 11:58 PM and you wrapped nothing.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xmasden",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "11:58 PM",
+      "hi": "ON CHRISTMAS EVE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "panic",
+        "mood": "scared",
+        "prop": "duct_tape"
+       }
+      ],
+      "on": "It's",
+      "bg": "toon_xmasden",
+      "time_of_day": "night",
+      "drop": "presents"
+     },
+     {
+      "head": "YOU WRAPPED",
+      "hi": "NOTHING",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "facepalm",
+        "mood": "shock"
+       }
+      ],
+      "on": "you",
+      "bg": "toon_xmasden",
+      "time_of_day": "night",
+      "timecard": "11:58 PM"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "The only open store is a gas station.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_gasstation",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE ONLY",
+      "hi": "OPEN STORE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "run",
+        "mood": "scared"
+       }
+      ],
+      "on": "only",
+      "bg": "toon_gasstation",
+      "time_of_day": "night"
+     },
+     {
+      "head": "IS A",
+      "hi": "GAS STATION",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "shrug",
+        "mood": "confused"
+       }
+      ],
+      "on": "gas",
+      "bg": "toon_gasstation",
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "You buy all their duct tape and a hot dog.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_gasstation",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "ALL THEIR",
+      "hi": "DUCT TAPE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "give",
+        "mood": "evil",
+        "prop": "duct_tape"
+       }
+      ],
+      "on": "buy",
+      "bg": "toon_gasstation",
+      "time_of_day": "night",
+      "receipt": [
+       [
+        "DUCT TAPE x6",
+        "$42"
+       ],
+       [
+        "HOT DOG",
+        "$3"
+       ]
+      ]
+     },
+     {
+      "head": "AND A",
+      "hi": "HOT DOG",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "eat",
+        "mood": "happy",
+        "prop": "hotdog"
+       }
+      ],
+      "on": "hot",
+      "bg": "toon_gasstation",
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "The tape fights back. You fight harder.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xmasden",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE TAPE",
+      "hi": "FIGHTS BACK",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "pull",
+        "mood": "angry",
+        "prop": "duct_tape"
+       }
+      ],
+      "on": "tape",
+      "bg": "toon_xmasden",
+      "time_of_day": "night"
+     },
+     {
+      "head": "YOU FIGHT",
+      "hi": "HARDER",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "punch",
+        "mood": "angry"
+       }
+      ],
+      "on": "harder",
+      "bg": "toon_xmasden",
+      "time_of_day": "night",
+      "fx": "boom"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "You wrap the TV, the couch and yourself.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xmasden",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU WRAP",
+      "hi": "EVERYTHING",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "spin",
+        "mood": "evil",
+        "prop": "duct_tape"
+       }
+      ],
+      "on": "wrap",
+      "bg": "toon_xmasden",
+      "time_of_day": "night",
+      "tv": "WRAPPED"
+     },
+     {
+      "head": "EVEN",
+      "hi": "YOURSELF",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "shrug",
+        "mood": "smug",
+        "outfit": {
+         "kind": "armor"
+        }
+       }
+      ],
+      "on": "yourself",
+      "bg": "toon_xmasden",
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "Christmas morning, the whole family unwraps you.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xmasden",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "CHRISTMAS",
+      "hi": "MORNING",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "shock",
+        "outfit": {
+         "kind": "armor"
+        }
+       }
+      ],
+      "on": "morning",
+      "bg": "toon_xmasden",
+      "crowd": "stare:7",
+      "calendar": [
+       "DEC 24",
+       "DEC 25"
+      ]
+     },
+     {
+      "head": "THE FAMILY",
+      "hi": "UNWRAPS YOU",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ],
+      "on": "unwraps",
+      "bg": "toon_xmasden",
+      "crowd": "clap:7"
+     }
+    ]
+   },
+   "reveal": true
+  },
+  {
+   "id": "s7",
+   "narration": "Now you're their favorite gift, and that's exactly why",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xmasden",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "FAVORITE",
+      "hi": "GIFT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "bow",
+        "mood": "smug"
+       }
+      ],
+      "on": "favorite",
+      "bg": "toon_xmasden",
+      "crowd": "cheer:7",
+      "drop": "presents"
+     },
+     {
+      "head": "EXACTLY",
+      "hi": "WHY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "shrug",
+        "mood": "happy"
+       }
+      ],
+      "on": "exactly",
+      "bg": "toon_xmasden",
+      "time_of_day": "night"
+     }
+    ]
+   }
+  }
+ ],
+ "variety_exception": "Luis 12-12-2026: solo v\u00eddeos de humor en 3D hasta nuevo aviso (norma fija), todos infographic/comedy",
+ "set_reuse": {
+  "xmasden": "el sal\u00f3n de Earl en Nochebuena donde envuelve todo y la familia le desenvuelve",
+  "gasstation": "la gasolinera, la \u00fanica tienda abierta a las 23:58"
+ }
+}

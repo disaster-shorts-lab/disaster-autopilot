@@ -1,0 +1,276 @@
+{
+ "episode_id": "2026-12-23-ice-rink-01-en",
+ "title": "POV: Your First Time Ice Skating At Christmas",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "dread",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "none",
+ "loop": true,
+ "experiment": "E37 pista de hielo; \u00fanico cambio: m\u00fasica dread",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "loop",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "petty_war",
+  "pace": "fast",
+  "music": "dread",
+  "topic": "us_satire",
+  "title": "pov",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "none",
+  "mix": "quiet",
+  "places": "many"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "You're on the ice for three seconds and falling.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_icerink",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "FIRST TIME",
+      "hi": "ON ICE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "fall",
+        "mood": "scared"
+       }
+      ],
+      "on": "You're",
+      "bg": "toon_icerink",
+      "crowd": "stare:10",
+      "time_of_day": "night"
+     },
+     {
+      "head": "3 SECONDS",
+      "hi": "AND FALLING",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "panic",
+        "mood": "shock"
+       }
+      ],
+      "on": "ice",
+      "bg": "toon_icerink",
+      "crowd": "laugh:10",
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "You grab a stranger. The stranger grabs another stranger.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_icerink",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU GRAB",
+      "hi": "A STRANGER",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "grab",
+        "mood": "scared"
+       }
+      ],
+      "on": "grab",
+      "bg": "toon_icerink",
+      "crowd": "follow:3",
+      "time_of_day": "night"
+     },
+     {
+      "head": "WHO GRABS",
+      "hi": "ANOTHER ONE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "run",
+        "mood": "scared"
+       }
+      ],
+      "on": "another",
+      "bg": "toon_icerink",
+      "crowd": "follow:8",
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "Now forty skaters are spinning behind you.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_icerink",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "40 SKATERS",
+      "hi": "BEHIND YOU",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "spin",
+        "mood": "happy"
+       }
+      ],
+      "on": "forty",
+      "bg": "toon_icerink",
+      "crowd": "follow:20",
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "You crash straight into the giant Christmas tree.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_icerink",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "STRAIGHT INTO",
+      "hi": "THE TREE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "fall",
+        "mood": "shock",
+        "take": "flat"
+       }
+      ],
+      "on": "crash",
+      "bg": "toon_icerink",
+      "time_of_day": "night",
+      "fx": "boom"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "Ornaments rain down on the whole rink.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_icerink",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "ORNAMENTS",
+      "hi": "EVERYWHERE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "cover",
+        "mood": "scared"
+       }
+      ],
+      "on": "Ornaments",
+      "bg": "toon_icerink",
+      "crowd": "panic:14",
+      "drop": "balls",
+      "time_of_day": "night"
+     }
+    ]
+   },
+   "reveal": true
+  },
+  {
+   "id": "s6",
+   "narration": "Now you're the official tree topper, and that's exactly why",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_icerink",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE NEW",
+      "hi": "TREE TOPPER",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "cheer",
+        "mood": "smug"
+       }
+      ],
+      "on": "official",
+      "bg": "toon_icerink",
+      "crowd": "clap:14",
+      "achievement": "OFFICIAL TREE TOPPER",
+      "time_of_day": "night"
+     },
+     {
+      "head": "EXACTLY",
+      "hi": "WHY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "shrug",
+        "mood": "happy"
+       }
+      ],
+      "on": "exactly",
+      "bg": "toon_icerink",
+      "time_of_day": "night"
+     }
+    ]
+   }
+  }
+ ],
+ "variety_exception": "Luis 12-12-2026: solo v\u00eddeos de humor en 3D hasta nuevo aviso (norma fija), todos infographic/comedy"
+}

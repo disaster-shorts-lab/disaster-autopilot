@@ -1,0 +1,323 @@
+{
+ "episode_id": "2026-12-23-lights-war-01-en",
+ "title": "POV: Your Neighbor Started A Christmas Light War",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "stadium",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "none",
+ "loop": true,
+ "experiment": "E13 guerra de luces; \u00fanico cambio: ritmo beat_pause con espiral y vecino burl\u00f3n",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "loop",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "petty_war",
+  "pace": "beat_pause",
+  "music": "stadium",
+  "topic": "us_satire",
+  "title": "pov",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "none",
+  "mix": "quiet",
+  "places": "many"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "Brayden next door put up more lights than you.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xmasyard_on",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "BRAYDEN",
+      "hi": "NEXT DOOR",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.32,
+        "pose": "point",
+        "mood": "angry"
+       },
+       {
+        "type": "mascot",
+        "who": "mocker",
+        "x": 0.72,
+        "pose": "cheer",
+        "mood": "smug"
+       }
+      ],
+      "on": "Brayden",
+      "bg": "toon_xmasyard_on",
+      "time_of_day": "night"
+     },
+     {
+      "head": "PUT UP",
+      "hi": "MORE LIGHTS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.32,
+        "pose": "punch",
+        "mood": "angry"
+       },
+       {
+        "type": "mascot",
+        "who": "mocker",
+        "x": 0.72,
+        "pose": "laugh",
+        "mood": "smug"
+       }
+      ],
+      "on": "put",
+      "bg": "toon_xmasyard_on",
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "So you buy forty thousand bulbs at midnight.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_warehouse",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "40,000 BULBS",
+      "hi": "AT MIDNIGHT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "give",
+        "mood": "evil",
+        "prop": "bag"
+       }
+      ],
+      "on": "buy",
+      "bg": "toon_warehouse",
+      "timecard": "12:00 AM",
+      "drop": "boxes"
+     },
+     {
+      "head": "THE",
+      "hi": "RECEIPT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "recoil",
+        "mood": "shock",
+        "prop": "bag"
+       }
+      ],
+      "on": "midnight",
+      "bg": "toon_warehouse",
+      "receipt": [
+       [
+        "BULBS",
+        "40,000"
+       ],
+       [
+        "TOTAL",
+        "$9,999"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "Brayden hires a whole choir to sing at your door.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_suburbstreet",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "BRAYDEN HIRES",
+      "hi": "A CHOIR",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.32,
+        "pose": "cover",
+        "mood": "angry"
+       },
+       {
+        "type": "mascot",
+        "who": "mocker",
+        "x": 0.72,
+        "pose": "point",
+        "mood": "smug"
+       }
+      ],
+      "on": "choir",
+      "bg": "toon_suburbstreet",
+      "crowd": "chant:12",
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "You plug in everything. The whole street goes dark.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xmasyard_on",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU PLUG IN",
+      "hi": "EVERYTHING",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "pull",
+        "mood": "evil"
+       }
+      ],
+      "on": "plug",
+      "bg": "toon_xmasyard_on",
+      "time_of_day": "night",
+      "fx": "zap"
+     },
+     {
+      "head": "THE WHOLE STREET",
+      "hi": "GOES DARK",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ],
+      "on": "street",
+      "bg": "toon_xmasyard_blackout",
+      "time_of_day": "night",
+      "spotlight": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "Fifty neighbors stand in the dark and boo at you.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_suburbstreet",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "50 NEIGHBORS",
+      "hi": "BOO AT YOU",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "shrug",
+        "mood": "scared"
+       }
+      ],
+      "on": "neighbors",
+      "bg": "toon_suburbstreet",
+      "crowd": "point:14",
+      "time_of_day": "night"
+     }
+    ]
+   },
+   "reveal": true
+  },
+  {
+   "id": "s6",
+   "narration": "Next Christmas, Brayden rents the Moon, and that's exactly why",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xmasden",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "BRAYDEN RENTS",
+      "hi": "THE MOON",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "facepalm",
+        "mood": "sad"
+       }
+      ],
+      "on": "Moon",
+      "bg": "toon_xmasden",
+      "news": "LOCAL MAN RENTS THE MOON FOR LIGHTS"
+     },
+     {
+      "head": "EXACTLY",
+      "hi": "WHY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "shrug",
+        "mood": "bored"
+       }
+      ],
+      "on": "exactly",
+      "bg": "toon_xmasden"
+     }
+    ]
+   }
+  }
+ ],
+ "variety_exception": "Luis 12-12-2026: solo v\u00eddeos de humor en 3D hasta nuevo aviso (norma fija), todos infographic/comedy",
+ "set_reuse": {
+  "xmasyard": "la casa de Earl con las luces de Navidad, donde empieza y estalla la guerra",
+  "suburbstreet": "la calle de los vecinos que se queda a oscuras",
+  "warehouse": "el almac\u00e9n donde compra las bombillas a medianoche",
+  "xmasden": "el sal\u00f3n de Earl en Navidad, donde lee la noticia del final"
+ }
+}
