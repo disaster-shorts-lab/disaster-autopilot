@@ -2113,7 +2113,7 @@
       "id": "2026-12-23-turkey-video-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "cancelled",
       "render_run": 51278037905,
       "render": {
         "qa": "passed",
@@ -2140,7 +2140,7 @@
       "id": "2026-12-23-costco-locked-01-en",
       "lane": "test",
       "prueba": true,
-      "status": "not_published",
+      "status": "cancelled",
       "note": "Prueba no publicada: el render falló"
     }
   ],
