@@ -93,3 +93,6 @@ Registro de mejoras y su estado: documento «Registro de mejoras» del proyecto 
   en los cortes de relleno el motor lo hace solo cuando la frase nombra el objeto. Para objetos del decorado sigue siendo `insert`.
 - **El objeto reacciona:** con `recoil`, `scream`, `panic`, `jump`, `fall` o `cover` lo que lleva da un bote y se ladea; corriendo, se bambolea.
 - **Sentados a la mesa:** quien se sienta en una silla con mesa va sobre un cojín, para que la comida no le tape la cara. No hay que hacer nada.
+- **Más detalles automáticos (24-12-2026):** dar algo (`give` con `prop` y un segundo personaje sin objeto) lo entrega de mano a mano;
+  si los dos llevan bebida y él hace `cheer`, brindan; al caerse (`fall`, `lie`) se le cae lo que lleva; `phone` deja el móvil a la oreja;
+  `write` sin objeto saca una libreta. Si el titular nombra a alguien de `crowd_cast` («Mom», «Dad»), una flecha lo señala.
