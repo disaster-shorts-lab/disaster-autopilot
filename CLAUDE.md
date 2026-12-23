@@ -444,7 +444,7 @@ ciclo nuevo. Cualquier sesión que mejore el motor a mano: mira el candado antes
   correr (3 copias, polvo al arrancar y remolino en las piernas), nube de humo «¡puf!» al cambiar de traje y en el `transform` de `powerup`,
   cámara en mano (pánico, huir, sustos), cambio de enfoque al que habla con dos personajes, y boca según el sonido (O, E, M, A; `Speech.visemeAt`).
   En la mascota: `"take": "eyes_pop|jaw_drop|steam|heart_eyes|money_eyes|flat"` (reacciones extremas; `flat` = aplastado como una tortita y
-  vuelve con «boing»), `"ride": "cart|scooter|bumper|golf"` (va dentro del vehículo y se mueve con walk/run/path) y `"sign": "TEXTO"` (cartel
+  vuelve con «boing»), `"ride": "cart|scooter|bumper|golf"` (va dentro del vehículo y se mueve con walk/run/path; `chimney` = atascado en una chimenea de ladrillo hasta la cintura, 23-12-2026) y `"sign": "TEXTO"` (cartel
   en la mano, ≤ 18). En el beat: `"slowmo": true` (acción a 1/4 con la cámara girando; no con freeze), `"smash": "vase|tv|cake|plate"` (se
   rompe en pedazos a los 0,25 s sobre una mesita a su lado), `"tv": "TEXTO"` (tele con el chiste, ≤ 22), `"panels": 2|3` (viñetas de cómic
   con primer plano y otro ángulo) y `"texts": [{"from": "MOM", "msg": "WHERE ARE YOU"}]` (1–3 notificaciones del móvil con su «ding»).
