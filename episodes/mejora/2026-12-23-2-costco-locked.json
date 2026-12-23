@@ -285,25 +285,7 @@
      "beats": [
       {
        "head": "BY 3 AM",
-       "hi": "A KINGDOM",
-       "graphic": [
-        {
-         "type": "mascot",
-         "who": "earl",
-         "x": 0.3,
-         "pose": "flex",
-         "mood": "happy",
-         "hat": "crown"
-        }
-       ],
-       "on": "three",
-       "bg": "toon_towelkingdom",
-       "timecard": "3:00 AM",
-       "time_of_day": "night"
-      },
-      {
-       "head": "MADE OF",
-       "hi": "PAPER TOWELS",
+       "hi": "A PAPER TOWEL KINGDOM",
        "graphic": [
         {
          "type": "mascot",
@@ -314,7 +296,7 @@
          "hat": "crown"
         }
        ],
-       "on": "towels",
+       "on": "kingdom",
        "bg": "toon_towelkingdom",
        "time_of_day": "night"
       }
