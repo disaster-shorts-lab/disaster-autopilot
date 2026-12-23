@@ -52,7 +52,7 @@ export const bandOnly = (b: unknown): boolean => { const o = (b ?? {}) as Record
 const NO_FACE_POSES = ["lie", "sit", "fall", "run", "walk", "kneel", "hide", "bow", "sleep", "dead", "faint", "spin", "dance"];
 export const autoFaceOk = (b: unknown, gr: Record<string, unknown>[], bg: string): boolean => {
   const o = (b ?? {}) as Record<string, unknown>, cast = gr.filter((g) => g.type === "mascot");
-  return bg.startsWith("toon_") && cast.length === 1 && !overlay2d(b) && !o.crowd && !o.stage && !o.insert && !o.shows && !o.drop && !cast[0].ride && !cast[0].pov
+  return bg.startsWith("toon_") && cast.length === 1 && !overlay2d(b) && !o.crowd && !o.stage && !o.insert && !o.shows && !o.drop && !cast[0].ride && !cast[0].pov && !cast[0].scale
     && !NO_FACE_POSES.includes(String(cast[0].pose ?? "")) && gr.every((g) => g.type === "mascot");
 };
 export const OVERLAY_KEYS = ["stamp", "vs", "chat", "rating", "receipt", "call", "typing", "gps", "calendar", "poll", "chart", "timecard", "loading", "travel", "texts", "freeze", "panels", "achievement", "news"] as const;
