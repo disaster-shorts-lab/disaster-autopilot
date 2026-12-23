@@ -1,0 +1,20 @@
+{
+  "episode_id": "2026-12-23-inlaw-suitcases-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2bc3eaeabbcce40bd33f84",
+      "cover_s": 0.5
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2bc3ea4433b48641e9c7b0",
+      "cover_s": 0.5
+    }
+  },
+  "due_at": "2026-12-23T16:59:50.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798030311/mayday/episodes/2026-12-23-inlaw-suitcases-01-en/17054f614ee3d80f644e.mp4"
+}
