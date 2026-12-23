@@ -80,3 +80,9 @@ def test_entrar_por_la_puerta_de_cerca_y_ojos_saltones_con_compania():
     assert 'if (door === "enter" && !insert && cast.length === 1 && move !== "face") followIn(c, cast[0], PERSON_M);' in SRC
     cartoon = (Path(__file__).resolve().parents[1] / "render" / "src" / "Cartoon.ts").read_text(encoding="utf-8")
     assert "export const EYES_NEAR: [number, number] = [0.7, 0.45];" in cartoon and "setTakeNear(!!person2);" in SRC
+
+
+def test_moto_de_agua_con_forma_de_moto_de_agua():
+    cartoon = (Path(__file__).resolve().parents[1] / "render" / "src" / "Cartoon.ts").read_text(encoding="utf-8")
+    jet = cartoon.split('kind === "jetski") {')[1][:2600]
+    assert "ConeGeometry" in jet and "parabrisas" in jet and "asiento" in jet     # proa en punta, parabrisas y asiento

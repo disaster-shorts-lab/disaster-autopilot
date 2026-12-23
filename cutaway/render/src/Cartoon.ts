@@ -292,9 +292,20 @@ export function buildRide(scene: THREE.Scene, kind: string) {
   } else if (kind === "jetski") {   // moto de agua de pie (23-12-2026, el regalo de la abuela): casco amarillo y blanco, manillar, y hielo que sale disparado detrás
     lift = 0.33; const yel = toon(0xffc21a), wht = toon(0xf4f4f2); g.scale.setScalar(0.68);
     const ball = (r: number, m: THREE.Material, x: number, y: number, z: number, sx: number, sy: number, sz: number) => { const o = new THREE.Mesh(new THREE.SphereGeometry(r, 24, 14), m); o.position.set(x, y, z); o.scale.set(sx, sy, sz); o.castShadow = true; g.add(o); return o; };
-    ball(1, wht, 0, 0.22, 0, 0.48, 0.24, 1.25); ball(1, yel, 0, 0.36, 0.05, 0.44, 0.17, 1.12); ball(1, red, 0, 0.3, 0.55, 0.46, 0.12, 0.55);   // casco redondeado: blanco abajo, amarillo arriba y franja roja delante
+    // CASCO CON FORMA DE MOTO DE AGUA (23-12-2026, vista previa de «la abuela en moto de agua»: tres elipses planas se leían como un huevo
+    // frito o una pulidora). Quilla blanca con la proa en punta y levantada, cubierta amarilla, capó alto delante, parabrisas, asiento
+    // detrás de él, franjas rojas a los lados y tobera atrás.
+    ball(1, wht, 0, 0.24, -0.12, 0.5, 0.26, 1.12);
+    { const bow = new THREE.Mesh(new THREE.ConeGeometry(0.5, 1.0, 20), wht); bow.rotation.x = Math.PI / 2 - 0.16; bow.position.set(0, 0.32, 1.2); bow.scale.set(1, 1, 0.5); bow.castShadow = true; g.add(bow);
+      const nose = new THREE.Mesh(new THREE.ConeGeometry(0.4, 0.85, 20), yel); nose.rotation.x = Math.PI / 2 - 0.2; nose.position.set(0, 0.47, 1.1); nose.scale.set(1, 1, 0.45); g.add(nose); }
+    ball(1, yel, 0, 0.44, 0.0, 0.43, 0.2, 1.0);
+    ball(1, yel, 0, 0.68, 0.66, 0.31, 0.3, 0.52);   // capó
+    { const ws = box(0.42, 0.26, 0.04, toon(0x24384c), 0, 1.0, 0.7); ws.rotation.x = -0.5; }   // parabrisas
+    box(0.3, 0.16, 0.5, dark, 0, 0.64, -0.6); box(0.32, 0.14, 0.14, dark, 0, 0.7, -0.84);   // asiento y su respaldo
+    [-1, 1].forEach((sx) => { const st = box(0.03, 0.11, 1.7, red, sx * 0.45, 0.36, 0.0); void st; });   // franjas
+    box(0.22, 0.12, 0.12, dark, 0, 0.3, -1.1);   // tobera
     box(0.5, 0.06, 1.0, dark, 0, 0.5, -0.15);   // plataforma para ir de pie (él va en el centro)
-    const pod = ball(1, yel, 0, 0.62, 0.62, 0.22, 0.2, 0.3); void pod; const col = box(0.1, 1.15, 0.1, dark, 0, 1.12, 0.52); col.rotation.x = -0.22;
+    const col = box(0.1, 0.95, 0.1, dark, 0, 1.22, 0.5); col.rotation.x = -0.22;
     box(0.78, 0.06, 0.06, dark, 0, 1.68, 0.4); box(0.11, 0.11, 0.11, red, -0.4, 1.68, 0.4); box(0.11, 0.11, 0.11, red, 0.4, 1.68, 0.4);   // manillar a la altura de sus manos
     const spray = [...Array(10)].map((_, i) => { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(0.07 + 0.03 * (i % 3), 0), toon(0xdff2ff)); g.add(m); return m; });
     wheels.length = 0; const upd = (d: number) => spray.forEach((m, i) => { const u = (d * 0.9 + i / 10) % 1; m.position.set(0.45 * Math.sin(i * 2.3) * (0.4 + u), 0.15 + 0.7 * u - 0.9 * u * u, -1.3 - 1.4 * u); m.scale.setScalar(1 - u * 0.7); });
