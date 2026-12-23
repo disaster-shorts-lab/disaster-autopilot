@@ -1,0 +1,11 @@
+{"ts": "2026-12-23T17:59:37", "event": "episode_valid", "episode": "2026-12-23-grandma-jetski-01-en", "scenes": 7, "words": 50}
+{"ts": "2026-12-23T17:59:38", "event": "voice_models_available", "models": ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]}
+{"ts": "2026-12-23T17:59:45", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-23T17:59:45", "event": "voice_pauses", "before_s": 16.99, "after_s": 15.78, "removed_s": 1.21, "longest_gap_s": 0.46}
+{"ts": "2026-12-23T17:59:45", "event": "voice_paced", "raw_s": 16.99, "tight_s": 15.78, "tempo": 1.0, "wps": 3.17}
+{"ts": "2026-12-23T17:59:51", "event": "subtitles_forced", "match": 0.98, "words": 50}
+{"ts": "2026-12-23T17:59:51", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-23T17:59:51", "event": "timeline", "method": "forced", "duration_s": 16.47, "cuts": [3.7, 5.1, 6.5, 8.43, 10.37, 11.93]}
+{"ts": "2026-12-23T17:59:53", "event": "sfx_done", "cam_sfx": false, "punch_sfx": false}
+{"ts": "2026-12-23T18:20:22", "event": "render_done", "seconds": 1228.7}
+{"ts": "2026-12-23T18:21:42", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 95.9, "local_moving_pct": 95.9, "dead_pct": 4.1, "longest_dead_s": 0.17, "moving_area_pct": 18.9, "composition_change_s": 1.49, "hard_cuts": 1}, "duration_s": 16.47, "lufs": -14.2, "size_mb": 19.9}
