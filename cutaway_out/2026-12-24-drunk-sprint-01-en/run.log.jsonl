@@ -1,0 +1,13 @@
+{"ts": "2026-12-24T05:18:18", "event": "episode_valid", "episode": "2026-12-24-drunk-sprint-01-en", "scenes": 16, "words": 191}
+{"ts": "2026-12-24T05:18:18", "event": "voice_models_available", "models": ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]}
+{"ts": "2026-12-24T05:18:18", "event": "voice_interactions_failed", "model": "gemini-3.8-flash-tts", "error": "Error code: 429 - {'error': {'message': 'Rate limit exceeded for model gemini-3.8-flash-tts (limit: 10 requests per day on Free Tier). Please retry in 2h41m41s or upgrade your tier at https://aistudio.google.com/rate-limit.', 'code': 'too_many_requests'}}"}
+{"ts": "2026-12-24T05:18:19", "event": "voice_rate_limited", "model": "gemini-3.8-flash-tts", "wait_s": 15, "error": "interactions: Error code: 429 - {'error': {'message': 'Rate limit exceeded for model gemini-3.8-flash-tts (limit: 10 requests per day on Free Tier). Please retry in 2h41m41s or upgrade your tier at ht"}
+{"ts": "2026-12-24T05:18:48", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-24T05:18:48", "event": "voice_pauses", "before_s": 49.29, "after_s": 46.04, "removed_s": 3.25, "longest_gap_s": 0.4}
+{"ts": "2026-12-24T05:18:48", "event": "voice_paced", "raw_s": 49.29, "tight_s": 46.04, "tempo": 1.0, "wps": 4.15}
+{"ts": "2026-12-24T05:18:54", "event": "subtitles_forced", "match": 0.99, "words": 191}
+{"ts": "2026-12-24T05:18:54", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-24T05:18:54", "event": "timeline", "method": "forced", "duration_s": 46.97, "cuts": [1.6, 5.57, 8.57, 10.37, 13.43, 17.27, 20.73, 22.97, 25.53, 27.6, 30.87, 33.73, 36.83, 39.3, 44.33]}
+{"ts": "2026-12-24T05:18:57", "event": "sfx_done", "cam_sfx": false, "punch_sfx": false}
+{"ts": "2026-12-24T05:43:27", "event": "render_done", "seconds": 1470.8}
+{"ts": "2026-12-24T05:45:27", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 69.5, "local_moving_pct": 68.5, "dead_pct": 30.5, "longest_dead_s": 0.1, "moving_area_pct": 23.2, "composition_change_s": 1.51, "hard_cuts": 5}, "duration_s": 46.97, "lufs": -14.2, "size_mb": 51.3}
