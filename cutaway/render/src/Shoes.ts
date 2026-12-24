@@ -17,9 +17,9 @@ const round = (t: number, a = 0.17, b = 0.27) => (t < a ? Math.sqrt(Math.max(0, 
 export const footprint = (t: number) => through(PRINT, t) * round(t);
 
 /** Cuerpo cerrado hecho de secciones a lo largo del pie: `at(t)` da el medio ancho, el alto y a qué altura apoya cada una. */
-function loft(z0: number, z1: number, at: (t: number) => [number, number, number], N = 18, M = 16): THREE.BufferGeometry {
+function loft(z0: number, z1: number, at: (t: number) => [number, number, number], under = 0.012, N = 18, M = 16): THREE.BufferGeometry {
   const pos: number[] = [], idx: number[] = [], ts = [...Array(N + 1)].map((_, i) => 0.5 - 0.5 * Math.cos((i / N) * Math.PI));   // más secciones en los extremos, que es donde se redondea
-  ts.forEach((t) => { const [w, h, y] = at(t); for (let j = 0; j <= M; j++) { const f = (j / M) * Math.PI * 2, c = Math.cos(f), s = Math.sin(f); pos.push(w * Math.sign(c) * Math.pow(Math.abs(c), 0.86), y + (s > 0 ? h * Math.pow(s, 0.9) : 0.012 * s * Math.min(1, h * 30)), z0 + (z1 - z0) * t); } });
+  ts.forEach((t) => { const [w, h, y] = at(t); for (let j = 0; j <= M; j++) { const f = (j / M) * Math.PI * 2, c = Math.cos(f), s = Math.sin(f); pos.push(w * Math.sign(c) * Math.pow(Math.abs(c), 0.86), y + (s > 0 ? h * Math.pow(s, 0.9) : under * s * Math.min(1, h * 30)), z0 + (z1 - z0) * t); } });
   for (let i = 0; i < N; i++) for (let j = 0; j < M; j++) { const a = i * (M + 1) + j, b = a + M + 1; idx.push(a, a + 1, b, a + 1, b + 1, b); }
   const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
   const n = g.attributes.normal as THREE.BufferAttribute; for (let i = 0; i <= N; i++) { const a = i * (M + 1), b = a + M, x = n.getX(a) + n.getX(b), y = n.getY(a) + n.getY(b), z = n.getZ(a) + n.getZ(b), l = Math.hypot(x, y, z) || 1; n.setXYZ(a, x / l, y / l, z / l); n.setXYZ(b, x / l, y / l, z / l); }   // sin costura
@@ -46,7 +46,7 @@ export function cartoonShoe(k: Builder, knee: THREE.Object3D, o: ShoeSpec): THRE
   const th = o.paw ? 0.012 : 0.026, h = 1.12 * o.w, top = o.bottom + th - 0.004;
   // el alto baja del empeine a la puntera y vuelve a hincharse un poco en ella: puntera de dibujo
   const high: [number, number][] = o.paw ? [[0, 0.8], [0.35, 1], [0.7, 0.82], [1, 0.62]] : [[0, 0.86], [0.34, 1.08], [0.62, 0.86], [0.82, 0.9], [1, 0.72]];
-  const up = k.mesh(loft(o.z0 + 0.006, o.z1 - 0.006, (t) => [Math.max(1e-4, o.w * 0.955 * footprint(t)), Math.max(1e-4, h * through(high, t) * round(t, 0.12, 0.26)), 0]), o.color, 0, top, 0, 0.03, knee);
+  const up = k.mesh(loft(o.z0 + 0.006, o.z1 - 0.006, (t) => [o.w * 0.955 * footprint(t), h * through(high, t) * round(t, 0.12, 0.26), 0], o.paw ? 0.004 : 0.012), o.color, 0, top, 0, 0.03, knee);
   if (o.paw) {   // tres dedos en la puntera, que se cuentan
     for (const s of [-1, 0, 1]) { const toe = k.mesh(new THREE.SphereGeometry(0.4 * o.w, 14, 10), o.color, s * 0.6 * o.w, 0.3 * o.w, o.z1 - (s ? 0.3 : 0.16) * o.w - 0.02, 0.02, up); toe.scale.set(0.98, 0.86, 1.25); }
     k.mesh(slab(o.z0, o.z1, o.w, 0, th), o.color, 0, o.bottom, 0, 0, knee); return up;

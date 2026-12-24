@@ -122,6 +122,11 @@ export function wallTexture(wallH: number) {
     c.fillStyle = "rgba(0,0,0,.35)"; c.fillRect(0, H - 0.12 * py, W, 0.12 * py);   // rodapié
   });
 }
+/** Tarima en un suelo al aire libre (cubierta de un barco, muelle, paseo de madera): llevaba la textura de tierra. */
+export function deckFloor(floor: THREE.Mesh, w: number, d: number) {
+  const ft = floorTexture("wood"), base = floor.material as THREE.MeshStandardMaterial; if (!ft || !base.isMeshStandardMaterial) return;
+  const m = base.clone(), t = ft.clone(); t.needsUpdate = true; t.repeat.set(w / 4, d / 4); m.map = t; floor.material = m;
+}
 /** Aplica el acabado de interior a la pared del fondo y al suelo (copias del material, para no tocar el color compartido). */
 export function finishPlainRoom(back: THREE.Mesh, floor: THREE.Mesh, rawFloor: number, wallW: number, wallH: number, floorW: number, floorD: number) {
   const ft = floorTexture(floorKind(rawFloor)), wt = wallTexture(wallH); if (!ft || !wt) return false;

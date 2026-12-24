@@ -618,6 +618,14 @@ function wallWithHoles(k: Kit, w: number, h: number, z: number, color: number, h
       for (let i = 0; i < 4; i++) { const q = k.cyl(0.05, 0.058 + 0.008 * (i % 2), L, i % 2 ? shade(cloth, 0.86) : cloth, sd * (hw / 2 + 0.2 - i * 0.085), top - 0.02 - L / 2, 0.12, f, 10); q.scale.z = 0.7; } } });
   return wall;
 }
+/** Paño de cortina con sus pliegues, recogido con un lazo: `top` = altura de la barra, `h` = caída, `w` = ancho, `side` = hacia dónde se recoge (−1 izquierda, 1 derecha). */
+function drape(k: Kit, x: number, top: number, h: number, w: number, z: number, c: number, side: number, parent?: THREE.Object3D) {
+  const n = Math.max(4, Math.round(w / 0.1)), g = k.group(x, top, z, parent); g.userData.air = true; g.name = "cortina";
+  for (let i = 0; i < n; i++) { const u = (i + 0.5) / n - 0.5, tone = i % 2 ? shade(c, 0.84) : c, r = (w / n) * 0.62;
+    const a = k.cyl(r * 0.94, r * 0.8, h * 0.6, tone, u * w, -h * 0.3, 0, g, 10); a.scale.z = 0.7; const lean = side * w * 0.16 * (1 - side * u * 2) * 0.5; a.rotation.z = Math.atan2(lean, h * 0.6); a.position.x += lean / 2;   // hasta el lazo se va juntando hacia su lado
+    const b = k.cyl(r * 0.8, r * 1.05, h * 0.4, tone, u * w * 0.94 + lean, -h * 0.8, 0, g, 10); b.scale.z = 0.7; b.rotation.z = -side * 0.03; }
+  k.box(w * 0.92, 0.06, 0.1, shade(c, 0.66), side * w * 0.07, -h * 0.6, 0, 0.02, g);
+}
 /** Lo que se ve por las ventanas: patio con césped, valla, árboles y casas (escala real) detrás de la pared del fondo. */
 function yard(k: Kit, z0: number) {
   const g = new THREE.Mesh(new THREE.PlaneGeometry(600, 300), T(0x7cc95a)); g.rotation.x = -Math.PI / 2; g.position.set(0, -0.01, z0 - 150.2); g.userData.plane = true; g.userData.decor = true; k.s.add(g);
@@ -716,8 +724,9 @@ function scatter(k: Kit, gc: number, stand: number, near: number, free: THREE.Bo
   const fl = new THREE.SphereGeometry(0.05, CL ? 8 : 6, CL ? 6 : 4); fl.translate(0, 0.06, 0);
   if (CL) {   // prado de dibujo: menos matas, más gordas, de un tono cercano al del suelo y sin línea (eran 1.500 garabatos negros)
     const leaf = (a: number, h: number) => { const g = new THREE.ConeGeometry(0.036, h, 5); g.scale(1, 1, 0.5); g.translate(0, h / 2, 0); g.rotateZ(a); return g; }, bush = mergeGeos([[-0.62, 0.17], [-0.26, 0.25], [0.08, 0.29], [0.4, 0.23], [0.72, 0.15]].map(([a, h], i) => leaf(a, h).translate((i - 2) * 0.034, 0, 0)));
-    put(bush, shade(gc, 0.8), 330, [0.85, 1.5], 11, 1, 0, 0.15, true); put(bush, shade(gc, 1.14), 230, [0.7, 1.3], 37, 1, 0, 0.15, true);
-    [0xffffff, 0xffd23a, 0xd88aff].forEach((c, i) => put(fl, c, 46, [0.9, 1.4], 70 + i * 13, 1, 0, 0.15, true));
+    if (groundKind(gc) === "paved") put(bush, 0x7f9c5a, 46, [0.5, 0.95], 11, 1, 0, 0.15, true);   // en lo pavimentado, cuatro hierbajos verdes entre las losas: del color del suelo parecían matas de ceniza
+    else { put(bush, shade(gc, 0.8), 330, [0.85, 1.5], 11, 1, 0, 0.15, true); put(bush, shade(gc, 1.14), 230, [0.7, 1.3], 37, 1, 0, 0.15, true); }
+    if (groundKind(gc) !== "paved") [0xffffff, 0xffd23a, 0xd88aff].forEach((c, i) => put(fl, c, 46, [0.9, 1.4], 70 + i * 13, 1, 0, 0.15, true));
   } else {
     put(tuft, shade(gc, 0.72), 900, [0.7, 1.3], 11); put(tuft, shade(gc, 1.15), 600, [0.6, 1.1], 37);
     [0xffffff, 0xffd23a, 0xd88aff].forEach((c, i) => put(fl, c, 90, [0.8, 1.2], 70 + i * 13)); }
@@ -1723,7 +1732,7 @@ function oval(): Built {
   const ring = new THREE.Mesh(new THREE.RingGeometry(0.86, 0.9, 48), T(0xf2c84a)); ring.rotation.x = -Math.PI / 2; ring.scale.set(4.4, 2.8, 1); ring.position.set(0.2, 0.012, -0.4); ring.userData.plane = true; k.s.add(ring);
   const seal = label(k, ["★"], 1.2, 1.2, "#2a3f6a", "#f2c84a", 0.2, 0.014, -0.4); seal.rotation.x = -Math.PI / 2;
   [-0.4, 1.2, 2.8].forEach((x) => { k.box(1.2, 0.06, 0.08, 0xffffff, x, 2.1, -3.0, 0.01); k.box(0.06, 2.4, 0.08, 0xffffff, x, 2.1, -3.0, 0.01); k.box(1.25, 0.08, 0.32, 0xffffff, x, 0.9, -3.05, 0.01); });   // marco y alféizar
-  [-1.15, 3.55].forEach((x) => k.box(0.5, 3.2, 0.12, 0xd8a838, x, 2.1, -2.95, 0.06));   // cortinas doradas
+  [-1.15, 3.55].forEach((x) => drape(k, x, 3.66, 3.2, 0.56, -2.93, 0xd8a838, x < 0 ? -1 : 1)); { const rod = k.cyl(0.035, 0.035, 5.6, 0xc8902a, 1.2, 3.68, -2.92, undefined, 10); rod.rotation.z = Math.PI / 2; }   // cortinas doradas con su barra
   // chimenea con cuadro y busto
   const fp = k.solid(k.group(-3.8, 0, -2.85), "fireplace"); k.box(1.8, 1.3, 0.5, 0xf2eee2, 0, 0.65, 0, 0.04, fp); k.box(0.9, 0.7, 0.1, 0x2a1a12, 0, 0.45, 0.22, 0.03, fp); k.box(2.0, 0.08, 0.6, 0xe8e2d0, 0, 1.34, 0, 0.02, fp);
   k.box(1.4, 1.0, 0.06, 0xc8a24a, -3.8, 2.3, -3.02, 0.03); label(k, [""], 1.25, 0.85, "#8ac0e0", "#000", -3.8, 2.3, -2.98);
@@ -1751,7 +1760,7 @@ function kitchen(): Built {
   for (let x = -3.6; x < 3.4; x += 0.6) { k.box(0.56, 0.7, 0.02, 0x6a9ac8, x + 0.3, 0.45, 0.33, 0.02, ct); k.box(0.12, 0.03, 0.03, 0xd8dce2, x + 0.3, 0.68, 0.35, 0.01, ct); }
   for (let x = -3.6; x < 3.4; x += 0.9) { const u = k.box(0.86, 0.8, 0.36, 0x5a8ab8, x + 0.45, 2.3, -2.98, 0.03); void u; k.box(0.12, 0.03, 0.03, 0xd8dce2, x + 0.45, 2.0, -2.79, 0.01); }
   const sk = k.group(-1.8, 0.93, -2.7); k.box(0.8, 0.04, 0.45, 0xb8bcc4, 0, 0, 0, 0.02, sk); const tap = k.cyl(0.02, 0.02, 0.3, 0xc8ccd2, 0, 0.15, -0.2, sk, 8); void tap; k.box(0.02, 0.02, 0.18, 0xc8ccd2, 0, 0.29, -0.12, 0.005, sk);
-  k.box(1.2, 0.06, 0.08, 0xffffff, -1.8, 1.65, -3.0, 0.01); k.box(0.06, 0.8, 0.08, 0xffffff, -1.8, 1.65, -3.0, 0.01); [-2.45, -1.15].forEach((x) => k.box(0.28, 0.9, 0.06, 0xf2c84a, x, 1.65, -2.98, 0.04));   // marco
+  k.box(1.2, 0.06, 0.08, 0xffffff, -1.8, 1.65, -3.0, 0.01); k.box(0.06, 0.8, 0.08, 0xffffff, -1.8, 1.65, -3.0, 0.01); [-2.45, -1.15].forEach((x) => drape(k, x, 2.1, 0.9, 0.3, -2.95, 0xf2c84a, x < -1.8 ? -1 : 1));   // marco y cortinas
   const st = k.group(1.9, 0.93, -2.7); k.box(0.7, 0.03, 0.55, 0x1d1d22, 0, 0, 0, 0.01, st); [[-0.17, -0.12], [0.17, 0.12]].forEach(([x, z]) => k.cyl(0.1, 0.1, 0.01, 0x5a5e66, x, 0.02, z, st, 16));
   k.cyl(0.14, 0.13, 0.2, 0xd6262e, -0.17, 0.13, -0.12, st, 18); k.smoke(1.73, 1.2, -2.82, 0xeeeeee, 1);
   const cm = k.group(-0.6, 0.93, -2.75); k.box(0.24, 0.34, 0.24, 0x2a2a2e, 0, 0.17, 0, 0.04, cm); k.cyl(0.07, 0.07, 0.12, 0xcfefff, 0, 0.07, 0.07, cm, 12);
