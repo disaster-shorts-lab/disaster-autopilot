@@ -20,7 +20,7 @@ import { build } from "esbuild"; import path from "node:path"; import { mkdtempS
 const ctx = new Proxy({}, { get: (_, k) => (k === "measureText" ? () => ({ width: 10 }) : () => {}), set: () => true });
 globalThis.document = { createElement: () => ({ width: 0, height: 0, getContext: () => ctx, style: {} }) };
 const out = path.join(mkdtempSync(path.join(os.tmpdir(), "cel-")), "s.mjs");
-await build({ stdin: { contents: 'export {__rigTest as R} from "./Toon3D"; export {cartoonHand, HANDS, JOINTS} from "./Limbs"; export {fingersFor, takePass} from "./Cartoon"; export {tintActor, spirit, skeleton} from "./CelFx"; export {bushyTail, tailFor, earsFor} from "./Critter"; export {setUpgrades} from "./upgrades"; export * as THREE from "three";', resolveDir: path.resolve("src"), loader: "ts" }, bundle: true, platform: "node", format: "esm", outfile: out, logLevel: "error", jsx: "automatic",
+await build({ stdin: { contents: 'export {__rigTest as R} from "./Toon3D"; export {cartoonHand, HANDS, JOINTS} from "./Limbs"; export {fingersFor, takePass, hatPass, setHatKit} from "./Cartoon"; export {tintActor, spirit, skeleton} from "./CelFx"; export {bushyTail, tailFor, earsFor} from "./Critter"; export {setUpgrades} from "./upgrades"; export * as THREE from "three";', resolveDir: path.resolve("src"), loader: "ts" }, bundle: true, platform: "node", format: "esm", outfile: out, logLevel: "error", jsx: "automatic",
   loader: { ".wasm": "binary", ".woff2": "dataurl", ".ttf": "dataurl", ".png": "dataurl", ".jpg": "dataurl" }, banner: { js: 'import {createRequire as __cr} from "node:module"; const require=__cr(import.meta.url);' } });
 const M = await import(pathToFileURL(out).href), { R, THREE } = M; M.setUpgrades(["clay_depth", "tight_frame", "cast_v2", "body_v2", "hero_body", "hd_3d", "cel_look"]);
 const res = { wind: {}, grips: {}, actors: {} }, V3 = () => new THREE.Vector3();
@@ -43,6 +43,11 @@ for (const w of [...Object.keys(who), ...cast]) { const k = new R.Kit(); k.s = n
   res.tail = { calm: make("stand", "neutral", -1), right: make("stand", "neutral", 1), turned: make("stand", "neutral", -1, 0.8), sad: make("stand", "sad", -1), scared: make("panic", "scared", -1), run: make("run", "scared", -1) };
   res.ears = { sad: M.earsFor("stand", "sad"), shock: M.earsFor("stand", "shock"), calm: M.earsFor("stand", "neutral") };
   res.sign = [R.signSide("point", 0.5), R.signSide("stand", 0.5), R.signSide("point", 0.2)]; }
+// 6. brazos cruzados: cada mano pasa al otro lado y un antebrazo va por encima del otro; al cambiar de gesto el antebrazo vuelve a su largo
+{ res.cross = {}; for (const w of ["earl", "rocco", "boss", "grandma"]) { const k = new R.Kit(); k.s = new THREE.Scene(); const e = who[w] ? who[w]()(k) : R.buildFamily3D(k, w); e.root.visible = true; k.s.add(e.root); const look = (pose) => { e.pose({ fx: 0.5, mood: "angry", pose, bt: 2 }, 2, 0, 0, 0); k.s.updateMatrixWorld(true); const l = []; e.root.traverse((o) => { if (M.HANDS.has(o)) l.push({ x: o.getWorldPosition(V3()).x, y: o.getWorldPosition(V3()).y, side: Math.sign(o.parent.parent.position.x), far: -o.position.y }); }); return l.sort((a, b) => a.side - b.side); };
+    const rest = look("stand"), on = look("cross_arms"), off = look("stand"); res.cross[w] = { left: on[0].x, right: on[1].x, dy: Math.abs(on[0].y - on[1].y), back: Math.max(Math.abs(off[0].far - rest[0].far), Math.abs(off[1].far - rest[1].far)) }; } }
+// 7. la barba larga es una pieza con pliegues, y la suya de debajo encanece y vuelve
+{ const k = new R.Kit(); k.s = new THREE.Scene(); const e = R.buildEarl3D(k); k.s.add(e.root); M.setHatKit(() => { const q = new R.Kit(); q.s = new THREE.Scene(); return q; }); let m = null; e.root.traverse((o) => { if (o.userData.beard) m = o; }); const c = () => m.material.color.getHexString(), a = c(); M.hatPass(e.root, "beard", 2); const b = c(); M.hatPass(e.root, undefined, 2); res.beard = [a, b, c()]; }
 console.log("JSON" + JSON.stringify(res));
 """
 
@@ -142,3 +147,16 @@ def test_the_tail_and_the_ears_act(cel):
 
 def test_the_sign_leaves_the_pointing_hand_alone(cel):
     assert cel["sign"][0] == -1 and cel["sign"][1] == 1                                    # señala con la mano de la derecha: el «#@!», a la izquierda
+
+
+def test_arms_really_cross(cel):
+    """A su largo, las manos se juntaban en el pecho como rezando."""
+    for who, c in cel["cross"].items():
+        assert c["left"] > 0.05 and c["right"] < -0.05, (who, c)      # la mano izquierda acaba a la derecha y al revés
+        assert c["dy"] > 0.05 and c["back"] < 1e-6, (who, c)          # un brazo por encima del otro; y el antebrazo vuelve a su largo
+
+
+def test_the_long_beard_is_one_piece(cel):
+    a, b, c = cel["beard"]
+    assert a != b and a == c, cel["beard"]
+    assert "beardGeo(2.75" in src("Hats.ts") and "castMaterials(g, new Set())" in src("Cartoon.ts")

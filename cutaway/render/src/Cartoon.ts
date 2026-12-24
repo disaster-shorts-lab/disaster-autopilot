@@ -1,5 +1,6 @@
 import { clothesBall } from "./Pieces4";
 import * as THREE from "three";
+import { castMaterials } from "./Cel";
 import { FALL_AT, donLift, DON_S } from "./Gestures";
 import { cloudShape, dropGeo, flameGeo, puffScale, streakGeo } from "./FxShapes";
 import { HAND_RIG } from "./ClayArms";
@@ -861,8 +862,12 @@ export function hatPass(root: THREE.Object3D, hat: string | undefined, bt: numbe
       const tipB = ball(0.07 * R, toon(0x3ad06a)); tipB.position.set(0.62 * R, Y1 + 0.69 * R, -0.3 * R); g.add(tipB);
       const lamp = new THREE.Mesh(new THREE.CylinderGeometry(0.1 * R, 0.08 * R, 0.4 * R, 12), toon(0x2a2a30)); lamp.rotation.x = Math.PI / 2; lamp.position.set(-X - 0.1 * R, 0.55 * R, 0.4 * R); g.add(lamp);   // linterna pegada con cinta
       box(0.06 * R, 0.24 * R, 0.24 * R, -X - 0.03 * R, 0.55 * R, 0.4 * R, tp); out.armor = g; }
+    if (has("cel_look")) Object.values(out).forEach((g) => castMaterials(g, new Set()));   // se hacen al ponérselos: sin esto llevaban la luz y la línea fina del fondo
     return out;
   });
+  // con la barba blanca puesta, la suya de debajo también encanece: alrededor de la boca quedaba un parche castaño
+  const grey = memo(root, "greyBeard", () => { const l: { m: THREE.Mesh; own: THREE.Material; white: THREE.Material }[] = []; head.traverse((o) => { const m = o as THREE.Mesh; if (!o.userData.beard || !m.isMesh) return; const own = m.material as THREE.MeshToonMaterial, white = own.clone(); white.color.set(0xe9ebf0); l.push({ m, own, white }); }); return l; });
+  const old = hat === "beard" || hat === "nest"; grey.forEach((q) => { if (old && q.m.material === q.own) q.m.material = q.white; else if (!old && q.m.material === q.white) q.m.material = q.own; });
   if (cap) cap.visible = !hat || hat === "sunglasses" || hat === "beard" || hat === "headset" || (don && bt < DON_S - 0.04);   // la gorra de antes, hasta que le cae el otro encima
   Object.entries(hats).forEach(([k, g]) => { g.visible = k === hat; const y0 = (g.userData.y0 ??= g.position.y) as number; g.position.y = y0; g.userData.donUp = don && g.visible ? donLift(bt) : 0; if (!g.visible) return;
     if (!don) { g.scale.setScalar(Math.max(0.01, popScale(bt + 0.3))); return; }
