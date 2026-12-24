@@ -78,6 +78,8 @@ const step3 = (x: number, a: number, b: number) => { const v = Math.min(1, Math.
 /** Lo que mueve la mano desde fuera (Cartoon.cartoonPass). `life`: los dedos nunca del todo quietos. */
 export type HandPose = { to: Grip; from?: Grip; u?: number; life?: number; /** la palma, hacia el cielo: lo que lleva va encima (un plato, una bandeja) */ up?: boolean; /** hacia dónde mira la palma, en el mundo (el costado de una caja) */ palm?: [number, number, number] };
 export const HANDS = new WeakMap<THREE.Object3D, { pose(p: HandPose): void }>();
+/** Mano FIJADA a algo (el costado de una caja, el manillar): manda sobre la forma del gesto (`Cartoon.cartoonPass`) hasta que el cuerpo vuelva a posar (`Body.perform`). */
+export function pinHand(h: THREE.Object3D, p: HandPose) { h.userData.pin = p; HANDS.get(h)!.pose(p); }
 
 /** Mano de dibujo colgada del codo a `grip` metros. `side`: −1 el brazo de la izquierda de la pantalla, 1 el de la derecha. */
 export function cartoonHand(k: Builder, el: THREE.Object3D, grip: number, color: number, side: number): THREE.Mesh {

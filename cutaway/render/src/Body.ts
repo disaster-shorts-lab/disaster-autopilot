@@ -101,6 +101,7 @@ export function perform(p: P, t: number, q: BodyParts, rigAt: (d: number) => Arm
   q.torso.position.y = (q.torso.userData.y0 ??= q.torso.position.y) as number;   // se suma cada fotograma: siempre desde su altura
   if (ps === "walk" || ps === "run") q.body.position.x = 0;
   const root = q.body.parent; if (root) { root.userData.steady = undefined; root.userData.bigDuo = false; }
+  for (const A of [q.LA, q.RA]) A?.el.children.forEach((c) => { if (c.userData.pin) c.userData.pin = undefined; });   // manos sueltas otra vez: quien las fije a algo (Hold2, Rides) lo hace después
   stretchArm(q.LA, 1); stretchArm(q.RA, 1); if (root) { root.userData.arms = [q.LA, q.RA]; root.userData.legs = [q.L, q.R]; }
   if (ps === "walk" || ps === "run") return stride(p, t, q, mood);
   const H = { p, q, t, bt: Math.max(0, p.bt), e: enter(p.bt), mood, who: Math.round((p.fx ?? 0.5) * 97), open: q.open ?? 0 };

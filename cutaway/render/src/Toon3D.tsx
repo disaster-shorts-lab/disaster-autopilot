@@ -42,6 +42,7 @@ import { buildPet, type PetSpec } from "./Pets";
 import { cloudShape, leafShape } from "./FxShapes";
 import { canHoldBoth, holdBoth } from "./Hold2";
 import { celOutfits } from "./Outfits";
+import { celRide, gripRide, RIM, type Ride } from "./Rides";
 import { carryOffset, FALL_AT, FREE_HANDS, handWorld, HOP_W, JAB_T0, jabHit, mouthFor, POLE_GRIP, rocked, SHOVE_AT, SNEAK_W, SOLO, SPEAK_POSES, SPEAK_PROPS } from "./Gestures";
 import { frameCast, followIn, BIG, keepBrowsClear, keepHeadsBelowTitle, setWideFrame, punchIn, TITLE_CARD_SAFE_Y, OVERLAY_SAFE_Y, noCaptions, NOCAP_K, PUNCH, PUNCH_TWO } from "./Framing";
 import { buildJets, flyLift, flyTilt } from "./Flight";
@@ -5568,7 +5569,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ lapse, punch, lowTitle, name, t: t
   const smashObj = useMemo(() => owned(b.s, () => smash ? buildSmash(b.s, smash) : null), [b, smash]);
   const rideKind = person?.ride ?? person2?.ride;   // también el acompañante (24-12-2026): el agente que se muda al cubo
   const crowd = useMemo(() => owned(b.s, () => crowdSpec ? buildCrowd(b.s, crowdSpec, [], crowdMaker(b.s, crowdKind(name, crowdSpec), crowdSpec.split(":")[0], crowdCast)) : null), [b, crowdSpec, name, (crowdCast ?? []).join()]);   // gente que hace lo que dice la frase (22-12-2026)
-  const ride = useMemo(() => owned(b.s, () => rideKind ? buildRide(b.s, rideKind) : null), [b, rideKind]);
+  const ride = useMemo(() => owned(b.s, (): Ride | null => rideKind ? (has("cel_look") ? celRide(Object.assign(new Kit(), { s: b.s }), rideKind) : null) ?? buildRide(b.s, rideKind) : null), [b, rideKind]);
   // al cambiar de beat dentro de la misma escena, lo del beat anterior se quita del todo (si no, se quedaba congelado a la vista)
   // Cada cosa se quita SOLO cuando cambia ella (24-12-2026): con una limpieza común, al aparecer el público desaparecía el cubo en el que iba metido.
   useLayoutEffect(() => () => drop_(fireworks), [fireworks]);
@@ -5896,6 +5897,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ lapse, punch, lowTitle, name, t: t
         e3.root.quaternion.setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.PI - a).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), -Math.PI / 2 + 0.12 * Math.sin(a * 2)));
         e3.root.position.set(px, 1.2 + 0.1 * Math.sin(t * 15), pz).sub(new THREE.Vector3(0, POLE_GRIP[0], POLE_GRIP[1]).multiplyScalar(e3.root.scale.x).applyQuaternion(e3.root.quaternion)); } }
       uprightProps(e3.root, t);   // lo que lleva en la mano no se vuelca al mover el brazo
+      if (ride && person?.ride && !insert && has("cel_look")) { const gr = ride.grab ?? RIM[person.ride]; if (gr) gripRide(e3.root, ride, gr, aliasOf(String(posed.pose)), t, posed.prop ? (propInLeft(posed.pose, false, posed.prop) ? "l" : "r") : undefined); }   // agarrado al manillar, al volante o al borde (Rides.ts)
       hatPass(e3.root, insert ? undefined : hero.hat ?? (hero.outfit?.kind === "armor" ? "armor" : undefined), hero.bt, !!hero.don);   // con la armadura, su casco de caja   // sombrero o gafas
       const hw = headWorld(e3.root);
       dizzy.update(!insert && dizzyOn(String(hero.pose), hero.take, hero.bt, String(hero.mood ?? ""), fxKind === "zzz"), hw, t);

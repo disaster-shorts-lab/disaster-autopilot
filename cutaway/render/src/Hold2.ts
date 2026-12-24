@@ -3,7 +3,7 @@
  *  y sin meterse en el cuerpo, y cada mano llega a su lado: por debajo del plato, a los costados de la caja o al aro del volante. Función pura del tiempo. */
 import * as THREE from "three";
 import { armLengths, handTo } from "./Gestures";
-import { HANDS } from "./Limbs";
+import { HANDS, pinHand } from "./Limbs";
 import { noise } from "./Natural";
 
 type Arm = { sh?: THREE.Object3D; el: THREE.Object3D };
@@ -46,7 +46,7 @@ export function holdBoth(o: THREE.Object3D, arms: [Arm, Arm], head: THREE.Object
   ([[LA, -1], [RA, 1]] as const).forEach(([A, sd]) => {
     const p = C.clone().setY(hy); if (way === "under") p.addScaledVector(ax, sd * Math.max(0.1, 0.62 * hw)).addScaledVector(fw, 0.1 * hd); else if (way === "rim") p.addScaledVector(ax, sd * hw * 0.93); else p.addScaledVector(ax, sd * (hw + 0.026)).addScaledVector(fw, 0.35 * hd);
     handTo(A, p, sd, 1, V(0.9, -0.75, -0.25)); const h = rigOf(A); if (!h) return; const inw = V(-sd, 0, 0).applyQuaternion(turn);
-    HANDS.get(h)!.pose(way === "under" ? { to: "flat", palm: [0, 1, 0] } : way === "rim" ? { to: "fist", palm: [inw.x, 0, inw.z] } : { to: "claw", palm: [inw.x, 0.15, inw.z] }); });
+    pinHand(h, way === "under" ? { to: "flat", palm: [0, 1, 0] } : way === "rim" ? { to: "fist", palm: [inw.x, 0, inw.z] } : { to: "claw", palm: [inw.x, 0.15, inw.z] }); });
   // el objeto, en su sitio, derecho (y vencido lo que le toque al plato)
   const q = turn.clone().multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(base[0], base[1], base[2] + wob, "YXZ"))), W = torso.localToWorld(C.clone().add(V(0, jolt, 0))); W.sub(B.c.clone().multiplyScalar(os * ts).applyQuaternion(q));
   o.parent!.updateWorldMatrix(true, false); o.position.copy(o.parent!.worldToLocal(W)); o.quaternion.copy(o.parent!.getWorldQuaternion(new THREE.Quaternion()).invert()).multiply(q);
