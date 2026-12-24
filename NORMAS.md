@@ -10,6 +10,12 @@ Registro de mejoras y su estado: documento «Registro de mejoras» del proyecto 
 - **Objetos** (22-12-2026): si la frase mete un objeto («he brings his own recliner», «you hide the remote», «he rolls in a generator
   and a hot tub»), el objeto está en pantalla en esa escena: en la mano (`prop`), de cerca (`insert`), como pieza del sitio o de la acción.
   Si lo enseña una pieza con otro nombre: `"seen": {"recliner": "armchair"}` en la escena. Figurado: `"figurative": ["…"]`.
+- **Cantidades enormes** (24-12-2026): si la frase dice «forty waffles», «six thousand cookies» o «two billion presents», se ve la MONTAÑA, no tres
+  sueltos: pieza `["heap", x, z, 0, {"of": "gifts", "w": 4, "h": 3}]` en el sitio (`w` = medio ancho y `h` = alto, en metros). Hay de `gifts`, `packages`,
+  `pizza`, `cookies`, `waffles`, `donuts`, `hotdogs`, `burgers`, `cans`, `books`, `toys`, `candy`, `laundry`, `cash` y `toilet_paper`; uno nuevo se dibuja
+  en `Heaps.ts`. Bloquea desde el 25-12-2026 (`_heaps_unseen`).
+- **Antes de dar algo por imposible, búscalo**: `python3 -m cutaway.engine.catalogo chimney cookies` dice todo lo que el motor ya tiene con esas palabras (gestos,
+  objetos, vehículos, reacciones, montones, piezas y sitios) y cómo se pide; sin palabras, la lista entera.
 - **Si el motor no lo tiene, se construye antes de mandar el guion** (sitio en `kit_places.json`, pieza en `KitSets.ts`, acción en
   `stages.json`). También en las pruebas. Nunca se cambia la historia por comodidad ni se reutiliza siempre el mismo sitio.
 - Si de verdad no hay manera de enseñarlo, se reescribe la frase.
@@ -193,3 +199,10 @@ Registro de mejoras y su estado: documento «Registro de mejoras» del proyecto 
 - **Dormir**: `pose: "lie"` con un sofá o una cama cerca se tumba encima. Con `"fx": "zzz"`, cierra los ojos. Las estrellas salen solo tras un golpe.
 - **Corazones, notas, billetes y zetas** (`fx`) suben a los lados: ni tapan la cara ni llegan al titular.
 - **El sombrero** puede asomar por detrás del titular; no baja la imagen.
+- **El plano enseña lo que nombra el titular** (`Named.ts`): si el sitio lleva esa pieza y en el plano que tocaba no se ve, la cámara se coloca donde
+  se la ve con él delante (un paso más a un lado). Por eso la pieza tiene que llamarse como lo que se dice («the mailbox» → `mailbox`) y no ir pegada
+  detrás de él. `node tools/named_view.mjs <episodio.json>` lista las frases que nombran algo del sitio y no se ve.
+- **Tocar a quien está en el sitio**: en `hug`, `kiss`, `shake`, `pat`, `shove`, `pull`… sin nadie más en el beat, si el sitio lleva a alguien (`actor`,
+  `santa_couch`, un objeto con cara) se lo hace a él: el plano empieza con el protagonista ya a su lado. `shake` es sacudirle por los hombros.
+- **La boca de un gesto manda** sobre la del narrador: gritando o riéndose no se cierra a media palabra.
+- **Cartel de tienda en dos renglones**: si el nombre es largo, el del kit lo parte solo («THE PRIZE / TEAM») cuando así se lee más grande.

@@ -5,6 +5,7 @@
  *  Cada función recibe el grupo `g` ya colocado (de frente es +z) y es fija: lo que se mueve lo hace con `k.ups`, función pura del tiempo. */
 import * as THREE from "three";
 import { buildCar, roofOf, slab, softShape } from "./Cars";
+import { turnsTo } from "./FaceLife";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type O = Record<string, any>;
@@ -190,6 +191,7 @@ export function cow(k: O, g: O, seed: number) {
   eyes(k, h, 0.13, 0.06, 0, 0.05, 0.1, true); const pt = k.mesh(new THREE.SphereGeometry(0.203, 14, 10, 1.9, 1.3, 0.5, 1.1), B, 0, 0, 0, 0, h) as THREE.Mesh; pt.scale.set(1.15, 1, 0.92);
   h.rotation.y = -0.42; const bell = k.group(0.8, 1.0, 0.09, g); turn(k, bell, [[0.001, -0.11], [0.066, -0.12], [0.08, -0.12], [0.062, -0.08], [0.05, -0.02], [0.03, 0], [0.001, 0]], 0xf2c23a, 0, 0, 0, 14); k.ball(0.022, 0x8a6420, 0, -0.125, 0, bell);
   k.ups.push((t: number) => { h.rotation.z = 0.1 * Math.sin(t * 1.1 + seed); mz.position.z = 0.02 * Math.sin(t * 5.5 + seed); bell.rotation.x = 0.16 * Math.sin(t * 2.2 + seed); tail.rotation.x = 0.45 * Math.sin(t * 2.6 + seed); });
+  turnsTo(k, h, 1.0);
 }
 /** Alce: joroba, patas largas, papada, morro caído y cuernas de pala con sus puntas. 2,1 m con la cornamenta. */
 export function moose(k: O, g: O) {
@@ -201,6 +203,7 @@ export function moose(k: O, g: O) {
   const pal: Rnd[] = [[0, 0, 0.02], [0.1, -0.03, 0.03], [0.34, 0.06, 0.05], [0.62, 0.12, 0.03], [0.68, 0.24, 0.02], [0.56, 0.23, 0.03], [0.57, 0.36, 0.02], [0.45, 0.28, 0.03], [0.42, 0.42, 0.02], [0.32, 0.29, 0.03], [0.26, 0.4, 0.02], [0.19, 0.22, 0.04], [0.06, 0.08, 0.03]];
   [-1, 1].forEach((s) => { const a = cut(k, h, pal, 0.06, 0xe2c88e, -0.04, 0.17, s * 0.08, 0.02); a.scale.setScalar(1.35); if (s > 0) a.rotation.y = -PI / 2 * 0.86; else a.rotation.y = PI / 2 * 0.86; });
   k.ups.push((t: number) => { h.rotation.z = 0.06 * Math.sin(t * 1.3); h.rotation.y = 0.1 * Math.sin(t * 0.7); });
+  turnsTo(k, h, 0.95);
 }
 /** Caimán: cuerpo bajo con cresta, cola que se ondula, morro largo con dientes y ojos arriba. */
 export function gator(k: O, g: O) {
@@ -211,6 +214,7 @@ export function gator(k: O, g: O) {
   const h = k.group(0.68, y + 0.02, 0, g); k.ball(0.25, c, 0, 0, 0, h).scale.set(1.1, 0.75, 1.05); const up = k.group(0.1, 0.02, 0, h); cut(k, up, [[0, -0.03, 0.02], [0.72, -0.03, 0.05], [0.76, 0.06, 0.05], [0.5, 0.07, 0.05], [0.05, 0.16, 0.06]], 0.3, c, 0, 0, 0, 0.05); const lo = cut(k, h, [[0.05, -0.15, 0.04], [0.76, -0.1, 0.05], [0.78, -0.03, 0.02], [0.05, -0.03, 0.02]], 0.27, 0xd9dd9a, 0.1, 0, 0, 0.04); void lo;
   for (let i = 0; i < 7; i++) [-1, 1].forEach((s) => { const q = k.mesh(new THREE.ConeGeometry(0.018, 0.05, 6), 0xffffff, 0.18 + i * 0.09, -0.045, s * 0.145, 0.006, up) as THREE.Mesh; q.rotation.x = PI; }); [-1, 1].forEach((s) => { k.ball(0.022, d, 0.72, 0.065, s * 0.05, up); k.ball(0.07, c, 0.06, 0.17, s * 0.11, h); k.ball(0.052, 0xfff3a8, 0.1, 0.19, s * 0.115, h); const p = k.ball(0.026, INK, 0.14, 0.195, s * 0.12, h); p.scale.y = 1.6; });
   k.ups.push((t: number) => { tail.rotation.y = 0.22 * Math.sin(t * 1.7); up.rotation.z = Math.max(0, Math.sin(t * 0.9)) * 0.22; });
+  turnsTo(k, h, 0.45);
 }
 
 // ------------------------------------------------------------------------------------------------ vehículos y máquinas
