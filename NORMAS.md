@@ -231,5 +231,13 @@ Registro de mejoras y su estado: documento «Registro de mejoras» del proyecto 
 - **Lo menudo no lleva línea** (hierba, florecillas, copos): `softMaterial`. Con línea, un prado se llena de garabatos.
 - **Los signos de la cara (`#@!`, `?`, `!`) salen del lado contrario a la mano que levanta**, y las marcas pintadas (vena de enfado) donde se ven,
   no debajo de la gorra.
+- **La cola y las orejas del mapache actúan** (`Critter.ts`): cola gorda de penacho que se eriza con el susto, cae con la pena y barre el aire con
+  la alegría; orejas arriba si está alerta y caídas si está triste. Dentro de algo (cubo, chimenea, coche, bola de ropa) la cola no se ve.
+- **Dos cabezas nunca se meten una en otra** (`Heads.ts`): en un abrazo, un secreto o un beso, cada uno ladea el cuerpo y el cuello hacia su lado
+  hasta quedar mejilla con mejilla. En un grupo, las caras tampoco se tapan entre sí.
+- **Brazos cruzados de verdad** (`Gestures.crossArms`): un antebrazo sobre el otro, con una mano a la vista y la otra escondida.
+- **Barbas y pelos de una pieza, con mechones y dientes** (`Hair.ts`), no hechos de bolas; los gorros, vehículos, explosiones y polvo llevan la
+  misma línea gorda que el reparto.
+- **El que lleva uniforme lo lleva entero**: el mapache policía, jefe, médico o Papá Noel va con pantalón y mangas del traje.
 - **Pieza nueva**: cerrada del todo (un agujero de 1 mm sale como un punto de tinta), sin caras pegadas a menos de 5 mm de otra, y dos prendas
   del mismo color, con un tono de diferencia para que haya línea entre ellas. Se mira con `check_sets.mjs`, que ya prueba este acabado.
