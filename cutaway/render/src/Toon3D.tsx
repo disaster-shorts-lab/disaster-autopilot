@@ -11,7 +11,7 @@ import { drawEyes, faceSurface } from "./ClayEyes";
 import { buildParticles, type Burst } from "./Particles";
 import { cloudRing, farBackdrop, farKind, paintedSky } from "./ClaySky";
 import { foreGround, surfaceOf } from "./Dressing";
-import { groundMaterial } from "./Ground";
+import { groundKind, groundMaterial } from "./Ground";
 import { paintPlate } from "./Art";
 import { cueArms, cueMood, hash, headNod, listenNod, headTilt, idle, noise, seedOf, swell, talkGesture, warp } from "./Natural";
 import { buildAtmos, buildNightKey } from "./Atmos";
@@ -33,7 +33,7 @@ import { leafShape } from "./FxShapes";
 import { FALL_AT, FREE_HANDS, mouthFor, POLE_GRIP, SPEAK_POSES, SPEAK_PROPS } from "./Gestures";
 import { frameCast, followIn, BIG, keepHeadsBelowTitle, setWideFrame, punchIn, TITLE_CARD_SAFE_Y, OVERLAY_SAFE_Y, noCaptions, NOCAP_K } from "./Framing";
 import { buildJets, flyLift, flyTilt } from "./Flight";
-import { hatPass, SMASH_AT, buildBirds, buildStepDust, buildClones, buildCostumes, BOOM_AT, buildBoom, buildShock, buildSoul, buildStream, buildStink, buildFeetFx, buildBreach, buildDustCloud, buildSweat, buildThink, buildZap, STREAMS, sweatOn, buildCrack, buildDizzy, buildEmanata, buildFireworks, buildMotes, buildPoof, buildRide, buildSmash, buildSpeed, cartoonPass, crackAt, dizzyOn, headWorld, popScale, takePass, setTakeNear, throwArc, THROW_AT } from "./Cartoon";
+import { hatPass, buildPow, SMASH_AT, buildBirds, buildStepDust, buildClones, buildCostumes, BOOM_AT, buildBoom, buildShock, buildSoul, buildStream, buildStink, buildFeetFx, buildBreach, buildDustCloud, buildSweat, buildThink, buildZap, STREAMS, sweatOn, buildCrack, buildDizzy, buildEmanata, buildFireworks, buildMotes, buildPoof, buildRide, buildSmash, buildSpeed, cartoonPass, crackAt, dizzyOn, headWorld, popScale, takePass, setTakeNear, throwArc, throwHit, THROW_AT } from "./Cartoon";
 import { has, cutFix } from "./upgrades";
 import { installKitSets, kitPiece, ALARM, BEAT, CROWD, WEATHER, type CrowdUp } from "./KitSets";
 import { animateStage, buildStage, fitStage, placeStage, stageFocus, stageStep, STAGES } from "./Stage3D";
@@ -44,6 +44,7 @@ import { SpeechCtx, SpeakerCtx, TurnCtx } from "./Speech";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { anyCar, buildCar, type CarStyle } from "./Cars";
+import { suburbHouse } from "./Pieces2";
 
 const W = 1080, H = 1920, Q = 0.75;   // 3D a 810×1440 y escalado: igual a la vista (comparado) y −30 % de tiempo
 /** `hd_3d` (21-12-2026, Luis: «que los vídeos se vean de más calidad»): el 3D se dibuja a la resolución final (1080×1920) en vez de al 75 %
@@ -187,31 +188,10 @@ class Kit {
     [0, 1, 2].forEach((k) => this.mesh(new THREE.ConeGeometry(0.9 - k * 0.22, 1.1, 10), c, 0, 0.5 + k * 0.62, 0, 0.035, top));
     this.ups.push((t) => { top.rotation.z = 0.03 * Math.sin(t * 1.3 + i); });
   }
+  /** Casa de barrio (Pieces2.ts, 24-12-2026). Tejado blanco = sitio nevado: nieve, luces de colores y corona en la puerta. */
   house(x: number, z: number, wall: number, roof: number, ry = 0, s = 1, chimney = false) {
     const g = this.group(x, 0, z); g.rotation.y = ry; g.scale.setScalar(s); g.userData.kind = "house";
-    this.box(2.6, 0.12, 2.3, 0xb8b0a4, 0, 0.06, 0, 0.03, g);                    // zócalo
-    this.box(2.6, 1.68, 2.2, wall, 0, 0.96, 0, 0.06, g);
-    // tablas de la fachada: solo en la parte plana de cada cara (21-12-2026: el anillo de 2,62 × 2,22 sobresalía en las esquinas
-    // redondeadas de la pared y, girando la cámara, la casa parecía una torre con aros)
-    const rc = Math.min(Math.max(LOOK === "clay" ? 0.096 : 0.06, 0.16 * 1.68), 2.2 / 2.1), fw = 2.6 - 2 * rc, fd = 2.2 - 2 * rc;
-    for (let y = 0.3; y < 1.75; y += 0.22) for (const sd of [-1, 1]) {
-      this.box(fw, 0.025, 0.02, shade(wall, 0.9), 0, y, sd * 1.105, 0.005, g); this.box(0.02, 0.025, fd, shade(wall, 0.9), sd * 1.305, y, 0, 0.005, g); }
-    const shape = new THREE.Shape(); shape.moveTo(-1.62, 0); shape.lineTo(0, 1.3); shape.lineTo(1.62, 0); shape.lineTo(-1.62, 0);
-    const rg = new THREE.ExtrudeGeometry(shape, { depth: 2.7, bevelEnabled: true, bevelSize: 0.06, bevelThickness: 0.06, bevelSegments: 2 }); rg.translate(0, 0, -1.35);
-    this.mesh(rg, roof, 0, 1.78, 0, 0.03, g);
-    const gab = new THREE.Shape(); gab.moveTo(-1.3, 0); gab.lineTo(0, 1.02); gab.lineTo(1.3, 0); gab.lineTo(-1.3, 0);
-    this.mesh(new THREE.ShapeGeometry(gab), wall, 0, 1.8, 1.11, 0, g);                      // hastial
-    this.box(0.3, 0.3, 0.05, 0x9fd8ff, 0, 2.2, 1.12, 0.12, g).material = WIN();                               // ventanuco del desván
-    this.box(0.56, 0.98, 0.08, 0x8a4a2a, 0.0, 0.6, 1.12, 0.04, g); this.ball(0.035, 0xf2c84a, 0.17, 0.58, 1.17, g);
-    this.box(0.7, 0.06, 0.12, 0xffffff, 0, 1.12, 1.14, 0.02, g);                              // dintel
-    [-0.82, 0.82].forEach((wx) => {
-      this.box(0.62, 0.56, 0.06, 0xffffff, wx, 1.12, 1.12, 0.03, g); this.box(0.5, 0.44, 0.07, 0x9fd8ff, wx, 1.12, 1.13, 0.03, g).material = WIN();
-      this.box(0.03, 0.44, 0.08, 0xffffff, wx, 1.12, 1.14, 0.01, g); this.box(0.5, 0.03, 0.08, 0xffffff, wx, 1.12, 1.14, 0.01, g);
-      [-0.36, 0.36].forEach((sx) => this.box(0.12, 0.56, 0.05, shade(roof, 0.9), wx + sx, 1.12, 1.13, 0.02, g));   // contraventanas
-      this.box(0.66, 0.2, 0.18, 0x8a5a32, wx, 0.76, 1.2, 0.03, g); [-0.2, 0, 0.2].forEach((fx, j) => this.ball(0.07, [0xff6a8a, 0xffd23a, 0xff8ad6][j], wx + fx, 0.9, 1.22, g));
-    });
-    this.box(1.5, 0.14, 0.7, 0xd8d0c0, 0, 0.07, 1.48, 0.04, g);                               // escalón del porche
-    if (chimney) { this.box(0.36, 1.0, 0.36, 0xa04a3a, 0.8, 2.55, -0.3, 0.05, g); this.box(0.44, 0.1, 0.44, 0x7a3a2a, 0.8, 3.08, -0.3, 0.03, g); }
+    suburbHouse(this, g, { wall, roof, chimney, seed: Math.abs(Math.round(x * 3 + z * 7)), glass: WIN() });
     return g;
   }
   /** Coche de dibujo a escala real (Cars.ts). `style`: carrocería; con `truck` es camioneta; `two`, techo y puertas de otro color. */
@@ -652,7 +632,7 @@ function scatter(k: Kit, gc: number, stand: number, near: number, free: THREE.Bo
   put(patch, shade(gc, 0.92), 260, [0.5, 1.8], 5, 1, 0, 0); put(patch, shade(gc, 1.06), 200, [0.4, 1.4], 23, 1, 0, 0);
   const blade = (a: number) => { const g = new THREE.ConeGeometry(0.025, 0.26, 3); g.translate(0, 0.13, 0); g.rotateZ(a); return g; };
   const tuft = mergeGeos([blade(-0.35), blade(0), blade(0.4)].map((g, i) => g.translate((i - 1) * 0.04, 0, 0)));
-  if (gc === SNOW_C) { const rk = new THREE.DodecahedronGeometry(0.16, 0); rk.translate(0, 0.06, 0); put(rk, 0x8a8e96, 70, [0.5, 1.4], 91, 0.55); return; }   // nieve: solo alguna piedra asomando
+  if (groundKind(gc) === "snow") { const rk = new THREE.DodecahedronGeometry(0.16, 0); rk.translate(0, 0.06, 0); put(rk, 0x8a8e96, 70, [0.5, 1.4], 91, 0.55); return; }   // nieve o hielo (cualquier blanco frío, no solo el tono exacto): ni hierba ni flores, solo alguna piedra asomando
   put(tuft, shade(gc, 0.72), 900, [0.7, 1.3], 11); put(tuft, shade(gc, 1.15), 600, [0.6, 1.1], 37);
   const fl = new THREE.SphereGeometry(0.05, 6, 4); fl.translate(0, 0.06, 0);
   [0xffffff, 0xffd23a, 0xd88aff].forEach((c, i) => put(fl, c, 90, [0.8, 1.2], 70 + i * 13));
@@ -983,7 +963,9 @@ function label(k: Kit, text: string[], w: number, h: number, bg: string, fg: str
     const tw = c.measureText(t).width; if (tw > cv.width * 0.9) { fs *= (cv.width * 0.9) / tw; c.font = `900 ${fs}px Montserrat, Arial`; }   // el texto cabe siempre en el cartel
     c.fillText(t, cv.width / 2, cv.height * (i + 0.5 + 0.2 * (text.length > 1 ? (i ? -0.1 : 0.1) : 0)) / text.length); });
   const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
-  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), glow ? new THREE.MeshBasicMaterial({ map: tex, toneMapped: false }) : new THREE.MeshToonMaterial({ map: tex, gradientMap: grad() }));
+  const bare = bg === "transparent";   // letras sueltas, sin placa detrás (las «Z» de quien duerme salían en un cuadrado negro, 24-12-2026)
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), glow || bare ? new THREE.MeshBasicMaterial({ map: tex, toneMapped: false, transparent: bare, depthWrite: !bare }) : new THREE.MeshToonMaterial({ map: tex, gradientMap: grad() }));
+  if (bare) m.userData.noInk = true;
   m.position.set(x, y, z); m.rotation.y = ry; m.userData.sign = w; k.s.add(m); return m;
 }
 /** Suelo de baldosas / tablas: textura de lienzo repetida (sin coste de geometría). */
@@ -3170,6 +3152,19 @@ export function reachWith(o: THREE.Object3D, head: THREE.Object3D, to: THREE.Vec
   }
   sh.updateWorldMatrix(true, true);
 }
+/** LA CARA DESPEJADA (24-12-2026, vídeo real «Captain Leftovers»: al ladrón le tiran una albóndiga, levanta los brazos para protegerse y el
+ *  bolso que lleva le tapa media cara). Si lo que lleva es grande y su gesto se lo pone delante de la cara, ese brazo lo baja hasta debajo de
+ *  la barbilla y el resto del gesto sigue igual. Lo que se lee, lo que se come y lo que se lleva con las dos manos van por su cuenta. */
+const FACE_OK = new Set(["book", "newspaper", "letter", "map", "mask", "sign", "balloon", "clipboard", "selfie"]);
+const HALF = new THREE.Vector3(), CHIN = new THREE.Vector3();
+function clearFace(o: THREE.Object3D, head: THREE.Object3D) {
+  const name = String(o.userData.propName ?? ""); if (!name || FACE_OK.has(name) || TWO_HANDS.has(name) || FOLLOW_HAND.has(name)) return;
+  if (!o.userData.half) { o.updateWorldMatrix(true, true); const b = new THREE.Box3(); o.traverse((m) => { const q = m as THREE.Mesh; if (q.isMesh && q.visible && !q.userData.blob && q.userData.steam === undefined && q.userData.crumb === undefined && q.userData.splash === undefined && !OUTSET.has(q.material as THREE.Material)) b.union(new THREE.Box3().setFromObject(q)); }); o.userData.half = b.isEmpty() ? new THREE.Vector3() : b.getSize(new THREE.Vector3()).multiplyScalar(0.5); }
+  HALF.copy(o.userData.half as THREE.Vector3); const hw = Math.max(HALF.x, HALF.z); if (Math.max(hw, HALF.y) < 0.1) return;
+  head.updateWorldMatrix(true, false); CHIN.set(0, 0.03, 0.3); head.localToWorld(CHIN); const at = o.getWorldPosition(new THREE.Vector3()), sc = head.getWorldScale(new THREE.Vector3()).x || 1, hx = head.getWorldPosition(new THREE.Vector3());
+  const over = at.y + HALF.y - CHIN.y, side = 0.3 * sc + 0.6 * hw - Math.abs(at.x - hx.x); if (over <= 0 || side <= 0 || at.z < hx.z - 0.05 || at.y - HALF.y > CHIN.y + 0.62 * sc) return;
+  const w = sm01(side / 0.16) * sm01(over / 0.08); reachWith(o, head, at.clone().add(new THREE.Vector3(Math.sign(at.x - hx.x || 1) * 0.06 * w, -over * w, 0.02 * w)));
+}
 export function uprightProps(root: THREE.Object3D, t = 0) {
   upT = t;
   const list: THREE.Object3D[] = [];
@@ -3197,6 +3192,7 @@ export function uprightProps(root: THREE.Object3D, t = 0) {
       if (k > 0) UP_T.set(MOUTH_AT[0], MOUTH_AT[1] - (o.userData.sip ? SIP_LOW : 0), MOUTH_AT[2]); else UP_T.set(EAR_AT[0] * (head.worldToLocal(UP_T.copy(UP_W)).x >= 0 ? 1 : -1), EAR_AT[1], EAR_AT[2]);
       head.localToWorld(UP_T); reachWith(o, head, UP_W.clone().lerp(UP_T, k > 0 ? k * k * (3 - 2 * k) : ear)); o.parent!.updateWorldMatrix(true, false);
     }
+    if (head && fk === 0 && k === 0 && ear === 0 && say === 0) { clearFace(o, head); o.parent!.updateWorldMatrix(true, false); }
     if (o.userData.upright) {
       o.parent!.getWorldQuaternion(UP_P);
       UP_Q.setFromEuler(UP_E.set(b[0] - (o.userData.sip ? SIP_TILT * k : 0), b[1], b[2] + JOLT_TILT * wob, "YXZ"));
@@ -3271,6 +3267,7 @@ export function nearestTop(tops: THREE.Box3[], X: number, Z: number): THREE.Vect
   return best;
 }
 export const DROP_POSES = new Set(["fall", "lie", "faint"]), DROP_AT = 0.12;   // con estos gestos lo que lleva acaba en el suelo, a su lado
+export const HIT_BACK = new Set(["recoil", "fall", "cover", "panic", "scream", "faint"]);   // lo que hace quien recibe el golpe de algo que le lanzan
 export const JOLT_POSES = new Set(["recoil", "scream", "panic", "jump", "fall", "faint", "cover"]), JOLT_S = 0.55, JOLT_UP = 0.16, JOLT_TILT = 0.5;   // con qué gestos salta el objeto, cuánto dura, cuánto sube (m) y cuánto se ladea (rad)
 export const PIECE: Record<string, string> = { fries: "fry", popcorn: "kernel", cookies: "cookie", sample_tray: "cookie", turkey: "drumstick", ham: "drumstick", bag: "fry" };
 function bite(p: { pose?: string; bt: number; prop?: string }, props: Record<string, THREE.Object3D>, other?: Record<string, THREE.Object3D>) {
@@ -3688,7 +3685,9 @@ function commonProps(k: Kit, el: THREE.Object3D, y = -0.36) {
   const tiny_shirt = g(0.09); k.box(0.17, 0.18, 0.03, 0x2a9a5a, 0, 0, 0, 0.02, tiny_shirt); [-1, 1].forEach((sd) => { const m = k.box(0.09, 0.07, 0.03, 0x2a9a5a, sd * 0.11, 0.055, 0, 0.012, tiny_shirt); m.rotation.z = sd * -0.5; }); k.box(0.06, 0.015, 0.034, 0xffffff, 0, 0.085, 0, 0.004, tiny_shirt); k.box(0.1, 0.04, 0.034, 0xffd23a, 0, 0, 0.001, 0.004, tiny_shirt);
   const lint = g(0.12); [[0, 0, 0.12], [0.09, 0.03, 0.08], [-0.09, 0.02, 0.085], [0.02, 0.09, 0.08], [-0.03, -0.08, 0.075]].forEach(([x, y, r]) => k.ball(r, 0xb8b4c4, x, y, 0, lint)); [-0.035, 0.035].forEach((x) => { k.ball(0.028, 0xffffff, x, 0.03, 0.11, lint); k.ball(0.013, 0x1d1d22, x, 0.028, 0.135, lint); });
   const catch_net = g(0.1); { k.cyl(0.016, 0.016, 0.85, 0x8a5a34, 0, 0.12, 0, catch_net, 8); const hp = k.mesh(new THREE.TorusGeometry(0.17, 0.016, 8, 24), 0xc8ccd4, 0, 0.71, 0, 0.004, catch_net); void hp; for (let i = -2; i <= 2; i++) { const L = 2 * Math.sqrt(Math.max(0.001, 0.0289 - (i * 0.055) ** 2)); k.box(0.007, L, 0.007, 0xf4f4f2, i * 0.055, 0.71, 0, 0, catch_net); k.box(L, 0.007, 0.007, 0xf4f4f2, 0, 0.71 + i * 0.055, 0, 0, catch_net); } }   // red de la perrera
-  const meatball = g(0.12); { k.ball(0.09, 0x7a3e20, 0, 0, 0, meatball); const ic = k.box(0.23, 0.23, 0.23, 0x9ad8f4, 0, 0, 0, 0.02, meatball); (ic.material as THREE.Material) = (ic.material as THREE.Material).clone(); (ic.material as THREE.Material).transparent = true; (ic.material as THREE.Material).opacity = 0.45; (ic.material as THREE.Material).depthWrite = false; }   // albóndiga congelada en su cubito
+  const meatball = g(0.12); { k.ball(0.108, 0xa85a2a, 0, 0, 0, meatball); [[-0.05, 0.05, 0.08], [0.06, 0.02, 0.086], [-0.015, -0.06, 0.085], [0.03, 0.085, 0.05], [-0.075, -0.02, 0.07]].forEach(([x, y, z], q) => k.ball(0.015, q % 2 ? 0x4caf50 : 0x6e3517, x, y, z, meatball));   // albóndiga congelada en su bloque de hielo (24-12-2026: el hielo era tan opaco que se leía como una bola gris)
+    const ic = k.box(0.25, 0.25, 0.25, 0x7fd4ff, 0, 0, 0, 0.02, meatball), im = (ic.material as THREE.MeshStandardMaterial).clone(); im.transparent = true; im.opacity = 0.16; im.depthWrite = false; ic.material = im; ic.renderOrder = 2;
+    [-0.11, 0.11].forEach((q) => { k.box(0.012, 0.2, 0.012, 0xe6f7ff, q, 0, 0.11, 0.003, meatball); k.box(0.2, 0.012, 0.012, 0xe6f7ff, 0, q, 0.11, 0.003, meatball); }); [[-0.07, 0.05], [-0.04, 0.05]].forEach(([x, q]) => { const l = k.box(0.014, 0.1 + q * 0.4, 0.004, 0xffffff, x, 0.045, 0.127, 0.001, meatball); l.rotation.z = -0.5; }); }
   const pizza_box = g(0.13); { k.box(0.42, 0.06, 0.42, 0xe8cfa0, 0, 0, 0.1, 0.012, pizza_box); k.box(0.43, 0.012, 0.43, 0xd8b684, 0, 0.033, 0.1, 0.006, pizza_box); k.cyl(0.13, 0.13, 0.006, 0xd6262e, 0, 0.042, 0.1, pizza_box, 24); k.box(0.3, 0.035, 0.006, 0xd6262e, 0, 0, 0.314, 0.003, pizza_box); }   // caja de pizza
   const candle = g(0.09); { k.cyl(0.075, 0.075, 0.13, 0xd8a0c0, 0, 0, 0, candle, 18); k.box(0.1, 0.05, 0.02, 0xfff3e0, 0, 0, 0.07, 0.004, candle); k.cyl(0.006, 0.006, 0.04, 0x2a2a2e, 0, 0.085, 0, candle, 6); const fl = new THREE.Mesh(new THREE.SphereGeometry(0.022, 10, 8), new THREE.MeshBasicMaterial({ color: 0xffb030, toneMapped: false })); fl.scale.y = 1.7; fl.position.y = 0.125; candle.add(fl); }
   const three_sweater = g(0.16); { const R3 = 0xc8202c, W3 = 0xffffff; k.box(0.3, 0.34, 0.05, R3, 0, 0, 0, 0.03, three_sweater); [[-0.2, 0.02, -0.55], [0.2, 0.02, 0.55]].forEach(([x, y, r]) => { const m = k.box(0.09, 0.3, 0.05, R3, x, y, 0, 0.02, three_sweater); m.rotation.z = r; const c = k.box(0.095, 0.045, 0.055, W3, x + Math.sin(r) * 0.14, y - Math.cos(r) * 0.14, 0, 0.01, three_sweater); c.rotation.z = r; }); const m3 = k.box(0.09, 0.26, 0.05, R3, 0.02, 0.27, 0, 0.02, three_sweater); m3.rotation.z = -0.15; k.box(0.095, 0.045, 0.055, W3, 0.04, 0.4, 0, 0.01, three_sweater); for (let i = 0; i < 7; i++) { k.box(0.025, 0.025, 0.012, i % 2 ? W3 : 0x2a8a4a, -0.12 + i * 0.04, 0.06, 0.028, 0.002, three_sweater); k.box(0.025, 0.025, 0.012, i % 2 ? 0x2a8a4a : W3, -0.12 + i * 0.04, -0.03, 0.028, 0.002, three_sweater); } k.box(0.3, 0.04, 0.055, W3, 0, -0.155, 0, 0.01, three_sweater); }   // jersey de la abuela con tres mangas
@@ -4803,7 +4802,7 @@ const buildSecondary = (k: Kit) => { const f = SECONDARIES[SECONDARY as keyof ty
 // ------------------------------------------------------------------ «cavity» (como el Workbench de Blender del taller de ChatGPT, 11-12-2026)
 // Pasada de normales + sombreador de curvatura: aclara los cantos convexos y oscurece los huecos, así cada forma se lee con volumen.
 export const CAVITY = LOOK === "clay";   // el acabado nuevo lleva cavity; el actual sigue igual hasta que Luis elija
-type Post = { studio?: ReturnType<typeof studioUniforms>; rtC: THREE.WebGLRenderTarget; rtN: THREE.WebGLRenderTarget; rtG: THREE.WebGLRenderTarget; rtF: THREE.WebGLRenderTarget; gmat: THREE.ShaderMaterial; fmat: THREE.ShaderMaterial; mat: THREE.ShaderMaterial; quad: THREE.Mesh; scene: THREE.Scene; cam: THREE.OrthographicCamera; nmat: THREE.MeshNormalMaterial };
+type Post = { studio?: ReturnType<typeof studioUniforms>; rtC: THREE.WebGLRenderTarget; rtN: THREE.WebGLRenderTarget; rtF: THREE.WebGLRenderTarget; steps: [THREE.ShaderMaterial, THREE.WebGLRenderTarget][]; fmat: THREE.ShaderMaterial; mat: THREE.ShaderMaterial; quad: THREE.Mesh; scene: THREE.Scene; cam: THREE.OrthographicCamera; nmat: THREE.MeshNormalMaterial };
 /** Suavizado de bordes (FXAA 3.11, escrito aquí): donde hay un salto de luz sigue el borde a los dos lados hasta donde se quiebra y mueve la
  *  lectura una fracción de píxel, así una línea casi horizontal o casi vertical queda recta en vez de a escalones. Lo liso no se toca. */
 const EDGE_GLSL = `uniform sampler2D tF; uniform vec2 px; varying vec2 vUv;
@@ -4830,24 +4829,37 @@ const EDGE_GLSL = `uniform sampler2D tF; uniform vec2 px; varying vec2 vUv;
     float box = (2. * (u + d + l + r) + ul + ur + dl + dr) / 12., sub = clamp(abs(box - m) / rg, 0., 1.); sub = (3. - 2. * sub) * sub * sub; sub = sub * sub * 0.6;
     gl_FragColor = texture2D(tF, vUv + across * max(good ? off : 0., sub));
   }`;
+/** EXPOSICIÓN PIEZA A PIEZA (24-12-2026): junto a una lámpara, un letrero color crema con letras azules salía blanco con letras lila, y la
+ *  pared con un disco quemado. La luz que recibe una pieza por encima de lo normal se cuenta solo en parte (como el ojo, que se adapta):
+ *  se sigue viendo dónde está la lámpara, pero el dibujo y las letras se leen. Lo que da luz propia (neones, pantallas) no se toca. */
+let soft = false;
+function softExposure() {
+  if (soft) return; soft = true;
+  for (const k of ["physical", "standard", "toon"] as const) { const l = THREE.ShaderLib[k]; if (!l || l.fragmentShader.includes("luzTope")) continue;
+    l.fragmentShader = l.fragmentShader.replace("#include <opaque_fragment>", `{ vec3 own = totalEmissiveRadiance, lit = max(outgoingLight - own, vec3(0.)); float base = max(diffuseColor.r, max(diffuseColor.g, diffuseColor.b));   // luzTope
+		float q = max(lit.r, max(lit.g, lit.b)) / max(base, 0.02); if (q > SOFT_AT) outgoingLight = own + lit * ((SOFT_AT + (q - SOFT_AT) * 0.3) / q); }
+	#include <opaque_fragment>`.split("SOFT_AT").join(SOFT_AT.toFixed(2))); }
+}
+export const SOFT_AT = 1.15;   // veces su propio color: de ahí para arriba la luz cuenta un 30 %
 function makePost(w: number, h: number): Post {
   const rw = Math.min(w, W * Q), rh = Math.min(h, H * Q);   // píxel de referencia de los efectos (hd_3d: igual que a 810 de ancho)
   const opts = { type: THREE.HalfFloatType, samples: 0 } as const;
   const rtC = new THREE.WebGLRenderTarget(w, h, opts), rtN = new THREE.WebGLRenderTarget(w, h, { type: THREE.UnsignedByteType, samples: 0, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter });   // normales en 8 bits, a tamaño real y sin mezclar vecinos (24-12-2026): a media resolución el borde salía «mezclado» y la línea de un pliegue se partía en dos, con un hueco en medio (la nariz tenía anillos)
-  // Resplandor a un cuarto de resolución (20-12-2026): es una mancha ancha y suave, así que calcularla en 1/16 de los píxeles y
-  // ampliarla da la misma imagen (más limpia: sin el grano de las 12 muestras) y quita ~20 % del tiempo de cada fotograma 3D.
-  const rtG = new THREE.WebGLRenderTarget(Math.round(w / 4), Math.round(h / 4), opts);
-  const gmat = new THREE.ShaderMaterial({
-    uniforms: { tC: { value: rtC.texture }, px: { value: new THREE.Vector2(1 / rw, 1 / rh) } },
-    vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }",
-    fragmentShader: `uniform sampler2D tC; uniform vec2 px; varying vec2 vUv;
-      // lo que brilla (setas, gemas, neones, focos): 12 muestras en espiral de lo que pasa del umbral (19-12-2026)
-      void main(){ vec3 acc = vec3(0.); for (int i = 0; i < 12; i++) { float a = float(i) * 2.39996, r = (float(i) + 0.5) / 12.;
-        vec3 s = texture2D(tC, vUv + vec2(cos(a), sin(a)) * (5. + 26. * r) * px).rgb; float l = dot(s, vec3(0.2126, 0.7152, 0.0722));
-        float mx = max(s.r, max(s.g, s.b)), sat = (mx - min(s.r, min(s.g, s.b))) / max(mx, 1e-3);
-        acc += s * smoothstep(0.95, 1.5, l) * mix(0.25, 1.0, smoothstep(0.3, 0.65, sat)) * (1. - 0.6 * r); } gl_FragColor = vec4(acc * (0.5 / 12.), 1.); }`,
-    depthTest: false, depthWrite: false,
-  });
+  // RESPLANDOR (rehecho el 24-12-2026). Se hacía leyendo la imagen en 12 puntos sueltos: una bombilla salía con doce bombillas fantasma
+  // alrededor y las letras iluminadas, con sus copias. Ahora se separa lo que brilla a un cuarto de tamaño (media de verdad, sin parpadeos),
+  // se desenfoca en horizontal y en vertical a un octavo, y se suma un segundo halo más ancho: una mancha de luz limpia. Cuesta lo mismo.
+  const small = (d: number) => new THREE.WebGLRenderTarget(Math.max(2, Math.round(w / d)), Math.max(2, Math.round(h / d)), { ...opts, depthBuffer: false });
+  const rtB = small(4), rtH = small(8), rtV = small(8), rtW = small(8), rtG = small(8), VS = "varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }";
+  const pass = (fragmentShader: string, uniforms: Record<string, THREE.IUniform>) => new THREE.ShaderMaterial({ uniforms, vertexShader: VS, fragmentShader, depthTest: false, depthWrite: false });
+  const bright = pass(`uniform sampler2D tC; uniform vec2 px; varying vec2 vUv;
+      vec3 hot(vec2 o){ vec3 s = min(texture2D(tC, vUv + o * px).rgb, vec3(6.)); float l = dot(s, vec3(0.2126, 0.7152, 0.0722));   // lo que brilla (setas, gemas, neones, focos)
+        float mx = max(s.r, max(s.g, s.b)), sat = (mx - min(s.r, min(s.g, s.b))) / max(mx, 1e-3); return s * smoothstep(0.95, 1.5, l) * mix(0.25, 1.0, smoothstep(0.3, 0.65, sat)); }
+      void main(){ gl_FragColor = vec4((hot(vec2(1., 1.)) + hot(vec2(-1., 1.)) + hot(vec2(1., -1.)) + hot(vec2(-1., -1.))) * 0.25, 1.); }`, { tC: { value: rtC.texture }, px: { value: new THREE.Vector2(1 / w, 1 / h) } });
+  const blur = (t: THREE.Texture, dx: number, dy: number, add = "") => pass(`uniform sampler2D tC; uniform sampler2D tK; uniform vec2 px; varying vec2 vUv;
+      void main(){ vec3 a = texture2D(tC, vUv).rgb * 0.2; a += (texture2D(tC, vUv + px).rgb + texture2D(tC, vUv - px).rgb) * 0.175; a += (texture2D(tC, vUv + 2. * px).rgb + texture2D(tC, vUv - 2. * px).rgb) * 0.12;
+        a += (texture2D(tC, vUv + 3. * px).rgb + texture2D(tC, vUv - 3. * px).rgb) * 0.068; a += (texture2D(tC, vUv + 4. * px).rgb + texture2D(tC, vUv - 4. * px).rgb) * 0.037; gl_FragColor = vec4(${add || "a"}, 1.); }`,
+    { tC: { value: t }, tK: { value: rtV.texture }, px: { value: new THREE.Vector2(dx / rtH.width, dy / rtH.height) } });
+  const steps: [THREE.ShaderMaterial, THREE.WebGLRenderTarget][] = [[bright, rtB], [blur(rtB.texture, 1, 0), rtH], [blur(rtH.texture, 0, 1), rtV], [blur(rtV.texture, 2.6, 0), rtW], [blur(rtW.texture, 0, 2.6, "texture2D(tK, vUv).rgb * 0.34 + a * 0.3"), rtG]];
   const studio = has("clay_depth") ? studioUniforms(new THREE.DepthTexture(w, h, THREE.UnsignedIntType)) : undefined;
   const ink = !!studio && has("cartoon_ink");   // acabado de dibujos animados (20-12-2026, en prueba hasta que Luis lo apruebe)
   if (studio) rtC.depthTexture = studio.depthMap.value;
@@ -4865,12 +4877,12 @@ function makePost(w: number, h: number): Post {
       // no hacer halos ni grano) ANTES del desenfoque de fondo, que lo respeta.
       vec4 crisp(){ vec4 c = C(vec2(0.)); vec3 m = (C(vec2(1., 0.)).rgb + C(vec2(-1., 0.)).rgb + C(vec2(0., 1.)).rgb + C(vec2(0., -1.)).rgb) * 0.25;
         return vec4(max(c.rgb + clamp(c.rgb - m, -0.09, 0.09) * 0.65, 0.), c.a); }
-      vec3 glow(){ return texture2D(tG, vUv).rgb; }   // calculado antes a un cuarto de resolución (gmat)
+      vec3 glow(){ return texture2D(tG, vUv).rgb; }   // calculado antes, ya desenfocado (steps)
       ${ink ? INK_GLSL : ""}
       void main(){
         ${studio ? "here();" : ""}
-        vec4 c = dof(crisp()); float k = floor(2. * nk + 0.5); c.rgb += glow();
-        ${ink ? "c.rgb = cartoon(c.rgb);" : ""}
+        vec4 c = dof(crisp()); float k = floor(2. * nk + 0.5);
+        ${ink ? "c.rgb = cartoon(c.rgb);" : ""} c.rgb += glow();   // la luz va por encima del dibujo y de la tinta: antes pasaba por las bandas de sombra y salía a escalones
         vec4 r = N(vec2(k,0.)), l = N(vec2(-k,0.)), u = N(vec2(0.,k)), d = N(vec2(0.,-k));
         float ok = step(0.5, min(min(r.a, l.a), min(u.a, d.a)));
         float cv = ((r.x - l.x) + (u.y - d.y)) * ok;               // >0 canto convexo, <0 hueco
@@ -4886,7 +4898,8 @@ function makePost(w: number, h: number): Post {
   const fmat = new THREE.ShaderMaterial({ uniforms: { tF: { value: rtF.texture }, px: { value: new THREE.Vector2(1 / w, 1 / h) } },
     vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }", fragmentShader: EDGE_GLSL, depthTest: false, depthWrite: false, transparent: true });
   const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat); const scene = new THREE.Scene(); scene.add(quad);
-  return { studio, rtC, rtN, rtG, rtF, gmat, fmat, mat, quad, scene, cam: new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), nmat: new THREE.MeshNormalMaterial() };
+  if (ink) softExposure();
+  return { studio, rtC, rtN, rtF, steps, fmat, mat, quad, scene, cam: new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), nmat: new THREE.MeshNormalMaterial() };
 }
 // Acabado de cine (19-12-2026, Luis: «haz las 10»): desenfoque de fondo en los primeros planos, color según el momento, rayos de luz
 // entre los huecos del cielo y fotograma de impacto (blanco y negro con rayos) en golpes, caídas y gritos. Todo en el mismo pase final.
@@ -4954,7 +4967,10 @@ const LOOK_GLSL_HEAD = `uniform float dofFocus; uniform float dofAmt; uniform ve
     rgb = max(vec3(0.), mix(vec3(l), rgb, grade.x));
     rgb += vec3(0.04, 0.01, -0.03) * grade.y;
     { float l2 = dot(rgb, vec3(0.2126, 0.7152, 0.0722)); rgb += vec3(-0.006, 0.0, 0.018) * (1. - smoothstep(0.0, 0.45, l2)); }   // sombras un pelo frías (tono de cine, 19-12-2026)
-    rgb *= mix(0.8, 1.0, smoothstep(0.98, 0.42, length((vUv - vec2(0.5, 0.52)) * vec2(1.0, 1.3))));   // viñeta suave: las esquinas bajan y la vista va al personaje
+    rgb *= mix(0.88, 1.0, smoothstep(0.98, 0.42, length((vUv - vec2(0.5, 0.52)) * vec2(1.0, 1.3))));   // viñeta suave: las esquinas bajan y la vista va al personaje
+    // luces altas (24-12-2026): lo que pasaba de blanco se cortaba canal a canal y una cara junto a la lámpara salía amarilla; ahora se guarda
+    // el color y solo se aclara un poco hacia el blanco cuanto más quemado está
+    { float m = max(rgb.r, max(rgb.g, rgb.b)); if (m > 0.9) { float f = 0.9 + 0.1 * (1. - exp(-(m - 0.9) * 10.)); rgb = mix(rgb * (f / m), vec3(f), 0.45 * smoothstep(1.1, 4., m)); } }
     if (impact > 0.5) {
       vec2 d = vUv - impC; float a = atan(d.y, d.x * 0.5625), r = length(d * vec2(1., 1.78));
       float v = step(impThr, dot(rgb, vec3(0.2126, 0.7152, 0.0722)));
@@ -5048,9 +5064,9 @@ function renderCavity(r: THREE.WebGLRenderer, p: Post, s: THREE.Scene, c: THREE.
   // El color ya calcula las sombras. Repetir el mapa 2048² para las normales
   // no cambia un solo píxel (MeshNormalMaterial ignora las luces).
   r.setRenderTarget(p.rtC); r.render(s, c);
-  p.quad.material = p.gmat; r.setRenderTarget(p.rtG); r.render(p.scene, p.cam); p.quad.material = p.mat;
+  for (const [m, rt] of p.steps) { p.quad.material = m; r.setRenderTarget(rt); r.render(p.scene, p.cam); } p.quad.material = p.mat;
   // normales sin contornos, sin niebla y sin textos planos
-  const hidden: THREE.Object3D[] = []; s.traverse((o) => { const m = (o as THREE.Mesh).material as THREE.Material | undefined; if (o.visible && m && (OUTSET.has(m) || (m.transparent && m.opacity < 0.9) || isFaceDecal(o))) { o.visible = false; hidden.push(o); } });   // 21-12-2026: humo, vapor y cristales sin contorno de tinta (el humo de la parrilla salía como globos con borde)
+  const hidden: THREE.Object3D[] = []; s.traverse((o) => { const m = (o as THREE.Mesh).material as THREE.Material | undefined; if (o.visible && m && (OUTSET.has(m) || (m.transparent && m.opacity < 0.9) || o.userData.noInk || isFaceDecal(o))) { o.visible = false; hidden.push(o); } });   // 21-12-2026: humo, vapor y cristales sin contorno de tinta (el humo de la parrilla salía como globos con borde)
   const fog = s.fog; s.fog = null; s.overrideMaterial = p.nmat;
   const shadows = r.shadowMap.enabled;
   try {
@@ -5232,7 +5248,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ lapse, punch, lowTitle, name, t: t
   // Tercera tanda (19:35): estrellas de mareo, símbolos sobre la cabeza, grieta en el suelo, fuegos artificiales y objeto lanzado
   const dizzy = useMemo(() => buildDizzy(b.s), [b]);
   const ema = useMemo(() => buildEmanata(b.s, OUTSET), [b]);
-  const crack = useMemo(() => buildCrack(b.s, OUTSET), [b]);
+  const crack = useMemo(() => buildCrack(b.s, OUTSET), [b]), pow = useMemo(() => buildPow(b.s, OUTSET), [b]);   // pow: estrella de golpe (24-12-2026)
   const fireworks = useMemo(() => owned(b.s, () => fxKind === "fireworks" ? buildFireworks(b.s, OUTSET) : null), [b, fxKind]);
   // Cuarta tanda (19:46): pensamiento, sudor, explosión, rayos, cosas que suben, onda en el suelo, alma que se sale
   const thinkKey = person?.think ?? "";
@@ -5578,9 +5594,12 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ lapse, punch, lowTitle, name, t: t
       costumes?.update(insert ? undefined : hero.take, hero.bt, t);
       clones?.update(!insert, bt);
       fireworks?.update(!insert, w1.X, w1.Z, bt);
-      { const from = new THREE.Vector3(w1.X + 0.3, 1.75, w1.Z), to = w2 && person2 ? new THREE.Vector3(w2.X, 1.3, w2.Z) : new THREE.Vector3(w1.X + (hero.fx > 0.5 ? -3 : 3), 0.2, w1.Z - 2.5);
-        const ap = hero.pose === "throw" && !insert ? throwArc(from, to, hero.bt) : null; thrown.g.visible = !!ap;
-        if (ap) { thrown.g.position.copy(ap); thrown.g.rotation.set(hero.bt * 14, hero.bt * 9, 0); Object.entries(thrown.props).forEach(([kk, o]) => { o.visible = kk === (hero!.prop ?? "ball"); }); } }
+      { const far = hero.fx > 0.5 ? -1 : 1, at2 = !!(w2 && person2), dir = at2 ? Math.sign(w2!.X - w1.X || 1) : far, from = new THREE.Vector3(w1.X + 0.34 * dir, 1.62, w1.Z + 0.12), to = at2 ? new THREE.Vector3(w2!.X - 0.2 * dir, 1.42, w2!.Z + 0.16) : new THREE.Vector3(w1.X + 3 * far, 0.2, w1.Z - 2.5);
+        const ap = hero.pose === "throw" && !insert ? throwArc(from, to, hero.bt, undefined, at2) : null; thrown.g.visible = !!ap;
+        const jab = hero.pose === "punch" && at2 && !insert ? ((hero.bt * 1.6) % 1) / 1.6 - 0.078 : -1;   // uno de cada dos puñetazos (3,2 por segundo; el puño llega a los 0,078 s)
+        pow.update(ap && at2 ? to.clone().add(new THREE.Vector3(0, 0.05, 0.3)) : jab >= 0 ? new THREE.Vector3(w2!.X - 0.24 * dir, 1.5, w2!.Z + 0.34) : null, ap ? hero.bt - throwHit(Math.abs(to.x - from.x)) : jab);
+        if (ap) { const spin = Math.min(hero.bt, throwHit(Math.abs(to.x - from.x)) + 0.45); thrown.g.position.copy(ap); thrown.g.rotation.set(spin * 14, spin * 9, 0); Object.entries(thrown.props).forEach(([kk, o]) => { o.visible = kk === (hero!.prop ?? "ball"); }); 
+          let q = e3.root.userData.throwK as Record<string, number> | undefined; if (!q) q = e3.root.userData.throwK = {}; const nm = hero.prop ?? "ball"; if (!q[nm]) { let sc = 0; e3.root.traverse((o) => { if (!sc && o.userData.propName === nm) sc = o.getWorldScale(new THREE.Vector3()).x; }); q[nm] = sc ? sc / (thrown.props[nm]?.scale.x || 1.7) : 0.7; } thrown.g.scale.setScalar(q[nm]); } }   // en el aire mide lo mismo que en la mano (salía al doble)
       const ju = hero.pose === "jump" ? (hero.bt % 1) : -1, air = ju > 0.18 && ju < 0.78 ? (() => { const a = (ju - 0.18) / 0.6; return 4 * a * (1 - a) * 0.85; })() : 0;
       cartoonPass(e3.root, hero, t, rigFor, air);   // manos con forma, estirones e inercia (Cartoon.ts)
       if (signObj) {   // cartel en la mano más alta
@@ -5593,7 +5612,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ lapse, punch, lowTitle, name, t: t
         { const side = hp.x >= w1.X ? 1 : -1, need = Math.min(0.45, Math.max(0, SIGN_CLEAR - Math.abs(hp.x - w1.X)));
           signObj.children.slice(0, 2).forEach((ch) => { ch.position.x = side * need; }); }
       }
-    } else { stepDust.update(false, 0, 0, 0, false, t); costumes?.update(undefined, 0, t); clones?.update(false, 0); think?.update(null, 0, 1); sweat.update(false, null, t); boom?.update(false, 0, 0, 1, 0); zap?.update(false, 0, 0, t); stream?.update(false, null, t); stink?.update(false, 0, 0, t); feetFx?.update(false, 0, 0, t); shock.update(0, 0, -1); soul?.update(false, 0, t); dizzy.update(false, null, t); ema.update(undefined, null, 0, 1); crack.update(false, 0, 0, -1); fireworks?.update(false, 0, 0, 0); thrown.g.visible = false; ride?.update(false, 0, 0, 0, 0); crowd?.update(false, 0, 0, 0, t, 0, []); speed?.update(false, 0, 0, 0, 0, t); poof.update(false, 0, 0, -1); smashObj?.update(false, 0, 0, 0); if (signObj) signObj.visible = false; if (tvObj) tvObj.visible = false; }
+    } else { stepDust.update(false, 0, 0, 0, false, t); costumes?.update(undefined, 0, t); clones?.update(false, 0); think?.update(null, 0, 1); sweat.update(false, null, t); boom?.update(false, 0, 0, 1, 0); zap?.update(false, 0, 0, t); stream?.update(false, null, t); stink?.update(false, 0, 0, t); feetFx?.update(false, 0, 0, t); shock.update(0, 0, -1); soul?.update(false, 0, t); dizzy.update(false, null, t); ema.update(undefined, null, 0, 1); pow.update(null, -1); crack.update(false, 0, 0, -1); fireworks?.update(false, 0, 0, 0); thrown.g.visible = false; ride?.update(false, 0, 0, 0, 0); crowd?.update(false, 0, 0, 0, t, 0, []); speed?.update(false, 0, 0, 0, 0, t); poof.update(false, 0, 0, -1); smashObj?.update(false, 0, 0, 0); if (signObj) signObj.visible = false; if (tvObj) tvObj.visible = false; }
     sides?.forEach((q, i) => {
       if (!q) return; const on = !!(hero?.sides && w1 && !insert && !hero.pov); q.a.root.visible = on; q.tag.visible = on; if (!on) return;
       const side = i ? 1 : -1, talk = hero!.sides!.talk === (i ? "right" : "left"), X = w1!.X + side * 0.62, Z = w1!.Z + 0.12;
@@ -5625,7 +5644,8 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ lapse, punch, lowTitle, name, t: t
     });
     if (e2) e2.root.visible = !!person2;
     if (e2 && person2 && w2) {   // el secundario: mismo suelo, misma escala; la cámara mira al punto medio entre los dos
-      const m2 = mate ?? person2;
+      let m2 = mate ?? person2;
+      if (hero?.pose === "throw" && w1 && HIT_BACK.has(POSE_ALIAS[m2.pose] ?? m2.pose)) { const hit = throwHit(Math.max(0, Math.abs(w2.X - w1.X) - 0.54)), u = hero.bt - hit; m2 = u < 0 ? { ...m2, pose: "stand", from: undefined, bt: hero.bt } : { ...m2, bt: u, from: "stand" }; }   // se protege (o cae) cuando le da, no antes
       const p2a = w1 && !(m2.pose === "walk" || m2.pose === "run") ? { ...m2, turn: faceTurn(w1.X - w2.X, w1.Z - w2.Z), glance: m2.glance ?? (w1.X > w2.X ? "right" : "left") } : m2;
       const takes = !!hero && hero.pose === "give" && !!hero.prop && !m2.prop && !insert;   // le están dando algo: lo recibe
       const toast2 = !!hero && hero.pose === "cheer" && DRINKS.has(hero.prop ?? "") && DRINKS.has(m2.prop ?? "") && !insert && hero.bt < TOAST_S;

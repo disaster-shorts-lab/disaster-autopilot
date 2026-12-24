@@ -206,3 +206,51 @@ export function ballField(A: O, k: O, g: O) {
   const B: [number, number][] = [[3.1, -5], [0, -10], [-3.1, -5]], H: [number, number] = [0, 1.6]; strip(H, [6.6, -9], 0.1, 0xffffff, 0.016); strip(H, [-6.6, -9], 0.1, 0xffffff, 0.016);
   const mound = turn(k, g, [[1.35, 0], [1.1, 0.12], [0.6, 0.2], [0.001, 0.21]], 0xb8773e, 0, 0, -4.6, 28, 0); void mound; k.box(0.6, 0.04, 0.14, 0xffffff, 0, 0.22, -4.6, 0.01, g); B.forEach(([x, z]) => { const q = k.box(0.55, 0.12, 0.55, 0xffffff, x, 0.06, z, 0.03, g); q.rotation.y = PI / 4; }); k.ball(0.1, 0xffffff, 0.34, 0.32, -4.5, g);
 }
+
+// ------------------------------------------------------------------------------------------------ casa de barrio
+/** Muchas tiras finas en una sola malla (tablas de la fachada, filas de tejas, hiladas de ladrillo): [ancho, alto, fondo, x, y, z, giro]. */
+export const strips = (k: O, g: O, list: [number, number, number, number, number, number, number?][], c: number, line = 0) => { const P: number[] = [], N: number[] = [];
+  for (const [w, h, d, x, y, z, a = 0] of list) { const b = new THREE.BoxGeometry(w, h, d).toNonIndexed(); if (a) b.rotateZ(a); b.translate(x, y, z); P.push(...(b.attributes.position.array as Float32Array)); N.push(...(b.attributes.normal.array as Float32Array)); }
+  const q = new THREE.BufferGeometry(); q.setAttribute("position", new THREE.Float32BufferAttribute(P, 3)); q.setAttribute("normal", new THREE.Float32BufferAttribute(N, 3)); const m = k.mesh(q, c, 0, 0, 0, line, g) as THREE.Mesh; m.castShadow = false; return m; };
+/** CASA DE BARRIO (24-12-2026). Era una caja de esquinas redondas con cuatro rayas (parecía una caravana) y un triángulo macizo encima. Ahora:
+ *  tejado de dos aguas con alero, tejas y remate blanco, hastial de tablas con ojo de buey, porche con escalón, columnas y frontón, puerta de
+ *  cuarterones, ventanas con cortinas, contraventanas y jardinera, arbustos y chimenea de ladrillo. Con el tejado blanco (sitio nevado) lleva
+ *  nieve encima, luces de colores que parpadean en el alero y corona en la puerta. Mide lo mismo que la de antes (2,6 × 2,3 m antes de escalar). */
+export function suburbHouse(k: O, g: O, o: { wall: number; roof: number; chimney: boolean; seed: number; glass: THREE.Material }) {
+  const { wall, seed, glass } = o, snow = lum(o.roof) > 0.82, roof = snow ? 0x6a5650 : o.roof, W = 1.3, Y0 = 0.14, Y1 = 1.84, AP = 2.96, F = 1.1, sl = (AP - Y1) / W, th = Math.atan(sl), TRIM = 0xfbf7ee;
+  const door = [0xb5302c, 0x2f6ab0, 0x2f7a4a, 0x7a4a9a, 0xe0a030, 0x2a8a8a][seed % 6], shut = lum(wall) > 0.6 ? [0x35507a, 0x3a6a50, 0x7a3a34, 0x4a4a56][(seed >> 1) % 4] : 0xf4f0e6;
+  k.box(2.68, 0.16, 2.28, 0xa9a39a, 0, 0.08, 0, 0.02, g); cut(k, g, [[-W, Y0], [W, Y0], [W, Y1], [0, AP], [-W, Y1]], 2 * F, wall, 0, 0, 0, 0.012);
+  const rows: [number, number, number, number, number, number][] = []; for (let y = 0.3; y < 2.82; y += 0.15) { const hw = y < Y1 ? W - 0.06 : (W * (AP - y)) / (AP - Y1) - 0.06; if (hw > 0.12) [-1, 1].forEach((s) => rows.push([2 * hw, 0.018, 0.002, 0, y, s * (F + 0.005)])); if (y < Y1 - 0.08) [-1, 1].forEach((s) => rows.push([0.002, 0.018, 2 * F - 0.1, s * (W + 0.005), y, 0])); }
+  strips(k, g, rows, tint(wall, 0.8)); [-1, 1].forEach((a) => [-1, 1].forEach((b) => k.box(0.12, Y1 - Y0 - 0.02, 0.12, TRIM, a * (W - 0.045), (Y0 + Y1) / 2 - 0.02, b * (F - 0.045), 0.01, g)));
+  // tejado: dos aguas con alero, remate blanco por delante y por detrás y filas de tejas
+  const ex = W + 0.26, ey = Y1 - 0.26 * sl, chev = (t: number, dy = 0, q = 0): Rnd[] => [[-ex - q, ey + dy - q * sl], [0, AP + dy], [ex + q, ey + dy - q * sl], [ex + q, ey + dy + t - q * sl], [0, AP + dy + t], [-ex - q, ey + dy + t - q * sl]];
+  cut(k, g, chev(0.13), 2 * F + 0.46, roof, 0, 0, 0, 0.015); [-1, 1].forEach((s) => cut(k, g, chev(0.1, -0.06, -0.02), 0.05, TRIM, 0, 0, s * (F + 0.215), 0.01, 0.012));
+  const L = Math.hypot(ex, ex * sl); if (!snow) strips(k, g, [-1, 1].flatMap((s) => [1, 2, 3, 4, 5].map((j) => { const d = (j / 5.6) * L; return [0.05, 0.035, 2 * F + 0.45, s * (ex - d * Math.cos(th)), ey + 0.135 + d * Math.sin(th), 0, -s * th] as [number, number, number, number, number, number, number]; })), tint(roof, 0.8), 0.01);
+  k.box(0.2, 0.07, 2 * F + 0.48, snow ? 0xf8fbff : tint(roof, 0.82), 0, AP + 0.14, 0, 0.03, g);
+  // ojo de buey del desván
+  k.mesh(new THREE.TorusGeometry(0.19, 0.035, 8, 26), TRIM, 0, 2.27, F + 0.02, 0.012, g); const eye = k.cyl(0.18, 0.18, 0.03, 0x9fd8ff, 0, 2.27, F + 0.005, g, 26) as THREE.Mesh; eye.rotation.x = PI / 2; eye.material = glass; k.box(0.36, 0.025, 0.02, TRIM, 0, 2.27, F + 0.035, 0.004, g); k.box(0.025, 0.36, 0.02, TRIM, 0, 2.27, F + 0.035, 0.004, g);
+  // puerta y porche
+  k.box(0.68, 1.16, 0.05, TRIM, 0, 0.74, F + 0.012, 0.015, g); k.box(0.52, 1.06, 0.05, door, 0, 0.68, F + 0.032, 0.012, g); [-0.12, 0.12].forEach((x) => { k.box(0.17, 0.28, 0.02, tint(door, 0.82), x, 0.36, F + 0.055, 0.008, g); k.box(0.17, 0.26, 0.02, tint(door, 0.82), x, 0.72, F + 0.055, 0.008, g); const gl = k.box(0.17, 0.16, 0.02, 0x9fd8ff, x, 1.04, F + 0.055, 0.008, g) as THREE.Mesh; gl.material = glass; });
+  k.ball(0.03, 0xf2c84a, 0.2, 0.62, F + 0.085, g); k.box(1.16, 0.14, 0.52, 0xc9c2b4, 0, 0.07, 1.36, 0.02, g); k.box(0.82, 0.07, 0.24, 0xb8b0a2, 0, 0.035, 1.72, 0.015, g); k.box(0.42, 0.02, 0.22, 0x8a5a34, 0, 0.15, 1.33, 0.006, g);
+  [-1, 1].forEach((s) => { k.cyl(0.032, 0.036, 1.16, TRIM, s * 0.47, 0.75, 1.53, g, 12); k.box(0.11, 0.07, 0.11, TRIM, s * 0.47, 0.175, 1.53, 0.012, g); k.box(0.11, 0.05, 0.11, TRIM, s * 0.47, 1.33, 1.53, 0.012, g); });
+  k.box(1.14, 0.08, 0.09, TRIM, 0, 1.385, 1.54, 0.012, g); cut(k, g, [[-0.52, 1.42], [0.52, 1.42], [0, 1.72]], 0.04, tint(wall, 1.06), 0, 0, 1.54, 0.008, 0.012); cut(k, g, [[-0.68, 1.385], [0, 1.76], [0.68, 1.385], [0.68, 1.465], [0, 1.845], [-0.68, 1.465]], 0.6, roof, 0, 0, 1.35, 0.012);
+  // ventanas
+  [-0.86, 0.86].forEach((x) => { k.box(0.56, 0.68, 0.05, TRIM, x, 1.03, F + 0.012, 0.015, g); const q = k.box(0.44, 0.56, 0.05, 0x9fd8ff, x, 1.03, F + 0.02, 0.006, g) as THREE.Mesh; q.material = glass;
+    [-1, 1].forEach((s) => cut(k, g, [[s * 0.215, 0.27], [s * 0.05, 0.27], [s * 0.09, 0.08, 0.03], [s * 0.15, -0.27], [s * 0.215, -0.27]], 0.012, 0xfff3dc, x, 1.03, F + 0.052, 0.002, 0)); k.box(0.44, 0.07, 0.016, [0xe86a5a, 0x5a9ad0, 0xf2b84a, 0x6ab07a][seed % 4], x, 1.275, F + 0.056, 0.002, g);
+    k.box(0.022, 0.56, 0.02, TRIM, x, 1.03, F + 0.068, 0.004, g); k.box(0.44, 0.022, 0.02, TRIM, x, 1.03, F + 0.068, 0.004, g); k.box(0.64, 0.05, 0.1, TRIM, x, 1.395, F + 0.04, 0.012, g); k.box(0.62, 0.045, 0.11, TRIM, x, 0.68, F + 0.05, 0.012, g);
+    [-1, 1].forEach((s) => { k.box(0.13, 0.66, 0.035, shut, x + s * 0.355, 1.03, F + 0.018, 0.01, g); strips(k, g, [0, 1, 2, 3, 4, 5, 6].map((i) => [0.095, 0.018, 0.002, x + s * 0.355, 0.79 + i * 0.08, F + 0.04]), tint(shut, 0.76)); });
+    k.box(0.58, 0.12, 0.15, 0x9a6236, x, 0.6, F + 0.1, 0.012, g); if (snow) { k.ball(0.1, 0xfafdff, x, 0.66, F + 0.1, g).scale.set(2.7, 0.55, 0.85); [-0.18, 0, 0.17].forEach((d, i) => k.ball(0.028, 0xd6262e, x + d, 0.71 + 0.01 * i, F + 0.17, g)); }
+    else [-0.21, -0.1, 0.01, 0.12, 0.22].forEach((d, i) => { k.ball(0.062, i % 2 ? 0x4aa04a : 0x3a8a44, x + d, 0.68, F + 0.1, g); k.ball(0.04, [0xff6a8a, 0xffd23a, 0xffffff, 0xff8ad6][(i + seed) % 4], x + d, 0.745 + 0.02 * (i % 2), F + 0.14, g); }); });
+  [-1, 1].forEach((s) => { const b = k.ball(0.17, 0x3f8f46, s * 0.98, 0.15, 1.31, g) as THREE.Mesh; b.scale.set(1.35, 1, 0.8); const b2 = k.ball(0.12, 0x56a852, s * 0.8, 0.12, 1.34, g) as THREE.Mesh; b2.scale.set(1.2, 1, 0.8); if (snow) { k.ball(0.15, 0xfafdff, s * 0.98, 0.23, 1.31, g).scale.set(1.35, 0.55, 0.8); k.ball(0.1, 0xfafdff, s * 0.8, 0.17, 1.34, g).scale.set(1.2, 0.55, 0.8); } });
+  if (o.chimney || snow) { const x = seed % 2 ? 0.74 : -0.74, z = -0.35; k.box(0.36, 1.2, 0.36, 0xa8503c, x, 2.62, z, 0.012, g); strips(k, g, [0, 1, 2, 3, 4].flatMap((i) => [[0.37, 0.014, 0.37, x, 2.5 + i * 0.15, z]] as [number, number, number, number, number, number][]), 0x7a3426); k.box(0.48, 0.1, 0.48, 0x7a3a2a, x, 3.25, z, 0.02, g); k.cyl(0.09, 0.1, 0.14, 0x9a5a44, x, 3.36, z, g, 14); if (snow) k.ball(0.22, 0xfafdff, x, 3.31, z, g).scale.set(1.1, 0.35, 1.1); }
+  if (!snow) return;
+  // nieve en el tejado (con el borde a goterones), corona en la puerta y luces de colores que se turnan
+  /** Manto de nieve de un tejadillo: por arriba liso, por abajo a goterones. `a` = medio vuelo, `top` = cumbrera, `n` = goterones por agua. */
+  const cap = (a: number, top: number, q: number, n: number, h: number, depth: number, z: number) => { const low: Rnd[] = []; for (let i = -n; i <= n; i++) { const u = Math.abs(i) / n, d = Math.abs(i) % 2 ? -0.34 * h - 0.05 * h * ((i * i * 3 + seed) % 4) : 0.12 * h; low.push([(i / n) * a, top - u * a * q + (i === 0 ? 0.1 * h : d), 0.045]); }
+    cut(k, g, [...low, [a, top - a * q + h, 0.05], [0, top + h, 0.06], [-a, top - a * q + h, 0.05]], depth, 0xf8fbff, 0, 0, z, 0.03); };
+  cut(k, g, chev(0.12, 0.125, 0.015).map(([a, b]) => [a, b, 0.05] as Rnd), 2 * F + 0.5, 0xf8fbff, 0, 0, 0, 0.04); cap(ex + 0.02, AP + 0.12, sl, 8, 0.13, 0.12, F + 0.25); cap(0.7, 1.835, 0.54, 4, 0.1, 0.64, 1.36);
+  const wr = k.mesh(new THREE.TorusGeometry(0.13, 0.042, 10, 22), 0x2f8a3e, 0, 0.94, F + 0.1, 0.014, g); void wr; k.ball(0.035, 0xd6262e, 0, 0.82, F + 0.14, g); [-1, 1].forEach((s) => { const b = k.ball(0.045, 0xd6262e, s * 0.05, 0.825, F + 0.13, g); b.scale.set(1.2, 0.7, 0.5); });
+  const cols = [0xff4a3a, 0x3ad06a, 0xffd23a, 0x4a9aff], mats = cols.map((c) => new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: 0.9, roughness: 0.5 })); let n = 0;
+  [-1, 1].forEach((s) => { for (let i = 0; i < 9; i++) { const u = 0.02 + i * 0.118, b = k.ball(0.036, cols[n % 4], s * ex * u, AP - 0.09 - ex * u * sl, F + 0.27, g) as THREE.Mesh; b.material = mats[n++ % 4]; b.castShadow = false; } });
+  k.ups.push((t: number) => mats.forEach((m, i) => { m.emissiveIntensity = 0.35 + 1.0 * (Math.sin(t * 3.2 + i * PI) > 0 ? 1 : 0); }));
+}

@@ -137,3 +137,22 @@ Registro de mejoras y su estado: documento «Registro de mejoras» del proyecto 
   (short, spiky, puff, bald, crop, long, bun, ponytail), `mood` (0 sonríe, 1 tranquilo, 2 boca abierta, 3 ceja levantada), `wear` (0 lisa,
   1 chaqueta, 2 sudadera, 3 corbata, 4 rayas, 5 polo).
 
+## 11. Escenarios, vehículos y luz (24-12-2026, automático)
+
+- **En vertical, a 13 m de la cámara solo se ven ±2,7 m** (±1,8 a la altura del personaje, ±4,2 a 18 m). Lo que da nombre al sitio (el
+  molino del minigolf, el toro del rodeo, la mesa del rastrillo) va dentro de esa franja y separado del centro, que lo tapa él.
+- **Coches** (`car`): `style` = sedan, compact, suv, pickup, van; sin decirlo, salen variados. También `taxi`, `animal_van`, `food_truck`,
+  `tour_bus`, `tractor`, `excavator`, `camper`, `golf_cart`, `parade_float`. Nada de coches hechos con cajas.
+- **Casa** (`house`): porche, tejas, ventanas con cortinas. Con suelo de nieve lleva sola nieve en el tejado, luces de colores y corona.
+- **Piezas nuevas de calle y campo**: `pumpkins` (n), `lemonade_stand` (text), `yard_sale`, `golf_windmill`, `dog` (`act`: sit, play, sniff),
+  `bull` (`buck`), `skate_ramp` (w, text), `scarecrow`, `ball_field`, `net` con `h` (2,3 = voleibol), `stained_glass`, `stage` con `drape`.
+- **Los letreros se colocan solos**: el cartel del sitio, los de las fachadas, los neones y las señales buscan un hueco visible y no se
+  pisan. En la pared, los tablones (`board`) van colgados, sin patas. Ningún cuadro asoma por detrás de un mueble.
+- **Lanzar** (`pose: throw` con `prop` y el otro al lado): va recto, da en el blanco con estrella de golpe, rebota y se queda en el suelo; el
+  otro se protege o cae cuando le da, no antes. El puñetazo con alguien al lado también lleva su estrella.
+- **Lo que se lleva no tapa la cara**: si un gesto pone el bolso, la caja o el saco delante de la cara, ese brazo lo baja solo.
+- **Una etiqueta sin placa** es `bg: "transparent"`: letras sueltas, sin contorno.
+- **Luz**: junto a una lámpara los letreros y las caras no se queman, y las bombillas dejan un abanico en la pared. El resplandor va por
+  encima de la tinta. No subir intensidades para «que se vea más»: ya se compensa solo.
+- Un sitio nuevo se prueba con `node tools/check_sets.mjs --only toon_x` y `node tools/set_order.mjs toon_x` (tiene que salir igual lo monte
+  la pestaña que lo monte).

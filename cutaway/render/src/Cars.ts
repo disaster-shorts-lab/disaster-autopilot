@@ -69,7 +69,7 @@ type Spec = {
   cabin: [P2, P2, P2, P2]; top: number; base?: number;                                      // parabrisas abajo, arriba, luneta arriba, abajo; ancho del techo y de la base
   doors: [number, number][]; pillars: number[]; nose: number; tail: number; lampY: number; rearY: number; rearWin?: boolean;
 };
-const SPECS: Record<CarStyle, Spec> = {
+export const SPECS: Record<CarStyle, Spec> = {
   sedan: { width: 1.8, wheelR: 0.35, arches: [-1.32, 1.36], nose: 2.12, tail: -2.12, lampY: 0.7, rearY: 0.78, top: 1.36,
     body: [[-2.04, 0.26, 0.1], [2.04, 0.26, 0.1], [2.12, 0.5, 0.1], [2.1, 0.8, 0.16], [1.0, 0.98, 0.3], [-1.42, 1.0, 0.2], [-2.06, 0.97, 0.12], [-2.12, 0.6, 0.12]],
     cabin: [[1.02, 0.95], [0.42, 1.43], [-0.86, 1.43], [-1.56, 0.96]], doors: [[-0.2, 0.8], [-1.02, -0.2]], pillars: [-0.22] },
@@ -100,6 +100,7 @@ function tyre(k: O, R: number, w: number, x: number, z: number, g: THREE.Object3
 
 /** Monta el coche dentro de `body` (chapa y todo lo que se mece) y las ruedas en `g`. `two` pinta de otro color el techo y las puertas (policía). */
 export function buildCar(k: O, g: THREE.Object3D, body: THREE.Object3D, c: number, style: CarStyle, o: { two?: number; rim?: number; seed?: number; glass?: number } = {}): THREE.Object3D[] {
+  g.userData.carStyle = style; g.userData.carBody = body;   // para la capa de nieve (Snow.ts)
   const S = SPECS[style], W = S.width, hw = W / 2, [w0, w1, r1, r0] = S.cabin, yb = Math.min(w0[1], r0[1]), yt = w1[1], cab = o.two ?? c, dark = tint(c, 0.62), glass = o.glass ?? GLASS;
   const R = S.wheelR, arch: [number, number, number][] = S.arches.map((x) => [x, R, R + 0.075]);
   // chapa de abajo con los pasos de rueda recortados; detrás de las ruedas, los bajos oscuros

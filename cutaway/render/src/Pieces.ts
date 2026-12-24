@@ -4,7 +4,7 @@
  *  chapas por cuernos… Mismo sitio, mismas medidas reales y mismas opciones; cambia el dibujo. KitSets.ts las llama por su nombre.
  *  Cada función recibe el grupo `g` ya colocado (de frente es +z) y es fija: lo que se mueve lo hace con `k.ups`, función pura del tiempo. */
 import * as THREE from "three";
-import { slab, softShape } from "./Cars";
+import { buildCar, roofOf, slab, softShape } from "./Cars";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type O = Record<string, any>;
@@ -296,6 +296,21 @@ export function airboat(k: O, g: O) {
 export function raceTrim(A: O, k: O, body: O, num: string, c2: number) {
   [0.88, -0.88].forEach((z) => { const s = Math.sign(z), d = k.cyl(0.29, 0.29, 0.03, 0xffffff, -0.12, 0.66, s * 0.905, body, 26); d.rotation.x = PI / 2; const l = k.mesh(new THREE.PlaneGeometry(0.42, 0.42), 0xffffff, -0.12, 0.66, s * 0.924, 0, body) as THREE.Mesh, art = painted(`num${num}`, 128, 128, (q) => { q.fillStyle = "#fff"; q.fillRect(0, 0, 128, 128); q.fillStyle = "#1d1d22"; q.textAlign = "center"; q.textBaseline = "middle"; q.font = `900 ${num.length > 1 ? 88 : 118}px Montserrat, Arial`; q.fillText(num, 64, 70); }); if (art) l.material = art; if (s < 0) l.rotation.y = PI; k.box(1.2, 0.07, 0.02, c2, 1.02, 0.86, s * 0.9, 0.005, body); k.box(0.9, 0.07, 0.02, c2, -1.1, 0.86, s * 0.9, 0.005, body); });
   k.box(0.42, 0.012, 1.0, c2, 1.55, 0.925, 0, 0.004, body).rotation.z = -0.085; [-0.5, 0.5].forEach((z) => k.box(0.05, 0.24, 0.05, INK, -1.86, 1.1, z, 0.01, body)); const sp = k.box(0.34, 0.045, 1.72, INK, -1.92, 1.23, 0, 0.012, body); sp.rotation.z = -0.12; k.box(0.12, 0.05, 1.86, INK, 2.2, 0.2, 0, 0.015, body);
+}
+
+/** Taxi amarillo inventado: la berlina de siempre con la cinta de cuadros, el piloto encendido en el techo y el número en la puerta. */
+export function taxi(A: O, k: O, g: O) {
+  const body = k.group(0, 0, 0, g), wheels = buildCar(k, g as THREE.Object3D, body, 0xffc21a, "sedan", { rim: 0xf0f0ea }), Y = roofOf("sedan"); void wheels;
+  [-1, 1].forEach((s) => { const m = painted("taxi", 512, 32, (q) => { for (let i = 0; i < 32; i++) for (let j = 0; j < 2; j++) { q.fillStyle = (i + j) % 2 ? "#1d1d22" : "#fff"; q.fillRect(i * 16, j * 16, 16, 16); } });
+    const b = k.mesh(new THREE.PlaneGeometry(2.0, 0.125), 0xffffff, -0.1, 0.83, s * 0.912, 0, body) as THREE.Mesh; if (m) b.material = m; if (s < 0) b.rotation.y = PI; const n = tag(A, k, body, ["7B42"], 0.44, 0.13, "#ffc21a", "#1d1d22", 0.32, 0.62, s * 0.912); if (s < 0) n.rotation.y = PI; });
+  k.box(0.24, 0.04, 0.72, INK, -0.2, Y + 0.02, 0, 0.01, body); [-1, 1].forEach((s) => { const p = cut(k, body, [[-0.36, 0], [0.36, 0], [0.27, 0.2, 0.05], [-0.27, 0.2, 0.05]], 0.1, 0xfff6d8, -0.2, Y + 0.04, s * 0.055, 0.02, s > 0 ? 0.02 : 0); p.material = A.T(0xfff6d8, 0.35); const l = tag(A, k, body, ["TAXI"], 0.46, 0.15, "#fff6d8", "#1d1d22", -0.2, Y + 0.135, s * 0.112); if (s < 0) l.rotation.y = PI; });
+}
+/** Furgoneta de recogida de animales: caja blanca con franja verde, ventanas con rejas y una cara asomada, y luces ámbar en el techo. */
+export function animalVan(A: O, k: O, g: O, text: string) {
+  const body = k.group(0, 0, 0, g); buildCar(k, g as THREE.Object3D, body, 0xf6f6f2, "van"); const Y = roofOf("van");
+  [-1, 1].forEach((s) => { k.box(3.4, 0.14, 0.012, 0x2a8a4a, -0.7, 0.98, s * 0.955, 0.004, body); const q = k.group(-1.62, 1.6, s * 0.925, body); q.rotation.x = -s * 0.075; k.box(1.1, 0.52, 0.03, 0x2a2d38, 0, 0, 0, 0.02, q); if (s > 0) { const c = k.ball(0.15, 0xc98a4a, 0.2, -0.06, 0.0, q) as THREE.Mesh; c.scale.z = 0.35; [-1, 1].forEach((e) => { const w = k.ball(0.04, 0xffffff, 0.2 + e * 0.055, 0.0, 0.05, q); w.scale.z = 0.4; k.ball(0.018, INK, 0.2 + e * 0.05, -0.01, 0.068, q); const r = k.ball(0.06, 0x8a5a2a, 0.2 + e * 0.13, 0.06, 0.02, q); r.scale.set(0.6, 1.2, 0.4); }); k.ball(0.03, INK, 0.2, -0.07, 0.066, q); }
+    for (let i = 0; i < 6; i++) k.cyl(0.014, 0.014, 0.52, CHROME, -0.46 + i * 0.184, 0, s * 0.075, q, 8); const l = tag(A, k, body, [text], 1.72, 0.27, "#f6f6f2", "#2a8a4a", 0.05 - 0.75, 1.17, s * 0.962); if (s < 0) l.rotation.y = PI; });
+  k.box(0.7, 0.05, 1.1, STEEL, 0.5, Y + 0.02, 0, 0.012, body); [-0.36, 0.36].forEach((z) => { const b = k.box(0.24, 0.12, 0.3, 0xffa02a, 0.5, Y + 0.1, z, 0.04, body) as THREE.Mesh; b.material = A.T(0xffa02a, 0.45); });
 }
 
 // ------------------------------------------------------------------------------------------------ comida, música, ocio
