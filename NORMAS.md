@@ -14,6 +14,10 @@ Registro de mejoras y su estado: documento «Registro de mejoras» del proyecto 
   sueltos: pieza `["heap", x, z, 0, {"of": "gifts", "w": 4, "h": 3}]` en el sitio (`w` = medio ancho y `h` = alto, en metros). Hay de `gifts`, `packages`,
   `pizza`, `cookies`, `waffles`, `donuts`, `hotdogs`, `burgers`, `cans`, `books`, `toys`, `candy`, `laundry`, `cash` y `toilet_paper`; uno nuevo se dibuja
   en `Heaps.ts`. Bloquea desde el 25-12-2026 (`_heaps_unseen`).
+- **Papeles que se leen** (24-12-2026): la nota, el tique, la carta, la multa o la lista de la que habla la frase es un PAPEL, no un cartel gigante. Pieza
+  `["paper", 0, 1, 0, {"of": "note", "text": ["YOU'RE HIRED", "*FOREVER", "- SANTA"]}]` en el sitio y `"insert": "paper"` en el beat: lo sostiene él con las dos manos
+  y el público lo lee con él. `of`: `note`, `receipt` (cada línea «EGGS $19» pone el precio a la derecha), `letter` (con `title` y `stamp`), `fine` y `list` («x BUY MILK» sale
+  tachada). La línea con `*` es la importante, en rojo. De 2 a 5 líneas de hasta 14 letras. Con `"on": "fridge"|"door"|"wall"` queda pegado ahí (con `y`).
 - **Antes de dar algo por imposible, búscalo**: `python3 -m cutaway.engine.catalogo chimney cookies` dice todo lo que el motor ya tiene con esas palabras (gestos,
   objetos, vehículos, reacciones, montones, piezas y sitios) y cómo se pide; sin palabras, la lista entera.
 - **Si el motor no lo tiene, se construye antes de mandar el guion** (sitio en `kit_places.json`, pieza en `KitSets.ts`, acción en
@@ -204,5 +208,11 @@ Registro de mejoras y su estado: documento «Registro de mejoras» del proyecto 
   detrás de él. `node tools/named_view.mjs <episodio.json>` lista las frases que nombran algo del sitio y no se ve.
 - **Tocar a quien está en el sitio**: en `hug`, `kiss`, `shake`, `pat`, `shove`, `pull`… sin nadie más en el beat, si el sitio lleva a alguien (`actor`,
   `santa_couch`, un objeto con cara) se lo hace a él: el plano empieza con el protagonista ya a su lado. `shake` es sacudirle por los hombros.
+- **Ponerse el sombrero**: si la frase dice «put on the hat», «try on», «crown you»… y la mascota lleva `hat`, se lo pone con las dos manos delante de la cámara
+  y luego hace el gesto del beat. En los beats siguientes, el mismo `hat` y ya está puesto.
 - **La boca de un gesto manda** sobre la del narrador: gritando o riéndose no se cierra a media palabra.
 - **Cartel de tienda en dos renglones**: si el nombre es largo, el del kit lo parte solo («THE PRIZE / TEAM») cuando así se lee más grande.
+- **Nada le sale de la cabeza** (24-12-2026, `polesOf`): la farola, el mástil o el poste que en ese plano queda justo detrás de su cabeza no sale en ese plano.
+- **Los animales, con su cabeza** (24-12-2026, `headsIn`): al que el borde del cuadro le corta la cabeza se le da la vuelta para que asome y mire; si ahí no cabe, no sale.
+- **Polvo** (24-12-2026, `Particles.ts`): nubecillas de dibujo en los pies con `panic`, `recoil` o sacudida, y al dar con la espalda en el suelo; nunca bolas transparentes por la sala.
+- **Si Chrome pierde el 3D a mitad** (falta de memoria), ese fotograma se repite solo en una pestaña nueva (`GlGuard.ts`): antes salían dos fotogramas en blanco y el resto sin suelo.
