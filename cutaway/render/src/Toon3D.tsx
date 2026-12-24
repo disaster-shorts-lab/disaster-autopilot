@@ -1164,7 +1164,7 @@ function airport(): Built {
   k.box(16, 2.6, 2.6, 0xdde2e8, 0, 1.3, -9, 0.08);
   k.box(16.4, 0.3, 3.0, 0xc8ccd2, 0, 2.75, -9, 0.06);
   for (let x = -7; x <= 7; x += 1.4) k.box(1.1, 1.2, 0.06, 0x8fcff8, x, 1.4, -7.68, 0.03);
-  label(k, ["CLEVELAND · DEPARTURES"], 6, 0.5, "#dde2e8", "#1d1d22", 0, 2.35, -7.68);
+  label(k, ["CLEVELAND · DEPARTURES"], 5, 0.44, "#dde2e8", "#1d1d22", 0, 2.12, -7.68);
   // torre de control
   const tw = k.group(6.5, 0, -10); k.cyl(0.5, 0.6, 6, 0xc8ccd2, 0, 3, 0, tw); k.cyl(1.3, 1.0, 1.0, 0x8fcff8, 0, 6.5, 0, tw); k.cyl(1.4, 1.4, 0.2, 0x5a5e66, 0, 7.1, 0, tw);
   const rad = k.group(0, 7.3, 0, tw); k.box(1.4, 0.3, 0.1, 0xe8e8e8, 0, 0.2, 0, 0.05, rad); k.cyl(0.05, 0.05, 0.3, 0x5a5e66, 0, 0, 0, rad);
@@ -1298,7 +1298,7 @@ function living(): Built {
   k.box(2.4, 1.8, 0.2, 0x7a5a3a, -2.6, 2.7, -3.0, 0.06); const art = label(k, [""], 2.1, 1.5, "#ff9a5a", "#000", -2.6, 2.7, -2.88);
   if (has("clay_depth")) art.material = sunsetPrint();
   k.ball(0.35, 0xffe46b, -2.4, 2.8, -2.84).scale.z = 0.1;
-  k.box(0.9, 0.7, 0.06, 0x7a5a3a, 1.2, 3.0, -3.02, 0.03); label(k, ["🦅"], 0.75, 0.55, "#8fd3ff", "#5a3a1a", 1.2, 3.0, -2.98);
+  k.box(0.9, 0.7, 0.06, 0x7a5a3a, 1.2, 1.85, -3.02, 0.03); label(k, ["🦅"], 0.75, 0.55, "#8fd3ff", "#5a3a1a", 1.2, 1.85, -2.98);
   flat(k, 0xffffff, 4, 2.2, -0.8, 0.01, -0.6).material = tiles("rug", "#a83a2a", "#f2c84a", 1);
   // sofá
   const so = k.group(-2.4, 0, -2.0); k.box(3, 0.6, 1.1, 0x6a8a4a, 0, 0.3, 0, 0.18, so); k.box(3, 0.9, 0.35, 0x5a7a3a, 0, 1.0, -0.4, 0.15, so);

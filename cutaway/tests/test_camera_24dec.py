@@ -13,7 +13,7 @@ import { build } from "esbuild"; import path from "node:path"; import { mkdtempS
 const ctx = new Proxy({}, { get: (_, k) => (k === "measureText" ? () => ({ width: 10 }) : () => {}), set: () => true });
 globalThis.document = { createElement: () => ({ width: 0, height: 0, getContext: () => ctx, style: {} }) };
 const out = path.join(mkdtempSync(path.join(os.tmpdir(), "cam-")), "s.mjs");
-await build({ stdin: { contents: 'export {__rigTest as R, personOnSet, setCamAngle, angleOf, EYE_PITCH, ANGLE_LOW, ANGLE_HIGH, FEET_Y, nearestBed} from "./Toon3D"; export {dizzyOn, hatPass} from "./Cartoon"; export {gaze, setAsleep} from "./ClayEyes"; export {buildCrowd} from "./Crowd3D"; export {headTopPx} from "./Framing"; export {setUpgrades} from "./upgrades"; export * as THREE from "three";', resolveDir: path.resolve("src") }, bundle: true, platform: "node", format: "esm", outfile: out, logLevel: "error",
+await build({ stdin: { contents: 'export {__rigTest as R, personOnSet, setCamAngle, angleOf, EYE_PITCH, ANGLE_LOW, ANGLE_HIGH, FEET_Y, nearestBed} from "./Toon3D"; export {dizzyOn, hatPass, headWorld} from "./Cartoon"; export {gaze, setAsleep} from "./ClayEyes"; export {buildCrowd} from "./Crowd3D"; export {headTopPx} from "./Framing"; export {setUpgrades} from "./upgrades"; export * as THREE from "three";', resolveDir: path.resolve("src") }, bundle: true, platform: "node", format: "esm", outfile: out, logLevel: "error",
   loader: { ".wasm": "binary", ".woff2": "dataurl", ".ttf": "dataurl", ".png": "dataurl", ".jpg": "dataurl" }, banner: { js: 'import {createRequire as __cr} from "node:module"; const require=__cr(import.meta.url);' } });
 const M = await import(pathToFileURL(out).href), { R, THREE } = M; M.setUpgrades(["clay_depth", "tight_frame", "cast_v2", "body_v2", "hero_body", "hd_3d"]);
 const res = { rows: [], onset: [], ang: [] };
@@ -32,7 +32,7 @@ const cue = { pose: "lie", mood: "smug", bt: 2, fx: 0.5 }; M.setAsleep(true); re
 { const s = new THREE.Scene(), cr = M.buildCrowd(s, "stare:5", []), X = -0.65, u = (x, y, z) => x / (0.155 * (9.8 - z)); cr.update(true, X, 1, 0, 1, 1, [], -1, { id: "a", u });
   const ps = cr.group.children.filter((g) => g.visible && !g.isMesh).map((g) => [u(g.position.x, 1.3, g.position.z), Math.abs(u(g.position.x + 0.34, 1.3, g.position.z) - u(g.position.x, 1.3, g.position.z)), g.position.z]); res.crowd = { me: u(X, 1.3, 1), mh: 0.5 / (0.155 * 8.8), ps }; }
 { const k = new R.Kit(); k.s = new THREE.Scene(); const e = R.buildRocco3D(k); e.root.visible = true; e.pose({ fx: 0.5, mood: "neutral", pose: "stand", bt: 1 }, 1, 0, 0, 0); const cam = new THREE.PerspectiveCamera(37, 9 / 16, 0.1, 100); cam.position.set(0, 1.6, 9); cam.lookAt(0, 1.2, 0); cam.updateMatrixWorld();
-  let head = null; e.root.traverse((o) => { if (!head && o.userData.head) head = o; }); k.s.updateMatrixWorld(true); const bare = M.headTopPx(cam, head); M.hatPass(e.root, "santa", 1); k.s.updateMatrixWorld(true); const hat = M.headTopPx(cam, head), g = head.children.find((o) => o.userData.addon && o.visible), y = (v) => (1 - new THREE.Vector3(0, v, 0).project(cam).y) * 960, bx = new THREE.Box3().setFromObject(g); res.hat = [bare, hat, y(bx.max.y), y(bx.min.y)]; }
+  let head = null; e.root.traverse((o) => { if (!head && o.userData.head) head = o; }); k.s.updateMatrixWorld(true); const bare = M.headTopPx(cam, head), y0 = M.headWorld(e.root).y; M.hatPass(e.root, "santa", 1); k.s.updateMatrixWorld(true); const hat = M.headTopPx(cam, head), g = head.children.find((o) => o.userData.addon && o.visible), y = (v) => (1 - new THREE.Vector3(0, v, 0).project(cam).y) * 960, bx = new THREE.Box3().setFromObject(g); res.hat = [bare, hat, y(bx.max.y), y(bx.min.y)]; const y1 = M.headWorld(e.root).y; M.hatPass(e.root, undefined, 1); res.signs = [y0, y1, M.headWorld(e.root).y]; }
 res.ang = [M.angleOf("cheer"), M.angleOf("stand", "angry"), M.angleOf("plead"), M.angleOf("stand", "sad"), M.angleOf("stand", "happy"), M.angleOf("cheer", "sad"), M.angleOf("cheer", "happy", false)];
 res.k = [M.EYE_PITCH, M.ANGLE_LOW, M.ANGLE_HIGH, M.FEET_Y];
 console.log("JSON" + JSON.stringify(res));
@@ -108,3 +108,9 @@ def test_every_place_sign_hangs_where_it_can_be_read():
     assert "4 planos con letrero: 4 con alguno que se lee entero" in p.stdout, p.stdout + p.stderr[-600:]
     p = subprocess.run(["node", "tools/set_order.mjs", "toon_park,toon_dogpark,toon_yogastudio,toon_donutshop"], cwd=RENDER, capture_output=True, text=True, timeout=240)
     assert "4 sitios, 0 distintos" in p.stdout, p.stdout + p.stderr[-600:]
+
+
+def test_signs_over_the_head_do_not_depend_on_hats_used_before(cam):
+    """Los sombreros que un vídeo usaba en un plano contaban como cabeza en todos los siguientes: el «!!» salía detrás del titular."""
+    a, b, c = cam["signs"]
+    assert abs(a - b) < 1e-6 and abs(a - c) < 1e-6

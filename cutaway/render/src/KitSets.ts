@@ -56,7 +56,7 @@ const hex = (s: string | undefined, d: number) => (s ? parseInt(s.replace("#", "
 let KA: O | null = null;
 /** Una pieza del kit fuera de un sitio (acciones narradas, Stage3D). */
 export function kitPiece(kind: string, k: O, x: number, z: number, ry: number, o: O) {
-  const f = PROPS[kind]; if (!f || !KA) throw new Error(`kitPiece: «${kind}» no existe en el kit`); withFaceLife(k, Math.round(x * 7 + z * 13), () => f(KA as O, k, x, z, ry, o));
+  const f = PROPS[kind]; if (!f || !KA) throw new Error(`kitPiece: «${kind}» no existe en el kit`); withFaceLife(k, Math.round(x * 7 + z * 13), () => f(KA as O, k, x, z, ry, o), BEAT);
 }
 export function installKitSets(A: O) {
   KA = A;
@@ -202,7 +202,7 @@ function build(A: O, p: KitPlace, name: string, z0: number, hx: number) {
     const X = fixed ? fixed.get(pr) ?? x : tuck && Math.abs(x) >= 2.2 && z > z0 && z < -0.9 && !o?.stay ? tuckIn(A, k, f, x, z, ry ?? 0, o ?? {}, z0, sight) : x;   // en vertical solo se ven ±2 m: lo propio del sitio, arrimado al centro
     const Z = kind === "neon" && p.indoor && !ry && z - z0 < 0.32 ? z0 + 0.3 : z;   // colgado de la pared, no dentro de ella (salía a rayas)
     const n0 = k.s?.children?.length ?? 0;
-    withFaceLife(k, Math.round(x * 7 + z * 13), () => f(A, k, X, Z, ry ?? 0, o ?? {}));
+    withFaceLife(k, Math.round(x * 7 + z * 13), () => f(A, k, X, Z, ry ?? 0, o ?? {}), BEAT);
     if (k.s?.children) made.push({ pr, x: X, objs: k.s.children.slice(n0) });
   }
   if (sight) {   // nada delante de un cartel: si algo lo tapa, se monta otra vez con esa pieza a un lado

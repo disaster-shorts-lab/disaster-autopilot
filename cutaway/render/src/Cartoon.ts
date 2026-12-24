@@ -366,7 +366,9 @@ export function buildRide(scene: THREE.Scene, kind: string) {
 export function headWorld(root: THREE.Object3D): THREE.Vector3 | null {
   const head = memo(root, "head", () => { let h: THREE.Object3D | null = null; root.traverse((o) => { if (!h && o.userData.head) h = o; }); return h as THREE.Object3D | null; });
   if (!head) return null; head.updateWorldMatrix(true, false);
-  const box = new THREE.Box3().setFromObject(head); return new THREE.Vector3((box.min.x + box.max.x) / 2, box.max.y, (box.min.z + box.max.z) / 2);
+  // solo lo que se ve y sin sombreros (24-12-2026): `setFromObject` cuenta también lo invisible, así que en cuanto un vídeo usaba un sombrero, los ocho
+  // que se construyen contaban en todos los planos siguientes y los signos, el sudor y las estrellas subían detrás del titular
+  const box = headBox(head); return new THREE.Vector3((box.min.x + box.max.x) / 2, box.max.y, (box.min.z + box.max.z) / 2);
 }
 function starGeo() { const s = new THREE.Shape(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + (i * Math.PI) / 5, r = i % 2 ? 0.035 : 0.08; (i ? s.lineTo : s.moveTo).call(s, Math.cos(a) * r, -Math.sin(a) * r); } return new THREE.ExtrudeGeometry(s, { depth: 0.02, bevelEnabled: false }); }
 
