@@ -5,7 +5,10 @@ import re
 import subprocess
 from pathlib import Path
 
+import pytest
+
 RENDER = Path(__file__).resolve().parents[1] / "render"
+needs_node = pytest.mark.skipif(not (RENDER / "node_modules/esbuild").exists(), reason="sin node_modules (la sincronización con Rocco no los instala)")
 SRC = RENDER / "src"
 src = lambda n: (SRC / n).read_text(encoding="utf-8")
 JS = r"""
@@ -36,6 +39,7 @@ def run():
     return json.loads(out.stdout.strip().splitlines()[-1])
 
 
+@needs_node
 def test_shoes_ears_and_hair_are_well_made():
     r = run()
     for n, bottom in (("bota", -0.36), ("pata", -0.31)):
