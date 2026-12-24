@@ -1,0 +1,467 @@
+{
+ "episode_id": "2026-12-25-one-screw-01-en",
+ "title": "What If There's One Screw Left?",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "mystery",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "karaoke",
+ "loop": true,
+ "experiment": "Metedura de pata cotidiana y arreglos cada vez más bestias (construcción de los virales de esta semana); historia nuestra",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "loop",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "mystery",
+  "topic": "us_satire",
+  "title": "what_if",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "You finished the bike. There's one screw left.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_scrden",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "YOU FINISHED",
+      "hi": "THE BIKE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "cheer",
+        "mood": "happy",
+        "prop": "screw"
+       }
+      ],
+      "on": "bike",
+      "bg": "toon_scrden"
+     },
+     {
+      "head": "ONE SCREW",
+      "hi": "LEFT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "recoil",
+        "mood": "shock",
+        "prop": "screw"
+       }
+      ],
+      "on": "screw",
+      "bg": "toon_scrden"
+     }
+    ]
+   },
+   "seen": {
+    "screw": "screw",
+    "bike": "kid_bike"
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "It's two in the morning. So you take it apart and start over.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_scrden",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "IT'S TWO IN",
+      "hi": "THE MORNING",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "facepalm",
+        "mood": "sad"
+       }
+      ],
+      "on": "two",
+      "bg": "toon_scrden",
+      "timecard": "2:00 AM"
+     },
+     {
+      "head": "YOU TAKE IT",
+      "hi": "APART",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.4,
+        "pose": "kneel",
+        "mood": "angry",
+        "prop": "screw"
+       }
+      ],
+      "on": "apart",
+      "bg": "toon_scrparts"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "Now it's a chair, and two screws left. You try again. Now it's a helicopter. Nine screws left.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_scrchair",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "NOW IT'S",
+      "hi": "A CHAIR",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "shrug",
+        "mood": "confused",
+        "prop": "screw"
+       }
+      ],
+      "on": "chair",
+      "bg": "toon_scrchair"
+     },
+     {
+      "head": "YOU TRY",
+      "hi": "AGAIN",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.4,
+        "pose": "pull",
+        "mood": "angry"
+       }
+      ],
+      "on": "again",
+      "bg": "toon_scrparts"
+     },
+     {
+      "head": "NOW IT'S A",
+      "hi": "HELICOPTER",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "recoil",
+        "mood": "shock",
+        "take": "jaw_drop"
+       }
+      ],
+      "on": "helicopter",
+      "bg": "toon_scrheli"
+     },
+     {
+      "head": "NINE SCREWS",
+      "hi": "LEFT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.4,
+        "pose": "scream",
+        "mood": "angry",
+        "prop": "screw"
+       }
+      ],
+      "on": "Nine",
+      "bg": "toon_scrparts"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "So where is it from? You check the fridge. You check the house.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_scrden",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "WHERE IS",
+      "hi": "IT FROM?",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.4,
+        "pose": "think",
+        "mood": "confused",
+        "prop": "screw"
+       }
+      ],
+      "on": "where",
+      "bg": "toon_scrden"
+     },
+     {
+      "head": "YOU CHECK",
+      "hi": "THE FRIDGE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.32,
+        "pose": "look",
+        "mood": "confused",
+        "prop": "screw"
+       }
+      ],
+      "on": "fridge",
+      "bg": "toon_scrfridge"
+     },
+     {
+      "head": "YOU CHECK",
+      "hi": "THE HOUSE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "cover",
+        "mood": "shock",
+        "prop": "screw"
+       }
+      ],
+      "on": "house",
+      "bg": "toon_scrhouse",
+      "fx": "dust"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "Yeah. It was not from the house. The house is gone.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_scrhouse",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "IT WAS NOT",
+      "hi": "FROM THE HOUSE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "stand",
+        "mood": "scared",
+        "prop": "screw"
+       }
+      ],
+      "on": "not",
+      "bg": "toon_scrhouse"
+     },
+     {
+      "head": "THE HOUSE",
+      "hi": "IS GONE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "mood": "cry",
+        "pose": "kneel"
+       }
+      ],
+      "on": "gone",
+      "bg": "toon_scrhouse"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "The sun comes up. It's your little sister. She just wanted the box.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_scrhouse",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE SUN",
+      "hi": "COMES UP",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "cover",
+        "mood": "cry"
+       }
+      ],
+      "on": "sun",
+      "bg": "toon_scrhouse"
+     },
+     {
+      "head": "YOUR LITTLE",
+      "hi": "SISTER",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "look",
+        "mood": "confused"
+       }
+      ],
+      "on": "sister",
+      "bg": "toon_scrbox"
+     },
+     {
+      "head": "SHE JUST WANTED",
+      "hi": "THE BOX",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "facepalm",
+        "mood": "bored"
+       }
+      ],
+      "on": "box",
+      "bg": "toon_scrbox"
+     }
+    ]
+   },
+   "seen": {
+    "box": "bike_box"
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "And on the box, it says: one extra screw, included.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_scrnote",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "1 EXTRA SCREW",
+      "hi": "INCLUDED",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.24,
+        "mood": "shock",
+        "pose": "recoil"
+       }
+      ],
+      "on": "extra",
+      "bg": "toon_scrnote",
+      "insert": "box_note"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "So you rebuild the whole house. It's perfect. And then",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_scrnew",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU REBUILD",
+      "hi": "THE HOUSE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.36,
+        "pose": "flex",
+        "mood": "smug"
+       }
+      ],
+      "on": "rebuild",
+      "bg": "toon_scrnew"
+     },
+     {
+      "head": "IT'S",
+      "hi": "PERFECT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.36,
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ],
+      "on": "perfect",
+      "bg": "toon_scrnew"
+     },
+     {
+      "head": "AND",
+      "hi": "THEN",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.36,
+        "pose": "recoil",
+        "mood": "shock",
+        "prop": "screw"
+       }
+      ],
+      "on": "then",
+      "bg": "toon_scrnew"
+     }
+    ]
+   }
+  }
+ ],
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal"
+}

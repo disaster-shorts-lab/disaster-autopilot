@@ -1,0 +1,529 @@
+{
+ "episode_id": "2026-12-25-drive-thru-no-car-01-en",
+ "title": "What If You Went To The Drive-Thru Without A Car?",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "mystery",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "karaoke",
+ "loop": true,
+ "experiment": "Fumado que se equivoca y sin querer monta un imperio (construcción de los virales de esta semana); historia nuestra",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "loop",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "mystery",
+  "topic": "us_satire",
+  "title": "what_if",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "You're at the drive-thru. You don't have a car.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_drvlane",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "YOU'RE AT THE",
+      "hi": "DRIVE-THRU",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.4,
+        "mood": "stoned",
+        "pose": "run",
+        "prop": "steering_wheel",
+        "dir": 1
+       }
+      ],
+      "on": "drive",
+      "bg": "toon_drvlane"
+     },
+     {
+      "head": "YOU DON'T HAVE",
+      "hi": "A CAR",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.4,
+        "mood": "stoned",
+        "pose": "stand",
+        "prop": "steering_wheel",
+        "glance": "cam"
+       }
+      ],
+      "on": "car",
+      "bg": "toon_drvlane"
+     }
+    ]
+   },
+   "seen": {
+    "drive": "menu_board",
+    "car": "car"
+   },
+   "figurative": [
+    "drive"
+   ]
+  },
+  {
+   "id": "s2",
+   "narration": "You're absolutely cooked on zaza. You brought your own steering wheel. You even honk.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_drvlane",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "ABSOLUTELY",
+      "hi": "COOKED",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.4,
+        "mood": "stoned",
+        "pose": "dance"
+       }
+      ],
+      "on": "cooked",
+      "bg": "toon_drvlane"
+     },
+     {
+      "head": "YOUR OWN",
+      "hi": "STEERING WHEEL",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "stoned",
+        "pose": "stand",
+        "prop": "steering_wheel"
+       }
+      ],
+      "on": "steering",
+      "bg": "toon_drvcar"
+     },
+     {
+      "head": "YOU EVEN",
+      "hi": "HONK",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "stoned",
+        "pose": "talk",
+        "prop": "steering_wheel"
+       }
+      ],
+      "on": "honk",
+      "bg": "toon_drvcar"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "You order forty nuggets. Into a trash can.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_drvcan",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU ORDER",
+      "hi": "40 NUGGETS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "mood": "stoned",
+        "pose": "talk"
+       }
+      ],
+      "on": "order",
+      "bg": "toon_drvcan"
+     },
+     {
+      "head": "INTO A",
+      "hi": "TRASH CAN",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "mood": "stoned",
+        "pose": "point"
+       }
+      ],
+      "on": "trash",
+      "bg": "toon_drvcan"
+     }
+    ]
+   },
+   "seen": {
+    "nuggets": "order",
+    "can": "order_can"
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "And the trash can says, you want fries with that?",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_drvrocco",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE TRASH CAN",
+      "hi": "TALKS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "mood": "stoned",
+        "pose": "recoil"
+       }
+      ],
+      "on": "says",
+      "bg": "toon_drvrocco"
+     },
+     {
+      "head": "WANT FRIES",
+      "hi": "WITH THAT?",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "stoned"
+       }
+      ],
+      "on": "fries",
+      "bg": "toon_drvfocus",
+      "insert": "order_can"
+     }
+    ]
+   },
+   "seen": {
+    "fries": "order_can"
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "It's a raccoon with a headset. He says, next window, please.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_drvrocco",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "IT'S A",
+      "hi": "RACCOON",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "mood": "stoned",
+        "pose": "cheer"
+       }
+      ],
+      "on": "raccoon",
+      "bg": "toon_drvrocco"
+     },
+     {
+      "head": "NEXT WINDOW,",
+      "hi": "PLEASE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "mood": "stoned",
+        "pose": "salute",
+        "prop": "steering_wheel"
+       }
+      ],
+      "on": "next",
+      "bg": "toon_drvrocco"
+     }
+    ]
+   },
+   "seen": {
+    "window": "order_can"
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "The next window is somebody's kitchen. A grandma gives you a pie. You say, wow, new menu.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_drvwindow",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "SOMEBODY'S",
+      "hi": "KITCHEN",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.26,
+        "mood": "stoned",
+        "pose": "stand",
+        "prop": "steering_wheel"
+       }
+      ],
+      "on": "kitchen",
+      "bg": "toon_drvwindow"
+     },
+     {
+      "head": "A GRANDMA GIVES",
+      "hi": "YOU A PIE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.26,
+        "mood": "stoned",
+        "pose": "cheer"
+       }
+      ],
+      "on": "pie",
+      "bg": "toon_drvwindow"
+     },
+     {
+      "head": "WOW.",
+      "hi": "NEW MENU",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.26,
+        "mood": "stoned",
+        "pose": "eat",
+        "prop": "pie"
+       }
+      ],
+      "on": "wow",
+      "bg": "toon_drvwindow"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "You leave her five stars. The next day, there are forty cars in her yard.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_drvwindow",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "FIVE",
+      "hi": "STARS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.26,
+        "mood": "stoned",
+        "pose": "thumbs_up"
+       }
+      ],
+      "on": "stars",
+      "bg": "toon_drvwindow",
+      "rating": {
+       "stars": 5,
+       "text": "NEW MENU SLAPS"
+      }
+     },
+     {
+      "head": "FORTY",
+      "hi": "CARS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "mood": "stoned",
+        "pose": "recoil"
+       }
+      ],
+      "on": "forty",
+      "bg": "toon_drvyard",
+      "vista": 1.6
+     }
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "She buys a headset. She buys a big sign. She buys the burger place. She keeps the raccoon.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_drvshop",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "SHE BUYS",
+      "hi": "A HEADSET",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.26,
+        "mood": "stoned",
+        "pose": "clap"
+       }
+      ],
+      "on": "headset",
+      "bg": "toon_drvshop"
+     },
+     {
+      "head": "SHE BUYS",
+      "hi": "A SIGN",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.26,
+        "mood": "stoned",
+        "pose": "point"
+       }
+      ],
+      "on": "sign",
+      "bg": "toon_drvshop"
+     },
+     {
+      "head": "SHE BUYS THE",
+      "hi": "BURGER PLACE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "grandma",
+        "x": 0.5,
+        "pose": "cross_arms",
+        "mood": "evil",
+        "hat": "sunglasses"
+       }
+      ],
+      "on": "burger",
+      "bg": "toon_drvboss"
+     },
+     {
+      "head": "SHE KEEPS",
+      "hi": "THE RACCOON",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "stoned"
+       }
+      ],
+      "on": "raccoon",
+      "bg": "toon_drvfocus",
+      "insert": "order_can"
+     }
+    ]
+   },
+   "seen": {
+    "burger": "storefront"
+   },
+   "figurative": [
+    "sign"
+   ]
+  },
+  {
+   "id": "s9",
+   "narration": "Now you're hungry again. So you go back, and",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_drvlane",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU'RE HUNGRY",
+      "hi": "AGAIN",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.4,
+        "mood": "stoned",
+        "pose": "clench"
+       }
+      ],
+      "on": "hungry",
+      "bg": "toon_drvlane"
+     },
+     {
+      "head": "SO YOU",
+      "hi": "GO BACK",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.4,
+        "mood": "stoned",
+        "pose": "run",
+        "prop": "steering_wheel",
+        "dir": 1
+       }
+      ],
+      "on": "back",
+      "bg": "toon_drvlane"
+     }
+    ]
+   }
+  }
+ ],
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal"
+}

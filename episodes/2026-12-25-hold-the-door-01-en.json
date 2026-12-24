@@ -1,0 +1,545 @@
+{
+ "episode_id": "2026-12-25-hold-the-door-01-en",
+ "title": "What If He's Too Far To Hold The Door?",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "mystery",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "karaoke",
+ "loop": true,
+ "experiment": "Situación incómoda que nadie corta, llevada treinta años (construcción de los virales de esta semana); historia nuestra",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "loop",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "mystery",
+  "topic": "us_satire",
+  "title": "what_if",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "You're holding the door for a guy. He's too far away.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_dorfar",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "YOU HOLD",
+      "hi": "THE DOOR",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.42,
+        "pose": "point",
+        "mood": "happy"
+       }
+      ],
+      "on": "door",
+      "bg": "toon_dorfar"
+     },
+     {
+      "head": "HE'S TOO",
+      "hi": "FAR AWAY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.42,
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ],
+      "on": "far",
+      "bg": "toon_dorfar"
+     }
+    ]
+   },
+   "seen": {
+    "door": "held_door",
+    "guy": "actor"
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "He sees you. So now he has to jog. You can't let go.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_dorfar",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "HE SEES",
+      "hi": "YOU",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.42,
+        "pose": "wave",
+        "mood": "scared"
+       }
+      ],
+      "on": "sees",
+      "bg": "toon_dorfar"
+     },
+     {
+      "head": "NOW HE HAS",
+      "hi": "TO JOG",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.42,
+        "pose": "wave",
+        "mood": "scared"
+       }
+      ],
+      "on": "jog",
+      "bg": "toon_dorjog",
+      "insert": "actor"
+     },
+     {
+      "head": "YOU CAN'T",
+      "hi": "LET GO",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.42,
+        "pose": "open_door",
+        "mood": "sad"
+       }
+      ],
+      "on": "go",
+      "bg": "toon_dorjog"
+     }
+    ]
+   },
+   "seen": {
+    "jog": "actor"
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "It gets dark. It starts snowing. You grow a beard.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_dornight",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "IT GETS",
+      "hi": "DARK",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.42,
+        "pose": "shiver",
+        "mood": "bored"
+       }
+      ],
+      "on": "dark",
+      "bg": "toon_dornight"
+     },
+     {
+      "head": "IT STARTS",
+      "hi": "SNOWING",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.42,
+        "pose": "shiver",
+        "mood": "sad"
+       }
+      ],
+      "on": "snowing",
+      "bg": "toon_dorsnow",
+      "weather": "snow"
+     },
+     {
+      "head": "YOU GROW",
+      "hi": "A BEARD",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.42,
+        "pose": "open_door",
+        "mood": "bored",
+        "hat": "beard"
+       }
+      ],
+      "on": "beard",
+      "bg": "toon_dorfar"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "A bird lives on you now. You named him Kevin.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_dorjog",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "A BIRD",
+      "hi": "LIVES ON YOU",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.42,
+        "pose": "stand",
+        "mood": "shock",
+        "hat": "nest"
+       }
+      ],
+      "on": "bird",
+      "bg": "toon_dorjog"
+     },
+     {
+      "head": "THIS IS",
+      "hi": "KEVIN",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.42,
+        "pose": "point",
+        "mood": "love",
+        "hat": "nest"
+       }
+      ],
+      "on": "Kevin",
+      "bg": "toon_dorjog"
+     }
+    ]
+   },
+   "seen": {
+    "bird": "nest"
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "You get married at the door. She says, just let go. You can't. He's jogging.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_dorwed",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU GET",
+      "hi": "MARRIED",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.44,
+        "pose": "stand",
+        "mood": "love",
+        "hat": "beard"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.1,
+        "pose": "cheer",
+        "mood": "love",
+        "hat": "veil"
+       }
+      ],
+      "on": "married",
+      "bg": "toon_dorwed",
+      "shows": "wedding"
+     },
+     {
+      "head": "JUST",
+      "hi": "LET GO",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.44,
+        "pose": "shrug",
+        "mood": "sad",
+        "hat": "beard"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.1,
+        "pose": "plead",
+        "mood": "cry",
+        "hat": "veil"
+       }
+      ],
+      "on": "just",
+      "bg": "toon_dorwed"
+     },
+     {
+      "head": "YOU",
+      "hi": "CAN'T",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.44,
+        "pose": "facepalm",
+        "mood": "sad",
+        "hat": "beard"
+       }
+      ],
+      "on": "can't",
+      "bg": "toon_dorwed"
+     },
+     {
+      "head": "HE'S",
+      "hi": "JOGGING",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.42,
+        "pose": "point",
+        "mood": "angry",
+        "hat": "beard"
+       }
+      ],
+      "on": "jogging",
+      "bg": "toon_dorjog"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "He's been jogging for thirty years. He has fans now.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_dorrace",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "JOGGING FOR",
+      "hi": "30 YEARS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "boss",
+        "x": 0.5,
+        "pose": "run",
+        "mood": "scared"
+       }
+      ],
+      "on": "thirty",
+      "bg": "toon_dorrace"
+     },
+     {
+      "head": "HE HAS",
+      "hi": "FANS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "boss",
+        "x": 0.5,
+        "pose": "run",
+        "mood": "happy"
+       }
+      ],
+      "on": "fans",
+      "bg": "toon_dorrace",
+      "crowd": "cheer:6"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "Finally, he gets there. He says, thanks, man. I'm going next door.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_dorend",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "HE GETS",
+      "hi": "THERE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.42,
+        "pose": "cheer",
+        "mood": "cry",
+        "hat": "nest"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "x": 0.1,
+        "pose": "clench",
+        "mood": "scared"
+       }
+      ],
+      "on": "gets",
+      "bg": "toon_dorend"
+     },
+     {
+      "head": "THANKS,",
+      "hi": "MAN",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.42,
+        "pose": "stand",
+        "mood": "love",
+        "hat": "nest"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "x": 0.1,
+        "pose": "pat",
+        "mood": "happy"
+       }
+      ],
+      "on": "thanks",
+      "bg": "toon_dorend"
+     },
+     {
+      "head": "I'M GOING",
+      "hi": "NEXT DOOR",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.42,
+        "pose": "stand",
+        "mood": "shock",
+        "hat": "nest",
+        "take": "jaw_drop"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "x": 0.1,
+        "pose": "point",
+        "mood": "happy"
+       }
+      ],
+      "on": "next",
+      "bg": "toon_dorend"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "So you finally let go. And way across the parking lot, somebody waves. And so",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_dorend",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU",
+      "hi": "LET GO",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.42,
+        "pose": "stretch",
+        "mood": "happy",
+        "hat": "beard"
+       }
+      ],
+      "on": "finally",
+      "bg": "toon_dorend"
+     },
+     {
+      "head": "ACROSS THE",
+      "hi": "PARKING LOT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.42,
+        "pose": "look",
+        "mood": "confused",
+        "hat": "beard"
+       }
+      ],
+      "on": "way",
+      "bg": "toon_dorfar"
+     },
+     {
+      "head": "SOMEBODY",
+      "hi": "WAVES",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.42,
+        "pose": "scream",
+        "mood": "scared",
+        "hat": "beard"
+       }
+      ],
+      "on": "waves",
+      "bg": "toon_dorfar"
+     }
+    ]
+   },
+   "seen": {
+    "parking": "far",
+    "lot": "far"
+   }
+  }
+ ],
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal"
+}

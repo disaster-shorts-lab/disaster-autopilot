@@ -1,0 +1,537 @@
+{
+ "episode_id": "2026-12-25-love-you-boss-01-en",
+ "title": "What If You Told Your Boss Love You, Bye?",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "mystery",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "karaoke",
+ "loop": true,
+ "experiment": "Metedura de pata cotidiana y arreglos cada vez más bestias (construcción de los virales de esta semana); historia nuestra",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "loop",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "mystery",
+  "topic": "us_satire",
+  "title": "what_if",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "You just told your boss, love you. Bye.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_luvoffice",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "YOU TOLD",
+      "hi": "YOUR BOSS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "recoil",
+        "mood": "shock",
+        "prop": "smartphone"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "x": 0.74,
+        "pose": "phone",
+        "mood": "confused"
+       }
+      ],
+      "on": "boss",
+      "bg": "toon_luvoffice"
+     },
+     {
+      "head": "LOVE YOU.",
+      "hi": "BYE.",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "recoil",
+        "mood": "shock",
+        "take": "soul",
+        "prop": "smartphone"
+       }
+      ],
+      "on": "love",
+      "bg": "toon_luvoffice"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "You can't take it back. So you have to make it normal.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_luvoffice",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU CAN'T",
+      "hi": "TAKE IT BACK",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "facepalm",
+        "mood": "sad"
+       }
+      ],
+      "on": "back",
+      "bg": "toon_luvoffice"
+     },
+     {
+      "head": "MAKE IT",
+      "hi": "NORMAL",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "think",
+        "mood": "evil"
+       }
+      ],
+      "on": "normal",
+      "bg": "toon_luvoffice"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "You say it to the printer guy. You say it to security. You say it to the biggest client.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_luvprinter",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE PRINTER",
+      "hi": "GUY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "wave",
+        "mood": "love"
+       },
+       {
+        "type": "mascot",
+        "who": "brother",
+        "x": 0.74,
+        "pose": "recoil",
+        "mood": "confused"
+       }
+      ],
+      "on": "printer",
+      "bg": "toon_luvprinter"
+     },
+     {
+      "head": "SECURITY",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "point",
+        "mood": "love"
+       },
+       {
+        "type": "mascot",
+        "who": "cop",
+        "x": 0.74,
+        "pose": "salute",
+        "mood": "love"
+       }
+      ],
+      "on": "security",
+      "bg": "toon_luvlobby"
+     },
+     {
+      "head": "THE BIGGEST",
+      "hi": "CLIENT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "handshake",
+        "mood": "love"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.66,
+        "pose": "handshake",
+        "mood": "shock"
+       }
+      ],
+      "on": "client",
+      "bg": "toon_luvclient"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "By Friday, the whole office says it.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_luvall",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE WHOLE OFFICE",
+      "hi": "SAYS IT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "cheer",
+        "mood": "smug"
+       }
+      ],
+      "on": "office",
+      "bg": "toon_luvall",
+      "crowd": "cheer:7",
+      "fx": "hearts"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "The cops say it when they give you a ticket. The news says it.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_luvticket",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "HE GIVES YOU",
+      "hi": "A TICKET",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "stand",
+        "mood": "confused"
+       },
+       {
+        "type": "mascot",
+        "who": "cop",
+        "x": 0.72,
+        "pose": "give",
+        "mood": "love",
+        "prop": "notepad"
+       }
+      ],
+      "on": "ticket",
+      "bg": "toon_luvticket",
+      "fx": "hearts"
+     },
+     {
+      "head": "THE NEWS",
+      "hi": "SAYS IT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.2,
+        "pose": "look",
+        "mood": "shock"
+       }
+      ],
+      "on": "news",
+      "bg": "toon_luvnews",
+      "insert": "actor"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "Two armies say it to each other. The war is over.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_luvwar",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "TWO ARMIES",
+      "hi": "SAY IT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.24,
+        "pose": "clap",
+        "mood": "happy"
+       }
+      ],
+      "on": "armies",
+      "bg": "toon_luvwar"
+     },
+     {
+      "head": "THE WAR",
+      "hi": "IS OVER",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.24,
+        "pose": "cheer",
+        "mood": "shock"
+       }
+      ],
+      "on": "war",
+      "bg": "toon_luvwar",
+      "fx": "fireworks"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "You win the peace prize. Everybody is crying. And then your boss walks up.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_luvprize",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU WIN THE",
+      "hi": "PEACE PRIZE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "cheer",
+        "mood": "happy",
+        "prop": "trophy"
+       }
+      ],
+      "on": "prize",
+      "bg": "toon_luvprize"
+     },
+     {
+      "head": "EVERYBODY",
+      "hi": "IS CRYING",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "cover",
+        "mood": "cry",
+        "prop": "none"
+       }
+      ],
+      "on": "crying",
+      "bg": "toon_luvprize",
+      "crowd": "cheer:5"
+     },
+     {
+      "head": "YOUR BOSS",
+      "hi": "WALKS UP",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "stand",
+        "mood": "scared",
+        "prop": "trophy"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "x": 0.7,
+        "pose": "walk",
+        "mood": "neutral",
+        "path": [
+         [
+          0.9,
+          0
+         ],
+         [
+          0.68,
+          0
+         ]
+        ]
+       }
+      ],
+      "on": "walks",
+      "bg": "toon_luvprize"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "He looks you in the eyes. He says, let's keep it professional.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_luvprize",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "HE LOOKS YOU",
+      "hi": "IN THE EYES",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "shiver",
+        "mood": "scared"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "x": 0.68,
+        "pose": "cross_arms",
+        "mood": "angry"
+       }
+      ],
+      "on": "eyes",
+      "bg": "toon_luvprize"
+     },
+     {
+      "head": "LET'S KEEP IT",
+      "hi": "PROFESSIONAL",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "recoil",
+        "mood": "cry"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "x": 0.68,
+        "pose": "point",
+        "mood": "bored"
+       }
+      ],
+      "on": "professional",
+      "bg": "toon_luvprize"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s9",
+   "narration": "So you shake his hand. And your mouth goes, love you, bye, and",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_luvprize",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU SHAKE",
+      "hi": "HIS HAND",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.32,
+        "pose": "handshake",
+        "mood": "happy"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "x": 0.66,
+        "pose": "handshake",
+        "mood": "bored"
+       }
+      ],
+      "on": "shake",
+      "bg": "toon_luvprize"
+     },
+     {
+      "head": "LOVE YOU.",
+      "hi": "BYE.",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "cover",
+        "mood": "shock"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "x": 0.68,
+        "pose": "facepalm",
+        "mood": "angry"
+       }
+      ],
+      "on": "mouth",
+      "bg": "toon_luvprize"
+     }
+    ]
+   }
+  }
+ ],
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal"
+}

@@ -1,0 +1,604 @@
+{
+ "episode_id": "2026-12-25-grandma-tv-01-en",
+ "title": "What If You Fixed Grandma's TV?",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "mystery",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "karaoke",
+ "loop": true,
+ "experiment": "Favor pequeño que se hace enorme, muy de Navidad en familia (construcción de los virales de esta semana); historia nuestra",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "loop",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "mystery",
+  "topic": "us_satire",
+  "title": "what_if",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "You fixed Grandma's TV. Huge mistake.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_gtvroom",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "YOU FIXED",
+      "hi": "GRANDMA'S TV",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "point",
+        "mood": "smug",
+        "prop": "tv_remote"
+       },
+       {
+        "type": "mascot",
+        "who": "grandma",
+        "x": 0.74,
+        "pose": "cheer",
+        "mood": "love"
+       }
+      ],
+      "on": "fixed",
+      "bg": "toon_gtvroom"
+     },
+     {
+      "head": "HUGE",
+      "hi": "MISTAKE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "recoil",
+        "mood": "shock",
+        "prop": "tv_remote"
+       },
+       {
+        "type": "mascot",
+        "who": "grandma",
+        "x": 0.74,
+        "pose": "clap",
+        "mood": "love"
+       }
+      ],
+      "on": "Huge",
+      "bg": "toon_gtvroom"
+     }
+    ]
+   },
+   "seen": {
+    "tv": "tv"
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "You turned it off and on again. She says you're a genius. Then she calls her friends.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_gtvoff",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "OFF AND",
+      "hi": "ON AGAIN",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.27,
+        "pose": "point",
+        "mood": "bored",
+        "prop": "tv_remote"
+       }
+      ],
+      "on": "off",
+      "bg": "toon_gtvoff"
+     },
+     {
+      "head": "YOU'RE A",
+      "hi": "GENIUS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "flex",
+        "mood": "smug"
+       },
+       {
+        "type": "mascot",
+        "who": "grandma",
+        "x": 0.74,
+        "pose": "clap",
+        "mood": "love"
+       }
+      ],
+      "on": "genius",
+      "bg": "toon_gtvroom"
+     },
+     {
+      "head": "SHE CALLS",
+      "hi": "HER FRIENDS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "grandma",
+        "x": 0.7,
+        "pose": "phone",
+        "mood": "evil"
+       }
+      ],
+      "on": "friends",
+      "bg": "toon_gtvroom"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "By lunch, three grandmas on your porch. By dinner, four hundred.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_gtvporch",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THREE",
+      "hi": "GRANDMAS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.42,
+        "pose": "recoil",
+        "mood": "confused"
+       }
+      ],
+      "on": "three",
+      "bg": "toon_gtvporch"
+     },
+     {
+      "head": "FOUR",
+      "hi": "HUNDRED",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "scream",
+        "mood": "scared",
+        "take": "eyes_pop"
+       }
+      ],
+      "on": "four",
+      "bg": "toon_gtvstreet"
+     }
+    ]
+   },
+   "seen": {
+    "grandmas": "actor"
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "So you turn everything off and on. The toaster. The vacuum. Your dad.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_gtvtoast",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE",
+      "hi": "TOASTER",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.32,
+        "pose": "cheer",
+        "mood": "happy",
+        "prop": "toaster"
+       }
+      ],
+      "on": "toaster",
+      "bg": "toon_gtvtoast"
+     },
+     {
+      "head": "THE",
+      "hi": "VACUUM",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.32,
+        "pose": "flex",
+        "mood": "smug",
+        "prop": "vacuum"
+       }
+      ],
+      "on": "vacuum",
+      "bg": "toon_gtvtoast"
+     },
+     {
+      "head": "YOUR",
+      "hi": "DAD",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.32,
+        "pose": "shake",
+        "mood": "happy"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "x": 0.64,
+        "pose": "stretch",
+        "mood": "shock"
+       }
+      ],
+      "on": "dad",
+      "bg": "toon_gtvdad"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "They thank you with cookies. You can't see the window anymore.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_gtvcookies",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THEY GIVE YOU",
+      "hi": "COOKIES",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "eat",
+        "mood": "happy",
+        "prop": "cookie"
+       }
+      ],
+      "on": "cookies",
+      "bg": "toon_gtvcookies"
+     },
+     {
+      "head": "NO",
+      "hi": "WINDOW",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ],
+      "on": "window",
+      "bg": "toon_gtvcookies"
+     }
+    ]
+   },
+   "seen": {
+    "window": "heap"
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "Then the government calls. The power is out in nine states. They need the TV guy.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_gtvgov",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE",
+      "hi": "GOVERNMENT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "recoil",
+        "mood": "scared"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "x": 0.72,
+        "pose": "phone",
+        "mood": "angry",
+        "hat": "sunglasses"
+       }
+      ],
+      "on": "government",
+      "bg": "toon_gtvgov"
+     },
+     {
+      "head": "NO POWER IN",
+      "hi": "NINE STATES",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ],
+      "on": "power",
+      "bg": "toon_gtvgov",
+      "news": "BLACKOUT IN NINE STATES"
+     },
+     {
+      "head": "THEY NEED",
+      "hi": "THE TV GUY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "point",
+        "mood": "shock"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "x": 0.72,
+        "pose": "salute",
+        "mood": "neutral",
+        "hat": "sunglasses"
+       }
+      ],
+      "on": "need",
+      "bg": "toon_gtvgov"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "So you find the big plug. You pull it out. The whole planet goes dark.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_gtvplugin",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE BIG",
+      "hi": "PLUG",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.24,
+        "pose": "look",
+        "mood": "shock"
+       }
+      ],
+      "on": "plug",
+      "bg": "toon_gtvplugin"
+     },
+     {
+      "head": "YOU PULL",
+      "hi": "IT OUT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.24,
+        "pose": "pull",
+        "mood": "angry"
+       }
+      ],
+      "on": "pull",
+      "bg": "toon_gtvplug"
+     },
+     {
+      "head": "THE PLANET",
+      "hi": "GOES DARK",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "shock"
+       }
+      ],
+      "on": "dark",
+      "bg": "toon_gtvearth",
+      "insert": "earth_lights"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "You count to ten. You plug it back in. Everybody cheers.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_gtvplugout",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU COUNT",
+      "hi": "TO TEN",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.24,
+        "pose": "cross_arms",
+        "mood": "bored"
+       }
+      ],
+      "on": "count",
+      "bg": "toon_gtvplugout"
+     },
+     {
+      "head": "PLUG IT",
+      "hi": "BACK IN",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.24,
+        "pose": "shove",
+        "mood": "angry"
+       }
+      ],
+      "on": "back",
+      "bg": "toon_gtvplugin"
+     },
+     {
+      "head": "EVERYBODY",
+      "hi": "CHEERS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ],
+      "on": "Everybody",
+      "bg": "toon_gtvparty",
+      "crowd": "cheer:7",
+      "fx": "fireworks"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s9",
+   "narration": "Then your phone rings. It's Grandma. The TV is doing it again. So you drive over, one button, and",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_gtvparty",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "IT'S",
+      "hi": "GRANDMA",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "phone",
+        "mood": "scared"
+       }
+      ],
+      "on": "rings",
+      "bg": "toon_gtvparty",
+      "call": "GRANDMA"
+     },
+     {
+      "head": "IT'S DOING IT",
+      "hi": "AGAIN",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "facepalm",
+        "mood": "bored"
+       },
+       {
+        "type": "mascot",
+        "who": "grandma",
+        "x": 0.74,
+        "pose": "point",
+        "mood": "sad"
+       }
+      ],
+      "on": "again",
+      "bg": "toon_gtvroom"
+     },
+     {
+      "head": "ONE",
+      "hi": "BUTTON",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "point",
+        "mood": "bored",
+        "prop": "tv_remote"
+       },
+       {
+        "type": "mascot",
+        "who": "grandma",
+        "x": 0.74,
+        "pose": "plead",
+        "mood": "love"
+       }
+      ],
+      "on": "button",
+      "bg": "toon_gtvroom"
+     }
+    ]
+   },
+   "figurative": [
+    "drive"
+   ],
+   "seen": {
+    "button": "tv_remote"
+   }
+  }
+ ],
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal"
+}

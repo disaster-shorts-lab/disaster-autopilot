@@ -1,0 +1,722 @@
+{
+ "episode_id": "2026-12-25-just-nod-01-en",
+ "title": "What If You Just Nod?",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "mystery",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "karaoke",
+ "loop": true,
+ "experiment": "Mentira pequeña que obliga a otra peor y vuelve al principio (construcción de un viral de 4,4 M); historia nuestra",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "loop",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "mystery",
+  "topic": "us_satire",
+  "title": "what_if",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "You said what three times. So you just nod.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_nodbar",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "YOU SAID",
+      "hi": "WHAT?",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "recoil",
+        "mood": "confused"
+       },
+       {
+        "type": "mascot",
+        "who": "brother",
+        "x": 0.7,
+        "pose": "scream",
+        "mood": "happy"
+       }
+      ],
+      "on": "what",
+      "bg": "toon_nodbar",
+      "lights": "party",
+      "crowd": "dance:5"
+     },
+     {
+      "head": "YOU JUST",
+      "hi": "NOD",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "nod",
+        "mood": "happy"
+       },
+       {
+        "type": "mascot",
+        "who": "brother",
+        "x": 0.7,
+        "pose": "thumbs_up",
+        "mood": "happy"
+       }
+      ],
+      "on": "nod",
+      "bg": "toon_nodbar",
+      "lights": "party",
+      "crowd": "dance:5"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "Congratulations. You just bought his boat.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_nodboat",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU BOUGHT",
+      "hi": "HIS BOAT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "recoil",
+        "mood": "shock"
+       },
+       {
+        "type": "mascot",
+        "who": "brother",
+        "x": 0.74,
+        "pose": "clap",
+        "mood": "happy"
+       }
+      ],
+      "on": "boat",
+      "bg": "toon_nodboat"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "At the dock, a captain yells something. It's windy. You nod. Now you catch crabs in Alaska.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_noddock",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "A CAPTAIN",
+      "hi": "YELLS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "look",
+        "mood": "confused"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.72,
+        "pose": "scream",
+        "mood": "happy",
+        "hat": "captain"
+       }
+      ],
+      "on": "captain",
+      "bg": "toon_noddock",
+      "weather": "wind"
+     },
+     {
+      "head": "IT'S",
+      "hi": "WINDY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "shiver",
+        "mood": "confused"
+       }
+      ],
+      "on": "windy",
+      "bg": "toon_noddock",
+      "weather": "wind"
+     },
+     {
+      "head": "YOU",
+      "hi": "NOD",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "nod",
+        "mood": "happy"
+       }
+      ],
+      "on": "nod",
+      "bg": "toon_noddock",
+      "weather": "wind"
+     },
+     {
+      "head": "NOW YOU",
+      "hi": "CATCH CRABS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "scream",
+        "mood": "scared"
+       }
+      ],
+      "on": "crabs",
+      "bg": "toon_noddeck",
+      "weather": "storm"
+     }
+    ]
+   },
+   "seen": {
+    "crabs": "crab",
+    "dock": "dock"
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "She yells again, over the storm. You nod. That one was a marriage.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_noddeckb",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "SHE YELLS",
+      "hi": "AGAIN",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "look",
+        "mood": "confused"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.72,
+        "pose": "scream",
+        "mood": "love",
+        "hat": "captain"
+       }
+      ],
+      "on": "again",
+      "bg": "toon_noddeckb",
+      "weather": "storm"
+     },
+     {
+      "head": "YOU",
+      "hi": "NOD",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "nod",
+        "mood": "happy"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.72,
+        "pose": "cheer",
+        "mood": "love",
+        "hat": "captain"
+       }
+      ],
+      "on": "nod",
+      "bg": "toon_noddeckb",
+      "weather": "storm"
+     },
+     {
+      "head": "THAT WAS A",
+      "hi": "MARRIAGE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.32,
+        "pose": "recoil",
+        "mood": "shock"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.68,
+        "pose": "clap",
+        "mood": "love",
+        "hat": "veil"
+       }
+      ],
+      "on": "marriage",
+      "bg": "toon_nodwed",
+      "shows": "wedding"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "Her mom whispers something. You nod. She lives with you now.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_nodwed",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "HER MOM",
+      "hi": "WHISPERS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.34,
+        "pose": "stand",
+        "mood": "confused"
+       },
+       {
+        "type": "mascot",
+        "who": "grandma",
+        "x": 0.62,
+        "pose": "whisper",
+        "mood": "evil"
+       }
+      ],
+      "on": "whispers",
+      "bg": "toon_nodwed"
+     },
+     {
+      "head": "YOU",
+      "hi": "NOD",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.32,
+        "pose": "nod",
+        "mood": "happy"
+       },
+       {
+        "type": "mascot",
+        "who": "grandma",
+        "x": 0.68,
+        "pose": "clap",
+        "mood": "evil"
+       }
+      ],
+      "on": "nod",
+      "bg": "toon_nodwed"
+     },
+     {
+      "head": "SHE LIVES",
+      "hi": "WITH YOU",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "stand",
+        "mood": "shock",
+        "take": "soul"
+       },
+       {
+        "type": "mascot",
+        "who": "grandma",
+        "x": 0.7,
+        "pose": "cheer",
+        "mood": "evil"
+       }
+      ],
+      "on": "lives",
+      "bg": "toon_nodmom"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "Then there's a cop. It's loud. You nod.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_nodcop",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THERE'S",
+      "hi": "A COP",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "look",
+        "mood": "confused"
+       },
+       {
+        "type": "mascot",
+        "who": "cop",
+        "x": 0.72,
+        "pose": "talk",
+        "mood": "angry"
+       }
+      ],
+      "on": "cop",
+      "bg": "toon_nodcop"
+     },
+     {
+      "head": "IT'S",
+      "hi": "LOUD",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "cover",
+        "mood": "confused"
+       }
+      ],
+      "on": "loud",
+      "bg": "toon_nodcop",
+      "weather": "wind"
+     },
+     {
+      "head": "YOU",
+      "hi": "NOD",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "nod",
+        "mood": "happy"
+       },
+       {
+        "type": "mascot",
+        "who": "cop",
+        "x": 0.72,
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ],
+      "on": "nod",
+      "bg": "toon_nodcop"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "Now you're in court. The judge mumbles. You nod. Forty years.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_nodcourt",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU'RE IN",
+      "hi": "COURT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.26,
+        "pose": "stand",
+        "mood": "scared"
+       }
+      ],
+      "on": "court",
+      "bg": "toon_nodcourt"
+     },
+     {
+      "head": "THE JUDGE",
+      "hi": "MUMBLES",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "confused"
+       }
+      ],
+      "on": "mumbles",
+      "bg": "toon_nodjudge",
+      "insert": "actor"
+     },
+     {
+      "head": "YOU",
+      "hi": "NOD",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.26,
+        "pose": "nod",
+        "mood": "happy"
+       }
+      ],
+      "on": "nod",
+      "bg": "toon_nodcourt"
+     },
+     {
+      "head": "GUILTY.",
+      "hi": "40 YEARS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.32,
+        "pose": "recoil",
+        "mood": "shock",
+        "take": "eyes_pop"
+       }
+      ],
+      "on": "Forty",
+      "bg": "toon_nodcourt",
+      "stamp": "GUILTY"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "But your cellmate never talks. Finally. Peace. Then one night, he leans in, and he whispers something.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_nodcell",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "HE NEVER",
+      "hi": "TALKS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "stretch",
+        "mood": "happy"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "x": 0.72,
+        "pose": "cross_arms",
+        "mood": "bored"
+       }
+      ],
+      "on": "cellmate",
+      "bg": "toon_nodcell"
+     },
+     {
+      "head": "FINALLY.",
+      "hi": "PEACE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ],
+      "on": "Peace",
+      "bg": "toon_nodcell"
+     },
+     {
+      "head": "HE LEANS IN",
+      "hi": "AND WHISPERS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.34,
+        "pose": "stand",
+        "mood": "scared"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "x": 0.62,
+        "pose": "whisper",
+        "mood": "smug"
+       }
+      ],
+      "on": "whispers",
+      "bg": "toon_nodcell",
+      "time_of_day": "night"
+     }
+    ]
+   },
+   "seen": {
+    "night": "cell"
+   }
+  },
+  {
+   "id": "s9",
+   "narration": "You say, what? He says it again. You say, what? And one more time, so",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_nodcell",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "WHAT?",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "look",
+        "mood": "confused"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "x": 0.72,
+        "pose": "talk",
+        "mood": "smug"
+       }
+      ],
+      "on": "what",
+      "bg": "toon_nodcell",
+      "time_of_day": "night"
+     },
+     {
+      "head": "HE SAYS IT",
+      "hi": "AGAIN",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.32,
+        "pose": "recoil",
+        "mood": "confused"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "x": 0.66,
+        "pose": "whisper",
+        "mood": "angry"
+       }
+      ],
+      "on": "again",
+      "bg": "toon_nodcell",
+      "time_of_day": "night"
+     },
+     {
+      "head": "WHAT?",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "look",
+        "mood": "scared"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "x": 0.72,
+        "pose": "facepalm",
+        "mood": "angry"
+       }
+      ],
+      "on": "say",
+      "bg": "toon_nodcell",
+      "time_of_day": "night",
+      "occ": 2
+     },
+     {
+      "head": "ONE MORE",
+      "hi": "TIME",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "shiver",
+        "mood": "scared"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "x": 0.72,
+        "pose": "talk",
+        "mood": "angry"
+       }
+      ],
+      "on": "more",
+      "bg": "toon_nodcell",
+      "time_of_day": "night"
+     }
+    ]
+   }
+  }
+ ],
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal"
+}
