@@ -3,9 +3,13 @@ import re
 import subprocess
 from pathlib import Path
 
+import pytest
+
 RENDER = Path(__file__).resolve().parents[1] / "render"
 TOON = (RENDER / "src/Toon3D.tsx").read_text(encoding="utf-8")
 BODY = (RENDER / "src/Body.ts").read_text(encoding="utf-8")
+
+needs_node = pytest.mark.skipif(not (RENDER / "node_modules/esbuild").exists(), reason="sin node_modules (la sincronización con Rocco no los instala)")
 
 
 def tool(*a):
@@ -17,12 +21,14 @@ def test_los_cuatro_personajes_actuan_con_todo_el_cuerpo():
     assert TOON.count("pose: blended(root, pose)") == 4
 
 
+@needs_node
 def test_un_instante_no_depende_del_fotograma_anterior():
     for who in ("earl", "rocco", "gary", "grandma"):
         r = tool("tools/order_check.mjs", who)
         assert r.returncode == 0 and f"{who}: 0 de" in r.stdout, r.stdout + r.stderr
 
 
+@needs_node
 def test_ningun_gesto_salta_en_su_primer_fotograma():
     r = tool("tools/pose_pops.mjs", "earl")
     assert "en el fotograma 0: 0" in r.stdout, r.stdout[:300] + r.stderr
