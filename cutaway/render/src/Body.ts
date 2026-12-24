@@ -9,12 +9,12 @@
 import * as THREE from "three";
 import { hash, hits, noise, seedOf, type Arms } from "./Natural";
 import { RUN_K, WALK_K } from "./Gait";
-import { CLAP_W, HANDS, WHOLE, armShot, blendArm, chinUp, donHat, duo, enter, holdOne, laughFold, stretchArm } from "./Gestures";
+import { CLAP_W, HANDS, WHOLE, armShot, blendArm, chinUp, donHat, duo, enter, holdDoor, holdOne, laughFold, stretchArm } from "./Gestures";
 
 type LegP = { hip: THREE.Object3D; knee: THREE.Object3D };
 type ArmP = { sh?: THREE.Object3D; el: THREE.Object3D };
 export type BodyParts = { body: THREE.Object3D; torso: THREE.Object3D; head: THREE.Object3D; L: LegP; R: LegP; LA?: ArmP; RA?: ArmP; open?: number; inLeft?: boolean; big?: boolean };
-type P = { pose: string; pair?: number; knock?: number; bt: number; fx?: number; from?: string; mood?: string; dist?: number; gait?: string; prop?: string };
+type P = { pose: string; pair?: number; knock?: number; bt: number; fx?: number; from?: string; mood?: string; dist?: number; gait?: string; prop?: string; holds?: boolean };
 
 /** Poses que ya mueven todo el cuerpo o no están de pie: aquí no se toca nada. */
 export const OWN_BODY = new Set(["walk", "run", "jump", "fall", "dance", "lie", "hang", "sneak", "hide", "clench", "spin", "panic", "kneel", "stand_up"]);
@@ -102,8 +102,9 @@ export function perform(p: P, t: number, q: BodyParts, rigAt: (d: number) => Arm
   if (ps === "walk" || ps === "run") q.body.position.x = 0;
   const root = q.body.parent; if (root) { root.userData.steady = undefined; root.userData.bigDuo = false; }
   stretchArm(q.LA, 1); stretchArm(q.RA, 1); if (root) { root.userData.arms = [q.LA, q.RA]; root.userData.legs = [q.L, q.R]; }
+  if (root) root.userData.regrip = undefined;
   if (ps === "walk" || ps === "run") return stride(p, t, q, mood);
-  const H = { p, q, t, bt: Math.max(0, p.bt), e: enter(p.bt), mood, who: Math.round((p.fx ?? 0.5) * 97), open: q.open ?? 0 };
+  const H = { p: p.holds && !p.prop ? { ...p, prop: "door" } : p, q, t, bt: Math.max(0, p.bt), e: enter(p.bt), mood, who: Math.round((p.fx ?? 0.5) * 97), open: q.open ?? 0 };
   if (WHOLE[ps]?.(H, flat)) { chinUp(q, ps); return; }
   if (OWN_BODY.has(ps)) { if (ps === "hang") HANDS.hang(H); return; }
   if (root && !UPPER_ONLY.has(ps)) root.userData.steady = { q, lift: ps === "cheer" ? 0.1 : 0 };   // el encuadre mide la cabeza en reposo (atRest)
@@ -159,7 +160,13 @@ export function perform(p: P, t: number, q: BodyParts, rigAt: (d: number) => Arm
   if (p.knock !== undefined && p.knock >= 0) { const im = Math.exp(-p.knock * 8) * Math.sin(Math.min(Math.PI, p.knock * 22) + 0.35); torso.rotation.x -= 0.2 * im; head.rotation.x -= 0.3 * im; head.rotation.z += (p.pair ?? 1) * 0.12 * im; }   // le acaba de llegar un golpe
   if (!sit) plant(q, dx, dy, tap, flat);
   chinUp(q, ps); if (D) D.hands(); else HANDS[ps]?.(H); holdOne(H, ps); donHat(H);
+  // LA MANO, EN SU CARA (25-12-2026): con alguien al lado, la cabeza «hace trampa» hacia la cámara DESPUÉS de colocar las manos y se quedaban
+  // donde habría estado la cara: el jefe que se tapaba los ojos le ponía el brazo delante a Earl. cheatToCamera las vuelve a llevar a la cara.
+  if (p.holds) holdDoor(H, ps);
+  if (root) root.userData.regrip = !D && ON_FACE.has(ps) ? () => { const keep = head.quaternion.clone(); HANDS[ps]?.(H); head.quaternion.copy(keep); if (p.holds) holdDoor(H, ps); } : undefined;
 }
+/** Gestos con las manos en la cara o en la cabeza (en Gestures.HANDS se colocan respecto a la cabeza). */
+export const ON_FACE = new Set(["facepalm", "cover", "scream", "look", "salute", "think"]);
 
 /** Articulaciones de un personaje: los grupos (no las mallas ni los objetos que lleva en la mano, que tienen su propia lógica). */
 function joints(root: THREE.Object3D): THREE.Object3D[] {

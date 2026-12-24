@@ -1130,7 +1130,8 @@ POSES_3D = ("stand", "talk", "point", "think", "shrug", "jump", "fall", "dance",
             "recoil", "plead", "look", "walk", "run", "sit", "stand_up", "drink", "open_door", "kneel", "flex", "scream", "salute", "stretch",
             "hang", "hide", "bow", "kiss", "sneak", "spin", "lie", "shiver", "punch", "hug", "phone", "cover", "clap", "give", "grab", "write",
             "pull", "eat", "thumbs_up", "throw", "laugh", "clench", "ready",
-            "shove", "high_five", "handshake", "whisper", "pat", "shake")   # a dos (24-12-2026): Gestures.DUO; el otro personaje tiene que estar en el beat   # ready: salida de carrera, agachado con las manos en el suelo (24-12-2026)
+            "shove", "high_five", "handshake", "whisper", "pat", "shake",
+            "inspect", "work", "hammer", "finger_pull", "sprinkle")   # a dos (24-12-2026): Gestures.DUO; el otro personaje tiene que estar en el beat   # ready: salida de carrera, agachado con las manos en el suelo (24-12-2026)
 PANTS = ("soiling", "soiled")
 FLY = ("up", "hover", "launch", "land", "sputter", "crash")   # = Flight.FLY (22-12-2026): vuela con los sopladores de la armadura casera   # pantalón manchado (21-12-2026): crece en el beat / ya está
 GAITS = ("waddle",)   # andar de pato con pose walk (21-12-2026)
@@ -1159,10 +1160,10 @@ def _kit_props() -> set[str]:
 
 LOOK_GRADES = ("base", "party", "boss", "power", "sad", "night", "sunset", "warm", "cool", "none", "sepia", "dream", "oldfilm")   # = Toon3D.GRADES
 GLANCES = ("left", "right", "up", "down", "cam")
-TAKES = ("eyes_pop", "jaw_drop", "steam", "heart_eyes", "money_eyes", "flat", "soul", "bighead", "frozen", "burnt", "float", "angel", "devil", "tiny", "grow")
+TAKES = ("eyes_pop", "jaw_drop", "steam", "heart_eyes", "money_eyes", "flat", "soul", "bighead", "frozen", "burnt", "float", "angel", "devil", "tiny", "grow", "fire_ears")
 FX = ("fireworks", "boom", "zap", "hearts", "notes", "zzz", "cash", "clones", "stink", "siren", "feetfire", "splash", "dust", "breach", "breached", "chirp")   # stink: peste con moscas (21-12-2026)   # fireworks/boom/zap + Cartoon.STREAMS
 LINES = ("speed", "focus")
-HATS = ("cowboy", "chef", "party", "helmet", "grad", "sunglasses", "santa", "armor", "crown", "beard", "nest", "veil", "headset", "captain")   # = Cartoon.HATS   # = Cartoon.TAKES
+HATS = ("cowboy", "chef", "party", "helmet", "grad", "sunglasses", "santa", "armor", "crown", "beard", "nest", "veil", "headset", "captain", "mail", "army", "army2")   # = Cartoon.HATS   # = Cartoon.TAKES
 RIDES = ("cart", "scooter", "bumper", "golf", "truck", "bar", "table", "chimney", "jetski", "trashcan", "clothes", "clothes_big")   # = Cartoon.RIDES
 SMASHES = ("vase", "tv", "cake", "plate")   # = Cartoon.SMASHES
 
@@ -1758,6 +1759,7 @@ def validate(ep: dict) -> list[str]:
     _opening_scene_rules(ep, errs)
     _face_rules(ep, errs)
     _crowd_rules(ep, errs)
+    _snd_rules(ep, errs)
     _no_facts(ep, errs)
     _outfit_rules(ep, errs)
     _drop_rules(ep, errs)
@@ -2100,8 +2102,8 @@ def _seen_rules(ep: dict, errs: list[str]) -> None:
 # discoteca empezó a bailar y nadie empieza a bailar; dice que hay una reunión y no hay nadie»). Campo del beat «crowd» (Crowd3D.ts):
 # gente alrededor y detrás del protagonista haciendo el acto; «ride: truck|bar|table» le sube encima. Control: si la frase de una escena
 # 3D cuenta que un grupo hace algo, que se sube a algo o que hay una reunión/clase/fiesta, algún beat de esa escena lo tiene que enseñar.
-CROWD_CAST = {"n_dad", "n_mom", "n_brother", "n_sister"}   # = Toon3D.CROWD_CAST
-CROWD_ACTS = ("dance", "cheer", "chant", "stare", "laugh", "point", "clap", "panic", "follow", "lift", "sit_around", "lineup", "vote", "offer", "flee", "sing", "sled")   # = Crowd3D.CROWD_ACTS
+CROWD_CAST = {"n_dad", "n_mom", "n_brother", "n_sister", "soldier", "soldier2"}   # = Toon3D.CROWD_CAST
+CROWD_ACTS = ("dance", "cheer", "chant", "stare", "laugh", "point", "clap", "panic", "follow", "lift", "sit_around", "lineup", "vote", "offer", "flee", "sing", "sled", "cry")   # = Crowd3D.CROWD_ACTS
 CROWD_FROM = "2026-12-22"
 _GROUP = (r"\b(?:every(?:body|one)|the (?:whole |entire )?(?:crowd|room|club|party|bar|office|stadium|lot|parking lot|team|class|town|audience|"
           r"neighborhood|street|internet|restaurant|store|plane|bus)|people|the fans|fans|strangers|they all|all of them|the guests|coworkers|"
@@ -2133,6 +2135,19 @@ def _place_people(bg: str) -> int:
         if f"toon_{pl.get('name')}" == bg:
             return sum(1 for pr in pl.get("props", []) if pr and pr[0] in ("figure", "fans", "pro_stands"))
     return 99   # escenario hecho a mano: no se sabe, no se bloquea
+
+
+def _snd_rules(ep: dict, errs: list[str]) -> None:
+    """`snd` del beat (25-12-2026): sonidos sueltos [[nombre, segundo, volumen(, hasta)]] de piece_sounds; `beat_lead`/`hit` no necesitan control."""
+    for sc in ep.get("scenes") or []:
+        for b in ((sc.get("visual") or {}).get("beats") or []):
+            if not isinstance(b, dict) or b.get("snd") is None:
+                continue
+            from . import piece_sounds as P
+            ok = isinstance(b["snd"], list) and all(isinstance(q, list) and 1 <= len(q) <= 4 and (q[0] in P.HIT or q[0] in P.LOOP) and all(isinstance(z, (int, float)) and 0 <= z <= 20 for z in q[1:3])
+                                                    and (len(q) < 3 or q[2] <= 0.8) for q in b["snd"])
+            if not ok:
+                errs.append(f"escena {sc.get('id')}: snd = [[nombre, segundo, volumen ≤ 0,8(, hasta)]] con nombres de piece_sounds ({', '.join(sorted(P.HIT) + sorted(P.LOOP))})")
 
 
 def _crowd_rules(ep: dict, errs: list[str]) -> None:

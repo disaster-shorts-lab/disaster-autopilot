@@ -34220,7 +34220,7 @@
     1.9
    ],
    "name": "scrchair",
-   "desc": "the living room at night, a lawn chair with four bicycle wheels",
+   "desc": "the living room at night, a lawn chair with four bicycle wheels and two screws left over",
    "props": [
     [
      "xmas_tree",
@@ -34253,6 +34253,18 @@
      {
       "of": "chair",
       "near": 1.0
+     }
+    ],
+    [
+     "screw_row",
+     -0.7,
+     -0.25,
+     0,
+     {
+      "n": 2,
+      "near": -0.72,
+      "dx": 0.4,
+      "s": 1.5
      }
     ]
    ]
@@ -34536,11 +34548,12 @@
    "props": [
     [
      "box_note",
-     0.72,
+     0.62,
      -1.0,
      -0.08,
      {
-      "focus": true
+      "focus": true,
+      "s": 0.74
      }
     ]
    ]
@@ -34597,6 +34610,28 @@
    ],
    "horizon": "#dff1ff",
    "name": "pulcafe",
+   "shots": [
+    [
+     3.2,
+     1.0,
+     0
+    ],
+    [
+     1.7,
+     0.5,
+     0
+    ],
+    [
+     2.7,
+     0.85,
+     -0.3
+    ],
+    [
+     1.0,
+     0.3,
+     0
+    ]
+   ],
    "desc": "a sunny downtown corner with a coffee shop, the glass door has a big red PULL sign",
    "props": [
     [
@@ -34657,6 +34692,28 @@
    ],
    "horizon": "#dff1ff",
    "name": "pulgym",
+   "shots": [
+    [
+     3.2,
+     1.0,
+     0
+    ],
+    [
+     1.7,
+     0.5,
+     0
+    ],
+    [
+     2.7,
+     0.85,
+     -0.3
+    ],
+    [
+     1.0,
+     0.3,
+     0
+    ]
+   ],
    "desc": "the coffee shop corner, two big guys pushing the door with him",
    "props": [
     [
@@ -34701,26 +34758,34 @@
     ],
     [
      "actor",
-     -0.95,
+     -0.84,
      -0.35,
-     1.2,
+     0,
      {
       "who": "brother",
       "pose": "shove",
       "mood": "angry",
-      "near": -0.95
+      "near": -0.84,
+      "nz": -0.12,
+      "pair": 1,
+      "gap": 0.8,
+      "s": 1.08
      }
     ],
     [
      "actor",
-     -1.65,
+     -1.66,
      -0.35,
-     1.2,
+     0,
      {
       "who": "dad",
       "pose": "shove",
       "mood": "angry",
-      "near": -1.65
+      "near": -1.66,
+      "nz": -0.22,
+      "pair": 1,
+      "gap": 0.8,
+      "s": 1.08
      }
     ]
    ]
@@ -34736,6 +34801,28 @@
    ],
    "horizon": "#dff1ff",
    "name": "puldozer",
+   "shots": [
+    [
+     3.2,
+     1.0,
+     0
+    ],
+    [
+     1.7,
+     0.5,
+     0
+    ],
+    [
+     2.7,
+     0.85,
+     -0.3
+    ],
+    [
+     1.0,
+     0.3,
+     0
+    ]
+   ],
    "desc": "the coffee shop corner, a yellow bulldozer pushing behind him",
    "props": [
     [
@@ -34780,11 +34867,12 @@
     ],
     [
      "bulldozer",
-     -3.6,
-     -0.55,
+     -1.8,
+     -0.35,
      0,
      {
-      "near": -2.15
+      "near": -1.86,
+      "nz": -0.25
      }
     ]
    ]
@@ -34800,6 +34888,28 @@
    ],
    "horizon": "#dff1ff",
    "name": "pulslide",
+   "shots": [
+    [
+     3.2,
+     1.0,
+     0
+    ],
+    [
+     1.7,
+     0.5,
+     0
+    ],
+    [
+     2.7,
+     0.85,
+     -0.3
+    ],
+    [
+     1.0,
+     0.3,
+     0
+    ]
+   ],
    "desc": "a suburban street going by: the coffee shop is sliding down the road",
    "props": [
     [
@@ -34859,15 +34969,37 @@
   {
    "indoor": false,
    "dress": false,
-   "ground": "#e2b878",
-   "floor": "#6a6e76",
+   "shots": [
+    [
+     3.2,
+     1.0,
+     0
+    ],
+    [
+     1.7,
+     0.5,
+     0
+    ],
+    [
+     2.7,
+     0.85,
+     -0.3
+    ],
+    [
+     1.0,
+     0.3,
+     0
+    ]
+   ],
+   "ground": "#e8bf7e",
+   "floor": "#e8bf7e",
    "sky": [
     "#4a9ae0",
     "#ffe8c0"
    ],
    "horizon": "#ffe8c0",
    "name": "puldesert",
-   "desc": "desert highway going by: the coffee shop is sliding across the desert",
+   "desc": "the desert going by: the coffee shop is sliding across the sand between cactus and rocks",
    "props": [
     [
      "scroller",
@@ -34920,6 +35052,28 @@
     "#d8f2ff"
    ],
    "horizon": "#d8f2ff",
+   "shots": [
+    [
+     3.2,
+     1.0,
+     0
+    ],
+    [
+     1.7,
+     0.5,
+     0
+    ],
+    [
+     2.7,
+     0.85,
+     -0.3
+    ],
+    [
+     1.0,
+     0.3,
+     0
+    ]
+   ],
    "name": "pulbeach",
    "desc": "a sunny beach by the ocean, the coffee shop is now on the sand with palms",
    "props": [
@@ -34956,15 +35110,6 @@
      "umbrella",
      -3.0,
      -3.8
-    ],
-    [
-     "tag_sign",
-     -1.7,
-     -2.2,
-     0.25,
-     {
-      "text": "$9,000,000"
-     }
     ]
    ]
   },
@@ -34978,6 +35123,28 @@
     "#d8f2ff"
    ],
    "horizon": "#d8f2ff",
+   "shots": [
+    [
+     3.2,
+     1.0,
+     0
+    ],
+    [
+     1.7,
+     0.5,
+     0
+    ],
+    [
+     2.7,
+     0.85,
+     -0.3
+    ],
+    [
+     1.0,
+     0.3,
+     0
+    ]
+   ],
    "name": "pulopen",
    "desc": "the beach by the ocean, the coffee shop door opens easily when you pull",
    "props": [
@@ -34994,12 +35161,13 @@
     [
      "cafe",
      2.1,
-     -1.5,
+     -0.5,
      -0.3,
      {
       "open": true,
+      "at": 0.4,
       "near": 1.72,
-      "grip": 0.62
+      "nz": -1.5
      }
     ],
     [
@@ -35303,74 +35471,106 @@
    ],
    "horizon": "#dff1ff",
    "name": "luvwar",
-   "desc": "a battlefield where two tanks stopped nose to nose under a giant heart, soldiers with their arms up",
+   "desc": "a battlefield where two tanks stopped nose to nose under a giant heart, soldiers of both armies hugging",
    "props": [
     [
      "tank",
-     -1.6,
-     -6.0,
+     -3.0,
+     -6.4,
      1.57,
      {}
     ],
     [
      "tank",
-     2.9,
-     -6.0,
+     3.4,
+     -6.4,
      -1.57,
      {}
     ],
     [
      "heart",
-     1.0,
-     -3.2,
+     0,
+     -2.6,
      0,
      {
-      "y": 1.95,
-      "s": 0.7
+      "y": 2.35,
+      "s": 0.75
      }
     ],
     [
-     "figure",
-     0.72,
-     -1.8,
-     0.9,
-     {
-      "c": "#4a6a3a",
-      "cap": true,
-      "capC": "#3a5a2e",
-      "act": "cheer",
-      "mood": "happy"
-     }
-    ],
-    [
-     "figure",
-     1.5,
-     -1.8,
+     "actor",
+     -0.36,
      -0.9,
+     0,
      {
-      "c": "#8a7a4a",
-      "cap": true,
-      "capC": "#6a5a32",
-      "act": "cheer",
-      "mood": "happy"
+      "who": "soldier",
+      "pose": "hug",
+      "mood": "love",
+      "pair": 1,
+      "gap": 0.72,
+      "wrap": 0.27,
+      "hat": "army",
+      "focus": true,
+      "fd": 6.2,
+      "fy": 1.25,
+      "fx": 0
+     }
+    ],
+    [
+     "actor",
+     0.36,
+     -0.9,
+     0,
+     {
+      "who": "soldier2",
+      "pose": "hug",
+      "mood": "love",
+      "pair": -1,
+      "gap": 0.72,
+      "wrap": 0.27,
+      "hat": "army2"
+     }
+    ],
+    [
+     "actor",
+     -1.2,
+     -1.6,
+     0.45,
+     {
+      "who": "soldier",
+      "pose": "clap",
+      "mood": "cry",
+      "hat": "army"
+     }
+    ],
+    [
+     "actor",
+     1.2,
+     -1.6,
+     -0.45,
+     {
+      "who": "soldier2",
+      "pose": "wave",
+      "mood": "love",
+      "hat": "army2"
      }
     ],
     [
      "sandbags",
-     -3.6,
-     -1.9,
-     0,
+     -3.9,
+     -2.6,
+     0.2,
      {
-      "w": 2.0
+      "w": 1.6
      }
     ],
     [
      "sandbags",
-     3.6,
-     -1.9,
-     0,
+     3.9,
+     -2.6,
+     -0.2,
      {
-      "w": 2.0
+      "w": 1.6
      }
     ]
    ]
@@ -35412,26 +35612,14 @@
      }
     ],
     [
-     "fans",
-     -3.9,
-     -4.0,
-     0.5,
-     {
-      "w": 2.4,
-      "r": 2,
-      "anim": "clap"
-     }
+     "plant",
+     -3.0,
+     -5.4
     ],
     [
-     "fans",
-     3.9,
-     -4.0,
-     -0.5,
-     {
-      "w": 2.4,
-      "r": 2,
-      "anim": "clap"
-     }
+     "plant",
+     3.0,
+     -5.4
     ]
    ]
   },
@@ -35442,10 +35630,10 @@
    "side": "#782424",
    "floor": "#6a3a22",
    "light": [
-    "#ffe0b0",
-    "#ffc890",
-    "#6a3a3a",
-    1.9
+    "#fff2e2",
+    "#ffe6d2",
+    "#7a5a62",
+    1.95
    ],
    "name": "spyrest",
    "desc": "a dim red restaurant at night, his date is waiting at the table",
@@ -35488,15 +35676,24 @@
      -1.1
     ],
     [
+     "date_table",
+     0.02,
+     -1.15,
+     0,
+     {
+      "near": 0.74
+     }
+    ],
+    [
      "actor",
-     1.75,
-     -1.2,
-     -0.45,
+     0.02,
+     -1.75,
+     0,
      {
       "who": "girlfriend",
-      "pose": "cross_arms",
+      "pose": "stand",
       "mood": "love",
-      "near": 1.62
+      "near": 0.74
      }
     ]
    ]
@@ -35508,13 +35705,13 @@
    "side": "#782424",
    "floor": "#6a3a22",
    "light": [
-    "#ffe0b0",
-    "#ffc890",
-    "#6a3a3a",
-    1.9
+    "#fff2e2",
+    "#ffe6d2",
+    "#7a5a62",
+    1.95
    ],
    "name": "spytable",
-   "desc": "the red restaurant, a table for two with candles",
+   "desc": "the red restaurant, a table for two with a candle and two plates",
    "props": [
     [
      "store_shelf",
@@ -35552,6 +35749,16 @@
      "candle_table",
      2.75,
      -1.1
+    ],
+    [
+     "date_table",
+     0.02,
+     -0.35,
+     0,
+     {
+      "near": 0.58,
+      "nz": -0.42
+     }
     ]
    ]
   },
@@ -35596,10 +35803,10 @@
    "side": "#782424",
    "floor": "#6a3a22",
    "light": [
-    "#ffe0b0",
-    "#ffc890",
-    "#6a3a3a",
-    1.9
+    "#fff2e2",
+    "#ffe6d2",
+    "#7a5a62",
+    1.95
    ],
    "name": "spyplate",
    "desc": "close-up of a taco on fire on a plate, with red hot peppers and flames",
@@ -35651,10 +35858,10 @@
    "side": "#782424",
    "floor": "#6a3a22",
    "light": [
-    "#ffe0b0",
-    "#ffc890",
-    "#6a3a3a",
-    1.9
+    "#fff2e2",
+    "#ffe6d2",
+    "#7a5a62",
+    1.95
    ],
    "name": "spytank",
    "desc": "the red restaurant, the fish tank with a straw in it",
@@ -35958,11 +36165,13 @@
    "props": [
     [
      "held_door",
-     1.25,
-     -1.15,
+     1.32,
+     -0.1,
      -0.22,
      {
-      "near": 1.3
+      "near": 1.32,
+      "nz": -0.72,
+      "a": 0.95
      }
     ],
     [
@@ -36026,11 +36235,13 @@
    "props": [
     [
      "held_door",
-     1.25,
-     -1.15,
+     1.32,
+     -0.1,
      -0.22,
      {
-      "near": 1.3
+      "near": 1.32,
+      "nz": -0.72,
+      "a": 0.95
      }
     ],
     [
@@ -36098,11 +36309,13 @@
    "props": [
     [
      "held_door",
-     1.25,
-     -1.15,
+     1.32,
+     -0.1,
      -0.22,
      {
-      "near": 1.3
+      "near": 1.32,
+      "nz": -0.72,
+      "a": 0.95
      }
     ],
     [
@@ -36171,11 +36384,13 @@
    "props": [
     [
      "held_door",
-     1.25,
-     -1.15,
+     1.32,
+     -0.1,
      -0.22,
      {
-      "near": 1.3
+      "near": 1.32,
+      "nz": -0.72,
+      "a": 0.95
      }
     ],
     [
@@ -36240,11 +36455,13 @@
    "props": [
     [
      "held_door",
-     1.25,
-     -1.15,
+     1.32,
+     -0.1,
      -0.22,
      {
-      "near": 1.3
+      "near": 1.32,
+      "nz": -0.72,
+      "a": 0.95
      }
     ],
     [
@@ -36357,11 +36574,13 @@
    "props": [
     [
      "held_door",
-     1.25,
-     -1.15,
+     1.32,
+     -0.1,
      -0.22,
      {
-      "near": 1.3
+      "near": 1.32,
+      "nz": -0.72,
+      "a": 0.95
      }
     ],
     [
@@ -36748,27 +36967,6 @@
      0,
      {
       "w": 3.0
-     }
-    ],
-    [
-     "figure",
-     -2.6,
-     -3.2,
-     0.4,
-     {
-      "act": "clap",
-      "mood": "happy"
-     }
-    ],
-    [
-     "figure",
-     2.9,
-     -3.3,
-     -0.4,
-     {
-      "act": "clap",
-      "mood": "happy",
-      "dress": true
      }
     ],
     [
@@ -40079,6 +40277,1097 @@
      "flag",
      2.1,
      -2.6
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#c8604a",
+   "side": "#b05240",
+   "floor": "#8a5a34",
+   "windows": true,
+   "name": "cdlopen",
+   "desc": "the living room on Christmas morning, a gift just ripped open, wrapping paper all over the floor",
+   "props": [
+    [
+     "xmas_tree",
+     -3.7,
+     -2.2,
+     0,
+     {
+      "s": 0.9
+     }
+    ],
+    [
+     "fireplace",
+     0.3,
+     -2.9,
+     0,
+     {}
+    ],
+    [
+     "open_gift",
+     0.0,
+     -0.5,
+     0.1,
+     {
+      "near": 0.56
+     }
+    ],
+    [
+     "mega_gift",
+     -2.7,
+     -1.5,
+     0.3,
+     {
+      "s": 0.28
+     }
+    ],
+    [
+     "mega_gift",
+     2.9,
+     -1.6,
+     -0.2,
+     {
+      "s": 0.3,
+      "c": "#2a8a5a"
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#c8604a",
+   "side": "#b05240",
+   "floor": "#8a5a34",
+   "windows": true,
+   "name": "cdlmatch",
+   "desc": "the living room, a brand new candle on a little table, about to be lit",
+   "props": [
+    [
+     "xmas_tree",
+     -3.7,
+     -2.2,
+     0,
+     {
+      "s": 0.9
+     }
+    ],
+    [
+     "fireplace",
+     -0.6,
+     -2.9,
+     0,
+     {}
+    ],
+    [
+     "stink_candle",
+     1.0,
+     -0.7,
+     0,
+     {
+      "near": 0.95,
+      "lit": 0.5
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#c8604a",
+   "side": "#b05240",
+   "floor": "#8a5a34",
+   "windows": true,
+   "name": "cdlwrap",
+   "desc": "the living room, a table with wrapping paper, scissors and tape",
+   "props": [
+    [
+     "xmas_tree",
+     -3.7,
+     -2.2,
+     0,
+     {
+      "s": 0.9
+     }
+    ],
+    [
+     "fireplace",
+     0.3,
+     -2.9,
+     0,
+     {}
+    ],
+    [
+     "wrap_table",
+     0.7,
+     -0.2,
+     -0.1,
+     {
+      "near": 0.76
+     }
+    ],
+    [
+     "mega_gift",
+     -2.7,
+     -1.5,
+     0.3,
+     {
+      "s": 0.28
+     }
+    ],
+    [
+     "mega_gift",
+     2.9,
+     -1.6,
+     -0.2,
+     {
+      "s": 0.3,
+      "c": "#2a8a5a"
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#3a4a7a",
+   "side": "#324068",
+   "floor": "#8a5a34",
+   "light": [
+    "#ffe2b8",
+    "#ffd8a0",
+    "#4a4a6a",
+    1.9
+   ],
+   "name": "scrnine",
+   "desc": "the living room at night, nine screws left standing on the rug",
+   "props": [
+    [
+     "xmas_tree",
+     -3.5,
+     -2.2,
+     0,
+     {
+      "s": 0.9
+     }
+    ],
+    [
+     "night_window",
+     2.5,
+     -3.12
+    ],
+    [
+     "wreath",
+     0.2,
+     -3.1,
+     0,
+     {
+      "y": 2.3
+     }
+    ],
+    [
+     "screw_row",
+     0.95,
+     -0.1,
+     0,
+     {
+      "n": 9,
+      "near": 1.0
+     }
+    ],
+    [
+     "sofa",
+     3.0,
+     -2.5,
+     -0.2,
+     {
+      "c": "#9a3a3a"
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#3a4a7a",
+   "side": "#324068",
+   "floor": "#8a5a34",
+   "light": [
+    "#ffe2b8",
+    "#ffd8a0",
+    "#4a4a6a",
+    1.9
+   ],
+   "name": "scrwhere",
+   "desc": "the living room at night, the nine screws nobody knows where they come from",
+   "props": [
+    [
+     "xmas_tree",
+     -3.5,
+     -2.2,
+     0,
+     {
+      "s": 0.9
+     }
+    ],
+    [
+     "night_window",
+     2.5,
+     -3.12
+    ],
+    [
+     "wreath",
+     0.2,
+     -3.1,
+     0,
+     {
+      "y": 2.3
+     }
+    ],
+    [
+     "screw_row",
+     0.95,
+     -0.1,
+     0,
+     {
+      "n": 9,
+      "near": 1.0,
+      "still": true
+     }
+    ],
+    [
+     "sofa",
+     3.0,
+     -2.5,
+     -0.2,
+     {
+      "c": "#9a3a3a"
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#eef3fa",
+   "floor": "#eef3fa",
+   "sky": [
+    "#f2a07a",
+    "#ffe2b8"
+   ],
+   "horizon": "#ffe2b8",
+   "name": "scrfall",
+   "desc": "a snowy yard before sunrise, the whole house shakes and falls down",
+   "props": [
+    [
+     "house_fall",
+     0.35,
+     -2.4,
+     0,
+     {
+      "c": "#f2e2c4",
+      "roof": "#c0342a",
+      "chimney": true,
+      "s": 1.7,
+      "at": 0.8,
+      "hz": -5.2,
+      "pz": 0
+     }
+    ],
+    [
+     "house",
+     -9.5,
+     -13,
+     0,
+     {
+      "c": "#d8a878",
+      "roof": "#f4f6fa"
+     }
+    ],
+    [
+     "house",
+     9.5,
+     -13,
+     0,
+     {
+      "c": "#a8c0d8",
+      "roof": "#f4f6fa"
+     }
+    ],
+    [
+     "pine",
+     -5.2,
+     -7.5,
+     0,
+     {
+      "c": "#2a6a4a"
+     }
+    ],
+    [
+     "pine",
+     5.4,
+     -7.5,
+     0,
+     {
+      "c": "#2a6a4a"
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#eef3fa",
+   "floor": "#eef3fa",
+   "sky": [
+    "#f2a07a",
+    "#ffe2b8"
+   ],
+   "horizon": "#ffe2b8",
+   "name": "scrsun",
+   "desc": "the snowy yard, a huge sun comes up behind the pile of boards that used to be the house",
+   "props": [
+    [
+     "sunrise",
+     9.5,
+     -70,
+     0,
+     {
+      "r": 8.8,
+      "y0": -11,
+      "y": 1.6
+     }
+    ],
+    [
+     "rubble_house",
+     0.35,
+     -2.4,
+     0,
+     {
+      "dust": false
+     }
+    ],
+    [
+     "house",
+     -9.5,
+     -13,
+     0,
+     {
+      "c": "#d8a878",
+      "roof": "#f4f6fa"
+     }
+    ],
+    [
+     "house",
+     9.5,
+     -13,
+     0,
+     {
+      "c": "#a8c0d8",
+      "roof": "#f4f6fa"
+     }
+    ],
+    [
+     "pine",
+     -5.2,
+     -7.5,
+     0,
+     {
+      "c": "#2a6a4a"
+     }
+    ],
+    [
+     "pine",
+     5.4,
+     -7.5,
+     0,
+     {
+      "c": "#2a6a4a"
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#eef3fa",
+   "floor": "#eef3fa",
+   "sky": [
+    "#8ac0ee",
+    "#e8f4ff"
+   ],
+   "horizon": "#e8f4ff",
+   "name": "scrbuild",
+   "desc": "the snowy yard, the house going up again with every hammer hit",
+   "props": [
+    [
+     "house_build",
+     0.6,
+     -8.0,
+     0,
+     {
+      "c": "#f2e2c4",
+      "roof": "#c0342a",
+      "chimney": true,
+      "s": 1.7
+     }
+    ],
+    [
+     "pine",
+     -5.0,
+     -8.5,
+     0,
+     {
+      "c": "#2a6a4a"
+     }
+    ],
+    [
+     "snowman",
+     3.2,
+     -4.0
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#8a9a5a",
+   "floor": "#94864e",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "name": "luvpeace",
+   "desc": "the battlefield at peace, soldiers of both armies hugging, fireworks",
+   "props": [
+    [
+     "tank",
+     -3.4,
+     -7.4,
+     1.57,
+     {}
+    ],
+    [
+     "tank",
+     3.8,
+     -7.4,
+     -1.57,
+     {}
+    ],
+    [
+     "actor",
+     0.72,
+     -0.8,
+     0,
+     {
+      "who": "soldier",
+      "pose": "hug",
+      "mood": "cry",
+      "pair": 1,
+      "gap": 0.72,
+      "wrap": 0.27,
+      "hat": "army",
+      "near": 0.86
+     }
+    ],
+    [
+     "actor",
+     1.44,
+     -0.8,
+     0,
+     {
+      "who": "soldier2",
+      "pose": "hug",
+      "mood": "love",
+      "pair": -1,
+      "gap": 0.72,
+      "wrap": 0.27,
+      "hat": "army2",
+      "near": 1.58
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#8a2a2a",
+   "side": "#782424",
+   "floor": "#6a3a22",
+   "light": [
+    "#fff2e2",
+    "#ffe6d2",
+    "#7a5a62",
+    1.95
+   ],
+   "name": "spywater",
+   "desc": "the red restaurant, the table for two with her glass of water",
+   "props": [
+    [
+     "store_shelf",
+     0,
+     -2.92,
+     0,
+     {
+      "w": 4.6,
+      "h": 1.75,
+      "colors": [
+       "#d6262e",
+       "#ffc22a",
+       "#2a8a4a",
+       "#e07a2a"
+      ]
+     }
+    ],
+    [
+     "counter",
+     0,
+     -2.02,
+     0,
+     {
+      "w": 4.4,
+      "c": "#5a2e1a",
+      "top": "#d8a860"
+     }
+    ],
+    [
+     "candle_table",
+     -2.7,
+     -1.1
+    ],
+    [
+     "candle_table",
+     2.75,
+     -1.1
+    ],
+    [
+     "date_table",
+     0.02,
+     -0.35,
+     0,
+     {
+      "near": 0.58,
+      "nz": -0.42,
+      "water": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#7cc95a",
+   "floor": "#6a6e78",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "name": "dorshut",
+   "desc": "the door of the mini mart slams shut, the store next door behind",
+   "props": [
+    [
+     "held_door",
+     1.32,
+     -0.1,
+     -0.22,
+     {
+      "near": 1.32,
+      "nz": -0.72,
+      "a": 0.95,
+      "shut": 0.45
+     }
+    ],
+    [
+     "storefront",
+     -4.6,
+     -6.2,
+     0.25,
+     {
+      "c": "#8a4ac0",
+      "w": 4.6,
+      "text": "NEXT DOOR"
+     }
+    ],
+    [
+     "car",
+     4.8,
+     -13.5,
+     0.0,
+     {
+      "c": "#f0a52a"
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#6a4aa0",
+   "side": "#5c4090",
+   "floor": "#8a5a34",
+   "name": "namtags",
+   "desc": "the party, two guests side by side with big HELLO name tags on their chests",
+   "props": [
+    [
+     "board",
+     0.2,
+     -3.0,
+     0,
+     {
+      "text": "NAME TAG PARTY",
+      "w": 2.9,
+      "bg": "#ffd23a",
+      "fg": "#1d1d22"
+     }
+    ],
+    [
+     "tagged",
+     0.1,
+     -0.3,
+     -0.12,
+     {
+      "who": "brother",
+      "pose": "wave",
+      "mood": "happy",
+      "name": "TONY",
+      "near": 0.8
+     }
+    ],
+    [
+     "tagged",
+     0.75,
+     -0.35,
+     -0.2,
+     {
+      "who": "mom",
+      "pose": "stand",
+      "mood": "happy",
+      "name": "LINDA",
+      "near": 1.46
+     }
+    ],
+    [
+     "table",
+     -2.5,
+     -2.2,
+     0,
+     {
+      "w": 1.4
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#f2dca6",
+   "floor": "#f2dca6",
+   "sky": [
+    "#3a9ae8",
+    "#d8f2ff"
+   ],
+   "horizon": "#d8f2ff",
+   "shots": [
+    [
+     3.2,
+     1.0,
+     0
+    ],
+    [
+     1.7,
+     0.5,
+     0
+    ],
+    [
+     2.7,
+     0.85,
+     -0.3
+    ],
+    [
+     1.0,
+     0.3,
+     0
+    ]
+   ],
+   "name": "pulshore",
+   "desc": "the coffee shop sliding down the sand to the ocean, palms going by",
+   "props": [
+    [
+     "water",
+     0,
+     -46,
+     0,
+     {
+      "w": 240,
+      "d": 70
+     }
+    ],
+    [
+     "scroller",
+     0,
+     -7.2,
+     0,
+     {
+      "of": "palm",
+      "n": 5,
+      "gap": 5.4,
+      "v": 4.4,
+      "dz": 1.4
+     }
+    ],
+    [
+     "cafe",
+     1.95,
+     -1.32,
+     -0.75,
+     {
+      "near": 1.93,
+      "slide": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f2e6cc",
+   "side": "#e6d6b8",
+   "floor": "#b07a48",
+   "name": "pulview",
+   "desc": "inside the coffee shop, a huge window with an ocean view, a sailboat going by",
+   "props": [
+    [
+     "ocean_window",
+     0.45,
+     -3.05,
+     0,
+     {
+      "w": 3.6,
+      "h": 2.0,
+      "y": 1.72
+     }
+    ],
+    [
+     "candle_table",
+     1.5,
+     -1.3
+    ],
+    [
+     "plant",
+     -2.9,
+     -2.5
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#f2dca6",
+   "floor": "#f2dca6",
+   "sky": [
+    "#3a9ae8",
+    "#d8f2ff"
+   ],
+   "horizon": "#d8f2ff",
+   "shots": [
+    [
+     3.2,
+     1.0,
+     0
+    ],
+    [
+     1.7,
+     0.5,
+     0
+    ],
+    [
+     2.7,
+     0.85,
+     -0.3
+    ],
+    [
+     1.0,
+     0.3,
+     0
+    ]
+   ],
+   "name": "pulprice",
+   "desc": "the beach, a FOR SALE sign with $9,000,000 in front of the coffee shop",
+   "props": [
+    [
+     "water",
+     0,
+     -46,
+     0,
+     {
+      "w": 240,
+      "d": 70
+     }
+    ],
+    [
+     "cafe",
+     3.0,
+     -2.6,
+     -0.75,
+     {}
+    ],
+    [
+     "price_sign",
+     0.95,
+     -0.4,
+     -0.08,
+     {
+      "near": 1.0
+     }
+    ],
+    [
+     "palm",
+     -4.4,
+     -6.4
+    ],
+    [
+     "umbrella",
+     -3.0,
+     -3.8
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#f2dca6",
+   "floor": "#f2dca6",
+   "sky": [
+    "#3a9ae8",
+    "#d8f2ff"
+   ],
+   "horizon": "#d8f2ff",
+   "shots": [
+    [
+     3.2,
+     1.0,
+     0
+    ],
+    [
+     1.7,
+     0.5,
+     0
+    ],
+    [
+     2.7,
+     0.85,
+     -0.3
+    ],
+    [
+     1.0,
+     0.3,
+     0
+    ]
+   ],
+   "name": "pulready",
+   "desc": "the beach by the ocean, the closed glass door of the coffee shop says PULL",
+   "props": [
+    [
+     "water",
+     0,
+     -46,
+     0,
+     {
+      "w": 240,
+      "d": 70
+     }
+    ],
+    [
+     "cafe",
+     2.1,
+     -0.5,
+     -0.3,
+     {
+      "near": 1.72,
+      "nz": -1.5
+     }
+    ],
+    [
+     "palm",
+     -4.4,
+     -6.4
+    ],
+    [
+     "palm",
+     6.8,
+     -6.4
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#9aa0a8",
+   "floor": "#a8aeb6",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "name": "pulnext",
+   "shots": [
+    [
+     3.2,
+     1.0,
+     0
+    ],
+    [
+     1.7,
+     0.5,
+     0
+    ],
+    [
+     2.7,
+     0.85,
+     -0.3
+    ],
+    [
+     1.0,
+     0.3,
+     0
+    ]
+   ],
+   "desc": "another downtown corner with a blue bakery, the glass door also says PULL",
+   "props": [
+    [
+     "storefront",
+     -6.4,
+     -10.5,
+     0,
+     {
+      "c": "#c87a5a",
+      "w": 6
+     }
+    ],
+    [
+     "storefront",
+     6.8,
+     -11,
+     0,
+     {
+      "c": "#7aa85a",
+      "w": 6
+     }
+    ],
+    [
+     "storefront",
+     0.2,
+     -12,
+     0,
+     {
+      "c": "#a86a9a",
+      "w": 6
+     }
+    ],
+    [
+     "cafe",
+     1.95,
+     -1.32,
+     -0.75,
+     {
+      "near": 1.93,
+      "c": "#3a6ab0",
+      "name": "BAKERY"
+     }
+    ],
+    [
+     "lamp",
+     -2.9,
+     -5.4
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#9aa0a8",
+   "floor": "#a8aeb6",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "name": "pulnextp",
+   "shots": [
+    [
+     3.2,
+     1.0,
+     0
+    ],
+    [
+     1.7,
+     0.5,
+     0
+    ],
+    [
+     2.7,
+     0.85,
+     -0.3
+    ],
+    [
+     1.0,
+     0.3,
+     0
+    ]
+   ],
+   "desc": "the blue bakery corner, he is already pushing the PULL door",
+   "props": [
+    [
+     "storefront",
+     -6.4,
+     -10.5,
+     0,
+     {
+      "c": "#c87a5a",
+      "w": 6
+     }
+    ],
+    [
+     "storefront",
+     6.8,
+     -11,
+     0,
+     {
+      "c": "#7aa85a",
+      "w": 6
+     }
+    ],
+    [
+     "storefront",
+     0.2,
+     -12,
+     0,
+     {
+      "c": "#a86a9a",
+      "w": 6
+     }
+    ],
+    [
+     "cafe",
+     1.95,
+     -1.32,
+     -0.75,
+     {
+      "near": 1.93,
+      "c": "#3a6ab0",
+      "name": "BAKERY",
+      "push": true
+     }
+    ],
+    [
+     "lamp",
+     -2.9,
+     -5.4
     ]
    ]
   }

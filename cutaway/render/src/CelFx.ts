@@ -86,6 +86,7 @@ export function wingGeo() { const parts = [[0.0, 0.42, 0.13], [-0.42, 0.36, 0.11
   for (const [a, L, w] of parts) { const g = new THREE.SphereGeometry(1, 14, 10).scale(L / 2, w / 1.25, 0.045).translate(L / 2 - 0.02, 0, 0).rotateZ(a), P = g.attributes.position, N = g.attributes.normal, o = pos.length / 3; for (let i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i); pos.push(v.x, v.y, v.z + a * 0.02); nor.push(N.getX(i), N.getY(i), N.getZ(i)); } const I = g.index!; for (let i = 0; i < I.count; i++) idx.push(o + I.getX(i)); g.dispose(); }
   const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("normal", new THREE.Float32BufferAttribute(nor, 3)); g.setIndex(idx); return g; }
 /** El alma: copia suya en pálido que se separa del cuerpo, se pone derecha y sube flotando con su aureola. */
+const SOUL_V = new THREE.Vector3();
 export function spirit(scene: THREE.Scene, root: THREE.Object3D) {
   let cl: THREE.Object3D; try { cl = root.clone(true); } catch { return null; }
   const a: THREE.Object3D[] = [], b: THREE.Object3D[] = []; root.traverse((o) => a.push(o)); cl.traverse((o) => b.push(o));
@@ -102,7 +103,10 @@ export function spirit(scene: THREE.Scene, root: THREE.Object3D) {
     // se despega y se endereza: el cuerpo puede estar tumbado, el alma acaba siempre de pie y de frente
     cl.quaternion.slerp(Q.identity(), e); if (body !== cl) { body.quaternion.slerp(Q.identity(), e); body.position.lerp(zero, e); } torso.quaternion.slerp(Q.identity(), e); torso.rotation.z += 0.1 * Math.sin(t * 2.1) * e; if (head >= 0) { b[head].quaternion.slerp(Q.identity(), e); b[head].rotation.z += 0.08 * Math.sin(t * 2.1 + 1); }
     arms.forEach((i) => { const s = a[i].userData.armSide as number; b[i].quaternion.slerp(Q.setFromAxisAngle(new THREE.Vector3(0, 0, 1), s * (0.7 + 0.16 * Math.sin(t * 2.6 + s))), e); });
-    const from = root.position; cl.position.set(from.x + 0.16 * Math.sin(t * 1.9) * e, from.y + 0.62 * e + Math.min(1.1, 0.42 * Math.max(0, u - 0.3)), from.z - 0.12 * e); cl.scale.multiplyScalar(0.86 * Math.min(1, 0.25 + u / 0.3));
+    // de pie, el alma sale hacia el lado con sitio y sube poco (25-12-2026: subiendo recta acababa detrás del titular); tumbado, sube recta
+    const from = root.position, tall = head < 0 || a[head].getWorldPosition(SOUL_V).y > 1.0, sd = from.x > 0.05 ? -1 : 1, w = ease(Math.max(0, u - 0.12) / 0.75);
+    if (tall) cl.position.set(from.x + sd * 0.84 * w + 0.07 * Math.sin(t * 1.9) * e, from.y + 0.2 * e + 0.05 * Math.sin(t * 2.6) + Math.min(0.22, 0.1 * Math.max(0, u - 0.6)), from.z - 0.2 * e);
+    else cl.position.set(from.x + 0.16 * Math.sin(t * 1.9) * e, from.y + 0.62 * e + Math.min(1.1, 0.42 * Math.max(0, u - 0.3)), from.z - 0.12 * e); cl.scale.multiplyScalar(0.86 * Math.min(1, 0.25 + u / 0.3));
     tail.rotation.z = 0.14 * Math.sin(t * 2.4 + 0.6); wings.forEach((w, i) => { w.rotation.z = (i ? 1 : -1) * (0.55 + 0.4 * Math.sin(t * 11)); }); } };
 }
 

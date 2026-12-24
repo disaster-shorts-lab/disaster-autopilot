@@ -40,7 +40,7 @@ import { perform, blended, liveCamera } from "./Body";
 import { gaitLegs as gait, WALK_K, solesOf } from "./Gait";
 import { buildPet, type PetSpec } from "./Pets";
 import { cloudShape, leafShape } from "./FxShapes";
-import { carryOffset, FALL_AT, FREE_HANDS, handWorld, HOP_W, JAB_T0, jabHit, mouthFor, POLE_GRIP, rocked, SHOVE_AT, SNEAK_W, SOLO, SPEAK_POSES, SPEAK_PROPS } from "./Gestures";
+import { carryOffset, FALL_AT, FREE_HANDS, handTo, handWorld, HOP_W, JAB_T0, jabHit, mouthFor, POLE_GRIP, rocked, SHOVE_AT, SNEAK_W, SOLO, SPEAK_POSES, SPEAK_PROPS } from "./Gestures";
 import { frameCast, followIn, BIG, keepBrowsClear, keepHeadsBelowTitle, setWideFrame, punchIn, TITLE_CARD_SAFE_Y, OVERLAY_SAFE_Y, noCaptions, NOCAP_K, PUNCH, PUNCH_TWO } from "./Framing";
 import { buildJets, flyLift, flyTilt } from "./Flight";
 import { jiggle, hatPass, setHatKit, OVER_INK, buildPow, SMASH_AT, buildBirds, buildStepDust, buildClones, buildCostumes, BOOM_AT, buildBoom, buildShock, buildSoul, buildStream, buildStink, buildFeetFx, buildBreach, buildDustCloud, buildSweat, buildThink, buildZap, STREAMS, sweatOn, buildCrack, buildDizzy, buildEmanata, buildFireworks, buildMotes, buildPoof, buildRide, buildSmash, buildSpeed, cartoonPass, crackAt, dizzyOn, headWorld, popScale, takePass, setTakeNear, throwArc, throwHit, THROW_AT } from "./Cartoon";
@@ -2960,12 +2960,14 @@ const SETS: Record<string, () => Built> = { toon_suburb: () => suburb(), toon_dr
 function baseCam(name: string): THREE.PerspectiveCamera { const cam = new THREE.PerspectiveCamera(30, W / H, 0.1, 900), f = fitPerson(name, 0.33), at = personWorld(name, 0.5, 0.33, 0, 0); poseCamera(cam, camDef(name), 0, f.dy, 0); frameCast(cam, [at], 1.98); cam.updateMatrixWorld(); return cam; }
 /** Un personaje del reparto (con su cuerpo, su cara y sus gestos) para ponerlo dentro de un sitio: pieza `actor` del kit (24-12-2026). `t` = tiempo
  *  del plano; hace su pose en bucle. */
-function setActor(k: Kit, who: string, o: { pose?: string; mood?: string; prop?: string; hat?: string; talk?: boolean; fx?: number }) {
+function setActor(k: Kit, who: string, o: { pose?: string; mood?: string; prop?: string; hat?: string; talk?: boolean; fx?: number; pair?: number; gap?: number; wrap?: number; turn?: number; sync?: boolean }) {
   // `hero` = el protagonista del canal; en el de Rocco, la familia también es de mapaches (24-12-2026: ponía a la madre persona); Papá Noel, no
   const e = who === "hero" ? buildNarrator(k) : who in NARRATORS ? NARRATORS[who as keyof typeof NARRATORS](k) : NARRATOR === "rocco" && who !== "santa" && who in RACCOON_FAMILY ? buildCast2(k, who) : FAMILY[who] || CROWD_CAST[who] ? buildFamily3D(k, who, FAMILY[who] ? undefined : CROWD_CAST[who]) : buildCast2(k, who); if (!e) return null;
-  const p = { fx: o.fx ?? 0.4, mood: o.mood ?? "neutral", pose: o.pose ?? "stand", prop: o.prop } as unknown as Person3D;
+  // `pair` (hacia dónde tiene al otro: 1 derecha, -1 izquierda) con `gap` (m) hace los gestos a dos de verdad: empujar, abrazar, dar (25-12-2026: los dos
+  // que ayudaban a empujar salían de pie mirando a la puerta). `sync` = el gesto empieza con el plano, no en bucle.
+  const p = { fx: o.fx ?? 0.4, mood: o.mood ?? "neutral", pose: o.pose ?? "stand", prop: o.prop, ...(o.pair ? { pair: o.pair, gap: o.gap ?? 0.95, wrap: o.wrap ?? 0 } : {}), ...(o.turn !== undefined ? { turn: o.turn } : {}) } as unknown as Person3D;
   (e.root as THREE.Object3D).visible = true; (e.root as THREE.Object3D).userData.celActor = true;
-  const run = (t: number) => { (e as { pose: (p: Person3D, t: number, open: number, X: number, Z: number) => void }).pose({ ...p, bt: t + 2 }, t, o.talk ? Math.max(0, Math.sin(t * 9) * Math.sin(t * 3.1)) : 0, 0, 0); uprightProps(e.root, t); if (o.hat) hatPass(e.root, o.hat, 2); };
+  const run = (t: number) => { (e as { pose: (p: Person3D, t: number, open: number, X: number, Z: number) => void }).pose({ ...p, bt: o.sync ? BEAT.bt : t + 2 }, t, o.talk ? Math.max(0, Math.sin(t * 9) * Math.sin(t * 3.1)) : 0, 0, 0); uprightProps(e.root, t); if (o.hat) hatPass(e.root, o.hat, 2); };
   // su pose no cambia: lo que no usa (los cincuenta objetos de mano, otros gorros) se quita, que contaba para el tamaño de la pieza y pesaba
   const off = (t: number) => { run(t); const q = new Set<THREE.Object3D>(); const walk = (n: THREE.Object3D) => { if (!n.visible) { q.add(n); return; } n.children.forEach(walk); }; walk(e.root); return q; }, a = off(0), b = off(1.7), c = off(4.1); a.forEach((n) => { if (b.has(n) && c.has(n)) n.removeFromParent(); });
   return { root: e.root as THREE.Object3D, run };
@@ -2982,7 +2984,7 @@ export const TOON_SETS = Object.keys(SETS);
 // (ojos, cejas y boca que habla con la voz).
 export type Outfit = { kind?: "jersey" | "hero" | "hero_plus" | "armor"; c1?: string; c2?: string; num?: string; scarf?: boolean };
 const POLE_R = 1.9;   // radio de la vuelta a la farola: de los pies a la farola, con los brazos estirados
-export type Person3D = { fx: number; pose: string; mood: string; prop?: string; bt: number; fromBt?: number; nib?: boolean; size?: number; scale?: number; lights?: boolean; pole?: boolean; face?: number; outfit?: Outfit;
+export type Person3D = { fx: number; pose: string; mood: string; prop?: string; bt: number; fromBt?: number; nib?: boolean; size?: number; scale?: number; lights?: boolean; pole?: boolean; holds?: boolean; face?: number; outfit?: Outfit;
   path?: [number, number][]; dur?: number; heading?: number; dist?: number; gaitK?: number; pair?: number; gap?: number; wrap?: number; dz?: number; dy?: number; knock?: number; don?: boolean; fixed?: boolean; turn?: number;
   dir?: number; from?: string; glance?: string; cues?: [number, string][]; listen?: [number, string][]; pauses?: number[]; hat?: string; think?: string; take?: string; ride?: string; poof?: number; sign?: string; pov?: boolean; sides?: { left: string; right: string; talk?: string }; pants?: string; gait?: string; fly?: string };   // pose del beat anterior: la nueva se alcanza desde ella con un muelle (19-12-2026, movimiento de dibujos)
 const RIG: Record<string, [number, number, number, number, number, number]> = {   // brazo izq (hombro, codo), brazo der, inclinación cabeza, agacharse
@@ -3150,7 +3152,8 @@ export const POSE_ALIAS: Record<string, string> = { nod: "stand", dead: "lie", f
 export const POSES_3D = ["stand", "talk", "point", "think", "shrug", "jump", "fall", "dance", "panic", "cheer", "facepalm", "cross_arms", "wave",
   "recoil", "plead", "look", "walk", "run", "sit", "stand_up", "drink", "open_door", "kneel", "flex", "scream", "salute", "stretch", "hang", "hide",
   "bow", "kiss", "sneak", "spin", "lie", "shiver", "punch", "hug", "phone", "cover", "clap", "give", "grab", "write", "pull", "eat", "thumbs_up", "throw", "laugh", "clench", "ready",
-  "shove", "high_five", "handshake", "whisper", "pat", "shake"] as const;   // a dos (24-12-2026): Gestures.DUO
+  "shove", "high_five", "handshake", "whisper", "pat", "shake",   // a dos (24-12-2026): Gestures.DUO
+  "inspect", "work", "hammer", "finger_pull", "sprinkle"] as const;   // 25-12-2026: mirar por debajo, manos a la obra, martillazos, tirar con un dedo
 /** Acciones de la vida diaria (19-12-2026, Luis: «que puedan estar sentados, que se levanten, abrir una puerta, beber agua…»).
  *  `sit` (sentado en una silla que aparece debajo: nunca flota), `stand_up` (se levanta de la silla en 0,7 s), `drink` (se lleva la
  *  botella o el vaso a la boca, echa la cabeza atrás y baja; en bucle de 2,2 s) y `open_door` (alarga el brazo y empuja la puerta del
@@ -3332,7 +3335,7 @@ export function propInLeft(pose: string, moving = false, prop?: string): boolean
  *  con él: al levantar el brazo, la bandeja del pavo, el vaso o la hamburguesa quedaban boca abajo. Los de UPRIGHT se mantienen derechos
  *  en el mundo se mueva como se mueva el brazo; los que se empuñan (bandera, micro, móvil, pala…) siguen a la mano. */
 export const FOLLOW_HAND = new Set(["flag", "megaphone", "paddle", "mic", "smartphone", "phone", "phone_light", "phone_dead", "card", "scanner", "ruler", "banana", "diploma",
-  "string_lights", "pbank", "selfie", "bat", "sign", "clipboard", "duct_tape"]);
+  "string_lights", "pbank", "selfie", "bat", "sign", "clipboard", "duct_tape", "hammer"]);
 /** CÓMO SE TUMBA CADA COSA al sujetarla derecha: el perrito va atravesado (no de pie como un palo) y el taco enseña su cara, no el canto. */
 const ON_PALM: Record<string, number> = { cookies: 0.075, sample_tray: 0.062, turkey: 0.112, ham: 0.082 };   // cuánto sube cada plato para quedar encima de la mano (con dedos se veían asomar por en medio de las galletas)
 const UP_BASE: Record<string, [number, number, number]> = { hotdog: [0, 0, Math.PI / 2], taco: [0, Math.PI / 2, 0],
@@ -3404,7 +3407,7 @@ export function uprightProps(root: THREE.Object3D, t = 0) {
     if (head && fk === 0 && k === 0 && ear === 0 && say === 0) { clearFace(o, head); o.parent!.updateWorldMatrix(true, false); }
     if (o.userData.upright) {
       o.parent!.getWorldQuaternion(UP_P);
-      UP_Q.setFromEuler(UP_E.set(b[0] * (1 - fk) - (o.userData.sip ? SIP_TILT * k : 0), b[1], b[2] + JOLT_TILT * wob, "YXZ"));
+      UP_Q.setFromEuler(UP_E.set(b[0] * (1 - fk) - (o.userData.sip ? SIP_TILT * k : 0) - 2.5 * ((o.userData.flipK as number) || 0), b[1], b[2] + JOLT_TILT * wob, "YXZ"));
       o.quaternion.copy(UP_P.invert()).multiply(UP_Q);   // derecho en el mundo, se mueva como se mueva el brazo
       const lift = has("cel_look") ? (ON_PALM[String(o.userData.propName)] ?? 0) * (1 - fk) : 0; if (lift) o.position.add(UP_W.set(0, lift * o.scale.y, 0).applyQuaternion(UP_P));   // apoyado en la palma, no atravesado por ella
     } else if (fk > 0) { o.parent!.getWorldQuaternion(UP_P); UP_Q.identity(); o.quaternion.copy(UP_P.invert()).multiply(UP_Q).slerp(o.userData.q0 as THREE.Quaternion, 1 - fk); }   // en el suelo descansa derecho
@@ -3426,6 +3429,10 @@ export function uprightProps(root: THREE.Object3D, t = 0) {
       const pi = ch.userData.splash as number | undefined;
       if (pi !== undefined) { const on = Math.abs(wob) > 0.1 || jolt > 0.08, u = (upT * 1.9 + pi / 3) % 1;   // gotas en arco hacia los lados
         ch.visible = on && fk === 0 && k === 0; if (ch.visible) { ch.position.set((pi - 1) * 0.11 * u, 0.1 + 0.2 * u - 0.34 * u * u, 0.02 * pi); ch.scale.setScalar(1.2 - 0.7 * u); } }
+      const gi = ch.userData.grain as number | undefined;   // la sal cae a tandas (boca abajo, «abajo» es +y del salero)
+      if (gi !== undefined) { const u = (upT * 1.7 + gi / 12) % 1; ch.visible = !!o.userData.pour; ch.position.set(0.028 * Math.sin(gi * 2.4) * (1 + u), 0.12 + 0.42 * u * u + 0.05 * u, 0.028 * Math.cos(gi * 2.4)); }
+      const ti = ch.userData.toast as number | undefined;   // las tostadas saltan a los 0,45 s, dan una vuelta y vuelven a la ranura
+      if (ti !== undefined) { const u = Math.min(1, Math.max(0, (((o.userData.bt as number) ?? 0) - 0.45 - 0.05 * ti) / 0.62)); ch.position.y = 0.07 + (u > 0 ? 0.05 : 0) + 2.4 * u * (1 - u); ch.rotation.set(0, 0, u * Math.PI * 2 * (ti ? -1 : 1)); }
       if (ch.userData.blob) ch.visible = fk > 0.6;
       if (ci !== undefined) { const u = k >= 0.92 ? (((o.userData.bt as number) ?? 0) % 1.6) / 1.6 : -1, v = (u - 0.25) / 0.3;   // mientras está en la boca
         const w = v - ci * 0.14;   // cada miga sale un poco después y cae por su lado, no en fila
@@ -3487,9 +3494,10 @@ export const PIECE: Record<string, string> = { fries: "fry", popcorn: "kernel", 
 function bite(p: { pose?: string; bt: number; prop?: string }, props: Record<string, THREE.Object3D>, other?: Record<string, THREE.Object3D>) {
   for (const n of ["fry", "kernel"]) { if (props[n]) props[n].visible = false; if (other?.[n]) other[n].visible = false; }
   { const g0 = p.prop ? props[p.prop] : undefined, ps0 = POSE_ALIAS[p.pose ?? ""] ?? p.pose;   // al coger, el objeto espera en el suelo y sube con la mano
-    for (const q of Object.values(props)) if (q?.userData) { q.userData.floorK = 0; q.userData.jolt = 0; q.userData.earK = 0; q.userData.speakK = 0; q.userData.onTable = false; }
+    for (const q of Object.values(props)) if (q?.userData) { q.userData.floorK = 0; q.userData.jolt = 0; q.userData.earK = 0; q.userData.speakK = 0; q.userData.flipK = 0; q.userData.onTable = false; }
     if (g0) { g0.userData.pop = 1; g0.userData.floorK = ps0 === "grab" ? pickFloor(p.bt) : DROP_POSES.has(ps0 ?? "") ? sm01((Math.max(0, p.bt) - DROP_AT) / 0.22) : 0;   // al caerse o desmayarse, se le cae
       // LO QUE LLEVA REACCIONA (mejora 10 de las 20): con un susto, un grito, un salto o una caída, el objeto da un bote y se ladea; corriendo, se bambolea
+      g0.userData.flipK = ps0 === "inspect" ? 0.66 * sm01((Math.max(0, p.bt) - 0.22) / 0.4) : ps0 === "sprinkle" ? 1.06 * sm01(Math.max(0, p.bt) / 0.22) : 0; g0.userData.pour = ps0 === "sprinkle" && p.bt > 0.2;   // mirar por debajo: le da la vuelta
       g0.userData.onTable = ps0 === "grab"; g0.userData.earK = ps0 === "phone" ? sm01(Math.max(0, p.bt) / 0.3) : 0; g0.userData.speakK = p.prop && SPEAK_PROPS.has(p.prop) && SPEAK_POSES.has(ps0 ?? "") ? sm01(Math.max(0, p.bt) / 0.25) : 0;
       const b = Math.max(0, p.bt); g0.userData.jolt = JOLT_POSES.has(ps0 ?? "") ? (b < JOLT_S ? Math.sin(b / JOLT_S * Math.PI) * (1 - b / JOLT_S) : 0) : 0;
       g0.userData.wob = JOLT_POSES.has(ps0 ?? "") && b < JOLT_S * 1.6 ? Math.sin(b * 26) * (1 - b / (JOLT_S * 1.6)) : ps0 === "run" ? 0.35 * Math.sin(b * 14) : ps0 === "shiver" ? 0.25 * Math.sin(b * 38) : 0; } }
@@ -3585,6 +3593,7 @@ export function cheatToCamera(root: THREE.Object3D, cam: THREE.Camera) {
   if (Math.abs(face) <= FACE_CAM.max) return;
   const want = Math.sign(face) * FACE_CAM.max - rel;
   h.rotation.y = Math.max(-FACE_CAM.neck, Math.min(FACE_CAM.neck, want));
+  (root.userData.regrip as (() => void) | undefined)?.();   // las manos que van en la cara, detrás de ella (Body.ts)
 }
 export function faceTurn(dx: number, dz: number) { const a = Math.atan2(dx, Math.max(0.6, Math.abs(dz))); return Math.max(-0.65, Math.min(0.65, 0.75 * a)); }
 /** Brazos relajados (21-12-2026, Luis: «mejorar la forma de los movimientos y cómo se ven los personajes»): el rig es de plano frontal y,
@@ -3760,6 +3769,10 @@ function bigPoseInner(pose0: string, bt: number, t: number, body: THREE.Object3D
     case "cheer": { const s2 = Math.abs(Math.sin(Math.max(0, bt) * HOP_W)), dn = (1 - s2) * (1 - s2);   // salta de verdad (24-12-2026): despega, y al caer flexiona; antes subía 4 cm con las piernas tiesas
       body.position.y = 0.13 * s2 - 0.055 * dn; L.knee.rotation.x = R.knee.rotation.x = 0.8 * dn + 0.25 * s2; L.hip.rotation.x = R.hip.rotation.x = -0.4 * dn - 0.06 * s2; torso.rotation.x = 0.1 * dn - 0.08 * s2; return; }
     case "shrug": { const u = (Math.max(0, bt) % 1.7) / 1.7, e2 = u < 0.18 ? u / 0.18 : u < 0.62 ? 1 : u < 0.8 ? 1 - (u - 0.62) / 0.18 : 0; body.position.y = 0.025 * e2; torso.rotation.x = -0.04 * e2; return; }
+    case "work": case "hammer": body.rotation.y += (pose === "work" ? 0.95 : 0.62) * e; torso.rotation.x = 0.13 * e; return;   // hacia la mesa de su derecha (25-12-2026)
+    case "sprinkle": body.rotation.y += -0.3 * e; return;
+    case "inspect": body.rotation.y += 0.12 * e; torso.rotation.x = -0.08 * e; return;
+    case "finger_pull": body.rotation.y += 0.45 * e; torso.rotation.x = -0.05 * e * Math.min(1, Math.max(0, (bt - 0.35) / 0.4)); return;
     case "phone": case "clap": case "cover": body.rotation.y += -0.4 * e; return;
     case "laugh": { const k = Math.abs(Math.sin(t * 15)); torso.rotation.x = (-0.16 - 0.07 * k) * e;   // se echa atrás a carcajadas
       body.position.y = 0.018 * k; L.knee.rotation.x = R.knee.rotation.x = 0.08 * (1 - k); return; }
@@ -3816,7 +3829,7 @@ function billMat() {
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return (BILL = new THREE.MeshToonMaterial({ map: t, gradientMap: grad() }));
 }
 setHatKit(() => new Kit());
-export const COMMON_PROPS = ["screw", "steering_wheel", "pie", "toaster", "burger", "hotdog", "coffee", "taco", "bag", "megaphone", "trophy", "cash", "popcorn", "foam_finger", "water", "cup", "ring", "diploma", "mic", "ball", "football", "smartphone", "mushroom", "paddle", "duct_tape", "fries", "turkey", "cookies", "ham", "trash_bag", "card", "scanner", "string_lights", "mug", "sample_tray", "bomb", "book", "watering_can", "fishing_rod", "gift", "phone_light", "phone_dead", "drumstick", "cookie", "notepad", "smoke_alarm", "tv_remote", "toothbrush", "fruitcake", "tiny_shirt", "lint", "catch_net", "meatball", "pizza_box", "candle", "three_sweater", "purse", "six_socks", "vacuum"] as const;
+export const COMMON_PROPS = ["match", "hammer", "salt", "screw", "steering_wheel", "pie", "toaster", "burger", "hotdog", "coffee", "taco", "bag", "megaphone", "trophy", "cash", "popcorn", "foam_finger", "water", "cup", "ring", "diploma", "mic", "ball", "football", "smartphone", "mushroom", "paddle", "duct_tape", "fries", "turkey", "cookies", "ham", "trash_bag", "card", "scanner", "string_lights", "mug", "sample_tray", "bomb", "book", "watering_can", "fishing_rod", "gift", "phone_light", "phone_dead", "drumstick", "cookie", "notepad", "smoke_alarm", "tv_remote", "toothbrush", "fruitcake", "tiny_shirt", "lint", "catch_net", "meatball", "pizza_box", "candle", "three_sweater", "purse", "six_socks", "vacuum"] as const;
 /** Pala de pickleball (22-12-2026): mango y cara redonda con borde; cuelga de la mano y sigue al brazo. */
 function paddleMesh(k: Kit, parent: THREE.Object3D, y: number) {
   const g = k.group(0, y, 0.08, parent); k.cyl(0.016, 0.016, 0.1, 0x1d1d22, 0, -0.02, 0, g, 8);
@@ -3920,7 +3933,7 @@ function commonProps(k: Kit, el: THREE.Object3D, y = -0.36) {
     const ic = k.box(0.25, 0.25, 0.25, 0x7fd4ff, 0, 0, 0, 0.02, meatball), im = (ic.material as THREE.MeshStandardMaterial).clone(); im.transparent = true; im.opacity = 0.16; im.depthWrite = false; ic.material = im; ic.renderOrder = 2;
     [-0.11, 0.11].forEach((q) => { k.box(0.012, 0.2, 0.012, 0xe6f7ff, q, 0, 0.11, 0.003, meatball); k.box(0.2, 0.012, 0.012, 0xe6f7ff, 0, q, 0.11, 0.003, meatball); }); [[-0.07, 0.05], [-0.04, 0.05]].forEach(([x, q]) => { const l = k.box(0.014, 0.1 + q * 0.4, 0.004, 0xffffff, x, 0.045, 0.127, 0.001, meatball); l.rotation.z = -0.5; }); }
   const pizza_box = g(0.13); { k.box(0.42, 0.06, 0.42, 0xe8cfa0, 0, 0, 0.1, 0.012, pizza_box); k.box(0.43, 0.012, 0.43, 0xd8b684, 0, 0.033, 0.1, 0.006, pizza_box); k.cyl(0.13, 0.13, 0.006, 0xd6262e, 0, 0.042, 0.1, pizza_box, 24); k.box(0.3, 0.035, 0.006, 0xd6262e, 0, 0, 0.314, 0.003, pizza_box); }   // caja de pizza
-  const candle = g(0.09); { k.cyl(0.075, 0.075, 0.13, 0xd8a0c0, 0, 0, 0, candle, 18); k.box(0.1, 0.05, 0.02, 0xfff3e0, 0, 0, 0.07, 0.004, candle); k.cyl(0.006, 0.006, 0.04, 0x2a2a2e, 0, 0.085, 0, candle, 6); const fl = new THREE.Mesh(new THREE.SphereGeometry(0.022, 10, 8), new THREE.MeshBasicMaterial({ color: 0xffb030, toneMapped: false })); fl.scale.y = 1.7; fl.position.y = 0.125; candle.add(fl); }
+  const candle = g(0.09); HP.candle(k, candle); const match = g(0.08); HP.match(k, match); const hammer = g(0.06); HP.hammer(k, hammer); const salt = g(0.09); HP.salt(k, salt);
   const three_sweater = g(0.16); { const R3 = 0xc8202c, W3 = 0xffffff; k.box(0.3, 0.34, 0.05, R3, 0, 0, 0, 0.03, three_sweater); [[-0.2, 0.02, -0.55], [0.2, 0.02, 0.55]].forEach(([x, y, r]) => { const m = k.box(0.09, 0.3, 0.05, R3, x, y, 0, 0.02, three_sweater); m.rotation.z = r; const c = k.box(0.095, 0.045, 0.055, W3, x + Math.sin(r) * 0.14, y - Math.cos(r) * 0.14, 0, 0.01, three_sweater); c.rotation.z = r; }); const m3 = k.box(0.09, 0.26, 0.05, R3, 0.02, 0.27, 0, 0.02, three_sweater); m3.rotation.z = -0.15; k.box(0.095, 0.045, 0.055, W3, 0.04, 0.4, 0, 0.01, three_sweater); for (let i = 0; i < 7; i++) { k.box(0.025, 0.025, 0.012, i % 2 ? W3 : 0x2a8a4a, -0.12 + i * 0.04, 0.06, 0.028, 0.002, three_sweater); k.box(0.025, 0.025, 0.012, i % 2 ? 0x2a8a4a : W3, -0.12 + i * 0.04, -0.03, 0.028, 0.002, three_sweater); } k.box(0.3, 0.04, 0.055, W3, 0, -0.155, 0, 0.01, three_sweater); }   // jersey de la abuela con tres mangas
   const purse = g(0.12); { k.box(0.3, 0.2, 0.1, 0xff4a94, 0, -0.1, 0, 0.035, purse); k.box(0.305, 0.09, 0.105, 0xd82a74, 0, -0.045, 0.002, 0.02, purse); k.ball(0.022, 0xffd23a, 0, -0.09, 0.056, purse); const h = k.mesh(new THREE.TorusGeometry(0.1, 0.013, 8, 20, Math.PI), 0xd82a74, 0, 0, 0, 0.004, purse); void h; }   // bolso rosa con asa
   const six_socks = g(0.15); [0xd6262e, 0x2a6ad6, 0xffd23a, 0x2a9a5a, 0xff8ab4, 0xf28a2a].forEach((c, i) => { const q = k.group((i - 2.5) * 0.085, (i % 2 ? 0.0 : 0.05), 0.02 * (i % 2), six_socks); q.rotation.z = (i - 2.5) * -0.12; k.box(0.07, 0.2, 0.045, c, 0, 0, 0, 0.018, q); k.box(0.12, 0.065, 0.05, c, 0.028, -0.11, 0, 0.022, q); k.box(0.075, 0.035, 0.05, 0xffffff, 0, 0.09, 0, 0.008, q); });   // seis calcetines, cada uno de su padre y de su madre
@@ -3929,8 +3942,8 @@ function commonProps(k: Kit, el: THREE.Object3D, y = -0.36) {
   const screw = g(0.14); bigScrew(k, screw, 0, 0.1, 0.04, 0.72);
   const steering_wheel = g(0); { const q = k.group(0, -0.1, 0.12, steering_wheel); q.rotation.x = -0.45; const t = k.mesh(new THREE.TorusGeometry(0.24, 0.032, 12, 34), 0x26262c, 0, 0, 0, 0.012, q); void t; [0, 2.1, 4.2].forEach((a) => { const s = k.box(0.05, 0.22, 0.03, 0x8f959f, Math.sin(a) * 0.12, Math.cos(a) * 0.12, 0, 0.01, q); s.rotation.z = -a; }); k.cyl(0.075, 0.075, 0.04, 0xd6262e, 0, 0, 0.01, q, 22).rotation.x = Math.PI / 2; }
   const pie = g(0); { const q = k.group(0, -0.12, 0.05, pie); k.cyl(0.25, 0.19, 0.1, 0xc9ced6, 0, 0, 0, q, 28); k.cyl(0.24, 0.24, 0.05, 0xd89a4a, 0, 0.06, 0, q, 28); for (let i = 0; i < 16; i++) { const a = i / 16 * 6.283; k.ball(0.036, 0xc88438, Math.cos(a) * 0.235, 0.085, Math.sin(a) * 0.235, q); } [-0.1, 0, 0.1].forEach((d) => { k.box(0.4, 0.022, 0.045, 0xe6b060, 0, 0.1, d, 0.006, q); k.box(0.045, 0.024, 0.4, 0xe6b060, d, 0.103, 0, 0.006, q); }); }
-  const toaster = g(0.02); { k.box(0.36, 0.25, 0.22, 0xd2d7de, 0, -0.04, 0.05, 0.05, toaster); [-0.05, 0.05].forEach((z) => k.box(0.27, 0.02, 0.035, 0x1d1d22, 0, 0.09, 0.05 + z, 0.004, toaster)); k.box(0.24, 0.12, 0.028, 0x4a2a16, 0, 0.12, 0.1, 0.02, toaster); k.box(0.03, 0.06, 0.03, 0x1d1d22, 0.19, -0.02, 0.05, 0.01, toaster); [-0.1, 0, 0.1].forEach((x) => k.ball(0.014, 0xff3b30, x, -0.1, 0.165, toaster)); }
-  const out = { screw, steering_wheel, pie, toaster, six_socks, vacuum, purse, candle, three_sweater, pizza_box, catch_net, meatball, smoke_alarm, tv_remote, toothbrush, fruitcake, tiny_shirt, lint, burger, hotdog, coffee, taco, bag, megaphone, trophy, cash, popcorn, foam_finger, water, cup: solo, ring, diploma, mic, ball, football, smartphone, mushroom, paddle, duct_tape, fries, turkey, cookies, ham, trash_bag, card, scanner, string_lights, mug, sample_tray, bomb, book, watering_can, fishing_rod, gift, drumstick, cookie, fry, kernel, notepad, phone_light, phone_dead };
+  const toaster = g(0.02); { k.box(0.36, 0.25, 0.22, 0xd2d7de, 0, -0.04, 0.05, 0.05, toaster); [-0.05, 0.05].forEach((z) => k.box(0.27, 0.02, 0.035, 0x1d1d22, 0, 0.09, 0.05 + z, 0.004, toaster)); [[0.1, 0x4a2a16], [0.0, 0x6a3a1e]].forEach(([z, c], i) => { const tq = k.group(0, 0.12, z, toaster); tq.userData.toast = i; k.box(0.24, 0.17, 0.028, c, 0, 0, 0, 0.02, tq); k.box(0.18, 0.11, 0.03, 0xe0a860, 0, 0, 0.001, 0.014, tq); }); k.box(0.03, 0.06, 0.03, 0x1d1d22, 0.19, -0.02, 0.05, 0.01, toaster); [-0.1, 0, 0.1].forEach((x) => k.ball(0.014, 0xff3b30, x, -0.1, 0.165, toaster)); }
+  const out = { match, hammer, salt, screw, steering_wheel, pie, toaster, six_socks, vacuum, purse, candle, three_sweater, pizza_box, catch_net, meatball, smoke_alarm, tv_remote, toothbrush, fruitcake, tiny_shirt, lint, burger, hotdog, coffee, taco, bag, megaphone, trophy, cash, popcorn, foam_finger, water, cup: solo, ring, diploma, mic, ball, football, smartphone, mushroom, paddle, duct_tape, fries, turkey, cookies, ham, trash_bag, card, scanner, string_lights, mug, sample_tray, bomb, book, watering_can, fishing_rod, gift, drumstick, cookie, fry, kernel, notepad, phone_light, phone_dead };
   // VAPOR en lo caliente y MIGAS en lo que se muerde (24-12-2026): piezas pequeñas que anima uprightProps
   for (const n of HOT_PROPS) { const o = (out as Record<string, THREE.Group>)[n]; if (!o) continue;
     [0, 1, 2].forEach((i) => HP.steamPuff(o, i)); }
@@ -4536,6 +4549,9 @@ export const FAMILY: Record<string, FamSpec> = {
 export const CAST_NEW = ["cop", "boss", "doctor", "cashier", "grandma", "mocker", "santa"] as const;
 // Vecinos para crowd_cast (23-12-2026, Nochebuena en la casa equivocada): otra familia con jersey de Navidad, distinta de la de Earl
 export const CROWD_CAST: Record<string, FamSpec> = {
+  // dos soldados, uno de cada bando (25-12-2026: «two armies say it to each other»)
+  soldier: { h: 1.8, skin: 0xf0b48c, top: 0x5f7f3c, top2: 0x3f5a28, bottom: 0x4a6632, shoes: 0x2a2420, belly: 1.05, hair: "crop", hairC: 0x3a2a1a, stache: 0x5a3a1a },
+  soldier2: { h: 1.76, skin: 0xc08050, top: 0xd0ae6e, top2: 0x9a7c44, bottom: 0xa88a54, shoes: 0x5a3a1a, belly: 1.0, hair: "crop", hairC: 0x1d1d22 },
   n_dad: { h: 1.84, skin: 0xd9a07a, top: 0x2e7a3e, top2: 0xd6262e, bottom: 0x3a3a48, shoes: 0x2a2a2e, belly: 1.3, hair: "short", hairC: 0x3a2a1a, stache: 0x3a2a1a },
   n_mom: { h: 1.66, skin: 0xf2c8a8, top: 0xd6262e, top2: 0x2e7a3e, bottom: 0x2e4a7a, skirt: true, shoes: 0x2a2a2e, belly: 1.02, hair: "long", hairC: 0xe8c86a, lashes: true, lips: "#c8406a", earrings: 0xffd23a },
   n_brother: { h: 1.5, skin: 0xd9a07a, top: 0x2a6ad6, top2: 0xf4f4f2, bottom: 0x5a6a7a, shoes: 0xd6262e, belly: 0.95, hair: "spiky", hairC: 0x3a2a1a, hoodie: true },
@@ -4722,7 +4738,7 @@ function buildFamily3D(k: Kit, who: string, spec?: FamSpec) {
   root.updateMatrixWorld(true);
   root.scale.setScalar(sp.h / new THREE.Box3().setFromObject(root).max.y);   // altura real de cada uno
   root.visible = false;
-  return { root, pose: blended(root, pose), body, head, LA, RA };
+  return { root, pose: blended(root, pose), body, torso, head, LA, RA };
 }
 
 /** Perro y gato (Luis, 18-12-2026: «un perrete y un gato»): a cuatro patas y a su tamaño real (perro 0,6 m, gato 0,38 m hasta las
@@ -4818,6 +4834,7 @@ export function crowdRole(j: number, kind: string, act: string) {   // j = puest
   if (act === "vote") return "raise_hand";   // votan a mano alzada (23-12-2026)
   if (act === "offer") return j % 3 === 2 ? "offer_cocoa" : "offer";   // le traen una taza
   if (act === "flee") return "";
+  if (act === "cry") return ["hankie", "sob", "hankie", "hankie2"][j % 4];   // pañuelo en el ojo, tapándose la cara o sonándose (25-12-2026)
   if (act === "sing") return "book";   // coro: cada uno con su cancionero (23-12-2026)
   const L = CROWD_ROLES[kind === "suspect" ? "casual" : kind]?.[act];
   if (!L || kind === "suspect") return "";
@@ -4866,6 +4883,7 @@ export const crowdMaker = (scene: THREE.Scene, kind: string, act = "", cast?: st
   if (/papers/.test(role)) { const g = hold(LA, -0.5); k.box(0.22, 0.29, 0.01, 0xfbf8ee, 0.08, 0.06, 0, 0.004, g); [0, 1, 2, 3, 4].forEach((r) => k.box(0.15, 0.008, 0.002, 0x3a3e46, 0.08, 0.14 - r * 0.04, 0.006, 0.001, g)); }
   if (role === "eat") { const g = hold(RA); k.mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.07, 14), 0xe8a050, 0, 0.03, 0, 0.012, g); k.cyl(0.075, 0.075, 0.012, 0x3a9a4a, 0, 0.0, 0, g, 14); k.cyl(0.074, 0.074, 0.02, 0x6a3a1e, 0, 0.012, 0, g, 14); }   // hamburguesa
   if (role === "toast") { const g = hold(RA); k.cyl(0.035, 0.02, 0.09, 0xe8f0f4, 0, 0.13, 0, g, 12); k.cyl(0.03, 0.02, 0.06, 0xf2d060, 0, 0.12, 0, g, 12); k.cyl(0.006, 0.006, 0.09, 0xe8f0f4, 0, 0.04, 0, g, 6); k.cyl(0.035, 0.035, 0.008, 0xe8f0f4, 0, -0.005, 0, g, 12); }   // copa de champán
+  if (/^hankie/.test(role)) { const g = hold(RA); const c = k.box(0.17, 0.17, 0.02, 0xffffff, 0, 0.02, 0.05, 0.008, g); c.rotation.z = 0.35; k.box(0.12, 0.14, 0.018, 0xf0f4fa, 0.05, -0.05, 0.052, 0.008, g).rotation.z = -0.3; }
   if (role === "book") { const g = hold(LA, -0.6); k.box(0.17, 0.23, 0.04, [0x8a2a2a, 0x2a4a8a, 0x3a6a3a][i % 3], 0.07, 0.05, 0, 0.01, g); k.box(0.16, 0.21, 0.035, 0xfbf8ee, 0.07, 0.05, 0.004, 0.004, g); }
   if (role === "dumbbell") { const g = hold(RA); k.cyl(0.015, 0.015, 0.22, 0x8a8e96, 0, 0, 0, g, 8).rotation.z = Math.PI / 2; [-1, 1].forEach((s2) => { const w = k.cyl(0.055, 0.055, 0.06, 0x2a2a30, s2 * 0.1, 0, 0, g, 12); w.rotation.z = Math.PI / 2; }); }
   if (role === "flag") { const g = hold(RA); k.cyl(0.01, 0.01, 0.75, 0x5a3a1a, 0, 0.3, 0, g, 6); k.box(0.36, 0.22, 0.01, col4, 0.19, 0.56, 0, 0.004, g); }
@@ -4873,9 +4891,9 @@ export const crowdMaker = (scene: THREE.Scene, kind: string, act = "", cast?: st
   if (role === "laptop") { laptop = k.group(0, 0, 0, body); k.box(0.34, 0.02, 0.24, 0x9aa0aa, 0, 0, 0, 0.008, laptop); const scr = k.box(0.34, 0.23, 0.012, 0x3a3e46, 0, 0.11, -0.12, 0.008, laptop); scr.rotation.x = -0.25;
     k.box(0.3, 0.19, 0.002, 0x7ab8e8, 0, 0.11, -0.112, 0, laptop).rotation.x = -0.25; }
   const sign = role === "sign" ? signBoard(k, body, i) : null;
-  const BASE: Record<string, string> = { tray: "stand", offer: "stand", offer_cocoa: "stand", eat: "stand", toast: "stand", book: "stand", dumbbell: "stand", raise_hand: "stand", flex: "flex", laptop: "stand", notes: "stand", coffee: "stand", phone: "stand", papers: "stand", think: "think", cup: "stand", hotdog: "stand",
+  const BASE: Record<string, string> = { hankie: "stand", hankie2: "stand", sob: "stand", tray: "stand", offer: "stand", offer_cocoa: "stand", eat: "stand", toast: "stand", book: "stand", dumbbell: "stand", raise_hand: "stand", flex: "flex", laptop: "stand", notes: "stand", coffee: "stand", phone: "stand", papers: "stand", think: "think", cup: "stand", hotdog: "stand",
     popcorn: "stand", sign: "stand", foam: "cheer", flag: "stand", film: "stand", dance_cup: "dance", laugh_cup: "laugh", laugh_coffee: "laugh", papers_drop: "panic", popcorn_drop: "panic", cup_drop: "panic" };
-  const MOOD: Record<string, string> = { tray: "happy", offer: "sad", offer_cocoa: "sad", eat: "happy", toast: "happy", book: "bored", dumbbell: "angry", raise_hand: "happy", laptop: "bored", notes: "confused", coffee: "bored", phone: "bored", papers: "confused", cup: "happy", hotdog: "happy", popcorn: "happy", sign: "happy", foam: "happy", flag: "happy", film: "smug" };
+  const MOOD: Record<string, string> = { hankie: "cry", hankie2: "cry", sob: "cry", tray: "happy", offer: "sad", offer_cocoa: "sad", eat: "happy", toast: "happy", book: "bored", dumbbell: "angry", raise_hand: "happy", laptop: "bored", notes: "confused", coffee: "bored", phone: "bored", papers: "confused", cup: "happy", hotdog: "happy", popcorn: "happy", sign: "happy", foam: "happy", flag: "happy", film: "smug" };
   const pose = (p: Person3D, t0: number, open: number, X: number, Z: number) => {
     const t = t0 * spd + ph, seated = p.pose === "sit";
     const jumpy = p.pose === "recoil";   // se sobresalta con lo gordo que le pasa a él (lo decide Crowd3D)
@@ -4901,6 +4919,11 @@ export const crowdMaker = (scene: THREE.Scene, kind: string, act = "", cast?: st
       case "flag": RA.sh.rotation.set(-0.2, 0, 2.3 + 0.35 * Math.sin(t * 4)); RA.el.rotation.set(0, 0, 0.3 * Math.sin(t * 4 + 1)); break;
       case "eat": up(RA, 1, -0.55 - 0.95 * sipU, -1.2 - 0.85 * sipU); head.rotation.x = -0.1 * sipU; break;   // bocado de vez en cuando
       case "toast": { const u = (t * 0.33) % 1, cl = u < 0.25 ? Math.sin((u / 0.25) * Math.PI) : 0; up(RA, 1, -0.7 - 0.9 * cl - 0.6 * sipU, -1.2 + 0.6 * cl - 0.6 * sipU); break; }   // brinda (alza la copa) y bebe
+      case "hankie": case "hankie2": case "sob": {   // sollozos: los hombros a golpes y la mano en la cara, a ratos
+        const so = Math.max(0, Math.sin(t * 7.3)) * (Math.sin(t * 1.3) > -0.4 ? 1 : 0.2); m.torso.rotation.x += 0.1 + 0.05 * so; m.body.position.y += 0.012 * so; head.rotation.x = 0.1; head.updateMatrix();
+        const eye = (sd: number, y: number, z = 0.4) => new THREE.Vector3(0.14 * sd, y + 0.02 * Math.sin(t * 9 + sd), z).applyMatrix4(head.matrix), pole = new THREE.Vector3(0.5, -1, 0.2);
+        if (role === "sob") { const pk = 0.13 * Math.max(0, Math.sin(t * 0.9)); handTo(LA, eye(-1, 0.24 - pk), -1, 1, pole); handTo(RA, eye(1, 0.24 - pk), 1, 1, pole); } else { handTo(RA, role === "hankie2" ? new THREE.Vector3(0.02, 0.06, 0.43).applyMatrix4(head.matrix) : eye(1, 0.12), 1, 1, pole); up(LA, -1, -0.25, -0.5); }
+        break; }
       case "book": up(LA, -1, -0.85, -1.0, 0.05); up(RA, 1, -0.7, -1.1, 0.1); head.rotation.x = 0.35; break;
       case "raise_hand": { const u = Math.min(1, Math.max(0, (bt - 0.2 - 0.3 * (i % 3)) / 0.3)); RA.sh.rotation.set(-0.15, 0, (0.15 + 2.6 * u) + 0.12 * Math.sin(t * 6) * u); RA.el.rotation.set(0, 0, 0.15); break; }   // levanta la mano con ganas
       case "dumbbell": { const c = 0.5 + 0.5 * Math.sin(t * 3.2); up(RA, 1, -0.35, -0.3 - 1.9 * c, 0.15); head.rotation.x = -0.05; break; }   // curl de bíceps

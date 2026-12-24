@@ -40,15 +40,16 @@ export function candleNames(A: O, k: O, g: O, o: O) {
   const y = 1.25, q = k.group(0, y, 0, g); disc(k, q, 0.78, 0.3, 0x8a2f5a, 0, 0, -0.06, 48); disc(k, q, 0.72, 0.06, CREAM, 0, 0, 0.1, 48, 0); ring(k, q, 0.75, 0.035, GOLD, 0, 0, 0.11, 0);
   const names: string[] = o.names ?? ["TO: ROSIE", "TO: THE DENTIST", "TO: MAILMAN", "TO: ASTRONAUT"];
   names.forEach((n, i) => { const yy = 0.4 - i * 0.2, w = Math.min(1.18, 0.2 + n.length * 0.075); tag(A, k, q, [n], w, 0.17, "#fff6e4", ["#2a4ad6", "#1d1d22", "#1d6a3a", "#8a2ad6"][i % 4], 0, yy, 0.135); const s = k.box(w * 0.98, 0.022, 0.012, RED, 0, yy, 0.15, 0.003, q); s.rotation.z = [0.05, -0.06, 0.04, -0.03][i % 4]; });
-  tag(A, k, q, [o.more ?? "+ 15 MORE"], 0.92, 0.2, "#fff6e4", "#d6262e", 0, -0.43, 0.135); focus(k, g, { fy: y + 0.42, ...o }, y, 4.3, 0.1);
+  tag(A, k, q, [o.more ?? "+ 15 MORE"], 0.92, 0.2, "#fff6e4", "#d6262e", 0, -0.43, 0.135); focus(k, g, { fy: y + 0.2, ...o }, y, 5.3, 0.1);
 }
 /** Vela en su sitio con la llama y un olor que se ve. */
 export function stinkCandle(A: O, k: O, g: O, o: O) {
   const s = o.s ?? 1, q = k.group(0, 0, 0, g); q.scale.setScalar(s); k.cyl(0.5, 0.42, 0.62, 0x6a4a2e, 0, 0.31, 0, q, 24); k.cyl(0.56, 0.56, 0.05, 0x8a6238, 0, 0.64, 0, q, 28);
-  turn(k, q, [[0, 0], [0.2, 0], [0.22, 0.03], [0.22, 0.42], [0.2, 0.45], [0.17, 0.42], [0, 0.41]], 0xb0487e, 0, 0.67, 0, 28); k.box(0.28, 0.17, 0.02, CREAM, 0, 0.88, 0.215, 0.01, q); rod(k, q, [0, 1.08, 0], [0, 1.17, 0], 0.012, INK, 0);
+  turn(k, q, [[0, 0], [0.2, 0], [0.22, 0.03], [0.22, 0.42], [0.2, 0.45], [0.17, 0.42], [0, 0.41]], 0xe86aa6, 0, 0.67, 0, 28); k.box(0.28, 0.17, 0.02, CREAM, 0, 0.88, 0.215, 0.01, q); rod(k, q, [0, 1.08, 0], [0, 1.17, 0], 0.012, INK, 0);
   const f = lit(A, turn(k, q, [[0, 0], [0.045, 0.05], [0.05, 0.1], [0.025, 0.18], [0, 0.25]], 0xffb02a, 0, 1.14, 0, 14, 0), 0xffb02a, 1.0);
   const W = [0, 1, 2, 3, 4, 5].map((i) => { const m = puff(q, i, 0.1, 0xa9d650); m.castShadow = false; m.userData.i = i; return m; });
-  k.ups.push((t: number) => { f.scale.set(1 + 0.12 * Math.sin(t * 13), 1 + 0.18 * Math.sin(t * 17 + 1), 1); f.rotation.z = 0.12 * Math.sin(t * 5); W.forEach((m, i) => { const u = (t * 0.32 + i / 6) % 1; m.position.set(0.32 * Math.sin(u * 7 + i * 2), 1.4 + 1.15 * u, 0.05 * Math.cos(i)); m.scale.setScalar(Math.max(0.01, 1.5 * Math.sin(PI * u))); }); });
+  // `lit` = segundo del beat en que prende (25-12-2026: «so you light it» salía ya encendida); el humo verde espera un poco más
+  k.ups.push((t: number) => { const b = o.lit === undefined ? 9 : BEAT.bt - o.lit, on = b >= 0, fl = 1 + 1.6 * Math.exp(-Math.max(0, b) * 7); f.visible = on; f.scale.set((1 + 0.12 * Math.sin(t * 13)) * fl, (1 + 0.18 * Math.sin(t * 17 + 1)) * fl, 1); f.rotation.z = 0.12 * Math.sin(t * 5); W.forEach((m, i) => { m.visible = b > 0.35; const u = (t * 0.32 + i / 6) % 1; m.position.set(0.32 * Math.sin(u * 7 + i * 2), 1.4 + 1.15 * u, 0.05 * Math.cos(i)); m.scale.setScalar(Math.max(0.01, 1.5 * Math.sin(PI * u))); }); });
   focus(k, g, o, 1.0 * s, 3.2 * s);
 }
 
@@ -89,7 +90,7 @@ export function rubbleHouse(k: O, g: O, o: O) {
   const d = k.group(1.35, 0, -0.5, g); d.rotation.z = 0.05; k.box(1.0, 2.0, 0.12, CREAM, 0, 1.0, 0, 0.02, d); k.box(0.78, 1.8, 0.1, 0x2a7ab0, 0, 0.92, 0.05, 0.02, d); k.ball(0.05, GOLD, 0.3, 0.95, 0.13, d); if (o.plunger !== false) { const tb = k.group(-0.1, 0.62, -0.85, g); tb.rotation.set(0.04, -0.35, 0.1); toilet(k, tb); }
   { const ch = k.group(-2.05, 0.42, 0.1, g); ch.rotation.set(0.1, 0.3, -0.55); k.box(0.56, 0.7, 0.46, 0xb0503a, 0, 0, 0, 0.012, ch); for (let r = 0; r < 4; r++) for (let q = 0; q < 2; q++) k.box(0.24, 0.13, 0.02, r + q & 1 ? 0xc4654a : 0x9a4230, -0.13 + 0.27 * q + (r & 1 ? 0.03 : -0.03), -0.26 + 0.17 * r, 0.235, 0.004, ch); k.box(0.66, 0.1, 0.56, 0xd8d0c4, 0, 0.4, 0, 0.012, ch); }   // un trozo de chimenea
   { const w = k.group(0.55, 0.36, 0.72, g); w.rotation.set(-0.5, 0.2, 0.28); k.box(0.7, 0.62, 0.03, 0x9fd4ee, 0, 0, 0, 0.004, w); for (const s of [-1, 1]) { k.box(0.07, 0.76, 0.07, CREAM, s * 0.36, 0, 0, 0.012, w); k.box(0.78, 0.07, 0.07, CREAM, 0, s * 0.345, 0, 0.012, w); } k.box(0.045, 0.66, 0.05, CREAM, 0, 0, 0.005, 0.008, w); k.box(0.7, 0.045, 0.05, CREAM, 0, 0, 0.005, 0.008, w); }   // y una ventana entera
-  const P = [...Array(9)].map((_, i) => { const m = puff(g, i, 0.3, 0xefe4d0); m.userData.i = i; m.castShadow = false; return m; }); k.ups.push(() => { const u = cl(BEAT.bt / 1.1); P.forEach((m, i) => { const a = i * 0.7; m.visible = u < 1; m.position.set(Math.cos(a) * (0.6 + 2.0 * u), 0.3 + 0.8 * u * rnd(i), 0.6 + 0.3 * Math.sin(a)); m.scale.setScalar(Math.max(0.01, 1.7 * (1 - u))); }); });
+  if (o.dust === false) return; const P = [...Array(9)].map((_, i) => { const m = puff(g, i, 0.3, 0xefe4d0); m.userData.i = i; m.castShadow = false; return m; }); k.ups.push(() => { const u = cl(BEAT.bt / 1.1); P.forEach((m, i) => { const a = i * 0.7; m.visible = u < 1; m.position.set(Math.cos(a) * (0.6 + 2.0 * u), 0.3 + 0.8 * u * rnd(i), 0.6 + 0.3 * Math.sin(a)); m.scale.setScalar(Math.max(0.01, 1.7 * (1 - u))); }); });
 }
 /** Caja de cartón de la bici con la hermana pequeña dentro (el actor lo pone el kit) y su cara impresa. */
 export function bikeBox(A: O, k: O, g: O, o: O) {
@@ -97,7 +98,7 @@ export function bikeBox(A: O, k: O, g: O, o: O) {
   tag(A, k, g, ["BIKE"], 0.62, 0.26, "#c89a5e", "#8a2a1a", 0, 0.36, 0.39); k.box(1.26, 0.07, 0.052, 0xe8dcc0, 0, 0.12, 0.36, 0.004, g);
 }
 export function boxNote(A: O, k: O, g: O, o: O) {
-  const y = 1.2, c = 0xc89a5e, q = k.group(0, y, 0, g); k.box(1.7, 1.45, 0.3, c, 0, 0, -0.1, 0.02, q); k.box(1.72, 0.12, 0.31, 0xe8dcc0, 0, 0.5, -0.1, 0.005, q); tag(A, k, q, ["BIKE"], 0.9, 0.3, "#c89a5e", "#8a2a1a", -0.28, 0.24, 0.06); k.box(1.32, 0.5, 0.012, 0xffd23a, 0, -0.27, 0.056, 0.01, q); tag(A, k, q, o.text ?? ["1 EXTRA SCREW", "INCLUDED"], 1.24, 0.43, "#ffd23a", "#1d1d22", 0, -0.27, 0.07); bigScrew(k, q, 0.6, 0.26, 0.16, 0.8); focus(k, g, { fy: y + 0.3, ...o }, y, 4.6, 0.1);
+  const y = 1.2, c = 0xc89a5e, q = k.group(0, y, 0, g); q.scale.setScalar(o.s ?? 1); k.box(1.7, 1.45, 0.3, c, 0, 0, -0.1, 0.02, q); k.box(1.72, 0.12, 0.31, 0xe8dcc0, 0, 0.5, -0.1, 0.005, q); tag(A, k, q, ["BIKE"], 0.9, 0.3, "#c89a5e", "#8a2a1a", -0.28, 0.24, 0.06); k.box(1.32, 0.5, 0.012, 0xffd23a, 0, -0.27, 0.056, 0.01, q); tag(A, k, q, o.text ?? ["1 EXTRA SCREW", "INCLUDED"], 1.24, 0.43, "#ffd23a", "#1d1d22", 0, -0.27, 0.07); bigScrew(k, q, 0.6, 0.26, 0.16, 0.8); focus(k, g, { fy: y + 0.3 * (o.s ?? 1), ...o }, y, 4.6 * (o.s ?? 1), 0.1);
 }
 /** Tornillo grande con su cabeza de estrella y su rosca. */
 export function bigScrew(k: O, g: O, x: number, y: number, z: number, s: number) {
@@ -107,7 +108,7 @@ export function bigScrew(k: O, g: O, x: number, y: number, z: number, s: number)
 // ------------------------------------------------------------------------------------------------ la cafetería que se empuja
 /** Cafetería entera en esquina: la puerta de cristal pone PULL. `slide` = se desliza echando polvo; `open` = se abre tirando. */
 export function cafe(A: O, k: O, g: O, o: O) {
-  const q = k.group(0, 0, 0, g), W = 2.6, H = 3.1, D = 2.0, f = D / 2, c = 0xb8553e, dk = tint(c, 0.72), gr = 0x2a7a4a; k.box(W, H, D, c, 0, H / 2, 0, 0.03, q); k.box(W + 0.24, 0.2, D + 0.24, dk, 0, H + 0.05, 0, 0.03, q); k.box(W + 0.03, 0.3, D + 0.03, dk, 0, 0.15, 0, 0.02, q);
+  const q = k.group(0, 0, 0, g), W = 2.6, H = 3.1, D = 2.0, f = D / 2, c = o.c ? parseInt(String(o.c).replace("#", ""), 16) : 0xb8553e, dk = tint(c, 0.72), gr = 0x2a7a4a; k.box(W, H, D, c, 0, H / 2, 0, 0.03, q); k.box(W + 0.24, 0.2, D + 0.24, dk, 0, H + 0.05, 0, 0.03, q); k.box(W + 0.03, 0.3, D + 0.03, dk, 0, 0.15, 0, 0.02, q);
   for (let i = 0; i < 12; i++) k.box(0.26, 0.09, 0.02, i % 2 ? tint(c, 1.16) : dk, -1.1 + ((i * 0.83) % 2.2), 2.25 + 0.15 * (i % 5), f + 0.004, 0.006, q); for (let i = 0; i < 7; i++) k.box(0.02, 0.09, 0.26, i % 2 ? tint(c, 1.16) : dk, -W / 2 - 0.004, 0.6 + 0.33 * i, -0.6 + ((i * 0.47) % 1.2), 0.006, q);
   // el rótulo va a la altura de la cabeza, al lado: más arriba lo tapa el titular
   k.box(1.36, 0.42, 0.1, 0x3a2414, 0.5, 1.84, f + 0.08, 0.05, q); tag(A, k, q, [o.name ?? "COFFEE"], 1.24, 0.33, "#3a2414", "#ffe2a0", 0.5, 1.84, f + 0.14);
@@ -116,7 +117,7 @@ export function cafe(A: O, k: O, g: O, o: O) {
   const dx = -0.74, dw = 0.92, dh = 1.76; k.box(dw + 0.16, dh + 0.14, 0.08, CREAM, dx, dh / 2 + 0.04, f + 0.02, 0.02, q); k.box(dw, dh, 0.05, o.open ? 0xffe2a8 : 0x2a3440, dx, dh / 2, f + 0.05, 0.01, q);
   const lf = k.group(dx + dw / 2, 0, f + 0.1, q), L = k.group(-dw / 2, 0, 0, lf); [-1, 1].forEach((s) => k.box(0.1, dh, 0.07, gr, s * (dw / 2 - 0.05), dh / 2, 0, 0.01, L)); [0.09, dh - 0.07].forEach((y) => k.box(dw, 0.16, 0.07, gr, 0, y, 0, 0.01, L)); see(k.box(dw - 0.18, dh - 0.3, 0.02, 0xbfe6fa, 0, dh / 2, 0, 0.004, L), 0.45); rod(k, L, [-0.32, 0.6, 0.1], [-0.32, 0.95, 0.1], 0.028, GOLD); k.box(0.78, 0.4, 0.04, RED, 0, 1.36, 0.05, 0.03, L); tag(A, k, L, ["PULL"], 0.7, 0.33, "#d6262e", "#ffffff", 0, 1.36, 0.08);
   const P = [...Array(12)].map((_, i) => { const m = puff(q, i, 0.14, 0xf0e8d8); m.userData.i = i; return m; });
-  k.ups.push((t: number) => { lf.rotation.y = o.open ? 1.35 * sm((BEAT.bt - 0.25) / 0.5) : 0; const s = !!o.slide; q.position.y = s ? 0.014 * Math.abs(Math.sin(t * 27)) : 0; q.rotation.z = s ? 0.007 * Math.sin(t * 31) : 0; if (o.push) L.position.x = -dw / 2 + 0.008 * Math.sin(t * 40);
+  k.ups.push((t: number) => { lf.rotation.y = o.open ? 1.35 * sm((BEAT.bt - (o.at ?? 0.25)) / 0.5) : 0; const s = !!o.slide; q.position.y = s ? 0.014 * Math.abs(Math.sin(t * 27)) : 0; q.rotation.z = s ? 0.007 * Math.sin(t * 31) : 0; if (o.push) L.position.x = -dw / 2 + 0.008 * Math.sin(t * 40);
     P.forEach((m, i) => { m.visible = s; const u = (t * 1.5 + i / 12) % 1; m.position.set(-W / 2 + ((i * 0.37) % 1) * W - 0.6 * u, 0.06 + 0.26 * u, f + 0.12 + 0.35 * u); m.scale.setScalar(Math.max(0.01, 1.1 * Math.sin(PI * u))); }); });
 }
 /** Excavadora de empuje: orugas, cabina, chimenea que echa humo y la pala delante (+x). */
@@ -159,9 +160,9 @@ export function fireTruck(A: O, k: O, g: O, o: O) {
 /** El lago seco: fondo agrietado, barca tumbada, muelle en alto y peces dando saltos con cara de pocos amigos. */
 export function dryLake(A: O, k: O, g: O) {
   const m = k.cyl(4.6, 4.6, 0.02, 0x9a7a52, 0, 0.012, 0, g, 60); m.scale.z = 0.62; m.userData.decor = true; const m2 = k.cyl(4.1, 4.1, 0.02, 0x836443, 0, 0.018, 0.1, g, 60); m2.scale.z = 0.6; m2.userData.decor = true; for (let i = 0; i < 16; i++) { const a = i * 2.4, r = 0.6 + 3.0 * rnd(i), b = k.box(0.5 + 0.6 * rnd(i + 3), 0.012, 0.035, 0x5a4028, Math.cos(a) * r, 0.035, Math.sin(a) * r * 0.55, 0.002, g); b.rotation.y = rnd(i + 5) * 3; b.userData.decor = true; }
-  const F = [[-1.35, 0.55, 0x4a9ad6], [1.25, 0.75, 0xf08a3a], [0.75, -0.55, 0x6ab85a], [-0.6, -0.8, 0xd65a8a]].map(([x, z, c], i) => { const f = k.group(x, 0.14, z, g); const b = k.group(0, 0, 0, f); k.ball(0.22, c, 0, 0, 0, b).scale.set(1.5, 0.8, 0.55); cut(k, b, [[-0.26, 0], [-0.5, 0.17], [-0.42, 0], [-0.5, -0.17]], 0.05, tint(c, 0.82)); k.ball(0.075, 0xffffff, 0.17, 0.05, 0.1, b); k.ball(0.036, INK, 0.18, 0.05, 0.16, b); const br = k.box(0.12, 0.025, 0.02, INK, 0.17, 0.14, 0.12, 0.004, b); br.rotation.z = -0.4; f.userData.i = i; f.userData.b = b; return f; });
+  const F = [[-1.35, 0.55, 0x4a9ad6], [1.25, 0.75, 0xf08a3a], [0.75, -0.55, 0x6ab85a], [-0.6, -0.8, 0xd65a8a]].map(([x, z, c], i) => { const f = k.group(x, 0.14, z, g); const b = k.group(0, 0, 0, f); k.ball(0.22, c, 0, 0, 0, b).scale.set(1.5, 0.8, 0.55); cut(k, b, [[-0.26, 0], [-0.5, 0.17], [-0.42, 0], [-0.5, -0.17]], 0.05, tint(c, 0.82)); k.ball(0.075, 0xffffff, 0.17, 0.05, 0.1, b); k.ball(0.036, INK, 0.18, 0.05, 0.16, b); const br = k.box(0.23, 0.055, 0.03, INK, 0.16, 0.145, 0.14, 0.006, b); br.rotation.z = -0.5; const mo = k.mesh(new THREE.TorusGeometry(0.06, 0.016, 7, 14, PI), 0x7a1a1a, 0.27, -0.09, 0.1, 0, b); mo.rotation.z = -0.15; b.scale.setScalar(1.35); f.userData.i = i; f.userData.b = b; return f; });
   { const p = k.group(1.35, 0, 0.35, g); p.rotation.y = -0.25; k.box(0.1, 1.15, 0.1, WOOD, 0, 0.57, 0, 0.02, p); k.box(1.0, 0.44, 0.08, 0x8a5a2e, 0, 1.2, 0.03, 0.04, p); tag(A, k, p, ["LAKE"], 0.86, 0.32, "#8a5a2e", "#fff3dc", 0, 1.2, 0.08); }
-  k.ups.push((t: number) => F.forEach((f, i) => { const u = (t * 1.5 + i * 0.37) % 1; f.position.y = 0.14 + 0.55 * 4 * u * (1 - u); f.userData.b.rotation.z = 0.6 * Math.sin(t * 13 + i); }));
+  k.ups.push((t: number) => F.forEach((f, i) => { const u = (t * 1.5 + i * 0.37) % 1; f.position.y = 0.2 + 0.6 * 4 * u * (1 - u); f.userData.b.rotation.z = 0.45 * Math.sin(t * 13 + i); }));
 }
 /** Llamarada que le sale de la boca hacia `dir`. Va con `near: 0`. */
 export function fireBreath(A: O, k: O, g: O, o: O) {
@@ -179,6 +180,7 @@ export function heldDoor(A: O, k: O, g: O, o: O) {
   const dx = -0.55, dw = 1.0, dh = 1.95; k.box(dw + 0.18, dh + 0.14, 0.08, CREAM, dx, dh / 2 + 0.04, 0.02, 0.02, q); lit(A, k.box(dw, dh, 0.05, 0xffe9b8, dx, dh / 2, 0.05, 0.01, q), 0xffe9b8, 0.35); [0.45, 0.95, 1.4].forEach((y, j) => { k.box(0.8, 0.04, 0.03, 0x8a6238, dx, y, 0.085, 0.004, q); for (let i = 0; i < 5; i++) k.box(0.11, 0.2, 0.03, [RED, 0x2a8a4a, 0x2a6ad6, GOLD, 0xff7ab4][(i + j * 2) % 5], dx - 0.3 + i * 0.15, y + 0.13, 0.09, 0.02, q); });
   k.box(1.42, 0.86, 0.06, CREAM, 0.85, 0.78, 0.02, 0.02, q); k.box(1.3, 0.74, 0.05, GLASS, 0.85, 0.78, 0.04, 0.01, q); tag(A, k, q, ["OPEN"], 0.6, 0.23, "#1d1d22", "#ff5a4a", 0.85, 0.92, 0.075, true);
   const lf = k.group(dx - dw / 2, 0, 0.1, q); lf.rotation.y = -(o.a ?? 1.25); const L = k.group(dw / 2, 0, 0, lf); [-1, 1].forEach((s) => k.box(0.09, dh, 0.06, CHROME, s * (dw / 2 - 0.045), dh / 2, 0, 0.01, L)); [0.07, dh - 0.06].forEach((y) => k.box(dw, 0.13, 0.06, CHROME, 0, y, 0, 0.01, L)); see(k.box(dw - 0.16, dh - 0.25, 0.02, 0xbfe6fa, 0, dh / 2, 0, 0.004, L), 0.4); rod(k, L, [0.32, 0.75, 0.09], [0.32, 1.15, 0.09], 0.026, INK);
+  if (o.shut !== undefined) k.ups.push(() => { const b = BEAT.bt - o.shut, u = cl(b / 0.28); lf.rotation.y = -(o.a ?? 1.25) * (1 - u * u) - (u >= 1 ? 0.07 * Math.exp(-(b - 0.28) * 9) * Math.abs(Math.sin((b - 0.28) * 26)) : 0); q.rotation.z = u >= 1 ? 0.006 * Math.exp(-(b - 0.28) * 8) * Math.sin(b * 60) : 0; });   // la suelta por fin: portazo
 }
 /** Hojas, ventisca o lo que sea que pasa el tiempo: calendario que no hace falta… el nido en la cabeza es un sombrero (Hats: `nest`). */
 

@@ -85,6 +85,34 @@ export function coffee(k: O, g: O) {
   turn(k, g, [[0, 0.06], [0.05, 0.06], [0.05, 0.072], [0.041, 0.074], [0.038, 0.084], [0.034, 0.09], [0, 0.09]], 0x5a3a26, 0, 0, 0, 22);
   sticker(g, art("grano", (x) => { x.clearRect(0, 0, 256, 256); x.fillStyle = "#4a2e1e"; x.save?.(); x.translate?.(128, 128); x.rotate?.(0.5); x.beginPath(); x.ellipse(0, 0, 66, 96, 0, 0, PI * 2); x.fill(); x.strokeStyle = "#e8c79a"; x.lineWidth = 16; x.beginPath(); x.moveTo(8, -92); x.bezierCurveTo(-46, -30, 46, 30, -8, 92); x.stroke(); x.restore?.(); }), 0.034, 0.034, 0, -0.003, 0.0455);
 }
+/** Vela en tarro SIN ENCENDER (25-12-2026, «You Unwrapped Your Own Gift»: era un cilindro diminuto con llama, y la gracia es que nadie la ha
+ *  encendido nunca): tarro ancho de cristal con cera rosa, etiqueta con una flor, tapa de corcho no, mecha negra y su cinta con etiqueta. */
+export function candle(k: O, g0: O) {
+  const g = k.group(0, 0.01, 0.02, g0); g.scale.setScalar(1.28);
+  turn(k, g, [[0, -0.075], [0.082, -0.075], [0.09, -0.064], [0.09, 0.05], [0.082, 0.062], [0, 0.062]], 0xe86aa6, 0, 0, 0, 30); turn(k, g, [[0.084, 0.05], [0.096, 0.052], [0.096, 0.084], [0.084, 0.086]], 0xd9f1fa, 0, 0, 0, 30); turn(k, g, [[0, 0.06], [0.083, 0.062], [0.08, 0.068], [0, 0.066]], 0xffa9cf, 0, 0, 0, 26, 0);
+  k.cyl(0.007, 0.007, 0.045, 0x26262c, 0.004, 0.088, 0, g, 8).rotation.z = 0.2;
+  k.box(0.11, 0.078, 0.012, 0xfff6e4, 0, -0.008, 0.088, 0.008, g); sticker(g, art("flor", (x) => { x.clearRect(0, 0, 256, 256); x.fillStyle = "#ffffff"; x.strokeStyle = "#d6469a"; x.lineWidth = 12; for (let i = 0; i < 5; i++) { const a = (i / 5) * PI * 2 - PI / 2; x.beginPath(); x.arc(128 + Math.cos(a) * 58, 128 + Math.sin(a) * 58, 42, 0, PI * 2); x.fillStyle = "#ff9ccb"; x.fill(); x.stroke(); } x.beginPath(); x.arc(128, 128, 34, 0, PI * 2); x.fillStyle = "#ffd23a"; x.fill(); }), 0.062, 0.062, 0, -0.008, 0.0965);
+  // el culo, con la lista de nombres que ya la tuvieron (se ve al darle la vuelta)
+  const bt = new THREE.Mesh(new THREE.CircleGeometry(0.078, 28), new THREE.MeshLambertMaterial({ color: 0xfff6e4 })); bt.rotation.x = PI / 2; bt.position.y = -0.0765; g.add(bt); ["#2a4ad6", "#1d1d22", "#1d6a3a", "#8a2ad6"].forEach((c, i) => { const l = new THREE.Mesh(new THREE.PlaneGeometry([0.075, 0.1, 0.085, 0.095][i], 0.013), new THREE.MeshBasicMaterial({ color: c, toneMapped: false })); l.rotation.x = PI / 2; l.position.set(0, -0.0775, -0.042 + 0.027 * i); g.add(l); const r = new THREE.Mesh(new THREE.PlaneGeometry(0.115, 0.004), new THREE.MeshBasicMaterial({ color: 0xd6262e, toneMapped: false })); r.rotation.x = PI / 2; r.rotation.z = 0.06 * (i % 2 ? 1 : -1); r.position.set(0, -0.0785, -0.042 + 0.027 * i); g.add(r); });
+  const t = k.group(0.092, 0.06, 0.03, g); t.rotation.z = -0.35; k.box(0.05, 0.072, 0.007, 0xf2c84a, 0.024, -0.036, 0.01, 0.006, t);   // la etiqueta «PARA…», que nadie quitó
+}
+/** Cerilla larga encendida. */
+export function match(k: O, g: O) {
+  const q = k.group(0, 0.1, 0, g); k.box(0.02, 0.3, 0.02, 0xe8c890, 0, 0, 0, 0.004, q); k.ball(0.022, 0x3a1a14, 0, 0.155, 0, q);
+  const f = new THREE.Mesh(new THREE.LatheGeometry([[0, 0], [0.032, 0.03], [0.036, 0.062], [0.018, 0.12], [0, 0.165]].map(([r, h]) => new THREE.Vector2(Math.max(0.0005, r), h)), 16), new THREE.MeshBasicMaterial({ color: 0xffa62a, toneMapped: false })); f.position.y = 0.15; q.add(f);
+  const i = new THREE.Mesh(new THREE.SphereGeometry(0.018, 12, 10), new THREE.MeshBasicMaterial({ color: 0xfff2b0, toneMapped: false })); i.position.set(0, 0.185, 0.022); i.scale.y = 1.6; q.add(i);
+}
+/** Martillo: mango de madera y cabeza de acero con su uña; sigue a la mano. */
+export function hammer(k: O, g: O) {
+  const q = k.group(0, -0.02, 0.02, g); q.rotation.x = -0.5; k.cyl(0.02, 0.024, 0.36, 0xc8884a, 0, 0, 0.15, q, 12).rotation.x = PI / 2; k.cyl(0.027, 0.027, 0.12, 0xd6262e, 0, 0, 0.02, q, 12).rotation.x = PI / 2;
+  k.box(0.07, 0.1, 0.075, 0x8f959f, 0, 0, 0.33, 0.012, q); const h = k.cyl(0.046, 0.05, 0.075, 0x8f959f, 0, -0.08, 0.33, q, 16); void h; const c = k.box(0.05, 0.11, 0.035, 0x8f959f, 0, 0.09, 0.315, 0.012, q); c.rotation.x = -0.5;
+}
+/** Salero: tarro de cristal con tapa de agujeros y una S grande. */
+export function salt(k: O, g: O) {
+  turn(k, g, [[0, -0.09], [0.058, -0.09], [0.064, -0.08], [0.05, 0.05], [0, 0.05]], 0xf4fbff, 0, 0, 0, 22); turn(k, g, [[0, 0.045], [0.056, 0.045], [0.058, 0.07], [0.044, 0.1], [0, 0.112]], 0xb8bec8, 0, 0, 0, 22); [[0, 0], [0.02, 0.012], [-0.02, 0.012], [0, 0.026]].forEach(([x, z]) => k.ball(0.005, 0x26262c, x, 0.108 - Math.abs(x) * 0.4, z, g));
+  sticker(g, art("sal", (x) => { x.clearRect(0, 0, 256, 256); x.fillStyle = "#d6262e"; x.font = "900 230px Arial Black, Arial"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("S", 128, 140); }), 0.075, 0.075, 0, -0.02, 0.062);
+  const gm = new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false }), gg = new THREE.SphereGeometry(0.011, 6, 5); for (let i = 0; i < 12; i++) { const m = new THREE.Mesh(gg, gm); m.userData.grain = i; m.visible = false; m.castShadow = false; g.add(m); }   // los granos que caen (uprightProps)
+}
 /** Vapor: bocanadas blancas sin contorno (llevaban la línea de tinta y parecían burbujas negras). */
 let STEAM: THREE.Material | null = null, PUFF: THREE.BufferGeometry | null = null, PUFF_M: THREE.Material | null = null;
 export function steamPuff(g: O, i: number): THREE.Mesh {

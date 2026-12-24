@@ -14,10 +14,10 @@ import * as THREE from "three";
 export const TABLE_BOOST = 0.22, TABLE_NEAR = 1.5;
 export const NIB_RATE = 0.16, NIB_SHARE = 0.3, NIB_FOOD = ["cookie", "drumstick", "fry"];   // cada ~6 s, durante ~2 s, con qué
 export const FOOT_REST = 0.2;   // alto del reposapiés de quien se sienta sobre cojín (antes los pies colgaban)
-export const CROWD_ACTS = ["dance", "cheer", "chant", "stare", "laugh", "point", "clap", "panic", "follow", "lift", "sit_around", "lineup", "vote", "offer", "flee", "sing", "sled"] as const;
+export const CROWD_ACTS = ["dance", "cheer", "chant", "stare", "laugh", "point", "clap", "panic", "follow", "lift", "sit_around", "lineup", "vote", "offer", "flee", "sing", "sled", "cry"] as const;
 // 23-12-2026 (Luis: «que todo lo que se dice aparezca»): vote = de pie a su alrededor levantando la mano (votaciones, reuniones), offer = de pie
 // tendiéndole una taza (le traen chocolate, café…), flee = gritan y salen corriendo hacia los lados (de perfil, nunca de espaldas).
-const ACT_BASE: Record<string, string> = { vote: "sit_around", offer: "stare", flee: "panic", sing: "stare", sled: "stare" };   // sled: le persiguen en trineos a sus lados y detrás (en fila quedaban tapados por él), mirando hacia donde va (23-12-2026)   // sing: coro de pie a su alrededor con el cancionero (23-12-2026)   // votan de pie a su alrededor: sentados a la mesa no se veían las manos
+const ACT_BASE: Record<string, string> = { vote: "sit_around", offer: "stare", flee: "panic", sing: "stare", sled: "stare", cry: "stare" };   // sled: le persiguen en trineos a sus lados y detrás (en fila quedaban tapados por él), mirando hacia donde va (23-12-2026)   // sing: coro de pie a su alrededor con el cancionero (23-12-2026)   // votan de pie a su alrededor: sentados a la mesa no se veían las manos
 
 const SKINS = [0xf2c8a0, 0xe0a878, 0xc68a5a, 0x8a5a3a, 0x5a3a24, 0xf6d6b8];
 const HAIRS = [0x2a1a10, 0x5a3a1a, 0xc8a060, 0x1d1d22, 0x8a4a2a, 0xd8d8d8];
@@ -96,7 +96,7 @@ const ACT_POSE: Record<string, [string, string[]]> = {   // acto → pose y cara
   stare: ["stand", ["shock", "confused", "disgust", "bored"]], laugh: ["laugh", ["happy"]], point: ["point", ["happy", "smug"]],
   clap: ["clap", ["happy", "smug"]], panic: ["panic", ["scared", "shock"]], follow: ["walk", ["happy", "love"]], lift: ["cheer", ["happy", "shock"]],
   sit_around: ["sit", ["bored", "confused", "smug", "bored"]], lineup: ["stand", ["bored", "angry", "confused"]],
-  vote: ["sit", ["smug", "angry", "happy"]], offer: ["stand", ["sad", "happy"]], flee: ["run", ["scared", "shock"]], sing: ["stand", ["happy", "love", "happy"]], sled: ["sit", ["angry", "shock", "angry"]],
+  vote: ["sit", ["smug", "angry", "happy"]], offer: ["stand", ["sad", "happy"]], flee: ["run", ["scared", "shock"]], sing: ["stand", ["happy", "love", "happy"]], sled: ["sit", ["angry", "shock", "angry"]], cry: ["stand", ["cry"]],   // lloran a moco tendido, cada uno a su manera (25-12-2026: «everybody is crying» salía con gente celebrando)
 };
 
 export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3D[], maker?: (i: number, j: number) => Member | null): CrowdObj | null {

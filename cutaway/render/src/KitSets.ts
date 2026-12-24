@@ -26,6 +26,7 @@ import * as PC from "./Pieces";
 import * as PS from "./Pieces2";
 import * as PZ from "./Pieces3";
 import * as PV from "./Pieces4";
+import * as P5 from "./Pieces5";
 import { screenShow, showFor, type Show } from "./ScreenShows";
 import { paintPlate } from "./Art";
 import { noise } from "./Natural";
@@ -40,7 +41,7 @@ export const ALARM = { bt: 99 };
 /** Beat en curso (24-12-2026): segundos desde que empezó y dónde está el protagonista (o quien salga solo). Una pieza con `near` se coloca a
  *  esa distancia de él en cada beat, así nunca se queda fuera del plano cuando la cámara cambia de lado. */
 export { BEAT };
-const nearHim = (k: O, g: O, o: O, x: number, z: number) => { if (o.near === undefined) return; g.userData.near = true; g.userData.nearX = o.near; k.ups.push(Object.assign(() => { g.position.x = BEAT.on ? BEAT.x + o.near * BEAT.close : x; g.position.z = BEAT.on && o.near === 0 ? BEAT.z : z; }, { near: true })); };   // `near`: Toon3D lo repite cuando ya sabe dónde está él, y stackedBehind no lo oculta
+const nearHim = (k: O, g: O, o: O, x: number, z: number) => { if (o.near === undefined) return; g.userData.near = true; g.userData.nearX = o.near; k.ups.push(Object.assign(() => { g.position.x = BEAT.on ? BEAT.x + o.near * BEAT.close : x; g.position.z = BEAT.on && o.nz !== undefined ? BEAT.z + o.nz : BEAT.on && o.near === 0 ? BEAT.z : z; }, { near: true })); };   // `near`: Toon3D lo repite cuando ya sabe dónde está él, y stackedBehind no lo oculta
 export const CROWD = { on: false, x: 0, z: 0, since: 0, strong: false, stink: false, act: "" };   // act: el acto del campo «crowd» del beat (22-12-2026)   // stink: se apartan tapándose la nariz (21-12-2026)
 /** Clima del beat en un exterior (lo pone Toon3D antes de animar el sitio): la gente de fondo reacciona a la lluvia, la nieve y el viento. */
 export const WEATHER = { w: "" };
@@ -54,7 +55,7 @@ export type KitPlace = {
   finish?: RoomFinish | "plain";
   wall?: string; side?: string; ceil?: string; floor?: string; floorTex?: [string, string, string]; ground?: string;
   sky?: [string, string]; horizon?: string; light?: [string, string, string, number]; windows?: boolean; ceilH?: number;
-  sign?: [string, string, string]; signY?: number; signX?: number; bare?: boolean; fore?: boolean; props: [string, number, number, number?, O?][];
+  sign?: [string, string, string]; signY?: number; signX?: number; bare?: boolean; fore?: boolean; shots?: [number, number, number][]; props: [string, number, number, number?, O?][];
 };
 export const KIT_PLACES: KitPlace[] = (placesData as unknown as { places: KitPlace[] }).places;
 const hex = (s: string | undefined, d: number) => (s ? parseInt(s.replace("#", ""), 16) : d);
@@ -86,6 +87,7 @@ export function installKitSets(A: O) {
       A.HORIZON[name] = hex(p.horizon ?? p.sky?.[1], 0xe2f3ff);
       if (p.bare) A.BARE.add(name);
     }
+    if (p.shots) A.CAMS[name].shots = p.shots;   // de qué lados mira la cámara en cada plano (25-12-2026): desde la izquierda, la cabeza tapaba el PULL de la puerta
     A.SETS[name] = () => { freshBeat(); return build(A, p, name, z0, hx); };
   }
   void THREE;
@@ -1643,6 +1645,17 @@ export const PROPS: Record<string, PropFn> = {
   washer_shelf(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "shelf"); g.userData.air = true; k.box(1.6, 0.05, 0.35, 0x8a5a34, 0, 1.75, 0, 0.01, g); [[-0.55, 0x2a6ad6], [-0.2, 0xffa02a], [0.5, 0x8a4ad6]].forEach(([dx, c]) => { k.box(0.24, 0.32, 0.16, c, dx, 1.94, 0, 0.04, g); k.box(0.1, 0.06, 0.1, 0xffffff, dx, 2.12, 0, 0.02, g); }); void o; },
   // ---- vídeos del 25-12-2026 (Pieces4.ts): vela regalada, tornillo que sobra, cafetería que se empuja, picante, puerta sujeta, vecino sin nombre,
   // enchufe del planeta, gato que tira cosas, pesquero y celda, maleta con una libra de más y autoservicio sin coche
+  // ---- repaso plano a plano del 25-12-2026 (Pieces5.ts): lo que se decía y no se veía
+  screw_row(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "prop"); g.userData.air = true; nearHim(k, g, o, x, z); P5.screwRow(k, g, o); void A; },
+  sunrise(A, k, x, z, ry, o) { const g = k.group(x, 0, z); g.rotation.y = ry; g.userData.air = true; g.userData.decor = true; P5.sunrise(k, g, o); void A; },
+  house_fall(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "building"); g.userData.air = true; P5.houseFall(k, g, o, () => PROPS.house(A, k, 0, 0, 0, o)); },
+  house_build(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "building"); g.userData.air = true; P5.houseBuild(k, g, o, () => PROPS.house(A, k, 0, 0, 0, o)); },
+  open_gift(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "prop"); nearHim(k, g, o, x, z); P5.openGift(k, g, o); void A; },
+  wrap_table(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "table"); nearHim(k, g, o, x, z); P5.wrapTable(k, g, o); void A; },
+  tagged(A, k, x, z, ry, o) { const n0 = k.s ? k.s.children.length : 0; PROPS.actor(A, k, x, z, ry, o); const g = k.s?.children[n0]; if (g) P5.chestTag(A, k, g, o); },   // alguien del reparto con su pegatina
+  ocean_window(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "sign"); g.userData.air = true; P5.oceanWindow(k, g, o); void A; },
+  price_sign(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "prop"); nearHim(k, g, o, x, z); P5.saleSign(A, k, g, o); },
+  date_table(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "table"); nearHim(k, g, o, x, z); P5.dateTable(k, g, o); void A; },
   candle_names(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "sign"); g.userData.air = true; PV.candleNames(A, k, g, o); },
   stink_candle(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "prop"); nearHim(k, g, o, x, z); PV.stinkCandle(A, k, g, o); },
   kid_bike(A, k, x, z, ry, o) { const g = G(k, x, z, ry, o.apart ? "rug" : "prop"); if (o.apart) g.userData.decor = true; nearHim(k, g, o, x, z); PV.kidBike(k, g, o); void A; },

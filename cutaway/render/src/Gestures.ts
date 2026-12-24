@@ -13,7 +13,7 @@ import type { BodyParts } from "./Body";
 import { has } from "./upgrades";
 
 type Arm = { sh?: THREE.Object3D; el: THREE.Object3D };
-export type GP = { pose: string; bt: number; fx?: number; from?: string; mood?: string; prop?: string; turn?: number; heading?: number; dur?: number; nib?: boolean; pair?: number; gap?: number; wrap?: number; dz?: number; dy?: number; knock?: number; pole?: boolean; don?: boolean; cues?: unknown[] };
+export type GP = { pose: string; bt: number; fx?: number; from?: string; mood?: string; prop?: string; turn?: number; heading?: number; dur?: number; nib?: boolean; pair?: number; gap?: number; wrap?: number; dz?: number; dy?: number; knock?: number; pole?: boolean; don?: boolean; holds?: boolean; cues?: unknown[] };
 const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
 const sm = (u: number) => { const v = Math.min(1, Math.max(0, u)); return v * v * (3 - 2 * v); };
 const mix = (a: number, b: number, k: number) => a + (b - a) * k;
@@ -124,7 +124,25 @@ export const HANDS: Record<string, (h: H) => void> = {
     q.body.updateMatrix(); q.torso.updateMatrix(); const M = q.body.matrix.clone().multiply(q.torso.matrix).invert();
     ([[q.LA, -1, -0.1], [q.RA, 1, 0.1]] as const).forEach(([A, sd, x]) => handTo(A, V(x, POLE_GRIP[0], POLE_GRIP[1] - 0.05).applyMatrix4(M), sd, Math.min(1, e), V(0.9, -0.5, 0.1))); },
   write: ({ q, e }) => { handTo(q.LA, V(-0.1, 0.26, 0.4), -1, Math.min(1, e) * 0.6, V(1, -0.6, 0)); },
+  // --- 25-12-2026 (vídeos del día de Navidad): lo que hacían de pie con los brazos caídos
+  inspect: ({ q, bt, e }) => {   // MIRAR POR DEBAJO: levanta lo que lleva por encima de los ojos, le da la vuelta (uprightProps, flipK) y lo mira desde abajo
+    const sd = q.inLeft ? -1 : 1, A = q.inLeft ? q.LA : q.RA, B = q.inLeft ? q.RA : q.LA, k = Math.min(1, e), w = 0.02 * Math.sin(bt * 3.1); q.head.rotation.x -= 0.2 * k; q.head.rotation.z -= 0.07 * sd * k;
+    handTo(A, V(0.56 * sd, 1.14 + w, 0.4), sd, k, V(1, -0.6, -0.1)); handTo(B, V(-0.2 * sd, 0.5 + w, 0.42), -sd, k, V(1, -0.6, -0.1)); },
+  work: ({ p, q, bt, e }) => {   // MANOS A LA OBRA: las dos manos se turnan sobre la mesa (envolver, amasar, montar, teclear)
+    const k = Math.min(1, e), a = bt * WORK_W, one = (A: BodyParts["LA"], sd: number, f: number) => handTo(A, V(sd * (0.15 + 0.1 * Math.cos(a * 0.5 + f)), 0.2 + 0.11 * Math.max(0, Math.sin(a + f)), 0.45 + 0.05 * Math.sin(a * 0.5 + f)), sd, k, V(1, -0.5, -0.15));
+    one(q.LA, -1, 0); if (!p.prop) one(q.RA, 1, Math.PI); q.head.rotation.x += 0.07 * k; },
+  hammer: ({ q, bt, e }) => {   // MARTILLAZOS: lo levanta despacio y lo deja caer; la otra mano sujeta
+    const k = Math.min(1, e), A = q.inLeft ? q.LA : q.RA, B = q.inLeft ? q.RA : q.LA, sd = q.inLeft ? -1 : 1, up = hammerUp(bt);
+    handTo(A, V(sd * mix(0.2, 0.42, up), mix(0.3, 1.02, up), mix(0.56, 0.2, up)), sd, k, V(1, -0.5, -0.4)); handTo(B, V(-sd * 0.1, 0.18, 0.5), -sd, k, V(1, -0.5, 0)); },
+  sprinkle: ({ q, bt, e }) => {   // ECHAR SAL: el salero boca abajo a la altura del pecho, a sacudidas, con la otra mano debajo
+    const sd = q.inLeft ? -1 : 1, A = q.inLeft ? q.LA : q.RA, B = q.inLeft ? q.RA : q.LA, k = Math.min(1, e), w = 0.05 * Math.sin(bt * SALT_W); handTo(A, V(0.27 * sd, 0.72 + w, 0.5), sd, k, V(1, -0.6, -0.1)); handTo(B, V(0.02 * sd, 0.22, 0.46), -sd, k, V(1, -0.6, 0)); },
+  finger_pull: ({ q, bt, e }) => {   // TIRAR CON UN DEDO: engancha el tirador y lo trae hacia sí sin esfuerzo, con la otra mano en la cadera
+    const k = Math.min(1, e), u = sm((bt - PULL_AT) / PULL_S); handTo(q.RA, V(mix(0.78, 0.5, u), mix(0.5, 0.44, u), mix(0.24, 0.52, u)), 1, k, V(0.6, -0.9, -0.1)); handTo(q.LA, V(-0.27, 0.06, 0.1), -1, k, V(1, 0.1, -0.3)); },
 };
+export const SALT_W = 19, WORK_W = 10.5, HAMMER_HZ = 2.1, PULL_AT = 0.35, PULL_S = 0.55;
+/** 1 = martillo arriba, 0 = en la mesa. Cae en HAMMER_HIT (foley.py pone ahí el golpe). */
+export const HAMMER_HIT = 0.72;
+export const hammerUp = (bt: number) => { const c = (Math.max(0, bt) * HAMMER_HZ) % 1; return c < 0.6 ? sm(c / 0.6) : c < HAMMER_HIT ? 1 - Math.pow((c - 0.6) / (HAMMER_HIT - 0.6), 2) : 0; };
 /** LO QUE LLEVA EN UNA MANO, CERCA Y A LA VISTA (24-12-2026, hoja con los 41 objetos): de pie, el café o el móvil colgaban junto a la rodilla y
  *  en los planos medios no se veían; hablando, el brazo del objeto se estiraba hacia un lado, y el micro y el megáfono no se acercaban a la
  *  boca. Ahora lo lleva con el codo doblado delante de la barriga, la otra mano gesticula, y al micro se le habla. Lo que cuelga (bolsas,
@@ -202,6 +220,15 @@ export const DUO: Record<string, Duo> = {
   pat: { yaw: 0.55, body: ({ q, sd, k }) => { q.head.rotation.z -= sd * 0.08 * k; },
     hands: ({ p, q, sd, gap, wrap, k, cam, back, cs, bs, bt }) => { const d = Math.abs(Math.sin(bt * 7.5)); void wrap; handTo(back, near(q, sd * (gap - 0.2), 1.13 + 0.1 * d, 0.1), bs, k, V(0.8, -0.6, 0)); if (!p.prop) handTo(cam, near(q, -sd * 0.1, 0.84, 0.2), cs, 0.7 * k, V(1, -0.3, -0.2)); } },
 };
+/** SUJETAR LA PUERTA (25-12-2026, «you're holding the door for a guy»: la puerta estaba abierta sola y él, a su lado, señalando). Con `holds` la
+ *  mano derecha está siempre agarrada al canto, haga lo que haga el resto: lo que se hacía con esa mano pasa a la otra. HOLD = dónde queda el
+ *  canto de la puerta (m, desde sus pies; el sitio lo coloca con `near` y `nz`). */
+export const HOLD: [number, number, number] = [0.66, 0.98, 0.06], TO_LEFT = new Set(["wave", "point", "give", "grab", "phone", "thumbs_up", "punch", "salute", "drink", "eat", "scream", "finger_pull"]);
+export function holdDoor(H: { q: BodyParts; bt: number }, ps: string) {
+  const { q } = H; if (!q.RA?.sh || !q.LA?.sh) return;
+  if (TO_LEFT.has(ps)) ([[q.RA.sh, q.LA.sh], [q.RA.el, q.LA.el]] as const).forEach(([r, l]) => l.quaternion.set(r.quaternion.x, -r.quaternion.y, -r.quaternion.z, r.quaternion.w));
+  Object.assign(OFF, { sd: 1, gap: 9, dz: 0, dy: 0 }); handTo(q.RA, near(q, HOLD[0], HOLD[1], HOLD[2]), 1, 1, V(0.7, -1, -0.2));
+}
 /** Golpes de `punch`: x = cuánto ha salido el puño (sale en 0,07 s y vuelve despacio), i = número de golpe. Lo usa también el golpe de sonido y quien lo recibe. */
 export const SHAKE_W = 15;
 /** Lo que se mueve el que recibe el gesto (rad, + = hacia el lado del que se lo hace): con `shake` va y viene, el puñetazo y el empujón lo echan atrás. */

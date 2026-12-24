@@ -162,14 +162,14 @@ export const JAW_DROP = 0.5;   // cuánto cae la mandíbula de `take: jaw_drop`,
 export const EYES_NEAR: [number, number] = [0.7, 0.45];
 let takeNear = false;
 export const setTakeNear = (v: boolean) => { takeNear = v; };
-export const TAKES = ["eyes_pop", "jaw_drop", "steam", "heart_eyes", "money_eyes", "flat", "soul", "bighead", "frozen", "burnt", "float", "angel", "devil", "tiny", "grow"] as const;
+export const TAKES = ["eyes_pop", "jaw_drop", "steam", "heart_eyes", "money_eyes", "flat", "soul", "bighead", "frozen", "burnt", "float", "angel", "devil", "tiny", "grow", "fire_ears"] as const;
 function iconTex(kind: "heart" | "money") {
   const cv = document.createElement("canvas"); cv.width = cv.height = 256; const c = cv.getContext("2d")!; c.scale?.(2, 2);
   if (kind === "heart") { c.fillStyle = "#ff2a5a"; c.beginPath(); c.moveTo(64, 112); c.bezierCurveTo(-20, 50, 30, -10, 64, 34); c.bezierCurveTo(98, -10, 148, 50, 64, 112); c.fill(); c.lineWidth = 8; c.strokeStyle = "#1d1d22"; c.stroke(); }
   else { c.fillStyle = "#3ad06a"; c.beginPath(); c.arc(64, 64, 56, 0, Math.PI * 2); c.fill(); c.lineWidth = 8; c.strokeStyle = "#1d1d22"; c.stroke(); c.fillStyle = "#fff"; c.font = "900 92px Arial"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("$", 64, 70); }
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
-type TakeRig = { puffs?: ReturnType<typeof earSteam>; g: THREE.Group; pop: THREE.Group[]; jaw: THREE.Group; steam: THREE.Mesh[]; icons: THREE.Mesh[][]; R: number; c: THREE.Vector3; er: number; my: number; mz: number };
+type TakeRig = { fire: THREE.Group[]; puffs?: ReturnType<typeof earSteam>; g: THREE.Group; pop: THREE.Group[]; jaw: THREE.Group; steam: THREE.Mesh[]; icons: THREE.Mesh[][]; R: number; c: THREE.Vector3; er: number; my: number; mz: number };
 /** Caja de la cabeza con lo que SE VE (sin los añadidos ocultos: ojos que saltan, mandíbula, sombreros…), o el centro sale desplazado. */
 function headBox(head: THREE.Object3D): THREE.Box3 {
   head.updateWorldMatrix(true, true);   // con los padres al día
@@ -198,7 +198,12 @@ function takeRig(head: THREE.Object3D): TakeRig {
   const puffs = has("cel_look") ? earSteam(g) : undefined, steam = puffs ? [] : [...Array(10)].map((_, i) => { const m = ball(0.26 * R, steamM); g.add(m); m.userData.side = i % 2 ? 1 : -1; return m; });
   const icons = (["heart", "money"] as const).map((k) => eye.map((q) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(2.8 * er, 2.8 * er), new THREE.MeshBasicMaterial({ map: iconTex(k), transparent: true, alphaTest: 0.5, toneMapped: false }));   // alphaTest: las esquinas transparentes dejaban un cuadrado de tinta alrededor de cada ojo (24-12-2026)
     m.position.set(q.x, q.y, Math.max(q.z + 0.75 * er, c.z + 0.95 * R)); g.add(m); return m; }));
-  return { puffs, g, pop, jaw, steam, icons, R, c, er, my, mz };
+  // OREJAS EN LLAMAS (`fire_ears`, 25-12-2026: «your ears are on fire» echaba humo blanco): tres lenguas de fuego en cada oreja
+  const ears: THREE.Vector3[] = []; head.traverse((o) => { if (o.userData.ear) ears.push(head.worldToLocal(o.getWorldPosition(new THREE.Vector3())).add(new THREE.Vector3(0.06 * R * (o.userData.ear as number), 0.16 * R, 0.05 * R))); });
+  const tongueOf = (h: number, w: number) => new THREE.LatheGeometry([[0, 0], [0.3, 0.1], [0.37, 0.32], [0.27, 0.68], [0.1, 1.05], [0, 1.4]].map(([r, y]) => new THREE.Vector2(Math.max(0.0005, r * w), y * h)), 14), fireM = [toon(0xff4a14, 0.75), toon(0xffa526, 0.85), toon(0xfff0a0, 0.95)];
+  const fire = (ears.length === 2 ? ears : [-1, 1].map((sd) => new THREE.Vector3(c.x + sd * 1.0 * R, c.y - 0.06 * R, c.z))).map((q, i) => { const f = new THREE.Group(); f.position.copy(q); f.userData.sd = ears.length === 2 ? Math.sign(q.x - c.x) || 1 : i ? 1 : -1; g.add(f);
+    [[0, 0.78, 0.95], [-0.24, 0.5, 0.66], [0.25, 0.55, 0.68]].forEach(([x, h, w], j) => { const t0 = new THREE.Group(); t0.position.x = x * R; t0.userData.j = j; f.add(t0); [1, 0.68, 0.38].forEach((k2, l) => { const m = new THREE.Mesh(tongueOf(h * R * k2, w * R * k2), fireM[l]); m.position.set(0, 0.02 * R * l, 0.13 * R * l); m.castShadow = false; t0.add(m); }); }); return f; });
+  return { fire, puffs, g, pop, jaw, steam, icons, R, c, er, my, mz };
 }
 const ZAPPED = new WeakSet<THREE.Object3D>();   // en el calambrazo manda la silueta negra
 /** Escala vertical del aplastado: baja de golpe, se queda plano y vuelve con rebote a los 0,8 s. */
@@ -208,7 +213,7 @@ export function flatScale(bt: number): number {
   const u = bt - 0.8; return u > 0.7 ? 1 : 1 - 0.85 * Math.exp(-u * 7) * Math.cos(u * 18);
 }
 export function takePass(root: THREE.Object3D, take: string | undefined, bt: number, t: number) {
-  if (has("cel_look") && !ZAPPED.has(root)) tintActor(root, take === "burnt" ? "soot" : take === "frozen" ? "ice" : take === "steam" ? "rage" : null, take === "steam" ? Math.min(1, bt / 0.5) * (0.86 + 0.14 * Math.sin(t * 9)) : 1);   // tizne, hielo o cara roja: cambia de color él, sin capas transparentes
+  if (has("cel_look") && !ZAPPED.has(root)) tintActor(root, take === "burnt" ? "soot" : take === "frozen" ? "ice" : take === "steam" || take === "fire_ears" ? "rage" : null, take === "steam" || take === "fire_ears" ? Math.min(1, bt / 0.5) * (0.86 + 0.14 * Math.sin(t * 9)) : 1);   // tizne, hielo o cara roja: cambia de color él, sin capas transparentes
   const head = memo(root, "head", () => { let h: THREE.Object3D | null = null; root.traverse((o) => { if (!h && o.userData.head) h = o; }); return h as THREE.Object3D | null; });
   const base = memo(root, "flat", () => root.scale.y);
   root.scale.y = take === "flat" ? base * flatScale(bt) : base;
@@ -224,6 +229,7 @@ export function takePass(root: THREE.Object3D, take: string | undefined, bt: num
   rig.pop.forEach((e, i) => { e.visible = take === "eyes_pop"; const far = (takeNear ? EYES_NEAR[0] : 1.6) * rig.er * 6.4 * sp; e.position.z = (e.userData.z as number) + far; const st = e.userData.st as THREE.Mesh, k = 0.7 + (takeNear ? EYES_NEAR[1] : 0.9) * sp; st.scale.y = Math.max(0.001, far / k); st.position.z = -far / k / 2; e.scale.setScalar(0.7 + (takeNear ? EYES_NEAR[1] : 0.9) * sp + 0.05 * Math.sin(t * 30 + i)); });
   rig.jaw.visible = take === "jaw_drop";
   if (take === "jaw_drop") { const ws = head.getWorldScale(new THREE.Vector3()).x, hy = head.getWorldPosition(new THREE.Vector3()).y; const drop = Math.min(JAW_DROP * R, Math.max(0, (hy - 0.15) / ws - 0.55 * R)) * sp; /* hasta el pecho (23-12-2026: con 2,2 llegaba por debajo de las rodillas y se leía como una mancha negra tapando el cuerpo) */ const H = drop + 0.4 * R; rig.jaw.position.y = rig.my + 0.14 * R - H / 2; rig.jaw.position.z = rig.mz; const [mo, tg, te] = rig.jaw.children; mo.scale.set(1, H / (0.84 * R), 0.45); tg.position.y = -H / 2 + 0.25 * R; te.position.set(0, H / 2 - 0.15 * R, 0.1 * R); }
+  rig.fire.forEach((f, i) => { f.visible = take === "fire_ears"; if (!f.visible) return; const u = Math.max(0.01, sp); f.scale.set(u, u, u); f.rotation.z = -0.22 * (f.userData.sd as number) + 0.05 * Math.sin(t * 7 + i); f.children.forEach((q) => { const j = q.userData.j as number; q.scale.set(1 + 0.1 * Math.sin(t * 19 + j * 2 + i), 1 + 0.2 * Math.sin(t * 15 + j * 2.4 + i * 1.3), 1); q.rotation.z = 0.12 * Math.sin(t * 9 + j * 1.9 + i); }); });
   rig.puffs?.update(take === "steam", t, c, R, bt);
   rig.steam.forEach((m, i) => { m.visible = take === "steam"; if (!m.visible) return; const u = ((t * 1.6 + i * 0.25) % 1); m.position.set(c.x + m.userData.side * (1.25 * R + 0.5 * R * u), c.y + 1.8 * R * u, c.z + 0.2 * R); m.scale.setScalar((0.7 + 1.6 * u) * (u > 0.8 ? (1 - u) * 5 : 1)); });
   rig.icons.forEach((pair, k) => pair.forEach((m, i) => { m.visible = take === (k ? "money_eyes" : "heart_eyes"); m.scale.setScalar(sp * (1 + 0.18 * Math.abs(Math.sin(t * 9 + i)))); }));
@@ -840,7 +846,7 @@ export function buildStepDust(scene: THREE.Scene) {
 
 /** Sombreros y gafas (campo `hat` de la mascota, 19-12-2026): cowboy, chef, party, helmet (casco de astronauta), grad (birrete),
  *  sunglasses. Van pegados a la cabeza (siguen cada gesto); salvo las gafas, sustituyen a la gorra mientras duran. */
-export const HATS = ["cowboy", "chef", "party", "helmet", "grad", "sunglasses", "santa", "armor", "crown", "beard", "nest", "veil", "headset", "captain"] as const;
+export const HATS = ["cowboy", "chef", "party", "helmet", "grad", "sunglasses", "santa", "armor", "crown", "beard", "nest", "veil", "headset", "captain", "mail", "army", "army2"] as const;
 /** Con qué se construyen los sombreros (el Kit de Toon3D: mismo material y mismo contorno que el resto del cuerpo). */
 let hatKit: (() => Tailor) | null = null;
 export const setHatKit = (f: () => Tailor) => { hatKit = f; };
