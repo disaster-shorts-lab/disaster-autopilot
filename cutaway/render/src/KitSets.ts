@@ -20,6 +20,7 @@ import { dress, surfaceOf } from "./Dressing";
 import { finishPlainRoom } from "./Ground";
 import { frondGeo, leafShape } from "./FxShapes";
 import { anyCar } from "./Cars";
+import { snowCaps } from "./Snow";
 import * as PC from "./Pieces";
 import * as PS from "./Pieces2";
 import { screenShow, showFor, type Show } from "./ScreenShows";
@@ -198,6 +199,7 @@ function build(A: O, p: KitPlace, name: string, z0: number, hx: number) {
   dress(A, k, PROPS, p as unknown as { name: string; desc: string; dress?: boolean; props: unknown[] }, { indoor: !!p.indoor, hx, z0, stand: cam?.stand ?? 0.8 });
   if (p.indoor && k.s) for (const o of [...k.s.children] as O[]) if (o.name === "cuadro") clearSign(A, k, o, cam?.pos ?? [0, 1.5, 8.5]);   // ni un cuadro asomando por debajo del menú
   if (p.indoor) hideBehind(A, k, z0, cam?.pos ?? [0, 1.5, 8.5]);
+  if (SNOWY && k.s) snowCaps(k);   // coches, bancos, vallas, letreros y árboles también con nieve
   return A.camera(k, name);
 }
 

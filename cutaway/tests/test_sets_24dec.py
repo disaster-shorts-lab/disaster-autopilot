@@ -138,3 +138,12 @@ def test_rooms_keep_their_colour():
     ep = (SRC / "Episode.tsx").read_text(encoding="utf-8")
     assert "rgba(0,0,0,.18) 100%" in ep and "rgba(0,0,0,.42) 100%" not in ep
     assert "vec3(0.99, 0.985, 1.0), vec3(1.25, 1.17, 1.08)" in (SRC / "ClayDepth.ts").read_text(encoding="utf-8")
+
+
+def test_snow_lands_on_everything():
+    """En un sitio nevado los coches, los bancos, los letreros y los árboles también llevan nieve; en uno de verano, nada."""
+    assert "if (SNOWY && k.s) snowCaps(k);" in KIT
+    out = rig("""
+const white = (n) => { const b = R.SETS[n](); let k = 0; b.s.traverse((o) => { if (o.isMesh && o.material.color?.getHex?.() === 0xf8fbff) k += o.geometry.attributes.position.count; }); return k; };
+out.snow = white("toon_carolalarm"); out.sun = white("toon_suburbstreet");""")
+    assert out["snow"] > 2000 and out["sun"] == 0
