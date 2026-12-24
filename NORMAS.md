@@ -251,3 +251,23 @@ Registro de mejoras y su estado: documento «Registro de mejoras» del proyecto 
 - **La línea no sale entre dos piezas pegadas del mismo color** (sin recuadros alrededor de los rótulos) y engorda y adelgaza poco a poco, sin dientes.
 - **Pieza nueva**: cerrada del todo (un agujero de 1 mm sale como un punto de tinta), sin caras pegadas a menos de 5 mm de otra, y dos prendas
   del mismo color, con un tono de diferencia para que haya línea entre ellas. Se mira con `check_sets.mjs`, que ya prueba este acabado.
+
+## 15. Planos que entran a tiempo, sitios que suenan y gestos nuevos (25-12-2026, automático salvo lo que se dice)
+
+- **El plano entra al empezar su frase** (`timeline.lead_on`): antes entraba en la palabra `on` y 40 planos de 12 vídeos salían entre 0,5 y 1,7 s
+  tarde («you drink the fire truck» se oía viendo todavía la pecera). El titular sigue saltando en su palabra. Si un plano tiene que caer justo en
+  la palabra (el golpe del remate), `"hit": true` en ese beat. Ningún plano de menos de 0,95 s.
+- **Las piezas del sitio suenan cuando se mueven** (`engine/piece_sounds.py`): la casa que se cae, el gato que tira la tele, la reja, la cafetería que
+  resbala, la cinta de maletas, el camión de bomberos… y la gente (`crowd`: vítores, risas, gritos, llantos, «¡oh!»). Lo que solo suena al
+  llegar (reja, ventana, tapa) no se repite en el plano siguiente. Uno suelto se pide en el beat: `"snd": [["horn", 0.4, 0.3]]` (nombre,
+  segundo desde que entra el plano, volumen ≤ 0,8 y, en los que duran, hasta cuándo); la lista está en `HIT` y `LOOP`. `"mute_set": true` lo calla.
+- **Pieza nueva que se mueve = su sonido** en `cues()`, con el mismo tiempo que su dibujo (los dos en segundos desde que entra el plano, `BEAT.bt`).
+- **Gestos nuevos**: `inspect` (mira de cerca lo que lleva o tiene al lado), `work` (monta o arregla algo de rodillas), `hammer` (martillea; golpes a 2,1
+  por segundo), `finger_pull` (abre con un dedo), `sprinkle` (echa sal). `"holds": true` en la mascota = la mano derecha no suelta la puerta que
+  sujeta, haga lo que haga la otra. `take: "fire_ears"` = llamas por las orejas. Gorras `mail`, `army` y `army2`; `crowd: "cry"` = todos llorando.
+- **`near` y `nz`**: una pieza con `near` va a esos metros del protagonista en horizontal, y con `nz` a esos metros en profundidad. Vale para lo que
+  él toca (la puerta, el regalo, la mesa).
+- **Un efecto fuerte ya no baja los demás**: la pista de efectos tiene un tope suave (`sfx.limit`) y lo que suena seguido bajo la voz, un techo de
+  volumen medio (`piece_sounds.bed_gain`).
+- **La mano que va a la cara se recoloca** cuando la cabeza se gira hacia la cámara (`regrip` en `Body.ts`): con dos personajes en plano el brazo del
+  `facepalm` cruzaba por delante del otro.

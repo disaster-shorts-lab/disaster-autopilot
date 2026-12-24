@@ -151,3 +151,8 @@ vídeo por bueno, repasar la lista entera.
 | 25-12 | Línea de tinta a puntos o con dientes, y recuadros alrededor de los rótulos del mismo color que su tablero | `Cel.ts`: grosor gradual del pliegue y del hueco, media con los cuatro vecinos y sin línea entre piezas del sitio del mismo color |
 | 25-12 | La goma de la sudadera salía mordida por el pantalón y los trajes de un solo color eran una mancha sin prendas | Cadera más estrecha que la goma y un tono de diferencia en el pantalón (`Toon3D.tsx`) |
 | 25-12 | Matojos grises en el asfalto, como pelo | Hierba verde en suelos duros (`Toon3D.tsx`) |
+| 25-12 | Los planos entraban en su palabra clave, no al empezar la frase: se oía una cosa y se veía la anterior (40 planos en 12 vídeos, hasta 1,7 s tarde) | `timeline.lead_on` / `_sentence_start`; `"hit": true` para el golpe exacto; `test_repaso_25dic.py` |
+| 25-12 | El escenario era mudo: se caía una casa, el gato tiraba la tele o gritaba la gente y no se oía nada | `piece_sounds.py`, con los mismos tiempos que el dibujo; `"snd"` en el beat; `test_repaso_25dic.py` |
+| 25-12 | Un golpe fuerte bajaba toda la pista de efectos del vídeo | `sfx.limit` (tope suave) en vez de normalizar la pista entera |
+| 25-12 | La mano del `facepalm` quedaba en el aire, por delante del otro personaje, al girarse la cabeza hacia la cámara | `ON_FACE` + `regrip` (`Body.ts`, `cheatToCamera`) |
+| 25-12 | Quien «sujeta la puerta» la soltaba en cuanto hacía otro gesto | `"holds": true` en la mascota (`Gestures.holdDoor`) |

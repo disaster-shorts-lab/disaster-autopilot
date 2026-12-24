@@ -553,6 +553,18 @@ HIT = {"clink": clink, "clatter": clatter, "hammer": hammer, "creak": creak, "th
        "salt": salt, "bark": bark, "boing": boing, "gasp": gasp, "sparkle": S.sparkle, "splash": lambda s: _norm(S.splash(s)), "whoosh": lambda s: _norm(S.whoosh(s, 0.45)), "gavel": lambda s: _norm(S.knock(s)), "jingle": jingle, "feedback": feedback, "stretch": stretch}
 LOOP = {"rattle": rattle, "scrape": scrape, "diesel": diesel, "rotor": rotor, "fire": fire, "sizzle": sizzle, "slurp": slurp, "water": water, "birds": birds, "waves": waves, "belt": belt,
         "jet": jet, "alarm": alarm, "static": static, "vacuum": vacuum, "purr": purr, "siren": siren, "paper": crackle_paper, "printer": printer, "gulls": gulls, "club_bass": club_bass, "crickets": night, "tick": tick, "snore": snore, "cheer": cheer, "crowd_laugh": crowd_laugh, "screams": screams, "sobs": sobs}
+# Lo que suena seguido bajo la voz tiene un techo de volumen MEDIO (25-12-2026): normalizar por el pico dejaba el arrastre de la cafetería, el
+# motor del camión o la cinta de maletas 8 dB por encima de los ambientes de siempre y se comían la narración.
+BED = {"water", "waves", "gulls", "birds", "crickets", "belt", "jet", "rotor", "printer", "fire", "purr", "snore", "rattle", "tick", "paper", "static"}
+BED_DB, LOUD_DB = -29.0, -26.0
+
+
+def bed_gain(name: str, x: np.ndarray, gain: float, together: int = 1) -> float:
+    """`together` = cuántos suenan a la vez en el plano: entre todos no pasan del techo."""
+    rms = float(np.sqrt(np.mean(x ** 2))) * gain if len(x) else 0.0; top = 10 ** ((BED_DB if name in BED else LOUD_DB) / 20) / max(1, together) ** 0.5
+    return gain * min(1.0, top / rms) if rms > 0 else gain
+
+
 Cue = tuple   # (nombre, segundo desde que entra el plano, volumen[, hasta]) — con LOOP, «hasta» = None dura lo que el plano
 
 
@@ -648,7 +660,7 @@ def cues(kind: str, o: dict, dur: float) -> list[Cue]:
     if kind == "cargo_hold":
         return [("jet", 0.0, 0.24, None)]
     if kind == "order_can":
-        return [("lid", 0.05, 0.34), ("speaker", 0.12, 0.3)] if g("who") else []
+        return ([] if g("up") else [("lid", 0.05, 0.34)]) + [("speaker", 0.12, 0.3)] if g("who") else []
     if kind == "home_window":
         return [("slide_open", 0.0, 0.26)]
     if kind == "crab":
@@ -673,16 +685,26 @@ def _places() -> dict:
     return {p["name"]: p.get("props") or [] for p in json.loads(PLACES_FILE.read_text(encoding="utf-8"))["places"]}
 
 
-def beat_cues(b: dict, bg: str, dur: float) -> list[Cue]:
-    """Todo lo que suena en un beat: sus piezas, su gente, los gestos nuevos y lo que pida el guion (`snd`)."""
-    out: list[Cue] = []
+# Lo que solo suena al LLEGAR (se cierra la reja, se abre la ventana, salta la tapa): si el plano anterior ya lo enseñaba, está puesto y calla.
+ENTER = {"cell_bars", "home_window", "order_can", "letter_card", "open_fridge", "news_desk"}
+
+
+def kinds_in(bg: str) -> set[str]:
+    return {str(pr[0]) for pr in _places().get(bg[5:] if bg.startswith("toon_") else bg, [])}
+
+
+def beat_cues(b: dict, bg: str, dur: float, before: str = "") -> list[Cue]:
+    """Todo lo que suena en un beat: sus piezas, su gente, los gestos nuevos y lo que pida el guion (`snd`). `before` = sitio del plano anterior."""
+    out: list[Cue] = []; was = kinds_in(before) if before else set()
     if not b.get("mute_set"):
         seen: set[str] = set()
         for pr in _places().get(bg[5:] if bg.startswith("toon_") else bg, []):
             kind, o = str(pr[0]), (pr[4] if len(pr) > 4 and isinstance(pr[4], dict) else {})
             if kind in seen and kind in ("crab", "bag_belt", "suitcase", "home_window", "speaker_stack", "water", "scroller", "cat_push"):
                 continue
-            seen.add(kind); out += cues(kind, o, dur)
+            seen.add(kind)
+            if kind not in ENTER or kind not in was:
+                out += cues(kind, o, dur)
     act = str(b.get("crowd") or "").partition(":")[0]
     if act == "stare":
         out.append(("gasp", 0.04, 0.26))
@@ -709,13 +731,18 @@ def beat_cues(b: dict, bg: str, dur: float) -> list[Cue]:
     return out
 
 
-def place(buf: np.ndarray, scene: dict, si: int, fps: int) -> list[tuple[float, str]]:
-    """Pone los sonidos del sitio en una escena 3D. Devuelve [(segundo, sonido)] para las pruebas."""
+def last_bg(scene: dict) -> str:
+    v = scene.get("visual") or {}; beats = v.get("beats") or []
+    return str((beats[-1].get("bg") if beats else None) or v.get("bg") or "")
+
+
+def place(buf: np.ndarray, scene: dict, si: int, fps: int, before: str = "") -> list[tuple[float, str]]:
+    """Pone los sonidos del sitio en una escena 3D (`before` = sitio con el que acabó la anterior). Devuelve [(segundo, sonido)] para las pruebas."""
     v = scene.get("visual") or {}; beats = v.get("beats") or []; start, total = scene["start"] / fps, scene["frames"] / fps; done: list[tuple[float, str]] = []
     spans = []
     for k, b in enumerate(beats):
         a = float(b.get("at", 0.0)); z = float(beats[k + 1].get("at", 0.0)) if k + 1 < len(beats) else total; bg = str(b.get("bg") or v.get("bg") or "")
-        spans.append((a, z, beat_cues(b, bg, z - a) if bg.startswith("toon_") and z - a >= 0.2 else []))
+        spans.append((a, z, beat_cues(b, bg, z - a, before) if bg.startswith("toon_") and z - a >= 0.2 else [])); before = bg
     for k, (a, z, cs) in enumerate(spans):
         prev = {c[0] for c in spans[k - 1][2] if len(c) > 3 and c[3] is None} if k else set(); nxt = {c[0] for c in spans[k + 1][2] if len(c) > 3 and c[3] is None} if k + 1 < len(spans) else set()
         for n, c in enumerate(cs):
@@ -727,7 +754,10 @@ def place(buf: np.ndarray, scene: dict, si: int, fps: int) -> list[tuple[float, 
                 if dur < 0.12:
                     continue
                 full = len(c) > 3 and c[3] is None; tail = 0.0 if full and name in nxt else 0.1
-                x = _edges(LOOP[name](seed, dur + tail), 0.004 if full and name in prev else 0.07, 0.004 if full and name in nxt else 0.16)
+                x = LOOP[name](seed, dur + tail)
+                if dur >= 0.8:                       # los golpes de voz cortos (un grito, un «oh») sí pueden asomar
+                    gain = bed_gain(name, x, gain, sum(q[0] in LOOP for q in cs))
+                x = _edges(x, 0.004 if full and name in prev else 0.07, 0.004 if full and name in nxt else 0.16)
             else:
                 x = HIT[name](seed)
                 room = z - at + 0.3   # un golpe no se mete en el plano siguiente más que la cola

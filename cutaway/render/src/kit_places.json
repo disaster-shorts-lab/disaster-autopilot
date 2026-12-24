@@ -35161,7 +35161,7 @@
     [
      "cafe",
      2.1,
-     -0.5,
+     -1.0,
      -0.3,
      {
       "open": true,
@@ -35294,18 +35294,8 @@
    "floor": "#a87a4e",
    "windows": true,
    "name": "luvclient",
-   "desc": "fancy meeting room with a chart on the wall",
+   "desc": "fancy meeting room with plants and big windows",
    "props": [
-    [
-     "board",
-     0.4,
-     -3.0,
-     0,
-     {
-      "text": "Q4 PLAN",
-      "w": 2.2
-     }
-    ],
     [
      "plant",
      -2.8,
@@ -35490,11 +35480,11 @@
     [
      "heart",
      0,
-     -2.6,
+     -1.6,
      0,
      {
-      "y": 2.35,
-      "s": 0.75
+      "y": 2.02,
+      "s": 0.42
      }
     ],
     [
@@ -40309,7 +40299,7 @@
     [
      "open_gift",
      0.0,
-     -0.5,
+     -0.68,
      0.1,
      {
       "near": 0.56
@@ -40771,7 +40761,7 @@
       "gap": 0.72,
       "wrap": 0.27,
       "hat": "army",
-      "near": 0.86
+      "near": 0.5
      }
     ],
     [
@@ -40787,7 +40777,7 @@
       "gap": 0.72,
       "wrap": 0.27,
       "hat": "army2",
-      "near": 1.58
+      "near": 1.22
      }
     ]
    ]
@@ -41127,8 +41117,8 @@
     ],
     [
      "palm",
-     -4.4,
-     -6.4
+     -7.0,
+     -8.2
     ],
     [
      "umbrella",
@@ -41185,7 +41175,7 @@
     [
      "cafe",
      2.1,
-     -0.5,
+     -1.0,
      -0.3,
      {
       "near": 1.72,

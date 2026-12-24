@@ -811,7 +811,7 @@ def build(scenes: list[dict], fps: int, duration: float, lead: float = 0.0, *, c
             from . import foley
             foley.place(buf, s, si, fps)   # sonido de los gestos (24-12-2026)
             from . import piece_sounds
-            piece_sounds.place(buf, s, si, fps)   # lo que pasa en el sitio y la gente (25-12-2026)
+            piece_sounds.place(buf, s, si, fps, piece_sounds.last_bg(scenes[si - 1]) if si else "")   # lo que pasa en el sitio y la gente (25-12-2026)
             _toon_stage(buf, s, si, fps)
             _toon_viral(buf, s, si, fps)
         if v.get("kind") == "info":   # cada cambio de titular: barrido suave; golpes en tonos de alarma y en impactos
