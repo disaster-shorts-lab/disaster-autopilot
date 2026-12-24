@@ -1,0 +1,84 @@
+{
+  "episode_id": "2026-12-24-captain-leftovers-01-en",
+  "title": "My Crush Has No Idea I'm A Superhero",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.964,
+  "duration_s": 40.0,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 4.13
+    },
+    {
+      "id": "s2",
+      "start_s": 4.13,
+      "seconds": 4.97
+    },
+    {
+      "id": "s3",
+      "start_s": 9.1,
+      "seconds": 4.43
+    },
+    {
+      "id": "s4",
+      "start_s": 13.53,
+      "seconds": 2.83
+    },
+    {
+      "id": "s5",
+      "start_s": 16.37,
+      "seconds": 5.37
+    },
+    {
+      "id": "s6",
+      "start_s": 21.73,
+      "seconds": 5.27
+    },
+    {
+      "id": "s7",
+      "start_s": 27.0,
+      "seconds": 4.63
+    },
+    {
+      "id": "s8",
+      "start_s": 31.63,
+      "seconds": 3.7
+    },
+    {
+      "id": "s9",
+      "start_s": 35.33,
+      "seconds": 4.67
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 21.47,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 98.5,
+      "local_moving_pct": 98.2,
+      "dead_pct": 1.5,
+      "longest_dead_s": 0.07,
+      "moving_area_pct": 22.9,
+      "composition_change_s": 1.67,
+      "hard_cuts": 1
+    },
+    "duration_s": 40.0,
+    "lufs": -14.8,
+    "size_mb": 41.5
+  },
+  "audio_sync": {
+    "cuts": 8,
+    "on_beat_pct": 75.0,
+    "median_offset_ms": 73
+  }
+}

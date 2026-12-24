@@ -1,0 +1,11 @@
+{"ts": "2026-12-24T10:19:20", "event": "episode_valid", "episode": "2026-12-24-captain-leftovers-01-en", "scenes": 9, "words": 110}
+{"ts": "2026-12-24T10:19:20", "event": "voice_models_available", "models": ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]}
+{"ts": "2026-12-24T10:19:35", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-24T10:19:35", "event": "voice_pauses", "before_s": 55.97, "after_s": 42.97, "removed_s": 13.01, "longest_gap_s": 0.46}
+{"ts": "2026-12-24T10:19:35", "event": "voice_paced", "raw_s": 55.97, "tight_s": 42.97, "tempo": 1.1, "wps": 2.81}
+{"ts": "2026-12-24T10:19:43", "event": "subtitles_forced", "match": 0.964, "words": 110}
+{"ts": "2026-12-24T10:19:43", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-24T10:19:43", "event": "timeline", "method": "forced", "duration_s": 40.0, "cuts": [4.13, 9.1, 13.53, 16.37, 21.73, 27.0, 31.63, 35.33]}
+{"ts": "2026-12-24T10:19:45", "event": "sfx_done", "cam_sfx": false, "punch_sfx": false}
+{"ts": "2026-12-24T10:45:01", "event": "render_done", "seconds": 1515.8}
+{"ts": "2026-12-24T10:46:44", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 98.5, "local_moving_pct": 98.2, "dead_pct": 1.5, "longest_dead_s": 0.07, "moving_area_pct": 22.9, "composition_change_s": 1.67, "hard_cuts": 1}, "duration_s": 40.0, "lufs": -14.8, "size_mb": 41.5}
