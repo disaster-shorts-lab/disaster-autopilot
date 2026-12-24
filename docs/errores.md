@@ -133,3 +133,7 @@ vídeo por bueno, repasar la lista entera.
 | Objeto de mano en las dos manos de TODOS los personajes (móvil con linterna, 24-12-2026) | `phone_light`/`phone_dead` creados en `commonProps` sin registrarlos en `out` ni en `COMMON_PROPS`: nunca se ocultaban | `tests/test_hand_props.py`: todo grupo creado tiene que estar registrado |
 | Corre y a mitad de plano se queda de pie (24-12-2026) | `path` corto: llega en < 1 s y se para | Para correr todo el beat: `pose: run` SIN `path` (x < 0,5 corre a la derecha); con otro personaje, `dir: 1/-1` en los dos |
 | Voz demasiado rápida en guiones largos (191 palabras a 4,1 palabras/s, 24-12-2026) | Gemini acelera en textos largos y el estilo de la espiral le pide «quick» sin pausas | `run.calm_down`: estilo pausado con > 90 palabras, otra toma si pasa de 3,3 palabras/s y respiraciones más largas (`tests/test_calm_voice.py`) |
+| 24-12 | Pieza colocada junto al personaje (pavo) caía dentro del árbol al montar la escena siguiente y tumbaba el render | `BEAT` se pone a cero al validar el sitio; piezas con `near` siguen a él en cada beat |
+| 24-12 | El plano automático del objeto llenaba la pantalla con el regalo 2,5 s en el gancho | `bigProp` en `InfoScene.tsx`: los objetos grandes no se acercan solos |
+| 24-12 | Repetir un render gastaba otra voz del cupo (10 al día) | `episodes/voz/<id>.wav` + `.json`: se reutiliza si la narración es la misma (`run.saved_voice`) |
+| 24-12 | 42 coches moviéndose por separado: render de más de una hora | `traffic_jam` solo anima la primera fila |
