@@ -708,8 +708,8 @@
         "type": "mascot",
         "who": "earl",
         "x": 0.5,
-        "pose": "facepalm",
-        "mood": "sad"
+        "pose": "stand",
+        "mood": "shock"
        }
       ],
       "on": "started",
