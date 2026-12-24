@@ -515,7 +515,7 @@ function skyDome(k: Kit, top = "#5aa8e8", bot = "#dff1ff", outdoor = false, far?
   const clay = outdoor && has("clay_depth");
   if (clay) { const clouds = cloudRing(top, bot); if (clouds) { clouds.userData.clouds = true; k.s.add(clouds); } }
   if (clay && far) {   // fondo lejano por capas + cielo pintado (20-12-2026)
-    const bd = farBackdrop(farKind(far.text), far.ground, bot, far.seed); if (bd) k.s.add(bd);
+    const bd = farBackdrop(farKind(far.text), far.ground, bot, far.seed); if (bd) { k.s.add(bd); k.s.userData.paisaje = true; }   // con paisaje pintado, sin las cúpulas de `horizon` delante
     const m = new THREE.Mesh(new THREE.SphereGeometry(280, 32, 16), new THREE.MeshBasicMaterial({ map: paintedSky(top, bot, far.seed), side: THREE.BackSide, fog: false, toneMapped: false }));
     m.userData.decor = true; m.userData.dome = true; k.s.add(m); return;
   }
@@ -596,7 +596,7 @@ const NO_HILLS = new Set(["toon_launch", "toon_liftoff"]);
 
 /** Colinas lejanas en dos capas (el horizonte deja de ser una raya verde contra el cielo). */
 function horizon(k: Kit, gc: number, name: string) {
-  if (NO_HILLS.has(toonBase(name))) return;
+  if (NO_HILLS.has(toonBase(name)) || k.s.userData.paisaje) return;
   const base = new THREE.SphereGeometry(1, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2);
   for (let i = 0; i < 30; i++) {   // 360°: con los giros de cámara se ve todo el horizonte (Luis, 12-12-2026)
     const far = i % 2, a = -Math.PI + (2 * Math.PI * i) / 30 + 0.08 * rnd(i), R = far ? 190 + 25 * rnd(i + 3) : 135 + 20 * rnd(i + 5), r = 30 + 26 * rnd(i + 7);
