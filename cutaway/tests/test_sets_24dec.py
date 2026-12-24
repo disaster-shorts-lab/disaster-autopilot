@@ -23,9 +23,9 @@ const require = createRequire(process.cwd() + "/package.json"), { build } = requ
 const ctx = new Proxy({}, { get: (_, k) => (k === "measureText" ? () => ({ width: 10 }) : () => {}), set: () => true });
 globalThis.document = { createElement: () => ({ width: 0, height: 0, getContext: () => ctx, style: {} }) };
 const file = path.join(mkdtempSync(path.join(os.tmpdir(), "rig-")), "r.mjs");
-await build({ stdin: { contents: 'export {__rigTest as R, initPhysics} from "./Toon3D"; export {setUpgrades} from "./upgrades"; export * as Cars from "./Cars"; export * as Sky from "./ClaySky"; export {handWorld} from "./Gestures"; export {faceTurn, nearOne} from "./Toon3D"; export {PROPS, kitPiece} from "./KitSets"; export * as THREE from "three";', resolveDir: path.join(process.cwd(), "src") }, bundle: true, platform: "node", format: "esm", outfile: file, logLevel: "error", jsx: "automatic",
+await build({ stdin: { contents: 'export {__rigTest as R, initPhysics} from "./Toon3D"; export {setUpgrades} from "./upgrades"; export * as Cars from "./Cars"; export * as Sky from "./ClaySky"; export {handWorld} from "./Gestures"; export {faceTurn, nearOne} from "./Toon3D"; export {PROPS, kitPiece} from "./KitSets"; export * as Atmos from "./Atmos"; export * as THREE from "three";', resolveDir: path.join(process.cwd(), "src") }, bundle: true, platform: "node", format: "esm", outfile: file, logLevel: "error", jsx: "automatic",
   loader: { ".wasm": "binary", ".woff2": "dataurl", ".ttf": "dataurl", ".png": "dataurl", ".jpg": "dataurl" }, banner: { js: 'import {createRequire as __cr} from "node:module"; const require=__cr(import.meta.url);' } });
-const { R, initPhysics, setUpgrades, Cars, Sky, PROPS, kitPiece, THREE, handWorld, faceTurn, nearOne } = await import(pathToFileURL(file).href);
+const { R, initPhysics, setUpgrades, Cars, Sky, Atmos, PROPS, kitPiece, THREE, handWorld, faceTurn, nearOne } = await import(pathToFileURL(file).href);
 await initPhysics(); setUpgrades(["clay_depth", "tight_frame", "cast_v2", "body_v2", "hero_body", "hd_3d"]);
 const Duo = { handWorld, faceTurn, nearOne }, out = {}, V = (o) => new THREE.Box3().setFromObject(o); void V;
 """ + code + "\nconsole.log(JSON.stringify(out));"], cwd=RENDER, capture_output=True, text=True)
@@ -183,3 +183,27 @@ for (const n of %s) { const k = new R.Kit(); kitPiece(n, k, 0, 0, 0, {}); k.s.up
     for n, (half, low, high) in NEW_PIECES.items():
         r, y0, y1 = out[n]
         assert r <= half and -0.12 <= y0 <= 0.05 and low <= y1 <= high, (n, [round(v, 2) for v in out[n]])
+
+
+def test_rooms_keep_their_light_and_the_floor_is_finished():
+    """Interiores (24-12-2026): iban un 20 % más oscuros de lo que se diseñó cada sala, con las paredes claras en gris; y el suelo de delante
+    llevaba manchas de más de un metro y una raya horizontal a los pies. Ahora: su luz, alfombra en las casas y el sol que entra por la ventana,
+    también en los sitios con «dress: false» (todos los de los vídeos del día)."""
+    room, dress = (SRC / "ClayInterior.ts").read_text(encoding="utf-8"), (SRC / "Dressing.ts").read_text(encoding="utf-8")
+    assert "key.intensity *=" not in room and "light.intensity *=" not in room
+    assert 'kind === "none" || kind === "floor"' in dress and "charco de luz (sin canvas" not in dress
+    out = rig("""
+const has = (n, w) => { const b = R.SETS[n](); let y = false; b.s.traverse((o) => { if (o.name === w) y = true; }); return y; };
+out.casa = [has("toon_latemom", "alfombra"), has("toon_latemom", "sol_ventana")]; out.noche = [has("toon_phoneden", "alfombra"), has("toon_phoneden", "sol_ventana")];
+out.aeropuerto = [has("toon_waveport", "alfombra"), has("toon_waveport", "sol_ventana")]; out.calle = [has("toon_suburbstreet", "alfombra"), has("toon_suburbstreet", "sol_ventana")];
+const b = R.SETS["toon_latemom"](), at = Atmos.buildAtmos(), cam = new THREE.PerspectiveCamera(), sol = () => b.s.getObjectByName("sol_ventana").visible;
+at.update(b.s, undefined, undefined, true, cam, 0); out.dia = sol(); at.update(b.s, undefined, "night", true, cam, 0); out.de_noche = sol(); at.update(b.s, "rain", undefined, true, cam, 0); out.lluvia = sol(); at.update(b.s, undefined, undefined, true, cam, 0); out.vuelve = sol();""")
+    assert out["casa"] == [True, True] and out["noche"] == [True, False] and out["aeropuerto"] == [False, True] and out["calle"] == [False, False]
+    assert out["dia"] and not out["de_noche"] and not out["lluvia"] and out["vuelve"]
+
+
+def test_wood_and_tile_floors_are_sharp():
+    """El lienzo del suelo tenía 128 puntos para 2,5 m: en primer término, las juntas eran manchas borrosas."""
+    i = TOON.index('function tiles(kind: "check" | "planks" | "rug"')
+    assert "S = 1024" in TOON[i:i + 700] and "anisotropy" in TOON[i:i + 6000]
+

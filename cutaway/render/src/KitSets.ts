@@ -114,7 +114,7 @@ function lightDarkRoom(A: O, k: O, p: KitPlace, z0: number, hx: number) {
     const q = new THREE.Mesh(new THREE.PlaneGeometry(2 * hx, 3.4), new THREE.MeshBasicMaterial({ map: fan, color: c, transparent: true, opacity: 0.06 + 0.04 * dark, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }));
     q.position.set(0, y - 0.1 - 1.7, z0 + 0.155); q.userData.air = true; q.userData.decor = true; k.s.add(q); }
   for (const x of xs) {
-    const pl = new THREE.PointLight(0xffd9a0, 9 * dark, 10, 1.4); pl.position.set(x, y - 0.3, z0 + 1.6); k.s.add(pl);
+    const pl = new THREE.PointLight(0xffd9a0, 5 * dark, 10, 1.4); pl.position.set(x, y - 0.3, z0 + 1.6); k.s.add(pl);
     const g = k.group(x, y, z0 + 1.6); g.userData.air = true; g.name = "lámpara";
     k.cyl(0.012, 0.012, Math.max(0.05, ceil - y), 0x2a2a30, 0, (ceil - y) / 2, 0, g, 6);
     k.cyl(0.05, 0.26, 0.2, 0x2a2a30, 0, -0.05, 0, g, 16);
@@ -197,7 +197,7 @@ function build(A: O, p: KitPlace, name: string, z0: number, hx: number) {
   const cam = A.CAMS[name] as { stand: number; pos?: [number, number, number] };
   if (p.indoor && p.sign && k.focus?.userData.kind === "sign") clearSign(A, k, k.focus, cam?.pos ?? [0, 1.5, (cam?.stand ?? 0.8) + 7]);
   if (p.indoor) hideBehind(A, k, z0, cam?.pos ?? [0, 1.5, 8.5]);
-  dress(A, k, PROPS, p as unknown as { name: string; desc: string; dress?: boolean; props: unknown[] }, { indoor: !!p.indoor, hx, z0, stand: cam?.stand ?? 0.8 });
+  dress(A, k, PROPS, p as unknown as { name: string; desc: string; dress?: boolean; props: unknown[]; windows?: boolean }, { indoor: !!p.indoor, hx, z0, stand: cam?.stand ?? 0.8 });
   if (p.indoor && k.s) for (const o of [...k.s.children] as O[]) if (o.name === "cuadro") clearSign(A, k, o, cam?.pos ?? [0, 1.5, 8.5]);   // ni un cuadro asomando por debajo del menú
   if (p.indoor) hideBehind(A, k, z0, cam?.pos ?? [0, 1.5, 8.5]);
   if (SNOWY && k.s) snowCaps(k);   // coches, bancos, vallas, letreros y árboles también con nieve
@@ -1055,8 +1055,8 @@ export const PROPS: Record<string, PropFn> = {
     if (fly) k.ups.push((t: number) => { g.position.y = fly + 0.15 * Math.sin(t * 3 + 0.6); }); },
   fireplace(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "fixture"); const Bk = C(o, "c", 0xa84a32); PZ.fireplace(A, k, g, o, Bk);
     if (o.chimney) {   // campana de ladrillo que se estrecha y sube, con una corona de Navidad (24-12-2026: era un bloque naranja liso)
-      const H = 1.75; k.box(1.06, H, 0.4, Bk, 0, 1.36 + H / 2, -0.04, 0.012, g); k.box(1.2, 0.09, 0.48, A.shade(Bk, 0.78), 0, 1.36 + H, -0.04, 0.01, g);
-      for (let r = 0; r < 9; r++) for (let c = 0; c < 4; c++) { const w = 0.235, x0 = -0.53 + (r % 2 ? 0.02 : -0.1) + c * 0.265 + 0.12; if (x0 + w / 2 > 0.53 || x0 - w / 2 < -0.53) continue; k.mesh(new A.THREE.PlaneGeometry(w, 0.135), A.shade(Bk, [0.86, 1.12, 0.96, 1.05][(r * 3 + c) % 4]), x0, 1.5 + r * 0.185, 0.166, 0, g); }
+      const H = 1.75; k.box(1.06, H, 0.4, A.shade(Bk, 0.8), 0, 1.36 + H / 2, -0.04, 0.012, g); k.box(1.2, 0.09, 0.48, A.shade(Bk, 0.7), 0, 1.36 + H, -0.04, 0.01, g);   // el mismo ladrillo que abajo, con sus juntas (era un bloque naranja con parches)
+      for (let r = 0; r < 15; r++) for (let c = -1; c < 4; c++) { const bw = 0.3, x = -0.53 + bw * (c + (r % 2 ? 0.5 : 0)) + bw / 2, x0 = Math.max(-0.53, x - bw / 2 + 0.008), x1 = Math.min(0.53, x + bw / 2 - 0.008); if (x1 - x0 < 0.05) continue; k.box(x1 - x0, 0.106, 0.03, A.shade(Bk, [0.94, 1.1, 1.02, 1.16][(r * 5 + c * 3 + 9) % 4]), (x0 + x1) / 2, 1.42 + r * 0.114, 0.166, 0.008, g); }
       const wr = k.mesh(new A.THREE.TorusGeometry(0.24, 0.075, 9, 24), 0x2f8a3e, 0, 2.2, 0.2, 0.02, g); void wr; for (let i = 0; i < 6; i++) k.ball(0.036, 0xe0242c, Math.sin(i * 1.05) * 0.24, 2.2 + Math.cos(i * 1.05) * 0.24, 0.275, g); [-1, 1].forEach((q) => { const b = k.ball(0.07, 0xe0242c, q * 0.07, 1.96, 0.27, g); b.scale.set(1.3, 0.8, 0.6); b.rotation.z = q * 0.5; }); } },
   chimney(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "fixture"); const Bk = C(o, "c", 0xa84a32);
     k.box(0.9, o.h ?? 1.3, 0.9, Bk, 0, (o.h ?? 1.3) / 2, 0, 0.03, g); k.box(1.05, 0.14, 1.05, 0x7a3a2a, 0, (o.h ?? 1.3) + 0.07, 0, 0.02, g);

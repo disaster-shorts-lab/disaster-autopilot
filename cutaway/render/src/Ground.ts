@@ -102,7 +102,6 @@ export function floorTexture(kind: FloorKind) {
       for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { c.fillStyle = `rgba(${(i + j) % 2 ? "0,0,0" : "255,255,255"},0.04)`; c.fillRect(i * q, j * q, q, q); }
       for (let i = 0; i < 1400; i++) { c.fillStyle = R() < 0.5 ? "rgba(0,0,0,.10)" : "rgba(255,255,255,.18)"; c.fillRect(R() * S, R() * S, 2, 2); }
       c.fillStyle = "rgba(0,0,0,.12)"; for (let i = 0; i <= n; i++) { c.fillRect(i * q - 1, 0, 2, S); c.fillRect(0, i * q - 1, S, 2); }
-      for (let i = 0; i < 8; i++) { c.fillStyle = "rgba(0,0,0,.05)"; c.beginPath(); c.ellipse(R() * S, R() * S, 30 + R() * 60, 10 + R() * 20, R() * 3, 0, Math.PI * 2); c.fill(); }
     } else {   // moqueta: fibra fina y un dibujo suave de rombos
       for (let i = 0; i < 5000; i++) { c.fillStyle = R() < 0.5 ? "rgba(0,0,0,.07)" : "rgba(255,255,255,.09)"; c.fillRect(R() * S, R() * S, 1.5, 1.5); }
       c.strokeStyle = "rgba(0,0,0,.06)"; c.lineWidth = 3; for (let i = -S; i < 2 * S; i += 64) { c.beginPath(); c.moveTo(i, 0); c.lineTo(i + S, S); c.stroke(); c.beginPath(); c.moveTo(i, S); c.lineTo(i + S, 0); c.stroke(); }
@@ -114,7 +113,7 @@ export function floorTexture(kind: FloorKind) {
 export function wallTexture(wallH: number) {
   return paint(`wall-${wallH}`, 512, 1024, (c, R) => {
     const W = 512, H = 1024, py = H / wallH;   // píxeles por metro
-    for (let i = 0; i < 60; i++) { c.fillStyle = R() < 0.5 ? "rgba(0,0,0,.035)" : "rgba(255,255,255,.06)"; c.beginPath(); c.ellipse(R() * W, R() * H, 40 + R() * 90, 30 + R() * 70, R() * 3, 0, Math.PI * 2); c.fill(); }
+    // pintura lisa (24-12-2026): los sesenta óvalos de «matices», de hasta dos metros, se leían como hojas o sombras gigantes en la pared
     const y0 = H - 1.0 * py;   // friso hasta 1 m
     c.fillStyle = "rgba(60,35,10,.30)"; c.fillRect(0, y0, W, H - y0);
     for (let x = 0; x < W; x += W / 8) { c.fillStyle = "rgba(0,0,0,.18)"; c.fillRect(x, y0, 2, H - y0); c.fillStyle = "rgba(255,255,255,.10)"; c.fillRect(x + 3, y0, 1.5, H - y0); }

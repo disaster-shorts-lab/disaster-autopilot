@@ -980,16 +980,37 @@ function label(k: Kit, text: string[], w: number, h: number, bg: string, fg: str
   const bare = bg === "transparent";   // letras sueltas, sin placa detrás (las «Z» de quien duerme salían en un cuadrado negro, 24-12-2026)
   const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), glow || bare ? new THREE.MeshBasicMaterial({ map: tex, toneMapped: false, transparent: bare, depthWrite: !bare }) : new THREE.MeshToonMaterial({ map: tex, gradientMap: grad() }));
   if (bare) m.userData.noInk = true;
-  m.position.set(x, y, z); m.rotation.y = ry; m.userData.sign = w; k.s.add(m); return m;
+  m.position.set(x, y, z); m.rotation.y = ry; m.userData.sign = w; m.userData.texto = text.join(" "); k.s.add(m); return m;
 }
 /** Suelo de baldosas / tablas: textura de lienzo repetida (sin coste de geometría). */
+/** 24-12-2026: el lienzo era de 128 puntos para 2,5 m de suelo (2 cm por punto): en primer término las juntas salían borrosas y cada tabla
+ *  medía 62 cm de ancho y cada baldosa, 1,25 m. Ahora 1024 puntos, tablas de 42 cm con su veta, sus nudos y su canto, y baldosas de 62 cm con
+ *  junta y brillo en el borde. Una textura por suelo (se reutiliza al volver al mismo sitio). */
+const TILES = new Map<string, HTMLCanvasElement>();
 function tiles(kind: "check" | "planks" | "rug", a: string, b: string, rep: number) {
-  const cv = document.createElement("canvas"); cv.width = cv.height = 128; const c = cv.getContext("2d")!;
-  c.fillStyle = a; c.fillRect(0, 0, 128, 128); c.fillStyle = b;
-  if (kind === "check") { c.fillRect(0, 0, 64, 64); c.fillRect(64, 64, 64, 64); c.fillStyle = "rgba(0,0,0,.12)"; [0, 64].forEach((v) => { c.fillRect(v, 0, 2, 128); c.fillRect(0, v, 128, 2); }); }
-  else if (kind === "planks") { for (let i = 0; i < 4; i++) { c.fillRect(0, i * 32, 128, 2); c.fillRect((i * 47) % 128, i * 32, 2, 32); } }
-  else { c.lineWidth = 10; c.strokeStyle = b; c.strokeRect(10, 10, 108, 108); c.lineWidth = 4; c.strokeRect(26, 26, 76, 76); c.beginPath(); c.arc(64, 64, 16, 0, 7); c.fill(); }
-  const t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep, rep); t.colorSpace = THREE.SRGBColorSpace;
+  const key = `${kind}|${a}|${b}`; let cv = TILES.get(key);
+  if (!cv) {
+    const S = 1024; cv = document.createElement("canvas"); cv.width = cv.height = S; TILES.set(key, cv); const c = cv.getContext("2d")!, R = (i: number) => { const v = Math.sin(i * 91.7 + 17.3) * 43758.5453; return v - Math.floor(v); };
+    c.fillStyle = a; c.fillRect(0, 0, S, S);
+    if (kind === "check") {
+      const n = 4, q = S / n; c.fillStyle = b; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if ((i + j) % 2 === 0) c.fillRect(i * q, j * q, q, q);
+      for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { c.fillStyle = "rgba(255,255,255,.22)"; c.fillRect(i * q + 5, j * q + 5, q - 10, 4); c.fillRect(i * q + 5, j * q + 5, 4, q - 10); c.fillStyle = "rgba(0,0,0,.07)"; c.fillRect(i * q + 5, (j + 1) * q - 8, q - 10, 4); }
+      c.fillStyle = "rgba(0,0,0,.20)"; for (let i = 0; i <= n; i++) { c.fillRect(i * q - 2.5, 0, 5, S); c.fillRect(0, i * q - 2.5, S, 5); }
+    } else if (kind === "planks") {
+      const n = 6, q = S / n, gap = 6;
+      for (let r = 0; r < n; r++) { const y = r * q, x0 = ((r * 0.382 + 0.13) % 1) * S, cut = 0.42 + 0.2 * R(r + 3);   // dos tablas por fila, al tresbolillo
+        [[x0, cut * S], [x0 + cut * S, (1 - cut) * S]].forEach(([x, L], t) => { const id = r * 2 + t;
+          for (const dx of [0, -S]) { c.fillStyle = R(id + 20) < 0.5 ? `rgba(0,0,0,${(0.03 + 0.07 * R(id + 40)).toFixed(3)})` : `rgba(255,255,255,${(0.02 + 0.06 * R(id + 40)).toFixed(3)})`; c.fillRect(x + dx, y, L, q); }
+          for (const dx of [0, -S]) { c.save?.(); c.beginPath(); c.rect?.(x + dx + 6, y + 8, L - 12, q - 14); c.clip?.();
+            for (let g = 0; g < 4; g++) { const gy = y + q * (0.16 + 0.22 * g + 0.08 * R(id * 5 + g)); c.strokeStyle = "rgba(0,0,0,.075)"; c.lineWidth = 2 + 2 * R(id * 7 + g); c.beginPath(); for (let u = 0; u <= 20; u++) { const X = x + dx + (u / 20) * L, Y = gy + 5 * Math.sin(u * 0.55 + id * 2 + g); if (!u) c.moveTo(X, Y); else c.lineTo(X, Y); } c.stroke(); }
+            if (R(id + 60) < 0.45) { const kx = x + dx + L * (0.25 + 0.5 * R(id + 70)), ky = y + q * (0.35 + 0.3 * R(id + 80)); c.fillStyle = "rgba(0,0,0,.20)"; c.beginPath(); c.ellipse(kx, ky, 12, 7, 0, 0, Math.PI * 2); c.fill(); c.strokeStyle = "rgba(0,0,0,.10)"; c.lineWidth = 2.5; c.beginPath(); c.ellipse(kx, ky, 24, 14, 0, 0, Math.PI * 2); c.stroke(); }
+            c.restore?.();
+            c.fillStyle = "rgba(0,0,0,.34)"; c.fillRect(x + dx - gap / 2, y, gap, q); c.fillStyle = "rgba(255,255,255,.12)"; c.fillRect(x + dx + gap / 2, y, 3, q); } });
+        c.fillStyle = b; c.fillRect(0, y - gap / 2, S, gap); c.fillStyle = "rgba(0,0,0,.30)"; c.fillRect(0, y - gap / 2, S, gap); if (!r) { c.fillStyle = b; c.fillRect(0, S - gap / 2, S, gap / 2); c.fillStyle = "rgba(0,0,0,.30)"; c.fillRect(0, S - gap / 2, S, gap / 2); }
+        c.fillStyle = "rgba(255,255,255,.13)"; c.fillRect(0, y + gap / 2, S, 3); }
+    } else { c.scale?.(8, 8); c.fillStyle = b; c.lineWidth = 10; c.strokeStyle = b; c.strokeRect(10, 10, 108, 108); c.lineWidth = 4; c.strokeRect(26, 26, 76, 76); c.beginPath(); c.arc(64, 64, 16, 0, 7); c.fill(); }
+  }
+  const t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep, rep); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
   return new THREE.MeshToonMaterial({ map: t, gradientMap: grad() });
 }
 const flat = (k: Kit, c: number, w: number, d: number, x: number, y: number, z: number, road = false) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), !road && w * d >= 400 ? groundMat(c, w, d) : T(c)); m.rotation.x = -Math.PI / 2; m.position.set(x, y, z); m.receiveShadow = true; m.userData.plane = true; if (road) m.userData.road = true; k.s.add(m); return m; };

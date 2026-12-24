@@ -75,16 +75,41 @@ function solidBoxes(root: THREE.Object3D): THREE.Box3[] {
   return out;
 }
 
-function rug(A: O, k: O, cols: string[], x: number, z: number, w: number, d: number) {
-  const cv = document.createElement("canvas"); cv.width = 256; cv.height = 256; const c = cv.getContext("2d")!;
-  c.fillStyle = cols[0]; c.fillRect(0, 0, 256, 256);
-  c.strokeStyle = cols[1]; c.lineWidth = 10; c.strokeRect(14, 14, 228, 228); c.lineWidth = 4; c.strokeRect(34, 34, 188, 188);
-  c.fillStyle = cols[1]; for (let i = 0; i < 4; i++) { c.beginPath(); c.arc(128, 128, 18 + i * 22, 0, Math.PI * 2); c.globalAlpha = 0.18 + 0.08 * (i % 2); c.fill(); }
-  c.globalAlpha = 1;
-  const tex = new A.THREE.CanvasTexture(cv); tex.colorSpace = A.THREE.SRGBColorSpace;
-  const m = new A.THREE.Mesh(new A.THREE.PlaneGeometry(w, d), new A.THREE.MeshStandardMaterial({ map: tex, roughness: 0.95 }));
-  m.rotation.x = -Math.PI / 2; m.position.set(x, 0.012, z); m.receiveShadow = true; m.userData.plane = true; m.name = "alfombra";
-  k.s.add(m);
+/** ALFOMBRA (rehecha el 24-12-2026). Era un lienzo de 256 puntos estirado a 4,6 m —borroso en primer término— con tres círculos, y todas
+ *  las casas tenían la misma, morada. Ahora: tres modelos (con cenefa y medallón, de zigzag, a franjas), flecos en los lados cortos y
+ *  cinco juegos de color; el del tema del sitio, si lo trae, manda en uno de cada dos. */
+const RUGS = [["#7a3a5a", "#f0dcb4", "#d8625a"], ["#2f5f8a", "#f2e6c8", "#e0a03a"], ["#9a342e", "#f2dcae", "#2f6a5a"], ["#3a6a4a", "#f2e6c8", "#cf5a3a"], ["#54448a", "#f0e2d0", "#ee8f5c"]];
+function rug(A: O, k: O, cols: string[] | null, x: number, z: number, w: number, d: number, seed = 0, floor = 0x8a5a34) {
+  // el juego de color, el primero que no se confunda con el suelo
+  const dist = (a: string) => { const n = parseInt(a.slice(1), 16); return Math.hypot((n >> 16) - (floor >> 16), ((n >> 8) & 255) - ((floor >> 8) & 255), (n & 255) - (floor & 255)); };
+  const own = cols && seed % 2 ? [cols[0], cols[1], cols[2] ?? "#d8625a"] : null, k0 = Math.floor(seed / 2), pal = own ?? RUGS.map((_, i) => RUGS[(k0 + i) % RUGS.length]).find((q) => dist(q[0]) > 70) ?? RUGS[1], F = 0.13, U = 210, W2 = Math.round((w + 2 * F) * U), H2 = Math.round(d * U);
+  const m = canvasMesh(A, w + 2 * F, d, (c) => {
+    c.clearRect(0, 0, W2, H2); const f = F * U, a = f, b = W2 - f, wi = b - a, [p0, p1, p2] = pal;
+    c.strokeStyle = p1; c.lineWidth = 3.2; for (let y = 6; y < H2; y += 9) for (const [x0, x1] of [[a + 2, 4], [b - 2, W2 - 4]]) { c.beginPath(); c.moveTo(x0, y); c.lineTo(x1, y + (rnd(y + x0) - 0.5) * 7); c.stroke(); }   // flecos
+    c.fillStyle = p0; c.fillRect(a, 0, wi, H2);
+    const band = (o: number, t: number, col: string) => { c.strokeStyle = col; c.lineWidth = t; c.strokeRect(a + o + t / 2, o + t / 2, wi - 2 * o - t, H2 - 2 * o - t); };
+    const rombo = (cx: number, cy: number, rx: number, ry: number, col: string) => { c.fillStyle = col; c.beginPath(); c.moveTo(cx - rx, cy); c.lineTo(cx, cy - ry); c.lineTo(cx + rx, cy); c.lineTo(cx, cy + ry); c.fill(); };
+    const kind = Math.floor(seed / 3) % 3, mx = a + wi / 2, my = H2 / 2;
+    if (kind === 0) {   // cenefa de rombos y medallón
+      band(14, 9, p1); band(74, 6, p1);
+      const N = Math.round((wi - 130) / 46), M = Math.round((H2 - 130) / 46);
+      for (let i = 0; i <= N; i++) for (const y of [48, H2 - 48]) rombo(a + 65 + (i * (wi - 130)) / N, y, 13, 13, i % 2 ? p2 : p1);
+      for (let i = 0; i <= M; i++) for (const xx of [a + 48, b - 48]) rombo(xx, 65 + (i * (H2 - 130)) / M, 13, 13, i % 2 ? p2 : p1);
+      [[0.33, p1], [0.285, p0], [0.25, p2], [0.17, p1], [0.11, p0]].forEach(([r, col]) => rombo(mx, my, wi * (r as number), H2 * (r as number) * 1.12, col as string));
+      for (const sx of [-1, 1]) for (const sy of [-1, 1]) { rombo(mx + sx * wi * 0.33, my + sy * H2 * 0.27, 40, 32, p1); rombo(mx + sx * wi * 0.33, my + sy * H2 * 0.27, 24, 19, p2); }
+    } else if (kind === 1) {   // zigzag
+      const n = 7, h = H2 / n, st = wi / 10;
+      for (let j = -1; j <= n; j++) { c.strokeStyle = [p1, p2, p0][(j + 3) % 3]; c.lineWidth = h * 0.42; c.lineJoin = "miter"; c.beginPath(); for (let i = -1; i <= 11; i++) { const X = Math.max(a, Math.min(b, a + i * st)), Y = (j + 0.5) * h + (i % 2 ? -h * 0.34 : h * 0.34); if (i < 0) c.moveTo(X, Y); else c.lineTo(X, Y); } c.stroke(); }
+      band(0, 16, p0); band(16, 5, p1);
+    } else {   // franjas anchas y finas
+      const T = [0, 0.05, 0.075, 0.15, 0.165, 0.18, 0.27, 0.295, 0.375, 0.39], col = [p1, p0, p2, p0, p1, p0, p2, p0, p1, p0];
+      T.forEach((t0, i) => { const t1 = T[i + 1] ?? 0.5; c.fillStyle = col[i]; c.fillRect(a + t0 * wi, 0, (t1 - t0) * wi + 1, H2); c.fillRect(b - t1 * wi - 1, 0, (t1 - t0) * wi + 1, H2); });
+      for (let i = 0, n = Math.round(H2 / 44); i < n; i++) for (const [u, r, col] of [[0.225, 13, p1], [0.775, 13, p1], [0.335, 19, i % 2 ? p2 : p1], [0.665, 19, i % 2 ? p2 : p1]] as [number, number, string][]) rombo(a + u * wi, (i + 0.5) * (H2 / n), r, r + 1, col);   // el centro, liso: ahí van los pies
+      band(0, 7, p0);
+    }
+    for (let i = 0; i < 900; i++) { c.fillStyle = i % 2 ? "rgba(0,0,0,.05)" : "rgba(255,255,255,.07)"; c.fillRect(a + rnd(i) * wi, rnd(i + 0.5) * H2, 9, 2); }   // trama
+  }, W2, H2);
+  m.rotation.x = -Math.PI / 2; m.position.set(x, 0.012, z); m.receiveShadow = true; m.userData.plane = true; m.name = "alfombra"; k.s.add(m);
 }
 
 function canvasMesh(A: O, w: number, d: number, draw: (c: CanvasRenderingContext2D) => void, px = 256, py = 256) {
@@ -93,16 +118,25 @@ function canvasMesh(A: O, w: number, d: number, draw: (c: CanvasRenderingContext
   return new A.THREE.Mesh(new A.THREE.PlaneGeometry(w, d), new A.THREE.MeshStandardMaterial({ map: tex, roughness: 0.95, transparent: true }));
 }
 
+/** Sol que entra por la ventana y se dibuja en el suelo, con la cruz del marco (24-12-2026): el sitio con ventanas lo lleva de día; de noche o
+ *  con tormenta se quita (`userData.deDia`, Atmos). Es luz (suma), así que respeta el color de la madera o la baldosa. */
+function sunPatch(A: O, k: O, stand: number, seed: number) {
+  const side = seed % 2 ? 1 : -1, P = (u: number, v: number) => [side * (0.42 + 0.92 * u + 0.4 * v), 0, stand + 0.45 + 1.9 * v], q: number[] = [], idx: number[] = [];   // u: ancho de la hoja; v: hacia la cámara
+  for (const u of [0, 0.53]) for (const v of [0, 0.53]) { const n = q.length / 3; q.push(...P(u, v), ...P(u + 0.47, v), ...P(u + 0.47, v + 0.47), ...P(u, v + 0.47)); idx.push(n, n + 2, n + 1, n, n + 3, n + 2); }
+  const geo = new A.THREE.BufferGeometry(); geo.setAttribute("position", new A.THREE.Float32BufferAttribute(q, 3)); geo.setIndex(idx); geo.computeVertexNormals();
+  // una sola malla con su propio material: así no se funde con el resto del sitio y se puede quitar de noche
+  const m = new A.THREE.Mesh(geo, new A.THREE.MeshBasicMaterial({ color: 0xffdf9e, transparent: true, opacity: 0.17, blending: A.THREE.AdditiveBlending, depthWrite: false, side: A.THREE.DoubleSide }));
+  m.position.y = 0.02; m.name = "sol_ventana"; m.userData.deDia = true; m.userData.plane = true; k.s.add(m);
+}
+
 /** Marcas pintadas en el suelo (pabellones, aparcamientos, bares): franjas y una flecha o un círculo, semitransparentes. */
-function floorMarks(A: O, k: O, stand: number, seed: number, big: boolean) {
-  const m = canvasMesh(A, 6, 4.4, (c) => {
-    c.clearRect(0, 0, 256, 256);
-    const col = big ? ["rgba(255,214,58,.55)", "rgba(255,255,255,.45)", "rgba(53,160,255,.45)"][seed % 3] : "rgba(0,0,0,.22)";
-    c.strokeStyle = col; c.lineWidth = 9;
-    if (big) { c.beginPath(); c.moveTo(20, 40); c.lineTo(236, 40); c.moveTo(20, 216); c.lineTo(236, 216); c.stroke();
-      c.lineWidth = 7; c.beginPath(); c.arc(128, 128, 54, 0, Math.PI * 2); c.stroke(); c.fillStyle = col; c.font = "bold 40px sans-serif"; c.textAlign = "center"; c.fillText(String(10 + (seed % 89)), 128, 142); }
-    else { for (let i = 0; i < 9; i++) { c.fillStyle = `rgba(0,0,0,${0.06 + 0.05 * (i % 3)})`; c.beginPath(); c.ellipse(30 + (i * 53) % 220, 40 + (i * 97) % 190, 22 + (i % 4) * 8, 12 + (i % 3) * 6, i, 0, Math.PI * 2); c.fill(); } }
-  });
+function floorMarks(A: O, k: O, stand: number, seed: number) {
+  const K = 4, m = canvasMesh(A, 6, 4.4, (c) => {
+    c.scale?.(K, K); c.clearRect(0, 0, 256, 256);
+    const col = ["rgba(255,214,58,.55)", "rgba(255,255,255,.45)", "rgba(53,160,255,.45)"][seed % 3];
+    c.strokeStyle = col; c.lineWidth = 9; c.beginPath(); c.moveTo(20, 40); c.lineTo(236, 40); c.moveTo(20, 216); c.lineTo(236, 216); c.stroke();
+    c.lineWidth = 7; c.beginPath(); c.arc(128, 128, 54, 0, Math.PI * 2); c.stroke(); c.fillStyle = col; c.font = "bold 40px sans-serif"; c.textAlign = "center"; c.fillText(String(10 + (seed % 89)), 128, 142);
+  }, 256 * K, 256 * K);
   m.rotation.x = -Math.PI / 2; m.position.set(0, 0.011, stand - 0.4); m.receiveShadow = true; m.userData.plane = true; m.name = "marcas"; k.s.add(m);
 }
 
@@ -131,16 +165,17 @@ function groundDetail(A: O, k: O, stand: number, seed: number, kind: SurfaceKind
 
 /** Suelo de los LADOS en exteriores (20-12-2026): manchas, grietas y matices suaves en gris/oscuro/claro que valen para cualquier suelo
  *  (hierba, asfalto, arena), para que al girar la cámara no aparezca un plano liso de un solo color. Plano: no tapa nada. */
-function sideGround(A: O, k: O, stand: number, seed: number) {
+function sideGround(A: O, k: O, stand: number, seed: number, kind: SurfaceKind) {
+  const K = 3;
   for (const side of [-1, 1]) {
     const m = canvasMesh(A, 9, 16, (c) => {
-      c.clearRect(0, 0, 256, 256);
-      for (let i = 0; i < 120; i++) { const x = (Math.sin(i * 12.9 + seed + side * 5) * .5 + .5) * 256, y = (Math.sin(i * 78.2 + seed - side * 3) * .5 + .5) * 256;
-        c.fillStyle = i % 3 === 0 ? `rgba(255,255,255,${.06 + (i % 4) * .02})` : `rgba(0,0,0,${.07 + (i % 5) * .025})`;
-        c.beginPath(); c.ellipse(x, y, 4 + (i % 7) * 3, 2 + (i % 4) * 1.5, i, 0, Math.PI * 2); c.fill(); }
-      c.strokeStyle = "rgba(0,0,0,.14)"; c.lineWidth = 2;
-      for (let j = 0; j < 6; j++) { c.beginPath(); let x = 30 + j * 40, y = 20 + (j * 37) % 200; c.moveTo(x, y); for (let q = 0; q < 5; q++) { x += 10 + (q * 7 + j) % 14 - 7; y += 14; c.lineTo(x, y); } c.stroke(); }
-    }, 256, 256);
+      c.scale?.(K, K); c.clearRect(0, 0, 256, 256);
+      for (let i = 0; i < 150; i++) { const x = (Math.sin(i * 12.9 + seed + side * 5) * .5 + .5) * 256, y = (Math.sin(i * 78.2 + seed - side * 3) * .5 + .5) * 256;   // motas y guijarros (24-12-2026: eran óvalos oscuros de metro y medio)
+        c.fillStyle = i % 3 === 0 ? `rgba(255,255,255,${.10 + (i % 4) * .03})` : `rgba(0,0,0,${.07 + (i % 5) * .02})`;
+        c.beginPath(); c.ellipse(x, y, 0.9 + (i % 7) * .45, 0.5 + (i % 4) * .22, i % 3 * 0.3, 0, Math.PI * 2); c.fill(); }
+      c.strokeStyle = "rgba(0,0,0,.14)"; c.lineWidth = 1;
+      if (kind === "paved" || kind === "roof") for (let j = 0; j < 6; j++) { c.beginPath(); let x = 30 + j * 40, y = 20 + (j * 37) % 200; c.moveTo(x, y); for (let q = 0; q < 5; q++) { x += 10 + (q * 7 + j) % 14 - 7; y += 14; c.lineTo(x, y); } c.stroke(); }
+    }, 256 * K, 256 * K);
     m.rotation.x = -Math.PI / 2; m.position.set(side * 7.2, 0.013, stand - 6); m.receiveShadow = true; m.userData.plane = true; m.name = "suelo_lado"; k.s.add(m);
   }
 }
@@ -164,7 +199,7 @@ export function surfaceOf(text: string, indoor: boolean, ground?: number, floor?
   return g === "paved" ? "paved" : g;
 }
 export function foreGround(A: O, k: O, stand: number, seed: number, kind: SurfaceKind, y = 0.016) {
-  if (kind === "none") return;
+  if (kind === "none" || kind === "floor") return;
   const R = (i: number) => rnd(seed * 7 + i * 13.37);
   const K = 3, m = canvasMesh(A, 8, 4.6, (c) => {   // K: tres veces más nítida; a 64 puntos por metro los bordes salían a escalones en primer término
     c.scale?.(K, K); c.clearRect(0, 0, 512, 296);
@@ -190,7 +225,7 @@ export function foreGround(A: O, k: O, stand: number, seed: number, kind: Surfac
     } else if (kind === "court") {
       c.strokeStyle = "rgba(255,255,255,.5)"; c.lineWidth = 8; c.beginPath(); c.moveTo(0, 230); c.lineTo(512, 230); c.stroke();
       c.lineWidth = 6; c.beginPath(); c.arc(256, 296, 120, Math.PI, Math.PI * 2); c.stroke();
-      for (let i = 0; i < 14; i++) dot(R(i) * 512, R(i + 9) * 296, 18 + R(i + 3) * 20, 3, "rgba(0,0,0,.08)", R(i + 5) * 3);   // rozaduras de zapatillas
+      for (let i = 0; i < 14; i++) dot(R(i) * 512, R(i + 9) * 296, 7 + R(i + 3) * 8, 1.1, "rgba(0,0,0,.12)", R(i + 5) * 3);   // rozaduras de zapatillas (de un palmo, no de medio metro)
     } else if (kind === "grass") {
       for (let i = 0; i < 30; i++) dot(R(i) * 512, R(i + 9) * 296, 22 + R(i + 3) * 30, 12 + R(i + 4) * 14, i % 2 ? "rgba(30,90,30,.24)" : "rgba(190,240,120,.2)", R(i + 5) * 3);   // rodales
       for (let i = 0; i < 9; i++) { const cx = R(i + 30) * 512, cy = R(i + 40) * 296, col = ["#ffffff", "#ffe25a", "#ff9ad0"][i % 3];   // matas de florecillas
@@ -209,12 +244,10 @@ export function foreGround(A: O, k: O, stand: number, seed: number, kind: Surfac
     } else if (kind === "snow") {
       for (let i = 0; i < 11; i++) { const y = 284 - i * 27, x = 196 + (i % 2 ? 10 : -10) + i * 10; footprint(c, x + 0.8, y + 1.2, 68, 0.35, "rgba(255,255,255,.8)"); footprint(c, x, y, 68, 0.35, "rgba(96,124,176,.42)"); }
       for (let i = 0; i < 20; i++) dot(R(i) * 512, R(i + 9) * 296, 10 + R(i + 3) * 20, 4, "rgba(150,170,210,.12)", R(i));
-    } else {   // interior
-      for (let i = 0; i < 10; i++) dot(R(i) * 512, R(i + 9) * 296, 20 + R(i + 3) * 26, 3, "rgba(0,0,0,.08)", R(i + 5) * 3);   // rozaduras
-      const g = c.createRadialGradient?.(256, 150, 10, 256, 150, 230); if (g?.addColorStop) { g.addColorStop(0, "rgba(255,236,190,.16)"); g.addColorStop(1, "rgba(255,236,190,0)"); c.fillStyle = g; c.fillRect(0, 0, 512, 296); }   // charco de luz (sin canvas de verdad, nada)
-      // 23-12-2026: aquí se pintaba «un papel caído» de 36 × 48 px; estirado sobre 8 × 4,6 m era una hoja borrosa de medio metro en
-      // primer término, en todos los interiores (vídeos reales del pavo y del banco). Fuera: quedan las rozaduras y el charco de luz.
     }
+    // Interior: nada (24-12-2026). Llevaba «rozaduras» —óvalos de más de un metro que parecían hojas o sombras sin dueño— y un «charco de
+    // luz» que se cortaba en seco a los pies (una raya horizontal en todas las habitaciones), aclaraba solo la mitad de delante y, al
+    // estirarse, dibujaba anillos. La baldosa, la madera y la moqueta ya traen su dibujo, y la luz sobre el protagonista la pone `studio()`.
   }, 512 * K, 296 * K);
   m.rotation.x = -Math.PI / 2; m.position.set(0, y, stand + 2.3); m.receiveShadow = true; m.userData.plane = true; m.name = "suelo_delante"; k.s.add(m);
 }
@@ -362,9 +395,28 @@ function walkers(A: O, k: O, PROPS: Record<string, (A: O, k: O, x: number, z: nu
 
 export type DressBounds = { indoor: boolean; hx: number; z0: number; stand: number };
 
+/** SUELO QUE PISA (24-12-2026): lo que más se ve vacío en vertical. En una casa, alfombra; en un pabellón, marcas pintadas; con ventanas, el sol
+ *  que entra; fuera, el camino, los lados y el primer término. Siempre plano. Vale también para los sitios con `"dress": false`, que son
+ *  todos los que se hacen para los vídeos del día: se quedaban con el suelo pelado desde los pies hasta los subtítulos. */
+const ROOM = /\b(living ?room|bedroom|den|nursery|dining ?room|hotel room|parlor)\b/i, HOME = /\b(home|house|living|apartment|lounge|cozy|grandma)\b/i;
+function floorFinish(A: O, k: O, p: { name: string; desc: string; fore?: boolean; props: unknown[]; ground?: string; floor?: string; floorTex?: unknown; windows?: boolean }, b: DressBounds) {
+  const hx2 = (v?: string) => (v && /^#?[0-9a-f]{6}$/i.test(v) ? parseInt(v.replace("#", ""), 16) : undefined);
+  const text = plainWords(`${p.name} ${p.desc}`), law = isLaw(text), seed = seedOf(p.name), th = THEMES.find((t) => (b.indoor || !t.in) && t.keys.test(text)) ?? (b.indoor ? GENERIC_IN : GENERIC_OUT);
+  if (p.fore === false) return;   // "fore": false = el sitio pinta su propio suelo (pista de pickleball reglamentaria)
+  if (!b.indoor) { const sk = surfaceOf(text, false, hx2(p.ground), hx2(p.floor)); groundDetail(A, k, b.stand, seed, sk); sideGround(A, k, b.stand, seed, sk); foreGround(A, k, b.stand, seed, sk); return; }
+  const big = !law && /concourse|stadium|basketball|\bgym\b|promgym|garage|warehouse|parking|train station|terminal|hangar|\bserver|factory|bowling/i.test(text);
+  const home = ROOM.test(text) || HOME.test(text) && !/kitchen|laundry|bathroom|garage|office|station|firehouse|white house|dispatch/i.test(text);
+  // sin alfombra ni marcas, nada: los óvalos oscuros de «uso» que se pintaban en cualquier interior parecían sombras sin dueño
+  if (big) floorMarks(A, k, b.stand, seed);
+  else if (home || ((p as O).dress !== false && th.rug)) rug(A, k, th.rug ?? null, 0, b.stand - 0.2, 4.6, 3.2, seed, hx2(p.floor));
+  if (p.windows && !big && !/\bnight|\b[1-5] ?a\.?m\b|midnight|\bdark\b|evening/i.test(text)) sunPatch(A, k, b.stand, seed);
+  foreGround(A, k, b.stand, seed, surfaceOf(text, true, hx2(p.ground), hx2(p.floor)));   // en interiores solo pinta las pistas (cancha)
+}
+
 export function dress(A: O, k: O, PROPS: Record<string, (A: O, k: O, x: number, z: number, ry: number, o: O) => void>,
-                      p: { name: string; desc: string; dress?: boolean; fore?: boolean; props: unknown[]; ground?: string; floor?: string }, b: DressBounds): number {
-  if (p.dress === false || !k.s || !k.ups) return 0;   // kits de prueba sin escena: nada que rellenar
+                      p: { name: string; desc: string; dress?: boolean; fore?: boolean; props: unknown[]; ground?: string; floor?: string; floorTex?: unknown; windows?: boolean }, b: DressBounds): number {
+  if (!k.s || !k.ups) return 0;   // kits de prueba sin escena: nada que rellenar
+  if (p.dress === false) { floorFinish(A, k, p, b); return 0; }   // el sitio trae puesto lo suyo; el suelo que pisa se termina igual (24-12-2026)
   const text = plainWords(`${p.name} ${p.desc}`), law = isLaw(text);
   const th = THEMES.find((t) => (b.indoor || !t.in) && t.keys.test(text)) ?? (b.indoor ? GENERIC_IN : GENERIC_OUT);
   const seed = seedOf(p.name);
@@ -414,16 +466,11 @@ export function dress(A: O, k: O, PROPS: Record<string, (A: O, k: O, x: number, 
   }
   added += sideFill(A, k, PROPS, b, seed, boxes, th, clear);
   added += walkers(A, k, PROPS, b, seed, boxes, th);
-  const hx2 = (v?: string) => (v && /^#?[0-9a-f]{6}$/i.test(v) ? parseInt(v.replace("#", ""), 16) : undefined);
-  // suelo de delante (lo que más se ve vacío en vertical): alfombra, marcas pintadas o camino. Siempre plano (no tapa al personaje)
-  const big = !law && /concourse|stadium|basketball|\bgym\b|promgym|garage|warehouse|parking|train station|terminal|hangar|\bserver|factory|bowling/i.test(text);
+  floorFinish(A, k, p, b);
   if (b.indoor) {
-    if (big || !th.rug) floorMarks(A, k, b.stand, seed, big);
-    else rug(A, k, th.rug ?? GENERIC_IN.rug!, 0, b.stand - 0.2, 4.6, 3.2);
     added += wallDecor(A, k, b, seed, posterTheme(text));
     added += sideWallDecor(A, k, b, seed, posterTheme(text));
-  } else { groundDetail(A, k, b.stand, seed, surfaceOf(text, false, hx2(p.ground), hx2(p.floor))); sideGround(A, k, b.stand, seed); }
-  if (p.fore !== false) foreGround(A, k, b.stand, seed, surfaceOf(text, b.indoor, hx2(p.ground), hx2(p.floor)));   // "fore": false = el sitio pinta su propio suelo (pista de pickleball reglamentaria)
+  }
   if ((globalThis as O).__DRESS_LOG) console.log(`dress ${p.name}: tenía ${have}, añade ${added}`);
   boxes = []; void boxes;
   return added;

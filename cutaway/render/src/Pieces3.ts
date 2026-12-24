@@ -26,8 +26,11 @@ const flat = (k: O, g: O, pts: Rnd[], c: number, z: number, x = 0, y = 0) => k.m
 const disc = (k: O, g: O, r: number, h: number, c: number, x: number, y: number, z: number, seg = 24, line = 0.02) => { const m = k.mesh(new THREE.CylinderGeometry(r, r, h, seg), c, x, y, z, line, g) as THREE.Mesh; m.rotation.x = PI / 2; return m; };   // redonda, mirando a +z
 const tag = (A: O, k: O, g: O, text: string[], w: number, h: number, bg: string, fg: string, x: number, y: number, z: number, glow = false) => { const l = A.label(k, text, w, h, bg, fg, 0, 0, 0, 0, glow) as THREE.Mesh; if (!l) return l; l.removeFromParent(); l.position.set(x, y, z); g.add(l); return l; };
 const lit = (A: O, m: O, c: number, e: number) => { m.material = A.T(c, e); return m; };
-/** Reflejos en diagonal de un cristal de `w` × `h`. */
-const glint = (k: O, g: O, w: number, h: number, x: number, y: number, z: number) => [[-0.2, 0.13], [0.04, 0.05]].forEach(([d, t]) => { const a = h * 0.4, b = Math.min(a, w * 0.28), W = Math.min(w, h * 1.4); flat(k, g, [[d * W - b / 2, -a, 0.004], [d * W - b / 2 + t * W, -a, 0.004], [d * W + b / 2 + t * W, a, 0.004], [d * W + b / 2, a, 0.004]], 0xe6f7ff, z, x, y); });
+/** Reflejos en diagonal de un cristal de `w` × `h`: un velo claro en la esquina de la izquierda, que deja ver a quien esté detrás (24-12-2026:
+ *  eran dos tablas opacas cruzadas por delante de la cara del taquillero). */
+let GLINT: THREE.Material | null = null;
+const glint = (k: O, g: O, w: number, h: number, x: number, y: number, z: number) => { GLINT ??= new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.34, depthWrite: false });
+  for (const [d, t] of [[-0.4, 0.1], [-0.24, 0.04]]) { const a = h * 0.4, b = Math.min(a, w * 0.2), W = Math.min(w, h * 1.4), m = flat(k, g, [[d * W - b / 2, -a, 0.004], [d * W - b / 2 + t * W, -a, 0.004], [d * W + b / 2 + t * W, a, 0.004], [d * W + b / 2, a, 0.004]], 0xe6f7ff, z, x, y); m.material = GLINT; m.castShadow = m.receiveShadow = false; m.renderOrder = 3; } };
 /** Lazo de regalo: dos orejas de cinta con su hueco, nudo y dos puntas en «V». Mira a +z y descansa en `y`. */
 export function bow(k: O, g: O, x: number, y: number, z: number, s: number, c: number) {
   const q = k.group(x, y, z, g), dk = tint(c, 0.72);
@@ -92,7 +95,7 @@ export function fireplace(A: O, k: O, g: O, o: O, Bk: number) {
   k.box(1.7, 1.25, 0.42, tint(Bk, 0.8), 0, 0.625, -0.04, 0.02, g); const bw = 0.3, bh = 0.108, z = 0.178;
   for (let r = 0; r < 11; r++) for (let i = -1; i < 6; i++) { const x = -0.85 + bw * (i + (r % 2 ? 0.5 : 0)) + bw / 2, y = 0.062 + r * 0.114, x0 = Math.max(-0.85, x - bw / 2 + 0.008), x1 = Math.min(0.85, x + bw / 2 - 0.008); if (x1 - x0 < 0.05) continue; if (y < 0.86 && x1 > -0.52 && x0 < 0.52) { const a: [number, number][] = [[x0, Math.min(x1, -0.52)], [Math.max(x0, 0.52), x1]]; a.forEach(([p, q]) => { if (q - p > 0.03) k.box(q - p, bh, 0.05, tint(Bk, [0.94, 1.1, 1.02, 1.18][(r * 5 + i * 3 + 9) % 4]), (p + q) / 2, y, z, 0.01, g); }); continue; } k.box(x1 - x0, bh, 0.05, tint(Bk, [0.94, 1.1, 1.02, 1.18][(r * 5 + i * 3 + 9) % 4]), (x0 + x1) / 2, y, z, 0.01, g); }
   // boca: hueco oscuro con el fondo tiznado, dintel de dovelas y losa delante
-  k.box(1.02, 0.86, 0.02, 0x17100e, 0, 0.43, 0.166, 0.002, g); k.box(0.86, 0.6, 0.012, 0x3a1c12, 0, 0.32, 0.18, 0.02, g); for (let i = 0; i < 7; i++) { const a = -0.62 + i * 0.207, b = k.box(0.145, 0.2, 0.07, tint(CREAM, i % 2 ? 0.86 : 0.94), Math.sin(a) * 0.86, 0.12 + Math.cos(a) * 0.74, 0.2, 0.012, g); b.rotation.z = -a * 0.9; } k.box(1.9, 0.07, 0.34, 0xb8b0a4, 0, 0.035, 0.33, 0.015, g);
+  k.box(1.02, 0.86, 0.02, 0x17100e, 0, 0.43, 0.166, 0.002, g); k.box(0.86, 0.6, 0.012, 0x3a1c12, 0, 0.32, 0.18, 0.02, g); for (let i = 0; i < 11; i++) k.box(0.1, 0.2, 0.06, tint(Bk, i % 2 ? 0.74 : 0.86), -0.53 + i * 0.106, 0.79, 0.19, 0.01, g); k.box(1.9, 0.07, 0.34, 0xb8b0a4, 0, 0.035, 0.33, 0.015, g);
   [-1, 1].forEach((d) => { k.cyl(0.018, 0.018, 0.24, INK, d * 0.3, 0.19, 0.24, g, 8); k.ball(0.036, BRASS, d * 0.3, 0.33, 0.24, g); });
   [[-0.11, 0.115, 0.05], [0.12, 0.115, -0.06], [0.0, 0.2, 0.03]].forEach(([x, y, r], i) => { const l = k.cyl(0.052, 0.052, 0.5 - i * 0.06, 0x6a4026, x, y, 0.235 - 0.02 * i, g, 12) as THREE.Mesh; l.rotation.set(0, 0, PI / 2 + r * 3); [-1, 1].forEach((d) => { const e = k.cyl(0.043, 0.043, 0.01, 0xd8a870, x + d * (0.245 - i * 0.03) * Math.cos(r * 3), y + d * (0.245 - i * 0.03) * Math.sin(r * 3), 0.235 - 0.02 * i, g, 12); e.rotation.z = PI / 2 + r * 3; }); });
   if (o.fire !== false) {
