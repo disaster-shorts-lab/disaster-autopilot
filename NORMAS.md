@@ -239,5 +239,15 @@ Registro de mejoras y su estado: documento «Registro de mejoras» del proyecto 
 - **Barbas y pelos de una pieza, con mechones y dientes** (`Hair.ts`), no hechos de bolas; los gorros, vehículos, explosiones y polvo llevan la
   misma línea gorda que el reparto.
 - **El que lleva uniforme lo lleva entero**: el mapache policía, jefe, médico o Papá Noel va con pantalón y mangas del traje.
+- **Fondos pintados, no de ordenador** (`Paint.ts`): lo que no se mueve (suelo, paredes, techo y lo lejano) lleva manchas suaves de pincel ancho, más
+  flojas en los colores claros. En interiores de día, la luz de la ventana cae en dos franjas en diagonal sobre la pared del fondo. Nada de rayas
+  finas ni suciedad, y nunca encima de los personajes ni de lo que se coge con la mano.
+- **Cada suelo es el de su sitio**: una habitación con ventanas lleva parqué, baldosa o moqueta, nunca acera; un muelle, una cubierta o un paseo
+  marítimo, tablones (`deckFloor`); un parque, un patio, una plaza o un mercado, camino (`"path"`), sin alcantarilla ni rayas de calle. La
+  hierba que sale en el asfalto es verde.
+- **Zapatos, orejas y pelo con dibujo** (`Shoes.ts`, `HeadBits.ts`, `Hair.ts`): punta redonda y suela de la misma silueta; patas de mapache con
+  tres dedos; oreja con su «C»; coleta que se balancea; melena con onda y mechones. Los parches y logos van cosidos a la curva, no flotando.
+- **Humo, polvo y fuego, en nubes de dibujo** (`puff()` en `FxShapes.ts`): nunca bolas sueltas. El fuego de un aliento sale de la boca (`BEAT.mouth`).
+- **La línea no sale entre dos piezas pegadas del mismo color** (sin recuadros alrededor de los rótulos) y engorda y adelgaza poco a poco, sin dientes.
 - **Pieza nueva**: cerrada del todo (un agujero de 1 mm sale como un punto de tinta), sin caras pegadas a menos de 5 mm de otra, y dos prendas
   del mismo color, con un tono de diferencia para que haya línea entre ellas. Se mira con `check_sets.mjs`, que ya prueba este acabado.

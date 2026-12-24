@@ -145,3 +145,9 @@ vídeo por bueno, repasar la lista entera.
 | 24-12 | La luz del sitio partía la cara en dos o la dejaba en sombra entera bajo un techo | El reparto lleva su propia luz de estudio (`castLight` en `Cel.ts`), que va con la cámara |
 | 24-12 | Puntos negros en la yema de los dedos y líneas de la pared a través del pelo | Tapas cerradas en `Limbs.ts` y normales dibujadas con la profundidad del color (`EqualDepth`) |
 | 24-12 | El rótulo del mostrador de un plató quedaba detrás del subtítulo y no se leía | Encuadre del sitio (`fy`, `y`, `fd` en `kit_places.json`): el rótulo entre la cara y el subtítulo; se mira en la hoja de planos |
+| 25-12 | Habitaciones con ventanas (casas, oficinas) con el suelo de la calle: acera, rayas y alcantarilla | `finishPlainRoom` en toda habitación, tenga o no ventanas (`KitSets.ts`); parques, patios y mercados llevan `"path"` (`Dressing.ts`); `test_fondos_25dic.py` |
+| 25-12 | Humo, polvo y fuego hechos de bolas sueltas | `puff()` en `FxShapes.ts`: nube de dibujo de dos tonos con línea gorda; el fuego del aliento sale de la boca (`BEAT.mouth`) |
+| 25-12 | El parche USA de la gorra flotaba, plano, delante de la visera | `curvedPatch` en `HeadBits.ts`, cosido a la curva de la gorra |
+| 25-12 | Línea de tinta a puntos o con dientes, y recuadros alrededor de los rótulos del mismo color que su tablero | `Cel.ts`: grosor gradual del pliegue y del hueco, media con los cuatro vecinos y sin línea entre piezas del sitio del mismo color |
+| 25-12 | La goma de la sudadera salía mordida por el pantalón y los trajes de un solo color eran una mancha sin prendas | Cadera más estrecha que la goma y un tono de diferencia en el pantalón (`Toon3D.tsx`) |
+| 25-12 | Matojos grises en el asfalto, como pelo | Hierba verde en suelos duros (`Toon3D.tsx`) |
