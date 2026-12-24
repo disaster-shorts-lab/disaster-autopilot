@@ -181,3 +181,15 @@ Registro de mejoras y su estado: documento «Registro de mejoras» del proyecto 
 - **Objetos de mano nuevos**: se dibujan en `HandProps.ts` (perfiles torneados y recortados), no con tres cajas; mirar la hoja antes de usarlos.
 - **Todo lo que se cuelga de la pared** (`cuadro`, reloj, corona) lleva `userData.wallSign`: se quita entero cuando cae detrás del titular.
 
+## 13. Cámara, carteles que se leen y gente que se ve (24-12-2026, automático)
+
+- **La cámara mira a la altura de los ojos** (`EYE_PITCH`, 2,3°), no desde arriba. Baja sola (`ANGLE_LOW`) cuando él se crece —enfadado, `cheer`, `flex`,
+  `salute`, `scream`, `cross_arms`— y sube (`ANGLE_HIGH`) cuando se hunde —triste, `plead`, `kneel`, `hide`, `facepalm`—. Es la altura de cada plano:
+  dentro del plano no se mueve. No hace falta pedirlo.
+- **Carteles**: el del sitio (`sign`), los neones y los pósters de la pared del fondo buscan solos el lado, la altura y el tamaño en los que se leen: debajo
+  del titular, dentro del cuadro y fuera del sitio donde se pone él. `signX`/`signY` son solo el punto de partida. Para comprobarlo,
+  `node tools/sign_view.mjs --leer --only toon_x`. Un nombre corto (hasta 12 letras) se lee mucho mejor que uno largo.
+- **La gente que reacciona** (`crowd`) se coloca con la cámara del plano: dentro del cuadro y sin nadie delante. Con 3–6 se les ve a todos la cara.
+- **Dormir**: `pose: "lie"` con un sofá o una cama cerca se tumba encima. Con `"fx": "zzz"`, cierra los ojos. Las estrellas salen solo tras un golpe.
+- **Corazones, notas, billetes y zetas** (`fx`) suben a los lados: ni tapan la cara ni llegan al titular.
+- **El sombrero** puede asomar por detrás del titular; no baja la imagen.
