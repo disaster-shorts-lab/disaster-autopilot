@@ -1,0 +1,1282 @@
+{
+ "episode_id": "2026-12-24-lost-phone-01-en",
+ "title": "POV: You Got So High You Lost Your Phone",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "mystery",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "none",
+ "loop": true,
+ "experiment": "recreación del vídeo que subió Luis (fumado que pierde el móvil que tiene en la mano, TikTok); manda la referencia sobre joke",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "loop",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "petty_war",
+  "pace": "fast",
+  "music": "mystery",
+  "topic": "us_satire",
+  "title": "pov",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "none",
+  "mix": "loud",
+  "places": "many"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "You got so high you lost your phone.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_phoneden",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "SO HIGH",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "shrug",
+        "prop": "phone_light",
+        "mood": "stoned"
+       }
+      ],
+      "on": "high",
+      "bg": "toon_phoneden",
+      "time_of_day": "night"
+     },
+     {
+      "head": "YOU",
+      "hi": "LOST",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "think",
+        "prop": "phone_light",
+        "mood": "confused"
+       }
+      ],
+      "on": "lost",
+      "bg": "toon_phoneden",
+      "time_of_day": "night"
+     },
+     {
+      "head": "YOUR",
+      "hi": "PHONE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "panic",
+        "prop": "phone_light",
+        "mood": "shock"
+       }
+      ],
+      "on": "phone",
+      "bg": "toon_phoneden",
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "It's three forty-seven in the morning. You need that phone.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_phoneden",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "3:47 AM",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "think",
+        "prop": "phone_light",
+        "mood": "stoned"
+       }
+      ],
+      "on": "three",
+      "bg": "toon_phoneden",
+      "timecard": "3:47 AM",
+      "time_of_day": "night"
+     },
+     {
+      "head": "IN THE",
+      "hi": "MORNING",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "stand",
+        "prop": "phone_light",
+        "mood": "bored"
+       }
+      ],
+      "on": "morning",
+      "bg": "toon_phoneden",
+      "time_of_day": "night"
+     },
+     {
+      "head": "YOU NEED",
+      "hi": "THAT PHONE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "plead",
+        "prop": "phone_light",
+        "mood": "sad"
+       }
+      ],
+      "on": "need",
+      "bg": "toon_phoneden",
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "So you grab your flashlight and look for it. You check the couch.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_phoneden",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU GRAB",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "grab",
+        "prop": "phone_light",
+        "mood": "stoned"
+       }
+      ],
+      "on": "grab",
+      "bg": "toon_phoneden",
+      "time_of_day": "night"
+     },
+     {
+      "head": "YOUR",
+      "hi": "FLASHLIGHT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "point",
+        "prop": "phone_light",
+        "mood": "stoned"
+       }
+      ],
+      "on": "flashlight",
+      "bg": "toon_phoneden",
+      "time_of_day": "night"
+     },
+     {
+      "head": "LOOK",
+      "hi": "FOR IT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.35,
+        "pose": "sneak",
+        "prop": "phone_light",
+        "mood": "stoned"
+       }
+      ],
+      "on": "look",
+      "bg": "toon_phoneden",
+      "time_of_day": "night"
+     },
+     {
+      "head": "THE",
+      "hi": "COUCH",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "grab",
+        "prop": "phone_light",
+        "mood": "confused"
+       }
+      ],
+      "on": "couch",
+      "bg": "toon_phoneden",
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "The fridge. The toaster. Nothing.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_phonedenfridge",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE",
+      "hi": "FRIDGE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "confused"
+       }
+      ],
+      "on": "fridge",
+      "bg": "toon_phonedenfridge",
+      "insert": "open_fridge",
+      "time_of_day": "night"
+     },
+     {
+      "head": "THE",
+      "hi": "TOASTER",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "confused"
+       }
+      ],
+      "on": "toaster",
+      "bg": "toon_phonedentoast",
+      "insert": "toaster",
+      "time_of_day": "night"
+     },
+     {
+      "head": "NOTHING.",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "shrug",
+        "prop": "phone_light",
+        "mood": "sad"
+       }
+      ],
+      "on": "Nothing",
+      "bg": "toon_phoneden",
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "So you call your buddy to call your phone.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_phoneden",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU",
+      "hi": "CALL",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "phone",
+        "prop": "phone_light",
+        "mood": "stoned"
+       }
+      ],
+      "on": "call",
+      "bg": "toon_phoneden",
+      "time_of_day": "night"
+     },
+     {
+      "head": "YOUR",
+      "hi": "BUDDY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "phone",
+        "prop": "phone_light",
+        "mood": "happy"
+       }
+      ],
+      "on": "buddy",
+      "bg": "toon_phoneden",
+      "call": "MY BOY",
+      "call_out": true,
+      "time_of_day": "night"
+     },
+     {
+      "head": "TO CALL",
+      "hi": "YOUR PHONE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "mocker",
+        "x": 0.5,
+        "pose": "phone",
+        "mood": "confused"
+       }
+      ],
+      "on": "phone",
+      "bg": "toon_buddyroom"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "He says, \"Bro, it's four AM. Call it yourself.\"",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_buddyroom",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "HE",
+      "hi": "SAYS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "mocker",
+        "x": 0.5,
+        "pose": "phone",
+        "mood": "bored"
+       }
+      ],
+      "on": "says",
+      "bg": "toon_buddyroom"
+     },
+     {
+      "head": "BRO",
+      "hi": "IT'S 4 AM",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "mocker",
+        "x": 0.5,
+        "pose": "phone",
+        "mood": "angry"
+       }
+      ],
+      "on": "four",
+      "bg": "toon_buddyroom"
+     },
+     {
+      "head": "CALL IT",
+      "hi": "YOURSELF",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "mocker",
+        "x": 0.5,
+        "pose": "facepalm",
+        "mood": "angry"
+       }
+      ],
+      "on": "yourself",
+      "bg": "toon_buddyroom"
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "mocker",
+     "text": "\"Bro, it's four AM. Call it yourself.\""
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "narration": "Wait. Someone's got it. So you call nine one one.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_phoneden",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "WAIT.",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "stand",
+        "prop": "phone_light",
+        "mood": "shock",
+        "take": "eyes_pop"
+       }
+      ],
+      "on": "Wait",
+      "bg": "toon_phoneden",
+      "time_of_day": "night"
+     },
+     {
+      "head": "SOMEONE'S",
+      "hi": "GOT IT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "point",
+        "prop": "phone_light",
+        "mood": "angry"
+       }
+      ],
+      "on": "got",
+      "bg": "toon_phoneden",
+      "time_of_day": "night"
+     },
+     {
+      "head": "SO",
+      "hi": "OBVIOUSLY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "phone",
+        "prop": "phone_light",
+        "mood": "scared"
+       }
+      ],
+      "on": "call",
+      "bg": "toon_phoneden",
+      "time_of_day": "night"
+     },
+     {
+      "head": "YOU CALL",
+      "hi": "911",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "phone",
+        "prop": "phone_light",
+        "mood": "scared"
+       }
+      ],
+      "on": "nine",
+      "bg": "toon_phoneden",
+      "call": "911",
+      "call_out": true,
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "\"Sir, we traced the call. It's coming from inside the house.\"",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_dispatch911",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "SIR",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "cop",
+        "x": 0.5,
+        "pose": "phone",
+        "mood": "bored"
+       }
+      ],
+      "on": "Sir",
+      "bg": "toon_dispatch911"
+     },
+     {
+      "head": "WE TRACED",
+      "hi": "THE CALL",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "cop",
+        "x": 0.5,
+        "pose": "phone",
+        "mood": "confused"
+       }
+      ],
+      "on": "traced",
+      "bg": "toon_dispatch911"
+     },
+     {
+      "head": "INSIDE",
+      "hi": "THE HOUSE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "cop",
+        "x": 0.5,
+        "mood": "shock"
+       }
+      ],
+      "on": "inside",
+      "bg": "toon_dispatch911house",
+      "insert": "trace_screen"
+     },
+     {
+      "head": "IT'S IN",
+      "hi": "THE HOUSE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "scream",
+        "prop": "phone_light",
+        "mood": "scared"
+       }
+      ],
+      "on": "house",
+      "bg": "toon_phoneden",
+      "time_of_day": "night"
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "cop",
+     "text": "\"Sir, we traced the call. It's coming from inside the house.\""
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "narration": "SWAT comes through your ceiling. They follow you around the house.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_phonedenswat",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "SWAT",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "panic",
+        "prop": "phone_light",
+        "mood": "shock"
+       }
+      ],
+      "on": "SWAT",
+      "bg": "toon_phonedenswat",
+      "crowd": "stare:5",
+      "fx": "breach",
+      "time_of_day": "night"
+     },
+     {
+      "head": "THROUGH THE",
+      "hi": "CEILING",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "hide",
+        "prop": "phone_light",
+        "mood": "scared"
+       }
+      ],
+      "on": "ceiling",
+      "bg": "toon_phonedenswat",
+      "crowd": "stare:5",
+      "fx": "breached",
+      "time_of_day": "night"
+     },
+     {
+      "head": "THEY",
+      "hi": "FOLLOW YOU",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.4,
+        "pose": "walk",
+        "prop": "phone_light",
+        "mood": "stoned"
+       }
+      ],
+      "on": "follow",
+      "bg": "toon_phonedenswat",
+      "crowd": "follow:5",
+      "time_of_day": "night"
+     },
+     {
+      "head": "AROUND THE",
+      "hi": "HOUSE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.6,
+        "pose": "walk",
+        "prop": "phone_light",
+        "mood": "stoned"
+       }
+      ],
+      "on": "around",
+      "bg": "toon_phonedenswat",
+      "crowd": "follow:5",
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s10",
+   "narration": "You go left. The signal goes left. You go right. It goes right.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_phonedenswat",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU GO",
+      "hi": "LEFT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.6,
+        "pose": "walk",
+        "prop": "phone_light",
+        "mood": "stoned"
+       }
+      ],
+      "on": "left",
+      "bg": "toon_phonedenswat",
+      "crowd": "follow:5",
+      "time_of_day": "night"
+     },
+     {
+      "head": "THE SIGNAL",
+      "hi": "GOES LEFT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.25,
+        "pose": "point",
+        "prop": "phone_light",
+        "mood": "shock"
+       }
+      ],
+      "on": "signal",
+      "bg": "toon_phonedenswat",
+      "crowd": "stare:5",
+      "time_of_day": "night"
+     },
+     {
+      "head": "YOU GO",
+      "hi": "RIGHT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.4,
+        "pose": "walk",
+        "prop": "phone_light",
+        "mood": "stoned"
+       }
+      ],
+      "on": "right",
+      "bg": "toon_phonedenswat",
+      "crowd": "follow:5",
+      "time_of_day": "night"
+     },
+     {
+      "head": "IT GOES",
+      "hi": "RIGHT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.7,
+        "pose": "point",
+        "prop": "phone_light",
+        "mood": "shock"
+       }
+      ],
+      "on": "goes",
+      "bg": "toon_phonedenswat",
+      "crowd": "stare:5",
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s11",
+   "narration": "It's moving fast. So you run out into the street. Now you're on the news.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_phonedenswat",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "IT'S",
+      "hi": "MOVING",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "point",
+        "prop": "phone_light",
+        "mood": "shock"
+       }
+      ],
+      "on": "moving",
+      "bg": "toon_phonedenswat",
+      "time_of_day": "night"
+     },
+     {
+      "head": "FAST",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "run",
+        "prop": "phone_light",
+        "path": [
+         [
+          0.5,
+          -7.0
+         ],
+         [
+          0.5,
+          0.6
+         ]
+        ],
+        "mood": "scared"
+       }
+      ],
+      "on": "fast",
+      "bg": "toon_phonechase"
+     },
+     {
+      "head": "YOU",
+      "hi": "RUN",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.35,
+        "pose": "run",
+        "prop": "phone_light",
+        "mood": "angry"
+       }
+      ],
+      "on": "run",
+      "bg": "toon_phonechase",
+      "crowd": "follow:5"
+     },
+     {
+      "head": "INTO THE",
+      "hi": "STREET",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.65,
+        "pose": "run",
+        "prop": "phone_light",
+        "mood": "angry"
+       }
+      ],
+      "on": "street",
+      "bg": "toon_phonechase",
+      "crowd": "follow:5"
+     },
+     {
+      "head": "YOU'RE ON",
+      "hi": "THE NEWS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "point",
+        "prop": "phone_light",
+        "mood": "happy"
+       }
+      ],
+      "on": "on",
+      "bg": "toon_phonechase",
+      "stage": "news:live"
+     },
+     {
+      "head": "LIVE",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "cheer",
+        "prop": "phone_light",
+        "mood": "happy"
+       }
+      ],
+      "on": "news",
+      "bg": "toon_phonechase",
+      "chat": [
+       "bro check your hand",
+       "ITS IN YOUR HAND",
+       "LOOK DOWN"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s12",
+   "narration": "Five hundred cops. Nine helicopters. The whole Navy.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_phonechase",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "500",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "stand",
+        "prop": "phone_light",
+        "mood": "shock"
+       }
+      ],
+      "on": "Five",
+      "bg": "toon_phonechase",
+      "crowd": "stare:24"
+     },
+     {
+      "head": "COPS",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "stand",
+        "prop": "phone_light",
+        "mood": "scared"
+       }
+      ],
+      "on": "cops",
+      "bg": "toon_phonechase",
+      "crowd": "stare:24"
+     },
+     {
+      "head": "9",
+      "hi": "HELICOPTERS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "shock"
+       }
+      ],
+      "on": "helicopters",
+      "bg": "toon_choppersky",
+      "insert": "chopper_fleet"
+     },
+     {
+      "head": "THE WHOLE",
+      "hi": "NAVY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "prop": "phone_light",
+        "mood": "shock"
+       }
+      ],
+      "on": "Navy",
+      "bg": "toon_navychase",
+      "vista": 1.75
+     }
+    ]
+   },
+   "seen": {
+    "helicopters": "chopper",
+    "Navy": "warship"
+   }
+  },
+  {
+   "id": "s13",
+   "narration": "You offer a million dollar reward. Then you look down.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_navychase",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU",
+      "hi": "OFFER",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "cheer",
+        "prop": "phone_light",
+        "mood": "happy"
+       }
+      ],
+      "on": "offer",
+      "bg": "toon_navychase",
+      "crowd": "stare:10"
+     },
+     {
+      "head": "$1,000,000",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.34,
+        "pose": "cheer",
+        "mood": "happy",
+        "sign": "$1,000,000"
+       }
+      ],
+      "on": "million",
+      "bg": "toon_navychase",
+      "crowd": "stare:10"
+     },
+     {
+      "head": "REWARD",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.34,
+        "pose": "cheer",
+        "mood": "happy",
+        "sign": "$1,000,000"
+       }
+      ],
+      "on": "reward",
+      "bg": "toon_navychase",
+      "crowd": "stare:10"
+     },
+     {
+      "head": "YOU",
+      "hi": "LOOK DOWN",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "stand",
+        "prop": "phone_light",
+        "mood": "confused",
+        "glance": "down"
+       }
+      ],
+      "on": "down",
+      "bg": "toon_navychase"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s14",
+   "narration": "It's in your hand. The flashlight was your phone the whole time. The Navy stares at you.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_navyhand",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "IT'S IN",
+      "hi": "YOUR HAND",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "shock"
+       }
+      ],
+      "on": "hand",
+      "bg": "toon_navyhand",
+      "insert": "phone_hand"
+     },
+     {
+      "head": "THE",
+      "hi": "FLASHLIGHT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "shock"
+       }
+      ],
+      "on": "flashlight",
+      "bg": "toon_navyhand",
+      "insert": "phone_hand"
+     },
+     {
+      "head": "THE WHOLE",
+      "hi": "TIME",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "stand",
+        "prop": "phone_light",
+        "mood": "shock",
+        "take": "eyes_pop"
+       }
+      ],
+      "on": "whole",
+      "bg": "toon_navychase"
+     },
+     {
+      "head": "THE NAVY",
+      "hi": "STARES",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "shrug",
+        "prop": "phone_light",
+        "mood": "stoned"
+       }
+      ],
+      "on": "stares",
+      "bg": "toon_navychase",
+      "crowd": "stare:12"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s15",
+   "narration": "So you pay yourself the million dollars.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_navychase",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU PAY",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "give",
+        "prop": "cash",
+        "mood": "smug"
+       }
+      ],
+      "on": "pay",
+      "bg": "toon_navychase"
+     },
+     {
+      "head": "YOURSELF",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "cheer",
+        "prop": "cash",
+        "mood": "smug"
+       }
+      ],
+      "on": "yourself",
+      "bg": "toon_navychase",
+      "receipt": [
+       [
+        "REWARD",
+        "$1M"
+       ],
+       [
+        "PAID TO",
+        "YOU"
+       ]
+      ]
+     },
+     {
+      "head": "A MILLION",
+      "hi": "DOLLARS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "cheer",
+        "prop": "cash",
+        "mood": "happy"
+       }
+      ],
+      "on": "dollars",
+      "bg": "toon_navychase",
+      "fx": "cash"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s16",
+   "narration": "Then your phone dies, and that's how",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_navychase",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOUR",
+      "hi": "PHONE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "stand",
+        "prop": "phone_light",
+        "mood": "happy"
+       }
+      ],
+      "on": "phone",
+      "bg": "toon_navychase"
+     },
+     {
+      "head": "DIES",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "sad"
+       }
+      ],
+      "on": "dies",
+      "bg": "toon_navyhanddead",
+      "insert": "phone_hand"
+     },
+     {
+      "head": "AND THAT'S",
+      "hi": "HOW",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "shrug",
+        "prop": "phone_dead",
+        "mood": "stoned"
+       }
+      ],
+      "on": "how",
+      "bg": "toon_navychase"
+     }
+    ]
+   }
+  }
+ ],
+ "auto_gags": false,
+ "viral_ref": "ideas/virales/2026-12-24-earl-21-30-high-lost-phone.md",
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal"
+}

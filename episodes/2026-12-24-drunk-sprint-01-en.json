@@ -1,0 +1,958 @@
+{
+ "episode_id": "2026-12-24-drunk-sprint-01-en",
+ "title": "POV: You Bet You Could Sprint To The Next Bar",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "mystery",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "none",
+ "loop": true,
+ "experiment": "recreación del vídeo que subió Luis (borracho que corre al siguiente bar, TikTok); manda la referencia sobre joke",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "loop",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "petty_war",
+  "pace": "fast",
+  "music": "mystery",
+  "topic": "us_satire",
+  "title": "pov",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "none",
+  "mix": "loud",
+  "places": "many"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "You're so drunk you make a bet.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_barstreet",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "SO DRUNK",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.35,
+        "pose": "point",
+        "prop": "cup",
+        "mood": "happy"
+       },
+       {
+        "type": "mascot",
+        "who": "mocker",
+        "x": 0.75,
+        "pose": "laugh",
+        "mood": "happy"
+       }
+      ],
+      "on": "drunk",
+      "bg": "toon_barstreet",
+      "time_of_day": "night"
+     },
+     {
+      "head": "YOU MAKE",
+      "hi": "A BET",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "cheer",
+        "prop": "cup",
+        "mood": "smug"
+       }
+      ],
+      "on": "bet",
+      "bg": "toon_barstreet",
+      "crowd": "laugh:4",
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "Ten seconds to the next bar. The next bar is four miles away.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_barstreet",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "10 SECONDS",
+      "hi": "TO THE NEXT BAR",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "point",
+        "mood": "smug"
+       }
+      ],
+      "on": "Ten",
+      "bg": "toon_barstreet",
+      "crowd": "stare:4",
+      "time_of_day": "night"
+     },
+     {
+      "head": "4 MILES",
+      "hi": "AWAY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "stand",
+        "mood": "happy"
+       }
+      ],
+      "on": "four",
+      "bg": "toon_barstreet",
+      "gps": "4.0 MILES",
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "You get down like an Olympic sprinter. Bang. You're gone.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_barstreet",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "OLYMPIC",
+      "hi": "SPRINTER",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "kneel",
+        "mood": "angry"
+       }
+      ],
+      "on": "sprinter",
+      "bg": "toon_barstreet",
+      "lines": "focus",
+      "time_of_day": "night"
+     },
+     {
+      "head": "BANG.",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.2,
+        "pose": "run",
+        "mood": "angry"
+       }
+      ],
+      "on": "Bang",
+      "bg": "toon_barstreet",
+      "lines": "speed",
+      "time_of_day": "night"
+     },
+     {
+      "head": "YOU'RE",
+      "hi": "GONE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "run",
+        "path": [
+         [
+          0.45,
+          -0.5
+         ],
+         [
+          0.6,
+          -8.0
+         ]
+        ],
+        "mood": "happy"
+       }
+      ],
+      "on": "gone",
+      "bg": "toon_barstreet",
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "Your buddies are left in a cloud of dust.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_barstreet",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "A CLOUD",
+      "hi": "OF DUST",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "mocker",
+        "x": 0.5,
+        "pose": "cover",
+        "mood": "disgust"
+       }
+      ],
+      "on": "dust",
+      "bg": "toon_barstreet",
+      "crowd": "stare:3",
+      "fx": "dust",
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "You burst into the wrong bar, run one lap, and leave through the back.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wrongbar",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE WRONG",
+      "hi": "BAR",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.2,
+        "pose": "run",
+        "mood": "angry"
+       }
+      ],
+      "on": "wrong",
+      "bg": "toon_wrongbar"
+     },
+     {
+      "head": "ONE",
+      "hi": "LAP",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.8,
+        "pose": "run",
+        "mood": "happy"
+       }
+      ],
+      "on": "lap",
+      "bg": "toon_wrongbar"
+     },
+     {
+      "head": "OUT THE",
+      "hi": "BACK",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "run",
+        "path": [
+         [
+          0.3,
+          -0.8
+         ],
+         [
+          0.55,
+          -7.5
+         ]
+        ],
+        "mood": "angry"
+       }
+      ],
+      "on": "back",
+      "bg": "toon_wrongbar"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "Two cops yell at you to stop. They send the dog. Even the dog gets tired.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_copstreet",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "TWO COPS",
+      "hi": "YELL",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "cop",
+        "x": 0.5,
+        "pose": "scream",
+        "mood": "angry"
+       }
+      ],
+      "on": "cops",
+      "bg": "toon_copstreet",
+      "crowd": "point:3",
+      "time_of_day": "night"
+     },
+     {
+      "head": "STOP!",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.7,
+        "pose": "run",
+        "dir": 1,
+        "mood": "scared"
+       },
+       {
+        "type": "mascot",
+        "who": "cop",
+        "x": 0.2,
+        "pose": "run",
+        "dir": 1,
+        "mood": "angry"
+       }
+      ],
+      "on": "stop",
+      "bg": "toon_copstreet",
+      "time_of_day": "night"
+     },
+     {
+      "head": "THEY SEND",
+      "hi": "THE DOG",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.7,
+        "pose": "run",
+        "dir": 1,
+        "mood": "scared"
+       },
+       {
+        "type": "mascot",
+        "who": "dog",
+        "x": 0.2,
+        "pose": "run",
+        "dir": 1
+       }
+      ],
+      "on": "dog",
+      "bg": "toon_copstreet",
+      "time_of_day": "night"
+     },
+     {
+      "head": "EVEN THE DOG",
+      "hi": "GETS TIRED",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "dog",
+        "x": 0.5,
+        "pose": "lie",
+        "mood": "sad"
+       }
+      ],
+      "on": "tired",
+      "bg": "toon_copstreet",
+      "crowd": "stare:3",
+      "vista": 1,
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "You run straight into the city marathon. In jeans. And you win it.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_citymarathon",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE CITY",
+      "hi": "MARATHON",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "run",
+        "path": [
+         [
+          0.5,
+          -8.0
+         ],
+         [
+          0.5,
+          1.3
+         ]
+        ],
+        "mood": "angry"
+       }
+      ],
+      "on": "marathon",
+      "bg": "toon_citymarathon",
+      "crowd": "follow:6"
+     },
+     {
+      "head": "IN",
+      "hi": "JEANS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.35,
+        "pose": "run",
+        "mood": "happy"
+       }
+      ],
+      "on": "jeans",
+      "bg": "toon_citymarathon",
+      "crowd": "follow:6"
+     },
+     {
+      "head": "YOU",
+      "hi": "WIN",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "cheer",
+        "prop": "trophy",
+        "mood": "happy"
+       }
+      ],
+      "on": "win",
+      "bg": "toon_citymarathon",
+      "crowd": "cheer:8",
+      "fx": "fireworks"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "But you can't stop. Your feet are on fire.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_citymarathon",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU CAN'T",
+      "hi": "STOP",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.35,
+        "pose": "run",
+        "mood": "scared"
+       }
+      ],
+      "on": "stop",
+      "bg": "toon_citymarathon",
+      "crowd": "follow:4"
+     },
+     {
+      "head": "FEET ON",
+      "hi": "FIRE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.2,
+        "pose": "run",
+        "mood": "scared"
+       }
+      ],
+      "on": "fire",
+      "bg": "toon_citymarathon",
+      "fx": "feetfire"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s9",
+   "narration": "You hit the beach and keep running, right across the ocean.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_sprintbeach",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE",
+      "hi": "BEACH",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.2,
+        "pose": "run",
+        "mood": "happy"
+       }
+      ],
+      "on": "beach",
+      "bg": "toon_sprintbeach",
+      "fx": "feetfire"
+     },
+     {
+      "head": "ACROSS THE",
+      "hi": "OCEAN",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.2,
+        "pose": "run",
+        "mood": "happy"
+       }
+      ],
+      "on": "ocean",
+      "bg": "toon_openocean",
+      "fx": "splash"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s10",
+   "narration": "A shark tries to race you. It loses.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_oceanrace",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "A SHARK",
+      "hi": "RACES YOU",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.2,
+        "pose": "run",
+        "mood": "shock"
+       }
+      ],
+      "on": "shark",
+      "bg": "toon_oceanrace",
+      "fx": "splash"
+     },
+     {
+      "head": "IT",
+      "hi": "LOSES",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.2,
+        "pose": "run",
+        "mood": "smug"
+       }
+      ],
+      "on": "loses",
+      "bg": "toon_oceanlose",
+      "fx": "splash"
+     }
+    ]
+   },
+   "seen": {
+    "shark": "shark"
+   }
+  },
+  {
+   "id": "s11",
+   "narration": "You dry off in the Sahara and run the whole Great Wall of China.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_saharasprint",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE",
+      "hi": "SAHARA",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.2,
+        "pose": "run",
+        "mood": "happy"
+       }
+      ],
+      "on": "Sahara",
+      "bg": "toon_saharasprint"
+     },
+     {
+      "head": "THE GREAT",
+      "hi": "WALL",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.2,
+        "pose": "run",
+        "mood": "angry"
+       }
+      ],
+      "on": "Wall",
+      "bg": "toon_greatwall"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s12",
+   "narration": "Then you're back in your hometown, and you still can't stop.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_homestreet",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "BACK",
+      "hi": "HOME",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "run",
+        "path": [
+         [
+          0.5,
+          -8.0
+         ],
+         [
+          0.5,
+          0.6
+         ]
+        ],
+        "mood": "happy"
+       }
+      ],
+      "on": "back",
+      "bg": "toon_homestreet",
+      "time_of_day": "night"
+     },
+     {
+      "head": "STILL CAN'T",
+      "hi": "STOP",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.2,
+        "pose": "run",
+        "mood": "scared"
+       }
+      ],
+      "on": "still",
+      "bg": "toon_homestreet",
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s13",
+   "narration": "So you hang on to a lamp post and spin around it like a ceiling fan.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_homestreet",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "HANG ON TO",
+      "hi": "A LAMP POST",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "hang",
+        "mood": "scared",
+        "pole": true
+       }
+      ],
+      "on": "hang",
+      "bg": "toon_homestreet",
+      "time_of_day": "night"
+     },
+     {
+      "head": "YOU",
+      "hi": "SPIN",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "hang",
+        "mood": "shock",
+        "pole": true
+       }
+      ],
+      "on": "spin",
+      "bg": "toon_homestreet",
+      "lines": "speed",
+      "time_of_day": "night"
+     },
+     {
+      "head": "LIKE A",
+      "hi": "CEILING FAN",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "hang",
+        "mood": "happy",
+        "pole": true
+       }
+      ],
+      "on": "fan",
+      "bg": "toon_homestreet",
+      "time_of_day": "night"
+     }
+    ]
+   },
+   "seen": {
+    "lamp post": "lamp"
+   }
+  },
+  {
+   "id": "s14",
+   "narration": "You let go and smash right through the wall of the next bar.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_homestreet",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU",
+      "hi": "LET GO",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "fall",
+        "mood": "shock"
+       }
+      ],
+      "on": "go",
+      "bg": "toon_homestreet",
+      "time_of_day": "night"
+     },
+     {
+      "head": "THROUGH",
+      "hi": "THE WALL",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.55,
+        "pose": "fall",
+        "mood": "shock"
+       }
+      ],
+      "on": "smash",
+      "bg": "toon_nextbar",
+      "lines": "focus"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s15",
+   "narration": "You land on a stool. Ten seconds flat. Your buddies show up an hour later, out of breath.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_nextbarafter",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU LAND",
+      "hi": "ON A STOOL",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.55,
+        "pose": "sit",
+        "mood": "smug"
+       }
+      ],
+      "on": "stool",
+      "bg": "toon_nextbarafter"
+     },
+     {
+      "head": "TEN SECONDS",
+      "hi": "FLAT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.55,
+        "pose": "sit",
+        "prop": "cup",
+        "mood": "smug"
+       }
+      ],
+      "on": "flat",
+      "bg": "toon_nextbarafter",
+      "stamp": "10.0 SEC"
+     },
+     {
+      "head": "YOUR BUDDIES",
+      "hi": "AN HOUR LATER",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.35,
+        "pose": "sit",
+        "prop": "cup",
+        "mood": "smug"
+       },
+       {
+        "type": "mascot",
+        "who": "mocker",
+        "x": 0.75,
+        "pose": "plead",
+        "mood": "sad"
+       }
+      ],
+      "on": "buddies",
+      "bg": "toon_nextbarafter"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s16",
+   "narration": "And they buy the next round, and that's how",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_nextbarafter",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE NEXT",
+      "hi": "ROUND",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.35,
+        "pose": "cheer",
+        "prop": "cup",
+        "mood": "happy"
+       },
+       {
+        "type": "mascot",
+        "who": "mocker",
+        "x": 0.75,
+        "pose": "give",
+        "prop": "cash",
+        "mood": "sad"
+       }
+      ],
+      "on": "round",
+      "bg": "toon_nextbarafter"
+     },
+     {
+      "head": "AND THAT'S",
+      "hi": "HOW",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "cheer",
+        "prop": "cup",
+        "mood": "happy"
+       }
+      ],
+      "on": "how",
+      "bg": "toon_nextbarafter"
+     }
+    ]
+   }
+  }
+ ],
+ "auto_gags": false,
+ "viral_ref": "ideas/virales/2026-12-24-earl-19-00-drunk-sprint-next-bar.md",
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal"
+}

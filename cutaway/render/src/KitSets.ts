@@ -1345,9 +1345,18 @@ export const PROPS: Record<string, PropFn> = {
   },
   tree_grad(A, k, x, z, ry, o) { PROPS.tree_kid(A, k, x, z, ry, { ...o, s: o.s ?? 1.7, grad: true }); },   // el abeto ya mayor, con birrete
   tree_lawyer(A, k, x, z, ry, o) { PROPS.tree_kid(A, k, x, z, ry, { ...o, s: o.s ?? 1.8, tie: true }); },   // el abeto abogado, con corbata
+  pyramid(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "building"); const s = o.s ?? 1; const m = k.mesh(new A.THREE.ConeGeometry(4.2 * s, 5 * s, 4), o.c ?? 0xdcae62, 0, 2.5 * s, 0, 0.02, g); m.rotation.y = Math.PI / 4;   // pirámide con hiladas (24-12-2026)
+    for (let i = 1; i < 6; i++) { const r = 4.2 * s * (1 - i / 6) * 1.415 + 0.03; k.box(r, 0.04 * s, r, 0xb88a44, 0, (5 * s * i) / 6, 0, 0.004, g); } },
+  dune(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "hill"); const s = o.s ?? 1; k.ball(1, o.c ?? 0xe6bd74, 0, 0, 0, g).scale.set(6 * s, 1.15 * s, 2.6 * s); k.ball(1, 0xf0cd8a, 1.8 * s, 0, 0.7 * s, g).scale.set(4 * s, 0.8 * s, 2 * s); },
+  camel(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "animal"); const s = o.s ?? 1, b = k.group(0, 0, 0, g); b.scale.setScalar(s); const c = 0xc8955a, d = 0xa87642;   // camello que mastica y le sigue con la cabeza
+    k.ball(0.55, c, 0, 1.35, 0, b).scale.set(1.45, 0.85, 0.75); k.ball(0.36, d, -0.05, 1.85, 0, b).scale.set(1, 1.05, 0.75);
+    [[-0.5, 0.2], [-0.5, -0.2], [0.5, 0.2], [0.5, -0.2]].forEach(([xx, zz]) => { k.cyl(0.09, 0.075, 1.05, c, xx, 0.55, zz, b); k.ball(0.11, d, xx, 0.07, zz, b).scale.y = 0.6; });
+    const n = k.group(0.68, 1.45, 0, b); const nk = k.cyl(0.13, 0.18, 0.85, c, 0.16, 0.32, 0, n); nk.rotation.z = -0.42; const h = k.group(0.36, 0.78, 0, n); k.ball(0.2, c, 0, 0, 0, h).scale.set(1.15, 0.95, 0.9); const mz = k.ball(0.15, 0xe0b680, 0.22, -0.06, 0, h); mz.scale.set(1.25, 0.8, 0.9);
+    [0.14, -0.14].forEach((zz) => { k.ball(0.06, 0xffffff, 0.06, 0.09, zz, h); k.ball(0.03, 0x1d1d22, 0.09, 0.09, zz * 1.3, h); k.ball(0.05, d, -0.1, 0.18, zz, h); });
+    k.ups.push((t: number) => { mz.position.y = -0.06 + 0.02 * Math.sin(t * 7); n.rotation.z = 0.05 * Math.sin(t * 1.7); h.rotation.y = 0.35 * Math.sin(t * 0.9); }); },
   toaster(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "prop"); g.userData.decor = true; const y = o.y ?? 0.92;   // tostadora en la encimera (24-12-2026)
     k.box(0.34, 0.24, 0.2, 0xc8ccd4, 0, y + 0.12, 0, 0.06, g); [-0.06, 0.06].forEach((xx) => k.box(0.03, 0.01, 0.14, 0x1d1d22, xx, y + 0.245, 0, 0.002, g)); k.box(0.04, 0.03, 0.03, 0x1d1d22, 0.18, y + 0.15, 0, 0.005, g);
-    if (o.toast) [-0.06, 0.06].forEach((xx) => k.box(0.025, 0.12, 0.11, 0xc8904a, xx, y + 0.29, 0, 0.01, g)); if (o.focus) { const f = k.group(0, y + 0.15, 0, g); f.userData.dist = 1.4; k.focus = f; } },
+    if (o.toast) [-0.06, 0.06].forEach((xx) => k.box(0.025, 0.12, 0.11, 0xc8904a, xx, y + 0.29, 0, 0.01, g)); if (o.focus) { const f = k.group(0, y + 0.27, 0, g); f.userData.dist = 1.7; k.focus = f; } },
   phone_hand(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "prop"); g.userData.air = true; const y = o.y ?? 1.3, dead = !!o.dead, skin = o.skin ?? 0xf2b88f;   // primer plano: su mano con el móvil, pantalla hacia la cámara (linterna encendida o batería muerta) (24-12-2026)
     const h = k.group(0, y, 0, g); h.rotation.set(-0.12, 0, 0.06);
     k.box(0.36, 0.7, 0.05, 0x1d1d22, 0, 0, 0, 0.04, h); k.box(0.31, 0.6, 0.01, dead ? 0x050507 : 0x1f2a44, 0, 0, 0.03, 0.01, h);
@@ -1364,7 +1373,7 @@ export const PROPS: Record<string, PropFn> = {
     k.box(w + 0.2, h + 0.2, 0.12, 0x15151a, 0, y, 0, 0.03, g); k.box(w, h, 0.02, red ? 0x3a0a10 : 0x0a2a3a, 0, y, 0.07, 0.005, g);
     for (let i = 1; i < 6; i++) { k.box(w, 0.01, 0.005, red ? 0x8a1a2a : 0x1a6a8a, 0, y - h / 2 + i * h / 6, 0.085, 0.001, g); k.box(0.01, h, 0.005, red ? 0x8a1a2a : 0x1a6a8a, -w / 2 + i * w / 6, y, 0.085, 0.001, g); }
     const rings = [0.25, 0.5, 0.75].map((r) => { const m = k.mesh(new A.THREE.TorusGeometry(r, 0.015, 6, 40), red ? 0xff3b30 : 0x4ad8ff, red ? 0 : 0.6, red ? y + 0.05 : y - 0.1, 0.09, 0.001, g); if (red && r > 0.6) m.visible = false; return m; });
-    const lb = A.label(k, [red ? "INSIDE THE HOUSE" : "TRACING CALL... 97%"], red ? w * 0.94 : w * 0.8, red ? 0.26 : 0.32, red ? "#d6262e" : "#0a2a3a", red ? "#ffffff" : "#4ad8ff", x + Math.sin(ry) * 0.1, red ? y - h / 2 + 0.4 : y + h / 2 - 0.3, z + Math.cos(ry) * 0.1, ry); if (lb) lb.userData.air = true;
+    const lb = A.label(k, [red ? "INSIDE THE HOUSE" : "TRACING CALL... 97%"], red ? w * 0.94 : w * 0.4, red ? 0.26 : 0.32, red ? "#d6262e" : "#0a2a3a", red ? "#ffffff" : "#4ad8ff", x + Math.sin(ry) * 0.1, red ? y - h / 2 + 0.4 : y + h / 2 - 0.3, z + Math.cos(ry) * 0.1, ry); if (lb) lb.userData.air = true;
     k.ups.push((t: number) => rings.forEach((m, i) => m.scale.setScalar(0.6 + ((t * 0.8 + i / 3) % 1) * 0.8)));
     if (red) { const hs = k.group(0, y + 0.05, 0.1, g); k.box(0.34, 0.26, 0.02, 0xffffff, 0, -0.05, 0, 0.01, hs); const rf = k.mesh(new A.THREE.CylinderGeometry(0.001, 0.3, 0.2, 3), 0xffffff, 0, 0.18, 0, 0.01, hs); rf.rotation.y = 0; rf.scale.z = 0.08; k.box(0.08, 0.14, 0.02, 0xd6262e, 0, -0.11, 0.012, 0.003, hs); k.ups.push((t: number) => { hs.scale.setScalar(1 + 0.12 * Math.sin(t * 9)); }); }   // la casa que parpadea en el centro de la diana
     if (o.focus) { const f = k.group(0, y + (red ? 0.25 : 0), 0.1, g); f.userData.dist = red ? 3.9 : 4.0; k.focus = f; } },
@@ -1470,7 +1479,7 @@ export const PROPS: Record<string, PropFn> = {
     if (burst && o.mug) { const mg = k.group(0.15, 1.45, -0.62, b); k.cyl(0.11, 0.09, 0.22, 0xd6262e, 0, 0, 0, mg, 14); k.cyl(0.1, 0.1, 0.01, 0xfff2cf, 0, 0.11, 0, mg, 14); const hd = k.mesh(new A.THREE.TorusGeometry(0.06, 0.018, 6, 14), 0xd6262e, 0.11, 0, 0, 0.01, mg); void hd; }   // la taza de ponche que le ha dado Rocco
     if (burst) { k.cyl(0.62, 0.62, 0.02, 0x0e2a4a, 0, 0.012, 0, b, 28); k.mesh(new A.THREE.TorusGeometry(0.64, 0.07, 8, 28), 0xe8f4fb, 0, 0.03, 0, 0.01, b).rotation.x = Math.PI / 2; }   // su propio agujero en el hielo
     if (burst) { const sp = k.group(0, 0.05, 0, b); for (let i = 0; i < 12; i++) { const a = i * 0.52; const d = k.ball(0.07 + 0.03 * (i % 3), 0xbfe6ff, Math.sin(a) * 0.65, 0.1 + 0.15 * (i % 4), Math.cos(a) * 0.5, sp); d.scale.y = 1.6; } }   // salpicadura de agua y hielo
-    k.ups.push((t: number) => { body.position.y = (burst ? 1.0 : swim ? 0.05 : 0.55) + (burst ? 0.06 : 0.02) * Math.sin(t * (burst ? 5 : 1.8)); if (swim) body.rotation.y = 0.12 * Math.sin(t * 6); if (o.race) b.position.x = x + 3.4 * Math.max(0, t - 0.12) + 0.35 * Math.sin(t * 2.2); });   // race: nada a la par de quien corre (24-12-2026)
+    k.ups.push((t: number) => { body.position.y = (burst ? 1.0 : swim ? 0.05 : 0.55) + (burst ? 0.06 : 0.02) * Math.sin(t * (burst ? 5 : 1.8)); if (swim) body.rotation.y = 0.12 * Math.sin(t * 6); if (o.race) b.position.x = x + 3.4 * (typeof o.race === "number" ? o.race : 1) * Math.max(0, t - 0.12) + 0.35 * Math.sin(t * 2.2); });   // race: nada a la par de quien corre (24-12-2026)
   },
   nacho_cop(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "mascot"); const s = o.s ?? 1, body = k.group(0, 0, 0, g); body.scale.setScalar(s);
     const tri = new A.THREE.Shape(); tri.moveTo(0, 0.72); tri.quadraticCurveTo(0.06, 0.74, 0.58, -0.52); tri.quadraticCurveTo(0, -0.6, -0.58, -0.52); tri.quadraticCurveTo(-0.06, 0.74, 0, 0.72);

@@ -557,10 +557,13 @@ export function buildBreach(scene: THREE.Scene) {
 /** Nube de polvo de dibujos (24-12-2026): bolas que ruedan alrededor de quien se queda atrás; las de delante, bajas, para no taparle la cara. */
 export function buildDustCloud(scene: THREE.Scene, hide: Set<THREE.Material>) {
   const g = new THREE.Group(); g.userData.air = true; g.visible = false; scene.add(g);
-  const puffs = [...Array(26)].map((_, i) => { const mt = new THREE.MeshToonMaterial({ color: [0xd8c09a, 0xc8ae86, 0xe8d6b4][i % 3] }); void hide; const m = new THREE.Mesh(new THREE.SphereGeometry(0.3, 14, 10), mt); g.add(m); return m; });
+  // cada nube = 7 bolas fundidas que se mueven juntas: se lee como una nube y no como pelotas sueltas
+  void hide; const L: [number, number, number, number][] = [[0, 0, 0, 0.34], [-0.34, -0.06, 0.02, 0.25], [0.34, -0.05, 0.03, 0.26], [-0.16, 0.2, 0, 0.25], [0.18, 0.22, -0.02, 0.23], [-0.55, -0.13, 0, 0.16], [0.56, -0.12, 0, 0.17]];
+  const mats = [[0xd8b078, 0x6a4a22], [0xcfa66c, 0x60421e], [0xe2c08c, 0x72522a]].map(([color, emissive]) => new THREE.MeshToonMaterial({ color, emissive }));
+  const puffs = [...Array(16)].map((_, i) => { const c = new THREE.Group(); L.forEach(([x, y, z, r]) => { const m = new THREE.Mesh(new THREE.SphereGeometry(r, 16, 12), mats[i % 3]); m.position.set(x, y, z); c.add(m); }); g.add(c); return c; });
   return { update(on: boolean, X: number, Z: number, t: number) { g.visible = on; if (!on) return; g.position.set(X, 0, Z);
-    puffs.forEach((m, i) => { const a = i * 2.39996 + t * 0.35, front = Math.sin(a) > 0, ph = (t * 0.5 + i * 0.137) % 1, r = 0.7 + 0.9 * ph;
-      m.position.set(Math.cos(a) * r * 1.35, (front ? 0.16 : 0.35) + ph * (front ? 0.3 : 1.5), Math.sin(a) * r * 0.8); m.scale.setScalar(Math.max(0.01, (front ? 1.05 : 1.35) * Math.sin(Math.PI * ph))); }); } };
+    puffs.forEach((m, i) => { const a = i * 2.39996 + t * 0.3, front = Math.sin(a) > 0, ph = (t * 0.42 + i * 0.137) % 1, r = 0.75 + 0.8 * ph;
+      m.position.set(Math.cos(a) * r * 1.4, (front ? 0.14 : 0.4) + ph * (front ? 0.22 : 1.4), Math.sin(a) * r * 0.8); m.rotation.z = 0.12 * Math.sin(t * 2 + i); m.scale.setScalar(Math.max(0.01, (front ? 0.85 : 1.25) * Math.sin(Math.PI * ph))); }); } };
 }
 
 export function buildStink(scene: THREE.Scene, hide: Set<THREE.Material>) {
