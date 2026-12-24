@@ -8,6 +8,7 @@
  * (mesa con sillas, escritorio con su silla) son UNA pieza.
  * ========================================================================================== */
 import placesData from "./kit_places.json";
+import { withFaceLife } from "./FaceLife";
 import { has } from "./upgrades";
 import { buffet, pyramid, radius, rolls, servings } from "./ClayDisplays";
 import { shopSign, signLayout, signWidth } from "./ClaySigns";
@@ -41,7 +42,7 @@ const hex = (s: string | undefined, d: number) => (s ? parseInt(s.replace("#", "
 let KA: O | null = null;
 /** Una pieza del kit fuera de un sitio (acciones narradas, Stage3D). */
 export function kitPiece(kind: string, k: O, x: number, z: number, ry: number, o: O) {
-  const f = PROPS[kind]; if (!f || !KA) throw new Error(`kitPiece: «${kind}» no existe en el kit`); f(KA, k, x, z, ry, o);
+  const f = PROPS[kind]; if (!f || !KA) throw new Error(`kitPiece: «${kind}» no existe en el kit`); withFaceLife(k, Math.round(x * 7 + z * 13), () => f(KA as O, k, x, z, ry, o));
 }
 export function installKitSets(A: O) {
   KA = A;
@@ -146,7 +147,7 @@ function build(A: O, p: KitPlace, name: string, z0: number, hx: number) {
   for (const [kind, x, z, ry, o] of p.props) {
     const f = PROPS[kind];
     if (!f) throw new Error(`${name}: objeto «${kind}» no existe en el kit (KitSets.ts → PROPS)`);
-    f(A, k, x, z, ry ?? 0, o ?? {});
+    withFaceLife(k, Math.round(x * 7 + z * 13), () => f(A, k, x, z, ry ?? 0, o ?? {}));
   }
   // relleno automático si la franja que se ve detrás del protagonista está pobre (19-12-2026)
   const cam = A.CAMS[name] as { stand: number };
@@ -1330,10 +1331,10 @@ export const PROPS: Record<string, PropFn> = {
     [[0.48, 0.5, 0.42], [0.4, 0.82, 0.38], [0.3, 1.1, 0.32]].forEach(([r, y, h]) => k.cyl(0, r, h, 0x2e8a4a, 0, y + h / 2 - 0.02, 0, b, 18));
     k.cyl(0.47, 0.5, 0.04, 0x26783e, 0, 0.5, 0, b, 18);
     [[-0.1, 0.68], [0.1, 0.68]].forEach(([dx, dy]) => { const w = k.ball(0.075, 0xffffff, dx, dy, 0.27, b); w.scale.set(1, 1.15, 0.6); k.ball(0.035, 0x1d1d22, dx + 0.01, dy - 0.005, 0.31, b); k.ball(0.012, 0xffffff, dx + 0.022, dy + 0.012, 0.335, b); });   // la cara en el piso de abajo: la junta de los pisos no cruza los ojos
-    const m = k.mesh(new A.THREE.TorusGeometry(0.09, 0.022, 6, 14, Math.PI), 0x8a1a2a, 0, 0.57, 0.37, 0.004, b); m.rotation.z = Math.PI;   // sonrisa
+    const m = k.mesh(new A.THREE.TorusGeometry(0.09, 0.022, 6, 14, Math.PI), 0x8a1a2a, 0, 0.575, 0.43, 0.004, b); m.rotation.set(-0.8, 0, Math.PI);   // sonrisa, inclinada como el cono: recta quedaba dentro y solo asomaban dos puntos (24-12-2026)
     [[0.34, 0.6, 0xd6262e], [-0.33, 0.62, 0xffd23a], [0.22, 0.98, 0x2a6ad6], [-0.18, 1.0, 0xd6262e], [0.05, 0.86, 0xffd23a]].forEach(([dx, dy, c]) => k.ball(0.04, c, dx, dy, 0.2 + 0.1 * Math.abs(dx), b));
     if (!o.grad) { const st = k.ball(0.07, 0xffd23a, 0, 1.3, 0, b); st.scale.set(1, 1, 0.4); }
-    [-1, 1].forEach((sd) => { const a = k.group(sd * 0.34, 0.68, 0.05, b); k.cyl(0.02, 0.02, 0.26, 0x6a4a2a, 0, -0.1, 0, a, 6); k.ball(0.045, 0x2e8a4a, 0, -0.24, 0, a); a.rotation.z = sd * (o.wave ? -2.2 : 0.9); });   // bracitos de rama
+    const arms: [O, number][] = []; [-1, 1].forEach((sd) => { const a = k.group(sd * 0.34, 0.68, 0.05, b); arms.push([a, sd]); k.cyl(0.02, 0.02, 0.26, 0x6a4a2a, 0, -0.1, 0, a, 6); k.ball(0.045, 0x2e8a4a, 0, -0.24, 0, a); a.rotation.z = sd * (o.wave ? -2.2 : 0.9); });   // bracitos de rama
     if (o.grad) { const cap = k.group(0, 1.3, 0, b); cap.scale.setScalar(1.5); k.cyl(0.12, 0.13, 0.07, 0x1d1d22, 0, 0, 0, cap, 14); const bd = k.box(0.34, 0.02, 0.34, 0x1d1d22, 0, 0.05, 0, 0.004, cap); bd.rotation.y = Math.PI / 4; k.ball(0.025, 0xffd23a, 0.14, 0.04, 0.12, cap); }
     if (o.tie) k.box(0.06, 0.18, 0.02, 0xd6262e, 0, 0.5, 0.42, 0.01, b);
     if (o.focus) { const f = k.group(0, 0.9 * s, 0.3 * s, g); f.userData.dist = 3.6 * s; k.focus = f; }   // insert: la carita del abeto
@@ -1341,7 +1342,12 @@ export const PROPS: Record<string, PropFn> = {
       const sp = k.cyl(0.02, 0.035, 0.36, 0x3a9a4a, -0.2, 0.06, 0, cg, 8); sp.rotation.z = 1.1; k.cyl(0.06, 0.035, 0.05, 0x2a7a3a, -0.36, -0.02, 0, cg, 10);
       const drops = [...Array(14)].map(() => k.ball(0.035, 0x6ac8ff, 0, 0, 0, g));
       k.ups.push((t: number) => { drops.forEach((d, i) => { const u = (t * 1.6 + i / 14) % 1; d.position.set(0.3 * s + 0.06 * Math.sin(i * 2.7), (1.62 - 0.55 * u) * s, 0.25 * s + 0.05 * Math.cos(i * 1.9)); d.scale.set(1, 1.6, 1); }); }); }
-    k.ups.push((t: number) => { b.rotation.z = 0.04 * Math.sin(t * 2.1 + x); });
+    // ACTÚA (24-12-2026): era una estatua. Se mece, da un botecito cada 2 s (se encoge y se estira) y mueve las ramas; de vez en cuando saluda.
+    k.ups.push((t: number) => { const c = (t + 0.6) % 2.1, h = c < 0.16 ? -Math.sin((c / 0.16) * Math.PI) : c < 0.56 ? Math.sin(((c - 0.16) / 0.4) * Math.PI) : c < 0.8 ? -0.6 * Math.sin(((c - 0.56) / 0.24) * Math.PI) : 0;
+      b.position.y = 0.09 * s * Math.max(0, h); const q = h < 0 ? 0.09 * h : 0.05 * h; b.scale.set(s * (1 - 0.6 * q), s * (1 + q), s * (1 - 0.6 * q));
+      b.rotation.z = 0.1 * Math.sin(t * 2.1 + x); b.rotation.y = 0.14 * Math.sin(t * 1.1 + x);
+      const w = (t + 1.2) % 5.2, up = Math.min(1, Math.max(0, w / 0.25)) * Math.min(1, Math.max(0, (1.7 - w) / 0.25));
+      arms.forEach(([a, sd]) => { const rest = o.wave ? 2.2 : 0.9, hail = sd > 0 ? up : 0; a.rotation.z = sd * (rest + (2.35 - rest) * hail + 0.3 * hail * Math.sin(t * 13) + 0.16 * Math.sin(t * 4.2 + sd) + 0.45 * Math.max(0, h)) * (o.wave ? -1 : 1); }); });
   },
   tree_grad(A, k, x, z, ry, o) { PROPS.tree_kid(A, k, x, z, ry, { ...o, s: o.s ?? 1.7, grad: true }); },   // el abeto ya mayor, con birrete
   tree_lawyer(A, k, x, z, ry, o) { PROPS.tree_kid(A, k, x, z, ry, { ...o, s: o.s ?? 1.8, tie: true }); },   // el abeto abogado, con corbata

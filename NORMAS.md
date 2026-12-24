@@ -102,5 +102,8 @@ Registro de mejoras y su estado: documento «Registro de mejoras» del proyecto 
 - **No hay que pedir nada en el guion:** el personaje pasa el peso de un pie al otro, dobla las rodillas, se inclina con el brazo que gesticula y
   su `mood` se nota en el cuerpo (`render/src/Body.ts`). La cámara se acerca despacio. Los pies no se mueven del suelo.
 - **Pon el `mood` bueno:** ahora cambia cómo se mueve (fumado flota, enfadado resopla, triste solloza, asustado tiembla), no solo la cara.
+- **Objetos con cara:** toda pieza del kit con dos ojos (bola blanca + pupila negra) parpadea y mira alrededor sola (`FaceLife.ts`). Si es un
+  personaje de la historia, dale además un gesto propio con `k.ups` (bote, ramas que saludan), como `tree_kid`: que no salga de estatua.
+- **Andar hacia algo:** `pose: walk` con `path` hacia el fondo; aprieta el paso para llegar y la cámara se queda atrás.
 - **Revisar en movimiento:** `node tools/clip.mjs <props.json> <salida.mp4> <desde> <hasta>` (sin subir de 180 fotogramas por trozo).
   Tras tocar poses: `tools/pose_pops.mjs`, `tools/stand_feet.mjs` y `tools/order_check.mjs` (este último debe dar 0).

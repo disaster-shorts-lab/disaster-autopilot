@@ -380,6 +380,14 @@ const toScreen = (v: THREE.Vector3) => { const p = v.clone().project(PCAM); retu
  *  Sin path, camina hacia el centro del plano. Al llegar se para (pose stand). Nunca sale de la sala ni pisa la calzada. */
 export type Travel = { X: number; Z: number; X0: number; Z0: number; heading: number; dist: number; arrived: boolean; tArrive: number };
 const WALK_MS = 1.3, RUN_MS = 3.4, WADDLE_MS = 0.8;
+/** Giro sobre sí mismo cada SPIN_S: se agacha y coge impulso al revés, dos vueltas, y sale mareado mirando al público. */
+export const SPIN_S = 2.9, SPIN_TURN = 1.75;
+export function spinAt(bt: number) {
+  const c = Math.max(0, bt) % SPIN_S, u = Math.min(1, Math.max(0, (c - 0.16) / SPIN_TURN)), w = c < 0.16 ? Math.sin((c / 0.16) * Math.PI) : 0, after = Math.max(0, c - 0.16 - SPIN_TURN);
+  return { yaw: Math.PI * 4 * u * u * (3 - 2 * u) - 0.35 * w, dip: w, dizzy: after > 0 ? Math.sin(after * 8) * Math.max(0, 1 - after / (SPIN_S - 0.16 - SPIN_TURN)) : 0 };
+}
+/** Con `path` y poco tiempo aprieta el paso para llegar (24-12-2026: «You walk up to the house» duraba 1,2 s y la casa no se acercaba). */
+export const WALK_BRISK = 2.3, WALK_AWAY_FOLLOW = 0.3;
 export function travelWorld(name: string, p: Person3D, frac: number | undefined, shot: number, room?: RoomDef, obst?: { x0: number; x1: number; z0: number; z1: number }[]): Travel | null {
   const run = p.pose === "run" || (p.pose === "fall" && !!p.path), walk = p.pose === "walk";   // fall con path: corre y resbala al llegar
   if (p.fixed || (!p.path && !run && !walk)) return null;   // `move` (deslizamiento antiguo en pantalla) manda: no se suma
@@ -388,12 +396,13 @@ export function travelWorld(name: string, p: Person3D, frac: number | undefined,
     if (room) return [Math.min(room.hx - 0.7, Math.max(-room.hx + 0.7, X)), Math.min(room.z1 - 1.4, Math.max(room.z0 + 0.8, Z))];
     const w = d.walk ?? [-30, 30]; return [Math.min(w[1], Math.max(w[0], X)), Math.max(-40, Math.min(base.Z + 1.5, Z))];
   };
-  const speed = run ? RUN_MS : p.gait === "waddle" ? WADDLE_MS : WALK_MS;   // andar de pato: más despacio
+  let speed = run ? RUN_MS : p.gait === "waddle" ? WADDLE_MS : WALK_MS;   // andar de pato: más despacio
   let pts: [number, number][];
   if (p.path && p.path.length >= 2) pts = p.path.map(([fx, dz]) => lim(personWorld(name, fx, frac, 0, shot).X, base.Z + (dz ?? 0)));
   else { const dir = p.dir ?? (p.fx <= 0.5 ? 1 : -1); pts = [lim(base.X, base.Z), lim(base.X + dir * speed * (p.dur ?? 2), base.Z)]; }
   if (obst && obst.length) pts = avoid(pts, obst).map(([x, z]) => lim(x, z));   // rodea muebles y gente (19-12-2026): nunca los atraviesa
   const seg = pts.slice(1).map((q, i) => Math.hypot(q[0] - pts[i][0], q[1] - pts[i][1])), L = seg.reduce((a, b) => a + b, 0);
+  if (walk && p.path && p.gait !== "waddle" && p.dur) speed = Math.min(WALK_BRISK, Math.max(speed, L / Math.max(0.5, p.dur - 0.15)));
   const tRamp = 0.25, sAt = (tt: number) => (tt < tRamp ? (speed * tt * tt) / (2 * tRamp) : speed * (tt - tRamp / 2));   // arranca en 0,25 s
   const s = Math.min(L, sAt(Math.max(0, p.bt)));
   let acc = 0, i = 0; while (i < seg.length - 1 && acc + seg[i] < s) { acc += seg[i]; i++; }
@@ -3418,7 +3427,9 @@ function bigPoseInner(pose0: string, bt: number, t: number, body: THREE.Object3D
     // de puntillas (23-12-2026): de medio perfil, agachado, con la rodilla arriba en cada paso largo y el cuerpo que se hunde al pisar
     case "sneak": { const c = Math.sin(t * 3.2), up = Math.abs(c); body.rotation.y += -0.62 * e; body.position.y = (-0.13 + 0.05 * up) * e; torso.rotation.x = 0.26 * e;
       L.hip.rotation.x = -0.3 - 1.0 * Math.max(0, c); R.hip.rotation.x = -0.3 - 1.0 * Math.max(0, -c); L.knee.rotation.x = 0.5 + 1.25 * Math.max(0, c); R.knee.rotation.x = 0.5 + 1.25 * Math.max(0, -c); return; }
-    case "spin": body.rotation.y += Math.max(0, bt) * 9; body.position.y = 0.03 * Math.abs(Math.sin(t * 9)); return;
+    case "spin": {   // 24-12-2026: giraba sin parar y el cambio de gesto lo pillaba de espaldas. Dos vueltas con impulso, acaba de frente y se tambalea
+      const { yaw, dip, dizzy } = spinAt(bt); body.rotation.y += yaw; body.position.y = -0.07 * dip + 0.03 * Math.abs(Math.sin(yaw)); L.knee.rotation.x = R.knee.rotation.x = 0.75 * dip; L.hip.rotation.x = R.hip.rotation.x = -0.375 * dip;
+      torso.rotation.z = 0.16 * dizzy; torso.rotation.x = 0.06 * Math.abs(dizzy); return; }
     case "bow": { const c = bt % 2.6, sm = (u: number) => { const v = Math.min(1, Math.max(0, u)); return v * v * (3 - 2 * v); };
       // 21-12-2026: se inclina y vuelve a subir (antes se quedaba doblado todo el beat y no se le veía la cara); repite cada 2,6 s
       const k = c < 0.35 ? sm(c / 0.35) : c < 0.9 ? 1 : sm(1 - (c - 0.9) / 0.4);
@@ -4970,6 +4981,7 @@ export const FACE_BAND_BACK = 0.55, FACE_BAND_LOW = 15;   // px de más para la 
 export const GIVE_AT = 0.5, GIVE_HOLD = 0.45;   // cuándo cambia de mano lo que se da y cuánto sigue con el brazo alargado quien lo recibe
 export const PROP_DIST = 1.35, PROP_LOOK_UP = -0.08;   // distancia de la cámara al objeto y cuánto mira por encima de él (el objeto queda bajo el centro)
 let faceBand = false;
+export const TALK_CLOSE = 0.95;   // m entre los dos: por debajo se están tocando y el plano del que habla es de los dos
 export const FACE_HEAD_HALF = 0.5, FACE_TAN_X = Math.tan(33 * Math.PI / 180) * 9 / 16;   // media cabeza con aire (m) y medio ancho por metro de distancia a 66° en vertical
 let faceSep = 0;   // separación entre los dos personajes del plano (0 = uno solo)
 /** EL GESTO CABE EN EL PRIMER PLANO (23-12-2026, vídeo del pavo: en el primer plano de la abuela el pulgar arriba quedaba fuera de
@@ -5090,10 +5102,12 @@ export const ON_TWOS = true;
 type Toon3DProps = { vista?: number;
   /** Plano normal SIN el zoom del plano lleno (23-12-2026): cuando el beat lleva un rótulo 2D colocado para el personaje a 1/3
    *  (sello, VS, chat, recibo, llamada…). Con el zoom la cabeza subía a la franja del sello y el rótulo caía sobre la cara. */
-  wide?: boolean; punch?: boolean; lowTitle?: boolean; name: string; t: number; opacity?: number; size?: number; person?: Person3D | null; person2?: Person3D | null; shot?: number; insert?: string; move?: string; bt?: number; bd?: number; extras?: string[]; weather?: string; tod?: string; lights?: string; burst?: { kind: Burst; bt: number; seed: number }; who2?: string; drop?: { kind: string; bt: number; seed: number }; door?: string; stage?: { spec: string; bt: number; bd: number; partner?: string }; egg?: { kind: string; seed: number }; grade?: string; smash?: string; tv?: string; fx?: string; spotlight?: boolean; crowd?: string; crowdCast?: string[]; castMark?: number; crowdT?: number; ball?: string; launch?: string };
+  lapse?: boolean; wide?: boolean; punch?: boolean; lowTitle?: boolean; name: string; t: number; opacity?: number; size?: number; person?: Person3D | null; person2?: Person3D | null; shot?: number; insert?: string; move?: string; bt?: number; bd?: number; extras?: string[]; weather?: string; tod?: string; lights?: string; burst?: { kind: Burst; bt: number; seed: number }; who2?: string; drop?: { kind: string; bt: number; seed: number }; door?: string; stage?: { spec: string; bt: number; bd: number; partner?: string }; egg?: { kind: string; seed: number }; grade?: string; smash?: string; tv?: string; fx?: string; spotlight?: boolean; crowd?: string; crowdCast?: string[]; castMark?: number; crowdT?: number; ball?: string; launch?: string };
 // Rapier (física 3D, rapier3d.ts) se carga antes de construir ningún escenario: así un escenario puede usar physicsDrop().
 export const Toon3D: React.FC<Toon3DProps> = (p) => (usePhysics() ? <Toon3DInner {...p} /> : null);
-const Toon3DInner: React.FC<Toon3DProps> = ({ punch, lowTitle, name, t: tRaw, opacity = 1, size, person, person2, shot = 0, insert, move: move0, bt = 0, bd = 2, extras, burst, who2, drop, weather, tod, lights, door, stage, egg, grade, smash, tv, fx: fxKind, crowd: crowdSpec, crowdCast, castMark, crowdT, spotlight, ball, launch, wide, vista }) => {
+/** Salto de tiempo (`timecard`, 24-12-2026): la gente va a cámara rápida mientras giran las agujas del reloj. */
+export const LAPSE_X = 3, LAPSE_S = 2.3;
+const Toon3DInner: React.FC<Toon3DProps> = ({ lapse, punch, lowTitle, name, t: tRaw, opacity = 1, size, person, person2, shot = 0, insert, move: move0, bt = 0, bd = 2, extras, burst, who2, drop, weather, tod, lights, door, stage, egg, grade, smash, tv, fx: fxKind, crowd: crowdSpec, crowdCast, castMark, crowdT, spotlight, ball, launch, wide, vista }) => {
   // con los dos personajes en plano, girar alrededor (orbit/spin) pone a uno detrás del otro: se cambia por un travelling lateral
   const move1 = person && person2 && (move0 === "orbit" || move0 === "spin") ? "track" : move0;
   const move = move1 === "prop" && !(person as { prop?: string } | null | undefined)?.prop ? undefined : move1;   // plano del objeto sin objeto en la mano: plano normal
@@ -5412,7 +5426,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ punch, lowTitle, name, t: tRaw, op
       if (bedAt) e3.root.position.y += bedAt.y;
       fitSeat(seat, e3.root, undefined, undefined, posed.pose === "stand_up");
       if (ride && !insert) { const c = Math.min(1, bt / 0.5); e3.root.position.y += ride.lift * (ride.climb ? c * c * (3 - 2 * c) : 1); }
-      if (crowd && !insert) { crowd.update(true, w1.X, w1.Z, moving ? (hero.heading ?? 0) : 0, t, crowd.act === "flee" ? bt : crowdT ?? bt, w2 ? [{ x: w2.X, z: w2.Z }] : [], !!drop || !!hero.take || ["fall", "scream", "panic", "punch", "throw"].includes(String(hero.pose)) ? bt : -1); e3.root.position.y += crowd.lift * Math.min(1, (crowdT ?? bt) / 0.4); }
+      if (crowd && !insert) { crowd.update(true, w1.X, w1.Z, moving ? (hero.heading ?? 0) : 0, lapse && crowd.act !== "flee" ? t + LAPSE_X * Math.min(LAPSE_S, Math.max(0, bt)) : t, crowd.act === "flee" ? bt : crowdT ?? bt, w2 ? [{ x: w2.X, z: w2.Z }] : [], !!drop || !!hero.take || ["fall", "scream", "panic", "punch", "throw"].includes(String(hero.pose)) ? bt : -1); e3.root.position.y += crowd.lift * Math.min(1, (crowdT ?? bt) / 0.4); }
       if (costumes && !insert) e3.root.position.y += costumes.lift(hero.take, hero.bt);   // globos: se lo llevan hacia arriba
       { // FLECHA SOBRE QUIEN SE NOMBRA (30 mejoras, n.º 11; «la casa equivocada»: en «Mom», «Dad», «brother» no se veía a quién se nombraba)
         let ar = b.s.userData.castArrow as THREE.Group | undefined;
@@ -5518,7 +5532,8 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ punch, lowTitle, name, t: tRaw, op
     // cámara: quieta de base (21-12-2026); los movimientos solo con `cam`, al andar o en los golpes
     const c = b.cam; poseCamera(c, camDef(b.name), t, size ? fitPerson(b.name, size).dy : 0, shot, INDOOR.has(toonBase(b.name)) ? ROOMS[toonBase(b.name)] ?? ROOMS.toon_living : undefined);
     const room = INDOOR.has(toonBase(b.name)) ? ROOMS[toonBase(b.name)] ?? ROOMS.toon_living : undefined;
-    if (trav) { const fk = person?.pose === "run" && !person.path ? 1 : 0.8; c.position.x += fk * (trav.X - trav.X0); c.position.z += fk * (trav.Z - trav.Z0); confine(c.position, room); c.updateMatrixWorld(); }   // la cámara le sigue
+    if (trav) { const fk = person?.pose === "run" && !person.path ? 1 : 0.8; const fz = person?.path && door !== "enter" && trav.Z < trav.Z0 ? WALK_AWAY_FOLLOW : fk;   // hacia el fondo se queda atrás: si no, parece que anda en el sitio (24-12-2026)
+      c.position.x += fk * (trav.X - trav.X0); c.position.z += fz * (trav.Z - trav.Z0); confine(c.position, room); c.updateMatrixWorld(); }   // la cámara le sigue
     // Golpe de cámara al caer (virales medidos: 6–7 fotogramas, cambia de lado en CADA fotograma, se apaga solo)
     if (hero && hero.pose === "fall" && !insert) {
       const fb = hero.bt - 0.32, f = Math.floor(fb * 30);
@@ -5546,9 +5561,9 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ punch, lowTitle, name, t: tRaw, op
     } else if (insert && b.focus) {   // plano de detalle: la cámara se pone delante de la pantalla (cambia de composición de verdad)
       b.s.updateMatrixWorld(true); const p = b.focus.getWorldPosition(new THREE.Vector3()), n = new THREE.Vector3(0, 0, 1).applyQuaternion(b.focus.getWorldQuaternion(new THREE.Quaternion()));
       const w = new THREE.Box3().setFromObject(b.focus).getSize(new THREE.Vector3()).x;
-      c.position.copy(p).addScaledVector(n, (b.focus.userData.dist ?? Math.max(1.6, w * 2.9)) * (1 - 0.06 * Math.min(1, t % 3))).add(new THREE.Vector3(0.08 * Math.sin(t * 0.9), 0.05, 0));
+      c.position.copy(p).addScaledVector(n, (b.focus.userData.dist ?? Math.max(1.6, w * 2.9))).add(new THREE.Vector3(0.08 * Math.sin(t * 0.9), 0.05, 0));
       c.fov = 40; c.updateProjectionMatrix(); c.lookAt(p); c.updateMatrixWorld(); e3.root.visible = false; if (e2) e2.root.visible = false;
-      if (move) applyMove(c, move, btq, bd, p.clone(), p.clone(), true, room); else { confine(c.position, room); c.lookAt(p); c.updateMatrixWorld(); }
+      if (move) applyMove(c, move, btq, bd, p.clone(), p.clone(), true, room); else { c.position.lerp(p, Math.min(0.14, 0.07 * Math.max(0, bt))); c.position.x += 0.05 * Math.min(3, Math.max(0, bt)) * (shot % 2 ? -1 : 1) * Math.min(1, c.position.distanceTo(p) / 3); confine(c.position, room); c.lookAt(p); c.updateMatrixWorld(); }   // el plano de detalle era una foto fija (24-12-2026)
     } else if (move) {
       const look = new THREE.Vector3(0, 0, -1).applyQuaternion(c.quaternion).multiplyScalar(c.position.distanceTo(pivot ?? new THREE.Vector3(0, 1, 0))).add(c.position);
       faceBand = !!wide; faceSep = person2 && w1 && w2 ? Math.hypot(w1.X - w2.X, w1.Z - w2.Z) : 0;
@@ -5560,10 +5575,14 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ punch, lowTitle, name, t: tRaw, op
     const talkFocus = turn && w1 && w2 && person2 && !insert && !stF && !stS && !hero?.pov ? (turn.who !== "main" && second ? [w2, w1] : turn.who === "main" && turn.idx > 0 ? [w1, w2] : null) : null;
     if (talkFocus) {
       const [me, other] = talkFocus, head = new THREE.Vector3(me.X, 1.55, me.Z);
+      // 24-12-2026 («la casa equivocada» en movimiento): abrazados, el plano de la abuela enseñaba media cabeza de Earl cortada por el borde.
+      // Si se están tocando, el que habla no sale solo: el plano es de los dos, con las dos cabezas enteras.
+      const sep = Math.hypot(other.X - me.X, other.Z - me.Z), close = sep < TALK_CLOSE; if (close) head.set((me.X + other.X) / 2, 1.55, (me.Z + other.Z) / 2);
       const toCam = c.position.clone().sub(head).setY(0).normalize(), toOther = new THREE.Vector3(other.X - me.X, 0, other.Z - me.Z).normalize();
-      const dir = toCam.addScaledVector(toOther, 0.3).normalize();
+      const dir = toCam.addScaledVector(toOther, close ? 0 : 0.3).normalize(), fovT = camDef(b.name).fov * (has("tight_frame") ? 0.84 : 1);
+      const far = close ? Math.max(3.3, (sep / 2 + FACE_HEAD_HALF + 0.12) / (Math.tan(fovT * Math.PI / 360) * 9 / 16)) : 3.3;
       // plano medio: cabeza y torso hasta el cinturón, con hueco arriba para el titular (las cabezas de dibujo miden ~0,6 m)
-      c.position.copy(head).addScaledVector(dir, 3.3); c.position.y = 1.5; confine(c.position, room);
+      c.position.copy(head).addScaledVector(dir, far); c.position.y = 1.5; confine(c.position, room);
       c.fov = camDef(b.name).fov * (has("tight_frame") ? 0.84 : 1);   // el movimiento del beat (vértigo, cara) ya no manda en este plano
       c.lookAt(head.x, TALK_LOOK_Y, head.z); c.updateProjectionMatrix(); c.updateMatrixWorld();   // 1,34 dejaba la frente debajo del titular (jefe y novia, vídeos del 22-12)
     }
