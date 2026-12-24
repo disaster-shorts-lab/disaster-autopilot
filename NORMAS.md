@@ -96,3 +96,11 @@ Registro de mejoras y su estado: documento «Registro de mejoras» del proyecto 
 - **Más detalles automáticos (24-12-2026):** dar algo (`give` con `prop` y un segundo personaje sin objeto) lo entrega de mano a mano;
   si los dos llevan bebida y él hace `cheer`, brindan; al caerse (`fall`, `lie`) se le cae lo que lleva; `phone` deja el móvil a la oreja;
   `write` sin objeto saca una libreta. Si el titular nombra a alguien de `crowd_cast` («Mom», «Dad»), una flecha lo señala.
+
+## 9. Actuación de cuerpo entero (24-12-2026, automático)
+
+- **No hay que pedir nada en el guion:** el personaje pasa el peso de un pie al otro, dobla las rodillas, se inclina con el brazo que gesticula y
+  su `mood` se nota en el cuerpo (`render/src/Body.ts`). La cámara se acerca despacio. Los pies no se mueven del suelo.
+- **Pon el `mood` bueno:** ahora cambia cómo se mueve (fumado flota, enfadado resopla, triste solloza, asustado tiembla), no solo la cara.
+- **Revisar en movimiento:** `node tools/clip.mjs <props.json> <salida.mp4> <desde> <hasta>` (sin subir de 180 fotogramas por trozo).
+  Tras tocar poses: `tools/pose_pops.mjs`, `tools/stand_feet.mjs` y `tools/order_check.mjs` (este último debe dar 0).
