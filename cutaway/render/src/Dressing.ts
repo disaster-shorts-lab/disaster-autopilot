@@ -106,16 +106,27 @@ function floorMarks(A: O, k: O, stand: number, seed: number, big: boolean) {
   m.rotation.x = -Math.PI / 2; m.position.set(0, 0.011, stand - 0.4); m.receiveShadow = true; m.userData.plane = true; m.name = "marcas"; k.s.add(m);
 }
 
-/** Exterior: camino de tierra o arena con piedrecitas y manchas de hierba pintadas (plano). */
-function groundDetail(A: O, k: O, stand: number, seed: number, sandy: boolean) {
-  const m = canvasMesh(A, 7, 12, (c) => {
-    c.clearRect(0, 0, 256, 256);
-    c.fillStyle = sandy ? "rgba(190,150,90,.35)" : "rgba(150,115,70,.5)";
-    c.beginPath(); c.moveTo(88, 256); c.bezierCurveTo(96, 170, 150, 120, 140, 0); c.lineTo(118, 0); c.bezierCurveTo(124, 120, 70, 170, 52, 256); c.fill();
-    for (let i = 0; i < 70; i++) { const x = (Math.sin(i * 12.9 + seed) * .5 + .5) * 256, y = (Math.sin(i * 78.2 + seed) * .5 + .5) * 256;
-      c.fillStyle = sandy ? `rgba(120,90,50,${.2 + (i % 3) * .1})` : (i % 2 ? `rgba(40,110,40,${.25 + (i % 3) * .1})` : `rgba(110,100,90,${.35})`); c.beginPath(); c.ellipse(x, y, 3 + (i % 5) * 2, 2 + (i % 3), i, 0, Math.PI * 2); c.fill(); }
-  }, 256, 256);
-  m.rotation.x = -Math.PI / 2; m.position.set(0, 0.014, stand - 4.5); m.receiveShadow = true; m.userData.plane = true; m.name = "camino"; k.s.add(m);
+/** Huella de zapato en el suelo: suela y tacón (rx, ry en puntos de la calcomanía; `a` = hacia dónde anda). */
+const footprint = (c: CanvasRenderingContext2D, x: number, y: number, u: number, a: number, col: string) => { c.save?.(); c.translate?.(x, y); c.rotate?.(a); c.fillStyle = col;
+  c.beginPath(); c.ellipse(0, -0.055 * u, 0.052 * u, 0.092 * u, 0, 0, Math.PI * 2); c.fill(); c.beginPath(); c.ellipse(0, 0.105 * u, 0.04 * u, 0.045 * u, 0, 0, Math.PI * 2); c.fill(); c.restore?.(); };
+/** Exterior: por dónde se pasa. En la hierba, un caminito de losas; en la arena, un rastro de huellas; en la tierra, rodadas de coche (24-12-2026:
+ *  era una tira marrón que se cortaba en seco a los pies del protagonista, y salía también en azoteas, asfalto y playas). Va desde la cámara hasta el fondo. */
+function groundDetail(A: O, k: O, stand: number, seed: number, kind: SurfaceKind) {
+  if (kind !== "grass" && kind !== "sand" && kind !== "dirt") return;
+  const W = 7, L = 16, K = 3, u = 256 / W, H = Math.round(L * u), R = (i: number) => rnd(seed * 3 + i * 7.77);
+  const X = (z: number) => { const v = (z + 12) / 16; return 0.35 - 0.5 * v - 2.1 * v * v; };   // m: al fondo, detrás de él; delante, a su izquierda
+  const m = canvasMesh(A, W, L, (c) => {
+    c.scale?.(K, K); c.clearRect(0, 0, 256, H); const P = (z: number, dx = 0): [number, number] => [(X(z) + dx + W / 2) * u, (z + 12) * u], slope = (z: number) => Math.atan2(X(z - 0.2) - X(z + 0.2), 0.4);
+    if (kind === "grass") for (let i = 0, z = -11.6; z < 3.9; z += 0.62 + 0.1 * R(i), i++) {
+      const [x, y] = P(z, (i % 2 ? 0.13 : -0.13) + 0.08 * (R(i + 40) - 0.5)), rr = (0.23 + 0.07 * R(i + 80)) * u, n = 8, a0 = R(i + 90) * 3, q = Array.from({ length: n }, (_, j) => rr * (0.82 + 0.3 * R(i * 11 + j)));
+      const shape = (dx: number, dy: number, s1: number) => { c.beginPath(); for (let j = 0; j <= n; j++) { const a = a0 + (j / n) * Math.PI * 2, b = a - Math.PI / n, r0 = q[j % n] * s1, rb = Math.max(q[j % n], q[(j + n - 1) % n]) * s1 * 1.06; if (!j) c.moveTo(x + dx + Math.cos(a) * r0 * 1.12, y + dy + Math.sin(a) * r0); else c.quadraticCurveTo(x + dx + Math.cos(b) * rb * 1.12, y + dy + Math.sin(b) * rb, x + dx + Math.cos(a) * r0 * 1.12, y + dy + Math.sin(a) * r0); } };
+      shape(0, 1.6, 1.12); c.fillStyle = "rgba(20,60,20,.34)"; c.fill(); shape(0, 0, 1); c.fillStyle = "rgba(150,144,134,1)"; c.fill(); c.strokeStyle = "rgba(48,46,48,.9)"; c.lineWidth = 1.1; c.stroke(); shape(-0.4, -0.9, 0.82); c.fillStyle = i % 3 ? "rgba(206,200,188,1)" : "rgba(192,184,170,1)"; c.fill();
+      if (R(i + 60) < 0.4) { c.strokeStyle = "rgba(90,86,80,.7)"; c.lineWidth = 0.8; c.beginPath(); c.moveTo(x - rr * 0.4, y - rr * 0.2); c.lineTo(x + rr * 0.05, y + rr * 0.1); c.lineTo(x + rr * 0.3, y - rr * 0.05); c.stroke(); }
+    }
+    else if (kind === "sand") for (let i = 0, z = -11.6; z < 3.9; z += 0.4, i++) { const [x, y] = P(z, i % 2 ? 0.13 : -0.13); footprint(c, x + 0.5, y + 0.7, u, slope(z), "rgba(255,250,225,.5)"); footprint(c, x, y, u, slope(z), "rgba(132,96,48,.34)"); }
+    else for (const sd of [-0.62, 0.62]) for (let z = -11.8; z < 4; z += 0.16) { const [x, y] = P(z, sd); c.save?.(); c.translate?.(x, y); c.rotate?.(slope(z)); c.fillStyle = "rgba(70,44,20,.20)"; c.beginPath(); c.moveTo(-3.6, -1); c.lineTo(0, 0.8); c.lineTo(3.6, -1); c.lineTo(3.6, 1); c.lineTo(0, 2.8); c.lineTo(-3.6, 1); c.fill(); c.restore?.(); }
+  }, 256 * K, H * K);
+  m.rotation.x = -Math.PI / 2; m.position.set(0, 0.014, stand - 4); m.receiveShadow = true; m.userData.plane = true; m.name = "camino"; k.s.add(m);
 }
 
 /** Suelo de los LADOS en exteriores (20-12-2026): manchas, grietas y matices suaves en gris/oscuro/claro que valen para cualquier suelo
@@ -155,10 +166,10 @@ export function surfaceOf(text: string, indoor: boolean, ground?: number, floor?
 export function foreGround(A: O, k: O, stand: number, seed: number, kind: SurfaceKind, y = 0.016) {
   if (kind === "none") return;
   const R = (i: number) => rnd(seed * 7 + i * 13.37);
-  const m = canvasMesh(A, 8, 4.6, (c) => {
-    c.clearRect(0, 0, 512, 296);
+  const K = 3, m = canvasMesh(A, 8, 4.6, (c) => {   // K: tres veces más nítida; a 64 puntos por metro los bordes salían a escalones en primer término
+    c.scale?.(K, K); c.clearRect(0, 0, 512, 296);
     const dot = (x: number, y: number, rx: number, ry: number, col: string, a = 0) => { c.fillStyle = col; c.beginPath(); c.ellipse(x, y, rx, ry, a, 0, Math.PI * 2); c.fill(); };
-    const crack = (x: number, y: number, n: number, col: string) => { c.strokeStyle = col; c.lineWidth = 4; c.beginPath(); c.moveTo(x, y); for (let q = 0; q < n; q++) { x += 14 + R(x + q) * 18; y += (R(y + q * 3) - 0.5) * 26; c.lineTo(x, y); } c.stroke(); };
+    const crack = (x: number, y: number, n: number, col: string, lw = 4) => { c.strokeStyle = col; c.lineWidth = lw; c.beginPath(); c.moveTo(x, y); for (let q = 0; q < n; q++) { x += 14 + R(x + q) * 18; y += (R(y + q * 3) - 0.5) * 26; c.lineTo(x, y); } c.stroke(); };
     if (kind === "moon") {   // cráteres con su borde iluminado, polvo y huellas de bota
       for (let i = 0; i < 60; i++) dot(R(i) * 512, R(i + 60) * 296, 3 + R(i + 5) * 9, 2 + R(i + 6) * 5, i % 2 ? "rgba(255,255,255,.10)" : "rgba(0,0,0,.10)", R(i) * 3);
       for (let i = 0; i < 5; i++) { const x = 40 + R(i + 11) * 430, y = 40 + R(i + 21) * 220, r = 16 + R(i + 31) * 30; dot(x, y, r * 1.15, r * 0.66, "rgba(255,255,255,.24)"); dot(x, y - 2, r, r * 0.55, "rgba(30,32,48,.38)"); dot(x + r * 0.14, y + r * 0.1, r * 0.72, r * 0.36, "rgba(255,255,255,.08)"); }
@@ -168,11 +179,13 @@ export function foreGround(A: O, k: O, stand: number, seed: number, kind: Surfac
       for (let i = 0; i < 5; i++) { c.fillStyle = "rgba(0,0,0,.12)"; c.fillRect(R(i) * 440, R(i + 7) * 240, 50 + R(i + 3) * 50, 30 + R(i + 4) * 24); }
       for (let i = 0; i < 26; i++) dot(R(i + 100) * 512, R(i + 110) * 296, 6 + R(i + 120) * 14, 4 + R(i + 130) * 7, i % 2 ? "rgba(255,255,255,.07)" : "rgba(0,0,0,.08)", R(i)); dot(380, 200, 58, 20, "rgba(150,200,235,.28)"); dot(366, 194, 26, 7, "rgba(255,255,255,.30)");
     } else if (kind === "paved") {
-      for (let i = 0; i < 5; i++) crack(R(i) * 400, 40 + R(i + 9) * 220, 7, "rgba(0,0,0,.32)");
-      for (let i = 0; i < 4; i++) dot(60 + R(i + 20) * 390, 50 + R(i + 30) * 200, 40 + R(i + 40) * 40, 18 + R(i + 50) * 14, "rgba(20,20,30,.2)", R(i));   // manchas de aceite
-      for (let i = 0; i < 30; i++) dot(R(i + 100) * 512, R(i + 110) * 296, 8 + R(i + 120) * 16, 5 + R(i + 130) * 8, i % 2 ? "rgba(255,255,255,.08)" : "rgba(0,0,0,.09)", R(i));   // matices del asfalto
-      { dot(400, 210, 34, 34, "rgba(40,40,46,.55)"); c.strokeStyle = "rgba(120,120,128,.55)"; c.lineWidth = 3; for (let j = -2; j <= 2; j++) { c.beginPath(); c.moveTo(370, 210 + j * 11); c.lineTo(430, 210 + j * 11); c.stroke(); } }   // alcantarilla
-      c.fillStyle = seed % 3 ? "rgba(255,255,255,.34)" : "rgba(255,214,58,.38)"; c.fillRect(20, 244, 200, 16);   // raya pintada
+      // 24-12-2026 (vídeo del cubo de basura): las manchas de aceite eran óvalos oscuros de dos metros que parecían agujeros, y la alcantarilla, una sombra
+      for (let i = 0; i < 4; i++) crack(R(i) * 400, 40 + R(i + 9) * 220, 7, "rgba(0,0,0,.26)", 1.8);
+      for (let i = 0; i < 5; i++) { const x = 50 + R(i + 20) * 410, y = 40 + R(i + 30) * 215, r = 7 + R(i + 40) * 9; for (let j = 0; j < 5; j++) dot(x + (R(i * 9 + j) - 0.5) * r * 2, y + (R(i * 9 + j + 4) - 0.5) * r * 1.3, r * (0.35 + 0.5 * R(i * 9 + j + 2)), r * (0.25 + 0.35 * R(i * 9 + j + 7)), "rgba(20,20,30,.075)", R(i + j)); }   // goterones de aceite
+      for (let i = 0; i < 60; i++) dot(R(i + 100) * 512, R(i + 110) * 296, 1 + R(i + 120) * 2.6, 0.8 + R(i + 130) * 1.8, i % 2 ? "rgba(255,255,255,.20)" : "rgba(0,0,0,.16)", R(i));   // gravilla
+      { const X = 404, Y = 206; dot(X, Y, 24, 24, "rgba(18,20,30,.34)"); dot(X, Y, 22, 22, "rgba(124,130,146,.95)"); c.strokeStyle = "rgba(30,33,46,.9)"; c.lineWidth = 1.6; for (const r of [22, 18.4]) { c.beginPath(); c.arc(X, Y, r, 0, Math.PI * 2); c.stroke(); }
+        for (let a = -3; a <= 3; a++) for (let b = -3; b <= 3; b++) if (Math.hypot(a * 5, b * 5) < 16) { c.fillStyle = "rgba(30,33,46,.62)"; c.fillRect(X + a * 5 - 1.5, Y + b * 5 - 1.5, 3, 3); } c.strokeStyle = "rgba(255,255,255,.42)"; c.lineWidth = 1.3; c.beginPath(); c.arc(X, Y, 20.2, Math.PI * 1.05, Math.PI * 1.6); c.stroke(); }   // tapa de alcantarilla con su aro y su dibujo
+      c.fillStyle = seed % 3 ? "rgba(255,255,255,.5)" : "rgba(255,206,58,.62)"; c.fillRect(20, 246, 200, 11); for (let i = 0; i < 26; i++) { c.fillStyle = "rgba(110,114,128,.5)"; c.fillRect(20 + R(i + 300) * 198, 246 + R(i + 310) * 9, 1 + R(i + 320) * 5, 0.8 + R(i + 330) * 1.6); }   // raya pintada, con la pintura desgastada
       for (let i = 0; i < 8; i++) dot(R(i + 60) * 512, R(i + 70) * 296, 6, 4, ["rgba(255,255,255,.6)", "rgba(214,38,46,.6)", "rgba(240,200,60,.6)"][i % 3], R(i));   // chapitas y papelitos
     } else if (kind === "court") {
       c.strokeStyle = "rgba(255,255,255,.5)"; c.lineWidth = 8; c.beginPath(); c.moveTo(0, 230); c.lineTo(512, 230); c.stroke();
@@ -185,7 +198,7 @@ export function foreGround(A: O, k: O, stand: number, seed: number, kind: Surfac
           for (let p = 0; p < 5; p++) dot(x + 6 * Math.cos(p * 1.26), y + 4.5 * Math.sin(p * 1.26), 5, 3.6, col); dot(x, y, 3.5, 2.6, "#f2a21a"); } }
       for (let i = 0; i < 10; i++) dot(R(i + 60) * 512, R(i + 70) * 296, 12, 5.5, ["rgba(196,120,40,.8)", "rgba(220,170,50,.8)"][i % 2], R(i + 80) * 3);   // hojas caídas
     } else if (kind === "sand" || kind === "dirt") {
-      for (let i = 0; i < 10; i++) { const y = 296 - i * 30, x = 230 + (i % 2 ? 22 : -22) + i * 6; dot(x, y, 9, 15, "rgba(80,55,25,.2)"); }   // pisadas
+      for (let i = 0; i < 9; i++) { const y = 282 - i * 28, x = 300 + (i % 2 ? 9 : -9) + i * 9; footprint(c, x + 0.7, y + 1, 64, 0.3, "rgba(255,250,225,.4)"); footprint(c, x, y, 64, 0.3, "rgba(104,72,34,.34)"); }   // pisadas (eran óvalos de medio metro)
       for (let i = 0; i < 40; i++) dot(R(i) * 512, R(i + 9) * 296, 2 + R(i + 3) * 4, 1.5 + R(i + 4) * 3, kind === "sand" ? "rgba(255,245,220,.5)" : "rgba(90,70,50,.4)", R(i));
       if (kind === "sand") for (let i = 0; i < 4; i++) dot(80 + R(i + 50) * 360, 60 + R(i + 60) * 180, 7, 5, "rgba(255,200,190,.8)");   // conchas
       else {   // tierra: surcos de rastrillo, huellas de herradura y briznas de paja
@@ -194,7 +207,7 @@ export function foreGround(A: O, k: O, stand: number, seed: number, kind: Surfac
         c.strokeStyle = "rgba(232,200,90,.85)"; c.lineWidth = 2.5; for (let i = 0; i < 26; i++) { const x = R(i + 170) * 512, y = R(i + 180) * 296, a = R(i + 190) * 3; c.beginPath(); c.moveTo(x, y); c.lineTo(x + 16 * Math.cos(a), y + 16 * Math.sin(a)); c.stroke(); }
       }
     } else if (kind === "snow") {
-      for (let i = 0; i < 12; i++) { const y = 296 - i * 26, x = 200 + (i % 2 ? 18 : -18) + i * 9; dot(x, y, 8, 13, "rgba(120,140,180,.22)"); }
+      for (let i = 0; i < 11; i++) { const y = 284 - i * 27, x = 196 + (i % 2 ? 10 : -10) + i * 10; footprint(c, x + 0.8, y + 1.2, 68, 0.35, "rgba(255,255,255,.8)"); footprint(c, x, y, 68, 0.35, "rgba(96,124,176,.42)"); }
       for (let i = 0; i < 20; i++) dot(R(i) * 512, R(i + 9) * 296, 10 + R(i + 3) * 20, 4, "rgba(150,170,210,.12)", R(i));
     } else {   // interior
       for (let i = 0; i < 10; i++) dot(R(i) * 512, R(i + 9) * 296, 20 + R(i + 3) * 26, 3, "rgba(0,0,0,.08)", R(i + 5) * 3);   // rozaduras
@@ -202,7 +215,7 @@ export function foreGround(A: O, k: O, stand: number, seed: number, kind: Surfac
       // 23-12-2026: aquí se pintaba «un papel caído» de 36 × 48 px; estirado sobre 8 × 4,6 m era una hoja borrosa de medio metro en
       // primer término, en todos los interiores (vídeos reales del pavo y del banco). Fuera: quedan las rozaduras y el charco de luz.
     }
-  }, 512, 296);
+  }, 512 * K, 296 * K);
   m.rotation.x = -Math.PI / 2; m.position.set(0, y, stand + 2.3); m.receiveShadow = true; m.userData.plane = true; m.name = "suelo_delante"; k.s.add(m);
 }
 
@@ -401,6 +414,7 @@ export function dress(A: O, k: O, PROPS: Record<string, (A: O, k: O, x: number, 
   }
   added += sideFill(A, k, PROPS, b, seed, boxes, th, clear);
   added += walkers(A, k, PROPS, b, seed, boxes, th);
+  const hx2 = (v?: string) => (v && /^#?[0-9a-f]{6}$/i.test(v) ? parseInt(v.replace("#", ""), 16) : undefined);
   // suelo de delante (lo que más se ve vacío en vertical): alfombra, marcas pintadas o camino. Siempre plano (no tapa al personaje)
   const big = !law && /concourse|stadium|basketball|\bgym\b|promgym|garage|warehouse|parking|train station|terminal|hangar|\bserver|factory|bowling/i.test(text);
   if (b.indoor) {
@@ -408,8 +422,7 @@ export function dress(A: O, k: O, PROPS: Record<string, (A: O, k: O, x: number, 
     else rug(A, k, th.rug ?? GENERIC_IN.rug!, 0, b.stand - 0.2, 4.6, 3.2);
     added += wallDecor(A, k, b, seed, posterTheme(text));
     added += sideWallDecor(A, k, b, seed, posterTheme(text));
-  } else { groundDetail(A, k, b.stand, seed, /desert|beach|sand|dune/i.test(text)); sideGround(A, k, b.stand, seed); }
-  const hx2 = (v?: string) => (v && /^#?[0-9a-f]{6}$/i.test(v) ? parseInt(v.replace("#", ""), 16) : undefined);
+  } else { groundDetail(A, k, b.stand, seed, surfaceOf(text, false, hx2(p.ground), hx2(p.floor))); sideGround(A, k, b.stand, seed); }
   if (p.fore !== false) foreGround(A, k, b.stand, seed, surfaceOf(text, b.indoor, hx2(p.ground), hx2(p.floor)));   // "fore": false = el sitio pinta su propio suelo (pista de pickleball reglamentaria)
   if ((globalThis as O).__DRESS_LOG) console.log(`dress ${p.name}: tenía ${have}, añade ${added}`);
   boxes = []; void boxes;

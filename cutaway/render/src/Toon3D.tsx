@@ -221,8 +221,10 @@ class Kit {
     return g;
   }
   smoke(x: number, y: number, z: number, c = 0x8a8a8a, i = 0) {
-    const puffs = [0, 1, 2, 3, 4].map(() => { const m = new THREE.Mesh(new THREE.SphereGeometry(0.5, 14, 10), new THREE.MeshToonMaterial({ color: c, gradientMap: grad(), transparent: true, depthWrite: false })); m.userData.air = true; this.s.add(m); return m; });   // sin profundidad: la tinta no le dibuja borde
-    this.ups.push((t) => puffs.forEach((m, k) => { const p = (t * 0.25 + k / 5 + i * 0.13) % 1; m.position.set(x + 1.2 * p, y + 3.2 * p, z); m.scale.setScalar(0.4 + 1.3 * p); (m.material as THREE.MeshToonMaterial).opacity = 0.85 * (1 - p); }));
+    // bocanadas de dibujos (24-12-2026): nubecitas de varios lóbulos que salen pequeñas, suben ondulando y se deshacen; eran cinco discos translúcidos de casi dos metros
+    const N = 7, lob = mergeGeometries([[0, 0, 0.5], [0.42, -0.06, 0.36], [-0.4, -0.1, 0.34], [0.12, 0.34, 0.34], [-0.2, 0.24, 0.28]].map(([a, b, r]) => new THREE.SphereGeometry(r, 12, 9).translate(a, b, 0)), false)!;
+    const puffs = Array.from({ length: N }, () => { const m = new THREE.Mesh(lob, new THREE.MeshToonMaterial({ color: new THREE.Color(c).lerp(new THREE.Color(0xffffff), 0.35), gradientMap: grad(), transparent: true, depthWrite: false })); m.userData.air = true; this.s.add(m); return m; });   // sin profundidad: la tinta no le dibuja borde
+    this.ups.push((t) => puffs.forEach((m, k) => { const p = (t * 0.21 + k / N + i * 0.13) % 1, w = Math.sin(p * 6.5 + k * 1.9 + i); m.position.set(x + 0.5 * p * p + 0.16 * w * p, y + 2.4 * p, z + 0.01 * k); m.rotation.z = 0.5 * w + k; m.scale.setScalar(0.12 + 0.62 * Math.pow(p, 0.75)); (m.material as THREE.MeshToonMaterial).opacity = 0.62 * Math.min(1, p / 0.1) * Math.pow(1 - p, 1.25); }));
   }
 }
 
@@ -640,7 +642,8 @@ function scatter(k: Kit, gc: number, stand: number, near: number, free: THREE.Bo
   };
   // manchas de color en el suelo (sin relieve) y matas de 3 hojas finas
   const patch = new THREE.CircleGeometry(1, 10); patch.rotateX(-Math.PI / 2); patch.translate(0, 0.004, 0);
-  put(patch, shade(gc, 0.92), 260, [0.5, 1.8], 5, 1, 0, 0); put(patch, shade(gc, 1.06), 200, [0.4, 1.4], 23, 1, 0, 0);
+  if (groundKind(gc) === "paved") { const fix = new THREE.PlaneGeometry(1.5, 1).rotateX(-Math.PI / 2).translate(0, 0.004, 0); put(fix, shade(gc, 0.955), 26, [0.6, 1.5], 5, 1, 0, 0); }   // en el asfalto, parches de obra: los rodales de la hierba parecían sombras de nada
+  else { put(patch, shade(gc, 0.92), 260, [0.5, 1.8], 5, 1, 0, 0); put(patch, shade(gc, 1.06), 200, [0.4, 1.4], 23, 1, 0, 0); }
   const blade = (a: number) => { const g = new THREE.ConeGeometry(0.025, 0.26, 3); g.translate(0, 0.13, 0); g.rotateZ(a); return g; };
   const tuft = mergeGeos([blade(-0.35), blade(0), blade(0.4)].map((g, i) => g.translate((i - 1) * 0.04, 0, 0)));
   if (groundKind(gc) === "snow") { const rk = new THREE.DodecahedronGeometry(0.16, 0); rk.translate(0, 0.06, 0); put(rk, 0x8a8e96, 70, [0.5, 1.4], 91, 0.55); return; }   // nieve o hielo (cualquier blanco frío, no solo el tono exacto): ni hierba ni flores, solo alguna piedra asomando
