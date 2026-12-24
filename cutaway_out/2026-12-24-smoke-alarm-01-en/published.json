@@ -1,0 +1,20 @@
+{
+  "episode_id": "2026-12-24-smoke-alarm-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2cfe4aa67e7d5caa8a4dfa",
+      "cover_s": 2.67
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2cfe4bf3f624c49fd857e7",
+      "cover_s": 2.67
+    }
+  },
+  "due_at": "2026-12-24T13:00:12.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798110792/mayday/episodes/2026-12-24-smoke-alarm-01-en/2276ecf2345d6b988607.mp4"
+}
