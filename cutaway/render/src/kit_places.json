@@ -35275,7 +35275,8 @@
       "mood": "love",
       "focus": true,
       "fd": 5.0,
-      "fy": 1.25,
+      "y": 0.3,
+      "fy": 1.45,
       "talk": true
      }
     ],

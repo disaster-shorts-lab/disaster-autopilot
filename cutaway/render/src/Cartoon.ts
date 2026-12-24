@@ -80,6 +80,8 @@ export function cartoonPass(root: THREE.Object3D, p: P, t: number, rig: (q: P, t
   if (c.hands.length) {
     root.updateMatrixWorld(true);
     const ys = c.hands.map((h) => h.getWorldPosition(new THREE.Vector3()).y), top = Math.max(...ys);
+    // con toda la ropa puesta la bola ya lleva sus mangas: los brazos de dentro solo salen si los levanta por el cuello (asomaban las manos entre los jerséis)
+    const layers = String((p as { ride?: string }).ride ?? "").startsWith("clothes"); c.hands.forEach((h, i) => { const sh = h.parent?.parent; if (sh?.userData.armSide) sh.visible = !layers || ys[i] > sh.getWorldPosition(new THREE.Vector3()).y + 0.2; });
     c.hands.forEach((h, i) => {
       const r = HAND_RIG.get(h) as HandRig, raised = ys[i] >= top - 1e-3 && c.hands.length > 1 ? true : c.hands.length === 1;
       const five = HANDS.get(h);
@@ -146,6 +148,8 @@ export function buildMotes(scene: THREE.Scene) {
 const toon = (c: number, emissive = 0) => new THREE.MeshToonMaterial({ color: c, emissive: emissive ? c : 0x000000, emissiveIntensity: emissive });
 /** Material de nube de dibujos: claro, con la sombra del propio color (nunca gris sucio). */
 const puffMat = (c: number, glow = 0.42) => new THREE.MeshToonMaterial({ color: c, emissive: c, emissiveIntensity: glow });
+/** Lo que pasa en primer plano (humo, explosiones) lleva la línea gorda y los dos tonos de la gente, no la línea fina del fondo. Se marca el material porque estas piezas lo cambian sobre la marcha. */
+const bold = <M extends THREE.Material>(m: M): M => { if (has("cel_look")) m.defines = { ...(m.defines ?? {}), CEL_EXTRA: "" }; return m; };
 const ball = (r: number, m: THREE.Material) => new THREE.Mesh(new THREE.SphereGeometry(r, 14, 10), m);
 const rnd = (i: number, k: number) => { const v = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return v - Math.floor(v); };
 
@@ -388,6 +392,7 @@ export function buildRide(scene: THREE.Scene, kind: string) {
     { const colm = box(0.03, 0.42, 0.03, dark, -0.22, 0.86, 0.52); colm.rotation.x = -0.6; const sw = new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.022, 8, 18), dark); sw.position.set(-0.22, 1.04, 0.4); sw.rotation.x = -0.95; g.add(sw); }
     [[-0.5, 0.6], [0.5, 0.6], [-0.5, -0.6], [0.5, -0.6]].forEach(([x, z]) => { wheel(0.2, x, z); box(0.14, 0.05, 0.5, dark, x, 0.43, z); });
   }
+  if (has("cel_look")) castMaterials(g, new Set());   // va con él en primer plano: su misma luz y su misma línea
   const climb = kind === "truck" || kind === "bar" || kind === "table";   // subirse: sube en 0,5 s al empezar el beat
   return { lift, climb, update(on: boolean, X: number, Z: number, heading: number, dist: number) {
     g.visible = on; if (!on) return; g.position.set(X, 0, Z); g.rotation.y = kind === "jetski" ? heading : heading;   // la moto de agua siempre de perfil: así se lee
@@ -536,7 +541,7 @@ export function throwArc(from: THREE.Vector3, to: THREE.Vector3, bt: number, dur
 // ======================= Cuarta tanda (Luis, 19-12-2026 19:46: «otras 10 mejoras y añadidos visuales») =======================
 function glyphTex(txt: string, col: string, size = 128) {
   const cv = document.createElement("canvas"); cv.width = cv.height = size; const c = cv.getContext("2d")!;
-  c.font = `900 ${size * 0.78}px Arial`; c.textAlign = "center"; c.textBaseline = "middle"; c.lineWidth = size * 0.09; c.strokeStyle = "#ffffff";
+  c.font = `900 ${size * 0.78}px Arial`; c.textAlign = "center"; c.textBaseline = "middle"; c.lineWidth = size * 0.09; c.lineJoin = "round"; c.strokeStyle = "#ffffff";   // sin esquinas redondas, al corazón le salía un rabo de aguja
   c.strokeText(txt, size / 2, size * 0.54); c.fillStyle = col; c.fillText(txt, size / 2, size * 0.54);
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
@@ -581,7 +586,7 @@ export const sweatOn = (pose: string, mood: string) => mood === "scared" || pose
 /** 5. Explosión de dibujos (`fx: "boom"`): bola de fuego naranja que crece detrás, se vuelve humo negro y se va. */
 export function buildBoom(scene: THREE.Scene) {
   const g = new THREE.Group(); g.visible = false; g.userData.air = true; scene.add(g);
-  const cols = [0xffd23a, 0xff8a1a, 0xff3a1a], fire = cols.map((c) => new THREE.MeshToonMaterial({ color: c, emissive: c, emissiveIntensity: 0.8 })), smoke = [0x4a4a52, 0x5c5c66].map((c) => puffMat(c, 0.25));
+  const cols = [0xffd23a, 0xff8a1a, 0xff3a1a], fire = cols.map((c) => bold(new THREE.MeshToonMaterial({ color: c, emissive: c, emissiveIntensity: has("cel_look") ? 0.25 : 0.8 }))), smoke = [0x4a4a52, 0x5c5c66].map((c) => bold(puffMat(c, 0.25)));
   const balls = [...Array(14)].map((_, i) => { const b = new THREE.Mesh(cloudShape(i), fire[i % 3]); g.add(b); b.userData.d = new THREE.Vector3(rnd(i, 1) - 0.5, rnd(i, 2) * 0.8 + 0.1, rnd(i, 3) - 0.5).multiplyScalar(2.4); return b; });
   return { update(on: boolean, X: number, Z: number, side: number, bt: number) {
     const u = bt - 0.15; g.visible = on && u >= 0 && u < 1.8; if (!g.visible) return; g.position.set(X + side * 1.4, 0, Z - 1.6);
@@ -670,7 +675,7 @@ export function buildBreach(scene: THREE.Scene) {
 /** Nube de polvo de dibujos (24-12-2026): bolas que ruedan alrededor de quien se queda atrás; las de delante, bajas, para no taparle la cara. */
 export function buildDustCloud(scene: THREE.Scene, hide: Set<THREE.Material>) {
   const g = new THREE.Group(); g.userData.air = true; g.visible = false; scene.add(g); void hide;
-  const mats = [0xe6cfa4, 0xd9bd8c, 0xefdcb8].map((c) => puffMat(c));
+  const mats = [0xe6cfa4, 0xd9bd8c, 0xefdcb8].map((c) => bold(puffMat(c)));
   const puffs = [...Array(16)].map((_, i) => { const m = new THREE.Mesh(cloudShape(i), mats[i % 3]); g.add(m); return m; });
   return { update(on: boolean, X: number, Z: number, t: number) { g.visible = on; if (!on) return; g.position.set(X, 0, Z);
     puffs.forEach((m, i) => { const a = i * 2.39996 + t * 0.3, front = Math.sin(a) > 0, ph = (t * 0.42 + i * 0.137) % 1, r = 0.75 + 0.8 * ph;

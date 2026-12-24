@@ -20,7 +20,7 @@ import { build } from "esbuild"; import path from "node:path"; import { mkdtempS
 const ctx = new Proxy({}, { get: (_, k) => (k === "measureText" ? () => ({ width: 10 }) : () => {}), set: () => true });
 globalThis.document = { createElement: () => ({ width: 0, height: 0, getContext: () => ctx, style: {} }) };
 const out = path.join(mkdtempSync(path.join(os.tmpdir(), "cel-")), "s.mjs");
-await build({ stdin: { contents: 'export {__rigTest as R} from "./Toon3D"; export {cartoonHand, HANDS, JOINTS} from "./Limbs"; export {fingersFor, takePass, hatPass, setHatKit} from "./Cartoon"; export {tintActor, spirit, skeleton} from "./CelFx"; export {bushyTail, tailFor, earsFor} from "./Critter"; export {setUpgrades} from "./upgrades"; export * as THREE from "three";', resolveDir: path.resolve("src"), loader: "ts" }, bundle: true, platform: "node", format: "esm", outfile: out, logLevel: "error", jsx: "automatic",
+await build({ stdin: { contents: 'export {__rigTest as R} from "./Toon3D"; export {cartoonHand, HANDS, JOINTS} from "./Limbs"; export {fingersFor, takePass, hatPass, setHatKit} from "./Cartoon"; export {tintActor, spirit, skeleton} from "./CelFx"; export {bushyTail, tailFor, earsFor} from "./Critter"; export {headsApart, headsBack} from "./Heads"; export {skullOf} from "./Hats"; export {setUpgrades} from "./upgrades"; export * as THREE from "three";', resolveDir: path.resolve("src"), loader: "ts" }, bundle: true, platform: "node", format: "esm", outfile: out, logLevel: "error", jsx: "automatic",
   loader: { ".wasm": "binary", ".woff2": "dataurl", ".ttf": "dataurl", ".png": "dataurl", ".jpg": "dataurl" }, banner: { js: 'import {createRequire as __cr} from "node:module"; const require=__cr(import.meta.url);' } });
 const M = await import(pathToFileURL(out).href), { R, THREE } = M; M.setUpgrades(["clay_depth", "tight_frame", "cast_v2", "body_v2", "hero_body", "hd_3d", "cel_look"]);
 const res = { wind: {}, grips: {}, actors: {} }, V3 = () => new THREE.Vector3();
@@ -48,6 +48,12 @@ for (const w of [...Object.keys(who), ...cast]) { const k = new R.Kit(); k.s = n
     const rest = look("stand"), on = look("cross_arms"), off = look("stand"); res.cross[w] = { left: on[0].x, right: on[1].x, dy: Math.abs(on[0].y - on[1].y), back: Math.max(Math.abs(off[0].far - rest[0].far), Math.abs(off[1].far - rest[1].far)) }; } }
 // 7. la barba larga es una pieza con pliegues, y la suya de debajo encanece y vuelve
 { const k = new R.Kit(); k.s = new THREE.Scene(); const e = R.buildEarl3D(k); k.s.add(e.root); M.setHatKit(() => { const q = new R.Kit(); q.s = new THREE.Scene(); return q; }); let m = null; e.root.traverse((o) => { if (o.userData.beard) m = o; }); const c = () => m.material.color.getHexString(), a = c(); M.hatPass(e.root, "beard", 2); const b = c(); M.hatPass(e.root, undefined, 2); res.beard = [a, b, c()]; }
+// 8. dos abrazados (y un beso, y un cuchicheo): las calaveras se tocan, no se meten una en otra; y se deshace
+{ res.heads = {}; const pairs = [["rocco", "mocker"], ["earl", "mom"], ["earl", "brother"], ["earl", "santa"]]; for (const [a, b] of pairs) for (const [pa, pb] of [["hug", "hug"], ["stand", "whisper"], ["stand", "kiss"], ["stand", "stand"]]) {
+    const k = new R.Kit(); k.s = new THREE.Scene(); const A = who[a]()(k), B = a === "rocco" ? R.buildRocco3D(k, R.RACCOON_FAMILY[b]) : R.buildFamily3D(k, b); k.s.add(A.root); k.s.add(B.root); A.root.visible = B.root.visible = true; const gap = pa === "stand" && pb === "stand" ? 1.2 : 0.55;
+    A.pose({ fx: 0.3, mood: "happy", pose: pa, bt: 2, pair: 1, gap }, 2, 0, -gap / 2, 0); B.pose({ fx: 0.7, mood: "happy", pose: pb, bt: 2, pair: -1, gap }, 2, 0, gap / 2, 0);
+    const head = (r) => { let h = null; r.traverse((o) => { if (!h && o.userData.head) h = o; }); return h; }, ha = head(A.root), hb = head(B.root), sa = M.skullOf(ha), sb = M.skullOf(hb), at = (h, q) => { k.s.updateMatrixWorld(true); return h.localToWorld(q.c.clone()); }, rad = (h, q) => q.R * h.getWorldScale(V3()).x;
+    const part = () => at(ha, sa).distanceTo(at(hb, sb)) / (rad(ha, sa) + rad(hb, sb)), x0 = ha.parent.quaternion.toArray().join() + ha.position.toArray().join(), before = part(); M.headsApart(A.root, B.root); const after = part(); M.headsBack(A.root); M.headsBack(B.root); res.heads[`${a}+${b} ${pa}/${pb}`] = [before, after, x0 === ha.parent.quaternion.toArray().join() + ha.position.toArray().join()]; } }
 console.log("JSON" + JSON.stringify(res));
 """
 
@@ -146,6 +152,7 @@ def test_the_tail_and_the_ears_act(cel):
 
 
 def test_the_sign_leaves_the_pointing_hand_alone(cel):
+    assert cel["sign"][2] > 1.5                                                            # pegado al borde izquierdo no cabe al otro lado: más allá de la mano
     assert cel["sign"][0] == -1 and cel["sign"][1] == 1                                    # señala con la mano de la derecha: el «#@!», a la izquierda
 
 
@@ -160,3 +167,21 @@ def test_the_long_beard_is_one_piece(cel):
     a, b, c = cel["beard"]
     assert a != b and a == c, cel["beard"]
     assert "beardGeo(2.75" in src("Hats.ts") and "castMaterials(g, new Set())" in src("Cartoon.ts")
+
+
+def test_two_heads_never_go_into_each_other(cel):
+    """Al abrazarse, las dos caras se fundían en una de tres ojos (vídeo del vecino sin nombre, 24-12-2026)."""
+    for who, (before, after, undone) in cel["heads"].items():
+        assert after > 0.93, (who, before, after)
+        assert undone, who                                              # el tronco y el cuello vuelven a su sitio antes de la pose siguiente
+        if "stand/stand" in who:
+            assert abs(after - before) < 1e-6, (who, before, after)     # separados no se tocan
+    assert any(b < 0.85 for b, _, _ in cel["heads"].values())           # y el caso existe: sin esto, se metían
+    t = src("Toon3D.tsx")
+    assert "headsApart(e3.root, e2.root)" in t and "headsBack(e3.root); e3.pose(" in t and "headsBack(e2.root); e2.pose(" in t
+
+
+def test_nothing_pokes_through_what_he_is_in():
+    k, c = src("KitSets.ts"), src("Critter.ts")
+    assert "e.root.userData.boxed = true" in k and '"trashcan"' in c and '"chimney"' in c   # metido en un cubo o una chimenea, ni manos ni cola por la pared
+    assert "SHOULDER = 0.86" in src("Crowd3D.ts")                                           # en la misma fila del grupo, una cabeza de separación

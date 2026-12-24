@@ -7,7 +7,8 @@ import { buildCrowd, type CrowdView } from "./Crowd3D";
 import { howSeen, namedPieces, type Body, type Piece } from "./Named";
 import { clayArm, poseArm, strideArms, HAND_RIG } from "./ClayArms";
 import { ballTop, cartoonHand, HANDS, limb, rings } from "./Limbs";
-import { actEars, bushyTail } from "./Critter";
+import { actEars, bushyTail, TUCKED } from "./Critter";
+import { headsApart, headsBack } from "./Heads";
 import { expression, squash, moodBody } from "./Acting";
 import { drawLips, setGestureMouth, shapeLips } from "./ClaySpeech";
 import { drawEyes, faceSurface, setAsleep } from "./ClayEyes";
@@ -3433,7 +3434,9 @@ export const HELD_AT = new THREE.Vector3(); let heldOn = false, heldEats = false
 export const RIGHT_HAND = new Set(["eat", "drink", "phone", "give", "grab", "write", "throw", "thumbs_up", "salute", "punch"]);
 const aliasOf = (s: string) => POSE_ALIAS[s] ?? s;
 /** De qué lado sale el signo de la cara: lejos de la mano que levanta (24-12-2026: el «#@!» le tapaba el dedo con el que señalaba). */
-export function signSide(pose: string, fx: number): number { const r = RIG[aliasOf(pose)], base = fx > 0.5 ? -1 : 1; if (!r) return base; return r[2] > 95 && r[0] < 75 && fx >= 0.42 ? -1 : r[0] > 95 && r[2] < 75 && fx <= 0.58 ? 1 : base; }
+export function signSide(pose: string, fx: number): number { const ps = aliasOf(pose), r = RIG[ps], base = fx > 0.5 ? -1 : 1; if (!r) return base; const R = r[2] > 95, L = r[0] > 95 && ps !== "scream";
+  if (R && L) return base * 1.5;   // con los dos brazos en alto, por fuera de la mano
+  return R ? (fx >= 0.42 ? -1 : 1.55) : L ? (fx <= 0.58 ? 1 : -1.55) : base; }   // pegado al borde no cabe al otro lado: entonces, más allá de la mano
 const isEat = (pose?: string) => (POSE_ALIAS[pose ?? ""] ?? pose) === "eat";
 function chew(p: { pose?: string; bt: number; mood?: string }, open0: number) {
   const open = mouthFor(p, open0, POSE_ALIAS[p.pose ?? ""] ?? p.pose);   // reír, gritar, bostezar… con la boca abierta aunque no hable (24-12-2026)
@@ -4208,7 +4211,9 @@ function buildRocco3D(k: Kit, v: RaccoonVar = {}) {
   const body = k.group(0, 0, 0, root);
   const FUR = v.fur ?? 0x8e939c, DARK = 0x3a3d44, LIGHT = 0xe6e3da, HOOD = v.hood ?? 0x22a39a, SCARF = v.scarf === undefined ? 0xff8a1a : v.scarf;
   const HB = has("hero_body");   // propuesta 21-12-2026
-  const leg = (x: number) => { const hip = k.group(x, 0.62, 0, body); if (has("cel_look")) return hoseLeg(k, hip, 0.3, 0.26, FUR, [0.118, 0.102, 0.088], false, (knee) => roundShoe(k, knee, DARK, -0.31, 0.06, 0.068, 0.15)); const th = k.cyl(HB ? 0.115 : 0.1, HB ? 0.1 : 0.095, 0.3, FUR, 0, -0.15, 0, hip); th.castShadow = true;
+  // quien lleva uniforme o traje lo lleva entero (24-12-2026): por debajo de la americana asomaba el bajo blanco de la camisa, como unos calzoncillos
+  const PANTS = has("cel_look") ? ({ boss: 0x33363e, cop: 0x232e54, santa: HOOD, doctor: HOOD } as Record<string, number>)[v.role ?? ""] : undefined; if (PANTS !== undefined) hipPiece(k.mesh(pelvisGeo(0.29, 0.236, 0.035), PANTS, 0, 0.62, 0, 0, body));
+  const leg = (x: number) => { const hip = k.group(x, 0.62, 0, body); if (has("cel_look")) return hoseLeg(k, hip, 0.3, 0.26, PANTS ?? FUR, [0.118, 0.102, 0.088], false, (knee) => roundShoe(k, knee, DARK, -0.31, 0.06, 0.068, 0.15)); const th = k.cyl(HB ? 0.115 : 0.1, HB ? 0.1 : 0.095, 0.3, FUR, 0, -0.15, 0, hip); th.castShadow = true;
     const knee = k.group(0, -0.3, 0, hip); k.ball(HB ? 0.104 : 0.099, FUR, 0, 0, 0, knee);   /* rodilla redonda: doblada, los dos cilindros se veían partidos (24-12-2026) */ k.cyl(HB ? 0.1 : 0.095, HB ? 0.085 : 0.08, 0.26, FUR, 0, -0.13, 0, knee);
     if (HB) roundShoe(k, knee, DARK, -0.31, 0.06, 0.068, 0.15); else k.box(0.17, 0.08, 0.26, DARK, 0, -0.27, 0.06, 0.04, knee); return { hip, knee }; };
   const L = leg(-0.12), R = leg(0.12);
@@ -4235,7 +4240,7 @@ function buildRocco3D(k: Kit, v: RaccoonVar = {}) {
   const tail = k.group(0, 0.12, -0.2, torso), brush = has("cel_look") ? bushyTail(T(0xffffff), LIGHT, DARK, 1.02, 0.122) : null; if (brush) tail.add(brush.mesh);   // de una pieza y con humor (Critter.ts)
   if (!brush) for (let i = 0; i < 7; i++) { const a = -0.3 - i * 0.2; k.mesh(new THREE.SphereGeometry(0.1 - i * 0.004, 14, 10), i % 2 ? DARK : LIGHT, 0, -0.05 + i * 0.07 + Math.max(0, i - 3) * 0.03, -0.08 - i * 0.07 * Math.cos(a), 0.02, tail).scale.set(1, 1.25, 1); }
   const arm = (x: number) => {
-    const SL = has("cel_look") ? (v.role === "boss" ? 0x3a3e46 : v.role === "doctor" ? 0xf6f6f4 : null) : null;   // con chaqueta o bata, la manga es la de la chaqueta
+    const SL = has("cel_look") ? (v.role === "boss" ? 0x3a3e46 : v.role === "doctor" ? 0xf6f6f4 : v.role === "santa" ? HOOD : null) : null;   // con chaqueta o bata, la manga es la de la chaqueta
     if (has("clay_depth")) return clayArm(k, torso, x, 0.55, .28, SL ?? HOOD, SL ?? FUR, DARK);
     const sh = k.group(x, 0.55, 0, torso); k.cyl(0.07, 0.062, 0.28, HOOD, 0, -0.14, 0, sh);
     const el = k.group(0, -0.28, 0, sh); k.cyl(0.058, 0.05, 0.26, FUR, 0, -0.13, 0, el); const hand = k.ball(0.07, DARK, 0, -0.29, 0, el); return { sh, el, hand }; };
@@ -4337,7 +4342,7 @@ function buildRocco3D(k: Kit, v: RaccoonVar = {}) {
         LA.sh.rotation.set(0, 0, -deg(r[0]) * kk); LA.el.rotation.set(0, 0, -deg(r[1]) * kk); RA.sh.rotation.set(0, 0, deg(r[2]) * kk); RA.el.rotation.set(0, 0, deg(r[3]) * kk); relaxArms(LA, RA, r, kk);
       }
     }
-    if (brush) { const act = { pose: p.pose, mood: faceOf(p).mood, bt: p.bt, from: p.from, side: p.gap !== undefined ? -(p.pair ?? 1) : -1, turn: run || walk ? 0 : body.rotation.y }, b = jiggle(p, t); brush.update(act, t, b); actEars(ears, act, t, b); }
+    if (brush) { const act = { pose: p.pose, mood: faceOf(p).mood, bt: p.bt, from: p.from, side: p.gap !== undefined ? -(p.pair ?? 1) : -1, turn: run || walk ? 0 : body.rotation.y }, b = jiggle(p, t); brush.mesh.visible = !root.userData.boxed && !TUCKED.has(p.ride ?? ""); brush.update(act, t, b); actEars(ears, act, t, b); }
     else tail.rotation.set(0.15 * Math.sin(t * 2.4), 0.35 * Math.sin(t * (run ? 9 : 3.1)), 0);   // la cola no para
     actArms(p, LA, RA);   // brazos hacia delante de las acciones (beber, abrir la puerta, sentado)
     waddle(p, body, torso, L, R, LA, RA);   // andar de pato (21-12-2026)
@@ -5832,7 +5837,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ lapse, punch, lowTitle, name, t: t
       pickAt = null; pickLow = 1;
       if (hero.pose === "grab" && hero.prop && !insert) { const tops = (b.s.userData.tops ??= surfTops(b.s)) as THREE.Box3[]; pickAt = nearestTop(tops, w1.X, w1.Z); if (pickAt) pickLow = PICK_TABLE_BEND; }
       faceShot = move === "face" && !insert;
-      setAsleep(person?.pose === "sleep" || (fxKind === "zzz" && (POSE_ALIAS[String(posed.pose)] ?? posed.pose) === "lie")); e3.pose(posed, t, mouth, w1.X, w1.Z); setAsleep(false); setLieAcross(false); faceShot = false; pivot = new THREE.Vector3(w1.X, 1.0, w1.Z);
+      setAsleep(person?.pose === "sleep" || (fxKind === "zzz" && (POSE_ALIAS[String(posed.pose)] ?? posed.pose) === "lie")); headsBack(e3.root); e3.pose(posed, t, mouth, w1.X, w1.Z); setAsleep(false); setLieAcross(false); faceShot = false; pivot = new THREE.Vector3(w1.X, 1.0, w1.Z);
       if (bedAt) e3.root.position.y += bedAt.y;
       fitSeat(seat, e3.root, undefined, undefined, posed.pose === "stand_up");
       if (ride && person?.ride && !insert) { const c = Math.min(1, bt / 0.5); e3.root.position.y += ride.lift * (ride.climb ? c * c * (3 - 2 * c) : 1); }
@@ -5942,7 +5947,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ lapse, punch, lowTitle, name, t: t
       const takes = !!hero && hero.pose === "give" && !!hero.prop && !m2.prop && !insert;   // le están dando algo: lo recibe
       const toast2 = !!hero && hero.pose === "cheer" && DRINKS.has(hero.prop ?? "") && DRINKS.has(m2.prop ?? "") && !insert && hero.bt < TOAST_S;
       const p2 = toast2 ? { ...p2a, pose: "give" } : takes ? { ...p2a, pose: hero!.bt < GIVE_AT + GIVE_HOLD ? "give" : "talk", prop: hero!.bt >= GIVE_AT ? hero!.prop : undefined } : p2a;
-      e2.pose(p2, t, mouth2, w2.X, w2.Z); cartoonPass(e2.root, p2, t, rigFor); takePass(e2.root, p2.take, p2.bt, t); hatPass(e2.root, insert ? undefined : p2.hat, p2.bt); uprightProps(e2.root, t);
+      headsBack(e2.root); e2.pose(p2, t, mouth2, w2.X, w2.Z); cartoonPass(e2.root, p2, t, rigFor); takePass(e2.root, p2.take, p2.bt, t); hatPass(e2.root, insert ? undefined : p2.hat, p2.bt); uprightProps(e2.root, t);
       e2.root.rotation.z = hero?.pose === "shake" && hero.gap !== undefined && w1 && !insert ? -(Math.sign(w2.X - w1.X) || 1) * rocked("shake", hero.bt) : 0;   // le sacuden (24-12-2026)
       if (!person?.ride && person2?.ride) { ride?.update(!insert, w2.X, w2.Z, p2.turn ?? 0, 0); if (ride && !insert) e2.root.position.y += ride.lift; }
       fitSeat(seat2, e2.root, undefined, undefined, p2.pose === "stand_up");
@@ -6029,7 +6034,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ lapse, punch, lowTitle, name, t: t
     if (punch && !insert && !stF && !stS && !talkFocus && !move && !hero?.pov && !vista && !hero?.pole && cast.length && cast.length <= 2) punchIn(c, cast, PERSON_M * giantFrame(hero));   // corte de relleno = plano medio (con rótulos de franja también: lo decide InfoScene.bandOnly)
     if (vista && vista < 1 && !insert && cast.length) punchIn(c, cast, 0.7, 1 / vista);   // algo bajito se enseña de cerca
     if (noCaptions() && !insert && !vista && !hero?.pole && !hero?.pov && move !== "prop" && cast.length && giantK(hero) <= 1) punchIn(c, cast, PERSON_M, NOCAP_K);   // sin subtítulos, el personaje ocupa el hueco de abajo
-    if (!insert) { cheatToCamera(e3.root, c); if (e2) cheatToCamera(e2.root, c); }   // la cara, hacia el público (23-12-2026)
+    if (!insert) { cheatToCamera(e3.root, c); if (e2) cheatToCamera(e2.root, c); if (w1 && w2 && person2 && e2 && !stS) headsApart(e3.root, e2.root); }   // la cara, hacia el público (23-12-2026)
     if (!insert && !hero?.pov && !hero?.pole && move !== "prop") keepHeadsBelowTitle(c, [person ? e3.root : null, person2 && e2 ? e2.root : null], 1920, wide ? OVERLAY_SAFE_Y + (move === "face" ? FACE_BAND_LOW : 0) : lowTitle ? TITLE_CARD_SAFE_Y : undefined);   // nadie con la cabeza debajo del titular
     if (!insert && move === "prop" && heldEats && person) keepBrowsClear(c, e3.root);
     if (!insert && w1 && w2 && person2 && e2) { if (outOfShot(c, w1)) e3.root.visible = false; if (outOfShot(c, w2)) e2.root.visible = false; }   // en el primer plano de uno, del otro asomaba una mano suelta por el borde (24-12-2026)

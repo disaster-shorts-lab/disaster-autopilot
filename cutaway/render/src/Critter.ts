@@ -50,6 +50,8 @@ export function bushyTail(material: THREE.Material, light: number, dark: number,
   update({ pose: "stand", mood: "neutral", bt: 9 }, 0); return { mesh, update };
 }
 
+/** Metido en algo cerrado, la cola no asoma: atravesaba el cubo y los ladrillos. */
+export const TUCKED = new Set(["cart", "bumper", "golf", "chimney", "trashcan", "clothes", "clothes_big"]);
 /** Orejas: [hacia fuera, hacia atrás, estiradas]. Se suma a cómo están puestas en la cabeza. */
 export function earsFor(pose: string, mood: string): [number, number, number] {
   if (mood === "shock" || pose === "recoil") return [-0.2, 0, 1.28];
