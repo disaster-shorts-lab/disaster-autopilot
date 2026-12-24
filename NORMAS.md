@@ -121,3 +121,19 @@ Registro de mejoras y su estado: documento «Registro de mejoras» del proyecto 
   Uno nuevo se hace ahí, dentro de 1080 × 270, nunca encogiendo uno grande.
 - **Revisar en movimiento:** `node tools/clip.mjs <props.json> <salida.mp4> <desde> <hasta>` (sin subir de 180 fotogramas por trozo).
   Tras tocar poses: `tools/pose_pops.mjs`, `tools/stand_feet.mjs` y `tools/order_check.mjs` (este último debe dar 0).
+
+## 10. Personajes, ropa y línea de dibujo (24-12-2026, automático)
+
+- **Todos los vídeos de humor van a 30 imágenes por segundo**, también los de 45–60 s: medido a tamaño real, cuesta lo mismo que a 15.
+- **Una sola línea de tinta**, casi negra de cerca y suave a lo lejos, y los bordes se suavizan al final, con la tinta ya puesta. Las piezas
+  medio hundidas en otra (nariz, orejas, botones) no llevan cáscara que asome: si una pieza nueva deja un anillo alrededor, `line = 0`.
+- **Pelo, gorros y barbas salen de `Hair.ts`/`Roles.ts`**, nunca de medias esferas ni conos sueltos: `combHair` (corto, de punta, moño, coleta,
+  melena, calvo, afro), `mustache`, `beardGeo`, `bill` (visera), `policeCap`, `santaHat`.
+- **La ropa va posada en el cuerpo** (`Wear.ts`: `openCoat`, `patch`, `strap`, `stick`): nada de cajas pegadas al pecho.
+- **Se viste por papel, igual en los dos canales** (`Roles.ts`): policía con gorra de plato, corbata y placa; jefe con chaqueta y corbata; médico
+  con bata y fonendo; cajero con delantal; Papá Noel con gorro, barba y traje ribeteado; asalto con casco, gafas y chaleco. En grupos
+  (`crowd`) sale solo según el sitio: comisaría, oficina, laboratorio, tienda, coro, redada.
+- **La gente de fondo** (`figure` de un sitio del kit) lleva cara dibujada, peinado y ropa distintos en cada uno. Se puede fijar: `style`
+  (short, spiky, puff, bald, crop, long, bun, ponytail), `mood` (0 sonríe, 1 tranquilo, 2 boca abierta, 3 ceja levantada), `wear` (0 lisa,
+  1 chaqueta, 2 sudadera, 3 corbata, 4 rayas, 5 polo).
+

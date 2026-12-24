@@ -177,7 +177,7 @@ Luis vio «POV: You Got Cooked On Zaza» y dijo: «Me encanta, quiero que los v�
   EJÉRCITO DE CERVEZAS** (latas y botellas con cara, brazos y casco marchando en formación; usa `fans`/piezas en fila o construye la pieza
   `beer_soldier` como el `nacho_cop`). La espiral sube de «una cerveza más» hasta que el ejército es suyo (o le da un golpe de estado).
 - **GRÁFICOS AL MÁXIMO HOY (Luis, 14:46: «que los gráficos y los renders sean los mejores y más trabajados, que se vea una mejora hoy»)**:
-  el motor ya pone solo el 3D a 30 imágenes por segundo en los vídeos cortos (`smooth_30`, ≤ 55 palabras) y codifica con más calidad (crf 18).
+  el motor ya pone solo el 3D a 30 imágenes por segundo en los vídeos cortos (`smooth_30`; desde el 24-12-2026, en TODOS los de humor: a tamaño real cuesta lo mismo que a 15) y codifica con más calidad (crf 18).
   En el guion, usa todo lo nuevo: personajes que ANDAN y CORREN de verdad por el sitio (`walk`/`run` + `path`), en cada beat `mood` (12 caras) y pose con intención (`dance`/`fall`/`jump` donde encajen), `prop` en la mano,
   `weather`/`time_of_day` cuando pegue (noche de fiesta, lluvia), `drop` en el gag que irrumpe, y `upgrades` además de la del plan:
   `rim_light`, `impact_particles`, `squash_stretch` y `cartoon_face`. Escenarios RICOS: cada sitio con 10+ piezas, gente haciendo lo que se
