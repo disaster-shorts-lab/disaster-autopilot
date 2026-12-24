@@ -191,13 +191,21 @@ function build(A: O, p: KitPlace, name: string, z0: number, hx: number) {
   ROOM = p.indoor ? { z0, hx } : null; SNOWY = !p.indoor && surfaceOf(`${p.name} ${p.desc ?? ""}`, false, hex(p.ground, 0x7cc95a), p.floor ? hex(p.floor, 0x9a9a9e) : undefined) === "snow";
   PLACE = `${p.name} ${p.desc ?? ""}`;   // las pantallas echan lo que toca en este sitio
   const tuck = !!p.indoor && !deep && !p.size && hx > 2.8;
-  for (const [kind, x, z, ry, o1] of tuck ? [...p.props].sort((a, b) => Math.abs(a[1]) - Math.abs(b[1])) : p.props) {   // primero lo del centro, luego los lados
+  const fixed = ASIDE.get(name), made: Placed[] = [], sight = !fixed && k.s?.children && A.baseCam ? sightOf(A, name) : undefined;
+  for (const pr of tuck ? [...p.props].sort((a, b) => Math.abs(a[1]) - Math.abs(b[1])) : p.props) {   // primero lo del centro, luego los lados
+    const [kind, x, z, ry, o1] = pr;
     const f = PROPS[kind];
     if (!f) throw new Error(`${name}: objeto «${kind}» no existe en el kit (KitSets.ts → PROPS)`);
     const o = kind === "plant" ? { v: Math.abs(Math.round(x * 7 + z * 3)) % 3, ...(o1 ?? {}) } : o1;   // la misma planta aunque se arrime (su tamaño ya está medido)
-    const X = tuck && Math.abs(x) >= 2.2 && z > z0 && z < -0.9 && !o?.stay ? tuckIn(A, k, f, x, z, ry ?? 0, o ?? {}, z0) : x;   // en vertical solo se ven ±2 m: lo propio del sitio, arrimado al centro
+    const X = fixed ? fixed.get(pr) ?? x : tuck && Math.abs(x) >= 2.2 && z > z0 && z < -0.9 && !o?.stay ? tuckIn(A, k, f, x, z, ry ?? 0, o ?? {}, z0, sight) : x;   // en vertical solo se ven ±2 m: lo propio del sitio, arrimado al centro
     const Z = kind === "neon" && p.indoor && !ry && z - z0 < 0.32 ? z0 + 0.3 : z;   // colgado de la pared, no dentro de ella (salía a rayas)
+    const n0 = k.s?.children?.length ?? 0;
     withFaceLife(k, Math.round(x * 7 + z * 13), () => f(A, k, X, Z, ry ?? 0, o ?? {}));
+    if (k.s?.children) made.push({ pr, x: X, objs: k.s.children.slice(n0) });
+  }
+  if (sight) {   // nada delante de un cartel: si algo lo tapa, se monta otra vez con esa pieza a un lado
+    const xs = new Map<unknown, number>(made.map((m) => [m.pr, m.x])), moved = stepAside(A, name, made, p.indoor ? hx - 0.2 : 9);
+    ASIDE.set(name, xs); if (moved.size) { moved.forEach((x, pr) => xs.set(pr, x)); return build(A, p, name, z0, hx); }
   }
   // relleno automático si la franja que se ve detrás del protagonista está pobre (19-12-2026)
   const cam = A.CAMS[name] as { stand: number; pos?: [number, number, number] };
@@ -210,17 +218,55 @@ function build(A: O, p: KitPlace, name: string, z0: number, hx: number) {
   return A.camera(k, name);
 }
 
+/** NADA DELANTE DE UN CARTEL (24-12-2026, repaso entero del motor). Medido con rayos en los 546 sitios (`tools/sign_view.mjs`): en 90 algo
+ *  tapaba un texto —el carrito de maletas se comía el «ONE» de «ALASKA ONE WAY», la mesa media cara del póster—, y el texto suele ser el chiste.
+ *  Con la cámara del plano base, la pieza que tapa más de un 6 % de un cartel de verdad se aparta hacia fuera lo justo, si allí cabe y se
+ *  sigue viendo. Se mide una vez por sitio; el sitio se vuelve a montar con la pieza ya en su lugar (lo que se mueve se mueve desde ahí). */
+type Placed = { pr: unknown; x: number; objs: O[] };
+type Rect = { u0: number; u1: number; v0: number; v1: number; d: number };
+type Part = { b: O; r: Rect };
+export const ASIDE = new Map<string, Map<unknown, number>>();
+/** Lo que se ve de una pieza desde el plano base: sus trozos y sus carteles como rectángulos de pantalla (de −1 a 1) con su distancia. */
+function sightOf(A: O, name: string) {
+  const { THREE } = A, cam = A.baseCam(name), eye = cam.position, half = Math.tan((cam.fov * Math.PI) / 360) * cam.aspect;
+  const rect = (pts: O[]): Rect => { const q = pts.map((v) => { const d = v.distanceTo(eye), n = v.clone().project(cam); return { u: n.x, v: n.y, d }; }); return { u0: Math.min(...q.map((e) => e.u)), u1: Math.max(...q.map((e) => e.u)), v0: Math.min(...q.map((e) => e.v)), v1: Math.max(...q.map((e) => e.v)), d: Math.min(...q.map((e) => e.d)) }; };
+  const corners = (b: O, dx = 0) => [b.min.x + dx, b.max.x + dx].flatMap((x: number) => [b.min.y, b.max.y].flatMap((y: number) => [b.min.z, b.max.z].map((z: number) => new THREE.Vector3(x, y, z))));
+  const parts = (objs: O[]): Part[] => { const out: Part[] = []; objs.forEach((o) => { o.updateMatrixWorld(true); o.traverse((q: O) => { if (!q.isMesh || q.userData.plane || !q.visible || (q.parent?.isMesh && q.geometry === q.parent.geometry) || (q.material?.transparent && (q.material.opacity ?? 1) < 0.5)) return; const b = new THREE.Box3().setFromObject(q); if (!b.isEmpty()) out.push({ b, r: rect(corners(b)) }); }); }); return out; };
+  /** carteles de verdad (0,85 m o más, de cara y casi enteros en el cuadro) */
+  const signs = (objs: O[]): Rect[] => { const out: Rect[] = []; objs.forEach((o) => { o.updateMatrixWorld(true); o.traverse((q: O) => { if (typeof q.userData.texto !== "string" || q.userData.texto.trim().length < 3 || q.userData.noInk) return; const g = q.geometry.parameters, sc = q.getWorldScale(new THREE.Vector3()); if (g.width * sc.x < 0.85) return;
+    const nrm = new THREE.Vector3(0, 0, 1).transformDirection(q.matrixWorld), c = q.getWorldPosition(new THREE.Vector3()); if (nrm.dot(eye.clone().sub(c).normalize()) < 0.6) return;
+    const r = rect([[-1, -1], [1, 1], [-1, 1], [1, -1]].map(([a, b]) => q.localToWorld(new THREE.Vector3(a * g.width * 0.47, b * g.height * 0.42, 0)))); if (Math.min(r.u1, 1) - Math.max(r.u0, -1) > 0.6 * (r.u1 - r.u0) && r.v1 < 1.02) out.push(r); }); }); return out; };
+  /** trozos que quedan por delante de un cartel y, de 65 puntos del cartel, cuántos tapan (más de 3 = un 6 %) */
+  const before = (r: Rect, ps: Rect[]) => ps.filter((q) => q.d < r.d - 0.1 && q.u1 > r.u0 && q.u0 < r.u1 && q.v1 > r.v0 && q.v0 < r.v1);
+  const covers = (r: Rect, ps: Rect[]) => { const f = before(r, ps); let hit = 0; if (f.length) for (let a = 0; a < 13; a++) for (let b = 0; b < 5; b++) { const u = r.u0 + ((a + 0.5) / 13) * (r.u1 - r.u0), v = r.v0 + ((b + 0.5) / 5) * (r.v1 - r.v0); if (f.some((q) => u > q.u0 && u < q.u1 && v > q.v0 && v < q.v1)) hit++; } return hit; };
+  return { rect, corners, parts, signs, before, covers, eye, half };
+}
+function stepAside(A: O, name: string, made: Placed[], xMax: number): Map<unknown, number> {
+  const { THREE } = A, S = sightOf(A, name), out = new Map<unknown, number>();
+  const all = made.map((m) => { const parts = S.parts(m.objs), box = new THREE.Box3(); parts.forEach((q) => box.union(q.b)); return { ...m, box, parts }; }), signs = all.flatMap((m, i) => S.signs(m.objs).map((r) => ({ i, r })));
+  for (const { i, r } of signs) all.forEach((m, j) => { if (j === i || out.has(m.pr) || m.box.isEmpty()) return; const rs = m.parts.map((q) => q.r); if (S.covers(r, rs) < 4) return;
+    const front = S.before(r, rs), lo = Math.min(...front.map((q) => q.u0)), hi = Math.max(...front.map((q) => q.u1)), D = S.eye.z - (m.box.min.z + m.box.max.z) / 2, right = (lo + hi) / 2 > (r.u0 + r.u1) / 2, dx = (right ? r.u1 + 0.03 - lo : r.u0 - 0.03 - hi) * S.half * D;
+    if (Math.abs(dx) > 1.5 || Math.abs(m.x + dx) < Math.abs(m.x) - 0.05) return;   // hacia fuera; más de metro y medio sería otro sitio
+    const nb = m.box.clone().translate(new THREE.Vector3(dx, 0, 0)); if (nb.max.x > xMax || nb.min.x < -xMax) return;
+    const w = S.rect(S.corners(nb)), seen = Math.min(w.u1, 1) - Math.max(w.u0, -1); if (seen < Math.min(0.3 * (w.u1 - w.u0), 0.35)) return;   // que se siga viendo
+    if (all.some((o, q) => q !== j && !o.box.isEmpty() && o.box.intersectsBox(nb.clone().expandByScalar(-0.02)) && !o.box.intersectsBox(m.box))) return;
+    const moved = m.parts.map((q) => S.rect(S.corners(q.b, dx))); if (signs.some((g) => g.i !== j && g.i !== i && S.covers(g.r, moved) >= 4)) return;   // ni que tape otro cartel
+    out.set(m.pr, +(m.x + dx).toFixed(2)); });
+  return out;
+}
+
 /** LO PROPIO DEL SITIO, A LA VISTA (24-12-2026, repaso de los 468 escenarios): en unas 60 salas las piezas que dicen dónde estamos (el horno de la
  *  pizzería, los espejos de la peluquería, el piano de la casa encantada) estaban a ±3,5 m y el plano vertical solo enseña ±2 m en la pared
  *  del fondo: se veía una planta y una pared. Cada pieza de los lados se arrima al centro todo lo que puede sin tocar a las demás. */
-function tuckIn(A: O, k: O, f: PropFn, x: number, z: number, ry: number, o: O, z0: number): number {
+function tuckIn(A: O, k: O, f: PropFn, x: number, z: number, ry: number, o: O, z0: number, sight?: ReturnType<typeof sightOf>): number {
   const { THREE } = A, sg = Math.sign(x), n0 = k.s.children.length, u0 = k.ups.length, foc = k.focus;
   try { f(A, k, x, z, ry, o); } catch { return x; }
   const fresh = k.s.children.slice(n0) as O[], me = new THREE.Box3(); fresh.forEach((c) => { c.updateMatrixWorld(true); me.union(new THREE.Box3().setFromObject(c)); });
-  fresh.forEach((c) => c.removeFromParent()); k.ups.length = u0; k.focus = foc; if (me.isEmpty()) return x;
+  const mine = sight ? sight.parts(fresh) : []; fresh.forEach((c) => c.removeFromParent()); k.ups.length = u0; k.focus = foc; if (me.isEmpty()) return x;
+  const signs = sight ? sight.signs(k.s.children as O[]) : [], clearOf = (d: number) => !signs.length || (() => { const rs = mine.map((q) => sight!.rect(sight!.corners(q.b, d))); return !signs.some((r) => sight!.covers(r, rs) >= 4); })();   // ni por delante de un cartel (el carrito de maletas del aeropuerto, 24-12-2026)
   const others: O[] = []; for (const c of k.s.children as O[]) { if (!c.userData.kind) continue; c.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(c); if (!b.isEmpty()) others.push(b); }
   const inner = sg > 0 ? me.min.x : -me.max.x, least = z < -1.7 ? 0.35 : 1.1;   // la fila de delante no se mete detrás del protagonista
-  for (let to = least; to < inner - 0.05; to += 0.1) { const d = -sg * (inner - to), b = me.clone().translate(new THREE.Vector3(d, 0, 0)).expandByScalar(0.07); if (b.min.z < z0 + 0.1) b.min.z = z0 + 0.1; if (!others.some((q) => q.intersectsBox(b))) return x + d; }
+  for (let to = least; to < inner - 0.05; to += 0.1) { const d = -sg * (inner - to), b = me.clone().translate(new THREE.Vector3(d, 0, 0)).expandByScalar(0.07); if (b.min.z < z0 + 0.1) b.min.z = z0 + 0.1; if (!others.some((q) => q.intersectsBox(b)) && clearOf(d)) return x + d; }
   return x;
 }
 /** DOS RÓTULOS NUNCA UNO ENCIMA DE OTRO (24-12-2026, repaso entero del motor): en 19 sitios el cartel del local quedaba detrás de una pizarra,

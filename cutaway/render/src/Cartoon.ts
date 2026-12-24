@@ -133,7 +133,7 @@ function iconTex(kind: "heart" | "money") {
   else { c.fillStyle = "#3ad06a"; c.beginPath(); c.arc(64, 64, 56, 0, Math.PI * 2); c.fill(); c.lineWidth = 8; c.strokeStyle = "#1d1d22"; c.stroke(); c.fillStyle = "#fff"; c.font = "900 92px Arial"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("$", 64, 70); }
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
-type TakeRig = { g: THREE.Group; pop: THREE.Group[]; jaw: THREE.Group; steam: THREE.Mesh[]; icons: THREE.Mesh[][]; R: number; c: THREE.Vector3 };
+type TakeRig = { g: THREE.Group; pop: THREE.Group[]; jaw: THREE.Group; steam: THREE.Mesh[]; icons: THREE.Mesh[][]; R: number; c: THREE.Vector3; er: number; my: number; mz: number };
 /** Caja de la cabeza con lo que SE VE (sin los añadidos ocultos: ojos que saltan, mandíbula, sombreros…), o el centro sale desplazado. */
 function headBox(head: THREE.Object3D): THREE.Box3 {
   head.updateWorldMatrix(true, true);   // con los padres al día
@@ -146,14 +146,23 @@ function takeRig(head: THREE.Object3D): TakeRig {
   const c = head.worldToLocal(wc.clone()), R = (box.max.y - box.min.y) / 2 / ws;
   const g = new THREE.Group(); g.userData.addon = true; head.add(g); g.visible = false;
   const white = toon(0xffffff), black = toon(0x1d1d22), dark = toon(0x431020), pink = toon(0xf36c77), steamM = toon(0xf4f4f8);
-  const pop = [-1, 1].map((sd) => { const e = new THREE.Group(); e.position.set(c.x + sd * 0.33 * R, c.y + 0.12 * R, c.z + 0.8 * R); const w = ball(0.17 * R, white); e.add(w);
-    const pu = ball(0.08 * R, black); pu.position.z = 0.13 * R; e.add(pu); g.add(e); return e; });
-  const jaw = new THREE.Group(); jaw.position.set(c.x, c.y - 0.55 * R, c.z + 1.05 * R); g.add(jaw);
+  // 24-12-2026: iban a ojo, según la altura de la cabeza, que cuenta las orejas, el pelo y la gorra: a la madre le salían 12 cm por encima de los
+  // suyos, y debajo de los dólares se veían los ojos de verdad. Ahora, justo donde están pintados (faceSurface).
+  let F: { eyes: number[][]; r: number; mouth: number[] } | null = null, FM: THREE.Object3D | null = null; head.traverse((o) => { const f = (o as THREE.Mesh).geometry?.userData?.face; if (f && !F) { F = f; FM = o; } });
+  const loc = (p: number[]) => head.worldToLocal(FM!.localToWorld(new THREE.Vector3(p[0], p[1], p[2]))), real = F as { eyes: number[][]; r: number; mouth: number[] } | null;
+  const eye = real ? real.eyes.map(loc) : [-1, 1].map((sd) => new THREE.Vector3(c.x + sd * 0.33 * R, c.y + 0.12 * R, c.z + 0.8 * R));
+  const er = real ? (real.r * eye[0].distanceTo(eye[1])) / Math.hypot(real.eyes[0][0] - real.eyes[1][0], real.eyes[0][1] - real.eyes[1][1], real.eyes[0][2] - real.eyes[1][2]) : 0.155 * R;
+  const pop = eye.map((q) => { const e = new THREE.Group(); e.position.copy(q); e.userData.z = q.z; const w = ball(1.12 * er, white); e.add(w);
+    const pu = ball(0.52 * er, black); pu.position.z = 0.84 * er; e.add(pu);
+    const st = new THREE.Mesh(new THREE.CylinderGeometry(0.8 * er, 0.62 * er, 1, 14), white); st.rotation.x = Math.PI / 2; e.add(st); e.userData.st = st;   // el ojo sale estirado desde su cuenca: con la cabeza girada parecían dos bolas sueltas en el aire
+    g.add(e); return e; });
+  const jaw = new THREE.Group(); const lip = real ? loc(real.mouth) : null, my = lip ? lip.y : c.y - 0.5 * R, mz = lip ? lip.z + 0.14 : c.z + 1.05 * R; jaw.position.set(c.x, my, mz); g.add(jaw);
   const mouth = ball(0.42 * R, dark); mouth.scale.set(1, 1.7, 0.45); jaw.add(mouth); const tongue = ball(0.3 * R, pink); tongue.position.set(0, -0.45 * R, 0.1 * R); tongue.scale.set(1, 0.6, 0.5); jaw.add(tongue);
+  const teeth = new THREE.Mesh(new THREE.CapsuleGeometry(0.085 * R, 0.36 * R, 4, 12), white); teeth.rotation.z = Math.PI / 2; jaw.add(teeth);   // la fila de dientes de arriba: sin ella era una bola negra
   const steam = [...Array(10)].map((_, i) => { const m = ball(0.26 * R, steamM); g.add(m); m.userData.side = i % 2 ? 1 : -1; return m; });
-  const icons = (["heart", "money"] as const).map((k) => [-1, 1].map((sd) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(0.42 * R, 0.42 * R), new THREE.MeshBasicMaterial({ map: iconTex(k), transparent: true, alphaTest: 0.5, toneMapped: false }));   // alphaTest: las esquinas transparentes dejaban un cuadrado de tinta alrededor de cada ojo (24-12-2026)
-    m.position.set(c.x + sd * 0.33 * R, c.y + 0.12 * R, c.z + 1.02 * R); g.add(m); return m; }));
-  return { g, pop, jaw, steam, icons, R, c };
+  const icons = (["heart", "money"] as const).map((k) => eye.map((q) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(2.8 * er, 2.8 * er), new THREE.MeshBasicMaterial({ map: iconTex(k), transparent: true, alphaTest: 0.5, toneMapped: false }));   // alphaTest: las esquinas transparentes dejaban un cuadrado de tinta alrededor de cada ojo (24-12-2026)
+    m.position.set(q.x, q.y, Math.max(q.z + 0.75 * er, c.z + 0.95 * R)); g.add(m); return m; }));
+  return { g, pop, jaw, steam, icons, R, c, er, my, mz };
 }
 /** Escala vertical del aplastado: baja de golpe, se queda plano y vuelve con rebote a los 0,8 s. */
 export function flatScale(bt: number): number {
@@ -174,9 +183,9 @@ export function takePass(root: THREE.Object3D, take: string | undefined, bt: num
   rig.g.visible = !!take && take !== "flat";
   if (!rig.g.visible) return;
   const sp = popScale(bt), R = rig.R, c = rig.c;
-  rig.pop.forEach((e, i) => { e.visible = take === "eyes_pop"; e.position.z = c.z + 0.8 * R + (takeNear ? EYES_NEAR[0] : 1.6) * R * sp; e.scale.setScalar(0.7 + (takeNear ? EYES_NEAR[1] : 0.9) * sp + 0.05 * Math.sin(t * 30 + i)); });
+  rig.pop.forEach((e, i) => { e.visible = take === "eyes_pop"; const far = (takeNear ? EYES_NEAR[0] : 1.6) * rig.er * 6.4 * sp; e.position.z = (e.userData.z as number) + far; const st = e.userData.st as THREE.Mesh, k = 0.7 + (takeNear ? EYES_NEAR[1] : 0.9) * sp; st.scale.y = Math.max(0.001, far / k); st.position.z = -far / k / 2; e.scale.setScalar(0.7 + (takeNear ? EYES_NEAR[1] : 0.9) * sp + 0.05 * Math.sin(t * 30 + i)); });
   rig.jaw.visible = take === "jaw_drop";
-  if (take === "jaw_drop") { const ws = head.getWorldScale(new THREE.Vector3()).x, hy = head.getWorldPosition(new THREE.Vector3()).y; const drop = Math.min(JAW_DROP * R, Math.max(0, (hy - 0.15) / ws - 0.55 * R)) * sp; /* hasta el pecho (23-12-2026: con 2,2 llegaba por debajo de las rodillas y se leía como una mancha negra tapando el cuerpo) */ rig.jaw.position.y = c.y - 0.5 * R - drop / 2; rig.jaw.position.z = c.z + 1.05 * R; const H = drop + 0.4 * R; const [mo, tg] = rig.jaw.children; mo.scale.set(1, H / (0.84 * R), 0.45); tg.position.y = -H / 2 + 0.25 * R; }
+  if (take === "jaw_drop") { const ws = head.getWorldScale(new THREE.Vector3()).x, hy = head.getWorldPosition(new THREE.Vector3()).y; const drop = Math.min(JAW_DROP * R, Math.max(0, (hy - 0.15) / ws - 0.55 * R)) * sp; /* hasta el pecho (23-12-2026: con 2,2 llegaba por debajo de las rodillas y se leía como una mancha negra tapando el cuerpo) */ const H = drop + 0.4 * R; rig.jaw.position.y = rig.my + 0.14 * R - H / 2; rig.jaw.position.z = rig.mz; const [mo, tg, te] = rig.jaw.children; mo.scale.set(1, H / (0.84 * R), 0.45); tg.position.y = -H / 2 + 0.25 * R; te.position.set(0, H / 2 - 0.15 * R, 0.1 * R); }
   rig.steam.forEach((m, i) => { m.visible = take === "steam"; if (!m.visible) return; const u = ((t * 1.6 + i * 0.25) % 1); m.position.set(c.x + m.userData.side * (1.25 * R + 0.5 * R * u), c.y + 1.8 * R * u, c.z + 0.2 * R); m.scale.setScalar((0.7 + 1.6 * u) * (u > 0.8 ? (1 - u) * 5 : 1)); });
   rig.icons.forEach((pair, k) => pair.forEach((m, i) => { m.visible = take === (k ? "money_eyes" : "heart_eyes"); m.scale.setScalar(sp * (1 + 0.18 * Math.abs(Math.sin(t * 9 + i)))); }));
 }

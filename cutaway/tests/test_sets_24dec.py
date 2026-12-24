@@ -23,9 +23,9 @@ const require = createRequire(process.cwd() + "/package.json"), { build } = requ
 const ctx = new Proxy({}, { get: (_, k) => (k === "measureText" ? () => ({ width: 10 }) : () => {}), set: () => true });
 globalThis.document = { createElement: () => ({ width: 0, height: 0, getContext: () => ctx, style: {} }) };
 const file = path.join(mkdtempSync(path.join(os.tmpdir(), "rig-")), "r.mjs");
-await build({ stdin: { contents: 'export {__rigTest as R, initPhysics} from "./Toon3D"; export {setUpgrades} from "./upgrades"; export * as Cars from "./Cars"; export * as Sky from "./ClaySky"; export {handWorld} from "./Gestures"; export {faceTurn, nearOne} from "./Toon3D"; export {PROPS, kitPiece} from "./KitSets"; export * as Atmos from "./Atmos"; export * as THREE from "three";', resolveDir: path.join(process.cwd(), "src") }, bundle: true, platform: "node", format: "esm", outfile: file, logLevel: "error", jsx: "automatic",
+await build({ stdin: { contents: 'export {__rigTest as R, initPhysics} from "./Toon3D"; export {setUpgrades} from "./upgrades"; export * as Cars from "./Cars"; export * as Sky from "./ClaySky"; export {handWorld} from "./Gestures"; export {faceTurn, nearOne} from "./Toon3D"; export {takePass} from "./Cartoon"; export {PROPS, kitPiece} from "./KitSets"; export * as Atmos from "./Atmos"; export * as THREE from "three";', resolveDir: path.join(process.cwd(), "src") }, bundle: true, platform: "node", format: "esm", outfile: file, logLevel: "error", jsx: "automatic",
   loader: { ".wasm": "binary", ".woff2": "dataurl", ".ttf": "dataurl", ".png": "dataurl", ".jpg": "dataurl" }, banner: { js: 'import {createRequire as __cr} from "node:module"; const require=__cr(import.meta.url);' } });
-const { R, initPhysics, setUpgrades, Cars, Sky, Atmos, PROPS, kitPiece, THREE, handWorld, faceTurn, nearOne } = await import(pathToFileURL(file).href);
+const { R, initPhysics, setUpgrades, Cars, Sky, Atmos, PROPS, kitPiece, THREE, handWorld, faceTurn, nearOne, takePass } = await import(pathToFileURL(file).href);
 await initPhysics(); setUpgrades(["clay_depth", "tight_frame", "cast_v2", "body_v2", "hero_body", "hd_3d"]);
 const Duo = { handWorld, faceTurn, nearOne }, out = {}, V = (o) => new THREE.Box3().setFromObject(o); void V;
 """ + code + "\nconsole.log(JSON.stringify(out));"], cwd=RENDER, capture_output=True, text=True)
@@ -226,4 +226,31 @@ def test_signs_go_over_the_ink():
     assert cart.count("overInk(scene, s)") == 2 and "function drawSign(" in cart and "alphaTest: 0.5, toneMapped: false" in cart
     render = TOON[TOON.index("function renderCavity("):][:3200]
     assert "c.layers.set(OVER_INK)" in render and "c.layers.mask = mask" in render and "c.layers.enable(OVER_INK)" in TOON
+
+
+def test_nothing_stands_in_front_of_a_sign():
+    """El carrito de maletas tapaba «ONE» en «ALASKA ONE WAY» y la mesa, medio póster: las piezas se arriman al centro sin ponerse delante de un
+    cartel, y la que lo tapa se aparta. `tools/sign_view.mjs` lo mide con la cámara de verdad."""
+    assert "function stepAside(" in KIT and "clearOf(d)" in KIT and (RENDER / "tools/sign_view.mjs").exists()
+    p = subprocess.run(["node", "tools/sign_view.mjs", "--only", "toon_waveport,toon_heroposter,toon_dispatch911house"], cwd=RENDER, capture_output=True, text=True)
+    assert "3 sitios, 0 letreros tapados" in p.stdout, p.stdout[-600:] + p.stderr[-600:]
+
+
+def test_eyes_pop_where_the_eyes_are():
+    """Ojos saltones, corazones y dólares salían según la altura de la cabeza (orejas, moño y gorra incluidos): a la madre, 12 cm por encima."""
+    out = rig("""
+for (const [n, mk] of [["earl", (k) => R.buildEarl3D(k)], ["rocco", (k) => R.buildRocco3D(k)], ["mom", (k) => R.buildFamily3D(k, "mom")]]) {
+  const k = new R.Kit(), e = mk(k), p = { fx: 0.5, mood: "shock", pose: "stand", bt: 0.5, take: "money_eyes" }; e.pose(p, 1, 0, 0, 0); takePass(e.root, "money_eyes", 0.5, 1); k.s.updateMatrixWorld(true);
+  let F, M; const icons = []; e.root.traverse((o) => { if (o.geometry?.userData.face) { F = o.geometry.userData.face; M = o; } if (o.isMesh && o.visible && o.parent?.userData.addon && o.geometry.type === "PlaneGeometry") icons.push(o); });
+  const eyes = F.eyes.map((q) => M.localToWorld(new THREE.Vector3(...q))), at = icons.map((o) => o.getWorldPosition(new THREE.Vector3()));
+  out[n] = eyes.map((q) => Math.min(...at.map((v) => Math.hypot(v.x - q.x, v.y - q.y)))); }""")
+    for who, d in out.items():
+        assert max(d) < 0.05, (who, d)
+
+
+def test_hand_props_are_redrawn():
+    """Los objetos de mano que no se leían (regalo con dos asas, perrito de capas, cinta como una bola gris…) se dibujan en HandProps.ts."""
+    for f in ("burger", "hotdog", "taco", "coffee", "foamFinger", "football", "ductTape", "scanner", "gift"):
+        assert f"HP.{f}(k, " in TOON, f
+    assert "HP.steamPuff(o, i)" in TOON and "function billMat()" in TOON
 
