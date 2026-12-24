@@ -2,6 +2,8 @@ import * as THREE from "three";
 import { FALL_AT } from "./Gestures";
 import { cloudShape, dropGeo, flameGeo, puffScale, streakGeo } from "./FxShapes";
 import { HAND_RIG } from "./ClayArms";
+import { buildHats, skullOf } from "./Hats";
+import type { Tailor } from "./Roles";
 const MEMO = new WeakMap<THREE.Object3D, Record<string, unknown>>();   // cachés por personaje (fuera de userData: clonable)
 const memo = <T,>(o: THREE.Object3D, k: string, f: () => T): T => { const m = MEMO.get(o) ?? {}; MEMO.set(o, m); if (!(k in m)) m[k] = f(); return m[k] as T; };
 
@@ -782,6 +784,9 @@ export function buildStepDust(scene: THREE.Scene) {
 /** Sombreros y gafas (campo `hat` de la mascota, 19-12-2026): cowboy, chef, party, helmet (casco de astronauta), grad (birrete),
  *  sunglasses. Van pegados a la cabeza (siguen cada gesto); salvo las gafas, sustituyen a la gorra mientras duran. */
 export const HATS = ["cowboy", "chef", "party", "helmet", "grad", "sunglasses", "santa", "armor", "crown"] as const;
+/** Con qué se construyen los sombreros (el Kit de Toon3D: mismo material y mismo contorno que el resto del cuerpo). */
+let hatKit: (() => Tailor) | null = null;
+export const setHatKit = (f: () => Tailor) => { hatKit = f; };
 export function hatPass(root: THREE.Object3D, hat: string | undefined, bt: number) {
   const head = memo(root, "head", () => { let h: THREE.Object3D | null = null; root.traverse((o) => { if (!h && o.userData.head) h = o; }); return h as THREE.Object3D | null; });
   if (!head) return;
@@ -793,25 +798,7 @@ export function hatPass(root: THREE.Object3D, hat: string | undefined, bt: numbe
     const box = headBox(head), ws = head.getWorldScale(new THREE.Vector3()).x, c = head.worldToLocal(box.getCenter(new THREE.Vector3())), R = (box.max.y - box.min.y) / 2 / ws;
     const top = c.y + 0.55 * R, mk = (): THREE.Group => { const g = new THREE.Group(); g.userData.addon = true; g.position.set(c.x, top, c.z); g.visible = false; head.add(g); return g; };
     const out: Record<string, THREE.Object3D> = {};
-    { const g = mk(); const brown = toon(0x8a5a2a); const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.62 * R, 0.62 * R, 0.04 * R, 28), brown); brim.scale.z = 0.8; g.add(brim);
-      const crown = new THREE.Mesh(new THREE.CylinderGeometry(0.3 * R, 0.36 * R, 0.42 * R, 20), brown); crown.position.y = 0.21 * R; g.add(crown);
-      const band = new THREE.Mesh(new THREE.CylinderGeometry(0.365 * R, 0.365 * R, 0.07 * R, 20), toon(0x3a2a14)); band.position.y = 0.05 * R; g.add(band); out.cowboy = g; }
-    { const g = mk(); const w = toon(0xffffff); const band = new THREE.Mesh(new THREE.CylinderGeometry(0.38 * R, 0.38 * R, 0.25 * R, 20), w); band.position.y = 0.1 * R; g.add(band);
-      [[0, 0.42, 0], [-0.22, 0.36, 0.05], [0.22, 0.36, 0.05], [0, 0.36, -0.2]].forEach(([x, y, z]) => { const p = ball(0.26 * R, w); p.position.set(x * R, y * R, z * R); g.add(p); }); out.chef = g; }
-    { const g = mk(); const cone = new THREE.Mesh(new THREE.ConeGeometry(0.34 * R, 0.95 * R, 20), toon(0xff3a8a)); cone.position.y = 0.47 * R; cone.rotation.z = 0.15; g.add(cone);
-      const pom = ball(0.08 * R, toon(0xffd23a)); pom.position.set(-0.07 * R, 0.96 * R, 0); pom.scale.setScalar(1.5); g.add(pom); out.party = g; }
-    { const g = mk(); g.position.y = c.y; const glass = new THREE.Mesh(new THREE.SphereGeometry(1.12 * R, 24, 18), new THREE.MeshToonMaterial({ color: 0xbfe6ff, transparent: true, opacity: 0.32, depthWrite: false })); g.add(glass);
-      const ring = new THREE.Mesh(new THREE.TorusGeometry(0.75 * R, 0.08 * R, 10, 28), toon(0xe8e8ee)); ring.rotation.x = Math.PI / 2; ring.position.y = -0.85 * R; g.add(ring); out.helmet = g; }
-    { const g = mk(); const blk = toon(0x1d1d22); const cap0 = new THREE.Mesh(new THREE.CylinderGeometry(0.34 * R, 0.36 * R, 0.16 * R, 20), blk); g.add(cap0);
-      const board = new THREE.Mesh(new THREE.BoxGeometry(0.85 * R, 0.04 * R, 0.85 * R), blk); board.position.y = 0.1 * R; board.rotation.y = Math.PI / 4; g.add(board);
-      const tas = ball(0.05 * R, toon(0xffd23a)); tas.position.set(0.3 * R, 0.08 * R, 0.3 * R); g.add(tas); out.grad = g; }
-    { const g = mk(); g.position.set(c.x, c.y + 0.12 * R, c.z + 0.98 * R); const blk = toon(0x111114);
-      [-1, 1].forEach((sd) => { const l = new THREE.Mesh(new THREE.BoxGeometry(0.34 * R, 0.2 * R, 0.04 * R), blk); l.position.x = sd * 0.2 * R; g.add(l); });
-      const br = new THREE.Mesh(new THREE.BoxGeometry(0.1 * R, 0.04 * R, 0.03 * R), blk); g.add(br); out.sunglasses = g; }
-    { const g = mk(); const red = toon(0xd6262e), w = toon(0xf6f6f2);   // gorro de Papá Noel (21-12-2026): cono rojo caído, ribete blanco y borla
-      const brim = new THREE.Mesh(new THREE.TorusGeometry(0.4 * R, 0.1 * R, 10, 26), w); brim.rotation.x = Math.PI / 2; g.add(brim);
-      const cone = new THREE.Mesh(new THREE.ConeGeometry(0.4 * R, 1.0 * R, 22), red); cone.position.set(0.12 * R, 0.42 * R, -0.05 * R); cone.rotation.z = -0.5; g.add(cone);
-      const pom = ball(0.14 * R, w); pom.position.set(0.55 * R, 0.72 * R, -0.08 * R); g.add(pom); out.santa = g; }
+    const skull = skullOf(head); if (skull && hatKit) Object.assign(out, buildHats(hatKit(), head, skull));   // a la medida de la calavera (24-12-2026)
     { const g = mk(); g.position.y = c.y; const cb = toon(0xc49a62), tp = toon(0xa8adb5);   // casco de la armadura casera (22-12-2026): caja con la cara al aire
       const X = 1.08 * R, Y0 = -0.62 * R, Y1 = 1.0 * R, Z0 = -1.02 * R, Z1 = 1.04 * R, th = 0.05 * R, hy = Y1 - Y0, dz = Z1 - Z0;
       const box = (w: number, h: number, d: number, x: number, y: number, z: number, m = cb) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); b.position.set(x, y, z); g.add(b); return b; };
@@ -824,12 +811,6 @@ export function hatPass(root: THREE.Object3D, hat: string | undefined, bt: numbe
       const tipB = ball(0.07 * R, toon(0x3ad06a)); tipB.position.set(0.62 * R, Y1 + 0.69 * R, -0.3 * R); g.add(tipB);
       const lamp = new THREE.Mesh(new THREE.CylinderGeometry(0.1 * R, 0.08 * R, 0.4 * R, 12), toon(0x2a2a30)); lamp.rotation.x = Math.PI / 2; lamp.position.set(-X - 0.1 * R, 0.55 * R, 0.4 * R); g.add(lamp);   // linterna pegada con cinta
       box(0.06 * R, 0.24 * R, 0.24 * R, -X - 0.03 * R, 0.55 * R, 0.4 * R, tp); out.armor = g; }
-    { const g = mk(); const gold = toon(0xf2c22a);   // corona de rey (23-12-2026): aro dorado con puntas, bolitas y piedras rojas
-      const ring = new THREE.Mesh(new THREE.CylinderGeometry(0.4 * R, 0.4 * R, 0.22 * R, 24, 1, true), gold); ring.position.y = 0.06 * R; (ring.material as THREE.Material).side = THREE.DoubleSide; g.add(ring);
-      for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2, sp = new THREE.Mesh(new THREE.ConeGeometry(0.1 * R, 0.3 * R, 4), gold); sp.position.set(Math.sin(a) * 0.38 * R, 0.3 * R, Math.cos(a) * 0.38 * R); g.add(sp);
-        const tip = ball(0.045 * R, gold); tip.position.set(Math.sin(a) * 0.38 * R, 0.47 * R, Math.cos(a) * 0.38 * R); g.add(tip);
-        const gem = ball(0.05 * R, toon(i % 2 ? 0xd6262e : 0x2a6ad6)); gem.position.set(Math.sin(a) * 0.405 * R, 0.06 * R, Math.cos(a) * 0.405 * R); g.add(gem); }
-      g.rotation.z = -0.12; out.crown = g; }
     return out;
   });
   if (cap) cap.visible = !hat || hat === "sunglasses";

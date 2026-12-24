@@ -34,7 +34,7 @@ import { leafShape } from "./FxShapes";
 import { carryOffset, FALL_AT, FREE_HANDS, handWorld, HOP_W, JAB_T0, jabHit, mouthFor, POLE_GRIP, SHOVE_AT, SNEAK_W, SOLO, SPEAK_POSES, SPEAK_PROPS } from "./Gestures";
 import { frameCast, followIn, BIG, keepHeadsBelowTitle, setWideFrame, punchIn, TITLE_CARD_SAFE_Y, OVERLAY_SAFE_Y, noCaptions, NOCAP_K } from "./Framing";
 import { buildJets, flyLift, flyTilt } from "./Flight";
-import { hatPass, OVER_INK, buildPow, SMASH_AT, buildBirds, buildStepDust, buildClones, buildCostumes, BOOM_AT, buildBoom, buildShock, buildSoul, buildStream, buildStink, buildFeetFx, buildBreach, buildDustCloud, buildSweat, buildThink, buildZap, STREAMS, sweatOn, buildCrack, buildDizzy, buildEmanata, buildFireworks, buildMotes, buildPoof, buildRide, buildSmash, buildSpeed, cartoonPass, crackAt, dizzyOn, headWorld, popScale, takePass, setTakeNear, throwArc, throwHit, THROW_AT } from "./Cartoon";
+import { hatPass, setHatKit, OVER_INK, buildPow, SMASH_AT, buildBirds, buildStepDust, buildClones, buildCostumes, BOOM_AT, buildBoom, buildShock, buildSoul, buildStream, buildStink, buildFeetFx, buildBreach, buildDustCloud, buildSweat, buildThink, buildZap, STREAMS, sweatOn, buildCrack, buildDizzy, buildEmanata, buildFireworks, buildMotes, buildPoof, buildRide, buildSmash, buildSpeed, cartoonPass, crackAt, dizzyOn, headWorld, popScale, takePass, setTakeNear, throwArc, throwHit, THROW_AT } from "./Cartoon";
 import { has, cutFix } from "./upgrades";
 import { installKitSets, kitPiece, ALARM, BEAT, CROWD, WEATHER, type CrowdUp } from "./KitSets";
 import { animateStage, buildStage, fitStage, placeStage, stageFocus, stageStep, STAGES } from "./Stage3D";
@@ -695,7 +695,7 @@ function mergeStatic(k: Kit) {
   const pieceC = new Map<THREE.Object3D, THREE.Object3D | null>();
   const pieceOf = (m: THREE.Mesh): THREE.Object3D | null => {
     let top: THREE.Object3D = m; while (top.parent && top.parent !== k.s) top = top.parent;
-    if (top === m || !top.userData.kind || top.parent !== k.s) return null;
+    if (top === m || !(top.userData.kind || top.userData.wallSign) || top.parent !== k.s) return null;   // los cuadros también (24-12-2026): el marco se fundía con el resto y, al quitar el cuadro de detrás del titular, quedaba una tabla marrón vacía en la pared
     if (!pieceC.has(top)) pieceC.set(top, span(top) <= 6 && (inZone(top) || top.userData.wallSign || top.userData.kind === "sign") ? top : null);   // el letrero de pared siempre es pieza propia: se oculta bajo el titular
     const t = pieceC.get(top); if (!t) return null;
     if (!(top.children.length > 3 && span(top) > 2)) return top;
@@ -2880,7 +2880,18 @@ const SETS: Record<string, () => Built> = { toon_suburb: () => suburb(), toon_dr
 // Kit de escenarios (Luis, 14-12-2026): 80 sitios descritos como datos (kit_places.json) y construidos con piezas a escala (KitSets.ts)
 /** Cámara del plano base de un sitio, con el protagonista en el centro: para colocar las piezas según lo que se ve de verdad. */
 function baseCam(name: string): THREE.PerspectiveCamera { const cam = new THREE.PerspectiveCamera(30, W / H, 0.1, 900), f = fitPerson(name, 0.33), at = personWorld(name, 0.5, 0.33, 0, 0); poseCamera(cam, camDef(name), 0, f.dy, 0); frameCast(cam, [at], 1.98); cam.updateMatrixWorld(); return cam; }
-installKitSets({ THREE, Kit, camera, baseCam, label, T, shade, flat, tiles, wallWithHoles, skyDome, streetLamp, policeCar, SETS, CAMS, ROOMS, INDOOR, SUN, HORIZON, BARE });
+/** Un personaje del reparto (con su cuerpo, su cara y sus gestos) para ponerlo dentro de un sitio: pieza `actor` del kit (24-12-2026). `t` = tiempo
+ *  del plano; hace su pose en bucle. */
+function setActor(k: Kit, who: string, o: { pose?: string; mood?: string; prop?: string; hat?: string; talk?: boolean; fx?: number }) {
+  const e = FAMILY[who] || CROWD_CAST[who] ? buildFamily3D(k, who, FAMILY[who] ? undefined : CROWD_CAST[who]) : buildCast2(k, who); if (!e) return null;
+  const p = { fx: o.fx ?? 0.4, mood: o.mood ?? "neutral", pose: o.pose ?? "stand", prop: o.prop } as unknown as Person3D;
+  (e.root as THREE.Object3D).visible = true;
+  const run = (t: number) => { (e as { pose: (p: Person3D, t: number, open: number, X: number, Z: number) => void }).pose({ ...p, bt: t + 2 }, t, o.talk ? Math.max(0, Math.sin(t * 9) * Math.sin(t * 3.1)) : 0, 0, 0); uprightProps(e.root, t); if (o.hat) hatPass(e.root, o.hat, 2); };
+  // su pose no cambia: lo que no usa (los cincuenta objetos de mano, otros gorros) se quita, que contaba para el tamaño de la pieza y pesaba
+  const off = (t: number) => { run(t); const q = new Set<THREE.Object3D>(); const walk = (n: THREE.Object3D) => { if (!n.visible) { q.add(n); return; } n.children.forEach(walk); }; walk(e.root); return q; }, a = off(0), b = off(1.7), c = off(4.1); a.forEach((n) => { if (b.has(n) && c.has(n)) n.removeFromParent(); });
+  return { root: e.root as THREE.Object3D, run };
+}
+installKitSets({ THREE, Kit, camera, baseCam, setActor, label, T, shade, flat, tiles, wallWithHoles, skyDome, streetLamp, policeCar, SETS, CAMS, ROOMS, INDOOR, SUN, HORIZON, BARE });
 export const TOON_SETS = Object.keys(SETS);
 
 
@@ -3632,6 +3643,7 @@ function billMat() {
   c.fillStyle = "#1f6b33"; c.textAlign = "center"; c.textBaseline = "middle"; c.font = "900 150px Montserrat, Arial"; c.fillText("$", 128, 252); c.font = "900 44px Montserrat, Arial"; c.fillText("100", 128, 92); c.save?.(); c.translate?.(128, 400); c.rotate?.(Math.PI); c.fillText("100", 0, 0); c.restore?.();
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return (BILL = new THREE.MeshToonMaterial({ map: t, gradientMap: grad() }));
 }
+setHatKit(() => new Kit());
 export const COMMON_PROPS = ["burger", "hotdog", "coffee", "taco", "bag", "megaphone", "trophy", "cash", "popcorn", "foam_finger", "water", "cup", "ring", "diploma", "mic", "ball", "football", "smartphone", "mushroom", "paddle", "duct_tape", "fries", "turkey", "cookies", "ham", "trash_bag", "card", "scanner", "string_lights", "mug", "sample_tray", "bomb", "book", "watering_can", "fishing_rod", "gift", "phone_light", "phone_dead", "drumstick", "cookie", "notepad", "smoke_alarm", "tv_remote", "toothbrush", "fruitcake", "tiny_shirt", "lint", "catch_net", "meatball", "pizza_box", "candle", "three_sweater", "purse", "six_socks", "vacuum"] as const;
 /** Pala de pickleball (22-12-2026): mango y cara redonda con borde; cuelga de la mano y sigue al brazo. */
 function paddleMesh(k: Kit, parent: THREE.Object3D, y: number) {

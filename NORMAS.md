@@ -174,4 +174,10 @@ Registro de mejoras y su estado: documento «Registro de mejoras» del proyecto 
   con cartel: el texto del que va el chiste tiene que salir entero.
 - **Signos y estrella de golpe** (`!`, `?`, `#@!`, `♥`) se pintan al final, encima de la tinta (`overInk`), y con alguien al lado salen por fuera.
   Un dibujo plano con esquinas transparentes lleva `alphaTest`: si no, la tinta le pinta un recuadro.
+- **Personajes dentro de un sitio**: quien duerme en el sofá, espera sentado o vigila se pone con la pieza `actor`
+  (`["actor", x, z, ry, {"who": "santa", "pose": "sleep", "mood": "dead", "y": 0.6}]`): es el del reparto, con su cara y sus gestos. `y` = altura del asiento
+  o la cama. Nada de personajes hechos con bolas y cajas.
+- **Sombreros** (`"hat"`: cowboy, chef, party, helmet, grad, sunglasses, santa, crown): van a la medida de cada cabeza (`Hats.ts`).
+- **Objetos de mano nuevos**: se dibujan en `HandProps.ts` (perfiles torneados y recortados), no con tres cajas; mirar la hoja antes de usarlos.
+- **Todo lo que se cuelga de la pared** (`cuadro`, reloj, corona) lleva `userData.wallSign`: se quita entero cuando cae detrás del titular.
 

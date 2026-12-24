@@ -23,9 +23,9 @@ const require = createRequire(process.cwd() + "/package.json"), { build } = requ
 const ctx = new Proxy({}, { get: (_, k) => (k === "measureText" ? () => ({ width: 10 }) : () => {}), set: () => true });
 globalThis.document = { createElement: () => ({ width: 0, height: 0, getContext: () => ctx, style: {} }) };
 const file = path.join(mkdtempSync(path.join(os.tmpdir(), "rig-")), "r.mjs");
-await build({ stdin: { contents: 'export {__rigTest as R, initPhysics} from "./Toon3D"; export {setUpgrades} from "./upgrades"; export * as Cars from "./Cars"; export * as Sky from "./ClaySky"; export {handWorld} from "./Gestures"; export {faceTurn, nearOne} from "./Toon3D"; export {takePass} from "./Cartoon"; export {PROPS, kitPiece} from "./KitSets"; export * as Atmos from "./Atmos"; export * as THREE from "three";', resolveDir: path.join(process.cwd(), "src") }, bundle: true, platform: "node", format: "esm", outfile: file, logLevel: "error", jsx: "automatic",
+await build({ stdin: { contents: 'export {__rigTest as R, initPhysics} from "./Toon3D"; export {setUpgrades} from "./upgrades"; export * as Cars from "./Cars"; export * as Sky from "./ClaySky"; export {handWorld} from "./Gestures"; export {faceTurn, nearOne} from "./Toon3D"; export {takePass, hatPass, HATS} from "./Cartoon"; export {PROPS, kitPiece} from "./KitSets"; export * as Atmos from "./Atmos"; export * as THREE from "three";', resolveDir: path.join(process.cwd(), "src") }, bundle: true, platform: "node", format: "esm", outfile: file, logLevel: "error", jsx: "automatic",
   loader: { ".wasm": "binary", ".woff2": "dataurl", ".ttf": "dataurl", ".png": "dataurl", ".jpg": "dataurl" }, banner: { js: 'import {createRequire as __cr} from "node:module"; const require=__cr(import.meta.url);' } });
-const { R, initPhysics, setUpgrades, Cars, Sky, Atmos, PROPS, kitPiece, THREE, handWorld, faceTurn, nearOne, takePass } = await import(pathToFileURL(file).href);
+const { R, initPhysics, setUpgrades, Cars, Sky, Atmos, PROPS, kitPiece, THREE, handWorld, faceTurn, nearOne, takePass, hatPass, HATS } = await import(pathToFileURL(file).href);
 await initPhysics(); setUpgrades(["clay_depth", "tight_frame", "cast_v2", "body_v2", "hero_body", "hd_3d"]);
 const Duo = { handWorld, faceTurn, nearOne }, out = {}, V = (o) => new THREE.Box3().setFromObject(o); void V;
 """ + code + "\nconsole.log(JSON.stringify(out));"], cwd=RENDER, capture_output=True, text=True)
@@ -253,4 +253,41 @@ def test_hand_props_are_redrawn():
     for f in ("burger", "hotdog", "taco", "coffee", "foamFinger", "football", "ductTape", "scanner", "gift"):
         assert f"HP.{f}(k, " in TOON, f
     assert "HP.steamPuff(o, i)" in TOON and "function billMat()" in TOON
+
+
+def test_hats_fit_the_head():
+    """Los sombreros iban según la altura de la cabeza entera (orejas, moño y gorra): diminutos, hundidos o flotando. Ahora se apoyan en la
+    calavera: tan anchos como ella y a la altura de la frente, en todos los personajes."""
+    out = rig("""
+for (const [n, mk] of [["earl", (k) => R.buildEarl3D(k)], ["rocco", (k) => R.buildRocco3D(k)], ["dad", (k) => R.buildFamily3D(k, "dad")], ["mom", (k) => R.buildFamily3D(k, "mom")]]) {
+  const k = new R.Kit(), e = mk(k); e.pose({ fx: 0.5, mood: "happy", pose: "stand", bt: 1 }, 1, 0, 0, 0); out[n] = {};
+  let F, M; e.root.traverse((o) => { if (o.geometry?.userData.face) { F = o.geometry.userData.face; M = o; } });
+  for (const h of HATS) { if (h === "armor") continue; hatPass(e.root, h, 5); k.s.updateMatrixWorld(true); const c = M.localToWorld(new THREE.Vector3()), r = M.localToWorld(new THREE.Vector3(F.R, 0, 0)).distanceTo(c), b = new THREE.Box3(); e.root.traverse((o) => { if (o.userData.addon && o.visible) o.traverse((q) => { if (q.isMesh) b.expandByObject(q); }); });
+    out[n][h] = [(b.max.x - b.min.x) / 2 / r, (b.min.y - c.y) / r, (b.max.y - c.y) / r]; } }""")
+    for who, hats in out.items():
+        for h, (half, low, high) in hats.items():
+            assert 0.6 < half < 2.0, (who, h, half)
+            if h not in ("helmet", "sunglasses"):
+                assert -0.6 < low < 0.85 and high > 0.95, (who, h, low, high)      # apoyado en la frente y por encima de la coronilla
+
+
+def test_wall_pieces_go_away_whole():
+    """Detrás del titular se quitaba el cuadro, pero su marco se había fundido con el resto del sitio y quedaba una tabla marrón vacía."""
+    out = rig("""
+const b = R.SETS["toon_latebed"](); const q = b.s.children.filter((o) => o.name === "cuadro"); out.n = q.length; q.forEach((o) => (o.visible = false)); b.s.updateMatrixWorld(true);
+const p = q[0].position, near = []; b.s.traverse((o) => { if (!o.isMesh || !o.layers.test(new THREE.Layers())) return; let v = true; for (let z = o; z; z = z.parent) v &&= z.visible; if (!v) return; const a = o.geometry.attributes.position; for (let i = 0; i < a.count; i++) { const w = new THREE.Vector3().fromBufferAttribute(a, i).applyMatrix4(o.matrixWorld); if (Math.abs(w.x - p.x) < 0.52 && Math.abs(w.y - p.y) < 0.39 && w.z > p.z + 0.005 && w.z < p.z + 0.06) near.push(1); } }); out.restos = near.length;""")
+    assert out["n"] >= 1 and out["restos"] == 0
+
+
+def test_a_real_character_can_live_in_a_place():
+    """Pieza `actor`: quien duerme o espera dentro de un sitio es del reparto, con su cuerpo y su cara, no una figura de bolas."""
+    out = rig("""
+const k = new R.Kit(); kitPiece("actor", k, 0, 0, 0, { who: "santa", pose: "sleep", mood: "dead", y: 0.6 }); k.s.updateMatrixWorld(true); const b = V(k.s); out.alto = b.max.y - b.min.y; out.bajo = b.min.y; out.anima = k.ups.length; let face = false; k.s.traverse((o) => { if (o.geometry?.userData.face) face = true; }); out.cara = face;""")
+    assert out["cara"] and out["anima"] >= 1 and out["alto"] < 1.1 and out["bajo"] > 0.4      # tumbado, encima del sofá
+
+
+def test_sunset_keeps_its_colours():
+    """Al atardecer todo era del mismo naranja. Sol cálido, sombras lilas, y el degradado del cielo dentro del plano vertical (0–16°)."""
+    atmos = (SRC / "Atmos.ts").read_text(encoding="utf-8")
+    assert "tint(0xe2c6ee, 0x6c5a86, 0xffc07e" in atmos and 'sunset: gradient([[0, "#ffb974"]' in atmos and "NIGHT_IN = { sun: 0.42, hemi: 0.56 }" in atmos
 
