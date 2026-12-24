@@ -107,7 +107,7 @@ export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3
   // DETAIL_MAX personas y TODAS son personajes completos; la sensación de multitud la da el sitio (gradas, fondo), no los maniquíes.
   const n0 = Math.max(3, Math.min(40, Number(nTxt) || (act === "lift" ? 8 : act === "follow" ? 10 : act === "sit_around" ? 6 : 16)));
   const n = maker ? Math.min(n0, DETAIL_MAX) : n0;
-  const group = new THREE.Group(); group.userData.air = true; scene.add(group);
+  const group = new THREE.Group(); group.userData.air = true; group.userData.celExtra = true; scene.add(group);
   const detailed = !!maker && n <= DETAIL_MAX;
   const people = Array.from({ length: n }, (_, i) => { const p = person(i * 7 + act.length, act === "lineup"); if (!detailed) group.add(p.g); if (act === "sit_around") { p.chair = chairFor(); group.add(p.chair); } if (act0 === "sled") { p.chair = sledFor(i); group.add(p.chair); } return p; });
   const members = detailed ? Array.from({ length: n }, (_, i) => { const m = maker!(i * 3 + act.length, i); if (m) { m.root.userData.s0 = m.root.scale.x; skip.push(m.root); } return m; }) : [];

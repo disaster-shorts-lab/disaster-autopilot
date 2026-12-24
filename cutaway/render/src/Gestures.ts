@@ -25,7 +25,7 @@ function baseOf(A: Arm): Base {
   const hit = BASES.get(A.el); if (hit) return hit;
   const hand = A.el.children.find((c) => c.userData.handRig) ?? [...A.el.children].filter((c) => (c as THREE.Mesh).isMesh && Math.abs(c.position.y + 0.3) < 0.06).pop(), rig = hand ? HAND_RIG.get(hand as THREE.Mesh) : undefined;
   const L1 = -A.el.position.y, L2 = hand ? -hand.position.y : 0.3, tips = [hand, rig?.index, rig?.thumb].filter((o): o is THREE.Object3D => !!o).map((m) => ({ m, y: m.position.y }));
-  const seg = (o: THREE.Object3D, min: number) => o.children.filter((c) => (c as THREE.Mesh).isMesh && !tips.some((t) => t.m === c) && c.position.y > min && c.position.y < 0.1).map((m) => ({ m, y: m.position.y, s: m.scale.y }));
+  const seg = (o: THREE.Object3D, min: number) => o.children.filter((c) => (c as THREE.Mesh).isMesh && !c.userData.limb && !tips.some((t) => t.m === c) && c.position.y > min && c.position.y < 0.1).map((m) => ({ m, y: m.position.y, s: m.scale.y }));
   const b = { L1, L2, up: seg(A.sh!, -L1 - 0.05), lo: seg(A.el, -L2 - 0.02), tips, s: 1 }; BASES.set(A.el, b); return b;
 }
 /** Brazo de goma: alarga hombro-codo y codo-mano a la vez (1 = como se construyó). */
