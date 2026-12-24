@@ -76,7 +76,7 @@ const mixS = (a: Shape, b: Shape, u: number): Shape => ({ k: mix3(a.k, b.k, u), 
 const step3 = (x: number, a: number, b: number) => { const v = Math.min(1, Math.max(0, (x - a) / (b - a))); return v * v * (3 - 2 * v); };
 
 /** Lo que mueve la mano desde fuera (Cartoon.cartoonPass). `life`: los dedos nunca del todo quietos. */
-export type HandPose = { to: Grip; from?: Grip; u?: number; life?: number };
+export type HandPose = { to: Grip; from?: Grip; u?: number; life?: number; /** la palma, hacia el cielo: lo que lleva va encima (un plato, una bandeja) */ up?: boolean };
 export const HANDS = new WeakMap<THREE.Object3D, { pose(p: HandPose): void }>();
 
 /** Mano de dibujo colgada del codo a `grip` metros. `side`: −1 el brazo de la izquierda de la pantalla, 1 el de la derecha. */
@@ -104,9 +104,9 @@ export function cartoonHand(k: Builder, el: THREE.Object3D, grip: number, color:
   shape(SHAPES.soft);
   const m = k.mesh(g, color, 0, -grip, 0, 0, el); m.frustumCulled = false; m.castShadow = false;   /* los dedos echaban sombritas a picos sobre la ropa */ m.userData.handRig = true; m.userData.fingers = true;
   // giro de la muñeca: colgando se ve el dorso con el pulgar hacia dentro; de lado y en alto, la palma; hacia delante, el pulgar arriba
-  const twist = () => { const e = el.matrixWorld.elements, l = Math.hypot(e[4], e[5], e[6]) || 1, up = -e[5] / l, fwd = -e[6] / l;
+  let palmUp = false; const twist = () => { const e = el.matrixWorld.elements, l = Math.hypot(e[4], e[5], e[6]) || 1, up = -e[5] / l, fwd = -e[6] / l; if (palmUp && Math.hypot(e[1], e[9]) > 0.25) { m.rotation.y = Math.atan2(-e[1], -e[9]); return; }
     m.rotation.y = side * (Math.PI * step3(up, -0.6, 0.1) * (1 - 0.5 * step3(fwd, 0.45, 0.85)) + 0.5 * Math.PI * step3(fwd, 0.45, 0.85) * (1 - step3(up, -0.6, 0.1))); };
   onWorld(m, twist);
-  HANDS.set(m, { pose(p) { const a = SHAPES[p.to], b = p.from && (p.u ?? 1) < 1 ? mixS(SHAPES[p.from], a, p.u ?? 1) : a, q = p.life ?? 0; shape(q ? { ...b, k: b.k.map((v, i) => v + q * (1 - 0.25 * i)) as V3, c: b.c.map((v) => v + q * 0.8) as V3 } : b); } });
+  HANDS.set(m, { pose(p) { palmUp = !!p.up; const a = SHAPES[p.to], b = p.from && (p.u ?? 1) < 1 ? mixS(SHAPES[p.from], a, p.u ?? 1) : a, q = p.life ?? 0; shape(q ? { ...b, k: b.k.map((v, i) => v + q * (1 - 0.25 * i)) as V3, c: b.c.map((v) => v + q * 0.8) as V3 } : b); } });
   return m;
 }

@@ -113,7 +113,9 @@ const LIGHT_GLSL = `
 			// el sol del sitio decide de qué lado viene la luz y qué tapa a qué; la forma se lee con una luz de estudio casi de frente: la cara queda
 			// iluminada y la sombra, en el borde, como en una hoja de modelo
 			lit = ( sun < 0.5 ? 1. : lit ) * celCut( dot( normal, normalize( vec3( 0.5 * side, 0.56, 0.66 ) ) ), 0.06 );
-			vec3 full = ( amb + key + lamps ) * RECIPROCAL_PI; float top = max( full.r, max( full.g, full.b ) ); if ( top > 1.12 ) full *= ( 1.12 + ( top - 1.12 ) * 0.25 ) / top;
+			vec3 full = ( amb + key + lamps ) * RECIPROCAL_PI;
+			full *= clamp( 0.74 / max( dot( full, vec3( 0.3, 0.5, 0.2 ) ), 0.01 ), 1., 1.9 );   // de noche se tiñe de azul, pero al personaje se le ve la cara: en los dibujos nadie se queda a oscuras
+			float top = max( full.r, max( full.g, full.b ) ); if ( top > 1.12 ) full *= ( 1.12 + ( top - 1.12 ) * 0.25 ) / top;
 			reflectedLight.directDiffuse = diffuseColor.rgb * full * mix( CEL_SHADE, vec3( 1. ), lit );
 		#else
 			vec3 all3 = ( amb + key + lamps ) * RECIPROCAL_PI; float top = max( all3.r, max( all3.g, all3.b ) ); if ( top > 1.15 ) all3 *= ( 1.15 + ( top - 1.15 ) * 0.3 ) / top;

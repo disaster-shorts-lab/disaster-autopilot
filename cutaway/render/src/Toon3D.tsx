@@ -34,9 +34,9 @@ import { sweep, SWEEP } from "./CutMotion";
 import { perform, blended, liveCamera } from "./Body";
 import { gaitLegs as gait, WALK_K, solesOf } from "./Gait";
 import { buildPet, type PetSpec } from "./Pets";
-import { leafShape } from "./FxShapes";
+import { cloudShape, leafShape } from "./FxShapes";
 import { carryOffset, FALL_AT, FREE_HANDS, handWorld, HOP_W, JAB_T0, jabHit, mouthFor, POLE_GRIP, rocked, SHOVE_AT, SNEAK_W, SOLO, SPEAK_POSES, SPEAK_PROPS } from "./Gestures";
-import { frameCast, followIn, BIG, keepHeadsBelowTitle, setWideFrame, punchIn, TITLE_CARD_SAFE_Y, OVERLAY_SAFE_Y, noCaptions, NOCAP_K, PUNCH, PUNCH_TWO } from "./Framing";
+import { frameCast, followIn, BIG, keepBrowsClear, keepHeadsBelowTitle, setWideFrame, punchIn, TITLE_CARD_SAFE_Y, OVERLAY_SAFE_Y, noCaptions, NOCAP_K, PUNCH, PUNCH_TWO } from "./Framing";
 import { buildJets, flyLift, flyTilt } from "./Flight";
 import { hatPass, setHatKit, OVER_INK, buildPow, SMASH_AT, buildBirds, buildStepDust, buildClones, buildCostumes, BOOM_AT, buildBoom, buildShock, buildSoul, buildStream, buildStink, buildFeetFx, buildBreach, buildDustCloud, buildSweat, buildThink, buildZap, STREAMS, sweatOn, buildCrack, buildDizzy, buildEmanata, buildFireworks, buildMotes, buildPoof, buildRide, buildSmash, buildSpeed, cartoonPass, crackAt, dizzyOn, headWorld, popScale, takePass, setTakeNear, throwArc, throwHit, THROW_AT } from "./Cartoon";
 import { has, cutFix } from "./upgrades";
@@ -229,6 +229,11 @@ class Kit {
   }
   smoke(x: number, y: number, z: number, c = 0x8a8a8a, i = 0) {
     // bocanadas de dibujos (24-12-2026): nubecitas de varios lóbulos que salen pequeñas, suben ondulando y se deshacen; eran cinco discos translúcidos de casi dos metros
+    if (has("cel_look")) {   // con el acabado de serie, bocanadas de un solo color y con su línea: transparentes, los lóbulos se veían unos a través de otros, como pompas de jabón
+      const n = 6, hot = new THREE.MeshToonMaterial({ color: new THREE.Color(c).lerp(new THREE.Color(0xffffff), 0.35), gradientMap: grad() }); hot.emissive.copy(hot.color); hot.emissiveIntensity = 0.3;
+      const list = Array.from({ length: n }, (_, k) => { const m = new THREE.Mesh(cloudShape(k + i), hot); m.userData.air = true; this.s.add(m); return m; });
+      this.ups.push((t) => list.forEach((m, k) => { const p = (t * 0.21 + k / n + i * 0.13) % 1, w = Math.sin(p * 6.5 + k * 1.9 + i); m.position.set(x + 0.5 * p * p + 0.16 * w * p, y + 2.3 * p, z + 0.02 * k); m.rotation.z = 0.35 * w + k; m.scale.setScalar(Math.max(0.01, (0.3 + 0.75 * p) * Math.min(1, p / 0.08) * Math.min(1, Math.sqrt((1 - p) / 0.45)))); })); return;
+    }
     const N = 7, lob = mergeGeometries([[0, 0, 0.5], [0.42, -0.06, 0.36], [-0.4, -0.1, 0.34], [0.12, 0.34, 0.34], [-0.2, 0.24, 0.28]].map(([a, b, r]) => new THREE.SphereGeometry(r, 12, 9).translate(a, b, 0)), false)!;
     const puffs = Array.from({ length: N }, () => { const m = new THREE.Mesh(lob, new THREE.MeshToonMaterial({ color: new THREE.Color(c).lerp(new THREE.Color(0xffffff), 0.35), gradientMap: grad(), transparent: true, depthWrite: false })); m.userData.air = true; this.s.add(m); return m; });   // sin profundidad: la tinta no le dibuja borde
     this.ups.push((t) => puffs.forEach((m, k) => { const p = (t * 0.21 + k / N + i * 0.13) % 1, w = Math.sin(p * 6.5 + k * 1.9 + i); m.position.set(x + 0.5 * p * p + 0.16 * w * p, y + 2.4 * p, z + 0.01 * k); m.rotation.z = 0.5 * w + k; m.scale.setScalar(0.12 + 0.62 * Math.pow(p, 0.75)); (m.material as THREE.MeshToonMaterial).opacity = 0.62 * Math.min(1, p / 0.1) * Math.pow(1 - p, 1.25); }));
@@ -3314,6 +3319,7 @@ export function propInLeft(pose: string, moving = false, prop?: string): boolean
 export const FOLLOW_HAND = new Set(["flag", "megaphone", "paddle", "mic", "smartphone", "phone", "phone_light", "phone_dead", "card", "scanner", "ruler", "banana", "diploma",
   "string_lights", "pbank", "selfie", "bat", "sign", "clipboard", "duct_tape"]);
 /** CÓMO SE TUMBA CADA COSA al sujetarla derecha: el perrito va atravesado (no de pie como un palo) y el taco enseña su cara, no el canto. */
+const ON_PALM: Record<string, number> = { cookies: 0.075, sample_tray: 0.062, turkey: 0.112, ham: 0.082 };   // cuánto sube cada plato para quedar encima de la mano (con dedos se veían asomar por en medio de las galletas)
 const UP_BASE: Record<string, [number, number, number]> = { hotdog: [0, 0, Math.PI / 2], taco: [0, Math.PI / 2, 0],
   cookies: [0.44, 0, 0], sample_tray: [0.36, 0, 0], turkey: [0.16, 0, 0], ham: [0.16, 0, 0] };   // plato y bandeja, vencidos hacia el público: con la cámara a la altura de los ojos se veían de canto, una raya negra (24-12-2026)
 /** A LA BOCA DE VERDAD (23-12-2026, hoja de comer y beber: la mano subía a la mejilla y el vaso desaparecía detrás de la cabeza; el
@@ -3385,6 +3391,7 @@ export function uprightProps(root: THREE.Object3D, t = 0) {
       o.parent!.getWorldQuaternion(UP_P);
       UP_Q.setFromEuler(UP_E.set(b[0] * (1 - fk) - (o.userData.sip ? SIP_TILT * k : 0), b[1], b[2] + JOLT_TILT * wob, "YXZ"));
       o.quaternion.copy(UP_P.invert()).multiply(UP_Q);   // derecho en el mundo, se mueva como se mueva el brazo
+      const lift = has("cel_look") ? (ON_PALM[String(o.userData.propName)] ?? 0) * (1 - fk) : 0; if (lift) o.position.add(UP_W.set(0, lift * o.scale.y, 0).applyQuaternion(UP_P));   // apoyado en la palma, no atravesado por ella
     } else if (fk > 0) { o.parent!.getWorldQuaternion(UP_P); UP_Q.identity(); o.quaternion.copy(UP_P.invert()).multiply(UP_Q).slerp(o.userData.q0 as THREE.Quaternion, 1 - fk); }   // en el suelo descansa derecho
     else if (((o.userData.earK as number) || 0) > 0 && head) {   // MÓVIL A LA OREJA (n.º 6): antes quedaba escondido detrás de la mano y la cabeza
       const ek = o.userData.earK as number; head.updateWorldMatrix(true, false);
@@ -3573,6 +3580,8 @@ function roundShoe(k: Kit, knee: THREE.Group, color: number, bottom: number, z: 
   k.box(0.16, 0.025, len + 2 * r - 0.01, A_shade(color), 0, sole, z, 0.01, knee);
 }
 const hipPiece = (m: THREE.Mesh) => { m.castShadow = true; m.userData.pelvis = true; return m; };
+/** ¿Queda su cabeza entera fuera del cuadro? Entonces no sale nada de él: un brazo sin dueño no se entiende. */
+export function outOfShot(c: THREE.Camera, w: { X: number; Z: number }): boolean { const a = new THREE.Vector3(w.X, 1.5, w.Z).project(c).x, r = Math.abs(new THREE.Vector3(w.X + 0.36, 1.5, w.Z).project(c).x - a); return Math.abs(a) - r > 1; }
 /** Pierna de dibujo (Limbs.ts, 24-12-2026): un tubo de la cadera al tobillo que se curva por la rodilla, con su dobladillo si es pantalón. */
 function hoseLeg(k: Kit, hip: THREE.Group, L1: number, L2: number, color: number, r: [number, number, number], hem: boolean, shoe: (knee: THREE.Group) => void): { hip: THREE.Group; knee: THREE.Group } {
   const knee = k.group(0, -L1, 0, hip), W = L1 + L2;
@@ -3807,9 +3816,9 @@ function commonProps(k: Kit, el: THREE.Object3D, y = -0.36) {
   const cash = g(0.08); for (let q = 0; q < 4; q++) { const f = k.group(0, -0.05, 0.004 * q, cash); f.rotation.z = 0.62 - q * 0.42;   // abanico de billetes con su marco y su $ (24-12-2026: se leía un trébol)
     k.box(0.106, 0.2, 0.004, 0x8fd08a, 0, 0.12, 0, 0.002, f); [1, -1].forEach((sd) => { const m = k.mesh(new THREE.PlaneGeometry(0.102, 0.196), 0xffffff, 0, 0.12, sd * 0.0036, 0, f); m.material = billMat(); if (sd < 0) m.rotation.y = Math.PI; m.castShadow = false; }); }
   k.box(0.06, 0.05, 0.03, 0xf2d23a, 0, -0.03, 0.006, 0.006, cash);   // la goma que los sujeta
-  const popcorn = g(0.1); const tub = k.mesh(new THREE.CylinderGeometry(0.09, 0.065, 0.2, 16, 1, true), 0xffffff, 0, 0, 0, 0.01, popcorn);
-  for (let q = 0; q < 8; q++) k.box(0.02, 0.2, 0.004, 0xd6262e, 0.085 * Math.sin((q / 8) * 6.28) * 0.9, 0, 0.085 * Math.cos((q / 8) * 6.28) * 0.9, 0.001, popcorn).rotation.y = (q / 8) * 6.28;
-  for (let q = 0; q < 14; q++) k.ball(0.022, 0xfff2c0, 0.06 * Math.sin(q * 2.4), 0.11 + 0.02 * (q % 3), 0.06 * Math.cos(q * 2.4), popcorn); void tub;
+  const popcorn = g(0.1); for (let q = 0; q < 12; q++) { const w = k.mesh(new THREE.CylinderGeometry(0.09, 0.065, 0.2, 3, 1, true, (q / 12) * Math.PI * 2, Math.PI / 6), q % 2 ? 0xd6262e : 0xffffff, 0, 0, 0, q ? 0 : 0.01, popcorn); w.castShadow = q < 6; }   // cubo a rayas de verdad (24-12-2026: eran tablas rectas clavadas en un cono y solo asomaba la punta)
+  k.cyl(0.092, 0.092, 0.012, 0xffffff, 0, 0.098, 0, popcorn, 24); k.cyl(0.064, 0.064, 0.01, 0xd6262e, 0, -0.098, 0, popcorn, 18);
+  for (let q = 0; q < 14; q++) k.ball(0.022, 0xfff2c0, 0.06 * Math.sin(q * 2.4), 0.11 + 0.02 * (q % 3), 0.06 * Math.cos(q * 2.4), popcorn);
   const foam_finger = g(0.08); HP.foamFinger(k, foam_finger);
   // botella de agua y vaso (19-12-2026: `drink`); la boca de la botella hacia la punta del brazo, para beber
   const water = g(0.09); water.rotation.z = Math.PI; const wb = k.mesh(new THREE.CylinderGeometry(0.04, 0.042, 0.2, 16), 0xbfe6ff, 0, 0.02, 0, 0.008, water); wb.material = T(0xbfe6ff, 0.15);
@@ -5121,7 +5130,7 @@ function makePost(w: number, h: number): Post {
     vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }", fragmentShader: EDGE_GLSL, depthTest: false, depthWrite: false, transparent: true });
   const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat); const scene = new THREE.Scene(); scene.add(quad);
   if (ink && !cel) softExposure();
-  return { lines, studio, rtC, rtN, rtF, steps, fmat, mat, quad, scene, cam: new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), nmat: new THREE.MeshNormalMaterial() };
+  return { studio, rtC, rtN, rtF, steps, fmat, mat, quad, scene, cam: new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), nmat: new THREE.MeshNormalMaterial(), lines };
 }
 // Acabado de cine (19-12-2026, Luis: «haz las 10»): desenfoque de fondo en los primeros planos, color según el momento, rayos de luz
 // entre los huecos del cielo y fotograma de impacto (blanco y negro con rayos) en golpes, caídas y gritos. Todo en el mismo pase final.
@@ -5134,6 +5143,8 @@ export const GRADES: Record<string, [number, number, number, number, [number, nu
   sunset: [1.12, 0.6, 1.04, 1, [1.06, 0.98, 0.94]], sepia: [0.12, 0.8, 1.08, 1.02, [1.12, 0.98, 0.78]], dream: [1.15, 0.35, 0.88, 1.08, [1.04, 1, 1.08]],
   oldfilm: [0.0, 0.6, 1.2, 0.98, [1.08, 1, 0.86]], warm: [1.1, 0.7, 1.03, 1.02, [1.06, 1, 0.94]], cool: [0.95, -0.5, 1.04, 1, [0.94, 1, 1.08]], none: [1, 0, 1, 1, [1, 1, 1]],
 };
+/** La cara triste ya no apaga la película (24-12-2026): en una serie de dibujos los colores siguen siendo los suyos; solo se enfrían un poco. `grade: "sad"` escrito a mano, como siempre. */
+const SAD_TOON: (typeof GRADES)[string] = [0.9, -0.2, 1, 0.98, [0.96, 0.99, 1.045]];
 export function gradeFor(i: Pick<LookIn, "hero" | "base" | "tod" | "party" | "grade" | "stage">): string {
   if (i.grade && GRADES[i.grade]) return i.grade;
   const [st, step] = i.stage.split(":");
@@ -5156,7 +5167,7 @@ const NO_BIRDS = new Set(["toon_pixelworld", "toon_launch", "toon_liftoff", "too
 const MOTE_SETS = new Set(["toon_mushroomwoods", "toon_bosslair", "toon_forest", "toon_attic", "toon_garage", "toon_cabin", "toon_clubhall", "toon_karaoke", "toon_stash"]);
 const RAY_SETS: Record<string, number> = { toon_mushroomwoods: 0.5, toon_forest: 0.45, toon_swamp: 0.4, toon_campsite: 0.4 };
 function setLook(u: Record<string, THREE.IUniform>, c: THREE.PerspectiveCamera, i: LookIn) {
-  const g = GRADES[gradeFor(i)];
+  const gk = gradeFor(i), g = gk === "sad" && !i.grade && has("cel_look") ? SAD_TOON : GRADES[gk];
   (u.grade.value as THREE.Vector4).set(g[0], g[1], g[2], g[3]); (u.tint.value as THREE.Vector3).set(...g[4]);
   const head = i.hero ? new THREE.Vector3(i.hero.X, 1.45, i.hero.Z) : null;
   // cambio de enfoque: con dos personajes enfoca al que habla (el fondo se desenfoca un poco)
@@ -6013,6 +6024,8 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ lapse, punch, lowTitle, name, t: t
     if (noCaptions() && !insert && !vista && !hero?.pole && !hero?.pov && move !== "prop" && cast.length && giantK(hero) <= 1) punchIn(c, cast, PERSON_M, NOCAP_K);   // sin subtítulos, el personaje ocupa el hueco de abajo
     if (!insert) { cheatToCamera(e3.root, c); if (e2) cheatToCamera(e2.root, c); }   // la cara, hacia el público (23-12-2026)
     if (!insert && !hero?.pov && !hero?.pole && move !== "prop") keepHeadsBelowTitle(c, [person ? e3.root : null, person2 && e2 ? e2.root : null], 1920, wide ? OVERLAY_SAFE_Y + (move === "face" ? FACE_BAND_LOW : 0) : lowTitle ? TITLE_CARD_SAFE_Y : undefined);   // nadie con la cabeza debajo del titular
+    if (!insert && move === "prop" && heldEats && person) keepBrowsClear(c, e3.root);
+    if (!insert && w1 && w2 && person2 && e2) { if (outOfShot(c, w1)) e3.root.visible = false; if (outOfShot(c, w2)) e2.root.visible = false; }   // en el primer plano de uno, del otro asomaba una mano suelta por el borde (24-12-2026)
     ema.fit(c, w1 ? new THREE.Vector3(w1.X, 1.5, w1.Z) : null);
     // LETRERO DE PARED DETRÁS DEL TITULAR (23-12-2026, pendiente desde el 22-12): en 132 interiores el rótulo del sitio («THANKFUL»,
     // «COOKIE HQ», «FIRST BANK») queda justo en la franja del titular y asomaba cortado por debajo de las letras en casi todos los

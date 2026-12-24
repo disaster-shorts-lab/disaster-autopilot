@@ -37,10 +37,13 @@ export function handShapeFor(pose: string, prop: string | undefined, raised: boo
 }
 
 const OPEN = new Set(["wave", "panic", "recoil", "shrug", "jump", "fall", "dance", "stretch", "hug", "shove", "high_five", "scream", "hide", "whisper", "pat", "stare"]), FLAT = new Set(["facepalm", "cover", "clap", "salute", "plead", "bow", "kiss", "sneak", "push"]), HOLD = new Set(["eat", "drink", "phone", "write", "give", "open_door", "throw", "pull", "hang", "grab", "handshake", "shake", "cross_arms", "clench"]);
+/** Lo que se lleva encima de la palma: platos y bandejas. */
+export const PLATTERS = new Set(["cookies", "sample_tray", "turkey", "ham", "pizza_box", "fruitcake"]);
 /** Los dedos de cada gesto (24-12-2026). `raised`: es la mano del gesto; `lift`: cuánto queda la mano por encima del codo (hablando, la que sube se abre). */
 export function fingersFor(p: P & { cues?: [number, string][] }, raised: boolean, lift: number): Grip {
   const cue = p.cues?.filter(([at]) => p.bt >= at && p.bt < at + 1.05).pop(), q = cue ? p.bt - cue[0] : 0;
   if (cue && raised && !p.prop) { if (cue[1] === "count") return q < 0.32 ? "one" : q < 0.56 ? "two" : "three"; if (cue[1] === "you") return "point"; if (cue[1] === "tiny") return "one"; if (cue[1] === "bad") return "claw"; return "open"; }
+  if (p.prop && PLATTERS.has(p.prop)) return p.pose === "eat" && raised ? "grip" : "flat";   // el plato va encima de la mano, no atravesado por los dedos
   if (p.prop && raised) return "grip";
   if (p.pose === "point") return raised ? "point" : "soft";
   if (p.pose === "thumbs_up") return raised ? "thumb" : "soft";
@@ -80,7 +83,7 @@ export function cartoonPass(root: THREE.Object3D, p: P, t: number, rig: (q: P, t
       const r = HAND_RIG.get(h) as HandRig, raised = ys[i] >= top - 1e-3 && c.hands.length > 1 ? true : c.hands.length === 1;
       const five = HANDS.get(h);
       if (five) { h.scale.set(r.sx, r.sy, r.sz); const lift = ys[i] - h.parent!.getWorldPosition(new THREE.Vector3()).y, holds = !!p.prop && h.parent!.children.some((o) => o !== h && o.visible && !o.userData.limb && !(o as THREE.Mesh).isMesh && o.children.some((q) => q.visible)), q = { ...p, prop: holds ? p.prop : undefined }, now = fingersFor(q, raised || holds, lift), was = p.from && p.from !== p.pose ? fingersFor({ ...q, pose: p.from, bt: 9 }, raised || holds, lift) : now, u = Math.min(1, Math.max(0, p.bt / 0.16));
-        five.pose({ to: now, from: was, u: u * u * (3 - 2 * u), life: now === "soft" ? 0.16 * noise(t * 0.8 + i * 7.3, 5) : now === "open" ? 0.09 * noise(t * 1.7 + i * 3.1, 9) : 0 }); return; }
+        five.pose({ up: now === "flat" && !!p.prop && PLATTERS.has(p.prop), to: now, from: was, u: u * u * (3 - 2 * u), life: now === "soft" ? 0.16 * noise(t * 0.8 + i * 7.3, 5) : now === "open" ? 0.09 * noise(t * 1.7 + i * 3.1, 9) : 0 }); return; }
       const s = handShapeFor(p.pose, p.prop, raised);
       const f = s === "open" ? [1, 1, 1] : [0.96, 0.8, 1.08];
       h.scale.set(r.sx * f[0], r.sy * f[1], r.sz * f[2]);
