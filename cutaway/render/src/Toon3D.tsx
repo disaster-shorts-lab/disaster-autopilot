@@ -43,7 +43,7 @@ import { initPhysics, physicsDrop, usePhysics } from "./rapier3d";
 export { initPhysics };
 import * as THREE from "three";
 import { SpeechCtx, SpeakerCtx, TurnCtx } from "./Speech";
-import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
+import { ballSegments, boxSegments, roundedBox } from "./RBox";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { anyCar, buildCar, type CarStyle } from "./Cars";
 import { suburbHouse } from "./Pieces2";
@@ -114,8 +114,8 @@ class Kit {
     if (line > 0) m.add(new THREE.Mesh((g.userData.hull as THREE.BufferGeometry | undefined) ?? g, OUT(LOOK === "clay" ? line * 0.45 : line)));   // `hull`: la misma forma soldada, para que el contorno no se abra en las esquinas
     parent.add(m); return m;
   }
-  box(w: number, h: number, d: number, c: number, x: number, y: number, z: number, r = 0.08, p?: THREE.Object3D) { const rr = Math.max(LOOK === "clay" ? Math.max(r, 0.06) * 1.6 : r, 0.16 * Math.min(w, h, d)); /* bisel proporcional (forma de juguete) */ return this.mesh(new RoundedBoxGeometry(w, h, d, 4, Math.min(rr, w / 2.1, h / 2.1, d / 2.1)), c, x, y, z, 0.035, p); }
-  ball(r: number, c: number, x: number, y: number, z: number, p?: THREE.Object3D) { return this.mesh(new THREE.SphereGeometry(r, 24, 16), c, x, y, z, 0.035, p); }
+  box(w: number, h: number, d: number, c: number, x: number, y: number, z: number, r = 0.08, p?: THREE.Object3D) { const rr = Math.max(LOOK === "clay" ? Math.max(r, 0.06) * 1.6 : r, 0.16 * Math.min(w, h, d)); /* bisel proporcional (forma de juguete) */ const R = Math.min(rr, w / 2.1, h / 2.1, d / 2.1); return this.mesh(roundedBox(w, h, d, boxSegments(R), R), c, x, y, z, 0.035, p); }
+  ball(r: number, c: number, x: number, y: number, z: number, p?: THREE.Object3D) { return this.mesh(new THREE.SphereGeometry(r, ...ballSegments(r)), c, x, y, z, 0.035, p); }
   cyl(r1: number, r2: number, h: number, c: number, x: number, y: number, z: number, p?: THREE.Object3D, seg = 20) { return this.mesh(new THREE.CylinderGeometry(r1, r2, h, seg), c, x, y, z, 0.03, p); }
   /** Construye `fn` dentro de un grupo escalado `f` (posiciones incluidas): así los decorados se hacen a tamaño real y se alejan solos. */
   zone(f: number, fn: () => void) {
@@ -2930,7 +2930,8 @@ function baseCam(name: string): THREE.PerspectiveCamera { const cam = new THREE.
 /** Un personaje del reparto (con su cuerpo, su cara y sus gestos) para ponerlo dentro de un sitio: pieza `actor` del kit (24-12-2026). `t` = tiempo
  *  del plano; hace su pose en bucle. */
 function setActor(k: Kit, who: string, o: { pose?: string; mood?: string; prop?: string; hat?: string; talk?: boolean; fx?: number }) {
-  const e = FAMILY[who] || CROWD_CAST[who] ? buildFamily3D(k, who, FAMILY[who] ? undefined : CROWD_CAST[who]) : buildCast2(k, who); if (!e) return null;
+  // `hero` = el protagonista del canal; en el de Rocco, la familia también es de mapaches (24-12-2026: ponía a la madre persona); Papá Noel, no
+  const e = who === "hero" ? buildNarrator(k) : who in NARRATORS ? NARRATORS[who as keyof typeof NARRATORS](k) : NARRATOR === "rocco" && who !== "santa" && who in RACCOON_FAMILY ? buildCast2(k, who) : FAMILY[who] || CROWD_CAST[who] ? buildFamily3D(k, who, FAMILY[who] ? undefined : CROWD_CAST[who]) : buildCast2(k, who); if (!e) return null;
   const p = { fx: o.fx ?? 0.4, mood: o.mood ?? "neutral", pose: o.pose ?? "stand", prop: o.prop } as unknown as Person3D;
   (e.root as THREE.Object3D).visible = true;
   const run = (t: number) => { (e as { pose: (p: Person3D, t: number, open: number, X: number, Z: number) => void }).pose({ ...p, bt: t + 2 }, t, o.talk ? Math.max(0, Math.sin(t * 9) * Math.sin(t * 3.1)) : 0, 0, 0); uprightProps(e.root, t); if (o.hat) hatPass(e.root, o.hat, 2); };
