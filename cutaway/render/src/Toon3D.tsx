@@ -33,7 +33,7 @@ import { leafShape } from "./FxShapes";
 import { carryOffset, FALL_AT, FREE_HANDS, handWorld, HOP_W, JAB_T0, jabHit, mouthFor, POLE_GRIP, SHOVE_AT, SNEAK_W, SOLO, SPEAK_POSES, SPEAK_PROPS } from "./Gestures";
 import { frameCast, followIn, BIG, keepHeadsBelowTitle, setWideFrame, punchIn, TITLE_CARD_SAFE_Y, OVERLAY_SAFE_Y, noCaptions, NOCAP_K } from "./Framing";
 import { buildJets, flyLift, flyTilt } from "./Flight";
-import { hatPass, buildPow, SMASH_AT, buildBirds, buildStepDust, buildClones, buildCostumes, BOOM_AT, buildBoom, buildShock, buildSoul, buildStream, buildStink, buildFeetFx, buildBreach, buildDustCloud, buildSweat, buildThink, buildZap, STREAMS, sweatOn, buildCrack, buildDizzy, buildEmanata, buildFireworks, buildMotes, buildPoof, buildRide, buildSmash, buildSpeed, cartoonPass, crackAt, dizzyOn, headWorld, popScale, takePass, setTakeNear, throwArc, throwHit, THROW_AT } from "./Cartoon";
+import { hatPass, OVER_INK, buildPow, SMASH_AT, buildBirds, buildStepDust, buildClones, buildCostumes, BOOM_AT, buildBoom, buildShock, buildSoul, buildStream, buildStink, buildFeetFx, buildBreach, buildDustCloud, buildSweat, buildThink, buildZap, STREAMS, sweatOn, buildCrack, buildDizzy, buildEmanata, buildFireworks, buildMotes, buildPoof, buildRide, buildSmash, buildSpeed, cartoonPass, crackAt, dizzyOn, headWorld, popScale, takePass, setTakeNear, throwArc, throwHit, THROW_AT } from "./Cartoon";
 import { has, cutFix } from "./upgrades";
 import { installKitSets, kitPiece, ALARM, BEAT, CROWD, WEATHER, type CrowdUp } from "./KitSets";
 import { animateStage, buildStage, fitStage, placeStage, stageFocus, stageStep, STAGES } from "./Stage3D";
@@ -540,17 +540,21 @@ function skyDome(k: Kit, top = "#5aa8e8", bot = "#dff1ff", outdoor = false, far?
   m.userData.decor = true; m.userData.dome = true; k.s.add(m);
 }
 /** Pared con huecos de ventana (paneles alrededor de cada hueco) y cristal casi transparente en el hueco. holes: [x, y, ancho, alto]. */
-function wallWithHoles(k: Kit, w: number, h: number, z: number, color: number, holes: [number, number, number, number][], tex?: THREE.Texture) {
-  const xs = [-w / 2, w / 2, ...holes.flatMap(([x, , hw]) => [x - hw / 2, x + hw / 2])].sort((a, b) => a - b);
-  const mat = tex ? new THREE.MeshToonMaterial({ map: tex, gradientMap: grad() }) : null;
-  for (let i = 0; i + 1 < xs.length; i++) {
-    const a = xs[i], b = xs[i + 1], cx = (a + b) / 2, ww = b - a; if (ww < 0.01) continue;
-    const hole = holes.find(([x, , hw]) => cx > x - hw / 2 && cx < x + hw / 2);
-    const segs: [number, number][] = hole ? [[0, hole[1] - hole[3] / 2], [hole[1] + hole[3] / 2, h]] : [[0, h]];
-    segs.forEach(([y0, y1]) => { if (y1 - y0 < 0.01) return; const m = k.box(ww, y1 - y0, 0.3, color, cx, (y0 + y1) / 2, z, 0.01); if (mat) m.material = mat; });
-  }
+/** 24-12-2026: la pared se hacía con un bloque por trozo (a los lados, debajo y encima de cada ventana), cada uno con sus cantos redondos y su
+ *  línea: encima de la ventana se veía una losa suelta. Ahora es una sola pieza con el hueco recortado, y la ventana tiene marco, cruceta,
+ *  repisa y, en las casas, cortinas (`cloth`). */
+function wallWithHoles(k: Kit, w: number, h: number, z: number, color: number, holes: [number, number, number, number][], tex?: THREE.Texture, cloth?: number) {
+  const sh = new THREE.Shape([[-w / 2, 0], [w / 2, 0], [w / 2, h], [-w / 2, h]].map(([x, y]) => new THREE.Vector2(x, y)));
+  holes.forEach(([x, y, hw, hh]) => sh.holes.push(new THREE.Path([[x - hw / 2, y - hh / 2], [x - hw / 2, y + hh / 2], [x + hw / 2, y + hh / 2], [x + hw / 2, y - hh / 2]].map(([a, b]) => new THREE.Vector2(a, b)))));
+  const geo = new THREE.ExtrudeGeometry(sh, { depth: 0.3, bevelEnabled: false }), P = geo.attributes.position, U = geo.attributes.uv; for (let i = 0; i < P.count; i++) U.setXY(i, P.getX(i) / w + 0.5, P.getY(i) / h);
+  const wall = k.mesh(geo, color, 0, 0, z - 0.15, 0); if (tex) wall.material = new THREE.MeshToonMaterial({ map: tex, gradientMap: grad() });
   holes.forEach(([x, y, hw, hh]) => { const g = new THREE.Mesh(new THREE.PlaneGeometry(hw, hh), new THREE.MeshBasicMaterial({ color: 0xcfe9ff, transparent: true, opacity: 0.18, depthWrite: false }));
-    g.position.set(x, y, z + 0.12); g.userData.plane = true; g.userData.glass = true; k.s.add(g); });
+    g.position.set(x, y, z + 0.12); g.userData.plane = true; g.userData.glass = true; k.s.add(g);
+    if (!has("clay_depth")) return; const f = k.group(x, y, z + 0.15), c = 0xf6f1e6; f.userData.air = true; f.name = "ventana";
+    for (const sd of [-1, 1]) { k.box(0.08, hh + 0.16, 0.07, c, sd * (hw / 2 + 0.03), 0, 0, 0.01, f); k.box(hw + 0.14, 0.08, 0.07, c, 0, sd * (hh / 2 + 0.03), 0, 0.01, f); }
+    k.box(0.04, hh, 0.04, c, 0, 0, -0.02, 0.006, f); k.box(hw, 0.04, 0.04, c, 0, 0.08, -0.02, 0.006, f); k.box(hw + 0.34, 0.06, 0.18, c, 0, -hh / 2 - 0.09, 0.05, 0.015, f);
+    if (cloth === undefined) return; const top = hh / 2 + 0.2, L = hh + 0.42; const r = k.cyl(0.018, 0.018, hw + 0.62, 0x8a5a34, 0, top, 0.12, f, 8); r.rotation.z = Math.PI / 2; for (const sd of [-1, 1]) { k.ball(0.035, 0x8a5a34, sd * (hw / 2 + 0.33), top, 0.12, f);
+      for (let i = 0; i < 4; i++) { const q = k.cyl(0.05, 0.058 + 0.008 * (i % 2), L, i % 2 ? shade(cloth, 0.86) : cloth, sd * (hw / 2 + 0.2 - i * 0.085), top - 0.02 - L / 2, 0.12, f, 10); q.scale.z = 0.7; } } });
 }
 /** Lo que se ve por las ventanas: patio con césped, valla, árboles y casas (escala real) detrás de la pared del fondo. */
 function yard(k: Kit, z0: number) {
@@ -5119,6 +5123,10 @@ function renderCavity(r: THREE.WebGLRenderer, p: Post, s: THREE.Scene, c: THREE.
   }
   r.setRenderTarget(p.rtF); r.render(p.scene, p.cam);
   p.quad.material = p.fmat; r.setRenderTarget(null); r.render(p.scene, p.cam); p.quad.material = p.mat;
+  // signos y estrella de golpe: al final, sin que la tinta de detrás les pase por encima (overInk, 24-12-2026)
+  const over = ((s.userData.sobre ?? []) as THREE.Object3D[]).some((o) => o.visible && o.parent);
+  if (over) { const mask = c.layers.mask, bg = s.background, auto = r.autoClear; c.layers.set(OVER_INK); s.background = null; r.autoClear = false; r.shadowMap.enabled = false;
+    try { r.render(s, c); } finally { c.layers.mask = mask; s.background = bg; r.autoClear = auto; r.shadowMap.enabled = shadows; } }
 }
 
 /** Construye algo que añade piezas a la escena y recuerda cuáles, para poder quitarlas todas cuando ya no se usa. */
@@ -5639,7 +5647,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ lapse, punch, lowTitle, name, t: t
       hatPass(e3.root, insert ? undefined : hero.hat ?? (hero.outfit?.kind === "armor" ? "armor" : undefined), hero.bt);   // con la armadura, su casco de caja   // sombrero o gafas
       const hw = headWorld(e3.root);
       dizzy.update(!insert && dizzyOn(String(hero.pose), hero.take, hero.bt), hw, t);
-      ema.update(insert ? undefined : String(hero.mood), hw, hero.bt, hero.fx > 0.5 ? -1 : 1);
+      ema.update(insert ? undefined : String(hero.mood), hw, hero.bt, (hero.fx > 0.5 ? -1 : 1) * (person2 ? -1 : 1));   // con alguien al lado, el signo sale por fuera: entre los dos le tapaba la cara al otro
       crack.update(!insert, w1.X, w1.Z, crackAt(String(hero.pose), hero.take, hero.bt));
       shock.update(w1.X, w1.Z, insert ? -1 : crackAt(String(hero.pose), hero.take, hero.bt));
       think?.update(insert ? null : hw, hero.bt, hero.fx > 0.5 ? -1 : 1);
@@ -5867,7 +5875,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ lapse, punch, lowTitle, name, t: t
         stage: stS ? `${stS.def === STAGES.boss_fight ? "boss_fight" : stS.def === STAGES.powerup ? "powerup" : ""}:${stS.step.n}:${stS.sbt.toFixed(3)}` : "",
       });
       renderCavity(rRef.current, p, b.s, c);
-    } else rRef.current.render(b.s, c);
+    } else { c.layers.enable(OVER_INK); rRef.current.render(b.s, c); }
     stOcc.forEach((o) => { o.visible = true; });
   });
   const blur = moveBlur(move, bt);

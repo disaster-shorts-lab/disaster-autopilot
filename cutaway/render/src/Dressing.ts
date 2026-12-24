@@ -401,14 +401,16 @@ export type DressBounds = { indoor: boolean; hx: number; z0: number; stand: numb
 const ROOM = /\b(living ?room|bedroom|den|nursery|dining ?room|hotel room|parlor)\b/i, HOME = /\b(home|house|living|apartment|lounge|cozy|grandma)\b/i;
 function floorFinish(A: O, k: O, p: { name: string; desc: string; fore?: boolean; props: unknown[]; ground?: string; floor?: string; floorTex?: unknown; windows?: boolean }, b: DressBounds) {
   const hx2 = (v?: string) => (v && /^#?[0-9a-f]{6}$/i.test(v) ? parseInt(v.replace("#", ""), 16) : undefined);
-  const text = plainWords(`${p.name} ${p.desc}`), law = isLaw(text), seed = seedOf(p.name), th = THEMES.find((t) => (b.indoor || !t.in) && t.keys.test(text)) ?? (b.indoor ? GENERIC_IN : GENERIC_OUT);
+  const text = plainWords(`${p.name} ${p.desc}`), law = isLaw(text), th = THEMES.find((t) => (b.indoor || !t.in) && t.keys.test(text)) ?? (b.indoor ? GENERIC_IN : GENERIC_OUT);
+  // en un interior manda la habitación (pared y suelo), no el nombre del sitio: el mismo salón sale en seis sitios de una historia y la alfombra tiene que ser la misma
+  const seed = b.indoor ? seedOf(`${(p as O).wall}|${p.floor}|${String(p.floorTex)}`) : seedOf(p.name);
   if (p.fore === false) return;   // "fore": false = el sitio pinta su propio suelo (pista de pickleball reglamentaria)
   if (!b.indoor) { const sk = surfaceOf(text, false, hx2(p.ground), hx2(p.floor)); groundDetail(A, k, b.stand, seed, sk); sideGround(A, k, b.stand, seed, sk); foreGround(A, k, b.stand, seed, sk); return; }
   const big = !law && /concourse|stadium|basketball|\bgym\b|promgym|garage|warehouse|parking|train station|terminal|hangar|\bserver|factory|bowling/i.test(text);
   const home = ROOM.test(text) || HOME.test(text) && !/kitchen|laundry|bathroom|garage|office|station|firehouse|white house|dispatch/i.test(text);
   // sin alfombra ni marcas, nada: los óvalos oscuros de «uso» que se pintaban en cualquier interior parecían sombras sin dueño
   if (big) floorMarks(A, k, b.stand, seed);
-  else if (home || ((p as O).dress !== false && th.rug)) rug(A, k, th.rug ?? null, 0, b.stand - 0.2, 4.6, 3.2, seed, hx2(p.floor));
+  else if (home || ((p as O).dress !== false && th.rug && !(Array.isArray(p.floorTex) && p.floorTex[0] === "check"))) rug(A, k, th.rug ?? null, 0, b.stand - 0.2, 4.6, 3.2, seed, hx2(p.floor));
   if (p.windows && !big && !/\bnight|\b[1-5] ?a\.?m\b|midnight|\bdark\b|evening/i.test(text)) sunPatch(A, k, b.stand, seed);
   foreGround(A, k, b.stand, seed, surfaceOf(text, true, hx2(p.ground), hx2(p.floor)));   // en interiores solo pinta las pistas (cancha)
 }

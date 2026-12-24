@@ -207,3 +207,23 @@ def test_wood_and_tile_floors_are_sharp():
     i = TOON.index('function tiles(kind: "check" | "planks" | "rug"')
     assert "S = 1024" in TOON[i:i + 700] and "anisotropy" in TOON[i:i + 6000]
 
+
+def test_windows_have_frames_and_the_wall_is_one_piece():
+    """La pared con ventanas eran cuatro losas con los cantos redondos; ahora, una pieza con el hueco recortado, marco, cruceta, repisa y, en
+    las casas, cortinas. Las ventanas y los cuadros, dentro de lo que se ve en vertical."""
+    out = rig("""
+const count = (n) => { const b = R.SETS[n](), v = []; b.s.traverse((o) => { if (o.name === "ventana") v.push([+o.position.x.toFixed(2), o.children.length]); }); return v; };
+out.casa = count("toon_latemom"); out.oficina = count("toon_heroffice");""")
+    assert out["casa"] and out["oficina"] and all(abs(x) <= 1.9 for x, _ in out["casa"] + out["oficina"])
+    assert min(n for _, n in out["casa"]) > max(n for _, n in out["oficina"])     # las cortinas, solo en casa
+    assert "new THREE.ExtrudeGeometry(sh, { depth: 0.3, bevelEnabled: false })" in TOON
+
+
+def test_signs_go_over_the_ink():
+    """El «!» salía con las rayas de tinta de los ladrillos de detrás por encima y un borde blanco cuadrado; los ojos de dólar, dentro de un
+    recuadro de tinta."""
+    cart = (SRC / "Cartoon.ts").read_text(encoding="utf-8")
+    assert cart.count("overInk(scene, s)") == 2 and "function drawSign(" in cart and "alphaTest: 0.5, toneMapped: false" in cart
+    render = TOON[TOON.index("function renderCavity("):][:3200]
+    assert "c.layers.set(OVER_INK)" in render and "c.layers.mask = mask" in render and "c.layers.enable(OVER_INK)" in TOON
+

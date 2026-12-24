@@ -130,6 +130,8 @@ function wallTint(A: O, wall: number, sign: number | null): number {
   if (a.l < 0.62 || a.s > 0.62 || b.s < 0.25 || b.l > 0.93) return wall;
   return w.lerp(new A.THREE.Color().setHSL(b.h, Math.min(0.75, b.s), 0.62), a.s < 0.3 ? 0.42 : 0.28).getHex();
 }
+/** Cortinas de las casas: una por habitación (pared y suelo), para que sea la misma en todos los sitios de la historia. */
+const CURTAINS = [0xd8584a, 0x3f7fb8, 0xe0a83a, 0x4f9a68, 0x8a5fb0];
 function build(A: O, p: KitPlace, name: string, z0: number, hx: number) {
   const { Kit, THREE } = A;
   const k = new Kit(), deep = !!p.deep;
@@ -144,9 +146,13 @@ function build(A: O, p: KitPlace, name: string, z0: number, hx: number) {
     // composición (pantalla vertical): de la pared del fondo solo se ven ±2,5 m; el centro lo tapa el personaje
     const wallUnits = p.props.filter(([, x, z]) => z < z0 + 0.9 && Math.abs(x) < 3.2).map(([, x]) => x);
     const free = (x: number) => !wallUnits.some((w) => Math.abs(w - x) < 1.1);
-    const winX = deep ? [-hx / 2 - 0.4, hx / 2 + 0.4] : [-1.9, 1.9].filter(free);
+    // 24-12-2026: ventanas y cuadros iban a ±1,9 m, y de la pared del fondo solo se ven ±1,75 m con el protagonista en el centro: salía la mitad
+    // de cada uno, cortada por el borde. Más adentro si hay sitio; en las salas hondas, a ±2,5 m (estaban a ±3,6: ni se veían).
+    const near = (v: number) => [-1, 1].flatMap((sd) => { const x = [v, 1.9].map((q) => q * sd).find(free); return x === undefined ? [] : [x]; });
+    const winX = deep ? [-2.5, 2.5] : near(1.6);
     const wh = p.size === "arena" ? 18 : 10;   // sala enorme: la pared del fondo llega al techo alto
-    if (p.windows && winX.length) A.wallWithHoles(k, 2 * hx + 3, wh, z0, wall, winX.map((x) => [x, 1.75, 1.5, 1.3]));
+    if (p.windows && winX.length) A.wallWithHoles(k, 2 * hx + 3, wh, z0, wall, winX.map((x) => [x, 1.75, deep ? 1.5 : 1.3, 1.3]), undefined,
+      /\b(living ?room|bedroom|den|nursery|dining ?room|hotel|home|house|grandma|apartment|lounge)\b/i.test(p.desc ?? "") && !/office|kitchen|firehouse|white house/i.test(p.desc ?? "") ? CURTAINS[Math.abs(Math.round(hex(p.wall, 0) * 7 + hex(p.floor, 0))) % CURTAINS.length] : undefined);
     else {
       const back = k.box(2 * hx + 3, wh, 0.3, wall, 0, wh / 2, z0, 0.05);
       const finish = has("clay_depth") ? roomFinish(p) : undefined;
@@ -159,7 +165,7 @@ function build(A: O, p: KitPlace, name: string, z0: number, hx: number) {
     }
     k.box(2 * hx, 0.14, 0.04, A.shade(wall, 0.7), 0, 0.07, z0 + 0.17, 0.005);   // rodapié
     if (!deep) {   // la pared nunca lisa: cuadros y un reloj donde no hay ventana ni mueble alto
-      const pics = [-1.9, 1.9].filter((x) => free(x) && !(p.windows && winX.includes(x)));
+      const pics = near(1.45).filter((x) => !(p.windows && winX.some((q) => Math.sign(q) === Math.sign(x))));
       const art = ["#8ac0e0", "#f2c84a", "#e88a6a", "#9ad08a"];
       pics.forEach((x, i) => { const f = k.group(x, 2.05, z0 + 0.17); f.name = "cuadro"; f.userData.air = true; f.userData.wallSign = true; k.box(1.0, 0.75, 0.05, 0x5a3a24, 0, 0, 0, 0.01, f); const pc = A.label(k, [""], 0.86, 0.6, art[(i + p.name.length) % 4], "#000", 0, 0, 0); pc.removeFromParent(); pc.position.set(0, 0, 0.03); f.add(pc); if (has("clay_depth")) paintPlate(pc, art[(i + p.name.length) % 4], p.name.length * 3 + i, `${p.name} ${p.desc ?? ""}`); });
       if (free(0) && !p.sign) { const ck = k.group(0, 2.35, z0 + 0.17); ck.name = "reloj"; ck.userData.air = true; k.cyl(0.22, 0.22, 0.05, 0xffffff, 0, 0, 0, ck, 20).rotation.x = Math.PI / 2; k.box(0.02, 0.14, 0.01, 0x1d1d22, 0, 0.05, 0.03, 0.002, ck); k.box(0.1, 0.02, 0.01, 0x1d1d22, 0.04, 0, 0.03, 0.002, ck); }

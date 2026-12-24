@@ -156,3 +156,22 @@ Registro de mejoras y su estado: documento «Registro de mejoras» del proyecto 
   encima de la tinta. No subir intensidades para «que se vea más»: ya se compensa solo.
 - Un sitio nuevo se prueba con `node tools/check_sets.mjs --only toon_x` y `node tools/set_order.mjs toon_x` (tiene que salir igual lo monte
   la pestaña que lo monte).
+
+## 12. Gestos a dos, paisaje, suelos y luz de interior (24-12-2026, automático)
+
+- **Gestos entre dos** (`hug`, `kiss`, `punch`, `give`, `grab`, `pull`, `shove`, `high_five`, `handshake`, `whisper`, `pat`): van hacia el otro y lo
+  tocan, a la distancia de cada uno (`CONTACT`) y sin taparse la cara. El otro responde solo. Si a su lado no hay nadie pero sí una pieza con cara
+  (`mascot`: el pavo, el bizcocho), cuenta como compañero. Solo del todo, `hug` es abrazarse a sí mismo.
+- **Los gestos suenan** cuando ocurren (`engine/foley.py`: palmada, golpe, beso, bocado, ronquido, cuerda, dientes…). No hace falta pedir ese sonido
+  en `sfx`: saldría dos veces.
+- **Paisaje**: detrás de cada exterior hay lomas con pinos y casitas, ciudad, mesetas o mar, elegido por las palabras de `desc`; de noche se encienden
+  las ventanas. Escribe en `desc` dónde está el sitio («snowy town in Alaska», «desert highway»).
+- **Nieve**: en un sitio nevado la llevan encima los coches, bancos, letreros, farolas, matas y árboles, sin pedirlo.
+- **Suelo de interior**: tablas y baldosas nítidas; alfombra en salones, dormitorios y comedores (la misma en todos los sitios que comparten pared y
+  suelo: es la misma habitación); con `"windows": true`, el sol que entra se dibuja en el suelo de día. No pongas manchas grandes: parecen sombras.
+- **Luz de interior**: cada sala lleva la luz con la que se hizo. No se rebaja «por si se quema»: cada superficie ya tiene su tope.
+- **Letreros tapados**: `node tools/sign_view.mjs --only toon_x` dice qué pieza tapa cada texto con la cámara de verdad. Pasarlo en cada sitio nuevo
+  con cartel: el texto del que va el chiste tiene que salir entero.
+- **Signos y estrella de golpe** (`!`, `?`, `#@!`, `♥`) se pintan al final, encima de la tinta (`overInk`), y con alguien al lado salen por fuera.
+  Un dibujo plano con esquinas transparentes lleva `alphaTest`: si no, la tinta le pinta un recuadro.
+
