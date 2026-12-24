@@ -1732,7 +1732,7 @@ function oval(): Built {
   const ring = new THREE.Mesh(new THREE.RingGeometry(0.86, 0.9, 48), T(0xf2c84a)); ring.rotation.x = -Math.PI / 2; ring.scale.set(4.4, 2.8, 1); ring.position.set(0.2, 0.012, -0.4); ring.userData.plane = true; k.s.add(ring);
   const seal = label(k, ["★"], 1.2, 1.2, "#2a3f6a", "#f2c84a", 0.2, 0.014, -0.4); seal.rotation.x = -Math.PI / 2;
   [-0.4, 1.2, 2.8].forEach((x) => { k.box(1.2, 0.06, 0.08, 0xffffff, x, 2.1, -3.0, 0.01); k.box(0.06, 2.4, 0.08, 0xffffff, x, 2.1, -3.0, 0.01); k.box(1.25, 0.08, 0.32, 0xffffff, x, 0.9, -3.05, 0.01); });   // marco y alféizar
-  [-1.15, 3.55].forEach((x) => drape(k, x, 3.66, 3.2, 0.56, -2.93, 0xd8a838, x < 0 ? -1 : 1)); { const rod = k.cyl(0.035, 0.035, 5.6, 0xc8902a, 1.2, 3.68, -2.92, undefined, 10); rod.rotation.z = Math.PI / 2; }   // cortinas doradas con su barra
+  [-1.15, 3.55].forEach((x) => drape(k, x, 3.66, 3.2, 0.56, -2.93, 0xd8a838, x < 0 ? -1 : 1)); { const rod = k.cyl(0.035, 0.035, 5.6, 0xc8902a, 1.2, 3.68, -2.92, undefined, 10); rod.rotation.z = Math.PI / 2; rod.userData.air = true; }   // cortinas doradas con su barra
   // chimenea con cuadro y busto
   const fp = k.solid(k.group(-3.8, 0, -2.85), "fireplace"); k.box(1.8, 1.3, 0.5, 0xf2eee2, 0, 0.65, 0, 0.04, fp); k.box(0.9, 0.7, 0.1, 0x2a1a12, 0, 0.45, 0.22, 0.03, fp); k.box(2.0, 0.08, 0.6, 0xe8e2d0, 0, 1.34, 0, 0.02, fp);
   k.box(1.4, 1.0, 0.06, 0xc8a24a, -3.8, 2.3, -3.02, 0.03); label(k, [""], 1.25, 0.85, "#8ac0e0", "#000", -3.8, 2.3, -2.98);
