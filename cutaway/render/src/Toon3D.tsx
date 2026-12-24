@@ -20,7 +20,8 @@ import { avoid, buildDoor, buildSeat, fitSeat, type DoorKind } from "./Actions3D
 import { brickFinish, pastryParts, sunsetPrint } from "./ClayDecor";
 import { roomKey, lightGrid, panelCeiling } from "./ClayInterior";
 import { setStudio, studioShader, studioUniforms } from "./ClayDepth";
-import { beardGeo, combHair, mustache, tuftGeo } from "./Hair";
+import { beardGeo, billGeo, combHair, mustache, tuftGeo } from "./Hair";
+import { clayFigure } from "./ClayFigures";
 import { openCoat, patch, profile, stick, trunkGeo, type Trunk } from "./Wear";
 import { apron, braces, collar, copShirt, hoodieBits, jacket, nameTag, necktie, pearls, policeCap, ribbon, santaBeard, santaHat, santaTrim, shirtPocket, stethoscope, stripes, swatGear } from "./Roles";
 import { coverage } from "./RayCoverage";
@@ -42,6 +43,7 @@ import * as THREE from "three";
 import { SpeechCtx, SpeakerCtx, TurnCtx } from "./Speech";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
+import { anyCar, buildCar, type CarStyle } from "./Cars";
 
 const W = 1080, H = 1920, Q = 0.75;   // 3D a 810×1440 y escalado: igual a la vista (comparado) y −30 % de tiempo
 /** `hd_3d` (21-12-2026, Luis: «que los vídeos se vean de más calidad»): el 3D se dibuja a la resolución final (1080×1920) en vez de al 75 %
@@ -106,7 +108,7 @@ class Kit {
   ups: ((t: number) => void)[] = [];
   mesh(g: THREE.BufferGeometry, c: number, x: number, y: number, z: number, line = 0.035, parent: THREE.Object3D = this.s, em = 0) {
     const m = new THREE.Mesh(g, T(c, em)); m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true;
-    if (line > 0) m.add(new THREE.Mesh(g, OUT(LOOK === "clay" ? line * 0.45 : line)));
+    if (line > 0) m.add(new THREE.Mesh((g.userData.hull as THREE.BufferGeometry | undefined) ?? g, OUT(LOOK === "clay" ? line * 0.45 : line)));   // `hull`: la misma forma soldada, para que el contorno no se abra en las esquinas
     parent.add(m); return m;
   }
   box(w: number, h: number, d: number, c: number, x: number, y: number, z: number, r = 0.08, p?: THREE.Object3D) { const rr = Math.max(LOOK === "clay" ? Math.max(r, 0.06) * 1.6 : r, 0.16 * Math.min(w, h, d)); /* bisel proporcional (forma de juguete) */ return this.mesh(new RoundedBoxGeometry(w, h, d, 4, Math.min(rr, w / 2.1, h / 2.1, d / 2.1)), c, x, y, z, 0.035, p); }
@@ -212,35 +214,10 @@ class Kit {
     if (chimney) { this.box(0.36, 1.0, 0.36, 0xa04a3a, 0.8, 2.55, -0.3, 0.05, g); this.box(0.44, 0.1, 0.44, 0x7a3a2a, 0.8, 3.08, -0.3, 0.03, g); }
     return g;
   }
-  car(c: number, x: number, z: number, ry = 0, truck = false) {
-    const g = this.group(x, 0, z); g.rotation.y = ry;
-    const body = this.group(0, 0, 0, g);
-    // escala real (norma común): turismo 4,3 × 1,8 × 1,45 m; pick-up 5,2 × 1,9 × 1,9 m
-    g.userData.kind = "car";
-    const GL = 0x9fd8ff, TR = 0x3a3e46, fL = truck ? 2.42 : 2.15, bL = truck ? 2.7 : 2.15, w2 = truck ? 0.95 : 0.9;
-    if (truck) {
-      this.box(1.9, 1.3, 1.9, c, 1.4, 1.05, 0, 0.2, body); this.box(3.2, 0.75, 1.9, c, -1.05, 0.78, 0, 0.12, body);
-      this.box(1.0, 0.5, 1.92, GL, 1.55, 1.38, 0, 0.08, body); this.box(0.06, 0.5, 1.93, TR, 1.06, 1.38, 0, 0.02, body);
-      this.box(3.0, 0.1, 1.7, shade(c, 0.6), -1.05, 1.12, 0, 0.03, body);                    // caja abierta
-      this.box(0.5, 0.35, 1.7, 0xb8bcc4, 2.38, 0.75, 0, 0.08, body);                          // parrilla cromada
-    } else {
-      this.box(4.3, 0.7, 1.8, c, 0, 0.62, 0, 0.25, body); this.box(2.3, 0.58, 1.6, c, -0.2, 1.16, 0, 0.25, body);
-      this.box(2.32, 0.4, 1.62, GL, -0.2, 1.18, 0, 0.1, body);
-      [-0.15, 0.55].forEach((px) => this.box(0.1, 0.42, 1.64, c, px - 0.2, 1.18, 0, 0.02, body));   // pilares
-      this.box(0.04, 0.5, 1.82, shade(c, 0.75), -0.15, 0.66, 0, 0.01, body);                         // línea de puertas
-      [0.82, -0.82].forEach((z) => this.box(0.18, 0.04, 0.03, 0xd8dce2, 0.25, 0.85, z * 1.11, 0.01, body));   // tiradores
-      [0.98, -0.98].forEach((z) => this.box(0.12, 0.1, 0.16, c, 0.75, 1.0, z, 0.03, body));                   // retrovisores
-    }
-    [fL, -bL].forEach((bx) => this.box(0.18, 0.22, (truck ? 1.92 : 1.82), TR, bx, 0.42, 0, 0.06, body));   // parachoques
-    [0.6, -0.6].forEach((z) => { this.box(0.06, 0.16, 0.36, 0xfff6c8, fL - 0.06, 0.72, z, 0.04, body); this.box(0.06, 0.14, 0.3, 0xd6262e, -bL + 0.06, 0.74, z, 0.04, body); });
-    this.box(0.04, 0.12, 0.42, 0xffffff, -bL - 0.08, 0.48, 0, 0.02, body);                    // matrícula
-    const wheels: THREE.Object3D[] = [];
-    const wx0 = truck ? 1.6 : 1.35;
-    [[-wx0, w2], [wx0, w2], [-wx0, -w2], [wx0, -w2]].forEach(([wx, wz]) => {
-      const w = this.cyl(0.36, 0.36, 0.26, 0x2a2a2e, wx, 0.36, wz * 0.95, g, 18); w.rotation.x = Math.PI / 2; wheels.push(w);
-      const hub = this.cyl(0.2, 0.2, 0.03, 0xc8ccd2, 0, wz > 0 ? 0.14 : -0.14, 0, w, 12); hub.rotation.x = 0;
-      this.box(0.3, 0.05, 0.04, 0x8a8e96, 0, wz > 0 ? 0.16 : -0.16, 0, 0.01, w);   // radio: se ve girar
-    });
+  /** Coche de dibujo a escala real (Cars.ts). `style`: carrocería; con `truck` es camioneta; `two`, techo y puertas de otro color. */
+  car(c: number, x: number, z: number, ry = 0, truck = false, style: CarStyle = truck ? "pickup" : "sedan", o: { two?: number } = {}) {
+    const g = this.group(x, 0, z); g.rotation.y = ry; g.userData.kind = "car";
+    const body = this.group(0, 0, 0, g), wheels = buildCar(this, g, body, c, style, o);
     return { g, body, wheels };
   }
   fence(x0: number, x1: number, z: number) { const g = this.solid(this.group(0, 0, 0), "fence"); for (let x = x0; x <= x1; x += 0.45) this.box(0.14, 0.7, 0.06, 0xffffff, x, 0.35, z, 0.03, g); this.box(x1 - x0 + 0.3, 0.08, 0.05, 0xffffff, (x0 + x1) / 2, 0.5, z + 0.04, 0.02, g); return g; }
@@ -751,10 +728,76 @@ function mergeStatic(k: Kit) {
   }
 }
 
+/** Los carteles del sitio se leen ENTEROS en vertical (24-12-2026: «CITY HALL», «GAME DAY» o «HOLLYWOOD» salían cortados por el borde: eran
+ *  más anchos que lo que ve la cámara). Con la cámara del plano principal, el que no cabe se hace más pequeño y, sin salirse del hueco
+ *  que ya ocupaba en su fachada, se arrima al centro. Lo que ya cabe o ni asoma no se toca. */
+function fitLabels(k: Kit, name: string) {
+  const cam = new THREE.PerspectiveCamera(30, W / H, 0.1, 900), f = fitPerson(name, 0.33), at = personWorld(name, 0.5, 0.33, 0, 0);
+  poseCamera(cam, camDef(name), 0, f.dy, 0); frameCast(cam, [at], 1.98); cam.updateMatrixWorld(); k.s.updateMatrixWorld(true);
+  const M = 0.93, list: THREE.Mesh[] = [], solid: THREE.Mesh[] = []; k.s.traverse((o) => { if (o.userData.sign) list.push(o as THREE.Mesh); else if ((o as THREE.Mesh).isMesh) solid.push(o as THREE.Mesh); });
+  // el que va enmarcado (póster, pizarra, valla con su tablero a medida) no se encoge: quedaría una tarjetita en un marco enorme
+  const framed = (m: THREE.Mesh) => { const b = new THREE.Box3().setFromObject(m), c = b.getCenter(new THREE.Vector3()), q = b.getSize(new THREE.Vector3()), a = Math.max(q.x, q.z);
+    return solid.some((o) => { const f = new THREE.Box3().setFromObject(o); if (f.isEmpty() || !f.clone().expandByScalar(0.25).containsPoint(c)) return false; const s = f.getSize(new THREE.Vector3()); return s.y < q.y * 1.7 && s.y > q.y * 0.98 && Math.max(s.x, s.z) < a * 1.35 && Math.max(s.x, s.z) > a * 0.98; }); };
+  // rótulo de fachada (Pieces2.storefront): con su tablero y sus focos, al trozo de fachada que se ve; poste con cartel: entero hacia dentro
+  const ndc = (o: THREE.Object3D, x: number, y: number, z = 0) => o.localToWorld(new THREE.Vector3(x, y, z)).project(cam).x, posts: THREE.Object3D[] = [], signs: THREE.Object3D[] = []; k.s.traverse((o) => { if (o.userData.signRoom) signs.push(o); if (o.userData.signPost) posts.push(o); });
+  // rectángulo en pantalla de cada cartel, para que dos no se pisen
+  const rectOf = (o: THREE.Object3D, w: number, h: number) => { const q = [[-1, -1], [1, 1], [-1, 1], [1, -1]].map(([a, b]) => o.localToWorld(new THREE.Vector3(a * w / 2, b * h / 2, 0)).project(cam)); return { x0: Math.min(...q.map((v) => v.x)), x1: Math.max(...q.map((v) => v.x)), y0: Math.min(...q.map((v) => v.y)), y1: Math.max(...q.map((v) => v.y)) }; };
+  const hitR = (a: ReturnType<typeof rectOf>, b: ReturnType<typeof rectOf>) => Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0) > 0.02 && Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0) > 0.006;
+  const boxRect = (o: THREE.Object3D) => { const b = new THREE.Box3().setFromObject(o), q = [b.min.x, b.max.x].flatMap((x) => [b.min.y, b.max.y].map((y) => new THREE.Vector3(x, y, b.max.z).project(cam))); return { x0: Math.min(...q.map((v) => v.x)), x1: Math.max(...q.map((v) => v.x)), y0: Math.min(...q.map((v) => v.y)), y1: Math.max(...q.map((v) => v.y)) }; };
+  const panels = k.s.children.filter((o) => o.userData.wallSign && !o.userData.signRoom && o.visible);   // el letrero del local
+  const ray = new THREE.Raycaster(), inside = (o: THREE.Object3D, g: THREE.Object3D) => { let q: THREE.Object3D | null = o; while (q) { if (q === g) return true; q = q.parent; } return false; };
+  for (const o of signs) { const [room, w, x0, h] = o.userData.signRoom as [number, number, number?, number?], own = x0 !== undefined, X = x0 ?? 0, P = o.parent!, z = o.position.z, y = o.position.y; if (Math.abs(o.rotation.y) > 0.6) continue;
+    const L = ndc(P, X - room / 2, y, z), R = ndc(P, X + room / 2, y, z); if (!(R > L) || R - L > 9) continue;
+    const lo = Math.max(L, -M), hi = Math.min(R, M); if (hi - lo < 0.32) continue; const per = (R - L) / room, hw = (w / 2) * per, mid = (L + R) / 2, put = (c: number, s: number, dy = 0) => { o.scale.setScalar(s); o.position.x = X + (c - mid) / per; o.position.y = y + dy; o.updateMatrixWorld(true); };
+    const s0 = Math.min(1, (hi - lo) / (2 * hw)), c0 = Math.min(hi - hw * s0, Math.max(lo + hw * s0, mid)); put(c0, s0); if (!own) continue;
+    // neón: el hueco más cercano a su sitio donde no pisa otro cartel ni le tapa nada (la chimenea, una lámpara)
+    const others = list.filter((m) => m.visible && !inside(m, o)).map((m) => { const g = (m.geometry as THREE.PlaneGeometry).parameters; return rectOf(m, g.width, g.height); }).concat(panels.map(boxRect)).filter((q) => q.x1 > -1 && q.x0 < 1), wall = solid.filter((m) => !inside(m, o));
+    const free = () => { if (others.some((q) => hitR(rectOf(o, w, h ?? 0.8), q))) return false; let bad = 0; for (const [a, b] of [[0, 0], [-0.42, 0.3], [0.42, 0.3], [-0.42, -0.3], [0.42, -0.3], [-0.2, 0], [0.2, 0]]) { const v = o.localToWorld(new THREE.Vector3(a * w, b * (h ?? 0.8), 0.03)), d = v.clone().sub(cam.position); ray.set(cam.position, d.clone().normalize()); ray.far = d.length() - 0.12; if (ray.intersectObjects(wall, false).some((q) => (q.object as THREE.Mesh).visible)) bad++; } return bad < 2; };
+    if (free()) continue;
+    const C: [number, number, number, number][] = []; for (const dy of [0, -0.62, 0.6]) for (const s of [1, 0.85, 0.7, 0.58]) if (hw * 2 * s <= 2 * M) for (let i = 0; i <= 16; i++) { const c = -M + hw * s + (i / 16) * (2 * M - 2 * hw * s); C.push([c, s, Math.abs(c - c0) + (1 - s) * 0.9 + (dy ? 0.45 : 0), dy]); } C.sort((a, b) => a[2] - b[2]);
+    let ok = false; for (const [c, s, , dy] of C) { put(c, s, dy); if (free()) { ok = true; break; } } if (!ok) put(c0, s0); }
+  for (const o of posts) { const w = o.userData.signPost as number, L = ndc(o, -w, 2.38), R = ndc(o, w, 2.38), per = (R - L) / (2 * w); if (!(per > 0) || (L >= -M && R <= M) || R < -1.5 || L > 1.5) continue;
+    const x0 = o.position.x, d = (L < -M ? -M - L : M - R) / per, rest = k.s.children.filter((q) => q !== o && q.userData.kind && !q.userData.air).map((q) => bodyBox(q)); o.position.x = x0 + d; o.updateMatrixWorld(true); const b = bodyBox(o); if (rest.some((q) => q.intersectsBox(b))) o.position.x = x0; o.updateMatrixWorld(true); }
+  k.s.updateMatrixWorld(true);
+  for (const m of list) {
+    if (m.parent?.userData.signRoom || m.parent?.userData.signPost) continue;
+    const w = m.userData.sign as number, c = m.getWorldPosition(new THREE.Vector3()), side = new THREE.Vector3(1, 0, 0).transformDirection(m.matrixWorld), nrm = new THREE.Vector3(0, 0, 1).transformDirection(m.matrixWorld);
+    if (nrm.dot(cam.position.clone().sub(c).normalize()) < 0.6 || Math.abs(side.y) > 0.05) continue;   // de canto, de espaldas o tumbado
+    const sx = m.getWorldScale(new THREE.Vector3()).x, xAt = (d: number) => c.clone().addScaledVector(side, d * sx).project(cam).x, L = xAt(-w / 2), R = xAt(w / 2), hw = (R - L) / 2, cx = (L + R) / 2;
+    // cortado por arriba: baja lo que le falta para verse entero (como mucho, su propio alto)
+    const hh = (m.geometry as THREE.PlaneGeometry).parameters.height * m.getWorldScale(new THREE.Vector3()).y / 2, yAt = (d: number) => c.clone().add(new THREE.Vector3(0, d, 0)).project(cam).y, top = yAt(hh);
+    if (hw > 0 && hw < 6 && top > 0.965 && yAt(-hh) < 0.99 && cx - hw < 0.9 && cx + hw > -0.9 && !framed(m)) { const per = (top - yAt(-hh)) / (2 * hh); m.position.y -= Math.min((top - 0.965) / per, 2.2 * hh) / (m.parent!.getWorldScale(new THREE.Vector3()).y || 1); m.userData.decor = true; }
+    if (hw <= 0 || hw > 6 || (L >= -M && R <= M) || cx - hw > 1 || cx + hw < -1) continue;
+    const seen = Math.min(R, 1) - Math.max(L, -1); if (seen < 0.3 * Math.min(2 * hw, 2) || framed(m)) continue;   // solo asoma una punta, o va en su marco: se deja
+    // hueco que se ve de su propio sitio, y lo que tiene que medir para caber en él
+    const lo = Math.max(L, -M), hi = Math.min(R, M), s = Math.max(0.3, Math.min(1, (hi - lo) / (2 * hw)));
+    m.scale.x *= s; m.scale.y *= s; m.userData.decor = true; m.position.addScaledVector(side.applyQuaternion(m.parent!.getWorldQuaternion(new THREE.Quaternion()).invert()), (((lo + hi) / 2 - cx) / hw) * (w / 2) * sx / (m.parent!.getWorldScale(new THREE.Vector3()).x || 1));
+  }
+}
+/** El cartel del sitio en la calle (dos postes y tablero) estaba siempre a 4,6 m a la izquierda: fuera de plano en el central (24-12-2026). Aquí
+ *  se busca, a su misma distancia, el hueco donde se lee entero: sin atravesar nada y sin un árbol, una farola o un tejado por delante. */
+function fitPole(k: Kit, name: string) {
+  const g = k.s.children.find((o) => o.userData.poleSign); if (!g) return;
+  const cam = new THREE.PerspectiveCamera(30, W / H, 0.1, 900), f = fitPerson(name, 0.33), at = personWorld(name, 0.5, 0.33, 0, 0);
+  poseCamera(cam, camDef(name), 0, f.dy, 0); frameCast(cam, [at], 1.98); cam.updateMatrixWorld();
+  const others = k.s.children.filter((o) => o !== g && o.userData.kind).map((o) => bodyBox(o).expandByScalar(0.05)), seen: THREE.Object3D[] = []; k.s.children.forEach((o) => { if (o !== g && !o.userData.plane && !o.userData.dome) seen.push(o); });
+  const ray = new THREE.Raycaster(); let ok = false;
+  for (const s of [1, 0.85, 0.7]) for (let i = 0; i <= 22 && !ok; i++) {
+    g.position.x = (i % 2 ? -1 : 1) * Math.ceil(i / 2) * 0.2 - 0.6; g.scale.setScalar(s); g.updateMatrixWorld(true);
+    const P = [2.72, 3.1, 3.48].flatMap((py) => [...Array(15)].map((_, q) => g.localToWorld(new THREE.Vector3(-1.4 + q * 0.2, py, 0.1))));
+    if (P.some((v) => { const q = v.clone().project(cam); return Math.abs(q.x) > 0.94 || q.y > 0.9; })) continue;
+    const b = bodyBox(g); if (others.some((o) => o.intersectsBox(b))) continue;
+    ok = P.every((v) => { const d = v.clone().sub(cam.position); ray.set(cam.position, d.clone().normalize()); ray.far = d.length() - 0.2; return !ray.intersectObjects(seen, true).length; });
+  }
+  // sin hueco en el plano central: a un lado, donde no choque con nada (se ve en los planos laterales)
+  if (!ok) { g.scale.setScalar(1); for (let i = 0; i < 40; i++) { g.position.x = (i % 2 ? 1 : -1) * (4.6 + 0.3 * Math.floor(i / 2)); g.updateMatrixWorld(true); const b = bodyBox(g); if (!others.some((o) => o.intersectsBox(b))) break; } }
+  g.updateMatrixWorld(true);
+}
 function camera(k: Kit, name: string): Built {
   const cam = new THREE.PerspectiveCamera(42, W / H, 0.1, 400);
   const d = camDef(name);
   const indoor = INDOOR.has(toonBase(name));
+  if (has("clay_depth")) { fitPole(k, name); fitLabels(k, name); }
   if (TIP) tipStand(k, d, name);
   // suelo de delante también en los escenarios hechos a mano (21-12-2026; los del kit ya lo traen de dress): con el acabado del humor
   if (has("clay_depth") && !k.s.children.some((o) => o.name === "suelo_delante")) {
@@ -941,7 +984,7 @@ function label(k: Kit, text: string[], w: number, h: number, bg: string, fg: str
     c.fillText(t, cv.width / 2, cv.height * (i + 0.5 + 0.2 * (text.length > 1 ? (i ? -0.1 : 0.1) : 0)) / text.length); });
   const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
   const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), glow ? new THREE.MeshBasicMaterial({ map: tex, toneMapped: false }) : new THREE.MeshToonMaterial({ map: tex, gradientMap: grad() }));
-  m.position.set(x, y, z); m.rotation.y = ry; k.s.add(m); return m;
+  m.position.set(x, y, z); m.rotation.y = ry; m.userData.sign = w; k.s.add(m); return m;
 }
 /** Suelo de baldosas / tablas: textura de lienzo repetida (sin coste de geometría). */
 function tiles(kind: "check" | "planks" | "rug", a: string, b: string, rep: number) {
@@ -1109,19 +1152,27 @@ function airport(): Built {
 function whitehouse(): Built {
   const k = new Kit(); k.light();
   k.ground(0x74c456);
-  k.zone(4, () => {   // Casa Blanca a tamaño real (~50 m de fachada)
-  const wh = k.group(0, 0, -9);
-  k.box(14, 4.2, 4, 0xfbfbf6, 0, 2.1, 0, 0.08, wh); k.box(14.4, 0.4, 4.3, 0xeeeee6, 0, 4.4, 0, 0.06, wh);
-  k.box(5, 0.5, 2.2, 0xfbfbf6, 0, 0.25, 2.6, 0.06, wh);
-  for (let i = 0; i < 6; i++) k.cyl(0.24, 0.26, 3.7, 0xffffff, -2 + i * 0.8, 2.35, 3.1, wh, 16);
-  k.box(5.2, 0.4, 2.4, 0xfbfbf6, 0, 4.4, 2.6, 0.06, wh);
-  const sh = new THREE.Shape(); sh.moveTo(-2.7, 0); sh.lineTo(0, 1.2); sh.lineTo(2.7, 0); sh.lineTo(-2.7, 0);
-  const pg = new THREE.ExtrudeGeometry(sh, { depth: 0.5, bevelEnabled: false }); k.mesh(pg, 0xfbfbf6, 0, 4.6, 3.3, 0.03, wh);
-  [-6, -4.8, 4.8, 6].forEach((x) => [1.2, 2.9].forEach((y) => k.box(0.6, 0.9, 0.06, 0x8fcff8, x, y, 2.02, 0.03, wh)));
-  k.box(0.8, 1.6, 0.06, 0x7a4a2a, 0, 1.3, 1.98, 0.03, wh);
-  k.flag(0.6, -9.6, 7.2);
-  [-9, -6.5, 6.5, 9].forEach((x, i) => k.tree(x, -7.5, 1.3, 0x3f8a3a, i));
+  // Casa Blanca a tamaño real (~50 m de fachada) y LEJOS, al final de la pradera (24-12-2026: a 36 m en vertical solo se veían las columnas):
+  // pórtico con frontón, dos plantas de ventanas, balaustrada en el tejado, bandera y arboleda a los lados
+  k.zone(3.3, () => {
+  const wh = k.group(0, 0, -29), WH = 0xfbfbf6, SH2 = 0xe6e6de;
+  k.box(12.4, 4.2, 3.4, WH, 0, 2.1, 0, 0.05, wh); k.box(12.8, 0.28, 3.8, SH2, 0, 4.25, 0, 0.04, wh); k.box(12.6, 0.16, 3.6, WH, 0, 2.2, 0.02, 0.03, wh);
+  for (let x = -6.1; x <= 6.11; x += 0.32) k.box(0.1, 0.34, 0.1, WH, x, 4.56, 1.75, 0.02, wh); k.box(12.5, 0.08, 0.16, SH2, 0, 4.76, 1.75, 0.02, wh);   // balaustrada
+  k.box(5.0, 0.36, 2.2, SH2, 0, 0.18, 2.4, 0.04, wh); k.box(4.4, 0.18, 0.6, WH, 0, 0.09, 3.7, 0.03, wh);   // zócalo y escalones
+  for (let i = 0; i < 6; i++) { const cx = -2 + i * 0.8; k.cyl(0.17, 0.2, 3.5, 0xffffff, cx, 2.1, 3.1, wh, 18); k.box(0.52, 0.14, 0.52, SH2, cx, 3.9, 3.1, 0.03, wh); k.box(0.5, 0.12, 0.5, SH2, cx, 0.42, 3.1, 0.03, wh); }
+  k.box(5.1, 0.42, 2.3, WH, 0, 4.18, 2.4, 0.04, wh); k.box(5.3, 0.12, 2.5, SH2, 0, 4.44, 2.4, 0.03, wh);
+  const sh = new THREE.Shape(); sh.moveTo(-2.7, 0); sh.lineTo(0, 1.15); sh.lineTo(2.7, 0); sh.lineTo(-2.7, 0);
+  k.mesh(new THREE.ExtrudeGeometry(sh, { depth: 0.6, bevelEnabled: false }), WH, 0, 4.5, 2.95, 0.03, wh); k.cyl(0.26, 0.26, 0.06, 0xf2c84a, 0, 4.92, 3.58, wh, 20).rotation.x = Math.PI / 2;
+  [-5.4, -4.4, -3.4, 3.4, 4.4, 5.4].forEach((x) => [1.15, 3.1].forEach((y) => { k.box(0.6, 1.02, 0.08, WH, x, y, 1.72, 0.03, wh); k.box(0.46, 0.86, 0.06, 0x6fa8d0, x, y, 1.76, 0.02, wh); k.box(0.05, 0.86, 0.08, WH, x, y, 1.77, 0.01, wh); }));
+  [-1.6, -0.8, 0.8, 1.6].forEach((x) => [1.3, 3.1].forEach((y) => k.box(0.4, 0.9, 0.06, 0x6fa8d0, x, y, 1.74, 0.02, wh))); k.box(0.62, 1.5, 0.08, 0x7a4a2a, 0, 1.12, 1.74, 0.03, wh);
+  k.box(1.6, 0.9, 1.4, WH, 0, 4.8, 0, 0.04, wh); k.cyl(0.03, 0.03, 2.3, 0x9a9ea6, 0, 6.3, 0, wh, 8);
+  const fl = k.group(0, 7.0, 0, wh); fl.userData.air = true; const cloth = k.box(1.35, 0.8, 0.03, 0xd6262e, 0.7, 0, 0, 0.01, fl); void cloth; [-0.28, -0.14, 0, 0.14, 0.28].forEach((y, i) => { if (i % 2) k.box(1.36, 0.07, 0.04, 0xffffff, 0.7, y, 0, 0.004, fl); }); k.box(0.58, 0.42, 0.05, 0x2a3f8a, 0.32, 0.19, 0, 0.005, fl);
+  k.ups.push((t) => { fl.rotation.y = 0.22 * Math.sin(t * 1.7); });
+  [-9.6, -8.2, 8.3, 9.8].forEach((x, i) => k.tree(x, -28 + (i % 2) * 1.4, 1.15, 0x3f8a3a, i));
   });
+  // césped a franjas, seto y paseo que llevan la vista hasta la puerta
+  for (let i = 0; i < 9; i++) if (i % 2) flat(k, 0x68b84c, 70, 7, 0, 0.006, -12 - i * 8);
+  flat(k, 0xd8cdb4, 4.4, 66, 0, 0.012, -48); [-1, 1].forEach((s) => { for (let q = 0; q < 6; q++) k.bush(s * 4.6, -18 - q * 10, 1.4, 0x3f8a3a, q); });
   // fuente
   const f = k.group(-3.2, 0, -3); k.cyl(1.4, 1.5, 0.4, 0xe8e8e8, 0, 0.2, 0, f); k.cyl(1.2, 1.2, 0.05, 0x7ac8f0, 0, 0.41, 0, f); k.cyl(0.12, 0.16, 1.1, 0xe8e8e8, 0, 0.75, 0, f);
   const drops = [...Array(6)].map(() => { const d = k.ball(0.07, 0xbfe6ff, 0, 0, 0); d.userData.air = true; return d; });
@@ -2022,6 +2073,17 @@ function bananas(k: Kit, p: THREE.Object3D, x: number, y: number, z: number, n =
 /** Persona sencilla de 1,8 m (o 1,7): pantalones, camiseta o uniforme, cabeza y gorra o casco. Para la empleada adolescente y los SWAT. */
 function extra(k: Kit, x: number, z: number, body: number, legs: number, i = 0, helmet = false, ry = 0) {
   const g = k.solid(k.group(x, 0, z), "person"); g.rotation.y = ry; const b = k.group(0, 0, 0, g);
+  if (has("clay_depth")) {   // la misma gente que en los sitios del kit (24-12-2026: eran cajas con una bola por cabeza)
+    const R = (q: number) => rnd(i * 13 + Math.round(x * 7 + z * 3) + q), SK = [0xf2c8a8, 0xe0a878, 0xc8946a, 0x8a5a3a, 0xf6d2b8], HR = [0x3a2214, 0x6a4a22, 0xc8a060, 0x1d1414, 0x8a3a1a, 0xb8b8b8];
+    clayFigure(b, { hair: !helmet, style: ["short", "spiky", "crop", "bald", "puff"][Math.floor(R(1) * 5)], glasses: !helmet && R(2) < 0.25, beard: !helmet && R(3) < 0.3, mood: helmet ? 1 : Math.floor(R(4) * 4), wear: helmet ? 0 : [0, 1, 4, 5][Math.floor(R(5) * 4)], wearC: [0xd6262e, 0x2a6ad6, 0xf2a32a, 0x3a3a40][Math.floor(R(6) * 4)] },
+      (c) => T(c), body, legs, SK[Math.floor(R(7) * SK.length)], HR[Math.floor(R(8) * HR.length)]);
+    { b.updateMatrixWorld(true); const hh = new THREE.Box3().setFromObject(b).max.y; if (hh > 1.84) b.scale.y = 1.84 / hh; }   // con el tupé puesto, nadie pasa de 1,84 m (algunos llevan algo encima de la cabeza)
+    if (helmet) { const h = k.mesh(new THREE.SphereGeometry(0.232, 22, 12, 0, Math.PI * 2, 0, Math.PI * 0.52), 0x1b1d24, 0, 1.635, -0.005, 0.02, b); h.scale.set(1, 0.92, 1);
+      k.mesh(new THREE.TorusGeometry(0.232, 0.014, 8, 28), 0x2c313c, 0, 1.632, -0.005, 0, b).rotation.x = Math.PI / 2; const lens = k.mesh(new THREE.SphereGeometry(1, 18, 10), 0x6fb7d8, 0, 1.75, 0.185, 0, b); lens.scale.set(0.12, 0.04, 0.05); lens.rotation.x = -0.4;
+      const sh = label(k, ["SWAT"], 0.3, 0.1, "#2a3040", "#ffffff", 0, 0, 0); sh.removeFromParent(); sh.position.set(0, 1.2, 0.165); b.add(sh); }
+    k.ups.push((t) => { b.rotation.z = 0.025 * Math.sin(t * 1.6 + i); b.rotation.y = 0.16 * Math.sin(t * 0.5 + i * 2.1); });
+    return g;
+  }
   [-0.1, 0.1].forEach((lx) => k.cyl(0.08, 0.08, 0.86, legs, lx, 0.43, 0, b, 10));
   k.box(0.46, 0.62, 0.28, body, 0, 1.17, 0, 0.1, b); k.ball(0.15, 0xe8b88a, 0, 1.63, 0, b);
   if (helmet) { k.mesh(new THREE.SphereGeometry(0.17, 14, 10, 0, Math.PI * 2, 0, 1.6), 0x1d2230, 0, 1.66, 0, 0.02, b); k.box(0.5, 0.36, 0.3, 0x2a3040, 0, 1.22, 0.02, 0.06, b);
@@ -2100,11 +2162,11 @@ function checkout(): Built {
 }
 /** Coche de policía (turismo a escala real) con barra de luces roja y azul que parpadea y «POLICE» en las puertas. */
 function policeCar(k: Kit, x: number, z: number, ry: number, i: number) {
-  const c = k.car(0xf4f4f2, x, z, ry); k.box(4.32, 0.3, 1.82, 0x1d1d22, 0, 0.62, 0, 0.1, c.body);
+  const c = k.car(0x2a2d38, x, z, ry, false, "sedan", { two: 0xf4f4f2 });   // negro con techo y puertas blancas
   const R = k.box(0.5, 0.14, 0.3, 0xff2a2a, -0.2, 1.52, 0.35, 0.04, c.body), B = k.box(0.5, 0.14, 0.3, 0x2a6aff, -0.2, 1.52, -0.35, 0.04, c.body);
   const rOn = T(0xff2a2a, 0.95), bOn = T(0x2a6aff, 0.95), off = T(0x3a3e46); k.box(0.3, 0.06, 1.1, 0x3a3e46, -0.2, 1.46, 0, 0.01, c.body);
   k.ups.push((t) => { const a = Math.floor(t * 6 + i) % 2 === 0; R.material = a ? rOn : off; B.material = a ? off : bOn; });
-  [0.92, -0.92].forEach((s) => { const l = label(k, ["POLICE"], 1.2, 0.22, "#f4f4f2", "#1d1d22", 0, 0, 0); l.removeFromParent(); l.position.set(0.1, 0.85, s); if (s < 0) l.rotation.y = Math.PI; c.body.add(l); });
+  [0.92, -0.92].forEach((s) => { const l = label(k, ["POLICE"], 1.2, 0.22, "#f4f4f2", "#1d1d22", 0, 0, 0); l.removeFromParent(); l.position.set(-0.1, 0.7, s); if (s < 0) l.rotation.y = Math.PI; c.body.add(l); });
   return c;
 }
 /** Aparcamiento del FRESH MART de día: fachada del súper con cristaleras, puertas y letrero LED, plazas pintadas, coches aparcados,
@@ -2129,11 +2191,11 @@ function lot(): Built {
   label(k, ["CART RETURN"], 1.6, 0.35, "#2a6ad6", "#ffffff", -11, 1.3, -7.68).userData.air = true;
   [[-12, -2], [12, -2], [-12, -13], [12, -13]].forEach(([x, z]) => streetLamp(k, x, z, false));
   // coches aparcados
-  [[-16.8, -9.5, 0xd6262e], [-14, -9.5, 0x2a6ad6], [14, -9.5, 0xffd23a], [16.8, -9.5, 0x3ad06a], [-16.8, 3.5, 0x8a8e96], [16.8, 3.5, 0x7a3ad6]].forEach(([x, z, c]) => k.car(c, x, z, Math.PI / 2));
+  [[-16.8, -9.5, 0xd6262e], [-14, -9.5, 0x2a6ad6], [14, -9.5, 0xffd23a], [16.8, -9.5, 0x3ad06a], [-16.8, 3.5, 0x8a8e96], [16.8, 3.5, 0x7a3ad6]].forEach(([x, z, c]) => k.car(c, x, z, Math.PI / 2, false, anyCar(x + z)));
   if (swat) {
     policeCar(k, -5.2, -5.5, 0.5, 0); policeCar(k, 5.4, -5.8, -0.5, 1); policeCar(k, 0, -9.2, Math.PI / 2 + 0.1, 2);
-    const van = k.car(0x2a3040, -8.0, -1.2, 0.2, true); const vl = label(k, ["SWAT"], 1.4, 0.4, "#2a3040", "#ffffff", 0, 0, 0); vl.removeFromParent(); vl.position.set(-1.0, 0.85, 0.96); van.body.add(vl);
-    [[-4.2, -3.4, 0.3], [4.4, -3.6, -0.3], [-1.9, -7.0, 0.1], [2.1, -7.2, -0.1], [7.6, -3.2, -0.5]].forEach(([x, z, r], i) => extra(k, x, z, 0x2a3040, 0x1d2230, i, true, r));
+    const van = k.car(0x2a3040, -8.0, -1.2, 0.2, true, "van"); const vl = label(k, ["SWAT"], 1.4, 0.4, "#2a3040", "#ffffff", 0, 0, 0); vl.removeFromParent(); vl.position.set(-1.0, 0.85, 0.96); van.body.add(vl);
+    [[-4.2, -3.05, 0.3], [4.4, -3.2, -0.3], [-1.9, -7.0, 0.1], [2.1, -7.2, -0.1], [7.6, -3.2, -0.5]].forEach(([x, z, r], i) => extra(k, x, z, 0x2a3040, 0x1d2230, i, true, r));
     // helicóptero: cabina, cola, patines y rotor girando; foco sobre Earl
     const hc = k.group(4.6, 4.6, -10.5); hc.userData.air = true; hc.rotation.y = 0.4;
     k.ball(1.2, 0x2a3040, 0, 0, 0, hc).scale.set(1.5, 1, 1); k.ball(0.7, 0x9fd8ff, 1.0, 0.1, 0, hc).scale.set(1, 0.9, 1.1); k.box(4, 0.35, 0.35, 0x2a3040, -3.0, 0.3, 0, 0.1, hc);
@@ -3756,9 +3818,7 @@ const faceMat = (map: THREE.Texture) => new THREE.MeshBasicMaterial({ map, trans
 /** Visera de gorra: media luna que sale de debajo de la copa, redondeada por delante y algo caída por los lados (24-12-2026: era una
  *  tabla rectangular y en cada primer plano se le veían las esquinas). `out` = lo que asoma hacia delante; por detrás se mete en la copa. */
 const bill = (k: Kit, w: number, out: number, c: number, x: number, y: number, z: number, p: THREE.Object3D, th = 0.036, line = 0.03) => {
-  const g = new THREE.SphereGeometry(1, 30, 14), P = g.attributes.position;
-  for (let i = 0; i < P.count; i++) { const u = P.getX(i), v = P.getY(i), q = P.getZ(i), ax = Math.sign(u) * Math.pow(Math.abs(u), 0.86); P.setXYZ(i, ax * w / 2, v * th / 2 - 0.13 * w * u * u, q * out); }
-  g.computeVertexNormals(); return k.mesh(g, c, x, y, z, line, p);
+  return k.mesh(billGeo(w, out, th), c, x, y, z, line, p);
 };
 function buildEarl3D(k: Kit) {
   const root = k.group(0, 0, 0); root.userData.air = true;   // se coloca en el suelo en cada fotograma
