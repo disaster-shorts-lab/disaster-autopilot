@@ -197,6 +197,7 @@ Luis vio «POV: You Got Cooked On Zaza» y dijo: «Me encanta, quiero que los v�
 - Tareas programadas con modelo Sonnet (Luis, 14-12-2026, para ahorrar): producciones, análisis diario y taller.
 
 ## Trabajo que hace GitHub sin IA (Luis, 14-12-2026: «que GitHub asuma más trabajo» sin perder calidad)
+- **Lote del día** (24-12-2026, Luis: «los hagas todos de una y los programes todos de una»): la voz buena da ~10 peticiones al día por clave y se renueva a las 09:00 de Madrid. Los guiones revisados la noche antes se apuntan en `episodes/_lote.json` (`date`, `launched: null`, `items: [{episode, slot, sha, key}]`; `key: "pruebas"` en las pruebas) y `lanzar-lote.yml` (09:03, repite 09:33; ORYNAX `motor-lanzar-lote.yml`) lanza `auto-produce.yml` para cada uno, uno por minuto. `auto-produce` va con `voice: gemini`: nunca con la voz de respaldo.
 - `auto-produce.yml`: tras el guion, `scripts/dev/launch_render.sh <ep> --slot HH:MM` → MISMO render (commit exacto aprobado) y QA → Buffer → `_produced.json`. `auto-confirm.yml` (cada 30 min) confirma la salida y guarda enlaces.
 - Portada: `cover_s` del manifest va a Buffer como `thumbnailOffset` en las 3 redes; si Buffer la rechaza, se publica sin ella.
 - **Pruebas automáticas** (`pruebas-auto.yml`; ORYNAX `motor-pruebas-auto.yml`; `cutaway/engine/testlane.py`; encargo en la nave

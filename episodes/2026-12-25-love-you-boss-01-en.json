@@ -533,5 +533,7 @@
    }
   }
  ],
- "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal"
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal",
+ "prueba": true,
+ "lane": "test"
 }
