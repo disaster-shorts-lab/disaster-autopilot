@@ -216,3 +216,20 @@ Registro de mejoras y su estado: documento «Registro de mejoras» del proyecto 
 - **Los animales, con su cabeza** (24-12-2026, `headsIn`): al que el borde del cuadro le corta la cabeza se le da la vuelta para que asome y mire; si ahí no cabe, no sale.
 - **Polvo** (24-12-2026, `Particles.ts`): nubecillas de dibujo en los pies con `panic`, `recoil` o sacudida, y al dar con la espalda en el suelo; nunca bolas transparentes por la sala.
 - **Si Chrome pierde el 3D a mitad** (falta de memoria), ese fotograma se repite solo en una pestaña nueva (`GlGuard.ts`): antes salían dos fotogramas en blanco y el resto sin suelo.
+
+## 14. Que parezca una serie de dibujos animados (24-12-2026, Luis)
+
+- **Acabado de serie `cel_look` = NORMA en los dos canales** (`Cel.ts`): cada color con dos tonos (el suyo y su sombra, con el corte limpio) y una
+  sola línea: gorda y negra en el contorno del personaje, más fina entre sus colores, y fina y del color de la pieza en el fondo. Nada de
+  brillos, degradados ni bordes con reflejo.
+- **La cara, siempre iluminada**: los personajes llevan su propia luz de estudio, que va con la cámara y sale del lado del sol; las sombras de los
+  muebles y techos no les caen encima, solo las suyas (visera, barbilla, brazos y lo que llevan en la mano). De noche se tiñen, no se apagan.
+- **Manos con dedos y brazos de una pieza** (`Limbs.ts`): tres dedos y pulgar que cambian con el gesto (señalar, puño, pulgar, contar, agarrar,
+  abierta, palma arriba para llevar un plato), y brazos y piernas que se doblan como una manguera, sin juntas. También la gente de fondo.
+- **Gags de dibujos dibujados** (`CelFx.ts`, `Cartoon.ts`): calambrazo con el esqueleto, alma que se va con halo y cola, bloque de hielo, cara
+  tiznada, vapor por las orejas, humo y polvo en nubes con borde.
+- **Lo menudo no lleva línea** (hierba, florecillas, copos): `softMaterial`. Con línea, un prado se llena de garabatos.
+- **Los signos de la cara (`#@!`, `?`, `!`) salen del lado contrario a la mano que levanta**, y las marcas pintadas (vena de enfado) donde se ven,
+  no debajo de la gorra.
+- **Pieza nueva**: cerrada del todo (un agujero de 1 mm sale como un punto de tinta), sin caras pegadas a menos de 5 mm de otra, y dos prendas
+  del mismo color, con un tono de diferencia para que haya línea entre ellas. Se mira con `check_sets.mjs`, que ya prueba este acabado.

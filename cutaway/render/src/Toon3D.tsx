@@ -7,6 +7,7 @@ import { buildCrowd, type CrowdView } from "./Crowd3D";
 import { howSeen, namedPieces, type Body, type Piece } from "./Named";
 import { clayArm, poseArm, strideArms, HAND_RIG } from "./ClayArms";
 import { ballTop, cartoonHand, HANDS, limb, rings } from "./Limbs";
+import { actEars, bushyTail } from "./Critter";
 import { expression, squash, moodBody } from "./Acting";
 import { drawLips, setGestureMouth, shapeLips } from "./ClaySpeech";
 import { drawEyes, faceSurface, setAsleep } from "./ClayEyes";
@@ -38,7 +39,7 @@ import { cloudShape, leafShape } from "./FxShapes";
 import { carryOffset, FALL_AT, FREE_HANDS, handWorld, HOP_W, JAB_T0, jabHit, mouthFor, POLE_GRIP, rocked, SHOVE_AT, SNEAK_W, SOLO, SPEAK_POSES, SPEAK_PROPS } from "./Gestures";
 import { frameCast, followIn, BIG, keepBrowsClear, keepHeadsBelowTitle, setWideFrame, punchIn, TITLE_CARD_SAFE_Y, OVERLAY_SAFE_Y, noCaptions, NOCAP_K, PUNCH, PUNCH_TWO } from "./Framing";
 import { buildJets, flyLift, flyTilt } from "./Flight";
-import { hatPass, setHatKit, OVER_INK, buildPow, SMASH_AT, buildBirds, buildStepDust, buildClones, buildCostumes, BOOM_AT, buildBoom, buildShock, buildSoul, buildStream, buildStink, buildFeetFx, buildBreach, buildDustCloud, buildSweat, buildThink, buildZap, STREAMS, sweatOn, buildCrack, buildDizzy, buildEmanata, buildFireworks, buildMotes, buildPoof, buildRide, buildSmash, buildSpeed, cartoonPass, crackAt, dizzyOn, headWorld, popScale, takePass, setTakeNear, throwArc, throwHit, THROW_AT } from "./Cartoon";
+import { jiggle, hatPass, setHatKit, OVER_INK, buildPow, SMASH_AT, buildBirds, buildStepDust, buildClones, buildCostumes, BOOM_AT, buildBoom, buildShock, buildSoul, buildStream, buildStink, buildFeetFx, buildBreach, buildDustCloud, buildSweat, buildThink, buildZap, STREAMS, sweatOn, buildCrack, buildDizzy, buildEmanata, buildFireworks, buildMotes, buildPoof, buildRide, buildSmash, buildSpeed, cartoonPass, crackAt, dizzyOn, headWorld, popScale, takePass, setTakeNear, throwArc, throwHit, THROW_AT } from "./Cartoon";
 import { has, cutFix } from "./upgrades";
 import { bigScrew } from "./Pieces4";
 import { installKitSets, kitPiece, ALARM, BEAT, CROWD, freshBeat, WEATHER, type CrowdUp } from "./KitSets";
@@ -4231,8 +4232,8 @@ function buildRocco3D(k: Kit, v: RaccoonVar = {}) {
   if (v.pearls) pearls(k, torso, TR);   // collar de perlas
   if (!v.role) { const hood = k.mesh(new THREE.SphereGeometry(0.22, 16, 10, 0, Math.PI * 2, 0, Math.PI * 0.5), HOOD, 0, 0.6, -0.16, 0.02, torso); hood.rotation.x = -1.2; }   // capucha caída
   // cola anillada (gris oscuro y claro), curvada hacia arriba por detrás
-  const tail = k.group(0, 0.12, -0.2, torso);
-  for (let i = 0; i < 7; i++) { const a = -0.3 - i * 0.2; k.mesh(new THREE.SphereGeometry(0.1 - i * 0.004, 14, 10), i % 2 ? DARK : LIGHT, 0, -0.05 + i * 0.07 + Math.max(0, i - 3) * 0.03, -0.08 - i * 0.07 * Math.cos(a), 0.02, tail).scale.set(1, 1.25, 1); }
+  const tail = k.group(0, 0.12, -0.2, torso), brush = has("cel_look") ? bushyTail(T(0xffffff), LIGHT, DARK, 1.02, 0.122) : null; if (brush) tail.add(brush.mesh);   // de una pieza y con humor (Critter.ts)
+  if (!brush) for (let i = 0; i < 7; i++) { const a = -0.3 - i * 0.2; k.mesh(new THREE.SphereGeometry(0.1 - i * 0.004, 14, 10), i % 2 ? DARK : LIGHT, 0, -0.05 + i * 0.07 + Math.max(0, i - 3) * 0.03, -0.08 - i * 0.07 * Math.cos(a), 0.02, tail).scale.set(1, 1.25, 1); }
   const arm = (x: number) => {
     const SL = has("cel_look") ? (v.role === "boss" ? 0x3a3e46 : v.role === "doctor" ? 0xf6f6f4 : null) : null;   // con chaqueta o bata, la manga es la de la chaqueta
     if (has("clay_depth")) return clayArm(k, torso, x, 0.55, .28, SL ?? HOOD, SL ?? FUR, DARK);
@@ -4254,11 +4255,12 @@ function buildRocco3D(k: Kit, v: RaccoonVar = {}) {
   const PL = mkProps(LA), PR = mkProps(RA);
   // cabeza
   const head = k.group(0, 0.66, 0, torso); head.scale.setScalar(1.42); head.userData.head = true;
-  k.ball(0.3, FUR, 0, 0.3, 0, head).scale.set(1.08, 0.98, 1);
+  k.ball(0.3, FUR, 0, 0.3, 0, head).scale.set(1.08, 0.98, 1); const ears: THREE.Group[] = [];
   [-1, 1].forEach((s) => {   // mechones de las mejillas y orejas redondas con el interior oscuro
     ([[0.275, 0.25, 1.75, 0.155], [0.25, 0.165, 2.2, 0.15]] as const).forEach(([cx, cy, rz, ln]) => { const ch = k.mesh(tuftGeo(ln, 0.085, 0.35), LIGHT, s * cx, cy, 0.03, 0.02, head); ch.scale.x = -s; ch.rotation.z = -s * rz; });   // dos mechones de pelo por mejilla, curvos (24-12-2026: eran dos conos rectos)
-    const ear = k.group(s * 0.2, 0.56, -0.02, head); k.mesh(new THREE.SphereGeometry(0.1, 14, 10), FUR, 0, 0, 0, 0.02, ear).scale.set(1, 1.1, 0.45);
-    k.mesh(new THREE.SphereGeometry(0.06, 12, 8), DARK, 0, -0.005, 0.03, 0.01, ear).scale.set(1, 1.1, 0.4); ear.rotation.z = -s * 0.35;
+    const up = brush ? 0.078 : 0;   // con el acabado de serie gira desde donde nace (Critter.actEars), no sobre su propio centro
+    const ear = k.group(s * (0.2 - up * 0.343), 0.56 - up * 0.94, -0.02, head); ear.userData.ear = s; ears.push(ear); k.mesh(new THREE.SphereGeometry(0.1, 20, 14), FUR, 0, up, 0, 0.02, ear).scale.set(1, brush ? 1.16 : 1.1, 0.45);
+    k.mesh(new THREE.SphereGeometry(0.06, 18, 12), DARK, 0, up - 0.005, 0.03, 0.01, ear).scale.set(1, brush ? 1.16 : 1.1, 0.4); ear.rotation.z = -s * 0.35;
   });
   const nose = k.ball(0.055, 0x1d1d22, 0, 0.24, 0.31, head); nose.scale.set(1.2, 0.85, 1);
   if (v.bow !== undefined) ribbon(k, head, v.bow, -0.2, 0.585, 0.06).rotation.z = 0.22;   // lazo junto a la oreja
@@ -4335,7 +4337,8 @@ function buildRocco3D(k: Kit, v: RaccoonVar = {}) {
         LA.sh.rotation.set(0, 0, -deg(r[0]) * kk); LA.el.rotation.set(0, 0, -deg(r[1]) * kk); RA.sh.rotation.set(0, 0, deg(r[2]) * kk); RA.el.rotation.set(0, 0, deg(r[3]) * kk); relaxArms(LA, RA, r, kk);
       }
     }
-    tail.rotation.set(0.15 * Math.sin(t * 2.4), 0.35 * Math.sin(t * (run ? 9 : 3.1)), 0);   // la cola no para
+    if (brush) { const act = { pose: p.pose, mood: faceOf(p).mood, bt: p.bt, from: p.from, side: p.gap !== undefined ? -(p.pair ?? 1) : -1, turn: run || walk ? 0 : body.rotation.y }, b = jiggle(p, t); brush.update(act, t, b); actEars(ears, act, t, b); }
+    else tail.rotation.set(0.15 * Math.sin(t * 2.4), 0.35 * Math.sin(t * (run ? 9 : 3.1)), 0);   // la cola no para
     actArms(p, LA, RA);   // brazos hacia delante de las acciones (beber, abrir la puerta, sentado)
     waddle(p, body, torso, L, R, LA, RA);   // andar de pato (21-12-2026)
     soil(p, t);   // pantalón manchado
@@ -6194,4 +6197,4 @@ export function checkAllSets(only?: string[]): { name: string; error: string }[]
   });
 }
 /** Solo para pruebas en Node (tools/foot_skate.mjs): construir un personaje y posarlo sin navegador. */
-export const __rigTest = { rimLight, buildCaricature, POSES: Object.keys(RIG), buildFamily3D, buildGary3D, buildRocco3D, Kit, buildEarl3D, makePost, renderCavity, setStudio, setLook, OUTSET, SETS, camDef, fitPerson, personWorld, poseCamera, pairWorld, frameCast, punchIn, RACCOON_FAMILY, buildCast2, ROOMS, shotFor: shotPick };
+export const __rigTest = { signSide, rimLight, buildCaricature, POSES: Object.keys(RIG), buildFamily3D, buildGary3D, buildRocco3D, Kit, buildEarl3D, makePost, renderCavity, setStudio, setLook, OUTSET, SETS, camDef, fitPerson, personWorld, poseCamera, pairWorld, frameCast, punchIn, RACCOON_FAMILY, buildCast2, ROOMS, shotFor: shotPick };

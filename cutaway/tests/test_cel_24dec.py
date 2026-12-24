@@ -20,7 +20,7 @@ import { build } from "esbuild"; import path from "node:path"; import { mkdtempS
 const ctx = new Proxy({}, { get: (_, k) => (k === "measureText" ? () => ({ width: 10 }) : () => {}), set: () => true });
 globalThis.document = { createElement: () => ({ width: 0, height: 0, getContext: () => ctx, style: {} }) };
 const out = path.join(mkdtempSync(path.join(os.tmpdir(), "cel-")), "s.mjs");
-await build({ stdin: { contents: 'export {__rigTest as R} from "./Toon3D"; export {cartoonHand, HANDS, JOINTS} from "./Limbs"; export {fingersFor, takePass} from "./Cartoon"; export {tintActor, spirit, skeleton} from "./CelFx"; export {setUpgrades} from "./upgrades"; export * as THREE from "three";', resolveDir: path.resolve("src"), loader: "ts" }, bundle: true, platform: "node", format: "esm", outfile: out, logLevel: "error", jsx: "automatic",
+await build({ stdin: { contents: 'export {__rigTest as R} from "./Toon3D"; export {cartoonHand, HANDS, JOINTS} from "./Limbs"; export {fingersFor, takePass} from "./Cartoon"; export {tintActor, spirit, skeleton} from "./CelFx"; export {bushyTail, tailFor, earsFor} from "./Critter"; export {setUpgrades} from "./upgrades"; export * as THREE from "three";', resolveDir: path.resolve("src"), loader: "ts" }, bundle: true, platform: "node", format: "esm", outfile: out, logLevel: "error", jsx: "automatic",
   loader: { ".wasm": "binary", ".woff2": "dataurl", ".ttf": "dataurl", ".png": "dataurl", ".jpg": "dataurl" }, banner: { js: 'import {createRequire as __cr} from "node:module"; const require=__cr(import.meta.url);' } });
 const M = await import(pathToFileURL(out).href), { R, THREE } = M; M.setUpgrades(["clay_depth", "tight_frame", "cast_v2", "body_v2", "hero_body", "hd_3d", "cel_look"]);
 const res = { wind: {}, grips: {}, actors: {} }, V3 = () => new THREE.Vector3();
@@ -38,6 +38,11 @@ for (const w of [...Object.keys(who), ...cast]) { const k = new R.Kit(); k.s = n
   let clone = false; try { e.root.clone(true); clone = true; } catch {} res.actors[w] = { limbs, hands, clone, gap: Math.max(...near.values()) }; }
 // 4. cambiar de color y volver: nada se queda pintado
 { const k = new R.Kit(); k.s = new THREE.Scene(); const e = R.buildEarl3D(k); k.s.add(e.root); const list = () => { const l = []; e.root.traverse((o) => { if (o.isMesh && !Array.isArray(o.material)) l.push(o.material.uuid); }); return l.join(); }, a = list(); M.takePass(e.root, "burnt", 1, 1); const b = list(); M.takePass(e.root, "frozen", 1, 1); M.takePass(e.root, undefined, 1, 1); res.tint = [a !== b, a === list()]; res.soul = !!M.spirit(k.s, e.root); }
+// 5. la cola: sale por su lado, cerrada, sin números rotos y distinta según el humor
+{ const make = (pose, mood, side, turn = 0) => { const b = M.bushyTail(new THREE.MeshToonMaterial(), 0xe6e3da, 0x3a3d44, 1.02, 0.122); b.update({ pose, mood, bt: 2, side, turn }, 1.3); b.mesh.geometry.computeBoundingBox(); const q = b.mesh.geometry.boundingBox; return [q.min.x, q.max.x, q.min.y, q.max.y, q.min.z, q.max.z]; };
+  res.tail = { calm: make("stand", "neutral", -1), right: make("stand", "neutral", 1), turned: make("stand", "neutral", -1, 0.8), sad: make("stand", "sad", -1), scared: make("panic", "scared", -1), run: make("run", "scared", -1) };
+  res.ears = { sad: M.earsFor("stand", "sad"), shock: M.earsFor("stand", "shock"), calm: M.earsFor("stand", "neutral") };
+  res.sign = [R.signSide("point", 0.5), R.signSide("stand", 0.5), R.signSide("point", 0.2)]; }
 console.log("JSON" + JSON.stringify(res));
 """
 
@@ -69,7 +74,7 @@ def test_shader_names_are_not_reserved_words():
 
 def test_one_line_and_no_transparent_canvas():
     c, t = src("Cel.ts"), src("Toon3D.tsx")
-    assert "celShadow(" in c and "CEL_PAINT" in c and "CEL_SOFT" in c and "blendEquationSeparate" in c
+    assert "celOwn(" in c and "CEL_PAINT" in c and "CEL_SOFT" in c and "blendEquationSeparate" in c
     assert 'm.visible = !has("cel_look")' in t                       # la cáscara negra alrededor de cada pieza sobra: hacía la línea doble
     assert "min(c.a * 2.5, 1.)" in t                                 # el número de la hierba (0,4) no puede dejar ver el fondo de la página: salía blanca
     assert "paintMask" in t and "extrasLook(s)" in t
@@ -109,3 +114,31 @@ def test_clothes_sit_right():
     t = src("Toon3D.tsx")
     assert t.count("hipPiece(k.mesh(pelvisGeo(") == 4                 # pantalón unido: la camisa no asoma por debajo del cinturón
     assert "sp.hoodie || sp.steth" in t and "over !== undefined" in t  # sudadera sin cinturón encima; chaqueta y bata, con sus mangas
+
+
+def test_the_face_is_always_lit():
+    """La luz del sitio de lado partía la cara en dos por la mitad, y de espaldas la dejaba entera en sombra: el reparto lleva su propia luz, que va con la cámara."""
+    c, t = src("Cel.ts"), src("Toon3D.tsx")
+    assert "castLight(r, s, c)" in t and "transformDirection(c.matrixWorld)" in c
+    assert 'if (!("CEL_CAST" in d)) return; if (m.castShadow)' in c                      # solo el reparto hace sombra ahí: ni muebles ni techos
+    assert "customProgramCacheKey" in c                                                    # sin su clave, dos materiales distintos compartirían sombreador
+
+
+def test_lines_come_only_from_what_is_seen():
+    """El pelo y la ropa vistos por dentro dejaban pasar las rayas de la pared de detrás."""
+    t = src("Toon3D.tsx")
+    assert "depthFunc: THREE.EqualDepth" in t and "rtN.depthTexture = studio.depthMap.value" in t and "r.autoClearDepth = !p.lines" in t
+
+
+def test_the_tail_and_the_ears_act(cel):
+    q = cel["tail"]
+    assert all(v is not None and abs(v) < 1.3 for b in q.values() for v in b), q            # ni un número roto
+    assert q["calm"][0] < -0.6 and q["right"][1] > 0.6, q                                  # asoma por el lado que toca, lejos del acompañante
+    assert q["turned"][0] < -0.35, q                                                       # también con el cuerpo de medio lado
+    assert q["sad"][3] < q["calm"][3] - 0.25, q                                            # triste, caída
+    assert (q["scared"][3] - q["scared"][2]) > 0.3 and q["run"][4] < -0.7, q               # al correr le ondea detrás
+    assert cel["ears"]["sad"][0] > 1 and cel["ears"]["shock"][2] > 1.1 and cel["ears"]["calm"] == [0, 0, 1]
+
+
+def test_the_sign_leaves_the_pointing_hand_alone(cel):
+    assert cel["sign"][0] == -1 and cel["sign"][1] == 1                                    # señala con la mano de la derecha: el «#@!», a la izquierda
