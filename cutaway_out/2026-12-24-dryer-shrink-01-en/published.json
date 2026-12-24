@@ -1,0 +1,20 @@
+{
+  "episode_id": "2026-12-24-dryer-shrink-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2cfacab187c1e57cb67a46",
+      "cover_s": 0.5
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2cfacaa67e7d5caa88dd72",
+      "cover_s": 0.5
+    }
+  },
+  "due_at": "2026-12-24T17:03:14.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798109896/mayday/episodes/2026-12-24-dryer-shrink-01-en/dcf9a4a71caa20aee1f4.mp4"
+}
