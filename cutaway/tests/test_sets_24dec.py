@@ -232,6 +232,8 @@ def test_nothing_stands_in_front_of_a_sign():
     """El carrito de maletas tapaba «ONE» en «ALASKA ONE WAY» y la mesa, medio póster: las piezas se arriman al centro sin ponerse delante de un
     cartel, y la que lo tapa se aparta. `tools/sign_view.mjs` lo mide con la cámara de verdad."""
     assert "function stepAside(" in KIT and "clearOf(d)" in KIT and (RENDER / "tools/sign_view.mjs").exists()
+    if not (RENDER / "node_modules/esbuild").exists():
+        pytest.skip("sin dependencias del render")   # así corre en la actualización del canal de Rocco
     p = subprocess.run(["node", "tools/sign_view.mjs", "--only", "toon_waveport,toon_heroposter,toon_dispatch911house"], cwd=RENDER, capture_output=True, text=True)
     assert "3 sitios, 0 letreros tapados" in p.stdout, p.stdout[-600:] + p.stderr[-600:]
 
