@@ -87,8 +87,9 @@ export function floorTexture(kind: FloorKind) {
     if (kind === "wood") {   // tablas de 0,2 m con vetas y testas al tresbolillo
       const n = 20, q = S / n;
       for (let i = 0; i < n; i++) {
-        let x = -R() * 200; while (x < S) { const L = 140 + R() * 220; c.fillStyle = `rgba(${R() < 0.5 ? "0,0,0" : "255,255,255"},${(0.03 + R() * 0.07).toFixed(3)})`; c.fillRect(x, i * q, L, q);
-          c.fillStyle = "rgba(0,0,0,.22)"; c.fillRect(x, i * q, 1.5, q); x += L; }
+        // cada fila empieza en un punto distinto y da la vuelta entera: cortándose todas en el borde de la textura, a los pies de él salía una raya de lado a lado cada 4 m
+        const x0 = R() * S, end = x0 + S; let x = x0; while (x < end - 1) { let L = 140 + R() * 220; if (end - x - L < 90) L = end - x; const tone = `rgba(${R() < 0.5 ? "0,0,0" : "255,255,255"},${(0.03 + R() * 0.07).toFixed(3)})`;
+          for (const o of [0, -S]) { c.fillStyle = tone; c.fillRect(x + o, i * q, L, q); c.fillStyle = "rgba(0,0,0,.22)"; c.fillRect(x + o, i * q, 1.5, q); } x += L; }
         c.fillStyle = "rgba(0,0,0,.2)"; c.fillRect(0, i * q, S, 1.4);
         for (let k = 0; k < 3; k++) { c.strokeStyle = "rgba(60,30,0,.08)"; c.lineWidth = 1; c.beginPath(); const y = i * q + 4 + R() * (q - 8); c.moveTo(0, y); for (let x2 = 0; x2 <= S; x2 += 32) c.lineTo(x2, y + Math.sin(x2 * 0.02 + R()) * 2); c.stroke(); }
       }

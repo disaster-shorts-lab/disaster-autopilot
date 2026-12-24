@@ -96,6 +96,19 @@ export function beardGeo(len = 1.5, locks = 9, thick = 0.16, mouth = -0.34, lite
   cache.set(key, g); return g;
 }
 
+/** Coleta: nace en la goma, sube, se abre hacia un lado y cae acabando en punta. Medidas en cráneos, con la goma en el origen. */
+export function ponyGeo(): THREE.BufferGeometry {
+  const key = "pony", hit = cache.get(key); if (hit) return hit;
+  const C = new THREE.CatmullRomCurve3([[-0.08, -0.14, 0.05], [0.05, 0.1, -0.02], [0.3, 0.36, -0.08], [0.66, 0.36, -0.1], [0.92, 0.02, -0.06], [0.98, -0.5, 0], [0.8, -0.98, 0.06]].map((q) => new THREE.Vector3(...q)), false, "centripetal");
+  const N = 26, M = 16, pos: number[] = [], idx: number[] = [], Z = new THREE.Vector3(0, 0, 1), X = new THREE.Vector3(), P = new THREE.Vector3(), T = new THREE.Vector3();
+  const R = (v: number) => (v < 0.14 ? mix(0.13, 0.15, v / 0.14) : v < 0.5 ? mix(0.15, 0.34, step(0.14, 0.5, v)) : 0.34 * Math.pow(Math.max(0, 1 - Math.pow((v - 0.5) / 0.5, 2.1)), 0.72));
+  for (let i = 0; i <= N; i++) { const v = i / N; C.getPointAt(v, P); C.getTangentAt(v, T); X.crossVectors(T, Z).normalize(); const r = Math.max(0.002, R(v)); for (let j = 0; j < M; j++) { const a = (j / M) * Math.PI * 2, c = Math.cos(a) * r, d = Math.sin(a) * r * 0.82; pos.push(P.x + X.x * c, P.y + X.y * c, P.z + X.z * c + d); } }
+  for (let i = 0; i < N; i++) for (let j = 0; j < M; j++) { const j2 = (j + 1) % M, a = i * M + j, b = i * M + j2, c = a + M, d = b + M; idx.push(a, c, b, b, c, d); }
+  for (let j = 1; j < M - 1; j++) idx.push(0, j, j + 1, N * M, N * M + j + 1, N * M + j);
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(new Float32Array((pos.length / 3) * 2), 2)); g.setIndex(idx); g.computeVertexNormals();
+  cache.set(key, g); return g;
+}
+
 type Maker = { mesh(g: THREE.BufferGeometry, c: number, x: number, y: number, z: number, line?: number, p?: THREE.Object3D): THREE.Mesh };
 const sized = (g: THREE.BufferGeometry, x: number, y: number, z: number) => { const key = `s${g.uuid}|${x}|${y}|${z}`, hit = cache.get(key); if (hit) return hit; const h = g.clone().scale(x, y, z); cache.set(key, h); return h; };
 /** Peina una cabeza: `R` = radios de la calavera (x, y, z) y `cy` su centro. Lleva el pelo, y las púas, el moño o la coleta del corte. */
@@ -114,9 +127,9 @@ export function combHair(k: Maker, head: THREE.Object3D, style: string, color: n
     const b = add(sized(new THREE.SphereGeometry(0.42, 22, 16), rx, ry * 0.92, rz), 0, 1.36, -0.36); b.rotation.x = -0.2;
     const t = add(sized(new THREE.TorusGeometry(0.27, 0.075, 10, 24), rx, rx, rx), 0, 1.13, -0.27); t.rotation.x = Math.PI / 2 - 0.25;
   }
-  if (style === "ponytail") {   // coleta alta que sale de detrás y cae curvada hasta la nuca
-    const p = add(sized(tuftGeo(1.55, 0.36, 0.42), rx, rx, rx), 0, 0.72, -0.84); p.rotation.set(0, Math.PI / 2, 0); p.rotation.order = "YXZ"; p.rotation.z = -Math.PI * 0.84;
-    const t = add(sized(new THREE.TorusGeometry(0.17, 0.08, 10, 20), rx, rx, rx), 0, 0.72, -0.9, 0xff6ab4); t.rotation.x = 0.5;
+  if (style === "ponytail") {   // coleta alta a un lado (24-12-2026): por detrás de la cabeza no se veía nunca de frente y la hermana y la cajera parecían ir con el pelo corto
+    const g = new THREE.Group(); g.position.set(0.5 * rx, cy + 0.7 * ry, -0.56 * rz); g.userData.jig = "pony"; head.add(g); const o = { mesh: (q: THREE.BufferGeometry, c: number, z = 0) => k.mesh(q, c, 0, 0, z, line, g) };
+    o.mesh(sized(ponyGeo(), rx, ry, rz), color); const t = o.mesh(sized(new THREE.TorusGeometry(0.2, 0.085, 10, 20), rx, rx, rx), 0xff6ab4); t.position.set(0.05 * rx, 0.08 * ry, -0.01); t.rotation.set(1.25, 0, -0.62);
   }
 }
 /** Bigote de dos guías: gordas en el centro y finas en la punta. `up` = las puntas miran arriba (1) o abajo (−1). */

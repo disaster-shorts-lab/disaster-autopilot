@@ -14,6 +14,9 @@ import { drawLips, setGestureMouth, shapeLips } from "./ClaySpeech";
 import { drawEyes, faceSurface, setAsleep } from "./ClayEyes";
 import { buildParticles, type Burst } from "./Particles";
 import { checkGl, dropGl, guardGl } from "./GlGuard";
+import { cartoonShoe } from "./Shoes";
+import { PAINT_GLSL, paintUniforms } from "./Paint";
+import { cartoonEar, chinBeard, curvedPatch } from "./HeadBits";
 import { CEL_INK_GLSL, castLight, castMaterials, celLines, installCel, keepIds, paintMask, softMaterial } from "./Cel";
 import { cloudRing, farBackdrop, farKind, paintedSky } from "./ClaySky";
 import { foreGround, surfaceOf } from "./Dressing";
@@ -601,7 +604,7 @@ function skyDome(k: Kit, top = "#5aa8e8", bot = "#dff1ff", outdoor = false, far?
 /** 24-12-2026: la pared se hacía con un bloque por trozo (a los lados, debajo y encima de cada ventana), cada uno con sus cantos redondos y su
  *  línea: encima de la ventana se veía una losa suelta. Ahora es una sola pieza con el hueco recortado, y la ventana tiene marco, cruceta,
  *  repisa y, en las casas, cortinas (`cloth`). */
-function wallWithHoles(k: Kit, w: number, h: number, z: number, color: number, holes: [number, number, number, number][], tex?: THREE.Texture, cloth?: number) {
+function wallWithHoles(k: Kit, w: number, h: number, z: number, color: number, holes: [number, number, number, number][], tex?: THREE.Texture, cloth?: number): THREE.Mesh {
   const sh = new THREE.Shape([[-w / 2, 0], [w / 2, 0], [w / 2, h], [-w / 2, h]].map(([x, y]) => new THREE.Vector2(x, y)));
   holes.forEach(([x, y, hw, hh]) => sh.holes.push(new THREE.Path([[x - hw / 2, y - hh / 2], [x - hw / 2, y + hh / 2], [x + hw / 2, y + hh / 2], [x + hw / 2, y - hh / 2]].map(([a, b]) => new THREE.Vector2(a, b)))));
   const geo = new THREE.ExtrudeGeometry(sh, { depth: 0.3, bevelEnabled: false }), P = geo.attributes.position, U = geo.attributes.uv; for (let i = 0; i < P.count; i++) U.setXY(i, P.getX(i) / w + 0.5, P.getY(i) / h);
@@ -613,6 +616,7 @@ function wallWithHoles(k: Kit, w: number, h: number, z: number, color: number, h
     k.box(0.04, hh, 0.04, c, 0, 0, -0.02, 0.006, f); k.box(hw, 0.04, 0.04, c, 0, 0.08, -0.02, 0.006, f); k.box(hw + 0.34, 0.06, 0.18, c, 0, -hh / 2 - 0.09, 0.05, 0.015, f);
     if (cloth === undefined) return; const top = hh / 2 + 0.2, L = hh + 0.42; const r = k.cyl(0.018, 0.018, hw + 0.62, 0x8a5a34, 0, top, 0.12, f, 8); r.rotation.z = Math.PI / 2; for (const sd of [-1, 1]) { k.ball(0.035, 0x8a5a34, sd * (hw / 2 + 0.33), top, 0.12, f);
       for (let i = 0; i < 4; i++) { const q = k.cyl(0.05, 0.058 + 0.008 * (i % 2), L, i % 2 ? shade(cloth, 0.86) : cloth, sd * (hw / 2 + 0.2 - i * 0.085), top - 0.02 - L / 2, 0.12, f, 10); q.scale.z = 0.7; } } });
+  return wall;
 }
 /** Lo que se ve por las ventanas: patio con césped, valla, árboles y casas (escala real) detrás de la pared del fondo. */
 function yard(k: Kit, z0: number) {
@@ -3551,6 +3555,11 @@ export function settle(p: { pose: string; bt: number; fx?: number; from?: string
  *  queda a más de FACE_CAM.max rad de la cámara (el cuello corrige como mucho FACE_CAM.neck). De espaldas a propósito no se toca.
  *  Es idempotente: fija el giro de la cabeza, no lo acumula. */
 export const FACE_CAM = { max: 0.42, neck: 0.75, away: 1.7 };
+/** Dónde tiene la boca en este fotograma (en el mundo). */
+export function mouthOf(root: THREE.Object3D): { x: number; y: number; z: number } | null {
+  let h: THREE.Object3D | null = null; root.traverse((o) => { if (!h && o.userData.head) h = o; }); if (!h) return null;
+  root.updateMatrixWorld(true); const v = (h as THREE.Object3D).localToWorld(new THREE.Vector3(0, 0.17, 0.3)); return { x: v.x, y: v.y, z: v.z };
+}
 export function cheatToCamera(root: THREE.Object3D, cam: THREE.Camera) {
   let head: THREE.Object3D | null = null;
   root.traverse((o) => { if (!head && o.userData.head) head = o; });
@@ -4043,7 +4052,7 @@ function buildEarl3D(k: Kit) {
   const P = new THREE.MeshToonMaterial({ map: plaid(), gradientMap: grad() });
   const SK = 0xf2b88f, JE = 0x3d5f99, BO = 0x7a4a22, HA = 0x7a4a22;
   const HB = has("hero_body");   // propuesta 21-12-2026: piernas con volumen, botas redondas, hombros y manos de dibujo
-  const leg = (x: number) => { const hip = k.group(x, 0.7, 0, body); if (has("cel_look")) return hoseLeg(k, hip, 0.34, 0.3, JE, [0.12, 0.102, 0.094], true, (knee) => roundShoe(k, knee, BO, -0.36, 0.07, 0.08, 0.17)); const th = k.cyl(HB ? 0.118 : 0.095, HB ? 0.1 : 0.09, 0.34, JE, 0, -0.17, 0, hip); th.castShadow = true;
+  const leg = (x: number) => { const hip = k.group(x, 0.7, 0, body); if (has("cel_look")) return hoseLeg(k, hip, 0.34, 0.3, JE, [0.12, 0.102, 0.094], true, (knee) => { cartoonShoe(k, knee, { w: 0.098, z0: -0.1, z1: 0.245, bottom: -0.36, color: BO }); }); const th = k.cyl(HB ? 0.118 : 0.095, HB ? 0.1 : 0.09, 0.34, JE, 0, -0.17, 0, hip); th.castShadow = true;
     const knee = k.group(0, -0.34, 0, hip); k.ball(HB ? 0.104 : 0.094, JE, 0, 0, 0, knee);   /* rodilla redonda: doblada, los dos cilindros se veían partidos (24-12-2026) */ k.cyl(HB ? 0.1 : 0.09, HB ? 0.088 : 0.085, 0.3, JE, 0, -0.15, 0, knee);
     if (HB) roundShoe(k, knee, BO, -0.36, 0.07, 0.08, 0.17); else k.box(0.18, 0.1, 0.3, BO, 0, -0.31, 0.07, 0.05, knee); return { hip, knee }; };
   const L = leg(-0.11), R = leg(0.11);
@@ -4083,8 +4092,8 @@ function buildEarl3D(k: Kit) {
   // cabeza
   const head = k.group(0, 0.62, 0, torso); head.scale.setScalar(1.38); head.userData.head = true;
   const skull = k.ball(0.3, SK, 0, 0.3, 0, head);
-  [-0.29, 0.29].forEach((x) => k.ball(0.06, SK, x, 0.29, 0, head));
-  const beard = k.mesh(new THREE.SphereGeometry(0.306, 32, 18, Math.PI * 0.1, Math.PI * 0.8, Math.PI * 0.62, Math.PI * 0.36), HA, 0, 0.29, 0.02, 0, head); beard.userData.beard = true;   // sin cáscara: es una capa pegada a la cara y su borde abierto asomaba como un pincho junto a la mandíbula
+  [-0.29, 0.29].forEach((x) => CL ? cartoonEar(k, head, x, 0.29, 0.06, SK) : k.ball(0.06, SK, x, 0.29, 0, head));
+  const beard = k.mesh(CL ? chinBeard(0.306) : new THREE.SphereGeometry(0.306, 32, 18, Math.PI * 0.1, Math.PI * 0.8, Math.PI * 0.62, Math.PI * 0.36), HA, 0, 0.29, 0.02, 0, head); beard.userData.beard = true;   // sin cáscara: es una capa pegada a la cara y su borde abierto asomaba como un pincho junto a la mandíbula
   { const mu = k.mesh(new THREE.SphereGeometry(0.32, 24, 16, Math.PI * 1.15, Math.PI * 0.7, Math.PI * 0.3, Math.PI * 0.5), HA, 0, 0.26, -0.03, 0.03, head);   // mullet por detrás
     mu.material = (mu.material as THREE.Material).clone(); mu.material.side = THREE.DoubleSide; }   // de frente se ve por dentro: sin las dos caras salía negro en vez de castaño (24-12-2026)
   k.mesh(new THREE.SphereGeometry(0.06, 24, 16), 0xf07a6a, 0, 0.28, 0.3, 0, head);   // nariz quemada (sin cáscara: hundida en la cara, asomaba como un anillo suelto; su línea la pone la tinta)
@@ -4093,7 +4102,8 @@ function buildEarl3D(k: Kit) {
   bill(k, 0.45, 0.255, 0xc41f28, 0, 0.18, 0.21, capG).rotation.x = 0.03;   // visera de media luna, un tono más oscura que la copa
   k.mesh(new THREE.SphereGeometry(0.026, 14, 10), 0xc41f28, 0, 0.374, 0, 0.016, capG);   // botón de arriba
   label(k, ["USA"], 0.24, 0.12, "#ffffff", "#d6262e", 0, 0, 0).removeFromParent();
-  const usa = label(k, ["USA"], 0.22, 0.11, "#ffffff", "#d6262e", 0, 0.28, 0.27); usa.removeFromParent(); usa.rotation.x = -0.45; capG.add(usa);
+  const usa = label(k, ["USA"], 0.22, 0.11, "#ffffff", "#d6262e", 0, 0.28, 0.27); usa.removeFromParent(); capG.add(usa);
+  if (CL) { (usa as THREE.Mesh).geometry = curvedPatch(0.3225, 0.21, 0.108, 0.87); usa.position.set(0, 0.06, 0); } else usa.rotation.x = -0.45;   // parche cosido a la curva de la gorra: plano, de perfil flotaba
   // corona de cartón dorada (vídeo del CAPTCHA): encima de la gorra, solo con prop "crown"
   const crown = k.group(0, 0.6, 0, head); crown.visible = false;
   k.mesh(new THREE.CylinderGeometry(0.24, 0.22, 0.1, 24, 1, true), 0xf2c84a, 0, 0, 0, 0.02, crown).material = T(0xf2c84a);
@@ -4213,7 +4223,7 @@ function buildRocco3D(k: Kit, v: RaccoonVar = {}) {
   const HB = has("hero_body");   // propuesta 21-12-2026
   // quien lleva uniforme o traje lo lleva entero (24-12-2026): por debajo de la americana asomaba el bajo blanco de la camisa, como unos calzoncillos
   const PANTS = has("cel_look") ? ({ boss: 0x33363e, cop: 0x232e54, santa: HOOD, doctor: HOOD } as Record<string, number>)[v.role ?? ""] : undefined; if (PANTS !== undefined) hipPiece(k.mesh(pelvisGeo(0.29, 0.236, 0.035), PANTS, 0, 0.62, 0, 0, body));
-  const leg = (x: number) => { const hip = k.group(x, 0.62, 0, body); if (has("cel_look")) return hoseLeg(k, hip, 0.3, 0.26, PANTS ?? FUR, [0.118, 0.102, 0.088], false, (knee) => roundShoe(k, knee, DARK, -0.31, 0.06, 0.068, 0.15)); const th = k.cyl(HB ? 0.115 : 0.1, HB ? 0.1 : 0.095, 0.3, FUR, 0, -0.15, 0, hip); th.castShadow = true;
+  const leg = (x: number) => { const hip = k.group(x, 0.62, 0, body); if (has("cel_look")) return hoseLeg(k, hip, 0.3, 0.26, PANTS ?? FUR, [0.118, 0.102, 0.088], false, (knee) => { cartoonShoe(k, knee, { w: 0.09, z0: -0.085, z1: 0.215, bottom: -0.31, color: DARK, paw: true }); }); const th = k.cyl(HB ? 0.115 : 0.1, HB ? 0.1 : 0.095, 0.3, FUR, 0, -0.15, 0, hip); th.castShadow = true;
     const knee = k.group(0, -0.3, 0, hip); k.ball(HB ? 0.104 : 0.099, FUR, 0, 0, 0, knee);   /* rodilla redonda: doblada, los dos cilindros se veían partidos (24-12-2026) */ k.cyl(HB ? 0.1 : 0.095, HB ? 0.085 : 0.08, 0.26, FUR, 0, -0.13, 0, knee);
     if (HB) roundShoe(k, knee, DARK, -0.31, 0.06, 0.068, 0.15); else k.box(0.17, 0.08, 0.26, DARK, 0, -0.27, 0.06, 0.04, knee); return { hip, knee }; };
   const L = leg(-0.12), R = leg(0.12);
@@ -4377,7 +4387,7 @@ function buildGary3D(k: Kit) {
   const body = k.group(0, 0, 0, root);
   const SK = 0xf2c8a8, POLO = 0xf4a38c, COL = 0xf8c4b4, KH = 0xd8c08f, SH = 0xf6f6f2, HAIR = 0xc9b27a;
   const HB = has("hero_body");   // propuesta 21-12-2026: torso con forma, piernas con volumen, zapatillas redondas, hombros y manos
-  const leg = (x: number) => { const hip = k.group(x, 0.74, 0, body); if (has("cel_look")) return hoseLeg(k, hip, 0.36, 0.32, KH, [0.104, 0.09, 0.082], true, (knee) => roundShoe(k, knee, SH, -0.385, 0.065, 0.068, 0.16)); const th = k.cyl(HB ? 0.1 : 0.08, HB ? 0.084 : 0.075, 0.36, KH, 0, -0.18, 0, hip); th.castShadow = true;
+  const leg = (x: number) => { const hip = k.group(x, 0.74, 0, body); if (has("cel_look")) return hoseLeg(k, hip, 0.36, 0.32, KH, [0.104, 0.09, 0.082], true, (knee) => { cartoonShoe(k, knee, { w: 0.088, z0: -0.09, z1: 0.225, bottom: -0.385, color: SH }); }); const th = k.cyl(HB ? 0.1 : 0.08, HB ? 0.084 : 0.075, 0.36, KH, 0, -0.18, 0, hip); th.castShadow = true;
     const knee = k.group(0, -0.36, 0, hip); k.ball(HB ? 0.088 : 0.079, KH, 0, 0, 0, knee);   /* rodilla redonda: doblada, los dos cilindros se veían partidos (24-12-2026) */ k.cyl(HB ? 0.084 : 0.075, HB ? 0.072 : 0.07, 0.32, KH, 0, -0.16, 0, knee);
     if (HB) { roundShoe(k, knee, SH, -0.385, 0.065, 0.068, 0.16); return { hip, knee }; }
     k.box(0.15, 0.08, 0.28, SH, 0, -0.34, 0.06, 0.04, knee);
@@ -4415,7 +4425,7 @@ function buildGary3D(k: Kit) {
   // cabeza: alargada, raya al lado bien peinada
   const head = k.group(0, 0.62, 0, torso); head.scale.setScalar(1.3); head.userData.head = true;
   const skull = k.ball(0.27, SK, 0, 0.3, 0, head); skull.scale.set(0.95, 1.1, 0.95);
-  [-0.26, 0.26].forEach((x) => k.ball(0.05, SK, x, 0.28, 0, head));
+  [-0.26, 0.26].forEach((x) => has("cel_look") ? cartoonEar(k, head, x, 0.28, 0.052, SK) : k.ball(0.05, SK, x, 0.28, 0, head));
   combHair(k, head, "short", HAIR, [0.2565, 0.297, 0.2565], 0.3, 0.028, { part: -1, puff: 0.2, thick: 0.12, locks: 11, front: 0.64 });   // repeinado con raya al lado (Hair.ts)
   k.mesh(new THREE.SphereGeometry(0.04, 20, 14), 0xeab89a, 0, 0.27, 0.27, 0, head);   // nariz recta
   const fc = document.createElement("canvas"); fc.width = 256; fc.height = 256; const fx = fc.getContext("2d")!; const ft = new THREE.CanvasTexture(fc); ft.colorSpace = THREE.SRGBColorSpace;
@@ -4524,12 +4534,13 @@ export const CROWD_CAST: Record<string, FamSpec> = {
 };
 const A_shade = (c: number) => shade(c, 0.8);
 function buildFamily3D(k: Kit, who: string, spec?: FamSpec) {
-  const sp = spec ?? FAMILY[who] ?? FAMILY.brother;
+  const sp = { ...(spec ?? FAMILY[who] ?? FAMILY.brother) };
+  if (has("cel_look") && [sp.coat, sp.top2, sp.top].includes(sp.bottom)) sp.bottom = shade(sp.bottom, 0.86);   // traje de un solo color: un tono de diferencia, o entre la chaqueta y la falda no hay línea (salía a puntadas)
   const root = k.group(0, 0, 0); root.userData.air = true;
   const body = k.group(0, 0, 0, root);
   const SK = sp.skin;
-  const leg = (x: number) => { const hip = k.group(x, 0.74, 0, body); if (has("cel_look")) return hoseLeg(k, hip, 0.36, 0.32, sp.skirt ? SK : sp.bottom, sp.skirt ? [0.064, 0.058, 0.05] : [0.11 * Math.min(1.16, Math.max(1, sp.belly)), 0.092 * Math.min(1.1, Math.max(1, sp.belly)), 0.084], !sp.skirt, (knee) => {
-      const sh = k.mesh(new THREE.CapsuleGeometry(0.068, 0.16, 6, 12), sp.shoes, 0, -0.335, 0.065, 0.03, knee); sh.rotation.x = Math.PI / 2; sh.scale.set(1.1, 1, 0.72); k.box(0.15, 0.025, 0.3, A_shade(sp.shoes), 0, -0.368, 0.065, 0.01, knee); });
+  const leg = (x: number) => { const hip = k.group(x, 0.74, 0, body); if (has("cel_look")) return hoseLeg(k, hip, 0.36, 0.32, sp.skirt ? SK : sp.bottom, sp.skirt ? [0.064, 0.058, 0.05] : [0.11 * Math.min(1.16, Math.max(0.88, sp.belly)), 0.092 * Math.min(1.1, Math.max(0.96, sp.belly)), 0.084], !sp.skirt, (knee) => {
+      cartoonShoe(k, knee, { w: sp.skirt ? 0.076 : 0.09, z0: -0.09, z1: sp.skirt ? 0.215 : 0.23, bottom: -0.3805, color: sp.shoes }); });
     const B2 = has("body_v2"), tk = B2 ? 1.25 : 1;   // body_v2: piernas con volumen (muslo más grueso arriba, gemelo)
     const th = sp.skirt ? k.cyl(0.05 * tk, 0.048 * tk, 0.36, SK, 0, -0.18, 0, hip) : k.cyl(B2 ? 0.108 : 0.085, B2 ? 0.088 : 0.078, 0.36, sp.bottom, 0, -0.18, 0, hip); th.castShadow = true;
     const knee = k.group(0, -0.36, 0, hip); k.ball(sp.skirt ? 0.05 * tk : B2 ? 0.092 : 0.081, sp.skirt ? SK : sp.bottom, 0, 0, 0, knee);   /* rodilla redonda: doblada, los dos cilindros se veían partidos (24-12-2026) */ sp.skirt ? k.cyl(0.048 * tk, 0.042 * tk, 0.32, SK, 0, -0.16, 0, knee) : k.cyl(B2 ? 0.088 : 0.078, B2 ? 0.074 : 0.07, 0.32, sp.bottom, 0, -0.16, 0, knee);
@@ -4614,7 +4625,7 @@ function buildFamily3D(k: Kit, who: string, spec?: FamSpec) {
   // cabeza grande de dibujo (como Earl y Gary)
   const head = k.group(0, 0.62, 0, torso); head.scale.setScalar(1.3); head.userData.head = true;
   const skull = k.ball(0.27, SK, 0, 0.3, 0, head); skull.scale.set(1.0, 1.05, 0.96);
-  [-0.265, 0.265].forEach((x) => k.ball(0.05, SK, x, 0.28, 0, head));
+  [-0.265, 0.265].forEach((x) => has("cel_look") ? cartoonEar(k, head, x, 0.28, 0.052, SK) : k.ball(0.05, SK, x, 0.28, 0, head));
   if (sp.earrings) [-0.27, 0.27].forEach((x) => k.ball(0.022, sp.earrings!, x, 0.21, 0.01, head));
   k.mesh(new THREE.SphereGeometry(sp.belly > 1.1 ? 0.06 : 0.042, 22, 14), sp.belly > 1.1 ? 0xe89a80 : shade(SK, 0.93), 0, 0.27, 0.27, 0, head);   // nariz (la del padre, de patata), del tono de su piel y sin cáscara (dejaba un anillo)
   const HC = sp.hairC;
@@ -4926,7 +4937,7 @@ export function buildCaricature(k: Kit, type: string, tint?: number) {
   const root = k.group(0, 0, 0); root.userData.air = true; const body = k.group(0, 0, 0, root);
   const legC = sp.shorts ? sp.skin : sp.pants, hipY = 0.62;
   [-1, 1].forEach((s) => { const hip = k.group(s * 0.16 * sp.w, hipY, 0, body); k.cyl(0.11, 0.1, 0.34, sp.pants, 0, -0.12, 0, hip, 14); k.cyl(0.085, 0.08, 0.3, legC, 0, -0.36, 0, hip, 12);
-    if (sp.socks) k.cyl(0.088, 0.088, 0.12, 0xffffff, 0, -0.5, 0, hip, 12); k.box(0.18, 0.09, 0.3, sp.shoes, 0, -0.57, 0.06, 0.04, hip); return hip; });
+    if (sp.socks) k.cyl(0.088, 0.088, 0.12, 0xffffff, 0, -0.5, 0, hip, 12); if (has("cel_look")) cartoonShoe(k, hip, { w: 0.1, z0: -0.1, z1: 0.23, bottom: -0.615, color: sp.shoes }); else k.box(0.18, 0.09, 0.3, sp.shoes, 0, -0.57, 0.06, 0.04, hip); return hip; });
   const torso = k.group(0, hipY, 0, body);
   const R0 = sp.belly; const tb = new THREE.Mesh(new THREE.SphereGeometry(R0, 28, 20), T(sp.paint ?? sp.shirt)); tb.scale.set(sp.w, 1.15 * sp.h, 0.95); tb.position.y = R0 * 1.05; tb.castShadow = true; tb.add(new THREE.Mesh(tb.geometry, OUT(0.025))); torso.add(tb);
   if (sp.paint !== undefined) { const nv = k.ball(R0 * 0.08, 0xd8a080, 0, R0 * 0.7, R0 * 0.93, torso); void nv; }
@@ -5106,7 +5117,7 @@ function makePost(w: number, h: number): Post {
   if (studio && has("cel_look")) rtN.depthTexture = studio.depthMap.value;
   const cel = !!studio && has("cel_look"), lines = cel ? celLines(w, h, rtC.texture, rtN.texture, studio!.depthMap.value) : undefined; if (cel) installCel();   // acabado de serie de dibujos (24-12-2026)
   const mat = new THREE.ShaderMaterial({
-    uniforms: { ...studio, tG: { value: rtG.texture }, tC: { value: rtC.texture }, tN: { value: rtN.texture }, px: { value: new THREE.Vector2(1 / rw, 1 / rh) }, pn: { value: new THREE.Vector2(1 / w, 1 / h) }, nk: { value: w / rw }, ...(lines ? { tL: { value: lines.tex } } : {}), ...lookUniforms() },
+    uniforms: { ...studio, tG: { value: rtG.texture }, tC: { value: rtC.texture }, tN: { value: rtN.texture }, px: { value: new THREE.Vector2(1 / rw, 1 / rh) }, pn: { value: new THREE.Vector2(1 / w, 1 / h) }, nk: { value: w / rw }, ...(lines ? { tL: { value: lines.tex }, ...paintUniforms() } : {}), ...lookUniforms() },
     vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }",
     fragmentShader: `uniform sampler2D tC; uniform sampler2D tN; uniform sampler2D tG; uniform vec2 px; uniform vec2 pn; uniform float nk; varying vec2 vUv;
       ${studio ? studioShader : ""}
@@ -5120,8 +5131,8 @@ function makePost(w: number, h: number): Post {
       vec4 crisp(){ vec4 c = C(vec2(0.)); vec3 m = (C(vec2(1., 0.)).rgb + C(vec2(-1., 0.)).rgb + C(vec2(0., 1.)).rgb + C(vec2(0., -1.)).rgb) * 0.25;
         return vec4(max(c.rgb + clamp(c.rgb - m, -0.09, 0.09) * 0.65, 0.), c.a); }
       vec3 glow(){ return texture2D(tG, vUv).rgb; }   // calculado antes, ya desenfocado (steps)
-      ${cel ? CEL_INK_GLSL : ink ? INK_GLSL : ""}
-      ${cel ? `void main(){ here(); vec4 c = dof(C(vec2(0.))); c.rgb = mix(vec3(dot(c.rgb, vec3(0.2126, 0.7152, 0.0722))), c.rgb, 1.12) + glow();
+      ${cel ? CEL_INK_GLSL + PAINT_GLSL : ink ? INK_GLSL : ""}
+      ${cel ? `void main(){ here(); vec4 c = dof(C(vec2(0.))); c.rgb = gouache(c.rgb, texture2D(tC, vUv).a); c.rgb = mix(vec3(dot(c.rgb, vec3(0.2126, 0.7152, 0.0722))), c.rgb, 1.12) + glow();
         gl_FragColor = sRGBTransferOETF(vec4(look(inked(studio(max(c.rgb, 0.))) + rayLight()), min(c.a * 2.5, 1.))); }` : `void main(){
         ${studio ? "here();" : ""}
         vec4 c = dof(crisp()); float k = floor(2. * nk + 0.5);
@@ -5917,7 +5928,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ lapse, punch, lowTitle, name, t: t
       q.tag.position.set(X, hover - 0.12, Z + 0.45); q.tag.rotation.set(0, 0, 0);
     });
     { // la gente del sitio mira al protagonista cuando hace algo gordo (19-12-2026)
-      ALARM.bt = fxKind === "chirp" ? bt : 99; BEAT.bt = bt; { const bw = w1 ?? w2; BEAT.on = !!bw && !insert; if (bw) { BEAT.x = bw.X; BEAT.z = bw.Z; } b.ups.forEach((u) => { if ((u as { near?: boolean }).near) u(t); }); }
+      ALARM.bt = fxKind === "chirp" ? bt : 99; BEAT.bt = bt; { const bw = w1 ?? w2; BEAT.on = !!bw && !insert; if (bw) { BEAT.x = bw.X; BEAT.z = bw.Z; } BEAT.mouth = w1 && !insert ? mouthOf(e3.root) : null; b.ups.forEach((u) => { if ((u as { near?: boolean }).near) u(t); }); }
       const gagBig = !!hero && (!!hero.take || ["boom", "zap", "clones", "fireworks", "stink"].includes(String(fxKind)) || !!smash);   // los gags también hacen girarse a la gente (19-12-2026)
       const big = !!hero && !insert && (gagBig || ["fall", "dance", "jump", "cheer", "scared"].includes(String(hero.pose)) || ["shock", "angry", "scared", "evil", "love"].includes(String(hero.mood)) || !!drop);
       if (!person && w2 && person2 && crowd && !insert) crowd.update(true, w2.X, w2.Z, 0, t, crowdT ?? bt, [{ x: w2.X, z: w2.Z }], -1, crowdView(b.name, size, shot, t, [w2]));   // grupo alrededor del secundario cuando el protagonista no sale
@@ -6098,6 +6109,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ lapse, punch, lowTitle, name, t: t
       if (p.studio) {
         const base = toonBase(b.name);
         setStudio(p.studio, c, base, room, haze ?? HORIZON[base] ?? 0xe2f3ff, insert && b.focus ? [] : cast);
+        const pu = p.mat.uniforms; if (pu.camR) { (pu.camR.value as THREE.Matrix3).setFromMatrix4(c.matrixWorld); (pu.beam.value as THREE.Vector4).w = room && !tod && lights !== "party" ? 0.24 : 0; }
       }
       setLook((p.quad.material as THREE.ShaderMaterial).uniforms, c, {
         hero: hero && w1 && !insert ? { X: w1.X, Z: w1.Z, pose: String(hero.pose), bt: hero.bt, mood: String(hero.mood) } : null,
