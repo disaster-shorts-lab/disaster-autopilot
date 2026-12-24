@@ -254,6 +254,31 @@
     "transition": "auto",
     "beats": [
      {
+      "head": "YOU",
+      "hi": "BURST IN",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "run",
+        "path": [
+         [
+          0.5,
+          -6.0
+         ],
+         [
+          0.5,
+          0.6
+         ]
+        ],
+        "mood": "angry"
+       }
+      ],
+      "on": "burst",
+      "bg": "toon_wrongbar"
+     },
+     {
       "head": "THE WRONG",
       "hi": "BAR",
       "graphic": [
@@ -345,7 +370,7 @@
        {
         "type": "mascot",
         "who": "earl",
-        "x": 0.7,
+        "x": 0.66,
         "pose": "run",
         "dir": 1,
         "mood": "scared"
@@ -353,7 +378,7 @@
        {
         "type": "mascot",
         "who": "cop",
-        "x": 0.2,
+        "x": 0.22,
         "pose": "run",
         "dir": 1,
         "mood": "angry"
@@ -361,6 +386,7 @@
       ],
       "on": "stop",
       "bg": "toon_copstreet",
+      "vista": 1.35,
       "time_of_day": "night"
      },
      {
@@ -370,7 +396,7 @@
        {
         "type": "mascot",
         "who": "earl",
-        "x": 0.7,
+        "x": 0.66,
         "pose": "run",
         "dir": 1,
         "mood": "scared"
@@ -378,13 +404,14 @@
        {
         "type": "mascot",
         "who": "dog",
-        "x": 0.2,
+        "x": 0.22,
         "pose": "run",
         "dir": 1
        }
       ],
       "on": "dog",
       "bg": "toon_copstreet",
+      "vista": 1.35,
       "time_of_day": "night"
      },
      {
