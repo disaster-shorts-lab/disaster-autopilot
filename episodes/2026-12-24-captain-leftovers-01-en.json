@@ -100,7 +100,7 @@
    "pace": "fast",
    "visual": {
     "kind": "info",
-    "bg": "toon_heroffice",
+    "bg": "toon_herofix",
     "transition": "auto",
     "beats": [
      {
@@ -110,13 +110,13 @@
        {
         "type": "mascot",
         "who": "earl",
-        "x": 0.4,
+        "x": 0.66,
         "pose": "pull",
         "mood": "angry"
        }
       ],
       "on": "day",
-      "bg": "toon_heroffice"
+      "bg": "toon_herofix"
      },
      {
       "head": "CAPTAIN",

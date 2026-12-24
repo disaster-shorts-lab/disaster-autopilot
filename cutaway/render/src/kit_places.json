@@ -32998,6 +32998,67 @@
      }
     ]
    ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "windows": true,
+   "wall": "#e8e4da",
+   "side": "#d8dce4",
+   "floor": "#9aa4b0",
+   "floorTex": [
+    "check",
+    "#9aa4b0",
+    "#8e98a4"
+   ],
+   "name": "herofix",
+   "desc": "an office, he wrestles with a jammed printer spitting paper",
+   "props": [
+    [
+     "desk_pc",
+     -3.2,
+     -2.3
+    ],
+    [
+     "desk_pc",
+     3.2,
+     -2.3
+    ],
+    [
+     "plant",
+     -5,
+     -2.6
+    ],
+    [
+     "water_cooler",
+     5.0,
+     -2.6
+    ],
+    [
+     "printer_stand",
+     -0.5,
+     -0.75,
+     0,
+     {
+      "near": -0.8
+     }
+    ],
+    [
+     "board",
+     1.6,
+     -2.95,
+     0,
+     {
+      "text": [
+       "OUT OF",
+       "ORDER"
+      ],
+      "w": 1.1,
+      "h": 0.7,
+      "y": 1.8
+     }
+    ]
+   ]
   }
  ]
 }
