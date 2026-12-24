@@ -1,0 +1,730 @@
+{
+ "episode_id": "2026-12-24-five-minutes-01-en",
+ "title": "POV: You Told Your Mom You're 5 Minutes Away",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "mystery",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "none",
+ "loop": true,
+ "experiment": "Mentira cotidiana que obliga a otra mayor (cadena «so you… / but she…» de los virales de hoy); giro final con la madre",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "loop",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "petty_war",
+  "pace": "fast",
+  "music": "mystery",
+  "topic": "us_satire",
+  "title": "pov",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "none",
+  "mix": "loud",
+  "places": "many"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "You said you're five minutes away.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_latebed",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "YOU",
+      "hi": "SAID",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.33,
+        "pose": "recoil",
+        "mood": "scared",
+        "prop": "smartphone"
+       }
+      ],
+      "on": "said",
+      "bg": "toon_latebed",
+      "texts": [
+       {
+        "from": "MOM",
+        "msg": "WHERE ARE YOU?"
+       },
+       {
+        "from": "YOU",
+        "msg": "5 MIN AWAY"
+       }
+      ]
+     },
+     {
+      "head": "5 MINUTES",
+      "hi": "AWAY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.33,
+        "pose": "phone",
+        "mood": "smug",
+        "prop": "smartphone"
+       }
+      ],
+      "on": "five",
+      "bg": "toon_latebed"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "You're still in bed. In another state.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_latebed",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU'RE IN",
+      "hi": "BED",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "lie",
+        "mood": "bored"
+       }
+      ],
+      "on": "bed",
+      "bg": "toon_latebed"
+     },
+     {
+      "head": "IN ANOTHER",
+      "hi": "STATE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.33,
+        "pose": "stretch",
+        "mood": "scared"
+       }
+      ],
+      "on": "state",
+      "bg": "toon_latebed",
+      "travel": [
+       "YOU",
+       "MOM"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "Your mom calls. So you make car noises with your mouth.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_latebed",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOUR MOM",
+      "hi": "CALLS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.33,
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ],
+      "on": "mom",
+      "bg": "toon_latebed",
+      "call": "MOM"
+     },
+     {
+      "head": "CAR NOISES",
+      "hi": "WITH YOUR MOUTH",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.33,
+        "pose": "phone",
+        "mood": "scared",
+        "prop": "smartphone"
+       }
+      ],
+      "on": "noises",
+      "bg": "toon_latebed",
+      "fx": "siren"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "She says, where are you? You say, there was a crash. With a cow.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_latemom",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "WHERE",
+      "hi": "ARE YOU?",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.33,
+        "pose": "phone",
+        "mood": "confused"
+       }
+      ],
+      "on": "where",
+      "bg": "toon_latemom"
+     },
+     {
+      "head": "THERE WAS",
+      "hi": "A CRASH",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.33,
+        "pose": "phone",
+        "mood": "scared",
+        "prop": "smartphone"
+       }
+      ],
+      "on": "crash",
+      "bg": "toon_latebed"
+     },
+     {
+      "head": "WITH",
+      "hi": "A COW",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.33,
+        "pose": "facepalm",
+        "mood": "scared"
+       }
+      ],
+      "on": "cow",
+      "bg": "toon_latebed",
+      "think": "A COW???"
+     }
+    ]
+   },
+   "seen": {
+    "cow": "cow"
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "She turns on the TV. No crash. No cow. She gets suspicious.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_latemom",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "SHE TURNS ON",
+      "hi": "THE TV",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.33,
+        "pose": "point",
+        "mood": "confused",
+        "prop": "tv_remote"
+       }
+      ],
+      "on": "TV",
+      "bg": "toon_latemom",
+      "tv": "NO CRASH TODAY"
+     },
+     {
+      "head": "SHE GETS",
+      "hi": "SUSPICIOUS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.33,
+        "pose": "cross_arms",
+        "mood": "angry"
+       }
+      ],
+      "on": "suspicious",
+      "bg": "toon_latemom",
+      "tv": "NO COW EITHER"
+     }
+    ]
+   },
+   "seen": {
+    "cow": "tv"
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "So you get your brother, you rent a cow, and you build the crash.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_latecrash",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU GET YOUR",
+      "hi": "BROTHER",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "point",
+        "mood": "smug"
+       },
+       {
+        "type": "mascot",
+        "who": "brother",
+        "x": 0.74,
+        "pose": "think",
+        "mood": "confused"
+       }
+      ],
+      "on": "brother",
+      "bg": "toon_latecrash"
+     },
+     {
+      "head": "YOU RENT",
+      "hi": "A COW",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.25,
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ],
+      "on": "cow",
+      "bg": "toon_latecrash"
+     },
+     {
+      "head": "YOU BUILD",
+      "hi": "THE CRASH",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "pull",
+        "mood": "angry"
+       },
+       {
+        "type": "mascot",
+        "who": "brother",
+        "x": 0.74,
+        "pose": "wave",
+        "mood": "happy"
+       }
+      ],
+      "on": "build",
+      "bg": "toon_latecrash",
+      "smash": "tv"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "It works too well. Now there's a real traffic jam. Nine miles.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_latejam",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "IT WORKS",
+      "hi": "TOO WELL",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ],
+      "on": "works",
+      "bg": "toon_latejam"
+     },
+     {
+      "head": "REAL TRAFFIC",
+      "hi": "JAM",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "panic",
+        "mood": "scared"
+       }
+      ],
+      "on": "traffic",
+      "bg": "toon_latejam",
+      "vista": 1.5
+     },
+     {
+      "head": "NINE",
+      "hi": "MILES",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "cover",
+        "mood": "scared"
+       }
+      ],
+      "on": "miles",
+      "bg": "toon_latejam",
+      "vista": 1.7
+     }
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "Now you're on the news as a hero. You're live. Next to the cow.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_latecrash",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU'RE",
+      "hi": "ON THE NEWS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ],
+      "on": "news",
+      "bg": "toon_latecrash",
+      "stage": "news:live"
+     },
+     {
+      "head": "YOU'RE A",
+      "hi": "HERO",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "salute",
+        "mood": "scared"
+       }
+      ],
+      "on": "live",
+      "bg": "toon_latecrash",
+      "news": "LOCAL HERO SAVES COW"
+     },
+     {
+      "head": "NEXT TO",
+      "hi": "THE COW",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "thumbs_up",
+        "mood": "scared"
+       }
+      ],
+      "on": "cow",
+      "bg": "toon_latecrash"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s9",
+   "narration": "Mom is watching. She's not mad. She's disappointed.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_latemom",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "MOM IS",
+      "hi": "WATCHING",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.33,
+        "pose": "stand",
+        "mood": "shock"
+       }
+      ],
+      "on": "watching",
+      "bg": "toon_latemom",
+      "tv": "LOCAL HERO"
+     },
+     {
+      "head": "SHE'S",
+      "hi": "DISAPPOINTED",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.33,
+        "pose": "cross_arms",
+        "mood": "sad"
+       }
+      ],
+      "on": "disappointed",
+      "bg": "toon_latemom",
+      "tv": "LOCAL HERO"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s10",
+   "narration": "So you finally drive there. It takes nine hours. You're stuck in your own traffic.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_lateroad",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU",
+      "hi": "DRIVE THERE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.4,
+        "pose": "walk",
+        "mood": "sad",
+        "ride": "golf"
+       }
+      ],
+      "on": "drive",
+      "bg": "toon_lateroad"
+     },
+     {
+      "head": "NINE",
+      "hi": "HOURS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "cross_arms",
+        "mood": "bored",
+        "ride": "golf"
+       }
+      ],
+      "on": "nine",
+      "bg": "toon_latejam",
+      "timecard": "NINE HOURS LATER",
+      "vista": 1.3
+     },
+     {
+      "head": "YOUR OWN",
+      "hi": "TRAFFIC",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "cover",
+        "mood": "cry",
+        "ride": "golf"
+       }
+      ],
+      "on": "own",
+      "bg": "toon_latejam",
+      "vista": 1.3
+     }
+    ]
+   }
+  },
+  {
+   "id": "s11",
+   "narration": "You knock on her door. Nobody's home. She texts you. Five minutes away.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_latedoor",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU",
+      "hi": "KNOCK",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "punch",
+        "mood": "happy"
+       }
+      ],
+      "on": "knock",
+      "bg": "toon_latedoor"
+     },
+     {
+      "head": "NOBODY'S",
+      "hi": "HOME",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "shrug",
+        "mood": "confused"
+       }
+      ],
+      "on": "Nobody's",
+      "bg": "toon_latedoor"
+     },
+     {
+      "head": "SHE",
+      "hi": "TEXTS YOU",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "stand",
+        "mood": "shock",
+        "prop": "smartphone"
+       }
+      ],
+      "on": "texts",
+      "bg": "toon_latedoor",
+      "texts": [
+       {
+        "from": "MOM",
+        "msg": "5 MINUTES AWAY"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s12",
+   "narration": "She's still in bed. It runs in the family, and it all started when",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_latemombed",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "SHE'S STILL",
+      "hi": "IN BED",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.33,
+        "pose": "phone",
+        "mood": "smug"
+       }
+      ],
+      "on": "bed",
+      "bg": "toon_latemombed"
+     },
+     {
+      "head": "IT RUNS IN",
+      "hi": "THE FAMILY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.33,
+        "pose": "shrug",
+        "mood": "smug"
+       }
+      ],
+      "on": "family",
+      "bg": "toon_latemombed"
+     },
+     {
+      "head": "IT ALL",
+      "hi": "STARTED WHEN",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "facepalm",
+        "mood": "sad"
+       }
+      ],
+      "on": "started",
+      "bg": "toon_latedoor"
+     }
+    ]
+   },
+   "figurative": [
+    "runs"
+   ]
+  }
+ ],
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal"
+}
