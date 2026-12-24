@@ -123,7 +123,8 @@ def test_the_shock_flashes_slowly():
 
 def test_clothes_sit_right():
     t = src("Toon3D.tsx")
-    assert t.count("hipPiece(k.mesh(pelvisGeo(") == 4                 # pantalón unido: la camisa no asoma por debajo del cinturón
+    assert t.count("hipPiece(k.mesh(pelvisGeo(") == 5                 # pantalón unido (Earl, reparto y mapaches de uniforme): la camisa no asoma por debajo del cinturón
+    assert "PANTS" in t and all(f'v.role === "{r}"' in t for r in ("boss", "cop", "santa", "doctor"))
     assert "sp.hoodie || sp.steth" in t and "over !== undefined" in t  # sudadera sin cinturón encima; chaqueta y bata, con sus mangas
 
 
