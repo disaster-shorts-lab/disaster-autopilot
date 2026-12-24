@@ -35,3 +35,8 @@ def test_fast_voice_is_retaken_and_the_calmest_take_wins(tmp_path, monkeypatch):
     out = run.calm_down(_ep(36), fast, "g", tmp_path, "auto", log)
     assert seen == [True] and out == calm
     assert run.calm_down(_ep(20), calm, "g", tmp_path, "auto", log) == calm and seen == [True]
+
+
+def test_dialogue_turns_follow_the_length_of_the_whole_script():
+    src = open(run.__file__, encoding="utf-8").read()
+    assert '"_calm": ep.get("_calm") or len(words(narration_text(ep))) > LONG_WORDS' in src

@@ -164,7 +164,7 @@ def synthesize(ep: dict, dest: Path, mode: str, log: RunLogger) -> tuple[Path, s
         def turns() -> tuple[list[Path], list[str]]:
             ps, es = [], []
             for i, (who, scs) in enumerate(runs):
-                sub = {**ep, "scenes": [{**s, "speaker": None} for s in scs]}   # un tramo = una sola voz
+                sub = {**ep, "scenes": [{**s, "speaker": None} for s in scs], "_calm": ep.get("_calm") or len(words(narration_text(ep))) > LONG_WORDS}   # un tramo = una sola voz; el ritmo lo decide el guion ENTERO
                 if who != "main":
                     ov = other_voice(who)
                     sub["voice"] = {**(ep.get("voice") or {}), "name": ov["voice"], "style": ov.get("style") or HUMOR_STYLE}
