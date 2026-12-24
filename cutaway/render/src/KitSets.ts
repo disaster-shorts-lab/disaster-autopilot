@@ -34,8 +34,8 @@ type O = Record<string, any>;
 export const ALARM = { bt: 99 };
 /** Beat en curso (24-12-2026): segundos desde que empezó y dónde está el protagonista (o quien salga solo). Una pieza con `near` se coloca a
  *  esa distancia de él en cada beat, así nunca se queda fuera del plano cuando la cámara cambia de lado. */
-export const BEAT = { bt: 0, x: 0, z: 0, on: false };
-const nearHim = (k: O, g: O, o: O, x: number, z: number) => { if (o.near === undefined) return; g.userData.near = true; k.ups.push(Object.assign(() => { g.position.x = BEAT.on ? BEAT.x + o.near : x; g.position.z = BEAT.on && o.near === 0 ? BEAT.z : z; }, { near: true })); };   // `near`: Toon3D lo repite cuando ya sabe dónde está él, y stackedBehind no lo oculta
+export const BEAT = { bt: 0, x: 0, z: 0, on: false, close: 1 };   // close < 1: se arriman (abrazo, puñetazo, choque de manos… con quien es parte del sitio)
+const nearHim = (k: O, g: O, o: O, x: number, z: number) => { if (o.near === undefined) return; g.userData.near = true; g.userData.nearX = o.near; k.ups.push(Object.assign(() => { g.position.x = BEAT.on ? BEAT.x + o.near * BEAT.close : x; g.position.z = BEAT.on && o.near === 0 ? BEAT.z : z; }, { near: true })); };   // `near`: Toon3D lo repite cuando ya sabe dónde está él, y stackedBehind no lo oculta
 export const CROWD = { on: false, x: 0, z: 0, since: 0, strong: false, stink: false, act: "" };   // act: el acto del campo «crowd» del beat (22-12-2026)   // stink: se apartan tapándose la nariz (21-12-2026)
 /** Clima del beat en un exterior (lo pone Toon3D antes de animar el sitio): la gente de fondo reacciona a la lluvia, la nieve y el viento. */
 export const WEATHER = { w: "" };
@@ -87,16 +87,16 @@ export function installKitSets(A: O) {
  *  casi negros en el móvil). Cuanto más oscuras son la pared y el suelo, más relleno: luz ambiente cálida y lámparas colgadas del techo
  *  sobre la pared del fondo que la iluminan (con su bombilla que brilla). El color y el ambiente del sitio se mantienen; solo se ve.
  *  `"mood": "dark"` en el sitio lo deja como está (para un sótano de miedo a propósito). */
-/** Abanicos de luz de las lámparas de techo en la pared de detrás (24-12-2026): la tulipa tapa la luz por arriba y por debajo se abre una
- *  curva, como en una pared de verdad. Antes era un disco pegado bajo la bombilla. Van pintados en un solo plano (donde se juntan dos manda
- *  la más clara, no se suman): no cuestan otra luz. */
+/** Halo de las lámparas de techo en la pared de detrás (24-12-2026): un resplandor cálido, ancho y sin borde alrededor de cada una, pintado en un
+ *  solo plano (donde se juntan dos manda la más clara, no se suman): no cuesta otra luz. El abanico con curva marcada que hubo unas horas se
+ *  leía como unas montañas de color salmón detrás del titular (vídeo del pavo). */
 const FANS = new Map<string, O | null>();
 function lampFan(THREE: O, xs: number[], hx: number): O | null {
   const key = `${hx}|${xs.join()}`; if (FANS.has(key)) return FANS.get(key)!; FANS.set(key, null); if (typeof document === "undefined") return null;
   const w = 512, n = 160, cv = document.createElement("canvas"); cv.width = w; cv.height = n; const c = cv.getContext("2d") as CanvasRenderingContext2D | null, im = c?.createImageData?.(w, n); if (!c || !im?.data) return null;
   for (let j = 0; j < n; j++) for (let i = 0; i < w; i++) { const X = ((i + 0.5) / w - 0.5) * 2 * hx, h = ((j + 0.5) / n) * 3.4; let a = 0;
-    for (const lx of xs) { const x = X - lx, e = Math.min(1, Math.max(0, (h * 1.05 - Math.sqrt(0.3 + x * x)) / 0.5 + 0.35)); a = Math.max(a, e * e * (3 - 2 * e) * Math.pow(1 / (0.55 + 0.3 * (x * x + h * h)), 1.05)); }
-    const v = Math.round(255 * Math.min(1, a * Math.min(1, (1 - h / 3.4) * 1.8))), q = (j * w + i) * 4; im.data[q] = im.data[q + 1] = im.data[q + 2] = v; im.data[q + 3] = 255; }
+    for (const lx of xs) { const x = X - lx, d = Math.sqrt(x * x + 0.55 * h * h) / 2.3, u = Math.max(0, 1 - d); a = Math.max(a, u * u * (3 - 2 * u)); }
+    const v = Math.round(255 * Math.min(1, a)), q = (j * w + i) * 4; im.data[q] = im.data[q + 1] = im.data[q + 2] = v; im.data[q + 3] = 255; }
   c.putImageData(im, 0, 0); const t = new THREE.CanvasTexture(cv); FANS.set(key, t); return t;
 }
 function lightDarkRoom(A: O, k: O, p: KitPlace, z0: number, hx: number) {
@@ -110,7 +110,7 @@ function lightDarkRoom(A: O, k: O, p: KitPlace, z0: number, hx: number) {
   const ceil = p.ceilH ?? (p.size === "arena" ? 17 : p.deep ? 4.6 : 4.0), y = Math.min(ceil - 0.35, 3.6);
   const xs = [-hx * 0.55, 0, hx * 0.55], fan = lampFan(THREE, xs, hx);
   if (fan) { const c = new THREE.Color(hex(p.wall, 0xe8e0cc)), m = Math.max(c.r, c.g, c.b, 0.02); c.multiplyScalar(1 / m).lerp(new THREE.Color(0xffd9a0), 0.45);
-    const q = new THREE.Mesh(new THREE.PlaneGeometry(2 * hx, 3.4), new THREE.MeshBasicMaterial({ map: fan, color: c, transparent: true, opacity: 0.17 + 0.1 * dark, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }));
+    const q = new THREE.Mesh(new THREE.PlaneGeometry(2 * hx, 3.4), new THREE.MeshBasicMaterial({ map: fan, color: c, transparent: true, opacity: 0.06 + 0.04 * dark, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }));
     q.position.set(0, y - 0.1 - 1.7, z0 + 0.155); q.userData.air = true; q.userData.decor = true; k.s.add(q); }
   for (const x of xs) {
     const pl = new THREE.PointLight(0xffd9a0, 9 * dark, 10, 1.4); pl.position.set(x, y - 0.3, z0 + 1.6); k.s.add(pl);
@@ -1469,7 +1469,7 @@ export const PROPS: Record<string, PropFn> = {
       arms.forEach(([a, sd]) => { const rest = o.wave ? 2.2 : 0.9, hail = sd > 0 ? up : 0; a.rotation.z = sd * (rest + (2.35 - rest) * hail + 0.3 * hail * Math.sin(t * 13) + 0.16 * Math.sin(t * 4.2 + sd) + 0.45 * Math.max(0, h)) * (o.wave ? -1 : 1); }); });
   },
   // PAVO QUE SE ESCAPA (24-12-2026): pavo asado con cara, bracitos de ala y zapatillas. run = velocidad (1 = la de quien corre), sad = llora, crown, seat = sentado
-  turkey_guy(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "mascot"); if (o.decor) g.userData.decor = true; if (o.near !== undefined) g.userData.near = true; const s = o.s ?? 1, b = k.group(0, 0, 0, g); b.scale.setScalar(s); if (o.y) b.position.y = o.y; const c = 0xc47a32, d = 0x9a5620, hi = 0xe0a050;
+  turkey_guy(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "mascot"); if (o.decor) g.userData.decor = true; if (o.near !== undefined) { g.userData.near = true; g.userData.nearX = o.near; } const s = o.s ?? 1, b = k.group(0, 0, 0, g); b.scale.setScalar(s); if (o.y) b.position.y = o.y; const c = 0xc47a32, d = 0x9a5620, hi = 0xe0a050;
     const bd = k.group(0, o.seat ? 0.45 : 0.78, 0, b); k.ball(0.5, c, 0, 0, 0, bd).scale.set(1.12, 0.92, 0.95); k.ball(0.34, hi, 0.05, 0.2, 0.12, bd).scale.set(1.1, 0.7, 0.9);
     const dr: O[] = []; [-1, 1].forEach((sd) => { const w = k.group(sd * 0.5, 0.05, 0.08, bd); dr.push(w); const m = k.ball(0.17, d, 0, -0.1, 0, w); m.scale.set(0.8, 1.5, 0.8); k.cyl(0.045, 0.05, 0.16, 0xfff3dc, 0, -0.36, 0, w, 10); k.ball(0.06, 0xfff3dc, -0.035, -0.45, 0, w); k.ball(0.06, 0xfff3dc, 0.035, -0.45, 0, w); });   // muslos-brazo con el hueso a la vista
     [[-0.17, 0.09], [0.17, 0.09]].forEach(([dx, dy]) => { const w = k.ball(0.125, 0xffffff, dx, dy + 0.06, 0.42, bd); w.scale.set(1, 1.15, 0.5); k.ball(0.055, 0x1d1d22, dx + (o.run ? 0.03 : 0), dy + 0.05, 0.485, bd); });
@@ -1482,7 +1482,7 @@ export const PROPS: Record<string, PropFn> = {
     const tears: O[] = []; if (o.sad) [-1, 1].forEach((sd) => [0, 1].forEach((i) => { const t0 = k.ball(0.045, 0x5ab8f0, sd * 0.2, 0, 0.5, bd); t0.scale.set(0.8, 1.3, 0.6); t0.userData.k = i * 0.5 + (sd > 0 ? 0.25 : 0); t0.userData.sd = sd; tears.push(t0); }));
     k.ups.push(Object.assign((t: number) => { const r = o.run ?? 0, cyc = t * (r ? 15 : 0);
       if (r) { const u = BEAT.bt; g.position.x = (o.near !== undefined && BEAT.on ? BEAT.x + o.near : x) + (o.near !== undefined && o.pair ? 0.2 * Math.sin(u * 2) : 3.4 * r * u); b.rotation.y = 0.75; legs.forEach((l, i) => { l.rotation.z = 0.85 * Math.sin(cyc + i * Math.PI); }); bd.position.y = 0.78 + 0.07 * Math.abs(Math.sin(cyc)); bd.rotation.z = -0.14; dr.forEach((w, i) => { w.rotation.z = (i ? 1 : -1) * (0.9 + 0.5 * Math.sin(cyc + i)); }); }
-      else { if (o.near !== undefined && BEAT.on) g.position.x = BEAT.x + o.near; bd.position.y = (o.seat ? 0.45 : 0.78) + 0.015 * Math.sin(t * 2.6); bd.rotation.z = (o.sad ? 0.05 : 0.03) * Math.sin(t * 1.9); dr.forEach((w, i) => { const sd = i ? 1 : -1; w.rotation.z = sd * (o.cheer ? 2.4 + 0.3 * Math.sin(t * 9 + i) : o.sad ? 0.35 + 0.05 * Math.sin(t * 6) : 0.5 + 0.12 * Math.sin(t * 2.3 + i)); }); }
+      else { if (o.near !== undefined && BEAT.on) g.position.x = BEAT.x + o.near * BEAT.close; bd.position.y = (o.seat ? 0.45 : 0.78) + 0.015 * Math.sin(t * 2.6); bd.rotation.z = (o.sad ? 0.05 : 0.03) * Math.sin(t * 1.9); dr.forEach((w, i) => { const sd = i ? 1 : -1; w.rotation.z = sd * (o.cheer ? 2.4 + 0.3 * Math.sin(t * 9 + i) : o.sad ? 0.35 + 0.05 * Math.sin(t * 6) : 0.5 + 0.12 * Math.sin(t * 2.3 + i)); }); }
       tears.forEach((q) => { const u = (t * 0.9 + q.userData.k) % 1; q.position.set(q.userData.sd * (0.2 + 0.05 * u), 0.02 - 0.5 * u, 0.5 - 0.03 * u); q.scale.setScalar(0.5 + 0.7 * Math.sin(Math.PI * u)); }); }, { near: o.near !== undefined || !!o.run }));
     if (o.focus) { const f = k.group(0, (o.y ?? 0) + (o.fy ?? 0.85) * s, 0.2, g); f.userData.dist = o.fd ?? 3.4 * s; k.focus = f; } },
   podium123(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "stand"); nearHim(k, g, o, x, z); [[0, 0.7, 0xffd23a, "1"], [-1.15, 0.45, 0xc8ccd4, "2"], [1.15, 0.3, 0xc88a4a, "3"]].forEach(([dx, h, c, n]) => { k.box(1.1, h as number, 0.9, c as number, dx as number, (h as number) / 2, 0, 0.03, g); const l = A.label(k, [n as string], 0.4, 0.26, "#ffffff", "#1d1d22", 0, 0, 0); if (l) { l.removeFromParent(); l.userData.air = true; l.position.set(dx as number, (h as number) / 2, 0.47); g.add(l); } }); void o; },

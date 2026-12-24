@@ -16,7 +16,7 @@ type P = { pose: string; bt: number; from?: string; prop?: string; mood?: string
 type HandRig = { index: THREE.Object3D; thumb: THREE.Object3D; sx: number; sy: number; sz: number; side: number };
 type Cache = { hands: THREE.Mesh[]; arms: THREE.Object3D[]; jig: THREE.Object3D[] };
 
-const FIST = new Set(["punch", "flex", "scream", "shiver", "grab", "pull", "hang", "panic", "salute_fist", "run", "cheer"]);
+const FIST = new Set(["punch", "handshake", "flex", "scream", "shiver", "grab", "pull", "hang", "panic", "salute_fist", "run", "cheer"]);
 const STRIDE = new Set(["walk", "run", "sit", "lie", "fall", "dance", "spin"]);
 
 export const THUMB_UP: [number, number] = [0.04, 0.085];   // grosor y largo del pulgar en el gesto de pulgar arriba
