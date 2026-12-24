@@ -32,3 +32,19 @@ def test_other_channels_and_errors_dont_count():
 def test_tests_never_go_to_youtube():
     src = open(mp.__file__, encoding="utf-8").read()
     assert 'get("prueba") and "youtube" in nets' in src
+
+
+def test_two_videos_never_share_the_freed_slot():
+    """24-12-2026: con el cupo lleno, el de las 18:00 y el de las 20:30 acababan los dos a las 20:36 y uno rebotaba."""
+    p = posts("2026-12-24T19:30:00Z", "2026-12-24T22:00:00Z", "2026-12-24T22:45:00Z")
+    out = []
+    for i, due in enumerate(("2026-12-25T17:00:00Z", "2026-12-25T19:30:00Z", "2026-12-25T21:59:00Z")):
+        _, when = mp.youtube_slot(YT, "k", due, False, p); out.append(when[:16])
+        p[f"n{i}"] = {"channelId": YT, "status": "scheduled", "dueAt": when}
+    assert out == ["2026-12-25T19:36", "2026-12-25T22:06", "2026-12-25T22:51"]
+
+
+def test_a_late_upload_does_not_push_out_a_scheduled_one():
+    p = {**posts("2026-12-24T10:00:00Z", "2026-12-24T12:00:00Z"), "s": {"channelId": YT, "status": "scheduled", "dueAt": "2026-12-24T20:00:00Z"}}
+    _, when = mp.youtube_slot(YT, "k", "2026-12-24T19:00:00Z", False, p)
+    assert when.startswith("2026-12-25T10:06")   # a las 19:00 cabía, pero tumbaba el de las 20:00
