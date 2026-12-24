@@ -7,13 +7,13 @@ export function squash(bt: number, pose: string, mood: string) {
 }
 
 /** En la propia textura de la cara. Sigue el giro de la cabeza y no añade mallas. */
-export function expression(c: CanvasRenderingContext2D, mood: string, t: number) {
+export function expression(c: CanvasRenderingContext2D, mood: string, t: number, cap = false) {
   c.save();
   c.lineWidth = 5;
   c.lineCap = "round";
   if (mood === "angry") {
     c.strokeStyle = "#ff4034";
-    c.translate(185, 42);
+    if (cap) c.translate(214, 86); else c.translate(185, 42);   // con gorra, en la sien: en la frente solo asomaban dos rayitas por debajo de la visera
     c.scale(1 + 0.1 * Math.sin(t * 14), 1 + 0.1 * Math.sin(t * 14));
     for (let i = 0; i < 4; i++) {
       c.rotate(Math.PI / 2);

@@ -12,7 +12,7 @@ import { drawLips, setGestureMouth, shapeLips } from "./ClaySpeech";
 import { drawEyes, faceSurface, setAsleep } from "./ClayEyes";
 import { buildParticles, type Burst } from "./Particles";
 import { checkGl, dropGl, guardGl } from "./GlGuard";
-import { CEL_INK_GLSL, castMaterials, celLines, installCel, keepIds, paintMask, softMaterial } from "./Cel";
+import { CEL_INK_GLSL, castLight, castMaterials, celLines, installCel, keepIds, paintMask, softMaterial } from "./Cel";
 import { cloudRing, farBackdrop, farKind, paintedSky } from "./ClaySky";
 import { foreGround, surfaceOf } from "./Dressing";
 import { groundKind, groundMaterial } from "./Ground";
@@ -3431,6 +3431,8 @@ export const HELD_AT = new THREE.Vector3(); let heldOn = false, heldEats = false
  *  comiendo, la hamburguesa se quedaba en la cadera en la otra mano mientras el puño vacío subía a la boca (23-12-2026). */
 export const RIGHT_HAND = new Set(["eat", "drink", "phone", "give", "grab", "write", "throw", "thumbs_up", "salute", "punch"]);
 const aliasOf = (s: string) => POSE_ALIAS[s] ?? s;
+/** De qué lado sale el signo de la cara: lejos de la mano que levanta (24-12-2026: el «#@!» le tapaba el dedo con el que señalaba). */
+export function signSide(pose: string, fx: number): number { const r = RIG[aliasOf(pose)], base = fx > 0.5 ? -1 : 1; if (!r) return base; return r[2] > 95 && r[0] < 75 && fx >= 0.42 ? -1 : r[0] > 95 && r[2] < 75 && fx <= 0.58 ? 1 : base; }
 const isEat = (pose?: string) => (POSE_ALIAS[pose ?? ""] ?? pose) === "eat";
 function chew(p: { pose?: string; bt: number; mood?: string }, open0: number) {
   const open = mouthFor(p, open0, POSE_ALIAS[p.pose ?? ""] ?? p.pose);   // reír, gritar, bostezar… con la boca abierta aunque no hable (24-12-2026)
@@ -4120,7 +4122,7 @@ function buildEarl3D(k: Kit) {
       c.strokeStyle = "#7a4a22"; c.lineWidth = 11; c.beginPath(); c.moveTo(x - 22, y - 34 - (a * sg) / 2); c.lineTo(x + 22, y - 34 + (a * sg) / 2); c.stroke(); c.strokeStyle = "#1d1d22"; c.lineWidth = 7;
       c.restore();
     });
-    expression(c, mood, t);   // marcas de la actitud (vena, sudor, lágrimas, rubor…): siempre
+    expression(c, mood, t, true);   // marcas de la actitud (vena, sudor, lágrimas, rubor…): siempre
     if (has("clay_depth")) drawLips(c, "beard", open, mood);
     else {
       c.fillStyle = "#5a1a1a";
@@ -5092,6 +5094,8 @@ function makePost(w: number, h: number): Post {
   const studio = has("clay_depth") ? studioUniforms(new THREE.DepthTexture(w, h, THREE.UnsignedIntType)) : undefined;
   const ink = !!studio && has("cartoon_ink");   // acabado de dibujos animados (20-12-2026, en prueba hasta que Luis lo apruebe)
   if (studio) rtC.depthTexture = studio.depthMap.value;
+  // Las normales comparten la profundidad del color y solo pintan lo que se ve (24-12-2026): por la cara de dentro de una tela o del pelo asomaban las rayas de lo que hay detrás
+  if (studio && has("cel_look")) rtN.depthTexture = studio.depthMap.value;
   const cel = !!studio && has("cel_look"), lines = cel ? celLines(w, h, rtC.texture, rtN.texture, studio!.depthMap.value) : undefined; if (cel) installCel();   // acabado de serie de dibujos (24-12-2026)
   const mat = new THREE.ShaderMaterial({
     uniforms: { ...studio, tG: { value: rtG.texture }, tC: { value: rtC.texture }, tN: { value: rtN.texture }, px: { value: new THREE.Vector2(1 / rw, 1 / rh) }, pn: { value: new THREE.Vector2(1 / w, 1 / h) }, nk: { value: w / rw }, ...(lines ? { tL: { value: lines.tex } } : {}), ...lookUniforms() },
@@ -5130,7 +5134,7 @@ function makePost(w: number, h: number): Post {
     vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }", fragmentShader: EDGE_GLSL, depthTest: false, depthWrite: false, transparent: true });
   const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat); const scene = new THREE.Scene(); scene.add(quad);
   if (ink && !cel) softExposure();
-  return { studio, rtC, rtN, rtF, steps, fmat, mat, quad, scene, cam: new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), nmat: new THREE.MeshNormalMaterial(), lines };
+  return { studio, rtC, rtN, rtF, steps, fmat, mat, quad, scene, cam: new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), nmat: new THREE.MeshNormalMaterial(cel ? { side: THREE.DoubleSide, depthFunc: THREE.EqualDepth, depthWrite: false } : {}), lines };
 }
 // Acabado de cine (19-12-2026, Luis: «haz las 10»): desenfoque de fondo en los primeros planos, color según el momento, rayos de luz
 // entre los huecos del cielo y fotograma de impacto (blanco y negro con rayos) en golpes, caídas y gritos. Todo en el mismo pase final.
@@ -5297,7 +5301,7 @@ const ALIVE = new Set(["person", "seated", "animal", "mascot", "crowd"]);
 function extrasLook(s: THREE.Scene) { const copies = (s.userData.celCopies ??= new Map()) as Map<THREE.Material, THREE.Material>;
   for (const o of s.children) if (!o.userData.celSeen) { o.userData.celSeen = true; if (ALIVE.has(String(o.userData.kind)) || o.userData.celExtra) castMaterials(o, OUTSET, "CEL_EXTRA", copies); else { const inside: THREE.Object3D[] = []; o.traverse((q) => { if (q.userData.celActor) inside.push(q); }); inside.forEach((q) => castMaterials(q, OUTSET, "CEL_EXTRA", copies)); } } }
 function renderCavity(r: THREE.WebGLRenderer, p: Post, s: THREE.Scene, c: THREE.Camera) {
-  if (p.lines) { keepIds(r.getContext() as WebGL2RenderingContext); p.lines.camera(c as THREE.PerspectiveCamera); const faces: THREE.Mesh[] = []; s.traverse((o) => { if (!o.userData.celPaint && isFaceDecal(o)) faces.push(o as THREE.Mesh); }); faces.forEach(paintMask); extrasLook(s); }
+  if (p.lines) { keepIds(r.getContext() as WebGL2RenderingContext); p.lines.camera(c as THREE.PerspectiveCamera); const faces: THREE.Mesh[] = []; s.traverse((o) => { if (!o.userData.celPaint && isFaceDecal(o)) faces.push(o as THREE.Mesh); }); faces.forEach(paintMask); extrasLook(s); castLight(r, s, c); }
   r.setClearColor(0x000000, 0);
   // El color ya calcula las sombras. Repetir el mapa 2048² para las normales
   // no cambia un solo píxel (MeshNormalMaterial ignora las luces).
@@ -5308,10 +5312,10 @@ function renderCavity(r: THREE.WebGLRenderer, p: Post, s: THREE.Scene, c: THREE.
   const fog = s.fog; s.fog = null; s.overrideMaterial = p.nmat;
   const shadows = r.shadowMap.enabled;
   try {
-    r.shadowMap.enabled = false;
+    r.shadowMap.enabled = false; r.autoClearDepth = !p.lines;
     r.setRenderTarget(p.rtN); r.render(s, c);
   } finally {
-    r.shadowMap.enabled = shadows;
+    r.shadowMap.enabled = shadows; r.autoClearDepth = true;
     s.overrideMaterial = null; s.fog = fog; hidden.forEach((o) => (o.visible = true));
     r.setRenderTarget(null);
   }
@@ -5863,7 +5867,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ lapse, punch, lowTitle, name, t: t
       hatPass(e3.root, insert ? undefined : hero.hat ?? (hero.outfit?.kind === "armor" ? "armor" : undefined), hero.bt, !!hero.don);   // con la armadura, su casco de caja   // sombrero o gafas
       const hw = headWorld(e3.root);
       dizzy.update(!insert && dizzyOn(String(hero.pose), hero.take, hero.bt, String(hero.mood ?? ""), fxKind === "zzz"), hw, t);
-      ema.update(insert ? undefined : String(hero.mood), hw, hero.bt, hero.gap !== undefined && !person2 ? -(hero.pair ?? 1) : saidSide ? -saidSide : (hero.fx > 0.5 ? -1 : 1) * (person2 ? -1 : 1));   // con alguien al lado, el signo sale por fuera: entre los dos le tapaba la cara al otro
+      ema.update(insert ? undefined : String(hero.mood), hw, hero.bt, hero.gap !== undefined && !person2 ? -(hero.pair ?? 1) : saidSide ? -saidSide : person2 ? (hero.fx > 0.5 ? 1 : -1) : signSide(String(hero.pose), hero.fx));   // con alguien al lado, el signo sale por fuera: entre los dos le tapaba la cara al otro
       crack.update(!insert, w1.X, w1.Z, crackAt(String(hero.pose), hero.take, hero.bt));
       shock.update(w1.X, w1.Z, insert ? -1 : crackAt(String(hero.pose), hero.take, hero.bt));
       think?.update(insert ? null : hw, hero.bt, hero.fx > 0.5 ? -1 : 1);

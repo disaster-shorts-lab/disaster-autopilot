@@ -21,7 +21,7 @@ const onWorld = (m: THREE.Object3D, before: () => void) => { const base = m.upda
 export const JOINTS = new WeakMap<THREE.Object3D, { from: THREE.Object3D; mid: THREE.Object3D; end: THREE.Object3D | null; L2: number }>();
 /** Tubo de `parent` (hombro) a `tip` (mano) pasando por `child` (codo). `L1`, `L2`: largos con los que se dibujó el perfil. */
 export function limb(k: Builder, parent: THREE.Object3D, child: THREE.Object3D, tip: THREE.Object3D | null, L1: number, L2: number, color: number, rings: Ring[], o: { sides?: number; soft?: number } = {}): THREE.Mesh {
-  const M = o.sides ?? 14, N = rings.length, pos = new Float32Array(N * (M + 1) * 3), nor = new Float32Array(N * (M + 1) * 3), uv = new Float32Array(N * (M + 1) * 2), idx: number[] = [];
+  const M = o.sides ?? 18, N = rings.length, pos = new Float32Array(N * (M + 1) * 3), nor = new Float32Array(N * (M + 1) * 3), uv = new Float32Array(N * (M + 1) * 2), idx: number[] = [];
   for (let i = 0; i < N; i++) for (let j = 0; j <= M; j++) { const q = (i * (M + 1) + j) * 2; uv[q] = j / M; uv[q + 1] = i / (N - 1); if (i < N - 1 && j < M) { const a = i * (M + 1) + j, b = a + M + 1; idx.push(a, a + 1, b, a + 1, b + 1, b); } }
   const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(pos, 3)); g.setAttribute("normal", new THREE.BufferAttribute(nor, 3)); g.setAttribute("uv", new THREE.BufferAttribute(uv, 2)); g.setIndex(idx);
   // la pendiente del perfil entra en la normal: el hombro es una bola y el puño de la manga tiene canto
@@ -45,7 +45,7 @@ export function rings(points: Ring[], step = 0.035): Ring[] {
   const out: Ring[] = []; points.forEach((p, i) => { const q = points[i + 1]; out.push(p); if (!q) return; const n = Math.floor((q[0] - p[0]) / step); for (let j = 1; j <= n; j++) { const u = j / (n + 1), w = u * u * (3 - 2 * u); out.push([p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * w]); } }); return out;
 }
 /** La bola del hombro (o de la cadera): anillos de una semiesfera de radio `r` por encima de la articulación. */
-export const ballTop = (r: number, sq = 1): Ring[] => [1.57, 1.25, 0.95, 0.65, 0.32].map((a) => [-r * sq * Math.sin(a), Math.max(0.001, r * Math.cos(a))] as Ring);
+export const ballTop = (r: number, sq = 1): Ring[] => [1.57, 1.25, 0.95, 0.65, 0.32].map((a) => [-r * sq * Math.sin(a), a > 1.5 ? 0 : r * Math.cos(a)] as Ring);
 
 // ------------------------------------------------------------------ manos
 export type Grip = "soft" | "open" | "flat" | "fist" | "point" | "thumb" | "grip" | "claw" | "one" | "two" | "three";
@@ -69,7 +69,7 @@ const SHAPES: Record<Grip, Shape> = {
 };
 /** Perfil de la palma: [altura, medio ancho, medio grueso, esquinas]. Arriba empalma con la muñeca sin escalón y en los nudillos es tan fina como los dedos:
  *  así no queda raya donde nace cada dedo, que hacía que la mano pareciera una bola con dedos pegados. */
-const PALM: [number, number, number, number][] = [[0.074, 0.0502, 0.0502, 2], [0.052, 0.0515, 0.049, 2], [0.028, 0.058, 0.0465, 2.1], [0.004, 0.067, 0.043, 2.3], [-0.018, 0.073, 0.0385, 2.5], [-0.036, 0.075, 0.0345, 2.6], [-0.05, 0.0705, 0.0295, 2.5], [-0.0585, 0.057, 0.021, 2.3], [-0.063, 0.0008, 0.0008, 2]];
+const PALM: [number, number, number, number][] = [[0.074, 0.0502, 0.0502, 2], [0.052, 0.0515, 0.049, 2], [0.028, 0.058, 0.0465, 2.1], [0.004, 0.067, 0.043, 2.3], [-0.018, 0.073, 0.0385, 2.5], [-0.036, 0.075, 0.0345, 2.6], [-0.05, 0.0705, 0.0295, 2.5], [-0.0585, 0.057, 0.021, 2.3], [-0.063, 0, 0, 2]];
 const FINGER = { r: 0.0308, tip: 0.0262, len: [0.09, 0.098, 0.088], x: 0.0452 }, THUMB = { r: 0.031, tip: 0.0275, base: [0.047, 0.026, -0.01] as V3 };
 const mixN = (a: number, b: number, u: number) => a + (b - a) * u, mix3 = (a: V3, b: V3, u: number) => a.map((v, i) => mixN(v, b[i], u)) as V3;
 const mixS = (a: Shape, b: Shape, u: number): Shape => ({ k: mix3(a.k, b.k, u), c: mix3(a.c, b.c, u), fan: mixN(a.fan, b.fan, u), mid: mix3(a.mid, b.mid, u), tip: mix3(a.tip, b.tip, u), fat: mixN(a.fat, b.fat, u) });
@@ -81,7 +81,7 @@ export const HANDS = new WeakMap<THREE.Object3D, { pose(p: HandPose): void }>();
 
 /** Mano de dibujo colgada del codo a `grip` metros. `side`: −1 el brazo de la izquierda de la pantalla, 1 el de la derecha. */
 export function cartoonHand(k: Builder, el: THREE.Object3D, grip: number, color: number, side: number): THREE.Mesh {
-  const FR = 10, FM = 9, PR = PALM.length - 1, PM = 18, nV = (PR + 1) * (PM + 1) + 4 * (FR + 1) * (FM + 1), pos = new Float32Array(nV * 3), nor = new Float32Array(nV * 3), idx: number[] = [], thumbX = -side;
+  const FR = 12, FM = 12, PR = PALM.length - 1, PM = 22, nV = (PR + 1) * (PM + 1) + 4 * (FR + 1) * (FM + 1), pos = new Float32Array(nV * 3), nor = new Float32Array(nV * 3), idx: number[] = [], thumbX = -side;
   const grid = (at: number, R: number, M: number) => { for (let i = 0; i < R; i++) for (let j = 0; j < M; j++) { const a = at + i * (M + 1) + j, b = a + M + 1; idx.push(a, a + 1, b, a + 1, b + 1, b); } };
   const spot = (i: number, f: number): V3 => { const [y, wx, wz, n] = PALM[Math.min(PR, Math.max(0, i))], c = Math.cos(f), d = Math.sin(f), e = 2 / n; return [wx * Math.sign(c) * Math.pow(Math.abs(c), e), y, wz * Math.sign(d) * Math.pow(Math.abs(d), e)]; };
   const P = new THREE.Vector3(), D = new THREE.Vector3(), S = new THREE.Vector3(), U = new THREE.Vector3();
@@ -89,9 +89,9 @@ export function cartoonHand(k: Builder, el: THREE.Object3D, grip: number, color:
     if (i === PR) D.set(0, -1, 0); else { D.set(a[0] - b[0], a[1] - b[1], a[2] - b[2]); U.set(v[0] - u[0], v[1] - u[1], v[2] - u[2]); if (i === 0) U.set(0, -1, 0); D.cross(U).normalize(); if (D.x * p[0] + D.z * p[2] < 0) D.negate(); } nor.set([D.x, D.y, D.z], w * 3); }
   grid(0, PR, PM); const at = [0, 1, 2, 3].map((i) => (PR + 1) * (PM + 1) + i * (FR + 1) * (FM + 1)); at.forEach((a) => grid(a, FR, FM));
   const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(pos, 3)); g.setAttribute("normal", new THREE.BufferAttribute(nor, 3)); g.setAttribute("uv", new THREE.BufferAttribute(new Float32Array(nV * 2), 2)); g.setIndex(idx);
-  const N = FR - 2;   // tramos de dedo; los dos últimos anillos son la yema
+  const N = FR - 3, CAP = [0, 0.56, 1.08, Math.PI / 2];   // tramos de dedo; los tres últimos anillos son la yema, redonda
   /** Anillo `i` del dedo que empieza en `start`, centrado en `P`, mirando a `D`, con `S` de lado. */
-  const ring = (start: number, i: number, r0: number, r1: number) => { U.crossVectors(D, S); const cap = i - N, r = cap <= 0 ? r0 + (r1 - r0) * (i / N) : cap === 1 ? r1 * 0.72 : 0.0008, off = cap <= 0 ? 0 : cap === 1 ? r1 * 0.68 : r1, nr = cap <= 0 ? 1 : cap === 1 ? 0.72 : 0, nd = cap <= 0 ? 0 : cap === 1 ? 0.7 : 1;
+  const ring = (start: number, i: number, r0: number, r1: number) => { U.crossVectors(D, S); const cap = Math.max(0, i - N), nr = cap === 3 ? 0 : Math.cos(CAP[cap]), nd = Math.sin(CAP[cap]), r = cap ? r1 * nr : r0 + (r1 - r0) * (i / N), off = r1 * nd;   /* la punta, cerrada del todo: un agujero de 1 mm en la yema salía como un punto de tinta */
     for (let j = 0, q = (start + i * (FM + 1)) * 3; j <= FM; j++, q += 3) { const f = (j / FM) * Math.PI * 2, c = Math.cos(f), s = Math.sin(f), nx = S.x * c + U.x * s, ny = S.y * c + U.y * s, nz = S.z * c + U.z * s; pos[q] = P.x + D.x * off + nx * r; pos[q + 1] = P.y + D.y * off + ny * r; pos[q + 2] = P.z + D.z * off + nz * r; nor[q] = nx * nr + D.x * nd; nor[q + 1] = ny * nr + D.y * nd; nor[q + 2] = nz * nr + D.z * nd; } };
   /** Dedo: sale del nudillo girado `a0` y dobla `bend` en sus dos articulaciones, hacia la palma (−z), abierto `fan` hacia los lados. Cerrado se estira un poco: la primera falange tiene que asomar de la palma. */
   const finger = (start: number, x: number, y: number, a0: number, bend: number, fan: number, len: number) => { P.set(x, y, 0); const go = (len * (1 + 0.4 * step3(bend, 1.5, 2.8))) / N;
@@ -109,4 +109,11 @@ export function cartoonHand(k: Builder, el: THREE.Object3D, grip: number, color:
   onWorld(m, twist);
   HANDS.set(m, { pose(p) { palmUp = !!p.up; const a = SHAPES[p.to], b = p.from && (p.u ?? 1) < 1 ? mixS(SHAPES[p.from], a, p.u ?? 1) : a, q = p.life ?? 0; shape(q ? { ...b, k: b.k.map((v, i) => v + q * (1 - 0.25 * i)) as V3, c: b.c.map((v) => v + q * 0.8) as V3 } : b); } });
   return m;
+}
+
+const STILL = new Map<string, THREE.BufferGeometry>();
+/** La misma mano, quieta, para la gente de fondo: una malla compartida que se funde con el resto de su cuerpo. Dedos hacia −y, dorso hacia +z. */
+export function stillHand(side: number, to: Grip = "soft"): THREE.BufferGeometry {
+  const key = `${side < 0 ? -1 : 1}|${to}`, hit = STILL.get(key); if (hit) return hit;
+  const h = cartoonHand({ mesh: (g) => new THREE.Mesh(g) }, new THREE.Group(), 0, 0, side < 0 ? -1 : 1); HANDS.get(h)!.pose({ to }); const g = h.geometry.clone(); g.boundingBox = null; g.boundingSphere = null; STILL.set(key, g); return g;
 }

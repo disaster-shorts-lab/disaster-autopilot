@@ -40,7 +40,7 @@ const ID_GLSL = `
 /** Luz de dibujo: sustituye a la suma de luces de Three (que era lo más caro de cada píxel). */
 const LIGHT_GLSL = `
 	{	// luz de dibujo (Cel.ts)
-		vec3 celP = - vViewPosition, amb = ambientLightColor, key = vec3( 0. ), lamps = vec3( 0. ); float sun = 0., lit = 0., sh = 1., side = 1.;
+		vec3 celP = - vViewPosition, amb = ambientLightColor, key = vec3( 0. ), lamps = vec3( 0. ); float sun = 0., lit = 0., sh = 1.;
 		#if NUM_HEMI_LIGHTS > 0
 			#pragma unroll_loop_start
 			for ( int i = 0; i < NUM_HEMI_LIGHTS; i ++ ) {
@@ -62,13 +62,16 @@ const LIGHT_GLSL = `
 				#if defined( USE_SHADOWMAP ) && ( UNROLLED_LOOP_INDEX < NUM_DIR_LIGHT_SHADOWS )
 					dls = directionalLightShadows[ i ];
 					#if defined( CEL_CAST ) || defined( CEL_EXTRA )
-					sh = receiveShadow ? celShadow( directionalShadowMap[ i ], dls.shadowMapSize, dls.shadowBias, vDirectionalShadowCoord[ i ] ) : 1.0;
+					// al personaje no le cae encima la sombra del sitio: lo que se tapa a sí mismo lo mira en su propio mapa (celOwn, abajo)
 					#else
 					sh = receiveShadow && nl > 0. ? getShadow( directionalShadowMap[ i ], dls.shadowMapSize, dls.shadowIntensity, dls.shadowBias, dls.shadowRadius, vDirectionalShadowCoord[ i ] ) : 1.0;
 					#endif
-					sh = celCut( sh, 0.5 );   // el borde de la sombra, limpio: cortar por la mitad la penumbra da un contorno suave, sin escalones
+					#if ! defined( CEL_CAST ) && ! defined( CEL_EXTRA )
+					sh = celCut( sh, 0.5 );
+					#endif
+					// el borde de la sombra, limpio: cortar por la mitad la penumbra da un contorno suave, sin escalones
 					#if defined( CEL_CAST ) || defined( CEL_EXTRA )
-					key += directionalLights[ i ].color * 0.78; side = directionalLights[ i ].direction.x < 0. ? -1. : 1.; lit = max( lit, sh ); sun += 1.;
+					key += directionalLights[ i ].color * 0.78; sun += 1.;
 					#else
 					key += directionalLights[ i ].color * celBand( nl ) * sh; sun += 1.;
 					#endif
@@ -110,9 +113,9 @@ const LIGHT_GLSL = `
 			#pragma unroll_loop_end
 		#endif
 		#if defined( CEL_CAST ) || defined( CEL_EXTRA )
-			// el sol del sitio decide de qué lado viene la luz y qué tapa a qué; la forma se lee con una luz de estudio casi de frente: la cara queda
-			// iluminada y la sombra, en el borde, como en una hoja de modelo
-			lit = ( sun < 0.5 ? 1. : lit ) * celCut( dot( normal, normalize( vec3( 0.5 * side, 0.56, 0.66 ) ) ), 0.06 );
+			// una sola luz de estudio para el reparto, casi de frente y del lado del sol: la cara iluminada y la sombra en el borde, como en una hoja de
+			// modelo; y con la misma luz, la que hacen la visera, la barbilla y los brazos
+			lit = celCut( dot( normal, celKey ), 0.06 ) * celOwn( celP, normal );
 			vec3 full = ( amb + key + lamps ) * RECIPROCAL_PI;
 			full *= clamp( 0.74 / max( dot( full, vec3( 0.3, 0.5, 0.2 ) ), 0.01 ), 1., 1.9 );   // de noche se tiñe de azul, pero al personaje se le ve la cara: en los dibujos nadie se queda a oscuras
 			float top = max( full.r, max( full.g, full.b ) ); if ( top > 1.12 ) full *= ( 1.12 + ( top - 1.12 ) * 0.25 ) / top;
@@ -125,16 +128,17 @@ const LIGHT_GLSL = `
 
 const HELP_GLSL = `
 	#define CEL_SHADE vec3( 0.56, 0.5, 0.64 )
-	#if ( defined( CEL_CAST ) || defined( CEL_EXTRA ) ) && defined( USE_SHADOWMAP ) && NUM_DIR_LIGHT_SHADOWS > 0
-	/* sombra sobre un personaje: 36 lecturas en forma de tienda en vez de 16; al cortarla por la mitad el borde sale curvo, sin dientes de sierra */
-	float celShadow( sampler2D map, vec2 size, float bias, vec4 c ) {
-		c.xyz /= c.w; c.z += bias; if ( c.x < 0. || c.x > 1. || c.y < 0. || c.y > 1. || c.z > 1. ) return 1.;
-		vec2 d = 1. / size, q = c.xy * size - 0.5, f = fract( q ), b = ( floor( q ) + 0.5 ) * d; float s = 0.;
-		for ( int y = - 2; y < 4; y ++ ) { float wy = 3. - abs( float( y ) - f.y ); for ( int x = - 2; x < 4; x ++ ) s += ( 3. - abs( float( x ) - f.x ) ) * wy * step( c.z, unpackRGBAToDepth( texture2D( map, b + vec2( float( x ), float( y ) ) * d ) ) ); }
-		return s / 81.;
+	float celCut( float x, float at ) { float w = max( fwidth( x ) * 0.8, 0.004 ); return smoothstep( at - w, at + w, x ); }
+	#if defined( CEL_CAST ) || defined( CEL_EXTRA )
+	uniform sampler2D celMap; uniform mat4 celM; uniform vec3 celKey; uniform float celSize;
+	/* lo que el reparto se tapa a sí mismo, visto desde la luz de estudio: 36 lecturas en forma de tienda; al cortarla por la mitad el borde sale curvo, sin dientes de sierra */
+	float celOwn( vec3 p, vec3 n ) {
+		vec3 c = ( celM * vec4( p + n * 0.006, 1. ) ).xyz * 0.5 + 0.5; if ( celSize < 1. || c.x < 0. || c.x > 1. || c.y < 0. || c.y > 1. || c.z > 1. || c.z < 0. ) return 1.;
+		float d = 1. / celSize, s = 0.; vec2 q = c.xy * celSize - 0.5, f = fract( q ), b = ( floor( q ) + 0.5 ) * d;
+		for ( int y = - 2; y < 4; y ++ ) { float wy = 3. - abs( float( y ) - f.y ); for ( int x = - 2; x < 4; x ++ ) s += ( 3. - abs( float( x ) - f.x ) ) * wy * step( c.z, texture2D( celMap, b + vec2( float( x ), float( y ) ) * d ).x ); }
+		return celCut( s / 81., 0.5 );
 	}
 	#endif
-	float celCut( float x, float at ) { float w = max( fwidth( x ) * 0.8, 0.004 ); return smoothstep( at - w, at + w, x ); }
 	/* luz del cielo por escalones: por arriba, de lado y por debajo (en el fondo, con el corte blando, como pintado) */
 	float celSteps( float w ) { return mix( mix( 0.12, 0.62, smoothstep( 0.2, 0.3, w ) ), 1., smoothstep( 0.78, 0.9, w ) ); }
 	float celBand( float nl ) { return mix( mix( 0., 0.52, smoothstep( 0.02, 0.12, nl ) ), 0.86, smoothstep( 0.56, 0.68, nl ) ); }`;
@@ -149,6 +153,38 @@ export function installCel() {
     if (a > 0) f = f.replace("void main() {", `${HELP_GLSL}\nvoid main() {`);
     f = f.replace("#include <dithering_fragment>", `#include <dithering_fragment>${ID_GLSL}`);
     l.fragmentShader = f; }
+}
+
+/** LA LUZ DE ESTUDIO DEL REPARTO (24-12-2026). La luz del sitio puede venir de lado o de detrás, y entonces la cara se partía en dos por la mitad, o se quedaba
+ *  entera en sombra. En una serie la cara está siempre iluminada: la luz de los personajes va con la cámara, del lado del que viene el sol. Este mapa guarda
+ *  qué tapa a qué DENTRO del reparto visto desde esa luz (visera, barbilla, brazos, lo que llevan en la mano); los muebles y los techos no les hacen sombra. */
+const OWN = { map: { value: null as THREE.Texture | null }, m: { value: new THREE.Matrix4() }, key: { value: new THREE.Vector3(0.5, 0.56, 0.66).normalize() }, size: { value: 0 } };
+const wired = new WeakSet<THREE.Material>(), LIT = 9, OWN_SIZE = 1536;
+/** Engancha el mapa a un material del reparto (una vez): los valores son compartidos, cambian para todos a la vez. */
+function wireLight(m: THREE.Material) { if (wired.has(m)) return; wired.add(m); const before = m.onBeforeCompile, own = Object.prototype.hasOwnProperty.call(m, "customProgramCacheKey") ? m.customProgramCacheKey.bind(m) : null, text = before.toString();
+  m.onBeforeCompile = (sh, r) => { before.call(m, sh, r); sh.uniforms.celMap = OWN.map; sh.uniforms.celM = OWN.m; sh.uniforms.celKey = OWN.key; sh.uniforms.celSize = OWN.size; };
+  m.customProgramCacheKey = () => `cel|${own ? own() : text}`; m.needsUpdate = true; }
+
+let studioRt: THREE.WebGLRenderTarget | undefined; const studioCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 10), studioMat = new THREE.MeshBasicMaterial({ colorWrite: false, side: THREE.BackSide, fog: false });
+/** Se dibuja antes del color, una vez por fotograma: solo profundidad y solo el reparto. */
+export function castLight(r: THREE.WebGLRenderer, s: THREE.Scene, c: THREE.Camera) {
+  s.updateMatrixWorld(); c.updateMatrixWorld(); const meshes: THREE.Mesh[] = [];
+  s.traverseVisible((o) => { const m = o as THREE.Mesh; if (!m.isMesh || !m.material || Array.isArray(m.material)) return; const d = m.material.defines; if (!d || !("CEL_CAST" in d || "CEL_EXTRA" in d) || (m.material as THREE.Material & { isMeshBasicMaterial?: boolean }).isMeshBasicMaterial) return;
+    wireLight(m.material); if (!("CEL_CAST" in d)) return; if (m.castShadow) { m.layers.enable(LIT); meshes.push(m); } else m.layers.disable(LIT); });
+  // de qué lado viene el sol en este plano; si está justo delante o detrás, la luz va centrada (así no salta de lado cuando la cámara gira)
+  let sun: THREE.DirectionalLight | undefined; s.traverseVisible((o) => { const l = o as THREE.DirectionalLight; if (!sun && l.isDirectionalLight && l.castShadow) sun = l; });
+  const inv = c.matrixWorldInverse.copy(c.matrixWorld).invert(), key = OWN.key.value; let side = 1; if (sun) { const a = new THREE.Vector3().setFromMatrixPosition(sun.matrixWorld).sub(new THREE.Vector3().setFromMatrixPosition(sun.target.matrixWorld)).normalize().transformDirection(inv); side = THREE.MathUtils.clamp(a.x * 5, -1, 1); }
+  key.set(0.4 * side, 0.52, 0.76).normalize(); if (!meshes.length) { OWN.size.value = 0; return; }
+  const dir = key.clone().transformDirection(c.matrixWorld); studioCam.position.set(0, 0, 0); studioCam.up.set(0, 1, 0).transformDirection(c.matrixWorld); studioCam.lookAt(dir.clone().negate()); studioCam.updateMatrixWorld(true);
+  const box = new THREE.Box3(), q = new THREE.Vector3(), toLight = studioCam.matrixWorld.clone().invert();
+  for (const m of meshes) { const g = m.geometry; if (!g.boundingSphere) g.computeBoundingSphere(); const b = g.boundingSphere!; if (!(b.radius > 0)) continue; q.copy(b.center).applyMatrix4(m.matrixWorld).applyMatrix4(toLight); const R = b.radius * m.matrixWorld.getMaxScaleOnAxis(); box.min.min(new THREE.Vector3(q.x - R, q.y - R, q.z - R)); box.max.max(new THREE.Vector3(q.x + R, q.y + R, q.z + R)); }
+  // tamaño a escalones y centro sobre la rejilla del mapa: el borde de la sombra no baila cuando alguien mueve un brazo
+  const half = Math.ceil((Math.max(box.max.x - box.min.x, box.max.y - box.min.y) / 2 + 0.06) / 0.3) * 0.3, px = (2 * half) / OWN_SIZE, cx = Math.round((box.min.x + box.max.x) / 2 / px) * px, cy = Math.round((box.min.y + box.max.y) / 2 / px) * px;
+  studioCam.left = cx - half; studioCam.right = cx + half; studioCam.bottom = cy - half; studioCam.top = cy + half; studioCam.near = -box.max.z - 0.5; studioCam.far = -box.min.z + 0.5; studioCam.updateProjectionMatrix(); studioCam.layers.set(LIT);
+  if (!studioRt) { studioRt = new THREE.WebGLRenderTarget(OWN_SIZE, OWN_SIZE, { format: THREE.RedFormat, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, depthTexture: new THREE.DepthTexture(OWN_SIZE, OWN_SIZE, THREE.UnsignedIntType) }); }
+  const bg = s.background, fog = s.fog, over = s.overrideMaterial, on = r.shadowMap.enabled, rt = r.getRenderTarget(); s.background = null; s.fog = null; s.overrideMaterial = studioMat; r.shadowMap.enabled = false;
+  try { r.setRenderTarget(studioRt); r.clear(); r.render(s, studioCam); } finally { s.background = bg; s.fog = fog; s.overrideMaterial = over; r.shadowMap.enabled = on; r.setRenderTarget(rt); }
+  OWN.map.value = studioRt.depthTexture; OWN.size.value = OWN_SIZE; OWN.m.value.multiplyMatrices(studioCam.projectionMatrix, toLight).multiply(c.matrixWorld);
 }
 
 /** Los materiales del reparto: copia propia con la luz y la línea de personaje. Los que no llevan luz (caras, calcomanías) solo se marcan. */
@@ -198,7 +234,7 @@ export function celLines(w: number, h: number, color: THREE.Texture, normals: TH
       // en 1/z (que es lo que guarda la profundidad) un plano da cero por muy inclinado que esté: solo saltan los bordes de verdad
       float jump = max(abs(dr + dl - 2. * d0), abs(du + dd - 2. * d0)) * abs(zk.y) * zn;   // salto, en parte de la distancia
       float metres = jump * zn, hi = max(i0, max(max(ir, il), max(iu, id))), lo = min(i0, min(min(ir, il), min(iu, id)));
-      bool who = hi >= 2., some = hi >= 1.5, edge = some && lo < (who ? 2. : 1.5), other = hi - lo > 0.0015, gap = jump > 0.0042, soft = lo > 0.3 && lo < 0.5;
+      bool who = hi >= 2., some = hi >= 1.5, edge = some && lo < (who ? 2. : 1.5), other = hi - lo > 0.0015, gap = jump > (paint ? 0.0013 : 0.0042), soft = lo > 0.3 && lo < 0.5;
       float t = 0., ink = 0., far = smoothstep(7., 30., zn); vec4 n0 = texture2D(tN, vUv), nr = texture2D(tN, vUv + X), nl = texture2D(tN, vUv - X), nu = texture2D(tN, vUv + Y), nd = texture2D(tN, vUv - Y);
       if (some) { float k = who ? 1. : mix(0.72, 0.5, far);
         if (edge && gap || gap && metres > 0.3) { t = ${LINE.out.toFixed(2)} * k; ink = 1.; } else if (other || gap) { t = ${LINE.in.toFixed(2)} * k; ink = other || paint ? 0.96 : 0.92; }
