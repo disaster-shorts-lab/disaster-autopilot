@@ -1,0 +1,71 @@
+{
+ "date": "2026-12-24",
+ "trends": [
+  "faa ground stop",
+  "moderna stock",
+  "metro",
+  "trabzonspor vs sebat gençlikspor",
+  "john wayne",
+  "the debut",
+  "mstr stock",
+  "verrazano bridge"
+ ],
+ "ideas": [
+  {
+   "title": "POV: You try to outsmart an airport ground stop",
+   "premise": "Earl gets stranded by a 14-hour TSA delay and decides to reach his destination by hotwiring a motorized baggage cart.",
+   "cold_open": "Sir, your flight to Tampa is now 2029.",
+   "beats": [
+    "Earl tries bribing the gate agent with a half-eaten airport pretzel.",
+    "He hijacks a motorized baggage cart and leads airport security on a low-speed tarmac chase.",
+    "Earl accidentally gets sucked onto an automated luggage conveyor belt and sealed in a cargo crate.",
+    "He gets shipped to Alaska and founds a sovereign micro-nation inside a pet carrier.",
+    "Earl ends up winning a gold medal for competitive sledding in Finland."
+   ],
+   "trend": "faa ground stop",
+   "source": "google-trends-us · gemini/gemini-3.5-flash"
+  },
+  {
+   "title": "What if you accidentally control Wall Street?",
+   "premise": "Earl puts his rent money into a random surging stock based on a fortune cookie, triggering a massive market frenzy.",
+   "cold_open": "I just traded my mortgage for meme shares!",
+   "beats": [
+    "Earl demands his stock payouts directly in physical retail products at the local pharmacy.",
+    "Wall Street day-traders misinterpret Earl's confused panic-tweets as secret insider trading codes.",
+    "The stock spikes 700% after Earl trips and pocket-dials a buy order for 10,000 shares.",
+    "Billionaire hedge fund managers crown Earl as their supreme economic guru.",
+    "Earl uses his new fortune to replace all paper currency with shiny rocks, crashing global finance."
+   ],
+   "trend": "moderna stock",
+   "source": "google-trends-us · gemini/gemini-3.5-flash"
+  },
+  {
+   "title": "POV: It snowed half an inch in suburban America",
+   "premise": "Earl spots a single snowflake and immediately builds an apocalyptic shelter out of 300 loaves of store-bought white bread.",
+   "cold_open": "The blizzard of the century is finally here!",
+   "beats": [
+    "Earl wrestles a shopping cart away from a neighbor for the last bottle of whole milk.",
+    "He dumps 400 pounds of lawn salt on his driveway, accidentally dissolving his own car tires.",
+    "Trapped in his living room, Earl attempts to domesticate a stray raccoon for winter survival warmth.",
+    "The snow completely melts five minutes later while Earl is sealed inside full medieval armor.",
+    "Alien visitors mistake Earl's foil survival suit for an ambassador uniform and recruit him into space court."
+   ],
+   "trend": "metro",
+   "source": "google-trends-us · gemini/gemini-3.5-flash"
+  },
+  {
+   "title": "POV: Your friend buys the crypto dip with your rent",
+   "premise": "Earl converts his entire household into digital tokens to avoid traditional banking, leading to absolute domestic collapse.",
+   "cold_open": "Bro, trust me, the dip is dipping!",
+   "beats": [
+    "Earl tries paying for a drive-thru cheeseburger using a napkin with a hand-drawn QR code.",
+    "He turns his bathroom into a computer mining rig that heats the entire house to 140 degrees.",
+    "A Wi-Fi outage locks him out of his wallet because he forgot his childhood pet's middle name.",
+    "Earl breaks into the city zoo to consult a parrot for high-yield financial advice.",
+    "He accidentally fries his crypto hard drive in olive oil and gets hired as a Michelin-star chef."
+   ],
+   "trend": "mstr stock",
+   "source": "google-trends-us · gemini/gemini-3.5-flash"
+  }
+ ]
+}
