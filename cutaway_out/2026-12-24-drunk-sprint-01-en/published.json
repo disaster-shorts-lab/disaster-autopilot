@@ -1,0 +1,27 @@
+{
+  "episode_id": "2026-12-24-drunk-sprint-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2cdcd1cf4001168b666906",
+      "cover_s": 28.3
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2cdcd22880381f1945bf04",
+      "cover_s": 28.3
+    },
+    "youtube": {
+      "ok": true,
+      "via": "direct",
+      "post_id": "rTFtda57wnk",
+      "url": "https://youtube.com/shorts/rTFtda57wnk",
+      "privacy": "private"
+    }
+  },
+  "due_at": "2026-12-24T18:00:19.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798102221/mayday/episodes/2026-12-24-drunk-sprint-01-en/99b1fb3cb0b7a4d1e481.mp4"
+}
