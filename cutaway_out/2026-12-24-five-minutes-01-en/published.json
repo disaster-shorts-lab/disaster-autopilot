@@ -1,0 +1,26 @@
+{
+  "episode_id": "2026-12-24-five-minutes-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2d0566fbf01ead730caa93",
+      "cover_s": 27.73
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2d05672880381f1952c155",
+      "cover_s": 27.73
+    },
+    "youtube": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2d0568fbf01ead730cac5a",
+      "cover_s": 27.73
+    }
+  },
+  "due_at": "2026-12-24T23:00:31.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798112612/mayday/episodes/2026-12-24-five-minutes-01-en/63fd0705ebeac9cffdb5.mp4"
+}
