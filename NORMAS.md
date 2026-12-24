@@ -105,5 +105,19 @@ Registro de mejoras y su estado: documento «Registro de mejoras» del proyecto 
 - **Objetos con cara:** toda pieza del kit con dos ojos (bola blanca + pupila negra) parpadea y mira alrededor sola (`FaceLife.ts`). Si es un
   personaje de la historia, dale además un gesto propio con `k.ups` (bote, ramas que saludan), como `tree_kid`: que no salga de estatua.
 - **Andar hacia algo:** `pose: walk` con `path` hacia el fondo; aprieta el paso para llegar y la cámara se queda atrás.
+- **Andar y correr con carácter:** el `mood` cambia la zancada (enfadado pisa fuerte, triste arrastra los pies, contento da botes, asustado corre con
+  los brazos en alto, fumado flota). No pongas siempre `neutral`. Los pasos suenan justo cuando cada pie toca el suelo (`sfx.step_times`).
+- **Correr hacia el público:** `pose: run` + `path` de lejos a cerca (`[[0.5, -8], [0.5, 1]]`): se le ve la cara desde el principio y llega grande.
+- **Salida de carrera:** `pose: ready` (agachado, manos en el suelo, el trasero que sube) y en el beat siguiente `run`.
+- **Perro y gato (`who: dog|cat`):** galopan y trotan de verdad; además `sit`, `plead` (pide con las patas), `wave`/`point`/`give` (da la pata),
+  `cheer`/`jump` (botes), `eat`/`drink`, `lie` (tumbado) y susto con `mood: scared` (el perro se encoge, el gato arquea el lomo).
+- **Lo que lleva en la mano se ve:** de pie y hablando lo sujeta delante, a la altura de la barriga; al `mic` y al `megaphone` les habla de verdad, el
+  dedo de espuma va en alto y con lo que cuelga (bolsas, regadera, caña) el brazo sigue abajo.
+- **Pantallas con vida:** las teles, pantallas gigantes, ordenadores, recreativas y tragaperras echan lo que toca en su sitio (partido, cohete, bolsa,
+  concierto…) sin pedirlo. Para elegir otra cosa: `"show": "sport|space|chart|concert|slide|bingo|startup|dating|news|quiz|cartoon|game"`.
+- **Sitios nuevos del kit:** el relleno automático se elige por las palabras de `desc`. Escribe lo que el sitio ES («doctor waiting room: chairs…») y mira
+  una hoja antes de darlo por bueno; lo importante, a menos de ±2 m del centro (en vertical no se ve más).
+- **Rótulos:** los de la franja (GPS, reseña, encuesta, gráfica, chat, periódico, mapa, «escribiendo…») están en `BandCards.tsx`, con letra de 34 px o más.
+  Uno nuevo se hace ahí, dentro de 1080 × 270, nunca encogiendo uno grande.
 - **Revisar en movimiento:** `node tools/clip.mjs <props.json> <salida.mp4> <desde> <hasta>` (sin subir de 180 fotogramas por trozo).
   Tras tocar poses: `tools/pose_pops.mjs`, `tools/stand_feet.mjs` y `tools/order_check.mjs` (este último debe dar 0).
