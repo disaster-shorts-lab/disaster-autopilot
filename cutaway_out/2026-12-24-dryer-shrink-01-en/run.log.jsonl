@@ -1,0 +1,11 @@
+{"ts": "2026-12-24T10:18:59", "event": "episode_valid", "episode": "2026-12-24-dryer-shrink-01-en", "scenes": 8, "words": 101}
+{"ts": "2026-12-24T10:18:59", "event": "voice_models_available", "models": ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]}
+{"ts": "2026-12-24T10:19:14", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-24T10:19:14", "event": "voice_pauses", "before_s": 59.09, "after_s": 34.0, "removed_s": 25.09, "longest_gap_s": 0.46}
+{"ts": "2026-12-24T10:19:14", "event": "voice_paced", "raw_s": 59.09, "tight_s": 34.0, "tempo": 1.0, "wps": 2.97}
+{"ts": "2026-12-24T10:19:22", "event": "subtitles_forced", "match": 0.99, "words": 101}
+{"ts": "2026-12-24T10:19:22", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-24T10:19:22", "event": "timeline", "method": "forced", "duration_s": 34.87, "cuts": [2.57, 6.3, 11.07, 15.13, 18.67, 23.0, 27.83]}
+{"ts": "2026-12-24T10:19:24", "event": "sfx_done", "cam_sfx": false, "punch_sfx": false}
+{"ts": "2026-12-24T10:47:20", "event": "render_done", "seconds": 1675.7}
+{"ts": "2026-12-24T10:49:12", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 95.9, "local_moving_pct": 95.8, "dead_pct": 4.1, "longest_dead_s": 0.13, "moving_area_pct": 21.3, "composition_change_s": 1.66, "hard_cuts": 3}, "duration_s": 34.87, "lufs": -15.2, "size_mb": 34.5}

@@ -1,0 +1,79 @@
+{
+  "episode_id": "2026-12-24-dryer-shrink-01-en",
+  "title": "POV: The Dryer Shrank Your Favorite Shirt",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.99,
+  "duration_s": 34.87,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 2.57
+    },
+    {
+      "id": "s2",
+      "start_s": 2.57,
+      "seconds": 3.73
+    },
+    {
+      "id": "s3",
+      "start_s": 6.3,
+      "seconds": 4.77
+    },
+    {
+      "id": "s4",
+      "start_s": 11.07,
+      "seconds": 4.07
+    },
+    {
+      "id": "s5",
+      "start_s": 15.13,
+      "seconds": 3.53
+    },
+    {
+      "id": "s6",
+      "start_s": 18.67,
+      "seconds": 4.33
+    },
+    {
+      "id": "s7",
+      "start_s": 23.0,
+      "seconds": 4.83
+    },
+    {
+      "id": "s8",
+      "start_s": 27.83,
+      "seconds": 7.03
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 0.5,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 95.9,
+      "local_moving_pct": 95.8,
+      "dead_pct": 4.1,
+      "longest_dead_s": 0.13,
+      "moving_area_pct": 21.3,
+      "composition_change_s": 1.66,
+      "hard_cuts": 3
+    },
+    "duration_s": 34.87,
+    "lufs": -15.2,
+    "size_mb": 34.5
+  },
+  "audio_sync": {
+    "cuts": 7,
+    "on_beat_pct": 100.0,
+    "median_offset_ms": 52
+  }
+}
