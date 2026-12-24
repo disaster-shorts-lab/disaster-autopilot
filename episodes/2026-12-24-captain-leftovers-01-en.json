@@ -146,7 +146,7 @@
   },
   {
    "id": "s3",
-   "narration": "One night, a thief steals her bag. So I fly in.",
+   "narration": "One night, a thief steals her purse. So I fly in.",
    "framing": true,
    "pace": "fast",
    "visual": {
@@ -156,7 +156,7 @@
     "beats": [
      {
       "head": "A THIEF",
-      "hi": "STEALS HER BAG",
+      "hi": "STEALS HER PURSE",
       "graphic": [
        {
         "type": "mascot",
@@ -164,13 +164,12 @@
         "x": 0.5,
         "pose": "run",
         "mood": "evil",
-        "prop": "bag"
+        "prop": "purse"
        }
       ],
       "on": "thief",
       "bg": "toon_heronight",
-      "time_of_day": "night",
-      "vista": 1.2
+      "time_of_day": "night"
      },
      {
       "head": "I",
@@ -231,7 +230,7 @@
         "x": 0.76,
         "pose": "recoil",
         "mood": "scared",
-        "prop": "bag"
+        "prop": "purse"
        }
       ],
       "on": "hit",
@@ -365,8 +364,7 @@
          "c1": "#8a2ad6",
          "c2": "#ffd23a"
         },
-        "mood": "shock",
-        "take": "flat"
+        "mood": "shock"
        }
       ],
       "on": "wall",
@@ -591,6 +589,7 @@
    }
   }
  ],
+ "auto_gags": false,
  "prueba": true,
  "lane": "test",
  "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal"
