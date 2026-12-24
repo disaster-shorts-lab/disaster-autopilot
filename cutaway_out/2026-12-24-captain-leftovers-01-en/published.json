@@ -1,0 +1,20 @@
+{
+  "episode_id": "2026-12-24-captain-leftovers-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2cfa0efbf01ead73091dd4",
+      "cover_s": 21.47
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2cfa0ef3f624c49fd6c02c",
+      "cover_s": 21.47
+    }
+  },
+  "due_at": "2026-12-24T15:00:07.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798109707/mayday/episodes/2026-12-24-captain-leftovers-01-en/119a3dedc1faaca7cf28.mp4"
+}
