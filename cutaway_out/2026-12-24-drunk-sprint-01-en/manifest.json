@@ -5,115 +5,115 @@
   "brand": "MAYDAY ATLAS",
   "voice_engine": "gemini-3.8-flash-tts",
   "alignment": "forced",
-  "alignment_match": 0.99,
-  "duration_s": 46.97,
+  "alignment_match": 1.0,
+  "duration_s": 61.2,
   "scenes": [
     {
       "id": "s1",
       "start_s": 0.0,
-      "seconds": 1.6
+      "seconds": 2.9
     },
     {
       "id": "s2",
-      "start_s": 1.6,
-      "seconds": 3.97
+      "start_s": 2.9,
+      "seconds": 4.43
     },
     {
       "id": "s3",
-      "start_s": 5.57,
-      "seconds": 3.0
+      "start_s": 7.33,
+      "seconds": 4.13
     },
     {
       "id": "s4",
-      "start_s": 8.57,
-      "seconds": 1.8
+      "start_s": 11.47,
+      "seconds": 2.4
     },
     {
       "id": "s5",
-      "start_s": 10.37,
-      "seconds": 3.07
+      "start_s": 13.87,
+      "seconds": 4.4
     },
     {
       "id": "s6",
-      "start_s": 13.43,
-      "seconds": 3.83
+      "start_s": 18.27,
+      "seconds": 5.53
     },
     {
       "id": "s7",
-      "start_s": 17.27,
-      "seconds": 3.47
+      "start_s": 23.8,
+      "seconds": 5.1
     },
     {
       "id": "s8",
-      "start_s": 20.73,
-      "seconds": 2.23
+      "start_s": 28.9,
+      "seconds": 2.97
     },
     {
       "id": "s9",
-      "start_s": 22.97,
-      "seconds": 2.57
+      "start_s": 31.87,
+      "seconds": 3.57
     },
     {
       "id": "s10",
-      "start_s": 25.53,
-      "seconds": 2.07
+      "start_s": 35.43,
+      "seconds": 3.2
     },
     {
       "id": "s11",
-      "start_s": 27.6,
-      "seconds": 3.27
+      "start_s": 38.63,
+      "seconds": 3.87
     },
     {
       "id": "s12",
-      "start_s": 30.87,
-      "seconds": 2.87
+      "start_s": 42.5,
+      "seconds": 3.47
     },
     {
       "id": "s13",
-      "start_s": 33.73,
-      "seconds": 3.1
+      "start_s": 45.97,
+      "seconds": 3.9
     },
     {
       "id": "s14",
-      "start_s": 36.83,
-      "seconds": 2.47
+      "start_s": 49.87,
+      "seconds": 3.5
     },
     {
       "id": "s15",
-      "start_s": 39.3,
-      "seconds": 5.03
+      "start_s": 53.37,
+      "seconds": 5.13
     },
     {
       "id": "s16",
-      "start_s": 44.33,
-      "seconds": 2.63
+      "start_s": 58.5,
+      "seconds": 2.7
     }
   ],
   "sources": [],
   "claims": [],
   "metadata": {},
   "synthetic_media": true,
-  "cover_s": 6.07,
+  "cover_s": 28.5,
   "qa": {
     "passed": true,
     "problems": [],
     "warnings": [],
     "motion": {
-      "any_moving_pct": 69.5,
-      "local_moving_pct": 68.5,
-      "dead_pct": 30.5,
-      "longest_dead_s": 0.1,
+      "any_moving_pct": 69.2,
+      "local_moving_pct": 67.8,
+      "dead_pct": 30.8,
+      "longest_dead_s": 0.03,
       "moving_area_pct": 23.2,
-      "composition_change_s": 1.51,
-      "hard_cuts": 5
+      "composition_change_s": 1.57,
+      "hard_cuts": 7
     },
-    "duration_s": 46.97,
-    "lufs": -14.2,
-    "size_mb": 51.3
+    "duration_s": 61.2,
+    "lufs": -14.1,
+    "size_mb": 65.8
   },
   "audio_sync": {
     "cuts": 15,
-    "on_beat_pct": 80.0,
-    "median_offset_ms": 56
+    "on_beat_pct": 86.7,
+    "median_offset_ms": 58
   }
 }
