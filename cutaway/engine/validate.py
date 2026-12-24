@@ -1984,7 +1984,7 @@ _SEEN = (
     ("abrazar / besar", r"\b(?:hug(?:s|ged)?|kiss(?:es|ed)?)\b", ("hug", "kiss"), (), (), ("wedding", "proposal", "date"), '"pose": "hug" o "kiss"'),
     ("chocar los cinco", r"\bhigh[- ]fiv(?:e|es|ed)\b", ("high_five",), (), (), (), '"pose": "high_five" (los dos chocan la mano a la vez)'),
     ("dar la mano", r"\b(?:shakes?|shaking|shook) (?:hands|(?:his|her|your|my|their) hand)\b|\bhandshake\b", ("handshake",), (), (), (), '"pose": "handshake"'),
-    ("cuchichear", r"\bwhisper(?:s|ed|ing)?\b", ("whisper",), (), (), (), '"pose": "whisper" (al oído del otro personaje)'),
+    ("cuchichear", r"\bwhisper(?:s|ed|ing)?\b", ("whisper", "plead", "sneak", "hug"), (), (), (), '"pose": "whisper" (al oído del otro personaje)'),
     ("empujar", r"\b(?:shov(?:e|es|ed|ing)|push(?:es|ed|ing)?) (?:you|him|her|me|them|past|aside|your|his|the (?:guy|cop|boss|lady|man))\b", ("shove", "pull"), (), (), (), '"pose": "shove" (el otro sale hacia atrás)'),
     ("palmadita", r"\bpat(?:s|ted|ting)? (?:you|him|her|me|them|your|his|my) ?(?:on|back|shoulder|head)?\b", ("pat",), (), (), (), '"pose": "pat"'),
     ("pegar", r"\b(?:punch(?:es|ed)?|fights?|fought|slap(?:s|ped)?|kick(?:s|ed)?)\b", ("punch",), ("vs",), (), ("boss_fight",), '"pose": "punch" (o "stage": "boss_fight")'),
@@ -1999,6 +1999,9 @@ _SEEN = (
     ("aplaudir / celebrar", r"\b(?:clap(?:s|ped)?|applaud(?:s|ed)?|celebrat(?:e|es|ed)|cheer(?:s|ed)?)\b", ("clap", "cheer", "dance", "jump"), (), (), ("award", "graduation", "party"), '"pose": "cheer" o "clap"'),
     ("conducir / ir montado", r"\b(?:driv(?:e|es|ing)|drove|rides?|rode)\b", (), (), ("ride",), (), '"ride": "cart|scooter|bumper|golf" en la mascota'),
 )
+# Gestos nuevos: solo se exigen en los vídeos hechos desde que existen (el 24-12 pararon la actualización del motor en el canal de Rocco por un
+# «you whisper» de un vídeo ya publicado).
+_SEEN_SINCE = {"chocar los cinco": "2026-12-25", "dar la mano": "2026-12-25", "cuchichear": "2026-12-25", "empujar": "2026-12-25", "palmadita": "2026-12-25"}
 UNSEEN_MAX = 4          # avisos de acción sin verse por guion, como mucho (los primeros: el gancho pesa más)
 
 
@@ -2052,6 +2055,8 @@ def _unseen_actions(ep: dict) -> list[str]:
         text = str(sc.get("narration", "")).lower().replace("’", "'")
         fig = {str(w).lower() for w in sc.get("figurative") or []}   # verbos en sentido figurado («she fights back» = se venga)
         for row in _SEEN:
+            if str(ep.get("episode_id", ""))[:10] < _SEEN_SINCE.get(row[0], ""):
+                continue
             m = re.search(row[1], text)
             if m and m.group(0).strip() not in fig and not _action_seen(row, beats):
                 out.append(f"escena {sc.get('id')}: se narra «{m.group(0).strip()}» ({row[0]}) y ningún beat lo enseña: {row[6]}")

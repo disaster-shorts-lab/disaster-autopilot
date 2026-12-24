@@ -91,3 +91,11 @@ def test_gesture_sounds_land_on_the_gesture():
     assert (round(4.5 + F.JAB_T0, 2), "pow") in got and (round(6 + F.BITE_AT, 2), "crunch") in got and any(n == "snore" for _, n in got)
     assert 0.05 < np.abs(buf).max() < 0.6
     assert "foley.place(buf, s, si, fps)" in (Path(F.__file__).parent / "sfx.py").read_text(encoding="utf-8")
+
+
+def test_new_gestures_are_only_required_from_the_day_after():
+    """Una regla nueva no puede tumbar vídeos ya publicados: un «you whisper» del 24-12 paró la actualización del motor en el otro canal."""
+    from cutaway.engine.validate import _unseen_actions
+    ep = lambda day: {"episode_id": f"{day}-prueba-01-en", "scenes": [{"id": "s1", "narration": "You high five the cop.", "visual": {"beats": [{"bg": "toon_alley", "graphic": [{"type": "mascot", "pose": "stand"}]}]}}]}
+    assert not _unseen_actions(ep("2026-12-24")) and "high_five" in _unseen_actions(ep("2026-12-25"))[0]
+
