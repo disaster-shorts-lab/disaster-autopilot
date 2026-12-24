@@ -23,9 +23,9 @@ const require = createRequire(process.cwd() + "/package.json"), { build } = requ
 const ctx = new Proxy({}, { get: (_, k) => (k === "measureText" ? () => ({ width: 10 }) : () => {}), set: () => true });
 globalThis.document = { createElement: () => ({ width: 0, height: 0, getContext: () => ctx, style: {} }) };
 const file = path.join(mkdtempSync(path.join(os.tmpdir(), "rig-")), "r.mjs");
-await build({ stdin: { contents: 'export {__rigTest as R, initPhysics} from "./Toon3D"; export {setUpgrades} from "./upgrades"; export * as Cars from "./Cars"; export * as Sky from "./ClaySky"; export {handWorld} from "./Gestures"; export {faceTurn, nearOne} from "./Toon3D"; export {PROPS} from "./KitSets"; export * as THREE from "three";', resolveDir: path.join(process.cwd(), "src") }, bundle: true, platform: "node", format: "esm", outfile: file, logLevel: "error", jsx: "automatic",
+await build({ stdin: { contents: 'export {__rigTest as R, initPhysics} from "./Toon3D"; export {setUpgrades} from "./upgrades"; export * as Cars from "./Cars"; export * as Sky from "./ClaySky"; export {handWorld} from "./Gestures"; export {faceTurn, nearOne} from "./Toon3D"; export {PROPS, kitPiece} from "./KitSets"; export * as THREE from "three";', resolveDir: path.join(process.cwd(), "src") }, bundle: true, platform: "node", format: "esm", outfile: file, logLevel: "error", jsx: "automatic",
   loader: { ".wasm": "binary", ".woff2": "dataurl", ".ttf": "dataurl", ".png": "dataurl", ".jpg": "dataurl" }, banner: { js: 'import {createRequire as __cr} from "node:module"; const require=__cr(import.meta.url);' } });
-const { R, initPhysics, setUpgrades, Cars, Sky, PROPS, THREE, handWorld, faceTurn, nearOne } = await import(pathToFileURL(file).href);
+const { R, initPhysics, setUpgrades, Cars, Sky, PROPS, kitPiece, THREE, handWorld, faceTurn, nearOne } = await import(pathToFileURL(file).href);
 await initPhysics(); setUpgrades(["clay_depth", "tight_frame", "cast_v2", "body_v2", "hero_body", "hd_3d"]);
 const Duo = { handWorld, faceTurn, nearOne }, out = {}, V = (o) => new THREE.Box3().setFromObject(o); void V;
 """ + code + "\nconsole.log(JSON.stringify(out));"], cwd=RENDER, capture_output=True, text=True)
@@ -165,3 +165,21 @@ const n = Sky.farBackdrop("hills", 0x203040, "#0c1946", 3); out.siempre = n !== 
     assert out["luces"] and not out["dia"] and out["noche"] and out["siempre"]
     assert "k.s.userData.paisaje) return;" in TOON                            # sin las cúpulas lisas por delante
     assert "sv.land.forEach" in (SRC / "Atmos.ts").read_text(encoding="utf-8")
+
+
+# media anchura máxima en planta (m) y altura mínima y máxima (m) de cada pieza rehecha
+NEW_PIECES = {"xmas_tree": (1.75, 2.0, 4.2), "snowman": (1.0, 1.4, 2.6), "hydrant": (0.45, 0.6, 1.2), "dumpster": (1.3, 1.0, 2.2), "atm": (0.7, 1.3, 2.4), "ticket_booth": (1.6, 2.0, 3.6),
+              "luggage_cart": (0.95, 1.3, 2.4), "ice_tent": (1.6, 1.4, 2.6), "wedding_arch": (1.8, 2.0, 3.6), "pizza_oven": (1.2, 1.4, 3.6), "sample_stand": (1.3, 1.4, 3.0), "treadmill": (1.2, 1.0, 1.8),
+              "studio_light": (0.9, 1.5, 3.2), "speaker_stack": (0.8, 1.4, 2.8), "tire_stack": (0.7, 0.6, 1.8), "pedestal": (0.5, 0.9, 2.4), "fireplace": (1.4, 1.2, 4.2), "lamp": (2.2, 2.6, 5.2)}
+
+
+def test_most_used_pieces_are_redrawn_and_keep_their_size():
+    """Las piezas que más salen en los últimos vídeos (taquilla del aeropuerto, árbol, muñeco de nieve, regalo, farola…) se rehicieron en
+    Pieces3.ts sin crecer y apoyadas en el suelo."""
+    for n in [*NEW_PIECES, "mega_gift", "chopper", "billboard_tower"]:
+        assert "PZ." in KIT[KIT.index(f"\n  {n}(A, k"):][:1200], n
+    out = rig("""
+for (const n of %s) { const k = new R.Kit(); kitPiece(n, k, 0, 0, 0, {}); k.s.updateMatrixWorld(true); const b = V(k.s); out[n] = [Math.max(b.max.x, -b.min.x, b.max.z, -b.min.z), b.min.y, b.max.y]; }""" % json.dumps(list(NEW_PIECES)))
+    for n, (half, low, high) in NEW_PIECES.items():
+        r, y0, y1 = out[n]
+        assert r <= half and -0.12 <= y0 <= 0.05 and low <= y1 <= high, (n, [round(v, 2) for v in out[n]])
