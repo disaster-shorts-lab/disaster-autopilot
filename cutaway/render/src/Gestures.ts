@@ -34,6 +34,8 @@ export function stretchArm(A: Arm | undefined, s: number, f = 1) {
   if (!A?.sh) return; const b = baseOf(A); if (b.s === s && b.f === f) return; b.s = s; b.f = f;
   A.el.position.y = -b.L1 * s; for (const q of [...b.up, ...b.lo]) { q.m.position.y = q.y * s; q.m.scale.y = q.s * s; } for (const q of b.tips) q.m.position.y = q.y - b.L2 * (s * f - 1);
 }
+/** Largo de brazo y antebrazo tal como se construyeron. */
+export const armLengths = (A: Arm): [number, number] => { const b = baseOf(A); return [b.L1, b.L2]; };
 const DOWN = V(0, -1, 0), Q1 = new THREE.Quaternion(), Q2 = new THREE.Quaternion();
 export const ARM_STRETCH = 1.24;
 /** Lleva la mano de `A` a `to` (medidas del tronco). `sd` = −1 izquierda, 1 derecha; `k` = cuánto (0 el gesto que tenía, 1 llega); `pole` = hacia dónde apunta el codo. */
