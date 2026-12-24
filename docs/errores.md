@@ -137,3 +137,4 @@ vídeo por bueno, repasar la lista entera.
 | 24-12 | El plano automático del objeto llenaba la pantalla con el regalo 2,5 s en el gancho | `bigProp` en `InfoScene.tsx`: los objetos grandes no se acercan solos |
 | 24-12 | Repetir un render gastaba otra voz del cupo (10 al día) | `episodes/voz/<id>.wav` + `.json`: se reutiliza si la narración es la misma (`run.saved_voice`) |
 | 24-12 | 42 coches moviéndose por separado: render de más de una hora | `traffic_jam` solo anima la primera fila |
+| 24-12 | Al salir el público (`crowd`) desaparecía el cubo en el que iba metido Rocco | Limpieza separada por objeto en `Toon3D.tsx` (antes, al cambiar uno se quitaban todos); revisar `ride`/`fx` + `crowd` con fotogramas seguidos |
