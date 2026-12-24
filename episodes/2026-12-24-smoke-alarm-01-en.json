@@ -1,0 +1,554 @@
+{
+ "episode_id": "2026-12-24-smoke-alarm-01-en",
+ "title": "POV: Your Smoke Alarm Chirps At 3 AM",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "mystery",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "none",
+ "loop": true,
+ "experiment": "Cadena «So you…» de los virales medidos hoy (semigenius), con el pitido del detector de humo como remate repetido; historia nuestra",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "loop",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "petty_war",
+  "pace": "fast",
+  "music": "mystery",
+  "topic": "us_satire",
+  "title": "pov",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "none",
+  "mix": "quiet",
+  "places": "many"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "It's 3 AM, and your smoke alarm goes chirp.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_chirpbed",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "3 AM",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.33,
+        "pose": "facepalm",
+        "mood": "bored"
+       }
+      ],
+      "on": "AM",
+      "bg": "toon_chirpbed",
+      "fx": "chirp"
+     },
+     {
+      "head": "YOUR",
+      "hi": "SMOKE ALARM",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "shock"
+       }
+      ],
+      "on": "alarm",
+      "bg": "toon_chirpbed",
+      "insert": "smoke_alarm",
+      "fx": "chirp"
+     }
+    ]
+   },
+   "seen": {
+    "smoke": "smoke_alarm",
+    "alarm": "smoke_alarm"
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "So you change the battery. Chirp.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_chirpladder",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU CHANGE",
+      "hi": "THE BATTERY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.38,
+        "pose": "stretch",
+        "mood": "bored"
+       }
+      ],
+      "on": "change",
+      "bg": "toon_chirpladder"
+     },
+     {
+      "head": "*CHIRP*",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "shock"
+       }
+      ],
+      "on": "Chirp",
+      "bg": "toon_chirpladder",
+      "insert": "smoke_alarm",
+      "fx": "chirp"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "So you rip it off the wall and throw it out the window. Chirp.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_chirpladder",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU RIP IT",
+      "hi": "OFF THE WALL",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.4,
+        "pose": "pull",
+        "mood": "angry"
+       }
+      ],
+      "on": "rip",
+      "bg": "toon_chirpladder"
+     },
+     {
+      "head": "OUT THE",
+      "hi": "WINDOW",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "throw",
+        "mood": "angry",
+        "prop": "smoke_alarm"
+       }
+      ],
+      "on": "throw",
+      "bg": "toon_chirpbare"
+     },
+     {
+      "head": "*CHIRP*",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "shock"
+       }
+      ],
+      "on": "Chirp",
+      "bg": "toon_chirpyard",
+      "insert": "smoke_alarm",
+      "fx": "chirp"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "So you change every battery in the house. The remote. The doorbell. Your toothbrush. Chirp.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_chirppile",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "EVERY",
+      "hi": "BATTERY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.33,
+        "pose": "scream",
+        "mood": "angry"
+       }
+      ],
+      "on": "every",
+      "bg": "toon_chirppile"
+     },
+     {
+      "head": "THE REMOTE",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.33,
+        "pose": "throw",
+        "mood": "angry",
+        "prop": "tv_remote"
+       }
+      ],
+      "on": "remote",
+      "bg": "toon_chirppile"
+     },
+     {
+      "head": "THE",
+      "hi": "DOORBELL",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.33,
+        "pose": "stand",
+        "mood": "angry"
+       }
+      ],
+      "on": "doorbell",
+      "bg": "toon_chirpdoor",
+      "insert": "doorbell_door"
+     },
+     {
+      "head": "YOUR",
+      "hi": "TOOTHBRUSH",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.33,
+        "pose": "stand",
+        "mood": "cry",
+        "prop": "toothbrush"
+       }
+      ],
+      "on": "toothbrush",
+      "bg": "toon_chirppile"
+     },
+     {
+      "head": "*CHIRP*",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "shock"
+       }
+      ],
+      "on": "Chirp",
+      "bg": "toon_chirppile",
+      "insert": "smoke_alarm",
+      "fx": "chirp"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "So you move to a hotel. You lie down. Silence. Finally. Chirp.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_chirphotel",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU MOVE TO",
+      "hi": "A HOTEL",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "walk",
+        "mood": "happy"
+       }
+      ],
+      "on": "hotel",
+      "bg": "toon_chirphotel"
+     },
+     {
+      "head": "SILENCE.",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "lie",
+        "mood": "happy"
+       }
+      ],
+      "on": "lie",
+      "bg": "toon_chirphotel"
+     },
+     {
+      "head": "*CHIRP*",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "shock"
+       }
+      ],
+      "on": "Chirp",
+      "bg": "toon_chirphotel",
+      "insert": "smoke_alarm",
+      "fx": "chirp"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "So you see a doctor. She takes an X-ray. The alarm is inside you.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_chirpclinic",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU SEE",
+      "hi": "A DOCTOR",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "plead",
+        "mood": "scared"
+       },
+       {
+        "type": "mascot",
+        "who": "doctor",
+        "x": 0.72,
+        "pose": "think",
+        "mood": "confused"
+       }
+      ],
+      "on": "doctor",
+      "bg": "toon_chirpclinic"
+     },
+     {
+      "head": "SHE TAKES",
+      "hi": "AN X-RAY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "stand",
+        "mood": "scared"
+       },
+       {
+        "type": "mascot",
+        "who": "doctor",
+        "x": 0.72,
+        "pose": "point",
+        "mood": "shock"
+       }
+      ],
+      "on": "takes",
+      "bg": "toon_chirpclinic"
+     },
+     {
+      "head": "IT'S",
+      "hi": "INSIDE YOU",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "shock"
+       }
+      ],
+      "on": "inside",
+      "bg": "toon_chirpdoc",
+      "insert": "alarm_xray",
+      "fx": "chirp",
+      "shows": "doctor"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "She says you need a new battery. But you're forty. They don't make that one anymore.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_chirpdoc",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU NEED A",
+      "hi": "NEW BATTERY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "plead",
+        "mood": "sad"
+       },
+       {
+        "type": "mascot",
+        "who": "doctor",
+        "x": 0.72,
+        "pose": "talk",
+        "mood": "sad"
+       }
+      ],
+      "on": "need",
+      "bg": "toon_chirpdoc"
+     },
+     {
+      "head": "YOU'RE",
+      "hi": "FORTY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "shrug",
+        "mood": "confused"
+       },
+       {
+        "type": "mascot",
+        "who": "doctor",
+        "x": 0.72,
+        "pose": "shrug",
+        "mood": "sad"
+       }
+      ],
+      "on": "forty",
+      "bg": "toon_chirpdoc"
+     },
+     {
+      "head": "DISCONTINUED",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.4,
+        "pose": "scream",
+        "mood": "cry"
+       }
+      ],
+      "on": "anymore",
+      "bg": "toon_chirpdoc"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "So you go home, close your eyes, and finally fall asleep. And that's when",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_chirpbare",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU GO",
+      "hi": "HOME",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "walk",
+        "mood": "sad"
+       }
+      ],
+      "on": "home",
+      "bg": "toon_chirpbare"
+     },
+     {
+      "head": "FINALLY",
+      "hi": "ASLEEP",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "lie",
+        "mood": "happy"
+       }
+      ],
+      "on": "asleep",
+      "bg": "toon_chirpbed",
+      "fx": "zzz"
+     },
+     {
+      "head": "AND THAT'S",
+      "hi": "WHEN",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "lie",
+        "mood": "happy"
+       }
+      ],
+      "on": "when",
+      "bg": "toon_chirpbed",
+      "fx": "zzz"
+     }
+    ]
+   }
+  }
+ ],
+ "prueba": true,
+ "lane": "test",
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal"
+}

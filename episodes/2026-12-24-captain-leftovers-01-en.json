@@ -1,0 +1,597 @@
+{
+ "episode_id": "2026-12-24-captain-leftovers-01-en",
+ "title": "My Crush Has No Idea I'm A Superhero",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "mystery",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "none",
+ "loop": true,
+ "experiment": "Estilo nuevo: identidad secreta (idea de Luis) con superhéroe inventado y celos de sí mismo",
+ "exp": {
+  "opening": "mid_action",
+  "format": "story",
+  "ending": "loop",
+  "fact": "none",
+  "length": "free",
+  "pov": "first",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "mystery",
+  "topic": "us_satire",
+  "title": "i_statement",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "none",
+  "mix": "loud",
+  "places": "many"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "My crush at work has no idea I'm a superhero.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_heroplain",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "MY CRUSH",
+      "hi": "HAS NO IDEA",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "point",
+        "mood": "love",
+        "glance": "right"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.74,
+        "pose": "phone",
+        "mood": "bored"
+       }
+      ],
+      "on": "crush",
+      "bg": "toon_heroplain"
+     },
+     {
+      "head": "I'M A",
+      "hi": "SUPERHERO",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "flex",
+        "outfit": {
+         "kind": "hero_plus",
+         "c1": "#8a2ad6",
+         "c2": "#ffd23a"
+        },
+        "mood": "smug"
+       }
+      ],
+      "on": "superhero",
+      "bg": "toon_heroplain"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "By day, I fix her printer. By night, I'm Captain Leftovers.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_heroffice",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "BY DAY",
+      "hi": "I FIX HER PRINTER",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.4,
+        "pose": "pull",
+        "mood": "angry"
+       }
+      ],
+      "on": "day",
+      "bg": "toon_heroffice"
+     },
+     {
+      "head": "CAPTAIN",
+      "hi": "LEFTOVERS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "flex",
+        "outfit": {
+         "kind": "hero_plus",
+         "c1": "#8a2ad6",
+         "c2": "#ffd23a"
+        },
+        "mood": "smug",
+        "prop": "meatball"
+       }
+      ],
+      "on": "Captain",
+      "bg": "toon_heronight",
+      "time_of_day": "night",
+      "lines": "focus"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "One night, a thief steals her bag. So I fly in.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_heronight",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "A THIEF",
+      "hi": "STEALS HER BAG",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "mocker",
+        "x": 0.5,
+        "pose": "run",
+        "mood": "evil",
+        "prop": "bag"
+       }
+      ],
+      "on": "thief",
+      "bg": "toon_heronight",
+      "time_of_day": "night",
+      "vista": 1.2
+     },
+     {
+      "head": "I",
+      "hi": "FLY IN",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "hug",
+        "outfit": {
+         "kind": "hero_plus",
+         "c1": "#8a2ad6",
+         "c2": "#ffd23a"
+        },
+        "mood": "angry",
+        "fly": "land"
+       }
+      ],
+      "on": "fly",
+      "bg": "toon_heronight",
+      "time_of_day": "night",
+      "lines": "speed"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "I hit him with a frozen meatball from twenty nineteen.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_heronight",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "FROZEN",
+      "hi": "MEATBALL",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.26,
+        "pose": "throw",
+        "outfit": {
+         "kind": "hero_plus",
+         "c1": "#8a2ad6",
+         "c2": "#ffd23a"
+        },
+        "mood": "angry",
+        "prop": "meatball"
+       },
+       {
+        "type": "mascot",
+        "who": "mocker",
+        "x": 0.76,
+        "pose": "recoil",
+        "mood": "scared",
+        "prop": "bag"
+       }
+      ],
+      "on": "hit",
+      "bg": "toon_heronight",
+      "time_of_day": "night"
+     },
+     {
+      "head": "FROM",
+      "hi": "2019",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.26,
+        "pose": "flex",
+        "outfit": {
+         "kind": "hero_plus",
+         "c1": "#8a2ad6",
+         "c2": "#ffd23a"
+        },
+        "mood": "smug"
+       },
+       {
+        "type": "mascot",
+        "who": "mocker",
+        "x": 0.74,
+        "pose": "fall",
+        "mood": "shock"
+       }
+      ],
+      "on": "nineteen",
+      "bg": "toon_heronight",
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "She says, who are you? I say, nobody. And I fly away. Into a wall.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_heronight",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "WHO",
+      "hi": "ARE YOU?",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "stand",
+        "outfit": {
+         "kind": "hero_plus",
+         "c1": "#8a2ad6",
+         "c2": "#ffd23a"
+        },
+        "mood": "smug"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.72,
+        "pose": "plead",
+        "mood": "love"
+       }
+      ],
+      "on": "who",
+      "bg": "toon_heronight",
+      "time_of_day": "night",
+      "fx": "hearts"
+     },
+     {
+      "head": "NOBODY.",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "salute",
+        "outfit": {
+         "kind": "hero_plus",
+         "c1": "#8a2ad6",
+         "c2": "#ffd23a"
+        },
+        "mood": "smug"
+       }
+      ],
+      "on": "nobody",
+      "bg": "toon_heronight",
+      "time_of_day": "night"
+     },
+     {
+      "head": "I FLY",
+      "hi": "AWAY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "cheer",
+        "outfit": {
+         "kind": "hero_plus",
+         "c1": "#8a2ad6",
+         "c2": "#ffd23a"
+        },
+        "mood": "smug",
+        "fly": "launch"
+       }
+      ],
+      "on": "fly",
+      "bg": "toon_heronight",
+      "time_of_day": "night"
+     },
+     {
+      "head": "INTO",
+      "hi": "A WALL",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "fall",
+        "outfit": {
+         "kind": "hero_plus",
+         "c1": "#8a2ad6",
+         "c2": "#ffd23a"
+        },
+        "mood": "shock",
+        "take": "flat"
+       }
+      ],
+      "on": "wall",
+      "bg": "toon_herowall",
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "Now she loves Captain Leftovers. She tells me every day, at the printer.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_heroposter",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "SHE LOVES",
+      "hi": "CAPTAIN LEFTOVERS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.3,
+        "pose": "cheer",
+        "mood": "love"
+       }
+      ],
+      "on": "loves",
+      "bg": "toon_heroposter",
+      "fx": "hearts"
+     },
+     {
+      "head": "SHE TELLS ME",
+      "hi": "EVERY DAY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "stand",
+        "mood": "bored"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.74,
+        "pose": "talk",
+        "mood": "love"
+       }
+      ],
+      "on": "tells",
+      "bg": "toon_heroffice"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "So I got jealous. Of me. I challenged him to a fight in the parking lot.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_heroposter",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "I GOT JEALOUS",
+      "hi": "OF ME",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.27,
+        "pose": "point",
+        "mood": "angry"
+       }
+      ],
+      "on": "jealous",
+      "bg": "toon_heroposter"
+     },
+     {
+      "head": "SO I CHALLENGED",
+      "hi": "HIM TO A FIGHT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "punch",
+        "mood": "angry"
+       }
+      ],
+      "on": "fight",
+      "bg": "toon_herolot",
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "I waited six hours. He never showed up. Coward.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_herolot",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "I WAITED",
+      "hi": "SIX HOURS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "cross_arms",
+        "mood": "bored"
+       }
+      ],
+      "on": "waited",
+      "bg": "toon_herolot",
+      "time_of_day": "night",
+      "timecard": "3:00 AM"
+     },
+     {
+      "head": "HE NEVER",
+      "hi": "SHOWED UP",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "shrug",
+        "mood": "confused"
+       }
+      ],
+      "on": "never",
+      "bg": "toon_herolot",
+      "time_of_day": "night"
+     },
+     {
+      "head": "COWARD.",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "cross_arms",
+        "mood": "smug"
+       }
+      ],
+      "on": "Coward",
+      "bg": "toon_herolot",
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s9",
+   "narration": "So I told her he's a coward. Now she hates me, and that's exactly why",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_heroplain",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "I TOLD",
+      "hi": "HER",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "talk",
+        "mood": "smug"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.74,
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ],
+      "on": "told",
+      "bg": "toon_heroplain"
+     },
+     {
+      "head": "NOW SHE",
+      "hi": "HATES ME",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "facepalm",
+        "mood": "sad"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.74,
+        "pose": "cross_arms",
+        "mood": "angry"
+       }
+      ],
+      "on": "hates",
+      "bg": "toon_heroplain"
+     }
+    ]
+   }
+  }
+ ],
+ "prueba": true,
+ "lane": "test",
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal"
+}
