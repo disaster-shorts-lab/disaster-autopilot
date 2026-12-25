@@ -472,3 +472,8 @@ compartidos y seguidores por vídeo.
   nombra ninguno, el del sitio: silla de oficina en la oficina, taburete en el bar, silla de jardín en el patio, banco en el parque, tronco en el bosque, sillón en el salón.
 - **Con dos en plano no se corta a la mano**: van los dos de cerca (el corte al objeto metía media cara de cada uno por los lados).
 - **Los detalles pequeños pintados encima no llevan línea** (`FoodProps.painted`): fideos de azúcar, hierbas, brillos y manchas; con línea eran rayitas negras.
+- **Ningún sitio básico soso**: aparcamiento, gasolinera, garaje, ferretería, aeropuerto, parque de caravanas, cuarto del bebé, metro, museo, pasillo de instituto, gimnasios y vestuario llevan lo que los
+  identifica dentro del plano vertical. Uno hecho a mano que se quede viejo se sustituye en `kit_places.json` con el mismo nombre y `"remake": true` (conserva su cámara, que usan sus variantes).
+- **En una sala honda, lo suyo entra en el plano** (`KitSets`, `tuckIn` con `seenAt`): en vertical se ven ±2,3 m en medio y ±3,5 al fondo; lo que el sitio tiene más allá se arrima hasta verse entero antes de
+  rellenar con bancos y macetas. Lo pegado a las paredes de los lados y lo que se mueve se queda donde está; `"stay": true` lo fija.
+- **Un sitio estrecho es estrecho** (`"hx"` en el sitio: medio ancho en metros): vagón de metro 2,17; pasillo de instituto 2,85. La cámara no se sale de él.

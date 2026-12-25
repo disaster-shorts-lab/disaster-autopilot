@@ -227,3 +227,6 @@ vídeo por bueno, repasar la lista entera.
 | 25-12 | «HE BRINGS HIS RECLINER» y salía una sillita de comedor; en el bar, el parque y el jardín, la misma silla | `Seats.ts` (`seatNamed`, `seatKind`, `buildSeat`) |
 | 25-12 | «THE MANAGER SCANS MY CARD»: el corte al objeto con dos metía media cara de cada uno por los bordes | `InfoScene.duoNow` |
 | 25-12 | La nevera abierta tenía dentro una bola y dos tubos; los nueve helicópteros eran huevos de colores; el barco de la Marina, una caja con ruedas | `Pieces9.openFridge/warship`, `Pieces3.chopper` en `chopper_fleet` |
+| 25-12 | Comiendo de cerca, la cabeza no cabía a lo ancho y el titular le tapaba los ojos | `Toon3D.EAT_BACK` |
+| 25-12 | Sitios básicos de diciembre hechos de paredes lisas y rectángulos azules (aparcamiento, gasolinera, garaje, ferretería, aeropuerto, caravanas, cuarto del bebé) | rehechos en el kit (`remake`), con `Pieces9`: marquesina con surtidores, avión, torre, manga de viento, botes de pintura, tablones, banco de trabajo, flamencos, osito y móvil de cuna |
+| 25-12 | En el gimnasio, el museo o los servidores lo propio del sitio quedaba fuera del plano y se veía un banco de relleno | `KitSets.pull` + `tuckIn(..., seenAt)`; `test_fondos_25dic` |
