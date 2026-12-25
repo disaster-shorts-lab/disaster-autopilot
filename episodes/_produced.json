@@ -2306,7 +2306,7 @@
       "id": "2026-12-25-grandma-tv-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "published",
       "render_run": 0,
       "render": {
         "qa": "passed",
@@ -2324,7 +2324,18 @@
         ],
         "youtube_via": "direct",
         "due_at": "2026-12-25T17:57:51.000Z",
-        "publish_run": 0
+        "publish_run": 0,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent",
+          "youtube": "direct"
+        },
+        "confirm_tries": 1,
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhYX-M6hL1C/",
+          "tiktok": "https://tiktok.com/@mayday.atlas/video/7723303383355968807",
+          "youtube": "https://youtube.com/shorts/Xr9F8OFGCNY"
+        }
       },
       "note": "Producción automática (GitHub) 19:00. QA superado (42.93 s, -14.9 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (direct)"
     },
