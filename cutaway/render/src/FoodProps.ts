@@ -64,6 +64,11 @@ export function steak(k: O, g0: O) {
   const S: [number, number, number][] = [[-0.09, -0.03, 0.03], [0.0, -0.075, 0.03], [0.095, -0.045, 0.035], [0.105, 0.045, 0.035], [0.03, 0.08, 0.03], [-0.08, 0.065, 0.035]]; cut(k, g, S, 0.026, 0xf6e2c6, 0, 0.02, 0, 0.012); cut(k, g, S.map(([x, y, r]) => [x * 0.86, y * 0.84, r * 0.86]), 0.03, 0xa3472a, 0, 0.02, 0.002, 0.004);
   k.box(0.012, 0.115, 0.034, 0xfbf3e2, 0.014, 0.022, 0.003, 0.005, g); k.box(0.075, 0.014, 0.034, 0xfbf3e2, 0.014, 0.076, 0.003, 0.005, g).rotation.z = -0.1; [-0.055, -0.026, 0.05, 0.078].forEach((x, i) => { const m = painted(k.box(0.0085, 0.07 - 0.012 * (i % 2), 0.004, 0x5a2012, x, 0.02, 0.0185, 0.001, g)); m.rotation.z = 0.5; });
 }
+/** Nacho: el triángulo de maíz con su queso fundido, un aro de jalapeño y motas tostadas. */
+export function nacho(k: O, g0: O) {
+  const g = k.group(0, 0.02, 0.01, g0); g.rotation.set(-0.1, 0, 0.12); cut(k, g, [[-0.1, -0.075, 0.018], [0.1, -0.075, 0.018], [0.0, 0.1, 0.018]], 0.02, 0xf2b84a); cut(k, g, [[-0.062, -0.012, 0.01], [-0.02, -0.03, 0.012], [0.004, -0.062, 0.01], [0.03, -0.024, 0.012], [0.062, -0.018, 0.01], [0.03, 0.05, 0.012], [0.0, 0.098, 0.012], [-0.032, 0.046, 0.012]], 0.012, 0xffd23a, 0, 0, 0.012, 0.007);
+  const j = k.mesh(new THREE.TorusGeometry(0.018, 0.0075, 8, 20), 0x57b23a, 0.012, 0.012, 0.022, 0.004, g); void j; [[-0.066, -0.05], [0.05, -0.054], [-0.03, -0.058], [0.074, -0.062]].forEach(([x, y]) => { painted(k.ball(0.0055, 0xb4702a, x, y, 0.0115, g)); });
+}
 /** Bastón de caramelo: rayas rojas y blancas de verdad, tramo a tramo. */
 export function candyCane(k: O, g0: O) {
   const g = k.group(-0.012, 0.03, 0.01, g0), C = new THREE.CatmullRomCurve3(([[0, -0.16, 0], [0, -0.05, 0], [0, 0.07, 0], [0.012, 0.115, 0], [0.045, 0.135, 0], [0.078, 0.115, 0], [0.086, 0.078, 0]] as P3[]).map((p) => new THREE.Vector3(...p))), n = 13;
@@ -85,7 +90,7 @@ export function beerMug(k: O, g0: O) {
 
 // ------------------------------------------------------------------ qué lleva, según lo que dice la frase
 type Rule = [RegExp, string];
-const EAT: Rule[] = [[/\bfruit ?cakes?\b/, "fruitcake"], [/\bcookies?\b/, "cookie"], [/\bpizzas?\b/, "pizza_slice"], [/\b(?:do(?:ugh)?nuts?)\b/, "donut"], [/\bhot ?dogs?\b/, "hotdog"], [/\b(?:tacos?|burritos?)\b/, "taco"], [/\bfries\b/, "fries"], [/\bpop ?corn\b/, "popcorn"], [/\bice ?creams?\b|\bsundaes?\b/, "ice_cream"],
+const EAT: Rule[] = [[/\bfruit ?cakes?\b/, "fruitcake"], [/\bcookies?\b/, "cookie"], [/\bpizzas?\b/, "pizza_slice"], [/\b(?:do(?:ugh)?nuts?)\b/, "donut"], [/\bhot ?dogs?\b/, "hotdog"], [/\b(?:tacos?|burritos?)\b/, "taco"], [/\bfries\b/, "fries"], [/\bnachos?\b|\bdoritos?\b|\bchips?\b/, "nacho"], [/\bpop ?corn\b/, "popcorn"], [/\bice ?creams?\b|\bsundaes?\b/, "ice_cream"],
   [/\bcandy canes?\b|\bcandy\b/, "candy_cane"], [/\bmeat ?balls?\b/, "meatball"], [/\b(?:cup|pan)?cakes?\b|\bmuffins?\b|\bfrosting\b|\bbrownies?\b/, "cupcake"], [/\b(?:turkey|drumsticks?|chicken|wings?|ham|ribs?|leftovers)\b/, "drumstick"], [/\b(?:steaks?|brisket|beef|meat|bbq|barbecue)\b/, "steak"], [/\b(?:sandwich(?:es)?|sub|bagels?|toast|blt|lunch)\b/, "sandwich"], [/\b(?:apples?|fruit|salads?|vegetables?|veggies|diet|healthy|kale)\b/, "apple"], [/\b(?:cheese|ham)?burgers?\b/, "burger"]];
 const DRINK: Rule[] = [[/\b(?:coffee|latte|espresso|cappuccino|decaf|caffeine|pumpkin spice)\b/, "coffee"], [/\b(?:cocoa|hot chocolate|eggnog|tea)\b/, "mug"], [/\bbeers?\b|\bkeg\b/, "beer_mug"], [/\b(?:soda|cola|coke|pop|root beer)\b/, "soda"], [/\bmilk\b/, "milk"], [/\b(?:wine|champagne|toast)\b/, "wine"], [/\bwater\b/, "water"]];
 const GIVE: Rule[] = [[/\b(?:gifts?|presents?)\b/, "gift"], [/\b(?:credit|gift|membership|business|costco)? ?cards?\b/, "card"], [/\brings?\b|\bpropos/, "ring"], [/\bcookies\b/, "cookies"], [/\bpurse\b|\bhandbag\b/, "purse"], [/\bwallets?\b/, "wallet"], [/\bcandles?\b/, "candle"], [/\bphones?\b/, "smartphone"], [/\bpies?\b/, "pie"], [/\btoasters?\b/, "toaster"], [/\bdiplomas?\b/, "diploma"], [/\btroph(?:y|ies)\b/, "trophy"], [/\bbooks?\b/, "book"], [/\bcash\b|\$|\bmoney\b|\bdollars?\b|\bbucks?\b|\btips?\b|\bpay/, "cash"]];
@@ -97,3 +102,6 @@ export function propFromText(pose: string, text: string): string | undefined {
   for (const [re, p] of L) for (const m of s.matchAll(new RegExp(re.source, "g"))) if (m[0] && m.index! > at) { at = m.index!; best = p; }
   return best;
 }
+/** «HE SHARES IT», «YOU GIVE IT BACK»: quien da algo que la frase llama «it» da lo que llevaba (repartía billetes en vez de su ponche). */
+const PRONOUN = /\b(?:it|this|that|them|these|half|one|yours|mine|back)\b/i;
+export function carried(pose: string, text: string, held: string | undefined): string | undefined { return propFromText(pose, text) ?? (pose === "give" && held && PRONOUN.test(text) ? held : undefined); }

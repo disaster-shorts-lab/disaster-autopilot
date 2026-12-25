@@ -77,11 +77,11 @@ console.log(JSON.stringify(res));""", 'export * as GS from "./Gestures";')
 @needs_node
 def test_se_come_lo_que_dice_la_frase():
     """«SIX THOUSAND COOKIES» y mordía una hamburguesa: quien come, bebe, da o lanza sin que el guion diga qué, lleva lo que nombra la frase."""
-    d = _node("""const T = [["eat", "SIX THOUSAND COOKIES"], ["eat", "Your boss eats a pizza in your car"], ["eat", "ONE MORE HOT DOG"], ["eat", "IT IS DELICIOUS"], ["drink", "YOUR THIRD COFFEE"], ["drink", "SANTA DRINKS THE MILK"], ["drink", "ONE BEER"], ["drink", "SO THIRSTY"], ["give", "YOU GIVE HER A CANDLE"], ["give", "THE LAST PRESENT"], ["give", "YOU TIP 40 PERCENT"], ["throw", "A SNOWBALL FIGHT"], ["stand", "COOKIES EVERYWHERE"], ["eat", "THE FRUITCAKE FIGHTS BACK"], ["eat", "PIZZA? NO. A SALAD"], ["give", "a paycheck"]];
-console.log(JSON.stringify(T.map(([p, s]) => MOD.FP.propFromText(p, s) ?? null)));""", 'export * as FP from "./FoodProps";')
-    assert d == ["cookie", "pizza_slice", "hotdog", None, "coffee", "milk", "beer_mug", None, "candle", "gift", "cash", "snowball", None, "fruitcake", "apple", "cash"], d
+    d = _node("""const T = [["eat", "SIX THOUSAND COOKIES"], ["eat", "Your boss eats a pizza in your car"], ["eat", "ONE MORE HOT DOG"], ["eat", "IT IS DELICIOUS"], ["drink", "YOUR THIRD COFFEE"], ["drink", "SANTA DRINKS THE MILK"], ["drink", "ONE BEER"], ["drink", "SO THIRSTY"], ["give", "YOU GIVE HER A CANDLE"], ["give", "THE LAST PRESENT"], ["give", "YOU TIP 40 PERCENT"], ["throw", "A SNOWBALL FIGHT"], ["stand", "COOKIES EVERYWHERE"], ["eat", "THE FRUITCAKE FIGHTS BACK"], ["eat", "PIZZA? NO. A SALAD"], ["give", "a paycheck"], ["give", "ROCCO OFFERED A NACHO"]];
+console.log(JSON.stringify([...T.map(([p, s]) => MOD.FP.propFromText(p, s) ?? null), MOD.FP.carried("give", "HE SHARES IT", "mug") ?? null, MOD.FP.carried("give", "HE PAYS", "mug") ?? null, MOD.FP.carried("give", "HE SMILES", "mug") ?? null, MOD.FP.carried("stand", "HE SHARES IT", "mug") ?? null]));""", 'export * as FP from "./FoodProps";')
+    assert d == ["cookie", "pizza_slice", "hotdog", None, "coffee", "milk", "beer_mug", None, "candle", "gift", "cash", "snowball", None, "fruitcake", "apple", "cash", "nacho", "mug", "cash", None, None], d
     s = read("InfoScene.tsx")
-    assert "_prop: typeof g.prop === \"string\" ? undefined : propFromText(" in s and "?? (g._prop as string | undefined) ??" in s
+    assert "_prop: carry(g, b as Record<string, unknown>)" in s and "carried(String(g.pose), saysOf(b), held[who])" in s and "?? (g._prop as string | undefined) ??" in s
 
 
 def test_lo_que_nombra_la_frase_existe():

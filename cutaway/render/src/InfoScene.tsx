@@ -1,5 +1,5 @@
 import { seatNamed } from "./Seats";
-import { propFromText } from "./FoodProps";
+import { carried } from "./FoodProps";
 import { kin, seen } from "./Kin";
 import { focusWords } from "./KitSets";
 import { CardInk, ScreenCrack, SpeedLines } from "./Overlays2D";
@@ -1183,14 +1183,15 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
   const timed = cutFix() && v.bg?.startsWith("toon_");
   // estado heredado por beat: etiqueta, fondo, suelo y gráfico persisten hasta que otro beat los cambia
   const st = useMemo(() => {
-    let tag = v.tag, bg = v.bg ?? "navy", ground = !!v.ground, gr: G[] = [], runStart = 0, gAt = 0, gPrev: G[] = []; const used: Record<string, number> = {}, vs = varietySeed(beats[0]);
+    let tag = v.tag, bg = v.bg ?? "navy", ground = !!v.ground, gr: G[] = [], runStart = 0, gAt = 0, gPrev: G[] = []; const used: Record<string, number> = {}, vs = varietySeed(beats[0]), held: Record<string, string> = {};
+    const carry = (g: G, b: Record<string, unknown>) => { const who = isCast(g.who) ? castWho(g.who) : "él", own = typeof g.prop === "string" ? g.prop : undefined, p = own ? undefined : carried(String(g.pose), saysOf(b), held[who]); if (own ?? p) held[who] = (own ?? p)!; return p; };   // lo que lleva sin que el guion lo diga: lo que nombra la frase o, si dice «it», lo que ya llevaba
     return beats.map((b, k) => {
       const raw = k === 0 ? 0 : (b.at ?? (dur * k) / beats.length);
       const at = timed ? onFrame(raw, fps) : raw;
       if (b.tag !== undefined) tag = b.tag || undefined;
       if (b.bg) bg = b.bg; if (b.ground !== undefined) ground = b.ground;
       const prev = gr;
-      if (b.graphic !== undefined) { gPrev = gr; gr = asList(b.graphic).map((g) => (g.type as string) !== "mascot" ? g : { ...g, _prop: typeof g.prop === "string" ? undefined : propFromText(String(g.pose), saysOf(b as Record<string, unknown>)), _vs: vs, _nth: (used[`${isCast(g.who)}|${g.pose}`] = (used[`${isCast(g.who)}|${g.pose}`] ?? -1) + 1) }); gAt = at; }   // un gráfico heredado sigue su animación, no la reinicia
+      if (b.graphic !== undefined) { gPrev = gr; gr = asList(b.graphic).map((g) => (g.type as string) !== "mascot" ? g : { ...g, _prop: carry(g, b as Record<string, unknown>), _vs: vs, _nth: (used[`${isCast(g.who)}|${g.pose}`] = (used[`${isCast(g.who)}|${g.pose}`] ?? -1) + 1) }); gAt = at; }   // un gráfico heredado sigue su animación, no la reinicia
       const sameType = gr.length && prev.length && gr[0].type === prev[0].type && !(gr[0] as G).fresh;
       if (!sameType && b.graphic !== undefined) runStart = at;
       return { b, at, tag, bg, ground, gr, prev: b.graphic !== undefined ? prev : gPrev, gAt, runStart, changed: b.graphic !== undefined && !sameType };
