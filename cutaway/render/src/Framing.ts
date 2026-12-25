@@ -100,6 +100,17 @@ export function closeOn(c: THREE.PerspectiveCamera, root: THREE.Object3D, z: num
   const h = headAt(c, root, screenH); if (!h || !(h.top < Infinity)) return false; const e = c.projectionMatrix.elements, dx = -z * h.u, dy = 1 - (2 * topPx) / screenH - z * (1 - (2 * h.top) / screenH);   // NDC' = z·NDC + d
   e[0] *= z; e[5] *= z; e[8] = z * e[8] - dx; e[9] = z * e[9] - dy; c.projectionMatrixInverse.copy(c.projectionMatrix).invert(); return true;
 }
+/** LO QUE ACABA DE COGER, DENTRO (25-12-2026: la caña, la ristra de luces y la bolsa salían por primera vez en un plano de medio cuerpo y se quedaban fuera del cuadro). El plano se
+ *  cierra solo hasta donde cabe el objeto (casi dos tercios de él, entre el titular y los subtítulos); si no cabe ni así, 0: se queda en el plano abierto. */
+const SEE_B = new THREE.Box3(), SEE_V = new THREE.Vector3();
+export function zoomSeeing(c: THREE.PerspectiveCamera, root: THREE.Object3D, obj: THREE.Object3D, z: number, topPx = CLOSE_TOP, screenH = 1920): number {
+  const h = headAt(c, root, screenH); if (!h || !z) return z; obj.updateWorldMatrix(true, true); SEE_B.setFromObject(obj); if (SEE_B.isEmpty()) return z;
+  let u0 = 9, u1 = -9, y0 = 9e4, y1 = -9e4; for (let i = 0; i < 8; i++) { SEE_V.set(i & 1 ? SEE_B.max.x : SEE_B.min.x, i & 2 ? SEE_B.max.y : SEE_B.min.y, i & 4 ? SEE_B.max.z : SEE_B.min.z).project(c); const y = ((1 - SEE_V.y) / 2) * screenH; u0 = Math.min(u0, SEE_V.x); u1 = Math.max(u1, SEE_V.x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+  const part = (a: number, b: number, lo: number, hi: number) => Math.max(0, Math.min(b, hi) - Math.max(a, lo)) / Math.max(1e-6, b - a);
+  for (let q = z; q > 1.1; q -= 0.06) if (part(q * (u0 - h.u), q * (u1 - h.u), -0.98, 0.98) * part(topPx + q * (y0 - h.top), topPx + q * (y1 - h.top), 560, 1480) >= SEE_MIN) return q;
+  return 0;
+}
+export const SEE_MIN = 0.62;
 /** CORTE A LO QUE PASA AL LADO (25-12-2026, vídeo de la gata: en «…off the table» el corte de relleno se acercaba a él y el vaso que se cae se salía del plano; en
  *  «now it's a chair», media silla fuera). Cuando el sitio le pone algo al lado (`near`) y la frase habla de ESO, el corte va a eso, entero y centrado entre el titular
  *  y los subtítulos, como en una serie. */

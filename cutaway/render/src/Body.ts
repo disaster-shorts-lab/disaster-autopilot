@@ -184,9 +184,12 @@ function joints(root: THREE.Object3D): THREE.Object3D[] {
 export const BLEND_S = 0.26, BLEND_FAR = 0.15;   // los giros grandes de una articulación tardan hasta BLEND_FAR más: del abrazo a los brazos en alto daba un latigazo (0,95 m en un fotograma)
 const NO_BLEND = new Set(["walk", "run"]);
 /** De un gesto al siguiente sin tirones: durante BLEND_S se calcula también el gesto anterior tal como iba y se pasa de uno a otro. */
-export function blended<Q extends { pose: string; bt: number; from?: string; fromBt?: number; nth?: number; fromNth?: number }, A extends unknown[]>(root: THREE.Object3D, pose: (p: Q, ...a: A) => void) {
+/** Dos nombres para lo mismo: con `phone` salía una tablilla negra escondida en el puño. */
+const SAME_PROP: Record<string, string> = { phone: "smartphone", mobile: "smartphone", cellphone: "smartphone" };
+export function blended<Q extends { pose: string; bt: number; prop?: string; from?: string; fromBt?: number; nth?: number; fromNth?: number }, A extends unknown[]>(root: THREE.Object3D, pose: (p: Q, ...a: A) => void) {
   let js: THREE.Object3D[] | null = null;
   return (p: Q, ...a: A) => {
+    if (p.prop && SAME_PROP[p.prop]) p = { ...p, prop: SAME_PROP[p.prop] };
     if (p.fromBt === undefined || p.from === undefined || p.bt >= BLEND_S + BLEND_FAR || p.bt < 0 || NO_BLEND.has(p.pose) || NO_BLEND.has(p.from)) return pose(p, ...a);
     pose({ ...p, pose: p.from, bt: p.fromBt, nth: p.fromNth ?? p.nth, from: undefined, fromBt: undefined }, ...a);
     const arms = ((root.userData.arms as (ArmP | undefined)[] | undefined) ?? []).filter((A): A is ArmP => !!A?.sh), mine = new Set<THREE.Object3D>(arms.flatMap((A) => [A.sh!, A.el]));

@@ -218,3 +218,8 @@ vídeo por bueno, repasar la lista entera.
 | 25-12 | Cráteres de la Luna en una azotea («con una pata en la luna») y dos lunas en la misma historia | `Dressing.surfaceOf` solo con «surface of the Moon»; `Kin.ownsMoon` + `Episode.setStoryMoon` |
 | 25-12 | Una torre negra lisa detrás del titular en las azoteas de noche (`billboard_tower` sin pantallas) | `Pieces3.screenTower(front)`: filas de ventanas, unas encendidas |
 | 25-12 | Suelos y paredes de interior borrosos al lado de unos personajes con línea limpia; paredes lisas en 143 salas | `RoomPaint.ts` y `Ground.finishWall` |
+| 25-12 | El móvil era una tablilla negra escondida en el puño, y al hablar enseñaba la pantalla hacia fuera | `HandProps.phone` (0,22 m, chat, funda y cámaras), `Body.SAME_PROP` y la oreja con la espalda hacia fuera; `test_objetos_25dic` |
+| 25-12 | La caña de pescar le cruzaba la cara, la albóndiga congelada iba dentro de una jaula negra y la ristra de luces salía de lado | `HandProps.fishingRod/catchNet(sd)`, `frozenMeatball` dibujada, `string_lights` fuera de `FOLLOW_HAND` |
+| 25-12 | Lo que acababa de coger se quedaba fuera del plano de cerca | `Framing.zoomSeeing` con `Person3D.newProp` |
+| 25-12 | El jefe y el padre medían 1,63 m hablando y 1,80 m en el grupo; la novia 1,59 en vez de 1,70: la caja del cuerpo contaba la punta de la caña guardada en la mano | `Toon3D.bodyTop` |
+| 25-12 | «Everyone cheers» en el comedor o la clase: de seis se veía a uno, los sentados con las manos en las rodillas y una bailando tumbada en la mesa | `Crowd3D` sienta a la vista a los que no caben de pie; `Gestures.seatedAct` |

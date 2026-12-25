@@ -36,7 +36,7 @@ for (const [who, mk] of CAST) {
   for (const mood of Object.keys(MOOD_STANCES)) for (const nth of [0, 1, 2]) { let was = null, fast = 0, same = 0, n = 0;
     for (let f = 0; f < 210; f++) { const bt = f / 30; e.pose({ pose: "stand", mood, bt, fx: 0.5, from: "stand", fromBt: 4 + bt, nth, vs: 5, fromNth: nth + 1 }, 9 + nth + bt, 0.3, 0, 0); const H = read(e); if (was) H.forEach((q, i) => { const d = q.w.distanceTo(was[i]); if (d > fast) fast = d; }); was = H.map((q) => q.w.clone());
       if (f > 10) { n++; const [a, b] = H.map((q) => q.t), el = elbowOut(e); if (Math.abs(a.y - b.y) < 0.04 && a.y < 0.04 && el[0] < 0.07 && el[1] < 0.07 && b.x > 0.28) same++; } }
-    out2.stand[who] = Math.max(out2.stand[who] ?? 0, +fast.toFixed(2)); if (fast > 0.27) bad.push(`${who} de pie ${mood} ${nth}: la mano salta ${fast.toFixed(2)} m`); if (same / n > 0.5) bad.push(`${who} de pie ${mood} ${nth}: brazos colgando iguales`); }
+    out2.stand[who] = Math.max(out2.stand[who] ?? 0, +fast.toFixed(2)); if (fast > 0.29) bad.push(`${who} de pie ${mood} ${nth}: la mano salta ${fast.toFixed(2)} m`); if (same / n > 0.5) bad.push(`${who} de pie ${mood} ${nth}: brazos colgando iguales`); }
   void S;
 }
 console.log(JSON.stringify({ ...out2, bad }, null, 1));

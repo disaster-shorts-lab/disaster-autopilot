@@ -1259,7 +1259,8 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
   const hero0 = person3d(cur.gr, worldT - cur.gAt + (lead0 || cutLead));   // action_open: el gesto ya está completo en el fotograma 0
   // movimiento de dibujos (19-12-2026): la pose nueva sale desde la del beat anterior (o desde estar de pie), con muelle
   const prevKit = prv ? person3d(prv.gr, 0)?.outfit?.kind : undefined;
-  const hero = hero0 ? { ...hero0, don: !!hero0.hat && !shot?.extra && DON.test(saysOf(cur.b as Record<string, unknown>)) || undefined, from: (prv ? person3d(prv.gr, 0)?.pose : undefined) ?? "stand", fromNth: prv ? person3d(prv.gr, 0)?.nth : undefined, fromBt: prv && prv.bg === cur.bg ? worldT - prv.gAt : undefined,   // el gesto anterior, tal como iba (Body.blended)
+  const heldBefore = prv ? person3d(prv.gr, 0)?.prop : undefined;
+  const hero = hero0 ? { ...hero0, newProp: !!hero0.prop && (hero0.prop !== heldBefore || propNamed(cur.gr, cur.b as Record<string, unknown>)) || undefined, don: !!hero0.hat && !shot?.extra && DON.test(saysOf(cur.b as Record<string, unknown>)) || undefined, from: (prv ? person3d(prv.gr, 0)?.pose : undefined) ?? "stand", fromNth: prv ? person3d(prv.gr, 0)?.nth : undefined, fromBt: prv && prv.bg === cur.bg ? worldT - prv.gAt : undefined,   // el gesto anterior, tal como iba (Body.blended)
     poof: prv && (hero0.outfit?.kind ?? "") !== (prevKit ?? "") ? bt : undefined } : hero0;   // ¡puf! al cambiar de traje
   const anchor = cover && hero && camMove !== "face"
     ? personOnSet(cur.bg, worldT, cur.b.extras?.length ? 0.5 : hero.fx, personSize(cur.gr)) : null;

@@ -163,7 +163,7 @@ export const hammerUp = (bt: number) => { const c = (Math.max(0, bt) * HAMMER_HZ
  *  en los planos medios no se veían; hablando, el brazo del objeto se estiraba hacia un lado, y el micro y el megáfono no se acercaban a la
  *  boca. Ahora lo lleva con el codo doblado delante de la barriga, la otra mano gesticula, y al micro se le habla. Lo que cuelga (bolsas,
  *  regadera, caña, luces) sigue colgando. */
-const HANG_LOW = new Set(["bag", "trash_bag", "string_lights", "watering_can", "fishing_rod", "pbank", "flag", "sign", "bat", "ruler", "clipboard", "selfie", "banana"]);
+const HANG_LOW = new Set(["bag", "trash_bag", "watering_can", "fishing_rod", "catch_net", "pbank", "flag", "sign", "bat", "ruler", "clipboard", "selfie", "banana"]);
 export const SPEAK_PROPS = new Set(["mic", "megaphone"]), SPEAK_POSES = new Set(["talk", "stand", "shrug", "point", "scream", "laugh", "look"]);
 const HELD_FLAT = new Set(["smartphone", "phone", "phone_light", "phone_dead", "card", "scanner", "paddle", "diploma"]);   // siguen a la mano: algo más bajos, para que se les vea la cara
 export function holdOne({ p, q, t, e, open }: H, ps: string) {
@@ -383,3 +383,16 @@ export function duo(h: H, ps: string): { body: () => number; hands: () => void }
   return { body: () => { h.q.body.rotation.y = mix(h.p.turn ?? 0, d.sd * yaw, d.k); return D.body?.(d) || 0; }, hands: () => { duoOf(h); D.hands(d); } };
 }
 export { fold as laughFold };
+
+/** EL QUE ESTÁ SENTADO TAMBIÉN REACCIONA (25-12-2026: en la mesa, la clase o la sala de juntas, «everyone cheers» y los sentados seguían con las manos en las rodillas; el que «bailaba»,
+ *  tumbado encima de la mesa). Con el culo en la silla: brazos arriba, palmas, risa con palmada en la rodilla, dedo que señala o manos a la cabeza. Devuelve la cabezada y sus manos. */
+const SEAT_DO: Record<string, string> = { cheer: "cheer", dance: "cheer", flex: "cheer", dance_cup: "cup", toast: "cup", laugh: "laugh", laugh_cup: "laugh", laugh_coffee: "laugh", clap: "clap", point: "point", panic: "panic", papers_drop: "panic", popcorn_drop: "panic", cup_drop: "panic" };
+export function seatedAct(role: string, [LA, RA]: [Arm, Arm], t: number, bt: number, i: number): { nod: number; hands: [Arm, number, Grip, number, number, number][] } | null {
+  const a = SEAT_DO[role]; if (!a) return null; const u = Math.min(1, Math.max(0, (bt - 0.06 * (i % 4)) / 0.28)), k = u * u * (3 - 2 * u), out = V(1, -0.35, -0.2), w = (sd: number) => 0.5 + 0.5 * Math.sin(t * 6.2 + 0.8 * sd + i * 1.7), cup = /cup|coffee|toast/.test(role) && a !== "panic";
+  if (a === "cheer") { handTo(LA, V(-0.45, 1.0 + 0.17 * w(-1), 0.2), -1, k, out); handTo(RA, V(0.45, 1.0 + 0.17 * w(1), 0.2), 1, k, out); return { nod: -0.1, hands: [[LA, -1, "fist", 0, 0, 1], [RA, 1, "fist", 0, 0, 1]] }; }
+  if (a === "cup") { handTo(RA, V(0.42, 0.92 + 0.08 * w(1), 0.34), 1, k, out); return { nod: -0.08, hands: [] }; }
+  if (a === "clap") { const o = 0.03 + 0.15 * Math.abs(Math.sin(t * 8 + i)); handTo(LA, V(-o, 0.56, 0.44), -1, k, out); handTo(RA, V(o, 0.58, 0.44), 1, k, out); return { nod: 0, hands: [[LA, -1, "flat", -1, 0.2, 0], [RA, 1, "flat", -1, 0.2, 0]] }; }
+  if (a === "laugh") { const slap = Math.abs(Math.sin(t * 4.6 + i)); if (!cup) handTo(RA, V(0.08, 0.3, 0.38), 1, k, out); handTo(LA, V(-0.3, 0.06 + 0.2 * slap, 0.46), -1, k, out); return { nod: 0.12 + 0.05 * Math.sin(t * 15 + i), hands: [[LA, -1, "flat", 0, -1, 0], [RA, 1, "open", 0, 0, -1]] }; }
+  if (a === "point") { handTo(RA, V(0.24, 0.72 + 0.03 * w(1), 0.6), 1, k, out); return { nod: 0, hands: [] }; }
+  const f = 0.02 * Math.sin(t * 17 + i); handTo(LA, V(-0.37 + f, 1.12, 0.18), -1, k, out); handTo(RA, V(0.37 + f, 1.12, 0.18), 1, k, out); return { nod: 0.06 * Math.sin(t * 13), hands: [[LA, -1, "open", -1, 0, 0], [RA, 1, "open", -1, 0, 0]] };
+}

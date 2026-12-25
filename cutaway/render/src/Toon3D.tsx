@@ -51,11 +51,11 @@ import { dressStage, filmArm, readArms, STAGE_PROP, stageArms, stageDo, stageHan
 import { CAR_ACT, carSpec, dressCar } from "./CaricatureCast";
 import { celOutfits } from "./Outfits";
 import { celRide, gripRide, RIM, type Ride } from "./Rides";
-import { carryOffset, FALL_AT, FREE_HANDS, handTo, handWorld, HOP_W, JAB_T0, jabHit, mouthFor, POLE_GRIP, rocked, SHOVE_AT, SNEAK_W, SOLO, SPEAK_POSES, SPEAK_PROPS } from "./Gestures";
+import { carryOffset, FALL_AT, FREE_HANDS, handTo, handWorld, HOP_W, JAB_T0, jabHit, mouthFor, POLE_GRIP, rocked, seatedAct, SHOVE_AT, SNEAK_W, SOLO, SPEAK_POSES, SPEAK_PROPS } from "./Gestures";
 import { cornField } from "./Pieces";
 import { heady } from "./Kin";
 import type { SkySpec } from "./Sky";
-import { headSpot, frameCast, followIn, BIG, keepBrowsClear, keepHeadsBelowTitle, liftTexts, setWideFrame, punchIn, TITLE_CARD_SAFE_Y, OVERLAY_SAFE_Y, noCaptions, NOCAP_K, PUNCH, PUNCH_TWO, AGAIN_ONE, AGAIN_TWO, CLOSE_ONE, FULL_FIGURE, closeOn, closeOnBox, centerHead, closeOnTwo, headAt, reactor, singleZoom } from "./Framing";
+import { headSpot, frameCast, followIn, BIG, keepBrowsClear, keepHeadsBelowTitle, liftTexts, setWideFrame, punchIn, TITLE_CARD_SAFE_Y, OVERLAY_SAFE_Y, noCaptions, NOCAP_K, PUNCH, PUNCH_TWO, AGAIN_ONE, AGAIN_TWO, CLOSE_ONE, FULL_FIGURE, closeOn, zoomSeeing, closeOnBox, centerHead, closeOnTwo, headAt, reactor, singleZoom } from "./Framing";
 import { buildJets, flyLift, flyTilt } from "./Flight";
 import { CAR_YAW, jiggle, hatPass, setHatKit, OVER_INK, buildPow, SMASH_AT, buildBirds, buildStepDust, buildClones, buildCostumes, BOOM_AT, buildBoom, buildShock, buildSoul, buildStream, buildStink, buildFeetFx, buildBreach, buildDustCloud, buildSweat, buildThink, buildZap, STREAMS, sweatOn, buildCrack, buildDizzy, buildEmanata, buildFireworks, buildMotes, buildPoof, buildRide, buildSmash, buildSpeed, cartoonPass, crackAt, dizzyOn, headWorld, popScale, takePass, setTakeNear, throwArc, throwHit, THROW_AT } from "./Cartoon";
 import { has, cutFix } from "./upgrades";
@@ -3033,7 +3033,7 @@ export const TOON_SETS = Object.keys(SETS);
 // (ojos, cejas y boca que habla con la voz).
 export type Outfit = { kind?: "jersey" | "hero" | "hero_plus" | "armor" | "bowtie"; c1?: string; c2?: string; num?: string; scarf?: boolean };
 const POLE_R = 1.9;   // radio de la vuelta a la farola: de los pies a la farola, con los brazos estirados
-export type Person3D = { /** cuántas veces ha salido ya este gesto en el vídeo y por dónde empieza a variar (Attitudes.ts) */ nth?: number; vs?: number; fromNth?: number; /** ahora habla el otro */ mute?: boolean; fx: number; pose: string; mood: string; prop?: string; bt: number; fromBt?: number; nib?: boolean; size?: number; scale?: number; lights?: boolean; pole?: boolean; holds?: boolean; face?: number; outfit?: Outfit;
+export type Person3D = { /** cuántas veces ha salido ya este gesto en el vídeo y por dónde empieza a variar (Attitudes.ts) */ nth?: number; vs?: number; fromNth?: number; /** ahora habla el otro */ mute?: boolean; /** lo que lleva en la mano sale ahora por primera vez (o la frase lo nombra) */ newProp?: boolean; fx: number; pose: string; mood: string; prop?: string; bt: number; fromBt?: number; nib?: boolean; size?: number; scale?: number; lights?: boolean; pole?: boolean; holds?: boolean; face?: number; outfit?: Outfit;
   path?: [number, number][]; dur?: number; heading?: number; dist?: number; gaitK?: number; pair?: number; gap?: number; wrap?: number; dz?: number; dy?: number; knock?: number; don?: boolean; fixed?: boolean; turn?: number;
   dir?: number; from?: string; glance?: string; cues?: [number, string][]; listen?: [number, string][]; pauses?: number[]; hat?: string; think?: string; take?: string; belly?: BellySpec; ride?: string; poof?: number; sign?: string; pov?: boolean; sides?: { left: string; right: string; talk?: string }; pants?: string; gait?: string; fly?: string };   // pose del beat anterior: la nueva se alcanza desde ella con un muelle (19-12-2026, movimiento de dibujos)
 const RIG: Record<string, [number, number, number, number, number, number]> = {   // brazo izq (hombro, codo), brazo der, inclinación cabeza, agacharse
@@ -3417,7 +3417,7 @@ export function propInLeft(pose: string, moving = false, prop?: string): boolean
  *  con él: al levantar el brazo, la bandeja del pavo, el vaso o la hamburguesa quedaban boca abajo. Los de UPRIGHT se mantienen derechos
  *  en el mundo se mueva como se mueva el brazo; los que se empuñan (bandera, micro, móvil, pala…) siguen a la mano. */
 export const FOLLOW_HAND = new Set(["flag", "megaphone", "paddle", "mic", "smartphone", "phone", "phone_light", "phone_dead", "card", "scanner", "ruler", "banana", "diploma",
-  "string_lights", "pbank", "selfie", "bat", "sign", "clipboard", "duct_tape", "hammer"]);
+  "pbank", "selfie", "bat", "sign", "clipboard", "duct_tape", "hammer"]);
 /** CÓMO SE TUMBA CADA COSA al sujetarla derecha: el perrito va atravesado (no de pie como un palo) y el taco enseña su cara, no el canto. */
 const ON_PALM: Record<string, number> = { cookies: 0.075, sample_tray: 0.062, turkey: 0.112, ham: 0.082, notepad: 0.1 };   /* la libreta, por el borde de abajo: los dedos atravesaban la hoja */    // cuánto sube cada plato para quedar encima de la mano (con dedos se veían asomar por en medio de las galletas)
 const UP_BASE: Record<string, [number, number, number]> = { hotdog: [0, 0, Math.PI / 2], taco: [0, Math.PI / 2, 0],
@@ -3502,7 +3502,7 @@ export function uprightProps(root: THREE.Object3D, t = 0) {
       const ek = o.userData.earK as number; head.updateWorldMatrix(true, false);
       o.getWorldPosition(UP_W); const side = head.worldToLocal(UP_T.copy(UP_W)).x >= 0 ? 1 : -1;
       UP_T.set(EAR_AT[0] * side, EAR_AT[1], EAR_AT[2]); head.localToWorld(UP_T); UP_W.lerp(UP_T, ek); o.position.copy(o.parent!.worldToLocal(UP_W));
-      head.getWorldQuaternion(UP_Q).multiply(UP_H.setFromEuler(UP_E.set(0, side * 1.0, -side * 0.22, "YXZ"))); o.parent!.getWorldQuaternion(UP_P);
+      head.getWorldQuaternion(UP_Q).multiply(UP_H.setFromEuler(UP_E.set(0, side * 1.0 + Math.PI, side * 0.22, "YXZ"))); o.parent!.getWorldQuaternion(UP_P);
       o.quaternion.copy(o.userData.q0 as THREE.Quaternion).slerp(UP_P.invert().multiply(UP_Q), ek); }
     else o.quaternion.copy(o.userData.q0 as THREE.Quaternion);
     if (k > 0 && head) {
@@ -3532,10 +3532,10 @@ export function uprightProps(root: THREE.Object3D, t = 0) {
       UP_W.y += JOLT_UP * jolt; o.position.copy(o.parent!.worldToLocal(UP_W));
     }
   }
-  const held = list.find((o) => o.visible); if (held && root.userData.heldTrack) { held.getWorldPosition(HELD_AT); heldOn = true; }
+  const held = list.find((o) => o.visible); if (held && root.userData.heldTrack) { held.getWorldPosition(HELD_AT); heldOn = true; heldObj = held; }
 }
 /** Dónde está, en el mundo, el objeto que lleva el protagonista (para el plano corto del objeto). */
-export const HELD_AT = new THREE.Vector3(); let heldOn = false, heldEats = false;
+export const HELD_AT = new THREE.Vector3(); let heldOn = false, heldEats = false, heldObj: THREE.Object3D | null = null;
 /** Poses cuyo gesto hace SIEMPRE el brazo derecho (actArms): el objeto va en esa mano. Antes se elegía la mano por la pose de reposo y,
  *  comiendo, la hamburguesa se quedaba en la cadera en la otra mano mientras el puño vacío subía a la boca (23-12-2026). */
 export const RIGHT_HAND = new Set(["eat", "drink", "phone", "give", "grab", "write", "throw", "thumbs_up", "salute", "punch"]);
@@ -3926,7 +3926,14 @@ function paddleMesh(k: Kit, parent: THREE.Object3D, y: number) {
   const rim = new THREE.Mesh(new THREE.TorusGeometry(0.085, 0.011, 8, 24), T(0xf4f4f2)); rim.position.y = -0.15; rim.scale.y = 1.2; g.add(rim);
   return g;
 }
-function commonProps(k: Kit, el: THREE.Object3D, y = -0.36) {
+/** Hasta dónde llega el CUERPO (25-12-2026): la caja contaba también los cincuenta objetos guardados en la mano, y la punta de la caña de pescar encogía a media familia: el jefe y el
+ *  padre medían 1,63 m al hablar y 1,80 m en el grupo; la novia, 1,59 en vez de 1,70. */
+export function bodyTop(root: THREE.Object3D, skip: Set<THREE.Object3D>): number {
+  const box = new THREE.Box3(), one = new THREE.Box3(); root.updateMatrixWorld(true);
+  const walk = (o: THREE.Object3D) => { if (skip.has(o)) return; const g = (o as THREE.Mesh).geometry as THREE.BufferGeometry | undefined; if (g) { if (!g.boundingBox) g.computeBoundingBox(); box.union(one.copy(g.boundingBox!).applyMatrix4(o.matrixWorld)); } o.children.forEach(walk); };
+  walk(root); return box.max.y;
+}
+function commonProps(k: Kit, el: THREE.Object3D, y = -0.36, sd = 1) {
   const g = (z = 0.08) => k.group(0, y, z, el);
   const burger = g(); HP.burger(k, burger);
   burger.position.y -= 0.06;   // de lado: se ven las capas
@@ -3952,19 +3959,17 @@ function commonProps(k: Kit, el: THREE.Object3D, y = -0.36) {
   const solo = g(0.09); solo.rotation.z = Math.PI; k.cyl(0.05, 0.038, 0.12, 0xd6262e, 0, 0.04, 0, solo, 16); k.cyl(0.051, 0.051, 0.012, 0xf4f4f2, 0, 0.1, 0, solo, 16);
   // acciones narradas (19-12-2026): caja del anillo abierta, diploma enrollado y micrófono
   const ring = g(0.09); k.box(0.09, 0.06, 0.08, 0xc8283a, 0, 0, 0, 0.02, ring); const rg = new THREE.Mesh(new THREE.TorusGeometry(0.03, 0.009, 8, 18), T(0xf2c84a, 0.35)); rg.position.y = 0.06; ring.add(rg); k.ball(0.016, 0xe8f6ff, 0, 0.092, 0, ring);
-  const diploma = g(0.08); k.cyl(0.026, 0.026, 0.24, 0xfaf6e8, 0, 0, 0, diploma, 12).rotation.z = Math.PI / 2; k.cyl(0.029, 0.029, 0.03, 0xc8282e, 0, 0, 0, diploma, 12).rotation.z = Math.PI / 2;
+  const diploma = g(0.08); HP.diploma(k, diploma);
   const mic = g(0.08); mic.rotation.z = Math.PI; k.cyl(0.03, 0.02, 0.2, 0xd6262e, 0, -0.01, 0, mic, 16); k.cyl(0.036, 0.036, 0.03, 0xffc83a, 0, 0.095, 0, mic, 16); k.ball(0.062, 0xdfe4ec, 0, 0.145, 0, mic);   // rojo, dorado y plata (25-12-2026: era negro y en la mano negra del mapache no se veía)
   const wallet = g(0.08); k.box(0.24, 0.16, 0.05, 0x8a4a22, 0, -0.01, 0, 0.02, wallet); k.box(0.2, 0.06, 0.02, 0x3aa85a, 0.0, 0.085, 0, 0.004, wallet); k.box(0.16, 0.05, 0.016, 0xffd23a, 0.01, 0.1, 0.012, 0.004, wallet); k.box(0.245, 0.012, 0.056, 0x5e2f14, 0, 0.035, 0, 0.004, wallet); k.ball(0.014, 0xffc83a, 0.1, -0.02, 0.028, wallet);
   const ball = g(0.11); k.ball(0.12, 0xe8761a, 0, 0, 0, ball); [0, Math.PI / 2].forEach((r) => { const l = k.mesh(new THREE.TorusGeometry(0.121, 0.006, 6, 24), 0x1d1d22, 0, 0, 0, 0.002, ball); l.rotation.y = r; });
   const football = g(0.1); HP.football(k, football);
-  const smartphone = g(0.09); k.box(0.075, 0.15, 0.012, 0x1d1d22, 0, 0, 0.0, 0.01, smartphone); k.box(0.064, 0.13, 0.004, 0x5ac8fa, 0, 0, 0.008, 0.002, smartphone);
-  const phone_light = g(0.09); { k.box(0.085, 0.17, 0.014, 0x1d1d22, 0, 0, 0, 0.01, phone_light); k.box(0.072, 0.15, 0.004, 0x3a4a6a, 0, 0, 0.009, 0.002, phone_light);   // móvil con la LINTERNA encendida (24-12-2026): luz blanca y un cono de luz
-    k.ball(0.022, 0xffffff, 0, 0.06, -0.012, phone_light);   // sin cono (24-12-2026: lavaba el cuerpo de Earl); destello con halo que se lee de lejos
-    const glow = new THREE.Mesh(new THREE.SphereGeometry(0.05, 12, 8), new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false })); glow.position.set(0, 0.06, -0.02); phone_light.add(glow);
-    const halo = new THREE.Mesh(new THREE.SphereGeometry(0.07, 14, 10), new THREE.MeshBasicMaterial({ color: 0xfff3c4, transparent: true, opacity: 0.35, depthWrite: false, toneMapped: false })); halo.position.copy(glow.position); halo.userData.air = true; phone_light.add(halo);
-    const beam = new THREE.Mesh(new THREE.ConeGeometry(0.2, 0.75, 20, 1, true), new THREE.MeshBasicMaterial({ color: 0xfff6d8, transparent: true, opacity: 0.3, depthWrite: false, toneMapped: false, side: THREE.DoubleSide })); beam.rotation.x = Math.PI / 2; beam.position.set(0, 0.06, -0.42); beam.userData.air = true; phone_light.add(beam); phone_light.userData.beam = beam; }
-  const phone_dead = g(0.09); { k.box(0.085, 0.17, 0.014, 0x1d1d22, 0, 0, 0, 0.01, phone_dead); k.box(0.072, 0.15, 0.004, 0x0a0a0c, 0, 0, 0.009, 0.002, phone_dead);   // móvil sin batería: pantalla negra con la pila roja vacía
-    k.box(0.036, 0.018, 0.002, 0xd6262e, 0, 0.0, 0.012, 0.001, phone_dead); k.box(0.006, 0.008, 0.002, 0xd6262e, 0.021, 0.0, 0.012, 0.001, phone_dead); }
+  const smartphone = g(0.09); HP.phone(k, smartphone, "on");
+  const phone_light = g(0.09); { HP.phone(k, phone_light, "light");   // móvil con la LINTERNA encendida (24-12-2026): destello con halo que se lee de lejos y un cono de luz
+    const glow = new THREE.Mesh(new THREE.SphereGeometry(0.05, 12, 8), new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false })); glow.position.set(0, 0.075, -0.024); phone_light.add(glow);
+    const halo = new THREE.Mesh(new THREE.SphereGeometry(0.075, 14, 10), new THREE.MeshBasicMaterial({ color: 0xfff3c4, transparent: true, opacity: 0.35, depthWrite: false, toneMapped: false })); halo.position.copy(glow.position); halo.userData.air = true; phone_light.add(halo);
+    const beam = new THREE.Mesh(new THREE.ConeGeometry(0.2, 0.75, 20, 1, true), new THREE.MeshBasicMaterial({ color: 0xfff6d8, transparent: true, opacity: 0.3, depthWrite: false, toneMapped: false, side: THREE.DoubleSide })); beam.rotation.x = Math.PI / 2; beam.position.set(0, 0.075, -0.42); beam.userData.air = true; phone_light.add(beam); phone_light.userData.beam = beam; }
+  const phone_dead = g(0.09); HP.phone(k, phone_dead, "dead");   // sin batería: pantalla negra con la pila roja vacía
   const mushroom = g(0.1); k.cyl(0.028, 0.035, 0.09, 0xf4ecd8, 0, -0.02, 0, mushroom, 10); const mc = new THREE.Mesh(new THREE.SphereGeometry(0.07, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2), T(0x3ad6c8, 0.6)); mc.position.y = 0.025; mc.scale.y = 0.8; mushroom.add(mc);
   const duct_tape = g(0.1); HP.ductTape(k, duct_tape);
   const fries = g(0.1); k.box(0.11, 0.1, 0.06, 0xd6262e, 0, -0.03, 0, 0.012, fries);   // patatas fritas en su cucurucho (23-12-2026)
@@ -3984,10 +3989,9 @@ function commonProps(k: Kit, el: THREE.Object3D, y = -0.36) {
   const trash_bag = g(0.1); k.ball(0.17, 0x1d1d22, 0, -0.22, 0, trash_bag).scale.set(1, 1.15, 0.9); k.ball(0.05, 0x1d1d22, 0, -0.03, 0, trash_bag).scale.set(1, 1.6, 1);
   [[-0.03, 0.03], [0.03, 0.025]].forEach(([x, y]) => { const e = k.ball(0.035, 0x2a2a30, x, y, 0, trash_bag); e.scale.set(0.6, 1.4, 0.6); e.rotation.z = x * 12; });
   k.box(0.08, 0.06, 0.02, 0xf2d23a, 0.1, -0.24, 0.15, 0.005, trash_bag);   // un calcetín amarillo que asoma
-  const card = g(0.09); k.box(0.13, 0.085, 0.006, 0x2a6ad6, 0, 0.02, 0, 0.008, card); k.box(0.13, 0.018, 0.007, 0xd6262e, 0, 0.045, 0, 0.002, card); k.box(0.04, 0.03, 0.007, 0xf2c84a, -0.035, 0.005, 0.001, 0.003, card);
+  const card = g(0.09); HP.card(k, card);
   const scanner = g(0.08); HP.scanner(k, scanner);
-  const string_lights = g(0.06); { const cs = [0xff3a3a, 0x3ad06a, 0xffd23a, 0x3a8aff, 0xff7ad0]; for (let q = 0; q < 14; q++) { const yy = -0.05 - q * 0.05, xx = 0.05 * Math.sin(q * 0.9);
-    k.cyl(0.004, 0.004, 0.055, 0x2a5a2a, xx, yy, 0, string_lights, 5); const bl = k.ball(0.02, cs[q % 5], xx + 0.02, yy, 0.01, string_lights); bl.scale.set(0.8, 1.3, 0.8); (bl as THREE.Mesh).material = new THREE.MeshBasicMaterial({ color: cs[q % 5] }); } }
+  const string_lights = g(0.06); HP.stringLights(k, string_lights);
   const mug = g(0.1); k.cyl(0.055, 0.05, 0.12, 0xd6262e, 0, 0.02, 0, mug, 16); k.cyl(0.05, 0.05, 0.01, 0x6a3a1e, 0, 0.08, 0, mug, 16); [0, 1, 2].forEach((q) => k.ball(0.016, 0xffffff, -0.018 + q * 0.018, 0.09, 0.01 * (q - 1), mug));
   k.mesh(new THREE.TorusGeometry(0.03, 0.01, 6, 12), 0xd6262e, 0.06, 0.02, 0, 0.004, mug);
   const sample_tray = g(0.1); k.cyl(0.15, 0.15, 0.012, 0xb8bcc4, 0, -0.05, 0, sample_tray, 22);   // bandeja de muestras: vasitos y albóndigas con palillo
@@ -3999,9 +4003,7 @@ function commonProps(k: Kit, el: THREE.Object3D, y = -0.36) {
   const book = g(0.08); { const cv = k.box(0.2, 0.26, 0.03, 0xd6262e, 0, 0, 0, 0.01, book); void cv; k.box(0.18, 0.24, 0.032, 0xfbf6e8, 0.004, 0, 0.002, 0.005, book); k.box(0.1, 0.05, 0.005, 0xffd23a, 0, 0.05, 0.018, 0.002, book); }   // libro de cuentos (23-12-2026)
   const watering_can = g(0.1); { k.cyl(0.08, 0.09, 0.16, 0x3a9a4a, 0, 0, 0, watering_can, 16); const sp = k.cyl(0.012, 0.02, 0.22, 0x3a9a4a, 0.12, 0.04, 0, watering_can, 8); sp.rotation.z = -1.0; k.cyl(0.03, 0.02, 0.03, 0x2a7a3a, 0.21, 0.1, 0, watering_can, 10);
     k.mesh(new THREE.TorusGeometry(0.06, 0.012, 6, 14, Math.PI), 0x2a7a3a, -0.02, 0.1, 0, 0.004, watering_can); }   // regadera
-  const fishing_rod = g(0.04); { const rg = k.group(0, 0.02, 0, fishing_rod); rg.rotation.x = 0.85; k.cyl(0.026, 0.042, 1.4, 0xb8743a, 0, 0.7, 0, rg, 10); k.cyl(0.045, 0.045, 0.3, 0x1d1d22, 0, 0.12, 0, rg, 10);   // caña gruesa con mango
-    const rl = k.cyl(0.06, 0.06, 0.06, 0xc9c9cf, 0.06, 0.3, 0, rg, 14); rl.rotation.z = Math.PI / 2; const ty = 0.02 + 1.4 * Math.cos(0.85), tz = 1.4 * Math.sin(0.85);
-    k.cyl(0.005, 0.005, 0.7, 0xf4f4f2, 0, ty - 0.35, tz, fishing_rod, 4); k.ball(0.045, 0xd6262e, 0, ty - 0.72, tz, fishing_rod); k.ball(0.04, 0xf4f4f2, 0, ty - 0.68, tz, fishing_rod).scale.y = 0.6; }   // caña de pescar con carrete y sedal
+  const fishing_rod = g(0.04); HP.fishingRod(k, fishing_rod, sd);
   const gift = g(0.2); gift.scale.setScalar(0.6); HP.gift(k, gift);   // el regalo de la abuela: caja roja con tapa y lazo dorado
   // muslo de pavo y galleta sueltos (23-12-2026): lo que come quien prueba el pavo o las galletas de otro (antes sacaba una hamburguesa)
   const drumstick = g(0.09); k.ball(0.07, 0xa85a22, 0, 0.05, 0, drumstick).scale.set(1, 1.35, 1); k.cyl(0.018, 0.018, 0.13, 0xf2ead8, 0, -0.08, 0, drumstick, 8); k.ball(0.028, 0xf2ead8, 0, -0.15, 0, drumstick);
@@ -4018,10 +4020,8 @@ function commonProps(k: Kit, el: THREE.Object3D, y = -0.36) {
   const fruitcake = g(0.13); { k.cyl(0.15, 0.165, 0.13, 0x7a3e1c, 0, 0, 0, fruitcake, 20); k.cyl(0.152, 0.152, 0.03, 0xfff3e0, 0, 0.07, 0, fruitcake, 20); [0xd6262e, 0x2ab04a, 0xffc02a, 0xd6262e, 0x2ab04a, 0xffc02a].forEach((c, i) => { const a = i / 6 * 6.283; k.ball(0.028, c, Math.cos(a) * 0.09, 0.095, Math.sin(a) * 0.09, fruitcake); k.ball(0.02, c, Math.cos(a + 0.5) * 0.158, 0.0 + 0.03 * (i % 2 ? 1 : -1), Math.sin(a + 0.5) * 0.158, fruitcake); }); }
   const tiny_shirt = g(0.09); k.box(0.17, 0.18, 0.03, 0x2a9a5a, 0, 0, 0, 0.02, tiny_shirt); [-1, 1].forEach((sd) => { const m = k.box(0.09, 0.07, 0.03, 0x2a9a5a, sd * 0.11, 0.055, 0, 0.012, tiny_shirt); m.rotation.z = sd * -0.5; }); k.box(0.06, 0.015, 0.034, 0xffffff, 0, 0.085, 0, 0.004, tiny_shirt); k.box(0.1, 0.04, 0.034, 0xffd23a, 0, 0, 0.001, 0.004, tiny_shirt);
   const lint = g(0.12); [[0, 0, 0.12], [0.09, 0.03, 0.08], [-0.09, 0.02, 0.085], [0.02, 0.09, 0.08], [-0.03, -0.08, 0.075]].forEach(([x, y, r]) => k.ball(r, 0xb8b4c4, x, y, 0, lint)); [-0.035, 0.035].forEach((x) => { k.ball(0.028, 0xffffff, x, 0.03, 0.11, lint); k.ball(0.013, 0x1d1d22, x, 0.028, 0.135, lint); });
-  const catch_net = g(0.1); { k.cyl(0.016, 0.016, 0.85, 0x8a5a34, 0, 0.12, 0, catch_net, 8); const hp = k.mesh(new THREE.TorusGeometry(0.17, 0.016, 8, 24), 0xc8ccd4, 0, 0.71, 0, 0.004, catch_net); void hp; for (let i = -2; i <= 2; i++) { const L = 2 * Math.sqrt(Math.max(0.001, 0.0289 - (i * 0.055) ** 2)); k.box(0.007, L, 0.007, 0xf4f4f2, i * 0.055, 0.71, 0, 0, catch_net); k.box(L, 0.007, 0.007, 0xf4f4f2, 0, 0.71 + i * 0.055, 0, 0, catch_net); } }   // red de la perrera
-  const meatball = g(0.12); { k.ball(0.108, 0xa85a2a, 0, 0, 0, meatball); [[-0.05, 0.05, 0.08], [0.06, 0.02, 0.086], [-0.015, -0.06, 0.085], [0.03, 0.085, 0.05], [-0.075, -0.02, 0.07]].forEach(([x, y, z], q) => k.ball(0.015, q % 2 ? 0x4caf50 : 0x6e3517, x, y, z, meatball));   // albóndiga congelada en su bloque de hielo (24-12-2026: el hielo era tan opaco que se leía como una bola gris)
-    const ic = k.box(0.25, 0.25, 0.25, 0x7fd4ff, 0, 0, 0, 0.02, meatball), im = (ic.material as THREE.MeshStandardMaterial).clone(); im.transparent = true; im.opacity = 0.16; im.depthWrite = false; ic.material = im; ic.renderOrder = 2;
-    [-0.11, 0.11].forEach((q) => { k.box(0.012, 0.2, 0.012, 0xe6f7ff, q, 0, 0.11, 0.003, meatball); k.box(0.2, 0.012, 0.012, 0xe6f7ff, 0, q, 0.11, 0.003, meatball); }); [[-0.07, 0.05], [-0.04, 0.05]].forEach(([x, q]) => { const l = k.box(0.014, 0.1 + q * 0.4, 0.004, 0xffffff, x, 0.045, 0.127, 0.001, meatball); l.rotation.z = -0.5; }); }
+  const catch_net = g(0.1); HP.catchNet(k, catch_net, sd);   // red de la perrera
+  const meatball = g(0.12); HP.frozenMeatball(k, meatball);   // albóndiga congelada en su bloque de hielo
   const pizza_box = g(0.13); { k.box(0.42, 0.06, 0.42, 0xe8cfa0, 0, 0, 0.1, 0.012, pizza_box); k.box(0.43, 0.012, 0.43, 0xd8b684, 0, 0.033, 0.1, 0.006, pizza_box); k.cyl(0.13, 0.13, 0.006, 0xd6262e, 0, 0.042, 0.1, pizza_box, 24); k.box(0.3, 0.035, 0.006, 0xd6262e, 0, 0, 0.314, 0.003, pizza_box); }   // caja de pizza
   const candle = g(0.09); HP.candle(k, candle); const match = g(0.08); HP.match(k, match); const hammer = g(0.06); HP.hammer(k, hammer); const salt = g(0.09); HP.salt(k, salt);
   const three_sweater = g(0.16); { const R3 = 0xc8202c, W3 = 0xffffff; k.box(0.3, 0.34, 0.05, R3, 0, 0, 0, 0.03, three_sweater); [[-0.2, 0.02, -0.55], [0.2, 0.02, 0.55]].forEach(([x, y, r]) => { const m = k.box(0.09, 0.3, 0.05, R3, x, y, 0, 0.02, three_sweater); m.rotation.z = r; const c = k.box(0.095, 0.045, 0.055, W3, x + Math.sin(r) * 0.14, y - Math.cos(r) * 0.14, 0, 0.01, three_sweater); c.rotation.z = r; }); const m3 = k.box(0.09, 0.26, 0.05, R3, 0.02, 0.27, 0, 0.02, three_sweater); m3.rotation.z = -0.15; k.box(0.095, 0.045, 0.055, W3, 0.04, 0.4, 0, 0.01, three_sweater); for (let i = 0; i < 7; i++) { k.box(0.025, 0.025, 0.012, i % 2 ? W3 : 0x2a8a4a, -0.12 + i * 0.04, 0.06, 0.028, 0.002, three_sweater); k.box(0.025, 0.025, 0.012, i % 2 ? 0x2a8a4a : W3, -0.12 + i * 0.04, -0.03, 0.028, 0.002, three_sweater); } k.box(0.3, 0.04, 0.055, W3, 0, -0.155, 0, 0.01, three_sweater); }   // jersey de la abuela con tres mangas
@@ -4197,14 +4197,13 @@ function buildEarl3D(k: Kit) {
     const flag = k.group(0, -0.33, 0.05, A.el); k.cyl(0.014, 0.014, 0.9, 0x8a6a3a, 0, -0.1, 0, flag);
     const f = label(k, [""], 0.5, 0.3, "#d6262e", "#fff", 0, 0, 0); f.removeFromParent(); f.position.set(0.26, -0.42, 0); f.rotation.z = Math.PI; flag.add(f);
     const st = label(k, ["★★★"], 0.2, 0.15, "#2a3f8a", "#ffffff", 0, 0, 0); st.removeFromParent(); st.position.set(0.11, -0.5, 0.002); st.rotation.z = Math.PI; flag.add(st);
-    const phone = k.group(0, -0.36, 0.06, A.el); k.box(0.075, 0.15, 0.01, 0x1d1d22, 0, 0, 0, 0.004, phone);
-    const scr = label(k, ["1%"], 0.064, 0.13, "#d6262e", "#ffffff", 0, 0, 0); scr.removeFromParent(); scr.position.set(0, 0, 0.006); scr.rotation.z = Math.PI; phone.add(scr);
+    const phone = k.group(0, -0.36, 0.09, A.el); HP.phone(k, phone, "on");
     const pbank = k.group(0, -0.36, 0.07, A.el); k.box(0.08, 0.14, 0.028, 0x2a6ad6, 0, 0, 0, 0.008, pbank); k.ball(0.008, 0x3aff7a, 0.02, -0.05, 0.015, pbank).material = T(0x3aff7a, 0.9);
     k.cyl(0.004, 0.004, 0.25, 0xffffff, 0, 0.18, 0, pbank, 4);
     const banana = k.group(0, -0.36, 0.07, A.el); const bb = k.mesh(new THREE.TorusGeometry(0.1, 0.026, 8, 12, 2.0), 0xffd23a, 0, 0.05, 0, 0.01, banana); bb.rotation.set(0, Math.PI / 2, 2.2); banana.scale.setScalar(1.7);
     const ruler = k.group(0, -0.36, 0.07, A.el); k.box(0.035, 0.32, 0.008, 0xf2d24a, 0, -0.1, 0, 0.003, ruler);   // regla de 30 cm (vídeo de la HOA)
     for (let q = 0; q < 6; q++) k.box(0.014, 0.003, 0.01, 0x1d1d22, 0.008, -0.24 + q * 0.05, 0.002, 0.001, ruler);
-    beer.userData.upright = true; return { beer, flag, phone, pbank, banana, ruler, ...commonProps(k, A.el) };
+    beer.userData.upright = true; return { beer, flag, phone, pbank, banana, ruler, ...commonProps(k, A.el, -0.36, A === LA ? -1 : 1) };
   };
   const PL = mkProps(LA), PR = mkProps(RA);
   // cabeza
@@ -4380,14 +4379,14 @@ function buildRocco3D(k: Kit, v: RaccoonVar = {}) {
   const armor = armorKit(k, torso, LA, RA, 0.27, 0.33, 1.1, 1.02);   // armadura casera (22-12-2026)
   if (HB) { bigHands([LA, RA]); if (!has("cel_look")) [-1, 1].forEach((sd) => { const cap = k.ball(0.1, HOOD, 0.29 * sd, 0.55, 0, torso); cap.scale.set(1, 0.85, 0.95); }); }   // hombros redondos
   const mkProps = (A: { el: THREE.Group }) => {
-    const phone = k.group(0, -0.34, 0.06, A.el); k.box(0.075, 0.15, 0.01, 0x1d1d22, 0, 0, 0, 0.004, phone);
+    const phone = k.group(0, -0.34, 0.09, A.el); HP.phone(k, phone, "on");
     const banana = k.group(0, -0.34, 0.07, A.el); const bb = k.mesh(new THREE.TorusGeometry(0.1, 0.026, 8, 12, 2.0), 0xffd23a, 0, 0.05, 0, 0.01, banana); bb.rotation.set(0, Math.PI / 2, 2.2); banana.scale.setScalar(1.7);
     const soda = k.group(0, -0.34, 0.09, A.el); k.cyl(0.05, 0.05, 0.15, 0xd6262e, 0, 0, 0, soda); k.cyl(0.052, 0.052, 0.03, 0xe8e8e8, 0, 0.07, 0, soda);
     const pizza = k.group(0, -0.34, 0.08, A.el); const sl = k.mesh(new THREE.ConeGeometry(0.16, 0.02, 3), 0xf2c060, 0, 0, 0, 0.005, pizza); sl.rotation.x = Math.PI / 2;
     [[0.02, 0.03], [-0.03, -0.02], [0.03, -0.05]].forEach(([x, y]) => k.cyl(0.022, 0.022, 0.012, 0xc8282e, x, 0.012, y, pizza, 10));
     const plate = k.group(0, -0.36, 0.1, A.el); k.cyl(0.15, 0.13, 0.012, 0xffffff, 0, 0, 0, plate, 22).rotation.x = Math.PI / 2;   // plato con cara humana (vídeo del cubo)
     const pf = label(k, ["◉  ◉", "▲", "‿‿‿"], 0.2, 0.2, "#ffffff", "#1d1d22", 0, 0, 0); pf.removeFromParent(); pf.position.z = 0.008; plate.add(pf);
-    return { phone, banana, soda, pizza, plate, ...commonProps(k, A.el, -0.34) };
+    return { phone, banana, soda, pizza, plate, ...commonProps(k, A.el, -0.34, A === LA ? -1 : 1) };
   };
   const PL = mkProps(LA), PR = mkProps(RA);
   // cabeza
@@ -4538,11 +4537,10 @@ function buildGary3D(k: Kit) {
     const clipboard = k.group(0, -0.36, 0.07, A.el); k.box(0.24, 0.32, 0.014, 0x8a6a3a, 0, -0.08, 0, 0.004, clipboard);
     const sheet = label(k, ["VIOLATION", "#47", "_______", "_______"], 0.2, 0.26, "#ffffff", "#1d1d22", 0, 0, 0); sheet.removeFromParent(); sheet.position.set(0, -0.09, 0.009); sheet.rotation.z = Math.PI; clipboard.add(sheet);
     k.box(0.1, 0.035, 0.02, 0xb8b8bc, 0, 0.065, 0.006, 0.004, clipboard);
-    const phone = k.group(0, -0.36, 0.06, A.el); k.box(0.075, 0.15, 0.01, 0x1d1d22, 0, 0, 0, 0.004, phone);
-    const scr = label(k, ["REC"], 0.064, 0.13, "#d6262e", "#ffffff", 0, 0, 0); scr.removeFromParent(); scr.position.set(0, 0, 0.006); scr.rotation.z = Math.PI; phone.add(scr);
+    const phone = k.group(0, -0.36, 0.09, A.el); HP.phone(k, phone, "on");
     const tape = k.group(0, -0.36, 0.07, A.el); k.cyl(0.07, 0.07, 0.05, 0xf2c84a, 0, 0, 0, tape, 16).rotation.x = Math.PI / 2; k.box(0.025, 0.3, 0.004, 0xf2e04a, 0.06, -0.16, 0, 0.002, tape);
     const whistle = k.group(0, -0.36, 0.07, A.el); k.box(0.09, 0.04, 0.04, 0xc8c8cc, 0, 0, 0, 0.015, whistle);
-    return { clipboard, phone, tape, whistle, ...commonProps(k, A.el) };
+    return { clipboard, phone, tape, whistle, ...commonProps(k, A.el, -0.36, A === LA ? -1 : 1) };
   };
   const PL = mkProps(LA), PR = mkProps(RA);
   // cabeza: alargada, raya al lado bien peinada
@@ -4844,7 +4842,7 @@ function buildFamily3D(k: Kit, who: string, spec?: FamSpec, bare = false) {   //
     perform(p, t, { body, torso, head, L, R, LA, RA, open, inLeft: p.prop ? propInLeft(p.pose, false, p.prop) : undefined, big: !!p.prop && TWO_HANDS.has(p.prop) }, (d) => alive(rigFor({ ...p, bt: p.bt + d }, t + d), { ...p, bt: p.bt + d }, t + d, open), aliasOf, faceOf(p).mood, flatFoot);   // cuerpo entero (24-12-2026)
   };
   root.updateMatrixWorld(true);
-  root.scale.setScalar(sp.h / new THREE.Box3().setFromObject(root).max.y);   // altura real de cada uno
+  root.scale.setScalar(sp.h / bodyTop(root, new Set([...Object.values(famProps), famPaddle])));   // altura real de cada uno, sin contar lo que puede llevar en la mano
   root.visible = false;
   return { root, pose: blended(root, pose), body, head, LA, RA, torso, trunk: TF, props: famProps, paddle: famPaddle };
 }
@@ -4977,7 +4975,7 @@ export const crowdMaker = (scene: THREE.Scene, kind: string, act = "", cast?: st
   const w = cast?.[j], fam = w ? FAMILY[w] ?? CROWD_CAST[w] : undefined;
   if (w && NARRATOR === "rocco" && w in RACCOON_FAMILY) {   // en ORYNAX la familia sentada a la mesa también es de mapaches (24-12-2026): la madre salía mapache sola y persona en el grupo
     const rc = buildRocco3D(k, RACCOON_FAMILY[w]);
-    return { root: rc.root, role: "stand", pose: (p: Person3D, t0: number, open: number, X: number, Z: number) => { rc.pose({ ...p, prop: undefined, fx: ((i * 0.377) % 1) * 0.9 + 0.05 }, t0 * (0.82 + 0.36 * ((i * 0.618) % 1)) + i * 1.93, open, X, Z); } };
+    return { root: rc.root, role: "stand", pose: (p: Person3D, t0: number, open: number, X: number, Z: number) => { const t = t0 * (0.82 + 0.36 * ((i * 0.618) % 1)) + i * 1.93; rc.pose({ ...p, prop: undefined, fx: ((i * 0.377) % 1) * 0.9 + 0.05 }, t, open, X, Z); const A = rc.root.userData.arms as Parameters<typeof seatedAct>[1] | undefined; if (p.pose === "sit" && A) seatedAct(crowdRole(j, kind, act), A, t, p.bt, i); } };
   }
   const m = buildFamily3D(k, fam ? w! : "crowd", fam ?? crowdSpec(i, kind)); if (!m) return null;
   const role = crowdRole(j, kind, act), { LA, RA, head, body } = m;
@@ -5018,7 +5016,7 @@ export const crowdMaker = (scene: THREE.Scene, kind: string, act = "", cast?: st
     const t = t0 * spd + ph, seated = p.pose === "sit";
     const jumpy = p.pose === "recoil";   // se sobresalta con lo gordo que le pasa a él (lo decide Crowd3D)
     const greet = p.pose === "wave" && !seated;   // le están nombrando: saluda con lo que lleve en la mano (25-12-2026)
-    const base = jumpy ? "recoil" : greet ? "wave" : role in BASE ? (seated && BASE[role] === "stand" ? "sit" : BASE[role]) : role && role !== "stand" && !seated ? role : p.pose;
+    const base = jumpy ? "recoil" : greet ? "wave" : role in BASE ? (seated ? "sit" : BASE[role]) : role && role !== "stand" && !seated ? role : p.pose;
     const bt = p.bt;
     const busy = role in BASE && !/dance|laugh|drop|offer/.test(role);   // quien le tiende la taza se gira hacia él   // con algo en las manos: de cara, apenas girado hacia él (si no, se ve la espalda y no el objeto)
     m.pose({ ...p, pose: base, mood: jumpy || greet ? p.mood : MOOD[role] ?? p.mood, fx: seed, turn: busy && !p.fixed ? (p.turn || 0) * 0.3 : p.turn }, t, open, X, Z);
@@ -5051,13 +5049,14 @@ export const crowdMaker = (scene: THREE.Scene, kind: string, act = "", cast?: st
       case "tray": up(LA, -1, -1.0, -0.55, 0.15); break;   // la bandeja delante, a la altura del pecho
       case "offer": case "offer_cocoa": up(RA, 1, -1.5 - 0.08 * Math.sin(t * 2.2), -0.1, 0.05); break;   // le tiende la taza
     }
+    const did = seated && !jumpy ? seatedAct(role, [LA, RA], t, bt, i) : null; if (did?.nod) head.rotation.x += did.nod;   // sentado también celebra, aplaude, se ríe o señala
     const lk = p as Person3D & { lookYaw?: number; lookW?: number };   // mira a él o al de al lado (lo decide Crowd3D)
     if (lk.lookYaw !== undefined && lk.lookW) { let rel = lk.lookYaw - body.rotation.y; rel = Math.atan2(Math.sin(rel), Math.cos(rel));
       const by = body.rotation.y, hy = Math.max(-1.3 - by, Math.min(1.3 - by, Math.max(-1.0, Math.min(1.0, rel))));   // la cara nunca más de 1,3 rad de la cámara: sin nuca
       head.rotation.y += hy * lk.lookW; head.rotation.x *= 1 - 0.7 * lk.lookW; }   // moodBody la pone a cero en cada fotograma
     held.forEach((h) => { h.g.rotation.set(-(h.A.sh.rotation.x + h.A.el.rotation.x) + h.tilt, 0, -(h.A.sh.rotation.z + h.A.el.rotation.z)); });   // el objeto, derecho
     if (has("cel_look") && !jumpy) { const c = Math.cos(body.rotation.y), q = Math.sin(body.rotation.y), grab = (A: { el: THREE.Object3D }, sd: number, to: Grip, x: number, y: number, z: number) => { const h = A.el.children.find((o) => HANDS.has(o)); if (h) pinHand(h, { to, palm: [x * sd * c + z * q, y, -x * sd * q + z * c] }); };   // y la mano, cerrada sobre él
-      held.forEach((h) => (role === "tray" ? grab(h.A, -1, "flat", 0, 1, 0) : grab(h.A, h.A === LA ? -1 : 1, "grip", -1, 0, 0))); if (laptop) { grab(LA, -1, "claw", 0, -1, 0); grab(RA, 1, "claw", 0, -1, 0); } }
+      held.forEach((h) => (role === "tray" ? grab(h.A, -1, "flat", 0, 1, 0) : grab(h.A, h.A === LA ? -1 : 1, "grip", -1, 0, 0))); did?.hands.forEach(([A, sd, to, x, y, z]) => { if (!held.some((h) => h.A === A)) grab(A, sd, to, x, y, z); }); if (laptop) { grab(LA, -1, "claw", 0, -1, 0); grab(RA, 1, "claw", 0, -1, 0); } }
     if (sign) holdBoth(sign, [LA, RA], head, [-0.06, 0, 0], t, 0, 0.07 * Math.sin(t * 2.6), 0.5 + 0.5 * Math.sin(t * 5.2));   // lo menea delante del pecho, cogido por los dos lados (25-12-2026: el cartel se quedaba en el suelo, a sus pies)
     if (laptop && !seated) keys(t);
     void bt;
@@ -6082,7 +6081,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ titleRows = 2, again, known, lapse
       const bedAt = !insert && !crowd && !(trav && !trav.arrived) && (POSE_ALIAS[String(posed.pose)] ?? posed.pose) === "lie" ? nearestBed(b.s, w1, !person2 && (posed.pose === "lie" || posed.pose === "sleep")) : null;
       if (bedAt) w1 = { X: bedAt.x, Z: bedAt.z };
       setLieAcross((!bedAt || !!bedAt.across) && crowd?.act !== "lift");   // en el suelo, tumbado de lado a la cámara
-      heldOn = false; heldEats = person?.pose === "eat" || person?.pose === "drink"; e3.root.userData.heldTrack = true;
+      heldOn = false; heldObj = null; heldEats = person?.pose === "eat" || person?.pose === "drink"; e3.root.userData.heldTrack = true;
       pickAt = null; pickLow = 1;
       if (hero.pose === "grab" && hero.prop && !insert) { const tops = (b.s.userData.tops ??= surfTops(b.s)) as THREE.Box3[]; pickAt = nearestTop(tops, w1.X, w1.Z); if (pickAt) pickLow = PICK_TABLE_BEND; }
       faceShot = move === "face" && !insert;
@@ -6299,7 +6298,8 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ titleRows = 2, again, known, lapse
       if (!onStar) {
       const free = has("cel_look") && !wide && !crowd && !naming && (!handy || (!punch && (near1 || (again && known)))) && !fxKind && !smash && !drop && !ride && !touched && !exOn && ![hero, person2].some((q) => q && (q.take || q.think || q.sign || q.scale || q.belly || q.path || FULL_FIGURE.has(POSE_ALIAS[String(q.pose)] ?? String(q.pose))));
       const pair = !!(w1 && w2 && person2 && e2), touching = pair && (hero!.gap !== undefined || (mate ?? person2)?.gap !== undefined), me = pair ? (reactor(hero?.mood, (mate ?? person2)?.mood, second, shot0) ? e2!.root : e3.root) : w1 ? e3.root : e2?.root;
-      const z = !free || !me ? 0 : !pair ? (punch ? CLOSE_ONE : near1 ? 1.5 : AGAIN_ONE) : punch && !touching ? singleZoom(c, me, me === e3.root ? e2!.root : e3.root) : 0;
+      const z0 = !free || !me ? 0 : !pair ? (punch ? CLOSE_ONE : near1 ? 1.5 : AGAIN_ONE) : punch && !touching ? singleZoom(c, me, me === e3.root ? e2!.root : e3.root) : 0;
+      const z = z0 && !pair && me === e3.root && heldObj && hero?.newProp ? zoomSeeing(c, me, heldObj, z0) : z0;   // lo que acaba de coger se tiene que ver
       const done = z ? closeOn(c, me!, z) : free && pair && (punch && again || closeOnTwo(c, e3.root, e2!.root, punch ? 1.45 : AGAIN_TWO));   // si ya venía de cerca y no cabe uno solo, el corte abre al plano general
       if (!done && punch && !told) punchIn(c, cast, PERSON_M * giantFrame(hero)); } }   // corte de relleno = plano medio (con rótulos de franja también: lo decide InfoScene.bandOnly)
     if (move === "face" && !insert && !stF && !stS && cast.length === 1) { const r = w1 ? e3.root : e2?.root; if (r?.visible) centerHead(c, r); }

@@ -459,3 +459,10 @@ compartidos y seguidores por vídeo.
   por metro (la medida del personaje en pantalla): menos se ve borroso al lado de su línea.
 - **Lo que crece, solo donde hay tierra**: ni matas ni flores encima de una calle, un aparcamiento o una acera puestos sobre el campo.
 - **Una sola luna**: si en la historia la luna es un objeto o se dice que no está, el cielo de noche no pone otra en todo el vídeo (`Kin.ownsMoon`). Los cráteres, solo en la superficie de la Luna.
+- **Lo que llevan en la mano se reconoce de lejos** (`HandProps.ts`): a la distancia del plano medio un objeto ocupa poco más que el puño, así que se dibuja algo más grande que de verdad, con su silueta y uno
+  o dos detalles de color. El móvil, con su pantalla de chat al mirarlo y con la funda y las cámaras hacia fuera al hablar; lo largo (caña, red) se inclina siempre hacia fuera; lo que cuelga, cuelga derecho; y
+  nada transparente con línea de tinta (el hielo se dibuja, no se transparenta).
+- **Lo que acaba de coger entra en el plano** (`Framing.zoomSeeing`): el plano de cerca se cierra solo hasta donde se ve el objeto nuevo; si no cabe, el plano se queda abierto.
+- **Cada uno mide lo que dice su ficha** (`Toon3D.bodyTop`), lleve lo que lleve: el jefe y el padre, 1,80 m; la novia, 1,70; Earl, 1,70.
+- **En una sala llena de muebles la gente también cuenta** (`Crowd3D`): quien no cabe de pie a la vista se sienta donde se le ve, y los sentados celebran, aplauden, se ríen con palmada en la rodilla, señalan
+  o se llevan las manos a la cabeza (`Gestures.seatedAct`). Nadie baila encima de la mesa.

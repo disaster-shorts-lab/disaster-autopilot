@@ -206,6 +206,10 @@ export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3
       const z = Z - 1.3 - row * 0.62, cand = [...Array(53)].map((_, i) => ({ x: X + (i % 2 ? -1 : 1) * Math.ceil(i / 2) * 0.13, z }));   // de cerca de él hacia fuera
       for (const p of cand) { if (spots.length >= n) break; const q = seen(pass, p.x, p.z); if (!q || !pass && taken.some((o) => Math.abs(o.z - p.z) < 0.45 && Math.abs(o.x - p.x) < SHOULDER) || !free(p.x, p.z, 0.26, taken)) continue; taken.push(p); spots.push({ ...p, ok: true }); blk.push(q); }
     }
+    // SALA LLENA DE MUEBLES (25-12-2026, comedor, clase y sala de juntas: «the family cheers» y de seis se veía a uno; los demás, fuera del cuadro a los lados): los que no caben de
+    // pie, sentados a la mesa o en su pupitre, si ahí se les ve.
+    if (view && act !== "sit_around" && spots.length < Math.min(n, 5)) { const had = spots.length; seats(X, Z, taken); const more = spots.slice(had); spots = spots.slice(0, had);
+      more.sort((a, b) => Math.abs(view.u(a.x, 1.1, a.z)) - Math.abs(view.u(b.x, 1.1, b.z))).forEach((s) => { const q = seen(1, s.x, s.z); if (q) { blk.push(q); spots.push(s); } }); }
     if (view && spots.length >= Math.min(n, 3)) return;   // los que ya no caben en el cuadro no se ponen: ni se ven ni se pagan (25-12-2026)
     if (act !== "sit_around") for (let row = 0; row < ROWS.n && spots.length < n; row++) {
       const z = Z - ROWS.z0 - row * ROWS.dz, half = ROWS.half + ROWS.grow * row, off = row % 2 ? ROWS.dx / 2 : 0;
