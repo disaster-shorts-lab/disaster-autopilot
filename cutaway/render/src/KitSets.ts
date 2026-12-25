@@ -157,6 +157,7 @@ function wallTint(A: O, wall: number, sign: number | null): number {
 }
 /** Cortinas de las casas: una por habitación (pared y suelo), para que sea la misma en todos los sitios de la historia. */
 const UNDER_SILL = /^(plant|heart|mega_gift|figure|actor|balloon|trash_can|bench|chair|stool|armchair|sofa|table|desk_pc|rug|coat_rack|suitcase|candle_table|water_cooler|crib|bed|presents|family_table|holiday_table|date_table|school_desk)$/;   // más bajo que el alféizar (o tan fino que no tapa)
+const HOME_ROOM = /living ?room|bedroom|kitchen|\bden\b|hotel room|nursery|attic|basement|hallway|front door|apartment|\bhome\b|\bhouse\b/i, NIGHT_ROOM = /\bnight\b|midnight|moonlit|\b(?:1[12]|[1-5]) ?a\.?m\b|\bdark\b/i;
 const CURTAINS = [0xd8584a, 0x3f7fb8, 0xe0a83a, 0x4f9a68, 0x8a5fb0];
 function build(A: O, p: KitPlace, name: string, z0: number, hx: number) {
   const { Kit, THREE } = A;
@@ -180,7 +181,7 @@ function build(A: O, p: KitPlace, name: string, z0: number, hx: number) {
     if (p.windows) winAt.push(...winX);
     const wh = p.size === "arena" ? 18 : 10;   // sala enorme: la pared del fondo llega al techo alto
     if (p.windows && winX.length) { const back = A.wallWithHoles(k, 2 * hx + 3, wh, z0, wall, winX.map((x) => [x, has("cel_look") && !deep ? 1.62 : 1.75, deep ? 1.5 : 1.3, 1.3]), undefined,
-      /\b(living ?room|bedroom|den|nursery|dining ?room|hotel|home|house|grandma|apartment|lounge)\b/i.test(p.desc ?? "") && !/office|kitchen|firehouse|white house/i.test(p.desc ?? "") ? CURTAINS[Math.abs(Math.round(hex(p.wall, 0) * 7 + hex(p.floor, 0))) % CURTAINS.length] : undefined);
+      /\b(living ?room|bedroom|den|nursery|dining ?room|hotel|home|house|grandma|apartment|lounge)\b/i.test(p.desc ?? "") && !/office|kitchen|firehouse|white house/i.test(p.desc ?? "") ? CURTAINS[Math.abs(Math.round(hex(p.wall, 0) * 7 + hex(p.floor, 0))) % CURTAINS.length] : undefined, /christmas|snow|santa|winter/i.test(p.desc ?? ""));
       // de noche, por la ventana se ve la noche (25-12-2026: «dark kitchen at midnight, moonlit window» con sol y césped)
       if (has("cel_look") && /\bnight\b|midnight|moonlit|\b(1[12]|[1-5]) ?a\.?m\b/i.test(p.desc ?? "") && !p.props.some((q) => q[0] === "night_window")) winX.forEach((x) => { const g = k.group(x, 0, z0 + 0.08); g.userData.air = true; nightWindow(k, g, { hole: true, snow: /christmas|snow|santa|winter/i.test(p.desc ?? "") }); });
       // 24-12-2026: las salas CON ventanas se quedaban sin acabado y su suelo llevaba la textura de la calle (tierra con manchas de dos metros, losas de hormigón con grietas)
@@ -224,6 +225,8 @@ function build(A: O, p: KitPlace, name: string, z0: number, hx: number) {
     if (p.sign) { const sx = p.signX ?? -4.6; const g = k.solid(k.group(sx, 0, -5.4), "pole"); if (p.signX === undefined || p.name === "motel") g.userData.poleSign = true; [-0.9, 0.9].forEach((xx) => k.box(0.16, 2.8, 0.1, 0x6a6e76, xx, 1.4, 0, 0.02, g));
       k.box(2.8, 0.85, 0.12, 0x3a3a40, 0, 3.1, 0, 0.02, g); k.focus = A.label(k, [p.sign[0]], 2.6, 0.7, p.sign[1], p.sign[2], sx, 3.1, -5.33); g.userData.placeSign = true; k.focus!.removeFromParent(); k.focus!.position.set(0, 3.1, 0.07); g.add(k.focus!); }
   }
+  // la casa que el guion describe de noche («dark kitchen at 3 AM», «living room at night») se ve de noche sin pedirlo (25-12-2026): salía con la luz de las cuatro de la tarde
+  if (p.indoor && has("cel_look") && HOME_ROOM.test(p.desc ?? "") && NIGHT_ROOM.test(p.desc ?? "") && !/party|neon|rgb|purple|haze|studio|infomercial|swat|cops/i.test(p.desc ?? "")) k.s.userData.noche = /\bdark\b|moonlit|asleep|lights? (?:off|out)/i.test(p.desc ?? "") ? "dark" : "lamp";
   ROOM = p.indoor ? { z0, hx, win: winAt, cloth: CURTAINS[Math.abs(Math.round(hex(p.wall, 0) * 3 + hex(p.floor, 0))) % CURTAINS.length], snow: /christmas|snow|santa|winter|blizzard/i.test(p.desc ?? "") } : null; SNOWY = !p.indoor && surfaceOf(`${p.name} ${p.desc ?? ""}`, false, hex(p.ground, 0x7cc95a), p.floor ? hex(p.floor, 0x9a9a9e) : undefined) === "snow";
   PLACE = `${p.name} ${p.desc ?? ""}`;   // las pantallas echan lo que toca en este sitio
   const tuck = !!p.indoor && !deep && !p.size && hx > 2.8;
@@ -419,6 +422,8 @@ export function focusWords(bg: string): string[] {
   return out;
 }
 const G = (k: O, x: number, z: number, ry: number, kind: string) => { const g = k.solid(k.group(x, 0, z), kind); g.rotation.y = ry; return g; };
+/** Pieza que alumbra de noche en casa (Paint.nightLamps): hasta dónde (m), a qué altura, cuánto por delante; `cool`, luz fría (nevera, tele); `lamp`, se apaga con las luces. */
+const glows = <T extends O>(g: T, r: number, y: number, z = 0.3, kind: "" | "cool" | "lamp" = ""): T => { g.userData.luz = { r, y, z, cool: kind === "cool", lamp: kind === "lamp" }; return g; };
 /** Número fijo por el sitio que ocupa: dos piezas iguales de un mismo escenario salen distintas, y siempre igual en cada fotograma. */
 const seedAt = (x: number, z: number) => Math.abs(Math.round(x * 3 + z * 7));
 const legs4 = (k: O, g: O, w: number, d: number, h: number, c: number, t = 0.05) =>
@@ -583,8 +588,8 @@ export const PROPS: Record<string, PropFn> = {
   pixel_hill(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "rock"); const s = o.s ?? 1, c = C(o, "c", 0x4ab84a);
     [[3.2, 0.8, 0], [2.2, 1.6, 0], [1.2, 2.4, 0]].forEach(([w, h]) => k.box(w * s, h * s, 2 * s, c, 0, h * s / 2, 0, 0.04, g)); },
   // ---- guerra del amigo invisible (Earl, 16-12-2026): árbol, vela, sacos terreros y catapulta de pastel de frutas
-  xmas_tree(A, k, x, z, ry, o) { PZ.xmasTree(A, k, G(k, x, z, ry, "prop"), o.s ?? 1, seedAt(x, z)); },
-  candle_table(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "table"); k.cyl(0.42, 0.42, 0.06, 0xf4f4f2, 0, 0.8, 0, g, 24); k.cyl(0.05, 0.05, 0.8, 0x6a6e76, 0, 0.4, 0, g, 8); k.cyl(0.28, 0.3, 0.04, 0x6a6e76, 0, 0.02, 0, g, 16);
+  xmas_tree(A, k, x, z, ry, o) { PZ.xmasTree(A, k, glows(G(k, x, z, ry, "prop"), 1.7 * (o.s ?? 1), 1.1 * (o.s ?? 1)), o.s ?? 1, seedAt(x, z)); },
+  candle_table(A, k, x, z, ry, o) { const g = glows(G(k, x, z, ry, "table"), 1.4, 1.1, 0); k.cyl(0.42, 0.42, 0.06, 0xf4f4f2, 0, 0.8, 0, g, 24); k.cyl(0.05, 0.05, 0.8, 0x6a6e76, 0, 0.4, 0, g, 8); k.cyl(0.28, 0.3, 0.04, 0x6a6e76, 0, 0.02, 0, g, 16);
     k.cyl(0.2, 0.2, 0.42, C(o, "c", 0xf2b0c0), 0, 1.04, 0, g, 24); k.cyl(0.215, 0.215, 0.05, 0xd8a838, 0, 1.27, 0, g, 24); k.box(0.24, 0.17, 0.02, 0xffffff, 0, 1.03, 0.2, 0.004, g);
     const f = glow(A, k.ball(0.07, 0xffc41a, 0, 1.39, 0, g), 0xffc41a, 1.0); f.scale.set(0.8, 1.6, 0.8); k.ups.push((t: number) => { f.scale.set(0.8 + 0.08 * Math.sin(t * 11), 1.6 + 0.25 * Math.sin(t * 8), 0.8); }); },
   sandbags(A, k, x, z, ry, o) { const w = o.w ?? 3.2, rows = o.rows ?? 3, g = G(k, x, z, ry, "barrier"); const n = Math.max(2, Math.round(w / 0.55));
@@ -1133,7 +1138,7 @@ export const PROPS: Record<string, PropFn> = {
   barber_chair(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "chair"); k.cyl(0.28, 0.32, 0.08, 0x8a8e96, 0, 0.04, 0, g, 16); k.cyl(0.06, 0.06, 0.4, 0xb8bcc4, 0, 0.28, 0, g, 10); k.box(0.6, 0.15, 0.6, C(o, "c", 0xd6262e), 0, 0.55, 0, 0.06, g);
     k.box(0.6, 0.75, 0.15, C(o, "c", 0xd6262e), 0, 0.98, -0.25, 0.06, g); [-1, 1].forEach((s) => k.box(0.08, 0.06, 0.5, 0xb8bcc4, s * 0.32, 0.75, 0, 0.02, g)); k.box(0.4, 0.06, 0.25, 0x2a2a30, 0, 0.25, 0.4, 0.02, g); },
   mirror_station(A, k, x, z, ry, o) { PM.mirrorStation(A, k, G(k, x, z, ry, "counter"), o.w ?? 1.4, C(o, "c", 0xf2f2ee)); },
-  tv(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "tv"); nearHim(k, g, o, x, z); PM.tvStand(k, g, C(o, "c", 0x5a3a24));
+  tv(A, k, x, z, ry, o) { const g = glows(G(k, x, z, ry, "tv"), 1.5, 0.95, 0.75, "cool"); nearHim(k, g, o, x, z); PM.tvStand(k, g, C(o, "c", 0x5a3a24));
     glow(A, k.box(1.2, 0.66, 0.01, 0x3a8ad6, 0, 1.0, 0.035, 0.005, g), C(o, "screen", 0x5ab0f0), 0.75);
     // 24-12-2026 (30 mejoras, n.º 25): la tele echa algo (un paisaje con sol y un rótulo de noticias), no un rectángulo azul liso
     if (o.blank !== true) onScreen(A, k, g, 1.2, 0.66, 0, 1.0, 0.055, (o.show as Show | undefined) ?? showFor(PLACE), Math.round(Math.abs(x) * 7));   // programa en movimiento (24-12-2026)
@@ -1198,7 +1203,7 @@ export const PROPS: Record<string, PropFn> = {
       [-0.6, 0.0, 0.6].forEach((sx) => k.box(0.05, 0.36, 0.05, Gd, sx, 0.3, rz, 0.01, g)); });
     if (o.sack !== false) { k.ball(0.38, 0x8a5a3a, -0.6, 1.35, 0.15, g).scale.set(1, 1.15, 1); k.box(0.3, 0.25, 0.3, 0x2e9b4a, -0.95, 1.65, -0.25, 0.03, g); k.box(0.26, 0.22, 0.26, 0xd6262e, -0.35, 1.6, -0.3, 0.03, g); }
     if (fly) k.ups.push((t: number) => { g.position.y = fly + 0.15 * Math.sin(t * 3 + 0.6); }); },
-  fireplace(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "fixture"); const Bk = C(o, "c", 0xa84a32); PZ.fireplace(A, k, g, o, Bk);
+  fireplace(A, k, x, z, ry, o) { const g = glows(G(k, x, z, ry, "fixture"), 2.3, 0.55, 0.5); const Bk = C(o, "c", 0xa84a32); PZ.fireplace(A, k, g, o, Bk);
     if (o.chimney) {   // campana de ladrillo que se estrecha y sube, con una corona de Navidad (24-12-2026: era un bloque naranja liso)
       const H = 1.75; k.box(1.06, H, 0.4, A.shade(Bk, 0.8), 0, 1.36 + H / 2, -0.04, 0.012, g); k.box(1.2, 0.09, 0.48, A.shade(Bk, 0.7), 0, 1.36 + H, -0.04, 0.01, g);   // el mismo ladrillo que abajo, con sus juntas (era un bloque naranja con parches)
       for (let r = 0; r < 15; r++) for (let c = -1; c < 4; c++) { const bw = 0.3, x = -0.53 + bw * (c + (r % 2 ? 0.5 : 0)) + bw / 2, x0 = Math.max(-0.53, x - bw / 2 + 0.008), x1 = Math.min(0.53, x + bw / 2 - 0.008); if (x1 - x0 < 0.05) continue; k.box(x1 - x0, 0.106, 0.03, A.shade(Bk, [0.94, 1.1, 1.02, 1.16][(r * 5 + c * 3 + 9) % 4]), (x0 + x1) / 2, 1.42 + r * 0.114, 0.166, 0.008, g); }
@@ -1279,7 +1284,7 @@ export const PROPS: Record<string, PropFn> = {
   cages(A, k, x, z, ry, o) { PC.cages(k, G(k, x, z, ry, "wallunit"), o.n ?? 3); void A; },
   fish_tank(A, k, x, z, ry, o) { PC.fishTank(k, G(k, x, z, ry, "counter"), o); void A; },
   booth(A, k, x, z, ry, o) { PM.booth(k, G(k, x, z, ry, "booth"), C(o, "c", 0xd6262e)); void A; },
-  pizza_oven(A, k, x, z, ry, o) { PZ.pizzaOven(A, k, G(k, x, z, ry, "oven"), seedAt(x, z)); void o; },
+  pizza_oven(A, k, x, z, ry, o) { PZ.pizzaOven(A, k, glows(G(k, x, z, ry, "oven"), 1.7, 1, 0.5), seedAt(x, z)); void o; },
   menu_board(A, k, x, z, ry, o) { const L = (o.text ? (Array.isArray(o.text) ? o.text : [o.text]) : menuFor(PLACE)) as string[], far = !ROOM || ROOM.z0 < -6, [w, h] = menuSize(L.length, far), my = o.y ?? 2.55, hung = !!ROOM && !ry && z - ROOM.z0 < 0.95 && my - h / 2 > 0.85;   // 25-12-2026 (Boards.ts): con marco, focos y el dibujo de cada plato; en la pared va colgada y se pone donde se lee
     const g = G(k, x, hung ? ROOM!.z0 + 0.1 : z, ry, "board"); g.userData.wallSign = true; g.userData.signY = my; g.userData.signH = h / 2 + 0.08; if (hung) g.userData.air = true; void w;
     menuBoard(A, k, g, my, L, o.bg ?? "#23262e", o.fg ?? "#ffd23a", hung, !o.bg, far); g.userData.carta = true; },
@@ -1350,7 +1355,7 @@ export const PROPS: Record<string, PropFn> = {
   stadium_front(A, k, x, z, ry, o) { PO.stadiumFront(A, k, G(k, x, z, ry, "building"), { ...o, c: o.c ? hex(o.c, 0) : undefined, c2: o.c2 ? hex(o.c2, 0) : undefined }); },
   clothes_line(A, k, x, z, ry, o) { const g = k.group(x, 0, z); g.rotation.y = ry; g.userData.air = true; PO.clothesLine(k, g, o); void A; },
   trash_bags(A, k, x, z, ry, o) { PO.trashBags(k, G(k, x, z, ry, "prop"), o); void A; },
-  lamp(A, k, x, z, ry, o) { if (ROOM) return PZ.floorLamp(A, k, G(k, x, z, 0, "lamp"), o.on !== false, seedAt(x, z)); PZ.streetLamp(A, k, G(k, x, z, 0, "pole"), !!o.on); void ry; },
+  lamp(A, k, x, z, ry, o) { if (ROOM) return PZ.floorLamp(A, k, glows(G(k, x, z, 0, "lamp"), o.on === false ? 0 : 1.8, 1.45, 0, "lamp"), o.on !== false, seedAt(x, z)); PZ.streetLamp(A, k, G(k, x, z, 0, "pole"), !!o.on); void ry; },
   palm(A, k, x, z, ry, o) { PC.palmTree(k, G(k, x, z, ry, "tree"), o, seedAt(x, z)); void A; },
   park_bench(A, k, x, z, ry, o) { PROPS.bench(A, k, x, z, ry, { c: "#7a4a2a", w: 1.8, ...o }); },
   picnic(A, k, x, z, ry, o) { PM.picnic(k, G(k, x, z, ry, "table"), C(o, "c", 0xb07a48), !!o.bare); void A; },
@@ -1665,7 +1670,7 @@ export const PROPS: Record<string, PropFn> = {
   price_sign(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "prop"); nearHim(k, g, o, x, z); P5.saleSign(A, k, g, o); },
   date_table(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "table"); nearHim(k, g, o, x, z); P5.dateTable(k, g, o); void A; },
   candle_names(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "sign"); g.userData.air = true; PV.candleNames(A, k, g, o); },
-  stink_candle(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "prop"); nearHim(k, g, o, x, z); PV.stinkCandle(A, k, g, o); },
+  stink_candle(A, k, x, z, ry, o) { const g = glows(G(k, x, z, ry, "prop"), 1.3, 1, 0); nearHim(k, g, o, x, z); PV.stinkCandle(A, k, g, o); },
   kid_bike(A, k, x, z, ry, o) { const g = G(k, x, z, ry, o.apart ? "rug" : "prop"); if (o.apart) g.userData.decor = true; nearHim(k, g, o, x, z); PV.kidBike(k, g, o); void A; },
   bike_thing(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "prop"); if (o.of !== "chair") g.userData.air = true; nearHim(k, g, o, x, z); PV.bikeThing(k, g, o); void A; },
   rubble_house(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "pile"); PV.rubbleHouse(k, g, o); void A; },
@@ -1675,7 +1680,7 @@ export const PROPS: Record<string, PropFn> = {
   bulldozer(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "vehicle"); nearHim(k, g, o, x, z); PV.bulldozer(k, g); void A; },
   scroller(A, k, x, z, ry, o) { const g = k.group(x, 0, z); g.userData.air = true; g.userData.near = true; const of = String(o.of ?? "house"); if (!PROPS[of]) throw new Error(`scroller: «${of}» no existe`); PV.scroller(k, g, o, (i) => PROPS[of](A, k, 0, i % 2 ? -(o.dz ?? 1.2) : 0, ry, { ...(o.o ?? {}), ...((o.each ?? [])[i % Math.max(1, (o.each ?? []).length)] ?? {}) })); },
   lava_plate(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "prop"); g.userData.air = true; nearHim(k, g, o, x, z); PV.lavaPlate(A, k, g, o); },
-  fire_stove(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "appliance"); nearHim(k, g, o, x, z); PV.fireStove(A, k, g); },
+  fire_stove(A, k, x, z, ry, o) { const g = glows(G(k, x, z, ry, "appliance"), 1.7, 1.2); nearHim(k, g, o, x, z); PV.fireStove(A, k, g); },
   straw_tank(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "counter"); nearHim(k, g, o, x, z); PV.strawTank(A, k, g, o); },
   fire_truck(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "vehicle"); nearHim(k, g, o, x, z); PV.fireTruck(A, k, g, o); if (o.v) k.ups.push(() => { g.position.x = x - o.v * BEAT.bt; }); },   // `v`: pasa por detrás (m/s, hacia la izquierda)
   dry_lake(A, k, x, z, ry, o) { const g = k.group(x, 0, z); g.rotation.y = ry; g.userData.decor = true; g.userData.air = true; PV.dryLake(A, k, g); void o; },
@@ -1735,7 +1740,7 @@ export const PROPS: Record<string, PropFn> = {
     const rl = k.group(0, 0, 0, g), m = k.group(0.62, 0.6, 0.06, rl), e = A.setActor?.(k, "santa", { pose: "lie", mood: "dead", fx: 0.3 }); if (!e) return; g.userData.touch = { x: -0.46, y: 0.84, z: 0.16, front: 0.56, feet: 1 }; g.userData.roll = rl; m.rotation.y = Math.PI / 2; e.root.removeFromParent(); m.add(e.root); e.run(0);
     const bu = new A.THREE.Mesh(new A.THREE.SphereGeometry(0.09, 16, 12), new A.THREE.MeshBasicMaterial({ color: 0xdff2ff, transparent: true, opacity: 0.55, depthWrite: false })); g.add(bu); const Z = [0, 1, 2].map(() => { const l = k.group(0, 0, 0, g); l.userData.air = true; k.box(0.18, 0.045, 0.03, 0xffffff, 0, 0.08, 0, 0.008, l); k.box(0.18, 0.045, 0.03, 0xffffff, 0, -0.08, 0, 0.008, l); const dg = k.box(0.2, 0.045, 0.03, 0xffffff, 0, 0, 0, 0.008, l); dg.rotation.z = 0.82; return l; });
     k.ups.push((t: number) => { e.run(t); const u = 0.5 + 0.5 * Math.sin(t * 2.4); m.scale.set(1, 1 + 0.045 * u, 1); bu.position.set(-0.62, 1.0, 0.3); bu.scale.setScalar(0.35 + 0.95 * u); Z.forEach((l: O, i: number) => { const v = (t * 0.45 + i / 3) % 1; l.position.set(-0.8 - 0.62 * v + 0.08 * Math.sin(v * 9), 1.16 + 0.62 * v, 0.3); l.scale.setScalar((0.5 + 0.8 * v) * Math.min(1, (1 - v) / 0.16)); l.visible = v < 0.97; }); }); /* se quedan debajo del titular y se van encogiendo, no de golpe */ if (o.focus) { const f = k.group(-0.25, 1.0, 0.3, g); f.userData.dist = 4.6; k.focus = f; } },
-  popcorn_oven(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "counter"); nearHim(k, g, o, x, z); k.box(1.5, 0.9, 0.65, 0x8a5a34, 0, 0.45, 0, 0.02, g); k.box(1.6, 0.06, 0.72, 0xe8e4da, 0, 0.93, 0, 0.02, g); [-0.38, 0.38].forEach((q) => { k.box(0.68, 0.72, 0.03, 0xa06a3e, q, 0.46, 0.33, 0.02, g); k.ball(0.03, 0xc8ccd4, q * 0.3, 0.6, 0.36, g); });   // microondas con las palomitas estallando y el reloj (24-12-2026)
+  popcorn_oven(A, k, x, z, ry, o) { const g = glows(G(k, x, z, ry, "counter"), 1.5, 1.25, 0.4); nearHim(k, g, o, x, z); k.box(1.5, 0.9, 0.65, 0x8a5a34, 0, 0.45, 0, 0.02, g); k.box(1.6, 0.06, 0.72, 0xe8e4da, 0, 0.93, 0, 0.02, g); [-0.38, 0.38].forEach((q) => { k.box(0.68, 0.72, 0.03, 0xa06a3e, q, 0.46, 0.33, 0.02, g); k.ball(0.03, 0xc8ccd4, q * 0.3, 0.6, 0.36, g); });   // microondas con las palomitas estallando y el reloj (24-12-2026)
     const m = k.group(0, 0.96, 0, g); k.box(1.12, 0.66, 0.5, 0x2a2d36, 0, 0.33, 0, 0.04, m); const win = k.box(0.72, 0.5, 0.02, 0xffc860, -0.15, 0.33, 0.255, 0.02, m); (win.material as O).emissive = new A.THREE.Color(0xffa030); (win.material as O).emissiveIntensity = 0.7; const bag = k.box(0.3, 0.2, 0.05, 0xf8f4ea, -0.15, 0.22, 0.28, 0.04, m); k.box(0.31, 0.05, 0.055, 0xd6262e, -0.15, 0.22, 0.281, 0.01, m);
     const l = A.label(k, [o.time ?? "0:59"], 0.24, 0.13, "#0a140c", o.time === "0:01" ? "#ff4a3a" : "#4aff8a", 0, 0, 0); if (l) { l.removeFromParent(); l.position.set(0.41, 0.5, 0.262); m.add(l); } for (let i = 0; i < 9; i++) k.box(0.05, 0.035, 0.02, 0x8a909c, 0.34 + (i % 3) * 0.07, 0.36 - Math.floor(i / 3) * 0.06, 0.255, 0.006, m);
     const P = [...Array(10)].map(() => { const q = k.group(0, 0, 0, m); [[0, 0], [0.025, 0.015], [-0.02, 0.022]].forEach(([a, b]) => k.ball(0.026, 0xfff4cc, a, b, 0, q)); return q; }); k.ups.push((t: number) => { const j = o.time === "DONE" ? 0 : 1; bag.scale.set(1 + 0.06 * j * Math.sin(t * 31), 1.15 + 0.1 * j * Math.sin(t * 23), 1); m.position.x = 0.008 * j * Math.sin(t * 50); P.forEach((q, i) => { const u = (t * 1.5 + i * 0.137) % 1; q.visible = !!j; q.position.set(-0.15 + 0.3 * Math.sin(i * 2.7) * u, 0.3 + 0.9 * u * (1 - u) - 0.12 * u, 0.29); }); });
@@ -1806,7 +1811,7 @@ export const PROPS: Record<string, PropFn> = {
     if (has("cel_look")) { const R = ROOM, at = (R?.win ?? []).find((v) => Math.abs(v - x) < 0.9), hole = at !== undefined; if (hole) g.position.x = at!; nightWindow(k, g, { hole, snow: R?.snow, cloth: R?.cloth, dz: R ? R.z0 + 0.155 - z : 0 }); return; }
     const m = new A.THREE.Mesh(new A.THREE.PlaneGeometry(1.56, 1.36), new A.THREE.MeshBasicMaterial({ color: 0x0b1433, transparent: true, opacity: 0.8, depthWrite: false })); m.position.set(0, 1.75, 0); g.add(m);
     const mo = new A.THREE.Mesh(new A.THREE.CircleGeometry(0.13, 20), new A.THREE.MeshBasicMaterial({ color: 0xfff4c8 })); mo.position.set(-0.35, 2.1, 0.01); g.add(mo); },
-  open_fridge(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "appliance"), d = P9.openFridge(A, k, g, C(o, "c", 0xf4f6f8), !!o.empty);   // nevera abierta (24-12-2026; por dentro, Pieces9.ts): luz y comida que se reconoce; `empty`: casi vacía
+  open_fridge(A, k, x, z, ry, o) { const g = glows(G(k, x, z, ry, "appliance"), 2.6, 1, 0.7, "cool"), d = P9.openFridge(A, k, g, C(o, "c", 0xf4f6f8), !!o.empty);   // nevera abierta (24-12-2026; por dentro, Pieces9.ts): luz y comida que se reconoce; `empty`: casi vacía
     if (o.fall !== undefined) k.ups.push((t: number) => { const u = BEAT.bt - o.fall, v = Math.min(1, Math.max(0, u / 0.42)), b = u > 0.42 ? 0.05 * Math.abs(Math.sin((u - 0.42) * 15)) * Math.exp(-(u - 0.42) * 8) : 0; d.rotation.x = -(Math.PI / 2 - 0.03) * (v * v - b); d.rotation.z = u < 0 && u > -0.3 ? 0.02 * Math.sin(t * 50) : 0; d.position.y = 0.05 * v; });   // se desencaja y se cae de plano (25-12-2026)
     if (o.focus) { const f = k.group(0, 1.05, 0.2, g); f.userData.dist = 3.2; k.focus = f; } },
   chopper_fleet(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "sky"); g.userData.air = true;   // nueve helicópteros con sus focos (24-12-2026; 25-12: con cabina, cola, patines y aspas de verdad)
@@ -1946,7 +1951,7 @@ export const PROPS: Record<string, PropFn> = {
       body.rotation.z = 0.04 * Math.sin(w) * sw; legs.forEach((l, i) => (l.rotation.x = Math.sin(w + i * Math.PI) * 0.5 * sw));
       arms[0].rotation.z = -0.25 - 0.1 * Math.sin(w); arms[1].rotation.z = 2.4 + 0.15 * Math.sin(w * 0.5 + ph); }); },
   // lámpara de lava de pie (1,4 m): pie metálico, cristal violeta y burbujas que suben y bajan
-  lava_lamp(A, k, x, z, ry, o) { PM.lavaLamp(A, k, G(k, x, z, ry, "lamp"), C(o, "c", 0xb03ad0)); },
+  lava_lamp(A, k, x, z, ry, o) { PM.lavaLamp(A, k, glows(G(k, x, z, ry, "lamp"), 1.1, 0.9, 0.1, "lamp"), C(o, "c", 0xb03ad0)); },
   // humo de colores (violeta y verde) que flota y gira despacio, siempre por detrás del personaje
   haze(A, k, x, z, ry, o) { const g = k.group(x, 0, z); g.userData.air = true; const n = o.n ?? 16, w = o.w ?? 7;
     const puffs = Array.from({ length: n }, (_, i) => { const m = new A.THREE.Mesh(puffGeo(i, 0.35 + 0.35 * ((i * 37) % 5) / 5), new A.THREE.MeshBasicMaterial({ color: [0xb07ae0, 0x7ad08a, 0xd0a0ff][i % 3], transparent: true, opacity: 0.13, depthWrite: false }));
@@ -2019,7 +2024,7 @@ export const PROPS: Record<string, PropFn> = {
     if (o.bride) { const v = new A.THREE.Mesh(new A.THREE.ConeGeometry(0.55, 1.1, 18, 1, true), new A.THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.5, side: A.THREE.DoubleSide, depthWrite: false })); v.position.set(0, 0.95, -0.05); b.add(v); k.ball(0.08, 0xff7ab4, 0.55, 0.4, 0.2, b); }
     const arms = [-1, 1].map((sd) => { const a = k.group(sd * 0.5, 0.66, 0, b); k.cyl(0.03, 0.03, 0.3, dough, 0, -0.15, 0, a, 8); k.ball(0.05, 0xffffff, 0, -0.32, 0, a); a.rotation.z = sd * 0.5; return a; });
     const ph = x * 0.9 + z; k.ups.push((t: number) => { b.rotation.z = 0.06 * Math.sin(t * 2.2 + ph); arms.forEach((a, i) => (a.rotation.z = (i ? 1 : -1) * (0.5 + 0.3 * Math.sin(t * 3.4 + ph + i)))); }); },
-  ghost_candle(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "mascot"); const s = o.s ?? 1, b = k.group(0, 0, 0, g); b.scale.setScalar(s);
+  ghost_candle(A, k, x, z, ry, o) { const g = glows(G(k, x, z, ry, "mascot"), 1.6, 1.2, 0); const s = o.s ?? 1, b = k.group(0, 0, 0, g); b.scale.setScalar(s);
     k.cyl(0.16, 0.18, 0.7, 0xf6ecd0, 0, 0.35, 0, b, 20); k.cyl(0.26, 0.28, 0.05, 0xd8a838, 0, 0.03, 0, b, 20);
     const f = glow(A, k.ball(0.07, 0xffc41a, 0, 0.82, 0, b), 0xffc41a, 1.0); f.scale.set(0.8, 1.7, 0.8);
     const gh = k.group(0, 1.35, 0, b); const hd = k.ball(0.3, 0xffffff, 0, 0.1, 0, gh); hd.scale.set(1, 1.1, 0.9);

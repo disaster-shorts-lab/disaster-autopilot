@@ -15,7 +15,8 @@ import { drawEyes, faceSurface, setAsleep } from "./ClayEyes";
 import { buildParticles, type Burst } from "./Particles";
 import { checkGl, dropGl, guardGl } from "./GlGuard";
 import { cartoonShoe } from "./Shoes";
-import { PAINT_GLSL, paintUniforms } from "./Paint";
+import { hourPanes } from "./WallLife";
+import { nightLamps, PAINT_GLSL, paintUniforms, setNight } from "./Paint";
 import { cartoonEar, chinBeard, curvedPatch, farSide, sidesBack } from "./HeadBits";
 import { setPoseAlias } from "./Attitudes";
 import { buildSmears } from "./Smear";
@@ -639,13 +640,14 @@ function skyDome(k: Kit, top = "#5aa8e8", bot = "#dff1ff", outdoor = false, far?
 /** 24-12-2026: la pared se hacía con un bloque por trozo (a los lados, debajo y encima de cada ventana), cada uno con sus cantos redondos y su
  *  línea: encima de la ventana se veía una losa suelta. Ahora es una sola pieza con el hueco recortado, y la ventana tiene marco, cruceta,
  *  repisa y, en las casas, cortinas (`cloth`). */
-function wallWithHoles(k: Kit, w: number, h: number, z: number, color: number, holes: [number, number, number, number][], tex?: THREE.Texture, cloth?: number): THREE.Mesh {
+function wallWithHoles(k: Kit, w: number, h: number, z: number, color: number, holes: [number, number, number, number][], tex?: THREE.Texture, cloth?: number, snowOut = false): THREE.Mesh {
   const sh = new THREE.Shape([[-w / 2, 0], [w / 2, 0], [w / 2, h], [-w / 2, h]].map(([x, y]) => new THREE.Vector2(x, y)));
   holes.forEach(([x, y, hw, hh]) => sh.holes.push(new THREE.Path([[x - hw / 2, y - hh / 2], [x - hw / 2, y + hh / 2], [x + hw / 2, y + hh / 2], [x + hw / 2, y - hh / 2]].map(([a, b]) => new THREE.Vector2(a, b)))));
   const geo = new THREE.ExtrudeGeometry(sh, { depth: 0.3, bevelEnabled: false }), P = geo.attributes.position, U = geo.attributes.uv; for (let i = 0; i < P.count; i++) U.setXY(i, P.getX(i) / w + 0.5, P.getY(i) / h);
   const wall = k.mesh(geo, color, 0, 0, z - 0.15, 0); if (tex) wall.material = new THREE.MeshToonMaterial({ map: tex, gradientMap: grad() });
   holes.forEach(([x, y, hw, hh]) => { const g = new THREE.Mesh(new THREE.PlaneGeometry(hw, hh), new THREE.MeshBasicMaterial({ color: 0xcfe9ff, transparent: true, opacity: 0.18, depthWrite: false }));
     g.position.set(x, y, z + 0.12); g.userData.plane = true; g.userData.glass = true; k.s.add(g);
+    if (has("cel_look")) hourPanes(hw + 0.02, hh + 0.02, snowOut).forEach((m) => { m.position.set(x, y, z + 0.07); k.s.add(m); });   // de noche o al atardecer, por la ventana se ve esa hora
     if (!has("clay_depth")) return; const f = k.group(x, y, z + 0.15), c = 0xf6f1e6; f.userData.air = true; f.name = "ventana";
     for (const sd of [-1, 1]) { k.box(0.08, hh + 0.16, 0.07, c, sd * (hw / 2 + 0.03), 0, 0, 0.01, f); k.box(hw + 0.14, 0.08, 0.07, c, 0, sd * (hh / 2 + 0.03), 0, 0.01, f); }
     k.box(0.04, hh, 0.04, c, 0, 0, -0.02, 0.006, f); k.box(hw, 0.04, 0.04, c, 0, 0.08, -0.02, 0.006, f); k.box(hw + 0.34, 0.06, 0.18, c, 0, -hh / 2 - 0.09, 0.05, 0.015, f);
@@ -4923,24 +4925,22 @@ export const crowdMaker = (scene: THREE.Scene, kind: string, act = "", cast?: st
   const held: { g: THREE.Object3D; A: { sh: THREE.Object3D; el: THREE.Object3D }; tilt: number }[] = [];
   const hold = (A: { sh: THREE.Object3D; el: THREE.Object3D }, tilt = 0) => { const g = k.group(0, HY, 0.05, A.el); g.scale.setScalar(1.35); held.push({ g, A, tilt }); return g; };
   const col3 = [0xd6262e, 0x2a6ad6, 0xf4f4f2][i % 3], col4 = [0xffd23a, 0x2a6ad6, 0xd6262e, 0x3a9a4a][i % 4];
-  if (/cup/.test(role)) { const g = hold(RA); if (i % 3 === 0 && (kind === "stadium" || kind === "club" || kind === "casual")) FP.beerMug(k, k.group(0, 0.05, 0, g)); else if (i % 3 === 1 && kind !== "wedding") FP.soda(k, k.group(0, 0.05, 0, g)); else { k.cyl(0.045, 0.036, 0.13, col3, 0, 0.04, 0, g, 14); k.cyl(0.046, 0.046, 0.012, 0xf4f4f2, 0, 0.1, 0, g, 14); } }   // cada uno lo suyo: jarra, lata o vaso de fiesta
+  if (/cup/.test(role)) { const g = hold(RA); if (i % 3 === 0 && (kind === "stadium" || kind === "club" || kind === "casual")) FP.beerMug(k, k.group(0, 0.05, 0, g)); else if (i % 3 === 1 && kind !== "wedding") FP.soda(k, k.group(0, 0.05, 0, g)); else HG.cup(k, g, [0xe0302e, 0x3a7fe0, 0xf6f4ee][i % 3]); }   // cada uno lo suyo: jarra, lata o vaso de fiesta
   if (/coffee/.test(role)) HP.coffee(k, k.group(0, 0.055, 0, hold(RA)));
   if (role === "hotdog") { const q = k.group(0, 0.04, 0, hold(RA)); q.rotation.z = Math.PI / 2; HP.hotdog(k, q); }
-  if (/popcorn/.test(role)) { const g = hold(LA); const bk = k.cyl(0.09, 0.065, 0.18, 0xf4f4f2, 0, 0.06, 0, g, 16); [0, 1, 2, 3, 4, 5].forEach((s) => { const st = k.box(0.03, 0.18, 0.004, 0xd6262e, Math.sin(s * 1.047) * 0.079, 0, Math.cos(s * 1.047) * 0.079, 0, bk); st.rotation.y = s * 1.047; });
-    for (let j = 0; j < 11; j++) k.ball(0.03, 0xffe08a, Math.sin(j * 2.4) * 0.055, 0.1 + 0.02 * (j % 3), Math.cos(j * 2.4) * 0.055, bk); }
-  if (role === "tray") { const g = hold(LA, 0); k.cyl(0.17, 0.17, 0.015, 0xb8bcc4, 0, 0.0, 0, g, 22); for (let q = 0; q < 6; q++) { const a = q * 1.047; k.cyl(0.025, 0.02, 0.04, 0xfbf8ee, Math.sin(a) * 0.1, 0.03, Math.cos(a) * 0.1, g, 10); k.ball(0.018, 0xc8603a, Math.sin(a) * 0.1, 0.055, Math.cos(a) * 0.1, g); } }   // bandeja de muestras con vasitos y albóndigas
-  if (/^offer/.test(role)) { const g = hold(RA); g.scale.setScalar(1.9); k.cyl(0.05, 0.045, 0.11, role === "offer_cocoa" ? 0xd6262e : 0xf4f4f2, 0, 0.03, 0, g, 14); k.cyl(0.044, 0.044, 0.01, 0x6a3a1e, 0, 0.085, 0, g, 14); [0, 1, 2].forEach((q) => k.ball(0.014, 0xffffff, -0.015 + q * 0.015, 0.095, 0.01 * (q - 1), g)); const h = k.mesh(new THREE.TorusGeometry(0.028, 0.009, 6, 12), role === "offer_cocoa" ? 0xd6262e : 0xf4f4f2, 0.055, 0.03, 0, 0.004, g); void h; }   // taza de chocolate con nubes
-  if (role === "foam") { const g = hold(RA); k.box(0.17, 0.26, 0.07, col4, 0, 0.12, 0, 0.03, g); k.box(0.065, 0.22, 0.06, col4, 0, 0.35, 0, 0.03, g); }
+  if (/popcorn/.test(role)) HG.popcorn(k, k.group(0, 0.06, 0, hold(LA)));
+  if (role === "tray") HG.sampleTray(k, k.group(0, 0.06, 0, hold(LA, 0)));   // bandeja de muestras con vasitos y albóndigas
+  if (/^offer/.test(role)) { const g = hold(RA); g.scale.setScalar(1.7); HG.mug(k, g, role === "offer_cocoa" ? 0xd8302e : 0xf6f4ee); }   // taza de chocolate con nubes
+  if (role === "foam") { const q = k.group(0, 0.13, -0.06, hold(RA)); q.scale.setScalar(0.82); HP.foamFinger(k, q, [0xffc62e, 0x2f6fe0, 0xe0302e, 0x2f9a4a][i % 4]); }
   if (/phone|film/.test(role)) { const q = k.group(0, 0.06, 0, hold(RA, role === "film" ? 0 : -0.5)); q.rotation.y = Math.PI; q.scale.setScalar(0.85); HP.phone(k, q, "on"); }   // la pantalla para quien la mira y las cámaras hacia fuera
-  if (/notes/.test(role)) { const g = hold(LA, -0.9); k.box(0.2, 0.27, 0.012, 0x8a5a2a, 0, 0.05, 0, 0.006, g); k.box(0.17, 0.22, 0.006, 0xfbf8ee, 0, 0.04, 0.008, 0.002, g);
-    [0, 1, 2, 3].forEach((r) => k.box(0.12, 0.008, 0.002, 0x6a8ad8, 0, 0.1 - r * 0.04, 0.012, 0.001, g)); const pen = hold(RA, -0.4); k.cyl(0.008, 0.008, 0.15, 0x2a4ac8, 0, 0.05, 0, pen, 6); }
+  if (/notes/.test(role)) { const q = k.group(0, 0.06, 0, hold(LA, -0.9)); HG.notepad(k, q); q.children.forEach((c) => { if (c.userData.pen) c.visible = false; }); const pen = hold(RA, -0.4); k.cyl(0.009, 0.009, 0.15, 0x2a4ac8, 0, 0.05, 0, pen, 10); k.cyl(0.0095, 0.0095, 0.03, 0xffc62e, 0, 0.115, 0, pen, 10); }
   if (/papers/.test(role)) { const g = hold(LA, -0.5); k.box(0.22, 0.29, 0.01, 0xfbf8ee, 0.08, 0.06, 0, 0.004, g); [0, 1, 2, 3, 4].forEach((r) => k.box(0.15, 0.008, 0.002, 0x3a3e46, 0.08, 0.14 - r * 0.04, 0.006, 0.001, g)); }
   if (role === "eat") { const q = k.group(0, 0.05, 0, hold(RA)); [HP.burger, FP.pizzaSlice, FP.sandwich][i % 3](k, q); }   // hamburguesa, pizza o sándwich
-  if (role === "toast") { const g = hold(RA); k.cyl(0.035, 0.02, 0.09, 0xe8f0f4, 0, 0.13, 0, g, 12); k.cyl(0.03, 0.02, 0.06, 0xf2d060, 0, 0.12, 0, g, 12); k.cyl(0.006, 0.006, 0.09, 0xe8f0f4, 0, 0.04, 0, g, 6); k.cyl(0.035, 0.035, 0.008, 0xe8f0f4, 0, -0.005, 0, g, 12); }   // copa de champán
+  if (role === "toast") HG.flute(k, k.group(0, 0.06, 0, hold(RA)));   // copa de champán
   if (/^hankie/.test(role)) { const g = hold(RA); const c = k.box(0.17, 0.17, 0.02, 0xffffff, 0, 0.02, 0.05, 0.008, g); c.rotation.z = 0.35; k.box(0.12, 0.14, 0.018, 0xf0f4fa, 0.05, -0.05, 0.052, 0.008, g).rotation.z = -0.3; }
-  if (role === "book") { const g = hold(LA, -0.6); k.box(0.17, 0.23, 0.04, [0x8a2a2a, 0x2a4a8a, 0x3a6a3a][i % 3], 0.07, 0.05, 0, 0.01, g); k.box(0.16, 0.21, 0.035, 0xfbf8ee, 0.07, 0.05, 0.004, 0.004, g); }
-  if (role === "dumbbell") { const g = hold(RA); k.cyl(0.015, 0.015, 0.22, 0x8a8e96, 0, 0, 0, g, 8).rotation.z = Math.PI / 2; [-1, 1].forEach((s2) => { const w = k.cyl(0.055, 0.055, 0.06, 0x2a2a30, s2 * 0.1, 0, 0, g, 12); w.rotation.z = Math.PI / 2; }); }
-  if (role === "flag") { const g = hold(RA); k.cyl(0.01, 0.01, 0.75, 0x5a3a1a, 0, 0.3, 0, g, 6); k.box(0.36, 0.22, 0.01, col4, 0.19, 0.56, 0, 0.004, g); }
+  if (role === "book") { const q = k.group(0.07, 0.05, 0, hold(LA, -0.6)); q.scale.setScalar(0.85); HG.book(k, q, [0xc8323a, 0x2f6fd6, 0x2f9a5a][i % 3]); }
+  if (role === "dumbbell") HG.dumbbell(k, hold(RA), col4);
+  if (role === "flag") HG.pennant(k, hold(RA), col4);
   let laptop: THREE.Object3D | null = null;
   if (role === "laptop") { laptop = k.group(0, 0, 0, body); k.box(0.34, 0.02, 0.24, 0x9aa0aa, 0, 0, 0, 0.008, laptop); const scr = k.box(0.34, 0.23, 0.012, 0x3a3e46, 0, 0.11, -0.12, 0.008, laptop); scr.rotation.x = -0.25;
     k.box(0.3, 0.19, 0.002, 0x7ab8e8, 0, 0.11, -0.112, 0, laptop).rotation.x = -0.25; }
@@ -5318,14 +5318,14 @@ export const GRADES: Record<string, [number, number, number, number, [number, nu
 };
 /** La cara triste ya no apaga la película (24-12-2026): en una serie de dibujos los colores siguen siendo los suyos; solo se enfrían un poco. `grade: "sad"` escrito a mano, como siempre. */
 const SAD_TOON: (typeof GRADES)[string] = [0.9, -0.2, 1, 0.98, [0.96, 0.99, 1.045]];
-export function gradeFor(i: Pick<LookIn, "hero" | "base" | "tod" | "party" | "grade" | "stage">): string {
+export function gradeFor(i: Pick<LookIn, "hero" | "base" | "tod" | "party" | "grade" | "stage"> & { indoor?: boolean }): string {
   if (i.grade && GRADES[i.grade]) return i.grade;
   const [st, step] = i.stage.split(":");
   if (st === "powerup" && step !== "eat") return "power";
   if (st === "boss_fight" || i.base === "toon_bosslair") return "boss";
   if (i.party) return "party";
   if (i.hero && (i.hero.mood === "sad" || i.hero.mood === "cry")) return "sad";
-  if (i.tod === "night") return "night";
+  if (i.tod === "night") return i.indoor && has("cel_look") ? "base" : "night";   // en casa, la noche ya la pinta Paint.nightRoom
   if (i.tod === "sunset") return "sunset";
   return "base";
 }
@@ -6335,10 +6335,11 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ titleRows = 2, seatSaid, again, kn
       }
     }
     if (!room && b.s.userData.skyC) { poseCamera(SKY_CAM, camDef(b.name), 0, size ? fitPerson(b.name, size).dy : 0, shot, undefined); if (cast.length) frameCast(SKY_CAM, cast, PERSON_M); SKY_CAM.updateMatrixWorld(); }   // el sol y la luna, según el plano al empezar: no bailan con la cámara
-    const haze = atm.update(b.s, weather, tod, !!room, c, t, SKY_CAM);
-    nightKey.update(b.s, tod === "night" && !insert && cast.length > 0, cast.length ? cast.reduce((q, w) => q + w.X, 0) / cast.length : 0, cast.length ? cast.reduce((q, w) => q + w.Z, 0) / cast.length : 0, c, !!room);
+    const own = room && !tod && lights !== "party" ? (b.s.userData.noche as "lamp" | "dark" | undefined) : undefined, dark = !!room && (lights === "off" || own === "dark" || tod === "night" && b.s.userData.noche === "dark"), hour = dark || own ? "night" : tod === "day" ? undefined : tod, aim2 = insert && b.focus ? b.focus.getWorldPosition(new THREE.Vector3()) : null, castX = aim2 ? aim2.x : cast.length ? cast.reduce((q, w) => q + w.X, 0) / cast.length : 0, castZ = aim2 ? aim2.z + 0.6 : cast.length ? cast.reduce((q, w) => q + w.Z, 0) / cast.length : 0.8;   // `"lights": "off"`: a oscuras, solo la luna (25-12-2026)
+    const haze = atm.update(b.s, weather, hour, !!room, c, t, SKY_CAM, dark);
+    nightKey.update(b.s, hour === "night" && !insert && cast.length > 0, castX, castZ, c, !!room, dark);
     birds.update(!room && !insert && !weather && tod !== "night" && !NO_BIRDS.has(toonBase(b.name)), c, t);
-    motes.update(c, t, !insert && !weather && (MOTE_SETS.has(toonBase(b.name)) || lights === "party" || tod === "night" && !!room));
+    motes.update(c, t, !insert && !weather && (MOTE_SETS.has(toonBase(b.name)) || lights === "party" || tod === "night" && !!room && !has("cel_look")));
     party.update(b.s, (lights === "party" || stS?.step.lights === "party") && !insert, t, w1?.X ?? 0, w1?.Z ?? 0, room ? room.ceil : 7, room ? room.hx : 6, c, !!room);
     const sb = !burst && stS?.step.burst && !stF ? { kind: stS.step.burst as Burst, bt: stS.sbt, seed: 7 } : burst;
     fx.update(sb && w1 && !insert ? sb.kind : null, sb?.bt ?? 0, w1?.X ?? 0, w1?.Z ?? 0, c, sb?.seed ?? 0, PERSON_M);
@@ -6352,7 +6353,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ titleRows = 2, seatSaid, again, kn
       if (p.studio) {
         const base = toonBase(b.name);
         setStudio(p.studio, c, base, room, haze ?? HORIZON[base] ?? 0xe2f3ff, insert && b.focus ? [] : cast);
-        const pu = p.mat.uniforms; if (pu.camR) { (pu.camR.value as THREE.Matrix3).setFromMatrix4(c.matrixWorld); (pu.beam.value as THREE.Vector4).w = room && !tod && lights !== "party" ? 0.24 : 0; }
+        const pu = p.mat.uniforms; if (pu.camR) { (pu.camR.value as THREE.Matrix3).setFromMatrix4(c.matrixWorld); (pu.beam.value as THREE.Vector4).w = room && !hour && lights !== "party" ? 0.24 : 0; setNight(pu, room && hour === "night" && lights !== "party" ? { x: castX, z: castZ, dark, lamps: nightLamps(b.s, dark) } : null); }
       }
       setLook((p.quad.material as THREE.ShaderMaterial).uniforms, c, {
         hero: stLook && hero ? { X: stLook.x, Z: stLook.z, pose: "stand", bt: 9, mood: "neutral" } : hero && w1 && !insert ? { X: w1.X, Z: w1.Z, pose: String(hero.pose), bt: hero.bt, mood: String(hero.mood) } : null,
@@ -6360,7 +6361,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ titleRows = 2, seatSaid, again, kn
         close: !insert && (move === "face" || !!hero?.pov || (stS ? stS.step.shot !== "wide" : false) || (size ?? 0) >= 0.4),
         evBt: fxKind === "boom" || smash ? bt : -1, evAt: fxKind === "boom" ? BOOM_AT + 0.05 : SMASH_AT,
         wx: !!weather, spot: !!spotlight, zap: fxKind === "zap", t,
-        base: toonBase(b.name), indoor: !!room, tod, party: lights === "party" || stS?.step.lights === "party", grade,
+        base: toonBase(b.name), indoor: !!room, tod: hour, party: lights === "party" || stS?.step.lights === "party", grade,
         stage: stS ? `${stS.def === STAGES.boss_fight ? "boss_fight" : stS.def === STAGES.powerup ? "powerup" : ""}:${stS.step.n}:${stS.sbt.toFixed(3)}` : "",
       });
       renderCavity(rRef.current, p, b.s, c);

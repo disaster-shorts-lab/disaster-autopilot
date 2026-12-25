@@ -15,7 +15,7 @@ import { InfoBeat, InfoGraphic, InfoTone, InfoVisual } from "./types";
 import { ClayTitles } from "./ClayTitles";
 import { onFrame, worldMix } from "./CutMotion";
 import { EASE, clamp, rand } from "./util";
-import { Achievement, GpsCard, LiveChat, Newspaper, Poll, Rating, Receipt, StockChart, TravelMap, Typing } from "./BandCards";
+import { Achievement, GpsCard, LiveChat, Newspaper, Poll, Rating, Receipt, StockChart, TravelMap, TimeRibbon, Typing, VersusBands } from "./BandCards";
 import { Vehicle, VEHICLE_LEN } from "./Vehicles";
 import { LEN2 } from "./Vehicles2";
 import { COMEDY_GRAPHICS, ComedyLayer, GroundCtx, EARL_SIZE } from "./Comedy";
@@ -91,6 +91,7 @@ const CountUp: React.FC<{ c: [number, number]; bt: number; dur: number; right: b
 };
 /** Cartel VS de juego de lucha inventado (`"vs": ["EGO", "WALLET"]`): dos franjas que entran por los lados y el «VS» de golpe. */
 const VersusCard: React.FC<{ a: string; b: string; bt: number }> = ({ a, b, bt }) => {
+  if (has("cel_look")) return <VersusBands a={a} b={b} bt={bt} y={OVER_BAND_Y - 110} />;
   const k = EASE.out(clamp(bt / 0.2)), v = clamp((bt - 0.22) / 0.12), sc = v < 1 ? 3 - 2 * v : 1 + 0.1 * Math.exp(-(bt - 0.34) * 8) * Math.cos((bt - 0.34) * 30);
   return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g transform={`translate(0,${OVER_BAND_Y - 110})`}>
     <g transform={`translate(${-SW * (1 - k)},0) skewY(-6)`}><rect x={0} y={-80} width={SW * 0.56} height={140} fill="#1f6bff" /><text x={60} y={22} fontFamily="Montserrat" fontWeight={900} fontSize={76} fill="#fff">{a.toUpperCase().slice(0, 9)}</text></g>
@@ -101,6 +102,7 @@ const VersusCard: React.FC<{ a: string; b: string; bt: number }> = ({ a, b, bt }
 /** Rótulo de salto de tiempo (`"timecard": "THURSDAY 3:12 AM"`): tarjeta con reloj cuyas agujas giran a toda velocidad. */
 export const timeFont = (text: string) => Math.round(Math.min(72, 640 / (Math.max(1, Math.min(18, text.length)) * 0.66)));   // ancho útil 640 px
 const TimeCard: React.FC<{ text: string; bt: number }> = ({ text, bt }) => {
+  if (has("cel_look")) return <TimeRibbon text={text} bt={bt} px={Math.min(70, Math.round(610 / (Math.max(1, Math.min(18, text.length)) * 0.68)))} />;
   const k = EASE.out(clamp(bt / 0.2)) * (1 - EASE.inOut(clamp((bt - 2.3) / 0.3))), spin = (Math.min(bt, 0.9) + 0.25 * Math.max(0, bt - 0.9)) * 2400;   // las agujas siguen girando mientras dura la tarjeta (24-12-2026)
   return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g transform={`translate(${SW / 2},790) scale(${0.7 + 0.3 * k})`} opacity={k}>
     <CardInk x={-430} y={-95} w={860} h={190} r={24} />

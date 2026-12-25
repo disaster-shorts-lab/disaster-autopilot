@@ -1066,7 +1066,7 @@ def _drop_rules(ep: dict, errs: list[str]) -> None:
 
 
 WEATHERS = {"rain", "snow", "storm", "wind"}   # = Atmos.ts WEATHERS (clima del humor 3D, 18-12-2026)
-TIMES_OF_DAY = {"sunset", "night"}             # = Atmos.ts TIMES
+TIMES_OF_DAY = {"sunset", "night", "day"}      # = Atmos.ts TIMES (`day` fuerza el día en un sitio nocturno o si la frase despista: daylight.py)
 
 
 def indoor_sets() -> set[str]:
@@ -1105,7 +1105,7 @@ def _path_rules(ep: dict, errs: list[str]) -> None:
                     errs.append(f"escena {s.get('id')}: path o move, no los dos")
 
 
-LIGHTS = ("party",)
+LIGHTS = ("party", "off")   # off: sala a oscuras, solo la luna y lo que dé luz (25-12-2026)
 
 
 DOORS = ("slide", "swing", "enter")   # enter (23-12-2026): entra por la puerta del fondo y anda hacia la cámara
@@ -1386,7 +1386,8 @@ def narrated_actions(ep: dict) -> list[str]:
 
 
 def _lights_rules(ep: dict, errs: list[str]) -> None:
-    """Campo `lights` del beat (19-12-2026): `party` = focos de colores, bola de espejos y sala en penumbra; solo 3D y sin insert."""
+    """Campo `lights` del beat (19-12-2026): `party` = focos de colores, bola de espejos y sala en penumbra; `off` = sala a oscuras con la luna por la ventana
+    (25-12-2026, solo interiores); solo 3D y sin insert."""
     for s in ep.get("scenes") or []:
         for b in ((s.get("visual") or {}).get("beats") or []):
             v = b.get("lights")

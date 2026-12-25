@@ -428,6 +428,12 @@ compartidos y seguidores por vídeo.
 - **El cielo es dibujo** (`Sky.ts`): cada exterior lleva su cielo pintado según la hora (`time_of_day: sunset | night`) y el tiempo (`weather: rain | snow | storm | wind`): sol con
   aros y rayos, sol bajo y grande al atardecer, luna con cráteres y halo, estrellas, nubes de dibujo de seis siluetas, techo de nubes con lluvia o nieve y rayos en zigzag. No
   se dibuja en `NO_ASTRO` (sitios que ya traen su luna o su Tierra). Un exterior nuevo no pone nubes, sol ni luna a mano.
+- **La hora es la que dice la frase** (`engine/daylight.py`, solo): «It's 3 AM», «every night», «the lights go out», «THURSDAY 3:12 AM» en la tarjeta o «6:30 PM» ponen `time_of_day` sin escribirlo, y se mantiene
+  mientras siga ese momento; «the next morning», «later», «now» o un sitio nuevo lo quitan. Lo escrito a mano manda (`"time_of_day": "day"` fuerza el día); `"auto_hour": false` lo apaga.
+- **La casa de noche es azul, con su charco de luz** (`Paint.nightRoom`): penumbra azul, luz cálida a escalones alrededor de quien habla y otra en cada cosa que alumbra (`userData.luz`: lámparas, chimenea, árbol,
+  velas; fría en la tele y la nevera abierta), y por las ventanas la calle de noche con su luna (`WallLife.streetView`; al atardecer, el sol entre los tejados). Lo que da luz (pantallas, tulipas, neones) no se
+  oscurece. `"lights": "off"` en una sala = a oscuras, con la luna dibujando la ventana en el suelo; sale solo si la frase dice que duermen, que se apaga la luz o que va de puntillas. Una casa que su
+  `desc` ya describe de noche («dark kitchen at 3 AM») se ve así sin pedirlo. Nunca bajar todas las luces a la vez: queda marrón barro.
 - **El tiempo moja y nieva de verdad**: con lluvia, charcos con ondas y salpicones (`Wet.ts`; nunca en arena ni nieve); con `weather: snow` el sitio ENTERO se monta nevado
   (tejados, coches, bancos y pinos con su manto: `Snow.ts`, `FxShapes.firSnow`). Copos, gotas y hojas cercanos a la cámara, pequeños.
 - **El mar es mar** (`Water.ts`): olas, espuma en la orilla, el camino de luz del sol o de la luna y el color de la hora. Charcas y piscinas, igual.
