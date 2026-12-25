@@ -313,7 +313,10 @@ const SIGN_V = new THREE.Vector3();
 const SIGN_V2 = new THREE.Vector3();
 export const EDGE_MIN = 0.6, EDGE_HALF_M = 0.38;   // fracción mínima del cuerpo en plano y medio ancho de una persona (m)
 export const CAPTION_BAND: [number, number] = [1452, 1548];   // px de alto (de 1920) que ocupa el subtítulo
+export const OVERLAY_BAND = 960;   // px: hasta dónde baja la tarjeta que va debajo del titular (chat, mensajes, votación…)
+export const TITLE_BOX: [number, number, number, number] = [150, 930, 300, 600];   // px: izquierda, derecha, arriba y abajo de las letras del titular (dos líneas)
 const PLATES = new WeakMap<THREE.Object3D, THREE.Mesh[]>();
+const nearPiece = (o: THREE.Object3D, set: THREE.Object3D) => { for (let q: THREE.Object3D | null = o; q && q !== set; q = q.parent) if (q.userData.near || q.userData.nearX !== undefined) return true; return false; };
 const platesOf = (set: THREE.Object3D) => { let l = PLATES.get(set); if (!l) { l = []; set.traverse((o) => { if ((o.userData.plate || o.userData.page) && (o as THREE.Mesh).isMesh) l!.push(o as THREE.Mesh); }); PLATES.set(set, l); } return l; };
 /** A qué lado flota su alma: al contrario del otro; solo, hacia donde hay sitio. */
 const soulSide = (p: Person3D, w1: { X: number }, w2: { X: number } | null) => (w2 ? -0.62 * (w2.X > w1.X ? 1 : -1) : p.fx > 0.55 ? -0.78 : 0.78);
@@ -6204,12 +6207,16 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ lapse, punch, lowTitle, name, t: t
       SIGN_V.setFromMatrixPosition(o.matrixWorld); SIGN_V.y += (o.userData.signY as number) ?? 0;   // los que cuelgan de un pie llevan apuntada su altura
       const hh = (o.userData.signH ??= signHalf(o)) as number, q1 = SIGN_V2.copy(SIGN_V), q = SIGN_V.project(c), sx = (q.x + 1) / 2 * W, up = (1 - q1.setY(q1.y + hh).project(c).y) / 2 * H, dn = 2 * ((1 - q.y) / 2 * H) - up;
       // por su borde y no por su centro (24-12-2026): el que cabe entero debajo del titular se queda, y el que lo pisa se quita
-      o.visible = !(q.z > -1 && q.z < 1 && dn > SIGN_BAND[0] && up < SIGN_BAND[1] && sx > -SIGN_SIDE && sx < W + SIGN_SIDE);   // también el que asoma cortado por un lado
+      o.visible = !(q.z > -1 && q.z < 1 && dn > SIGN_BAND[0] && up < (wide ? OVERLAY_BAND : SIGN_BAND[1]) && sx > -SIGN_SIDE && sx < W + SIGN_SIDE);   // también el que asoma cortado por un lado
     }
     // PLACA DEBAJO DEL SUBTÍTULO (25-12-2026: «MUMBLES» escrito encima del «JUDGE» del estrado, «RACCOON» encima del «TRASH» del cubo). La placa se apaga lo que la pisa.
-    if (!noCaptions()) for (const m of platesOf(b.s)) {
+    // …y la que queda DETRÁS DEL TITULAR («ON ZAZA» encima del «PROFITS» de la pantalla de la sala de juntas), también: dos textos uno sobre otro no se leen. En el plano de
+    // detalle no, ni la que el sitio pone a su lado a propósito (`near`: la báscula con sus libras).
+    for (const m of platesOf(b.s)) {
       const h = m.userData.plate as number | undefined, mt = m.material as THREE.MeshToonMaterial; if (h === undefined) continue; /* una hoja entera no se apaga: se sube */ SIGN_V.setFromMatrixPosition(m.matrixWorld); SIGN_V2.set(0, h, 0).applyMatrix4(m.matrixWorld).project(c); const q = SIGN_V.project(c);
-      const cy = (1 - q.y) / 2 * H, hh = Math.abs((1 - SIGN_V2.y) / 2 * H - cy), over = q.z > -1 && q.z < 1 && Math.abs(q.x) < 0.95 && hh > 14 ? Math.min(cy + hh, CAPTION_BAND[1]) - Math.max(cy - hh, CAPTION_BAND[0]) : -99, k = Math.max(0, Math.min(1, over / Math.min(26, 0.6 * hh)));
+      const cy = (1 - q.y) / 2 * H, hh = Math.abs((1 - SIGN_V2.y) / 2 * H - cy), inShot = q.z > -1 && q.z < 1 && hh > 14, qx = q.x, over = inShot && !noCaptions() && Math.abs(qx) < 0.95 ? Math.min(cy + hh, CAPTION_BAND[1]) - Math.max(cy - hh, CAPTION_BAND[0]) : -99;
+      SIGN_V2.set((m.userData.sign as number) / 2, 0, 0).applyMatrix4(m.matrixWorld).project(c); const hw = Math.abs(SIGN_V2.x - qx) * W / 2, cx = (1 + qx) * W / 2, ox = Math.min(cx + hw, TITLE_BOX[1]) - Math.max(cx - hw, TITLE_BOX[0]), oy = Math.min(cy + hh, wide ? OVERLAY_BAND : TITLE_BOX[3]) - Math.max(cy - hh, TITLE_BOX[2]);
+      const behind = inShot && !insert && ox > 0 && (ox > hw || ox > 360) && !nearPiece(m, b.s) ? (oy / (2 * hh) - 0.3) / 0.08 : 0, k = Math.max(0, Math.min(1, Math.max(over / Math.min(26, 0.6 * hh), behind)));
       if (!k && m.userData.dim === undefined) continue; m.userData.dim = k; mt.transparent = k > 0; mt.opacity = 1 - k; m.visible = k < 0.97;
     }
     // GENTE CORTADA POR EL BORDE (23-12-2026, pendiente desde el 22-12; vídeo real del apagón: los vecinos de los lados salían con

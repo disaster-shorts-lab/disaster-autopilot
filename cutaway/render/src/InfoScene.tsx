@@ -1,4 +1,5 @@
 import { focusWords } from "./KitSets";
+import { CardInk, ScreenCrack, SpeedLines } from "./Overlays2D";
 import React, { useContext, useEffect, useMemo, useState } from "react";
 import { NoTitlesCtx } from "./Speech";
 import { continueRender, delayRender, staticFile } from "remotion";
@@ -70,6 +71,7 @@ const Stamp: React.FC<{ text: string; bt: number; at?: { x: number; y: number; h
 const Loading: React.FC<{ what: string; bt: number }> = ({ what, bt }) => {
   const pct = Math.min(99, Math.floor(99 * EASE.out(clamp((bt - 0.1) / 1.1)))), err = bt > 1.7, blink = err && Math.floor(bt * 8) % 2 === 0;
   return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g transform={`translate(${SW / 2},${CHART_Y + 8}) scale(0.9)`} opacity={EASE.out(clamp(bt / 0.15))}>
+    <CardInk x={-430} y={-110} w={860} h={200} r={20} />
     <rect x={-430} y={-110} width={860} height={200} rx={20} fill="#1d1d22" opacity={0.9} stroke={err ? "#e8202c" : "#fff"} strokeWidth={5} />
     <text x={-390} y={-48} fontFamily="monospace" fontWeight={900} fontSize={40} fill={err ? "#ff5b5b" : "#fff"}>{err ? `ERROR: ${what.toUpperCase().slice(0, 18)} NOT FOUND` : `LOADING ${what.toUpperCase().slice(0, 18)}...`}</text>
     <rect x={-390} y={-10} width={780} height={60} rx={8} fill="#333" />
@@ -98,6 +100,7 @@ export const timeFont = (text: string) => Math.round(Math.min(72, 640 / (Math.ma
 const TimeCard: React.FC<{ text: string; bt: number }> = ({ text, bt }) => {
   const k = EASE.out(clamp(bt / 0.2)) * (1 - EASE.inOut(clamp((bt - 2.3) / 0.3))), spin = (Math.min(bt, 0.9) + 0.25 * Math.max(0, bt - 0.9)) * 2400;   // las agujas siguen girando mientras dura la tarjeta (24-12-2026)
   return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g transform={`translate(${SW / 2},790) scale(${0.7 + 0.3 * k})`} opacity={k}>
+    <CardInk x={-430} y={-95} w={860} h={190} r={24} />
     <rect x={-430} y={-95} width={860} height={190} rx={24} fill="#1d1d22" opacity={0.92} stroke="#ffd21a" strokeWidth={6} />
     <circle cx={-335} cy={0} r={66} fill="#fff" stroke="#ffd21a" strokeWidth={6} />
     <line x1={-335} y1={0} x2={-335} y2={-50} stroke="#1d1d22" strokeWidth={8} strokeLinecap="round" transform={`rotate(${spin} -335 0)`} />
@@ -109,7 +112,8 @@ const TimeCard: React.FC<{ text: string; bt: number }> = ({ text, bt }) => {
 /** Llamada entrante (`"call": "MOM"`): pantalla de móvil que vibra con colgar y descolgar; a los 1,6 s la cuelga él (botón rojo pulsado). */
 const IncomingCall: React.FC<{ who: string; bt: number; out?: boolean; take?: boolean }> = ({ who, bt, out, take }) => {   // out (`call_out`): llama ÉL (24-12-2026); take (`call_take`): la COGE (25-12-2026: «it's Grandma» la colgaba)
   const k = EASE.out(clamp(bt / 0.2)), buzz = !out && bt < 1.6 ? Math.sin(bt * 90) * 7 * (Math.floor(bt * 3) % 2) : 0, ans = !out && !!take && bt >= 1.6, dec = !out && !take && bt >= 1.6;
-  return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g transform={`translate(${SW - 190 + buzz},${1070 + 500 * (1 - k)}) rotate(${4 + buzz * 0.3}) scale(0.78)`}>
+  return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g transform={`translate(${SW - 208 + buzz},${1070 + 500 * (1 - k)}) rotate(${4 + buzz * 0.3}) scale(0.78)`}>
+    <CardInk x={-190} y={-330} w={380} h={660} r={54} />
     <rect x={-190} y={-330} width={380} height={660} rx={54} fill="#111" stroke="#2a2a2e" strokeWidth={10} />
     <rect x={-170} y={-305} width={340} height={610} rx={40} fill={dec ? "#3a0d10" : ans ? "#0f3a24" : "#1c2a44"} />
     <text y={-200} textAnchor="middle" fontFamily="Montserrat" fontWeight={700} fontSize={30} fill="#aab">{out ? "CALLING" + ".".repeat(1 + (Math.floor(bt * 3) % 3)) : dec ? "CALL DECLINED" : ans ? `0:0${1 + Math.floor(bt - 1.6)}` : "INCOMING CALL"}</text>
@@ -138,22 +142,11 @@ export function sideSpot(at: { x: number; y: number; h: number } | null | undefi
   const left = at.x > SW / 2 + 30, gap = 0.2 * at.h + halfW + 14;
   return { x: left ? Math.max(halfW + 14, Math.min(at.x - gap, SW / 2 - halfW)) : Math.min(SW - halfW - 14, Math.max(at.x + gap, SW / 2 + halfW)), left };
 }
-/** Pantalla rota (19-12-2026, `"crack_screen": true`): el cristal de la cámara se raja desde un punto, con astillas blancas. */
-const ScreenCrack: React.FC<{ bt: number }> = ({ bt }) => {
-  const cx = SW * 0.63, cy = 760, k = Math.min(1, bt / 0.08), r = (i: number, j: number) => { const v = Math.sin(i * 91.7 + j * 47.3) * 43758.5453; return v - Math.floor(v); };
-  return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}>
-    {[...Array(14)].map((_, i) => { let x = cx, y = cy, a = (i / 14) * Math.PI * 2 + r(i, 0) * 0.4; const pts = [`${x},${y}`];
-      for (let j = 0; j < 6; j++) { a += (r(i, j + 1) - 0.5) * 0.7; const L = (70 + 140 * r(i, j + 9)) * k; x += Math.cos(a) * L; y += Math.sin(a) * L; pts.push(`${x},${y}`); }
-      return <g key={i}><polyline points={pts.join(" ")} fill="none" stroke="#111" strokeWidth={6} opacity={0.55} /><polyline points={pts.join(" ")} fill="none" stroke="#fff" strokeWidth={3} /></g>; })}
-    {[1, 2, 3].map((q) => <circle key={q} cx={cx} cy={cy} r={q * 38 * k} fill="none" stroke="#fff" strokeWidth={2.5} opacity={0.8} />)}
-    <circle cx={cx} cy={cy} r={16} fill="#fff" opacity={0.9} />
-  </svg>;
-};
 /** «TO BE CONTINUED» con flecha que entra desde la izquierda (el mundo ya está congelado en sepia). */
 const ToBeContinued: React.FC<{ bt: number }> = ({ bt }) => {
   const k = EASE.out(clamp(bt / 0.3));
   return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}>
-    <g transform={`translate(${-560 + 620 * k},1420)`}>
+    <g transform={`translate(${-560 + 620 * k},1322)`}>{/* encima del subtítulo (25-12-2026: se pisaban) */}
       <path d="M 0 -62 L 470 -62 L 470 -96 L 560 0 L 470 96 L 470 62 L 0 62 Z" fill="#f2e6c8" stroke="#3a2a14" strokeWidth={10} strokeLinejoin="round" />
       <text x={240} y={-4} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={46} fill="#3a2a14">TO BE</text>
       <text x={240} y={42} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={46} fill="#3a2a14">CONTINUED</text>
@@ -178,6 +171,7 @@ const OldFilm: React.FC<{ t: number }> = ({ t }) => { const f = Math.floor(t * 1
  *  hacia el centro, momento dramático). Cambian 15 veces por segundo, como dibujadas a mano. */
 const MangaLines: React.FC<{ kind: string; t: number }> = ({ kind, t }) => {
   const f = Math.floor(t * 15), r = (i: number, k: number) => { const v = Math.sin(i * 127.1 + k * 311.7 + f * 17.3) * 43758.5453; return v - Math.floor(v); };
+  if (kind === "speed" && has("cel_look")) return <SpeedLines t={t} />;
   if (kind === "speed") return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}>{[...Array(26)].map((_, i) => {
     const y = 120 + r(i, 1) * (SH - 240), left = i % 2 === 0, len = 180 + r(i, 2) * 320, w = 3 + r(i, 3) * 7;
     if (y > 620 && y < 1500 && r(i, 4) < 0.7) return null;
@@ -192,6 +186,7 @@ const MangaLines: React.FC<{ kind: string; t: number }> = ({ kind, t }) => {
 const Notifs: React.FC<{ items: { from: string; msg: string }[]; bt: number }> = ({ items, bt }) => <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}>
   {items.slice(0, 3).map((it, i) => { const u = bt - 0.15 - i * 0.45; if (u < 0) return null; const k = EASE.out(clamp(u / 0.18)), y = 700 + i * 150;
     return <g key={i} transform={`translate(${SW / 2 + 40 * (1 - k)},${y}) scale(${0.85 + 0.15 * k})`} opacity={k}>
+      <CardInk x={-470} y={-62} w={940} h={124} r={30} />
       <rect x={-470} y={-62} width={940} height={124} rx={30} fill="#ffffff" opacity={0.96} stroke="#d8d8e0" strokeWidth={3} />
       <rect x={-445} y={-38} width={76} height={76} rx={18} fill={["#3ad06a", "#2a8ad6", "#ff5a3a"][i % 3]} />
       <text x={-407} y={14} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={42} fill="#fff">{String(it.from || "?").slice(0, 1).toUpperCase()}</text>
@@ -1319,7 +1314,7 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
     {in3d && (cur.b as { travel?: string[] }).travel ? <TravelMap stops={(cur.b as { travel?: string[] }).travel!} bt={bt} /> : null}
     {in3d && hero && (cur.b as { panels?: number }).panels ? [1, 2].slice(0, Math.min(2, ((cur.b as { panels?: number }).panels ?? 1) - 1)).map((j) => {   // viñetas de cómic (19-12-2026)
       const bx = j === 1 ? { x: 36, r: -2.5 } : { x: 556, r: 2.5 }, w = 488, h = 520, kk = EASE.out(clamp((bt - 0.12 * j) / 0.22)), sc = 0.6;
-      return <div key={`pnl${j}`} style={{ position: "absolute", left: bx.x, top: 1000, width: w, height: h, overflow: "hidden", border: "10px solid #fff", outline: "6px solid #111",
+      return <div key={`pnl${j}`} style={{ position: "absolute", left: bx.x, top: 905, width: w, height: h, overflow: "hidden", border: "10px solid #fff", outline: "6px solid #111",
         transform: `rotate(${bx.r}deg) scale(${kk})`, background: "#202028", boxShadow: "0 18px 40px rgba(0,0,0,.5)" }}>
         <div style={{ position: "absolute", left: w / 2 - 540 * sc, top: h / 2 - 900 * sc, width: 1080, height: 1920, transform: `scale(${sc})`, transformOrigin: "0 0" }}>
           <Toon3D name={cur.bg} t={worldT} shot={k} size={personSize(cur.gr)} person={hero} person2={person3d2(cur.gr, worldT - cur.gAt + lead0)} who2={who2Of(cur.gr)}

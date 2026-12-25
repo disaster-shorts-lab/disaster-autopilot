@@ -129,15 +129,25 @@ function sunPatch(A: O, k: O, stand: number, seed: number) {
   m.position.y = 0.02; m.name = "sol_ventana"; m.userData.deDia = true; m.userData.plane = true; k.s.add(m);
 }
 
-/** Marcas pintadas en el suelo (pabellones, aparcamientos, bares): franjas y una flecha o un círculo, semitransparentes. */
-function floorMarks(A: O, k: O, stand: number, seed: number) {
-  const K = 4, m = canvasMesh(A, 6, 4.4, (c) => {
-    c.scale?.(K, K); c.clearRect(0, 0, 256, 256);
-    const col = ["rgba(255,214,58,.55)", "rgba(255,255,255,.45)", "rgba(53,160,255,.45)"][seed % 3];
-    c.strokeStyle = col; c.lineWidth = 9; c.beginPath(); c.moveTo(20, 40); c.lineTo(236, 40); c.moveTo(20, 216); c.lineTo(236, 216); c.stroke();
-    c.lineWidth = 7; c.beginPath(); c.arc(128, 128, 54, 0, Math.PI * 2); c.stroke(); c.fillStyle = col; c.font = "bold 40px sans-serif"; c.textAlign = "center"; c.fillText(String(10 + (seed % 89)), 128, 142);
-  }, 256 * K, 256 * K);
-  m.rotation.x = -Math.PI / 2; m.position.set(0, 0.011, stand - 0.4); m.receiveShadow = true; m.userData.plane = true; m.name = "marcas"; k.s.add(m);
+/** Marcas pintadas en el suelo de los sitios GRANDES, según lo que son (25-12-2026): al almacén, al aeropuerto y al garaje les tocaba la misma pista con un círculo y
+ *  un número dentro, y la tienda al por mayor parecía una cancha. Cancha: círculo central y línea de medio campo. Nave o garaje: pasillo amarillo de seguridad, juntas del
+ *  hormigón y flecha. Terminal o estación: cenefa de baldosa oscura. Bolera: puntos y flechas de la zona de tiro. */
+function floorMarks(A: O, k: O, stand: number, seed: number, text: string) {
+  const W = 6.4, L = 14, K = 3, u = 256 / W, H = Math.round(L * u), Z = (z: number) => (z + 9.5) * u, X = (x: number) => (x + W / 2) * u;   // z: metros respecto a sus pies (+ = hacia la cámara)
+  const kind = /bowling/i.test(text) ? "bolera" : /concourse|terminal|train station/i.test(text) ? "terminal" : /basketball|promgym|prom in the gym/i.test(text) ? "cancha" : /\bgym\b|crossfit/i.test(text) ? "goma" : "nave";
+  const m = canvasMesh(A, W, L, (c) => {
+    c.scale?.(K, K); c.clearRect(0, 0, 256, H);
+    const line = (x0: number, z0: number, x1: number, z1: number, w: number, col: string) => { c.strokeStyle = col; c.lineWidth = w * u; c.beginPath(); c.moveTo(X(x0), Z(z0)); c.lineTo(X(x1), Z(z1)); c.stroke(); };
+    const arrow = (x: number, z: number, s: number, col: string) => { c.fillStyle = col; c.beginPath(); ([[0, -1], [0.55, -0.25], [0.2, -0.25], [0.2, 1], [-0.2, 1], [-0.2, -0.25], [-0.55, -0.25]] as [number, number][]).forEach(([a, b], i) => (i ? c.lineTo(X(x + a * s), Z(z + b * s)) : c.moveTo(X(x + a * s), Z(z + b * s)))); c.fill(); };
+    if (kind === "cancha") { const w = "rgba(255,255,255,.62)"; line(-3.2, -0.5, 3.2, -0.5, 0.1, w); c.strokeStyle = w; c.lineWidth = 0.1 * u; c.beginPath(); c.arc(X(0), Z(-0.5), 1.55 * u, 0, Math.PI * 2); c.stroke(); c.fillStyle = ["rgba(210,60,50,.22)", "rgba(50,110,210,.22)", "rgba(240,170,40,.24)"][seed % 3]; c.beginPath(); c.arc(X(0), Z(-0.5), 1.5 * u, 0, Math.PI * 2); c.fill(); }
+    else if (kind === "terminal") for (const sd of [-1, 1]) { line(sd * 1.95, -9.5, sd * 1.95, 4.5, 0.34, "rgba(40,48,72,.42)"); line(sd * 1.95, -9.5, sd * 1.95, 4.5, 0.05, "rgba(255,255,255,.4)"); for (let z = -9; z < 4.4; z += 0.9) { c.fillStyle = "rgba(255,214,58,.62)"; c.beginPath(); c.moveTo(X(sd * 1.95), Z(z - 0.14)); c.lineTo(X(sd * 1.95 + 0.12), Z(z)); c.lineTo(X(sd * 1.95), Z(z + 0.14)); c.lineTo(X(sd * 1.95 - 0.12), Z(z)); c.fill(); } }
+    else if (kind === "bolera") { for (const z of [0.9, 0.2]) for (let i = -3; i <= 3; i++) { c.fillStyle = "rgba(60,34,16,.6)"; c.beginPath(); c.arc(X(i * 0.42), Z(z), 0.05 * u, 0, Math.PI * 2); c.fill(); } for (let i = -3; i <= 3; i++) arrow(i * 0.42, -2 - (3 - Math.abs(i)) * 0.22, 0.16, "rgba(60,34,16,.55)"); }
+    else if (kind === "goma") { for (let z = -9; z < 4.5; z += 1.2) line(-3.2, z, 3.2, z, 0.03, "rgba(10,12,20,.42)"); for (let x = -3; x < 3.2; x += 1.2) line(x, -9.5, x, 4.5, 0.03, "rgba(10,12,20,.42)");   // losetas de goma con motas de color
+      for (let i = 0; i < 520; i++) { c.fillStyle = ["rgba(90,170,255,.5)", "rgba(255,255,255,.4)", "rgba(255,150,70,.45)"][i % 3]; c.fillRect(rnd(i + seed) * 256, rnd(i * 1.7 + 9) * H, 1.5, 1.1); } }
+    else { for (let z = -9; z < 4.5; z += 2.7) line(-3.2, z, 3.2, z, 0.022, "rgba(30,34,48,.34)"); line(0.75, -9.5, 0.75, 4.5, 0.022, "rgba(30,34,48,.26)");
+      for (const sd of [-1, 1]) { line(sd * 1.9, -9.5, sd * 1.9, 4.5, 0.15, "rgba(30,34,48,.3)"); line(sd * 1.9, -9.5, sd * 1.9, 4.5, 0.11, "rgba(255,206,48,.9)"); } arrow(-1.12, 1.35, 0.52, "rgba(255,255,255,.62)"); }
+  }, 256 * K, H * K);
+  m.rotation.x = -Math.PI / 2; m.position.set(0, 0.011, stand - 2.5); m.receiveShadow = true; m.userData.plane = true; m.name = "marcas"; k.s.add(m);
 }
 
 /** Huella de zapato en el suelo: suela y tacón (rx, ry en puntos de la calcomanía; `a` = hacia dónde anda). */
@@ -192,7 +202,7 @@ export function surfaceOf(text: string, indoor: boolean, ground?: number, floor?
   if (!indoor && /rooftop|\broof\b|cruise ?ship|\bdeck\b/i.test(text)) return "roof";   // en una azotea o la cubierta de un barco, tampoco
   if (/pickleball/i.test(text)) return "none";   // la pista de pickleball pinta su propio suelo reglamentario: sin calcomanía de «pista» (arco de baloncesto) delante
   // pista pintada solo donde se juega: ni juzgados («COURTroom»), ni bares («dRINK»), ni la guarida del jefe final o el rodeo («ARENA»)
-  if (/basketball|tennis|volleyball|\bgym\b|promgym|crossfit/i.test(text) && !/polling|\bbeach\b/i.test(text)) return "court";
+  if (/basketball|tennis|volleyball|promgym|prom in the gym/i.test(text) && !/polling|\bbeach\b/i.test(text)) return "court";   // 25-12-2026: un gimnasio de pesas no tiene rayas de cancha
   if (indoor) return "floor";
   const g = groundKind(floor ?? ground ?? 0x7cc95a);
   if (g === "sand" && !/beach|sea|coast|island|ocean|shore|lake|pool|spring/i.test(text)) return "dirt";   // arena de rodeo o desierto: sin conchas
@@ -412,10 +422,10 @@ function floorFinish(A: O, k: O, p: { name: string; desc: string; fore?: boolean
   const big = !law && /concourse|stadium|basketball|\bgym\b|promgym|garage|warehouse|parking|train station|terminal|hangar|\bserver|factory|bowling/i.test(text);
   const home = ROOM.test(text) || HOME.test(text) && !/kitchen|laundry|bathroom|garage|office|station|firehouse|white house|dispatch/i.test(text);
   // sin alfombra ni marcas, nada: los óvalos oscuros de «uso» que se pintaban en cualquier interior parecían sombras sin dueño
-  if (big) floorMarks(A, k, b.stand, seed);
+  if (big) { if (!(Array.isArray(p.floorTex) && /court|field|pitch|lane|road/i.test(String(p.floorTex[0])))) floorMarks(A, k, b.stand, seed, text); }
   else if (home || ((p as O).dress !== false && th.rug && !(Array.isArray(p.floorTex) && p.floorTex[0] === "check"))) rug(A, k, th.rug ?? null, 0, b.stand - 0.2, 4.6, 3.2, seed, hx2(p.floor));
   if (p.windows && !big && !/\bnight|\b[1-5] ?a\.?m\b|midnight|\bdark\b|evening/i.test(text)) sunPatch(A, k, b.stand, seed);
-  foreGround(A, k, b.stand, seed, surfaceOf(text, true, hx2(p.ground), hx2(p.floor)));   // en interiores solo pinta las pistas (cancha)
+  if (!big) foreGround(A, k, b.stand, seed, surfaceOf(text, true, hx2(p.ground), hx2(p.floor)));   // en interiores solo pinta las pistas pequeñas; las grandes, floorMarks
 }
 
 export function dress(A: O, k: O, PROPS: Record<string, (A: O, k: O, x: number, z: number, ry: number, o: O) => void>,

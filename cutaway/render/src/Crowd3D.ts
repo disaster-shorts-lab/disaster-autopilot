@@ -193,7 +193,8 @@ export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3
       } }
       return;
     }
-    if (act === "sit_around") { seats(X, Z, taken); const good = new Set(spots.filter((s) => { if (!view) return true; const q = seen(1, s.x, s.z); if (q) blk.push(q); return !!q; })), inView = () => good.size; if (inView() >= Math.min(n, 3)) return;
+    if (act === "sit_around") { seats(X, Z, taken); const good = new Set(spots.filter((s) => { if (!view) return true; const q = seen(1, s.x, s.z); if (q) blk.push(q); return !!q; })), inView = () => good.size;
+      if (inView() >= Math.min(n, 3) || (view && [...good].filter((s) => Math.abs(view.u(s.x, 1.1, s.z)) < 0.85).length >= Math.min(n, 2))) return;   // sentados a su mesa (cena, reunión): cada uno en su sitio, el mismo en todos los planos
       // sillas del sitio fuera de cuadro (clase, 25-12-2026: de seis alumnos se veía a uno, de espaldas): los que falten se sientan en su propia silla detrás de él, donde se les ve
       if (view) { spots = spots.filter((s) => good.has(s) || Math.abs(view.u(s.x, 1.1, s.z)) < 0.97); for (const pass of [0, 1]) for (let row = 0; row < 4 && spots.length < n && inView() < Math.min(n, 5); row++) { const z = Z - 1.35 - row * 0.85;
         for (let i = 0; i < 41 && spots.length < n; i++) { const p = { x: X + (i % 2 ? -1 : 1) * Math.ceil(i / 2) * 0.16, z }, q = seen(pass, p.x, p.z); if (!q || taken.some((o) => Math.hypot(o.x - p.x, o.z - p.z) < 0.8) || !free(p.x, p.z, 0.32, taken)) continue; taken.push(p); const sp = { ...p, ok: true }; spots.push(sp); good.add(sp); blk.push(q); } }
