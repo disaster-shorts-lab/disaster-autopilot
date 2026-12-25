@@ -59,7 +59,7 @@ export const freshBeat = () => { Object.assign(BEAT, { on: false, x: 0, z: 0, bt
 export type CrowdUp = ((t: number) => void) & { crowd?: boolean };
 
 export type KitPlace = {
-  name: string; desc: string; indoor: boolean; deep?: boolean; size?: "arena";
+  name: string; desc: string; indoor: boolean; /** sustituye a uno hecho a mano con el mismo nombre */ remake?: boolean; deep?: boolean; size?: "arena";
   finish?: RoomFinish | "plain";
   wall?: string; side?: string; ceil?: string; floor?: string; floorTex?: [string, string, string]; ground?: string;
   sky?: [string, string]; horizon?: string; light?: [string, string, string, number]; windows?: boolean; ceilH?: number;
@@ -85,7 +85,8 @@ export function installKitSets(A: O) {
     const name = `toon_${p.name}`;
     // «toon_<sitio>_<variante>» toma la cámara del sitio base (toonBase): un interior con guion bajo se vería con cámara de exterior
     if (p.indoor && p.name.includes("_")) throw new Error(`kit_places: el interior ${p.name} no puede llevar «_» en el nombre`);
-    if (A.SETS[name]) throw new Error(`kit_places: ${name} ya existe como escenario hecho a mano`);
+    const own = !!A.SETS[name]; if (own && !p.remake) throw new Error(`kit_places: ${name} ya existe como escenario hecho a mano`);   // `remake`: sustituye al de diciembre, que se quedó soso; conserva su cámara (la usan sus variantes)
+    const cam0 = own ? A.CAMS[name] : undefined, sun0 = own ? A.SUN[name] : undefined;
     const huge = p.size === "arena";   // pabellón/estadio cubierto: sala enorme (30 × 35 m, techo alto) para gradas profesionales
     const deep = !!p.deep || huge, z0 = huge ? -26 : deep ? -12.2 : -3.2, hx = huge ? 15 : deep ? 6.5 : 5.5;
     if (p.indoor) {
@@ -99,6 +100,7 @@ export function installKitSets(A: O) {
       A.HORIZON[name] = hex(p.horizon ?? p.sky?.[1], 0xe2f3ff);
       if (p.bare) A.BARE.add(name);
     }
+    if (cam0) A.CAMS[name] = cam0; if (sun0) A.SUN[name] = sun0;
     if (p.shots) A.CAMS[name].shots = p.shots;   // de qué lados mira la cámara en cada plano (25-12-2026): desde la izquierda, la cabeza tapaba el PULL de la puerta
     A.SETS[name] = () => { freshBeat(); if (SNOWFALL && !p.indoor && !/\bmoon\b|from space|underwater/i.test(p.desc ?? "")) try { return build(A, snowed(p), name, z0, hx); } catch { /* si con la nieve algo se toca, el sitio de siempre */ freshBeat(); } return build(A, p, name, z0, hx); };
   }
@@ -1816,6 +1818,17 @@ export const PROPS: Record<string, PropFn> = {
     for (let i = 0; i < 16; i++) k.ball(0.08, [0xff3b30, 0xffd23a, 0x3ad06a, 0x2a8af6][i % 4], -7 + i * 0.95, 4.86 + 0.07 * Math.sin(i * 1.57), 1.95, g);
     if (o.sign !== false) { const sg = k.group(-6.0, 0, 2.9, g); k.box(0.1, 2.2, 0.1, 0x5a3a20, -1.0, 1.1, 0, 0.01, sg); k.box(0.1, 2.2, 0.1, 0x5a3a20, 1.0, 1.1, 0, 0.01, sg);
       A.label(k, ["NO WATER?", "NO PROBLEM"], 2.4, 1.1, "#ffd23a", "#1d1d22", x + Math.sin(ry) * 3.0 + Math.cos(ry) * -6.0, 2.0, z + Math.cos(ry) * 3.0 - Math.sin(ry) * -6.0, ry); } },
+  // sitios básicos (25-12-2026; Pieces9.ts): gasolinera, aeropuerto, ferretería, garaje, caravanas y cuarto del bebé
+  gas_canopy(A, k, x, z, ry, o) { P9.gasCanopy(A, k, G(k, x, z, ry, "building"), C(o, "c", 0xe0302e), String(o.text ?? "GAS")); },
+  airliner(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "vehicle"); g.scale.setScalar(o.s ?? 1); P9.airliner(A, k, g, C(o, "c", 0x2f6fe0)); },
+  control_tower(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "building"); g.scale.setScalar(o.s ?? 1); P9.controlTower(A, k, g); },
+  windsock(A, k, x, z, ry, o) { P9.windsock(k, G(k, x, z, ry, "pole")); void A; void o; },
+  paint_cans(A, k, x, z, ry, o) { P9.paintCans(k, G(k, x, z, ry, "pile"), o.n ?? 4); void A; },
+  lumber(A, k, x, z, ry, o) { P9.lumber(k, G(k, x, z, ry, "shelf"), o.w ?? 2.4); void A; },
+  workbench(A, k, x, z, ry, o) { P9.workbench(A, k, G(k, x, z, ry, "table"), o.w ?? 1.9); },
+  flamingo(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "prop"); nearHim(k, g, o, x, z); P9.flamingo(k, g, o.s ?? 1); void A; },
+  teddy(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "prop"); nearHim(k, g, o, x, z); P9.teddy(A, k, g, o.s ?? 1, !!o.blocks); },
+  baby_mobile(A, k, x, z, ry, o) { const g = k.group(x, o.y ?? 2.45, z); g.rotation.y = ry; g.userData.air = true; P9.babyMobile(k, g); void A; },
   finish_arch(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "pole"); const w = o.w ?? 9, h = o.h ?? 4.6;   // arco de meta de la maratón (24-12-2026): dos torres hinchables y la pancarta FINISH
     [-1, 1].forEach((sd) => { k.box(0.7, h, 0.7, 0x2a6ad6, sd * w / 2, h / 2, 0, 0.12, g); k.ball(0.45, 0x2a6ad6, sd * w / 2, h, 0, g); });
     k.box(w, 1.2, 0.5, 0x2a6ad6, 0, h - 0.4, 0, 0.1, g); if (o.text !== "") A.label(k, [o.text ?? "FINISH"], w * 0.8, 0.95, "#2a6ad6", "#ffffff", x + Math.sin(ry) * 0.27, h - 0.4, z + Math.cos(ry) * 0.27, ry);
