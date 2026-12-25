@@ -54,16 +54,16 @@
        {
         "type": "mascot",
         "who": "earl",
-        "x": 0.3,
+        "x": 0.2,
         "pose": "cheer",
         "mood": "happy"
        },
        {
         "type": "mascot",
         "who": "cashier",
-        "x": 0.72,
-        "pose": "give",
-        "prop": "sample_tray",
+        "x": 0.8,
+        "pose": "talk",
+        "prop": "spatula",
         "mood": "happy"
        }
       ],
@@ -94,16 +94,16 @@
        {
         "type": "mascot",
         "who": "earl",
-        "x": 0.3,
+        "x": 0.2,
         "pose": "stand",
         "mood": "happy"
        },
        {
         "type": "mascot",
         "who": "cashier",
-        "x": 0.72,
+        "x": 0.8,
         "pose": "talk",
-        "prop": "sample_tray"
+        "prop": "spatula"
        }
       ],
       "on": "Tell",
@@ -116,16 +116,16 @@
        {
         "type": "mascot",
         "who": "earl",
-        "x": 0.3,
+        "x": 0.2,
         "pose": "cross_arms",
         "mood": "smug"
        },
        {
         "type": "mascot",
         "who": "cashier",
-        "x": 0.72,
-        "pose": "give",
-        "prop": "sample_tray",
+        "x": 0.8,
+        "pose": "talk",
+        "prop": "spatula",
         "mood": "confused"
        }
       ],
@@ -158,16 +158,16 @@
        {
         "type": "mascot",
         "who": "earl",
-        "x": 0.3,
+        "x": 0.2,
         "pose": "point",
         "mood": "shock"
        },
        {
         "type": "mascot",
         "who": "cashier",
-        "x": 0.72,
-        "pose": "give",
-        "prop": "sample_tray",
+        "x": 0.8,
+        "pose": "talk",
+        "prop": "spatula",
         "mood": "bored"
        }
       ],
@@ -196,16 +196,16 @@
        {
         "type": "mascot",
         "who": "earl",
-        "x": 0.3,
+        "x": 0.2,
         "pose": "salute",
         "mood": "smug"
        },
        {
         "type": "mascot",
         "who": "cashier",
-        "x": 0.72,
-        "pose": "give",
-        "prop": "sample_tray",
+        "x": 0.8,
+        "pose": "talk",
+        "prop": "spatula",
         "mood": "bored"
        }
       ],
@@ -232,7 +232,7 @@
        {
         "type": "mascot",
         "who": "earl",
-        "x": 0.32,
+        "x": 0.22,
         "pose": "eat",
         "prop": "cookie",
         "mood": "happy"
@@ -241,8 +241,8 @@
         "type": "mascot",
         "who": "cashier",
         "x": 0.8,
-        "pose": "give",
-        "prop": "sample_tray",
+        "pose": "talk",
+        "prop": "spatula",
         "mood": "bored"
        }
       ],
@@ -554,7 +554,7 @@
    "pace": "fast",
    "visual": {
     "kind": "info",
-    "bg": "toon_waflean",
+    "bg": "toon_wafwait",
     "transition": "auto",
     "beats": [
      {
@@ -570,7 +570,7 @@
        }
       ],
       "on": "Wait",
-      "bg": "toon_waflean",
+      "bg": "toon_wafwait",
       "nudge": false,
       "vista": 1.3,
       "time_of_day": "night"
@@ -606,7 +606,7 @@
        }
       ],
       "on": "one",
-      "bg": "toon_waflean",
+      "bg": "toon_waftilt",
       "time_of_day": "night"
      }
     ]
@@ -622,7 +622,7 @@
    "pace": "fast",
    "visual": {
     "kind": "info",
-    "bg": "toon_waflean",
+    "bg": "toon_waftilt",
     "transition": "auto",
     "beats": [
      {
@@ -638,7 +638,7 @@
        }
       ],
       "on": "Timber",
-      "bg": "toon_waflean",
+      "bg": "toon_waftilt",
       "lines": "focus",
       "time_of_day": "night"
      },
@@ -655,7 +655,7 @@
        }
       ],
       "on": "Not",
-      "bg": "toon_waflean",
+      "bg": "toon_waftilt",
       "cam": "face",
       "time_of_day": "night"
      }
@@ -756,7 +756,7 @@
         "who": "cashier",
         "x": 0.72,
         "pose": "jump",
-        "prop": "sample_tray",
+        "prop": "spatula",
         "mood": "bored"
        }
       ],
@@ -779,8 +779,8 @@
         "type": "mascot",
         "who": "cashier",
         "x": 0.72,
-        "pose": "give",
-        "prop": "sample_tray",
+        "pose": "talk",
+        "prop": "spatula",
         "mood": "bored"
        }
       ],
@@ -925,7 +925,7 @@
   },
   {
    "id": "s15",
-   "narration": "She picks up the coffee. \"Tell me when…\"",
+   "narration": "She picks up the syrup. \"Tell me when…\"",
    "framing": true,
    "pace": "fast",
    "visual": {
@@ -935,25 +935,25 @@
     "beats": [
      {
       "head": "SHE PICKS UP",
-      "hi": "THE COFFEE",
+      "hi": "THE SYRUP",
       "graphic": [
        {
         "type": "mascot",
         "who": "earl",
-        "x": 0.3,
+        "x": 0.2,
         "pose": "recoil",
         "mood": "scared"
        },
        {
         "type": "mascot",
         "who": "cashier",
-        "x": 0.72,
+        "x": 0.8,
         "pose": "grab",
-        "prop": "coffee",
+        "prop": "syrup",
         "mood": "evil"
        }
       ],
-      "on": "coffee",
+      "on": "syrup",
       "bg": "toon_wafa"
      },
      {
@@ -965,7 +965,7 @@
         "who": "cashier",
         "x": 0.5,
         "pose": "give",
-        "prop": "coffee",
+        "prop": "syrup",
         "mood": "evil"
        }
       ],
@@ -982,7 +982,7 @@
     }
    ],
    "seen": {
-    "coffee": "coffee"
+    "syrup": "syrup"
    }
   }
  ],
