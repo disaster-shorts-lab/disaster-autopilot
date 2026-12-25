@@ -243,3 +243,14 @@ def test_los_flujos_de_rocco_buscan_sus_archivos_en_su_carpeta():
         out = m.motorize_all((root / ".github" / "workflows" / name).read_text(encoding="utf-8"), "x")
         bad = [ln for ln in out.splitlines() if re.search(r"(^\s{12}|path: |'|working-directory: )cutaway/(requirements|render)", ln) and "pip install" not in ln]
         assert not bad, (name, bad)
+
+
+def test_programar_dos_veces_no_publica_dos_veces():
+    """25-12: dos chats vigilaban los mismos vídeos y la rama renders perdió el apunte de uno ya programado; relanzarlo lo habría publicado otra vez."""
+    root = Path(V.__file__).resolve().parents[2] / ".github" / "workflows"; f = root / "auto-produce.yml"
+    if not f.exists():
+        pytest.skip("los flujos de ORYNAX se instalan desde aquí")
+    a, p, lote = f.read_text(encoding="utf-8"), (root / "mayday-publish.yml").read_text(encoding="utf-8"), (root / "lanzar-lote.yml").read_text(encoding="utf-8")
+    assert "Redes que faltan" in a and "needs.gate.outputs.networks != ''" in a and "networks: ${{ needs.gate.outputs.networks }}" in a
+    assert "git checkout -q -B renders" not in p and "commit-tree" in p and "--filter=blob:none" in p and "exit 1" in p.split("Guardar el resultado")[1]
+    assert "ID in puesto or api(" in lote
