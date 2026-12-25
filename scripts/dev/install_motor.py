@@ -46,7 +46,11 @@ def motorize_all(wf: str, name: str) -> str:
     wf = wf.replace("./.github/workflows/cutaway-render.yml", "./.github/workflows/motor-render.yml")
     wf = wf.replace("./.github/workflows/mayday-publish.yml", "./.github/workflows/motor-publish.yml")
     wf = wf.replace('git config user.name "mayday-bot"', 'git config user.name "motor-bot"')
-    wf = wf.replace("cutaway_out/$ID/", "cutaway_out/$ID/")
+    # rutas de la caché y carpetas de trabajo: van desde la raíz del repo, no desde motor/ (25-12-2026: las pruebas de Rocco fallaban siempre al
+    # preparar Python —«No file matched cutaway/requirements.txt»— y ningún vídeo suyo se podía programar solo)
+    wf = wf.replace("working-directory: cutaway/render", "working-directory: motor/cutaway/render")
+    for p in ("cutaway/requirements.txt", "cutaway/requirements-align.txt", "cutaway/render/package-lock.json"):
+        wf = wf.replace(f"\n            {p}", f"\n            motor/{p}").replace(f"path: {p}", f"path: motor/{p}").replace(f"'{p}'", f"'motor/{p}'")
     wf = re.sub(r"\npermissions:", "\ndefaults:\n  run:\n    working-directory: motor\n\npermissions:", wf, count=1)
     return wf
 

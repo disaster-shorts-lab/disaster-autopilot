@@ -201,3 +201,4 @@ vídeo por bueno, repasar la lista entera.
 | 25-12 | En el cuarto de la niña había una farola de la calle | `lamp` en un interior = `Pieces3.floorLamp` |
 | 25-12 | El chef cocinaba en camisa de cuadros con un gorro; al hermano se le veía su gorra debajo de otra | `Suits.TOPS`, gorra propia en su grupo; `tests/test_paredes_25dic.py` |
 | 25-12 | Puntitos marrones en el costado del sillón | El cuerpo del sofá compartía plano con los brazos: ahora va 4 cm por dentro |
+| 25-12 | Los vídeos de Rocco se hacían y no se programaba ninguno: su flujo buscaba los archivos de las pruebas en la raíz del repo y las daba por falladas | `install_motor.motorize_all` pone `motor/` delante; `test_los_flujos_de_rocco_buscan_sus_archivos_en_su_carpeta`; lo ya hecho se programa con `solo_publicar` |

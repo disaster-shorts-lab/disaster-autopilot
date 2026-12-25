@@ -308,6 +308,9 @@ Registro de mejoras y su estado: documento «Registro de mejoras» del proyecto 
 - **Más piezas que pasan de un estado a otro**, en segundos desde que entra el plano: taco al que le dan el mordisco (`lava_plate` con `bite`), bici que se desarma
   (`kid_bike` con `apart` y `at`), camión de bomberos que pasa con la sirena (`fire_truck` con `hose: false` y `v`, metros por segundo). Una pieza `actor`
   puede irse andando: `gox` (m/s hacia un lado) o `go` (hacia el fondo), con `heading` para saber hacia dónde mira.
+- **«She puts you in her car» = dentro del coche**: `ride: "clothes_car"` (la bola de ropa embutida en un descapotable; quien conduce, pieza `actor` con `near: 1.07`,
+  `nz: 0.25`, `y: 0.3`). **«Two big guys» = grandes**: `actor` con `s` mayor que 1,24 (hasta 1,45). La novia mapache también lleva el vestido con `hat: veil`.
+- **Un salto de años**: `"calendar": ["2020", "2022", "2024"]` con él solo a un lado (`x` 0,3): la hoja sale a la derecha y a dos personajes les tapa la cabeza.
 - **Taparse los oídos**: `pose: "ears"` (palmas en las orejas y ojos apretados, > <) cuando algo hace mucho ruido.
 - **Tele sin señal** (`tv` con `bad: true`): nieve y «NO SIGNAL» hasta que él pulsa (`fix: 0.5`, segundos). **Quien lleva `hat: veil` va de novia**: vestido
   blanco hasta los pies. Todas las piezas que él toca o mira llevan `near`.
