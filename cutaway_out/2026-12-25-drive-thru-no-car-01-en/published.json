@@ -3,12 +3,14 @@
   "mode": "later",
   "posts": {
     "instagram": {
-      "ok": false,
-      "error": "Buffer HTTP 401"
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2e40296a8dfd2bf7b8b34c"
     },
     "tiktok": {
-      "ok": false,
-      "error": "Buffer HTTP 401"
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2e402a3b7750b7ea803fb8"
     },
     "youtube": {
       "ok": true,
@@ -20,5 +22,6 @@
     }
   },
   "due_at": "2026-12-25T22:57:52.000Z",
-  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798193154/mayday/episodes/2026-12-25-drive-thru-no-car-01-en/07f1c4317d400f9f0680.mp4"
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798193154/mayday/episodes/2026-12-25-drive-thru-no-car-01-en/07f1c4317d400f9f0680.mp4",
+  "nota": "Instagram y TikTok, programados con el conector de Buffer (clave de la API caducada, 25-12-2026)"
 }
