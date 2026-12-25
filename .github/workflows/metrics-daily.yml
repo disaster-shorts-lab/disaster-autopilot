@@ -7,6 +7,10 @@ on:
     - cron: "23 6 * * *"
     - cron: "23 15 * * *"
   workflow_dispatch:
+    inputs:
+      dias:
+        description: "cuántos días atrás se piden a Buffer (normal: 3; más, para recuperar días perdidos)"
+        default: "3"
 
 env:
   GH_TOKEN_AVISO: ${{ github.token }}
@@ -38,12 +42,15 @@ jobs:
       - name: Cifras de Buffer y de YouTube
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          METRICS_DAYS: ${{ inputs.dias || '3' }}
           YT_OAUTH_CLIENT_ID: ${{ secrets.YT_OAUTH_CLIENT_ID }}
           YT_OAUTH_CLIENT_SECRET: ${{ secrets.YT_OAUTH_CLIENT_SECRET }}
           YT_OAUTH_REFRESH_TOKEN: ${{ secrets.YT_OAUTH_REFRESH_TOKEN }}
         run: |
           # 21-12-2026: Buffer refresca las cifras una vez al día y su API tiene cupo mensual: solo por la mañana y solo los últimos 2 días
-          if [ "$(date -u +%H)" -lt 12 ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+          # 25-12-2026: «por la mañana» = el reloj de las 6:23, llegue a la hora que llegue. Antes se miraba la hora y GitHub lo lanza a las 14:00:
+          # las cifras de Instagram y TikTok estuvieron paradas desde el 21-12 en los dos canales.
+          if [ "${{ github.event.schedule }}" != "23 15 * * *" ]; then
             python3 publisher/buffer_post_metrics.py /tmp/pub | tail -n 40
           else
             echo "{}" > metrics.json; echo "Buffer: sin consulta en la pasada de la tarde (cupo de API)"
@@ -59,7 +66,7 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           # 19-12-2026: la tarea con Claude dejó de correr el 14-12 (límite de uso). GitHub escribe analisis/AAAA-MM-DD.md y avisa.
-          if [ "$(date -u +%H)" -lt 12 ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+          if [ "${{ github.event.schedule }}" != "23 15 * * *" ]; then
             python3 -m cutaway.engine.daily_report --print-summary | tee /tmp/report.txt
             SUM=$(grep '^RESUMEN:' /tmp/report.txt | sed 's/^RESUMEN: //' | head -c 900)
             python3 publisher/auto_produce.py notify "Análisis diario $(date -u +%d-%m)" "$SUM" || true
