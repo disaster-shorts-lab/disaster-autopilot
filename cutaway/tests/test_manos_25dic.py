@@ -108,5 +108,5 @@ def test_detail_shots_of_narrated_actions_are_not_moved_by_other_passes():
     """La mitad de los planos de detalle (el mazo, el diploma, la carta de despido) enseñaban el cielo: otro pase recolocaba la cámara sobre el protagonista."""
     t = src("Toon3D.tsx")
     assert "detailCam(c, stF, role" in t
-    for call in ("noCaptions() && !insert && !stF", "!insert && !stF && !hero?.pov && !hero?.pole && move !== \"prop\") keepHeadsBelowTitle(", "vista < 1 && !insert && !stF"):
+    for call in ("noCaptions() && !insert && !stF", "!insert && !stF && !hero?.pov && !hero?.pole && move !== \"prop\" && !(onStar", "vista < 1 && !insert && !stF"):
         assert call in t, call

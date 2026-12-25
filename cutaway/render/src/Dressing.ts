@@ -5,7 +5,7 @@
  *  las sigue comprobando `camera()` como siempre. En interiores pone además una alfombra o marcas en el suelo de delante (plana: no tapa).
  *  Determinista (semilla = nombre del sitio). El sitio puede pedir `"dress": false` para quedarse como está. */
 import * as THREE from "three";
-import { drawPoster, plainWords, posterTheme } from "./Art";
+import { drawPoster, nextPoster, plainWords, posterTheme } from "./Art";
 import { groundKind } from "./Ground";
 import { has } from "./upgrades";
 import { sidePicture, wallLife, wallView } from "./WallLife";
@@ -281,7 +281,7 @@ function wallDecor(A: O, k: O, b: DressBounds, seed: number, theme = ""): number
     const g = k.group(x, y, wallZ); g.userData.air = true; g.name = "cuadro"; g.userData.wallSign = true;   // se quita cuando cae detrás del titular (Toon3D, 23-12-2026)
     k.box(w + 0.08, h + 0.08, 0.04, 0x3a2a1e, 0, 0, 0, 0.01, g);
     const pic = canvasMesh(A, w, h, (c) => {
-      if (drawPoster(c, theme, seed + n, pal)) return;   // lo que tendría ese sitio en la pared
+      if (drawPoster(c, theme, nextPoster(theme, seed + n), pal)) return;   // lo que tendría ese sitio en la pared
       c.fillStyle = pal[2]; c.fillRect(0, 0, 256, 192);
       if (style === 0) { c.fillStyle = pal[0]; c.beginPath(); c.arc(170, 80, 40, 0, Math.PI * 2); c.fill(); c.fillStyle = pal[1]; c.beginPath(); c.moveTo(0, 192); c.lineTo(90, 70); c.lineTo(170, 192); c.fill(); c.beginPath(); c.moveTo(110, 192); c.lineTo(200, 100); c.lineTo(256, 192); c.fill(); }
       else if (style === 1) { c.fillStyle = pal[0]; c.beginPath(); c.arc(70, 60, 26, 0, Math.PI * 2); c.fill(); c.fillStyle = pal[1]; c.beginPath(); c.moveTo(0, 192); c.quadraticCurveTo(128, 70, 256, 192); c.fill(); }   // colina con sol (las barras parecían gráficas)
@@ -367,7 +367,7 @@ function sideWallDecor(A: O, k: O, b: DressBounds, seed: number, theme = ""): nu
       if (has("cel_look") && !theme) { sidePicture(k, g, seed + n * 3 + 1); busy.push(me); n++; m++; continue; }
       k.box(w + 0.08, h + 0.08, 0.04, 0x3a2a1e, 0, 0, 0, 0.01, g);
       const pic = canvasMesh(A, w, h, (c) => {
-        if (drawPoster(c, theme, seed + n + 2, pal)) return;
+        if (drawPoster(c, theme, nextPoster(theme, seed + n + 2), pal)) return;
         c.fillStyle = pal[2]; c.fillRect(0, 0, 256, 192);
         if ((seed + i) % 2) { c.fillStyle = pal[0]; c.beginPath(); c.arc(128, 96, 64, 0, Math.PI * 2); c.fill(); c.fillStyle = pal[1]; c.fillRect(40, 140, 176, 30); }
         else { c.fillStyle = pal[0]; c.beginPath(); c.arc(190, 50, 22, 0, Math.PI * 2); c.fill(); c.fillStyle = pal[1]; c.fillRect(0, 120, 256, 72); c.fillStyle = "rgba(255,255,255,.5)"; c.fillRect(30, 150, 80, 4); c.fillRect(140, 165, 90, 4); }   // mar

@@ -31,7 +31,7 @@ import * as P5 from "./Pieces5";
 import * as PW from "./Pieces6";
 import { cartoonCrowd } from "./Audience";
 import { screenShow, showFor, type Show } from "./ScreenShows";
-import { paintPlate } from "./Art";
+import { paintPlate, freshPosters } from "./Art";
 import { noise } from "./Natural";
 import { heap } from "./Heaps";
 import { heldPaper, paperMesh, PAPERS, type Paper } from "./Papers";
@@ -147,7 +147,7 @@ const UNDER_SILL = /^(plant|heart|mega_gift|figure|actor|balloon|trash_can|bench
 const CURTAINS = [0xd8584a, 0x3f7fb8, 0xe0a83a, 0x4f9a68, 0x8a5fb0];
 function build(A: O, p: KitPlace, name: string, z0: number, hx: number) {
   const { Kit, THREE } = A;
-  const k = new Kit(), deep = !!p.deep, winAt: number[] = [];
+  freshPosters(); const k = new Kit(), deep = !!p.deep, winAt: number[] = [];
   const L = p.light;
   if (p.indoor) {
     k.light(hex(L?.[0], 0xfff4e0), hex(L?.[1], 0xe8eef6), hex(L?.[2], 0x8a8478), 4, 9, 6, L?.[3] ?? 1.8);
@@ -1680,7 +1680,7 @@ export const PROPS: Record<string, PropFn> = {
   mega_plug(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "building"); g.userData.grip = o.grip ?? 0.7; nearHim(k, g, o, x, z); PV.megaPlug(A, k, g, o); },
   earth_lights(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "sign"); g.userData.air = true; PV.earthLights(A, k, g, o); },
   broken_stuff(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "prop"); nearHim(k, g, o, x, z); PV.brokenStuff(A, k, g); },
-  cat_push(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "table"); nearHim(k, g, o, x, z); if (o.table !== false && !o.topple) g.userData.star = [-(o.w ?? 1.5) / 2 - 0.08, (o.w ?? 1.5) / 2 + 0.08, (o.top ?? 0.86) - 0.16, (o.top ?? 0.86) + (o.of === "moon" ? 1.36 : 1.02)]; PV.catPush(A, k, g, o); if (o.cat !== false && A.setActor && k.s) { const w = o.w ?? 1.5, x0 = o.cx ?? -w / 2 + 0.42, q = k.group(x0, o.top ?? 0.86, 0.02, g), e = A.setActor(k, "cat", { pose: o.pose ?? "give", mood: o.mood ?? "smug", fx: 0.3 }); if (e) { q.scale.setScalar(o.cs ?? 1.15); q.rotation.y = o.stare ? -0.3 : 0.5; e.root.removeFromParent(); q.add(e.root); e.run(0); const go = !o.hold && !o.roll && !o.tip && !o.topple; k.ups.push((t: number) => { e.run(t); if (go) { const u = Math.min(1, Math.max(0, (BEAT.bt - (o.t0 ?? 0.55)) / 0.35)), v = u * u * (3 - 2 * u); q.position.x = x0 + (o.lunge ?? 0.2) * v; q.rotation.z = -0.1 * v; } }); } } },
+  cat_push(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "table"); nearHim(k, g, o, x, z); if (o.table !== false && !o.topple) { const w2 = (o.w ?? 1.5) / 2 + 0.08, falls = !o.hold && !o.roll && !o.tip && o.of !== "moon"; g.userData.star = [falls ? Math.max(-w2, (o.cx ?? -w2 + 0.5) - 0.62) : -w2, w2 + (falls ? 0.36 : 0), (o.top ?? 0.86) - 0.16, (o.top ?? 0.86) + (o.of === "moon" ? 1.36 : 1.02)]; }   /* lo que se cae, dentro del corte */ PV.catPush(A, k, g, o); if (o.cat !== false && A.setActor && k.s) { const w = o.w ?? 1.5, x0 = o.cx ?? -w / 2 + 0.42, q = k.group(x0, o.top ?? 0.86, 0.02, g), e = A.setActor(k, "cat", { pose: o.pose ?? "give", mood: o.mood ?? "smug", fx: 0.3 }); if (e) { q.scale.setScalar(o.cs ?? 1.15); q.rotation.y = o.stare ? -0.3 : 0.5; e.root.removeFromParent(); q.add(e.root); e.run(0); const go = !o.hold && !o.roll && !o.tip && !o.topple; k.ups.push((t: number) => { e.run(t); if (go) { const u = Math.min(1, Math.max(0, (BEAT.bt - (o.t0 ?? 0.55)) / 0.35)), v = u * u * (3 - 2 * u); q.position.x = x0 + (o.lunge ?? 0.2) * v; q.rotation.z = -0.1 * v; } }); } } },
   city_cat(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "mascot"); g.userData.air = true; PV.cityCat(A, k, g, o); },
   ship_deck(A, k, x, z, ry, o) { const g = k.group(x, 0, z); g.rotation.y = ry; g.userData.decor = true; g.userData.air = true; PV.shipDeck(A, k, g); void o; },
   crab(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "mascot"); nearHim(k, g, o, x, z); PV.crab(k, g, 0, 0, 0, o.s ?? 1); void A; },

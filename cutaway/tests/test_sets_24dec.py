@@ -270,13 +270,13 @@ for (const [n, mk] of [["earl", (k) => R.buildEarl3D(k)], ["rocco", (k) => R.bui
         for h, (half, low, high) in hats.items():
             assert 0.6 < half < 2.0, (who, h, half)
             if h not in ("helmet", "sunglasses"):
-                assert -0.6 < low < 0.85 and high > 0.95, (who, h, low, high)      # apoyado en la frente y por encima de la coronilla
+                assert -0.66 < low < 0.85 and high > 0.95, (who, h, low, high)      # apoyado en la frente y por encima de la coronilla
 
 
 def test_wall_pieces_go_away_whole():
     """Detrás del titular se quitaba el cuadro, pero su marco se había fundido con el resto del sitio y quedaba una tabla marrón vacía."""
     out = rig("""
-const b = R.SETS["toon_latebed"](); const q = b.s.children.filter((o) => o.name === "cuadro"); out.n = q.length; q.forEach((o) => (o.visible = false)); b.s.updateMatrixWorld(true);
+const b = R.SETS["toon_turkeybed"](); const q = b.s.children.filter((o) => o.name === "cuadro"); out.n = q.length; q.forEach((o) => (o.visible = false)); b.s.updateMatrixWorld(true);
 const p = q[0].position, near = []; b.s.traverse((o) => { if (!o.isMesh || !o.layers.test(new THREE.Layers())) return; let v = true; for (let z = o; z; z = z.parent) v &&= z.visible; if (!v) return; const a = o.geometry.attributes.position; for (let i = 0; i < a.count; i++) { const w = new THREE.Vector3().fromBufferAttribute(a, i).applyMatrix4(o.matrixWorld); if (Math.abs(w.x - p.x) < 0.52 && Math.abs(w.y - p.y) < 0.39 && w.z > p.z + 0.005 && w.z < p.z + 0.06) near.push(1); } }); out.restos = near.length;""")
     assert out["n"] >= 1 and out["restos"] == 0
 

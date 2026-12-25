@@ -7,6 +7,7 @@ import { paintingTex } from "./WallArt";
  *  o abstracto), con el color que tenía como tono principal para no romper la paleta de la sala. Plano: mismo tamaño y sitio que antes. */
 const cache = new Map<string, THREE.Texture>();
 export function artTexture(base: string, seed: number, theme = ""): THREE.Texture | null {
+  if (theme) seed = nextPoster(theme, seed);
   const key = `${base}-${seed % 5}-${seed % 7}-${theme}`;
   if (cache.has(key)) return cache.get(key)!;
   const W = 256, H = 192, cv = document.createElement("canvas"); cv.width = W; cv.height = H; const c = cv.getContext("2d")!;
@@ -71,16 +72,29 @@ export const plainWords = (text: string) => MISLEAD.reduce((q, [a, b]) => q.repl
  *  de verdad: el gimnasio, carteles de motivación con pesas; la cafetería, su hamburguesa y sus batidos; la oficina, el «TEAMWORK» y la
  *  gráfica; el colegio, el mapa y el abecedario; la boda, corazones y fotos; la comisaría, los «WANTED»; la discoteca, carteles de
  *  conciertos inventados; el hospital, los avisos; la tienda, ofertas. Todo texto inventado, sin marcas. */
+/** Póster que toca: el siguiente del tema que este sitio aún no tenga colgado (25-12-2026: en la cafetería salían dos «THICK SHAKES» seguidos).
+ *  `freshPosters()` al empezar a montar cada sitio. */
+let HUNG = new Set<string>();
+export const freshPosters = () => { HUNG = new Set(); };
+export function nextPoster(theme: string, idx: number): number {
+  const n = POSTERS[theme]?.length ?? 0; if (!n) return idx; const i0 = ((Math.floor(idx) % n) + n) % n;
+  for (let i = 0; i < n; i++) { const q = (i0 + i) % n; if (!HUNG.has(`${theme}${q}`)) { HUNG.add(`${theme}${q}`); return q; } } return i0;
+}
 export function posterTheme(text: string): string {
   const t = plainWords(text).toLowerCase();
-  if (/gym|fitness|crossfit|boxing|weights/.test(t)) return "gym";
+  // una casa no cuelga publicidad de hamburguesas, ni una pista de baloncesto carteles de «SE BUSCA» (25-12-2026, hoja con los 349 interiores)
+  if (/barber|salon|tattoo|auto ?(shop|repair)|elevator|hotel|motel|bingo|airplane|galley|apartment|\bdorm|living room|bedroom|\bhome\b|entrance hall/.test(t) && !/restaurant|diner/.test(t)) return "";
+  if (/\bpet ?(store|shop)/.test(t)) return "store";
+  if (/\bvet\b/.test(t)) return "clinic";
+  if (/gym|fitness|crossfit|boxing|weights|basketball|tennis|volleyball|pickleball|\barena\b/.test(t)) return "gym";
   if (/wedding|chapel|church|reception|banquet/.test(t)) return "wedding";
   if (/police|lineup|jail|court|dmv|sheriff|precinct|interrogation/.test(t)) return "police";
+  if (/office/.test(t) && !/doctor|dentist|dental|orthodont|clinic/.test(t)) return "office";
   if (/club|disco|concert|karaoke|\brave\b|\bbar\b|sportsbar|\bpub\b|festival/.test(t)) return "club";
-  if (/diner|restaurant|kitchen|cafe|coffee|pizza|taco|burger|bbq|food|bakery|buffet/.test(t)) return "food";
+  if (/diner|restaurant|cafe|coffee|pizza|taco|burger|bbq|\bfood\b|bakery|buffet/.test(t)) return "food";
   if (/class|school|library|college|lecture|kindergarten/.test(t)) return "school";
   if (/hospital|doctor|clinic|dental|dentist|pharmacy|\ber\b|emergency room|orthodontist|medical/.test(t)) return "clinic";
-  if (/office|boardroom|cubicle|corporate|bank|meeting|\bhr\b|startup|accounting/.test(t)) return "office";
+  if (/boardroom|cubicle|corporate|bank|meeting|\bhr\b|startup|accounting/.test(t)) return "office";
   if (/store|shop|\bmall|market|costco|warehouse|black friday|outlet/.test(t)) return "store";
   return "";
 }
