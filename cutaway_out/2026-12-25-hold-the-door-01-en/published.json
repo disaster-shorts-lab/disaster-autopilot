@@ -1,0 +1,19 @@
+{
+  "episode_id": "2026-12-25-hold-the-door-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2e32fc6a8dfd2bf7b4c07f"
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2e32fd1190b2fe84857f65"
+    }
+  },
+  "due_at": "2026-12-25T17:00:00.000Z",
+  "video_url": "https://raw.githubusercontent.com/disaster-shorts-lab/disaster-autopilot/renders/cutaway_out/2026-12-25-hold-the-door-01-en/final.mp4",
+  "nota": "Instagram y TikTok, programados con el conector de Buffer (clave de la API caducada, 25-12-2026)"
+}
