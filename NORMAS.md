@@ -466,3 +466,9 @@ compartidos y seguidores por vídeo.
 - **Cada uno mide lo que dice su ficha** (`Toon3D.bodyTop`), lleve lo que lleve: el jefe y el padre, 1,80 m; la novia, 1,70; Earl, 1,70.
 - **En una sala llena de muebles la gente también cuenta** (`Crowd3D`): quien no cabe de pie a la vista se sienta donde se le ve, y los sentados celebran, aplauden, se ríen con palmada en la rodilla, señalan
   o se llevan las manos a la cabeza (`Gestures.seatedAct`). Nadie baila encima de la mesa.
+- **Se come, se bebe, se da y se lanza lo que dice la frase** (`FoodProps.propFromText`): si el guion no pone `prop`, sale lo último que nombra el titular («SIX THOUSAND COOKIES» → galleta; «ONE BEER» →
+  jarra). Trece comidas y bebidas nuevas en la mano: `pizza_slice`, `donut`, `ice_cream`, `sandwich`, `cupcake`, `apple`, `steak`, `candy_cane`, `soda`, `milk`, `wine`, `beer_mug`, `snowball`.
+- **Se sienta en lo que toca** (`Seats.ts`): el asiento que nombra la frase (recliner, throne, stool, toilet, beanbag, bench, rocking chair, couch, lawn chair…) y se mantiene mientras siga en ese sitio; si no
+  nombra ninguno, el del sitio: silla de oficina en la oficina, taburete en el bar, silla de jardín en el patio, banco en el parque, tronco en el bosque, sillón en el salón.
+- **Con dos en plano no se corta a la mano**: van los dos de cerca (el corte al objeto metía media cara de cada uno por los lados).
+- **Los detalles pequeños pintados encima no llevan línea** (`FoodProps.painted`): fideos de azúcar, hierbas, brillos y manchas; con línea eran rayitas negras.

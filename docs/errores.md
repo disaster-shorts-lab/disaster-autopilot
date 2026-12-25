@@ -223,3 +223,7 @@ vídeo por bueno, repasar la lista entera.
 | 25-12 | Lo que acababa de coger se quedaba fuera del plano de cerca | `Framing.zoomSeeing` con `Person3D.newProp` |
 | 25-12 | El jefe y el padre medían 1,63 m hablando y 1,80 m en el grupo; la novia 1,59 en vez de 1,70: la caja del cuerpo contaba la punta de la caña guardada en la mano | `Toon3D.bodyTop` |
 | 25-12 | «Everyone cheers» en el comedor o la clase: de seis se veía a uno, los sentados con las manos en las rodillas y una bailando tumbada en la mesa | `Crowd3D` sienta a la vista a los que no caben de pie; `Gestures.seatedAct` |
+| 25-12 | «SIX THOUSAND COOKIES» y mordía una hamburguesa | `FoodProps.propFromText` + `_prop` en `InfoScene`; `test_objetos_25dic` |
+| 25-12 | «HE BRINGS HIS RECLINER» y salía una sillita de comedor; en el bar, el parque y el jardín, la misma silla | `Seats.ts` (`seatNamed`, `seatKind`, `buildSeat`) |
+| 25-12 | «THE MANAGER SCANS MY CARD»: el corte al objeto con dos metía media cara de cada uno por los bordes | `InfoScene.duoNow` |
+| 25-12 | La nevera abierta tenía dentro una bola y dos tubos; los nueve helicópteros eran huevos de colores; el barco de la Marina, una caja con ruedas | `Pieces9.openFridge/warship`, `Pieces3.chopper` en `chopper_fleet` |

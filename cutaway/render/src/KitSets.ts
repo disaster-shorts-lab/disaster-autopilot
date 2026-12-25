@@ -28,6 +28,7 @@ import * as PS from "./Pieces2";
 import * as PZ from "./Pieces3";
 import * as PO from "./Pieces7";
 import * as PM from "./Pieces8";
+import * as P9 from "./Pieces9";
 import * as WT from "./Water";
 import { goodsOf, lightCone, screenArt, signDoodle } from "./Shops";
 import * as PV from "./Pieces4";
@@ -1313,7 +1314,7 @@ export const PROPS: Record<string, PropFn> = {
     [-1, 1].forEach((s2) => { for (let j = 0; j < 4; j++) for (let q = 0; q < 2; q++) roll(s2 * 1.35 + (q - 0.5) * 0.36, 0.15 + j * 0.3, 0.15);   // torres
       roll(s2 * 1.35, 1.35, 0.15); k.cyl(0, 0.44, 0.62, s2 > 0 ? 0xd6262e : 0x2a6ad6, s2 * 1.35, 1.81, 0.15, g, 16);   // tejado cónico: se lee como castillo
       k.cyl(0.02, 0.02, 0.5, 0x6a4a2a, s2 * 1.35, 2.3, 0.15, g, 6); k.box(0.4, 0.26, 0.01, s2 > 0 ? 0xd6262e : 0x2a6ad6, s2 * 1.35 + 0.2, 2.42, 0.15, 0.004, g); });
-    k.box(0.32, 0.36, 0.02, 0x2a1d14, 0, 0.19, 0.19, 0.05, g);   // puerta
+    P9.castleGate(k, g, 0.42, 0.52, 0, 0.2);   // portón
     A.label(k, ["KINGDOM"], 1.3, 0.26, "#ffd23a", "#2a1d14", x + Math.sin(ry) * 0.25 * (o.s ?? 1), 1.28 * (o.s ?? 1), z + Math.cos(ry) * 0.25 * (o.s ?? 1), ry);
     const cr = k.group(0, 0.98, 0, g); k.cyl(0.2, 0.2, 0.13, 0xf2c22a, 0, 0, 0, cr, 16); for (let i = 0; i < 5; i++) k.cyl(0, 0.05, 0.14, 0xf2c22a, Math.sin(i * 1.26) * 0.18, 0.13, Math.cos(i * 1.26) * 0.18, cr, 4); g.scale.setScalar(o.s ?? 1); },
   suitcase_pile(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "boxes"); const n = o.n ?? 11, cols = [0xd6262e, 0x2a6ad6, 0x6ac04a, 0xd8a838, 0x8a2ad6, 0xf28ab8, 0x3a3a40, 0xe86a1a];   // maletas de la suegra (23-12-2026)
@@ -1802,31 +1803,19 @@ export const PROPS: Record<string, PropFn> = {
     if (has("cel_look")) { const R = ROOM, at = (R?.win ?? []).find((v) => Math.abs(v - x) < 0.9), hole = at !== undefined; if (hole) g.position.x = at!; nightWindow(k, g, { hole, snow: R?.snow, cloth: R?.cloth, dz: R ? R.z0 + 0.155 - z : 0 }); return; }
     const m = new A.THREE.Mesh(new A.THREE.PlaneGeometry(1.56, 1.36), new A.THREE.MeshBasicMaterial({ color: 0x0b1433, transparent: true, opacity: 0.8, depthWrite: false })); m.position.set(0, 1.75, 0); g.add(m);
     const mo = new A.THREE.Mesh(new A.THREE.CircleGeometry(0.13, 20), new A.THREE.MeshBasicMaterial({ color: 0xfff4c8 })); mo.position.set(-0.35, 2.1, 0.01); g.add(mo); },
-  open_fridge(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "appliance"); const c = 0xf4f4f2;   // nevera abierta (24-12-2026): luz dentro, casi vacía
-    k.box(0.9, 1.9, 0.06, c, 0, 0.95, -0.33, 0.02, g); [-0.43, 0.43].forEach((xx) => k.box(0.05, 1.9, 0.7, c, xx, 0.95, 0, 0.02, g)); [0.05, 1.88].forEach((yy) => k.box(0.9, 0.08, 0.7, c, 0, yy, 0, 0.02, g));
-    glow(A, k.box(0.8, 1.7, 0.02, 0xfff6d8, 0, 0.95, -0.28, 0.01, g), 0xfff0c0, 0.55); [0.55, 0.98, 1.4].forEach((yy) => k.box(0.8, 0.025, 0.55, 0xbfe6f2, 0, yy, 0, 0.005, g));
-    k.box(0.26, 0.05, 0.26, 0xd89a4a, -0.18, 1.02, 0.05, 0.01, g); k.box(0.28, 0.09, 0.28, 0xe8e0cc, 0.2, 1.04, 0.05, 0.01, g); k.cyl(0.05, 0.05, 0.2, 0xd6262e, -0.26, 0.67, 0.08, g, 12); k.cyl(0.045, 0.045, 0.18, 0xf2c82a, -0.12, 0.66, 0.08, g, 12); k.ball(0.07, 0x6ac04a, 0.2, 0.64, 0.08, g); k.box(0.13, 0.27, 0.13, 0xffffff, 0.24, 1.55, 0.06, 0.01, g); k.box(0.135, 0.09, 0.135, 0x3a7ad6, 0.24, 1.52, 0.06, 0.005, g);
-    const d = k.group(-0.45, 0, 0.35, g); d.rotation.order = "YXZ"; d.rotation.y = -1.9; k.box(0.9, 1.9, 0.08, c, 0.45, 0.95, 0, 0.03, d); k.box(0.05, 0.5, 0.06, 0xb8bcc4, 0.82, 1.05, 0.07, 0.02, d); k.box(0.78, 0.03, 0.12, 0xdfe4ea, 0.45, 0.6, -0.09, 0.01, d); k.box(0.78, 0.03, 0.12, 0xdfe4ea, 0.45, 1.25, -0.09, 0.01, d);
+  open_fridge(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "appliance"), d = P9.openFridge(A, k, g, C(o, "c", 0xf4f6f8), !!o.empty);   // nevera abierta (24-12-2026; por dentro, Pieces9.ts): luz y comida que se reconoce; `empty`: casi vacía
     if (o.fall !== undefined) k.ups.push((t: number) => { const u = BEAT.bt - o.fall, v = Math.min(1, Math.max(0, u / 0.42)), b = u > 0.42 ? 0.05 * Math.abs(Math.sin((u - 0.42) * 15)) * Math.exp(-(u - 0.42) * 8) : 0; d.rotation.x = -(Math.PI / 2 - 0.03) * (v * v - b); d.rotation.z = u < 0 && u > -0.3 ? 0.02 * Math.sin(t * 50) : 0; d.position.y = 0.05 * v; });   // se desencaja y se cae de plano (25-12-2026)
-    if (o.focus) { const f = k.group(0, 1.25, 0.2, g); f.userData.dist = 3.0; k.focus = f; } },
-  chopper_fleet(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "sky"); g.userData.air = true;   // nueve helicópteros con sus focos (24-12-2026)
-    const cs = [0xf4f4f2, 0x3a5a9a, 0xd6262e, 0xf2c82a, 0xf4f4f2, 0x3a8a5a, 0x3a5a9a, 0xe88a2a, 0xf4f4f2];
-    cs.forEach((c, i) => { const r = Math.floor(i / 3), cc = i % 3, h = k.group((cc - 1) * 2.05 + (r % 2 ? 0.3 : -0.1), 9.2 - r * 1.95 + (cc % 2) * 0.35, (r % 2) * 0.5, g); h.scale.setScalar(0.42); h.rotation.y = cc === 2 ? Math.PI - 0.35 : 0.35;
-      k.ball(0.9, c, 0, 0, 0, h).scale.set(1.45, 1, 1); k.ball(0.55, 0x9fe0ff, 0.85, 0.08, 0, h).scale.set(1, 0.9, 1.25); k.box(2.8, 0.28, 0.28, c, -2.1, 0.2, 0, 0.08, h); k.box(0.08, 0.9, 0.3, 0x1d1d22, -3.4, 0.45, 0, 0.03, h);
-      [-0.55, 0.55].forEach((s) => k.box(2.2, 0.1, 0.1, 0x1d1d22, 0, -1.05, s, 0.02, h)); const rot = k.group(0, 0.98, 0, h); [0, Math.PI / 2].forEach((a) => { k.box(4.4, 0.05, 0.22, 0x9aa2b0, 0, 0, 0, 0.02, rot).rotation.y = a; });
+    if (o.focus) { const f = k.group(0, 1.05, 0.2, g); f.userData.dist = 3.2; k.focus = f; } },
+  chopper_fleet(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "sky"); g.userData.air = true;   // nueve helicópteros con sus focos (24-12-2026; 25-12: con cabina, cola, patines y aspas de verdad)
+    const cs: [number, number][] = [[0xf4f4f2, 0xd6262e], [0x3a5aa8, 0xffffff], [0xd6262e, 0xffffff], [0xf2c82a, 0x23262f], [0xf4f4f2, 0x2f6fe0], [0x3a8a5a, 0xffffff], [0x3a5aa8, 0xffc62e], [0xe88a2a, 0xffffff], [0xf4f4f2, 0x3a8a5a]];
+    cs.forEach(([c, c2], i) => { const r = Math.floor(i / 3), cc = i % 3, h = k.group((cc - 1) * 2.05 + (r % 2 ? 0.3 : -0.1), 9.2 - r * 1.95 + (cc % 2) * 0.35, (r % 2) * 0.5, g); h.scale.setScalar(0.43); h.rotation.y = cc === 2 ? Math.PI - 0.5 : -0.5; const { rot, tr } = PZ.chopper(A, k, h, c, c2, undefined);
       const bm = new A.THREE.Mesh(new A.THREE.ConeGeometry(1.1, 6, 18, 1, true), new A.THREE.MeshBasicMaterial({ color: 0xfff6c8, transparent: true, opacity: 0.13, depthWrite: false, side: A.THREE.DoubleSide })); bm.position.set(0, -3.9, 0); const bp = k.group(0, 0, 0, h); bp.add(bm);
-      const y0 = h.position.y, x0 = h.position.x; k.ups.push((t: number) => { rot.rotation.y = t * 24 + i; h.position.set(x0 + 0.12 * Math.sin(t * 1.3 + i * 1.7), y0 + 0.14 * Math.sin(t * 2.1 + i * 2.3), h.position.z); h.rotation.z = 0.06 * Math.sin(t * 1.6 + i); bp.rotation.z = 0.35 * Math.sin(t * 1.4 + i * 1.1); }); });
+      const y0 = h.position.y, x0 = h.position.x; k.ups.push((t: number) => { rot.rotation.y = t * 24 + i; tr.rotation.z = t * 31 + i; h.position.set(x0 + 0.12 * Math.sin(t * 1.3 + i * 1.7), y0 + 0.14 * Math.sin(t * 2.1 + i * 2.3), h.position.z); h.rotation.z = 0.06 * Math.sin(t * 1.6 + i); bp.rotation.z = 0.35 * Math.sin(t * 1.4 + i * 1.1); }); });
     if (o.focus) { const f = k.group(0, 8.2, 0, g); f.userData.dist = 14; k.focus = f; } },
-  warship(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "vehicle"); const gr = 0x8a929c, dk = 0x5a626c;   // barco de guerra de la Marina subido a un camión gigante (parodia, sin insignias reales) + cartel NO WATER? NO PROBLEM
-    k.box(14, 1.2, 4.0, 0x2a2a30, 0, 0.9, 0, 0.05, g); [-5.5, -2.5, 2.5, 5.5].forEach((xx) => [-1, 1].forEach((sd) => { const wh = k.cyl(0.85, 0.85, 0.6, 0x1d1d22, xx, 0.85, sd * 2.1, g, 18); wh.rotation.x = Math.PI / 2; const hub = k.cyl(0.35, 0.35, 0.62, 0xffd23a, xx, 0.85, sd * 2.12, g, 12); hub.rotation.x = Math.PI / 2; }));
-    const hull = k.box(15, 2.6, 4.4, gr, 0, 2.8, 0, 0.3, g); void hull; k.box(15, 0.5, 4.4, 0xb02a2a, 0, 1.75, 0, 0.05, g); const bow = k.cyl(0, 2.2, 3.0, gr, 8.6, 2.8, 0, g, 3); bow.rotation.z = -Math.PI / 2; bow.scale.set(1, 1, 0.75);
-    k.box(15.2, 0.15, 4.6, dk, 0, 4.15, 0, 0.02, g); k.box(4.0, 2.6, 3.2, gr, -2.0, 5.5, 0, 0.1, g); k.box(2.6, 1.6, 2.6, gr, -2.2, 7.6, 0, 0.08, g); for (let i = 0; i < 4; i++) k.box(0.45, 0.35, 0.05, 0x9fd8ff, -3.2 + i * 0.65, 7.8, 1.32, 0.01, g);
-    k.cyl(0.08, 0.08, 3.0, dk, -2.2, 9.9, 0, g, 8); const rad = k.box(1.4, 0.1, 0.3, dk, -2.2, 10.6, 0, 0.01, g); void rad;
-    const tur = k.group(3.6, 4.6, 0, g); k.box(1.8, 0.9, 1.8, gr, 0, 0.3, 0, 0.1, tur); const gun = k.cyl(0.14, 0.14, 2.6, dk, 1.3, 0.4, 0, tur, 10); gun.rotation.z = Math.PI / 2 - 0.15;
-    A.label(k, [o.num ?? "9"], 1.6, 1.6, "#8a929c", "#ffffff", x + Math.sin(ry) * 2.23 + Math.cos(ry) * 5.0, 3.0, z + Math.cos(ry) * 2.23 - Math.sin(ry) * 5.0, ry);
-    for (let i = 0; i < 16; i++) k.ball(0.08, [0xff3b30, 0xffd23a, 0x3ad06a, 0x2a8af6][i % 4], -7 + i * 0.95, 4.3, 2.25, g);
-    if (o.sign !== false) { const sg = k.group(-6.0, 0, 2.6, g); k.box(0.1, 2.2, 0.1, 0x5a3a20, -1.0, 1.1, 0, 0.01, sg); k.box(0.1, 2.2, 0.1, 0x5a3a20, 1.0, 1.1, 0, 0.01, sg);
-      A.label(k, ["NO WATER?", "NO PROBLEM"], 2.4, 1.1, "#ffd23a", "#1d1d22", x + Math.sin(ry) * 2.7 + Math.cos(ry) * -6.0, 2.0, z + Math.cos(ry) * 2.7 - Math.sin(ry) * -6.0, ry); } },
+  warship(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "vehicle"); P9.warship(A, k, g, String(o.num ?? "9"));   // barco de guerra subido a un camión gigante (parodia, sin insignias reales) + cartel NO WATER? NO PROBLEM
+    for (let i = 0; i < 16; i++) k.ball(0.08, [0xff3b30, 0xffd23a, 0x3ad06a, 0x2a8af6][i % 4], -7 + i * 0.95, 4.86 + 0.07 * Math.sin(i * 1.57), 1.95, g);
+    if (o.sign !== false) { const sg = k.group(-6.0, 0, 2.9, g); k.box(0.1, 2.2, 0.1, 0x5a3a20, -1.0, 1.1, 0, 0.01, sg); k.box(0.1, 2.2, 0.1, 0x5a3a20, 1.0, 1.1, 0, 0.01, sg);
+      A.label(k, ["NO WATER?", "NO PROBLEM"], 2.4, 1.1, "#ffd23a", "#1d1d22", x + Math.sin(ry) * 3.0 + Math.cos(ry) * -6.0, 2.0, z + Math.cos(ry) * 3.0 - Math.sin(ry) * -6.0, ry); } },
   finish_arch(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "pole"); const w = o.w ?? 9, h = o.h ?? 4.6;   // arco de meta de la maratón (24-12-2026): dos torres hinchables y la pancarta FINISH
     [-1, 1].forEach((sd) => { k.box(0.7, h, 0.7, 0x2a6ad6, sd * w / 2, h / 2, 0, 0.12, g); k.ball(0.45, 0x2a6ad6, sd * w / 2, h, 0, g); });
     k.box(w, 1.2, 0.5, 0x2a6ad6, 0, h - 0.4, 0, 0.1, g); if (o.text !== "") A.label(k, [o.text ?? "FINISH"], w * 0.8, 0.95, "#2a6ad6", "#ffffff", x + Math.sin(ry) * 0.27, h - 0.4, z + Math.cos(ry) * 0.27, ry);
