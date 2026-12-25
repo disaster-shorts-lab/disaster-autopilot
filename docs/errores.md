@@ -192,3 +192,4 @@ vídeo por bueno, repasar la lista entera.
 | 25-12 | «PROFITS» detrás de «ON ZAZA», «Q3 GOALS» detrás de un chat; el logro, encima del REC; «To be continued», debajo del subtítulo | Letreros que se apagan detrás del titular (`TITLE_BOX`, por líneas) y de las tarjetas; `Episode.topBusy` |
 | 25-12 | «It's been to the moon» y el astronauta iba en camiseta con una pecera en la cabeza | `Suits.ts`: con el casco, el traje entero |
 | 25-12 | El policía escribía sin tocar el boli y los dedos de la otra mano atravesaban la libreta | `Hold2.writeOn` |
+| 25-12 | El corte de relleno acercaba un 15–30 %: parecía el mismo plano dando un tirón, y el tercio de abajo era siempre suelo | `Framing.closeOn`/`closeOnTwo`/`singleZoom`; `tests/test_planos_25dic.py` |

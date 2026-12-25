@@ -339,3 +339,6 @@ Registro de mejoras y su estado: documento «Registro de mejoras» del proyecto 
 - **Quien se pone el casco de astronauta lleva el traje entero** (`Suits.ts`): blanco, guantes, botas, mochila y panel, sea quien sea del reparto. No hace falta `outfit`.
 - **Escribir es escribir** (`Hold2.writeOn`): la libreta en una mano, vuelta hacia el público, y el boli en la otra, renglón a renglón.
 - **Las mascotas también son cabezonas**: perro y gato con la cabeza a escala de la serie; el cuerpo, a su tamaño real.
+- **Cada corte cambia de tamaño** (`Framing.closeOn`): el corte de relleno de un plano largo va a medio cuerpo; con dos en plano, a la cara del que reacciona (o a los dos
+  de cerca si se están tocando), y el segundo plano seguido en un mismo sitio se acerca. Solo cuando el plano es de ellos: con un grupo, algo del sitio nombrado en la
+  frase, una pieza `near`, un vehículo, un efecto o un rótulo, el encuadre es el de siempre. `"nudge": false` lo quita.

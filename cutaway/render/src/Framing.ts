@@ -76,6 +76,36 @@ export function punchIn(c: THREE.PerspectiveCamera, actors: Mark[], heightM: num
   e[0] *= z; e[5] *= z; e[8] = z * e[8] - (1 - z) * cx; e[9] = z * e[9] - (1 - z) * cy;
   c.projectionMatrixInverse.copy(c.projectionMatrix).invert();
 }
+/** CORTE DE CERCA QUE SE NOTA (25-12-2026, hojas de los 12 vídeos del día): el corte de relleno acercaba un 30 % (un 15 % con dos en plano) y parecía el mismo plano dando un
+ *  tirón; en el tercio de abajo seguía habiendo solo suelo. En una serie se corta a otro tamaño: del plano general, al del personaje de medio cuerpo; y si hay dos, a la cara
+ *  del que reacciona. `closeOn` centra a uno, con la coronilla justo debajo del titular. */
+export const CLOSE_ONE = 1.68, SINGLE_MIN = 1.75, SINGLE_MAX = 2.6, CLOSE_TOP = 662;
+const headOf = (root: THREE.Object3D): THREE.Object3D | null => { let h: THREE.Object3D | null = null; root.traverse((o) => { if (!h && o.userData.head) h = o; }); return h; };
+/** Cabeza en pantalla, en reposo: centro (NDC), media anchura y coronilla (px). */
+export function headAt(c: THREE.PerspectiveCamera, root: THREE.Object3D, screenH = 1920): { u: number; r: number; top: number } | null {
+  const h = headOf(root); if (!h) return null; return atRest(root, () => { h.updateWorldMatrix(true, true); const s = h.getWorldScale(new THREE.Vector3()).x, p = h.localToWorld(new THREE.Vector3(0, 0.26, 0)), u = p.clone().project(c).x, right = new THREE.Vector3(1, 0, 0).applyQuaternion(c.quaternion);
+    return { u, r: Math.abs(p.addScaledVector(right, 0.47 * s).project(c).x - u), top: headTopPx(c, h, screenH) }; });
+}
+export function closeOn(c: THREE.PerspectiveCamera, root: THREE.Object3D, z: number, topPx = CLOSE_TOP, screenH = 1920): boolean {
+  const h = headAt(c, root, screenH); if (!h || !(h.top < Infinity)) return false; const e = c.projectionMatrix.elements, dx = -z * h.u, dy = 1 - (2 * topPx) / screenH - z * (1 - (2 * h.top) / screenH);   // NDC' = z·NDC + d
+  e[0] *= z; e[5] *= z; e[8] = z * e[8] - dx; e[9] = z * e[9] - dy; c.projectionMatrixInverse.copy(c.projectionMatrix).invert(); return true;
+}
+/** Los dos de cerca: lo que quepan las dos cabezas enteras (como mucho ×`most`). */
+export function closeOnTwo(c: THREE.PerspectiveCamera, a: THREE.Object3D, b: THREE.Object3D, most: number, topPx = CLOSE_TOP, screenH = 1920): boolean {
+  const p = headAt(c, a, screenH), q = headAt(c, b, screenH); if (!p || !q) return false; const mid = (p.u + q.u) / 2, z = Math.min(most, 0.95 / Math.max(Math.abs(p.u - mid) + p.r, Math.abs(q.u - mid) + q.r)), top = Math.min(p.top, q.top); if (!(z > 1.1) || !(top < Infinity)) return false;
+  const e = c.projectionMatrix.elements, dx = -z * mid, dy = 1 - (2 * topPx) / screenH - z * (1 - (2 * top) / screenH); e[0] *= z; e[5] *= z; e[8] = z * e[8] - dx; e[9] = z * e[9] - dy; c.projectionMatrixInverse.copy(c.projectionMatrix).invert(); return true;
+}
+/** Segundo plano seguido en el mismo sitio: ya se ha visto dónde están, así que se acerca (la escalera de tamaños de siempre: general, medio, general…). */
+export const AGAIN_ONE = 1.34, AGAIN_TWO = 1.3;
+/** Con dos en plano: cuánto hay que acercarse a `a` para que `b` quede entero fuera (0 = están demasiado juntos: el plano sigue siendo de los dos). */
+export function singleZoom(c: THREE.PerspectiveCamera, a: THREE.Object3D, b: THREE.Object3D): number {
+  const p = headAt(c, a), q = headAt(c, b); if (!p || !q) return 0; const gap = Math.abs(p.u - q.u) - q.r; if (gap <= 0.05) return 0; const z = 1.02 / gap; return z > SINGLE_MAX ? 0 : Math.max(SINGLE_MIN, z);
+}
+/** A quién se le corta: al que tiene la reacción más fuerte; si están igual, al que no habla, y si no, por turnos. */
+const REACTS: Record<string, number> = { shock: 6, scared: 6, cry: 6, disgust: 5, angry: 5, love: 5, evil: 4, stoned: 4, sad: 4, confused: 3, smug: 2, happy: 2, bored: 2 };
+export function reactor(a: string | undefined, b: string | undefined, bTalks: boolean, k: number): 0 | 1 { const x = REACTS[a ?? ""] ?? 0, y = REACTS[b ?? ""] ?? 0; return x !== y ? (x > y ? 0 : 1) : bTalks ? 0 : k % 2 ? 0 : 1; }
+/** Gestos que se cuentan con todo el cuerpo (o en el suelo): ahí el corte de cerca es el de siempre. */
+export const FULL_FIGURE = new Set(["walk", "run", "jump", "fall", "dance", "lie", "kneel", "sneak", "hide", "hang", "spin", "ready", "grab", "sit", "stand_up", "bow", "clench"]);
 // Plano sin el zoom del plano lleno para el beat actual (rótulos 2D: sello, VS, chat…). Lo fija Toon3D antes de encuadrar.
 let WIDE = false;
 export const setWideFrame = (w: boolean) => { WIDE = w; };
