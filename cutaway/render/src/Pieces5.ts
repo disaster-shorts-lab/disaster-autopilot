@@ -35,7 +35,7 @@ const dust = (k: O, g: O, n: number, t0: () => number[], w: number, h: number, z
 export function screwRow(k: O, g: O, o: O) {
   const n = o.n ?? 9, s0 = o.s ?? (n <= 3 ? 1.75 : 1.12), dx = o.dx ?? (n <= 3 ? 0.62 : 0.36), hh = 0.47 * s0; const slots: [number, number, number][] = [];
   if (n <= 3) for (let i = 0; i < n; i++) slots.push([(i - (n - 1) / 2) * dx, 0, 0]); else { let left = n, w = 1; while ((w * (w + 1)) / 2 < n) w++; for (let r = 0; left > 0; r++) { const c = Math.min(left, w - r); for (let i = 0; i < c; i++) slots.push([(i - (c - 1) / 2) * dx, r * hh, -0.02 * r]); left -= c; } }
-  slots.forEach(([x, y, z], i) => { const q = k.group(x, y, z, g), b = bigScrew(k, q, 0, 0.3 * s0, 0, s0); b.rotation.z = (n <= 3 ? 0.24 : 0.07) * (rnd(i + 3) - 0.5); b.rotation.y = rnd(i) * 2; const t0 = 0.1 + 0.075 * i;
+  slots.forEach(([x, y, z], i) => { const q = k.group(x, y, z, g), b = bigScrew(k, q, 0, 0.3 * s0, 0, s0); b.rotation.z = (n <= 3 ? 0.24 : 0.07) * (rnd(i + 3) - 0.5); b.rotation.y = rnd(i) * 2; const t0 = (o.t0 ?? 0.1) + 0.075 * i;
     k.ups.push((t: number) => { const u = cl((BEAT.bt - t0) / 0.2), f = o.still ? 1 : u * u; q.visible = o.still || BEAT.bt >= t0; q.position.x = x + (n > 3 ? 0.012 * (y / hh) * Math.sin(t * 5.1) : 0); q.position.y = y + 1.9 * (1 - f) + (f >= 1 && !o.still ? 0.09 * Math.abs(Math.sin((BEAT.bt - t0 - 0.2) * 16)) * Math.exp(-(BEAT.bt - t0 - 0.2) * 7) : 0); }); });
 }
 /** El sol que sale por detrás de las colinas, con sus rayos. */
@@ -116,4 +116,58 @@ export function oceanWindow(k: O, g: O, o: O) {
 export function saleSign(A: O, k: O, g: O, o: O) {
   k.box(0.1, 1.95, 0.1, 0xffffff, 0, 0.97, -0.05, 0.015, g); k.box(1.36, 0.96, 0.06, 0xffffff, 0, 1.3, 0.02, 0.03, g); k.box(1.28, 0.4, 0.02, RED, 0, 1.53, 0.055, 0.02, g); const l = (text: string, w: number, h: number, bg: string, fg: string, y: number) => { const m = A.label(k, [text], w, h, bg, fg, 0, 0, 0, 0) as THREE.Mesh; if (!m) return; m.removeFromParent(); m.position.set(0, y, 0.075); g.add(m); };
   l(o.head ?? "FOR SALE", 1.16, 0.32, "#d6262e", "#ffffff", 1.53); l(o.text ?? "$9,000,000", 1.2, 0.36, "#ffffff", "#1d6a3a", 1.09);
+}
+
+// ------------------------------------------------------------------------------------------------ buzón y pantalla partida
+/** Buzón americano de verdad: caja con el techo redondo, banderita y puerta; con `open`, la puerta caída y las cartas asomando. De frente (la puerta) es +z. */
+export function mailbox(k: O, g: O, o: O) {
+  const c = o.c as number, s = o.s ?? 1, q = k.group(0, 0, 0, g); q.scale.setScalar(s); k.box(0.11, 1.0, 0.11, 0x8a5a30, 0, 0.5, 0, 0.015, q); k.box(0.34, 0.05, 0.44, 0x6a4020, 0, 0.98, 0, 0.012, q);
+  const arch = (w: number, h: number): Rnd[] => { const P: Rnd[] = [[-w / 2, 0, 0.02], [w / 2, 0, 0.02]]; for (let i = 0; i <= 8; i++) { const a = (i / 8) * PI; P.push([Math.cos(a) * (w / 2), h - w / 2 + Math.sin(a) * (w / 2), 0.001]); } return P; };
+  cut(k, q, arch(0.36, 0.42), 0.62, c, 0, 1.0, 0); const dark = new THREE.Color(c).multiplyScalar(0.72).getHex(), front = k.group(0, 1.0, 0.33, q);
+  if (o.open) { cut(k, q, arch(0.31, 0.37), 0.03, 0x2a2420, 0, 1.025, 0.315); front.rotation.x = 1.9; [[-0.05, 0xffffff, 0.12], [0.03, 0xffe9a0, 0.02], [0.08, 0xf4f4f2, -0.09]].forEach(([x, w, r], i) => { const l = k.box(0.24, 0.16, 0.015, w, x, 1.13 + 0.05 * i, 0.36 + 0.03 * i, 0.004, q); l.rotation.set(-0.35, 0, r); k.box(0.05, 0.05, 0.004, RED, x + 0.075, 1.17 + 0.05 * i, 0.374 + 0.03 * i, 0.001, q); }); }
+  cut(k, front, arch(0.38, 0.44), 0.035, dark, 0, 0, 0); k.box(0.07, 0.035, 0.03, 0xffc83a, 0, 0.3, 0.03, 0.008, front);
+  const fl = k.group(0.2, 1.14, 0.06, q); fl.rotation.x = o.open ? 0 : -1.2; k.box(0.025, 0.3, 0.035, 0xffc83a, 0, 0.13, 0, 0.004, fl); k.box(0.028, 0.12, 0.17, 0xffc83a, 0, 0.25, 0.07, 0.006, fl);
+}
+/** DOS SITIOS EN UN PLANO (llamada de teléfono, «mientras tanto»): de x = 0 a la derecha, la pared y el suelo son los de otro sitio, y entre los dos una tira
+ *  blanca del techo al suelo, como el hueco entre dos viñetas. Sin él, dos que hablan por teléfono parecían estar en la misma habitación. */
+export function splitRoom(k: O, g: O, o: O) {
+  const W = 7, H = o.h ?? 4.2, D = o.d ?? 9, gut = o.gut ?? 0.085, deco = (m: O) => { m.userData.decor = true; m.castShadow = false; return m; };
+  deco(k.box(W, H, 0.05, o.wall, W / 2, H / 2, 0, 0, g)); deco(k.box(W, 0.016, D, o.floor, W / 2, 0.012, D / 2, 0, g)); deco(k.box(W, 0.14, 0.05, new THREE.Color(o.wall).multiplyScalar(0.7).getHex(), W / 2, 0.07, 0.03, 0.01, g)); deco(k.box(W, 0.9, 0.03, new THREE.Color(o.wall).multiplyScalar(0.84).getHex(), W / 2, 0.45, 0.02, 0, g));
+  deco(k.box(gut, H, 0.02, 0xffffff, 0, H / 2, 0.06, 0, g)); deco(k.box(gut, 0.012, D, 0xffffff, 0, 0.026, D / 2, 0, g));
+}
+
+// ------------------------------------------------------------------------------------------------ cuatrocientas abuelas
+/** MAR DE ABUELAS («By dinner, four hundred.»): con treinta figurantes detrás de él se contaban seis. Cada una es una sola matriz para todas sus mallas
+ *  (vestido, cabeza, moño, gafas, cacharro), en filas que suben como una ladera para que las del fondo asomen por encima de las de delante. */
+export function grannySea(A: O, k: O, g: O, o: O) {
+  const rows = o.rows ?? 17, w0 = o.w ?? 4.6, gap = o.gap ?? 0.66, dz = o.dz ?? 0.86, up = o.up ?? 0.125; type Q = { x: number; y: number; z: number; ry: number; s: number; ph: number; i: number }; const L: Q[] = []; let n = 0;
+  for (let j = 0; j < rows; j++) { const w = w0 + j * 1.0; for (let x = -w / 2 + (j % 2) * gap * 0.5; x <= w / 2; x += gap, n++) L.push({ x: x + 0.14 * (rnd(n) - 0.5), y: Math.max(0, j - 1) * up, z: -j * dz + 0.18 * (rnd(n + 3) - 0.5), ry: 0.5 * (rnd(n + 5) - 0.5) - x * 0.03, s: 0.9 + 0.18 * rnd(n + 7), ph: rnd(n + 9) * 6.28, i: n }); }
+  const geo = (make: (q: THREE.Group) => void) => { const q = new THREE.Group(); make(q); q.updateMatrixWorld(true); const P: number[] = [], N: number[] = []; q.traverse((m: O) => { if (!m.isMesh) return; const e = (m.geometry.index ? m.geometry.toNonIndexed() : m.geometry.clone()).applyMatrix4(m.matrixWorld); P.push(...e.attributes.position.array); N.push(...e.attributes.normal.array); }); const b = new THREE.BufferGeometry(); b.setAttribute("position", new THREE.Float32BufferAttribute(P, 3)); b.setAttribute("normal", new THREE.Float32BufferAttribute(N, 3)); return b; };
+  const put = (q: THREE.Group, e: THREE.BufferGeometry, x: number, y: number, z: number, rx = 0, ry = 0, rz = 0, sc: P3 = [1, 1, 1]) => { const m = new THREE.Mesh(e); m.position.set(x, y, z); m.rotation.set(rx, ry, rz); m.scale.set(...sc); q.add(m); }, lathe = (P: Rnd[], seg = 14) => new THREE.LatheGeometry(P.map(([x, y]) => new THREE.Vector2(x, y)), seg), ball = (r: number, a = 14, b = 10) => new THREE.SphereGeometry(r, a, b);
+  const DRESS = [0x8a4ac8, 0xe8508a, 0x2a8ab8, 0x3a9a5a, 0xd6483a, 0xf0a82a, 0x5a5aa8, 0xc86aa8], SKIN = [0xf6d0b4, 0xf0c09a, 0xc68a5a, 0x8a5a3a, 0xf4c8a8, 0x6a432a], GREY = [0xf2f2f4, 0xe2e4ea, 0xd6d2da, 0xfaf6ee];
+  const inst = (e: THREE.BufferGeometry, pick: (q: Q) => number, only?: (q: Q) => boolean) => { const M = only ? L.filter(only) : L, m = new THREE.InstancedMesh(e, A.T(0xffffff), M.length), c = new THREE.Color(); M.forEach((q, i) => m.setColorAt(i, c.setHex(pick(q)))); m.castShadow = m.receiveShadow = false; m.frustumCulled = false; g.add(m); return { m, M }; };
+  const arm = (q: THREE.Group, sd: number, high: boolean, r: number, hand: boolean) => { const a = high ? 2.45 : 0.32, L1 = 0.42, x = sd * 0.2, y = 1.02, hx = x + sd * L1 * Math.sin(a), hy = y - L1 * Math.cos(a); if (hand) put(q, ball(0.062, 8, 6), hx, hy, 0.07); else put(q, new THREE.CylinderGeometry(r * 0.85, r, L1, 8), (x + hx) / 2, (y + hy) / 2, 0.05, 0, 0, sd * a); };
+  const parts = [
+    inst(geo((q) => { put(q, lathe([[0.001, 0.05], [0.3, 0.06], [0.28, 0.3], [0.21, 0.7], [0.19, 0.95], [0.13, 1.1], [0.001, 1.14]]), 0, 0, 0, 0, 0, 0, [1, 1, 0.82]); arm(q, 1, true, 0.062, false); arm(q, -1, false, 0.062, false); }), (q) => DRESS[q.i % DRESS.length]),
+    inst(geo((q) => { put(q, ball(0.235, 16, 12), 0, 1.36, 0, 0, 0, 0, [1, 1.04, 0.94]); put(q, ball(0.04, 8, 6), 0, 1.33, 0.225); arm(q, 1, true, 0, true); arm(q, -1, false, 0, true); }), (q) => SKIN[Math.floor(rnd(q.i + 21) * SKIN.length)]),
+    inst(geo((q) => { put(q, new THREE.SphereGeometry(0.255, 16, 9, 0, PI * 2, 0, PI * 0.54), 0, 1.385, -0.03, -0.42); put(q, ball(0.1, 10, 8), 0, 1.68, -0.05); }), (q) => GREY[q.i % GREY.length]),
+    inst(geo((q) => [-1, 1].forEach((sd) => put(q, ball(0.05, 8, 6), sd * 0.085, 1.4, 0.195, 0, 0, 0, [1, 1.15, 0.5]))), () => 0xffffff),
+    inst(geo((q) => { [-1, 1].forEach((sd) => { put(q, ball(0.02, 6, 5), sd * 0.082, 1.395, 0.222); put(q, new THREE.TorusGeometry(0.066, 0.011, 5, 14), sd * 0.086, 1.395, 0.212); }); put(q, new THREE.BoxGeometry(0.05, 0.012, 0.012), 0, 1.4, 0.222); }), () => 0x1d1d22),
+    inst(geo((q) => put(q, ball(0.045, 8, 6), 0, 1.245, 0.2, 0, 0, 0, [1.25, 0.8, 0.5])), () => 0x8a2a2a),
+    inst(geo((q) => { put(q, new THREE.BoxGeometry(0.3, 0.2, 0.17), 0.47, 1.45, 0.08); }), (q) => [0xf4f4f2, 0xd6262e, 0x2ab8b8][q.i % 3], (q) => q.i % 3 === 0),
+    inst(geo((q) => { put(q, new THREE.BoxGeometry(0.36, 0.28, 0.2), 0.47, 1.48, 0.06); }), () => 0x3a3e48, (q) => q.i % 3 === 1),
+    inst(geo((q) => { put(q, new THREE.BoxGeometry(0.27, 0.19, 0.02), 0.47, 1.49, 0.17); }), () => 0x8ad0f0, (q) => q.i % 3 === 1),
+    inst(geo((q) => { put(q, new THREE.BoxGeometry(0.07, 0.3, 0.045), 0.47, 1.5, 0.08, 0, 0, -0.2); }), () => 0x2a2a30, (q) => q.i % 3 === 2)];
+  const D = new THREE.Object3D(); g.userData.crowdN = L.length;
+  const pose = (t: number) => { parts.forEach(({ m, M }) => { M.forEach((q, i) => { const hop = Math.max(0, Math.sin(t * 6.1 + q.ph)); D.position.set(q.x, q.y + 0.07 * hop, q.z); D.rotation.set(0, q.ry, 0.06 * Math.sin(t * 3.05 + q.ph)); D.scale.setScalar(q.s); D.updateMatrix(); m.setMatrixAt(i, D.matrix); }); m.instanceMatrix.needsUpdate = true; }); }; pose(0); parts.forEach(({ m }) => { m.computeBoundingBox(); m.computeBoundingSphere(); }); k.ups.push(pose);
+}
+
+/** EL ARMARIO DE LA ABUELA («in her closet»): barra con dos docenas de prendas colgadas, balda con sombrereras y zapatos en fila. Va detrás de él. */
+export function closetRail(k: O, g: O, o: O) {
+  const w = o.w ?? 4.4, y = o.y ?? 1.86, n = Math.round(w / 0.17), C = [0xd6483a, 0x3a7ad6, 0xf0b03a, 0x8a4ac8, 0x3a9a5a, 0xe87aa0, 0x2a8a9a, 0xf4ecd8, 0xc86a2a, 0x5a5aa8];
+  const bar = k.cyl(0.028, 0.028, w, 0xc9ced8, 0, y, 0, g, 12); bar.rotation.z = PI / 2; k.box(w + 0.1, 0.06, 0.62, 0xb07a48, 0, y + 0.24, -0.02, 0.012, g); [-1, 1].forEach((s) => k.box(0.08, y + 0.27, 0.62, 0xb07a48, s * (w / 2 + 0.05), (y + 0.27) / 2, -0.02, 0.012, g));
+  for (let i = 0; i < n; i++) { const x = -w / 2 + 0.12 + i * ((w - 0.24) / (n - 1)), L = 0.72 + 0.34 * rnd(i + 4), c = C[Math.floor(rnd(i + 1) * C.length)], q = k.group(x, y, 0.02 * (rnd(i + 8) - 0.5), g); q.rotation.y = 1.02 + 0.22 * (rnd(i + 6) - 0.5);   // colgadas casi de canto, como en un armario: se ve la manga y media delantera
+    const hk = k.mesh(new THREE.TorusGeometry(0.035, 0.007, 5, 12, PI * 1.5), 0xc9ced8, 0, 0.0, 0, 0, q); hk.rotation.z = -0.4; cut(k, q, [[-0.2, -0.13, 0.03], [-0.05, -0.05, 0.02], [0.05, -0.05, 0.02], [0.2, -0.13, 0.03], [0.24 + 0.05 * rnd(i), -0.1 - L, 0.03], [-0.24 - 0.05 * rnd(i + 2), -0.1 - L, 0.03]], 0.09, c); cut(k, q, [[0.17, -0.12, 0.02], [0.24, -0.16, 0.02], [0.33, -0.62, 0.02], [0.23, -0.66, 0.02]], 0.08, new THREE.Color(c).multiplyScalar(0.86).getHex(), 0, 0, 0.01); if (i % 3 === 0) [0.3, 0.48, 0.66].forEach((d) => k.ball(0.016, 0xffe9a0, 0, -d, 0.055, q)); }
+  [[-1.5, 0.42, 0.24, 0xe87aa0], [-0.95, 0.34, 0.2, 0x3a7ad6], [0.7, 0.44, 0.26, 0xf0b03a], [1.35, 0.36, 0.2, 0x3a9a5a]].forEach(([x, d, h, c]) => { k.cyl(d / 2, d / 2, h, c, x, y + 0.27 + h / 2, 0, g, 26); k.cyl(d / 2 + 0.02, d / 2 + 0.02, 0.06, 0xfff3dc, x, y + 0.27 + h, 0, g, 26); });
+  for (let i = 0; i < 9; i++) { const x = -w / 2 + 0.3 + i * ((w - 0.6) / 8), c = C[(i * 3 + 1) % C.length]; [-0.07, 0.07].forEach((d) => { const m = k.ball(0.075, c, x + d, 0.06, 0.12, g); m.scale.set(0.8, 0.75, 1.7); k.box(0.06, 0.1, 0.05, c, x + d, 0.06, 0.02, 0.012, g); }); }
 }

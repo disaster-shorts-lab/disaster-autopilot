@@ -61,8 +61,8 @@ export function football(k: O, g: O) {
 }
 /** Rollo de cinta americana: aro gris con su cartón y una tira despegada. */
 export function ductTape(k: O, g: O) {
-  const q = k.group(0, -0.045, 0.02, g); q.rotation.x = PI / 2; turn(k, q, [[0.052, -0.03], [0.09, -0.03], [0.094, -0.024], [0.094, 0.024], [0.09, 0.03], [0.052, 0.03]], 0xb4bac4, 0, 0, 0, 30); turn(k, q, [[0.052, 0.03], [0.045, 0.031], [0.045, -0.031], [0.052, -0.03]], 0xc99a5e, 0, 0, 0, 24, 0);
-  [0.066, 0.08].forEach((r) => k.mesh(new THREE.TorusGeometry(r, 0.0016, 5, 30), 0x8c939e, 0, 0.031, 0, 0, q).rotateX(PI / 2));   // las vueltas de la cinta
+  const q = k.group(0, -0.045, 0.02, g); q.rotation.x = PI / 2; q.scale.setScalar(1.45); turn(k, q, [[0.052, -0.03], [0.09, -0.03], [0.094, -0.024], [0.094, 0.024], [0.09, 0.03], [0.052, 0.03]], 0xb4bac4, 0, 0, 0, 30); turn(k, q, [[0.052, 0.03], [0.045, 0.031], [0.045, -0.031], [0.052, -0.03]], 0xc99a5e, 0, 0, 0, 24, 0);
+  { const m = k.mesh(new THREE.TorusGeometry(0.073, 0.0022, 5, 30), 0x98a0ac, 0, 0.031, 0, 0, q).rotateX(PI / 2); m.userData.noInk = true; }   // la vuelta de la cinta, sin tinta: eran dos y se leía una espiral negra (25-12-2026)
   const s = k.box(0.006, 0.1, 0.05, 0xc6ccd5, 0.094, -0.09, 0.02, 0.002, g); s.rotation.z = 0.12;
 }
 /** Escáner de caja: pistola amarilla y negra con su gatillo y la ventanita roja encendida. */

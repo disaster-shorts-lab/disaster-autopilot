@@ -1164,7 +1164,7 @@ TAKES = ("eyes_pop", "jaw_drop", "steam", "heart_eyes", "money_eyes", "flat", "s
 FX = ("fireworks", "boom", "zap", "hearts", "notes", "zzz", "cash", "clones", "stink", "siren", "feetfire", "splash", "dust", "breach", "breached", "chirp")   # stink: peste con moscas (21-12-2026)   # fireworks/boom/zap + Cartoon.STREAMS
 LINES = ("speed", "focus")
 HATS = ("cowboy", "chef", "party", "helmet", "grad", "sunglasses", "santa", "armor", "crown", "beard", "nest", "veil", "headset", "captain", "mail", "army", "army2")   # = Cartoon.HATS   # = Cartoon.TAKES
-RIDES = ("cart", "scooter", "bumper", "golf", "truck", "bar", "table", "chimney", "jetski", "trashcan", "clothes", "clothes_big")   # = Cartoon.RIDES
+RIDES = ("cart", "scooter", "bumper", "golf", "truck", "bar", "table", "chimney", "jetski", "trashcan", "clothes", "clothes_big", "clothes_belt")   # = Cartoon.RIDES
 SMASHES = ("vase", "tv", "cake", "plate")   # = Cartoon.SMASHES
 
 
@@ -1216,6 +1216,9 @@ def _look_rules(ep: dict, errs: list[str]) -> None:
                                      ("gps", 3, 16, "el aviso del GPS (RECALCULATING…)")):
                 if b.get(fl) is not None and (not isinstance(b[fl], str) or not lo <= len(b[fl]) <= hi or not in3d):
                     errs.append(f"{where}: {fl} es {what}, {lo}–{hi} letras, solo 3D")
+            cn = b.get("count")
+            if cn is not None and (not in3d or not isinstance(cn, list) or len(cn) != 2 or any(not isinstance(x, int) or not 0 <= x <= 99 for x in cn) or not 1 <= abs(cn[1] - cn[0]) <= 19):
+                errs.append(f"{where}: count = [1, 10]: los números de la cuenta, de cuál a cuál (como mucho 20), solo 3D")
             cal = b.get("calendar")
             if cal is not None and (not in3d or not isinstance(cal, list) or not 2 <= len(cal) <= 5 or any(not isinstance(x, str) or not 1 <= len(x) <= 9 for x in cal)):
                 errs.append(f"{where}: calendar = 2–5 hojas [\"MON\", \"TUE\", \"WED\"] (≤ 9 letras), solo 3D")
@@ -2159,6 +2162,9 @@ def _mood_rules(ep: dict, errs: list[str]) -> None:
             for m in g if isinstance(g, list) else [g] if g else []:
                 if isinstance(m, dict) and m.get("type") == "mascot" and m.get("mood") is not None and m["mood"] not in MOODS:
                     errs.append(f"escena {sc.get('id')}: mood «{m['mood']}» no existe (hay: {', '.join(MOODS)})")
+                bl = m.get("belly") if isinstance(m, dict) else None   # tripa que se hincha (25-12-2026): 0–2, o [de, a(, segundos)]
+                if bl is not None and not ((isinstance(bl, (int, float)) and 0 <= bl <= 2) or (isinstance(bl, list) and len(bl) in (2, 3) and all(isinstance(q, (int, float)) and 0 <= q <= 4 for q in bl) and max(bl[:2]) <= 2)):
+                    errs.append(f"escena {sc.get('id')}: belly es un número de 0 a 2 o [de, a] (o [de, a, segundos]), no {bl!r}")
 
 
 def _snd_rules(ep: dict, errs: list[str]) -> None:

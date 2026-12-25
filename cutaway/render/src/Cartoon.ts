@@ -226,7 +226,8 @@ export function takePass(root: THREE.Object3D, take: string | undefined, bt: num
   rig.g.visible = !!take && take !== "flat";
   if (!rig.g.visible) return;
   const sp = popScale(bt), R = rig.R, c = rig.c;
-  rig.pop.forEach((e, i) => { e.visible = take === "eyes_pop"; const far = (takeNear ? EYES_NEAR[0] : 1.6) * rig.er * 6.4 * sp; e.position.z = (e.userData.z as number) + far; const st = e.userData.st as THREE.Mesh, k = 0.7 + (takeNear ? EYES_NEAR[1] : 0.9) * sp; st.scale.y = Math.max(0.001, far / k); st.position.z = -far / k / 2; e.scale.setScalar(0.7 + (takeNear ? EYES_NEAR[1] : 0.9) * sp + 0.05 * Math.sin(t * 30 + i)); });
+  let tilt = 0; if (take === "eyes_pop") { head.updateWorldMatrix(true, false); tilt = Math.max(-0.5, Math.min(1.2, Math.asin(Math.max(-1, Math.min(1, new THREE.Vector3(0, 0, 1).transformDirection(head.matrixWorld).y))))); }
+  rig.pop.forEach((e, i) => { e.visible = take === "eyes_pop"; const far = (takeNear ? EYES_NEAR[0] : 1.6) * rig.er * 6.4 * sp; /* hacia la cámara, no hacia donde mira la frente: con la cabeza echada atrás salían por encima, tapando el titular (25-12-2026) */ e.userData.y0 ??= e.position.y; e.position.y = (e.userData.y0 as number) - far * Math.sin(tilt); e.position.z = (e.userData.z as number) + far * Math.cos(tilt); e.rotation.x = tilt; const st = e.userData.st as THREE.Mesh, k = 0.7 + (takeNear ? EYES_NEAR[1] : 0.9) * sp; st.scale.y = Math.max(0.001, far / k); st.position.z = -far / k / 2; e.scale.setScalar(0.7 + (takeNear ? EYES_NEAR[1] : 0.9) * sp + 0.05 * Math.sin(t * 30 + i)); });
   rig.jaw.visible = take === "jaw_drop";
   if (take === "jaw_drop") { const ws = head.getWorldScale(new THREE.Vector3()).x, hy = head.getWorldPosition(new THREE.Vector3()).y; const drop = Math.min(JAW_DROP * R, Math.max(0, (hy - 0.15) / ws - 0.55 * R)) * sp; /* hasta el pecho (23-12-2026: con 2,2 llegaba por debajo de las rodillas y se leía como una mancha negra tapando el cuerpo) */ const H = drop + 0.4 * R; rig.jaw.position.y = rig.my + 0.14 * R - H / 2; rig.jaw.position.z = rig.mz; const [mo, tg, te] = rig.jaw.children; mo.scale.set(1, H / (0.84 * R), 0.45); tg.position.y = -H / 2 + 0.25 * R; te.position.set(0, H / 2 - 0.15 * R, 0.1 * R); }
   rig.fire.forEach((f, i) => { f.visible = take === "fire_ears"; if (!f.visible) return; const u = Math.max(0.01, sp); f.scale.set(u, u, u); f.rotation.z = -0.22 * (f.userData.sd as number) + 0.05 * Math.sin(t * 7 + i); f.children.forEach((q) => { const j = q.userData.j as number; q.scale.set(1 + 0.1 * Math.sin(t * 19 + j * 2 + i), 1 + 0.2 * Math.sin(t * 15 + j * 2.4 + i * 1.3), 1); q.rotation.z = 0.12 * Math.sin(t * 9 + j * 1.9 + i); }); });
@@ -306,7 +307,7 @@ export function buildSmash(scene: THREE.Scene, kind: string) {
 
 /** Vehículos con el protagonista dentro (campo `ride` de la mascota): carrito del súper (de pie dentro), patinete, coche de choque y
  *  carrito de golf. Se mueven con él (walk/run/path) y las ruedas giran con la distancia. `lift` = cuánto sube el personaje. */
-export const RIDES = ["cart", "scooter", "bumper", "golf", "truck", "bar", "table", "chimney", "jetski", "trashcan", "clothes", "clothes_big"] as const;
+export const RIDES = ["cart", "scooter", "bumper", "golf", "truck", "bar", "table", "chimney", "jetski", "trashcan", "clothes", "clothes_big", "clothes_belt"] as const;
 export const TRUCK_K = 0.68;   // tamaño de la camioneta respecto a una real
 export function buildRide(scene: THREE.Scene, kind: string) {
   const g = new THREE.Group(); g.visible = false; g.userData.air = true; scene.add(g);
@@ -359,6 +360,10 @@ export function buildRide(scene: THREE.Scene, kind: string) {
     { const rr = new THREE.Mesh(new THREE.TorusGeometry(0.56, 0.035, 8, 32), rim); rr.rotation.x = Math.PI / 2; rr.position.y = 0.92; g.add(rr); }
     const l = cyl(0.6, 0.62, 0.06, lid, -0.78, 0.6, -0.3); l.rotation.set(0.25, 0, 1.25); const kn = cyl(0.07, 0.07, 0.08, rim, -0.85, 0.62, -0.3); kn.rotation.z = 1.25;
     [[0.3, 0.98, 0.34, 0xf2d23a], [-0.36, 0.97, 0.3, 0x3a9a4a], [0.05, 0.97, 0.46, 0xd6262e]].forEach(([x, y, z, c]) => { const q = box(0.17, 0.07, 0.1, toon(c), x, y, z); q.rotation.set(0.2, x * 3, 0.5); });
+  } else if (kind === "clothes_belt") {   // la bola de ropa, de pie en la cinta de maletas con las demás a los lados (25-12-2026, «You come out on the belt»): se mueve con él (`move`)
+    const H = 0.34, st = 0xaeb4be, q = new THREE.Group(); q.position.y = H; g.add(q); lift = 0.4 + H; clothesBall(q, toon, true); box(9.6, H - 0.06, 1.2, toon(st), 0, (H - 0.06) / 2, 0.05); box(9.6, 0.06, 1.24, toon(0x23262e), 0, H - 0.03, 0.05); for (let i = 0; i < 30; i++) box(0.035, 0.012, 1.16, toon(0x4a4f5c), -4.6 + i * 0.32, H + 0.003, 0.05); for (let i = 0; i < 24; i++) box(0.2, 0.07, 0.012, toon(i % 2 ? 0x23262e : 0xffc83a), -4.6 + i * 0.4, H - 0.16, 0.656);
+    [[-1.42, 0x2a6ad6, 0.62, 0.8], [1.45, 0xd6262e, 0.66, 0.74], [2.35, 0x3a9a4a, 0.6, 0.9], [-2.3, 0xffb02a, 0.64, 0.7], [3.3, 0x8a4ac8, 0.6, 0.8], [-3.2, 0x2ab8b8, 0.6, 0.82]].forEach(([x, c, w, h], i) => { const b = new THREE.Group(); b.position.set(x, H, 0.02); b.rotation.y = i % 2 ? 0.14 : -0.12; g.add(b); const add = (bw: number, bh: number, bd: number, col: number, bx: number, by: number, bz: number) => b.add(box(bw, bh, bd, toon(col), bx, by, bz));
+      add(w, h, 0.32, c, 0, h / 2, 0); [-0.22, 0.22].forEach((d) => add(0.05, h + 0.01, 0.335, 0x23262e, d * w, h / 2, 0)); add(0.26, 0.04, 0.06, 0x23262e, 0, h + 0.05, 0); [-0.1, 0.1].forEach((d) => add(0.03, 0.06, 0.04, 0x23262e, d, h + 0.02, 0)); });
   } else if (kind === "clothes" || kind === "clothes_big") {   // toda la ropa puesta (25-12-2026): una bola de jerséis y abrigos con su cabeza encima
     lift = kind === "clothes" ? 0.02 : 0.4; clothesBall(g, toon, kind === "clothes_big");
   } else if (kind === "jetski") {   // moto de agua de pie (23-12-2026, el regalo de la abuela): casco amarillo y blanco, manillar, y hielo que sale disparado detrás
@@ -469,10 +474,12 @@ export function buildEmanata(scene: THREE.Scene, hide: Set<THREE.Material>) {
   },
   /** Con la cámara ya puesta: el signo que asomaba cortado por el borde se arrima a la cabeza lo justo para caber (24-12-2026, el «?» de la cena con la suegra). */
   fit(cam: THREE.Camera, head?: THREE.Vector3 | null) { const gone = !!head && Math.abs(EM_V.copy(head).project(cam).x) > 0.95;   // en el primer plano del otro, el signo de quien no sale tampoco (salía un «?» gigante cortado)
-    Object.values(sprites).forEach((s) => { if (!s.visible) return; if (gone) { s.visible = false; return; } const h = s.scale.x * 0.37, y = s.position.y, z = s.position.z, a = EM_V.set(s.position.x - h, y, z).project(cam).x, b = EM_V.set(s.position.x + h, y, z).project(cam).x, w = b - a;
-    if (w > 0.01) s.position.x += (a < -0.97 ? (-0.97 - a) / w : b > 0.97 ? (0.97 - b) / w : 0) * 2 * h; }); } };
+    Object.values(sprites).forEach((s) => { if (!s.visible) return; if (gone) { s.visible = false; return; } let h = s.scale.x * 0.37; const y = s.position.y, z = s.position.z, at = (d: number) => EM_V.set(s.position.x + d, y, z).project(cam).x; let a = at(-h), b = at(h), w = b - a; const near = w > EMA_MAX;
+    if (near) { const f = EMA_MAX / w; s.scale.multiplyScalar(f); h *= f; a = at(-h); b = at(h); w = b - a; }   // en el primer plano ocupaba media pantalla (25-12-2026)
+    if (w > 0.01) s.position.x += (a < -0.97 ? (-0.97 - a) / w : b > 0.97 ? (0.97 - b) / w : 0) * 2 * h;
+    if (near && head && Math.abs(s.position.x - head.x) - h < 0.24) s.visible = false; }); } };   // …y si no cabe al lado de la cara no sale: «!!» tapaba el ojo justo cuando la cara lo decía todo
 }
-const EM_V = new THREE.Vector3();
+const EM_V = new THREE.Vector3(), EMA_MAX = 0.5;   // ancho del signo en pantalla (de −1 a 1)
 
 /** ¡ZAS! Estrella de golpe de tebeo (24-12-2026): sale donde da algo que se lanza o un puñetazo, 0,26 s. Amarilla con el centro blanco y el
  *  borde de tinta, como las de los dibujos; antes el objeto llegaba al otro y no pasaba nada en pantalla. */

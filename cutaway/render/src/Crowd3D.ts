@@ -218,7 +218,7 @@ export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3
       solids = boxes.filter((bx) => !rooms.includes(bx)); }
     const key = `${Math.round(X * 2)}|${Math.round(Z * 2)}|${view?.id ?? ""}`;
     if (key !== anchorKey) { anchorKey = key; layout(X, Z, avoid, view); }
-    const appear = Math.min(1, bt / 0.35), ease = appear * appear * (3 - 2 * appear);
+    const appear = flee ? 1 : Math.min(1, bt / 0.35), ease = appear * appear * (3 - 2 * appear);
     people.forEach((p, i) => {
       let x: number, z: number, ok = true;
       if (act === "follow") {   // conga: en fila detrás, siguiendo hacia donde va él, cada uno con su paso
@@ -255,7 +255,7 @@ export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3
       else if (act === "sit_around") { fL = fR = -0.6; aL = aR = 0.1; mouthO = 0.2; }
       else if (act === "lineup") { aL = aR = 0.08; lean = 0.02 * Math.sin(t * 1.3 + ph); mouthO = 0.1; }
       const sit = act === "sit_around" || !!spots[i]?.seat || act0 === "sled";
-      p.g.position.set(x, y, z); p.g.rotation.set(0, face, 0); p.g.scale.setScalar(p.h * Math.max(0.001, ease * (1 + 0.12 * Math.sin(Math.min(1, bt / 0.5) * Math.PI))));   // aparecen con un rebote
+      p.g.position.set(x, y, z); p.g.rotation.set(0, face, 0); p.g.scale.setScalar(p.h * Math.max(0.001, ease * (1 + (flee ? 0 : 0.12) * Math.sin(Math.min(1, bt / 0.5) * Math.PI))));   // aparecen con un rebote
       if (sit && p.chair) { p.chair.position.set(x, 0, z); p.chair.rotation.y = face; p.chair.scale.setScalar(1); }
       p.torso.rotation.set(lean, 0, sway);
       p.armL.rotation.set(fL, 0, -aL); p.armR.rotation.set(fR, 0, aR);
@@ -297,7 +297,7 @@ export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3
             dist: act === "follow" ? t * 1.3 + i * 0.4 : undefined }, t + i * 0.37, act === "chant" || act === "cheer" || act === "laugh" ? 0.5 + 0.5 * Math.abs(Math.sin(t * 7 + i)) : chatOpen, x, z);
           if (seated) m.root.position.z += -0.06 * Math.cos(face);
           if (boost) m.root.position.y += boost;
-          const s0 = m.root.userData.s0 as number; m.root.scale.setScalar(s0 * Math.max(0.001, ease * (1 + 0.1 * Math.sin(Math.min(1, bt / 0.5) * Math.PI))));
+          const s0 = m.root.userData.s0 as number; m.root.scale.setScalar(s0 * Math.max(0.001, ease * (1 + (flee ? 0 : 0.1) * Math.sin(Math.min(1, bt / 0.5) * Math.PI))));
         }
       }
     });

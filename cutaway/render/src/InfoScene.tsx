@@ -77,6 +77,13 @@ const Loading: React.FC<{ what: string; bt: number }> = ({ what, bt }) => {
     <text x={0} y={36} textAnchor="middle" fontFamily="monospace" fontWeight={900} fontSize={38} fill="#fff">{pct}%</text>
   </g></svg>;
 };
+/** CUENTA (`"count": [1, 10]`, 25-12-2026, «You count to ten»): números gordos a su lado, uno por latido durante el plano; el último se queda botando. */
+export const countAt = (c: [number, number], bt: number, dur: number) => { const n = Math.abs(c[1] - c[0]) + 1, step = Math.max(0.07, (dur - 0.3) / n), i = Math.min(n - 1, Math.max(0, Math.floor((bt - 0.08) / step))); return { v: c[0] + Math.sign(c[1] - c[0]) * i, i, n, since: bt - 0.08 - i * step }; };
+const CountUp: React.FC<{ c: [number, number]; bt: number; dur: number; right: boolean }> = ({ c, bt, dur, right }) => {
+  const q = countAt(c, bt, dur), last = q.i === q.n - 1, s = 1 + 0.42 * Math.exp(-Math.max(0, q.since) * 13) + (last ? 0.05 * Math.sin(bt * 14) : 0), rot = (q.i % 2 ? 5 : -5) * (last ? 0.4 : 1);
+  return bt < 0.05 ? null : <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g transform={`translate(${SW * (right ? 0.77 : 0.23)},735) rotate(${rot}) scale(${s * (last ? 1.18 : 1)})`}>
+    <text textAnchor="middle" y={72} fontFamily="Anton" fontSize={210} fill={last ? "#ff4a3a" : "#ffd23a"} stroke="#1d1d22" strokeWidth={26} strokeLinejoin="round" paintOrder="stroke">{q.v}</text></g></svg>;
+};
 /** Cartel VS de juego de lucha inventado (`"vs": ["EGO", "WALLET"]`): dos franjas que entran por los lados y el «VS» de golpe. */
 const VersusCard: React.FC<{ a: string; b: string; bt: number }> = ({ a, b, bt }) => {
   const k = EASE.out(clamp(bt / 0.2)), v = clamp((bt - 0.22) / 0.12), sc = v < 1 ? 3 - 2 * v : 1 + 0.1 * Math.exp(-(bt - 0.34) * 8) * Math.cos((bt - 0.34) * 30);
@@ -249,7 +256,7 @@ const person3d = (gr: Record<string, unknown>[], bt: number, grAll?: Record<stri
   const fx = mv ? mv[0] + (mv[1] - mv[0]) * (k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2) : ((g.x as number) ?? 0.5);
   return { fx, pose: (g.pose as string) ?? "stand", mood: (g.mood as string) ?? "smug", prop: (g.prop as string | undefined) ?? ({ drink: "water", eat: tasteOf(grAll ?? gr, g), throw: "ball", phone: "smartphone", call: "smartphone", give: "cash", pay: "cash", write: "notepad", hammer: "hammer" } as Record<string, string>)[String(g.pose)], bt, size: g.size as number | undefined, outfit: g.outfit as Outfit | undefined,
     path: g.path as [number, number][] | undefined, dur: g.move_s as number | undefined, fixed: !!mv,
-    take: g.take as string | undefined, hat: g.hat as string | undefined, think: g.think as string | undefined, ride: g.ride as string | undefined, scale: typeof g.scale === "number" ? g.scale : undefined, lights: !!g.lights, pole: !!g.pole, holds: !!g.holds, dir: typeof g.dir === "number" ? g.dir : undefined, sign: g.sign as string | undefined,
+    take: g.take as string | undefined, belly: g.belly as number | [number, number] | undefined, hat: g.hat as string | undefined, think: g.think as string | undefined, ride: g.ride as string | undefined, scale: typeof g.scale === "number" ? g.scale : undefined, lights: !!g.lights, pole: !!g.pole, holds: !!g.holds, dir: typeof g.dir === "number" ? g.dir : undefined, sign: g.sign as string | undefined,
     pov: !!g.pov, sides: g.sides as { left: string; right: string; talk?: string } | undefined, glance: g.glance as string | undefined,
     pants: g.pants as string | undefined, gait: g.gait as string | undefined, fly: g.fly as string | undefined,   // discoteca (21-12-2026): pantalón manchado y andar de pato
     cues: g.cues as [number, string][] | undefined, listen: g.listen as [number, string][] | undefined, pauses: g.pauses as number[] | undefined };   // gestos que entienden la frase (gestures.py, 20-12-2026)
@@ -1187,7 +1194,9 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
     });
   }, [beats, v.tag, v.bg, v.ground, dur, timed, fps]);
   let k = 0; for (let i = 0; i < st.length; i++) if (t >= st[i].at) k = i;
-  const shot = v.shots?.length ? v.shots.reduce((active, candidate) => t >= (timed ? onFrame(candidate.at, fps) : candidate.at) ? candidate : active) : undefined;
+  const shotNow = v.shots?.length ? v.shots.reduce((active, candidate) => t >= (timed ? onFrame(candidate.at, fps) : candidate.at) ? candidate : active) : undefined;
+  // `"nudge": false` en el beat: un solo plano, sin cerrarse a mitad (25-12-2026: en «your cat pushes a glass» el corte de cerca sacaba el vaso del cuadro justo al caer)
+  const shot = shotNow?.extra && (st[shotNow.beat]?.b as { nudge?: boolean } | undefined)?.nudge === false ? v.shots!.find((q) => q.beat === shotNow.beat) ?? shotNow : shotNow;
   if (shot) k = shot.beat;
   const cur = st[k], prv = k > 0 ? st[k - 1] : null;
   const bt = Math.max(0, t - cur.at), rt = t - cur.runStart;
@@ -1201,7 +1210,7 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
   const open0 = !!opener && k === 0;
   // PRIMER PLANO DE REACCIÓN EN EL REMATE (23-12-2026): si el guion no puso ningún `cam: face` en todo el vídeo (el de la suegra no
   // llevaba ninguno), el último beat del vídeo lo lleva solo, cuando es un plano limpio del protagonista (autoFaceOk).
-  const autoFace = !!closer && k === st.length - 1 && autoFaceOk(cur.b, cur.gr, cur.bg);
+  const autoFace = !!closer && k === st.length - 1 && (cur.b as { nudge?: boolean }).nudge !== false && autoFaceOk(cur.b, cur.gr, cur.bg);   // con `nudge: false` el remate está al lado (el tornillo que cae), no en su cara
   const beatCam = shot?.extra ? undefined : ((cur.b as { cam?: string }).cam ?? (autoFace ? "face" : undefined));   // movimiento de cámara del beat (Toon3D.CAM_MOVES); con él, corte seco en vez de fundido
   const slowmo = !!(cur.b as { slowmo?: boolean }).slowmo && cur.bg.startsWith("toon_");   // cámara lenta (19-12-2026): la acción a 1/4 y la cámara gira
   // PLANO CORTO DEL OBJETO, SOLO (mejora 11): en un corte de relleno, si la frase nombra lo que lleva en la mano («cookies», «hot dog»), ese
@@ -1306,6 +1315,7 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
     {in3d && (cur.b as { rating?: { stars: number; text?: string } }).rating ? <Rating stars={(cur.b as { rating?: { stars: number } }).rating!.stars} text={(cur.b as { rating?: { text?: string } }).rating!.text} bt={bt} /> : null}
     {in3d && (cur.b as { chat?: string[] }).chat ? <LiveChat msgs={(cur.b as { chat?: string[] }).chat!} bt={bt} /> : null}
     {in3d && (cur.b as { loading?: string }).loading ? <Loading what={(cur.b as { loading?: string }).loading!} bt={bt} /> : null}
+    {in3d && (cur.b as { count?: [number, number] }).count ? <CountUp c={(cur.b as { count: [number, number] }).count} bt={bt} dur={nextAt - (t - bt)} right={(hero?.fx ?? 0.3) < 0.5} /> : null}
     {in3d && (cur.b as { travel?: string[] }).travel ? <TravelMap stops={(cur.b as { travel?: string[] }).travel!} bt={bt} /> : null}
     {in3d && hero && (cur.b as { panels?: number }).panels ? [1, 2].slice(0, Math.min(2, ((cur.b as { panels?: number }).panels ?? 1) - 1)).map((j) => {   // viñetas de cómic (19-12-2026)
       const bx = j === 1 ? { x: 36, r: -2.5 } : { x: 556, r: 2.5 }, w = 488, h = 520, kk = EASE.out(clamp((bt - 0.12 * j) / 0.22)), sc = 0.6;

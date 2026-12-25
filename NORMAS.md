@@ -271,3 +271,22 @@ Registro de mejoras y su estado: documento «Registro de mejoras» del proyecto 
   volumen medio (`piece_sounds.bed_gain`).
 - **La mano que va a la cara se recoloca** cuando la cabeza se gira hacia la cámara (`regrip` en `Body.ts`): con dos personajes en plano el brazo del
   `facepalm` cruzaba por delante del otro.
+- **Música de dibujos** (`"music": "comedy"` + `"tune"`; `comedy_music.py`, `cutaway/music_lib/`): nueve piezas originales nuestras (patitas, porche, desfile,
+  ascensor, tango, carrera, puntillas, golpe, humo). Es la música normal de los vídeos de humor desde el 25-12; la de misterio o persecución solo si la
+  historia va de eso. Cada canal, pieza distinta en vídeos seguidos.
+- **Un plano sin cerrarse**: `"nudge": false` en el beat cuando lo que cuenta la frase está a un lado (el gato que tira el vaso, el tornillo que cae). Sin
+  él, el motor mete un corte de cerca a mitad de los planos largos y un primer plano en el remate, y saca del cuadro justo lo que se narra. `"vista"`
+  mayor que 1 abre el plano, menor que 1 lo cierra.
+- **La cosa y su caída, dentro del cuadro**: al elegir `x` y `near`, contar también hasta dónde llega lo que se cae, se abre o sale andando.
+- **Tripa que se hincha**: `"belly": 1.4`, `[0, 1.6]` o `[0, 1.6, 0.8]` (de, a, segundos) en la mascota. **Cuenta en grande**: `"count": [1, 10]` en el beat.
+- **Grupo con la cara de la historia**: `"crowd": "sit_around:8:happy"` (acto, cuántos, cara).
+- **Ropa y objetos nuevos**: pajarita (`outfit: bowtie`), `ride: clothes_belt` (hecho una bola de ropa en la cinta de maletas), `prop: wallet`,
+  `take: call_take`. **Piezas nuevas**: `split_room` (llamada de teléfono con los dos sitios a la vez), `granny_sea` (cientos de abuelas), `closet_rail`, buzón
+  abierto (`mailbox` con `open`), nevera a la que se le cae la puerta (`open_fridge` con `fall`), puerta que se cae entre los escombros
+  (`rubble_house` con `door`), tornillos que caen a su hora (`screw_row` con `t0`), cubo que cambia de cartel (`order_can` con `text`), rótulo que aparece
+  (`home_window` con `signT`). Gata: `yawn` (bostezo) y `stare`.
+- **Lo que ya pasó no vuelve a pasar**: en los planos que siguen a un derrumbe, los escombros van con `"dust": false`; si algo se compra, se rompe o aparece en una
+  frase, el plano de antes lleva el sitio sin ello.
+- **Sonidos juzgados de oído** (`oido.yml` → `python -m cutaway.engine.oido`): Gemini escucha cada sonido sin saber qué es y dice qué oye y cómo de real suena; lo
+  que saca menos de 6 se cambia por una grabación (`cutaway/sfx_lib/`, solo CC0 o Lumina; la procedencia va en `NOTICE.md`).
+- **Solo publicar**: si el render salió bien y falló Buffer, `auto-produce.yml` con `solo_publicar: true` programa ese mismo vídeo sin volver a renderizar.

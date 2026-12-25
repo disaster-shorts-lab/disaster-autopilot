@@ -655,7 +655,7 @@ def cues(kind: str, o: dict, dur: float) -> list[Cue]:
     """[(sonido, segundo, volumen[, hasta])] de una pieza del kit en un plano de `dur` segundos."""
     g = o.get
     if kind == "screw_row":
-        return [] if g("still") else [("clink", 0.3 + 0.075 * i, 0.3) for i in range(int(g("n", 9)))]
+        return [] if g("still") else [("clink", float(g("t0", 0.1)) + 0.2 + 0.075 * i, 0.3 if int(g("n", 9)) > 1 else 0.5) for i in range(int(g("n", 9)))]
     if kind == "house_fall":
         at = float(g("at", 0.75)); return [("creak", 0.12, 0.4), ("rattle", 0.15, 0.22, at), ("collapse", at, 0.8)]
     if kind == "house_build":
@@ -671,7 +671,9 @@ def cues(kind: str, o: dict, dur: float) -> list[Cue]:
     if kind == "bike_thing":
         return [("rotor", 0.0, 0.3, None)] if g("of") == "heli" else [("creak", 0.05, 0.28), ("clink", 0.3, 0.2)]
     if kind == "open_fridge":
-        return [("pop", 0.02, 0.22), ("clink", 0.1, 0.12)]
+        return [("pop", 0.02, 0.22), ("clink", 0.1, 0.12)] + ([("creak", max(0.0, float(o["fall"]) - 0.25), 0.3), ("slam", float(o["fall"]) + 0.38, 0.6)] if "fall" in o else [])
+    if kind == "rubble_house":
+        return [("creak", max(0.0, float(o["door"]) - 0.2), 0.3), ("slam", float(o["door"]) + 0.5, 0.6)] if "door" in o else []
     if kind == "sunrise":
         return [("birds", 0.25, 0.2, None)]
     if kind == "cafe":
@@ -786,8 +788,14 @@ def beat_cues(b: dict, bg: str, dur: float, before: str = "") -> list[Cue]:
             out += [("salt", 0.24 + 2 * math.pi / SALT_W * n, 0.26) for n in range(9)]
         elif pose == "finger_pull":
             pass   # la puerta ya suena
+        bl = m.get("belly")
+        if isinstance(bl, list) and bl[1] > bl[0]:   # la tripa que se llena: goma que se estira y un «boing» al acabar
+            out += [("stretch", 0.12, 0.2), ("boing", 0.12 + (float(bl[2]) if len(bl) > 2 else 1.2), 0.16)]
         if m.get("take") == "fire_ears":
             out += [("flame", 0.0, 0.5), ("fire", 0.1, 0.24, None)]
+    cn = b.get("count")
+    if cn:   # la cuenta: un golpecito por número (mismos tiempos que `countAt` en InfoScene.tsx)
+        n = abs(cn[1] - cn[0]) + 1; step = max(0.07, (dur - 0.3) / n); out += [("pop", round(0.08 + i * step, 3), 0.2 if i < n - 1 else 0.36) for i in range(n)]
     for q in b.get("snd") or []:
         name, at = str(q[0]), float(q[1]) if len(q) > 1 else 0.0; gain = float(q[2]) if len(q) > 2 else (0.25 if name in LOOP else 0.4)
         out.append((name, at, gain, float(q[3]) if len(q) > 3 and q[3] is not None else None) if name in LOOP else (name, at, gain))

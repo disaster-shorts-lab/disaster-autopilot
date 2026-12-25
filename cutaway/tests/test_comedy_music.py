@@ -39,3 +39,10 @@ def test_dura_lo_justo_y_no_tiene_huecos(tmp_path):
 def test_se_puede_pedir_en_el_guion():
     assert "comedy" in V.SPEC["music"] and "comedy" in json.loads(experiments.FILE.read_text(encoding="utf-8"))["pieces"]["music"]["options"] if hasattr(experiments, "FILE") else True
     assert C.pick("2026-12-25-x-01-en") in C.tunes() and C.pick("a") != "humo"
+
+
+def test_voice_pocket_only_dips_the_consonants():
+    """Hueco para la voz: −4,5 dB en 2 kHz; graves y brillo, igual."""
+    t = np.arange(C.SR) / C.SR
+    for hz, lo, hi in ((2000, -4.8, -4.2), (150, -0.1, 0.1), (12000, -0.4, 0.1)):
+        x = np.stack([np.sin(2 * np.pi * hz * t)] * 2, axis=1); d = 20 * np.log10(np.sqrt(np.mean(C.pocket(x) ** 2)) / np.sqrt(np.mean(x ** 2))); assert lo <= d <= hi, (hz, d)

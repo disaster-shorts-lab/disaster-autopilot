@@ -42,7 +42,7 @@ no se publica ni se ofrece aparte.
 | arc | electrical-arc-loop + electrical-arc-snap |
 | meow | cat-meow |
 | slide | small-van-door-track-rattle |
-| smash | car-side-window-first-piece-gives-way + cardboard-box-crush + glass-wall-collapse |
+| smash | car-side-window-first-piece-gives-way + cardboard-box-crush + shards |
 | earthmover | tracked-earthmover-steady-steel-run-loop + tractor-diesel-idle-loop |
 | rotor | helicopter-rotor-steady-emitter |
 | blaze | flames-moving-through-straw-bedding-sustained-burn-loop |
@@ -55,7 +55,7 @@ no se publica ni se ofrece aparte.
 | screw | single-casing-lands-on-dry-pine-floor |
 | screws | spent-brass-spills-from-a-pouch-on-dry-pine-floor |
 | parts | socket-tool-on-bench-drop-and-settle + chain-rattle-short |
-| shards | glass-wall-collapse + arcade-glass-cluster-scattering |
+| shards | Freesound CC0 (abajo) |
 | rattle | small-van-door-track-rattle |
 | printer | desktop-printer-paper-feed-engagement + desktop-printer-paper-exits-tray |
 | gulls | cat-meow, acelerado |
@@ -74,5 +74,5 @@ biblioteca identifica en `sources/recordings.json`.
 
 ## Freesound, dominio público (CC0)
 Tomas CC0 de Freesound (sin atribución obligatoria; se citan igual): recortes de 5 s sacados del índice de ESC-50, que marca la licencia de cada una; solo se
-usaron las marcadas CC0. Usuario y número de sonido: AlaskaRobotics 221568, AlaskaRobotics 221567, Bratok999 173568, caculo 164243, DJ Burnham 141681, Eneasz 119459, Erik Pritzens 151557, GJOS 207811, guitarguy1985 54086, Huminaatio 159347, JulieBaka 181599, keweldog 223127, kyles 51805, laribum 215445, life_interconnected 62849, MentalSanityOff 188191, morningfrost 118487, nickrave 112557, Ohrwurm 87936, sagetyrtle 72695, sagetyrtle 36164, sarson 150364, scottemoil 263775, smartxxd 244526, toiletrolltube 175845, toiletrolltube 175855, trentbh 233312, UncleSigmund 132839, urupin 122616.
+usaron las marcadas CC0. Usuario y número de sonido: Agaxly 233607, AlaskaRobotics 221567, AlaskaRobotics 221568, C_Rogers 203375, C_Rogers 203374, C_Rogers 203377, caculo 164243, DJ Burnham 141681, Eneasz 119459, Erik Pritzens 151557, GJOS 207811, guitarguy1985 54086, Huminaatio 159347, JulieBaka 181599, keweldog 223127, laribum 215445, life_interconnected 62849, MentalSanityOff 188191, morningfrost 118487, morosopher 191497, nickrave 112557, Ohrwurm 87936, sagetyrtle 72695, sagetyrtle 36164, sarson 150364, scottemoil 263775, smartxxd 244526, stijnjobse 103401, toiletrolltube 175855, toiletrolltube 175845, trentbh 233312, urupin 122616.
 Las mezclas las monta un guion de trabajo (cortar, igualar volumen, bucle sin costura); aquí queda solo el resultado.

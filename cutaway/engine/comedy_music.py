@@ -78,12 +78,19 @@ def build(duration: float, tune: str) -> np.ndarray | None:
     return out
 
 
+def pocket(x: np.ndarray, db: float = -4.5, hz: float = 2000.0, octaves: float = 0.9) -> np.ndarray:
+    """Hueco para la voz: la melodía baja `db` alrededor de 2 kHz, donde se entienden las consonantes (el oído del motor avisó de silbidos y flautas
+    que competían con el narrador). Graves y brillo, igual."""
+    n = len(x); f = np.fft.rfftfreq(n, 1 / SR); g = 1 - (1 - 10 ** (db / 20)) * np.exp(-((np.log2(np.maximum(f, 1.0) / hz) / octaves) ** 2))
+    return np.fft.irfft(np.fft.rfft(x, axis=0) * g[:, None], n, axis=0)
+
+
 def write(duration: float, dest: Path, tune: str = "", ep_id: str = "") -> Path | None:
     """WAV estéreo de la medida justa, o None si falta la pieza o ffmpeg (entonces suena la música de siempre)."""
     x = build(duration, tune or pick(ep_id))
     if x is None:
         return None
-    x *= min(1.0, 0.95 / max(1e-9, float(np.max(np.abs(x))))); dest.parent.mkdir(parents=True, exist_ok=True)
+    x = pocket(x); x *= min(1.0, 0.95 / max(1e-9, float(np.max(np.abs(x))))); dest.parent.mkdir(parents=True, exist_ok=True)
     with wave.open(str(dest), "wb") as w:
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(x, -1, 1) * 32767).astype("<i2").tobytes())
     return dest

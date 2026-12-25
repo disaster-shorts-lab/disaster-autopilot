@@ -13,7 +13,7 @@ type O = any; // eslint-disable-line @typescript-eslint/no-explicit-any
 export type PetSpec = { h: number; fur: number; fur2: number; ear: "flop" | "point"; len: number; tail: "wag" | "curl"; collar: number; nose: number };
 type PP = { pose: string; mood?: string; bt: number; fx: number; from?: string; heading?: number; dist?: number };
 /** Postura: altura e inclinación del lomo, estiramiento, cabeza, cola y dónde va cada pata (x hacia delante, y altura), en unidades del modelo. */
-type St = { x: number; y: number; pitch: number; st: number; neck: number; nod: number; look: number; tilt: number; jaw: number; tz: number; tx: number; ez: number; ex: number; wig: number; sq: number; f: [number, number][] };
+type St = { x: number; y: number; pitch: number; st: number; neck: number; nod: number; look: number; tilt: number; jaw: number; tz: number; tx: number; ez: number; ex: number; wig: number; sq: number; f: [number, number][]; shut: number };
 const A = 0.2, B = 0.22, HIP = 0.42, TAU = Math.PI * 2, fr = (x: number) => x - Math.floor(x);
 const rnd = (i: number) => { const v = Math.sin(i * 91.7 + 17.3) * 43758.5453; return v - Math.floor(v); };
 const sm = (u: number) => { const k = Math.min(1, Math.max(0, u)); return k * k * (3 - 2 * k); };
@@ -39,7 +39,8 @@ export function buildPet(k: O, sp: PetSpec, who: string, T: (c: number) => THREE
   const head = k.group(0.06, 0.2, 0, neck) as THREE.Group; k.ball(0.2, sp.fur, 0, 0, 0, head).scale.set(1, 0.95, 1.05);
   k.ball(0.1, sp.fur2, 0.15, -0.06, 0, head).scale.set(dog ? 1.2 : 0.7, 0.75, 1); k.ball(0.04, sp.nose, dog ? 0.27 : 0.22, -0.03, 0, head);
   const jaw = k.group(0.1, -0.1, 0, head) as THREE.Group; k.ball(0.07, sp.fur2, 0.04, 0, 0, jaw).scale.set(1.3, 0.5, 0.9);
-  const tongue = k.box(0.1, 0.015, 0.06, 0xe85a7a, 0.1, -0.02, 0, 0.005, jaw); tongue.visible = dog;
+  const tongue = k.box(0.1, 0.015, 0.06, 0xe85a7a, 0.1, dog ? -0.02 : 0.03, 0, 0.005, jaw); tongue.visible = dog;
+  const maw = k.ball(0.082, 0x7a1f2a, 0.178, -0.125, 0, head) as THREE.Mesh; maw.scale.set(0.72, 1.12, 0.88); maw.visible = false; const fangs = [-1, 1].map((s) => { const f = k.cyl(0.014, 0.001, 0.05, 0xffffff, 0.232, -0.088, 0.036 * s, head) as THREE.Mesh; f.visible = false; return f; });   // boca por dentro (bostezo)
   const ears = [-1, 1].map((s) => { const g = k.group(-0.02, sp.ear === "flop" ? 0.1 : 0.15, (sp.ear === "flop" ? 0.17 : 0.13) * s, head) as THREE.Group;
     const m = sp.ear === "point" ? k.mesh(new THREE.ConeGeometry(0.07, 0.14, 4), sp.fur, 0, 0.06, 0, 0.02, g) : k.mesh(new THREE.CapsuleGeometry(0.05, 0.14, 4, 8), 0x9a6a2a, 0, -0.08, 0.02 * s, 0.02, g);
     if (sp.ear === "point") m.rotation.x = 0.25 * s; return g; });
@@ -58,7 +59,7 @@ export function buildPet(k: O, sp: PetSpec, who: string, T: (c: number) => THREE
     [-1, 1].forEach((sd) => [0.22, 0, -0.22].forEach((a) => { const w = k.cyl(0.0045, 0.003, 0.15, 0x3a3a44, 0.19, -0.055 + a * 0.07, sd * 0.14, head) as THREE.Mesh; w.rotation.set(sd * (Math.PI / 2 - a), 0, 0.12); w.userData.noInk = true; })); }
 
   const feet0 = (): [number, number][] => legs.map((l) => [l.fx * X4 + (l.fx < 0 ? -0.02 : 0.02), 0]);
-  const base = (): St => ({ x: 0, y: HIP - 0.012, pitch: 0, st: 1, neck: 0.12, nod: 0, look: 0, tilt: 0, jaw: dog ? -0.12 : 0, tz: 0.55, tx: 0, ez: 0, ex: 0, wig: 0, sq: 1, f: feet0() });
+  const base = (): St => ({ x: 0, y: HIP - 0.012, pitch: 0, st: 1, neck: 0.12, nod: 0, look: 0, tilt: 0, jaw: dog ? -0.12 : 0, tz: 0.55, tx: 0, ez: 0, ex: 0, wig: 0, sq: 1, shut: 0, f: feet0() });
   /** Pie en su ciclo: apoyo recto hacia atrás y vuelo por delante. */
   const step = (q: number, beta: number, H: number, lift: number): [number, number] => { if (q < beta) return [H * (1 - (2 * q) / beta), 0]; const r = (q - beta) / (1 - beta);
     return [spline([0, 0.16, 0.5, 0.84, 1], [-H, -H * 1.12, 0, H * 1.18, H], r), Math.max(0, spline([0, 0.22, 0.5, 0.8, 1], [0, lift * 0.75, lift, lift * 0.5, 0], r))]; };
@@ -82,9 +83,10 @@ export function buildPet(k: O, sp: PetSpec, who: string, T: (c: number) => THREE
     s.y += 0.005 * Math.sin(t * 3.1); s.look = 0.34 * LK; s.nod = 0.1 * NK; s.tilt = dog ? 0.3 * Math.max(0, Math.abs(TK) - 0.35) * Math.sign(TK) : 0.1 * TK; s.jaw = dog && !scared ? -0.16 - 0.07 * Math.sin(t * 13) : 0;
     s.tx = dog ? (happy ? 0.95 : 0.5) * Math.sin(t * w) : 0.35 * Math.sin(t * 1.3); s.tz = dog ? 0.55 : 0.5 + 0.35 * Math.sin(t * 0.9); s.wig = dog && happy ? 0.1 * Math.sin(t * w + 0.8) : 0; s.ex = dog ? 0.05 * Math.sin(t * 3) : 0;
     if (scared) { s.look *= 0.3; s.tilt = 0; s.jaw = 0; if (dog) { s.y = HIP - 0.13 + 0.004 * Math.sin(t * 61); s.x = 0.006 * Math.sin(t * 57); s.pitch = -0.05; s.neck = -0.42; s.tz = 2.75; s.tx = 0; s.ex = -0.45; } else { s.y = HIP + 0.02; s.sq = 1.16; s.st = 0.86; s.neck = 0.25; s.tz = 0.05; s.tx = 0.05 * Math.sin(t * 31); s.f = legs.map((l) => [l.fx * X4 * 0.72, 0]); } return s; }
-    if (["sit", "plead", "kneel", "wave", "point", "give", "salute", "think", "raise_hand", "thumbs_up"].includes(pose)) {
+    if (["sit", "plead", "kneel", "wave", "point", "give", "salute", "think", "raise_hand", "thumbs_up", "yawn"].includes(pose)) {
       s.pitch = 0.56; s.y = 0.29; s.x = -0.03; s.f = [[-0.05, 0], [-0.03, 0], [0.24, 0], [0.24, 0]]; s.neck = -0.36; s.tz = 1.1; s.wig *= 0.4;
       if (pose === "plead") { s.pitch = 0.86; s.y = 0.33; const q = 0.03 * Math.sin(t * 9); s.f[2] = [0.36, 0.4 + q]; s.f[3] = [0.36, 0.4 - q]; s.neck = -0.62; s.nod = 0.16; s.tilt = 0.18 * Math.sin(t * 2.2); s.f[0][0] = 0.02; s.f[1][0] = 0.04; }
+      else if (pose === "yawn") { const y = sm((bt - 0.1) / 0.32) * (1 - sm((bt - 1.25) / 0.22)); s.look *= 1 - y; s.tilt = 0; s.neck += 0.3 * y; s.nod = 0.3 * y; s.jaw = -1.05 * y; s.shut = y; s.tz = 1.1 + 0.4 * y; s.ex = -0.2 * y; }   // bostezo: cabeza atrás, ojos cerrados y la boca de par en par (25-12-2026, «She yawns»)
       else if (pose !== "sit" && pose !== "kneel" && pose !== "think") s.f[3] = [0.44, 0.36 + (pose === "wave" ? 0.07 * Math.sin(t * 12) : 0.015 * Math.sin(t * 4))];
       return s;
     }
@@ -109,8 +111,8 @@ export function buildPet(k: O, sp: PetSpec, who: string, T: (c: number) => THREE
     neck.rotation.set(0, 0, s.neck - 0.15 * bark + 0.35 * bark); head.rotation.set(s.tilt, head.rotation.y + s.look, s.nod - s.neck * 0.55 - s.pitch * 0.55);
     jaw.rotation.z = Math.min(s.jaw, -0.6 * bark); tailG.rotation.set(s.tx, 0, s.tz); tailG.scale.setScalar(!dog && scared ? 1.5 : 1);
     ears.forEach((g, i) => { const sd = i ? 1 : -1; if (sp.ear === "flop") g.rotation.set(-sd * s.ex, 0, s.ez); else g.rotation.set(scared ? sd * 0.7 : 0, 0, scared ? 0.35 : 0.15 * s.ez); });
-    const blink = Math.sin(t * 1.6 + who.length) > 0.985, smug = !dog && !scared && mood !== "happy", low = smug || ["sad", "cry", "bored", "stoned"].includes(mood);
-    lids.forEach((l) => { l.visible = low || blink; l.rotation.z = blink ? -1.9 : dog ? -0.9 : -0.42; }); eyes.forEach((e) => e.scale.setScalar(scared ? 1.35 : 1));
+    const blink = s.shut > 0.4 || Math.sin(t * 1.6 + who.length) > 0.985, wide = !dog && s.jaw < -0.35; maw.visible = wide; fangs.forEach((f) => { f.visible = wide; }); if (!dog) tongue.visible = wide; const smug = !dog && !scared && mood !== "happy", low = smug || ["sad", "cry", "bored", "stoned"].includes(mood);
+    lids.forEach((l) => { l.visible = low || blink; l.rotation.z = blink ? -1.9 : dog ? -0.9 : -0.42; }); eyes.forEach((e) => { e.scale.setScalar(scared ? 1.35 : 1); e.visible = !blink; });   // al cerrar los ojos la pupila asomaba por delante del párpado
     brows.forEach((b, i) => { const sd = i ? 1 : -1, a = mood === "angry" ? 1 : scared || ["sad", "cry"].includes(mood) ? -1 : 0; b.rotation.x = -sd * 0.55 * a; b.position.y = (scared ? 0.175 : 0.14) - (a > 0 ? 0.012 : 0); });
   };
   const pose = (p: PP, t: number, open: number, X: number, Z: number) => {

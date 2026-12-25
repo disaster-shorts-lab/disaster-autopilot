@@ -139,3 +139,43 @@ def test_el_grupo_lleva_la_cara_que_pide_la_historia():
     for spec, bad in (("sit_around:4:happy", 0), ("sit_around:4", 0), ("sit_around::cry", 0), ("sit_around:4:proud", 1), ("sit_around:4:happy:x", 1)):
         ep = {"format": "humor", "episode_id": "2026-12-20-x", "scenes": [{"id": "s1", "narration": "x", "visual": {"kind": "info", "bg": "toon_namwed", "beats": [{"on": "x", "crowd": spec}]}}]}
         errs = []; V._crowd_rules(ep, errs); assert len(errs) == bad, (spec, errs)
+
+
+def _beat_ep(beat, gr=None):
+    b = dict({"on": "x", "head": "A", "hi": "B"}, **beat); b["graphic"] = dict({"type": "mascot", "who": "earl", "pose": "stand"}, **(gr or {}))
+    return {"format": "humor", "episode_id": "2026-12-25-x-01-en", "scenes": [{"id": "s1", "narration": "x", "visual": {"kind": "info", "bg": "toon_catglass", "beats": [b]}}]}
+
+
+def test_la_tripa_y_la_cuenta_tienen_sus_limites():
+    """«You drink the whole lake» con la misma tripa de siempre; «she counts to ten» sin un número en pantalla."""
+    for bl, bad in ((1.2, 0), ([0, 2], 0), ([0, 1.4, 0.8], 0), (3, 1), ([0, 5], 1), ("big", 1)):
+        errs = []; V._mood_rules(_beat_ep({}, {"belly": bl}), errs); assert bool(errs) == bool(bad), (bl, errs)
+    for cn, bad in (([1, 10], 0), ([10, 1], 0), ([1, 1], 1), ([0, 80], 1), ("10", 1)):
+        errs = []; V._look_rules(_beat_ep({"count": cn}), errs); assert bool([e for e in errs if "count" in e]) == bool(bad), (cn, errs)
+    n = P.beat_cues({"count": [1, 10]}, "toon_catglass", 3.0); assert sum(c[0] == "pop" for c in n) == 10
+    b = P.beat_cues({"graphic": {"type": "mascot", "belly": [0, 2]}}, "toon_scrden", 3.0); assert {"stretch", "boing"} <= {c[0] for c in b}
+
+
+def test_nudge_false_deja_un_solo_plano():
+    """En «your cat pushes a glass» el corte de cerca sacaba el vaso del cuadro justo al caer, y en el remate del tornillo la cara tapaba el tornillo."""
+    sc = lambda q: [{"start": 0, "frames": 180, "visual": {"kind": "info", "beats": [dict({"at": 0.0}, **q)]}}]
+    a = sc({}); T.nudges(a, 30); b = sc({"nudge": False}); T.nudges(b, 30)
+    assert a[0]["visual"].get("nudges") and not b[0]["visual"].get("nudges")
+    s = src("InfoScene.tsx"); assert "nudge === false ? v.shots!.find" in s and re.search(r"const autoFace = [^;]*nudge !== false", s)
+
+
+def test_cada_grabacion_que_se_nombra_esta_en_la_carpeta():
+    from cutaway.engine import sfx_lib as L
+    names = {t[0] for v in P.TAKES.values() for t in v[0]} | {b[0] for b in P.BEDS.values()}
+    faltan = [n for n in names if not list((Path(L.__file__).resolve().parents[1] / "sfx_lib").glob(f"{n}*"))]
+    assert not faltan, faltan
+
+
+def test_los_vehiculos_son_los_mismos_en_las_dos_listas():
+    got = re.search(r"export const RIDES = \[(.*?)\]", src("Cartoon.ts")).group(1); assert tuple(re.findall(r'"(\w+)"', got)) == V.RIDES
+
+
+def test_lo_que_se_cae_suena_cuando_llega_al_suelo():
+    assert [c for c in P.cues("open_fridge", {"fall": 0.7}, 2) if c[0] == "slam"][0][1] == pytest.approx(1.08)
+    assert not [c for c in P.cues("open_fridge", {}, 2) if c[0] == "slam"] and P.cues("rubble_house", {"door": 0.55}, 2)[-1][0] == "slam" and not P.cues("rubble_house", {}, 2)
+    one = P.cues("screw_row", {"n": 1, "t0": 0.12}, 2); assert len(one) == 1 and one[0][1] == pytest.approx(0.32)

@@ -140,8 +140,8 @@ def nudges(scenes: list[dict], fps: int) -> None:
             continue
         ats = [float(b.get("at", 0)) for b in beats] + [s["frames"] / fps]
         out = []
-        for a, z in zip(ats, ats[1:]):
-            n = int((z - a) // NUDGE_GAP_S)
+        for b, a, z in zip(beats, ats, ats[1:]):
+            n = 0 if b.get("nudge") is False else int((z - a) // NUDGE_GAP_S)   # `"nudge": false`: el plano no se cierra (lo que hay que ver está a los lados)
             out += [round(a + (z - a) * (k + 1) / (n + 1), 2) for k in range(n)]
         if out:
             v["nudges"] = out
