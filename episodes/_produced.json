@@ -2289,6 +2289,32 @@
         "publish_run": 0
       },
       "note": "Producción automática (GitHub) 19:00. QA superado (42.93 s, -14.9 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (direct)"
+    },
+    {
+      "id": "2026-12-25-drive-thru-no-car-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 0,
+      "render": {
+        "qa": "passed",
+        "duration_s": 41.27,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 62.5
+      },
+      "scheduled_at": "2026-12-26T00:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok",
+          "youtube"
+        ],
+        "youtube_via": "direct",
+        "due_at": "2026-12-25T22:57:52.000Z",
+        "publish_run": 0
+      },
+      "note": "Producción automática (GitHub) 00:00. QA superado (41.27 s, -14.5 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (direct)"
     }
   ],
   "series_pending": []
