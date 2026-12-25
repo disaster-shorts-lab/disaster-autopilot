@@ -844,9 +844,6 @@ export const PROPS: Record<string, PropFn> = {
     const fitSize = () => { if (!sizeVar || (o.sit && !o.dress)) return; g.scale.set(1, 1, 1); g.updateMatrixWorld(true); const h0 = new A.THREE.Box3().setFromObject(g).getSize(new A.THREE.Vector3()).y || 1.8;
       const h = o.elf ? 1.46 / h0 : Math.min(hv, 1.94 / h0, 1.06), w = o.elf ? 0.92 : wv; g.scale.set(w, Math.max(h, 1.45 / h0), w); };   // elfo: bajito (1,46 m con gorro)   // escala real: 1,45–1,94 m con pelo o gorra
     if (clay) gesto = clayFigure(g, look, A.T, shirt, pants, skin, hairC);
-    // su ficha: al terminar el sitio, Toon3D lo cambia por alguien del reparto con estos rasgos (FigureCast.ts)
-    if (has("cel_look") && clay) { const hard = /f2c21a|f2c84a|ffd23a/i.test(String(o.capC ?? "")), army = !hard && (!!o.medals || !!o.capC); g.userData.fig = { seed: sd, ry: ry ?? 0, top: shirt, pants, skin, hairC, style: look.style, dress: !!o.dress, glasses: look.glasses, beard: look.beard, mood: look.mood, wear: look.wear, wearC: look.wearC,
-      cap: o.cap ? C(o, "capC", army ? 0x2a4a2a : [0xd6262e, 0x2a6ad6, 0x2e8b57, 0x3a3a40, 0xf2a32a][Math.floor(rr(18) * 5)]) : undefined, capKind: hard ? "hard" : army ? "army" : "ball", medals: !!o.medals, elf: !!o.elf, veil: !!o.veil, phone: !!o.phone, ketchup: !!o.ketchup, act: o.act, sit: !!o.sit && !o.dress, still: !!o.still }; }
     else {
       if (o.dress) { [-0.1, 0.1].forEach((s) => k.box(0.09, 0.45, 0.09, skin, s, 0.225, 0, 0.03, g)); const d = new A.THREE.Mesh(new A.THREE.ConeGeometry(0.36, 0.95, 16), A.T(shirt)); d.position.y = 0.87; d.castShadow = true; g.add(d); }
       else [-0.12, 0.12].forEach((s) => k.box(0.18, 0.85, 0.2, pants, s, 0.425, 0, 0.05, g));
@@ -854,6 +851,9 @@ export const PROPS: Record<string, PropFn> = {
       k.ball(0.2, skin, 0, 1.58, 0, g); [-0.07, 0.07].forEach((e) => k.ball(0.025, 0x1d1d22, e, 1.61, 0.19, g)); k.box(0.1, 0.02, 0.02, 0x8a2a2a, 0, 1.5, 0.19, 0.005, g);
       if (o.hair) { const h = C(o, "hairC", 0x6a3a1a); k.ball(0.21, h, 0, 1.66, -0.05, g); if (o.dress) k.box(0.36, 0.42, 0.14, h, 0, 1.45, -0.14, 0.07, g); }
     }
+    // su ficha: al terminar el sitio, Toon3D lo cambia por alguien del reparto con estos rasgos (FigureCast.ts)
+    if (has("cel_look") && clay) { const hard = /f2c21a|f2c84a|ffd23a/i.test(String(o.capC ?? "")), army = !hard && (!!o.medals || !!o.capC); g.userData.fig = { seed: sd, ry: ry ?? 0, top: shirt, pants, skin, hairC, style: look.style, dress: !!o.dress, glasses: look.glasses, beard: look.beard, mood: look.mood, wear: look.wear, wearC: look.wearC,
+      cap: o.cap ? C(o, "capC", army ? 0x2a4a2a : [0xd6262e, 0x2a6ad6, 0x2e8b57, 0x3a3a40, 0xf2a32a][Math.floor(rr(18) * 5)]) : undefined, capKind: hard ? "hard" : army ? "army" : "ball", medals: !!o.medals, elf: !!o.elf, veil: !!o.veil, phone: !!o.phone, ketchup: !!o.ketchup, act: o.act, sit: !!o.sit && !o.dress, still: !!o.still }; }
     // Actividades (19-12-2026, Luis: «mejora mucho los personajes de fondo»): sentado en su silla, bebiendo, comiendo o leyendo
     const sits = !!o.sit && !o.dress && clay;
     if (sits) {

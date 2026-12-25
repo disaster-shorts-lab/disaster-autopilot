@@ -249,5 +249,17 @@ Registro de mejoras y su estado: documento «Registro de mejoras» del proyecto 
   tres dedos; oreja con su «C»; coleta que se balancea; melena con onda y mechones. Los parches y logos van cosidos a la curva, no flotando.
 - **Humo, polvo y fuego, en nubes de dibujo** (`puff()` en `FxShapes.ts`): nunca bolas sueltas. El fuego de un aliento sale de la boca (`BEAT.mouth`).
 - **La línea no sale entre dos piezas pegadas del mismo color** (sin recuadros alrededor de los rótulos) y engorda y adelgaza poco a poco, sin dientes.
+- **La gente del sitio es de la misma serie** (`FigureCast.ts`): los figurantes de un bar, un parque o una acera llevan la cabeza grande, la cara, las manos y
+  los gestos del reparto. Charlan con quien tienen al lado, beben, leen, graban con el móvil o pasan andando, y miran al protagonista cuando hace algo
+  gordo. Se mueven los 7 más cercanos; los demás posan quietos. El público de gradas, conciertos y colas (`Audience.ts`) tiene cuerpo, cara y peinado.
+- **Las acciones narradas las hacen personas del reparto** (`StageCast.ts`): cada papel con su ropa (cura, jueza o juez, novia, bombera, médica…), lo que
+  lleva bien cogido y lo que hace en cada paso. Ningún figurante repetido en la misma acción.
+- **El plano de detalle enseña lo que dice** (`Stage3D.detailCam`): de la cintura para arriba, de frente, con la cabeza entera por debajo del titular y el
+  objeto a la altura de la cara. Nadie más se cruza ni se cuelan los signos (sudor, `!`) del protagonista.
+- **Lo grande se coge con las dos manos** (`Hold2.ts`): regalo, pavo, tarta, bandeja, trofeo, bebé o volante, centrados delante de la barriga, con cada
+  mano en su lado. En un vehículo, las manos van al manillar, al volante o al borde (`Rides.ts`), nunca abiertas en el aire.
+- **La ropa va a la medida del cuerpo** (`Outfits.ts`): camiseta de equipo con mangas, número delante y detrás; capa desde los hombros, con sus broches.
+- **Manos que se leen**: palmas juntas al rogar y al aplaudir, pulgar de lado, mano de visera al mirar lejos; en un abrazo, cada brazo rodea al otro.
+- **Fuegos artificiales, chorros y salpicaduras, dibujados** (`CelFx.ts`): estrellas con borde y corona de agua, no puntos sueltos.
 - **Pieza nueva**: cerrada del todo (un agujero de 1 mm sale como un punto de tinta), sin caras pegadas a menos de 5 mm de otra, y dos prendas
   del mismo color, con un tono de diferencia para que haya línea entre ellas. Se mira con `check_sets.mjs`, que ya prueba este acabado.

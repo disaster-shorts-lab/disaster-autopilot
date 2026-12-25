@@ -151,3 +151,11 @@ vídeo por bueno, repasar la lista entera.
 | 25-12 | Línea de tinta a puntos o con dientes, y recuadros alrededor de los rótulos del mismo color que su tablero | `Cel.ts`: grosor gradual del pliegue y del hueco, media con los cuatro vecinos y sin línea entre piezas del sitio del mismo color |
 | 25-12 | La goma de la sudadera salía mordida por el pantalón y los trajes de un solo color eran una mancha sin prendas | Cadera más estrecha que la goma y un tono de diferencia en el pantalón (`Toon3D.tsx`) |
 | 25-12 | Matojos grises en el asfalto, como pelo | Hierba verde en suelos duros (`Toon3D.tsx`) |
+| 25-12 | La mitad de los planos de detalle de las acciones narradas (el mazo, el diploma, la carta de despido, el tique) enseñaban el cielo o un coche: sin subtítulos, otro pase recolocaba la cámara sobre el protagonista | `Stage3D.detailCam` y `!stF` en los pases de cámara que siguen; `test_manos_25dic.py` |
+| 25-12 | Todos los actores de las acciones narradas tenían la misma piel (la más oscura) y el mismo pelo: nacían en el mismo punto y su aspecto se sorteaba con el sitio | `StageCast.stageSpec`: ficha por papel y puesto; `tools/cast_hands.mjs` mira que no haya gemelos |
+| 25-12 | Los figurantes de los sitios parecían de otra serie: cabeza pequeña, cuerpo de maniquí y un solo brazo | `castFigures` en `Toon3D.tsx` los cambia por gente del reparto al terminar de montar el sitio; `test_manos_25dic.py` |
+| 25-12 | El público de las gradas eran cubos con una bola sin cara | `Audience.ts`; con más de 90 personas usa la versión ligera |
+| 25-12 | El regalo, el pavo o la tarta iban pegados a una mano, a un lado del cuerpo, y la otra quedaba abierta en el aire | `Hold2.holdBoth`; `tools/cast_hands.mjs` mide la distancia de cada palma |
+| 25-12 | Las manos salían abiertas en el manillar y en el volante: el pase de los gestos iba después del de agarrar | `pinHand` en `Limbs.ts`: la mano que agarra no la toca nadie más en ese fotograma |
+| 25-12 | La camiseta del equipo salía siempre verde y la capa del héroe morada: se cambiaba el color del material original y la copia del acabado no se enteraba | `follow()` y `keepCel()` en `Cel.ts` |
+| 25-12 | El juez del estrado quedaba detrás del titular | Las cabezas de quienes hacen la acción también cuentan en `keepHeadsBelowTitle` |
