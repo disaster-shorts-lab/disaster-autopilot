@@ -167,6 +167,7 @@ vídeo por bueno, repasar la lista entera.
 | 25-12 | El casco del soldado se veía por dentro, con el pelo por fuera | Perfil del torno de abajo arriba (`Hats.ts`); `test_ningun_sombrero_torneado_del_reves` |
 | 25-12 | En «your cat pushes a glass» el corte de cerca sacaba el vaso del cuadro justo al caer; en el remate del tornillo, el primer plano automático tapaba el tornillo | `"nudge": false` (`timeline.nudges`, `InfoScene.tsx`: ni corte ni primer plano); `test_nudge_false_deja_un_solo_plano` |
 | 25-12 | Los invitados de la boda, aburridos mientras el padrino hacía el discurso | `crowd: "sit_around:8:happy"` (tercera parte = cara), `test_el_grupo_lleva_la_cara_que_pide_la_historia` |
+| 25-12 | Todos los sitios de los vídeos de humor sonaban a viento, también el salón y el supermercado; y los golpes graves no se oían en un móvil | `ambience.py` (ambiente por sitio), `mixdown.small_speaker`; `test_sonido_25dic.py` |
 | 25-12 | Suspense de misterio de fondo en vídeos de risa (oído a ciegas: 2 de 10) | `music: comedy` con nueve piezas propias; `test_comedy_music.py` |
 | 25-12 | La llamada de teléfono parecía que estaban los dos en la misma habitación | `split_room`: dos sitios con su suelo y su pared, y la línea en medio |
 | 25-12 | «Four hundred grandmas» y se veían seis | `granny_sea` (instanciadas): se ve el mar de abuelas hasta el fondo |

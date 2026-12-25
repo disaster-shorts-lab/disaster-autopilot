@@ -294,8 +294,8 @@ Registro de mejoras y su estado: documento «Registro de mejoras» del proyecto 
   volumen medio (`piece_sounds.bed_gain`).
 - **La mano que va a la cara se recoloca** cuando la cabeza se gira hacia la cámara (`regrip` en `Body.ts`): con dos personajes en plano el brazo del
   `facepalm` cruzaba por delante del otro.
-- **Música de dibujos** (`"music": "comedy"` + `"tune"`; `comedy_music.py`, `cutaway/music_lib/`): nueve piezas originales nuestras (patitas, porche, desfile,
-  ascensor, tango, carrera, puntillas, golpe, humo). Es la música normal de los vídeos de humor desde el 25-12; la de misterio o persecución solo si la
+- **Música de dibujos** (`"music": "comedy"` + `"tune"`; `comedy_music.py`, `cutaway/music_lib/`): dieciocho piezas originales nuestras. Para todo el vídeo: patitas, porche, desfile,
+  ascensor, tango, carrera, puntillas, golpe. Con tema, si la historia entera va de eso: humo, nana, disco, bolero, duelo, susto, navidad, heroe, playa, espacio (y salen solas en la escena que las pide, §21). Es la música normal de los vídeos de humor desde el 25-12; la de misterio o persecución solo si la
   historia va de eso. Cada canal, pieza distinta en vídeos seguidos.
 - **Un plano sin cerrarse**: `"nudge": false` en el beat cuando lo que cuenta la frase está a un lado (el gato que tira el vaso, el tornillo que cae). Sin
   él, el motor mete un corte de cerca a mitad de los planos largos y un primer plano en el remate, y saca del cuadro justo lo que se narra. `"vista"`
@@ -531,3 +531,20 @@ compartidos y seguidores por vídeo.
 - **El mismo objeto en los dos lados del corte**: lo que le lanzan es lo que devuelve (`tennis_ball`; `ball` es la de baloncesto), lo que tira es lo que llevaba. `throw` coge el objeto de la frase: si no es ese, ponlo a mano o usa `shove`.
 - **Los guiones del día se leen seguidos**: ningún gag repetido en el mismo canal y día.
 - Objetos de mano nuevos: `suitcase` (maletita), `purse`, `tennis_ball`, `calendar_bite` (calendario mordido), `photo`, `milk_bottle`.
+
+## 21. Cómo suena (25-12-2026, Luis: «mejorar la parte de audio, música, sonidos y todo eso»)
+Todo esto sale solo en los vídeos de humor con `"music": "comedy"`; el guion solo lo toca si quiere otra cosa.
+- **La mayoría ve los Shorts por el altavoz del móvil**: todo se mide ahí (de 300 Hz para arriba). Un golpe que solo tiene graves no existe: lleva sus armónicos (`mixdown.small_speaker`).
+- **Cada sitio suena a lo que es** (`ambience.py`): gente en el bar, cajas en la tienda, grillos de noche, tráfico en la calle. Lo decide el nombre y la **descripción (`desc`) del sitio**: al crear
+  uno, decir en ella qué lugar es («supermarket aisle», «diner booth», «inside a city bus»), no solo lo que se ve. Un plano de detalle suena como el sitio en el que se estaba.
+  `"ambience": false` en el episodio o en el beat lo calla. Nunca un mismo fondo para todos: hasta el 25-12 el salón, la oficina y la tienda sonaban a viento.
+- **La música sigue la historia** (`score.py`): la pieza del vídeo manda y, si una escena de más de 4 s es fiesta, amor, duelo, susto, playa, espacio, medalla, persecución, ir de puntillas o dormir,
+  cambia con el corte y luego vuelve. A mano: `"tune": "duelo"` en el `visual` de la escena. `"score": false` = una sola pieza.
+- **Golpes de orquesta en los gags**: `tada` (triunfo, sello bueno), `dun` (revelación mala, sello malo), `fail` (trombón del fracaso), `arpa` (salto de tiempo, sueño), `amor`, `redoble`, `idea`, `intriga`,
+  `sube`, `baja`, `ups`, `boton` (cierre si no es bucle). Uno cada 5,5 s como mucho y nunca en el primer segundo y medio. A mano, `"sting": "dun"` en el beat; `"sting": false` lo quita.
+- **«SILENCE.» o «NOTHING.» solos en el titular**: la música se calla y se oye el sitio.
+- **El narrador suena cerca y seco; lo que dice un personaje (entre comillas o con otra voz) lleva el eco del sitio.** Quien habla sin salir en el plano, con un móvil de por medio, suena por teléfono; con una
+  tele, por la tele.
+- **Mezcla** (`mixdown.py`): voz −16 LUFS con más presencia y las eses sujetas; la música baja 4,5 dB cuando se habla y vuelve en las pausas; efectos fuertes 6,5 dB por debajo de la voz; ambiente, unos 22. **Cada palabra saca 7 dB a todo lo demás en el altavoz del móvil**: si un golpe la tapa, baja justo ahí (`protect`; sale en el registro
+  como `clear`). Todo
+  a −14 LUFS con tope de −1,6 dB. Los sonidos se comprueban a ciegas con el oído de Gemini (`oido.py`: `--places`, `--stings`, `--music`, `--bank`, `--ab antes.mp3 ahora.mp3`), que Claude no oye.
