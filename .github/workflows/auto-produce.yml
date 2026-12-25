@@ -24,6 +24,9 @@ on:
       key:
         description: "pruebas = voz con la clave de Gemini de las pruebas (otra cuota)"
         default: ""
+      solo_publicar:
+        description: "si = el render de ESTE commit ya está hecho y aprobado: solo se programa (25-12-2026, Buffer sin clave)"
+        default: ""
 
 env:
   GH_TOKEN_AVISO: ${{ github.token }}
@@ -51,6 +54,7 @@ jobs:
 
   render:
     needs: check
+    if: ${{ inputs.solo_publicar != 'si' }}
     uses: ./.github/workflows/cutaway-render.yml
     with:
       episode: ${{ inputs.episode }}
@@ -64,6 +68,7 @@ jobs:
   # en otra máquina con el mismo commit. Si fallan no se publica nada (gate las necesita) y llega el aviso.
   pruebas:
     needs: check
+    if: ${{ inputs.solo_publicar != 'si' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -115,7 +120,8 @@ jobs:
             --url "https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
 
   gate:
-    needs: [render, pruebas]
+    needs: [check, render, pruebas]
+    if: ${{ !cancelled() && needs.check.result == 'success' && (inputs.solo_publicar == 'si' || (needs.render.result == 'success' && needs.pruebas.result == 'success')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
@@ -132,6 +138,9 @@ jobs:
         run: |
           ID="$(basename "${{ inputs.episode }}" .json)"
           gh api "repos/${{ github.repository }}/contents/cutaway_out/$ID/manifest.json?ref=renders" -H "Accept: application/vnd.github.raw" > /tmp/manifest.json || echo '{}' > /tmp/manifest.json
+          if [ "${{ inputs.solo_publicar }}" = "si" ]; then   # solo se programa el render de este mismo commit
+            [ "$(jq -r '.commit // ""' /tmp/manifest.json)" = "${{ inputs.sha }}" ] || { echo "::error::el render guardado no es de ${{ inputs.sha }}"; echo '{}' > /tmp/manifest.json; }
+          fi
           python publisher/auto_produce.py gate /tmp/manifest.json
       - name: Minutos hasta la salida
         id: slot
@@ -150,7 +159,7 @@ jobs:
 
   publish:
     needs: gate
-    if: needs.gate.outputs.ok == 'true'
+    if: ${{ !cancelled() && needs.gate.result == 'success' && needs.gate.outputs.ok == 'true' }}
     uses: ./.github/workflows/mayday-publish.yml
     with:
       episode: ${{ inputs.episode }}

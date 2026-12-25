@@ -405,6 +405,13 @@ BT709 = ["-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt7
 MAX_VIDEO_RATE = "10M"   # 21-12-2026: 8 → 10 Mb/s con CRF 16 (Luis: «más calidad»); 70 s al tope siguen cabiendo en MAX_FILE_MB
 
 
+def _commit() -> str:
+    try:
+        return subprocess.run(["git", "rev-parse", "HEAD"], cwd=Path(__file__).resolve().parent, capture_output=True, text=True, timeout=20).stdout.strip()
+    except (OSError, subprocess.SubprocessError):
+        return ""
+
+
 def mix(video: Path, voice_wav: Path, music_wav: Path, dest: Path, duration: float, sfx_wav: Path | None = None, *, lead_s: float = timeline.LEAD_S, music_lufs: float = MUSIC_LUFS) -> None:
     lead = round(lead_s * 1000)
     voice = (f"[1:a]adelay={lead}|{lead},aformat=channel_layouts=stereo,"
@@ -526,6 +533,7 @@ def produce(ep_path: Path, out: Path, voice_mode: str = "auto", do_render: bool 
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{cover_at:.2f}", "-i", str(final), "-frames:v", "1", "-q:v", "2", str(out / "cover.jpg")], check=False)
         manifest["cover_s"] = cover_at
         manifest["qa"] = report
+        manifest["commit"] = _commit()   # 25-12-2026: con esto se puede programar más tarde ESTE render sin repetirlo (lanzar-lote.yml)
         try:   # librosa (beats.py): % de cortes que caen en un golpe de la voz; informativo, nunca para el render
             from cutaway.engine import beats
             manifest["audio_sync"] = beats.sync(tl["cuts_s"], voice_wav)
