@@ -178,6 +178,7 @@ def test_los_vehiculos_son_los_mismos_en_las_dos_listas():
 def test_lo_que_se_cae_suena_cuando_llega_al_suelo():
     assert [c for c in P.cues("open_fridge", {"fall": 0.7}, 2) if c[0] == "slam"][0][1] == pytest.approx(1.08)
     assert not [c for c in P.cues("open_fridge", {}, 2) if c[0] == "slam"] and P.cues("rubble_house", {"door": 0.55}, 2)[-1][0] == "slam" and not P.cues("rubble_house", {}, 2)
+    assert [c[0] for c in P.cues("kid_bike", {"apart": True, "at": 0.5}, 2)] == ["pop", "clatter"] and not P.cues("rubble_house", {"door": -9}, 2)   # lo que ya estaba en el suelo no vuelve a sonar
     one = P.cues("screw_row", {"n": 1, "t0": 0.12}, 2); assert len(one) == 1 and one[0][1] == pytest.approx(0.32)
 
 
@@ -194,3 +195,16 @@ def test_la_tele_sin_senal_suena_hasta_que_le_da_al_boton():
 
 def test_los_signos_no_tapan_la_cara_en_el_primer_plano():
     c = src("Cartoon.ts"); i = c.index("fit(cam: THREE.Camera"); assert "EMA_MAX" in c[i:i + 1500] and "s.visible = false" in c[i:i + 1500]
+
+
+def test_lo_que_hace_quien_esta_en_el_sitio_cuenta_como_visto():
+    """«She walks away»: la gata que se va es una pieza `actor` del sitio, no el acompañante."""
+    ep = lambda bg: {"format": "humor", "episode_id": "2026-12-25-x", "scenes": [{"id": "s1", "narration": "She walks away.", "visual": {"beats": [{"on": "walks", "bg": bg, "graphic": {"type": "mascot", "pose": "cheer"}}]}}]}
+    a, b = [], []; V._seen_rules(ep("toon_catleave"), a); V._seen_rules(ep("toon_catrest"), b); assert not a and b
+
+
+def test_un_sitio_se_monta_sin_recordar_el_plano_anterior():
+    """La paja de «you drink the fish tank» nacía apuntando a la boca del plano anterior y tumbaba el render según qué fotograma se pintara antes."""
+    keys = set(re.findall(r"(\w+):", re.search(r"export const BEAT = \{(.*?)\};", src("Beat.ts")).group(1).split(" as {")[0]))
+    fresh = re.search(r"freshBeat = \(\) => \{ Object\.assign\(BEAT, \{(.*?)\}\)", src("KitSets.ts")).group(1)
+    assert keys == set(re.findall(r"(\w+):", fresh)), keys
