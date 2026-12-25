@@ -25,7 +25,7 @@ import { cloudRing, farBackdrop, farKind, paintedSky } from "./ClaySky";
 import { foreGround, surfaceOf } from "./Dressing";
 import { floorKind, groundKind, groundMaterial } from "./Ground";
 import { paintPlate } from "./Art";
-import * as HP from "./HandProps";
+import * as HP from "./HandProps"; import * as FP from "./FoodProps";
 import { cueArms, cueMood, hash, headNod, listenNod, headTilt, idle, noise, seedOf, swell, talkGesture, warp } from "./Natural";
 import { buildAtmos, buildNightKey } from "./Atmos";
 import { buildParty } from "./Party";
@@ -3535,7 +3535,7 @@ export function uprightProps(root: THREE.Object3D, t = 0) {
   const held = list.find((o) => o.visible); if (held && root.userData.heldTrack) { held.getWorldPosition(HELD_AT); heldOn = true; heldObj = held; }
 }
 /** Dónde está, en el mundo, el objeto que lleva el protagonista (para el plano corto del objeto). */
-export const HELD_AT = new THREE.Vector3(); let heldOn = false, heldEats = false, heldObj: THREE.Object3D | null = null;
+export const HELD_AT = new THREE.Vector3(); let heldOn = false, heldEats = false, heldPair = false, heldObj: THREE.Object3D | null = null;
 /** Poses cuyo gesto hace SIEMPRE el brazo derecho (actArms): el objeto va en esa mano. Antes se elegía la mano por la pose de reposo y,
  *  comiendo, la hamburguesa se quedaba en la cadera en la otra mano mientras el puño vacío subía a la boca (23-12-2026). */
 export const RIGHT_HAND = new Set(["eat", "drink", "phone", "give", "grab", "write", "throw", "thumbs_up", "salute", "punch"]);
@@ -3556,10 +3556,10 @@ function chew(p: { pose?: string; bt: number; mood?: string }, open0: number) {
 /** EL TROZO QUE SE COME (23-12-2026, vista previa de las patatas en la luna: con el cucurucho en una mano, la otra subía VACÍA a la boca
  *  y «he eats them anyway» no se leía). Al comer de un recipiente, en la mano que sube aparece el trozo: una patata, una palomita,
  *  una galleta, un muslo. Se ve al cogerlo y en la boca; al bajar la mano ya se lo ha comido. */
-export const HOT_PROPS = ["coffee", "mug"], CRUMB_PROPS = ["burger", "hotdog", "taco", "cookie", "drumstick", "fry", "kernel"];   // con vapor / con migas al morder
+export const HOT_PROPS = ["coffee", "mug"], CRUMB_PROPS = ["burger", "hotdog", "taco", "cookie", "drumstick", "fry", "kernel", "pizza_slice", "donut", "sandwich", "cupcake", "steak"];   // con vapor / con migas al morder
 /** 30 mejoras, segunda mitad (24-12-2026). DRINKS: lo que salpica al correr y con lo que se brinda. EAR_AT: dónde queda el móvil al
  *  hablar (medidas de la cabeza; x se pone del lado de la mano). PICK_TABLE_BEND: cuánto se agacha si lo que coge está en una mesa. */
-export const DRINKS = new Set(["coffee", "mug", "cup", "water"]), TOAST_S = 0.9;
+export const DRINKS = new Set(["coffee", "mug", "cup", "water", "soda", "milk", "wine", "beer_mug"]), TOAST_S = 0.9;
 export const EAR_AT: [number, number, number] = [0.3, 0.2, 0.14], PICK_TABLE_BEND = 0.3, PICK_REACH: [number, number] = [0, 0];   // recoger de una mesa: APAGADO (24-12-2026). En la prueba no reconoció la mesa del comedor y no llegó a verse funcionando; con [0.2, 1.0] se enciende
 export const SURF_KINDS = new Set(["table", "counter", "desk"]);
 let pickAt: THREE.Vector3 | null = null, pickLow = 1;   // dónde espera el objeto que va a coger (null = en el suelo, a sus pies) y cuánto se agacha
@@ -3918,7 +3918,7 @@ function billMat() {
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return (BILL = new THREE.MeshToonMaterial({ map: t, gradientMap: grad() }));
 }
 setHatKit(() => new Kit());
-export const COMMON_PROPS = ["match", "hammer", "salt", "screw", "steering_wheel", "pie", "toaster", "burger", "hotdog", "coffee", "taco", "bag", "megaphone", "trophy", "cash", "popcorn", "foam_finger", "water", "cup", "ring", "diploma", "mic", "wallet", "ball", "football", "smartphone", "mushroom", "paddle", "duct_tape", "fries", "turkey", "cookies", "ham", "trash_bag", "card", "scanner", "string_lights", "mug", "sample_tray", "bomb", "book", "watering_can", "fishing_rod", "gift", "phone_light", "phone_dead", "drumstick", "cookie", "notepad", "smoke_alarm", "tv_remote", "toothbrush", "fruitcake", "tiny_shirt", "lint", "catch_net", "meatball", "pizza_box", "candle", "three_sweater", "purse", "six_socks", "vacuum"] as const;
+export const COMMON_PROPS = ["match", "hammer", "salt", "screw", "steering_wheel", "pie", "toaster", "burger", "hotdog", "coffee", "taco", "bag", "megaphone", "trophy", "cash", "popcorn", "foam_finger", "water", "cup", "ring", "diploma", "mic", "wallet", "ball", "football", "smartphone", "mushroom", "paddle", "duct_tape", "fries", "turkey", "cookies", "ham", "trash_bag", "card", "scanner", "string_lights", "mug", "sample_tray", "bomb", "book", "watering_can", "fishing_rod", "gift", "phone_light", "phone_dead", "drumstick", "cookie", "notepad", "smoke_alarm", "tv_remote", "toothbrush", "fruitcake", "tiny_shirt", "lint", "catch_net", "meatball", "pizza_box", "candle", "three_sweater", "purse", "six_socks", "vacuum", "pizza_slice", "donut", "ice_cream", "sandwich", "cupcake", "apple", "steak", "candy_cane", "soda", "milk", "wine", "beer_mug", "snowball"] as const;
 /** Pala de pickleball (22-12-2026): mango y cara redonda con borde; cuelga de la mano y sigue al brazo. */
 function paddleMesh(k: Kit, parent: THREE.Object3D, y: number) {
   const g = k.group(0, y, 0.08, parent); k.cyl(0.016, 0.016, 0.1, 0x1d1d22, 0, -0.02, 0, g, 8);
@@ -4033,7 +4033,10 @@ function commonProps(k: Kit, el: THREE.Object3D, y = -0.36, sd = 1) {
   const steering_wheel = g(0); { const q = k.group(0, -0.1, 0.12, steering_wheel); q.rotation.x = -0.45; const t = k.mesh(new THREE.TorusGeometry(0.24, 0.032, 12, 34), 0x26262c, 0, 0, 0, 0.012, q); void t; [0, 2.1, 4.2].forEach((a) => { const s = k.box(0.05, 0.22, 0.03, 0x8f959f, Math.sin(a) * 0.12, Math.cos(a) * 0.12, 0, 0.01, q); s.rotation.z = -a; }); k.cyl(0.075, 0.075, 0.04, 0xd6262e, 0, 0, 0.01, q, 22).rotation.x = Math.PI / 2; }
   const pie = g(0); { const q = k.group(0, -0.12, 0.05, pie); k.cyl(0.25, 0.19, 0.1, 0xc9ced6, 0, 0, 0, q, 28); k.cyl(0.24, 0.24, 0.05, 0xd89a4a, 0, 0.06, 0, q, 28); for (let i = 0; i < 16; i++) { const a = i / 16 * 6.283; k.ball(0.036, 0xc88438, Math.cos(a) * 0.235, 0.085, Math.sin(a) * 0.235, q); } [-0.1, 0, 0.1].forEach((d) => { k.box(0.4, 0.022, 0.045, 0xe6b060, 0, 0.1, d, 0.006, q); k.box(0.045, 0.024, 0.4, 0xe6b060, d, 0.103, 0, 0.006, q); }); }
   const toaster = g(0.02); { k.box(0.36, 0.25, 0.22, 0xd2d7de, 0, -0.04, 0.05, 0.05, toaster); [-0.05, 0.05].forEach((z) => k.box(0.27, 0.02, 0.035, 0x1d1d22, 0, 0.09, 0.05 + z, 0.004, toaster)); [[0.1, 0x4a2a16], [0.0, 0x6a3a1e]].forEach(([z, c], i) => { const tq = k.group(0, 0.12, z, toaster); tq.userData.toast = i; k.box(0.24, 0.17, 0.028, c, 0, 0, 0, 0.02, tq); k.box(0.18, 0.11, 0.03, 0xe0a860, 0, 0, 0.001, 0.014, tq); }); k.box(0.03, 0.06, 0.03, 0x1d1d22, 0.19, -0.02, 0.05, 0.01, toaster); [-0.1, 0, 0.1].forEach((x) => k.ball(0.014, 0xff3b30, x, -0.1, 0.165, toaster)); }
-  const out = { match, hammer, salt, screw, steering_wheel, pie, toaster, six_socks, vacuum, purse, candle, three_sweater, pizza_box, catch_net, meatball, smoke_alarm, tv_remote, toothbrush, fruitcake, tiny_shirt, lint, burger, hotdog, coffee, taco, bag, megaphone, trophy, cash, popcorn, foam_finger, water, cup: solo, ring, diploma, mic, wallet, ball, football, smartphone, mushroom, paddle, duct_tape, fries, turkey, cookies, ham, trash_bag, card, scanner, string_lights, mug, sample_tray, bomb, book, watering_can, fishing_rod, gift, drumstick, cookie, fry, kernel, notepad, phone_light, phone_dead };
+  // comida y bebida que faltaban (FoodProps.ts, 25-12-2026): lo que se come es lo que dice la frase
+  const pizza_slice = g(0.09), donut = g(0.09), ice_cream = g(0.09), sandwich = g(0.09), cupcake = g(0.09), apple = g(0.09), steak = g(0.09), candy_cane = g(0.09), soda = g(0.09), milk = g(0.09), wine = g(0.09), beer_mug = g(0.09), snowball = g(0.1);
+  FP.pizzaSlice(k, pizza_slice); FP.donut(k, donut); FP.iceCream(k, ice_cream); FP.sandwich(k, sandwich); FP.cupcake(k, cupcake); FP.apple(k, apple); FP.steak(k, steak); FP.candyCane(k, candy_cane); FP.soda(k, soda); FP.milk(k, milk); FP.wine(k, wine); FP.beerMug(k, beer_mug); k.ball(0.072, 0xf4fbff, 0, 0, 0, snowball); k.ball(0.03, 0xd4e8f6, 0.03, -0.035, 0.03, snowball);
+  const out = { pizza_slice, donut, ice_cream, sandwich, cupcake, apple, steak, candy_cane, soda, milk, wine, beer_mug, snowball, match, hammer, salt, screw, steering_wheel, pie, toaster, six_socks, vacuum, purse, candle, three_sweater, pizza_box, catch_net, meatball, smoke_alarm, tv_remote, toothbrush, fruitcake, tiny_shirt, lint, burger, hotdog, coffee, taco, bag, megaphone, trophy, cash, popcorn, foam_finger, water, cup: solo, ring, diploma, mic, wallet, ball, football, smartphone, mushroom, paddle, duct_tape, fries, turkey, cookies, ham, trash_bag, card, scanner, string_lights, mug, sample_tray, bomb, book, watering_can, fishing_rod, gift, drumstick, cookie, fry, kernel, notepad, phone_light, phone_dead };
   // VAPOR en lo caliente y MIGAS en lo que se muerde (24-12-2026): piezas pequeñas que anima uprightProps
   for (const n of HOT_PROPS) { const o = (out as Record<string, THREE.Group>)[n]; if (!o) continue;
     [0, 1, 2].forEach((i) => HP.steamPuff(o, i)); }
@@ -4381,12 +4384,11 @@ function buildRocco3D(k: Kit, v: RaccoonVar = {}) {
   const mkProps = (A: { el: THREE.Group }) => {
     const phone = k.group(0, -0.34, 0.09, A.el); HP.phone(k, phone, "on");
     const banana = k.group(0, -0.34, 0.07, A.el); const bb = k.mesh(new THREE.TorusGeometry(0.1, 0.026, 8, 12, 2.0), 0xffd23a, 0, 0.05, 0, 0.01, banana); bb.rotation.set(0, Math.PI / 2, 2.2); banana.scale.setScalar(1.7);
-    const soda = k.group(0, -0.34, 0.09, A.el); k.cyl(0.05, 0.05, 0.15, 0xd6262e, 0, 0, 0, soda); k.cyl(0.052, 0.052, 0.03, 0xe8e8e8, 0, 0.07, 0, soda);
     const pizza = k.group(0, -0.34, 0.08, A.el); const sl = k.mesh(new THREE.ConeGeometry(0.16, 0.02, 3), 0xf2c060, 0, 0, 0, 0.005, pizza); sl.rotation.x = Math.PI / 2;
     [[0.02, 0.03], [-0.03, -0.02], [0.03, -0.05]].forEach(([x, y]) => k.cyl(0.022, 0.022, 0.012, 0xc8282e, x, 0.012, y, pizza, 10));
     const plate = k.group(0, -0.36, 0.1, A.el); k.cyl(0.15, 0.13, 0.012, 0xffffff, 0, 0, 0, plate, 22).rotation.x = Math.PI / 2;   // plato con cara humana (vídeo del cubo)
     const pf = label(k, ["◉  ◉", "▲", "‿‿‿"], 0.2, 0.2, "#ffffff", "#1d1d22", 0, 0, 0); pf.removeFromParent(); pf.position.z = 0.008; plate.add(pf);
-    return { phone, banana, soda, pizza, plate, ...commonProps(k, A.el, -0.34, A === LA ? -1 : 1) };
+    return { phone, banana, pizza, plate, ...commonProps(k, A.el, -0.34, A === LA ? -1 : 1) };
   };
   const PL = mkProps(LA), PR = mkProps(RA);
   // cabeza
@@ -4987,19 +4989,19 @@ export const crowdMaker = (scene: THREE.Scene, kind: string, act = "", cast?: st
   const held: { g: THREE.Object3D; A: { sh: THREE.Object3D; el: THREE.Object3D }; tilt: number }[] = [];
   const hold = (A: { sh: THREE.Object3D; el: THREE.Object3D }, tilt = 0) => { const g = k.group(0, HY, 0.05, A.el); g.scale.setScalar(1.35); held.push({ g, A, tilt }); return g; };
   const col3 = [0xd6262e, 0x2a6ad6, 0xf4f4f2][i % 3], col4 = [0xffd23a, 0x2a6ad6, 0xd6262e, 0x3a9a4a][i % 4];
-  if (/cup/.test(role)) { const g = hold(RA); k.cyl(0.045, 0.036, 0.13, col3, 0, 0.04, 0, g, 14); k.cyl(0.046, 0.046, 0.012, 0xf4f4f2, 0, 0.1, 0, g, 14); }
-  if (/coffee/.test(role)) { const g = hold(RA); k.cyl(0.042, 0.04, 0.1, 0xf4f4f2, 0, 0.03, 0, g, 14); k.cyl(0.036, 0.036, 0.01, 0x5a3a1a, 0, 0.08, 0, g, 14); const h = k.mesh(new THREE.TorusGeometry(0.025, 0.008, 6, 12), 0xf4f4f2, 0.05, 0.03, 0, 0.004, g); void h; }
-  if (role === "hotdog") { const g = hold(RA); const b = k.mesh(new THREE.CapsuleGeometry(0.03, 0.13, 4, 8), 0xe8b060, 0, 0.02, 0, 0.01, g); b.rotation.z = Math.PI / 2; const s = k.mesh(new THREE.CapsuleGeometry(0.018, 0.15, 4, 8), 0xc84a2a, 0, 0.045, 0, 0.005, g); s.rotation.z = Math.PI / 2; k.box(0.12, 0.008, 0.01, 0xffd23a, 0, 0.065, 0, 0.004, g); }
+  if (/cup/.test(role)) { const g = hold(RA); if (i % 3 === 0 && (kind === "stadium" || kind === "club" || kind === "casual")) FP.beerMug(k, k.group(0, 0.05, 0, g)); else if (i % 3 === 1 && kind !== "wedding") FP.soda(k, k.group(0, 0.05, 0, g)); else { k.cyl(0.045, 0.036, 0.13, col3, 0, 0.04, 0, g, 14); k.cyl(0.046, 0.046, 0.012, 0xf4f4f2, 0, 0.1, 0, g, 14); } }   // cada uno lo suyo: jarra, lata o vaso de fiesta
+  if (/coffee/.test(role)) HP.coffee(k, k.group(0, 0.055, 0, hold(RA)));
+  if (role === "hotdog") { const q = k.group(0, 0.04, 0, hold(RA)); q.rotation.z = Math.PI / 2; HP.hotdog(k, q); }
   if (/popcorn/.test(role)) { const g = hold(LA); const bk = k.cyl(0.09, 0.065, 0.18, 0xf4f4f2, 0, 0.06, 0, g, 16); [0, 1, 2, 3, 4, 5].forEach((s) => { const st = k.box(0.03, 0.18, 0.004, 0xd6262e, Math.sin(s * 1.047) * 0.079, 0, Math.cos(s * 1.047) * 0.079, 0, bk); st.rotation.y = s * 1.047; });
     for (let j = 0; j < 11; j++) k.ball(0.03, 0xffe08a, Math.sin(j * 2.4) * 0.055, 0.1 + 0.02 * (j % 3), Math.cos(j * 2.4) * 0.055, bk); }
   if (role === "tray") { const g = hold(LA, 0); k.cyl(0.17, 0.17, 0.015, 0xb8bcc4, 0, 0.0, 0, g, 22); for (let q = 0; q < 6; q++) { const a = q * 1.047; k.cyl(0.025, 0.02, 0.04, 0xfbf8ee, Math.sin(a) * 0.1, 0.03, Math.cos(a) * 0.1, g, 10); k.ball(0.018, 0xc8603a, Math.sin(a) * 0.1, 0.055, Math.cos(a) * 0.1, g); } }   // bandeja de muestras con vasitos y albóndigas
   if (/^offer/.test(role)) { const g = hold(RA); g.scale.setScalar(1.9); k.cyl(0.05, 0.045, 0.11, role === "offer_cocoa" ? 0xd6262e : 0xf4f4f2, 0, 0.03, 0, g, 14); k.cyl(0.044, 0.044, 0.01, 0x6a3a1e, 0, 0.085, 0, g, 14); [0, 1, 2].forEach((q) => k.ball(0.014, 0xffffff, -0.015 + q * 0.015, 0.095, 0.01 * (q - 1), g)); const h = k.mesh(new THREE.TorusGeometry(0.028, 0.009, 6, 12), role === "offer_cocoa" ? 0xd6262e : 0xf4f4f2, 0.055, 0.03, 0, 0.004, g); void h; }   // taza de chocolate con nubes
   if (role === "foam") { const g = hold(RA); k.box(0.17, 0.26, 0.07, col4, 0, 0.12, 0, 0.03, g); k.box(0.065, 0.22, 0.06, col4, 0, 0.35, 0, 0.03, g); }
-  if (/phone|film/.test(role)) { const g = hold(RA, role === "film" ? 0 : -0.5); k.box(0.075, 0.15, 0.014, 0x1d1d22, 0, 0.05, 0, 0.006, g); }
+  if (/phone|film/.test(role)) { const q = k.group(0, 0.06, 0, hold(RA, role === "film" ? 0 : -0.5)); q.rotation.y = Math.PI; q.scale.setScalar(0.85); HP.phone(k, q, "on"); }   // la pantalla para quien la mira y las cámaras hacia fuera
   if (/notes/.test(role)) { const g = hold(LA, -0.9); k.box(0.2, 0.27, 0.012, 0x8a5a2a, 0, 0.05, 0, 0.006, g); k.box(0.17, 0.22, 0.006, 0xfbf8ee, 0, 0.04, 0.008, 0.002, g);
     [0, 1, 2, 3].forEach((r) => k.box(0.12, 0.008, 0.002, 0x6a8ad8, 0, 0.1 - r * 0.04, 0.012, 0.001, g)); const pen = hold(RA, -0.4); k.cyl(0.008, 0.008, 0.15, 0x2a4ac8, 0, 0.05, 0, pen, 6); }
   if (/papers/.test(role)) { const g = hold(LA, -0.5); k.box(0.22, 0.29, 0.01, 0xfbf8ee, 0.08, 0.06, 0, 0.004, g); [0, 1, 2, 3, 4].forEach((r) => k.box(0.15, 0.008, 0.002, 0x3a3e46, 0.08, 0.14 - r * 0.04, 0.006, 0.001, g)); }
-  if (role === "eat") { const g = hold(RA); k.mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.07, 14), 0xe8a050, 0, 0.03, 0, 0.012, g); k.cyl(0.075, 0.075, 0.012, 0x3a9a4a, 0, 0.0, 0, g, 14); k.cyl(0.074, 0.074, 0.02, 0x6a3a1e, 0, 0.012, 0, g, 14); }   // hamburguesa
+  if (role === "eat") { const q = k.group(0, 0.05, 0, hold(RA)); [HP.burger, FP.pizzaSlice, FP.sandwich][i % 3](k, q); }   // hamburguesa, pizza o sándwich
   if (role === "toast") { const g = hold(RA); k.cyl(0.035, 0.02, 0.09, 0xe8f0f4, 0, 0.13, 0, g, 12); k.cyl(0.03, 0.02, 0.06, 0xf2d060, 0, 0.12, 0, g, 12); k.cyl(0.006, 0.006, 0.09, 0xe8f0f4, 0, 0.04, 0, g, 6); k.cyl(0.035, 0.035, 0.008, 0xe8f0f4, 0, -0.005, 0, g, 12); }   // copa de champán
   if (/^hankie/.test(role)) { const g = hold(RA); const c = k.box(0.17, 0.17, 0.02, 0xffffff, 0, 0.02, 0.05, 0.008, g); c.rotation.z = 0.35; k.box(0.12, 0.14, 0.018, 0xf0f4fa, 0.05, -0.05, 0.052, 0.008, g).rotation.z = -0.3; }
   if (role === "book") { const g = hold(LA, -0.6); k.box(0.17, 0.23, 0.04, [0x8a2a2a, 0x2a4a8a, 0x3a6a3a][i % 3], 0.07, 0.05, 0, 0.01, g); k.box(0.16, 0.21, 0.035, 0xfbf8ee, 0.07, 0.05, 0.004, 0.004, g); }
@@ -5652,7 +5654,7 @@ function applyMove(c: THREE.PerspectiveCamera, move: string, u: number, d: numbe
     // Ahora mira a la altura de la boca y solo acompaña un poco: es la hamburguesa la que entra y sale de cuadro, no el mundo entero.
     if (heldEats) { HELD_AT.y = pivot.y + 0.3 + 0.2 * (HELD_AT.y - pivot.y - 0.02); HELD_AT.x = pivot.x + 0.35 * (HELD_AT.x - pivot.x); }
     const back = c.position.clone().sub(HELD_AT).setY(0).normalize();
-    c.position.copy(HELD_AT).addScaledVector(back, PROP_DIST + (heldEats ? 0.45 : 0) - 0.08 * easeIO(u / q)); c.position.y = HELD_AT.y + 0.1; look.copy(HELD_AT); look.y += PROP_LOOK_UP; c.fov = 40;
+    c.position.copy(HELD_AT).addScaledVector(back, PROP_DIST * (heldPair ? 1.5 : 1) + (heldEats ? 0.45 : 0) - 0.08 * easeIO(u / q)); c.position.y = HELD_AT.y + 0.1; look.copy(HELD_AT); look.y += PROP_LOOK_UP; c.fov = 40;
   }
   else if (move === "track") { const off = 1.0 * (easeIO(u / q) - 0.5); c.position.x += off; look.x += off; }
   else if (move === "crane") { const h = -1.1 + 2.2 * easeIO(u / q); c.position.y = Math.max(0.45, c.position.y + h); look.y += h * 0.35; }
@@ -6081,7 +6083,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ titleRows = 2, again, known, lapse
       const bedAt = !insert && !crowd && !(trav && !trav.arrived) && (POSE_ALIAS[String(posed.pose)] ?? posed.pose) === "lie" ? nearestBed(b.s, w1, !person2 && (posed.pose === "lie" || posed.pose === "sleep")) : null;
       if (bedAt) w1 = { X: bedAt.x, Z: bedAt.z };
       setLieAcross((!bedAt || !!bedAt.across) && crowd?.act !== "lift");   // en el suelo, tumbado de lado a la cámara
-      heldOn = false; heldObj = null; heldEats = person?.pose === "eat" || person?.pose === "drink"; e3.root.userData.heldTrack = true;
+      heldOn = false; heldObj = null; heldPair = !!person2; heldEats = person?.pose === "eat" || person?.pose === "drink"; e3.root.userData.heldTrack = true;
       pickAt = null; pickLow = 1;
       if (hero.pose === "grab" && hero.prop && !insert) { const tops = (b.s.userData.tops ??= surfTops(b.s)) as THREE.Box3[]; pickAt = nearestTop(tops, w1.X, w1.Z); if (pickAt) pickLow = PICK_TABLE_BEND; }
       faceShot = move === "face" && !insert;

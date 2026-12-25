@@ -7,6 +7,7 @@ import { slab, softShape } from "./Cars";
 import { bow } from "./Pieces3";
 import { cloudShape } from "./FxShapes";
 import { has } from "./upgrades";
+import { painted } from "./FoodProps";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type O = Record<string, any>;
@@ -31,7 +32,7 @@ export function burger(k: O, g: O) {
   const ch = k.box(0.142, 0.007, 0.142, 0xffc83a, 0, 0.004, 0, 0.002, g); ch.rotation.y = PI / 4; [0, 1, 2, 3].forEach((i) => { const a = (i * PI) / 2, t = k.mesh(new THREE.ConeGeometry(0.02, 0.022, 3), 0xffc83a, Math.sin(a) * 0.09, -0.006, Math.cos(a) * 0.09, 0, g); t.rotation.x = PI; });
   k.cyl(0.082, 0.082, 0.012, 0xd8362e, 0, 0.013, 0, g, 20); for (let i = 0; i < 15; i++) { const a = (i / 15) * PI * 2; k.ball(0.017, i % 2 ? 0x6fcb4a : 0x57b23a, Math.sin(a) * 0.085, 0.024 + 0.004 * Math.sin(i * 2.4), Math.cos(a) * 0.085, g).scale.set(1.25, 0.5, 1.25); }
   turn(k, g, [[0, 0.029], [0.084, 0.029], [0.09, 0.04], [0.082, 0.062], [0.06, 0.086], [0.03, 0.1], [0, 0.104]], 0xd89a4a);   // de abajo arriba: al revés, la pieza sale del revés (negra)
-  for (let i = 0; i < 13; i++) { const r = i ? 0.028 + 0.036 * ((i * 0.37) % 1) : 0, a = i * 2.4, y = 0.104 - 3.6 * r * r - 0.0; const s = k.ball(0.0062, 0xfff1cf, Math.sin(a) * r, y - 0.001, Math.cos(a) * r, g); s.scale.set(0.8, 0.7, 1.35); s.rotation.y = a; }
+  for (let i = 0; i < 13; i++) { const r = i ? 0.028 + 0.036 * ((i * 0.37) % 1) : 0, a = i * 2.4, y = 0.104 - 3.6 * r * r - 0.0; const s = painted(k.ball(0.0068, 0xfff1cf, Math.sin(a) * r, y - 0.0005, Math.cos(a) * r, g)); s.scale.set(0.8, 0.7, 1.35); s.rotation.y = a; }
 }
 /** Perrito (de canto: a lo largo de y; +x será arriba): dos mitades de pan, salchicha más larga y mostaza en zigzag. */
 export function hotdog(k: O, g: O) {

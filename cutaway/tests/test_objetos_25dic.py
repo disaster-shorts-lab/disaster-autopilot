@@ -72,3 +72,25 @@ console.log(JSON.stringify(res));""", 'export * as GS from "./Gestures";')
     assert not d["notes"][0] and not d["stand"][0], d   # quien escribe, sigue escribiendo
     s = read("Toon3D.tsx")
     assert '(seated ? "sit" : BASE[role])' in s and "seatedAct(role, [LA, RA]" in s   # nadie baila tumbado encima de la mesa
+
+
+@needs_node
+def test_se_come_lo_que_dice_la_frase():
+    """«SIX THOUSAND COOKIES» y mordía una hamburguesa: quien come, bebe, da o lanza sin que el guion diga qué, lleva lo que nombra la frase."""
+    d = _node("""const T = [["eat", "SIX THOUSAND COOKIES"], ["eat", "Your boss eats a pizza in your car"], ["eat", "ONE MORE HOT DOG"], ["eat", "IT IS DELICIOUS"], ["drink", "YOUR THIRD COFFEE"], ["drink", "SANTA DRINKS THE MILK"], ["drink", "ONE BEER"], ["drink", "SO THIRSTY"], ["give", "YOU GIVE HER A CANDLE"], ["give", "THE LAST PRESENT"], ["give", "YOU TIP 40 PERCENT"], ["throw", "A SNOWBALL FIGHT"], ["stand", "COOKIES EVERYWHERE"], ["eat", "THE FRUITCAKE FIGHTS BACK"], ["eat", "PIZZA? NO. A SALAD"], ["give", "a paycheck"]];
+console.log(JSON.stringify(T.map(([p, s]) => MOD.FP.propFromText(p, s) ?? null)));""", 'export * as FP from "./FoodProps";')
+    assert d == ["cookie", "pizza_slice", "hotdog", None, "coffee", "milk", "beer_mug", None, "candle", "gift", "cash", "snowball", None, "fruitcake", "apple", "cash"], d
+    s = read("InfoScene.tsx")
+    assert "_prop: typeof g.prop === \"string\" ? undefined : propFromText(" in s and "?? (g._prop as string | undefined) ??" in s
+
+
+def test_lo_que_nombra_la_frase_existe():
+    """Todo lo que puede salir de `propFromText` y los alias son objetos de verdad, y con dos en plano no se corta a la mano."""
+    s, f, b = read("Toon3D.tsx"), read("FoodProps.ts"), read("Body.ts")
+    have = set(re.findall(r'"([a-z0-9_]+)"', re.search(r"COMMON_PROPS = \[(.*?)\]", s, re.S).group(1)))
+    out = set(re.findall(r"const out = \{(.*?)\};", s, re.S)[-1].replace("cup: solo", "cup").replace(" ", "").split(","))
+    named = set(re.findall(r'/, "([a-z_]+)"\]', f))
+    assert len(named) > 25 and named <= have, named - have
+    assert set(re.findall(r': "([a-z_]+)"', re.search(r"SAME_PROP[^=]*= \{(.*?)\}", b).group(1))) <= have
+    assert {"donut", "beer_mug", "steak", "candy_cane"} <= out
+    assert "!bigProp && !duoNow && !overlay2d(cur.b)" in read("InfoScene.tsx")

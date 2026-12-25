@@ -1,3 +1,4 @@
+import { propFromText } from "./FoodProps";
 import { kin, seen } from "./Kin";
 import { focusWords } from "./KitSets";
 import { CardInk, ScreenCrack, SpeedLines } from "./Overlays2D";
@@ -234,7 +235,7 @@ export function castNamed(b: Record<string, unknown>): number {
 /** ¿La frase nombra el objeto que lleva el protagonista? Compara el nombre del objeto (y su plural o singular) con el titular, la palabra
  *  resaltada y el texto del beat. */
 export function propNamed(gr: Record<string, unknown>[], b: Record<string, unknown>): boolean {
-  const m = gr.find((g) => g.type === "mascot" && typeof g.prop === "string"); if (!m) return false;
+  const m = gr.find((g) => g.type === "mascot" && typeof (g.prop ?? g._prop) === "string"); if (!m) return false; if (typeof m.prop !== "string") return true;   // lo puso la propia frase
   const name = String(m.prop).replace(/_/g, " ").toLowerCase(), words = [name, name.replace(/s$/, ""), name + "s", name.replace(/ /g, "")];
   const txt = [b.head, b.hi, b.on, b.say].filter((x) => typeof x === "string").join(" ").toLowerCase().replace(/[^a-z0-9 ]/g, " ");
   return words.some((w) => w.length >= 3 && (" " + txt + " ").includes(" " + w + " "));
@@ -252,7 +253,7 @@ const person3d = (gr: Record<string, unknown>[], bt: number, grAll?: Record<stri
   const both = !grAll && gr.find((x) => x !== g0 && x.type === "mascot" && TOGETHER.has(String(x.pose))), g = both ? { ...g0, pose: both.pose } : g0;   // Earl en 3D por defecto en escenarios 3D (Luis, 11-12-2026)
   const mv = g.move as [number, number] | undefined, md = (g.move_s as number) ?? 1.6, k = Math.min(1, Math.max(0, bt / md));
   const fx = mv ? mv[0] + (mv[1] - mv[0]) * (k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2) : ((g.x as number) ?? 0.5);
-  return { nth: g._nth as number | undefined, vs: g._vs as number | undefined, fx, pose: (g.pose as string) ?? "stand", mood: (g.mood as string) ?? "smug", prop: (g.prop as string | undefined) ?? ({ drink: "water", eat: tasteOf(grAll ?? gr, g), throw: "ball", phone: "smartphone", call: "smartphone", give: "cash", pay: "cash", write: "notepad", hammer: "hammer" } as Record<string, string>)[String(g.pose)], bt, size: g.size as number | undefined, outfit: g.outfit as Outfit | undefined,
+  return { nth: g._nth as number | undefined, vs: g._vs as number | undefined, fx, pose: (g.pose as string) ?? "stand", mood: (g.mood as string) ?? "smug", prop: (g.prop as string | undefined) ?? (g._prop as string | undefined) ?? ({ drink: "water", eat: tasteOf(grAll ?? gr, g), throw: "ball", phone: "smartphone", call: "smartphone", give: "cash", pay: "cash", write: "notepad", hammer: "hammer" } as Record<string, string>)[String(g.pose)], bt, size: g.size as number | undefined, outfit: g.outfit as Outfit | undefined,
     path: g.path as [number, number][] | undefined, dur: g.move_s as number | undefined, fixed: !!mv,
     take: g.take as string | undefined, belly: g.belly as number | [number, number] | undefined, hat: g.hat as string | undefined, think: g.think as string | undefined, ride: g.ride as string | undefined, scale: typeof g.scale === "number" ? g.scale : undefined, lights: !!g.lights, pole: !!g.pole, holds: !!g.holds, dir: typeof g.dir === "number" ? g.dir : undefined, sign: g.sign as string | undefined,
     pov: !!g.pov, sides: g.sides as { left: string; right: string; talk?: string } | undefined, glance: g.glance as string | undefined,
@@ -1188,7 +1189,7 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
       if (b.tag !== undefined) tag = b.tag || undefined;
       if (b.bg) bg = b.bg; if (b.ground !== undefined) ground = b.ground;
       const prev = gr;
-      if (b.graphic !== undefined) { gPrev = gr; gr = asList(b.graphic).map((g) => (g.type as string) !== "mascot" ? g : { ...g, _vs: vs, _nth: (used[`${isCast(g.who)}|${g.pose}`] = (used[`${isCast(g.who)}|${g.pose}`] ?? -1) + 1) }); gAt = at; }   // un gráfico heredado sigue su animación, no la reinicia
+      if (b.graphic !== undefined) { gPrev = gr; gr = asList(b.graphic).map((g) => (g.type as string) !== "mascot" ? g : { ...g, _prop: typeof g.prop === "string" ? undefined : propFromText(String(g.pose), saysOf(b as Record<string, unknown>)), _vs: vs, _nth: (used[`${isCast(g.who)}|${g.pose}`] = (used[`${isCast(g.who)}|${g.pose}`] ?? -1) + 1) }); gAt = at; }   // un gráfico heredado sigue su animación, no la reinicia
       const sameType = gr.length && prev.length && gr[0].type === prev[0].type && !(gr[0] as G).fresh;
       if (!sameType && b.graphic !== undefined) runStart = at;
       return { b, at, tag, bg, ground, gr, prev: b.graphic !== undefined ? prev : gPrev, gAt, runStart, changed: b.graphic !== undefined && !sameType };
@@ -1218,7 +1219,8 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
   // PLANO CORTO DEL OBJETO, SOLO (mejora 11): en un corte de relleno, si la frase nombra lo que lleva en la mano («cookies», «hot dog»), ese
   // corte se acerca al objeto en vez de repetir el plano medio. El guion también puede pedirlo con `cam: "prop"`.
   const bigProp = (Array.isArray(cur.b.graphic) ? cur.b.graphic : [cur.b.graphic]).some((g) => ["mic", "steering_wheel", "pie", "toaster", "gift", "turkey", "ham", "vacuum", "six_socks", "three_sweater", "trash_bag", "pizza_box", "fruitcake"].includes(String((g as { prop?: string } | undefined)?.prop)));   // lo grande no se acerca (24-12-2026): el regalo llenaba la pantalla de rojo y tapaba la cara 2,5 s en el gancho
-  const propCut = !!shot?.extra && !bigProp && !overlay2d(cur.b) && propNamed(cur.gr, cur.b as Record<string, unknown>);
+  const duoNow = cur.gr.filter((g) => g.type === "mascot").length > 1;   // con dos, el corte al objeto metía media cara de cada uno por los lados («the manager scans my card», 25-12-2026): van los dos de cerca
+  const propCut = !!shot?.extra && !bigProp && !duoNow && !overlay2d(cur.b) && propNamed(cur.gr, cur.b as Record<string, unknown>);
   // PLANO CORTO DE UN OBJETO DEL DECORADO, SOLO (n.º 28): igual que el de la mano, pero con el objeto de detalle del sitio (el jamón de la mesa…)
   // …salvo que la frase de al lado ya lo enseñe de cerca: «SANTA IS ASLEEP / ON YOUR COUCH» eran dos segundos de la misma imagen (24-12-2026)
   const shownNear = [k - 1, k + 1].some((j) => !!st[j] && st[j].bg === cur.bg && !!(st[j].b as { insert?: string }).insert);
