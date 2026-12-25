@@ -1,0 +1,115 @@
+{
+  "episode_id": "2026-12-25-bottomless-waffles-01-en",
+  "title": "What If You Never Said Stop At The Waffle Place?",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 1.0,
+  "duration_s": 53.43,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 3.57
+    },
+    {
+      "id": "s2",
+      "start_s": 3.57,
+      "seconds": 4.03
+    },
+    {
+      "id": "s3",
+      "start_s": 7.6,
+      "seconds": 6.17
+    },
+    {
+      "id": "s4",
+      "start_s": 13.77,
+      "seconds": 3.7
+    },
+    {
+      "id": "s5",
+      "start_s": 17.47,
+      "seconds": 3.5
+    },
+    {
+      "id": "s6",
+      "start_s": 20.97,
+      "seconds": 2.53
+    },
+    {
+      "id": "s7",
+      "start_s": 23.5,
+      "seconds": 3.97
+    },
+    {
+      "id": "s8",
+      "start_s": 27.47,
+      "seconds": 2.37
+    },
+    {
+      "id": "s9",
+      "start_s": 29.83,
+      "seconds": 4.8
+    },
+    {
+      "id": "s10",
+      "start_s": 34.63,
+      "seconds": 3.3
+    },
+    {
+      "id": "s11",
+      "start_s": 37.93,
+      "seconds": 4.17
+    },
+    {
+      "id": "s12",
+      "start_s": 42.1,
+      "seconds": 3.03
+    },
+    {
+      "id": "s13",
+      "start_s": 45.13,
+      "seconds": 3.17
+    },
+    {
+      "id": "s14",
+      "start_s": 48.3,
+      "seconds": 2.7
+    },
+    {
+      "id": "s15",
+      "start_s": 51.0,
+      "seconds": 2.43
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 26.13,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 95.0,
+      "local_moving_pct": 94.4,
+      "dead_pct": 5.0,
+      "longest_dead_s": 0.27,
+      "moving_area_pct": 20.1,
+      "composition_change_s": 1.44,
+      "hard_cuts": 4
+    },
+    "duration_s": 53.43,
+    "lufs": -14.2,
+    "size_mb": 59.6
+  },
+  "commit": "a732a9c2faf84cb144e1d699c3c3c028e3ed79a2",
+  "audio_sync": {
+    "cuts": 14,
+    "on_beat_pct": 85.7,
+    "median_offset_ms": 70
+  }
+}
