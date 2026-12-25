@@ -286,7 +286,23 @@ const fold = (bt: number) => { const u = (Math.max(0, bt) % 2.3) / 2.3; return s
 export const legs = (q: BodyParts, l: [number, number, number], r: [number, number, number]) => { q.L.hip.rotation.set(l[0], 0, l[1]); q.L.knee.rotation.set(l[2], 0, 0); q.R.hip.rotation.set(r[0], 0, r[1]); q.R.knee.rotation.set(r[2], 0, 0); };
 const grip = (A: Arm | undefined, g: Grip) => { const h = A?.el.children.find((c) => LIMB_HANDS.has(c)); if (h) pinHand(h, { to: g }); };
 /** Tumbado en el suelo: `across` = atravesado en pantalla; `side` = de qué lado quedan los pies (0 = lo decide el gesto); `yaw` = cuánto se acerca la cabeza a la cámara; `dx` = para que quede centrado. Lo pone Toon3D. */
-export const LIE = { across: false, side: 0, yaw: 0.26, dx: 0.9, asleep: false };
+export const LIE = { across: false, side: 0, yaw: 0.26, dx: 0.9, asleep: false, /** metido en la cama: a qué altura le queda la cadera */ bed: 0 };
+/** METIDO EN LA CAMA (25-12-2026): tapado, con la cabeza en el almohadón y la cara al público (Pieces8.bedTuck pone la colcha por encima). Dormido, la cabeza cae a un lado y ronca; con miedo se sube la
+ *  sábana hasta la barbilla; enfadado, brazos cruzados; aburrido, tamborilea en la colcha con los ojos en el techo; contento, las manos detrás de la cabeza. */
+export function inBed({ p, q, t, bt, mood, who }: H, act = ""): boolean {
+  const was = p.from !== undefined && LYING.has(p.from), settle = was ? 0 : 0.05 * bell(bt, 0, 0.2) - 0.035 * bell(bt, 0.2, 0.42), way = lieWay(p.pose, mood, LIE.asleep), br = Math.sin(t * (way === "sleep" ? 1.7 : 2.4)), n = noise(t * 0.6, who + 3);
+  q.body.rotation.set(0, 0, 0); q.body.position.set(0, LIE.bed - (q.L.hip.position.y || 0.7) + settle, 0); legs(q, [-1.36, -0.05, 0.05], [-1.36, 0.05, 0.05]); q.torso.rotation.set(-1.0 + 0.012 * br, 0, 0); q.torso.scale.z = 1 + 0.025 * br;
+  const face = (x: number, y = 0, z = 0) => q.head.rotation.set(0.78 + x, y, z), both = (f: (A: Arm | undefined, sd: number) => void) => { f(q.LA, -1); f(q.RA, 1); };
+  if (act === "phone") { face(-0.05 + 0.03 * Math.max(0, Math.sin(t * 5.6)), 0.12 * n, 0.05); handTo(q.RA, at(q, 0.37, 0.06, 0.16), 1, 1, V(1, -0.6, 0.2)); grip(q.RA, "grip"); }
+  else if (way === "sleep" || way === "ko") { face(0.02 + 0.03 * br, 0.1, -0.27 + 0.02 * br); handTo(q.RA, V(0.1, 0.42, 0.36), 1, 1, V(1, -0.3, 0.2)); handTo(q.LA, V(-0.42, 0.24, 0.34), -1, 1, V(1, -0.2, 0.2)); grip(q.RA, "soft"); grip(q.LA, "soft"); }
+  else if (way === "ball") { const r = 0.012 * Math.sin(t * 46); face(-0.02, 0.3 * Math.sign(noise(t * 0.9, who + 8)), r * 2); both((A, sd) => { handTo(A, V(sd * 0.21 + r, 0.62, 0.36), sd, 1, V(1, -0.6, 0.1)); grip(A, "grip"); }); }
+  else if (way === "fit" && mood === "angry") { face(-0.02, 0.12 * Math.sin(bt * 4.6) * (noise(t * 0.5, who) > 0 ? 1 : 0), 0); handTo(q.LA, V(0.19, 0.53, 0.43), -1, 1, V(0.9, -0.6, 0.4)); handTo(q.RA, V(-0.19, 0.59, 0.46), 1, 1, V(0.9, -0.6, 0.4)); grip(q.LA, "grip"); grip(q.RA, "grip"); }
+  else if (way === "fit" || way === "curl") { const w = 0.02 * Math.sin(t * 9); face(0.03, 0, 0.08 * n); both((A, sd) => { handTo(A, at(q, sd * 0.15, 0.27 + w, 0.42), sd, 1, V(0.7, -1, 0.2)); grip(A, "fist"); }); }
+  else if (way === "wake") { const c = t * 7; face(-0.06, 0.4 * Math.sin(t * 1.6), 0.06); handTo(q.RA, at(q, 0.31 + 0.02 * Math.cos(c), 0.43 + 0.02 * Math.sin(c), 0.2), 1, 1, V(1, 0.2, 0)); grip(q.RA, "claw"); handTo(q.LA, V(-0.4, 0.3, 0.36), -1, 1, V(1, -0.2, 0.2)); }
+  else if (mood === "happy" || mood === "love" || mood === "smug") { face(-0.04, 0.08 * n, 0.05 * Math.sin(t * 1.8)); both((A, sd) => handTo(A, V(sd * 0.35, 0.95, 0.12), sd, 1, V(1, 0.05, 0.5), 1.1)); }
+  else { const d = (f: number) => 0.045 * Math.max(0, Math.sin(t * 10 + f)); face(-0.12, 0.16 * n, 0); handTo(q.LA, V(-0.25, 0.3, 0.42 + d(0)), -1, 1, V(1, -0.2, 0.1)); handTo(q.RA, V(0.25, 0.3, 0.42 + d(2.6)), 1, 1, V(1, -0.2, 0.1)); grip(q.LA, "flat"); grip(q.RA, "flat"); }   // no pega ojo
+  return true;
+}
 export const LYING = new Set(["lie", "sleep", "dead", "faint"]);
 /** De qué manera se tumba, por su ánimo. */
 export const lieWay = (pose: string, mood: string, asleep = false) => (asleep || pose === "sleep" ? "sleep" : pose === "faint" || pose === "dead" || mood === "dead" || mood === "shock" || mood === "stoned" || mood === "disgust" ? "ko"
@@ -305,10 +321,10 @@ export const FALL_AT = 0.38;   // s: cuándo da con la espalda en el suelo (el g
 export const WHOLE: Record<string, (h: H, flat?: (knee: THREE.Object3D, ang: number, S: number) => void) => boolean> = {
   /** RESBALÓN: los pies se van, vuela tumbándose de lado (atravesado en pantalla, con la cara al público), rebota dos veces y patalea. */
   fall: ({ p, q, t, bt }) => {
-    const sd = p.heading !== undefined && Math.abs(Math.sin(p.heading)) > 0.3 ? Math.sign(Math.sin(p.heading)) : p.pair !== undefined ? -p.pair : (p.fx ?? 0.5) > 0.5 ? 1 : -1;   // la cabeza cae hacia −sd (atrás si corría; lejos del compañero)
+    const sd = p.heading !== undefined && Math.abs(Math.sin(p.heading)) > 0.3 ? Math.sign(Math.sin(p.heading)) : p.pair !== undefined ? (has("cel_look") ? Math.sign(p.pair) || 1 : -p.pair) : (p.fx ?? 0.5) > 0.5 ? 1 : -1;   // la cabeza cae hacia −sd: atrás si corría; con otro al lado, hacia fuera (hacia él, la cabeza le tapaba la cara en el aire: 25-12-2026)
     const u = Math.min(1, bt / FALL_AT), a = bt - FALL_AT, k = u * u * (1.6 - 0.6 * u), rot = 1.5 * k;
     const b1 = a > 0 && a < 0.26 ? Math.sin((a / 0.26) * Math.PI) : 0, b2 = a >= 0.26 && a < 0.42 ? Math.sin(((a - 0.26) / 0.16) * Math.PI) : 0;
-    q.body.rotation.x = 0; q.body.rotation.y *= 1 - k; q.body.rotation.z = sd * (rot + 0.1 * b1); q.body.position.x = (sd * 1.02 - (p.pair ?? 0) * 0.35) * k; q.body.position.y = 0.34 * Math.sin(u * Math.PI) * (1 - 0.35 * u) + 0.265 * k + 0.13 * b1 + 0.04 * b2;
+    q.body.rotation.x = 0; q.body.rotation.y *= 1 - k; q.body.rotation.z = sd * (rot + 0.1 * b1); q.body.position.x = (p.pair !== undefined && has("cel_look") ? sd * 1.42 : sd * 1.02 - (p.pair ?? 0) * 0.35) * k; if (p.pair !== undefined && has("cel_look")) q.body.position.z = 0.66 * k;   /* con otro al lado los pies se le van por delante de él y el cuerpo entero queda en el cuadro (25-12-2026) */ q.body.position.y = 0.34 * Math.sin(u * Math.PI) * (1 - 0.35 * u) + 0.265 * k + 0.13 * b1 + 0.04 * b2;
     const kick = a > 0.1 ? Math.exp(-Math.max(0, a - 0.5) * 0.9) : 0, w = Math.sin(t * 15), air = bell(u, 0, 1);
     legs(q, [-0.75 * air - 0.5 * k - 0.55 * kick * w, 0.12 * k, 0.5 * air + 0.55 * k + 0.4 * kick * Math.max(0, w)], [-1.15 * air - 0.25 * k + 0.55 * kick * w, -0.05 * k, 0.35 * air + 0.35 * k + 0.4 * kick * Math.max(0, -w)]);
     const fl = 0.35 * kick * Math.sin(t * 13), up = bell(bt, 0, 0.5), rest = sm((bt - 0.95) / 0.3), top = mix(1.5, 0.32, rest);   // el brazo de arriba se agita y acaba cayendo a plomo
@@ -316,8 +332,10 @@ export const WHOLE: Record<string, (h: H, flat?: (knee: THREE.Object3D, ang: num
     q.torso.rotation.set(0.1 * b1, 0, sd * -0.1 * k); q.head.rotation.set(-0.12 * air, 0, sd * (-0.22 * k + 0.25 * b1 + 0.07 * rest * Math.sin(t * 2.4))); return true; },
   /** TUMBADO EN EL SUELO (25-12-2026, tira de tres segundos): caía con la cabeza fuera del cuadro y se quedaba como un tablón, con un brazo tieso en el aire. Atravesado en pantalla y con la cara al
    *  público, cada ánimo a su manera: recostado con la cabeza en la mano, roque con una pierna que le da un tic, rabieta a puñetazos en el suelo, hecho un ovillo temblando, o despertándose. */
-  lie: ({ p, q, t, bt, mood, who }) => {
-    if (!LIE.across) return false;   // en la cama y en volandas, boca arriba (Toon3D.bigPose)
+  lie: (h) => {
+    if (LIE.bed) return inBed(h);
+    if (!LIE.across) return false;   // en volandas, boca arriba (Toon3D.bigPose)
+    const { p, q, t, bt, mood, who } = h;
     const sd = LIE.side || (p.pair !== undefined ? Math.sign(p.pair) || 1 : (p.fx ?? 0.5) > 0.62 ? -1 : 1), was = p.from !== undefined && LYING.has(p.from), way = lieWay(p.pose, mood, LIE.asleep);   // la cabeza queda hacia −sd
     const u = was ? 1 : Math.min(1, bt / 0.36), k = u * u * (3 - 2 * u), a = bt - 0.36, hop = was || a <= 0 ? 0 : 0.09 * bell(a, 0, 0.2) + 0.03 * bell(a, 0.2, 0.34), rest = was ? 1 : sm((bt - 0.42) / 0.4), slow = 0.5 + 0.5 * Math.sin(t * 2.1 + who);
     const hi = sd > 0 ? q.RA : q.LA, lo = sd > 0 ? q.LA : q.RA, hs = sd > 0 ? 1 : -1, ls = -hs, HL = sd > 0 ? q.R : q.L, LL = sd > 0 ? q.L : q.R, air = 1 - k;
@@ -451,6 +469,7 @@ export function mouthFor(p: { pose?: string; bt: number; mood?: string }, open: 
     case "cheer": case "jump": return p.mood === "sad" || p.mood === "angry" ? open : Math.max(open, 0.22 + 0.2 * s);
     case "run": return p.mood === "scared" || p.mood === "shock" ? Math.max(open, 0.5 + 0.3 * s) : open;
     case "hang": return p.mood === "scared" || p.mood === "shock" ? Math.max(open, 0.45 + 0.25 * s) : open;
+    case "lie": case "sleep": return LIE.asleep && b > 0.5 ? Math.max(open, 0.12 + 0.34 * Math.max(0, Math.sin(b * 1.7))) : open;   // ronca
     default: return open;
   }
 }

@@ -55,7 +55,7 @@ import { carryOffset, FALL_AT, FREE_HANDS, handTo, handWorld, HOP_W, JAB_T0, jab
 import { cornField } from "./Pieces";
 import { heady } from "./Kin";
 import type { SkySpec } from "./Sky";
-import { headSpot, frameCast, followIn, BIG, keepBrowsClear, keepHeadsBelowTitle, liftTexts, setWideFrame, punchIn, TITLE_CARD_SAFE_Y, OVERLAY_SAFE_Y, noCaptions, NOCAP_K, PUNCH, PUNCH_TWO, AGAIN_ONE, AGAIN_TWO, CLOSE_ONE, FULL_FIGURE, closeOn, zoomSeeing, closeOnBox, centerHead, closeOnTwo, headAt, reactor, singleZoom, lieShot } from "./Framing";
+import { headSpot, frameCast, followIn, BIG, keepBrowsClear, keepHeadsBelowTitle, liftTexts, setWideFrame, punchIn, TITLE_CARD_SAFE_Y, OVERLAY_SAFE_Y, noCaptions, NOCAP_K, PUNCH, PUNCH_TWO, AGAIN_ONE, AGAIN_TWO, CLOSE_ONE, FULL_FIGURE, closeOn, zoomSeeing, closeOnBox, centerHead, closeOnTwo, headAt, reactor, singleZoom, lieShot, bedShot } from "./Framing";
 import { buildJets, flyLift, flyTilt } from "./Flight";
 import { CAR_YAW, jiggle, hatPass, setHatKit, OVER_INK, buildPow, SMASH_AT, buildBirds, buildStepDust, buildClones, buildCostumes, BOOM_AT, buildBoom, buildShock, buildSoul, buildStream, buildStink, buildFeetFx, buildBreach, buildDustCloud, buildSweat, buildThink, buildZap, STREAMS, sweatOn, buildCrack, buildDizzy, buildEmanata, buildFireworks, buildMotes, buildPoof, buildRide, buildSmash, buildSpeed, cartoonPass, crackAt, dizzyOn, headWorld, popScale, takePass, setTakeNear, throwArc, throwHit, THROW_AT } from "./Cartoon";
 import { has, cutFix } from "./upgrades";
@@ -333,6 +333,7 @@ export const TITLE_BOX: [number, number, number, number] = [150, 930, 300, 600];
 const PLATES = new WeakMap<THREE.Object3D, THREE.Mesh[]>();
 const STAR_B = new THREE.Box3(), HANDS_ON = new Set(["push", "shove", "pull", "grab", "give", "open_door", "throw", "punch", "hug", "kiss", "lean", "sit", "ride", "drive", "carry", "lift", "write", "shake"]);
 const nearPiece = (o: THREE.Object3D, set: THREE.Object3D) => { for (let q: THREE.Object3D | null = o; q && q !== set; q = q.parent) if (q.userData.near || q.userData.nearX !== undefined) return true; return false; };
+const within = (o: THREE.Object3D, top: THREE.Object3D | null | undefined) => { if (!top) return false; for (let q: THREE.Object3D | null = o; q; q = q.parent) if (q === top) return true; return false; };
 const platesOf = (set: THREE.Object3D) => { let l = PLATES.get(set); if (!l) { l = []; set.traverse((o) => { if ((o.userData.plate || o.userData.page) && (o as THREE.Mesh).isMesh) l!.push(o as THREE.Mesh); }); PLATES.set(set, l); } return l; };
 /** A qué lado flota su alma: al contrario del otro; solo, hacia donde hay sitio. */
 const soulSide = (p: Person3D, w1: { X: number }, w2: { X: number } | null) => (w2 ? -0.62 * (w2.X > w1.X ? 1 : -1) : p.fx > 0.55 ? -0.78 : 0.78);
@@ -662,7 +663,7 @@ function drape(k: Kit, x: number, top: number, h: number, w: number, z: number, 
 }
 /** Lo que se ve por las ventanas: patio con césped, valla, árboles y casas (escala real) detrás de la pared del fondo. */
 function yard(k: Kit, z0: number) {
-  const g = new THREE.Mesh(new THREE.PlaneGeometry(600, 300), T(0x7cc95a)); g.rotation.x = -Math.PI / 2; g.position.set(0, -0.01, z0 - 150.2); g.userData.plane = true; g.userData.decor = true; k.s.add(g);
+  const g = new THREE.Mesh(new THREE.PlaneGeometry(600, 300), T(0x7cc95a)); g.rotation.x = -Math.PI / 2; g.position.set(0, has("cel_look") ? 0.012 : -0.01, z0 - 150.2);   /* por encima del suelo de la sala, que sigue diecisiete metros por detrás de la pared: mirando desde arriba se veían las tablas en el jardín (25-12-2026) */ g.userData.plane = true; g.userData.decor = true; k.s.add(g);
   for (let x = -12; x <= 12; x += 2.4) { const p = k.box(0.1, 1.1, 0.1, 0xf4f4f0, x, 0.55, z0 - 7, 0.01); p.userData.decor = true; }
   [0.4, 0.85].forEach((y) => { const r = k.box(24, 0.08, 0.04, 0xf4f4f0, 0, y, z0 - 7, 0.01); r.userData.decor = true; });
   [[-6, -11, 1.6], [3, -13, 1.9], [8, -10, 1.5], [-2, -18, 1.7], [-10, -15, 1.8]].forEach(([x, z, sc], i) => { const t = k.tree(x, z0 + z, sc, [0x4caf50, 0x43a047, 0x5cbf5a][i % 3], i + 50); if (t) (t as THREE.Object3D).userData.decor = true; });
@@ -3069,8 +3070,10 @@ export const NEAR = { max: 1.3, back: 2.0, side: 0.55 };
 export const SIGN_CLEAR = 0.9;   // del eje del personaje al centro del tablero: media cabeza (0,42) + medio tablero (0,46)
 export const TALK_LOOK_Y = 1.47;
 /** La cama más cercana donde tumbarse (pieza `bed` del kit, sin girar): dónde van los pies y a qué altura queda el colchón. */
-export function nearestBed(set: THREE.Object3D, p: { X: number; Z: number }, sofas = false): { x: number; z: number; y: number; across?: boolean } | null {
-  let best: { x: number; z: number; y: number; across?: boolean } | null = null, bd = 1e9; const bx = new THREE.Box3(), q = new THREE.Box3();
+type Tuck = { g: THREE.Object3D; sheet: THREE.Object3D; quilt: THREE.Mesh; top: number; hip: number };
+type BedSpot = { x: number; z: number; y: number; across?: boolean; tuck?: Tuck; w?: number };
+export function nearestBed(set: THREE.Object3D, p: { X: number; Z: number }, sofas = false): BedSpot | null {
+  let best: BedSpot | null = null, bd = 1e9; const bx = new THREE.Box3(), q = new THREE.Box3();
   for (const o of set.children) {
     const sofa = o.userData.kind === "sofa"; if (!(o.userData.kind === "bed" || sofa && sofas && !o.userData.busy) || !o.visible || Math.abs(o.rotation.y) > 0.3) continue;
     bx.setFromObject(o); const w = bx.max.x - bx.min.x, d = bx.max.z - bx.min.z;
@@ -3078,10 +3081,23 @@ export function nearestBed(set: THREE.Object3D, p: { X: number; Z: number }, sof
     const cx = (bx.min.x + bx.max.x) / 2, dist = Math.hypot(cx - p.X, (bx.max.z + bx.min.z) / 2 - p.Z);
     if (sofa && set.children.some((c) => c !== o && c.visible && ["seated", "person", "mascot"].includes(c.userData.kind) && q.setFromObject(c).intersectsBox(bx))) continue;   // hay alguien sentado
     // en el sofá (24-12-2026, vídeo de Papá Noel: «a raccoon with a comfy couch» y dormía en la alfombra, delante del sofá vacío): a lo largo, con los pies en el brazo
-    if (dist < 4.2 && dist < bd) { bd = dist; best = sofa ? { x: cx + 0.27, z: (bx.min.z + bx.max.z) / 2 + 0.12, y: 0.57, across: true } : { x: cx, z: bx.max.z - 0.22, y: 0.62 }; }
+    if (dist < 4.2 && dist < bd) { bd = dist; best = sofa ? { x: cx + 0.27, z: (bx.min.z + bx.max.z) / 2 + 0.12, y: 0.57, across: true } : o.userData.tuck && has("cel_look") ? { x: o.position.x, z: o.position.z + (o.userData.tuck as Tuck).hip, y: 0, tuck: o.userData.tuck as Tuck, w } : { x: cx, z: bx.max.z - 0.22, y: 0.62 }; }
   }
   return best;
 }
+/** La frase dice que está en la cama, y es ÉL quien está: el protagonista es «you»/«I» (o no se dice quién); el otro, «she», «mom»… («IT SLEEPS IN YOUR BED» es del pavo). */
+const ABED = /^(?!.*\b(?:out of|leaves?|left|make|makes|made|making|buy|bought) (?:\w+ )?bed\b).*(?:\b(?:in|into|back to|stay(?:s|ed)? in) (?:my |your |his |her |their |the |our )?bed\b|\bunder the (?:covers|blankets?)\b|\btucked in\b|\bcan'?t sleep\b)/i;
+const OTHER = /\b(?:he|she|it|they|he's|she's|it's|mom|dad|grandma|grandpa|boss|wife|husband|brother|sister|(?:the|my|your|his|her|a|an) \w+(?:'s)?) (?:\w+ )?(?:in|into|to|under|sleeps?|naps?|lies|goes|gets|climbs|hides|is|stays?|can'?t)\b/i;
+export const abedSays = (text: string, hero: boolean) => ABED.test(text) && OTHER.test(text) !== hero;
+/** Nadie más en esa cama. */
+const bedFree = (set: THREE.Object3D, q: BedSpot) => !set.children.some((c) => c.visible && ["seated", "person", "mascot", "animal"].includes(c.userData.kind) && new THREE.Box3().setFromObject(c).intersectsBox(new THREE.Box3(new THREE.Vector3(q.x - 0.6, 0.4, q.z - 0.9), new THREE.Vector3(q.x + 0.6, 1.6, q.z + 0.9))));
+/** Gestos que se pueden hacer desde la cama. */
+const ABED_POSES = new Set(["stand", "talk", "phone", "think", "look", "shrug", "cover", "facepalm", "scream", "shiver", "cross_arms", "plead", "laugh", "stretch", "recoil", "point", "wave", "thumbs_up", "clap"]);
+/** Las colchas que tapan a quien se acuesta (Pieces8.bedTuck): escondidas menos la de la cama ocupada. */
+const TUCKS = new WeakMap<THREE.Object3D, Tuck[]>();
+const tucksOf = (set: THREE.Object3D) => { let l = TUCKS.get(set); if (!l) { l = []; set.traverse((o) => { if (o.userData.tuck) l!.push(o.userData.tuck as Tuck); }); TUCKS.set(set, l); } return l; };
+/** Tapa a quien está en la cama: la colcha respira con él y, con miedo, sube hasta la barbilla. */
+const tucked = (q: Tuck, mood: string, t: number) => { const up = mood === "scared" ? 1 : 0; q.g.visible = true; q.quilt.position.set(0, 0.07 * up, -0.16 * up); q.sheet.position.set(0, 0.1 * up, -0.17 * up); q.quilt.scale.y = 1; q.quilt.position.y += 0.012 * Math.sin(t * 1.7); q.sheet.position.y += 0.012 * Math.sin(t * 1.7); };
 const SIGHT_CAM = new THREE.PerspectiveCamera(), SKY_CAM = new THREE.PerspectiveCamera(30, W / H, 0.1, 900);
 /** El plano de base visto por la gente que reacciona (Crowd3D): para que cada uno se ponga donde se le ve. */
 const CROWD_CAM = new THREE.PerspectiveCamera();
@@ -5926,6 +5942,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ titleRows = 2, seatSaid, again, kn
     const pair = person && e2 && person2 ? pairWorld(b.name, person.fx, person2.fx, person.size ?? size, t, shot) : null;   // nunca uno encima del otro
     const exOn = ex.length > 0 && !person2;   // con caricaturas, Earl en el centro y ellas a los lados (como los alemanes de la referencia)
     let lieAt: { X: number; Z: number; sd: number } | null = null, lieAt2: { X: number; Z: number; sd: number } | null = null;   // quien está tumbado en el suelo: dónde y hacia qué lado tiene los pies
+    let bedOn: { X: number; Z: number; w: number; top: number } | null = null; for (const q of tucksOf(b.s)) q.g.visible = false;   // quien está metido en la cama
     let w1 = pair ? pair[0] : person ? personWorld(b.name, exOn ? 0.5 : person.fx, person.size ?? size, t, shot) : null; let w2 = pair ? pair[1] : null;
     if (!person && person2 && e2 && !w2) w2 = personWorld(b.name, person2.fx, person2.size ?? size, t, shot);   // el otro solo en plano (llamada de teléfono): se le encuadra como al protagonista (24-12-2026)
     const roomT = INDOOR.has(toonBase(b.name)) ? ROOMS[toonBase(b.name)] ?? ROOMS.toon_living : undefined;
@@ -6083,17 +6100,18 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ titleRows = 2, seatSaid, again, kn
       const posed = crowd?.act === "lift" && !insert ? { ...posed0, pose: "lie" } : posed0;   // en volandas: tumbado sobre las manos de la gente
       // TUMBARSE ES TUMBARSE EN LA CAMA (revisión del 23-12-2026, vídeo del colchón: «I lie down» y Earl se tumbaba en el suelo, delante de
       // la cama, toda la historia). Si se tumba y hay una cama cerca, se tumba encima: cabeza hacia el cabecero, pies hacia la cámara.
-      const bedAt = !insert && !crowd && !(trav && !trav.arrived) && (POSE_ALIAS[String(posed.pose)] ?? posed.pose) === "lie" ? nearestBed(b.s, w1, !person2 && (posed.pose === "lie" || posed.pose === "sleep")) : null;
+      let bedAt = !insert && !crowd && !(trav && !trav.arrived) && (POSE_ALIAS[String(posed.pose)] ?? posed.pose) === "lie" ? nearestBed(b.s, w1, !person2 && (posed.pose === "lie" || posed.pose === "sleep")) : null;
       if (bedAt) w1 = { X: bedAt.x, Z: bedAt.z };
+      const abed = !bedAt && !insert && !crowd && !ride && !person2 && !trav && abedSays(named ?? "", true) && ABED_POSES.has(aliasOf(String(posed.pose))) ? nearestBed(b.s, w1) : null; if (abed?.tuck && bedFree(b.s, abed)) { bedAt = abed; w1 = { X: abed.x, Z: abed.z }; }   // «SHE'S STILL IN BED» y estaba de pie, al lado (25-12-2026): se mete en la cama y hace desde allí su gesto
       const across = (!bedAt || !!bedAt.across) && crowd?.act !== "lift", down1 = across && !bedAt && LYING.has(aliasOf(String(posed.pose))), side1 = w2 && person2 ? Math.sign(w2.X - w1.X) || 1 : 0; setLieAcross(across);   // en el suelo, tumbado de lado a la cámara
       if (down1 && !insert) { if (side1) w1 = { X: w1.X - 0.35 * side1, Z: w1.Z }; lieAt = { X: w1.X, Z: w1.Z, sd: side1 || ((hero.fx ?? 0.5) > 0.62 ? -1 : 1) }; }   // la cabeza, lejos del otro
-      Object.assign(LIE, { across, side: down1 ? lieAt?.sd ?? 0 : bedAt ? 1 : 0, yaw: bedAt ? 0 : 0.26, dx: bedAt ? 0.8 : 0.9, asleep: person?.pose === "sleep" || fxKind === "zzz" });
+      Object.assign(LIE, { across, side: down1 ? lieAt?.sd ?? 0 : bedAt ? 1 : 0, yaw: bedAt ? 0 : 0.26, dx: bedAt ? 0.8 : 0.9, asleep: person?.pose === "sleep" || fxKind === "zzz", bed: bedAt?.tuck ? bedAt.tuck.top + 0.07 : 0 }); if (bedAt?.tuck) { tucked(bedAt.tuck, String(hero.mood), t); bedOn = { X: bedAt.x, Z: bedAt.z, w: bedAt.w ?? 1.7, top: bedAt.tuck.top }; }
       heldOn = false; heldObj = null; heldPair = !!person2; heldEats = person?.pose === "eat" || person?.pose === "drink"; e3.root.userData.heldTrack = true;
       pickAt = null; pickLow = 1;
       if (hero.pose === "grab" && hero.prop && !insert) { const tops = (b.s.userData.tops ??= surfTops(b.s)) as THREE.Box3[]; pickAt = nearestTop(tops, w1.X, w1.Z); if (pickAt) pickLow = PICK_TABLE_BEND; }
       faceShot = move === "face" && !insert;
       setAsleep(person?.pose === "sleep" || (fxKind === "zzz" && (POSE_ALIAS[String(posed.pose)] ?? posed.pose) === "lie")); const at3 = w1, body3 = (dt: number) => { headsBack(e3.root); e3.pose({ ...posed, ...(second ? { mute: true } : {}), ...(dt ? { bt: posed.bt - dt } : {}) }, t - dt, mouth, at3.X, at3.Z); }, trail3 = !!smears && !insert && !ride && !hero.pole && !TRAIL_OFF.has(aliasOf(String(posed.pose)));
-      if (trail3) smears!.past(1, e3.root, body3); body3(0); if (trail3) smears!.here(1); setAsleep(false); setLieAcross(false); LIE.across = false; faceShot = false; pivot = new THREE.Vector3(w1.X, 1.0, w1.Z);
+      if (trail3) smears!.past(1, e3.root, body3); body3(0); if (trail3) smears!.here(1); setAsleep(false); setLieAcross(false); LIE.across = false; LIE.bed = 0; faceShot = false; pivot = new THREE.Vector3(w1.X, 1.0, w1.Z);
       if (bedAt) e3.root.position.y += bedAt.y;
       fitSeat(seat, e3.root, undefined, undefined, posed.pose === "stand_up");
       if (ride && person?.ride && !insert) { const c = Math.min(1, bt / 0.5); e3.root.position.y += ride.lift * (ride.climb ? c * c * (3 - 2 * c) : 1); }
@@ -6208,10 +6226,12 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ titleRows = 2, seatSaid, again, kn
       const takes = !!hero && hero.pose === "give" && !!hero.prop && !m2.prop && !insert;   // le están dando algo: lo recibe
       const toast2 = !!hero && hero.pose === "cheer" && DRINKS.has(hero.prop ?? "") && DRINKS.has(m2.prop ?? "") && !insert && hero.bt < TOAST_S;
       const p2 = toast2 ? { ...p2a, pose: "give" } : takes ? { ...p2a, pose: hero!.bt < GIVE_AT + GIVE_HOLD ? "give" : "talk", prop: hero!.bt >= GIVE_AT ? hero!.prop : undefined } : p2a;
-      const down2 = !insert && !nearestBed(b.s, w2, false) && LYING.has(aliasOf(String(p2.pose)));   // el otro también se tumba atravesado y con la cara al público (antes, un bulto visto desde los pies): delante de él y con la cabeza hacia fuera
+      const lying2 = !insert && LYING.has(aliasOf(String(p2.pose))), abed2 = !lying2 && !w1 && !insert && !trav2 && !crowd && abedSays(named ?? "", false) && ABED_POSES.has(aliasOf(String(p2.pose))), near2 = lying2 || abed2 ? nearestBed(b.s, w2, false) : null, bed2 = near2 && (lying2 || near2.tuck && bedFree(b.s, near2)) ? near2 : null, down2 = lying2 && !bed2;
+      if (bed2?.tuck) { if (!w1) bedOn = { X: bed2.x, Z: bed2.z, w: bed2.w ?? 1.7, top: bed2.tuck.top }; w2 = { X: bed2.x, Z: bed2.z }; tucked(bed2.tuck, String(p2.mood), t); setAsleep(p2.pose === "sleep" || fxKind === "zzz"); Object.assign(LIE, { across: false, bed: bed2.tuck.top + 0.07, asleep: p2.pose === "sleep" || fxKind === "zzz" }); }
+        // el otro también se tumba atravesado y con la cara al público (antes, un bulto visto desde los pies): delante de él y con la cabeza hacia fuera
       if (down2) { const s2 = w1 ? Math.sign(w2.X - w1.X) || 1 : 0; if (w1) w2 = { X: w1.X + 0.8 * s2, Z: w1.Z + 0.62 }; lieAt2 = { X: w2.X, Z: w2.Z, sd: s2 ? -s2 : 1 }; setLieAcross(true); setAsleep(p2.pose === "sleep" || fxKind === "zzz"); Object.assign(LIE, { across: true, side: lieAt2.sd, yaw: 0.2, dx: 0.9, asleep: p2.pose === "sleep" || fxKind === "zzz" }); }
       const at2 = w2, body2 = (dt: number) => { headsBack(e2.root); e2.pose({ ...p2, ...(second ? {} : { mute: true }), ...(dt ? { bt: p2.bt - dt } : {}) }, t - dt, mouth2, at2.X, at2.Z); }, trail2 = !!smears && !insert && !person2?.ride && !TRAIL_OFF.has(aliasOf(String(p2.pose)));
-      if (trail2) smears!.past(2, e2.root, body2); body2(0); if (trail2) smears!.here(2); if (down2) { setLieAcross(false); setAsleep(false); LIE.across = false; } cartoonPass(e2.root, p2, t, rigFor); takePass(e2.root, p2.take, p2.bt, t); bellyPass(e2.root, insert ? undefined : p2.belly, p2.bt, t, p2.pose); hatPass(e2.root, insert ? undefined : p2.hat, p2.bt); uprightProps(e2.root, t);
+      if (trail2) smears!.past(2, e2.root, body2); body2(0); if (trail2) smears!.here(2); if (lying2 || bed2) { setLieAcross(false); setAsleep(false); LIE.across = false; LIE.bed = 0; } cartoonPass(e2.root, p2, t, rigFor); takePass(e2.root, p2.take, p2.bt, t); bellyPass(e2.root, insert ? undefined : p2.belly, p2.bt, t, p2.pose); hatPass(e2.root, insert ? undefined : p2.hat, p2.bt); uprightProps(e2.root, t);
       e2.root.rotation.z = hero?.pose === "shake" && hero.gap !== undefined && w1 && !insert ? -(Math.sign(w2.X - w1.X) || 1) * rocked("shake", hero.bt) : 0;   // le sacuden (24-12-2026)
       if (!person?.ride && person2?.ride) { ride?.update(!insert, w2.X, w2.Z, p2.turn ?? 0, 0); if (ride && !insert) e2.root.position.y += ride.lift; }
       fitSeat(seat2, e2.root, undefined, undefined, p2.pose === "stand_up");
@@ -6290,6 +6310,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ titleRows = 2, seatSaid, again, kn
     }
     setWideFrame(!!wide);
     if (!insert && !stF && !talkFocus && move !== "face" && move !== "prop" && (cutFix() || move !== "whip" || btq >= 0.25)) frameCast(c, cast, PERSON_M * (insert ? 1 : hero?.pole ? 1.5 : giantFrame(hero) * (vista ?? 1)));
+    if (bedOn && !insert && !stF && !stS && !talkFocus && move !== "prop" && !hero?.pov && !(w1 && w2 && person2) && !crowd && !exOn) bedShot(c, bedOn, camDef(b.name).fov, punch || move === "face", (q) => confine(q, room));   // en la cama: desde los pies y algo más arriba, con la cara y toda la colcha
     if ((lieAt ?? lieAt2) && !insert && !stF && !stS && !talkFocus && move !== "prop" && !hero?.pov && !(lieAt && lieAt2) && (lieAt ? !(w2 && person2) : !w1) && !crowd && !exOn) lieShot(c, (lieAt ?? lieAt2)!, camDef(b.name).fov, punch || move === "face", (q) => confine(q, room));   // solo y en el suelo: la cámara baja hasta él y lo saca entero (o la cara, en el corte de cerca)
     if (hero?.pole && w1 && !insert && !stF) {   // farola: el giro llena el ancho del plano y queda por debajo del titular (24-12-2026: se veía pequeño, detrás de las letras y con medio plano de asfalto)
       const P = new THREE.Vector3(w1.X, 1.15, w1.Z - POLE_R), tv = Math.tan((c.fov * Math.PI) / 360), d = (2.9 * 16) / 9 / (2 * tv), dx = Math.max(-0.35, Math.min(0.35, (c.position.x - P.x) / Math.max(1, c.position.z - P.z)));
@@ -6297,7 +6318,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ titleRows = 2, seatSaid, again, kn
     if (trav?.toward && door !== "enter" && !insert && !stS && cast.length === 1 && move !== "face") followIn(c, cast[0], PERSON_M, 0.25 + 0.2 * Math.min(1, (trav.u ?? 1) * 1.15), 4);   // viene hacia la cámara: ya se le ve la cara al empezar y crece según llega
     if (door === "enter" && !insert && cast.length === 1 && move !== "face") followIn(c, cast[0], PERSON_M);   // quien entra por la puerta se ve de cerca
       if (!insert && !stF && giantK(hero) > 1 && cast[0]) { const f = new THREE.Vector3(cast[0].X, 0, cast[0].Z).project(c), d = Math.max(0, f.y + 0.56); c.projectionMatrix.elements[9] += d; c.projectionMatrixInverse.copy(c.projectionMatrix).invert(); }   // gigante: los pies abajo, sin suelo vacío debajo   // en el plano del que habla no se abre para meter a los dos
-    const plainShot = !insert && !stF && !stS && !talkFocus && !lieAt && !lieAt2 && !move && !hero?.pov && !vista && !hero?.pole && cast.length > 0 && cast.length <= 2;
+    const plainShot = !insert && !stF && !stS && !talkFocus && !lieAt && !lieAt2 && !bedOn && !move && !hero?.pov && !vista && !hero?.pole && cast.length > 0 && cast.length <= 2;
     let onStar = false;
     const near1 = has("cel_look") && !punch && !again && cast.length === 1 && heady(named, !!(w1 ? hero : mate ?? person2)?.hat);   // la frase habla de su cara o de lo que lleva en la cabeza
     if (plainShot && (punch || again || near1)) {
@@ -6340,7 +6361,8 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ titleRows = 2, seatSaid, again, kn
       const h = m.userData.plate as number | undefined, mt = m.material as THREE.MeshToonMaterial; if (h === undefined) continue; /* una hoja entera no se apaga: se sube */ SIGN_V.setFromMatrixPosition(m.matrixWorld); SIGN_V2.set(0, h, 0).applyMatrix4(m.matrixWorld).project(c); const q = SIGN_V.project(c);
       const cy = (1 - q.y) / 2 * H, hh = Math.abs((1 - SIGN_V2.y) / 2 * H - cy), inShot = q.z > -1 && q.z < 1 && hh > 14, qx = q.x, over = inShot && !noCaptions() && Math.abs(qx) < 0.95 ? Math.min(cy + hh, CAPTION_BAND[1]) - Math.max(cy - hh, CAPTION_BAND[0]) : -99;
       SIGN_V2.set((m.userData.sign as number) / 2, 0, 0).applyMatrix4(m.matrixWorld).project(c); const hw = Math.abs(SIGN_V2.x - qx) * W / 2, cx = (1 + qx) * W / 2, ox = Math.min(cx + hw, TITLE_BOX[1]) - Math.max(cx - hw, TITLE_BOX[0]), oy = Math.min(cy + hh, wide ? OVERLAY_BAND : titleRows < 1 ? 0 : TITLE_BOX[3] - (titleRows < 2 ? 85 : 0)) - Math.max(cy - hh, TITLE_BOX[2]);
-      const behind = inShot && !insert && ox > 0 && (ox > hw || ox > 360) && !nearPiece(m, b.s) ? (oy / (2 * hh) - 0.3) / 0.08 : 0, k = Math.max(0, Math.min(1, Math.max(over / Math.min(26, 0.6 * hh), behind)));
+      const loose = !insert || !within(m, b.focus);   // en el plano de detalle, el texto que ES el detalle se queda; el que pasaba por allí («● REC» encima del timbre) no se queda a medias debajo del titular (25-12-2026)
+      const behind = inShot && loose && ox > 0 && (ox > hw || ox > 360) && !nearPiece(m, b.s) ? (oy / (2 * hh) - (insert ? 0.06 : 0.3)) / 0.08 : 0, k = Math.max(0, Math.min(1, Math.max(over / Math.min(26, 0.6 * hh), behind)));
       if (!k && m.userData.dim === undefined) continue; m.userData.dim = k; mt.transparent = k > 0; mt.opacity = 1 - k; m.visible = k < 0.97;
     }
     // GENTE CORTADA POR EL BORDE (23-12-2026, pendiente desde el 22-12; vídeo real del apagón: los vecinos de los lados salían con

@@ -129,6 +129,12 @@ export function lieShot(c: THREE.PerspectiveCamera, at: { X: number; Z: number; 
   const d = Math.max(2.2, Math.hypot(p.x - x, p.z - at.Z) - 0.3), k = half / (LIE_FILL * d * c.aspect); c.fov = Math.min(fov * 1.5, (Math.atan(k) * 360) / Math.PI); c.lookAt(x, y, at.Z); c.updateProjectionMatrix(); c.updateMatrixWorld();
   c.projectionMatrix.elements[9] -= 1 - (2 * LIE_ROW) / screenH; c.projectionMatrixInverse.copy(c.projectionMatrix).invert();   // el centro de la figura, en LIE_ROW
 }
+/** METIDO EN LA CAMA (25-12-2026): desde los pies y algo por encima, de cabecero a colcha; en el corte de cerca, la cara en el almohadón. */
+export function bedShot(c: THREE.PerspectiveCamera, at: { X: number; Z: number; w: number; top: number }, fov: number, close: boolean, confine: (p: THREE.Vector3) => void, screenH = 1920): void {
+  const half = close ? 0.72 : Math.max(1.0, at.w / 2 + 0.24), y = close ? at.top + 0.5 : at.top + 0.24, dir = new THREE.Vector3(c.position.x - at.X, 0, c.position.z - at.Z).normalize(); dir.x *= 0.45; dir.normalize();
+  const p = new THREE.Vector3(at.X, 0, at.Z).addScaledVector(dir, 8.2); p.y = close ? 2.1 : 2.75; confine(p); c.position.copy(p); const d = Math.max(2.4, Math.hypot(p.x - at.X, p.z - at.Z) - (close ? -0.5 : 0.9)); c.fov = Math.min(fov * 1.5, (Math.atan(half / (0.92 * d * c.aspect)) * 360) / Math.PI);
+  c.lookAt(at.X, y, at.Z - (close ? 0.6 : 0)); c.updateProjectionMatrix(); c.updateMatrixWorld(); c.projectionMatrix.elements[9] -= 1 - (2 * (close ? 1010 : 1060)) / screenH; c.projectionMatrixInverse.copy(c.projectionMatrix).invert();
+}
 /** Los dos de cerca: lo que quepan las dos cabezas enteras (como mucho ×`most`). */
 export function closeOnTwo(c: THREE.PerspectiveCamera, a: THREE.Object3D, b: THREE.Object3D, most: number, topPx = CLOSE_TOP, screenH = 1920): boolean {
   const p = headAt(c, a, screenH), q = headAt(c, b, screenH); if (!p || !q) return false; const mid = (p.u + q.u) / 2, z = Math.min(most, 0.95 / Math.max(Math.abs(p.u - mid) + p.r, Math.abs(q.u - mid) + q.r)), top = Math.min(p.top, q.top); if (!(z > 1.1) || !(top < Infinity)) return false;

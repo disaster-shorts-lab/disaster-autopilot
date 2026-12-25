@@ -477,3 +477,16 @@ compartidos y seguidores por vídeo.
 - **En una sala honda, lo suyo entra en el plano** (`KitSets`, `tuckIn` con `seenAt`): en vertical se ven ±2,3 m en medio y ±3,5 al fondo; lo que el sitio tiene más allá se arrima hasta verse entero antes de
   rellenar con bancos y macetas. Lo pegado a las paredes de los lados y lo que se mueve se queda donde está; `"stay": true` lo fija.
 - **Un sitio estrecho es estrecho** (`"hx"` en el sitio: medio ancho en metros): vagón de metro 2,17; pasillo de instituto 2,85. La cámara no se sale de él.
+- **Un gesto que dura sigue vivo**: nadie se queda en una foto cuando el plano pasa del segundo y medio. Se mira en una tira de tres segundos (ocho fotogramas), no en una foto suelta. Al teléfono habla con la
+  mano libre, se la pone en la cadera o se tapa el otro oído; aburrido en una silla se le cae la cabeza del puño y da un respingo; sin nadie delante boxea de verdad (izquierda, derecha y gancho); «you steal»
+  sin objeto es un zarpazo y al pecho mirando a los lados.
+- **En el suelo se tumba de siete maneras** (`Gestures.WHOLE.lie`, por su ánimo): recostado con la cabeza en la mano, tamborileando si se aburre, rabieta a puñetazos y patadas si llora o se enfada, ovillo si
+  tiene miedo o está triste, roque si le han dado, y despertándose si está confundido. Siempre entero en el cuadro, apoyado y con la cara al público: la cámara baja hasta él (`Framing.lieShot`), y el corte de cerca
+  va a la cara. Con otro de pie, el tumbado va delante y con la cabeza hacia fuera.
+- **Lanzar se ve entero** (`Gestures.WHOLE.throw`): se arma con la pierna en alto, da el paso, suelta con todo el cuerpo, el brazo acaba cruzado y luego mira a dónde ha ido.
+- **Ningún tablero ni pantalla vacíos** (`Boards.ts`, `ScreenShows.showBehind`): la carta de un local lleva marco, focos, el dibujo de cada plato y el precio, y si el titular la tapa se quita entera; una pantalla
+  con texto grande echa por detrás lo suyo (salidas, bolsa, noticias, la película) y el texto va en su tercio de abajo.
+- **La calle y el campo, con vida** (`StreetLife.ts`): coches que cruzan por el fondo solo si hay un carril libre que se ve (se mide), mariposas en el césped, una ardilla, luciérnagas de noche y, en uno de cada
+  cuatro cielos de día, un globo a rayas. Todo lejos y nunca por delante de nadie. `"life": false` lo quita de un sitio.
+- **En la cama, dentro de la cama**: quien duerme o está «in bed» se mete debajo de la colcha (`Pieces8.bedTuck`, `Gestures.inBed`), con la espalda en la almohada y la cara al público; nunca tumbado encima con las suelas hacia la cámara. Se mete quien dice la frase (`abedSays`: «YOU'RE IN BED» él, «SHE'S STILL IN BED» la otra), y nadie si ya hay alguien. Toda pieza nueva de cama lleva su `bedTuck`.
+- **Quien se cae al lado de otro** cae hacia fuera y con los pies por delante del otro: la cabeza nunca le cruza la cara ni se sale del cuadro (`WHOLE.fall`).
