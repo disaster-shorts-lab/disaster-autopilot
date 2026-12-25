@@ -1,4 +1,6 @@
 import * as THREE from "three";
+import { has } from "./upgrades";
+import { paintingTex } from "./WallArt";
 
 /** Cuadros pintados (Luis, 20-12-2026: «escenarios mucho más detallados y realistas»): los cuadros de las salas eran rótulos de un solo
  *  color, sin nada dentro. Ahora cada uno lleva una pintura sencilla de dibujos (paisaje con sol, mar con velero, ciudad de noche, bodegón
@@ -9,6 +11,7 @@ export function artTexture(base: string, seed: number, theme = ""): THREE.Textur
   if (cache.has(key)) return cache.get(key)!;
   const W = 256, H = 192, cv = document.createElement("canvas"); cv.width = W; cv.height = H; const c = cv.getContext("2d")!;
   if (typeof c.ellipse !== "function") return null;
+  if (!theme && has("cel_look")) return paintingTex(seed);   // cuadros con línea de tinta (25-12-2026)
   if (theme && drawPoster(c, theme, seed, [base, base, "#ffffff"])) { const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; cache.set(key, t); return t; }   // el póster que tendría ese sitio
   const B = new THREE.Color(base), s = (k: number) => `#${B.clone().multiplyScalar(k).getHexString()}`, mix = (hex: number, k: number) => `#${B.clone().lerp(new THREE.Color(hex), k).getHexString()}`;
   let r = seed * 2654435761 >>> 0; const R = () => { r = (r * 1664525 + 1013904223) >>> 0; return r / 4294967296; };
@@ -59,7 +62,7 @@ export function paintPlate(plate: THREE.Object3D, base: string, seed: number, pl
  *  palabra y el cementerio salía con altavoces de discoteca («gRAVEstones»), la sala de fotocopias con sombrillas y palmeras («coPIER»), el
  *  juzgado con estanterías de tienda («sMALL claims»), la cocina del avión con contenedores de basura («gALLEY»), la bolera con una boca de
  *  incendios («bowling ALLEY»), el dormitorio de la niña con puestos de feria («FAIRy lights») y la comisaría con gente bebiendo («cell BARS»). */
-const MISLEAD: [RegExp, string][] = [[/\b(holding cell|cell|health|overhead|grab) ?-?bars?\b/gi, "cell"], [/\bsmall\b/gi, "little"], [/gravestones?/gi, "graveyard"], [/\bcopier\b/gi, "copy machine"], [/copy room/gi, "office copy room"],
+const MISLEAD: [RegExp, string][] = [[/pet (food|treats?)/gi, "pet supplies"], [/\b(holding cell|cell|health|overhead|grab) ?-?bars?\b/gi, "cell"], [/\bsmall\b/gi, "little"], [/gravestones?/gi, "graveyard"], [/\bcopier\b/gi, "copy machine"], [/copy room/gi, "office copy room"],
   [/\bgalley\b/gi, "cabin"], [/bowling alley|bowlalley/gi, "bowling lanes"], [/fairy[- ]?lights?/gi, "string lights"], [/fairy-?tale/gi, "storybook"], [/(photo|ticket|voting|toll|dj) booth/gi, "kiosk"], [/school gym: booths/gi, "polling hall: tables"],
   [/yoga ?studio/gi, "yoga room"], [/studio apartment/gi, "apartment"], [/intersection/gi, "street corner"], [/food court/gi, "food hall"]];
 export const plainWords = (text: string) => MISLEAD.reduce((q, [a, b]) => q.replace(a, b), text);

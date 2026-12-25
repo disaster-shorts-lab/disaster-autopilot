@@ -7,6 +7,8 @@
 import * as THREE from "three";
 import { drawPoster, plainWords, posterTheme } from "./Art";
 import { groundKind } from "./Ground";
+import { has } from "./upgrades";
+import { sidePicture, wallLife, wallView } from "./WallLife";
 
 type O = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
 type Theme = { keys: RegExp; props: string[]; figs: O[]; rug?: string[] | null; in?: boolean };   // in: solo en interiores
@@ -272,7 +274,7 @@ function wallDecor(A: O, k: O, b: DressBounds, seed: number, theme = ""): number
   const ART = [["#f2a65a", "#e85a4a", "#ffe2a8"], ["#5aa8e8", "#2a5aa8", "#dff1ff"], ["#9ad08a", "#3a8a4a", "#f4f2d8"], ["#c88ae8", "#6a3aa8", "#ffd6f0"], ["#ffd23a", "#e8862a", "#2a2a35"]];
   let n = 0;
   for (let i = 0; i < 8 && n < 4; i++) {
-    const w = 0.7 + ((seed + i) % 3) * 0.15, h = w * 0.75, x = -2.6 + ((i * 3 + seed) % 8) * 0.74, y = (b.z0 < -8 ? 2.6 : 2.17) - h / 2 - ((seed + i) % 3) * 0.09;   // con el borde de arriba por debajo del titular (24-12-2026: colgaban a 1,85–2,3 m y no se veían nunca)
+    const w = 0.7 + ((seed + i) % 3) * 0.15, h = w * 0.75, x = -2.6 + ((i * 3 + seed) % 8) * 0.74, y = (has("cel_look") && wallView(b).top > 1.55 ? wallView(b).top : b.z0 < -8 ? 2.6 : 2.17) - h / 2 - ((seed + i) % 3) * 0.09;   // con el borde de arriba por debajo del titular (24-12-2026: colgaban a 1,85–2,3 m y no se veían nunca)
     const me = new THREE.Box3(new THREE.Vector3(x - w / 2 - 0.15, y - h / 2 - 0.15, wallZ - 0.1), new THREE.Vector3(x + w / 2 + 0.15, y + h / 2 + 0.15, wallZ + 0.6));
     if (busy.some((bx) => bx.intersectsBox(me))) continue;
     const pal = ART[(seed + i) % ART.length], style = (seed + i * 7) % 3;
@@ -362,6 +364,7 @@ function sideWallDecor(A: O, k: O, b: DressBounds, seed: number, theme = ""): nu
       if (busy.some((bx) => bx.intersectsBox(me))) continue;
       const pal = ART[(seed + i + (side > 0 ? 2 : 0)) % ART.length];
       const g = k.group(wx, y, z); g.userData.air = true; g.name = "cuadro"; g.rotation.y = -side * Math.PI / 2;
+      if (has("cel_look") && !theme) { sidePicture(k, g, seed + n * 3 + 1); busy.push(me); n++; m++; continue; }
       k.box(w + 0.08, h + 0.08, 0.04, 0x3a2a1e, 0, 0, 0, 0.01, g);
       const pic = canvasMesh(A, w, h, (c) => {
         if (drawPoster(c, theme, seed + n + 2, pal)) return;
@@ -431,7 +434,9 @@ function floorFinish(A: O, k: O, p: { name: string; desc: string; fore?: boolean
 export function dress(A: O, k: O, PROPS: Record<string, (A: O, k: O, x: number, z: number, ry: number, o: O) => void>,
                       p: { name: string; desc: string; dress?: boolean; fore?: boolean; props: unknown[]; ground?: string; floor?: string; floorTex?: unknown; windows?: boolean }, b: DressBounds): number {
   if (!k.s || !k.ups) return 0;   // kits de prueba sin escena: nada que rellenar
-  if (p.dress === false) { floorFinish(A, k, p, b); return 0; }   // el sitio trae puesto lo suyo; el suelo que pisa se termina igual (24-12-2026)
+  // la misma habitación (pared y suelo) lleva lo mismo colgado en todos los sitios de una historia
+  const walls = () => (b.indoor && has("cel_look") && (p as O).walls !== false ? wallLife(k, b, `${p.name} ${p.desc}`, seedOf(`${(p as O).wall}|${p.floor}|${String(p.floorTex)}`)) : 0);
+  if (p.dress === false) { floorFinish(A, k, p, b); return walls(); }   // el sitio trae puesto lo suyo; el suelo que pisa y la pared pelada se terminan igual (24 y 25-12-2026)
   const text = plainWords(`${p.name} ${p.desc}`), law = isLaw(text);
   const th = THEMES.find((t) => (b.indoor || !t.in) && t.keys.test(text)) ?? (b.indoor ? GENERIC_IN : GENERIC_OUT);
   const seed = seedOf(p.name);
@@ -483,7 +488,7 @@ export function dress(A: O, k: O, PROPS: Record<string, (A: O, k: O, x: number, 
   added += walkers(A, k, PROPS, b, seed, boxes, th);
   floorFinish(A, k, p, b);
   if (b.indoor) {
-    added += wallDecor(A, k, b, seed, posterTheme(text));
+    added += walls() || wallDecor(A, k, b, seed, posterTheme(text));
     added += sideWallDecor(A, k, b, seed, posterTheme(text));
   }
   if ((globalThis as O).__DRESS_LOG) console.log(`dress ${p.name}: tenía ${have}, añade ${added}`);

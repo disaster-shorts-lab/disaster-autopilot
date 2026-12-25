@@ -1289,6 +1289,7 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
           fill="#ff312d" stroke="#fff" strokeWidth={11} strokeLinejoin="round" />
       </g>
     </svg> : null}
+    {in3d && (cur.b as { crack_screen?: boolean }).crack_screen && bt >= 0.1 ? <ScreenCrack bt={bt - 0.1} /> : null}{/* el cristal roto, por debajo del titular: los radios cruzaban las letras (25-12-2026) */}
     {prv && !in3d && !noTitles && bt < 0.16 ? <Headline b={prv.b} tag={prv.tag} bt={9} out={1 - bt / 0.16} light={LIGHT.has(prv.bg)} /> : null}
     {noTitles ? null : in3d && has("clay_depth") ?
       <ClayTitles b={cur.b} tag={cur.tag} uid={uid} protect={protectTitle(cur.bg, true, camMove, (cur.b as { insert?: string }).insert)}
@@ -1299,7 +1300,6 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
     {in3d && (cur.b as { lines?: string }).lines ? <MangaLines kind={(cur.b as { lines?: string }).lines!} t={t} /> : null}
     {in3d && (cur.b as { dream?: boolean }).dream ? <DreamFrame t={t} /> : null}
     {in3d && (cur.b as { grade?: string }).grade === "oldfilm" ? <OldFilm t={t} /> : null}
-    {in3d && (cur.b as { crack_screen?: boolean }).crack_screen && bt >= 0.1 ? <ScreenCrack bt={bt - 0.1} /> : null}
     {tbc && bt >= 0.35 ? <ToBeContinued bt={bt - 0.35} /> : null}
     {in3d && (cur.b as { news?: string }).news ? <Newspaper text={(cur.b as { news?: string }).news!} bt={bt} /> : null}
     {in3d && (cur.b as { achievement?: string }).achievement ? <Achievement text={(cur.b as { achievement?: string }).achievement!} bt={bt} /> : null}

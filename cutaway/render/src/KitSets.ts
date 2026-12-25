@@ -11,6 +11,7 @@ import { BEAT } from "./Beat";
 import placesData from "./kit_places.json";
 import { withFaceLife, turnsTo } from "./FaceLife";
 import { has } from "./upgrades";
+import { hangClock, roomKind, wallView } from "./WallLife";
 import { buffet, pyramid, radius, rolls, servings } from "./ClayDisplays";
 import { shopSign, signHeight, signLayout, signWidth, twoLines } from "./ClaySigns";
 import { packaging } from "./ClayPackaging";
@@ -179,10 +180,11 @@ function build(A: O, p: KitPlace, name: string, z0: number, hx: number) {
     }
     k.box(2 * hx, 0.14, 0.04, A.shade(wall, 0.7), 0, 0.07, z0 + 0.17, 0.005);   // rodapié
     if (!deep) {   // la pared nunca lisa: cuadros y un reloj donde no hay ventana ni mueble alto
-      const pics = near(1.45).filter((x) => !(p.windows && winX.some((q) => Math.sign(q) === Math.sign(x))));
+      const lived = has("cel_look") && !!roomKind(`${p.name} ${p.desc ?? ""}`);   // la cuelga WallLife después de los muebles (25-12-2026)
+      const seen = wallView({ z0, stand: (A.CAMS[name] as { stand?: number } | undefined)?.stand ?? 0.8 }), pics = lived ? [] : near(has("cel_look") ? 0.67 * seen.half : 1.45).filter((x) => !(p.windows && winX.some((q) => Math.sign(q) === Math.sign(x))));
       const art = ["#8ac0e0", "#f2c84a", "#e88a6a", "#9ad08a"];
-      pics.forEach((x, i) => { const f = k.group(x, 1.8, z0 + 0.17); f.name = "cuadro"; f.userData.air = true; f.userData.wallSign = true; k.box(1.0, 0.75, 0.05, 0x5a3a24, 0, 0, 0, 0.01, f); const pc = A.label(k, [""], 0.86, 0.6, art[(i + p.name.length) % 4], "#000", 0, 0, 0); pc.removeFromParent(); pc.position.set(0, 0, 0.03); f.add(pc); if (has("clay_depth")) paintPlate(pc, art[(i + p.name.length) % 4], p.name.length * 3 + i, `${p.name} ${p.desc ?? ""}`); });
-      if (free(0) && !p.sign) { const ck = k.group(0, 2.35, z0 + 0.17); ck.name = "reloj"; ck.userData.air = true; ck.userData.wallSign = true; k.cyl(0.22, 0.22, 0.05, 0xffffff, 0, 0, 0, ck, 20).rotation.x = Math.PI / 2; k.box(0.02, 0.14, 0.01, 0x1d1d22, 0, 0.05, 0.03, 0.002, ck); k.box(0.1, 0.02, 0.01, 0x1d1d22, 0.04, 0, 0.03, 0.002, ck); }
+      pics.forEach((x, i) => { const f = k.group(x, has("cel_look") ? seen.top - 0.385 : 1.8, z0 + 0.17); f.name = "cuadro"; f.userData.air = true; f.userData.wallSign = true; k.box(1.0, 0.75, 0.05, 0x5a3a24, 0, 0, 0, 0.01, f); const pc = A.label(k, [""], 0.86, 0.6, art[(i + p.name.length) % 4], "#000", 0, 0, 0); pc.removeFromParent(); pc.position.set(0, 0, 0.03); f.add(pc); if (has("clay_depth")) paintPlate(pc, art[(i + p.name.length) % 4], p.name.length * 3 + i, `${p.name} ${p.desc ?? ""}`); });
+      if (!lived && free(0) && !p.sign) { const ck = k.group(0, 2.35, z0 + 0.17); ck.name = "reloj"; ck.userData.air = true; ck.userData.wallSign = true; if (has("cel_look")) hangClock(k, ck, p.name.length); else { k.cyl(0.22, 0.22, 0.05, 0xffffff, 0, 0, 0, ck, 20).rotation.x = Math.PI / 2; k.box(0.02, 0.14, 0.01, 0x1d1d22, 0, 0.05, 0.03, 0.002, ck); k.box(0.1, 0.02, 0.01, 0x1d1d22, 0.04, 0, 0.03, 0.002, ck); } }
     }
     if (p.sign) {
       const x = p.signX ?? 0, y = p.signY ?? (deep ? 3.1 : 2.55);
@@ -217,7 +219,7 @@ function build(A: O, p: KitPlace, name: string, z0: number, hx: number) {
     const Z = kind === "neon" && p.indoor && !ry && z - z0 < 0.32 ? z0 + 0.3 : z;   // colgado de la pared, no dentro de ella (salía a rayas)
     const n0 = k.s?.children?.length ?? 0;
     withFaceLife(k, Math.round(x * 7 + z * 13), () => f(A, k, X, Z, ry ?? 0, o ?? {}), BEAT);
-    if (k.s?.children) { const objs = k.s.children.slice(n0); (objs as O[]).forEach((q) => { q.userData.pieza = kind; }); made.push({ pr, x: X, objs }); }
+    if (k.s?.children) { const objs = k.s.children.slice(n0); (objs as O[]).forEach((q) => { q.userData.pieza = kind; const po = pr[4] as O | undefined; if (po?.near !== undefined) { q.userData.of = po.of; q.userData.who = po.who; } });   /* con lo que es, para los cortes (Named.starsOf) */ made.push({ pr, x: X, objs }); }
   }
   if (sight) {   // nada delante de un cartel: si algo lo tapa, se monta otra vez con esa pieza a un lado
     const xs = new Map<unknown, number>(made.map((m) => [m.pr, m.x])), moved = stepAside(A, name, made, p.indoor ? hx - 0.2 : 9);
@@ -1676,13 +1678,13 @@ export const PROPS: Record<string, PropFn> = {
   mega_plug(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "building"); g.userData.grip = o.grip ?? 0.7; nearHim(k, g, o, x, z); PV.megaPlug(A, k, g, o); },
   earth_lights(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "sign"); g.userData.air = true; PV.earthLights(A, k, g, o); },
   broken_stuff(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "prop"); nearHim(k, g, o, x, z); PV.brokenStuff(A, k, g); },
-  cat_push(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "table"); nearHim(k, g, o, x, z); PV.catPush(A, k, g, o); if (o.cat !== false && A.setActor && k.s) { const w = o.w ?? 1.5, x0 = o.cx ?? -w / 2 + 0.42, q = k.group(x0, o.top ?? 0.86, 0.02, g), e = A.setActor(k, "cat", { pose: o.pose ?? "give", mood: o.mood ?? "smug", fx: 0.3 }); if (e) { q.scale.setScalar(o.cs ?? 1.15); q.rotation.y = o.stare ? -0.3 : 0.5; e.root.removeFromParent(); q.add(e.root); e.run(0); const go = !o.hold && !o.roll && !o.tip && !o.topple; k.ups.push((t: number) => { e.run(t); if (go) { const u = Math.min(1, Math.max(0, (BEAT.bt - (o.t0 ?? 0.55)) / 0.35)), v = u * u * (3 - 2 * u); q.position.x = x0 + (o.lunge ?? 0.2) * v; q.rotation.z = -0.1 * v; } }); } } },
+  cat_push(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "table"); nearHim(k, g, o, x, z); if (o.table !== false && !o.topple) g.userData.star = [-(o.w ?? 1.5) / 2 - 0.08, (o.w ?? 1.5) / 2 + 0.08, (o.top ?? 0.86) - 0.16, (o.top ?? 0.86) + (o.of === "moon" ? 1.36 : 1.02)]; PV.catPush(A, k, g, o); if (o.cat !== false && A.setActor && k.s) { const w = o.w ?? 1.5, x0 = o.cx ?? -w / 2 + 0.42, q = k.group(x0, o.top ?? 0.86, 0.02, g), e = A.setActor(k, "cat", { pose: o.pose ?? "give", mood: o.mood ?? "smug", fx: 0.3 }); if (e) { q.scale.setScalar(o.cs ?? 1.15); q.rotation.y = o.stare ? -0.3 : 0.5; e.root.removeFromParent(); q.add(e.root); e.run(0); const go = !o.hold && !o.roll && !o.tip && !o.topple; k.ups.push((t: number) => { e.run(t); if (go) { const u = Math.min(1, Math.max(0, (BEAT.bt - (o.t0 ?? 0.55)) / 0.35)), v = u * u * (3 - 2 * u); q.position.x = x0 + (o.lunge ?? 0.2) * v; q.rotation.z = -0.1 * v; } }); } } },
   city_cat(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "mascot"); g.userData.air = true; PV.cityCat(A, k, g, o); },
   ship_deck(A, k, x, z, ry, o) { const g = k.group(x, 0, z); g.rotation.y = ry; g.userData.decor = true; g.userData.air = true; PV.shipDeck(A, k, g); void o; },
   crab(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "mascot"); nearHim(k, g, o, x, z); PV.crab(k, g, 0, 0, 0, o.s ?? 1); void A; },
   cell_bars(A, k, x, z, ry, o) { PV.cellBlock(k, G(k, x, z, ry, "fence")); void A; void o; },
   bunk(A, k, x, z, ry, o) { PV.bunk(k, G(k, x, z, ry, "bed")); void A; void o; },
-  checkin_scale(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "counter"); nearHim(k, g, o, x, z); PV.checkinScale(A, k, g, o); },
+  checkin_scale(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "counter"); nearHim(k, g, o, x, z); if (o.bag !== false) g.userData.star = [-1.5, Math.max(-0.45, (o.dx ?? -0.55) + 0.56), 0.5, (o.sy ?? 1.62) + 0.28]; PV.checkinScale(A, k, g, o); },
   suitcase(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "prop"); nearHim(k, g, o, x, z); PV.suitcase(k, g, 0, 0, 0, o.s ?? 1, C(o, "c", 0xe0842a), !!o.open); void A; },
   metal_gate(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "prop"); if (o.stuck) g.userData.air = true; nearHim(k, g, o, x, z); PV.metalGate(A, k, g, o); },
   plane_door(A, k, x, z, ry, o) { PV.planeDoor(k, G(k, x, z, ry, "vehicle")); void A; void o; },
