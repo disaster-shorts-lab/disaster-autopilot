@@ -214,3 +214,7 @@ vídeo por bueno, repasar la lista entera.
 | 25-12 | El borde lejano de la cara salía doble y dentado al girarla (la oreja y la patilla asomaban 2–3 px, cada una con su línea) | `HeadBits.farSide`: en cada fotograma, según la cámara, la oreja se mete detrás y la patilla baja; `test_fondos_25dic` |
 | 25-12 | Se reía, besaba, bostezaba o gritaba con los ojos abiertos como platos | `Attitudes.POSE_EYES` + `ClayEyes.setEyeAct`: ojos de risa, cerrados, apretados o un guiño según el gesto y su versión; `test_actitudes` |
 | 25-12 | Unos «prismáticos» con las manos que parecían alguien frotándose los ojos | ahora se los frota de verdad, con ellos apretados, y vuelve a mirar de par en par |
+| 25-12 | Flores en mitad del aparcamiento, la calle y la pista del avión | `Toon3D.scatter`: el primer término también mira `free` (los planos puestos encima del campo); `test_fondos_25dic` |
+| 25-12 | Cráteres de la Luna en una azotea («con una pata en la luna») y dos lunas en la misma historia | `Dressing.surfaceOf` solo con «surface of the Moon»; `Kin.ownsMoon` + `Episode.setStoryMoon` |
+| 25-12 | Una torre negra lisa detrás del titular en las azoteas de noche (`billboard_tower` sin pantallas) | `Pieces3.screenTower(front)`: filas de ventanas, unas encendidas |
+| 25-12 | Suelos y paredes de interior borrosos al lado de unos personajes con línea limpia; paredes lisas en 143 salas | `RoomPaint.ts` y `Ground.finishWall` |

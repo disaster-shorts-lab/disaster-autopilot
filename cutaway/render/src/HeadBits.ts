@@ -59,7 +59,7 @@ function sidesOf(head: THREE.Object3D): Sides {
 }
 export function farSide(head: THREE.Object3D, cam: THREE.Camera) {
   const q = sidesOf(head); if (!q.ears.length && !q.chins.length) return;
-  FV.setFromMatrixPosition(cam.matrixWorld); head.worldToLocal(FV); const a = Math.atan2(FV.x, FV.z), u = Math.min(Math.abs(a), Math.PI - Math.abs(a)), far = a > 0 ? -1 : 1, ear = smooth(u, 0.2, 0.36), burn = 1 - smooth(u, 0.08, 0.24);
+  FV.setFromMatrixPosition(cam.matrixWorld); head.worldToLocal(FV); const a = Math.atan2(FV.x, FV.z), u = Math.min(Math.abs(a), Math.PI - Math.abs(a)), far = a > 0 ? -1 : 1, ear = smooth(u, 0.2, 0.36), burn = 1 - smooth(u, 0.075, 0.095);   // la patilla, casi de golpe: a medio bajar era un pincho con puntitos de tinta
   for (const e of q.ears) { const k = Math.sign(e.x) === far ? ear : 0; e.m.position.x = e.x * (1 - 0.28 * k); e.m.updateMatrix(); e.m.updateMatrixWorld(true); }
   for (const m of q.chins) shapeChin(m.geometry, far < 0 ? burn : 1, far > 0 ? burn : 1);
 }

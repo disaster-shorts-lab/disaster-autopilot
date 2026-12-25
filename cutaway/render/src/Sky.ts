@@ -8,6 +8,7 @@
  *    · NUBES de tres tonos con seis siluetas, a tamaño de verse enteras, que se mueven despacio; con lluvia y tormenta, un techo de nubes colgando por capas y rayos en zigzag.
  *  Todo se dibuja en el infinito (profundidad 1): queda detrás de cualquier casa o loma y la bruma de la distancia no lo apaga. Es función pura del tiempo. */
 import * as THREE from "three";
+import { storyMoon } from "./Kin";
 
 export type SkyMode = "day" | "sunset" | "night" | "rain" | "storm" | "snow";
 export type SkySpec = { top: string; bottom: string; seed: number; text?: string; astro?: boolean };
@@ -158,7 +159,7 @@ export function buildSky(spec: SkySpec) {
     st.forEach(([e, c], i) => { U.es.value[i] = e; U.cs.value[i].set(c); }); if (night && w) U.cs.value.forEach((c) => c.multiplyScalar(0.72));
     U.uT.value = t; U.uFlash.value = flash; U.uStars.value = night && !w ? 1 : mode === "sunset" && !w ? 0.0 : 0; U.uCir.value = odd || w ? 0 : mode === "day" ? 0.5 : mode === "sunset" ? 0.55 : 0.2; U.cCir.value.set(mode === "day" ? "#ffffff" : mode === "sunset" ? "#ffc9a8" : "#3a559f");
     // sol y luna
-    const f = new THREE.Vector3(); aim.getWorldDirection(f); U.uAz.value = Math.atan2(f.x, -f.z) / RAD; const astro = spec.astro !== false && !odd && !w && !NO_ASTRO.test(spec.text ?? ""), low = mode === "sunset", at = (x: number, y: number) => dir.set(x, y, 0.5).unproject(aim).sub(aim.getWorldPosition(new THREE.Vector3())).normalize();
+    const f = new THREE.Vector3(); aim.getWorldDirection(f); U.uAz.value = Math.atan2(f.x, -f.z) / RAD; const astro = spec.astro !== false && !odd && !w && !NO_ASTRO.test(spec.text ?? "") && !(mode === "night" && storyMoon()), low = mode === "sunset", at = (x: number, y: number) => dir.set(x, y, 0.5).unproject(aim).sub(aim.getWorldPosition(new THREE.Vector3())).normalize();
     U.oK.value = !astro ? 0 : night ? 3 : low ? 2 : mode === "day" && r(3) < 0.72 ? 1 : 0;
     if (U.oK.value) {
       if (low) { const az = U.uAz.value, side = r(4) < 0.5 ? -1 : 1, put = (s: number) => dir.set(Math.sin((az + s * 5.4) * RAD), Math.tan(2.1 * RAD), -Math.cos((az + s * 5.4) * RAD)).normalize(); put(side); if (clear && !clear(dir)) { put(-side); if (!clear(dir)) put(side); } }

@@ -215,7 +215,7 @@ function sideGround(A: O, k: O, stand: number, seed: number, kind: SurfaceKind) 
 export type SurfaceKind = "moon" | "roof" | "paved" | "path" | "grass" | "sand" | "snow" | "dirt" | "court" | "floor" | "none";
 export function surfaceOf(text: string, indoor: boolean, ground?: number, floor?: number): SurfaceKind {
   if (/openocean|oceanrace|oceanlose/i.test(text)) return "none";   // en alta mar no hay alcantarillas ni grietas (24-12-2026)
-  if (/(?:^|[^a-z])moon(?:[^a-z]|$)|lunar/i.test(text)) return "moon";   // en la Luna no hay alcantarillas ni rayas pintadas
+  if (/surface of the moon|lunar (surface|base|lander)|^(toon_)?moon(?![a-z])|walk(ing|s)? on the moon|\bmoon base\b/i.test(text)) return "moon";   // en la Luna no hay alcantarillas ni rayas pintadas. Solo en la de verdad: «con una pata en la luna» llenó de cráteres una azotea (25-12-2026)
   if (!indoor && /rooftop|\broof\b|cruise ?ship|\bdeck\b/i.test(text)) return "roof";   // en una azotea o la cubierta de un barco, tampoco
   if (/pickleball/i.test(text)) return "none";   // la pista de pickleball pinta su propio suelo reglamentario: sin calcomanía de «pista» (arco de baloncesto) delante
   // pista pintada solo donde se juega: ni juzgados («COURTroom»), ni bares («dRINK»), ni la guarida del jefe final o el rodeo («ARENA»)

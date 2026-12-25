@@ -453,3 +453,9 @@ compartidos y seguidores por vídeo.
   bostezar o taparse la cara; apretados (> <) al gritar al cielo, tirar con fuerza o frotárselos; de par en par al no dar crédito; un guiño con el pulgar. Nunca en los dos primeros
   fotogramas de un plano ni cerrados todo el plano, y las reacciones con ojos propios (saltones, dólares, corazones) mandan.
 - **El lado lejano de la cara es una sola línea** (`HeadBits.farSide`): al girarla, la oreja y la patilla de ese lado se esconden antes de quedar en una esquirla.
+- **Rayas de velocidad** (`Smear.ts`): una mano que va deprisa de verdad (más de 3 m/s) deja tres rayas blancas en punta por donde ha pasado, un instante. Nunca al andar ni en gestos tranquilos.
+- **Interiores dibujados** (`RoomPaint.ts`): tablas anchas con su canto y sus clavos, baldosas con dos brillos en diagonal, moqueta con rayitas; y la pared según el sitio: papel de rayas o de
+  rombos en una casa, ladrillos sueltos en un bar o un garaje, franja pintada en una clínica o un colegio, friso de madera en lo demás. También en las salas con su propio suelo. A 512 puntos
+  por metro (la medida del personaje en pantalla): menos se ve borroso al lado de su línea.
+- **Lo que crece, solo donde hay tierra**: ni matas ni flores encima de una calle, un aparcamiento o una acera puestos sobre el campo.
+- **Una sola luna**: si en la historia la luna es un objeto o se dice que no está, el cielo de noche no pone otra en todo el vídeo (`Kin.ownsMoon`). Los cráteres, solo en la superficie de la Luna.

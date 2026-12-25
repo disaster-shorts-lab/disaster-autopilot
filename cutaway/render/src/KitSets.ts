@@ -19,7 +19,7 @@ import { finishRoom, roomFinish, type RoomFinish } from "./KitSurfaces";
 import { clayFigure } from "./ClayFigures";
 import { billGeo } from "./Hair";
 import { dress, surfaceOf } from "./Dressing";
-import { finishPlainRoom, deckFloor, floorKind, softGreen } from "./Ground";
+import { finishPlainRoom, finishWall, deckFloor, floorKind, softGreen } from "./Ground";
 import { frondGeo, leafShape, puff, puffGeo, rockGeo } from "./FxShapes";
 import { anyCar, buildCar } from "./Cars";
 import { snowCaps } from "./Snow";
@@ -179,7 +179,8 @@ function build(A: O, p: KitPlace, name: string, z0: number, hx: number) {
       // de noche, por la ventana se ve la noche (25-12-2026: «dark kitchen at midnight, moonlit window» con sol y césped)
       if (has("cel_look") && /\bnight\b|midnight|moonlit|\b(1[12]|[1-5]) ?a\.?m\b/i.test(p.desc ?? "") && !p.props.some((q) => q[0] === "night_window")) winX.forEach((x) => { const g = k.group(x, 0, z0 + 0.08); g.userData.air = true; nightWindow(k, g, { hole: true, snow: /christmas|snow|santa|winter/i.test(p.desc ?? "") }); });
       // 24-12-2026: las salas CON ventanas se quedaban sin acabado y su suelo llevaba la textura de la calle (tierra con manchas de dos metros, losas de hormigón con grietas)
-      if (has("clay_depth") && !p.floorTex && (fl.material as O).isMeshStandardMaterial && back && (back.material as O).isMeshStandardMaterial) finishPlainRoom(back, fl, hex(p.floor, 0xd8c8a8), 2 * hx + 3, wh, floorSize[0], floorSize[1]);
+      if (has("clay_depth") && !p.floorTex && (fl.material as O).isMeshStandardMaterial && back && (back.material as O).isMeshStandardMaterial) finishPlainRoom(back, fl, hex(p.floor, 0xd8c8a8), 2 * hx + 3, wh, floorSize[0], floorSize[1], `${p.name} ${p.desc ?? ""}`);
+      else if (has("cel_look") && p.floorTex && back && (back.material as O).isMeshStandardMaterial) finishWall(back, 2 * hx + 3, wh, `${p.name} ${p.desc ?? ""}`);
     } else {
       const back = k.box(2 * hx + 3, wh, 0.3, wall, 0, wh / 2, z0, 0.05);
       const finish = has("clay_depth") ? roomFinish(p) : undefined;
@@ -187,8 +188,8 @@ function build(A: O, p: KitPlace, name: string, z0: number, hx: number) {
         finishRoom(finish, back, fl, 2 * hx + 3, wh, A.ROOMS[name].ceil, floorSize);
       } else if (has("clay_depth") && !p.floorTex && p.size !== "arena" && (fl.material as O).isMeshStandardMaterial && (back.material as O).isMeshStandardMaterial) {
         // sin acabado propio: suelo de madera/baldosa/linóleo/moqueta y pared con matices y friso (Ground.ts, 20-12-2026)
-        finishPlainRoom(back, fl, hex(p.floor, 0xd8c8a8), 2 * hx + 3, wh, floorSize[0], floorSize[1]);
-      }
+        finishPlainRoom(back, fl, hex(p.floor, 0xd8c8a8), 2 * hx + 3, wh, floorSize[0], floorSize[1], `${p.name} ${p.desc ?? ""}`);
+      } else if (has("cel_look") && p.floorTex && p.size !== "arena" && p.finish !== "plain" && (back.material as O).isMeshStandardMaterial) finishWall(back, 2 * hx + 3, wh, `${p.name} ${p.desc ?? ""}`);
     }
     k.box(2 * hx, 0.14, 0.04, A.shade(wall, 0.7), 0, 0.07, z0 + 0.17, 0.005);   // rodapié
     if (!deep) {   // la pared nunca lisa: cuadros y un reloj donde no hay ventana ni mueble alto
@@ -770,7 +771,7 @@ export const PROPS: Record<string, PropFn> = {
     for (let i = 0; i < 40; i++) { const a = i * 2.39996, yy = 1 - (2 * (i + 0.5)) / 40, rr = Math.sqrt(1 - yy * yy);
       const m = k.ball(0.07, cols[i % cols.length], 1.27 * rr * Math.cos(a), 1.27 * yy, 1.27 * rr * Math.sin(a), bg); m.material = A.T(cols[i % cols.length], 0.95); sp.push(m); }
     k.ups.push((t: number) => { sp.forEach((m: O, j: number) => { m.scale.setScalar(0.6 + 0.6 * Math.max(0, Math.sin(t * 5 + j * 1.7))); }); }); },
-  billboard_tower(A, k, x, z, ry, o) { const w = o.w ?? 8, h = o.h ?? 24, g = G(k, x, z, ry, "building"); PZ.screenTower(k, g, w, h, C(o, "c", 0x3a3e4a), (o.seed ?? 0) + 3);
+  billboard_tower(A, k, x, z, ry, o) { const w = o.w ?? 8, h = o.h ?? 24, g = G(k, x, z, ry, "building"); PZ.screenTower(k, g, w, h, C(o, "c", 0x3a3e4a), (o.seed ?? 0) + 3, has("cel_look") && (o.screens as unknown[] | undefined)?.length === 0);
     const ts = (o.screens as string[][] | undefined) ?? [["SALE"], ["NEW!"]]; const cols = ["#d6262e", "#2a6ad6", "#ffd23a", "#ff3ad0", "#3ad06a"];
     ts.forEach((t, i) => { const sh = Math.min(5, (h - 4) / ts.length - 0.6); const l = A.label(k, t, w - 0.6, sh, cols[(i + (o.seed ?? 0)) % 5], "#ffffff", 0, 0, 0, 0, true); const y = o.low === false ? h - 2 - i * (sh + 0.6) - sh / 2 : 3.2 + i * (sh + 0.6) + sh / 2; l.removeFromParent(); l.position.set(0, y, 3.32); g.add(l); screenArt(A, k, g, i + (o.seed ?? 0) * 2, w - 0.6, sh, y, 3.2, hex(cols[(i + (o.seed ?? 0)) % 5], 0xd6262e)); PZ.screenFrame(A, k, g, w - 0.6, sh, y, 3.2, hex(cols[(i + (o.seed ?? 0) + 2) % 5], 0xffd23a)); });   // pantallas desde abajo: se ven en un plano vertical
     if (o.ball) { const b = k.ball(1.2, 0xd8dce4, 0, h + 2.4, 0, g); b.material = A.T(0xd8dce4, 0.5); k.cyl(0.15, 0.15, 2.4, 0x6a6e76, 0, h + 1.0, 0, g, 8); } },

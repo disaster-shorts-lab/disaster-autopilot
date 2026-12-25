@@ -13,6 +13,10 @@ export function kin(a: string, b: string): boolean {
 }
 /** Lo que `b` le pone al lado, ¿ya estaba en `a`? (Sin nada al lado, también vale.) */
 export function seen(a: string, b: string): boolean { if (a === b) return true; const A = new Set((P.get(a)?.props ?? []).filter(near).map(key)); return (P.get(b)?.props ?? []).filter(near).every((q) => A.has(key(q))); }
+/** ¿En la historia sale la luna como objeto (la empuja el gato, la guardan en casa) o se dice que ya no está? Entonces el cielo de noche no pone otra en todo el vídeo (25-12-2026: Rocco acababa de salvarla
+ *  y en el plano siguiente había una segunda arriba). La enciende Episode.tsx con todos los sitios del vídeo. */
+export const ownsMoon = (bg: string | undefined): boolean => { const p = bg ? P.get(bg) as (Place & { desc?: string }) | undefined : undefined; return !!p && (/"moon"|"big_moon"|"full_moon"/.test(JSON.stringify(p.props ?? [])) || /\bno moon\b/i.test(p.desc ?? "")); };
+let STORY_MOON = false; export const setStoryMoon = (v: boolean) => { STORY_MOON = v; }, storyMoon = () => STORY_MOON;
 /** Palabras de la cabeza: la barba, el pájaro que vive en ella, las lágrimas… se enseñan de cerca. Las del segundo grupo, solo si lleva algo puesto. */
 const FACE = /\b(beard|mustache|moustache|haircut|bald|face|crying|cry|tears?|smiles?|smiling|nose|ears?|teeth|tooth|mouth|tongue|wrinkles?)\b/i, TOP = /\b(hat|cap|crown|wig|nest|bird|helmet|antlers|halo)\b/i;
 export const heady = (said: string | undefined, hat: boolean): boolean => !!said && (FACE.test(said) || (hat && TOP.test(said)));

@@ -49,9 +49,10 @@ console.log(JSON.stringify(G));""", 'export * as FX from "./FxShapes";')
 @needs_node
 def test_lo_que_crece_delante_no_llega_a_sus_zapatos():
     """Matas y flores de primer término: de pie, y en pantalla siempre por debajo de los pies del protagonista."""
-    d = _node("""const res = {}; for (const n of ["farm", "backyard", "park", "hikingtrail", "golf"]) { const name = "toon_" + n, b = R.SETS[name](), c = b.cam ?? null, P = new THREE.PerspectiveCamera(), V = new THREE.Vector3(), M = new THREE.Matrix4(), f = R.fitPerson(name, 0.33), S = R.camDef(name); R.poseCamera(P, S, 0, f.dy, 0); P.updateMatrixWorld();
+    d = _node("""const res = {}; for (const n of ["farm", "backyard", "park", "hikingtrail", "golf", "drvshop", "gtvgov", "lateroad", "cancurb", "drivethru", "cannight"]) { const name = "toon_" + n, b = R.SETS[name](), c = b.cam ?? null, P = new THREE.PerspectiveCamera(), V = new THREE.Vector3(), M = new THREE.Matrix4(), f = R.fitPerson(name, 0.33), S = R.camDef(name); R.poseCamera(P, S, 0, f.dy, 0); P.updateMatrixWorld();
   const feet = V.set(0, 0, f.Z).project(P).y; let n2 = 0, worst = -9; b.s.traverse((o) => { if (!o.isInstancedMesh || !o.userData.decor) return; o.geometry.computeBoundingBox(); const top = o.geometry.boundingBox.max.y; if (top < 0.1) return; for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, M); const p = new THREE.Vector3().setFromMatrixPosition(M), k = new THREE.Vector3().setFromMatrixScale(M).y; if (p.z < f.Z + 0.6 || p.z > f.Z + 4 || Math.abs(p.x) > 2.7) continue; n2++; worst = Math.max(worst, new THREE.Vector3(p.x, top * k, p.z).project(P).y - feet); } }); res[n] = [n2, worst]; } console.log(JSON.stringify(res));""")
     assert d["farm"][0] >= 6 and d["golf"][0] <= 8, d   # en un campo de juego, casi nada
+    assert all(d[n][0] == 0 for n in ("drvshop", "gtvgov", "lateroad", "cancurb", "drivethru", "cannight")), d   # ni una flor en el asfalto, aunque alrededor haya campo
     for n, (k, worst) in d.items():
         assert not k or worst < 0.045, (n, worst)   # como mucho, a la altura de la suela
 
@@ -135,3 +136,32 @@ def test_el_lado_lejano_de_la_cara_es_una_sola_linea():
     assert all(q["back"] == [-0.29, 0.29] for q in d.values())
     toon = read("Toon3D.tsx")
     assert "heads.forEach((h) => farSide(h, c))" in toon and toon.index("heads.forEach((h) => farSide(h, c))") < toon.index("heads.forEach(sidesBack)")
+
+
+@needs_node
+def test_cada_interior_lleva_la_pared_de_lo_que_es():
+    """RoomPaint.ts: papel en las casas, ladrillos en un bar o un garaje, franja pintada en una clínica o un colegio; y el mismo sitio, siempre la misma."""
+    d = _node("""const W = (a, s = 5) => MOD.RP.wallStyle(a, s); console.log(JSON.stringify({ casa: [0, 1, 2].map((s) => W("den cozy living room", s)), bar: W("bar dive bar"), clinica: W("dentist office"), cole: W("classroom school"), oficina: W("office open plan"), otra: W("den cozy living room", 1) }));""", 'export * as RP from "./RoomPaint";')
+    assert set(d["casa"]) == {"stripes", "diamonds", "plain"} and d["bar"] == "bricks" and d["clinica"] == d["cole"] == "band" and d["oficina"] == "plain" and d["otra"] == d["casa"][1]
+    rp, gr, kit, toon = read("RoomPaint.ts"), read("Ground.ts"), read("KitSets.ts"), read("Toon3D.tsx")
+    assert "S = 2048" in rp and "ROOM_M = 4, WALL_M = 5" in rp and "ClampToEdgeWrapping" in rp   # nítido a la distancia del personaje; por encima de 5 m, lisa
+    assert 'has("cel_look") ? drawnFloor(kind) : floorTexture(kind)' in gr
+    assert kit.count("finishWall(back") == 2   # también las salas con su propio suelo de tablas o de cuadros
+    assert "indoorFloors(k, name)" in toon and "/garage|carwash|stash/" in toon   # y los interiores hechos a mano: ninguna cafetería con losas de la calle
+
+
+@needs_node
+def test_la_luna_de_la_historia_no_se_repite_en_el_cielo():
+    """Rocco salva la luna que empujaba el gato y en el plano siguiente había otra en el cielo; y «con una pata en la luna» llenaba de cráteres la azotea."""
+    d = _node("""const K = MOD.KN, S = MOD.DR.surfaceOf; const st = MOD.SK, sky = (on) => { K.setStoryMoon(on); return K.storyMoon(); };
+console.log(JSON.stringify({ own: ["toon_catmoon", "toon_catdark", "toon_catyawn", "toon_moon", "toon_campsite", undefined].map((n) => K.ownsMoon(n)), flag: [sky(true), sky(false)], suelo: [S("catmoon a rooftop at night, the cat sits on the ledge with one paw on the moon", false, 0x2a2e48, 0x4a4e62), S("moon surface of the Moon: grey dust with craters", false, 0xa8a8ae), S("toon_moon", false, 0xa8a8ae), S("cdlmoon surface of the Moon with a lunar lander", false, 0xb8bcc4)] }));""", 'export * as KN from "./Kin"; export * as DR from "./Dressing"; export * as SK from "./Sky";')
+    assert d["own"] == [True, True, False, False, False, False] and d["flag"] == [True, False]
+    assert d["suelo"] == ["roof", "moon", "moon", "moon"]
+    assert "setStoryMoon(p.scenes.some(" in read("Episode.tsx") and '!(mode === "night" && storyMoon())' in read("Sky.ts")
+
+
+@needs_node
+def test_ninguna_torre_lisa_detras_del_titular():
+    d = _node("""const b = R.SETS.toon_catyawn(); let lit = 0; b.s.traverse((o) => { if (o.isMesh && o.material?.color?.getHex && [0xffe2a0, 0xffc870].includes(o.material.color.getHex())) lit += o.geometry.attributes.position.count; }); console.log(JSON.stringify({ lit }));""")
+    assert d["lit"] > 1500, d
+    assert "front = false" in read("Pieces3.ts") and "?.length === 0)" in read("KitSets.ts")

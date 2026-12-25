@@ -18,10 +18,12 @@ import { cartoonShoe } from "./Shoes";
 import { PAINT_GLSL, paintUniforms } from "./Paint";
 import { cartoonEar, chinBeard, curvedPatch, farSide, sidesBack } from "./HeadBits";
 import { setPoseAlias } from "./Attitudes";
+import { buildSmears } from "./Smear";
+import { ROOM_M, drawnFloor } from "./RoomPaint";
 import { CEL_INK_GLSL, castLight, castMaterials, celLines, installCel, keepIds, paintMask, softMaterial } from "./Cel";
 import { cloudRing, farBackdrop, farKind, paintedSky } from "./ClaySky";
 import { foreGround, surfaceOf } from "./Dressing";
-import { groundKind, groundMaterial } from "./Ground";
+import { floorKind, groundKind, groundMaterial } from "./Ground";
 import { paintPlate } from "./Art";
 import * as HP from "./HandProps";
 import { cueArms, cueMood, hash, headNod, listenNod, headTilt, idle, noise, seedOf, swell, talkGesture, warp } from "./Natural";
@@ -94,7 +96,14 @@ const T = (c: number, emissive = 0) => { const k = `${c}-${emissive}`; if (!mats
   ? new THREE.MeshStandardMaterial({ color: mute(c), roughness: 0.62, metalness: 0, emissive: emissive ? c : 0x000000, emissiveIntensity: emissive })
   : new THREE.MeshToonMaterial({ color: c, gradientMap: grad(), emissive: emissive ? c : 0x000000, emissiveIntensity: emissive })); return mats.get(k)!; };
 /** Suelo grande con detalle (Ground.ts): solo con el acabado clay; si no hay lienzo de verdad (pruebas en Node), el material liso de siempre. */
-const groundMat = (c: number, w: number, d: number): THREE.Material => { const b = T(c); return (LOOK === "clay" && b instanceof THREE.MeshStandardMaterial && groundMaterial(b, mute(c), c, w, d)) || b; };
+const groundMat = (c: number, w: number, d: number): THREE.Material => { const b = T(c), g = LOOK === "clay" && b instanceof THREE.MeshStandardMaterial && groundMaterial(b, mute(c), c, w, d); if (g) g.userData.street = c; return g || b; };
+/** 25-12-2026: en los interiores hechos a mano, el suelo de un color liso llevaba la textura de la calle (losas de hormigón con grietas en una cafetería). Lleva el dibujado que le toca por su color; el
+ *  garaje y el túnel de lavado sí son de hormigón. */
+function indoorFloors(k: { s: THREE.Scene }, name: string) {
+  if (!has("cel_look") || /garage|carwash|stash/.test(name)) return;
+  k.s.traverse((o) => { const x = o as THREE.Mesh, m = x.material as THREE.MeshStandardMaterial | undefined, raw = m?.userData?.street as number | undefined; if (raw === undefined || !m?.map) return; const t = drawnFloor(floorKind(raw)); if (!t) return;
+    const g = (x.geometry as THREE.PlaneGeometry).parameters, q = m.clone(), u = t.clone(); u.needsUpdate = true; u.repeat.set(g.width / ROOM_M, g.height / ROOM_M); q.map = u; x.material = q; });
+}
 /** Cristal de las ventanas de las casas: material propio (no el compartido del color) para que de noche se encienda solo él (Atmos.ts). */
 let WINM: THREE.Material | null = null;
 const WIN = () => { if (!WINM) { WINM = (T(0x9fd8ff) as THREE.Material).clone(); WINM.userData.nightLit = true; } return WINM; };
@@ -756,7 +765,7 @@ function scatter(k: Kit, gc: number, stand: number, near: number, free: THREE.Bo
       const petals = tip(mergeGeos([0, 1, 2, 3, 4].map(petal))), eye = tip(new THREE.SphereGeometry(0.025, 8, 6).translate(0, 0, 0.012) as THREE.BufferGeometry), stem = new THREE.CylinderGeometry(0.0075, 0.009, 0.17, 5); stem.translate(0, 0.085, 0);
       [0xffffff, 0xffd23a, 0xff9ad0].forEach((c, i) => { const q: [number, [number, number], number, number, number, number, boolean, number, number] = [40, [0.95, 1.5], 70 + i * 13, 1, 0, 0.15, true, 75, 1.7]; put(petals, c, ...q); put(eye, i === 1 ? 0xe8862a : 0xffb62a, ...q); put(stem, 0x4f8f3c, ...q); });
       // …y delante, a los pies de la imagen, unas matas con sus flores (25-12-2026: eran dibujos planos en el suelo y parecían huevos fritos). Nacen lo bastante cerca de la cámara para que ni la más alta llegue a sus zapatos
-      if (groundKind(gc) === "grass" && !/football|golf|soccer|baseball|ballfield|stadium|gridiron/i.test(name)) { const sd = Math.abs(Math.round(gc % 97)) + name.length * 7, at: [number, number, number][] = []; [[-1.75, 1.25], [1.5, 1.05], [-0.7, 1.9], [2.05, 2.0], [0.75, 2.5], [-2.2, 2.6]].forEach(([x, z], i) => { if (rnd(sd + i * 3) < 0.72) at.push([x + 0.5 * (rnd(sd + i) - 0.5), near + z + 0.3 * rnd(sd + i + 9), rnd(sd + i * 5)]); });
+      if (groundKind(gc) === "grass" && !/football|golf|soccer|baseball|ballfield|stadium|gridiron/i.test(name)) { const sd = Math.abs(Math.round(gc % 97)) + name.length * 7, at: [number, number, number][] = []; [[-1.75, 1.25], [1.5, 1.05], [-0.7, 1.9], [2.05, 2.0], [0.75, 2.5], [-2.2, 2.6]].forEach(([x, z], i) => { const X = x + 0.5 * (rnd(sd + i) - 0.5), Z = near + z + 0.3 * rnd(sd + i + 9); if (rnd(sd + i * 3) < 0.72 && !free.some((b) => X > b.min.x - 0.1 && X < b.max.x + 0.1 && Z > b.min.z - 0.1 && Z < b.max.z + 0.1)) at.push([X, Z, rnd(sd + i * 5)]); });   // nunca encima del asfalto, la acera o una alfombra puestos sobre el campo (25-12-2026: flores en mitad del aparcamiento)
         const sow = (geo: THREE.BufferGeometry, c: number, L: number[][]) => { if (!L.length) return; const im = new THREE.InstancedMesh(geo, softMaterial(T(c)), L.length), M = new THREE.Matrix4(), Q = new THREE.Quaternion(), e = new THREE.Euler(); L.forEach(([x, z, sc, ry], i) => im.setMatrixAt(i, M.compose(new THREE.Vector3(x, 0, z), Q.setFromEuler(e.set(0, ry, 0)), new THREE.Vector3(sc, sc, sc)))); im.receiveShadow = true; im.userData.decor = true; k.s.add(im); };
         sow(bush, shade(gc, 0.8), at.map(([x, z, u]) => [x, z, 0.6 + 0.25 * u, u - 0.5])); sow(bush, shade(gc, 1.12), at.map(([x, z, u]) => [x + 0.1 + 0.08 * u, z + 0.05, 0.42 + 0.2 * u, 0.4 - u]));
         const fl = at.flatMap(([x, z, u], i) => Array.from({ length: 2 + (i + sd) % 3 }, (_, j) => [x + (j - 1) * 0.13 + 0.09 * (rnd(sd + i * 9 + j) - 0.5), z + 0.06 + 0.12 * rnd(sd + i * 4 + j), 0.75 + 0.3 * rnd(sd + i + j * 3), (rnd(i + j) - 0.5) * 0.9, (i + sd) % 3] as number[]));
@@ -975,7 +984,7 @@ function camera(k: Kit, name: string): Built {
     if (c) throw new Error(`${name}: a los ${tt} s ${c}`);
   }
   k.ups.forEach((u) => u(0)); k.s.updateMatrixWorld(true);
-  if (indoor) { ROOM_NAME = toonBase(name); completeRoom(k, ROOMS[toonBase(name)] ?? ROOMS.toon_living); }
+  if (indoor) { indoorFloors(k, name); ROOM_NAME = toonBase(name); completeRoom(k, ROOMS[toonBase(name)] ?? ROOMS.toon_living); }
   // Acabado: niebla de distancia del color del horizonte, colinas lejanas y detalle del suelo (solo exteriores).
   if (!indoor) {
     const gnd = k.s.children.find((o) => o.userData.ground !== undefined) as THREE.Mesh | undefined;
@@ -3531,6 +3540,8 @@ export const HELD_AT = new THREE.Vector3(); let heldOn = false, heldEats = false
  *  comiendo, la hamburguesa se quedaba en la cadera en la otra mano mientras el puño vacío subía a la boca (23-12-2026). */
 export const RIGHT_HAND = new Set(["eat", "drink", "phone", "give", "grab", "write", "throw", "thumbs_up", "salute", "punch"]);
 const aliasOf = (s: string) => POSE_ALIAS[s] ?? s; setPoseAlias(aliasOf);
+/** Sin trazos de movimiento en las manos: al andar y correr los brazos se balancean todo el rato, y tumbado, sentado o colgado no se mueven deprisa. */
+const TRAIL_OFF = new Set(["walk", "run", "lie", "sit", "hang", "ready", "kneel", "write"]);
 /** De qué lado sale el signo de la cara: lejos de la mano que levanta (24-12-2026: el «#@!» le tapaba el dedo con el que señalaba). */
 export function signSide(pose: string, fx: number): number { const ps = aliasOf(pose), r = RIG[ps], base = fx > 0.5 ? -1 : 1; if (!r) return base; const R = r[2] > 95, L = r[0] > 95 && ps !== "scream";
   if (R && L) return base * 1.5;   // con los dos brazos en alto, por fuera de la mano
@@ -5729,6 +5740,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ titleRows = 2, again, known, lapse
   // Segunda tanda de dibujos (19-12-2026 19:14, «mete todo»): estela de velocidad, nube de humo, cosas que se rompen, vehículos,
   // cartel en la mano y tele con el chiste
   const speed = useMemo(() => e3 ? buildSpeed(b.s, e3.root) : null, [b, e3]);
+  const smears = useMemo(() => has("cel_look") ? buildSmears(b.s) : null, [b]);   // trazos detrás de las manos que van deprisa (Smear.ts)
   // Tercera tanda (19:35): estrellas de mareo, símbolos sobre la cabeza, grieta en el suelo, fuegos artificiales y objeto lanzado
   const dizzy = useMemo(() => buildDizzy(b.s), [b]);
   const ema = useMemo(() => buildEmanata(b.s, OUTSET), [b]);
@@ -6067,7 +6079,8 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ titleRows = 2, again, known, lapse
       pickAt = null; pickLow = 1;
       if (hero.pose === "grab" && hero.prop && !insert) { const tops = (b.s.userData.tops ??= surfTops(b.s)) as THREE.Box3[]; pickAt = nearestTop(tops, w1.X, w1.Z); if (pickAt) pickLow = PICK_TABLE_BEND; }
       faceShot = move === "face" && !insert;
-      setAsleep(person?.pose === "sleep" || (fxKind === "zzz" && (POSE_ALIAS[String(posed.pose)] ?? posed.pose) === "lie")); headsBack(e3.root); e3.pose(second ? { ...posed, mute: true } : posed, t, mouth, w1.X, w1.Z); setAsleep(false); setLieAcross(false); faceShot = false; pivot = new THREE.Vector3(w1.X, 1.0, w1.Z);
+      setAsleep(person?.pose === "sleep" || (fxKind === "zzz" && (POSE_ALIAS[String(posed.pose)] ?? posed.pose) === "lie")); const at3 = w1, body3 = (dt: number) => { headsBack(e3.root); e3.pose({ ...posed, ...(second ? { mute: true } : {}), ...(dt ? { bt: posed.bt - dt } : {}) }, t - dt, mouth, at3.X, at3.Z); }, trail3 = !!smears && !insert && !ride && !hero.pole && !TRAIL_OFF.has(aliasOf(String(posed.pose)));
+      if (trail3) smears!.past(1, e3.root, body3); body3(0); if (trail3) smears!.here(1); setAsleep(false); setLieAcross(false); faceShot = false; pivot = new THREE.Vector3(w1.X, 1.0, w1.Z);
       if (bedAt) e3.root.position.y += bedAt.y;
       fitSeat(seat, e3.root, undefined, undefined, posed.pose === "stand_up");
       if (ride && person?.ride && !insert) { const c = Math.min(1, bt / 0.5); e3.root.position.y += ride.lift * (ride.climb ? c * c * (3 - 2 * c) : 1); }
@@ -6180,7 +6193,8 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ titleRows = 2, again, known, lapse
       const takes = !!hero && hero.pose === "give" && !!hero.prop && !m2.prop && !insert;   // le están dando algo: lo recibe
       const toast2 = !!hero && hero.pose === "cheer" && DRINKS.has(hero.prop ?? "") && DRINKS.has(m2.prop ?? "") && !insert && hero.bt < TOAST_S;
       const p2 = toast2 ? { ...p2a, pose: "give" } : takes ? { ...p2a, pose: hero!.bt < GIVE_AT + GIVE_HOLD ? "give" : "talk", prop: hero!.bt >= GIVE_AT ? hero!.prop : undefined } : p2a;
-      headsBack(e2.root); e2.pose(second ? p2 : { ...p2, mute: true }, t, mouth2, w2.X, w2.Z); cartoonPass(e2.root, p2, t, rigFor); takePass(e2.root, p2.take, p2.bt, t); bellyPass(e2.root, insert ? undefined : p2.belly, p2.bt, t, p2.pose); hatPass(e2.root, insert ? undefined : p2.hat, p2.bt); uprightProps(e2.root, t);
+      const at2 = w2, body2 = (dt: number) => { headsBack(e2.root); e2.pose({ ...p2, ...(second ? {} : { mute: true }), ...(dt ? { bt: p2.bt - dt } : {}) }, t - dt, mouth2, at2.X, at2.Z); }, trail2 = !!smears && !insert && !person2?.ride && !TRAIL_OFF.has(aliasOf(String(p2.pose)));
+      if (trail2) smears!.past(2, e2.root, body2); body2(0); if (trail2) smears!.here(2); cartoonPass(e2.root, p2, t, rigFor); takePass(e2.root, p2.take, p2.bt, t); bellyPass(e2.root, insert ? undefined : p2.belly, p2.bt, t, p2.pose); hatPass(e2.root, insert ? undefined : p2.hat, p2.bt); uprightProps(e2.root, t);
       e2.root.rotation.z = hero?.pose === "shake" && hero.gap !== undefined && w1 && !insert ? -(Math.sign(w2.X - w1.X) || 1) * rocked("shake", hero.bt) : 0;   // le sacuden (24-12-2026)
       if (!person?.ride && person2?.ride) { ride?.update(!insert, w2.X, w2.Z, p2.turn ?? 0, 0); if (ride && !insert) e2.root.position.y += ride.lift; }
       fitSeat(seat2, e2.root, undefined, undefined, p2.pose === "stand_up");
@@ -6359,6 +6373,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ titleRows = 2, again, known, lapse
     // 21-12-2026: lo que la cámara tiene pegado o la envuelve (un árbol en un giro, una viga del ático con la grúa) no sale en este
     // fotograma (truco de rodaje): si no, el plano cercano lo corta y media pantalla se ve negra. Nunca paredes, suelos ni personajes.
     c.updateMatrixWorld(); for (const o of camBlockers(b.s, c.position, [e3.root, pov.g, ...(e2 ? [e2.root] : [])])) if (o.visible) { o.visible = false; stOcc.push(o); }
+    smears?.draw(c);
     if (sid) { const q = insert ? null : (person ? headSpot(c, e3.root) : null) ?? (person2 && e2 ? headSpot(c, e2.root) : null); setHead(sid, q ? { cv: ref.current, ...q } : null); }   // 25-12-2026: el círculo, la estrella y los golpes, centrados en su cara
     if (CAVITY) {
       const p = pRef.current ??= makePost(W * Qr(), H * Qr());
