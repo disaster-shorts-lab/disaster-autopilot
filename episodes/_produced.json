@@ -2156,6 +2156,33 @@
         "tiktok": "6b2be07b371954722004d663",
         "youtube": "https://youtube.com/shorts/09qjLn-7_6s"
       }
+    },
+    {
+      "id": "2026-12-25-one-screw-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 0,
+      "render": {
+        "qa": "passed",
+        "duration_s": 34.63,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 85.7
+      },
+      "scheduled_at": "2026-12-25T14:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok"
+        ],
+        "youtube_via": null,
+        "due_at": "2026-12-25T13:00:00.000Z",
+        "publish_run": 0
+      },
+      "note": "Producción automática (GitHub) 14:00. QA superado (34.63 s, -14.6 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
+      "lane": "test",
+      "prueba": true
     }
   ],
   "series_pending": []
