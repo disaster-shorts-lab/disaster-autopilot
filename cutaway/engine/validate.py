@@ -1840,6 +1840,10 @@ def validate(ep: dict) -> list[str]:
             errs.append("style infographic: al menos el 60 % de las escenas deben ser kind info")
     if ep.get("music", "dread") not in SPEC["music"]:
         errs.append(f"music '{ep.get('music')}' no existe ({', '.join(SPEC['music'])})")
+    if ep.get("tune") is not None:
+        from .comedy_music import tunes
+        if ep.get("music") != "comedy" or ep["tune"] not in tunes():
+            errs.append(f"tune «{ep['tune']}»: solo con music comedy y una de: {', '.join(sorted(tunes()))}")
     src = {s.get("id") for s in ep["sources"]}
     for s in ep["sources"]:
         if not str(s.get("url", "")).startswith("https://"):

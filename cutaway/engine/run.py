@@ -487,7 +487,14 @@ def produce(ep_path: Path, out: Path, voice_mode: str = "auto", do_render: bool 
 
     from video_engine import music
 
-    music_wav = music.write_track(tl["duration_s"] + 0.5, out / "music.wav", ep.get("music", "pursuit" if ep.get("style") == "infographic" else "dread"), sorted(set(tl["cuts_s"] + info_beat_times(tl))))   # infografía: música con pulso y acentos en cada titular
+    music_wav = None
+    if ep.get("music") == "comedy":   # música de dibujos (25-12-2026); si faltara la pieza, la de suspense de siempre
+        from cutaway.engine import comedy_music
+        music_wav = comedy_music.write(tl["duration_s"] + 0.5, out / "music.wav", str(ep.get("tune") or ""), str(ep["episode_id"]))
+        log.log("comedy_music", tune=ep.get("tune") or comedy_music.pick(str(ep["episode_id"])), ok=music_wav is not None)
+    if music_wav is None:
+        style_m = ep.get("music", "pursuit" if ep.get("style") == "infographic" else "dread")
+        music_wav = music.write_track(tl["duration_s"] + 0.5, out / "music.wav", "mystery" if style_m == "comedy" else style_m, sorted(set(tl["cuts_s"] + info_beat_times(tl))))   # infografía: música con pulso y acentos en cada titular
     if ep.get("loop"):   # final en bucle (18-12-2026): el final de la música se funde con su principio
         loop_music(music_wav, tl["duration_s"])
     sfx_wav = None
