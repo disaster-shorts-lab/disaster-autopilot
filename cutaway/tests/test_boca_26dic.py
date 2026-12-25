@@ -154,3 +154,14 @@ def test_un_objeto_de_mano_que_no_existe_se_rechaza():
 
 def test_no_parpadea_dos_veces_seguidas(js):
     src = (RENDER / "src/ClayEyes.ts").read_text(encoding="utf-8"); assert "taken?.some((q) => Math.abs(q - s) < 0.55)" in src and "blinkAt(t, fx, ps?.map(" in src
+
+
+# ---------------------------------------------------------------- parpadeos y saltos en un vídeo hecho
+def test_el_buscador_encuentra_un_parpadeo_y_un_salto_y_no_se_queja_de_lo_que_se_mueve():
+    import importlib.util
+    pytest.importorskip("cv2"); f = Path(__file__).resolve().parents[2] / "scripts/dev/parpadeos.py"
+    if not f.exists(): pytest.skip("solo en el repo del motor")
+    sp = importlib.util.spec_from_file_location("parpadeos", f); P = importlib.util.module_from_spec(sp); sp.loader.exec_module(P)
+    F = np.full((40, P.H, P.W, 3), 90, np.uint8)
+    for t in range(40): F[t, 200:260, 10 + 3 * t:40 + 3 * t] = 200      # algo que anda: ni una cosa ni la otra
+    assert not P.find(F); F[12, 60:120, 60:120] = 250; F[25:, 300:360, 120:200] = 20; r = P.find(F); kinds = {(k, t) for k, t, *_ in r}; assert kinds == {("parpadeo", 12), ("salto", 25)}, r

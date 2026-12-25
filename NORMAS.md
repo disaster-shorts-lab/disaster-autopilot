@@ -561,3 +561,5 @@ Todo esto sale solo en los vídeos de humor con `"music": "comedy"`; el guion so
 - **Enseñar lo que lleva en la mano (`cam: "prop"`) es enseñar su cara y la cosa, las dos enteras** (`Framing.thingAndFace`), entre el titular y los subtítulos. Nunca media cara cortada por el borde.
 - **Un objeto de mano que no existe se rechaza al validar** (antes salía la mano vacía). La lista: `python3 -m cutaway.engine.catalogo`.
 - **Lo que se enseña de cerca tiene que estar dibujado para verse de cerca**: con su canto, sus tornillos, su botón. Un disco con dos bolas vale para la pared del fondo, no para un `insert`.
+- **El subtítulo no parpadea** (`ClayCaptions.HOLD_GAP`): si la palabra siguiente o el corte está a menos de tres décimas, se queda; solo se apaga en una pausa de verdad. Y entra con el plano, no tres fotogramas después.
+- **Buscar parpadeos y saltos en un vídeo hecho**: `python3 scripts/dev/parpadeos.py final.mp4 hoja.jpg` saca lo que cambia un solo fotograma y vuelve, y lo que aparece de golpe sin que haya corte.

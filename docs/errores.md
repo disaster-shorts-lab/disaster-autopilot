@@ -270,3 +270,4 @@ vídeo por bueno, repasar la lista entera.
 | 26-12 | De cerca, la alarma de humo era un polígono con dos bolas y el timbre, dos discos; en el salón había cápsulas de colores en vez de libros | `smoke_alarm` y `doorbell_door` redibujados (KitSets), `bookshelf` en `living()` |
 | 26-12 | Dos parpadeos seguidos en un cuarto de segundo: el del final de la frase y uno al azar | `ClayEyes.blinkAt(…, taken)` |
 | 26-12 | Un `prop` que no existe («letter», «colander») sacaba la mano vacía sin que nada avisara | `validate._hand_rules`; `test_un_objeto_de_mano_que_no_existe_se_rechaza` |
+| 26-12 | El subtítulo se apagaba de uno a nueve fotogramas y volvía, de quince a cuarenta y seis veces por vídeo (y siempre tres fotogramas en cada corte) | `ClayCaptions.captionAt` (`HOLD_GAP`: aguanta hasta la palabra siguiente y entra con el plano); `test_clay_captions`; se busca con `scripts/dev/parpadeos.py` |
