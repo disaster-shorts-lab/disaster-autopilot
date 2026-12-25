@@ -2258,7 +2258,7 @@ def _hand_rules(ep: dict, errs: list[str]) -> None:
                 if p and p not in any_hand_prop():
                     near = sorted(q for q in any_hand_prop() if words(q) & words(p) or p[:4] == q[:4])
                     errs.append(f"escena {sc.get('id')}: el objeto de mano «{p}» no existe y la mano sale vacía" + (f" (parecidos: {', '.join(near)})" if near else "")
-                                + "; una carta, un recibo o una nota: `prop: \"paper\"`. Todos: python3 -m cutaway.engine.catalogo")
+                                + ". Todos: python3 -m cutaway.engine.catalogo")
 
 
 def _snd_rules(ep: dict, errs: list[str]) -> None:
@@ -2369,6 +2369,12 @@ def _toks(x) -> set[str]:
 PAPER_IS = {"note": "note", "receipt": "receipt bill invoice check", "letter": "letter notice mail contract lawsuit", "fine": "fine ticket citation", "list": "list"}
 
 
+# …y lo que lleva en la mano, con los nombres que le da un guion (Props27.ts, 26-12-2026)
+HAND_IS = {"parcel": "package box delivery mail", "letter": "mail envelope notice contract", "receipt": "bill invoice check", "ticket": "fine citation", "list": "resolutions", "note": "message", "bouquet": "flowers flower roses rose", "car_keys": "keys key",
+           "frying_pan": "pan skillet", "tumbler": "cup", "snow_shovel": "shovel", "dumbbell": "weights weight", "teddy": "bear", "controller": "game", "laptop": "computer", "champagne": "glass drink", "champagne_bottle": "bottle",
+           "tissues": "tissue kleenex", "party_horn": "horn noisemaker", "leaf_blower": "blower", "flashlight": "light torch", "toilet_paper": "roll", "smartphone": "phone", "tv_remote": "remote", "trash_bag": "trash garbage", "gift": "present"}
+
+
 def _place_words(bg: str) -> set[str]:
     global _PLACE_WORDS
     if _PLACE_WORDS is None:
@@ -2415,6 +2421,7 @@ def _visible_words(v: dict, beats: list[dict]) -> set[str]:
         walk(b)
         for m in _mascots(b):   # lo que lleva puesto también se ve (26-12-2026: «I wore a tie» con la corbata puesta)
             out |= _OUTFIT_WORDS.get(str((m.get("outfit") or {}).get("kind")) if isinstance(m.get("outfit"), dict) else "", set())
+            out |= _toks(HAND_IS.get(str(m.get("prop") or ""), ""))
         bg = str(b.get("bg") or v.get("bg") or "")
         out |= _place_words(bg)
         st = str(b.get("stage") or b.get("shows") or "").split(":")[0]
