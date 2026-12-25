@@ -170,7 +170,8 @@
        }
       ],
       "on": "work",
-      "bg": "toon_dayoffice"
+      "bg": "toon_dayoffice",
+      "sting": false
      },
      {
       "head": "IN",
@@ -185,7 +186,8 @@
        }
       ],
       "on": "pajamas",
-      "bg": "toon_dayoffice2"
+      "bg": "toon_dayoffice2",
+      "sting": false
      }
     ]
    }
@@ -242,7 +244,8 @@
        "pj_mom",
        "pj_guy",
        "pj_gal"
-      ]
+      ],
+      "sting": "tada"
      },
      {
       "head": "THURSDAY FOR",
@@ -335,7 +338,8 @@
        }
       ],
       "on": "Monday",
-      "bg": "toon_daysqr"
+      "bg": "toon_daysqr",
+      "sting": "dun"
      }
     ]
    }
@@ -690,7 +694,8 @@
       ],
       "on": "remember",
       "bg": "toon_dayroom",
-      "nudge": false
+      "nudge": false,
+      "sting": "intriga"
      }
     ]
    }

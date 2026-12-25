@@ -73,3 +73,9 @@ def test_objetos_y_piezas_nuevos_del_26():
     for name in ("suitcase", "tennis_ball", "calendar_bite"):
         assert f"{name}: t(" in things and f'"{name}"' in TOON
     assert "wash_candy(A, k" in KIT and "export function washCandy" in (SRC / "Pieces11.ts").read_text(encoding="utf-8")
+
+
+def test_la_perrera_suena_a_perrera_y_un_ascenso_es_bueno():
+    from cutaway.engine import ambience, score
+    assert ambience.kind_of("toon_dgshel")[0] == "kennel" and ambience.kind_of("toon_dgwin")[0] == "fair"
+    assert score.GOOD.search("PROMOTED") and "hired|promot" in (SRC / "InfoScene.tsx").read_text(encoding="utf-8")

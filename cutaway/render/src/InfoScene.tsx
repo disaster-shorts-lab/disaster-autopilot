@@ -59,7 +59,7 @@ export const STAMP_PAPER = 0.9, STAMP_CH = 90;   // opacidad del papel y ancho p
 const Stamp: React.FC<{ text: string; bt: number; at?: { x: number; y: number; h: number } | null }> = ({ text, bt, at }) => {
   const spot = stampSpot(at);
   const u = clamp((bt - 0.15) / 0.16), sc = u < 1 ? 2.6 - 1.6 * EASE.inOut(u) : 1 + 0.08 * Math.exp(-(bt - 0.31) * 9) * Math.cos((bt - 0.31) * 40);
-  const ok = /approv|pass|ok|accept|hired|winner|legal/i.test(text), col = ok ? "#1f9a46" : "#d6262e", tx = text.toUpperCase().slice(0, 14);
+  const ok = /approv|pass|ok|accept|hired|promot|winner|legal/i.test(text), col = ok ? "#1f9a46" : "#d6262e", tx = text.toUpperCase().slice(0, 14);
   const w = Math.max(360, tx.length * STAMP_CH + 110), fit = Math.min(1, (SW - 110) / (w * 0.8));   // el marco abarca todas las letras y el sello entero cabe en pantalla
   return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g transform={spot ? `translate(${spot.x},${spot.y}) rotate(-12) scale(${sc * 0.8 * spot.k * fit})` : `translate(${SW / 2},${OVER_BAND_Y - 12}) rotate(-12) scale(${sc * 0.8 * fit})`} opacity={bt < 0.15 ? 0 : Math.min(1, u * 3)}>
     {/* papel bajo la tinta (23-12-2026, «WRONG HOUSE» sobre la casa nevada no se leía): el sello se lee sobre cualquier fondo */}

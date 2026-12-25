@@ -375,7 +375,8 @@
        }
       ],
       "on": "right",
-      "bg": "toon_lchouse2"
+      "bg": "toon_lchouse2",
+      "sting": "fail"
      }
     ]
    }
@@ -743,7 +744,8 @@
         "from": "MOM",
         "msg": "AND EGGS"
        }
-      ]
+      ],
+      "sting": "fail"
      }
     ]
    },

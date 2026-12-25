@@ -99,7 +99,8 @@
        }
       ],
       "on": "fifteen",
-      "bg": "toon_fifhall"
+      "bg": "toon_fifhall",
+      "sting": "arpa"
      }
     ]
    },
@@ -234,7 +235,8 @@
       ],
       "on": "jacket",
       "bg": "toon_fifhall",
-      "vista": 1.1
+      "vista": 1.1,
+      "sting": "dun"
      },
      {
       "head": "IT'S 9 FEET",
@@ -710,7 +712,8 @@
        }
       ],
       "on": "Army",
-      "bg": "toon_fifarmy"
+      "bg": "toon_fifarmy",
+      "sting": "tada"
      },
      {
       "head": "SHE MAKES THEM",
@@ -891,7 +894,8 @@
       ],
       "on": "great",
       "bg": "toon_fifpod",
-      "chart": "up"
+      "chart": "up",
+      "sting": false
      }
     ]
    }
@@ -961,7 +965,8 @@
        }
       ],
       "on": "back",
-      "bg": "toon_fifroad2"
+      "bg": "toon_fifroad2",
+      "sting": "fail"
      }
     ]
    }

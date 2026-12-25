@@ -137,7 +137,8 @@
        }
       ],
       "on": "who",
-      "bg": "toon_lidkit"
+      "bg": "toon_lidkit",
+      "sting": "dun"
      },
      {
       "head": "JUST THE",
@@ -407,7 +408,8 @@
        }
       ],
       "on": "talk",
-      "bg": "toon_lidtalk"
+      "bg": "toon_lidtalk",
+      "sting": "tada"
      },
      {
       "head": "THE OTHER MOM",
@@ -761,7 +763,8 @@
       ],
       "on": "Gary",
       "bg": "toon_lidgary",
-      "insert": "actor"
+      "insert": "actor",
+      "sting": "dun"
      },
      {
       "head": "HE'S HAVING",
@@ -861,5 +864,5 @@
  ],
  "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal",
  "comment_hook": "¿Quién hace mejor el jamón, tu madre o la vecina?; Gary es el nieto que nunca iba a ver a la vecina",
- "tune": "tango"
+ "tune": "bolero"
 }

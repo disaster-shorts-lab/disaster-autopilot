@@ -396,7 +396,8 @@
       ],
       "on": "pictures",
       "bg": "toon_slpics",
-      "insert": "polaroid"
+      "insert": "polaroid",
+      "sting": "tada"
      }
     ]
    }
@@ -581,7 +582,8 @@
        }
       ],
       "on": "cries",
-      "bg": "toon_slcry"
+      "bg": "toon_slcry",
+      "sting": "amor"
      }
     ]
    }

@@ -48405,7 +48405,7 @@
    "side": "#80a0b8",
    "floor": "#7a8290",
    "name": "ofcboard",
-   "desc": "meeting room, a big screen says MARKET RESEARCH",
+   "desc": "office meeting room, a big screen with the title of his report",
    "props": [
     [
      "big_screen",
@@ -48910,7 +48910,7 @@
    "floor": "#7a8290",
    "windows": true,
    "name": "ofcdave",
-   "desc": "Dave, the only human, smiles with his coffee",
+   "desc": "the office: Dave, the only human, smiles with his mug",
    "props": [
     [
      "desk_pc",
@@ -52178,7 +52178,7 @@
     ]
    ],
    "name": "slkitch",
-   "desc": "somebody's kitchen, a hole in the wall with his silhouette, a mom with a taco stares",
+   "desc": "somebody's kitchen, a hole in the wall with his silhouette, a mom with her dinner in her hand stares",
    "props": [
     [
      "hole_wall",
@@ -52261,7 +52261,7 @@
     ]
    ],
    "name": "sltaco",
-   "desc": "the kitchen, the mom yells because her taco is gone",
+   "desc": "the kitchen, the mom yells because her dinner is gone",
    "props": [
     [
      "hole_wall",
@@ -54491,7 +54491,7 @@
    ],
    "horizon": "#dff1ff",
    "name": "dgshow",
-   "desc": "a dog show ring with a white fence, a sign and rosettes",
+   "desc": "a dog show at the county fair, a ring with a white fence, a sign and rosettes",
    "props": [
     [
      "dog_ring",
@@ -54541,7 +54541,7 @@
    ],
    "horizon": "#dff1ff",
    "name": "dgrun",
-   "desc": "the dog show, the other dogs run in circles",
+   "desc": "the dog show at the county fair, the other dogs run in circles",
    "props": [
     [
      "dog_ring",
@@ -54616,7 +54616,7 @@
    ],
    "horizon": "#dff1ff",
    "name": "dgwin",
-   "desc": "the dog show, the judge gives him the trophy",
+   "desc": "the dog show at the county fair, the judge gives him the trophy",
    "props": [
     [
      "dog_ring",
@@ -57527,7 +57527,7 @@
    "side": "#cfdae2",
    "floor": "#d8dce2",
    "name": "lcmilk",
-   "desc": "close-up of the milk fridge, it glows like an altar",
+   "desc": "supermarket aisle, the milk case glows like a treasure",
    "props": [
     [
      "milk_fridge",
@@ -57567,7 +57567,7 @@
    "side": "#cfdae2",
    "floor": "#d8dce2",
    "name": "lcright",
-   "desc": "the milk fridge glows on his right with a green arrow on top",
+   "desc": "supermarket aisle, the milk case glows on his right with a green arrow on top",
    "props": [
     [
      "milk_fridge",
