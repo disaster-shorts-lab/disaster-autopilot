@@ -2197,7 +2197,7 @@
       "id": "2026-12-25-hold-the-door-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "published",
       "render_run": 0,
       "render": {
         "qa": "passed",
@@ -2214,7 +2214,16 @@
         ],
         "youtube_via": null,
         "due_at": "2026-12-25T17:00:00.000Z",
-        "publish_run": 0
+        "publish_run": 0,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent"
+        },
+        "confirm_tries": 1,
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhYRKpkB4Va/",
+          "tiktok": "https://tiktok.com/@mayday.atlas/video/7723287999798086945"
+        }
       },
       "note": "Producción automática (GitHub) 18:00. QA superado (32.23 s, -14.4 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
       "lane": "test",
@@ -2260,7 +2269,7 @@
       "id": "2026-12-25-just-nod-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "published",
       "render_run": 0,
       "render": {
         "qa": "passed",
@@ -2278,7 +2287,18 @@
         ],
         "youtube_via": "direct",
         "due_at": "2026-12-25T20:30:00.000Z",
-        "publish_run": 0
+        "publish_run": 0,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent",
+          "youtube": "direct"
+        },
+        "confirm_tries": 1,
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhYo96-hkSD/",
+          "tiktok": "https://tiktok.com/@mayday.atlas/video/7723341794859076903",
+          "youtube": "https://youtube.com/shorts/djQsS0ZVHj8"
+        }
       },
       "note": "Producción automática (GitHub) 21:30. QA superado (38.67 s, -14.9 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (direct)"
     },
@@ -2286,7 +2306,7 @@
       "id": "2026-12-25-grandma-tv-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "published",
       "render_run": 0,
       "render": {
         "qa": "passed",
@@ -2304,7 +2324,18 @@
         ],
         "youtube_via": "direct",
         "due_at": "2026-12-25T17:57:51.000Z",
-        "publish_run": 0
+        "publish_run": 0,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent",
+          "youtube": "direct"
+        },
+        "confirm_tries": 1,
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhYX-M6hL1C/",
+          "tiktok": "https://tiktok.com/@mayday.atlas/video/7723303383355968807",
+          "youtube": "https://youtube.com/shorts/Xr9F8OFGCNY"
+        }
       },
       "note": "Producción automática (GitHub) 19:00. QA superado (42.93 s, -14.9 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (direct)"
     },
