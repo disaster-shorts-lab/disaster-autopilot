@@ -242,6 +242,8 @@ export function propNamed(gr: Record<string, unknown>[], b: Record<string, unkno
  *  sin objeto propio prueba lo que lleva el otro personaje del beat: un muslo del pavo, una galleta del plato… Solo si no hay nada, hamburguesa. */
 export const TASTE: Record<string, string> = { turkey: "drumstick", cookies: "cookie", ham: "drumstick", fries: "fries", popcorn: "popcorn", hotdog: "hotdog", taco: "taco", sample_tray: "cookie" };
 const tasteOf = (gr: Record<string, unknown>[], g: Record<string, unknown>) => { const o = gr.find((x) => x.type === "mascot" && x !== g && typeof x.prop === "string" && TASTE[x.prop as string]); return o ? TASTE[o.prop as string] : "burger"; };
+/** Por dónde empieza la variedad de gestos de este vídeo (Attitudes.VARIANTS). Igual en Python: foley.variety_seed. */
+export const varietySeed = (b: { head?: string; hi?: string } | undefined): number => [...`${b?.head ?? ""}${b?.hi ?? ""}`].reduce((a, c) => a + c.charCodeAt(0), 0) % 97;
 /** Gestos que solo valen si los hacen los DOS a la vez (24-12-2026): si uno choca los cinco o da la mano, el otro también. */
 const TOGETHER = new Set(["high_five", "handshake"]);
 const person3d = (gr: Record<string, unknown>[], bt: number, grAll?: Record<string, unknown>[]) => {
@@ -249,7 +251,7 @@ const person3d = (gr: Record<string, unknown>[], bt: number, grAll?: Record<stri
   const both = !grAll && gr.find((x) => x !== g0 && x.type === "mascot" && TOGETHER.has(String(x.pose))), g = both ? { ...g0, pose: both.pose } : g0;   // Earl en 3D por defecto en escenarios 3D (Luis, 11-12-2026)
   const mv = g.move as [number, number] | undefined, md = (g.move_s as number) ?? 1.6, k = Math.min(1, Math.max(0, bt / md));
   const fx = mv ? mv[0] + (mv[1] - mv[0]) * (k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2) : ((g.x as number) ?? 0.5);
-  return { fx, pose: (g.pose as string) ?? "stand", mood: (g.mood as string) ?? "smug", prop: (g.prop as string | undefined) ?? ({ drink: "water", eat: tasteOf(grAll ?? gr, g), throw: "ball", phone: "smartphone", call: "smartphone", give: "cash", pay: "cash", write: "notepad", hammer: "hammer" } as Record<string, string>)[String(g.pose)], bt, size: g.size as number | undefined, outfit: g.outfit as Outfit | undefined,
+  return { nth: g._nth as number | undefined, vs: g._vs as number | undefined, fx, pose: (g.pose as string) ?? "stand", mood: (g.mood as string) ?? "smug", prop: (g.prop as string | undefined) ?? ({ drink: "water", eat: tasteOf(grAll ?? gr, g), throw: "ball", phone: "smartphone", call: "smartphone", give: "cash", pay: "cash", write: "notepad", hammer: "hammer" } as Record<string, string>)[String(g.pose)], bt, size: g.size as number | undefined, outfit: g.outfit as Outfit | undefined,
     path: g.path as [number, number][] | undefined, dur: g.move_s as number | undefined, fixed: !!mv,
     take: g.take as string | undefined, belly: g.belly as number | [number, number] | undefined, hat: g.hat as string | undefined, think: g.think as string | undefined, ride: g.ride as string | undefined, scale: typeof g.scale === "number" ? g.scale : undefined, lights: !!g.lights, pole: !!g.pole, holds: !!g.holds, dir: typeof g.dir === "number" ? g.dir : undefined, sign: g.sign as string | undefined,
     pov: !!g.pov, sides: g.sides as { left: string; right: string; talk?: string } | undefined, glance: g.glance as string | undefined,
@@ -480,6 +482,9 @@ function wrap(s: string, max: number): string[] {
   }
   return out;
 }
+
+/** Líneas que ocupa el titular del beat (para saber hasta dónde tapa: Toon3D apaga los letreros que quedan debajo). */
+export const titleRows = (b: InfoBeat): number => (b.pre ? wrap(b.pre.toUpperCase(), 22).length : 0) + (b.head ? wrap(b.head.toUpperCase(), 14).length : 0) + (b.hi ? wrap(b.hi.toUpperCase(), 14).length : 0);
 
 const Line: React.FC<{ s: string; size: number; color: string; q: number; i: number; light?: boolean }> = ({ s, size, color, q, i, light }) => {
   const k = EASE.out(clamp(q * 1.6 - i * 0.18));
@@ -1175,14 +1180,14 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
   const timed = cutFix() && v.bg?.startsWith("toon_");
   // estado heredado por beat: etiqueta, fondo, suelo y gráfico persisten hasta que otro beat los cambia
   const st = useMemo(() => {
-    let tag = v.tag, bg = v.bg ?? "navy", ground = !!v.ground, gr: G[] = [], runStart = 0, gAt = 0, gPrev: G[] = [];
+    let tag = v.tag, bg = v.bg ?? "navy", ground = !!v.ground, gr: G[] = [], runStart = 0, gAt = 0, gPrev: G[] = []; const used: Record<string, number> = {}, vs = varietySeed(beats[0]);
     return beats.map((b, k) => {
       const raw = k === 0 ? 0 : (b.at ?? (dur * k) / beats.length);
       const at = timed ? onFrame(raw, fps) : raw;
       if (b.tag !== undefined) tag = b.tag || undefined;
       if (b.bg) bg = b.bg; if (b.ground !== undefined) ground = b.ground;
       const prev = gr;
-      if (b.graphic !== undefined) { gPrev = gr; gr = asList(b.graphic); gAt = at; }   // un gráfico heredado sigue su animación, no la reinicia
+      if (b.graphic !== undefined) { gPrev = gr; gr = asList(b.graphic).map((g) => (g.type as string) !== "mascot" ? g : { ...g, _vs: vs, _nth: (used[`${isCast(g.who)}|${g.pose}`] = (used[`${isCast(g.who)}|${g.pose}`] ?? -1) + 1) }); gAt = at; }   // un gráfico heredado sigue su animación, no la reinicia
       const sameType = gr.length && prev.length && gr[0].type === prev[0].type && !(gr[0] as G).fresh;
       if (!sameType && b.graphic !== undefined) runStart = at;
       return { b, at, tag, bg, ground, gr, prev: b.graphic !== undefined ? prev : gPrev, gAt, runStart, changed: b.graphic !== undefined && !sameType };
@@ -1252,7 +1257,7 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
   const hero0 = person3d(cur.gr, worldT - cur.gAt + (lead0 || cutLead));   // action_open: el gesto ya está completo en el fotograma 0
   // movimiento de dibujos (19-12-2026): la pose nueva sale desde la del beat anterior (o desde estar de pie), con muelle
   const prevKit = prv ? person3d(prv.gr, 0)?.outfit?.kind : undefined;
-  const hero = hero0 ? { ...hero0, don: !!hero0.hat && !shot?.extra && DON.test(saysOf(cur.b as Record<string, unknown>)) || undefined, from: (prv ? person3d(prv.gr, 0)?.pose : undefined) ?? "stand", fromBt: prv && prv.bg === cur.bg ? worldT - prv.gAt : undefined,   // el gesto anterior, tal como iba (Body.blended)
+  const hero = hero0 ? { ...hero0, don: !!hero0.hat && !shot?.extra && DON.test(saysOf(cur.b as Record<string, unknown>)) || undefined, from: (prv ? person3d(prv.gr, 0)?.pose : undefined) ?? "stand", fromNth: prv ? person3d(prv.gr, 0)?.nth : undefined, fromBt: prv && prv.bg === cur.bg ? worldT - prv.gAt : undefined,   // el gesto anterior, tal como iba (Body.blended)
     poof: prv && (hero0.outfit?.kind ?? "") !== (prevKit ?? "") ? bt : undefined } : hero0;   // ¡puf! al cambiar de traje
   const anchor = cover && hero && camMove !== "face"
     ? personOnSet(cur.bg, worldT, cur.b.extras?.length ? 0.5 : hero.fx, personSize(cur.gr)) : null;
@@ -1269,7 +1274,7 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
     </svg>
     {/* escenarios 3D de dibujos: lienzo transparente entre el cielo (SVG de detrás) y los personajes (SVG de delante) */}
     {prv && prv.bg !== cur.bg && xfade < 1 && prv.bg.startsWith("toon_") && !camMove ? <Toon3D name={prv.bg} t={t} shot={k - 1} named={saysOf(prv.b as Record<string, unknown>)} size={personSize(prv.gr)} person={person3d(prv.gr, t - prv.gAt)} person2={person3d2(prv.gr, t - prv.gAt)} who2={who2Of(prv.gr)} /> : null}
-    {cur.bg.startsWith("toon_") ? <Toon3D wide={overlay2d(cur.b)} lapse={!!(cur.b as { timecard?: string }).timecard} vista={(cur.b as { vista?: number }).vista} punch={!!shot?.extra && (!overlay2d(cur.b) || bandOnly(cur.b))} lowTitle={cur.gr.some((g) => String(g.type) === "mission")} name={cur.bg} t={worldT} shot={shot?.k ?? k} named={saysOf(cur.b as Record<string, unknown>)} insert={shot?.extra ? (setCut ? "auto" : undefined) : (cur.b as { insert?: string }).insert} extras={(cur.b as { extras?: string[] }).extras} move={camMove} bt={slowmo ? bt : Math.max(0, worldT - cur.at)} bd={nextAt - cur.at} size={personSize(cur.gr)} person={hero} person2={((q) => { if (!q) return q; const q0 = prv ? person3d2(prv.gr, worldT - prv.gAt) : undefined; return { ...q, from: q0?.pose ?? "stand", fromBt: q0 && prv!.bg === cur.bg ? q0.bt : undefined }; })(person3d2(cur.gr, worldT - cur.gAt + (lead0 || cutLead)))} who2={who2Of(cur.gr)} weather={(cur.b as { weather?: string }).weather} tod={(cur.b as { time_of_day?: string }).time_of_day} lights={(cur.b as { lights?: string }).lights} door={(cur.b as { door?: string }).door} egg={(v as { egg?: { kind: string; seed: number } }).egg} grade={tbc && bt >= 0.35 ? "sepia" : (cur.b as { grade?: string }).grade} smash={(cur.b as { smash?: string }).smash} fx={(cur.b as { fx?: string }).fx} crowd={(cur.b as { crowd?: string }).crowd} crowdCast={(cur.b as { crowd_cast?: string[] }).crowd_cast} castMark={castNamed(cur.b as Record<string, unknown>)} crowdT={crowdT} ball={(cur.b as { ball?: string }).ball} launch={(cur.b as { launch?: string }).launch} spotlight={!!(cur.b as { spotlight?: boolean }).spotlight} tv={(cur.b as { tv?: string }).tv} stage={(cur.b as { stage?: string }).stage ? { spec: (cur.b as { stage?: string }).stage!, bt: Math.max(0, worldT - cur.at), bd: nextAt - cur.at, partner: (cur.b as { stage_partner?: string }).stage_partner } : undefined} drop={(cur.b as { drop?: string }).drop ? { kind: (cur.b as { drop?: string }).drop!, bt, seed: k * 7 + uid.length } : undefined} burst={burst ? { kind: burst, bt, seed: k * 13 + uid.length } : undefined} opacity={prv && prv.bg !== cur.bg && !camMove ? xfade : 1} /> : null}
+    {cur.bg.startsWith("toon_") ? <Toon3D titleRows={noTitles ? 0 : titleRows(cur.b)} wide={overlay2d(cur.b)} lapse={!!(cur.b as { timecard?: string }).timecard} vista={(cur.b as { vista?: number }).vista} punch={!!shot?.extra && (!overlay2d(cur.b) || bandOnly(cur.b))} lowTitle={cur.gr.some((g) => String(g.type) === "mission")} name={cur.bg} t={worldT} shot={shot?.k ?? k} named={saysOf(cur.b as Record<string, unknown>)} insert={shot?.extra ? (setCut ? "auto" : undefined) : (cur.b as { insert?: string }).insert} extras={(cur.b as { extras?: string[] }).extras} move={camMove} bt={slowmo ? bt : Math.max(0, worldT - cur.at)} bd={nextAt - cur.at} size={personSize(cur.gr)} person={hero} person2={((q) => { if (!q) return q; const q0 = prv ? person3d2(prv.gr, worldT - prv.gAt) : undefined; return { ...q, from: q0?.pose ?? "stand", fromBt: q0 && prv!.bg === cur.bg ? q0.bt : undefined }; })(person3d2(cur.gr, worldT - cur.gAt + (lead0 || cutLead)))} who2={who2Of(cur.gr)} weather={(cur.b as { weather?: string }).weather} tod={(cur.b as { time_of_day?: string }).time_of_day} lights={(cur.b as { lights?: string }).lights} door={(cur.b as { door?: string }).door} egg={(v as { egg?: { kind: string; seed: number } }).egg} grade={tbc && bt >= 0.35 ? "sepia" : (cur.b as { grade?: string }).grade} smash={(cur.b as { smash?: string }).smash} fx={(cur.b as { fx?: string }).fx} crowd={(cur.b as { crowd?: string }).crowd} crowdCast={(cur.b as { crowd_cast?: string[] }).crowd_cast} castMark={castNamed(cur.b as Record<string, unknown>)} crowdT={crowdT} ball={(cur.b as { ball?: string }).ball} launch={(cur.b as { launch?: string }).launch} spotlight={!!(cur.b as { spotlight?: boolean }).spotlight} tv={(cur.b as { tv?: string }).tv} stage={(cur.b as { stage?: string }).stage ? { spec: (cur.b as { stage?: string }).stage!, bt: Math.max(0, worldT - cur.at), bd: nextAt - cur.at, partner: (cur.b as { stage_partner?: string }).stage_partner } : undefined} drop={(cur.b as { drop?: string }).drop ? { kind: (cur.b as { drop?: string }).drop!, bt, seed: k * 7 + uid.length } : undefined} burst={burst ? { kind: burst, bt, seed: k * 13 + uid.length } : undefined} opacity={prv && prv.bg !== cur.bg && !camMove ? xfade : 1} /> : null}
     <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}>
       <g transform={in3d ? undefined : `${sway} translate(${SW / 2},${SH / 2}) scale(${push * punch}) translate(${-SW / 2},${-SH / 2})`}>
         {prv && cur.changed && xfade < 1 ? <g transform={in3d ? undefined : `translate(${SW / 2},1000) scale(${1 + 0.12 * xfade}) translate(${-SW / 2},-1000)`}>{draw(prv, 1 - xfade, "o")}</g> : null}

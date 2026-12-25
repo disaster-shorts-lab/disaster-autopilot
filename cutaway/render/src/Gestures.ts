@@ -80,9 +80,9 @@ export function carryOffset(LA: Arm, RA: Arm, inLeft: boolean, p0: THREE.Vector3
   const l = pt(LA, -1, V(0, -baseOf(LA).L2, 0)), r = pt(RA, 1, V(0, -baseOf(RA).L2, 0)); return pt(inLeft ? LA : RA, inLeft ? -1 : 1, p0).sub(l.add(r).multiplyScalar(0.5));
 }
 /** Punto de la cabeza (medidas de la cabeza: boca 0,12; ojos 0,3; visera 0,42; cara en z 0,38) en medidas del tronco. */
-const at = (q: BodyParts, x: number, y: number, z: number) => { q.head.updateMatrix(); return V(x, y, z).applyMatrix4(q.head.matrix); };
+export const at = (q: BodyParts, x: number, y: number, z: number) => { q.head.updateMatrix(); return V(x, y, z).applyMatrix4(q.head.matrix); };
 /** Fija la forma de una mano y hacia dónde mira su palma (`to`, medidas del tronco). */
-function palmTo(q: BodyParts, A: Arm | undefined, to: Grip, dir: THREE.Vector3, big = 1, flex = 0) { const h = A?.el.children.find((c) => LIMB_HANDS.has(c)); if (!h) return; q.torso.updateWorldMatrix(true, false); const d = dir.transformDirection(q.torso.matrixWorld); pinHand(h, { to, palm: [d.x, d.y, d.z], big, ...(flex ? { flex } : {}) }); }
+export function palmTo(q: BodyParts, A: Arm | undefined, to: Grip, dir: THREE.Vector3, big = 1, flex = 0) { const h = A?.el.children.find((c) => LIMB_HANDS.has(c)); if (!h) return; q.torso.updateWorldMatrix(true, false); const d = dir.transformDirection(q.torso.matrixWorld); pinHand(h, { to, palm: [d.x, d.y, d.z], big, ...(flex ? { flex } : {}) }); }
 /** Lo mismo, con la dirección ya en el mundo (gestos a dos). */
 function palmW(A: Arm | undefined, to: Grip, d: THREE.Vector3) { const h = A?.el.children.find((c) => LIMB_HANDS.has(c)); if (h) pinHand(h, { to, palm: [d.x, d.y, d.z] }); }
 export const HUG_STRETCH = 1.5;   // para rodear al otro el brazo da de sí
@@ -94,7 +94,7 @@ const carry = (A: Arm | undefined, sd: number) => set(A, -0.35, sd * 0.12, -0.95
 
 /** Dónde pasa la farola, en medidas del personaje: a la altura de la cara y un palmo por delante. */
 export const POLE_GRIP: [number, number] = [1.5, 0.52];
-type H = { p: GP; q: BodyParts; t: number; bt: number; e: number; mood: string; who: number; open: number };
+export type H = { p: GP; q: BodyParts; t: number; bt: number; e: number; mood: string; who: number; open: number };
 /** Entrada del gesto: 0→1 en 0,28 s, pasándose un poco (los gestos nuevos arrancan ya empezados en el corte: bt > 0). */
 export const enter = (bt: number) => { const u = Math.max(0, bt) / 0.28; return u >= 1.5 ? 1 : 1 - Math.exp(-u * 4.4) * Math.cos(u * 4.6); };
 
@@ -266,7 +266,7 @@ const five = (bt: number) => ({ wind: sm(bt / 0.2) * (1 - sm((bt - 0.28) / 0.12)
 const fold = (bt: number) => { const u = (Math.max(0, bt) % 2.3) / 2.3; return sm((u - 0.42) / 0.12) * (1 - sm((u - 0.86) / 0.12)); };
 
 // ------------------------------------------------------------------ cuerpo entero
-const legs = (q: BodyParts, l: [number, number, number], r: [number, number, number]) => { q.L.hip.rotation.set(l[0], 0, l[1]); q.L.knee.rotation.set(l[2], 0, 0); q.R.hip.rotation.set(r[0], 0, r[1]); q.R.knee.rotation.set(r[2], 0, 0); };
+export const legs = (q: BodyParts, l: [number, number, number], r: [number, number, number]) => { q.L.hip.rotation.set(l[0], 0, l[1]); q.L.knee.rotation.set(l[2], 0, 0); q.R.hip.rotation.set(r[0], 0, r[1]); q.R.knee.rotation.set(r[2], 0, 0); };
 /** Mano al suelo debajo del hombro (salida de velocista, a gatas): `fwd` = cuánto por delante, en metros del mundo. */
 function handToFloor(q: BodyParts, A: Arm | undefined, sd: number, fwd: number, k = 1, lift = 0.05) {
   if (!A?.sh) return; const root = q.body.parent ?? q.body; root.updateWorldMatrix(true, true); const w = A.sh.getWorldPosition(V(0, 0, 0)), f = V(0, 0, 1).transformDirection(q.body.matrixWorld); f.y = 0; f.normalize();
