@@ -1,7 +1,5 @@
 {
  "rounds": {
-  "2026-12-16T16:00:00+01:00": 1,
-  "2026-12-16T18:00:00+01:00": 1,
   "2026-12-18T18:00:00+01:00": 2,
   "2026-12-19T14:00:00+01:00": 1,
   "2026-12-19T16:00:00+01:00": 1,
@@ -10,37 +8,10 @@
   "2026-12-20T18:00:00+01:00": 2,
   "2026-12-21T14:00:00+01:00": 4,
   "2026-12-21T16:00:00+01:00": 2,
-  "2026-12-21T18:00:00+01:00": 4
+  "2026-12-21T18:00:00+01:00": 4,
+  "2026-12-25T18:00:00+01:00": 4
  },
  "fails": {
-  "2026-12-16T16:00:00+01:00": [
-   {
-    "episode": "2026-12-16-stadium-kiss-cam-01-en",
-    "why": "revisión visual: Two overlay headlines are drawn directly on top of each other in frame 5 (0:16) and frame 7 (0:12). · (revisado por gemini/gemini-3.5-flash)"
-   },
-   {
-    "episode": "2026-12-16-stadium-kiss-cam-r2-01-en",
-    "why": "QA NO superado: sin manifest"
-   },
-   {
-    "episode": "2026-12-16-stadium-kiss-cam-r3-01-en",
-    "why": "QA NO superado: sin manifest"
-   }
-  ],
-  "2026-12-17T16:00:00+01:00": [
-   {
-    "episode": "2026-12-17-gas-station-sushi-war-01-en",
-    "why": "QA NO superado: duración 13.6s fuera de 15–180 s"
-   },
-   {
-    "episode": "2026-12-17-gas-station-sushi-war-r2-01-en",
-    "why": "QA NO superado: duración 14.1s fuera de 15–180 s"
-   },
-   {
-    "episode": "2026-12-17-gas-station-sushi-war-r3-01-en",
-    "why": "revisión visual: In frame 10 (0:04), two overlay headlines ('UBER TO AIRPORT' and 'BAGGAGE CLAIM') are drawn directly on top of each other, overlapping and making the text cluttered and unreadable. · (revisado por gemini/gemini-3.5-flash)"
-   }
-  ],
   "2026-12-18T16:00:00+01:00": [
    {
     "episode": "2026-12-18-car-earl-gas-01-en",
