@@ -40,8 +40,9 @@ Registro de mejoras y su estado: documento «Registro de mejoras» del proyecto 
     elige para el beat 0 las poses del momento más fuerte (`punch` + `fall`, no `stand` + `stand`).
   - Cuándo entra la segunda imagen no es norma: medido en los 57 vídeos reales, que cambie antes o después de 1 s no mueve la retención.
   - **Primera frase de 10 palabras como mucho**, y que diga lo que pasa (mejor afirmación que planteamiento).
-  - Los guiones de 95–130 palabras (`length: long`) ya no se planifican: retuvieron 10–20 puntos menos. La duración
-    libre sigue, pero cada frase que no hace avanzar el lío se quita.
+  - **Corregido el 25-12-2026 (sección 18):** el 23-12 se dejó de planificar `length: long` porque los largos retenían 10–20 puntos
+    menos de PORCENTAJE. Mirando segundos vistos y alcance sale lo contrario: los que saltan duran 34–61 s. Lo que sigue valiendo:
+    cada frase que no hace avanzar el lío se quita.
 
 ## 3. Planos
 - Plano normal: personaje ≈ 0,40 del alto (Luis, 22-12-2026 19:35, con antes y después; antes ≈ 1/3): zoom ×1,2 sobre los pies
@@ -66,6 +67,8 @@ Registro de mejoras y su estado: documento «Registro de mejoras» del proyecto 
 
 ## 6. Guion
 - Los guiones los escribe Claude. Sin datos reales nunca (`fact: none`). Sin límite de duración: lo que el guion necesite.
+- **Antes de escribir, lee la sección 18** (25-12-2026): duración de 40–60 s, premisa que le pasa a todo el mundo, algo para comentar,
+  algo para compartir, algo para seguir, y nunca la misma idea en los dos canales.
 - Vídeos de ir fumado (zaza): ojos muy rojos y cara de bobo marcada (`mood: stoned`).
 
 - En la hoja de planos se busca SIEMPRE, sin que Luis lo pida: cabeza bajo el titular, rótulo sobre la cara o el cuerpo, alguien justo
@@ -367,3 +370,55 @@ Registro de mejoras y su estado: documento «Registro de mejoras» del proyecto 
 - **Cada frase con su sitio**: si hay un sitio hecho para lo que pasa en ese plano (la casa que se cae, el sol que sale, la puerta que se cierra), se usa ese y no el de antes
   repetido. `python3 -m cutaway.engine.catalogo <palabra>` los busca. Lo que se nombra y está a un lado, con `"nudge": false`; si es grande, con `"vista": 1.3`.
 - **Dos piezas pegadas no comparten plano**: si dos caras quedan justo en el mismo sitio (el cuerpo del sofá y su brazo), la tinta sale a puntos. Una, 2–4 cm por dentro.
+
+## 18. Lo que hace que un vídeo salte: se ve entero, se comenta, se comparte y se sigue (Luis, 25-12-2026: «impleméntalos»)
+
+Análisis del 25-12-2026 con los ~80 vídeos de Earl por red (Buffer) y YouTube de los dos canales. Vale para los DOS canales, YouTube y pruebas.
+Las recreaciones de virales (`viral_ref`) siguen a su ficha en duración y ritmo; el resto de esta sección también les vale.
+
+**Los datos (para que no se discuta de memoria):**
+- En ~80 vídeos por red: 4 compartidos y 5 comentarios en total. YouTube: 1 suscriptor por cada 2.300 visitas. Instagram: 0 seguidores nuevos.
+- Instagram va a dos velocidades: ~150 visitas o 1.300–1.600. Con menos de 14 s vistos de media, ninguno pasó de 700; con más de 19 s, casi todos saltan.
+- Los de 16–18 s se quedaron TODOS en 140–240 visitas en Instagram. Los que saltaron duran 34–61 s. En YouTube, los tres primeros que
+  rompieron el techo de ~1.000 (23 y 24-12) duran 30, 51 y 61 s.
+- Los que saltan parten de algo que le ha pasado a todo el mundo («told my mom I'm 5 minutes away», «can't cancel the gym», «lost my truck
+  at the tailgate»). Los de absurdo puro desde la primera frase («married a nacho», «ate a glowing mushroom») no saltaron ni una vez en Instagram.
+- La pregunta en la descripción («👇 What would YOU do?») no ha dado un solo comentario.
+
+**18.1 Duración: 40–60 s con historia que escala.** Objetivo 100–160 palabras, o menos palabras con huecos donde solo se ve la acción.
+Nada de vídeos de 16–20 s (menos de ~85 palabras) salvo recreación de un viral mudo. Cada frase sigue teniendo que hacer avanzar el lío:
+más largo es más giros, no más relleno. `validate.advice` avisa por debajo de 85 palabras.
+
+**18.2 Premisa reconocible primero, locura después.** La primera frase es una situación que el espectador ha vivido tal cual (decirle a tu
+madre que ya llegas, intentar darte de baja del gimnasio, no encontrar el coche, el «reply all», la tarjeta que no pasa). El absurdo es la
+CONSECUENCIA y crece giro a giro. Prueba antes de escribir: «¿alguien le mandaría esto a un amigo diciendo "tú"?». Si no, otra premisa.
+
+**18.3 Arranque.** Lo de la sección 2 sigue mandando (fotograma 0 con la situación entera). Además: la frase gancho está escrita en el
+titular desde el fotograma 0 y se entiende sin sonido.
+
+**18.4 Un motivo para COMENTAR dentro del vídeo, no en la descripción.** Cada vídeo lleva al menos uno:
+- detalle escondido (`"easter_egg": "<pieza>"` y, si el plan lo permite, `ending: spot_it`),
+- un final discutible: él toma una decisión que media audiencia defendería y media no, y el vídeo no dice quién tiene razón,
+- un «fallo» a propósito que la gente corrige (una cuenta mal hecha a la vista, un cartel con el nombre mal).
+No vale la pregunta final de dos opciones (Luis dijo que no el 12-12-2026).
+
+**18.5 Un motivo para COMPARTIR.** Al menos 1 de cada 3 vídeos va de un TIPO de persona que todos conocemos («that one friend who…»,
+«your mom when…», «every dad at 3 AM») con las caricaturas y el reparto aprobados (Karen, gym bro, Florida Man, la familia). El titular o la
+primera frase nombra el tipo: es lo que hace que se le mande a alguien.
+
+**18.6 Un motivo para SEGUIR.** Los vídeos sueltos no dan razón para suscribirse:
+- Lo que salte (≥ ×1,5 de la mediana en cualquier red) tiene segunda parte esa misma semana, con «Part 2» en el título.
+- Personajes fijos con su coletilla (`cast: recurring`, `humor.catchphrases`) al menos en 1 de cada 3.
+- El mismo cierre de Earl / de Rocco al final de cada vídeo (pendiente: Luis elige la frase; hasta entonces no se inventa una).
+
+**18.7 Títulos y descripciones.** Como mucho 1 de cada 3 títulos seguidos empieza por «POV:» (todos iguales parecen plantilla y YouTube
+no monetiza el contenido de plantilla). Etiquetas: solo las de `hashtag_sets`; ninguna del canal antiguo de desastres.
+
+**18.8 Los dos canales nunca comparten premisa.** Antes de escribir para un canal se miran los títulos de los últimos 14 días del OTRO
+(`episodes/_produced.json` de cada repo): ni la misma situación (botones del ascensor, perrito de gasolinera, lavado de coches, zaza) ni el
+mismo molde de título. Rocco tendrá formato propio (pendiente de que Luis lo elija); mientras tanto, Rocco = líos de animal en mundo de
+personas (lo que solo le puede pasar a un mapache), Earl = sátira de la vida diaria en EE. UU.
+
+**Cómo se mide:** una norma cada vez no se puede (se aplican juntas porque Luis lo pidió así), así que se compara la semana del 26-12 con
+la del 18 al 24-12 en: segundos vistos y visitas por vídeo (Instagram), % que pasa de 3 s (TikTok), visitas a 48 h (YouTube), comentarios,
+compartidos y seguidores por vídeo.

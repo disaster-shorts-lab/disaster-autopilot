@@ -37,6 +37,15 @@ página con las normas fijas de los dos canales. Manda sobre el texto de cualqui
   Visto y SIN arreglar: letreros del sitio bajo el titular; figurantes cortados por el borde; la gráfica (`chart`) sobre las piernas; papeles de `stage` (reno del juicio) pegados detrás del protagonista; figurante asomando tras la cabeza de Rocco en `toon_porch`; «TO BE CONTINUED» sobre las piernas.
 - Pendiente (no hecho): letrero del sitio asomando bajo el titular en los interiores con `sign`; figurantes cortados por el borde.
 
+## ⭐⭐⭐ QUE SALTEN: `NORMAS.md` §18 (Luis, 25-12-2026: «analiza qué cambiar para que se expandan, se compartan, se comenten… impleméntalos»)
+Análisis con los ~80 vídeos por red: 4 compartidos y 5 comentarios en total; en Instagram los de 16–18 s nunca pasan de 240 visitas y los
+que saltan duran 34–61 s y parten de algo que le pasa a todo el mundo. Normas nuevas para TODO guion (detalle y cifras en `NORMAS.md` §18):
+40–60 s (100–160 palabras), premisa reconocible y el absurdo como consecuencia, algo que comentar DENTRO del vídeo (`easter_egg`, final
+discutible o fallo a propósito, apuntado en `"comment_hook"`), 1 de cada 3 sobre un tipo de persona que se comparte, segunda parte de lo que
+salte, «POV:» como mucho en 1 de cada 3 títulos y nunca la misma premisa en los dos canales. `validate._spread_advice` avisa (no bloquea)
+desde el 26-12. Corrige la retirada de `length: long` del 23-12 (medía % visto, no segundos ni alcance). Pendiente de Luis: frase de cierre
+fija de Earl y de Rocco, formato propio de Rocco, renombrar TikTok e Instagram (`@mayday.atlas`) y cuántos vídeos al día en TikTok.
+
 ## ⭐⭐⭐ TODO LO QUE SE NARRA SE VE, Y SIN DATOS REALES (Luis, 21-12-2026 19:03; norma fija en los DOS canales)
 Luis: «cada cosa que se diga en el guion se vea representada; eso es lo que le da la viralidad… si usas una analogía de un chef y unas
 gambas, que se vea un chef friendo gambas. No tiene que ser todo 3D: gráficos, notas o recetas pueden verse en 2D». Y: «eliminar por
