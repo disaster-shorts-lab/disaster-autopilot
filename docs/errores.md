@@ -190,3 +190,5 @@ vídeo por bueno, repasar la lista entera.
 | 25-12 | La pantalla rota eran pelos blancos y las tarjetas no llevaban la línea de los titulares: parecían de otro programa | `Overlays2D.tsx` |
 | 25-12 | Un almacén, un aeropuerto y un garaje llevaban en el suelo la misma pista con un círculo y un número, como una cancha | `Dressing.floorMarks` por tipo de sitio |
 | 25-12 | «PROFITS» detrás de «ON ZAZA», «Q3 GOALS» detrás de un chat; el logro, encima del REC; «To be continued», debajo del subtítulo | Letreros que se apagan detrás del titular (`TITLE_BOX`, por líneas) y de las tarjetas; `Episode.topBusy` |
+| 25-12 | «It's been to the moon» y el astronauta iba en camiseta con una pecera en la cabeza | `Suits.ts`: con el casco, el traje entero |
+| 25-12 | El policía escribía sin tocar el boli y los dedos de la otra mano atravesaban la libreta | `Hold2.writeOn` |

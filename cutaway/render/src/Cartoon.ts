@@ -9,6 +9,7 @@ import { cloneRig, crownGeo, fireworks, bolts, earSteam, iceBlock, skeleton, spi
 import { has } from "./upgrades";
 import { noise } from "./Natural";
 import { buildHats, skullOf } from "./Hats";
+import { suitPass } from "./Suits";
 import type { Tailor } from "./Roles";
 const MEMO = new WeakMap<THREE.Object3D, Record<string, unknown>>();   // cachés por personaje (fuera de userData: clonable)
 const memo = <T,>(o: THREE.Object3D, k: string, f: () => T): T => { const m = MEMO.get(o) ?? {}; MEMO.set(o, m); if (!(k in m)) m[k] = f(); return m[k] as T; };
@@ -866,6 +867,7 @@ export const HATS = ["cowboy", "chef", "party", "helmet", "grad", "sunglasses", 
 let hatKit: (() => Tailor) | null = null;
 export const setHatKit = (f: () => Tailor) => { hatKit = f; };
 export function hatPass(root: THREE.Object3D, hat: string | undefined, bt: number, don = false) {
+  suitPass(root, hat, hatKit);   // con el casco, el traje entero
   const head = memo(root, "head", () => { let h: THREE.Object3D | null = null; root.traverse((o) => { if (!h && o.userData.head) h = o; }); return h as THREE.Object3D | null; });
   if (!head) return;
   const cap = memo(root, "cap", () => { let c: THREE.Object3D | null = null; head.traverse((o) => { if (!c && o.userData.jig === "hat") c = o; }); return c as THREE.Object3D | null; });

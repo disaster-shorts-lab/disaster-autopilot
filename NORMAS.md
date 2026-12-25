@@ -336,3 +336,6 @@ Registro de mejoras y su estado: documento «Registro de mejoras» del proyecto 
 - **Un letrero del sitio nunca se lee detrás del titular ni de una tarjeta**: se apaga entero, no a medias. Con titular de una línea solo cuenta lo que esa línea tapa.
 - **Las marcas del suelo son las del sitio** (`Dressing.floorMarks`): pasillo amarillo en almacenes y garajes, cenefa en terminales, puntos en la bolera, círculo
   central en una cancha y losetas de goma en un gimnasio.
+- **Quien se pone el casco de astronauta lleva el traje entero** (`Suits.ts`): blanco, guantes, botas, mochila y panel, sea quien sea del reparto. No hace falta `outfit`.
+- **Escribir es escribir** (`Hold2.writeOn`): la libreta en una mano, vuelta hacia el público, y el boli en la otra, renglón a renglón.
+- **Las mascotas también son cabezonas**: perro y gato con la cabeza a escala de la serie; el cuerpo, a su tamaño real.

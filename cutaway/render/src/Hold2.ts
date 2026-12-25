@@ -58,7 +58,7 @@ export const LINE_S = 0.6, PAD_BIG = 1.4;
 export function writeOn(o: THREE.Object3D, arms: [Arm, Arm], t: number, bt: number): void {
   const [LA, RA] = arms, torso = LA.sh?.parent; if (!torso || !RA.sh) return; torso.updateWorldMatrix(true, true); const ts = torso.getWorldScale(V()).x || 1, S = RA.sh.position, z = Math.max(bellyOf(torso, arms, S.y - 0.24) + 0.14, 0.42);
   const f = V(0, 0, 1).transformDirection(torso.matrixWorld), yaw = Math.atan2(f.x, f.z) * 0.62, q = new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.3, yaw, 0.07 + 0.012 * noise(t * 1.1, 4), "YXZ")), C = V(-0.02, S.y - 0.17 + 0.008 * noise(t * 0.8, 8), z);
-  if (!o.userData.s0w) o.userData.s0w = o.scale.x; const s0 = o.userData.s0w as number; o.scale.setScalar(s0 * PAD_BIG); const W = torso.localToWorld(C.clone()); o.parent!.updateWorldMatrix(true, false); o.position.copy(o.parent!.worldToLocal(W.clone())); o.quaternion.copy(o.parent!.getWorldQuaternion(new THREE.Quaternion()).invert()).multiply(q);
+  if (!o.userData.s0w) o.userData.s0w = o.scale.x; const s0 = o.userData.s0w as number; o.scale.setScalar(s0 * PAD_BIG); const W = torso.localToWorld(C.clone());
   const os = s0 * PAD_BIG * (o.parent!.getWorldScale(V()).x || 1), pad = (x: number, y: number, zz: number) => torso.worldToLocal(V(x, y, zz).multiplyScalar(os).applyQuaternion(q).add(W));
   // renglones: los tres se escriben uno detrás de otro y la hoja vuelve a empezar
   const c = (Math.max(0, bt) / LINE_S) % 3.35, i = Math.min(2, Math.floor(c)), u = Math.min(1, (c - i) / 0.82), lines = o.children.filter((m) => m.userData.line !== undefined), pen = o.children.find((m) => m.userData.pen), ly = [0.03, -0.01, -0.05][i], back = Math.max(0, (c - i - 0.82) / 0.18), x = -0.06 + 0.12 * (c < 3 ? u * (1 - back) : 1);
@@ -67,6 +67,7 @@ export function writeOn(o: THREE.Object3D, arms: [Arm, Arm], t: number, bt: numb
   if (pen) { pen.position.copy(tip).addScaledVector(dir, 0.068); pen.quaternion.setFromUnitVectors(UP, dir); }
   const at = tip.clone().addScaledVector(dir, 0.085); handTo(RA, pad(at.x + 0.012, at.y - 0.004, at.z + 0.01), 1, 1, V(0.9, -0.8, -0.2)); const hr = rigOf(RA), n = V(0, 0, 1).applyQuaternion(q); if (hr) pinHand(hr, { to: "grip", palm: [-0.45 - n.x * 0.5, -0.55, -n.z * 0.6] });
   handTo(LA, pad(-0.098, -0.05, -0.022), -1, 1, V(0.9, -0.75, -0.25)); const hl = rigOf(LA), inw = V(1, 0, 0).applyQuaternion(q); if (hl) pinHand(hl, { to: "claw", palm: [inw.x, 0.1, inw.z] });
+  o.parent!.updateWorldMatrix(true, false); o.position.copy(o.parent!.worldToLocal(W.clone())); o.quaternion.copy(o.parent!.getWorldQuaternion(new THREE.Quaternion()).invert()).multiply(q);   // al final: cuelga del antebrazo que escribe, que se acaba de mover
 }
 /** La libreta, cuando ya no se escribe: a su tamaño, con sus renglones y el boli encima. */
 export function padAtRest(o: THREE.Object3D): void {

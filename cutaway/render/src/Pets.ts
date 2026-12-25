@@ -8,6 +8,7 @@
  *  Todo es función del tiempo; el paso de una pose a otra se mezcla en 0,22 s. */
 import * as THREE from "three";
 import { spline } from "./Gait";
+import { has } from "./upgrades";
 
 type O = any; // eslint-disable-line @typescript-eslint/no-explicit-any
 export type PetSpec = { h: number; fur: number; fur2: number; ear: "flop" | "point"; len: number; tail: "wag" | "curl"; collar: number; nose: number };
@@ -125,5 +126,8 @@ export function buildPet(k: O, sp: PetSpec, who: string, T: (c: number) => THREE
   };
   pose({ pose: "stand", bt: 1, fx: 0 }, 0, 0, 0, 0); root.updateMatrixWorld(true);
   root.scale.setScalar(sp.h / new THREE.Box3().setFromObject(root).max.y); root.visible = false;
+  // CABEZONES, COMO TODOS EN LA SERIE (25-12-2026, hoja de mascotas): con la cabeza a escala real, al lado de la gente parecían de otro dibujo y en el móvil no se les veía la cara.
+  // Después de medir: el cuerpo se queda como estaba (y las patas, donde las esperan las piezas del sitio).
+  if (has("cel_look")) { const big = dog ? 1.36 : 1.5; head.scale.setScalar(big); head.position.set(0.06 + 0.05 * (big - 1), 0.2 + 0.17 * (big - 1), 0); }
   return { root, pose };
 }
