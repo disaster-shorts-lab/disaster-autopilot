@@ -269,7 +269,7 @@ export function bunk(k: O, g: O) { [[-0.95, -0.4], [0.95, -0.4], [-0.95, 0.4], [
 // ------------------------------------------------------------------------------------------------ la maleta con una libra de más
 /** Mostrador de facturación con la báscula y su cifra en rojo (o en verde). */
 export function checkinScale(A: O, k: O, g: O, o: O) {
-  k.box(1.7, 1.05, 0.6, 0x2a5a9a, 0.55, 0.525, -0.35, 0.04, g); k.box(1.8, 0.06, 0.7, 0xf4f4f2, 0.55, 1.08, -0.35, 0.02, g); k.box(1.05, 0.16, 0.8, STEEL, -0.95, 0.08, 0.05, 0.03, g); k.box(0.95, 0.03, 0.7, INK, -0.95, 0.17, 0.05, 0.01, g); rod(k, g, [-0.35, 0, -0.3], [-0.35, 1.5, -0.3], 0.035, STEEL); const bad = !o.ok; k.box(0.98, 0.46, 0.1, INK, -0.55, 1.62, -0.26, 0.03, g); tag(A, k, g, [o.text ?? "51 LB"], 0.86, 0.34, "#14141a", bad ? "#ff4a3a" : "#4aff7a", -0.55, 1.62, -0.2, true);
+  k.box(1.7, 1.05, 0.6, 0x2a5a9a, 0.55, 0.525, -0.35, 0.04, g); k.box(1.8, 0.06, 0.7, 0xf4f4f2, 0.55, 1.08, -0.35, 0.02, g); k.box(1.05, 0.16, 0.8, STEEL, -0.95, 0.08, 0.05, 0.03, g); k.box(0.95, 0.03, 0.7, INK, -0.95, 0.17, 0.05, 0.01, g); const dx = o.dx ?? -0.55; rod(k, g, [dx + 0.2, 0, -0.3], [dx + 0.2, 1.5, -0.3], 0.035, STEEL); const bad = !o.ok; k.box(0.98, 0.46, 0.1, INK, dx, 1.62, -0.26, 0.03, g); tag(A, k, g, [o.text ?? "51 LB"], 0.86, 0.34, "#14141a", bad ? "#ff4a3a" : "#4aff7a", dx, 1.62, -0.2, true);
   if (o.bag !== false) suitcase(k, g, -0.95, 0.18, 0.05, 1, o.c ?? 0xe0842a); if (o.focus) { const f = k.group(-0.75, 1.2, 0.1, g); f.userData.dist = 3.3; k.focus = f; }
 }
 export function suitcase(k: O, g: O, x: number, y: number, z: number, s: number, c: number, open = false) {

@@ -1435,6 +1435,10 @@ def _outfit_rules(ep: dict, errs: list[str]) -> None:
                     elif m.get("who") not in (None, "earl", "rocco", "main"):
                         errs.append(f"escena {s.get('id')}: la armadura casera solo la lleva el protagonista")
                     continue
+                if isinstance(o, dict) and o.get("kind") == "bowtie":   # pajarita (25-12-2026): bodas, galas y juicios; la lleva cualquiera
+                    if set(o) - {"kind", "c1"} or not _re.fullmatch(r"#[0-9a-fA-F]{6}", str(o.get("c1", "#000000"))):
+                        errs.append(f"escena {s.get('id')}: outfit bowtie: solo kind y c1 en #rrggbb")
+                    continue
                 if isinstance(o, dict) and o.get("kind") in ("hero", "hero_plus"):   # héroe de videojuego inventado (19-12-2026): capa y cinta
                     if set(o) - {"kind", "c1", "c2"} or any(not _re.fullmatch(r"#[0-9a-fA-F]{6}", str(o.get(c, "#000000"))) for c in ("c1", "c2")):
                         errs.append(f"escena {s.get('id')}: outfit hero: solo kind, c1 (capa) y c2 (cinta) en #rrggbb")
@@ -1760,6 +1764,7 @@ def validate(ep: dict) -> list[str]:
     _face_rules(ep, errs)
     _crowd_rules(ep, errs)
     _snd_rules(ep, errs)
+    _mood_rules(ep, errs)
     _no_facts(ep, errs)
     _outfit_rules(ep, errs)
     _drop_rules(ep, errs)
@@ -2137,6 +2142,21 @@ def _place_people(bg: str) -> int:
     return 99   # escenario hecho a mano: no se sabe, no se bloquea
 
 
+MOODS = ("neutral", "happy", "angry", "sad", "shock", "scared", "smug", "love", "evil", "cry", "disgust", "confused", "bored", "stoned")   # = Acting.MOODS
+
+
+def _mood_rules(ep: dict, errs: list[str]) -> None:
+    """Una cara que no existe («proud», «excited») salía neutra sin avisar (25-12-2026)."""
+    if ep.get("format") != "humor" or str(ep.get("episode_id", ""))[:10] < "2026-12-25":
+        return
+    for sc in ep.get("scenes") or []:
+        for b in ((sc.get("visual") or {}).get("beats") or []):
+            g = b.get("graphic") if isinstance(b, dict) else None
+            for m in g if isinstance(g, list) else [g] if g else []:
+                if isinstance(m, dict) and m.get("type") == "mascot" and m.get("mood") is not None and m["mood"] not in MOODS:
+                    errs.append(f"escena {sc.get('id')}: mood «{m['mood']}» no existe (hay: {', '.join(MOODS)})")
+
+
 def _snd_rules(ep: dict, errs: list[str]) -> None:
     """`snd` del beat (25-12-2026): sonidos sueltos [[nombre, segundo, volumen(, hasta)]] de piece_sounds; `beat_lead`/`hit` no necesitan control."""
     for sc in ep.get("scenes") or []:
@@ -2164,9 +2184,9 @@ def _crowd_rules(ep: dict, errs: list[str]) -> None:
             c = b.get("crowd")
             if c is None:
                 continue
-            act, _, n = str(c).partition(":")
-            if act not in CROWD_ACTS or (n and not (n.isdigit() and 3 <= int(n) <= 40)):
-                errs.append(f"escena {sc.get('id')}: crowd «{c}» no vale (acto: {', '.join(CROWD_ACTS)}; opcional «:n» 3–40)")
+            act, n, face = (str(c).split(":") + ["", ""])[:3]   # «acto:cuántos:cara» (25-12-2026)
+            if act not in CROWD_ACTS or (n and not (n.isdigit() and 3 <= int(n) <= 40)) or (face and face not in MOODS) or str(c).count(":") > 2:
+                errs.append(f"escena {sc.get('id')}: crowd «{c}» no vale (acto: {', '.join(CROWD_ACTS)}; opcional «:n» 3–40 y «:cara» de mood)")
             if not str(b.get("bg") or v.get("bg") or "").startswith("toon_"):
                 errs.append(f"escena {sc.get('id')}: crowd solo en escenarios 3D (toon_)")
             if act == "lineup" and "lineup" not in str(b.get("bg") or v.get("bg") or ""):

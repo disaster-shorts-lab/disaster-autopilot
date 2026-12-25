@@ -117,3 +117,25 @@ def test_la_mano_va_en_la_cara_despues_de_girar_la_cabeza():
 def test_los_sitios_del_25_existen():
     names = {p["name"] for p in json.loads(src("kit_places.json"))["places"]}
     assert {"scrnine", "scrfall", "scrsun", "pulprice", "pulview", "luvpeace", "namtags", "cdlopen"} <= names
+
+
+def test_ningun_sombrero_torneado_del_reves():
+    """El casco del soldado tenía el perfil de arriba abajo: se veía el casco por dentro, con el pelo y la cara delante."""
+    for m in re.finditer(r"lathe\((\[\[[^a-z]+?\]\])", src("Hats.ts")):
+        pts = json.loads(m.group(1))
+        assert not (pts[0][0] == 0 and pts[0][1] > pts[-1][1]), m.group(1)
+
+
+def test_las_caras_son_las_del_motor():
+    got = re.search(r"export const MOODS = \[(.*?)\]", src("Acting.ts")).group(1)
+    assert tuple(re.findall(r'"(\w+)"', got)) == V.MOODS
+    ep = {"format": "humor", "episode_id": "2026-12-25-x-01-en", "scenes": [{"id": "s1", "visual": {"beats": [{"graphic": {"type": "mascot", "mood": "proud"}}]}}]}
+    errs = []; V._mood_rules(ep, errs); assert len(errs) == 1
+
+
+def test_el_grupo_lleva_la_cara_que_pide_la_historia():
+    """Los invitados de la boda salían aburridos mientras el padrino hablaba."""
+    assert "moodTxt ||" in src("Crowd3D.ts")
+    for spec, bad in (("sit_around:4:happy", 0), ("sit_around:4", 0), ("sit_around::cry", 0), ("sit_around:4:proud", 1), ("sit_around:4:happy:x", 1)):
+        ep = {"format": "humor", "episode_id": "2026-12-20-x", "scenes": [{"id": "s1", "narration": "x", "visual": {"kind": "info", "bg": "toon_namwed", "beats": [{"on": "x", "crowd": spec}]}}]}
+        errs = []; V._crowd_rules(ep, errs); assert len(errs) == bad, (spec, errs)

@@ -32,7 +32,7 @@ WHAT = {   # lo que tiene que oírse (en inglés, para comparar con lo que conte
     "stretch": "rubber stretching", "rattle": "door rattling", "scrape": "heavy object scraping along the ground", "diesel": "bulldozer engine", "rotor": "helicopter", "fire": "fire burning", "sizzle": "sizzling pan",
     "slurp": "slurping through a straw", "water": "water hose", "birds": "birds chirping", "waves": "ocean waves", "belt": "conveyor belt", "jet": "jet engine", "alarm": "alarm", "static": "TV static", "vacuum": "vacuum cleaner",
     "purr": "cat purring", "siren": "siren", "paper": "paper crackling", "printer": "office printer", "gulls": "seagulls", "club_bass": "club music bass through a wall", "crickets": "crickets at night", "tick": "clock ticking",
-    "snore": "snoring", "cheer": "crowd cheering", "crowd_laugh": "crowd laughing", "screams": "crowd screaming", "sobs": "people sobbing"}
+    "snore": "snoring", "cheer": "crowd cheering", "crowd_laugh": "crowd laughing", "screams": "crowd screaming", "sobs": "people sobbing", "meow": "cat meow"}
 
 
 def mp3(x: np.ndarray) -> bytes:
@@ -43,13 +43,9 @@ def mp3(x: np.ndarray) -> bytes:
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(w), "-b:a", "128k", str(m)], check=True); return m.read_bytes()
 
 
-def reel(names: list[str]) -> tuple[np.ndarray, list[tuple[int, str, float, float]]]:
-    """Los sonidos en fila, uno cada pocos segundos, y la lista [(número, nombre, desde, hasta)]."""
-    out, marks, t = [], [], 0.0
-    for i, n in enumerate(names, 1):
-        x = P.LOOP[n](8300 + i, 2.0) if n in P.LOOP else P.HIT[n](8300 + i); x = 0.6 * x / max(1e-9, float(np.max(np.abs(x)))); pad = np.zeros(int(S.SR * 1.2))
-        marks.append((i, n, round(t, 1), round(t + len(x) / S.SR, 1))); out += [x, pad]; t += (len(x) + len(pad)) / S.SR
-    return np.concatenate(out), marks
+def clip(name: str, seed: int) -> bytes:
+    """Un sonido suelto, con medio segundo de silencio delante y detrás."""
+    x = P.LOOP[name](seed, 2.4) if name in P.LOOP else P.HIT[name](seed); x = 0.7 * x / max(1e-9, float(np.max(np.abs(x)))); q = np.zeros(int(0.5 * S.SR)); return mp3(np.concatenate([q, x, q]))
 
 
 def _json(txt: str):
@@ -57,18 +53,20 @@ def _json(txt: str):
     return json.loads(m.group(0)) if m else []
 
 
-def bank(names: list[str], ask=None, size: int = 10) -> list[dict]:
+def bank(names: list[str], ask=None, size: int = 8) -> list[dict]:
+    """Cada sonido va en su propio audio con su número (en una sola tira, la IA se equivocaba de turno y juzgaba el de al lado)."""
     from .free_ai import preguntar
-    ask = ask or (lambda q, a: preguntar(q, audios=[a], solo=["gemini"])[0]); rows = []
+    ask = ask or (lambda q, a: preguntar(q, audios=a, solo=["gemini"])[0]); rows = []
     for i in range(0, len(names), size):
-        part = names[i:i + size]; x, marks = reel(part); audio = mp3(x); where = "\n".join(f"#{n}: {a:.1f}s-{b:.1f}s" for n, _, a, b in marks)
-        blind = {int(r["n"]): r for r in _json(ask("You will hear a reel of short cartoon sound effects separated by silence. Their positions:\n" + where + "\nFor EACH number say honestly what a viewer would think it is, "
-                 "without guessing kindly. Answer ONLY a JSON array: [{\"n\": 1, \"hears\": \"max 10 words\"}]", audio))}
-        named = {int(r["n"]): r for r in _json(ask("Same reel of cartoon sound effects. Positions and what each one is SUPPOSED to be:\n" + "\n".join(f"#{n}: {a:.1f}s-{b:.1f}s = {WHAT.get(k, k)}" for n, k, a, b in marks)
+        part = names[i:i + size]; A = [(f"AUDIO #{k + 1}:", clip(n, 8300 + i + k)) for k, n in enumerate(part)]; n = len(part)
+        blind = {int(r["n"]): r for r in _json(ask(f"You heard {n} separate short sound effects from a cartoon, AUDIO #1 to #{n}. For EACH one say honestly what a viewer would think it is, without guessing kindly. "
+                 'Answer ONLY a JSON array: [{"n": 1, "hears": "max 10 words"}]', A))}
+        named = {int(r["n"]): r for r in _json(ask(f"You heard {n} separate sound effects, AUDIO #1 to #{n}. What each one is SUPPOSED to be:\n" + "\n".join(f"#{k + 1} = {WHAT.get(w, w)}" for k, w in enumerate(part))
                  + "\nYou are a strict sound designer of a funny animated series. For EACH number: score 1-10 how convincing and pleasant it is under a narrator's voice (10 = broadcast quality, 5 = clearly synthetic but readable, "
-                 "3 = wrong or annoying) and, in max 14 words, what to fix. Answer ONLY a JSON array: [{\"n\": 1, \"score\": 7, \"fix\": \"...\"}]", audio))}
-        for n, k, _, _ in marks:
-            rows.append({"sound": k, "should": WHAT.get(k, k), "hears": (blind.get(n) or {}).get("hears"), "score": (named.get(n) or {}).get("score"), "fix": (named.get(n) or {}).get("fix")})
+                 '3 = wrong or annoying) and, in max 14 words, what to fix. Answer ONLY a JSON array: [{"n": 1, "score": 7, "fix": "..."}]', A))}
+        for k, w in enumerate(part, 1):
+            rows.append({"sound": w, "should": WHAT.get(w, w), "hears": (blind.get(k) or {}).get("hears"), "score": (named.get(k) or {}).get("score"), "fix": (named.get(k) or {}).get("fix")})
+            print(f"{rows[-1]['score']!s:>4}  {w:12s} debe: {rows[-1]['should']:42s} oye: {rows[-1]['hears']}  → {rows[-1]['fix']}", flush=True)
     return rows
 
 
@@ -86,9 +84,7 @@ def episode(path: str, ask=None) -> str:
 def main() -> None:
     ap = argparse.ArgumentParser(); ap.add_argument("--bank", action="store_true"); ap.add_argument("--only", default=""); ap.add_argument("--episode", nargs="*", default=[]); ap.add_argument("--file"); a = ap.parse_args()
     if a.bank or a.only:
-        rows = bank([n for n in a.only.split(",") if n] or [*P.HIT, *P.LOOP])
-        for r in sorted(rows, key=lambda r: r["score"] or 0):
-            print(f"{r['score']!s:>4}  {r['sound']:12s} debe: {r['should']:42s} oye: {r['hears']}  → {r['fix']}")
+        bank([n for n in a.only.split(",") if n] or [*P.HIT, *P.LOOP])
     for e in a.episode:
         print("==", e); print(episode(e))
     if a.file:

@@ -100,16 +100,16 @@ const TimeCard: React.FC<{ text: string; bt: number }> = ({ text, bt }) => {
   </g></svg>;
 };
 /** Llamada entrante (`"call": "MOM"`): pantalla de móvil que vibra con colgar y descolgar; a los 1,6 s la cuelga él (botón rojo pulsado). */
-const IncomingCall: React.FC<{ who: string; bt: number; out?: boolean }> = ({ who, bt, out }) => {   // out (`call_out`): llama ÉL (24-12-2026)
-  const k = EASE.out(clamp(bt / 0.2)), buzz = !out && bt < 1.6 ? Math.sin(bt * 90) * 7 * (Math.floor(bt * 3) % 2) : 0, dec = !out && bt >= 1.6;
+const IncomingCall: React.FC<{ who: string; bt: number; out?: boolean; take?: boolean }> = ({ who, bt, out, take }) => {   // out (`call_out`): llama ÉL (24-12-2026); take (`call_take`): la COGE (25-12-2026: «it's Grandma» la colgaba)
+  const k = EASE.out(clamp(bt / 0.2)), buzz = !out && bt < 1.6 ? Math.sin(bt * 90) * 7 * (Math.floor(bt * 3) % 2) : 0, ans = !out && !!take && bt >= 1.6, dec = !out && !take && bt >= 1.6;
   return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g transform={`translate(${SW - 190 + buzz},${1070 + 500 * (1 - k)}) rotate(${4 + buzz * 0.3}) scale(0.78)`}>
     <rect x={-190} y={-330} width={380} height={660} rx={54} fill="#111" stroke="#2a2a2e" strokeWidth={10} />
-    <rect x={-170} y={-305} width={340} height={610} rx={40} fill={dec ? "#3a0d10" : "#1c2a44"} />
-    <text y={-200} textAnchor="middle" fontFamily="Montserrat" fontWeight={700} fontSize={30} fill="#aab">{out ? "CALLING" + ".".repeat(1 + (Math.floor(bt * 3) % 3)) : dec ? "CALL DECLINED" : "INCOMING CALL"}</text>
+    <rect x={-170} y={-305} width={340} height={610} rx={40} fill={dec ? "#3a0d10" : ans ? "#0f3a24" : "#1c2a44"} />
+    <text y={-200} textAnchor="middle" fontFamily="Montserrat" fontWeight={700} fontSize={30} fill="#aab">{out ? "CALLING" + ".".repeat(1 + (Math.floor(bt * 3) % 3)) : dec ? "CALL DECLINED" : ans ? `0:0${1 + Math.floor(bt - 1.6)}` : "INCOMING CALL"}</text>
     <circle cy={-80} r={70} fill="#5a6a8a" /><text y={-58} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={62} fill="#fff">{who.slice(0, 1).toUpperCase()}</text>
     <text y={50} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={52} fill="#fff">{who.toUpperCase().slice(0, 10)}</text>
     <g transform={out ? "translate(90,0)" : undefined}><circle cx={-90} cy={200} r={dec ? 52 * (1 - 0.15 * Math.exp(-(bt - 1.6) * 10)) : 52} fill="#e8202c" /><rect x={-118} y={192} width={56} height={16} rx={8} fill="#fff" /></g>
-    {out ? null : <><circle cx={90} cy={200} r={52} fill="#2bd46a" opacity={dec ? 0.3 : 1} /><rect x={62} y={192} width={56} height={16} rx={8} fill="#fff" transform="rotate(-35 90 200)" /></>}
+    {out ? null : <><circle cx={90} cy={200} r={ans ? 52 * (1 - 0.15 * Math.exp(-(bt - 1.6) * 10)) : 52} fill="#2bd46a" opacity={dec ? 0.3 : 1} /><rect x={62} y={192} width={56} height={16} rx={8} fill="#fff" transform="rotate(-35 90 200)" /></>}
   </g></svg>;
 };
 /** Calendario que pierde hojas (`"calendar": ["MON", "TUE", "WED"]`): cada 0,35 s se arranca una hoja que sale volando. */
@@ -1294,7 +1294,7 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
     {in3d && (cur.b as { news?: string }).news ? <Newspaper text={(cur.b as { news?: string }).news!} bt={bt} /> : null}
     {in3d && (cur.b as { achievement?: string }).achievement ? <Achievement text={(cur.b as { achievement?: string }).achievement!} bt={bt} /> : null}
     {in3d && (cur.b as { receipt?: [string, string][] }).receipt ? <Receipt items={(cur.b as { receipt?: [string, string][] }).receipt!} bt={bt} /> : null}
-    {in3d && (cur.b as { call?: string }).call ? <IncomingCall out={!!(cur.b as { call_out?: boolean }).call_out} who={(cur.b as { call?: string }).call!} bt={bt} /> : null}
+    {in3d && (cur.b as { call?: string }).call ? <IncomingCall out={!!(cur.b as { call_out?: boolean }).call_out} take={!!(cur.b as { call_take?: boolean }).call_take} who={(cur.b as { call?: string }).call!} bt={bt} /> : null}
     {in3d && (cur.b as { typing?: string }).typing ? <Typing who={(cur.b as { typing?: string }).typing!} bt={bt} /> : null}
     {in3d && (cur.b as { gps?: string }).gps ? <GpsCard text={(cur.b as { gps?: string }).gps!} bt={bt} /> : null}
     {in3d && (cur.b as { calendar?: string[] }).calendar ? <Calendar days={(cur.b as { calendar?: string[] }).calendar!} bt={bt} /> : null}

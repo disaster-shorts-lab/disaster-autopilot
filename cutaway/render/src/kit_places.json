@@ -37706,13 +37706,14 @@
    "props": [
     [
      "heap",
-     0.2,
-     -2.25,
+     0.1,
+     -2.5,
      0,
      {
       "of": "cookies",
-      "w": 2.6,
-      "h": 1.9
+      "w": 2.7,
+      "h": 2.6,
+      "seed": 3
      }
     ]
    ]
@@ -38885,23 +38886,24 @@
     ],
     [
      "checkin_scale",
-     0.95,
+     1.6,
      -1.2,
      0,
      {
-      "near": 0.98
+      "near": 1.68,
+      "dx": -0.8
      }
     ],
     [
      "actor",
-     1.95,
-     -1.0,
+     1.72,
+     -0.72,
      -0.5,
      {
       "who": "cashier",
       "pose": "point",
       "mood": "bored",
-      "near": 1.75,
+      "near": 1.6,
       "talk": true
      }
     ]
@@ -41112,7 +41114,7 @@
      -0.4,
      -0.08,
      {
-      "near": 1.0
+      "near": 0.94
      }
     ],
     [
@@ -41358,6 +41360,75 @@
      "lamp",
      -2.9,
      -5.4
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#2a2e48",
+   "floor": "#4a4e62",
+   "sky": [
+    "#0a1030",
+    "#2a2f6a"
+   ],
+   "horizon": "#3a3f7a",
+   "name": "catstare",
+   "desc": "a rooftop at night with no moon, the cat sits on the ledge and stares, judging",
+   "props": [
+    [
+     "billboard_tower",
+     -6.2,
+     -14,
+     0,
+     {
+      "w": 3.4,
+      "h": 9,
+      "low": true,
+      "seed": 3,
+      "screens": []
+     }
+    ],
+    [
+     "billboard_tower",
+     6.4,
+     -15,
+     0,
+     {
+      "w": 3.6,
+      "h": 11,
+      "low": true,
+      "seed": 5,
+      "screens": []
+     }
+    ],
+    [
+     "billboard_tower",
+     0.6,
+     -19,
+     0,
+     {
+      "w": 4.0,
+      "h": 8,
+      "low": true,
+      "seed": 8,
+      "screens": []
+     }
+    ],
+    [
+     "actor",
+     0.0,
+     -1.0,
+     0,
+     {
+      "who": "cat",
+      "pose": "sit",
+      "mood": "angry",
+      "focus": true,
+      "fd": 1.12,
+      "fy": 0.4,
+      "fx": 0
+     }
     ]
    ]
   }

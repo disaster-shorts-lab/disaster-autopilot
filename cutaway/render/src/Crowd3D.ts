@@ -100,7 +100,7 @@ const ACT_POSE: Record<string, [string, string[]]> = {   // acto → pose y cara
 };
 
 export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3D[], maker?: (i: number, j: number) => Member | null): CrowdObj | null {
-  const [act0, nTxt] = spec.split(":");
+  const [act0, nTxt, moodTxt] = spec.split(":");   // «acto:cuántos:cara»: la cara del grupo, cuando la historia la pide (25-12-2026: los invitados de una boda salían aburridos)
   if (!(CROWD_ACTS as readonly string[]).includes(act0)) return null;
   const act = ACT_BASE[act0] ?? act0, flee = act0 === "flee";
   // Nunca monigotes (revisión del 23-12-2026: «cheer:30» y «stare:30» en los vídeos de Rocco sacaban maniquíes sin cara al lado del
@@ -276,7 +276,7 @@ export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3
         // el grupo se sobresalta con lo gordo que le pasa a él (caída, grito, golpe, lo que cae, un «take»): respingo y cara de susto,
         // cada uno con su retraso, y vuelve a lo suyo (22-12-2026: el mundo le acompaña)
         const jd = 0.08 + 0.05 * (i % 5), ju = jolt >= 0 ? (jolt - jd) / 1.3 : -1, jumpy = ju > 0 && ju < 1 && act !== "lift" && act !== "panic";
-        const mood = jumpy ? (i % 3 === 0 ? "scared" : "shock") : moods[(i * 7 + 3) % moods.length];
+        const mood = jumpy ? (i % 3 === 0 ? "scared" : "shock") : moodTxt || moods[(i * 7 + 3) % moods.length];
         m.root.visible = ok;
         // vida entre ellos (22-12-2026): a ratos cada uno mira lo suyo, a ratos le mira a él y a ratos charla con el de al lado (gira la cabeza,
         // uno habla y el otro asiente), cada uno con su propio reloj: nunca todos a la vez

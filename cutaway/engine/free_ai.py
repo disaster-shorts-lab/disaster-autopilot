@@ -103,7 +103,8 @@ def _gemini(texto: str, modelos: list[str], video_url: str | None, buscar: bool,
     key = os.environ["GEMINI_API_KEY"].strip()
     partes = ([{"file_data": {"file_uri": video_url, "mime_type": "video/*"}}] if video_url else []) + \
         [{"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(b).decode()}} for b in (imagenes or [])] + \
-        [{"inline_data": {"mime_type": "audio/mp3", "data": base64.b64encode(b).decode()}} for b in (audios or [])] + [{"text": texto}]
+        [q for a in (audios or []) for q in (([{"text": a[0]}] if isinstance(a, tuple) else []) + [{"inline_data": {"mime_type": "audio/mp3", "data": base64.b64encode(a[1] if isinstance(a, tuple) else a).decode()}}])] + \
+        [{"text": texto}]   # audio con su rótulo delante: (rótulo, bytes)
     cuerpo: dict = {"contents": [{"parts": partes}]}
     if buscar:
         cuerpo["tools"] = [{"google_search": {}}]

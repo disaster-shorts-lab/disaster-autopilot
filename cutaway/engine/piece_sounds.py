@@ -546,13 +546,72 @@ def sobs(seed, dur):
     return _edges(_people(dur, seed, 7, one), 0.05, 0.15)
 
 
-HIT = {"clink": clink, "clatter": clatter, "hammer": hammer, "creak": creak, "thud": thud, "collapse": collapse, "quake": quake, "glass": glass, "crash": crash, "wood_crash": wood_crash,
+# ------------------------------------------------------------------ grabaciones de verdad encima de la síntesis (25-12-2026)
+def _loud(x: np.ndarray, ref: float = 0.24) -> np.ndarray:
+    """Mismo volumen percibido para todos: los 80 ms más fuertes, a `ref` (sin pasar de 0,9 de pico). Así el volumen de cada `Cue` significa lo mismo."""
+    n = int(0.08 * SR); p = float(np.max(np.abs(x))) if len(x) else 0.0
+    if p < 1e-9:
+        return x
+    c = np.concatenate([[0.0], np.cumsum(x ** 2)]); r = math.sqrt(float(np.max(c[n:] - c[:-n])) / n) if len(x) > n else math.sqrt(float(np.mean(x ** 2)))
+    return x * min(0.9 / p, ref / max(r, 1e-9))
+
+
+def _tape_of(names, synth, extra=()):
+    """Golpe hecho con tomas grabadas [(nombre, segundo, volumen)] (Lumina SFX, `sfx_lib/NOTICE.md`) más lo que haga falta de síntesis; sin archivos o sin
+    ffmpeg, la síntesis entera de siempre."""
+    from . import sfx_lib
+
+    def f(seed):
+        got = [(sfx_lib.hit(n, seed + k, 0.9), t, g) for k, (n, t, g) in enumerate(names)]
+        if any(x is None for x, _, _ in got):
+            return synth(seed)
+        got += [(e(seed), t, g) for e, t, g in extra]; x = np.zeros(max(int(t * SR) + len(y) for y, t, _ in got))
+        for y, t, g in got:
+            _add(x, y, t, g)
+        return _norm(x)
+    f.synth = synth
+    return f
+
+
+def _bed_of(name, synth, mix: float = 0.0):
+    """Ambiente grabado en bucle, con la síntesis mezclada por debajo (`mix`)."""
+    from . import sfx_lib
+
+    def f(seed, dur):
+        like = synth(seed, dur); x = sfx_lib.bed(name, len(like), seed, like)
+        return like if x is like else _norm(x + mix * like)
+    f.synth = synth
+    return f
+
+
+HIT_SYNTH = {"clink": clink, "clatter": clatter, "hammer": hammer, "creak": creak, "thud": thud, "collapse": collapse, "quake": quake, "glass": glass, "crash": crash, "wood_crash": wood_crash,
        "car_crash": car_crash, "pop": pop, "clunk": clunk, "lid": lid, "clang": clang, "slam": slam, "strike": strike, "flame": flame, "rip": rip, "tape": tape, "crumple": crumple,
        "zipper": zipper, "burp": burp, "tv_on": tv_on, "tv_off": tv_off, "power_down": power_down, "power_up": power_up, "zap": zap, "ding": ding, "shop_bell": shop_bell, "beep2": beep2,
        "wrong": wrong, "cash": cash, "horn": horn, "speaker": speaker, "slide_open": slide_open, "shutter": shutter, "bells": bells, "fall_whistle": fall_whistle, "flop": flop,
        "salt": salt, "bark": bark, "boing": boing, "gasp": gasp, "sparkle": S.sparkle, "splash": lambda s: _norm(S.splash(s)), "whoosh": lambda s: _norm(S.whoosh(s, 0.45)), "gavel": lambda s: _norm(S.knock(s)), "jingle": jingle, "feedback": feedback, "stretch": stretch}
-LOOP = {"rattle": rattle, "scrape": scrape, "diesel": diesel, "rotor": rotor, "fire": fire, "sizzle": sizzle, "slurp": slurp, "water": water, "birds": birds, "waves": waves, "belt": belt,
+LOOP_SYNTH = {"rattle": rattle, "scrape": scrape, "diesel": diesel, "rotor": rotor, "fire": fire, "sizzle": sizzle, "slurp": slurp, "water": water, "birds": birds, "waves": waves, "belt": belt,
         "jet": jet, "alarm": alarm, "static": static, "vacuum": vacuum, "purr": purr, "siren": siren, "paper": crackle_paper, "printer": printer, "gulls": gulls, "club_bass": club_bass, "crickets": night, "tick": tick, "snore": snore, "cheer": cheer, "crowd_laugh": crowd_laugh, "screams": screams, "sobs": sobs}
+TAKES = {   # nombre: tomas grabadas [(toma, segundo, volumen)] y síntesis que se le suma
+    "slam": ([("door_slam", 0, 1.0)], [(thud, 0, 0.35)]), "clang": ([("cell_slam", 0, 1.0)], [(lambda s: _ring([(240, 3.2, 1.0), (410, 4, 0.8), (676, 5, 0.6), (1130, 7, 0.45)], 1.1, s, 0.0), 0.02, 0.3)]),
+    "creak": ([("creak", 0, 1.0)], []), "horn": ([("horn", 0, 1.0)], []), "zipper": ([("zipper", 0, 1.0)], []), "rip": ([("rip", 0, 1.0)], []), "crumple": ([("paper_bag", 0, 1.0)], [(crumple, 0.02, 0.35)]),
+    "bark": ([("bark", 0, 1.0)], []), "shutter": ([("shutter", 0, 1.0)], []), "flop": ([("flop", 0, 1.0)], []), "lid": ([("lid", 0, 1.0)], []), "clunk": ([("clunk", 0, 1.0)], [(thud, 0.0, 0.7)]),
+    "hammer": ([("hammer", 0, 1.0)], [(lambda s: _ring([(1180, 30, 0.6), (2460, 38, 0.5), (3900, 55, 0.3)], 0.3, s), 0.0, 0.3)]), "collapse": ([("collapse", 0, 1.0), ("rubble", 0.35, 0.7)], [(thud, 0.05, 0.6)]),
+    "car_crash": ([("car_crash", 0, 1.0)], []), "wood_crash": ([("planks", 0, 1.0), ("collapse", 0.05, 0.5)], [(thud, 0.0, 0.6)]), "quake": ([("quake", 0, 1.0)], [(lambda s: _norm(S.boom(s)), 0.0, 0.8)]),
+    "splash": ([("splash", 0, 1.0)], []), "cash": ([("coins", 0.1, 0.8)], [(ding, 0.0, 0.55)]), "zap": ([("arc", 0, 1.0)], []), "slide_open": ([("slide", 0, 1.0)], []),
+    "crash": ([("smash", 0, 1.0), ("glass", 0.02, 0.7), ("box", 0.0, 0.6), ("arc", 0.16, 0.35)], [(thud, 0, 0.6)]), "clink": ([("screw", 0, 1.0)], []), "clatter": ([("screws", 0, 1.0)], []),
+}
+BEDS = {"diesel": ("earthmover", 0.0), "rotor": ("rotor", 0.0), "fire": ("blaze", 0.0), "siren": ("siren", 0.0), "waves": ("shore", 0.0), "water": ("shore", 0.5), "jet": ("jet", 0.0), "purr": ("purr", 0.0), "scrape": ("drag", 0.5)}
+
+
+def meow(seed):
+    """Gata: «miau» que sube y cae (hay toma grabada)."""
+    t = _t(0.75); u = t / 0.75; f = 520 + 420 * np.sin(np.pi * np.clip(u * 1.15, 0, 1)) ** 0.8 - 160 * u
+    return _norm(_voice(f, [(900 + 500, 400, 1.0), (2600, 600, 0.5)], 12, 0.1, seed) * np.sin(np.pi * u) ** 0.6)
+
+
+HIT_SYNTH["meow"] = meow; TAKES["meow"] = ([("meow", 0, 1.0)], [])
+HIT = {n: (lambda f: lambda seed: _loud(f(seed)))(_tape_of(*[TAKES[n][0], fn, TAKES[n][1]]) if n in TAKES else fn) for n, fn in HIT_SYNTH.items()}
+LOOP = {n: _bed_of(BEDS[n][0], fn, BEDS[n][1]) if n in BEDS else fn for n, fn in LOOP_SYNTH.items()}
 # Lo que suena seguido bajo la voz tiene un techo de volumen MEDIO (25-12-2026): normalizar por el pico dejaba el arrastre de la cafetería, el
 # motor del camión o la cinta de maletas 8 dB por encima de los ambientes de siempre y se comían la narración.
 BED = {"water", "waves", "gulls", "birds", "crickets", "belt", "jet", "rotor", "printer", "fire", "purr", "snore", "rattle", "tick", "paper", "static"}

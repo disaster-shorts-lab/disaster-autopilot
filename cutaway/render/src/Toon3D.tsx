@@ -2982,7 +2982,7 @@ export const TOON_SETS = Object.keys(SETS);
 // El mismo diseño (gorra USA, mullet, barba, camisa de cuadros sin mangas, vaqueros, botas) hecho con las piezas y el sombreado de los
 // escenarios: así le da la misma luz, el mismo contorno y proyecta sombra de verdad. Mide 1,8 m. Cara en una textura que se redibuja
 // (ojos, cejas y boca que habla con la voz).
-export type Outfit = { kind?: "jersey" | "hero" | "hero_plus" | "armor"; c1?: string; c2?: string; num?: string; scarf?: boolean };
+export type Outfit = { kind?: "jersey" | "hero" | "hero_plus" | "armor" | "bowtie"; c1?: string; c2?: string; num?: string; scarf?: boolean };
 const POLE_R = 1.9;   // radio de la vuelta a la farola: de los pies a la farola, con los brazos estirados
 export type Person3D = { fx: number; pose: string; mood: string; prop?: string; bt: number; fromBt?: number; nib?: boolean; size?: number; scale?: number; lights?: boolean; pole?: boolean; holds?: boolean; face?: number; outfit?: Outfit;
   path?: [number, number][]; dur?: number; heading?: number; dist?: number; gaitK?: number; pair?: number; gap?: number; wrap?: number; dz?: number; dy?: number; knock?: number; don?: boolean; fixed?: boolean; turn?: number;
@@ -4009,9 +4009,15 @@ function teamKit(k: Kit, torso: THREE.Group, r: number, y: number, sx: number, s
   const embStar = new THREE.Mesh(new THREE.ShapeGeometry(starS), suitM); embStar.scale.setScalar(1.45); embStar.position.set(0, y + 0.07, r * sz * 1.07 + 0.02); plus.add(embStar);
   const belt = new THREE.Mesh(new THREE.TorusGeometry(r * 1.06, 0.05, 8, 28), embM); belt.rotation.x = Math.PI / 2; belt.scale.set(sx, sz, 1); belt.position.y = y - 0.22; plus.add(belt);
   const buckle = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.09, 0.03), embM); buckle.position.set(0, y - 0.22, r * sz * 1.08 + 0.03); plus.add(buckle);
+  // pajarita (25-12-2026, la boda del vecino: el novio y el padrino iban en sudadera, sin nada que dijera «boda»): grande, por fuera de la capucha
+  const tie = new THREE.Group(), tieM = new THREE.MeshToonMaterial({ color: 0x15151c, gradientMap: grad() }); torso.add(tie); tie.visible = false; tie.position.set(0, y + 0.25, r * sz + 0.05);
+  { const w = new THREE.Shape(); w.moveTo(0.01, -0.032); w.quadraticCurveTo(0.09, -0.1, 0.165, -0.1); w.quadraticCurveTo(0.2, 0, 0.165, 0.1); w.quadraticCurveTo(0.09, 0.1, 0.01, 0.032); w.closePath();
+    const wg = new THREE.ExtrudeGeometry(w, { depth: 0.04, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.012, bevelSegments: 2, curveSegments: 10 }); wg.translate(0, 0, -0.02);
+    [0, Math.PI].forEach((a) => { const m = new THREE.Mesh(wg, tieM); m.rotation.y = a; m.castShadow = true; tie.add(m); }); const kn = new THREE.Mesh(new THREE.SphereGeometry(0.042, 16, 12), tieM); kn.scale.set(0.9, 1.1, 1); kn.position.z = 0.02; tie.add(kn); }
   let key = "";
   const set = (o?: Outfit, t = 0) => {
     const big = o?.kind === "hero_plus";
+    tie.visible = o?.kind === "bowtie"; if (tie.visible) tieM.color.set(o?.c1 ?? "#15151c");
     plus.visible = big; sash.visible = star.visible = !big;
     if (big && o) { suitM.color.set(o.c1 ?? "#8a2ad6"); embM.color.set(o.c2 ?? "#ffd23a"); }
     cape.scale.set(big ? 1.45 : 1, big ? 1.5 : 1, 1); cape.position.y = big ? y - 0.28 : y - 0.12;
@@ -5554,6 +5560,8 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ lapse, punch, lowTitle, name, t: t
   // Tercera tanda (19:35): estrellas de mareo, símbolos sobre la cabeza, grieta en el suelo, fuegos artificiales y objeto lanzado
   const dizzy = useMemo(() => buildDizzy(b.s), [b]);
   const ema = useMemo(() => buildEmanata(b.s, OUTSET), [b]);
+  // lo que la historia enseña a su lado (`near`: la maleta con su cifra, la puerta): el signo de la cara sale por el otro (25-12-2026: el «!» tapaba el «51 LB» de la portada)
+  const showSide = useMemo(() => { const q = b.s.children.map((o) => o.userData.nearX as number | undefined).filter((x): x is number => typeof x === "number" && Math.abs(x) > 0.3 && Math.abs(x) < 1.9); return q.length && q.every((x) => Math.sign(x) === Math.sign(q[0])) ? -Math.sign(q[0]) : 0; }, [b]);
   const saidSide = useMemo(() => (mine(), named && steady && person && !person2 ? namedSide(b.s, name, shot, named, person.fx, person.size ?? size) : 0), [b, name, shot, named, steady, person?.fx, person?.size, !person2, size, ang]);
   const crack = useMemo(() => buildCrack(b.s, OUTSET), [b]), pow = useMemo(() => buildPow(b.s, OUTSET), [b]);   // pow: estrella de golpe (24-12-2026)
   const fireworks = useMemo(() => owned(b.s, () => fxKind === "fireworks" ? buildFireworks(b.s, OUTSET) : null), [b, fxKind]);
@@ -5918,7 +5926,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ lapse, punch, lowTitle, name, t: t
       hatPass(e3.root, insert ? undefined : hero.hat ?? (hero.outfit?.kind === "armor" ? "armor" : undefined), hero.bt, !!hero.don);   // con la armadura, su casco de caja   // sombrero o gafas
       const hw = headWorld(e3.root);
       dizzy.update(!insert && dizzyOn(String(hero.pose), hero.take, hero.bt, String(hero.mood ?? ""), fxKind === "zzz"), hw, t);
-      ema.update(insert ? undefined : String(hero.mood), hw, hero.bt, hero.gap !== undefined && !person2 ? -(hero.pair ?? 1) : saidSide ? -saidSide : person2 ? (hero.fx > 0.5 ? 1 : -1) : signSide(String(hero.pose), hero.fx));   // con alguien al lado, el signo sale por fuera: entre los dos le tapaba la cara al otro
+      ema.update(insert ? undefined : String(hero.mood), hw, hero.bt, hero.gap !== undefined && !person2 ? -(hero.pair ?? 1) : saidSide ? -saidSide : person2 ? (hero.fx > 0.5 ? 1 : -1) : showSide || signSide(String(hero.pose), hero.fx));   // con alguien al lado, el signo sale por fuera: entre los dos le tapaba la cara al otro
       crack.update(!insert, w1.X, w1.Z, crackAt(String(hero.pose), hero.take, hero.bt));
       shock.update(w1.X, w1.Z, insert ? -1 : crackAt(String(hero.pose), hero.take, hero.bt));
       think?.update(insert ? null : hw, hero.bt, hero.fx > 0.5 ? -1 : 1);
