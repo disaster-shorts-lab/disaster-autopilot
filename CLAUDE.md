@@ -631,7 +631,7 @@ existentes que más afectan al humor: prohibido esperar Actions con `sleep` (usa
 ## Leer barato y pruebas
 - No leas enteros archivos grandes (`Toon3D.tsx`, `EPISODE_FORMAT.md`, `Scene2D.tsx`, `Composer.tsx`…): `grep -n` y luego el tramo.
   Salidas de comandos cortas (`| tail`, `-q`). Para vídeo, hojas de contacto. No releas lo que ya está en el contexto.
-- Pruebas: `python -m pytest cutaway/tests -q`; escenarios: `node cutaway/render/tools/check_sets.mjs`; vista previa:
+- **Pruebas por tandas** (Luis, 25-12-2026): entre mejora y mejora, solo las de lo que se ha tocado; las completas, UNA vez al cerrar la tanda y antes de subir: `bash scripts/dev/pruebas.sh todas` (sin `todas`, la pasada rápida: no mira los 627 sitios, solo los cambiados y uno de cada doce). Lo que gasta créditos no son las pruebas, son los pasos: juntar cambios y mirar una sola hoja de imágenes por mejora. Escenarios: `node cutaway/render/tools/check_sets.mjs`; vista previa:
   `python -m cutaway.engine.preview episodes/<id>.json` (`REMOTION_BROWSER_EXECUTABLE=/usr/bin/google-chrome`).
 - Tareas mecánicas (localizar código, resumir un log) con subagentes baratos (`orynax-explorer`, `ci-log-reader`).
 
