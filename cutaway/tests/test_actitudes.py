@@ -68,7 +68,7 @@ def test_la_actuacion_no_da_tirones_ni_se_parece_a_si_misma():
 
 def test_el_casco_trae_el_traje_y_se_escribe_con_el_boli():
     suits, cartoon, hold, pets = ((SRC / n).read_text(encoding="utf-8") for n in ("Suits.ts", "Cartoon.ts", "Hold2.ts", "Pets.ts"))
-    assert "suitPass(root, hat, hatKit)" in cartoon and 'hat === "helmet"' in suits and "userData.tail" in suits
+    assert "suitPass(root, hat && hats[hat] ? hat : undefined, hatKit)" in cartoon and 'hat === "helmet"' in suits and "userData.tail" in suits
     # la libreta se coloca al final: cuelga del antebrazo que escribe, que se mueve antes
     w = hold[hold.index("export function writeOn"):hold.index("export function padAtRest")]
     assert w.rindex("handTo(LA") < w.index("o.position.copy(") and "userData.pen" in w and "userData.line" in w
