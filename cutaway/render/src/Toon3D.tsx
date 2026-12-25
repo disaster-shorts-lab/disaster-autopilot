@@ -5017,16 +5017,17 @@ export const crowdMaker = (scene: THREE.Scene, kind: string, act = "", cast?: st
   const pose = (p: Person3D, t0: number, open: number, X: number, Z: number) => {
     const t = t0 * spd + ph, seated = p.pose === "sit";
     const jumpy = p.pose === "recoil";   // se sobresalta con lo gordo que le pasa a él (lo decide Crowd3D)
-    const base = jumpy ? "recoil" : role in BASE ? (seated && BASE[role] === "stand" ? "sit" : BASE[role]) : role && role !== "stand" && !seated ? role : p.pose;
+    const greet = p.pose === "wave" && !seated;   // le están nombrando: saluda con lo que lleve en la mano (25-12-2026)
+    const base = jumpy ? "recoil" : greet ? "wave" : role in BASE ? (seated && BASE[role] === "stand" ? "sit" : BASE[role]) : role && role !== "stand" && !seated ? role : p.pose;
     const bt = p.bt;
     const busy = role in BASE && !/dance|laugh|drop|offer/.test(role);   // quien le tiende la taza se gira hacia él   // con algo en las manos: de cara, apenas girado hacia él (si no, se ve la espalda y no el objeto)
-    m.pose({ ...p, pose: base, mood: jumpy ? p.mood : MOOD[role] ?? p.mood, fx: seed, turn: busy && !p.fixed ? (p.turn || 0) * 0.3 : p.turn }, t, open, X, Z);
-    if (has("cel_look")) cartoonPass(m.root, { ...p, pose: base, mood: jumpy ? p.mood : MOOD[role] ?? p.mood, fx: seed, prop: undefined } as Person3D, t, rigFor);   // manos con la forma de cada gesto, como el reparto (25-12-2026: iban siempre a medio abrir)
+    m.pose({ ...p, pose: base, mood: jumpy || greet ? p.mood : MOOD[role] ?? p.mood, fx: seed, turn: busy && !p.fixed ? (p.turn || 0) * 0.3 : p.turn }, t, open, X, Z);
+    if (has("cel_look")) cartoonPass(m.root, { ...p, pose: base, mood: jumpy || greet ? p.mood : MOOD[role] ?? p.mood, fx: seed, prop: undefined } as Person3D, t, rigFor);   // manos con la forma de cada gesto, como el reparto (25-12-2026: iban siempre a medio abrir)
     head.rotation.x = 0;
     if (laptop) { laptop.visible = true; laptop.position.set(0, seated ? (p.fixed ? 0.8 : 0.62) : 0.95, seated && p.fixed ? 0.4 : 0.28); }   // en la reunión, encima de la mesa
     const up = (A: { sh: THREE.Object3D; el: THREE.Object3D }, s: number, sh: number, el: number, z = 0.12) => { A.sh.rotation.set(sh, 0, z * s); A.el.rotation.set(el, 0, 0); };
     const sipU = (() => { const u = (t * 0.27) % 1; return u < 0.18 ? Math.sin((u / 0.18) * Math.PI) : 0; })();   // de vez en cuando un sorbo
-    switch (jumpy ? "" : role) {
+    switch (jumpy || greet ? "" : role) {
       case "laptop": up(LA, -1, -0.85, -0.6 + 0.1 * Math.sin(t * 13), 0.1); up(RA, 1, -0.85, -0.6 + 0.1 * Math.sin(t * 13 + 1.7), 0.1); head.rotation.x = 0.3; break;   // teclea mirando la pantalla
       case "notes": up(LA, -1, -0.75, -1.0); up(RA, 1, -0.9, -1.05 + 0.08 * Math.sin(t * 16), 0.05 + 0.05 * Math.sin(t * 9)); head.rotation.x = 0.35; break;   // escribe en la libreta
       case "papers": up(LA, -1, -0.9, -0.9, 0.05); up(RA, 1, -0.9, -0.9, 0.05); head.rotation.x = 0.3; break;
@@ -5570,6 +5571,12 @@ function owned<T extends object>(scene: THREE.Scene, f: () => T | null): (T & { 
   if (!o) { added.forEach((n) => n.removeFromParent()); return null; }
   o.__nodes = added; return o;
 }
+/** Flecha de «este»: gorda, amarilla y con la línea del dibujo; la punta en el origen. */
+const ARROW_H = 0.44;
+function nameArrow() {
+  const g = new THREE.Group(), sh = new THREE.Shape([[0, 0], [0.2, 0.21], [0.085, 0.21], [0.085, ARROW_H], [-0.085, ARROW_H], [-0.085, 0.21], [-0.2, 0.21]].map(([x, y]) => new THREE.Vector2(x, y))), geo = new THREE.ExtrudeGeometry(sh, { depth: 0.05, bevelEnabled: true, bevelSize: 0.012, bevelThickness: 0.012, bevelSegments: 2 });
+  const m = new THREE.Mesh(geo, T(0xffd23a, 0.35)); m.castShadow = false; g.add(m); g.userData.air = true; g.userData.flat = true; return g;
+}
 const drop_ = (o: { __nodes?: THREE.Object3D[] } | null) => o?.__nodes?.forEach((n) => n.removeFromParent());
 /** Animación «a dos» (11-12-2026, velocidad): el 3D se dibuja a 15 imágenes por segundo, como los dibujos animados clásicos; el resto
  *  (titulares, subtítulos, cuenta atrás) sigue a 30. En los fotogramas intermedios el lienzo conserva la imagen anterior. */
@@ -6084,15 +6091,17 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ titleRows = 2, again, known, lapse
       if (bedAt) e3.root.position.y += bedAt.y;
       fitSeat(seat, e3.root, undefined, undefined, posed.pose === "stand_up");
       if (ride && person?.ride && !insert) { const c = Math.min(1, bt / 0.5); e3.root.position.y += ride.lift * (ride.climb ? c * c * (3 - 2 * c) : 1); }
+      crowd?.setMark(castMark ?? -1, bt);
       if (crowd && !insert) { crowd.update(true, w1.X, w1.Z, moving ? (hero.heading ?? 0) : 0, lapse && crowd.act !== "flee" ? t + LAPSE_X * Math.min(LAPSE_S, Math.max(0, bt)) : t, crowd.act === "flee" ? bt : crowdT ?? bt, w2 ? [{ x: w2.X, z: w2.Z }] : [], !!drop || !!hero.take || ["fall", "scream", "panic", "punch", "throw"].includes(String(hero.pose)) ? bt : -1, crowdView(b.name, size, shot, t, w2 ? [w1, w2] : [w1])); e3.root.position.y += crowd.lift * Math.min(1, (crowdT ?? bt) / 0.4); }
       if (costumes && !insert) e3.root.position.y += costumes.lift(hero.take, hero.bt);   // globos: se lo llevan hacia arriba
       { // FLECHA SOBRE QUIEN SE NOMBRA (30 mejoras, n.º 11; «la casa equivocada»: en «Mom», «Dad», «brother» no se veía a quién se nombraba)
         let ar = b.s.userData.castArrow as THREE.Group | undefined;
         const mem = castMark !== undefined && castMark >= 0 && crowd && !insert ? crowd.members?.[castMark] ?? null : null;
         if (mem && mem.root.visible) {
+          if (!ar && has("cel_look")) { ar = nameArrow(); b.s.add(ar); b.s.userData.castArrow = ar; }   // de dibujo: una flecha gorda con su línea (era un cono de videojuego dando vueltas)
           if (!ar) { ar = new THREE.Group(); ar.userData.air = true; const cone = new THREE.Mesh(new THREE.ConeGeometry(0.17, 0.3, 4), new THREE.MeshBasicMaterial({ color: 0xffe14a, fog: false, toneMapped: false })); cone.rotation.x = Math.PI; cone.renderOrder = 5; ar.add(cone);
             const rim = new THREE.Mesh(new THREE.ConeGeometry(0.215, 0.37, 4), new THREE.MeshBasicMaterial({ color: 0x1d1d22, side: THREE.BackSide, fog: false })); rim.rotation.x = Math.PI; ar.add(rim); b.s.add(ar); b.s.userData.castArrow = ar; }
-          const hw = headWorld(mem.root); if (hw) { ar.position.set(hw.x, hw.y + 0.3 + 0.07 * Math.abs(Math.sin(t * 6)), hw.z); ar.rotation.y = t * 2.5; ar.visible = true; } else ar.visible = false;
+          const hw = headWorld(mem.root), hop = Math.abs(Math.sin(t * 6)); if (hw) { ar.position.set(hw.x, hw.y + 0.3 + 0.07 * hop, hw.z); ar.rotation.y = ar.userData.flat ? 0 : t * 2.5; if (ar.userData.flat) { const sq = Math.max(0, 1 - hop / 0.35) * 0.16; ar.scale.set(1 + sq, 1 - sq, 1); } ar.visible = true; } else ar.visible = false;
         } else if (ar) ar.visible = false; }
       const fly = !insert ? hero.fly : undefined;   // vuela con los sopladores (22-12-2026)
       if (fly) e3.root.position.y += flyLift(fly, hero.bt, t);
@@ -6301,6 +6310,9 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ titleRows = 2, again, known, lapse
     if (!insert && move === "prop" && heldEats && person) keepBrowsClear(c, e3.root);
     if (!insert && w1 && w2 && person2 && e2) { if (outOfShot(c, w1)) e3.root.visible = false; if (outOfShot(c, w2)) e2.root.visible = false; }   // en el primer plano de uno, del otro asomaba una mano suelta por el borde (24-12-2026)
     ema.fit(c, w1 ? new THREE.Vector3(w1.X, 1.5, w1.Z) : null);
+    { const ar = b.s.userData.castArrow as THREE.Group | undefined; if (ar?.visible && ar.userData.flat) {   // la flecha tampoco se mete en el titular (25-12-2026): baja hasta que cabe, y si ya le taparía la cara, no sale
+      ar.quaternion.copy(c.quaternion); const lim = (wide ? OVERLAY_BAND : titleRows < 1 ? 0 : TITLE_BOX[3] - (titleRows < 2 ? 85 : 0)) + 16, y0 = ar.position.y, yOf = (y: number) => (1 - SIGN_V.set(ar.position.x, y, ar.position.z).project(c).y) / 2 * H, top = yOf(y0 + ARROW_H), m = Math.max(1, yOf(y0) - yOf(y0 + 1)), down = Math.max(0, lim - top) / m;
+      if (down > 0.34) ar.visible = false; else ar.position.y -= down; ar.updateMatrixWorld(true); } }
     // LETRERO DE PARED DETRÁS DEL TITULAR (23-12-2026, pendiente desde el 22-12): en 132 interiores el rótulo del sitio («THANKFUL»,
     // «COOKIE HQ», «FIRST BANK») queda justo en la franja del titular y asomaba cortado por debajo de las letras en casi todos los
     // planos. Cuando su centro cae en esa franja se quita; en los planos donde se ve entero (más abajo o de lado) se queda.

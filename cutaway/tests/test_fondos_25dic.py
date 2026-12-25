@@ -165,3 +165,17 @@ def test_ninguna_torre_lisa_detras_del_titular():
     d = _node("""const b = R.SETS.toon_catyawn(); let lit = 0; b.s.traverse((o) => { if (o.isMesh && o.material?.color?.getHex && [0xffe2a0, 0xffc870].includes(o.material.color.getHex())) lit += o.geometry.attributes.position.count; }); console.log(JSON.stringify({ lit }));""")
     assert d["lit"] > 1500, d
     assert "front = false" in read("Pieces3.ts") and "?.length === 0)" in read("KitSets.ts")
+
+
+@needs_node
+def test_al_que_se_nombra_se_le_ve_y_saluda():
+    """«AND YOUR BROTHER», y el hermano fuera del plano o detrás de la madre. Se cambia de sitio con el que está mejor puesto y saluda, lleve lo que lleve en la mano."""
+    d = _node("""const s = new THREE.Scene(), k = R.crowdMaker(s, "home", "stare", ["mom", "dad", "brother", "grandma"]), c = R.buildCrowd(s, "stare:4", [], k), view = { id: "x", u: (x, y, z) => x / (1.55 + 0.33 * Math.max(0, 1 - z)) };
+const at = (mark, t = 0.5) => { c.setMark(mark, t); c.update(true, -0.2, 0.6, 0, 2, 99, [], -1, view); s.updateMatrixWorld(true); return c.members.map((m) => { const h = []; m.root.traverse((o) => { if (o.userData.handRig) h.push(o.getWorldPosition(new THREE.Vector3()).y); }); return { u: view.u(m.root.position.x, 1.3, m.root.position.z), z: m.root.position.z, hand: Math.max(...h), low: Math.min(...h) }; }); };
+console.log(JSON.stringify({ none: at(-1), named: [0, 1, 2, 3].map((i) => at(i)[i]), later: at(2, 2.5)[2] }));""")
+    for i, q in enumerate(d["named"]):
+        assert abs(q["u"]) < 0.8, (i, q)
+        assert q["hand"] > d["none"][i]["hand"] and q["low"] > d["none"][i]["low"] + 0.2, (i, q, d["none"][i])   # con los dos brazos arriba
+    assert d["later"]["low"] < d["named"][2]["low"] - 0.2, d["later"]   # y luego vuelve a lo suyo
+    toon = read("Toon3D.tsx")
+    assert "crowd?.setMark(castMark ?? -1, bt);" in toon and "if (down > 0.34) ar.visible = false;" in toon   # y la flecha, solo si cabe debajo del titular
