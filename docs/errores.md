@@ -237,3 +237,7 @@ vídeo por bueno, repasar la lista entera.
 | 25-12 | En la cama se le veían las suelas y la punta de la nariz, tumbado encima de la colcha; con «SHE'S STILL IN BED» estaba de pie al lado (el gesto era el de tumbarse en el suelo y nadie leía la frase) | `Pieces8.bedTuck`, `Gestures.inBed`, `Framing.bedShot`, `abedSays`; `test_en_la_cama_se_le_ve_la_cara…` |
 | 25-12 | Al resbalar junto a otro, la cabeza le pasaba por la cara y las piernas se salían del cuadro | `WHOLE.fall` con `pair`; `test_el_que_resbala_junto_a_otro…` |
 | 25-12 | En los planos de detalle asomaba media placa («● REC») debajo del titular | `Toon3D` (`within`, texto suelto en los detalles) |
+| 25-12 | «GRANDMA EATS YOUR CEREAL» y «ONE BITE» (del pavo) con una hamburguesa; «HALF OF HIS TUNA» y daba billetes (no había más que lo que se come con la mano) | `FoodPlates.ts`, `propFromText`, `foodInMind`; `test_comer_25dic` |
+| 25-12 | Comiendo de un cubo o un plato, la mano libre bajaba a la cadera entre bocados y el trozo aparecía allí, en el aire; de lado, el brazo tapaba la comida | `Eating.eatFrom` (del plato a la boca y vuelta, con el cubierto a la vista); `test_del_plato_a_la_boca` |
+| 25-12 | «DAY SIX» en el titular y MON en la hoja del calendario | `InfoScene.calendarPages`; `test_el_calendario_lleva_el_dia_de_la_frase` |
+| 25-12 | Lo que se pone y se quita del decorado (la colcha abultada) contaba, escondido, en las medidas de la cama y descolocaba los cuadros de la pared | se quita del árbol (`bedTuck` … `removeFromParent`); `test_en_la_cama…` |

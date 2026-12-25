@@ -72,7 +72,8 @@ export function bedTuck(k: O, g: O, w: number, c: number, top: number, head: num
   geo.computeVertexNormals(); const m = k.mesh(geo, c, 0, 0, 0, 0.022, q) as THREE.Mesh; (m.material as THREE.Material).side = THREE.DoubleSide;
   const sh = k.group(0, 0, 0, q), arc: THREE.Vector3[] = []; for (let i = 0; i <= 14; i++) { const u = (i / 14) * 2 - 1; arc.push(new THREE.Vector3((u * (W + 0.1)) / 2, top + 0.0 + 0.3 * Math.pow(Math.max(0, 1 - Math.pow(Math.abs(u), 2.4)), 0.6), TUCK.hip - 0.24)); } const roll = k.mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(arc), 30, 0.062, 10), WHITE, 0, 0, 0, 0.02, sh) as THREE.Mesh; roll.scale.z = 1; for (const s of [-1, 1]) k.ball(0.062, WHITE, (s * (W + 0.1)) / 2, top, TUCK.hip - 0.24, sh);
   const pw = Math.min(w * 0.62, 1.08), pil = k.group(0, top + 0.36, head, q); pil.rotation.x = -0.3; const pm = k.mesh(slab(softShape([[-pw / 2, -0.29, 0.12], [pw / 2, -0.29, 0.12], [pw / 2 + 0.03, 0, 0.06], [pw / 2, 0.29, 0.12], [-pw / 2, 0.29, 0.12], [-pw / 2 - 0.03, 0, 0.06]]), 0.16, 0.07), 0xfffdf6, 0, 0, -0.08, 0.024, pil) as THREE.Mesh; void pm;
-  g.userData.tuck = { g: q, sheet: sh, quilt: m, top, hip: TUCK.hip }; return q;
+  q.removeFromParent();   // vacía, la cama es la de siempre también para quien la mide (los cuadros de la pared, los huecos): lo pone y lo quita Toon3D
+  g.userData.tuck = { g: q, bed: g, sheet: sh, quilt: m, top, hip: TUCK.hip }; return q;
 }
 /** Cama: cabecero en arco con sus paneles, almohadas mullidas, embozo vuelto, colcha que cae por los lados y manta a los pies. */
 export function bed(k: O, g: O, w: number, fr: number, c: number) {

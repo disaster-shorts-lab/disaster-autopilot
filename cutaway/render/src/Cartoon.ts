@@ -40,7 +40,7 @@ export function handShapeFor(pose: string, prop: string | undefined, raised: boo
 
 const OPEN = new Set(["wave", "panic", "recoil", "shrug", "jump", "fall", "dance", "stretch", "hug", "shove", "high_five", "scream", "hide", "whisper", "pat", "stare"]), FLAT = new Set(["ears", "facepalm", "cover", "clap", "salute", "plead", "bow", "kiss", "sneak", "push"]), HOLD = new Set(["eat", "drink", "phone", "write", "give", "open_door", "throw", "pull", "hang", "grab", "handshake", "shake", "cross_arms", "clench"]);
 /** Lo que se lleva encima de la palma: platos y bandejas. */
-export const PLATTERS = new Set(["cookies", "sample_tray", "turkey", "ham", "pizza_box", "fruitcake"]);
+export const PLATTERS = new Set(["cookies", "sample_tray", "turkey", "ham", "pizza_box", "fruitcake", "cereal", "soup", "mash", "spaghetti", "salad", "kibble", "pancakes", "eggs", "hash_browns", "cake_slice", "pie_slice", "sushi"]);
 /** Los dedos de cada gesto (24-12-2026). `raised`: es la mano del gesto; `lift`: cuánto queda la mano por encima del codo (hablando, la que sube se abre). */
 export function fingersFor(p: P & { cues?: [number, string][] }, raised: boolean, lift: number): Grip {
   const cue = p.cues?.filter(([at]) => p.bt >= at && p.bt < at + 1.05).pop(), q = cue ? p.bt - cue[0] : 0;
