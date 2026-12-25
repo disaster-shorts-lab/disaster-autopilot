@@ -1080,6 +1080,14 @@ def indoor_sets() -> set[str]:
     return names
 
 
+def windowed_sets() -> set[str]:
+    """Interiores con ventanas a la calle (25-12-2026): ahí la lluvia y la nieve se ven caer al otro lado del cristal (WallLife.hourPanes)."""
+    src = Path(__file__).resolve().parents[1] / "render" / "src"
+    kit = json.loads((src / "kit_places.json").read_text(encoding="utf-8"))
+    places = kit.get("places", kit) if isinstance(kit, dict) else kit
+    return {f"toon_{p['name']}" for p in places if isinstance(p, dict) and p.get("indoor") and p.get("windows")}
+
+
 def _toon_base(bg: str) -> str:
     parts = bg.split("_")
     return "_".join(parts[:2])
@@ -1401,8 +1409,8 @@ def _lights_rules(ep: dict, errs: list[str]) -> None:
 
 
 def _atmos_rules(ep: dict, errs: list[str]) -> None:
-    """Campos `weather` (rain|snow|storm|wind, solo exteriores 3D) y `time_of_day` (sunset|night, 3D) del beat."""
-    indoor = None
+    """Campos `weather` (rain|snow|storm|wind; en un interior, solo si tiene ventanas y nunca `wind`) y `time_of_day` (sunset|night|day, 3D) del beat."""
+    indoor = glass = None
     for s in ep.get("scenes") or []:
         for b in ((s.get("visual") or {}).get("beats") or []):
             w, t = b.get("weather"), b.get("time_of_day")
@@ -1419,7 +1427,9 @@ def _atmos_rules(ep: dict, errs: list[str]) -> None:
                 if w not in WEATHERS:
                     errs.append(f"escena {s.get('id')}: weather «{w}» no existe (hay: {sorted(WEATHERS)})")
                 elif _toon_base(bg) in indoor:
-                    errs.append(f"escena {s.get('id')}: weather «{w}» en un interior ({bg}): la lluvia o la nieve solo van en exteriores")
+                    glass = glass if glass is not None else windowed_sets()
+                    if w == "wind" or _toon_base(bg) not in glass:
+                        errs.append(f"escena {s.get('id')}: weather «{w}» en un interior ({bg}): la lluvia o la nieve solo van en exteriores o en una sala con ventanas (se ven caer fuera)")
 
 
 def _outfit_rules(ep: dict, errs: list[str]) -> None:

@@ -23,6 +23,7 @@ import { finishPlainRoom, finishWall, deckFloor, floorKind, softGreen } from "./
 import { frondGeo, leafShape, puff, puffGeo, rockGeo } from "./FxShapes";
 import { anyCar, buildCar } from "./Cars";
 import { snowCaps } from "./Snow";
+import { ownMode } from "./Sky";
 import * as PC from "./Pieces";
 import * as PS from "./Pieces2";
 import * as PZ from "./Pieces3";
@@ -217,9 +218,11 @@ function build(A: O, p: KitPlace, name: string, z0: number, hx: number) {
       } else k.focus = A.label(k, [p.sign[0]], w, 0.6, p.sign[1], p.sign[2], x, y, z0 + 0.16);
     }
   } else {
-    const gnd = softGreen(hex(p.ground, 0x7cc95a)); k.light(); k.ground(gnd);
+    // la calle descrita de noche tenía el cielo oscuro y la luz del mediodía (25-12-2026): ahora lleva la luz de la noche, y su suelo, que ya venía pintado de oscuro, sube para no quedarse en negro
+    const dusky = has("cel_look") && !!p.sky && /\bnight\b/i.test(p.desc ?? "") && ownMode(p.sky[0], p.sky[1]) === "night", up = (c: number) => { if (!dusky) return c; const q = new THREE.Color(c), h = { h: 0, s: 0, l: 0 }; q.getHSL(h); return h.l < 0.46 ? q.setHSL(h.h, h.s * 0.7, 0.46 - (0.46 - h.l) * 0.22).getHex() : c; };
+    if (dusky) k.s.userData.noche = "sky"; const gnd = up(softGreen(hex(p.ground, 0x7cc95a))); k.light(); k.ground(gnd);
     A.skyDome(k, p.sky?.[0] ?? "#5aa8e8", p.sky?.[1] ?? "#dff1ff", true, { text: `${name} ${p.desc ?? ""}${BARRIO(p) ? " neighborhood" : ""}`, ground: gnd, seed: [...name].reduce((a: number, ch: string) => a * 31 + ch.charCodeAt(0) | 0, 7) >>> 0 });
-    if (p.floor) { const fl = A.flat(k, hex(p.floor, 0x9a9a9e), 90, 60, 0, 0.008, -12);   // explanada (plaza, pista…) hasta detrás de la cámara
+    if (p.floor) { const fl = A.flat(k, up(hex(p.floor, 0x9a9a9e)), 90, 60, 0, 0.008, -12);   // explanada (plaza, pista…) hasta detrás de la cámara
       if (/cruise ?ship|\b(deck|dock|pier|boardwalk)\b/i.test(`${name} ${p.desc ?? ""}`) && floorKind(hex(p.floor, 0x9a9a9e)) === "wood") deckFloor(fl, 90, 60); }
     // cartel del sitio: Toon3D.fitPole lo mete en plano (a x −4,6 no salía casi nunca en el central)
     if (p.sign) { const sx = p.signX ?? -4.6; const g = k.solid(k.group(sx, 0, -5.4), "pole"); if (p.signX === undefined || p.name === "motel") g.userData.poleSign = true; [-0.9, 0.9].forEach((xx) => k.box(0.16, 2.8, 0.1, 0x6a6e76, xx, 1.4, 0, 0.02, g));
@@ -671,9 +674,12 @@ export const PROPS: Record<string, PropFn> = {
       k.ups.push((t: number) => { piv.rotation.z = 0.5 * Math.sin(t * 1.3 + i * 1.7); piv.rotation.x = 0.35 + 0.25 * Math.sin(t * 0.9 + i); }); } },
   speaker_stack(A, k, x, z, ry, o) { PZ.speakerStack(A, k, G(k, x, z, ry, "speaker"), o.n ?? 3, seedAt(x, z)); },
   dj_booth(A, k, x, z, ry, o) { PC.djBooth(A, k, G(k, x, z, ry, "counter"), o.text ?? "DJ"); },
-  dance_floor(A, k, x, z, ry, o) { const w = o.w ?? 6, d = o.d ?? 4, cs = [0xff3ad0, 0x3ad0ff, 0xffd23a, 0x7a3aff, 0x3aff7a]; const tiles: [O, number][] = [];
-    for (let i = 0; i < w; i++) for (let j = 0; j < d; j++) { const m = A.flat(k, cs[(i + j) % cs.length], 0.94, 0.94, x - w / 2 + 0.5 + i, 0.015, z - d / 2 + 0.5 + j); m.material = A.T(cs[(i + j) % cs.length], 0.6); tiles.push([m, i * 3 + j * 7]); }
-    k.ups.push((t: number) => { const s = Math.floor(t * 2.5); tiles.forEach(([m, q]) => { m.material = A.T(cs[(q + s) % cs.length], 0.6); }); }); void ry; },
+  /** PISTA DE BAILE (rehecha el 25-12-2026: 54 planchas sueltas de colores fijos, y él bailaba en el suelo liso de delante). Baldosas de luz con las esquinas redondas sobre un marco oscuro; dos veces por
+   *  segundo se encienden otras: unas de color y otras apagadas. Una malla por color. */
+  dance_floor(A, k, x, z, ry, o) { const { THREE } = A, w = o.w ?? 6, d = o.d ?? 4, cs = [0xff4ad0, 0x35c8ff, 0xffd23a, 0x8a4aff, 0x2e2454], n = Math.round(w) * Math.round(d), N = Math.round(w), g = k.group(x, 0, z); g.userData.air = g.userData.decor = true; void ry;
+    const base = A.flat(k, 0x15102a, w + 0.16, d + 0.16, x, 0.01, z); base.material = A.T(0x15102a); const e = 0.46, r = 0.1, sh = new THREE.Shape(); sh.moveTo(-e + r, -e); sh.lineTo(e - r, -e); sh.quadraticCurveTo(e, -e, e, -e + r); sh.lineTo(e, e - r); sh.quadraticCurveTo(e, e, e - r, e); sh.lineTo(-e + r, e); sh.quadraticCurveTo(-e, e, -e, e - r); sh.lineTo(-e, -e + r); sh.quadraticCurveTo(-e, -e, -e + r, -e);
+    const geo = new THREE.ShapeGeometry(sh, 5).rotateX(-Math.PI / 2), M = new THREE.Matrix4(), L = cs.map((c, i) => { const im = new THREE.InstancedMesh(geo, A.T(c, i === 4 ? 0.1 : 0.62), n); im.receiveShadow = true; im.frustumCulled = false; im.userData.plane = im.userData.decor = im.userData.air = true; g.add(im); return im; });
+    let was = -1; k.ups.push((t: number) => { const s = Math.floor(t * 2); if (s === was) return; was = s; const cnt = cs.map(() => 0); for (let i = 0; i < n; i++) { const q = i % N, v = Math.floor(i / N), h = Math.abs(Math.sin(q * 12.9898 + v * 78.233 + s * 37.719) * 43758.5453) % 1, c = h < 0.36 ? 4 : Math.floor(((h - 0.36) / 0.64) * 4); M.makeTranslation(q - w / 2 + 0.5, 0.016, v - d / 2 + 0.5); L[c].setMatrixAt(cnt[c]++, M); } L.forEach((im: O, i: number) => { im.count = cnt[i]; im.instanceMatrix.needsUpdate = true; }); }); },
   disco_ball(A, k, x, z, ry, o) { const y = o.y ?? 3.2; const g = k.group(x, y, z); g.userData.air = true; k.box(0.02, (o.ceil ?? 4.6) - y, 0.02, 0x8a8e96, 0, ((o.ceil ?? 4.6) - y) / 2, 0, 0.001, g);
     const b = PC.mirrorBall(k, g, o.r ?? 0.45); k.ups.push((t: number) => { b.rotation.y = t * 1.2; }); void ry; void A; },
   neon(A, k, x, z, ry, o) { const w = o.w ?? 2.4, h = o.h ?? 0.8; const g = k.group(x, o.y ?? 2.6, z); g.userData.air = true; g.userData.wallSign = true;   // como los demás letreros: si cae detrás del titular, se quita en ese plano

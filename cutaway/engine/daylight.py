@@ -6,6 +6,7 @@
   · si además queda a oscuras (lights off, the house is asleep, sneak…) y es una sala, `lights: "off"`: solo la luna y lo que dé luz;
   · la hora vale para toda la frase y se mantiene mientras siga el mismo sitio, hasta que otra frase diga otra cosa (morning, 3 PM, two hours later, now…);
     la de una tarjeta vale para su escena, y si el sitio nuevo dice la suya un beat después («IT'S 3 PM»), manda esa desde el principio.
+  · y el tiempo igual: «it starts snowing», «in the pouring rain», «a thunderstorm hits» ponen `weather`; dentro de una sala con ventanas, cae al otro lado del cristal.
 Lo escrito a mano manda siempre (`"time_of_day": "day"` fuerza el día) y `"auto_hour": false` en el episodio lo apaga."""
 from __future__ import annotations
 
@@ -28,6 +29,20 @@ DARK = re.compile(r"\b(?:dark|lights? (?:goes? |go |went |are |were )?(?:out|off
 OUT = re.compile(r"\b(?:lights? \w* ?(?:out|off)|power (?:goes|went|is) out|blackout)\b", re.I)
 # sitios con su propio cielo o sin él: ahí la noche no pinta nada
 NO_SKY = re.compile(r"moon|space|mars|galax|orbit|heaven|hell|underwater|ocean|cave|pixel|dream|simul|brain|inside|club|disco|rave", re.I)
+
+
+_SKY_WORDS = [   # (expresión, tiempo)
+    (re.compile(r"\b(?:thunderstorm|hurricane|(?:a|the|this) (?:huge |giant |massive |sudden )?storm (?:hits|rolls|is coming|comes|arrives|starts|begins|outside))\b", re.I), "storm"),
+    (re.compile(r"\b(?:snowing|snowfall|blizzard|snowstorm|(?:starts?|started|begins?) to snow|in the snow|snow (?:is |starts? |keeps |begins? )?fall(?:s|ing)?|winter snow)\b", re.I), "snow"),
+    (re.compile(r"\b(?:raining(?= (?:again|outside|hard|in|on|and|when|while|all|for|so|cats)\b|[^\w ]|$)|downpour|pouring rain|(?:starts?|started|begins?) to (?:rain|pour)|in the rain|(?:it|the rain) (?:rains|pours)|rain (?:is |starts? |keeps |begins? )?fall(?:s|ing)?|rainy)\b", re.I), "rain"),
+    (re.compile(r"\b(?:the wind (?:blows|picks up|howls|takes)|a gust of wind|windy)\b", re.I), "wind")]
+CLEAR = re.compile(r"\b(?:the (?:rain|snow|storm) (?:stops|ends|is over)|the sun (?:comes|is) (?:out|back)|sunny)\b", re.I)
+
+
+def weather_of(text: str) -> str | None:
+    """`rain`, `snow`, `storm`, `wind` o None. «Make it rain» es dinero y «he storms out» es un enfado."""
+    t = re.sub(r"\bmak\w+ it (?:rain|snow)\b|\brain(?:s|ing)? (?:check|money|cash|men)\b|\bbrainstorm\w*", " ", text or "", flags=re.I)
+    return next((w for rx, w in _SKY_WORDS if rx.search(t)), None)
 
 
 def hour_of(text: str) -> str | None:
@@ -73,11 +88,40 @@ def _same_place(a: str, b: str) -> bool:
     return a == b or (a[:3] == b[:3] and min(len(a), len(b)) > 4)
 
 
+def _weather(ep: dict, scenes: list[dict], fps: int, base, indoor_sets, windowed_sets) -> int:
+    inside, glass, n = None, None, 0
+    now: tuple[str, str] | None = None   # (tiempo, sitio)
+    for sc in scenes:
+        vis = sc.get("visual") or {}
+        beats = vis.get("beats") or []
+        for k, b in enumerate(beats if vis.get("kind") == "info" else []):
+            bg = str(b.get("bg") or vis.get("bg") or "")
+            words = f"{b.get('timecard') or ''} {_spoken(sc, beats, k, fps)} {b.get('head', '')} {b.get('hi', '')}"
+            w = weather_of(words)
+            if b.get("weather") or not bg.startswith("toon_") or b.get("insert"):
+                now = None if b.get("weather") else now
+                continue
+            if w:
+                now = (w, bg)
+            elif now and (CLEAR.search(words) or JUMP.search(words) or now[1] != bg):
+                now = None
+            if not now or NO_SKY.search(bg):
+                continue
+            inside = inside if inside is not None else indoor_sets()
+            glass = glass if glass is not None else windowed_sets()
+            if base(bg) in inside and (now[0] == "wind" or base(bg) not in glass):
+                continue
+            b["weather"] = now[0]
+            n += 1
+    return n
+
+
 def apply(ep: dict, scenes: list[dict], fps: int = 30) -> int:
     if ep.get("format") != "humor" or ep.get("auto_hour") is False:
         return 0
-    from .validate import _toon_base, indoor_sets
+    from .validate import _toon_base, indoor_sets, windowed_sets
     indoor, n = None, 0
+    n += _weather(ep, scenes, fps, _toon_base, indoor_sets, windowed_sets)
     state: tuple[str, bool, str, bool] | None = None   # (hora, a oscuras, sitio, venía de una tarjeta)
     for sc in scenes:
         vis = sc.get("visual") or {}

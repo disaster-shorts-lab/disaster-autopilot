@@ -119,6 +119,7 @@ const LIGHT_GLSL = `
 			// modelo; y con la misma luz, la que hacen la visera, la barbilla y los brazos
 			lit = celCut( dot( normal, celKey ), 0.06 ) * celOwn( celP, normal );
 			vec3 full = ( amb + key + lamps ) * RECIPROCAL_PI;
+			full = mix( full, vec3( dot( full, vec3( 0.3, 0.5, 0.2 ) ) ), 0.45 * clamp( ( full.b - full.r ) / max( full.b, 0.01 ), 0., 1. ) );   // de noche la piel se quedaba gris violeta: el azul de la luna, a medias
 			full *= clamp( 0.74 / max( dot( full, vec3( 0.3, 0.5, 0.2 ) ), 0.01 ), 1., 1.9 );   // de noche se tiñe de azul, pero al personaje se le ve la cara: en los dibujos nadie se queda a oscuras
 			float top = max( full.r, max( full.g, full.b ) ); if ( top > 1.12 ) full *= ( 1.12 + ( top - 1.12 ) * 0.25 ) / top;
 			reflectedLight.directDiffuse = diffuseColor.rgb * full * mix( CEL_SHADE, vec3( 1. ), lit );

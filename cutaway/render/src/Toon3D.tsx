@@ -647,7 +647,7 @@ function wallWithHoles(k: Kit, w: number, h: number, z: number, color: number, h
   const wall = k.mesh(geo, color, 0, 0, z - 0.15, 0); if (tex) wall.material = new THREE.MeshToonMaterial({ map: tex, gradientMap: grad() });
   holes.forEach(([x, y, hw, hh]) => { const g = new THREE.Mesh(new THREE.PlaneGeometry(hw, hh), new THREE.MeshBasicMaterial({ color: 0xcfe9ff, transparent: true, opacity: 0.18, depthWrite: false }));
     g.position.set(x, y, z + 0.12); g.userData.plane = true; g.userData.glass = true; k.s.add(g);
-    if (has("cel_look")) hourPanes(hw + 0.02, hh + 0.02, snowOut).forEach((m) => { m.position.set(x, y, z + 0.07); k.s.add(m); });   // de noche o al atardecer, por la ventana se ve esa hora
+    if (has("cel_look")) hourPanes(hw + 0.02, hh + 0.02, snowOut).forEach((m) => { m.position.set(x, y, z + 0.07 + m.position.z); k.s.add(m); });   // de noche, al atardecer o lloviendo, por la ventana se ve eso
     if (!has("clay_depth")) return; const f = k.group(x, y, z + 0.15), c = 0xf6f1e6; f.userData.air = true; f.name = "ventana";
     for (const sd of [-1, 1]) { k.box(0.08, hh + 0.16, 0.07, c, sd * (hw / 2 + 0.03), 0, 0, 0.01, f); k.box(hw + 0.14, 0.08, 0.07, c, 0, sd * (hh / 2 + 0.03), 0, 0.01, f); }
     k.box(0.04, hh, 0.04, c, 0, 0, -0.02, 0.006, f); k.box(hw, 0.04, 0.04, c, 0, 0.08, -0.02, 0.006, f); k.box(hw + 0.34, 0.06, 0.18, c, 0, -hh / 2 - 0.09, 0.05, 0.015, f);
@@ -6335,8 +6335,8 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ titleRows = 2, seatSaid, again, kn
       }
     }
     if (!room && b.s.userData.skyC) { poseCamera(SKY_CAM, camDef(b.name), 0, size ? fitPerson(b.name, size).dy : 0, shot, undefined); if (cast.length) frameCast(SKY_CAM, cast, PERSON_M); SKY_CAM.updateMatrixWorld(); }   // el sol y la luna, según el plano al empezar: no bailan con la cámara
-    const own = room && !tod && lights !== "party" ? (b.s.userData.noche as "lamp" | "dark" | undefined) : undefined, dark = !!room && (lights === "off" || own === "dark" || tod === "night" && b.s.userData.noche === "dark"), hour = dark || own ? "night" : tod === "day" ? undefined : tod, aim2 = insert && b.focus ? b.focus.getWorldPosition(new THREE.Vector3()) : null, castX = aim2 ? aim2.x : cast.length ? cast.reduce((q, w) => q + w.X, 0) / cast.length : 0, castZ = aim2 ? aim2.z + 0.6 : cast.length ? cast.reduce((q, w) => q + w.Z, 0) / cast.length : 0.8;   // `"lights": "off"`: a oscuras, solo la luna (25-12-2026)
-    const haze = atm.update(b.s, weather, hour, !!room, c, t, SKY_CAM, dark);
+    const own = !tod && lights !== "party" ? (b.s.userData.noche as "lamp" | "dark" | "sky" | undefined) : undefined, dark = !!room && (lights === "off" || own === "dark" || tod === "night" && b.s.userData.noche === "dark"), hour = dark || own ? "night" : tod === "day" ? undefined : tod, aim2 = insert && b.focus ? b.focus.getWorldPosition(new THREE.Vector3()) : null, castX = aim2 ? aim2.x : cast.length ? cast.reduce((q, w) => q + w.X, 0) / cast.length : 0, castZ = aim2 ? aim2.z + 0.6 : cast.length ? cast.reduce((q, w) => q + w.Z, 0) / cast.length : 0.8;   // `"lights": "off"`: a oscuras, solo la luna (25-12-2026)
+    const haze = atm.update(b.s, weather, hour, !!room, c, t, SKY_CAM, dark, lapse ? Math.pow(1 - Math.min(1, Math.max(0, bt) / 1.9), 2.2) : 0);
     nightKey.update(b.s, hour === "night" && !insert && cast.length > 0, castX, castZ, c, !!room, dark);
     birds.update(!room && !insert && !weather && tod !== "night" && !NO_BIRDS.has(toonBase(b.name)), c, t);
     motes.update(c, t, !insert && !weather && (MOTE_SETS.has(toonBase(b.name)) || lights === "party" || tod === "night" && !!room && !has("cel_look")));
@@ -6353,7 +6353,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ titleRows = 2, seatSaid, again, kn
       if (p.studio) {
         const base = toonBase(b.name);
         setStudio(p.studio, c, base, room, haze ?? HORIZON[base] ?? 0xe2f3ff, insert && b.focus ? [] : cast);
-        const pu = p.mat.uniforms; if (pu.camR) { (pu.camR.value as THREE.Matrix3).setFromMatrix4(c.matrixWorld); (pu.beam.value as THREE.Vector4).w = room && !hour && lights !== "party" ? 0.24 : 0; setNight(pu, room && hour === "night" && lights !== "party" ? { x: castX, z: castZ, dark, lamps: nightLamps(b.s, dark) } : null); }
+        const pu = p.mat.uniforms; if (pu.camR) { (pu.camR.value as THREE.Matrix3).setFromMatrix4(c.matrixWorld); (pu.beam.value as THREE.Vector4).w = room && !hour && !weather && lights !== "party" ? 0.24 : 0; setNight(pu, hour === "night" && lights !== "party" ? { x: castX, z: castZ, dark, lamps: nightLamps(b.s, dark), street: !room } : null); }
       }
       setLook((p.quad.material as THREE.ShaderMaterial).uniforms, c, {
         hero: stLook && hero ? { X: stLook.x, Z: stLook.z, pose: "stand", bt: 9, mood: "neutral" } : hero && w1 && !insert ? { X: w1.X, Z: w1.Z, pose: String(hero.pose), bt: hero.bt, mood: String(hero.mood) } : null,

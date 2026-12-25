@@ -23,21 +23,21 @@ export function paintTexture(): THREE.Texture {
   }
   tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.NoColorSpace; tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.anisotropy = 4; return tex;
 }
-export const NIGHT_N = 4;   // lámparas que cuentan a la vez
+export const NIGHT_N = 6;   // lámparas que cuentan a la vez
 export const paintUniforms = () => ({ tP: { value: paintTexture() }, camR: { value: new THREE.Matrix3() }, beam: { value: new THREE.Vector4(-1.6, 0.62, 1.25, 0) }, nightC: { value: new THREE.Vector4(0, 0, 3.6, 0) }, nightA: { value: new THREE.Vector3(0.4, 0.45, 0.85) }, nightL: { value: Array.from({ length: NIGHT_N }, () => new THREE.Vector4()) } });
 
 /** NOCHE DENTRO DE CASA (25-12-2026; Luis: «cómo se ven los fondos, los suelos… el sol, la luna, todo eso»). Antes se bajaban todas las luces a la vez: paredes, muebles y suelo quedaban
  *  del mismo marrón barro. En una serie la casa de noche es azul, con un charco de luz cálida alrededor de quien habla y otro en cada lámpara encendida, con el borde a escalones; lo que da
  *  luz (tele, tulipas, ventanas) no se oscurece. `dark`: con todo apagado solo queda la luna. */
-export function setNight(u: Record<string, THREE.IUniform>, o: { x: number; z: number; dark: boolean; lamps: THREE.Vector4[] } | null) {
+export function setNight(u: Record<string, THREE.IUniform>, o: { x: number; z: number; dark: boolean; lamps: THREE.Vector4[]; street?: boolean } | null) {
   const C = u.nightC.value as THREE.Vector4, L = u.nightL.value as THREE.Vector4[]; if (!o) { C.w = 0; return; }
-  C.set(o.x, o.z, o.dark ? 0.01 : 3.7, 1); (u.nightA.value as THREE.Vector3).set(...(o.dark ? [0.33, 0.43, 0.94] : [0.36, 0.42, 0.94]) as [number, number, number]); L.forEach((v, i) => (o.lamps[i] ? v.copy(o.lamps[i]) : v.set(0, 0, 0, 0)));
+  C.set(o.x, o.z, o.dark ? 0.01 : 3.7, o.street ? -1 : 1); (u.nightA.value as THREE.Vector3).set(...(o.dark ? [0.33, 0.43, 0.94] : [0.36, 0.42, 0.94]) as [number, number, number]); L.forEach((v, i) => (o.lamps[i] ? v.copy(o.lamps[i]) : v.set(0, 0, 0, 0)));
 }
 /** Lo que alumbra en la sala (`userData.luz`, KitSets.glows): dónde y hasta dónde; el alcance va en negativo si la luz es fría (nevera, tele). A oscuras, las lámparas no cuentan. */
 export function nightLamps(s: THREE.Scene, dark: boolean): THREE.Vector4[] {
-  type Luz = { r: number; y: number; z: number; cool: boolean; lamp: boolean };
+  type Luz = { r: number; x?: number; y: number; z: number; cool: boolean; lamp: boolean };
   const all = (s.userData.luces as { at: THREE.Vector4; lamp: boolean }[] | undefined) ?? (s.userData.luces = (() => { const out: { at: THREE.Vector4; lamp: boolean }[] = []; s.updateMatrixWorld();
-    s.children.forEach((o) => { const l = o.userData.luz as Luz | undefined; if (!l?.r) return; const p = o.localToWorld(new THREE.Vector3(0, l.y, l.z)); out.push({ at: new THREE.Vector4(p.x, p.y, p.z, l.cool ? -l.r : l.r), lamp: l.lamp }); });
+    s.children.forEach((o) => { const l = o.userData.luz as Luz | undefined; if (!l?.r) return; const p = o.localToWorld(new THREE.Vector3(l.x ?? 0, l.y, l.z)); out.push({ at: new THREE.Vector4(p.x, p.y, p.z, l.cool ? -l.r : l.r), lamp: l.lamp }); });
     return out.sort((a, b) => Math.hypot(a.at.x, a.at.z - 0.8) - Math.hypot(b.at.x, b.at.z - 0.8)); })());
   return all.filter((q) => !dark || !q.lamp).slice(0, NIGHT_N).map((q) => q.at);
 }
@@ -47,7 +47,11 @@ export function nightLamps(s: THREE.Scene, dark: boolean): THREE.Vector4[] {
  *  mientras la pieza se va. */
 export const PAINT_GLSL = `uniform sampler2D tP; uniform mat3 camR; uniform vec4 beam; uniform vec4 nightC; uniform vec3 nightA; uniform vec4 nightL[${NIGHT_N}];
   vec3 nightRoom(vec3 c, float id){
-    if (nightC.w <= 0. || roomLimits.w <= 0. || id >= 2. || id > 0.5 && id < 1. || d0 > 60. || p0.z < roomLimits.x - 0.03) return c;   // ni el reparto, ni lo que da luz, ni lo que se ve por la ventana
+    if (nightC.w == 0. || id >= 2. || id > 0.5 && id < 1. || d0 > 60.) return c;   // ni el reparto ni lo que da luz
+    if (nightC.w < 0.) {   // en la calle: el charco de cada farola, más ancho a ras de suelo y cerrándose hacia la bombilla; el alcance negativo es el escaparate, que solo alumbra la acera
+      float f = 0.014 + 0.003 * d0, u = 0., v = 0.; for (int i = 0; i < ${NIGHT_N}; i++) if (nightL[i].w != 0. && p0.y < (nightL[i].w > 0. ? 3.8 : 0.3)) { float q = length(p0.xz - nightL[i].xz) / (abs(nightL[i].w) * clamp(1. - p0.y / 4.1, 0.08, 1.)); u = max(u, 1. - smoothstep(0.58 - f, 0.58 + f, q)); v = max(v, 1. - smoothstep(1. - f, 1. + f, q)); }
+      return c * mix(vec3(1.), vec3(1.75, 1.55, 1.08), v) * mix(vec3(1.), vec3(1.5, 1.34, 0.96), u); }
+    if (roomLimits.w <= 0. || p0.z < roomLimits.x - 0.03) return c;   // ni lo que se ve por la ventana
     float e = 0.012 + 0.003 * d0, r = length(vec3(p0.x - nightC.x, 0.7 * (p0.y - 1.), p0.z - nightC.y)) / nightC.z, a = 1. - smoothstep(0.6 - e, 0.6 + e, r), b = 1. - smoothstep(1. - e, 1. + e, r);
     float ca = 0., cb = 0.; for (int i = 0; i < ${NIGHT_N}; i++) if (nightL[i].w != 0.) { float R = abs(nightL[i].w), q = distance(p0, nightL[i].xyz) / R, u = 1. - smoothstep(0.55 - e, 0.55 + e, q), v = 1. - smoothstep(1. - e, 1. + e, q); if (nightL[i].w > 0.) { a = max(a, u); b = max(b, v); } else { ca = max(ca, u); cb = max(cb, v); } }
     vec3 m = mix(mix(nightA, mix(nightA, vec3(1.02, 0.94, 0.9), 0.52), b), vec3(1.08, 0.99, 0.84), a), cool = mix(mix(nightA, vec3(0.86, 0.98, 1.08), 0.42), vec3(0.88, 1., 1.1), ca); m = mix(m, max(m, cool), cb); b = max(b, cb);

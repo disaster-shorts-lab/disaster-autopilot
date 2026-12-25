@@ -75,7 +75,7 @@ def test_night_is_painted_at_the_end():
     paint, cel, toon = ((SRC / f).read_text(encoding="utf-8") for f in ("Paint.ts", "Cel.ts", "Toon3D.tsx"))
     assert "c = nightRoom(c, id);" in paint and "id > 0.5 && id < 1." in paint       # lo que da luz no se oscurece
     assert "CEL_BASE + celN" in cel and "#elif defined( CEL_LAMP )" in cel
-    assert 'setNight(pu, room && hour === "night"' in toon
+    assert 'setNight(pu, hour === "night"' in toon
 
 
 def test_the_time_card_wears_the_sky_of_that_hour():
@@ -96,3 +96,48 @@ def test_the_crowd_carries_drawn_things():
     toon = (SRC / "Toon3D.tsx").read_text(encoding="utf-8")
     for want in ("HG.popcorn(k", "HG.sampleTray(k", "HG.mug(k", "HP.foamFinger(k", "HG.flute(k", "HG.dumbbell(k", "HG.pennant(k", "HG.book(k", "HG.notepad(k"):
         assert want in toon, want
+
+
+def test_the_phrase_sets_the_weather_even_behind_the_glass():
+    for text, want in {"It starts snowing in Texas": "snow", "Make it rain in the club": None, "He storms out of the office": None, "A thunderstorm hits the wedding": "storm",
+                       "You walk home in the pouring rain": "rain", "winter snow starts falling outside": "snow", "The storm is my wife": None, "It's raining tacos": None,
+                       "It's raining.": "rain", "The wind picks up": "wind", "a snowman": None, "brainstorming session": None}.items():
+        assert D.weather_of(text) == want, (text, D.weather_of(text))
+    glass, blind = sorted(validate.windowed_sets())[0], sorted(validate.indoor_sets() - validate.windowed_sets())[0]
+    say = lambda bg, **b: [q.get("weather") for q in (lambda s: (D.apply({"format": "humor"}, [s], 30), s["visual"]["beats"])[1])(_scene(0, "It starts snowing.", [(0, bg, b)]))]
+    assert say("toon_suburbstreet") == ["snow"] and say(glass) == ["snow"] and say(blind) == [None] and say("toon_suburbstreet", weather="rain") == ["rain"]
+    errs: list = []
+    validate._atmos_rules({"scenes": [{"id": "s1", "visual": {"beats": [{"bg": glass, "weather": "rain"}, {"bg": glass, "weather": "wind"}, {"bg": blind, "weather": "rain"}]}}]}, errs)
+    assert len(errs) == 2 and all("interior" in e for e in errs), errs
+
+
+def test_rain_falls_behind_the_window_and_the_sky_races_on_a_time_card():
+    r = _node("""
+const RES = {}, cam = new THREE.PerspectiveCamera(40, 9 / 16, 0.1, 400); cam.position.set(0, 1.6, 8);
+{ const b = R.SETS.toon_tvroom(), at = MOD.Atmos.buildAtmos(), on = () => b.s.children.filter((o) => o.visible && (o.userData.deHora || o.userData.deTiempo)).map((o) => o.userData.deHora ?? o.userData.deTiempo);
+  for (const [n, w, tod] of [["rain", "rain"], ["snow", "snow"], ["both", "rain", "night"], ["wind", "wind"], ["none"]]) { at.update(b.s, w, tod, true, cam, 0.5); RES[n] = [...new Set(on())].sort().join(); } }
+{ const b = R.SETS.toon_suburbstreet(), at = MOD.Atmos.buildAtmos(), sun = b.s.children.find((o) => o.isDirectionalLight && o.castShadow), at0 = (k) => { at.update(b.s, undefined, undefined, false, cam, 0.5, cam, false, k); return Math.atan2(sun.position.x, sun.position.z); };
+  const cones = (tod) => { at.update(b.s, undefined, tod, false, cam, 0.5, cam); let n = 0; b.s.traverse((o) => { if (o.isMesh && o.parent?.userData.farola && o.material.blending === THREE.AdditiveBlending && o.visible) n++; }); return n; };
+  RES.sweep = Math.abs(at0(1) - at0(0)); RES.day = cones(undefined); RES.night = cones("night"); RES.pools = MOD.Paint.nightLamps(b.s, false).length; }
+console.log(JSON.stringify(RES));""", 'export * as Atmos from "./Atmos"; export * as Paint from "./Paint";')
+    assert r["rain"] == "gray,rain" and r["snow"] == "gray_snow,snow" and r["both"] == "murky,rain" and r["wind"] == r["none"] == "", r
+    assert r["sweep"] > 1 and r["day"] == 0 and r["night"] >= 2 and r["pools"] >= 1, r
+
+
+def test_the_street_at_night_is_lit():
+    """Los escaparates dan su propia luz de noche y vuelven a su color de día; y una calle descrita de noche lo es también en la luz."""
+    r = _node("""
+const RES = {}, cam = new THREE.PerspectiveCamera(40, 9 / 16, 0.1, 400); cam.position.set(0, 1.6, 8); const b = R.SETS.toon_barstreet(), at = MOD.Atmos.buildAtmos(), shop = new Set();
+b.s.traverse((o) => { if (o.isMesh && o.material?.userData?.nightLit === "own") shop.add(o.material); });
+const glow = (tod) => { at.update(b.s, undefined, tod, false, cam, 0.5, cam); let n = 0; shop.forEach((m) => { if (m.emissive.r + m.emissive.g + m.emissive.b > 0.02 && m.emissiveIntensity > 0.3) n++; }); return n; };
+RES.shop = shop.size; RES.night = glow("night"); RES.day = glow("day"); RES.own = b.s.userData.noche; RES.pools = MOD.Paint.nightLamps(b.s, false).map((v) => Math.sign(v.w));
+console.log(JSON.stringify(RES));""", 'export * as Atmos from "./Atmos"; export * as Paint from "./Paint";')
+    assert r["own"] == "sky" and r["shop"] >= 4 and r["night"] >= r["shop"] - 2 and r["day"] == 0, r
+    assert -1 in r["pools"] and 1 in r["pools"], r      # escaparates (solo la acera) y farolas
+
+
+def test_he_dances_on_the_lights():
+    import json as J
+    P = {p["name"]: p for p in J.loads((SRC / "kit_places.json").read_text(encoding="utf-8"))["places"]}
+    f = next(q for q in P["club"]["props"] if q[0] == "dance_floor")
+    assert f[2] - f[4]["d"] / 2 < -6 and f[2] + f[4]["d"] / 2 > 3      # del DJ hasta por delante de sus pies
