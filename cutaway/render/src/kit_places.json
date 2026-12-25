@@ -42062,6 +42062,290 @@
      }
     ]
    ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e8c0b0",
+   "side": "#dcb0a0",
+   "floor": "#9a6a44",
+   "windows": true,
+   "shots": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0.3,
+     0.3,
+     0.12
+    ],
+    [
+     -0.3,
+     -0.3,
+     0
+    ],
+    [
+     0.15,
+     0.15,
+     0
+    ]
+   ],
+   "name": "gtvfix",
+   "desc": "grandma's living room at Christmas, the TV has no signal until he presses the button",
+   "props": [
+    [
+     "tv",
+     1.0,
+     -0.8,
+     -0.2,
+     {
+      "near": 1.03,
+      "bad": true,
+      "fix": 0.5
+     }
+    ],
+    [
+     "actor",
+     -0.9,
+     -0.3,
+     0.4,
+     {
+      "who": "grandma",
+      "pose": "cheer",
+      "mood": "love",
+      "near": -0.92
+     }
+    ],
+    [
+     "xmas_tree",
+     -3.4,
+     -2.2,
+     0,
+     {
+      "s": 0.85
+     }
+    ],
+    [
+     "armchair",
+     3.0,
+     -2.4,
+     -0.5
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e8c0b0",
+   "side": "#dcb0a0",
+   "floor": "#9a6a44",
+   "windows": true,
+   "shots": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0.3,
+     0.3,
+     0.12
+    ],
+    [
+     -0.3,
+     -0.3,
+     0
+    ],
+    [
+     0.15,
+     0.15,
+     0
+    ]
+   ],
+   "name": "gtvgood",
+   "desc": "grandma's living room at Christmas, the TV works again",
+   "props": [
+    [
+     "tv",
+     1.0,
+     -0.8,
+     -0.2,
+     {
+      "near": 1.03
+     }
+    ],
+    [
+     "actor",
+     -0.9,
+     -0.3,
+     0.4,
+     {
+      "who": "grandma",
+      "pose": "clap",
+      "mood": "love",
+      "near": -0.92
+     }
+    ],
+    [
+     "xmas_tree",
+     -3.4,
+     -2.2,
+     0,
+     {
+      "s": 0.85
+     }
+    ],
+    [
+     "armchair",
+     3.0,
+     -2.4,
+     -0.5
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e8c0b0",
+   "side": "#dcb0a0",
+   "floor": "#9a6a44",
+   "windows": true,
+   "shots": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0.3,
+     0.3,
+     0.12
+    ],
+    [
+     -0.3,
+     -0.3,
+     0
+    ],
+    [
+     0.15,
+     0.15,
+     0
+    ]
+   ],
+   "name": "gtvbad",
+   "desc": "grandma's living room at Christmas, the TV has no signal again",
+   "props": [
+    [
+     "tv",
+     1.0,
+     -0.8,
+     -0.2,
+     {
+      "near": 1.03,
+      "bad": true
+     }
+    ],
+    [
+     "actor",
+     -0.9,
+     -0.3,
+     0.4,
+     {
+      "who": "grandma",
+      "pose": "point",
+      "mood": "sad",
+      "near": -0.92
+     }
+    ],
+    [
+     "xmas_tree",
+     -3.4,
+     -2.2,
+     0,
+     {
+      "s": 0.85
+     }
+    ],
+    [
+     "armchair",
+     3.0,
+     -2.4,
+     -0.5
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e8c0b0",
+   "side": "#dcb0a0",
+   "floor": "#9a6a44",
+   "windows": true,
+   "shots": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0.3,
+     0.3,
+     0.12
+    ],
+    [
+     -0.3,
+     -0.3,
+     0
+    ],
+    [
+     0.15,
+     0.15,
+     0
+    ]
+   ],
+   "name": "gtvbad2",
+   "desc": "grandma's living room at Christmas, the TV has no signal again, she begs",
+   "props": [
+    [
+     "tv",
+     1.0,
+     -0.8,
+     -0.2,
+     {
+      "near": 1.03,
+      "bad": true
+     }
+    ],
+    [
+     "actor",
+     -0.9,
+     -0.3,
+     0.4,
+     {
+      "who": "grandma",
+      "pose": "plead",
+      "mood": "love",
+      "near": -0.92
+     }
+    ],
+    [
+     "xmas_tree",
+     -3.4,
+     -2.2,
+     0,
+     {
+      "s": 0.85
+     }
+    ],
+    [
+     "armchair",
+     3.0,
+     -2.4,
+     -0.5
+    ]
+   ]
   }
  ]
 }

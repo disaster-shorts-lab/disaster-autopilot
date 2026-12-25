@@ -179,3 +179,18 @@ def test_lo_que_se_cae_suena_cuando_llega_al_suelo():
     assert [c for c in P.cues("open_fridge", {"fall": 0.7}, 2) if c[0] == "slam"][0][1] == pytest.approx(1.08)
     assert not [c for c in P.cues("open_fridge", {}, 2) if c[0] == "slam"] and P.cues("rubble_house", {"door": 0.55}, 2)[-1][0] == "slam" and not P.cues("rubble_house", {}, 2)
     one = P.cues("screw_row", {"n": 1, "t0": 0.12}, 2); assert len(one) == 1 and one[0][1] == pytest.approx(0.32)
+
+
+def test_la_novia_va_de_blanco():
+    """«You get married at the door»: la novia salía con velo, blusa roja y falda negra."""
+    t = src("Toon3D.tsx"); assert "export const brideOf" in t and re.search(r'const bride2 = person2\?\.hat === "veil"', t) and "[b, fam2, bride2]" in t
+
+
+def test_la_tele_sin_senal_suena_hasta_que_le_da_al_boton():
+    c = P.cues("tv", {"bad": True, "fix": 0.5}, 2); assert c[0][0] == "static" and c[0][3] == pytest.approx(0.5) and [x[0] for x in c[1:]] == ["tv_off", "tv_on"]
+    assert P.cues("tv", {"bad": True}, 2)[0][3] is None and P.cues("tv", {}, 2) == []
+    assert '"snow"' in src("ScreenShows.ts") and "o.fix" in src("KitSets.ts")
+
+
+def test_los_signos_no_tapan_la_cara_en_el_primer_plano():
+    c = src("Cartoon.ts"); i = c.index("fit(cam: THREE.Camera"); assert "EMA_MAX" in c[i:i + 1500] and "s.visible = false" in c[i:i + 1500]

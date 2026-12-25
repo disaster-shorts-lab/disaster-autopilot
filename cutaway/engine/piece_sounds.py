@@ -700,6 +700,8 @@ def cues(kind: str, o: dict, dur: float) -> list[Cue]:
         return [("creak", float(o["shut"]), 0.22), ("slam", float(o["shut"]) + 0.26, 0.55)] if "shut" in o else []
     if kind == "letter_card":
         return [("crumple", 0.02, 0.2)]
+    if kind == "tv" and g("bad"):   # sin señal hasta que le da al botón
+        return [("static", 0.0, 0.2, float(o["fix"]))] + [("tv_off", float(o["fix"]), 0.42), ("tv_on", float(o["fix"]) + 0.3, 0.42)] if "fix" in o else [("static", 0.0, 0.2, None)]
     if kind == "tv" and g("blink"):
         return [("tv_off", 0.25, 0.42), ("tv_on", 0.8, 0.42)]
     if kind == "mega_plug":
