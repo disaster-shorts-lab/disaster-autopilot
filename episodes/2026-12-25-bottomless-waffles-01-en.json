@@ -44,7 +44,7 @@
    "pace": "fast",
    "visual": {
     "kind": "info",
-    "bg": "toon_wafa",
+    "bg": "toon_wafgrow",
     "transition": "cut",
     "beats": [
      {
@@ -68,7 +68,7 @@
        }
       ],
       "on": "waitress",
-      "bg": "toon_wafa"
+      "bg": "toon_wafgrow"
      }
     ]
    },
@@ -222,7 +222,7 @@
    "pace": "fast",
    "visual": {
     "kind": "info",
-    "bg": "toon_wafb",
+    "bg": "toon_wafhour",
     "transition": "auto",
     "beats": [
      {
@@ -247,7 +247,7 @@
        }
       ],
       "on": "hour",
-      "bg": "toon_wafb",
+      "bg": "toon_wafhour",
       "timecard": "1 HOUR LATER"
      },
      {
@@ -356,7 +356,7 @@
     ]
    },
    "seen": {
-    "tower": "heap"
+    "tower": "waffle_stack"
    }
   },
   {

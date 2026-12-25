@@ -1108,7 +1108,9 @@
     "toon_luxhome",
     "toon_luxhill",
     "toon_luxtow",
-    "toon_luxmail"
+    "toon_luxmail",
+    "toon_wafgrow",
+    "toon_wafhour"
   ],
   "info_tones": [
     "white",

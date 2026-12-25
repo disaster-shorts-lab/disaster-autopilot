@@ -891,7 +891,7 @@
        {
         "type": "mascot",
         "who": "earl",
-        "x": 0.45,
+        "x": 0.68,
         "pose": "wave",
         "mood": "happy"
        }
@@ -906,7 +906,7 @@
        {
         "type": "mascot",
         "who": "earl",
-        "x": 0.45,
+        "x": 0.68,
         "pose": "stretch",
         "mood": "smug"
        }
@@ -922,7 +922,7 @@
        {
         "type": "mascot",
         "who": "earl",
-        "x": 0.45,
+        "x": 0.68,
         "pose": "stand",
         "mood": "stoned"
        }
@@ -938,7 +938,7 @@
        {
         "type": "mascot",
         "who": "earl",
-        "x": 0.45,
+        "x": 0.68,
         "pose": "thumbs_up",
         "mood": "love"
        }
@@ -954,13 +954,24 @@
        {
         "type": "mascot",
         "who": "earl",
-        "x": 0.45,
-        "pose": "pat",
+        "x": 0.68,
+        "pose": "walk",
+        "path": [
+         [
+          0.68,
+          0.5
+         ],
+         [
+          0.5,
+          -5.0
+         ]
+        ],
         "mood": "stoned"
        }
       ],
       "on": "tap",
-      "bg": "toon_cosback"
+      "bg": "toon_cosback",
+      "nudge": false
      },
      {
       "head": "YOU'RE",
@@ -969,7 +980,7 @@
        {
         "type": "mascot",
         "who": "earl",
-        "x": 0.45,
+        "x": 0.68,
         "pose": "cheer",
         "mood": "love"
        }
@@ -980,7 +991,8 @@
     ]
    },
    "seen": {
-    "bus": "seats_train"
+    "bus": "bus_front",
+    "driver": "bus_front"
    },
    "figurative": [
     "catch",
@@ -1072,7 +1084,7 @@
     ]
    },
    "seen": {
-    "ride": "sign_post"
+    "ride": "coin_box"
    },
    "figurative": [
     "turns"

@@ -354,7 +354,7 @@
        {
         "type": "mascot",
         "who": "earl",
-        "x": 0.3,
+        "x": 0.48,
         "pose": "recoil",
         "prop": "card",
         "mood": "shock"
@@ -373,7 +373,7 @@
        {
         "type": "mascot",
         "who": "earl",
-        "x": 0.3,
+        "x": 0.48,
         "pose": "look",
         "prop": "card",
         "mood": "shock"
@@ -392,7 +392,7 @@
        {
         "type": "mascot",
         "who": "earl",
-        "x": 0.3,
+        "x": 0.48,
         "pose": "stand",
         "prop": "card",
         "mood": "sad"
