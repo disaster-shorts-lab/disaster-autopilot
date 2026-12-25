@@ -1,0 +1,85 @@
+{
+  "episode_id": "2026-12-25-grandma-tv-01-en",
+  "title": "What If You Fixed Grandma's TV?",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.992,
+  "duration_s": 42.93,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 4.17
+    },
+    {
+      "id": "s2",
+      "start_s": 4.17,
+      "seconds": 5.27
+    },
+    {
+      "id": "s3",
+      "start_s": 9.43,
+      "seconds": 4.33
+    },
+    {
+      "id": "s4",
+      "start_s": 13.77,
+      "seconds": 5.6
+    },
+    {
+      "id": "s5",
+      "start_s": 19.37,
+      "seconds": 3.07
+    },
+    {
+      "id": "s6",
+      "start_s": 22.43,
+      "seconds": 4.83
+    },
+    {
+      "id": "s7",
+      "start_s": 27.27,
+      "seconds": 4.8
+    },
+    {
+      "id": "s8",
+      "start_s": 32.07,
+      "seconds": 3.67
+    },
+    {
+      "id": "s9",
+      "start_s": 35.73,
+      "seconds": 7.2
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 12.23,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 91.8,
+      "local_moving_pct": 91.6,
+      "dead_pct": 8.2,
+      "longest_dead_s": 0.3,
+      "moving_area_pct": 15.2,
+      "composition_change_s": 1.79,
+      "hard_cuts": 5
+    },
+    "duration_s": 42.93,
+    "lufs": -14.9,
+    "size_mb": 44.3
+  },
+  "commit": "f78ce99e80f16a438fcf52aabcacf3d59f266c2c",
+  "audio_sync": {
+    "cuts": 8,
+    "on_beat_pct": 75.0,
+    "median_offset_ms": 75
+  }
+}
