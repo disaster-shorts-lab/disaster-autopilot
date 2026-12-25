@@ -11,7 +11,7 @@ import { BEAT } from "./Beat";
 import placesData from "./kit_places.json";
 import { withFaceLife, turnsTo } from "./FaceLife";
 import { has } from "./upgrades";
-import { hangClock, roomKind, wallView } from "./WallLife";
+import { hangClock, nightWindow, roomKind, wallView } from "./WallLife";
 import { buffet, pyramid, radius, rolls, servings } from "./ClayDisplays";
 import { shopSign, signHeight, signLayout, signWidth, twoLines } from "./ClaySigns";
 import { packaging } from "./ClayPackaging";
@@ -143,6 +143,7 @@ function wallTint(A: O, wall: number, sign: number | null): number {
   return w.lerp(new A.THREE.Color().setHSL(b.h, Math.min(0.75, b.s), 0.62), a.s < 0.3 ? 0.42 : 0.28).getHex();
 }
 /** Cortinas de las casas: una por habitación (pared y suelo), para que sea la misma en todos los sitios de la historia. */
+const UNDER_SILL = /^(plant|heart|mega_gift|figure|actor|balloon|trash_can|bench|chair|stool|armchair|sofa|table|desk_pc|rug|coat_rack|suitcase|candle_table|water_cooler|crib|bed|presents|family_table|holiday_table|date_table|school_desk)$/;   // más bajo que el alféizar (o tan fino que no tapa)
 const CURTAINS = [0xd8584a, 0x3f7fb8, 0xe0a83a, 0x4f9a68, 0x8a5fb0];
 function build(A: O, p: KitPlace, name: string, z0: number, hx: number) {
   const { Kit, THREE } = A;
@@ -156,15 +157,16 @@ function build(A: O, p: KitPlace, name: string, z0: number, hx: number) {
     if (p.floorTex) fl.material = A.tiles(p.floorTex[0], p.floorTex[1], p.floorTex[2], 16);
     const wall = wallTint(A, hex(p.wall, 0xe8e0cc), p.sign ? hex(p.sign[1], 0xe8e0cc) : null);
     // composición (pantalla vertical): de la pared del fondo solo se ven ±2,5 m; el centro lo tapa el personaje
-    const wallUnits = p.props.filter(([, x, z]) => z < z0 + 0.9 && Math.abs(x) < 3.2).map(([, x]) => x);
+    // lo bajo no quita la ventana (25-12-2026): una planta o un sofá delante dejaban el recibidor y la oficina abierta sin ninguna, con el sol en el suelo
+    const wallUnits = p.props.filter(([kind, x, z]) => z < z0 + 0.9 && Math.abs(x) < 3.2 && !(has("cel_look") && UNDER_SILL.test(kind))).map(([, x]) => x);
     const free = (x: number) => !wallUnits.some((w) => Math.abs(w - x) < 1.1);
     // 24-12-2026: ventanas y cuadros iban a ±1,9 m, y de la pared del fondo solo se ven ±1,75 m con el protagonista en el centro: salía la mitad
     // de cada uno, cortada por el borde. Más adentro si hay sitio; en las salas hondas, a ±2,5 m (estaban a ±3,6: ni se veían).
-    const near = (v: number) => [-1, 1].flatMap((sd) => { const x = [v, 1.9].map((q) => q * sd).find(free); return x === undefined ? [] : [x]; });
-    const winX = deep ? [-2.5, 2.5] : near(1.6);
+    const near = (v: number) => [-1, 1].flatMap((sd) => { const x = [v, ...(has("cel_look") && v < 1.6 ? [1.6] : []), 1.9].map((q) => q * sd).find(free); return x === undefined ? [] : [x]; });
+    const winX = deep ? [-2.5, 2.5] : near(has("cel_look") ? 1.28 : 1.6);   // de la pared del fondo se ven ±1,55 m con el plano lleno: a ±1,6 salía menos de media ventana
     if (p.windows) winAt.push(...winX);
     const wh = p.size === "arena" ? 18 : 10;   // sala enorme: la pared del fondo llega al techo alto
-    if (p.windows && winX.length) { const back = A.wallWithHoles(k, 2 * hx + 3, wh, z0, wall, winX.map((x) => [x, 1.75, deep ? 1.5 : 1.3, 1.3]), undefined,
+    if (p.windows && winX.length) { const back = A.wallWithHoles(k, 2 * hx + 3, wh, z0, wall, winX.map((x) => [x, has("cel_look") && !deep ? 1.62 : 1.75, deep ? 1.5 : 1.3, 1.3]), undefined,
       /\b(living ?room|bedroom|den|nursery|dining ?room|hotel|home|house|grandma|apartment|lounge)\b/i.test(p.desc ?? "") && !/office|kitchen|firehouse|white house/i.test(p.desc ?? "") ? CURTAINS[Math.abs(Math.round(hex(p.wall, 0) * 7 + hex(p.floor, 0))) % CURTAINS.length] : undefined);
       // 24-12-2026: las salas CON ventanas se quedaban sin acabado y su suelo llevaba la textura de la calle (tierra con manchas de dos metros, losas de hormigón con grietas)
       if (has("clay_depth") && !p.floorTex && (fl.material as O).isMeshStandardMaterial && back && (back.material as O).isMeshStandardMaterial) finishPlainRoom(back, fl, hex(p.floor, 0xd8c8a8), 2 * hx + 3, wh, floorSize[0], floorSize[1]);
@@ -206,7 +208,7 @@ function build(A: O, p: KitPlace, name: string, z0: number, hx: number) {
     if (p.sign) { const sx = p.signX ?? -4.6; const g = k.solid(k.group(sx, 0, -5.4), "pole"); if (p.signX === undefined || p.name === "motel") g.userData.poleSign = true; [-0.9, 0.9].forEach((xx) => k.box(0.16, 2.8, 0.1, 0x6a6e76, xx, 1.4, 0, 0.02, g));
       k.box(2.8, 0.85, 0.12, 0x3a3a40, 0, 3.1, 0, 0.02, g); k.focus = A.label(k, [p.sign[0]], 2.6, 0.7, p.sign[1], p.sign[2], sx, 3.1, -5.33); g.userData.placeSign = true; k.focus!.removeFromParent(); k.focus!.position.set(0, 3.1, 0.07); g.add(k.focus!); }
   }
-  ROOM = p.indoor ? { z0, hx } : null; SNOWY = !p.indoor && surfaceOf(`${p.name} ${p.desc ?? ""}`, false, hex(p.ground, 0x7cc95a), p.floor ? hex(p.floor, 0x9a9a9e) : undefined) === "snow";
+  ROOM = p.indoor ? { z0, hx, win: winAt, cloth: CURTAINS[Math.abs(Math.round(hex(p.wall, 0) * 3 + hex(p.floor, 0))) % CURTAINS.length], snow: /christmas|snow|santa|winter|blizzard/i.test(p.desc ?? "") } : null; SNOWY = !p.indoor && surfaceOf(`${p.name} ${p.desc ?? ""}`, false, hex(p.ground, 0x7cc95a), p.floor ? hex(p.floor, 0x9a9a9e) : undefined) === "snow";
   PLACE = `${p.name} ${p.desc ?? ""}`;   // las pantallas echan lo que toca en este sitio
   const tuck = !!p.indoor && !deep && !p.size && hx > 2.8;
   const fixed = ASIDE.get(name), made: Placed[] = [], sight = !fixed && k.s?.children && A.baseCam ? sightOf(A, name) : undefined;
@@ -379,7 +381,7 @@ let PLACE = "";
 /** Sala que se está montando (pared del fondo y medio ancho) y si el sitio está nevado: lo leen las piezas que cambian según dónde estén. */
 /** Calle de casas (sin tiendas ni rascacielos): su paisaje son lomas con casitas, aunque el texto diga «street». */
 const BARRIO = (p: { props?: unknown[][] }) => { const ks = (p.props ?? []).map((q) => String(q[0])); return ks.some((q) => /^(house|igloo|cabin|barn|pine|snowman|fence)$/.test(q)) && !ks.some((q) => /^(storefront|skyscraper|building|tower|cityhall|billboard|shop)/.test(q)); };
-let ROOM: { z0: number; hx: number } | null = null, SNOWY = false;
+let ROOM: { z0: number; hx: number; win?: number[]; cloth?: number; snow?: boolean } | null = null, SNOWY = false;
 const C = (o: O, key: string, d: number) => hex(o[key], d);
 /** PALABRAS DEL OBJETO DE DETALLE de un sitio (30 mejoras, n.º 28): los objetos marcados `focus: true` en kit_places.json, con cómo se les
  *  suele llamar. InfoScene las compara con la frase para acercarse solo al objeto en un corte de relleno. */
@@ -1794,6 +1796,7 @@ export const PROPS: Record<string, PropFn> = {
     if (red) { const hs = k.group(0, y + 0.05, 0.1, g); k.box(0.34, 0.26, 0.02, 0xffffff, 0, -0.05, 0, 0.01, hs); const rf = k.mesh(new A.THREE.CylinderGeometry(0.001, 0.3, 0.2, 3), 0xffffff, 0, 0.18, 0, 0.01, hs); rf.rotation.y = 0; rf.scale.z = 0.08; k.box(0.08, 0.14, 0.02, 0xd6262e, 0, -0.11, 0.012, 0.003, hs); k.ups.push((t: number) => { hs.scale.setScalar(1 + 0.12 * Math.sin(t * 9)); }); }   // la casa que parpadea en el centro de la diana
     if (o.focus) { const f = k.group(0, y + (red ? 0.25 : 0), 0.1, g); f.userData.dist = red ? 3.9 : 4.0; k.focus = f; } },
   night_window(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "window"); g.userData.air = true;   // de noche, la ventana de noche: cristal oscuro con luna (24-12-2026)
+    if (has("cel_look")) { const R = ROOM, at = (R?.win ?? []).find((v) => Math.abs(v - x) < 0.9), hole = at !== undefined; if (hole) g.position.x = at!; nightWindow(k, g, { hole, snow: R?.snow, cloth: R?.cloth, dz: R ? R.z0 + 0.155 - z : 0 }); return; }
     const m = new A.THREE.Mesh(new A.THREE.PlaneGeometry(1.56, 1.36), new A.THREE.MeshBasicMaterial({ color: 0x0b1433, transparent: true, opacity: 0.8, depthWrite: false })); m.position.set(0, 1.75, 0); g.add(m);
     const mo = new A.THREE.Mesh(new A.THREE.CircleGeometry(0.13, 20), new A.THREE.MeshBasicMaterial({ color: 0xfff4c8 })); mo.position.set(-0.35, 2.1, 0.01); g.add(mo); },
   open_fridge(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "appliance"); const c = 0xf4f4f2;   // nevera abierta (24-12-2026): luz dentro, casi vacía

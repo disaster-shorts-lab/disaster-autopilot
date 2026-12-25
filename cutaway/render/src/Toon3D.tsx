@@ -794,7 +794,7 @@ function mergeStatic(k: Kit) {
     if (top === m || !(top.userData.kind || top.userData.wallSign) || top.parent !== k.s) return null;   // los cuadros también (24-12-2026): el marco se fundía con el resto y, al quitar el cuadro de detrás del titular, quedaba una tabla marrón vacía en la pared
     if (!pieceC.has(top)) pieceC.set(top, span(top) <= 6 && (inZone(top) || top.userData.wallSign || top.userData.kind === "sign" || backPole(top) || top.userData.kind === "animal") ? top : null);   // el letrero de pared siempre es pieza propia: se oculta bajo el titular
     const t = pieceC.get(top); if (!t) return null;
-    if (!(top.children.length > 3 && span(top) > 2)) return top;
+    if (top.userData.wallSign || !(top.children.length > 3 && span(top) > 2)) return top;   // un letrero ancho es UNA pieza: al quitarlo de detrás del titular se quedaban en la pared su cable y sus enganches (25-12-2026)
     let ch: THREE.Object3D = m; while (ch.parent && ch.parent !== top) ch = ch.parent;   // conjunto grande (mesa con sus sillas): pieza = cada hijo
     return ch === m ? null : ch;
   };

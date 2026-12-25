@@ -118,7 +118,7 @@ export type RoomKind = "nursery" | "laundry" | "garage" | "kitchen" | "bedroom" 
 /** No llevan nada en la pared: no es una habitación, o su pared ya ES lo que se cuenta. */
 const BARE = /line ?up|curtain|\bstage\b|stadium|arena|split screen|close-?up|inside (a|the|his|her)|running on|\bcell\b|\btank\b|space|x-?ray|\bplain\b|bare|\bvoid\b|bathroom|restroom|elevator|tunnel|cave|dungeon|hospital corridor|subway|train car|cabin of|airplane|spaceship|submarine|\bvault\b|sticker|bottom of|courtroom|\bjudge\b|studio|\bset of\b|backrooms|igloo|tent\b|wind ?shield|ship|igloo|catwalk|aquarium|ice rink|arcade game|server/i;
 const ROOMS: [RegExp, RoomKind][] = [[/nursery|\bcrib\b|daycare/i, "nursery"], [/laundry|laundromat|\bdryer\b/i, "laundry"], [/garage|workshop|basement|tool ?shed|auto ?shop|mechanic/i, "garage"], [/bedroom|\bbed\b|dorm/i, "bedroom"], [/hotel|motel|lobby|reception/i, "hotel"], [/doctor|dentist|clinic|hospital|\ber\b|pharmacy|medical|\bvet\b/i, "clinic"], [/classroom|school|library|kindergarten|lecture/i, "school"],
-  [/police|dispatch|911|precinct|sheriff|\bdmv\b/i, "police"], [/airport|terminal|baggage|check-?in|\bgate\b/i, "airport"], [/church|chapel|wedding/i, "church"], [/\bgym\b|fitness|boxing|crossfit|locker/i, "gym"], [/\bbar\b|\bpub\b|tavern|saloon|poker|pool hall|bowling/i, "bar"], [/restaurant|diner|cafe|coffee|bakery|pizz|taco|burger|buffet|bistro/i, "food"], [/kitchen/i, "kitchen"],
+  [/police|dispatch|911|precinct|sheriff|\bdmv\b/i, "police"], [/airport|terminal|baggage|check-?in|\bgate\b/i, "airport"], [/church|chapel|wedding (venue|hall|reception)|\baltar\b/i, "church"], [/\bgym\b|fitness|boxing|crossfit|locker/i, "gym"], [/\bbar\b|\bpub\b|tavern|saloon|poker|pool hall|bowling/i, "bar"], [/restaurant|diner|cafe|coffee|bakery|pizz|taco|burger|buffet|bistro/i, "food"], [/kitchen/i, "kitchen"],
   [/^(?!.*(station|convention|museum|polling|voting|warehouse|water ?park|concert|town hall|city hall|haunted|venue|dance hall|tax)).*(entrance|hallway|\bhall\b|front door|foyer|porch)/i, "hall"], [/\boffice\b|meeting|conference|cubicle|boardroom|\bbank\b|\bhr\b|call center/i, "office"], [/store|shop\b|\bmall\b|market|checkout/i, "store"], [/living|\bden\b|\bhome\b|house|apartment|dining|christmas dinner|couch|grandma|\bparty\b/i, "living"]];
 export function roomKind(text: string): RoomKind { const t = plainWords(text); if (BARE.test(t)) return ""; for (const [re, k] of ROOMS) if (re.test(t)) return k; return ""; }
 const KINDS: Record<Exclude<RoomKind, "">, Hang[]> = {
@@ -156,6 +156,27 @@ export function wallLife(k: O, b: Bounds, text: string, same: number, most = 3):
       const g = k.group(x, y, wallZ) as THREE.Group; g.name = "cuadro"; g.userData.air = true; g.userData.wallSign = true; g.userData.signH = H.h / 2; if (H.words) g.userData.words = true; H.make(k, g, same + i * 3); onWall.push(me); n++; ok = true; break; } if (ok) break; }
   }
   return n;
+}
+/** VENTANA DE NOCHE (25-12-2026). Era un rectángulo azul liso que tapaba el cristal de la ventana de día; en las 24 habitaciones sin ventanas de día (el salón de la bici, la cocina
+ *  de madrugada…) quedaba DENTRO de la pared y no se veía ninguna. Ahora es una ventana de verdad, con su marco, sus cortinas y la calle de noche pintada: luna, estrellas, casitas
+ *  con luz y, si fuera hay nieve, los tejados blancos. `hole`: la pared ya tiene su hueco y su marco; solo se cambia lo que se ve. */
+export function nightWindow(k: O, g: THREE.Group, o: { hole?: boolean; snow?: boolean; cloth?: number; dz?: number }) {
+  const tex = paper(`noche${o.snow ? 1 : 0}`, 320, 320, (c) => {
+    c.fillStyle = "#16224f"; c.fillRect(0, 0, 320, 320); c.fillStyle = "#1f3068"; c.fillRect(0, 120, 320, 90); c.fillStyle = "#2c4280"; c.fillRect(0, 186, 320, 134);
+    oval(c, 86, 74, 46, 46, "#34498c", 0); oval(c, 86, 74, 33, 33, "#fff3c4", 4); oval(c, 76, 66, 7, 6, "#e6d49a", 0); oval(c, 96, 84, 9, 7, "#e6d49a", 0);
+    [[168, 40], [212, 82], [262, 34], [292, 104], [150, 108], [30, 140], [238, 132]].forEach(([x, y], i) => { const r = i % 2 ? 5 : 8; stroke(c, [[x - r, y], [x + r, y]], "#fff3c4", 3); stroke(c, [[x, y - r], [x, y + r]], "#fff3c4", 3); });
+    const land = o.snow ? "#dbe8fb" : "#1b4a3c"; c.beginPath(); c.moveTo(-10, 244); c.quadraticCurveTo(90, 200, 190, 236); c.quadraticCurveTo(260, 212, 330, 232); c.lineTo(330, 330); c.lineTo(-10, 330); c.closePath(); fill(c, land, 5);
+    [[214, 208, 58, "#6a4a7a"], [36, 222, 50, "#7a4a4a"]].forEach(([x, y, w, col]) => { const X = x as number, Y = y as number, Q = w as number; slab(c, X, Y, Q, Q * 0.72, 3, col as string, 5); poly(c, [[X - 9, Y + 2], [X + Q / 2, Y - Q * 0.5], [X + Q + 9, Y + 2]], o.snow ? "#ffffff" : "#3a2a4a", 5); slab(c, X + 9, Y + 12, 14, 15, 2, "#ffd86a", 3); slab(c, X + Q - 23, Y + 12, 14, 15, 2, "#ffd86a", 3); });
+    [[126, 252, 1], [302, 262, 1.2]].forEach(([x, y, q]) => { for (let i = 0; i < 3; i++) poly(c, [[x - (26 - i * 6) * q, y - i * 19 * q], [x, y - 34 * q - i * 19 * q], [x + (26 - i * 6) * q, y - i * 19 * q]], o.snow && i === 2 ? "#ffffff" : ["#17503f", "#1d6049", "#237055"][i], 4); });
+    if (o.snow) for (let i = 0; i < 26; i++) oval(c, rnd(i + 5) * 320, rnd(i + 77) * 300, 3 + 2 * rnd(i), 3 + 2 * rnd(i), "#ffffff", 0);
+  });
+  const glass = (w: number, h: number, y: number, z: number) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex })); m.position.set(0, y, z); g.add(m); };
+  if (o.hole) { glass(1.56, 1.36, 1.62, 0); return; }
+  const W = 1.1, H = 1.14, y = 1.47, z = o.dz ?? 0, c = 0xf6f1e6, f = k.group(0, y, z, g); f.name = "ventana"; glass(W, H, y, z + 0.012);
+  for (const sd of [-1, 1]) { k.box(0.08, H + 0.16, 0.07, c, sd * (W / 2 + 0.03), 0, 0.02, 0.01, f); k.box(W + 0.14, 0.08, 0.07, c, 0, sd * (H / 2 + 0.03), 0.02, 0.01, f); }
+  k.box(0.04, H, 0.04, c, 0, 0, 0.03, 0.006, f); k.box(W, 0.04, 0.04, c, 0, 0.08, 0.03, 0.006, f); k.box(W + 0.34, 0.06, 0.18, c, 0, -H / 2 - 0.09, 0.07, 0.015, f);
+  const cloth = o.cloth ?? 0xb8483a, dark = new THREE.Color(cloth).multiplyScalar(0.84).getHex(), top = H / 2 + 0.16, L = H + 0.34, r = k.cyl(0.018, 0.018, W + 0.56, 0x8a5a34, 0, top, 0.13, f, 8); r.rotation.z = Math.PI / 2;
+  for (const sd of [-1, 1]) { k.ball(0.035, 0x8a5a34, sd * (W / 2 + 0.3), top, 0.13, f); for (let i = 0; i < 3; i++) { const q = k.cyl(0.05, 0.058 + 0.008 * (i % 2), L, i % 2 ? dark : cloth, sd * (W / 2 + 0.18 - i * 0.085), top - 0.02 - L / 2, 0.13, f, 10); q.scale.z = 0.7; } }
 }
 /** El reloj del kit, con agujas que andan. */
 export const hangClock = (k: O, g: THREE.Group, s: number) => clock.make(k, g, s);
