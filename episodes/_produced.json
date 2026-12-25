@@ -2237,6 +2237,32 @@
       "note": "Producción automática (GitHub) 16:00. QA superado (36.7 s, -14.4 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
       "lane": "test",
       "prueba": true
+    },
+    {
+      "id": "2026-12-25-just-nod-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 0,
+      "render": {
+        "qa": "passed",
+        "duration_s": 38.67,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 87.5
+      },
+      "scheduled_at": "2026-12-25T21:30+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok",
+          "youtube"
+        ],
+        "youtube_via": "direct",
+        "due_at": "2026-12-25T20:30:00.000Z",
+        "publish_run": 0
+      },
+      "note": "Producción automática (GitHub) 21:30. QA superado (38.67 s, -14.9 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (direct)"
     }
   ],
   "series_pending": []
