@@ -41,6 +41,8 @@ import { gaitLegs as gait, WALK_K, solesOf } from "./Gait";
 import { buildPet, type PetSpec } from "./Pets";
 import { cloudShape, leafShape } from "./FxShapes";
 import { canHoldBoth, holdBoth } from "./Hold2";
+import { planeSeat } from "./Pieces5";
+import { dressStage, STAGE_PROP, stageArms, stageDo, stageHands, stageItem, stageSpec } from "./StageCast";
 import { celOutfits } from "./Outfits";
 import { celRide, gripRide, RIM, type Ride } from "./Rides";
 import { carryOffset, FALL_AT, FREE_HANDS, handWorld, HOP_W, JAB_T0, jabHit, mouthFor, POLE_GRIP, rocked, SHOVE_AT, SNEAK_W, SOLO, SPEAK_POSES, SPEAK_PROPS } from "./Gestures";
@@ -50,7 +52,7 @@ import { jiggle, hatPass, setHatKit, OVER_INK, buildPow, SMASH_AT, buildBirds, b
 import { has, cutFix } from "./upgrades";
 import { bigScrew } from "./Pieces4";
 import { installKitSets, kitPiece, ALARM, BEAT, CROWD, freshBeat, WEATHER, type CrowdUp } from "./KitSets";
-import { animateStage, buildStage, fitStage, placeStage, stageFocus, stageStep, STAGES } from "./Stage3D";
+import { animateStage, buildStage, detailCam, fitStage, placeStage, stageFocus, stageStep, STAGES } from "./Stage3D";
 import { initPhysics, physicsDrop, usePhysics } from "./rapier3d";
 export { initPhysics };
 import * as THREE from "three";
@@ -4517,7 +4519,7 @@ function buildGary3D(k: Kit) {
 type FamSpec = { h: number; skin: number; top: number; top2?: number; bottom: number; skirt?: boolean; shoes: number; belly: number;
   hair: "bald" | "bun" | "spiky" | "ponytail" | "long" | "short" | "crop"; hairC: number; glasses?: boolean; stache?: number; lashes?: boolean; lips?: string;
   pearls?: boolean; hoodie?: boolean; suspenders?: number; earrings?: number; santa?: boolean 
-  hat?: "police" | "cap" | "none"; hatC?: number; badge?: boolean; tie?: number; coat?: number; apron?: number; tag?: boolean; steth?: boolean; swat?: boolean; stripe?: number };
+  hat?: "police" | "cap" | "none"; hatC?: number; badge?: boolean; tie?: number; coat?: number; apron?: number; tag?: boolean; steth?: boolean; swat?: boolean; stripe?: number; long?: boolean };
 export const FAMILY: Record<string, FamSpec> = {
   dad: { h: 1.8, skin: 0xf0b48c, top: 0x4a7a4a, top2: 0x2e5a2e, bottom: 0x7a6a50, shoes: 0x5a3a1a, belly: 1.25, hair: "bald", hairC: 0xb8b8b8, glasses: true, stache: 0xb0b0b0, suspenders: 0xa83232 },
   mom: { h: 1.68, skin: 0xf4c4a4, top: 0xd86a8a, top2: 0x9a3a5a, bottom: 0x8a5ab0, skirt: true, shoes: 0x8a3a5a, belly: 1.08, hair: "bun", hairC: 0x8a6a4a, glasses: true, lashes: true, lips: "#c8406a", pearls: true },
@@ -4607,9 +4609,9 @@ function buildFamily3D(k: Kit, who: string, spec?: FamSpec) {
   if (sp.suspenders && BODY2) braces(k, torso, TF, sp.suspenders);
   else if (sp.suspenders) [-1, 1].forEach((s) => k.box(0.035, 0.56, 0.02, sp.suspenders!, 0.09 * s, 0.32, 0.15 * sp.belly, 0.005, torso));
   // uniformes y ropa de trabajo (reparto nuevo, 19-12-2026)
-  if (sp.coat && V2) { const long = sp.coat === 0xf6f6f4; overShell(sp.coat, long ? 0.22 : 0.32, long ? 0.62 : 0.38, sp.top); }
+  if (sp.coat && V2) { const long = sp.long ?? sp.coat === 0xf6f6f4; overShell(sp.coat, long ? 0.22 : 0.32, long ? 0.62 : 0.38, sp.top); }
   else if (sp.coat) {   // chaqueta de traje o bata: dos paños abiertos por delante, hasta la cadera (bata hasta medio muslo)
-    const long = sp.coat === 0xf6f6f4;
+    const long = sp.long ?? sp.coat === 0xf6f6f4;
     [-1, 1].forEach((sd) => { const pn = k.box(0.2 * sp.belly, long ? 0.82 : 0.6, 0.05, sp.coat!, 0.12 * sd * sp.belly, long ? 0.2 : 0.3, 0.135 * sp.belly, 0.02, torso); pn.rotation.y = -0.18 * sd; });
     k.box(0.44 * sp.belly, long ? 0.82 : 0.6, 0.3 * sp.belly, sp.coat, 0, long ? 0.2 : 0.3, -0.03, 0.06, torso).scale.set(1, 1, 0.9);
   }
@@ -4727,7 +4729,7 @@ function buildFamily3D(k: Kit, who: string, spec?: FamSpec) {
   root.updateMatrixWorld(true);
   root.scale.setScalar(sp.h / new THREE.Box3().setFromObject(root).max.y);   // altura real de cada uno
   root.visible = false;
-  return { root, pose: blended(root, pose), body, head, LA, RA };
+  return { root, pose: blended(root, pose), body, head, LA, RA, torso, trunk: TF, props: famProps, paddle: famPaddle };
 }
 
 /** Perro y gato (Luis, 18-12-2026: «un perrete y un gato»): a cuatro patas y a su tamaño real (perro 0,6 m, gato 0,38 m hasta las
@@ -4923,6 +4925,22 @@ export const crowdMaker = (scene: THREE.Scene, kind: string, act = "", cast?: st
   return { root: m.root, pose, role };
 };
 
+/** Actor de una acción narrada (boda, juicio, concierto…; 25-12-2026): gente del reparto vestida para su papel, con su cara, sus manos y sus gestos. La ropa, lo
+ *  que lleva y lo que hace en cada paso están en StageCast.ts. `n`: cuántos hay antes que él con el mismo papel; `acts`: todo lo que hará en la acción. */
+function stageActor(k: Kit, costume: string, hold: string | undefined, n: number, sit: boolean, acts: string[], stage = "") {
+  const sp = stageSpec(costume, n, crowdSpec as never) as FamSpec, m = buildFamily3D(k, "crowd", sp), hat = dressStage(k, m, costume, n), it = stageItem(k, m, hold);
+  // solo los objetos que va a usar: los otros cincuenta pesaban y agrandaban su caja (lo del sitio que «estorba» se oculta por esa caja)
+  const keep = new Set(acts.map((a) => stageDo(a, costume, hold).prop)); Object.entries(m.props).forEach(([q, o]) => { if (!keep.has(q)) { o.removeFromParent(); delete m.props[q]; } });
+  const seat = sit ? (stage === "flight" ? planeSeat(T) : buildSeat(T)) : null; if (seat) k.s.add(seat); m.root.userData.celActor = true;
+  const act = (a: string, t0: number, sbt: number, ph: number, yaw: number, X: number, Y: number, Z: number) => {
+    const d = stageDo(a, costume, hold), t = d.march || a === "salute" ? t0 : t0 + ph, open = d.pose === "scream" ? 0.8 + 0.15 * Math.sin(t * 17) : d.talk ? Math.max(0, Math.sin(t * 9) * Math.sin(t * 3.1)) : 0;
+    const p = { fx: 0.5, pose: sit ? "sit" : d.pose, mood: d.mood, bt: sbt, from: "stand", prop: d.prop, turn: yaw, heading: d.march ? yaw : undefined } as Person3D;
+    m.root.rotation.y = 0; m.root.userData.yaw = yaw; headsBack(m.root); m.pose(p, t, open, X, Z); m.root.position.y += Y;
+    cartoonPass(m.root, p, t, rigFor); stageArms(m, hold, a, t, sbt, ph); hatPass(m.root, hat, 9); uprightProps(m.root, t); stageHands(m, it, a, t, sbt, ph, yaw, sit); m.root.visible = true;
+    if (seat) { seat.visible = true; fitSeat(seat, m.root); }
+  };
+  return { root: m.root, item: it?.o ?? (hold === "paddle" ? m.paddle : hold ? m.props[STAGE_PROP[hold]] : undefined) ?? (hold ? m.head : null), act, look: sp, hands: [m.LA, m.RA] };
+}
 export const FAMILY_WHO = ["dad", "mom", "brother", "sister", "girlfriend", "dog", "cat", "cop", "boss", "doctor", "cashier", "grandma", "mocker", "santa"] as const;
 const buildCast2 = (k: Kit, who: string) => who in PETS ? buildPet3D(k, who)
   : NARRATOR === "rocco" && who in RACCOON_FAMILY ? buildRocco3D(k, RACCOON_FAMILY[who])   // en ORYNAX la familia es de mapaches
@@ -5631,7 +5649,8 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ lapse, punch, lowTitle, name, t: t
   const ex = useMemo(() => exKey ? exKey.split(",").map((ty) => { const [tp, tc] = ty.split(":"); const k = new Kit(); k.s = b.s; const actor = buildCaricature(k, tp, tc ? parseInt(tc, 16) : undefined); if (actor) rimLight(actor.root); return actor; }) : [], [b, exKey]);
   // acción narrada del beat (Stage3D): boda, detención, juicio… con su gente, sus piezas y sus planos
   const stKind = stage ? stage.spec.split(":")[0] : "";
-  const stObj = useMemo(() => stKind && STAGES[stKind] ? buildStage(stKind, { newKit: () => new Kit() as unknown as never, piece: (kd, k, x, z, ry, o) => kitPiece(kd, k, x, z, ry, o), T },
+  const stObj = useMemo(() => stKind && STAGES[stKind] ? buildStage(stKind, { newKit: () => new Kit() as unknown as never, piece: (kd, k, x, z, ry, o) => kitPiece(kd, k, x, z, ry, o), T,
+    actor: has("cel_look") ? (k, costume, hold, n, sit, acts) => stageActor(k as unknown as Kit, costume, hold, n, sit, acts, stKind) : undefined },
     { outdoor: !INDOOR.has(toonBase(b.name)), partnerExt: !!person2 && !!STAGES[stKind].roles.partner, partnerProp: stage?.partner }) : null, [b, stKind, stage?.partner, !!person2]);   // eslint-disable-line react-hooks/exhaustive-deps
   const stHidden = useRef<{ key: string; objs: THREE.Object3D[] }>({ key: "", objs: [] });
   // 21-12-2026 (Luis: «aparecen dos personajes uno encima de otro»): figurantes del escenario justo detrás de un personaje principal
@@ -5900,15 +5919,16 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ lapse, punch, lowTitle, name, t: t
       if (ride && person?.ride && !insert && has("cel_look")) { const gr = ride.grab ?? RIM[person.ride]; if (gr) gripRide(e3.root, ride, gr, aliasOf(String(posed.pose)), t, posed.prop ? (propInLeft(posed.pose, false, posed.prop) ? "l" : "r") : undefined); }   // agarrado al manillar, al volante o al borde (Rides.ts)
       hatPass(e3.root, insert ? undefined : hero.hat ?? (hero.outfit?.kind === "armor" ? "armor" : undefined), hero.bt, !!hero.don);   // con la armadura, su casco de caja   // sombrero o gafas
       const hw = headWorld(e3.root);
-      dizzy.update(!insert && dizzyOn(String(hero.pose), hero.take, hero.bt, String(hero.mood ?? ""), fxKind === "zzz"), hw, t);
-      ema.update(insert ? undefined : String(hero.mood), hw, hero.bt, hero.gap !== undefined && !person2 ? -(hero.pair ?? 1) : saidSide ? -saidSide : person2 ? (hero.fx > 0.5 ? 1 : -1) : signSide(String(hero.pose), hero.fx));   // con alguien al lado, el signo sale por fuera: entre los dos le tapaba la cara al otro
+      const solo = !insert && !(stS && stS.step.shot === "detail" && stS.step.focus);   // en el plano de detalle de una acción manda otro: los signos de su cabeza (sudor, «!!», corazones) quedaban flotando delante
+      dizzy.update(solo && dizzyOn(String(hero.pose), hero.take, hero.bt, String(hero.mood ?? ""), fxKind === "zzz"), hw, t);
+      ema.update(!solo ? undefined : String(hero.mood), hw, hero.bt, hero.gap !== undefined && !person2 ? -(hero.pair ?? 1) : saidSide ? -saidSide : person2 ? (hero.fx > 0.5 ? 1 : -1) : signSide(String(hero.pose), hero.fx));   // con alguien al lado, el signo sale por fuera: entre los dos le tapaba la cara al otro
       crack.update(!insert, w1.X, w1.Z, crackAt(String(hero.pose), hero.take, hero.bt));
       shock.update(w1.X, w1.Z, insert ? -1 : crackAt(String(hero.pose), hero.take, hero.bt));
-      think?.update(insert ? null : hw, hero.bt, hero.fx > 0.5 ? -1 : 1);
-      sweat.update(!insert && sweatOn(String(hero.pose), String(hero.mood)), hw, t);
+      think?.update(!solo ? null : hw, hero.bt, hero.fx > 0.5 ? -1 : 1);
+      sweat.update(solo && sweatOn(String(hero.pose), String(hero.mood)), hw, t);
       boom?.update(!insert, w1.X, w1.Z, hero.fx > 0.5 ? -1 : 1, bt);
       zap?.update(!insert, w1.X, w1.Z, t);
-      stream?.update(!insert, hw, t, (person?.fx ?? 0.5) > 0.56 ? -1 : 1);
+      stream?.update(solo, hw, t, (person?.fx ?? 0.5) > 0.56 ? -1 : 1);
       stink?.update(!insert, w1.X, w1.Z, t);
       feetFx?.update(!insert, w1.X, w1.Z, t, hero.heading ?? 0, solesOf(e3.root), moving ? (hero.pose === "run" ? RUN_MS : WALK_MS) : 0);
       soul?.update(!insert && hero.take === "soul", hero.bt, t);
@@ -5992,22 +6012,17 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ lapse, punch, lowTitle, name, t: t
     if (launch === "go" && !insert) { const body = rocketParts.find((o) => o.userData.rocketBody);   // despegue: plano general del cohete que sube (23-12-2026)
       if (body) { const P = body.getWorldPosition(new THREE.Vector3()), up = Math.max(0, body.position.y); c.position.set(P.x - 4, 1.7, P.z + 30); c.lookAt(P.x, 8 + up * 0.75, P.z); c.updateMatrixWorld(); } }
     const stF = stS && stS.step.shot === "detail" ? stageFocus(stObj!, stS.step.focus) : null;
-    const stOcc: THREE.Object3D[] = [];
+    const stOcc: THREE.Object3D[] = []; let stLook: THREE.Vector3 | null = null;
     if (stF) {   // paso de detalle de la acción: de frente a quien enseña el objeto (anillos, mazo, esposas, bebé), cara y objeto en plano
-      b.s.updateMatrixWorld(true); const p = new THREE.Box3().setFromObject(stF).getCenter(new THREE.Vector3());
-      const role = stObj!.roles.find((r) => r.item === stF || r.g === stF);
-      const d0 = new THREE.Vector3(c.position.x - p.x, 0, c.position.z - p.z); if (d0.lengthSq() < 1e-4) d0.set(0, 0, 1); d0.normalize();
-      if (role) { const ry = role.g.rotation.y; d0.add(new THREE.Vector3(Math.sin(ry), 0, Math.cos(ry)).multiplyScalar(2)).normalize(); }
-      const head = role && role.item ? new THREE.Vector3(role.g.position.x, role.g.position.y + 1.6 * role.g.scale.y, role.g.position.z) : p.clone();
-      const look = p.clone().lerp(head, 0.55), u = Math.min(1, stS!.sbt / 1.2);
-      c.position.copy(look).addScaledVector(d0, 2.0 - 0.15 * u).add(new THREE.Vector3(0.05 * Math.sin(t * 0.8), 0.18, 0));
-      confine(c.position, room); c.fov = 40; c.updateProjectionMatrix(); c.lookAt(look); c.updateMatrixWorld();
+      b.s.updateMatrixWorld(true); const role = stObj!.roles.find((r) => r.item === stF || r.g === stF), look = stLook = detailCam(c, stF, role, stS!.sbt, (q) => confine(q, room));
       // lo que se cruza entre la cámara y el objeto (cabezas, el protagonista, un mostrador) no sale en este plano (truco de rodaje)
       const keep = new Set<THREE.Object3D>([stObj!.root, ...(role ? [role.g] : [])]);
       const cand = [...b.s.children.filter((o) => o.visible && !keep.has(o) && (o.userData.kind || o === e3.root || o === e2?.root)), ...stObj!.roles.filter((r) => r !== role && r.g.visible).map((r) => r.g), ...stObj!.pieces.filter((q) => q.g !== stF && q.focus !== stF).map((q) => q.g)];   // 22-12-2026: la pieza que se enseña no se oculta a sí misma
-      const ray = new THREE.Ray(c.position.clone(), look.clone().sub(c.position).normalize()), len = c.position.distanceTo(look) - 0.25, hit = new THREE.Vector3();
-      for (const o of cand) { const bx = new THREE.Box3().setFromObject(o); if (bx.isEmpty() || bx.max.x - bx.min.x > 6 || bx.max.z - bx.min.z > 6) continue;
-        if (bx.expandByScalar(0.05).containsPoint(c.position) || (ray.intersectBox(bx, hit) && hit.distanceTo(c.position) < len)) { o.visible = false; stOcc.push(o); } }
+      // de las personas, todo lo que estorbe (25-12-2026); de los muebles, lo que tape la cara o lo que enseña: el estrado se queda delante del juez, que golpea en él
+      const spots = [look, ...(role ? [new THREE.Vector3(look.x, look.y + 0.38, look.z), new THREE.Box3().setFromObject(stF).getCenter(new THREE.Vector3())] : [])], folk = new Set<THREE.Object3D>([e3.root, ...(e2 ? [e2.root] : []), ...stObj!.roles.map((r) => r.g)]), ray = new THREE.Ray(), hit = new THREE.Vector3(), rc = new THREE.Raycaster();
+      const solid = (o: THREE.Object3D, d: number) => { rc.ray.copy(ray); rc.near = 0; rc.far = d; rc.layers.enableAll(); return rc.intersectObject(o, true).some((q) => q.object.visible); };   // un mueble hueco (el estrado, una mesa) solo estorba si de verdad se cruza
+      for (const o of cand) { const bx = new THREE.Box3().setFromObject(o); if (bx.isEmpty() || bx.max.x - bx.min.x > 6 || bx.max.z - bx.min.z > 6) continue; bx.expandByScalar(0.05);
+        if (bx.containsPoint(c.position) || spots.some((q, n) => (folk.has(o) || spots.length === 1 || n === 1 || n === 2 && role?.def.hold !== "gavel") && ray.set(c.position, q.clone().sub(c.position).normalize()).intersectBox(bx, hit) && hit.distanceTo(c.position) < c.position.distanceTo(q) - 0.25 && (folk.has(o) || solid(o, c.position.distanceTo(q) - 0.25)))) { o.visible = false; stOcc.push(o); } }
     } else if (insert && b.focus) {   // plano de detalle: la cámara se pone delante de la pantalla (cambia de composición de verdad)
       b.s.updateMatrixWorld(true); const p = b.focus.getWorldPosition(new THREE.Vector3()), n = new THREE.Vector3(0, 0, 1).applyQuaternion(b.focus.getWorldQuaternion(new THREE.Quaternion()));
       const w = new THREE.Box3().setFromObject(b.focus).getSize(new THREE.Vector3()).x;
@@ -6051,17 +6066,17 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ lapse, punch, lowTitle, name, t: t
     }
     setWideFrame(!!wide);
     if (!insert && !stF && !talkFocus && move !== "face" && move !== "prop" && (cutFix() || move !== "whip" || btq >= 0.25)) frameCast(c, cast, PERSON_M * (insert ? 1 : hero?.pole ? 1.5 : giantFrame(hero) * (vista ?? 1)));
-    if (hero?.pole && w1 && !insert) {   // farola: el giro llena el ancho del plano y queda por debajo del titular (24-12-2026: se veía pequeño, detrás de las letras y con medio plano de asfalto)
+    if (hero?.pole && w1 && !insert && !stF) {   // farola: el giro llena el ancho del plano y queda por debajo del titular (24-12-2026: se veía pequeño, detrás de las letras y con medio plano de asfalto)
       const P = new THREE.Vector3(w1.X, 1.15, w1.Z - POLE_R), tv = Math.tan((c.fov * Math.PI) / 360), d = (2.9 * 16) / 9 / (2 * tv), dx = Math.max(-0.35, Math.min(0.35, (c.position.x - P.x) / Math.max(1, c.position.z - P.z)));
       c.position.set(P.x + dx * d, 2.5, P.z + d); c.lookAt(P.x, P.y + 0.09 * 2 * d * tv, P.z); c.updateProjectionMatrix(); c.updateMatrixWorld(); }
     if (trav?.toward && door !== "enter" && !insert && !stS && cast.length === 1 && move !== "face") followIn(c, cast[0], PERSON_M, 0.25 + 0.2 * Math.min(1, (trav.u ?? 1) * 1.15), 4);   // viene hacia la cámara: ya se le ve la cara al empezar y crece según llega
     if (door === "enter" && !insert && cast.length === 1 && move !== "face") followIn(c, cast[0], PERSON_M);   // quien entra por la puerta se ve de cerca
-      if (!insert && giantK(hero) > 1 && cast[0]) { const f = new THREE.Vector3(cast[0].X, 0, cast[0].Z).project(c), d = Math.max(0, f.y + 0.56); c.projectionMatrix.elements[9] += d; c.projectionMatrixInverse.copy(c.projectionMatrix).invert(); }   // gigante: los pies abajo, sin suelo vacío debajo   // en el plano del que habla no se abre para meter a los dos
+      if (!insert && !stF && giantK(hero) > 1 && cast[0]) { const f = new THREE.Vector3(cast[0].X, 0, cast[0].Z).project(c), d = Math.max(0, f.y + 0.56); c.projectionMatrix.elements[9] += d; c.projectionMatrixInverse.copy(c.projectionMatrix).invert(); }   // gigante: los pies abajo, sin suelo vacío debajo   // en el plano del que habla no se abre para meter a los dos
     if (punch && !insert && !stF && !stS && !talkFocus && !move && !hero?.pov && !vista && !hero?.pole && cast.length && cast.length <= 2) punchIn(c, cast, PERSON_M * giantFrame(hero));   // corte de relleno = plano medio (con rótulos de franja también: lo decide InfoScene.bandOnly)
-    if (vista && vista < 1 && !insert && cast.length) punchIn(c, cast, 0.7, 1 / vista);   // algo bajito se enseña de cerca
-    if (noCaptions() && !insert && !vista && !hero?.pole && !hero?.pov && move !== "prop" && cast.length && giantK(hero) <= 1) punchIn(c, cast, PERSON_M, NOCAP_K);   // sin subtítulos, el personaje ocupa el hueco de abajo
+    if (vista && vista < 1 && !insert && !stF && cast.length) punchIn(c, cast, 0.7, 1 / vista);   // algo bajito se enseña de cerca
+    if (noCaptions() && !insert && !stF && !vista && !hero?.pole && !hero?.pov && move !== "prop" && cast.length && giantK(hero) <= 1) punchIn(c, cast, PERSON_M, NOCAP_K);   // sin subtítulos, el personaje ocupa el hueco de abajo
     if (!insert) { cheatToCamera(e3.root, c); if (e2) cheatToCamera(e2.root, c); if (w1 && w2 && person2 && e2 && !stS) headsApart(e3.root, e2.root); }   // la cara, hacia el público (23-12-2026)
-    if (!insert && !hero?.pov && !hero?.pole && move !== "prop") keepHeadsBelowTitle(c, [person ? e3.root : null, person2 && e2 ? e2.root : null], 1920, wide ? OVERLAY_SAFE_Y + (move === "face" ? FACE_BAND_LOW : 0) : lowTitle ? TITLE_CARD_SAFE_Y : undefined);   // nadie con la cabeza debajo del titular
+    if (!insert && !stF && !hero?.pov && !hero?.pole && move !== "prop") keepHeadsBelowTitle(c, [person ? e3.root : null, person2 && e2 ? e2.root : null, ...(stS && stObj ? stObj.roles.map((r) => r.g) : [])], 1920, wide ? OVERLAY_SAFE_Y + (move === "face" ? FACE_BAND_LOW : 0) : lowTitle ? TITLE_CARD_SAFE_Y : undefined);   // nadie con la cabeza debajo del titular
     if (!insert && move === "prop" && heldEats && person) keepBrowsClear(c, e3.root);
     if (!insert && w1 && w2 && person2 && e2) { if (outOfShot(c, w1)) e3.root.visible = false; if (outOfShot(c, w2)) e2.root.visible = false; }   // en el primer plano de uno, del otro asomaba una mano suelta por el borde (24-12-2026)
     ema.fit(c, w1 ? new THREE.Vector3(w1.X, 1.5, w1.Z) : null);
@@ -6127,8 +6142,8 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ lapse, punch, lowTitle, name, t: t
         const pu = p.mat.uniforms; if (pu.camR) { (pu.camR.value as THREE.Matrix3).setFromMatrix4(c.matrixWorld); (pu.beam.value as THREE.Vector4).w = room && !tod && lights !== "party" ? 0.24 : 0; }
       }
       setLook((p.quad.material as THREE.ShaderMaterial).uniforms, c, {
-        hero: hero && w1 && !insert ? { X: w1.X, Z: w1.Z, pose: String(hero.pose), bt: hero.bt, mood: String(hero.mood) } : null,
-        focus2: second && person2 && w2 && !insert ? { X: w2.X, Z: w2.Z } : null, two: !!(person2 && w2 && !insert),
+        hero: stLook && hero ? { X: stLook.x, Z: stLook.z, pose: "stand", bt: 9, mood: "neutral" } : hero && w1 && !insert ? { X: w1.X, Z: w1.Z, pose: String(hero.pose), bt: hero.bt, mood: String(hero.mood) } : null,
+        focus2: second && person2 && w2 && !insert && !stLook ? { X: w2.X, Z: w2.Z } : null, two: !!(person2 && w2 && !insert && !stLook),
         close: !insert && (move === "face" || !!hero?.pov || (stS ? stS.step.shot !== "wide" : false) || (size ?? 0) >= 0.4),
         evBt: fxKind === "boom" || smash ? bt : -1, evAt: fxKind === "boom" ? BOOM_AT + 0.05 : SMASH_AT,
         wx: !!weather, spot: !!spotlight, zap: fxKind === "zap", t,
@@ -6229,4 +6244,4 @@ export function checkAllSets(only?: string[]): { name: string; error: string }[]
   });
 }
 /** Solo para pruebas en Node (tools/foot_skate.mjs): construir un personaje y posarlo sin navegador. */
-export const __rigTest = { signSide, rimLight, buildCaricature, POSES: Object.keys(RIG), buildFamily3D, buildGary3D, buildRocco3D, Kit, buildEarl3D, makePost, renderCavity, setStudio, setLook, OUTSET, SETS, camDef, fitPerson, personWorld, poseCamera, pairWorld, frameCast, punchIn, RACCOON_FAMILY, buildCast2, ROOMS, shotFor: shotPick };
+export const __rigTest = { stageActor, signSide, rimLight, buildCaricature, POSES: Object.keys(RIG), buildFamily3D, buildGary3D, buildRocco3D, Kit, buildEarl3D, makePost, renderCavity, setStudio, setLook, OUTSET, SETS, camDef, fitPerson, personWorld, poseCamera, pairWorld, frameCast, punchIn, RACCOON_FAMILY, buildCast2, ROOMS, shotFor: shotPick };

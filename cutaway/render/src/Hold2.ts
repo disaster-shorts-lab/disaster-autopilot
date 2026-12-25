@@ -33,7 +33,7 @@ const rigOf = (A: Arm) => { let h = RIGS.get(A.el); if (h === undefined) { h = A
 export const canHoldBoth = (name: string) => name in WAY;
 /** Coloca `o` delante del cuerpo y lleva las dos manos a él. `jolt`: bote del susto (m); `wob`: ladeo; `give`: cuánto lo ofrece hacia delante (0–1). Devuelve el sitio y el giro que le tocan (mundo). */
 export function holdBoth(o: THREE.Object3D, arms: [Arm, Arm], head: THREE.Object3D, base: [number, number, number], t: number, jolt = 0, wob = 0, give = 0): void {
-  const [LA, RA] = arms, torso = LA.sh?.parent; if (!torso || !RA.sh) return; const [way, at] = WAY[String(o.userData.propName)], L = armLengths(RA), S = RA.sh.position, B = boxOf(o);
+  const [LA, RA] = arms, torso = LA.sh?.parent; if (!torso || !RA.sh) return; const [way, at] = (o.userData.way as [Way, number] | undefined) ?? WAY[String(o.userData.propName)], L = armLengths(RA), S = RA.sh.position, B = boxOf(o);
   torso.updateWorldMatrix(true, true); const ts = torso.getWorldScale(V()).x || 1, os = o.getWorldScale(V()).x / ts, hw = B.h.x * os, hd = B.h.z * os, hh = B.h.y * os * Math.cos(base[0]) + (way === "under" ? 0.8 * hd * Math.sin(Math.abs(base[0])) : 0);   // todo en medidas del tronco; un plato vencido hacia el público baja por delante
   // el giro del cuerpo, sin la inclinación: el objeto se mantiene derecho y mira a donde mira él
   const f = V(0, 0, 1).transformDirection(torso.matrixWorld); const yaw = Math.atan2(f.x, f.z), turn = new THREE.Quaternion().setFromAxisAngle(UP, yaw);
