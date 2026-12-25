@@ -9,7 +9,7 @@ y lo apunta aquí. Este archivo es la memoria entre ejecuciones: cada sesión em
 ## Candado
 <!-- Una sola línea. La ejecución que empieza escribe «LIBRE
      al acabar la deja en «LIBRE». Un «EN CURSO» de hace más de 90 min se considera caído y se puede pisar. -->
-EN CURSO — 25-12 07:55, sesión del aspecto de serie: los dos `_lote.json` del 25-12 están fijados y aprobados (Earl f78ce99, Rocco aac0e35): NO cambiarlos. La tercera y la cuarta tanda y el repaso de `taller/repaso-25dic` (hasta d901a68) ya están en main y en Rocco. Sigo con mejoras del motor para los vídeos del 26.
+EN CURSO — 25-12 07:55, sesión del aspecto de serie: los dos `_lote.json` del 25-12 están fijados y aprobados (Earl f78ce99, Rocco aac0e35): NO cambiarlos. La tercera y la cuarta tanda y el repaso de `taller/repaso-25dic` (hasta d901a68) ya están en main y en Rocco. Sigo con mejoras del motor para los vídeos del 26. · 25-12 18:30, sesión de organización diaria (encargo de Luis): hace los 12 guiones del 26 con sus sitios, piezas (`Pieces10.ts`) y objetos de mano, y fija los dos `_lote.json` del 26 (los lanza GitHub a las 09:03). Mejoras del motor, bienvenidas hasta las 04:00; después, avisar aquí antes de tocar `render/src`: los lotes van con commit fijo.
 
 ## Ramas en espera
 <!-- Cambios de gráficos terminados que no se pudieron subir a main porque había una producción en marcha (`prod_busy.py` = 1).
