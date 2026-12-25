@@ -43548,7 +43548,7 @@
       "mood": "happy",
       "heading": -1.57,
       "gox": -0.7,
-      "prop": "bag"
+      "prop": "purse"
      }
     ]
    ]
@@ -43586,7 +43586,7 @@
       "heading": -1.57,
       "near": -0.72,
       "gox": -0.16,
-      "prop": "bag"
+      "prop": "purse"
      }
     ],
     [
@@ -46864,7 +46864,7 @@
    ],
    "horizon": "#f2a07a",
    "name": "rpfbday",
-   "desc": "the driveway decorated for a birthday",
+   "desc": "the driveway decorated for a birthday at sunset",
    "props": [
     [
      "house",
@@ -50193,7 +50193,7 @@
    ],
    "horizon": "#2a3a6a",
    "name": "xtrput",
-   "desc": "a man in a red sweater leaves a big black bag at the snowy curb",
+   "desc": "a man in a red sweater leaves a big black bag at the snowy curb, at night",
    "props": [
     [
      "house",
@@ -50279,7 +50279,7 @@
    ],
    "horizon": "#2a3a6a",
    "name": "xtrbags",
-   "desc": "close-up of three big black bags with red ribbons in the snow",
+   "desc": "close-up of three big black bags with red ribbons in the snow, at night",
    "props": [
     [
      "house",
@@ -50437,7 +50437,7 @@
    ],
    "horizon": "#2a3a6a",
    "name": "xtrtruck",
-   "desc": "a green garbage truck with its headlights on comes down the snowy street",
+   "desc": "a green garbage truck with its headlights on comes down the snowy street, at night",
    "props": [
     [
      "house",
@@ -50580,7 +50580,7 @@
    ],
    "horizon": "#2a3a6a",
    "name": "xtrtie",
-   "desc": "close-up of dad raccoon holding a blue tie with a big gravy stain",
+   "desc": "close-up of dad raccoon holding a blue tie with a big gravy stain, at night",
    "props": [
     [
      "house",
@@ -50659,7 +50659,7 @@
    ],
    "horizon": "#2a3a6a",
    "name": "xtrbox",
-   "desc": "the curb, a TV box turned into a mansion with curtains and a chimney, the brother waves from the window",
+   "desc": "the curb, a TV box turned into a mansion with curtains and a chimney, the brother waves from the window, at night",
    "props": [
     [
      "house",
@@ -50734,7 +50734,7 @@
    ],
    "horizon": "#2a3a6a",
    "name": "xtrboxc",
-   "desc": "close-up of the cardboard mansion, brother raccoon waves from the window",
+   "desc": "close-up of the cardboard mansion, brother raccoon waves from the window, at night",
    "props": [
     [
      "house",
@@ -50810,7 +50810,7 @@
    ],
    "horizon": "#2a3a6a",
    "name": "xtrswt",
-   "desc": "the snowy curb, the whole family inside one giant red Christmas sweater",
+   "desc": "the snowy curb, the whole family inside one giant red Christmas sweater, at night",
    "props": [
     [
      "house",
@@ -50904,7 +50904,7 @@
    ],
    "horizon": "#2a3a6a",
    "name": "xtrsing",
-   "desc": "the family sings inside one giant Christmas sweater",
+   "desc": "the family sings inside one giant Christmas sweater, at night",
    "props": [
     [
      "house",
@@ -50998,7 +50998,7 @@
    ],
    "horizon": "#2a3a6a",
    "name": "xtrlit",
-   "desc": "a porch light goes on, the family in the giant sweater is frozen",
+   "desc": "a porch light goes on, the family in the giant sweater is frozen, at night",
    "props": [
     [
      "home_window",
@@ -51074,7 +51074,7 @@
    ],
    "horizon": "#2a3a6a",
    "name": "xtrman",
-   "desc": "the man at his window looks at them and likes the decorations",
+   "desc": "the man at his window looks at them and likes the decorations, at night",
    "props": [
     [
      "home_window",
@@ -51102,7 +51102,7 @@
    ],
    "horizon": "#2a3a6a",
    "name": "xtrplug",
-   "desc": "the raccoon family wrapped in Christmas lights, glowing in the yard like decorations",
+   "desc": "the raccoon family wrapped in Christmas lights, glowing in the yard like decorations, at night",
    "props": [
     [
      "house",
@@ -51218,7 +51218,7 @@
    ],
    "horizon": "#2a3a6a",
    "name": "xtrham",
-   "desc": "the garbage truck eats the ham",
+   "desc": "the garbage truck eats the ham, at night",
    "props": [
     [
      "house",
@@ -51281,7 +51281,7 @@
    ],
    "horizon": "#2a3a6a",
    "name": "xtrmans",
-   "desc": "the garbage truck eats the cardboard mansion",
+   "desc": "the garbage truck eats the cardboard mansion, at night",
    "props": [
     [
      "house",
@@ -51344,7 +51344,7 @@
    ],
    "horizon": "#2a3a6a",
    "name": "xtrgran",
-   "desc": "the garbage truck eats Grandma, who waves",
+   "desc": "the garbage truck eats Grandma, who waves, at night",
    "props": [
     [
      "house",
@@ -51407,7 +51407,7 @@
    ],
    "horizon": "#2a3a6a",
    "name": "xtrrun",
-   "desc": "the snowy street, the garbage truck drives away",
+   "desc": "the snowy street, the garbage truck drives away, at night",
    "props": [
     [
      "scroller",
@@ -51458,7 +51458,7 @@
    ],
    "horizon": "#2a3a6a",
    "name": "xtrclimb",
-   "desc": "he flies into the open mouth of the garbage truck",
+   "desc": "he flies into the open mouth of the garbage truck, at night",
    "props": [
     [
      "house",
@@ -51728,7 +51728,7 @@
    ],
    "horizon": "#2a3a6a",
    "name": "xtrpole",
-   "desc": "the dump is the North Pole: raccoons in Santa hats dance between the glowing trash mountains",
+   "desc": "the dump is the North Pole: raccoons in Santa hats dance between the glowing trash mountains, at night",
    "props": [
     [
      "trash_mountain",
@@ -56869,7 +56869,7 @@
    ],
    "horizon": "#2a3a6a",
    "name": "cnarrest",
-   "desc": "the police arrest a sad bucket of water with handcuffs behind police tape, two cops point at it",
+   "desc": "the police arrest a sad bucket of water with handcuffs behind police tape, two cops point at it, at night",
    "props": [
     [
      "police_car",

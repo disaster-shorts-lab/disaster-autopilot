@@ -588,7 +588,7 @@
         "x": 0.28,
         "pose": "wave",
         "mood": "sad",
-        "prop": "bag"
+        "prop": "suitcase"
        }
       ],
       "on": "bag",
@@ -604,7 +604,7 @@
         "x": 0.5,
         "pose": "walk",
         "mood": "bored",
-        "prop": "bag",
+        "prop": "suitcase",
         "path": [
          [
           0.3,
@@ -705,7 +705,7 @@
         "x": 0.5,
         "pose": "walk",
         "mood": "happy",
-        "prop": "bag"
+        "prop": "suitcase"
        }
       ],
       "on": "home",

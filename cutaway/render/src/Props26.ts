@@ -3,7 +3,7 @@
 import * as THREE from "three";
 import { slab, softShape } from "./Cars";
 import { painted } from "./FoodProps";
-import { pipe } from "./Pieces7";
+import { cut as slice, pipe } from "./Pieces7";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type O = Record<string, any>;
@@ -55,3 +55,9 @@ export function magnifier(k: O, g0: O) { const g = k.group(0, 0.05, 0.014, g0); 
 export function dogTreat(k: O, g0: O) { const g = k.group(0, 0.05, 0.014, g0); g.rotation.z = 0.35; cut(k, g, [[-0.055, -0.018, 0.01], [-0.075, -0.045, 0.02], [-0.108, -0.032, 0.02], [-0.1, 0, 0.012], [-0.108, 0.032, 0.02], [-0.075, 0.045, 0.02], [-0.055, 0.018, 0.01], [0.055, 0.018, 0.01], [0.075, 0.045, 0.02], [0.108, 0.032, 0.02], [0.1, 0, 0.012], [0.108, -0.032, 0.02], [0.075, -0.045, 0.02], [0.055, -0.018, 0.01]], 0.03, 0xd9a05a); [[-0.045, 0.004], [0.0, -0.004], [0.045, 0.004]].forEach(([x, y]) => painted(k.ball(0.0055, 0x9a6228, x, y, 0.0165, g))); }
 /** Botella de leche de cristal, como la del ganador de la carrera: hombros redondos, leche hasta el cuello y tapón rojo. */
 export function milkBottle(k: O, g0: O) { const g = k.group(0, 0.045, 0.014, g0); turn(k, g, [[0, -0.12], [0.052, -0.12], [0.06, -0.11], [0.06, 0.025], [0.052, 0.062], [0.028, 0.1], [0.026, 0.135], [0, 0.135]], 0xffffff, 0, 0, 0, 0.011, 30); turn(k, g, [[0.0265, 0.105], [0.03, 0.105], [0.03, 0.137], [0.0265, 0.137]], 0xe4f2fa, 0, 0, 0, 0, 26); turn(k, g, [[0, 0.132], [0.034, 0.132], [0.034, 0.158], [0.028, 0.166], [0, 0.166]], 0xd6262e, 0, 0, 0, 0.009, 26); const l = painted(k.box(0.074, 0.05, 0.004, 0x2a6ad6, 0, -0.045, 0.0585, 0.004, g)); l.scale.z = 0.6; }
+/** Maletita de cuando te vas unos días a casa de la otra madre: azul, con sus dos correas, los cierres dorados y dos pegatinas. Cuelga de su asa. */
+export function suitcase(k: O, g0: O) {
+  const g = k.group(0, -0.205, 0, g0), D = 0x8a5228; k.box(0.35, 0.24, 0.12, 0x2f86d8, 0, 0, 0, 0.036, g); [-0.1, 0.1].forEach((x) => { painted(k.box(0.027, 0.2425, 0.1225, D, x, 0, 0, 0.012, g)); painted(k.box(0.034, 0.026, 0.008, 0xffc83a, x, 0.062, 0.064, 0.004, g)); });
+  pipe(k, g, [[-0.055, 0.118, 0], [-0.05, 0.165, 0], [0, 0.182, 0], [0.05, 0.165, 0], [0.055, 0.118, 0]], 0.0125, D, 26, 0.008);
+  [-1, 1].forEach((s) => painted(k.ball(0.0165, 0xe23b30, s * 0.0125, 0.012, 0.0605, g)).scale.z = 0.25); painted(slice(k, g, [[-0.027, 0.008, 0.004], [0.027, 0.008, 0.004], [0, -0.03, 0.003]], 0.006, 0xe23b30, 0, 0.004, 0.0605, 0) as THREE.Mesh); const c = painted(k.cyl(0.025, 0.025, 0.004, 0xffe45a, 0.012, -0.062, 0.0608, g, 24)); c.rotation.x = Math.PI / 2;
+}
