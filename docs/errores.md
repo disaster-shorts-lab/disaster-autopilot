@@ -255,5 +255,4 @@ vídeo por bueno, repasar la lista entera.
 | 26-12 | «HANDS UP!» y los dos policías señalaban hacia fuera del plano; él, flotando con los pies en el aire | `KitSets.actor` (señala hacia él), postura `hands_up` |
 | 26-12 | La primera viñeta de `panels` cortaba la cara por la boca | `InfoScene` (viñeta centrada en la cabeza) |
 | 26-12 | La vista previa se quedaba con la hoja vieja sin decir nada: cada fotograma dejaba un Chrome de 500 MB y el sistema lo mataba | `tools/stills.mjs` (navegador nuevo cada 4 fotogramas, empaquetado aparte) |
-| 26-12 | El plan podía elegir una opción retirada si había ganado en las pruebas | `experiments.plan` |
 

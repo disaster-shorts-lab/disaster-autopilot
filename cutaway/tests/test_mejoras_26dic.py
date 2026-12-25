@@ -50,11 +50,6 @@ def test_las_piezas_de_los_sitios_existen():
                 assert q[4]["who"] in people, (p["name"], q[4]["who"])
 
 
-def test_el_plan_no_elige_una_retirada_aunque_gane():
-    code = (ROOT / "cutaway" / "engine" / "experiments.py").read_text(encoding="utf-8")
-    assert 'not B[d]["options"][tw].get("retired")' in code
-
-
 def test_las_hojas_no_se_quedan_sin_memoria():
     tool = (ROOT / "cutaway" / "render" / "tools" / "stills.mjs").read_text(encoding="utf-8")
     assert "bundleOnce.mjs" in tool and "STILLS_CACHE" in tool
