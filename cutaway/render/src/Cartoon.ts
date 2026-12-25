@@ -5,7 +5,7 @@ import { FALL_AT, donLift, DON_S } from "./Gestures";
 import { cloudShape, dropGeo, flameGeo, puffScale, streakGeo } from "./FxShapes";
 import { HAND_RIG } from "./ClayArms";
 import { HANDS, type Grip } from "./Limbs";
-import { bolts, earSteam, iceBlock, skeleton, spirit, tintActor, wingGeo } from "./CelFx";
+import { crownGeo, fireworks, bolts, earSteam, iceBlock, skeleton, spirit, tintActor, wingGeo } from "./CelFx";
 import { has } from "./upgrades";
 import { noise } from "./Natural";
 import { buildHats, skullOf } from "./Hats";
@@ -505,6 +505,7 @@ export const FIREWORK_TIMES = [0.1, 0.55, 0.9, 1.35, 1.8];
 function dotTex() { const cv = document.createElement("canvas"); cv.width = cv.height = 64; const c = cv.getContext("2d")!; const gr = c.createRadialGradient(32, 32, 0, 32, 32, 32);
   gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(0.35, "rgba(255,255,255,0.9)"); gr.addColorStop(1, "rgba(255,255,255,0)"); c.fillStyle = gr; c.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(cv); }
 export function buildFireworks(scene: THREE.Scene, hide: Set<THREE.Material>) {
+  if (has("cel_look")) return fireworks(scene, FIREWORK_TIMES);   // dibujados (CelFx.ts)
   const dot = dotTex();
   const cols = [0xff3a5a, 0xffd23a, 0x3ad6ff, 0x7aff5a, 0xd27aff];
   const bursts = FIREWORK_TIMES.map((_, b) => {
@@ -648,11 +649,14 @@ export function buildFeetFx(scene: THREE.Scene, hide: Set<THREE.Material>, kind:
   // salpicaduras: cada pisada levanta una corona de gotas y deja una mancha de espuma detrás
   const wm = [0xe9f8ff, 0x9fdcff].map((c) => new THREE.MeshToonMaterial({ color: c, emissive: c, emissiveIntensity: 0.35 })), foamM = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.55, depthWrite: false, toneMapped: false }); hide.add(foamM);
   const dg = dropGeo(), N = 9, crowns = [0, 1, 2].map(() => [...Array(N)].map((_, i) => { const m = new THREE.Mesh(dg, wm[i % 2]); g.add(m); return m; })), rg = new THREE.RingGeometry(0.62, 1, 28), foam = crowns.map(() => { const m = new THREE.Mesh(rg, foamM); m.rotation.x = -Math.PI / 2; g.add(m); return m; });
+  const cel = has("cel_look"), waterM = new THREE.MeshToonMaterial({ color: 0x7fd2f7, emissive: 0x7fd2f7, emissiveIntensity: 0.25, side: THREE.DoubleSide }); if (cel) { waterM.defines = { ...(waterM.defines ?? {}), CEL_EXTRA: "" }; wm.forEach((m) => { m.defines = { ...(m.defines ?? {}), CEL_EXTRA: "" }; }); }
+  const rise = cel ? crowns.map((_, j) => { const m = new THREE.Mesh(crownGeo(8 + (j % 2), 3 + j * 5), waterM); m.castShadow = false; g.add(m); return m; }) : [];
   return { update(on: boolean, X: number, Z: number, t: number, heading = 0, soles?: THREE.Vector3[], v = 0) {
-    void soles; g.visible = on; if (!on) return; const p = 0.2, sx = Math.sin(heading), sz = Math.cos(heading);
+    void soles; g.visible = on; if (!on) return; const p = cel ? 0.27 : 0.2, sx = Math.sin(heading), sz = Math.cos(heading);
     crowns.forEach((c, j) => { const n = Math.floor(t / p) - j, age = t - n * p, side = n % 2 ? 0.13 : -0.13, bx = X - sx * v * age + side * sz, bz = Z - sz * v * age - side * sx;
       c.forEach((m, i) => { const a = (i / N) * Math.PI * 2 + n, vy = 2.3 + 1.2 * rnd(i, n), vr = 0.7 + 0.6 * rnd(i, n + 3), y = 0.03 + vy * age - 6.5 * age * age; m.visible = y > 0; if (!m.visible) return;
         m.position.set(bx + Math.cos(a) * (0.1 + vr * age), y, bz + Math.sin(a) * (0.1 + vr * age)); m.rotation.set(0, -a, 0, "YXZ"); m.rotation.z = Math.PI - Math.atan2(vr, vy - 13 * age); m.scale.setScalar(0.14 * (0.7 + 0.6 * rnd(i, n + 5))); });
+      if (rise[j]) { const u = age / 0.5, h = u < 1 ? Math.sin(Math.PI * Math.min(1, 0.12 + 0.92 * u)) : 0, r = 0.17 + 0.3 * Math.min(1, u * 1.15); rise[j].visible = h > 0.04; rise[j].position.set(bx, 0.01, bz); rise[j].scale.set(r, 0.46 * h, r); rise[j].rotation.y = n * 1.7; }   // la corona se levanta, se abre y cae
       foam[j].position.set(bx, 0.025 + 0.004 * j, bz); foam[j].scale.setScalar(0.12 + 0.75 * age); foam[j].visible = age < 0.6; });
   } };
 }
@@ -710,13 +714,13 @@ export const STREAMS: Record<string, [string, string]> = { hearts: ["♥", "#ff3
 export function buildStream(scene: THREE.Scene, hide: Set<THREE.Material>, kind: string) {
   const [txt, col] = STREAMS[kind] ?? STREAMS.hearts, tex = glyphTex(txt, col);
   if (kind === "siren") {   // «WEE-OO» que salen disparados de la boca a los dos lados, rojo y naranja alternos, con ondas
-    const wide = (c2: string) => { const cv = document.createElement("canvas"); cv.width = 384; cv.height = 128; const c = cv.getContext("2d")!; c.font = "900 92px Arial"; c.textAlign = "center"; c.textBaseline = "middle";
-      c.lineWidth = 14; c.strokeStyle = "#ffffff"; c.strokeText(txt, 192, 68); c.fillStyle = c2; c.fillText(txt, 192, 68); const t2 = new THREE.CanvasTexture(cv); t2.colorSpace = THREE.SRGBColorSpace; return t2; };
+    const wide = (c2: string) => { const cv = document.createElement("canvas"); cv.width = 384; cv.height = 128; const c = cv.getContext("2d")!; c.font = "900 82px Montserrat, Arial"; c.textAlign = "center"; c.textBaseline = "middle"; c.lineJoin = "round";
+      c.lineWidth = 30; c.strokeStyle = "#ffffff"; c.strokeText(txt, 192, 68, 340); c.lineWidth = 16; c.strokeStyle = "#14141a"; c.strokeText(txt, 192, 68, 340); c.fillStyle = c2; c.fillText(txt, 192, 68, 340); const t2 = new THREE.CanvasTexture(cv); t2.colorSpace = THREE.SRGBColorSpace; return t2; };
     const T = [wide("#ff3b30"), wide("#ff8a00")], ws = [...Array(4)].map((_, i) => sprite(T[i % 2], hide, scene));
     return { update(on: boolean, p: THREE.Vector3 | null, t: number, side = 1) { void side;
       ws.forEach((s, i) => { s.visible = on && !!p; if (!s.visible || !p) return; const u = (t * 1.1 + i / 4) % 1, sd = i % 2 ? 1 : -1, row = Math.floor(i / 2) - 0.5;
-        s.position.set(p.x + sd * (0.75 + 1.0 * u), p.y - 0.55 + row * 0.3 + 0.06 * Math.sin(t * 9 + i), p.z + 0.2); const k = u < 0.12 ? u / 0.12 : u > 0.82 ? (1 - u) / 0.18 : 1;
-        s.scale.set(0.72 * k, 0.24 * k, 1); }); } };
+        s.position.set(p.x + sd * (0.52 + 0.36 * u), p.y - 0.62 + row * 0.42 + 0.3 * u + 0.04 * Math.sin(t * 9 + i), p.z + 0.2); const k = u < 0.12 ? u / 0.12 : u > 0.82 ? (1 - u) / 0.18 : 1;
+        const z = k * (0.55 + 0.6 * u); s.scale.set(0.72 * z, 0.24 * z, 1); (s.material as THREE.SpriteMaterial).rotation = sd * (0.12 + 0.1 * Math.sin(t * 13 + i)); }); } };   // nace en la boca, crece y sube sin salirse del cuadro
   }
   // 24-12-2026 (vídeo real de las palomitas: nueve zetas enormes detrás del titular y encima de su cara). Las zetas salen de una en una de la cabeza,
   // crecen y se van en diagonal hacia el lado libre del cuadro; corazones, notas y billetes suben a los lados. Nada llega al titular ni pisa la cara.
@@ -724,7 +728,7 @@ export function buildStream(scene: THREE.Scene, hide: Set<THREE.Material>, kind:
   return { update(on: boolean, p: THREE.Vector3 | null, t: number, side = 1) {
     ss.forEach((s, i) => { s.visible = on && !!p; if (!s.visible || !p) return; const u = (t * (zz ? 0.42 : 0.5) + i / N) % 1, k = u < 0.12 ? u / 0.12 : u > 0.82 ? (1 - u) / 0.18 : 1;
       if (zz) { s.position.set(p.x + side * (0.42 + 0.75 * u + 0.05 * Math.sin(u * 9 + i)), p.y + 0.02 + 0.4 * Math.sin(u * Math.PI / 2), p.z + 0.2); s.scale.setScalar(k * (0.17 + 0.3 * u)); (s.material as THREE.SpriteMaterial).rotation = side * -0.16 * Math.sin(u * 6 + i); return; }
-      const sd = i % 2 ? 1 : -1, col = Math.floor(i / 2) % 2; s.position.set(p.x + sd * (0.6 + 0.3 * col + 0.07 * Math.sin(t * 2.6 + i * 1.7)), p.y - 0.85 + 1.2 * u, p.z + 0.2); s.scale.setScalar(k * (0.24 + 0.06 * ((i * 5) % 3)) * (1 + 0.1 * Math.sin(t * 7 + i))); (s.material as THREE.SpriteMaterial).rotation = 0.22 * Math.sin(t * 2.2 + i * 2.1); });
+      const sd = i % 2 ? 1 : -1, col = Math.floor(i / 2) % 2; s.position.set(p.x + sd * (0.6 + 0.3 * col + 0.07 * Math.sin(t * 2.6 + i * 1.7)), p.y - 0.85 + 1.2 * u, p.z + 0.2); s.scale.setScalar(k * (kind === "notes" ? 1.45 : kind === "hearts" ? 1.2 : 1) * (0.24 + 0.06 * ((i * 5) % 3)) * (1 + 0.1 * Math.sin(t * 7 + i))); (s.material as THREE.SpriteMaterial).rotation = 0.22 * Math.sin(t * 2.2 + i * 2.1); });
   } };
 }
 

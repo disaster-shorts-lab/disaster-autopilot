@@ -127,3 +127,35 @@ export function earSteam(parent: THREE.Object3D, n = 14) {
   return { list, update(on: boolean, t: number, c: THREE.Vector3, R: number, bt: number) { list.forEach((q, i) => { const s = i % 2 ? 1 : -1, u = (t * 1.5 + Math.floor(i / 2) / (n / 2) + (s > 0 ? 0.07 : 0)) % 1, born = bt - u / 1.5, k = 1 - Math.pow(1 - u, 2.4); q.visible = on && born > 0; if (!q.visible) return;
     q.position.set(c.x + s * R * (0.92 + 1.25 * k), c.y + R * (0.02 + 0.12 * Math.sin(i * 2.1) + 0.75 * u * u), c.z + 0.12 * R - 0.05 * (i % 3) * R); q.rotation.z = s * (0.4 + i); q.scale.setScalar(Math.max(0.01, R * (0.5 + 0.75 * u) * puffScale(0.06 + 0.94 * u))); }); } };
 }
+
+// ------------------------------------------------------------------ fuegos artificiales y agua
+const FW: [number, number][] = [[0xff3355, 0xffe14a], [0x29b6ff, 0xffffff], [0xffa41a, 0xff5a9a], [0x5fe04a, 0xfff48a], [0xc05cff, 0x7fe6ff]];
+/** FUEGOS ARTIFICIALES DIBUJADOS (25-12-2026): eran nubes de puntos translúcidos que de día no se veían, y con una casa detrás quedaban tapados. Ahora cada estallido
+ *  es una estrella que se abre en gotas de color, con su segunda corona y su destello, y cae encogiendo. Uno sí y otro no van cerca, a los dos lados de su cabeza. */
+export function fireworks(scene: THREE.Scene, times: number[]) {
+  const OUT = 15, IN = 9, K = 12, cream = new THREE.Color(0xfffbe6);
+  const S = times.map((at, b) => {
+    const near = b % 2 === 0, n = OUT + IN, V = K + 3, pos = new Float32Array((n * V + 17) * 3), col = new Float32Array(pos.length), idx: number[] = [], [c1, c2] = FW[b % FW.length].map((c) => new THREE.Color(c)), put = (i: number, c: THREE.Color) => col.set([c.r, c.g, c.b], i * 3);
+    for (let i = 0; i < n; i++) { const o = i * V, c = i < OUT ? c1 : c2; for (let j = 0; j < V; j++) put(o + j, j === 0 ? c.clone().lerp(cream, 0.35) : c); for (let j = 0; j < K; j++) idx.push(o, o + 1 + j, o + 1 + ((j + 1) % K)); idx.push(o + K + 1, o + K + 2, o + 1); }
+    const f = n * V; for (let j = 0; j < 17; j++) put(f + j, j ? c2.clone().lerp(cream, 0.5) : cream); for (let j = 0; j < 16; j++) idx.push(f, f + 1 + j, f + 1 + ((j + 1) % 16));
+    const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(pos, 3)); g.setAttribute("color", new THREE.BufferAttribute(col, 3)); g.setIndex(idx);
+    const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide, fog: false, toneMapped: false })); m.frustumCulled = false; m.visible = false; m.userData.air = true; m.userData.noInk = true; m.castShadow = false; scene.add(m);
+    const sd = (b / 2) % 2 < 1 ? 1 : -1, off = near ? new THREE.Vector3(sd * (0.86 + 0.1 * rnd(b, 3)), 2.02 + 0.22 * rnd(b, 4), -0.75) : new THREE.Vector3((b % 4 === 1 ? -1 : 1) * (3.2 + 2.6 * rnd(b, 5)), 7.6 + 2.4 * rnd(b, 6), -15); return { at, m, pos, g, off, R: near ? 0.6 : 4.2, b };
+  });
+  return { update(on: boolean, X: number, Z: number, bt: number) {
+    S.forEach((q) => { const u = (bt - q.at) / 1.35; q.m.visible = on && u > 0 && u < 1; if (!q.m.visible) return; const P = q.pos, V = K + 3; q.m.position.set(X + q.off.x, q.off.y, Z + q.off.z);
+      const grow = (x: number) => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3), die = 1 - ease((u - 0.55) / 0.45), fall = 0.42 * q.R * Math.max(0, u - 0.2) ** 2;
+      for (let i = 0; i < OUT + IN; i++) { const inn = i >= OUT, n = inn ? IN : OUT, a = ((i % n) / n) * Math.PI * 2 + 0.16 * (rnd(i, q.b) - 0.5) + (inn ? 0.35 : 0) + q.b, r = q.R * (inn ? 0.56 : 1) * (0.9 + 0.2 * rnd(i, q.b + 7)), h = r * grow(u / 0.6), tl = r * grow((u - 0.13) / 0.62), c = Math.cos(a), s = Math.sin(a), w = q.R * (inn ? 0.05 : 0.062) * die, o = i * V * 3;
+        const hx = c * h, hy = s * h - fall, tx = c * tl, ty = s * tl - fall * 0.8; P[o] = hx; P[o + 1] = hy; P[o + 2] = 0.002;
+        for (let j = 0; j < K; j++) { const f = (j / K) * Math.PI * 2; P[o + 3 + j * 3] = hx + Math.cos(f) * w; P[o + 4 + j * 3] = hy + Math.sin(f) * w; P[o + 5 + j * 3] = 0; }
+        const e = o + 3 + K * 3; P[e] = hx - s * w * 0.98; P[e + 1] = hy + c * w * 0.98; P[e + 2] = 0; P[e + 3] = tx; P[e + 4] = ty; P[e + 5] = 0; P[o + 3] = hx + s * w * 0.98; P[o + 4] = hy - c * w * 0.98; }   // cabeza redonda y cola en punta hacia el centro
+      const f = (OUT + IN) * V * 3, k = q.R * 0.5 * Math.max(0, 1 - u / 0.16); P[f] = P[f + 1] = 0; P[f + 2] = 0.004; for (let j = 0; j < 16; j++) { const a = (j / 16) * Math.PI * 2, r = k * (j % 2 ? 0.42 : 1); P[f + 3 + j * 3] = Math.cos(a) * r; P[f + 4 + j * 3] = Math.sin(a) * r; P[f + 5 + j * 3] = 0.004; }   // destello del arranque
+      q.g.attributes.position.needsUpdate = true; });
+  } };
+}
+/** CORONA DE AGUA (25-12-2026): el chapuzón eran gotitas sueltas. En los dibujos el agua se levanta en picos alrededor de los pies y de cada pico salta una gota. */
+export function crownGeo(peaks = 9, seed = 1): THREE.BufferGeometry {
+  const N = peaks * 8, R = 6, pos: number[] = [], idx: number[] = []; for (let j = 0; j <= R; j++) for (let i = 0; i <= N; i++) { const a = (i / N) * Math.PI * 2, q = (i / N) * peaks, k = Math.floor(q) % peaks, w = Math.pow(Math.sin((q % 1) * Math.PI), 1.5), top = 0.22 + (0.62 + 0.38 * rnd(k, seed)) * w, v = j / R, y = top * v, r = 0.62 + 0.38 * Math.pow(v, 1.4) + 0.06 * w * v; pos.push(Math.cos(a) * r, y, Math.sin(a) * r); }
+  for (let j = 0; j < R; j++) for (let i = 0; i < N; i++) { const a = j * (N + 1) + i, b = a + 1, c = a + N + 1, d = c + 1; idx.push(a, c, b, b, c, d); }
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(new Float32Array((pos.length / 3) * 2), 2)); g.setIndex(idx); g.computeVertexNormals(); return g;
+}
