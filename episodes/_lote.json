@@ -1,41 +1,41 @@
 {
- "date": "2026-12-25",
- "launched": "2026-12-25T08:39:53+00:00",
+ "date": "2026-12-26",
+ "launched": null,
  "items": [
   {
-   "episode": "episodes/2026-12-25-one-screw-01-en.json",
+   "episode": "episodes/2026-12-26-what-day-01-en.json",
    "slot": "14:00",
-   "sha": "f78ce99e80f16a438fcf52aabcacf3d59f266c2c",
+   "sha": "39c3c554dd51c910ef9ee5ec105de67726b2aef5",
    "key": "pruebas"
   },
   {
-   "episode": "episodes/2026-12-25-love-you-boss-01-en.json",
+   "episode": "episodes/2026-12-26-no-receipt-01-en.json",
    "slot": "16:00",
-   "sha": "f78ce99e80f16a438fcf52aabcacf3d59f266c2c",
+   "sha": "39c3c554dd51c910ef9ee5ec105de67726b2aef5",
    "key": "pruebas"
   },
   {
-   "episode": "episodes/2026-12-25-hold-the-door-01-en.json",
+   "episode": "episodes/2026-12-26-fifteen-again-01-en.json",
    "slot": "18:00",
-   "sha": "f78ce99e80f16a438fcf52aabcacf3d59f266c2c",
+   "sha": "39c3c554dd51c910ef9ee5ec105de67726b2aef5",
    "key": "pruebas"
   },
   {
-   "episode": "episodes/2026-12-25-grandma-tv-01-en.json",
+   "episode": "episodes/2026-12-26-straight-line-01-en.json",
    "slot": "19:00",
-   "sha": "f78ce99e80f16a438fcf52aabcacf3d59f266c2c",
+   "sha": "39c3c554dd51c910ef9ee5ec105de67726b2aef5",
    "key": ""
   },
   {
-   "episode": "episodes/2026-12-25-just-nod-01-en.json",
+   "episode": "episodes/2026-12-26-other-moms-box-01-en.json",
    "slot": "21:30",
-   "sha": "f78ce99e80f16a438fcf52aabcacf3d59f266c2c",
+   "sha": "39c3c554dd51c910ef9ee5ec105de67726b2aef5",
    "key": ""
   },
   {
-   "episode": "episodes/2026-12-25-drive-thru-no-car-01-en.json",
+   "episode": "episodes/2026-12-26-left-cart-01-en.json",
    "slot": "00:00",
-   "sha": "f78ce99e80f16a438fcf52aabcacf3d59f266c2c",
+   "sha": "39c3c554dd51c910ef9ee5ec105de67726b2aef5",
    "key": ""
   }
  ]
