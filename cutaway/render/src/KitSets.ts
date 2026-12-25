@@ -30,6 +30,7 @@ import * as PO from "./Pieces7";
 import * as PM from "./Pieces8";
 import * as P9 from "./Pieces9";
 import { menuBoard, menuFor, menuSize } from "./Boards";
+import { streetLife } from "./StreetLife";
 import * as WT from "./Water";
 import { goodsOf, lightCone, screenArt, signDoodle } from "./Shops";
 import * as PV from "./Pieces4";
@@ -253,6 +254,7 @@ function build(A: O, p: KitPlace, name: string, z0: number, hx: number) {
   dress(A, k, PROPS, p as unknown as { name: string; desc: string; dress?: boolean; props: unknown[]; windows?: boolean }, { indoor: !!p.indoor, hx, z0, stand: cam?.stand ?? 0.8 });
   if (p.indoor && k.s) for (const o of [...k.s.children] as O[]) if (o.name === "cuadro") clearSign(A, k, o, cam?.pos ?? [0, 1.5, 8.5]);   // ni un cuadro asomando por debajo del menú
   if (p.indoor) hideBehind(A, k, z0, cam?.pos ?? [0, 1.5, 8.5]);
+  if (!p.indoor && k.s && has("cel_look")) { const text = `${p.name} ${p.desc ?? ""}`; k.s.userData.vida = streetLife(A, k, p as unknown as { name: string; desc?: string; life?: boolean }, text, surfaceOf(text, false, hex(p.ground, 0x7cc95a), p.floor ? hex(p.floor, 0x9a9a9e) : undefined), [...p.name].reduce((q, ch) => (q * 31 + ch.charCodeAt(0)) >>> 0, 11) % 9973, { pos: cam?.pos, stand: cam?.stand ?? 0.8 }, A.baseCam ? A.baseCam(name) : undefined); }   // coches al fondo, mariposas, ardilla, luciérnagas y globo (25-12-2026)
   if (SNOWY && k.s) snowCaps(k);   // coches, bancos, vallas, letreros y árboles también con nieve
   if (k.s?.children) listPieces(A, k);
   return A.camera(k, name);
