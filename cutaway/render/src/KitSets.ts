@@ -59,7 +59,7 @@ export const freshBeat = () => { Object.assign(BEAT, { on: false, x: 0, z: 0, bt
 export type CrowdUp = ((t: number) => void) & { crowd?: boolean };
 
 export type KitPlace = {
-  name: string; desc: string; indoor: boolean; /** sustituye a uno hecho a mano con el mismo nombre */ remake?: boolean; deep?: boolean; size?: "arena";
+  name: string; desc: string; indoor: boolean; /** sustituye a uno hecho a mano con el mismo nombre */ remake?: boolean; deep?: boolean; /** medio ancho de la sala (m), si es estrecha (un vagón) */ hx?: number; size?: "arena";
   finish?: RoomFinish | "plain";
   wall?: string; side?: string; ceil?: string; floor?: string; floorTex?: [string, string, string]; ground?: string;
   sky?: [string, string]; horizon?: string; light?: [string, string, string, number]; windows?: boolean; ceilH?: number;
@@ -88,7 +88,7 @@ export function installKitSets(A: O) {
     const own = !!A.SETS[name]; if (own && !p.remake) throw new Error(`kit_places: ${name} ya existe como escenario hecho a mano`);   // `remake`: sustituye al de diciembre, que se quedó soso; conserva su cámara (la usan sus variantes)
     const cam0 = own ? A.CAMS[name] : undefined, sun0 = own ? A.SUN[name] : undefined;
     const huge = p.size === "arena";   // pabellón/estadio cubierto: sala enorme (30 × 35 m, techo alto) para gradas profesionales
-    const deep = !!p.deep || huge, z0 = huge ? -26 : deep ? -12.2 : -3.2, hx = huge ? 15 : deep ? 6.5 : 5.5;
+    const deep = !!p.deep || huge, z0 = huge ? -26 : deep ? -12.2 : -3.2, hx = p.hx ?? (huge ? 15 : deep ? 6.5 : 5.5);
     if (p.indoor) {
       A.ROOMS[name] = { hx, z0, z1: 9.4, ceil: p.ceilH ?? (huge ? 17 : deep ? 4.6 : 4.0), side: hex(p.side ?? p.wall, 0xe8e0cc), ceilC: hex(p.ceil, 0xf4f2ec) };
       A.INDOOR.add(name);
@@ -226,12 +226,15 @@ function build(A: O, p: KitPlace, name: string, z0: number, hx: number) {
   PLACE = `${p.name} ${p.desc ?? ""}`;   // las pantallas echan lo que toca en este sitio
   const tuck = !!p.indoor && !deep && !p.size && hx > 2.8;
   const fixed = ASIDE.get(name), made: Placed[] = [], sight = !fixed && k.s?.children && A.baseCam ? sightOf(A, name) : undefined;
-  for (const pr of tuck ? [...p.props].sort((a, b) => Math.abs(a[1]) - Math.abs(b[1])) : p.props) {   // primero lo del centro, luego los lados
+  // en una sala honda (gimnasio, museo, vestíbulo…) la mitad de lo suyo estaba a ±4–6 m y el plano vertical enseña ±2,3 en medio y ±3,5 al fondo: se veía la pared y un banco del
+  // relleno. Lo que cae fuera entra hasta que se ve entero (25-12-2026); lo pegado a las paredes de los lados se queda en su pared.
+  const stand0 = (A.CAMS[name]?.stand as number | undefined) ?? 0.8, pull = !!p.indoor && deep && !p.size && hx > 2.8 && has("cel_look") && (p as O).dress !== false, seenAt = (z: number) => (1.6 * (8.45 + stand0 - z)) / 8.45;
+  for (const pr of tuck || pull ? [...p.props].sort((a, b) => Math.abs(a[1]) - Math.abs(b[1])) : p.props) {   // primero lo del centro, luego los lados
     const [kind, x, z, ry, o1] = pr;
     const f = PROPS[kind];
     if (!f) throw new Error(`${name}: objeto «${kind}» no existe en el kit (KitSets.ts → PROPS)`);
     const o = kind === "plant" ? { v: Math.abs(Math.round(x * 7 + z * 3)) % 3, ...(o1 ?? {}) } : o1;   // la misma planta aunque se arrime (su tamaño ya está medido)
-    const X = fixed ? fixed.get(pr) ?? x : tuck && Math.abs(x) >= 2.2 && z > z0 && z < -0.9 && !o?.stay ? tuckIn(A, k, f, x, z, ry ?? 0, o ?? {}, z0, sight) : x;   // en vertical solo se ven ±2 m: lo propio del sitio, arrimado al centro
+    const X = fixed ? fixed.get(pr) ?? x : tuck && Math.abs(x) >= 2.2 && z > z0 && z < -0.9 && !o?.stay ? tuckIn(A, k, f, x, z, ry ?? 0, o ?? {}, z0, sight) : pull && Math.abs(x) >= 1.8 && z > z0 && z < -0.9 && Math.abs(ry ?? 0) < 1.2 && !o?.stay ? tuckIn(A, k, f, x, z, ry ?? 0, o ?? {}, z0, sight, seenAt(z)) : x;   // en vertical solo se ven ±2 m: lo propio del sitio, arrimado al centro
     const Z = kind === "neon" && p.indoor && !ry && z - z0 < 0.32 ? z0 + 0.3 : z;   // colgado de la pared, no dentro de ella (salía a rayas)
     const n0 = k.s?.children?.length ?? 0;
     withFaceLife(k, Math.round(x * 7 + z * 13), () => f(A, k, X, Z, ry ?? 0, o ?? {}), BEAT);
@@ -353,14 +356,14 @@ function seatSigns(A: O, k: O, name: string, made: Placed[], room: { z0: number;
 /** LO PROPIO DEL SITIO, A LA VISTA (24-12-2026, repaso de los 468 escenarios): en unas 60 salas las piezas que dicen dónde estamos (el horno de la
  *  pizzería, los espejos de la peluquería, el piano de la casa encantada) estaban a ±3,5 m y el plano vertical solo enseña ±2 m en la pared
  *  del fondo: se veía una planta y una pared. Cada pieza de los lados se arrima al centro todo lo que puede sin tocar a las demás. */
-function tuckIn(A: O, k: O, f: PropFn, x: number, z: number, ry: number, o: O, z0: number, sight?: ReturnType<typeof sightOf>): number {
+function tuckIn(A: O, k: O, f: PropFn, x: number, z: number, ry: number, o: O, z0: number, sight?: ReturnType<typeof sightOf>, /** sala honda: hasta dónde se ve a esa distancia; solo entra lo que haga falta para verse entero */ lim?: number): number {
   const { THREE } = A, sg = Math.sign(x), n0 = k.s.children.length, u0 = k.ups.length, foc = k.focus;
   try { f(A, k, x, z, ry, o); } catch { return x; }
   const fresh = k.s.children.slice(n0) as O[], me = new THREE.Box3(); fresh.forEach((c) => { c.updateMatrixWorld(true); me.union(new THREE.Box3().setFromObject(c)); });
-  const mine = sight ? sight.parts(fresh) : []; fresh.forEach((c) => c.removeFromParent()); k.ups.length = u0; k.focus = foc; if (me.isEmpty()) return x;
+  const mine = sight ? sight.parts(fresh) : []; fresh.forEach((c) => c.removeFromParent()); k.ups.length = u0; k.focus = foc; if (me.isEmpty() || lim !== undefined && fresh.some((c) => ["mascot", "crowd", "person", "animal"].includes(c.userData.kind))) return x;   // lo que baila o salta se queda donde se probó
   const signs = sight ? sight.signs(k.s.children as O[]) : [], clearOf = (d: number) => !signs.length || (() => { const rs = mine.map((q) => sight!.rect(sight!.corners(q.b, d))); return !signs.some((r) => sight!.covers(r, rs) >= 4); })();   // ni por delante de un cartel (el carrito de maletas del aeropuerto, 24-12-2026)
   const others: O[] = []; for (const c of k.s.children as O[]) { if (!c.userData.kind) continue; c.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(c); if (!b.isEmpty()) others.push(b); }
-  const inner = sg > 0 ? me.min.x : -me.max.x, least = z < -1.7 ? 0.35 : 1.1;   // la fila de delante no se mete detrás del protagonista
+  const inner = sg > 0 ? me.min.x : -me.max.x, wide = me.max.x - me.min.x, least = lim !== undefined ? Math.max(z < -4 ? 0.7 : 1.25, lim - Math.min(wide, 2.6)) : z < -1.7 ? 0.35 : 1.1; if (lim !== undefined && inner < lim - 0.75 * Math.min(wide, 1.3)) return x;   // la fila de delante no se mete detrás del protagonista
   for (let to = least; to < inner - 0.05; to += 0.1) { const d = -sg * (inner - to), b = me.clone().translate(new THREE.Vector3(d, 0, 0)).expandByScalar(0.07); if (b.min.z < z0 + 0.1) b.min.z = z0 + 0.1; if (!others.some((q) => q.intersectsBox(b)) && clearOf(d)) return x + d; }
   return x;
 }
@@ -595,13 +598,7 @@ export const PROPS: Record<string, PropFn> = {
     [-0.1, 0.1].forEach((s) => k.box(0.05, 0.7, 0.06, 0x6a6e76, s, 1.0, 0.41, 0.015, g)); glow(A, k.box(0.46, 0.6, 0.02, 0x3ad0ff, 0.32, 1.48, 0.39, 0.01, g), 0x3ad0ff, 0.7);
     const eye = k.group(0.32, 1.5, 0.41, g); [-0.09, 0.09].forEach((s) => k.ball(0.05, 0x14101c, s, 0.06, 0, eye)); k.box(0.22, 0.035, 0.02, 0x14101c, 0, -0.12, 0, 0.008, eye);
     if (o.chain) { [0.95, 1.2].forEach((y, i) => { const b = k.box(1.28, 0.07, 0.04, 0x8a8e96, 0, y, 0.45, 0.02, g); b.rotation.z = i ? 0.12 : -0.12; }); k.box(0.22, 0.24, 0.1, 0xf2c84a, 0, 1.07, 0.5, 0.03, g); } },
-  food_shelf(A, k, x, z, ry, o) { const w = o.w ?? 2.6, g = G(k, x, z, ry, "shelf"), seed = o.seed ?? 0; [-1, 1].forEach((s) => k.box(0.07, 2.3, 0.55, 0xdfe8ee, s * w / 2, 1.15, 0, 0.01, g));
-    for (let l = 0; l < 3; l++) { const y = 0.25 + l * 0.75; k.box(w, 0.05, 0.58, 0xbfe6f2, 0, y, 0, 0.01, g); const n = Math.floor(w / 0.42);
-      for (let i = 0; i < n; i++) { const px = -w / 2 + 0.28 + i * ((w - 0.35) / n), t = (l * 3 + i + seed) % 4;
-        if (t === 0) { k.box(0.22, 0.4, 0.22, 0xf8f8f8, px, y + 0.23, 0, 0.02, g); k.box(0.225, 0.12, 0.225, 0x2a6ad6, px, y + 0.22, 0, 0.01, g); }
-        else if (t === 1) { k.cyl(0.12, 0.12, 0.3, 0xd6262e, px, y + 0.18, 0, g, 14); k.cyl(0.06, 0.06, 0.06, 0xf2f2ee, px, y + 0.36, 0, g, 10); }
-        else if (t === 2) { const q = k.box(0.3, 0.2, 0.26, 0xf2c84a, px, y + 0.13, 0, 0.03, g); q.rotation.y = 0.4; }
-        else { [-0.08, 0.08].forEach((e) => k.ball(0.09, 0x4caf50, px + e, y + 0.12, 0, g)); } } } void A; },
+  food_shelf(A, k, x, z, ry, o) { P9.foodShelf(k, G(k, x, z, ry, "shelf"), o.w ?? 2.6, o.seed ?? 0); void A; },
   cheese_table(A, k, x, z, ry, o) { const w = o.w ?? 2.2, g = G(k, x, z, ry, "table"); k.box(w, 0.06, 0.8, 0xd6262e, 0, 0.78, 0, 0.02, g); legs4(k, g, w - 0.1, 0.7, 0.76, 0x8a5a34, 0.06);
     const n = Math.floor(w / 0.42); for (let i = 0; i < n; i++) { const px = -w / 2 + 0.25 + i * ((w - 0.45) / Math.max(1, n - 1)); for (let j = 0; j < 1 + (i % 3 === 1 ? 1 : 0); j++) { k.cyl(0.17, 0.17, 0.13, 0xf2c84a, px, 0.875 + j * 0.135, 0, g, 16); k.ball(0.028, 0xd8a020, px + 0.06, 0.945 + j * 0.135, 0.08, g); } }
     k.box(0.5, 0.3, 0.04, 0xf2f2ee, 0, 0.55, 0.42, 0.01, g); A.label(k, [o.text ?? "$1"], 0.44, 0.24, "#f2f2ee", "#1d1d22", x + Math.sin(ry) * 0.45, 0.55, z + Math.cos(ry) * 0.45, ry); },
@@ -1252,8 +1249,7 @@ export const PROPS: Record<string, PropFn> = {
     const led = k.ball(0.035, 0xff3a34, 0.1, 0.21, 0.27, b); glow(A, led, 0xff2a2a, 1.0); const tl = A.label(k, ["LIVE"], 0.34, 0.13, "#d6262e", "#ffffff", 0, 0, 0); if (tl) { tl.removeFromParent(); tl.position.set(0.162, 0.09, -0.04); tl.rotation.y = Math.PI / 2; b.add(tl); } },
   studio_light(A, k, x, z, ry, o) { PZ.studioLight(A, k, G(k, x, z, ry, "pole")); void o; },
   lab_bench(A, k, x, z, ry, o) { PM.labBench(A, k, G(k, x, z, ry, "counter"), o.w ?? 2.4); },
-  server_rack(A, k, x, z, ry, o) { const n = o.n ?? 3; const g = G(k, x, z, ry, "machine"); for (let i = 0; i < n; i++) { const xx = (i - (n - 1) / 2) * 0.65; k.box(0.6, 2.0, 0.9, 0x1d1d22, xx, 1.0, 0, 0.03, g);
-    for (let r = 0; r < 12; r++) { k.box(0.5, 0.1, 0.02, 0x2a2a30, xx, 0.3 + r * 0.14, 0.46, 0.005, g); glow(A, k.box(0.03, 0.03, 0.01, 0x3ad06a, xx + 0.18, 0.3 + r * 0.14, 0.475, 0.002, g), (r + i) % 4 ? 0x3ad06a : 0xffb02a, 1.0); } } },
+  server_rack(A, k, x, z, ry, o) { P9.serverRack(A, k, G(k, x, z, ry, "machine"), o.n ?? 3, Math.abs(Math.round(x * 3 + z))); },
   display_case(A, k, x, z, ry, o) { // lo que se vende allí (25-12-2026: magdalenas en la vitrina del estudio de tatuajes y de la casa de empeños)
     const items = /bak|cake|donut|pastr|coffee|cafe|diner|wedding|buffet|cook|dessert|restaurant|church/i.test(PLACE) ? "cakes" : /\bnail/i.test(PLACE) ? "bottles" : /phone|tech|device/i.test(PLACE) ? "phones" : /comic|convention|toy|game/i.test(PLACE) ? "comics" : "gems";
     PC.displayCase(A, k, G(k, x, z, ry, "counter"), { items, ...o }); },
@@ -1828,6 +1824,8 @@ export const PROPS: Record<string, PropFn> = {
   workbench(A, k, x, z, ry, o) { P9.workbench(A, k, G(k, x, z, ry, "table"), o.w ?? 1.9); },
   flamingo(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "prop"); nearHim(k, g, o, x, z); P9.flamingo(k, g, o.s ?? 1); void A; },
   teddy(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "prop"); nearHim(k, g, o, x, z); P9.teddy(A, k, g, o.s ?? 1, !!o.blocks); },
+  subway_car(A, k, x, z, ry, o) { const g = k.group(x, 0, z); g.rotation.y = ry; g.userData.air = true; P9.subwayCar(A, k, g, C(o, "c", 0x2f6fe0), String(o.map ?? "DOWNTOWN")); },
+  dino(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "statue"); g.scale.setScalar(o.s ?? 1); P9.dino(A, k, g, String(o.text ?? "T. REX")); },
   baby_mobile(A, k, x, z, ry, o) { const g = k.group(x, o.y ?? 2.45, z); g.rotation.y = ry; g.userData.air = true; P9.babyMobile(k, g); void A; },
   finish_arch(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "pole"); const w = o.w ?? 9, h = o.h ?? 4.6;   // arco de meta de la maratón (24-12-2026): dos torres hinchables y la pancarta FINISH
     [-1, 1].forEach((sd) => { k.box(0.7, h, 0.7, 0x2a6ad6, sd * w / 2, h / 2, 0, 0.12, g); k.ball(0.45, 0x2a6ad6, sd * w / 2, h, 0, g); });
