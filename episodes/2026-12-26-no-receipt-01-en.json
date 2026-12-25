@@ -1,0 +1,837 @@
+{
+ "episode_id": "2026-12-26-no-receipt-01-en",
+ "title": "Every Dad Returning A 2009 Grill With No Receipt",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "comedy",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "karaoke",
+ "loop": true,
+ "experiment": "«Todos los padres…» un 26 de diciembre (el tipo de vídeo nuestro que más salta en Instagram); historia nuestra",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "loop",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "comedy",
+  "topic": "us_satire",
+  "title": "number",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "This is your dad on December twenty-sixth. He's returning a grill.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_grlret",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "YOUR DAD ON",
+      "hi": "DECEMBER 26",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "cheer",
+        "mood": "smug"
+       }
+      ],
+      "on": "dad",
+      "bg": "toon_grlret"
+     },
+     {
+      "head": "HE'S RETURNING",
+      "hi": "A GRILL",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "point",
+        "mood": "smug"
+       }
+      ],
+      "on": "grill",
+      "bg": "toon_grlret"
+     }
+    ]
+   },
+   "seen": {
+    "grill": "grill09"
+   },
+   "figurative": [
+    "dad"
+   ]
+  },
+  {
+   "id": "s2",
+   "narration": "It's from 2009. There's still a steak on it.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_grltag",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "IT'S FROM",
+      "hi": "2009",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "smug"
+       }
+      ],
+      "on": "2009",
+      "bg": "toon_grltag",
+      "insert": "grill09"
+     },
+     {
+      "head": "THERE'S STILL",
+      "hi": "A STEAK ON IT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "smug"
+       }
+      ],
+      "on": "steak",
+      "bg": "toon_grlsteak",
+      "insert": "grill09"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "The cashier says, do you have the receipt? He says, I am the receipt.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_grlask",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "DO YOU HAVE",
+      "hi": "THE RECEIPT?",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "cross_arms",
+        "mood": "smug"
+       }
+      ],
+      "on": "receipt",
+      "bg": "toon_grlask",
+      "shows": "checkout"
+     },
+     {
+      "head": "I AM",
+      "hi": "THE RECEIPT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "flex",
+        "mood": "smug"
+       }
+      ],
+      "on": "am",
+      "bg": "toon_grlask",
+      "spotlight": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "She gets the manager. He says, I know the owner.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_grlmgr",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "SHE GETS",
+      "hi": "THE MANAGER",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "look",
+        "mood": "bored"
+       }
+      ],
+      "on": "manager",
+      "bg": "toon_grlmgr"
+     },
+     {
+      "head": "I KNOW",
+      "hi": "THE OWNER",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "thumbs_up",
+        "mood": "smug"
+       }
+      ],
+      "on": "know",
+      "bg": "toon_grlmgr",
+      "vista": 1.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "She gets the owner. He says, I knew your father.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_grlown",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "SHE GETS",
+      "hi": "THE OWNER",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "wave",
+        "mood": "smug"
+       }
+      ],
+      "on": "owner",
+      "bg": "toon_grlown"
+     },
+     {
+      "head": "I KNEW",
+      "hi": "YOUR FATHER",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.32,
+        "pose": "pat",
+        "mood": "sad"
+       }
+      ],
+      "on": "father",
+      "bg": "toon_grlcry",
+      "vista": 1.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "The line goes out the door and into Ohio.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_grlline",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE LINE GOES",
+      "hi": "OUT THE DOOR",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.46,
+        "pose": "cross_arms",
+        "mood": "bored"
+       }
+      ],
+      "on": "line",
+      "bg": "toon_grlline",
+      "vista": 1.1
+     },
+     {
+      "head": "AND INTO",
+      "hi": "OHIO",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "bored"
+       }
+      ],
+      "on": "Ohio",
+      "bg": "toon_grlohio",
+      "insert": "actor"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "He's not mad. He's got all day.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_grlday",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "HE'S",
+      "hi": "NOT MAD",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "drink",
+        "mood": "happy",
+        "prop": "coffee"
+       }
+      ],
+      "on": "mad",
+      "bg": "toon_grlday"
+     },
+     {
+      "head": "HE'S GOT",
+      "hi": "ALL DAY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "sit",
+        "mood": "smug",
+        "hat": "sunglasses",
+        "prop": "coffee"
+       }
+      ],
+      "on": "day",
+      "bg": "toon_grlday",
+      "timecard": "6 HOURS LATER"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "So they go to court. The judge wants proof. He has a photo from 2009.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_grlcourt",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THEY GO",
+      "hi": "TO COURT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "smug"
+       }
+      ],
+      "on": "court",
+      "bg": "toon_grlcourt",
+      "stage": "trial:accused"
+     },
+     {
+      "head": "THE JUDGE",
+      "hi": "WANTS PROOF",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "cross_arms",
+        "mood": "smug"
+       }
+      ],
+      "on": "proof",
+      "bg": "toon_grlproof"
+     },
+     {
+      "head": "HE HAS",
+      "hi": "A PHOTO",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "give",
+        "mood": "smug",
+        "prop": "photo"
+       }
+      ],
+      "on": "photo",
+      "bg": "toon_grlproof"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s9",
+   "narration": "That's him, buying the grill. In the same hat.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_grlphoto",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THAT'S HIM",
+      "hi": "BUYING THE GRILL",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "happy"
+       }
+      ],
+      "on": "buying",
+      "bg": "toon_grlphoto",
+      "insert": "polaroid"
+     },
+     {
+      "head": "IN THE",
+      "hi": "SAME HAT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "point",
+        "mood": "smug"
+       }
+      ],
+      "on": "same",
+      "bg": "toon_grlproof"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s10",
+   "narration": "They offer him store credit. He says, cash.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_grlcard",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THEY OFFER HIM",
+      "hi": "STORE CREDIT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "cross_arms",
+        "mood": "bored"
+       }
+      ],
+      "on": "credit",
+      "bg": "toon_grlcard"
+     },
+     {
+      "head": "HE SAYS",
+      "hi": "CASH.",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "stand",
+        "mood": "angry"
+       }
+      ],
+      "on": "cash",
+      "bg": "toon_grlcard",
+      "cam": "face"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s11",
+   "narration": "They don't have that much cash. So they give him the store.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_grlempty",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THEY DON'T HAVE",
+      "hi": "THAT MUCH CASH",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "shrug",
+        "mood": "bored"
+       }
+      ],
+      "on": "much",
+      "bg": "toon_grlempty"
+     },
+     {
+      "head": "SO THEY GIVE HIM",
+      "hi": "THE STORE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "cheer",
+        "mood": "happy",
+        "prop": "store_key"
+       }
+      ],
+      "on": "store",
+      "bg": "toon_grlstore"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s12",
+   "narration": "First day as the owner. A dad walks in. With a lawn mower. No receipt.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_grlfirst",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "FIRST DAY AS",
+      "hi": "THE OWNER",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "flex",
+        "mood": "happy",
+        "outfit": {
+         "kind": "necktie",
+         "c1": "#d6262e"
+        }
+       }
+      ],
+      "on": "First",
+      "bg": "toon_grlfirst"
+     },
+     {
+      "head": "A DAD",
+      "hi": "WALKS IN",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.26,
+        "pose": "look",
+        "mood": "confused",
+        "outfit": {
+         "kind": "necktie",
+         "c1": "#d6262e"
+        }
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "x": 0.74,
+        "pose": "walk",
+        "mood": "smug",
+        "path": [
+         [
+          0.86,
+          -1.3
+         ],
+         [
+          0.74,
+          0
+         ]
+        ]
+       }
+      ],
+      "on": "walks",
+      "bg": "toon_grlfirst"
+     },
+     {
+      "head": "WITH A",
+      "hi": "LAWN MOWER",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.2,
+        "pose": "recoil",
+        "mood": "shock",
+        "outfit": {
+         "kind": "necktie",
+         "c1": "#d6262e"
+        }
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "x": 0.8,
+        "pose": "point",
+        "mood": "smug"
+       }
+      ],
+      "on": "mower",
+      "bg": "toon_grlmower"
+     },
+     {
+      "head": "NO",
+      "hi": "RECEIPT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.2,
+        "pose": "cross_arms",
+        "mood": "angry",
+        "outfit": {
+         "kind": "necktie",
+         "c1": "#d6262e"
+        }
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "x": 0.8,
+        "pose": "cross_arms",
+        "mood": "smug"
+       }
+      ],
+      "on": "No",
+      "bg": "toon_grlmower",
+      "shows": "checkout"
+     }
+    ]
+   },
+   "seen": {
+    "mower": "lawn_mower"
+   }
+  },
+  {
+   "id": "s13",
+   "narration": "They look at each other. For nine hours.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_grlfirst",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THEY LOOK AT",
+      "hi": "EACH OTHER",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.27,
+        "pose": "cross_arms",
+        "mood": "angry",
+        "outfit": {
+         "kind": "necktie",
+         "c1": "#d6262e"
+        }
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "x": 0.73,
+        "pose": "cross_arms",
+        "mood": "angry"
+       }
+      ],
+      "on": "look",
+      "bg": "toon_grlfirst",
+      "lines": "focus"
+     },
+     {
+      "head": "FOR NINE",
+      "hi": "HOURS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.27,
+        "pose": "stand",
+        "mood": "angry",
+        "outfit": {
+         "kind": "necktie",
+         "c1": "#d6262e"
+        }
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "x": 0.73,
+        "pose": "stand",
+        "mood": "angry"
+       }
+      ],
+      "on": "nine",
+      "bg": "toon_grlfirst",
+      "timecard": "9 HOURS LATER",
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s14",
+   "narration": "Then he nods. He takes it. Because that's how it works for—",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_grlfirst",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THEN",
+      "hi": "HE NODS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.27,
+        "pose": "thumbs_up",
+        "mood": "smug",
+        "outfit": {
+         "kind": "necktie",
+         "c1": "#d6262e"
+        }
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "x": 0.73,
+        "pose": "thumbs_up",
+        "mood": "smug"
+       }
+      ],
+      "on": "nods",
+      "bg": "toon_grlfirst"
+     },
+     {
+      "head": "HE",
+      "hi": "TAKES IT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "handshake",
+        "mood": "happy",
+        "outfit": {
+         "kind": "necktie",
+         "c1": "#d6262e"
+        }
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "x": 0.7,
+        "pose": "handshake",
+        "mood": "happy"
+       }
+      ],
+      "on": "takes",
+      "bg": "toon_grlmower"
+     },
+     {
+      "head": "THAT'S HOW",
+      "hi": "IT WORKS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.24,
+        "pose": "cross_arms",
+        "mood": "smug",
+        "outfit": {
+         "kind": "necktie",
+         "c1": "#d6262e"
+        }
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "x": 0.76,
+        "pose": "cross_arms",
+        "mood": "smug"
+       }
+      ],
+      "on": "works",
+      "bg": "toon_grlmower",
+      "nudge": false
+     }
+    ]
+   }
+  }
+ ],
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal",
+ "comment_hook": "«I am the receipt»: es para etiquetar a tu padre; al fondo la cola llega a Ohio",
+ "tune": "tango",
+ "prueba": true,
+ "lane": "test"
+}

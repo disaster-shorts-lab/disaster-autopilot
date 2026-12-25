@@ -1,0 +1,703 @@
+{
+ "episode_id": "2026-12-26-what-day-01-en",
+ "title": "In This Town, It's Been Thursday For 6 Days",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "comedy",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "karaoke",
+ "loop": true,
+ "experiment": "«En este pueblo todos… menos tú» con la semana muerta de Navidad (lo que se comparte estos días); historia nuestra",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "loop",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "comedy",
+  "topic": "us_satire",
+  "title": "number",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "In your town, nobody knows what day it is. Except you.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_daytown",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "NOBODY KNOWS",
+      "hi": "WHAT DAY IT IS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "shrug",
+        "mood": "shock",
+        "prop": "calendar"
+       }
+      ],
+      "on": "nobody",
+      "bg": "toon_daytown",
+      "vista": 1.0
+     },
+     {
+      "head": "EXCEPT",
+      "hi": "YOU",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "cheer",
+        "mood": "smug",
+        "prop": "calendar"
+       }
+      ],
+      "on": "Except",
+      "bg": "toon_daysqr"
+     }
+    ]
+   },
+   "seen": {
+    "day": "actor"
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "It's the week after Christmas. Breakfast is cheese. Dinner is cheese.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_dayroom",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE WEEK AFTER",
+      "hi": "CHRISTMAS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stretch",
+        "mood": "bored"
+       }
+      ],
+      "on": "week",
+      "bg": "toon_dayroom"
+     },
+     {
+      "head": "BREAKFAST",
+      "hi": "IS CHEESE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "eat",
+        "mood": "happy",
+        "prop": "cheese"
+       }
+      ],
+      "on": "Breakfast",
+      "bg": "toon_daycheese"
+     },
+     {
+      "head": "DINNER",
+      "hi": "IS CHEESE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "eat",
+        "mood": "bored",
+        "prop": "cheese"
+       }
+      ],
+      "on": "Dinner",
+      "bg": "toon_daycheeseb",
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "They go to work, just in case. In pajamas.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_dayoffice",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THEY GO TO WORK",
+      "hi": "JUST IN CASE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "look",
+        "mood": "confused"
+       }
+      ],
+      "on": "work",
+      "bg": "toon_dayoffice"
+     },
+     {
+      "head": "IN",
+      "hi": "PAJAMAS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "facepalm",
+        "mood": "bored"
+       }
+      ],
+      "on": "pajamas",
+      "bg": "toon_dayoffice2"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "They had a vote. It's Thursday. It's been Thursday for six days.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_dayhall",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THEY HAD",
+      "hi": "A VOTE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "recoil",
+        "mood": "confused"
+       }
+      ],
+      "on": "vote",
+      "bg": "toon_dayhall",
+      "crowd": "vote:8",
+      "crowd_cast": [
+       "pj_dad",
+       "pj_mom",
+       "pj_guy",
+       "pj_gal"
+      ]
+     },
+     {
+      "head": "IT'S",
+      "hi": "THURSDAY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "facepalm",
+        "mood": "shock"
+       }
+      ],
+      "on": "Thursday",
+      "bg": "toon_daythu",
+      "crowd": "cheer:8",
+      "crowd_cast": [
+       "pj_dad",
+       "pj_mom",
+       "pj_guy",
+       "pj_gal"
+      ]
+     },
+     {
+      "head": "THURSDAY FOR",
+      "hi": "SIX DAYS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "shrug",
+        "mood": "confused"
+       }
+      ],
+      "on": "six",
+      "bg": "toon_daysqr",
+      "calendar": [
+       "THU",
+       "THU",
+       "THU"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "Only their jeans know the truth.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_dayjeans",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "ONLY THEIR JEANS",
+      "hi": "KNOW THE TRUTH",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "shock"
+       }
+      ],
+      "on": "jeans",
+      "bg": "toon_dayjeans",
+      "insert": "jeans_pop"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "But you have a calendar. And tomorrow is Monday.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_daycal",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU HAVE",
+      "hi": "A CALENDAR",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "shock"
+       }
+      ],
+      "on": "calendar",
+      "bg": "toon_daycal",
+      "insert": "cal_page"
+     },
+     {
+      "head": "TOMORROW IS",
+      "hi": "MONDAY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "scream",
+        "mood": "scared",
+        "prop": "calendar",
+        "take": "jaw_drop"
+       }
+      ],
+      "on": "Monday",
+      "bg": "toon_daysqr"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "So you tell them. A lady faints. A man eats your calendar.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_daysqr",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "SO YOU",
+      "hi": "TELL THEM",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "scream",
+        "mood": "shock",
+        "prop": "megaphone"
+       }
+      ],
+      "on": "tell",
+      "bg": "toon_daysqr",
+      "crowd": "stare:8",
+      "crowd_cast": [
+       "pj_dad",
+       "pj_mom",
+       "pj_guy",
+       "pj_gal"
+      ]
+     },
+     {
+      "head": "A LADY",
+      "hi": "FAINTS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ],
+      "on": "faints",
+      "bg": "toon_dayfaint"
+     },
+     {
+      "head": "A MAN EATS",
+      "hi": "YOUR CALENDAR",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "plead",
+        "mood": "shock"
+       }
+      ],
+      "on": "eats",
+      "bg": "toon_dayeats"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "They chase you down Main Street.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_daymain",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THEY CHASE YOU",
+      "hi": "DOWN MAIN STREET",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "run",
+        "mood": "scared"
+       }
+      ],
+      "on": "chase",
+      "bg": "toon_daymain",
+      "crowd": "follow:9",
+      "crowd_cast": [
+       "pj_dad",
+       "pj_mom",
+       "pj_guy",
+       "pj_gal"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s9",
+   "narration": "They put you on trial. The judge says, thirty days.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_daycourt",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THEY PUT YOU",
+      "hi": "ON TRIAL",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "plead",
+        "mood": "scared"
+       }
+      ],
+      "on": "trial",
+      "bg": "toon_daycourt",
+      "stage": "trial:accused"
+     },
+     {
+      "head": "THE JUDGE SAYS",
+      "hi": "THIRTY DAYS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ],
+      "on": "thirty",
+      "bg": "toon_daycourt",
+      "stage": "trial:gavel"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s10",
+   "narration": "You ask, starting when? Nobody knows.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_daycourt",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "STARTING",
+      "hi": "WHEN?",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "point",
+        "mood": "smug"
+       }
+      ],
+      "on": "starting",
+      "bg": "toon_daycourt"
+     },
+     {
+      "head": "NOBODY",
+      "hi": "KNOWS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "cross_arms",
+        "mood": "smug"
+       }
+      ],
+      "on": "Nobody",
+      "bg": "toon_daycourt2"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s11",
+   "narration": "So they let you go.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_daysteps",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "SO THEY",
+      "hi": "LET YOU GO",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ],
+      "on": "let",
+      "bg": "toon_daysteps"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s12",
+   "narration": "You sit on the couch. You have some cheese. It's nice.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_daycouch",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU SIT ON",
+      "hi": "THE COUCH",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "bored"
+       }
+      ],
+      "on": "couch",
+      "bg": "toon_daycouch",
+      "insert": "actor"
+     },
+     {
+      "head": "YOU HAVE SOME",
+      "hi": "CHEESE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "eat",
+        "mood": "love",
+        "prop": "cheese"
+       }
+      ],
+      "on": "cheese",
+      "bg": "toon_daycheese",
+      "fx": "hearts"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s13",
+   "narration": "Your phone rings. It's your boss.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_dayphone",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOUR PHONE",
+      "hi": "RINGS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "confused",
+        "prop": "smartphone"
+       }
+      ],
+      "on": "phone",
+      "bg": "toon_dayphone",
+      "insert": "actor"
+     },
+     {
+      "head": "IT'S YOUR",
+      "hi": "BOSS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "recoil",
+        "mood": "scared",
+        "prop": "smartphone"
+       }
+      ],
+      "on": "boss",
+      "bg": "toon_dayboss",
+      "call": "BOSS"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s14",
+   "narration": "You put the phone in the ham. And you can't remember why, because",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_dayham",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE PHONE GOES",
+      "hi": "IN THE HAM",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "smug"
+       }
+      ],
+      "on": "ham",
+      "bg": "toon_dayham",
+      "insert": "ham_phone"
+     },
+     {
+      "head": "YOU CAN'T",
+      "hi": "REMEMBER WHY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "shrug",
+        "mood": "confused",
+        "hat": "nightcap",
+        "prop": "cheese"
+       }
+      ],
+      "on": "remember",
+      "bg": "toon_dayroom",
+      "nudge": false
+     }
+    ]
+   }
+  }
+ ],
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal",
+ "comment_hook": "¿Qué día es hoy? (respuestas falsas); al final él también lleva el gorro de dormir del pueblo",
+ "tune": "humo",
+ "prueba": true,
+ "lane": "test"
+}

@@ -1,0 +1,790 @@
+{
+ "episode_id": "2026-12-26-left-cart-01-en",
+ "title": "What If Your Shopping Cart Only Turned Left?",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "comedy",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "karaoke",
+ "loop": true,
+ "experiment": "El carrito con la rueda mala (le ha pasado a todo el mundo) llevado hasta ganar una carrera; historia nuestra con remate en bucle",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "loop",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "comedy",
+  "topic": "us_satire",
+  "title": "what_if",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "You get the cart with the bad wheel. It only turns left.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_lcstart",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "YOU GET THE CART",
+      "hi": "WITH THE BAD WHEEL",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "ride": "cart",
+        "pose": "panic",
+        "mood": "scared"
+       }
+      ],
+      "on": "cart",
+      "bg": "toon_lcstart"
+     },
+     {
+      "head": "IT ONLY",
+      "hi": "TURNS LEFT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "scared"
+       }
+      ],
+      "on": "left",
+      "bg": "toon_lcwheel",
+      "insert": "bad_wheel"
+     }
+    ]
+   },
+   "seen": {
+    "cart": "bad_wheel"
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "You need one thing. Milk. The milk is on the right.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_lcaisle",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU NEED",
+      "hi": "ONE THING",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "ride": "cart",
+        "pose": "point",
+        "mood": "happy"
+       }
+      ],
+      "on": "need",
+      "bg": "toon_lcaisle"
+     },
+     {
+      "head": "",
+      "hi": "MILK",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "love"
+       }
+      ],
+      "on": "Milk",
+      "bg": "toon_lcmilk",
+      "insert": "milk_fridge"
+     },
+     {
+      "head": "THE MILK IS",
+      "hi": "ON THE RIGHT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.26,
+        "ride": "cart",
+        "pose": "point",
+        "mood": "love",
+        "dir": 1
+       }
+      ],
+      "on": "right",
+      "bg": "toon_lcright"
+     }
+    ]
+   },
+   "seen": {
+    "milk": "milk_fridge"
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "So you go left. Into the cans.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_lcgo",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "SO YOU",
+      "hi": "GO LEFT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "ride": "cart",
+        "pose": "panic",
+        "mood": "scared",
+        "dir": -1
+       }
+      ],
+      "on": "left",
+      "bg": "toon_lcgo",
+      "lines": "speed"
+     },
+     {
+      "head": "INTO",
+      "hi": "THE CANS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.62,
+        "ride": "cart",
+        "pose": "scream",
+        "mood": "shock"
+       }
+      ],
+      "on": "cans",
+      "bg": "toon_lccans",
+      "shake": true
+     }
+    ]
+   },
+   "seen": {
+    "cans": "can_pyramid"
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "You go left around the whole store. The sample lady says hi. Three times.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_lcaround",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "LEFT AROUND",
+      "hi": "THE WHOLE STORE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "ride": "cart",
+        "pose": "stand",
+        "mood": "bored",
+        "dir": -1
+       }
+      ],
+      "on": "around",
+      "bg": "toon_lcaround"
+     },
+     {
+      "head": "THE SAMPLE LADY",
+      "hi": "SAYS HI",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "ride": "cart",
+        "pose": "wave",
+        "mood": "happy"
+       }
+      ],
+      "on": "sample",
+      "bg": "toon_lcsample"
+     },
+     {
+      "head": "THREE",
+      "hi": "TIMES",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "ride": "cart",
+        "pose": "eat",
+        "mood": "bored",
+        "prop": "cheese"
+       }
+      ],
+      "on": "Three",
+      "bg": "toon_lcsample",
+      "panels": 3
+     }
+    ]
+   },
+   "seen": {
+    "lady": "actor"
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "You go left out the door, and left on Main Street.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_lcdoor",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "LEFT OUT",
+      "hi": "THE DOOR",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "ride": "cart",
+        "pose": "panic",
+        "mood": "scared",
+        "path": [
+         [
+          0.5,
+          -1.4
+         ],
+         [
+          0.5,
+          0.2
+         ]
+        ]
+       }
+      ],
+      "on": "door",
+      "bg": "toon_lcdoor"
+     },
+     {
+      "head": "LEFT ON",
+      "hi": "MAIN STREET",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "ride": "cart",
+        "pose": "scream",
+        "mood": "scared",
+        "dir": -1
+       }
+      ],
+      "on": "Main",
+      "bg": "toon_lcmain"
+     }
+    ]
+   },
+   "seen": {
+    "door": "auto_door"
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "You pass your own house. It's on the right.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_lchouse",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU PASS YOUR",
+      "hi": "OWN HOUSE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.4,
+        "ride": "cart",
+        "pose": "stand",
+        "mood": "shock",
+        "path": [
+         [
+          0.72,
+          0
+         ],
+         [
+          0.3,
+          0
+         ]
+        ]
+       }
+      ],
+      "on": "house",
+      "bg": "toon_lchouse"
+     },
+     {
+      "head": "IT'S ON",
+      "hi": "THE RIGHT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "ride": "cart",
+        "pose": "plead",
+        "mood": "cry"
+       }
+      ],
+      "on": "right",
+      "bg": "toon_lchouse2"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "You pass a cow. She's on the right, too.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_lccow",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU PASS",
+      "hi": "A COW",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.4,
+        "ride": "cart",
+        "pose": "stand",
+        "mood": "bored",
+        "path": [
+         [
+          0.72,
+          0
+         ],
+         [
+          0.3,
+          0
+         ]
+        ]
+       }
+      ],
+      "on": "cow",
+      "bg": "toon_lccow"
+     },
+     {
+      "head": "SHE'S ON THE",
+      "hi": "RIGHT, TOO",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.26,
+        "ride": "cart",
+        "pose": "shrug",
+        "mood": "bored"
+       }
+      ],
+      "on": "too",
+      "bg": "toon_lccow2"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "Then you go left onto a race track. And on a race track, everybody turns left.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_lctrack",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "ONTO A",
+      "hi": "RACE TRACK",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "ride": "cart",
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ],
+      "on": "onto",
+      "bg": "toon_lctrack"
+     },
+     {
+      "head": "AND ON A",
+      "hi": "RACE TRACK",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "ride": "cart",
+        "pose": "look",
+        "mood": "confused"
+       }
+      ],
+      "on": "And",
+      "bg": "toon_lctrack"
+     },
+     {
+      "head": "EVERYBODY",
+      "hi": "TURNS LEFT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "happy"
+       }
+      ],
+      "on": "everybody",
+      "bg": "toon_lcoval",
+      "insert": "oval_track"
+     }
+    ]
+   },
+   "figurative": [
+    "turns left"
+   ]
+  },
+  {
+   "id": "s9",
+   "narration": "You're finally normal.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_lcnorm",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU'RE FINALLY",
+      "hi": "NORMAL",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "ride": "cart",
+        "pose": "stand",
+        "mood": "love",
+        "dir": -1,
+        "hat": "sunglasses"
+       }
+      ],
+      "on": "normal",
+      "bg": "toon_lcnorm"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s10",
+   "narration": "You pass one car. You pass them all. You win by nine laps. In a shopping cart.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_lcpass",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU PASS",
+      "hi": "ONE CAR",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "ride": "cart",
+        "pose": "wave",
+        "mood": "smug",
+        "dir": -1,
+        "hat": "sunglasses"
+       }
+      ],
+      "on": "one",
+      "bg": "toon_lcpass"
+     },
+     {
+      "head": "YOU PASS",
+      "hi": "THEM ALL",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "ride": "cart",
+        "pose": "cheer",
+        "mood": "happy",
+        "dir": -1,
+        "hat": "sunglasses"
+       }
+      ],
+      "on": "all",
+      "bg": "toon_lcall",
+      "lines": "speed"
+     },
+     {
+      "head": "YOU WIN BY",
+      "hi": "NINE LAPS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "ride": "cart",
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ],
+      "on": "win",
+      "bg": "toon_lcwin",
+      "fx": "fireworks",
+      "crowd": "cheer:8"
+     },
+     {
+      "head": "IN A",
+      "hi": "SHOPPING CART",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "ride": "cart",
+        "pose": "flex",
+        "mood": "smug",
+        "prop": "trophy"
+       }
+      ],
+      "on": "shopping",
+      "bg": "toon_lcwin"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s11",
+   "narration": "And the winner gets a bottle of milk.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_lcpod",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE WINNER GETS",
+      "hi": "A BOTTLE OF MILK",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "ride": "cart",
+        "mood": "shock"
+       }
+      ],
+      "on": "bottle",
+      "bg": "toon_lcpod",
+      "insert": "milk_trophy"
+     }
+    ]
+   },
+   "seen": {
+    "bottle": "milk_trophy",
+    "milk": "milk_trophy"
+   }
+  },
+  {
+   "id": "s12",
+   "narration": "You did it. You got the milk.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_lcdid",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU",
+      "hi": "DID IT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "ride": "cart",
+        "pose": "cheer",
+        "mood": "cry",
+        "prop": "milk_bottle"
+       }
+      ],
+      "on": "did",
+      "bg": "toon_lcdid"
+     },
+     {
+      "head": "YOU GOT",
+      "hi": "THE MILK",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "ride": "cart",
+        "pose": "drink",
+        "mood": "love",
+        "prop": "milk_bottle"
+       }
+      ],
+      "on": "milk",
+      "bg": "toon_lcdid",
+      "fx": "hearts"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s13",
+   "narration": "Then you get a text. And eggs.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_lcdid",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THEN YOU",
+      "hi": "GET A TEXT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "ride": "cart",
+        "pose": "look",
+        "mood": "scared",
+        "prop": "smartphone"
+       }
+      ],
+      "on": "text",
+      "bg": "toon_lcdid"
+     },
+     {
+      "head": "AND",
+      "hi": "EGGS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "ride": "cart",
+        "pose": "recoil",
+        "mood": "shock",
+        "prop": "smartphone"
+       }
+      ],
+      "on": "eggs",
+      "bg": "toon_lcdid",
+      "texts": [
+       {
+        "from": "MOM",
+        "msg": "AND EGGS"
+       }
+      ]
+     }
+    ]
+   },
+   "seen": {
+    "eggs": "texts"
+   }
+  },
+  {
+   "id": "s14",
+   "narration": "So you go back to the store, and",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_lcback",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "SO YOU GO BACK",
+      "hi": "TO THE STORE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "ride": "cart",
+        "pose": "stand",
+        "mood": "sad",
+        "dir": -1
+       }
+      ],
+      "on": "back",
+      "bg": "toon_lcback",
+      "time_of_day": "sunset",
+      "nudge": false
+     }
+    ]
+   }
+  }
+ ],
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal",
+ "comment_hook": "¿Siempre te toca a ti ese carrito?; ganar la leche en una carrera y que falten los huevos",
+ "tune": "carrera"
+}

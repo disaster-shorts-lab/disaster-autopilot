@@ -1,0 +1,861 @@
+{
+ "episode_id": "2026-12-26-other-moms-box-01-en",
+ "title": "Your Mom Found Another Mom's Tupperware (Part 2)",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "comedy",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "karaoke",
+ "loop": true,
+ "experiment": "Segunda parte de la familia equivocada: el táper contado como una infidelidad; historia y sitios nuestros",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "loop",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "comedy",
+  "topic": "us_satire",
+  "title": "number",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "Your mom finds another mom's Tupperware. Blue lid. Hers are red.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_lidkit",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "YOUR MOM FOUND",
+      "hi": "ANOTHER MOM'S BOX",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "recoil",
+        "mood": "scared"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.74,
+        "pose": "give",
+        "mood": "angry",
+        "prop": "lid_box"
+       }
+      ],
+      "on": "another",
+      "bg": "toon_lidkit"
+     },
+     {
+      "head": "BLUE",
+      "hi": "LID",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "scared"
+       }
+      ],
+      "on": "Blue",
+      "bg": "toon_lidblue",
+      "insert": "lid_shelf"
+     },
+     {
+      "head": "HERS",
+      "hi": "ARE RED",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "scared"
+       }
+      ],
+      "on": "Hers",
+      "bg": "toon_lidred",
+      "insert": "lid_shelf"
+     }
+    ]
+   },
+   "seen": {
+    "lid": "lid_shelf"
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "She says, who is she? You say, just the neighbor. It was one ham.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_lidkit",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "WHO",
+      "hi": "IS SHE?",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "clench",
+        "mood": "scared"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.74,
+        "pose": "cross_arms",
+        "mood": "angry",
+        "prop": "lid_box"
+       }
+      ],
+      "on": "who",
+      "bg": "toon_lidkit"
+     },
+     {
+      "head": "JUST THE",
+      "hi": "NEIGHBOR",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "plead",
+        "mood": "scared"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.74,
+        "pose": "cross_arms",
+        "mood": "angry"
+       }
+      ],
+      "on": "neighbor",
+      "bg": "toon_lidkit"
+     },
+     {
+      "head": "IT WAS",
+      "hi": "ONE HAM",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "shrug",
+        "mood": "scared",
+        "prop": "ham"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.74,
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ],
+      "on": "ham",
+      "bg": "toon_lidkit"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "She smells your shirt. Meatloaf. Not her meatloaf.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_lidkit",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "SHE SMELLS",
+      "hi": "YOUR SHIRT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.36,
+        "pose": "stand",
+        "mood": "scared"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.68,
+        "pose": "whisper",
+        "mood": "angry"
+       }
+      ],
+      "on": "smells",
+      "bg": "toon_lidkit"
+     },
+     {
+      "head": "",
+      "hi": "MEATLOAF",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "clench",
+        "mood": "scared"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.74,
+        "pose": "recoil",
+        "mood": "shock",
+        "take": "jaw_drop"
+       }
+      ],
+      "on": "Meatloaf",
+      "bg": "toon_lidkit"
+     },
+     {
+      "head": "NOT HER",
+      "hi": "MEATLOAF",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "facepalm",
+        "mood": "sad"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.74,
+        "pose": "cover",
+        "mood": "cry"
+       }
+      ],
+      "on": "Not",
+      "bg": "toon_lidkit",
+      "grade": "sad"
+     }
+    ]
+   },
+   "figurative": [
+    "meatloaf"
+   ]
+  },
+  {
+   "id": "s4",
+   "narration": "So she hires a detective. He has pictures. It's you, at another woman's table. Having seconds.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_liddet",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "SHE HIRES",
+      "hi": "A DETECTIVE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.28,
+        "pose": "give",
+        "mood": "angry",
+        "prop": "cash"
+       }
+      ],
+      "on": "hires",
+      "bg": "toon_liddet"
+     },
+     {
+      "head": "HE HAS",
+      "hi": "PICTURES",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "scared"
+       }
+      ],
+      "on": "pictures",
+      "bg": "toon_lidcork",
+      "insert": "cork_board"
+     },
+     {
+      "head": "AT ANOTHER",
+      "hi": "WOMAN'S TABLE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "scared"
+       }
+      ],
+      "on": "table",
+      "bg": "toon_lidpol",
+      "insert": "polaroid"
+     },
+     {
+      "head": "HAVING",
+      "hi": "SECONDS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "hide",
+        "mood": "scared"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.74,
+        "pose": "cover",
+        "mood": "cry"
+       }
+      ],
+      "on": "seconds",
+      "bg": "toon_lidkit"
+     }
+    ]
+   },
+   "seen": {
+    "pictures": "cork_board",
+    "table": "polaroid"
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "Your dad can't even look at you.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_liddad",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "DAD CAN'T EVEN",
+      "hi": "LOOK AT YOU",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "plead",
+        "mood": "cry"
+       }
+      ],
+      "on": "look",
+      "bg": "toon_liddad"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "Now you're all on a talk show. The other mom walks out. Chairs fly.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_lidtalk",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU'RE ALL ON",
+      "hi": "A TALK SHOW",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "wave",
+        "mood": "scared"
+       }
+      ],
+      "on": "talk",
+      "bg": "toon_lidtalk"
+     },
+     {
+      "head": "THE OTHER MOM",
+      "hi": "WALKS OUT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "shock"
+       }
+      ],
+      "on": "other",
+      "bg": "toon_lidother",
+      "insert": "actor"
+     },
+     {
+      "head": "CHAIRS",
+      "hi": "FLY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "hide",
+        "mood": "scared"
+       }
+      ],
+      "on": "Chairs",
+      "bg": "toon_lidchair",
+      "shake": true
+     }
+    ]
+   },
+   "figurative": [
+    "walks out"
+   ]
+  },
+  {
+   "id": "s7",
+   "narration": "It goes to court. Both moms want you for Thanksgiving.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_lidcourt",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "IT GOES",
+      "hi": "TO COURT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "scared"
+       }
+      ],
+      "on": "court",
+      "bg": "toon_lidcourt",
+      "stage": "trial:accused"
+     },
+     {
+      "head": "BOTH MOMS",
+      "hi": "WANT YOU",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "scream",
+        "mood": "scared"
+       }
+      ],
+      "on": "Both",
+      "bg": "toon_lidpull",
+      "vista": 1.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "The judge asks, who makes the better ham? You take too long to answer.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_lidjudge",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "WHO MAKES THE",
+      "hi": "BETTER HAM?",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "scared"
+       }
+      ],
+      "on": "better",
+      "bg": "toon_lidjudge",
+      "insert": "actor",
+      "shows": "trial"
+     },
+     {
+      "head": "YOU TAKE",
+      "hi": "TOO LONG",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "think",
+        "mood": "scared"
+       }
+      ],
+      "on": "long",
+      "bg": "toon_lidwait",
+      "timecard": "4 MINUTES LATER"
+     }
+    ]
+   },
+   "seen": {
+    "ham": "actor"
+   }
+  },
+  {
+   "id": "s9",
+   "narration": "So he orders shared custody.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_lidcust",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "SO HE ORDERS",
+      "hi": "SHARED CUSTODY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.36,
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ],
+      "on": "shared",
+      "bg": "toon_lidcust",
+      "stamp": "CUSTODY"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s10",
+   "narration": "You pack a little bag. You walk nine feet.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_lidbag",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU PACK",
+      "hi": "A LITTLE BAG",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "wave",
+        "mood": "sad",
+        "prop": "bag"
+       }
+      ],
+      "on": "bag",
+      "bg": "toon_lidbag"
+     },
+     {
+      "head": "YOU WALK",
+      "hi": "NINE FEET",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "walk",
+        "mood": "bored",
+        "prop": "bag",
+        "path": [
+         [
+          0.3,
+          0
+         ],
+         [
+          0.66,
+          0
+         ]
+        ]
+       }
+      ],
+      "on": "nine",
+      "bg": "toon_lidnine",
+      "vista": 1.16
+     }
+    ]
+   }
+  },
+  {
+   "id": "s11",
+   "narration": "Two dinners. Two birthdays. Best year of your life.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_liddin",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "TWO",
+      "hi": "DINNERS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "eat",
+        "mood": "love",
+        "prop": "drumstick"
+       }
+      ],
+      "on": "dinners",
+      "bg": "toon_liddin"
+     },
+     {
+      "head": "TWO",
+      "hi": "BIRTHDAYS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "cheer",
+        "mood": "happy",
+        "hat": "party"
+       }
+      ],
+      "on": "birthdays",
+      "bg": "toon_lidbday"
+     },
+     {
+      "head": "BEST YEAR OF",
+      "hi": "YOUR LIFE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "dance",
+        "mood": "love"
+       }
+      ],
+      "on": "Best",
+      "bg": "toon_lidyear",
+      "fx": "hearts"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s12",
+   "narration": "Then you come home early. There's a guy in your chair.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_lidhome",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU COME HOME",
+      "hi": "EARLY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "walk",
+        "mood": "happy",
+        "prop": "bag"
+       }
+      ],
+      "on": "home",
+      "bg": "toon_lidhome",
+      "door": "enter"
+     },
+     {
+      "head": "A GUY IN",
+      "hi": "YOUR CHAIR",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "shock"
+       }
+      ],
+      "on": "guy",
+      "bg": "toon_lidguy",
+      "insert": "actor"
+     }
+    ]
+   },
+   "seen": {
+    "home": "family_photos",
+    "chair": "armchair"
+   }
+  },
+  {
+   "id": "s13",
+   "narration": "It's Gary. He's having seconds.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_lidgary",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "IT'S",
+      "hi": "GARY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "shock"
+       }
+      ],
+      "on": "Gary",
+      "bg": "toon_lidgary",
+      "insert": "actor"
+     },
+     {
+      "head": "HE'S HAVING",
+      "hi": "SECONDS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "recoil",
+        "mood": "shock",
+        "take": "jaw_drop"
+       }
+      ],
+      "on": "seconds",
+      "bg": "toon_lidwho"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s14",
+   "narration": "You say, who is he? Mom opens the fridge to change the subject, and that's when",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_lidwho",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "WHO",
+      "hi": "IS HE?",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "point",
+        "mood": "angry"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.74,
+        "pose": "shrug",
+        "mood": "scared"
+       }
+      ],
+      "on": "who",
+      "bg": "toon_lidwho"
+     },
+     {
+      "head": "MOM OPENS",
+      "hi": "THE FRIDGE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.2,
+        "pose": "cross_arms",
+        "mood": "angry"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "point",
+        "mood": "scared"
+       }
+      ],
+      "on": "fridge",
+      "bg": "toon_lidend"
+     },
+     {
+      "head": "AND THAT'S",
+      "hi": "WHEN",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "shock"
+       }
+      ],
+      "on": "when",
+      "bg": "toon_lidend2",
+      "insert": "lid_fridge",
+      "nudge": false
+     }
+    ]
+   },
+   "figurative": [
+    "opens"
+   ]
+  }
+ ],
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal",
+ "comment_hook": "¿Quién hace mejor el jamón, tu madre o la vecina?; Gary es el nieto que nunca iba a ver a la vecina",
+ "tune": "tango"
+}

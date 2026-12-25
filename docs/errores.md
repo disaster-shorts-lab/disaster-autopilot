@@ -227,3 +227,12 @@ vídeo por bueno, repasar la lista entera.
 | 25-12 | «HE BRINGS HIS RECLINER» y salía una sillita de comedor; en el bar, el parque y el jardín, la misma silla | `Seats.ts` (`seatNamed`, `seatKind`, `buildSeat`) |
 | 25-12 | «THE MANAGER SCANS MY CARD»: el corte al objeto con dos metía media cara de cada uno por los bordes | `InfoScene.duoNow` |
 | 25-12 | La nevera abierta tenía dentro una bola y dos tubos; los nueve helicópteros eran huevos de colores; el barco de la Marina, una caja con ruedas | `Pieces9.openFridge/warship`, `Pieces3.chopper` en `chopper_fleet` |
+| 26-12 | El calendario y el cartel del `insert` desaparecían a los 1,1 s: la regla de «letrero bajo el titular» escondía justo lo que se enseñaba | `Toon3D` (`shownPiece`); `test_mejoras_26dic` |
+| 26-12 | El juez desaparecía al acercarse la cámara en `trial:gavel`: `camBlockers` contaba toda la acción como una sola pieza | `Stage3D` (`userData.split`) |
+| 26-12 | Fotograma 0 en blanco y negro si el primer gesto era una caída: el golpe de impacto salía antes que la imagen | `Toon3D` (`opening` → `LookIn.calm`) |
+| 26-12 | En el público de la carrera, una pierna salía por delante de la falda al saltar | `Skirt.ts` (`drapedSkirt`) |
+| 26-12 | «HANDS UP!» y los dos policías señalaban hacia fuera del plano; él, flotando con los pies en el aire | `KitSets.actor` (señala hacia él), postura `hands_up` |
+| 26-12 | La primera viñeta de `panels` cortaba la cara por la boca | `InfoScene` (viñeta centrada en la cabeza) |
+| 26-12 | La vista previa se quedaba con la hoja vieja sin decir nada: cada fotograma dejaba un Chrome de 500 MB y el sistema lo mataba | `tools/stills.mjs` (navegador nuevo cada 4 fotogramas, empaquetado aparte) |
+| 26-12 | El plan podía elegir una opción retirada si había ganado en las pruebas | `experiments.plan` |
+

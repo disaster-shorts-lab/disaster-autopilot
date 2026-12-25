@@ -1,0 +1,933 @@
+{
+ "episode_id": "2026-12-26-straight-line-01-en",
+ "title": "POV: You Bet You Could Walk Home In A Straight Line",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "comedy",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "karaoke",
+ "loop": true,
+ "experiment": "Segunda parte del borracho que corre al siguiente bar (el que mejor va en TikTok); misma construcción, sitios y remate nuevos",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "loop",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "comedy",
+  "topic": "us_satire",
+  "title": "pov",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "You're so drunk you can't walk straight.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_slbar",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "SO DRUNK YOU",
+      "hi": "CAN'T WALK",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "fall",
+        "mood": "happy",
+        "prop": "beer_mug"
+       }
+      ],
+      "on": "drunk",
+      "bg": "toon_slbar"
+     },
+     {
+      "head": "SO DRUNK YOU",
+      "hi": "CAN'T WALK",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "walk",
+        "mood": "happy",
+        "prop": "beer_mug",
+        "path": [
+         [
+          0.32,
+          -0.3
+         ],
+         [
+          0.62,
+          0.1
+         ],
+         [
+          0.42,
+          0.2
+         ],
+         [
+          0.5,
+          0.3
+         ]
+        ]
+       }
+      ],
+      "on": "straight",
+      "bg": "toon_slbar"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "Your buddies laugh. So you bet you can walk home. In one straight line.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_slbar",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOUR BUDDIES",
+      "hi": "LAUGH",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "cross_arms",
+        "mood": "angry"
+       }
+      ],
+      "on": "laugh",
+      "bg": "toon_slbar"
+     },
+     {
+      "head": "YOU BET YOU CAN",
+      "hi": "WALK HOME",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "point",
+        "mood": "smug"
+       }
+      ],
+      "on": "bet",
+      "bg": "toon_slbet"
+     },
+     {
+      "head": "IN ONE",
+      "hi": "STRAIGHT LINE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "flex",
+        "mood": "smug"
+       }
+      ],
+      "on": "line",
+      "bg": "toon_slbet",
+      "lines": "focus"
+     }
+    ]
+   },
+   "seen": {
+    "home": "straight_line"
+   },
+   "figurative": [
+    "walk"
+   ]
+  },
+  {
+   "id": "s3",
+   "narration": "Home is eleven miles that way. Through the wall.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_slsign",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "HOME IS",
+      "hi": "11 MILES THAT WAY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "point",
+        "mood": "smug"
+       }
+      ],
+      "on": "eleven",
+      "bg": "toon_slsign"
+     },
+     {
+      "head": "THROUGH",
+      "hi": "THE WALL",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "walk",
+        "mood": "happy",
+        "path": [
+         [
+          0.5,
+          -2.2
+         ],
+         [
+          0.5,
+          0.3
+         ]
+        ]
+       }
+      ],
+      "on": "wall",
+      "bg": "toon_slburst",
+      "shake": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "You walk through a kitchen. You take a taco.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_slkitch",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THROUGH",
+      "hi": "A KITCHEN",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.42,
+        "pose": "walk",
+        "mood": "happy",
+        "path": [
+         [
+          0.42,
+          -2.5
+         ],
+         [
+          0.42,
+          0.1
+         ]
+        ]
+       }
+      ],
+      "on": "kitchen",
+      "bg": "toon_slkitch"
+     },
+     {
+      "head": "YOU TAKE",
+      "hi": "A TACO",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "eat",
+        "mood": "love",
+        "prop": "taco"
+       }
+      ],
+      "on": "taco",
+      "bg": "toon_sltaco"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "You walk through a living room. Right in front of the TV. They yell, move!",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_slliv",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THROUGH",
+      "hi": "A LIVING ROOM",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "walk",
+        "mood": "happy",
+        "prop": "taco",
+        "path": [
+         [
+          0.1,
+          0.1
+         ],
+         [
+          0.7,
+          0.1
+         ]
+        ]
+       }
+      ],
+      "on": "living",
+      "bg": "toon_slliv"
+     },
+     {
+      "head": "IN FRONT OF",
+      "hi": "THE TV",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "eat",
+        "mood": "happy",
+        "prop": "taco"
+       }
+      ],
+      "on": "TV",
+      "bg": "toon_sltv"
+     },
+     {
+      "head": "THEY YELL",
+      "hi": "MOVE!",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "happy"
+       }
+      ],
+      "on": "move",
+      "bg": "toon_slmove",
+      "insert": "actor"
+     }
+    ]
+   },
+   "seen": {
+    "living": "sofa"
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "You walk through a wedding. Now you're in all the pictures.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_slwed",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THROUGH",
+      "hi": "A WEDDING",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "walk",
+        "mood": "happy",
+        "prop": "taco",
+        "path": [
+         [
+          0.5,
+          -1.6
+         ],
+         [
+          0.5,
+          0
+         ]
+        ]
+       }
+      ],
+      "on": "wedding",
+      "bg": "toon_slwed",
+      "shows": "wedding"
+     },
+     {
+      "head": "YOU'RE IN ALL",
+      "hi": "THE PICTURES",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "happy"
+       }
+      ],
+      "on": "pictures",
+      "bg": "toon_slpics",
+      "insert": "polaroid"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "You walk through a lake. On the bottom.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_sllake",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THROUGH",
+      "hi": "A LAKE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "happy"
+       }
+      ],
+      "on": "lake",
+      "bg": "toon_sllake",
+      "insert": "cap_lake"
+     },
+     {
+      "head": "ON THE",
+      "hi": "BOTTOM",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.4,
+        "pose": "walk",
+        "mood": "bored",
+        "dir": 1
+       }
+      ],
+      "on": "bottom",
+      "bg": "toon_slbottom"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "Then a cop stops you. He says, sir, walk in a straight line.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_slcop",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "A COP",
+      "hi": "STOPS YOU",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "stand",
+        "mood": "happy"
+       },
+       {
+        "type": "mascot",
+        "who": "cop",
+        "x": 0.74,
+        "pose": "point",
+        "mood": "angry"
+       }
+      ],
+      "on": "cop",
+      "bg": "toon_slcop"
+     },
+     {
+      "head": "SIR, WALK IN A",
+      "hi": "STRAIGHT LINE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "look",
+        "mood": "confused"
+       }
+      ],
+      "on": "walk",
+      "bg": "toon_slsir",
+      "vista": 1.0
+     }
+    ]
+   },
+   "figurative": [
+    "walk in"
+   ]
+  },
+  {
+   "id": "s9",
+   "narration": "You say, what do you think I'm doing?",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_slcop",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "WHAT DO YOU THINK",
+      "hi": "I'M DOING?",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "shrug",
+        "mood": "angry"
+       }
+      ],
+      "on": "think",
+      "bg": "toon_slcop",
+      "cam": "face"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s10",
+   "narration": "So he checks. It's the straightest line he's ever seen. He cries.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_slcheck",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "SO",
+      "hi": "HE CHECKS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "smug"
+       }
+      ],
+      "on": "checks",
+      "bg": "toon_slcheck",
+      "insert": "actor"
+     },
+     {
+      "head": "THE STRAIGHTEST",
+      "hi": "LINE EVER",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "smug"
+       }
+      ],
+      "on": "straightest",
+      "bg": "toon_slline",
+      "insert": "actor"
+     },
+     {
+      "head": "HE",
+      "hi": "CRIES",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "pat",
+        "mood": "happy"
+       }
+      ],
+      "on": "cries",
+      "bg": "toon_slcry"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s11",
+   "narration": "Now you have a police escort.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_slescort",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "A POLICE",
+      "hi": "ESCORT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "walk",
+        "mood": "smug",
+        "dir": 1,
+        "hat": "sunglasses"
+       }
+      ],
+      "on": "escort",
+      "bg": "toon_slescort",
+      "crowd": "follow:6",
+      "crowd_cast": [
+       "h_cop",
+       "h_cop",
+       "h_cop",
+       "h_cop",
+       "h_cop",
+       "h_cop"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s12",
+   "narration": "You walk through one last wall and right into bed. You did it.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_sllast",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "ONE LAST",
+      "hi": "WALL",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "walk",
+        "mood": "happy",
+        "path": [
+         [
+          0.5,
+          -2.4
+         ],
+         [
+          0.5,
+          0.1
+         ]
+        ]
+       }
+      ],
+      "on": "wall",
+      "bg": "toon_sllast",
+      "shake": true
+     },
+     {
+      "head": "RIGHT",
+      "hi": "INTO BED",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "happy"
+       }
+      ],
+      "on": "bed",
+      "bg": "toon_slbedin",
+      "insert": "bed_front"
+     },
+     {
+      "head": "YOU",
+      "hi": "DID IT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "happy"
+       }
+      ],
+      "on": "did",
+      "bg": "toon_sldid",
+      "insert": "bed_front"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s13",
+   "narration": "There's a guy in the bed. It's not your house.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_slguy",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THERE'S A GUY",
+      "hi": "IN THE BED",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "happy"
+       }
+      ],
+      "on": "guy",
+      "bg": "toon_slguy",
+      "insert": "bed_front"
+     },
+     {
+      "head": "IT'S NOT",
+      "hi": "YOUR HOUSE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "scared"
+       }
+      ],
+      "on": "not",
+      "bg": "toon_slscream",
+      "insert": "bed_front",
+      "shake": true
+     }
+    ]
+   },
+   "seen": {
+    "house": "bed_front"
+   }
+  },
+  {
+   "id": "s14",
+   "narration": "The line was perfect. It was the wrong way.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_slmap",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE LINE WAS",
+      "hi": "PERFECT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "shock"
+       }
+      ],
+      "on": "perfect",
+      "bg": "toon_slmap",
+      "insert": "line_map"
+     },
+     {
+      "head": "IT WAS THE",
+      "hi": "WRONG WAY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "recoil",
+        "mood": "shock",
+        "take": "jaw_drop"
+       }
+      ],
+      "on": "wrong",
+      "bg": "toon_slturn"
+     }
+    ]
+   },
+   "seen": {
+    "line": "line_map"
+   }
+  },
+  {
+   "id": "s15",
+   "narration": "You turn around. Eleven miles away, through all the holes, your buddies wave.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_slturn",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU",
+      "hi": "TURN AROUND",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "look",
+        "mood": "confused"
+       }
+      ],
+      "on": "turn",
+      "bg": "toon_slturn"
+     },
+     {
+      "head": "THROUGH ALL",
+      "hi": "THE HOLES",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "shock"
+       }
+      ],
+      "on": "holes",
+      "bg": "toon_slholes",
+      "insert": "hole_tunnel",
+      "cam": "push"
+     },
+     {
+      "head": "YOUR BUDDIES",
+      "hi": "WAVE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "happy"
+       }
+      ],
+      "on": "wave",
+      "bg": "toon_slwave",
+      "insert": "hole_tunnel"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s16",
+   "narration": "So you walk back. They buy you a drink. And that's how",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_slwave",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "SO YOU",
+      "hi": "WALK BACK",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "walk",
+        "mood": "bored",
+        "path": [
+         [
+          0.5,
+          0
+         ],
+         [
+          0.5,
+          -6.5
+         ]
+        ]
+       }
+      ],
+      "on": "walk",
+      "bg": "toon_slwave"
+     },
+     {
+      "head": "THEY BUY YOU",
+      "hi": "A DRINK",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.36,
+        "pose": "drink",
+        "mood": "happy",
+        "prop": "beer_mug"
+       },
+       {
+        "type": "mascot",
+        "who": "mocker",
+        "x": 0.82,
+        "pose": "laugh",
+        "mood": "happy",
+        "prop": "beer_mug"
+       }
+      ],
+      "on": "drink",
+      "bg": "toon_sldrink"
+     },
+     {
+      "head": "AND",
+      "hi": "THAT'S HOW",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "cheer",
+        "mood": "happy",
+        "prop": "beer_mug"
+       }
+      ],
+      "on": "how",
+      "bg": "toon_sldrink",
+      "nudge": false
+     }
+    ]
+   }
+  }
+ ],
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal",
+ "comment_hook": "¿Qué apuesta de borracho sería la parte 3?; el taco le dura todo el camino",
+ "tune": "desfile"
+}

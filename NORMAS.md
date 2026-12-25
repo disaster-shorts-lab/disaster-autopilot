@@ -472,3 +472,21 @@ compartidos y seguidores por vídeo.
   nombra ninguno, el del sitio: silla de oficina en la oficina, taburete en el bar, silla de jardín en el patio, banco en el parque, tronco en el bosque, sillón en el salón.
 - **Con dos en plano no se corta a la mano**: van los dos de cerca (el corte al objeto metía media cara de cada uno por los lados).
 - **Los detalles pequeños pintados encima no llevan línea** (`FoodProps.painted`): fideos de azúcar, hierbas, brillos y manchas; con línea eran rayitas negras.
+
+## 20. Gente y objetos que son parte del sitio (26-12-2026; con esto se montaron los 12 vídeos del 26)
+
+- **`actor` = un personaje de verdad como pieza del sitio** (`["actor", x, z, giro, {"who", "pose", "mood", "near", "prop", "hat", "talk", "y", "s", "heading", "gox", "keep", "focus"}]`): cualquiera del
+  reparto, los vecinos (`n_dad`, `n_mom`…), la familia humana en el canal de Rocco (`h_cop`, `h_mom`, `h_cashier`…), `judge`, `banker`, `owner`, `dave`, `detective`, `possum`, `gary`, `earl` o `hero`. Sirve para
+  poner a seis en un plano sin gastar el hueco del secundario. `near` = a cuántos metros de él (le sigue en cada encuadre); sin `near`, si queda justo detrás se esconde, salvo `keep: true`. En un beat en el
+  que él anda (`path`), los actores van sin `near`. Quien está a su lado y señala, le señala a él.
+- **Filas de gente** («a hundred cops»): 12–14 actores en tres alturas (`y` 0 / 0,5 / 1,0) con `keep: true` llenan el fondo de verdad; un `crowd` en una sala pequeña enseña a cinco.
+- **Él dentro de una pieza** (cama, sofá, cabina, camión): beat con `insert` a la pieza y él como `actor` `hero` dentro (`bed_front` con `cast`, `cockpit`, `truck_cab`, `garbage_truck` con `items`).
+  Un `insert` de más de 2,2 s termina con su reacción.
+- **`vista: 1.0` deja el plano como está**: sin él, un beat largo mete un segundo plano más cerrado que corta lo de los lados. Más de 1 abre.
+- **Él mide otra cosa** (`scale` 0,3–1,6 en la mascota): solo en plano se ve de cerca; con `vista`, al lado de los demás. `up` lo sube a algo (una silla, las manos de otro).
+- **Lo que pasa por detrás** (`scroller`: casas, coches, estanterías, árboles) convierte a quien va quieto en un carrito o en su coche (`ride: "car"`) en alguien que cruza la ciudad.
+- **Manos arriba** (`hands_up`): de pie, codos doblados y palmas abiertas. `hang` es colgarse de algo y le levanta los pies del suelo.
+- **La falda cae sobre las piernas** (`Skirt.ts`, automático): al levantar la rodilla o sentarse, la tela se apoya en el muslo; ninguna pierna atraviesa la falda.
+- **Lo que enseña un `insert` nunca se esconde** (ni por estar bajo el titular ni por estar pegado a la cámara) y el primer fotograma del vídeo nunca lleva el golpe en blanco y negro.
+- Comprobar antes de dar un sitio por bueno: `node cutaway/render/tools/check_sets.mjs --only toon_x` y fotogramas sueltos de CADA beat (`tools/stills.mjs`; con `STILLS_CACHE=<carpeta>` no reempaqueta).
+
