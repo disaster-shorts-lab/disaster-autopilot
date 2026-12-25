@@ -370,7 +370,10 @@ function hideBehind(A: O, k: O, z0: number, eye: [number, number, number]) {
   k.s.updateMatrixWorld(true); const front: O[] = [];
   for (const o of k.s.children as O[]) { if (pics.includes(o) || o.userData.plane || ["person", "plant", "animal"].includes(o.userData.kind)) continue;
     o.traverse((q: O) => { if (!q.isMesh) return; const b = new THREE.Box3().setFromObject(q), s = b.getSize(new THREE.Vector3()); if (b.isEmpty() || s.x > 5 || s.y > 5 || b.max.z < z0 + 0.24 || b.min.z > z0 + (z0 < -5 ? 4 : 1.6)) return; front.push(b); }); }
+  // ni encima de otra cosa colgada (25-12-2026: un cuadro en medio del espejo de la peluquería)
+  const flat: O[] = []; if (has("cel_look")) for (const o of k.s.children as O[]) { if (pics.includes(o) || o.userData.plane || !(o.userData.pieza || o.userData.kind)) continue; o.traverse((q: O) => { if (!q.isMesh) return; const b = new THREE.Box3().setFromObject(q), s = b.getSize(new THREE.Vector3()); if (!b.isEmpty() && s.x < 5 && s.y < 3 && b.min.z < z0 + 0.4 && b.max.z > z0 + 0.1 && b.max.z < z0 + 0.6 && b.max.y > 1.2) flat.push(b); }); }
   for (const o of pics) { const p = new THREE.Box3().setFromObject(o); if (Math.abs(p.max.z - z0) > 0.5) continue; let hit = 0; const n = 7;   // solo los de la pared del fondo
+    if (flat.some((b) => Math.min(b.max.x, p.max.x) - Math.max(b.min.x, p.min.x) > 0.08 && Math.min(b.max.y, p.max.y) - Math.max(b.min.y, p.min.y) > 0.08)) { o.removeFromParent(); continue; }
     for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const X = p.min.x + ((i + 0.5) / n) * (p.max.x - p.min.x), Y = p.min.y + ((j + 0.5) / n) * (p.max.y - p.min.y);
       if (front.some((b) => { if (b.max.z <= p.max.z + 0.02) return false; const u = (b.max.z - eye[2]) / (p.max.z - eye[2]), x = eye[0] + (X - eye[0]) * u, y = eye[1] + (Y - eye[1]) * u; return x > b.min.x && x < b.max.x && y > b.min.y && y < b.max.y; })) hit++; }
     if (hit > 0.12 * n * n) o.removeFromParent(); }

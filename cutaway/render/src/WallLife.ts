@@ -181,5 +181,5 @@ export function nightWindow(k: O, g: THREE.Group, o: { hole?: boolean; snow?: bo
 /** El reloj del kit, con agujas que andan. */
 export const hangClock = (k: O, g: THREE.Group, s: number) => clock.make(k, g, s);
 /** Lo que se cuelga en las paredes de los lados (mirando hacia dentro): cuadros de serie. */
-export const sidePicture = (k: O, g: THREE.Group, s: number) => frame(k, g, 0.74, 0.555, paintingTex(s), s);
+export const sidePicture = (k: O, g: THREE.Group, s: number, w = 0.74, h = 0.555) => frame(k, g, w, h, paintingTex(s), s);
 export const HANGS = { clock, painting, smallPainting, trio, shelf, jars, pans, dishes, mirror, hooks, fish, darts, guitar, pennant, cork, chart, diploma, calendar, extinguisher, firstAid, eyeChart, bones, map, flights, tools, plates, sconce, socks, wanted, letters, moonStars, glassWindow, tv, posterOffice: poster("office"), posterFood: poster("food") };

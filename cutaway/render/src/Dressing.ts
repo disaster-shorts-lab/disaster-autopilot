@@ -19,6 +19,11 @@ const HOME_RUG = ["#7a3a5a", "#e8c8a0"], OFFICE_FIGS: O[] = [{ sit: true }, { ac
 const THEMES: Theme[] = [
   // lo que el sitio ES manda sobre las palabras sueltas de su descripción (24-12-2026)
   { keys: /^(?!.*\blake\b).*\b(living room|bedroom|apartment)\b/i, props: ["plant", "armchair", "bookshelf", "plant"], figs: [{}], rug: HOME_RUG, in: true },
+  // hoja con los 349 interiores (25-12-2026): estantes de refrescos en la barbería y en la tienda de móviles, un árbol dentro del asador, bocas de incendio en Wall Street, una librería en el ascensor
+  { keys: /\bbbq\b|barbecue|smokehouse/i, props: ["table", "plant", "bench", "table"], figs: [{ sit: true, act: "eat" }, { act: "drink" }, { cap: true, act: "eat" }, { phone: true }], rug: null, in: true },
+  { keys: /wall street|trading floor|stock exchange/i, props: ["desk_pc", "plant", "water_cooler", "desk_pc"], figs: [{ phone: true, dress: true }, { dress: true }, { sit: true }], rug: null, in: true },
+  { keys: /\belevator (with|where|car)\b|inside (a|an|the) [a-z ]*elevator|jammed [a-z ]*elevator/i, props: ["plant"], figs: [{ phone: true }, { dress: true }, {}, { dress: true, phone: true }], rug: null, in: true },
+  { keys: /barber|tattoo|\b(tech|phone|pawn|mattress|donut|comic book|video game|jewelry|thrift) (store|shop|parlor)\b|pawnshop/i, props: ["plant", "bench", "plant"], figs: [{ phone: true }, {}, { dress: true }], rug: null, in: true },
   { keys: /courtroom|courthouse|\bjudge bench|\bjury\b/i, props: ["bench", "plant", "bookshelf", "bench"], figs: [{ sit: true }, { dress: true }, { sit: true, dress: true }, {}], rug: ["#6a1a2a", "#e8c07a"], in: true },
   { keys: /police station|\bjail\b|precinct/i, props: ["bench", "plant", "water_cooler", "desk_pc"], figs: [{ sit: true }, {}, { phone: true }], rug: null, in: true },
   { keys: /\bclassroom|\bdaycare|kindergarten|lecture hall/i, props: ["school_desk", "bookshelf", "plant", "school_desk"], figs: [{ sit: true, act: "read" }, { dress: true }, { sit: true }], rug: ["#2a4a8a", "#f2c84a"], in: true },
@@ -279,6 +284,7 @@ function wallDecor(A: O, k: O, b: DressBounds, seed: number, theme = ""): number
     if (busy.some((bx) => bx.intersectsBox(me))) continue;
     const pal = ART[(seed + i) % ART.length], style = (seed + i * 7) % 3;
     const g = k.group(x, y, wallZ); g.userData.air = true; g.name = "cuadro"; g.userData.wallSign = true;   // se quita cuando cae detrás del titular (Toon3D, 23-12-2026)
+    if (has("cel_look") && !theme) { sidePicture(k, g, seed + n * 3 + 2, w, h); busy.push(me); n++; continue; }   // con línea de tinta, como los demás
     k.box(w + 0.08, h + 0.08, 0.04, 0x3a2a1e, 0, 0, 0, 0.01, g);
     const pic = canvasMesh(A, w, h, (c) => {
       if (drawPoster(c, theme, nextPoster(theme, seed + n), pal)) return;   // lo que tendría ese sitio en la pared
@@ -364,7 +370,7 @@ function sideWallDecor(A: O, k: O, b: DressBounds, seed: number, theme = ""): nu
       if (busy.some((bx) => bx.intersectsBox(me))) continue;
       const pal = ART[(seed + i + (side > 0 ? 2 : 0)) % ART.length];
       const g = k.group(wx, y, z); g.userData.air = true; g.name = "cuadro"; g.rotation.y = -side * Math.PI / 2;
-      if (has("cel_look") && !theme) { sidePicture(k, g, seed + n * 3 + 1); busy.push(me); n++; m++; continue; }
+      if (has("cel_look") && !theme) { sidePicture(k, g, seed + n * 3 + 1, w, h); busy.push(me); n++; m++; continue; }
       k.box(w + 0.08, h + 0.08, 0.04, 0x3a2a1e, 0, 0, 0, 0.01, g);
       const pic = canvasMesh(A, w, h, (c) => {
         if (drawPoster(c, theme, nextPoster(theme, seed + n + 2), pal)) return;
