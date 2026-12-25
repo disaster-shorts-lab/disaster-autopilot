@@ -1,0 +1,223 @@
+{
+  "url": "https://www.youtube.com/shorts/q_TJxNua9ds",
+  "slot": "semana-1",
+  "model": "gemini/gemini-3.5-flash",
+  "title": "Raccoon Steals and Shares Cookie",
+  "duration_s": 15.0,
+  "why_viral": "Fast-paced, high-quality 3D animation with strong emotional beats. Combines a mini-heist sequence with an endearing moment of sharing between cute animal characters.",
+  "hook": {
+    "first_seconds": "A fluffy raccoon peers longingly through a bakery window at a giant cookie.",
+    "on_screen_text": "None",
+    "technique": "Visual curiosity and instant cute appeal"
+  },
+  "structure": [
+    {
+      "part": "hook",
+      "t0": 0.0,
+      "t1": 1.0,
+      "what": "Raccoon looks through bakery window at a giant cookie."
+    },
+    {
+      "part": "setup",
+      "t0": 1.0,
+      "t1": 4.0,
+      "what": "Raccoon sneaks inside, grabs cookie, triggering flour chaos."
+    },
+    {
+      "part": "escalation 1",
+      "t0": 4.0,
+      "t1": 6.0,
+      "what": "Raccoon escapes through door and dives to save rolling cookie."
+    },
+    {
+      "part": "payoff",
+      "t0": 6.0,
+      "t1": 9.0,
+      "what": "Raccoon sits down, meets a hungry kitten, and shares half."
+    },
+    {
+      "part": "escalation 2",
+      "t0": 9.0,
+      "t1": 11.0,
+      "what": "Kitten devours piece rapidly, surprising the raccoon."
+    },
+    {
+      "part": "loop",
+      "t0": 11.0,
+      "t1": 15.0,
+      "what": "Both happily enjoy their cookie halves together outside bakery."
+    }
+  ],
+  "shots": [
+    {
+      "t0": 0.0,
+      "t1": 1.0,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Cute 3D raccoon",
+      "where": "Bakery store window at night",
+      "action": "Paws against glass, staring longingly at cookie",
+      "text": "None",
+      "narration": "None",
+      "words": 0,
+      "sound": "Whimsical music, cozy ambient sound",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 1.0,
+      "t1": 4.0,
+      "shot": "medium wide",
+      "camera": "push in",
+      "who": "Raccoon",
+      "where": "Inside bakery kitchen",
+      "action": "Leaps onto table, snatches cookie, flour explodes",
+      "text": "None",
+      "narration": "None",
+      "words": 0,
+      "sound": "Playful music, explosion puff sound",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 4.0,
+      "t1": 5.0,
+      "shot": "wide",
+      "camera": "static",
+      "who": "Raccoon covered in flour",
+      "where": "Outside bakery front door",
+      "action": "Burst out of door surrounded by flour dust",
+      "text": "None",
+      "narration": "None",
+      "words": 0,
+      "sound": "Door burst sound, playful brass cue",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 5.0,
+      "t1": 6.0,
+      "shot": "wide",
+      "camera": "glide right",
+      "who": "Raccoon",
+      "where": "Cobblestone street",
+      "action": "Slides across wet street to stop rolling cookie near drain",
+      "text": "None",
+      "narration": "None",
+      "words": 0,
+      "sound": "Sliding FX, music sting",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 6.0,
+      "t1": 8.0,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Raccoon and tiny orange kitten",
+      "where": "Street outside bakery window",
+      "action": "Kitten approaches begging, raccoon prepares to share",
+      "text": "None",
+      "narration": "None",
+      "words": 0,
+      "sound": "Soft meow sound, heartwarming music",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 8.0,
+      "t1": 9.0,
+      "shot": "medium close",
+      "camera": "static",
+      "who": "Raccoon and kitten",
+      "where": "Street outside bakery window",
+      "action": "Raccoon breaks cookie in half and hands piece to kitten",
+      "text": "None",
+      "narration": "None",
+      "words": 0,
+      "sound": "Cookie snap SFX",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 9.0,
+      "t1": 11.0,
+      "shot": "close",
+      "camera": "push in",
+      "who": "Raccoon and kitten",
+      "where": "Street outside bakery window",
+      "action": "Kitten gobbles cookie intensely while raccoon looks shocked",
+      "text": "None",
+      "narration": "None",
+      "words": 0,
+      "sound": "Munching SFX, comedic sound effect",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 11.0,
+      "t1": 15.0,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Raccoon and kitten",
+      "where": "Street outside bakery window",
+      "action": "Both sit together chewing happily",
+      "text": "None",
+      "narration": "None",
+      "words": 0,
+      "sound": "Upbeat cheerful music loop",
+      "transition_out": "none"
+    }
+  ],
+  "pacing": {
+    "words_per_second": 0.0,
+    "cuts": 7,
+    "avg_shot_s": 1.9,
+    "longest_shot_s": 4.0,
+    "camera_never_still": false,
+    "captions": "None",
+    "voice": "None",
+    "music": "Lighthearted, playful orchestral animation soundtrack"
+  },
+  "characters": [
+    {
+      "role": "hero",
+      "look": "Fluffy, expressive 3D raccoon",
+      "acting": "Sneaky, agile, expressive, caring"
+    },
+    {
+      "role": "victim",
+      "look": "Tiny fluffy orange kitten",
+      "acting": "Cute, eager, fast eater"
+    }
+  ],
+  "locations": [
+    "Night street outside cozy bakery",
+    "Bakery kitchen interior"
+  ],
+  "props_and_gags": [
+    "Giant chocolate chip cookie",
+    "Flour explosion smoke cloud",
+    "Cookie rolling toward storm drain"
+  ],
+  "recreate_needs": {
+    "sets": [
+      "Cozy nighttime European bakery exterior",
+      "Bakery interior prep table"
+    ],
+    "secondary_characters": [
+      "Cute secondary animal companion"
+    ],
+    "props": [
+      "Large oversized food item",
+      "Dough/flour props"
+    ],
+    "effects": [
+      "Flour dust puff effect",
+      "Wet cobblestone reflections"
+    ]
+  },
+  "recipe": [
+    "Start with cute character longing for desired object.",
+    "Execute fast-paced sneaky heist action sequence.",
+    "Include immediate slapstick consequence or explosion.",
+    "Add high-stakes near-loss moment (rolling toward drain).",
+    "Introduce cute surprise companion asking to share.",
+    "Deliver heartwarming turn as protagonist shares food.",
+    "Insert comedic eating visual gag.",
+    "End on warm, happy friendship loop."
+  ]
+}

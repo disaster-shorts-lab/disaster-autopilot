@@ -428,6 +428,21 @@ compartidos y seguidores por vídeo.
 - **El cielo es dibujo** (`Sky.ts`): cada exterior lleva su cielo pintado según la hora (`time_of_day: sunset | night`) y el tiempo (`weather: rain | snow | storm | wind`): sol con
   aros y rayos, sol bajo y grande al atardecer, luna con cráteres y halo, estrellas, nubes de dibujo de seis siluetas, techo de nubes con lluvia o nieve y rayos en zigzag. No
   se dibuja en `NO_ASTRO` (sitios que ya traen su luna o su Tierra). Un exterior nuevo no pone nubes, sol ni luna a mano.
+- **La hora es la que dice la frase** (`engine/daylight.py`, solo): «It's 3 AM», «every night», «the lights go out», «THURSDAY 3:12 AM» en la tarjeta o «6:30 PM» ponen `time_of_day` sin escribirlo, y se mantiene
+  mientras siga ese momento; «the next morning», «later», «now» o un sitio nuevo lo quitan. Lo escrito a mano manda (`"time_of_day": "day"` fuerza el día); `"auto_hour": false` lo apaga.
+- **La casa de noche es azul, con su charco de luz** (`Paint.nightRoom`): penumbra azul, luz cálida a escalones alrededor de quien habla y otra en cada cosa que alumbra (`userData.luz`: lámparas, chimenea, árbol,
+  velas; fría en la tele y la nevera abierta), y por las ventanas la calle de noche con su luna (`WallLife.streetView`; al atardecer, el sol entre los tejados). Lo que da luz (pantallas, tulipas, neones) no se
+  oscurece. `"lights": "off"` en una sala = a oscuras, con la luna dibujando la ventana en el suelo; sale solo si la frase dice que duermen, que se apaga la luz o que va de puntillas. Una casa que su
+  `desc` ya describe de noche («dark kitchen at 3 AM») se ve así sin pedirlo. Nunca bajar todas las luces a la vez: queda marrón barro.
+- **Una casa tiene techo de casa** (`ClayInterior.homeCeiling`): liso, con moldura y plafón; las placas con fluorescentes, solo en oficinas, colegios, tiendas y hospitales. Y tiene ventanas aunque el sitio no las
+- **El móvil de cerca dice lo que cuenta la frase** (`PhoneHand.ts`, pieza `phone_hand` con `insert`): `screen: flash|dead|chat|call|text`; en `chat`, `text` es quién escribe y `msgs` hasta tres mensajes (los suyos con «>» delante); en `call`, `text` es quién llama; en `text`, una o dos palabras grandes (`bg`, el color). La mano y la manga son las del protagonista del canal.
+  pida (`KitSets.homeWindows`; `"windows": false` las quita; los sitios a medida con `dress: false` se quedan como están).
+- **A oscuras, la pantalla del móvil le ilumina la cara** desde abajo (`Cel.screenGlow`, con `prop: "smartphone"`).
+- **La calle de noche está encendida**: cada farola con su cono de luz y su charco en el suelo (`userData.farola`, `Atmos.lampCone`), los escaparates con lo suyo iluminado y su luz en la acera
+  (`Pieces2.shopLight`, `nightLit: "own"`), las casas con las ventanas encendidas. Una calle que su `desc` describe de noche lleva también la luz de la noche, no la del mediodía.
+- **El tiempo también lo dice la frase** (`daylight.weather_of`): «it starts snowing», «in the pouring rain», «a thunderstorm hits». Dentro de una sala con ventanas (`windows: true`) `weather: rain | snow |
+  storm` se ve caer al otro lado del cristal, con la sala más fría y el relámpago entrando; sin ventanas, no.
+- **Un salto de tiempo se ve en el cielo**: con `timecard` en la calle, el sol cruza en arco, las nubes corren y las sombras barren el suelo mientras giran las agujas; la tarjeta lleva el color de la hora que dice.
 - **El tiempo moja y nieva de verdad**: con lluvia, charcos con ondas y salpicones (`Wet.ts`; nunca en arena ni nieve); con `weather: snow` el sitio ENTERO se monta nevado
   (tejados, coches, bancos y pinos con su manto: `Snow.ts`, `FxShapes.firSnow`). Copos, gotas y hojas cercanos a la cámara, pequeños.
 - **El mar es mar** (`Water.ts`): olas, espuma en la orilla, el camino de luz del sol o de la luna y el color de la hora. Charcas y piscinas, igual.
@@ -472,6 +487,28 @@ compartidos y seguidores por vídeo.
   nombra ninguno, el del sitio: silla de oficina en la oficina, taburete en el bar, silla de jardín en el patio, banco en el parque, tronco en el bosque, sillón en el salón.
 - **Con dos en plano no se corta a la mano**: van los dos de cerca (el corte al objeto metía media cara de cada uno por los lados).
 - **Los detalles pequeños pintados encima no llevan línea** (`FoodProps.painted`): fideos de azúcar, hierbas, brillos y manchas; con línea eran rayitas negras.
+- **Ningún sitio básico soso**: aparcamiento, gasolinera, garaje, ferretería, aeropuerto, parque de caravanas, cuarto del bebé, metro, museo, pasillo de instituto, gimnasios y vestuario llevan lo que los
+  identifica dentro del plano vertical. Uno hecho a mano que se quede viejo se sustituye en `kit_places.json` con el mismo nombre y `"remake": true` (conserva su cámara, que usan sus variantes).
+- **En una sala honda, lo suyo entra en el plano** (`KitSets`, `tuckIn` con `seenAt`): en vertical se ven ±2,3 m en medio y ±3,5 al fondo; lo que el sitio tiene más allá se arrima hasta verse entero antes de
+  rellenar con bancos y macetas. Lo pegado a las paredes de los lados y lo que se mueve se queda donde está; `"stay": true` lo fija.
+- **Un sitio estrecho es estrecho** (`"hx"` en el sitio: medio ancho en metros): vagón de metro 2,17; pasillo de instituto 2,85. La cámara no se sale de él.
+- **Un gesto que dura sigue vivo**: nadie se queda en una foto cuando el plano pasa del segundo y medio. Se mira en una tira de tres segundos (ocho fotogramas), no en una foto suelta. Al teléfono habla con la
+  mano libre, se la pone en la cadera o se tapa el otro oído; aburrido en una silla se le cae la cabeza del puño y da un respingo; sin nadie delante boxea de verdad (izquierda, derecha y gancho); «you steal»
+  sin objeto es un zarpazo y al pecho mirando a los lados.
+- **En el suelo se tumba de siete maneras** (`Gestures.WHOLE.lie`, por su ánimo): recostado con la cabeza en la mano, tamborileando si se aburre, rabieta a puñetazos y patadas si llora o se enfada, ovillo si
+  tiene miedo o está triste, roque si le han dado, y despertándose si está confundido. Siempre entero en el cuadro, apoyado y con la cara al público: la cámara baja hasta él (`Framing.lieShot`), y el corte de cerca
+  va a la cara. Con otro de pie, el tumbado va delante y con la cabeza hacia fuera.
+- **Lanzar se ve entero** (`Gestures.WHOLE.throw`): se arma con la pierna en alto, da el paso, suelta con todo el cuerpo, el brazo acaba cruzado y luego mira a dónde ha ido.
+- **Ningún tablero ni pantalla vacíos** (`Boards.ts`, `ScreenShows.showBehind`): la carta de un local lleva marco, focos, el dibujo de cada plato y el precio, y si el titular la tapa se quita entera; una pantalla
+  con texto grande echa por detrás lo suyo (salidas, bolsa, noticias, la película) y el texto va en su tercio de abajo.
+- **La calle y el campo, con vida** (`StreetLife.ts`): coches que cruzan por el fondo solo si hay un carril libre que se ve (se mide), mariposas en el césped, una ardilla, luciérnagas de noche y, en uno de cada
+  cuatro cielos de día, un globo a rayas. Todo lejos y nunca por delante de nadie. `"life": false` lo quita de un sitio.
+- **En la cama, dentro de la cama**: quien duerme o está «in bed» se mete debajo de la colcha (`Pieces8.bedTuck`, `Gestures.inBed`), con la espalda en la almohada y la cara al público; nunca tumbado encima con las suelas hacia la cámara. Se mete quien dice la frase (`abedSays`: «YOU'RE IN BED» él, «SHE'S STILL IN BED» la otra), y nadie si ya hay alguien. Toda pieza nueva de cama lleva su `bedTuck`.
+- **Quien se cae al lado de otro** cae hacia fuera y con los pies por delante del otro: la cabeza nunca le cruza la cara ni se sale del cuadro (`WHOLE.fall`).
+- **Se come lo que dice la frase, y como se come eso** (`FoodPlates.ts`, `Eating.ts`): 17 recipientes con su cuchara, tenedor, palillos o a dedo (`cereal`, `soup`, `mash`, `spaghetti`, `salad`, `kibble`, `tuna`, `beans`, `pudding`, `noodles`, `chips`, `pancakes`, `eggs`, `hash_browns`, `cake_slice`, `pie_slice`, `sushi`), seis cosas más de mano (`corn`, `watermelon`, `pretzel`, `cheese`, `chocolate`, `lobster`) y cinco bebidas (`smoothie`, `juice`, `energy`, `cocktail`, `baby_bottle`). El plato va en una mano, casi de frente, y la otra va del plato a la boca y vuelve; nunca baja a la cadera. Si la frase no nombra qué come, es lo último que se ha nombrado en el vídeo (`foodInMind`); la hamburguesa solo sale si no se nombra comida en todo el vídeo.
+- **El calendario lleva el día de la frase**: con «DAY SIX» las hojas son DAY 4, 5 y 6; con «TWO WEEKS LATER», WEEK 1 y 2 (`calendarPages`).
+- **Ningún objeto es una caja lisa**: lo que se lleva en la mano (`HandGear.ts`, `HandProps.ts`, `FoodProps.ts`, `FoodPlates.ts`), lo que llueve (`Falling.ts`, `drop`), lo que se rompe (`Smash.ts`, `smash`) y la tele de al lado (`TvSet.ts`, `tv`) se dibujan con silueta propia, dos o tres colores y un detalle; un objeto nuevo entra igual, y lo que llueve es lo mismo que se lleva en la mano. `drop` nuevos: `donuts`, `burgers`, `tacos`, `hotdogs`, `cookies`, `sandwiches`; `smash` nuevos: `piggy` (hucha con monedas) y `lamp`.
+- **El cartel (`sign`)** va con las dos manos delante del pecho, también celebrando o señalando; en alto y a un lado se corta con el borde.
 
 ## 20. Gente y objetos que son parte del sitio (26-12-2026; con esto se montaron los 12 vídeos del 26)
 
