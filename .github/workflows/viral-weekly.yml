@@ -9,6 +9,12 @@ on:
       n:
         description: "Cuántos analizar"
         default: "6"
+      queries:
+        description: "Búsquedas propias separadas por | (vacío: las de siempre)"
+        default: ""
+      min_views:
+        description: "Visitas mínimas"
+        default: "1000000"
 permissions:
   contents: write
 concurrency:
@@ -29,7 +35,8 @@ jobs:
           YT_OAUTH_CLIENT_ID: ${{ secrets.YT_OAUTH_CLIENT_ID }}
           YT_OAUTH_CLIENT_SECRET: ${{ secrets.YT_OAUTH_CLIENT_SECRET }}
           YT_OAUTH_REFRESH_TOKEN: ${{ secrets.YT_OAUTH_REFRESH_TOKEN }}
-        run: python -m cutaway.engine.viral_find --n "${{ inputs.n || '6' }}"
+          BUSCA: ${{ inputs.queries }}
+        run: python -m cutaway.engine.viral_find --n "${{ inputs.n || '6' }}" --min-views "${{ inputs.min_views || '1000000' }}" --queries "$BUSCA"
       - name: Guardar
         if: always()
         run: |
