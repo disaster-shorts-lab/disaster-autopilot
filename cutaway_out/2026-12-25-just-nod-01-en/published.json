@@ -1,0 +1,25 @@
+{
+  "episode_id": "2026-12-25-just-nod-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2e39ac2b0a871074c17df3"
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2e39ad20526577bb48589b"
+    },
+    "youtube": {
+      "ok": true,
+      "via": "direct",
+      "video_id": "djQsS0ZVHj8",
+      "url": "https://youtube.com/shorts/djQsS0ZVHj8"
+    }
+  },
+  "due_at": "2026-12-25T20:30:00.000Z",
+  "video_url": "https://raw.githubusercontent.com/disaster-shorts-lab/disaster-autopilot/renders/cutaway_out/2026-12-25-just-nod-01-en/final.mp4",
+  "nota": "Instagram y TikTok, programados con el conector de Buffer (clave de la API caducada, 25-12-2026)"
+}
