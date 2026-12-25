@@ -422,3 +422,34 @@ personas (lo que solo le puede pasar a un mapache), Earl = sátira de la vida di
 **Cómo se mide:** una norma cada vez no se puede (se aplican juntas porque Luis lo pidió así), así que se compara la semana del 26-12 con
 la del 18 al 24-12 en: segundos vistos y visitas por vídeo (Instagram), % que pasa de 3 s (TikTok), visitas a 48 h (YouTube), comentarios,
 compartidos y seguidores por vídeo.
+
+## 19. Cielo, tiempo, suelos, transiciones y gestos de serie (25-12-2026, Luis: «cómo se ven los objetos, los fondos, los suelos, el cielo, las nubes, el sol, la luna, todo eso»)
+
+- **El cielo es dibujo** (`Sky.ts`): cada exterior lleva su cielo pintado según la hora (`time_of_day: sunset | night`) y el tiempo (`weather: rain | snow | storm | wind`): sol con
+  aros y rayos, sol bajo y grande al atardecer, luna con cráteres y halo, estrellas, nubes de dibujo de seis siluetas, techo de nubes con lluvia o nieve y rayos en zigzag. No
+  se dibuja en `NO_ASTRO` (sitios que ya traen su luna o su Tierra). Un exterior nuevo no pone nubes, sol ni luna a mano.
+- **El tiempo moja y nieva de verdad**: con lluvia, charcos con ondas y salpicones (`Wet.ts`; nunca en arena ni nieve); con `weather: snow` el sitio ENTERO se monta nevado
+  (tejados, coches, bancos y pinos con su manto: `Snow.ts`, `FxShapes.firSnow`). Copos, gotas y hojas cercanos a la cámara, pequeños.
+- **El mar es mar** (`Water.ts`): olas, espuma en la orilla, el camino de luz del sol o de la luna y el color de la hora. Charcas y piscinas, igual.
+- **Los fondos lejanos se pintan por orden** (`ClaySky.Land`): colinas, ciudad, desierto y mar se dibujan de atrás hacia delante sin mirar la profundidad entre sus piezas, y luego
+  apuntan lo lejos que están. Nunca piezas pegadas a milímetros a 150 m: pelean y salen garabatos que bailan. El desierto son cerros sueltos de roca roja con cielo entre ellos.
+- **El suelo tiene lo que crece en él**: hierba en matas que se abren en abanico (`FxShapes.grassTuft`), flores de pie y de cara a la cámara, hojas con forma de hoja, piedras
+  talladas (`rockGeo`). En primer término, matas bajas por debajo de sus zapatos. Nada de flores dibujadas planas en el suelo. Los céspedes, sin verde de neón (`Ground.softGreen`).
+- **Muebles y piezas de dibujo**: ninguna caja lisa que haga de mueble; una pieza nueva sale en la galería (sola, de cerca) antes de usarse.
+- **Nadie del fondo sin cabeza**: una persona a la que el encuadre corta la cabeza no sale en ese plano (`faceless`). Los figurantes también usan las manos (abiertas al saludar, puño
+  al celebrar).
+- **Planos que cambian de tamaño en el mismo sitio** (`Kin.ts`): dos planos seguidos en el mismo sitio, aunque sea otro momento (`toon_x`, `toon_x_wrap`), no se encuadran igual; y si la
+  frase habla de la cara o de lo que lleva en la cabeza, el plano va a la cara. Lo que lleva en la cabeza y es el chiste (`userData.whole`) sale entero, debajo del titular.
+- **La puerta se agarra por el tirador** (`Gestures.HOLD`, `Pieces4.heldDoor`): la mano rodea el tirador, haga lo que haga el resto del cuerpo.
+- **Las transiciones son dibujos con motivo** (`Transitions.tsx`, `transitions.py`), nunca desenfoques ni fundidos: estrellón (golpes, sustos, lo que se rompe), papel de la serie con sus
+  gorras o sus huellas (cambio de sitio), despertador (saltos de tiempo; hacia atrás con «ago»), estrella (triunfos), círculo (final), párpados (dormir y despertar), anillos de mareo
+  (fiesta, borrachera), nube de humo (desaparecer, convertirse), chorreo del color de lo que se come o se derrama (nunca rojo: parecería sangre) y barridos con brochazo. Centradas en
+  su cara (`HeroSpot.tsx`), ninguna más de dos veces por vídeo y cada una con su sonido. Las que tapan la pantalla cortan en ese momento.
+- **El final en bucle entra barriendo** a la primera escena, quieta en su primer fotograma y con su titular: nada de dos imágenes fantasma.
+- **Más maneras de hacer cada gesto** (`Attitudes.VARIANTS`): susto y celebración, seis cada uno; gritar, mirar, tiritar, cruzarse de brazos, taparse, aplaudir y el pulgar, tres o cuatro.
+  Una manera nueva pasa `tools/acting.mjs` (sin tirones, sin la mano dentro de la cabeza y distinta de las otras) y, si suena, lleva su compás en `foley.py`.
+- **La oreja y lo pintado en la piel no llevan línea** (`CEL_PAINT` en un material opaco): el pliegue de la oreja va pegado a la piel, por dentro de su silueta.
+- **Los ojos actúan con el gesto** (`Attitudes.POSE_EYES` y `eyes` de cada versión; `ClayEyes.drawEyes`): dos arcos al reírse, al celebrar o en un abrazo; cerrados en calma al besar,
+  bostezar o taparse la cara; apretados (> <) al gritar al cielo, tirar con fuerza o frotárselos; de par en par al no dar crédito; un guiño con el pulgar. Nunca en los dos primeros
+  fotogramas de un plano ni cerrados todo el plano, y las reacciones con ojos propios (saltones, dólares, corazones) mandan.
+- **El lado lejano de la cara es una sola línea** (`HeadBits.farSide`): al girarla, la oreja y la patilla de ese lado se esconden antes de quedar en una esquirla.

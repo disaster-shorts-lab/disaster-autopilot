@@ -31,11 +31,37 @@ export function cartoonEar(k: Builder, head: THREE.Object3D, x: number, y: numbe
 }
 
 /** Barba recortada de Earl: media esfera por debajo de la nariz que, junto a las orejas, sube en patilla. */
+const CH = { NU: 40, NV: 16, a0: Math.PI * 0.035, a1: Math.PI * 0.965 }, smooth = (v: number, a: number, b: number) => { const q = Math.min(1, Math.max(0, (v - a) / (b - a))); return q * q * (3 - 2 * q); };
 export function chinBeard(r: number): THREE.BufferGeometry {
-  const NU = 40, NV = 16, pos: number[] = [], nor: number[] = [], idx: number[] = [], a0 = Math.PI * 0.035, a1 = Math.PI * 0.965;
-  const ss = (v: number, a: number, b: number) => { const q = Math.min(1, Math.max(0, (v - a) / (b - a))); return q * q * (3 - 2 * q); };
-  for (let i = 0; i <= NU; i++) { const f = a0 + (a1 - a0) * (i / NU), off = Math.abs(f - Math.PI / 2) / (Math.PI / 2), top = Math.PI * (0.62 - 0.25 * ss(off, 0.74, 0.9));
-    for (let j = 0; j <= NV; j++) { const t = top + (Math.PI * 0.985 - top) * (j / NV), x = -Math.cos(f) * Math.sin(t), y = Math.cos(t), z = Math.sin(f) * Math.sin(t); pos.push(x * r, y * r, z * r); nor.push(x, y, z); } }
+  const { NU, NV } = CH, n = (NU + 1) * (NV + 1), idx: number[] = [];
   for (let i = 0; i < NU; i++) for (let j = 0; j < NV; j++) { const a = i * (NV + 1) + j, b = a + NV + 1; idx.push(a, a + 1, b, a + 1, b + 1, b); }
-  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("normal", new THREE.Float32BufferAttribute(nor, 3)); g.setIndex(idx); return g;
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(new Float32Array(n * 3), 3)); g.setAttribute("normal", new THREE.Float32BufferAttribute(new Float32Array(n * 3), 3)); g.setIndex(idx);
+  g.userData = { chin: r, l: -1, r: -1 }; shapeChin(g, 1, 1); return g;
 }
+/** `l`, `r`: cuánto sube cada patilla (1 = hasta la gorra; 0 = la barba acaba a la altura de la nariz). */
+function shapeChin(g: THREE.BufferGeometry, l: number, r: number) {
+  const u = g.userData as { chin: number; l: number; r: number }; if (Math.abs(u.l - l) < 1e-3 && Math.abs(u.r - r) < 1e-3) return; u.l = l; u.r = r;
+  const { NU, NV, a0, a1 } = CH, p = g.attributes.position as THREE.BufferAttribute, n = g.attributes.normal as THREE.BufferAttribute;
+  for (let i = 0; i <= NU; i++) { const f = a0 + (a1 - a0) * (i / NU), off = Math.abs(f - Math.PI / 2) / (Math.PI / 2), top = Math.PI * (0.62 - 0.25 * smooth(off, 0.74, 0.9) * (f < Math.PI / 2 ? l : r));
+    for (let j = 0; j <= NV; j++) { const t = top + (Math.PI * 0.985 - top) * (j / NV), x = -Math.cos(f) * Math.sin(t), y = Math.cos(t), z = Math.sin(f) * Math.sin(t), q = i * (NV + 1) + j; p.setXYZ(q, x * u.chin, y * u.chin, z * u.chin); n.setXYZ(q, x, y, z); } }
+  p.needsUpdate = n.needsUpdate = true;
+}
+
+/** EL LADO LEJANO DE LA CABEZA (25-12-2026, vídeos con el acabado de serie): con la cara vuelta, la oreja y la patilla de aquel lado asomaban dos o tres píxeles por detrás de la mejilla, cada una con
+ *  su línea: el borde de la cara salía doble y dentado, como mal recortado. En un dibujo, esa mejilla es una sola línea limpia: la oreja se mete detrás y la patilla baja antes de llegar a ser una
+ *  esquirla. De frente no cambia nada. Se pone en cada fotograma según dónde está la cámara, así que no depende de lo que se dibujó antes. */
+type Sides = { ears: { m: THREE.Object3D; x: number; z: number }[]; chins: THREE.Mesh[] };
+const SIDES = new WeakMap<THREE.Object3D, Sides>(), FV = new THREE.Vector3();
+function sidesOf(head: THREE.Object3D): Sides {
+  let q = SIDES.get(head); if (q) return q; q = { ears: [], chins: [] };
+  for (const o of head.children) { if (o.userData.ear === true) q.ears.push({ m: o, x: o.position.x, z: o.position.z }); const m = o as THREE.Mesh; if (m.isMesh && (m.geometry.userData as { chin?: number }).chin) { m.geometry = m.geometry.clone(); m.geometry.userData = { ...m.geometry.userData }; q.chins.push(m); } }
+  SIDES.set(head, q); return q;
+}
+export function farSide(head: THREE.Object3D, cam: THREE.Camera) {
+  const q = sidesOf(head); if (!q.ears.length && !q.chins.length) return;
+  FV.setFromMatrixPosition(cam.matrixWorld); head.worldToLocal(FV); const a = Math.atan2(FV.x, FV.z), u = Math.min(Math.abs(a), Math.PI - Math.abs(a)), far = a > 0 ? -1 : 1, ear = smooth(u, 0.2, 0.36), burn = 1 - smooth(u, 0.08, 0.24);
+  for (const e of q.ears) { const k = Math.sign(e.x) === far ? ear : 0; e.m.position.x = e.x * (1 - 0.28 * k); e.m.updateMatrix(); e.m.updateMatrixWorld(true); }
+  for (const m of q.chins) shapeChin(m.geometry, far < 0 ? burn : 1, far > 0 ? burn : 1);
+}
+/** Después de dibujar, las orejas vuelven a su sitio: quien las busca para agarrarse la cabeza o ponerse unos cascos las encuentra siempre donde van. */
+export const sidesBack = (head: THREE.Object3D) => { for (const e of SIDES.get(head)?.ears ?? []) if (e.m.position.x !== e.x) { e.m.position.x = e.x; e.m.updateMatrix(); e.m.updateMatrixWorld(true); } };

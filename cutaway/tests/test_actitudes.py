@@ -6,6 +6,7 @@ import shutil
 import subprocess
 from pathlib import Path
 
+import numpy as np
 import pytest
 
 from cutaway.engine import foley
@@ -73,3 +74,45 @@ def test_el_casco_trae_el_traje_y_se_escribe_con_el_boli():
     w = hold[hold.index("export function writeOn"):hold.index("export function padAtRest")]
     assert w.rindex("handTo(LA") < w.index("o.position.copy(") and "userData.pen" in w and "userData.line" in w
     assert "head.scale.setScalar(big)" in pets
+
+
+def test_segunda_tanda_de_gestos_y_sus_sonidos():
+    """25-12-2026: mirar, gritar, tiritar, cruzarse de brazos, taparse, aplaudir y el pulgar tenían una sola manera, y el susto y la celebración, que salen en casi todos los vídeos, pocas."""
+    n = _counts()
+    for pose, k in {"look": 4, "scream": 4, "shiver": 3, "cross_arms": 3, "cover": 3, "clap": 3, "thumbs_up": 3, "cheer": 6, "recoil": 6}.items():
+        assert n[pose] >= k, f"{pose}: {n.get(pose)}"
+    for name, v in {"STRUM_W": foley.STRUM_W, "HEEL_S": foley.HEEL_S, "STOMP_W": foley.STOMP_W, "SLOW_CLAP_S": foley.SLOW_CLAP_S, "RUB_S": foley.RUB_S, "RUB_W": foley.RUB_W}.items():
+        assert re.search(rf"\b{name} = {v}\b", ATT), name   # el sonido, con el mismo compás que el dibujo
+    # las que solo valen con un ánimo, iguales en el dibujo y en el sonido
+    body = ATT[ATT.index("export const VARIANTS"):ATT.index("/** Qué versión del gesto toca")]
+    clap = body[body.index("  clap: ["):body.index("  thumbs_up: [")]
+    only = [set(re.findall(r'"(\w+)"', m)) for m in re.findall(r"only: \[([^\]]*)\]", clap)]
+    assert only == [foley.ONLY_MOODS[("clap", 1)], foley.ONLY_MOODS[("clap", 2)]]
+    assert foley.variant("clap", 1, mood="smug") == 1 and foley.variant("clap", 1, mood="happy") == 2 and foley.variant("scream", 1, mood="angry") == 2
+    assert [e[1] for e in foley.events("clap", 2.0, var=1)].count("slap") == 3
+    assert "riff" in [e[1] for e in foley.events("cheer", 1.6, var=4)] and np.isfinite(foley.riff(3)).all()
+    assert [e[1] for e in foley.events("look", 3.0, var=1)] == ["rub"] and np.isfinite(foley.rub(3)).all()
+
+
+@needs_node
+def test_los_ojos_tambien_actuan():
+    """Luis, 24-12-2026: «los personajes… hasta el más mínimo detalle». Reírse, besar, bostezar, tirar con fuerza o guiñar con los ojos abiertos como platos."""
+    code = """
+import { build } from "esbuild"; import { pathToFileURL } from "node:url"; import path from "node:path"; import os from "node:os"; import { rmSync } from "node:fs";
+const out = path.join(os.tmpdir(), `ojos-${process.pid}.mjs`); await build({ stdin: { contents: 'export { POSE_EYES, VARIANTS } from "./Attitudes"; export { setUpgrades } from "./upgrades";', resolveDir: path.resolve("src"), loader: "ts" }, bundle: true, platform: "node", format: "esm", outfile: out, external: [], logLevel: "error" });
+const M = await import(pathToFileURL(out).href); rmSync(out, { force: true }); const P = M.POSE_EYES, at = (k, bt, md = "happy", p = {}) => P[k](bt, p, md);
+const own = Object.entries(M.VARIANTS).flatMap(([k, L]) => L.map((v, i) => (v.eyes ? [k, i + 1, [...Array(80)].map((_, j) => v.eyes(j / 20)?.shut ?? 0)] : null)).filter(Boolean));
+console.log(JSON.stringify({ laugh: [at("laugh", 0.05)?.shut ?? 0, at("laugh", 1)?.shut ?? 0, at("laugh", 1, "evil")?.shut ?? 0], kiss: at("kiss", 0.4).shut, kiss2: [at("kiss", 1.0, "love", { pair: 1 })?.shut ?? 0, at("kiss", 2.2, "love", { pair: 1 })?.shut ?? 0], hug: [at("hug", 1).shut, at("hug", 1, "sad").shut], wink: at("thumbs_up", 0.7), own }));
+"""
+    f = ROOT / "render/tools/_ojos_test.mjs"; f.write_text(code, encoding="utf-8")
+    try:
+        r = subprocess.run(["node", str(f)], cwd=ROOT / "render", capture_output=True, text=True, timeout=300)
+    finally:
+        f.unlink(missing_ok=True)
+    assert r.returncode == 0, r.stderr[-900:]
+    d = json.loads(r.stdout.strip().splitlines()[-1])
+    assert d["laugh"] == [0, 2, 0] and d["kiss"] == 3 and d["kiss2"] == [3, 0] and d["hug"] == [2, 3] and d["wink"] == {"shut": 2, "only": 1}
+    for pose, i, seen in d["own"]:   # ninguna versión los deja cerrados todo el rato: el público tiene que verle los ojos
+        assert seen[0] == 0 and seen.count(0) >= 0.2 * len(seen), (pose, i, seen)
+    eyes = (SRC / "ClayEyes.ts").read_text(encoding="utf-8")
+    assert 'p.take === "eyes_pop"' in eyes and "act?.only && act.only !== side" in eyes   # con los ojos fuera o con dólares, no se cierran; el guiño, uno solo

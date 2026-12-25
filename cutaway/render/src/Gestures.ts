@@ -254,7 +254,7 @@ export const rocked = (pose: string, bt: number) => { const on = sm(bt / 0.15); 
   if (pose === "shove") { const u = bt - SHOVE_AT; return u < 0 ? 0 : -0.22 * Math.exp(-u * 3) * Math.cos(u * 8); } if (pose === "hug") return 0.045 * on * (1 + 0.6 * Math.max(0, Math.sin(bt * 3.1))); if (pose === "pat") return -0.02 * Math.abs(Math.sin(bt * 7.5)); return 0; };
 export const JAB_HZ = 2.3;
 export const jab = (bt: number) => { const c = Math.max(0, bt - 0.12) * JAB_HZ, i = Math.floor(c), u = c - i; return { x: bt < 0.12 ? 0 : u < 0.16 ? sm(u / 0.16) : u < 0.34 ? 1 : 1 - sm((u - 0.34) / 0.5), i }; };
-const tug = (bt: number) => { const u = (Math.max(0, bt) % 0.95) / 0.95; return sm((u - 0.3) / 0.18) * (1 - sm((u - 0.72) / 0.26)); };
+export const tug = (bt: number) => { const u = (Math.max(0, bt) % 0.95) / 0.95; return sm((u - 0.3) / 0.18) * (1 - sm((u - 0.72) / 0.26)); };
 export const JAB_T0 = 0.12 + 0.16 / JAB_HZ;   // s: cuándo llega el primer puñetazo
 /** Segundos desde el último puñetazo que ha llegado (o desde el último de cada `every`); −1 si aún no ha llegado ninguno. */
 export const jabHit = (bt: number, every = 1) => { const n = Math.floor((bt - JAB_T0) * JAB_HZ); return n < 0 ? -1 : bt - JAB_T0 - (n - (n % every)) / JAB_HZ; };

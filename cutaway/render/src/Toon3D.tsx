@@ -16,7 +16,8 @@ import { buildParticles, type Burst } from "./Particles";
 import { checkGl, dropGl, guardGl } from "./GlGuard";
 import { cartoonShoe } from "./Shoes";
 import { PAINT_GLSL, paintUniforms } from "./Paint";
-import { cartoonEar, chinBeard, curvedPatch } from "./HeadBits";
+import { cartoonEar, chinBeard, curvedPatch, farSide, sidesBack } from "./HeadBits";
+import { setPoseAlias } from "./Attitudes";
 import { CEL_INK_GLSL, castLight, castMaterials, celLines, installCel, keepIds, paintMask, softMaterial } from "./Cel";
 import { cloudRing, farBackdrop, farKind, paintedSky } from "./ClaySky";
 import { foreGround, surfaceOf } from "./Dressing";
@@ -3529,7 +3530,7 @@ export const HELD_AT = new THREE.Vector3(); let heldOn = false, heldEats = false
 /** Poses cuyo gesto hace SIEMPRE el brazo derecho (actArms): el objeto va en esa mano. Antes se elegía la mano por la pose de reposo y,
  *  comiendo, la hamburguesa se quedaba en la cadera en la otra mano mientras el puño vacío subía a la boca (23-12-2026). */
 export const RIGHT_HAND = new Set(["eat", "drink", "phone", "give", "grab", "write", "throw", "thumbs_up", "salute", "punch"]);
-const aliasOf = (s: string) => POSE_ALIAS[s] ?? s;
+const aliasOf = (s: string) => POSE_ALIAS[s] ?? s; setPoseAlias(aliasOf);
 /** De qué lado sale el signo de la cara: lejos de la mano que levanta (24-12-2026: el «#@!» le tapaba el dedo con el que señalaba). */
 export function signSide(pose: string, fx: number): number { const ps = aliasOf(pose), r = RIG[ps], base = fx > 0.5 ? -1 : 1; if (!r) return base; const R = r[2] > 95, L = r[0] > 95 && ps !== "scream";
   if (R && L) return base * 1.5;   // con los dos brazos en alto, por fuera de la mano
@@ -3600,7 +3601,7 @@ export const POSE_MOOD: Record<string, string> = { cheer: "happy", dance: "happy
   stretch: "bored", lie: "bored", fall: "shock", eat: "happy", drink: "happy", salute: "smug" };
 const faceOf = <P extends { mood: string; bt: number; cues?: [number, string][]; pose?: string }>(p: P): P => {
   const base = (!p.mood || p.mood === "neutral") && p.pose ? POSE_MOOD[POSE_ALIAS[p.pose] ?? p.pose] ?? p.mood : p.mood;
-  const m = cueMood(p.bt, p.cues, base); return m === p.mood ? p : { ...p, mood: m }; };
+  const m = cueMood(p.bt, p.cues, base); return m === p.mood ? p : { ...p, mood: m, mood0: p.mood }; };   // `mood0`: el del guion, que es el que decide la versión del gesto (Attitudes.ts)
 export function alive(r: [number, number, number, number, number, number], p: { pose: string; bt: number; fx?: number; cues?: [number, string][] }, t: number, open: number) {
   if (BIG_POSES.includes(p.pose as never) || p.pose === "run" || p.pose === "walk") return r;
   // 20-12-2026 (Luis: «que no repitan el mismo gesto»): gestos al hablar a intervalos irregulares y distintos cada vez (Natural.ts)
@@ -5522,7 +5523,8 @@ const ALIVE = new Set(["person", "seated", "animal", "mascot", "crowd"]);
 function extrasLook(s: THREE.Scene) { const copies = (s.userData.celCopies ??= new Map()) as Map<THREE.Material, THREE.Material>;
   for (const o of s.children) if (!o.userData.celSeen) { o.userData.celSeen = true; if (ALIVE.has(String(o.userData.kind)) || o.userData.celExtra) castMaterials(o, OUTSET, "CEL_EXTRA", copies); else { const inside: THREE.Object3D[] = []; o.traverse((q) => { if (q.userData.celActor) inside.push(q); }); inside.forEach((q) => castMaterials(q, OUTSET, "CEL_EXTRA", copies)); } } }
 function renderCavity(r: THREE.WebGLRenderer, p: Post, s: THREE.Scene, c: THREE.Camera) {
-  if (p.lines) { keepIds(r.getContext() as WebGL2RenderingContext); p.lines.camera(c as THREE.PerspectiveCamera); const faces: THREE.Mesh[] = []; s.traverse((o) => { if (!o.userData.celPaint && isFaceDecal(o)) faces.push(o as THREE.Mesh); }); faces.forEach(paintMask); extrasLook(s); castLight(r, s, c); }
+  const heads = new Set<THREE.Object3D>();
+  if (p.lines) { keepIds(r.getContext() as WebGL2RenderingContext); p.lines.camera(c as THREE.PerspectiveCamera); const faces: THREE.Mesh[] = []; s.traverse((o) => { if (o.userData.ear === true && o.parent) heads.add(o.parent); if (!o.userData.celPaint && isFaceDecal(o)) faces.push(o as THREE.Mesh); }); faces.forEach(paintMask); heads.forEach((h) => farSide(h, c)); extrasLook(s); castLight(r, s, c); }
   r.setClearColor(0x000000, 0);
   // El color ya calcula las sombras. Repetir el mapa 2048² para las normales
   // no cambia un solo píxel (MeshNormalMaterial ignora las luces).
@@ -5540,6 +5542,7 @@ function renderCavity(r: THREE.WebGLRenderer, p: Post, s: THREE.Scene, c: THREE.
     s.overrideMaterial = null; s.fog = fog; hidden.forEach((o) => (o.visible = true));
     r.setRenderTarget(null);
   }
+  heads.forEach(sidesBack);
   if (p.lines) { for (const [m, rt] of p.lines.steps) { p.quad.material = m; r.setRenderTarget(rt); r.render(p.scene, p.cam); } p.quad.material = p.mat; }
   r.setRenderTarget(p.rtF); r.render(p.scene, p.cam);
   p.quad.material = p.fmat; r.setRenderTarget(null); r.render(p.scene, p.cam); p.quad.material = p.mat;
