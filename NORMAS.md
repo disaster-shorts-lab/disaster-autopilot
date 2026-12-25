@@ -285,6 +285,11 @@ Registro de mejoras y su estado: documento «Registro de mejoras» del proyecto 
   abierto (`mailbox` con `open`), nevera a la que se le cae la puerta (`open_fridge` con `fall`), puerta que se cae entre los escombros
   (`rubble_house` con `door`), tornillos que caen a su hora (`screw_row` con `t0`), cubo que cambia de cartel (`order_can` con `text`), rótulo que aparece
   (`home_window` con `signT`). Gata: `yawn` (bostezo) y `stare`.
+- **Tele sin señal** (`tv` con `bad: true`): nieve y «NO SIGNAL» hasta que él pulsa (`fix: 0.5`, segundos). **Quien lleva `hat: veil` va de novia**: vestido
+  blanco hasta los pies. Todas las piezas que él toca o mira llevan `near`.
+- **Lo que se nombra va en cuadro siempre**: «grandma's TV» con la tele tapada por él, «somebody waves» en primer plano de su cara… Con dos personajes y un
+  objeto, el segundo va como pieza `actor` con `near` (así nadie recoloca el plano): él en medio, el otro a un lado y el objeto al otro.
+- **Lejos es lejos**: si el chiste es que alguien está demasiado lejos, se le ve diminuto (24 m) y se va acercando de plano en plano; misma cámara y casi el mismo sitio.
 - **Lo que ya pasó no vuelve a pasar**: en los planos que siguen a un derrumbe, los escombros van con `"dust": false`; si algo se compra, se rompe o aparece en una
   frase, el plano de antes lleva el sitio sin ello.
 - **Sonidos juzgados de oído** (`oido.yml` → `python -m cutaway.engine.oido`): Gemini escucha cada sonido sin saber qué es y dice qué oye y cómo de real suena; lo

@@ -2961,12 +2961,12 @@ const SETS: Record<string, () => Built> = { toon_suburb: () => suburb(), toon_dr
 function baseCam(name: string): THREE.PerspectiveCamera { const cam = new THREE.PerspectiveCamera(30, W / H, 0.1, 900), f = fitPerson(name, 0.33), at = personWorld(name, 0.5, 0.33, 0, 0); poseCamera(cam, camDef(name), 0, f.dy, 0); frameCast(cam, [at], 1.98); cam.updateMatrixWorld(); return cam; }
 /** Un personaje del reparto (con su cuerpo, su cara y sus gestos) para ponerlo dentro de un sitio: pieza `actor` del kit (24-12-2026). `t` = tiempo
  *  del plano; hace su pose en bucle. */
-function setActor(k: Kit, who: string, o: { pose?: string; mood?: string; prop?: string; hat?: string; talk?: boolean; fx?: number; pair?: number; gap?: number; wrap?: number; turn?: number; sync?: boolean }) {
+function setActor(k: Kit, who: string, o: { pose?: string; mood?: string; prop?: string; hat?: string; talk?: boolean; fx?: number; pair?: number; gap?: number; wrap?: number; turn?: number; sync?: boolean; heading?: number }) {
   // `hero` = el protagonista del canal; en el de Rocco, la familia también es de mapaches (24-12-2026: ponía a la madre persona); Papá Noel, no
-  const e = who === "hero" ? buildNarrator(k) : who in NARRATORS ? NARRATORS[who as keyof typeof NARRATORS](k) : NARRATOR === "rocco" && who !== "santa" && who in RACCOON_FAMILY ? buildCast2(k, who) : FAMILY[who] || CROWD_CAST[who] ? buildFamily3D(k, who, FAMILY[who] ? undefined : CROWD_CAST[who]) : buildCast2(k, who); if (!e) return null;
+  const e = who === "hero" ? buildNarrator(k) : who in NARRATORS ? NARRATORS[who as keyof typeof NARRATORS](k) : NARRATOR === "rocco" && who !== "santa" && who in RACCOON_FAMILY ? buildCast2(k, who) : FAMILY[who] || CROWD_CAST[who] ? buildFamily3D(k, who, FAMILY[who] ? (o.hat === "veil" ? brideOf(FAMILY[who]) : undefined) : CROWD_CAST[who]) : buildCast2(k, who); if (!e) return null;
   // `pair` (hacia dónde tiene al otro: 1 derecha, -1 izquierda) con `gap` (m) hace los gestos a dos de verdad: empujar, abrazar, dar (25-12-2026: los dos
   // que ayudaban a empujar salían de pie mirando a la puerta). `sync` = el gesto empieza con el plano, no en bucle.
-  const p = { fx: o.fx ?? 0.4, mood: o.mood ?? "neutral", pose: o.pose ?? "stand", prop: o.prop, ...(o.pair ? { pair: o.pair, gap: o.gap ?? 0.95, wrap: o.wrap ?? 0 } : {}), ...(o.turn !== undefined ? { turn: o.turn } : {}) } as unknown as Person3D;
+  const p = { fx: o.fx ?? 0.4, mood: o.mood ?? "neutral", pose: o.pose ?? "stand", prop: o.prop, ...(o.pair ? { pair: o.pair, gap: o.gap ?? 0.95, wrap: o.wrap ?? 0 } : {}), ...(o.turn !== undefined ? { turn: o.turn } : {}), ...(o.heading !== undefined ? { heading: o.heading } : {}) } as unknown as Person3D;
   (e.root as THREE.Object3D).visible = true; (e.root as THREE.Object3D).userData.celActor = true;
   const run = (t: number) => { (e as { pose: (p: Person3D, t: number, open: number, X: number, Z: number) => void }).pose({ ...p, bt: o.sync ? BEAT.bt : t + 2 }, t, o.talk ? Math.max(0, Math.sin(t * 9) * Math.sin(t * 3.1)) : 0, 0, 0); uprightProps(e.root, t); if (o.hat) hatPass(e.root, o.hat, 2); };
   // su pose no cambia: lo que no usa (los cincuenta objetos de mano, otros gorros) se quita, que contaba para el tamaño de la pieza y pesaba
@@ -4574,7 +4574,7 @@ function buildFamily3D(k: Kit, who: string, spec?: FamSpec) {
   const root = k.group(0, 0, 0); root.userData.air = true;
   const body = k.group(0, 0, 0, root);
   const SK = sp.skin;
-  const leg = (x: number) => { const hip = k.group(x, 0.74, 0, body); if (has("cel_look")) return hoseLeg(k, hip, 0.36, 0.32, sp.skirt ? SK : sp.bottom, sp.skirt ? [0.064, 0.058, 0.05] : [0.11 * Math.min(1.16, Math.max(0.88, sp.belly)), 0.092 * Math.min(1.1, Math.max(0.96, sp.belly)), 0.084], !sp.skirt, (knee) => {
+  const leg = (x: number) => { const hip = k.group(x, 0.74, 0, body); if (has("cel_look")) return hoseLeg(k, hip, 0.36, 0.32, sp.gown ? 0xffffff : sp.skirt ? SK : sp.bottom, sp.skirt ? [0.064, 0.058, 0.05] : [0.11 * Math.min(1.16, Math.max(0.88, sp.belly)), 0.092 * Math.min(1.1, Math.max(0.96, sp.belly)), 0.084], !sp.skirt, (knee) => {
       cartoonShoe(k, knee, { w: sp.skirt ? 0.076 : 0.09, z0: -0.09, z1: sp.skirt ? 0.215 : 0.23, bottom: -0.3805, color: sp.shoes }); });
     const B2 = has("body_v2"), tk = B2 ? 1.25 : 1;   // body_v2: piernas con volumen (muslo más grueso arriba, gemelo)
     const th = sp.skirt ? k.cyl(0.05 * tk, 0.048 * tk, 0.36, SK, 0, -0.18, 0, hip) : k.cyl(B2 ? 0.108 : 0.085, B2 ? 0.088 : 0.078, 0.36, sp.bottom, 0, -0.18, 0, hip); th.castShadow = true;

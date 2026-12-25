@@ -667,13 +667,13 @@ def cues(kind: str, o: dict, dur: float) -> list[Cue]:
     if kind == "stink_candle":
         return [("strike", max(0.0, float(o["lit"]) - 0.22), 0.4), ("flame", float(o["lit"]), 0.25)] if "lit" in o else []
     if kind == "kid_bike":
-        return [("clatter", 0.02, 0.36)] if g("apart") else []
+        return ([("pop", float(o["at"]), 0.35), ("clatter", float(o["at"]) + 0.32, 0.42)] if "at" in o else [("clatter", 0.02, 0.36)]) if g("apart") else []
     if kind == "bike_thing":
         return [("rotor", 0.0, 0.3, None)] if g("of") == "heli" else [("creak", 0.05, 0.28), ("clink", 0.3, 0.2)]
     if kind == "open_fridge":
         return [("pop", 0.02, 0.22), ("clink", 0.1, 0.12)] + ([("creak", max(0.0, float(o["fall"]) - 0.25), 0.3), ("slam", float(o["fall"]) + 0.38, 0.6)] if "fall" in o else [])
     if kind == "rubble_house":
-        return [("creak", max(0.0, float(o["door"]) - 0.2), 0.3), ("slam", float(o["door"]) + 0.5, 0.6)] if "door" in o else []
+        return [("creak", max(0.0, float(o["door"]) - 0.2), 0.3), ("slam", float(o["door"]) + 0.5, 0.6)] if float(o.get("door", -1)) >= 0 else []   # `door` negativo: ya estaba en el suelo
     if kind == "sunrise":
         return [("birds", 0.25, 0.2, None)]
     if kind == "cafe":

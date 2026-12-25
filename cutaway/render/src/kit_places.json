@@ -34503,7 +34503,8 @@
      -5.2,
      0,
      {
-      "dust": false
+      "dust": false,
+      "door": -9
      }
     ],
     [
@@ -37802,7 +37803,7 @@
       "cs": 2.0,
       "w": 1.44,
       "cx": -0.19,
-      "t0": 0.8,
+      "t0": 0.38,
       "s": 1.15,
       "of": "vase",
       "hold": true,
@@ -37989,15 +37990,16 @@
      -0.55,
      0,
      {
-      "near": 1.2,
+      "near": 0.97,
       "cs": 2.0,
-      "w": 2.3,
-      "cx": -0.19,
+      "w": 1.7,
+      "cx": -0.3,
       "t0": 0.8,
       "of": "moon",
-      "hold": true,
       "s": 0.78,
-      "ledge": true
+      "x0": 0.5,
+      "ledge": true,
+      "hold": true
      }
     ]
    ]
@@ -38060,13 +38062,14 @@
      -0.55,
      0,
      {
-      "near": 1.55,
+      "near": 0.97,
       "cs": 2.0,
-      "w": 2.3,
+      "w": 1.7,
       "cx": -0.19,
-      "t0": 0.35,
+      "t0": 0.7,
       "of": "moon",
       "s": 0.78,
+      "x0": 0.5,
       "ledge": true,
       "cat": false
      }
@@ -39507,15 +39510,16 @@
      -0.55,
      0,
      {
-      "near": 1.35,
+      "near": 0.97,
       "cs": 2.0,
-      "w": 2.3,
+      "w": 1.7,
       "cx": -0.19,
       "t0": 0.8,
       "of": "moon",
-      "hold": true,
       "s": 0.78,
+      "x0": 0.5,
       "ledge": true,
+      "hold": true,
       "cat": false
      }
     ]
@@ -40259,7 +40263,8 @@
      -2.4,
      0,
      {
-      "dust": false
+      "dust": false,
+      "door": -9
      }
     ],
     [
@@ -41043,8 +41048,8 @@
       "pose": "sit",
       "mood": "angry",
       "focus": true,
-      "fd": 1.12,
-      "fy": 0.4,
+      "fd": 1.08,
+      "fy": 0.24,
       "fx": 0
      }
     ]
@@ -41247,8 +41252,8 @@
       "sync": true,
       "mood": "bored",
       "focus": true,
-      "fd": 1.12,
-      "fy": 0.42,
+      "fd": 1.08,
+      "fy": 0.24,
       "fx": 0
      }
     ]
@@ -41659,7 +41664,8 @@
      -5.2,
      0,
      {
-      "dust": false
+      "dust": false,
+      "door": -9
      }
     ],
     [
@@ -42344,6 +42350,383 @@
      3.0,
      -2.4,
      -0.5
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#7cc95a",
+   "floor": "#6a6e78",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "shots": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0.7,
+     0.7,
+     0.2
+    ],
+    [
+     -0.5,
+     -0.5,
+     -0.12
+    ],
+    [
+     0.35,
+     0.35,
+     0
+    ]
+   ],
+   "name": "dorfar1",
+   "desc": "a huge parking lot in front of a mini mart, a tiny man far away waving",
+   "props": [
+    [
+     "held_door",
+     1.32,
+     -0.1,
+     -0.22,
+     {
+      "near": 1.32,
+      "nz": -0.72,
+      "a": 0.95
+     }
+    ],
+    [
+     "car",
+     -7.6,
+     -12.5,
+     0.0,
+     {
+      "c": "#2a6ad6"
+     }
+    ],
+    [
+     "car",
+     5.2,
+     -15.5,
+     0.0,
+     {
+      "c": "#f0a52a"
+     }
+    ],
+    [
+     "car",
+     -13.5,
+     -27,
+     0.0,
+     {
+      "c": "#9aa2ae"
+     }
+    ],
+    [
+     "lamp",
+     -6.6,
+     -21.0
+    ],
+    [
+     "actor",
+     -3.03,
+     -24,
+     0.25,
+     {
+      "who": "boss",
+      "pose": "wave",
+      "mood": "shock"
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#3a4a7a",
+   "side": "#324068",
+   "floor": "#8a5a34",
+   "light": [
+    "#ffe2b8",
+    "#ffd8a0",
+    "#4a4a6a",
+    1.9
+   ],
+   "name": "scrapart",
+   "desc": "the living room at night, the finished bike falls apart into pieces on the rug",
+   "props": [
+    [
+     "xmas_tree",
+     -3.5,
+     -2.2,
+     0,
+     {
+      "s": 0.9
+     }
+    ],
+    [
+     "night_window",
+     2.5,
+     -3.12
+    ],
+    [
+     "wreath",
+     0.2,
+     -3.1,
+     0,
+     {
+      "y": 2.3
+     }
+    ],
+    [
+     "kid_bike",
+     0.9,
+     -0.75,
+     0,
+     {
+      "near": 0.92,
+      "s": 1.15,
+      "apart": true,
+      "at": 0.5
+     }
+    ],
+    [
+     "sofa",
+     2.6,
+     -2.3,
+     0,
+     {
+      "c": "#9a3a3a"
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#7cc95a",
+   "floor": "#6a6e78",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "shots": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0.7,
+     0.7,
+     0.2
+    ],
+    [
+     -0.5,
+     -0.5,
+     -0.12
+    ],
+    [
+     0.35,
+     0.35,
+     0
+    ]
+   ],
+   "name": "dorsees",
+   "desc": "the parking lot, close-up of the man far away: he sees you and waves",
+   "props": [
+    [
+     "held_door",
+     1.32,
+     -0.1,
+     -0.22,
+     {
+      "near": 1.32,
+      "nz": -0.72,
+      "a": 0.95
+     }
+    ],
+    [
+     "car",
+     -7.6,
+     -12.5,
+     0.0,
+     {
+      "c": "#2a6ad6"
+     }
+    ],
+    [
+     "car",
+     5.2,
+     -15.5,
+     0.0,
+     {
+      "c": "#f0a52a"
+     }
+    ],
+    [
+     "car",
+     -13.5,
+     -27,
+     0.0,
+     {
+      "c": "#9aa2ae"
+     }
+    ],
+    [
+     "lamp",
+     -6.6,
+     -21.0
+    ],
+    [
+     "actor",
+     -3.24,
+     -21,
+     0.2,
+     {
+      "who": "boss",
+      "pose": "wave",
+      "mood": "happy",
+      "focus": true,
+      "fd": 4.6,
+      "fy": 1.05
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#3a5a4a",
+   "floor": "#4a4e5a",
+   "sky": [
+    "#2a2f6a",
+    "#f28a5a"
+   ],
+   "horizon": "#f2a06a",
+   "name": "drvlane0",
+   "desc": "the fast food drive-thru lane at dusk, completely empty: just him and his steering wheel, no car",
+   "props": [
+    [
+     "menu_board",
+     3.1,
+     -4.2,
+     -0.2,
+     {
+      "text": [
+       "NUGGETS",
+       "FRIES"
+      ],
+      "y": 1.6
+     }
+    ],
+    [
+     "storefront",
+     3.8,
+     -11,
+     0,
+     {
+      "c": "#d6a03a",
+      "w": 8
+     }
+    ],
+    [
+     "cone",
+     -1.35,
+     -1.1
+    ],
+    [
+     "cone",
+     -1.5,
+     -2.6
+    ],
+    [
+     "cone",
+     1.35,
+     -1.1
+    ],
+    [
+     "lamp",
+     -4.2,
+     -8.5,
+     0,
+     {
+      "on": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#2a2e48",
+   "floor": "#4a4e62",
+   "sky": [
+    "#0a1030",
+    "#2a2f6a"
+   ],
+   "horizon": "#3a3f7a",
+   "name": "catleave",
+   "desc": "a rooftop at night, the cat walks away bored",
+   "props": [
+    [
+     "billboard_tower",
+     -6.2,
+     -14,
+     0,
+     {
+      "w": 3.4,
+      "h": 9,
+      "low": true,
+      "seed": 3,
+      "screens": []
+     }
+    ],
+    [
+     "billboard_tower",
+     6.4,
+     -15,
+     0,
+     {
+      "w": 3.6,
+      "h": 11,
+      "low": true,
+      "seed": 5,
+      "screens": []
+     }
+    ],
+    [
+     "billboard_tower",
+     0.6,
+     -19,
+     0,
+     {
+      "w": 4.0,
+      "h": 8,
+      "low": true,
+      "seed": 8,
+      "screens": []
+     }
+    ],
+    [
+     "actor",
+     -0.7,
+     -0.2,
+     0,
+     {
+      "who": "cat",
+      "pose": "walk",
+      "mood": "bored",
+      "near": -0.74,
+      "s": 1.9,
+      "heading": -1.57,
+      "gox": -0.62
+     }
     ]
    ]
   }
