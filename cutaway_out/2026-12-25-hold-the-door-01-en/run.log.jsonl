@@ -1,0 +1,11 @@
+{"ts": "2026-12-25T08:43:16", "event": "episode_valid", "episode": "2026-12-25-hold-the-door-01-en", "scenes": 8, "words": 96}
+{"ts": "2026-12-25T08:43:16", "event": "voice_models_available", "models": ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]}
+{"ts": "2026-12-25T08:43:30", "event": "voice_done", "engine": "gemini-3.8-flash-tts", "reused": false}
+{"ts": "2026-12-25T08:43:30", "event": "voice_pauses", "before_s": 51.4, "after_s": 31.42, "removed_s": 19.98, "longest_gap_s": 0.46}
+{"ts": "2026-12-25T08:43:30", "event": "voice_paced", "raw_s": 51.4, "tight_s": 31.42, "tempo": 1.0, "wps": 3.06}
+{"ts": "2026-12-25T08:43:36", "event": "subtitles_forced", "match": 0.99, "words": 96}
+{"ts": "2026-12-25T08:43:36", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-25T08:43:36", "event": "timeline", "method": "forced", "duration_s": 32.23, "cuts": [3.2, 7.43, 11.7, 14.43, 19.53, 22.33, 26.37]}
+{"ts": "2026-12-25T08:43:37", "event": "sfx_done", "cam_sfx": false, "punch_sfx": false}
+{"ts": "2026-12-25T09:06:43", "event": "render_done", "seconds": 1386.1}
+{"ts": "2026-12-25T09:08:00", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 100.0, "local_moving_pct": 100.0, "dead_pct": 0.0, "longest_dead_s": 0.0, "moving_area_pct": 20.0, "composition_change_s": 2.15, "hard_cuts": 2}, "duration_s": 32.23, "lufs": -14.4, "size_mb": 31.3}

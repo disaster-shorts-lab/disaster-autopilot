@@ -1,0 +1,80 @@
+{
+  "episode_id": "2026-12-25-hold-the-door-01-en",
+  "title": "What If He's Too Far To Hold The Door?",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.99,
+  "duration_s": 32.23,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 3.2
+    },
+    {
+      "id": "s2",
+      "start_s": 3.2,
+      "seconds": 4.23
+    },
+    {
+      "id": "s3",
+      "start_s": 7.43,
+      "seconds": 4.27
+    },
+    {
+      "id": "s4",
+      "start_s": 11.7,
+      "seconds": 2.73
+    },
+    {
+      "id": "s5",
+      "start_s": 14.43,
+      "seconds": 5.1
+    },
+    {
+      "id": "s6",
+      "start_s": 19.53,
+      "seconds": 2.8
+    },
+    {
+      "id": "s7",
+      "start_s": 22.33,
+      "seconds": 4.03
+    },
+    {
+      "id": "s8",
+      "start_s": 26.37,
+      "seconds": 5.87
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 2.33,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 100.0,
+      "local_moving_pct": 100.0,
+      "dead_pct": 0.0,
+      "longest_dead_s": 0.0,
+      "moving_area_pct": 20.0,
+      "composition_change_s": 2.15,
+      "hard_cuts": 2
+    },
+    "duration_s": 32.23,
+    "lufs": -14.4,
+    "size_mb": 31.3
+  },
+  "commit": "f78ce99e80f16a438fcf52aabcacf3d59f266c2c",
+  "audio_sync": {
+    "cuts": 7,
+    "on_beat_pct": 85.7,
+    "median_offset_ms": 30
+  }
+}
