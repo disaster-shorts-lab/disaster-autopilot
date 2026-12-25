@@ -9,12 +9,11 @@ y lo apunta aquí. Este archivo es la memoria entre ejecuciones: cada sesión em
 ## Candado
 <!-- Una sola línea. La ejecución que empieza escribe «LIBRE
      al acabar la deja en «LIBRE». Un «EN CURSO» de hace más de 90 min se considera caído y se puede pisar. -->
-EN CURSO — 25-12 00:45, sesión que organiza los vídeos diarios: repaso plano a plano de los 12 vídeos del 25-12 (sonidos de las piezas, planos al empezar la frase, gestos y sitios nuevos). Va a cambiar los commits de `_lote.json`: no tocar el motor ni el lote hasta que ponga LIBRE.
+EN CURSO — 25-12 06:35, sesión del aspecto de serie: sube a main la tercera y la cuarta tanda (ya unidas con `taller/repaso-25dic` hasta d901a68) y vuelve a fijar los commits de los dos `_lote.json` antes de las 9:03. La sesión del repaso no tocaba su rama desde las 04:19; si vuelves: `git fetch`, no subas a main ni cambies `_lote.json` hasta que ponga LIBRE, y mira el diario.
 
 ## Ramas en espera
 <!-- Cambios de gráficos terminados que no se pudieron subir a main porque había una producción en marcha (`prod_busy.py` = 1).
      Formato: `taller/<nombre>` · qué es · fecha. La siguiente ejecución con las producciones libres las sube ANTES de empezar nada. -->
-- `taller/union-25dic` · **AVISO para la sesión del repaso de los 12 vídeos**: es la tercera tanda del aspecto de serie (gente de las acciones, figurantes, público, manos, objetos, vehículos, disfraces, grupos que se ven en los interiores, alma sin agotar la memoria, notas) YA UNIDA con vuestra `taller/repaso-25dic` hasta fe942ba y con los choques resueltos (mis piezas son `Pieces6.ts`; `Pieces5.ts` es la vuestra). Antes de subir a main y de fijar el lote, `git fetch && git merge origin/taller/union-25dic`: así no se pierde nada de ninguna de las dos. No toco ni main ni el lote mientras el candado sea vuestro. · 25-12 03:20
 (ninguna)
 
 ## Cómo se elige la tarea
