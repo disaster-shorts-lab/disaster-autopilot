@@ -60,7 +60,7 @@ const SHAPES: Record<Grip, Shape> = {
   flat: { k: [0.05, 0.02, 0.05], c: [0.1, 0.1, 0.1], fan: 0.05, mid: [0.082, -0.008, -0.01], tip: [0.088, -0.058, -0.012], fat: 1 },
   fist: { k: [1.42, 1.42, 1.42], c: [3.0, 3.0, 3.0], fan: 0, ...OVER, fat: 1 },
   point: { k: [0, 1.42, 1.42], c: [0.04, 3.0, 3.0], fan: 0, ...OVER, fat: 1 },
-  thumb: { k: [1.42, 1.42, 1.42], c: [3.0, 3.0, 3.0], fan: 0, mid: [0.082, 0.046, -0.014], tip: [0.104, 0.104, -0.012], fat: 1.2 },
+  thumb: { k: [1.42, 1.42, 1.42], c: [3.0, 3.0, 3.0], fan: 0, mid: [0.108, 0.016, -0.014], tip: [0.178, 0.022, -0.014], fat: 1.25 },   // sale de lado, no hacia la muñeca (25-12-2026): con el antebrazo hacia el público, el pulgar mira arriba
   grip: { k: [0.95, 0.95, 0.95], c: [1.9, 1.9, 1.9], fan: 0.03, mid: [0.08, -0.006, -0.056], tip: [0.05, -0.036, -0.094], fat: 1 },
   claw: { k: [0.22, 0.12, 0.22], c: [1.25, 1.3, 1.3], fan: 0.26, mid: [0.09, 0.002, -0.026], tip: [0.112, -0.036, -0.05], fat: 1 },
   one: { k: [0, 1.42, 1.42], c: [0.04, 3.0, 3.0], fan: 0, ...OVER, fat: 1 },
@@ -76,7 +76,7 @@ const mixS = (a: Shape, b: Shape, u: number): Shape => ({ k: mix3(a.k, b.k, u), 
 const step3 = (x: number, a: number, b: number) => { const v = Math.min(1, Math.max(0, (x - a) / (b - a))); return v * v * (3 - 2 * v); };
 
 /** Lo que mueve la mano desde fuera (Cartoon.cartoonPass). `life`: los dedos nunca del todo quietos. */
-export type HandPose = { to: Grip; from?: Grip; u?: number; life?: number; /** la palma, hacia el cielo: lo que lleva va encima (un plato, una bandeja) */ up?: boolean; /** hacia dónde mira la palma, en el mundo (el costado de una caja) */ palm?: [number, number, number] };
+export type HandPose = { to: Grip; from?: Grip; u?: number; life?: number; /** la palma, hacia el cielo: lo que lleva va encima (un plato, una bandeja) */ up?: boolean; /** hacia dónde mira la palma, en el mundo (el costado de una caja) */ palm?: [number, number, number]; /** cuántas veces su tamaño (el pulgar arriba, hacia el público) */ big?: number };
 export const HANDS = new WeakMap<THREE.Object3D, { pose(p: HandPose): void }>();
 /** Mano FIJADA a algo (el costado de una caja, el manillar): manda sobre la forma del gesto (`Cartoon.cartoonPass`) hasta que el cuerpo vuelva a posar (`Body.perform`). */
 export function pinHand(h: THREE.Object3D, p: HandPose) { h.userData.pin = p; HANDS.get(h)!.pose(p); }

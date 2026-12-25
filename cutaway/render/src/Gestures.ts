@@ -10,6 +10,7 @@ import * as THREE from "three";
 import { HAND_RIG } from "./ClayArms";
 import { hash, noise } from "./Natural";
 import type { BodyParts } from "./Body";
+import { HANDS as LIMB_HANDS, pinHand, type Grip } from "./Limbs";
 import { has } from "./upgrades";
 
 type Arm = { sh?: THREE.Object3D; el: THREE.Object3D };
@@ -39,9 +40,9 @@ export const armLengths = (A: Arm): [number, number] => { const b = baseOf(A); r
 const DOWN = V(0, -1, 0), Q1 = new THREE.Quaternion(), Q2 = new THREE.Quaternion();
 export const ARM_STRETCH = 1.24;
 /** Lleva la mano de `A` a `to` (medidas del tronco). `sd` = −1 izquierda, 1 derecha; `k` = cuánto (0 el gesto que tenía, 1 llega); `pole` = hacia dónde apunta el codo. */
-export function handTo(A: Arm | undefined, to: THREE.Vector3, sd: number, k = 1, pole = V(0.9, -0.6, -0.1)) {
+export function handTo(A: Arm | undefined, to: THREE.Vector3, sd: number, k = 1, pole = V(0.9, -0.6, -0.1), min = 1) {   // `min`: brazo algo más largo aunque llegue, para que el codo pueda salir hacia fuera
   if (!A?.sh || k <= 0) return; const b = baseOf(A), S = A.sh.position, d0 = to.clone().sub(S), dist = d0.length() || 1e-3, reach = b.L1 + b.L2;
-  const s = Math.min(ARM_STRETCH, Math.max(1, dist / (reach * 0.985))), a = b.L1 * s, c = b.L2 * s, d = Math.min((a + c) * 0.999, Math.max(Math.abs(a - c) + 1e-3, dist)), dir = d0.multiplyScalar(1 / dist);
+  const s = Math.min(ARM_STRETCH, Math.max(min, dist / (reach * 0.985))), a = b.L1 * s, c = b.L2 * s, d = Math.min((a + c) * 0.999, Math.max(Math.abs(a - c) + 1e-3, dist)), dir = d0.multiplyScalar(1 / dist);
   const P = V(pole.x * sd, pole.y, pole.z); P.addScaledVector(dir, -P.dot(dir)); if (P.lengthSq() < 1e-6) P.set(0, 0, 1); P.normalize();
   const x = (a * a - c * c + d * d) / (2 * d), h = Math.sqrt(Math.max(0, a * a - x * x)), elbow = dir.clone().multiplyScalar(x).addScaledVector(P, h), fore = dir.clone().multiplyScalar(d).sub(elbow).normalize();
   Q1.setFromUnitVectors(DOWN, elbow.normalize()); Q2.setFromUnitVectors(DOWN, fore); const e = Q1.clone().invert().multiply(Q2);
@@ -80,6 +81,8 @@ export function carryOffset(LA: Arm, RA: Arm, inLeft: boolean, p0: THREE.Vector3
 }
 /** Punto de la cabeza (medidas de la cabeza: boca 0,12; ojos 0,3; visera 0,42; cara en z 0,38) en medidas del tronco. */
 const at = (q: BodyParts, x: number, y: number, z: number) => { q.head.updateMatrix(); return V(x, y, z).applyMatrix4(q.head.matrix); };
+/** Fija la forma de una mano y hacia dónde mira su palma (`to`, medidas del tronco). */
+function palmTo(q: BodyParts, A: Arm | undefined, to: Grip, dir: THREE.Vector3, big = 1) { const h = A?.el.children.find((c) => LIMB_HANDS.has(c)); if (!h) return; q.torso.updateWorldMatrix(true, false); const d = dir.transformDirection(q.torso.matrixWorld); pinHand(h, { to, palm: [d.x, d.y, d.z], big }); }
 const set = (A: Arm | undefined, x: number, z: number, e: number, ez = 0) => { if (A?.sh) { A.sh.rotation.set(x, 0, z); A.el.rotation.set(e, 0, ez); } };
 /** Brazo que lleva algo mientras el otro hace el gesto. */
 const carry = (A: Arm | undefined, sd: number) => set(A, -0.35, sd * 0.12, -0.95);
@@ -97,9 +100,12 @@ export const HANDS: Record<string, (h: H) => void> = {
   facepalm: ({ p, q, bt, e }) => {   // se tapa los ojos y se arrastra la mano por la cara, resoplando
     const c = Math.max(0, bt - 0.7) % 2.9, drag = sm((c - 0.35) / 0.9) * (1 - sm((c - 2.3) / 0.4)), y = mix(0.34, 0.15, drag), sd = p.prop ? -1 : 1, A = sd > 0 ? q.RA : q.LA;
     if (p.prop) carry(q.RA, 1); handTo(A, at(q, 0.09 * sd, y, 0.42), sd, Math.min(1, e), V(0.35, -1, 0.3)); },   // codo abajo: con el codo fuera el antebrazo cruzaba la cara
-  salute: ({ p, q, bt, e }) => {   // canto de la mano en la visera, codo fuera; cada 2,4 s la baja de golpe y repite
-    const c = bt % 2.4, off = bell(c, 1.75, 2.3), sd = p.prop ? -1 : 1; if (p.prop) carry(q.RA, 1);
-    handTo(sd > 0 ? q.RA : q.LA, at(q, (0.3 + 0.35 * off) * sd, 0.4 + 0.02 * off, 0.24 + 0.3 * off), sd, Math.min(1, e), V(1, 0.05, -0.15)); },
+  salute: ({ p, q, bt, e }) => {   // canto de la mano en la visera, codo fuera y palma hacia abajo; cada 2,4 s la baja de golpe y repite
+    const c = bt % 2.4, off = bell(c, 1.75, 2.3), sd = p.prop ? -1 : 1, A = sd > 0 ? q.RA : q.LA; if (p.prop) carry(q.RA, 1);
+    handTo(A, at(q, (0.27 + 0.36 * off) * sd, 0.37 + 0.02 * off, 0.27 + 0.26 * off), sd, Math.min(1, e), V(1, -0.12, -0.05), has("cel_look") ? ARM_STRETCH : 1); if (off < 0.3) palmTo(q, A, "flat", V(0.1 * sd, -1, 0.45)); },
+  thumbs_up: ({ p, q, bt, e }) => {   // PULGAR ARRIBA de verdad (25-12-2026): con el antebrazo en alto el pulgar miraba al suelo. Puño hacia el público, a la altura del hombro, y cada poco lo empuja
+    if (!has("cel_look")) return; const sd = p.prop ? -1 : 1, A = sd > 0 ? q.RA : q.LA, c = bt > 0.55 ? (bt - 0.55) % 1.3 : 9, push = bell(c, 0, 0.3); if (p.prop) carry(q.RA, 1);
+    handTo(A, V((0.41 + 0.02 * push) * sd, 0.5 + 0.05 * push, 0.4 + 0.1 * push), sd, Math.min(1, e), V(0.9, -0.9, -0.2)); if (bt > 0.05) palmTo(q, A, "thumb", V(-sd, 0.05, 0.1), 1.22 + 0.12 * push); },
   look: ({ p, q, e }) => { const sd = p.prop ? -1 : 1; if (p.prop) carry(q.RA, 1); handTo(sd > 0 ? q.RA : q.LA, at(q, 0.17 * sd, 0.42, 0.38), sd, Math.min(1, e), V(1, -0.05, 0)); },   // la mano de visera
   cover: ({ q, bt, e }) => {   // se tapa los ojos… y mira por un lado
     const c = bt % 2.7, peek = sm((c - 1.0) / 0.18) * (1 - sm((c - 1.9) / 0.18));

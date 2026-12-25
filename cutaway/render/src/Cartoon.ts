@@ -85,7 +85,7 @@ export function cartoonPass(root: THREE.Object3D, p: P, t: number, rig: (q: P, t
     c.hands.forEach((h, i) => {
       const r = HAND_RIG.get(h) as HandRig, raised = ys[i] >= top - 1e-3 && c.hands.length > 1 ? true : c.hands.length === 1;
       const five = HANDS.get(h);
-      if (five && h.userData.pin) { h.scale.set(r.sx, r.sy, r.sz); five.pose(h.userData.pin); return; }
+      if (five && h.userData.pin) { const b = h.userData.pin.big ?? 1; h.scale.set(r.sx * b, r.sy * b, r.sz * b); five.pose(h.userData.pin); return; }
       if (five) { h.scale.set(r.sx, r.sy, r.sz); const lift = ys[i] - h.parent!.getWorldPosition(new THREE.Vector3()).y, holds = !!p.prop && h.parent!.children.some((o) => o !== h && o.visible && !o.userData.limb && !(o as THREE.Mesh).isMesh && o.children.some((q) => q.visible)), q = { ...p, prop: holds ? p.prop : undefined }, now = fingersFor(q, raised || holds, lift), was = p.from && p.from !== p.pose ? fingersFor({ ...q, pose: p.from, bt: 9 }, raised || holds, lift) : now, u = Math.min(1, Math.max(0, p.bt / 0.16));
         five.pose({ up: now === "flat" && !!p.prop && PLATTERS.has(p.prop), to: now, from: was, u: u * u * (3 - 2 * u), life: now === "soft" ? 0.16 * noise(t * 0.8 + i * 7.3, 5) : now === "open" ? 0.09 * noise(t * 1.7 + i * 3.1, 9) : 0 }); return; }
       const s = handShapeFor(p.pose, p.prop, raised);
