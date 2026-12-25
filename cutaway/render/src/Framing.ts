@@ -120,6 +120,15 @@ export function closeOnBox(c: THREE.PerspectiveCamera, b: THREE.Box3, most = 2.1
   const z = Math.min(most, 1.8 / (u1 - u0), (2 * (lowPx - topPx)) / screenH / (v1 - v0)); if (!(z >= 1)) return false;
   const e = c.projectionMatrix.elements, dx = (-z * (u0 + u1)) / 2, dy = 1 - (topPx + lowPx) / screenH - (z * (v0 + v1)) / 2; e[0] *= z; e[5] *= z; e[8] = z * e[8] - dx; e[9] = z * e[9] - dy; c.projectionMatrixInverse.copy(c.projectionMatrix).invert(); return true;
 }
+/** TUMBADO EN EL SUELO (25-12-2026): con la cámara de siempre era una figura cortada por el borde (sin gorra ni frente) en el tercio de abajo y media pantalla de pared. La cámara baja, se
+ *  acerca por donde estaba mirando y lo saca entero, de lado a lado, entre el titular y los subtítulos; en el corte de cerca, la cara y los hombros. `sd` = de qué lado tiene los pies. */
+export const LIE_HALF = 1.06, LIE_FILL = 0.9, LIE_ROW = 1075;
+export function lieShot(c: THREE.PerspectiveCamera, at: { X: number; Z: number; sd: number }, fov: number, close: boolean, confine: (p: THREE.Vector3) => void, screenH = 1920): void {
+  const x = close ? at.X - at.sd * 0.52 : at.X, half = close ? 0.62 : LIE_HALF, y = close ? 0.5 : 0.42, dir = new THREE.Vector3(c.position.x - at.X, 0, c.position.z - at.Z), far = Math.min(9.5, Math.max(4.6, dir.length())); dir.normalize(); dir.x *= 0.7; dir.normalize();
+  const p = new THREE.Vector3(x, 0, at.Z).addScaledVector(dir, far); p.y = close ? 0.95 : 1.25; confine(p); c.position.copy(p);
+  const d = Math.max(2.2, Math.hypot(p.x - x, p.z - at.Z) - 0.3), k = half / (LIE_FILL * d * c.aspect); c.fov = Math.min(fov * 1.5, (Math.atan(k) * 360) / Math.PI); c.lookAt(x, y, at.Z); c.updateProjectionMatrix(); c.updateMatrixWorld();
+  c.projectionMatrix.elements[9] -= 1 - (2 * LIE_ROW) / screenH; c.projectionMatrixInverse.copy(c.projectionMatrix).invert();   // el centro de la figura, en LIE_ROW
+}
 /** Los dos de cerca: lo que quepan las dos cabezas enteras (como mucho ×`most`). */
 export function closeOnTwo(c: THREE.PerspectiveCamera, a: THREE.Object3D, b: THREE.Object3D, most: number, topPx = CLOSE_TOP, screenH = 1920): boolean {
   const p = headAt(c, a, screenH), q = headAt(c, b, screenH); if (!p || !q) return false; const mid = (p.u + q.u) / 2, z = Math.min(most, 0.95 / Math.max(Math.abs(p.u - mid) + p.r, Math.abs(q.u - mid) + q.r)), top = Math.min(p.top, q.top); if (!(z > 1.1) || !(top < Infinity)) return false;

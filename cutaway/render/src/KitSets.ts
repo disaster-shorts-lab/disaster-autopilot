@@ -29,13 +29,14 @@ import * as PZ from "./Pieces3";
 import * as PO from "./Pieces7";
 import * as PM from "./Pieces8";
 import * as P9 from "./Pieces9";
+import { menuBoard, menuFor, menuSize } from "./Boards";
 import * as WT from "./Water";
 import { goodsOf, lightCone, screenArt, signDoodle } from "./Shops";
 import * as PV from "./Pieces4";
 import * as P5 from "./Pieces5";
 import * as PW from "./Pieces6";
 import { cartoonCrowd } from "./Audience";
-import { screenShow, showFor, type Show } from "./ScreenShows";
+import { screenShow, showBehind, showFor, type Show } from "./ScreenShows";
 import { paintPlate, freshPosters } from "./Art";
 import { noise } from "./Natural";
 import { heap } from "./Heaps";
@@ -317,7 +318,7 @@ function seatSigns(A: O, k: O, name: string, made: Placed[], room: { z0: number;
   const put = (objs: O[], [dx, dy, sc, w2]: Seat, isMain: boolean) => objs.forEach((o) => {
     if (isMain && w2 && two) { const n = two.make(w2); n.position.copy(o.position); n.userData = { ...o.userData, tw: w2, th: signHeight(2) }; k.s.remove(o); k.s.add(n); if (k.focus === o) k.focus = n; main = n; o = n; }
     if (isMain) { o.position.x += dx; o.position.y += dy; o.scale.multiplyScalar(sc); return; }
-    const w = new THREE.Group(); w.position.set(dx, dy, 0); w.userData = { ...o.userData }; ["texto", "tw", "th", "sign"].forEach((q) => delete w.userData[q]); ["kind", "wallSign"].forEach((q) => delete o.userData[q]); w.name = o.name; k.s.remove(o); w.add(o); k.s.add(w); });   // envuelta: si la pieza se mueve sola, sigue moviéndose desde aquí
+    const w = new THREE.Group(); if (sc !== 1) { const m = new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3()); w.scale.set(sc, sc, 1); dx += m.x * (1 - sc); dy += m.y * (1 - sc); } w.position.set(dx, dy, 0); w.userData = { ...o.userData }; ["texto", "tw", "th", "sign"].forEach((q) => delete w.userData[q]); ["kind", "wallSign"].forEach((q) => delete o.userData[q]); w.name = o.name; k.s.remove(o); w.add(o); k.s.add(w); });   // envuelta: si la pieza se mueve sola, sigue moviéndose desde aquí
   const known = SEATS.get(name), seat = known ?? new Map<number, Seat>(); if (!known) SEATS.set(name, seat);
   if (!known) {
     k.s.updateMatrixWorld(true);
@@ -343,7 +344,7 @@ function seatSigns(A: O, k: O, name: string, made: Placed[], room: { z0: number;
       const score = (f: O, dx: number, dy: number, sc: number) => { let ok = 0, cut = 0; const lim = 0.1 * f.pts.length; for (const q of f.pts) { const n = mv(q, dx, dy, sc).project(cam); if (Math.abs(n.x) > 0.95) { if (++cut > lim) return -1; continue; } if (n.y > TOP) continue; if (front.some((r) => n.x > r.u0 && n.x < r.u1 && n.y > r.v0 && n.y < r.v1)) { if (++cut > lim) return -1; continue; } ok += 1 - hid(n.x, n.y); } return ok / f.pts.length; };   // a medias detrás de un mueble queda peor que detrás del titular
       const fits = (f: O, dx: number, dy: number, sc: number) => { if (mv(new THREE.Vector3(c.x, f.box.max.y, zc), dx, dy, sc).project(cam).y > 0.316) return false; const b = new THREE.Box3(mv(f.box.min, dx, dy, sc), mv(f.box.max, dx, dy, sc)); if (room.indoor && (b.min.y < 1.0 || b.max.x > room.hx - 0.1 || b.min.x < 0.1 - room.hx)) return false; if (pole) { b.expandByScalar(0.06); if (alive.some((q) => q.intersectsBox(b)) || (whole ??= pieces.map((q) => hull(q.parts))).some((q) => !q.isEmpty() && q.intersectsBox(b))) return false; } else b.expandByScalar(-0.012); return !rest.some((q) => q.b.intersectsBox(b)); };
       const now = Math.max(0, score(forms[0], 0, 0, 1)); let best: Seat | null = null, form = forms[0], top = now + 0.14; if (now > 0.86) continue;
-      for (const f of forms) for (const sc of j.i < 0 ? [1, 0.85, 0.72, 0.6, 0.5] : [1]) for (let a = -15; a <= 15; a++) for (let b = 0; b <= 16; b++) { const dx = pole ? 0.25 * a - c.x : 0.2 * a, dy = -0.1 * b, r = score(f, dx, dy, sc) - 0.035 * Math.abs(pole ? 0 : dx) - 0.03 * Math.abs(dy) - 0.35 * (1 - sc) - (f.w2 ? 0.03 : 0); if (r > top && fits(f, dx, dy, sc)) { top = r; form = f; best = f.w2 ? [+dx.toFixed(2), +dy.toFixed(2), sc, f.w2] : [+dx.toFixed(2), +dy.toFixed(2), sc]; } }
+      for (const f of forms) for (const sc of j.i < 0 ? [1, 0.85, 0.72, 0.6, 0.5] : j.objs[0].userData.carta ? [1, 0.88, 0.76] : [1]) for (let a = -15; a <= 15; a++) for (let b = 0; b <= 16; b++) { const dx = pole ? 0.25 * a - c.x : 0.2 * a, dy = -0.1 * b, r = score(f, dx, dy, sc) - 0.035 * Math.abs(pole ? 0 : dx) - 0.03 * Math.abs(dy) - 0.35 * (1 - sc) - (f.w2 ? 0.03 : 0); if (r > top && fits(f, dx, dy, sc)) { top = r; form = f; best = f.w2 ? [+dx.toFixed(2), +dy.toFixed(2), sc, f.w2] : [+dx.toFixed(2), +dy.toFixed(2), sc]; } }
       if (best) { seat.set(j.i, best); const [bx, by, bs] = best; j.parts = (form.w2 ? [{ b: form.box, r: j.parts[0].r }] : j.parts).map((q) => { const b = new THREE.Box3(mv(q.b.min, bx, by, bs), mv(q.b.max, bx, by, bs)); return { b, r: S.rect(S.corners(b)) }; }); if (j.i >= 0) pieces[j.i].parts = j.parts; }
     }
   }
@@ -1121,7 +1122,8 @@ export const PROPS: Record<string, PropFn> = {
     const scr = glow(A, k.box(w, h, 0.02, C(o, "c", 0xdff0ff), 0, o.y ?? 2.4, 0.07, 0.005, g), C(o, "c", 0xdff0ff), 0.8);
     if (!o.movie && !o.text) onScreen(A, k, g, w, h, 0, o.y ?? 2.4, 0.085, (o.show as Show | undefined) ?? showFor(PLACE), Math.round(Math.abs(x) * 7));   // sin texto ya no es un rectángulo blanco (24-12-2026)
     if (o.movie) moviePicture(A, scr, w, h, o.seed ?? 0);   // 21-12-2026: la pantalla del autocine ya no está en blanco
-    if (o.text) A.label(k, [o.text], w * 0.8, h * 0.4, o.bg ?? "#dff0ff", o.fg ?? "#1d3a6a", x, o.y ?? 2.4, z + 0.09, ry, true); },
+    if (o.text && has("cel_look")) { const back = showBehind(PLACE); if (back === "movie") moviePicture(A, scr, w, h, o.seed ?? 0); else onScreen(A, k, g, w, h, 0, o.y ?? 2.4, 0.083, back, Math.round(Math.abs(x) * 7)); }   // detrás del texto también echa algo: con el titular encima se quedaba vacía (25-12-2026)
+    if (o.text) A.label(k, [o.text], w * 0.8, h * 0.4, o.bg ?? "#dff0ff", o.fg ?? "#1d3a6a", x, (o.y ?? 2.4) - (has("cel_look") ? 0.24 * h : 0), z + 0.09, ry, true); },   // en su tercio de abajo: en medio caía detrás del titular (25-12-2026)
   arcade(A, k, x, z, ry, o) { const c = C(o, "c", 0x8a2ad6); const g = G(k, x, z, ry, "machine"); k.box(0.7, 1.8, 0.7, c, 0, 0.9, 0, 0.04, g); k.box(0.7, 0.3, 0.3, A.shade(c, 1.2), 0, 1.05, 0.45, 0.04, g);
     glow(A, k.box(0.5, 0.42, 0.02, 0x3ad0ff, 0, 1.45, 0.36, 0.01, g), [0x3ad0ff, 0xff4ab4, 0x3ad06a][(o.i ?? 0) % 3], 0.9); onScreen(A, k, g, 0.5, 0.42, 0, 1.45, 0.375, "game", Math.round(Math.abs(x) * 3)); glow(A, k.box(0.66, 0.16, 0.02, 0xffd23a, 0, 1.72, 0.36, 0.01, g), 0xffd23a, 0.9); k.ball(0.04, 0xd6262e, -0.1, 1.22, 0.52, g); k.ball(0.03, 0xffd23a, 0.12, 1.22, 0.52, g); },
   slot_machine(A, k, x, z, ry, o) { PC.slotMachine(A, k, G(k, x, z, ry, "machine"), o, (g, w, h, px, py, pz) => { glow(A, k.box(w, h, 0.012, 0xfff2c0, px, py, pz - 0.012, 0.004, g), 0xfff2c0, 0.8); onScreen(A, k, g, w, h, px, py, pz, "slots", Math.round(Math.abs(x) * 3)); }); },
@@ -1276,8 +1278,9 @@ export const PROPS: Record<string, PropFn> = {
   fish_tank(A, k, x, z, ry, o) { PC.fishTank(k, G(k, x, z, ry, "counter"), o); void A; },
   booth(A, k, x, z, ry, o) { PM.booth(k, G(k, x, z, ry, "booth"), C(o, "c", 0xd6262e)); void A; },
   pizza_oven(A, k, x, z, ry, o) { PZ.pizzaOven(A, k, G(k, x, z, ry, "oven"), seedAt(x, z)); void o; },
-  menu_board(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "board"), my = o.y ?? 2.6; k.box(2.4, 1.0, 0.06, 0x1d1d22, 0, my, 0, 0.02, g); [-1, 1].forEach((s) => k.box(0.05, my - 0.5, 0.05, 0x2a2a30, s * 1.0, (my - 0.5) / 2, 0, 0.01, g));   // `y`: más bajo, a la altura de la cabeza, no queda detrás del titular
-    A.label(k, o.text ?? ["MENU", "BURGER $5 · FRIES $2", "SHAKE $3"], 2.2, 0.85, o.bg ?? "#1d1d22", o.fg ?? "#ffd23a", x + Math.sin(ry) * 0.04, o.y ?? 2.6, z + Math.cos(ry) * 0.04, ry, true); },
+  menu_board(A, k, x, z, ry, o) { const L = (o.text ? (Array.isArray(o.text) ? o.text : [o.text]) : menuFor(PLACE)) as string[], far = !ROOM || ROOM.z0 < -6, [w, h] = menuSize(L.length, far), my = o.y ?? 2.55, hung = !!ROOM && !ry && z - ROOM.z0 < 0.95 && my - h / 2 > 0.85;   // 25-12-2026 (Boards.ts): con marco, focos y el dibujo de cada plato; en la pared va colgada y se pone donde se lee
+    const g = G(k, x, hung ? ROOM!.z0 + 0.1 : z, ry, "board"); g.userData.wallSign = true; g.userData.signY = my; g.userData.signH = h / 2 + 0.08; if (hung) g.userData.air = true; void w;
+    menuBoard(A, k, g, my, L, o.bg ?? "#23262e", o.fg ?? "#ffd23a", hung, !o.bg, far); g.userData.carta = true; },
   nachos(A, k, x, z, ry, o) { const y = o.y ?? 1.06, g = k.group(x, y, z); g.userData.air = true; g.rotation.y = ry; // bandeja de nachos sobre un mostrador (14-12-2026)
     k.box(0.9, 0.12, 0.5, C(o, "c", 0xd6262e), 0, 0.06, 0, 0.03, g); for (let i = 0; i < 16; i++) { const cx = -0.34 + (i % 6) * 0.135, cz = -0.14 + (i % 3) * 0.13, h = 0.12 + (i % 4) * 0.04; const c = k.cyl(0, 0.11, h * 1.6, 0xffc93a, cx, 0.12 + h * 0.6, cz, g, 3); c.rotation.set((i % 3 - 1) * 0.35, i * 0.9, (i % 5 - 2) * 0.22); }
     for (let i = 0; i < 6; i++) k.ball(0.06, i % 3 ? 0xff9a1a : 0x3f9a44, -0.26 + i * 0.105, 0.2 + (i % 2) * 0.06, (i % 2) * 0.1 - 0.05, g); },

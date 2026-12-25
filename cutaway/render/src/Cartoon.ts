@@ -438,7 +438,7 @@ export function buildDizzy(scene: THREE.Scene) {
   } };
 }
 /** Tumbado a gusto (contento, chulo, aburrido, colocado) o durmiendo no se ven estrellas: son del que se ha dado un golpe (24-12-2026). */
-const COMFY = new Set(["happy", "smug", "bored", "love", "stoned", "neutral"]);
+const COMFY = new Set(["happy", "smug", "bored", "love", "stoned", "neutral", "cry", "sad", "scared", "angry"]);   // ni en la rabieta ni en el ovillo (25-12-2026)
 export const dizzyOn = (pose: string, take: string | undefined, bt: number, mood = "", asleep = false) =>
   (pose === "fall" && bt > 0.9) || (pose === "lie" && !asleep && !COMFY.has(mood)) || (take === "flat" && bt > 0.75 && bt < 2.5);
 
