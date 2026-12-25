@@ -86,6 +86,11 @@ export function headAt(c: THREE.PerspectiveCamera, root: THREE.Object3D, screenH
   const h = headOf(root); if (!h) return null; return atRest(root, () => { h.updateWorldMatrix(true, true); const s = h.getWorldScale(new THREE.Vector3()).x, p = h.localToWorld(new THREE.Vector3(0, 0.26, 0)), u = p.clone().project(c).x, right = new THREE.Vector3(1, 0, 0).applyQuaternion(c.quaternion);
     return { u, r: Math.abs(p.addScaledVector(right, 0.47 * s).project(c).x - u), top: headTopPx(c, h, screenH) }; });
 }
+/** Dónde está la cara AHORA, con su gesto (−1…1, y la media anchura): el centro de las transiciones (HeroSpot.tsx). */
+export function headSpot(c: THREE.PerspectiveCamera, root: THREE.Object3D | null | undefined): { u: number; v: number; r: number } | null {
+  const h = root?.visible ? headOf(root) : null; if (!h) return null; h.updateWorldMatrix(true, false); const s = h.getWorldScale(new THREE.Vector3()).x, p = h.localToWorld(new THREE.Vector3(0, 0.26, 0)), q = p.clone().project(c); if (!(q.z > -1 && q.z < 1)) return null;
+  return { u: q.x, v: q.y, r: Math.abs(p.addScaledVector(new THREE.Vector3(1, 0, 0).applyQuaternion(c.quaternion), 0.47 * s).project(c).x - q.x) };
+}
 /** PRIMER PLANO CON LA CARA EN SU SITIO (25-12-2026, «the next shop»: al empujar, el cuerpo se inclina medio metro, la cámara miraba a los pies y salía media cara
  *  cortada por el borde): si la cabeza no cae cerca del centro, el cuadro se corre hasta ella. */
 export function centerHead(c: THREE.PerspectiveCamera, root: THREE.Object3D, slack = 0.16): void {

@@ -52,10 +52,11 @@ import { carryOffset, FALL_AT, FREE_HANDS, handTo, handWorld, HOP_W, JAB_T0, jab
 import { cornField } from "./Pieces";
 import { heady } from "./Kin";
 import type { SkySpec } from "./Sky";
-import { frameCast, followIn, BIG, keepBrowsClear, keepHeadsBelowTitle, liftTexts, setWideFrame, punchIn, TITLE_CARD_SAFE_Y, OVERLAY_SAFE_Y, noCaptions, NOCAP_K, PUNCH, PUNCH_TWO, AGAIN_ONE, AGAIN_TWO, CLOSE_ONE, FULL_FIGURE, closeOn, closeOnBox, centerHead, closeOnTwo, headAt, reactor, singleZoom } from "./Framing";
+import { headSpot, frameCast, followIn, BIG, keepBrowsClear, keepHeadsBelowTitle, liftTexts, setWideFrame, punchIn, TITLE_CARD_SAFE_Y, OVERLAY_SAFE_Y, noCaptions, NOCAP_K, PUNCH, PUNCH_TWO, AGAIN_ONE, AGAIN_TWO, CLOSE_ONE, FULL_FIGURE, closeOn, closeOnBox, centerHead, closeOnTwo, headAt, reactor, singleZoom } from "./Framing";
 import { buildJets, flyLift, flyTilt } from "./Flight";
 import { CAR_YAW, jiggle, hatPass, setHatKit, OVER_INK, buildPow, SMASH_AT, buildBirds, buildStepDust, buildClones, buildCostumes, BOOM_AT, buildBoom, buildShock, buildSoul, buildStream, buildStink, buildFeetFx, buildBreach, buildDustCloud, buildSweat, buildThink, buildZap, STREAMS, sweatOn, buildCrack, buildDizzy, buildEmanata, buildFireworks, buildMotes, buildPoof, buildRide, buildSmash, buildSpeed, cartoonPass, crackAt, dizzyOn, headWorld, popScale, takePass, setTakeNear, throwArc, throwHit, THROW_AT } from "./Cartoon";
 import { has, cutFix } from "./upgrades";
+import { SceneIdCtx, setHead } from "./HeroSpot";
 import { bigScrew } from "./Pieces4";
 import { installKitSets, kitPiece, ALARM, BEAT, CROWD, freshBeat, WEATHER, setSnowfall, type CrowdUp } from "./KitSets";
 import { animateStage, buildStage, detailCam, fitStage, placeStage, stageFocus, stageStep, STAGES } from "./Stage3D";
@@ -5697,7 +5698,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ titleRows = 2, again, known, lapse
   const speech = useContext(SpeechCtx), speaker = useContext(SpeakerCtx); const turn = useContext(TurnCtx);
   const second = speaker === "secondary" || (!!speaker && speaker !== "main" && speaker === who2);   // la frase es del hueco 2
   const mouth = second ? 0 : speech, mouth2 = second ? speech : 0;   // solo habla quien tiene la frase
-  const last = useRef("");
+  const last = useRef(""), sid = useContext(SceneIdCtx);   // escena a la que pertenece: las transiciones buscan aquí la cara
   const ref = useRef<HTMLCanvasElement>(null);
   const rRef = useRef<THREE.WebGLRenderer | null>(null);
   const pRef = useRef<Post | null>(null);
@@ -5876,7 +5877,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ titleRows = 2, again, known, lapse
   const seat2 = useMemo(() => buildSeat(T), [b]);   // silla del segundo personaje (22-12-2026)
   const doorObj = useMemo(() => (door === "slide" || door === "swing" || door === "enter" ? buildDoor(T, (door === "enter" ? "swing" : door) as DoorKind, INDOOR.has(toonBase(b.name))) : null), [b, door]);
   useLayoutEffect(() => { b.s.add(seat); b.s.add(seat2); if (doorObj) b.s.add(doorObj.g); return () => { seat.removeFromParent(); seat2.removeFromParent(); doorObj?.g.removeFromParent(); }; }, [b, seat, seat2, doorObj]);
-  useLayoutEffect(() => () => { dropGl(rRef.current); rRef.current = null; }, []);
+  useLayoutEffect(() => () => { dropGl(rRef.current); rRef.current = null; setHead(sid, null); }, []);
   useLayoutEffect(() => {
     if (!ref.current) return; setCamAngle(ang);
     const btq = move ? (onTwos ? Math.floor(bt * 15 + 1e-4) / 15 : bt) : 0;
@@ -6349,6 +6350,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ titleRows = 2, again, known, lapse
     // 21-12-2026: lo que la cámara tiene pegado o la envuelve (un árbol en un giro, una viga del ático con la grúa) no sale en este
     // fotograma (truco de rodaje): si no, el plano cercano lo corta y media pantalla se ve negra. Nunca paredes, suelos ni personajes.
     c.updateMatrixWorld(); for (const o of camBlockers(b.s, c.position, [e3.root, pov.g, ...(e2 ? [e2.root] : [])])) if (o.visible) { o.visible = false; stOcc.push(o); }
+    if (sid) { const q = insert ? null : (person ? headSpot(c, e3.root) : null) ?? (person2 && e2 ? headSpot(c, e2.root) : null); setHead(sid, q ? { cv: ref.current, ...q } : null); }   // 25-12-2026: el círculo, la estrella y los golpes, centrados en su cara
     if (CAVITY) {
       const p = pRef.current ??= makePost(W * Qr(), H * Qr());
       if (p.studio) {

@@ -130,7 +130,7 @@ def test_held_things_never_cover_the_face():
 
 def test_transitions_leave_no_black():
     tr = (SRC / "Transitions.tsx").read_text(encoding="utf-8")
-    assert "e * 1150" not in tr and "e * 2000" not in tr and "invert(1)" in tr      # escenas pegadas, y el tirón en negativo en vez de en negro
+    assert "e * 1150" not in tr and "e * 2000" not in tr and "scaleX(" in tr and "scaleY(" in tr      # escenas pegadas y estiradas; el solape, en test_transitions.py
 
 
 def test_rooms_keep_their_colour():
