@@ -85,7 +85,7 @@ export function judgeBench(A: O, k: O, g: O, w: number, c: number, text?: string
 /** Mesa del concurso: mantel con sus pliegues, cenefa de estrellas y bandejas de perritos. */
 export function contestTable(A: O, k: O, g: O, w: number, text?: string) {
   k.box(w, 0.06, 0.9, WHITE, 0, 1.0, 0, 0.012, g); const n = Math.round(w / 0.32); for (let i = 0; i < n; i++) { const x = -w / 2 + (i + 0.5) * (w / n); cut(k, g, [[-w / n / 2 + 0.004, 0.14, 0.02], [w / n / 2 - 0.004, 0.14, 0.02], [w / n / 2 - 0.012, 0.98, 0.01], [-w / n / 2 + 0.012, 0.98, 0.01]], 0.07, i % 2 ? 0x2450c8 : 0x2a5ae0, x, 0, 0.44, 0.03, 0.012); }
-  k.box(w + 0.02, 0.15, 0.03, RED, 0, 0.93, 0.488, 0.008, g); k.box(w + 0.02, 0.035, 0.034, 0xffffff, 0, 0.85, 0.488, 0.006, g); [-1, 1].forEach((s) => k.box(0.04, 0.86, 0.86, 0x2450c8, s * (w / 2 - 0.02), 0.55, 0, 0.01, g));
+  k.box(w + 0.02, 0.15, 0.03, RED, 0, 0.93, 0.488, 0.008, g); k.box(w + 0.02, 0.035, 0.034, 0xffffff, 0, 0.85, 0.488, 0.006, g); [-1, 1].forEach((s) => k.box(0.04, 0.86, 0.86, 0x2450c8, s * (w / 2 - 0.02), 0.55, 0, 0.01, g)); [-1, 0, 1].forEach((s) => [-0.36, 0.3].forEach((z) => { rod(k, g, [s * (w / 2 - 0.14), 0.02, z], [s * (w / 2 - 0.14), 0.98, z], 0.025, STEEL); k.cyl(0.035, 0.04, 0.03, INK, s * (w / 2 - 0.14), 0.015, z, g, 12); }));
   const m = Math.floor(w / 0.9); for (let i = 0; i < m; i++) { const x = -w / 2 + (i + 0.5) * (w / m), t = k.group(x, 1.035, 0.16, g); k.box(0.62, 0.025, 0.3, CHROME, 0, 0, 0, 0.012, t); for (let j = 0; j < 4; j++) { const d = k.group(-0.21 + j * 0.14, 0.045, 0, t); d.rotation.y = PI / 2; hotdog(k, d); } k.cyl(0.045, 0.036, 0.13, RED, 0.38, 0.05, -0.02, t, 14); }
   if (text) tag(A, k, g, [text], Math.min(w * 0.7, 2.6), 0.4, "#ffffff", "#d6262e", 0, 0.5, 0.495);
 }

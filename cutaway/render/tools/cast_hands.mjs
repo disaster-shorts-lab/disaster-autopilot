@@ -9,8 +9,8 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const ctx = new Proxy({}, { get: (_, k) => (k === "measureText" ? () => ({ width: 10 }) : k === "getImageData" ? (x, y, w, h) => ({ data: new Uint8ClampedArray(w * h * 4) }) : () => {}), set: () => true });
 globalThis.document = { createElement: () => ({ width: 0, height: 0, getContext: () => ctx, style: {} }) };
 const out = path.join(mkdtempSync(path.join(os.tmpdir(), "hands-")), "s.mjs");
-await build({ stdin: { contents: 'export {__rigTest, uprightProps} from "./Toon3D"; export {buildStage, placeStage, animateStage, STAGES} from "./Stage3D"; export {HANDS} from "./Limbs"; export {castMaterials} from "./Cel"; export {setUpgrades} from "./upgrades"; export * as THREE from "three";', resolveDir: path.join(here, "../src") }, bundle: true, platform: "node", format: "esm", outfile: out, logLevel: "error", loader: { ".json": "json" } });
-const { __rigTest: R, uprightProps, buildStage, placeStage, animateStage, STAGES, HANDS, castMaterials, setUpgrades, THREE } = await import(pathToFileURL(out).href);
+await build({ stdin: { contents: 'export {__rigTest, uprightProps} from "./Toon3D"; export {buildStage, placeStage, animateStage, STAGES} from "./Stage3D"; export {HANDS} from "./Limbs"; export {castMaterials} from "./Cel"; export {CROWD} from "./KitSets"; export {setUpgrades} from "./upgrades"; export * as THREE from "three";', resolveDir: path.join(here, "../src") }, bundle: true, platform: "node", format: "esm", outfile: out, logLevel: "error", loader: { ".json": "json" } });
+const M = await import(pathToFileURL(out).href), { __rigTest: R, uprightProps, buildStage, placeStage, animateStage, STAGES, HANDS, castMaterials, setUpgrades, THREE } = M;
 setUpgrades(["clay_depth", "tight_frame", "hero_body", "body_v2", "cast_v2", "cel_look"]);
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), res = { both: {}, stage: {}, look: {} };
 const hand = (A) => A.el.children.find((c) => HANDS.has(c)), palm = (A) => hand(A).localToWorld(V(0, -0.07, 0));
@@ -40,4 +40,12 @@ for (const kind of Object.keys(STAGES)) {
 res.stage = { people, skins: skins.size, hairs: hairs.size, bad };
 // 3. la copia de personaje de un material sigue a su original (camiseta del equipo, capa del héroe) y sus copias llevan el acabado
 { const src = new THREE.MeshToonMaterial({ color: 0x22aa33 }), m = new THREE.Mesh(new THREE.BoxGeometry(), src), g = new THREE.Group(); g.add(m); castMaterials(g, new Set()); const c = m.material; src.color.set(0xff0000); src.emissiveIntensity = 0.4; const again = c.clone(); res.look = { copy: c !== src, color: c.color.getHex() === 0xff0000, glow: c.emissiveIntensity === 0.4, keeps: "CEL_CAST" in (again.defines ?? {}) && again.onBeforeCompile === c.onBeforeCompile }; }
+// 4. la gente que pone cada sitio, cambiada por gente del reparto (Toon3D.castFigures): cabeza de dibujo, nadie en el aire y viva sin romperse
+{ const { CROWD } = M, bad2 = []; let figs = 0, live = 0; for (const name of ["toon_wrongbar", "toon_speakerlawn", "toon_elfcourt", "toon_planecabin", "toon_courtroom", "toon_giftparty"]) {
+    const b = R.SETS[name](), L = []; b.s.traverse((o) => { if (o.userData.fig) L.push(o); }); figs += L.length; if (!L.length) bad2.push(`${name}: sin gente`); const at0 = new Map();
+    for (const t of [0.4, 2.9, 6.1]) { Object.assign(CROWD, { on: t > 5, x: 0, z: 1, since: 5, strong: true, stink: false, act: "" }); b.ups.forEach((u) => u(t)); b.s.updateMatrixWorld(true);
+      for (const g of L) { let head = null, nan = false; g.traverse((o) => { if (o.userData.head) head = o; if (!Number.isFinite(o.matrixWorld.elements[12]) || !Number.isFinite(o.matrixWorld.elements[0])) nan = true; }); if (nan) bad2.push(`${name}: NaN`); if (!g.userData.figBody || !head) { bad2.push(`${name}: figurante antiguo`); continue; }
+        const y = head.getWorldPosition(V()).y, k = head.getWorldScale(V()).x; if (y < 0.55 || y > 1.7 || k < 0.75) bad2.push(`${name}: cabeza a ${y.toFixed(2)} m (tamaño ${k.toFixed(2)})`); const h = head.getWorldQuaternion(new THREE.Quaternion()).toArray().map((v) => v.toFixed(3)).join(); if (at0.has(g) && at0.get(g) !== h) g.userData.lives = true; at0.set(g, h); } }
+    live += L.filter((g) => g.userData.lives).length; }
+  Object.assign(CROWD, { on: false, act: "" }); res.people = { figs, live, bad: bad2 }; }
 console.log(JSON.stringify(res, null, 1));

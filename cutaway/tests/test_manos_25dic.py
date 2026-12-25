@@ -80,3 +80,33 @@ def test_outfits_are_sewn_to_the_body():
 def test_drawn_fireworks_and_water():
     fx = src("CelFx.ts")
     assert "export function fireworks(" in fx and "crownGeo" in fx
+
+
+@needs_node
+def test_the_people_of_every_place_are_drawn_like_the_cast(measured):
+    """Los figurantes de los sitios tenían la cabeza pequeña, cuerpo de maniquí y un solo brazo que se movía: al lado del protagonista parecían de otra serie."""
+    p = measured["people"]
+    assert p["bad"] == [] and p["figs"] >= 20 and p["live"] >= 0.6 * p["figs"]
+
+
+def test_figures_are_swapped_after_the_place_is_checked():
+    t, k, d = src("Toon3D.tsx"), src("KitSets.ts"), src("Dressing.ts")
+    end = t[t.index("  castFigures(k, d.stand);"):][:60]
+    assert "mergeStatic(k);" in end                                              # primero las normas del sitio, luego el reparto y al final se funde lo quieto
+    assert "g.userData.fig = {" in k and "figUps" in k and "fig.walk = {" in d     # ficha, lo que hacía antes (se quita) y quien pasa andando
+    assert "FIG_LIVE" in t                                                          # solo los más cercanos se mueven: el resto se funde y no pesa
+
+
+def test_the_audience_has_faces():
+    """Las gradas eran cubos con una bola sin cara."""
+    a, k = src("Audience.ts"), src("KitSets.ts")
+    assert "cartoonCrowd(" in k and "InstancedMesh" in a and "faceMats" in a and "lows()" in a
+    assert 'geometry?.type === "SphereGeometry"' in src("Toon3D.tsx") and "plain(new THREE.SphereGeometry(HEAD" in a   # la cara de la grada no es una calcomanía del reparto: no se le hace copia
+
+
+def test_detail_shots_of_narrated_actions_are_not_moved_by_other_passes():
+    """La mitad de los planos de detalle (el mazo, el diploma, la carta de despido) enseñaban el cielo: otro pase recolocaba la cámara sobre el protagonista."""
+    t = src("Toon3D.tsx")
+    assert "detailCam(c, stF, role" in t
+    for call in ("noCaptions() && !insert && !stF", "!insert && !stF && !hero?.pov && !hero?.pole && move !== \"prop\") keepHeadsBelowTitle(", "vista < 1 && !insert && !stF"):
+        assert call in t, call

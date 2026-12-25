@@ -42,7 +42,8 @@ import { buildPet, type PetSpec } from "./Pets";
 import { cloudShape, leafShape } from "./FxShapes";
 import { canHoldBoth, holdBoth } from "./Hold2";
 import { planeSeat } from "./Pieces5";
-import { dressStage, STAGE_PROP, stageArms, stageDo, stageHands, stageItem, stageSpec } from "./StageCast";
+import { dressFig, FIG_LIVE, figSpec, figState, type FigInfo } from "./FigureCast";
+import { dressStage, filmArm, readArms, STAGE_PROP, stageArms, stageDo, stageHands, stageItem, stageSpec } from "./StageCast";
 import { celOutfits } from "./Outfits";
 import { celRide, gripRide, RIM, type Ride } from "./Rides";
 import { carryOffset, FALL_AT, FREE_HANDS, handWorld, HOP_W, JAB_T0, jabHit, mouthFor, POLE_GRIP, rocked, SHOVE_AT, SNEAK_W, SOLO, SPEAK_POSES, SPEAK_PROPS } from "./Gestures";
@@ -964,6 +965,7 @@ function camera(k: Kit, name: string): Built {
     items.forEach((x) => free.push(x.b));
     if (!BARE.has(toonBase(name))) scatter(k, gc, d.stand, fitPerson(name, 0.33).Z, free);   // arena, asfalto, azotea: sin hierba ni flores
   }
+  castFigures(k, d.stand);
   mergeStatic(k);
   return { s: k.s, cam, ups: k.ups, base: new THREE.Vector3(...d.pos), look: new THREE.Vector3(...d.look), name, focus: k.focus } as Built;
 }
@@ -2186,7 +2188,8 @@ function extra(k: Kit, x: number, z: number, body: number, legs: number, i = 0, 
     if (helmet) { const h = k.mesh(new THREE.SphereGeometry(0.232, 22, 12, 0, Math.PI * 2, 0, Math.PI * 0.52), 0x1b1d24, 0, 1.635, -0.005, 0.02, b); h.scale.set(1, 0.92, 1);
       k.mesh(new THREE.TorusGeometry(0.232, 0.014, 8, 28), 0x2c313c, 0, 1.632, -0.005, 0, b).rotation.x = Math.PI / 2; const lens = k.mesh(new THREE.SphereGeometry(1, 18, 10), 0x6fb7d8, 0, 1.75, 0.185, 0, b); lens.scale.set(0.12, 0.04, 0.05); lens.rotation.x = -0.4;
       const sh = label(k, ["SWAT"], 0.3, 0.1, "#2a3040", "#ffffff", 0, 0, 0); sh.removeFromParent(); sh.position.set(0, 1.2, 0.165); b.add(sh); }
-    k.ups.push((t) => { b.rotation.z = 0.025 * Math.sin(t * 1.6 + i); b.rotation.y = 0.16 * Math.sin(t * 0.5 + i * 2.1); });
+    const sway = (t: number) => { b.rotation.z = 0.025 * Math.sin(t * 1.6 + i); b.rotation.y = 0.16 * Math.sin(t * 0.5 + i * 2.1); }; k.ups.push(sway);
+    if (has("cel_look")) { g.userData.figUps = [sway]; g.userData.fig = { seed: i * 17 + Math.round(Math.abs(x) * 7 + Math.abs(z) * 3) + 5, ry, top: body, pants: legs, skin: SK[Math.floor(R(7) * SK.length)], hairC: HR[Math.floor(R(8) * HR.length)], style: ["short", "spiky", "crop", "bald", "puff"][Math.floor(R(1) * 5)], glasses: !helmet && R(2) < 0.25, beard: !helmet && R(3) < 0.3, mood: helmet ? 1 : Math.floor(R(4) * 4), wear: helmet ? 0 : [0, 1, 4, 5][Math.floor(R(5) * 4)], wearC: [0xd6262e, 0x2a6ad6, 0xf2a32a, 0x3a3a40][Math.floor(R(6) * 4)], swat: helmet }; }
     return g;
   }
   [-0.1, 0.1].forEach((lx) => k.cyl(0.08, 0.08, 0.86, legs, lx, 0.43, 0, b, 10));
@@ -4519,7 +4522,7 @@ function buildGary3D(k: Kit) {
 type FamSpec = { h: number; skin: number; top: number; top2?: number; bottom: number; skirt?: boolean; shoes: number; belly: number;
   hair: "bald" | "bun" | "spiky" | "ponytail" | "long" | "short" | "crop"; hairC: number; glasses?: boolean; stache?: number; lashes?: boolean; lips?: string;
   pearls?: boolean; hoodie?: boolean; suspenders?: number; earrings?: number; santa?: boolean 
-  hat?: "police" | "cap" | "none"; hatC?: number; badge?: boolean; tie?: number; coat?: number; apron?: number; tag?: boolean; steth?: boolean; swat?: boolean; stripe?: number; long?: boolean };
+  hat?: "police" | "cap" | "none"; hatC?: number; badge?: boolean; tie?: number; coat?: number; apron?: number; tag?: boolean; steth?: boolean; swat?: boolean; stripe?: number; long?: boolean; beard?: number };
 export const FAMILY: Record<string, FamSpec> = {
   dad: { h: 1.8, skin: 0xf0b48c, top: 0x4a7a4a, top2: 0x2e5a2e, bottom: 0x7a6a50, shoes: 0x5a3a1a, belly: 1.25, hair: "bald", hairC: 0xb8b8b8, glasses: true, stache: 0xb0b0b0, suspenders: 0xa83232 },
   mom: { h: 1.68, skin: 0xf4c4a4, top: 0xd86a8a, top2: 0x9a3a5a, bottom: 0x8a5ab0, skirt: true, shoes: 0x8a3a5a, belly: 1.08, hair: "bun", hairC: 0x8a6a4a, glasses: true, lashes: true, lips: "#c8406a", pearls: true },
@@ -4549,7 +4552,7 @@ export const CROWD_CAST: Record<string, FamSpec> = {
   n_sister: { h: 1.45, skin: 0xf2c8a8, top: 0xf28ab8, top2: 0xf4f4f2, bottom: 0x8a5ab0, skirt: true, shoes: 0xf4f4f2, belly: 0.95, hair: "ponytail", hairC: 0xe8c86a },
 };
 const A_shade = (c: number) => shade(c, 0.8);
-function buildFamily3D(k: Kit, who: string, spec?: FamSpec) {
+function buildFamily3D(k: Kit, who: string, spec?: FamSpec, bare = false) {   // `bare`: sin los objetos de mano (gente del sitio que no lleva nada)
   const sp = { ...(spec ?? FAMILY[who] ?? FAMILY.brother) };
   if (has("cel_look") && [sp.coat, sp.top2, sp.top].includes(sp.bottom)) sp.bottom = shade(sp.bottom, 0.86);   // traje de un solo color: un tono de diferencia, o entre la chaqueta y la falda no hay línea (salía a puntadas)
   const root = k.group(0, 0, 0); root.userData.air = true;
@@ -4634,7 +4637,7 @@ function buildFamily3D(k: Kit, who: string, spec?: FamSpec) {
     const el = k.group(0, -0.29, 0, sh); k.cyl(0.047, 0.043, 0.27, sp.hoodie ? sp.top : SK, 0, -0.135, 0, el); const hand = k.ball(0.062, SK, 0, -0.29, 0, el); return { sh, el, hand }; };
   const LA = arm(BODY2 ? -0.3 : -0.27), RA = arm(BODY2 ? 0.3 : 0.27);
   const famPaddle = paddleMesh(k, RA.el, -0.36); famPaddle.scale.setScalar(1.7); famPaddle.visible = false;   // la familia también juega (22-12-2026)
-  const famProps = commonProps(k, RA.el) as Record<string, THREE.Object3D>; delete famProps.paddle;   // y lleva lo que diga el guion (23-12-2026: el lector del encargado, la bolsa de la suegra…)
+  const famProps = (bare ? {} : commonProps(k, RA.el)) as Record<string, THREE.Object3D>; delete famProps.paddle;   // y lleva lo que diga el guion (23-12-2026: el lector del encargado, la bolsa de la suegra…)
   if (BODY2) [LA, RA].forEach((A) => { const h = (A as { hand?: THREE.Object3D }).hand; if (!h) return; h.scale.multiplyScalar(1.22);   // manos de dibujo un poco más grandes
     const r = HAND_RIG.get(h); if (r) { r.sx *= 1.22; r.sy *= 1.22; r.sz *= 1.22; } });
   if (BODY2 && !has("cel_look")) [-1, 1].forEach((sd) => { const cap = k.ball(0.09, sp.coat ?? (sp.top2 && !sp.hoodie && !sp.suspenders ? sp.top2 : sp.top), 0.27 * sd * sp.belly, 0.6, 0, torso); cap.scale.set(1, 0.85, 0.95); });   // hombros
@@ -4648,6 +4651,7 @@ function buildFamily3D(k: Kit, who: string, spec?: FamSpec) {
   {
     combHair(k, head, sp.hair, HC, [0.27, 0.2835, 0.2592], 0.3);   // una sola masa de pelo con mechones, raya, patillas y nuca (Hair.ts, 24-12-2026)
   }
+  if (sp.beard !== undefined) { k.mesh(chinBeard(0.279), sp.beard, 0, 0.3, 0, 0, head).scale.set(1, 1.05, 0.96); mustache(k, head, sp.beard, 0.13, 0, 0.232, 0.264, -1, 0.012); }   // barba cerrada de los figurantes (FigureCast.ts); la boca va dibujada encima
   if (sp.stache) mustache(k, head, sp.stache, 0.14, 0, 0.236, 0.266, -1, 0.012);   // bigote con cuerpo (antes, dos óvalos pintados)
   const fc = document.createElement("canvas"); fc.width = 256; fc.height = 256; const fx = fc.getContext("2d")!; const ft = new THREE.CanvasTexture(fc); ft.colorSpace = THREE.SRGBColorSpace;
   if (sp.santa) { santaBeard(k, head, [0.27, 0.2835, 0.2592], 0.3, 0.24, 0.285); santaHat(k, head, 0.52, 0.285); }   // barba blanca de algodón que baja al pecho, bigote y gorro con borla
@@ -4940,6 +4944,34 @@ function stageActor(k: Kit, costume: string, hold: string | undefined, n: number
     if (seat) { seat.visible = true; fitSeat(seat, m.root); }
   };
   return { root: m.root, item: it?.o ?? (hold === "paddle" ? m.paddle : hold ? m.props[STAGE_PROP[hold]] : undefined) ?? (hold ? m.head : null), act, look: sp, hands: [m.LA, m.RA] };
+}
+/** La gente que pone el sitio, cambiada por gente del reparto cuando el sitio ya está montado y comprobado (FigureCast.ts). Los más cercanos viven (charlan, beben,
+ *  leen, pasan andando y miran al protagonista cuando hace algo gordo); los demás posan quietos y se funden con el sitio. */
+function castFigures(k: Kit, stand: number) {
+  if (!has("cel_look")) return; const figs: THREE.Object3D[] = []; k.s.traverse((o) => { if (o.userData.fig) figs.push(o); }); if (!figs.length) return;
+  k.s.updateMatrixWorld(true); const info = (g: THREE.Object3D) => g.userData.fig as FigInfo, far = (g: THREE.Object3D) => (info(g).walk ? 5 : Math.hypot(1.2 * g.position.x, g.position.z - stand)); figs.sort((a, b) => far(a) - far(b));
+  const gone = new Set(figs.flatMap((g) => (g.userData.figUps ?? []) as ((t: number) => void)[])), left = k.ups.filter((u) => !gone.has(u)); k.ups.length = 0; k.ups.push(...left);
+  const solid = k.s.children.filter((o) => o.userData.kind && !o.userData.air && !o.userData.fig && !o.userData.plane).map((o) => new THREE.Box3().setFromObject(o)).filter((b) => !b.isEmpty() && b.max.y > 0.9 && b.max.x - b.min.x < 7);
+  figs.forEach((g, n) => {
+    const f = info(g), kk = new Kit(); kk.s = new THREE.Scene(); g.children.slice().forEach((c) => { if (c !== k.focus) c.removeFromParent(); }); g.scale.set(1, 1, 1); g.rotation.set(0, 0, 0);
+    const prop = f.act === "drink" ? "cup" : f.act === "eat" ? "burger" : f.act === "read" ? "book" : undefined, m = buildFamily3D(kk, "crowd", figSpec(f, crowdSpec as never) as FamSpec, !prop);
+    Object.entries(m.props).forEach(([q, o]) => { if (q !== prop) { o.removeFromParent(); delete m.props[q]; } }); m.paddle.removeFromParent();
+    const hat = dressFig(kk, m, f, (c) => { policeCap(kk, m.head, 0.5, 0.292, c, T(0xf2c84a, 0.2), (v) => { bill(kk, 0.44, 0.2, 0x15151b, 0, 0.0, 0.2, v, 0.032, 0.022).rotation.x = 0.3; }); }), it = f.phone || f.ketchup ? stageItem(kk, m, f.phone ? "phone" : "ketchup") : null, seat = f.sit ? buildSeat(T) : null;
+    g.add(m.root); if (seat) g.add(seat); m.root.visible = true; g.userData.figBody = true;
+    // la cabeza de dibujo ocupa más que la de antes: si toca un mueble alto o a otro, se queda un poco más pequeño
+    const X = g.position.x, Z = g.position.z, H = m.root.scale.x * 1.72, hit = (s: number) => { const r = 0.35 * s, y = f.sit ? 1.15 : (H - 0.4) * s, b = new THREE.Box3(new THREE.Vector3(X - r, y - r, Z - r), new THREE.Vector3(X + r, y + r, Z + r)); return solid.some((q) => q.intersectsBox(b)) || figs.some((o) => o !== g && !info(o).walk && Math.hypot(o.position.x - X, o.position.z - Z) < 0.74 * s); };
+    m.root.scale.multiplyScalar(f.walk || !hit(1) ? 1 : !hit(0.9) ? 0.9 : 0.84);
+    const near = figs.filter((o) => o !== g && !info(o).walk && Math.hypot(o.position.x - X, o.position.z - Z) < 1.9).sort((a, b) => Math.hypot(a.position.x - X, a.position.z - Z) - Math.hypot(b.position.x - X, b.position.z - Z))[0], chat = near && !f.walk ? Math.atan2(near.position.x - X, near.position.z - Z) : undefined, ph = (f.seed * 0.37) % 6.28;
+    const play = (t: number) => {
+      const w = f.walk; let p: Person3D, open = 0, film = false, look = 0;
+      if (w) { const d = (w.off + t * w.sp) % (2 * w.L); g.position.x = w.dir > 0 ? -w.L + d : w.L - d; p = { fx: 0.5, pose: "walk", mood: typeof f.mood === "string" ? f.mood : "neutral", bt: t + 3, from: "walk", heading: w.dir * Math.PI / 2, dist: d } as Person3D; }
+      else { const q = figState(f, t, { on: CROWD.on, dx: CROWD.x - X, dz: CROWD.z - Z, since: CROWD.since, strong: CROWD.strong, stink: CROWD.stink, act: CROWD.act }, WEATHER.w, chat); open = q.open; film = !!q.film; look = q.head; p = { fx: 0.5, pose: f.sit ? "sit" : q.pose, mood: q.mood, bt: q.bt, from: f.sit ? "sit" : q.from, prop: q.prop, turn: q.turn } as Person3D; }
+      headsBack(m.root); m.pose(p, t + ph, open, 0, 0); if (look) { let y = look - m.body.rotation.y; y = Math.atan2(Math.sin(y), Math.cos(y)); m.head.rotation.y += 0.8 * Math.max(-0.85, Math.min(0.85, y)); }
+      cartoonPass(m.root, p, t + ph, rigFor); if (it) it.o.visible = film; if (film) { filmArm(m, t + ph); stageHands(m, it, "hold", t + ph, 9, 0, p.turn ?? 0); } if (p.prop === "book") readArms(m); if (hat) hatPass(m.root, hat, 9); uprightProps(m.root, t + ph); m.root.visible = true;
+      if (seat) { seat.visible = true; fitSeat(seat, m.root); seat.position.sub(g.position); }
+    };
+    play(n * 1.37); if (n < FIG_LIVE) { (play as CrowdUp).crowd = !f.walk; k.ups.push(play); }
+  });
 }
 export const FAMILY_WHO = ["dad", "mom", "brother", "sister", "girlfriend", "dog", "cat", "cop", "boss", "doctor", "cashier", "grandma", "mocker", "santa"] as const;
 const buildCast2 = (k: Kit, who: string) => who in PETS ? buildPet3D(k, who)

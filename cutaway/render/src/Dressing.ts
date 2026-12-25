@@ -384,11 +384,12 @@ function walkers(A: O, k: O, PROPS: Record<string, (A: O, k: O, x: number, z: nu
     const g = k.s.children[n0] as THREE.Object3D | undefined;
     if (!g) continue;
     const legL = g.getObjectByName("piernaL"), legR = g.getObjectByName("piernaR"), y0 = g.position.y;
+    if (g.userData.fig) g.userData.fig.walk = { off, sp, L, dir };
     k.ups.push((t: number) => {
       const d = (off + t * sp) % (2 * L), x = dir > 0 ? -L + d : L - d;
       g.position.x = x; g.position.y = y0 + 0.025 * Math.abs(Math.sin((d / 0.7) * Math.PI));
       const a = 0.42 * Math.sin((d / 0.7) * Math.PI); if (legL) legL.rotation.x = a; if (legR) legR.rotation.x = -a;
-    });
+    }); g.userData.figUps = [k.ups[k.ups.length - 1]];
     boxes.push(lane); n++;
   }
   return n;
