@@ -8,6 +8,7 @@
  * (mesa con sillas, escritorio con su silla) son UNA pieza.
  * ========================================================================================== */
 import { BEAT } from "./Beat";
+import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import placesData from "./kit_places.json";
 import { withFaceLife, turnsTo } from "./FaceLife";
 import { has } from "./upgrades";
@@ -1779,11 +1780,18 @@ export const PROPS: Record<string, PropFn> = {
   waffle_stack(A, k, x, z, ry, o) { const g = G(k, x, z, ry, o.decor ? "pile" : "table"); if (o.decor) g.userData.decor = true; nearHim(k, g, o, x, z); const s = o.s ?? 1, gr = Array.isArray(o.grow) ? o.grow : null, n = gr ? gr[1] : o.n ?? 6, y0 = o.table === false ? 0 : 0.75, lean = o.lean ?? 0;   // torre de gofres en su plato (25-12-2026): n gofres con mesa de diner; `grow: [de, a]` = van cayendo uno a uno durante el plano (`dur` s); `lean` la inclina y con `tip` se va inclinando; `sway` = se mece
     if (y0) { k.cyl(0.5, 0.5, 0.05, 0xf2f2ee, 0, y0 - 0.025, 0, g, 28); k.cyl(0.52, 0.52, 0.025, 0xd6262e, 0, y0 - 0.06, 0, g, 28); k.cyl(0.05, 0.05, y0 - 0.07, 0xb8bcc4, 0, (y0 - 0.07) / 2, 0, g, 10); k.cyl(0.28, 0.3, 0.03, 0xb8bcc4, 0, 0.015, 0, g, 16); }
     const t = k.group(0, y0, 0, g); t.rotation.z = lean; k.cyl(0.3 * s, 0.24 * s, 0.03, 0xffffff, 0, 0.015, 0, t, 28);
-    const th = 0.07 * s, sd = seedAt(x, z), ws: O[] = []; for (let i = 0; i < n; i++) { const w = k.group(0.012 * s * Math.sin(i * 2.4 + sd), 0.03 + th * i, 0.012 * s * Math.cos(i * 1.7 + sd), t); w.rotation.y = 0.5 * Math.sin(i * 1.3 + sd); ws.push(w);
-      k.box(0.4 * s, th * 0.8, 0.4 * s, i % 2 ? 0xd8963c : 0xe0a044, 0, th * 0.4, 0, 0.012 * s, w); k.box(0.3 * s, th * 0.2, 0.3 * s, 0xb8742a, 0, th * 0.82, 0, 0.004, w); if (i % 3 === 0 && s > 3) k.box(0.2 * s, th * 0.5, 0.42 * s, 0x8a3c10, 0.16 * s * Math.sin(i + sd), th * 0.3, 0.02 * s, 0.004, w); }
+    const th = 0.07 * s, sd = seedAt(x, z), ws: O[] = [], n0 = gr ? Math.max(0, Math.min(n, Math.floor(gr[0]) - 1)) : n, by = new Map<number, O[]>(), M4 = new A.THREE.Matrix4(), Q4 = new A.THREE.Quaternion(), E4 = new A.THREE.Euler(), one = new A.THREE.Vector3(1, 1, 1);
+    // los gofres que no se mueven van fundidos en tres mallas (25-12-2026: 64 gofres sueltos de la torre costaban ×3,5 por fotograma y el render de GitHub no llegaba en una hora); solo los que caen (`grow`) van sueltos
+    const proto = new Map<string, O>(), geoOf = (w: number, h: number, d: number, r: number) => { const key = `${w}|${h}|${d}`; let q = proto.get(key); if (!q) { const m = k.box(w, h, d, 0xffffff, 0, 0, 0, r, t); q = m.geometry; m.removeFromParent(); proto.set(key, q); } return q.clone(); };   // la misma caja redondeada que los gofres sueltos
+    const put = (c: number, w: number, h: number, d: number, px: number, py: number, pz: number, ry2: number, r = 0.012 * s) => { const q = geoOf(w, h, d, r); M4.compose(new A.THREE.Vector3(px, py, pz), Q4.setFromEuler(E4.set(0, ry2, 0)), one); q.applyMatrix4(M4); (by.get(c) ?? by.set(c, []).get(c)!).push(q); };
+    for (let i = 0; i < n; i++) { const wx = 0.012 * s * Math.sin(i * 2.4 + sd), wy = 0.03 + th * i, wz = 0.012 * s * Math.cos(i * 1.7 + sd), wr = 0.5 * Math.sin(i * 1.3 + sd), c0 = i % 2 ? 0xd8963c : 0xe0a044;
+      if (i < n0) { put(c0, 0.4 * s, th * 0.8, 0.4 * s, wx, wy + th * 0.4, wz, wr); put(0xb8742a, 0.3 * s, th * 0.2, 0.3 * s, wx, wy + th * 0.82, wz, wr, 0.004); ws.push(null); continue; }
+      const w = k.group(wx, wy, wz, t); w.rotation.y = wr; ws.push(w);
+      k.box(0.4 * s, th * 0.8, 0.4 * s, c0, 0, th * 0.4, 0, 0.012 * s, w); k.box(0.3 * s, th * 0.2, 0.3 * s, 0xb8742a, 0, th * 0.82, 0, 0.004, w); }
+    by.forEach((gs, c) => { const m = mergeGeometries(gs, false); if (m) k.mesh(m, c, 0, 0, 0, 0, t); });
     const top = k.group(0, 0.03 + th * n, 0, t); k.box(0.12 * s, 0.05 * s, 0.11 * s, 0xfff0a0, 0.02, 0.025 * s, 0.01, 0.01, top); k.cyl(0.17 * s, 0.2 * s, 0.012, 0x8a3c10, 0, 0.004, 0, top, 18);
     if (gr || o.tip || o.sway) k.ups.push(Object.assign((tt: number) => { const u = BEAT.on ? BEAT.bt : 0;
-      if (gr) { const f = gr[0] + (gr[1] - gr[0]) * Math.min(1, u / (o.dur ?? 2.4)), full = Math.floor(f), fr = f - full; ws.forEach((w, i) => { w.visible = i <= full; w.position.y = 0.03 + th * i + (i === full ? (1 - fr) * (1 - fr) * 0.9 * Math.max(1, s) : 0); w.scale.y = i === full - 1 ? 1 - 0.25 * Math.max(0, 1 - fr * 4) : 1; }); top.position.y = 0.03 + th * Math.min(n, full); }
+      if (gr) { const f = gr[0] + (gr[1] - gr[0]) * Math.min(1, u / (o.dur ?? 2.4)), full = Math.floor(f), fr = f - full; ws.forEach((w, i) => { if (!w) return; w.visible = i <= full; w.position.y = 0.03 + th * i + (i === full ? (1 - fr) * (1 - fr) * 0.9 * Math.max(1, s) : 0); w.scale.y = i === full - 1 ? 1 - 0.25 * Math.max(0, 1 - fr * 4) : 1; }); top.position.y = 0.03 + th * Math.min(n, full); }
       t.rotation.z = (o.tip ? lean * (0.25 + 0.75 * Math.min(1, u / (o.dur ?? 2.2)) ** 2) : lean) + (o.sway ? o.sway * Math.sin(tt * 0.8) : 0); }, { near: o.near !== undefined })); },
   dinner_plate(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "rug"); g.userData.decor = true; nearHim(k, g, o, x, z); const s = o.s ?? 1; k.cyl(1.25 * s, 1.15 * s, 0.05, 0xffffff, 0, 0.025, 0, g, 40); k.cyl(0.95 * s, 0.95 * s, 0.012, 0xe4e8f0, 0, 0.055, 0, g, 40);   // plato gigante plano: él encima como guarnición
     for (let i = 0; i < 26; i++) { const a = i * 2.4, r = (0.98 + 0.14 * ((i * 7) % 5) / 5) * s; if (i % 3) k.ball(0.055, 0x5ac04a, Math.cos(a) * r, 0.08, Math.sin(a) * r, g); else { const q = k.box(0.12, 0.06, 0.12, 0xf28a2a, Math.cos(a) * r, 0.08, Math.sin(a) * r, 0.02, g); q.rotation.y = a; } } },

@@ -369,7 +369,7 @@ def render(props: Path, out: Path, log: RunLogger, frames: str | None = None) ->
         cmd.append("--gl=swangle")
     t0 = time.time()
     try:
-        subprocess.run(cmd, cwd=RENDER, check=True, timeout=3600)
+        subprocess.run(cmd, cwd=RENDER, check=True, timeout=5400)   # 25-12-2026: un vídeo de 51 s con escenas pesadas no llegó en 60 min; el flujo corta a los 120
     except subprocess.CalledProcessError:
         # Chrome puede caerse por memoria («Target closed») con escenas de mucha gente: reintento con un solo hilo.
         log.log("render_retry", reason="browser_crash", concurrency=1)
