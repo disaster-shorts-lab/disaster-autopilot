@@ -128,6 +128,8 @@ export const HANDS: Record<string, (h: H) => void> = {
   inspect: ({ q, bt, e }) => {   // MIRAR POR DEBAJO: levanta lo que lleva por encima de los ojos, le da la vuelta (uprightProps, flipK) y lo mira desde abajo
     const sd = q.inLeft ? -1 : 1, A = q.inLeft ? q.LA : q.RA, B = q.inLeft ? q.RA : q.LA, k = Math.min(1, e), w = 0.02 * Math.sin(bt * 3.1); q.head.rotation.x -= 0.2 * k; q.head.rotation.z -= 0.07 * sd * k;
     handTo(A, V(0.56 * sd, 1.14 + w, 0.4), sd, k, V(1, -0.6, -0.1)); handTo(B, V(-0.2 * sd, 0.5 + w, 0.42), -sd, k, V(1, -0.6, -0.1)); },
+  ears: ({ p, q, t, e }) => { const k = Math.min(1, e), w = 0.012 * Math.sin(t * 31), top = !!(q as { raccoon?: boolean }).raccoon;   // SE TAPA LOS OÍDOS («it's loud»): las palmas en las orejas, encogido
+    q.head.rotation.x += 0.12 * k; q.head.rotation.z += 0.05 * Math.sin(t * 7) * k; const y = top ? 0.52 : 0.31; handTo(q.LA, at(q, -0.35, y - 0.14 + w, 0.24), -1, k, V(1, 0.1, -0.2)); if (p.prop) carry(q.RA, 1); else handTo(q.RA, at(q, 0.35, y - 0.14 - w, 0.24), 1, k, V(1, 0.1, -0.2)); },
   work: ({ p, q, bt, e }) => {   // MANOS A LA OBRA: las dos manos se turnan sobre la mesa (envolver, amasar, montar, teclear)
     const k = Math.min(1, e), a = bt * WORK_W, one = (A: BodyParts["LA"], sd: number, f: number) => handTo(A, V(sd * (0.15 + 0.1 * Math.cos(a * 0.5 + f)), 0.2 + 0.11 * Math.max(0, Math.sin(a + f)), 0.45 + 0.05 * Math.sin(a * 0.5 + f)), sd, k, V(1, -0.5, -0.15));
     one(q.LA, -1, 0); if (!p.prop) one(q.RA, 1, Math.PI); q.head.rotation.x += 0.07 * k; },

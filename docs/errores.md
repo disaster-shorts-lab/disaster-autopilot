@@ -167,3 +167,6 @@ vídeo por bueno, repasar la lista entera.
 | 25-12 | El polvo del derrumbe salía otra vez en cada plano de después, y el letrero ya estaba puesto antes de comprarlo | `"dust": false` y un sitio por momento de la historia (`NORMAS.md` §15) |
 | 25-12 | Una cara que no existe («proud») salía neutra sin avisar | `validate._mood_rules` |
 | 25-12 | La clave de Buffer de Earl caducó y nadie se enteró hasta mirar los registros | `lanzar-lote.yml` prueba la clave y avisa; `solo_publicar` programa lo ya renderizado |
+| 25-12 | Un sitio podía fallar al montarse («hay un objeto delante del personaje») según qué plano se hubiera dibujado antes: la paja recordaba la boca del plano anterior | `freshBeat()` lo reinicia todo; `test_un_sitio_se_monta_sin_recordar_el_plano_anterior` |
+| 25-12 | Lo que un sitio apaga en grupo (la lechuga del taco mordido) seguía viéndose: se fundía con el resto al montar el sitio | `mergeStatic` mira si se ve de verdad, contando los grupos que lo contienen (`seen`) |
+| 25-12 | «You bought his boat» con el barco tapado, «it's loud» en una calle vacía, el juez cortado | Repaso frase a frase: lo que se nombra, entero y en cuadro (`near`, `shots`, `vista`) |

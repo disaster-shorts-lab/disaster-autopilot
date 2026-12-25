@@ -751,7 +751,9 @@ function mergeStatic(k: Kit) {
   const meshes: THREE.Mesh[] = [];
   k.s.updateMatrixWorld(true);
   k.s.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh && !(m as unknown as THREE.InstancedMesh).isInstancedMesh && m !== k.focus) meshes.push(m); });
-  const snap = () => meshes.map((m) => [m.matrixWorld.elements.join(","), m.material, (m.geometry.attributes.position as THREE.BufferAttribute).version, m.visible]);
+  // Se ve de verdad: él y todo lo que lo contiene (25-12-2026: un grupo que se apaga entero, como la lechuga del taco mordido, se fundía con el resto y nunca desaparecía)
+  const seen = (m: THREE.Object3D) => { for (let o: THREE.Object3D | null = m; o && o !== k.s; o = o.parent) if (!o.visible) return false; return true; };
+  const snap = () => meshes.map((m) => [m.matrixWorld.elements.join(","), m.material, (m.geometry.attributes.position as THREE.BufferAttribute).version, seen(m)]);
   const ref = snap(), moving = new Set<THREE.Mesh>();
   for (const tt of [0.37, 1.9, 4.3, 7.7, 13.1, 23.9]) {
     BEAT.on = true; BEAT.x = tt / 10; BEAT.bt = tt; ALARM.bt = tt / 4;   // lo que se coloca junto al protagonista (`near`) o pita con el beat también se mueve: no se funde
@@ -3154,7 +3156,7 @@ export const POSES_3D = ["stand", "talk", "point", "think", "shrug", "jump", "fa
   "recoil", "plead", "look", "walk", "run", "sit", "stand_up", "drink", "open_door", "kneel", "flex", "scream", "salute", "stretch", "hang", "hide",
   "bow", "kiss", "sneak", "spin", "lie", "shiver", "punch", "hug", "phone", "cover", "clap", "give", "grab", "write", "pull", "eat", "thumbs_up", "throw", "laugh", "clench", "ready",
   "shove", "high_five", "handshake", "whisper", "pat", "shake",   // a dos (24-12-2026): Gestures.DUO
-  "inspect", "work", "hammer", "finger_pull", "sprinkle"] as const;   // 25-12-2026: mirar por debajo, manos a la obra, martillazos, tirar con un dedo
+  "inspect", "work", "hammer", "finger_pull", "sprinkle", "ears"] as const;   // 25-12-2026: mirar por debajo, manos a la obra, martillazos, tirar con un dedo
 /** Acciones de la vida diaria (19-12-2026, Luis: «que puedan estar sentados, que se levanten, abrir una puerta, beber agua…»).
  *  `sit` (sentado en una silla que aparece debajo: nunca flota), `stand_up` (se levanta de la silla en 0,7 s), `drink` (se lleva la
  *  botella o el vaso a la boca, echa la cabeza atrás y baja; en bucle de 2,2 s) y `open_door` (alarga el brazo y empuja la puerta del
@@ -4319,7 +4321,7 @@ function buildRocco3D(k: Kit, v: RaccoonVar = {}) {
       k.mesh(patch(TC, (q) => { const w = 0.078 * Math.sqrt(Math.max(0, 1 - (q * 0.98) ** 2)); return [0.436 + 0.072 * q, -w, w]; }, 0.003, 10, 10), shade(FUR, 0.72), 0, 0, 0, 0.006, head);
       k.mesh(patch(TC, (q) => [0.426 + 0.024 * q, -0.088, 0.088], 0.012, 10, 3), shade(v.cap, 0.86), 0, 0, 0, 0.006, head); } }
   const fc = document.createElement("canvas"); fc.width = 256; fc.height = 256; const fx = fc.getContext("2d")!; const ft = new THREE.CanvasTexture(fc); ft.colorSpace = THREE.SRGBColorSpace;
-  const eyes = { x: 88, y: 108, rx: 24, ry: 26, iris: "#8a5025", brow: "#ece9e0", thickness: 18 };
+  const eyes = { x: 88, y: 108, rx: 24, ry: 26, iris: "#8a5025", brow: "#ece9e0", thickness: 18, dark: true };
   const face = new THREE.Mesh(faceSurface(eyes, 0.312, Math.PI * 0.2, Math.PI * 0.6, Math.PI * 0.24, Math.PI * 0.56), faceMat(ft));
   face.position.set(0, 0.3, 0); face.scale.set(1.08, 0.98, 1); head.add(face);
   const drawFace = (p: Person3D, open: number, t: number) => {
