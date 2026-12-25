@@ -2269,7 +2269,7 @@
       "id": "2026-12-25-just-nod-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "published",
       "render_run": 0,
       "render": {
         "qa": "passed",
@@ -2287,7 +2287,18 @@
         ],
         "youtube_via": "direct",
         "due_at": "2026-12-25T20:30:00.000Z",
-        "publish_run": 0
+        "publish_run": 0,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent",
+          "youtube": "direct"
+        },
+        "confirm_tries": 1,
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhYo96-hkSD/",
+          "tiktok": "https://tiktok.com/@mayday.atlas/video/7723341794859076903",
+          "youtube": "https://youtube.com/shorts/djQsS0ZVHj8"
+        }
       },
       "note": "Producción automática (GitHub) 21:30. QA superado (38.67 s, -14.9 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (direct)"
     },
