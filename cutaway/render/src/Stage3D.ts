@@ -10,7 +10,7 @@
  * ========================================================================================== */
 import * as THREE from "three";
 import { stageYaw } from "./StageCast";
-import { coffin, flowerStand, monitor, register, xray } from "./Pieces5";
+import { coffin, flowerStand, monitor, register, xray } from "./Pieces6";
 import data from "./stages.json";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */

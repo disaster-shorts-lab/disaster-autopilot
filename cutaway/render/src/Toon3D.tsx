@@ -41,7 +41,7 @@ import { gaitLegs as gait, WALK_K, solesOf } from "./Gait";
 import { buildPet, type PetSpec } from "./Pets";
 import { cloudShape, leafShape } from "./FxShapes";
 import { canHoldBoth, holdBoth } from "./Hold2";
-import { planeSeat } from "./Pieces5";
+import { planeSeat } from "./Pieces6";
 import { dressFig, FIG_LIVE, figSpec, figState, type FigInfo } from "./FigureCast";
 import { dressStage, filmArm, readArms, STAGE_PROP, stageArms, stageDo, stageHands, stageItem, stageSpec } from "./StageCast";
 import { celOutfits } from "./Outfits";

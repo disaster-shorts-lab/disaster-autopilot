@@ -26,7 +26,7 @@ import * as PC from "./Pieces";
 import * as PS from "./Pieces2";
 import * as PZ from "./Pieces3";
 import * as PV from "./Pieces4";
-import * as PW from "./Pieces5";
+import * as PW from "./Pieces6";
 import { cartoonCrowd } from "./Audience";
 import { screenShow, showFor, type Show } from "./ScreenShows";
 import { paintPlate } from "./Art";
