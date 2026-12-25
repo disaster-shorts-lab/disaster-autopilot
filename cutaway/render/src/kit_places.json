@@ -44595,10 +44595,10 @@
      -0.3,
      -0.5,
      {
-      "who": "brother",
-      "s": 0.6,
+      "who": "kid",
+      "kid": true,
+      "s": 0.56,
       "y": 0.01,
-      "hat": "party",
       "pose": "cross_arms",
       "mood": "bored",
       "near": 1.15,

@@ -61,7 +61,24 @@
       ],
       "on": "waitress",
       "bg": "toon_wafgrow",
-      "nudge": false
+      "nudge": false,
+      "snd": [
+       [
+        "flop",
+        0.3,
+        0.35
+       ],
+       [
+        "flop",
+        0.95,
+        0.35
+       ],
+       [
+        "flop",
+        1.6,
+        0.35
+       ]
+      ]
      }
     ]
    },
@@ -241,7 +258,29 @@
       ],
       "on": "hour",
       "bg": "toon_wafhour",
-      "timecard": "1 HOUR LATER"
+      "timecard": "1 HOUR LATER",
+      "snd": [
+       [
+        "flop",
+        0.2,
+        0.3
+       ],
+       [
+        "flop",
+        0.5,
+        0.3
+       ],
+       [
+        "flop",
+        0.8,
+        0.3
+       ],
+       [
+        "flop",
+        1.1,
+        0.3
+       ]
+      ]
      },
      {
       "head": "CAN'T SEE",
@@ -596,7 +635,14 @@
       "bg": "toon_waflean",
       "nudge": false,
       "vista": 1.3,
-      "time_of_day": "night"
+      "time_of_day": "night",
+      "snd": [
+       [
+        "creak",
+        0.15,
+        0.55
+       ]
+      ]
      },
      {
       "head": "TIME FOR",
@@ -645,7 +691,14 @@
       "on": "Timber",
       "bg": "toon_waftilt",
       "lines": "focus",
-      "time_of_day": "night"
+      "time_of_day": "night",
+      "snd": [
+       [
+        "creak",
+        0.1,
+        0.5
+       ]
+      ]
      },
      {
       "head": "NOT",
@@ -710,7 +763,14 @@
       "bg": "toon_wafjam",
       "vista": 1.6,
       "nudge": false,
-      "time_of_day": "night"
+      "time_of_day": "night",
+      "snd": [
+       [
+        "collapse",
+        0.05,
+        0.6
+       ]
+      ]
      },
      {
       "head": "TRAFFIC",
@@ -848,7 +908,14 @@
       "on": "Stop",
       "bg": "toon_waflot",
       "lines": "focus",
-      "time_of_day": "night"
+      "time_of_day": "night",
+      "snd": [
+       [
+        "feedback",
+        0.05,
+        0.3
+       ]
+      ]
      },
      {
       "head": "AND SHE",
@@ -969,7 +1036,14 @@
        }
       ],
       "on": "syrup",
-      "bg": "toon_wafa"
+      "bg": "toon_wafa",
+      "snd": [
+       [
+        "clink",
+        0.5,
+        0.4
+       ]
+      ]
      },
      {
       "head": "TELL ME",

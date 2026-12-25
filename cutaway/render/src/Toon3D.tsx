@@ -4593,6 +4593,8 @@ export const FAMILY: Record<string, FamSpec> = {
 export const CAST_NEW = ["cop", "boss", "doctor", "cashier", "grandma", "mocker", "santa"] as const;
 // Vecinos para crowd_cast (23-12-2026, Nochebuena en la casa equivocada): otra familia con jersey de Navidad, distinta de la de Earl
 export const CROWD_CAST: Record<string, FamSpec> = {
+  // niño de cinco años (25-12-2026, «he turns around: he's five»): va como pieza `actor` con `kid: true` (cuerpo pequeño y cabeza grande)
+  kid: { h: 1.8, skin: 0xf2c8a8, top: 0xffc21a, top2: 0x2a6ad6, bottom: 0x2a4ea0, shoes: 0xd6262e, belly: 0.92, hair: "spiky", hairC: 0x8a5a2a, hat: "cap_back", hatC: 0x2a8a4a },
   // dos soldados, uno de cada bando (25-12-2026: «two armies say it to each other»)
   soldier: { h: 1.8, skin: 0xf0b48c, top: 0x5f7f3c, top2: 0x3f5a28, bottom: 0x4a6632, shoes: 0x2a2420, belly: 1.05, hair: "crop", hairC: 0x3a2a1a, stache: 0x5a3a1a },
   soldier2: { h: 1.76, skin: 0xc08050, top: 0xd0ae6e, top2: 0x9a7c44, bottom: 0xa88a54, shoes: 0x5a3a1a, belly: 1.0, hair: "crop", hairC: 0x1d1d22 },

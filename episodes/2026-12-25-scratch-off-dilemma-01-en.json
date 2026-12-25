@@ -62,7 +62,20 @@
       ],
       "on": "found",
       "bg": "toon_luxwash",
-      "time_of_day": "night"
+      "time_of_day": "night",
+      "snd": [
+       [
+        "rattle",
+        0.0,
+        0.14,
+        2.0
+       ],
+       [
+        "sparkle",
+        0.35,
+        0.3
+       ]
+      ]
      },
      {
       "head": "A WINNING",
@@ -164,7 +177,14 @@
       ],
       "on": "Friday",
       "bg": "toon_luxhome",
-      "time_of_day": "night"
+      "time_of_day": "night",
+      "snd": [
+       [
+        "thud",
+        0.15,
+        0.3
+       ]
+      ]
      }
     ]
    },
@@ -383,7 +403,15 @@
       "bg": "toon_luxtowgo",
       "nudge": false,
       "vista": 1.5,
-      "time_of_day": "night"
+      "time_of_day": "night",
+      "snd": [
+       [
+        "diesel",
+        0.0,
+        0.3,
+        2.2
+       ]
+      ]
      },
      {
       "head": "THE BANK",
@@ -517,7 +545,14 @@
        "RETURN IT",
        "KEEP IT"
       ],
-      "time_of_day": "night"
+      "time_of_day": "night",
+      "snd": [
+       [
+        "creak",
+        0.25,
+        0.3
+       ]
+      ]
      }
     ]
    }
