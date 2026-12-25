@@ -255,4 +255,11 @@ vídeo por bueno, repasar la lista entera.
 | 26-12 | «HANDS UP!» y los dos policías señalaban hacia fuera del plano; él, flotando con los pies en el aire | `KitSets.actor` (señala hacia él), postura `hands_up` |
 | 26-12 | La primera viñeta de `panels` cortaba la cara por la boca | `InfoScene` (viñeta centrada en la cabeza) |
 | 26-12 | La vista previa se quedaba con la hoja vieja sin decir nada: cada fotograma dejaba un Chrome de 500 MB y el sistema lo mataba | `tools/stills.mjs` (navegador nuevo cada 4 fotogramas, empaquetado aparte) |
-
+| 26-12 | La misma noche con luna llena en un plano y menguante en el siguiente: cada sitio sorteaba su fase | `Kin.moonPhase` (una fase por vídeo, del primer sitio); `test_mejoras_26dic` |
+| 26-12 | Una noche con unos sitios de día y otros de atardecer: la hora salía de la frase de cada escena y las descripciones no decían «at night» | descripciones con «at night» en los sitios nocturnos y `auto_hour: false` cuando todo el vídeo es la misma noche |
+| 26-12 | El texto del vídeo pedía «mira al jefe en el PRIMER segundo» y el jefe no se veía: estaba detrás del protagonista y el motor lo escondía | comprobar en el fotograma 0 lo que promete el texto; `actor` con `keep: true` y a un lado |
+| 26-12 | «¡Puf!» de cambio de traje encima del titular sin haberse cambiado: el plano anterior era de otros dos y el motor lo contaba como «sin ropa» | `InfoScene.prevKit` (la última vez que se le vio en la escena); `test_mejoras_26dic` |
+| 26-12 | Le lanzan una pelota de tenis y devuelve un balón de baloncesto (`prop: ball` es el de baloncesto) | `prop: tennis_ball`; mirar que el objeto sea el mismo en los dos planos |
+| 26-12 | El chiste central no se veía: «lavo el algodón de azúcar» era él de pie junto al estanque y al corte siguiente ya no había algodón | pieza `wash_candy` (el estanque en corte); el gag del que depende el vídeo lleva su plano de cerca la primera vez |
+| 26-12 | Tiraba la pizza a la basura y lo que volaba era una bolsa, a la calle: el objeto lo ponía la frase («trash») | `pose: shove` y la pizza sale de sus manos (`proof_can` con `pizza`) |
+| 26-12 | El mismo gag («nine feet», con la misma cinta métrica) en dos vídeos del mismo canal y día | leer los 12 guiones seguidos antes de aprobarlos |

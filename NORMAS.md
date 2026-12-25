@@ -526,4 +526,8 @@ compartidos y seguidores por vídeo.
 - **La falda cae sobre las piernas** (`Skirt.ts`, automático): al levantar la rodilla o sentarse, la tela se apoya en el muslo; ninguna pierna atraviesa la falda.
 - **Lo que enseña un `insert` nunca se esconde** (ni por estar bajo el titular ni por estar pegado a la cámara) y el primer fotograma del vídeo nunca lleva el golpe en blanco y negro.
 - Comprobar antes de dar un sitio por bueno: `node cutaway/render/tools/check_sets.mjs --only toon_x` y fotogramas sueltos de CADA beat (`tools/stills.mjs`; con `STILLS_CACHE=<carpeta>` no reempaqueta).
-
+- **El gag del que depende todo, de cerca la primera vez** («lavo el algodón de azúcar»): su pieza en corte o en detalle, que se vea cómo pasa; las repeticiones ya pueden ir en plano general y más rápidas.
+- **Lo que promete el texto se ve**: si la descripción dice «mira al jefe en el primer segundo», el jefe se distingue en el fotograma 0 (a un lado, `keep: true`). Se comprueba en ese fotograma, no de memoria.
+- **El mismo objeto en los dos lados del corte**: lo que le lanzan es lo que devuelve (`tennis_ball`; `ball` es la de baloncesto), lo que tira es lo que llevaba. `throw` coge el objeto de la frase: si no es ese, ponlo a mano o usa `shove`.
+- **Los guiones del día se leen seguidos**: ningún gag repetido en el mismo canal y día.
+- Objetos de mano nuevos: `suitcase` (maletita), `purse`, `tennis_ball`, `calendar_bite` (calendario mordido), `photo`, `milk_bottle`.

@@ -61,3 +61,14 @@ export function suitcase(k: O, g0: O) {
   pipe(k, g, [[-0.055, 0.118, 0], [-0.05, 0.165, 0], [0, 0.182, 0], [0.05, 0.165, 0], [0.055, 0.118, 0]], 0.0125, D, 26, 0.008);
   [-1, 1].forEach((s) => painted(k.ball(0.0165, 0xe23b30, s * 0.0125, 0.012, 0.0605, g)).scale.z = 0.25); painted(slice(k, g, [[-0.027, 0.008, 0.004], [0.027, 0.008, 0.004], [0, -0.03, 0.003]], 0.006, 0xe23b30, 0, 0.004, 0.0605, 0) as THREE.Mesh); const c = painted(k.cyl(0.025, 0.025, 0.004, 0xffe45a, 0.012, -0.062, 0.0608, g, 24)); c.rotation.x = Math.PI / 2;
 }
+/** Pelota de tenis, la de lanzarle a un perro: verde lima con su costura blanca. */
+export function tennisBall(k: O, g: O) {
+  k.ball(0.062, 0xb8e03a, 0, 0, 0, g); const m = painted(pipe(k, g, [...Array(25)].map((_, i) => { const a = (i / 24) * Math.PI * 2, u = 0.55 * Math.sin(2 * a), c = Math.cos(u) * 0.0635; return [c * Math.cos(a), 0.0635 * Math.sin(u), c * Math.sin(a)] as [number, number, number]; }), 0.0055, 0xf6f8ee, 60, 0)); void m;
+}
+/** El mismo calendario, ya mordido (se lo está comiendo un vecino): tres bocados en la esquina, un poco más grande para que se lea el 27. */
+export function calendarBite(k: O, g0: O) {
+  const g = k.group(0, 0.07, 0.015, g0), W = 0.1, H = 0.11; g.scale.setScalar(1.55);
+  const page = (dx: number, dz: number, c: number, d: number, line: number) => { const s = new THREE.Shape(); s.moveTo(-W, -H); s.lineTo(W, -H); s.lineTo(W, 0.024); s.absarc(W + 0.004, 0.044, 0.02, 1.5 * PI, 0.62 * PI, true); s.absarc(W - 0.02, 0.079, 0.026, 1.6 * PI, 0.62 * PI, true); s.absarc(W - 0.066, H + 0.002, 0.021, 0, PI, true); s.lineTo(-W, H); s.closePath(); return k.mesh(new THREE.ExtrudeGeometry(s, { depth: d, bevelEnabled: false, curveSegments: 8 }), c, dx, -dx, dz, line, g); };
+  page(0.012, -0.016, 0xe2dac8, 0.012, 0.008); page(0, 0, 0xffffff, 0.012, 0.008); k.box(0.112, 0.052, 0.008, 0xd6262e, -0.044, 0.082, 0.013, 0.004, g); [-0.076, -0.022].forEach((x) => { const r = k.mesh(new THREE.TorusGeometry(0.011, 0.0035, 7, 14), 0xc9ced6, x, 0.112, 0.008, 0, g) as THREE.Mesh; r.rotation.y = PI / 2; });
+  words(k, g, (c) => { const Q = c.canvas.height; c.fillStyle = "#ffffff"; c.fillRect(0, 0, 256, Q); c.textAlign = "center"; c.textBaseline = "middle"; c.fillStyle = "#1d1d22"; c.font = "900 190px Montserrat, Arial"; c.fillText("27", 128, Q * 0.54); }, 0.15, 0.112, -0.016, -0.036, 0.0128);
+}

@@ -570,7 +570,7 @@
   },
   {
    "id": "s10",
-   "narration": "You pack a little bag. You walk nine feet.",
+   "narration": "You pack a little bag. It's a four-second walk.",
    "framing": true,
    "pace": "fast",
    "visual": {
@@ -595,8 +595,8 @@
       "bg": "toon_lidbag"
      },
      {
-      "head": "YOU WALK",
-      "hi": "NINE FEET",
+      "head": "IT'S A",
+      "hi": "4-SECOND WALK",
       "graphic": [
        {
         "type": "mascot",
@@ -607,19 +607,23 @@
         "prop": "suitcase",
         "path": [
          [
-          0.3,
+          0.22,
           0
          ],
          [
-          0.66,
+          0.72,
           0
          ]
         ]
        }
       ],
-      "on": "nine",
+      "on": "four-second",
       "bg": "toon_lidnine",
-      "vista": 1.16
+      "vista": 1.16,
+      "travel": [
+       "MOM 1",
+       "MOM 2"
+      ]
      }
     ]
    }

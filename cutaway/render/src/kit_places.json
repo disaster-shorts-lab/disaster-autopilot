@@ -45217,14 +45217,14 @@
     ],
     [
      "actor",
-     0.95,
-     -0.5,
-     0,
+     1.25,
+     -0.05,
+     1.35,
      {
       "who": "pj_mom",
       "pose": "faint",
       "mood": "shock",
-      "near": 1.0
+      "near": 1.24
      }
     ],
     [
@@ -45304,14 +45304,17 @@
     [
      "actor",
      0.95,
-     -0.35,
-     -0.2,
+     -0.1,
+     -0.1,
      {
       "who": "pj_guy",
       "pose": "eat",
       "mood": "happy",
       "near": 0.95,
-      "prop": "calendar",
+      "prop": "calendar_bite",
+      "focus": true,
+      "fy": 1.3,
+      "fd": 2.7,
       "hat": "nightcap"
      }
     ]
@@ -48067,13 +48070,14 @@
     ],
     [
      "actor",
-     0.15,
-     -2.35,
-     2.5,
+     0.98,
+     -3.0,
+     2.75,
      {
       "who": "possum",
       "pose": "phone",
-      "mood": "bored"
+      "mood": "bored",
+      "keep": true
      }
     ]
    ]
@@ -51849,7 +51853,8 @@
      -2.1,
      0.2,
      {
-      "s": 0.75
+      "s": 0.75,
+      "smoke": false
      }
     ],
     [
@@ -55465,14 +55470,16 @@
     1.95
    ],
    "name": "lidtalk",
-   "desc": "a daytime talk show set, a sign says THE MOM SHOW, his mom sits on one side and the host holds a microphone",
+   "desc": "a daytime talk show set with a big marquee of light bulbs, his mom sits on one side and the host holds a microphone",
    "props": [
     [
      "talk_set",
      0,
      -2.6,
      0,
-     {}
+     {
+      "text": ""
+     }
     ],
     [
      "actor",
@@ -55563,7 +55570,9 @@
      0,
      -2.6,
      0,
-     {}
+     {
+      "text": ""
+     }
     ],
     [
      "flying_chairs",
@@ -55834,7 +55843,7 @@
    ],
    "horizon": "#dff1ff",
    "name": "lidnine",
-   "desc": "two identical front doors side by side, a tape measure on the grass says NINE FEET",
+   "desc": "two identical houses side by side, one mom cries on her lawn and the other one cheers on hers",
    "props": [
     [
      "house",
@@ -55854,16 +55863,6 @@
      {
       "c": "#a8c0d8",
       "roof": "#8a3a2a"
-     }
-    ],
-    [
-     "nine_feet",
-     0.7,
-     0.5,
-     0,
-     {
-      "w": 2.74,
-      "tx": 0.45
      }
     ],
     [
@@ -58743,6 +58742,113 @@
      0.2,
      {
       "s": 0.3
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#8fb0c8",
+   "side": "#80a0b8",
+   "floor": "#7a8290",
+   "windows": true,
+   "name": "ofcdesktwo",
+   "desc": "open office, a raccoon in a tie among human coworkers who do not notice a thing",
+   "props": [
+    [
+     "desk_pc",
+     -1.9,
+     -2.35,
+     0,
+     {
+      "mug": true
+     }
+    ],
+    [
+     "desk_pc",
+     1.95,
+     -2.35,
+     0,
+     {}
+    ],
+    [
+     "plant",
+     3.3,
+     -2.5
+    ],
+    [
+     "actor",
+     -1.05,
+     -0.15,
+     0.3,
+     {
+      "who": "h_sister",
+      "pose": "wave",
+      "mood": "happy",
+      "near": -1.05,
+      "prop": "coffee"
+     }
+    ],
+    [
+     "actor",
+     1.12,
+     -0.3,
+     -0.3,
+     {
+      "who": "dave",
+      "pose": "stand",
+      "mood": "happy",
+      "near": 1.12
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#7cc95a",
+   "floor": "#8ad06a",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "name": "cnwash",
+   "desc": "close-up of the park pond cut open: a raccoon paw dips the cotton candy in the water, rubs it and it dissolves into a pink cloud while the fish watches",
+   "props": [
+    [
+     "tree",
+     -5.2,
+     -8.4
+    ],
+    [
+     "tree",
+     5.4,
+     -9.0
+    ],
+    [
+     "tree",
+     0.4,
+     -11.5
+    ],
+    [
+     "bush",
+     -3.6,
+     -3.6
+    ],
+    [
+     "bush",
+     3.9,
+     -3.9
+    ],
+    [
+     "wash_candy",
+     0,
+     -1.0,
+     0,
+     {
+      "focus": true
      }
     ]
    ]

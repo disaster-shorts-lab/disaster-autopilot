@@ -401,7 +401,8 @@
        }
       ],
       "on": "eats",
-      "bg": "toon_dayeats"
+      "bg": "toon_dayeats",
+      "insert": true
      }
     ]
    }
