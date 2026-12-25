@@ -1,0 +1,1230 @@
+{
+ "episode_id": "2026-12-25-zaza-in-the-cart-01-en",
+ "title": "POV: You Got So Cooked You Became Groceries",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "comedy",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "karaoke",
+ "loop": true,
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "loop",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "comedy",
+  "topic": "us_satire",
+  "title": "pov",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal",
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "You're so cooked on zaza at the warehouse store",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_cosin",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "SO COOKED",
+      "hi": "ON ZAZA",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "shrug",
+        "mood": "stoned"
+       },
+       {
+        "type": "mascot",
+        "who": "grandma",
+        "x": 0.72,
+        "pose": "point",
+        "mood": "happy"
+       }
+      ],
+      "on": "cooked",
+      "bg": "toon_cosin"
+     }
+    ]
+   },
+   "seen": {
+    "store": "rack"
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "that when the greeter says, \"Everything goes in the cart,\" you get in the ^fucking cart.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_cosin",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "EVERYTHING GOES",
+      "hi": "IN THE CART",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "think",
+        "mood": "stoned"
+       },
+       {
+        "type": "mascot",
+        "who": "grandma",
+        "x": 0.72,
+        "pose": "talk",
+        "mood": "happy"
+       }
+      ],
+      "on": "Everything",
+      "bg": "toon_cosin"
+     },
+     {
+      "head": "YOU GET IN",
+      "hi": "THE CART",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "cheer",
+        "ride": "cart",
+        "mood": "stoned"
+       }
+      ],
+      "on": "get",
+      "bg": "toon_cosin"
+     },
+     {
+      "head": "",
+      "hi": "THE CART",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "thumbs_up",
+        "ride": "cart",
+        "mood": "stoned"
+       },
+       {
+        "type": "mascot",
+        "who": "grandma",
+        "x": 0.74,
+        "pose": "facepalm"
+       }
+      ],
+      "on": "cart",
+      "bg": "toon_cosin"
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "grandma",
+     "text": "\"Everything goes in the cart,\""
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "narration": "Knees up, arms in, full rotisserie chicken.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_cosin",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "KNEES UP",
+      "hi": "ARMS IN",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "cross_arms",
+        "ride": "cart",
+        "mood": "stoned"
+       }
+      ],
+      "on": "Knees",
+      "bg": "toon_cosin"
+     },
+     {
+      "head": "ROTISSERIE",
+      "hi": "CHICKEN",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "hug",
+        "ride": "cart",
+        "mood": "happy"
+       }
+      ],
+      "on": "chicken",
+      "bg": "toon_cosin"
+     }
+    ]
+   },
+   "figurative": [
+    "chicken"
+   ]
+  },
+  {
+   "id": "s4",
+   "narration": "Up front, the scanner beeps on your forehead. Four ninety-nine.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_coscheck",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "UP",
+      "hi": "FRONT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "wave",
+        "ride": "cart",
+        "mood": "stoned"
+       },
+       {
+        "type": "mascot",
+        "who": "cashier",
+        "x": 0.72,
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ],
+      "on": "front",
+      "bg": "toon_coscheck"
+     },
+     {
+      "head": "THE SCANNER",
+      "hi": "BEEPS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "stand",
+        "ride": "cart",
+        "mood": "stoned"
+       },
+       {
+        "type": "mascot",
+        "who": "cashier",
+        "x": 0.7,
+        "pose": "point",
+        "prop": "scanner",
+        "mood": "bored"
+       }
+      ],
+      "on": "scanner",
+      "bg": "toon_coscheck"
+     },
+     {
+      "head": "FOUR",
+      "hi": "NINETY-NINE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "flex",
+        "ride": "cart",
+        "mood": "smug"
+       },
+       {
+        "type": "mascot",
+        "who": "cashier",
+        "x": 0.72,
+        "pose": "shrug",
+        "prop": "scanner"
+       }
+      ],
+      "on": "Four",
+      "bg": "toon_coscheck",
+      "receipt": [
+       [
+        "1 GUY",
+        "$4.99"
+       ],
+       [
+        "TOTAL",
+        "$4.99"
+       ]
+      ]
+     }
+    ]
+   },
+   "seen": {
+    "forehead": "scanner"
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "She goes, \"Sir, get out of the cart.\" And you look her dead in the eyes and go, \"I'm groceries.\"",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_coscheck",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "SIR,",
+      "hi": "GET OUT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "stand",
+        "ride": "cart",
+        "mood": "stoned"
+       },
+       {
+        "type": "mascot",
+        "who": "cashier",
+        "x": 0.72,
+        "pose": "point",
+        "mood": "angry"
+       }
+      ],
+      "on": "Sir",
+      "bg": "toon_coscheck"
+     },
+     {
+      "head": "OF THE",
+      "hi": "CART",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "shrug",
+        "ride": "cart",
+        "mood": "stoned"
+       },
+       {
+        "type": "mascot",
+        "who": "cashier",
+        "x": 0.72,
+        "pose": "point",
+        "mood": "angry"
+       }
+      ],
+      "on": "cart",
+      "bg": "toon_coscheck"
+     },
+     {
+      "head": "YOU LOOK HER",
+      "hi": "DEAD IN THE EYES",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "look",
+        "ride": "cart",
+        "mood": "stoned"
+       }
+      ],
+      "on": "eyes",
+      "bg": "toon_coscheck",
+      "cam": "face"
+     },
+     {
+      "head": "I'M",
+      "hi": "GROCERIES",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "salute",
+        "ride": "cart",
+        "mood": "smug"
+       },
+       {
+        "type": "mascot",
+        "who": "cashier",
+        "x": 0.72,
+        "pose": "facepalm"
+       }
+      ],
+      "on": "groceries",
+      "bg": "toon_coscheck"
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "cashier",
+     "text": "\"Sir, get out of the cart.\""
+    }
+   ],
+   "figurative": [
+    "look"
+   ]
+  },
+  {
+   "id": "s6",
+   "narration": "She sighs. She stamps you. Clearance. Next!",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_coscheck",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "SHE",
+      "hi": "SIGHS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "cashier",
+        "x": 0.5,
+        "pose": "shrug",
+        "mood": "bored"
+       }
+      ],
+      "on": "sighs",
+      "bg": "toon_coscheck"
+     },
+     {
+      "head": "SHE",
+      "hi": "STAMPS YOU",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "stand",
+        "ride": "cart",
+        "mood": "happy"
+       },
+       {
+        "type": "mascot",
+        "who": "cashier",
+        "x": 0.72,
+        "pose": "punch",
+        "mood": "bored"
+       }
+      ],
+      "on": "stamps",
+      "bg": "toon_coscheck",
+      "stamp": "CLEARANCE"
+     },
+     {
+      "head": "",
+      "hi": "NEXT!",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "wave",
+        "ride": "cart",
+        "mood": "happy"
+       },
+       {
+        "type": "mascot",
+        "who": "cashier",
+        "x": 0.72,
+        "pose": "point",
+        "mood": "bored"
+       }
+      ],
+      "on": "Next",
+      "bg": "toon_coscheck"
+     }
+    ]
+   },
+   "figurative": [
+    "stamps"
+   ]
+  },
+  {
+   "id": "s7",
+   "narration": "Now you're parked in aisle nine, between the paper towels. You've been restocked twice.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_cosaisle",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "AISLE",
+      "hi": "NINE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.4,
+        "pose": "stand",
+        "ride": "cart",
+        "mood": "stoned"
+       }
+      ],
+      "on": "aisle",
+      "bg": "toon_cosaisle"
+     },
+     {
+      "head": "BETWEEN THE",
+      "hi": "PAPER TOWELS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.4,
+        "pose": "look",
+        "ride": "cart",
+        "mood": "stoned"
+       }
+      ],
+      "on": "paper",
+      "bg": "toon_cosaisle",
+      "nudge": false,
+      "vista": 1.3
+     },
+     {
+      "head": "RESTOCKED",
+      "hi": "TWICE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.4,
+        "pose": "shrug",
+        "ride": "cart",
+        "mood": "bored"
+       }
+      ],
+      "on": "restocked",
+      "bg": "toon_cosaisle",
+      "count": [
+       1,
+       2
+      ]
+     }
+    ]
+   },
+   "seen": {
+    "towels": "tp_stack"
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "A mom picks you up, checks the price, and puts you right the ^fuck back.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_cosaisle",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "A MOM",
+      "hi": "PICKS YOU UP",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.35,
+        "pose": "cheer",
+        "ride": "cart",
+        "mood": "love"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.74,
+        "pose": "grab",
+        "mood": "happy"
+       }
+      ],
+      "on": "mom",
+      "bg": "toon_cosaisle"
+     },
+     {
+      "head": "CHECKS",
+      "hi": "THE PRICE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.35,
+        "pose": "plead",
+        "ride": "cart",
+        "mood": "stoned"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.74,
+        "pose": "inspect",
+        "mood": "confused"
+       }
+      ],
+      "on": "price",
+      "bg": "toon_cosaisle",
+      "nudge": false
+     },
+     {
+      "head": "PUTS YOU",
+      "hi": "RIGHT BACK",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.35,
+        "pose": "cover",
+        "ride": "cart",
+        "mood": "cry"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.76,
+        "pose": "shove",
+        "mood": "disgust"
+       }
+      ],
+      "on": "back",
+      "bg": "toon_cosaisle"
+     }
+    ]
+   },
+   "seen": {
+    "price": "price_sign"
+   }
+  },
+  {
+   "id": "s9",
+   "narration": "Then the giant teddy bear next to you turns its head. Stares into your ^fucking soul.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_costeddy",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE GIANT",
+      "hi": "TEDDY BEAR",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "stand",
+        "ride": "cart",
+        "mood": "stoned"
+       }
+      ],
+      "on": "teddy",
+      "bg": "toon_costeddy",
+      "nudge": false,
+      "vista": 1.25
+     },
+     {
+      "head": "TURNS",
+      "hi": "ITS HEAD",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "recoil",
+        "ride": "cart",
+        "mood": "scared"
+       }
+      ],
+      "on": "turns",
+      "bg": "toon_costeddy",
+      "nudge": false,
+      "vista": 1.25
+     },
+     {
+      "head": "INTO YOUR",
+      "hi": "SOUL",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "shiver",
+        "ride": "cart",
+        "mood": "scared",
+        "take": "soul"
+       }
+      ],
+      "on": "soul",
+      "bg": "toon_costeddy",
+      "nudge": false,
+      "vista": 1.25
+     }
+    ]
+   },
+   "seen": {
+    "bear": "teddy_giant"
+   },
+   "figurative": [
+    "turns"
+   ]
+  },
+  {
+   "id": "s10",
+   "narration": "You stare back. Nobody blinks. So you lean in, real slow. \"Bro. I am so cooked right now.\"",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_costeddy",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU",
+      "hi": "STARE BACK",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "look",
+        "ride": "cart",
+        "mood": "stoned"
+       }
+      ],
+      "on": "stare",
+      "bg": "toon_costeddy",
+      "nudge": false,
+      "vista": 1.25
+     },
+     {
+      "head": "NOBODY",
+      "hi": "BLINKS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "stand",
+        "ride": "cart",
+        "mood": "stoned"
+       }
+      ],
+      "on": "blinks",
+      "bg": "toon_costeddy",
+      "nudge": false,
+      "vista": 1.25
+     },
+     {
+      "head": "YOU LEAN IN",
+      "hi": "REAL SLOW",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "whisper",
+        "ride": "cart",
+        "mood": "stoned"
+       }
+      ],
+      "on": "lean",
+      "bg": "toon_coslean",
+      "nudge": false,
+      "vista": 1.25
+     },
+     {
+      "head": "BRO.",
+      "hi": "I AM SO COOKED",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "whisper",
+        "ride": "cart",
+        "mood": "stoned"
+       }
+      ],
+      "on": "cooked",
+      "bg": "toon_coslean",
+      "nudge": false
+     }
+    ]
+   },
+   "seen": {}
+  },
+  {
+   "id": "s11",
+   "narration": "And the bear leans in. \"Bro. Me too.\" That's store security.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_coslean",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE BEAR",
+      "hi": "LEANS IN",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "stand",
+        "ride": "cart",
+        "mood": "shock"
+       }
+      ],
+      "on": "bear",
+      "bg": "toon_coslean",
+      "nudge": false,
+      "vista": 1.25
+     },
+     {
+      "head": "BRO.",
+      "hi": "ME TOO.",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "recoil",
+        "ride": "cart",
+        "mood": "shock",
+        "take": "jaw_drop"
+       }
+      ],
+      "on": "Me",
+      "bg": "toon_coslean",
+      "nudge": false,
+      "vista": 1.25
+     },
+     {
+      "head": "THAT'S",
+      "hi": "STORE SECURITY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "cop",
+        "x": 0.3,
+        "pose": "thumbs_up",
+        "mood": "stoned"
+       }
+      ],
+      "on": "security",
+      "bg": "toon_costeddy",
+      "nudge": false,
+      "vista": 1.25
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "cop",
+     "text": "\"Bro. Me too.\""
+    }
+   ],
+   "seen": {
+    "bear": "teddy_giant"
+   }
+  },
+  {
+   "id": "s12",
+   "narration": "Anyway. You catch the bus home. Smoothest ride of your life. Three hours, not one ^goddamn bump. So you tap the driver. Bro, you're a legend.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_cosback",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "",
+      "hi": "ANYWAY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "wave",
+        "mood": "happy"
+       }
+      ],
+      "on": "Anyway",
+      "bg": "toon_cosback"
+     },
+     {
+      "head": "SMOOTHEST RIDE",
+      "hi": "OF YOUR LIFE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "stretch",
+        "mood": "smug"
+       }
+      ],
+      "on": "Smoothest",
+      "bg": "toon_cosback",
+      "lines": "speed"
+     },
+     {
+      "head": "THREE",
+      "hi": "HOURS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "stand",
+        "mood": "stoned"
+       }
+      ],
+      "on": "hours",
+      "bg": "toon_cosback",
+      "timecard": "3 HOURS LATER"
+     },
+     {
+      "head": "NOT ONE",
+      "hi": "BUMP",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "thumbs_up",
+        "mood": "love"
+       }
+      ],
+      "on": "bump",
+      "bg": "toon_cosback",
+      "lines": "speed"
+     },
+     {
+      "head": "YOU TAP",
+      "hi": "THE DRIVER",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "pat",
+        "mood": "stoned"
+       }
+      ],
+      "on": "tap",
+      "bg": "toon_cosback"
+     },
+     {
+      "head": "YOU'RE",
+      "hi": "A LEGEND",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "cheer",
+        "mood": "love"
+       }
+      ],
+      "on": "legend",
+      "bg": "toon_cosback"
+     }
+    ]
+   },
+   "seen": {
+    "bus": "seats_train"
+   },
+   "figurative": [
+    "catch",
+    "ride"
+   ]
+  },
+  {
+   "id": "s13",
+   "narration": "He turns around. He's five. It's a quarter ride by the exit. You never left the ^fucking store.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_cosexit",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "HE TURNS",
+      "hi": "AROUND",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.35,
+        "pose": "stand",
+        "ride": "bumper",
+        "mood": "confused"
+       }
+      ],
+      "on": "turns",
+      "bg": "toon_cosexit",
+      "nudge": false,
+      "vista": 1.2
+     },
+     {
+      "head": "HE'S",
+      "hi": "FIVE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.35,
+        "pose": "recoil",
+        "ride": "bumper",
+        "mood": "shock"
+       }
+      ],
+      "on": "five",
+      "bg": "toon_cosexit",
+      "nudge": false,
+      "vista": 1.2
+     },
+     {
+      "head": "A QUARTER",
+      "hi": "RIDE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.35,
+        "pose": "look",
+        "ride": "bumper",
+        "mood": "shock"
+       }
+      ],
+      "on": "quarter",
+      "bg": "toon_cosexit",
+      "nudge": false,
+      "vista": 1.5
+     },
+     {
+      "head": "YOU NEVER LEFT",
+      "hi": "THE STORE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.35,
+        "pose": "facepalm",
+        "ride": "bumper",
+        "mood": "cry"
+       }
+      ],
+      "on": "never",
+      "bg": "toon_cosexit",
+      "nudge": false,
+      "vista": 1.2
+     }
+    ]
+   },
+   "seen": {
+    "ride": "sign_post"
+   },
+   "figurative": [
+    "turns"
+   ]
+  },
+  {
+   "id": "s14",
+   "narration": "And out the door, your real car is leaving. Your roommate's in it. And in your seat, the bear. Wearing your hat.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_coslot",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOUR REAL CAR",
+      "hi": "IS LEAVING",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.2,
+        "pose": "point",
+        "mood": "shock"
+       }
+      ],
+      "on": "car",
+      "bg": "toon_coslot",
+      "nudge": false,
+      "vista": 1.3,
+      "time_of_day": "sunset"
+     },
+     {
+      "head": "YOUR",
+      "hi": "ROOMMATE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.2,
+        "pose": "plead",
+        "mood": "cry"
+       }
+      ],
+      "on": "roommate's",
+      "bg": "toon_coslot",
+      "nudge": false,
+      "vista": 1.3,
+      "time_of_day": "sunset"
+     },
+     {
+      "head": "IN YOUR SEAT",
+      "hi": "THE BEAR",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.2,
+        "pose": "panic",
+        "mood": "shock"
+       }
+      ],
+      "on": "bear",
+      "bg": "toon_coslot",
+      "nudge": false,
+      "vista": 1.3,
+      "time_of_day": "sunset"
+     },
+     {
+      "head": "WEARING",
+      "hi": "YOUR HAT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.2,
+        "pose": "scream",
+        "mood": "cry"
+       }
+      ],
+      "on": "hat",
+      "bg": "toon_coslot",
+      "nudge": false,
+      "vista": 1.3,
+      "time_of_day": "sunset"
+     }
+    ]
+   },
+   "seen": {
+    "car": "taxi",
+    "bear": "teddy_giant",
+    "hat": "teddy_giant",
+    "seat": "taxi"
+   }
+  },
+  {
+   "id": "s15",
+   "narration": "The kid says it needs another quarter. And you pay him, because",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_cosexit",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "ANOTHER",
+      "hi": "QUARTER",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.35,
+        "pose": "stand",
+        "ride": "bumper",
+        "mood": "sad"
+       }
+      ],
+      "on": "quarter",
+      "bg": "toon_cosexit",
+      "nudge": false,
+      "vista": 1.2
+     },
+     {
+      "head": "AND YOU",
+      "hi": "PAY HIM",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.35,
+        "pose": "give",
+        "prop": "cash",
+        "ride": "bumper",
+        "mood": "stoned"
+       }
+      ],
+      "on": "pay",
+      "bg": "toon_cosexit",
+      "nudge": false,
+      "vista": 1.2
+     }
+    ]
+   },
+   "seen": {
+    "quarter": "cash"
+   }
+  }
+ ],
+ "viral_ref": "ideas/virales/2026-12-25-earl-high-airport-luggage.md",
+ "experiment": "recreación del vídeo que subió Luis el 25-12 (fumado en el aeropuerto): misma construcción, historia nuestra en el almacén",
+ "tune": "humo",
+ "set_reuse": {}
+}

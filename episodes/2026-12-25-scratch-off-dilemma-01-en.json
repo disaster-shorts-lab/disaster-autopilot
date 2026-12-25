@@ -1,0 +1,529 @@
+{
+ "episode_id": "2026-12-25-scratch-off-dilemma-01-en",
+ "title": "What Would You Do With Someone Else's Winning Ticket?",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "mystery",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "karaoke",
+ "loop": false,
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "question",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "deadpan",
+  "pace": "beat_pause",
+  "music": "mystery",
+  "topic": "us_satire",
+  "title": "question",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal",
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "You just found a winning scratch-off on the laundromat floor.",
+   "framing": true,
+   "pace": "slow",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_luxwash",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "YOU JUST",
+      "hi": "FOUND",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.4,
+        "pose": "recoil",
+        "prop": "card",
+        "mood": "shock"
+       }
+      ],
+      "on": "found",
+      "bg": "toon_luxwash",
+      "time_of_day": "night"
+     },
+     {
+      "head": "A WINNING",
+      "hi": "SCRATCH-OFF",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "shock"
+       }
+      ],
+      "on": "winning",
+      "bg": "toon_luxwash",
+      "insert": "paper",
+      "time_of_day": "night"
+     }
+    ]
+   },
+   "seen": {
+    "scratch": "paper",
+    "floor": "paper"
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "Nine hundred dollars, and nobody saw you.",
+   "framing": true,
+   "pace": "slow",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_luxwash",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "$900",
+      "hi": "NOBODY SAW YOU",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "look",
+        "prop": "card",
+        "mood": "scared"
+       }
+      ],
+      "on": "nobody",
+      "bg": "toon_luxwash",
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "Nine hundred is exactly what you owe in rent. Friday, or you're out.",
+   "framing": true,
+   "pace": "slow",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_luxhome",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "EXACTLY",
+      "hi": "YOUR RENT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "sad"
+       }
+      ],
+      "on": "exactly",
+      "bg": "toon_luxhome",
+      "insert": "paper",
+      "time_of_day": "night"
+     },
+     {
+      "head": "FRIDAY",
+      "hi": "OR YOU'RE OUT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "facepalm",
+        "mood": "sad"
+       },
+       {
+        "type": "mascot",
+        "who": "dog",
+        "x": 0.7,
+        "pose": "sit",
+        "mood": "sad"
+       }
+      ],
+      "on": "Friday",
+      "bg": "toon_luxhome",
+      "time_of_day": "night"
+     }
+    ]
+   },
+   "seen": {
+    "rent": "paper"
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "Your dog has been sleeping in the suitcase all week.",
+   "framing": true,
+   "pace": "slow",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_luxhome",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOUR DOG",
+      "hi": "IN THE SUITCASE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "kneel",
+        "mood": "sad"
+       },
+       {
+        "type": "mascot",
+        "who": "dog",
+        "x": 0.68,
+        "pose": "lie",
+        "mood": "sad"
+       }
+      ],
+      "on": "dog",
+      "bg": "toon_luxhome",
+      "nudge": false,
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "There's a name on the back. He lives on the hill, in the big house with the boat.",
+   "framing": true,
+   "pace": "slow",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_luxback",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "A NAME",
+      "hi": "ON THE BACK",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "mood": "confused"
+       }
+      ],
+      "on": "name",
+      "bg": "toon_luxback",
+      "insert": "paper",
+      "time_of_day": "night"
+     },
+     {
+      "head": "THE BIG HOUSE",
+      "hi": "ON THE HILL",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "look",
+        "prop": "card",
+        "mood": "confused"
+       }
+      ],
+      "on": "hill",
+      "bg": "toon_luxhill",
+      "vista": 1.5,
+      "nudge": false,
+      "time_of_day": "night"
+     },
+     {
+      "head": "WITH",
+      "hi": "THE BOAT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.25,
+        "pose": "point",
+        "prop": "card",
+        "mood": "bored"
+       }
+      ],
+      "on": "boat",
+      "bg": "toon_luxhill",
+      "vista": 1.3,
+      "nudge": false,
+      "time_of_day": "night"
+     }
+    ]
+   },
+   "seen": {
+    "house": "mega_house",
+    "back": "paper"
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "He'd never even miss it. So you walk up there.",
+   "framing": true,
+   "pace": "slow",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_luxhill",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "HE'D NEVER",
+      "hi": "MISS IT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.4,
+        "pose": "shrug",
+        "prop": "card",
+        "mood": "smug"
+       }
+      ],
+      "on": "miss",
+      "bg": "toon_luxhill",
+      "time_of_day": "night"
+     },
+     {
+      "head": "YOU",
+      "hi": "WALK UP",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "walk",
+        "prop": "card",
+        "mood": "neutral",
+        "path": [
+         [
+          0.5,
+          0.5
+         ],
+         [
+          0.5,
+          -6
+         ]
+        ]
+       }
+      ],
+      "on": "walk",
+      "bg": "toon_luxhill",
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "And you stop. A truck is hauling his boat away. The bank owns the house.",
+   "framing": true,
+   "pace": "slow",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_luxtow",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "AND",
+      "hi": "YOU STOP",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "recoil",
+        "prop": "card",
+        "mood": "shock"
+       }
+      ],
+      "on": "stop",
+      "bg": "toon_luxtow",
+      "nudge": false,
+      "vista": 1.3,
+      "time_of_day": "night"
+     },
+     {
+      "head": "HAULING",
+      "hi": "HIS BOAT AWAY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "look",
+        "prop": "card",
+        "mood": "shock"
+       }
+      ],
+      "on": "truck",
+      "bg": "toon_luxtow",
+      "nudge": false,
+      "vista": 1.5,
+      "time_of_day": "night"
+     },
+     {
+      "head": "THE BANK",
+      "hi": "OWNS THE HOUSE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "stand",
+        "prop": "card",
+        "mood": "sad"
+       }
+      ],
+      "on": "bank",
+      "bg": "toon_luxtow",
+      "nudge": false,
+      "time_of_day": "night"
+     }
+    ]
+   },
+   "seen": {
+    "truck": "car",
+    "bank": "price_sign"
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "He's losing everything, just like you. Keep it, and your dog keeps his home. Give it back, and he might keep his.",
+   "framing": true,
+   "pace": "slow",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_luxtow",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "JUST",
+      "hi": "LIKE YOU",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "stand",
+        "prop": "card",
+        "mood": "sad"
+       }
+      ],
+      "on": "like",
+      "bg": "toon_luxtow",
+      "cam": "face",
+      "time_of_day": "night"
+     },
+     {
+      "head": "KEEP IT",
+      "hi": "YOUR DOG STAYS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "hug",
+        "prop": "card",
+        "mood": "sad"
+       },
+       {
+        "type": "mascot",
+        "who": "dog",
+        "x": 0.68,
+        "pose": "sit",
+        "mood": "happy"
+       }
+      ],
+      "on": "Keep",
+      "bg": "toon_luxhome",
+      "time_of_day": "night"
+     },
+     {
+      "head": "GIVE IT BACK",
+      "hi": "HE MIGHT STAY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "give",
+        "prop": "card",
+        "mood": "sad"
+       }
+      ],
+      "on": "Give",
+      "bg": "toon_luxmail",
+      "nudge": false,
+      "time_of_day": "night"
+     }
+    ]
+   },
+   "figurative": [
+    "keeps"
+   ],
+   "reveal": true
+  },
+  {
+   "id": "s9",
+   "narration": "So, standing at his mailbox tonight, what do you do?",
+   "framing": true,
+   "pace": "slow",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_luxmail",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "AT HIS MAILBOX",
+      "hi": "WHAT DO YOU DO?",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "think",
+        "prop": "card",
+        "mood": "sad"
+       }
+      ],
+      "on": "mailbox",
+      "bg": "toon_luxmail",
+      "nudge": false,
+      "vs": [
+       "RETURN IT",
+       "KEEP IT"
+      ],
+      "time_of_day": "night"
+     }
+    ]
+   }
+  }
+ ],
+ "viral_ref": "ideas/virales/2026-12-25-earl-wallet-dilemma.md",
+ "experiment": "recreación del vídeo que subió Luis el 25-12 (dilema de la cartera): tono serio y pregunta final, historia nuestra",
+ "set_reuse": {}
+}

@@ -1,0 +1,992 @@
+{
+ "episode_id": "2026-12-25-bottomless-waffles-01-en",
+ "title": "What If You Never Said Stop At The Waffle Place?",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "comedy",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "karaoke",
+ "loop": true,
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "loop",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "comedy",
+  "topic": "us_satire",
+  "title": "what_if",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal",
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "The waitress is stacking waffles on your plate.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wafa",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "THE WAITRESS",
+      "hi": "STACKS WAFFLES",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "cheer",
+        "mood": "happy"
+       },
+       {
+        "type": "mascot",
+        "who": "cashier",
+        "x": 0.72,
+        "pose": "give",
+        "prop": "sample_tray",
+        "mood": "happy"
+       }
+      ],
+      "on": "waitress",
+      "bg": "toon_wafa"
+     }
+    ]
+   },
+   "seen": {
+    "waffles": "waffle_stack",
+    "plate": "waffle_stack"
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "She says, \"Tell me when to stop.\" And you just ^fucking don't.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wafa",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "TELL ME",
+      "hi": "WHEN TO STOP",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "stand",
+        "mood": "happy"
+       },
+       {
+        "type": "mascot",
+        "who": "cashier",
+        "x": 0.72,
+        "pose": "talk",
+        "prop": "sample_tray"
+       }
+      ],
+      "on": "Tell",
+      "bg": "toon_wafa"
+     },
+     {
+      "head": "AND YOU JUST",
+      "hi": "DON'T",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "cross_arms",
+        "mood": "smug"
+       },
+       {
+        "type": "mascot",
+        "who": "cashier",
+        "x": 0.72,
+        "pose": "give",
+        "prop": "sample_tray",
+        "mood": "confused"
+       }
+      ],
+      "on": "don't",
+      "bg": "toon_wafa"
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "cashier",
+     "text": "\"Tell me when to stop.\""
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "narration": "They're free until you say it. So you retire that word for ^fucking life.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wafa",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "FREE",
+      "hi": "UNTIL YOU SAY IT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "point",
+        "mood": "shock"
+       },
+       {
+        "type": "mascot",
+        "who": "cashier",
+        "x": 0.72,
+        "pose": "give",
+        "prop": "sample_tray",
+        "mood": "bored"
+       }
+      ],
+      "on": "free",
+      "bg": "toon_wafa"
+     },
+     {
+      "head": "YOU RETIRE",
+      "hi": "THAT WORD",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.4,
+        "pose": "cover",
+        "mood": "smug"
+       }
+      ],
+      "on": "retire",
+      "bg": "toon_wafa"
+     },
+     {
+      "head": "FOR",
+      "hi": "LIFE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "salute",
+        "mood": "smug"
+       },
+       {
+        "type": "mascot",
+        "who": "cashier",
+        "x": 0.72,
+        "pose": "give",
+        "prop": "sample_tray",
+        "mood": "bored"
+       }
+      ],
+      "on": "life",
+      "bg": "toon_wafa"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "An hour later, you can't see your plate. Or your brother.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wafb",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "AN HOUR",
+      "hi": "LATER",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.32,
+        "pose": "eat",
+        "prop": "cookie",
+        "mood": "happy"
+       },
+       {
+        "type": "mascot",
+        "who": "cashier",
+        "x": 0.8,
+        "pose": "give",
+        "prop": "sample_tray",
+        "mood": "bored"
+       }
+      ],
+      "on": "hour",
+      "bg": "toon_wafb",
+      "timecard": "1 HOUR LATER"
+     },
+     {
+      "head": "CAN'T SEE",
+      "hi": "YOUR PLATE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "look",
+        "mood": "confused"
+       }
+      ],
+      "on": "plate",
+      "bg": "toon_wafb",
+      "nudge": false,
+      "vista": 1.25
+     },
+     {
+      "head": "OR YOUR",
+      "hi": "BROTHER",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.28,
+        "pose": "shrug",
+        "mood": "confused"
+       }
+      ],
+      "on": "brother",
+      "bg": "toon_wafbro",
+      "nudge": false,
+      "vista": 1.25
+     }
+    ]
+   },
+   "seen": {
+    "plate": "waffle_stack"
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "By midnight, it's a tower, and the whole town is cheering.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_waftown",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "BY",
+      "hi": "MIDNIGHT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "stretch",
+        "mood": "smug"
+       }
+      ],
+      "on": "midnight",
+      "bg": "toon_waftown",
+      "timecard": "MIDNIGHT",
+      "vista": 1.2,
+      "time_of_day": "night"
+     },
+     {
+      "head": "IT'S A",
+      "hi": "TOWER",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "point",
+        "mood": "shock"
+       }
+      ],
+      "on": "tower",
+      "bg": "toon_waftown",
+      "vista": 1.75,
+      "nudge": false,
+      "time_of_day": "night"
+     },
+     {
+      "head": "THE WHOLE TOWN",
+      "hi": "IS CHEERING",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ],
+      "on": "cheering",
+      "bg": "toon_waftown",
+      "crowd": "cheer:14",
+      "time_of_day": "night"
+     }
+    ]
+   },
+   "seen": {
+    "tower": "heap"
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "It puts Canada out of ^fucking syrup.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wafcanada",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "CANADA",
+      "hi": "OUT OF SYRUP",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "grandma",
+        "x": 0.45,
+        "pose": "cover",
+        "mood": "cry"
+       }
+      ],
+      "on": "Canada",
+      "bg": "toon_wafcanada",
+      "crowd": "cry:5"
+     }
+    ]
+   },
+   "figurative": [
+    "puts"
+   ]
+  },
+  {
+   "id": "s7",
+   "narration": "A man in a suit shows up with a bag of cash. \"Ten million. Just say the word.\"",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_waftop",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "A MAN",
+      "hi": "IN A SUIT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "recoil",
+        "mood": "shock"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "x": 0.72,
+        "pose": "wave",
+        "prop": "bag"
+       }
+      ],
+      "on": "suit",
+      "bg": "toon_waftop",
+      "time_of_day": "night"
+     },
+     {
+      "head": "A BAG",
+      "hi": "OF CASH",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "boss",
+        "x": 0.5,
+        "pose": "give",
+        "prop": "cash",
+        "mood": "smug"
+       }
+      ],
+      "on": "cash",
+      "bg": "toon_waftop",
+      "cam": "prop",
+      "time_of_day": "night"
+     },
+     {
+      "head": "TEN",
+      "hi": "MILLION",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "stand",
+        "take": "money_eyes"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "x": 0.72,
+        "pose": "give",
+        "prop": "cash"
+       }
+      ],
+      "on": "million",
+      "bg": "toon_waftop",
+      "fx": "cash",
+      "time_of_day": "night"
+     },
+     {
+      "head": "JUST SAY",
+      "hi": "THE WORD",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "think",
+        "mood": "smug"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "x": 0.72,
+        "pose": "plead",
+        "mood": "sad"
+       }
+      ],
+      "on": "word",
+      "bg": "toon_waftop",
+      "time_of_day": "night"
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "boss",
+     "text": "\"Ten million. Just say the word.\""
+    }
+   ],
+   "seen": {
+    "bag": "bag"
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "You ask for twenty. Genius.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_waftop",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU ASK",
+      "hi": "FOR TWENTY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "stand",
+        "mood": "smug",
+        "sign": "$20 MILLION"
+       }
+      ],
+      "on": "twenty",
+      "bg": "toon_waftop",
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "GENIUS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "flex",
+        "mood": "smug"
+       }
+      ],
+      "on": "Genius",
+      "bg": "toon_waftop",
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s9",
+   "narration": "Wait. The tower starts to lean. Time for one word.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_waflean",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "",
+      "hi": "WAIT.",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ],
+      "on": "Wait",
+      "bg": "toon_waflean",
+      "nudge": false,
+      "vista": 1.3,
+      "time_of_day": "night"
+     },
+     {
+      "head": "THE TOWER",
+      "hi": "STARTS TO LEAN",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "panic",
+        "mood": "scared"
+       }
+      ],
+      "on": "lean",
+      "bg": "toon_waflean",
+      "nudge": false,
+      "vista": 1.3,
+      "time_of_day": "night"
+     },
+     {
+      "head": "TIME FOR",
+      "hi": "ONE WORD",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "think",
+        "mood": "scared"
+       }
+      ],
+      "on": "one",
+      "bg": "toon_waflean",
+      "time_of_day": "night"
+     }
+    ]
+   },
+   "seen": {
+    "tower": "waffle_stack"
+   }
+  },
+  {
+   "id": "s10",
+   "narration": "You yell, \"Timber!\" Not that one.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_waflean",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "",
+      "hi": "TIMBER!",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "scream",
+        "mood": "scared"
+       }
+      ],
+      "on": "Timber",
+      "bg": "toon_waflean",
+      "lines": "focus",
+      "time_of_day": "night"
+     },
+     {
+      "head": "NOT",
+      "hi": "THAT ONE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "facepalm",
+        "mood": "sad"
+       }
+      ],
+      "on": "Not",
+      "bg": "toon_waflean",
+      "cam": "face",
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s11",
+   "narration": "Boom. It lands on the highway. Traffic has never been happier.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wafjam",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "",
+      "hi": "BOOM.",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "fall",
+        "mood": "shock"
+       }
+      ],
+      "on": "Boom",
+      "bg": "toon_wafjam",
+      "fx": "boom",
+      "time_of_day": "night"
+     },
+     {
+      "head": "IT LANDS ON",
+      "hi": "THE HIGHWAY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "lie",
+        "mood": "shock"
+       }
+      ],
+      "on": "highway",
+      "bg": "toon_wafjam",
+      "vista": 1.6,
+      "nudge": false,
+      "time_of_day": "night"
+     },
+     {
+      "head": "TRAFFIC",
+      "hi": "NEVER HAPPIER",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.45,
+        "pose": "shrug",
+        "mood": "confused"
+       }
+      ],
+      "on": "happier",
+      "bg": "toon_wafjam",
+      "crowd": "cheer:10",
+      "time_of_day": "night"
+     }
+    ]
+   },
+   "seen": {
+    "traffic": "traffic_jam"
+   }
+  },
+  {
+   "id": "s12",
+   "narration": "The waitress lands next to you. Still stacking.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_waflot",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE WAITRESS",
+      "hi": "LANDS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "lie",
+        "mood": "shock"
+       },
+       {
+        "type": "mascot",
+        "who": "cashier",
+        "x": 0.72,
+        "pose": "jump",
+        "prop": "sample_tray",
+        "mood": "bored"
+       }
+      ],
+      "on": "lands",
+      "bg": "toon_waflot",
+      "time_of_day": "night"
+     },
+     {
+      "head": "STILL",
+      "hi": "STACKING",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "plead",
+        "mood": "cry"
+       },
+       {
+        "type": "mascot",
+        "who": "cashier",
+        "x": 0.72,
+        "pose": "give",
+        "prop": "sample_tray",
+        "mood": "bored"
+       }
+      ],
+      "on": "stacking",
+      "bg": "toon_waflot",
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s13",
+   "narration": "A cop shows up. \"Stop right there!\" And she stops.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_waflot",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "A COP",
+      "hi": "SHOWS UP",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "cop",
+        "x": 0.5,
+        "pose": "point",
+        "mood": "angry"
+       }
+      ],
+      "on": "cop",
+      "bg": "toon_waflot",
+      "time_of_day": "night"
+     },
+     {
+      "head": "STOP",
+      "hi": "RIGHT THERE!",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "cop",
+        "x": 0.5,
+        "pose": "scream",
+        "mood": "angry",
+        "prop": "megaphone"
+       }
+      ],
+      "on": "Stop",
+      "bg": "toon_waflot",
+      "lines": "focus",
+      "time_of_day": "night"
+     },
+     {
+      "head": "AND SHE",
+      "hi": "STOPS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "scream",
+        "mood": "shock",
+        "take": "jaw_drop"
+       },
+       {
+        "type": "mascot",
+        "who": "cashier",
+        "x": 0.72,
+        "pose": "salute",
+        "mood": "happy"
+       }
+      ],
+      "on": "stops",
+      "bg": "toon_waflot",
+      "time_of_day": "night"
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "cop",
+     "text": "\"Stop right there!\""
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "narration": "The suit hands him the whole ^fucking twenty million.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wafpay",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE WHOLE",
+      "hi": "TWENTY MILLION",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "cop",
+        "x": 0.6,
+        "pose": "cheer",
+        "mood": "happy",
+        "take": "money_eyes",
+        "prop": "cash"
+       }
+      ],
+      "on": "twenty",
+      "bg": "toon_wafpay",
+      "fx": "cash",
+      "vista": 1.2,
+      "nudge": false,
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "EVERY CENT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.6,
+        "pose": "kneel",
+        "mood": "cry"
+       }
+      ],
+      "on": "million",
+      "bg": "toon_wafpay",
+      "vista": 1.2,
+      "nudge": false,
+      "time_of_day": "night"
+     }
+    ]
+   },
+   "seen": {
+    "suit": "actor"
+   }
+  },
+  {
+   "id": "s15",
+   "narration": "She picks up the coffee. \"Tell me when…\"",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wafa",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "SHE PICKS UP",
+      "hi": "THE COFFEE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.3,
+        "pose": "recoil",
+        "mood": "scared"
+       },
+       {
+        "type": "mascot",
+        "who": "cashier",
+        "x": 0.72,
+        "pose": "grab",
+        "prop": "coffee",
+        "mood": "evil"
+       }
+      ],
+      "on": "coffee",
+      "bg": "toon_wafa"
+     },
+     {
+      "head": "TELL ME",
+      "hi": "WHEN…",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "cashier",
+        "x": 0.5,
+        "pose": "give",
+        "prop": "coffee",
+        "mood": "evil"
+       }
+      ],
+      "on": "Tell",
+      "bg": "toon_wafa",
+      "cam": "prop"
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "cashier",
+     "text": "\"Tell me when…\""
+    }
+   ],
+   "seen": {
+    "coffee": "coffee"
+   }
+  }
+ ],
+ "viral_ref": "ideas/virales/2026-12-25-earl-say-when-cheese.md",
+ "experiment": "recreación del vídeo que subió Luis el 25-12 (queso infinito): misma construcción, historia nuestra con gofres",
+ "set_reuse": {}
+}

@@ -42866,6 +42866,1849 @@
      -2.0
     ]
    ]
+  },
+  {
+   "indoor": true,
+   "deep": true,
+   "wall": "#f2f2ee",
+   "side": "#e8e8e2",
+   "ceil": "#f4f0e8",
+   "floor": "#e8e8e8",
+   "floorTex": [
+    "check",
+    "#f4f4f2",
+    "#1d1d22"
+   ],
+   "windows": true,
+   "name": "wafa",
+   "desc": "50s American diner booth: a small stack of waffles on a plate on his table, counter with stools, FREE WAFFLES sign",
+   "sign": [
+    "FREE WAFFLES",
+    "#d6262e",
+    "#ffffff"
+   ],
+   "props": [
+    [
+     "counter",
+     0,
+     -9.5,
+     0,
+     {
+      "w": 7,
+      "c": "#d6262e",
+      "top": "#d8dade",
+      "items": true
+     }
+    ],
+    [
+     "stool",
+     -2.4,
+     -8.6
+    ],
+    [
+     "stool",
+     -1.2,
+     -8.6
+    ],
+    [
+     "stool",
+     0,
+     -8.6
+    ],
+    [
+     "stool",
+     1.2,
+     -8.6
+    ],
+    [
+     "stool",
+     2.4,
+     -8.6
+    ],
+    [
+     "menu_board",
+     -3.6,
+     -11.95
+    ],
+    [
+     "booth",
+     -4.6,
+     -4.5,
+     1.5708
+    ],
+    [
+     "booth",
+     4.6,
+     -4.5,
+     1.5708
+    ],
+    [
+     "booth",
+     -4.6,
+     -1.4,
+     1.5708,
+     {
+      "c": "#2a8ad6"
+     }
+    ],
+    [
+     "booth",
+     4.6,
+     -1.4,
+     1.5708,
+     {
+      "c": "#2a8ad6"
+     }
+    ],
+    [
+     "waffle_stack",
+     1.5,
+     -0.2,
+     0,
+     {
+      "n": 10,
+      "near": 0.62,
+      "nz": -0.75
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "deep": true,
+   "wall": "#f2f2ee",
+   "side": "#e8e8e2",
+   "ceil": "#f4f0e8",
+   "floor": "#e8e8e8",
+   "floorTex": [
+    "check",
+    "#f4f4f2",
+    "#1d1d22"
+   ],
+   "windows": true,
+   "name": "wafb",
+   "desc": "the same diner an hour later: the waffle stack on his table is taller than him",
+   "sign": [
+    "FREE WAFFLES",
+    "#d6262e",
+    "#ffffff"
+   ],
+   "props": [
+    [
+     "counter",
+     0,
+     -9.5,
+     0,
+     {
+      "w": 7,
+      "c": "#d6262e",
+      "top": "#d8dade",
+      "items": true
+     }
+    ],
+    [
+     "stool",
+     -2.4,
+     -8.6
+    ],
+    [
+     "stool",
+     -1.2,
+     -8.6
+    ],
+    [
+     "stool",
+     0,
+     -8.6
+    ],
+    [
+     "stool",
+     1.2,
+     -8.6
+    ],
+    [
+     "stool",
+     2.4,
+     -8.6
+    ],
+    [
+     "menu_board",
+     -3.6,
+     -11.95
+    ],
+    [
+     "booth",
+     -4.6,
+     -4.5,
+     1.5708
+    ],
+    [
+     "booth",
+     4.6,
+     -4.5,
+     1.5708
+    ],
+    [
+     "booth",
+     -4.6,
+     -1.4,
+     1.5708,
+     {
+      "c": "#2a8ad6"
+     }
+    ],
+    [
+     "booth",
+     4.6,
+     -1.4,
+     1.5708,
+     {
+      "c": "#2a8ad6"
+     }
+    ],
+    [
+     "waffle_stack",
+     1.5,
+     -0.9,
+     0,
+     {
+      "n": 34,
+      "s": 1.25,
+      "near": 0.62,
+      "nz": -0.75
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "deep": true,
+   "wall": "#f2f2ee",
+   "side": "#e8e8e2",
+   "ceil": "#f4f0e8",
+   "floor": "#e8e8e8",
+   "floorTex": [
+    "check",
+    "#f4f4f2",
+    "#1d1d22"
+   ],
+   "windows": true,
+   "name": "wafbro",
+   "desc": "the same diner: his brother waving from behind the giant waffle stack",
+   "sign": [
+    "FREE WAFFLES",
+    "#d6262e",
+    "#ffffff"
+   ],
+   "props": [
+    [
+     "counter",
+     0,
+     -9.5,
+     0,
+     {
+      "w": 7,
+      "c": "#d6262e",
+      "top": "#d8dade",
+      "items": true
+     }
+    ],
+    [
+     "stool",
+     -2.4,
+     -8.6
+    ],
+    [
+     "stool",
+     -1.2,
+     -8.6
+    ],
+    [
+     "stool",
+     0,
+     -8.6
+    ],
+    [
+     "stool",
+     1.2,
+     -8.6
+    ],
+    [
+     "stool",
+     2.4,
+     -8.6
+    ],
+    [
+     "menu_board",
+     -3.6,
+     -11.95
+    ],
+    [
+     "booth",
+     -4.6,
+     -4.5,
+     1.5708
+    ],
+    [
+     "booth",
+     4.6,
+     -4.5,
+     1.5708
+    ],
+    [
+     "booth",
+     -4.6,
+     -1.4,
+     1.5708,
+     {
+      "c": "#2a8ad6"
+     }
+    ],
+    [
+     "booth",
+     4.6,
+     -1.4,
+     1.5708,
+     {
+      "c": "#2a8ad6"
+     }
+    ],
+    [
+     "waffle_stack",
+     1.5,
+     -0.9,
+     0,
+     {
+      "n": 34,
+      "s": 1.25,
+      "near": 0.62,
+      "nz": -0.75
+     }
+    ],
+    [
+     "actor",
+     1.5,
+     -1.4,
+     0,
+     {
+      "who": "brother",
+      "pose": "wave",
+      "mood": "scared",
+      "near": 1.55,
+      "nz": -0.6
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "sky": [
+    "#0a1230",
+    "#2a3a6a"
+   ],
+   "horizon": "#2a3a6a",
+   "name": "waftown",
+   "ground": "#3a4a3a",
+   "floor": "#4a4e5a",
+   "desc": "small American town at midnight: a tower of waffles bursting through the roof of the diner up into the clouds, houses with lit windows, street lamps",
+   "props": [
+    [
+     "storefront",
+     0.8,
+     -15,
+     0,
+     {
+      "text": "DINER",
+      "c": "#d6262e",
+      "awning": "#f4f4f2"
+     }
+    ],
+    [
+     "heap",
+     0.8,
+     -22.2,
+     0,
+     {
+      "of": "waffles",
+      "w": 2.6,
+      "h": 34,
+      "d": 2.6
+     }
+    ],
+    [
+     "house",
+     -7.5,
+     -14,
+     0,
+     {
+      "c": "#f2d8a0",
+      "roof": "#8a3a2a"
+     }
+    ],
+    [
+     "house",
+     8.6,
+     -14,
+     0,
+     {
+      "c": "#a8c8e8",
+      "roof": "#4a4e5a"
+     }
+    ],
+    [
+     "lamp",
+     -7.2,
+     -4.6,
+     0,
+     {
+      "on": true
+     }
+    ],
+    [
+     "lamp",
+     6.8,
+     -4.6,
+     0,
+     {
+      "on": true
+     }
+    ],
+    [
+     "heap",
+     -3.4,
+     -6.6,
+     0,
+     {
+      "of": "waffles",
+      "w": 1.2,
+      "h": 0.9
+     }
+    ],
+    [
+     "heap",
+     4.2,
+     -7,
+     0,
+     {
+      "of": "waffles",
+      "w": 1.4,
+      "h": 1.1
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#eef3fa",
+   "floor": "#eef3fa",
+   "sky": [
+    "#8ac0ee",
+    "#e8f4ff"
+   ],
+   "horizon": "#e8f4ff",
+   "name": "wafcanada",
+   "desc": "snowy maple forest in Canada: a log cabin syrup shop with a CLOSED sign, pines",
+   "props": [
+    [
+     "house",
+     -0.2,
+     -11,
+     0,
+     {
+      "c": "#8a5a3a",
+      "roof": "#f4f6fa",
+      "chimney": true
+     }
+    ],
+    [
+     "sign_post",
+     1.9,
+     -2.4,
+     0,
+     {
+      "text": "NO SYRUP"
+     }
+    ],
+    [
+     "pine",
+     -6,
+     -8,
+     0,
+     {
+      "c": "#2a6a4a",
+      "s": 1.3
+     }
+    ],
+    [
+     "pine",
+     6.5,
+     -9,
+     0,
+     {
+      "c": "#2a6a4a",
+      "s": 1.4
+     }
+    ],
+    [
+     "pine",
+     -10,
+     -14,
+     0,
+     {
+      "c": "#2a6a4a",
+      "s": 1.6
+     }
+    ],
+    [
+     "pine",
+     10,
+     -15,
+     0,
+     {
+      "c": "#2a6a4a",
+      "s": 1.6
+     }
+    ],
+    [
+     "flag",
+     -2.6,
+     -4.2,
+     0,
+     {
+      "c": "#d6262e"
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "sky": [
+    "#0a1230",
+    "#2a3a6a"
+   ],
+   "horizon": "#2a3a6a",
+   "name": "waftop",
+   "ground": "#c8863a",
+   "floor": "#d8963c",
+   "desc": "the top of a tower of waffles above the clouds at night: waffle ground, piles of waffles, stars",
+   "props": [
+    [
+     "heap",
+     -5.5,
+     -7,
+     0,
+     {
+      "of": "waffles",
+      "w": 3,
+      "h": 2.2
+     }
+    ],
+    [
+     "heap",
+     6,
+     -8,
+     0,
+     {
+      "of": "waffles",
+      "w": 3.2,
+      "h": 2.6
+     }
+    ],
+    [
+     "heap",
+     0,
+     -15,
+     0,
+     {
+      "of": "waffles",
+      "w": 7,
+      "h": 3.4
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "sky": [
+    "#0a1230",
+    "#2a3a6a"
+   ],
+   "horizon": "#2a3a6a",
+   "name": "waflean",
+   "ground": "#c8863a",
+   "floor": "#d8963c",
+   "desc": "the top of the waffle tower at night, leaning: a tilted stack of waffles next to him",
+   "props": [
+    [
+     "heap",
+     -7,
+     -5.4,
+     0,
+     {
+      "of": "waffles",
+      "w": 2.4,
+      "h": 2.0
+     }
+    ],
+    [
+     "heap",
+     0,
+     -16,
+     0,
+     {
+      "of": "waffles",
+      "w": 7,
+      "h": 3.4
+     }
+    ],
+    [
+     "waffle_stack",
+     2.2,
+     -0.4,
+     0,
+     {
+      "n": 40,
+      "s": 1.6,
+      "table": false,
+      "lean": -0.32,
+      "near": 1.35,
+      "nz": -0.6
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#8ab85a",
+   "floor": "#5a5e6a",
+   "sky": [
+    "#0a1230",
+    "#2a3a6a"
+   ],
+   "horizon": "#2a3a6a",
+   "name": "wafjam",
+   "desc": "the highway at night jammed with cars buried under giant piles of waffles",
+   "props": [
+    [
+     "traffic_jam",
+     0,
+     -5.2,
+     0,
+     {
+      "n": 7,
+      "rows": 6
+     }
+    ],
+    [
+     "heap",
+     -4.2,
+     -9,
+     0,
+     {
+      "of": "waffles",
+      "w": 3.4,
+      "h": 3.2,
+      "decor": true
+     }
+    ],
+    [
+     "heap",
+     4.6,
+     -11,
+     0,
+     {
+      "of": "waffles",
+      "w": 4,
+      "h": 3.8,
+      "decor": true
+     }
+    ],
+    [
+     "heap",
+     0,
+     -22,
+     0,
+     {
+      "of": "waffles",
+      "w": 9,
+      "h": 6,
+      "decor": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "sky": [
+    "#0a1230",
+    "#2a3a6a"
+   ],
+   "horizon": "#2a3a6a",
+   "name": "waflot",
+   "ground": "#4a4e5a",
+   "floor": "#4a4e5a",
+   "desc": "the diner parking lot at night covered in fallen waffles, a police car with flashing lights",
+   "props": [
+    [
+     "storefront",
+     -6.5,
+     -15,
+     0,
+     {
+      "text": "DINER",
+      "c": "#d6262e",
+      "awning": "#f4f4f2"
+     }
+    ],
+    [
+     "police_car",
+     4.6,
+     -6.2,
+     -1.2
+    ],
+    [
+     "cop_lights",
+     4.6,
+     -6.2,
+     -1.2
+    ],
+    [
+     "heap",
+     -4.6,
+     -7,
+     0,
+     {
+      "of": "waffles",
+      "w": 2.6,
+      "h": 1.8
+     }
+    ],
+    [
+     "heap",
+     7,
+     -13,
+     0,
+     {
+      "of": "waffles",
+      "w": 5,
+      "h": 3.6
+     }
+    ],
+    [
+     "lamp",
+     -9.6,
+     -4.2,
+     0,
+     {
+      "on": true
+     }
+    ],
+    [
+     "lamp",
+     8.4,
+     -4.6,
+     0,
+     {
+      "on": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "sky": [
+    "#0a1230",
+    "#2a3a6a"
+   ],
+   "horizon": "#2a3a6a",
+   "name": "wafpay",
+   "ground": "#4a4e5a",
+   "floor": "#4a4e5a",
+   "desc": "the diner parking lot at night: the man in the suit handing over a mountain of cash, police car",
+   "props": [
+    [
+     "police_car",
+     5.2,
+     -7,
+     -1.2
+    ],
+    [
+     "cop_lights",
+     5.2,
+     -7,
+     -1.2
+    ],
+    [
+     "heap",
+     -3.2,
+     -5.2,
+     0,
+     {
+      "of": "cash",
+      "w": 1.6,
+      "h": 1.5
+     }
+    ],
+    [
+     "actor",
+     0,
+     1,
+     0,
+     {
+      "who": "boss",
+      "pose": "give",
+      "mood": "sad",
+      "prop": "cash",
+      "near": -1.05,
+      "nz": 0.0
+     }
+    ],
+    [
+     "heap",
+     9,
+     -17,
+     0,
+     {
+      "of": "waffles",
+      "w": 4,
+      "h": 3.6
+     }
+    ],
+    [
+     "lamp",
+     -8,
+     -4.6,
+     0,
+     {
+      "on": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "deep": true,
+   "ceilH": 7.5,
+   "wall": "#d8d8d4",
+   "side": "#c8c8c4",
+   "ceil": "#8a8e96",
+   "floor": "#a8a8a4",
+   "light": [
+    "#ffffff",
+    "#e8eef6",
+    "#8a8478",
+    1.8
+   ],
+   "name": "cosin",
+   "desc": "giant members-only warehouse store entrance: towering pallet racks, a row of huge carts, sample stands",
+   "sign": [
+    "BULK CLUB",
+    "#d6262e",
+    "#ffffff"
+   ],
+   "signY": 6.6,
+   "props": [
+    [
+     "rack",
+     0,
+     -11,
+     0,
+     {
+      "w": 12,
+      "h": 6.2
+     }
+    ],
+    [
+     "rack",
+     -5.6,
+     -5,
+     1.5708,
+     {
+      "w": 7,
+      "h": 6.2
+     }
+    ],
+    [
+     "rack",
+     5.6,
+     -5,
+     -1.5708,
+     {
+      "w": 7,
+      "h": 6.2
+     }
+    ],
+    [
+     "sample_stand",
+     2.6,
+     -6.5,
+     0
+    ],
+    [
+     "shopping_cart",
+     -3.0,
+     -5.6,
+     0.4
+    ],
+    [
+     "shopping_cart",
+     -3.9,
+     -4.2,
+     0.4
+    ],
+    [
+     "tp_stack",
+     3.8,
+     -3.4,
+     -0.2,
+     {
+      "cols": 3,
+      "rows": 3
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "deep": true,
+   "ceilH": 7.5,
+   "wall": "#d8d8d4",
+   "side": "#c8c8c4",
+   "ceil": "#8a8e96",
+   "floor": "#a8a8a4",
+   "light": [
+    "#ffffff",
+    "#e8eef6",
+    "#8a8478",
+    1.8
+   ],
+   "name": "coscheck",
+   "desc": "warehouse store checkout lane: register belt, candy rack, carts in line",
+   "props": [
+    [
+     "rack",
+     0,
+     -11,
+     0,
+     {
+      "w": 12,
+      "h": 6.2
+     }
+    ],
+    [
+     "rack",
+     -5.6,
+     -5,
+     1.5708,
+     {
+      "w": 7,
+      "h": 6.2
+     }
+    ],
+    [
+     "rack",
+     5.6,
+     -5,
+     -1.5708,
+     {
+      "w": 7,
+      "h": 6.2
+     }
+    ],
+    [
+     "conveyor",
+     2.6,
+     -1.2,
+     0,
+     {
+      "near": 1.55,
+      "nz": -0.9
+     }
+    ],
+    [
+     "shopping_cart",
+     -3.4,
+     -4.6,
+     0.3
+    ],
+    [
+     "case_shelf",
+     -3.6,
+     -7.5,
+     0
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "deep": true,
+   "ceilH": 7.5,
+   "wall": "#d8d8d4",
+   "side": "#c8c8c4",
+   "ceil": "#8a8e96",
+   "floor": "#a8a8a4",
+   "light": [
+    "#ffffff",
+    "#e8eef6",
+    "#8a8478",
+    1.8
+   ],
+   "name": "cosaisle",
+   "desc": "warehouse store aisle nine: walls of paper towels and toilet paper, a price sign 1 GUY $4.99",
+   "props": [
+    [
+     "rack",
+     0,
+     -11,
+     0,
+     {
+      "w": 12,
+      "h": 6.2
+     }
+    ],
+    [
+     "rack",
+     -5.6,
+     -5,
+     1.5708,
+     {
+      "w": 7,
+      "h": 6.2
+     }
+    ],
+    [
+     "rack",
+     5.6,
+     -5,
+     -1.5708,
+     {
+      "w": 7,
+      "h": 6.2
+     }
+    ],
+    [
+     "tp_stack",
+     -3.2,
+     -3.4,
+     0.2,
+     {
+      "cols": 3,
+      "rows": 4
+     }
+    ],
+    [
+     "tp_stack",
+     3.4,
+     -3.6,
+     -0.2,
+     {
+      "cols": 3,
+      "rows": 4
+     }
+    ],
+    [
+     "price_sign",
+     2.2,
+     -0.6,
+     0,
+     {
+      "head": "1 GUY",
+      "text": "$4.99",
+      "near": 1.0,
+      "nz": -0.5
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "deep": true,
+   "ceilH": 7.5,
+   "wall": "#d8d8d4",
+   "side": "#c8c8c4",
+   "ceil": "#8a8e96",
+   "floor": "#a8a8a4",
+   "light": [
+    "#ffffff",
+    "#e8eef6",
+    "#8a8478",
+    1.8
+   ],
+   "name": "costeddy",
+   "desc": "warehouse store aisle nine: a giant teddy bear sitting next to him between the paper towels",
+   "props": [
+    [
+     "rack",
+     0,
+     -11,
+     0,
+     {
+      "w": 12,
+      "h": 6.2
+     }
+    ],
+    [
+     "rack",
+     -5.6,
+     -5,
+     1.5708,
+     {
+      "w": 7,
+      "h": 6.2
+     }
+    ],
+    [
+     "rack",
+     5.6,
+     -5,
+     -1.5708,
+     {
+      "w": 7,
+      "h": 6.2
+     }
+    ],
+    [
+     "tp_stack",
+     -3.2,
+     -3.4,
+     0.2,
+     {
+      "cols": 3,
+      "rows": 4
+     }
+    ],
+    [
+     "tp_stack",
+     3.6,
+     -4.2,
+     -0.2,
+     {
+      "cols": 3,
+      "rows": 4
+     }
+    ],
+    [
+     "teddy_giant",
+     2.2,
+     -0.6,
+     -0.35,
+     {
+      "near": 1.25,
+      "nz": -0.35,
+      "turn": -0.5
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "deep": true,
+   "ceilH": 7.5,
+   "wall": "#d8d8d4",
+   "side": "#c8c8c4",
+   "ceil": "#8a8e96",
+   "floor": "#a8a8a4",
+   "light": [
+    "#ffffff",
+    "#e8eef6",
+    "#8a8478",
+    1.8
+   ],
+   "name": "coslean",
+   "desc": "warehouse store aisle nine: the giant teddy bear leaning in toward him",
+   "props": [
+    [
+     "rack",
+     0,
+     -11,
+     0,
+     {
+      "w": 12,
+      "h": 6.2
+     }
+    ],
+    [
+     "rack",
+     -5.6,
+     -5,
+     1.5708,
+     {
+      "w": 7,
+      "h": 6.2
+     }
+    ],
+    [
+     "rack",
+     5.6,
+     -5,
+     -1.5708,
+     {
+      "w": 7,
+      "h": 6.2
+     }
+    ],
+    [
+     "tp_stack",
+     -3.2,
+     -3.4,
+     0.2,
+     {
+      "cols": 3,
+      "rows": 4
+     }
+    ],
+    [
+     "tp_stack",
+     3.6,
+     -4.2,
+     -0.2,
+     {
+      "cols": 3,
+      "rows": 4
+     }
+    ],
+    [
+     "teddy_giant",
+     2.2,
+     -0.6,
+     -0.35,
+     {
+      "near": 1.25,
+      "nz": -0.35,
+      "turn": -0.7,
+      "lean": 0.22
+     }
+    ]
+   ]
+  },
+  {
+   "name": "cosback",
+   "desc": "inside a city bus at night: rows of seats along the sides, grab poles, dark windows",
+   "indoor": true,
+   "deep": true,
+   "wall": "#3a4460",
+   "side": "#343c58",
+   "ceil": "#c8ccd8",
+   "floor": "#5a5e6a",
+   "ceilH": 2.6,
+   "windows": true,
+   "dress": false,
+   "props": [
+    [
+     "seats_train",
+     -3.4,
+     -9,
+     1.5708,
+     {
+      "n": 6
+     }
+    ],
+    [
+     "seats_train",
+     3.4,
+     -9,
+     -1.5708,
+     {
+      "n": 6
+     }
+    ],
+    [
+     "seats_train",
+     -3.4,
+     -4.5,
+     1.5708,
+     {
+      "n": 6,
+      "c": "#2a6ad6"
+     }
+    ],
+    [
+     "seats_train",
+     3.4,
+     -4.5,
+     -1.5708,
+     {
+      "n": 6,
+      "c": "#2a6ad6"
+     }
+    ],
+    [
+     "grab_pole",
+     -1.6,
+     -7
+    ],
+    [
+     "grab_pole",
+     1.6,
+     -7
+    ],
+    [
+     "grab_pole",
+     -1.6,
+     -3.5
+    ],
+    [
+     "grab_pole",
+     1.6,
+     -3.5
+    ]
+   ]
+  },
+  {
+   "name": "cosexit",
+   "desc": "warehouse store exit doors: a coin-operated kiddie car ride with a sign RIDE 25c, gumball machines, carts",
+   "indoor": true,
+   "deep": true,
+   "ceilH": 5.5,
+   "ceil": "#8a8e96",
+   "light": [
+    "#ffffff",
+    "#e8eef6",
+    "#8a8478",
+    1.8
+   ],
+   "wall": "#cfeac8",
+   "side": "#bcdcb4",
+   "floor": "#9a9ea4",
+   "props": [
+    [
+     "door",
+     -0.65,
+     -11.8,
+     0,
+     {
+      "c": "#9fd8ff"
+     }
+    ],
+    [
+     "door",
+     0.65,
+     -11.8,
+     0,
+     {
+      "c": "#9fd8ff"
+     }
+    ],
+    [
+     "sign_post",
+     -2.4,
+     -1.4,
+     0,
+     {
+      "text": "RIDE 25c"
+     }
+    ],
+    [
+     "shopping_cart",
+     3.2,
+     -3.0,
+     -0.4
+    ],
+    [
+     "tp_stack",
+     -4.2,
+     -4.8,
+     0.3,
+     {
+      "cols": 3,
+      "rows": 4
+     }
+    ],
+    [
+     "actor",
+     1.6,
+     -0.3,
+     -0.5,
+     {
+      "who": "brother",
+      "s": 0.62,
+      "y": 0.01,
+      "hat": "party",
+      "pose": "stand",
+      "mood": "bored",
+      "near": 1.15,
+      "nz": 0.0
+     }
+    ]
+   ]
+  },
+  {
+   "name": "coslot",
+   "desc": "warehouse club parking lot at dusk: a yellow taxi pulling away with a giant teddy bear in a red cap in the back seat",
+   "indoor": false,
+   "dress": false,
+   "ground": "#6a6a70",
+   "floor": "#8a8a90",
+   "sky": [
+    "#2a2f6a",
+    "#f28a5a"
+   ],
+   "horizon": "#f2a06a",
+   "props": [
+    [
+     "storefront",
+     -7,
+     -16,
+     0,
+     {
+      "text": "BULK CLUB",
+      "c": "#d6262e",
+      "w": 9
+     }
+    ],
+    [
+     "taxi",
+     2.0,
+     -3.4,
+     1.35
+    ],
+    [
+     "teddy_giant",
+     2.2,
+     -5.3,
+     0.3,
+     {
+      "s": 0.85,
+      "cap": true,
+      "y": 0.55,
+      "turn": 0.3,
+      "decor": true
+     }
+    ],
+    [
+     "actor",
+     -0.4,
+     -5.4,
+     0.2,
+     {
+      "who": "mocker",
+      "pose": "wave",
+      "mood": "happy"
+     }
+    ],
+    [
+     "shopping_cart",
+     -4.4,
+     -5.5
+    ],
+    [
+     "lamp",
+     -6,
+     -8,
+     0,
+     {
+      "on": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#bcd8e8",
+   "side": "#a8c8dc",
+   "floor": "#c8d0d8",
+   "floorTex": [
+    "check",
+    "#d8dee4",
+    "#c0c8d0"
+   ],
+   "windows": true,
+   "name": "luxwash",
+   "desc": "an empty laundromat at night: washers, dryers, a bench, a lottery scratch ticket on the floor",
+   "props": [
+    [
+     "washer_shelf",
+     0.4,
+     -2.95
+    ],
+    [
+     "dryer",
+     -2.4,
+     -2.5,
+     0,
+     {
+      "c": "#d8e4f0"
+     }
+    ],
+    [
+     "dryer",
+     2.9,
+     -2.5,
+     0,
+     {
+      "c": "#d8e4f0"
+     }
+    ],
+    [
+     "bench",
+     -3.6,
+     -1.2,
+     1.2
+    ],
+    [
+     "plant",
+     4.4,
+     -2.6
+    ],
+    [
+     "paper",
+     0,
+     1,
+     0,
+     {
+      "of": "note",
+      "text": [
+       "SCRATCH & WIN",
+       "*WINNER $900"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#bcd8e8",
+   "side": "#a8c8dc",
+   "floor": "#c8d0d8",
+   "floorTex": [
+    "check",
+    "#d8dee4",
+    "#c0c8d0"
+   ],
+   "windows": true,
+   "name": "luxback",
+   "desc": "the laundromat at night: the back of the scratch ticket with a signature and an address",
+   "props": [
+    [
+     "washer_shelf",
+     0.4,
+     -2.95
+    ],
+    [
+     "dryer",
+     -2.4,
+     -2.5,
+     0,
+     {
+      "c": "#d8e4f0"
+     }
+    ],
+    [
+     "dryer",
+     2.9,
+     -2.5,
+     0,
+     {
+      "c": "#d8e4f0"
+     }
+    ],
+    [
+     "bench",
+     -3.6,
+     -1.2,
+     1.2
+    ],
+    [
+     "plant",
+     4.4,
+     -2.6
+    ],
+    [
+     "paper",
+     0,
+     1,
+     0,
+     {
+      "of": "note",
+      "text": [
+       "SIGNED:",
+       "*R. WHITFIELD",
+       "12 HILL ROAD"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#d8c8a8",
+   "side": "#ccbc9c",
+   "floor": "#9a7a5a",
+   "windows": true,
+   "name": "luxhome",
+   "desc": "a small apartment at night: bed, moving boxes, an open suitcase on the floor, a rent notice",
+   "props": [
+    [
+     "bed",
+     -2.6,
+     -2.2,
+     0
+    ],
+    [
+     "case_stack",
+     3.3,
+     -2.4,
+     0,
+     {
+      "n": 3
+     }
+    ],
+    [
+     "suitcase",
+     1.4,
+     -0.5,
+     0.2,
+     {
+      "near": 1.0,
+      "nz": -0.3,
+      "open": true
+     }
+    ],
+    [
+     "door",
+     2.2,
+     -3.1,
+     0
+    ],
+    [
+     "paper",
+     0,
+     1,
+     0,
+     {
+      "of": "fine",
+      "title": "FINAL NOTICE",
+      "text": [
+       "RENT DUE",
+       "*$900",
+       "BY FRIDAY"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "sky": [
+    "#0a1230",
+    "#2a3a6a"
+   ],
+   "horizon": "#2a3a6a",
+   "ground": "#2a4a3a",
+   "floor": "#3a3f4a",
+   "name": "luxhill",
+   "desc": "a huge white mansion on a hill at night with lit windows, a white boat in the driveway, iron lamps, pines",
+   "props": [
+    [
+     "mega_house",
+     0,
+     -36,
+     0,
+     {
+      "s": 0.85
+     }
+    ],
+    [
+     "boat",
+     2.5,
+     -5.6,
+     0.5,
+     {
+      "c": "#f4f4f2"
+     }
+    ],
+    [
+     "lamp",
+     -5.5,
+     -4.6,
+     0,
+     {
+      "on": true
+     }
+    ],
+    [
+     "lamp",
+     6.4,
+     -5.2,
+     0,
+     {
+      "on": true
+     }
+    ],
+    [
+     "pine",
+     -12,
+     -10,
+     0,
+     {
+      "c": "#2a6a4a",
+      "s": 1.6
+     }
+    ],
+    [
+     "pine",
+     13,
+     -12,
+     0,
+     {
+      "c": "#2a6a4a",
+      "s": 1.6
+     }
+    ],
+    [
+     "bush",
+     -3.4,
+     -5.4
+    ],
+    [
+     "bush",
+     5.6,
+     -7.2
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "sky": [
+    "#0a1230",
+    "#2a3a6a"
+   ],
+   "horizon": "#2a3a6a",
+   "ground": "#2a4a3a",
+   "floor": "#3a3f4a",
+   "name": "luxtow",
+   "desc": "the mansion driveway at night: a pickup truck hauling the white boat away, a BANK OWNED sign on the lawn",
+   "props": [
+    [
+     "mega_house",
+     0,
+     -36,
+     0,
+     {
+      "s": 0.85
+     }
+    ],
+    [
+     "car",
+     -2.0,
+     -4.0,
+     0.25,
+     {
+      "style": "pickup",
+      "c": "#8a8e96"
+     }
+    ],
+    [
+     "boat",
+     -2.6,
+     -8.6,
+     0.25,
+     {
+      "c": "#f4f4f2"
+     }
+    ],
+    [
+     "price_sign",
+     2.2,
+     -0.8,
+     0,
+     {
+      "head": "BANK OWNED",
+      "text": "FORECLOSED",
+      "near": 1.15,
+      "nz": -0.6
+     }
+    ],
+    [
+     "lamp",
+     6.4,
+     -5.2,
+     0,
+     {
+      "on": true
+     }
+    ],
+    [
+     "pine",
+     13,
+     -12,
+     0,
+     {
+      "c": "#2a6a4a",
+      "s": 1.6
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "sky": [
+    "#0a1230",
+    "#2a3a6a"
+   ],
+   "horizon": "#2a3a6a",
+   "ground": "#2a4a3a",
+   "floor": "#3a3f4a",
+   "name": "luxmail",
+   "desc": "the mansion mailbox at night at the end of the driveway, the big house behind with one lit window",
+   "props": [
+    [
+     "mega_house",
+     0,
+     -36,
+     0,
+     {
+      "s": 0.85
+     }
+    ],
+    [
+     "mailbox",
+     1.9,
+     -0.4,
+     0,
+     {
+      "near": 0.95,
+      "nz": -0.35
+     }
+    ],
+    [
+     "lamp",
+     -5.5,
+     -4.6,
+     0,
+     {
+      "on": true
+     }
+    ],
+    [
+     "bush",
+     -3.4,
+     -5.4
+    ],
+    [
+     "pine",
+     13,
+     -12,
+     0,
+     {
+      "c": "#2a6a4a",
+      "s": 1.6
+     }
+    ]
+   ]
   }
  ]
 }
