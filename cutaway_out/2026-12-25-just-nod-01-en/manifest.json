@@ -1,0 +1,85 @@
+{
+  "episode_id": "2026-12-25-just-nod-01-en",
+  "title": "What If You Just Nod?",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.991,
+  "duration_s": 38.67,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 3.5
+    },
+    {
+      "id": "s2",
+      "start_s": 3.5,
+      "seconds": 2.13
+    },
+    {
+      "id": "s3",
+      "start_s": 5.63,
+      "seconds": 6.33
+    },
+    {
+      "id": "s4",
+      "start_s": 11.97,
+      "seconds": 4.37
+    },
+    {
+      "id": "s5",
+      "start_s": 16.33,
+      "seconds": 3.6
+    },
+    {
+      "id": "s6",
+      "start_s": 19.93,
+      "seconds": 2.87
+    },
+    {
+      "id": "s7",
+      "start_s": 22.8,
+      "seconds": 4.1
+    },
+    {
+      "id": "s8",
+      "start_s": 26.9,
+      "seconds": 6.57
+    },
+    {
+      "id": "s9",
+      "start_s": 33.47,
+      "seconds": 5.2
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 19.27,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 99.1,
+      "local_moving_pct": 98.4,
+      "dead_pct": 0.9,
+      "longest_dead_s": 0.03,
+      "moving_area_pct": 23.9,
+      "composition_change_s": 1.38,
+      "hard_cuts": 5
+    },
+    "duration_s": 38.67,
+    "lufs": -14.9,
+    "size_mb": 42.9
+  },
+  "commit": "f78ce99e80f16a438fcf52aabcacf3d59f266c2c",
+  "audio_sync": {
+    "cuts": 8,
+    "on_beat_pct": 87.5,
+    "median_offset_ms": 53
+  }
+}
