@@ -373,14 +373,14 @@
        {
         "type": "mascot",
         "who": "earl",
-        "x": 0.48,
+        "x": 0.74,
         "pose": "look",
         "prop": "card",
         "mood": "shock"
        }
       ],
       "on": "truck",
-      "bg": "toon_luxtow",
+      "bg": "toon_luxtowgo",
       "nudge": false,
       "vista": 1.5,
       "time_of_day": "night"
@@ -399,7 +399,7 @@
        }
       ],
       "on": "bank",
-      "bg": "toon_luxtow",
+      "bg": "toon_luxgone",
       "nudge": false,
       "time_of_day": "night"
      }
@@ -417,7 +417,7 @@
    "pace": "slow",
    "visual": {
     "kind": "info",
-    "bg": "toon_luxtow",
+    "bg": "toon_luxgone",
     "transition": "auto",
     "beats": [
      {
@@ -434,7 +434,7 @@
        }
       ],
       "on": "like",
-      "bg": "toon_luxtow",
+      "bg": "toon_luxgone",
       "cam": "face",
       "time_of_day": "night"
      },

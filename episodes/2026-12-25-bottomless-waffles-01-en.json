@@ -546,6 +546,7 @@
       ],
       "on": "Genius",
       "bg": "toon_waftop",
+      "cam": "face",
       "time_of_day": "night"
      }
     ]
@@ -653,14 +654,14 @@
        {
         "type": "mascot",
         "who": "earl",
-        "x": 0.45,
+        "x": 0.3,
         "pose": "facepalm",
         "mood": "sad"
        }
       ],
       "on": "Not",
       "bg": "toon_waftilt",
-      "cam": "face",
+      "nudge": false,
       "time_of_day": "night"
      }
     ]

@@ -1113,7 +1113,9 @@
     "toon_wafhour",
     "toon_luxmailopen",
     "toon_wafwait",
-    "toon_waftilt"
+    "toon_waftilt",
+    "toon_luxtowgo",
+    "toon_luxgone"
   ],
   "info_tones": [
     "white",
