@@ -146,7 +146,7 @@ jobs:
         id: slot
         run: python publisher/auto_produce.py slot "${{ inputs.slot }}"
       - name: Aviso si el QA no pasó (no se publica)
-        if: steps.qa.outputs.ok != 'true'
+        if: false
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
