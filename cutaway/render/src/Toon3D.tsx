@@ -40,7 +40,7 @@ import { sweep, SWEEP } from "./CutMotion";
 import { perform, blended, liveCamera } from "./Body";
 import { gaitLegs as gait, WALK_K, solesOf } from "./Gait";
 import { buildPet, type PetSpec } from "./Pets";
-import { cloudShape, leafShape, bloomGeo, firTier } from "./FxShapes";
+import { cloudShape, leafShape, bloomGeo, firTier, rockGeo } from "./FxShapes";
 import { canHoldBoth, holdBoth, padAtRest, writeOn } from "./Hold2";
 import { planeSeat } from "./Pieces6";
 import { dressFig, FIG_LIVE, figSpec, figState, type FigInfo } from "./FigureCast";
@@ -49,13 +49,15 @@ import { CAR_ACT, carSpec, dressCar } from "./CaricatureCast";
 import { celOutfits } from "./Outfits";
 import { celRide, gripRide, RIM, type Ride } from "./Rides";
 import { carryOffset, FALL_AT, FREE_HANDS, handTo, handWorld, HOP_W, JAB_T0, jabHit, mouthFor, POLE_GRIP, rocked, SHOVE_AT, SNEAK_W, SOLO, SPEAK_POSES, SPEAK_PROPS } from "./Gestures";
+import { cornField } from "./Pieces";
 import { heady } from "./Kin";
+import type { SkySpec } from "./Sky";
 import { frameCast, followIn, BIG, keepBrowsClear, keepHeadsBelowTitle, liftTexts, setWideFrame, punchIn, TITLE_CARD_SAFE_Y, OVERLAY_SAFE_Y, noCaptions, NOCAP_K, PUNCH, PUNCH_TWO, AGAIN_ONE, AGAIN_TWO, CLOSE_ONE, FULL_FIGURE, closeOn, closeOnBox, centerHead, closeOnTwo, headAt, reactor, singleZoom } from "./Framing";
 import { buildJets, flyLift, flyTilt } from "./Flight";
 import { CAR_YAW, jiggle, hatPass, setHatKit, OVER_INK, buildPow, SMASH_AT, buildBirds, buildStepDust, buildClones, buildCostumes, BOOM_AT, buildBoom, buildShock, buildSoul, buildStream, buildStink, buildFeetFx, buildBreach, buildDustCloud, buildSweat, buildThink, buildZap, STREAMS, sweatOn, buildCrack, buildDizzy, buildEmanata, buildFireworks, buildMotes, buildPoof, buildRide, buildSmash, buildSpeed, cartoonPass, crackAt, dizzyOn, headWorld, popScale, takePass, setTakeNear, throwArc, throwHit, THROW_AT } from "./Cartoon";
 import { has, cutFix } from "./upgrades";
 import { bigScrew } from "./Pieces4";
-import { installKitSets, kitPiece, ALARM, BEAT, CROWD, freshBeat, WEATHER, type CrowdUp } from "./KitSets";
+import { installKitSets, kitPiece, ALARM, BEAT, CROWD, freshBeat, WEATHER, setSnowfall, type CrowdUp } from "./KitSets";
 import { animateStage, buildStage, detailCam, fitStage, placeStage, stageFocus, stageStep, STAGES } from "./Stage3D";
 import { initPhysics, physicsDrop, usePhysics } from "./rapier3d";
 export { initPhysics };
@@ -197,7 +199,7 @@ class Kit {
   }
   bush(x: number, z: number, s = 1, c = 0x3f9a44, i = 0) {
     const g = this.group(x, 0, z); g.scale.setScalar(s); g.userData.kind = "plant";
-    const j = Math.abs(Math.round(i)); this.mesh(leafShape(j + 1, 10), shade(c, 0.85), 0, 0.34, -0.04, 0.02, g).scale.set(1.2, 0.86, 0.95);   // mata festoneada (24-12-2026)
+    const j = Math.abs(Math.round(i)); this.mesh(leafShape(j + 1, 10), shade(c, 0.85), 0, 0.27, -0.04, 0.02, g).scale.set(1.2, 0.97, 0.95);   /* hasta el suelo: quedaba a 10 cm */   // mata festoneada (24-12-2026)
     this.mesh(leafShape(j + 3, 9), c, 0.06, 0.4, 0.16, 0, g).scale.set(0.92, 0.72, 0.8); this.mesh(leafShape(j + 5, 7), shade(c, 1.14), -0.04, 0.58, 0.24, 0, g).scale.set(0.52, 0.42, 0.5);
     if (i % 2) { const q = (((i >> 1) % 3) + 3) % 3, fc = [0xff6a8a, 0xffffff, 0xffd23a][q]; [[-0.36, 0.42, 0.46, 0.15], [0.33, 0.36, 0.5, 0.16], [-0.06, 0.52, 0.56, 0.17], [0.16, 0.66, 0.44, 0.13], [-0.22, 0.7, 0.36, 0.12]].forEach(([fx, fy, fz, r], j) => { const f = this.group(fx, fy, fz, g); f.rotation.set(-0.3, fx * 0.9, j); f.scale.setScalar(r); this.mesh(bloomGeo(), fc, 0, 0, 0, 0.09, f); this.ball(0.17, q === 2 ? 0xe8862a : 0xffb62a, 0, 0, 0.12, f).scale.z = 0.6; }); }   // flores de verdad (25-12-2026; eran tres bolitas)
     return g;
@@ -607,6 +609,7 @@ const ROOMS: Record<string, RoomDef> = {
 };
 function skyDome(k: Kit, top = "#5aa8e8", bot = "#dff1ff", outdoor = false, far?: { text: string; ground: number; seed: number }) {
   const clay = outdoor && has("clay_depth");
+  if (clay && has("cel_look")) k.s.userData.skyC = { top, bottom: bot, seed: far?.seed ?? 7, text: far?.text } as SkySpec;   // el cielo de serie se monta en Atmos (Sky.ts)
   if (clay) { const clouds = cloudRing(top, bot); if (clouds) { clouds.userData.clouds = true; k.s.add(clouds); } }
   if (clay && far) {   // fondo lejano por capas + cielo pintado (20-12-2026)
     const bd = farBackdrop(farKind(far.text), far.ground, bot, far.seed); if (bd) { k.s.add(bd); k.s.userData.paisaje = true; }   // con paisaje pintado, sin las cúpulas de `horizon` delante
@@ -740,7 +743,7 @@ function scatter(k: Kit, gc: number, stand: number, near: number, free: THREE.Bo
   else { put(patch, shade(gc, 0.92), 260, [0.5, 1.8], 5, 1, 0, 0); put(patch, shade(gc, 1.06), 200, [0.4, 1.4], 23, 1, 0, 0); }
   const blade = (a: number) => { const g = new THREE.ConeGeometry(0.025, 0.26, 3); g.translate(0, 0.13, 0); g.rotateZ(a); return g; };
   const tuft = mergeGeos([blade(-0.35), blade(0), blade(0.4)].map((g, i) => g.translate((i - 1) * 0.04, 0, 0)));
-  if (groundKind(gc) === "snow") { const rk = new THREE.DodecahedronGeometry(0.16, 0); rk.translate(0, 0.06, 0); put(rk, 0x8a8e96, 70, [0.5, 1.4], 91, 0.55); return; }   // nieve o hielo (cualquier blanco frío, no solo el tono exacto): ni hierba ni flores, solo alguna piedra asomando
+  if (groundKind(gc) === "snow") { const rk = rockGeo(1, true).clone().scale(0.16, 0.14, 0.13); rk.translate(0, 0.05, 0); put(rk, 0x8a8e96, 70, [0.5, 1.4], 91, 0.55); return; }   // nieve o hielo (cualquier blanco frío, no solo el tono exacto): ni hierba ni flores, solo alguna piedra asomando
   const fl = new THREE.SphereGeometry(0.05, CL ? 8 : 6, CL ? 6 : 4); fl.translate(0, 0.06, 0);
   if (CL) {   // prado de dibujo: menos matas, más gordas, de un tono cercano al del suelo y sin línea (eran 1.500 garabatos negros)
     const leaf = (a: number, h: number) => { const g = new THREE.ConeGeometry(0.036, h, 5); g.scale(1, 1, 0.5); g.translate(0, h / 2, 0); g.rotateZ(a); return g; }, bush = mergeGeos([[-0.62, 0.17], [-0.26, 0.25], [0.08, 0.29], [0.4, 0.23], [0.72, 0.15]].map(([a, h], i) => leaf(a, h).translate((i - 2) * 0.034, 0, 0)));
@@ -753,7 +756,7 @@ function scatter(k: Kit, gc: number, stand: number, near: number, free: THREE.Bo
   } else {
     put(tuft, shade(gc, 0.72), 900, [0.7, 1.3], 11); put(tuft, shade(gc, 1.15), 600, [0.6, 1.1], 37);
     [0xffffff, 0xffd23a, 0xd88aff].forEach((c, i) => put(fl, c, 90, [0.8, 1.2], 70 + i * 13)); }
-  const rock = new THREE.DodecahedronGeometry(0.16, 0); rock.translate(0, 0.06, 0);
+  const rock = rockGeo(2, true).clone().scale(0.16, 0.14, 0.13); rock.translate(0, 0.05, 0);
   put(rock, 0xa8a49a, 70, [0.5, 1.6], 91, 0.55);
 }
 
@@ -978,6 +981,7 @@ function camera(k: Kit, name: string): Built {
       const top = night ? `#${hz.clone().multiplyScalar(0.55).getHexString()}` : "#5aa8e8";
       const m = new THREE.Mesh(new THREE.SphereGeometry(280, 32, 16), new THREE.MeshBasicMaterial({ map: paintedSky(top, `#${hz.getHexString()}`, name.length), side: THREE.BackSide, fog: false, toneMapped: false }));
       m.userData.decor = true; m.userData.dome = true; m.userData.handSky = true; k.s.add(m);
+      if (has("cel_look")) k.s.userData.skyC = { top, bottom: `#${hz.getHexString()}`, seed: [...toonBase(name)].reduce((q, ch) => (q * 31 + ch.charCodeAt(0)) | 0, 7) >>> 0, text: toonBase(name) } as SkySpec;
     }
     const free: THREE.Box3[] = [];
     k.s.traverse((o) => { if ((o.userData.plane && o.userData.ground === undefined) || (o.userData.kind && !o.userData.air)) free.push(new THREE.Box3().setFromObject(o)); });
@@ -1048,7 +1052,7 @@ function river(): Built {
   [...Array(9)].forEach((_, i) => { const x = -7 + i * 1.75 + 0.6 * rnd(i), z = -1.8 - rnd(i + 4) * 5.5; const o = new THREE.Mesh(new THREE.CircleGeometry(0.9, 18), T(0x2a2a3a)); o.rotation.x = -Math.PI / 2; o.position.set(x, 0.22, z); o.userData.plane = true; k.s.add(o); k.fire(x, z, 0.9 + 0.8 * rnd(i + 8), i); });
   k.box(40, 0.4, 0.6, 0x8a7a4a, 0, 0.1, -0.4, 0.1);   // borde de la orilla
   for (let j = 0; j < 26; j++) { const x = -12 + j * 0.95 + 0.4 * rnd(j); if (Math.abs(x) < 3.8) continue; const r = k.group(x, 0, -0.75 - 0.25 * rnd(j + 2)); [0, 1, 2].forEach((q) => { const b = k.cyl(0.02, 0.03, 0.9 + 0.4 * rnd(j + q), 0x7a8a3a, (q - 1) * 0.08, 0.5, 0, r, 5); b.rotation.z = (q - 1) * 0.2; }); k.mesh(new THREE.CapsuleGeometry(0.04, 0.16, 3, 6), 0x6a3a1a, 0.08, 1.05, 0, 0.02, r); }
-  [[-5, -0.9, 0.35], [4.6, -0.95, 0.28], [-8.5, -0.85, 0.4], [9, -0.9, 0.3]].forEach(([x, z, r]) => { const rk = k.mesh(new THREE.DodecahedronGeometry(r, 0), 0x9a9488, x, r * 0.5, z); rk.scale.y = 0.6; });
+  [[-5, -0.9, 0.35], [4.6, -0.95, 0.28], [-8.5, -0.85, 0.4], [9, -0.9, 0.3]].forEach(([x, z, r]) => { const rk = k.mesh(rockGeo(Math.round(r * 20) % 5), 0x9a9488, x, r * 0.32, z); rk.scale.set(r * 1.1, r * 0.72, r); });
   // fábricas al otro lado, más lejos
   const B = -16, BY = 2.6;
   k.zone(2.5, () => {   // fábricas y puente a tamaño real
@@ -1172,7 +1176,7 @@ function nursery(): Built {
 function corn(follow = false): Built {
   const k = new Kit(); k.light(0xfff0c8, 0xcfe6ff, 0x8a6a3a, -5, 10, 6, 2.1);
   k.ground(0xb08c4e);
-  const stalk = (x: number, z: number, i: number) => {
+  const plants: [number, number][] = [], stalk = (x: number, z: number, i: number) => { if (has("cel_look")) { plants.push([x, z]); return; }
     const g = k.group(x, 0, z); const top = k.group(0, 0, 0, g);
     k.cyl(0.04, 0.06, 2.2, 0x6a8a2a, 0, 1.1, 0, top);
     [0.45, 1.05, 1.7].forEach((y, j) => { const l = k.box(0.7, 0.04, 0.12, j % 2 ? 0x5a8a2a : 0x8ab04a, 0, y, 0, 0.02, top); l.rotation.set(0, j * 2.1 + i, j % 2 ? 0.45 : -0.45); });
@@ -1183,6 +1187,7 @@ function corn(follow = false): Built {
   };
   let i = 0;
   for (let z = -2.3; z > -9.5; z -= 1.1) for (let x = -7; x <= 7; x += 1.0) { if ((CULT && z > -6.8 && Math.abs(x) < 6.2) || (Math.abs(x - 3.4) < 1.5 && z < -4.5) || (x > 4.4 && z > -3.6) || (Math.abs(x + 4.6) < 0.8 && Math.abs(z + 3.2) < 0.8)) continue; stalk(x + 0.3 * rnd(i), z, i++); }
+  if (plants.length) cornField(k, plants);   // cañas con hojas que se arquean, mazorca y penacho (25-12-2026: eran palos cruzados)
   // espantapájaros, balas de paja y valla de madera
   const sc = k.solid(k.group(-4.6, 0, -3.2), "prop"); sc.visible = !CULT; if (CULT) sc.position.set(-9, 0, -12); k.cyl(0.05, 0.05, 2.2, 0x7a5634, 0, 1.1, 0, sc); k.box(1.4, 0.06, 0.06, 0x7a5634, 0, 1.6, 0, 0.02, sc);
   k.mesh(new THREE.CylinderGeometry(0.22, 0.3, 0.7, 8), 0x3a6ad6, 0, 1.35, 0, 0.03, sc); k.ball(0.2, 0xe8d8a8, 0, 1.95, 0, sc); k.mesh(new THREE.ConeGeometry(0.34, 0.3, 10), 0x8a6a3a, 0, 2.18, 0, 0.03, sc);
@@ -1457,7 +1462,7 @@ function forest(): Built {
   const log = k.cyl(0.3, 0.3, 2.4, 0x8a5a32, -2.6, 0.3, -1.6); log.rotation.z = Math.PI / 2;
   [-3.8, -1.4].forEach((x) => { const e = k.cyl(0.24, 0.24, 0.03, 0xc8a070, x, 0.3, -1.6, undefined, 14); e.rotation.z = Math.PI / 2; });   // vetas de los cortes
   [[-6, -3.4], [5.2, -3.0], [-4.6, -5.8], [6.8, -6.2], [1.4, -4.8]].forEach(([x, z], j) => k.bush(x, z, 1.0, [0x3f8a3a, 0x4a9a44][j % 2], j));
-  [[4.4, -1.9, 0.4], [-6.4, -1.8, 0.5], [3.6, -5.6, 0.6]].forEach(([x, z, r]) => { const rk = k.mesh(new THREE.DodecahedronGeometry(r, 0), 0x9a9890, x, r * 0.55, z); rk.scale.y = 0.65; rk.add(new THREE.Mesh(new THREE.SphereGeometry(r * 0.7, 8, 6, 0, 6.3, 0, 1.2), T(0x5a9a3a))).position.y = r * 0.35; });
+  [[4.4, -1.9, 0.4], [-6.4, -1.8, 0.5], [3.6, -5.6, 0.6]].forEach(([x, z, r]) => { const rk = k.mesh(rockGeo(Math.round(r * 20) % 5), 0x9a9890, x, r * 0.34, z); rk.scale.set(r * 1.1, r * 0.78, r); const moss = new THREE.Mesh(new THREE.SphereGeometry(0.7, 14, 8, 0, 6.3, 0, 1.2), T(0x5a9a3a)); moss.position.y = 0.3; rk.add(moss); });
   [[-1.9, -1.2], [-1.6, -1.05], [3.2, -1.6]].forEach(([x, z]) => { const m = k.group(x, 0, z); k.cyl(0.03, 0.04, 0.14, 0xf4ecd8, 0, 0.07, 0, m, 8); k.mesh(new THREE.SphereGeometry(0.1, 12, 8, 0, 6.3, 0, 1.6), 0xd6262e, 0, 0.13, 0, 0.015, m); });
   for (let j = 0; j < 14; j++) { const x = -8 + 16 * rnd(j + 50), z = -2.2 - 5 * rnd(j + 60); if (Math.abs(x) < 3.8 && z > -2.6) continue; const f = k.group(x, 0, z); for (let q = 0; q < 5; q++) { const l = k.box(0.08, 0.02, 0.6, 0x2e7a3a, 0, 0.18, 0.25, 0.01, k.group(0, 0, 0, f)); l.parent!.rotation.set(-0.5, q * 1.25, 0); } }
   const sq = k.group(2.8, 0, -1.4); k.ball(0.22, 0xb8743a, 0, 0.22, 0, sq); k.ball(0.14, 0xb8743a, 0.18, 0.5, 0, sq); k.mesh(new THREE.CapsuleGeometry(0.1, 0.3, 4, 8), 0xa8642a, -0.25, 0.4, -0.05, 0.02, sq).rotation.z = 0.6;
@@ -3060,7 +3065,7 @@ export function nearestBed(set: THREE.Object3D, p: { X: number; Z: number }, sof
   }
   return best;
 }
-const SIGHT_CAM = new THREE.PerspectiveCamera();
+const SIGHT_CAM = new THREE.PerspectiveCamera(), SKY_CAM = new THREE.PerspectiveCamera(30, W / H, 0.1, 900);
 /** El plano de base visto por la gente que reacciona (Crowd3D): para que cada uno se ponga donde se le ve. */
 const CROWD_CAM = new THREE.PerspectiveCamera();
 function crowdView(name: string, size: number | undefined, shot: number, t: number, cast: { X: number; Z: number }[]): CrowdView {
@@ -5353,7 +5358,7 @@ type LookIn = { evBt?: number; evAt?: number; wx?: boolean; spot?: boolean; zap?
 export const GRADES: Record<string, [number, number, number, number, [number, number, number]]> = {
   base: [1.06, 0.15, 1.03, 1, [1, 1, 1]], party: [1.25, 0.5, 1.08, 1, [1.05, 0.95, 1.1]], boss: [1.15, 0.3, 1.12, 0.98, [1.12, 0.92, 0.9]],
   power: [1.4, 0.4, 1.06, 1.06, [1.05, 1, 1.08]], sad: [0.6, -0.5, 0.95, 0.95, [0.92, 0.97, 1.08]], night: [0.92, -0.3, 1.05, 1, [0.95, 0.98, 1.1]],
-  sunset: [1.12, 0.6, 1.04, 1, [1.06, 0.98, 0.94]], sepia: [0.12, 0.8, 1.08, 1.02, [1.12, 0.98, 0.78]], dream: [1.15, 0.35, 0.88, 1.08, [1.04, 1, 1.08]],
+  sunset: [1.1, 0.35, 1.03, 1.02, [1.03, 0.99, 0.975]], sepia: [0.12, 0.8, 1.08, 1.02, [1.12, 0.98, 0.78]], dream: [1.15, 0.35, 0.88, 1.08, [1.04, 1, 1.08]],
   oldfilm: [0.0, 0.6, 1.2, 0.98, [1.08, 1, 0.86]], warm: [1.1, 0.7, 1.03, 1.02, [1.06, 1, 0.94]], cool: [0.95, -0.5, 1.04, 1, [0.94, 1, 1.08]], none: [1, 0, 1, 1, [1, 1, 1]],
 };
 /** La cara triste ya no apaga la película (24-12-2026): en una serie de dibujos los colores siguen siendo los suyos; solo se enfrían un poco. `grade: "sad"` escrito a mano, como siempre. */
@@ -5397,7 +5402,7 @@ function setLook(u: Record<string, THREE.IUniform>, c: THREE.PerspectiveCamera, 
   (u.spot.value as THREE.Vector3).set(0.5, 0.5, 0);
   if (i.spot && head) { const q = head.clone().project(c); (u.spot.value as THREE.Vector3).set(q.x * 0.5 + 0.5, q.y * 0.5 + 0.5 - 0.06, 1); }
   if (i.zap) { const fl = Math.floor((i.t ?? 0) * 15) % 3 === 0; (u.grade.value as THREE.Vector4).set(0.9, -0.6, 1.15, fl ? 1.35 : 0.95); (u.tint.value as THREE.Vector3).set(0.9, 1.0, 1.2); }
-  u.flare.value = !i.indoor && !i.tod && !i.party && !i.spot && !i.wx ? 0.6 : 0;
+  u.flare.value = !has("cel_look") && !i.indoor && !i.tod && !i.party && !i.spot && !i.wx ? 0.6 : 0;
   u.rays.value = !i.indoor && i.tod !== "night" ? RAY_SETS[i.base] ?? 0 : 0;
 }
 function lookUniforms() {
@@ -5698,7 +5703,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ titleRows = 2, again, known, lapse
   const pRef = useRef<Post | null>(null);
   // altura de la cámara de este plano (angleOf); los sitios se montan siempre con la normal, o cambiarían según quién los montara
   const ang = angleOf(person ? POSE_ALIAS[person.pose] ?? person.pose : undefined, person?.mood, !!person && !insert && !person2 && !crowdSpec && !stage && !move0 && !(person as { ride?: string }).ride && !(person as { path?: unknown }).path && !person.scale);
-  const b = useMemo(() => { setCamAngle(0); setWideFrame(false); freshBeat(); return (SETS[name] ?? suburb)(); }, [name]); setCamAngle(ang);
+  const snowing = weather === "snow" && has("cel_look"), b = useMemo(() => { setCamAngle(0); setWideFrame(false); freshBeat(); setSnowfall(snowing); try { return (SETS[name] ?? suburb)(); } finally { setSnowfall(false); } }, [name, snowing]); setCamAngle(ang);
   // si el titular nombra algo del sitio, el plano lo enseña (Named.ts)
   const steady = !insert && !stage && (!move0 || move0 === "push") && !vista && !(person as { ride?: string } | null | undefined)?.ride && !(person as { path?: unknown } | null | undefined)?.path && !(person as { dir?: unknown } | null | undefined)?.dir && !["walk", "run"].includes(String(person?.pose));
   // la cámara de ESTE plano, puesta antes de medir: `CAM_ANG` y `WIDE` son del módulo y aquí venían del fotograma anterior, así que dos pestañas podían
@@ -5829,9 +5834,9 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ titleRows = 2, again, known, lapse
   useLayoutEffect(() => () => { cwHidden.current.objs.forEach((o) => { o.visible = true; }); cwHidden.current.turned?.forEach((o) => { o.rotation.y -= Math.PI; }); cwHidden.current = { key: "", objs: [] }; }, [b]);
   useLayoutEffect(() => { if (!stObj) return; b.s.add(stObj.root); return () => { stObj.root.removeFromParent(); stHidden.current.objs.forEach((o) => { o.visible = true; }); stHidden.current = { key: "", objs: [] }; }; }, [b, stObj]);
   const fx = useMemo(() => buildParticles(), [b]);   // impact_particles (18-12-2026)
-  const atm = useMemo(() => { const a = buildAtmos(); a.mats.forEach((m) => OUTSET.add(m)); return a; }, [b]);   // clima y hora del día
+  const atm = useMemo(() => { const a = buildAtmos((m) => OUTSET.add(m)); a.mats.forEach((m) => OUTSET.add(m)); return a; }, [b]);   // clima y hora del día
   const nightKey = useMemo(() => buildNightKey(), [b]);   // luz de cara de noche (22-12-2026)
-  useLayoutEffect(() => () => { atm.root.removeFromParent(); atm.stars.removeFromParent(); atm.dome.removeFromParent(); }, [b, atm]);
+  useLayoutEffect(() => () => { atm.root.removeFromParent(); atm.stars.removeFromParent(); atm.dome.removeFromParent(); atm.drop(); }, [b, atm]);
   const party = useMemo(() => buildParty(), [b]);   // luces de fiesta
   useLayoutEffect(() => () => { party.root.removeFromParent(); }, [b, party]);
   const dropKey = drop ? `${drop.kind}|${drop.seed}` : "";
@@ -6333,7 +6338,8 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ titleRows = 2, again, known, lapse
           V.set(open2 ? 0.1 * sd : pt ? -0.2 : -sd, pt ? -1 : -0.15, open2 ? -1 : -0.45).normalize().applyQuaternion(c.quaternion); HANDS.get(q.palm)?.pose({ to: own && hero!.prop ? "grip" : pt ? "point" : hit || ["clench", "flex", "run"].includes(ps) ? "fist" : open2 ? "open" : "soft", life: 0.05 * Math.sin(t * 2.3 + sd), palm: [V.x, V.y, V.z] }); });
       }
     }
-    const haze = atm.update(b.s, weather, tod, !!room, c, t);
+    if (!room && b.s.userData.skyC) { poseCamera(SKY_CAM, camDef(b.name), 0, size ? fitPerson(b.name, size).dy : 0, shot, undefined); if (cast.length) frameCast(SKY_CAM, cast, PERSON_M); SKY_CAM.updateMatrixWorld(); }   // el sol y la luna, según el plano al empezar: no bailan con la cámara
+    const haze = atm.update(b.s, weather, tod, !!room, c, t, SKY_CAM);
     nightKey.update(b.s, tod === "night" && !insert && cast.length > 0, cast.length ? cast.reduce((q, w) => q + w.X, 0) / cast.length : 0, cast.length ? cast.reduce((q, w) => q + w.Z, 0) / cast.length : 0, c, !!room);
     birds.update(!room && !insert && !weather && tod !== "night" && !NO_BIRDS.has(toonBase(b.name)), c, t);
     motes.update(c, t, !insert && !weather && (MOTE_SETS.has(toonBase(b.name)) || lights === "party" || tod === "night" && !!room));

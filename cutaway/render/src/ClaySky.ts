@@ -88,7 +88,7 @@ export function farBackdrop(kind: FarKind, ground: THREE.ColorRepresentation, ho
   return root;
 }
 /** Luz del paisaje según la hora y el tiempo: multiplica lo pintado; de noche se encienden las ventanas (malla aparte, solo visible entonces). */
-export const LAND_TINT = { day: 0xffffff, night: 0x3a4c86, sunset: 0xffb890, rain: 0x9ea9b6, storm: 0x5e6878, snow: 0xdce6f2 };
+export const LAND_TINT = { day: 0xffffff, night: 0x3a4c86, sunset: 0xdba6b6, rain: 0x9ea9b6, storm: 0x5e6878, snow: 0xdce6f2 };
 export function landTint(root: THREE.Object3D, mode: keyof typeof LAND_TINT) {
   root.children.forEach((o) => { const m = (o as THREE.Mesh).material as THREE.MeshBasicMaterial; if (o.userData.luces) o.visible = mode === "night" || mode === "storm"; else m.color.setHex(LAND_TINT[mode]); });
 }

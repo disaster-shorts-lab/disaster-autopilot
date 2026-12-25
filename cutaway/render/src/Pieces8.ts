@@ -2,6 +2,7 @@
  *  sillas, el váter, el lavabo, el banco. Mismas medidas, misma altura de asiento y mismo hueco en planta que las de antes (los personajes se sientan ahí), con las formas que
  *  se reconocen: listones, cojines con costura, patas torneadas, telas que caen. Reglas de Pieces.ts: de frente es +z y lo que se mueve es función pura del tiempo. */
 import * as THREE from "three";
+import { rockGeo } from "./FxShapes";
 import { slab, softShape } from "./Cars";
 import { cut, face, pipe, rod, tint, turn } from "./Pieces7";
 
@@ -310,4 +311,14 @@ export function faceCake(A: O, k: O, b: O) {
   const F = [-0.11, 0, 0.11].map((x, i) => { k.cyl(0.02, 0.02, 0.17, [0x5ac8fa, 0xffd23a, 0x7ad06a][i], x, 2.1, 0.02, b, 12); const f = k.ball(0.032, 0xffb02a, x, 2.23, 0.02, b) as THREE.Mesh; f.material = new THREE.MeshBasicMaterial({ color: 0xffc83a, toneMapped: false }); f.castShadow = false; return f; });
   const arms = [-1, 1].map((s) => { const a = k.group(s * 0.37, 1.52, 0.06, b); rod(k, a, [0, 0, 0], [s * 0.2, -0.2, 0.03], 0.026, 0xffe4ee); k.ball(0.058, 0xffffff, s * 0.23, -0.23, 0.03, a); return a; });
   k.ups.push((t: number) => { F.forEach((f, i) => f.scale.set(0.85, 1.5 + 0.25 * Math.sin(t * 9 + i * 2), 0.85)); arms.forEach((a, i) => (a.rotation.z = (i ? 1 : -1) * (0.35 + 0.35 * Math.sin(t * 5 + i)))); mo.scale.y = 0.45 + 0.4 * Math.abs(Math.sin(t * 3.4)); });
+}
+/** Peñasco: la piedra grande, dos de compañía al pie, grietas de tinta y, según el sitio, musgo o vetas de arenisca. Ocupa lo mismo que antes (2 × 1,6 m a escala 1). */
+export function boulder(k: O, g: O, s: number, c: number, how: "plain" | "moss" | "sand" | "snow", seed: number) {
+  const put = (j: number, x: number, z: number, w: number, h: number, d: number, cc: number, ry: number) => { const m = k.mesh(rockGeo(j), cc, x * s, 0.5 * h * s, z * s, 0.024 * Math.min(1.2, 0.6 + 0.4 * s), g) as THREE.Mesh; m.scale.set(w * s, h * s, d * s); m.rotation.y = ry; return m; }, q = seed % 5, big = put(q, 0, 0, 0.98, 0.98, 0.72, c, 0);
+  put((q + 2) % 5, -0.74, 0.5, 0.26, 0.3, 0.24, tint(c, 0.9), 0.8); put((q + 3) % 5, 0.66, 0.56, 0.32, 0.26, 0.22, tint(c, 1.08), 2.1);
+  // sobre la superficie, siguiendo sus caras: un punto por dirección
+  const P = rockGeo(q).attributes.position, V = new THREE.Vector3(), on = (a: number, e: number, out = 1.012): P3 => { const D = new THREE.Vector3(Math.sin(a) * Math.cos(e), Math.sin(e), Math.cos(a) * Math.cos(e)); let best = -2, r = 1; for (let i = 0; i < P.count; i++) { V.fromBufferAttribute(P, i); const L = V.length(), t = V.dot(D) / L; if (t > best) { best = t; r = L; } } return [D.x * r * out * big.scale.x, big.position.y + D.y * r * out * big.scale.y, D.z * r * out * big.scale.z]; };
+  const crack = (A: Rnd[]) => pipe(k, g, A.map(([a, e]) => on(a, e)), 0.011 * s, tint(c, 0.42), 20, 0); crack([[-0.5, 0.95], [-0.34, 0.66], [-0.46, 0.42], [-0.28, 0.2]]); crack([[-0.34, 0.66], [-0.12, 0.5], [-0.08, 0.36]]); crack([[0.72, 0.62], [0.62, 0.36], [0.74, 0.14]]);
+  if (how === "sand") [0.05, 0.42].forEach((e, i) => pipe(k, g, [-1.1, -0.7, -0.3, 0.1, 0.5, 0.9, 1.2].map((a) => on(a, e + 0.05 * Math.sin(a * 3 + i), 1.004)), 0.02 * s, tint(c, i ? 1.22 : 0.8), 40, 0));
+  if (how === "moss" || how === "snow") { const cc = how === "moss" ? 0x6aa84a : 0xf8fbff; [[0.2, 1.15, 0.44], [-0.7, 0.86, 0.26], [1.3, 0.9, 0.24]].forEach(([a, e, r]) => { const [x, y, z] = on(a, e, 0.95), m = k.ball(1, cc, x, y, z, g) as THREE.Mesh; m.scale.set(r * 1.25 * s, 0.13 * s, r * s); }); }
 }

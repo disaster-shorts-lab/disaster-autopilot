@@ -20,7 +20,7 @@ import { clayFigure } from "./ClayFigures";
 import { billGeo } from "./Hair";
 import { dress, surfaceOf } from "./Dressing";
 import { finishPlainRoom, deckFloor, floorKind } from "./Ground";
-import { frondGeo, leafShape, puff, puffGeo } from "./FxShapes";
+import { frondGeo, leafShape, puff, puffGeo, rockGeo } from "./FxShapes";
 import { anyCar, buildCar } from "./Cars";
 import { snowCaps } from "./Snow";
 import * as PC from "./Pieces";
@@ -73,6 +73,10 @@ let KA: O | null = null;
 export function kitPiece(kind: string, k: O, x: number, z: number, ry: number, o: O) {
   const f = PROPS[kind]; if (!f || !KA) throw new Error(`kitPiece: «${kind}» no existe en el kit`); withFaceLife(k, Math.round(x * 7 + z * 13), () => f(KA as O, k, x, z, ry, o), BEAT);
 }
+/** NIEVA DE VERDAD (25-12-2026): con `weather: snow` el sitio entero se monta nevado (suelo, tejados, coches, bancos, árboles y lomas del fondo), no solo copos cayendo sobre un
+ *  suelo seco. Lo enciende Toon3D al construir el sitio de ese plano. */
+let SNOWFALL = false; export const setSnowfall = (v: boolean) => { SNOWFALL = v; };
+const snowed = <P extends { ground?: string; floor?: string }>(p: P): P => ({ ...p, ground: "#f3f7fc", ...(p.floor ? { floor: "#eaf0f7" } : {}) });
 export function installKitSets(A: O) {
   KA = A;
   const { THREE } = A;
@@ -95,7 +99,7 @@ export function installKitSets(A: O) {
       if (p.bare) A.BARE.add(name);
     }
     if (p.shots) A.CAMS[name].shots = p.shots;   // de qué lados mira la cámara en cada plano (25-12-2026): desde la izquierda, la cabeza tapaba el PULL de la puerta
-    A.SETS[name] = () => { freshBeat(); return build(A, p, name, z0, hx); };
+    A.SETS[name] = () => { freshBeat(); if (SNOWFALL && !p.indoor && !/\bmoon\b|from space|underwater/i.test(p.desc ?? "")) try { return build(A, snowed(p), name, z0, hx); } catch { /* si con la nieve algo se toca, el sitio de siempre */ freshBeat(); } return build(A, p, name, z0, hx); };
   }
   void THREE;
 }
@@ -1408,7 +1412,7 @@ export const PROPS: Record<string, PropFn> = {
   boat(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "boat"); nearHim(k, g, o, x, z); PC.motorBoat(k, g, C(o, "c", 0xf4f4f2), C(o, "c2", 0xd6262e)); void A;
     k.ups.push((t: number) => { g.position.y = 0.05 * Math.sin(t * 1.4 + x); g.rotation.z = 0.03 * Math.sin(t * 1.1); }); },
   cactus(A, k, x, z, ry, o) { PO.cactus(k, G(k, x, z, ry, "plant"), o, seedAt(x, z)); void A; },
-  rock(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "rock"); const s = o.s ?? 1; const r = new A.THREE.Mesh(new A.THREE.DodecahedronGeometry(0.8 * s, 0), A.T(C(o, "c", 0xa89a8a))); r.position.y = 0.45 * s; r.scale.set(1.3, 0.7, 1); r.castShadow = true; g.add(r); },
+  rock(A, k, x, z, ry, o) { const how = SNOWY ? "snow" : /desert|canyon|mesa|cactus|rodeo|sahara|festival|texas|route 66/i.test(PLACE) ? "sand" : /forest|wood|trail|camp|lake|swamp|park|zoo|garden|yard/i.test(PLACE) ? "moss" : "plain"; PM.boulder(k, G(k, x, z, ry, "rock"), o.s ?? 1, C(o, "c", how === "sand" ? 0xc98f62 : 0xa89c8e), how, Math.abs(Math.round(x * 7 + z * 3))); void A; },
   snowman(A, k, x, z, ry, o) { PZ.snowman(A, k, G(k, x, z, ry, "prop"), C(o, "c", 0xd6262e), seedAt(x, z)); },
   ferris(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "ride"); const R = o.r ?? 7; [-1, 1].forEach((s) => [-1, 1].forEach((d) => { const l = k.box(0.25, R + 1.3, 0.25, 0xf4f4f2, s * 1.8, (R + 1.3) / 2 * Math.cos(0.22) + 0.125 * Math.sin(0.22), d * 0.6, 0.02, g); l.rotation.z = -s * 0.22; }));
     const wh = k.group(0, R + 1.2, 0, g); const ring = new A.THREE.Mesh(new A.THREE.TorusGeometry(R, 0.12, 8, 48), A.T(0xd6262e)); wh.add(ring); for (let i = 0; i < 12; i++) { const a = (i / 12) * 6.28; const sp = k.box(0.06, R, 0.06, 0xf4f4f2, Math.sin(a) * R / 2, Math.cos(a) * R / 2, 0, 0.01, wh); sp.rotation.z = -a; }
@@ -1465,7 +1469,7 @@ export const PROPS: Record<string, PropFn> = {
   boulder_tv(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "tv"); k.box(1.7, 0.45, 0.55, 0x5a3a24, 0, 0.225, 0, 0.03, g); const scr = k.box(1.4, 0.85, 0.07, 0x1d1d22, -0.1, 0.9, -0.12, 0.02, g);
     if (o.whole) { glow(A, k.box(1.28, 0.73, 0.01, 0x3a8ad6, -0.1, 0.9, -0.075, 0.005, g), 0x5ab0f0, 0.75); onScreen(A, k, g, 1.28, 0.73, -0.1, 0.9, -0.065, "cartoon"); return; }
     scr.rotation.z = 0.12;
-    const r = new A.THREE.Mesh(new A.THREE.DodecahedronGeometry(0.5, 0), A.T(0x8a8278)); r.position.set(0.12, 0.98, 0.08); r.scale.set(1.1, 0.95, 0.8); r.castShadow = true; g.add(r);
+    const r = new A.THREE.Mesh(rockGeo(3), A.T(0x9a9184)); r.position.set(0.12, 0.98, 0.08); r.scale.set(0.56, 0.52, 0.42); r.castShadow = true; g.add(r);
     [[-0.75, 1.3, 0.3], [-0.5, 0.75, -0.6], [0.68, 1.35, -0.9], [0.8, 0.8, 0.7], [-0.62, 1.05, 1.2]].forEach(([a, b, c]) => { k.box(0.34, 0.035, 0.03, 0xdff4ff, a, b, -0.04, 0.004, g).rotation.z = c; });
     k.focus = k.group(0, 0.95, 0.2, g); k.focus.userData.dist = 3.0; },
   // ---- 22-12-2026 (Luis: «para cada guion hay que crear sus escenarios y sus acciones al detalle»): piezas de las acciones nuevas

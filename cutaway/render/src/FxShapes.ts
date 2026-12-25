@@ -87,3 +87,14 @@ export function firTier(j: number, v = 0): THREE.BufferGeometry {   // `v`: gira
   const c0 = P.length / 3; P.push(0, 0.1, 0); for (let i = 0; i < seg; i++) I.push(c0, (i + 1) * (rows + 1), i * (rows + 1));
   geo.setAttribute("position", new THREE.Float32BufferAttribute(P, 3)); geo.setAttribute("uv", new THREE.Float32BufferAttribute(new Float32Array((P.length / 3) * 2), 2)); geo.setIndex(I); geo.computeVertexNormals(); FIRS.set(key, geo); return geo;
 }
+
+const ROCKS = new Map<string, THREE.BufferGeometry>();
+/** Piedra de dibujo, de radio 1 (25-12-2026: eran dodecaedros grises, diamantes de papel): una bola tallada con una docena de caras anchas y los cantos matados, con la base plana.
+ *  `j`: cuál; `lite`: pocas caras, para las que se siembran por el suelo. */
+export function rockGeo(j = 0, lite = false): THREE.BufferGeometry {
+  const key = `${j}|${lite}`; if (ROCKS.has(key)) return ROCKS.get(key)!; const R = (i: number) => { const v = Math.sin(j * 71.3 + i * 12.9 + 4) * 43758.5453; return v - Math.floor(v); }, N = 12, W: [THREE.Vector3, number][] = [];
+  for (let i = 0; i < N; i++) { const y = 1 - (2 * (i + 0.5)) / N, r = Math.sqrt(1 - y * y), a = i * 2.39996 + 0.9 * R(i); W.push([new THREE.Vector3(Math.cos(a) * r, y + 0.25 * (R(i + 20) - 0.5), Math.sin(a) * r).normalize(), 0.74 + 0.24 * R(i + 40)]); } W.push([new THREE.Vector3(0.15 * (R(60) - 0.5), 1, 0.2 * (R(61) - 0.5)).normalize(), 0.76 + 0.1 * R(62)]);
+  const g = new THREE.SphereGeometry(1, lite ? 9 : 34, lite ? 6 : 22), p = g.attributes.position, d = new THREE.Vector3(), k = lite ? 14 : 11; for (let i = 0; i < p.count; i++) { d.fromBufferAttribute(p, i).normalize(); let q = 0; for (const [n, h] of W) { const c = d.dot(n); if (c > 0) q += (c / h) ** k; } const r = Math.min(1.12, q ** (-1 / k)); p.setXYZ(i, d.x * r, Math.max(-0.5, d.y * r), d.z * r); }
+  g.computeVertexNormals(); { const n = g.attributes.normal, w = lite ? 9 : 34, h = lite ? 6 : 22; for (let y = 0; y <= h; y++) { const a = y * (w + 1), b = a + w, v = new THREE.Vector3().fromBufferAttribute(n, a).add(d.fromBufferAttribute(n, b)).normalize(); n.setXYZ(a, v.x, v.y, v.z); n.setXYZ(b, v.x, v.y, v.z); } }   // la costura de la bola no se ve
+  ROCKS.set(key, g); return g;
+}

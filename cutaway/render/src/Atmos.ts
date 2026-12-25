@@ -1,3 +1,5 @@
+import { buildSky, type Sky, type SkySpec } from "./Sky";
+import { buildWet } from "./Wet";
 import * as THREE from "three";
 import { has } from "./upgrades";
 import { landTint } from "./ClaySky";
@@ -85,8 +87,10 @@ export function buildNightKey() {
 /** Noche dentro de casa: la misma de siempre; bajó de 0,5 y 0,7 el 24-12-2026 al quitarse la rebaja de luz de los interiores (ClayInterior). */
 export const NIGHT_IN = { sun: 0.42, hemi: 0.56 };
 export const NIGHT_KEY = { outdoor: 9, indoor: 3.4 };
-export function buildAtmos() {
-  const root = new THREE.Group(); root.userData.air = true; root.userData.atmos = true; root.visible = false;
+/** ¿Se ve el cielo en esa dirección o lo tapa una pieza del sitio? (para poner el sol y la luna donde se vean). */
+function clearOf(s: THREE.Scene, aim: THREE.Camera) { const list = (s.userData.piezas as { obj: THREE.Object3D; box: THREE.Box3 }[] | undefined) ?? [], eye = aim.getWorldPosition(new THREE.Vector3()), R = new THREE.Ray(eye.clone()), H = new THREE.Vector3(); return (d: THREE.Vector3) => { R.origin.copy(eye); R.direction.copy(d); return !list.some((q) => q.obj.visible && !q.box.containsPoint(eye) && R.intersectBox(q.box, H)); }; }
+export function buildAtmos(onMat?: (m: THREE.Material) => void) {
+  const root = new THREE.Group(); root.userData.air = true; root.userData.atmos = true; root.visible = false; let sky2: Sky | null = null, wet: ReturnType<typeof buildWet> | null = null;
   const mk = (c: number, op: number) => new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: op, depthWrite: false, side: THREE.DoubleSide });
   const CEL = has("cel_look"), rainM = mk(0xd6e4ff, 0.38), snowM = mk(0xffffff, 0.92), leafM = new THREE.MeshBasicMaterial({ vertexColors: false, color: 0xffffff, transparent: true, opacity: 0.95, side: THREE.DoubleSide, depthWrite: false });
   const rain = new THREE.InstancedMesh(new THREE.BoxGeometry(0.014, 0.55, 0.014), rainM, N_RAIN);
@@ -116,8 +120,9 @@ export function buildAtmos() {
   /** Relámpago de la tormenta: destellos de 0,12 s cada ~2,6 s (deterministas). */
   const flash = (t: number) => { const k = Math.floor(t / 2.6), at = k * 2.6 + 0.6 + 1.2 * rnd(k + 77), d = t - at; return d >= 0 && d < 0.12 ? 1 - d / 0.12 : d >= 0.2 && d < 0.27 ? 0.6 : 0; };
 
-  const update = (s: THREE.Scene, weather: string | undefined, tod: string | undefined, indoor: boolean, cam: THREE.Camera, t: number) => {
-    const sv = save(s);
+  const update = (s: THREE.Scene, weather: string | undefined, tod: string | undefined, indoor: boolean, cam: THREE.Camera, t: number, aim?: THREE.Camera) => {
+    const sv = save(s), spec = CEL && !indoor ? (s.userData.skyC as SkySpec | undefined) : undefined;
+    if (spec && !sky2) { sky2 = buildSky(spec); sky2.mats.forEach((m) => { mats.push(m); onMat?.(m); }); s.add(sky2.root); }
     // 1) volver al estado original del escenario
     sv.lights.forEach(({ l, i, c, g, p }) => { l.intensity = i; l.color.copy(c); if (g) (l as THREE.HemisphereLight).groundColor.copy(g); if (p) l.position.copy(p); });
     sv.clouds.forEach((o) => (o.visible = true)); sv.land.forEach((o) => landTint(o, o.userData.noche ? "night" : "day")); sv.day.forEach((o) => (o.visible = !(tod === "night" || weather === "rain" || weather === "storm" || weather === "snow")));
@@ -131,6 +136,9 @@ export function buildAtmos() {
     if (!root.parent) s.add(root);
     stars.visible = false; root.visible = false;
     const w = indoor ? undefined : weather;
+    // cielo de serie (Sky.ts, 25-12-2026): sustituye a la cúpula, las nubes y las estrellas de antes
+    const drawn = sky2 && aim ? sky2.update(w, tod, aim, t, w === "storm" ? flash(t) : 0, clearOf(s, aim)) : null; if (drawn && !wet) { wet = buildWet(s); wet.mats.forEach((m) => { mats.push(m); onMat?.(m); }); } if (drawn) wet!.update(w, drawn, t, sky2!.astro(), aim!.getWorldPosition(new THREE.Vector3()));
+    if (drawn) { sv.domes.forEach(({ m }) => (m.visible = false)); sv.clouds.forEach((o) => (o.visible = false)); }
     if (!w && !tod) return null;
     // 2) luz y cielo
     const scale = (k: number) => sv.lights.forEach(({ l }) => (l.intensity *= k));
@@ -146,8 +154,8 @@ export function buildAtmos() {
     if (w === "snow") { tint(0xdfe8f4, 0xe8eef6, 0xf4f6fa, 0.7, 1.0); sky = "snow"; fog = 0xdfe6ee; sv.grounds.forEach(({ m }) => m.color.setHex(0xeef3f8)); }
     // atardecer (24-12-2026): el cielo, el sol y el suelo eran del mismo naranja y salía todo de un color —la nieve, el mapache, el árbol—. Sol cálido
     // y sombra lila: lo que da la luz, dorado; lo que no, violeta. Cada cosa conserva su color
-    if (tod === "sunset") { tint(0xe2c6ee, 0x6c5a86, 0xffc07e, 0.95, 0.9); sv.lights.forEach(({ l, p }) => { if (l instanceof THREE.DirectionalLight && p) l.position.set(p.x * 1.6, p.y * 0.4, p.z * 1.6); });
-      if (!w || w === "wind") { sky = "sunset"; fog = 0xf2b38c; } }
+    if (tod === "sunset") { if (CEL) tint(0xdccbf2, 0x9580a8, 0xffdcb2, 0.95, 0.95); else tint(0xe2c6ee, 0x6c5a86, 0xffc07e, 0.95, 0.9); sv.lights.forEach(({ l, p }) => { if (l instanceof THREE.DirectionalLight && p) l.position.set(p.x * 1.6, p.y * 0.4, p.z * 1.6); });
+      if (!w || w === "wind") { sky = "sunset"; fog = CEL ? 0xeeb29c : 0xf2b38c; } }
     // Noche de dibujos (23-12-2026): en los vídeos reales de noche (timbre, apagón) todo salía azul marino casi negro, sin contraste;
     // «la casa más iluminada de América» no se veía iluminada y la miniatura quedaba apagada. La noche sigue siendo azul y con
     // estrellas, pero con luz de luna de verdad: exteriores con el sol al NIGHT_OUT.sun (antes 0,42) y el ambiente al NIGHT_OUT.hemi (antes 0,5).
@@ -156,7 +164,8 @@ export function buildAtmos() {
       if (!indoor) { sv.glass.forEach(({ m }) => { m.color.setHex(0xffcf6e); m.opacity = 0.85; }); sv.lit.forEach(({ m }) => { m.emissive.setHex(0xffc25a); m.emissiveIntensity = 1.1; }); }   // ventanas encendidas
       stars.visible = !indoor && w !== "storm" && w !== "rain"; }
     if (w === "storm") { const f = flash(t); if (f > 0) scale(1 + 1.6 * f); }
-    if (sky) { domeM.map = skies()[sky]; domeM.needsUpdate = true; dome.visible = true; sv.clouds.forEach((o) => (o.visible = sky === "sunset")); sv.land.forEach((o) => landTint(o, tod === "night" || o.userData.noche ? "night" : sky as "rain")); }   // el paisaje sigue ahí con la luz de la hora
+    if (drawn) { stars.visible = false; const lt = tod === "night" ? "night" : sky as "rain" | undefined; if (lt) sv.land.forEach((o) => landTint(o, o.userData.noche ? "night" : lt)); }
+    else if (sky) { domeM.map = skies()[sky]; domeM.needsUpdate = true; dome.visible = true; sv.clouds.forEach((o) => (o.visible = sky === "sunset")); sv.land.forEach((o) => landTint(o, tod === "night" || o.userData.noche ? "night" : sky as "rain")); }   // el paisaje sigue ahí con la luz de la hora
     if (fog !== undefined && s.fog) (s.fog as THREE.Fog).color.setHex(fog);
     // 3) lo que cae o vuela, en un volumen que sigue a la cámara (por delante de ella)
     rain.visible = snow.visible = leaves.visible = splash.visible = false;
@@ -170,7 +179,7 @@ export function buildAtmos() {
         const tilt = w === "storm" ? 0.28 : 0.1, n = w === "storm" ? N_RAIN : Math.round(N_RAIN * 0.7); rain.visible = true; rain.count = n;
         rainM.opacity = w === "storm" ? 0.45 : 0.36;
         Q.setFromEuler(E.set(0, 0, tilt));
-        for (let i = 0; i < n; i++) { const L = lane(i, 11); P.set(L.x + L.y * tilt, L.y + 0.2, L.z); M.compose(P, Q, S); rain.setMatrixAt(i, M); }
+        for (let i = 0; i < n; i++) { const L = lane(i, 11); P.set(L.x + L.y * tilt, L.y + 0.2, L.z); if (CEL) { const k = Math.min(1, 0.13 * away(P)); S.set(k, 0.4 + 0.6 * k, k); } M.compose(P, Q, S); rain.setMatrixAt(i, M); } S.setScalar(1);
         rain.instanceMatrix.needsUpdate = true;
         splash.visible = true; splash.count = w === "storm" ? N_SPLASH : Math.round(N_SPLASH * 0.7);
         for (let i = 0; i < splash.count; i++) { const sp = splashAt(i, t);
@@ -193,5 +202,5 @@ export function buildAtmos() {
     }
     return fog ?? null;   // color de la bruma para el acabado clay (setStudio)
   };
-  return { root, stars, dome, mats, update, flash };
+  return { root, stars, dome, mats, update, flash, drop: () => { sky2?.root.removeFromParent(); wet?.dispose(); } };
 }
