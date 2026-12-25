@@ -1,0 +1,11 @@
+{"ts": "2026-12-25T08:41:43", "event": "episode_valid", "episode": "2026-12-25-one-screw-01-en", "scenes": 8, "words": 96}
+{"ts": "2026-12-25T08:41:43", "event": "voice_models_available", "models": ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]}
+{"ts": "2026-12-25T08:42:11", "event": "voice_done", "engine": "gemini-3.8-flash-tts", "reused": false}
+{"ts": "2026-12-25T08:42:11", "event": "voice_pauses", "before_s": 45.25, "after_s": 36.66, "removed_s": 8.59, "longest_gap_s": 0.46}
+{"ts": "2026-12-25T08:42:11", "event": "voice_paced", "raw_s": 45.25, "tight_s": 36.66, "tempo": 1.088, "wps": 2.85}
+{"ts": "2026-12-25T08:42:17", "event": "subtitles_forced", "match": 0.979, "words": 96}
+{"ts": "2026-12-25T08:42:17", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-25T08:42:17", "event": "timeline", "method": "forced", "duration_s": 34.63, "cuts": [3.87, 7.63, 14.97, 19.53, 22.33, 26.6, 30.3]}
+{"ts": "2026-12-25T08:42:20", "event": "sfx_done", "cam_sfx": false, "punch_sfx": false}
+{"ts": "2026-12-25T09:09:55", "event": "render_done", "seconds": 1655.8}
+{"ts": "2026-12-25T09:11:26", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 95.5, "local_moving_pct": 95.2, "dead_pct": 4.5, "longest_dead_s": 0.2, "moving_area_pct": 16.5, "composition_change_s": 1.44, "hard_cuts": 6}, "duration_s": 34.63, "lufs": -14.6, "size_mb": 37.4}
