@@ -5588,6 +5588,7 @@ const drop_ = (o: { __nodes?: THREE.Object3D[] } | null) => o?.__nodes?.forEach(
  *  Si el beat lleva un rótulo de franja, la cámara se retira FACE_BAND_BACK m y la cabeza baja hasta quedar por debajo del rótulo. */
 export const FACE_BAND_BACK = 0.55, FACE_BAND_LOW = 15;   // px de más para la gorra, que de cerca abulta más
 export const GIVE_AT = 0.5, GIVE_HOLD = 0.45;   // cuándo cambia de mano lo que se da y cuánto sigue con el brazo alargado quien lo recibe
+export const EAT_BACK = 1.15;   // comiendo, la cámara algo más atrás: la cara entera (25-12-2026: a 0,45 la cabeza no cabía a lo ancho y el titular le tapaba los ojos)
 export const PROP_DIST = 1.35, PROP_LOOK_UP = -0.08;   // distancia de la cámara al objeto y cuánto mira por encima de él (el objeto queda bajo el centro)
 let faceBand = false;
 export const TALK_CLOSE = 0.95;   // m entre los dos: por debajo se están tocando y el plano del que habla es de los dos
@@ -5654,7 +5655,7 @@ function applyMove(c: THREE.PerspectiveCamera, move: string, u: number, d: numbe
     // Ahora mira a la altura de la boca y solo acompaña un poco: es la hamburguesa la que entra y sale de cuadro, no el mundo entero.
     if (heldEats) { HELD_AT.y = pivot.y + 0.3 + 0.2 * (HELD_AT.y - pivot.y - 0.02); HELD_AT.x = pivot.x + 0.35 * (HELD_AT.x - pivot.x); }
     const back = c.position.clone().sub(HELD_AT).setY(0).normalize();
-    c.position.copy(HELD_AT).addScaledVector(back, PROP_DIST * (heldPair ? 1.5 : 1) + (heldEats ? 0.45 : 0) - 0.08 * easeIO(u / q)); c.position.y = HELD_AT.y + 0.1; look.copy(HELD_AT); look.y += PROP_LOOK_UP; c.fov = 40;
+    c.position.copy(HELD_AT).addScaledVector(back, PROP_DIST * (heldPair ? 1.5 : 1) + (heldEats ? EAT_BACK : 0) - 0.08 * easeIO(u / q)); c.position.y = HELD_AT.y + 0.1; look.copy(HELD_AT); look.y += PROP_LOOK_UP; c.fov = 40;
   }
   else if (move === "track") { const off = 1.0 * (easeIO(u / q) - 0.5); c.position.x += off; look.x += off; }
   else if (move === "crane") { const h = -1.1 + 2.2 * easeIO(u / q); c.position.y = Math.max(0.45, c.position.y + h); look.y += h * 0.35; }
