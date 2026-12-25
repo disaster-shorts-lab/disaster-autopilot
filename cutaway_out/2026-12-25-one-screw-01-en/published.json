@@ -1,0 +1,19 @@
+{
+  "episode_id": "2026-12-25-one-screw-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2e339920526577bb46a052"
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2e33999150bd720a2dfdc3"
+    }
+  },
+  "due_at": "2026-12-25T13:00:00.000Z",
+  "video_url": "https://raw.githubusercontent.com/disaster-shorts-lab/disaster-autopilot/renders/cutaway_out/2026-12-25-one-screw-01-en/final.mp4",
+  "nota": "Instagram y TikTok, programados con el conector de Buffer (clave de la API caducada, 25-12-2026)"
+}
