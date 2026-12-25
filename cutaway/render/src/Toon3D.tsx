@@ -40,7 +40,7 @@ import { sweep, SWEEP } from "./CutMotion";
 import { perform, blended, liveCamera } from "./Body";
 import { gaitLegs as gait, WALK_K, solesOf } from "./Gait";
 import { buildPet, type PetSpec } from "./Pets";
-import { cloudShape, leafShape } from "./FxShapes";
+import { cloudShape, leafShape, bloomGeo, firTier } from "./FxShapes";
 import { canHoldBoth, holdBoth, padAtRest, writeOn } from "./Hold2";
 import { planeSeat } from "./Pieces6";
 import { dressFig, FIG_LIVE, figSpec, figState, type FigInfo } from "./FigureCast";
@@ -198,13 +198,14 @@ class Kit {
     const g = this.group(x, 0, z); g.scale.setScalar(s); g.userData.kind = "plant";
     const j = Math.abs(Math.round(i)); this.mesh(leafShape(j + 1, 10), shade(c, 0.85), 0, 0.34, -0.04, 0.02, g).scale.set(1.2, 0.86, 0.95);   // mata festoneada (24-12-2026)
     this.mesh(leafShape(j + 3, 9), c, 0.06, 0.4, 0.16, 0, g).scale.set(0.92, 0.72, 0.8); this.mesh(leafShape(j + 5, 7), shade(c, 1.14), -0.04, 0.58, 0.24, 0, g).scale.set(0.52, 0.42, 0.5);
-    if (i % 2) [-0.2, 0.25, 0].forEach((fx, j) => this.ball(0.06, [0xff6a8a, 0xffffff, 0xffd23a][(((i + j) % 3) + 3) % 3], fx, 0.5 + 0.12 * j, 0.42, g));
+    if (i % 2) { const q = (((i >> 1) % 3) + 3) % 3, fc = [0xff6a8a, 0xffffff, 0xffd23a][q]; [[-0.36, 0.42, 0.46, 0.15], [0.33, 0.36, 0.5, 0.16], [-0.06, 0.52, 0.56, 0.17], [0.16, 0.66, 0.44, 0.13], [-0.22, 0.7, 0.36, 0.12]].forEach(([fx, fy, fz, r], j) => { const f = this.group(fx, fy, fz, g); f.rotation.set(-0.3, fx * 0.9, j); f.scale.setScalar(r); this.mesh(bloomGeo(), fc, 0, 0, 0, 0.09, f); this.ball(0.17, q === 2 ? 0xe8862a : 0xffb62a, 0, 0, 0.12, f).scale.z = 0.6; }); }   // flores de verdad (25-12-2026; eran tres bolitas)
     return g;
   }
   pine(x: number, z: number, s = 1, c = 0x2e8b4a, i = 0) {
     const g = this.group(x, 0, z); g.scale.setScalar(s); g.userData.kind = "tree";
     this.cyl(0.12, 0.16, 0.8, 0x7a4a2a, 0, 0.4, 0, g);
     const top = this.group(0, 0.6, 0, g);
+    if (has("cel_look")) [0, 1, 2].forEach((k) => { const m = this.mesh(firTier(k), shade(c, 0.86 + 0.13 * k), 0, k * 0.61, 0, 0.022, top); m.rotation.y = i * 1.3 + k; }); else
     [0, 1, 2].forEach((k) => this.mesh(new THREE.ConeGeometry(0.9 - k * 0.22, 1.1, 10), c, 0, 0.5 + k * 0.62, 0, 0.035, top));
     this.ups.push((t) => { top.rotation.z = 0.03 * Math.sin(t * 1.3 + i); });
   }
@@ -744,7 +745,10 @@ function scatter(k: Kit, gc: number, stand: number, near: number, free: THREE.Bo
     const leaf = (a: number, h: number) => { const g = new THREE.ConeGeometry(0.036, h, 5); g.scale(1, 1, 0.5); g.translate(0, h / 2, 0); g.rotateZ(a); return g; }, bush = mergeGeos([[-0.62, 0.17], [-0.26, 0.25], [0.08, 0.29], [0.4, 0.23], [0.72, 0.15]].map(([a, h], i) => leaf(a, h).translate((i - 2) * 0.034, 0, 0)));
     if (groundKind(gc) === "paved") put(bush, 0x7f9c5a, 46, [0.5, 0.95], 11, 1, 0, 0.15, true);   // en lo pavimentado, cuatro hierbajos verdes entre las losas: del color del suelo parecían matas de ceniza
     else { put(bush, shade(gc, 0.8), 330, [0.85, 1.5], 11, 1, 0, 0.15, true); put(bush, shade(gc, 1.14), 230, [0.7, 1.3], 37, 1, 0, 0.15, true); }
-    if (groundKind(gc) !== "paved") [0xffffff, 0xffd23a, 0xd88aff].forEach((c, i) => put(fl, c, 46, [0.9, 1.4], 70 + i * 13, 1, 0, 0.15, true));
+    if (groundKind(gc) !== "paved") {   // florecillas con su tallo, cinco pétalos y botón: eran bolitas de colores y en el césped del golf parecían pelotas (25-12-2026)
+      const tip = (g: THREE.BufferGeometry) => { g.rotateX(-0.55); g.translate(0, 0.17, 0); return g; }, petal = (i: number) => { const g = new THREE.SphereGeometry(0.034, 8, 5); g.scale(1, 1, 0.42); g.translate(Math.cos(i * 1.2566 + 0.3) * 0.043, Math.sin(i * 1.2566 + 0.3) * 0.043, 0); return g; };
+      const petals = tip(mergeGeos([0, 1, 2, 3, 4].map(petal))), eye = tip(new THREE.SphereGeometry(0.025, 8, 6).translate(0, 0, 0.012) as THREE.BufferGeometry), stem = new THREE.CylinderGeometry(0.0075, 0.009, 0.17, 5); stem.translate(0, 0.085, 0);
+      [0xffffff, 0xffd23a, 0xff9ad0].forEach((c, i) => { const q: [number, [number, number], number, number, number, number, boolean] = [40, [0.95, 1.5], 70 + i * 13, 1, 0, 0.15, true]; put(petals, c, ...q); put(eye, i === 1 ? 0xe8862a : 0xffb62a, ...q); put(stem, 0x4f8f3c, ...q); }); }
   } else {
     put(tuft, shade(gc, 0.72), 900, [0.7, 1.3], 11); put(tuft, shade(gc, 1.15), 600, [0.6, 1.1], 37);
     [0xffffff, 0xffd23a, 0xd88aff].forEach((c, i) => put(fl, c, 90, [0.8, 1.2], 70 + i * 13)); }
@@ -3142,6 +3146,15 @@ export function headsIn(set: THREE.Object3D, cam: THREE.PerspectiveCamera, mains
     const free = mains.every((m, i) => Math.abs(g - zu(us[i])) > wide[i] * zoom + 0.36 && !(m.X > N.min.x - 0.5 && m.X < N.max.x + 0.5 && m.Z > N.min.z - 0.4 && m.Z < N.max.z + 0.4)) && !list.some((q) => q.obj !== o && q.box.intersectsBox(N));
     (Math.abs(g) < 0.9 && free ? turn : hide).push(o); }
   return { turn, hide }; }
+/** NADIE SIN CABEZA (25-12-2026, el parque: un vecino de pie detrás del banco con la cabeza tapada por el cartel «CENTRAL PARK» se leía como un cuerpo decapitado). Al que
+ *  un cartel, un camión o cualquier cosa del sitio le tapa la cara entera mientras se le ve el cuerpo, no se le ve en ese plano. */
+export function faceless(set: THREE.Object3D, cam: THREE.PerspectiveCamera): THREE.Object3D[] {
+  const isFolk = (o: THREE.Object3D) => o.visible && ["person", "seated"].includes(o.userData.kind), folk = set.children.filter(isFolk); if (!folk.length) return []; const eye = cam.position, R = new THREE.Raycaster(), P = new THREE.Vector3(), D = new THREE.Vector3(), W1 = new THREE.Vector3(), B = new THREE.Box3();
+  const things = set.children.filter((o) => o.visible && !isFolk(o) && (o.userData.kind || o.userData.wallSign) && !o.userData.plane && !["room", "rug", "litter", "crowd"].includes(o.userData.kind)).map((o) => ({ o, b: new THREE.Box3().setFromObject(o) }));
+  const seen = (x: number, y: number, z: number) => { P.set(x, y, z); D.copy(P).sub(eye); const L = D.length(); D.divideScalar(L); R.set(eye, D); R.far = L - 0.25; return !things.some((q) => { const h = R.ray.intersectBox(q.b, W1); return !!h && (q.b.containsPoint(eye) || h.distanceTo(eye) < L - 0.25) && R.intersectObject(q.o, true).some((i) => { let v: THREE.Object3D | null = i.object; while (v && v !== set) { if (!v.visible) return false; v = v.parent; } return !((i.object as THREE.Mesh).material as THREE.Material)?.transparent; }); }); };
+  return folk.filter((f) => { B.setFromObject(f); if (B.isEmpty()) return false; const x = (B.min.x + B.max.x) / 2, z = (B.min.z + B.max.z) / 2, h = B.max.y - B.min.y; W1.set(x, B.max.y, z).project(cam); if (W1.z > 1 || Math.abs(W1.x) > 1.1) return false;
+    return ![-0.13, 0, 0.13].some((dx) => seen(x + dx, B.max.y - 0.17 * h, z)) && [0.18, 0.36, 0.52, 0.64].some((k) => seen(x, B.min.y + k * h, z) || seen(x - 0.16, B.min.y + k * h, z) || seen(x + 0.16, B.min.y + k * h, z)); });
+}
 /** Postes de una pieza (farola, mástil, señal, tronco): lo vertical y fino que sube por encima de una cabeza. En cine es el fallo de encuadre más viejo
  *  que hay: la farola que «le sale» de la cabeza (24-12-2026, «YOU DID IT ALL» al amanecer, con la farola clavada en el gorro). */
 const POLE = { h: 1.5, w: 0.42, top: 2.2, span: 3.4, back: 17, half: 0.46 };
@@ -5970,7 +5983,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ titleRows = 2, again, lapse, punch
         const said = named && steady ? namedPieces((b.s.userData.piezas as Piece[] | undefined) ?? [], named).filter((q) => !mains.some((m) => q.box.max.x > m.X - 0.32 && q.box.min.x < m.X + 0.32 && q.box.max.z > m.Z - 0.3 && q.box.min.z < m.Z + 0.3)).map((q) => q.obj) : [];
         cwHidden.current = { key: ck, objs: stackedBehind(b.s, mains, { x: SIGHT_CAM.position.x, z: SIGHT_CAM.position.z }).filter((o) => !said.includes(o) && o !== touched?.o && o.parent !== touched?.o) };
         cwHidden.current.objs.forEach((o) => { o.visible = false; });
-        if (mains.length) { frameCast(SIGHT_CAM, mains, 1.98); SIGHT_CAM.updateMatrixWorld(); const q = headsIn(b.s, SIGHT_CAM, mains, punch ? (mains.length > 1 ? 1.15 : 1.3) : 1); cwHidden.current.turned = q.turn; q.turn.forEach((o) => { o.rotation.y += Math.PI; }); q.hide.filter((o) => !said.includes(o)).forEach((o) => { o.visible = false; cwHidden.current.objs.push(o); }); }
+        if (mains.length) { frameCast(SIGHT_CAM, mains, 1.98); SIGHT_CAM.updateMatrixWorld(); const q = headsIn(b.s, SIGHT_CAM, mains, punch ? (mains.length > 1 ? 1.15 : 1.3) : 1); cwHidden.current.turned = q.turn; q.turn.forEach((o) => { o.rotation.y += Math.PI; }); [...q.hide, ...faceless(b.s, SIGHT_CAM)].filter((o) => !said.includes(o)).forEach((o) => { o.visible = false; cwHidden.current.objs.push(o); }); }
       }
     }
     // Relacionarse (18-12-2026): con dos en plano se miran (3/4, la cara sigue de cara al público); el que anda va hacia el otro
@@ -6438,4 +6451,4 @@ export function checkAllSets(only?: string[]): { name: string; error: string }[]
   });
 }
 /** Solo para pruebas en Node (tools/foot_skate.mjs): construir un personaje y posarlo sin navegador. */
-export const __rigTest = { stageActor, signSide, rimLight, buildCaricature, POSES: Object.keys(RIG), buildFamily3D, buildGary3D, buildRocco3D, Kit, buildEarl3D, makePost, renderCavity, setStudio, setLook, OUTSET, SETS, camDef, fitPerson, personWorld, poseCamera, pairWorld, frameCast, punchIn, RACCOON_FAMILY, buildCast2, ROOMS, shotFor: shotPick, backdrop, fullShot, crowdView, crowdFolk, crowdKind, crowdMaker, buildCrowd };
+export const __rigTest = { stageActor, signSide, rimLight, buildCaricature, POSES: Object.keys(RIG), buildFamily3D, buildGary3D, buildRocco3D, Kit, buildEarl3D, makePost, renderCavity, setStudio, setLook, OUTSET, SETS, camDef, fitPerson, personWorld, poseCamera, pairWorld, frameCast, punchIn, RACCOON_FAMILY, buildCast2, ROOMS, shotFor: shotPick, backdrop, fullShot, faceless, crowdView, crowdFolk, crowdKind, crowdMaker, buildCrowd };

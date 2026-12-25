@@ -84,3 +84,33 @@ def test_el_tablero_de_pie_se_mide_sin_las_patas():
     for n in ("classroom", "juryroom", "airbnb", "crossfitbox", "dmvtest"):
         q = next(p for p in PLACES[n]["props"] if p[0] == "board")
         assert abs(q[1]) > 1.0 and q[4]["w"] < 1.5, n   # a su lado, no detrás de la cabeza
+
+
+@needs_node
+def test_el_agua_se_mueve_y_la_charca_no_es_un_rectangulo():
+    d = _node("""const snap = (s) => { const o = []; s.traverse((m) => { if (m.isInstancedMesh) o.push(...m.instanceMatrix.array); o.push(...m.matrix.elements); }); return o; }, far = (a, b) => Math.max(...a.map((v, i) => Math.abs(v - b[i])));
+const at = (n, t) => { const b = R.SETS["toon_" + n](); b.k?.ups?.forEach((u) => u(t)); (b.ups ?? []).forEach((u) => u(t)); b.update?.(t); b.s.updateMatrixWorld(true); return snap(b.s); };
+const sea = R.SETS.toon_beach(), zoo = R.SETS.toon_zoo(); const has = (b, f) => { let n = 0; b.s.traverse((o) => { if (f(o)) n++; }); return n; };
+const k = new R.Kit(), A = { THREE }; PIECES.water(A, k, 0, -72, 0, { w: 400, d: 120 }); const a = (k.ups.forEach((u) => u(1)), k.s.updateMatrixWorld(true), snap(k.s)), b = (k.ups.forEach((u) => u(2.3)), k.s.updateMatrixWorld(true), snap(k.s)), c = (k.ups.forEach((u) => u(1)), k.s.updateMatrixWorld(true), snap(k.s));
+const p = new R.Kit(); PIECES.pool(A, p, 0, 0, 0, {}); p.ups.forEach((u) => u(7)); p.s.updateMatrixWorld(true); const q = new THREE.Box3().setFromObject(p.s).getSize(new THREE.Vector3());
+console.log(JSON.stringify({ waves: has(sea, (o) => o.name === "olas"), pond: has(zoo, (o) => o.name === "olas"), moves: far(a, b), same: far(a, c), pool: [q.x, q.z] }));""")
+    assert d["waves"] == 1 and d["pond"] == 0
+    assert d["moves"] > 0.2 and d["same"] == 0   # se mueve, y es función del tiempo
+    assert d["pool"][0] < 8.7 and d["pool"][1] < 4.9
+
+
+def test_las_flores_son_flores():
+    t = (SRC / "Toon3D.tsx").read_text(encoding="utf-8")
+    assert "bloomGeo(), fc" in t and "put(petals, c, ...q)" in t and "put(stem," in t
+
+
+@needs_node
+def test_nadie_del_fondo_sin_cabeza():
+    """El vecino del parque, de pie detrás del cartel «CENTRAL PARK»: se le veía el cuerpo y no la cara. Ese no sale en el plano; el resto de la gente, sí."""
+    d = _node("""const res = {}; for (const n of ["park", "garagesale", "townsquare", "diner", "gym", "beach", "office"]) { const nm = "toon_" + n, b = R.SETS[nm](), c = new THREE.PerspectiveCamera(30, 9 / 16, 0.1, 900), f = R.fitPerson(nm, 0.33);
+  b.s.updateMatrixWorld(true); const folk = b.s.children.filter((o) => ["person", "seated"].includes(o.userData.kind)).length;
+  res[n] = { folk, bad: [0, 1, 2].map((k) => { const w = R.personWorld(nm, 0.45, 0.33, 0, k); R.poseCamera(c, R.camDef(nm), 0, f.dy, k, undefined); R.frameCast(c, [w], 1.98); c.updateMatrixWorld(); return R.faceless(b.s, c).length; }) }; }
+console.log(JSON.stringify(res));""")
+    assert max(d["park"]["bad"]) == 1, d
+    assert all(max(q["bad"]) <= 1 for q in d.values()), d   # uno suelto, nunca se vacía el sitio
+    assert all(max(d[n]["bad"]) == 0 for n in ("diner", "gym", "office")), d

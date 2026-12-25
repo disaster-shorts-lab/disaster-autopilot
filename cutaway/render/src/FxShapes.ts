@@ -69,3 +69,21 @@ export function frondGeo(droop = 0.9, w = 0.16): THREE.BufferGeometry {
   for (let i = 0; i < n; i++) { const b = i * 3; for (const q of [0, 1]) idx.push(b + q, b + q + 1, b + q + 3, b + q + 1, b + q + 4, b + q + 3); }
   const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx.concat(idx.slice().reverse())); g.computeVertexNormals(); return g;
 }
+
+let BLOOM: THREE.BufferGeometry | null = null;
+/** Flor de cinco pétalos de 1 m, de cara a +z (matas y arbustos: eran bolitas de colores). Compartida. */
+export function bloomGeo(): THREE.BufferGeometry {
+  if (BLOOM) return BLOOM; const s = new THREE.Shape(), N = 60; for (let i = 0; i <= N; i++) { const a = (i / N) * Math.PI * 2, r = 0.32 + 0.18 * Math.pow(Math.abs(Math.cos(a * 2.5)), 0.7); if (i) s.lineTo(Math.cos(a) * r, Math.sin(a) * r); else s.moveTo(Math.cos(a) * r, Math.sin(a) * r); }
+  BLOOM = new THREE.ExtrudeGeometry(s, { depth: 0.08, bevelEnabled: true, bevelSize: 0.03, bevelThickness: 0.05, bevelSegments: 2, curveSegments: 4 }); return BLOOM;
+}
+
+const FIRS = new Map<number, THREE.BufferGeometry>();
+/** Falda de un pino (0 abajo, 1 en medio, 2 arriba): ramas que acaban en pico y caen un poco, con la base en y = 0. Eran tres conos lisos (25-12-2026). Compartidas. */
+export function firTier(j: number): THREE.BufferGeometry {
+  if (FIRS.has(j)) return FIRS.get(j)!; const r = 0.85 - j * 0.2, h = 1.18 - j * 0.04, n = 11 - j * 2, seg = n * 4, rows = 5, P: number[] = [], I: number[] = [], geo = new THREE.BufferGeometry();
+  for (let i = 0; i <= seg; i++) { const a = (i / seg) * Math.PI * 2, w = 0.5 + 0.5 * Math.cos(a * n + j), big = 1 + 0.055 * Math.sin(a * 3 + j * 1.7); for (let q = 0; q <= rows; q++) { const u = q / rows, rr = r * big * (1 - u) * (1 - 0.2 * (1 - w) * (1 - u) ** 0.6) + 0.012; P.push(Math.sin(a) * rr, h * u ** 0.88 - 0.16 * w * (1 - u) ** 2.4, Math.cos(a) * rr); } }
+  for (let i = 0; i < seg; i++) for (let q = 0; q < rows; q++) { const a = i * (rows + 1) + q, b = a + rows + 1; I.push(a, b, a + 1, b, b + 1, a + 1); }
+  // tapa de abajo: vista desde una cuesta no se ve hueco
+  const c0 = P.length / 3; P.push(0, 0.1, 0); for (let i = 0; i < seg; i++) I.push(c0, (i + 1) * (rows + 1), i * (rows + 1));
+  geo.setAttribute("position", new THREE.Float32BufferAttribute(P, 3)); geo.setAttribute("uv", new THREE.Float32BufferAttribute(new Float32Array((P.length / 3) * 2), 2)); geo.setIndex(I); geo.computeVertexNormals(); FIRS.set(j, geo); return geo;
+}
