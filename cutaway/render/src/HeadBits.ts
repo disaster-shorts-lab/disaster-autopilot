@@ -15,12 +15,19 @@ export function curvedPatch(r: number, w: number, h: number, theta: number): THR
   return g;
 }
 
+/** El pliegue de la oreja: tres cuartos de anillo sobre la propia esfera, más grueso por en medio. */
+function earFold(r: number, s: number): THREE.BufferGeometry {
+  const n = new THREE.Vector3(0.55 * s, 0.02, 0.835).normalize(), u = new THREE.Vector3(0, 1, 0).cross(n).normalize().multiplyScalar(s), v = n.clone().cross(u).multiplyScalar(s), P: number[] = [], N: number[] = [], I: number[] = [], M = 20, q = new THREE.Vector3();
+  for (let i = 0; i <= M; i++) { const e = i / M, a = 0.62 * Math.PI - 1.24 * Math.PI * e, w = 0.045 + 0.085 * Math.sin(Math.PI * e) ** 0.6; for (const t of [0.38 - w, 0.38 + w]) { q.copy(n).multiplyScalar(Math.cos(t)).addScaledVector(u, Math.sin(t) * Math.cos(a)).addScaledVector(v, Math.sin(t) * Math.sin(a) * 1.15).normalize(); N.push(q.x, q.y, q.z); P.push(q.x * r * 1.012, q.y * r * 1.012, q.z * r * 1.012); } if (i < M) { const k = 2 * i; I.push(k, k + 1, k + 2, k + 1, k + 3, k + 2, k, k + 2, k + 1, k + 1, k + 2, k + 3); } }
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(P, 3)); g.setAttribute("normal", new THREE.Float32BufferAttribute(N, 3)); g.setIndex(I); return g;
+}
 /** Oreja con su «C»: el pabellón, del color de la piel; el pliegue de dentro, un tono más oscuro y pintado (sin línea propia). */
 export function cartoonEar(k: Builder, head: THREE.Object3D, x: number, y: number, r: number, skin: number, z = 0): THREE.Mesh {
   const s = Math.sign(x) || 1, ear = k.mesh(new THREE.SphereGeometry(r, 18, 14), skin, x, y, z, 0, head); ear.scale.set(0.92, 1.12, 0.86);
-  const dark = new THREE.Color(skin).multiply(new THREE.Color(0.78, 0.6, 0.56)).getHex(), c = k.mesh(new THREE.TorusGeometry(0.5 * r, 0.115 * r, 7, 18, Math.PI * 1.25), dark, 0, 0, 0, 0, ear);
-  const dir = new THREE.Vector3(0.82 * s, 0, 0.57); c.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), dir.clone().normalize()); c.rotateZ(s > 0 ? -Math.PI * 0.62 : Math.PI * 0.37); c.position.copy(dir).multiplyScalar(0.86 * r);
-  const m = (c.material as THREE.Material).clone(); m.defines = { ...(m.defines ?? {}), CEL_PAINT: "" }; c.material = m; c.castShadow = false; ear.userData.ear = true; return ear;
+  // 25-12-2026: la «C» era un aro redondo que caía en el borde de la oreja y asomaba por fuera: como va pintada (sin línea), partía el contorno y la oreja salía como un garabato. Ahora es
+  // una cinta pegada a la piel, entera por dentro de la silueta, de frente y de tres cuartos
+  const dark = new THREE.Color(skin).multiply(new THREE.Color(0.6, 0.4, 0.36)).getHex(), c = k.mesh(earFold(r, s), dark, 0, 0, 0, 0, ear);
+  const m = (c.material as THREE.Material).clone(); m.defines = { ...(m.defines ?? {}), CEL_PAINT: "", CEL_CAST: "" }; c.material = m; c.castShadow = false; ear.userData.ear = true; return ear;
 }
 
 /** Barba recortada de Earl: media esfera por debajo de la nariz que, junto a las orejas, sube en patilla. */

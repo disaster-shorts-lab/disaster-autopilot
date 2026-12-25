@@ -19,7 +19,7 @@ import { finishRoom, roomFinish, type RoomFinish } from "./KitSurfaces";
 import { clayFigure } from "./ClayFigures";
 import { billGeo } from "./Hair";
 import { dress, surfaceOf } from "./Dressing";
-import { finishPlainRoom, deckFloor, floorKind } from "./Ground";
+import { finishPlainRoom, deckFloor, floorKind, softGreen } from "./Ground";
 import { frondGeo, leafShape, puff, puffGeo, rockGeo } from "./FxShapes";
 import { anyCar, buildCar } from "./Cars";
 import { snowCaps } from "./Snow";
@@ -210,8 +210,8 @@ function build(A: O, p: KitPlace, name: string, z0: number, hx: number) {
       } else k.focus = A.label(k, [p.sign[0]], w, 0.6, p.sign[1], p.sign[2], x, y, z0 + 0.16);
     }
   } else {
-    k.light(); k.ground(hex(p.ground, 0x7cc95a));
-    A.skyDome(k, p.sky?.[0] ?? "#5aa8e8", p.sky?.[1] ?? "#dff1ff", true, { text: `${name} ${p.desc ?? ""}${BARRIO(p) ? " neighborhood" : ""}`, ground: hex(p.ground, 0x7cc95a), seed: [...name].reduce((a: number, ch: string) => a * 31 + ch.charCodeAt(0) | 0, 7) >>> 0 });
+    const gnd = softGreen(hex(p.ground, 0x7cc95a)); k.light(); k.ground(gnd);
+    A.skyDome(k, p.sky?.[0] ?? "#5aa8e8", p.sky?.[1] ?? "#dff1ff", true, { text: `${name} ${p.desc ?? ""}${BARRIO(p) ? " neighborhood" : ""}`, ground: gnd, seed: [...name].reduce((a: number, ch: string) => a * 31 + ch.charCodeAt(0) | 0, 7) >>> 0 });
     if (p.floor) { const fl = A.flat(k, hex(p.floor, 0x9a9a9e), 90, 60, 0, 0.008, -12);   // explanada (plaza, pista…) hasta detrás de la cámara
       if (/cruise ?ship|\b(deck|dock|pier|boardwalk)\b/i.test(`${name} ${p.desc ?? ""}`) && floorKind(hex(p.floor, 0x9a9a9e)) === "wood") deckFloor(fl, 90, 60); }
     // cartel del sitio: Toon3D.fitPole lo mete en plano (a x −4,6 no salía casi nunca en el central)

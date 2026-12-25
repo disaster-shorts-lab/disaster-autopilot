@@ -40,7 +40,7 @@ import { sweep, SWEEP } from "./CutMotion";
 import { perform, blended, liveCamera } from "./Body";
 import { gaitLegs as gait, WALK_K, solesOf } from "./Gait";
 import { buildPet, type PetSpec } from "./Pets";
-import { cloudShape, leafShape, bloomGeo, firTier, rockGeo } from "./FxShapes";
+import { cloudShape, leafShape, bloomGeo, firTier, grassTuft, rockGeo } from "./FxShapes";
 import { canHoldBoth, holdBoth, padAtRest, writeOn } from "./Hold2";
 import { planeSeat } from "./Pieces6";
 import { dressFig, FIG_LIVE, figSpec, figState, type FigInfo } from "./FigureCast";
@@ -725,35 +725,41 @@ const mix = (a: number, b: number, t: number) => { const c = (s: number) => Math
 
 /** Detalle del suelo: matas de hierba, flores y piedras (instanciado), solo en suelo libre: ni calzada, ni agua, ni bajo los objetos,
  *  ni delante del personaje. */
-function scatter(k: Kit, gc: number, stand: number, near: number, free: THREE.Box3[]) {
+function scatter(k: Kit, gc: number, stand: number, near: number, free: THREE.Box3[], name = "") {
   // franja libre a los pies del personaje (detrás y justo delante); más cerca de la cámara la hierba ya queda por debajo de sus botas
   const ok = (x: number, z: number) => !(Math.abs(x) < 3.6 && z > stand - 0.8 && z < near + 1.6) && !free.some((b) => x > b.min.x - 0.15 && x < b.max.x + 0.15 && z > b.min.z - 0.15 && z < b.max.z + 0.15);
-  const CL = has("cel_look"), put = (geo: THREE.BufferGeometry, c: number, n: number, sz: [number, number], seed: number, sy = 1, lift = 0, tilt = 0.15, soft = false) => {
+  const CL = has("cel_look"), put = (geo: THREE.BufferGeometry, c: number, n: number, sz: [number, number], seed: number, sy = 1, lift = 0, tilt = 0.15, soft = false, deep = 75, turn = 6.3) => {
     const im = new THREE.InstancedMesh(geo, soft ? softMaterial(T(c)) : T(c), n); let j = 0; const M = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler();
     for (let i = 0; i < n * 6 && j < n; i++) {
-      const u = rnd(seed + i * 3.1), v = rnd(seed + i * 7.7), z = near + 5 - Math.pow(v, 1.7) * 75, x = (u - 0.5) * (24 + (stand - z) * 1.1);
+      const u = rnd(seed + i * 3.1), v = rnd(seed + i * 7.7), z = near + 5 - Math.pow(v, 1.7) * deep, x = (u - 0.5) * (24 + (stand - z) * 1.1);
       if (!ok(x, z)) continue;
       const s = (sz[0] + (sz[1] - sz[0]) * rnd(seed + i)) * (z > near - 1 ? 0.45 : 1), sc = new THREE.Vector3(s, s * sy, s);   // cerca de la cámara, más pequeñas
-      M.compose(new THREE.Vector3(x, lift * s, z), q.setFromEuler(e.set(0, rnd(i + seed) * 6.3, tilt * (rnd(i * 2 + seed) - 0.5))), sc); im.setMatrixAt(j++, M);
+      M.compose(new THREE.Vector3(x, lift * s, z), q.setFromEuler(e.set(0, (rnd(i + seed) - 0.5) * turn, tilt * (rnd(i * 2 + seed) - 0.5))), sc); im.setMatrixAt(j++, M);
     }
     im.count = j; im.receiveShadow = true; im.userData.decor = true; k.s.add(im);
   };
   // manchas de color en el suelo (sin relieve) y matas de 3 hojas finas
   const patch = new THREE.CircleGeometry(1, 10); patch.rotateX(-Math.PI / 2); patch.translate(0, 0.004, 0);
   if (groundKind(gc) === "paved") { const fix = new THREE.PlaneGeometry(1.5, 1).rotateX(-Math.PI / 2).translate(0, 0.004, 0); put(fix, shade(gc, 0.955), 26, [0.6, 1.5], 5, 1, 0, 0); }   // en el asfalto, parches de obra: los rodales de la hierba parecían sombras de nada
-  else { put(patch, shade(gc, 0.92), 260, [0.5, 1.8], 5, 1, 0, 0); put(patch, shade(gc, 1.06), 200, [0.4, 1.4], 23, 1, 0, 0); }
+  else { put(patch, shade(gc, 0.92), 200, [0.5, 1.8], 5, 1, 0, 0, false, 36); put(patch, shade(gc, 1.06), 150, [0.4, 1.4], 23, 1, 0, 0, false, 36); }   // hasta 30 m: más allá eran rayitas
   const blade = (a: number) => { const g = new THREE.ConeGeometry(0.025, 0.26, 3); g.translate(0, 0.13, 0); g.rotateZ(a); return g; };
   const tuft = mergeGeos([blade(-0.35), blade(0), blade(0.4)].map((g, i) => g.translate((i - 1) * 0.04, 0, 0)));
   if (groundKind(gc) === "snow") { const rk = rockGeo(1, true).clone().scale(0.16, 0.14, 0.13); rk.translate(0, 0.05, 0); put(rk, 0x8a8e96, 70, [0.5, 1.4], 91, 0.55); return; }   // nieve o hielo (cualquier blanco frío, no solo el tono exacto): ni hierba ni flores, solo alguna piedra asomando
   const fl = new THREE.SphereGeometry(0.05, CL ? 8 : 6, CL ? 6 : 4); fl.translate(0, 0.06, 0);
   if (CL) {   // prado de dibujo: menos matas, más gordas, de un tono cercano al del suelo y sin línea (eran 1.500 garabatos negros)
-    const leaf = (a: number, h: number) => { const g = new THREE.ConeGeometry(0.036, h, 5); g.scale(1, 1, 0.5); g.translate(0, h / 2, 0); g.rotateZ(a); return g; }, bush = mergeGeos([[-0.62, 0.17], [-0.26, 0.25], [0.08, 0.29], [0.4, 0.23], [0.72, 0.15]].map(([a, h], i) => leaf(a, h).translate((i - 2) * 0.034, 0, 0)));
-    if (groundKind(gc) === "paved") put(bush, 0x7f9c5a, 46, [0.5, 0.95], 11, 1, 0, 0.15, true);   // en lo pavimentado, cuatro hierbajos verdes entre las losas: del color del suelo parecían matas de ceniza
-    else { put(bush, shade(gc, 0.8), 330, [0.85, 1.5], 11, 1, 0, 0.15, true); put(bush, shade(gc, 1.14), 230, [0.7, 1.3], 37, 1, 0, 0.15, true); }
+    const bush = grassTuft();   // 25-12-2026: las hojas se cerraban hacia dentro y cada mata era un pincho con falda; ahora se abren en abanico
+    if (groundKind(gc) === "paved") put(bush, 0x7f9c5a, 46, [0.5, 0.95], 11, 1, 0, 0.15, true, 75, 1.6);   // en lo pavimentado, cuatro hierbajos verdes entre las losas: del color del suelo parecían matas de ceniza
+    else { put(bush, shade(gc, 0.8), 330, [0.85, 1.5], 11, 1, 0, 0.15, true, 75, 1.6); put(bush, shade(gc, 1.14), 230, [0.7, 1.3], 37, 1, 0, 0.15, true, 75, 1.6); }
     if (groundKind(gc) !== "paved") {   // florecillas con su tallo, cinco pétalos y botón: eran bolitas de colores y en el césped del golf parecían pelotas (25-12-2026)
       const tip = (g: THREE.BufferGeometry) => { g.rotateX(-0.55); g.translate(0, 0.17, 0); return g; }, petal = (i: number) => { const g = new THREE.SphereGeometry(0.034, 8, 5); g.scale(1, 1, 0.42); g.translate(Math.cos(i * 1.2566 + 0.3) * 0.043, Math.sin(i * 1.2566 + 0.3) * 0.043, 0); return g; };
       const petals = tip(mergeGeos([0, 1, 2, 3, 4].map(petal))), eye = tip(new THREE.SphereGeometry(0.025, 8, 6).translate(0, 0, 0.012) as THREE.BufferGeometry), stem = new THREE.CylinderGeometry(0.0075, 0.009, 0.17, 5); stem.translate(0, 0.085, 0);
-      [0xffffff, 0xffd23a, 0xff9ad0].forEach((c, i) => { const q: [number, [number, number], number, number, number, number, boolean] = [40, [0.95, 1.5], 70 + i * 13, 1, 0, 0.15, true]; put(petals, c, ...q); put(eye, i === 1 ? 0xe8862a : 0xffb62a, ...q); put(stem, 0x4f8f3c, ...q); }); }
+      [0xffffff, 0xffd23a, 0xff9ad0].forEach((c, i) => { const q: [number, [number, number], number, number, number, number, boolean, number, number] = [40, [0.95, 1.5], 70 + i * 13, 1, 0, 0.15, true, 75, 1.7]; put(petals, c, ...q); put(eye, i === 1 ? 0xe8862a : 0xffb62a, ...q); put(stem, 0x4f8f3c, ...q); });
+      // …y delante, a los pies de la imagen, unas matas con sus flores (25-12-2026: eran dibujos planos en el suelo y parecían huevos fritos). Nacen lo bastante cerca de la cámara para que ni la más alta llegue a sus zapatos
+      if (groundKind(gc) === "grass" && !/football|golf|soccer|baseball|ballfield|stadium|gridiron/i.test(name)) { const sd = Math.abs(Math.round(gc % 97)) + name.length * 7, at: [number, number, number][] = []; [[-1.75, 1.25], [1.5, 1.05], [-0.7, 1.9], [2.05, 2.0], [0.75, 2.5], [-2.2, 2.6]].forEach(([x, z], i) => { if (rnd(sd + i * 3) < 0.72) at.push([x + 0.5 * (rnd(sd + i) - 0.5), near + z + 0.3 * rnd(sd + i + 9), rnd(sd + i * 5)]); });
+        const sow = (geo: THREE.BufferGeometry, c: number, L: number[][]) => { if (!L.length) return; const im = new THREE.InstancedMesh(geo, softMaterial(T(c)), L.length), M = new THREE.Matrix4(), Q = new THREE.Quaternion(), e = new THREE.Euler(); L.forEach(([x, z, sc, ry], i) => im.setMatrixAt(i, M.compose(new THREE.Vector3(x, 0, z), Q.setFromEuler(e.set(0, ry, 0)), new THREE.Vector3(sc, sc, sc)))); im.receiveShadow = true; im.userData.decor = true; k.s.add(im); };
+        sow(bush, shade(gc, 0.8), at.map(([x, z, u]) => [x, z, 0.6 + 0.25 * u, u - 0.5])); sow(bush, shade(gc, 1.12), at.map(([x, z, u]) => [x + 0.1 + 0.08 * u, z + 0.05, 0.42 + 0.2 * u, 0.4 - u]));
+        const fl = at.flatMap(([x, z, u], i) => Array.from({ length: 2 + (i + sd) % 3 }, (_, j) => [x + (j - 1) * 0.13 + 0.09 * (rnd(sd + i * 9 + j) - 0.5), z + 0.06 + 0.12 * rnd(sd + i * 4 + j), 0.75 + 0.3 * rnd(sd + i + j * 3), (rnd(i + j) - 0.5) * 0.9, (i + sd) % 3] as number[]));
+        [0xffffff, 0xffd23a, 0xff9ad0].forEach((c, i) => { const L = fl.filter((q) => q[4] === i); sow(petals, c, L); sow(eye, i === 1 ? 0xe8862a : 0xffb62a, L); sow(stem, 0x4f8f3c, L); }); } }
   } else {
     put(tuft, shade(gc, 0.72), 900, [0.7, 1.3], 11); put(tuft, shade(gc, 1.15), 600, [0.6, 1.1], 37);
     [0xffffff, 0xffd23a, 0xd88aff].forEach((c, i) => put(fl, c, 90, [0.8, 1.2], 70 + i * 13)); }
@@ -987,7 +993,7 @@ function camera(k: Kit, name: string): Built {
     const free: THREE.Box3[] = [];
     k.s.traverse((o) => { if ((o.userData.plane && o.userData.ground === undefined) || (o.userData.kind && !o.userData.air)) free.push(new THREE.Box3().setFromObject(o)); });
     items.forEach((x) => free.push(x.b));
-    if (!BARE.has(toonBase(name))) scatter(k, gc, d.stand, fitPerson(name, 0.33).Z, free);   // arena, asfalto, azotea: sin hierba ni flores
+    if (!BARE.has(toonBase(name))) scatter(k, gc, d.stand, fitPerson(name, 0.33).Z, free, name);   // arena, asfalto, azotea: sin hierba ni flores
   }
   castFigures(k, d.stand);
   mergeStatic(k);

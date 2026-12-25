@@ -257,10 +257,8 @@ export function foreGround(A: O, k: O, stand: number, seed: number, kind: Surfac
       for (let i = 0; i < 14; i++) dot(R(i) * 512, R(i + 9) * 296, 7 + R(i + 3) * 8, 1.1, "rgba(0,0,0,.12)", R(i + 5) * 3);   // rozaduras de zapatillas (de un palmo, no de medio metro)
     } else if (kind === "grass") {
       for (let i = 0; i < 30; i++) dot(R(i) * 512, R(i + 9) * 296, 22 + R(i + 3) * 30, 12 + R(i + 4) * 14, i % 2 ? "rgba(30,90,30,.24)" : "rgba(190,240,120,.2)", R(i + 5) * 3);   // rodales
-      if (!field) for (let i = 0; i < 9; i++) { const cx = R(i + 30) * 512, cy = R(i + 40) * 296, col = ["#ffffff", "#ffe25a", "#ff9ad0"][i % 3];   // matas de florecillas
-        for (let f = 0; f < 5; f++) { const x = cx + (R(i * 7 + f) - 0.5) * 40, y = cy + (R(i * 7 + f + 3) - 0.5) * 24;
-          for (let p = 0; p < 5; p++) dot(x + 6 * Math.cos(p * 1.26), y + 4.5 * Math.sin(p * 1.26), 5, 3.6, col); dot(x, y, 3.5, 2.6, "#f2a21a"); } }
-      if (!field) for (let i = 0; i < 10; i++) dot(R(i + 60) * 512, R(i + 70) * 296, 12, 5.5, ["rgba(196,120,40,.8)", "rgba(220,170,50,.8)"][i % 2], R(i + 80) * 3);   // hojas caídas
+      if (!field) for (let i = 0; i < 6; i++) { const x = 20 + R(i + 60) * 470, y = 16 + R(i + 70) * 262, a = R(i + 80) * 6.3, L = 5.2 + 2.6 * R(i + 90), col = ["#c8702c", "#e0a83a", "#b4552c"][i % 3];   // hojas caídas, con su forma y su nervio (eran óvalos)
+        const p = (u: number, v: number): [number, number] => [x + Math.cos(a) * u - Math.sin(a) * v, y + (Math.sin(a) * u + Math.cos(a) * v) * 0.8]; c.beginPath(); c.moveTo(...p(-L, 0)); c.quadraticCurveTo(...p(-L * 0.2, -L * 0.85), ...p(L, 0)); c.quadraticCurveTo(...p(-L * 0.2, L * 0.85), ...p(-L, 0)); c.fillStyle = col; c.fill(); c.strokeStyle = "rgba(70,34,12,.7)"; c.lineWidth = 0.7; c.beginPath(); c.moveTo(...p(-L * 1.35, 0)); c.lineTo(...p(L * 0.75, 0)); c.stroke(); }
     } else if (kind === "sand" || kind === "dirt") {
       for (let i = 0; i < 9; i++) { const y = 282 - i * 28, x = 300 + (i % 2 ? 9 : -9) + i * 9; footprint(c, x + 0.7, y + 1, 64, 0.3, "rgba(255,250,225,.4)"); footprint(c, x, y, 64, 0.3, "rgba(104,72,34,.34)"); }   // pisadas (eran óvalos de medio metro)
       for (let i = 0; i < 40; i++) dot(R(i) * 512, R(i + 9) * 296, 2 + R(i + 3) * 4, 1.5 + R(i + 4) * 3, kind === "sand" ? "rgba(255,245,220,.5)" : "rgba(90,70,50,.4)", R(i));

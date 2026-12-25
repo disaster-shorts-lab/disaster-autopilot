@@ -70,6 +70,14 @@ export function frondGeo(droop = 0.9, w = 0.16): THREE.BufferGeometry {
   const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx.concat(idx.slice().reverse())); g.computeVertexNormals(); return g;
 }
 
+let TUFT: THREE.BufferGeometry | null = null;
+/** Mata de hierba de dibujo (25-12-2026): siete hojas planas que nacen juntas y se abren en abanico, cada una doblada hacia su lado y acabada en punta. De cara a +z. Compartida. */
+export function grassTuft(): THREE.BufferGeometry {
+  if (TUFT) return TUFT; const P: number[] = [], I: number[] = [], n = 5;
+  [[-1.02, 0.2, -0.05], [-0.62, 0.27, 0.02], [-0.27, 0.33, -0.03], [0.05, 0.36, 0.03], [0.36, 0.31, -0.02], [0.7, 0.26, 0.03], [1.1, 0.18, -0.04]].forEach(([a, h, z]) => { const at = P.length / 3, w = 0.021 + 0.03 * h; for (let i = 0; i <= n; i++) { const u = i / n, q = a * (0.35 + 0.75 * u), x = a * 0.045 + Math.sin(q) * h * u, y = Math.cos(q) * h * u - 0.01, t = w * (1 - u ** 1.7) * (0.75 + 0.5 * Math.min(1, u * 3)), c = Math.cos(q), s = Math.sin(q); P.push(x - c * t, y + s * t, z, x + c * t, y - s * t, z); if (i < n) { const k = at + 2 * i; I.push(k, k + 1, k + 2, k + 1, k + 3, k + 2, k, k + 2, k + 1, k + 1, k + 2, k + 3); } } });
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(P, 3)); g.setIndex(I); const N = new Float32Array(P.length); for (let i = 0; i < N.length; i += 3) { N[i + 1] = 0.8; N[i + 2] = 0.6; } g.setAttribute("normal", new THREE.BufferAttribute(N, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(new Float32Array((P.length / 3) * 2), 2)); TUFT = g; return g;   // todas con la misma luz: un color, como pintada
+}
+
 let BLOOM: THREE.BufferGeometry | null = null;
 /** Flor de cinco pétalos de 1 m, de cara a +z (matas y arbustos: eran bolitas de colores). Compartida. */
 export function bloomGeo(): THREE.BufferGeometry {
@@ -85,7 +93,17 @@ export function firTier(j: number, v = 0): THREE.BufferGeometry {   // `v`: gira
   for (let i = 0; i < seg; i++) for (let q = 0; q < rows; q++) { const a = i * (rows + 1) + q, b = a + rows + 1; I.push(a, b, a + 1, b, b + 1, a + 1); }
   // tapa de abajo: vista desde una cuesta no se ve hueco
   const c0 = P.length / 3; P.push(0, 0.1, 0); for (let i = 0; i < seg; i++) I.push(c0, (i + 1) * (rows + 1), i * (rows + 1));
-  geo.setAttribute("position", new THREE.Float32BufferAttribute(P, 3)); geo.setAttribute("uv", new THREE.Float32BufferAttribute(new Float32Array((P.length / 3) * 2), 2)); geo.setIndex(I); geo.computeVertexNormals(); FIRS.set(key, geo); return geo;
+  geo.setAttribute("position", new THREE.Float32BufferAttribute(P, 3)); geo.setAttribute("uv", new THREE.Float32BufferAttribute(new Float32Array((P.length / 3) * 2), 2)); geo.setIndex(I); geo.computeVertexNormals(); geo.userData.fir = [j, v]; FIRS.set(key, geo); return geo;
+}
+const FIRSNOW = new Map<number, THREE.BufferGeometry>();
+/** La nieve de esa falda: un manto que cubre la mitad de arriba, baja más por cada rama y acaba en un borde gordo y ondulado (25-12-2026: con las ramas nuevas, los pinos de los
+ *  sitios nevados se habían quedado verdes). Mismas medidas que `firTier`. Compartidas. */
+export function firSnow(j: number, v = 0): THREE.BufferGeometry {
+  const key = j + 3 * v; if (FIRSNOW.has(key)) return FIRSNOW.get(key)!; const r = 0.85 - j * 0.2, h = 1.18 - j * 0.04, n = 11 - j * 2, seg = n * 6, rows = 7, P: number[] = [], I: number[] = [], geo = new THREE.BufferGeometry();
+  for (let i = 0; i <= seg; i++) { const a = (i / seg) * Math.PI * 2, w = 0.5 + 0.5 * Math.cos(a * n + j), big = 1 + 0.055 * Math.sin(a * 3 + j * 1.7), u0 = 0.4 - 0.2 * w + 0.07 * Math.sin(a * 4 + v * 2 + j);
+    for (let q = 0; q <= rows; q++) { const e = q / rows, u = u0 + (1 - u0) * e, lip = q === 0 ? 0 : 0.03 + 0.022 * Math.sin(Math.PI * Math.min(1, e * 1.6)), rr = r * big * (1 - u) * (1 - 0.2 * (1 - w) * (1 - u) ** 0.6) + 0.012 + lip * (1 - 0.5 * e); P.push(Math.sin(a + v * 1.3 + j) * rr, h * u ** 0.88 - 0.16 * w * (1 - u) ** 2.4 + (q === 0 ? -0.012 : 0.02 + 0.03 * e), Math.cos(a + v * 1.3 + j) * rr); } }
+  for (let i = 0; i < seg; i++) for (let q = 0; q < rows; q++) { const a = i * (rows + 1) + q, b = a + rows + 1; I.push(a, b, a + 1, b, b + 1, a + 1); }
+  geo.setAttribute("position", new THREE.Float32BufferAttribute(P, 3)); geo.setAttribute("uv", new THREE.Float32BufferAttribute(new Float32Array((P.length / 3) * 2), 2)); geo.setIndex(I); geo.computeVertexNormals(); FIRSNOW.set(key, geo); return geo;
 }
 
 const ROCKS = new Map<string, THREE.BufferGeometry>();

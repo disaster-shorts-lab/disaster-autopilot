@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { has } from "./upgrades";
 
 /** Suelos con detalle (Luis, 20-12-2026: «escenarios mucho más detallados y realistas»): el suelo de los exteriores era un plano de un
  *  solo color. Ahora lleva una textura que se repite cada 12 m y solo aclara u oscurece el color del sitio (no lo cambia): hierba con
@@ -14,6 +15,8 @@ export const groundKind = (c: number): GroundKind => {
   if (r > g && g > b) return mx > 0.72 ? "sand" : "dirt";
   return "paved";
 };
+/** Verde de dibujo (25-12-2026): con la luz y el tono finales, los céspedes de verde puro (golf, fútbol, muelle) salían de neón. Se llevan hacia el verde amarillento de la granja, sin pasarse de vivos. */
+export const softGreen = (c: number): number => { if (!has("cel_look")) return c; const k = new THREE.Color(c), q = { h: 0, s: 0, l: 0 }; k.getHSL(q, THREE.SRGBColorSpace); const d = q.h * 360; return d < 97 || d > 150 || q.s < 0.3 ? c : k.setHSL((97 + (d - 97) * 0.35) / 360, Math.min(q.s, 0.43), q.l, THREE.SRGBColorSpace).getHex(THREE.SRGBColorSpace); };
 const cache = new Map<GroundKind, THREE.Texture>();
 export function groundTexture(kind: GroundKind): THREE.Texture | null {
   if (cache.has(kind)) return cache.get(kind)!;
