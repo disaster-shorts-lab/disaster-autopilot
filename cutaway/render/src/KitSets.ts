@@ -168,6 +168,8 @@ function build(A: O, p: KitPlace, name: string, z0: number, hx: number) {
     const wh = p.size === "arena" ? 18 : 10;   // sala enorme: la pared del fondo llega al techo alto
     if (p.windows && winX.length) { const back = A.wallWithHoles(k, 2 * hx + 3, wh, z0, wall, winX.map((x) => [x, has("cel_look") && !deep ? 1.62 : 1.75, deep ? 1.5 : 1.3, 1.3]), undefined,
       /\b(living ?room|bedroom|den|nursery|dining ?room|hotel|home|house|grandma|apartment|lounge)\b/i.test(p.desc ?? "") && !/office|kitchen|firehouse|white house/i.test(p.desc ?? "") ? CURTAINS[Math.abs(Math.round(hex(p.wall, 0) * 7 + hex(p.floor, 0))) % CURTAINS.length] : undefined);
+      // de noche, por la ventana se ve la noche (25-12-2026: «dark kitchen at midnight, moonlit window» con sol y césped)
+      if (has("cel_look") && /\bnight\b|midnight|moonlit|\b(1[12]|[1-5]) ?a\.?m\b/i.test(p.desc ?? "") && !p.props.some((q) => q[0] === "night_window")) winX.forEach((x) => { const g = k.group(x, 0, z0 + 0.08); g.userData.air = true; nightWindow(k, g, { hole: true, snow: /christmas|snow|santa|winter/i.test(p.desc ?? "") }); });
       // 24-12-2026: las salas CON ventanas se quedaban sin acabado y su suelo llevaba la textura de la calle (tierra con manchas de dos metros, losas de hormigón con grietas)
       if (has("clay_depth") && !p.floorTex && (fl.material as O).isMeshStandardMaterial && back && (back.material as O).isMeshStandardMaterial) finishPlainRoom(back, fl, hex(p.floor, 0xd8c8a8), 2 * hx + 3, wh, floorSize[0], floorSize[1]);
     } else {
@@ -1003,8 +1005,9 @@ export const PROPS: Record<string, PropFn> = {
     if (o.mug !== false) k.cyl(0.04, 0.04, 0.1, 0xffffff, mx < 0 ? 0.3 : 0.45, 0.82, 0.05, g, 10);
     if (o.chair === false) return; const ch = k.group(0, 0, 0.62, g); k.box(0.5, 0.08, 0.5, 0x2a2a30, 0, 0.48, 0, 0.03, ch); k.box(0.48, 0.6, 0.08, 0x2a2a30, 0, 0.82, 0.22, 0.03, ch); k.cyl(0.03, 0.03, 0.4, 0x8a8e96, 0, 0.24, 0, ch, 8); k.box(0.56, 0.04, 0.06, 0x3a3a40, 0, 0.03, 0, 0.01, ch); k.box(0.06, 0.04, 0.56, 0x3a3a40, 0, 0.03, 0, 0.01, ch); },
   school_desk(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "desk"); k.box(0.7, 0.04, 0.5, C(o, "c", 0xd8b888), 0, 0.7, 0, 0.01, g); legs4(k, g, 0.7, 0.5, 0.68, 0x6a6e76, 0.03); chairIn(k, g, 0, 0.5, Math.PI, C(o, "chair", 0x2a6ad6)); },
-  sofa(A, k, x, z, ry, o) { const c = C(o, "c", 0x6a8ab8), w = o.w ?? 2.0; const g = G(k, x, z, ry, "sofa"); k.box(w, 0.42, 0.85, c, 0, 0.25, 0, 0.1, g); k.box(w, 0.55, 0.2, c, 0, 0.7, -0.33, 0.08, g);
-    [-1, 1].forEach((s) => k.box(0.2, 0.6, 0.85, A.shade(c, 0.9), s * (w / 2 - 0.1), 0.3, 0, 0.08, g)); for (let i = 0; i < 2; i++) k.box(w / 2 - 0.25, 0.12, 0.6, A.shade(c, 1.08), (i - 0.5) * (w / 2 - 0.2), 0.52, 0.05, 0.05, g);
+  sofa(A, k, x, z, ry, o) { const c = C(o, "c", 0x6a8ab8), w = o.w ?? 2.0; const g = G(k, x, z, ry, "sofa"); k.box(w - 0.08, 0.42, 0.83, c, 0, 0.25, 0, 0.1, g); k.box(w - 0.05, 0.55, 0.2, c, 0, 0.7, -0.33, 0.08, g);   // el cuerpo, por dentro de los brazos: con los lados en el mismo plano la tinta salía a puntos (25-12-2026)
+    // brazos de sofá de siempre: el lado y, encima, el rollo con su botón al frente
+    [-1, 1].forEach((s) => { k.box(0.18, 0.56, 0.85, A.shade(c, 0.9), s * (w / 2 - 0.1), 0.29, 0, 0.07, g); const r = k.cyl(0.118, 0.118, 0.87, A.shade(c, 0.94), s * (w / 2 - 0.1), 0.585, 0.004, g, 22); r.rotation.x = Math.PI / 2; const b = k.cyl(0.05, 0.05, 0.02, A.shade(c, 0.72), s * (w / 2 - 0.1), 0.585, 0.442, g, 18); b.rotation.x = Math.PI / 2; }); for (let i = 0; i < 2; i++) k.box(w / 2 - 0.25, 0.12, 0.6, A.shade(c, 1.08), (i - 0.5) * (w / 2 - 0.2), 0.52, 0.05, 0.05, g);
     // 24-12-2026 (30 mejoras, n.º 20): cojines de respaldo, un cojín suelto de otro color, patas y la costura del frente
     const nb = w > 1.4 ? 2 : 1; for (let i = 0; i < nb; i++) k.box((w - 0.5) / nb - 0.04, 0.4, 0.14, A.shade(c, 1.05), nb === 1 ? 0 : (i - 0.5) * ((w - 0.5) / nb), 0.78, -0.2, 0.07, g);
     const pil = k.box(0.34, 0.3, 0.12, C(o, "pillow", w > 1.4 ? 0xe8a23a : 0xd6485a), w / 2 - 0.42, 0.72, 0.0, 0.07, g); pil.rotation.set(-0.25, 0, 0.28);
@@ -1021,7 +1024,7 @@ export const PROPS: Record<string, PropFn> = {
     k.box(w, 0.12, 0.9, 0xd8d8d4, 0, 0.06, 0, 0.01, g);
     k.box(w, h - 0.12, 0.1, 0xe8e8e4, 0, (h + 0.12) / 2, 0, 0.01, g);
     const cs = o.colors?.length ? o.colors.map((s: string) => hex(s, 0)) : [0xd6262e, 0xffd23a, 0x2a6ad6, 0x3ad06a, 0xff7ab4, 0xe8862a];
-    const stock = has("clay_depth") ? packaging(cs, false) : undefined;
+    const stock = has("clay_depth") ? packaging(cs, false) : undefined, dry = /game|comic|book|toy|thrift|goodwill|outlet|pharmacy|medicine|tech|phone|pet (store|food|shop)/i.test(PLACE);   // refrescos, solo donde se venden (25-12-2026: en la tienda de cómics)
     for (let y = 0.15, r = 0; y < h - 0.2; y += 0.42, r++) {
       const base = y + 0.015;
       for (const s of [-1, 1]) {
@@ -1031,7 +1034,8 @@ export const PROPS: Record<string, PropFn> = {
           if (stock) {
             // Bloques de la misma referencia como en un lineal real.
             const sku = Math.floor(i / 3) + r * 2;
-            if (r % 2) stock(g, sku, xx, base, s * 0.32, 0.13, 0.31, 0.13, true);
+            if (dry) stock(g, i + r * 2, xx, base, s * 0.29, [0.17, 0.13, 0.19][(i + r) % 3], 0.2 + 0.05 * ((i * 2 + r) % 3), 0.12);
+            else if (r % 2) stock(g, sku, xx, base, s * 0.32, 0.13, 0.31, 0.13, true);
             else stock(g, sku, xx, base, s * 0.28, 0.17, bh, 0.19);
           } else k.box(0.17, bh, 0.28, cs[(i + r * 2) % cs.length], xx, base + bh / 2, s * 0.24, 0.02, g);
         }
@@ -1259,7 +1263,9 @@ export const PROPS: Record<string, PropFn> = {
     const mi = k.group(0.9 * w / 2.4, 0.95, 0, g); k.box(0.16, 0.04, 0.2, 0x2a2a30, 0, 0.02, 0, 0.01, mi); k.box(0.04, 0.3, 0.04, 0x2a2a30, 0, 0.17, -0.06, 0.01, mi); k.cyl(0.03, 0.03, 0.14, 0x2a2a30, 0, 0.3, 0.0, mi, 8); },
   server_rack(A, k, x, z, ry, o) { const n = o.n ?? 3; const g = G(k, x, z, ry, "machine"); for (let i = 0; i < n; i++) { const xx = (i - (n - 1) / 2) * 0.65; k.box(0.6, 2.0, 0.9, 0x1d1d22, xx, 1.0, 0, 0.03, g);
     for (let r = 0; r < 12; r++) { k.box(0.5, 0.1, 0.02, 0x2a2a30, xx, 0.3 + r * 0.14, 0.46, 0.005, g); glow(A, k.box(0.03, 0.03, 0.01, 0x3ad06a, xx + 0.18, 0.3 + r * 0.14, 0.475, 0.002, g), (r + i) % 4 ? 0x3ad06a : 0xffb02a, 1.0); } } },
-  display_case(A, k, x, z, ry, o) { PC.displayCase(A, k, G(k, x, z, ry, "counter"), o); },
+  display_case(A, k, x, z, ry, o) { // lo que se vende allí (25-12-2026: magdalenas en la vitrina del estudio de tatuajes y de la casa de empeños)
+    const items = /bak|cake|donut|pastr|coffee|cafe|diner|wedding|buffet|cook|dessert|restaurant|church/i.test(PLACE) ? "cakes" : /\bnail/i.test(PLACE) ? "bottles" : /phone|tech|device/i.test(PLACE) ? "phones" : /comic|convention|toy|game/i.test(PLACE) ? "comics" : "gems";
+    PC.displayCase(A, k, G(k, x, z, ry, "counter"), { items, ...o }); },
   pedestal(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "pedestal"); PZ.pedestal(A, k, g, String(o.item ?? "vase"));
     if (o.text) A.label(k, [o.text], 0.5, 0.14, "#f2f0ea", "#1d1d22", x + Math.sin(ry) * 0.275, 0.72, z + Math.cos(ry) * 0.275, ry); },
   // ---- «el botón prohibido» (recreación viral 20-12-2026): pedestal con campana de cristal y botón rojo que brilla, escalera y muro alto con anillo en el cielo
@@ -1342,7 +1348,7 @@ export const PROPS: Record<string, PropFn> = {
   car(A, k, x, z, ry, o) { const i = Math.abs(Math.round(x * 3 + z)); k.car(C(o, "c", [0x2a6ad6, 0xd6262e, 0xf2f2ee, 0x3a9a6a, 0xf0a52a, 0x9aa2ae, 0x7a4ac0][(i * 5 + 2) % 7]), x, z, ry, !!o.truck, o.style ?? (o.truck ? "pickup" : anyCar(i))); },
   fence(A, k, x, z, ry, o) { k.fence(x, x + (o.w ?? 6), z); void ry; },
   flag(A, k, x, z, ry, o) { k.flag(x, z, o.h ?? 4); void ry; },
-  lamp(A, k, x, z, ry, o) { PZ.streetLamp(A, k, G(k, x, z, 0, "pole"), !!o.on); void ry; },
+  lamp(A, k, x, z, ry, o) { if (ROOM) return PZ.floorLamp(A, k, G(k, x, z, 0, "lamp"), o.on !== false, seedAt(x, z)); PZ.streetLamp(A, k, G(k, x, z, 0, "pole"), !!o.on); void ry; },
   palm(A, k, x, z, ry, o) { PC.palmTree(k, G(k, x, z, ry, "tree"), o, seedAt(x, z)); void A; },
   park_bench(A, k, x, z, ry, o) { PROPS.bench(A, k, x, z, ry, { c: "#7a4a2a", w: 1.8, ...o }); },
   picnic(A, k, x, z, ry, o) { const c = C(o, "c", 0xb07a48); const g = G(k, x, z, ry, "table"); k.box(1.8, 0.06, 0.8, c, 0, 0.76, 0, 0.02, g); [-1, 1].forEach((s) => { k.box(1.8, 0.05, 0.3, c, 0, 0.45, s * 0.65, 0.02, g); [-0.7, 0.7].forEach((xx) => { const l = k.box(0.08, 0.95, 0.08, A.shade(c, 0.75), xx, 0.45, s * 0.3, 0.01, g); l.rotation.x = s * 0.45; }); }); },

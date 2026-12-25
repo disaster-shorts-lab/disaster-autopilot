@@ -4342,12 +4342,13 @@ function buildRocco3D(k: Kit, v: RaccoonVar = {}) {
   if (v.role === "cop") policeCap(k, head, 0.5, 0.262, 0x1a2444, T(0xf2c84a, 0.2), (g) => { bill(k, 0.4, 0.18, 0x15151b, 0, 0.0, 0.19, g, 0.032, 0.022).rotation.x = 0.3; });
   if (v.role === "santa") { santaBeard(k, head, [0.312, 0.294, 0.3], 0.3, 0.165, 0.335, 1.5); santaHat(k, head, 0.5, 0.262); }
   if (v.stache) mustache(k, head, 0xc8c8cc, 0.12, 0, 0.182, 0.322, -1, 0.012);
-  if (v.cap !== undefined) { const cp = k.mesh(new THREE.SphereGeometry(0.3, 18, 10, 0, Math.PI * 2, 0, Math.PI * 0.42), v.cap, 0, 0.36, 0, 0.03, head); cp.scale.set(1.1, 0.9, 1.05);
-    if (v.role === "cashier") bill(k, 0.42, 0.2, shade(v.cap, 0.9), 0, 0.445, 0.22, head).rotation.x = 0.05;
-    else { bill(k, 0.36, 0.2, v.cap, 0, 0.44, -0.26, head, 0.03, 0.02);   // gorra hacia atrás: por delante se ve el hueco y la tira de ajuste
+  if (v.cap !== undefined) { const cg = k.group(0, 0.3, 0, head); cg.userData.jig = "hat";   // en su grupo (25-12-2026): con otro sombrero puesto se quita, como la de Earl
+    const cp = k.mesh(new THREE.SphereGeometry(0.3, 18, 10, 0, Math.PI * 2, 0, Math.PI * 0.42), v.cap, 0, 0.06, 0, 0.03, cg); cp.scale.set(1.1, 0.9, 1.05);
+    if (v.role === "cashier") bill(k, 0.42, 0.2, shade(v.cap, 0.9), 0, 0.145, 0.22, cg).rotation.x = 0.05;
+    else { bill(k, 0.36, 0.2, v.cap, 0, 0.14, -0.26, cg, 0.03, 0.02);   // gorra hacia atrás: por delante se ve el hueco y la tira de ajuste
       const TC: Trunk = { r: (y) => 0.3 * Math.sqrt(Math.max(0.01, 1 - ((y - 0.36) / 0.27) ** 2)), sx: 1.1, sz: 1.05, y0: 0.42, y1: 0.63 };
-      k.mesh(patch(TC, (q) => { const w = 0.078 * Math.sqrt(Math.max(0, 1 - (q * 0.98) ** 2)); return [0.436 + 0.072 * q, -w, w]; }, 0.003, 10, 10), shade(FUR, 0.72), 0, 0, 0, 0.006, head);
-      k.mesh(patch(TC, (q) => [0.426 + 0.024 * q, -0.088, 0.088], 0.012, 10, 3), shade(v.cap, 0.86), 0, 0, 0, 0.006, head); } }
+      k.mesh(patch(TC, (q) => { const w = 0.078 * Math.sqrt(Math.max(0, 1 - (q * 0.98) ** 2)); return [0.436 + 0.072 * q, -w, w]; }, 0.003, 10, 10), shade(FUR, 0.72), 0, -0.3, 0, 0.006, cg);
+      k.mesh(patch(TC, (q) => [0.426 + 0.024 * q, -0.088, 0.088], 0.012, 10, 3), shade(v.cap, 0.86), 0, -0.3, 0, 0.006, cg); } }
   const fc = document.createElement("canvas"); fc.width = 256; fc.height = 256; const fx = fc.getContext("2d")!; const ft = new THREE.CanvasTexture(fc); ft.colorSpace = THREE.SRGBColorSpace;
   const eyes = { x: 88, y: 108, rx: 24, ry: 26, iris: "#8a5025", brow: "#ece9e0", thickness: 18, dark: true };
   const face = new THREE.Mesh(faceSurface(eyes, 0.312, Math.PI * 0.2, Math.PI * 0.6, Math.PI * 0.24, Math.PI * 0.56), faceMat(ft));

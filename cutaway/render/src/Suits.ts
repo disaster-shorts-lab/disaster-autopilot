@@ -25,7 +25,45 @@ function dress(root: THREE.Object3D, k: Tailor): Worn | null {
   const bands = arms.map((A) => { const b = k.group(0, -0.17, 0, A.sh); b.userData.addon = true; const r = k.mesh(new THREE.TorusGeometry(0.1, 0.024, 10, 28), RED, 0, 0, 0, 0.01, b); r.rotation.x = Math.PI / 2; return b; }), pack = [g, ...bands]; pack.forEach((p) => castMaterials(p, new Set()));
   return { list, pack, on: false };
 }
+/** CHAQUETA DEL OFICIO (25-12-2026: «the chef» era un mapache con sudadera roja y gorro alto; «a captain yells», una chica con falda y gorra de plato). El gorro trae su
+ *  chaqueta: se pinta la parte de arriba (el tronco y las mangas, nunca la piel ni el pelaje) y se le cosen encima los botones y lo suyo, apoyados en la tela de verdad. */
+const TOPS: Record<string, { cloth: number; trim: number }> = { chef: { cloth: 0xfbfcff, trim: 0x2b3346 }, captain: { cloth: 0x24386b, trim: 0xf2c23a }, army: { cloth: 0x6f7d46, trim: 0x4e5a30 } };
+function tailorTop(root: THREE.Object3D, k: Tailor, kind: string): Worn | null {
+  const arms = (root.userData.arms as (Arm | undefined)[] | undefined)?.filter((A): A is Arm & { sh: THREE.Object3D } => !!A?.sh), torso = arms?.[0]?.sh.parent, C = TOPS[kind]; if (!arms || arms.length < 2 || !torso || !C) return null;
+  const up = (o: THREE.Object3D, test: (q: THREE.Object3D) => boolean) => { for (let q: THREE.Object3D | null = o; q && q !== torso; q = q.parent) if (test(q)) return true; return false; }, col = (m: THREE.Mesh) => (m.material as THREE.MeshToonMaterial).color;
+  const near = (a: THREE.Color, b: THREE.Color) => Math.abs(a.r - b.r) + Math.abs(a.g - b.g) + Math.abs(a.b - b.b) < 0.12, box = new THREE.Box3(), mid = new THREE.Vector3(), size = new THREE.Vector3(), body: THREE.Mesh[] = [], sleeve: THREE.Mesh[] = [], bare: THREE.Color[] = [];   // bare: piel (la de las manos) y pelaje (el de la cabeza)
+  const own = (m: THREE.Mesh) => bare.some((c) => near(col(m), c));
+  root.updateMatrixWorld(true);
+  torso.traverse((o) => { const m = o as THREE.Mesh, b = m.material as THREE.MeshToonMaterial; if (!m.isMesh || Array.isArray(b) || !b?.color || (b as unknown as { isMeshBasicMaterial?: boolean }).isMeshBasicMaterial || b.transparent || b.side === THREE.BackSide) return;
+    if (up(m, (q) => !!(q.userData.head || q.userData.addon || q.userData.propName || q.userData.upright || q.userData.tail || q.userData.blob))) return; if (up(m, (q) => !!q.userData.handRig)) { if (!bare.length) bare.push(col(m).clone()); return; } (up(m, (q) => arms.some((A) => A.sh === q)) ? sleeve : body).push(m); });
+  let big = 0; torso.traverse((o) => { if (!o.userData.head) return; o.traverse((q) => { const m = q as THREE.Mesh, b = m.material as THREE.MeshToonMaterial; if (!m.isMesh || Array.isArray(b) || !b?.color || (b as unknown as { isMeshBasicMaterial?: boolean }).isMeshBasicMaterial || b.transparent || up(m, (z) => !!z.userData.addon)) return; box.setFromObject(m).getSize(size); const v = size.x * size.y * size.z; if (v > big) { big = v; bare[1] = col(m).clone(); } }); });
+  const list: Worn["list"] = [], sew = (m: THREE.Mesh) => { const b = m.material as THREE.MeshToonMaterial, v = b.clone(); v.onBeforeCompile = b.onBeforeCompile; v.defines = { ...(b.defines ?? {}) }; v.map = null; v.color.set(C.cloth); list.push({ m, base: b, suit: v }); }, S = torso.getWorldScale(new THREE.Vector3()).y || 1, tops: THREE.Mesh[] = [];
+  const low: THREE.Mesh[] = []; let main: THREE.Color | null = null as THREE.Color | null, most = 0;
+  for (const m of body) { box.setFromObject(m); if (box.isEmpty()) continue; torso.worldToLocal(box.getCenter(mid)); box.getSize(size); const h = size.y / S; if (own(m)) continue; if (mid.y + h / 2 < 0.12 || h < 0.05) { low.push(m); continue; }   // ni la falda, ni el cinturón, ni lo menudo
+    const v = size.x * size.y; if (v > most) { most = v; main = col(m).clone(); } sew(m); tops.push(m); }
+  const hue = (c: THREE.Color) => new THREE.Vector3(c.r, c.g, c.b).normalize(); if (main) for (const m of low) { torso.worldToLocal(box.setFromObject(m).getCenter(mid)); if (hue(col(m)).dot(hue(main)) > 0.985 && box.getSize(size).y / S < 0.14 && Math.max(main.r, main.g, main.b) - Math.min(main.r, main.g, main.b) > 0.12) sew(m); }   // el elástico de la sudadera, con ella
+  if (!tops.length) return null; for (const m of sleeve) if (!own(m)) sew(m);   // las mangas de cuadros de Earl también
+  // dónde está la tela por delante: un rayo contra el tronco, no una medida a ojo (cada uno tiene su barriga)
+  const ray = new THREE.Raycaster(), O = new THREE.Vector3(), D = new THREE.Vector3(), front = (x: number, y: number) => { torso.localToWorld(O.set(x, y, 1.2)); torso.localToWorld(D.set(x, y, 0)).sub(O).normalize(); ray.set(O.clone(), D.clone()); ray.layers.enableAll(); const h = ray.intersectObjects(tops, false)[0]; return h ? torso.worldToLocal(h.point.clone()).z : null; };
+  const g = k.group(0, 0, 0, torso); g.userData.addon = true; const btn = (x: number, y: number, r: number, c: number) => { const z = front(x, y); if (z === null) return; const b = k.mesh(new THREE.SphereGeometry(r, 16, 12), c, x, y, z, 0.008, g); b.scale.z = 0.55; };
+  const ys = [0.13, 0.23, 0.33, 0.43];
+  if (kind === "army") { [0.14, 0.26, 0.38].forEach((y) => btn(0, y, 0.016, C.trim)); for (const s of [-1, 1]) { const z = front(s * 0.13, 0.36); if (z !== null) { k.box(0.12, 0.12, 0.03, C.trim, s * 0.13, 0.35, z, 0.02, g); k.box(0.125, 0.035, 0.036, 0x5d6a3a, s * 0.13, 0.405, z, 0.01, g); } } }
+  else for (const s of [-1, 1]) ys.forEach((y) => btn(s * 0.075, y, kind === "captain" ? 0.021 : 0.017, C.trim));
+  if (kind === "chef") { const z = front(0, 0.5) ?? 0.2; k.box(0.17, 0.055, 0.05, RED, 0, 0.515, z - 0.01, 0.024, g); for (const s of [-1, 1]) { const q = k.box(0.05, 0.1, 0.03, RED, s * 0.028, 0.45, z + 0.012, 0.014, g); q.rotation.z = s * 0.35; } }   // pañuelo al cuello
+  const cuffs = kind === "captain" ? arms.map((A) => { const b = k.group(0, 0.02, 0, A.sh); b.userData.addon = true; const e = k.box(0.17, 0.05, 0.15, C.trim, 0, 0.035, 0, 0.022, b); e.rotation.z = 0; return b; }) : [];   // charreteras
+  const pack = [g, ...cuffs]; pack.forEach((q) => castMaterials(q, new Set())); return { list, pack, on: false };
+}
+const TOPPED = new WeakMap<THREE.Object3D, Map<string, Worn | null>>();
+function topPass(root: THREE.Object3D, hat: string | undefined, kit: (() => Tailor) | null) {
+  const want = has("cel_look") && hat && TOPS[hat] ? hat : undefined; let M = TOPPED.get(root); if (!M) { if (!want || !kit) return; TOPPED.set(root, (M = new Map())); }
+  M.forEach((w, q) => { if (w?.on && q !== want) { w.on = false; w.pack.forEach((o) => { o.visible = false; }); w.list.forEach((l) => { l.m.material = l.base; }); } });
+  if (!want || !kit && !M.has(want)) return; if (!M.has(want)) M.set(want, tailorTop(root, kit!(), want)); const w = M.get(want); if (!w || w.on) return; w.on = true; w.pack.forEach((o) => { o.visible = true; }); w.list.forEach((l) => { l.m.material = l.suit; });
+}
 export function suitPass(root: THREE.Object3D, hat: string | undefined, kit: (() => Tailor) | null) {
+  if (hat === "helmet") topPass(root, undefined, kit);   // primero se quita la chaqueta que llevara
+  helmetPass(root, hat, kit); if (hat !== "helmet") topPass(root, hat, kit);
+}
+function helmetPass(root: THREE.Object3D, hat: string | undefined, kit: (() => Tailor) | null) {
   const want = hat === "helmet" && has("cel_look"); let w = WORN.get(root); if (!w) { if (!want || !kit) return; const d = dress(root, kit()); if (!d) return; WORN.set(root, (w = d)); w.pack.forEach((p) => { p.visible = false; }); }
   if (w.on === want) return; w.on = want; w.pack.forEach((p) => { p.visible = want; }); w.list.forEach((q) => { q.m.material = want ? q.suit : q.base; });
 }

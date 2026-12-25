@@ -84,7 +84,7 @@ export function posterTheme(text: string): string {
   const t = plainWords(text).toLowerCase();
   // una casa no cuelga publicidad de hamburguesas, ni una pista de baloncesto carteles de «SE BUSCA» (25-12-2026, hoja con los 349 interiores)
   if (/barber|salon|tattoo|auto ?(shop|repair)|elevator|hotel|motel|bingo|airplane|galley|apartment|\bdorm|living room|bedroom|\bhome\b|entrance hall/.test(t) && !/restaurant|diner/.test(t)) return "";
-  if (/\bpet ?(store|shop)/.test(t)) return "store";
+  if (/\bpet ?(store|shop)|luggage store/.test(t)) return "store";
   if (/\bvet\b/.test(t)) return "clinic";
   if (/gym|fitness|crossfit|boxing|weights|basketball|tennis|volleyball|pickleball|\barena\b/.test(t)) return "gym";
   if (/wedding|chapel|church|reception|banquet/.test(t)) return "wedding";

@@ -867,7 +867,6 @@ export const HATS = ["cowboy", "chef", "party", "helmet", "grad", "sunglasses", 
 let hatKit: (() => Tailor) | null = null;
 export const setHatKit = (f: () => Tailor) => { hatKit = f; };
 export function hatPass(root: THREE.Object3D, hat: string | undefined, bt: number, don = false) {
-  suitPass(root, hat, hatKit);   // con el casco, el traje entero
   const head = memo(root, "head", () => { let h: THREE.Object3D | null = null; root.traverse((o) => { if (!h && o.userData.head) h = o; }); return h as THREE.Object3D | null; });
   if (!head) return;
   const cap = memo(root, "cap", () => { let c: THREE.Object3D | null = null; head.traverse((o) => { if (!c && o.userData.jig === "hat") c = o; }); return c as THREE.Object3D | null; });
@@ -894,6 +893,7 @@ export function hatPass(root: THREE.Object3D, hat: string | undefined, bt: numbe
     if (has("cel_look")) Object.values(out).forEach((g) => castMaterials(g, new Set()));   // se hacen al ponérselos: sin esto llevaban la luz y la línea fina del fondo
     return out;
   });
+  suitPass(root, hat && hats[hat] ? hat : undefined, hatKit);   // con el casco, el traje entero; con el gorro del oficio, su chaqueta (a quien no le cabe el gorro, nada)
   // con la barba blanca puesta, la suya de debajo también encanece: alrededor de la boca quedaba un parche castaño
   const grey = memo(root, "greyBeard", () => { const l: { m: THREE.Mesh; own: THREE.Material; white: THREE.Material }[] = []; head.traverse((o) => { const m = o as THREE.Mesh; if (!o.userData.beard || !m.isMesh) return; const own = m.material as THREE.MeshToonMaterial, white = own.clone(); white.color.set(0xe9ebf0); l.push({ m, own, white }); }); return l; });
   const old = hat === "beard" || hat === "nest"; grey.forEach((q) => { if (old && q.m.material === q.own) q.m.material = q.white; else if (!old && q.m.material === q.white) q.m.material = q.own; });
