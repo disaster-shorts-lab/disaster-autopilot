@@ -342,3 +342,21 @@ Registro de mejoras y su estado: documento «Registro de mejoras» del proyecto 
 - **Cada corte cambia de tamaño** (`Framing.closeOn`): el corte de relleno de un plano largo va a medio cuerpo; con dos en plano, a la cara del que reacciona (o a los dos
   de cerca si se están tocando), y el segundo plano seguido en un mismo sitio se acerca. Solo cuando el plano es de ellos: con un grupo, algo del sitio nombrado en la
   frase, una pieza `near`, un vehículo, un efecto o un rótulo, el encuadre es el de siempre. `"nudge": false` lo quita.
+- **Quien se pone gorro de cocinero, gorra de capitán o casco del ejército lleva la chaqueta de su oficio** (`Suits.TOPS`), él y cualquiera del reparto. Un gorro que
+  sustituye a la gorra del personaje la tapa entera: nunca dos gorros a la vez.
+
+## 17. Paredes, ventanas y cosas de cada sitio (25-12-2026, automático)
+
+- **Ninguna pared lisa detrás de él** (`WallLife.ts`): cada interior cuelga lo suyo según lo que es (diplomas y calendario en una oficina, dardos y pescado disecado en
+  un bar, platos y reloj en una cocina, banderín y balda en un dormitorio, extintor en una tienda, retratos de familia en casa…), a la altura que se ve entre el titular
+  y su cabeza y sin repetir la misma pieza en el mismo vídeo si hay otra. Lo que caiga detrás del titular se quita solo.
+- **Cuadros dibujados a tinta** (`WallArt.ts`): lago, vaca, barco, bodegón, la salchicha rey, el gato con monóculo, retratos. Nunca un rectángulo de colores.
+- **Las ventanas se ven**: a 1,28 m del centro y con el alféizar por encima de los muebles bajos, con cortina en las casas. Si el sitio es de noche (`night`, `3 a.m.`),
+  por la ventana es de noche: luna, estrellas y casas con luz; en Navidad, nevado.
+- **Cada tienda vende lo suyo**: la vitrina lleva tartas solo donde se come (esmaltes en la manicura, móviles en la tienda de móviles, cómics, joyas o empeños en las
+  demás), y el estante lleva refrescos solo donde los hay (cajas en farmacias, jugueterías, juegos y segunda mano). Los carteles y el relleno del fondo, igual.
+- **Dentro, cosas de dentro**: la pieza `lamp` es una farola en la calle y una lámpara de pie en una habitación.
+- **Un cartel se quita entero o se queda entero**: con su cable, su enchufe y su brillo.
+- **El corte de relleno va a lo que está pasando a su lado** (`userData.star`, `Named.starFor`): si la frase va del gato, la báscula o el vaso que cae, el segundo plano es
+  de eso, con sitio para lo que se cae; si va de lo que él tiene en las manos, de cintura para arriba. Pieza nueva con gag propio = su zona `star`.
+- **Dos piezas pegadas no comparten plano**: si dos caras quedan justo en el mismo sitio (el cuerpo del sofá y su brazo), la tinta sale a puntos. Una, 2–4 cm por dentro.

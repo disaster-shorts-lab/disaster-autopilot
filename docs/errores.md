@@ -193,3 +193,11 @@ vídeo por bueno, repasar la lista entera.
 | 25-12 | «It's been to the moon» y el astronauta iba en camiseta con una pecera en la cabeza | `Suits.ts`: con el casco, el traje entero |
 | 25-12 | El policía escribía sin tocar el boli y los dedos de la otra mano atravesaban la libreta | `Hold2.writeOn` |
 | 25-12 | El corte de relleno acercaba un 15–30 %: parecía el mismo plano dando un tirón, y el tercio de abajo era siempre suelo | `Framing.closeOn`/`closeOnTwo`/`singleZoom`; `tests/test_planos_25dic.py` |
+| 25-12 | Las paredes detrás de él salían lisas: los cuadros y relojes se colgaban tan altos que caían siempre detrás del titular y se quitaban | `WallLife.wallView` mide lo que se ve de la pared; `tests/test_paredes_25dic.py` |
+| 25-12 | En 24 habitaciones de noche no había ventana: la pieza estaba metida dentro de la pared | `WallLife.nightWindow`, por delante de la pared; mismo test |
+| 25-12 | «El gato tira el vaso» y el segundo plano era un primer plano de la cara de él, con el vaso fuera de cuadro | Zonas `star` (`Named.starFor`, `Framing.closeOnBox`) |
+| 25-12 | Al esconder un neón quedaban su cable y su enchufe en la pared | `pieceOf` trata el cartel como una pieza |
+| 25-12 | Refrescos en la barbería, árboles en el asador, magdalenas en el estudio de tatuajes, el mismo póster tres veces | Relleno, carteles, vitrinas y estantes por tipo de sitio (`Dressing.THEMES`, `Art.posterTheme`, `display_case`) |
+| 25-12 | En el cuarto de la niña había una farola de la calle | `lamp` en un interior = `Pieces3.floorLamp` |
+| 25-12 | El chef cocinaba en camisa de cuadros con un gorro; al hermano se le veía su gorra debajo de otra | `Suits.TOPS`, gorra propia en su grupo; `tests/test_paredes_25dic.py` |
+| 25-12 | Puntitos marrones en el costado del sillón | El cuerpo del sofá compartía plano con los brazos: ahora va 4 cm por dentro |

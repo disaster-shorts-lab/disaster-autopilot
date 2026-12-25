@@ -78,3 +78,45 @@ console.log(JSON.stringify(res));""")
 def test_el_cristal_roto_va_debajo_del_titular():
     info = (SRC / "InfoScene.tsx").read_text(encoding="utf-8")
     assert info.index("<ScreenCrack bt={bt - 0.1} />") < info.index("<Headline protect={protectTitle(cur.bg, cutFix()")
+
+
+@needs_node
+def test_el_gorro_del_oficio_trae_su_chaqueta():
+    d = _node("""const res = {}; CT.setHatKit(() => { const q = new R.Kit(); q.s = new THREE.Scene(); return q; });
+const who = { earl: (k) => R.buildEarl3D(k), rocco: (k) => R.buildRocco3D(k), mom: (k) => R.buildFamily3D(k, "mom"), brother: (k) => R.buildFamily3D(k, "brother") };
+const mats = (e) => { const l = []; e.root.traverse((o) => { if (o.isMesh && !Array.isArray(o.material) && o.material.color) l.push([o, o.material]); }); return l; };
+for (const [n, mk] of Object.entries(who)) { const k = new R.Kit(); k.s = new THREE.Scene(); const e = mk(k); k.s.add(e.root); e.pose({ pose: "stand", mood: "neutral", bt: 2, fx: 0.5, from: "stand" }, 1, 0, 0, 0); e.root.visible = true; e.root.updateMatrixWorld(true); const was = mats(e); res[n] = {};
+  for (const [h, c] of [["chef", 0xfbfcff], ["captain", 0x24386b], ["army", 0x6f7d46]]) { CT.hatPass(e.root, h, 9); res[n][h] = was.filter(([m, b]) => m.material !== b && m.material.color.getHex() === c).length; }
+  CT.hatPass(e.root, undefined, 9); res[n].back = was.every(([m, b]) => m.material === b); }
+console.log(JSON.stringify(res));""")
+    for n, q in d.items():
+        assert min(q["chef"], q["captain"], q["army"]) >= 2, (n, q)   # tronco y mangas
+        assert q["back"], (n, q)   # sin el gorro, su ropa de siempre
+
+
+@needs_node
+def test_dentro_lampara_de_pie_y_fuera_farola():
+    d = _node("""const top = (n) => { const b = R.SETS["toon_" + n](); b.s.updateMatrixWorld(true); const l = []; b.s.children.forEach((o) => { if (o.userData.kind === "lamp" || o.userData.kind === "pole") l.push([o.userData.kind, new THREE.Box3().setFromObject(o).max.y]); }); return l; };
+console.log(JSON.stringify({ kid: top("kidroom"), street: top("busstop") }));""")
+    assert d["kid"] and all(q[0] == "lamp" and q[1] < 1.9 for q in d["kid"]), d["kid"]
+    assert any(q[0] == "pole" and q[1] > 3 for q in d["street"]) and all(q[0] != "lamp" for q in d["street"]), d["street"]
+
+
+@needs_node
+def test_la_noche_no_se_apaga_detras_de_el():
+    """El cristal de noche no lleva `kind`: si lo llevara, al ponerse él delante se escondería y se vería el jardín a pleno sol."""
+    d = _node("""const b = R.SETS.toon_kidroom(); const n = b.s.children.filter((o) => o.userData.air && !o.userData.kind && o.children.length === 1 && o.children[0].material?.map && Math.abs(o.position.z + 3.12) < 0.02);
+console.log(JSON.stringify({ n: n.length }));""")
+    assert d["n"] >= 1
+
+
+def test_cada_tienda_vende_lo_suyo():
+    kit = (SRC / "KitSets.ts").read_text(encoding="utf-8")
+    rule = kit[kit.index("  display_case(A"):kit.index("PC.displayCase(A, k, G(k, x, z, ry, \"counter\"), { items")]
+    pick = [(k, re.compile(r.replace("\\\\b", "\\b"), re.I)) for r, k in re.findall(r'/([^/]+)/i\.test\(PLACE\) \? "(\w+)"', rule)]
+    assert [k for k, _ in pick] == ["cakes", "bottles", "phones", "comics"]
+    places = {p["name"]: p for p in json.loads((SRC / "kit_places.json").read_text(encoding="utf-8"))["places"]}
+    want = {"bakery": "cakes", "donutshop": "cakes", "nailsalon": "bottles", "applestore": "phones", "comicshop": "comics", "tattooshop": "gems", "pawnshop": "gems"}
+    for n, w in want.items():
+        t = f"{n} {places[n].get('desc', '')}"
+        assert next((k for k, r in pick if r.search(t)), "gems") == w, (n, t)
