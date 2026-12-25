@@ -3,12 +3,14 @@
   "mode": "later",
   "posts": {
     "instagram": {
-      "ok": false,
-      "error": "Buffer HTTP 401"
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2e3d911190b2fe84882aae"
     },
     "tiktok": {
-      "ok": false,
-      "error": "Buffer HTTP 401"
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2e3d929150bd720a30aca6"
     },
     "youtube": {
       "ok": true,
@@ -20,5 +22,6 @@
     }
   },
   "due_at": "2026-12-25T17:57:51.000Z",
-  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798192492/mayday/episodes/2026-12-25-grandma-tv-01-en/b1e33da71246402d5466.mp4"
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798192492/mayday/episodes/2026-12-25-grandma-tv-01-en/b1e33da71246402d5466.mp4",
+  "nota": "Instagram y TikTok, programados con el conector de Buffer (clave de la API caducada, 25-12-2026)"
 }
