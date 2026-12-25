@@ -3082,6 +3082,30 @@ function shotPick(set: THREE.Object3D, name: string, shot: number, text: string,
   if (shot % 2) { const x0 = shotAt(d, best.k)[0], other = all.find((q) => q.k !== best.k && q.v >= 0.75 * best.v && Math.abs(shotAt(d, q.k)[0] - x0) > 0.9); if (other) return { shot: other.k, now, best: other.v }; }
   return { shot: best.k, now, best: best.v };
 }
+/** PLANO CON FONDO (25-12-2026; Luis: «los escenarios… hasta el más mínimo detalle»). Cuando la frase no nombra nada del sitio, el plano de turno (0–3) podía caer en la pared
+ *  pelada: en vertical solo se ven ±1,7 m, y lo que queda justo detrás de él o debajo del titular se quita. `backdrop` mide qué parte del ancho libre a sus lados tiene algo
+ *  detrás (−1 si se metería en un mueble) y `fullShot`, si el de turno enseña menos de FULL_MIN, coge uno de los que más enseñan, distinto de un corte al siguiente. */
+export const FULL_MIN = 0.45;
+type Back = { box: THREE.Box3; sign: number; solid: boolean; small: boolean; lone: boolean };
+export function backdrop(set: THREE.Object3D, name: string, k: number, fxs: number[], size: number | undefined, own = false): number {
+  const list = (set.userData.fondos ??= (() => { set.updateMatrixWorld(true); const out: Back[] = [], z0 = (ROOMS[toonBase(name)] ?? ROOMS.toon_living).z0; for (const o of set.children) { const u = o.userData; if (!(u.kind || u.wallSign) || u.plane || !o.visible || ["room", "rug", "litter"].includes(u.kind)) continue; const box = new THREE.Box3().setFromObject(o); if (box.isEmpty()) continue; const w = box.max.x - box.min.x, d = box.max.z - box.min.z;
+    if (box.max.y < 0.3 || box.min.y > 2.2 || w > 7 || box.max.z < z0 - 0.4) continue; out.push({ box, sign: u.wallSign || u.kind === "sign" ? (o.name === "cuadro" && !u.words ? PICTURE_BAND : SIGN_BAND[1]) : 0, solid: !!u.kind && !u.near, small: Math.max(w, d) < NEAR.max, lone: Math.max(w, d) < 1.7 && box.max.y > 0.9 && box.max.y < 2.6 }); } return out; })()) as Back[];
+  const d = camDef(name), room = ROOMS[toonBase(name)] ?? ROOMS.toon_living, f = size ? fitPerson(name, size) : { Z: d.stand, dy: 0 }, ws = fxs.map((x) => personWorld(name, x, size, 0, k)); if (ws.some((w) => Math.abs(w.X) > room.hx - 0.7)) return -1;
+  poseCamera(NAMED_CAM, d, 0, f.dy, k, room); frameCast(NAMED_CAM, ws, 1.98); NAMED_CAM.updateMatrixWorld(); const eye = NAMED_CAM.position;
+  if (!own) for (const w of ws) { NB.min.set(w.X - 0.36, 0.12, w.Z - 0.3); NB.max.set(w.X + 0.36, 1.6, w.Z + 0.3); if (list.some((q) => !q.sign && q.box.intersectsBox(NB))) return -1;
+    for (const y of [0.5, 1.3]) { NV.set(w.X, y, w.Z); NR.origin.copy(eye); NR.direction.copy(NV).sub(eye).normalize(); const L = eye.distanceTo(NV); if (list.some((q) => !q.sign && NR.intersectBox(q.box, NW) && NW.distanceTo(eye) < L - 0.3)) return -1; } }
+  const N = 64, col = new Uint8Array(N), at = (x: number, y: number, z: number) => { NV.set(x, y, z).project(NAMED_CAM); NV.x *= NOCAP_K; return NV; } /* con el plano más cerrado de los que salen */, me = ws.map((w) => { const c = at(w.X, 1.3, w.Z).x; return { c, h: Math.abs(at(w.X + 0.5, 1.3, w.Z).x - c) }; });
+  for (const q of list) { const B = q.box, cx = (B.min.x + B.max.x) / 2, cz = (B.min.z + B.max.z) / 2; if (cz > ws[0].Z) continue;
+    if (q.small && q.solid && ws.some((w) => B.max.x > w.X - NEAR.side && B.min.x < w.X + NEAR.side && B.max.z > w.Z - NEAR.back && B.min.z < w.Z + 0.3)) continue; if (q.lone && q.solid && ws.some((w) => inSight(eye, w, { x: cx, z: cz }, 6))) continue;
+    if (q.sign && (1 - at(cx, B.max.y, cz).y) / 2 * H < q.sign) continue; let u0 = 9, u1 = -9; for (const x of [B.min.x, B.max.x]) for (const z of [B.min.z, B.max.z]) { const u = at(x, 1, z).x; u0 = Math.min(u0, u); u1 = Math.max(u1, u); }
+    for (let i = Math.max(0, Math.floor((u0 + 1) / 2 * N)); i < Math.min(N, Math.ceil((u1 + 1) / 2 * N)); i++) col[i] = 1; }
+  let free = 0, full = 0; for (let i = 0; i < N; i++) { const u = -1 + (2 * i + 1) / N; if (me.some((m) => Math.abs(u - m.c) < m.h)) continue; free++; full += col[i]; } return free ? full / free : 1;
+}
+export function fullShot(set: THREE.Object3D, name: string, shot: number, fxs: number[], size: number | undefined): number {
+  if (!fxs.length || !INDOOR.has(toonBase(name)) || !has("cel_look")) return shot; const now = backdrop(set, name, shot, fxs, size, true); if (now >= FULL_MIN) return shot;
+  const all = [0, 1, 2, 3].filter((k) => k !== shot).concat(SIDE_STEPS.map((_, i) => SIDE_FROM + i)).map((k) => ({ k, v: backdrop(set, name, k, fxs, size) - (k === (shot + 1) % 4 || k === (shot + 3) % 4 ? 0.2 : 0) /* el del corte de al lado, solo si no hay otro */ })).sort((a, b) => b.v - a.v || a.k - b.k), top = all[0]; if (!top || top.v < now + 0.18) return shot;
+  const good = all.filter((q) => q.v >= Math.max(0.86 * top.v, now + 0.18)); return good[shot % good.length].k;
+}
 /** A qué lado de él queda lo que nombra el titular (−1, 0, 1): los signos de la cabeza salen por el otro (24-12-2026: «THE REINDEER LOOK AT YOU» con las
  *  exclamaciones encima de la cara del reno). */
 export function namedSide(set: THREE.Object3D, name: string, shot: number, text: string, fx: number, size: number | undefined): number {
@@ -5666,7 +5690,9 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ titleRows = 2, again, lapse, punch
   // la cámara de ESTE plano, puesta antes de medir: `CAM_ANG` y `WIDE` son del módulo y aquí venían del fotograma anterior, así que dos pestañas podían
   // elegir planos distintos para el mismo beat (24-12-2026, visto en el vídeo entero: el reno salía o no según qué se hubiera pintado antes)
   const mine = () => { setCamAngle(ang); setWideFrame(!!wide); };
-  const shot = useMemo(() => (mine(), steady && named ? shotFor(b.s, name, shot0, named, [person?.fx, person2?.fx].filter((q): q is number => typeof q === "number"), person?.size ?? person2?.size ?? size, punch && !wide ? (person && person2 ? PUNCH_TWO : PUNCH) : 1, !!person?.hat) : shot0), [b, name, shot0, named, steady, punch, wide, !person?.hat, person?.fx, person2?.fx, person?.size, size, ang]);
+  const shot1 = useMemo(() => (mine(), steady && named ? shotFor(b.s, name, shot0, named, [person?.fx, person2?.fx].filter((q): q is number => typeof q === "number"), person?.size ?? person2?.size ?? size, punch && !wide ? (person && person2 ? PUNCH_TWO : PUNCH) : 1, !!person?.hat) : shot0), [b, name, shot0, named, steady, punch, wide, !person?.hat, person?.fx, person2?.fx, person?.size, size, ang]);
+  // …y si no nombra nada, que detrás de él haya sitio y no pared pelada (25-12-2026)
+  const shot = useMemo(() => (mine(), steady && shot1 === shot0 && !wide && !crowdSpec && !(named && namedPieces((b.s.userData.piezas as Piece[] | undefined) ?? [], named).length) ? fullShot(b.s, name, shot0, [person?.fx, person2?.fx].filter((q): q is number => typeof q === "number"), person?.size ?? person2?.size ?? size) : shot1), [b, name, shot0, shot1, named, steady, wide, !!crowdSpec, person?.fx, person2?.fx, person?.size, size, ang]);
   const handy = useMemo(() => b.s.children.some((o) => o.userData.near || o.userData.nearX !== undefined), [b]);   // el sitio le pone algo al lado (la puerta, el regalo…)
   const stars = useMemo(() => (handy ? starsOf(b.s) : []), [b, handy]);
   const naming = useMemo(() => !!named && namedPieces((b.s.userData.piezas as Piece[] | undefined) ?? [], named).length > 0, [b, named]);   // la frase nombra algo que está en el sitio
@@ -6412,4 +6438,4 @@ export function checkAllSets(only?: string[]): { name: string; error: string }[]
   });
 }
 /** Solo para pruebas en Node (tools/foot_skate.mjs): construir un personaje y posarlo sin navegador. */
-export const __rigTest = { stageActor, signSide, rimLight, buildCaricature, POSES: Object.keys(RIG), buildFamily3D, buildGary3D, buildRocco3D, Kit, buildEarl3D, makePost, renderCavity, setStudio, setLook, OUTSET, SETS, camDef, fitPerson, personWorld, poseCamera, pairWorld, frameCast, punchIn, RACCOON_FAMILY, buildCast2, ROOMS, shotFor: shotPick, crowdView, crowdFolk, crowdKind, crowdMaker, buildCrowd };
+export const __rigTest = { stageActor, signSide, rimLight, buildCaricature, POSES: Object.keys(RIG), buildFamily3D, buildGary3D, buildRocco3D, Kit, buildEarl3D, makePost, renderCavity, setStudio, setLook, OUTSET, SETS, camDef, fitPerson, personWorld, poseCamera, pairWorld, frameCast, punchIn, RACCOON_FAMILY, buildCast2, ROOMS, shotFor: shotPick, backdrop, fullShot, crowdView, crowdFolk, crowdKind, crowdMaker, buildCrowd };

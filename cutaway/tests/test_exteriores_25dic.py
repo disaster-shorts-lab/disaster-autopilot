@@ -61,3 +61,26 @@ def test_un_edificio_no_tiene_las_esquinas_de_una_almohada():
     t = (SRC / "Toon3D.tsx").read_text(encoding="utf-8")
     assert "Math.min(0.16 * lo, 0.115 + 0.012 * lo)" in t
     assert min(0.16 * 4, 0.115 + 0.012 * 4) < 0.17 and min(0.16 * 0.5, 0.115 + 0.012 * 0.5) == 0.08   # lo pequeño, igual que antes
+
+
+@needs_node
+def test_detras_de_el_hay_sitio_y_no_pared_pelada():
+    """Con la frase sin nombrar nada, el plano de turno caía en la pared vacía (guardería, sala del jurado, despacho del jefe): se coge uno con fondo, y distinto del corte de al lado."""
+    names = ["daycare", "juryroom", "ceooffice", "speakerhome", "drylaundry", "bedroom", "bar", "classroom"]
+    d = _node("const res = {}; for (const n of " + json.dumps(names) + """) { const nm = "toon_" + n, b = R.SETS[nm](), see = (k) => R.backdrop(b.s, nm, k, [0.5], undefined, true); const k = [0, 1, 2, 3].map((q) => R.fullShot(b.s, nm, q, [0.5], undefined)); res[n] = { was: [0, 1, 2, 3].map(see), now: k.map(see), k }; } console.log(JSON.stringify(res));""")
+    for n, q in d.items():
+        assert min(q["now"]) >= 0.45, (n, q)
+        assert all(a >= b - 1e-9 for a, b in zip(q["now"], q["was"])), (n, q)   # nunca a peor
+        assert all(q["k"][i] != q["k"][i + 1] for i in range(3)), (n, q)   # dos cortes seguidos, dos planos
+        assert all(k == i for i, k in enumerate(q["k"]) if q["was"][i] >= 0.45), (n, q)   # el que ya estaba bien no se toca
+    assert min(d["ceooffice"]["was"]) < 0.25 and min(d["daycare"]["was"]) < 0.3   # y aquí hacía falta
+
+
+@needs_node
+def test_el_tablero_de_pie_se_mide_sin_las_patas():
+    """Con las patas, su «medio alto» llegaba por encima del titular y el motor lo quitaba en todos los planos: ningún aula enseñaba su pizarra."""
+    d = _node("""const b = R.SETS.toon_dmvtest(); const g = b.s.children.find((o) => o.userData.kind === "board"); console.log(JSON.stringify({ half: g.userData.signH, y: g.userData.signY }));""")
+    assert 0.4 < d["half"] < 0.7 and d["y"] - d["half"] > 0.8
+    for n in ("classroom", "juryroom", "airbnb", "crossfitbox", "dmvtest"):
+        q = next(p for p in PLACES[n]["props"] if p[0] == "board")
+        assert abs(q[1]) > 1.0 and q[4]["w"] < 1.5, n   # a su lado, no detrás de la cabeza
