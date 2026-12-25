@@ -239,9 +239,9 @@ export const DUO: Record<string, Duo> = {
     hands: ({ p, q, sd, gap, wrap, k, cam, back, cs, bs, bt }) => { const d = Math.abs(Math.sin(bt * 7.5)); void wrap; handTo(back, near(q, sd * (gap - 0.2), 1.13 + 0.1 * d, 0.1), bs, k, V(0.8, -0.6, 0)); if (!p.prop) handTo(cam, near(q, -sd * 0.1, 0.84, 0.34), cs, 0.85 * k, V(1, -0.3, -0.2)); } },
 };
 /** SUJETAR LA PUERTA (25-12-2026, «you're holding the door for a guy»: la puerta estaba abierta sola y él, a su lado, señalando). Con `holds` la
- *  mano derecha está siempre agarrada al canto, haga lo que haga el resto: lo que se hacía con esa mano pasa a la otra. HOLD = dónde queda el
- *  canto de la puerta (m, desde sus pies; el sitio lo coloca con `near` y `nz`). */
-export const HOLD: [number, number, number] = [0.66, 0.98, 0.06], TO_LEFT = new Set(["wave", "point", "give", "grab", "phone", "thumbs_up", "punch", "salute", "drink", "eat", "scream", "finger_pull"]);
+ *  mano derecha está siempre agarrada al tirador, haga lo que haga el resto: lo que se hacía con esa mano pasa a la otra. HOLD = dónde queda el
+ *  tirador de la puerta (m, desde sus pies; el sitio lo coloca con `near` y `nz`). */
+export const HOLD: [number, number, number] = [0.555, 0.98, 0.075], TO_LEFT = new Set(["wave", "point", "give", "grab", "phone", "thumbs_up", "punch", "salute", "drink", "eat", "scream", "finger_pull"]);
 export function holdDoor(H: { q: BodyParts; bt: number }, ps: string) {
   const { q } = H; if (!q.RA?.sh || !q.LA?.sh) return;
   if (TO_LEFT.has(ps)) ([[q.RA.sh, q.LA.sh], [q.RA.el, q.LA.el]] as const).forEach(([r, l]) => l.quaternion.set(r.quaternion.x, -r.quaternion.y, -r.quaternion.z, r.quaternion.w));

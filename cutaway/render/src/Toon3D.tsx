@@ -49,6 +49,7 @@ import { CAR_ACT, carSpec, dressCar } from "./CaricatureCast";
 import { celOutfits } from "./Outfits";
 import { celRide, gripRide, RIM, type Ride } from "./Rides";
 import { carryOffset, FALL_AT, FREE_HANDS, handTo, handWorld, HOP_W, JAB_T0, jabHit, mouthFor, POLE_GRIP, rocked, SHOVE_AT, SNEAK_W, SOLO, SPEAK_POSES, SPEAK_PROPS } from "./Gestures";
+import { heady } from "./Kin";
 import { frameCast, followIn, BIG, keepBrowsClear, keepHeadsBelowTitle, liftTexts, setWideFrame, punchIn, TITLE_CARD_SAFE_Y, OVERLAY_SAFE_Y, noCaptions, NOCAP_K, PUNCH, PUNCH_TWO, AGAIN_ONE, AGAIN_TWO, CLOSE_ONE, FULL_FIGURE, closeOn, closeOnBox, centerHead, closeOnTwo, headAt, reactor, singleZoom } from "./Framing";
 import { buildJets, flyLift, flyTilt } from "./Flight";
 import { CAR_YAW, jiggle, hatPass, setHatKit, OVER_INK, buildPow, SMASH_AT, buildBirds, buildStepDust, buildClones, buildCostumes, BOOM_AT, buildBoom, buildShock, buildSoul, buildStream, buildStink, buildFeetFx, buildBreach, buildDustCloud, buildSweat, buildThink, buildZap, STREAMS, sweatOn, buildCrack, buildDizzy, buildEmanata, buildFireworks, buildMotes, buildPoof, buildRide, buildSmash, buildSpeed, cartoonPass, crackAt, dizzyOn, headWorld, popScale, takePass, setTakeNear, throwArc, throwHit, THROW_AT } from "./Cartoon";
@@ -205,7 +206,7 @@ class Kit {
     const g = this.group(x, 0, z); g.scale.setScalar(s); g.userData.kind = "tree";
     this.cyl(0.12, 0.16, 0.8, 0x7a4a2a, 0, 0.4, 0, g);
     const top = this.group(0, 0.6, 0, g);
-    if (has("cel_look")) [0, 1, 2].forEach((k) => { const m = this.mesh(firTier(k), shade(c, 0.86 + 0.13 * k), 0, k * 0.61, 0, 0.022, top); m.rotation.y = i * 1.3 + k; }); else
+    if (has("cel_look")) [0, 1, 2].forEach((k) => this.mesh(firTier(k, Math.abs(Math.round(i)) % 3), shade(c, 0.86 + 0.13 * k), 0, k * 0.61, 0, 0.022, top)); else
     [0, 1, 2].forEach((k) => this.mesh(new THREE.ConeGeometry(0.9 - k * 0.22, 1.1, 10), c, 0, 0.5 + k * 0.62, 0, 0.035, top));
     this.ups.push((t) => { top.rotation.z = 0.03 * Math.sin(t * 1.3 + i); });
   }
@@ -2993,7 +2994,7 @@ function setActor(k: Kit, who: string, o: { pose?: string; mood?: string; prop?:
   // que ayudaban a empujar salían de pie mirando a la puerta). `sync` = el gesto empieza con el plano, no en bucle.
   const p = { fx: o.fx ?? 0.4, mood: o.mood ?? "neutral", pose: o.pose ?? "stand", prop: o.prop, ...(o.pair ? { pair: o.pair, gap: o.gap ?? 0.95, wrap: o.wrap ?? 0 } : {}), ...(o.turn !== undefined ? { turn: o.turn } : {}), ...(o.heading !== undefined ? { heading: o.heading } : {}) } as unknown as Person3D;
   (e.root as THREE.Object3D).visible = true; (e.root as THREE.Object3D).userData.celActor = true;
-  const run = (t: number) => { (e as { pose: (p: Person3D, t: number, open: number, X: number, Z: number) => void }).pose({ ...p, bt: o.sync ? BEAT.bt : t + 2 }, t, o.talk ? Math.max(0, Math.sin(t * 9) * Math.sin(t * 3.1)) : 0, 0, 0); uprightProps(e.root, t); if (o.hat) hatPass(e.root, o.hat, 2); };
+  const run = (t: number) => { (e as { pose: (p: Person3D, t: number, open: number, X: number, Z: number) => void }).pose({ ...p, bt: o.sync ? BEAT.bt : t + 2 }, t, o.talk ? Math.max(0, Math.sin(t * 9) * Math.sin(t * 3.1)) : 0, 0, 0); if (has("cel_look")) cartoonPass(e.root, { ...p, bt: o.sync ? BEAT.bt : t + 2 }, t, rigFor);   /* la mano con la forma de su gesto (25-12-2026: el jefe saludaba con el puño cerrado) */ uprightProps(e.root, t); if (o.hat) hatPass(e.root, o.hat, 2); };
   // su pose no cambia: lo que no usa (los cincuenta objetos de mano, otros gorros) se quita, que contaba para el tamaño de la pieza y pesaba
   const off = (t: number) => { const keep = BEAT.bt; if (o.sync) BEAT.bt = t; run(t); BEAT.bt = keep; const q = new Set<THREE.Object3D>(); const walk = (n: THREE.Object3D) => { if (!n.visible) { q.add(n); return; } n.children.forEach(walk); }; walk(e.root); return q; }, a = off(0), b = off(o.sync ? 0.7 : 1.7), c = off(4.1); a.forEach((n) => { if (b.has(n) && c.has(n)) n.removeFromParent(); });
   return { root: e.root as THREE.Object3D, run };
@@ -5676,12 +5677,12 @@ export const ON_TWOS = true;
 type Toon3DProps = { vista?: number;
   /** Plano normal SIN el zoom del plano lleno (23-12-2026): cuando el beat lleva un rótulo 2D colocado para el personaje a 1/3
    *  (sello, VS, chat, recibo, llamada…). Con el zoom la cabeza subía a la franja del sello y el rótulo caía sobre la cara. */
-  titleRows?: number; /** segundo plano seguido en este sitio */ again?: boolean; lapse?: boolean; wide?: boolean; punch?: boolean; lowTitle?: boolean; name: string; t: number; opacity?: number; size?: number; person?: Person3D | null; person2?: Person3D | null; shot?: number; named?: string; insert?: string; move?: string; bt?: number; bd?: number; extras?: string[]; weather?: string; tod?: string; lights?: string; burst?: { kind: Burst; bt: number; seed: number }; who2?: string; drop?: { kind: string; bt: number; seed: number }; door?: string; stage?: { spec: string; bt: number; bd: number; partner?: string }; egg?: { kind: string; seed: number }; grade?: string; smash?: string; tv?: string; fx?: string; spotlight?: boolean; crowd?: string; crowdCast?: string[]; castMark?: number; crowdT?: number; ball?: string; launch?: string };
+  titleRows?: number; /** segundo plano seguido en este sitio */ again?: boolean; /** lo que tiene al lado ya se vio en el plano de antes */ known?: boolean; lapse?: boolean; wide?: boolean; punch?: boolean; lowTitle?: boolean; name: string; t: number; opacity?: number; size?: number; person?: Person3D | null; person2?: Person3D | null; shot?: number; named?: string; insert?: string; move?: string; bt?: number; bd?: number; extras?: string[]; weather?: string; tod?: string; lights?: string; burst?: { kind: Burst; bt: number; seed: number }; who2?: string; drop?: { kind: string; bt: number; seed: number }; door?: string; stage?: { spec: string; bt: number; bd: number; partner?: string }; egg?: { kind: string; seed: number }; grade?: string; smash?: string; tv?: string; fx?: string; spotlight?: boolean; crowd?: string; crowdCast?: string[]; castMark?: number; crowdT?: number; ball?: string; launch?: string };
 // Rapier (física 3D, rapier3d.ts) se carga antes de construir ningún escenario: así un escenario puede usar physicsDrop().
 export const Toon3D: React.FC<Toon3DProps> = (p) => (usePhysics() ? <Toon3DInner {...p} /> : null);
 /** Salto de tiempo (`timecard`, 24-12-2026): la gente va a cámara rápida mientras giran las agujas del reloj. */
 export const LAPSE_X = 3, LAPSE_S = 2.3;
-const Toon3DInner: React.FC<Toon3DProps> = ({ titleRows = 2, again, lapse, punch, lowTitle, name, t: tRaw, opacity = 1, size, person, person2, shot: shot0 = 0, named, insert, move: move0, bt = 0, bd = 2, extras, burst, who2, drop, weather, tod, lights, door, stage, egg, grade, smash, tv, fx: fxKind, crowd: crowdSpec, crowdCast, castMark, crowdT, spotlight, ball, launch, wide, vista }) => {
+const Toon3DInner: React.FC<Toon3DProps> = ({ titleRows = 2, again, known, lapse, punch, lowTitle, name, t: tRaw, opacity = 1, size, person, person2, shot: shot0 = 0, named, insert, move: move0, bt = 0, bd = 2, extras, burst, who2, drop, weather, tod, lights, door, stage, egg, grade, smash, tv, fx: fxKind, crowd: crowdSpec, crowdCast, castMark, crowdT, spotlight, ball, launch, wide, vista }) => {
   // con los dos personajes en plano, girar alrededor (orbit/spin) pone a uno detrás del otro: se cambia por un travelling lateral
   const move1 = person && person2 && (move0 === "orbit" || move0 === "spin") ? "track" : move0;
   const move = move1 === "prop" && !(person as { prop?: string } | null | undefined)?.prop ? undefined : move1;   // plano del objeto sin objeto en la mano: plano normal
@@ -6250,16 +6251,17 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ titleRows = 2, again, lapse, punch
       if (!insert && !stF && giantK(hero) > 1 && cast[0]) { const f = new THREE.Vector3(cast[0].X, 0, cast[0].Z).project(c), d = Math.max(0, f.y + 0.56); c.projectionMatrix.elements[9] += d; c.projectionMatrixInverse.copy(c.projectionMatrix).invert(); }   // gigante: los pies abajo, sin suelo vacío debajo   // en el plano del que habla no se abre para meter a los dos
     const plainShot = !insert && !stF && !stS && !talkFocus && !move && !hero?.pov && !vista && !hero?.pole && cast.length > 0 && cast.length <= 2;
     let onStar = false;
-    if (plainShot && (punch || again)) {
+    const near1 = has("cel_look") && !punch && !again && cast.length === 1 && heady(named, !!(w1 ? hero : mate ?? person2)?.hat);   // la frase habla de su cara o de lo que lleva en la cabeza
+    if (plainShot && (punch || again || near1)) {
       // de cerca de verdad (Framing.closeOn), si el plano es solo de ellos: sin grupo, sin nada nombrado en el sitio ni piezas con las que haga algo, y sin efectos que pidan sitio
       const calm = has("cel_look") && !wide && !crowd && !exOn && !smash && !ride && cast.length === 1 && !(w1 && w2 && person2 && e2), solo = w1 ? hero : mate ?? person2, soloRig = w1 ? e3.root : e2?.root, star = punch && calm && stars.length ? starFor(stars, named ?? "", { held: String(solo?.prop ?? ""), lone: !w1, whole: FULL_FIGURE.has(POSE_ALIAS[String(solo?.pose)] ?? String(solo?.pose)) }) : null;   // lo que pasa a su lado
       if (star && closeOnBox(c, STAR_B.copy(star.box).translate(star.obj.position))) { onStar = true; const h = soloRig && headAt(c, soloRig); if (h && (Math.abs(h.u) - 1) / h.r > -0.7) soloRig!.visible = false; }   // de él, o media cabeza por lo menos, o nada
       const told = !onStar && punch && calm && stars.length > 1 && starsTold(stars, named ?? ""), mine1 = !onStar && !told && punch && calm && handy && !fxKind && !drop && !touched && solo && !(solo.take || solo.think || solo.sign || solo.scale || solo.belly || solo.path || FULL_FIGURE.has(POSE_ALIAS[String(solo.pose)] ?? String(solo.pose)) || HANDS_ON.has(POSE_ALIAS[String(solo.pose)] ?? String(solo.pose)));   // él, con algo al lado que no está tocando: su cara, de medio cuerpo
       if (mine1 && soloRig && closeOn(c, soloRig, CLOSE_ONE)) onStar = true;
       if (!onStar) {
-      const free = has("cel_look") && !wide && !crowd && !naming && !handy && !fxKind && !smash && !drop && !ride && !touched && !exOn && ![hero, person2].some((q) => q && (q.take || q.think || q.sign || q.scale || q.belly || q.path || FULL_FIGURE.has(POSE_ALIAS[String(q.pose)] ?? String(q.pose))));
+      const free = has("cel_look") && !wide && !crowd && !naming && (!handy || (!punch && (near1 || (again && known)))) && !fxKind && !smash && !drop && !ride && !touched && !exOn && ![hero, person2].some((q) => q && (q.take || q.think || q.sign || q.scale || q.belly || q.path || FULL_FIGURE.has(POSE_ALIAS[String(q.pose)] ?? String(q.pose))));
       const pair = !!(w1 && w2 && person2 && e2), touching = pair && (hero!.gap !== undefined || (mate ?? person2)?.gap !== undefined), me = pair ? (reactor(hero?.mood, (mate ?? person2)?.mood, second, shot0) ? e2!.root : e3.root) : w1 ? e3.root : e2?.root;
-      const z = !free || !me ? 0 : !pair ? (punch ? CLOSE_ONE : AGAIN_ONE) : punch && !touching ? singleZoom(c, me, me === e3.root ? e2!.root : e3.root) : 0;
+      const z = !free || !me ? 0 : !pair ? (punch ? CLOSE_ONE : near1 ? 1.5 : AGAIN_ONE) : punch && !touching ? singleZoom(c, me, me === e3.root ? e2!.root : e3.root) : 0;
       const done = z ? closeOn(c, me!, z) : free && pair && (punch && again || closeOnTwo(c, e3.root, e2!.root, punch ? 1.45 : AGAIN_TWO));   // si ya venía de cerca y no cabe uno solo, el corte abre al plano general
       if (!done && punch && !told) punchIn(c, cast, PERSON_M * giantFrame(hero)); } }   // corte de relleno = plano medio (con rótulos de franja también: lo decide InfoScene.bandOnly)
     if (move === "face" && !insert && !stF && !stS && cast.length === 1) { const r = w1 ? e3.root : e2?.root; if (r?.visible) centerHead(c, r); }

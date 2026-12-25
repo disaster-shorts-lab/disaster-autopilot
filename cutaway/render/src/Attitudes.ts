@@ -84,8 +84,8 @@ const SAYS: Say[] = [
 const flipOf = (h: H, seed: number) => (h.p.fx !== undefined && h.p.fx < 0.42 ? 1 : h.p.fx !== undefined && h.p.fx > 0.58 ? -1 : hash(seed, 3) < 0.5 ? 1 : -1);   // con alguien o algo al lado, la mano libre es la de ese lado
 type Extra = { mute?: boolean; ride?: string; pole?: boolean; sign?: string; lights?: boolean; belly?: unknown; pants?: string; nth?: number; vs?: number; rocco?: boolean };
 const extra = (h: H) => h.p as H["p"] & Extra;
-/** ¿Puede tener postura propia? No si lleva algo grande, va en algo, sujeta una puerta o un cartel. */
-const busy = (h: H) => { const p = extra(h); return !!(p.ride || p.pole || p.sign || p.lights || p.pants || p.holds || p.belly || h.q.big || p.nib); };
+/** ¿Puede tener postura propia? No si lleva algo grande, va en algo o sujeta un cartel. Con la puerta en la mano (`holds`), sí: cambia el peso y la otra mano hace lo suyo. */
+const busy = (h: H) => { const p = extra(h); return !!(p.ride || p.pole || p.sign || p.lights || p.pants || p.belly || h.q.big || p.nib); };
 const alone = (h: H) => h.p.pair === undefined && Math.abs(h.p.turn ?? 0) < 0.05 && !h.p.heading;
 
 function pick(h: H, seed: number, win: number): Stance | "crossed" {
@@ -101,14 +101,14 @@ function stanceNow(h: H) {
 /** Cuerpo de la postura (antes de plantar los pies): cadera, giro y tronco. Devuelve cuánto se echa la cadera. */
 export function attitudeBody(h: H): { dx: number; dy: number; bend: number; side: number } | null {
   if (!has("cel_look") || busy(h)) return null; const { sd, now, u, was } = stanceNow(h), a = now === "crossed" ? { hip: 0.7, yaw: 0.12, lean: -0.05, tilt: 0 } : now, b = was === null ? a : was === "crossed" ? { hip: 0.7, yaw: 0.12, lean: -0.05, tilt: 0 } : was, k = Math.min(1, h.e), f = (n: "hip" | "yaw" | "lean" | "tilt") => mix(b[n] ?? 0, a[n] ?? 0, u) * k;
-  const { q } = h, shift = f("hip"); if (alone(h)) { q.body.rotation.y += -sd * f("yaw"); q.head.rotation.y += sd * 0.6 * f("yaw"); }
+  const { q } = h, shift = f("hip"); if (alone(h)) { const w = h.p.holds ? 0.4 : 1; q.body.rotation.y += -sd * w * f("yaw"); q.head.rotation.y += sd * 0.6 * w * f("yaw"); }
   q.torso.rotation.x += f("lean"); q.head.rotation.x -= 0.7 * f("lean"); q.head.rotation.z += sd * f("tilt"); q.torso.rotation.z += sd * 0.055 * shift; q.head.rotation.z -= sd * 0.05 * shift;
   return { dx: -sd * -0.075 * shift, dy: 0.012 * shift, bend: 0.3 * k, side: sd };   // la mano que descansa va del lado que carga el peso; la otra rodilla, floja
 }
 /** Las manos de la postura, y las que salen a hablar. */
 export function attitudeHands(h: H, ps: string): boolean {
   if (!has("cel_look") || busy(h)) return false; const { q, bt, p } = h, { seed, sd, now, was, u } = stanceNow(h), cue = cueArms(bt, p.cues as [number, string][] | undefined)?.e ?? 0, K = sm(bt / 0.24) * (1 - Math.max(0, Math.min(1, cue)));
-  const inHand = !!p.prop && q.inLeft !== undefined, propSd = q.inLeft ? -1 : 1, armOf = (s: number): Arm => (s < 0 ? q.LA : q.RA);
+  const door = !!p.holds, inHand = door || (!!p.prop && q.inLeft !== undefined), propSd = !door && q.inLeft ? -1 : 1, armOf = (s: number): Arm => (s < 0 ? q.LA : q.RA);
   // gesto al hablar: el último golpe de la frase que ha empezado
   let say: Say | null = null, w = 0, su = 0;
   if (!extra(h).mute) { const list = hits(bt, seedOf(p.fx, h.t - p.bt)); for (const q1 of list) { if (nearCue(q1.at, p.cues as [number, string][] | undefined)) continue; const D = q1.dur + 0.42, x = (bt - q1.at) / D; if (x <= 0 || x >= 1) continue; const kd = Math.floor(hash(seed, Math.round(q1.at * 50)) * (SAYS.length + (ps === "talk" ? 1 : 3))); if (kd >= SAYS.length) continue; say = SAYS[kd]; su = x; w = sm(x / 0.27) * (1 - sm((x - 0.68) / 0.32)); } }

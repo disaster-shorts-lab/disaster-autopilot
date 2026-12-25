@@ -79,11 +79,11 @@ export function bloomGeo(): THREE.BufferGeometry {
 
 const FIRS = new Map<number, THREE.BufferGeometry>();
 /** Falda de un pino (0 abajo, 1 en medio, 2 arriba): ramas que acaban en pico y caen un poco, con la base en y = 0. Eran tres conos lisos (25-12-2026). Compartidas. */
-export function firTier(j: number): THREE.BufferGeometry {
-  if (FIRS.has(j)) return FIRS.get(j)!; const r = 0.85 - j * 0.2, h = 1.18 - j * 0.04, n = 11 - j * 2, seg = n * 4, rows = 5, P: number[] = [], I: number[] = [], geo = new THREE.BufferGeometry();
-  for (let i = 0; i <= seg; i++) { const a = (i / seg) * Math.PI * 2, w = 0.5 + 0.5 * Math.cos(a * n + j), big = 1 + 0.055 * Math.sin(a * 3 + j * 1.7); for (let q = 0; q <= rows; q++) { const u = q / rows, rr = r * big * (1 - u) * (1 - 0.2 * (1 - w) * (1 - u) ** 0.6) + 0.012; P.push(Math.sin(a) * rr, h * u ** 0.88 - 0.16 * w * (1 - u) ** 2.4, Math.cos(a) * rr); } }
+export function firTier(j: number, v = 0): THREE.BufferGeometry {   // `v`: girada, para que dos pinos no sean el mismo (en la propia figura: girando la malla, su caja crecía y «atravesaba» la casa de al lado)
+  const key = j + 3 * v; if (FIRS.has(key)) return FIRS.get(key)!; const r = 0.85 - j * 0.2, h = 1.18 - j * 0.04, n = 11 - j * 2, seg = n * 4, rows = 5, P: number[] = [], I: number[] = [], geo = new THREE.BufferGeometry();
+  for (let i = 0; i <= seg; i++) { const a = (i / seg) * Math.PI * 2, w = 0.5 + 0.5 * Math.cos(a * n + j), big = 1 + 0.055 * Math.sin(a * 3 + j * 1.7); for (let q = 0; q <= rows; q++) { const u = q / rows, rr = r * big * (1 - u) * (1 - 0.2 * (1 - w) * (1 - u) ** 0.6) + 0.012; P.push(Math.sin(a + v * 1.3 + j) * rr, h * u ** 0.88 - 0.16 * w * (1 - u) ** 2.4, Math.cos(a + v * 1.3 + j) * rr); } }
   for (let i = 0; i < seg; i++) for (let q = 0; q < rows; q++) { const a = i * (rows + 1) + q, b = a + rows + 1; I.push(a, b, a + 1, b, b + 1, a + 1); }
   // tapa de abajo: vista desde una cuesta no se ve hueco
   const c0 = P.length / 3; P.push(0, 0.1, 0); for (let i = 0; i < seg; i++) I.push(c0, (i + 1) * (rows + 1), i * (rows + 1));
-  geo.setAttribute("position", new THREE.Float32BufferAttribute(P, 3)); geo.setAttribute("uv", new THREE.Float32BufferAttribute(new Float32Array((P.length / 3) * 2), 2)); geo.setIndex(I); geo.computeVertexNormals(); FIRS.set(j, geo); return geo;
+  geo.setAttribute("position", new THREE.Float32BufferAttribute(P, 3)); geo.setAttribute("uv", new THREE.Float32BufferAttribute(new Float32Array((P.length / 3) * 2), 2)); geo.setIndex(I); geo.computeVertexNormals(); FIRS.set(key, geo); return geo;
 }

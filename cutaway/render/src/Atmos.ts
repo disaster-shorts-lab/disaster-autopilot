@@ -165,6 +165,7 @@ export function buildAtmos() {
       const fwd = new THREE.Vector3(0, 0, -1).applyQuaternion(cam.quaternion).setY(0).normalize();
       const cx = cam.position.x + fwd.x * (BOX.d / 2 + 3), cz = cam.position.z + fwd.z * (BOX.d / 2 + 3);   // nada a menos de 3 m de la cámara (las gotas cercanas se veían como palos)
       const lane = (i: number, sp: number, h = BOX.h) => ({ x: cx + (rnd(i) - 0.5) * BOX.w, z: cz + (rnd(i + 3000) - 0.5) * BOX.d, y: ((rnd(i + 6000) * h - t * sp) % h + h) % h });
+      const away = (q: THREE.Vector3) => (q.x - cam.position.x) * fwd.x + (q.z - cam.position.z) * fwd.z;   // metros por delante de la cámara: el copo o la hoja que pasa cerca no crece hasta taparle la cara (25-12-2026, «It starts snowing»)
       if (w === "rain" || w === "storm") {
         const tilt = w === "storm" ? 0.28 : 0.1, n = w === "storm" ? N_RAIN : Math.round(N_RAIN * 0.7); rain.visible = true; rain.count = n;
         rainM.opacity = w === "storm" ? 0.45 : 0.36;
@@ -177,7 +178,7 @@ export function buildAtmos() {
         S.setScalar(1); splash.instanceMatrix.needsUpdate = true;
       } else if (w === "snow") {
         snow.visible = true;
-        for (let i = 0; i < N_SNOW; i++) { const L = lane(i, 0.9); P.set(L.x + 0.35 * Math.sin(t * 0.9 + i), L.y + 0.05, L.z + 0.25 * Math.cos(t * 0.7 + i * 1.3)); if (CEL) S.setScalar(0.6 + 0.9 * rnd(i + 9000)); M.compose(P, CEL ? cam.quaternion : Q.identity(), S); snow.setMatrixAt(i, M); }
+        for (let i = 0; i < N_SNOW; i++) { const L = lane(i, 0.9); P.set(L.x + 0.35 * Math.sin(t * 0.9 + i), L.y + 0.05, L.z + 0.25 * Math.cos(t * 0.7 + i * 1.3)); if (CEL) S.setScalar(Math.min(0.6 + 0.9 * rnd(i + 9000), 0.1 * away(P))); M.compose(P, CEL ? cam.quaternion : Q.identity(), S); snow.setMatrixAt(i, M); }
         S.setScalar(1); snow.instanceMatrix.needsUpdate = true;
       } else if (w === "wind") {
         leaves.visible = true;
@@ -185,7 +186,7 @@ export function buildAtmos() {
           const sx = 5 + 4 * rnd(i + 11), x = cx - BOX.w / 2 + (((rnd(i) * BOX.w + t * sx) % BOX.w) + BOX.w) % BOX.w;
           const y = 0.3 + 3.7 * rnd(i + 21) + 0.4 * Math.sin(t * 2.3 + i), z = cz + (rnd(i + 31) - 0.5) * BOX.d;
           Q.setFromEuler(E.set(t * (3 + 4 * rnd(i + 41)) + i, t * 2.1 + i, t * 1.7));
-          P.set(x, y, z); S.setScalar(1.4); M.compose(P, Q, S); leaves.setMatrixAt(i, M);
+          P.set(x, y, z); S.setScalar(CEL ? Math.min(1.4, 0.2 * away(P)) : 1.4); M.compose(P, Q, S); leaves.setMatrixAt(i, M);
         }
         S.setScalar(1); leaves.instanceMatrix.needsUpdate = true;
       }
