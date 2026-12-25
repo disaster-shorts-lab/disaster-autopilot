@@ -115,20 +115,14 @@
        {
         "type": "mascot",
         "who": "earl",
-        "x": 0.28,
+        "x": 0.5,
         "pose": "recoil",
         "mood": "shock"
-       },
-       {
-        "type": "mascot",
-        "who": "brother",
-        "x": 0.74,
-        "pose": "clap",
-        "mood": "happy"
        }
       ],
       "on": "boat",
-      "bg": "toon_nodboat"
+      "bg": "toon_nodboat",
+      "nudge": false
      }
     ]
    }
@@ -426,14 +420,13 @@
        {
         "type": "mascot",
         "who": "earl",
-        "x": 0.45,
-        "pose": "cover",
+        "x": 0.3,
+        "pose": "ears",
         "mood": "confused"
        }
       ],
       "on": "loud",
-      "bg": "toon_nodcop",
-      "weather": "wind"
+      "bg": "toon_nodloud"
      },
      {
       "head": "YOU",

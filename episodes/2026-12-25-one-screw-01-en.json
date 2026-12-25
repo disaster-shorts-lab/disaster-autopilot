@@ -119,14 +119,13 @@
        {
         "type": "mascot",
         "who": "earl",
-        "x": 0.4,
-        "pose": "kneel",
-        "mood": "angry",
-        "prop": "screw"
+        "x": 0.3,
+        "pose": "work",
+        "mood": "angry"
        }
       ],
       "on": "apart",
-      "bg": "toon_scrparts"
+      "bg": "toon_scrapart"
      }
     ]
    }
@@ -165,7 +164,7 @@
         "type": "mascot",
         "who": "earl",
         "x": 0.4,
-        "pose": "pull",
+        "pose": "hammer",
         "mood": "angry"
        }
       ],
@@ -195,14 +194,13 @@
        {
         "type": "mascot",
         "who": "earl",
-        "x": 0.4,
+        "x": 0.3,
         "pose": "scream",
-        "mood": "angry",
-        "prop": "screw"
+        "mood": "angry"
        }
       ],
       "on": "Nine",
-      "bg": "toon_scrparts"
+      "bg": "toon_scrnine"
      }
     ]
    }
@@ -224,14 +222,14 @@
        {
         "type": "mascot",
         "who": "earl",
-        "x": 0.4,
+        "x": 0.3,
         "pose": "think",
         "mood": "confused",
         "prop": "screw"
        }
       ],
       "on": "where",
-      "bg": "toon_scrden"
+      "bg": "toon_scrwhere"
      },
      {
       "head": "YOU CHECK",
@@ -257,14 +255,12 @@
         "type": "mascot",
         "who": "earl",
         "x": 0.3,
-        "pose": "cover",
-        "mood": "shock",
-        "prop": "screw"
+        "pose": "recoil",
+        "mood": "shock"
        }
       ],
       "on": "house",
-      "bg": "toon_scrhouse",
-      "fx": "dust"
+      "bg": "toon_scrfall"
      }
     ]
    }
@@ -308,7 +304,7 @@
        }
       ],
       "on": "gone",
-      "bg": "toon_scrhouse"
+      "bg": "toon_scrgone"
      }
     ]
    }
@@ -336,7 +332,7 @@
        }
       ],
       "on": "sun",
-      "bg": "toon_scrhouse"
+      "bg": "toon_scrsun"
      },
      {
       "head": "YOUR LITTLE",
@@ -420,13 +416,13 @@
        {
         "type": "mascot",
         "who": "earl",
-        "x": 0.36,
-        "pose": "flex",
+        "x": 0.32,
+        "pose": "hammer",
         "mood": "smug"
        }
       ],
       "on": "rebuild",
-      "bg": "toon_scrnew"
+      "bg": "toon_scrbuild"
      },
      {
       "head": "IT'S",
@@ -450,14 +446,14 @@
        {
         "type": "mascot",
         "who": "earl",
-        "x": 0.36,
+        "x": 0.32,
         "pose": "recoil",
-        "mood": "shock",
-        "prop": "screw"
+        "mood": "shock"
        }
       ],
       "on": "then",
-      "bg": "toon_scrnew"
+      "bg": "toon_scrthen",
+      "nudge": false
      }
     ]
    }

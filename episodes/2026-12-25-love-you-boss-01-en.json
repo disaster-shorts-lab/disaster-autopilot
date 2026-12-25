@@ -68,7 +68,7 @@
        }
       ],
       "on": "boss",
-      "bg": "toon_luvoffice"
+      "bg": "toon_luvcall"
      },
      {
       "head": "LOVE YOU.",
@@ -85,7 +85,7 @@
        }
       ],
       "on": "love",
-      "bg": "toon_luvoffice"
+      "bg": "toon_luvhome"
      }
     ]
    }
@@ -113,7 +113,7 @@
        }
       ],
       "on": "back",
-      "bg": "toon_luvoffice"
+      "bg": "toon_luvhome"
      },
      {
       "head": "MAKE IT",
@@ -318,7 +318,8 @@
        }
       ],
       "on": "armies",
-      "bg": "toon_luvwar"
+      "bg": "toon_luvwar",
+      "insert": "actor"
      },
      {
       "head": "THE WAR",
@@ -327,13 +328,13 @@
        {
         "type": "mascot",
         "who": "earl",
-        "x": 0.24,
+        "x": 0.28,
         "pose": "cheer",
         "mood": "shock"
        }
       ],
       "on": "war",
-      "bg": "toon_luvwar",
+      "bg": "toon_luvpeace",
       "fx": "fireworks"
      }
     ]
@@ -380,7 +381,7 @@
       ],
       "on": "crying",
       "bg": "toon_luvprize",
-      "crowd": "cheer:5"
+      "crowd": "cry:6"
      },
      {
       "head": "YOUR BOSS",

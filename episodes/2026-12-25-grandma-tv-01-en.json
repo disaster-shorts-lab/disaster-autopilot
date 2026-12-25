@@ -54,21 +54,14 @@
        {
         "type": "mascot",
         "who": "earl",
-        "x": 0.28,
+        "x": 0.5,
         "pose": "point",
         "mood": "smug",
         "prop": "tv_remote"
-       },
-       {
-        "type": "mascot",
-        "who": "grandma",
-        "x": 0.74,
-        "pose": "cheer",
-        "mood": "love"
        }
       ],
       "on": "fixed",
-      "bg": "toon_gtvroom"
+      "bg": "toon_gtvfix"
      },
      {
       "head": "HUGE",
@@ -77,21 +70,14 @@
        {
         "type": "mascot",
         "who": "earl",
-        "x": 0.28,
+        "x": 0.5,
         "pose": "recoil",
         "mood": "shock",
         "prop": "tv_remote"
-       },
-       {
-        "type": "mascot",
-        "who": "grandma",
-        "x": 0.74,
-        "pose": "clap",
-        "mood": "love"
        }
       ],
       "on": "Huge",
-      "bg": "toon_gtvroom"
+      "bg": "toon_gtvgood"
      }
     ]
    },
@@ -132,20 +118,13 @@
        {
         "type": "mascot",
         "who": "earl",
-        "x": 0.28,
+        "x": 0.5,
         "pose": "flex",
         "mood": "smug"
-       },
-       {
-        "type": "mascot",
-        "who": "grandma",
-        "x": 0.74,
-        "pose": "clap",
-        "mood": "love"
        }
       ],
       "on": "genius",
-      "bg": "toon_gtvroom"
+      "bg": "toon_gtvgood"
      },
      {
       "head": "SHE CALLS",
@@ -482,7 +461,11 @@
        }
       ],
       "on": "count",
-      "bg": "toon_gtvplugout"
+      "bg": "toon_gtvplugout",
+      "count": [
+       1,
+       10
+      ]
      },
      {
       "head": "PLUG IT",
@@ -552,20 +535,13 @@
        {
         "type": "mascot",
         "who": "earl",
-        "x": 0.28,
+        "x": 0.5,
         "pose": "facepalm",
         "mood": "bored"
-       },
-       {
-        "type": "mascot",
-        "who": "grandma",
-        "x": 0.74,
-        "pose": "point",
-        "mood": "sad"
        }
       ],
       "on": "again",
-      "bg": "toon_gtvroom"
+      "bg": "toon_gtvbad"
      },
      {
       "head": "ONE",
@@ -574,21 +550,14 @@
        {
         "type": "mascot",
         "who": "earl",
-        "x": 0.28,
+        "x": 0.5,
         "pose": "point",
         "mood": "bored",
         "prop": "tv_remote"
-       },
-       {
-        "type": "mascot",
-        "who": "grandma",
-        "x": 0.74,
-        "pose": "plead",
-        "mood": "love"
        }
       ],
       "on": "button",
-      "bg": "toon_gtvroom"
+      "bg": "toon_gtvbad2"
      }
     ]
    },

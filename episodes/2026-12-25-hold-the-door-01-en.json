@@ -54,9 +54,10 @@
        {
         "type": "mascot",
         "who": "earl",
-        "x": 0.42,
+        "x": 0.5,
         "pose": "point",
-        "mood": "happy"
+        "mood": "happy",
+        "holds": true
        }
       ],
       "on": "door",
@@ -71,11 +72,12 @@
         "who": "earl",
         "x": 0.42,
         "pose": "recoil",
-        "mood": "shock"
+        "mood": "shock",
+        "holds": true
        }
       ],
       "on": "far",
-      "bg": "toon_dorfar"
+      "bg": "toon_dorfar1"
      }
     ]
    },
@@ -107,7 +109,8 @@
        }
       ],
       "on": "sees",
-      "bg": "toon_dorfar"
+      "bg": "toon_dorsees",
+      "insert": "actor"
      },
      {
       "head": "NOW HE HAS",
@@ -134,7 +137,8 @@
         "who": "earl",
         "x": 0.42,
         "pose": "open_door",
-        "mood": "sad"
+        "mood": "sad",
+        "holds": true
        }
       ],
       "on": "go",
@@ -165,7 +169,8 @@
         "who": "earl",
         "x": 0.42,
         "pose": "shiver",
-        "mood": "bored"
+        "mood": "bored",
+        "holds": true
        }
       ],
       "on": "dark",
@@ -180,7 +185,8 @@
         "who": "earl",
         "x": 0.42,
         "pose": "shiver",
-        "mood": "sad"
+        "mood": "sad",
+        "holds": true
        }
       ],
       "on": "snowing",
@@ -197,11 +203,12 @@
         "x": 0.42,
         "pose": "open_door",
         "mood": "bored",
-        "hat": "beard"
+        "hat": "beard",
+        "holds": true
        }
       ],
       "on": "beard",
-      "bg": "toon_dorfar"
+      "bg": "toon_dorbeard"
      }
     ]
    }
@@ -226,11 +233,12 @@
         "x": 0.42,
         "pose": "stand",
         "mood": "shock",
-        "hat": "nest"
+        "hat": "nest",
+        "holds": true
        }
       ],
       "on": "bird",
-      "bg": "toon_dorjog"
+      "bg": "toon_dorbird"
      },
      {
       "head": "THIS IS",
@@ -242,11 +250,12 @@
         "x": 0.42,
         "pose": "point",
         "mood": "love",
-        "hat": "nest"
+        "hat": "nest",
+        "holds": true
        }
       ],
       "on": "Kevin",
-      "bg": "toon_dorjog"
+      "bg": "toon_dorbird"
      }
     ]
    },
@@ -274,7 +283,8 @@
         "x": 0.44,
         "pose": "stand",
         "mood": "love",
-        "hat": "beard"
+        "hat": "beard",
+        "holds": true
        },
        {
         "type": "mascot",
@@ -299,7 +309,8 @@
         "x": 0.44,
         "pose": "shrug",
         "mood": "sad",
-        "hat": "beard"
+        "hat": "beard",
+        "holds": true
        },
        {
         "type": "mascot",
@@ -323,7 +334,8 @@
         "x": 0.44,
         "pose": "facepalm",
         "mood": "sad",
-        "hat": "beard"
+        "hat": "beard",
+        "holds": true
        }
       ],
       "on": "can't",
@@ -339,11 +351,12 @@
         "x": 0.42,
         "pose": "point",
         "mood": "angry",
-        "hat": "beard"
+        "hat": "beard",
+        "holds": true
        }
       ],
       "on": "jogging",
-      "bg": "toon_dorjog"
+      "bg": "toon_dorjog2"
      }
     ]
    }
@@ -412,7 +425,8 @@
         "x": 0.42,
         "pose": "cheer",
         "mood": "cry",
-        "hat": "nest"
+        "hat": "nest",
+        "holds": true
        },
        {
         "type": "mascot",
@@ -435,7 +449,8 @@
         "x": 0.42,
         "pose": "stand",
         "mood": "love",
-        "hat": "nest"
+        "hat": "nest",
+        "holds": true
        },
        {
         "type": "mascot",
@@ -459,7 +474,8 @@
         "pose": "stand",
         "mood": "shock",
         "hat": "nest",
-        "take": "jaw_drop"
+        "take": "jaw_drop",
+        "holds": true
        },
        {
         "type": "mascot",
@@ -499,7 +515,7 @@
        }
       ],
       "on": "finally",
-      "bg": "toon_dorend"
+      "bg": "toon_dorshut"
      },
      {
       "head": "ACROSS THE",
@@ -515,7 +531,7 @@
        }
       ],
       "on": "way",
-      "bg": "toon_dorfar"
+      "bg": "toon_dorfar1"
      },
      {
       "head": "SOMEBODY",
@@ -531,7 +547,8 @@
        }
       ],
       "on": "waves",
-      "bg": "toon_dorfar"
+      "bg": "toon_dorwave",
+      "nudge": false
      }
     ]
    },
