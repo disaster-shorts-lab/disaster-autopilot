@@ -88,6 +88,12 @@ export function beerMug(k: O, g0: O) {
   const h = k.mesh(new THREE.TorusGeometry(0.036, 0.0095, 10, 22, PI * 1.1), 0xdfeef6, 0.062, -0.015, 0, 0.009, g); h.rotation.z = -PI * 0.55; [[0, 0.062, 0.036], [-0.034, 0.055, 0.028], [0.036, 0.055, 0.027], [0.012, 0.058, 0.04], [-0.02, 0.05, 0.044], [0.03, 0.046, 0.04]].forEach(([x, y, z], i) => k.ball(0.029 - 0.002 * (i % 3), 0xfffaf0, x, y, z * (i ? 1 : 0), g)); k.ball(0.014, 0xfffaf0, -0.042, 0.022, 0.044, g).scale.y = 1.6;
 }
 
+/** Galleta con pepitas: borde irregular, grietas y chocolate de distintos tamaños. */
+export function cookieBig(k: O, g0: O) {
+  const g = k.group(0, 0, 0, g0), P: [number, number, number][] = Array.from({ length: 14 }, (_, i) => { const a = (i / 14) * PI * 2, r = 0.08 + 0.004 * Math.sin(i * 2.7); return [Math.cos(a) * r, Math.sin(a) * r, 0.012]; }); cut(k, g, P, 0.026, 0xd69a52, 0, 0, 0, 0.012);
+  [[-0.036, 0.026, 0.0135], [0.032, 0.036, 0.0115], [0.004, -0.002, 0.0145], [-0.03, -0.034, 0.0105], [0.04, -0.022, 0.0125], [0.006, -0.054, 0.009], [-0.002, 0.056, 0.009], [-0.058, -0.004, 0.008]].forEach(([x, y, r]) => { const c = k.ball(r, 0x4a2814, x, y, 0.012, g); c.scale.z = 0.6; }); [[-0.012, 0.03, 0.5], [0.024, 0.008, -0.7], [-0.044, -0.018, 1.2], [0.022, -0.04, 0.3]].forEach(([x, y, r]) => { const l = painted(k.box(0.017, 0.0032, 0.003, 0xb07a34, x, y, 0.0135, 0.001, g)); l.rotation.z = r; });
+}
+
 // ------------------------------------------------------------------ qué lleva, según lo que dice la frase
 type Rule = [RegExp, string];
 const EAT: Rule[] = [[/\bfruit ?cakes?\b/, "fruitcake"], [/\bcookies?\b/, "cookie"], [/\bpizzas?\b/, "pizza_slice"], [/\b(?:do(?:ugh)?nuts?)\b/, "donut"], [/\bhot ?dogs?\b|\bcorn ?dogs?\b/, "hotdog"], [/\b(?:tacos?|burritos?)\b/, "taco"], [/\bfries\b/, "fries"], [/\bnachos?\b|\btortilla chips?\b|\bsalsa\b|\bguac(?:amole)?\b/, "nacho"], [/\bpop ?corn\b/, "popcorn"], [/\bice ?creams?\b|\bsundaes?\b/, "ice_cream"],

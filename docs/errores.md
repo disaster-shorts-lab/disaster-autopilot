@@ -241,3 +241,5 @@ vídeo por bueno, repasar la lista entera.
 | 25-12 | Comiendo de un cubo o un plato, la mano libre bajaba a la cadera entre bocados y el trozo aparecía allí, en el aire; de lado, el brazo tapaba la comida | `Eating.eatFrom` (del plato a la boca y vuelta, con el cubierto a la vista); `test_del_plato_a_la_boca` |
 | 25-12 | «DAY SIX» en el titular y MON en la hoja del calendario | `InfoScene.calendarPages`; `test_el_calendario_lleva_el_dia_de_la_frase` |
 | 25-12 | Lo que se pone y se quita del decorado (la colcha abultada) contaba, escondido, en las medidas de la cama y descolocaba los cuadros de la pared | se quita del árbol (`bedTuck` … `removeFromParent`); `test_en_la_cama…` |
+| 25-12 | «MISTER WHISKERS»: el cartel de la mano, a un lado y en alto, se cortaba con el borde («WH») | `SIGN_HELD` + `holdBoth`; `test_el_cartel_va_con_las_dos_manos…` |
+| 25-12 | El jarrón que se rompe era una pila de cubos azules; llovían cilindros lisos; la tele de al lado, una caja marrón con una placa azul; la mitad de los objetos de mano, cajas | `Smash.ts`, `Falling.ts`, `TvSet.ts`, `HandGear.ts`; `test_cosas_dibujadas_25dic` |

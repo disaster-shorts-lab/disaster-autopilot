@@ -80,7 +80,7 @@ export function punchIn(c: THREE.PerspectiveCamera, actors: Mark[], heightM: num
  *  tirón; en el tercio de abajo seguía habiendo solo suelo. En una serie se corta a otro tamaño: del plano general, al del personaje de medio cuerpo; y si hay dos, a la cara
  *  del que reacciona. `closeOn` centra a uno, con la coronilla justo debajo del titular. */
 export const CLOSE_ONE = 1.68, SINGLE_MIN = 1.75, SINGLE_MAX = 2.6, CLOSE_TOP = 662;
-const headOf = (root: THREE.Object3D): THREE.Object3D | null => { let h: THREE.Object3D | null = null; root.traverse((o) => { if (!h && o.userData.head) h = o; }); return h; };
+export const headOf = (root: THREE.Object3D): THREE.Object3D | null => { let h: THREE.Object3D | null = null; root.traverse((o) => { if (!h && o.userData.head) h = o; }); return h; };
 /** Cabeza en pantalla, en reposo: centro (NDC), media anchura y coronilla (px). */
 export function headAt(c: THREE.PerspectiveCamera, root: THREE.Object3D, screenH = 1920): { u: number; r: number; top: number } | null {
   const h = headOf(root); if (!h) return null; return atRest(root, () => { h.updateWorldMatrix(true, true); const s = h.getWorldScale(new THREE.Vector3()).x, p = h.localToWorld(new THREE.Vector3(0, 0.26, 0)), u = p.clone().project(c).x, right = new THREE.Vector3(1, 0, 0).applyQuaternion(c.quaternion);

@@ -275,7 +275,7 @@ export function buildSpeed(scene: THREE.Scene, root: THREE.Object3D, n = 9) {
 
 /** Cosas que se rompen (campo del beat `smash`): sobre una mesita al lado del protagonista; a los 0,25 s salta en pedazos que caen y rebotan
  *  (cálculo cerrado por tiempo: el mismo fotograma sale siempre igual). */
-export const SMASHES = ["vase", "tv", "cake", "plate"] as const;
+export const SMASHES = ["vase", "tv", "cake", "plate", "piggy", "lamp"] as const;
 export const SMASH_AT = 0.25;
 export function buildSmash(scene: THREE.Scene, kind: string) {
   const g = new THREE.Group(); g.visible = false; g.userData.air = true; scene.add(g);

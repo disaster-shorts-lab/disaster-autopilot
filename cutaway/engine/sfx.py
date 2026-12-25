@@ -572,7 +572,7 @@ def step_times(pose: str, stop: float, h: dict | None = None, dur: float = 0.0) 
 
 
 STEP_HZ = {"walk": 2.5, "run": 3.8}   # pasos por segundo = cadencia de Toon3D (WALK_K 6,0 y 3,5 rad/m a 1,3 y 3,4 m/s; 21-12-2026)
-DROP_SFX = {"boxes": "box", "presents": "box", "pizza": "box", "balls": "ball", "cans": "ball"}
+DROP_SFX = {"boxes": "box", "presents": "box", "pizza": "box", "balls": "ball", "cans": "ball", "suitcases": "box"}
 
 
 def _hero(b: dict) -> dict:

@@ -1048,7 +1048,7 @@ def _channel_humor_rules(ep: dict, errs: list[str], ch: dict | None = None) -> N
         errs.append(f"channel.json: humor.secondary necesita character construido ({sorted(SECONDARIES)}) y voice")
 
 
-DROPS = {"boxes", "cans", "balls", "presents", "money", "pizza", "tp", "samples", "suitcases", "fries", "drumsticks"}   # = Toon3D.tsx DROPS (caídas con física, 18-12-2026)
+DROPS = {"boxes", "cans", "balls", "presents", "money", "pizza", "tp", "samples", "suitcases", "fries", "drumsticks", "donuts", "burgers", "tacos", "hotdogs", "cookies", "sandwiches"}   # = Toon3D.tsx DROPS (caídas con física, 18-12-2026)
 
 
 def _drop_rules(ep: dict, errs: list[str]) -> None:
@@ -1168,7 +1168,7 @@ FX = ("fireworks", "boom", "zap", "hearts", "notes", "zzz", "cash", "clones", "s
 LINES = ("speed", "focus")
 HATS = ("cowboy", "chef", "party", "helmet", "grad", "sunglasses", "santa", "armor", "crown", "beard", "nest", "veil", "headset", "captain", "mail", "army", "army2")   # = Cartoon.HATS   # = Cartoon.TAKES
 RIDES = ("cart", "scooter", "bumper", "golf", "truck", "bar", "table", "chimney", "jetski", "trashcan", "clothes", "clothes_big", "clothes_belt", "clothes_car")   # = Cartoon.RIDES
-SMASHES = ("vase", "tv", "cake", "plate")   # = Cartoon.SMASHES
+SMASHES = ("vase", "tv", "cake", "plate", "piggy", "lamp")   # = Cartoon.SMASHES
 
 
 def _look_rules(ep: dict, errs: list[str]) -> None:

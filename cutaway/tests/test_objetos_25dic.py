@@ -37,7 +37,7 @@ def test_el_movil_se_ve_en_la_mano_y_en_la_oreja():
 
 def test_la_cana_y_la_red_van_hacia_fuera_y_lo_que_cuelga_cuelga():
     s, h, g = read("Toon3D.tsx"), read("HandProps.ts"), read("Gestures.ts")
-    assert s.count("A === LA ? -1 : 1)") == 3 and "HP.fishingRod(k, fishing_rod, sd)" in s and "HP.catchNet(k, catch_net, sd)" in s
+    assert s.count("A === LA ? -1 : 1)") == 3 and "HP.fishingRod(k, o, sd)" in read("HandThings.ts") and "HP.catchNet(k, o, sd)" in read("HandThings.ts")
     assert h.count("g.scale.x = sd") == 2
     follow = re.search(r"FOLLOW_HAND = new Set\(\[(.*?)\]\)", s, re.S).group(1)
     low = re.search(r"HANG_LOW = new Set\(\[(.*?)\]\)", g, re.S).group(1)
@@ -88,7 +88,7 @@ def test_lo_que_nombra_la_frase_existe():
     """Todo lo que puede salir de `propFromText` y los alias son objetos de verdad, y con dos en plano no se corta a la mano."""
     s, f, b = read("Toon3D.tsx"), read("FoodProps.ts"), read("Body.ts")
     have = set(re.findall(r'"([a-z0-9_]+)"', re.search(r"COMMON_PROPS = \[(.*?)\]", s, re.S).group(1)))
-    out = set(re.findall(r"const out = \{(.*?)\};", s, re.S)[-1].replace("cup: solo", "cup").replace(" ", "").split(","))
+    out = set(re.findall(r"\b([a-z_]+): t\(", read("HandThings.ts")))
     named = set(re.findall(r'/, "([a-z_]+)"\]', f))
     assert len(named) > 25 and named <= have, named - have
     assert set(re.findall(r': "([a-z_]+)"', re.search(r"SAME_PROP[^=]*= \{(.*?)\}", b).group(1))) <= have
