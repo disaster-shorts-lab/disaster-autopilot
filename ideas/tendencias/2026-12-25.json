@@ -1,0 +1,45 @@
+{
+ "date": "2026-12-25",
+ "trends": [
+  "nfl games",
+  "fantasy football rankings",
+  "los angeles dodgers",
+  "nba schedule today",
+  "christmas music christmas songs",
+  "nba starting lineups",
+  "gatto",
+  "nieve",
+  "harlan coben netflix thriller comparison"
+ ],
+ "ideas": [
+  {
+   "title": "POV: You treat your life like a Fantasy Football draft",
+   "premise": "Earl decides to manage his family and neighbors using a professional sports analytics app, leading to 'roster moves' that destroy his social life.",
+   "cold_open": "Your performance metrics are down, honey!",
+   "beats": [
+    "Earl 'trades' his wife to the neighbors in exchange for a premium lawnmower and a 'first-round pick' on a future barbecue invite.",
+    "He puts his golden retriever on the 'injured reserve' list because it didn't bark enough at the mailman.",
+    "He tries to draft a local squirrel as a 'sleepy breakout star' for his pest control department.",
+    "Earl holds a televised press conference in his driveway to announce he is 'firing' his best friend for low-effort text replies.",
+    "He ends up sleeping in a cardboard box because he traded his mortgage for a 'highly-touted' rookie toaster."
+   ],
+   "trend": "fantasy football rankings",
+   "source": "google-trends-us · gemini/gemini-3-flash-preview"
+  },
+  {
+   "title": "What if Christmas Music was strictly Heavy Metal?",
+   "premise": "Sick of retail pop, Earl starts a movement to make 'Extreme Metal' the only legal genre for the holiday season.",
+   "cold_open": "Silent Night? More like Screaming Night!",
+   "beats": [
+    "Earl replaces the gentle church choir with a band of guys in spikes called 'Satan’s Reindeer.'",
+    "He tries to 'mosh' while hanging ornaments, resulting in the total destruction of his living room and several heirlooms.",
+    "The neighborhood kids start crying when the 'Metal Santa' arrives on a motorcycle fueled by 'zaza' fumes.",
+    "Earl gets arrested for noise complaints but argues he is just 'spreading the joy of the riff' to the elderly.",
+    "The judge sentences Earl to 48 hours of listening to nothing but 'All I Want for Christmas is You' on a loop.",
+    "Ending: Earl's head explodes like a Gallagher watermelon when he hears the first bell chime of the pop song."
+   ],
+   "trend": "christmas music christmas songs",
+   "source": "google-trends-us · gemini/gemini-3-flash-preview"
+  }
+ ]
+}
