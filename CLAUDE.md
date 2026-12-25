@@ -456,7 +456,7 @@ ciclo nuevo. Cualquier sesión que mejore el motor a mano: mira el candado antes
   protagonistas con cartel sobre los hombros, para los guiones de dos bandos) y `"glance": "left|right|up|down|cam"`.
 - **Segunda tanda visual** (Luis, 19-12-2026 19:14: «mete todo»; `Cartoon.ts`, control `validate._look_rules`). Solas: estela de velocidad al
   correr (3 copias, polvo al arrancar y remolino en las piernas), nube de humo «¡puf!» al cambiar de traje y en el `transform` de `powerup`,
-  cámara en mano (pánico, huir, sustos), cambio de enfoque al que habla con dos personajes, y boca según el sonido (O, E, M, A; `Speech.visemeAt`).
+  cámara en mano (pánico, huir, sustos), cambio de enfoque al que habla con dos personajes, y boca según el sonido (desde el 26-12, doce formas medidas en la voz: `lips.track`, NORMAS §22; `Speech.visemeAt` queda para las vistas previas sin voz).
   En la mascota: `"take": "eyes_pop|jaw_drop|steam|heart_eyes|money_eyes|flat"` (reacciones extremas; `flat` = aplastado como una tortita y
   vuelve con «boing»), `"ride": "cart|scooter|bumper|golf"` (va dentro del vehículo y se mueve con walk/run/path; `chimney` = atascado en una chimenea de ladrillo hasta la cintura, 23-12-2026) y `"sign": "TEXTO"` (cartel
   en la mano, ≤ 18). En el beat: `"slowmo": true` (acción a 1/4 con la cámara girando; no con freeze), `"smash": "vase|tv|cake|plate|piggy|lamp"` (se

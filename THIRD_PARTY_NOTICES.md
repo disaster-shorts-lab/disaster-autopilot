@@ -13,6 +13,10 @@
 - Fuentes en `cutaway/render/public/fonts/`: Anton, Bitter, Crimson Text (SIL Open Font License 1.1, ver `OFL-*.txt`);
   DejaVu Sans Mono (licencia libre de Bitstream Vera / DejaVu, ver `LICENSE-DejaVu.txt`).
 
+## Añadidos el 26-12-2026
+- **CMUdict 0.7b** (Carnegie Mellon University, licencia BSD de 2 cláusulas) — https://github.com/cmusphinx/cmudict — pronunciación del inglés para la boca de los personajes: `cutaway/engine/data/cmudict.gz`
+  (aviso completo en `cutaway/engine/data/README.md`).
+
 ## Añadidos el 12-12-2026
 - **librosa** (ISC) — https://github.com/librosa/librosa — ritmo del audio en `cutaway/engine/beats.py`.
 - **Rapier** (`@dimforge/rapier3d-compat`, Apache-2.0, Dimforge) — https://github.com/dimforge/rapier.js — física 3D en

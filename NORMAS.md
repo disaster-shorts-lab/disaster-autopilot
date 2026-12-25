@@ -213,7 +213,7 @@ Registro de mejoras y su estado: documento «Registro de mejoras» del proyecto 
   `santa_couch`, un objeto con cara) se lo hace a él: el plano empieza con el protagonista ya a su lado. `shake` es sacudirle por los hombros.
 - **Ponerse el sombrero**: si la frase dice «put on the hat», «try on», «crown you»… y la mascota lleva `hat`, se lo pone con las dos manos delante de la cámara
   y luego hace el gesto del beat. En los beats siguientes, el mismo `hat` y ya está puesto.
-- **La boca de un gesto manda** sobre la del narrador: gritando o riéndose no se cierra a media palabra.
+- **La boca de un gesto manda** sobre la del narrador cuando el gesto es la boca: gritando, riéndose o bostezando no se cierra a media palabra (los demás gestos, §22).
 - **Cartel de tienda en dos renglones**: si el nombre es largo, el del kit lo parte solo («THE PRIZE / TEAM») cuando así se lee más grande.
 - **Nada le sale de la cabeza** (24-12-2026, `polesOf`): la farola, el mástil o el poste que en ese plano queda justo detrás de su cabeza no sale en ese plano.
 - **Los animales, con su cabeza** (24-12-2026, `headsIn`): al que el borde del cuadro le corta la cabeza se le da la vuelta para que asome y mire; si ahí no cabe, no sale.
@@ -548,3 +548,16 @@ Todo esto sale solo en los vídeos de humor con `"music": "comedy"`; el guion so
 - **Mezcla** (`mixdown.py`): voz −16 LUFS con más presencia y las eses sujetas; la música baja 4,5 dB cuando se habla y vuelve en las pausas; efectos fuertes 6,5 dB por debajo de la voz; ambiente, unos 22. **Cada palabra saca 7 dB a todo lo demás en el altavoz del móvil**: si un golpe la tapa, baja justo ahí (`protect`; sale en el registro
   como `clear`). Todo
   a −14 LUFS con tope de −1,6 dB. Los sonidos se comprueban a ciegas con el oído de Gemini (`oido.py`: `--places`, `--stings`, `--music`, `--bank`, `--ab antes.mp3 ahora.mp3`), que Claude no oye.
+
+## 22. Cómo hablan y cómo se mueven al hablar (26-12-2026, Luis: «haz todos los arreglos que puedas»; automático)
+- **La boca sigue el sonido, no las letras** (`lips.track`): cada palabra se lee como se pronuncia («enough» acaba en F, «phone» empieza en F, «911» es «nine hundred eleven») y cada sonido se coloca donde de verdad suena en la voz.
+  Doce bocas dibujadas (`ClaySpeech.LIPS`) más los labios apretados de la M, la B y la P: dientes en el labio (F, V), lengua entre los dientes (TH), lengua arriba (L), dientes juntos (S, T, D, N), morro (W, U, O)…
+  Los labios se cierran siempre en una M, una B o una P, y ninguna boca de vocal dura un solo fotograma. Lo que va con pitido no se puede leer en los labios.
+- **El cuerpo marca las palabras fuertes de la voz** (`accents`): se eligen por volumen, por lo que dura la palabra, por ir en amarillo en el titular y por cerrar la frase; una cada medio segundo largo como mucho. Ahí caen el
+  asentimiento, las cejas, el hundirse del cuerpo y las manos (las manos, solo en las muy fuertes). Con anticipación, pasada y asentado, como en los dibujos (`Natural.accentCurve`).
+- **Quien escucha reacciona**: asiente o ladea la cabeza un pelo después de la palabra fuerte del otro (`Natural.hearNod`).
+- **El gesto solo manda en la boca si el gesto ES la boca**: gritar, reírse, bostezar, roncar y comer. Celebrando o señalando, manda la voz.
+- **Un parpadeo, no dos seguidos**: el del final de la frase quita el del azar que caiga a menos de medio segundo.
+- **Enseñar lo que lleva en la mano (`cam: "prop"`) es enseñar su cara y la cosa, las dos enteras** (`Framing.thingAndFace`), entre el titular y los subtítulos. Nunca media cara cortada por el borde.
+- **Un objeto de mano que no existe se rechaza al validar** (antes salía la mano vacía). La lista: `python3 -m cutaway.engine.catalogo`.
+- **Lo que se enseña de cerca tiene que estar dibujado para verse de cerca**: con su canto, sus tornillos, su botón. Un disco con dos bolas vale para la pared del fondo, no para un `insert`.
