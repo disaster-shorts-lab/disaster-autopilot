@@ -2,6 +2,7 @@
 import json
 import re
 import subprocess
+from .test_grupos_25dic import needs_node
 from pathlib import Path
 
 from cutaway.engine import transitions as T, validate
@@ -95,6 +96,7 @@ def test_variety_inside_one_video():
         assert all(len(set(trs[k:k + 3])) == 3 for k in range(len(trs) - 2)), trs
 
 
+@needs_node
 def test_scenes_are_never_drawn_twice_without_need():
     """Las que tapan la pantalla no tienen las dos escenas montadas a la vez; los barridos, sí, y estiradas lo que hace falta para que no asome el negro entre ellas."""
     out = subprocess.run(["node", "--input-type=module", "-e", """
