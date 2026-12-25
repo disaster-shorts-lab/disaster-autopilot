@@ -45,6 +45,7 @@ import { canHoldBoth, holdBoth } from "./Hold2";
 import { planeSeat } from "./Pieces6";
 import { dressFig, FIG_LIVE, figSpec, figState, type FigInfo } from "./FigureCast";
 import { dressStage, filmArm, readArms, STAGE_PROP, stageArms, stageDo, stageHands, stageItem, stageSpec } from "./StageCast";
+import { CAR_ACT, carSpec, dressCar } from "./CaricatureCast";
 import { celOutfits } from "./Outfits";
 import { celRide, gripRide, RIM, type Ride } from "./Rides";
 import { carryOffset, FALL_AT, FREE_HANDS, handTo, handWorld, HOP_W, JAB_T0, jabHit, mouthFor, POLE_GRIP, rocked, SHOVE_AT, SNEAK_W, SOLO, SPEAK_POSES, SPEAK_PROPS } from "./Gestures";
@@ -4548,7 +4549,7 @@ function buildGary3D(k: Kit) {
 type FamSpec = { h: number; skin: number; top: number; top2?: number; bottom: number; skirt?: boolean; shoes: number; belly: number;
   hair: "bald" | "bun" | "spiky" | "ponytail" | "long" | "short" | "crop"; hairC: number; glasses?: boolean; stache?: number; lashes?: boolean; lips?: string;
   pearls?: boolean; hoodie?: boolean; suspenders?: number; earrings?: number; santa?: boolean 
-  hat?: "police" | "cap" | "none"; hatC?: number; badge?: boolean; tie?: number; coat?: number; apron?: number; tag?: boolean; steth?: boolean; swat?: boolean; stripe?: number; long?: boolean; beard?: number; gown?: boolean };
+  hat?: "police" | "cap" | "cap_back" | "none"; hatC?: number; tank?: boolean; badge?: boolean; tie?: number; coat?: number; apron?: number; tag?: boolean; steth?: boolean; swat?: boolean; stripe?: number; long?: boolean; beard?: number; gown?: boolean };
 /** Quien lleva velo va de novia (25-12-2026, «you get married at the door»: salía con velo, blusa roja y falda negra): la misma persona, de blanco y con falda hasta los pies. */
 export const brideOf = (f: FamSpec): FamSpec => ({ ...f, top: 0xffffff, top2: undefined, bottom: 0xffffff, coat: undefined, apron: undefined, hoodie: false, tag: false, skirt: true, gown: true, shoes: 0xf4f4f2 });
 export const FAMILY: Record<string, FamSpec> = {
@@ -4667,7 +4668,7 @@ function buildFamily3D(k: Kit, who: string, spec?: FamSpec, bare = false) {   //
   else if (sp.pearls) for (let i = 0; i < 9; i++) { const a = Math.PI * (0.15 + 0.7 * (i / 8)); k.ball(0.018, 0xf6f2e8, Math.cos(a) * 0.12, 0.62 - Math.sin(a) * 0.06, 0.12, torso); }
   // con chaqueta, bata o rebeca la manga es la de esa prenda, y larga (24-12-2026: el jefe llevaba traje con mangas cortas blancas)
   const over = has("cel_look") && V2 && !sp.badge && !sp.hoodie && !sp.suspenders ? sp.coat ?? sp.top2 : undefined;
-  const arm = (x: number) => { if (over !== undefined) return clayArm(k, torso, x * sp.belly, 0.6, .29, over, over, SK); if (has("clay_depth")) return clayArm(k, torso, x * sp.belly, 0.6, .29, sp.top, sp.hoodie || sp.santa ? sp.top : SK, sp.santa ? 0xf6f6f2 : SK);   // acabado de Codex (norma)
+  const arm = (x: number) => { if (over !== undefined) return clayArm(k, torso, x * sp.belly, 0.6, .29, over, over, SK); if (has("clay_depth")) return clayArm(k, torso, x * sp.belly, 0.6, .29, sp.tank ? SK : sp.top, sp.hoodie || sp.santa ? sp.top : SK, sp.santa ? 0xf6f6f2 : SK);   // acabado de Codex (norma)
     const sh = k.group(x * sp.belly, 0.6, 0, torso); k.cyl(0.065, 0.06, 0.14, sp.top, 0, -0.06, 0, sh); k.cyl(0.05, 0.047, 0.2, sp.hoodie ? sp.top : SK, 0, -0.18, 0, sh);
     const el = k.group(0, -0.29, 0, sh); k.cyl(0.047, 0.043, 0.27, sp.hoodie ? sp.top : SK, 0, -0.135, 0, el); const hand = k.ball(0.062, SK, 0, -0.29, 0, el); return { sh, el, hand }; };
   const LA = arm(BODY2 ? -0.3 : -0.27), RA = arm(BODY2 ? 0.3 : 0.27);
@@ -4691,10 +4692,10 @@ function buildFamily3D(k: Kit, who: string, spec?: FamSpec, bare = false) {   //
   const fc = document.createElement("canvas"); fc.width = 256; fc.height = 256; const fx = fc.getContext("2d")!; const ft = new THREE.CanvasTexture(fc); ft.colorSpace = THREE.SRGBColorSpace;
   if (sp.santa) { santaBeard(k, head, [0.27, 0.2835, 0.2592], 0.3, 0.24, 0.285); santaHat(k, head, 0.52, 0.285); }   // barba blanca de algodón que baja al pecho, bigote y gorro con borla
   if (sp.swat) swatGear(k, head, torso, TF, [0.27, 0.2835, 0.2592], 0.3, (w, h) => { const l = label(k, ["SWAT"], w, h, "#2c313c", "#ffffff", 0, 0, 0); l.removeFromParent(); return l; });
-  if (sp.hat === "cap") {   // gorra de béisbol (grupos: la rueda de reconocimiento, aficionados)
+  if (sp.hat === "cap" || sp.hat === "cap_back") {   // gorra de béisbol (grupos: la rueda de reconocimiento, aficionados); `cap_back`, con la visera por detrás
     const hc = sp.hatC ?? 0xd02a2a;
     k.mesh(new THREE.SphereGeometry(0.312, 24, 12, 0, Math.PI * 2, 0, Math.PI * 0.46), hc, 0, 0.4, -0.01, 0.026, head).scale.set(1, 0.92, 0.98);
-    bill(k, 0.45, 0.23, shade(hc, 0.9), 0, 0.455, 0.19, head).rotation.x = 0.05;
+    const bl = bill(k, 0.45, 0.23, shade(hc, 0.9), 0, 0.455, sp.hat === "cap" ? 0.19 : -0.2, head); if (sp.hat === "cap") bl.rotation.x = 0.05; else bl.rotation.set(0.25, Math.PI, 0);
   }
   if (sp.hat === "police") policeCap(k, head, 0.5, 0.292, sp.hatC ?? 0x1a2444, T(0xf2c84a, 0.2), (g) => { bill(k, 0.44, 0.2, 0x15151b, 0, 0.0, 0.2, g, 0.032, 0.022).rotation.x = 0.3; });   // gorra de plato con visera y placa
   const eyes = V2 ? { x: 92, y: 110, rx: 24, ry: 27, iris: sp.lashes ? "#5a7a4a" : "#475465", brow: "#" + sp.hairC.toString(16).padStart(6, "0"), thickness: 11 }
@@ -5055,7 +5056,18 @@ export const CARICATURES: Record<string, CarSpec> = {
   florida: { belly: 0.55, w: 1.15, h: 1.0, skin: 0xf08a70, shirt: 0xff7a3a, shirt2: 0x3ad06a, pants: 0x3a6ab0, shorts: true, shoes: 0xffd23a, hat: "none", hair: 0x8a5a2a, mullet: true, shades: true, prop: "cup", mode: "sway" },
   influencer: { belly: 0.34, w: 1.0, h: 1.05, skin: 0xe8c0a0, shirt: 0xff7ab4, pants: 0xf4f4f2, shoes: 0xf4f4f2, hair: 0x2a1a10, hat: "none", shades: true, prop: "selfie", mode: "sway" },
 };
-export function buildCaricature(k: Kit, type: string, tint?: number) {
+/** Las mismas caricaturas, con el cuerpo, la cara y las manos del reparto (CaricatureCast.ts). */
+function castCaricature(k: Kit, type: string, tint?: number) {
+  const sp = carSpec(type, tint) as FamSpec, m = buildFamily3D(k, "crowd", sp), A = CAR_ACT[type] ?? CAR_ACT.tourist; dressCar(k, m, type, sp); m.root.userData.air = true; m.root.userData.celActor = true;
+  Object.entries(m.props).forEach(([q, o]) => { if (q !== A.prop) { o.removeFromParent(); delete m.props[q]; } });
+  const pose = (t0: number, X: number, Z: number, side: number, ph: number) => {
+    const t = t0 + ph, p = { fx: 0.5, pose: A.pose, mood: A.mood, bt: t0 + 3, from: "stand", prop: A.prop, turn: -side * 0.3 } as Person3D;
+    headsBack(m.root); m.pose(p, t, A.talk ? Math.max(0, Math.sin(t * 9) * Math.sin(t * 2.3)) : 0, X, Z); cartoonPass(m.root, p, t, rigFor); if (A.hat) hatPass(m.root, A.hat, 9); uprightProps(m.root, t); m.root.visible = true;
+  };
+  return { root: m.root, pose };
+}
+export function buildCaricature(k: Kit, type: string, tint?: number): { root: THREE.Object3D; pose: (t: number, X: number, Z: number, side: number, ph: number) => void } {
+  if (has("cel_look") && has("cast_v2")) return castCaricature(k, type, tint);
   const sp = { ...(CARICATURES[type] ?? CARICATURES.tourist) }; if (tint !== undefined) { sp.shirt = tint; if (sp.paint !== undefined) sp.paint = tint; }
   const root = k.group(0, 0, 0); root.userData.air = true; const body = k.group(0, 0, 0, root);
   const legC = sp.shorts ? sp.skin : sp.pants, hipY = 0.62;
@@ -6157,6 +6169,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ lapse, punch, lowTitle, name, t: t
     if (dropSet) { dropSet.g.visible = !!drop; if (drop) dropSet.step(drop.bt); }
     const cast = [hero?.pole && w1 && !insert ? { X: w1.X, Z: w1.Z - POLE_R } : w1, w2].flatMap(w => w ? [w] : []);
     if (hero?.take === "soul" && hero.pose !== "lie" && w1 && !insert) cast.push({ X: w1.X + soulSide(hero, w1, person2 ? w2 : null) * 1.15, Z: w1.Z - 0.26 });   // y su alma, que flota a su lado
+    if (exOn && w1 && !insert) ex.forEach((q) => { if (q.root.visible) cast.push({ X: q.root.position.x, Z: q.root.position.z }); });   // las caricaturas de los lados, enteras
     if (touched && !insert) cast.push(touched.at);   // a quien toca también entra en el cuadro   // farola: se encuadra la farola entera y la vuelta del cuerpo
     if (sides && hero?.sides && w1 && !hero.pov) [-1, 1].forEach((sd) => cast.push({ X: w1.X + sd * 0.8, Z: w1.Z }));   // los dos bandos entran en plano
     if (stS && stSlots) {   // encuadre de la acción: wide = toda la gente; two = el protagonista y su pareja (o el primer papel)
@@ -6232,7 +6245,14 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ lapse, punch, lowTitle, name, t: t
       const bob = hero.pose === "walk" || hero.pose === "run" ? Math.sin(t * (hero.pose === "run" ? 11 : 7)) : 0;
       pov.R.a.rotation.set(-1.05 - 0.35 * up + 0.08 * bob, 0, 0.16 + 0.3 * up); pov.L.a.rotation.set(-1.05 - 0.08 * bob + 0.05 * Math.sin(t * 2.3), 0, -0.16);
       Object.entries(pov.props).forEach(([kk, o]) => { o.visible = kk === hero!.prop; });
-      pov.g.updateMatrixWorld(true); ([[pov.L, -1], [pov.R, 1]] as const).forEach(([q, sd]) => { const ps = String(hero!.pose), to = sd > 0 && hero!.prop ? "grip" : ps === "point" && sd > 0 ? "point" : ["punch", "clench", "flex", "run"].includes(ps) ? "fist" : ["panic", "cheer", "scream", "recoil", "shrug", "wave"].includes(ps) ? "open" : "soft"; HANDS.get(q.palm)?.pose({ to, life: t }); });
+      pov.g.updateMatrixWorld(true); if (!has("cel_look")) ([[pov.L, -1], [pov.R, 1]] as const).forEach(([q, sd]) => { const ps = String(hero!.pose), to = sd > 0 && hero!.prop ? "grip" : ps === "point" && sd > 0 ? "point" : ["punch", "clench", "flex", "run"].includes(ps) ? "fist" : ["panic", "cheer", "scream", "recoil", "shrug", "wave"].includes(ps) ? "open" : "soft"; HANDS.get(q.palm)?.pose({ to }); });
+      if (has("cel_look")) {   // brazos más de frente (25-12-2026): tan tumbados, de la mano solo se veía un muñón. Codo abajo y fuera, mano arriba y dentro, y cada gesto con su movimiento
+        const ps = String(hero.pose), open2 = ["panic", "cheer", "scream", "recoil", "shrug", "wave"].includes(ps), hit = ps === "punch", V = new THREE.Vector3();
+        ([[pov.L, -1], [pov.R, 1]] as const).forEach(([q, sd]) => { const own = sd > 0, u = own ? up : 0, b2 = sd * bob, jab = hit ? Math.max(0, Math.sin(t * 7 + (own ? 0 : Math.PI))) ** 2 : 0, pt = own && ps === "point" ? Math.min(1, hero!.bt / 0.25) : 0, sh = open2 ? 0.05 * Math.sin(t * 17 + sd) : 0;
+          q.a.position.set(sd * (0.25 - 0.06 * u - 0.05 * pt - (open2 ? 0.09 : 0)), -0.62 + 0.05 * b2 + 0.1 * u + (open2 ? 0.14 : 0) + 0.06 * pt + 0.006 * Math.sin(t * 2.1 + sd), -0.45 - 0.05 * b2 + 0.1 * u - 0.24 * jab - 0.1 * pt);
+          q.a.rotation.set(-0.62 + 0.24 * u + (open2 ? 0.24 : 0) - 0.42 * jab - 0.12 * pt + 0.07 * b2, 0, sd * (open2 ? 0.0 : 0.22 + 0.16 * u - 0.1 * pt) + sh); q.a.updateWorldMatrix(true, true);
+          V.set(open2 ? 0.1 * sd : pt ? -0.2 : -sd, pt ? -1 : -0.15, open2 ? -1 : -0.45).normalize().applyQuaternion(c.quaternion); HANDS.get(q.palm)?.pose({ to: own && hero!.prop ? "grip" : pt ? "point" : hit || ["clench", "flex", "run"].includes(ps) ? "fist" : open2 ? "open" : "soft", life: 0.05 * Math.sin(t * 2.3 + sd), palm: [V.x, V.y, V.z] }); });
+      }
     }
     const haze = atm.update(b.s, weather, tod, !!room, c, t);
     nightKey.update(b.s, tod === "night" && !insert && cast.length > 0, cast.length ? cast.reduce((q, w) => q + w.X, 0) / cast.length : 0, cast.length ? cast.reduce((q, w) => q + w.Z, 0) / cast.length : 0, c, !!room);
