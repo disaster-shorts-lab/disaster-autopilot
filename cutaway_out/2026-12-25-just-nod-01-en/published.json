@@ -15,8 +15,9 @@
     "youtube": {
       "ok": true,
       "via": "direct",
-      "video_id": "djQsS0ZVHj8",
-      "url": "https://youtube.com/shorts/djQsS0ZVHj8"
+      "url": "https://youtube.com/shorts/djQsS0ZVHj8",
+      "post_id": "djQsS0ZVHj8",
+      "privacy": "private"
     }
   },
   "due_at": "2026-12-25T20:30:00.000Z",
