@@ -1,0 +1,85 @@
+{
+  "episode_id": "2026-12-25-scratch-off-dilemma-01-en",
+  "title": "What Would You Do With Someone Else's Winning Ticket?",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.983,
+  "duration_s": 41.97,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 4.93
+    },
+    {
+      "id": "s2",
+      "start_s": 4.93,
+      "seconds": 2.97
+    },
+    {
+      "id": "s3",
+      "start_s": 7.9,
+      "seconds": 5.77
+    },
+    {
+      "id": "s4",
+      "start_s": 13.67,
+      "seconds": 3.37
+    },
+    {
+      "id": "s5",
+      "start_s": 17.03,
+      "seconds": 4.03
+    },
+    {
+      "id": "s6",
+      "start_s": 21.07,
+      "seconds": 3.7
+    },
+    {
+      "id": "s7",
+      "start_s": 24.77,
+      "seconds": 5.77
+    },
+    {
+      "id": "s8",
+      "start_s": 30.53,
+      "seconds": 7.73
+    },
+    {
+      "id": "s9",
+      "start_s": 38.27,
+      "seconds": 3.7
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 0.5,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 80.0,
+      "local_moving_pct": 79.6,
+      "dead_pct": 20.0,
+      "longest_dead_s": 0.5,
+      "moving_area_pct": 11.9,
+      "composition_change_s": 2.0,
+      "hard_cuts": 7
+    },
+    "duration_s": 41.97,
+    "lufs": -14.4,
+    "size_mb": 30.0
+  },
+  "commit": "46f5352b639eda4e43a70c20776acf68258d7f4e",
+  "audio_sync": {
+    "cuts": 8,
+    "on_beat_pct": 75.0,
+    "median_offset_ms": 78
+  }
+}

@@ -1,0 +1,13 @@
+{"ts": "2026-12-25T13:25:04", "event": "episode_valid", "episode": "2026-12-25-scratch-off-dilemma-01-en", "scenes": 9, "words": 115}
+{"ts": "2026-12-25T13:25:04", "event": "voice_models_available", "models": ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]}
+{"ts": "2026-12-25T13:25:17", "event": "voice_done", "engine": "gemini-3.8-flash-tts", "reused": false}
+{"ts": "2026-12-25T13:25:17", "event": "voice_pauses", "before_s": 51.87, "after_s": 40.79, "removed_s": 11.08, "longest_gap_s": 0.46}
+{"ts": "2026-12-25T13:25:17", "event": "voice_paced", "raw_s": 51.87, "tight_s": 40.79, "tempo": 1.011, "wps": 2.82}
+{"ts": "2026-12-25T13:25:25", "event": "subtitles_forced", "match": 0.983, "words": 115}
+{"ts": "2026-12-25T13:25:25", "event": "voice_acted", "duration_s": 41.01}
+{"ts": "2026-12-25T13:25:25", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-25T13:25:25", "event": "timeline", "method": "forced", "duration_s": 41.97, "cuts": [4.93, 7.9, 13.67, 17.03, 21.07, 24.77, 30.53, 38.27]}
+{"ts": "2026-12-25T13:25:27", "event": "sfx_done", "cam_sfx": false, "punch_sfx": false}
+{"ts": "2026-12-25T13:25:27", "event": "payoff", "at": [30.53]}
+{"ts": "2026-12-25T13:55:19", "event": "render_done", "seconds": 1792.1}
+{"ts": "2026-12-25T13:56:54", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 80.0, "local_moving_pct": 79.6, "dead_pct": 20.0, "longest_dead_s": 0.5, "moving_area_pct": 11.9, "composition_change_s": 2.0, "hard_cuts": 7}, "duration_s": 41.97, "lufs": -14.4, "size_mb": 30.0}
