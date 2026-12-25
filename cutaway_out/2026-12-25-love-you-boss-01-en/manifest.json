@@ -1,0 +1,85 @@
+{
+  "episode_id": "2026-12-25-love-you-boss-01-en",
+  "title": "What If You Told Your Boss Love You, Bye?",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 1.0,
+  "duration_s": 36.7,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 3.23
+    },
+    {
+      "id": "s2",
+      "start_s": 3.23,
+      "seconds": 4.3
+    },
+    {
+      "id": "s3",
+      "start_s": 7.53,
+      "seconds": 5.13
+    },
+    {
+      "id": "s4",
+      "start_s": 12.67,
+      "seconds": 2.6
+    },
+    {
+      "id": "s5",
+      "start_s": 15.27,
+      "seconds": 3.53
+    },
+    {
+      "id": "s6",
+      "start_s": 18.8,
+      "seconds": 3.37
+    },
+    {
+      "id": "s7",
+      "start_s": 22.17,
+      "seconds": 5.4
+    },
+    {
+      "id": "s8",
+      "start_s": 27.57,
+      "seconds": 3.93
+    },
+    {
+      "id": "s9",
+      "start_s": 31.5,
+      "seconds": 5.2
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 2.4,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 96.6,
+      "local_moving_pct": 96.5,
+      "dead_pct": 3.4,
+      "longest_dead_s": 0.33,
+      "moving_area_pct": 14.7,
+      "composition_change_s": 1.59,
+      "hard_cuts": 7
+    },
+    "duration_s": 36.7,
+    "lufs": -14.4,
+    "size_mb": 33.6
+  },
+  "commit": "f78ce99e80f16a438fcf52aabcacf3d59f266c2c",
+  "audio_sync": {
+    "cuts": 8,
+    "on_beat_pct": 87.5,
+    "median_offset_ms": 64
+  }
+}

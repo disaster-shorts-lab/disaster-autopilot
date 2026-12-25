@@ -1,0 +1,11 @@
+{"ts": "2026-12-25T08:42:21", "event": "episode_valid", "episode": "2026-12-25-love-you-boss-01-en", "scenes": 9, "words": 110}
+{"ts": "2026-12-25T08:42:21", "event": "voice_models_available", "models": ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]}
+{"ts": "2026-12-25T08:42:34", "event": "voice_done", "engine": "gemini-3.8-flash-tts", "reused": false}
+{"ts": "2026-12-25T08:42:34", "event": "voice_pauses", "before_s": 46.18, "after_s": 35.78, "removed_s": 10.4, "longest_gap_s": 0.46}
+{"ts": "2026-12-25T08:42:34", "event": "voice_paced", "raw_s": 46.18, "tight_s": 35.78, "tempo": 1.0, "wps": 3.07}
+{"ts": "2026-12-25T08:42:44", "event": "subtitles_forced", "match": 1.0, "words": 110}
+{"ts": "2026-12-25T08:42:44", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-25T08:42:44", "event": "timeline", "method": "forced", "duration_s": 36.7, "cuts": [3.23, 7.53, 12.67, 15.27, 18.8, 22.17, 27.57, 31.5]}
+{"ts": "2026-12-25T08:42:47", "event": "sfx_done", "cam_sfx": false, "punch_sfx": false}
+{"ts": "2026-12-25T09:34:48", "event": "render_done", "seconds": 3120.4}
+{"ts": "2026-12-25T09:37:13", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 96.6, "local_moving_pct": 96.5, "dead_pct": 3.4, "longest_dead_s": 0.33, "moving_area_pct": 14.7, "composition_change_s": 1.59, "hard_cuts": 7}, "duration_s": 36.7, "lufs": -14.4, "size_mb": 33.6}
