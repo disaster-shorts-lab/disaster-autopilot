@@ -94,3 +94,19 @@ def test_lo_que_nombra_la_frase_existe():
     assert set(re.findall(r': "([a-z_]+)"', re.search(r"SAME_PROP[^=]*= \{(.*?)\}", b).group(1))) <= have
     assert {"donut", "beer_mug", "steak", "candy_cane"} <= out
     assert "!bigProp && !duoNow && !overlay2d(cur.b)" in read("InfoScene.tsx")
+
+
+@needs_node
+def test_cada_uno_se_sienta_en_lo_que_toca():
+    """«HE BRINGS HIS RECLINER» y salía una sillita de comedor: el asiento es el que nombra la frase o, si no nombra ninguno, el del sitio."""
+    d = _node("""const Q = MOD.SE, M = (c) => new THREE.MeshToonMaterial({ color: c }), box = (o) => new THREE.Box3().setFromObject(o, true), res = { say: [["HE BRINGS HIS RECLINER", "tvroom"], ["YOU SIT", "bar"], ["YOU SIT", "garden"], ["ON YOUR COUCH", "office"], ["YOU SIT", "office"], ["YOU SIT", "classroom"], ["THE NEW KING", "office"], ["A KING SIZE BED", "motel"], ["YOU SIT", "park"]].map(([t, p]) => Q.seatKind(Q.seatNamed(t), "toon_" + p)), crowd: ["park", "office", "tvroom", "backyard"].map((p) => Q.seatKind(undefined, "toon_" + p, true)), kinds: {} };
+for (const k of Q.SEAT_KINDS) { const g = Q.buildSeat(M, k), b = g.userData.back, sit = new THREE.Raycaster(new THREE.Vector3(0, 0.7, 0.04), new THREE.Vector3(0, -1, 0)); g.visible = true; g.updateMatrixWorld(true); const hit = sit.intersectObject(g, true)[0], B = box(g); res.kinds[k] = [hit ? 0.7 - hit.distance : -1, B.min.y, B.max.y, b.position.y, B.max.x - B.min.x]; }
+console.log(JSON.stringify(res));""", 'export * as SE from "./Seats";')
+    assert d["say"] == ["recliner", "stool", "lawn", "armchair", "office", "chair", "throne", "chair", "bench"], d["say"]
+    assert d["crowd"] == ["chair", "office", "chair", "lawn"], d["crowd"]   # en grupo, solo asientos estrechos
+    for k, (top, lo, hi, back, w) in d["kinds"].items():
+        assert 0.36 < top < 0.52, (k, top)   # el culo, a la altura del asiento
+        assert -0.03 < lo < 0.03 and back == 0.74 and w < 1.35, (k, lo, back, w)   # en el suelo, y el respaldo donde lo busca fitSeat
+        assert k in ("stool", "log", "toilet", "beanbag") or hi > 0.9, (k, hi)
+    s = read("InfoScene.tsx")
+    assert "seatSaid = seatNamed(" in s and "kin(st[j].bg, cur.bg); j--) seatSaid" in s   # el sillón sigue siendo el sillón dos frases después

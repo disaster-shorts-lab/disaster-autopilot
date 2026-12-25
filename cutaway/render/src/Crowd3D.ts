@@ -116,7 +116,7 @@ const ACT_POSE: Record<string, [string, string[]]> = {   // acto → pose y cara
   cry: ["stand", ["cry", "cry", "sad", "cry"]],   // «everybody is crying»: antes salían celebrándolo (25-12-2026)
 };
 
-export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3D[], maker?: (i: number, j: number) => Member | null): CrowdObj | null {
+export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3D[], maker?: (i: number, j: number) => Member | null, /** la silla del sitio (Seats.ts) */ chair?: () => THREE.Group): CrowdObj | null {
   const [act0, nTxt, moodTxt] = spec.split(":");   // «acto:cuántos:cara»: la cara del grupo, cuando la historia la pide (25-12-2026: los invitados de una boda salían aburridos)
   if (!(CROWD_ACTS as readonly string[]).includes(act0)) return null;
   const act = ACT_BASE[act0] ?? act0, flee = act0 === "flee";
@@ -127,7 +127,7 @@ export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3
   const n = maker ? Math.min(n0, DETAIL_MAX) : n0;
   const group = new THREE.Group(); group.userData.air = true; group.userData.celExtra = true; scene.add(group);
   const detailed = !!maker && n <= DETAIL_MAX;
-  const people = Array.from({ length: n }, (_, i) => { const p = person(i * 7 + act.length, act === "lineup"); if (!detailed) group.add(p.g); if (act === "sit_around") { p.chair = detailed ? buildSeat(toon) : chairFor(); group.add(p.chair); } if (act0 === "sled") { p.chair = sledFor(i); group.add(p.chair); } return p; });
+  const people = Array.from({ length: n }, (_, i) => { const p = person(i * 7 + act.length, act === "lineup"); if (!detailed) group.add(p.g); if (act === "sit_around") { p.chair = detailed ? chair?.() ?? buildSeat(toon) : chairFor(); group.add(p.chair); } if (act0 === "sled") { p.chair = sledFor(i); group.add(p.chair); } return p; });
   const members = detailed ? Array.from({ length: n }, (_, i) => { const m = maker!(i * 3 + act.length, i); if (m) { m.root.userData.s0 = m.root.scale.x; skip.push(m.root); } return m; }) : [];
   let rooms: THREE.Box3[] = [], solids: THREE.Box3[] = [];
   let boxes: ReturnType<typeof obstacles> | null = null, anchorKey = "", spots: { x: number; z: number; ok: boolean; seat?: boolean; face?: number; table?: boolean; top?: number; chair?: THREE.Object3D; desk?: number }[] = [];

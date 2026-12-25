@@ -275,6 +275,8 @@ function handToFloor(q: BodyParts, A: Arm | undefined, sd: number, fwd: number, 
   w.addScaledVector(f, fwd); w.y = lift; q.torso.worldToLocal(w); handTo(A, w, sd, k, V(0.5, 0, -1));
 }
 export const KNEEL_DROP = 0.345, SIT_DROP_G = 0.3;
+/** De qué manera se sienta esta vez (25-12-2026: contento se sentaba siempre igual, con las manos en las rodillas): va cambiando cada vez que se sienta en el vídeo. */
+const sitWay = (p: GP) => { const q = p as GP & { nth?: number; vs?: number }; return ((q.nth ?? 0) + (q.vs ?? 0)) % 4; };
 export const FALL_AT = 0.38;   // s: cuándo da con la espalda en el suelo (el golpe de sonido va ahí)
 export const WHOLE: Record<string, (h: H, flat?: (knee: THREE.Object3D, ang: number, S: number) => void) => boolean> = {
   /** RESBALÓN: los pies se van, vuela tumbándose de lado (atravesado en pantalla, con la cara al público), rebota dos veces y patalea. */
@@ -311,6 +313,12 @@ export const WHOLE: Record<string, (h: H, flat?: (knee: THREE.Object3D, ang: num
     } else if (mood === "stoned") {   // derretido en la silla
       q.torso.rotation.set(-0.3 + breathe, 0, 0.1 * Math.sin(t * 0.9)); q.head.rotation.x += 0.12; q.head.rotation.z += 0.14 * Math.sin(t * 0.9 - 0.8); legs(q, [-1.38, -0.3, 1.18], [-1.38, 0.3, 1.18]);
       handTo(q.LA, V(-0.28, -0.06, 0.24), -1); if (hold) cup(); else handTo(q.RA, V(0.28, -0.06, 0.24), 1);
+    } else if (sitWay(p) === 1 && !hold) {   // a gusto: echado hacia atrás, las manos detrás de la cabeza y el tobillo sobre la rodilla, moviendo el pie
+      q.torso.rotation.set(-0.24 + breathe, 0.06 * n, 0); q.head.rotation.x += 0.17; legs(q, [-1.5, 0.12, 1.5], [-1.77, 0.32, 0.95 + 0.09 * Math.sin(t * 4.4)]); q.R.hip.rotation.y = -0.72;
+      handTo(q.LA, V(-0.29, 1.0, -0.12), -1, 1, V(1, 0.3, 0.15)); handTo(q.RA, V(0.29, 1.0, -0.12), 1, 1, V(1, 0.3, 0.15));
+    } else if (sitWay(p) === 3 && !hold) {   // embobado: los codos en las rodillas y la barbilla en los puños, balanceando los pies
+      const sw = 0.2 * Math.sin(t * 2.6); q.torso.rotation.set(0.36 + breathe, 0, 0.03 * n); q.head.rotation.x = -0.3 + 0.03 * Math.sin(t * 1.6); q.head.rotation.z += 0.07 * Math.sin(t * 1.1); legs(q, [-1.5, -0.12, 1.5 - Math.max(0, sw)], [-1.5, 0.12, 1.5 - Math.max(0, -sw)]);
+      handTo(q.LA, V(-0.13, 0.62, 0.4), -1, 1, V(0.7, -1, 0.3)); handTo(q.RA, V(0.13, 0.62, 0.4), 1, 1, V(0.7, -1, 0.3));
     } else {   // atento: se inclina hacia quien habla, balancea los pies y gesticula
       const sw = 0.16 * Math.sin(t * 3.1); q.torso.rotation.set(0.1 + 0.06 * talk + breathe, 0.12 * n, 0.04 * Math.sin(t * 1.3)); legs(q, [-1.5, -0.1, 1.5 - Math.max(0, sw)], [-1.5, 0.1, 1.5 - Math.max(0, -sw)]);
       say(q.LA, -1, 2.4); if (hold) cup(); else say(q.RA, 1, 0);
