@@ -526,7 +526,8 @@
       ],
       "on": "rings",
       "bg": "toon_gtvparty",
-      "call": "GRANDMA"
+      "call": "GRANDMA",
+      "call_take": true
      },
      {
       "head": "IT'S DOING IT",
