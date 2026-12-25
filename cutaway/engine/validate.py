@@ -2047,7 +2047,7 @@ def _stage_role_shows(act: str, spec: str) -> bool:
 
 
 _CROWD_SHOWS = {"gritar": ("panic", "cheer", "chant", "flee"), "bailar": ("dance", "follow"), "reírse": ("laugh",), "aplaudir / celebrar": ("clap", "cheer", "dance"),
-                "correr": ("panic", "follow", "flee"), "sentarse": ("sit_around",)}
+                "correr": ("panic", "follow", "flee"), "sentarse": ("sit_around",), "llorar": ("cry",)}
 
 
 def _unseen_actions(ep: dict) -> list[str]:
@@ -2101,7 +2101,7 @@ def _seen_rules(ep: dict, errs: list[str]) -> None:
 # gente alrededor y detrás del protagonista haciendo el acto; «ride: truck|bar|table» le sube encima. Control: si la frase de una escena
 # 3D cuenta que un grupo hace algo, que se sube a algo o que hay una reunión/clase/fiesta, algún beat de esa escena lo tiene que enseñar.
 CROWD_CAST = {"n_dad", "n_mom", "n_brother", "n_sister"}   # = Toon3D.CROWD_CAST
-CROWD_ACTS = ("dance", "cheer", "chant", "stare", "laugh", "point", "clap", "panic", "follow", "lift", "sit_around", "lineup", "vote", "offer", "flee", "sing", "sled")   # = Crowd3D.CROWD_ACTS
+CROWD_ACTS = ("dance", "cheer", "chant", "stare", "laugh", "point", "clap", "panic", "follow", "lift", "sit_around", "lineup", "vote", "offer", "flee", "sing", "sled", "cry")   # = Crowd3D.CROWD_ACTS
 CROWD_FROM = "2026-12-22"
 _GROUP = (r"\b(?:every(?:body|one)|the (?:whole |entire )?(?:crowd|room|club|party|bar|office|stadium|lot|parking lot|team|class|town|audience|"
           r"neighborhood|street|internet|restaurant|store|plane|bus)|people|the fans|fans|strangers|they all|all of them|the guests|coworkers|"
@@ -2119,7 +2119,9 @@ _CROWD_VERBS = [   # (verbo narrado, actos que lo enseñan)
     (r"vot(?:e|es|ed|ing)", ("vote", "sit_around")),   # 23-12-2026: votan a mano alzada
     (r"bring\w*|brought|hand\w* (?:me|him|her)", ("offer",)),   # le traen algo (chocolate, café…)
     (r"lines? up|line-?up|squeez\w*|pack\w* into|flood\w*|pile\w* into", ("lineup", "dance", "stare", "panic", "cheer", "follow")),
+    (r"cr(?:y|ies|ied|ying)(?! laugh)|sob(?:s|bed|bing)?|weep(?:s|ing)?|wept|bawl(?:s|ing)?|(?:in|into) tears|tears? up|tearing up", ("cry",)),   # 25-12-2026: «everybody is crying» con la gente celebrándolo
 ]
+_CROWD_SINCE = {"cry": "2026-12-26"}   # actos nuevos: se exigen en los vídeos hechos desde que existen
 _CLIMB = re.compile(r"\b(?:climb|jump|hop|stand|get|got)s?(?:ed|ing)? (?:up )?on(?:to)? (?:\w+'s |a |an |the |your |some )*\w*\s*(truck|pickup|car|bar|counter|table|desk|hood)\b", re.I)
 _GATHER = re.compile(r"\b(meeting|class|lecture|board ?room|seminar|interview panel|wedding|funeral|party)\b", re.I)
 
@@ -2170,7 +2172,7 @@ def _crowd_rules(ep: dict, errs: list[str]) -> None:
             if re.search(_GROUP, low) and not staged:
                 for verb, ok in _CROWD_VERBS:
                     m = re.search(r"\b(?:" + verb + r")\b", low)
-                    if m and m.group(0) not in figurative and not (acts & set(ok)):
+                    if m and m.group(0) not in figurative and not (acts & set(ok)) and str(ep.get("episode_id", ""))[:10] >= _CROWD_SINCE.get(ok[0], ""):
                         errs.append(f"lo que se narra se ve: escena {sc.get('id')} dice «{sent.strip()}» y nadie del grupo lo hace; "
                                     f"pon en ese beat \"crowd\": \"{ok[0]}\" (la gente lo hace alrededor de él)")
                         break

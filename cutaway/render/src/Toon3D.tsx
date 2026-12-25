@@ -6,7 +6,7 @@ import React, { useContext, useLayoutEffect, useMemo, useRef } from "react";
 import { buildCrowd, type CrowdView } from "./Crowd3D";
 import { howSeen, namedPieces, type Body, type Piece } from "./Named";
 import { clayArm, poseArm, strideArms, HAND_RIG } from "./ClayArms";
-import { ballTop, cartoonHand, HANDS, limb, rings } from "./Limbs";
+import { ballTop, cartoonHand, HANDS, limb, pinHand, rings, type Grip } from "./Limbs";
 import { actEars, bushyTail, TUCKED } from "./Critter";
 import { headsApart, headsBack } from "./Heads";
 import { expression, squash, moodBody } from "./Acting";
@@ -46,8 +46,8 @@ import { dressFig, FIG_LIVE, figSpec, figState, type FigInfo } from "./FigureCas
 import { dressStage, filmArm, readArms, STAGE_PROP, stageArms, stageDo, stageHands, stageItem, stageSpec } from "./StageCast";
 import { celOutfits } from "./Outfits";
 import { celRide, gripRide, RIM, type Ride } from "./Rides";
-import { carryOffset, FALL_AT, FREE_HANDS, handWorld, HOP_W, JAB_T0, jabHit, mouthFor, POLE_GRIP, rocked, SHOVE_AT, SNEAK_W, SOLO, SPEAK_POSES, SPEAK_PROPS } from "./Gestures";
-import { frameCast, followIn, BIG, keepBrowsClear, keepHeadsBelowTitle, setWideFrame, punchIn, TITLE_CARD_SAFE_Y, OVERLAY_SAFE_Y, noCaptions, NOCAP_K, PUNCH, PUNCH_TWO } from "./Framing";
+import { carryOffset, FALL_AT, FREE_HANDS, handTo, handWorld, HOP_W, JAB_T0, jabHit, mouthFor, POLE_GRIP, rocked, SHOVE_AT, SNEAK_W, SOLO, SPEAK_POSES, SPEAK_PROPS } from "./Gestures";
+import { frameCast, followIn, BIG, keepBrowsClear, keepHeadsBelowTitle, liftTexts, setWideFrame, punchIn, TITLE_CARD_SAFE_Y, OVERLAY_SAFE_Y, noCaptions, NOCAP_K, PUNCH, PUNCH_TWO } from "./Framing";
 import { buildJets, flyLift, flyTilt } from "./Flight";
 import { jiggle, hatPass, setHatKit, OVER_INK, buildPow, SMASH_AT, buildBirds, buildStepDust, buildClones, buildCostumes, BOOM_AT, buildBoom, buildShock, buildSoul, buildStream, buildStink, buildFeetFx, buildBreach, buildDustCloud, buildSweat, buildThink, buildZap, STREAMS, sweatOn, buildCrack, buildDizzy, buildEmanata, buildFireworks, buildMotes, buildPoof, buildRide, buildSmash, buildSpeed, cartoonPass, crackAt, dizzyOn, headWorld, popScale, takePass, setTakeNear, throwArc, throwHit, THROW_AT } from "./Cartoon";
 import { has, cutFix } from "./upgrades";
@@ -310,6 +310,11 @@ export const sunOf = (name: string) => SUN[toonBase(name)] ?? SUN.toon_suburb;
 const SIGN_V = new THREE.Vector3();
 const SIGN_V2 = new THREE.Vector3();
 export const EDGE_MIN = 0.6, EDGE_HALF_M = 0.38;   // fracción mínima del cuerpo en plano y medio ancho de una persona (m)
+export const CAPTION_BAND: [number, number] = [1452, 1548];   // px de alto (de 1920) que ocupa el subtítulo
+const PLATES = new WeakMap<THREE.Object3D, THREE.Mesh[]>();
+const platesOf = (set: THREE.Object3D) => { let l = PLATES.get(set); if (!l) { l = []; set.traverse((o) => { if ((o.userData.plate || o.userData.page) && (o as THREE.Mesh).isMesh) l!.push(o as THREE.Mesh); }); PLATES.set(set, l); } return l; };
+/** A qué lado flota su alma: al contrario del otro; solo, hacia donde hay sitio. */
+const soulSide = (p: Person3D, w1: { X: number }, w2: { X: number } | null) => (w2 ? -0.62 * (w2.X > w1.X ? 1 : -1) : p.fx > 0.55 ? -0.78 : 0.78);
 export const SIGN_SIDE = 260;   // px fuera de cuadro hasta donde cuenta el centro de un letrero (asoma medio cortado bajo el titular)
 export const SIGN_BAND: [number, number] = [150, 655];   // px de alto (de 1920) que ocupa el titular con su paño: un letrero o un cuadro que lo pise se quita
 /** Medio alto de un letrero o un cuadro (se mide una vez). */
@@ -786,7 +791,7 @@ function mergeStatic(k: Kit) {
   };
   const groups = new Map<string, { mat: THREE.Material; cast: boolean; recv: boolean; geos: THREE.BufferGeometry[]; src: THREE.Mesh[]; piece: THREE.Object3D | null }>();
   for (const m of meshes) {
-    if (moving.has(m) || !m.visible || Array.isArray(m.material)) continue;
+    if (moving.has(m) || !m.visible || Array.isArray(m.material) || m.userData.plate && m.parent !== k.s) continue;   // las placas con texto de las piezas, sueltas: se apagan si les cae encima el subtítulo
     let p: THREE.Object3D | null = m.parent, hidden = false; while (p) { if (!p.visible) hidden = true; p = p.parent; } if (hidden) continue;
     const piece = pieceOf(m);
     const mat = m.material as THREE.Material, key = `${mat.uuid}|${m.castShadow}|${m.receiveShadow}|${piece ? piece.uuid : ""}`;
@@ -1068,7 +1073,7 @@ function label(k: Kit, text: string[], w: number, h: number, bg: string, fg: str
   const bare = bg === "transparent";   // letras sueltas, sin placa detrás (las «Z» de quien duerme salían en un cuadrado negro, 24-12-2026)
   const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), glow || bare ? new THREE.MeshBasicMaterial({ map: tex, toneMapped: false, transparent: bare, depthWrite: !bare }) : new THREE.MeshToonMaterial({ map: tex, gradientMap: grad() }));
   if (bare) m.userData.noInk = true;
-  m.position.set(x, y, z); m.rotation.y = ry; m.userData.sign = w; m.userData.texto = text.join(" "); k.s.add(m); return m;
+  m.position.set(x, y, z); m.rotation.y = ry; m.userData.sign = w; m.userData.texto = text.join(" "); m.userData.plate = h / 2; k.s.add(m); return m;
 }
 /** Suelo de baldosas / tablas: textura de lienzo repetida (sin coste de geometría). */
 /** 24-12-2026: el lienzo era de 128 puntos para 2,5 m de suelo (2 cm por punto): en primer término las juntas salían borrosas y cada tabla
@@ -1120,7 +1125,7 @@ function nursery(): Built {
   const cart = k.group(-4.2, 0, -2.3); [-0.4, 0.4].forEach((x) => [-0.25, 0.25].forEach((z) => k.cyl(0.03, 0.03, 0.8, 0xb8bcc4, x, 0.4, z, cart, 8)));
   k.box(1.0, 0.06, 0.66, 0xd8dce2, 0, 0.8, 0, 0.02, cart); k.box(1.0, 0.06, 0.66, 0xd8dce2, 0, 0.3, 0, 0.02, cart);
   [0xf6b8c8, 0xa8d8f0, 0xffffff].forEach((c, i) => k.box(0.5, 0.1, 0.4, c, -0.15 + 0.1 * i, 0.88 + 0.1 * i, 0, 0.04, cart));
-  const pot = k.group(4.4, 0, -2.5); k.cyl(0.28, 0.2, 0.5, 0xc8643a, 0, 0.25, 0, pot); k.ball(0.45, 0x3f9a44, 0, 0.85, 0, pot); k.ball(0.32, 0x5cbf5a, 0.15, 1.15, 0.1, pot);
+  const pot = k.group(4.4, 0, -2.5); k.cyl(0.28, 0.2, 0.5, 0xc8643a, 0, 0.25, 0, pot); k.mesh(leafShape(4, 10), 0x3f9a44, 0, 0.86, 0, 0.02, pot).scale.setScalar(0.98); k.mesh(leafShape(1, 8), 0x5cbf5a, 0.12, 1.12, 0.14, 0, pot).scale.setScalar(0.66);
   k.box(14, 0.3, 0.32, 0xa8c8c0, 0, 0.15, -3.0, 0.05);                    // zócalo
   [-5.5, 5.5].forEach((x) => k.box(0.3, 10, 8, 0xc4ddd6, x, 5, 0.8, 0.05));   // paredes laterales
   // ventana con el río ardiendo detrás
@@ -2365,7 +2370,7 @@ function dmv(): Built {
   const k = new Kit(); k.light(0xfff6e0, 0xe8ecd8, 0x8a8a7a, 3, 9, 6, 1.6);
   flat(k, 0xffffff, 40, 40, 0, 0, -4).material = tiles("check", "#e6e2d2", "#c8c6b2", 18);
   k.box(14, 10, 0.3, 0xd6d8c0, 0, 5, -12.2, 0.05);
-  label(k, ["DEPARTMENT OF MOTOR VEHICLES"], 6.4, 0.6, "#1d4a8a", "#ffffff", 0, 3.75, -12.03);
+  label(k, ["DEPARTMENT OF MOTOR VEHICLES"], 5.8, 0.55, "#1d4a8a", "#ffffff", -1.15, 3.78, -12.03);
   label(k, [wait ? "DEC 2047" : "DEC 2026"], 1.0, 0.7, "#ffffff", "#d6262e", 4.6, 2.6, -12.03);
   const ck = k.group(-4.6, 2.7, -12.03); k.cyl(0.32, 0.32, 0.05, 0xffffff, 0, 0, 0, ck, 20).rotation.x = Math.PI / 2; const hand = k.box(0.03, 0.26, 0.01, 0x1d1d22, 0, 0.1, 0.04, 0.005, ck);
   k.ups.push((t) => { hand.rotation.z = -t * (wait ? 9 : 0.4); });   // en «wait» el reloj vuela (pasan años)
@@ -2381,7 +2386,7 @@ function dmv(): Built {
   for (let i = 0; i < 8; i++) k.box(0.3, 0.02, 0.22, 0xffffff, 2.6 + (i % 4) * 0.4, 1.17 + Math.floor(i / 4) * 0.02, 0.1, 0.002, ct);   // formularios
   waiter(k, -4.1, -10.7, 0x7a3ad6, 2, wait);   // Brenda, la única ventanilla abierta
   // pantalla NOW SERVING colgada del techo
-  const sg = k.group(3.0, 2.95, -6.5); sg.rotation.y = -0.25; sg.userData.air = true; k.box(2.6, 1.5, 0.14, 0x1d1d22, 0, 0, 0, 0.03, sg);
+  const sg = k.group(3.45, 2.95, -6.5); sg.rotation.y = -0.25; sg.userData.air = true; k.box(2.6, 1.5, 0.14, 0x1d1d22, 0, 0, 0, 0.03, sg);
   [-1.0, 1.0].forEach((x) => k.box(0.03, 0.5, 0.03, 0x8a8e96, x, 0.95, 0, 0.005, sg));
   const sc = servingScreen(k, 2.4, 1.3, wait ? "A-13" : "A-12", false); sc.position.z = 0.08; sg.add(sc); k.focus = sc;
   // máquina de números con su cartel
@@ -2398,7 +2403,7 @@ function dmv(): Built {
   waiter(k, -4.8, -4.2, 0xd6262e, 3, wait, false, 0.4); waiter(k, 3.6, -6.2, 0xffd23a, 4, wait, false, -0.2); waiter(k, -1.6, -8.2, 0x2a6ad6, 5, wait);
   // bandera y planta (seca con los años)
   const fp = k.solid(k.group(-5.8, 0, -8.6), "pole"); k.cyl(0.03, 0.03, 2.6, 0xd8a838, 0, 1.3, 0, fp, 8); k.box(0.9, 0.55, 0.02, 0xd6262e, 0.46, 2.25, 0, 0.005, fp); k.box(0.36, 0.3, 0.025, 0x1d4a8a, 0.2, 2.37, 0, 0.005, fp);
-  const pl = k.solid(k.group(5.6, 0, -8.6), "plant"); k.cyl(0.25, 0.2, 0.45, 0xb05a3a, 0, 0.22, 0, pl, 12); k.ball(0.45, wait ? 0x9a7a4a : 0x3f9a44, 0, 0.85, 0, pl);
+  const pl = k.solid(k.group(5.6, 0, -8.6), "plant"); k.cyl(0.25, 0.2, 0.45, 0xb05a3a, 0, 0.22, 0, pl, 12); k.mesh(leafShape(4, 9), wait ? 0x9a7a4a : 0x3f9a44, 0, 0.88, 0, 0.02, pl).scale.setScalar(0.99);
   return camera(k, "toon_dmv");
 }
 /** El cielo, que también es una DMV: suelo de nubes, puerta dorada con arco y cartel, cabina «HEAVEN DMV» con ángel funcionario,
@@ -2624,7 +2629,7 @@ function clubhouse(): Built {
   const k = new Kit(); k.light(0xfff6e0, 0xeae4d8, 0x8a8070, 3, 9, 6, 1.6);
   flat(k, 0xffffff, 40, 40, 0, 0, -4).material = tiles("planks", "#c89a6a", "#b48858", 14);
   k.box(14, 10, 0.3, 0xe6dcc4, 0, 5, -12.2, 0.05);
-  label(k, ["PINE MEADOWS HOA · CLUBHOUSE"], 6.0, 0.55, "#2a5a3a", "#ffffff", 0, 3.75, -12.03);
+  label(k, ["PINE MEADOWS HOA · CLUBHOUSE"], fines ? 5.4 : 6.0, 0.55, "#2a5a3a", "#ffffff", fines ? 1.5 : 0, 3.75, -12.03);
   const bd = k.group(-4.4, 2.2, -12.03); k.box(2.2, 1.5, 0.06, 0xb08a5a, 0, 0, 0, 0.02, bd);
   const rb = label(k, ["RULEBOOK", "PAGE 1 OF 900", "RULE 47: GRASS", "RULE 48: JOY"], 2.0, 1.3, "#fff8e8", "#1d1d22", 0, 0, 0); rb.removeFromParent(); rb.position.set(0, 0, 0.04); bd.add(rb);
   // mostrador de multas
@@ -2648,11 +2653,11 @@ function clubhouse(): Built {
     for (let y = 0; y < h; y += 0.3) k.box(0.42, 0.3, 0.32, y % 0.6 < 0.3 ? 0xffffff : 0xf2ecd8, 0.03 * Math.sin(i + y * 7), y + 0.15, 0.02 * Math.cos(i + y * 5), 0.03, p);
     if (h > 1.0) { const v = label(k, ["VIOLATION"], 0.38, 0.1, "#ffffff", "#d6262e", 0, 0, 0); v.removeFromParent(); v.position.set(0, 0.8, 0.17); p.add(v); } });
   if (fines) {   // pantalla de multas colgada
-    const sc = k.group(-2.6, 3.0, -6.2); sc.rotation.y = 0.25; sc.userData.air = true; k.box(2.6, 1.4, 0.14, 0x1d1d22, 0, 0, 0, 0.03, sc);
+    const sc = k.group(-3.1, 3.0, -6.2); sc.rotation.y = 0.25; sc.userData.air = true; k.box(2.6, 1.4, 0.14, 0x1d1d22, 0, 0, 0, 0.03, sc);
     [-1.0, 1.0].forEach((x) => k.box(0.03, 0.4, 0.03, 0x8a8e96, x, 0.9, 0, 0.005, sc));
     const s = label(k, ["EARL'S FINES", "#1 GRASS  $50", "#2 GRASS  $100", "#3 GRASS  $200", "#4 MAILBOX $400"], 2.4, 1.24, "#0a0a12", "#ff4a4a", 0, 0, 0, 0, true); s.removeFromParent(); s.position.z = 0.08; sc.add(s);
   }
-  const pl = k.solid(k.group(-5.6, 0, -8.4), "plant"); k.cyl(0.25, 0.2, 0.45, 0xb05a3a, 0, 0.22, 0, pl, 12); k.ball(0.45, 0x3f9a44, 0, 0.85, 0, pl);
+  const pl = k.solid(k.group(-5.6, 0, -8.4), "plant"); k.cyl(0.25, 0.2, 0.45, 0xb05a3a, 0, 0.22, 0, pl, 12); k.mesh(leafShape(5, 9), 0x3f9a44, 0, 0.88, 0, 0.02, pl).scale.setScalar(0.99);
   return camera(k, "toon_clubhouse");
 }
 
@@ -4816,6 +4821,7 @@ export function crowdKind(place: string, spec: string) {
   if (/carol|choir/.test(place) || spec.startsWith("sing")) return "choir";   // coro con túnica roja y cuello blanco (23-12-2026)
   if (/swat|raid/.test(place)) return "swat";   // equipo SWAT: todo negro con casco (24-12-2026)
   if (/copstreet|cops|police|navy|chase/.test(place)) return "police";   // policías de uniforme azul con gorra (24-12-2026)
+  if (/classroom|homeroom|schoolroom/.test(place)) return "class";   // alumnos con libros y manos en alto (25-12-2026: en clase salía gente de oficina con portátil)
   if (/board|office|meeting|ceo|cubicle|class|court|council|hoa|dmv|bank|lab|newsroom|interview/.test(place)) return "office";
   if (/stadium|arena|stands|tailgate|nascar|wrestl|rodeo|bowl|field|court_|ballpark|race|gym_|pickle/.test(place)) return "stadium";
   if (/class|lecture|exam|library|college/.test(place)) return "class";
@@ -4830,22 +4836,40 @@ export function crowdRole(j: number, kind: string, act: string) {   // j = puest
   if (act === "offer") return j % 3 === 2 ? "offer_cocoa" : "offer";   // le traen una taza
   if (act === "flee") return "";
   if (act === "sing") return "book";   // coro: cada uno con su cancionero (23-12-2026)
+  if (act === "cry") return CRY_ROLES[j % CRY_ROLES.length];   // todos lloran, cada uno a su manera (25-12-2026)
   const L = CROWD_ROLES[kind === "suspect" ? "casual" : kind]?.[act];
   if (!L || kind === "suspect") return "";
   return L[j % L.length];   // las listas no tienen dos papeles iguales seguidos (salvo bailar, que va con semilla propia)
+}
+const CRY_ROLES = ["tissue", "cover", "stand", "tissue", "facepalm", "hug_self", "tissue", "cover"];
+/** Se seca las lágrimas con el pañuelo: un ojo, el otro y, de vez en cuando, se suena. */
+function dabEyes(m: { LA: { sh: THREE.Object3D; el: THREE.Object3D }; RA: { sh: THREE.Object3D; el: THREE.Object3D }; head: THREE.Object3D }, t: number, i: number) {
+  const torso = m.RA.sh.parent; if (!torso) return; torso.updateWorldMatrix(true, true);
+  const u = (t * 0.31 + i * 0.37) % 1, sm = (a: number, b: number) => { const q = Math.max(0, Math.min(1, (u - a) / (b - a))); return q * q * (3 - 2 * q); }, blow = sm(0.62, 0.7) - sm(0.92, 1), side = 1 - 2 * (sm(0.28, 0.36) - sm(0.92, 1));
+  const x = 0.03 + 0.13 * side * (1 - blow), y = (1.0 + 0.022 * Math.sin(t * 9)) * (1 - blow) + (0.9 + 0.01 * Math.sin(t * 40)) * blow;   // medidas del tronco: los ojos a 1,08 y la nariz a 0,98
+  handTo(m.RA, new THREE.Vector3(x, y, 0.42), 1, 1, new THREE.Vector3(0.9, -0.7, -0.1)); m.head.rotation.x += 0.05;
 }
 const SIGN_TXT = ["GO TEAM!", "DEFENSE!", "#1 FAN", "LET'S GO!", "HI MOM!", "WE BELIEVE"];
 function signBoard(k: Kit, parent: THREE.Object3D, i: number) {
   const c = document.createElement("canvas"); c.width = 256; c.height = 150; const g = c.getContext("2d")!;
   const col = ["#d6262e", "#2a6ad6", "#3a9a4a", "#8a4ac8"][i % 4];
   g.fillStyle = "#fbf8ee"; g.fillRect(0, 0, 256, 150); g.lineWidth = 14; g.strokeStyle = col; g.strokeRect(7, 7, 242, 136);
-  g.fillStyle = col; g.font = "bold 44px Arial Black, Arial"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(SIGN_TXT[i % SIGN_TXT.length], 128, 78, 228);
-  const board = k.box(0.62, 0.38, 0.02, 0xfbf8ee, 0, 2.02, 0.12, 0.012, parent);
-  const face = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 0.36), new THREE.MeshLambertMaterial({ map: new THREE.CanvasTexture(c) }));
+  g.fillStyle = col; g.font = "900 40px Montserrat, Arial"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(SIGN_TXT[i % SIGN_TXT.length], 128, 78, 176);
+  const board = k.box(0.92, 0.5, 0.02, 0xfbf8ee, 0, 0, 0, 0.012, parent); board.userData.way = ["rim", -0.1];
+  const face = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.48), new THREE.MeshLambertMaterial({ map: new THREE.CanvasTexture(c) }));
   face.position.set(0, 0, 0.012); board.add(face); return board;
 }
-export const crowdMaker = (scene: THREE.Scene, kind: string, act = "", cast?: string[]) => (i: number, j = 0) => {
-  const k = new Kit(); k.s = scene;
+/** Quiénes son los del grupo (25-12-2026): salían siempre los mismos dos (el calvo de la sudadera morada y la rubia de la camiseta turquesa) en todos los vídeos, y a veces dos
+ *  gemelos seguidos. Cada sitio tiene su gente —la misma si allí pasan varias cosas— y nadie comparte peinado y color de pelo, ni camiseta, con los cuatro anteriores. */
+export function crowdFolk(place: string, kind: string, n: number): number[] {
+  let h = 7; for (const c of place) h = (h * 31 + c.charCodeAt(0)) % 9973; const out: number[] = [], sp: FamSpec[] = [];
+  for (let j = 0; j < n; j++) for (let q = 0; q < 40; q++) { const i = (h % 499) + j * 3 + q * 101, a = crowdSpec(i, kind), near = sp.slice(-4);
+    if (q < 39 && near.some((b) => (b.hair === a.hair && (b.hairC === a.hairC || b.skin === a.skin)) || (!FIXED_TOP.has(kind) && b.top === a.top && b.coat === a.coat) || (b.stache !== undefined && a.stache !== undefined))) continue; out.push(i); sp.push(a); break; }
+  return out;
+}
+const FIXED_TOP = new Set(["office", "samples", "choir", "swat", "police", "lab", "suspect"]);   // van de uniforme: la ropa se repite
+export const crowdMaker = (scene: THREE.Scene, kind: string, act = "", cast?: string[], folk?: number[]) => (i0: number, j = 0) => {
+  const i = folk?.[j] ?? i0, k = new Kit(); k.s = scene;
   // crowd_cast (23-12-2026, cena de Nochebuena): los primeros del grupo son personajes del reparto (abuela, madre, padre, hermano…),
   // sentados a la mesa con los papeles del sitio, en vez de gente cualquiera
   const w = cast?.[j], fam = w ? FAMILY[w] ?? CROWD_CAST[w] : undefined;
@@ -4879,12 +4903,13 @@ export const crowdMaker = (scene: THREE.Scene, kind: string, act = "", cast?: st
   if (role === "toast") { const g = hold(RA); k.cyl(0.035, 0.02, 0.09, 0xe8f0f4, 0, 0.13, 0, g, 12); k.cyl(0.03, 0.02, 0.06, 0xf2d060, 0, 0.12, 0, g, 12); k.cyl(0.006, 0.006, 0.09, 0xe8f0f4, 0, 0.04, 0, g, 6); k.cyl(0.035, 0.035, 0.008, 0xe8f0f4, 0, -0.005, 0, g, 12); }   // copa de champán
   if (role === "book") { const g = hold(LA, -0.6); k.box(0.17, 0.23, 0.04, [0x8a2a2a, 0x2a4a8a, 0x3a6a3a][i % 3], 0.07, 0.05, 0, 0.01, g); k.box(0.16, 0.21, 0.035, 0xfbf8ee, 0.07, 0.05, 0.004, 0.004, g); }
   if (role === "dumbbell") { const g = hold(RA); k.cyl(0.015, 0.015, 0.22, 0x8a8e96, 0, 0, 0, g, 8).rotation.z = Math.PI / 2; [-1, 1].forEach((s2) => { const w = k.cyl(0.055, 0.055, 0.06, 0x2a2a30, s2 * 0.1, 0, 0, g, 12); w.rotation.z = Math.PI / 2; }); }
+  if (role === "tissue") { const g = hold(RA); k.mesh(leafShape(3, 7), 0xffffff, 0, 0.02, 0.03, 0.01, g).scale.set(0.085, 0.1, 0.05); }   // pañuelo
   if (role === "flag") { const g = hold(RA); k.cyl(0.01, 0.01, 0.75, 0x5a3a1a, 0, 0.3, 0, g, 6); k.box(0.36, 0.22, 0.01, col4, 0.19, 0.56, 0, 0.004, g); }
   let laptop: THREE.Object3D | null = null;
   if (role === "laptop") { laptop = k.group(0, 0, 0, body); k.box(0.34, 0.02, 0.24, 0x9aa0aa, 0, 0, 0, 0.008, laptop); const scr = k.box(0.34, 0.23, 0.012, 0x3a3e46, 0, 0.11, -0.12, 0.008, laptop); scr.rotation.x = -0.25;
     k.box(0.3, 0.19, 0.002, 0x7ab8e8, 0, 0.11, -0.112, 0, laptop).rotation.x = -0.25; }
   const sign = role === "sign" ? signBoard(k, body, i) : null;
-  const BASE: Record<string, string> = { tray: "stand", offer: "stand", offer_cocoa: "stand", eat: "stand", toast: "stand", book: "stand", dumbbell: "stand", raise_hand: "stand", flex: "flex", laptop: "stand", notes: "stand", coffee: "stand", phone: "stand", papers: "stand", think: "think", cup: "stand", hotdog: "stand",
+  const BASE: Record<string, string> = { tray: "stand", offer: "stand", offer_cocoa: "stand", tissue: "stand", eat: "stand", toast: "stand", book: "stand", dumbbell: "stand", raise_hand: "stand", flex: "flex", laptop: "stand", notes: "stand", coffee: "stand", phone: "stand", papers: "stand", think: "think", cup: "stand", hotdog: "stand",
     popcorn: "stand", sign: "stand", foam: "cheer", flag: "stand", film: "stand", dance_cup: "dance", laugh_cup: "laugh", laugh_coffee: "laugh", papers_drop: "panic", popcorn_drop: "panic", cup_drop: "panic" };
   const MOOD: Record<string, string> = { tray: "happy", offer: "sad", offer_cocoa: "sad", eat: "happy", toast: "happy", book: "bored", dumbbell: "angry", raise_hand: "happy", laptop: "bored", notes: "confused", coffee: "bored", phone: "bored", papers: "confused", cup: "happy", hotdog: "happy", popcorn: "happy", sign: "happy", foam: "happy", flag: "happy", film: "smug" };
   const pose = (p: Person3D, t0: number, open: number, X: number, Z: number) => {
@@ -4894,9 +4919,9 @@ export const crowdMaker = (scene: THREE.Scene, kind: string, act = "", cast?: st
     const bt = p.bt;
     const busy = role in BASE && !/dance|laugh|drop|offer/.test(role);   // quien le tiende la taza se gira hacia él   // con algo en las manos: de cara, apenas girado hacia él (si no, se ve la espalda y no el objeto)
     m.pose({ ...p, pose: base, mood: jumpy ? p.mood : MOOD[role] ?? p.mood, fx: seed, turn: busy && !p.fixed ? (p.turn || 0) * 0.3 : p.turn }, t, open, X, Z);
+    if (has("cel_look")) cartoonPass(m.root, { ...p, pose: base, mood: jumpy ? p.mood : MOOD[role] ?? p.mood, fx: seed, prop: undefined } as Person3D, t, rigFor);   // manos con la forma de cada gesto, como el reparto (25-12-2026: iban siempre a medio abrir)
     head.rotation.x = 0;
     if (laptop) { laptop.visible = true; laptop.position.set(0, seated ? (p.fixed ? 0.8 : 0.62) : 0.95, seated && p.fixed ? 0.4 : 0.28); }   // en la reunión, encima de la mesa
-    if (sign) sign.position.y = 0.05 * Math.sin(t * 5);
     const up = (A: { sh: THREE.Object3D; el: THREE.Object3D }, s: number, sh: number, el: number, z = 0.12) => { A.sh.rotation.set(sh, 0, z * s); A.el.rotation.set(el, 0, 0); };
     const sipU = (() => { const u = (t * 0.27) % 1; return u < 0.18 ? Math.sin((u / 0.18) * Math.PI) : 0; })();   // de vez en cuando un sorbo
     switch (jumpy ? "" : role) {
@@ -4907,7 +4932,6 @@ export const crowdMaker = (scene: THREE.Scene, kind: string, act = "", cast?: st
       case "film": up(RA, 1, -2.2 + 0.05 * Math.sin(t * 3), -0.25, 0.15); break;   // graba con el móvil en alto
       case "coffee": case "cup": case "hotdog": up(RA, 1, -0.5 - 0.9 * sipU, -1.15 - 0.9 * sipU); head.rotation.x = -0.25 * sipU; break;
       case "popcorn": up(LA, -1, -0.55, -1.1); up(RA, 1, -0.6 - 0.9 * sipU, -1.4 - 0.8 * sipU); break;
-      case "sign": LA.sh.rotation.set(-0.2, 0, -2.75); LA.el.rotation.set(0, 0, -0.25); RA.sh.rotation.set(-0.2, 0, 2.75); RA.el.rotation.set(0, 0, 0.25); break;
       case "foam": RA.sh.rotation.set(-0.3, 0, 2.5 + 0.25 * Math.sin(t * 8)); RA.el.rotation.set(0, 0, 0.2); break;
       case "flag": RA.sh.rotation.set(-0.2, 0, 2.3 + 0.35 * Math.sin(t * 4)); RA.el.rotation.set(0, 0, 0.3 * Math.sin(t * 4 + 1)); break;
       case "eat": up(RA, 1, -0.55 - 0.95 * sipU, -1.2 - 0.85 * sipU); head.rotation.x = -0.1 * sipU; break;   // bocado de vez en cuando
@@ -4924,9 +4948,18 @@ export const crowdMaker = (scene: THREE.Scene, kind: string, act = "", cast?: st
       const by = body.rotation.y, hy = Math.max(-1.3 - by, Math.min(1.3 - by, Math.max(-1.0, Math.min(1.0, rel))));   // la cara nunca más de 1,3 rad de la cámara: sin nuca
       head.rotation.y += hy * lk.lookW; head.rotation.x *= 1 - 0.7 * lk.lookW; }   // moodBody la pone a cero en cada fotograma
     held.forEach((h) => { h.g.rotation.set(-(h.A.sh.rotation.x + h.A.el.rotation.x) + h.tilt, 0, -(h.A.sh.rotation.z + h.A.el.rotation.z)); });   // el objeto, derecho
+    if (has("cel_look") && !jumpy) { const c = Math.cos(body.rotation.y), q = Math.sin(body.rotation.y), grab = (A: { el: THREE.Object3D }, sd: number, to: Grip, x: number, y: number, z: number) => { const h = A.el.children.find((o) => HANDS.has(o)); if (h) pinHand(h, { to, palm: [x * sd * c + z * q, y, -x * sd * q + z * c] }); };   // y la mano, cerrada sobre él
+      held.forEach((h) => (role === "tray" ? grab(h.A, -1, "flat", 0, 1, 0) : grab(h.A, h.A === LA ? -1 : 1, "grip", -1, 0, 0))); if (laptop) { grab(LA, -1, "claw", 0, -1, 0); grab(RA, 1, "claw", 0, -1, 0); } }
+    if (sign) holdBoth(sign, [LA, RA], head, [-0.06, 0, 0], t, 0, 0.07 * Math.sin(t * 2.6), 0.5 + 0.5 * Math.sin(t * 5.2));   // lo menea delante del pecho, cogido por los dos lados (25-12-2026: el cartel se quedaba en el suelo, a sus pies)
+    if (role === "tissue" && !jumpy) dabEyes(m, t, i);
+    if (laptop && !seated) keys(t);
     void bt;
   };
-  return { root: m.root, pose, role };
+  /** Las dos manos en las teclas; `y`: a qué altura del mundo se apoya el portátil (la mesa o sus muslos). */
+  const keys = (t: number, y?: number) => { const torso = LA.sh.parent; if (!laptop || !torso) return; m.root.updateWorldMatrix(true, true); const w = laptop.getWorldScale(new THREE.Vector3()).y || 1;
+    if (y !== undefined) { laptop.position.y += (y + 0.012 - laptop.getWorldPosition(new THREE.Vector3()).y) / w; laptop.updateWorldMatrix(true, true); }
+    ([[LA, -1], [RA, 1]] as const).forEach(([A, sd]) => handTo(A, torso.worldToLocal(laptop!.localToWorld(new THREE.Vector3(sd * 0.1, 0.07 + 0.014 * Math.max(0, Math.sin(t * 13 + 1.7 * sd)), 0.06))), sd, 1, new THREE.Vector3(0.9, -0.6, -0.2))); };
+  return { root: m.root, pose, role, after: laptop ? (y: number | undefined, t0: number) => keys(t0 * spd + ph, y) : undefined };
 };
 
 /** Actor de una acción narrada (boda, juicio, concierto…; 25-12-2026): gente del reparto vestida para su papel, con su cara, sus manos y sus gestos. La ropa, lo
@@ -5618,7 +5651,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ lapse, punch, lowTitle, name, t: t
   const poof = useMemo(() => buildPoof(b.s), [b]);
   const smashObj = useMemo(() => owned(b.s, () => smash ? buildSmash(b.s, smash) : null), [b, smash]);
   const rideKind = person?.ride ?? person2?.ride;   // también el acompañante (24-12-2026): el agente que se muda al cubo
-  const crowd = useMemo(() => owned(b.s, () => crowdSpec ? buildCrowd(b.s, crowdSpec, [], crowdMaker(b.s, crowdKind(name, crowdSpec), crowdSpec.split(":")[0], crowdCast)) : null), [b, crowdSpec, name, (crowdCast ?? []).join()]);   // gente que hace lo que dice la frase (22-12-2026)
+  const crowd = useMemo(() => owned(b.s, () => crowdSpec ? buildCrowd(b.s, crowdSpec, [], crowdMaker(b.s, crowdKind(name, crowdSpec), crowdSpec.split(":")[0], crowdCast, crowdFolk(name, crowdKind(name, crowdSpec), 24))) : null), [b, crowdSpec, name, (crowdCast ?? []).join()]);   // gente que hace lo que dice la frase (22-12-2026)
   const ride = useMemo(() => owned(b.s, (): Ride | null => rideKind ? (has("cel_look") ? celRide(Object.assign(new Kit(), { s: b.s }), rideKind) : null) ?? buildRide(b.s, rideKind) : null), [b, rideKind]);
   // al cambiar de beat dentro de la misma escena, lo del beat anterior se quita del todo (si no, se quedaba congelado a la vista)
   // Cada cosa se quita SOLO cuando cambia ella (24-12-2026): con una limpieza común, al aparecer el público desaparecía el cubo en el que iba metido.
@@ -5660,13 +5693,18 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ lapse, punch, lowTitle, name, t: t
   const motes = useMemo(() => { const m = buildMotes(b.s); OUTSET.add(m.mat); return m; }, [b]);   // fuera del pase de normales (si no, salen como manchas oscuras)   // motas de polvo en la luz (salas oscuras, fiesta, bosque de setas, guarida)
   // Plano en primera persona (19-12-2026, «POV»): brazos del protagonista vistos desde sus ojos, con lo que lleva en la mano
   const pov = useMemo(() => {
-    const k = new Kit(); k.s = b.s; const g = k.group(0, 0, 0, b.s); g.visible = false; g.userData.air = true;
+    const k = new Kit(); k.s = b.s; const g = k.group(0, 0, 0, b.s); g.visible = false; g.userData.air = true; g.userData.celExtra = true;
     const col = NARRATOR === "rocco" ? [0x22a39a, 0x8e939c, 0x3a3d44] : [0xc8282e, 0xf2b88f, 0xf2b88f];
     const arm = (side: number) => {
       const a = k.group(0.3 * side, -0.55, -0.45, g); a.rotation.set(-1.05, 0, side * 0.16);
+      if (has("cel_look")) {   // sus brazos de verdad: antebrazo de una pieza, manga y mano con dedos (25-12-2026: eran dos cilindros y una bola)
+        const el = k.group(0, 0, 0, a), long = NARRATOR === "rocco", tube = (pts: [number, number][], c: number) => k.mesh(new THREE.LatheGeometry(pts.map(([r, y]) => new THREE.Vector2(r, y)), 22), c, 0, 0, 0, 0, a); el.rotation.x = Math.PI;
+        tube([[0.07, -0.2], [0.082, 0.05], [0.074, 0.25], [0.056, 0.4], [0.054, 0.46]], col[1]); tube(long ? [[0.1, -0.3], [0.104, 0.05], [0.09, 0.3], [0.094, 0.32], [0.094, 0.375], [0.07, 0.38]] : [[0.1, -0.3], [0.108, 0.02], [0.106, 0.12], [0.112, 0.125], [0.112, 0.17], [0.08, 0.175]], col[0]);
+        const palm = cartoonHand(k, el, 0.47, col[2], side); palm.scale.setScalar(1.12); return { a, hand: k.group(0, 0.5, 0, a), palm };
+      }
       k.cyl(0.072, 0.062, 0.3, col[0], 0, 0.15, 0, a); k.cyl(0.056, 0.05, 0.2, col[1], 0, 0.38, 0, a);
       const hand = k.group(0, 0.5, 0, a); const palm = k.ball(0.07, col[2], 0, 0, 0, hand); palm.scale.set(1, 1.1, 0.85);
-      return { a, hand };
+      return { a, hand, palm };
     };
     const L = arm(-1), R = arm(1);
     const props = commonProps(k, R.hand, 0.06) as Record<string, THREE.Object3D>;
@@ -5953,7 +5991,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ lapse, punch, lowTitle, name, t: t
       const hw = headWorld(e3.root);
       const solo = !insert && !(stS && stS.step.shot === "detail" && stS.step.focus);   // en el plano de detalle de una acción manda otro: los signos de su cabeza (sudor, «!!», corazones) quedaban flotando delante
       dizzy.update(solo && dizzyOn(String(hero.pose), hero.take, hero.bt, String(hero.mood ?? ""), fxKind === "zzz"), hw, t);
-      ema.update(!solo ? undefined : String(hero.mood), hw, hero.bt, hero.gap !== undefined && !person2 ? -(hero.pair ?? 1) : saidSide ? -saidSide : person2 ? (hero.fx > 0.5 ? 1 : -1) : signSide(String(hero.pose), hero.fx));   // con alguien al lado, el signo sale por fuera: entre los dos le tapaba la cara al otro
+      ema.update(!solo || hero.take === "soul" ? undefined : String(hero.mood), hw, hero.bt, hero.gap !== undefined && !person2 ? -(hero.pair ?? 1) : saidSide ? -saidSide : person2 ? (hero.fx > 0.5 ? 1 : -1) : signSide(String(hero.pose), hero.fx));   // con alguien al lado, el signo sale por fuera: entre los dos le tapaba la cara al otro
       crack.update(!insert, w1.X, w1.Z, crackAt(String(hero.pose), hero.take, hero.bt));
       shock.update(w1.X, w1.Z, insert ? -1 : crackAt(String(hero.pose), hero.take, hero.bt));
       think?.update(!solo ? null : hw, hero.bt, hero.fx > 0.5 ? -1 : 1);
@@ -5963,7 +6001,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ lapse, punch, lowTitle, name, t: t
       stream?.update(solo, hw, t, (person?.fx ?? 0.5) > 0.56 ? -1 : 1);
       stink?.update(!insert, w1.X, w1.Z, t);
       feetFx?.update(!insert, w1.X, w1.Z, t, hero.heading ?? 0, solesOf(e3.root), moving ? (hero.pose === "run" ? RUN_MS : WALK_MS) : 0);
-      soul?.update(!insert && hero.take === "soul", hero.bt, t);
+      soul?.update(!insert && hero.take === "soul", hero.bt, t, hero.pose === "lie" || !w1 ? 0 : soulSide(hero, w1, person2 ? w2 : null));
       costumes?.update(insert ? undefined : hero.take, hero.bt, t);
       clones?.update(!insert, bt);
       fireworks?.update(!insert, w1.X, w1.Z, bt);
@@ -6061,6 +6099,9 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ lapse, punch, lowTitle, name, t: t
       c.position.copy(p).addScaledVector(n, (b.focus.userData.dist ?? Math.max(1.6, w * 2.9))).add(new THREE.Vector3(0.08 * Math.sin(t * 0.9), 0.05, 0));
       c.fov = 40; c.updateProjectionMatrix(); c.lookAt(p); c.updateMatrixWorld(); e3.root.visible = false; if (e2) e2.root.visible = false;
       if (move) applyMove(c, move, btq, bd, p.clone(), p.clone(), true, room); else { c.position.lerp(p, Math.min(0.14, 0.07 * Math.max(0, bt))); c.position.x += 0.05 * Math.min(3, Math.max(0, bt)) * (shot % 2 ? -1 : 1) * Math.min(1, c.position.distanceTo(p) / 3); confine(c.position, room); c.lookAt(p); c.updateMatrixWorld(); }   // el plano de detalle era una foto fija (24-12-2026)
+      if (!noCaptions() && insert !== "actor") { const ps = platesOf(b.s).filter((m) => m.getWorldPosition(SIGN_V).distanceTo(p) < 1.6), V = new THREE.Vector3();   // los textos de la pieza, por encima del subtítulo
+        liftTexts(c, p, () => { let lo = Infinity, hi = -Infinity; for (const m of ps) { const h = (m.userData.plate ?? m.userData.page) as number, y = [-h, h].map((dy) => { V.set(0, dy, 0).applyMatrix4(m.matrixWorld).project(c); return V.z > 1 || Math.abs(V.x) > 0.95 ? NaN : (1 - V.y) / 2 * H; }); if (y.some(Number.isNaN) || Math.abs(y[0] - y[1]) < 26) continue; lo = Math.min(lo, ...y); hi = Math.max(hi, ...y); } return hi > lo ? [lo, hi] : null; },
+          () => { let g: THREE.Object3D = b.focus!; while (g.parent && g.parent !== b.s) g = g.parent; const B = new THREE.Box3().setFromObject(g === b.focus ? b.focus! : g); let y = H; for (const X of [B.min.x, B.max.x]) for (const Z of [B.min.z, B.max.z]) { V.set(X, B.max.y, Z).project(c); y = Math.min(y, (1 - V.y) / 2 * H); } return y; }, [SIGN_BAND[1], CAPTION_BAND[0] - 8]); }
     } else if (move) {
       const look = new THREE.Vector3(0, 0, -1).applyQuaternion(c.quaternion).multiplyScalar(c.position.distanceTo(pivot ?? new THREE.Vector3(0, 1, 0))).add(c.position);
       faceBand = !!wide; faceSep = person2 && w1 && w2 ? Math.hypot(w1.X - w2.X, w1.Z - w2.Z) : 0;
@@ -6085,6 +6126,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ lapse, punch, lowTitle, name, t: t
     }
     if (dropSet) { dropSet.g.visible = !!drop; if (drop) dropSet.step(drop.bt); }
     const cast = [hero?.pole && w1 && !insert ? { X: w1.X, Z: w1.Z - POLE_R } : w1, w2].flatMap(w => w ? [w] : []);
+    if (hero?.take === "soul" && hero.pose !== "lie" && w1 && !insert) cast.push({ X: w1.X + soulSide(hero, w1, person2 ? w2 : null) * 1.15, Z: w1.Z - 0.26 });   // y su alma, que flota a su lado
     if (touched && !insert) cast.push(touched.at);   // a quien toca también entra en el cuadro   // farola: se encuadra la farola entera y la vuelta del cuerpo
     if (sides && hero?.sides && w1 && !hero.pov) [-1, 1].forEach((sd) => cast.push({ X: w1.X + sd * 0.8, Z: w1.Z }));   // los dos bandos entran en plano
     if (stS && stSlots) {   // encuadre de la acción: wide = toda la gente; two = el protagonista y su pareja (o el primer papel)
@@ -6121,6 +6163,12 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ lapse, punch, lowTitle, name, t: t
       // por su borde y no por su centro (24-12-2026): el que cabe entero debajo del titular se queda, y el que lo pisa se quita
       o.visible = !(q.z > -1 && q.z < 1 && dn > SIGN_BAND[0] && up < SIGN_BAND[1] && sx > -SIGN_SIDE && sx < W + SIGN_SIDE);   // también el que asoma cortado por un lado
     }
+    // PLACA DEBAJO DEL SUBTÍTULO (25-12-2026: «MUMBLES» escrito encima del «JUDGE» del estrado, «RACCOON» encima del «TRASH» del cubo). La placa se apaga lo que la pisa.
+    if (!noCaptions()) for (const m of platesOf(b.s)) {
+      const h = m.userData.plate as number | undefined, mt = m.material as THREE.MeshToonMaterial; if (h === undefined) continue; /* una hoja entera no se apaga: se sube */ SIGN_V.setFromMatrixPosition(m.matrixWorld); SIGN_V2.set(0, h, 0).applyMatrix4(m.matrixWorld).project(c); const q = SIGN_V.project(c);
+      const cy = (1 - q.y) / 2 * H, hh = Math.abs((1 - SIGN_V2.y) / 2 * H - cy), over = q.z > -1 && q.z < 1 && Math.abs(q.x) < 0.95 && hh > 14 ? Math.min(cy + hh, CAPTION_BAND[1]) - Math.max(cy - hh, CAPTION_BAND[0]) : -99, k = Math.max(0, Math.min(1, over / Math.min(26, 0.6 * hh)));
+      if (!k && m.userData.dim === undefined) continue; m.userData.dim = k; mt.transparent = k > 0; mt.opacity = 1 - k; m.visible = k < 0.97;
+    }
     // GENTE CORTADA POR EL BORDE (23-12-2026, pendiente desde el 22-12; vídeo real del apagón: los vecinos de los lados salían con
     // media cara). Quien enseña menos de EDGE_MIN de su cuerpo por un lateral se quita en ese plano; el que cabe casi entero se queda.
     if (crowd?.members && !insert && crowd.act !== "sit_around" && crowd.act !== "lineup" && crowd.act !== "follow" && crowd.act !== "flee") {
@@ -6154,7 +6202,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ lapse, punch, lowTitle, name, t: t
       const bob = hero.pose === "walk" || hero.pose === "run" ? Math.sin(t * (hero.pose === "run" ? 11 : 7)) : 0;
       pov.R.a.rotation.set(-1.05 - 0.35 * up + 0.08 * bob, 0, 0.16 + 0.3 * up); pov.L.a.rotation.set(-1.05 - 0.08 * bob + 0.05 * Math.sin(t * 2.3), 0, -0.16);
       Object.entries(pov.props).forEach(([kk, o]) => { o.visible = kk === hero!.prop; });
-      pov.g.updateMatrixWorld(true);
+      pov.g.updateMatrixWorld(true); ([[pov.L, -1], [pov.R, 1]] as const).forEach(([q, sd]) => { const ps = String(hero!.pose), to = sd > 0 && hero!.prop ? "grip" : ps === "point" && sd > 0 ? "point" : ["punch", "clench", "flex", "run"].includes(ps) ? "fist" : ["panic", "cheer", "scream", "recoil", "shrug", "wave"].includes(ps) ? "open" : "soft"; HANDS.get(q.palm)?.pose({ to, life: t }); });
     }
     const haze = atm.update(b.s, weather, tod, !!room, c, t);
     nightKey.update(b.s, tod === "night" && !insert && cast.length > 0, cast.length ? cast.reduce((q, w) => q + w.X, 0) / cast.length : 0, cast.length ? cast.reduce((q, w) => q + w.Z, 0) / cast.length : 0, c, !!room);
@@ -6165,7 +6213,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ lapse, punch, lowTitle, name, t: t
     fx.update(sb && w1 && !insert ? sb.kind : null, sb?.bt ?? 0, w1?.X ?? 0, w1?.Z ?? 0, c, sb?.seed ?? 0, PERSON_M);
     // 21-12-2026: lo que la cámara tiene pegado o la envuelve (un árbol en un giro, una viga del ático con la grúa) no sale en este
     // fotograma (truco de rodaje): si no, el plano cercano lo corta y media pantalla se ve negra. Nunca paredes, suelos ni personajes.
-    c.updateMatrixWorld(); for (const o of camBlockers(b.s, c.position, [e3.root, ...(e2 ? [e2.root] : [])])) if (o.visible) { o.visible = false; stOcc.push(o); }
+    c.updateMatrixWorld(); for (const o of camBlockers(b.s, c.position, [e3.root, pov.g, ...(e2 ? [e2.root] : [])])) if (o.visible) { o.visible = false; stOcc.push(o); }
     if (CAVITY) {
       const p = pRef.current ??= makePost(W * Qr(), H * Qr());
       if (p.studio) {
@@ -6276,4 +6324,4 @@ export function checkAllSets(only?: string[]): { name: string; error: string }[]
   });
 }
 /** Solo para pruebas en Node (tools/foot_skate.mjs): construir un personaje y posarlo sin navegador. */
-export const __rigTest = { stageActor, signSide, rimLight, buildCaricature, POSES: Object.keys(RIG), buildFamily3D, buildGary3D, buildRocco3D, Kit, buildEarl3D, makePost, renderCavity, setStudio, setLook, OUTSET, SETS, camDef, fitPerson, personWorld, poseCamera, pairWorld, frameCast, punchIn, RACCOON_FAMILY, buildCast2, ROOMS, shotFor: shotPick };
+export const __rigTest = { stageActor, signSide, rimLight, buildCaricature, POSES: Object.keys(RIG), buildFamily3D, buildGary3D, buildRocco3D, Kit, buildEarl3D, makePost, renderCavity, setStudio, setLook, OUTSET, SETS, camDef, fitPerson, personWorld, poseCamera, pairWorld, frameCast, punchIn, RACCOON_FAMILY, buildCast2, ROOMS, shotFor: shotPick, crowdView, crowdFolk, crowdKind, crowdMaker, buildCrowd };

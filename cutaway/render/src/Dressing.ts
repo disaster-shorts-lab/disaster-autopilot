@@ -407,6 +407,7 @@ function floorFinish(A: O, k: O, p: { name: string; desc: string; fore?: boolean
   // en un interior manda la habitación (pared y suelo), no el nombre del sitio: el mismo salón sale en seis sitios de una historia y la alfombra tiene que ser la misma
   const seed = b.indoor ? seedOf(`${(p as O).wall}|${p.floor}|${String(p.floorTex)}`) : seedOf(p.name);
   if (p.fore === false) return;   // "fore": false = el sitio pinta su propio suelo (pista de pickleball reglamentaria)
+  if (b.indoor && (p.props as unknown[][]).some((q) => Array.isArray(q) && q[0] === "water")) return;   // una habitación inundada: la alfombra se veía a través del agua
   if (!b.indoor) { const sk = surfaceOf(text, false, hx2(p.ground), hx2(p.floor)); groundDetail(A, k, b.stand, seed, sk); sideGround(A, k, b.stand, seed, sk); foreGround(A, k, b.stand, seed, sk); return; }
   const big = !law && /concourse|stadium|basketball|\bgym\b|promgym|garage|warehouse|parking|train station|terminal|hangar|\bserver|factory|bowling/i.test(text);
   const home = ROOM.test(text) || HOME.test(text) && !/kitchen|laundry|bathroom|garage|office|station|firehouse|white house|dispatch/i.test(text);

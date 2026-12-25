@@ -257,7 +257,7 @@ export function celLines(w: number, h: number, color: THREE.Texture, normals: TH
       if (t == 0. && n0.a > 0.5) { vec3 a = n0.xyz * 2. - 1.;
         float c = min(min(nr.a > 0.5 ? dot(a, nr.xyz * 2. - 1.) : 1., nl.a > 0.5 ? dot(a, nl.xyz * 2. - 1.) : 1.), min(nu.a > 0.5 ? dot(a, nu.xyz * 2. - 1.) : 1., nd.a > 0.5 ? dot(a, nd.xyz * 2. - 1.) : 1.));
         /* el trazo de un pliegue nace fino y engorda donde el pliegue es más hondo, como con pincel; de golpe, donde el ángulo rozaba el límite salía a puntadas */
-        if (some) { float f = smoothstep(0.7, 0.5, c); if (f > 0.02) { t = ${LINE.fold.toFixed(2)} * (who ? 1. : 0.7) * mix(0.5, 1.08, f); ink = 0.9; } } else { float f = smoothstep(0.84, 0.7, c); if (f > 0.02) { t = mix(1.05, 0.55, far) * mix(0.5, 1., f); ink = mix(0.45, 0.2, far); } } }
+        if (some) { float f = smoothstep(0.7, 0.5, c); if (f > 0.02) { t = ${LINE.fold.toFixed(2)} * (who ? 1. : 0.7) * mix(0.5, 1.08, f); ink = 0.9; } } else { float f = smoothstep(0.84, 0.7, c) * (1. - smoothstep(12., 24., zn)); if (f > 0.02) { t = mix(1.05, 0.55, far) * mix(0.5, 1., f); ink = mix(0.45, 0.2, far); } } }   // a lo lejos, solo siluetas: los pliegues de un árbol a treinta metros eran un garabato
       gl_FragColor = vec4(t * ${k.toFixed(4)} / 8., ink, 0., 1.);
     }`, { tC: { value: color }, tN: { value: normals }, tD: { value: depth }, px, zk, up });
   const R = Math.max(2, Math.ceil(LINE.out * k)), taps = [...Array(2 * R + 1)].map((_, i) => i - R);

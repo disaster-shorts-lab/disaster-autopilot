@@ -118,6 +118,15 @@ export function headTopPx(c: THREE.PerspectiveCamera, head: THREE.Object3D, scre
   walk(head);
   return top;
 }
+export const LIFT_TOP = 575;   // px: borde de abajo del titular de dos líneas
+/** LO QUE SE LEE EN UN PLANO DE DETALLE, POR ENCIMA DEL SUBTÍTULO (25-12-2026: en el culo de la vela, el «+ 15 MORE», que es el chiste, quedaba debajo de «OF NAMES»).
+ *  `box`: hueco [arriba, abajo] en px; `span`: lo que ocupan los textos; `head`: hasta dónde llega la pieza por arriba. Se sube la imagen lo que deje el titular (el
+ *  mapache del cubo no mete la cara debajo) y, si los textos no caben, antes se aleja la cámara. */
+export function liftTexts(c: THREE.PerspectiveCamera, look: THREE.Vector3, span: () => [number, number] | null, head: () => number, box: [number, number], screenH = 1920): void {
+  let y = span(); if (!y || y[1] <= box[1]) return; const room = box[1] - box[0], tall = y[1] - y[0];
+  if (tall > room) { c.position.lerpVectors(look, c.position, Math.min(1.5, tall / room)); c.updateMatrixWorld(); y = span() ?? y; if (y[1] <= box[1]) return; }
+  const up = Math.min(0.25 * screenH, y[1] - box[1], head() - LIFT_TOP); if (up < 4) return; c.projectionMatrix.elements[9] -= up / screenH * 2; c.projectionMatrixInverse.copy(c.projectionMatrix).invert();
+}
 /** LAS CEJAS, A LA VISTA (24-12-2026, Rocco comiéndose las galletas): en el plano corto de comer, el titular le tapaba la frente y las cejas, que son media
  *  cara. La imagen baja lo justo para que las cejas queden por debajo de las letras. Devuelve cuánto (en parte del alto de la pantalla × 2). */
 export function keepBrowsClear(c: THREE.PerspectiveCamera, root: THREE.Object3D, screenH = 1920, safeY = TITLE_SAFE_Y): number {

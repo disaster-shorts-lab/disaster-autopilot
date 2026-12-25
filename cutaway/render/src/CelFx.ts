@@ -85,9 +85,15 @@ function tailGeo() { const N = 16, M = 18, pos: number[] = [], idx: number[] = [
 export function wingGeo() { const parts = [[0.0, 0.42, 0.13], [-0.42, 0.36, 0.115], [-0.84, 0.27, 0.1]] as const, pos: number[] = [], nor: number[] = [], idx: number[] = [], v = new THREE.Vector3();
   for (const [a, L, w] of parts) { const g = new THREE.SphereGeometry(1, 14, 10).scale(L / 2, w / 1.25, 0.045).translate(L / 2 - 0.02, 0, 0).rotateZ(a), P = g.attributes.position, N = g.attributes.normal, o = pos.length / 3; for (let i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i); pos.push(v.x, v.y, v.z + a * 0.02); nor.push(N.getX(i), N.getY(i), N.getZ(i)); } const I = g.index!; for (let i = 0; i < I.count; i++) idx.push(o + I.getX(i)); g.dispose(); }
   const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("normal", new THREE.Float32BufferAttribute(nor, 3)); g.setIndex(idx); return g; }
+/** Copia de un personaje SIN sus notas (25-12-2026): three copia `userData` pasándolo por JSON y ahí hay piezas enteras (brazos, manos, mandíbula, disfraces): cada copia
+ *  volcaba el muñeco varias veces, pedía 3 GB y tumbaba el navegador en los planos del alma y de los clones. */
+export function cloneRig(root: THREE.Object3D): THREE.Object3D | null {
+  const kept = new Map<THREE.Object3D, Record<string, unknown>>(); root.traverse((o) => { kept.set(o, o.userData); o.userData = Object.fromEntries(Object.entries(o.userData).filter(([, v]) => v === null || ["number", "string", "boolean"].includes(typeof v))); });
+  try { return root.clone(true); } catch { return null; } finally { kept.forEach((u, o) => { o.userData = u; }); }
+}
 /** El alma: copia suya en pálido que se separa del cuerpo, se pone derecha y sube flotando con su aureola. */
 export function spirit(scene: THREE.Scene, root: THREE.Object3D) {
-  let cl: THREE.Object3D; try { cl = root.clone(true); } catch { return null; }
+  const cl = cloneRig(root); if (!cl) return null;
   const a: THREE.Object3D[] = [], b: THREE.Object3D[] = []; root.traverse((o) => a.push(o)); cl.traverse((o) => b.push(o));
   const pale = new THREE.Color(0xe6f5ff), copies = new Map<THREE.Material, THREE.Material>(), drop = new Set<number>(); let head = -1; const arms: number[] = [];
   a.forEach((o, i) => { const j = JOINTS.get(o); if (j && !j.from.userData.armSide) drop.add(a.indexOf(j.from)); if (o.userData.pelvis) drop.add(i); if (o.userData.head && head < 0) head = i; if (o.userData.armSide) arms.push(i);
@@ -97,12 +103,13 @@ export function spirit(scene: THREE.Scene, root: THREE.Object3D) {
   const tail = new THREE.Mesh(tailGeo(), white); torso.add(tail); const halo = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.035, 10, 30), gold); halo.rotation.x = Math.PI / 2 - 0.35; (head >= 0 ? b[head] : cl).add(halo); halo.position.set(0, 0.86, 0);
   const wg = wingGeo(), wings = [-1, 1].map((s) => { const w = new THREE.Mesh(wg, flat(0xffffff)); w.position.set(s * 0.12, 0.5, -0.24); w.scale.set(s * 1.15, 1.15, 1); (w.material as THREE.Material).side = THREE.DoubleSide; torso.add(w); return w; });
   cl.visible = false; cl.userData.air = true; cl.userData.celActor = true; scene.add(cl); const Q = new THREE.Quaternion(), zero = new THREE.Vector3();
-  return { update(on: boolean, bt: number, t: number) { cl.visible = on; if (!on) return; const u = Math.max(0, bt - 0.2), e = ease(u / 0.55);
+  return { update(on: boolean, bt: number, t: number, side = 0) { cl.visible = on; if (!on) return; const u = Math.max(0, bt - 0.2), e = ease(u / 0.55), out = ease((u - 0.2) / 0.75);
     a.forEach((o, i) => { const c = b[i]; c.position.copy(o.position); c.quaternion.copy(o.quaternion); c.scale.copy(o.scale); c.visible = o.visible && !drop.has(i); }); cl.visible = true;
     // se despega y se endereza: el cuerpo puede estar tumbado, el alma acaba siempre de pie y de frente
     cl.quaternion.slerp(Q.identity(), e); if (body !== cl) { body.quaternion.slerp(Q.identity(), e); body.position.lerp(zero, e); } torso.quaternion.slerp(Q.identity(), e); torso.rotation.z += 0.1 * Math.sin(t * 2.1) * e; if (head >= 0) { b[head].quaternion.slerp(Q.identity(), e); b[head].rotation.z += 0.08 * Math.sin(t * 2.1 + 1); }
     arms.forEach((i) => { const s = a[i].userData.armSide as number; b[i].quaternion.slerp(Q.setFromAxisAngle(new THREE.Vector3(0, 0, 1), s * (0.7 + 0.16 * Math.sin(t * 2.6 + s))), e); });
-    const from = root.position; cl.position.set(from.x + 0.16 * Math.sin(t * 1.9) * e, from.y + 0.62 * e + Math.min(1.1, 0.42 * Math.max(0, u - 0.3)), from.z - 0.12 * e); cl.scale.multiplyScalar(0.86 * Math.min(1, 0.25 + u / 0.3));
+    const from = root.position; // sale por arriba y se queda flotando A SU LADO (25-12-2026): subía recta hasta quedar con la cabeza detrás del titular
+    cl.position.set(from.x + side * out + 0.06 * Math.sin(t * 1.9) * e, from.y + 0.44 * e + 0.05 * Math.sin(t * 2.3) * e, from.z - 0.26 * e); cl.scale.multiplyScalar(0.78 * Math.min(1, 0.25 + u / 0.3));
     tail.rotation.z = 0.14 * Math.sin(t * 2.4 + 0.6); wings.forEach((w, i) => { w.rotation.z = (i ? 1 : -1) * (0.55 + 0.4 * Math.sin(t * 11)); }); } };
 }
 

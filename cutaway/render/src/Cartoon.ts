@@ -5,7 +5,7 @@ import { FALL_AT, donLift, DON_S } from "./Gestures";
 import { cloudShape, dropGeo, flameGeo, puffScale, streakGeo } from "./FxShapes";
 import { HAND_RIG } from "./ClayArms";
 import { HANDS, type Grip } from "./Limbs";
-import { crownGeo, fireworks, bolts, earSteam, iceBlock, skeleton, spirit, tintActor, wingGeo } from "./CelFx";
+import { cloneRig, crownGeo, fireworks, bolts, earSteam, iceBlock, skeleton, spirit, tintActor, wingGeo } from "./CelFx";
 import { has } from "./upgrades";
 import { noise } from "./Natural";
 import { buildHats, skullOf } from "./Hats";
@@ -744,7 +744,7 @@ export function buildShock(scene: THREE.Scene, hide: Set<THREE.Material>) {
 /** Copia transparente del personaje (estela, alma) que copia su pose en cada fotograma. */
 function ghostOf(scene: THREE.Scene, root: THREE.Object3D, color: number, opacity: number) {
   const mat = new THREE.MeshBasicMaterial({ color, transparent: true, opacity, depthWrite: false });
-  let cl: THREE.Object3D; try { cl = root.clone(true); } catch { return null; }
+  const cl = cloneRig(root); if (!cl) return null;
   const a: THREE.Object3D[] = [], b: THREE.Object3D[] = []; root.traverse((o) => a.push(o)); cl.traverse((o) => b.push(o));
   a.forEach((o, j) => { const mm = (b[j] as THREE.Mesh).material as THREE.Material | undefined; if (mm) { if (mm.side === THREE.BackSide || (b[j] as unknown as THREE.Points).isPoints) b[j].visible = false; else (b[j] as THREE.Mesh).material = mat; } });
   cl.visible = false; cl.userData.air = true; scene.add(cl);
@@ -753,10 +753,10 @@ function ghostOf(scene: THREE.Scene, root: THREE.Object3D, color: number, opacit
 
 /** 9. Se le sale el alma (`take: "soul"`): una copia blanca transparente sube despacio desde su cuerpo, balanceándose. */
 export function buildSoul(scene: THREE.Scene, root: THREE.Object3D) {
-  if (has("cel_look")) { let sp: ReturnType<typeof spirit> | undefined; return { update(on: boolean, bt: number, t: number) { if (on && sp === undefined) sp = spirit(scene, root); sp?.update(on, bt, t); } }; }   // se construye solo si hace falta
+  if (has("cel_look")) { let sp: ReturnType<typeof spirit> | undefined; return { update(on: boolean, bt: number, t: number, side = 0) { if (on && sp === undefined) sp = spirit(scene, root); sp?.update(on, bt, t, side); } }; }   // se construye solo si hace falta
   const gh = ghostOf(scene, root, 0xe8f4ff, 0.42);
-  return { update(on: boolean, bt: number, t: number) {
-    if (!gh) return; gh.cl.visible = on; if (!on) return; gh.sync();
+  return { update(on: boolean, bt: number, t: number, side = 0) {
+    void side; if (!gh) return; gh.cl.visible = on; if (!on) return; gh.sync();
     const u = Math.max(0, bt - 0.2); gh.cl.position.set(root.position.x + 0.12 * Math.sin(t * 2.2), root.position.y + Math.min(1.6, u * 0.7), root.position.z - 0.05);
     gh.mat.opacity = 0.42 * Math.min(1, u / 0.3);
   } };
@@ -771,7 +771,7 @@ export function bigHeadScale(bt: number): number { return 1 + BIGHEAD * popScale
 /** Ejército de clones (`fx: "clones"`): seis copias suyas a todo color detrás de él, haciendo lo mismo; aparecen una a una con rebote. */
 export function buildClones(scene: THREE.Scene, root: THREE.Object3D) {
   const OFF: [number, number][] = [[-1.15, -0.9], [1.15, -0.9], [-2.2, -1.9], [2.2, -1.9], [-0.6, -2.4], [0.6, -2.4]];
-  const cl = OFF.map(() => { let c: THREE.Object3D; try { c = root.clone(true); } catch { return null; }
+  const cl = OFF.map(() => { const c = cloneRig(root); if (!c) return null;
     const a: THREE.Object3D[] = [], b: THREE.Object3D[] = []; root.traverse((o) => a.push(o)); c.traverse((o) => b.push(o));
     c.visible = false; c.userData.air = true; scene.add(c); return { c, a, b }; });
   return { update(on: boolean, bt: number) {
