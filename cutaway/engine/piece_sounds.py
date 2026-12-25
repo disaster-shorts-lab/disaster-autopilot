@@ -597,10 +597,14 @@ TAKES = {   # nombre: tomas grabadas [(toma, segundo, volumen)] y síntesis que 
     "bark": ([("bark", 0, 1.0)], []), "shutter": ([("shutter", 0, 1.0)], []), "flop": ([("flop", 0, 1.0)], []), "lid": ([("lid", 0, 1.0)], []), "clunk": ([("clunk", 0, 1.0)], [(thud, 0.0, 0.7)]),
     "hammer": ([("hammer", 0, 1.0)], [(lambda s: _ring([(1180, 30, 0.6), (2460, 38, 0.5), (3900, 55, 0.3)], 0.3, s), 0.0, 0.3)]), "collapse": ([("collapse", 0, 1.0), ("rubble", 0.35, 0.7)], [(thud, 0.05, 0.6)]),
     "car_crash": ([("car_crash", 0, 1.0)], []), "wood_crash": ([("planks", 0, 1.0), ("collapse", 0.05, 0.5)], [(thud, 0.0, 0.6)]), "quake": ([("quake", 0, 1.0)], [(lambda s: _norm(S.boom(s)), 0.0, 0.8)]),
-    "splash": ([("splash", 0, 1.0)], []), "cash": ([("coins", 0.1, 0.8)], [(ding, 0.0, 0.55)]), "zap": ([("arc", 0, 1.0)], []), "slide_open": ([("slide", 0, 1.0)], []),
-    "crash": ([("smash", 0, 1.0), ("glass", 0.02, 0.7), ("box", 0.0, 0.6), ("arc", 0.16, 0.35)], [(thud, 0, 0.6)]), "clink": ([("screw", 0, 1.0)], []), "clatter": ([("screws", 0, 1.0)], []),
+    "splash": ([("splash", 0, 1.0)], []), "cash": ([("till", 0, 1.0)], [(ding, 0.0, 0.7)]), "zap": ([("arc", 0, 1.0)], []), "slide_open": ([("slide", 0, 1.0)], []),
+    "crash": ([("smash", 0, 1.0), ("arc", 0.16, 0.3)], [(thud, 0, 0.6)]), "clink": ([("screw", 0, 1.0)], []), "clatter": ([("parts", 0, 1.0)], []), "glass": ([("shards", 0, 1.0)], []),
+    "bells": ([("bells", 0, 1.0)], []), "gasp": ([("gasp", 0, 1.0)], []), "flame": ([("flare", 0, 1.0)], []), "salt": ([("shaker", 0, 1.0)], []), "speaker": ([("intercom", 0, 1.0)], []),
+    "feedback": ([("feedback", 0, 1.0)], []), "stretch": ([("rubber", 0, 1.0)], [(stretch, 0.0, 0.3)]),
 }
-BEDS = {"diesel": ("earthmover", 0.0), "rotor": ("rotor", 0.0), "fire": ("blaze", 0.0), "siren": ("siren", 0.0), "waves": ("shore", 0.0), "water": ("shore", 0.5), "jet": ("jet", 0.0), "purr": ("purr", 0.0), "scrape": ("drag", 0.5)}
+BEDS = {"diesel": ("earthmover", 0.0), "rotor": ("rotor", 0.0), "fire": ("blaze", 0.0), "siren": ("siren", 0.0), "waves": ("shore", 0.0), "water": ("hose", 0.0), "jet": ("jet", 0.0), "purr": ("purr", 0.0), "scrape": ("drag", 0.2),
+        "cheer": ("cheer", 0.0), "crowd_laugh": ("laughs", 0.0), "sobs": ("sobs", 0.0), "screams": ("screams", 0.0), "snore": ("snore", 0.0), "slurp": ("slurp", 0.0), "vacuum": ("vacuum", 0.0), "tick": ("tick", 0.0),
+        "birds": ("birds", 0.0), "gulls": ("gulls", 0.0), "belt": ("belt", 0.0), "rattle": ("rattle", 0.0), "printer": ("printer", 0.0), "crickets": ("crickets", 0.0), "alarm": ("buzzer", 0.0)}
 
 
 def meow(seed):
