@@ -100,7 +100,7 @@ def test_snd_solo_con_nombres_que_existen():
 
 def test_los_gestos_nuevos_estan_en_las_dos_listas():
     g = src("Gestures.ts")
-    for pose in ("inspect", "work", "hammer", "finger_pull", "sprinkle"):
+    for pose in ("inspect", "work", "hammer", "finger_pull", "sprinkle", "ears"):
         assert pose in V.POSES_3D and re.search(rf"\b{pose}\b", g), pose
     for hat in ("mail", "army", "army2"):
         assert hat in V.HATS and f'"{hat}"' in src("Hats.ts") + src("Cartoon.ts") or hat in src("Hats.ts"), hat

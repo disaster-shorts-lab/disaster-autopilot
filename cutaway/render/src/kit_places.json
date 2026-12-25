@@ -34764,34 +34764,34 @@
     ],
     [
      "actor",
-     -0.84,
+     -0.98,
      -0.35,
      0,
      {
       "who": "brother",
       "pose": "shove",
       "mood": "angry",
-      "near": -0.84,
+      "near": -0.98,
       "nz": -0.12,
       "pair": 1,
-      "gap": 0.8,
-      "s": 1.08
+      "gap": 0.74,
+      "s": 1.34
      }
     ],
     [
      "actor",
-     -1.66,
+     -2.0,
      -0.35,
      0,
      {
       "who": "dad",
       "pose": "shove",
       "mood": "angry",
-      "near": -1.66,
-      "nz": -0.22,
+      "near": -2.0,
+      "nz": -0.26,
       "pair": 1,
-      "gap": 0.8,
-      "s": 1.08
+      "gap": 0.76,
+      "s": 1.42
      }
     ]
    ]
@@ -35808,7 +35808,8 @@
      {
       "focus": true,
       "fd": 2.9,
-      "fy": 1.35
+      "fy": 1.35,
+      "bite": 0.68
      }
     ],
     [
@@ -38184,7 +38185,24 @@
    ],
    "horizon": "#dff1ff",
    "name": "nodboat",
-   "desc": "his driveway with a big white boat on it and a SOLD sign",
+   "shots": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0.3,
+     0.3,
+     0.1
+    ],
+    [
+     -0.3,
+     -0.3,
+     0
+    ]
+   ],
+   "desc": "his driveway with a big white boat on it and a SOLD sign, the seller clapping",
    "props": [
     [
      "house",
@@ -38208,21 +38226,36 @@
     ],
     [
      "boat",
-     0.75,
-     -2.9,
-     0.75,
+     1.5,
+     -3.1,
+     0.42,
      {
-      "c": "#f4f4f2"
+      "c": "#f4f4f2",
+      "near": 1.62
      }
     ],
     [
      "sign_post",
-     -1.55,
-     -1.0,
-     0.2,
+     0.95,
+     -0.5,
+     -0.1,
      {
       "text": "SOLD",
-      "s": 0.62
+      "s": 0.56,
+      "near": 0.98,
+      "c": "#d6262e"
+     }
+    ],
+    [
+     "actor",
+     -0.95,
+     -0.35,
+     0.4,
+     {
+      "who": "brother",
+      "pose": "clap",
+      "mood": "happy",
+      "near": -0.95
      }
     ]
    ]
@@ -38399,16 +38432,16 @@
     ],
     [
      "suitcase_pile",
-     2.2,
-     -1.9,
+     0.0,
+     -1.75,
      0,
      {
-      "n": 5
+      "n": 8
      }
     ],
     [
      "plant",
-     0.4,
+     3.0,
      -2.6
     ]
    ]
@@ -38467,6 +38500,23 @@
    "indoor": true,
    "dress": false,
    "name": "nodcourt",
+   "shots": [
+    [
+     0.1,
+     0.1,
+     0
+    ],
+    [
+     0.35,
+     0.35,
+     0
+    ],
+    [
+     0.2,
+     0.2,
+     0.06
+    ]
+   ],
    "desc": "courtroom with a tall judge bench and flags",
    "wall": "#8a5a34",
    "side": "#7a4e2c",
@@ -38914,22 +38964,59 @@
    ],
    "horizon": "#dff1ff",
    "name": "lbscar",
-   "desc": "airport pickup lane, a small green car with the trunk open",
+   "shots": [
+    [
+     0.42,
+     0.42,
+     0
+    ],
+    [
+     0.42,
+     0.42,
+     0
+    ],
+    [
+     0.42,
+     0.42,
+     0
+    ],
+    [
+     0.42,
+     0.42,
+     0
+    ]
+   ],
+   "desc": "airport pickup lane, grandma at the wheel of a tiny convertible with him stuffed in the back",
    "props": [
     [
-     "car",
-     1.2,
-     -3.0,
-     0.9,
+     "actor",
+     1.12,
+     -0.08,
+     0,
      {
-      "c": "#2a9a5a",
+      "who": "grandma",
+      "pose": "work",
+      "mood": "happy",
+      "near": 1.12,
+      "nz": -0.08,
+      "y": 0.3,
+      "heading": 0.9
+     }
+    ],
+    [
+     "car",
+     -3.6,
+     -7.0,
+     0.2,
+     {
+      "c": "#d6a03a",
       "style": "compact"
      }
     ],
     [
      "lamp",
-     -3.0,
-     -6.0
+     -2.6,
+     -5.0
     ],
     [
      "storefront",
@@ -42727,6 +42814,56 @@
       "heading": -1.57,
       "gox": -0.62
      }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "ground": "#7cc95a",
+   "floor": "#8a8e96",
+   "sky": [
+    "#5aa8e8",
+    "#dff1ff"
+   ],
+   "horizon": "#dff1ff",
+   "name": "nodloud",
+   "desc": "street corner, a fire truck drives by with its siren on",
+   "props": [
+    [
+     "fire_truck",
+     2.6,
+     -3.4,
+     0,
+     {
+      "hose": false,
+      "v": 2.6
+     }
+    ],
+    [
+     "storefront",
+     -5.8,
+     -10,
+     0,
+     {
+      "c": "#6a8ab8",
+      "w": 6
+     }
+    ],
+    [
+     "storefront",
+     5.6,
+     -10.5,
+     0,
+     {
+      "c": "#c8a85a",
+      "w": 6
+     }
+    ],
+    [
+     "cone",
+     2.2,
+     -2.0
     ]
    ]
   }

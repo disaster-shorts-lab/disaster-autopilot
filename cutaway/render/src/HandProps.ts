@@ -39,12 +39,13 @@ export function hotdog(k: O, g: O) {
   pill(k, g, 0.0245, 0.2, 0xb8442a, 0.018, 0, 0.002); tube(k, g, Array.from({ length: 15 }, (_, i) => [0.0365 + 0.002 * (i % 2), -0.1 + i * 0.0143, 0.012 + (i % 2 ? 0.013 : -0.011)] as [number, number, number]), 0.0055, 0xffd02a, 60);
 }
 /** Taco (de canto: la cara mira a x): tortilla doblada y el relleno asomando por arriba. */
-export function taco(k: O, g: O) {
-  const geo = slab(softShape([[0.1, 0, 0.012], ...Array.from({ length: 11 }, (_, i) => { const a = PI * (0.06 + 0.088 * i); return [0.1 * Math.cos(a), 0.1 * Math.sin(a), 0.01] as Rnd; }), [-0.1, 0, 0.012]]), 0.012, 0.004);
+export function taco(k: O, g: O, bite = false) {   // `bite`: con un mordisco arriba a la derecha (tres dentelladas)
+  const gone = (a: number) => bite && a > PI * 0.17 && a < PI * 0.48, pol = (a: number, r: number, q: number) => [r * Math.cos(a * PI), r * Math.sin(a * PI), q] as Rnd, arc = Array.from({ length: 11 }, (_, i) => PI * (0.06 + 0.088 * i));
+  const geo = slab(softShape([[0.1, 0, 0.012], ...arc.filter((a) => a <= PI * 0.17).map((a) => pol(a / PI, 0.1, 0.01)), ...(bite ? [[0.185, 0.1, 0.002], [0.2, 0.074, 0.008], [0.255, 0.068, 0.008], [0.27, 0.08, 0.001], [0.29, 0.058, 0.008], [0.36, 0.058, 0.008], [0.375, 0.08, 0.001], [0.395, 0.068, 0.008], [0.45, 0.074, 0.008], [0.465, 0.1, 0.002]].map(([a, r, q]) => pol(a, r, q)) : arc.filter((a) => a > PI * 0.17 && a < PI * 0.48).map((a) => pol(a / PI, 0.1, 0.01))), ...arc.filter((a) => a >= PI * 0.48).map((a) => pol(a / PI, 0.1, 0.01)), [-0.1, 0, 0.012]]), 0.012, 0.004);
   [-1, 1].forEach((s) => { const p = k.group(s * 0.012, -0.045, 0, g); p.rotation.y = PI / 2; const q = k.mesh(geo, s < 0 ? 0xf6c765 : 0xe0a94a, 0, 0, 0, 0.01, p); q.rotation.x = s * 0.16; });
-  for (let i = 0; i < 11; i++) { const a = PI * (0.08 + 0.84 * (i / 10)); k.ball(0.021, i % 2 ? 0x6fcb4a : 0x4fa83a, 0, -0.045 + Math.sin(a) * 0.094, Math.cos(a) * 0.094, g).scale.set(1.3, 0.8, 1.1); }
-  for (let i = 0; i < 5; i++) { const a = PI * (0.17 + 0.165 * i); k.box(0.022, 0.02, 0.022, 0xe0382e, -0.012 + 0.02 * (i % 2), -0.045 + Math.sin(a) * 0.108, Math.cos(a) * 0.108, 0.005, g).rotation.set(a, 0.5, 0.3); }
-  for (let i = 0; i < 6; i++) { const a = PI * (0.12 + 0.15 * i), c = k.box(0.008, 0.034, 0.008, 0xffc83a, 0.012 - 0.022 * (i % 2), -0.045 + Math.sin(a) * 0.106, Math.cos(a) * 0.106, 0.002, g); c.rotation.x = -a + 0.9 * (i % 2 ? 1 : -1); }
+  for (let i = 0; i < 11; i++) { const a = PI * (0.08 + 0.84 * (i / 10)); if (!gone(PI - a)) k.ball(0.021, i % 2 ? 0x6fcb4a : 0x4fa83a, 0, -0.045 + Math.sin(a) * 0.094, Math.cos(a) * 0.094, g).scale.set(1.3, 0.8, 1.1); }
+  for (let i = 0; i < 5; i++) { const a = PI * (0.17 + 0.165 * i); if (!gone(PI - a)) k.box(0.022, 0.02, 0.022, 0xe0382e, -0.012 + 0.02 * (i % 2), -0.045 + Math.sin(a) * 0.108, Math.cos(a) * 0.108, 0.005, g).rotation.set(a, 0.5, 0.3); }
+  for (let i = 0; i < 6; i++) { const a = PI * (0.12 + 0.15 * i); if (gone(PI - a)) continue; const c = k.box(0.008, 0.034, 0.008, 0xffc83a, 0.012 - 0.022 * (i % 2), -0.045 + Math.sin(a) * 0.106, Math.cos(a) * 0.106, 0.002, g); c.rotation.x = -a + 0.9 * (i % 2 ? 1 : -1); }
 }
 /** Dedo de espuma: una mano de verdad con el índice arriba, el pulgar y los otros tres doblados, y su «#1». */
 export function foamFinger(k: O, g0: O) {

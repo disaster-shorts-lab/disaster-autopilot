@@ -305,6 +305,10 @@ Registro de mejoras y su estado: documento «Registro de mejoras» del proyecto 
   abierto (`mailbox` con `open`), nevera a la que se le cae la puerta (`open_fridge` con `fall`), puerta que se cae entre los escombros
   (`rubble_house` con `door`), tornillos que caen a su hora (`screw_row` con `t0`), cubo que cambia de cartel (`order_can` con `text`), rótulo que aparece
   (`home_window` con `signT`). Gata: `yawn` (bostezo) y `stare`.
+- **Más piezas que pasan de un estado a otro**, en segundos desde que entra el plano: taco al que le dan el mordisco (`lava_plate` con `bite`), bici que se desarma
+  (`kid_bike` con `apart` y `at`), camión de bomberos que pasa con la sirena (`fire_truck` con `hose: false` y `v`, metros por segundo). Una pieza `actor`
+  puede irse andando: `gox` (m/s hacia un lado) o `go` (hacia el fondo), con `heading` para saber hacia dónde mira.
+- **Taparse los oídos**: `pose: "ears"` (palmas en las orejas y ojos apretados, > <) cuando algo hace mucho ruido.
 - **Tele sin señal** (`tv` con `bad: true`): nieve y «NO SIGNAL» hasta que él pulsa (`fix: 0.5`, segundos). **Quien lleva `hat: veil` va de novia**: vestido
   blanco hasta los pies. Todas las piezas que él toca o mira llevan `near`.
 - **Lo que se nombra va en cuadro siempre**: «grandma's TV» con la tele tapada por él, «somebody waves» en primer plano de su cara… Con dos personajes y un

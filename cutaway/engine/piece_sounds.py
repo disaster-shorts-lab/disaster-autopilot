@@ -584,11 +584,17 @@ def _bed_of(name, synth, mix: float = 0.0):
     return f
 
 
+def _foley(name: str, seed: int) -> np.ndarray:
+    from . import foley   # aquí dentro: foley.py también mira este módulo
+    return foley.MAKE[name](seed)
+
+
 HIT_SYNTH = {"clink": clink, "clatter": clatter, "hammer": hammer, "creak": creak, "thud": thud, "collapse": collapse, "quake": quake, "glass": glass, "crash": crash, "wood_crash": wood_crash,
        "car_crash": car_crash, "pop": pop, "clunk": clunk, "lid": lid, "clang": clang, "slam": slam, "strike": strike, "flame": flame, "rip": rip, "tape": tape, "crumple": crumple,
        "zipper": zipper, "burp": burp, "tv_on": tv_on, "tv_off": tv_off, "power_down": power_down, "power_up": power_up, "zap": zap, "ding": ding, "shop_bell": shop_bell, "beep2": beep2,
        "wrong": wrong, "cash": cash, "horn": horn, "speaker": speaker, "slide_open": slide_open, "shutter": shutter, "bells": bells, "fall_whistle": fall_whistle, "flop": flop,
-       "salt": salt, "bark": bark, "boing": boing, "gasp": gasp, "sparkle": S.sparkle, "splash": lambda s: _norm(S.splash(s)), "whoosh": lambda s: _norm(S.whoosh(s, 0.45)), "gavel": lambda s: _norm(S.knock(s)), "jingle": jingle, "feedback": feedback, "stretch": stretch}
+       "salt": salt, "bark": bark, "boing": boing, "gasp": gasp, "sparkle": S.sparkle, "splash": lambda s: _norm(S.splash(s)), "whoosh": lambda s: _norm(S.whoosh(s, 0.45)), "gavel": lambda s: _norm(S.knock(s)), "jingle": jingle, "feedback": feedback, "stretch": stretch,
+       "crunch": lambda seed: _foley("crunch", seed)}
 LOOP_SYNTH = {"rattle": rattle, "scrape": scrape, "diesel": diesel, "rotor": rotor, "fire": fire, "sizzle": sizzle, "slurp": slurp, "water": water, "birds": birds, "waves": waves, "belt": belt,
         "jet": jet, "alarm": alarm, "static": static, "vacuum": vacuum, "purr": purr, "siren": siren, "paper": crackle_paper, "printer": printer, "gulls": gulls, "club_bass": club_bass, "crickets": night, "tick": tick, "snore": snore, "cheer": cheer, "crowd_laugh": crowd_laugh, "screams": screams, "sobs": sobs}
 TAKES = {   # nombre: tomas grabadas [(toma, segundo, volumen)] y síntesis que se le suma
@@ -687,9 +693,11 @@ def cues(kind: str, o: dict, dur: float) -> list[Cue]:
     if kind == "fire_stove":
         return [("fire", 0.0, 0.32, None)]
     if kind == "lava_plate":
-        return [("flame", 0.0, 0.35), ("sizzle", 0.0, 0.2, None)]
+        return [("flame", 0.0, 0.35), ("sizzle", 0.0, 0.2, None)] + ([("crunch", float(g("bite")), 0.5)] if g("bite") else [])
     if kind == "straw_tank":
         return [("slurp", 0.0, 0.36, 1.25)]
+    if kind == "fire_truck" and o.get("hose") is False:   # pasa con la sirena, sin manguera
+        return [("siren", 0.0, 0.26, None), ("diesel", 0.0, 0.14, None)]
     if kind == "fire_truck":
         return [("water", 0.0, 0.3, None), ("siren", 0.0, 0.1, None)]
     if kind == "dry_lake":

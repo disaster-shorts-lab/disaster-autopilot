@@ -1,4 +1,4 @@
-import { clothesBall } from "./Pieces4";
+import { clothesBall, openCar } from "./Pieces4";
 import * as THREE from "three";
 import { castMaterials } from "./Cel";
 import { FALL_AT, donLift, DON_S } from "./Gestures";
@@ -37,7 +37,7 @@ export function handShapeFor(pose: string, prop: string | undefined, raised: boo
   return "open";
 }
 
-const OPEN = new Set(["wave", "panic", "recoil", "shrug", "jump", "fall", "dance", "stretch", "hug", "shove", "high_five", "scream", "hide", "whisper", "pat", "stare"]), FLAT = new Set(["facepalm", "cover", "clap", "salute", "plead", "bow", "kiss", "sneak", "push"]), HOLD = new Set(["eat", "drink", "phone", "write", "give", "open_door", "throw", "pull", "hang", "grab", "handshake", "shake", "cross_arms", "clench"]);
+const OPEN = new Set(["wave", "panic", "recoil", "shrug", "jump", "fall", "dance", "stretch", "hug", "shove", "high_five", "scream", "hide", "whisper", "pat", "stare"]), FLAT = new Set(["ears", "facepalm", "cover", "clap", "salute", "plead", "bow", "kiss", "sneak", "push"]), HOLD = new Set(["eat", "drink", "phone", "write", "give", "open_door", "throw", "pull", "hang", "grab", "handshake", "shake", "cross_arms", "clench"]);
 /** Lo que se lleva encima de la palma: platos y bandejas. */
 export const PLATTERS = new Set(["cookies", "sample_tray", "turkey", "ham", "pizza_box", "fruitcake"]);
 /** Los dedos de cada gesto (24-12-2026). `raised`: es la mano del gesto; `lift`: cuánto queda la mano por encima del codo (hablando, la que sube se abre). */
@@ -308,7 +308,7 @@ export function buildSmash(scene: THREE.Scene, kind: string) {
 
 /** Vehículos con el protagonista dentro (campo `ride` de la mascota): carrito del súper (de pie dentro), patinete, coche de choque y
  *  carrito de golf. Se mueven con él (walk/run/path) y las ruedas giran con la distancia. `lift` = cuánto sube el personaje. */
-export const RIDES = ["cart", "scooter", "bumper", "golf", "truck", "bar", "table", "chimney", "jetski", "trashcan", "clothes", "clothes_big", "clothes_belt"] as const;
+export const RIDES = ["cart", "scooter", "bumper", "golf", "truck", "bar", "table", "chimney", "jetski", "trashcan", "clothes", "clothes_big", "clothes_belt", "clothes_car"] as const;
 export const TRUCK_K = 0.68;   // tamaño de la camioneta respecto a una real
 export function buildRide(scene: THREE.Scene, kind: string) {
   const g = new THREE.Group(); g.visible = false; g.userData.air = true; scene.add(g);
@@ -365,6 +365,8 @@ export function buildRide(scene: THREE.Scene, kind: string) {
     const H = 0.34, st = 0xaeb4be, q = new THREE.Group(); q.position.y = H; g.add(q); lift = 0.4 + H; clothesBall(q, toon, true); box(9.6, H - 0.06, 1.2, toon(st), 0, (H - 0.06) / 2, 0.05); box(9.6, 0.06, 1.24, toon(0x23262e), 0, H - 0.03, 0.05); for (let i = 0; i < 30; i++) box(0.035, 0.012, 1.16, toon(0x4a4f5c), -4.6 + i * 0.32, H + 0.003, 0.05); for (let i = 0; i < 24; i++) box(0.2, 0.07, 0.012, toon(i % 2 ? 0x23262e : 0xffc83a), -4.6 + i * 0.4, H - 0.16, 0.656);
     [[-1.42, 0x2a6ad6, 0.62, 0.8], [1.45, 0xd6262e, 0.66, 0.74], [2.35, 0x3a9a4a, 0.6, 0.9], [-2.3, 0xffb02a, 0.64, 0.7], [3.3, 0x8a4ac8, 0.6, 0.8], [-3.2, 0x2ab8b8, 0.6, 0.82]].forEach(([x, c, w, h], i) => { const b = new THREE.Group(); b.position.set(x, H, 0.02); b.rotation.y = i % 2 ? 0.14 : -0.12; g.add(b); const add = (bw: number, bh: number, bd: number, col: number, bx: number, by: number, bz: number) => b.add(box(bw, bh, bd, toon(col), bx, by, bz));
       add(w, h, 0.32, c, 0, h / 2, 0); [-0.22, 0.22].forEach((d) => add(0.05, h + 0.01, 0.335, 0x23262e, d * w, h / 2, 0)); add(0.26, 0.04, 0.06, 0x23262e, 0, h + 0.05, 0); [-0.1, 0.1].forEach((d) => add(0.03, 0.06, 0.04, 0x23262e, d, h + 0.02, 0)); });
+  } else if (kind === "clothes_car") {   // la bola de ropa embutida en un descapotable (25-12-2026)
+    lift = 0.4 + 0.22; const q = new THREE.Group(); q.position.y = 0.22; g.add(q); clothesBall(q, toon, true, false); openCar(g, toon);
   } else if (kind === "clothes" || kind === "clothes_big") {   // toda la ropa puesta (25-12-2026): una bola de jerséis y abrigos con su cabeza encima
     lift = kind === "clothes" ? 0.02 : 0.4; clothesBall(g, toon, kind === "clothes_big");
   } else if (kind === "jetski") {   // moto de agua de pie (23-12-2026, el regalo de la abuela): casco amarillo y blanco, manillar, y hielo que sale disparado detrás

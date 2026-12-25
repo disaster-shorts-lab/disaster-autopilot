@@ -183,3 +183,6 @@ vídeo por bueno, repasar la lista entera.
 | 25-12 | «MUMBLES» encima del «JUDGE» del estrado, «RACCOON» encima de «TRASH», y el remate «+ 15 MORE» debajo del subtítulo | `Framing.liftTexts` y placas que se apagan; `test_lo_que_se_lee_en_el_detalle_queda_encima_del_subtitulo` |
 | 25-12 | En primera persona no se veían los brazos (se quitaban por estar «pegados a la cámara») | `camBlockers` no toca los suyos |
 | 25-12 | Las caricaturas eran una bola con una cabecita y brazos sueltos | `CaricatureCast.ts`; `test_las_caricaturas_son_gente_del_reparto` |
+| 25-12 | Un sitio podía fallar al montarse («hay un objeto delante del personaje») según qué plano se hubiera dibujado antes: la paja recordaba la boca del plano anterior | `freshBeat()` lo reinicia todo; `test_un_sitio_se_monta_sin_recordar_el_plano_anterior` |
+| 25-12 | Lo que un sitio apaga en grupo (la lechuga del taco mordido) seguía viéndose: se fundía con el resto al montar el sitio | `mergeStatic` mira si se ve de verdad, contando los grupos que lo contienen (`seen`) |
+| 25-12 | «You bought his boat» con el barco tapado, «it's loud» en una calle vacía, el juez cortado | Repaso frase a frase: lo que se nombra, entero y en cuadro (`near`, `shots`, `vista`) |
