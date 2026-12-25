@@ -631,6 +631,9 @@ existentes que más afectan al humor: prohibido esperar Actions con `sleep` (usa
 ## Leer barato y pruebas
 - No leas enteros archivos grandes (`Toon3D.tsx`, `EPISODE_FORMAT.md`, `Scene2D.tsx`, `Composer.tsx`…): `grep -n` y luego el tramo.
   Salidas de comandos cortas (`| tail`, `-q`). Para vídeo, hojas de contacto. No releas lo que ya está en el contexto.
+- **Sonido del humor** (Luis, 25-12-2026; NORMAS §21): `score.py` (la pieza del vídeo, la de cada escena y los golpes de orquesta), `ambience.py` (cada sitio suena a lo que dice su `desc`), `mixdown.py` (mezcla
+  pensada para el altavoz del móvil). En el beat: `"sting": "dun"` o `false`, `"ambience": false`; en el `visual` de la escena, `"tune": "duelo"`. Claude no oye: todo sonido nuevo pasa por el oído de Gemini
+  (`gh workflow run oido.yml -f args="--places home city"`, `--stings`, `--bank`, `--ab antes.mp3 ahora.mp3`). Una muestra para Luis lleva la voz con los pitidos puestos (`bleep.apply`), nunca `voice_tight.wav` a pelo.
 - **Pruebas por tandas** (Luis, 25-12-2026): entre mejora y mejora, solo las de lo que se ha tocado; las completas, UNA vez al cerrar la tanda y antes de subir: `bash scripts/dev/pruebas.sh todas` (sin `todas`, la pasada rápida: no mira los 627 sitios, solo los cambiados y uno de cada doce). Lo que gasta créditos no son las pruebas, son los pasos: juntar cambios y mirar una sola hoja de imágenes por mejora. Escenarios: `node cutaway/render/tools/check_sets.mjs`; vista previa:
   `python -m cutaway.engine.preview episodes/<id>.json` (`REMOTION_BROWSER_EXECUTABLE=/usr/bin/google-chrome`).
 - Tareas mecánicas (localizar código, resumir un log) con subagentes baratos (`orynax-explorer`, `ci-log-reader`).
