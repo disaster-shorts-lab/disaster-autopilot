@@ -319,3 +319,20 @@ Registro de mejoras y su estado: documento «Registro de mejoras» del proyecto 
 - **Sonidos juzgados de oído** (`oido.yml` → `python -m cutaway.engine.oido`): Gemini escucha cada sonido sin saber qué es y dice qué oye y cómo de real suena; lo
   que saca menos de 6 se cambia por una grabación (`cutaway/sfx_lib/`, solo CC0 o Lumina; la procedencia va en `NOTICE.md`).
 - **Solo publicar**: si el render salió bien y falló Buffer, `auto-produce.yml` con `solo_publicar: true` programa ese mismo vídeo sin volver a renderizar.
+
+## 16. Actuación con variedad (25-12-2026, automático)
+
+- **De pie nadie espera con los dos brazos colgando iguales** (`Attitudes.ts`): cada ánimo tiene su manera de estar (caderas, bolsillos, a la espalda, en el
+  cinturón, brazos cruzados, puños apretados, retorciéndose o frotándose las manos, rascándose la cabeza…), con el peso en una pierna y el cuerpo de medio lado.
+  Al hablar, una mano sale a gesticular y vuelve a su sitio; cada tres segundos cambia de postura. El mapache usa el bolsillo de la sudadera.
+- **El mismo gesto no se dibuja dos veces igual en un vídeo**: señalar, celebrar, asustarse, encogerse de hombros, pánico, suplicar, facepalm, saludar, sacar
+  músculo, pensar, reír y bailar tienen de 2 a 4 versiones (`VARIANTS`), que se van turnando solas. Cada vídeo empieza por una distinta. Con algo en la mano sale
+  la de siempre. No hay que pedir nada en el guion: `pose: "cheer"` vale para todas.
+- **La mano libre de los gestos de una mano** (señalar, saludar, teléfono, beber…) no cuelga siempre: a veces en la cadera, a veces doblada.
+- **Versión nueva de un gesto**: se nota de verdad la diferencia, la mano no salta más de 0,3 m en un fotograma y no se mete en la cabeza. Lo mira
+  `tools/acting.mjs` (y `tests/test_actitudes.py`). Si el gesto suena, `foley.VARIANTS` tiene que tener el mismo número de versiones.
+- **Rótulos y efectos en 2D con la línea de la serie** (`Overlays2D.tsx`): pantalla rota con grietas gordas y esquirlas, rayas de velocidad en cuña y borde de tinta en
+  todas las tarjetas (chat, GPS, gráfica, logro, mensajes, llamada, recibo).
+- **Un letrero del sitio nunca se lee detrás del titular ni de una tarjeta**: se apaga entero, no a medias. Con titular de una línea solo cuenta lo que esa línea tapa.
+- **Las marcas del suelo son las del sitio** (`Dressing.floorMarks`): pasillo amarillo en almacenes y garajes, cenefa en terminales, puntos en la bolera, círculo
+  central en una cancha y losetas de goma en un gimnasio.

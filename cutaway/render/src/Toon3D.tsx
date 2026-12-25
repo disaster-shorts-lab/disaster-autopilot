@@ -41,7 +41,7 @@ import { perform, blended, liveCamera } from "./Body";
 import { gaitLegs as gait, WALK_K, solesOf } from "./Gait";
 import { buildPet, type PetSpec } from "./Pets";
 import { cloudShape, leafShape } from "./FxShapes";
-import { canHoldBoth, holdBoth } from "./Hold2";
+import { canHoldBoth, holdBoth, padAtRest, writeOn } from "./Hold2";
 import { planeSeat } from "./Pieces6";
 import { dressFig, FIG_LIVE, figSpec, figState, type FigInfo } from "./FigureCast";
 import { dressStage, filmArm, readArms, STAGE_PROP, stageArms, stageDo, stageHands, stageItem, stageSpec } from "./StageCast";
@@ -3407,6 +3407,7 @@ export function uprightProps(root: THREE.Object3D, t = 0) {
     if (!o.userData.p0) { o.userData.p0 = o.position.clone(); o.userData.q0 = o.quaternion.clone(); }
     o.position.copy(o.userData.p0);
     if (!o.visible) continue;
+    if (o.userData.s0w && !o.userData.writing) padAtRest(o);
     const k = (o.userData.mouthK as number) || 0, fk = (o.userData.floorK as number) || 0, jolt = (o.userData.jolt as number) || 0, wob = (o.userData.wob as number) || 0;
     const b = UP_BASE[o.userData.propName as string] ?? [0, 0, 0];
     o.parent!.updateWorldMatrix(true, false);
@@ -3421,6 +3422,8 @@ export function uprightProps(root: THREE.Object3D, t = 0) {
       if (k > 0) UP_T.set(MOUTH_AT[0], MOUTH_AT[1] - (o.userData.sip ? SIP_LOW : 0), MOUTH_AT[2]); else UP_T.set(EAR_AT[0] * (head.worldToLocal(UP_T.copy(UP_W)).x >= 0 ? 1 : -1), EAR_AT[1], EAR_AT[2]);
       head.localToWorld(UP_T); reachWith(o, head, UP_W.clone().lerp(UP_T, k > 0 ? k * k * (3 - 2 * k) : ear)); o.parent!.updateWorldMatrix(true, false);
     }
+    if (has("cel_look") && o.userData.writing && o.userData.propName === "notepad" && head) {   // ESCRIBE DE VERDAD (25-12-2026): la libreta en una mano y el boli en la otra, renglón a renglón (Hold2.writeOn)
+      const A = root.userData.arms as [ArmQ, ArmQ] | undefined; if (A?.[0]?.sh && A[1]?.sh) { writeOn(o, A, t, (o.userData.bt as number) ?? 0); continue; } }
     if (has("cel_look") && o.userData.both && !root.userData.bigDuo && fk === 0 && k === 0 && head && canHoldBoth(String(o.userData.propName))) {   // con las dos manos, delante del cuerpo (Hold2.ts)
       const A = root.userData.arms as [ArmQ, ArmQ] | undefined; if (A?.[0]?.sh && A[1]?.sh) { holdBoth(o, A, head, b, t, JOLT_UP * jolt, JOLT_TILT * wob, o.userData.both === 2 ? sm01(((o.userData.bt as number) ?? 0) / 0.3) : 0); continue; } }
     if (root.userData.bigDuo && fk === 0 && k === 0 && TWO_HANDS.has(String(o.userData.propName))) {   // lo grande que se ofrece a otro (Gestures.DUO.give): en medio de las dos manos, estén donde estén
@@ -3520,7 +3523,7 @@ function bite(p: { pose?: string; bt: number; prop?: string }, props: Record<str
     if (g0) { g0.userData.pop = 1; g0.userData.floorK = ps0 === "grab" ? pickFloor(p.bt) : DROP_POSES.has(ps0 ?? "") ? sm01((Math.max(0, p.bt) - DROP_AT) / 0.22) : 0;   // al caerse o desmayarse, se le cae
       // LO QUE LLEVA REACCIONA (mejora 10 de las 20): con un susto, un grito, un salto o una caída, el objeto da un bote y se ladea; corriendo, se bambolea
       g0.userData.flipK = ps0 === "inspect" ? 0.66 * sm01((Math.max(0, p.bt) - 0.22) / 0.4) : ps0 === "sprinkle" ? 1.06 * sm01(Math.max(0, p.bt) / 0.22) : 0; g0.userData.pour = ps0 === "sprinkle" && p.bt > 0.2;   // mirar por debajo: le da la vuelta
-      g0.userData.both = TWO_HANDS.has(p.prop!) && (CARRY_IDLE.has(ps0 ?? "") || ps0 === "give") ? (ps0 === "give" ? 2 : 1) : 0; g0.userData.onTable = ps0 === "grab"; g0.userData.earK = ps0 === "phone" ? sm01(Math.max(0, p.bt) / 0.3) : 0; g0.userData.speakK = p.prop && SPEAK_PROPS.has(p.prop) && SPEAK_POSES.has(ps0 ?? "") ? sm01(Math.max(0, p.bt) / 0.25) : 0;
+      g0.userData.writing = ps0 === "write"; g0.userData.both = TWO_HANDS.has(p.prop!) && (CARRY_IDLE.has(ps0 ?? "") || ps0 === "give") ? (ps0 === "give" ? 2 : 1) : 0; g0.userData.onTable = ps0 === "grab"; g0.userData.earK = ps0 === "phone" ? sm01(Math.max(0, p.bt) / 0.3) : 0; g0.userData.speakK = p.prop && SPEAK_PROPS.has(p.prop) && SPEAK_POSES.has(ps0 ?? "") ? sm01(Math.max(0, p.bt) / 0.25) : 0;
       const b = Math.max(0, p.bt); g0.userData.jolt = JOLT_POSES.has(ps0 ?? "") ? (b < JOLT_S ? Math.sin(b / JOLT_S * Math.PI) * (1 - b / JOLT_S) : 0) : 0;
       g0.userData.wob = JOLT_POSES.has(ps0 ?? "") && b < JOLT_S * 1.6 ? Math.sin(b * 26) * (1 - b / (JOLT_S * 1.6)) : ps0 === "run" ? 0.35 * Math.sin(b * 14) : ps0 === "shiver" ? 0.25 * Math.sin(b * 38) : 0; } }
   const pc = p.prop && isEat(p.pose) ? other?.[PIECE[p.prop]] : undefined;
@@ -3942,8 +3945,8 @@ function commonProps(k: Kit, el: THREE.Object3D, y = -0.36) {
   const fry = g(0.09); [[-0.02, 0.3], [0.02, -0.25]].forEach(([x, r]) => { k.box(0.022, 0.16, 0.022, 0xf2c84a, x, 0.02, 0, 0.004, fry).rotation.z = r; });   // un par de patatas en la mano
   const kernel = g(0.09); [[0, 0], [0.03, 0.02], [-0.02, 0.03], [0.01, -0.03]].forEach(([x, y]) => k.ball(0.028, 0xfff6d8, x, y, 0, kernel));   // puñado de palomitas
   // libreta con boli (30 mejoras, n.º 10): al escribir sin objeto, escribía en el aire
-  const notepad = g(0.09); k.box(0.17, 0.22, 0.02, 0xfffdf2, 0, -0.02, 0, 0.004, notepad); k.box(0.17, 0.03, 0.024, 0x2a6ad6, 0, 0.085, 0, 0.004, notepad); [0.03, -0.01, -0.05].forEach((ly) => k.box(0.12, 0.006, 0.004, 0x8a8e96, 0, ly, 0.012, 0.001, notepad));
-  { const pen = k.box(0.014, 0.13, 0.014, 0xd6262e, 0.06, -0.03, 0.03, 0.003, notepad); pen.rotation.z = -0.5; }
+  const notepad = g(0.09); k.box(0.17, 0.22, 0.02, 0xfffdf2, 0, -0.02, 0, 0.004, notepad); k.box(0.17, 0.03, 0.024, 0x2a6ad6, 0, 0.085, 0, 0.004, notepad); [0.03, -0.01, -0.05].forEach((ly, i) => { k.box(0.12, 0.006, 0.004, 0x8a8e96, 0, ly, 0.012, 0.001, notepad).userData.line = i; });
+  { const pen = k.box(0.014, 0.13, 0.014, 0xd6262e, 0.06, -0.03, 0.03, 0.003, notepad); pen.rotation.z = -0.5; pen.userData.pen = true; }
   // objetos del 24-12-2026: detector de humo con cara, mando, cepillo eléctrico, pastel de frutas, camiseta encogida y bola de pelusa
   const smoke_alarm = g(0.1); { const d = k.cyl(0.13, 0.145, 0.055, 0xf4f4f0, 0, 0, 0, smoke_alarm, 24); d.rotation.x = Math.PI / 2; [-0.04, 0.04].forEach((x) => { k.ball(0.028, 0xffffff, x, 0.025, 0.032, smoke_alarm).scale.z = 0.5; k.ball(0.013, 0x1d1d22, x, 0.022, 0.046, smoke_alarm); }); k.box(0.06, 0.012, 0.01, 0x3a1a1a, 0, -0.04, 0.03, 0.004, smoke_alarm); k.ball(0.014, 0xff2d2d, 0.075, -0.07, 0.028, smoke_alarm); }
   const tv_remote = g(0.09); k.box(0.07, 0.24, 0.03, 0x2a2a30, 0, 0, 0, 0.012, tv_remote); k.ball(0.014, 0xff3b30, 0, 0.09, 0.016, tv_remote); for (let i = 0; i < 9; i++) k.ball(0.01, 0xd8dade, -0.02 + (i % 3) * 0.02, 0.05 - Math.floor(i / 3) * 0.035, 0.016, tv_remote);

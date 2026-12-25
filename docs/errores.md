@@ -186,3 +186,7 @@ vídeo por bueno, repasar la lista entera.
 | 25-12 | Un sitio podía fallar al montarse («hay un objeto delante del personaje») según qué plano se hubiera dibujado antes: la paja recordaba la boca del plano anterior | `freshBeat()` lo reinicia todo; `test_un_sitio_se_monta_sin_recordar_el_plano_anterior` |
 | 25-12 | Lo que un sitio apaga en grupo (la lechuga del taco mordido) seguía viéndose: se fundía con el resto al montar el sitio | `mergeStatic` mira si se ve de verdad, contando los grupos que lo contienen (`seen`) |
 | 25-12 | «You bought his boat» con el barco tapado, «it's loud» en una calle vacía, el juez cortado | Repaso frase a frase: lo que se nombra, entero y en cuadro (`near`, `shots`, `vista`) |
+| 25-12 | Señalar, celebrar, asustarse, hombros y pánico (tres de cada cuatro planos) eran siempre el mismo dibujo, y de pie los dos brazos colgaban iguales | `Attitudes.ts`: posturas por ánimo y 2–4 versiones por gesto que se turnan; `tools/acting.mjs`, `tests/test_actitudes.py` |
+| 25-12 | La pantalla rota eran pelos blancos y las tarjetas no llevaban la línea de los titulares: parecían de otro programa | `Overlays2D.tsx` |
+| 25-12 | Un almacén, un aeropuerto y un garaje llevaban en el suelo la misma pista con un círculo y un número, como una cancha | `Dressing.floorMarks` por tipo de sitio |
+| 25-12 | «PROFITS» detrás de «ON ZAZA», «Q3 GOALS» detrás de un chat; el logro, encima del REC; «To be continued», debajo del subtítulo | Letreros que se apagan detrás del titular (`TITLE_BOX`, por líneas) y de las tarjetas; `Episode.topBusy` |
