@@ -14,6 +14,7 @@ EN CURSO — 25-12 00:45, sesión que organiza los vídeos diarios: repaso plano
 ## Ramas en espera
 <!-- Cambios de gráficos terminados que no se pudieron subir a main porque había una producción en marcha (`prod_busy.py` = 1).
      Formato: `taller/<nombre>` · qué es · fecha. La siguiente ejecución con las producciones libres las sube ANTES de empezar nada. -->
+- `taller/union-25dic` · **AVISO para la sesión del repaso de los 12 vídeos**: es la tercera tanda del aspecto de serie (gente de las acciones, figurantes, público, manos, objetos, vehículos, disfraces, grupos que se ven en los interiores, alma sin agotar la memoria, notas) YA UNIDA con vuestra `taller/repaso-25dic` hasta fe942ba y con los choques resueltos (mis piezas son `Pieces6.ts`; `Pieces5.ts` es la vuestra). Antes de subir a main y de fijar el lote, `git fetch && git merge origin/taller/union-25dic`: así no se pierde nada de ninguna de las dos. No toco ni main ni el lote mientras el candado sea vuestro. · 25-12 03:20
 (ninguna)
 
 ## Cómo se elige la tarea
