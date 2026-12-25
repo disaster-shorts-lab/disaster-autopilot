@@ -301,7 +301,7 @@ Registro de mejoras y su estado: documento «Registro de mejoras» del proyecto 
 - **Tripa que se hincha**: `"belly": 1.4`, `[0, 1.6]` o `[0, 1.6, 0.8]` (de, a, segundos) en la mascota. **Cuenta en grande**: `"count": [1, 10]` en el beat.
 - **Grupo con la cara de la historia**: `"crowd": "sit_around:8:happy"` (acto, cuántos, cara).
 - **Ropa y objetos nuevos**: pajarita (`outfit: bowtie`), `ride: clothes_belt` (hecho una bola de ropa en la cinta de maletas), `prop: wallet`,
-  `take: call_take`. **Piezas nuevas**: `split_room` (llamada de teléfono con los dos sitios a la vez), `granny_sea` (cientos de abuelas), `closet_rail`, buzón
+  `"call_take": true` en el beat, junto a `call` (la coge). **Piezas nuevas**: `split_room` (llamada de teléfono con los dos sitios a la vez), `granny_sea` (cientos de abuelas), `closet_rail`, buzón
   abierto (`mailbox` con `open`), nevera a la que se le cae la puerta (`open_fridge` con `fall`), puerta que se cae entre los escombros
   (`rubble_house` con `door`), tornillos que caen a su hora (`screw_row` con `t0`), cubo que cambia de cartel (`order_can` con `text`), rótulo que aparece
   (`home_window` con `signT`). Gata: `yawn` (bostezo) y `stare`.
@@ -359,4 +359,8 @@ Registro de mejoras y su estado: documento «Registro de mejoras» del proyecto 
 - **Un cartel se quita entero o se queda entero**: con su cable, su enchufe y su brillo.
 - **El corte de relleno va a lo que está pasando a su lado** (`userData.star`, `Named.starFor`): si la frase va del gato, la báscula o el vaso que cae, el segundo plano es
   de eso, con sitio para lo que se cae; si va de lo que él tiene en las manos, de cintura para arriba. Pieza nueva con gag propio = su zona `star`.
+- **Si la frase nombra a los que tiene a los lados** («three grandmas»), el plano se queda abierto: no se cierra sobre él. Y en un primer plano la cara va centrada aunque
+  el gesto le incline (empujar, tirar).
+- **Cada frase con su sitio**: si hay un sitio hecho para lo que pasa en ese plano (la casa que se cae, el sol que sale, la puerta que se cierra), se usa ese y no el de antes
+  repetido. `python3 -m cutaway.engine.catalogo <palabra>` los busca. Lo que se nombra y está a un lado, con `"nudge": false`; si es grande, con `"vista": 1.3`.
 - **Dos piezas pegadas no comparten plano**: si dos caras quedan justo en el mismo sitio (el cuerpo del sofá y su brazo), la tinta sale a puntos. Una, 2–4 cm por dentro.
