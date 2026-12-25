@@ -175,3 +175,11 @@ vídeo por bueno, repasar la lista entera.
 | 25-12 | El polvo del derrumbe salía otra vez en cada plano de después, y el letrero ya estaba puesto antes de comprarlo | `"dust": false` y un sitio por momento de la historia (`NORMAS.md` §15) |
 | 25-12 | Una cara que no existe («proud») salía neutra sin avisar | `validate._mood_rules` |
 | 25-12 | La clave de Buffer de Earl caducó y nadie se enteró hasta mirar los registros | `lanzar-lote.yml` prueba la clave y avisa; `solo_publicar` programa lo ya renderizado |
+| 25-12 | «The whole office stares» y se veían dos: en los interiores no cabía nadie detrás de él | Las mallas fundidas (zócalo, marcos de ventana) contaban como un obstáculo de media sala (`Crowd3D.obstacles`); `tools/crowd_seen.mjs` y `test_a_la_gente_se_la_ve_y_esta_sentada` |
+| 25-12 | Los planos del alma pedían 3 GB de memoria y podían tumbar el render | three copia `userData` por JSON y ahí hay piezas enteras: `CelFx.cloneRig`; `test_copiar_un_personaje_no_vuelca_sus_notas` |
+| 25-12 | El cartel del aficionado estaba en el suelo, a sus pies, desde el 23-12 | `holdBoth` con las dos manos; `test_el_cartel_va_en_las_manos_y_el_portatil_en_la_mesa` |
+| 25-12 | Alumno sentado en el aire sobre un bloque rojo (su silla se había quitado) y otra con el cuerpo atravesando la silla | `Crowd3D.underHips` + silla propia; ya no se elige una silla oculta |
+| 25-12 | Siempre los mismos dos (el calvo de morado y la rubia de turquesa) en los grupos de todos los vídeos | `crowdFolk`: cada sitio su gente; `test_cada_sitio_su_gente_y_nunca_gemelos` |
+| 25-12 | «MUMBLES» encima del «JUDGE» del estrado, «RACCOON» encima de «TRASH», y el remate «+ 15 MORE» debajo del subtítulo | `Framing.liftTexts` y placas que se apagan; `test_lo_que_se_lee_en_el_detalle_queda_encima_del_subtitulo` |
+| 25-12 | En primera persona no se veían los brazos (se quitaban por estar «pegados a la cámara») | `camBlockers` no toca los suyos |
+| 25-12 | Las caricaturas eran una bola con una cabecita y brazos sueltos | `CaricatureCast.ts`; `test_las_caricaturas_son_gente_del_reparto` |

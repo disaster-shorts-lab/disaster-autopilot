@@ -258,6 +258,14 @@ Registro de mejoras y su estado: documento «Registro de mejoras» del proyecto 
   objeto a la altura de la cara. Nadie más se cruza ni se cuelan los signos (sudor, `!`) del protagonista.
 - **Lo grande se coge con las dos manos** (`Hold2.ts`): regalo, pavo, tarta, bandeja, trofeo, bebé o volante, centrados delante de la barriga, con cada
   mano en su lado. En un vehículo, las manos van al manillar, al volante o al borde (`Rides.ts`), nunca abiertas en el aire.
+- **Si se dice que hay gente, se ve** (`Crowd3D.ts`; control `tools/crowd_seen.mjs`): el grupo llena el cuadro por detrás de él, en filas, también en los
+  interiores; quien no cabe no se pone. Cada sitio tiene su gente, la misma mientras dure la escena y nunca dos gemelos juntos. Si «todos lloran», lloran.
+- **Quien se sienta, se sienta**: los muslos en el asiento, la silla a su medida si el sitio no tiene, el portátil encima de la mesa y el cartel en las manos.
+- **Lo que hay que leer en un plano de detalle va entre el titular y el subtítulo** (`Framing.liftTexts`): la imagen sube lo que deje el titular, y la placa que
+  aun así quede debajo del subtítulo se apaga. Nunca dos textos uno encima de otro. La cara de la pieza no se mete debajo del titular.
+- **El alma flota a su lado**, entera y con la cara a la vista, no detrás del titular; el plano se abre para que quepa.
+- **Las caricaturas (turista, tejano, Karen…) son gente del reparto** (`CaricatureCast.ts`), un poco más grandes y reconocibles por la ropa.
+- **En primera persona se ven sus brazos**: abiertos si hay susto, el dedo si señala, los puños si corre, y lo que lleva cerca de la cámara.
 - **La ropa va a la medida del cuerpo** (`Outfits.ts`): camiseta de equipo con mangas, número delante y detrás; capa desde los hombros, con sus broches.
 - **Manos que se leen**: palmas juntas al rogar y al aplaudir, pulgar de lado, mano de visera al mirar lejos; en un abrazo, cada brazo rodea al otro.
 - **Fuegos artificiales, chorros y salpicaduras, dibujados** (`CelFx.ts`): estrellas con borde y corona de agua, no puntos sueltos.
