@@ -1,0 +1,277 @@
+{
+  "url": "https://www.youtube.com/shorts/aRmzZqBS0EI",
+  "slot": "semana-7",
+  "model": "gemini/gemini-3-flash-preview",
+  "title": "POV: you touched dad's thermostat",
+  "duration_s": 35.1,
+  "why_viral": "Leverages a near-universal 'dad' trope with escalating cartoon absurdity. Fast-paced dialogue and visual gags maintain engagement. The ironic twist ending provides a satisfying loop.",
+  "hook": {
+    "first_seconds": "Child touches thermostat; Dad instantly senses it.",
+    "on_screen_text": "POV: you touched dad's thermostat",
+    "technique": "Relatable high-stakes household conflict."
+  },
+  "structure": [
+    {
+      "part": "hook",
+      "t0": 0.0,
+      "t1": 6.1,
+      "what": "Dad detects a one-degree change."
+    },
+    {
+      "part": "escalation 1",
+      "t0": 6.1,
+      "t1": 11.4,
+      "what": "Family freezes; Dad justifies the cold."
+    },
+    {
+      "part": "escalation 2",
+      "t0": 11.4,
+      "t1": 15.3,
+      "what": "Daughter wears excessive layers."
+    },
+    {
+      "part": "escalation 3",
+      "t0": 15.3,
+      "t1": 21.2,
+      "what": "Goldfish freezes; Dad claims savings."
+    },
+    {
+      "part": "explanation",
+      "t0": 21.2,
+      "t1": 29.3,
+      "what": "Mom changes temp; Dad approves."
+    },
+    {
+      "part": "payoff",
+      "t0": 29.3,
+      "t1": 35.1,
+      "what": "Dad sneaks a change; Mom reacts."
+    }
+  ],
+  "shots": [
+    {
+      "t0": 0.0,
+      "t1": 1.8,
+      "shot": "wide",
+      "camera": "static",
+      "who": "Boy, girl, sleeping parents.",
+      "where": "Two-story dollhouse interior.",
+      "action": "Boy adjusts thermostat; Dad snaps awake.",
+      "text": "Top-aligned POV text.",
+      "narration": "Dad detects a single degree shift.",
+      "words": 5,
+      "sound": "Beep, bed spring.",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 1.8,
+      "t1": 3.0,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Dad in bed.",
+      "where": "Bedroom upstairs.",
+      "action": "Dad looks intensely at camera.",
+      "text": "Speech bubbles.",
+      "narration": "Dad confirms he felt the change.",
+      "words": 3,
+      "sound": "Ominous chord.",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 3.0,
+      "t1": 6.1,
+      "shot": "wide",
+      "camera": "static",
+      "who": "Dad, boy, girl.",
+      "where": "Living room/stairs.",
+      "action": "Dad confronts kids; icicles appear.",
+      "text": "Large red 'WHO'.",
+      "narration": "Dad demands to know who touched it.",
+      "words": 5,
+      "sound": "Running feet.",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 6.1,
+      "t1": 11.4,
+      "shot": "wide",
+      "camera": "static",
+      "who": "Dad and son.",
+      "where": "Living room.",
+      "action": "Son breathes frost; Dad laughs.",
+      "text": "Standard bubbles.",
+      "narration": "Son sees breath; Dad says they're alive.",
+      "words": 7,
+      "sound": "Wind howl.",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 11.4,
+      "t1": 15.3,
+      "shot": "wide",
+      "camera": "static",
+      "who": "Dad and daughter.",
+      "where": "Living room.",
+      "action": "Daughter shakes; Dad offers more clothes.",
+      "text": "Bubble emphasis on 'NINE'.",
+      "narration": "Daughter wears nine sweaters; Dad suggests ten.",
+      "words": 7,
+      "sound": "Teeth chattering.",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 15.3,
+      "t1": 21.2,
+      "shot": "wide",
+      "camera": "static",
+      "who": "Family near fishbowl.",
+      "where": "Living room.",
+      "action": "Boy points to frozen fish.",
+      "text": "Standard bubbles.",
+      "narration": "Fish is frozen; Dad calls it saving.",
+      "words": 9,
+      "sound": "Ding sound.",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 21.2,
+      "t1": 24.8,
+      "shot": "wide",
+      "camera": "static",
+      "who": "Family huddled.",
+      "where": "Living room.",
+      "action": "Mom increases temp; everyone watches.",
+      "text": "Thermostat digits.",
+      "narration": "It's freezing; Mom adjusts the temp.",
+      "words": 4,
+      "sound": "Multiple beeps.",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 24.8,
+      "t1": 27.4,
+      "shot": "wide",
+      "camera": "static",
+      "who": "Dad and Mom.",
+      "where": "Living room.",
+      "action": "Son snitches; Dad smiles.",
+      "text": "Standard bubbles.",
+      "narration": "Son reports Mom; Dad loves it.",
+      "words": 3,
+      "sound": "Sparkle effect.",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 27.4,
+      "t1": 29.3,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Dad and Mom.",
+      "where": "Living room.",
+      "action": "Dad hugs Mom.",
+      "text": "Smiling emoji.",
+      "narration": "Dad praises Mom's choice.",
+      "words": 3,
+      "sound": "Heart pop.",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 29.3,
+      "t1": 32.3,
+      "shot": "wide",
+      "camera": "static",
+      "who": "Dad in pajamas.",
+      "where": "House at night.",
+      "action": "Dad sneaks to adjust thermostat.",
+      "text": "3 AM indicator.",
+      "narration": "Dad tries to change one degree.",
+      "words": 3,
+      "sound": "Stealthy tip-toes.",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 32.3,
+      "t1": 35.1,
+      "shot": "wide",
+      "camera": "static",
+      "who": "Mom in bed, Dad frozen.",
+      "where": "Split-level house.",
+      "action": "Mom wakes; Dad turns to ice.",
+      "text": "Final bubble.",
+      "narration": "Mom feels it; Dad freezes solid.",
+      "words": 3,
+      "sound": "Ice cracking, snap.",
+      "transition_out": "none"
+    }
+  ],
+  "pacing": {
+    "words_per_second": 1.6,
+    "cuts": 10,
+    "avg_shot_s": 3.2,
+    "longest_shot_s": 5.9,
+    "camera_never_still": false,
+    "captions": "Speech bubbles with stylized emphasis words.",
+    "voice": "Animated, high-energy, exaggerated character voices.",
+    "music": "Quirky, rhythmic background beat with comedic stings."
+  },
+  "characters": [
+    {
+      "role": "hero",
+      "look": "Bald dad with glasses and green shorts.",
+      "acting": "Hyper-vigilant and illogical."
+    },
+    {
+      "role": "victim",
+      "look": "Kids in winter gear.",
+      "acting": "Shivering and desperate."
+    },
+    {
+      "role": "mocker",
+      "look": "Mom in sleep mask.",
+      "acting": "Calmly dominant."
+    }
+  ],
+  "locations": [
+    "2D cartoon house interior with split-level view."
+  ],
+  "props_and_gags": [
+    "Digital thermostat",
+    "Frozen fishbowl",
+    "Visible frost breath",
+    "Icicles on ceiling",
+    "Dad turning into an ice block"
+  ],
+  "recreate_needs": {
+    "sets": [
+      "Cartoon house cross-section"
+    ],
+    "secondary_characters": [
+      "Son",
+      "Daughter",
+      "Mom",
+      "Frozen Goldfish"
+    ],
+    "props": [
+      "Adjustable thermostat",
+      "Sweater stack",
+      "Ice block overlay"
+    ],
+    "effects": [
+      "Frost breath",
+      "Screen-edge frost",
+      "Speech bubbles"
+    ]
+  },
+  "recipe": [
+    "Establish a hypersensitive parental rule immediately.",
+    "Use a split-screen or house-cutaway layout.",
+    "Escalate environmental discomfort visually.",
+    "Add absurd justifications for suffering.",
+    "Incorporate a 'favorite' character exempt from rules.",
+    "Use stylized speech bubbles for key dialogue.",
+    "Employ comedic SFX for every action.",
+    "End with an ironic 'karma' twist.",
+    "Keep dialogue fast and snappy.",
+    "Use bright, simple 2D character designs."
+  ]
+}

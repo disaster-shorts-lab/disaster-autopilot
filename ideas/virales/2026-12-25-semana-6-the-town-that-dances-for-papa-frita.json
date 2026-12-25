@@ -1,0 +1,427 @@
+{
+  "url": "https://www.youtube.com/shorts/AvGnesbwxiE",
+  "slot": "semana-6",
+  "model": "gemini/gemini-3.5-flash",
+  "title": "The Town That Dances for Papa Frita",
+  "duration_s": 74.0,
+  "why_viral": "Fast-paced blocky animation with engaging storytelling. Features absurd humor like cows producing milkshakes and fry mountains. High visual novelty and rhythm-driven narrative keep viewers hooked until the twist ending.",
+  "hook": {
+    "first_seconds": "Aerial view of a colorful blocky town dancing around a giant fry mascot.",
+    "on_screen_text": "town everybody happy",
+    "technique": "High-energy music visual sync combined with absurd premise."
+  },
+  "structure": [
+    {
+      "part": "hook",
+      "t0": 0.0,
+      "t1": 5.0,
+      "what": "Introduction to the joyful dancing town and Papa Frita mascot."
+    },
+    {
+      "part": "setup",
+      "t0": 5.0,
+      "t1": 14.5,
+      "what": "Showcasing townspeople dancing everywhere except rhythm-less protagonist Milo."
+    },
+    {
+      "part": "escalation 1",
+      "t0": 14.5,
+      "t1": 30.0,
+      "what": "Papa Frita stops dancing, sprouts roots, and turns town square into fry mountain."
+    },
+    {
+      "part": "escalation 2",
+      "t0": 30.0,
+      "t1": 44.0,
+      "what": "Town loses dance ability and must eat 67 million fries."
+    },
+    {
+      "part": "escalation 3",
+      "t0": 44.0,
+      "t1": 58.5,
+      "what": "Rabbits help devour fry mountain down to the last sprout."
+    },
+    {
+      "part": "payoff",
+      "t0": 58.5,
+      "t1": 108.5,
+      "what": "Town dances terribly without music until Milo joins in."
+    },
+    {
+      "part": "loop",
+      "t0": 108.5,
+      "t1": 74.0,
+      "what": "Milo's terrible dancing resurrects Papa Frita, restoring party atmosphere."
+    }
+  ],
+  "shots": [
+    {
+      "t0": 0.0,
+      "t1": 2.2,
+      "shot": "wide",
+      "camera": "tilt down",
+      "who": "Crowd and giant fry mascot",
+      "where": "Town square",
+      "action": "Mass dance party around mascot",
+      "text": "Yellow centered speech text",
+      "narration": "In this town, everyone is happy dancing to Papa Frita.",
+      "words": 10,
+      "sound": "Upbeat Latin dance music",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 2.2,
+      "t1": 5.0,
+      "shot": "medium",
+      "camera": "push in",
+      "who": "Papa Frita mascot and crowd",
+      "where": "Town square",
+      "action": "Crowd lifts mascot under confetti",
+      "text": "Yellow centered text",
+      "narration": "Mascot carried by cheering crowd.",
+      "words": 5,
+      "sound": "Confetti pop sound effect",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 5.0,
+      "t1": 7.0,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Surgeons and patient",
+      "where": "Operating room",
+      "action": "Surgeons dance while operating",
+      "text": "Yellow centered text",
+      "narration": "Surgeon and patient both dance during surgery.",
+      "words": 7,
+      "sound": "Heart monitor beat sync",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 7.0,
+      "t1": 9.0,
+      "shot": "medium",
+      "camera": "glide right",
+      "who": "Bus driver and passengers",
+      "where": "City bus",
+      "action": "Driver and bus bounce to rhythm",
+      "text": "Yellow centered text",
+      "narration": "Bus driver dances so bus dances too.",
+      "words": 7,
+      "sound": "Engine bounce rhythm",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 9.0,
+      "t1": 11.5,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Farmer and cows",
+      "where": "Farm field",
+      "action": "Cows dance hard and produce milkshake cartons",
+      "text": "Yellow centered text",
+      "narration": "Cows dance so hard they give milkshakes.",
+      "words": 7,
+      "sound": "Squirt sound effect",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 11.5,
+      "t1": 14.5,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Milo and dancing crowd",
+      "where": "Street",
+      "action": "Milo stands still with deadpan expression",
+      "text": "Yellow text",
+      "narration": "Everyone dances except Milo who has zero rhythm.",
+      "words": 8,
+      "sound": "Record scratch feel",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 14.5,
+      "t1": 18.5,
+      "shot": "medium",
+      "camera": "orbit",
+      "who": "Papa Frita mascot",
+      "where": "Stage at night",
+      "action": "Mascot dances continuously",
+      "text": "Yellow text",
+      "narration": "Papa Frita dances day and night waiting for Milo.",
+      "words": 9,
+      "sound": "Night ambience and beat",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 18.5,
+      "t1": 22.0,
+      "shot": "close",
+      "camera": "push in",
+      "who": "Papa Frita mascot",
+      "where": "Stage",
+      "action": "Mascot gets exhausted and stops moving",
+      "text": "Yellow text",
+      "narration": "He grew tired and stopped moving.",
+      "words": 6,
+      "sound": "Exhausted sigh sound",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 22.0,
+      "t1": 25.5,
+      "shot": "close",
+      "camera": "static",
+      "who": "Papa Frita mascot",
+      "where": "Stage",
+      "action": "Green potato sprouts grow from mascot's head",
+      "text": "Yellow text",
+      "narration": "Stationary potato mascot sprouts and plants itself.",
+      "words": 7,
+      "sound": "Growing magical sound effect",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 25.5,
+      "t1": 30.0,
+      "shot": "aerial",
+      "camera": "pull out",
+      "who": "Crowd",
+      "where": "Town square",
+      "action": "Square fills with giant hill of french fries",
+      "text": "Yellow text",
+      "narration": "Square empty, leaving 67 million french fries.",
+      "words": 7,
+      "sound": "Shock gasp sound",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 30.0,
+      "t1": 34.5,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Depressed townspeople",
+      "where": "City street",
+      "action": "Sad people stand motionless",
+      "text": "Yellow text",
+      "narration": "Without music or song, nobody could dance.",
+      "words": 7,
+      "sound": "Sad wind noise",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 34.5,
+      "t1": 39.0,
+      "shot": "medium",
+      "camera": "glide left",
+      "who": "Townspeople and gym guy",
+      "where": "Various eating spots",
+      "action": "Townspeople constantly eat fries and lift fry barbells",
+      "text": "Yellow text",
+      "narration": "Entire town started eating fries for every meal.",
+      "words": 8,
+      "sound": "Crunchy eating noises",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 39.0,
+      "t1": 44.0,
+      "shot": "close",
+      "camera": "static",
+      "who": "Blocky guy in red hat",
+      "where": "Fry mountain",
+      "action": "Guy tries stuffing mouth with giant handful of fries",
+      "text": "Yellow text",
+      "narration": "Tried eating a hundred fries at once.",
+      "words": 7,
+      "sound": "Choking gag comic sound",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 44.0,
+      "t1": 47.0,
+      "shot": "wide",
+      "camera": "push in",
+      "who": "Giant blocky rabbit and crowd",
+      "where": "Fry mountain",
+      "action": "Rabbit digs into fry pile causing fry rain",
+      "text": "Yellow text",
+      "narration": "Giant rabbit digs into the massive fry hill.",
+      "words": 8,
+      "sound": "Digging and rain sounds",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 47.0,
+      "t1": 49.5,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Townspeople under umbrellas",
+      "where": "Street",
+      "action": "Fries rain down while people shelter",
+      "text": "Yellow text",
+      "narration": "Fries rained down on the whole town.",
+      "words": 7,
+      "sound": "Fries falling like rain effect",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 49.5,
+      "t1": 53.0,
+      "shot": "close",
+      "camera": "static",
+      "who": "Guy with shovel",
+      "where": "Fry mountain core",
+      "action": "Guy uncovers green sprout in fries",
+      "text": "Yellow text",
+      "narration": "Found a sprout hidden inside fry pile.",
+      "words": 7,
+      "sound": "Chime discovery sound",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 53.0,
+      "t1": 55.5,
+      "shot": "wide",
+      "camera": "static",
+      "who": "Exhausted townspeople",
+      "where": "Base of fry hill",
+      "action": "People collapse from overeating fries",
+      "text": "Yellow text",
+      "narration": "Day 30, nobody can eat fries anymore.",
+      "words": 7,
+      "sound": "Groaning noise",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 55.5,
+      "t1": 58.5,
+      "shot": "aerial",
+      "camera": "pull out",
+      "who": "Giant rabbit",
+      "where": "Town landscape",
+      "action": "Rabbit eats remaining fry hill in single gulp",
+      "text": "Yellow text",
+      "narration": "Rabbit eats the rest in one bite.",
+      "words": 7,
+      "sound": "Gulp sound effect",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 58.5,
+      "t1": 106.0,
+      "shot": "medium",
+      "camera": "glide right",
+      "who": "Crowd and Milo",
+      "where": "Town square at sunset",
+      "action": "Crowd dances awkwardly without music; Milo stands still",
+      "text": "Yellow text",
+      "narration": "Town dances terribly without music, except Milo.",
+      "words": 7,
+      "sound": "Awkward footstep thuds",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 106.0,
+      "t1": 108.5,
+      "shot": "medium",
+      "camera": "push in",
+      "who": "Milo and friends",
+      "where": "Town square",
+      "action": "Milo starts dancing awkwardly off-beat",
+      "text": "Yellow text",
+      "narration": "Milo dances despite having zero rhythm.",
+      "words": 6,
+      "sound": "Slight rhythm building",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 108.5,
+      "t1": 114.0,
+      "shot": "wide",
+      "camera": "pull out",
+      "who": "Milo, revived Papa Frita, crowd",
+      "where": "Town square",
+      "action": "Papa Frita erupts from ground; whole town dances together",
+      "text": "Yellow text",
+      "narration": "Papa Frita returns and town dances again.",
+      "words": 7,
+      "sound": "Explosive party music climax",
+      "transition_out": "none"
+    }
+  ],
+  "pacing": {
+    "words_per_second": 2.0,
+    "cuts": 20,
+    "avg_shot_s": 3.7,
+    "longest_shot_s": 7.5,
+    "camera_never_still": true,
+    "captions": "Center-aligned yellow bold text, 2-4 words per frame",
+    "voice": "Casual young male narrator, energetic and rhythmic cadence",
+    "music": "Catchy Latin-style dance beat with sudden sound effect pauses"
+  },
+  "characters": [
+    {
+      "role": "hero",
+      "look": "Blocky boy with orange beanie, green hoodie, and deadpan face",
+      "acting": "Stands motionless initially, then dances off-beat awkwardly"
+    },
+    {
+      "role": "mocker",
+      "look": "Giant round orange potato mascot with green sprout hair and blue ring",
+      "acting": "Dances continuously, sprouts roots, and bursts back to life"
+    },
+    {
+      "role": "crowd",
+      "look": "Blocky voxel townspeople in colorful shirts",
+      "acting": "Dance in sync, gorge on fries, and collapse from exhaustion"
+    }
+  ],
+  "locations": [
+    "Blocky city town square",
+    "Hospital operating room",
+    "City bus interior",
+    "Dairy farm",
+    "Giant french fry mountain"
+  ],
+  "props_and_gags": [
+    "Cows dancing to make milkshakes",
+    "Surgeons dancing mid-operation",
+    "Giant fry barbell for workouts",
+    "Giant rabbit eating fry mountain"
+  ],
+  "recreate_needs": {
+    "sets": [
+      "Voxel blocky city square",
+      "Operating room",
+      "Dairy farm field",
+      "Massive french fry hill"
+    ],
+    "secondary_characters": [
+      "Blocky surgeons",
+      "Voxel cows",
+      "Giant blocky rabbit"
+    ],
+    "props": [
+      "Potato mascot costume",
+      "French fry bundles",
+      "Milkshake cartons",
+      "Fry barbell"
+    ],
+    "effects": [
+      "Confetti explosion",
+      "Sprouting particles",
+      "French fry rain effect"
+    ]
+  },
+  "recipe": [
+    "Start with high-energy absurd rhythmic premise",
+    "Introduce a protagonist who fails the main premise rule",
+    "Escalate main gimmick into catastrophic food mountain event",
+    "Show townspeople coping through over-the-top gag montage",
+    "Use giant animal or element to resolve food catastrophe quickly",
+    "Create emotional low point where fun/music disappears",
+    "Have protagonist embrace bad skills to trigger resolution",
+    "End on explosive party callback scene looping music back"
+  ]
+}

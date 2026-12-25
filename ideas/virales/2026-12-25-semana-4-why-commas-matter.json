@@ -1,0 +1,240 @@
+{
+  "url": "https://www.youtube.com/shorts/mqeDfQ9U4S0",
+  "slot": "semana-4",
+  "model": "gemini/gemini-3.5-flash",
+  "title": "WHY COMMAS MATTER",
+  "duration_s": 22.7,
+  "why_viral": "The video uses sharp contrast between wholesome normal sentence readings and dark, absurd misinterpretations caused by missing commas. The pitch-shifted monster voice and red visual shifts create instant comedic payoff. The repetition of the pattern keeps viewers watching to see the next escalation.",
+  "hook": {
+    "first_seconds": "Stick figure cooking with caption 'WHY COMMAS MATTER'",
+    "on_screen_text": "WHY COMMAS MATTER: I LOVE COOKING,",
+    "technique": "Educational joke setup with immediate visual punchline."
+  },
+  "structure": [
+    {
+      "part": "setup",
+      "t0": 0.0,
+      "t1": 3.0,
+      "what": "Normal sentence with correct commas shown cheerfully."
+    },
+    {
+      "part": "escalation 1",
+      "t0": 3.0,
+      "t1": 9.5,
+      "what": "Commas removed, leading to dark cannibalism gag."
+    },
+    {
+      "part": "setup",
+      "t0": 9.5,
+      "t1": 11.0,
+      "what": "Second normal sentence introduced with comma."
+    },
+    {
+      "part": "escalation 2",
+      "t0": 11.0,
+      "t1": 15.0,
+      "what": "Comma removed, main character dates girlfriend's dad."
+    },
+    {
+      "part": "setup",
+      "t0": 15.0,
+      "t1": 17.5,
+      "what": "Third normal sentence about eating with grandpa."
+    },
+    {
+      "part": "payoff",
+      "t0": 17.5,
+      "t1": 22.7,
+      "what": "Comma removed, roasting grandpa over a fire."
+    }
+  ],
+  "shots": [
+    {
+      "t0": 0.0,
+      "t1": 0.8,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Main stick figure cooking",
+      "where": "White background",
+      "action": "Frying food cheerfully in pan",
+      "text": "WHY COMMAS MATTER: I LOVE COOKING,",
+      "narration": "States love for cooking",
+      "words": 3,
+      "sound": "Pan sizzle",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 0.8,
+      "t1": 1.8,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Main figure with parents",
+      "where": "White background",
+      "action": "Posing happily with family",
+      "text": "MY FAMILY,",
+      "narration": "Mentions loving family",
+      "words": 2,
+      "sound": "Ding sound",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 1.8,
+      "t1": 3.0,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Main figure hugging girlfriend",
+      "where": "White background",
+      "action": "Embracing girlfriend cheerfully",
+      "text": "AND MY GIRLFRIEND",
+      "narration": "Mentions loving girlfriend",
+      "words": 3,
+      "sound": "Pop sound",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 3.0,
+      "t1": 5.0,
+      "shot": "close",
+      "camera": "static",
+      "who": "Main figure with evil grin",
+      "where": "Red background",
+      "action": "Plotting evil gesture",
+      "text": "COOKING MY FAMILY",
+      "narration": "Deep voice says cooking family",
+      "words": 3,
+      "sound": "Deep rumble",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 5.0,
+      "t1": 9.5,
+      "shot": "wide",
+      "camera": "static",
+      "who": "Main figure and family in pot",
+      "where": "Red background",
+      "action": "Boiling family in large pot",
+      "text": "AND MY GIRLFRIEND",
+      "narration": "Deep voice finishes sentence",
+      "words": 3,
+      "sound": "Bubbling water sound",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 9.5,
+      "t1": 11.0,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Main figure, girlfriend, dad",
+      "where": "White background",
+      "action": "Introducing girlfriend to dad",
+      "text": "I'M DATING HER, DAD",
+      "narration": "Tells dad he is dating her",
+      "words": 4,
+      "sound": "Pop sound",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 11.0,
+      "t1": 15.0,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Main figure hugging dad, crying girlfriend",
+      "where": "Red background",
+      "action": "Evil embrace with dad",
+      "text": "I'M DATING HER DAD",
+      "narration": "Deep voice says dating her dad",
+      "words": 4,
+      "sound": "Dramatic bass boom",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 15.0,
+      "t1": 17.5,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Main figure holding pan",
+      "where": "White background",
+      "action": "Inviting grandpa to eat",
+      "text": "LET'S EAT, GRANDPA",
+      "narration": "Invites grandpa to eat dinner",
+      "words": 4,
+      "sound": "Sizzle sound",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 17.5,
+      "t1": 22.7,
+      "shot": "wide",
+      "camera": "static",
+      "who": "Main figure and grandpa on spit",
+      "where": "Red background",
+      "action": "Roasting grandpa over campfire",
+      "text": "LET'S EAT GRANDPA",
+      "narration": "Deep voice says eat grandpa",
+      "words": 3,
+      "sound": "Fire crackling sound",
+      "transition_out": "none"
+    }
+  ],
+  "pacing": {
+    "words_per_second": 1.4,
+    "cuts": 8,
+    "avg_shot_s": 2.5,
+    "longest_shot_s": 5.2,
+    "camera_never_still": false,
+    "captions": "Top bold red title with center-aligned white/black text switching to red on dark turns.",
+    "voice": "Switches between upbeat cheerful narrator and pitch-shifted demon voice.",
+    "music": "No background music; relies on SFX ambient cues and voice contrast."
+  },
+  "characters": [
+    {
+      "role": "hero",
+      "look": "Minimalist white stick figure with black tie",
+      "acting": "Shifts rapidly from cheerful and cute to sinister and demonic"
+    },
+    {
+      "role": "victim",
+      "look": "Girlfriend with ponytail, dad with mustache, grandpa with glasses",
+      "acting": "Happy in normal scenes, terrified in evil scenes"
+    }
+  ],
+  "locations": [
+    "Plain white background",
+    "Red-tinted evil background"
+  ],
+  "props_and_gags": [
+    "Frying pan",
+    "Boiling cauldron pot",
+    "Roasting rotisserie spit over fire"
+  ],
+  "recreate_needs": {
+    "sets": [
+      "Plain backdrop",
+      "Red evil backdrop"
+    ],
+    "secondary_characters": [
+      "Girlfriend",
+      "Dad",
+      "Grandpa"
+    ],
+    "props": [
+      "Pan",
+      "Large pot",
+      "Spit fire pit"
+    ],
+    "effects": [
+      "Pitch shifter audio effect",
+      "Red color background flash"
+    ]
+  },
+  "recipe": [
+    "Select a grammar rule with high potential for dark misinterpretation.",
+    "Create 3 distinct examples escalating in intensity.",
+    "Show the correct version first using bright colors and a cheerful voice.",
+    "Immediately follow with the unpunctuated version using a pitch-shifted dark voice.",
+    "Flash a red background during the evil interpretation shot.",
+    "Keep character designs simple line-art stick figures.",
+    "Use punchy sound effects on every visual cut.",
+    "End on the most outrageous dark visual gag."
+  ]
+}

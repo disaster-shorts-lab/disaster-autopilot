@@ -1,0 +1,502 @@
+{
+  "url": "https://www.youtube.com/shorts/llPNqO47N-M",
+  "slot": "semana-3",
+  "model": "gemini/gemini-3.5-flash",
+  "title": "The Story of KATSEYE in Roblox",
+  "duration_s": 65.0,
+  "why_viral": "Fast-paced storytelling using Roblox visuals engages pop culture fans. Emotional arc of rise, struggle, and comeback keeps viewers hooked. High visual variety and rapid scene transitions encourage rewatches.",
+  "hook": {
+    "first_seconds": "Roblox pop group performs on stage under bright lights.",
+    "on_screen_text": "KATSEYE",
+    "technique": "High-energy musical performance intro with vibrant colors."
+  },
+  "structure": [
+    {
+      "part": "hook",
+      "t0": 0.0,
+      "t1": 5.0,
+      "what": "Intro to KATSEYE and call to follow."
+    },
+    {
+      "part": "setup",
+      "t0": 5.0,
+      "t1": 23.0,
+      "what": "Origin story, member introductions, and early massive success."
+    },
+    {
+      "part": "escalation 1",
+      "t0": 23.0,
+      "t1": 34.0,
+      "what": "Conflict arises as members hiatus and concerts get canceled."
+    },
+    {
+      "part": "escalation 2",
+      "t0": 34.0,
+      "t1": 48.0,
+      "what": "Remaining four members achieve major chart records and awards."
+    },
+    {
+      "part": "escalation 3",
+      "t0": 48.0,
+      "t1": 59.0,
+      "what": "Sophia returns and massive upcoming Hamburg stadium show is announced."
+    },
+    {
+      "part": "payoff",
+      "t0": 59.0,
+      "t1": 65.0,
+      "what": "Ending cliffhanger asking if all six will perform together again."
+    }
+  ],
+  "shots": [
+    {
+      "t0": 0.0,
+      "t1": 1.5,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Roblox girl group on stage",
+      "where": "Concert stage",
+      "action": "Group dances while confetti falls",
+      "text": "Center text, bold title style",
+      "narration": "In this town, everybody loves KATSEYE.",
+      "words": 6,
+      "sound": "Cheering and upbeat pop beat",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 1.5,
+      "t1": 3.0,
+      "shot": "medium",
+      "camera": "glide right",
+      "who": "Roblox crowd with lightsticks",
+      "where": "Town street",
+      "action": "Crowd waves lightsticks",
+      "text": "Center text, bold subtitle style",
+      "narration": "And I mean everybody.",
+      "words": 4,
+      "sound": "Cheering continues",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 3.0,
+      "t1": 5.0,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Main Roblox character",
+      "where": "Suburban street",
+      "action": "Character holds lightstick and prompts follow button",
+      "text": "+ Follow KATSEYE prompt",
+      "narration": "So if you like KATSEYE, follow me.",
+      "words": 7,
+      "sound": "Pop effect",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 5.0,
+      "t1": 7.0,
+      "shot": "insert",
+      "camera": "static",
+      "who": "Animated icons",
+      "where": "Abstract background",
+      "action": "Icons stack representing audition numbers",
+      "text": "100,000+ GIRLS AUDITIONED",
+      "narration": "It all started when over a hundred thousand girls tried out for one dream.",
+      "words": 14,
+      "sound": "Digital counter sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 7.0,
+      "t1": 9.0,
+      "shot": "close",
+      "camera": "push in",
+      "who": "Microphone on stand",
+      "where": "Spotlit stage",
+      "action": "Spotlight shines on mic",
+      "text": "Bottom center subtitles",
+      "narration": "Only six made it.",
+      "words": 4,
+      "sound": "Spotlight turn-on sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 9.0,
+      "t1": 14.5,
+      "shot": "medium",
+      "camera": "glide left",
+      "who": "Six Roblox avatars",
+      "where": "Stage podiums",
+      "action": "Avatars pose as names pop up sequentially",
+      "text": "Member names above avatars",
+      "narration": "Sophia, Lara, Manon, Daniela, Megan, and Yoonchae.",
+      "words": 7,
+      "sound": "Upbeat synth melody",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 14.5,
+      "t1": 16.5,
+      "shot": "insert",
+      "camera": "orbit",
+      "who": "Globe model",
+      "where": "Space backdrop",
+      "action": "Pins drop onto globe locations",
+      "text": "6 GIRLS",
+      "narration": "Six girls from all over the world.",
+      "words": 7,
+      "sound": "Globe spin chime",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 16.5,
+      "t1": 19.5,
+      "shot": "wide",
+      "camera": "glide right",
+      "who": "Townspeople including grandma",
+      "where": "Town street",
+      "action": "Townspeople dance in unison",
+      "text": "Bottom center subtitles",
+      "narration": "And suddenly the whole town was doing the dance. Even my grandma!",
+      "words": 12,
+      "sound": "Energetic music hit",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 19.5,
+      "t1": 21.5,
+      "shot": "insert",
+      "camera": "static",
+      "who": "Grammy trophy graphic",
+      "where": "Dark gradient background",
+      "action": "Trophy shines",
+      "text": "2 GRAMMY NOMINATIONS",
+      "narration": "Then they got nominated for two Grammys...",
+      "words": 7,
+      "sound": "Trophy fanfare sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 21.5,
+      "t1": 23.5,
+      "shot": "wide",
+      "camera": "static",
+      "who": "Town crowd",
+      "where": "Town street",
+      "action": "Crowd cheers under falling confetti",
+      "text": "Bottom center subtitles",
+      "narration": "...and the town went crazy.",
+      "words": 5,
+      "sound": "Party horn and crowd roar",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 23.5,
+      "t1": 25.5,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Main Roblox character",
+      "where": "Rainy street at night",
+      "action": "Character looks sad as rain falls",
+      "text": "Bottom center subtitles",
+      "narration": "But this year, things got hard.",
+      "words": 6,
+      "sound": "Thunder rain sound effect",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 25.5,
+      "t1": 27.0,
+      "shot": "insert",
+      "camera": "static",
+      "who": "Calendar graphic",
+      "where": "Dark background",
+      "action": "February calendar highlights",
+      "text": "2026 FEBRUARY / Manon",
+      "narration": "In February, Manon took a break.",
+      "words": 6,
+      "sound": "Sad synth tone",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 27.0,
+      "t1": 29.0,
+      "shot": "insert",
+      "camera": "static",
+      "who": "Calendar graphic",
+      "where": "Dark background",
+      "action": "August calendar highlights",
+      "text": "2026 AUGUST / Sophia",
+      "narration": "In August, Sophia stepped away to focus on her health.",
+      "words": 10,
+      "sound": "Soft chime",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 29.0,
+      "t1": 31.0,
+      "shot": "insert",
+      "camera": "static",
+      "who": "Concert ticket graphic",
+      "where": "Dark background",
+      "action": "CANCELED stamp slams down",
+      "text": "KATSEYE LIVE 2026 CANCELED",
+      "narration": "Concerts got canceled.",
+      "words": 3,
+      "sound": "Stamp thud sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 31.0,
+      "t1": 33.0,
+      "shot": "wide",
+      "camera": "pull out",
+      "who": "Empty stage stands",
+      "where": "Concert venue",
+      "action": "Lights dim on stage",
+      "text": "Bottom center subtitles",
+      "narration": "The stage felt empty...",
+      "words": 4,
+      "sound": "Ambient hum",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 33.0,
+      "t1": 34.5,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Two Roblox fans",
+      "where": "Rainy street",
+      "action": "Fans look at each other concerned",
+      "text": "Bottom center subtitles",
+      "narration": "...and people started asking if it was over.",
+      "words": 8,
+      "sound": "Distant thunder",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 34.5,
+      "t1": 38.5,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Four Roblox group members",
+      "where": "Concert stage",
+      "action": "Four remaining members dance energetically",
+      "text": "Member names above avatars",
+      "narration": "But four girls kept going: Daniela, Lara, Megan, and Yoonchae.",
+      "words": 10,
+      "sound": "Upbeat beat returns",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 38.5,
+      "t1": 42.5,
+      "shot": "insert",
+      "camera": "static",
+      "who": "Chart graphic",
+      "where": "Dark background",
+      "action": "Billboard counter rises to 20 WEEKS",
+      "text": "BILLBOARD HOT 100 / ANIMAL",
+      "narration": "Their song Animal stayed on the Billboard Hot 100 for 20 weeks straight.",
+      "words": 13,
+      "sound": "Rising counter ping",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 42.5,
+      "t1": 45.5,
+      "shot": "insert",
+      "camera": "static",
+      "who": "Award graphic",
+      "where": "Green gradient background",
+      "action": "Graphic flips in",
+      "text": "2026 GLOBAL BREAKTHROUGH ARTIST",
+      "narration": "Spotify named them the first ever Global Breakthrough Artist...",
+      "words": 9,
+      "sound": "Success chime",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 45.5,
+      "t1": 48.0,
+      "shot": "medium",
+      "camera": "push in",
+      "who": "Group member with trophy",
+      "where": "Award stage",
+      "action": "Member holds trophy under confetti",
+      "text": "GROUP OF THE YEAR",
+      "narration": "...and this month, they won Group of the Year.",
+      "words": 9,
+      "sound": "Cheering and confetti pop",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 48.0,
+      "t1": 50.5,
+      "shot": "wide",
+      "camera": "glide right",
+      "who": "Suburban neighborhood",
+      "where": "Town street at night",
+      "action": "Phone notification pop-up appears in sky",
+      "text": "KATSEYE NEWS: Sophia is coming back!",
+      "narration": "Then a few days later, every phone in town lit up at once.",
+      "words": 13,
+      "sound": "Phone notification ping",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 50.5,
+      "t1": 52.5,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Sophia Roblox avatar",
+      "where": "Stage center",
+      "action": "Sophia joins members on stage posing",
+      "text": "Sophia center text",
+      "narration": "Sophia is coming back!",
+      "words": 4,
+      "sound": "Triumphant sound hit",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 52.5,
+      "t1": 54.5,
+      "shot": "insert",
+      "camera": "static",
+      "who": "Calendar graphic",
+      "where": "Dark background",
+      "action": "January calendar highlighted",
+      "text": "FIRST SHOW BACK / JANUARY",
+      "narration": "Her first show is in January.",
+      "words": 6,
+      "sound": "Calendar flip sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 54.5,
+      "t1": 56.0,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Town crowd",
+      "where": "Town street",
+      "action": "Crowd holds lightsticks with tally count overlay",
+      "text": "Tally marks top left",
+      "narration": "Now the whole town is counting the days.",
+      "words": 8,
+      "sound": "Crowd murmur",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 56.0,
+      "t1": 59.0,
+      "shot": "insert",
+      "camera": "zoom punch",
+      "who": "Stadium diagram graphic",
+      "where": "Dark background",
+      "action": "Seats fill up into heat map",
+      "text": "HAMBURG AUGUST 2027 / 33,388",
+      "narration": "And next August, they're playing a 40,000 seat venue right here in Hamburg.",
+      "words": 13,
+      "sound": "Stadium crowd roar",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 59.0,
+      "t1": 62.0,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Main Roblox character",
+      "where": "Suburban street at night",
+      "action": "Character ponders holding lightstick",
+      "text": "HAMBURG! prompt text",
+      "narration": "But one question is still on everybody's mind.",
+      "words": 8,
+      "sound": "Pensive hum",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 62.0,
+      "t1": 65.0,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Four Roblox group members",
+      "where": "Concert stage",
+      "action": "Four members pose on stage",
+      "text": "6 / 6? text overlay",
+      "narration": "Will we ever see all six of them on one stage again?",
+      "words": 12,
+      "sound": "Dramatic music sting to fade",
+      "transition_out": "none"
+    }
+  ],
+  "pacing": {
+    "words_per_second": 3.1,
+    "cuts": 26,
+    "avg_shot_s": 2.4,
+    "longest_shot_s": 5.5,
+    "camera_never_still": false,
+    "captions": "Large highlighted single-word yellow text synchronized with voiceover.",
+    "voice": "Energetic, clear male narrative voice with fast delivery.",
+    "music": "Dynamic synth-pop background music shifting with emotional beats."
+  },
+  "characters": [
+    {
+      "role": "hero",
+      "look": "Roblox boy avatar with brown hair, black jacket, holding lightstick",
+      "acting": "Narrates story, gestures enthusiastically"
+    },
+    {
+      "role": "group",
+      "look": "Six distinct Roblox girl avatars in colorful outfits with star logos",
+      "acting": "Dance in sync, pose for awards, strike star poses"
+    },
+    {
+      "role": "crowd",
+      "look": "Various blocky Roblox townspeople and fans",
+      "acting": "Wave lightsticks, dance, celebrate, look concerned"
+    }
+  ],
+  "locations": [
+    "Roblox concert stage",
+    "Suburban Roblox town street",
+    "Rainy night street"
+  ],
+  "props_and_gags": [
+    "Pink lightsticks waved by crowd",
+    "Confetti blasts",
+    "Trophy for award win",
+    "Notification banner floating in sky",
+    "Grandma character dancing on street"
+  ],
+  "recreate_needs": {
+    "sets": [
+      "Concert stage background with neon text",
+      "Suburban street with houses and streetlights"
+    ],
+    "secondary_characters": [
+      "6 custom Roblox popstar avatars",
+      "Grandma Roblox avatar",
+      "Generic town crowd avatars"
+    ],
+    "props": [
+      "Lightsticks",
+      "Award trophy",
+      "Microphone stand"
+    ],
+    "effects": [
+      "Confetti particle systems",
+      "Rain effect",
+      "Custom 2D calendar and graphic UI pop-ups"
+    ]
+  },
+  "recipe": [
+    "Start with high-energy music performance hook within first 3 seconds.",
+    "Direct viewers early to follow the channel.",
+    "Establish scale with impressive numbers (auditions, streaming stats).",
+    "Introduce group members visually with highlighted names.",
+    "Inject humor by showing unexpected fans (e.g. grandma dancing).",
+    "Introduce a dramatic downturn midway through (breaks, cancellations).",
+    "Highlight resilience and major achievements despite setbacks.",
+    "Build excitement with a major comeback announcement.",
+    "Conclude with an open-ended question to drive comment section engagement."
+  ]
+}

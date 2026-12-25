@@ -1,0 +1,172 @@
+{
+  "url": "https://www.youtube.com/shorts/vv2ldiKYqKE",
+  "slot": "semana-8",
+  "model": "gemini/gemini-3.5-flash",
+  "title": "POV: dad turns off every light in the house 💡",
+  "duration_s": 20.0,
+  "why_viral": "Relatable comedic trope about parents obsessing over the electric bill. Fast pacing, clear visual story, and a humorous escalation ending in pitch black darkness make it shareable and rewatchable.",
+  "hook": {
+    "first_seconds": "Dad complains about every light being on and starts turning them off.",
+    "on_screen_text": "POV: dad turns off every light in the house 💡",
+    "technique": "Relatable dialogue paired with sudden visual light changes."
+  },
+  "structure": [
+    {
+      "part": "hook",
+      "t0": 0.0,
+      "t1": 3.0,
+      "what": "Dad complains about lights being turned on."
+    },
+    {
+      "part": "setup",
+      "t0": 3.0,
+      "t1": 7.0,
+      "what": "Dad turns off lights while moving upstairs."
+    },
+    {
+      "part": "escalation 1",
+      "t0": 7.0,
+      "t1": 13.0,
+      "what": "Kids turn lights back on; Dad complains from upstairs."
+    },
+    {
+      "part": "escalation 2",
+      "t0": 13.0,
+      "t1": 16.0,
+      "what": "Dad returns to turn lights off again."
+    },
+    {
+      "part": "payoff",
+      "t0": 16.0,
+      "t1": 20.0,
+      "what": "Dad cuts the main power breaker, plunging the house into darkness."
+    }
+  ],
+  "shots": [
+    {
+      "t0": 0.0,
+      "t1": 3.0,
+      "shot": "wide",
+      "camera": "static",
+      "who": "Dad standing in living room; kids on stairs",
+      "where": "2D animated two-story house cutaway",
+      "action": "Dad complains and turns off living room light.",
+      "text": "Red text box over Dad",
+      "narration": "Dad asks why every single light in the house is on.",
+      "words": 10,
+      "sound": "light switch click, voice",
+      "transition_out": "none"
+    },
+    {
+      "t0": 3.0,
+      "t1": 7.0,
+      "shot": "wide",
+      "camera": "static",
+      "who": "Dad walking upstairs; kids walking down",
+      "where": "2D animated house cutaway",
+      "action": "Dad turns off upstairs lights while kids move to living room.",
+      "text": "Speech bubble above Dad",
+      "narration": "Dad keeps saying off while turning off switches.",
+      "words": 2,
+      "sound": "light switch clicks, voice",
+      "transition_out": "none"
+    },
+    {
+      "t0": 7.0,
+      "t1": 13.0,
+      "shot": "wide",
+      "camera": "static",
+      "who": "Kids in living room; Dad in upstairs bedroom",
+      "where": "2D animated house cutaway",
+      "action": "Kids turn lights on. Dad hears and shouts from upstairs.",
+      "text": "Subtitles over kids and Dad",
+      "narration": "Girl says lights on. Dad asks if they pay electric bill for fun.",
+      "words": 15,
+      "sound": "light switch clicks, voice",
+      "transition_out": "none"
+    },
+    {
+      "t0": 13.0,
+      "t1": 16.0,
+      "shot": "wide",
+      "camera": "static",
+      "who": "Dad on landing; kids in living room",
+      "where": "2D animated house cutaway",
+      "action": "Dad switches off light and asks who turned it back on.",
+      "text": "Red text box over Dad",
+      "narration": "Dad angrily asks who turned the light back on.",
+      "words": 5,
+      "sound": "light switch click, voice",
+      "transition_out": "none"
+    },
+    {
+      "t0": 16.0,
+      "t1": 20.0,
+      "shot": "wide",
+      "camera": "static",
+      "who": "Dad near main breaker; kids in living room",
+      "where": "2D animated house cutaway",
+      "action": "Dad pulls main power switch, turning entire house dark.",
+      "text": "White text box over Dad",
+      "narration": "Dad challenges them to turn this back on; kids scream.",
+      "words": 6,
+      "sound": "breaker switch clunk, scream sfx",
+      "transition_out": "none"
+    }
+  ],
+  "pacing": {
+    "words_per_second": 1.9,
+    "cuts": 0,
+    "avg_shot_s": 20.0,
+    "longest_shot_s": 20.0,
+    "camera_never_still": false,
+    "captions": "Pop-up text boxes matching speaker colors",
+    "voice": "Expressive cartoon voice acting",
+    "music": "None, relies on dialogue and SFX"
+  },
+  "characters": [
+    {
+      "role": "hero",
+      "look": "Bald dad with mustache and glasses",
+      "acting": "Aggressive, frugal, exaggerated movement"
+    },
+    {
+      "role": "victim",
+      "look": "Young son and daughter holding phones",
+      "acting": "Casual, defiant, scared at end"
+    }
+  ],
+  "locations": [
+    "2D cutaway view of a two-story house"
+  ],
+  "props_and_gags": [
+    "Light switches",
+    "Main circuit breaker box",
+    "Darkness overlay effect"
+  ],
+  "recreate_needs": {
+    "sets": [
+      "Cutaway view of two-story house interior"
+    ],
+    "secondary_characters": [
+      "Son",
+      "Daughter"
+    ],
+    "props": [
+      "Smartphones",
+      "Breaker box",
+      "Light switches"
+    ],
+    "effects": [
+      "Room lighting toggles",
+      "Pitch black overlay"
+    ]
+  },
+  "recipe": [
+    "Establish a universally relatable household conflict.",
+    "Use a 2D cutaway view to show multiple character actions simultaneously.",
+    "Create dynamic back-and-forth action using light toggles.",
+    "Escalate the parent's frustration through dialogue and actions.",
+    "Deliver a sudden, extreme resolution as the comedic punchline."
+  ]
+}

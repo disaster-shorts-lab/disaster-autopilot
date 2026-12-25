@@ -1,0 +1,268 @@
+{
+  "url": "https://www.youtube.com/shorts/lyCMUNy-n4w",
+  "slot": "semana-2",
+  "model": "gemini/gemini-3.5-flash",
+  "title": "My Uncle Built a Multiverse Machine",
+  "duration_s": 39.0,
+  "why_viral": "Fast-paced Roblox comedy with absurdist humor and rapid dad variations. Relatable tropes like mom's slipper and grandpa's favoritism keep viewers engaged. The interactive ending question drives comments and rewatches.",
+  "hook": {
+    "first_seconds": "Roblox character at control panel with a glowing purple portal.",
+    "on_screen_text": "BUILT DOORS WORLDS",
+    "technique": "High energy visual setup with rapid narration intro."
+  },
+  "structure": [
+    {
+      "part": "hook",
+      "t0": 0.0,
+      "t1": 2.5,
+      "what": "Uncle opens dimensional portal"
+    },
+    {
+      "part": "setup",
+      "t0": 2.5,
+      "t1": 9.5,
+      "what": "Alternate dads emerge from portal"
+    },
+    {
+      "part": "escalation 1",
+      "t0": 9.5,
+      "t1": 13.8,
+      "what": "Banana-less dad fails at basic tasks"
+    },
+    {
+      "part": "escalation 2",
+      "t0": 13.8,
+      "t1": 22.8,
+      "what": "Mom uses slipper test on all dads"
+    },
+    {
+      "part": "escalation 3",
+      "t0": 22.8,
+      "t1": 28.5,
+      "what": "Sister selects real dad, others sent back"
+    },
+    {
+      "part": "payoff",
+      "t0": 28.5,
+      "t1": 37.5,
+      "what": "Grandpa replaces dad with Old Dad for chess"
+    },
+    {
+      "part": "loop",
+      "t0": 37.5,
+      "t1": 39.0,
+      "what": "Ending prompt asking viewer choice"
+    }
+  ],
+  "shots": [
+    {
+      "t0": 0.0,
+      "t1": 2.5,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Roblox character at portal controls",
+      "where": "Lab living room",
+      "action": "Uncle pulls lever to activate portal",
+      "text": "BUILT DOORS WORLDS",
+      "narration": "Uncle built a machine opening portals to other worlds.",
+      "words": 10,
+      "sound": "portal hum, voiceover",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 2.5,
+      "t1": 5.2,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Tiny muscular Roblox dad",
+      "where": "Living room floor",
+      "action": "Tiny dad steps out of portal",
+      "text": "WALKING ENOUGH STILL",
+      "narration": "Pocket-sized dad walks out and lives on couch.",
+      "words": 9,
+      "sound": "footsteps, voiceover",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 5.2,
+      "t1": 7.5,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Old bearded Roblox dad",
+      "where": "Living room floor",
+      "action": "Old dad trips over long beard",
+      "text": "AN OLD HIS BEARD",
+      "narration": "Old dad trips on his own beard.",
+      "words": 6,
+      "sound": "thud, voiceover",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 7.5,
+      "t1": 13.8,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Tan muscular dad and narrator",
+      "where": "Front door area",
+      "action": "Dad struggles with door, offered banana",
+      "text": "DAD BANANAS OUR SIR BANANA OPENING",
+      "narration": "Dad from no-banana world cannot open doors or bananas.",
+      "words": 11,
+      "sound": "voiceover, slap",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 13.8,
+      "t1": 16.5,
+      "shot": "wide",
+      "camera": "static",
+      "who": "Multiple dads and Mom character",
+      "where": "Living room",
+      "action": "Dads hold signs, Mom pulls slipper",
+      "text": "DAD I'M REAL ONE SLIPPER",
+      "narration": "Dads claim authenticity until mom pulls slipper.",
+      "words": 8,
+      "sound": "pop, voiceover",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 16.5,
+      "t1": 22.8,
+      "shot": "medium",
+      "camera": "shake",
+      "who": "Red dad and Mom character",
+      "where": "Living room near portal",
+      "action": "Mom hits fearless dad back into portal",
+      "text": "BEHIND ONE WITH MOM FLEW MACHINE",
+      "narration": "Dad unaffected by slipper gets smacked back into portal.",
+      "words": 10,
+      "sound": "hit sfx, scream",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 22.8,
+      "t1": 28.5,
+      "shot": "close",
+      "camera": "push in",
+      "who": "Baby sister and dad under couch",
+      "where": "Behind couch",
+      "action": "Sister pulls real dad out by sign",
+      "text": "BEHIND OUT SIGN THAT MY",
+      "narration": "Sister identifies the real dad from under couch.",
+      "words": 8,
+      "sound": "giggle, voiceover",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 28.5,
+      "t1": 33.5,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Grandpa, Dad, and Old Dad",
+      "where": "Living room",
+      "action": "Grandpa rejects real dad for Old Dad",
+      "text": "HOME DAD STAND GRANDPA",
+      "narration": "Grandpa prefers the old dad over real dad.",
+      "words": 8,
+      "sound": "voiceover",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 33.5,
+      "t1": 37.5,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Grandpa, Old Dad inside; Dad outside window",
+      "where": "Living room window",
+      "action": "Old dad plays chess while real dad watches outside holding sign",
+      "text": "CHESS DAD HOLDING NEVER",
+      "narration": "They play chess while real dad watches sadly outside.",
+      "words": 9,
+      "sound": "gentle music, voiceover",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 37.5,
+      "t1": 39.0,
+      "shot": "close",
+      "camera": "static",
+      "who": "Narrator character",
+      "where": "Living room",
+      "action": "Points at viewer with prompt text",
+      "text": "WHICH DAD WOULD YOU PICK?",
+      "narration": "Which dad would you pick?",
+      "words": 5,
+      "sound": "ding",
+      "transition_out": "none"
+    }
+  ],
+  "pacing": {
+    "words_per_second": 2.2,
+    "cuts": 9,
+    "avg_shot_s": 3.9,
+    "longest_shot_s": 6.3,
+    "camera_never_still": false,
+    "captions": "Large bold central uppercase text, one word per hit",
+    "voice": "Fast, energetic, humorous narration",
+    "music": "Upbeat comedic electronic track"
+  },
+  "characters": [
+    {
+      "role": "hero",
+      "look": "Black outfit Roblox avatar",
+      "acting": "Narrates and operates portal"
+    },
+    {
+      "role": "victim",
+      "look": "Muscular red Roblox dad",
+      "acting": "Gets hit by mom and excluded by grandpa"
+    },
+    {
+      "role": "mocker",
+      "look": "White hair mom avatar",
+      "acting": "Threatens with slipper"
+    },
+    {
+      "role": "crowd",
+      "look": "Multiverse dad variations",
+      "acting": "Various comedic behaviors"
+    }
+  ],
+  "locations": [
+    "Roblox living room with portal apparatus"
+  ],
+  "props_and_gags": [
+    "Portal ring",
+    "Slipper",
+    "Signs reading 'I'M THE REAL ONE'",
+    "Chessboard"
+  ],
+  "recreate_needs": {
+    "sets": [
+      "Roblox living room with window and portal"
+    ],
+    "secondary_characters": [
+      "Mom",
+      "Grandpa",
+      "Baby sister",
+      "Dad variants"
+    ],
+    "props": [
+      "Portal frame",
+      "Slipper",
+      "Signboards",
+      "Chess set"
+    ],
+    "effects": [
+      "Portal glow",
+      "Hit particle effects"
+    ]
+  },
+  "recipe": [
+    "Start with sci-fi premise creating clones/variants",
+    "Introduce 3 fast absurd variations of a person",
+    "Use a familiar cultural trope (e.g., mom's slipper) to filter them",
+    "Subvert expectations with character reactions",
+    "End with a funny tragic situation and interactive question"
+  ]
+}
