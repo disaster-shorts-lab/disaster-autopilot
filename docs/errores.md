@@ -159,3 +159,19 @@ vídeo por bueno, repasar la lista entera.
 | 25-12 | Las manos salían abiertas en el manillar y en el volante: el pase de los gestos iba después del de agarrar | `pinHand` en `Limbs.ts`: la mano que agarra no la toca nadie más en ese fotograma |
 | 25-12 | La camiseta del equipo salía siempre verde y la capa del héroe morada: se cambiaba el color del material original y la copia del acabado no se enteraba | `follow()` y `keepCel()` en `Cel.ts` |
 | 25-12 | El juez del estrado quedaba detrás del titular | Las cabezas de quienes hacen la acción también cuentan en `keepHeadsBelowTitle` |
+| 25-12 | Los planos entraban en su palabra clave, no al empezar la frase: se oía una cosa y se veía la anterior (40 planos en 12 vídeos, hasta 1,7 s tarde) | `timeline.lead_on` / `_sentence_start`; `"hit": true` para el golpe exacto; `test_repaso_25dic.py` |
+| 25-12 | El escenario era mudo: se caía una casa, el gato tiraba la tele o gritaba la gente y no se oía nada | `piece_sounds.py`, con los mismos tiempos que el dibujo; `"snd"` en el beat; `test_repaso_25dic.py` |
+| 25-12 | Un golpe fuerte bajaba toda la pista de efectos del vídeo | `sfx.limit` (tope suave) en vez de normalizar la pista entera |
+| 25-12 | La mano del `facepalm` quedaba en el aire, por delante del otro personaje, al girarse la cabeza hacia la cámara | `ON_FACE` + `regrip` (`Body.ts`, `cheatToCamera`) |
+| 25-12 | Quien «sujeta la puerta» la soltaba en cuanto hacía otro gesto | `"holds": true` en la mascota (`Gestures.holdDoor`) |
+| 25-12 | El casco del soldado se veía por dentro, con el pelo por fuera | Perfil del torno de abajo arriba (`Hats.ts`); `test_ningun_sombrero_torneado_del_reves` |
+| 25-12 | En «your cat pushes a glass» el corte de cerca sacaba el vaso del cuadro justo al caer; en el remate del tornillo, el primer plano automático tapaba el tornillo | `"nudge": false` (`timeline.nudges`, `InfoScene.tsx`: ni corte ni primer plano); `test_nudge_false_deja_un_solo_plano` |
+| 25-12 | Los invitados de la boda, aburridos mientras el padrino hacía el discurso | `crowd: "sit_around:8:happy"` (tercera parte = cara), `test_el_grupo_lleva_la_cara_que_pide_la_historia` |
+| 25-12 | Suspense de misterio de fondo en vídeos de risa (oído a ciegas: 2 de 10) | `music: comedy` con nueve piezas propias; `test_comedy_music.py` |
+| 25-12 | La llamada de teléfono parecía que estaban los dos en la misma habitación | `split_room`: dos sitios con su suelo y su pared, y la línea en medio |
+| 25-12 | «Four hundred grandmas» y se veían seis | `granny_sea` (instanciadas): se ve el mar de abuelas hasta el fondo |
+| 25-12 | Con la cabeza hacia atrás, los ojos que se salen subían por encima de la gorra; la paja y la manguera acababan detrás de la cabeza | `Cartoon.ts` (hacia la cámara) y `toMouth` en `Pieces4.ts` (hasta la boca de verdad) |
+| 25-12 | La gente que huye aparecía creciendo desde enanos en cada plano | `crowdT` en `InfoScene.tsx` y `flee` en `Crowd3D.ts` |
+| 25-12 | El polvo del derrumbe salía otra vez en cada plano de después, y el letrero ya estaba puesto antes de comprarlo | `"dust": false` y un sitio por momento de la historia (`NORMAS.md` §15) |
+| 25-12 | Una cara que no existe («proud») salía neutra sin avisar | `validate._mood_rules` |
+| 25-12 | La clave de Buffer de Earl caducó y nadie se enteró hasta mirar los registros | `lanzar-lote.yml` prueba la clave y avisa; `solo_publicar` programa lo ya renderizado |

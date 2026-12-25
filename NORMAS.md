@@ -263,3 +263,42 @@ Registro de mejoras y su estado: documento «Registro de mejoras» del proyecto 
 - **Fuegos artificiales, chorros y salpicaduras, dibujados** (`CelFx.ts`): estrellas con borde y corona de agua, no puntos sueltos.
 - **Pieza nueva**: cerrada del todo (un agujero de 1 mm sale como un punto de tinta), sin caras pegadas a menos de 5 mm de otra, y dos prendas
   del mismo color, con un tono de diferencia para que haya línea entre ellas. Se mira con `check_sets.mjs`, que ya prueba este acabado.
+
+## 15. Planos que entran a tiempo, sitios que suenan y gestos nuevos (25-12-2026, automático salvo lo que se dice)
+
+- **El plano entra al empezar su frase** (`timeline.lead_on`): antes entraba en la palabra `on` y 40 planos de 12 vídeos salían entre 0,5 y 1,7 s
+  tarde («you drink the fire truck» se oía viendo todavía la pecera). El titular sigue saltando en su palabra. Si un plano tiene que caer justo en
+  la palabra (el golpe del remate), `"hit": true` en ese beat. Ningún plano de menos de 0,95 s.
+- **Las piezas del sitio suenan cuando se mueven** (`engine/piece_sounds.py`): la casa que se cae, el gato que tira la tele, la reja, la cafetería que
+  resbala, la cinta de maletas, el camión de bomberos… y la gente (`crowd`: vítores, risas, gritos, llantos, «¡oh!»). Lo que solo suena al
+  llegar (reja, ventana, tapa) no se repite en el plano siguiente. Uno suelto se pide en el beat: `"snd": [["horn", 0.4, 0.3]]` (nombre,
+  segundo desde que entra el plano, volumen ≤ 0,8 y, en los que duran, hasta cuándo); la lista está en `HIT` y `LOOP`. `"mute_set": true` lo calla.
+- **Pieza nueva que se mueve = su sonido** en `cues()`, con el mismo tiempo que su dibujo (los dos en segundos desde que entra el plano, `BEAT.bt`).
+- **Gestos nuevos**: `inspect` (mira de cerca lo que lleva o tiene al lado), `work` (monta o arregla algo de rodillas), `hammer` (martillea; golpes a 2,1
+  por segundo), `finger_pull` (abre con un dedo), `sprinkle` (echa sal). `"holds": true` en la mascota = la mano derecha no suelta la puerta que
+  sujeta, haga lo que haga la otra. `take: "fire_ears"` = llamas por las orejas. Gorras `mail`, `army` y `army2`; `crowd: "cry"` = todos llorando.
+- **`near` y `nz`**: una pieza con `near` va a esos metros del protagonista en horizontal, y con `nz` a esos metros en profundidad. Vale para lo que
+  él toca (la puerta, el regalo, la mesa).
+- **Un efecto fuerte ya no baja los demás**: la pista de efectos tiene un tope suave (`sfx.limit`) y lo que suena seguido bajo la voz, un techo de
+  volumen medio (`piece_sounds.bed_gain`).
+- **La mano que va a la cara se recoloca** cuando la cabeza se gira hacia la cámara (`regrip` en `Body.ts`): con dos personajes en plano el brazo del
+  `facepalm` cruzaba por delante del otro.
+- **Música de dibujos** (`"music": "comedy"` + `"tune"`; `comedy_music.py`, `cutaway/music_lib/`): nueve piezas originales nuestras (patitas, porche, desfile,
+  ascensor, tango, carrera, puntillas, golpe, humo). Es la música normal de los vídeos de humor desde el 25-12; la de misterio o persecución solo si la
+  historia va de eso. Cada canal, pieza distinta en vídeos seguidos.
+- **Un plano sin cerrarse**: `"nudge": false` en el beat cuando lo que cuenta la frase está a un lado (el gato que tira el vaso, el tornillo que cae). Sin
+  él, el motor mete un corte de cerca a mitad de los planos largos y un primer plano en el remate, y saca del cuadro justo lo que se narra. `"vista"`
+  mayor que 1 abre el plano, menor que 1 lo cierra.
+- **La cosa y su caída, dentro del cuadro**: al elegir `x` y `near`, contar también hasta dónde llega lo que se cae, se abre o sale andando.
+- **Tripa que se hincha**: `"belly": 1.4`, `[0, 1.6]` o `[0, 1.6, 0.8]` (de, a, segundos) en la mascota. **Cuenta en grande**: `"count": [1, 10]` en el beat.
+- **Grupo con la cara de la historia**: `"crowd": "sit_around:8:happy"` (acto, cuántos, cara).
+- **Ropa y objetos nuevos**: pajarita (`outfit: bowtie`), `ride: clothes_belt` (hecho una bola de ropa en la cinta de maletas), `prop: wallet`,
+  `take: call_take`. **Piezas nuevas**: `split_room` (llamada de teléfono con los dos sitios a la vez), `granny_sea` (cientos de abuelas), `closet_rail`, buzón
+  abierto (`mailbox` con `open`), nevera a la que se le cae la puerta (`open_fridge` con `fall`), puerta que se cae entre los escombros
+  (`rubble_house` con `door`), tornillos que caen a su hora (`screw_row` con `t0`), cubo que cambia de cartel (`order_can` con `text`), rótulo que aparece
+  (`home_window` con `signT`). Gata: `yawn` (bostezo) y `stare`.
+- **Lo que ya pasó no vuelve a pasar**: en los planos que siguen a un derrumbe, los escombros van con `"dust": false`; si algo se compra, se rompe o aparece en una
+  frase, el plano de antes lleva el sitio sin ello.
+- **Sonidos juzgados de oído** (`oido.yml` → `python -m cutaway.engine.oido`): Gemini escucha cada sonido sin saber qué es y dice qué oye y cómo de real suena; lo
+  que saca menos de 6 se cambia por una grabación (`cutaway/sfx_lib/`, solo CC0 o Lumina; la procedencia va en `NOTICE.md`).
+- **Solo publicar**: si el render salió bien y falló Buffer, `auto-produce.yml` con `solo_publicar: true` programa ese mismo vídeo sin volver a renderizar.

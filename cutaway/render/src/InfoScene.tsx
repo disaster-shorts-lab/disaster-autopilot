@@ -77,6 +77,13 @@ const Loading: React.FC<{ what: string; bt: number }> = ({ what, bt }) => {
     <text x={0} y={36} textAnchor="middle" fontFamily="monospace" fontWeight={900} fontSize={38} fill="#fff">{pct}%</text>
   </g></svg>;
 };
+/** CUENTA (`"count": [1, 10]`, 25-12-2026, «You count to ten»): números gordos a su lado, uno por latido durante el plano; el último se queda botando. */
+export const countAt = (c: [number, number], bt: number, dur: number) => { const n = Math.abs(c[1] - c[0]) + 1, step = Math.max(0.07, (dur - 0.3) / n), i = Math.min(n - 1, Math.max(0, Math.floor((bt - 0.08) / step))); return { v: c[0] + Math.sign(c[1] - c[0]) * i, i, n, since: bt - 0.08 - i * step }; };
+const CountUp: React.FC<{ c: [number, number]; bt: number; dur: number; right: boolean }> = ({ c, bt, dur, right }) => {
+  const q = countAt(c, bt, dur), last = q.i === q.n - 1, s = 1 + 0.42 * Math.exp(-Math.max(0, q.since) * 13) + (last ? 0.05 * Math.sin(bt * 14) : 0), rot = (q.i % 2 ? 5 : -5) * (last ? 0.4 : 1);
+  return bt < 0.05 ? null : <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g transform={`translate(${SW * (right ? 0.77 : 0.23)},735) rotate(${rot}) scale(${s * (last ? 1.18 : 1)})`}>
+    <text textAnchor="middle" y={72} fontFamily="Anton" fontSize={210} fill={last ? "#ff4a3a" : "#ffd23a"} stroke="#1d1d22" strokeWidth={26} strokeLinejoin="round" paintOrder="stroke">{q.v}</text></g></svg>;
+};
 /** Cartel VS de juego de lucha inventado (`"vs": ["EGO", "WALLET"]`): dos franjas que entran por los lados y el «VS» de golpe. */
 const VersusCard: React.FC<{ a: string; b: string; bt: number }> = ({ a, b, bt }) => {
   const k = EASE.out(clamp(bt / 0.2)), v = clamp((bt - 0.22) / 0.12), sc = v < 1 ? 3 - 2 * v : 1 + 0.1 * Math.exp(-(bt - 0.34) * 8) * Math.cos((bt - 0.34) * 30);
@@ -100,16 +107,16 @@ const TimeCard: React.FC<{ text: string; bt: number }> = ({ text, bt }) => {
   </g></svg>;
 };
 /** Llamada entrante (`"call": "MOM"`): pantalla de móvil que vibra con colgar y descolgar; a los 1,6 s la cuelga él (botón rojo pulsado). */
-const IncomingCall: React.FC<{ who: string; bt: number; out?: boolean }> = ({ who, bt, out }) => {   // out (`call_out`): llama ÉL (24-12-2026)
-  const k = EASE.out(clamp(bt / 0.2)), buzz = !out && bt < 1.6 ? Math.sin(bt * 90) * 7 * (Math.floor(bt * 3) % 2) : 0, dec = !out && bt >= 1.6;
+const IncomingCall: React.FC<{ who: string; bt: number; out?: boolean; take?: boolean }> = ({ who, bt, out, take }) => {   // out (`call_out`): llama ÉL (24-12-2026); take (`call_take`): la COGE (25-12-2026: «it's Grandma» la colgaba)
+  const k = EASE.out(clamp(bt / 0.2)), buzz = !out && bt < 1.6 ? Math.sin(bt * 90) * 7 * (Math.floor(bt * 3) % 2) : 0, ans = !out && !!take && bt >= 1.6, dec = !out && !take && bt >= 1.6;
   return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g transform={`translate(${SW - 190 + buzz},${1070 + 500 * (1 - k)}) rotate(${4 + buzz * 0.3}) scale(0.78)`}>
     <rect x={-190} y={-330} width={380} height={660} rx={54} fill="#111" stroke="#2a2a2e" strokeWidth={10} />
-    <rect x={-170} y={-305} width={340} height={610} rx={40} fill={dec ? "#3a0d10" : "#1c2a44"} />
-    <text y={-200} textAnchor="middle" fontFamily="Montserrat" fontWeight={700} fontSize={30} fill="#aab">{out ? "CALLING" + ".".repeat(1 + (Math.floor(bt * 3) % 3)) : dec ? "CALL DECLINED" : "INCOMING CALL"}</text>
+    <rect x={-170} y={-305} width={340} height={610} rx={40} fill={dec ? "#3a0d10" : ans ? "#0f3a24" : "#1c2a44"} />
+    <text y={-200} textAnchor="middle" fontFamily="Montserrat" fontWeight={700} fontSize={30} fill="#aab">{out ? "CALLING" + ".".repeat(1 + (Math.floor(bt * 3) % 3)) : dec ? "CALL DECLINED" : ans ? `0:0${1 + Math.floor(bt - 1.6)}` : "INCOMING CALL"}</text>
     <circle cy={-80} r={70} fill="#5a6a8a" /><text y={-58} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={62} fill="#fff">{who.slice(0, 1).toUpperCase()}</text>
     <text y={50} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={52} fill="#fff">{who.toUpperCase().slice(0, 10)}</text>
     <g transform={out ? "translate(90,0)" : undefined}><circle cx={-90} cy={200} r={dec ? 52 * (1 - 0.15 * Math.exp(-(bt - 1.6) * 10)) : 52} fill="#e8202c" /><rect x={-118} y={192} width={56} height={16} rx={8} fill="#fff" /></g>
-    {out ? null : <><circle cx={90} cy={200} r={52} fill="#2bd46a" opacity={dec ? 0.3 : 1} /><rect x={62} y={192} width={56} height={16} rx={8} fill="#fff" transform="rotate(-35 90 200)" /></>}
+    {out ? null : <><circle cx={90} cy={200} r={ans ? 52 * (1 - 0.15 * Math.exp(-(bt - 1.6) * 10)) : 52} fill="#2bd46a" opacity={dec ? 0.3 : 1} /><rect x={62} y={192} width={56} height={16} rx={8} fill="#fff" transform="rotate(-35 90 200)" /></>}
   </g></svg>;
 };
 /** Calendario que pierde hojas (`"calendar": ["MON", "TUE", "WED"]`): cada 0,35 s se arranca una hoja que sale volando. */
@@ -247,9 +254,9 @@ const person3d = (gr: Record<string, unknown>[], bt: number, grAll?: Record<stri
   const both = !grAll && gr.find((x) => x !== g0 && x.type === "mascot" && TOGETHER.has(String(x.pose))), g = both ? { ...g0, pose: both.pose } : g0;   // Earl en 3D por defecto en escenarios 3D (Luis, 11-12-2026)
   const mv = g.move as [number, number] | undefined, md = (g.move_s as number) ?? 1.6, k = Math.min(1, Math.max(0, bt / md));
   const fx = mv ? mv[0] + (mv[1] - mv[0]) * (k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2) : ((g.x as number) ?? 0.5);
-  return { fx, pose: (g.pose as string) ?? "stand", mood: (g.mood as string) ?? "smug", prop: (g.prop as string | undefined) ?? ({ drink: "water", eat: tasteOf(grAll ?? gr, g), throw: "ball", phone: "smartphone", call: "smartphone", give: "cash", pay: "cash", write: "notepad" } as Record<string, string>)[String(g.pose)], bt, size: g.size as number | undefined, outfit: g.outfit as Outfit | undefined,
+  return { fx, pose: (g.pose as string) ?? "stand", mood: (g.mood as string) ?? "smug", prop: (g.prop as string | undefined) ?? ({ drink: "water", eat: tasteOf(grAll ?? gr, g), throw: "ball", phone: "smartphone", call: "smartphone", give: "cash", pay: "cash", write: "notepad", hammer: "hammer" } as Record<string, string>)[String(g.pose)], bt, size: g.size as number | undefined, outfit: g.outfit as Outfit | undefined,
     path: g.path as [number, number][] | undefined, dur: g.move_s as number | undefined, fixed: !!mv,
-    take: g.take as string | undefined, hat: g.hat as string | undefined, think: g.think as string | undefined, ride: g.ride as string | undefined, scale: typeof g.scale === "number" ? g.scale : undefined, lights: !!g.lights, pole: !!g.pole, dir: typeof g.dir === "number" ? g.dir : undefined, sign: g.sign as string | undefined,
+    take: g.take as string | undefined, belly: g.belly as number | [number, number] | undefined, hat: g.hat as string | undefined, think: g.think as string | undefined, ride: g.ride as string | undefined, scale: typeof g.scale === "number" ? g.scale : undefined, lights: !!g.lights, pole: !!g.pole, holds: !!g.holds, dir: typeof g.dir === "number" ? g.dir : undefined, sign: g.sign as string | undefined,
     pov: !!g.pov, sides: g.sides as { left: string; right: string; talk?: string } | undefined, glance: g.glance as string | undefined,
     pants: g.pants as string | undefined, gait: g.gait as string | undefined, fly: g.fly as string | undefined,   // discoteca (21-12-2026): pantalón manchado y andar de pato
     cues: g.cues as [number, string][] | undefined, listen: g.listen as [number, string][] | undefined, pauses: g.pauses as number[] | undefined };   // gestos que entienden la frase (gestures.py, 20-12-2026)
@@ -274,6 +281,7 @@ const REACT: Record<string, [string, string]> = {
   cross_arms: ["plead", "sad"], sit: ["look", "neutral"], kneel: ["recoil", "shock"], shiver: ["look", "confused"], salute: ["salute", "smug"],
   stretch: ["look", "bored"], spin: ["clap", "happy"], bow: ["clap", "happy"], cover: ["point", "smug"], clench: ["recoil", "scared"], phone: ["cross_arms", "bored"],
   high_five: ["high_five", "happy"], handshake: ["handshake", "happy"], whisper: ["look", "shock"], shove: ["recoil", "scared"], shake: ["recoil", "shock"], pat: ["stand", "happy"],
+  inspect: ["look", "confused"], work: ["look", "confused"], hammer: ["cover", "scared"], finger_pull: ["recoil", "shock"],
   write: ["look", "confused"], pull: ["pull", "angry"], walk: ["look", "neutral"], open_door: ["look", "confused"], stand_up: ["look", "neutral"], hang: ["point", "shock"],
 };
 const person3d2 = (gr: Record<string, unknown>[], bt: number) => {
@@ -284,7 +292,7 @@ const person3d2 = (gr: Record<string, unknown>[], bt: number) => {
   return person3d(gr.filter((x) => isCast(x.who)).map((x) => ({ ...x, who: "earl", look: "3d", listen: hero?.cues,   // asiente en los golpes de la frase del protagonista
     ...(TOGETHER.has(String(hero?.pose)) ? { pose: hero!.pose, mood: x.mood ?? "happy" } : x.pose === undefined && r ? { pose: r[0], mood: x.mood ?? r[1] } : {}) })), TOGETHER.has(String(hero?.pose)) ? bt : x0(gr, bt), gr);
 };
-const REACT_TAKE: Record<string, [string, string]> = { heart_eyes: ["facepalm", "disgust"], money_eyes: ["shrug", "smug"], steam: ["recoil", "scared"],
+const REACT_TAKE: Record<string, [string, string]> = { heart_eyes: ["facepalm", "disgust"], money_eyes: ["shrug", "smug"], steam: ["recoil", "scared"], fire_ears: ["recoil", "shock"],
   angel: ["cheer", "happy"], devil: ["recoil", "scared"], tiny: ["point", "smug"], float: ["wave", "shock"] };
 const x0 = (gr: Record<string, unknown>[], bt: number) => gr.some((x) => isCast(x.who) && x.pose === undefined) ? bt - 0.25 : bt;
 const who2Of = (gr: Record<string, unknown>[]) => { const g = gr.find((x) => x.type === "mascot" && isCast(x.who)); return g ? castWho(g.who) : undefined; };
@@ -1186,7 +1194,9 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
     });
   }, [beats, v.tag, v.bg, v.ground, dur, timed, fps]);
   let k = 0; for (let i = 0; i < st.length; i++) if (t >= st[i].at) k = i;
-  const shot = v.shots?.length ? v.shots.reduce((active, candidate) => t >= (timed ? onFrame(candidate.at, fps) : candidate.at) ? candidate : active) : undefined;
+  const shotNow = v.shots?.length ? v.shots.reduce((active, candidate) => t >= (timed ? onFrame(candidate.at, fps) : candidate.at) ? candidate : active) : undefined;
+  // `"nudge": false` en el beat: un solo plano, sin cerrarse a mitad (25-12-2026: en «your cat pushes a glass» el corte de cerca sacaba el vaso del cuadro justo al caer)
+  const shot = shotNow?.extra && (st[shotNow.beat]?.b as { nudge?: boolean } | undefined)?.nudge === false ? v.shots!.find((q) => q.beat === shotNow.beat) ?? shotNow : shotNow;
   if (shot) k = shot.beat;
   const cur = st[k], prv = k > 0 ? st[k - 1] : null;
   const bt = Math.max(0, t - cur.at), rt = t - cur.runStart;
@@ -1200,7 +1210,7 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
   const open0 = !!opener && k === 0;
   // PRIMER PLANO DE REACCIÓN EN EL REMATE (23-12-2026): si el guion no puso ningún `cam: face` en todo el vídeo (el de la suegra no
   // llevaba ninguno), el último beat del vídeo lo lleva solo, cuando es un plano limpio del protagonista (autoFaceOk).
-  const autoFace = !!closer && k === st.length - 1 && autoFaceOk(cur.b, cur.gr, cur.bg);
+  const autoFace = !!closer && k === st.length - 1 && (cur.b as { nudge?: boolean }).nudge !== false && autoFaceOk(cur.b, cur.gr, cur.bg);   // con `nudge: false` el remate está al lado (el tornillo que cae), no en su cara
   const beatCam = shot?.extra ? undefined : ((cur.b as { cam?: string }).cam ?? (autoFace ? "face" : undefined));   // movimiento de cámara del beat (Toon3D.CAM_MOVES); con él, corte seco en vez de fundido
   const slowmo = !!(cur.b as { slowmo?: boolean }).slowmo && cur.bg.startsWith("toon_");   // cámara lenta (19-12-2026): la acción a 1/4 y la cámara gira
   // PLANO CORTO DEL OBJETO, SOLO (mejora 11): en un corte de relleno, si la frase nombra lo que lleva en la mano («cookies», «hot dog»), ese
@@ -1293,7 +1303,7 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
     {in3d && (cur.b as { news?: string }).news ? <Newspaper text={(cur.b as { news?: string }).news!} bt={bt} /> : null}
     {in3d && (cur.b as { achievement?: string }).achievement ? <Achievement text={(cur.b as { achievement?: string }).achievement!} bt={bt} /> : null}
     {in3d && (cur.b as { receipt?: [string, string][] }).receipt ? <Receipt items={(cur.b as { receipt?: [string, string][] }).receipt!} bt={bt} /> : null}
-    {in3d && (cur.b as { call?: string }).call ? <IncomingCall out={!!(cur.b as { call_out?: boolean }).call_out} who={(cur.b as { call?: string }).call!} bt={bt} /> : null}
+    {in3d && (cur.b as { call?: string }).call ? <IncomingCall out={!!(cur.b as { call_out?: boolean }).call_out} take={!!(cur.b as { call_take?: boolean }).call_take} who={(cur.b as { call?: string }).call!} bt={bt} /> : null}
     {in3d && (cur.b as { typing?: string }).typing ? <Typing who={(cur.b as { typing?: string }).typing!} bt={bt} /> : null}
     {in3d && (cur.b as { gps?: string }).gps ? <GpsCard text={(cur.b as { gps?: string }).gps!} bt={bt} /> : null}
     {in3d && (cur.b as { calendar?: string[] }).calendar ? <Calendar days={(cur.b as { calendar?: string[] }).calendar!} bt={bt} /> : null}
@@ -1305,6 +1315,7 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
     {in3d && (cur.b as { rating?: { stars: number; text?: string } }).rating ? <Rating stars={(cur.b as { rating?: { stars: number } }).rating!.stars} text={(cur.b as { rating?: { text?: string } }).rating!.text} bt={bt} /> : null}
     {in3d && (cur.b as { chat?: string[] }).chat ? <LiveChat msgs={(cur.b as { chat?: string[] }).chat!} bt={bt} /> : null}
     {in3d && (cur.b as { loading?: string }).loading ? <Loading what={(cur.b as { loading?: string }).loading!} bt={bt} /> : null}
+    {in3d && (cur.b as { count?: [number, number] }).count ? <CountUp c={(cur.b as { count: [number, number] }).count} bt={bt} dur={nextAt - (t - bt)} right={(hero?.fx ?? 0.3) < 0.5} /> : null}
     {in3d && (cur.b as { travel?: string[] }).travel ? <TravelMap stops={(cur.b as { travel?: string[] }).travel!} bt={bt} /> : null}
     {in3d && hero && (cur.b as { panels?: number }).panels ? [1, 2].slice(0, Math.min(2, ((cur.b as { panels?: number }).panels ?? 1) - 1)).map((j) => {   // viñetas de cómic (19-12-2026)
       const bx = j === 1 ? { x: 36, r: -2.5 } : { x: 556, r: 2.5 }, w = 488, h = 520, kk = EASE.out(clamp((bt - 0.12 * j) / 0.22)), sc = 0.6;

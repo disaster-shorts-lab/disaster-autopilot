@@ -9,7 +9,7 @@ y lo apunta aquí. Este archivo es la memoria entre ejecuciones: cada sesión em
 ## Candado
 <!-- Una sola línea. La ejecución que empieza escribe «LIBRE
      al acabar la deja en «LIBRE». Un «EN CURSO» de hace más de 90 min se considera caído y se puede pisar. -->
-LIBRE
+EN CURSO — 25-12 00:45, sesión que organiza los vídeos diarios: repaso plano a plano de los 12 vídeos del 25-12 (sonidos de las piezas, planos al empezar la frase, gestos y sitios nuevos). Va a cambiar los commits de `_lote.json`: no tocar el motor ni el lote hasta que ponga LIBRE.
 
 ## Ramas en espera
 <!-- Cambios de gráficos terminados que no se pudieron subir a main porque había una producción en marcha (`prod_busy.py` = 1).

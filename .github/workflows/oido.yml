@@ -1,0 +1,34 @@
+# Oído del motor (25-12-2026): Gemini (plan gratuito, clave de las pruebas) escucha los sonidos del motor o la pista de efectos de un episodio.
+name: Oído del motor (escuchar los efectos)
+on:
+  workflow_dispatch:
+    inputs:
+      args:
+        description: "Argumentos de cutaway.engine.oido: --bank | --only crash,burp | --episode episodes/<id>.json"
+        required: true
+        default: "--bank"
+permissions:
+  contents: read
+concurrency:
+  group: oido
+  cancel-in-progress: false
+jobs:
+  oido:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar
+        run: |
+          command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }
+          pip install -q numpy
+      - name: Escuchar
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY_PRUEBAS }}
+          ARGS: ${{ inputs.args }}
+        run: |
+          read -ra a <<< "$ARGS"
+          python -m cutaway.engine.oido "${a[@]}"

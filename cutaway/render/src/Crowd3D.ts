@@ -30,7 +30,7 @@ const shown = (o: THREE.Object3D | undefined) => { for (let q: THREE.Object3D | 
 export const CROWD_ACTS = ["dance", "cheer", "chant", "stare", "laugh", "point", "clap", "panic", "follow", "lift", "sit_around", "lineup", "vote", "offer", "flee", "sing", "sled", "cry"] as const;
 // 23-12-2026 (Luis: «que todo lo que se dice aparezca»): vote = de pie a su alrededor levantando la mano (votaciones, reuniones), offer = de pie
 // tendiéndole una taza (le traen chocolate, café…), flee = gritan y salen corriendo hacia los lados (de perfil, nunca de espaldas).
-const ACT_BASE: Record<string, string> = { vote: "sit_around", offer: "stare", flee: "panic", sing: "stare", sled: "stare" };   // sled: le persiguen en trineos a sus lados y detrás (en fila quedaban tapados por él), mirando hacia donde va (23-12-2026)   // sing: coro de pie a su alrededor con el cancionero (23-12-2026)   // votan de pie a su alrededor: sentados a la mesa no se veían las manos
+const ACT_BASE: Record<string, string> = { vote: "sit_around", offer: "stare", flee: "panic", sing: "stare", sled: "stare", cry: "stare" };   // sled: le persiguen en trineos a sus lados y detrás (en fila quedaban tapados por él), mirando hacia donde va (23-12-2026)   // sing: coro de pie a su alrededor con el cancionero (23-12-2026)   // votan de pie a su alrededor: sentados a la mesa no se veían las manos
 
 const SKINS = [0xf2c8a0, 0xe0a878, 0xc68a5a, 0x8a5a3a, 0x5a3a24, 0xf6d6b8];
 const HAIRS = [0x2a1a10, 0x5a3a1a, 0xc8a060, 0x1d1d22, 0x8a4a2a, 0xd8d8d8];
@@ -117,7 +117,7 @@ const ACT_POSE: Record<string, [string, string[]]> = {   // acto → pose y cara
 };
 
 export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3D[], maker?: (i: number, j: number) => Member | null): CrowdObj | null {
-  const [act0, nTxt] = spec.split(":");
+  const [act0, nTxt, moodTxt] = spec.split(":");   // «acto:cuántos:cara»: la cara del grupo, cuando la historia la pide (25-12-2026: los invitados de una boda salían aburridos)
   if (!(CROWD_ACTS as readonly string[]).includes(act0)) return null;
   const act = ACT_BASE[act0] ?? act0, flee = act0 === "flee";
   // Nunca monigotes (revisión del 23-12-2026: «cheer:30» y «stare:30» en los vídeos de Rocco sacaban maniquíes sin cara al lado del
@@ -241,7 +241,7 @@ export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3
       solids = boxes.own.filter((bx) => !rooms.includes(bx)); }
     const key = `${Math.round(X * 2)}|${Math.round(Z * 2)}|${view?.id ?? ""}`;
     if (key !== anchorKey) { anchorKey = key; layout(X, Z, avoid, view); }
-    const appear = Math.min(1, bt / 0.35), ease = appear * appear * (3 - 2 * appear);
+    const appear = flee ? 1 : Math.min(1, bt / 0.35), ease = appear * appear * (3 - 2 * appear);
     people.forEach((p, i) => {
       let x: number, z: number, ok = true;
       if (act === "follow") {   // conga: en fila detrás, siguiendo hacia donde va él, cada uno con su paso
@@ -278,7 +278,7 @@ export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3
       else if (act === "sit_around") { fL = fR = -0.6; aL = aR = 0.1; mouthO = 0.2; }
       else if (act === "lineup") { aL = aR = 0.08; lean = 0.02 * Math.sin(t * 1.3 + ph); mouthO = 0.1; }
       const sit = act === "sit_around" || !!spots[i]?.seat || act0 === "sled";
-      p.g.position.set(x, y, z); p.g.rotation.set(0, face, 0); p.g.scale.setScalar(p.h * Math.max(0.001, ease * (1 + 0.12 * Math.sin(Math.min(1, bt / 0.5) * Math.PI))));   // aparecen con un rebote
+      p.g.position.set(x, y, z); p.g.rotation.set(0, face, 0); p.g.scale.setScalar(p.h * Math.max(0.001, ease * (1 + (flee ? 0 : 0.12) * Math.sin(Math.min(1, bt / 0.5) * Math.PI))));   // aparecen con un rebote
       if (sit && p.chair) { p.chair.position.set(x, 0, z); p.chair.rotation.y = face; p.chair.scale.setScalar(1); }
       p.torso.rotation.set(lean, 0, sway);
       p.armL.rotation.set(fL, 0, -aL); p.armR.rotation.set(fR, 0, aR);
@@ -296,7 +296,7 @@ export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3
         // el grupo se sobresalta con lo gordo que le pasa a él (caída, grito, golpe, lo que cae, un «take»): respingo y cara de susto,
         // cada uno con su retraso, y vuelve a lo suyo (22-12-2026: el mundo le acompaña)
         const jd = 0.08 + 0.05 * (i % 5), ju = jolt >= 0 ? (jolt - jd) / 1.3 : -1, jumpy = ju > 0 && ju < 1 && act !== "lift" && act !== "panic";
-        const mood = jumpy ? (i % 3 === 0 ? "scared" : "shock") : moods[(i * 7 + 3) % moods.length];
+        const mood = jumpy ? (i % 3 === 0 ? "scared" : "shock") : moodTxt || moods[(i * 7 + 3) % moods.length];
         m.root.visible = ok;
         // vida entre ellos (22-12-2026): a ratos cada uno mira lo suyo, a ratos le mira a él y a ratos charla con el de al lado (gira la cabeza,
         // uno habla y el otro asiente), cada uno con su propio reloj: nunca todos a la vez
@@ -319,7 +319,7 @@ export function buildCrowd(scene: THREE.Scene, spec: string, skip: THREE.Object3
           if (seated) { m.root.scale.setScalar(s0); const u = underHips(m.root), s = spots[i];
             if (u && inSeat && s) { m.root.position.x += s.x + 0.05 * Math.sin(face) - u.x; m.root.position.z += s.z + 0.05 * Math.cos(face) - u.z; m.root.position.y += (s.top ?? 0.49) + (boost ? PAD : 0) - u.y; m.after?.(boost && s.desk ? s.desk : (s.top ?? 0.49) + (boost ? PAD : 0) + 2 * THIGH, t + i * 0.37); }
             else { m.root.position.z += -0.06 * Math.cos(face); if (p.chair && act0 !== "sled") fitSeat(p.chair, m.root); if (u) m.after?.(u.y + 2 * THIGH, t + i * 0.37); } }
-          m.root.scale.setScalar(s0 * Math.max(0.001, ease * (1 + 0.1 * Math.sin(Math.min(1, bt / 0.5) * Math.PI))));
+          m.root.scale.setScalar(s0 * Math.max(0.001, ease * (1 + (flee ? 0 : 0.1) * Math.sin(Math.min(1, bt / 0.5) * Math.PI))));
         }
       }
     });

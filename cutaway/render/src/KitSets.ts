@@ -26,6 +26,7 @@ import * as PC from "./Pieces";
 import * as PS from "./Pieces2";
 import * as PZ from "./Pieces3";
 import * as PV from "./Pieces4";
+import * as P5 from "./Pieces5";
 import * as PW from "./Pieces6";
 import { cartoonCrowd } from "./Audience";
 import { screenShow, showFor, type Show } from "./ScreenShows";
@@ -42,7 +43,7 @@ export const ALARM = { bt: 99 };
 /** Beat en curso (24-12-2026): segundos desde que empezó y dónde está el protagonista (o quien salga solo). Una pieza con `near` se coloca a
  *  esa distancia de él en cada beat, así nunca se queda fuera del plano cuando la cámara cambia de lado. */
 export { BEAT };
-const nearHim = (k: O, g: O, o: O, x: number, z: number) => { if (o.near === undefined) return; g.userData.near = true; g.userData.nearX = o.near; k.ups.push(Object.assign(() => { g.position.x = BEAT.on ? BEAT.x + o.near * BEAT.close : x; g.position.z = BEAT.on && o.near === 0 ? BEAT.z : z; }, { near: true })); };   // `near`: Toon3D lo repite cuando ya sabe dónde está él, y stackedBehind no lo oculta
+const nearHim = (k: O, g: O, o: O, x: number, z: number) => { if (o.near === undefined) return; g.userData.near = true; g.userData.nearX = o.near; k.ups.push(Object.assign(() => { g.position.x = BEAT.on ? BEAT.x + o.near * BEAT.close : x; g.position.z = BEAT.on && o.nz !== undefined ? BEAT.z + o.nz : BEAT.on && o.near === 0 ? BEAT.z : z; }, { near: true })); };   // `near`: Toon3D lo repite cuando ya sabe dónde está él, y stackedBehind no lo oculta
 export const CROWD = { on: false, x: 0, z: 0, since: 0, strong: false, stink: false, act: "" };   // act: el acto del campo «crowd» del beat (22-12-2026)   // stink: se apartan tapándose la nariz (21-12-2026)
 /** Clima del beat en un exterior (lo pone Toon3D antes de animar el sitio): la gente de fondo reacciona a la lluvia, la nieve y el viento. */
 export const WEATHER = { w: "" };
@@ -56,7 +57,7 @@ export type KitPlace = {
   finish?: RoomFinish | "plain";
   wall?: string; side?: string; ceil?: string; floor?: string; floorTex?: [string, string, string]; ground?: string;
   sky?: [string, string]; horizon?: string; light?: [string, string, string, number]; windows?: boolean; ceilH?: number;
-  sign?: [string, string, string]; signY?: number; signX?: number; bare?: boolean; fore?: boolean; props: [string, number, number, number?, O?][];
+  sign?: [string, string, string]; signY?: number; signX?: number; bare?: boolean; fore?: boolean; shots?: [number, number, number][]; props: [string, number, number, number?, O?][];
 };
 export const KIT_PLACES: KitPlace[] = (placesData as unknown as { places: KitPlace[] }).places;
 const hex = (s: string | undefined, d: number) => (s ? parseInt(s.replace("#", ""), 16) : d);
@@ -88,6 +89,7 @@ export function installKitSets(A: O) {
       A.HORIZON[name] = hex(p.horizon ?? p.sky?.[1], 0xe2f3ff);
       if (p.bare) A.BARE.add(name);
     }
+    if (p.shots) A.CAMS[name].shots = p.shots;   // de qué lados mira la cámara en cada plano (25-12-2026): desde la izquierda, la cabeza tapaba el PULL de la puerta
     A.SETS[name] = () => { freshBeat(); return build(A, p, name, z0, hx); };
   }
   void THREE;
@@ -1123,12 +1125,14 @@ export const PROPS: Record<string, PropFn> = {
     k.box(0.6, 0.75, 0.15, C(o, "c", 0xd6262e), 0, 0.98, -0.25, 0.06, g); [-1, 1].forEach((s) => k.box(0.08, 0.06, 0.5, 0xb8bcc4, s * 0.32, 0.75, 0, 0.02, g)); k.box(0.4, 0.06, 0.25, 0x2a2a30, 0, 0.25, 0.4, 0.02, g); },
   mirror_station(A, k, x, z, ry, o) { const w = o.w ?? 1.4; const g = G(k, x, z, ry, "counter"); k.box(w, 0.85, 0.45, C(o, "c", 0xf2f2ee), 0, 0.425, 0, 0.03, g); k.box(w, 1.1, 0.05, 0xd8dade, 0, 1.6, -0.2, 0.03, g); glow(A, k.box(w - 0.1, 1.0, 0.02, 0xcfe9ff, 0, 1.6, -0.17, 0.01, g), 0xcfe9ff, 0.35);
     for (let i = 0; i < 3; i++) k.cyl(0.04, 0.04, 0.18, [0xff7ab4, 0x3a8ad6, 0xffd23a][i], -w / 2 + 0.3 + i * 0.2, 0.94, 0.05, g, 10); },
-  tv(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "tv"); k.box(1.6, 0.55, 0.45, C(o, "c", 0x5a3a24), 0, 0.275, 0, 0.03, g); k.box(1.3, 0.75, 0.06, 0x1d1d22, 0, 1.0, 0, 0.02, g); k.box(0.3, 0.1, 0.2, 0x1d1d22, 0, 0.6, 0, 0.01, g);
+  tv(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "tv"); nearHim(k, g, o, x, z); k.box(1.6, 0.55, 0.45, C(o, "c", 0x5a3a24), 0, 0.275, 0, 0.03, g); k.box(1.3, 0.75, 0.06, 0x1d1d22, 0, 1.0, 0, 0.02, g); k.box(0.3, 0.1, 0.2, 0x1d1d22, 0, 0.6, 0, 0.01, g);
     glow(A, k.box(1.2, 0.66, 0.01, 0x3a8ad6, 0, 1.0, 0.035, 0.005, g), C(o, "screen", 0x5ab0f0), 0.75);
     // 24-12-2026 (30 mejoras, n.º 25): la tele echa algo (un paisaje con sol y un rótulo de noticias), no un rectángulo azul liso
     if (o.blank !== true) onScreen(A, k, g, 1.2, 0.66, 0, 1.0, 0.055, (o.show as Show | undefined) ?? showFor(PLACE), Math.round(Math.abs(x) * 7));   // programa en movimiento (24-12-2026)
     if (o.blank !== true) { glow(A, k.box(1.2, 0.26, 0.004, 0x4a9a4a, 0, 0.8, 0.042, 0.002, g), 0x4a9a4a, 0.5); glow(A, k.cyl(0.1, 0.1, 0.004, 0xffd23a, 0.32, 1.14, 0.043, g, 18), 0xffd23a, 0.8).rotation.x = Math.PI / 2;
       const hill = k.ball(0.3, 0x3a7a3a, -0.25, 0.8, 0.03, g); hill.scale.set(1.3, 0.55, 0.04); glow(A, k.box(1.2, 0.1, 0.005, 0xd6262e, 0, 0.72, 0.046, 0.002, g), 0xd6262e, 0.6); k.box(0.7, 0.03, 0.004, 0xffffff, -0.18, 0.72, 0.05, 0.001, g); }
+    if (o.bad) { const sn = onScreen(A, k, g, 1.2, 0.66, 0, 1.0, 0.09, "snow", 3); [-1, 1].forEach((s) => { const an = k.cyl(0.012, 0.012, 0.55, 0xb8bcc4, s * 0.13, 1.6, 0, g, 8); an.rotation.z = -s * 0.5; k.ball(0.03, 0xd6262e, s * 0.262, 1.842, 0, g); });   // sin señal hasta que él le da al botón (`fix`)
+      if (o.fix !== undefined) { const off = k.box(1.22, 0.68, 0.01, 0x0c0e14, 0, 1.0, 0.078, 0.004, g); k.ups.push(() => { const u = BEAT.bt - o.fix; sn.visible = u < 0; off.visible = u >= 0 && u < 0.3; }); } }
     if (o.blink) { const off = k.box(1.22, 0.68, 0.01, 0x0c0e14, 0, 1.0, 0.075, 0.004, g), ln = glow(A, k.box(1.1, 0.03, 0.006, 0xffffff, 0, 1.0, 0.083, 0.002, g), 0xffffff, 1); k.ups.push(() => { const u = BEAT.bt - 0.25; off.visible = u > 0 && u < 0.55; ln.visible = u > 0 && u < 0.55; ln.scale.set(Math.max(0.02, u < 0.12 ? 1 : 1 - (u - 0.12) * 6), 1, 1); }); } },
   board(A, k, x, z, ry, o) { const w = o.w ?? 2.8, h = o.h ?? 1.2, ys = o.y ?? 1.6; const g = G(k, x, z, ry, "board"); g.userData.wallSign = true; g.userData.signY = ys; const hung = !!ROOM && ys - h / 2 > 0.85 && (z - ROOM.z0 < 0.6 || ROOM.hx - Math.abs(x) < 0.6); if (hung) g.userData.air = true;   // en la pared va colgado: sin patas (24-12-2026, «SWEET DREAMS» de pie en un dormitorio)
      k.box(w + 0.1, h + 0.1, 0.06, C(o, "frame", 0xb8bcc4), 0, ys, 0, 0.02, g);   // pizarra con texto: si cae detrás del titular se quita en ese plano (24-12-2026, «SYNERGY» de la oficina)
@@ -1414,7 +1418,7 @@ export const PROPS: Record<string, PropFn> = {
     const bk = k.box(2.8, 1.8, 0.03, 0xdff4ff, 0, 1.3, -0.6, 0.01, g); bk.material = A.T(0xdff4ff, 0.2); k.box(2.0, 0.06, 0.35, 0x8a8e96, 0, 0.5, -0.4, 0.01, g); A.label(k, ["BUS"], 0.5, 0.3, "#2a6ad6", "#ffffff", x + 1.4, 2.2, z + 0.65); void o; },
   statue(A, k, x, z, ry, o) { PC.statue(A, k, G(k, x, z, ry, "statue"), C(o, "c", 0x6ab89a), o.text); },
   hydrant(A, k, x, z, ry, o) { PZ.hydrant(k, G(k, x, z, ry, "prop"), C(o, "c", 0xd6262e)); void A; },
-  mailbox(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "prop"); nearHim(k, g, o, x, z); k.box(0.08, 1.0, 0.08, 0x6a4a2a, 0, 0.5, 0, 0.01, g); k.box(0.25, 0.25, 0.5, C(o, "c", 0x2a4a8a), 0, 1.12, 0, 0.1, g); k.box(0.03, 0.15, 0.08, 0xd6262e, 0.14, 1.22, 0.05, 0.01, g); },
+  mailbox(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "prop"); nearHim(k, g, o, x, z); P5.mailbox(k, g, { ...o, c: C(o, "c", 0x2a4a8a) }); },
   meter(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "pole"); k.cyl(0.04, 0.04, 1.2, 0x6a6e76, 0, 0.6, 0, g, 8); k.box(0.22, 0.32, 0.16, 0x8a8e96, 0, 1.35, 0, 0.06, g); glow(A, k.box(0.12, 0.08, 0.02, 0x3ad06a, 0, 1.4, 0.085, 0.005, g), 0x3ad06a, 0.7); void o; },
   sign_post(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "pole"); if (o.s) g.scale.setScalar(o.s); k.cyl(0.05, 0.05, 2.72, 0x8a8e96, 0, 1.36, 0, g, 12); k.ball(0.075, 0xc9ced6, 0, 2.74, 0, g); k.box(1.52, 0.62, 0.05, 0xf6f6f2, 0, 2.38, 0.05, 0.03, g); k.box(1.42, 0.52, 0.06, C(o, "c", 0x2a8a4a), 0, 2.38, 0.056, 0.02, g); [-0.62, 0.62].forEach((q) => k.ball(0.022, 0xe4e8ee, q, 2.38, 0.09, g));
     if (o.text) { const l = A.label(k, [o.text], 1.14, 0.42, o.bg ?? "#2a8a4a", o.fg ?? "#ffffff", 0, 0, 0); l.removeFromParent(); l.position.set(0, 2.38, 0.09); g.add(l); g.userData.signPost = 0.78; } },   // `signPost`: Toon3D lo arrima si el borde de la pantalla lo corta
@@ -1638,6 +1642,17 @@ export const PROPS: Record<string, PropFn> = {
   washer_shelf(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "shelf"); g.userData.air = true; k.box(1.6, 0.05, 0.35, 0x8a5a34, 0, 1.75, 0, 0.01, g); [[-0.55, 0x2a6ad6], [-0.2, 0xffa02a], [0.5, 0x8a4ad6]].forEach(([dx, c]) => { k.box(0.24, 0.32, 0.16, c, dx, 1.94, 0, 0.04, g); k.box(0.1, 0.06, 0.1, 0xffffff, dx, 2.12, 0, 0.02, g); }); void o; },
   // ---- vídeos del 25-12-2026 (Pieces4.ts): vela regalada, tornillo que sobra, cafetería que se empuja, picante, puerta sujeta, vecino sin nombre,
   // enchufe del planeta, gato que tira cosas, pesquero y celda, maleta con una libra de más y autoservicio sin coche
+  // ---- repaso plano a plano del 25-12-2026 (Pieces5.ts): lo que se decía y no se veía
+  screw_row(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "prop"); g.userData.air = true; nearHim(k, g, o, x, z); P5.screwRow(k, g, o); void A; },
+  sunrise(A, k, x, z, ry, o) { const g = k.group(x, 0, z); g.rotation.y = ry; g.userData.air = true; g.userData.decor = true; P5.sunrise(k, g, o); void A; },
+  house_fall(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "building"); g.userData.air = true; P5.houseFall(k, g, o, () => PROPS.house(A, k, 0, 0, 0, o)); },
+  house_build(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "building"); g.userData.air = true; P5.houseBuild(k, g, o, () => PROPS.house(A, k, 0, 0, 0, o)); },
+  open_gift(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "prop"); nearHim(k, g, o, x, z); P5.openGift(k, g, o); void A; },
+  wrap_table(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "table"); nearHim(k, g, o, x, z); P5.wrapTable(k, g, o); void A; },
+  tagged(A, k, x, z, ry, o) { const n0 = k.s ? k.s.children.length : 0; PROPS.actor(A, k, x, z, ry, o); const g = k.s?.children[n0]; if (g) P5.chestTag(A, k, g, o); },   // alguien del reparto con su pegatina
+  ocean_window(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "sign"); g.userData.air = true; P5.oceanWindow(k, g, o); void A; },
+  price_sign(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "prop"); nearHim(k, g, o, x, z); P5.saleSign(A, k, g, o); },
+  date_table(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "table"); nearHim(k, g, o, x, z); P5.dateTable(k, g, o); void A; },
   candle_names(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "sign"); g.userData.air = true; PV.candleNames(A, k, g, o); },
   stink_candle(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "prop"); nearHim(k, g, o, x, z); PV.stinkCandle(A, k, g, o); },
   kid_bike(A, k, x, z, ry, o) { const g = G(k, x, z, ry, o.apart ? "rug" : "prop"); if (o.apart) g.userData.decor = true; nearHim(k, g, o, x, z); PV.kidBike(k, g, o); void A; },
@@ -1661,7 +1676,7 @@ export const PROPS: Record<string, PropFn> = {
   mega_plug(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "building"); g.userData.grip = o.grip ?? 0.7; nearHim(k, g, o, x, z); PV.megaPlug(A, k, g, o); },
   earth_lights(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "sign"); g.userData.air = true; PV.earthLights(A, k, g, o); },
   broken_stuff(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "prop"); nearHim(k, g, o, x, z); PV.brokenStuff(A, k, g); },
-  cat_push(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "table"); nearHim(k, g, o, x, z); PV.catPush(A, k, g, o); if (o.cat !== false && A.setActor && k.s) { const w = o.w ?? 1.5, q = k.group(o.cx ?? -w / 2 + 0.42, o.top ?? 0.86, 0.02, g), e = A.setActor(k, "cat", { pose: o.pose ?? "give", mood: o.mood ?? "smug", fx: 0.3 }); if (e) { q.scale.setScalar(o.cs ?? 1.15); q.rotation.y = 0.5; e.root.removeFromParent(); q.add(e.root); e.run(0); k.ups.push((t: number) => e.run(t)); } } },
+  cat_push(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "table"); nearHim(k, g, o, x, z); PV.catPush(A, k, g, o); if (o.cat !== false && A.setActor && k.s) { const w = o.w ?? 1.5, x0 = o.cx ?? -w / 2 + 0.42, q = k.group(x0, o.top ?? 0.86, 0.02, g), e = A.setActor(k, "cat", { pose: o.pose ?? "give", mood: o.mood ?? "smug", fx: 0.3 }); if (e) { q.scale.setScalar(o.cs ?? 1.15); q.rotation.y = o.stare ? -0.3 : 0.5; e.root.removeFromParent(); q.add(e.root); e.run(0); const go = !o.hold && !o.roll && !o.tip && !o.topple; k.ups.push((t: number) => { e.run(t); if (go) { const u = Math.min(1, Math.max(0, (BEAT.bt - (o.t0 ?? 0.55)) / 0.35)), v = u * u * (3 - 2 * u); q.position.x = x0 + (o.lunge ?? 0.2) * v; q.rotation.z = -0.1 * v; } }); } } },
   city_cat(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "mascot"); g.userData.air = true; PV.cityCat(A, k, g, o); },
   ship_deck(A, k, x, z, ry, o) { const g = k.group(x, 0, z); g.rotation.y = ry; g.userData.decor = true; g.userData.air = true; PV.shipDeck(A, k, g); void o; },
   crab(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "mascot"); nearHim(k, g, o, x, z); PV.crab(k, g, 0, 0, 0, o.s ?? 1); void A; },
@@ -1672,8 +1687,11 @@ export const PROPS: Record<string, PropFn> = {
   metal_gate(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "prop"); if (o.stuck) g.userData.air = true; nearHim(k, g, o, x, z); PV.metalGate(A, k, g, o); },
   plane_door(A, k, x, z, ry, o) { PV.planeDoor(k, G(k, x, z, ry, "vehicle")); void A; void o; },
   cargo_hold(A, k, x, z, ry, o) { const g = k.group(x, 0, z); g.rotation.y = ry; g.userData.air = true; PV.cargoHold(k, g); void A; void o; },
+  closet_rail(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "shelf"); P5.closetRail(k, g, o); },
+  granny_sea(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "crowd"); P5.grannySea(A, k, g, o); },
+  split_room(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "room"); g.userData.decor = true; P5.splitRoom(k, g, { ...o, wall: C(o, "wall", 0x33415e), floor: C(o, "floor", 0x5a4a44) }); },
   order_can(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "prop"); nearHim(k, g, o, x, z); PV.orderCan(A, k, g, o); if (o.who && A.setActor && k.s) { const q = k.group(0, 0.12, 0.0, g), e = A.setActor(k, String(o.who), { pose: o.pose ?? "talk", mood: o.mood ?? "bored", prop: o.prop, hat: o.hat, talk: true, fx: 0.3 }); if (e) { q.scale.setScalar(0.9); e.root.removeFromParent(); q.add(e.root); e.root.userData.boxed = true; e.root.traverse((c: { userData: Record<string, unknown>; visible: boolean }) => { if (c.userData.armSide) c.visible = false; });   /* metido en el cubo solo asoma la cabeza: las manos y la cola atravesaban la chapa (24-12-2026) */ e.run(0); k.ups.push((t: number) => { const u = Math.min(1, BEAT.bt / 0.25); q.position.y = o.up ? 0.12 : -1.0 + 1.12 * (u < 1 ? u * (2.2 - 1.2 * u) : 1); e.run(t); }); } } },
-  home_window(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "building"); nearHim(k, g, o, x, z); PV.homeWindow(A, k, g, o); if (o.who && A.setActor && k.s) { const q = k.group(0, o.y ?? 0.42, -0.5, g), e = A.setActor(k, String(o.who), { pose: o.pose ?? "wave", mood: o.mood ?? "happy", prop: o.prop, hat: o.hat, talk: !!o.talk, fx: 0.3 }); if (e) { e.root.removeFromParent(); q.add(e.root); e.run(0); k.ups.push((t: number) => e.run(t)); } } },
+  home_window(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "building"); nearHim(k, g, o, x, z); PV.homeWindow(A, k, g, o); if (o.who && A.setActor && k.s) { const q = k.group(o.wx ?? 0, o.y ?? 0.42, o.wz ?? -0.5, g), e = A.setActor(k, String(o.who), { pose: o.pose ?? "wave", mood: o.mood ?? "happy", prop: o.prop, hat: o.hat, talk: !!o.talk, fx: o.fx ?? 0.7 }); if (e) { e.root.removeFromParent(); q.add(e.root); e.run(0); k.ups.push((t: number) => e.run(t)); } } },
   giant_cat(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "building"); const m = k.group(0, 0, 0, g); const c = 0xf0943a, l = 0xfff0dc, d = 0xc86a1e; m.scale.setScalar(o.s ?? 1);   // el gato visto por alguien de un palmo: cabezón, ojos que le siguen y una pata que baja
     k.ball(1.7, c, 0, 1.5, -1.3, m).scale.set(1.15, 1.0, 1.1); const h = k.group(0, 2.5, 0.3, m); k.ball(1.35, c, 0, 0, 0, h).scale.set(1.15, 0.92, 0.9); [-1, 1].forEach((sd) => { const e = k.cyl(0, 0.48, 0.95, c, sd * 0.85, 1.2, 0, h, 4); e.rotation.z = -sd * 0.28; const ei = k.cyl(0, 0.28, 0.6, 0xf4a8a0, sd * 0.84, 1.14, 0.2, h, 4); ei.rotation.z = -sd * 0.28; k.ball(0.4, l, sd * 0.32, -0.42, 1.0, h).scale.set(1, 0.75, 0.7); [-0.12, 0.04, 0.2].forEach((q) => { const w = k.box(0.95, 0.022, 0.022, 0xffffff, sd * 1.0, -0.42 + q, 1.12, 0.004, h); w.rotation.z = sd * (q - 0.04) * 0.9; }); });
     [-0.35, 0, 0.35].forEach((q) => { const st = k.box(0.13, 0.5, 0.05, d, q, 0.95 - Math.abs(q) * 0.3, 0.92, 0.04, h); st.rotation.x = -0.5; }); const pu: O[] = []; [-1, 1].forEach((sd) => { k.ball(0.36, 0xd8f05a, sd * 0.5, 0.18, 0.98, h).scale.set(1, 1.05, 0.5); const p = k.ball(0.2, 0x14140f, sd * 0.5, 0.18, 1.16, h); p.scale.set(0.6, 1.2, 0.35); pu.push(p); }); k.ball(0.12, 0xe8706a, 0, -0.2, 1.32, h).scale.set(1.2, 0.8, 0.8); k.box(0.6, 0.05, 0.05, 0x5a2a1a, 0, -0.62, 1.22, 0.02, h);
@@ -1700,7 +1718,7 @@ export const PROPS: Record<string, PropFn> = {
 /** PERSONAJE DE VERDAD DENTRO DEL SITIO (24-12-2026): el mismo cuerpo, cara y gestos que los protagonistas, haciendo su pose en bucle. Para quien
    *  duerme en el sofá, espera sentado, mira o vigila: nada de personajes hechos con bolas y cajas. `who`: santa, dad, mom, grandma, brother,
    *  sister, cop, boss, doctor, cashier, dog, cat…; `pose` y `mood`, los de los beats; `y` = altura del asiento o la cama; `ry` = hacia dónde mira. */
-  actor(A, k, x, z, ry, o) { const g = G(k, x, z, ry, o.y ? "mascot" : "person"); g.userData.air = true; if (!o.y) g.userData.touch = { x: 0, y: 1.05 * (o.s ?? 1), z: 0 }; const q = k.group(0, o.y ?? 0, 0, g); if (o.s) q.scale.setScalar(o.s); nearHim(k, g, o, x, z); if (o.focus) { const f = k.group(0, o.fy ?? 1.2, 0.3, g); f.userData.dist = o.fd ?? 3.6; k.focus = f; } if (o.go) { g.userData.near = true; k.ups.push(() => { g.position.z = z + o.go * BEAT.bt; }); } if (!A.setActor || !k.s) return; const e = A.setActor(k, String(o.who ?? "dad"), { ...o, fx: (((x * 7.3 + z * 3.1) % 1) + 1) % 1 }); if (!e) return; e.root.removeFromParent(); q.add(e.root); e.run(0); k.ups.push((t: number) => e.run(t)); },
+  actor(A, k, x, z, ry, o) { const g = G(k, x, z, ry, o.who === "cat" || o.who === "dog" ? "animal" : o.y ? "mascot" : "person"); g.userData.air = true; if (!o.y) g.userData.touch = { x: 0, y: 1.05 * (o.s ?? 1), z: 0 }; const q = k.group(0, o.y ?? 0, 0, g); if (o.s) q.scale.setScalar(o.s); nearHim(k, g, o, x, z); if (o.focus) { const f = k.group(0, o.fy ?? 1.2, 0.3, g); f.userData.dist = o.fd ?? 3.6; k.focus = f; } if (o.go) { g.userData.near = true; k.ups.push(() => { g.position.z = z + o.go * BEAT.bt; }); } if (!A.setActor || !k.s) return; const e = A.setActor(k, String(o.who ?? "dad"), { ...o, fx: (((x * 7.3 + z * 3.1) % 1) + 1) % 1 }); if (!e) return; e.root.removeFromParent(); q.add(e.root); e.run(0); k.ups.push((t: number) => e.run(t)); },
   santa_couch(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "sofa"); g.userData.busy = !o.empty; const c = C(o, "c", 0x3a7a8a), d = A.shade(c, 0.86);   // Papá Noel dormido a pierna suelta (24-12-2026): el del reparto, tumbado, con la barriga que sube y baja y su burbuja
     k.box(2.7, 0.34, 0.95, d, 0, 0.21, 0, 0.09, g); [-0.62, 0.62].forEach((q) => k.box(1.2, 0.2, 0.86, c, q, 0.46, 0.03, 0.09, g)); k.box(2.7, 0.66, 0.24, c, 0, 0.72, -0.4, 0.1, g); [-1.32, 1.32].forEach((q) => { k.box(0.26, 0.66, 0.98, d, q, 0.36, 0, 0.1, g); }); [-1.2, 1.2].forEach((a) => [-0.36, 0.36].forEach((b) => k.cyl(0.035, 0.025, 0.08, 0x3a2414, a, 0.04, b, g, 8))); if (o.empty) return;
     const rl = k.group(0, 0, 0, g), m = k.group(0.62, 0.6, 0.06, rl), e = A.setActor?.(k, "santa", { pose: "lie", mood: "dead", fx: 0.3 }); if (!e) return; g.userData.touch = { x: -0.46, y: 0.84, z: 0.16, front: 0.56, feet: 1 }; g.userData.roll = rl; m.rotation.y = Math.PI / 2; e.root.removeFromParent(); m.add(e.root); e.run(0);
@@ -1780,7 +1798,8 @@ export const PROPS: Record<string, PropFn> = {
     k.box(0.9, 1.9, 0.06, c, 0, 0.95, -0.33, 0.02, g); [-0.43, 0.43].forEach((xx) => k.box(0.05, 1.9, 0.7, c, xx, 0.95, 0, 0.02, g)); [0.05, 1.88].forEach((yy) => k.box(0.9, 0.08, 0.7, c, 0, yy, 0, 0.02, g));
     glow(A, k.box(0.8, 1.7, 0.02, 0xfff6d8, 0, 0.95, -0.28, 0.01, g), 0xfff0c0, 0.55); [0.55, 0.98, 1.4].forEach((yy) => k.box(0.8, 0.025, 0.55, 0xbfe6f2, 0, yy, 0, 0.005, g));
     k.box(0.26, 0.05, 0.26, 0xd89a4a, -0.18, 1.02, 0.05, 0.01, g); k.box(0.28, 0.09, 0.28, 0xe8e0cc, 0.2, 1.04, 0.05, 0.01, g); k.cyl(0.05, 0.05, 0.2, 0xd6262e, -0.26, 0.67, 0.08, g, 12); k.cyl(0.045, 0.045, 0.18, 0xf2c82a, -0.12, 0.66, 0.08, g, 12); k.ball(0.07, 0x6ac04a, 0.2, 0.64, 0.08, g); k.box(0.13, 0.27, 0.13, 0xffffff, 0.24, 1.55, 0.06, 0.01, g); k.box(0.135, 0.09, 0.135, 0x3a7ad6, 0.24, 1.52, 0.06, 0.005, g);
-    const d = k.group(-0.45, 0, 0.35, g); d.rotation.y = -1.9; k.box(0.9, 1.9, 0.08, c, 0.45, 0.95, 0, 0.03, d);
+    const d = k.group(-0.45, 0, 0.35, g); d.rotation.order = "YXZ"; d.rotation.y = -1.9; k.box(0.9, 1.9, 0.08, c, 0.45, 0.95, 0, 0.03, d); k.box(0.05, 0.5, 0.06, 0xb8bcc4, 0.82, 1.05, 0.07, 0.02, d); k.box(0.78, 0.03, 0.12, 0xdfe4ea, 0.45, 0.6, -0.09, 0.01, d); k.box(0.78, 0.03, 0.12, 0xdfe4ea, 0.45, 1.25, -0.09, 0.01, d);
+    if (o.fall !== undefined) k.ups.push((t: number) => { const u = BEAT.bt - o.fall, v = Math.min(1, Math.max(0, u / 0.42)), b = u > 0.42 ? 0.05 * Math.abs(Math.sin((u - 0.42) * 15)) * Math.exp(-(u - 0.42) * 8) : 0; d.rotation.x = -(Math.PI / 2 - 0.03) * (v * v - b); d.rotation.z = u < 0 && u > -0.3 ? 0.02 * Math.sin(t * 50) : 0; d.position.y = 0.05 * v; });   // se desencaja y se cae de plano (25-12-2026)
     if (o.focus) { const f = k.group(0, 1.25, 0.2, g); f.userData.dist = 3.0; k.focus = f; } },
   chopper_fleet(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "sky"); g.userData.air = true;   // nueve helicópteros con sus focos (24-12-2026)
     const cs = [0xf4f4f2, 0x3a5a9a, 0xd6262e, 0xf2c82a, 0xf4f4f2, 0x3a8a5a, 0x3a5a9a, 0xe88a2a, 0xf4f4f2];
