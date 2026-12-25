@@ -434,11 +434,15 @@ compartidos y seguidores por vídeo.
   velas; fría en la tele y la nevera abierta), y por las ventanas la calle de noche con su luna (`WallLife.streetView`; al atardecer, el sol entre los tejados). Lo que da luz (pantallas, tulipas, neones) no se
   oscurece. `"lights": "off"` en una sala = a oscuras, con la luna dibujando la ventana en el suelo; sale solo si la frase dice que duermen, que se apaga la luz o que va de puntillas. Una casa que su
   `desc` ya describe de noche («dark kitchen at 3 AM») se ve así sin pedirlo. Nunca bajar todas las luces a la vez: queda marrón barro.
+- **Una casa tiene techo de casa** (`ClayInterior.homeCeiling`): liso, con moldura y plafón; las placas con fluorescentes, solo en oficinas, colegios, tiendas y hospitales. Y tiene ventanas aunque el sitio no las
+- **El móvil de cerca dice lo que cuenta la frase** (`PhoneHand.ts`, pieza `phone_hand` con `insert`): `screen: flash|dead|chat|call|text`; en `chat`, `text` es quién escribe y `msgs` hasta tres mensajes (los suyos con «>» delante); en `call`, `text` es quién llama; en `text`, una o dos palabras grandes (`bg`, el color). La mano y la manga son las del protagonista del canal.
+  pida (`KitSets.homeWindows`; `"windows": false` las quita; los sitios a medida con `dress: false` se quedan como están).
+- **A oscuras, la pantalla del móvil le ilumina la cara** desde abajo (`Cel.screenGlow`, con `prop: "smartphone"`).
 - **La calle de noche está encendida**: cada farola con su cono de luz y su charco en el suelo (`userData.farola`, `Atmos.lampCone`), los escaparates con lo suyo iluminado y su luz en la acera
   (`Pieces2.shopLight`, `nightLit: "own"`), las casas con las ventanas encendidas. Una calle que su `desc` describe de noche lleva también la luz de la noche, no la del mediodía.
 - **El tiempo también lo dice la frase** (`daylight.weather_of`): «it starts snowing», «in the pouring rain», «a thunderstorm hits». Dentro de una sala con ventanas (`windows: true`) `weather: rain | snow |
   storm` se ve caer al otro lado del cristal, con la sala más fría y el relámpago entrando; sin ventanas, no.
-- **Un salto de tiempo se ve en el cielo**: con `timecard` en la calle, las nubes corren y las sombras barren el suelo mientras giran las agujas; la tarjeta lleva el color de la hora que dice.
+- **Un salto de tiempo se ve en el cielo**: con `timecard` en la calle, el sol cruza en arco, las nubes corren y las sombras barren el suelo mientras giran las agujas; la tarjeta lleva el color de la hora que dice.
 - **El tiempo moja y nieva de verdad**: con lluvia, charcos con ondas y salpicones (`Wet.ts`; nunca en arena ni nieve); con `weather: snow` el sitio ENTERO se monta nevado
   (tejados, coches, bancos y pinos con su manto: `Snow.ts`, `FxShapes.firSnow`). Copos, gotas y hojas cercanos a la cámara, pequeños.
 - **El mar es mar** (`Water.ts`): olas, espuma en la orilla, el camino de luz del sol o de la luna y el color de la hora. Charcas y piscinas, igual.
