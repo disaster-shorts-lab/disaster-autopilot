@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { crisp } from "./Hd";
 import { has } from "./upgrades";
 
 /** ACABADO DE SERIE DE DIBUJOS (24-12-2026, Luis: «mejorar los gráficos hasta que parezca un dibujo animado, que parezca que es una serie»).
@@ -241,7 +242,7 @@ export function paintMask(face: THREE.Mesh) {
   if (face.userData.celPaint) return; face.userData.celPaint = true; const src = face.material as THREE.MeshBasicMaterial; src.depthWrite = false;
   const m = new THREE.MeshBasicMaterial({ map: src.map, alphaTest: 0.8, transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.ZeroFactor, blendDst: THREE.OneFactor,
     blendEquationAlpha: THREE.MaxEquation, blendSrcAlpha: THREE.OneFactor, blendDstAlpha: THREE.OneFactor, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 });
-  m.defines = { CEL_PAINT: "" }; const q = new THREE.Mesh(face.geometry, m); q.userData.celPaint = true; q.userData.noInk = true; q.renderOrder = face.renderOrder + 1; q.layers.mask = face.layers.mask; face.add(q);
+  crisp(m); m.defines = { CEL_PAINT: "" }; const q = new THREE.Mesh(face.geometry, m); q.userData.celPaint = true; q.userData.noInk = true; q.renderOrder = face.renderOrder + 1; q.layers.mask = face.layers.mask; face.add(q);
 }
 
 /** Lo transparente (cara, cristal, humo) no cambia el número de lo que tiene detrás: el alfa se queda con el mayor de los dos. */

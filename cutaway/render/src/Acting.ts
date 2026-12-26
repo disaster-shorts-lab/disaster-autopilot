@@ -6,6 +6,15 @@ export function squash(bt: number, pose: string, mood: string) {
   return 0.15 * (1 - phase) ** 2 * Math.sin(2 * Math.PI * phase) ** 2;
 }
 
+/** LLANTO (26-12-2026, noche): dos tiras rectangulares le cruzaban la cara de arriba abajo. Ahora cada chorro nace estrecho en la esquina del ojo, se ensancha mejilla abajo con el borde ondulado que corre,
+ *  acaba redondo y lleva su brillo; y dos gotas que caen por dentro. */
+function stream(c: CanvasRenderingContext2D, x: number, s: number, t: number) {
+  const N = 12, top = 122, len = 84 + 7 * Math.sin(t * 7 + s), wide = (u: number) => 3 + 6.5 * Math.min(1, u * 2.4) + 1.5 * Math.sin(u * 13 - t * 16 + s), mid = (u: number) => x + s * (3 * u + 5 * Math.sin(Math.PI * Math.min(1, u * 1.1)));
+  c.beginPath(); for (let i = 0; i <= N; i++) { const u = i / N; c[i ? "lineTo" : "moveTo"](mid(u) - wide(u), top + len * u); } const r = wide(1), y1 = top + len; c.bezierCurveTo(mid(1) - r, y1 + 1.5 * r, mid(1) + r, y1 + 1.5 * r, mid(1) + r, y1);
+  for (let i = N; i >= 0; i--) { const u = i / N; c.lineTo(mid(u) + wide(u), top + len * u); } c.closePath(); c.lineJoin = "round"; c.fillStyle = "#7fe3ff"; c.fill(); c.strokeStyle = "#2f7fc4"; c.lineWidth = 3; c.stroke();
+  c.strokeStyle = "rgba(255,255,255,0.9)"; c.lineWidth = 3; c.lineCap = "round"; for (const o of [0, 0.5]) { const u = 0.1 + 0.72 * ((t * 1.5 + o + 0.13 * s + 1) % 1); c.beginPath(); c.moveTo(mid(u) - 2, top + len * u); c.lineTo(mid(u + 0.13) - 2, top + len * (u + 0.13)); c.stroke(); }
+}
+
 /** En la propia textura de la cara. Sigue el giro de la cabeza y no añade mallas. */
 export function expression(c: CanvasRenderingContext2D, mood: string, t: number, cap = false) {
   c.save();
@@ -31,6 +40,7 @@ export function expression(c: CanvasRenderingContext2D, mood: string, t: number,
     }
   } else if (mood === "cry" || mood === "sad") {   // lágrimas: dos chorros al llorar, una gota que cae si está triste
     c.fillStyle = "#5cdfff"; c.strokeStyle = "#17589d"; c.lineWidth = 3;
+    if (mood === "cry" && has("clean_frame")) { for (const s of [-1, 1]) stream(c, 128 + s * 56, s, t); c.restore(); return; }
     for (const x of mood === "cry" ? [70, 186] : [186]) {
       if (mood === "cry") { c.globalAlpha = 0.85; c.fillRect(x - 6, 120, 12, 90 + 8 * Math.sin(t * 9 + x)); c.globalAlpha = 1; }
       const y = 125 + 70 * ((t * (mood === "cry" ? 2.4 : 0.9) + x * 0.01) % 1);
