@@ -40,7 +40,7 @@ export function holdBoth(o: THREE.Object3D, arms: [Arm, Arm], head: THREE.Object
   const f = V(0, 0, 1).transformDirection(torso.matrixWorld); const yaw = Math.atan2(f.x, f.z), turn = new THREE.Quaternion().setFromAxisAngle(UP, yaw);
   // sitio: a la altura del codo, por delante de la barriga y con lo de arriba por debajo de la barbilla
   const low = S.y - 0.86 * L[0] - 0.03 + 0.05 * give + 0.008 * noise(t * 0.9, 5), chin = torso.worldToLocal(head.localToWorld(V(0, 0.06, 0.2))).y, hold = way === "under" ? 1 : -at;   // `low`: dónde van las manos
-  let y = low + hold * hh + (way === "under" ? 0.045 : 0); y = Math.max(y - 0.24, Math.min(y, chin - hh)); const hy = y - hold * hh - (way === "under" ? 0.045 : 0);
+  let y = low + hold * hh + (way === "under" ? 0.045 : 0); y = Math.max(y - 0.36, Math.min(y, chin - hh)); const hy = y - hold * hh - (way === "under" ? 0.045 : 0);
   const z = Math.max(bellyOf(torso, arms, low) + hd + 0.02, 0.36) + 0.13 * give, C = V(0.012 * noise(t * 0.7, 9), y, z);
   // manos: el lado de cada una, en el eje del objeto
   const inv = torso.getWorldQuaternion(new THREE.Quaternion()).invert(), ax = V(1, 0, 0).applyQuaternion(turn).applyQuaternion(inv), fw = V(0, 0, 1).applyQuaternion(turn).applyQuaternion(inv);
