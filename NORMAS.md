@@ -602,4 +602,8 @@ Los doce guiones del día, frase a frase y de cerca, con el motor de esa noche. 
 - **Coger algo enseña lo que coge** (`pose: "grab"`): si la frase lo nombra (cartera, cartas, paquete…), sale solo.
 - Un sitio que **no es una habitación** (bodega de avión, celda, cueva, túnel, furgón) no lleva cuadros ni reloj: que la descripción empiece por lo que es («the dark cargo hold…») y deje lo demás para después de la coma.
 - `sweater`: jersey normal (el de tres mangas es `three_sweater`, solo si la historia va de eso).
+- **Elegir A o B** (`"choice": ["CALL MOM", "RUN"]`, 2–14 letras cada una): dos botones en la franja y un reloj que cuenta 3, 2, 1, con su sonido. Para un final que se contesta en los comentarios (§18). El plano dura al menos 2,8 s, con él
+  dudando (`shrug`, `think`, `plead`); las dos opciones, graciosas y malas a su manera, y la voz solo pregunta («What do you do?»), sin pedir comentarios. Como mucho 1 de cada 4 vídeos.
+- **El que hace de cartero lleva gorra de cartero** (`engine/roles.py`): si la frase presenta a alguien por su oficio («the mailman had it», «the captain…») y en el plano solo hay otra persona, sin sombrero, se le pone el suyo (`mail`,
+  `chef`, `captain`, `cowboy`, `santa`, `crown`, `veil`, `army`, `fedora`, `headset`, `helmet`). Se quita con `"auto_roles": false`.
 

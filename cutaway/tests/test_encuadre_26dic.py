@@ -65,3 +65,37 @@ def test_lo_que_coge_se_ve():
     d = _node('console.log(JSON.stringify([["grab", "YOU TAKE HIS WALLET"], ["grab", "YOU CHECK HIS MAIL"], ["grab", "YOU STEAL ONE PACKAGE"], ["grab", "YOU GRAB IT"], ["give", "SHE GIVES YOU A SWEATER"]].map(([p, s]) => MOD.FP.propFromText(p, s) ?? null)));', 'export * as FP from "./FoodProps";')
     assert d == ["wallet", "letter", "parcel", None, "sweater"], d
     assert re.search(r"\bsweater: t\(", read("HandThings.ts")) and '"sweater"' in read("Toon3D.tsx")
+
+
+def test_cada_uno_vestido_de_lo_que_dice_la_frase():
+    from cutaway.engine import roles as R
+    for text, hat in (("THE MAILMAN HAD IT", "mail"), ("It's the captain", "captain"), ("And then the pilot sits down", "captain"), ("your bride says no", "veil"), ("The cook quits", "chef")): assert R.hat_for(text) == hat, text
+    for text in ("You call the mailman", "The mailman's truck", "The cooked turkey", "The general public", "Your dad had it"): assert R.hat_for(text) is None, text
+    m = lambda who, **k: {"type": "mascot", "who": who, **k}
+    beat = lambda head, *g: {"at": 0.0, "head": head, "hi": "", "graphic": list(g)}
+    B = [beat("THE MAILMAN HAD IT", m("dad")), beat("HE LAUGHS", m("dad")), beat("THE MAILMAN WAVES", m("dad"), m("mom")), beat("THE CHEF CRIES", m("earl"), m("brother", hat="helmet")), beat("THE CAPTAIN", m("doctor"))]
+    for k, b in enumerate(B): b["at"] = 2.0 * k
+    sc = [{"start": 0, "frames": 300, "words": [], "visual": {"kind": "info", "bg": "toon_x", "beats": B}}]
+    assert R.apply({"format": "humor"}, sc) == 3
+    assert [[g.get("hat") for g in b["graphic"]] for b in B] == [["mail"], ["mail"], ["mail", None], [None, "helmet"], [None]]
+    from cutaway.engine import timeline
+    import inspect
+    assert "roles.apply(ep, scenes, fps)" in inspect.getsource(timeline)
+
+
+def test_elige_a_o_b():
+    """`choice`: dos botones y un reloj que cuenta tres, dos, uno; suena con la imagen."""
+    import numpy as np
+    from cutaway.engine import sfx2
+    from cutaway.tests.test_look_upgrades import _ep
+    from cutaway.engine import validate as V
+    e = lambda b: (lambda errs: (V._look_rules(_ep(b), errs), errs)[1])([])
+    assert e({"choice": ["CALL MOM", "RUN"]}) == [] and e({"choice": ["ONE"]}) and e({"choice": ["A", "B"]}) and e({"choice": ["CALL MOM", "RUN"], "vs": ["EGO", "WALLET"]})
+    band, info = read("BandCards.tsx"), read("InfoScene.tsx")
+    assert "export const Choice" in band and '"choice", "poll"' in info and "<Choice a=" in info
+    t0, step = (float(re.search(rf"{k} = ([\d.]+)", band).group(1)) for k in ("CHOICE_T0", "CHOICE_STEP"))
+    def hits(beat):
+        buf = np.zeros((4 * sfx2.S.SR, 2)); sfx2.scene_extras(buf, {"kind": "info", "bg": "navy", "beats": [beat]}, 0, 0.0, 3.6); return buf[:, 0]
+    x = hits({"at": 0.0, "choice": ["CALL MOM", "RUN"]}); sr = sfx2.S.SR
+    for j in range(3):
+        a = int((t0 + step * j) * sr); assert np.abs(x[a:a + int(0.03 * sr)]).max() > 1.5 * np.abs(x[a - int(0.03 * sr):a - 10]).max() + 1e-4, j   # el clic, cuando cambia el número

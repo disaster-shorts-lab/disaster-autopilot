@@ -297,3 +297,4 @@ vídeo por bueno, repasar la lista entera.
 | 26-12 | Un cuadro de frutas y un reloj de pared en la bodega de un avión | `WallLife.nowhere`: donde no es una habitación no cuelga nada |
 | 26-12 | El fondo de un lago seco, con suelo de tablas (en la descripción ponía «a dock») | El suelo lo dice la primera parte de la descripción, hasta la coma |
 | 26-12 | «YOU TAKE HIS WALLET» y no cogía nada que se viera | `grab` también saca lo que nombra la frase |
+| 26-12 | «THE MAILMAN HAD IT» y salía su padre con los tirantes de siempre | `engine/roles.py`: el gorro del oficio que dice la frase |

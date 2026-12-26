@@ -524,6 +524,13 @@ def scene_extras(buf: np.ndarray, v: dict, si: int, start: float, dur: float) ->
                 place(S.ping(sd0 + 100) * 0.5, at + 0.1, 0.3); place(S.ping(sd0 + 101) * 0.5, at + 0.25, 0.3)
             for j in range(max(0, min(5, len(b.get("calendar") or [])) - 1)):   # hoja arrancada
                 place(_fade(S.whoosh(sd0 + 102 + j, 0.3)), at + 0.3 + 0.35 * j, 0.25)
+            if b.get("choice"):   # los dos botones y el reloj: 3, 2, 1 (Choice en BandCards.tsx)
+                beats = v.get("beats") or []
+                end = float(beats[k + 1].get("at", dur)) if k + 1 < len(beats) else dur
+                place(_fade(S.whoosh(sd0 + 120, 0.24)), at, 0.34); place(S.hit(sd0 + 120) * 0.6, at + 0.22, 0.35)
+                for j in range(4):
+                    if 0.35 + 0.8 * j < end - at - 0.05:
+                        place(S.ping(sd0 + 123) if j == 3 else S.click(sd0 + 121 + j % 2), at + 0.35 + 0.8 * j, 0.32 if j == 3 else 0.55)
             if b.get("poll"):
                 place(S.click(sd0 + 80) * 0.7, at + 0.05, 0.3); place(S.ping(sd0 + 80) * 0.5, at + 1.4, 0.3)
             if b.get("chart"):

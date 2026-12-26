@@ -15,7 +15,7 @@ import { InfoBeat, InfoGraphic, InfoTone, InfoVisual } from "./types";
 import { ClayTitles } from "./ClayTitles";
 import { onFrame, worldMix } from "./CutMotion";
 import { EASE, clamp, rand } from "./util";
-import { Achievement, GpsCard, LiveChat, Newspaper, Poll, Rating, Receipt, StockChart, TravelMap, TimeRibbon, Typing, VersusBands } from "./BandCards";
+import { Achievement, GpsCard, LiveChat, Newspaper, Choice, Poll, Rating, Receipt, StockChart, TravelMap, TimeRibbon, Typing, VersusBands } from "./BandCards";
 import { Vehicle, VEHICLE_LEN } from "./Vehicles";
 import { LEN2 } from "./Vehicles2";
 import { COMEDY_GRAPHICS, ComedyLayer, GroundCtx, EARL_SIZE } from "./Comedy";
@@ -32,7 +32,7 @@ export const CHART_Y = 786;
  *  su franja libre entre el titular y la cabeza, no sobre la gorra (revisión del 23-12: «FINED» y «GUILTY» tapaban la cara). */
 /** Rótulos que van en la franja fija bajo el titular: con ellos el corte de relleno también puede acercarse (los que se colocan junto
  *  al personaje —sello, recibo, chat, calendario, llamada— no, porque se descolocarían). */
-export const BAND_KEYS = ["gps", "poll", "chart", "timecard", "loading", "travel", "texts", "news", "rating", "typing", "achievement", "freeze", "vs", "chat"];
+export const BAND_KEYS = ["gps", "choice", "poll", "chart", "timecard", "loading", "travel", "texts", "news", "rating", "typing", "achievement", "freeze", "vs", "chat"];
 export const bandOnly = (b: unknown): boolean => { const o = (b ?? {}) as Record<string, unknown>;
   return OVERLAY_KEYS.every((k) => { const v = o[k]; const on = v !== undefined && v !== null && v !== false && v !== "" && !(Array.isArray(v) && !v.length); return !on || BAND_KEYS.includes(k); }); };
 const NO_FACE_POSES = ["lie", "sit", "fall", "run", "walk", "kneel", "hide", "bow", "sleep", "dead", "faint", "spin", "dance"];
@@ -41,7 +41,7 @@ export const autoFaceOk = (b: unknown, gr: Record<string, unknown>[], bg: string
   return bg.startsWith("toon_") && cast.length === 1 && !overlay2d(b) && !o.crowd && !o.stage && !o.insert && !o.shows && !o.drop && !cast[0].ride && !cast[0].pov && !cast[0].scale
     && !NO_FACE_POSES.includes(String(cast[0].pose ?? "")) && gr.every((g) => g.type === "mascot");
 };
-export const OVERLAY_KEYS = ["stamp", "vs", "chat", "rating", "receipt", "call", "typing", "gps", "calendar", "poll", "chart", "timecard", "loading", "travel", "texts", "freeze", "panels", "achievement", "news"] as const;
+export const OVERLAY_KEYS = ["stamp", "vs", "chat", "rating", "receipt", "call", "typing", "gps", "calendar", "choice", "poll", "chart", "timecard", "loading", "travel", "texts", "freeze", "panels", "achievement", "news"] as const;
 export const overlay2d = (b: unknown): boolean => { const o = (b ?? {}) as Record<string, unknown>; return OVERLAY_KEYS.some((k) => { const v = o[k]; return v !== undefined && v !== null && v !== false && v !== "" && !(Array.isArray(v) && !v.length); }); };
 /** Sello de goma que cae de golpe (`"stamp": "DENIED"`): rojo (verde si es APPROVED/PASSED/OK), tinta irregular, rebote. */
 // El sello esquiva la cabeza (revisión del 23-12-2026: «CLOSED», «ON SALE», «FINED» y «GUILTY» caían sobre la gorra y la cara cuando la
@@ -1334,6 +1334,7 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
     {in3d && (cur.b as { typing?: string }).typing ? <Typing who={(cur.b as { typing?: string }).typing!} bt={bt} coon={isCoon()} /> : null}
     {in3d && (cur.b as { gps?: string }).gps ? <GpsCard text={(cur.b as { gps?: string }).gps!} bt={bt} /> : null}
     {in3d && (cur.b as { calendar?: string[] }).calendar ? <Calendar days={(cur.b as { calendar?: string[] }).calendar!} bt={bt} says={saysOf(cur.b as Record<string, unknown>)} /> : null}
+    {in3d && (cur.b as { choice?: string[] }).choice ? <Choice a={(cur.b as { choice: string[] }).choice} bt={bt} /> : null}
     {in3d && (cur.b as { poll?: { q: string; a: string[]; win?: number } }).poll ? (() => { const pl = (cur.b as { poll: { q: string; a: string[]; win?: number } }).poll; return <Poll q={pl.q} a={pl.a} win={pl.win ?? 0} bt={bt} />; })() : null}
     {in3d && (cur.b as { chart?: string }).chart ? <StockChart kind={(cur.b as { chart?: string }).chart!} bt={bt} /> : null}
     {in3d && (cur.b as { vs?: string[] }).vs ? <VersusCard a={(cur.b as { vs: string[] }).vs[0]} b={(cur.b as { vs: string[] }).vs[1]} bt={bt} /> : null}
