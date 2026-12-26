@@ -1,14 +1,13 @@
-{"ts": "2026-12-26T09:00:47", "event": "episode_valid", "episode": "2026-12-26-straight-line-01-en", "scenes": 16, "words": 169}
-{"ts": "2026-12-26T09:00:47", "event": "voice_models_available", "models": ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]}
-{"ts": "2026-12-26T09:01:06", "event": "voice_done", "engine": "gemini-3.8-flash-tts", "reused": false}
-{"ts": "2026-12-26T09:01:06", "event": "voice_pauses", "before_s": 73.18, "after_s": 53.93, "removed_s": 19.25, "longest_gap_s": 0.46}
-{"ts": "2026-12-26T09:01:06", "event": "voice_paced", "raw_s": 73.18, "tight_s": 53.93, "tempo": 1.0, "wps": 3.13}
-{"ts": "2026-12-26T09:01:13", "event": "subtitles_forced", "match": 0.97, "words": 169}
-{"ts": "2026-12-26T09:01:13", "event": "photos", "available": 0, "requested": 0}
-{"ts": "2026-12-26T09:01:13", "event": "timeline", "method": "forced", "duration_s": 54.77, "cuts": [2.83, 8.77, 13.1, 15.6, 20.17, 23.67, 26.07, 30.27, 32.33, 36.43, 38.6, 42.2, 44.37, 46.63, 51.0]}
-{"ts": "2026-12-26T09:01:13", "event": "mouth", "shapes": 14, "accents": 50}
-{"ts": "2026-12-26T09:01:15", "event": "comedy_music", "ok": true, "tunes": [[0.0, "desfile"]], "stings": [[14.45, "amor"], [21.717, "tada"], [27.617, "intriga"], [35.416, "amor"], [41.45, "tada"]]}
-{"ts": "2026-12-26T09:01:17", "event": "sfx_done", "cam_sfx": true, "punch_sfx": false}
-{"ts": "2026-12-26T09:48:40", "event": "render_done", "seconds": 2843.9}
-{"ts": "2026-12-26T09:49:02", "event": "mixdown", "master_lufs": -14.1, "clear": {"words": 167, "covered": 12, "worst_db": -0.4, "now_db": 6.9}, "far": [], "echo": ["small"]}
-{"ts": "2026-12-26T09:51:18", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 98.2, "local_moving_pct": 96.9, "dead_pct": 1.8, "longest_dead_s": 0.17, "moving_area_pct": 24.3, "composition_change_s": 1.33, "hard_cuts": 12}, "duration_s": 54.77, "lufs": -14.1, "size_mb": 55.8}
+{"ts": "2026-12-26T11:12:36", "event": "episode_valid", "episode": "2026-12-26-straight-line-01-en", "scenes": 16, "words": 169}
+{"ts": "2026-12-26T11:12:36", "event": "voice_done", "engine": "gemini-3.8-flash-tts", "reused": true}
+{"ts": "2026-12-26T11:12:37", "event": "voice_pauses", "before_s": 73.18, "after_s": 53.93, "removed_s": 19.25, "longest_gap_s": 0.46}
+{"ts": "2026-12-26T11:12:37", "event": "voice_paced", "raw_s": 73.18, "tight_s": 53.93, "tempo": 1.0, "wps": 3.13}
+{"ts": "2026-12-26T11:12:46", "event": "subtitles_forced", "match": 0.97, "words": 169}
+{"ts": "2026-12-26T11:12:46", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-26T11:12:46", "event": "timeline", "method": "forced", "duration_s": 54.77, "cuts": [2.83, 8.77, 13.1, 15.6, 20.17, 23.67, 26.07, 30.27, 32.33, 36.43, 38.6, 42.2, 44.37, 46.63, 51.0]}
+{"ts": "2026-12-26T11:12:47", "event": "mouth", "shapes": 14, "accents": 50}
+{"ts": "2026-12-26T11:12:49", "event": "comedy_music", "ok": true, "tunes": [[0.0, "desfile"]], "stings": [[14.45, "amor"], [21.717, "tada"], [27.617, "intriga"], [35.416, "amor"], [41.45, "tada"]]}
+{"ts": "2026-12-26T11:12:50", "event": "sfx_done", "cam_sfx": true, "punch_sfx": false}
+{"ts": "2026-12-26T11:34:03", "event": "parts_joined", "parts": 4, "redone": [], "ok": true, "seconds": 0.4}
+{"ts": "2026-12-26T11:34:18", "event": "mixdown", "master_lufs": -14.1, "clear": {"words": 167, "covered": 12, "worst_db": -0.4, "now_db": 6.9}, "far": [], "echo": ["small"]}
+{"ts": "2026-12-26T11:36:36", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 98.1, "local_moving_pct": 96.8, "dead_pct": 1.9, "longest_dead_s": 0.17, "moving_area_pct": 24.2, "composition_change_s": 1.33, "hard_cuts": 12}, "duration_s": 54.77, "lufs": -14.1, "size_mb": 55.9, "flashes": []}
