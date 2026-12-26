@@ -288,3 +288,4 @@ vídeo por bueno, repasar la lista entera.
 | 26-12 | «RACCOON-PROOF»: acariciaba al perro en los ojos, y el mantel tenía bultos blancos pegados | `nearOne.top` y `drape` |
 | 26-12 | Óvalos rojos, blancos y amarillos de un palmo en el asfalto de todas las calles («chapitas y papelitos») | hojas (`Dressing.foreGround`) |
 | 26-12 | «You forgot your jacket» y su madre le tendía un jersey de Navidad de tres mangas: no había abrigo | `jacket` y otros 22 objetos de mano (`Props28.ts`) |
+| 26-12 | «Your phone rings», «your card is declined» y «you google it» con el móvil en la mano: siempre los mismos globos de mensajes, a la cadera y mudo | La frase elige la pantalla (`phone.in_hand`, `PhoneArt.ts`), a la altura del pecho y con su sonido; `test_movil_26dic.py` |

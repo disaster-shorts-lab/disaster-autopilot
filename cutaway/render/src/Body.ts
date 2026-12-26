@@ -201,10 +201,12 @@ const NO_BLEND = new Set(["walk", "run"]);
 const SAME_PROP: Record<string, string> = { phone: "smartphone", mobile: "smartphone", cellphone: "smartphone", beer: "beer_mug", pizza: "pizza_slice", icecream: "ice_cream", cake: "cupcake",
   package: "parcel", box: "parcel", mail: "letter", envelope: "letter", bill: "receipt", fine: "ticket", keys: "car_keys", flowers: "bouquet", computer: "laptop", torch: "flashlight", pan: "frying_pan", shovel: "snow_shovel", tissue: "tissues", bear: "teddy", weights: "dumbbell", coat: "jacket", puffer: "jacket", timer: "stopwatch", coupons: "coupon", bat: "baseball_bat", club: "golf_club", pills: "pill_bottle", medicine: "pill_bottle", clock: "alarm_clock", piggybank: "piggy_bank",
   pump: "gas_nozzle", extinguisher: "fire_extinguisher", plant: "plant_pot", bulb: "lightbulb", goldfish: "fishbowl", lottery_ticket: "scratch_ticket" };
+const AT_EAR = new Set(["phone", "call"]);
 export function blended<Q extends { pose: string; bt: number; prop?: string; from?: string; fromBt?: number; nth?: number; fromNth?: number }, A extends unknown[]>(root: THREE.Object3D, pose: (p: Q, ...a: A) => void) {
   let js: THREE.Object3D[] | null = null;
   return (p: Q, ...a: A) => {
     if (p.prop && SAME_PROP[p.prop]) p = { ...p, prop: SAME_PROP[p.prop] };
+    if (p.prop && AT_EAR.has(p.pose) && /^phone_(?!light|dead)/.test(p.prop)) p = { ...p, prop: "smartphone" };   // a la oreja no se le ve la pantalla
     if (p.fromBt === undefined || p.from === undefined || p.bt >= BLEND_S + BLEND_FAR || p.bt < 0 || NO_BLEND.has(p.pose) || NO_BLEND.has(p.from)) return pose(p, ...a);
     pose({ ...p, pose: p.from, bt: p.fromBt, nth: p.fromNth ?? p.nth, from: undefined, fromBt: undefined }, ...a);
     const arms = ((root.userData.arms as (ArmP | undefined)[] | undefined) ?? []).filter((A): A is ArmP => !!A?.sh), mine = new Set<THREE.Object3D>(arms.flatMap((A) => [A.sh!, A.el]));

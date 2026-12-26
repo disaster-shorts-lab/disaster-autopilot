@@ -587,4 +587,8 @@ Los doce guiones del día, frase a frase y de cerca, con el motor de esa noche. 
 - **23 objetos de mano más** (`Props28.ts`): `jacket` (el abrigo que olvidas; `coat`), `stopwatch`, `coupon`, `pillow`, `newspaper`, `balloon`, `baseball_bat`, `golf_club`, `bowling_ball`, `bucket`, `sponge`, `thermometer` (el rojo sube solo),
   `pill_bottle`, `alarm_clock` (tiembla), `piggy_bank`, `gas_nozzle`, `fire_extinguisher`, `popsicle`, `plant_pot`, `lightbulb`, `tape_measure` (la cinta sale), `fishbowl` (el pez nada), `scratch_ticket`. Antes de poner un objeto «que se
   parezca», mirar si existe el que dice la frase: `python3 -m cutaway.engine.catalogo jacket`.
+- **El móvil de la mano dice lo que dice la frase** (`engine/phone.py` `in_hand`, `render/src/PhoneArt.ts`, 26-12): con `prop: "smartphone"` la pantalla sale sola de las palabras de ese momento: `phone_call` (suena, tiembla y vibra),
+  `phone_chat`, `phone_alarm`, `phone_map`, `phone_photo`, `phone_video`, `phone_search`, `phone_shop`, `phone_broke` ($0), `phone_paid`, `phone_love`, `phone_dead` y `phone_light`; si la frase siguiente no dice nada del móvil, sigue la
+  que había. Se coge a la altura del pecho, con la pantalla de cara al público. Para contar QUIÉN llama o QUÉ mensaje llega, el plano de cerca (`"phone": {…}`, §19).
+- **La punzada de la espalda suena** (`twinge`, foley.py) y cae en la palabra fuerte: los sonidos de los gestos que van en hora con la voz usan la misma cuenta que el dibujo (`foley.on_voice` = `Natural.onVoice`).
 

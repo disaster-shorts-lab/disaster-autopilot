@@ -70,3 +70,26 @@ def test_los_objetos_nuevos_se_pueden_pedir():
 def test_la_frase_elige_el_objeto_nuevo():
     T = {("give", "YOU FORGOT YOUR JACKET"): "jacket", ("give", "SHE HAS A COUPON"): "coupon", ("throw", "PILLOW FIGHT"): "pillow", ("give", "TAKE YOUR MEDICINE"): "pill_bottle", ("eat", "A POPSICLE"): "popsicle", ("give", "HE BRINGS A BALLOON"): "balloon", ("give", "A GIFT CARD"): "card", ("give", "YOUR PLANT DIED"): "plant_pot"}
     d = _node("const T = %s; console.log(JSON.stringify(T.map(([p, s]) => MOD.FP.propFromText(p, s) ?? null)));" % json.dumps([list(k) for k in T]), 'export * as FP from "./FoodProps";'); assert d == list(T.values()), d
+
+
+# ---------------------------------------------------------------- la punzada suena, y donde se ve
+@needs_node
+def test_el_sonido_del_gesto_cae_donde_el_gesto():
+    """`onVoice` (Natural.ts) y `on_voice` (foley.py) son la misma cuenta: si se separan, la espalda cruje antes o después de la punzada."""
+    from cutaway.engine import foley as F
+    acc = [[0.31, 1.0], [0.9, 0.5], [1.7, 0.8], [2.2, 0.7], [4.9, 0.9], [9.4, 1.0]]
+    ts = [round(0.05 * j, 2) for j in range(240)]
+    d = _node("const N = MOD.N, T = %s; N.VOICE.list = %s; N.VOICE.start = 0.2; const on = T.map((t) => N.onVoice(t, 2.2, 0.5)); N.VOICE.list = null; console.log(JSON.stringify({ on, off: T.map((t) => N.onVoice(t, 2.2, 0.5)), soft: N.SOFT, sore: [MOD.G.SORE_S, MOD.G.SORE_AT] }));" % (json.dumps(ts), json.dumps(acc)), 'export * as N from "./Natural"; export * as G from "./Gestures";')
+    assert d["soft"] == F.SOFT and d["sore"] == [F.SORE_S, F.SORE_AT]
+    try:
+        F.VOICE = acc
+        for t, (x, n) in zip(ts, d["on"]):
+            y, m = F.on_voice(t, 0.2, 2.2, 0.5); assert abs(x - y) < 1e-6 and n == m, (t, x, y, n, m)
+        hits = F.voice_hits(9.0, 0.2, 2.2, 0.5)
+        assert any(abs(h + 0.2 - 4.9) < 0.04 for h in hits), hits   # la palabra fuerte de los 4,9 s
+    finally:
+        F.VOICE = None
+    for t, (x, n) in zip(ts, d["off"]):
+        y, m = F.on_voice(t, 0.2, 2.2, 0.5); assert abs(x - y) < 1e-6 and n == m
+    assert [e[1] for e in F.events("sore", 5.0)] == ["twinge"] * 3 and abs(F.events("sore", 5.0)[0][0] - 0.5) < 0.02
+
