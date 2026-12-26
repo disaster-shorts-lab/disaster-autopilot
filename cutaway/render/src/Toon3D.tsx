@@ -73,6 +73,8 @@ import { ballSegments, boxSegments, roundedBox, roundSegments } from "./RBox";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { anyCar, buildCar, type CarStyle, slab, softShape } from "./Cars";
 import { suburbHouse } from "./Pieces2";
+import { homeOf } from "./Town";
+import { buildFore, foreHits, placeFore, rectOf, type Rect } from "./Fore";
 import { bookshelf } from "./Pieces8";
 
 const W = 1080, H = 1920, Q = 0.75;   // 3D a 810×1440 y escalado: igual a la vista (comparado) y −30 % de tiempo
@@ -229,7 +231,7 @@ class Kit {
   /** Casa de barrio (Pieces2.ts, 24-12-2026). Tejado blanco = sitio nevado: nieve, luces de colores y corona en la puerta. */
   house(x: number, z: number, wall: number, roof: number, ry = 0, s = 1, chimney = false) {
     const g = this.group(x, 0, z); g.rotation.y = ry; g.scale.setScalar(s); g.userData.kind = "house";
-    suburbHouse(this, g, { wall, roof, chimney, seed: Math.abs(Math.round(x * 3 + z * 7)), glass: WIN() });
+    suburbHouse(this, g, { ...homeOf(wall, roof), chimney, seed: Math.abs(Math.round(x * 3 + z * 7)), glass: WIN() });   // cada vídeo, sus casas (Town.ts)
     return g;
   }
   /** Coche de dibujo a escala real (Cars.ts). `style`: carrocería; con `truck` es camioneta; `two`, techo y puertas de otro color. */
@@ -1019,6 +1021,7 @@ function camera(k: Kit, name: string): Built {
   }
   castFigures(k, d.stand);
   mergeStatic(k);
+  if (has("cel_look")) buildFore(k, toonBase(name), String(k.s.userData.desc ?? ""), indoor);   // lo que asoma por delante, en la esquina de abajo (Fore.ts)
   return { s: k.s, cam, ups: k.ups, base: new THREE.Vector3(...d.pos), look: new THREE.Vector3(...d.look), name, focus: k.focus } as Built;
 }
 
@@ -5984,6 +5987,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ phone, titleRows = 2, seatSaid, ag
     }
     WEATHER.w = weather && !INDOOR.has(toonBase(b.name)) && !insert ? weather : "";   // la gente de fondo reacciona al tiempo (20-12-2026)
     BEAT.insert = !!insert; VOICE.start = VOICE.now - bt;
+    { const F = b.s.userData.fore as { root: THREE.Object3D } | undefined; if (F) F.root.visible = false; }   // el primer término no cuenta para el encuadre: se coloca al final
     const setAt = (u: number) => { BEAT.bt = u; b.ups.forEach((f) => f(t - bt + u)); b.s.updateMatrixWorld(true); }, shotKey = `${(t - bt).toFixed(2)}|${bd.toFixed(2)}|${shot}|${insert ?? ""}|${move ?? ""}`;
     if (has("cel_look") && !insert && b.s.userData.shotKey !== shotKey) { b.s.userData.shotKey = shotKey; const pets = creatures(b.s); setAt(0); holdSpots(pets, false); setAt(Math.min(0.7, bd / 2)); holdSpots(pets, true); holdHeads(b.s.children.filter((o) => (o.userData.kind === "person" || o.userData.kind === "mascot") && !o.userData.going)); }   // dónde está cada uno para decidir el encuadre
     BEAT.bt = bt; b.ups.forEach((u) => u(t));   // el reloj del beat, antes de mover el sitio: en un plano de detalle sin protagonista las luces de la Tierra no se apagaban nunca (24-12-2026)
@@ -6521,9 +6525,12 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ phone, titleRows = 2, seatSaid, ag
     // 21-12-2026: lo que la cámara tiene pegado o la envuelve (un árbol en un giro, una viga del ático con la grúa) no sale en este
     // fotograma (truco de rodaje): si no, el plano cercano lo corta y media pantalla se ve negra. Nunca paredes, suelos ni personajes.
     c.updateMatrixWorld(); for (const o of camBlockers(b.s, c.position, [e3.root, pov.g, ...(e2 ? [e2.root] : [])])) if (o.visible) { o.visible = false; stOcc.push(o); }
+    if (b.s.userData.fore && !insert && !stF && !stS && !move && !trav && cast.length && !hero?.pov && !hero?.pole && !hero?.path) placeFore(b.s, c, shotKey, c.position.distanceTo(new THREE.Vector3(castX, 1, castZ)), () => {   // algo del sitio por delante, en la esquina de abajo que esté libre
+      const R: Rect[] = [], add = (o: THREE.Object3D | null | undefined, grow = 0, down = 0) => { if (!o || !o.visible) return; const r = rectOf(o, c); if (r) R.push([r[0] - grow, r[1], r[2] + grow, r[3] + down]); };   // con aire: se mueven durante el plano
+      add(e3.root, 90, 46); if (e2) add(e2.root, 90, 46); b.s.children.forEach((o) => { const kind = String(o.userData.kind), who = ["person", "mascot", "animal", "seated"].includes(kind); if (who || ["car", "vehicle"].includes(kind) || o.userData.near) add(o, who ? 60 : 0, who ? 36 : 0); }); platesOf(b.s).forEach((o) => add(o)); add(b.focus); return R; });
     if (ENSAYO) {   // ensayo: se mide y no se dibuja (Ensayo.ts)
       const on: { n: string; root: THREE.Object3D; pose: string }[] = []; if (person && !insert && e3.root.visible) on.push({ n: NARRATOR, root: e3.root, pose: String(hero?.pose ?? person.pose) }); if (person2 && e2 && !insert && e2.root.visible) on.push({ n: String(who2 ?? "otro"), root: e2.root, pose: String(person2.pose) });
-      ensayar(Math.round(VOICE.now * 30), `${name}|${shot}`, b.s, c, on.map((q) => ({ ...q, head: headSpot(c, q.root) })), { bt: Math.round(bt * 1000) / 1000, m: move ?? null, i: !!insert, fx: fxKind ?? null });
+      ensayar(Math.round(VOICE.now * 30), `${name}|${shot}`, b.s, c, on.map((q) => ({ ...q, head: headSpot(c, q.root) })), { bt: Math.round(bt * 1000) / 1000, m: move ?? null, i: !!insert, fx: fxKind ?? null, fore: Math.round(VOICE.now * 30) % 3 ? undefined : foreHits(b.s, c, [...on, ...b.s.children.filter((o) => o.visible && ["person", "mascot", "animal"].includes(String(o.userData.kind))).map((o) => ({ n: String(o.userData.kind), root: o }))]) });
       stOcc.forEach((o) => { o.visible = true; }); return; }
     smears?.draw(c);
     if (sid) { const q = insert ? null : (person ? headSpot(c, e3.root) : null) ?? (person2 && e2 ? headSpot(c, e2.root) : null); setHead(sid, q ? { cv: ref.current, ...q } : null); }   // 25-12-2026: el círculo, la estrella y los golpes, centrados en su cara

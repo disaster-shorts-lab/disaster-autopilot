@@ -38,6 +38,7 @@ import { menuBoard, menuFor, menuSize } from "./Boards";
 import { streetLife } from "./StreetLife";
 import * as WT from "./Water";
 import { goodsOf, lightCone, screenArt, signDoodle } from "./Shops";
+import { shopOf } from "./Town";
 import * as PV from "./Pieces4";
 import * as P5 from "./Pieces5";
 import * as PW from "./Pieces6";
@@ -283,6 +284,7 @@ function build(A: O, p: KitPlace, name: string, z0: number, hx: number) {
   if (!p.indoor && k.s && has("cel_look")) { const text = `${p.name} ${p.desc ?? ""}`; k.s.userData.vida = streetLife(A, k, p as unknown as { name: string; desc?: string; life?: boolean }, text, surfaceOf(text, false, hex(p.ground, 0x7cc95a), p.floor ? hex(p.floor, 0x9a9a9e) : undefined), [...p.name].reduce((q, ch) => (q * 31 + ch.charCodeAt(0)) >>> 0, 11) % 9973, { pos: cam?.pos, stand: cam?.stand ?? 0.8 }, A.baseCam ? A.baseCam(name) : undefined); }   // coches al fondo, mariposas, ardilla, luciérnagas y globo (25-12-2026)
   if (SNOWY && k.s) snowCaps(k);   // coches, bancos, vallas, letreros y árboles también con nieve
   if (k.s?.children) listPieces(A, k);
+  if (k.s) k.s.userData.desc = p.desc ?? "";   // para lo que asoma por delante (Fore.ts)
   return A.camera(k, name);
 }
 
@@ -1453,7 +1455,8 @@ export const PROPS: Record<string, PropFn> = {
   pool(A, k, x, z, ry, o) { WT.pool(k, G(k, x, z, ry, "pool"), o.w ?? 8, o.d ?? 4); void A; },
   lounger(A, k, x, z, ry, o) { PM.lounger(k, G(k, x, z, ry, "chair"), C(o, "c", 0xf4f4f2)); void A; },
   grill(A, k, x, z, ry, o) { PC.grill(A, k, G(k, x, z, ry, "appliance")); k.smoke(x, 1.25, z, 0xb4b4b4, 2); void o; },
-  storefront(A, k, x, z, ry, o) { PS.storefront(A, k, G(k, x, z, ry, "building"), { goods: goodsOf(String(o.text ?? ""), PLACE, seedAt(x, z)), ...o }, C(o, "c", 0xd8a878), C(o, "awning", 0xd6262e), seedAt(x, z)); },
+  storefront(A, k, x, z, ry, o) { const c = C(o, "c", 0xd8a878), shop = o.goods || o.awning || (o.h ?? 0) > 8 || /hotel|motel|airport|restaurant|drive-thru|fast food|police station|\bbank\b|school|hospital|court|city hall/i.test(PLACE) ? null : shopOf(c, o.text);   // color de catálogo y sin rótulo: la tienda que le toque a este vídeo (Town.ts)
+    PS.storefront(A, k, G(k, x, z, ry, "building"), { goods: shop?.goods ?? goodsOf(String(o.text ?? ""), PLACE, seedAt(x, z)), ...(shop ? { h: shop.h } : {}), ...o, shop }, shop?.c ?? c, shop?.aw ?? C(o, "awning", 0xd6262e), seedAt(x, z)); },
   dumpster(A, k, x, z, ry, o) { PZ.dumpster(A, k, G(k, x, z, ry, "prop"), C(o, "c", 0x2f6a3a), o.text); },
   cone(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "cone"); k.box(0.36, 0.04, 0.36, 0xff6a1a, 0, 0.02, 0, 0.01, g); const c = new A.THREE.Mesh(new A.THREE.ConeGeometry(0.15, 0.7, 14), A.T(0xff6a1a)); c.position.y = 0.39; g.add(c); k.cyl(0.11, 0.13, 0.1, 0xffffff, 0, 0.4, 0, g, 14); void o; },
   barrier(A, k, x, z, ry, o) { PM.barrier(A, k, G(k, x, z, ry, "barrier")); void o; },
