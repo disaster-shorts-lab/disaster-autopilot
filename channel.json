@@ -95,14 +95,16 @@
     ],
     "buffer_limit": 10,
     "test_note": "Encargo de Luis (14-12-2026): pruebas solo IG + TikTok a estas horas (Madrid); Buffer gratis: 10 programadas a la vez.",
-    "focus_exp": {"fact": "none", 
+    "focus_exp": {
+      "fact": "none",
       "topic": "us_satire",
       "format": "spiral",
       "length": "free",
       "ending": "loop"
     },
     "caricatures_approved": true,
-    "test_focus_exp": {"fact": "none", 
+    "test_focus_exp": {
+      "fact": "none",
       "topic": "us_satire",
       "length": "free"
     },
@@ -160,7 +162,17 @@
         "voice": "Despina",
         "style": "Unbothered cashier at the end of a double shift, deadpan and quick, seen it all."
       },
-      "santa": {"name": "Santa", "voice": "Orus", "style": "Jolly old Santa Claus, deep warm belly-laugh voice, calm and grandfatherly even when tied up, slightly guilty."}, "grandma": {
+      "santa": {
+        "name": "Santa",
+        "voice": "Orus",
+        "style": "Jolly old Santa Claus, deep warm belly-laugh voice, calm and grandfatherly even when tied up, slightly guilty."
+      },
+      "loretta": {
+        "name": "Miss Loretta",
+        "voice": "Gacrux",
+        "style": "A warm woman in her seventies who runs the whole street from her porch: unhurried, low and kind, completely deadpan, genuinely worried about you. Plain American English, no caricature."
+      },
+      "grandma": {
         "name": "Grandma June",
         "voice": "Gacrux",
         "style": "Sweet Southern grandma with savage one-liners, slow warm drawl."

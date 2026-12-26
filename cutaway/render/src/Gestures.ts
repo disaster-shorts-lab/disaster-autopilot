@@ -168,9 +168,12 @@ export const HANDS: Record<string, (h: H) => void> = {
     handTo(A, V(sd * mix(0.2, 0.42, up), mix(0.3, 1.02, up), mix(0.56, 0.2, up)), sd, k, V(1, -0.5, -0.4)); handTo(B, V(-sd * 0.1, 0.18, 0.5), -sd, k, V(1, -0.5, 0)); },
   sprinkle: ({ q, bt, e }) => {   // ECHAR SAL: el salero boca abajo a la altura del pecho, a sacudidas, con la otra mano debajo
     const sd = q.inLeft ? -1 : 1, A = q.inLeft ? q.LA : q.RA, B = q.inLeft ? q.RA : q.LA, k = Math.min(1, e), w = 0.05 * Math.sin(bt * SALT_W); handTo(A, V(0.27 * sd, 0.72 + w, 0.5), sd, k, V(1, -0.6, -0.1)); handTo(B, V(0.02 * sd, 0.22, 0.46), -sd, k, V(1, -0.6, 0)); },
+  cradle: ({ q, bt, e }) => {   // MECER (26-12-2026, «you hold it like a newborn»): el cuerpo se balancea de un pie a otro, la cabeza ladeada y la mirada en lo que lleva en brazos
+    const k = Math.min(1, e), w = Math.sin(bt * ROCK_W); q.body.rotation.z += 0.045 * w * k; q.torso.rotation.z += 0.075 * w * k; q.torso.rotation.y += 0.13 * w * k; q.torso.position.y += 0.012 * Math.abs(w) * k; q.head.rotation.x += 0.13 * k; q.head.rotation.z += (0.13 - 0.06 * w) * k; },
   finger_pull: ({ q, bt, e }) => {   // TIRAR CON UN DEDO: engancha el tirador y lo trae hacia sí sin esfuerzo, con la otra mano en la cadera
     const k = Math.min(1, e), u = sm((bt - PULL_AT) / PULL_S); handTo(q.RA, V(mix(0.78, 0.5, u), mix(0.5, 0.44, u), mix(0.24, 0.52, u)), 1, k, V(0.6, -0.9, -0.1)); handTo(q.LA, V(-0.27, 0.06, 0.1), -1, k, V(1, 0.1, -0.3)); },
 };
+export const ROCK_W = 2.6;   // rad/s del balanceo de mecer
 export const SALT_W = 19, WORK_W = 10.5, HAMMER_HZ = 2.1, PULL_AT = 0.35, PULL_S = 0.55;
 /** 1 = martillo arriba, 0 = en la mesa. Cae en HAMMER_HIT (foley.py pone ahí el golpe). */
 export const HAMMER_HIT = 0.72;
@@ -187,6 +190,7 @@ export function holdOne({ p, q, t, e, open }: H, ps: string) {
   const sd = q.inLeft ? -1 : 1, A = q.inLeft ? q.LA : q.RA, free = q.inLeft ? q.RA : q.LA, k = Math.min(1, e), s = (p.fx ?? 0.5) * 9;
   if (say) handTo(A, at(q, 0.12 * sd, -0.2, 0.46), sd, k, V(0.7, -1, 0.1));
   else if (p.prop === "paddle") handTo(A, V(sd * (0.58 + 0.012 * Math.sin(t * 2.6)), 0.5 + 0.03 * Math.sin(t * 2.6 + 0.6) + 0.02 * open, 0.3), sd, k, V(0.75, -1, 0.1));   // la pala, en alto y a la vista: colgando del brazo se quedaba por debajo del plano (25-12-2026)
+  else if (p.prop === "hand_fan") handTo(A, V(sd * 0.43, 0.56 + 0.02 * noise(t * 0.9, 3 + s), 0.3), sd, k, V(0.8, -1, -0.1));   // el abanico, a un lado de la cara (26-12-2026)
   else if (p.prop === "foam_finger") handTo(A, V(sd * (0.4 + 0.1 * Math.sin(t * 5.4)), 1.22, 0.1), sd, k, V(1, 0, -0.2));
   else handTo(A, V(sd * 0.34, (HELD_FLAT.has(p.prop) ? 0.17 : 0.27) + 0.018 * noise(t * 0.9, 3 + s) + 0.03 * open, HELD_FLAT.has(p.prop) ? 0.36 : 0.4), sd, k, V(0.7, -1, -0.4));
   if (ps === "talk" && !p.cues?.length) { const a = t * 1.5 + s; handTo(free, V(-sd * (0.36 + 0.12 * noise(a, 41)), 0.26 + 0.2 * noise(a * 1.2, 7) + 0.1 * open, 0.36 + 0.07 * noise(a, 19)), -sd, 0.9 * k, V(0.9, -0.6, -0.1)); }
@@ -390,7 +394,7 @@ export const WHOLE: Record<string, (h: H, flat?: (knee: THREE.Object3D, ang: num
     q.body.rotation.x = q.body.rotation.z = 0; q.body.position.x = 0; q.body.position.y = -SIT_DROP_G; q.L.hip.userData.sitHip = true;
     if (p.nib) return false;   // comiendo a la mesa: lo lleva actArms
     const lap = (A: Arm | undefined, sd: number, z = 0.3, y = 0.0) => handTo(A, V(0.17 * sd, y, z), sd, 1, V(1, 0.1, -0.4));
-    const cup = () => { const c = (bt + who) % 4.2, sip = 0; void c; handTo(q.RA, V(0.3, 0.34 + 0.06 * n + sip, 0.4), 1, 1, V(1, -0.7, 0)); };
+    const cup = () => { const c = (bt + who) % 4.2, sip = 0; void c; if (p.prop === "hand_fan") { handTo(q.RA, V(0.42, 0.56 + 0.02 * n, 0.3), 1, 1, V(0.8, -1, -0.1)); return; } handTo(q.RA, V(0.3, 0.34 + 0.06 * n + sip, 0.4), 1, 1, V(1, -0.7, 0)); };
     const say = (A: Arm | undefined, sd: number, d: number) => { const g = Math.max(0, Math.sin(bt * 5.1 + d)) * talk; handTo(A, V((0.17 + 0.3 * g) * sd, 0.02 + 0.56 * g, 0.3 + 0.1 * g), sd, 1, V(1, -0.5, -0.1)); };
     if (mood === "smug") {   // el jefe: repantigado, tobillo sobre la rodilla y brazo por detrás del respaldo
       q.torso.rotation.set(-0.2 + breathe, 0.1 * n, 0.05); q.head.rotation.x = 0.1; q.head.rotation.z += 0.06; legs(q, [-1.5, 0.1, 1.5], [-1.78, 0.34, 0.95 + 0.1 * Math.sin(t * 5)]); q.R.hip.rotation.y = -0.75;
