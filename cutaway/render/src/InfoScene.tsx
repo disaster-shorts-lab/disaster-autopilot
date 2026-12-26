@@ -36,7 +36,7 @@ export const CHART_Y = 786;
 export const BAND_KEYS = ["gps", "choice", "poll", "chart", "timecard", "loading", "travel", "texts", "news", "rating", "typing", "achievement", "freeze", "vs", "chat"];
 export const bandOnly = (b: unknown): boolean => { const o = (b ?? {}) as Record<string, unknown>;
   return OVERLAY_KEYS.every((k) => { const v = o[k]; const on = v !== undefined && v !== null && v !== false && v !== "" && !(Array.isArray(v) && !v.length); return !on || BAND_KEYS.includes(k); }); };
-const NO_FACE_POSES = ["lie", "sit", "fall", "run", "walk", "kneel", "hide", "bow", "sleep", "dead", "faint", "spin", "dance"];
+const NO_FACE_POSES = ["use", "grab", "lie", "sit", "fall", "run", "walk", "kneel", "hide", "bow", "sleep", "dead", "faint", "spin", "dance"];
 export const autoFaceOk = (b: unknown, gr: Record<string, unknown>[], bg: string): boolean => {
   const o = (b ?? {}) as Record<string, unknown>, cast = gr.filter((g) => g.type === "mascot");
   return bg.startsWith("toon_") && cast.length === 1 && !overlay2d(b) && !o.crowd && !o.stage && !o.insert && !o.shows && !o.drop && !cast[0].ride && !cast[0].pov && !cast[0].scale

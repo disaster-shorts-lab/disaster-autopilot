@@ -41,7 +41,7 @@ for (const [who, e] of [["earl", R.buildEarl3D(k)], ["rocco", R.buildRocco3D(k)]
 console.log(JSON.stringify(RES));""", EXTRA)
     two = {"broom", "snow_shovel", "baseball_bat", "golf_club", "plunger", "laptop", "controller"}
     floor = {"broom", "vacuum", "snow_shovel", "plunger", "golf_club"}
-    still = {"umbrella", "laptop", "controller", "toothbrush", "tv_remote", "leaf_blower"}   # estos giran, tiemblan o van cogidos con las dos manos
+    still = {"umbrella", "laptop", "controller", "toothbrush", "tv_remote", "leaf_blower", "hand_fan"}   # estos giran, tiemblan o van cogidos con las dos manos
     for n, F in d.items():
         t = n.split()[1]
         assert not any(f["bad"] for f in F), n
@@ -58,5 +58,6 @@ console.log(JSON.stringify(RES));""", EXTRA)
 def test_va_de_cuerpo_entero_si_llega_al_suelo():
     toon = (SRC / "Toon3D.tsx").read_text(encoding="utf-8")
     assert toon.count("fullBody(") >= 2 and 'a === "use" && LOW_TOOLS.has' in toon and '"use", "push"' in toon
+    assert 'NO_FACE_POSES = ["use", "grab"' in (SRC / "InfoScene.tsx").read_text(encoding="utf-8")   # el acercamiento automático del final dejaba fuera la herramienta
     low = set(re.findall(r'"(\w+)"', TS[TS.index("export const LOW_TOOLS"):TS.index("/** `use` con algo")]))
     assert {"broom", "vacuum", "snow_shovel", "plunger", "golf_club"} <= low <= set(foley.TOOLS)
