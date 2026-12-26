@@ -587,7 +587,7 @@ Los doce guiones del día, frase a frase y de cerca, con el motor de esa noche. 
 
 ## 24. Historias por días y la barbacoa del barrio (26-12-2026, idea de Luis: «el único blanco de la calle, día a día»)
 - **Una historia que avanza por días o semanas** lleva su etiqueta en todos los planos (`"tag": "DAY 5"` en el beat) y algo que se va acumulando a la vista: la caja de la mudanza, el hielo, su silla con su nombre, la camiseta, el abanico.
-  El último plano repite el encuadre del primero con otro recién llegado y él ya entre los que miran.
+  El último plano repite el encuadre del primero con otro recién llegado y él ya entre los que miran, y la etiqueta vuelve a empezar con su nombre (`"tag": "GARY'S DAY 1"`): así el bucle se entiende.
 - **Un barrio con caras propias**: Miss Loretta (`who: "loretta"`, con voz) y sus vecinos, que se usan como gente del sitio (`actor` con `who`) o en `crowd_cast`: `otis`, `bernice`, `odessa`, `marcus`, `tanya`, `denise`, `deejay` y los críos
   `nia` y `jay`. Son listos, cariñosos y mandan ellos; el que hace el ridículo es Earl. Nada de comida, ropa ni forma de hablar de estereotipo, ni chistes con el físico.
 - **Leer cada rótulo como lo leería alguien de EE. UU. hoy**: «ICE» en mayúsculas es la policía de inmigración; se escribe «BAG OF ICE». Lo mismo con siglas, gorras y colores de partido: política, ni sin querer.

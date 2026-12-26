@@ -298,3 +298,6 @@ vídeo por bueno, repasar la lista entera.
 | 26-12 | La pila de platos se quedaba quieta 2,5 s: lo que se lleva con las dos manos no se movía nunca (`uprightProps` se saltaba `live`) | `live` también con las dos manos; `plate_tower` crece plato a plato con su «clinc» (`Props28.PLATES` = `piece_sounds.PLATES`) |
 | 26-12 | «A hand on his shoulder»: la mano le tapaba la boca a Gary, que es más alto | `Limbs.shoulderOf`: la mano va al hombro de cada cual (`Gestures.DUO.pat`) |
 | 26-12 | A la abuela de la pamela se le salía el afro por la copa | `Hair` marca `crownHair` y `Cartoon.hatPass` lo aplasta bajo los sombreros con copa |
+| 26-12 | Camiseta de la reunión: una ranura oscura en la manga al levantar el brazo (el ribete del cuello la atravesaba) | `Outfits.tee`: el ribete, arriba del todo |
+| 26-12 | La falda hacía picos en el bajo al doblar un poco la rodilla | `Skirt.drapedSkirt` alisa el anillo donde pasa del cono al muslo |
+| 26-12 | «T-shirt»: la nube del cambio de ropa tapaba las caras casi todo el plano (0,8 s) | `Cartoon.buildPoof`: 0,5 s y se abre hacia los lados |
