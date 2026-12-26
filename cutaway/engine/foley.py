@@ -38,6 +38,9 @@ def _strong(x: np.ndarray) -> float:
     c = np.concatenate([[0.0], np.cumsum(x ** 2)]); return float(np.sqrt(np.max(c[n:] - c[:-n]) / n))
 
 
+LONG = 1.9   # s, lo más que dura el sonido de un gesto
+
+
 def _real(name: str, seed: int, synth: np.ndarray) -> np.ndarray:
     """La grabación (sfx_lib, 26-12-2026) con el mismo volumen percibido que la síntesis a la que sustituye; sin archivos, la síntesis."""
     from . import sfx_lib
@@ -49,6 +52,8 @@ def _real(name: str, seed: int, synth: np.ndarray) -> np.ndarray:
         if _strong(y) >= 0.8 * want:
             break
         y = np.tanh(k * x); y *= min(0.95 / float(np.max(np.abs(y))), want / max(1e-9, _strong(y)))
+    if len(y) > LONG * S.SR:   # un gesto dura lo que dura: un ronquido grabado de 2,2 s se montaba encima del siguiente
+        n = int(LONG * S.SR); m = int(0.25 * S.SR); y = y[:n].copy(); y[-m:] *= np.linspace(1, 0, m) ** 1.5
     return y
 
 

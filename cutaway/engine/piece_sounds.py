@@ -633,11 +633,16 @@ def meow(seed):
 
 HIT_SYNTH["meow"] = meow; TAKES["meow"] = ([("meow", 0, 1.0)], [])
 HIT_SYNTH["knock"] = lambda s: _norm(np.concatenate([S.knock(s), np.zeros(int(0.05 * SR)), S.knock(s + 1)]))
+def _short(x: np.ndarray, dur: float, out: float = 0.6) -> np.ndarray:
+    n = int(dur * SR); m = int(out * SR); y = x[:n].copy(); y[-m:] *= np.linspace(1, 0, min(m, len(y))) if len(x) > n else 1.0; return y
+
+
 # lo que nombra la frase (heard.py): solo grabado; sin archivos, silencio
 NAMED = ("cow", "pig", "sheep", "rooster", "hen", "crow", "frog", "fly", "baby", "sneeze", "cough", "flush", "typing", "train", "chainsaw", "saw", "fireworks", "toothbrush", "church_bell", "ring_clock", "applause", "coins", "clink_cup", "heart", "whistle_up", "snort", "pen", "door_big")
 for _n in NAMED:
     HIT_SYNTH[_n] = lambda s: np.zeros(int(0.1 * SR)); TAKES[_n] = ([(_n, 0, 1.0)], [])
 HIT = {n: (lambda f: lambda seed: _loud(f(seed)))(_tape_of(*[TAKES[n][0], fn, TAKES[n][1]]) if n in TAKES else fn) for n, fn in HIT_SYNTH.items()}
+HIT["applause"] = (lambda f: lambda seed: _short(f(seed), 3.0))(HIT["applause"])   # suelto, un aplauso corto; el largo es el del público (`sfx.applause`)
 LOOP = {n: _bed_of(BEDS[n][0], fn, BEDS[n][1]) if n in BEDS else fn for n, fn in LOOP_SYNTH.items()}
 # Lo que suena seguido bajo la voz tiene un techo de volumen MEDIO (25-12-2026): normalizar por el pico dejaba el arrastre de la cafetería, el
 # motor del camión o la cinta de maletas 8 dB por encima de los ambientes de siempre y se comían la narración.
