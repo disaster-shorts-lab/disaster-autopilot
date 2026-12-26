@@ -1,0 +1,27 @@
+{
+  "episode_id": "2026-12-26-left-cart-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2fb2d06a8dfd2bf73540cb",
+      "cover_s": 0.5
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2fb2d1b240e18b87edfb74",
+      "cover_s": 0.5
+    },
+    "youtube": {
+      "ok": true,
+      "via": "direct",
+      "post_id": "WjJ4M3IfXig",
+      "url": "https://youtube.com/shorts/WjJ4M3IfXig",
+      "privacy": "private"
+    }
+  },
+  "due_at": "2026-12-26T22:57:56.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798288078/mayday/episodes/2026-12-26-left-cart-01-en/9c633052ffc53f0562c6.mp4"
+}
