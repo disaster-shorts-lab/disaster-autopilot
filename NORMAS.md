@@ -663,3 +663,30 @@ Los doce guiones del día, frase a frase y de cerca, con el motor de esa noche. 
   (`HandGear.leadBeams`).
 - **Para verlo:** `scripts/dev/cortes.py` (los primeros fotogramas de cada plano) y `scripts/dev/parpadeos.py` (lo que cambia un fotograma y
   vuelve). Casi todo esto duraba menos de tres décimas y no se veía en las hojas de una foto por frase.
+
+## 28. El vídeo se ensaya entero antes de dibujarlo (26-12-2026, C-75 a C-77 y C-83; automático)
+
+- **Ensayo sin dibujar.** `python3 -m cutaway.engine.ensayo episodes/<guion>.json` pasa el vídeo entero por la página y, en vez de dibujar cada
+  fotograma, lo mide: unos 25 segundos por vídeo. Dice cuánto está quieta la cámara, los saltos que nadie pidió, el horizonte torcido, qué
+  parte de quién está dentro de qué mueble (en centímetros), las caras cortadas por el borde y lo que sale o entra de golpe. Corre solo en
+  cada producción, mientras se unen los tramos (o antes de dibujar, si se dibuja en una sola máquina), y sus avisos van al control de calidad
+  (`ensayo.json`); no para ningún vídeo. A mano, mejor ANTES de lanzar uno: es lo más barato que hay para ver si algo está mal colocado.
+- **El encuadre se decide una vez por plano y no cambia hasta el corte.** Todo lo que elige a quién se mete en el cuadro, cuánto se abre o a
+  quién se quita se calcula con la cámara del principio del plano (`Toon3D.holdStill`), con la gente en un momento fijo (`Framing.holdHeads`)
+  y con los dos donde van a quedar, no donde están mientras se acercan. En el plano de detalle (`detailHold`), a quién se mete se decide al
+  empezar, y lo que se aleja y se sube por un letrero, mirando cinco momentos del plano; solo cuentan los letreros que se ven. Como el render
+  se reparte en varias máquinas, además tiene que salir lo mismo empiece por donde empiece (`lab`: el ensayo con 1 y con 3 procesos). Una función nueva que toque el encuadre tiene que dar lo mismo en todos los fotogramas del plano: nada de medir algo que se
+  mueve (una oreja, un baile, un letrero que sale del cuadro) y decidir con eso.
+- **Al saltar, salta él.** La cámara no persigue la cabeza: el cuadro se pone para el punto más alto y se queda quieto (`Body.HOPS`,
+  `JUMP_H` = 0,64 m). Igual al andar y al bailar.
+- **El corte al que habla cae con el corte del plano** (`Speech.turnAt`): un turno que empieza a menos de 11 fotogramas de un plano nuevo,
+  empieza con él.
+- **En una reacción de cara, la cámara se acerca hasta donde la cara del otro cabe entera**, y ya no se queda clavada.
+- **Con dos en el plano, la mesa va detrás de los dos** (`KitSets.behindTwo`), y el mueble de media altura que tienen pegado a la espalda se
+  aparta lo justo para los codos (`Toon3D.elbowRoom`).
+- **Quien está tumbado encima de una cama o un sofá va en el centro**, con el mueble entero (`Framing.lieShot` con altura).
+- **Color medido** (`engine/color_qa.py`, sobre el vídeo ya hecho): claridad, contraste, negro, quemado, color y tono de las sombras, como los
+  ve el ojo. Avisa con el segundo si un plano dura más de un segundo fuera de los límites.
+- **¿Se entiende cada palabra?** `python3 scripts/dev/entiende.py voz.wav mezcla.wav [ruido]` pasa un reconocedor de voz por las dos y dice
+  qué palabra se pierde en la mezcla. Medido en siete vídeos (casi mil palabras): se entienden igual que con la voz sola.
+- **Guion en ocho tiempos** (`exp.format: "eight_beats"`, solo en pruebas): tabla y control en `cutaway/EPISODE_FORMAT.md`.

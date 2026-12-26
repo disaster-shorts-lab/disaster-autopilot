@@ -8,3 +8,4 @@ Norma de Luis (21-12-2026): **los guiones los genera Claude**, también los de l
 - Antes de subir un guion a la cola: `python -m cutaway.engine.testlane queue-check episodes/cola/<archivo>.json --out /tmp/ep.json` (los mismos filtros) y vista previa de `/tmp/ep.json`.
 - Los que dejan de pasar los filtros se apartan en `rechazados/` con sus errores.
 - Sin guion en la cola no hay prueba: llega un aviso y el hueco se pierde.
+- Estructura nueva para probar (26-12-2026): **guion en ocho tiempos** (`exp.format: "eight_beats"`), con su tabla en `cutaway/EPISODE_FORMAT.md`. Uno de cada tantos, no todos: se compara con los demás.
