@@ -1,0 +1,115 @@
+{
+  "episode_id": "2026-12-26-fifteen-again-01-en",
+  "title": "At Your Mom's House, You're 15 Again",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 1.0,
+  "duration_s": 51.13,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 3.3
+    },
+    {
+      "id": "s2",
+      "start_s": 3.3,
+      "seconds": 4.27
+    },
+    {
+      "id": "s3",
+      "start_s": 7.57,
+      "seconds": 3.6
+    },
+    {
+      "id": "s4",
+      "start_s": 11.17,
+      "seconds": 4.5
+    },
+    {
+      "id": "s5",
+      "start_s": 15.67,
+      "seconds": 2.7
+    },
+    {
+      "id": "s6",
+      "start_s": 18.37,
+      "seconds": 2.73
+    },
+    {
+      "id": "s7",
+      "start_s": 21.1,
+      "seconds": 5.27
+    },
+    {
+      "id": "s8",
+      "start_s": 26.37,
+      "seconds": 2.13
+    },
+    {
+      "id": "s9",
+      "start_s": 28.5,
+      "seconds": 2.2
+    },
+    {
+      "id": "s10",
+      "start_s": 30.7,
+      "seconds": 3.6
+    },
+    {
+      "id": "s11",
+      "start_s": 34.3,
+      "seconds": 3.7
+    },
+    {
+      "id": "s12",
+      "start_s": 38.0,
+      "seconds": 3.17
+    },
+    {
+      "id": "s13",
+      "start_s": 41.17,
+      "seconds": 1.63
+    },
+    {
+      "id": "s14",
+      "start_s": 42.8,
+      "seconds": 3.83
+    },
+    {
+      "id": "s15",
+      "start_s": 46.63,
+      "seconds": 4.5
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 17.63,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 92.0,
+      "local_moving_pct": 91.2,
+      "dead_pct": 8.0,
+      "longest_dead_s": 0.47,
+      "moving_area_pct": 16.9,
+      "composition_change_s": 1.38,
+      "hard_cuts": 8
+    },
+    "duration_s": 51.13,
+    "lufs": -14.1,
+    "size_mb": 46.7
+  },
+  "commit": "5d474c6c87def8c32292c05655fc650ff486ae6b",
+  "audio_sync": {
+    "cuts": 14,
+    "on_beat_pct": 64.3,
+    "median_offset_ms": 76
+  }
+}

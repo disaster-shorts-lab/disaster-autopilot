@@ -1,0 +1,14 @@
+{"ts": "2026-12-26T08:57:41", "event": "episode_valid", "episode": "2026-12-26-fifteen-again-01-en", "scenes": 15, "words": 157}
+{"ts": "2026-12-26T08:57:41", "event": "voice_models_available", "models": ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]}
+{"ts": "2026-12-26T08:57:58", "event": "voice_done", "engine": "gemini-3.8-flash-tts", "reused": false}
+{"ts": "2026-12-26T08:57:58", "event": "voice_pauses", "before_s": 71.76, "after_s": 50.21, "removed_s": 21.55, "longest_gap_s": 0.46}
+{"ts": "2026-12-26T08:57:59", "event": "voice_paced", "raw_s": 71.76, "tight_s": 50.21, "tempo": 1.0, "wps": 3.13}
+{"ts": "2026-12-26T08:58:06", "event": "subtitles_forced", "match": 1.0, "words": 157}
+{"ts": "2026-12-26T08:58:06", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-26T08:58:06", "event": "timeline", "method": "forced", "duration_s": 51.13, "cuts": [3.3, 7.57, 11.17, 15.67, 18.37, 21.1, 26.37, 28.5, 30.7, 34.3, 38.0, 41.17, 42.8, 46.63]}
+{"ts": "2026-12-26T08:58:07", "event": "mouth", "shapes": 14, "accents": 51}
+{"ts": "2026-12-26T08:58:09", "event": "comedy_music", "ok": true, "tunes": [[0.0, "porche"]], "stings": [[1.95, "arpa"], [7.617, "dun"], [18.367, "arpa"], [25.4, "fail"]]}
+{"ts": "2026-12-26T08:58:11", "event": "sfx_done", "cam_sfx": true, "punch_sfx": false}
+{"ts": "2026-12-26T09:36:32", "event": "render_done", "seconds": 2301.3}
+{"ts": "2026-12-26T09:36:51", "event": "mixdown", "master_lufs": -14.1, "clear": {"words": 156, "covered": 20, "worst_db": 2.5, "now_db": 6.8}, "far": [], "echo": ["hall", "small"]}
+{"ts": "2026-12-26T09:38:46", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 92.0, "local_moving_pct": 91.2, "dead_pct": 8.0, "longest_dead_s": 0.47, "moving_area_pct": 16.9, "composition_change_s": 1.38, "hard_cuts": 8}, "duration_s": 51.13, "lufs": -14.1, "size_mb": 46.7}
