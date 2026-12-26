@@ -687,6 +687,9 @@ Los doce guiones del día, frase a frase y de cerca, con el motor de esa noche. 
 - **Quien está tumbado encima de una cama o un sofá va en el centro**, con el mueble entero (`Framing.lieShot` con altura).
 - **Color medido** (`engine/color_qa.py`, sobre el vídeo ya hecho): claridad, contraste, negro, quemado, color y tono de las sombras, como los
   ve el ojo. Avisa con el segundo si un plano dura más de un segundo fuera de los límites.
+- **Un fotograma suelto mal dibujado se arregla solo** (`engine/repair.py`, al unir los tramos; 26-12-2026): en las máquinas de GitHub, uno de cada mil y pico sale con un trozo de
+  suelo o de pared mal puesto. Los que tienen una zona que solo está así en ese fotograma (20 como mucho) se vuelven a dibujar; si lo raro ya no sale, se queda el de antes. Los
+  segundos arreglados quedan en la ficha (`qa.redrawn`). Un rayo, un parpadeo o una estrella de golpe salen igual la segunda vez y no se tocan.
 - **¿Se entiende cada palabra?** `python3 scripts/dev/entiende.py voz.wav mezcla.wav [ruido]` pasa un reconocedor de voz por las dos y dice
   qué palabra se pierde en la mezcla. Medido en siete vídeos (casi mil palabras): se entienden igual que con la voz sola.
 - **Guion en ocho tiempos** (`exp.format: "eight_beats"`, solo en pruebas): tabla y control en `cutaway/EPISODE_FORMAT.md`.
