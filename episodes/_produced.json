@@ -2428,6 +2428,33 @@
         "publish_run": 51925077277
       },
       "note": "Producción automática (GitHub) 19:00. QA superado (54.77 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (direct)"
+    },
+    {
+      "id": "2026-12-26-no-receipt-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 51933019607,
+      "render": {
+        "qa": "passed",
+        "duration_s": 51.37,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 84.6
+      },
+      "scheduled_at": "2026-12-26T16:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok"
+        ],
+        "youtube_via": null,
+        "due_at": "2026-12-26T14:58:08.000Z",
+        "publish_run": 51933019607
+      },
+      "note": "Producción automática (GitHub) 16:00. QA superado (51.37 s, -14.3 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
+      "lane": "test",
+      "prueba": true
     }
   ],
   "series_pending": []
