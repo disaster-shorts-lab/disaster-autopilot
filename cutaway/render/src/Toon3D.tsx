@@ -4,7 +4,7 @@
 // Todo depende de `t` (determinista). Earl pisa en pantalla y ≈ 1500 px: la cámara está ajustada para que ahí caiga el césped (z ≈ 2).
 import React, { useContext, useLayoutEffect, useMemo, useRef } from "react";
 import { buildCrowd, type CrowdView } from "./Crowd3D";
-import { hisDoing, howSeen, namedPieces, starFor, starsNamed, starsTold, starsOf, type Body, type Piece } from "./Named";
+import { hisDoing, howSeen, namedPieces, starFor, starsRead, starsTold, starsOf, type Body, type Piece } from "./Named";
 import { clayArm, poseArm, strideArms, HAND_RIG } from "./ClayArms";
 import { ballTop, cartoonHand, HANDS, limb, pinHand, rings, type Grip } from "./Limbs";
 import { actEars, bushyTail, TUCKED } from "./Critter";
@@ -6313,14 +6313,14 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ phone, titleRows = 2, seatSaid, ag
     if (door === "enter" && !insert && cast.length === 1 && move !== "face") followIn(c, cast[0], PERSON_M);   // quien entra por la puerta se ve de cerca
       if (!insert && !stF && giantK(hero) > 1 && cast[0]) { const f = new THREE.Vector3(cast[0].X, 0, cast[0].Z).project(c), d = Math.max(0, f.y + 0.56); c.projectionMatrix.elements[9] += d; c.projectionMatrixInverse.copy(c.projectionMatrix).invert(); }   // gigante: los pies abajo, sin suelo vacío debajo   // en el plano del que habla no se abre para meter a los dos
     const plainShot = !insert && !stF && !stS && !talkFocus && !lieAt && !lieAt2 && !bedOn && !move && !hero?.pov && !vista && !hero?.pole && cast.length > 0 && cast.length <= 2;
-    let onStar = false;
+    let onStar = false; const readsBeside = starsRead(stars);
     const near1 = has("cel_look") && !punch && !again && cast.length === 1 && heady(named, !!(w1 ? hero : mate ?? person2)?.hat);   // la frase habla de su cara o de lo que lleva en la cabeza
     if (plainShot && (punch || again || near1)) {
       // de cerca de verdad (Framing.closeOn), si el plano es solo de ellos: sin grupo, sin nada nombrado en el sitio ni piezas con las que haga algo, y sin efectos que pidan sitio
-      const calm = has("cel_look") && !wide && !crowd && !exOn && !smash && !ride && cast.length === 1 && !(w1 && w2 && person2 && e2), solo = w1 ? hero : mate ?? person2, soloRig = w1 ? e3.root : e2?.root, star = (punch || (again && !hisDoing(named ?? "") && !HANDS_ON.has(POSE_ALIAS[String(solo?.pose)] ?? String(solo?.pose)))) && calm && stars.length ? starFor(stars, named ?? "", { held: String(solo?.prop ?? ""), lone: !w1, whole: FULL_FIGURE.has(POSE_ALIAS[String(solo?.pose)] ?? String(solo?.pose)) }) : null;   // lo que pasa a su lado
+      const calm = has("cel_look") && !wide && !crowd && !exOn && !smash && !ride && cast.length === 1 && !(w1 && w2 && person2 && e2), solo = w1 ? hero : mate ?? person2, soloRig = w1 ? e3.root : e2?.root, busy = HANDS_ON.has(POSE_ALIAS[String(solo?.pose)] ?? String(solo?.pose)), star = !busy && (punch || (again && !hisDoing(named ?? ""))) && calm && stars.length ? starFor(stars, named ?? "", { held: String(solo?.prop ?? ""), lone: !w1, whole: FULL_FIGURE.has(POSE_ALIAS[String(solo?.pose)] ?? String(solo?.pose)) }) : null;   // lo que pasa a su lado
       if (star && closeOnBox(c, STAR_B.copy(star.box).translate(star.obj.position))) { onStar = true; const h = soloRig && headAt(c, soloRig); if (h && (Math.abs(h.u) - 1) / h.r > -0.7) soloRig!.visible = false; }   // de él, o media cabeza por lo menos, o nada
-      const stay = !onStar && again && !punch && calm && stars.length > 0 && (starsTold(stars, named ?? "") || HANDS_ON.has(POSE_ALIAS[String(solo?.pose)] ?? String(solo?.pose)));   // la segunda frase en el mismo sitio se cerraba sobre él y dejaba fuera lo que estaba diciendo: «THE MOON» sin luna, «SHE PUSHES YOUR CAR» sin coche (26-12-2026). Va a eso, y si lo hace él, plano abierto con los dos
-      const told = !onStar && punch && calm && stars.length > 1 && starsTold(stars, named ?? ""), mine1 = !onStar && !told && punch && calm && handy && !fxKind && !drop && !touched && solo && !(solo.take || solo.think || solo.sign || solo.scale || solo.belly || solo.path || FULL_FIGURE.has(POSE_ALIAS[String(solo.pose)] ?? String(solo.pose)) || HANDS_ON.has(POSE_ALIAS[String(solo.pose)] ?? String(solo.pose)));   // él, con algo al lado que no está tocando: su cara, de medio cuerpo
+      const stay = !onStar && again && !punch && calm && stars.length > 0 && (busy || starsTold(stars, named ?? "") || readsBeside);   // la segunda frase en el mismo sitio se cerraba sobre él y dejaba fuera lo que estaba diciendo: «THE MOON» sin luna, «SHE PUSHES YOUR CAR» sin coche (26-12-2026). Va a eso, y si lo hace él, plano abierto con los dos
+      const told = !onStar && punch && calm && !busy && (readsBeside || (stars.length > 1 && starsTold(stars, named ?? ""))), mine1 = !onStar && !told && punch && calm && handy && !fxKind && !drop && !touched && solo && !(solo.take || solo.think || solo.sign || solo.scale || solo.belly || solo.path || FULL_FIGURE.has(POSE_ALIAS[String(solo.pose)] ?? String(solo.pose)) || HANDS_ON.has(POSE_ALIAS[String(solo.pose)] ?? String(solo.pose)));   // él, con algo al lado que no está tocando: su cara, de medio cuerpo
       if (mine1 && soloRig && closeOn(c, soloRig, CLOSE_ONE)) onStar = true;
       if (!onStar) {
       const free = has("cel_look") && !stay && !wide && !crowd && !naming && (!handy || (!punch && (near1 || (again && known)))) && !fxKind && !smash && !drop && !ride && !touched && !exOn && ![hero, person2].some((q) => q && (q.take || q.think || q.sign || q.scale || q.belly || q.path || FULL_FIGURE.has(POSE_ALIAS[String(q.pose)] ?? String(q.pose))));
@@ -6329,7 +6329,8 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ phone, titleRows = 2, seatSaid, ag
       const z = z0 && !pair && me === e3.root && heldObj && hero?.newProp ? zoomSeeing(c, me, heldObj, z0) : z0;   // lo que acaba de coger se tiene que ver
       const done = z ? closeOn(c, me!, z) : free && pair && (punch && again || closeOnTwo(c, e3.root, e2!.root, punch ? 1.45 : AGAIN_TWO));   // si ya venía de cerca y no cabe uno solo, el corte abre al plano general
       if (!done && punch && !told) punchIn(c, cast, PERSON_M * (hero?.scale && hero.scale < 0.75 ? hero.scale : giantFrame(hero))); } }   // corte de relleno = plano medio (con rótulos de franja también: lo decide InfoScene.bandOnly)
-    if (plainShot && !punch && !onStar && has("cel_look") && cast.length === 1 && w1 && stars.length) { const q = starFor(stars, named ?? "", { held: String(hero?.prop ?? "") }) ?? (HANDS_ON.has(POSE_ALIAS[String(hero?.pose)] ?? String(hero?.pose)) && stars.length === 1 ? stars[0] : null), L = q ? [q] : starsNamed(stars, named ?? ""); STAR_B.makeEmpty(); L.forEach((s) => STAR_B.union(STAR_ONE.copy(s.box).translate(s.obj.position))); if (L.length) fitBeside(c, w1, STAR_B); }   // el plano general, con lo que nombra la frase entero
+    const beside = () => { if (!w1) return; const q = starFor(stars, named ?? "", { held: String(hero?.prop ?? "") }) ?? (HANDS_ON.has(POSE_ALIAS[String(hero?.pose)] ?? String(hero?.pose)) && stars.length === 1 ? stars[0] : null), L = q ? [q] : stars.filter((s) => s.text || starsTold([s], named ?? "")); STAR_B.makeEmpty(); L.forEach((s) => STAR_B.union(STAR_ONE.copy(s.box).translate(s.obj.position))); if (L.length) fitBeside(c, w1, STAR_B); };
+    const seeBeside = plainShot && !onStar && (!punch || readsBeside) && has("cel_look") && cast.length === 1 && !!w1 && stars.length > 0; if (seeBeside) beside();   // el plano general, con lo que nombra la frase (y los letreros) entero
     if (move === "face" && !insert && !stF && !stS && cast.length === 1) { const r = w1 ? e3.root : e2?.root; if (r?.visible) centerHead(c, r); }
     if (vista && vista < 1 && !insert && !stF && cast.length) punchIn(c, cast, 0.7, 1 / vista);   // algo bajito se enseña de cerca
     if (noCaptions() && !insert && !stF && !vista && !hero?.pole && !hero?.pov && move !== "prop" && cast.length && giantK(hero) <= 1) punchIn(c, cast, PERSON_M, NOCAP_K);   // sin subtítulos, el personaje ocupa el hueco de abajo
@@ -6383,7 +6384,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ phone, titleRows = 2, seatSaid, ag
       liveCamera(c, new THREE.Vector3(w2 && person2 ? (w1.X + w2.X) / 2 : w1.X, 1.5, w2 && person2 ? (w1.Z + w2.Z) / 2 : w1.Z), hero.bt, shot);
     // zoom de reacción (19-12-2026): con una reacción extrema la cámara se acerca de golpe a su cara y se queda ahí
     if (hero && w1 && !insert && !stF && !hero.pov && REACT_ZOOM.has(String(hero.take))) {
-      const k = 0.24 * Math.min(1, hero.bt / 0.1); c.position.lerp(new THREE.Vector3(w1.X, 1.55, w1.Z), k); c.updateMatrixWorld();
+      const k = 0.24 * Math.min(1, hero.bt / 0.1); c.position.lerp(new THREE.Vector3(w1.X, 1.55, w1.Z), k); c.updateMatrixWorld(); if (seeBeside) beside();
     }
     // los signos, al final del todo: con la cámara que se acerca de golpe en una reacción, el corazón ya colocado se salía por el borde (26-12-2026)
     const others = w1 && !insert ? otherFaces(b.s, e3.root) : []; ema.fit(c, w1 ? new THREE.Vector3(w1.X, 1.5, w1.Z) : null, others, w1 ? headWorld(e3.root)?.x : undefined); (stream as { fit?: (c: THREE.Camera, f: THREE.Vector3[]) => void } | null)?.fit?.(c, others);

@@ -19,8 +19,17 @@ console.log(JSON.stringify({ moon: !!NM.starFor(cat, "THE MOON"), she: !!NM.star
     assert d["moon"] and d["she"] and not d["you"] and d["his"] == [True, True, True, False, False, False, False], d
     assert d["three"] == d["all"] == 2 and d["cable"] and "plug" in d["plug"][0], d
     toon = read("Toon3D.tsx")
-    assert 'star = (punch || (again && !hisDoing(named ?? "") && !HANDS_ON.has(' in toon and "const stay = !onStar && again && !punch && calm" in toon and 'has("cel_look") && !stay && !wide' in toon
+    assert 'star = !busy && (punch || (again && !hisDoing(named ?? ""))) && calm' in toon and "const stay = !onStar && again && !punch && calm" in toon and 'has("cel_look") && !stay && !wide' in toon
     assert "sweat.update(false, null, t); stream?.update(false, null, t); dizzy.update(false, null, t);" in toon   # quien no sale en el plano no deja sus gotas en el borde
+
+
+@needs_node
+def test_un_letrero_a_su_lado_no_sale_cortado():
+    """«WORTH $9,000,000» con el cartel de «se vende» a su lado: se leía «FOR SAL». Si la frase dice lo que pone, el corte va al cartel; si no, el plano no se cierra."""
+    d = _node(SETUP + """const p = stars("pulprice"), c = stars("catmoon"); console.log(JSON.stringify({ price: !!NM.starFor(p, "WORTH $9,000,000"), sale: !!NM.starFor(p, "IT IS FOR SALE"), other: !!NM.starFor(p, "YOU CRY WITH THIS"), read: [NM.starsRead(p), NM.starsRead(c)], text: p[0].text }));""")
+    assert d == {"price": True, "sale": True, "other": False, "read": [True, False], "text": "FOR SALE $9,000,000"}, d
+    toon = read("Toon3D.tsx")
+    assert "(busy || starsTold(stars, named ?? \"\") || readsBeside)" in toon and toon.count("if (seeBeside) beside();") == 2   # y otra vez cuando la cámara se acerca de golpe
 
 
 @needs_node

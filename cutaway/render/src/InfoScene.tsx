@@ -158,11 +158,11 @@ export function sideSpot(at: { x: number; y: number; h: number } | null | undefi
   const left = at.x > SW / 2 + 30, gap = 0.2 * at.h + halfW + 14;
   return { x: left ? Math.max(halfW + 14, Math.min(at.x - gap, SW / 2 - halfW)) : Math.min(SW - halfW - 14, Math.max(at.x + gap, SW / 2 + halfW)), left };
 }
-/** «TO BE CONTINUED» con flecha que entra desde la izquierda (el mundo ya está congelado en sepia). */
-const ToBeContinued: React.FC<{ bt: number }> = ({ bt }) => {
-  const k = EASE.out(clamp(bt / 0.3));
+/** «TO BE CONTINUED» con su flecha (el mundo ya está congelado en sepia). Va por el lado que él deja libre: le cruzaba las piernas (26-12-2026, pendiente desde el 23). `at`: dónde está él en pantalla. */
+const ToBeContinued: React.FC<{ bt: number; at?: { x: number } | null }> = ({ bt, at }) => {
+  const k = EASE.out(clamp(bt / 0.3)), left = (at?.x ?? SW) > SW / 2 + 70, z = 0.78, x = left ? -470 + 500 * k : SW + 20 - (SW + 20 - (SW - 30 - 560 * z)) * k;
   return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}>
-    <g transform={`translate(${-560 + 620 * k},1322)`}>{/* encima del subtítulo (25-12-2026: se pisaban) */}
+    <g transform={`translate(${x},1316) scale(${z})`}>{/* encima del subtítulo (25-12-2026: se pisaban) */}
       <path d="M 0 -62 L 470 -62 L 470 -96 L 560 0 L 470 96 L 470 62 L 0 62 Z" fill="#f2e6c8" stroke="#3a2a14" strokeWidth={10} strokeLinejoin="round" />
       <text x={240} y={-4} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={46} fill="#3a2a14">TO BE</text>
       <text x={240} y={42} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={46} fill="#3a2a14">CONTINUED</text>
@@ -1326,7 +1326,7 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
     {in3d && (cur.b as { lines?: string }).lines ? <MangaLines kind={(cur.b as { lines?: string }).lines!} t={t} /> : null}
     {in3d && (cur.b as { dream?: boolean }).dream ? <DreamFrame t={t} /> : null}
     {in3d && (cur.b as { grade?: string }).grade === "oldfilm" ? <OldFilm t={t} /> : null}
-    {tbc && bt >= 0.35 ? <ToBeContinued bt={bt - 0.35} /> : null}
+    {tbc && bt >= 0.35 ? <ToBeContinued bt={bt - 0.35} at={hero ? personOnSet(cur.bg, worldT, hero.fx, personSize(cur.gr), shot?.k ?? k) : null} /> : null}
     {in3d && (cur.b as { news?: string }).news ? <Newspaper text={(cur.b as { news?: string }).news!} bt={bt} /> : null}
     {in3d && (cur.b as { achievement?: string }).achievement ? <Achievement text={(cur.b as { achievement?: string }).achievement!} bt={bt} /> : null}
     {in3d && (cur.b as { receipt?: [string, string][] }).receipt ? <Receipt items={(cur.b as { receipt?: [string, string][] }).receipt!} bt={bt} /> : null}
