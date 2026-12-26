@@ -41,8 +41,8 @@ El golpe en el cuerpo (`thump`, `thud`) era una caja de ritmos, siempre igual y 
 Nuevos, para `snd` en una pieza del sitio y para «se oye lo que se dice»: `cow`, `pig`, `sheep`, `rooster`, `hen`, `crow`, `frog`, `fly`, `baby`, `sneeze`, `cough`, `flush`, `typing`, `train`, `chainsaw`, `saw`,
 `fireworks`, `toothbrush`, `church_bell`, `ring_clock`, `applause`, `coins`, `clink_cup`, `heart`, `whistle_up`, `snort`, `pen`, `door_big`, `knock` (casi todos por encima de 0,6).
 
-Siguen flojos (no se reconocen solos; no apoyar un gag solo en ellos): el público gritando (`screams`), la sartén (`sizzle`), las gaviotas (`gulls`), la impresora (`printer`), la puerta que tiembla (`rattle`), la cerilla (`strike`), la tapa
-del cubo (`lid`).
+Siguen flojos (no se reconocen solos; no apoyar un gag solo en ellos): el público gritando (`screams`), las gaviotas (`gulls`), la impresora (`printer`), la puerta que tiembla (`rattle`) y la cerilla (`strike`). La sartén (`sizzle`) y la
+tapa del cubo (`lid`) son ya grabaciones, y `pills` es el bote de pastillas.
 
 **A ciegas** (Gemini, solo la pista de efectos de siete vídeos ya publicados, sin saber cuál es cuál y en los dos órdenes; tres tandas, 24 notas cada uno): los de antes 6,0 de media; los de ahora, 7,3. En la mezcla
 completa, empate: la voz y la música mandan más que los efectos. Para repetirlo: `python3 -m cutaway.engine.oido --ab-fx antes.mp3 ahora.mp3` (con `antes.txt` al lado, lo que se dice y cuándo).

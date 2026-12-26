@@ -92,6 +92,9 @@ TAKES: dict[str, list[list[tuple]]] = {
     "hose": [[S(WAT + "loop_water_03.ogg")]],
     "drag": [[S(BB + "Metal Lid 4.wav", 0, 9, 0.75), S(BB + "Plastic Clatter 4.wav", 0, 9, 0.55, 0.0, 0.6)]],
     "paper_loop": [[S(CUT + "Paper Scraps.wav")]],
+    "lid": [[S("75-cc0-breaking-falling-hit-sfx/bfh1_metal_falling_01.ogg")], [S("75-cc0-breaking-falling-hit-sfx/bfh1_metal_falling_01.ogg", 0, 9, 0.9)]],   # la tapa del cubo, que cae y bota
+    "sizzle": [[S("4-164661-A-12.wav")]],
+    "pills": [[S("bb - Pill Bottles (Jun 2021)/Prescription - Roll 1.wav")], [S("bb - Pill Bottles (Jun 2021)/Prescription - Roll 2.wav")]],
     "bubbles": [[S(WAT + "loop_bubbles_1.ogg")], [S(WAT + "loop_bubbles_02.ogg")]],
 }
 

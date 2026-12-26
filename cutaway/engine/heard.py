@@ -75,6 +75,8 @@ RULES: list[tuple] = [
     (r"\b(?P<k>chainsaws?)\b", "chainsaw", 0.24, LAST),
     (r"\b(?:saws?|sawed|sawing) (?:it|the|a|your|his|her) (?P<k>\w+)", "saw", 0.28, HIT),
     (r"\b(?P<k>hammers?|hammered|hammering)\b", "hammer", 0.36, HIT),
+    (r"\b(?P<k>pills?|vitamins?|melatonin|aspirin)\b(?! (?:to swallow))", "pills", 0.3, LAST),
+    (r"\b(?P<k>sizzl(?:e|es|ed|ing)|(?:bacon|steaks?|burgers?) on the grill)\b|\b(?:fry|fries|fried|frying|grills?|grilled|grilling) (?:the|a|some|your|his|her|my) (?:\w+ )?(?P<k2>bacon|eggs?|steaks?|burgers?|fish|turkey|chicken)\b", "sizzle", 0.22, LAST, 1.6),
     (r"\b(?P<k>fireworks?)\b", "fireworks", 0.32, LAST),
     (r"\b(?P<k>zips?|zipped|zipper|unzips?)\b", "zipper", 0.34, HIT),
     (r"\b(?P<k>rips?|ripped|tears|tore) (?:it|the|up|your|his|her|open|off)\b", "rip", 0.34, HIT),
