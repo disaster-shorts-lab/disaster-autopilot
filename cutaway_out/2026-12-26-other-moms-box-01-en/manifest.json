@@ -1,0 +1,110 @@
+{
+  "episode_id": "2026-12-26-other-moms-box-01-en",
+  "title": "Your Mom Found Another Mom's Tupperware (Part 2)",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.98,
+  "duration_s": 53.17,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 5.2
+    },
+    {
+      "id": "s2",
+      "start_s": 5.2,
+      "seconds": 5.3
+    },
+    {
+      "id": "s3",
+      "start_s": 10.5,
+      "seconds": 4.13
+    },
+    {
+      "id": "s4",
+      "start_s": 14.63,
+      "seconds": 6.9
+    },
+    {
+      "id": "s5",
+      "start_s": 21.53,
+      "seconds": 1.63
+    },
+    {
+      "id": "s6",
+      "start_s": 23.17,
+      "seconds": 4.73
+    },
+    {
+      "id": "s7",
+      "start_s": 27.9,
+      "seconds": 2.8
+    },
+    {
+      "id": "s8",
+      "start_s": 30.7,
+      "seconds": 3.9
+    },
+    {
+      "id": "s9",
+      "start_s": 34.6,
+      "seconds": 1.87
+    },
+    {
+      "id": "s10",
+      "start_s": 36.47,
+      "seconds": 2.73
+    },
+    {
+      "id": "s11",
+      "start_s": 39.2,
+      "seconds": 3.73
+    },
+    {
+      "id": "s12",
+      "start_s": 42.93,
+      "seconds": 2.63
+    },
+    {
+      "id": "s13",
+      "start_s": 45.57,
+      "seconds": 2.23
+    },
+    {
+      "id": "s14",
+      "start_s": 47.8,
+      "seconds": 5.37
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 28.4,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 97.6,
+      "local_moving_pct": 97.2,
+      "dead_pct": 2.4,
+      "longest_dead_s": 0.2,
+      "moving_area_pct": 24.4,
+      "composition_change_s": 1.4,
+      "hard_cuts": 11
+    },
+    "duration_s": 53.17,
+    "lufs": -14.1,
+    "size_mb": 57.0
+  },
+  "commit": "c77eff4214b005a53155fcc7277c8dbcc5577e21",
+  "audio_sync": {
+    "cuts": 13,
+    "on_beat_pct": 69.2,
+    "median_offset_ms": 66
+  }
+}
