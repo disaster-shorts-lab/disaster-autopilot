@@ -693,3 +693,27 @@ Los doce guiones del día, frase a frase y de cerca, con el motor de esa noche. 
 - **¿Se entiende cada palabra?** `python3 scripts/dev/entiende.py voz.wav mezcla.wav [ruido]` pasa un reconocedor de voz por las dos y dice
   qué palabra se pierde en la mezcla. Medido en siete vídeos (casi mil palabras): se entienden igual que con la voz sola.
 - **Guion en ocho tiempos** (`exp.format: "eight_beats"`, solo en pruebas): tabla y control en `cutaway/EPISODE_FORMAT.md`.
+
+## 29. Que dos vídeos no parezcan el mismo sitio (26-12-2026, tarde, Luis: «hay que seguir las mejoras visuales»; automático)
+
+Repaso de los 12 vídeos del día, plano a plano: la misma zapatería verde en ocho, el mismo globo en casi todos los cielos, las mismas dos franjas
+de sol en todas las paredes y el cuarto de abajo de cada plano vacío. Todo esto lo pone el motor; al escribir un guion no hay que hacer nada.
+
+- **Cada vídeo, su barrio** (`Town.ts`; `town` sale del `episode_id`): las fachadas y las casas de colores de catálogo son solo un puesto en la
+  calle; qué tienda es, su remate, su toldo y lo que saca a la acera lo decide el vídeo, igual en todos sus planos. Un rótulo (`text`) o un color
+  que no sea de catálogo se respetan: si la historia necesita UNA tienda concreta, ponle su rótulo.
+- **Algo del sitio por delante** (`Fore.ts`): una pieza en la esquina de abajo que esté libre, en sombra lavanda. Sale de la descripción del
+  sitio: escribe la `desc` diciendo dónde es. No sale en detalle, de cerca, andando, tumbado ni con `cam`.
+- **La luz de la pared** (`Paint.wallLight`): franjas, ventana de cuatro o seis cristales o persiana donde entra el sol; focos del techo donde no
+  hay ventanas (tiendas, bares, sótanos); al atardecer naranja, y de noche, la luna. «blinds» en la `desc` pone persiana.
+- **Lo que cruza el cielo** (`SkyGuests.ts`): globo, dos globos, dirigible, avioneta con pancarta, cometa, parapente, avión con estela, patos… o nada.
+- **La gente de los grupos lleva el mismo dibujo que los protagonistas** (sombra limpia, línea gorda) y de noche no se queda gris. La línea de dentro
+  que iba pegada al contorno (el pelo) ya no se repasa.
+- **Camas** (`Bedding.ts`): colcha a cuadros, a rayas o de lunares que cae en pliegues, embozo, almohadas con sus picos y el bulto de quien está
+  dentro, con los pies. Toda cama nueva se viste con `quilt`, `fold` y `pillow`, nunca con cajas.
+- **Empujar es llevarlo delante** (`Push.ts`): `"ride": "push_cart|push_mower|push_stroller|push_barrow|push_dolly|push_bin"` en la mascota
+  (también en el acompañante). Con `pose: "walk"` o `"run"` anda con ello; quieto, lo agarra. `"ride": "cart"` es ir metido DENTRO; si la frase
+  dice «push», el motor lo pone delante solo. El validador lo pide desde el 28-12 cuando la frase empuja un carro, corta el césped, etc.
+- **Para programar:** lo que es de todo el plano (qué pieza va delante, dónde queda el globo) se coloca con `PRE_CAM`, la cámara del plano antes de
+  su vaivén, sus temblores y sus acercamientos, y con un hueco fijo por persona (`Fore.standRect`), nunca con su postura: el vídeo se dibuja en
+  varias máquinas y cada una empieza por un fotograma distinto.

@@ -76,12 +76,12 @@ export function bedTuck(k: O, g: O, w: number, c: number, top: number, head: num
   g.userData.tuck = { g: q, bed: g, sheet: sh, quilt: m, top, hip: TUCK.hip }; return q;
 }
 /** La colcha de esa cama: el mismo dibujo para la tela y para el bulto de quien se mete dentro. */
-const quiltOf = (w: number, c: number, top = 0.63) => ({ w: w + 0.02, z0: -0.36, z1: 1.03, y0: top, y1: top, low: 0.31, c, band: [0.44, 0.86] as [number, number] });
+const quiltOf = (w: number, c: number, top = 0.63) => ({ w: w - 0.16, z0: -0.36, z1: 0.95, y0: top, y1: top, low: 0.31, c, band: [0.44, 0.86] as [number, number] });
 /** Cama: cabecero en arco con sus paneles, almohadas mullidas, embozo vuelto, colcha que cae en pliegues y manta a los pies. */
 export function bed(k: O, g: O, w: number, fr: number, c: number) {
   const dk = tint(fr, 0.8), W = w + 0.1, H = W / 2; k.box(W, 0.26, 2.08, fr, 0, 0.24, 0, 0.03, g); for (const a of [-1, 1]) for (const b of [-1, 1]) turn(k, g, [[0, 0], [0.035, 0], [0.055, 0.06], [0.05, 0.13], [0, 0.13]], dk, a * (H - 0.09), 0, b * 0.94, 14, 0.014);
   cut(k, g, [[-H, 0.12], [H, 0.12], [H, 0.92], [H * 0.72, 1.0], [H * 0.34, 1.16], [-H * 0.34, 1.16], [-H * 0.72, 1.0], [-H, 0.92]], 0.09, fr, 0, 0, -1.07, 0.03, 0.03); for (const s of [-1, 1]) { cut(k, g, [[-H * 0.4, 0], [H * 0.4, 0], [H * 0.4, s > 0 ? 0.24 : 0.36], [-H * 0.4, s > 0 ? 0.36 : 0.24]], 0.02, dk, s * H * 0.47, 0.66, -1.02, 0.006, 0.01); k.ball(0.06, fr, s * (H - 0.02), 0.97, -1.07, g); }
-  k.box(w, 0.2, 2.0, WHITE, 0, 0.45, 0.0, 0.06, g); const Y = quilt(k, g, quiltOf(w, c)); fold(k, g, w, -0.3, Y);
+  k.box(w, 0.2, 2.0, WHITE, 0, 0.45, 0.0, 0.06, g); const Y = quilt(k, g, quiltOf(w, c)); fold(k, g, w - 0.2, -0.3, Y);
   for (const s of [-1, 1]) { const p = k.group(s * w * 0.245, 0.655, -0.72, g); p.rotation.set(-PI / 2 + 0.34, 0, s * 0.05); pillow(k, p, w * 0.46, 0.42, 0.2); }
   bedTuck(k, g, w, c, 0.63, -0.84, quiltOf(w, c));
 }
