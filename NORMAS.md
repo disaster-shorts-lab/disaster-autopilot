@@ -102,7 +102,8 @@ Registro de mejoras y su estado: documento «Registro de mejoras» del proyecto 
   Quien come sin `prop` prueba lo que lleva el otro personaje (muslo del pavo, galleta del plato).
 - **Coger algo:** `pose: grab` con `prop` es agacharse y recogerlo del suelo: el objeto está en el suelo a su lado desde el primer
   fotograma y sube con la mano. Úsalo cuando la frase diga que lo coge, lo encuentra o lo recoge. Lo grande (caja, pavo,
-  regalo, trofeo) lo recoge con las dos manos, y con alguien al lado se lo quita de las manos en vez de cogerlo del suelo (§27).
+  regalo, almohada) lo recoge con las dos manos, y con alguien al lado se lo quita de las manos en vez de cogerlo del suelo. Lo que
+  nadie recogería del suelo (comida, bebida, un micro, un trofeo) lo saca de detrás de la espalda, como en los dibujos (§27).
 - **Plano corto del objeto:** `cam: "prop"` acerca la cámara a lo que lleva en la mano (se ven el objeto, la mano y el pecho). Además,
   en los cortes de relleno el motor lo hace solo cuando la frase nombra el objeto. Para objetos del decorado sigue siendo `insert`.
 - **El objeto reacciona:** con `recoil`, `scream`, `panic`, `jump`, `fall` o `cover` lo que lleva da un bote y se ladea; corriendo, se bambolea.
@@ -647,6 +648,9 @@ Los doce guiones del día, frase a frase y de cerca, con el motor de esa noche. 
   alarga; la hamburguesa, el móvil o el regalo que lleva, no: antes se estiraban con él hasta la mitad más.
 - **Lo que está en el suelo no se mueve** hasta que lo agarra, y lo que se le cae se queda donde cayó. Descansa sobre su base, ni hundido
   ni flotando, y la mano llega hasta él sea alto o bajo (`Hold2.restHeight`).
+- **De dónde sale lo que coge** (`pose: grab`; sale solo, por el objeto): del suelo, lo que se deja o se cae al suelo (bolsas, cajas, ropa,
+  cartas, dinero, el móvil, herramientas de jardín; lista `Hold2.FROM_FLOOR`, la misma en `foley.py`); de detrás de la espalda, con su
+  «pop», todo lo demás: antes el perrito caliente y el micro los recogía del suelo. Un objeto nuevo que se recoja del suelo va a esa lista.
 - **Lo que cae al agua salpica** (`Splash.splashUp`): corona de agua y gotas de distinto tamaño, cada una por su lado. Nada de bolitas en
   fila. Úsalo en cualquier pieza nueva con agua.
 - **La linterna alumbra hacia donde va** quien la lleva andando o corriendo, y el haz se apaga a lo lejos y al girarse hacia la cámara
