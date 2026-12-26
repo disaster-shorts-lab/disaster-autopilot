@@ -298,3 +298,4 @@ vídeo por bueno, repasar la lista entera.
 | 26-12 | El fondo de un lago seco, con suelo de tablas (en la descripción ponía «a dock») | El suelo lo dice la primera parte de la descripción, hasta la coma |
 | 26-12 | «YOU TAKE HIS WALLET» y no cogía nada que se viera | `grab` también saca lo que nombra la frase |
 | 26-12 | «THE MAILMAN HAD IT» y salía su padre con los tirantes de siempre | `engine/roles.py`: el gorro del oficio que dice la frase |
+| 26-12 | De noche, medio respaldo del sofá y medio cojín grises: el borde de la penumbra les cruzaba por en medio | La penumbra entera solo en paredes, techo y suelo (`Paint.nightRoom`) |

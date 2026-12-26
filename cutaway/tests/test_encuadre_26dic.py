@@ -108,3 +108,10 @@ def test_elige_a_o_b():
     x = hits({"at": 0.0, "choice": ["CALL MOM", "RUN"]}); sr = sfx2.S.SR
     for j in range(3):
         a = int((t0 + step * j) * sr); assert np.abs(x[a:a + int(0.03 * sr)]).max() > 1.5 * np.abs(x[a - int(0.03 * sr):a - 10]).max() + 1e-4, j   # el clic, cuando cambia el número
+
+
+def test_de_noche_el_sofa_no_cambia_de_color_a_la_mitad():
+    """El escalón de la penumbra cruzaba el respaldo del sofá y medio cojín: una mancha gris. La penumbra entera es solo de paredes, techo y suelo."""
+    paint = read("Paint.ts"); i = paint.index("vec3 nightRoom("); body = paint[i:paint.index("vec3 gouache(", i)]
+    keep = "p0.z > roomLimits.x + 0.05 && abs(p0.x) < roomLimits.z - 0.32"
+    assert keep in body and body.index(keep) > body.index("b = max(b, cb);") and body.index(keep) < body.index("float lu =")   # después de las lámparas y antes de apagar el color
