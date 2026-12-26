@@ -1,0 +1,20 @@
+{
+  "episode_id": "2026-12-26-what-day-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2fa11d6a8dfd2bf72ed194",
+      "cover_s": 21.97
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2fa11e6a8dfd2bf72ed1bf",
+      "cover_s": 21.97
+    }
+  },
+  "due_at": "2026-12-26T12:57:26.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798283547/mayday/episodes/2026-12-26-what-day-01-en/d5086b7121d314ca572c.mp4"
+}
