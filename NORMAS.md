@@ -592,3 +592,14 @@ Los doce guiones del día, frase a frase y de cerca, con el motor de esa noche. 
   que había. Se coge a la altura del pecho, con la pantalla de cara al público. Para contar QUIÉN llama o QUÉ mensaje llega, el plano de cerca (`"phone": {…}`, §19).
 - **La punzada de la espalda suena** (`twinge`, foley.py) y cae en la palabra fuerte: los sonidos de los gestos que van en hora con la voz usan la misma cuenta que el dibujo (`foley.on_voice` = `Natural.onVoice`).
 
+## 24. Se ve lo que se dice, también en el segundo plano (26-12-2026, repaso de otros trece guiones)
+
+- **El corte va a lo que nombra la frase.** Dos frases seguidas en el mismo sitio: la segunda ya no se cierra siempre sobre él. Si nombra lo que tiene al lado («THE MOON», «NOT THE MOON», «SHE THINKS ABOUT IT»), el plano es de
+  eso; si lo hace él («YOU TAPE IT») o está tocándolo, plano abierto con los dos (`Named.starFor`, `hisDoing`). Para que funcione, lo que protagoniza el gag va en el sitio con `near`, y la frase lo llama por su nombre.
+- **Lo que nombra la frase cabe entero** también en el plano general (`Framing.fitBeside`): la imagen se corre y, si hace falta, se abre un poco.
+- **Al lado es al lado en todos los ángulos** (`Beat.skew`): lo que va con `near` ya no se separa ni se esconde detrás de él cuando la cámara mira de lado. No hace falta calcularlo a mano.
+- **Empujar y tirar, tocando**: con una pieza que lleve `grip` (la puerta de la cafetería, el enchufe) las palmas llegan. Una pieza nueva que se empuje o de la que se tire lleva su `grip` (metros desde él hasta donde pone las manos).
+- **Coger algo enseña lo que coge** (`pose: "grab"`): si la frase lo nombra (cartera, cartas, paquete…), sale solo.
+- Un sitio que **no es una habitación** (bodega de avión, celda, cueva, túnel, furgón) no lleva cuadros ni reloj: que la descripción empiece por lo que es («the dark cargo hold…») y deje lo demás para después de la coma.
+- `sweater`: jersey normal (el de tres mangas es `three_sweater`, solo si la historia va de eso).
+

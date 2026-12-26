@@ -289,3 +289,11 @@ vídeo por bueno, repasar la lista entera.
 | 26-12 | Óvalos rojos, blancos y amarillos de un palmo en el asfalto de todas las calles («chapitas y papelitos») | hojas (`Dressing.foreGround`) |
 | 26-12 | «You forgot your jacket» y su madre le tendía un jersey de Navidad de tres mangas: no había abrigo | `jacket` y otros 22 objetos de mano (`Props28.ts`) |
 | 26-12 | «Your phone rings», «your card is declined» y «you google it» con el móvil en la mano: siempre los mismos globos de mensajes, a la cadera y mudo | La frase elige la pantalla (`phone.in_hand`, `PhoneArt.ts`), a la altura del pecho y con su sonido; `test_movil_26dic.py` |
+| 26-12 | «THE MOON» sin luna, «SHE PUSHES YOUR CAR» sin coche, «THE TV» sin tele: en la segunda frase en el mismo sitio la cámara se cerraba siempre sobre él | Va a lo que nombra la frase (`starFor` también en `again`); si lo hace él, plano abierto. `test_encuadre_26dic.py` |
+| 26-12 | «THREE GRANDMAS» y solo se veía una; «YOU PULL IT OUT» y el enchufe a metro y medio: con la cámara de lado, lo que iba a su lado se corría | `Beat.skew`: se corrige lo que se desvía la mirada en cada plano |
+| 26-12 | Empujaba la puerta sin tocarla (le faltaban 25 cm) | Con `grip`, las palmas llegan al punto de agarre (`Gestures.DUO.shove`) |
+| 26-12 | «SHE BUYS A SIGN» y el letrero salía cortado por el borde | `fitBeside`: lo que nombra la frase entra entero en el plano general |
+| 26-12 | Gotas de sudor flotando en el borde de un plano en el que él no salía | De quien no sale en el plano no se pintan gotas, corazones ni estrellas |
+| 26-12 | Un cuadro de frutas y un reloj de pared en la bodega de un avión | `WallLife.nowhere`: donde no es una habitación no cuelga nada |
+| 26-12 | El fondo de un lago seco, con suelo de tablas (en la descripción ponía «a dock») | El suelo lo dice la primera parte de la descripción, hasta la coma |
+| 26-12 | «YOU TAKE HIS WALLET» y no cogía nada que se viera | `grab` también saca lo que nombra la frase |

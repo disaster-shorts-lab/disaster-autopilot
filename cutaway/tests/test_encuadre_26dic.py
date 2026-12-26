@@ -1,0 +1,67 @@
+"""Se ve lo que se dice (26-12-2026, repaso de otros trece guiones): en la segunda frase en el mismo sitio la cámara se cerraba siempre sobre él y dejaba fuera lo que se
+estaba nombrando («THE MOON» sin luna); lo que lleva a su lado se separaba medio metro largo con la cámara de lado, y empujaba y tiraba sin tocar."""
+import json
+import re
+from pathlib import Path
+
+from cutaway.tests.test_grupos_25dic import _node, needs_node
+
+SRC = Path(__file__).resolve().parents[1] / "render" / "src"
+read = lambda n: (SRC / n).read_text(encoding="utf-8")
+SETUP = 'const set = (n) => { const b = R.SETS["toon_" + n](); b.s.updateMatrixWorld(true); return b; }, stars = (n) => NM.starsOf(set(n).s);\n'
+
+
+@needs_node
+def test_el_segundo_plano_va_a_lo_que_nombra_la_frase():
+    d = _node(SETUP + """const cat = stars("catmoon"), por = stars("gtvporch"), plug = stars("gtvplug");
+console.log(JSON.stringify({ moon: !!NM.starFor(cat, "THE MOON"), she: !!NM.starFor(cat, "SHE THINKS ABOUT IT"), you: !!NM.starFor(cat, "ON YOUR KNEES"), his: ["You tape everything", "and then you push it", "You're a genius", "The moon", "She pushes your car", "Your car", "Not the moon"].map(NM.hisDoing),
+  three: NM.starsNamed(por, "THREE GRANDMAS").length, all: por.length, plug: plug.map((s) => s.words), cable: !!NM.starFor(plug, "THE BIG PLUG") }));""")
+    assert d["moon"] and d["she"] and not d["you"] and d["his"] == [True, True, True, False, False, False, False], d
+    assert d["three"] == d["all"] == 2 and d["cable"] and "plug" in d["plug"][0], d
+    toon = read("Toon3D.tsx")
+    assert 'star = (punch || (again && !hisDoing(named ?? "") && !HANDS_ON.has(' in toon and "const stay = !onStar && again && !punch && calm" in toon and 'has("cel_look") && !stay && !wide' in toon
+    assert "sweat.update(false, null, t); stream?.update(false, null, t); dizzy.update(false, null, t);" in toon   # quien no sale en el plano no deja sus gotas en el borde
+
+
+@needs_node
+def test_lo_que_nombra_cabe_entero_en_el_plano_general():
+    d = _node("""const cam = () => { const c = new THREE.PerspectiveCamera(34, 9 / 16, 0.1, 100); c.position.set(0, 1.6, 8); c.lookAt(0, 1.2, 0); c.updateMatrixWorld(); return c; }, X = (c, x) => new THREE.Vector3(x, 1.2, 0).project(c).x, Y = (c) => new THREE.Vector3(-0.35, 0, 0).project(c).y;
+const run = (x0, x1) => { const c = cam(), y0 = Y(c), did = F.fitBeside(c, { X: -0.35, Z: 0 }, new THREE.Box3(new THREE.Vector3(x0, 0.6, 0), new THREE.Vector3(x1, 1.8, 0))); return { did, left: X(c, -0.79), right: X(c, 0.09), a: X(c, x0), b: X(c, x1), feet: Y(c) - y0 }; };
+console.log(JSON.stringify({ in: run(0.1, 0.6), cut: run(0.9, 1.6), wide: run(0.6, 3.4), other: run(-1.7, -1.1) }));""")
+    assert not d["in"]["did"]
+    for k in ("cut", "other"): assert d[k]["did"] and d[k]["a"] > -0.96 and d[k]["b"] < 0.96 and d[k]["left"] > -0.96 and d[k]["right"] < 0.96, (k, d[k])
+    assert d["wide"]["did"] and d["wide"]["left"] > -0.96 and d["wide"]["b"] < 1.75 and abs(d["wide"]["feet"]) < 1e-6, d["wide"]   # si no caben, él no se sale y los pies no se mueven
+
+
+@needs_node
+def test_lo_que_tiene_al_lado_sigue_al_lado_con_la_camara_de_lado():
+    """El enchufe a metro y medio de sus manos y una abuela tapada por él: con la cámara de lado, lo que está más atrás se corría."""
+    d = _node(SETUP + """const gap = (n, i, fix) => [0, 1, 2, 3].map((shot) => { const b = set(n), name = "toon_" + n, w = R.personWorld(name, 0.42, 0.33, 0, shot), c = new THREE.PerspectiveCamera(30, 9 / 16, 0.1, 900); R.poseCamera(c, R.camDef(name), 0, 0, shot, MOD.K.INDOOR_OF?.(name)); c.updateMatrixWorld();
+  Object.assign(MOD.B.BEAT, { on: true, x: w.X, z: w.Z, bt: 1, close: 1, skew: fix ? MOD.T.lookSkew(name, shot) : 0, insert: false }); b.ups.forEach((u) => { if (u.near) u(1); }); const q = b.s.children.filter((o) => typeof o.userData.nearX === "number")[i], P = (x, z) => new THREE.Vector3(x, 1.2, z).project(c).x, r = P(q.position.x, q.position.z) - P(w.X, w.Z); MOD.B.BEAT.on = false; MOD.B.BEAT.skew = 0; return r; });
+console.log(JSON.stringify({ was: gap("gtvporch", 2, false), now: gap("gtvporch", 2, true), plug: gap("gtvplug", 0, true) }));""", 'export * as B from "./Beat"; export * as K from "./KitSets"; export { lookSkew } from "./Toon3D"; export * as T from "./Toon3D";')
+    spread = lambda L: max(L) - min(L)
+    assert spread(d["was"]) > 0.35 and spread(d["now"]) < 0.16 and spread(d["plug"]) < 0.2, d
+    assert max(d["now"]) < -0.25, d   # la abuela de la izquierda, siempre a su izquierda
+
+
+@needs_node
+def test_empuja_y_tira_tocando():
+    d = _node("""const k = new R.Kit(); k.s = new THREE.Scene(); const e = R.buildRocco3D(k); e.root.visible = true; const at = (pose) => { e.pose({ fx: 0.5, mood: "angry", pose, bt: 1.2, from: "stand", pair: 1, gap: 0.74, wrap: 0 }, 1.2, 0, 0, 0); e.root.updateMatrixWorld(true); return Math.max(...e.root.userData.arms.map((A) => MOD.HW(A).x)); }; console.log(JSON.stringify({ shove: at("shove") }));""", 'export { handWorld as HW } from "./Gestures";')
+    assert d["shove"] > 0.62, d   # la puerta está a 0,74 m: las palmas llegan
+
+
+@needs_node
+def test_ni_cuadros_en_la_bodega_ni_tablas_en_el_barro():
+    P = {p["name"]: p for p in json.loads(read("kit_places.json"))["places"]}
+    d = _node("const T = %s; console.log(JSON.stringify(T.map(([n, t]) => [n, MOD.WL.nowhere(t), MOD.WL.roomKind(t)])));" % json.dumps([[n, f"{n} {P[n]['desc']}"] for n in ("lbshold", "vetwait", "waitingroom", "lbsgate", "bankvault", "saucelab", "police") if n in P]))
+    k = {n: (a, b) for n, a, b in d}
+    assert k["lbshold"][0] and k["bankvault"][0] and not any(k[n][0] for n in ("vetwait", "waitingroom", "lbsgate", "saucelab", "police")), k
+    assert k["vetwait"][1] == k["waitingroom"][1] == "clinic" and k["police"][1] == "police", k   # una pecera en la sala de espera no la convierte en pecera
+    kit = read("KitSets.ts"); assert 'String(p.desc ?? "").split(/[,:]/)[0]}`) && floorKind(' in kit   # «a dry lake, … a dock»: el suelo es el del lago
+
+
+@needs_node
+def test_lo_que_coge_se_ve():
+    d = _node('console.log(JSON.stringify([["grab", "YOU TAKE HIS WALLET"], ["grab", "YOU CHECK HIS MAIL"], ["grab", "YOU STEAL ONE PACKAGE"], ["grab", "YOU GRAB IT"], ["give", "SHE GIVES YOU A SWEATER"]].map(([p, s]) => MOD.FP.propFromText(p, s) ?? null)));', 'export * as FP from "./FoodProps";')
+    assert d == ["wallet", "letter", "parcel", None, "sweater"], d
+    assert re.search(r"\bsweater: t\(", read("HandThings.ts")) and '"sweater"' in read("Toon3D.tsx")

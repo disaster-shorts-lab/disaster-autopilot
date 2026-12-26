@@ -4,7 +4,7 @@
 // Todo depende de `t` (determinista). Earl pisa en pantalla y ≈ 1500 px: la cámara está ajustada para que ahí caiga el césped (z ≈ 2).
 import React, { useContext, useLayoutEffect, useMemo, useRef } from "react";
 import { buildCrowd, type CrowdView } from "./Crowd3D";
-import { howSeen, namedPieces, starFor, starsTold, starsOf, type Body, type Piece } from "./Named";
+import { hisDoing, howSeen, namedPieces, starFor, starsNamed, starsTold, starsOf, type Body, type Piece } from "./Named";
 import { clayArm, poseArm, strideArms, HAND_RIG } from "./ClayArms";
 import { ballTop, cartoonHand, HANDS, limb, pinHand, rings, type Grip } from "./Limbs";
 import { actEars, bushyTail, TUCKED } from "./Critter";
@@ -57,7 +57,7 @@ import { carryOffset, FALL_AT, FREE_HANDS, handTo, handWorld, HOP_W, JAB_T0, jab
 import { cornField } from "./Pieces";
 import { heady } from "./Kin";
 import type { SkySpec } from "./Sky";
-import { headOf, headSpot, frameCast, followIn, BIG, keepBrowsClear, keepHeadsBelowTitle, liftTexts, setWideFrame, punchIn, TITLE_CARD_SAFE_Y, OVERLAY_SAFE_Y, noCaptions, NOCAP_K, PUNCH, PUNCH_TWO, AGAIN_ONE, AGAIN_TWO, CLOSE_ONE, FULL_FIGURE, closeOn, zoomSeeing, closeOnBox, thingAndFace, seenPoints, centerHead, closeOnTwo, headAt, reactor, singleZoom, lieShot, bedShot } from "./Framing";
+import { headOf, headSpot, frameCast, followIn, BIG, keepBrowsClear, keepHeadsBelowTitle, liftTexts, setWideFrame, punchIn, TITLE_CARD_SAFE_Y, OVERLAY_SAFE_Y, noCaptions, NOCAP_K, PUNCH, PUNCH_TWO, AGAIN_ONE, AGAIN_TWO, CLOSE_ONE, FULL_FIGURE, closeOn, zoomSeeing, closeOnBox, fitBeside, thingAndFace, seenPoints, centerHead, closeOnTwo, headAt, reactor, singleZoom, lieShot, bedShot } from "./Framing";
 import { buildJets, flyLift, flyTilt } from "./Flight";
 import { CAR_YAW, jiggle, hatPass, setHatKit, OVER_INK, buildPow, SMASH_AT, buildBirds, buildStepDust, buildClones, buildCostumes, BOOM_AT, buildBoom, buildShock, buildSoul, buildStream, buildStink, buildFeetFx, buildBreach, buildDustCloud, buildSweat, buildThink, buildZap, STREAMS, sweatOn, buildCrack, buildDizzy, buildEmanata, buildFireworks, buildMotes, buildPoof, buildRide, buildSmash, buildSpeed, cartoonPass, crackAt, dizzyOn, headWorld, otherFaces, popScale, takePass, setTakeNear, throwArc, throwHit, THROW_AT } from "./Cartoon";
 import { has, cutFix } from "./upgrades";
@@ -334,7 +334,7 @@ export const CAPTION_BAND: [number, number] = [1452, 1548];   // px de alto (de 
 export const OVERLAY_BAND = 960;   // px: hasta dónde baja la tarjeta que va debajo del titular (chat, mensajes, votación…)
 export const TITLE_BOX: [number, number, number, number] = [150, 930, 300, 600];   // px: izquierda, derecha, arriba y abajo de las letras del titular (dos líneas)
 const PLATES = new WeakMap<THREE.Object3D, THREE.Mesh[]>();
-const STAR_B = new THREE.Box3(), HANDS_ON = new Set(["push", "shove", "pull", "grab", "give", "open_door", "throw", "punch", "hug", "kiss", "lean", "sit", "ride", "drive", "carry", "lift", "write", "shake"]);
+const STAR_B = new THREE.Box3(), STAR_ONE = new THREE.Box3(), HANDS_ON = new Set(["push", "shove", "pull", "grab", "give", "open_door", "throw", "punch", "hug", "kiss", "lean", "sit", "ride", "drive", "carry", "lift", "write", "shake"]);
 const nearPiece = (o: THREE.Object3D, set: THREE.Object3D) => { for (let q: THREE.Object3D | null = o; q && q !== set; q = q.parent) if (q.userData.near || q.userData.nearX !== undefined) return true; return false; };
 const within = (o: THREE.Object3D, top: THREE.Object3D | null | undefined) => { if (!top) return false; for (let q: THREE.Object3D | null = o; q; q = q.parent) if (q === top) return true; return false; };
 const platesOf = (set: THREE.Object3D) => { let l = PLATES.get(set); if (!l) { l = []; set.traverse((o) => { if ((o.userData.plate || o.userData.page) && (o as THREE.Mesh).isMesh) l!.push(o as THREE.Mesh); }); PLATES.set(set, l); } return l; };
@@ -986,7 +986,7 @@ function camera(k: Kit, name: string): Built {
   // El personaje se dibuja delante: nada puede quedar delante de él (si no, una valla le «atravesaría»). Se simulan 40 s del escenario.
   for (let tt = 0; tt <= 40; tt += 0.5) {
     if (tt > 0 && !k.ups.length) break;
-    BEAT.on = false; BEAT.x = 0; BEAT.bt = 0; BEAT.insert = false;   // en su sitio, no donde estaba él en la escena anterior (24-12-2026: el pavo caía dentro del árbol y tumbaba el render)
+    BEAT.on = false; BEAT.x = 0; BEAT.skew = 0; BEAT.bt = 0; BEAT.insert = false;   // en su sitio, no donde estaba él en la escena anterior (24-12-2026: el pavo caía dentro del árbol y tumbaba el render)
     k.ups.forEach((u) => u(tt)); k.s.updateMatrixWorld(true);
     const now = items.map((x) => ({ ...x, b: bodyBox(x.o) }));
     const phys = physNow();   // escombros con física (rapier3d.ts): tampoco pueden acabar delante del personaje
@@ -3120,6 +3120,9 @@ const TUCKS = new WeakMap<THREE.Object3D, Tuck[]>();
 const tucksOf = (set: THREE.Object3D) => { let l = TUCKS.get(set); if (!l) { l = []; set.traverse((o) => { if (o.userData.tuck) l!.push(o.userData.tuck as Tuck); }); TUCKS.set(set, l); } return l; };
 /** Tapa a quien está en la cama: la colcha respira con él y, con miedo, sube hasta la barbilla. */
 const tucked = (q: Tuck, mood: string, t: number) => { const up = mood === "scared" ? 1 : 0; q.bed.add(q.g); q.g.visible = true; q.quilt.position.set(0, 0.07 * up, -0.16 * up); q.sheet.position.set(0, 0.1 * up, -0.17 * up); q.quilt.scale.y = 1; q.quilt.position.y += 0.012 * Math.sin(t * 1.7); q.sheet.position.y += 0.012 * Math.sin(t * 1.7); };
+/** Cuánto se desvía hacia un lado, por cada metro de fondo, la mirada del plano `shot` respecto a la del primero (Beat.skew). */
+const SKEW_V = new THREE.Vector3(), slopeOf = (name: string, shot: number) => { poseCamera(SKY_CAM, camDef(name), 0, 0, shot, INDOOR.has(toonBase(name)) ? ROOMS[toonBase(name)] ?? ROOMS.toon_living : undefined); SKY_CAM.updateMatrixWorld(); SKY_CAM.getWorldDirection(SKEW_V); return SKEW_V.x / Math.max(0.2, -SKEW_V.z); };
+export const lookSkew = (name: string, shot: number) => (shot ? slopeOf(name, shot) - slopeOf(name, 0) : 0);
 const SIGHT_CAM = new THREE.PerspectiveCamera(), SKY_CAM = new THREE.PerspectiveCamera(30, W / H, 0.1, 900);
 /** El plano de base visto por la gente que reacciona (Crowd3D): para que cada uno se ponga donde se le ve. */
 const CROWD_CAM = new THREE.PerspectiveCamera();
@@ -3975,7 +3978,7 @@ function billMat() {
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return (BILL = new THREE.MeshToonMaterial({ map: t, gradientMap: grad() }));
 }
 setHatKit(() => new Kit());
-export const COMMON_PROPS = ["match", "hammer", "salt", "screw", "steering_wheel", "pie", "toaster", "burger", "hotdog", "coffee", "taco", "bag", "megaphone", "trophy", "cash", "popcorn", "foam_finger", "water", "cup", "ring", "diploma", "mic", "wallet", "ball", "football", "smartphone", "mushroom", "paddle", "duct_tape", "fries", "turkey", "cookies", "ham", "trash_bag", "card", "scanner", "string_lights", "mug", "sample_tray", "bomb", "book", "watering_can", "fishing_rod", "gift", "phone_light", "phone_dead", "phone_chat", "phone_call", "phone_alarm", "phone_map", "phone_photo", "phone_video", "phone_search", "phone_shop", "phone_broke", "phone_paid", "phone_love", "drumstick", "cookie", "notepad", "smoke_alarm", "tv_remote", "toothbrush", "fruitcake", "tiny_shirt", "lint", "catch_net", "meatball", "pizza_box", "candle", "three_sweater", "purse", "six_socks", "vacuum", "pizza_slice", "donut", "ice_cream", "sandwich", "cupcake", "apple", "steak", "candy_cane", "soda", "milk", "wine", "beer_mug", "snowball", "nacho",
+export const COMMON_PROPS = ["match", "hammer", "salt", "screw", "steering_wheel", "pie", "toaster", "burger", "hotdog", "coffee", "taco", "bag", "megaphone", "trophy", "cash", "popcorn", "foam_finger", "water", "cup", "ring", "diploma", "mic", "wallet", "ball", "football", "smartphone", "mushroom", "paddle", "duct_tape", "fries", "turkey", "cookies", "ham", "trash_bag", "card", "scanner", "string_lights", "mug", "sample_tray", "bomb", "book", "watering_can", "fishing_rod", "gift", "phone_light", "phone_dead", "phone_chat", "phone_call", "phone_alarm", "phone_map", "phone_photo", "phone_video", "phone_search", "phone_shop", "phone_broke", "phone_paid", "phone_love", "drumstick", "cookie", "notepad", "smoke_alarm", "tv_remote", "toothbrush", "fruitcake", "tiny_shirt", "lint", "catch_net", "meatball", "pizza_box", "candle", "three_sweater", "sweater", "purse", "six_socks", "vacuum", "pizza_slice", "donut", "ice_cream", "sandwich", "cupcake", "apple", "steak", "candy_cane", "soda", "milk", "wine", "beer_mug", "snowball", "nacho",
   "cereal", "soup", "mash", "spaghetti", "salad", "kibble", "tuna", "beans", "pudding", "noodles", "chips", "pancakes", "eggs", "hash_browns", "cake_slice", "pie_slice", "sushi", "corn", "watermelon", "pretzel", "cheese", "chocolate", "lobster", "smoothie", "juice", "energy", "cocktail", "baby_bottle",
   "calendar", "cotton_candy", "candy_stick", "lid_box", "lid_box_red", "gravy_tie", "lollipop", "wet_paper", "store_key", "magnifier", "dog_treat", "milk_bottle", "photo", "suitcase", "tennis_ball", "calendar_bite",
   "note", "receipt", "letter", "ticket", "list", "champagne", "champagne_bottle", "sparkler", "party_horn", "parcel", "car_keys", "controller", "laptop", "flashlight", "plunger", "toilet_paper", "frying_pan", "spatula", "tongs", "bouquet", "teddy", "dumbbell", "wrench", "drill", "broom", "snow_shovel", "leaf_blower", "umbrella", "briefcase", "tumbler", "scissors", "tissues",
@@ -6184,7 +6187,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ phone, titleRows = 2, seatSaid, ag
       q.tag.position.set(X, hover - 0.12, Z + 0.45); q.tag.rotation.set(0, 0, 0);
     });
     { // la gente del sitio mira al protagonista cuando hace algo gordo (19-12-2026)
-      ALARM.bt = fxKind === "chirp" ? bt : 99; BEAT.bt = bt; { const bw = w1 ?? w2; BEAT.on = !!bw && !insert; if (bw) { BEAT.x = bw.X; BEAT.z = bw.Z; } BEAT.mouth = w1 && !insert ? mouthOf(e3.root) : null; b.ups.forEach((u) => { if ((u as { near?: boolean }).near) u(t); }); }
+      ALARM.bt = fxKind === "chirp" ? bt : 99; BEAT.bt = bt; { const bw = w1 ?? w2; BEAT.on = !!bw && !insert; BEAT.skew = bw && has("cel_look") ? lookSkew(b.name, shot) : 0; if (bw) { BEAT.x = bw.X; BEAT.z = bw.Z; } BEAT.mouth = w1 && !insert ? mouthOf(e3.root) : null; b.ups.forEach((u) => { if ((u as { near?: boolean }).near) u(t); }); }
       const gagBig = !!hero && (!!hero.take || ["boom", "zap", "clones", "fireworks", "stink"].includes(String(fxKind)) || !!smash);   // los gags también hacen girarse a la gente (19-12-2026)
       const big = !!hero && !insert && (gagBig || ["fall", "dance", "jump", "cheer", "scared"].includes(String(hero.pose)) || ["shock", "angry", "scared", "evil", "love"].includes(String(hero.mood)) || !!drop);
       if (!person && w2 && person2 && crowd && !insert) crowd.update(true, w2.X, w2.Z, 0, t, crowdT ?? bt, [{ x: w2.X, z: w2.Z }], -1, crowdView(b.name, size, shot, t, [w2]));   // grupo alrededor del secundario cuando el protagonista no sale
@@ -6314,17 +6317,19 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ phone, titleRows = 2, seatSaid, ag
     const near1 = has("cel_look") && !punch && !again && cast.length === 1 && heady(named, !!(w1 ? hero : mate ?? person2)?.hat);   // la frase habla de su cara o de lo que lleva en la cabeza
     if (plainShot && (punch || again || near1)) {
       // de cerca de verdad (Framing.closeOn), si el plano es solo de ellos: sin grupo, sin nada nombrado en el sitio ni piezas con las que haga algo, y sin efectos que pidan sitio
-      const calm = has("cel_look") && !wide && !crowd && !exOn && !smash && !ride && cast.length === 1 && !(w1 && w2 && person2 && e2), solo = w1 ? hero : mate ?? person2, soloRig = w1 ? e3.root : e2?.root, star = punch && calm && stars.length ? starFor(stars, named ?? "", { held: String(solo?.prop ?? ""), lone: !w1, whole: FULL_FIGURE.has(POSE_ALIAS[String(solo?.pose)] ?? String(solo?.pose)) }) : null;   // lo que pasa a su lado
+      const calm = has("cel_look") && !wide && !crowd && !exOn && !smash && !ride && cast.length === 1 && !(w1 && w2 && person2 && e2), solo = w1 ? hero : mate ?? person2, soloRig = w1 ? e3.root : e2?.root, star = (punch || (again && !hisDoing(named ?? "") && !HANDS_ON.has(POSE_ALIAS[String(solo?.pose)] ?? String(solo?.pose)))) && calm && stars.length ? starFor(stars, named ?? "", { held: String(solo?.prop ?? ""), lone: !w1, whole: FULL_FIGURE.has(POSE_ALIAS[String(solo?.pose)] ?? String(solo?.pose)) }) : null;   // lo que pasa a su lado
       if (star && closeOnBox(c, STAR_B.copy(star.box).translate(star.obj.position))) { onStar = true; const h = soloRig && headAt(c, soloRig); if (h && (Math.abs(h.u) - 1) / h.r > -0.7) soloRig!.visible = false; }   // de él, o media cabeza por lo menos, o nada
+      const stay = !onStar && again && !punch && calm && stars.length > 0 && (starsTold(stars, named ?? "") || HANDS_ON.has(POSE_ALIAS[String(solo?.pose)] ?? String(solo?.pose)));   // la segunda frase en el mismo sitio se cerraba sobre él y dejaba fuera lo que estaba diciendo: «THE MOON» sin luna, «SHE PUSHES YOUR CAR» sin coche (26-12-2026). Va a eso, y si lo hace él, plano abierto con los dos
       const told = !onStar && punch && calm && stars.length > 1 && starsTold(stars, named ?? ""), mine1 = !onStar && !told && punch && calm && handy && !fxKind && !drop && !touched && solo && !(solo.take || solo.think || solo.sign || solo.scale || solo.belly || solo.path || FULL_FIGURE.has(POSE_ALIAS[String(solo.pose)] ?? String(solo.pose)) || HANDS_ON.has(POSE_ALIAS[String(solo.pose)] ?? String(solo.pose)));   // él, con algo al lado que no está tocando: su cara, de medio cuerpo
       if (mine1 && soloRig && closeOn(c, soloRig, CLOSE_ONE)) onStar = true;
       if (!onStar) {
-      const free = has("cel_look") && !wide && !crowd && !naming && (!handy || (!punch && (near1 || (again && known)))) && !fxKind && !smash && !drop && !ride && !touched && !exOn && ![hero, person2].some((q) => q && (q.take || q.think || q.sign || q.scale || q.belly || q.path || FULL_FIGURE.has(POSE_ALIAS[String(q.pose)] ?? String(q.pose))));
+      const free = has("cel_look") && !stay && !wide && !crowd && !naming && (!handy || (!punch && (near1 || (again && known)))) && !fxKind && !smash && !drop && !ride && !touched && !exOn && ![hero, person2].some((q) => q && (q.take || q.think || q.sign || q.scale || q.belly || q.path || FULL_FIGURE.has(POSE_ALIAS[String(q.pose)] ?? String(q.pose))));
       const pair = !!(w1 && w2 && person2 && e2), touching = pair && (hero!.gap !== undefined || (mate ?? person2)?.gap !== undefined), me = pair ? (reactor(hero?.mood, (mate ?? person2)?.mood, second, shot0) ? e2!.root : e3.root) : w1 ? e3.root : e2?.root;
       const z0 = !free || !me ? 0 : !pair ? (punch ? CLOSE_ONE : near1 ? 1.5 : AGAIN_ONE) : punch && !touching ? singleZoom(c, me, me === e3.root ? e2!.root : e3.root) : 0;
       const z = z0 && !pair && me === e3.root && heldObj && hero?.newProp ? zoomSeeing(c, me, heldObj, z0) : z0;   // lo que acaba de coger se tiene que ver
       const done = z ? closeOn(c, me!, z) : free && pair && (punch && again || closeOnTwo(c, e3.root, e2!.root, punch ? 1.45 : AGAIN_TWO));   // si ya venía de cerca y no cabe uno solo, el corte abre al plano general
       if (!done && punch && !told) punchIn(c, cast, PERSON_M * (hero?.scale && hero.scale < 0.75 ? hero.scale : giantFrame(hero))); } }   // corte de relleno = plano medio (con rótulos de franja también: lo decide InfoScene.bandOnly)
+    if (plainShot && !punch && !onStar && has("cel_look") && cast.length === 1 && w1 && stars.length) { const q = starFor(stars, named ?? "", { held: String(hero?.prop ?? "") }) ?? (HANDS_ON.has(POSE_ALIAS[String(hero?.pose)] ?? String(hero?.pose)) && stars.length === 1 ? stars[0] : null), L = q ? [q] : starsNamed(stars, named ?? ""); STAR_B.makeEmpty(); L.forEach((s) => STAR_B.union(STAR_ONE.copy(s.box).translate(s.obj.position))); if (L.length) fitBeside(c, w1, STAR_B); }   // el plano general, con lo que nombra la frase entero
     if (move === "face" && !insert && !stF && !stS && cast.length === 1) { const r = w1 ? e3.root : e2?.root; if (r?.visible) centerHead(c, r); }
     if (vista && vista < 1 && !insert && !stF && cast.length) punchIn(c, cast, 0.7, 1 / vista);   // algo bajito se enseña de cerca
     if (noCaptions() && !insert && !stF && !vista && !hero?.pole && !hero?.pov && move !== "prop" && cast.length && giantK(hero) <= 1) punchIn(c, cast, PERSON_M, NOCAP_K);   // sin subtítulos, el personaje ocupa el hueco de abajo
@@ -6382,6 +6387,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ phone, titleRows = 2, seatSaid, ag
     }
     // los signos, al final del todo: con la cámara que se acerca de golpe en una reacción, el corazón ya colocado se salía por el borde (26-12-2026)
     const others = w1 && !insert ? otherFaces(b.s, e3.root) : []; ema.fit(c, w1 ? new THREE.Vector3(w1.X, 1.5, w1.Z) : null, others, w1 ? headWorld(e3.root)?.x : undefined); (stream as { fit?: (c: THREE.Camera, f: THREE.Vector3[]) => void } | null)?.fit?.(c, others);
+    if (w1 && !insert && hero && !hero.pov) { const hx = headWorld(e3.root); if (!e3.root.visible || (hx && Math.abs(SIGN_V.copy(hx).project(c).x) > 1.02)) { sweat.update(false, null, t); stream?.update(false, null, t); dizzy.update(false, null, t); } }   // de quien no sale en el plano no quedan sus gotas flotando en el borde (26-12-2026)
     pov.g.visible = false;
     if (hero?.pov && w1 && !insert && !stF) {   // POV: cámara en sus ojos mirando hacia el sitio; él no sale, sus brazos sí
       c.position.set(w1.X, 1.6, w1.Z); confine(c.position, room); c.fov = 66; c.updateProjectionMatrix();
