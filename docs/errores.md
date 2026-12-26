@@ -346,3 +346,4 @@ vídeo por bueno, repasar la lista entera.
 | 26-12 | Motitas negras sobre las caras con los fuegos artificiales («nine laps») | Las gotas del estallido encogían hasta quedar solo su línea: se quitan antes (`u < 0.84` en `CelFx.fireworks`) |
 | 26-12 | Narizota rosa en gente de piel oscura | La nariz de patata llevaba siempre el tono de la del padre: `ruddy()`, el de su piel más colorado |
 | 26-12 | «You push the cart» y salía metido dentro del carro | No había otra manera de llevarlo: `Push.ts` (`ride: push_*`), con el asa en las manos (`test_lo_que_se_empuja`) |
+| 26-12 | El mismo mostrador con cuatro luces distintas y la misma entrada de casa con otro cielo en cada corte (visto al comparar la tanda antes de subirla) | Cada plano de una historia es un sitio aparte en la lista y el azar salía de su nombre: `Same.sameSpot` los junta por historia, pared y suelo (`test_el_mismo_sitio_no_cambia_de_un_plano_a_otro`) |

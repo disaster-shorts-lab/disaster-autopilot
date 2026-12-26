@@ -706,6 +706,10 @@ de sol en todas las paredes y el cuarto de abajo de cada plano vacío. Todo esto
   sitio: escribe la `desc` diciendo dónde es. No sale en detalle, de cerca, andando, tumbado ni con `cam`.
 - **La luz de la pared** (`Paint.wallLight`): franjas, ventana de cuatro o seis cristales o persiana donde entra el sol; focos del techo donde no
   hay ventanas (tiendas, bares, sótanos); al atardecer naranja, y de noche, la luna. «blinds» en la `desc` pone persiana.
+- **El mismo sitio es el mismo en todos sus planos** (`Same.ts`): la luz de la pared, las nubes, las lomas del fondo, lo que cruza el cielo, las
+  grietas del suelo y lo de delante no cambian de un corte a otro. El motor sabe que dos planos son el mismo sitio si sus nombres empiezan por las
+  mismas dos letras y llevan la misma pared y el mismo suelo (fuera, el mismo suelo y el mismo cielo): al escribir los sitios de una historia,
+  **repite esos colores en los planos del mismo sitio y cámbialos en los de otro**.
 - **Lo que cruza el cielo** (`SkyGuests.ts`): globo, dos globos, dirigible, avioneta con pancarta, cometa, parapente, avión con estela, patos… o nada.
 - **La gente de los grupos lleva el mismo dibujo que los protagonistas** (sombra limpia, línea gorda) y de noche no se queda gris. La línea de dentro
   que iba pegada al contorno (el pelo) ya no se repasa.
@@ -715,6 +719,6 @@ de sol en todas las paredes y el cuarto de abajo de cada plano vacío. Todo esto
   (también en el acompañante). Con `pose: "walk"` o `"run"` anda con ello; quieto, lo agarra. `"ride": "cart"` es ir metido DENTRO; si la frase
   dice «push», el motor lo pone delante solo. El validador lo pide desde el 28-12 cuando la frase empuja un carro, corta el césped, etc. Todo lo que
   rueda o lleva motor suena solo mientras se ve (`foley.WHEELS`): carro, cortacésped, coche, moto de agua…
-- **Para programar:** lo que es de todo el plano (qué pieza va delante, dónde queda el globo) se coloca con `PRE_CAM`, la cámara del plano antes de
+- **Para programar:** lo que es del sitio y no del plano sale de `sameSpot`/`spotSeed`, no del nombre del plano. Lo que es de todo el plano (qué pieza va delante, dónde queda el globo) se coloca con `PRE_CAM`, la cámara del plano antes de
   su vaivén, sus temblores y sus acercamientos, y con un hueco fijo por persona (`Fore.standRect`), nunca con su postura: el vídeo se dibuja en
   varias máquinas y cada una empieza por un fotograma distinto.
