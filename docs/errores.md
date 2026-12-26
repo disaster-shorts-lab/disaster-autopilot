@@ -276,3 +276,14 @@ vídeo por bueno, repasar la lista entera.
 | 26-12 | Los hombros caían de golpe en un fotograma cada vez que se repetía el encogerse de hombros | `Attitudes.shrugUp` sale de donde estaba |
 | 26-12 | Un gesto que no existe («swim», «cry») era quedarse de pie sin que nada avisara | `validate._pose_rules` (vídeos desde el 27-12) |
 | 26-12 | «ONE SCREW LEFT»: el sol gigante salía por DELANTE de los cerros y la caja de la bici flotaba a medio metro del suelo | `KitSets.sunrise` se va a 236 m con el mismo tamaño a la vista; `Pieces4.boxNote` apoyada |
+| 26-12 | «15 AGAIN»: con todos los abrigos puestos llevaba cuatro zapatos y la bufanda era un tablón | `Pieces4.clothesBall` (zapatones solo en la bola que rueda; bufanda en cinta con nudo, franjas y flecos); `test_repaso_26dic` |
+| 26-12 | «15 AGAIN»: la cama coche de frente no se entendía, él enseñaba la suela y el hueco de la camiseta, y los pies no colgaban | `Pieces10.carBed` de perfil y `nearestBed` (`along`) |
+| 26-12 | «Your back hurts» era una reverencia: la visera le tapaba la cara entera | gesto `sore` (`Gestures.WHOLE.sore`, estrella en `Cartoon.painPass`) |
+| 26-12 | «WHAT DAY»: la bragueta abierta de los vaqueros era un rectángulo de color piel | calzoncillos de corazones (`Pieces10.boxers`) |
+| 26-12 | «STRAIGHT LINE»: delante de la tele, estaba metido en el mueble, con las piernas por detrás | `KitSets.SOLID_AT_HIM` |
+| 26-12 | «OTHER MOM'S BOX»: el corazón de Earl, encima de la cara de la otra madre; «OFFICE»: medio corazón fuera del cuadro cuando la cámara se acerca de golpe | `buildEmanata.fit` al final del todo, con las caras de los demás |
+| 26-12 | «LEFT CART», «OFFICE»: tras enseñar la botella o el oso, él se ponía justo delante y los tapaba | `InfoScene.reactCut`: la reacción, de cerca |
+| 26-12 | En el supermercado colgaban un bodegón y un cactus al atardecer | `WallLife.roomText` |
+| 26-12 | «SHELTER DOG»: la nube de la pelea parecía cristales rotos (quince nubecillas que se cruzaban) | `Pieces10.fightCloud`, un solo bulto por dibujo |
+| 26-12 | «RACCOON-PROOF»: acariciaba al perro en los ojos, y el mantel tenía bultos blancos pegados | `nearOne.top` y `drape` |
+| 26-12 | Óvalos rojos, blancos y amarillos de un palmo en el asfalto de todas las calles («chapitas y papelitos») | hojas (`Dressing.foreGround`) |

@@ -1243,7 +1243,10 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
   // …salvo que la frase de al lado ya lo enseñe de cerca: «SANTA IS ASLEEP / ON YOUR COUCH» eran dos segundos de la misma imagen (24-12-2026)
   const shownNear = [k - 1, k + 1].some((j) => !!st[j] && st[j].bg === cur.bg && !!(st[j].b as { insert?: string }).insert);
   const setCut = !!shot?.extra && !propCut && !shownNear && !overlay2d(cur.b) && !(cur.b as { insert?: string }).insert && cur.bg.startsWith("toon_") && namesAny(focusWords(cur.bg), cur.b as Record<string, unknown>);
-  const camMove = propCut ? "prop" : open0 && beatCam === "whip" ? undefined : beatCam ?? (slowmo ? "orbit" : undefined);
+  // LA REACCIÓN, DE CERCA (26-12-2026): en el segundo plano de una frase con `insert` él salía de cuerpo entero justo delante de lo que se acababa de enseñar (la botella de leche del ganador, cortada:
+  // «NER»; el oso dormido, tapado con su cartel). Se corta a su cara, como en los dibujos: lo que hay detrás deja de importar.
+  const reactCut = !!shot?.extra && !!(cur.b as { insert?: string }).insert && !duoNow && !overlay2d(cur.b) && cur.bg.startsWith("toon_");
+  const camMove = propCut ? "prop" : reactCut ? "face" : open0 && beatCam === "whip" ? undefined : beatCam ?? (slowmo ? "orbit" : undefined);
   const punch = 1 + 0.025 * Math.exp(-bt * 5) * (k > 0 ? 1 : 0);
   const impact = has("impact_frame") && !open0 && cur.bg.startsWith("toon_") && k === (v.reveal ? 0 : st.length - 1);
   // Entrada action_open (18-12-2026, el primer segundo de TikTok): en el fotograma 0 el protagonista ya está en plena acción

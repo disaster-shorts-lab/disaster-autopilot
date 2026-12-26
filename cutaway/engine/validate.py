@@ -1148,7 +1148,7 @@ POSES_3D = ("stand", "talk", "point", "think", "shrug", "jump", "fall", "dance",
             "hang", "hide", "bow", "kiss", "sneak", "spin", "lie", "shiver", "punch", "hug", "phone", "cover", "clap", "give", "grab", "write",
             "pull", "eat", "thumbs_up", "throw", "laugh", "clench", "ready",
             "nod", "shake_head", "shove", "high_five", "handshake", "whisper", "pat", "shake",
-            "inspect", "work", "hammer", "finger_pull", "sprinkle", "ears", "hands_up")   # a dos (24-12-2026): Gestures.DUO; el otro personaje tiene que estar en el beat   # ready: salida de carrera, agachado con las manos en el suelo (24-12-2026)
+            "inspect", "work", "hammer", "finger_pull", "sprinkle", "ears", "hands_up", "sore")   # a dos (24-12-2026): Gestures.DUO; el otro personaje tiene que estar en el beat   # ready: salida de carrera, agachado con las manos en el suelo (24-12-2026)
 PANTS = ("soiling", "soiled")
 FLY = ("up", "hover", "launch", "land", "sputter", "crash")   # = Flight.FLY (22-12-2026): vuela con los sopladores de la armadura casera   # pantalón manchado (21-12-2026): crece en el beat / ya está
 GAITS = ("waddle",)   # andar de pato con pose walk (21-12-2026)
@@ -2064,6 +2064,7 @@ _SEEN = (
     ("sacudir", r"\bsh(?:ak(?:e|es|ing)|ook) (?:you|him|her|me|them|it|santa|your (?:mom|dad|brother|sister|boss|buddy|friend|wife|husband))\b", ("shake", "pull"), (), (), (), '"pose": "shake" (agarra al otro por los hombros; también a un personaje del decorado que esté dormido)'),
     ("cuchichear", r"\bwhisper(?:s|ed|ing)?\b", ("whisper", "plead", "sneak", "hug"), (), (), (), '"pose": "whisper" (al oído del otro personaje)'),
     ("empujar", r"\b(?:shov(?:e|es|ed|ing)|push(?:es|ed|ing)?) (?:you|him|her|me|them|past|aside|your|his|the (?:guy|cop|boss|lady|man))\b", ("shove", "pull"), (), (), (), '"pose": "shove" (el otro sale hacia atrás)'),
+    ("dolor de espalda", r"\b(?:your|my|his|her|their) backs? (?:hurts?|aches?|goes out|went out|cracks?|gives out|is (?:killing|gone|broken|out))\b|\bthr(?:ows?|ew) out (?:your|my|his|her|their) backs?\b", ("sore", "lie", "fall"), (), (), (), '"pose": "sore" (una mano en los riñones, doblado)'),
     ("asentir", r"\bnod(?:s|ded|ding)?\b(?! off)", ("nod", "thumbs_up", "lie", "sit"), (), (), (), '"pose": "nod" (dos cabezadas: sí)'),
     ("negar con la cabeza", r"\bsh(?:akes?|ook|aking) (?:his|her|your|my|their) heads?\b", ("shake_head", "facepalm"), (), (), (), '"pose": "shake_head" (no)'),
     ("palmadita", r"\bpat(?:s|ted|ting)? (?:you|him|her|me|them|your|his|my) ?(?:on|back|shoulder|head)?\b", ("pat",), (), (), (), '"pose": "pat"'),
@@ -2085,7 +2086,7 @@ _SEEN = (
 )
 # Gestos nuevos: solo se exigen en los vídeos hechos desde que existen (el 24-12 pararon la actualización del motor en el canal de Rocco por un
 # «you whisper» de un vídeo ya publicado).
-_SEEN_SINCE = {"asentir": "2026-12-27", "negar con la cabeza": "2026-12-27", "sacudir": "2026-12-25", "atascarse en la chimenea": "2026-12-25", "meterse en el cubo": "2026-12-25", "chocar los cinco": "2026-12-25", "dar la mano": "2026-12-25", "cuchichear": "2026-12-25", "empujar": "2026-12-25", "palmadita": "2026-12-25"}
+_SEEN_SINCE = {"dolor de espalda": "2026-12-27", "asentir": "2026-12-27", "negar con la cabeza": "2026-12-27", "sacudir": "2026-12-25", "atascarse en la chimenea": "2026-12-25", "meterse en el cubo": "2026-12-25", "chocar los cinco": "2026-12-25", "dar la mano": "2026-12-25", "cuchichear": "2026-12-25", "empujar": "2026-12-25", "palmadita": "2026-12-25"}
 UNSEEN_MAX = 4          # avisos de acción sin verse por guion, como mucho (los primeros: el gancho pesa más)
 
 

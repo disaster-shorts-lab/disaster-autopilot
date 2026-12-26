@@ -11,7 +11,7 @@
 import * as THREE from "three";
 import { cueArms, hash, hits, nearCue, noise, onVoice, seedOf } from "./Natural";
 import { HANDS as LIMB_HANDS, pinHand, type Grip } from "./Limbs";
-import { LIE, NOD_AT, NOD_S, WHOLE, at, crossArms, handTo, legs, lieWay, palmTo, tug, type H } from "./Gestures";
+import { LIE, NOD_AT, NOD_S, WHOLE, at, crossArms, handTo, legs, lieWay, palmTo, sorePain, tug, type H } from "./Gestures";
 import { has } from "./upgrades";
 import type { BodyParts } from "./Body";
 import { setEyeAct, type EyeAct } from "./ClayEyes";
@@ -351,6 +351,7 @@ export const POSE_EYES: Record<string, (bt: number, p: H["p"], md: string) => Ey
   stretch: (bt) => (during(bt, 3.6, 0.35, 2.3) ? { shut: 3 } : null),
   facepalm: (bt) => { const c = Math.max(0, bt - 0.7) % 2.9; return bt > 0.16 && (c < 0.8 || c > 2.5) ? { shut: 3 } : null; },   // cerrados mientras la mano los tapa; al bajarla, mira al público
   pull: (bt) => (tug(bt) > 0.45 ? { shut: 1 } : null),
+  sore: (bt) => { const { x } = sorePain(bt); return x > 0 && x < 0.85 ? { shut: 1 } : null; },   // el pinchazo: los aprieta
   drink: (bt) => (during(bt, 2.4, 0.5, 1.15) ? { shut: 3 } : null),
   cover: (bt) => (bt > 0.14 && bt % 3.3 < 2.5 ? { shut: 1 } : null),
   sit: (bt, p, md) => { const c = bt % NOD_S; return md === "bored" && !p.prop ? (c > 0.95 && c < NOD_AT + 0.08 ? { shut: 3 } : c > NOD_AT + 0.12 && c < NOD_AT + 0.7 ? { wide: 0.8 } : null) : null; },   // se va durmiendo y se despierta de golpe
