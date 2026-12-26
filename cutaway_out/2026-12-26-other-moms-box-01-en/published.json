@@ -1,0 +1,27 @@
+{
+  "episode_id": "2026-12-26-other-moms-box-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2fb1533b7750b7eafa4000",
+      "cover_s": 28.4
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2fb1542b0a8710743f4c3d",
+      "cover_s": 28.4
+    },
+    "youtube": {
+      "ok": true,
+      "via": "direct",
+      "post_id": "G-UA7mfZqU0",
+      "url": "https://youtube.com/shorts/G-UA7mfZqU0",
+      "privacy": "private"
+    }
+  },
+  "due_at": "2026-12-26T20:27:33.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798287695/mayday/episodes/2026-12-26-other-moms-box-01-en/77fbbe3fac39ea08de44.mp4"
+}
