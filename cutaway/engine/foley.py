@@ -417,13 +417,20 @@ def eek(seed: int) -> np.ndarray:
     return (np.sin(ph) + 0.45 * np.sin(2 * ph + 1) + 0.25 * np.sin(3 * ph)) * np.sin(np.pi * u) ** 0.8 * (0.8 + 0.2 * np.sin(2 * np.pi * 61 * t))
 
 
-def wheels(ride: str, pose: str, dur: float, seed: int, slow: bool = False) -> np.ndarray | None:
-    """Lo que suena la rueda o el motor durante `dur` segundos, ya a su volumen; None si está parado y no lleva motor."""
+@functools.lru_cache(maxsize=1)
+def _scrolls() -> dict[str, float]:
+    """Los sitios que pasan corriendo por detrás (pieza `scroller`) y a cuántos metros por segundo: ahí se rueda aunque él vaya quieto o saludando."""
     from . import piece_sounds as P
-    name, rate, on, idle, squeak = WHEELS[ride]; go = pose in ("walk", "run"); db = on if go else idle
+    v = {n: max([abs(float(q[4].get("v", 0))) for q in props if q and q[0] == "scroller" and len(q) > 4 and isinstance(q[4], dict)], default=0.0) for n, props in P._places().items()}; return {n: x for n, x in v.items() if x >= 1}
+
+
+def wheels(ride: str, pose: str, dur: float, seed: int, slow: bool = False, passing: float = 0.0) -> np.ndarray | None:
+    """Lo que suena la rueda o el motor durante `dur` segundos, ya a su volumen; None si está parado y no lleva motor. `passing`: a cuánto pasa el sitio por detrás."""
+    from . import piece_sounds as P
+    name, rate, on, idle, squeak = WHEELS[ride]; go = pose in ("walk", "run") or passing >= 1; db = on if go else idle
     if db is None or dur < 0.3:
         return None
-    k = rate * (1.2 if pose == "run" else 1.0) * (0.5 if slow else 1.0); n = int(dur * S.SR); x = np.asarray(P.LOOP[name](seed, dur * k + 0.1)); x = np.interp(np.arange(n) * k, np.arange(len(x)), x); x = x / max(1e-9, float(np.sqrt(np.mean(x ** 2))))
+    k = rate * (1.2 if pose == "run" or passing > 3 else 1.0) * (0.5 if slow else 1.0); n = int(dur * S.SR); x = np.asarray(P.LOOP[name](seed, dur * k + 0.1)); x = np.interp(np.arange(n) * k, np.arange(len(x)), x); x = x / max(1e-9, float(np.sqrt(np.mean(x ** 2))))
     if squeak and go:
         step = squeak / k * rate
         for j in range(int((dur - 0.3) / step) + 1):
@@ -463,7 +470,7 @@ def place(buf: np.ndarray, scene: dict, si: int, fps: int) -> list[tuple[float, 
                 continue
             pan = max(-0.35, min(0.35, (float(m.get("x") or 0.5) - 0.5) * 0.8))
             if m.get("ride") in WHEELS:   # las ruedas o el motor, todo el plano
-                x = wheels(m["ride"], pose, z - a, 7300 + si * 53 + k * 7 + j, slow > 1)
+                x = wheels(m["ride"], pose, z - a, 7300 + si * 53 + k * 7 + j, slow > 1, _scrolls().get(str(b.get("bg") or v.get("bg") or "").replace("toon_", "", 1), 0.0))
                 if x is not None:
                     S._place(buf, x, start + a, 1.0, pan); done += [(round(start + a + q, 2), WHEELS[m["ride"]][0]) for q in range(int(z - a) + 1)]
             for n, (t, name, gain) in enumerate(events(pose, (z - a) + lead, pair=len(who) > 1, prop=m.get("prop"), first=prev.get(j) != pose,

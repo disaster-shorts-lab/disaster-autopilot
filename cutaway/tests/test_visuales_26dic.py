@@ -143,6 +143,8 @@ def test_lo_que_rueda_o_lleva_motor_suena():
         y = F.wheels(r, "stand", 2.0, 5); assert (y is None) == (idle is None) and (y is None or db(y) < db(x) - 1.5), r   # parado: callado, o el motor al ralentí
     scene = {"start": 0, "frames": 90, "visual": {"bg": "toon_kitstore", "beats": [{"at": 0.0, "graphic": [{"type": "mascot", "who": "earl", "look": "3d", "pose": "walk", "ride": "push_cart"}]}]}}
     buf = np.zeros((48000 * 4, 2)); done = F.place(buf, scene, 0, 30); assert ("roll_cart" in {n for _, n in done}) and np.abs(buf[48000: 96000]).max() > 0.02
+    scene["visual"]["beats"][0]["graphic"][0].update(pose="wave", ride="cart"); assert not [n for _, n in F.place(buf, scene, 0, 30) if n == "roll_cart"]   # quieto en la tienda, callado…
+    scene["visual"]["bg"] = "toon_lcgo"; assert [n for _, n in F.place(buf, scene, 0, 30) if n == "roll_cart"]   # …y con las estanterías pasando, rueda
     words = [{"w": w, "s": i * 9, "e": i * 9 + 8} for i, w in enumerate("he mows the lawn at midnight".split())]
     assert [q["sound"] for q in H.heard(words, 30)] == ["mower"] and "roll_cart" not in H.kin("mower") and "vacuum" in H.kin("mower")
 
