@@ -567,7 +567,8 @@ Todo esto sale solo en los vídeos de humor con `"music": "comedy"`; el guion so
 - **Un objeto de mano que no existe se rechaza al validar** (antes salía la mano vacía). La lista: `python3 -m cutaway.engine.catalogo`.
 - **Lo que se enseña de cerca tiene que estar dibujado para verse de cerca**: con su canto, sus tornillos, su botón. Un disco con dos bolas vale para la pared del fondo, no para un `insert`.
 - **El subtítulo no parpadea** (`ClayCaptions.HOLD_GAP`): si la palabra siguiente o el corte está a menos de tres décimas, se queda; solo se apaga en una pausa de verdad. Y entra con el plano, no tres fotogramas después.
-- **Buscar parpadeos y saltos en un vídeo hecho**: `python3 scripts/dev/parpadeos.py final.mp4 hoja.jpg` saca lo que cambia un solo fotograma y vuelve, y lo que aparece de golpe sin que haya corte.
+- **Buscar parpadeos y saltos en un vídeo hecho**: `python3 scripts/dev/parpadeos.py final.mp4 hoja.jpg` saca lo que cambia un solo fotograma y vuelve, y lo que aparece de golpe sin que haya corte. Y `python3 scripts/dev/cortes.py final.mp4 props.json
+  hoja.jpg`, los cuatro primeros fotogramas de cada plano.
 - **Objetos de mano de todos los días** (`Props27.ts`, `prop` en la mascota): papeles (`note`, `receipt`, `letter`, `ticket`, `list`), Nochevieja (`champagne`: dos copas y `cheer` = brindis; `champagne_bottle`: el corcho salta a los 0,4 s; `sparkler`,
   `party_horn`), casa y garaje (`parcel`, `car_keys`, `controller`, `laptop`, `flashlight`, `plunger`, `toilet_paper`, `frying_pan`, `spatula`, `tongs`, `broom`, `snow_shovel`, `leaf_blower`, `drill`, `wrench`, `scissors`, `tissues`, `umbrella`,
   `briefcase`, `tumbler`, `dumbbell`, `bouquet`, `teddy`). Quien da, bebe o lanza algo lleva solo lo que nombra la frase. Para que se LEA lo que pone un papel, la pieza `paper` con `insert` (§3).
