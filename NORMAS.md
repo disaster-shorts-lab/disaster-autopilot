@@ -584,4 +584,7 @@ Los doce guiones del día, frase a frase y de cerca, con el motor de esa noche. 
 - **A un animal se le acaricia por encima de la cabeza**, no en los ojos.
 - **Nada de manchas que no se sabe qué son**: en el asfalto hay hojas, no óvalos de colores. Y una cosa que se abre (una bragueta, una bolsa) enseña algo dibujado, nunca un hueco de color piel.
 - **La pelea es una sola nube** (`fight_cloud`, `who`: `coon`, `earl` o `mix`): silueta festoneada que hierve, remolinos a plumilla, puños, pies y estallidos.
+- **23 objetos de mano más** (`Props28.ts`): `jacket` (el abrigo que olvidas; `coat`), `stopwatch`, `coupon`, `pillow`, `newspaper`, `balloon`, `baseball_bat`, `golf_club`, `bowling_ball`, `bucket`, `sponge`, `thermometer` (el rojo sube solo),
+  `pill_bottle`, `alarm_clock` (tiembla), `piggy_bank`, `gas_nozzle`, `fire_extinguisher`, `popsicle`, `plant_pot`, `lightbulb`, `tape_measure` (la cinta sale), `fishbowl` (el pez nada), `scratch_ticket`. Antes de poner un objeto «que se
+  parezca», mirar si existe el que dice la frase: `python3 -m cutaway.engine.catalogo jacket`.
 

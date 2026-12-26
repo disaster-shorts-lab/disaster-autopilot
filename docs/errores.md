@@ -287,3 +287,4 @@ vídeo por bueno, repasar la lista entera.
 | 26-12 | «SHELTER DOG»: la nube de la pelea parecía cristales rotos (quince nubecillas que se cruzaban) | `Pieces10.fightCloud`, un solo bulto por dibujo |
 | 26-12 | «RACCOON-PROOF»: acariciaba al perro en los ojos, y el mantel tenía bultos blancos pegados | `nearOne.top` y `drape` |
 | 26-12 | Óvalos rojos, blancos y amarillos de un palmo en el asfalto de todas las calles («chapitas y papelitos») | hojas (`Dressing.foreGround`) |
+| 26-12 | «You forgot your jacket» y su madre le tendía un jersey de Navidad de tres mangas: no había abrigo | `jacket` y otros 22 objetos de mano (`Props28.ts`) |

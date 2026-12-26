@@ -52,3 +52,21 @@ def test_reaccion_de_cerca_y_muebles_detras():
     info = read("InfoScene.tsx"); assert 'reactCut ? "face"' in info and "const reactCut = !!shot?.extra && !!(cur.b as { insert?: string }).insert" in info
     kit = read("KitSets.ts"); assert '"tv"' in re.search(r"SOLID_AT_HIM = new Set\((.*?)\)", kit).group(1) and "g.userData.along = 0.72 + o.hang" in kit and "o.userData.along ?" in read("Toon3D.tsx")
     assert "chapitas" not in read("Dressing.ts") and "boxers(k, fly)" in read("Pieces10.ts")
+
+
+# ---------------------------------------------------------------- 23 objetos de mano más (Props28.ts)
+MORE = ("jacket stopwatch coupon pillow newspaper balloon baseball_bat golf_club bowling_ball bucket sponge thermometer pill_bottle alarm_clock piggy_bank gas_nozzle fire_extinguisher popsicle plant_pot lightbulb tape_measure "
+        "fishbowl scratch_ticket").split()
+
+
+def test_los_objetos_nuevos_se_pueden_pedir():
+    from cutaway.engine import catalogo as C
+    assert len(MORE) == 23 and set(MORE) <= set(C.hand_props()); src = read("HandThings.ts"); assert all(re.search(rf"\b{n}: t\(", src) for n in MORE)
+    for alias, real in (("coat", "jacket"), ("pills", "pill_bottle"), ("plant", "plant_pot"), ("bat", "baseball_bat")): assert f'{alias}: "{real}"' in read("Body.ts") and alias in C.any_hand_prop()
+    for n in ("pillow", "bowling_ball", "piggy_bank", "plant_pot", "fishbowl"): assert f'"{n}"' in re.search(r"export const TWO_HANDS = new Set\((.*?)\);", read("Toon3D.tsx"), re.S).group(1) and f"{n}: [" in read("Hold2.ts")
+
+
+@needs_node
+def test_la_frase_elige_el_objeto_nuevo():
+    T = {("give", "YOU FORGOT YOUR JACKET"): "jacket", ("give", "SHE HAS A COUPON"): "coupon", ("throw", "PILLOW FIGHT"): "pillow", ("give", "TAKE YOUR MEDICINE"): "pill_bottle", ("eat", "A POPSICLE"): "popsicle", ("give", "HE BRINGS A BALLOON"): "balloon", ("give", "A GIFT CARD"): "card", ("give", "YOUR PLANT DIED"): "plant_pot"}
+    d = _node("const T = %s; console.log(JSON.stringify(T.map(([p, s]) => MOD.FP.propFromText(p, s) ?? null)));" % json.dumps([list(k) for k in T]), 'export * as FP from "./FoodProps";'); assert d == list(T.values()), d

@@ -2392,7 +2392,9 @@ PAPER_IS = {"note": "note", "receipt": "receipt bill invoice check", "letter": "
 # …y lo que lleva en la mano, con los nombres que le da un guion (Props27.ts, 26-12-2026)
 HAND_IS = {"parcel": "package box delivery mail", "letter": "mail envelope notice contract", "receipt": "bill invoice check", "ticket": "fine citation", "list": "resolutions", "note": "message", "bouquet": "flowers flower roses rose", "car_keys": "keys key",
            "frying_pan": "pan skillet", "tumbler": "cup", "snow_shovel": "shovel", "dumbbell": "weights weight", "teddy": "bear", "controller": "game", "laptop": "computer", "champagne": "glass drink", "champagne_bottle": "bottle",
-           "tissues": "tissue kleenex", "party_horn": "horn noisemaker", "leaf_blower": "blower", "flashlight": "light torch", "toilet_paper": "roll", "smartphone": "phone", "tv_remote": "remote", "trash_bag": "trash garbage", "gift": "present"}
+           "tissues": "tissue kleenex", "party_horn": "horn noisemaker", "leaf_blower": "blower", "flashlight": "light torch", "toilet_paper": "roll", "smartphone": "phone", "tv_remote": "remote", "trash_bag": "trash garbage", "gift": "present",
+           "jacket": "coat hoodie sweatshirt", "stopwatch": "timer clock", "coupon": "coupons discount", "newspaper": "paper news", "baseball_bat": "bat", "golf_club": "club", "bowling_ball": "ball", "pill_bottle": "pills pill medicine aspirin vitamins", "thermometer": "fever temperature",
+           "alarm_clock": "alarm clock", "piggy_bank": "savings piggy", "gas_nozzle": "gas pump", "fire_extinguisher": "extinguisher", "plant_pot": "plant plants", "lightbulb": "bulb light", "tape_measure": "tape", "fishbowl": "goldfish fish", "scratch_ticket": "lottery ticket scratch"}
 
 
 def _place_words(bg: str) -> set[str]:
