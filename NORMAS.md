@@ -584,8 +584,30 @@ Los doce guiones del día, frase a frase y de cerca, con el motor de esa noche. 
 - **A un animal se le acaricia por encima de la cabeza**, no en los ojos.
 - **Nada de manchas que no se sabe qué son**: en el asfalto hay hojas, no óvalos de colores. Y una cosa que se abre (una bragueta, una bolsa) enseña algo dibujado, nunca un hueco de color piel.
 - **La pelea es una sola nube** (`fight_cloud`, `who`: `coon`, `earl` o `mix`): silueta festoneada que hierve, remolinos a plumilla, puños, pies y estallidos.
+- **23 objetos de mano más** (`Props29.ts`): `jacket` (el abrigo que olvidas; `coat`), `stopwatch`, `coupon`, `pillow`, `newspaper`, `balloon`, `baseball_bat`, `golf_club`, `bowling_ball`, `bucket`, `sponge`, `thermometer` (el rojo sube solo),
+  `pill_bottle`, `alarm_clock` (tiembla), `piggy_bank`, `gas_nozzle`, `fire_extinguisher`, `popsicle`, `plant_pot`, `lightbulb`, `tape_measure` (la cinta sale), `fishbowl` (el pez nada), `scratch_ticket`. Antes de poner un objeto «que se
+  parezca», mirar si existe el que dice la frase: `python3 -m cutaway.engine.catalogo jacket`.
+- **El móvil de la mano dice lo que dice la frase** (`engine/phone.py` `in_hand`, `render/src/PhoneArt.ts`, 26-12): con `prop: "smartphone"` la pantalla sale sola de las palabras de ese momento: `phone_call` (suena, tiembla y vibra),
+  `phone_chat`, `phone_alarm`, `phone_map`, `phone_photo`, `phone_video`, `phone_search`, `phone_shop`, `phone_broke` ($0), `phone_paid`, `phone_love`, `phone_dead` y `phone_light`; si la frase siguiente no dice nada del móvil, sigue la
+  que había. Se coge a la altura del pecho, con la pantalla de cara al público. Para contar QUIÉN llama o QUÉ mensaje llega, el plano de cerca (`"phone": {…}`, §19).
+- **La punzada de la espalda suena** (`twinge`, foley.py) y cae en la palabra fuerte: los sonidos de los gestos que van en hora con la voz usan la misma cuenta que el dibujo (`foley.on_voice` = `Natural.onVoice`).
 
-## 24. Historias por días y la barbacoa del barrio (26-12-2026, idea de Luis: «el único blanco de la calle, día a día»)
+## 24. Se ve lo que se dice, también en el segundo plano (26-12-2026, repaso de otros trece guiones)
+
+- **El corte va a lo que nombra la frase.** Dos frases seguidas en el mismo sitio: la segunda ya no se cierra siempre sobre él. Si nombra lo que tiene al lado («THE MOON», «NOT THE MOON», «SHE THINKS ABOUT IT»), el plano es de
+  eso; si lo hace él («YOU TAPE IT») o está tocándolo, plano abierto con los dos (`Named.starFor`, `hisDoing`). Para que funcione, lo que protagoniza el gag va en el sitio con `near`, y la frase lo llama por su nombre.
+- **Lo que nombra la frase cabe entero** también en el plano general (`Framing.fitBeside`): la imagen se corre y, si hace falta, se abre un poco.
+- **Al lado es al lado en todos los ángulos** (`Beat.skew`): lo que va con `near` ya no se separa ni se esconde detrás de él cuando la cámara mira de lado. No hace falta calcularlo a mano.
+- **Empujar y tirar, tocando**: con una pieza que lleve `grip` (la puerta de la cafetería, el enchufe) las palmas llegan. Una pieza nueva que se empuje o de la que se tire lleva su `grip` (metros desde él hasta donde pone las manos).
+- **Coger algo enseña lo que coge** (`pose: "grab"`): si la frase lo nombra (cartera, cartas, paquete…), sale solo.
+- Un sitio que **no es una habitación** (bodega de avión, celda, cueva, túnel, furgón) no lleva cuadros ni reloj: que la descripción empiece por lo que es («the dark cargo hold…») y deje lo demás para después de la coma.
+- `sweater`: jersey normal (el de tres mangas es `three_sweater`, solo si la historia va de eso).
+- **Elegir A o B** (`"choice": ["CALL MOM", "RUN"]`, 2–14 letras cada una): dos botones en la franja y un reloj que cuenta 3, 2, 1, con su sonido. Para un final que se contesta en los comentarios (§18). El plano dura al menos 2,8 s, con él
+  dudando (`shrug`, `think`, `plead`); las dos opciones, graciosas y malas a su manera, y la voz solo pregunta («What do you do?»), sin pedir comentarios. Como mucho 1 de cada 4 vídeos.
+- **El que hace de cartero lleva gorra de cartero** (`engine/roles.py`): si la frase presenta a alguien por su oficio («the mailman had it», «the captain…») y en el plano solo hay otra persona, sin sombrero, se le pone el suyo (`mail`,
+  `chef`, `captain`, `cowboy`, `santa`, `crown`, `veil`, `army`, `fedora`, `headset`, `helmet`). Se quita con `"auto_roles": false`.
+
+## 25. Historias por días y la barbacoa del barrio (26-12-2026, idea de Luis: «el único blanco de la calle, día a día»)
 - **Una historia que avanza por días o semanas** lleva su etiqueta en todos los planos (`"tag": "DAY 5"` en el beat) y algo que se va acumulando a la vista: la caja de la mudanza, el hielo, su silla con su nombre, la camiseta, el abanico.
   El último plano repite el encuadre del primero con otro recién llegado y él ya entre los que miran, y la etiqueta vuelve a empezar con su nombre (`"tag": "GARY'S DAY 1"`): así el bucle se entiende.
 - **Un barrio con caras propias**: Miss Loretta (`who: "loretta"`, con voz) y sus vecinos, que se usan como gente del sitio (`actor` con `who`) o en `crowd_cast`: `otis`, `bernice`, `odessa`, `marcus`, `tanya`, `denise`, `deejay` y los críos

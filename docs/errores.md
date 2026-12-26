@@ -287,13 +287,25 @@ vídeo por bueno, repasar la lista entera.
 | 26-12 | «SHELTER DOG»: la nube de la pelea parecía cristales rotos (quince nubecillas que se cruzaban) | `Pieces10.fightCloud`, un solo bulto por dibujo |
 | 26-12 | «RACCOON-PROOF»: acariciaba al perro en los ojos, y el mantel tenía bultos blancos pegados | `nearOne.top` y `drape` |
 | 26-12 | Óvalos rojos, blancos y amarillos de un palmo en el asfalto de todas las calles («chapitas y papelitos») | hojas (`Dressing.foreGround`) |
+| 26-12 | «You forgot your jacket» y su madre le tendía un jersey de Navidad de tres mangas: no había abrigo | `jacket` y otros 22 objetos de mano (`Props29.ts`) |
+| 26-12 | «Your phone rings», «your card is declined» y «you google it» con el móvil en la mano: siempre los mismos globos de mensajes, a la cadera y mudo | La frase elige la pantalla (`phone.in_hand`, `PhoneArt.ts`), a la altura del pecho y con su sonido; `test_movil_26dic.py` |
+| 26-12 | «THE MOON» sin luna, «SHE PUSHES YOUR CAR» sin coche, «THE TV» sin tele: en la segunda frase en el mismo sitio la cámara se cerraba siempre sobre él | Va a lo que nombra la frase (`starFor` también en `again`); si lo hace él, plano abierto. `test_encuadre_26dic.py` |
+| 26-12 | «THREE GRANDMAS» y solo se veía una; «YOU PULL IT OUT» y el enchufe a metro y medio: con la cámara de lado, lo que iba a su lado se corría | `Beat.skew`: se corrige lo que se desvía la mirada en cada plano |
+| 26-12 | Empujaba la puerta sin tocarla (le faltaban 25 cm) | Con `grip`, las palmas llegan al punto de agarre (`Gestures.DUO.shove`) |
+| 26-12 | «SHE BUYS A SIGN» y el letrero salía cortado por el borde | `fitBeside`: lo que nombra la frase entra entero en el plano general |
+| 26-12 | Gotas de sudor flotando en el borde de un plano en el que él no salía | De quien no sale en el plano no se pintan gotas, corazones ni estrellas |
+| 26-12 | Un cuadro de frutas y un reloj de pared en la bodega de un avión | `WallLife.nowhere`: donde no es una habitación no cuelga nada |
+| 26-12 | El fondo de un lago seco, con suelo de tablas (en la descripción ponía «a dock») | El suelo lo dice la primera parte de la descripción, hasta la coma |
+| 26-12 | «YOU TAKE HIS WALLET» y no cogía nada que se viera | `grab` también saca lo que nombra la frase |
+| 26-12 | «THE MAILMAN HAD IT» y salía su padre con los tirantes de siempre | `engine/roles.py`: el gorro del oficio que dice la frase |
+| 26-12 | De noche, medio respaldo del sofá y medio cojín grises: el borde de la penumbra les cruzaba por en medio | La penumbra entera solo en paredes, techo y suelo (`Paint.nightRoom`) |
 | 26-12 | «the whole block frozen staring at him», una caja de hielo de gasolinera o un motel con máquina de hielo sonaban a nieve, y «branch» sonaba a granja | `ambience.py`: el hielo solo cuenta si es pista, lago, cueva…; `test_congelados_mirando_no_es_nieve` |
 | 26-12 | Tumbado delante de un grupo con `vista`, la cámara bajaba hasta él y cortaba las cabezas de los demás | `Toon3D`: con `vista` manda el plano abierto (sin `lieShot`) |
 | 26-12 | En una frase con dos planos, el segundo entraba al empezar la frase y el primero duraba 0,8 s (las tres abuelas del duelo) | `"hit": true` en el segundo; la vista previa ya enseña los tiempos y pausas de verdad (`timeline.spoken`) |
 | 26-12 | La música pedida a mano (`tune`) para una escena de menos de 4,2 s no sonaba y no avisaba | `score.plan`: a mano vale desde 2,6 s; `test_la_pieza_pedida_a_mano_vale_en_una_escena_corta` |
-| 26-12 | «ICE» a secas, en mayúsculas y al lado de su gorra roja, en EE. UU. se lee como la policía de inmigración | Siempre «BAG OF ICE» o con sus cubitos dibujados; política, ni sin querer (NORMAS §24) |
-| 26-12 | De la ensaladilla se veían las nubes de azúcar dos planos antes de «it has marshmallows» | `salad_plain` hasta el descubrimiento; NORMAS §24 |
-| 26-12 | Loretta y Otis se cambiaban de lado entre dos planos de la misma frase: la cámara pasaba al otro costado y el grupo se recolocaba | sitio con `shots` de frente; NORMAS §24 |
+| 26-12 | «ICE» a secas, en mayúsculas y al lado de su gorra roja, en EE. UU. se lee como la policía de inmigración | Siempre «BAG OF ICE» o con sus cubitos dibujados; política, ni sin querer (NORMAS §25) |
+| 26-12 | De la ensaladilla se veían las nubes de azúcar dos planos antes de «it has marshmallows» | `salad_plain` hasta el descubrimiento; NORMAS §25 |
+| 26-12 | Loretta y Otis se cambiaban de lado entre dos planos de la misma frase: la cámara pasaba al otro costado y el grupo se recolocaba | sitio con `shots` de frente; NORMAS §25 |
 | 26-12 | El retrato de Earl en la libreta y en la polaroid parecía un hombre de piel oscura: barba desde la nariz y pelo castaño sobre las orejas | `Avatar.portrait`: gorra más alta, mofletes a la vista y orejas de su color |
 | 26-12 | La pila de platos se quedaba quieta 2,5 s: lo que se lleva con las dos manos no se movía nunca (`uprightProps` se saltaba `live`) | `live` también con las dos manos; `plate_tower` crece plato a plato con su «clinc» (`Props28.PLATES` = `piece_sounds.PLATES`) |
 | 26-12 | «A hand on his shoulder»: la mano le tapaba la boca a Gary, que es más alto | `Limbs.shoulderOf`: la mano va al hombro de cada cual (`Gestures.DUO.pat`) |
