@@ -566,3 +566,20 @@ Todo esto sale solo en los vídeos de humor con `"music": "comedy"`; el guion so
 - **Objetos de mano de todos los días** (`Props27.ts`, `prop` en la mascota): papeles (`note`, `receipt`, `letter`, `ticket`, `list`), Nochevieja (`champagne`: dos copas y `cheer` = brindis; `champagne_bottle`: el corcho salta a los 0,4 s; `sparkler`,
   `party_horn`), casa y garaje (`parcel`, `car_keys`, `controller`, `laptop`, `flashlight`, `plunger`, `toilet_paper`, `frying_pan`, `spatula`, `tongs`, `broom`, `snow_shovel`, `leaf_blower`, `drill`, `wrench`, `scissors`, `tissues`, `umbrella`,
   `briefcase`, `tumbler`, `dumbbell`, `bouquet`, `teddy`). Quien da, bebe o lanza algo lleva solo lo que nombra la frase. Para que se LEA lo que pone un papel, la pieza `paper` con `insert` (§3).
+
+## 23. Historias por días y la barbacoa del barrio (26-12-2026, idea de Luis: «el único blanco de la calle, día a día»)
+- **Una historia que avanza por días o semanas** lleva su etiqueta en todos los planos (`"tag": "DAY 5"` en el beat) y algo que se va acumulando a la vista: la caja de la mudanza, el hielo, su silla con su nombre, la camiseta, el abanico.
+  El último plano repite el encuadre del primero con otro recién llegado y él ya entre los que miran.
+- **Un barrio con caras propias**: Miss Loretta (`who: "loretta"`, con voz) y sus vecinos, que se usan como gente del sitio (`actor` con `who`) o en `crowd_cast`: `otis`, `bernice`, `odessa`, `marcus`, `tanya`, `denise`, `deejay` y los críos
+  `nia` y `jay`. Son listos, cariñosos y mandan ellos; el que hace el ridículo es Earl. Nada de comida, ropa ni forma de hablar de estereotipo, ni chistes con el físico.
+- **Leer cada rótulo como lo leería alguien de EE. UU. hoy**: «ICE» en mayúsculas es la policía de inmigración; se escribe «BAG OF ICE». Lo mismo con siglas, gorras y colores de partido: política, ni sin querer.
+- **`actor` admite** `still` (congelado en ese gesto: la manzana entera mirando), `tee` (camiseta de la reunión familiar), `mourn` (de luto), `keep` (no se quita aunque él pase por delante) y `sync`.
+- **La música se para como un disco**: `"music": "stop"` en el beat (el tono cae y se queda en silencio; con la pieza `record_stop` se ve la mano que lo frena) y `"music": false` en los siguientes mientras dure el silencio.
+- **Foto con destello**: `"photo": "JOHNSON FAMILY REUNION"` en el beat; a los 0,6 s salta el flash, la escena se queda quieta y se ve como una foto con su marco y su pie. Mejor con `vista` 1,3 y el plano siguiente a corte seco.
+- **Que el remate dure**: `"pause_before"` en la escena siguiente (hasta 0,8 s) deja más rato en pantalla el último plano, y `"pause"` en un beat mete el silencio antes de su palabra. Un plano corto con algo que leer o una reacción
+  de grupo necesita 1,2 s por lo menos. La vista previa ya enseña esas pausas (`timeline.spoken`).
+- **Dos planos en la misma frase**: `"hit": true` en el segundo lo clava en su palabra; sin eso entra al empezar la frase y se come al primero.
+- **`"mark": false`** en la mascota quita el signo («!!», «?», corazón) cuando taparía la cara de quien está al lado.
+- **Dos piezas de música nuevas, a mano o por lo que cuenta la escena**: `barbacoa` (soul de porche), `entierro` (marcha fúnebre, para enterrar algo que no lo merece); `"tune"` en el `visual` vale desde 2,6 s de escena.
+- **En la calle él está a z ≈ 2,5 y en una sala a 0,6**: lo que tenga que estar a su lado se coloca ahí (o con `near` + `nz`), no en 0.
+

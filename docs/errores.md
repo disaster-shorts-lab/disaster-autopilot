@@ -271,3 +271,8 @@ vídeo por bueno, repasar la lista entera.
 | 26-12 | Dos parpadeos seguidos en un cuarto de segundo: el del final de la frase y uno al azar | `ClayEyes.blinkAt(…, taken)` |
 | 26-12 | Un `prop` que no existe («letter», «colander») sacaba la mano vacía sin que nada avisara | `validate._hand_rules`; `test_un_objeto_de_mano_que_no_existe_se_rechaza` |
 | 26-12 | El subtítulo se apagaba de uno a nueve fotogramas y volvía, de quince a cuarenta y seis veces por vídeo (y siempre tres fotogramas en cada corte) | `ClayCaptions.captionAt` (`HOLD_GAP`: aguanta hasta la palabra siguiente y entra con el plano); `test_clay_captions`; se busca con `scripts/dev/parpadeos.py` |
+| 26-12 | «the whole block frozen staring at him», una caja de hielo de gasolinera o un motel con máquina de hielo sonaban a nieve, y «branch» sonaba a granja | `ambience.py`: el hielo solo cuenta si es pista, lago, cueva…; `test_congelados_mirando_no_es_nieve` |
+| 26-12 | Tumbado delante de un grupo con `vista`, la cámara bajaba hasta él y cortaba las cabezas de los demás | `Toon3D`: con `vista` manda el plano abierto (sin `lieShot`) |
+| 26-12 | En una frase con dos planos, el segundo entraba al empezar la frase y el primero duraba 0,8 s (las tres abuelas del duelo) | `"hit": true` en el segundo; la vista previa ya enseña los tiempos y pausas de verdad (`timeline.spoken`) |
+| 26-12 | La música pedida a mano (`tune`) para una escena de menos de 4,2 s no sonaba y no avisaba | `score.plan`: a mano vale desde 2,6 s; `test_la_pieza_pedida_a_mano_vale_en_una_escena_corta` |
+| 26-12 | «ICE» a secas, en mayúsculas y al lado de su gorra roja, en EE. UU. se lee como la policía de inmigración | Siempre «BAG OF ICE» o con sus cubitos dibujados; política, ni sin querer (NORMAS §23) |
