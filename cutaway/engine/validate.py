@@ -1145,10 +1145,10 @@ STAGE_FROM = "2026-12-19"
 # poses del protagonista en 3D (= Toon3D.tsx POSES_3D; 19-12-2026: 22 movimientos nuevos sacados de lo que piden los guiones del canal)
 POSES_3D = ("stand", "talk", "point", "think", "shrug", "jump", "fall", "dance", "panic", "cheer", "facepalm", "cross_arms", "wave",
             "recoil", "plead", "look", "walk", "run", "sit", "stand_up", "drink", "open_door", "kneel", "flex", "scream", "salute", "stretch",
-            "hang", "hide", "bow", "kiss", "sneak", "spin", "lie", "shiver", "punch", "hug", "phone", "cover", "clap", "give", "grab", "write",
+            "hang", "hide", "bow", "kiss", "sneak", "spin", "lie", "shiver", "punch", "hug", "phone", "nod", "shake_head", "sore", "cover", "clap", "give", "grab", "write",
             "pull", "eat", "thumbs_up", "throw", "laugh", "clench", "ready",
-            "nod", "shake_head", "shove", "high_five", "handshake", "whisper", "pat", "shake",
-            "inspect", "work", "hammer", "finger_pull", "sprinkle", "ears", "hands_up", "sore")   # a dos (24-12-2026): Gestures.DUO; el otro personaje tiene que estar en el beat   # ready: salida de carrera, agachado con las manos en el suelo (24-12-2026)
+            "shove", "high_five", "handshake", "whisper", "pat", "shake",
+            "inspect", "work", "hammer", "finger_pull", "sprinkle", "ears", "hands_up")   # a dos (24-12-2026): Gestures.DUO; el otro personaje tiene que estar en el beat   # ready: salida de carrera, agachado con las manos en el suelo (24-12-2026)
 PANTS = ("soiling", "soiled")
 FLY = ("up", "hover", "launch", "land", "sputter", "crash")   # = Flight.FLY (22-12-2026): vuela con los sopladores de la armadura casera   # pantalón manchado (21-12-2026): crece en el beat / ya está
 GAITS = ("waddle",)   # andar de pato con pose walk (21-12-2026)

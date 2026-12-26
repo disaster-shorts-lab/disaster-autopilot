@@ -63,7 +63,7 @@ def test_los_objetos_nuevos_se_pueden_pedir():
     from cutaway.engine import catalogo as C
     assert len(MORE) == 23 and set(MORE) <= set(C.hand_props()); src = read("HandThings.ts"); assert all(re.search(rf"\b{n}: t\(", src) for n in MORE)
     for alias, real in (("coat", "jacket"), ("pills", "pill_bottle"), ("plant", "plant_pot"), ("bat", "baseball_bat")): assert f'{alias}: "{real}"' in read("Body.ts") and alias in C.any_hand_prop()
-    for n in ("pillow", "bowling_ball", "piggy_bank", "plant_pot", "fishbowl"): assert f'"{n}"' in re.search(r"export const TWO_HANDS = new Set\((.*?)\);", read("Toon3D.tsx"), re.S).group(1) and f"{n}: [" in read("Hold2.ts")
+    for n in ("pillow", "bowling_ball", "piggy_bank", "plant_pot", "fishbowl"): assert f'"{n}"' in re.search(r"\n\[(.*?)\]\.forEach\(\(n\) => TWO_HANDS\.add\(n\)\)", read("Toon3D.tsx")).group(1) and f"{n}: [" in read("Hold2.ts")
 
 
 @needs_node
