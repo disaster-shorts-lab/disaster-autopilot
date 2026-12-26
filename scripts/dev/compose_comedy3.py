@@ -35,7 +35,7 @@ def entierro():   # si bemol menor, marcha fúnebre: el entierro de algo que no 
     s = Song(88, 0.5, 32); L = [("Bb1", "F3 Bb3 Db4"), ("Gb1", "Gb3 Bb3 Db4")]
     M = ["Bb4 - - - Bb4 - - Bb4 Bb4 - - - Db5 - - C5", "C5 - - Bb4 Bb4 - - A4 Bb4 - - - - - . .", "Bb4 - - - Bb4 - - Bb4 Bb4 - - - Db5 - - C5", "C5 - - Bb4 Bb4 - - A4 Bb4 - - - - - . .",
          "Db5 - - - Eb5 - - F5 Ab5 - - - Gb5 - - F5", "F5 - - Eb5 Eb5 - - Db5 Db5 - - - - - . .", "Db5 - - - C5 - - Bb4 Bb4 - - - A4 - - Bb4", "C5 - - Bb4 Bb4 - - A4 Bb4 - - - - - . ."]
-    for sec, i, b in bars(s, [0, 0]):
+    for sec, i, b in bars(s, [0, 0, 0]):
         for q in (0, 1, 2, 3):   # dos acordes que se mecen, como en el original
             r, c = L[q % 2] if i % 8 < 4 or i % 8 > 5 else [("Db2", "F3 Ab3 Db4"), ("Ab1", "Gb3 Ab3 C4")][q % 2]
             s.note("tuba", r, b * 4 + q, 0.8, 100 if q in (0, 2) else 86); [s.note("church", n, b * 4 + q, 0.92, 62) for n in c.split()]
@@ -43,8 +43,9 @@ def entierro():   # si bemol menor, marcha fúnebre: el entierro de algo que no 
         s.line("mtr" if sec == 0 else "brass", b, M[i], 98, 0, 0.96, per=4); s.line("bone", b, M[i], 80, -1, 0.94, per=4)
         if i % 2 == 0: s.note("tubular", "Bb3", b * 4, 3.6, 108)
         if sec: [s.note("gospel", q, b * 4, 3.9, 66) for q in L[0][1].split()]
+        if sec == 2: s.line("trumpet", b, M[i], 74, 0, 0.94, per=4); s.comp("strings", b, L[0][1], [0, 4], 58, 1.8)
         s.drums(b, snare2="x.......x..x....", kick="x.......x.......")
-    s.save_args = dict(vols=dict(tuba=104, church=74, mtr=112, brass=88, bone=78, tubular=92, gospel=66, timp=92, drum=64), pans=dict(mtr=60, bone=74, church=54)); return s
+    s.save_args = dict(vols=dict(tuba=104, church=74, mtr=112, brass=88, bone=78, tubular=92, gospel=66, trumpet=78, strings=58, timp=92, drum=64), pans=dict(mtr=60, bone=74, church=54)); return s
 
 
 MORE = dict(barbacoa=barbacoa, entierro=entierro)
@@ -53,6 +54,6 @@ if __name__ == "__main__":
     out = Path(sys.argv[1]); only = sys.argv[2:] or list(MORE); A.SONGS.update(MORE); tmp = Path("/tmp/musica"); tmp.mkdir(exist_ok=True)
     for n in only:
         A.render(n, tmp); subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(tmp / f"{n}.ogg"), "-c:a", "libvorbis", "-q:a", "5", str(out / f"{n}.ogg")], check=True)
-    T = json.loads((out / "tunes.json").read_text(encoding="utf-8")); S = dict(barbacoa=[[0, 8], [8, 8], [16, 8]], entierro=[[0, 8], [8, 8]])
+    T = json.loads((out / "tunes.json").read_text(encoding="utf-8")); S = dict(barbacoa=[[0, 8], [8, 8], [16, 8]], entierro=[[0, 8], [8, 8], [16, 8]])
     for n in only: s = MORE[n](); T[n] = {"bpm": s.bpm, "beats": s.beats, "sections": S[n], "lufs": round(lufs(out / f"{n}.ogg"), 1)}
     (out / "tunes.json").write_text(json.dumps(T, indent=1) + "\n", encoding="utf-8")

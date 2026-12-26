@@ -18,7 +18,7 @@ from . import comedy_music as C
 SR = C.SR
 STINGS = C.DIR / "golpes"
 NAMES = ("tada", "fail", "dun", "sube", "baja", "arpa", "amor", "redoble", "ups", "idea", "boton", "intriga")
-MIN_S, MAX_SIDE, GAP_S = 4.2, 4, 5.5      # escena más corta que cambia de música · cambios por vídeo · segundos entre golpes
+MIN_S, SAID_S, MAX_SIDE, GAP_S = 4.2, 2.6, 4, 5.5      # escena más corta que cambia de música · cambios por vídeo · segundos entre golpes
 # (pieza, palabras de la escena, sitios, poses/gestos)
 MOODS = (
     ("entierro", r"\b(bur(?:y|ies|ied)|funerals?|eulog(?:y|ies)|coffins?|tombstones?|rest in peace|r\.i\.p)\b", (), ()),
@@ -78,12 +78,13 @@ def plan(scenes: list[dict], fps: int, dur: float, main: str) -> list[tuple[floa
     have = set(C.tunes()); q = []
     for i, s in enumerate(scenes):
         a = s["start"] / fps; z = scenes[i + 1]["start"] / fps if i + 1 < len(scenes) else dur; t = mood_of(s) if i else ""   # la primera escena presenta la música del vídeo
-        q.append([a if i else 0.0, z, t if t in have and t != main else main])
-    out = [q[0]] if q else [[0.0, dur, main]]
-    for a, z, t in q[1:]:
-        if t == out[-1][2]: out[-1][1] = z
-        else: out.append([a, z, t])
-    side = sorted((r for r in out if r[2] != main), key=lambda r: r[0] - r[1]); keep = [r for r in side if r[1] - r[0] >= MIN_S][:MAX_SIDE]
+        said = bool(i and (s.get("tune") or (s.get("visual") or {}).get("tune")))   # pedida a mano: le basta una escena más corta (26-12-2026: el entierro de la ensaladilla dura 3,8 s y se quedaba sin su marcha)
+        q.append([a if i else 0.0, z, t if t in have and t != main else main, said])
+    out = [q[0]] if q else [[0.0, dur, main, False]]
+    for a, z, t, said in q[1:]:
+        if t == out[-1][2]: out[-1][1] = z; out[-1][3] = out[-1][3] or said
+        else: out.append([a, z, t, said])
+    side = sorted((r for r in out if r[2] != main), key=lambda r: (not r[3], r[0] - r[1])); keep = [r for r in side if r[1] - r[0] >= (SAID_S if r[3] else MIN_S)][:MAX_SIDE]
     fin: list[list] = []
     for r in out:
         t = r[2] if r[2] == main or r in keep else main

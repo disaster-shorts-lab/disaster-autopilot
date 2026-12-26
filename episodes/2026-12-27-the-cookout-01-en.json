@@ -113,7 +113,8 @@
       "bg": "toon_ckfile",
       "insert": "neighbor_file",
       "nudge": false,
-      "tag": "DAY 1"
+      "tag": "DAY 1",
+      "sting": "intriga"
      }
     ]
    },
@@ -225,7 +226,8 @@
        "odessa",
        "nia"
       ],
-      "tag": "DAY 5"
+      "tag": "DAY 5",
+      "sting": false
      },
      {
       "head": "WITH",
@@ -254,7 +256,8 @@
        "nia"
       ],
       "tag": "DAY 5",
-      "hit": true
+      "hit": true,
+      "sting": false
      },
      {
       "head": "IT HAS",
@@ -415,12 +418,12 @@
       "tag": "DAY 6",
       "weather": "rain"
      }
-    ]
+    ],
+    "tune": "entierro"
    },
    "seen": {
     "eulogy": "eulogy_page"
-   },
-   "tune": "entierro"
+   }
   },
   {
    "id": "s6",
@@ -465,14 +468,15 @@
       "on": "hold",
       "bg": "toon_ckice",
       "tag": "WEEK 2",
-      "shows": "birth"
+      "shows": "birth",
+      "sting": false
      }
-    ]
+    ],
+    "tune": "nana"
    },
    "seen": {
     "ice": "bring_list"
    },
-   "tune": "nana",
    "pause_before": 0.5
   },
   {
@@ -541,15 +545,16 @@
       "time_of_day": "sunset",
       "tag": "WEEK 4",
       "crowd": "flee:10",
-      "weather": "storm"
+      "weather": "storm",
+      "sting": "dun"
      }
-    ]
+    ],
+    "tune": "duelo"
    },
    "seen": {
     "grandmas": "actor",
     "cheese": "actor"
    },
-   "tune": "duelo",
    "pause_before": 0.35
   },
   {
@@ -611,7 +616,8 @@
       "on": "T-shirt",
       "bg": "toon_ckshirt",
       "tag": "MONTH 3",
-      "hit": true
+      "hit": true,
+      "sting": false
      },
      {
       "head": "YOU'RE",
@@ -702,7 +708,8 @@
        }
       ],
       "on": "brought",
-      "bg": "toon_ckgary"
+      "bg": "toon_ckgary",
+      "sting": "dun"
      }
     ]
    },
