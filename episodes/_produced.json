@@ -2523,7 +2523,7 @@
       "id": "2026-12-26-other-moms-box-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "published",
       "render_run": 51944002286,
       "render": {
         "qa": "passed",
@@ -2541,7 +2541,18 @@
         ],
         "youtube_via": "direct",
         "due_at": "2026-12-26T20:27:33.000Z",
-        "publish_run": 51944002286
+        "publish_run": 51944002286,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent",
+          "youtube": "direct"
+        },
+        "confirm_tries": 1,
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhbNkYTN8q7/",
+          "tiktok": "https://tiktok.com/@mayday.atlas/video/7723712176900377895",
+          "youtube": "https://youtube.com/shorts/G-UA7mfZqU0"
+        }
       },
       "note": "Producción automática (GitHub) 21:30. QA superado (53.17 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (direct)"
     },
