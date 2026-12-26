@@ -84,3 +84,15 @@ def test_a_otro_se_lo_quita_de_las_manos_no_del_suelo():
     d = _node(HEAD + """console.log(JSON.stringify(["burger", "gift"].map((prop) => [0.03, 0.12, 0.25, 0.38, 0.6, 0.9].map((bt) => step(e, { pose: "grab", prop, pair: 1, gap: 0.95, turn: 0.6 }, bt, "stand").at[1]))));""", EXTRA)
     for row in d:
         assert min(row) > 0.55, row
+
+
+@needs_node
+def test_los_pies_no_patinan_estando_parado():
+    """Medido en los 46 gestos (26-12-2026): si cambia de sitio un pie, lo levanta; mientras está apoyado, en segundo y medio no se corre más de tres centímetros."""
+    d = _node("""
+const RES = {}, k = new R.Kit(); for (const [who, e] of [["earl", R.buildEarl3D(k)], ["rocco", R.buildRocco3D(k)]]) for (const pose of ["stand", "talk", "think", "look", "point", "give", "write", "phone", "salute", "cross_arms"]) {
+  const S = []; for (let i = 31; i <= 75; i++) { e.pose({ pose, mood: "neutral", bt: i / 30, from: "stand", fx: 0.4 }, 20 + i / 30, 0, 0, 0); S.push(MOD.GA.solesOf(e.root)); }
+  RES[who + " " + pose] = [0, 1].map((q) => { const low = Math.min(...S.map((s) => s[q].y)) + 0.006; let d = 0; for (let i = 1; i < S.length; i++) if (S[i][q].y < low && S[i - 1][q].y < low) d += Math.hypot(S[i][q].x - S[i - 1][q].x, S[i][q].z - S[i - 1][q].z); return +d.toFixed(4); }); }
+console.log(JSON.stringify(RES));""", 'export * as GA from "./Gait";')
+    bad = {n: q for n, q in d.items() if max(q) > 0.035}
+    assert not bad, bad

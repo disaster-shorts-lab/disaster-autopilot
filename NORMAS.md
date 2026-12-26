@@ -101,7 +101,8 @@ Registro de mejoras y su estado: documento «Registro de mejoras» del proyecto 
   bandeja) se lleva con las dos manos. Al comer o beber llega a la boca; de un recipiente (palomitas, patatas, galletas) sube el trozo.
   Quien come sin `prop` prueba lo que lleva el otro personaje (muslo del pavo, galleta del plato).
 - **Coger algo:** `pose: grab` con `prop` es agacharse y recogerlo del suelo: el objeto está en el suelo a su lado desde el primer
-  fotograma y sube con la mano. Úsalo cuando la frase diga que lo coge, lo encuentra o lo recoge.
+  fotograma y sube con la mano. Úsalo cuando la frase diga que lo coge, lo encuentra o lo recoge. Lo grande (caja, pavo,
+  regalo, trofeo) lo recoge con las dos manos, y con alguien al lado se lo quita de las manos en vez de cogerlo del suelo (§27).
 - **Plano corto del objeto:** `cam: "prop"` acerca la cámara a lo que lleva en la mano (se ven el objeto, la mano y el pecho). Además,
   en los cortes de relleno el motor lo hace solo cuando la frase nombra el objeto. Para objetos del decorado sigue siendo `insert`.
 - **El objeto reacciona:** con `recoil`, `scream`, `panic`, `jump`, `fall` o `cover` lo que lleva da un bote y se ladea; corriendo, se bambolea.
@@ -639,3 +640,16 @@ Los doce guiones del día, frase a frase y de cerca, con el motor de esa noche. 
   se mueve o él anda, ni a los gigantes de los que solo se ven las piernas a propósito.
 - **Con cinco o más alrededor es un corro**: que siga por los lados es lo natural, así que solo se arregla a quien casi cabía y se quita a quien apenas asomaba.
 - Para el guion: hasta tres personas alrededor de él caben enteras sin achicarlo mucho; con cuatro o más, mejor un corro (`crowd`).
+
+## 27. Los objetos son siempre los mismos (26-12-2026, repaso en movimiento de cuatro vídeos enteros; automático)
+
+- **Mismo tamaño y misma forma en todos los fotogramas** (`TrueThings.ts`). En un gesto rápido el brazo da un tirón de dibujo y se
+  alarga; la hamburguesa, el móvil o el regalo que lleva, no: antes se estiraban con él hasta la mitad más.
+- **Lo que está en el suelo no se mueve** hasta que lo agarra, y lo que se le cae se queda donde cayó. Descansa sobre su base, ni hundido
+  ni flotando, y la mano llega hasta él sea alto o bajo (`Hold2.restHeight`).
+- **Lo que cae al agua salpica** (`Splash.splashUp`): corona de agua y gotas de distinto tamaño, cada una por su lado. Nada de bolitas en
+  fila. Úsalo en cualquier pieza nueva con agua.
+- **La linterna alumbra hacia donde va** quien la lleva andando o corriendo, y el haz se apaga a lo lejos y al girarse hacia la cámara
+  (`HandGear.leadBeams`).
+- **Para verlo:** `scripts/dev/cortes.py` (los primeros fotogramas de cada plano) y `scripts/dev/parpadeos.py` (lo que cambia un fotograma y
+  vuelve). Casi todo esto duraba menos de tres décimas y no se veía en las hojas de una foto por frase.
