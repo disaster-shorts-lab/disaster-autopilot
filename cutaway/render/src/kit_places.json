@@ -53003,14 +53003,15 @@
     ],
     [
      "actor",
-     0.8,
+     0.84,
      0.4,
      -0.35,
      {
       "who": "cop",
-      "pose": "cover",
+      "pose": "stand",
       "mood": "cry",
-      "near": 0.82
+      "near": 0.84,
+      "nz": -0.1
      }
     ]
    ]
