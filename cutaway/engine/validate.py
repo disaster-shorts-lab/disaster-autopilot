@@ -2663,14 +2663,14 @@ _COVER_ROLE = (r"\b(?:your|my|his|her|the|a|an)\s+(brother|sister|mom|mother|dad
 
 
 @functools.lru_cache(maxsize=1)
-def _kit_props(stamp: float) -> dict:
+def _kit_by_place(stamp: float) -> dict:
     """Las piezas de cada sitio del kit (se vuelve a leer si el archivo cambia)."""
     return {f"toon_{p['name']}": p.get("props") or [] for p in json.loads((STAGES_FILE.parent / "kit_places.json").read_text(encoding="utf-8"))["places"]}
 
 
 def _kit_place(bg: str) -> list:
     """Piezas del sitio del kit (lista vacía si no es del kit)."""
-    return _kit_props((STAGES_FILE.parent / "kit_places.json").stat().st_mtime).get(bg, [])
+    return _kit_by_place((STAGES_FILE.parent / "kit_places.json").stat().st_mtime).get(bg, [])
 
 
 def _cover_unseen(ep: dict) -> list[str]:

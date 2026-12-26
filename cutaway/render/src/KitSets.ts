@@ -78,7 +78,7 @@ export const CROWD = { on: false, x: 0, z: 0, since: 0, strong: false, stink: fa
 export const WEATHER = { w: "" };
 /** Sin nadie delante: un sitio se monta siempre igual, lo pinte la pestaña que lo pinte. Si quedaba puesto el protagonista de la escena anterior, los animales
  *  nacían mirándole a él, y el plano que enseña al reno salía distinto según qué fotograma se hubiera hecho antes (24-12-2026, visto en el vídeo entero). */
-export const freshBeat = () => { Object.assign(BEAT, { on: false, x: 0, z: 0, bt: 0, close: 1, skew: 0, insert: false, two: null, mouth: null }); Object.assign(CROWD, { on: false, x: 0, z: 0, since: 0, strong: false, stink: false, act: "" }); WEATHER.w = ""; ALARM.bt = 99; };
+export const freshBeat = () => { Object.assign(BEAT, { on: false, x: 0, z: 0, bt: 0, close: 1, skew: 0, insert: false, two: null, mouth: null }); BEAT.open = 0; BEAT.who = "main"; BEAT.marks = []; Object.assign(CROWD, { on: false, x: 0, z: 0, since: 0, strong: false, stink: false, act: "" }); WEATHER.w = ""; ALARM.bt = 99; };
 export type CrowdUp = ((t: number) => void) & { crowd?: boolean };
 
 export type KitPlace = {

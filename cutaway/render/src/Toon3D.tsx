@@ -6000,7 +6000,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ marks, phone, titleRows = 2, seatS
       r.setSize(W * Qr(), H * Qr(), false); r.setPixelRatio(1); r.setClearColor(0x000000, 0); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; rRef.current = r;
     }
     WEATHER.w = weather && !INDOOR.has(toonBase(b.name)) && !insert ? weather : "";   // la gente de fondo reacciona al tiempo (20-12-2026)
-    BEAT.insert = !!insert; BEAT.open = speech; BEAT.who = speaker; BEAT.marks = marks ?? []; VOICE.start = VOICE.now - bt;
+    BEAT.open = speech; BEAT.who = speaker; BEAT.marks = marks ?? []; BEAT.insert = !!insert; VOICE.start = VOICE.now - bt;
     { const F = b.s.userData.fore as { root: THREE.Object3D } | undefined; if (F) F.root.visible = false; }   // el primer término no cuenta para el encuadre: se coloca al final
     const setAt = (u: number) => { BEAT.bt = u; b.ups.forEach((f) => f(t - bt + u)); b.s.updateMatrixWorld(true); }, shotKey = `${(t - bt).toFixed(2)}|${bd.toFixed(2)}|${shot}|${insert ?? ""}|${move ?? ""}`;
     if (has("cel_look") && !insert && b.s.userData.shotKey !== shotKey) { b.s.userData.shotKey = shotKey; const pets = creatures(b.s); setAt(0); holdSpots(pets, false); setAt(Math.min(0.7, bd / 2)); holdSpots(pets, true); holdHeads(b.s.children.filter((o) => (o.userData.kind === "person" || o.userData.kind === "mascot") && !o.userData.going)); }   // dónde está cada uno para decidir el encuadre
