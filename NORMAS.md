@@ -651,6 +651,12 @@ Los doce guiones del día, frase a frase y de cerca, con el motor de esa noche. 
 - **De dónde sale lo que coge** (`pose: grab`; sale solo, por el objeto): del suelo, lo que se deja o se cae al suelo (bolsas, cajas, ropa,
   cartas, dinero, el móvil, herramientas de jardín; lista `Hold2.FROM_FLOOR`, la misma en `foley.py`); de detrás de la espalda, con su
   «pop», todo lo demás: antes el perrito caliente y el micro los recogía del suelo. Un objeto nuevo que se recoja del suelo va a esa lista.
+- **Las cosas se usan** (`"pose": "use"` con su `prop`; `Tools.ts`): barrer, pasar la aspiradora, quitar nieve, batear, golf, soplar hojas,
+  taladrar, pesas, regar (con sus gotas), fregar el cristal, desatascar, llave inglesa, cambiar de canal, abanicarse, pescar, paraguas,
+  cepillarse los dientes, teclear en el portátil y jugar con el mando. Si la frase dice que lo hace, `use`: con `stand` o `point` y la
+  escoba en la mano parecía que la enseñaba. Trae su sonido y va de cuerpo entero si la herramienta llega al suelo. Se combina con
+  cualquier ánimo. Martillo, sal, lupa y libreta ya tenían su gesto y `use` los busca solo. Una herramienta nueva: su recorrido en
+  `Tools.TOOLS`, su compás en `foley.TOOLS` y sus palabras en `catalogo.USE_IS`.
 - **Lo que cae al agua salpica** (`Splash.splashUp`): corona de agua y gotas de distinto tamaño, cada una por su lado. Nada de bolitas en
   fila. Úsalo en cualquier pieza nueva con agua.
 - **La linterna alumbra hacia donde va** quien la lleva andando o corriendo, y el haz se apaga a lo lejos y al girarse hacia la cámara
