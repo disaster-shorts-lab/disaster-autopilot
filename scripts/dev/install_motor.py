@@ -154,6 +154,7 @@ def install(repo: Path) -> None:
     # borrar lo programado cuando Luis dice «no» antes de la salida (aprobación por defecto en los dos canales, 13-12-2026)
     (wfd / "motor-buffer-status.yml").write_text(motorize((src / "buffer-post-status.yml").read_text(), "Motor - Estado en Buffer (solo lectura)", "motor-buffer-status"))
     (wfd / "motor-buffer-delete.yml").write_text(motorize((src / "buffer-delete-posts.yml").read_text(), "Motor - Borrar posts de Buffer", "motor-buffer-delete"))
+    (wfd / "motor-voz.yml").write_text(motorize((src / "voz.yml").read_text(), "Motor - Voz por adelantado (sin render ni publicación)", "motor-voz"))
     if not (motor / "channel.json").exists():
         print("AVISO: falta motor/channel.json (identidad del canal): créalo antes de producir")
 
