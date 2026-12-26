@@ -1,0 +1,11 @@
+{"ts": "2026-12-26T08:56:09", "event": "episode_valid", "episode": "2026-12-26-no-receipt-01-en", "scenes": 14, "words": 149}
+{"ts": "2026-12-26T08:56:09", "event": "voice_models_available", "models": ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]}
+{"ts": "2026-12-26T08:56:26", "event": "voice_done", "engine": "gemini-3.8-flash-tts", "reused": false}
+{"ts": "2026-12-26T08:56:26", "event": "voice_pauses", "before_s": 61.94, "after_s": 50.49, "removed_s": 11.45, "longest_gap_s": 0.46}
+{"ts": "2026-12-26T08:56:26", "event": "voice_paced", "raw_s": 61.94, "tight_s": 50.49, "tempo": 1.0, "wps": 2.95}
+{"ts": "2026-12-26T08:56:37", "event": "subtitles_forced", "match": 0.98, "words": 149}
+{"ts": "2026-12-26T08:56:37", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-26T08:56:37", "event": "timeline", "method": "forced", "duration_s": 51.37, "cuts": [5.43, 9.07, 14.17, 17.2, 20.43, 23.5, 25.7, 30.5, 33.37, 36.53, 39.9, 44.5, 47.1]}
+{"ts": "2026-12-26T08:56:38", "event": "mouth", "shapes": 14, "accents": 49}
+{"ts": "2026-12-26T08:56:40", "event": "comedy_music", "ok": true, "tunes": [[0.0, "tango"]], "stings": [[11.817, "dun"], [24.2, "arpa"], [30.55, "idea"], [38.05, "tada"], [43.583, "dun"]]}
+{"ts": "2026-12-26T08:56:41", "event": "sfx_done", "cam_sfx": true, "punch_sfx": false}
