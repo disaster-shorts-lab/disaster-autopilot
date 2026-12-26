@@ -680,7 +680,7 @@
         "type": "mascot",
         "who": "earl",
         "x": 0.5,
-        "pose": "dance",
+        "pose": "jump",
         "mood": "love"
        }
       ],
@@ -773,14 +773,15 @@
        {
         "type": "mascot",
         "who": "earl",
-        "x": 0.5,
+        "x": 0.27,
         "pose": "recoil",
         "mood": "shock",
-        "take": "jaw_drop"
+        "take": "jaw_drop",
+        "mark": false
        }
       ],
       "on": "seconds",
-      "bg": "toon_lidwho"
+      "bg": "toon_lidsec"
      }
     ]
    }

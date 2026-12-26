@@ -54235,7 +54235,7 @@
       "mood": "happy",
       "near": 1.0,
       "hat": "mail",
-      "prop": "pizza_box"
+      "prop": "parcel"
      }
     ]
    ]
@@ -56197,6 +56197,43 @@
      -2.4,
      -2.0,
      0.4
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#d8c8a8",
+   "side": "#c8b898",
+   "floor": "#8a5a34",
+   "windows": true,
+   "name": "lidsec",
+   "desc": "mom's dining room: Gary next to him, eating a second drumstick with love",
+   "props": [
+    [
+     "family_photos",
+     -1.7,
+     -3.04
+    ],
+    [
+     "armchair",
+     2.3,
+     -2.1,
+     -0.4
+    ],
+    [
+     "actor",
+     1.02,
+     -0.4,
+     0.25,
+     {
+      "who": "gary",
+      "pose": "eat",
+      "mood": "love",
+      "prop": "drumstick",
+      "near": 1.02,
+      "nz": -0.6
+     }
     ]
    ]
   },
