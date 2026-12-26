@@ -87,21 +87,34 @@
   "qa": {
     "passed": true,
     "problems": [],
-    "warnings": [],
+    "warnings": [
+      "color: claridad 86 (bien: 20–84) de 52.0 a 53.0 s",
+      "color: quemado % 45 (bien: 0–24) de 52.0 a 53.0 s",
+      "color: color 10 (bien: 12–99) de 52.0 a 53.0 s"
+    ],
     "motion": {
       "any_moving_pct": 97.6,
       "local_moving_pct": 97.2,
       "dead_pct": 2.4,
       "longest_dead_s": 0.2,
-      "moving_area_pct": 24.4,
-      "composition_change_s": 1.4,
-      "hard_cuts": 11
+      "moving_area_pct": 23.3,
+      "composition_change_s": 1.44,
+      "hard_cuts": 12
+    },
+    "color": {
+      "claridad": 60.0,
+      "contraste": 20.6,
+      "negro %": 0.9,
+      "quemado %": 2.2,
+      "color": 29.2,
+      "sombra": 19.1
     },
     "duration_s": 53.17,
     "lufs": -14.1,
-    "size_mb": 57.0
+    "size_mb": 56.5,
+    "flashes": []
   },
-  "commit": "c77eff4214b005a53155fcc7277c8dbcc5577e21",
+  "commit": "6bffbad20ab9cc0308440d8235aed8e3660d46ba",
   "audio_sync": {
     "cuts": 13,
     "on_beat_pct": 69.2,
