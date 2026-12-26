@@ -158,8 +158,8 @@ export function familyTree(k: O, g: O, o: O) {
 export function garyBox(k: O, g: O) { const b = k.group(0, 0.136, 0, g); b.scale.setScalar(1.7); movingBox("GARY")(k, b); const S = k.group(0, 0.66, 0.06, g); S.scale.setScalar(1.55); salad(k, S, "bears", 1); }
 /** LA TERCERA BANDEJA: dos manos que entran por abajo, desde donde mira la cámara, y le plantan los macarrones delante (la abuela que no cabe a los lados). */
 export function trayBelow(k: O, g: O, o: O) {
-  const q = k.group(0, o.y ?? 0.42, 0, g), T = k.group(0, 0, 0, q), sk = o.skin ?? 0xa86e4a, sl = o.sleeve ?? 0xa678e0; T.scale.setScalar(o.s ?? 1.5); T.rotation.x = o.tilt ?? 0.5; mac(k, T, o.c ?? RED); [-1, 1].forEach((s) => reachIn(k, q, s * 0.4, -0.13, 0.5, s * 0.1, sk, sl, s, 1.0, "claw", [-s, 0.1, -0.2], 3.3, -1.48));
-  k.ups.push(Object.assign((t: number) => { const u = pop(Math.max(0, BEAT.bt - (o.at ?? 0.1)) / 0.34); q.position.set(0, (o.y ?? 0.42) - 0.3 * (1 - u) + 0.012 * Math.sin(t * 5.2), 1.6 * (1 - u)); q.rotation.z = 0.02 * Math.sin(t * 3.1); }, { near: true }));
+  const q = k.group(0, o.y ?? 0.42, 0, g), T = k.group(0, 0, 0, q), sk = o.skin ?? 0xa86e4a, sl = o.sleeve ?? 0xa678e0; T.scale.setScalar(o.s ?? 1.5); T.rotation.x = o.tilt ?? 0.5; mac(k, T, o.c ?? RED); [-1, 1].forEach((s) => reachIn(k, q, s * 0.4, -0.13, 0.5, s * 0.1, sk, sl, s, 1.0, "claw", [-s, 0.1, -0.2], 3.3, -1.52));
+  k.ups.push(Object.assign((t: number) => { const u = pop(Math.max(0, BEAT.bt - (o.at ?? 0.1)) / 0.34); q.position.set(0, (o.y ?? 0.42) + 0.012 * Math.sin(t * 5.2), 1.6 * (1 - u)); q.rotation.z = 0.02 * Math.sin(t * 3.1); }, { near: true }));
 }
 /** Cámara en trípode que dispara: el destello llega a los `at` segundos. */
 export function flashCam(A: O, k: O, g: O, o: O) { [-1, 0, 1].forEach((s) => rod(k, g, [s * 0.3, 0, s ? 0.18 : -0.3], [0, 1.02, 0], 0.022, 0x2a2d36, 0.008)); k.box(0.42, 0.28, 0.24, 0x2f3446, 0, 1.18, 0, 0.03, g); disc(k, g, 0.11, 0.18, 0x1d1d22, 0, 1.17, -0.18, 26); const f = k.box(0.24, 0.12, 0.08, 0xffffff, 0, 1.4, -0.06, 0.015, g); f.material = A.T(0xffffff, 0.8); void o; }

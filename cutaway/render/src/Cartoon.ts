@@ -490,26 +490,30 @@ export function buildEmanata(scene: THREE.Scene, hide: Set<THREE.Material>) {
     Object.entries(sprites).forEach(([k, s]) => {
       s.visible = !!p && k === mood && bt < 1.1; if (!s.visible || !p) return;
       const sp = popScale(bt * 1.4), out = bt > 0.85 ? Math.max(0, 1 - (bt - 0.85) / 0.25) : 1;
-      s.position.set(p.x + side * 0.54, p.y - 0.32 + 0.1 * sp, p.z + 0.1); s.scale.setScalar((k === "angry" || k === "scared" ? 0.62 : 0.54) * sp * out);   // al lado de la cabeza (24-12-2026): encima caía detrás del titular y se leía «#I FLY IN»
+      s.position.set(p.x + side * 0.54, p.y - 0.32 + 0.1 * sp, p.z + 0.1); s.scale.setScalar(EMA_SIZE(k) * sp * out);   // al lado de la cabeza (24-12-2026): encima caía detrás del titular y se leía «#I FLY IN»
     });
   },
-  /** Con la cámara ya puesta: el signo que asomaba cortado por el borde se arrima a la cabeza lo justo para caber (24-12-2026, el «?» de la cena con la suegra). */
-  fit(cam: THREE.Camera, head?: THREE.Vector3 | null, faces: THREE.Vector3[] = [], mid = head?.x ?? 0) { const gone = !!head && Math.abs(EM_V.copy(head).project(cam).x) > 0.95;   // en el primer plano del otro, el signo de quien no sale tampoco (salía un «?» gigante cortado)
-    Object.values(sprites).forEach((s) => { if (!s.visible) return; if (gone) { s.visible = false; return; } const x0 = s.position.x; let h = s.scale.x * (s === sprites.love || s === sprites.angry ? 0.45 : 0.37); const y = s.position.y, z = s.position.z, at = (d: number) => EM_V.set(s.position.x + d, y, z).project(cam).x; let a = at(-h), b = at(h), w = b - a; const near = w > EMA_MAX;
-    if (near) { const f = EMA_MAX / w; s.scale.multiplyScalar(f); h *= f; a = at(-h); b = at(h); w = b - a; }   // en el primer plano ocupaba media pantalla (25-12-2026)
-    if (w > 0.01) s.position.x += (a < -0.97 ? (-0.97 - a) / w : b > 0.97 ? (0.97 - b) / w : 0) * 2 * h;
-    if (near && head && Math.abs(s.position.x - head.x) - h < 0.24) s.visible = false;   // …y si no cabe al lado de la cara no sale: «!!» tapaba el ojo justo cuando la cara lo decía todo
-    // el signo de uno no le tapa la cara a otro (26-12-2026: el corazón de Earl, encima de la cara de su otra madre): se pasa al otro lado de su cabeza, y si allí tampoco cabe, no sale
-    const over = () => { const sx = at(0), sy = EM_V.y, r = Math.abs(at(h) - sx) * 0.82; return faces.some((f) => { const fx = EM_V.copy(f).project(cam).x, fy = EM_V.y, q = Math.abs(EM_V.set(f.x + 0.27, f.y, f.z).project(cam).x - fx); return Math.abs(fx - sx) < q + r && Math.abs(fy - sy) * (16 / 9) < q + r; }); };
-    const own = () => !!head && Math.abs(s.position.x - mid) < 0.24 + h;   // arrimado por el borde hasta taparle la frente a él mismo
-    if (s.visible && head && (own() || (faces.length && over()))) { s.position.x = mid + Math.sign(mid - x0 || 1) * Math.max(0.54, Math.abs(x0 - mid)); if (at(-h) < -0.97 || at(h) > 0.97 || own() || over()) s.visible = false; } }); } };
+  /** Con la cámara ya puesta: el signo que asomaba cortado por el borde se arrima a la cabeza lo justo para caber (24-12-2026, el «?» de la cena con la suegra); en el primer plano ocupa como mucho EMA_MAX (25-12-2026) y
+   *  no tapa su cara ni la de otro (26-12-2026: el corazón de Earl, encima de la cara de su otra madre): si de un lado no cabe, sale del otro, y si tampoco, no sale.
+   *  Se decide con su TAMAÑO FINAL, no con el que tiene mientras sale, y encoge poco a poco donde deja de caber: decidido fotograma a fotograma parpadeaba (el corazón salía un solo fotograma; el «#@!», dos sí y tres no). */
+  fit(cam: THREE.Camera, head?: THREE.Vector3 | null, faces: THREE.Vector3[] = [], mid = head?.x ?? 0) {
+    const gone = !!head && Math.abs(EM_V.copy(head).project(cam).x) > 0.95;   // en el primer plano del otro, el signo de quien no sale tampoco (salía un «?» gigante cortado)
+    Object.entries(sprites).forEach(([k, s]) => { if (!s.visible) return; if (gone) { s.visible = false; return; }
+      const { y, z } = s.position, x0 = s.position.x, at = (x: number) => EM_V.set(x, y, z).project(cam).x; let h = EMA_SIZE(k) * (k === "love" || k === "angry" ? 0.45 : 0.37); const w0 = at(x0 + h) - at(x0 - h); if (w0 < 0.01) return;
+      const near = w0 > EMA_MAX, f = near ? EMA_MAX / w0 : 1, perM = w0 / (2 * h); h *= f; s.scale.multiplyScalar(f);
+      const a = at(x0 - h), b = at(x0 + h), x1 = x0 + (a < -0.97 ? -0.97 - a : b > 0.97 ? 0.97 - b : 0) / perM;   // arrimado por el borde
+      const F = faces.map((v) => { const fx = EM_V.copy(v).project(cam).x, fy = EM_V.y; return [fx, fy, Math.abs(EM_V.set(v.x + 0.27, v.y, v.z).project(cam).x - fx)]; });
+      const room = (x: number, edge: boolean) => { const sx = at(x), sy = EM_V.y, r = h * perM * 0.82; let m = head ? Math.abs(x - mid) - 0.24 - h : 1; if (edge) m = Math.min(m, (0.97 - Math.abs(sx)) / perM - h);
+        F.forEach(([fx, fy, q]) => { m = Math.min(m, Math.max(Math.abs(fx - sx) - q - r, Math.abs(fy - sy) * (16 / 9) - q - r) / perM); }); return Math.min(1, Math.max(0, 1 + m / 0.06)); };   // 1 = cabe entero; 0 = se mete 6 cm o más
+      let q = room(x1, false), x = x1; if (q < 0.3 && head) { const x2 = mid + (Math.sign(mid - x0) || 1) * Math.max(0.54, Math.abs(x0 - mid)), q2 = room(x2, true); if (q2 > q + 0.4) { q = q2; x = x2; } }   // solo si de verdad no cabe: cambiar de lado a mitad del gesto se ve más que un signo algo más pequeño
+      s.position.x = x; s.scale.multiplyScalar(q); s.visible = q > 0.12; }); } };
 }
 /** Las caras de los demás que se ven en el sitio (figurantes, la vecina en la puerta…), en el mundo. `own`: el dueño del signo. */
 export function otherFaces(s: THREE.Object3D, own?: THREE.Object3D): THREE.Vector3[] {
   type Eyes = { eyes?: number[][] }; const had = s.userData.faceMeshes as { n: number; L: THREE.Object3D[] } | undefined; let L = had?.L; if (!L || had!.n !== s.children.length) { L = []; const M = L; s.traverse((o) => { if (((o as THREE.Mesh).geometry?.userData?.face as Eyes | undefined)?.eyes) M.push(o); }); s.userData.faceMeshes = { n: s.children.length, L }; }
   return L.filter((o) => { for (let q: THREE.Object3D | null = o; q && q !== s; q = q.parent) if (!q.visible || q === own) return false; return true; }).map((o) => { const E = ((o as THREE.Mesh).geometry.userData.face as Eyes).eyes!; return o.localToWorld(new THREE.Vector3((E[0][0] + E[1][0]) / 2, (E[0][1] + E[1][1]) / 2, (E[0][2] + E[1][2]) / 2)); });
 }
-const EM_V = new THREE.Vector3(), EMA_MAX = 0.5;   // ancho del signo en pantalla (de −1 a 1)
+const EM_V = new THREE.Vector3(), EMA_SIZE = (k: string) => (k === "angry" || k === "scared" ? 0.62 : 0.54), EMA_MAX = 0.5;   // ancho del signo en pantalla (de −1 a 1)
 
 /** ¡ZAS! Estrella de golpe de tebeo (24-12-2026): sale donde da algo que se lanza o un puñetazo, 0,26 s. Amarilla con el centro blanco y el
  *  borde de tinta, como las de los dibujos; antes el objeto llegaba al otro y no pasaba nada en pantalla. */
