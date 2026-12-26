@@ -554,7 +554,16 @@ def _loud(x: np.ndarray, ref: float = 0.24) -> np.ndarray:
     if p < 1e-9:
         return x
     c = np.concatenate([[0.0], np.cumsum(x ** 2)]); r = math.sqrt(float(np.max(c[n:] - c[:-n])) / n) if len(x) > n else math.sqrt(float(np.mean(x ** 2)))
-    return x * min(0.9 / p, ref / max(r, 1e-9))
+    y = x * min(0.9 / p, ref / max(r, 1e-9))
+    if r * min(0.9 / p, ref / max(r, 1e-9)) >= 0.8 * ref:
+        return y
+    # lo que es todo picos (rasgar papel, monedas, teclas) no llegaba: un chasquido suelto ponía el tope y el resto se quedaba catorce decibelios por debajo (26-12-2026). Se le aplastan los picos.
+    for k in (1.5, 2.2, 3.2, 4.6, 6.6, 9.5):
+        y = np.tanh(k * x / p); c = np.concatenate([[0.0], np.cumsum(y ** 2)]); r = math.sqrt(float(np.max(c[n:] - c[:-n])) / n) if len(y) > n else math.sqrt(float(np.mean(y ** 2)))
+        y = y * min(0.9 / float(np.max(np.abs(y))), ref / max(r, 1e-9))
+        if r * min(0.9 / float(np.max(np.abs(np.tanh(k * x / p)))), ref / max(r, 1e-9)) >= 0.8 * ref:
+            break
+    return y
 
 
 def _tape_of(names, synth, extra=()):

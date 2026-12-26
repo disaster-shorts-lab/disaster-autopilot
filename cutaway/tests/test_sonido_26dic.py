@@ -78,3 +78,17 @@ def test_cada_toma_grabada_dice_de_donde_sale():
     files = {re.sub(r"_\d\d\.(?:flac|ogg)$", "", p.name) for p in sfx_lib.DIR.glob("*_[0-9][0-9].*")}
     assert files <= set(sfx_lib.NAMES) | {n for n in files if n.startswith("amb")}, files - set(sfx_lib.NAMES)
     assert not files - listed, files - listed
+
+
+def test_todos_se_oyen_igual_de_fuerte():
+    """Rasgar papel y las monedas, que son todo picos, se quedaban catorce decibelios por debajo de los demás: en la mezcla no existían."""
+    flojos = {n: round(float(np.mean([foley._strong(f(s)) for s in range(4)])), 3) for n, f in piece_sounds.HIT.items() if n not in ("tick",)}
+    assert {n: v for n, v in flojos.items() if v < 0.13} == {}, flojos
+
+
+def test_el_soplido_se_mueve():
+    """Uno de cada tres sube y los demás bajan de tono; antes era ruido parado."""
+    def tono(x):
+        f = np.fft.rfftfreq(len(x), 1 / sfx.SR); X = np.abs(np.fft.rfft(x)) ** 2; return float((f * X).sum() / X.sum())
+    for seed in range(6):
+        x = sfx.whoosh(seed, 0.45); a, b = tono(x[: len(x) // 3]), tono(x[-len(x) // 3:]); assert 0.8 <= np.abs(x).max() <= 0.9 and (b > 1.3 * a if seed % 3 == 1 else a > 1.3 * b), (seed, a, b)
