@@ -1722,6 +1722,8 @@ export const PROPS: Record<string, PropFn> = {
   bring_list(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "sign"); g.userData.air = true; nearHim(k, g, o, x, z); P12.bringList(A, k, g, o); },
   family_tree(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "sign"); g.userData.air = true; nearHim(k, g, o, x, z); P12.familyTree(k, g, o); void A; },
   flash_cam(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "prop"); nearHim(k, g, o, x, z); P12.flashCam(A, k, g, o); },
+  gary_box(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "box"); nearHim(k, g, o, x, z); P12.garyBox(k, g); void A; },
+  tray_below(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "umbrella"); g.userData.air = true; g.userData.decor = true; nearHim(k, g, { near: 0, nz: 1, ...o }, x, z); P12.trayBelow(k, g, o); void A; },
   chair_canopy(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "umbrella"); g.userData.air = true; g.userData.decor = true; nearHim(k, g, { near: 0, nz: 0, ...o }, x, z); P12.chairCanopy(k, g, o); void A; },
   yard_sign(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "sign"); nearHim(k, g, o, x, z); P12.yardSign(k, g, { ...o, c: C(o, "c", 0xfffaf0) }); void A; },
   dog_leaves(A, k, x, z, ry, o) { const g = k.group(x, 0, z); g.rotation.y = ry; g.userData.kind = "animal"; g.userData.near = true; g.userData.air = true; const d = o.dir ?? 1, q = k.group(0, 0, 0, g); q.scale.set(1.35 * d, 1.35, 1.35); PS.dog(k, q, "run", C(o, "c", 0xc98a4a), C(o, "c2", 0xf6e2c0), 3); const v = k.group(0.52, 0.2, 0, q); suitcase(k, v, 0.34, 0.25, 0.13, C(o, "case", 0x3a7ad6)); v.children[0].position.y = -0.02; k.box(0.12, 0.05, 0.03, 0x5a3a1a, 0, 0.29, 0, 0.012, v);

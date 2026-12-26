@@ -59607,6 +59607,28 @@
     "#dff1ff"
    ],
    "horizon": "#dff1ff",
+   "shots": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0.25,
+     0.06,
+     -0.2
+    ],
+    [
+     -0.25,
+     -0.06,
+     -0.2
+    ],
+    [
+     0,
+     0,
+     -0.4
+    ]
+   ],
    "name": "ckcook",
    "desc": "the block cookout: bunting, a long table full of food, a grill and a DJ, everybody dances",
    "props": [
@@ -60790,7 +60812,7 @@
     ]
    ],
    "name": "ckyardseat",
-   "desc": "he sits in his own folding chair with a canopy that says EARL, three trays of mac and cheese come closer",
+   "desc": "he sits in his own folding chair with a canopy that says EARL, three trays of mac and cheese in his face: one from each side and one from below",
    "props": [
     [
      "porch_house",
@@ -60863,9 +60885,9 @@
     ],
     [
      "actor",
-     1.05,
-     2.02,
-     -0.95,
+     1.1,
+     2.0700000000000003,
+     -0.35,
      {
       "who": "odessa",
       "pose": "give",
@@ -60876,16 +60898,12 @@
      }
     ],
     [
-     "actor",
-     0.78,
-     1.12,
-     -0.35,
+     "tray_below",
+     0,
+     3.47,
+     0,
      {
-      "who": "loretta",
-      "pose": "stand",
-      "mood": "angry",
-      "prop": "mac_tray",
-      "keep": true
+      "nz": 1.0
      }
     ]
    ]
@@ -61835,6 +61853,16 @@
       "who": "tanya",
       "pose": "cross_arms",
       "mood": "sad"
+     }
+    ],
+    [
+     "gary_box",
+     1.22,
+     0.2,
+     -0.22,
+     {
+      "near": 1.22,
+      "nz": -0.12
      }
     ]
    ]

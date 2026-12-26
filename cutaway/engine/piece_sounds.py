@@ -19,6 +19,7 @@ from . import sfx as S
 SR = S.SR
 PLACES_FILE = Path(__file__).resolve().parent.parent / "render" / "src" / "kit_places.json"
 HAMMER_HZ, HAMMER_HIT = 2.1, 0.72        # = Gestures.ts
+PLATES = {"n": 8, "first": 2, "at": 0.42, "step": 0.3}   # = Props28.PLATES
 SALT_W = 19.0                            # = Gestures.ts
 BUILD_HITS = [(n + HAMMER_HIT) / HAMMER_HZ for n in range(3)]   # = Pieces5.BUILD_HITS
 
@@ -779,6 +780,8 @@ def cues(kind: str, o: dict, dur: float) -> list[Cue]:
         return [("pop", 0.12 + 0.04 * i, 0.1) for i in range(0, 6, 2)] + [("tape", float(g("at", 0.32)) - 0.1, 0.24), ("gavel", float(g("at", 0.32)) + 0.13, 0.4)]
     if kind == "tumbleweed":   # el viento del Oeste y las ramitas en cada bote
         return [("whoosh", 0.05, 0.22), ("whoosh", 1.0, 0.18)] + [("crumple", 3.1416 / 4.6 * i, 0.12) for i in range(1, 3)]
+    if kind == "tray_below":
+        return [("whoosh", 0.05, 0.24)]
     if kind == "flash_cam":
         return [("shutter", float(g("at", 0.5)), 0.5)]
     return []
@@ -831,6 +834,8 @@ def beat_cues(b: dict, bg: str, dur: float, before: str = "") -> list[Cue]:
             out += [("salt", 0.24 + 2 * math.pi / SALT_W * n, 0.26) for n in range(9)]
         elif pose == "finger_pull":
             pass   # la puerta ya suena
+        if m.get("prop") == "plate_tower":   # cada plato que cae en la pila (= Props28.PLATES)
+            out += [("clink", PLATES["at"] + PLATES["step"] * i, 0.24 + 0.02 * i) for i in range(PLATES["n"] - PLATES["first"])]
         bl = m.get("belly")
         if isinstance(bl, list) and bl[1] > bl[0]:   # la tripa que se llena: goma que se estira y un «boing» al acabar
             out += [("stretch", 0.12, 0.2), ("boing", 0.12 + (float(bl[2]) if len(bl) > 2 else 1.2), 0.16)]

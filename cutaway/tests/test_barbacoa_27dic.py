@@ -1,11 +1,13 @@
 """La barbacoa del barrio (27-12-2026): la música que se para como un disco, las piezas pedidas a mano, la foto con destello, los tiempos de la vista previa y los vecinos."""
 import json
+import re
 from pathlib import Path
 
 import numpy as np
 
 from cutaway.engine import ambience, piece_sounds, score, timeline
 from cutaway.engine import validate as V
+from cutaway.tests.refdata import ref
 
 SRC = Path(__file__).resolve().parents[1] / "render" / "src"
 
@@ -71,3 +73,26 @@ def test_los_vecinos_son_los_mismos_en_todas_partes():
         assert f"  {w}: {{ h:" in toon and f"{w}: {{ skin:" in avatar, w
         a = toon[toon.index(f"  {w}: {{ h:"):].split("skin: 0x")[1][:6]; b = avatar[avatar.index(f"{w}: {{ skin:"):].split('skin: "#')[1][:6]
         assert a == b, w   # el retrato del árbol y del móvil, con su mismo tono
+
+
+def test_los_platos_suenan_cuando_caen():
+    """La pila de platos crece plato a plato: el dibujo y el sonido usan los mismos tiempos."""
+    from cutaway.engine import piece_sounds as PS
+    m = re.search(r"PLATES = \{ n: (\d+), first: (\d+), at: ([\d.]+), step: ([\d.]+)", (SRC / "Props28.ts").read_text(encoding="utf-8"))
+    assert m and PS.PLATES == {"n": int(m[1]), "first": int(m[2]), "at": float(m[3]), "step": float(m[4])}
+    b = {"graphic": [{"type": "mascot", "who": "earl", "prop": "plate_tower"}]}
+    assert [c[0] for c in PS.beat_cues(b, "toon_ckplates", 2.6)].count("clink") == PS.PLATES["n"] - PS.PLATES["first"]
+    t = (SRC / "Toon3D.tsx").read_text(encoding="utf-8"); i = t.index("holdBoth(o, A, head"); assert "userData.live" in t[i:i + 700]   # con las dos manos también se mueve
+
+
+def test_la_sorpresa_no_se_destripa():
+    """Las nubes de azúcar no se ven hasta «it has marshmallows»."""
+    s3 = json.loads(ref("2026-12-27-the-cookout-01-en.json").read_text(encoding="utf-8"))["scenes"][2]["visual"]["beats"]; props = [g.get("prop") for b in s3 for g in (b["graphic"] if isinstance(b["graphic"], list) else [b["graphic"]])]
+    assert props[:2] == ["salad_plain", "salad_plain"] and s3[2]["insert"] == "salad_close"
+
+
+def test_la_mano_va_al_hombro_del_otro():
+    t, g = (SRC / "Toon3D.tsx").read_text(encoding="utf-8"), (SRC / "Gestures.ts").read_text(encoding="utf-8")
+    assert t.count("shoulderOf(actor.root)") == 2 and "sh: e2?.root.userData.shY" in t and "sh + 0.05" in g
+    assert '"sunhat"' in (SRC / "Cartoon.ts").read_text(encoding="utf-8").split("CROWNED = new Set(")[1][:240] and (SRC / "Hair.ts").read_text(encoding="utf-8").count("userData.crownHair =") == 2
+

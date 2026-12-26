@@ -209,7 +209,7 @@
         "x": 0.5,
         "pose": "give",
         "mood": "love",
-        "prop": "salad_bowl",
+        "prop": "salad_plain",
         "mark": false
        }
       ],
@@ -239,11 +239,12 @@
         "x": 0.5,
         "pose": "give",
         "mood": "happy",
-        "prop": "salad_bowl"
+        "prop": "salad_plain"
        }
       ],
       "on": "potato",
       "bg": "toon_ckcook",
+      "cam": "prop",
       "crowd": "dance:8",
       "crowd_cast": [
        "otis",
@@ -279,7 +280,7 @@
     ]
    },
    "seen": {
-    "salad": "salad_bowl"
+    "salad": "salad_plain"
    }
   },
   {
@@ -752,8 +753,7 @@
         "who": "secondary",
         "pose": "stand",
         "mood": "happy",
-        "x": 0.7,
-        "prop": "salad_bears"
+        "x": 0.7
        }
       ],
       "on": "hand",
@@ -779,8 +779,7 @@
         "who": "secondary",
         "pose": "stand",
         "mood": "confused",
-        "x": 0.68,
-        "prop": "salad_bears"
+        "x": 0.68
        }
       ],
       "on": "whisper",

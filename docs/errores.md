@@ -292,3 +292,9 @@ vídeo por bueno, repasar la lista entera.
 | 26-12 | En una frase con dos planos, el segundo entraba al empezar la frase y el primero duraba 0,8 s (las tres abuelas del duelo) | `"hit": true` en el segundo; la vista previa ya enseña los tiempos y pausas de verdad (`timeline.spoken`) |
 | 26-12 | La música pedida a mano (`tune`) para una escena de menos de 4,2 s no sonaba y no avisaba | `score.plan`: a mano vale desde 2,6 s; `test_la_pieza_pedida_a_mano_vale_en_una_escena_corta` |
 | 26-12 | «ICE» a secas, en mayúsculas y al lado de su gorra roja, en EE. UU. se lee como la policía de inmigración | Siempre «BAG OF ICE» o con sus cubitos dibujados; política, ni sin querer (NORMAS §24) |
+| 26-12 | De la ensaladilla se veían las nubes de azúcar dos planos antes de «it has marshmallows» | `salad_plain` hasta el descubrimiento; NORMAS §24 |
+| 26-12 | Loretta y Otis se cambiaban de lado entre dos planos de la misma frase: la cámara pasaba al otro costado y el grupo se recolocaba | sitio con `shots` de frente; NORMAS §24 |
+| 26-12 | El retrato de Earl en la libreta y en la polaroid parecía un hombre de piel oscura: barba desde la nariz y pelo castaño sobre las orejas | `Avatar.portrait`: gorra más alta, mofletes a la vista y orejas de su color |
+| 26-12 | La pila de platos se quedaba quieta 2,5 s: lo que se lleva con las dos manos no se movía nunca (`uprightProps` se saltaba `live`) | `live` también con las dos manos; `plate_tower` crece plato a plato con su «clinc» (`Props28.PLATES` = `piece_sounds.PLATES`) |
+| 26-12 | «A hand on his shoulder»: la mano le tapaba la boca a Gary, que es más alto | `Limbs.shoulderOf`: la mano va al hombro de cada cual (`Gestures.DUO.pat`) |
+| 26-12 | A la abuela de la pamela se le salía el afro por la copa | `Hair` marca `crownHair` y `Cartoon.hatPass` lo aplasta bajo los sombreros con copa |

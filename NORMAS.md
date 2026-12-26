@@ -597,6 +597,10 @@ Los doce guiones del día, frase a frase y de cerca, con el motor de esa noche. 
 - **Que el remate dure**: `"pause_before"` en la escena siguiente (hasta 0,8 s) deja más rato en pantalla el último plano, y `"pause"` en un beat mete el silencio antes de su palabra. Un plano corto con algo que leer o una reacción
   de grupo necesita 1,2 s por lo menos. La vista previa ya enseña esas pausas (`timeline.spoken`).
 - **Dos planos en la misma frase**: `"hit": true` en el segundo lo clava en su palabra; sin eso entra al empezar la frase y se come al primero.
+- **No destripar la sorpresa**: antes de que se descubra, el objeto va sin lo que lo delata (`salad_plain` hasta «it has marshmallows», y desde ahí `salad_bowl`). Lo mismo con una carta, un regalo o un disfraz.
+- **En una misma escena cada uno sigue en su lado**: si dos planos seguidos enseñan al mismo grupo, el sitio va con la cámara de frente (`shots` con giros pequeños); con la cámara cambiando de lado, Loretta y Otis se cambiaban el sitio.
+- **Un brazo que entra en plano llega hasta el borde del cuadro** (`reachIn` con `len`; `rx: -1.48` = viene desde la cámara): una manga cortada en el aire no es un brazo. Con tres que rodean a uno, el tercero entra desde la cámara (`tray_below`).
+- **Lo que se lleva con las dos manos puede moverse solo** (`userData.live`): la pila de platos crece plato a plato (`plate_tower`), cada uno con su «clinc».
 - **`"mark": false`** en la mascota quita el signo («!!», «?», corazón) cuando taparía la cara de quien está al lado.
 - **Dos piezas de música nuevas, a mano o por lo que cuenta la escena**: `barbacoa` (soul de porche), `entierro` (marcha fúnebre, para enterrar algo que no lo merece); `"tune"` en el `visual` vale desde 2,6 s de escena.
 - **En la calle él está a z ≈ 2,5 y en una sala a 0,6**: lo que tenga que estar a su lado se coloca ahí (o con `near` + `nz`), no en 0.
