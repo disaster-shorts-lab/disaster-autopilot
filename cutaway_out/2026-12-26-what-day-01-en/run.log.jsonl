@@ -1,0 +1,11 @@
+{"ts": "2026-12-26T08:55:15", "event": "episode_valid", "episode": "2026-12-26-what-day-01-en", "scenes": 14, "words": 127}
+{"ts": "2026-12-26T08:55:15", "event": "voice_models_available", "models": ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]}
+{"ts": "2026-12-26T08:55:31", "event": "voice_done", "engine": "gemini-3.8-flash-tts", "reused": false}
+{"ts": "2026-12-26T08:55:31", "event": "voice_pauses", "before_s": 59.16, "after_s": 45.13, "removed_s": 14.03, "longest_gap_s": 0.46}
+{"ts": "2026-12-26T08:55:31", "event": "voice_paced", "raw_s": 59.16, "tight_s": 45.13, "tempo": 1.013, "wps": 2.81}
+{"ts": "2026-12-26T08:55:42", "event": "subtitles_forced", "match": 0.992, "words": 127}
+{"ts": "2026-12-26T08:55:42", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-26T08:55:42", "event": "timeline", "method": "forced", "duration_s": 46.03, "cuts": [4.87, 9.6, 13.3, 18.07, 20.23, 23.33, 27.27, 28.93, 32.77, 35.37, 36.77, 39.9, 42.07]}
+{"ts": "2026-12-26T08:55:43", "event": "mouth", "shapes": 14, "accents": 43}
+{"ts": "2026-12-26T08:55:44", "event": "comedy_music", "ok": true, "tunes": [[0.0, "humo"]], "stings": [[14.15, "tada"], [21.516, "dun"], [37.617, "amor"], [43.417, "intriga"]]}
+{"ts": "2026-12-26T08:55:46", "event": "sfx_done", "cam_sfx": true, "punch_sfx": false}
