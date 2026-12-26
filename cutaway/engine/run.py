@@ -201,6 +201,8 @@ def synthesize(ep: dict, dest: Path, mode: str, log: RunLogger) -> tuple[Path, s
             """Una petición por voz en vez de una por turno (27-12-2026, dialogue.py): «La moneda» pedía 20 y el cupo es de 10 al día."""
             from . import dialogue, force_align
 
+            if not force_align.ready():
+                return None
             calm = ep.get("_calm") or len(words(narration_text(ep))) > LONG_WORDS
 
             def say(who: str, lines: list[str], wav: Path) -> tuple[Path, str]:
