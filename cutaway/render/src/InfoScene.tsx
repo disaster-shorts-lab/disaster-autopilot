@@ -284,6 +284,7 @@ const isCast = (w: unknown): boolean => CAST2.includes(castWho(w));
 // protagonista, un cuarto de segundo después (el tiempo de la reacción en los dibujos): se asusta con él, se tapa la cara, celebra…
 const REACT: Record<string, [string, string]> = {
   fall: ["recoil", "shock"], jump: ["cheer", "happy"], dance: ["dance", "happy"],
+  nod: ["look", "happy"], shake_head: ["shrug", "sad"],
   panic: ["recoil", "shock"], recoil: ["facepalm", "smug"], cheer: ["cheer", "happy"], point: ["look", "smug"], facepalm: ["shrug", "smug"],
   shrug: ["facepalm", "angry"], plead: ["cross_arms", "smug"], run: ["panic", "shock"], think: ["look", "smug"], wave: ["wave", "happy"],
   // 23-12-2026: el acompañante solo reaccionaba a 13 de las 49 acciones; con las demás se quedaba de pie mirando a cámara

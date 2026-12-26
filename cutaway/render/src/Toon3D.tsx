@@ -3264,12 +3264,13 @@ export function stackedBehind(set: THREE.Object3D, mains: { X: number; Z: number
   return out;
 }
 
-export const POSE_ALIAS: Record<string, string> = { nod: "stand", dead: "lie", faint: "lie", sleep: "lie", struggle: "pull", shock: "recoil", call: "phone",
+export const POSE_ALIAS: Record<string, string> = { nod: "stand", shake_head: "stand",   // de pie, y la cabeza dice que sí o que no (Body.yesNo)
+  dead: "lie", faint: "lie", sleep: "lie", struggle: "pull", shock: "recoil", call: "phone",
   surrender: "hands_up", arms_up: "hands_up", sprint_start: "ready", on_your_marks: "ready", yell: "scream", pay: "give", sign: "write", yawn: "stretch", duck: "hide", tiptoe: "sneak", twirl: "spin", hold: "give", steal: "grab", cold: "shiver", hold_it: "clench", clutch: "clench" };
 export const POSES_3D = ["stand", "talk", "point", "think", "shrug", "jump", "fall", "dance", "panic", "cheer", "facepalm", "cross_arms", "wave",
   "recoil", "plead", "look", "walk", "run", "sit", "stand_up", "drink", "open_door", "kneel", "flex", "scream", "salute", "stretch", "hang", "hide",
   "bow", "kiss", "sneak", "spin", "lie", "shiver", "punch", "hug", "phone", "cover", "clap", "give", "grab", "write", "pull", "eat", "thumbs_up", "throw", "laugh", "clench", "ready",
-  "shove", "high_five", "handshake", "whisper", "pat", "shake",   // a dos (24-12-2026): Gestures.DUO
+  "nod", "shake_head", "shove", "high_five", "handshake", "whisper", "pat", "shake",   // a dos (24-12-2026): Gestures.DUO
   "inspect", "work", "hammer", "finger_pull", "sprinkle", "ears", "hands_up"] as const;   // 25-12-2026: mirar por debajo, manos a la obra, martillazos, tirar con un dedo
 /** Acciones de la vida diaria (19-12-2026, Luis: «que puedan estar sentados, que se levanten, abrir una puerta, beber agua…»).
  *  `sit` (sentado en una silla que aparece debajo: nunca flota), `stand_up` (se levanta de la silla en 0,7 s), `drink` (se lleva la
@@ -3677,12 +3678,11 @@ export function alive(r: [number, number, number, number, number, number], p: { 
 /** Cuerpo vivo: balanceo del peso de un pie a otro, cabeza que asiente al hablar y, al llegar andando, las piernas se asientan en vez de
  *  quedarse rectas de golpe. */
 export function settle(p: { pose: string; bt: number; fx?: number; from?: string; listen?: [number, string][] }, t: number, open: number, body: THREE.Object3D, head: THREE.Object3D, L?: Leg, R?: Leg) {
-  if (BIG_POSES.includes(p.pose as never) || p.pose === "run" || p.pose === "walk") return;
+  head.userData.quick = 0; if (BIG_POSES.includes(p.pose as never) || p.pose === "run" || p.pose === "walk") return;
   const seed = seedOf(p.fx, t - p.bt);
   body.rotation.z += 0.02 * noise(t * 0.6, seed + 40);   // el peso pasa de un pie a otro sin ritmo fijo
-  head.rotation.x += headNod(p.bt, seed, Math.min(1, open * 1.6));   // asiente en los golpes de la frase, no en bucle
-  if (open < 0.05) head.rotation.x += listenNod(p.bt, p.listen);       // y si escucha, asiente en los golpes de la frase del otro
-  if (p.pose === "nod") head.rotation.x += 0.1 + 0.3 * Math.max(0, Math.sin(p.bt * 9.5)) * Math.min(1, p.bt / 0.12);   // decir que sí sin haber oído nada (25-12-2026)
+  // asiente en los golpes de la frase, no en bucle; y si escucha, en los golpes de la frase del otro. `quick`: lo que es cabezada y no postura, que Gestures.chinUp no recorta (las dejaba en la mitad, 26-12-2026)
+  const nod = headNod(p.bt, seed, Math.min(1, open * 1.6)) + (open < 0.05 ? listenNod(p.bt, p.listen) : 0); head.rotation.x += nod; head.userData.quick = nod;
   head.rotation.z += headTilt(p.bt, seed);
   const pd = p as { dist?: number; heading?: number };
   if (L && R && (p.from === "walk" || p.from === "run") && p.bt < 0.4 && pd.dist !== undefined) {
@@ -3727,6 +3727,8 @@ export function cheatToCamera(root: THREE.Object3D, cam: THREE.Camera) {
   const par = yawOf(new THREE.Vector3(0, 0, 1).transformDirection(h.parent.matrixWorld));
   let rel = par - toCam; rel = Math.atan2(Math.sin(rel), Math.cos(rel));   // giro del cuerpo respecto a la cámara
   if (Math.abs(rel) > FACE_CAM.away) return;
+  const sway = h.userData.sway as [number, number] | undefined;   // negar con la cabeza (Body.yesNo): el vaivén entero cabe dentro de lo que se puede girar, con el centro más hacia el público (al acompañante, girado hacia el otro, el tope se lo comía)
+  if (sway) { const lim = Math.max(0, FACE_CAM.max - sway[1]), mid = Math.max(-lim, Math.min(lim, rel + h.rotation.y - sway[0])); h.rotation.y = Math.max(-FACE_CAM.neck, Math.min(FACE_CAM.neck, mid + sway[0] - rel)); (root.userData.regrip as (() => void) | undefined)?.(); return; }
   const face = rel + h.rotation.y;
   if (Math.abs(face) <= FACE_CAM.max) return;
   const want = Math.sign(face) * FACE_CAM.max - rel;

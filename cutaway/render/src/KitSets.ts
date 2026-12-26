@@ -1776,7 +1776,8 @@ export const PROPS: Record<string, PropFn> = {
   // enchufe del planeta, gato que tira cosas, pesquero y celda, maleta con una libra de más y autoservicio sin coche
   // ---- repaso plano a plano del 25-12-2026 (Pieces5.ts): lo que se decía y no se veía
   screw_row(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "prop"); g.userData.air = true; nearHim(k, g, o, x, z); P5.screwRow(k, g, o); void A; },
-  sunrise(A, k, x, z, ry, o) { const g = k.group(x, 0, z); g.rotation.y = ry; g.userData.air = true; g.userData.decor = true; P5.sunrise(k, g, o); void A; },
+  sunrise(A, k, x, z, ry, o) { const F = Math.max(1, 236 / Math.max(20, Math.hypot(x, z))), g = k.group(x * F, 0, z * F); g.scale.setScalar(F); g.rotation.y = ry;   // detrás de los cerros (están a 150–220 m) y del mismo tamaño a la vista: salía delante de ellos (26-12-2026)
+    g.userData.air = true; g.userData.decor = true; P5.sunrise(k, g, o); void A; },
   house_fall(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "building"); g.userData.air = true; P5.houseFall(k, g, o, () => PROPS.house(A, k, 0, 0, 0, o)); },
   house_build(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "building"); g.userData.air = true; P5.houseBuild(k, g, o, () => PROPS.house(A, k, 0, 0, 0, o)); },
   open_gift(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "prop"); nearHim(k, g, o, x, z); P5.openGift(k, g, o); void A; },

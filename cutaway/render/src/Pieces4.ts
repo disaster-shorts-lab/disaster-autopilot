@@ -105,7 +105,8 @@ export function bikeBox(A: O, k: O, g: O, o: O) {
   tag(A, k, g, ["BIKE"], 0.62, 0.26, "#c89a5e", "#8a2a1a", 0, 0.36, 0.39); k.box(1.26, 0.07, 0.052, 0xe8dcc0, 0, 0.12, 0.36, 0.004, g);
 }
 export function boxNote(A: O, k: O, g: O, o: O) {
-  const y = 1.2, c = 0xc89a5e, q = k.group(0, y, 0, g); q.scale.setScalar(o.s ?? 1); k.box(1.7, 1.45, 0.3, c, 0, 0, -0.1, 0.02, q); k.box(1.72, 0.12, 0.31, 0xe8dcc0, 0, 0.5, -0.1, 0.005, q); tag(A, k, q, ["BIKE"], 0.9, 0.3, "#c89a5e", "#8a2a1a", -0.28, 0.24, 0.06); k.box(1.32, 0.5, 0.012, 0xffd23a, 0, -0.27, 0.056, 0.01, q); tag(A, k, q, o.text ?? ["1 EXTRA SCREW", "INCLUDED"], 1.24, 0.43, "#ffd23a", "#1d1d22", 0, -0.27, 0.07); bigScrew(k, q, 0.6, 0.26, 0.16, 0.8); focus(k, g, { fy: y + 0.3 * (o.s ?? 1), ...o }, y, 4.6 * (o.s ?? 1), 0.1);
+  const s = o.s ?? 1, y = 0.725 * s, c = 0xc89a5e, q = k.group(0, y, 0, g); q.scale.setScalar(s); k.box(1.7, 1.45, 0.62, c, 0, 0, -0.26, 0.02, q);   // apoyada en el suelo (flotaba a medio metro, 26-12-2026)
+  k.box(1.72, 0.12, 0.63, 0xe8dcc0, 0, 0.5, -0.26, 0.005, q); tag(A, k, q, ["BIKE"], 0.9, 0.3, "#c89a5e", "#8a2a1a", -0.28, 0.24, 0.06); k.box(1.32, 0.5, 0.012, 0xffd23a, 0, -0.27, 0.056, 0.01, q); tag(A, k, q, o.text ?? ["1 EXTRA SCREW", "INCLUDED"], 1.24, 0.43, "#ffd23a", "#1d1d22", 0, -0.27, 0.07); bigScrew(k, q, 0.6, 0.26, 0.16, 0.8); focus(k, g, { ...o, fy: y + 0.06 * s }, y, 4.6 * s, 0.1);
 }
 /** Tornillo grande con su cabeza de estrella y su rosca. */
 export function bigScrew(k: O, g: O, x: number, y: number, z: number, s: number) {

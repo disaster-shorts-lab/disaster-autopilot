@@ -271,3 +271,8 @@ vídeo por bueno, repasar la lista entera.
 | 26-12 | Dos parpadeos seguidos en un cuarto de segundo: el del final de la frase y uno al azar | `ClayEyes.blinkAt(…, taken)` |
 | 26-12 | Un `prop` que no existe («letter», «colander») sacaba la mano vacía sin que nada avisara | `validate._hand_rules`; `test_un_objeto_de_mano_que_no_existe_se_rechaza` |
 | 26-12 | El subtítulo se apagaba de uno a nueve fotogramas y volvía, de quince a cuarenta y seis veces por vídeo (y siempre tres fotogramas en cada corte) | `ClayCaptions.captionAt` (`HOLD_GAP`: aguanta hasta la palabra siguiente y entra con el plano); `test_clay_captions`; se busca con `scripts/dev/parpadeos.py` |
+| 26-12 | «Then he nods» era quedarse de pie: `nod` y `shake_head` no existían y salían como `stand` | `Body.yesNo` (sí y no con la cabeza, protagonista y segundo personaje); «asentir» y «negar con la cabeza» se exigen desde el 27-12 |
+| 26-12 | Las cabezadas al hablar se quedaban en la mitad: la compensación de la visera (`chinUp`) y el giro hacia la cámara (`cheatToCamera`) se las comían | `head.userData.quick` y `sway`; `test_boca_26dic` |
+| 26-12 | Los hombros caían de golpe en un fotograma cada vez que se repetía el encogerse de hombros | `Attitudes.shrugUp` sale de donde estaba |
+| 26-12 | Un gesto que no existe («swim», «cry») era quedarse de pie sin que nada avisara | `validate._pose_rules` (vídeos desde el 27-12) |
+| 26-12 | «ONE SCREW LEFT»: el sol gigante salía por DELANTE de los cerros y la caja de la bici flotaba a medio metro del suelo | `KitSets.sunrise` se va a 236 m con el mismo tamaño a la vista; `Pieces4.boxNote` apoyada |

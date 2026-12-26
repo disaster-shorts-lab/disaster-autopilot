@@ -481,7 +481,7 @@ export function mouthFor(p: { pose?: string; bt: number; mood?: string }, open: 
 /** LA VISERA NO TAPA LOS OJOS: en lo que se inclina hacia delante la cabeza compensa y la cara sigue mirando al público. */
 export const FACE_DOWN = 0.13, BOWED = new Set(["bow", "lie", "fall", "grab", "sleep", "ready", "eat", "drink", "write"]);
 export function chinUp(q: BodyParts, pose: string) {
-  if (BOWED.has(pose)) return; const pitch = q.body.rotation.x + q.torso.rotation.x + q.head.rotation.x, max = pose === "facepalm" || pose === "hide" ? 0.3 : FACE_DOWN;
+  if (BOWED.has(pose)) return; const quick = (q.head.userData.quick as number | undefined) ?? 0, pitch = q.body.rotation.x + q.torso.rotation.x + q.head.rotation.x - quick, max = pose === "facepalm" || pose === "hide" ? 0.3 : FACE_DOWN;
   if (pitch > max) q.head.rotation.x -= 0.9 * (pitch - max);
 }
 /** Gestos que necesitan las dos manos libres: ahí no se saca la carpeta por defecto (Gary). */
