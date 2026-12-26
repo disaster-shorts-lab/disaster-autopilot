@@ -106,22 +106,26 @@ export function buildFore(k: O, name: string, desc: string, indoor: boolean) {
 export type Rect = [number, number, number, number];   // x0, y0, x1, y1 en px de 1080 × 1920
 type Held = { k: string; i: number; at: THREE.Vector3; q: THREE.Quaternion; s: number; side: number; lam: number } | { k: string; i: -1 };
 /** Lo que ocupa algo en pantalla (su caja, proyectada). */
-export function rectOf(o: THREE.Object3D, c: THREE.PerspectiveCamera): Rect | null { const B = new THREE.Box3().setFromObject(o); if (B.isEmpty()) return null; const V = new THREE.Vector3(); let r: Rect = [1e9, 1e9, -1e9, -1e9];
+export const rectOf = (o: THREE.Object3D, c: THREE.PerspectiveCamera) => boxRect(new THREE.Box3().setFromObject(o), c);
+/** Sitio que se le guarda a quien está de pie en (x, z): siempre el mismo, haga el gesto que haga (si dependiera de la postura, dos máquinas que empiezan el plano por fotogramas distintos pondrían la pieza en esquinas distintas). */
+export const standRect = (x: number, z: number, c: THREE.PerspectiveCamera, k = 1, half = 0.62) => boxRect(new THREE.Box3(new THREE.Vector3(x - half * k, 0, z - 0.3 * k), new THREE.Vector3(x + half * k, 2 * k, z + 0.3 * k)), c);
+export function boxRect(B: THREE.Box3, c: THREE.PerspectiveCamera): Rect | null { if (B.isEmpty()) return null; const V = new THREE.Vector3(); let r: Rect = [1e9, 1e9, -1e9, -1e9];
   for (let i = 0; i < 8; i++) { V.set(i & 1 ? B.max.x : B.min.x, i & 2 ? B.max.y : B.min.y, i & 4 ? B.max.z : B.min.z).project(c); if (V.z > 1) return [0, 0, 1080, 1920]; const x = (V.x + 1) * 540, y = (1 - V.y) * 960; r = [Math.min(r[0], x), Math.min(r[1], y), Math.max(r[2], x), Math.max(r[3], y)]; } return r; }
 /** ¿Está la pieza delante de alguien? (solo en el ensayo): nombre de la pieza y cuánto pisa, en px, la caja de cada uno. */
 export function foreHits(s: THREE.Scene, c: THREE.PerspectiveCamera, who: { n: string; root: THREE.Object3D }[]): { k: string; r: number[]; hit: string[] } | null {
   const F = s.userData.fore as { root: THREE.Object3D; made: { g: THREE.Object3D; k: string }[] } | undefined; if (!F?.root.visible) return null; const m = F.made.find((q) => q.g.visible); if (!m) return null; const r = rectOf(m.g, c); if (!r) return null;
   const hit = who.map((q) => { const p = rectOf(q.root, c); if (!p) return ""; const w = Math.min(p[2], r[2]) - Math.max(p[0], r[0]), h = Math.min(p[3], r[3]) - Math.max(p[1], r[1]); return w > 30 && h > 30 ? `${q.n}:${Math.round(w)}x${Math.round(h)}` : ""; }).filter(Boolean); return { k: m.k, r: r.map(Math.round), hit };
 }
-/** La pieza de este plano: se elige UNA vez, con la cámara de cuando empieza, en la esquina de abajo que esté libre; después se queda quieta en el sitio y es la cámara la que se mueve. `far`: a cuánto está
- *  el protagonista (la pieza va, para el ojo, a algo más de la mitad del camino; se dibuja más cerca de la cámara, a la misma vista, para que el suelo no la corte). */
-export function placeFore(s: THREE.Scene, c: THREE.PerspectiveCamera, key: string, far: number, busy: () => Rect[]) {
+/** La pieza de este plano: se elige UNA vez, con `c0` (la cámara del plano quieta: sin su vaivén, sus temblores ni sus acercamientos, igual en todos sus fotogramas), en la esquina de abajo que esté
+ *  libre; después se queda quieta en el sitio y es la cámara (`c`) la que se mueve. `far`: a cuánto está el protagonista (la pieza va, para el ojo, a algo más de la mitad del camino; se dibuja más
+ *  cerca de la cámara, a la misma vista, para que el suelo no la corte). */
+export function placeFore(s: THREE.Scene, c: THREE.PerspectiveCamera, c0: THREE.PerspectiveCamera, key: string, far: number, busy: () => Rect[]) {
   const F = s.userData.fore as { root: THREE.Object3D; made: { g: THREE.Object3D; w: number; h: number }[]; seed: number } | undefined; if (!F) return;
   let H = s.userData.foreHeld as Held | undefined;
-  if (H?.k !== key) { const n = [...key].reduce((a, ch) => (a * 33 + ch.charCodeAt(0)) >>> 0, F.seed), R = busy(), D = 0.56 * far, U = (2 * D) / c.projectionMatrix.elements[0]; H = { k: key, i: -1 };
+  if (H?.k !== key) { const n = [...key].reduce((a, ch) => (a * 33 + ch.charCodeAt(0)) >>> 0, F.seed), R = busy(), D = 0.56 * far, U = (2 * D) / c0.projectionMatrix.elements[0]; H = { k: key, i: -1 };
     const free = (r: Rect) => !R.some((q) => Math.min(q[2], r[2]) - Math.max(q[0], r[0]) > 14 && Math.min(q[3], r[3]) - Math.max(q[1], r[1]) > 14);
     find: for (const k of [1, 0.82, 0.66]) for (let a = 0; a < F.made.length; a++) for (const side of n % 2 ? [-1, 1] : [1, -1]) { const i = (n + a) % F.made.length, m = F.made[i], w = m.w * k * 1080, h = m.h * k * 1080, r: Rect = side < 0 ? [0, 1920 - h, w, 1920] : [1080 - w, 1920 - h, 1080, 1920]; if (!free(r)) continue;
-      const V = new THREE.Vector3(side, -1, 0.5).unproject(c), dir = V.sub(c.position), f = new THREE.Vector3(0, 0, -1).applyQuaternion(c.quaternion); V.multiplyScalar(D / Math.max(0.01, dir.dot(f))); H = { k: key, i, at: c.position.clone().add(V), q: c.quaternion.clone(), s: U * k, side, lam: Math.min(1, 1.9 / D) }; break find; }
+      const V = new THREE.Vector3(side, -1, 0.5).unproject(c0), dir = V.sub(c0.position), f = new THREE.Vector3(0, 0, -1).applyQuaternion(c0.quaternion); V.multiplyScalar(D / Math.max(0.01, dir.dot(f))); H = { k: key, i, at: c0.position.clone().add(V), q: c0.quaternion.clone(), s: U * k, side, lam: Math.min(1, 1.9 / D) }; break find; }
     s.userData.foreHeld = H; }
   F.root.visible = H.i >= 0; F.made.forEach((m, i) => { m.g.visible = i === (H as Held).i; }); if (H.i < 0 || !("at" in H)) return;
   F.root.position.copy(H.at).sub(c.position).multiplyScalar(H.lam).add(c.position); F.root.quaternion.copy(H.q); F.root.scale.set(-H.side * H.s * H.lam, H.s * H.lam, H.s * H.lam); F.root.updateMatrixWorld(true);

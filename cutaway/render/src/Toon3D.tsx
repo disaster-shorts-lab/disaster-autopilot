@@ -74,7 +74,7 @@ import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js
 import { anyCar, buildCar, type CarStyle, slab, softShape } from "./Cars";
 import { suburbHouse } from "./Pieces2";
 import { homeOf, TOWN } from "./Town";
-import { buildFore, foreHits, placeFore, rectOf, type Rect } from "./Fore";
+import { buildFore, foreHits, placeFore, rectOf, standRect, type Rect } from "./Fore";
 import { bookshelf } from "./Pieces8";
 
 const W = 1080, H = 1920, Q = 0.75;   // 3D a 810×1440 y escalado: igual a la vista (comparado) y −30 % de tiempo
@@ -3129,7 +3129,7 @@ const tucked = (q: Tuck, mood: string, t: number) => { const up = mood === "scar
 /** Cuánto se desvía hacia un lado, por cada metro de fondo, la mirada del plano `shot` respecto a la del primero (Beat.skew). */
 const SKEW_V = new THREE.Vector3(), slopeOf = (name: string, shot: number) => { poseCamera(SKY_CAM, camDef(name), 0, 0, shot, INDOOR.has(toonBase(name)) ? ROOMS[toonBase(name)] ?? ROOMS.toon_living : undefined); SKY_CAM.updateMatrixWorld(); SKY_CAM.getWorldDirection(SKEW_V); return SKEW_V.x / Math.max(0.2, -SKEW_V.z); };
 export const lookSkew = (name: string, shot: number) => (shot ? slopeOf(name, shot) - slopeOf(name, 0) : 0);
-const SIGHT_CAM = new THREE.PerspectiveCamera(), SKY_CAM = new THREE.PerspectiveCamera(30, W / H, 0.1, 900);
+const SIGHT_CAM = new THREE.PerspectiveCamera(), SKY_CAM = new THREE.PerspectiveCamera(30, W / H, 0.1, 900), PRE_CAM = new THREE.PerspectiveCamera(30, W / H, 0.1, 900);
 /** El plano de base visto por la gente que reacciona (Crowd3D): para que cada uno se ponga donde se le ve. */
 const CROWD_CAM = new THREE.PerspectiveCamera();
 function crowdView(name: string, size: number | undefined, shot: number, t: number, cast: { X: number; Z: number }[]): CrowdView {
@@ -6477,6 +6477,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ phone, titleRows = 2, seatSaid, ag
         const hw = Math.abs(x1.x - x0.x), f = (1 + hw - Math.abs(x0.x)) / (2 * hw);
         if (f > 0 && f < EDGE_MIN) m.root.visible = false; }
     }
+    PRE_CAM.copy(c, false); PRE_CAM.updateMatrixWorld();   // la cámara del plano, antes de su vaivén, sus temblores y sus acercamientos: con ella se coloca lo que es de todo el plano (lo de delante, lo del cielo)
     // cámara en mano: tiembla un poco con el pánico, al huir y con los sustos (19-12-2026)
     const boomShake = fxKind === "boom" && bt > BOOM_AT && bt < BOOM_AT + 0.6 ? 0.08 * (1 - (bt - BOOM_AT) / 0.6) : 0;
     if (hero && !insert && !stF && (boomShake > 0 || fxKind === "zap" || ["panic", "run", "scream", "shiver"].includes(String(hero.pose)) || ["scared", "shock"].includes(String(hero.mood)))) {
@@ -6516,6 +6517,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ phone, titleRows = 2, seatSaid, ag
       }
     }
     if (!room && b.s.userData.skyC) { poseCamera(SKY_CAM, camDef(b.name), 0, size ? fitPerson(b.name, size).dy : 0, shot, undefined); if (cast.length) frameCast(SKY_CAM, cast, PERSON_M); SKY_CAM.updateMatrixWorld(); }   // el sol y la luna, según el plano al empezar: no bailan con la cámara
+    (b.s.userData.guest as ((c: THREE.PerspectiveCamera, t: number) => void) | undefined)?.(PRE_CAM, t);   // lo que cruza el cielo (SkyGuests.ts)
     const own = !tod && lights !== "party" ? (b.s.userData.noche as "lamp" | "dark" | "sky" | undefined) : undefined, dark = !!room && (lights === "off" || own === "dark" || tod === "night" && b.s.userData.noche === "dark"), hour = dark || own ? "night" : tod === "day" ? undefined : tod, aim2 = insert && focusO ? focusO.getWorldPosition(new THREE.Vector3()) : null, castX = aim2 ? aim2.x : cast.length ? cast.reduce((q, w) => q + w.X, 0) / cast.length : 0, castZ = aim2 ? aim2.z + 0.6 : cast.length ? cast.reduce((q, w) => q + w.Z, 0) / cast.length : 0.8;   // `"lights": "off"`: a oscuras, solo la luna (25-12-2026)
     screenGlow(has("cel_look") && hour === "night" && (dark || !room) && !insert && person && !person2 && person.prop && (person.prop === "smartphone" || /^phone_(?!light|dead)/.test(person.prop)) && !["phone", "phone_loud", "phone_whisper", "throw"].includes(String(person.pose)) ? 0.96 + 0.04 * Math.sin(t * 9) : 0);   // «scrolling at 3 AM»
     const haze = atm.update(b.s, weather, hour, !!room, c, t, SKY_CAM, dark, lapse ? Math.pow(1 - Math.min(1, Math.max(0, bt) / 1.9), 2.2) : 0);
@@ -6528,9 +6530,11 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ phone, titleRows = 2, seatSaid, ag
     // 21-12-2026: lo que la cámara tiene pegado o la envuelve (un árbol en un giro, una viga del ático con la grúa) no sale en este
     // fotograma (truco de rodaje): si no, el plano cercano lo corta y media pantalla se ve negra. Nunca paredes, suelos ni personajes.
     c.updateMatrixWorld(); for (const o of camBlockers(b.s, c.position, [e3.root, pov.g, ...(e2 ? [e2.root] : [])])) if (o.visible) { o.visible = false; stOcc.push(o); }
-    if (b.s.userData.fore && !insert && !stF && !stS && !move && !trav && cast.length && !hero?.pov && !hero?.pole && !hero?.path) placeFore(b.s, c, shotKey, c.position.distanceTo(new THREE.Vector3(castX, 1, castZ)), () => {   // algo del sitio por delante, en la esquina de abajo que esté libre
-      const R: Rect[] = [], add = (o: THREE.Object3D | null | undefined, grow = 0, down = 0) => { if (!o || !o.visible) return; const r = rectOf(o, c); if (r) R.push([r[0] - grow, r[1], r[2] + grow, r[3] + down]); };   // con aire: se mueven durante el plano
-      add(e3.root, 90, 46); if (e2) add(e2.root, 90, 46); b.s.children.forEach((o) => { const kind = String(o.userData.kind), who = ["person", "mascot", "animal", "seated"].includes(kind); if (who || ["car", "vehicle"].includes(kind) || o.userData.near) add(o, who ? 60 : 0, who ? 36 : 0); }); platesOf(b.s).forEach((o) => add(o)); add(b.focus); return R; });
+    if (b.s.userData.fore && !insert && !stF && !stS && !move && !trav && cast.length && !hero?.pov && !hero?.pole && !hero?.path && !lieAt && !lieAt2 && !bedOn) placeFore(b.s, c, PRE_CAM, shotKey, PRE_CAM.position.distanceTo(new THREE.Vector3(castX, 1, castZ)), () => {   // algo del sitio por delante, en la esquina de abajo que esté libre
+      const R: Rect[] = [], add = (r: Rect | null, grow = 0, down = 0) => { if (r) R.push([r[0] - grow, r[1], r[2] + grow, r[3] + down]); };   // con aire: se mueven durante el plano
+      if (w1 && e3.root.visible) add(standRect(w1.X, w1.Z, PRE_CAM, giantK(hero), ride ? 1 : 0.62), 40, 46); if (w2 && person2 && e2?.root.visible) add(standRect(w2.X, w2.Z, PRE_CAM), 40, 46);
+      b.s.children.forEach((o) => { if (!o.visible || o.userData.passing) return; const kind = String(o.userData.kind); if (["person", "mascot", "animal", "seated"].includes(kind)) { const at = spotOf(o); if (at) add(standRect(at.x, at.z, PRE_CAM, 1, kind === "animal" ? 0.8 : 0.5), 30, 30); } else if (["car", "vehicle"].includes(kind) || o.userData.near) add(rectOf(o, PRE_CAM)); });
+      platesOf(b.s).forEach((o) => add(rectOf(o, PRE_CAM))); if (b.focus) add(rectOf(b.focus, PRE_CAM)); return R; });
     if (ENSAYO) {   // ensayo: se mide y no se dibuja (Ensayo.ts)
       const on: { n: string; root: THREE.Object3D; pose: string }[] = []; if (person && !insert && e3.root.visible) on.push({ n: NARRATOR, root: e3.root, pose: String(hero?.pose ?? person.pose) }); if (person2 && e2 && !insert && e2.root.visible) on.push({ n: String(who2 ?? "otro"), root: e2.root, pose: String(person2.pose) });
       ensayar(Math.round(VOICE.now * 30), `${name}|${shot}`, b.s, c, on.map((q) => ({ ...q, head: headSpot(c, q.root) })), { bt: Math.round(bt * 1000) / 1000, m: move ?? null, i: !!insert, fx: fxKind ?? null, fore: Math.round(VOICE.now * 30) % 3 ? undefined : foreHits(b.s, c, [...on, ...b.s.children.filter((o) => o.visible && ["person", "mascot", "animal"].includes(String(o.userData.kind))).map((o) => ({ n: String(o.userData.kind), root: o }))]) });
