@@ -2451,7 +2451,7 @@
       "id": "2026-12-26-no-receipt-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "published",
       "render_run": 51933019607,
       "render": {
         "qa": "passed",
@@ -2468,7 +2468,16 @@
         ],
         "youtube_via": null,
         "due_at": "2026-12-26T14:58:08.000Z",
-        "publish_run": 51933019607
+        "publish_run": 51933019607,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent"
+        },
+        "confirm_tries": 1,
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhanwIjhSn_/",
+          "tiktok": "https://tiktok.com/@mayday.atlas/video/7723627266852375841"
+        }
       },
       "note": "Producción automática (GitHub) 16:00. QA superado (51.37 s, -14.3 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
       "lane": "test",
