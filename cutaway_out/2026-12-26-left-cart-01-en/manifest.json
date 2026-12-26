@@ -93,15 +93,24 @@
       "local_moving_pct": 97.0,
       "dead_pct": 2.6,
       "longest_dead_s": 0.23,
-      "moving_area_pct": 24.5,
+      "moving_area_pct": 24.4,
       "composition_change_s": 1.21,
       "hard_cuts": 2
     },
+    "color": {
+      "claridad": 55.6,
+      "contraste": 22.3,
+      "negro %": 4.0,
+      "quemado %": 1.7,
+      "color": 23.4,
+      "sombra": 14.7
+    },
     "duration_s": 48.53,
     "lufs": -14.1,
-    "size_mb": 60.4
+    "size_mb": 60.1,
+    "flashes": []
   },
-  "commit": "c77eff4214b005a53155fcc7277c8dbcc5577e21",
+  "commit": "6bffbad20ab9cc0308440d8235aed8e3660d46ba",
   "audio_sync": {
     "cuts": 13,
     "on_beat_pct": 84.6,
