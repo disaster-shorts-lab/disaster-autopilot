@@ -28,7 +28,7 @@ def motorize(wf: str, name: str, group: str) -> str:
     """Adapta un flujo de Mayday Atlas para que trabaje dentro de motor/."""
     wf = re.sub(r"^name: .*$", f"name: {name}", wf, count=1, flags=re.M)
     wf = wf.replace("group: cutaway-render", f"group: {group}").replace("group: mayday-publish", f"group: {group}")
-    wf = re.sub(r"(\n    runs-on: [^\n]+\n)", r"\1    defaults:\n      run:\n        working-directory: motor\n", wf, count=1)
+    wf = re.sub(r"(\n    runs-on: [^\n]+\n)", r"\1    defaults:\n      run:\n        working-directory: motor\n", wf)   # todos los trabajos del flujo (el render se reparte en varios, 26-12-2026)
     wf = wf.replace("working-directory: cutaway/render", "working-directory: motor/cutaway/render")
     for p in ("cutaway/requirements.txt", "cutaway/requirements-align.txt", "cutaway/render/package-lock.json"):
         wf = wf.replace(f"\n            {p}", f"\n            motor/{p}").replace(f": {p}", f": motor/{p}").replace(f"'{p}'", f"'motor/{p}'")
