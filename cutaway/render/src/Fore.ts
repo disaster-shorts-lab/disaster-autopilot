@@ -9,8 +9,8 @@ import { slab, softShape } from "./Cars";
 type O = Record<string, any>;
 type Rnd = [number, number, number?];
 const INK = 0x1d1d22, PI = Math.PI;
-/** Color en penumbra: más oscuro y un punto hacia el azul. */
-const dim = (c: number, k = 0.7) => { const to = [0x24, 0x26, 0x44], f = (s: number, i: number) => Math.round((((c >> s) & 255) * k) * 0.86 + to[i] * 0.14); return (f(16, 0) << 16) | (f(8, 1) << 8) | f(0, 2); };
+/** Color en penumbra: más oscuro y tirando a azul lavanda, como la sombra de los personajes; con menos de lo mismo en los tres colores, una valla blanca salía gris cemento. */
+const DIM = [0.68, 0.69, 0.83], dim = (c: number, k = 1) => { const f = (s: number, i: number) => Math.min(255, Math.round(((c >> s) & 255) * DIM[i] * k)); return (f(16, 0) << 16) | (f(8, 1) << 8) | f(0, 2); };
 const tint = (c: number, k: number) => { const f = (s: number) => Math.max(0, Math.min(255, Math.round(((c >> s) & 255) * k))); return (f(16) << 16) | (f(8) << 8) | f(0); };
 type Pen = { k: O; g: O; sh: (p: Rnd[], c: number, x?: number, y?: number, z?: number, a?: number) => THREE.Mesh; d: (r: number, c: number, x: number, y: number, z?: number, sx?: number, sy?: number) => THREE.Mesh; b: (w: number, h: number, c: number, x: number, y: number, z?: number, a?: number, r?: number) => THREE.Mesh; q: (x: number, y: number, z?: number) => O; seed: number };
 function pen(k: O, g: O, seed: number): Pen {
@@ -19,7 +19,7 @@ function pen(k: O, g: O, seed: number): Pen {
     b: (w, h, c, x, y, z = 0, a = 0, r = 0.012) => { const m = k.mesh(slab(softShape([[-w / 2, -h / 2, r], [w / 2, -h / 2, r], [w / 2, h / 2, r], [-w / 2, h / 2, r]]), D, 0.005), dim(c), x, y, z, 0, g) as THREE.Mesh; m.rotation.z = a; return m; }, q: (x, y, z = 0) => k.group(x, y, z, g) };
 }
 /** Una hoja larga que nace en (x, y) y apunta hacia `a` (0 = arriba), con su nervio. */
-const leaf = (P: Pen, x: number, y: number, len: number, w: number, a: number, c: number, z: number, sway = 0.03) => { const q = P.q(x, y, z), p = pen(P.k, q, P.seed); q.rotation.z = -a; p.sh([[-0.012, 0], [0.012, 0], [w * 0.5, len * 0.35], [w * 0.42, len * 0.68], [0, len, 0.004], [-w * 0.42, len * 0.68], [-w * 0.5, len * 0.35]], c); p.sh([[-0.006, 0.01], [0.006, 0.01], [0.002, len * 0.9], [-0.002, len * 0.9]], tint(c, 1.22), 0, 0, 0.013); P.k.ups.push((t: number) => { q.rotation.z = -a + sway * Math.sin(t * 1.3 + x * 20 + a * 3); }); };
+const leaf = (P: Pen, x: number, y: number, len: number, w: number, a: number, c: number, z: number, sway = 0.03) => { const q = P.q(x, y, z), p = pen(P.k, q, P.seed); q.rotation.z = -a; p.sh([[-0.012, 0], [0.012, 0], [w * 0.5, len * 0.35], [w * 0.42, len * 0.68], [w * 0.1 + 0.002, len, 0.004], [-w * 0.1 - 0.002, len, 0.004], [-w * 0.42, len * 0.68], [-w * 0.5, len * 0.35]], c); p.sh([[-0.006, 0.01], [0.006, 0.01], [0.002, len * 0.9], [-0.002, len * 0.9]], tint(c, 1.22), 0, 0, 0.013); P.k.ups.push((t: number) => { q.rotation.z = -a + sway * Math.sin(t * 1.3 + x * 20 + a * 3); }); };
 type Motif = (P: Pen) => void;
 /** Masa de hojas o de nieve: círculo con el borde a ondas. */
 const blob = (P: Pen, x: number, y: number, r: number, c: number, z = 0, n = 11, deep = 0.09) => { const pts: Rnd[] = []; for (let i = 0; i < n * 2; i++) { const a = (i / (n * 2)) * PI * 2, rr = r * (i % 2 ? 1 - deep : 1 + deep * 0.9); pts.push([Math.cos(a) * rr, Math.sin(a) * rr, r * 0.12]); } return P.sh(pts, c, x, y, z); };

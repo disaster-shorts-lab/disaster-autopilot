@@ -52,7 +52,7 @@ import { dressFig, FIG_LIVE, figSpec, figState, type FigInfo } from "./FigureCas
 import { dressStage, filmArm, readArms, STAGE_PROP, stageArms, stageDo, stageHands, stageItem, stageSpec } from "./StageCast";
 import { CAR_ACT, carSpec, dressCar } from "./CaricatureCast";
 import { celOutfits, chestText, floral } from "./Outfits";
-import { celRide, gripRide, RIM, type Ride } from "./Rides";
+import { celRide, gripRide, RIM, type Ride } from "./Rides"; import { PUSH_TURN, PUSH_YAW } from "./Push";
 import { carryOffset, FALL_AT, FREE_HANDS, handTo, handWorld, HOP_W, JAB_T0, jabHit, mouthFor, POLE_GRIP, rocked, seatedAct, SHOVE_AT, SNEAK_W, SOLO, SPEAK_POSES, SPEAK_PROPS, LIE, LYING } from "./Gestures";
 import { cornField } from "./Pieces";
 import { heady } from "./Kin";
@@ -5850,7 +5850,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ phone, titleRows = 2, seatSaid, ag
   const phoneSet = useMemo(() => owned(b.s, () => { if (!phoneKey) return null; const k = new Kit(); k.s = b.s; const q = phoneBeat(k, JSON.parse(phoneKey) as PhoneSay, heroLook()), flat = new Set<THREE.Material>(OUTSET); q.g.traverse((o) => { if (o.userData.noInk) flat.add((o as THREE.Mesh).material as THREE.Material); }); q.g.userData.celSeen = true; if (has("cel_look")) castMaterials(q.g, flat); return q; }), [b, phoneKey]);   // el móvil vivo del beat (25-12-2026)
   const focusO = phoneSet?.focus ?? b.focus;
   const smashObj = useMemo(() => owned(b.s, () => { if (!smash) return null; if (!has("cel_look")) return buildSmash(b.s, smash); const k = new Kit(); k.s = b.s; return buildSmashDrawn(k, b.s, smash); }), [b, smash]);
-  const rideKind = person?.ride ?? person2?.ride;   // también el acompañante (24-12-2026): el agente que se muda al cubo
+  const rideAsk = person?.ride ?? person2?.ride, rideKind = rideAsk === "cart" && /\bpush(?:es|ed|ing)?\b/i.test(named ?? "") ? "push_cart" : rideAsk;   /* «you push the cart»: lo empuja, no va dentro (Push.ts, 26-12-2026) */ // también el acompañante (24-12-2026): el agente que se muda al cubo
   const crowd = useMemo(() => owned(b.s, () => crowdSpec ? buildCrowd(b.s, crowdSpec, [], crowdMaker(b.s, crowdKind(name, crowdSpec), crowdSpec.split(":")[0], crowdCast, crowdFolk(name, crowdKind(name, crowdSpec), 24)), () => buildSeat(T, seatKind(undefined, name, true))) : null), [b, crowdSpec, name, (crowdCast ?? []).join()]);   // gente que hace lo que dice la frase (22-12-2026)
   const ride = useMemo(() => owned(b.s, (): Ride | null => rideKind ? (has("cel_look") ? celRide(Object.assign(new Kit(), { s: b.s }), rideKind) : null) ?? buildRide(b.s, rideKind) : null), [b, rideKind]);
   // al cambiar de beat dentro de la misma escena, lo del beat anterior se quita del todo (si no, se quedaba congelado a la vista)
@@ -6084,12 +6084,14 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ phone, titleRows = 2, seatSaid, ag
     { const me = lone === hero ? hero : lone ? mate : null, w = lone === hero ? w1 : w2; if (lone && me && w && me.gap === undefined && !ride) touched = touchOne(b.s, POSE_ALIAS[me.pose] ?? me.pose, w, named ?? "", roomT);
       if (touched && me) { const add = { pair: touched.pair, gap: touched.gap, wrap: touched.wrap, dz: touched.dz, dy: touched.dy, turn: faceTurn(touched.gap * touched.pair, touched.dz) }, at = { X: touched.X, Z: touched.Z }; if (lone === hero) { hero = { ...me, ...add }; w1 = at; } else { mate = { ...me, ...add }; w2 = at; } }
       const spots = b.s.userData.spots as Spot[] | undefined; spots?.forEach(({ o, feet }) => { const m = (o.userData.roll as THREE.Object3D | undefined) ?? o, z0 = (m.userData.rock0 ??= m.rotation.z) as number, r = touched?.o === o && me ? -touched.pair * rocked(POSE_ALIAS[me.pose] ?? me.pose, me.bt) : 0; if (feet) { m.rotation.x = r * 1.5; m.position.x = r * 0.35; } else m.rotation.z = z0 + r; }); }
+    let pushYaw = 0, pushAt: { X: number; Z: number } | null = null; const pusher = ride?.push && !insert ? (person?.ride ? hero : mate ?? person2) : null, pusherAt = person?.ride ? w1 : w2;   // lo que empuja va delante de él: hacia donde anda o, parado, hacia el lado libre
+    if (pusher && pusherAt) { const other = person?.ride ? (person2 ? w2 : null) : w1, sd = other ? -(Math.sign(other.X - pusherAt.X) || 1) : pusher.dir ?? (Math.abs(pusher.turn ?? 0) > 0.2 ? Math.sign(pusher.turn!) : pusher.fx > 0.5 ? -1 : 1); pushYaw = pusher.pose === "walk" || pusher.pose === "run" ? pusher.heading ?? sd * Math.PI / 2 : sd * (other ? 0.6 : PUSH_YAW) /* con alguien al lado, más hacia el público: caben los tres sin abrir tanto el plano */; const far = ride!.reach ?? 1; pushAt = { X: pusherAt.X + Math.sin(pushYaw) * far, Z: pusherAt.Z + Math.cos(pushYaw) * far }; }
     if (hero && hero.gap === undefined && SOLO[hero.pose]) hero = { ...hero, pose: SOLO[hero.pose] };   // sin nadie al lado no se choca la mano con el aire
     {
       // Un figurante (de pie o sentado) pegado detrás de Earl o de su acompañante se lee en el móvil como «dos personajes encimados»
       // (sala de juntas, 21-12-2026: el jefe tapaba a dos sentados). Se ocultan mientras el personaje está ahí; se decide una vez por
       // colocación (no por fotograma: sin parpadeos) y mientras alguien anda no se toca nada.
-      const pe = pairEnd as [number, number] | null, mains = stOn || insert ? [] : [trav && !trav.arrived || !w1 ? goal : pe ? { X: pe[0], Z: w1.Z } : w1, person2 && w2 ? (trav2 && !trav2.arrived ? goal2 : pe ? { X: pe[1], Z: w2.Z } : w2) : null].filter((p): p is { X: number; Z: number } => !!p);   // donde van a quedar: mientras se acercaban, la gente de detrás salía y entraba
+      const pe = pairEnd as [number, number] | null, mains = stOn || insert ? [] : [trav && !trav.arrived || !w1 ? goal : pe ? { X: pe[0], Z: w1.Z } : w1, person2 && w2 ? (trav2 && !trav2.arrived ? goal2 : pe ? { X: pe[1], Z: w2.Z } : w2) : null, trav && !trav.arrived ? null : pushAt].filter((p): p is { X: number; Z: number } => !!p);   // donde van a quedar: mientras se acercaban, la gente de detrás salía y entraba
       const ck = `${b.name}|${named && steady ? named : ""}|${punch ? 1 : 0}|` + mains.map((p) => `${p.X.toFixed(1)},${p.Z.toFixed(1)}`).join(";");
       if (cwHidden.current.key !== ck && !(trav && !trav.arrived && !goal) && !(trav2 && !trav2.arrived && !goal2)) {
         cwHidden.current.objs.forEach((o) => { if (!stHidden.current.objs.includes(o)) o.visible = true; });
@@ -6156,7 +6158,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ phone, titleRows = 2, seatSaid, ag
       const toast = hero.pose === "cheer" && DRINKS.has(hero.prop ?? "") && !!person2 && DRINKS.has(person2.prop ?? "") && !insert && hero.bt < TOAST_S;
       const thr = toast ? { ...thr0, pose: "give" } : handing && hero.bt >= GIVE_AT ? { ...thr0, prop: undefined } : thr0;
       const jet = person?.ride === "jetski", jetTurn = (Math.sin(moving ? (hero.heading ?? 0) : (thr.turn ?? 1)) >= 0 ? 1 : -1) * 1.25;   // moto de agua: de perfil (como la moto) y con las manos en el manillar
-      const posed0 = ride && !insert ? { ...thr, pose: jet ? "pull" : moving ? "stand" : thr.pose, prop: jet ? undefined : thr.prop, turn: jet ? jetTurn : moving ? thr.turn : (thr.turn ?? 0) + 0.35 } : thr;
+      const posed0 = ride?.push && person?.ride && !insert ? { ...thr, prop: undefined, turn: moving ? thr.turn : Math.sign(pushYaw) * PUSH_TURN } : ride && !insert ? { ...thr, pose: jet ? "pull" : moving ? "stand" : thr.pose, prop: jet ? undefined : thr.prop, turn: jet ? jetTurn : moving ? thr.turn : (thr.turn ?? 0) + 0.35 } : thr;
       const posed = crowd?.act === "lift" && !insert ? { ...posed0, pose: "lie" } : posed0;   // en volandas: tumbado sobre las manos de la gente
       // TUMBARSE ES TUMBARSE EN LA CAMA (revisión del 23-12-2026, vídeo del colchón: «I lie down» y Earl se tumbaba en el suelo, delante de
       // la cama, toda la historia). Si se tumba y hay una cama cerca, se tumba encima: cabeza hacia el cabecero, pies hacia la cámara.
@@ -6194,9 +6196,9 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ phone, titleRows = 2, seatSaid, ag
       if (fly) e3.root.position.y += flyLift(fly, hero.bt, t);
       { const [tz, tx] = flyTilt(fly, hero.bt, t); e3.root.rotation.z = tz; e3.root.rotation.x = tx; }
       jets?.update(!!fly && hero.outfit?.kind === "armor", fly, hero.bt, t);   // el superhéroe vuela sin sopladores: con su capa (24-12-2026)
-      if (person?.ride) ride?.update(!insert, w1.X, w1.Z, rideKind === "clothes_car" || rideKind === "car" ? CAR_YAW : rideKind === "jetski" ? (posed.turn ?? 0) : moving ? (hero.heading ?? 0) : (posed.turn ?? 0), hero.dist ?? t * (moving ? 3 : 0));
-      stepDust.update(!insert && !ride && moving, w1.X, w1.Z, hero.heading ?? Math.PI / 2, hero.pose === "run", t);
-      speed?.update(!insert && !ride && hero.pose === "run", w1.X, w1.Z, hero.heading ?? Math.PI / 2, hero.bt, t);
+      if (person?.ride) ride?.update(!insert, w1.X, w1.Z, ride.push ? pushYaw : rideKind === "clothes_car" || rideKind === "car" ? CAR_YAW : rideKind === "jetski" ? (posed.turn ?? 0) : moving ? (hero.heading ?? 0) : (posed.turn ?? 0), hero.dist ?? t * (moving ? 3 : 0), t, moving);
+      stepDust.update(!insert && (!ride || !!ride.push) && moving, w1.X, w1.Z, hero.heading ?? Math.PI / 2, hero.pose === "run", t);
+      speed?.update(!insert && (!ride || !!ride.push) && hero.pose === "run", w1.X, w1.Z, hero.heading ?? Math.PI / 2, hero.bt, t);
       const pu = hero.poof ?? (stS && stS.def === STAGES.powerup && stS.step.n === "transform" ? stS.sbt : -1);
       poof.update(!insert && pu >= 0, w1.X, w1.Z, pu);
       smashObj?.update(!insert, w1.X + (hero.fx > 0.5 ? -0.85 : 0.85), w1.Z - 0.1, bt);
@@ -6292,7 +6294,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ phone, titleRows = 2, seatSaid, ag
       const p2a = w1 && !(m2.pose === "walk" || m2.pose === "run") ? { ...m2, turn: faceTurn(w1.X - w2.X, w1.Z - w2.Z), glance: m2.glance ?? (w1.X > w2.X ? "right" : "left") } : m2;
       const takes = !!hero && hero.pose === "give" && !!hero.prop && !m2.prop && !insert;   // le están dando algo: lo recibe
       const toast2 = !!hero && hero.pose === "cheer" && DRINKS.has(hero.prop ?? "") && DRINKS.has(m2.prop ?? "") && !insert && hero.bt < TOAST_S;
-      const p2 = toast2 ? { ...p2a, pose: "give" } : takes ? { ...p2a, pose: hero!.bt < GIVE_AT + GIVE_HOLD ? "give" : "talk", prop: hero!.bt >= GIVE_AT ? hero!.prop : undefined } : p2a;
+      const p2 = toast2 ? { ...p2a, pose: "give" } : takes ? { ...p2a, pose: hero!.bt < GIVE_AT + GIVE_HOLD ? "give" : "talk", prop: hero!.bt >= GIVE_AT ? hero!.prop : undefined } : ride?.push && !person?.ride && person2?.ride && p2a.pose !== "walk" && p2a.pose !== "run" ? { ...p2a, prop: undefined, turn: Math.sign(pushYaw) * PUSH_TURN } : p2a;
       const lying2 = !insert && LYING.has(aliasOf(String(p2.pose))), abed2 = !lying2 && !w1 && !insert && !trav2 && !crowd && abedSays(named ?? "", false) && ABED_POSES.has(aliasOf(String(p2.pose))), near2 = lying2 || abed2 ? nearestBed(b.s, w2, false) : null, bed2 = near2 && (lying2 || near2.tuck && bedFree(b.s, near2)) ? near2 : null, down2 = lying2 && !bed2;
       if (bed2?.tuck) { if (!w1) bedOn = { X: bed2.x, Z: bed2.z, w: bed2.w ?? 1.7, top: bed2.tuck.top }; w2 = { X: bed2.x, Z: bed2.z }; tucked(bed2.tuck, String(p2.mood), t); setAsleep(p2.pose === "sleep" || fxKind === "zzz"); Object.assign(LIE, { across: false, bed: bed2.tuck.top + 0.07, asleep: p2.pose === "sleep" || fxKind === "zzz" }); }
         // el otro también se tumba atravesado y con la cara al público (antes, un bulto visto desde los pies): delante de él y con la cabeza hacia fuera
@@ -6300,7 +6302,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ phone, titleRows = 2, seatSaid, ag
       const at2 = w2, body2 = (dt: number) => { headsBack(e2.root); e2.pose({ ...p2, ...(second ? {} : { mute: true }), ...(dt ? { bt: p2.bt - dt } : {}) }, t - dt, mouth2, at2.X, at2.Z); }, trail2 = !!smears && bt >= BACK_S && !insert && !person2?.ride && !TRAIL_OFF.has(aliasOf(String(p2.pose)));
       if (trail2) smears!.past(2, e2.root, body2); floorSpot(e2.root, insert ? null : spotKind(p2), p2.bt, body2); body2(0); if (trail2) smears!.here(2); if (lying2 || bed2) { setLieAcross(false); setAsleep(false); LIE.across = false; LIE.bed = 0; } cartoonPass(e2.root, p2, t, rigFor); takePass(e2.root, p2.take, p2.bt, t); bellyPass(e2.root, insert ? undefined : p2.belly, p2.bt, t, p2.pose); hatPass(e2.root, insert ? undefined : p2.hat, p2.bt); uprightProps(e2.root, t); HG.leadBeams(e2.root, ["walk", "run"].includes(aliasOf(String(p2.pose))), t);
       e2.root.rotation.z = hero?.pose === "shake" && hero.gap !== undefined && w1 && !insert ? -(Math.sign(w2.X - w1.X) || 1) * rocked("shake", hero.bt) : 0;   // le sacuden (24-12-2026)
-      if (!person?.ride && person2?.ride) { ride?.update(!insert, w2.X, w2.Z, p2.turn ?? 0, 0); if (ride && !insert) e2.root.position.y += ride.lift; }
+      if (!person?.ride && person2?.ride) { const go = p2.pose === "walk" || p2.pose === "run"; ride?.update(!insert, w2.X, w2.Z, ride.push ? pushYaw : p2.turn ?? 0, p2.dist ?? (ride?.push && go ? t * 1.3 : 0), t, go); if (ride && !insert) e2.root.position.y += ride.lift; if (ride?.push && ride.grab && !insert && has("cel_look")) gripRide(e2.root, ride, ride.grab, aliasOf(String(p2.pose)), t, undefined); }
       fitSeat(seat2, e2.root, undefined, undefined, p2.pose === "stand_up");
       pivot = pivot ? pivot.add(new THREE.Vector3(w2.X, 1.0, w2.Z)).multiplyScalar(0.5) : new THREE.Vector3(w2.X, 1.0, w2.Z);
     }
@@ -6380,6 +6382,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ phone, titleRows = 2, seatSaid, ag
     for (const l of [lieAt, lieAt2]) if (l && !insert) cast.push({ X: l.X - 0.78, Z: l.Z }, { X: l.X + 0.78, Z: l.Z });   // tumbado ocupa dos metros de ancho: entero en el cuadro (25-12-2026)
     if (hero?.take === "soul" && hero.pose !== "lie" && w1 && !insert) cast.push({ X: w1.X + soulSide(hero, w1, person2 ? w2 : null) * 1.15, Z: w1.Z - 0.26 });   // y su alma, que flota a su lado
     if (exOn && w1 && !insert) ex.forEach((q) => { if (q.root.visible) cast.push({ X: q.root.position.x, Z: q.root.position.z }); });   // las caricaturas de los lados, enteras
+    if (pushAt && !insert) cast.push(pushAt);   // y lo que empuja, entero
     if (touched && !insert) cast.push(touched.at);   // a quien toca también entra en el cuadro   // farola: se encuadra la farola entera y la vuelta del cuerpo
     if (sides && hero?.sides && w1 && !hero.pov) [-1, 1].forEach((sd) => cast.push({ X: w1.X + sd * 0.8, Z: w1.Z }));   // los dos bandos entran en plano
     if (stS && stSlots) {   // encuadre de la acción: wide = toda la gente; two = el protagonista y su pareja (o el primer papel)
@@ -6517,10 +6520,10 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ phone, titleRows = 2, seatSaid, ag
       }
     }
     if (!room && b.s.userData.skyC) { poseCamera(SKY_CAM, camDef(b.name), 0, size ? fitPerson(b.name, size).dy : 0, shot, undefined); if (cast.length) frameCast(SKY_CAM, cast, PERSON_M); SKY_CAM.updateMatrixWorld(); }   // el sol y la luna, según el plano al empezar: no bailan con la cámara
-    (b.s.userData.guest as ((c: THREE.PerspectiveCamera, t: number) => void) | undefined)?.(PRE_CAM, t);   // lo que cruza el cielo (SkyGuests.ts)
     const own = !tod && lights !== "party" ? (b.s.userData.noche as "lamp" | "dark" | "sky" | undefined) : undefined, dark = !!room && (lights === "off" || own === "dark" || tod === "night" && b.s.userData.noche === "dark"), hour = dark || own ? "night" : tod === "day" ? undefined : tod, aim2 = insert && focusO ? focusO.getWorldPosition(new THREE.Vector3()) : null, castX = aim2 ? aim2.x : cast.length ? cast.reduce((q, w) => q + w.X, 0) / cast.length : 0, castZ = aim2 ? aim2.z + 0.6 : cast.length ? cast.reduce((q, w) => q + w.Z, 0) / cast.length : 0.8;   // `"lights": "off"`: a oscuras, solo la luna (25-12-2026)
     screenGlow(has("cel_look") && hour === "night" && (dark || !room) && !insert && person && !person2 && person.prop && (person.prop === "smartphone" || /^phone_(?!light|dead)/.test(person.prop)) && !["phone", "phone_loud", "phone_whisper", "throw"].includes(String(person.pose)) ? 0.96 + 0.04 * Math.sin(t * 9) : 0);   // «scrolling at 3 AM»
     const haze = atm.update(b.s, weather, hour, !!room, c, t, SKY_CAM, dark, lapse ? Math.pow(1 - Math.min(1, Math.max(0, bt) / 1.9), 2.2) : 0);
+    (b.s.userData.guest as ((c: THREE.PerspectiveCamera, t: number, sun?: THREE.Vector3 | null) => void) | undefined)?.(PRE_CAM, t, b.s.children.find((o) => o.name === "cielo")?.userData.sun as THREE.Vector3 | null | undefined);   // lo que cruza el cielo (SkyGuests.ts), ya con el sol en su sitio
     nightKey.update(b.s, hour === "night" && !insert && cast.length > 0, castX, castZ, c, !!room, dark);
     birds.update(!room && !insert && !weather && tod !== "night" && !NO_BIRDS.has(toonBase(b.name)), c, t);
     motes.update(c, t, !insert && !weather && (MOTE_SETS.has(toonBase(b.name)) || lights === "party" || tod === "night" && !!room && !has("cel_look")));
@@ -6533,6 +6536,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ phone, titleRows = 2, seatSaid, ag
     if (b.s.userData.fore && !insert && !stF && !stS && !move && !trav && cast.length && !hero?.pov && !hero?.pole && !hero?.path && !lieAt && !lieAt2 && !bedOn) placeFore(b.s, c, PRE_CAM, shotKey, PRE_CAM.position.distanceTo(new THREE.Vector3(castX, 1, castZ)), () => {   // algo del sitio por delante, en la esquina de abajo que esté libre
       const R: Rect[] = [], add = (r: Rect | null, grow = 0, down = 0) => { if (r) R.push([r[0] - grow, r[1], r[2] + grow, r[3] + down]); };   // con aire: se mueven durante el plano
       if (w1 && e3.root.visible) add(standRect(w1.X, w1.Z, PRE_CAM, giantK(hero), ride ? 1 : 0.62), 40, 46); if (w2 && person2 && e2?.root.visible) add(standRect(w2.X, w2.Z, PRE_CAM), 40, 46);
+      if (pushAt) add(standRect(pushAt.X, pushAt.Z, PRE_CAM), 20, 30);
       b.s.children.forEach((o) => { if (!o.visible || o.userData.passing) return; const kind = String(o.userData.kind); if (["person", "mascot", "animal", "seated"].includes(kind)) { const at = spotOf(o); if (at) add(standRect(at.x, at.z, PRE_CAM, 1, kind === "animal" ? 0.8 : 0.5), 30, 30); } else if (["car", "vehicle"].includes(kind) || o.userData.near) add(rectOf(o, PRE_CAM)); });
       platesOf(b.s).forEach((o) => add(rectOf(o, PRE_CAM))); if (b.focus) add(rectOf(b.focus, PRE_CAM)); return R; });
     if (ENSAYO) {   // ensayo: se mide y no se dibuja (Ensayo.ts)

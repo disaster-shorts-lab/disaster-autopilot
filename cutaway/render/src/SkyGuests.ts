@@ -74,11 +74,12 @@ export type SkyGuest = "globo" | "globos" | "dirigible" | "avioneta" | "cometa" 
 export function skyGuest(seed: number, town: number, open: boolean): SkyGuest {
   if (!town) return seed % 4 === 1 ? "globo" : null; const all: SkyGuest[] = ["globo", "dirigible", "avioneta", open ? "cometa" : "avion", "parapente", "avion", "patos", "globos", null, null, null, null, null]; return all[deal(all.length, 41)[seed % all.length]];
 }
-/** Dónde va cada uno en el plano: a qué distancia y a qué altura (0,68 es el borde de arriba del titular; a la derecha, el reloj ocupa la esquina). */
+/** Dónde va cada uno en el plano: a qué distancia y a qué altura (0,68 es el borde de arriba del titular; a la derecha, más hacia el centro: el reloj ocupa la esquina). */
 export function buildGuest(k: O, who: SkyGuest, seed: number, side: number, cam: THREE.PerspectiveCamera) {
-  const L: [Move, number, number, number][] = [], u = side < 0 ? 0.6 : 0.27;
-  if (who === "globo") L.push([balloon(k, seed, side), -52, u, 0.85]); else if (who === "globos") L.push([balloon(k, seed, side), -52, u, 0.84], [balloon(k, seed + 2, side, 0.8), -78, u - 0.36, 0.88]);
-  else if (who === "dirigible") L.push([blimp(k, seed, side), -56, u, 0.82]); else if (who === "avioneta") L.push([banner(k, seed, side), -44, 0.15, 0.82]); else if (who === "cometa") L.push([kite(k, seed, side), -30, u, 0.88]);
-  else if (who === "parapente") L.push([glider(k, seed, side), -44, u, 0.83]); else if (who === "avion") L.push([jet(k, seed, side), -62, 0.1, 0.84]); else if (who === "patos") L.push([flock(k, seed, side), -40, 0.1, 0.83]);
-  const place = (c: THREE.PerspectiveCamera, t: number) => L.forEach(([go, Z, a, v]) => go(t, spot(c, side, Z, a, v))); k.ups.push((t: number) => place(cam, t)); k.s.userData.guest = place;
+  const L: [Move, number, number, number, boolean?][] = [], u = 0.6;   // el último dato: los que se quedan quietos en su lado, y si el sol está ahí se cambian al otro
+  if (who === "globo") L.push([balloon(k, seed, side), -52, u, 0.85, true]); else if (who === "globos") L.push([balloon(k, seed, side), -52, u, 0.84, true], [balloon(k, seed + 2, side, 0.8), -78, u - 0.36, 0.88, true]);
+  else if (who === "dirigible") L.push([blimp(k, seed, side), -56, u, 0.82, true]); else if (who === "avioneta") L.push([banner(k, seed, side), -44, 0.15, 0.82]); else if (who === "cometa") L.push([kite(k, seed, side), -30, u, 0.88, true]);
+  else if (who === "parapente") L.push([glider(k, seed, side), -44, u, 0.83, true]); else if (who === "avion") L.push([jet(k, seed, side), -62, 0.1, 0.84]); else if (who === "patos") L.push([flock(k, seed, side), -40, 0.1, 0.83]);
+  const place = (c: THREE.PerspectiveCamera, t: number, sun?: THREE.Vector3 | null) => { const su = sun ? sun.clone().multiplyScalar(200).add(c.position).project(c).x : 9, at = (s: number, a: number) => (s < 0 ? -a : a - 0.33); L.forEach(([go, Z, a, v, still]) => { const s = still && Math.abs(su - at(side, a)) < 0.42 && Math.abs(su - at(-side, a)) >= 0.42 ? -side : side, x = still ? at(s, a) : s * a; go(t, spot(c, Math.sign(x) || 1, Z, Math.abs(x), v)); }); };
+  k.ups.push((t: number) => place(cam, t)); k.s.userData.guest = place;
 }
