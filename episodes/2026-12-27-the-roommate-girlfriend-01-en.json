@@ -1,0 +1,571 @@
+{
+ "episode_id": "2026-12-27-the-roommate-girlfriend-01-en",
+ "title": "What If You Never Met Your Roommate's Girlfriend?",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "comedy",
+ "tune": "susto",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "karaoke",
+ "auto_gags": false,
+ "experiment": "recreación del vídeo que subió Luis el 26-12 (la novia del compañero de piso): su construcción, nuestra historia",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "twist",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "comedy",
+  "topic": "us_satire",
+  "title": "what_if",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "viral_ref": "ideas/virales/2026-12-26-earl-luis-companero-de-piso.md",
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal",
+ "comment_hook": "La silueta de la cortina, la cara en la tele apagada y las cosas que flotan en la cocina: ¿en qué segundo te diste cuenta?",
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "Your roommate has a new girlfriend. You've never met her. But at night, you hear her through the wall. Ooooooh. Ooooooooh.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_ghhear",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "YOUR ROOMMATE'S",
+      "hi": "NEW GIRLFRIEND",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Your",
+      "bg": "toon_ghhear",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "met",
+       "hear"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "margaret",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Ooooooh",
+      "bg": "toon_ghmoan",
+      "insert": "plano",
+      "nudge": false
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "margaret",
+     "text": "Ooooooh. Ooooooooh."
+    }
+   ],
+   "seen": {
+    "girlfriend": "flat_house"
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "You turn up the TV. It turns itself off.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_ghtv",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You",
+      "bg": "toon_ghtv",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "off"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "Then come the chains. You don't judge.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_ghchain",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Then",
+      "bg": "toon_ghchain",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "judge"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "Then it gets cold. You see your breath.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_ghcold",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Then",
+      "bg": "toon_ghcold",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "see"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "At breakfast, you ask about her. She's a free spirit. She came with the apartment. Red flag.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_ghkitchen",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mocker",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "At",
+      "bg": "toon_ghkitchen",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "free",
+       "came"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Red",
+      "bg": "toon_ghlease",
+      "insert": "plano",
+      "nudge": false
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "mocker",
+     "text": "She's a free spirit. She came with the apartment."
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "narration": "That night, the bed hits the wall. Then the floor. Then the ceiling.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_ghbang",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "That",
+      "bg": "toon_ghbang",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "wall",
+       "floor",
+       "ceiling"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "You kick the door open.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_ghkick",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You",
+      "bg": "toon_ghkick",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "kick"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "She's a ghost.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_ghlair",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mocker",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "She's",
+      "bg": "toon_ghlair",
+      "insert": "plano",
+      "nudge": false
+     }
+    ]
+   },
+   "pause_before": 0.35
+  },
+  {
+   "id": "s9",
+   "narration": "He looks at her like she's alive.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_ghlove",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mocker",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "He",
+      "bg": "toon_ghlove",
+      "insert": "plano",
+      "nudge": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "s10",
+   "narration": "Do you mind? Some of us are trying to rest in peace.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_ghline",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "margaret",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Do",
+      "bg": "toon_ghline",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "some"
+      ]
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "margaret",
+     "text": "Do you mind? Some of us are trying to rest in peace."
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "narration": "You close the door. She can stay.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_ghclose",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You",
+      "bg": "toon_ghclose",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "stay"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s12",
+   "narration": "She's the only one who does the dishes.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_ghdish",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "margaret",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "She's",
+      "bg": "toon_ghdish",
+      "insert": "plano",
+      "nudge": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "s13",
+   "narration": "Send this to your roommate.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_ghend",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "SEND THIS TO",
+      "hi": "YOUR ROOMMATE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "margaret",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Send",
+      "bg": "toon_ghend",
+      "insert": "plano",
+      "nudge": false
+     }
+    ]
+   }
+  }
+ ]
+}
