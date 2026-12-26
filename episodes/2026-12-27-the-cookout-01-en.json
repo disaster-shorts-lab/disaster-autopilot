@@ -693,7 +693,8 @@
        }
       ],
       "on": "Gary",
-      "bg": "toon_ckgary"
+      "bg": "toon_ckgary",
+      "tag": "GARY'S DAY 1"
      },
      {
       "head": "I BROUGHT",
@@ -710,6 +711,7 @@
       ],
       "on": "brought",
       "bg": "toon_ckgary",
+      "tag": "GARY'S DAY 1",
       "sting": "fail"
      }
     ]
@@ -757,7 +759,8 @@
        }
       ],
       "on": "hand",
-      "bg": "toon_ckwhisper"
+      "bg": "toon_ckwhisper",
+      "tag": "GARY'S DAY 1"
      },
      {
       "head": "AND YOU",
@@ -784,7 +787,8 @@
       ],
       "on": "whisper",
       "bg": "toon_ckwhisper",
-      "nudge": false
+      "nudge": false,
+      "tag": "GARY'S DAY 1"
      }
     ]
    }

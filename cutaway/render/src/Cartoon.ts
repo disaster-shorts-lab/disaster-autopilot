@@ -251,16 +251,16 @@ export function takePass(root: THREE.Object3D, take: string | undefined, bt: num
   rig.icons.forEach((pair, k) => pair.forEach((m, i) => { m.visible = take === (k ? "money_eyes" : "heart_eyes"); m.scale.setScalar(sp * (1 + 0.18 * Math.abs(Math.sin(t * 9 + i)))); }));
 }
 
-/** Nube de humo «¡puf!» con estrellas (transformación, cambio de traje): 0,55 s. */
+/** Nube de humo «¡puf!» con estrellas (transformación, cambio de traje): 0,5 s, y se abre hacia los lados para que se vea pronto lo que hay detrás (26-12-2026). */
 export function buildPoof(scene: THREE.Scene) {
   const g = new THREE.Group(); g.visible = false; g.userData.air = true; scene.add(g);
   const m = puffMat(0xffffff, 0.5), m2 = puffMat(0xd9e2f4, 0.42), st = toon(0xffd23a, 0.6);
   const puffs = [...Array(11)].map((_, i) => { const b = new THREE.Mesh(cloudShape(i), i % 3 === 1 ? m2 : m); g.add(b); b.userData.d = new THREE.Vector3(Math.cos(i * 2.4) * (i ? 1 : 0), 0.3 + 1.1 * rnd(i, 1), (i % 3 === 1 ? -0.5 : 0.25) + 0.05 * i); return b; });   // las de detrás, en sombra
   const stars = [...Array(6)].map((_, i) => { const s = new THREE.Mesh(starGeo(), st); g.add(s); s.userData.d = new THREE.Vector3(Math.cos(i * 1.05), 1.2 + rnd(i, 3), Math.sin(i * 1.05) * 0.5); return s; });
   return { update(on: boolean, X: number, Z: number, u: number) {
-    g.visible = on && u >= 0 && u < 0.7; if (!g.visible) return; g.position.set(X, 0, Z + 0.15);
-    const k = Math.min(1, u / 0.18), fade = u < 0.35 ? 1 : Math.max(0, 1 - (u - 0.35) / 0.35);
-    puffs.forEach((b, i) => { const d = b.userData.d as THREE.Vector3; b.position.set(d.x * (0.6 + 0.25 * u) * k, 0.9 + (d.y - 0.6) * k + 0.25 * u, d.z * 0.5 * k); b.rotation.z = (rnd(i, 4) - 0.5) * (0.6 + u); b.scale.setScalar(Math.max(0.01, (0.42 + 0.55 * k) * Math.sqrt(fade) * (0.8 + 0.4 * rnd(i, 2)))); });
+    g.visible = on && u >= 0 && u < 0.52; if (!g.visible) return; g.position.set(X, 0, Z + 0.15);
+    const k = Math.min(1, u / 0.14), out = Math.max(0, u - 0.16), fade = u < 0.18 ? 1 : Math.max(0, 1 - (u - 0.18) / 0.34);
+    puffs.forEach((b, i) => { const d = b.userData.d as THREE.Vector3; b.position.set((d.x + (i ? 0 : 0.5)) * (0.6 + 1.9 * out) * k, 0.9 + (d.y - 0.6) * k + 0.8 * out, d.z * 0.5 * k); b.rotation.z = (rnd(i, 4) - 0.5) * (0.6 + u); b.scale.setScalar(Math.max(0.01, (0.42 + 0.55 * k) * Math.sqrt(fade) * (0.8 + 0.4 * rnd(i, 2)))); });
     stars.forEach((s) => { const d = s.userData.d as THREE.Vector3; s.position.set(d.x * 1.2 * k, 0.4 + d.y * k, d.z * k + 0.3); s.rotation.set(0, 0, u * 7); s.scale.setScalar(Math.max(0.01, 1.6 * fade)); });
   } };
 }

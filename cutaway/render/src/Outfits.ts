@@ -47,7 +47,8 @@ function tee(k: Tailor, torso: P, T: Trunk, o: Wearing): P {
   const g = k.group(0, 0, 0, torso), c1 = hex(o.c1, "#6a2fb8"), low = Math.max(-0.085, T.y0 - 0.02), hip = T.r(0.12);
   const J: Trunk = { ...T, y0: low, y1: Math.min(T.y1, 0.67), r: (y) => Math.max(T.r(y), y < 0.14 ? hip * (1 + 0.1 * Math.min(1, (0.14 - y) / 0.2)) : 0) + 0.036, belly: (y) => (T.belly ? 0.8 * T.belly(y) : 0) };
   k.mesh(trunkGeo(J, 0, 44, 26), c1, 0, 0, 0, 0.02, g); const ring = (y: number, w: number, c: number) => { const pts: THREE.Vector3[] = []; for (let i = 0; i < 40; i++) pts.push(onTrunk(J, (i / 40) * Math.PI * 2, y, 0.002).p); k.mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, true), 64, w, 8, true), c, 0, 0, 0, 0.006, g); };
-  ring(J.y1 - 0.075, 0.018, dark(c1, 0.78)); ring(low + 0.012, 0.013, dark(c1, 0.8));
+  ring(J.y1 - 0.02, 0.016, dark(c1, 0.78));   // el cuello, arriba del todo: más abajo asomaba por la manga al levantar el brazo
+  ring(low + 0.012, 0.013, dark(c1, 0.8));
   chestText(g, J, o.text ?? ["JOHNSON", "FAMILY", "REUNION"], o.c2 ?? "#ffd23a", `#${dark(c1, 0.42).toString(16).padStart(6, "0")}`, 0.115, 0.36, 0.175); return g;
 }
 /** Capa de héroe: nace en los hombros, cae abriéndose por los dos lados y ondea; broches, emblema de estrella y cinturón con hebilla. */
