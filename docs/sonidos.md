@@ -44,4 +44,8 @@ Nuevos, para `snd` en una pieza del sitio y para «se oye lo que se dice»: `cow
 Siguen flojos (no se reconocen solos; no apoyar un gag solo en ellos): el público gritando (`screams`), la sartén (`sizzle`), las gaviotas (`gulls`), la impresora (`printer`), la puerta que tiembla (`rattle`), la cerilla (`strike`), la tapa
 del cubo (`lid`).
 
-**A ciegas** (Gemini, solo la pista de efectos de cuatro vídeos, sin saber cuál es cuál y en los dos órdenes, dos tandas): los de antes 6,1 de media; los de ahora, 7,1. En la mezcla completa, empate: la voz y la música mandan más que los efectos.
+**A ciegas** (Gemini, solo la pista de efectos de siete vídeos ya publicados, sin saber cuál es cuál y en los dos órdenes; tres tandas, 24 notas cada uno): los de antes 6,0 de media; los de ahora, 7,3. En la mezcla
+completa, empate: la voz y la música mandan más que los efectos. Para repetirlo: `python3 -m cutaway.engine.oido --ab-fx antes.mp3 ahora.mp3` (con `antes.txt` al lado, lo que se dice y cuándo).
+
+**Todos igual de fuertes**: lo que es todo picos (rasgar papel, monedas, teclas, papel arrugado) se quedaba hasta catorce decibelios por debajo y en la mezcla no existía; `piece_sounds._loud` le aplasta los picos.
+**El soplido** de los cortes y de la cámara (`sfx.whoosh`, unas veinte veces por minuto) baja de tono al alejarse, y uno de cada tres sube al llegar; el golpe del corte seco (`sfx2._bump`) es un porrazo grabado, no un bombo.
