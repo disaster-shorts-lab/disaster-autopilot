@@ -2343,7 +2343,7 @@
       "id": "2026-12-25-drive-thru-no-car-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "published",
       "render_run": 0,
       "render": {
         "qa": "passed",
@@ -2361,7 +2361,18 @@
         ],
         "youtube_via": "direct",
         "due_at": "2026-12-25T22:57:52.000Z",
-        "publish_run": 0
+        "publish_run": 0,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent",
+          "youtube": "direct"
+        },
+        "confirm_tries": 1,
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhY6ScRsk4E/",
+          "tiktok": "https://tiktok.com/@mayday.atlas/video/7723380550836210977",
+          "youtube": "https://youtube.com/shorts/h1b0qwOxzKk"
+        }
       },
       "note": "Producción automática (GitHub) 00:00. QA superado (41.27 s, -14.5 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (direct)"
     }

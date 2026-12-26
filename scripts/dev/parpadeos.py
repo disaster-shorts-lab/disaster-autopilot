@@ -9,6 +9,7 @@ import cv2
 import numpy as np
 
 W, H, B = 216, 384, 12      # se mira en pequeño (la quinta parte) y por cuadros de 12 puntos: 60 del vídeo
+SIGNS = ((0, 1380, 1080, 1620), (840, 60, 1080, 240))      # el subtítulo se apaga en las pausas y el reloj de la esquina cambia cada segundo: no son saltos
 
 
 def frames(path: str) -> np.ndarray:
@@ -37,7 +38,7 @@ def find(F: np.ndarray) -> list[tuple[str, int, int, tuple[int, int, int, int]]]
         if not (t in cuts or t + 1 in cuts):
             m = np.minimum(d1[t], d1[t + 1]); out += [("parpadeo", t, a, q) for a, q in spots((m > 22) & (blocks(F[t + 1], F[t - 1]) < 0.35 * m), 3)]
         if 5 <= t < n - 5 and d1[t].max() >= 30 and not near(t, 5):
-            still = np.maximum.reduce([blocks(F[t - 1], F[t - 3]), blocks(F[t - 1], F[t - 5]), blocks(F[t], F[t + 2]), blocks(F[t], F[t + 4])]); out += [("salto", t, a, q) for a, q in spots((d1[t] > 26) & (still < 7), 3)]
+            still = np.maximum.reduce([blocks(F[t - 1], F[t - 3]), blocks(F[t - 1], F[t - 5]), blocks(F[t], F[t + 2]), blocks(F[t], F[t + 4])]); out += [("salto", t, a, q) for a, q in spots((d1[t] > 26) & (still < 7), 3) if not any(q[0] >= x0 and q[1] >= y0 and q[2] <= x1 and q[3] <= y1 for x0, y0, x1, y1 in SIGNS)]
     return sorted(out, key=lambda r: -r[2])
 
 

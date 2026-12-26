@@ -566,8 +566,26 @@ Todo esto sale solo en los vídeos de humor con `"music": "comedy"`; el guion so
 - **Objetos de mano de todos los días** (`Props27.ts`, `prop` en la mascota): papeles (`note`, `receipt`, `letter`, `ticket`, `list`), Nochevieja (`champagne`: dos copas y `cheer` = brindis; `champagne_bottle`: el corcho salta a los 0,4 s; `sparkler`,
   `party_horn`), casa y garaje (`parcel`, `car_keys`, `controller`, `laptop`, `flashlight`, `plunger`, `toilet_paper`, `frying_pan`, `spatula`, `tongs`, `broom`, `snow_shovel`, `leaf_blower`, `drill`, `wrench`, `scissors`, `tissues`, `umbrella`,
   `briefcase`, `tumbler`, `dumbbell`, `bouquet`, `teddy`). Quien da, bebe o lanza algo lleva solo lo que nombra la frase. Para que se LEA lo que pone un papel, la pieza `paper` con `insert` (§3).
+- **Decir que sí y que no con la cabeza** (`"pose": "nod"`, `"pose": "shake_head"`): dos cabezadas y una pequeña, o tres vaivenes que se apagan; se repite si el plano dura. Si la frase dice «he nods» o «she shakes her head», se exige
+  (vídeos desde el 27-12). Y las cabezadas al hablar ya no se recortan: lo que se compensa para que la visera no tape los ojos es la postura, no el gesto.
+- **Los gestos que se repiten van en hora con la voz** (`Natural.onVoice`): encogerse de hombros, suplicar y señalar con el brazo estirado dan su golpe en una palabra fuerte, y entre dos golpes nadie se queda parado.
+- **Un gesto que no existe se rechaza al validar** (vídeos desde el 27-12): antes era quedarse de pie. Si lo que se quería era un ánimo (`cry`, `angry`), el aviso dice que va en `mood`.
+- **Lo que sale por el horizonte sale por DETRÁS de los cerros, y lo que se enseña de cerca está apoyado**: el sol gigante se pone más allá de las colinas (150–220 m), y una caja, un cartel o un paquete tocan el suelo.
 
-## 23. Historias por días y la barbacoa del barrio (26-12-2026, idea de Luis: «el único blanco de la calle, día a día»)
+## 23. Repaso de los doce guiones del 26-12 (26-12-2026, Luis: «haz todos los arreglos que puedas»; automático)
+Los doce guiones del día, frase a frase y de cerca, con el motor de esa noche. Lo que se vio mal se arregló en el motor, así que vale para todos los vídeos:
+- **«Te duele la espalda» tiene su gesto** (`"pose": "sore"`, vídeos desde el 27-12 se exige): doblado, una mano en los riñones, intenta enderezarse y le da el pinchazo en la palabra fuerte, con su estrella de dolor. `bow` es una reverencia
+  y le tapa la cara con la visera.
+- **Los signos y los corazones de uno no tapan la cara de otro ni se cortan por el borde** (`Cartoon.otherFaces`, `buildEmanata.fit`): se colocan con la cámara ya quieta; si no caben de un lado, salen del otro, y si tampoco, no salen.
+- **Después de enseñar una cosa (`insert`), la reacción es su cara de cerca** (`InfoScene.reactCut`), no él de cuerpo entero tapando la cosa.
+- **Cada sitio cuelga en la pared lo de su habitación** aunque su descripción no diga cuál es: la toma de otro sitio de la misma historia con la misma pared y el mismo suelo (`WallLife.roomText`). Un supermercado no tiene bodegones.
+- **Lo macizo que se pone justo donde está él (`near: 0`) va detrás de él**: la tele, el sofá, una mesa… (`KitSets.SOLID_AT_HIM`). Lo que sí se pone encima (un arco detector, una raya en el suelo) no cambia.
+- **La cama se ve de lado cuando se tumba**: con `hang`, la cama coche va de perfil y los pies le cuelgan por el morro.
+- **A un animal se le acaricia por encima de la cabeza**, no en los ojos.
+- **Nada de manchas que no se sabe qué son**: en el asfalto hay hojas, no óvalos de colores. Y una cosa que se abre (una bragueta, una bolsa) enseña algo dibujado, nunca un hueco de color piel.
+- **La pelea es una sola nube** (`fight_cloud`, `who`: `coon`, `earl` o `mix`): silueta festoneada que hierve, remolinos a plumilla, puños, pies y estallidos.
+
+## 24. Historias por días y la barbacoa del barrio (26-12-2026, idea de Luis: «el único blanco de la calle, día a día»)
 - **Una historia que avanza por días o semanas** lleva su etiqueta en todos los planos (`"tag": "DAY 5"` en el beat) y algo que se va acumulando a la vista: la caja de la mudanza, el hielo, su silla con su nombre, la camiseta, el abanico.
   El último plano repite el encuadre del primero con otro recién llegado y él ya entre los que miran.
 - **Un barrio con caras propias**: Miss Loretta (`who: "loretta"`, con voz) y sus vecinos, que se usan como gente del sitio (`actor` con `who`) o en `crowd_cast`: `otis`, `bernice`, `odessa`, `marcus`, `tanya`, `denise`, `deejay` y los críos

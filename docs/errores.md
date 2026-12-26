@@ -271,8 +271,24 @@ vídeo por bueno, repasar la lista entera.
 | 26-12 | Dos parpadeos seguidos en un cuarto de segundo: el del final de la frase y uno al azar | `ClayEyes.blinkAt(…, taken)` |
 | 26-12 | Un `prop` que no existe («letter», «colander») sacaba la mano vacía sin que nada avisara | `validate._hand_rules`; `test_un_objeto_de_mano_que_no_existe_se_rechaza` |
 | 26-12 | El subtítulo se apagaba de uno a nueve fotogramas y volvía, de quince a cuarenta y seis veces por vídeo (y siempre tres fotogramas en cada corte) | `ClayCaptions.captionAt` (`HOLD_GAP`: aguanta hasta la palabra siguiente y entra con el plano); `test_clay_captions`; se busca con `scripts/dev/parpadeos.py` |
+| 26-12 | «Then he nods» era quedarse de pie: `nod` y `shake_head` no existían y salían como `stand` | `Body.yesNo` (sí y no con la cabeza, protagonista y segundo personaje); «asentir» y «negar con la cabeza» se exigen desde el 27-12 |
+| 26-12 | Las cabezadas al hablar se quedaban en la mitad: la compensación de la visera (`chinUp`) y el giro hacia la cámara (`cheatToCamera`) se las comían | `head.userData.quick` y `sway`; `test_boca_26dic` |
+| 26-12 | Los hombros caían de golpe en un fotograma cada vez que se repetía el encogerse de hombros | `Attitudes.shrugUp` sale de donde estaba |
+| 26-12 | Un gesto que no existe («swim», «cry») era quedarse de pie sin que nada avisara | `validate._pose_rules` (vídeos desde el 27-12) |
+| 26-12 | «ONE SCREW LEFT»: el sol gigante salía por DELANTE de los cerros y la caja de la bici flotaba a medio metro del suelo | `KitSets.sunrise` se va a 236 m con el mismo tamaño a la vista; `Pieces4.boxNote` apoyada |
+| 26-12 | «15 AGAIN»: con todos los abrigos puestos llevaba cuatro zapatos y la bufanda era un tablón | `Pieces4.clothesBall` (zapatones solo en la bola que rueda; bufanda en cinta con nudo, franjas y flecos); `test_repaso_26dic` |
+| 26-12 | «15 AGAIN»: la cama coche de frente no se entendía, él enseñaba la suela y el hueco de la camiseta, y los pies no colgaban | `Pieces10.carBed` de perfil y `nearestBed` (`along`) |
+| 26-12 | «Your back hurts» era una reverencia: la visera le tapaba la cara entera | gesto `sore` (`Gestures.WHOLE.sore`, estrella en `Cartoon.painPass`) |
+| 26-12 | «WHAT DAY»: la bragueta abierta de los vaqueros era un rectángulo de color piel | calzoncillos de corazones (`Pieces10.boxers`) |
+| 26-12 | «STRAIGHT LINE»: delante de la tele, estaba metido en el mueble, con las piernas por detrás | `KitSets.SOLID_AT_HIM` |
+| 26-12 | «OTHER MOM'S BOX»: el corazón de Earl, encima de la cara de la otra madre; «OFFICE»: medio corazón fuera del cuadro cuando la cámara se acerca de golpe | `buildEmanata.fit` al final del todo, con las caras de los demás |
+| 26-12 | «LEFT CART», «OFFICE»: tras enseñar la botella o el oso, él se ponía justo delante y los tapaba | `InfoScene.reactCut`: la reacción, de cerca |
+| 26-12 | En el supermercado colgaban un bodegón y un cactus al atardecer | `WallLife.roomText` |
+| 26-12 | «SHELTER DOG»: la nube de la pelea parecía cristales rotos (quince nubecillas que se cruzaban) | `Pieces10.fightCloud`, un solo bulto por dibujo |
+| 26-12 | «RACCOON-PROOF»: acariciaba al perro en los ojos, y el mantel tenía bultos blancos pegados | `nearOne.top` y `drape` |
+| 26-12 | Óvalos rojos, blancos y amarillos de un palmo en el asfalto de todas las calles («chapitas y papelitos») | hojas (`Dressing.foreGround`) |
 | 26-12 | «the whole block frozen staring at him», una caja de hielo de gasolinera o un motel con máquina de hielo sonaban a nieve, y «branch» sonaba a granja | `ambience.py`: el hielo solo cuenta si es pista, lago, cueva…; `test_congelados_mirando_no_es_nieve` |
 | 26-12 | Tumbado delante de un grupo con `vista`, la cámara bajaba hasta él y cortaba las cabezas de los demás | `Toon3D`: con `vista` manda el plano abierto (sin `lieShot`) |
 | 26-12 | En una frase con dos planos, el segundo entraba al empezar la frase y el primero duraba 0,8 s (las tres abuelas del duelo) | `"hit": true` en el segundo; la vista previa ya enseña los tiempos y pausas de verdad (`timeline.spoken`) |
 | 26-12 | La música pedida a mano (`tune`) para una escena de menos de 4,2 s no sonaba y no avisaba | `score.plan`: a mano vale desde 2,6 s; `test_la_pieza_pedida_a_mano_vale_en_una_escena_corta` |
-| 26-12 | «ICE» a secas, en mayúsculas y al lado de su gorra roja, en EE. UU. se lee como la policía de inmigración | Siempre «BAG OF ICE» o con sus cubitos dibujados; política, ni sin querer (NORMAS §23) |
+| 26-12 | «ICE» a secas, en mayúsculas y al lado de su gorra roja, en EE. UU. se lee como la policía de inmigración | Siempre «BAG OF ICE» o con sus cubitos dibujados; política, ni sin querer (NORMAS §24) |
