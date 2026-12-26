@@ -1,0 +1,20 @@
+{
+  "episode_id": "2026-12-26-straight-line-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2fa9f09150bd720aa92784",
+      "cover_s": 0.5
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2fa9f09150bd720aa9279a",
+      "cover_s": 0.5
+    }
+  },
+  "due_at": "2026-12-26T18:02:04.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798285805/mayday/episodes/2026-12-26-straight-line-01-en/849311afd6d9135115e4.mp4"
+}
