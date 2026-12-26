@@ -313,3 +313,8 @@ vídeo por bueno, repasar la lista entera.
 | 26-12 | Camiseta de la reunión: una ranura oscura en la manga al levantar el brazo (el ribete del cuello la atravesaba) | `Outfits.tee`: el ribete, arriba del todo |
 | 26-12 | La falda hacía picos en el bajo al doblar un poco la rodilla | `Skirt.drapedSkirt` alisa el anillo donde pasa del cono al muslo |
 | 26-12 | «T-shirt»: la nube del cambio de ropa tapaba las caras casi todo el plano (0,8 s) | `Cartoon.buildPoof`: 0,5 s y se abre hacia los lados |
+| 26-12 | Media cara de los vecinos, del jefe y del cartero cortada por el borde del plano en casi todos los vídeos | `Framing.wholeFaces` / `cutFaces`: el cuadro se corre y se abre hasta que caben enteros; quien no cabe, no sale |
+| 26-12 | Un «fshh» en cada frase, unos cincuenta por minuto | `sfx.quiet_titles`: en humor solo suenan los movimientos y los cortes de verdad |
+| 26-12 | El gato sonaba a ratón, el eructo a pedo, el aplauso a petardos y el golpe a caja de ritmos | Grabaciones de dominio público elegidas con un reconocedor de sonidos (`docs/sonidos.md`, `build_takes.py`) |
+| 26-12 | «YOU PASS A COW» sin vaca, «HE PAYS» sin caja, «NOBODY LAUGHS» sin grillos | `engine/heard.py`: se oye lo que se dice |
+| 26-12 | «His mom holding his jacket» y salía el jersey de tres mangas | El sitio lleva `jacket`; el de tres mangas, solo si la historia va de eso |

@@ -548,6 +548,11 @@ Todo esto sale solo en los vídeos de humor con `"music": "comedy"`; el guion so
 - **Mezcla** (`mixdown.py`): voz −16 LUFS con más presencia y las eses sujetas; la música baja 4,5 dB cuando se habla y vuelve en las pausas; efectos fuertes 6,5 dB por debajo de la voz; ambiente, unos 22. **Cada palabra saca 7 dB a todo lo demás en el altavoz del móvil**: si un golpe la tapa, baja justo ahí (`protect`; sale en el registro
   como `clear`). Todo
   a −14 LUFS con tope de −1,6 dB. Los sonidos se comprueban a ciegas con el oído de Gemini (`oido.py`: `--places`, `--stings`, `--music`, `--bank`, `--ab antes.mp3 ahora.mp3`), que Claude no oye.
+- **Se oye lo que se dice** (`heard.py`, 26-12-2026; automático): si la frase nombra algo que suena (un animal, el timbre, la policía, «you take a photo», «he pays», «nobody laughs», «they get married»…), suena justo al
+  decirlo, con grabaciones de verdad. No repite lo que ya hace sonar el sitio, el gesto o el guion, ni pasa de dos veces por vídeo; «no dogs» no ladra y «food court» no da el mazazo. Se apaga con `"heard": false` en la escena
+  o en el episodio. Por eso conviene que el guion **nombre la cosa que hace ruido** («the doorbell rings», mejor que «someone is here»).
+- **Sin soplido en cada titular** (26-12-2026): había unos cincuenta «fshh» por minuto y tapaban lo que pasa. Ahora suenan los movimientos de verdad de la cámara, los cortes, los gestos y las cosas. `"title_whoosh": true` lo devuelve.
+- **Los efectos sueltos son grabaciones** elegidas con un reconocedor: qué es cada uno, `docs/sonidos.md`. Nombres para `snd` en una pieza del sitio: los de esa lista.
 
 ## 22. Cómo hablan y cómo se mueven al hablar (26-12-2026, Luis: «haz todos los arreglos que puedas»; automático)
 - **La boca sigue el sonido, no las letras** (`lips.track`): cada palabra se lee como se pronuncia («enough» acaba en F, «phone» empieza en F, «911» es «nine hundred eleven») y cada sonido se coloca donde de verdad suena en la voz.
@@ -627,3 +632,9 @@ Los doce guiones del día, frase a frase y de cerca, con el motor de esa noche. 
 - **Dos piezas de música nuevas, a mano o por lo que cuenta la escena**: `barbacoa` (soul de porche), `entierro` (marcha fúnebre, para enterrar algo que no lo merece); `"tune"` en el `visual` vale desde 2,6 s de escena.
 - **En la calle él está a z ≈ 2,5 y en una sala a 0,6**: lo que tenga que estar a su lado se coloca ahí (o con `near` + `nz`), no en 0.
 
+## 26. Nadie con la cara partida por el borde (26-12-2026, repaso de los doce guiones del 26; automático)
+- **Quien sale en el plano, sale con la cara entera.** Si a alguien del sitio se le veía una buena parte de la cabeza cortada por el borde, el cuadro se corre y se abre lo justo para que quepa, sin que se salga él ni lo que se
+  está enseñando (`Framing.wholeFaces`); si ni así cabe, no sale en ese plano (`cutFaces`). También en los planos de detalle: los dos policías del cubo, los padres del niño que levanta la mano. No toca los planos en los que la cámara
+  se mueve o él anda, ni a los gigantes de los que solo se ven las piernas a propósito.
+- **Con cinco o más alrededor es un corro**: que siga por los lados es lo natural, así que solo se arregla a quien casi cabía y se quita a quien apenas asomaba.
+- Para el guion: hasta tres personas alrededor de él caben enteras sin achicarlo mucho; con cuatro o más, mejor un corro (`crowd`).
