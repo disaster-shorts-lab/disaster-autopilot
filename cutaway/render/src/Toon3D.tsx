@@ -3612,7 +3612,7 @@ const THING_PTS: THREE.Vector3[] = [];   // la cabeza y lo que lleva en la mano,
 export const HELD_AT = new THREE.Vector3(); let heldOn = false, heldEats = false, heldPair = false, heldObj: THREE.Object3D | null = null;
 /** Poses cuyo gesto hace SIEMPRE el brazo derecho (actArms): el objeto va en esa mano. Antes se elegía la mano por la pose de reposo y,
  *  comiendo, la hamburguesa se quedaba en la cadera en la otra mano mientras el puño vacío subía a la boca (23-12-2026). */
-export const RIGHT_HAND = new Set(["use", "eat", "drink", "phone", "give", "grab", "write", "throw", "thumbs_up", "salute", "punch"]);
+export const RIGHT_HAND = new Set(["eat", "drink", "phone", "give", "grab", "write", "throw", "thumbs_up", "salute", "punch", "use"]);
 const aliasOf = (s: string) => POSE_ALIAS[s] ?? s; setPoseAlias(aliasOf);
 /** Sin trazos de movimiento en las manos: al andar y correr los brazos se balancean todo el rato, y tumbado, sentado o colgado no se mueven deprisa. */
 const TRAIL_OFF = new Set(["walk", "run", "lie", "sit", "hang", "ready", "kneel", "write"]);
