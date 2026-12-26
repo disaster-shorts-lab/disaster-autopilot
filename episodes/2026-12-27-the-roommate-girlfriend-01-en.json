@@ -579,7 +579,8 @@
       "on": "Send",
       "bg": "toon_ghend",
       "insert": "plano",
-      "nudge": false
+      "nudge": false,
+      "title": true
      }
     ]
    }

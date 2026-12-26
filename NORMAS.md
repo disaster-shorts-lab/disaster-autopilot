@@ -723,7 +723,46 @@ de sol en todas las paredes y el cuarto de abajo de cada plano vacío. Todo esto
   su vaivén, sus temblores y sus acercamientos, y con un hueco fijo por persona (`Fore.standRect`), nunca con su postura: el vídeo se dibuja en
   varias máquinas y cada una empieza por un fotograma distinto.
 
-## 30. La cámara puesta a mano y los planos largos en los que pasan cosas (26-12-2026, noche: recreaciones de los dos vídeos que mandó Luis, la fila y la novia del compañero de piso)
+## 30. Pantalla de serie (26-12-2026, noche, Luis: «que se vean tan limpias… que parezca que está hecho por un estudio»; `clean_frame`, automático)
+
+Una serie de dibujos no escribe encima lo que se está oyendo, no pone manchas en el suelo y deja a sus personajes ocupar la pantalla. Todo esto lo
+hace el motor en cada vídeo; al escribir un guion solo cambian los dos primeros puntos.
+
+- **El titular grande sale solo cuando aporta:** en el gancho (lo que empieza en los primeros 2,2 s, que se lee sin sonido) y cuando dice algo que la
+  voz no dice (dos palabras o más que no se oyen ni en esa frase ni en la anterior). En lo demás repetía el subtítulo y no se dibuja. `head` y `hi` se
+  siguen escribiendo igual: el motor los usa para saber de qué va el plano. Si el chiste ESTÁ en el rótulo, `"title": true` en ese beat lo enseña
+  siempre; `"title": false` lo quita.
+- **Lo que importa de la escena, cerca de él.** Lo que el guion pone a su lado (`near`, o a menos de 2,5 m) va a todo color y con línea negra; lo demás
+  es fondo: un 20 % menos de color, un 12 % más claro y línea fina del color de cada cosa. Un objeto del que habla la frase no se deja contra la pared.
+- **Nada encima de la imagen que no sea historia:** ni contador de segundos, ni grano, ni viñeta, ni desenfoque. La ficha «DAY 5» dura 2 s.
+- **Personajes grandes** (`Framing.openFrame`): sin titular arriba, el plano se cierra hasta donde caben enteros sus gestos. De cerca, la cámara mira
+  desde lejos con más aumento, que es como se dibuja una cara: sin nariz de ojo de pez.
+- **La cámara no pasea** (`Body.flatPush`): los planos de menos de 1,7 s están quietos y los largos se acercan despacio, como quien amplía un dibujo.
+  Ni órbitas ni giros alrededor de nadie: en un dibujo no existen. Lo que se mueve son ellos.
+- **Las poses se sostienen** (`Keys.ts`): el personaje pone la pose, la aguanta mientras habla (se mueven la boca, los ojos y un hilo de respiración) y cambia a
+  otra en seis fotogramas, en la palabra fuerte. Medido en los 12 vídeos del 26: antes la cabeza estaba quieta el 5 % del tiempo, como un muñeco que se mece.
+  Todo sigue a 30 imágenes por segundo. Lo que es movimiento (andar, bailar, reír, comer, encogerse de hombros…) no se toca.
+- **El encuadre no cambia dentro de un plano**: se calcula con las cabezas donde van a estar (`Framing.holdMain`) y con el sitio donde acaban si se acercan.
+- **Una sombra:** un óvalo plano debajo de cada persona. En el suelo no cae nada más. Lo redondo lleva dos tonos; una cara plana, uno.
+- **Suelos, cielos y paredes lisos:** sin grietas, motas, hojas, alcantarillas ni nubes deshilachadas. Un suelo se reconoce por su color y dos o tres
+  líneas, no por su suciedad.
+- **Los carteles, enteros** (`Tidy.wholeSigns`): el que quedaría cortado por el borde se corre o encoge con su pizarra hasta caber; si apenas asomaba, se
+  quita en ese plano. Nunca encima de una ventana ni de un mueble.
+- **Lo que se nombra, se ve, también en marcha** (`Tidy.passBy`): si va andando o montado y la frase nombra una pieza del sitio («you pass a cow»), la pieza
+  le espera un poco más adelante, entera, y él pasa por delante. El ensayo avisa si un animal, un coche o alguien que se nombra no llega a verse.
+- **Quien habla en su plano, con la cara arriba** (`Framing.actorUp`, `Stage3D.detailCam`): a un 39 % de la altura, no de media pantalla para abajo. Si se
+  les ve enteros con medio suelo vacío debajo, el dibujo se amplía (`actorFill`), salvo que haya un cartel o un pensamiento que se cortaría.
+- **Barridos y golpes limpios:** el barrido lleva la imagen corrida y unas rayas claras (ni negras ni amarillas); al sacudirse, la imagen crece lo justo para
+  que no asome el borde negro; y en una transición cada escena guarda su propio encuadre hasta que se va.
+- **Brazos cruzados de serie** (`Gestures.foldArms`): una mano abierta sobre el otro brazo; la de debajo no se ve. Dos puños delante del pecho eran una guardia.
+- **La bandera de dentro** (juzgado, clase) es la de interior, con su peana y la tela caída, y se ve entera. **Bajo el agua**, delante van algas y coral.
+- **Para programar:** todo lo de esta sección va con `has("clean_frame")`. Lo que depende de la escena (`setClean`, ángulo, plano ancho) se
+  pone al empezar a DIBUJARLA (`mine()`), no solo al montarla: en una transición hay dos a la vez. Una pieza del sitio que se vaya a correr tiene que fundirse
+  con su propio grupo (`mergeStatic`). Una pieza torneada se escribe con pocos puntos y `fineTurn` la redondea; si es
+  hueca y se ve por dentro, `insideOut`. El alambre (carro, rejilla, jaula) lleva `userData.thin`. `homeSigns` devuelve cada cartel a su sitio al
+  empezar cada fotograma: el resultado no puede depender de qué fotograma se dibujó antes. Y lo que se decide para el plano entero, con `PRE_CAM`.
+
+## 31. La cámara puesta a mano y los planos largos en los que pasan cosas (26-12-2026, noche: recreaciones de los dos vídeos que mandó Luis, la fila y la novia del compañero de piso)
 
 Los virales que manda Luis no llevan la cámara de siempre: cenital sobre la gente, a ras de suelo, por encima del hombro, la casa cortada como una casa de
 muñecas, cuatro saltos en un segundo y medio. Para eso hay una manera nueva de montar un plano. Ejemplos completos: `episodes/2026-12-27-the-quarter-01-en.json`
@@ -750,4 +789,7 @@ muñecas, cuatro saltos en un segundo y medio. Para eso hay una manera nueva de 
 - **Detalles que solo se vieron en movimiento**: la acción narrada empieza dentro del plano («you close the door» se ve cerrar, no una puerta ya cerrada: `burst_door` con `"shut"`); lo que
   alguien lleva en un plano lo lleva desde el principio; quien va metido en una cama o a gatas con falda, `"legs": false`; en todos los planos de la misma noche, la misma luz (`"auto_hour": false`
   si el sitio ya lleva la suya); los letreros del sitio, fuera de la franja de los subtítulos.
+- **Con la pantalla limpia (§30)**: lo que queda más de 1,2 m por detrás del punto al que mira la cámara se dibuja como fondo, más claro y con línea fina. Si ahí está la historia (el petróleo,
+  la excavadora), `"depth": 4` en `plano` dice cuántos metros siguen siendo historia (`90` = todo: un mapa, el corte de la Tierra); y a una pieza enorme que es la historia, `"story": true` (el
+  tiranosaurio), que le da la línea negra. La llamada final («send this to…») lleva `"title": true`: se lee sin sonido.
 - **Margaret, la fantasma** (`who: "margaret"`, voz en `channel.json`): como pieza lleva `"ghost": true` (flota y acaba en cola). Pendiente de que Luis la vea antes de usarla en otro vídeo.

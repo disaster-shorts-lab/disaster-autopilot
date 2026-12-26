@@ -61955,6 +61955,1425 @@
   {
    "indoor": false,
    "dress": false,
+   "life": false,
+   "ground": "#46598c",
+   "floor": "#46598c",
+   "sky": [
+    "#141e46",
+    "#465aa0"
+   ],
+   "horizon": "#465aa0",
+   "name": "ghhear",
+   "desc": "a two-room apartment over a closed laundromat after dark, cut open like a dollhouse: he sits awake in his bed, next door the curtain glows green and a shadow with a bun and a long dress floats by",
+   "props": [
+    [
+     "flat_house",
+     0,
+     0,
+     0,
+     {
+      "lift": 2.6,
+      "sil": "walk"
+     }
+    ],
+    [
+     "actor",
+     -0.62,
+     0.1,
+     0.35,
+     {
+      "who": "hero",
+      "keep": true,
+      "y": 2.62,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "happy"
+       },
+       {
+        "t": "m0",
+        "pose": "look",
+        "mood": "confused"
+       },
+       {
+        "t": "m1",
+        "pose": "recoil",
+        "mood": "scared"
+       }
+      ]
+     }
+    ],
+    [
+     "wave_words",
+     0,
+     1.25,
+     0,
+     {
+      "text": "oooOOoh",
+      "from": [
+       -0.12,
+       4.1
+      ],
+      "to": [
+       -2.1,
+       5.050000000000001
+      ],
+      "at": "m1",
+      "size": 0.42,
+      "dur": 1.25,
+      "step": 0.17
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 4.0,
+      "pitch": 0.0,
+      "d": 14.2,
+      "to": {
+       "d": 12.6,
+       "y": 4.1
+      },
+      "T": 6.0,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#46598c",
+   "floor": "#46598c",
+   "sky": [
+    "#141e46",
+    "#465aa0"
+   ],
+   "horizon": "#465aa0",
+   "name": "ghmoan",
+   "desc": "his half of the apartment after dark: big pale letters OoooOOOoooh float out of the wall over his head, he pulls back with his eyes wide open",
+   "props": [
+    [
+     "flat_house",
+     0,
+     0,
+     0,
+     {
+      "lift": 2.6,
+      "sil": "walk",
+      "ph": 2.4
+     }
+    ],
+    [
+     "actor",
+     -0.62,
+     0.1,
+     0.5,
+     {
+      "who": "hero",
+      "keep": true,
+      "y": 2.62,
+      "pose": "recoil",
+      "mood": "scared"
+     }
+    ],
+    [
+     "wave_words",
+     0,
+     1.25,
+     0,
+     {
+      "text": "OoooOOOooh",
+      "from": [
+       -0.12,
+       4.35
+      ],
+      "to": [
+       -2.25,
+       4.95
+      ],
+      "at": -0.3,
+      "size": 0.56,
+      "dur": 1.3,
+      "step": 0.2,
+      "amp": 0.17
+     }
+    ],
+    [
+     "plano",
+     -0.55,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 4.62,
+      "pitch": 0.0,
+      "d": 8.2,
+      "to": {
+       "d": 7.4
+      },
+      "T": 2.4,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#4f7fb8",
+   "floor": "#8a6a4a",
+   "name": "ghtv",
+   "desc": "his bedroom at night from behind his head: he turns up the volume of the TV and the TV turns itself off, a pale face shows for a second in the black screen",
+   "props": [
+    [
+     "spook_tv",
+     0.0,
+     -2.2,
+     0,
+     {
+      "w": 2.0,
+      "off": "m0"
+     }
+    ],
+    [
+     "actor",
+     -0.62,
+     0.9,
+     3.05,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "angry",
+        "prop": "tv_remote"
+       },
+       {
+        "t": "m0+0.3",
+        "pose": "stand",
+        "mood": "shock",
+        "prop": "tv_remote"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     -0.1,
+     -1.4,
+     0.0,
+     {
+      "focus": true,
+      "y": 1.42,
+      "pitch": 0.03,
+      "d": 5.5,
+      "to": {
+       "d": 5.25
+      },
+      "T": 2.4,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#46598c",
+   "floor": "#46598c",
+   "sky": [
+    "#141e46",
+    "#465aa0"
+   ],
+   "horizon": "#465aa0",
+   "name": "ghchain",
+   "desc": "the two-room apartment after dark cut open like a dollhouse: next door the shadow lifts her arms with chains, CLANK comes out of the wall, he gives the wall a thumbs up",
+   "props": [
+    [
+     "flat_house",
+     0,
+     0,
+     0,
+     {
+      "lift": 2.6,
+      "sil": "chains"
+     }
+    ],
+    [
+     "actor",
+     -0.62,
+     0.1,
+     0.45,
+     {
+      "who": "hero",
+      "keep": true,
+      "y": 2.62,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "recoil",
+        "mood": "shock"
+       },
+       {
+        "t": "m0-0.15",
+        "pose": "shrug",
+        "mood": "confused"
+       }
+      ]
+     }
+    ],
+    [
+     "wave_words",
+     0,
+     1.25,
+     0,
+     {
+      "text": "CLANK",
+      "from": [
+       -0.12,
+       4.35
+      ],
+      "to": [
+       -2.2,
+       4.95
+      ],
+      "at": 0.2,
+      "size": 0.58,
+      "dur": 1.0,
+      "step": 0.17,
+      "jag": true,
+      "c": "#ffd84a",
+      "edge": "#5a2a12"
+     }
+    ],
+    [
+     "wave_words",
+     0,
+     1.3,
+     0,
+     {
+      "text": "CLANK",
+      "from": [
+       -0.12,
+       4.2
+      ],
+      "to": [
+       -2.2,
+       4.7
+      ],
+      "at": 1.35,
+      "size": 0.52,
+      "dur": 1.0,
+      "step": 0.17,
+      "jag": true,
+      "c": "#ffd84a",
+      "edge": "#5a2a12"
+     }
+    ],
+    [
+     "plano",
+     0.0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 3.8,
+      "pitch": 0.0,
+      "d": 12.2,
+      "to": {
+       "d": 11.5
+      },
+      "T": 2.6,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#7fa8d6",
+   "floor": "#8a6a4a",
+   "name": "ghcold",
+   "desc": "his bedroom at night frozen solid: icicles on the headboard, frost on the wall, the thermostat says 12, he shivers in bed and his breath comes out in clouds",
+   "props": [
+    [
+     "bed_front",
+     0,
+     -0.6,
+     0,
+     {
+      "c": "#d6463a",
+      "w": 2.2,
+      "cast": [
+       [
+        "hero",
+        0,
+        "shiver",
+        "scared"
+       ]
+      ],
+      "sy": 0.12
+     }
+    ],
+    [
+     "frost",
+     0,
+     -1.52,
+     0,
+     {
+      "w": 2.3,
+      "y": 1.56
+     }
+    ],
+    [
+     "frost",
+     0,
+     -2.9,
+     0,
+     {
+      "w": 4.2,
+      "y": 3.3,
+      "rime": [
+       4.4,
+       3.0,
+       1.75
+      ]
+     }
+    ],
+    [
+     "thermostat",
+     0.98,
+     -2.92,
+     0,
+     {
+      "y": 2.2,
+      "s": 0.95,
+      "text": "12°"
+     }
+    ],
+    [
+     "breath",
+     0.16,
+     0.05,
+     0,
+     {
+      "y": 1.2,
+      "d": [
+       0.62,
+       0.1,
+       0.3
+      ],
+      "T": 1.35,
+      "r": 0.1
+     }
+    ],
+    [
+     "plano",
+     0.0,
+     -0.6,
+     0.0,
+     {
+      "focus": true,
+      "y": 1.42,
+      "pitch": 0.04,
+      "d": 5.6,
+      "to": {
+       "d": 4.9
+      },
+      "T": 2.2,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f2d9a0",
+   "floor": "#c98a5a",
+   "windows": true,
+   "name": "ghkitchen",
+   "desc": "their kitchen in the morning: he talks to his roommate at the table and behind them mugs, plates, a toaster and a milk carton float in the air, nobody notices",
+   "props": [
+    [
+     "kitchen_run",
+     0,
+     -2.6,
+     0,
+     {
+      "w": 4.2
+     }
+    ],
+    [
+     "polter",
+     0,
+     -0.9,
+     0,
+     {
+      "w": 2.1,
+      "h": 2.05
+     }
+    ],
+    [
+     "actor",
+     -0.62,
+     0.9,
+     0.5,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "talk",
+        "mood": "confused",
+        "prop": "coffee",
+        "voice": "main"
+       },
+       {
+        "t": "m0",
+        "pose": "drink",
+        "mood": "bored",
+        "prop": "coffee"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.64,
+     0.8,
+     -0.45,
+     {
+      "who": "mocker",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cradle",
+        "mood": "happy"
+       },
+       {
+        "t": "m0-0.1",
+        "pose": "talk",
+        "mood": "love",
+        "voice": "mocker"
+       },
+       {
+        "t": "m1-0.1",
+        "pose": "shrug",
+        "mood": "happy",
+        "voice": "mocker"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.0,
+     0.6,
+     0.0,
+     {
+      "focus": true,
+      "y": 1.42,
+      "pitch": 0.03,
+      "d": 6.2,
+      "to": {
+       "d": 5.6
+      },
+      "T": 4.5,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f2d9a0",
+   "floor": "#c98a5a",
+   "windows": true,
+   "name": "ghlease",
+   "desc": "close-up of the apartment lease: heat, water, parking and MARGARET since 1893, circled in red",
+   "props": [
+    [
+     "kitchen_run",
+     0,
+     -2.6,
+     0,
+     {
+      "w": 4.2
+     }
+    ],
+    [
+     "lease_page",
+     0,
+     0.6,
+     0,
+     {
+      "y": 1.4,
+      "at": 0.12
+     }
+    ],
+    [
+     "plano",
+     0.0,
+     0.6,
+     0.0,
+     {
+      "focus": true,
+      "y": 1.36,
+      "pitch": 0.0,
+      "d": 5.0,
+      "to": {
+       "y": 1.28,
+       "d": 4.3
+      },
+      "T": 0.7
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#46598c",
+   "floor": "#46598c",
+   "sky": [
+    "#141e46",
+    "#465aa0"
+   ],
+   "horizon": "#465aa0",
+   "name": "ghbang",
+   "desc": "the two-room apartment after dark cut open like a dollhouse: something hits the wall, then the floor and then the roof next door jumps up, he bounces in his bed",
+   "props": [
+    [
+     "flat_house",
+     0,
+     0,
+     0,
+     {
+      "lift": 2.6,
+      "bang": [
+       "m0",
+       "m1",
+       "m2"
+      ],
+      "sil": "walk",
+      "ph": 4.0
+     }
+    ],
+    [
+     "actor",
+     -0.62,
+     0.1,
+     0.45,
+     {
+      "who": "hero",
+      "keep": true,
+      "y": 2.62,
+      "hop": [
+       "m0",
+       "m1",
+       "m2"
+      ],
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cross_arms",
+        "mood": "bored"
+       },
+       {
+        "t": "m0",
+        "pose": "recoil",
+        "mood": "shock"
+       },
+       {
+        "t": "m1",
+        "pose": "look",
+        "mood": "scared"
+       },
+       {
+        "t": "m2",
+        "pose": "panic",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "wave_words",
+     0,
+     1.3,
+     0,
+     {
+      "text": "BAM!",
+      "from": [
+       -0.95,
+       4.75
+      ],
+      "to": [
+       -1.5,
+       4.5
+      ],
+      "at": "m0",
+      "size": 0.62,
+      "dur": 0.8,
+      "row": true,
+      "c": "#ff5a3a",
+      "edge": "#ffffff"
+     }
+    ],
+    [
+     "wave_words",
+     0,
+     1.45,
+     0,
+     {
+      "text": "BAM!",
+      "from": [
+       1.2,
+       2.95
+      ],
+      "to": [
+       1.0,
+       2.1
+      ],
+      "at": "m1",
+      "size": 0.62,
+      "dur": 0.8,
+      "row": true,
+      "c": "#ff5a3a",
+      "edge": "#ffffff"
+     }
+    ],
+    [
+     "wave_words",
+     0,
+     1.45,
+     0,
+     {
+      "text": "BAM!",
+      "from": [
+       1.25,
+       7.15
+      ],
+      "to": [
+       1.1,
+       7.0
+      ],
+      "at": "m2",
+      "size": 0.7,
+      "dur": 0.85,
+      "row": true,
+      "c": "#ff5a3a",
+      "edge": "#ffffff"
+     }
+    ],
+    [
+     "plano",
+     0.0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 4.0,
+      "pitch": 0.0,
+      "d": 13.4,
+      "still": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#4a3a72",
+   "floor": "#5a3a34",
+   "name": "ghkick",
+   "desc": "the roommate's bedroom from inside at night: the door with a DO NOT DISTURB sign bursts open and he stands there with the light behind him",
+   "props": [
+    [
+     "burst_door",
+     0,
+     -1.4,
+     0,
+     {
+      "at": "m0+0.12"
+     }
+    ],
+    [
+     "actor",
+     0.0,
+     -2.3,
+     0.0,
+     {
+      "who": "hero",
+      "keep": true,
+      "y": 0.001,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "angry"
+       },
+       {
+        "t": "m0-0.18",
+        "pose": "kick",
+        "mood": "angry",
+        "turn": 0.22
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.0,
+     -1.2,
+     0.0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.02,
+      "d": 5.6,
+      "to": {
+       "d": 5.0
+      },
+      "at": 0.4,
+      "T": 0.6
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#4a3a72",
+   "floor": "#5a3a34",
+   "name": "ghlair",
+   "desc": "the bedroom next door at night: a four-poster bed floats with candles around it and chains hanging, a pale lady ghost from 1893 with a bun and pearls floats over it next to the roommate, they were playing cards",
+   "props": [
+    [
+     "float_bed",
+     0,
+     -0.6,
+     0,
+     {
+      "up": 0.55
+     }
+    ],
+    [
+     "ghost_portrait",
+     -1.05,
+     -2.55,
+     0.05,
+     {
+      "y": 2.5,
+      "s": 0.72
+     }
+    ],
+    [
+     "candle_float",
+     -1.35,
+     0.2,
+     0,
+     {
+      "y": 1.9,
+      "i": 0
+     }
+    ],
+    [
+     "candle_float",
+     1.4,
+     0.0,
+     0,
+     {
+      "y": 2.2,
+      "i": 1
+     }
+    ],
+    [
+     "candle_float",
+     1.15,
+     -1.4,
+     0,
+     {
+      "y": 2.75,
+      "i": 2
+     }
+    ],
+    [
+     "candle_float",
+     -1.55,
+     -1.6,
+     0,
+     {
+      "y": 1.5,
+      "i": 3
+     }
+    ],
+    [
+     "mist",
+     0,
+     0.9,
+     0,
+     {
+      "w": 5.0
+     }
+    ],
+    [
+     "actor",
+     0.52,
+     0.25,
+     -0.35,
+     {
+      "who": "margaret",
+      "keep": true,
+      "ghost": {
+       "up": 0.5
+      },
+      "pose": "hands_up",
+      "mood": "shock"
+     }
+    ],
+    [
+     "actor",
+     -0.55,
+     -0.35,
+     0.35,
+     {
+      "who": "mocker",
+      "keep": true,
+      "y": 0.42,
+      "rock": true,
+      "pose": "recoil",
+      "mood": "shock",
+      "legs": false
+     }
+    ],
+    [
+     "plano",
+     0.0,
+     -0.2,
+     0.0,
+     {
+      "focus": true,
+      "y": 1.75,
+      "pitch": 0.02,
+      "d": 6.8,
+      "to": {
+       "d": 6.0
+      },
+      "T": 0.8
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#4a3a72",
+   "floor": "#5a3a34",
+   "name": "ghlove",
+   "desc": "close-up in the bedroom at night: the roommate looks at the lady ghost with hearts in his eyes, she fixes her bun",
+   "props": [
+    [
+     "float_bed",
+     0,
+     -0.6,
+     0,
+     {
+      "up": 0.55
+     }
+    ],
+    [
+     "ghost_portrait",
+     -1.05,
+     -2.55,
+     0.05,
+     {
+      "y": 2.5,
+      "s": 0.72
+     }
+    ],
+    [
+     "candle_float",
+     -1.35,
+     0.2,
+     0,
+     {
+      "y": 1.9,
+      "i": 0
+     }
+    ],
+    [
+     "candle_float",
+     1.4,
+     0.0,
+     0,
+     {
+      "y": 2.2,
+      "i": 1
+     }
+    ],
+    [
+     "candle_float",
+     1.15,
+     -1.4,
+     0,
+     {
+      "y": 2.75,
+      "i": 2
+     }
+    ],
+    [
+     "candle_float",
+     -1.55,
+     -1.6,
+     0,
+     {
+      "y": 1.5,
+      "i": 3
+     }
+    ],
+    [
+     "mist",
+     0,
+     0.9,
+     0,
+     {
+      "w": 5.0
+     }
+    ],
+    [
+     "actor",
+     0.5,
+     0.35,
+     -0.75,
+     {
+      "who": "margaret",
+      "keep": true,
+      "ghost": {
+       "up": 0.42
+      },
+      "pose": "wave",
+      "mood": "love"
+     }
+    ],
+    [
+     "actor",
+     -0.52,
+     0.3,
+     0.7,
+     {
+      "who": "mocker",
+      "keep": true,
+      "pose": "cradle",
+      "mood": "love",
+      "take": "heart_eyes"
+     }
+    ],
+    [
+     "plano",
+     0.0,
+     0.3,
+     0.0,
+     {
+      "focus": true,
+      "y": 1.62,
+      "pitch": 0.0,
+      "d": 5.2,
+      "to": {
+       "d": 4.7
+      },
+      "T": 1.6
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#4a3a72",
+   "floor": "#5a3a34",
+   "name": "ghline",
+   "desc": "close-up in the bedroom at night of the lady ghost: hands on her hips, annoyed, she tells him off",
+   "props": [
+    [
+     "float_bed",
+     0,
+     -0.6,
+     0,
+     {
+      "up": 0.55
+     }
+    ],
+    [
+     "ghost_portrait",
+     -1.05,
+     -2.55,
+     0.05,
+     {
+      "y": 2.5,
+      "s": 0.72
+     }
+    ],
+    [
+     "candle_float",
+     -1.35,
+     0.2,
+     0,
+     {
+      "y": 1.9,
+      "i": 0
+     }
+    ],
+    [
+     "candle_float",
+     1.4,
+     0.0,
+     0,
+     {
+      "y": 2.2,
+      "i": 1
+     }
+    ],
+    [
+     "candle_float",
+     1.15,
+     -1.4,
+     0,
+     {
+      "y": 2.75,
+      "i": 2
+     }
+    ],
+    [
+     "candle_float",
+     -1.55,
+     -1.6,
+     0,
+     {
+      "y": 1.5,
+      "i": 3
+     }
+    ],
+    [
+     "mist",
+     0,
+     0.9,
+     0,
+     {
+      "w": 5.0
+     }
+    ],
+    [
+     "actor",
+     0.0,
+     0.6,
+     0.0,
+     {
+      "who": "margaret",
+      "keep": true,
+      "ghost": {
+       "up": 0.4
+      },
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cross_arms",
+        "mood": "angry",
+        "voice": "margaret"
+       },
+       {
+        "t": "m0",
+        "pose": "shrug",
+        "mood": "bored",
+        "voice": "margaret"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.0,
+     0.6,
+     0.0,
+     {
+      "focus": true,
+      "y": 1.7,
+      "pitch": 0.0,
+      "d": 3.9,
+      "to": {
+       "d": 3.4
+      },
+      "T": 2.6,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#d8c49a",
+   "floor": "#8a6a4a",
+   "name": "ghclose",
+   "desc": "the hallway: he closes the door slowly, turns around to the camera and shrugs",
+   "props": [
+    [
+     "burst_door",
+     0.42,
+     -1.4,
+     0,
+     {
+      "shut": 0.42,
+      "c": "#d8c49a",
+      "door": "#3a6fa8",
+      "glow": "#8fd8ff"
+     }
+    ],
+    [
+     "actor",
+     0.5,
+     -2.75,
+     -0.1,
+     {
+      "who": "margaret",
+      "keep": true,
+      "ghost": {
+       "up": 0.3
+      },
+      "pose": "wave",
+      "mood": "happy"
+     }
+    ],
+    [
+     "actor",
+     -0.42,
+     -0.35,
+     2.5,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "open_door",
+        "mood": "scared"
+       },
+       {
+        "t": "m0-0.25",
+        "pose": "shrug",
+        "mood": "bored",
+        "ry": 0.05,
+        "voice": "main"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.0,
+     0.2,
+     0.0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.02,
+      "d": 5.0,
+      "to": {
+       "d": 4.5
+      },
+      "T": 2.2,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#8a9ad0",
+   "floor": "#c98a5a",
+   "windows": true,
+   "name": "ghdish",
+   "desc": "the kitchen at night: the lady ghost at the sink, plates wash themselves and fly to the rack, he eats cereal happily in front",
+   "props": [
+    [
+     "kitchen_run",
+     0,
+     -1.5,
+     0,
+     {
+      "w": 4.2
+     }
+    ],
+    [
+     "dish_magic",
+     0,
+     -1.25,
+     0,
+     {
+      "sx": -0.35,
+      "rx": 0.85
+     }
+    ],
+    [
+     "actor",
+     -0.8,
+     -0.75,
+     1.1,
+     {
+      "who": "margaret",
+      "keep": true,
+      "ghost": {
+       "up": 0.4
+      },
+      "pose": "use",
+      "prop": "sponge",
+      "mood": "happy"
+     }
+    ],
+    [
+     "actor",
+     0.42,
+     0.9,
+     -0.1,
+     {
+      "who": "hero",
+      "keep": true,
+      "pose": "eat",
+      "prop": "cereal",
+      "mood": "happy"
+     }
+    ],
+    [
+     "plano",
+     0.0,
+     0.2,
+     0.0,
+     {
+      "focus": true,
+      "y": 1.42,
+      "pitch": 0.03,
+      "d": 5.6,
+      "to": {
+       "d": 5.1
+      },
+      "T": 2.4,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#46598c",
+   "floor": "#46598c",
+   "sky": [
+    "#141e46",
+    "#465aa0"
+   ],
+   "horizon": "#465aa0",
+   "name": "ghend",
+   "desc": "the two-room apartment after dark with both rooms open like a dollhouse: he sleeps happily, next door the lady ghost and the roommate dance with candles",
+   "props": [
+    [
+     "flat_house",
+     0,
+     0,
+     0,
+     {
+      "lift": 2.6,
+      "open": true
+     }
+    ],
+    [
+     "actor",
+     -0.62,
+     0.1,
+     0.1,
+     {
+      "who": "hero",
+      "keep": true,
+      "y": 2.62,
+      "pose": "stand",
+      "mood": "happy"
+     }
+    ],
+    [
+     "actor",
+     1.55,
+     0.35,
+     -0.7,
+     {
+      "who": "margaret",
+      "keep": true,
+      "ghost": {
+       "up": 0.36
+      },
+      "y": 2.6,
+      "pose": "dance",
+      "mood": "love"
+     }
+    ],
+    [
+     "actor",
+     0.78,
+     0.3,
+     0.7,
+     {
+      "who": "mocker",
+      "keep": true,
+      "y": 2.6,
+      "pose": "dance",
+      "mood": "love"
+     }
+    ],
+    [
+     "mist",
+     1.15,
+     0.7,
+     0,
+     {
+      "y": 2.6,
+      "w": 2.0,
+      "n": 5
+     }
+    ],
+    [
+     "plano",
+     0.0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 4.0,
+      "pitch": 0.0,
+      "d": 13.0,
+      "still": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
    "ground": "#cfcabf",
    "floor": "#cfcabf",
    "sky": [
@@ -63818,6 +65237,7 @@
      0.0,
      {
       "focus": true,
+      "depth": 5.5,
       "y": 1.35,
       "pitch": 0.17,
       "d": 8.2,
@@ -63966,6 +65386,7 @@
      0.0,
      {
       "focus": true,
+      "depth": 3.0,
       "y": 1.45,
       "pitch": 0.02,
       "d": 5.4
@@ -64094,6 +65515,7 @@
      0.0,
      {
       "focus": true,
+      "depth": 3.0,
       "y": 1.34,
       "pitch": 0.0,
       "d": 5.0,
@@ -64648,6 +66070,7 @@
      0.12,
      {
       "focus": true,
+      "depth": 5.0,
       "y": 0.5,
       "pitch": 0.5,
       "d": 8.6,
@@ -64689,6 +66112,7 @@
      0.42,
      {
       "focus": true,
+      "depth": 90,
       "y": 0.2,
       "pitch": 0.9,
       "d": 9.5,
@@ -64986,6 +66410,7 @@
      0.0,
      {
       "focus": true,
+      "depth": 90,
       "y": 1.5,
       "pitch": 1.05,
       "d": 14.0,
@@ -65127,6 +66552,7 @@
      0.0,
      {
       "focus": true,
+      "depth": 3.0,
       "y": 1.75,
       "pitch": 0.02,
       "d": 8.0
@@ -65264,6 +66690,7 @@
      0.0,
      {
       "focus": true,
+      "depth": 4.5,
       "y": 1.36,
       "pitch": 0.02,
       "d": 5.0
@@ -65401,6 +66828,7 @@
      0.0,
      {
       "focus": true,
+      "depth": 3.0,
       "y": 1.16,
       "pitch": 0.06,
       "d": 7.0
@@ -65504,6 +66932,7 @@
      0,
      {
       "of": "dino",
+      "story": true,
       "y": -0.75,
       "with": {
        "text": " "
@@ -65542,6 +66971,7 @@
      0.0,
      {
       "focus": true,
+      "depth": 4.0,
       "y": 1.55,
       "pitch": 0.0,
       "d": 9.4,
@@ -65638,6 +67068,7 @@
      -0.15,
      {
       "of": "dino",
+      "story": true,
       "y": -1.35,
       "with": {
        "text": " "
@@ -65678,6 +67109,7 @@
      0.0,
      {
       "focus": true,
+      "depth": 5.0,
       "y": 1.4,
       "pitch": 0.0,
       "d": 5.0
@@ -65781,6 +67213,7 @@
      0,
      {
       "of": "dino",
+      "story": true,
       "y": -0.75,
       "with": {
        "text": " "
@@ -65892,14 +67325,15 @@
     ],
     [
      "plano",
-     0.15,
+     0.42,
      0.9,
      0.0,
      {
       "focus": true,
-      "y": 1.5,
+      "depth": 5.0,
+      "y": 1.55,
       "pitch": 0.08,
-      "d": 7.4
+      "d": 8.4
      }
     ]
    ]
@@ -65991,6 +67425,7 @@
      0.0,
      {
       "focus": true,
+      "depth": 3.0,
       "y": 1.0,
       "pitch": 0.05,
       "d": 6.4,
@@ -66065,6 +67500,7 @@
      0.0,
      {
       "focus": true,
+      "depth": 3.0,
       "y": 1.9,
       "pitch": 0.02,
       "d": 4.6,
@@ -66187,6 +67623,7 @@
      0.0,
      {
       "focus": true,
+      "depth": 4.5,
       "y": 1.1,
       "pitch": 0.04,
       "d": 5.6,
@@ -66328,6 +67765,7 @@
      0.0,
      {
       "focus": true,
+      "depth": 3.0,
       "y": 1.18,
       "pitch": 0.05,
       "d": 6.7
@@ -66428,6 +67866,7 @@
      0.0,
      {
       "focus": true,
+      "depth": 3.0,
       "y": 1.06,
       "pitch": 0.05,
       "d": 6.2
@@ -66584,6 +68023,7 @@
      0,
      {
       "focus": true,
+      "depth": 90,
       "y": 1.66,
       "pitch": 0.0,
       "d": 6.6,
@@ -66668,6 +68108,7 @@
      0,
      {
       "focus": true,
+      "depth": 90,
       "y": 1.66,
       "pitch": 0.0,
       "d": 6.6,
@@ -66752,6 +68193,7 @@
      0,
      {
       "focus": true,
+      "depth": 90,
       "y": 1.66,
       "pitch": 0.0,
       "d": 6.6,
@@ -66847,6 +68289,7 @@
      0.0,
      {
       "focus": true,
+      "depth": 6.0,
       "y": 1.06,
       "pitch": 0.05,
       "d": 5.0
@@ -66947,6 +68390,7 @@
      0.0,
      {
       "focus": true,
+      "depth": 6.0,
       "y": 1.14,
       "pitch": 0.04,
       "d": 5.2
@@ -67115,6 +68559,7 @@
      0.0,
      {
       "focus": true,
+      "depth": 3.5,
       "y": 1.12,
       "pitch": 0.07,
       "d": 6.9
@@ -67217,6 +68662,7 @@
      0.0,
      {
       "focus": true,
+      "depth": 6.0,
       "y": 1.02,
       "pitch": 0.0,
       "d": 3.6,
@@ -67278,6 +68724,7 @@
      0,
      {
       "focus": true,
+      "depth": 90,
       "y": 1.66,
       "pitch": 0.0,
       "d": 6.6,
@@ -67333,6 +68780,7 @@
      0,
      {
       "focus": true,
+      "depth": 90,
       "y": 1.66,
       "pitch": 0.0,
       "d": 6.6,
@@ -67516,6 +68964,7 @@
      0.0,
      {
       "focus": true,
+      "depth": 2.5,
       "y": 1.2,
       "pitch": 0.05,
       "d": 4.7
@@ -68173,6 +69622,7 @@
      0.0,
      {
       "focus": true,
+      "depth": 90,
       "y": 1.5,
       "pitch": 0.04,
       "d": 2.9,
@@ -68985,1425 +70435,6 @@
       "y": 1.24,
       "pitch": 0.05,
       "d": 4.5
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": false,
-   "dress": false,
-   "life": false,
-   "ground": "#46598c",
-   "floor": "#46598c",
-   "sky": [
-    "#141e46",
-    "#465aa0"
-   ],
-   "horizon": "#465aa0",
-   "name": "ghhear",
-   "desc": "a two-room apartment over a closed laundromat after dark, cut open like a dollhouse: he sits awake in his bed, next door the curtain glows green and a shadow with a bun and a long dress floats by",
-   "props": [
-    [
-     "flat_house",
-     0,
-     0,
-     0,
-     {
-      "lift": 2.6,
-      "sil": "walk"
-     }
-    ],
-    [
-     "actor",
-     -0.62,
-     0.1,
-     0.35,
-     {
-      "who": "hero",
-      "keep": true,
-      "y": 2.62,
-      "seq": [
-       {
-        "t": 0,
-        "pose": "stand",
-        "mood": "happy"
-       },
-       {
-        "t": "m0",
-        "pose": "look",
-        "mood": "confused"
-       },
-       {
-        "t": "m1",
-        "pose": "recoil",
-        "mood": "scared"
-       }
-      ]
-     }
-    ],
-    [
-     "wave_words",
-     0,
-     1.25,
-     0,
-     {
-      "text": "oooOOoh",
-      "from": [
-       -0.12,
-       4.1
-      ],
-      "to": [
-       -2.1,
-       5.050000000000001
-      ],
-      "at": "m1",
-      "size": 0.42,
-      "dur": 1.25,
-      "step": 0.17
-     }
-    ],
-    [
-     "plano",
-     0,
-     0,
-     0,
-     {
-      "focus": true,
-      "y": 4.0,
-      "pitch": 0.0,
-      "d": 14.2,
-      "to": {
-       "d": 12.6,
-       "y": 4.1
-      },
-      "T": 6.0,
-      "lin": true
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": false,
-   "dress": false,
-   "life": false,
-   "ground": "#46598c",
-   "floor": "#46598c",
-   "sky": [
-    "#141e46",
-    "#465aa0"
-   ],
-   "horizon": "#465aa0",
-   "name": "ghmoan",
-   "desc": "his half of the apartment after dark: big pale letters OoooOOOoooh float out of the wall over his head, he pulls back with his eyes wide open",
-   "props": [
-    [
-     "flat_house",
-     0,
-     0,
-     0,
-     {
-      "lift": 2.6,
-      "sil": "walk",
-      "ph": 2.4
-     }
-    ],
-    [
-     "actor",
-     -0.62,
-     0.1,
-     0.5,
-     {
-      "who": "hero",
-      "keep": true,
-      "y": 2.62,
-      "pose": "recoil",
-      "mood": "scared"
-     }
-    ],
-    [
-     "wave_words",
-     0,
-     1.25,
-     0,
-     {
-      "text": "OoooOOOooh",
-      "from": [
-       -0.12,
-       4.35
-      ],
-      "to": [
-       -2.25,
-       4.95
-      ],
-      "at": -0.3,
-      "size": 0.56,
-      "dur": 1.3,
-      "step": 0.2,
-      "amp": 0.17
-     }
-    ],
-    [
-     "plano",
-     -0.55,
-     0,
-     0,
-     {
-      "focus": true,
-      "y": 4.62,
-      "pitch": 0.0,
-      "d": 8.2,
-      "to": {
-       "d": 7.4
-      },
-      "T": 2.4,
-      "lin": true
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": true,
-   "dress": false,
-   "wall": "#4f7fb8",
-   "floor": "#8a6a4a",
-   "name": "ghtv",
-   "desc": "his bedroom at night from behind his head: he turns up the volume of the TV and the TV turns itself off, a pale face shows for a second in the black screen",
-   "props": [
-    [
-     "spook_tv",
-     0.0,
-     -2.2,
-     0,
-     {
-      "w": 2.0,
-      "off": "m0"
-     }
-    ],
-    [
-     "actor",
-     -0.62,
-     0.9,
-     3.05,
-     {
-      "who": "hero",
-      "keep": true,
-      "seq": [
-       {
-        "t": 0,
-        "pose": "point",
-        "mood": "angry",
-        "prop": "tv_remote"
-       },
-       {
-        "t": "m0+0.3",
-        "pose": "stand",
-        "mood": "shock",
-        "prop": "tv_remote"
-       }
-      ]
-     }
-    ],
-    [
-     "plano",
-     -0.1,
-     -1.4,
-     0.0,
-     {
-      "focus": true,
-      "y": 1.42,
-      "pitch": 0.03,
-      "d": 5.5,
-      "to": {
-       "d": 5.25
-      },
-      "T": 2.4,
-      "lin": true
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": false,
-   "dress": false,
-   "life": false,
-   "ground": "#46598c",
-   "floor": "#46598c",
-   "sky": [
-    "#141e46",
-    "#465aa0"
-   ],
-   "horizon": "#465aa0",
-   "name": "ghchain",
-   "desc": "the two-room apartment after dark cut open like a dollhouse: next door the shadow lifts her arms with chains, CLANK comes out of the wall, he gives the wall a thumbs up",
-   "props": [
-    [
-     "flat_house",
-     0,
-     0,
-     0,
-     {
-      "lift": 2.6,
-      "sil": "chains"
-     }
-    ],
-    [
-     "actor",
-     -0.62,
-     0.1,
-     0.45,
-     {
-      "who": "hero",
-      "keep": true,
-      "y": 2.62,
-      "seq": [
-       {
-        "t": 0,
-        "pose": "recoil",
-        "mood": "shock"
-       },
-       {
-        "t": "m0-0.15",
-        "pose": "shrug",
-        "mood": "confused"
-       }
-      ]
-     }
-    ],
-    [
-     "wave_words",
-     0,
-     1.25,
-     0,
-     {
-      "text": "CLANK",
-      "from": [
-       -0.12,
-       4.35
-      ],
-      "to": [
-       -2.2,
-       4.95
-      ],
-      "at": 0.2,
-      "size": 0.58,
-      "dur": 1.0,
-      "step": 0.17,
-      "jag": true,
-      "c": "#ffd84a",
-      "edge": "#5a2a12"
-     }
-    ],
-    [
-     "wave_words",
-     0,
-     1.3,
-     0,
-     {
-      "text": "CLANK",
-      "from": [
-       -0.12,
-       4.2
-      ],
-      "to": [
-       -2.2,
-       4.7
-      ],
-      "at": 1.35,
-      "size": 0.52,
-      "dur": 1.0,
-      "step": 0.17,
-      "jag": true,
-      "c": "#ffd84a",
-      "edge": "#5a2a12"
-     }
-    ],
-    [
-     "plano",
-     0.0,
-     0,
-     0,
-     {
-      "focus": true,
-      "y": 3.8,
-      "pitch": 0.0,
-      "d": 12.2,
-      "to": {
-       "d": 11.5
-      },
-      "T": 2.6,
-      "lin": true
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": true,
-   "dress": false,
-   "wall": "#7fa8d6",
-   "floor": "#8a6a4a",
-   "name": "ghcold",
-   "desc": "his bedroom at night frozen solid: icicles on the headboard, frost on the wall, the thermostat says 12, he shivers in bed and his breath comes out in clouds",
-   "props": [
-    [
-     "bed_front",
-     0,
-     -0.6,
-     0,
-     {
-      "c": "#d6463a",
-      "w": 2.2,
-      "cast": [
-       [
-        "hero",
-        0,
-        "shiver",
-        "scared"
-       ]
-      ],
-      "sy": 0.12
-     }
-    ],
-    [
-     "frost",
-     0,
-     -1.52,
-     0,
-     {
-      "w": 2.3,
-      "y": 1.56
-     }
-    ],
-    [
-     "frost",
-     0,
-     -2.9,
-     0,
-     {
-      "w": 4.2,
-      "y": 3.3,
-      "rime": [
-       4.4,
-       3.0,
-       1.75
-      ]
-     }
-    ],
-    [
-     "thermostat",
-     0.98,
-     -2.92,
-     0,
-     {
-      "y": 2.2,
-      "s": 0.95,
-      "text": "12°"
-     }
-    ],
-    [
-     "breath",
-     0.16,
-     0.05,
-     0,
-     {
-      "y": 1.2,
-      "d": [
-       0.62,
-       0.1,
-       0.3
-      ],
-      "T": 1.35,
-      "r": 0.1
-     }
-    ],
-    [
-     "plano",
-     0.0,
-     -0.6,
-     0.0,
-     {
-      "focus": true,
-      "y": 1.42,
-      "pitch": 0.04,
-      "d": 5.6,
-      "to": {
-       "d": 4.9
-      },
-      "T": 2.2,
-      "lin": true
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": true,
-   "dress": false,
-   "wall": "#f2d9a0",
-   "floor": "#c98a5a",
-   "windows": true,
-   "name": "ghkitchen",
-   "desc": "their kitchen in the morning: he talks to his roommate at the table and behind them mugs, plates, a toaster and a milk carton float in the air, nobody notices",
-   "props": [
-    [
-     "kitchen_run",
-     0,
-     -2.6,
-     0,
-     {
-      "w": 4.2
-     }
-    ],
-    [
-     "polter",
-     0,
-     -0.9,
-     0,
-     {
-      "w": 2.1,
-      "h": 2.05
-     }
-    ],
-    [
-     "actor",
-     -0.62,
-     0.9,
-     0.5,
-     {
-      "who": "hero",
-      "keep": true,
-      "seq": [
-       {
-        "t": 0,
-        "pose": "talk",
-        "mood": "confused",
-        "prop": "coffee",
-        "voice": "main"
-       },
-       {
-        "t": "m0",
-        "pose": "drink",
-        "mood": "bored",
-        "prop": "coffee"
-       }
-      ]
-     }
-    ],
-    [
-     "actor",
-     0.64,
-     0.8,
-     -0.45,
-     {
-      "who": "mocker",
-      "keep": true,
-      "seq": [
-       {
-        "t": 0,
-        "pose": "cradle",
-        "mood": "happy"
-       },
-       {
-        "t": "m0-0.1",
-        "pose": "talk",
-        "mood": "love",
-        "voice": "mocker"
-       },
-       {
-        "t": "m1-0.1",
-        "pose": "shrug",
-        "mood": "happy",
-        "voice": "mocker"
-       }
-      ]
-     }
-    ],
-    [
-     "plano",
-     0.0,
-     0.6,
-     0.0,
-     {
-      "focus": true,
-      "y": 1.42,
-      "pitch": 0.03,
-      "d": 6.2,
-      "to": {
-       "d": 5.6
-      },
-      "T": 4.5,
-      "lin": true
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": true,
-   "dress": false,
-   "wall": "#f2d9a0",
-   "floor": "#c98a5a",
-   "windows": true,
-   "name": "ghlease",
-   "desc": "close-up of the apartment lease: heat, water, parking and MARGARET since 1893, circled in red",
-   "props": [
-    [
-     "kitchen_run",
-     0,
-     -2.6,
-     0,
-     {
-      "w": 4.2
-     }
-    ],
-    [
-     "lease_page",
-     0,
-     0.6,
-     0,
-     {
-      "y": 1.4,
-      "at": 0.12
-     }
-    ],
-    [
-     "plano",
-     0.0,
-     0.6,
-     0.0,
-     {
-      "focus": true,
-      "y": 1.36,
-      "pitch": 0.0,
-      "d": 5.0,
-      "to": {
-       "y": 1.28,
-       "d": 4.3
-      },
-      "T": 0.7
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": false,
-   "dress": false,
-   "life": false,
-   "ground": "#46598c",
-   "floor": "#46598c",
-   "sky": [
-    "#141e46",
-    "#465aa0"
-   ],
-   "horizon": "#465aa0",
-   "name": "ghbang",
-   "desc": "the two-room apartment after dark cut open like a dollhouse: something hits the wall, then the floor and then the roof next door jumps up, he bounces in his bed",
-   "props": [
-    [
-     "flat_house",
-     0,
-     0,
-     0,
-     {
-      "lift": 2.6,
-      "bang": [
-       "m0",
-       "m1",
-       "m2"
-      ],
-      "sil": "walk",
-      "ph": 4.0
-     }
-    ],
-    [
-     "actor",
-     -0.62,
-     0.1,
-     0.45,
-     {
-      "who": "hero",
-      "keep": true,
-      "y": 2.62,
-      "hop": [
-       "m0",
-       "m1",
-       "m2"
-      ],
-      "seq": [
-       {
-        "t": 0,
-        "pose": "cross_arms",
-        "mood": "bored"
-       },
-       {
-        "t": "m0",
-        "pose": "recoil",
-        "mood": "shock"
-       },
-       {
-        "t": "m1",
-        "pose": "look",
-        "mood": "scared"
-       },
-       {
-        "t": "m2",
-        "pose": "panic",
-        "mood": "shock"
-       }
-      ]
-     }
-    ],
-    [
-     "wave_words",
-     0,
-     1.3,
-     0,
-     {
-      "text": "BAM!",
-      "from": [
-       -0.95,
-       4.75
-      ],
-      "to": [
-       -1.5,
-       4.5
-      ],
-      "at": "m0",
-      "size": 0.62,
-      "dur": 0.8,
-      "row": true,
-      "c": "#ff5a3a",
-      "edge": "#ffffff"
-     }
-    ],
-    [
-     "wave_words",
-     0,
-     1.45,
-     0,
-     {
-      "text": "BAM!",
-      "from": [
-       1.2,
-       2.95
-      ],
-      "to": [
-       1.0,
-       2.1
-      ],
-      "at": "m1",
-      "size": 0.62,
-      "dur": 0.8,
-      "row": true,
-      "c": "#ff5a3a",
-      "edge": "#ffffff"
-     }
-    ],
-    [
-     "wave_words",
-     0,
-     1.45,
-     0,
-     {
-      "text": "BAM!",
-      "from": [
-       1.25,
-       7.15
-      ],
-      "to": [
-       1.1,
-       7.0
-      ],
-      "at": "m2",
-      "size": 0.7,
-      "dur": 0.85,
-      "row": true,
-      "c": "#ff5a3a",
-      "edge": "#ffffff"
-     }
-    ],
-    [
-     "plano",
-     0.0,
-     0,
-     0,
-     {
-      "focus": true,
-      "y": 4.0,
-      "pitch": 0.0,
-      "d": 13.4,
-      "still": true
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": true,
-   "dress": false,
-   "wall": "#4a3a72",
-   "floor": "#5a3a34",
-   "name": "ghkick",
-   "desc": "the roommate's bedroom from inside at night: the door with a DO NOT DISTURB sign bursts open and he stands there with the light behind him",
-   "props": [
-    [
-     "burst_door",
-     0,
-     -1.4,
-     0,
-     {
-      "at": "m0+0.12"
-     }
-    ],
-    [
-     "actor",
-     0.0,
-     -2.3,
-     0.0,
-     {
-      "who": "hero",
-      "keep": true,
-      "y": 0.001,
-      "seq": [
-       {
-        "t": 0,
-        "pose": "stand",
-        "mood": "angry"
-       },
-       {
-        "t": "m0-0.18",
-        "pose": "kick",
-        "mood": "angry",
-        "turn": 0.22
-       }
-      ]
-     }
-    ],
-    [
-     "plano",
-     0.0,
-     -1.2,
-     0.0,
-     {
-      "focus": true,
-      "y": 1.4,
-      "pitch": 0.02,
-      "d": 5.6,
-      "to": {
-       "d": 5.0
-      },
-      "at": 0.4,
-      "T": 0.6
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": true,
-   "dress": false,
-   "wall": "#4a3a72",
-   "floor": "#5a3a34",
-   "name": "ghlair",
-   "desc": "the bedroom next door at night: a four-poster bed floats with candles around it and chains hanging, a pale lady ghost from 1893 with a bun and pearls floats over it next to the roommate, they were playing cards",
-   "props": [
-    [
-     "float_bed",
-     0,
-     -0.6,
-     0,
-     {
-      "up": 0.55
-     }
-    ],
-    [
-     "ghost_portrait",
-     -1.05,
-     -2.55,
-     0.05,
-     {
-      "y": 2.5,
-      "s": 0.72
-     }
-    ],
-    [
-     "candle_float",
-     -1.35,
-     0.2,
-     0,
-     {
-      "y": 1.9,
-      "i": 0
-     }
-    ],
-    [
-     "candle_float",
-     1.4,
-     0.0,
-     0,
-     {
-      "y": 2.2,
-      "i": 1
-     }
-    ],
-    [
-     "candle_float",
-     1.15,
-     -1.4,
-     0,
-     {
-      "y": 2.75,
-      "i": 2
-     }
-    ],
-    [
-     "candle_float",
-     -1.55,
-     -1.6,
-     0,
-     {
-      "y": 1.5,
-      "i": 3
-     }
-    ],
-    [
-     "mist",
-     0,
-     0.9,
-     0,
-     {
-      "w": 5.0
-     }
-    ],
-    [
-     "actor",
-     0.52,
-     0.25,
-     -0.35,
-     {
-      "who": "margaret",
-      "keep": true,
-      "ghost": {
-       "up": 0.5
-      },
-      "pose": "hands_up",
-      "mood": "shock"
-     }
-    ],
-    [
-     "actor",
-     -0.55,
-     -0.35,
-     0.35,
-     {
-      "who": "mocker",
-      "keep": true,
-      "y": 0.42,
-      "rock": true,
-      "pose": "recoil",
-      "mood": "shock",
-      "legs": false
-     }
-    ],
-    [
-     "plano",
-     0.0,
-     -0.2,
-     0.0,
-     {
-      "focus": true,
-      "y": 1.75,
-      "pitch": 0.02,
-      "d": 6.8,
-      "to": {
-       "d": 6.0
-      },
-      "T": 0.8
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": true,
-   "dress": false,
-   "wall": "#4a3a72",
-   "floor": "#5a3a34",
-   "name": "ghlove",
-   "desc": "close-up in the bedroom at night: the roommate looks at the lady ghost with hearts in his eyes, she fixes her bun",
-   "props": [
-    [
-     "float_bed",
-     0,
-     -0.6,
-     0,
-     {
-      "up": 0.55
-     }
-    ],
-    [
-     "ghost_portrait",
-     -1.05,
-     -2.55,
-     0.05,
-     {
-      "y": 2.5,
-      "s": 0.72
-     }
-    ],
-    [
-     "candle_float",
-     -1.35,
-     0.2,
-     0,
-     {
-      "y": 1.9,
-      "i": 0
-     }
-    ],
-    [
-     "candle_float",
-     1.4,
-     0.0,
-     0,
-     {
-      "y": 2.2,
-      "i": 1
-     }
-    ],
-    [
-     "candle_float",
-     1.15,
-     -1.4,
-     0,
-     {
-      "y": 2.75,
-      "i": 2
-     }
-    ],
-    [
-     "candle_float",
-     -1.55,
-     -1.6,
-     0,
-     {
-      "y": 1.5,
-      "i": 3
-     }
-    ],
-    [
-     "mist",
-     0,
-     0.9,
-     0,
-     {
-      "w": 5.0
-     }
-    ],
-    [
-     "actor",
-     0.5,
-     0.35,
-     -0.75,
-     {
-      "who": "margaret",
-      "keep": true,
-      "ghost": {
-       "up": 0.42
-      },
-      "pose": "wave",
-      "mood": "love"
-     }
-    ],
-    [
-     "actor",
-     -0.52,
-     0.3,
-     0.7,
-     {
-      "who": "mocker",
-      "keep": true,
-      "pose": "cradle",
-      "mood": "love",
-      "take": "heart_eyes"
-     }
-    ],
-    [
-     "plano",
-     0.0,
-     0.3,
-     0.0,
-     {
-      "focus": true,
-      "y": 1.62,
-      "pitch": 0.0,
-      "d": 5.2,
-      "to": {
-       "d": 4.7
-      },
-      "T": 1.6
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": true,
-   "dress": false,
-   "wall": "#4a3a72",
-   "floor": "#5a3a34",
-   "name": "ghline",
-   "desc": "close-up in the bedroom at night of the lady ghost: hands on her hips, annoyed, she tells him off",
-   "props": [
-    [
-     "float_bed",
-     0,
-     -0.6,
-     0,
-     {
-      "up": 0.55
-     }
-    ],
-    [
-     "ghost_portrait",
-     -1.05,
-     -2.55,
-     0.05,
-     {
-      "y": 2.5,
-      "s": 0.72
-     }
-    ],
-    [
-     "candle_float",
-     -1.35,
-     0.2,
-     0,
-     {
-      "y": 1.9,
-      "i": 0
-     }
-    ],
-    [
-     "candle_float",
-     1.4,
-     0.0,
-     0,
-     {
-      "y": 2.2,
-      "i": 1
-     }
-    ],
-    [
-     "candle_float",
-     1.15,
-     -1.4,
-     0,
-     {
-      "y": 2.75,
-      "i": 2
-     }
-    ],
-    [
-     "candle_float",
-     -1.55,
-     -1.6,
-     0,
-     {
-      "y": 1.5,
-      "i": 3
-     }
-    ],
-    [
-     "mist",
-     0,
-     0.9,
-     0,
-     {
-      "w": 5.0
-     }
-    ],
-    [
-     "actor",
-     0.0,
-     0.6,
-     0.0,
-     {
-      "who": "margaret",
-      "keep": true,
-      "ghost": {
-       "up": 0.4
-      },
-      "seq": [
-       {
-        "t": 0,
-        "pose": "cross_arms",
-        "mood": "angry",
-        "voice": "margaret"
-       },
-       {
-        "t": "m0",
-        "pose": "shrug",
-        "mood": "bored",
-        "voice": "margaret"
-       }
-      ]
-     }
-    ],
-    [
-     "plano",
-     0.0,
-     0.6,
-     0.0,
-     {
-      "focus": true,
-      "y": 1.7,
-      "pitch": 0.0,
-      "d": 3.9,
-      "to": {
-       "d": 3.4
-      },
-      "T": 2.6,
-      "lin": true
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": true,
-   "dress": false,
-   "wall": "#d8c49a",
-   "floor": "#8a6a4a",
-   "name": "ghclose",
-   "desc": "the hallway: he closes the door slowly, turns around to the camera and shrugs",
-   "props": [
-    [
-     "burst_door",
-     0.42,
-     -1.4,
-     0,
-     {
-      "shut": 0.42,
-      "c": "#d8c49a",
-      "door": "#3a6fa8",
-      "glow": "#8fd8ff"
-     }
-    ],
-    [
-     "actor",
-     0.5,
-     -2.75,
-     -0.1,
-     {
-      "who": "margaret",
-      "keep": true,
-      "ghost": {
-       "up": 0.3
-      },
-      "pose": "wave",
-      "mood": "happy"
-     }
-    ],
-    [
-     "actor",
-     -0.42,
-     -0.35,
-     2.5,
-     {
-      "who": "hero",
-      "keep": true,
-      "seq": [
-       {
-        "t": 0,
-        "pose": "open_door",
-        "mood": "scared"
-       },
-       {
-        "t": "m0-0.25",
-        "pose": "shrug",
-        "mood": "bored",
-        "ry": 0.05,
-        "voice": "main"
-       }
-      ]
-     }
-    ],
-    [
-     "plano",
-     0.0,
-     0.2,
-     0.0,
-     {
-      "focus": true,
-      "y": 1.3,
-      "pitch": 0.02,
-      "d": 5.0,
-      "to": {
-       "d": 4.5
-      },
-      "T": 2.2,
-      "lin": true
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": true,
-   "dress": false,
-   "wall": "#8a9ad0",
-   "floor": "#c98a5a",
-   "windows": true,
-   "name": "ghdish",
-   "desc": "the kitchen at night: the lady ghost at the sink, plates wash themselves and fly to the rack, he eats cereal happily in front",
-   "props": [
-    [
-     "kitchen_run",
-     0,
-     -1.5,
-     0,
-     {
-      "w": 4.2
-     }
-    ],
-    [
-     "dish_magic",
-     0,
-     -1.25,
-     0,
-     {
-      "sx": -0.35,
-      "rx": 0.85
-     }
-    ],
-    [
-     "actor",
-     -0.8,
-     -0.75,
-     1.1,
-     {
-      "who": "margaret",
-      "keep": true,
-      "ghost": {
-       "up": 0.4
-      },
-      "pose": "use",
-      "prop": "sponge",
-      "mood": "happy"
-     }
-    ],
-    [
-     "actor",
-     0.42,
-     0.9,
-     -0.1,
-     {
-      "who": "hero",
-      "keep": true,
-      "pose": "eat",
-      "prop": "cereal",
-      "mood": "happy"
-     }
-    ],
-    [
-     "plano",
-     0.0,
-     0.2,
-     0.0,
-     {
-      "focus": true,
-      "y": 1.42,
-      "pitch": 0.03,
-      "d": 5.6,
-      "to": {
-       "d": 5.1
-      },
-      "T": 2.4,
-      "lin": true
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": false,
-   "dress": false,
-   "life": false,
-   "ground": "#46598c",
-   "floor": "#46598c",
-   "sky": [
-    "#141e46",
-    "#465aa0"
-   ],
-   "horizon": "#465aa0",
-   "name": "ghend",
-   "desc": "the two-room apartment after dark with both rooms open like a dollhouse: he sleeps happily, next door the lady ghost and the roommate dance with candles",
-   "props": [
-    [
-     "flat_house",
-     0,
-     0,
-     0,
-     {
-      "lift": 2.6,
-      "open": true
-     }
-    ],
-    [
-     "actor",
-     -0.62,
-     0.1,
-     0.1,
-     {
-      "who": "hero",
-      "keep": true,
-      "y": 2.62,
-      "pose": "stand",
-      "mood": "happy"
-     }
-    ],
-    [
-     "actor",
-     1.55,
-     0.35,
-     -0.7,
-     {
-      "who": "margaret",
-      "keep": true,
-      "ghost": {
-       "up": 0.36
-      },
-      "y": 2.6,
-      "pose": "dance",
-      "mood": "love"
-     }
-    ],
-    [
-     "actor",
-     0.78,
-     0.3,
-     0.7,
-     {
-      "who": "mocker",
-      "keep": true,
-      "y": 2.6,
-      "pose": "dance",
-      "mood": "love"
-     }
-    ],
-    [
-     "mist",
-     1.15,
-     0.7,
-     0,
-     {
-      "y": 2.6,
-      "w": 2.0,
-      "n": 5
-     }
-    ],
-    [
-     "plano",
-     0.0,
-     0,
-     0,
-     {
-      "focus": true,
-      "y": 4.0,
-      "pitch": 0.0,
-      "d": 13.0,
-      "still": true
      }
     ]
    ]
