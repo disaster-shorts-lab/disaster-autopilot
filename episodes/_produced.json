@@ -2408,7 +2408,7 @@
       "pillar": "comedy",
       "style": "infographic",
       "status": "scheduled",
-      "render_run": 51925077277,
+      "render_run": 51939396638,
       "render": {
         "qa": "passed",
         "duration_s": 54.77,
@@ -2424,10 +2424,10 @@
           "youtube"
         ],
         "youtube_via": "direct",
-        "due_at": "2026-12-26T17:58:00.000Z",
-        "publish_run": 51925077277
+        "due_at": "2026-12-26T18:02:04.000Z",
+        "publish_run": 51942996020
       },
-      "note": "Producción automática (GitHub) 19:00. QA superado (54.77 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (direct)"
+      "note": "Producción automática (GitHub) 19:00. QA superado (54.77 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (direct) Versión corregida en Instagram y TikTok (Luis, 26-12 12:05). YouTube sigue con la primera (6X6FiTw_ywc): solo Luis puede borrarla en YouTube Studio."
     },
     {
       "id": "2026-12-26-no-receipt-01-en",
