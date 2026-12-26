@@ -739,6 +739,10 @@ hace el motor en cada vídeo; al escribir un guion solo cambian los dos primeros
   desde lejos con más aumento, que es como se dibuja una cara: sin nariz de ojo de pez.
 - **La cámara no pasea** (`Body.flatPush`): los planos de menos de 1,7 s están quietos y los largos se acercan despacio, como quien amplía un dibujo.
   Ni órbitas ni giros alrededor de nadie: en un dibujo no existen. Lo que se mueve son ellos.
+- **Las poses se sostienen** (`Keys.ts`): el personaje pone la pose, la aguanta mientras habla (se mueven la boca, los ojos y un hilo de respiración) y cambia a
+  otra en seis fotogramas, en la palabra fuerte. Medido en los 12 vídeos del 26: antes la cabeza estaba quieta el 5 % del tiempo, como un muñeco que se mece.
+  Todo sigue a 30 imágenes por segundo. Lo que es movimiento (andar, bailar, reír, comer, encogerse de hombros…) no se toca.
+- **El encuadre no cambia dentro de un plano**: se calcula con las cabezas donde van a estar (`Framing.holdMain`) y con el sitio donde acaban si se acercan.
 - **Una sombra:** un óvalo plano debajo de cada persona. En el suelo no cae nada más. Lo redondo lleva dos tonos; una cara plana, uno.
 - **Suelos, cielos y paredes lisos:** sin grietas, motas, hojas, alcantarillas ni nubes deshilachadas. Un suelo se reconoce por su color y dos o tres
   líneas, no por su suciedad.
