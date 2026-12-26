@@ -1,0 +1,11 @@
+{"ts": "2026-12-26T09:10:19", "event": "episode_valid", "episode": "2026-12-26-left-cart-01-en", "scenes": 14, "words": 139}
+{"ts": "2026-12-26T09:10:20", "event": "voice_models_available", "models": ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]}
+{"ts": "2026-12-26T09:10:35", "event": "voice_done", "engine": "gemini-3.8-flash-tts", "reused": false}
+{"ts": "2026-12-26T09:10:35", "event": "voice_pauses", "before_s": 62.77, "after_s": 47.58, "removed_s": 15.19, "longest_gap_s": 0.46}
+{"ts": "2026-12-26T09:10:36", "event": "voice_paced", "raw_s": 62.77, "tight_s": 47.58, "tempo": 1.0, "wps": 2.92}
+{"ts": "2026-12-26T09:10:45", "event": "subtitles_forced", "match": 0.986, "words": 139}
+{"ts": "2026-12-26T09:10:45", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-26T09:10:46", "event": "timeline", "method": "forced", "duration_s": 48.53, "cuts": [4.4, 9.37, 12.83, 18.0, 21.73, 24.3, 26.87, 32.3, 33.83, 39.87, 41.6, 43.6, 45.87]}
+{"ts": "2026-12-26T09:10:46", "event": "mouth", "shapes": 14, "accents": 44}
+{"ts": "2026-12-26T09:10:49", "event": "comedy_music", "ok": true, "tunes": [[0.0, "carrera"], [33.83, "heroe"], [39.87, "carrera"]], "stings": [[6.117, "amor"], [23.283, "fail"], [29.617, "intriga"], [36.583, "tada"], [44.883, "fail"]]}
+{"ts": "2026-12-26T09:10:51", "event": "sfx_done", "cam_sfx": true, "punch_sfx": false}
