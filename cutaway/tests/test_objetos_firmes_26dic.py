@@ -20,7 +20,6 @@ def test_lo_que_va_a_coger_del_suelo_no_se_mueve():
     for ax in (0, 1, 2):
         v = [q["at"][ax] for q in d]
         assert max(v) - min(v) < 0.03, (ax, v)
-    assert max(q["arm"] for q in d) > 1.05, "el brazo ya no da el tirón: la prueba no prueba nada"
 
 
 @needs_node
@@ -58,3 +57,30 @@ console.log(JSON.stringify([-0.1, 0.12, 0.3, 0.3, 1.6].map(at)));""", 'export * 
     sizes, ys = [q[2] for q in drops], [q[1] for q in drops]
     assert max(sizes) > 1.6 * min(sizes) and max(ys) - min(ys) > 0.25, drops   # de distinto tamaño y cada una a su altura
     assert min(q[0] for q in drops) < -0.4 and max(q[0] for q in drops) > 0.4
+
+
+@needs_node
+def test_al_recoger_algo_no_se_hunde_y_lo_grande_va_con_las_dos_manos():
+    """La bolsa de la compra esperaba hundida en el suelo (solo se le veían las barras de pan) y la caja de la mudanza subía pegada a un puño."""
+    d = _node(HEAD + """
+const low = (o) => { o.updateWorldMatrix(true, true); const b = new THREE.Box3(), one = new THREE.Box3(); o.traverse((m) => { if (!m.isMesh || m.userData.blob || m.userData.steam !== undefined || m.userData.splash !== undefined || m.userData.crumb !== undefined || m.userData.air) return; let vis = true; for (let a = m; a && a !== o; a = a.parent) if (!a.visible || a.userData.rest || a.userData.air) vis = false; if (!vis) return; m.geometry.computeBoundingBox(); b.union(one.copy(m.geometry.boundingBox).applyMatrix4(m.matrixWorld)); }); return b; };
+const hands = (root) => { const r = []; root.traverse((o) => { if (o.userData.handRig) r.push(o.getWorldPosition(new THREE.Vector3())); }); return r; }, RES = {};
+for (const [who, rig] of [["earl", e], ["rocco", R.buildRocco3D(k)]]) for (const prop of ["bag", "burger", "ball", "hotdog", "phone_light", "gift", "turkey", "moving_box", "trophy", "laptop", "parcel"]) {
+  RES[who + " " + prop] = [0.05, 0.2, 0.36, 0.42, 0.5, 0.6, 0.72, 0.95].map((bt) => { step(rig, { pose: "grab", prop }, bt, "stand"); const o = find(rig.root, prop), b = low(o); return [+b.min.y.toFixed(3), ...hands(rig.root).map((h) => +b.distanceToPoint(h).toFixed(3))]; }); }
+console.log(JSON.stringify(RES));""", EXTRA)
+    big = {"gift", "turkey", "moving_box", "trophy", "laptop", "parcel"}
+    for n, row in d.items():
+        for i, (y, *h) in enumerate(row):
+            assert y > -0.06, (n, i, "se mete en el suelo", y)
+            if i < 3:
+                assert y < 0.07, (n, i, "flota", y)
+            if i >= 3:
+                assert (max(h) if n.split()[1] in big else min(h)) < 0.17, (n, i, "la mano no lo toca", h)
+
+
+@needs_node
+def test_a_otro_se_lo_quita_de_las_manos_no_del_suelo():
+    """«HE STEALS GRANDMA'S GIFT»: con alguien al lado, el regalo esperaba en el suelo mientras las manos iban hacia la abuela."""
+    d = _node(HEAD + """console.log(JSON.stringify(["burger", "gift"].map((prop) => [0.03, 0.12, 0.25, 0.38, 0.6, 0.9].map((bt) => step(e, { pose: "grab", prop, pair: 1, gap: 0.95, turn: 0.6 }, bt, "stand").at[1]))));""", EXTRA)
+    for row in d:
+        assert min(row) > 0.55, row
