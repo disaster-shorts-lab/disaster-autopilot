@@ -1,0 +1,20 @@
+{
+  "episode_id": "2026-12-26-no-receipt-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2f989c6a8dfd2bf72bf41d",
+      "cover_s": 26.2
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2f989d73b72b98a411370d",
+      "cover_s": 26.2
+    }
+  },
+  "due_at": "2026-12-26T14:58:08.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798281370/mayday/episodes/2026-12-26-no-receipt-01-en/25a8b409ecca679cb55a.mp4"
+}
