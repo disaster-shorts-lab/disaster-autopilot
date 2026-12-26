@@ -2434,7 +2434,16 @@
         ],
         "youtube_via": "direct",
         "due_at": "2026-12-26T18:02:04.000Z",
-        "publish_run": 51942996020
+        "publish_run": 51942996020,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent"
+        },
+        "confirm_tries": 1,
+        "links": {
+          "instagram": "https://www.instagram.com/reel/Dha92ELBC0J/",
+          "tiktok": "https://tiktok.com/@mayday.atlas/video/7723676216846257441"
+        }
       },
       "note": "Producción automática (GitHub) 19:00. QA superado (54.77 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (direct) Versión corregida en Instagram y TikTok (Luis, 26-12 12:05). YouTube sigue con la primera (6X6FiTw_ywc): solo Luis puede borrarla en YouTube Studio."
     },
