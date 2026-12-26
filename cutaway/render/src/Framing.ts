@@ -168,8 +168,11 @@ export function actorUp(c: THREE.PerspectiveCamera, h: { v: number; r: number })
  *  (`boxes`), entre lo alto del cuadro y el subtítulo. */
 export function actorFill(c: THREE.PerspectiveCamera, folk: THREE.Box3[], reads: THREE.Box3[] = [], most = 1.3): void {
   const q = new THREE.Vector3(), edges = (L: THREE.Box3[]) => { const r = [9, -9, 9, -9]; for (const b of L) for (let i = 0; i < 8; i++) { q.set(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z).project(c); r[0] = Math.min(r[0], q.x); r[1] = Math.max(r[1], q.x); r[2] = Math.min(r[2], q.y); r[3] = Math.max(r[3], q.y); } return r; };
-  const [, , feet] = edges(folk), [u0, u1, v0, v1] = edges([...folk, ...reads]); if (!folk.length || feet < -0.44 || u0 < -0.99 || u1 > 0.99 || v1 > 0.97 || v0 < -1) return; const k = Math.min(most, 1.42 / (v1 - feet), 1.9 / (u1 - u0)); if (k < 1.05) return;
-  const s = Math.max(-0.95 - k * u0, Math.min(0.95 - k * u1, 0)), t = Math.min(0.9 - k * v1, Math.max(-0.52 - k * feet, 0.08 - k * (feet + v1) / 2)), e = c.projectionMatrix.elements;
+  const [, , feet] = edges(folk), [u0, u1, v0, v1] = edges([...folk, ...reads]); if (!folk.length || feet < -0.44 || v1 > 0.97 || v0 < -1) return; const cut = u0 < -0.99 || u1 > 0.99, e = c.projectionMatrix.elements;
+  // 26-12-2026 (la cola que llega a Ohio): con el cartel rozando el borde se quedaba todo como estaba, los pies a media pantalla y debajo, césped vacío. Si lo que falta es poco, se abre hasta que cabe; y si no, al menos los pies bajan hasta el subtítulo
+  const k = !cut ? Math.min(most, 1.42 / (v1 - feet), 1.9 / (u1 - u0)) : u1 - u0 < 2.25 ? Math.min(1, 1.9 / (u1 - u0)) : 1;
+  if (k >= 1 && k < 1.05) { const low = reads.length ? edges(reads)[2] : 9, t = Math.min(0, Math.max(-0.45 - feet, -0.5 - low)), s = cut && u1 - u0 <= 1.9 ? Math.max(-0.95 - u0, Math.min(0.95 - u1, 0)) : 0; if (t < -0.04 || s) { e[8] -= s; e[9] -= t; c.projectionMatrixInverse.copy(c.projectionMatrix).invert(); how("baja", t); } return; }
+  const s = Math.max(-0.95 - k * u0, Math.min(0.95 - k * u1, 0)), t = Math.min(0.9 - k * v1, Math.max(-0.52 - k * feet, 0.08 - k * (feet + v1) / 2));
   e[0] *= k; e[5] *= k; e[8] = k * e[8] - s; e[9] = k * e[9] - t; c.projectionMatrixInverse.copy(c.projectionMatrix).invert(); how("llena", k);
 }
 /** PRIMER PLANO CON LA CARA EN SU SITIO (25-12-2026, «the next shop»: al empujar, el cuerpo se inclina medio metro, la cámara miraba a los pies y salía media cara

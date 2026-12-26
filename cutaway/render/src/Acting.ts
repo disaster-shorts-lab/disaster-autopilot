@@ -16,7 +16,7 @@ function stream(c: CanvasRenderingContext2D, x: number, s: number, t: number) {
 }
 
 /** En la propia textura de la cara. Sigue el giro de la cabeza y no añade mallas. */
-export function expression(c: CanvasRenderingContext2D, mood: string, t: number, cap = false) {
+export function expression(c: CanvasRenderingContext2D, mood: string, t: number, cap = false, earl = cap) {   // `cap`: algo le tapa la frente (visera, flequillo)
   c.save();
   c.lineWidth = 5;
   c.lineCap = "round";
@@ -35,8 +35,9 @@ export function expression(c: CanvasRenderingContext2D, mood: string, t: number,
     c.fillStyle = "white"; c.beginPath(); c.arc(3, 1, 3, 0, Math.PI * 2); c.fill();
   } else if (mood === "happy" || mood === "smug" || mood === "love") {
     c.fillStyle = mood === "love" ? "rgba(255,70,110,0.85)" : "rgba(255,87,98,0.8)";
-    for (const x of [65, 191]) {
-      c.beginPath(); c.ellipse(x, 151, 20, 10, 0, 0, Math.PI * 2); c.fill();
+    const out = earl && has("clean_frame");   // en Earl, fuera del relieve de la boca (26-12-2026): en la mejilla lejana la mitad caía en la cara de atrás del bulto y se veía cortada en diagonal
+    for (const x of out ? [57, 199] : [65, 191]) {
+      c.beginPath(); c.ellipse(x, out ? 144 : 151, out ? 17 : 20, 10, 0, 0, Math.PI * 2); c.fill();
     }
   } else if (mood === "cry" || mood === "sad") {   // lágrimas: dos chorros al llorar, una gota que cae si está triste
     c.fillStyle = "#5cdfff"; c.strokeStyle = "#17589d"; c.lineWidth = 3;

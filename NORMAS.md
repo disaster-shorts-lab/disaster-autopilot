@@ -756,6 +756,15 @@ hace el motor en cada vídeo; al escribir un guion solo cambian los dos primeros
   que no asome el borde negro; y en una transición cada escena guarda su propio encuadre hasta que se va.
 - **Brazos cruzados de serie** (`Gestures.foldArms`): una mano abierta sobre el otro brazo; la de debajo no se ve. Dos puños delante del pecho eran una guardia.
 - **La bandera de dentro** (juzgado, clase) es la de interior, con su peana y la tela caída, y se ve entera. **Bajo el agua**, delante van algas y coral.
+- **Caras de serie:** ojos, cejas, gafas y boca tan nítidos como la línea (`Hd.FACE_HD`, `Hd.crisp`); las cejas llevan su tinta; en la cara, una sola sombra a un lado y una franja
+  bajo la visera (la luz del reparto va casi de frente, `Cel.castLight`); el llanto son dos chorros con forma; las mujeres llevan las pestañas en la esquina del ojo.
+- **Letras y pantallas nítidas:** todo lienzo nuevo pasa por `Hd.fine(cv)` justo después de darle sus medidas (se dibuja con las cuentas de siempre) y nunca usa `setTransform`.
+- **La gente de alrededor también sostiene la pose** (`Keys.calmly`): cada uno cambia de postura cada 1,5–3,2 s, a su ritmo. En pantalla se mueve quien habla.
+- **Entero o fuera:** las manos y lo que lleva, en el plano de cerca (`keepReach`, `zoomSeeing`); el vehículo en marcha, centrado y sin pararse antes del corte (`rideFrame`); el cartel,
+  sin nada delante, tampoco una cabeza: en una habitación sube por la pared hasta que se lee (`wholeSigns`). Medio regalo, media moto o medio cartel, nunca.
+- **La llamada entrante** (`"call"`) no lo encoge: él a la izquierda, a su tamaño, y el móvil a la derecha. Tras un plano de detalle, el corte a su cara no lleva detrás la pieza que flotaba.
+- **Los pies, justo encima del subtítulo**, también en las acciones con mucha gente (`STAGE_FEET`) y en los planos de detalle de alguien (`actorFill`): el sitio que sobre, arriba.
+- **Una etiqueta colgada** (precio, fecha) lleva `userData.tag` en su grupo: si el subtítulo le apaga el texto, se va entera.
 - **Para programar:** todo lo de esta sección va con `has("clean_frame")`. Lo que depende de la escena (`setClean`, ángulo, plano ancho) se
   pone al empezar a DIBUJARLA (`mine()`), no solo al montarla: en una transición hay dos a la vez. Una pieza del sitio que se vaya a correr tiene que fundirse
   con su propio grupo (`mergeStatic`). Una pieza torneada se escribe con pocos puntos y `fineTurn` la redondea; si es

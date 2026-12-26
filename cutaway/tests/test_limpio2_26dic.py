@@ -86,7 +86,23 @@ const top = new THREE.Vector3(0, 0, -1).project(c), v = (y) => new THREE.Vector3
     assert d["free"] == {"x": 0.2, "y": 2.2, "k": 1, "on": True}
     assert d["hid"]["on"] and d["hid"]["x"] < 0.1 and d["v1"] > 1 and d["high"]["on"] and d["high"]["y"] < 3.95, d
     assert d["full"]["on"] is False and d["told"]["on"] is True, d
-    assert "wholeSigns(b.s, PRE_CAM, shownPiece, named ?? \"\")" in src("Toon3D.tsx")
+    assert 'wholeSigns(b.s, PRE_CAM, shownPiece, named ?? "", heads, INDOOR.has(toonBase(name)))' in src("Toon3D.tsx")
+
+
+@needs_node
+def test_letrero_por_encima_de_las_cabezas():
+    """«EARL'S RET···NS» con su padre delante: en una habitación el cartel sube por la pared hasta que se lee entero; en la calle, no (el rótulo es de la fachada). La pizarra con patas no se levanta: si no se lee, no sale."""
+    d = _node(CLEAN + """const { TI } = MOD, c = new THREE.PerspectiveCamera(30, 9 / 16, 0.1, 900); c.position.set(0, 1.6, 9); c.lookAt(0, 1.6, 0); c.updateMatrixWorld(); const v = (y) => new THREE.Vector3(0, y, -1).project(c).y, go = (y0, h, heads, indoor) => { const s = new THREE.Scene(), g = new THREE.Group(); g.position.set(0, y0, -1); g.userData.wallSign = true; const m = new THREE.Mesh(new THREE.BoxGeometry(1.9, h, 0.05), new THREE.MeshBasicMaterial()); m.userData.texto = "EARL'S RETURNS"; g.add(m); s.add(g); g.updateMatrixWorld(true); TI.wholeSigns(s, c, null, "", heads, indoor); return { x: +g.position.x.toFixed(2), y: +g.position.y.toFixed(2), on: g.visible, low: +v(g.position.y - (h / 2) * g.scale.y).toFixed(3) }; };
+const H = [{ u: -0.3, r: 0.22, v: 0.3 }, { u: 0.35, r: 0.24, v: 0.36 }]; console.log(JSON.stringify({ none: go(2.1, 0.4, [], true), up: go(2.1, 0.4, H, true), out: go(2.1, 0.4, H, false), legs: go(1.2, 2.2, H, true) }));""", EXTRA)
+    assert d["none"] == {"x": 0, "y": 2.1, "on": True, "low": d["none"]["low"]} and d["none"]["low"] < 0.3
+    assert d["up"]["on"] and d["up"]["y"] > 2.3 and d["up"]["low"] > 0.3 and d["out"]["y"] == 2.1 and d["out"]["on"], d
+    assert d["legs"]["on"] is False, d
+
+
+def test_la_llamada_no_lo_encoge():
+    """«INCOMING CALL»: él a la izquierda, a su tamaño; el móvil a la derecha. Y en el corte de reacción no queda flotando la mano gigante del plano de detalle."""
+    i = src("InfoScene.tsx"); assert "export const CALL_X = 0.33;" in i and "(!overlay2d(cur.b) || callOnly(cur.b)) && !plate" in i and "wide={overlay2d(cur.b) && !strip && !bare}" in i and "<IncomingCall aside={bare}" in i
+    assert "react={reactCut}" in i and "if (react && cleanShot() && b.focus && !b.focus.userData.plano)" in src("Toon3D.tsx")
 
 
 @needs_node
@@ -117,3 +133,54 @@ def test_pantalla_gigante_con_sus_letras_a_la_vista():
     k = src("KitSets.ts"); assert 'wide = has("clean_frame") && w > 14' in k and "Math.min(w * 0.8, 4.3)" in k
     places = json.loads((SRC / "kit_places.json").read_text(encoding="utf-8"))["places"]
     assert any(p["name"] == "tailgate" for p in places)
+
+
+@needs_node
+def test_caras_nitidas():
+    """Ojos, cejas, gafas y boca, en un lienzo de 768 puntos los dos protagonistas y de 512 los demás (antes, 256: blandos al lado de la línea); y se leen un escalón más fino."""
+    d = _node(CLEAN + """const { HD } = MOD, size = (m) => { let n = 0; m.root.traverse((o) => { const t = o.material?.map?.image; if (o.geometry?.userData.face && t) n = Math.max(n, t.width); }); return n; }, k = new R.Kit(), A = size(R.buildEarl3D(k)), B = size(R.buildFamily3D(k, "mom")), m = HD.crisp(new THREE.MeshBasicMaterial()), sh = { fragmentShader: "#include <map_fragment>" }; m.onBeforeCompile(sh); const own = () => 1, w = new THREE.MeshBasicMaterial(); w.onBeforeCompile = own; HD.crisp(w);
+setUpgrades(["cel_look", "clay_depth"]); const C = size(R.buildEarl3D(new R.Kit())), z = HD.crisp(new THREE.MeshBasicMaterial()); console.log(JSON.stringify({ A, B, C, bias: sh.fragmentShader.includes("texture2D( map, vMapUv, -0.8 )"), kept: w.onBeforeCompile === own, off: z.onBeforeCompile === THREE.Material.prototype.onBeforeCompile }));""", EXTRA + ' export * as HD from "./Hd";')
+    assert d == {"A": 768, "B": 512, "C": 256, "bias": True, "kept": True, "off": True}, d
+    assert "crisp(m); m.defines = { CEL_PAINT" in src("Cel.ts")   # y la máscara de lo pintado, igual de fina
+    t = src("Toon3D.tsx"); g = t[t.index("function buildGary3D"):t.index("function buildGary3D") + 14000]
+    assert "drawEyes(c, eyes," in g and 'drawLips(c, "beard", open, mood)' in g and "drawFace(faceOf(p).mood, chew(p, open), t, p);" in g   # el vecino también: era el único con ojos de dos círculos
+
+
+@needs_node
+def test_la_cara_limpia_de_sombras():
+    """La luz del reparto, más de frente: bajo la visera, una franja; antes la sombra cruzaba los ojos en zigzag. Y las cejas llevan su línea, como el pelo y la barba."""
+    d = _node(CLEAN + """const { CE } = MOD, log = [], c = new Proxy({}, { get: (_, p) => p === "lineWidth" || p === "strokeStyle" ? c0[p] : (...a) => { if (p === "stroke") log.push([c0.strokeStyle, c0.lineWidth]); return undefined; }, set: (_, p, v) => { c0[p] = v; return true; } }), c0 = {}; const E = { x: 92, y: 100, rx: 25, ry: 28, iris: "#475465", brow: "#7a4a22", thickness: 11 }, run = (e, m = "neutral") => { log.length = 0; CE.drawEyes(c, e, { pose: "stand", mood: m, bt: 2, fx: 0.5 }, 2, 0); return log.slice(); };
+const A = run(E), i = A.findIndex((q) => q[0] === "#7a4a22"), L = run({ ...E, lashes: true }); setUpgrades(["cel_look", "clay_depth"]); const old = run(E); console.log(JSON.stringify({ under: A[i - 1], over: A[i], more: L.length - A.length, old: old[old.findIndex((q) => q[0] === "#7a4a22") - 1][0] === "#191722" && old.length < A.length }));""", EXTRA + ' export * as CE from "./ClayEyes";')
+    assert d["under"] == ["#191722", 17] and d["over"] == ["#7a4a22", 11] and d["more"] == 6 and d["old"], d
+    assert 'has("clean_frame") ? key.set(0.5 * side, 0.26, 0.83)' in src("Cel.ts")
+    t = src("Toon3D.tsx"); assert "if (sp.lashes && !eyes.lashes) {" in t and 'if (has("clean_frame")) lash();' in t   # en los mapaches, por debajo de la ceja
+
+
+@needs_node
+def test_llanto_rubor_y_enfado_en_su_sitio():
+    d = _node(CLEAN + """const { AC } = MOD, go = (m, ...a) => { const L = [], c = new Proxy({}, { get: (_, p) => (...q) => { L.push([p, ...q]); }, set: () => true }); AC.expression(c, m, 1.2, ...a); return L; }, n = (L, p) => L.filter((q) => q[0] === p).length, x = (L) => L.filter((q) => q[0] === "ellipse").map((q) => q[1]), tr = (L) => L.find((q) => q[0] === "translate").slice(1);
+const cry = go("cry", true), old = (setUpgrades(["cel_look"]), go("cry", true)); setUpgrades(["clean_frame", "cel_look", "clay_depth"]); console.log(JSON.stringify({ rect: n(cry, "fillRect"), curve: n(cry, "bezierCurveTo"), old: n(old, "fillRect"), earl: x(go("happy", true)), fam: x(go("happy", true, false)), bald: tr(go("angry", false, false)), hair: tr(go("angry", true, false)) }));""", EXTRA + ' export * as AC from "./Acting";')
+    assert d["rect"] == 0 and d["curve"] == 2 and d["old"] == 2, d   # dos chorros con forma, no dos tiras
+    assert d["earl"] == [57, 199] and d["fam"] == [65, 191] and d["bald"] == [185, 42] and d["hair"] == [214, 86], d
+
+
+@needs_node
+def test_pelo_de_calvo_en_mechones():
+    d = _node(CLEAN + """const { HA } = MOD, g = HA.tuftsGeo(), P = g.attributes.position; g.computeBoundingBox(); let ear = 9; for (let i = 0; i < P.count; i++) if (P.getZ(i) > 0.45) ear = Math.min(ear, P.getY(i)); console.log(JSON.stringify({ n: P.count, x: g.boundingBox.max.x, y: g.boundingBox.max.y, z: g.boundingBox.max.z, ear }));""", EXTRA + ' export * as HA from "./Hair";')
+    assert 1.1 < d["x"] < 1.25 and d["y"] < 0.65 and d["z"] < 0.62 and d["n"] < 9000, d   # abulta por los lados, no sube a la coronilla ni invade la cara
+    assert 'has("clean_frame") ? tuftsGeo() : fringeGeo()' in src("Hair.ts")
+
+
+@needs_node
+def test_plano_de_detalle_con_el_cartel_al_borde():
+    """La cola que llega a Ohio: el cartel rozaba el borde, no se tocaba nada y quedaba media pantalla de césped. Ahora los pies bajan hasta el subtítulo."""
+    d = _node(CLEAN + """const { FR } = MOD, cam = () => { const c = new THREE.PerspectiveCamera(40, 9 / 16, 0.1, 900); c.position.set(0, 1.3, 7); c.lookAt(0, 0.9, 0); c.updateMatrixWorld(); return c; }, B = (a, b, y0, y1) => new THREE.Box3(new THREE.Vector3(a, y0, -0.1), new THREE.Vector3(b, y1, 0.1)), y = (c) => new THREE.Vector3(0, 0, 0).project(c).y, u = (c, x) => new THREE.Vector3(x, 1, 0).project(c).x;
+const a = cam(), b = cam(), z = cam(), w0 = u(cam(), 1); FR.actorFill(a, [B(0, 0.9, 0, 1.7)], [B(-1.52, -0.6, 0, 1.9)]); FR.actorFill(b, [B(0, 0.9, 0, 1.7)], [B(-3.4, -1.5, 0, 1.9)]); FR.actorFill(z, [B(-0.4, 0.4, 0, 1.7)], []); console.log(JSON.stringify({ was: y(cam()), open: [y(a), u(a, -1.52)], low: [y(b), u(b, 1) / w0], big: u(z, 1) / w0 }));""", EXTRA)
+    assert d["was"] > -0.4 and d["open"][1] > -0.99 and d["open"][0] < d["was"] and abs(d["low"][0] + 0.45) < 0.03 and abs(d["low"][1] - 1) < 1e-6 and d["big"] > 1.05, d
+
+
+@needs_node
+def test_el_juzgado_no_cuelga_se_busca():
+    d = _node("""const { AR } = MOD; console.log(JSON.stringify(["courtroom: the judge, the jury", "small claims court", "police station lobby", "basketball court, packed", "food court at the mall", "tennis court at noon"].map(AR.posterTheme)));""", 'export * as AR from "./Art";')
+    assert d[:3] == ["law", "law", "police"] and d[3] == "gym" and d[4] != "law" and d[5] == "gym", d
+    assert "if (m.parent?.userData.tag) m.parent.visible = k < 0.5;" in src("Toon3D.tsx") and "t.userData.tag = true;" in src("Pieces10.ts")   # etiqueta con el texto apagado: fuera entera

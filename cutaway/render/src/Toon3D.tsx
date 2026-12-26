@@ -4443,18 +4443,20 @@ function buildRocco3D(k: Kit, v: RaccoonVar = {}) {
   const fc = document.createElement("canvas"); fc.width = 256; fc.height = 256; fine(fc, FACE_HD.hero); const fx = fc.getContext("2d")!; const ft = new THREE.CanvasTexture(fc); ft.colorSpace = THREE.SRGBColorSpace;
   const eyes = { x: 88, y: 108, rx: 24, ry: 26, iris: "#8a5025", brow: "#ece9e0", thickness: 18, dark: true };
   const face = new THREE.Mesh(faceSurface(eyes, 0.312, Math.PI * 0.2, Math.PI * 0.6, Math.PI * 0.24, Math.PI * 0.56), faceMat(ft));
+  if (v.role === "santa" && has("clean_frame")) shapeLips(face.geometry, 0.085);   // la boca, por delante de la barba (26-12-2026: hablaba sin boca)
   face.position.set(0, 0.3, 0); face.scale.set(1.08, 0.98, 1); head.add(face);
   const drawFace = (p: Person3D, open: number, t: number) => {
     const { mood } = p;
     const c = fx; c.clearRect(0, 0, 256, 256);
     if (POSSUM) { c.fillStyle = "#ffffff"; c.beginPath(); c.moveTo(128, 26); c.bezierCurveTo(222, 40, 240, 120, 206, 190); c.quadraticCurveTo(170, 246, 128, 246); c.quadraticCurveTo(86, 246, 50, 190); c.bezierCurveTo(16, 120, 34, 40, 128, 26); c.fill(); c.fillStyle = "#8b8894"; [88, 168].forEach((x) => { c.beginPath(); c.ellipse(x, 104, 33, 37, x < 128 ? 0.35 : -0.35, 0, Math.PI * 2); c.fill(); }); }   // cara de corazón blanca y ojeras
-    else { c.fillStyle = "#ece9e0"; c.beginPath(); c.ellipse(128, 188, 62, 48, 0, 0, Math.PI * 2); c.fill(); }            // hocico claro
+    else if (v.role !== "santa" || !has("clean_frame")) { c.fillStyle = "#ece9e0"; c.beginPath(); c.ellipse(128, 188, 62, 48, 0, 0, Math.PI * 2); c.fill(); }            // hocico claro (el de Papá Noel es la barba)
     if (!has("clay_depth")) [[86, 56], [170, 56]].forEach(([x, y]) => { c.beginPath(); c.ellipse(x, y, 30, 14, 0, 0, Math.PI * 2); c.fill(); });   // cejas claras
     if (!POSSUM) { c.fillStyle = "#2b2d33"; c.beginPath(); c.moveTo(18, 92); c.quadraticCurveTo(128, 60, 238, 92); c.quadraticCurveTo(246, 140, 196, 146); c.quadraticCurveTo(128, 120, 60, 146); c.quadraticCurveTo(10, 140, 18, 92); c.fill(); }   // antifaz
     const blink = Math.sin(t * 2.3 + 1) > 0.985;
-    if (has("clay_depth")) { drawEyes(c, eyes, faceOf(p), t, open);
-      [[88, 108], [168, 108]].forEach(([x, y], i) => {
-        if (v.lashes) { c.strokeStyle = "#111"; c.lineWidth = 4; [-1, 0, 1].forEach((j) => { c.beginPath(); c.moveTo(x + j * 9 + (i ? 4 : -4), y - 24); c.lineTo(x + j * 12 + (i ? 9 : -9), y - 36); c.stroke(); }); }
+    const lash = () => { if (v.lashes) [[88, 108], [168, 108]].forEach(([x, y], i) => { c.strokeStyle = "#111"; c.lineWidth = 4; [-1, 0, 1].forEach((j) => { c.beginPath(); c.moveTo(x + j * 9 + (i ? 4 : -4), y - 24); c.lineTo(x + j * 12 + (i ? 9 : -9), y - 36); c.stroke(); }); }); };
+    if (has("clean_frame")) lash();   // por debajo de la ceja (26-12-2026: con el ceño fruncido parecían puntos de sutura en las cejas blancas)
+    if (has("clay_depth")) { drawEyes(c, eyes, faceOf(p), t, open); if (!has("clean_frame")) lash();
+      [[88, 108], [168, 108]].forEach(([x, y]) => {
         if (v.glasses) { c.strokeStyle = "#d8c07a"; c.lineWidth = 6; c.beginPath(); c.arc(x, y, 34, 0, Math.PI * 2); c.stroke(); }
       }); }
     else [[88, 108], [168, 108]].forEach(([x, y], i) => {
@@ -4470,7 +4472,7 @@ function buildRocco3D(k: Kit, v: RaccoonVar = {}) {
       c.strokeStyle = "#ece9e0"; c.lineWidth = 9; c.beginPath(); c.moveTo(x - 22, y - 38 - (a * sg) / 2); c.lineTo(x + 22, y - 38 + (a * sg) / 2); c.stroke();
       c.restore();
     });
-    expression(c, mood, t);   // marcas de la actitud (vena, sudor, lágrimas, rubor…): siempre
+    expression(c, mood, t, has("clean_frame") && (v.cap !== undefined || v.role === "santa"), false);   // marcas de la actitud (vena, sudor, lágrimas, rubor…): siempre
     if (has("clay_depth")) { drawLips(c, "muzzle", open, mood);
       }
     else {
@@ -4579,12 +4581,17 @@ function buildGary3D(k: Kit) {
   const skull = k.ball(0.27, SK, 0, 0.3, 0, head); skull.scale.set(0.95, 1.1, 0.95);
   [-0.26, 0.26].forEach((x) => has("cel_look") ? cartoonEar(k, head, x, 0.28, 0.052, SK) : k.ball(0.05, SK, x, 0.28, 0, head));
   combHair(k, head, "short", HAIR, [0.2565, 0.297, 0.2565], 0.3, 0.028, { part: -1, puff: 0.2, thick: 0.12, locks: 11, front: 0.64 });   // repeinado con raya al lado (Hair.ts)
-  k.mesh(new THREE.SphereGeometry(0.04, 20, 14), 0xeab89a, 0, 0.27, 0.27, 0, head);   // nariz recta
+  // 26-12-2026 (nivel de estudio): era el único del reparto con ojos de dos círculos, sin párpados ni boca que siga la voz. Misma cara de siempre (gafas redondas, raya al lado), dibujada como las demás
+  const NEW = has("clean_frame"); k.mesh(new THREE.SphereGeometry(NEW ? 0.052 : 0.04, 20, 14), NEW ? 0xf0b494 : 0xeab89a, 0, NEW ? 0.262 : 0.27, 0.27, NEW ? 0.012 : 0, head);   // nariz recta
   const fc = document.createElement("canvas"); fc.width = 256; fc.height = 256; fine(fc, FACE_HD.rest); const fx = fc.getContext("2d")!; const ft = new THREE.CanvasTexture(fc); ft.colorSpace = THREE.SRGBColorSpace;
-  const face = new THREE.Mesh(new THREE.SphereGeometry(0.29, 24, 16, Math.PI * 0.24, Math.PI * 0.52, Math.PI * 0.22, Math.PI * 0.55), faceMat(ft));
-  face.position.set(0, 0.3, 0); face.scale.set(0.95, 1.1, 0.95); head.add(face);
-  const drawFace = (mood: string, open: number, t: number) => {
+  const eyes = { x: 94, y: 106, rx: 21, ry: 24, iris: "#4f7a5a", brow: "#9a7f42", thickness: 10 };
+  const face = new THREE.Mesh(NEW ? faceSurface(eyes, 0.2825, Math.PI * 0.24, Math.PI * 0.52, Math.PI * 0.22, Math.PI * 0.55) : new THREE.SphereGeometry(0.29, 24, 16, Math.PI * 0.24, Math.PI * 0.52, Math.PI * 0.22, Math.PI * 0.55), faceMat(ft));
+  if (NEW) shapeLips(face.geometry, 0.004); face.position.set(0, 0.3, 0); face.scale.set(0.95, 1.1, 0.95); head.add(face);
+  const drawFace = (mood: string, open: number, t: number, who?: Person3D) => {
     const c = fx; c.clearRect(0, 0, 256, 256); c.lineWidth = 6; c.strokeStyle = "#1d1d22";
+    if (NEW && who) { const q = faceOf(who); drawEyes(c, eyes, q.mood === "neutral" ? { ...q, mood: "bored" } : q, t, open);   // de normal, un poco de desaprobación
+      c.strokeStyle = "#1d1d22"; c.lineWidth = 5; for (const x of [94, 162]) { c.beginPath(); c.arc(x, 106, 31, 0, Math.PI * 2); c.stroke(); } c.beginPath(); c.moveTo(125, 104); c.quadraticCurveTo(128, 101, 131, 104); c.stroke();
+      expression(c, mood, t, true, false); drawLips(c, "beard", open, mood); ft.needsUpdate = true; return; }
     const blink = Math.sin(t * 1.7 + 1) > 0.985;
     [[94, 104], [162, 104]].forEach(([x, y], i) => {
       c.save();
@@ -4634,7 +4641,7 @@ function buildGary3D(k: Kit) {
     const useL = standClip ? true : propInLeft(p.pose, run || walk, (p as { prop?: string }).prop), Pp = useL ? PL : PR, Po = useL ? PR : PL;
     (Object.keys(Pp) as (keyof typeof Pp)[]).forEach((n) => { Pp[n].visible = prop === n; Po[n].visible = false; });
     bite({ pose: p.pose, bt: p.bt, prop: prop as string | undefined }, Pp as unknown as Record<string, THREE.Object3D>, Po as unknown as Record<string, THREE.Object3D>);   // la familia y el reparto también se lo llevan a la boca
-    drawFace(faceOf(p).mood, chew(p, open), t);   // Gary y el reparto también mastican
+    drawFace(faceOf(p).mood, chew(p, open), t, p);   // Gary y el reparto también mastican
     pickProp = (p as { gap?: number }).gap === undefined ? (p as { prop?: string }).prop : undefined; pickHid = backGrab(p);
     if (p.pose !== "run" && p.pose !== "walk") bigPose(p.pose, p.bt, t, body, torso, L, R, X);   // jump / fall / dance
     moodBody(faceOf(p).mood, t, head, torso);   // lenguaje corporal de la actitud
@@ -4848,8 +4855,9 @@ function buildFamily3D(k: Kit, who: string, spec?: FamSpec, bare = false) {   //
     const bl = bill(k, 0.45, 0.23, shade(hc, 0.9), 0, 0.455, sp.hat === "cap" ? 0.19 : -0.2, head); if (sp.hat === "cap") bl.rotation.x = 0.05; else bl.rotation.set(0.25, Math.PI, 0);
   }
   if (sp.hat === "police") policeCap(k, head, 0.5, 0.292, sp.hatC ?? 0x1a2444, T(0xf2c84a, 0.2), (g) => { bill(k, 0.44, 0.2, 0x15151b, 0, 0.0, 0.2, g, 0.032, 0.022).rotation.x = 0.3; });   // gorra de plato con visera y placa
-  const eyes = V2 ? { x: 92, y: 110, rx: 24, ry: 27, iris: sp.lashes ? "#5a7a4a" : "#475465", brow: "#" + sp.hairC.toString(16).padStart(6, "0"), thickness: 11 }
+  const eyes: Parameters<typeof faceSurface>[0] = V2 ? { x: 92, y: 110, rx: 24, ry: 27, iris: sp.lashes ? "#5a7a4a" : "#475465", brow: "#" + sp.hairC.toString(16).padStart(6, "0"), thickness: 11 }
     : { x: 94, y: 106, rx: 19, ry: 21, iris: sp.lashes ? "#5a7a4a" : "#475465", brow: "#" + sp.hairC.toString(16).padStart(6, "0"), thickness: 9 };
+  if (sp.lashes && has("clean_frame")) eyes.lashes = true;
   const face = new THREE.Mesh(has("clay_depth") ? faceSurface(eyes, 0.2825, Math.PI * 0.24, Math.PI * 0.52, Math.PI * 0.22, Math.PI * 0.55)
     : new THREE.SphereGeometry(0.29, 24, 16, Math.PI * 0.24, Math.PI * 0.52, Math.PI * 0.22, Math.PI * 0.55), faceMat(ft));
   if (has("clay_depth")) shapeLips(face.geometry, sp.santa ? 0.05 : 0.004);   // pegada a la piel (24-12-2026): iba 4 cm por delante y de perfil la boca flotaba fuera de la cara
@@ -4862,7 +4870,7 @@ function buildFamily3D(k: Kit, who: string, spec?: FamSpec, bare = false) {   //
     if (clay) drawEyes(c, eyes, faceOf(p), t, open);   // ojos con relieve que miran hacia el gesto (Codex)
     [[94, 106], [162, 106]].forEach(([x, y], i) => {
       if (clay) {   // encima de los ojos de Codex: pestañas y gafas de cada uno
-        if (sp.lashes) { c.lineWidth = 4; [-1, 0, 1].forEach((j) => { c.beginPath(); c.moveTo(x + j * 9 + (i ? 4 : -4), y - 19); c.lineTo(x + j * 12 + (i ? 9 : -9), y - 30); c.stroke(); }); c.lineWidth = 6; }
+        if (sp.lashes && !eyes.lashes) { c.lineWidth = 4; [-1, 0, 1].forEach((j) => { c.beginPath(); c.moveTo(x + j * 9 + (i ? 4 : -4), y - 19); c.lineTo(x + j * 12 + (i ? 9 : -9), y - 30); c.stroke(); }); c.lineWidth = 6; }
         if (sp.glasses) { c.lineWidth = 5; c.beginPath(); c.roundRect(x - 30, y - 26, 60, 52, 12); c.stroke(); c.lineWidth = 6; }
         return;
       }
@@ -4874,7 +4882,7 @@ function buildFamily3D(k: Kit, who: string, spec?: FamSpec, bare = false) {   //
       c.strokeStyle = "#" + HC.toString(16).padStart(6, "0"); c.lineWidth = 8; c.beginPath(); c.moveTo(x - 20, y - 38 - (a * sg) / 2); c.lineTo(x + 20, y - 38 + (a * sg) / 2); c.stroke(); c.strokeStyle = "#1d1d22"; c.lineWidth = 6;
     });
     if (sp.glasses) { c.lineWidth = 5; c.beginPath(); c.moveTo(124, 104); c.lineTo(132, 104); c.stroke(); c.lineWidth = 6; }
-    expression(c, mood, t);   // marcas de la actitud (vena, sudor, lágrimas, rubor…): siempre
+    expression(c, mood, t, has("clean_frame") && (sp.hair !== "bald" || !!sp.hat || !!sp.santa), false);   // marcas de la actitud (vena, sudor, lágrimas, rubor…): siempre
     if (sp.stache && !clay) { c.fillStyle = "#" + sp.stache.toString(16).padStart(6, "0"); c.beginPath(); c.ellipse(108, 162, 28, 13, 0.15, 0, Math.PI * 2); c.ellipse(148, 162, 28, 13, -0.15, 0, Math.PI * 2); c.fill(); c.stroke(); }
     if (clay) { drawLips(c, "beard", open, mood);
       ft.needsUpdate = true; return; }
@@ -5803,12 +5811,12 @@ export const ON_TWOS = true;
 type Toon3DProps = { vista?: number;
   /** Plano normal SIN el zoom del plano lleno (23-12-2026): cuando el beat lleva un rótulo 2D colocado para el personaje a 1/3
    *  (sello, VS, chat, recibo, llamada…). Con el zoom la cabeza subía a la franja del sello y el rótulo caía sobre la cara. */
-  /** cuándo dice la voz las palabras `marks` del beat (Beat.when) */ marks?: number[]; /** su mano con el móvil, de cerca (PhoneHand.ts) */ phone?: PhoneSay; titleRows?: number; /** pantalla limpia: en este plano no hay titular ni rótulo, y el dibujo usa todo el alto (Framing.openFrame) */ clean?: boolean; /** primer instante del vídeo: sin fotograma de impacto, que en blanco y negro invertido es la portada en TikTok (26-12-2026) */ opening?: boolean; /** el asiento que nombra la historia en este sitio (Seats.ts) */ seatSaid?: string; /** segundo plano seguido en este sitio */ again?: boolean; /** lo que tiene al lado ya se vio en el plano de antes */ known?: boolean; lapse?: boolean; wide?: boolean; punch?: boolean; lowTitle?: boolean; name: string; t: number; opacity?: number; size?: number; person?: Person3D | null; person2?: Person3D | null; shot?: number; named?: string; insert?: string; move?: string; bt?: number; bd?: number; extras?: string[]; weather?: string; tod?: string; lights?: string; burst?: { kind: Burst; bt: number; seed: number }; who2?: string; drop?: { kind: string; bt: number; seed: number }; door?: string; stage?: { spec: string; bt: number; bd: number; partner?: string }; egg?: { kind: string; seed: number }; grade?: string; smash?: string; tv?: string; fx?: string; spotlight?: boolean; crowd?: string; crowdCast?: string[]; castMark?: number; crowdT?: number; ball?: string; launch?: string };
+  /** cuándo dice la voz las palabras `marks` del beat (Beat.when) */ marks?: number[]; /** su mano con el móvil, de cerca (PhoneHand.ts) */ phone?: PhoneSay; titleRows?: number; /** pantalla limpia: en este plano no hay titular ni rótulo, y el dibujo usa todo el alto (Framing.openFrame) */ clean?: boolean; /** primer instante del vídeo: sin fotograma de impacto, que en blanco y negro invertido es la portada en TikTok (26-12-2026) */ opening?: boolean; /** el asiento que nombra la historia en este sitio (Seats.ts) */ seatSaid?: string; /** segundo plano seguido en este sitio */ again?: boolean; /** lo que tiene al lado ya se vio en el plano de antes */ known?: boolean; lapse?: boolean; wide?: boolean; punch?: boolean; lowTitle?: boolean; name: string; t: number; opacity?: number; size?: number; person?: Person3D | null; person2?: Person3D | null; shot?: number; named?: string; insert?: string; move?: string; bt?: number; bd?: number; extras?: string[]; react?: boolean; weather?: string; tod?: string; lights?: string; burst?: { kind: Burst; bt: number; seed: number }; who2?: string; drop?: { kind: string; bt: number; seed: number }; door?: string; stage?: { spec: string; bt: number; bd: number; partner?: string }; egg?: { kind: string; seed: number }; grade?: string; smash?: string; tv?: string; fx?: string; spotlight?: boolean; crowd?: string; crowdCast?: string[]; castMark?: number; crowdT?: number; ball?: string; launch?: string };
 // Rapier (física 3D, rapier3d.ts) se carga antes de construir ningún escenario: así un escenario puede usar physicsDrop().
 export const Toon3D: React.FC<Toon3DProps> = (p) => (usePhysics() ? <Toon3DInner {...p} /> : null);
 /** Salto de tiempo (`timecard`, 24-12-2026): la gente va a cámara rápida mientras giran las agujas del reloj. */
 export const LAPSE_X = 3, LAPSE_S = 2.3;
-const Toon3DInner: React.FC<Toon3DProps> = ({ marks, phone, titleRows = 2, clean, seatSaid, again, known, lapse, punch, lowTitle, name, t: tRaw, opacity = 1, size, person, person2, shot: shot0 = 0, named, insert, move: move0, bt = 0, bd = 2, extras, burst, who2, drop, weather, tod, lights, door, stage, egg, grade, smash, tv, fx: fxKind, crowd: crowdSpec, crowdCast, castMark, crowdT, spotlight, ball, launch, wide, vista, opening }) => {
+const Toon3DInner: React.FC<Toon3DProps> = ({ marks, phone, titleRows = 2, clean, seatSaid, again, known, lapse, punch, lowTitle, name, t: tRaw, opacity = 1, size, person, person2, shot: shot0 = 0, named, insert, react, move: move0, bt = 0, bd = 2, extras, burst, who2, drop, weather, tod, lights, door, stage, egg, grade, smash, tv, fx: fxKind, crowd: crowdSpec, crowdCast, castMark, crowdT, spotlight, ball, launch, wide, vista, opening }) => {
   // con los dos personajes en plano, girar alrededor (orbit/spin) pone a uno detrás del otro: se cambia por un travelling lateral
   const move1 = person && person2 && (move0 === "orbit" || move0 === "spin") ? "track" : move0;
   const move = move1 === "prop" && !(person as { prop?: string } | null | undefined)?.prop ? undefined : move1;   // plano del objeto sin objeto en la mano: plano normal
@@ -6357,6 +6365,8 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ marks, phone, titleRows = 2, clean
       if (body) { const P = body.getWorldPosition(new THREE.Vector3()), up = Math.max(0, body.position.y); c.position.set(P.x - 4, 1.7, P.z + 30); c.lookAt(P.x, 8 + up * 0.75, P.z); c.updateMatrixWorld(); } }
     const stF = stS && stS.step.shot === "detail" ? stageFocus(stObj!, stS.step.focus) : null;
     const stOcc: THREE.Object3D[] = []; let stLook: THREE.Vector3 | null = null;
+    // LA REACCIÓN, SIN LA PIEZA FLOTANDO DETRÁS (26-12-2026: la mano gigante que lava el algodón de azúcar salía en el cielo, detrás de su cara): lo que solo está para enseñarlo de cerca no está en el sitio
+    if (react && cleanShot() && b.focus && !b.focus.userData.plano) { let g: THREE.Object3D = b.focus; while (g.parent && g.parent !== b.s) g = g.parent; if (g.visible && g.userData.air && (g.userData.kind === "prop" || g.userData.kind === "sign")) { g.visible = false; stOcc.push(g); } }
     if (stF) {   // paso de detalle de la acción: de frente a quien enseña el objeto (anillos, mazo, esposas, bebé), cara y objeto en plano
       b.s.updateMatrixWorld(true); const role = stObj!.roles.find((r) => r.item === stF || r.g === stF), look = stLook = detailCam(c, stF, role, stS!.sbt, (q) => confine(q, room));
       // lo que se cruza entre la cámara y el objeto (cabezas, el protagonista, un mostrador) no sale en este plano (truco de rodaje)
@@ -6518,7 +6528,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ marks, phone, titleRows = 2, clean
       SIGN_V2.set((m.userData.sign as number) / 2, 0, 0).applyMatrix4(m.matrixWorld).project(c); const hw = Math.abs(SIGN_V2.x - qx) * W / 2, cx = (1 + qx) * W / 2, ox = Math.min(cx + hw, TITLE_BOX[1]) - Math.max(cx - hw, TITLE_BOX[0]), oy = Math.min(cy + hh, wide ? OVERLAY_BAND : titleRows < 1 ? 0 : TITLE_BOX[3] - (titleRows < 2 ? 85 : 0)) - Math.max(cy - hh, TITLE_BOX[2]);
       const loose = !insert || !within(m, focusO);   // en el plano de detalle, el texto que ES el detalle se queda; el que pasaba por allí («● REC» encima del timbre) no se queda a medias debajo del titular (25-12-2026)
       const behind = inShot && loose && ox > 0 && (ox > hw || ox > 360) && !nearPiece(m, b.s) ? (oy / (2 * hh) - (insert ? 0.06 : 0.3)) / 0.08 : 0, k = Math.max(0, Math.min(1, Math.max(over / Math.min(26, 0.6 * hh), behind)));
-      if (!k && m.userData.dim === undefined) continue; m.userData.dim = k; mt.transparent = k > 0; mt.opacity = 1 - k; m.visible = k < 0.97;
+      if (!k && m.userData.dim === undefined) continue; m.userData.dim = k; mt.transparent = k > 0; mt.opacity = 1 - k; m.visible = k < 0.97; if (m.parent?.userData.tag) m.parent.visible = k < 0.5;   // una etiqueta colgada con el texto apagado era un papel en blanco: se va entera (26-12-2026, la barbacoa de 2009)
     }
     // GENTE CORTADA POR EL BORDE (23-12-2026, pendiente desde el 22-12; vídeo real del apagón: los vecinos de los lados salían con
     // media cara). Quien enseña menos de EDGE_MIN de su cuerpo por un lateral se quita en ese plano; el que cabe casi entero se queda.
@@ -6531,7 +6541,10 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ marks, phone, titleRows = 2, clean
         if (f > 0 && f < EDGE_MIN) m.root.visible = false; }
     }
     PRE_CAM.copy(c, false); PRE_CAM.updateMatrixWorld();   // la cámara del plano, antes de su vaivén, sus temblores y sus acercamientos: con ella se coloca lo que es de todo el plano (lo de delante, lo del cielo)
-    if (cleanShot() && !trav && !move && !stF && insert !== "plano") { wholeSigns(b.s, PRE_CAM, shownPiece, named ?? ""); if (!insert) lowStripe(b.s, PRE_CAM); }   // con la cámara puesta a mano, los carteles están donde tienen que estar
+    if (cleanShot() && !trav && !move && !stF && insert !== "plano") {
+      const who = [...(insert ? [] : [w1 ? e3.root : null, w2 && person2 && e2 ? e2.root : null, ...(stS && stObj ? stObj.roles.map((q) => q.g) : []), ...(crowd?.members ?? []).map((m) => m?.root ?? null), ...ex.map((q) => q.root)]), ...siteFolk(b.s)].filter((q): q is THREE.Object3D => !!q?.visible);
+      const heads = who.flatMap((o) => { const h = headAt(PRE_CAM, o); return h && h.top < Infinity && Math.abs(h.u) - h.r < 1 ? [{ u: h.u, r: h.r, v: 1 - (2 * h.top) / 1920 }] : []; });
+      wholeSigns(b.s, PRE_CAM, shownPiece, named ?? "", heads, INDOOR.has(toonBase(name))); if (!insert) lowStripe(b.s, PRE_CAM); }   // con la cámara puesta a mano, los carteles están donde tienen que estar
     // cámara en mano: tiembla un poco con el pánico, al huir y con los sustos (19-12-2026)
     const boomShake = fxKind === "boom" && bt > BOOM_AT && bt < BOOM_AT + 0.6 ? 0.08 * (1 - (bt - BOOM_AT) / 0.6) : 0;
     if (hero && !insert && !stF && (boomShake > 0 || fxKind === "zap" || ["panic", "run", "scream", "shiver"].includes(String(hero.pose)) || ["scared", "shock"].includes(String(hero.mood)))) {
