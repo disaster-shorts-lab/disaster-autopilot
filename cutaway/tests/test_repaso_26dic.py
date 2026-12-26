@@ -54,7 +54,7 @@ def test_reaccion_de_cerca_y_muebles_detras():
     assert "chapitas" not in read("Dressing.ts") and "boxers(k, fly)" in read("Pieces10.ts")
 
 
-# ---------------------------------------------------------------- 23 objetos de mano más (Props28.ts)
+# ---------------------------------------------------------------- 23 objetos de mano más (Props29.ts)
 MORE = ("jacket stopwatch coupon pillow newspaper balloon baseball_bat golf_club bowling_ball bucket sponge thermometer pill_bottle alarm_clock piggy_bank gas_nozzle fire_extinguisher popsicle plant_pot lightbulb tape_measure "
         "fishbowl scratch_ticket").split()
 

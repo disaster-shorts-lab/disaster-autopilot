@@ -7,7 +7,7 @@ import * as HG from "./HandGear";
 import * as HP from "./HandProps";
 import * as P26 from "./Props26";
 import * as P27 from "./Props27";
-import * as P28 from "./Props28";
+import * as P29 from "./Props29";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type O = Record<string, any>;
@@ -34,8 +34,8 @@ export const THINGS = {
   note: t(0.09, P27.note), receipt: t(0.09, P27.receipt), letter: t(0.09, P27.letter), ticket: t(0.09, P27.fine), list: t(0.09, P27.list), champagne: t(0.09, P27.champagne, { s: 1.25 }), champagne_bottle: t(0.09, P27.champagneBottle), sparkler: t(0.09, P27.sparkler), party_horn: t(0.09, (k, o, sd) => P27.partyHorn(k, o, sd)),
   parcel: t(0.15, P27.parcel, { s: 1.4 }), car_keys: t(0.09, P27.carKeys, { s: 1.5 }), controller: t(0.09, P27.controller, { s: 1.35 }), laptop: t(0.12, P27.laptop), flashlight: t(0.09, (k, o, sd) => P27.flashlight(k, o, sd)), plunger: t(0.09, P27.plunger), toilet_paper: t(0.1, P27.toiletPaper), frying_pan: t(0.1, P27.fryingPan), spatula: t(0.09, P27.spatula), tongs: t(0.09, P27.tongs), bouquet: t(0.1, P27.bouquet), teddy: t(0.1, P27.teddy),
   dumbbell: t(0.09, P27.dumbbell), wrench: t(0.09, P27.wrench), drill: t(0.09, (k, o, sd) => P27.drill(k, o, sd)), broom: t(0.09, P27.broom), snow_shovel: t(0.09, P27.snowShovel), leaf_blower: t(0.11, (k, o, sd) => P27.leafBlower(k, o, sd)), umbrella: t(0.06, (k, o, sd) => P27.umbrella(k, o, sd)), briefcase: t(0.05, P27.briefcase), tumbler: t(0.09, P27.tumbler), scissors: t(0.09, P27.scissors), tissues: t(0.11, P27.tissues),
-  // …y más (Props28.ts, 26-12-2026): ropa, deporte, casa, coche y salud
-  jacket: t(0.12, P28.jacket, { s: 1.35 }), stopwatch: t(0.09, P28.stopwatch, { s: 1.25 }), coupon: t(0.09, P28.coupon, { s: 1.15 }), pillow: t(0.15, P28.pillow, { s: 1.35 }), newspaper: t(0.09, P28.newspaper), balloon: t(0.06, P28.balloon), baseball_bat: t(0.08, (k, o, sd) => P28.baseballBat(k, o, sd)), golf_club: t(0.05, (k, o, sd) => P28.golfClub(k, o, sd)), bowling_ball: t(0.14, P28.bowlingBall, { s: 1.25 }), bucket: t(0.05, P28.bucket), sponge: t(0.09, P28.sponge, { s: 1.15 }), thermometer: t(0.09, P28.thermometer, { s: 1.3 }),
-  pill_bottle: t(0.09, P28.pillBottle, { s: 1.3 }), alarm_clock: t(0.09, P28.alarmClock, { s: 1.2 }), piggy_bank: t(0.14, P28.piggyBank, { s: 1.3 }), gas_nozzle: t(0.09, (k, o, sd) => P28.gasNozzle(k, o, sd)), fire_extinguisher: t(0.05, P28.fireExtinguisher), popsicle: t(0.09, P28.popsicle, { s: 1.15 }), plant_pot: t(0.13, P28.plantPot, { s: 1.35 }), lightbulb: t(0.09, P28.lightbulb, { s: 1.15 }), tape_measure: t(0.09, (k, o, sd) => P28.tapeMeasure(k, o, sd), { s: 1.2 }), fishbowl: t(0.14, P28.fishbowl, { s: 1.35 }), scratch_ticket: t(0.09, P28.scratchTicket),
+  // …y más (Props29.ts, 26-12-2026): ropa, deporte, casa, coche y salud
+  jacket: t(0.12, P29.jacket, { s: 1.35 }), stopwatch: t(0.09, P29.stopwatch, { s: 1.25 }), coupon: t(0.09, P29.coupon, { s: 1.15 }), pillow: t(0.15, P29.pillow, { s: 1.35 }), newspaper: t(0.09, P29.newspaper), balloon: t(0.06, P29.balloon), baseball_bat: t(0.08, (k, o, sd) => P29.baseballBat(k, o, sd)), golf_club: t(0.05, (k, o, sd) => P29.golfClub(k, o, sd)), bowling_ball: t(0.14, P29.bowlingBall, { s: 1.25 }), bucket: t(0.05, P29.bucket), sponge: t(0.09, P29.sponge, { s: 1.15 }), thermometer: t(0.09, P29.thermometer, { s: 1.3 }),
+  pill_bottle: t(0.09, P29.pillBottle, { s: 1.3 }), alarm_clock: t(0.09, P29.alarmClock, { s: 1.2 }), piggy_bank: t(0.14, P29.piggyBank, { s: 1.3 }), gas_nozzle: t(0.09, (k, o, sd) => P29.gasNozzle(k, o, sd)), fire_extinguisher: t(0.05, P29.fireExtinguisher), popsicle: t(0.09, P29.popsicle, { s: 1.15 }), plant_pot: t(0.13, P29.plantPot, { s: 1.35 }), lightbulb: t(0.09, P29.lightbulb, { s: 1.15 }), tape_measure: t(0.09, (k, o, sd) => P29.tapeMeasure(k, o, sd), { s: 1.2 }), fishbowl: t(0.14, P29.fishbowl, { s: 1.35 }), scratch_ticket: t(0.09, P29.scratchTicket),
 } satisfies Record<string, Thing>;
 export type ThingName = keyof typeof THINGS;

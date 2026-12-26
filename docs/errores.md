@@ -287,7 +287,7 @@ vídeo por bueno, repasar la lista entera.
 | 26-12 | «SHELTER DOG»: la nube de la pelea parecía cristales rotos (quince nubecillas que se cruzaban) | `Pieces10.fightCloud`, un solo bulto por dibujo |
 | 26-12 | «RACCOON-PROOF»: acariciaba al perro en los ojos, y el mantel tenía bultos blancos pegados | `nearOne.top` y `drape` |
 | 26-12 | Óvalos rojos, blancos y amarillos de un palmo en el asfalto de todas las calles («chapitas y papelitos») | hojas (`Dressing.foreGround`) |
-| 26-12 | «You forgot your jacket» y su madre le tendía un jersey de Navidad de tres mangas: no había abrigo | `jacket` y otros 22 objetos de mano (`Props28.ts`) |
+| 26-12 | «You forgot your jacket» y su madre le tendía un jersey de Navidad de tres mangas: no había abrigo | `jacket` y otros 22 objetos de mano (`Props29.ts`) |
 | 26-12 | «Your phone rings», «your card is declined» y «you google it» con el móvil en la mano: siempre los mismos globos de mensajes, a la cadera y mudo | La frase elige la pantalla (`phone.in_hand`, `PhoneArt.ts`), a la altura del pecho y con su sonido; `test_movil_26dic.py` |
 | 26-12 | «THE MOON» sin luna, «SHE PUSHES YOUR CAR» sin coche, «THE TV» sin tele: en la segunda frase en el mismo sitio la cámara se cerraba siempre sobre él | Va a lo que nombra la frase (`starFor` también en `again`); si lo hace él, plano abierto. `test_encuadre_26dic.py` |
 | 26-12 | «THREE GRANDMAS» y solo se veía una; «YOU PULL IT OUT» y el enchufe a metro y medio: con la cámara de lado, lo que iba a su lado se corría | `Beat.skew`: se corrige lo que se desvía la mirada en cada plano |
