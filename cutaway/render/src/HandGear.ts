@@ -175,8 +175,9 @@ export function leadBeams(root: THREE.Object3D, moving: boolean, t: number) {
   let L = BEAMS.get(root); if (!L) { L = []; const M = L; root.traverse((o) => { if (o.userData.beam) M.push(o.userData.beam as THREE.Object3D); }); BEAMS.set(root, L); }
   for (const b of L) {   // `body`: lo que cuelga directamente del muñeco, que es lo que gira al andar
     let on = true, body: THREE.Object3D = b; for (let o: THREE.Object3D | null = b.parent; o && o !== root; o = o.parent) { if (!o.visible) on = false; body = o; }
-    if (on || b.userData.led) steadyBeam(b, on && moving ? body : null, t); if (!on || moving) continue;
-    b.updateWorldMatrix(true, false); const e = b.matrixWorld.elements; if (Math.abs(e[6]) > 0.7 * Math.hypot(e[4], e[5], e[6]) || ((b.parent!.userData.floorK as number) ?? 0) > 0) b.visible = false; }   // en el suelo, o de frente a la cámara, era un disco gris
+    if (on || b.userData.led) steadyBeam(b, on && moving ? body : null, t); const m = (b as THREE.Mesh).material as THREE.Material; m.opacity = 0.3; if (!on || moving) continue;
+    b.updateWorldMatrix(true, false); const e = b.matrixWorld.elements, nz = Math.abs(e[6]) / (Math.hypot(e[4], e[5], e[6]) || 1); m.opacity *= 1 - THREE.MathUtils.smoothstep(nz, 0.4, 0.7);   // se apaga poco a poco al girarse hacia la cámara: de golpe era un fogonazo
+    if (nz > 0.7 || ((b.parent!.userData.floorK as number) ?? 0) > 0) b.visible = false; }   // en el suelo, o de frente a la cámara, era un disco gris
 }
 /** Un par de patatas y un puñado de palomitas: lo que se lleva a la boca. */
 export function fryPair(k: O, g: O) { [[-0.02, 0.3, 0xffd04a], [0.02, -0.25, 0xf6b92e], [0.0, 0.02, 0xffd97a]].forEach(([x, r, c]) => { k.box(0.02, 0.16, 0.02, c, x, 0.02, x ? 0 : -0.012, 0.004, g).rotation.z = r; }); }

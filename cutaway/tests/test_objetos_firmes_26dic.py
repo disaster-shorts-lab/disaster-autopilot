@@ -44,3 +44,17 @@ def test_lo_que_lleva_no_se_estira_con_el_brazo():
 def test_los_dos_pasan_por_el_mismo_sitio():
     code = (SRC / "Toon3D.tsx").read_text(encoding="utf-8")
     assert "floorSpot(e3.root," in code and "floorSpot(e2.root," in code and "thingsTrue(e3.root)" in code and "armsBack(root, arms0); thingsTrue(root);" in code
+
+
+@needs_node
+def test_la_salpicadura_son_gotas_de_agua():
+    """Al lavar el algodón de azúcar subían siete bolitas iguales en fila, como un collar de perlas."""
+    d = _node("""
+const k = new R.Kit(), g = k.group(0, 0, 0), up = MOD.SP.splashUp(k, g, { x: 0, y: 1, w: 1, h: 0.7 }), at = (u) => { up(u); return g.children.filter((m) => m.visible).map((m) => [+m.position.x.toFixed(3), +m.position.y.toFixed(3), +m.scale.x.toFixed(3), +m.scale.y.toFixed(3)]); };
+console.log(JSON.stringify([-0.1, 0.12, 0.3, 0.3, 1.6].map(at)));""", 'export * as SP from "./Splash";')
+    assert not d[0] and not d[4] and d[2] == d[3]                      # antes de tocar el agua, nada; al final, todo ha caído; el mismo instante, igual
+    drops = [q for q in d[2] if q[2] == q[3]]
+    assert len(drops) >= 9 and len(d[1]) > len(drops) - 6
+    sizes, ys = [q[2] for q in drops], [q[1] for q in drops]
+    assert max(sizes) > 1.6 * min(sizes) and max(ys) - min(ys) > 0.25, drops   # de distinto tamaño y cada una a su altura
+    assert min(q[0] for q in drops) < -0.4 and max(q[0] for q in drops) > 0.4

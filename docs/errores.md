@@ -319,4 +319,7 @@ vídeo por bueno, repasar la lista entera.
 | 26-12 | «YOU PASS A COW» sin vaca, «HE PAYS» sin caja, «NOBODY LAUGHS» sin grillos | `engine/heard.py`: se oye lo que se dice |
 | 26-12 | En un primer plano recién cortado, una «W» de rayas blancas de lado a lado de la pantalla | Las estelas de las manos que en pantalla miden más de `SMEAR.wide` no se dibujan, y en la primera décima de cada plano no hay ninguna |
 | 26-12 | Corriendo con la linterna del móvil, el haz daba latigazos de un lado a otro en cada fotograma | `HandGear.leadBeams`: andando o corriendo alumbra hacia donde va, un poco al suelo, y se apaga a lo lejos |
+| 26-12 | El móvil del suelo daba la vuelta alrededor de sus pies y desaparecía mientras se agachaba a cogerlo | `TrueThings.floorSpot`: lo que está en el suelo (o se le cae) se queda en un sitio fijo hasta que lo agarra |
+| 26-12 | En un gesto rápido, la hamburguesa o el móvil se estiraban con el brazo hasta la mitad más | `TrueThings.thingsTrue`: el tirón de dibujo es solo del brazo; el objeto conserva tamaño y forma |
+| 26-12 | Al meter algo en el agua subían siete bolitas en fila, como un collar de perlas | `Splash.splashUp`: corona de agua y gotas de distinto tamaño, cada una por su lado; úsese en todo lo que cae al agua |
 | 26-12 | «His mom holding his jacket» y salía el jersey de tres mangas | El sitio lleva `jacket`; el de tres mangas, solo si la historia va de eso |
