@@ -29,7 +29,7 @@ def build(ep: dict, timed: list[tuple[float, float, str]], fps: int = 30) -> dic
     for c in counts:
         starts.append(timed[idx][0] + lead)
         idx += c
-    end_audio = timed[-1][1] + lead + TAIL_S
+    end_audio = timed[-1][1] + lead + TAIL_S + (0.0 if ep.get("loop") else float(ep.get("end_hold") or 0))   # `end_hold`: la imagen final, un rato más después de la última palabra (26-12-2026: la llamada a mandárselo a alguien no daba tiempo a leerla)
     bounds = [0.0] + starts[1:] + [end_audio]
     # escenas demasiado cortas: se empuja el corte (la voz sigue sincronizada con sus palabras)
     for i in range(1, len(bounds) - 1):

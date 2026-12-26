@@ -182,6 +182,12 @@
         "voice": "Vindemiatrix",
         "style": "A Victorian lady ghost, dead since 1893: soft, airy and posh. When she moans it is a long, spooky, echoing ghost wail; when she talks she is just an annoyed, perfectly polite neighbor."
       },
+      "roo": {
+        "name": "The kangaroo",
+        "voice": "Zubenelgenubi",
+        "piece": true,
+        "style": "A laid-back Australian kangaroo with a broad, friendly Aussie accent, chatty and completely matter-of-fact, passing on huge news over a garden fence."
+      },
       "mocker": {
         "name": "Brayden",
         "voice": "Sadachbia",

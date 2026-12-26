@@ -722,3 +722,32 @@ de sol en todas las paredes y el cuarto de abajo de cada plano vacío. Todo esto
 - **Para programar:** lo que es del sitio y no del plano sale de `sameSpot`/`spotSeed`, no del nombre del plano. Lo que es de todo el plano (qué pieza va delante, dónde queda el globo) se coloca con `PRE_CAM`, la cámara del plano antes de
   su vaivén, sus temblores y sus acercamientos, y con un hueco fijo por persona (`Fore.standRect`), nunca con su postura: el vídeo se dibuja en
   varias máquinas y cada una empieza por un fotograma distinto.
+
+## 30. La cámara puesta a mano y los planos largos en los que pasan cosas (26-12-2026, noche: recreaciones de los dos vídeos que mandó Luis, la fila y la novia del compañero de piso)
+
+Los virales que manda Luis no llevan la cámara de siempre: cenital sobre la gente, a ras de suelo, por encima del hombro, la casa cortada como una casa de
+muñecas, cuatro saltos en un segundo y medio. Para eso hay una manera nueva de montar un plano. Ejemplos completos: `episodes/2026-12-27-the-quarter-01-en.json`
+(52 planos cortos) y `episodes/2026-12-27-the-roommate-girlfriend-01-en.json` (15 largos), con sus sitios `toon_qt*` y `toon_gh*`.
+
+- **La pieza `plano` del sitio es la cámara**: `["plano", x, z, giro, {"focus": true, "y": 1.2, "pitch": 0.05, "d": 5}]` mira a ese punto desde `d` metros (`pitch` positivo = desde
+  arriba). Se ven `d × 0,205` m a cada lado: quien esté más lejos sale cortado. `"to": {…}, "T": 1.2` la mueve; `"cuts": [{"t": 0.4, …}]` salta dentro del mismo plano; `"still": true`, clavada.
+  En el beat, `"insert": "plano"` y `"nudge": false`. El validador exige las dos cosas juntas. En esos sitios nada se recoloca solo: cada pieza se queda donde la pones.
+- **Todo el mundo va como pieza del sitio**, el protagonista también: `["actor", x, z, giro, {"who": "hero", "pose": …, "mood": …}]`. Quien habla lleva `"voice": "main"` o su nombre y mueve la boca con la
+  voz de verdad; además tiene que estar como mascota del beat para que la voz sepa quién es. `"seq": [{"t": 0, "pose": …}, {"t": 0.8, "pose": …, "to": [x, z]}]`: lo que hace en cada momento (gesto,
+  cara, objeto, `take`, andar a otro sitio).
+- **Un plano largo cambia por dentro**: `"marks": ["wall", "floor"]` en el beat son palabras de la frase, y el sitio las usa como tiempos (`"m0"`, `"m1+0.2"`): el golpe, el gesto o la tele que se
+  apaga caen justo cuando la voz lo dice. Cada marca cuenta como un plano más para el control de «cada frase, su plano».
+- **Sin titular** en estos planos: basta el subtítulo de 2–3 palabras (el titular, solo en el primer fotograma y donde haga falta leer algo). Con `captions: none`, titular obligatorio.
+- **`"end_hold": 1.3`** en el episodio: la última imagen se queda ese rato después de la última palabra (la llamada a mandárselo a alguien no daba tiempo a leerla). No con final en bucle.
+- **Gestos nuevos**: `crawl` (a gatas, buscando) y `kick` (patada, da a los 0,3 s). **En la mano**: `spade` (pala de jardín, con `pose: "use"` cava de verdad y suena) y `quarter` (moneda); en la
+  gorra, `hat: "quarter"` (la moneda pegada). Quien cava lleva el mismo `ph` que su tierra (`dirt_spray`).
+- **Piezas nuevas** (`Pieces13.ts`, `Pieces14.ts`): calle con acera, parquímetro, hoyos, ciudad y Ohio desde arriba, pozo en corte hasta el centro de la Tierra, canguro, surtidor de petróleo, montaña de
+  vasos de 10 mm; casa de muñecas de dos cuartos que tiembla (`bang`), letras que atraviesan la pared (`wave_words`), tele que se apaga sola, escarcha, cosas que flotan, contrato, puerta que
+  revienta, cama con dosel que flota, platos que se friegan solos. Todas suenan solas.
+- **Corte seco entre escenas** en estas recreaciones (`"hard_cut": true` en cada escena): los originales van a corte, y la cortinilla se comía medio segundo del chiste. Es la excepción; en los
+  demás vídeos siguen las transiciones dibujadas.
+- **Las cosas también hablan con su voz**: en `channel.json`, `humor.family.<nombre>` con `"piece": true` (el canguro, `roo`), la pieza del sitio con `"voice": "<nombre>"` y su frase en `says`.
+- **Detalles que solo se vieron en movimiento**: la acción narrada empieza dentro del plano («you close the door» se ve cerrar, no una puerta ya cerrada: `burst_door` con `"shut"`); lo que
+  alguien lleva en un plano lo lleva desde el principio; quien va metido en una cama o a gatas con falda, `"legs": false`; en todos los planos de la misma noche, la misma luz (`"auto_hour": false`
+  si el sitio ya lleva la suya); los letreros del sitio, fuera de la franja de los subtítulos.
+- **Margaret, la fantasma** (`who: "margaret"`, voz en `channel.json`): como pieza lleva `"ghost": true` (flota y acaba en cola). Pendiente de que Luis la vea antes de usarla en otro vídeo.

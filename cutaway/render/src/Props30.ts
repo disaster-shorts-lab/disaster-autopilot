@@ -38,9 +38,11 @@ export const capCoin = (k: O, g: O, r: number): O => { const m = coin(k, g, r, 0
 export function quarter(k: O, g0: O) { const g = k.group(0, 0.075, 0.012, g0); coin(k, g, 0.062, 0.007, 256, 0.2); }
 /** Pala de jardín: mango de madera con su asa, hoja de acero en punta con los pisapiés, y la palada de tierra que lleva entre que la hinca y la lanza. */
 export const SPADE = { T: 1.25, load: [0.36, 0.63] as [number, number] };
-export function spade(k: O, g0: O) {
+export function spade(k: O, o: O, still?: unknown) { const g0 = k.group(0, 0, 0, o), rest = still === true;   // `live` tiene que ir en un hijo directo de lo que lleva en la mano: colgado del propio objeto no se llamaba nunca (ni la palada de tierra salía)
+    // `still` = true: descansando en una mano que no es de un personaje (el canguro)
   const g = k.group(0, 0.02, 0.014, g0); k.cyl(0.0125, 0.0125, 0.42, WOOD, 0, 0.1, 0, g, 12); k.box(0.09, 0.022, 0.024, 0xd6262e, 0, 0.375, 0, 0.009, g); [-1, 1].forEach((s) => { const a = k.box(0.014, 0.075, 0.02, 0xd6262e, s * 0.034, 0.34, 0, 0.006, g); a.rotation.z = -s * 0.36; }); k.cyl(0.018, 0.016, 0.05, 0x8d97a6, 0, -0.1, 0, g, 14);
   cut(k, g, [[-0.082, 0.085, 0.008], [0.082, 0.085, 0.008], [0.08, -0.03, 0.03], [0, -0.135, 0.02], [-0.08, -0.03, 0.03]], 0.014, 0xb9c3d0, 0, -0.2, 0); painted(k.box(0.01, 0.13, 0.004, 0x8d97a6, 0, -0.19, 0.009, 0.002, g)); [-1, 1].forEach((s) => k.box(0.05, 0.014, 0.026, 0x8d97a6, s * 0.05, -0.113, 0, 0.005, g));
   const L = k.group(0, -0.19, 0.02, g); [[-0.04, 0.0, 0.042], [0.036, 0.01, 0.046], [0.0, -0.05, 0.044], [0.0, 0.045, 0.036], [0.01, 0.0, 0.05]].forEach(([x, y, r], i) => { const s = k.ball(r, i % 2 ? 0x7a4a2c : 0x8f5a34, x, y, 0.012, L); s.scale.set(1.1, 1, 0.8); }); void INK;
-  g0.userData.live = (_t: number, bt: number) => { const u = (Math.max(0, bt) / SPADE.T) % 1; L.visible = u > SPADE.load[0] && u < SPADE.load[1]; }; g0.userData.live(0, 0);
+  // parada, se coge por arriba y la hoja queda junto al pie (cogida por el medio, el asa le tapaba la boca); en alto, con la hoja arriba; cavando, por el medio (26-12-2026)
+  g0.userData.live = (_t: number, bt: number) => { const h = g0.parent?.userData, hand = h?.propName === "spade", use = hand && !!h?.using, up = hand && !use && !!h?.raise, u = (Math.max(0, bt) / SPADE.T) % 1; L.visible = use && u > SPADE.load[0] && u < SPADE.load[1]; g.position.y = up ? 0.2 : rest || (hand && !use) ? -0.23 : 0.02; g.rotation.z = up ? Math.PI : 0; }; g0.userData.live(0, 0);
 }

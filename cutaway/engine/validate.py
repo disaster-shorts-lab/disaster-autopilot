@@ -1555,13 +1555,22 @@ def _says_rules(ep: dict, errs: list[str], ch: dict | None = None) -> None:
     contarlo, se dice en estilo directo con su voz («Tasha leans in: How are you today?» + says)."""
     if ep.get("format") != "humor":
         return
+    if ch is None:
+        try:
+            ch = json.loads((Path(__file__).resolve().parents[2] / "channel.json").read_text(encoding="utf-8"))
+        except FileNotFoundError:
+            ch = {}
+    # voces de cosas del sitio (el canguro de la moneda, 26-12-2026): en channel.json con `"piece": true`; quien la lleva es una pieza con `"voice": "<nombre>"`
+    things = {w for w, x in ((ch.get("humor") or {}).get("family") or {}).items() if isinstance(x, dict) and x.get("piece")}
     for s in ep.get("scenes") or []:
         text, sid = s.get("narration") or "", s.get("id")
-        shown = {m.get("who") for b in ((s.get("visual") or {}).get("beats") or []) for m in (b.get("graphic") if isinstance(b.get("graphic"), list) else [b.get("graphic")])
+        beats = (s.get("visual") or {}).get("beats") or []
+        shown = {m.get("who") for b in beats for m in (b.get("graphic") if isinstance(b.get("graphic"), list) else [b.get("graphic")])
                  if isinstance(m, dict) and m.get("type") == "mascot"}
+        shown |= {p[4].get("voice") for b in beats if things for p in _kit_place(str(b.get("bg") or (s.get("visual") or {}).get("bg") or "")) if len(p) > 4 and isinstance(p[4], dict) and p[4].get("voice") in things}
         for q in s.get("says") or []:
             w, t = (q or {}).get("who"), str((q or {}).get("text") or "").strip()
-            if w not in FAMILY_PEOPLE | {"secondary"}:
+            if w not in FAMILY_PEOPLE | {"secondary"} | things:
                 errs.append(f"escena {sid}: says who «{w}»: solo hablan con su voz secondary o {', '.join(sorted(FAMILY_PEOPLE))} (las mascotas no hablan)")
                 continue
             i = text.find(t) if t else -1
@@ -1582,11 +1591,6 @@ def _says_rules(ep: dict, errs: list[str], ch: dict | None = None) -> None:
     talk = {str(s.get("speaker")) for s in ep.get("scenes") or [] if s.get("speaker") not in (None, "main")}
     talk |= {str(q.get("who")) for s in ep.get("scenes") or [] for q in s.get("says") or [] if isinstance(q, dict)}
     if talk:   # dos que hablan en el mismo vídeo nunca con la misma voz (brother y mocker eran los dos Fenrir)
-        if ch is None:
-            try:
-                ch = json.loads((Path(__file__).resolve().parents[2] / "channel.json").read_text(encoding="utf-8"))
-            except FileNotFoundError:
-                ch = {}
         h = ch.get("humor") or {}
         vo = {"main": ep.get("voice", {}).get("name") or h.get("voice"), "secondary": (h.get("secondary") or {}).get("voice")}
         vo.update({k: (x or {}).get("voice") for k, x in (h.get("family") or {}).items() if isinstance(x, dict)})
@@ -1831,6 +1835,8 @@ def validate(ep: dict) -> list[str]:
     _crowd_rules(ep, errs)
     _snd_rules(ep, errs)
     _plano_rules(ep, errs)
+    if ep.get("end_hold") is not None and (not isinstance(ep["end_hold"], (int, float)) or not 0 <= ep["end_hold"] <= 2.5 or ep.get("loop")):
+        errs.append("end_hold: segundos (0–2,5) que se queda la última imagen después de la última palabra; con el final en bucle, no")
     _mood_rules(ep, errs)
     _hand_rules(ep, errs)
     _pose_rules(ep, errs)

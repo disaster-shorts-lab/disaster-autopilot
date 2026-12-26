@@ -47,6 +47,7 @@
    "narration": "You drop a quarter.",
    "framing": true,
    "pace": "fast",
+   "hard_cut": true,
    "visual": {
     "kind": "info",
     "bg": "toon_qtdrop",
@@ -80,6 +81,7 @@
    "narration": "You get down to look for it. So does the guy next to you. A cop. Grandma. Everybody.",
    "framing": true,
    "pace": "fast",
+   "hard_cut": true,
    "visual": {
     "kind": "info",
     "bg": "toon_qtlook",
@@ -178,6 +180,7 @@
    "narration": "What are we looking for? My quarter. A quarter. A quarter mil? A quarter MILLION?!",
    "framing": true,
    "pace": "fast",
+   "hard_cut": true,
    "visual": {
     "kind": "info",
     "bg": "toon_qtask",
@@ -322,6 +325,7 @@
    "narration": "Now there are shovels. Then a backhoe. Guys! It's twenty-five cents! Twenty-five CHESTS?! Treasure!",
    "framing": true,
    "pace": "fast",
+   "hard_cut": true,
    "visual": {
     "kind": "info",
     "bg": "toon_qtshov",
@@ -448,6 +452,7 @@
    "narration": "They dig up the street. They dig up the block. They dig up Grandpa. Sorry, Grandpa. They dig up Ohio.",
    "framing": true,
    "pace": "fast",
+   "hard_cut": true,
    "visual": {
     "kind": "info",
     "bg": "toon_qtstreet",
@@ -559,6 +564,7 @@
    "narration": "They find oil. Is it a quarter? No. Keep digging.",
    "framing": true,
    "pace": "fast",
+   "hard_cut": true,
    "visual": {
     "kind": "info",
     "bg": "toon_qtoil",
@@ -647,6 +653,7 @@
    "narration": "They find a T. rex. Quarter? No. Dig.",
    "framing": true,
    "pace": "fast",
+   "hard_cut": true,
    "visual": {
     "kind": "info",
     "bg": "toon_qtrex",
@@ -735,6 +742,7 @@
    "narration": "They find every ten-millimeter socket ever lost. Dads cry.",
    "framing": true,
    "pace": "fast",
+   "hard_cut": true,
    "visual": {
     "kind": "info",
     "bg": "toon_qtsock",
@@ -799,6 +807,7 @@
    "narration": "But you still need that quarter. So you buy a shovel. Twenty bucks.",
    "framing": true,
    "pace": "fast",
+   "hard_cut": true,
    "visual": {
     "kind": "info",
     "bg": "toon_qtneed",
@@ -863,6 +872,7 @@
    "narration": "You dig. And dig. And dig. Until you pop out in Australia.",
    "framing": true,
    "pace": "fast",
+   "hard_cut": true,
    "visual": {
     "kind": "info",
     "bg": "toon_qtshaft1",
@@ -944,6 +954,7 @@
    "narration": "Mate, didn't you hear? There's gold under Ohio! GOLD?! You dig back. Faster.",
    "framing": true,
    "pace": "fast",
+   "hard_cut": true,
    "visual": {
     "kind": "info",
     "bg": "toon_qtozmate",
@@ -1035,13 +1046,20 @@
       "nudge": false
      }
     ]
-   }
+   },
+   "says": [
+    {
+     "who": "roo",
+     "text": "Mate, didn't you hear? There's gold under Ohio!"
+    }
+   ]
   },
   {
    "id": "s12",
    "narration": "You pop out right at the meter. Where's the gold?! A kid points at your hat.",
    "framing": true,
    "pace": "fast",
+   "hard_cut": true,
    "visual": {
     "kind": "info",
     "bg": "toon_qtpop",
@@ -1124,6 +1142,7 @@
    "narration": "It was up there the whole time.",
    "framing": true,
    "pace": "fast",
+   "hard_cut": true,
    "visual": {
     "kind": "info",
     "bg": "toon_qtflash",
@@ -1158,7 +1177,7 @@
         "mood": "neutral"
        }
       ],
-      "on": "whole",
+      "on": "time",
       "bg": "toon_qtcoin",
       "insert": "plano",
       "nudge": false,
@@ -1173,6 +1192,7 @@
    "narration": "Nobody says a word.",
    "framing": true,
    "pace": "fast",
+   "hard_cut": true,
    "visual": {
     "kind": "info",
     "bg": "toon_qtsilent",
@@ -1205,6 +1225,7 @@
    "narration": "You walk up to the meter. It only takes the app. You laugh so hard…",
    "framing": true,
    "pace": "fast",
+   "hard_cut": true,
    "visual": {
     "kind": "info",
     "bg": "toon_qtwalk",
@@ -1262,7 +1283,8 @@
       "nudge": false
      }
     ]
-   }
+   },
+   "pause_before": 0.7
   }
  ]
 }

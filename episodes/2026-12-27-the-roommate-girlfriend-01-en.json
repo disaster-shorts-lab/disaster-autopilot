@@ -11,6 +11,8 @@
  "upgrades": [],
  "captions_style": "karaoke",
  "auto_gags": false,
+ "auto_hour": false,
+ "end_hold": 1.3,
  "experiment": "recreación del vídeo que subió Luis el 26-12 (la novia del compañero de piso): su construcción, nuestra historia",
  "exp": {
   "opening": "mid_action",
@@ -46,6 +48,7 @@
    "narration": "Your roommate has a new girlfriend. You've never met her. But at night, you hear her through the wall. Ooooooh. Ooooooooh.",
    "framing": true,
    "pace": "fast",
+   "hard_cut": true,
    "visual": {
     "kind": "info",
     "bg": "toon_ghhear",
@@ -113,6 +116,7 @@
    "narration": "You turn up the TV. It turns itself off.",
    "framing": true,
    "pace": "fast",
+   "hard_cut": true,
    "visual": {
     "kind": "info",
     "bg": "toon_ghtv",
@@ -146,6 +150,7 @@
    "narration": "Then come the chains. You don't judge.",
    "framing": true,
    "pace": "fast",
+   "hard_cut": true,
    "visual": {
     "kind": "info",
     "bg": "toon_ghchain",
@@ -172,13 +177,15 @@
       ]
      }
     ]
-   }
+   },
+   "pause_before": 0.4
   },
   {
    "id": "s4",
    "narration": "Then it gets cold. You see your breath.",
    "framing": true,
    "pace": "fast",
+   "hard_cut": true,
    "visual": {
     "kind": "info",
     "bg": "toon_ghcold",
@@ -212,6 +219,7 @@
    "narration": "At breakfast, you ask about her. She's a free spirit. She came with the apartment. Red flag.",
    "framing": true,
    "pace": "fast",
+   "hard_cut": true,
    "visual": {
     "kind": "info",
     "bg": "toon_ghkitchen",
@@ -276,6 +284,7 @@
    "narration": "That night, the bed hits the wall. Then the floor. Then the ceiling.",
    "framing": true,
    "pace": "fast",
+   "hard_cut": true,
    "visual": {
     "kind": "info",
     "bg": "toon_ghbang",
@@ -311,6 +320,7 @@
    "narration": "You kick the door open.",
    "framing": true,
    "pace": "fast",
+   "hard_cut": true,
    "visual": {
     "kind": "info",
     "bg": "toon_ghkick",
@@ -333,7 +343,7 @@
       "insert": "plano",
       "nudge": false,
       "marks": [
-       "kick"
+       "door"
       ]
      }
     ]
@@ -344,6 +354,7 @@
    "narration": "She's a ghost.",
    "framing": true,
    "pace": "fast",
+   "hard_cut": true,
    "visual": {
     "kind": "info",
     "bg": "toon_ghlair",
@@ -382,6 +393,7 @@
    "narration": "He looks at her like she's alive.",
    "framing": true,
    "pace": "fast",
+   "hard_cut": true,
    "visual": {
     "kind": "info",
     "bg": "toon_ghlove",
@@ -412,13 +424,15 @@
       "nudge": false
      }
     ]
-   }
+   },
+   "pause_before": 0.45
   },
   {
    "id": "s10",
    "narration": "Do you mind? Some of us are trying to rest in peace.",
    "framing": true,
    "pace": "fast",
+   "hard_cut": true,
    "visual": {
     "kind": "info",
     "bg": "toon_ghline",
@@ -465,6 +479,7 @@
    "narration": "You close the door. She can stay.",
    "framing": true,
    "pace": "fast",
+   "hard_cut": true,
    "visual": {
     "kind": "info",
     "bg": "toon_ghclose",
@@ -498,6 +513,7 @@
    "narration": "She's the only one who does the dishes.",
    "framing": true,
    "pace": "fast",
+   "hard_cut": true,
    "visual": {
     "kind": "info",
     "bg": "toon_ghdish",
@@ -535,6 +551,7 @@
    "narration": "Send this to your roommate.",
    "framing": true,
    "pace": "fast",
+   "hard_cut": true,
    "visual": {
     "kind": "info",
     "bg": "toon_ghend",

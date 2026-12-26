@@ -861,13 +861,15 @@ def cues(kind: str, o: dict, dur: float) -> list[Cue]:
             return [("whoosh", max(0.0, float(g("at", 0.0))), 0.2)]
         at = float(g("at", 0.0)); return [(("clang", "clink", "clatter")[i % 3], at + i * float(g("step", 0.17)), (0.42, 0.34, 0.3)[i % 3]) for i in range(min(5, len(str(g("text", "")))))]
     if kind == "spook_tv":
-        off = float(g("off", 1.5)); return [("jingle", 0.0, 0.3), ("beep2", max(0.0, off - 0.9), 0.14), ("beep2", max(0.0, off - 0.6), 0.16), ("tv_off", off, 0.55), ("whoosh", off + 0.45, 0.22)]
+        off = float(g("off", 1.5)); return [("jingle", 0.0, 0.3), ("beep2", max(0.0, off - 0.9), 0.14), ("beep2", max(0.0, off - 0.6), 0.16), ("tv_off", off, 0.55), ("whoosh", off + 0.28, 0.24)]
     if kind == "frost":
         return [("creak", 0.05, 0.18), ("clink", 0.28, 0.24), ("clink", 0.5, 0.18), ("glass", 0.9, 0.12)] if g("rime") else []
     if kind == "polter":
         return [("rattle", 0.0, 0.1, None), ("clink", 0.5, 0.2), ("whoosh", 1.2, 0.12), ("clink", 1.9, 0.18), ("clink", 3.1, 0.16)]
     if kind == "lease_page":
         return [("paper", 0.0, 0.26, 0.3), ("scribble", float(g("at", 0.35)), 0.46)]
+    if kind == "burst_door" and "shut" in o:   # la cierran
+        at = float(o["shut"]); return [("creak", max(0.0, at - 0.1), 0.24), ("slam", at + 0.33, 0.55)]
     if kind == "burst_door":
         at = float(g("at", 0.7)); return [("wood_crash", at, 0.75), ("slam", at + 0.03, 0.5), ("creak", at + 0.42, 0.26)]
     if kind == "float_bed":

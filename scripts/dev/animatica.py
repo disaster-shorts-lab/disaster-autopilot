@@ -4,7 +4,7 @@ Las hojas de planos no enseñan el ritmo: si un remate dura lo bastante, si la p
 La voz no es la del canal: es solo para medir y para que Luis vea el vídeo antes de aprobarlo. Nunca se publica.
     python3 scripts/dev/animatica.py episodes/<id>.json [--out out/animatica/<id>] [--no-video] [--scale 0.5]
 Necesita: pip install kokoro-onnx · ffmpeg · un Chrome (REMOTION_BROWSER_EXECUTABLE)."""
-import argparse, json, os, re, subprocess, sys, wave
+import argparse, hashlib, json, os, re, subprocess, sys, wave
 from pathlib import Path
 
 import numpy as np
@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 SR = 24000
 # quién habla → (voz de Kokoro, velocidad). Quien no esté usa la del narrador.
-VOICES = {"main": ("am_puck", 1.12), "secondary": ("am_eric", 1.08), "loretta": ("af_bella", 0.88), "margaret": ("bf_emma", 0.92), "grandma": ("af_bella", 0.9), "mom": ("af_sarah", 1.0), "sister": ("af_nova", 1.05), "girlfriend": ("af_heart", 1.0),
+VOICES = {"main": ("am_puck", 1.12), "secondary": ("am_eric", 1.08), "loretta": ("af_bella", 0.88), "margaret": ("bf_emma", 0.92), "roo": ("bm_fable", 1.06), "grandma": ("af_bella", 0.9), "mom": ("af_sarah", 1.0), "sister": ("af_nova", 1.05), "girlfriend": ("af_heart", 1.0),
           "cashier": ("af_kore", 1.0), "doctor": ("af_sarah", 1.0), "dad": ("am_michael", 0.95), "brother": ("am_liam", 1.1), "boss": ("am_onyx", 0.95), "cop": ("am_fenrir", 1.0), "santa": ("am_santa", 0.95), "mocker": ("am_echo", 1.1)}
 SENTENCE = re.compile(r"[^.!?…]+(?:[.!?…]+[\"”’']*|$)")
 
@@ -40,15 +40,22 @@ def speak(ep: dict, say, words, runs) -> tuple[np.ndarray, list]:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); ap.add_argument("episode"); ap.add_argument("--out"); ap.add_argument("--no-video", action="store_true"); ap.add_argument("--scale", default="0.5"); a = ap.parse_args()
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); ap.add_argument("episode"); ap.add_argument("--out"); ap.add_argument("--no-video", action="store_true"); ap.add_argument("--scale", default="0.5"); ap.add_argument("--procs", type=int, default=2); a = ap.parse_args()
     from kokoro_onnx import Kokoro
 
     from cutaway.engine import mixdown, run
     from cutaway.engine.validate import load_and_validate, words
     from video_engine import voice
     src = Path(a.episode); out = Path(a.out) if a.out else ROOT / "out" / "animatica" / src.stem; out.mkdir(parents=True, exist_ok=True)
-    k = Kokoro(*map(str, voice._kokoro_files())); ep = load_and_validate(src)
-    x, timed = speak(ep, lambda who, s: np.asarray(k.create(s, voice=VOICES.get(who, VOICES["main"])[0], speed=VOICES.get(who, VOICES["main"])[1], lang="en-us")[0], np.float32), words, run.speaker_runs)
+    ep = load_and_validate(src)
+    # la voz se guarda: si el texto no cambia (solo planos, pausas o sitios), la siguiente vista previa no la vuelve a hacer
+    key = hashlib.sha1(json.dumps([[w, [p["narration"] for p in ps]] for w, ps in run.speaker_runs(ep)] + [sorted(VOICES.items())]).encode()).hexdigest()[:12]; keep = out / f"voz_{key}.npz"
+    if keep.exists():
+        d = np.load(keep, allow_pickle=False); x = d["x"]; timed = [(float(a), float(b), str(c)) for a, b, c in zip(d["a"], d["b"], d["w"])]
+    else:
+        k = Kokoro(*map(str, voice._kokoro_files()))
+        x, timed = speak(ep, lambda who, s: np.asarray(k.create(s, voice=VOICES.get(who, VOICES["main"])[0], speed=VOICES.get(who, VOICES["main"])[1], lang="en-us")[0], np.float32), words, run.speaker_runs)
+        np.savez(keep, x=x, a=[t[0] for t in timed], b=[t[1] for t in timed], w=[t[2] for t in timed])
     ws = words(run.narration_text(ep)); assert len(ws) == len(timed), f"{len(ws)} palabras en el guion y {len(timed)} en la voz"; timed = [(s, e, w) for (s, e, _), w in zip(timed, ws)]
 
     def synth(_ep, dest, _mode, _log):
@@ -57,7 +64,7 @@ def main() -> int:
         return dest, "kokoro"
     # el motor de verdad, con esta voz: mismas pausas, planos, boca, música, efectos y mezcla que el render
     run.saved_voice = lambda *_a, **_k: None; run.synthesize = synth; run.tighten = lambda v, *_a, **_k: v; run.calm_down = lambda _e, v, *_a, **_k: v; run.word_times = lambda *_a, **_k: (timed, "frases")
-    man = run.produce(src, out, "kokoro", do_render=False); props = json.loads((out / "props.json").read_text(encoding="utf-8")); sc = props["scenes"]; dur = sum(s["frames"] for s in sc) / 30
+    man = run.produce(src, out, "kokoro", do_render=False); props = json.loads((out / "props.json").read_text(encoding="utf-8")); sc = props["scenes"]; total = sum(s["frames"] for s in sc); dur = total / 30
     v = out / "voice_acted.wav"; v = v if v.exists() else out / "voice_raw.wav"; lead = max(0.067, float(ep["scenes"][0].get("pause_before") or 0))
     mixdown.build(v, out / "music.wav", out / "sfx.wav" if (out / "sfx.wav").exists() else None, dur, lead, sc, 30, run.music_level(ep), out / "mix.wav", ambient=ep.get("ambience") is not False)
     for s in sc:
@@ -65,10 +72,19 @@ def main() -> int:
     print(f"{man['duration_s']} s de vídeo · {out}")
     if a.no_video:
         return 0
-    cmd = ["npx", "remotion", "render", "src/index.ts", "Episode", str((out / "mudo.mp4").resolve()), f"--props={(out / 'props.json').resolve()}", f"--scale={a.scale}", "--crf=19", "--log=error", "--concurrency=1", "--gl=swangle"]
-    if os.environ.get("REMOTION_BROWSER_EXECUTABLE"):
-        cmd.append(f"--browser-executable={os.environ['REMOTION_BROWSER_EXECUTABLE']}")
-    subprocess.run(cmd, cwd=run.RENDER, check=True)
+    # el 3D, a la medida de la vista previa (`draft_3d`): los fotogramas sueltos siguen con props.json, a tamaño real
+    draft = {**props, "upgrades": [*(props.get("upgrades") or []), "draft_3d"]}; (out / "props_video.json").write_text(json.dumps(draft), encoding="utf-8")
+    # en trozos a la vez: un navegador solo usa un núcleo y pico
+    N = max(1, a.procs); cut = [round(total * i / N) for i in range(N + 1)]; parts = [out / f"trozo_{i}.mp4" for i in range(N)]; jobs = []
+    for i in range(N):
+        cmd = ["npx", "remotion", "render", "src/index.ts", "Episode", str(parts[i].resolve()), f"--props={(out / 'props_video.json').resolve()}", f"--frames={cut[i]}-{cut[i + 1] - 1}", f"--scale={a.scale}", "--crf=19", "--muted", "--log=error", "--concurrency=1", "--gl=swangle"]
+        if os.environ.get("REMOTION_BROWSER_EXECUTABLE"):
+            cmd.append(f"--browser-executable={os.environ['REMOTION_BROWSER_EXECUTABLE']}")
+        jobs.append(subprocess.Popen(cmd, cwd=run.RENDER))
+    if any([j.wait() for j in jobs]):
+        raise SystemExit("un trozo del vídeo no se ha podido dibujar")
+    (out / "trozos.txt").write_text("".join(f"file '{p.resolve()}'\n" for p in parts), encoding="utf-8")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(out / "trozos.txt"), "-c", "copy", str(out / "mudo.mp4")], check=True)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(out / "mudo.mp4"), "-i", str(out / "mix.wav"), "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest", str(out / "animatica.mp4")], check=True)
     print(out / "animatica.mp4"); return 0
 
