@@ -74,6 +74,7 @@ import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js
 import { anyCar, buildCar, type CarStyle, slab, softShape } from "./Cars";
 import { suburbHouse } from "./Pieces2";
 import { homeOf, TOWN } from "./Town";
+import { sameSpot, saysOf } from "./Same";
 import { buildFore, foreHits, placeFore, rectOf, standRect, type Rect } from "./Fore";
 import { bookshelf } from "./Pieces8";
 
@@ -6550,7 +6551,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ phone, titleRows = 2, seatSaid, ag
       if (p.studio) {
         const base = toonBase(b.name);
         setStudio(p.studio, c, base, room, haze ?? HORIZON[base] ?? 0xe2f3ff, insert && focusO ? [] : cast);
-        const pu = p.mat.uniforms; if (pu.camR) { (pu.camR.value as THREE.Matrix3).setFromMatrix4(c.matrixWorld); { const lit = room && !weather && lights !== "party" && (!hour || hour === "sunset" || hour === "night" && (dark || own === "lamp" || tod === "night")); setBeam(pu, lit ? ((b.s.userData.wallLight ??= wallLight(`${base} ${b.s.userData.desc ?? ""}`, TOWN.seed, room!.ceil, !!b.s.userData.glazed)) as WallLight) : null, !hour ? "day" : hour === "sunset" ? "sunset" : "moon"); } setNight(pu, hour === "night" && lights !== "party" ? { x: castX, z: castZ, dark, lamps: nightLamps(b.s, dark), street: !room } : null); }
+        const pu = p.mat.uniforms; if (pu.camR) { (pu.camR.value as THREE.Matrix3).setFromMatrix4(c.matrixWorld); { const lit = room && !weather && lights !== "party" && (!hour || hour === "sunset" || hour === "night" && (dark || own === "lamp" || tod === "night")); setBeam(pu, lit ? ((b.s.userData.wallLight ??= wallLight(sameSpot(base, b.s.userData.desc).map(saysOf), TOWN.seed, room!.ceil, !!b.s.userData.glazed || sameSpot(base).some((q) => q.windows))) as WallLight) : null, !hour ? "day" : hour === "sunset" ? "sunset" : "moon"); } setNight(pu, hour === "night" && lights !== "party" ? { x: castX, z: castZ, dark, lamps: nightLamps(b.s, dark), street: !room } : null); }
       }
       setLook((p.quad.material as THREE.ShaderMaterial).uniforms, c, { calm: opening,
         hero: stLook && hero ? { X: stLook.x, Z: stLook.z, pose: "stand", bt: 9, mood: "neutral" } : hero && w1 && !insert ? { X: w1.X, Z: w1.Z, pose: String(hero.pose), bt: hero.bt, mood: String(hero.mood) } : null,

@@ -4,8 +4,9 @@
  *  Función pura del tiempo. */
 import * as THREE from "three";
 import { anyCar, slab, softShape } from "./Cars";
-import { buildGuest, skyGuest, type SkyGuest } from "./SkyGuests";
+import { buildGuest, PASSING, skyGuest, type SkyGuest } from "./SkyGuests";
 import { TOWN } from "./Town";
+import { passesHere } from "./Same";
 type O = any; // eslint-disable-line @typescript-eslint/no-explicit-any
 const rnd = (n: number) => { const v = Math.sin(n * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
 const pick = <V,>(L: V[], s: number): V => L[((Math.floor(s) % L.length) + L.length) % L.length];
@@ -69,6 +70,6 @@ export function streetLife(A: O, k: O, p: { name: string; desc?: string; life?: 
     else { const C = [0xff9a3a, 0x5aa8f0, 0xffd84a, 0xf07ab8]; for (let i = 0; i < 3; i++) { const s = i % 2 ? 1 : -1, x = s * (1.15 + 0.75 * rnd(seed + i * 3)), z = -1.6 - 1.7 * rnd(seed + i * 5); butterfly(k, x, 0.75 + 0.7 * rnd(seed + i * 7), z, pick(C, seed + i), i * 2.1 + (seed % 7)); out.butterflies++; }
       if (seed % 5 < 3 && MEADOW.test(text)) for (const z of [-4.2, -4.8, -5.4, -6.0, -3.6, -6.8, -7.6]) { const lane = new THREE.Box3(new THREE.Vector3(-5, 0.02, z - 0.3), new THREE.Vector3(5, 0.7, z + 0.3)); if (boxes.some((b) => b.intersectsBox(lane))) continue; squirrel(k, z, seed); out.squirrel = true; break; } }
   }
-  if (!night && !cold && !/\b(rain|storm|hurricane|tornado|moon|space|mars|underwater|war|battle|heaven|hell|sunset|alien)\b/i.test(text) && view) { out.sky = skyGuest(seed, TOWN.seed, surface === "grass" || surface === "sand"); if (out.sky) buildGuest(k, out.sky, (seed >>> 2) + TOWN.seed % 97, TOWN.seed && (seed >>> 5) % 2 ? 1 : -1, view); }
+  if (!night && !cold && !/\b(rain|storm|hurricane|tornado|moon|space|mars|underwater|war|battle|heaven|hell|sunset|alien)\b/i.test(text) && view) { out.sky = skyGuest(seed, TOWN.seed, surface === "grass" || surface === "sand"); if (TOWN.seed && PASSING.has(String(out.sky)) && !passesHere(p.name, TOWN.seed + seed)) out.sky = null; /* lo que cruza, en un plano de cada cuatro del mismo sitio; lo que se queda (globo, dirigible, cometa), en todos */ if (out.sky) buildGuest(k, out.sky, (seed >>> 2) + TOWN.seed % 97, TOWN.seed && (seed >>> 5) % 2 ? 1 : -1, view); }
   return out;
 }

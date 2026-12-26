@@ -71,6 +71,8 @@ function flock(k: O, seed: number, side: number): Move {
 }
 export type SkyGuest = "globo" | "globos" | "dirigible" | "avioneta" | "cometa" | "parapente" | "avion" | "patos" | null;
 /** Qué le toca a este sitio en este vídeo. `open`: césped, campo o playa (la cometa necesita sitio donde correr). Sin semilla, lo de antes: el globo en uno de cada cuatro. */
+/** Los que cruzan y se van; los demás se quedan flotando en su sitio. */
+export const PASSING = new Set(["avioneta", "avion", "patos"]);
 export function skyGuest(seed: number, town: number, open: boolean): SkyGuest {
   if (!town) return seed % 4 === 1 ? "globo" : null; const all: SkyGuest[] = ["globo", "dirigible", "avioneta", open ? "cometa" : "avion", "parapente", "avion", "patos", "globos", null, null, null, null, null]; return all[deal(all.length, 41)[seed % all.length]];
 }

@@ -4,6 +4,7 @@
  *  profundidad). Nunca encima de alguien, ni en planos de cerca, de detalle o andando. Medidas en «anchos de pantalla»: el origen es la esquina de abajo, x hacia dentro, y hacia arriba. */
 import * as THREE from "three";
 import { slab, softShape } from "./Cars";
+import { sameSpot, saysOf, spotSeed } from "./Same";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type O = Record<string, any>;
@@ -83,7 +84,7 @@ const M: Record<string, Motif> = {
   calabazas: (P) => { [[0.1, 0.06, 1.15, 0], [0.32, -0.02, 0.8, 0.02]].forEach(([x, y, s, z]) => { [[-0.075, 0.8], [0.075, 0.8], [0, 1]].forEach(([d, k], i) => P.d(0.1 * s, tint(0xf0822a, i === 2 ? 1.06 : 0.88), x + d * s, y, z + 0.008 * i, k, 1)); P.sh([[-0.02, 0], [0.02, 0], [0.034, 0.075, 0.01], [0.004, 0.07]], 0x5a7a34, x, y + 0.085 * s, z + 0.03); }); [[-0.03, 0.02], [0.2, -0.05]].forEach(([x, y]) => leaf(P, x + 0.05, y - 0.07, 0.14, 0.09, 1.1, 0x5a9a3a, 0.04, 0.02)); },
 };
 /** Qué lleva cada sitio, por su nombre y su descripción: dos o tres piezas de las suyas, por orden. */
-export function foreKinds(text: string, indoor: boolean): string[] {
+export function foreKinds(text: string, indoor: boolean, mates: string[] = []): string[] {
   const T = text.toLowerCase(), R: [RegExp, string[]][] = indoor ? [
     [/christmas|santa|\bgifts?\b|presents/, ["regalos", "hojas"]], [/birthday|\bparty\b|balloon/, ["globos", "regalos"]], [/wedding/, ["ramo", "banco"]], [/court|\bjury\b|\btrial\b|\bjudge|church|chapel|funeral/, ["banco", "ramo"]], [/\blab\b|laborator|science|chemist/, ["matraces", "consulta"]],
     [/casino|poker|blackjack|slot machine/, ["fichas", "cordon"]], [/concert|theat|cinema|\bstage\b|auditorium|comedy club|talk show|game show|studio audience|\barena\b|stadium|\brink\b|gymnasium/, ["publico", "cordon"]], [/museum|gallery|red carpet|vault|\bbank\b|\bqueue|premiere|nightclub/, ["cordon", "hojas"]],
@@ -94,12 +95,14 @@ export function foreKinds(text: string, indoor: boolean): string[] {
     [/christmas|\bsnow|\bice\b|\bicy\b|\bwinter|arctic|north pole|\bski\b/, ["nieve"]], [/\bmoon\b|\bmars\b|outer space|crater|asteroid/, ["rocas"]], [/desert|canyon|\bmesa\b|cactus|sahara|nevada|area 51|route 66|\btexas/, ["cactus", "rocas"]], [/\bbeach|\bisland\b|\bshore|\bsand\b|tropical/, ["arena"]], [/\bdock\b|\bpier\b|\bboats?\b|\bships?\b|\blake\b|\bocean\b|harbou?r|\briver\b|\bpool\b|\bsea\b/, ["boya", "hierba"]],
     [/cemetery|graveyard|\bgraves?\b|\btombs?\b/, ["lapida"]], [/halloween|pumpkin/, ["calabazas", "valla"]], [/\bfarm|\bbarn\b|\branch\b|rodeo|\bcows?\b|cornfield/, ["heno", "hierba"]], [/\bforest|\bwoods\b|\bcamp(site|ing|fire|ground)?\b|\btrail\b|\bswamp|jungle/, ["helecho", "hierba"]], [/\brace(track|way)?\b|speedway|\btrack\b|garage/, ["ruedas", "conos"]], [/stadium|parade|festival|concert|\brally\b|marathon|\bfair\b|carnival/, ["publico", "globos"]],
     [/construction|road ?work|highway|\bparking|gas station|\btoll\b|drive-thru/, ["conos", "papelera"]], [/\bstreet|\bcity\b|downtown|\btown|sidewalk|\balley|\bbank\b|\bstores?\b|\bshops?\b|\bcurb\b/, ["riego", "papelera", "maceta"]], [/\byard|\blawn|\bhouses?\b|suburb|\bporch|driveway|neighbou?r|\bgarden|\bhome\b|\bmail/, ["mata", "buzon", "valla", "hierba"]]];
-  return (R.find(([r]) => r.test(T)) ?? [null, indoor ? ["hojas", "mesa"] : ["mata", "hierba", "maceta"]])[1] as string[];
+  // si este plano no lo dice («the cashier asks for the receipt»), lo que diga otro plano del mismo sitio («a store returns counter»)
+  for (const q of [T, ...mates.map((m) => m.toLowerCase())]) { const hit = R.find(([r]) => r.test(q)); if (hit) return hit[1]; }
+  return indoor ? ["hojas", "mesa"] : ["mata", "hierba", "maceta"];
 }
 export const FORE_KINDS = Object.keys(M);
 /** Construye las piezas del sitio, apagadas: las enciende y las coloca `placeFore`. */
 export function buildFore(k: O, name: string, desc: string, indoor: boolean) {
-  const seed = [...name].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) >>> 0, 7), kinds = foreKinds(`${name} ${desc}`, indoor), root = k.group(0, 0, 0); root.userData.decor = true; root.userData.air = true; root.userData.fore = true; root.visible = false;
+  const seed = spotSeed(name), kinds = foreKinds(`${name} ${desc}`, indoor, sameSpot(name, desc).map(saysOf)), root = k.group(0, 0, 0); root.userData.decor = true; root.userData.air = true; root.userData.fore = true; root.visible = false;
   const made: { g: O; k: string; w: number; h: number }[] = []; for (const kind of kinds) { const g = k.group(0, 0, 0, root); M[kind](pen(k, g, seed)); g.updateMatrixWorld(true); const B = new THREE.Box3().setFromObject(g); g.traverse((o: O) => { o.castShadow = false; o.receiveShadow = false; }); g.visible = false; made.push({ g, k: kind, w: Math.max(0.12, B.max.x), h: Math.max(0.1, B.max.y) }); }
   k.s.userData.fore = { root, made, seed };
 }
@@ -122,7 +125,7 @@ export function foreHits(s: THREE.Scene, c: THREE.PerspectiveCamera, who: { n: s
 export function placeFore(s: THREE.Scene, c: THREE.PerspectiveCamera, c0: THREE.PerspectiveCamera, key: string, far: number, busy: () => Rect[]) {
   const F = s.userData.fore as { root: THREE.Object3D; made: { g: THREE.Object3D; w: number; h: number }[]; seed: number } | undefined; if (!F) return;
   let H = s.userData.foreHeld as Held | undefined;
-  if (H?.k !== key) { const n = [...key].reduce((a, ch) => (a * 33 + ch.charCodeAt(0)) >>> 0, F.seed), R = busy(), D = 0.56 * far, U = (2 * D) / c0.projectionMatrix.elements[0]; H = { k: key, i: -1 };
+  if (H?.k !== key) { const n = (F.seed ^ (F.seed >>> 7)) >>> 0 /* la misma pieza en la misma esquina en todos los planos del sitio, si está libre */, R = busy(), D = 0.56 * far, U = (2 * D) / c0.projectionMatrix.elements[0]; H = { k: key, i: -1 };
     const free = (r: Rect) => !R.some((q) => Math.min(q[2], r[2]) - Math.max(q[0], r[0]) > 14 && Math.min(q[3], r[3]) - Math.max(q[1], r[1]) > 14);
     find: for (const k of [1, 0.82, 0.66]) for (let a = 0; a < F.made.length; a++) for (const side of n % 2 ? [-1, 1] : [1, -1]) { const i = (n + a) % F.made.length, m = F.made[i], w = m.w * k * 1080, h = m.h * k * 1080, r: Rect = side < 0 ? [0, 1920 - h, w, 1920] : [1080 - w, 1920 - h, 1080, 1920]; if (!free(r)) continue;
       const V = new THREE.Vector3(side, -1, 0.5).unproject(c0), dir = V.sub(c0.position), f = new THREE.Vector3(0, 0, -1).applyQuaternion(c0.quaternion); V.multiplyScalar(D / Math.max(0.01, dir.dot(f))); H = { k: key, i, at: c0.position.clone().add(V), q: c0.quaternion.clone(), s: U * k, side, lam: Math.min(1, 1.9 / D) }; break find; }

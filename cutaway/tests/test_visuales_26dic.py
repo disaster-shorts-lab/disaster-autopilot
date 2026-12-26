@@ -11,7 +11,7 @@ from cutaway.engine import validate as V
 
 from .test_grupos_25dic import SRC, _node, needs_node
 
-EXTRA = 'export * as TW from "./Town"; export * as FO from "./Fore"; export * as SG from "./SkyGuests"; export * as PU from "./Push"; export * as RI from "./Rides"; export * as BD from "./Bedding"; export * as PA from "./Paint"; export * as CE from "./Cel";'
+EXTRA = 'export * as TW from "./Town"; export * as FO from "./Fore"; export * as SG from "./SkyGuests"; export * as PU from "./Push"; export * as RI from "./Rides"; export * as BD from "./Bedding"; export * as PA from "./Paint"; export * as CE from "./Cel"; export * as SA from "./Same";'
 PLACES = json.loads((SRC / "kit_places.json").read_text(encoding="utf-8"))["places"]
 
 
@@ -75,9 +75,9 @@ const p = BD.pillowGeo(1, 0.5, 0.26); p.computeBoundingBox(); OUT.pillow = [p.bo
 
 @needs_node
 def test_la_luz_de_la_pared_cambia_de_un_sitio_a_otro():
-    d = _node("""const { PA } = MOD, P = """ + json.dumps([[p["name"], p.get("desc", "")] for p in PLACES if p.get("indoor")]) + """, L = P.map(([n, t]) => PA.wallLight(`${n} ${t}`, 4242, 3.2)), kinds = [0, 0, 0, 0]; L.forEach((q) => kinds[q.kind]++); const bad = L.filter((q) => q.kind === 1 || q.kind === 2).filter((q) => !(q.y0 >= 0.7 && q.y1 <= 3.2 && q.y1 - q.y0 > 0.9 && Math.abs(q.x + (3.2 - (q.y0 + q.y1) / 2) * q.slope + q.w / 2) < 1.6));
-console.log(JSON.stringify({ kinds, bad: bad.length, same: JSON.stringify(PA.wallLight("toon_x a bedroom", 5, 3)) === JSON.stringify(PA.wallLight("toon_x a bedroom", 5, 3)), off: PA.wallLight("a bedroom", 0, 3), shop: PA.wallLight("a supermarket aisle", 99, 3).kind, blinds: PA.wallLight("a detective's office with blinds light", 99, 3).kind, glazed: [1, 2, 3, 4, 5, 6, 7, 8].map((s) => PA.wallLight("a kitchen", s, 3, true).kind) }));""", EXTRA)
-    assert min(d["kinds"]) > 12 and d["bad"] == 0 and d["same"] and d["shop"] == 3 and d["blinds"] == 2 and set(d["glazed"]) == {0}
+    d = _node("""const { PA } = MOD, P = """ + json.dumps([[p["name"], p.get("desc", "")] for p in PLACES if p.get("indoor")]) + """, L = P.map(([n, t]) => PA.wallLight([`${n} ${t}`], 4242, 3.2)), kinds = [0, 0, 0, 0]; L.forEach((q) => kinds[q.kind]++); const bad = L.filter((q) => q.kind === 1 || q.kind === 2).filter((q) => !(q.y0 >= 0.7 && q.y1 <= 3.2 && q.y1 - q.y0 > 0.9 && Math.abs(q.x + (3.2 - (q.y0 + q.y1) / 2) * q.slope + q.w / 2) < 1.6));
+console.log(JSON.stringify({ kinds, bad: bad.length, same: JSON.stringify(PA.wallLight(["toon_x a bedroom"], 5, 3)) === JSON.stringify(PA.wallLight(["toon_x a bedroom", "otro plano"], 5, 3)), off: PA.wallLight(["a bedroom"], 0, 3), shop: PA.wallLight(["a supermarket aisle"], 99, 3).kind, one: PA.wallLight(["a living room", "a bag from the store on the sofa", "the sofa", "he sleeps"], 99, 3).kind, blinds: PA.wallLight(["he sits", "a detective's office with blinds light"], 99, 3).kind, glazed: [1, 2, 3, 4, 5, 6, 7, 8].map((s) => PA.wallLight(["a kitchen"], s, 3, true).kind) }));""", EXTRA)
+    assert min(d["kinds"]) > 12 and d["bad"] == 0 and d["same"] and d["shop"] == 3 and d["one"] != 3 and d["blinds"] == 2 and set(d["glazed"]) == {0}
     assert d["off"]["kind"] == 0 and d["off"]["x"] == -1.6
     g = src("Paint.ts")
     assert "wallBeam(p0) * beam.w * beamC" in g and not re.search(r"float (?:flat|sample|input|output)\b", g)
@@ -145,3 +145,15 @@ def test_lo_que_rueda_o_lleva_motor_suena():
     buf = np.zeros((48000 * 4, 2)); done = F.place(buf, scene, 0, 30); assert ("roll_cart" in {n for _, n in done}) and np.abs(buf[48000: 96000]).max() > 0.02
     words = [{"w": w, "s": i * 9, "e": i * 9 + 8} for i, w in enumerate("he mows the lawn at midnight".split())]
     assert [q["sound"] for q in H.heard(words, 30)] == ["mower"] and "roll_cart" not in H.kin("mower") and "vacuum" in H.kin("mower")
+
+
+@needs_node
+def test_el_mismo_sitio_no_cambia_de_un_plano_a_otro():
+    """El mostrador de las devoluciones salía en doce planos con cuatro luces distintas, y la entrada de casa con otro cielo en cada corte: cada plano de una historia es un sitio aparte en la lista."""
+    d = _node("""const { SA, FO, SG, TW, PA } = MOD, P = """ + json.dumps([[p["name"], p.get("desc", ""), bool(p.get("indoor"))] for p in PLACES]) + """; TW.setTown(271828); const G = new Map(), OUT = { shops: SA.sameSpot("grlmgr").map((q) => q.name), roads: SA.sameSpot("rpflock").map((q) => q.name), alone: SA.sameSpot("no_such_place", "x").length, toon: SA.sameSpot("toon_grlask").length === SA.sameSpot("grlret").length, many: 0, bad: [], pass: [] };
+for (const [n, t, i] of P) { const L = SA.sameSpot(n, t), k = L[0].name; if (!L.some((q) => q.name === n)) OUT.bad.push(n); if (!G.has(k)) G.set(k, []); G.get(k).push(JSON.stringify([SA.spotSeed(n), i ? PA.wallLight(L.map(SA.saysOf), 4242, 3.2) : SG.skyGuest(SA.spotSeed(n) % 9973, 5, true)])); }
+for (const [k, v] of G) { if (v.length > 1) OUT.many++; if (new Set(v).size > 1) OUT.bad.push(k); }
+OUT.pass = [...G.keys()].filter((k) => SA.sameSpot(k).length > 1 && !SA.sameSpot(k)[0].indoor).map((k) => { const L = SA.sameSpot(k), n = L.filter((q) => SA.passesHere(q.name, 5)).length; return n >= 1 && n <= Math.ceil(L.length / Math.min(4, L.length)); });
+OUT.fore = [FO.foreKinds("grlask the returns counter, the cashier asks for the receipt", true, SA.sameSpot("grlask").map(SA.saysOf)), FO.foreKinds("grlret a store returns counter", true)]; TW.setTown(0); console.log(JSON.stringify(OUT));""", EXTRA)
+    assert {"grlret", "grlask", "grlown"} <= set(d["shops"]) and "grlcourt" not in d["shops"] and {"rpfcan", "rpfopen"} <= set(d["roads"]) and "rpfnice" not in d["roads"] and d["alone"] == 1 and d["toon"]
+    assert d["bad"] == [] and d["many"] > 100 and all(d["pass"]) and d["fore"][0] == d["fore"][1], d

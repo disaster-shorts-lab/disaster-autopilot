@@ -83,16 +83,18 @@ export const PAINT_GLSL = `uniform sampler2D tP; uniform mat3 camR; uniform vec4
     return c;
   }`;
 
-const NO_SUN = /basement|cellar|\bbar\b|\bpub\b|\bclub\b|nightclub|disco|casino|arcade|bowling|cinema|movie theat|\btheater\b|tunnel|bunker|vault|warehouse|supermarket|grocery|\bstore\b|\bshop\b|\bmall\b|costco|aisle|\bmart\b|boutique|showroom|museum|gallery|airport|terminal|subway|elevator|lobby|locker|\bspa\b|salon|restroom|bathroom|backstage|studio|arena|garage|storage/i;
+const NO_SUN = /basement|cellar|\bbar\b|\bpub\b|\bclub\b|nightclub|disco|casino|arcade|bowling|cinema|movie theat|\btheater\b|tunnel|bunker|vault|warehouse|supermarket|grocery|\bstore\b|\bshop\b|\bmall\b|costco|aisle|\bmart\b|boutique|showroom|museum|gallery|airport|terminal|subway|elevator|lobby|locker|\bspa\b|salon|restroom|bathroom|backstage|studio(?! (?:apartment|flat))|arena|garage|storage/i;
+const OFFICE = /\boffice|\bboss\b|police|precinct|principal|detective|\bclass(room)?\b|clinic|\b(ho|mo)tel\b/i;   // donde hay persianas
 export interface WallLight { kind: number; x: number; slope: number; w: number; y0: number; y1: number; panes: number }
 /** QUÉ LUZ LE DA A CADA PARED (26-12-2026, repaso de los 12 vídeos del día: las mismas dos franjas en diagonal, en el mismo sitio, en todas las habitaciones de los dos canales, también en
- *  el supermercado y de noche). Donde entra el sol: franjas, la ventana de cuatro o de seis cristales o la persiana, a un lado o a otro; donde no hay ventanas, los focos del techo. Lo decide
- *  el sitio y el vídeo (Town.ts) y no cambia de un plano a otro. `H`: alto de la pared; `glazed`: esa pared ya tiene ventanas; sin semilla, las franjas de siempre. */
-export function wallLight(about: string, seed: number, H: number, glazed = false): WallLight {
-  if (!seed) return { kind: 0, x: -1.6, slope: 0.62, w: 1.25, y0: 0, y1: 0, panes: 0 }; let h = seed >>> 0; for (let i = 0; i < about.length; i++) h = (Math.imul(h ^ about.charCodeAt(i), 16777619) + 0x9e37) >>> 0; h ^= h >>> 13; const R = (n: number) => { const v = Math.sin((h % 9973) * 0.731 + n * 12.9898) * 43758.5453; return v - Math.floor(v); };
+ *  el supermercado y de noche). Donde entra el sol: franjas, la ventana de cuatro o de seis cristales o, si lo dice el guion, la persiana, a un lado o a otro; donde no hay ventanas, los focos del techo. Lo decide
+ *  el sitio y el vídeo (Town.ts) y no cambia de un plano a otro. `about`: lo que dicen todos los planos de ese sitio (Same.ts), el que lo presenta el primero; `H`: alto de la pared; `glazed`: esa
+ *  pared ya tiene ventanas; sin semilla, las franjas de siempre. */
+export function wallLight(about: string[], seed: number, H: number, glazed = false): WallLight {
+  if (!seed) return { kind: 0, x: -1.6, slope: 0.62, w: 1.25, y0: 0, y1: 0, panes: 0 }; let h = seed >>> 0; const own = about[0]; for (let i = 0; i < own.length; i++) h = (Math.imul(h ^ own.charCodeAt(i), 16777619) + 0x9e37) >>> 0; h ^= h >>> 13; const R = (n: number) => { const v = Math.sin((h % 9973) * 0.731 + n * 12.9898) * 43758.5453; return v - Math.floor(v); };
   const side = R(1) < 0.5 ? -1 : 1, top = Math.min(H - 0.15, 3.3);
-  if (NO_SUN.test(about)) return { kind: 3, x: 0.9 * R(2), slope: 1.7 + 0.7 * R(3), w: 0.62 + 0.16 * R(4), y0: 0, y1: Math.min(H, 3.6), panes: 0 };
-  const kind = /\bblinds?\b/i.test(about) ? 2 : glazed ? 0 : Math.floor(R(5) * 4) % 4 /* con ventanas en esa misma pared, solo franjas: la sombra de otra ventana encima de la ventana era un lío */, slope = side * (0.42 + 0.26 * R(6)), w = 1.25 + 0.45 * R(7), y1 = top - 0.25 * R(8), y0 = Math.max(0.75, y1 - 1.45 - 0.35 * R(9));
+  if (NO_SUN.test(own) || about.filter((q) => NO_SUN.test(q)).length * 3 > about.length) return { kind: 3, x: 0.9 * R(2), slope: 1.7 + 0.7 * R(3), w: 0.62 + 0.16 * R(4), y0: 0, y1: Math.min(H, 3.6), panes: 0 };
+  const kind = about.some((q) => /\bblinds?\b/i.test(q)) ? 2 : glazed ? 0 : [0, 1, OFFICE.test(own) ? 2 : 0, 3][Math.floor(R(5) * 4) % 4] /* con ventanas en esa misma pared, solo franjas: la sombra de otra ventana encima de la ventana era un lío */, slope = side * (0.42 + 0.26 * R(6)), w = 1.25 + 0.45 * R(7), y1 = top - 0.25 * R(8), y0 = Math.max(0.75, y1 - 1.45 - 0.35 * R(9));
   if (kind === 0) return { kind: 0, x: side > 0 ? -1.9 + 0.8 * R(2) : 0.9 + 0.8 * R(2), slope: side * (0.5 + 0.2 * R(6)), w: 1.0 + 0.5 * R(7), y0: 0, y1: 0, panes: 0 };
   // la mancha de la ventana cae a un lado del protagonista, a la altura de la cabeza o por encima; `x` se da arriba del todo de la pared y la inclinación la lleva a su sitio
   const mid = side * (0.95 + 0.5 * R(2)), x = mid - w / 2 - (H - (y0 + y1) / 2) * slope; return { kind: kind === 2 ? 2 : 1, x, slope, w, y0, y1, panes: kind === 3 ? 1 : 0 };
@@ -100,6 +102,6 @@ export function wallLight(about: string, seed: number, H: number, glazed = false
 /** Pone la luz de la pared en el pase final. `sky`: de día, al atardecer (naranja) o de noche (la luna, solo si el sitio tiene ventanas). */
 export function setBeam(u: Record<string, THREE.IUniform>, L: WallLight | null, sky: "day" | "sunset" | "moon" = "day") {
   const b = u.beam.value as THREE.Vector4; if (!L || sky !== "day" && L.kind === 3) { b.w = 0; return; }
-  b.set(L.x, L.slope, L.w, sky === "day" ? (L.kind === 0 ? 0.24 : L.kind === 3 ? 0.26 : 0.3) : sky === "sunset" ? 0.42 : 0.62); (u.beamK.value as THREE.Vector4).set(L.kind, L.y0, L.y1, L.panes);
+  b.set(L.x, L.slope, L.w, sky === "day" ? (L.kind === 0 ? 0.24 : L.kind === 3 ? 0.26 : L.kind === 2 ? 0.5 : 0.3) : sky === "sunset" ? 0.42 : 0.62); (u.beamK.value as THREE.Vector4).set(L.kind, L.y0, L.y1, L.panes);
   (u.beamC.value as THREE.Vector3).set(...(sky === "day" ? [1.05, 1, 0.86] : sky === "sunset" ? [1.25, 0.86, 0.42] : [0.72, 0.98, 1.3]) as [number, number, number]);
 }
