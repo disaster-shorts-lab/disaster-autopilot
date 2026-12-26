@@ -722,3 +722,38 @@ de sol en todas las paredes y el cuarto de abajo de cada plano vacío. Todo esto
 - **Para programar:** lo que es del sitio y no del plano sale de `sameSpot`/`spotSeed`, no del nombre del plano. Lo que es de todo el plano (qué pieza va delante, dónde queda el globo) se coloca con `PRE_CAM`, la cámara del plano antes de
   su vaivén, sus temblores y sus acercamientos, y con un hueco fijo por persona (`Fore.standRect`), nunca con su postura: el vídeo se dibuja en
   varias máquinas y cada una empieza por un fotograma distinto.
+
+## 30. Pantalla de serie (26-12-2026, noche, Luis: «que se vean tan limpias… que parezca que está hecho por un estudio»; `clean_frame`, automático)
+
+Una serie de dibujos no escribe encima lo que se está oyendo, no pone manchas en el suelo y deja a sus personajes ocupar la pantalla. Todo esto lo
+hace el motor en cada vídeo; al escribir un guion solo cambian los dos primeros puntos.
+
+- **El titular grande sale solo cuando aporta:** en el gancho (lo que empieza en los primeros 2,2 s, que se lee sin sonido) y cuando dice algo que la
+  voz no dice (dos palabras o más que no se oyen ni en esa frase ni en la anterior). En lo demás repetía el subtítulo y no se dibuja. `head` y `hi` se
+  siguen escribiendo igual: el motor los usa para saber de qué va el plano. Si el chiste ESTÁ en el rótulo, `"title": true` en ese beat lo enseña
+  siempre; `"title": false` lo quita.
+- **Lo que importa de la escena, cerca de él.** Lo que el guion pone a su lado (`near`, o a menos de 2,5 m) va a todo color y con línea negra; lo demás
+  es fondo: un 20 % menos de color, un 12 % más claro y línea fina del color de cada cosa. Un objeto del que habla la frase no se deja contra la pared.
+- **Nada encima de la imagen que no sea historia:** ni contador de segundos, ni grano, ni viñeta, ni desenfoque. La ficha «DAY 5» dura 2 s.
+- **Personajes grandes** (`Framing.openFrame`): sin titular arriba, el plano se cierra hasta donde caben enteros sus gestos. De cerca, la cámara mira
+  desde lejos con más aumento, que es como se dibuja una cara: sin nariz de ojo de pez.
+- **La cámara no pasea** (`Body.flatPush`): los planos de menos de 1,7 s están quietos y los largos se acercan despacio, como quien amplía un dibujo.
+  Ni órbitas ni giros alrededor de nadie: en un dibujo no existen. Lo que se mueve son ellos.
+- **Una sombra:** un óvalo plano debajo de cada persona. En el suelo no cae nada más. Lo redondo lleva dos tonos; una cara plana, uno.
+- **Suelos, cielos y paredes lisos:** sin grietas, motas, hojas, alcantarillas ni nubes deshilachadas. Un suelo se reconoce por su color y dos o tres
+  líneas, no por su suciedad.
+- **Los carteles, enteros** (`Tidy.wholeSigns`): el que quedaría cortado por el borde se corre o encoge con su pizarra hasta caber; si apenas asomaba, se
+  quita en ese plano. Nunca encima de una ventana ni de un mueble.
+- **Lo que se nombra, se ve, también en marcha** (`Tidy.passBy`): si va andando o montado y la frase nombra una pieza del sitio («you pass a cow»), la pieza
+  le espera un poco más adelante, entera, y él pasa por delante. El ensayo avisa si un animal, un coche o alguien que se nombra no llega a verse.
+- **Quien habla en su plano, con la cara arriba** (`Framing.actorUp`, `Stage3D.detailCam`): a un 39 % de la altura, no de media pantalla para abajo. Si se
+  les ve enteros con medio suelo vacío debajo, el dibujo se amplía (`actorFill`), salvo que haya un cartel o un pensamiento que se cortaría.
+- **Barridos y golpes limpios:** el barrido lleva la imagen corrida y unas rayas claras (ni negras ni amarillas); al sacudirse, la imagen crece lo justo para
+  que no asome el borde negro; y en una transición cada escena guarda su propio encuadre hasta que se va.
+- **Brazos cruzados de serie** (`Gestures.foldArms`): una mano abierta sobre el otro brazo; la de debajo no se ve. Dos puños delante del pecho eran una guardia.
+- **La bandera de dentro** (juzgado, clase) es la de interior, con su peana y la tela caída, y se ve entera. **Bajo el agua**, delante van algas y coral.
+- **Para programar:** todo lo de esta sección va con `has("clean_frame")`. Lo que depende de la escena (`setClean`, ángulo, plano ancho) se
+  pone al empezar a DIBUJARLA (`mine()`), no solo al montarla: en una transición hay dos a la vez. Una pieza del sitio que se vaya a correr tiene que fundirse
+  con su propio grupo (`mergeStatic`). Una pieza torneada se escribe con pocos puntos y `fineTurn` la redondea; si es
+  hueca y se ve por dentro, `insideOut`. El alambre (carro, rejilla, jaula) lleva `userData.thin`. `homeSigns` devuelve cada cartel a su sitio al
+  empezar cada fotograma: el resultado no puede depender de qué fotograma se dibujó antes. Y lo que se decide para el plano entero, con `PRE_CAM`.
