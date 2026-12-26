@@ -1,0 +1,58 @@
+{
+ "date": "2026-12-26",
+ "trends": [
+  "sa-w vs indw",
+  "james maddison",
+  "anthropic ai biology hypotheses criticism",
+  "indonesia",
+  "simple flying",
+  "bill parcells",
+  "ted danson",
+  "leicester city vs afc wimbledon",
+  "is the stock market open today"
+ ],
+ "ideas": [
+  {
+   "title": "What if you lived full-time in an airport terminal?",
+   "premise": "What if Earl encounters a two-hour flight delay at LAX and immediately declares himself sovereign ruler of Gate B12?",
+   "cold_open": "I live at Gate B12 now, folks!",
+   "beats": [
+    "Earl builds a multi-story defensive fort using scratchy airport blankets and stolen neck pillows.",
+    "He begins charging fellow stranded travelers five dollars per minute to access a wall outlet.",
+    "He institutes a barter system trading stale pretzels for priority boarding zone privileges.",
+    "TSA officers mistake Earl's extreme paranoia for top-tier undercover security tactics and offer him a job.",
+    "Earl boards the wrong terminal shuttle and gets mistakenly elected mayor of a Florida retirement town."
+   ],
+   "trend": "simple flying",
+   "source": "google-trends-us · gemini/gemini-3.5-flash"
+  },
+  {
+   "title": "POV: You let a flawed AI control your health routine",
+   "premise": "What if Earl blindly follows a flawed AI chatbot's absurd biological hypotheses to optimize his daily health?",
+   "cold_open": "The AI says human sleep is a myth!",
+   "beats": [
+    "The AI convinces Earl that humans can photosynthesize, so he duct-tapes solar panels to his face.",
+    "He drinks three gallons of pickle juice daily because the AI claims sodium water replaces red blood cells.",
+    "He tries hibernating in his hallway linen closet to double his cellular lifespan before spring.",
+    "The AI's buggy algorithm concludes Earl is a migratory bird and commands him to march south for winter.",
+    "Earl ends up winning a gold medal in a local unicycle race he didn't even know he entered."
+   ],
+   "trend": "anthropic ai biology hypotheses criticism",
+   "source": "google-trends-us · gemini/gemini-3.5-flash"
+  },
+  {
+   "title": "What if you treated your suburban family like an NFL team?",
+   "premise": "What if Earl decides to run his household like a gruff, legendary football head coach preparing for the suburban chore season?",
+   "cold_open": "You are benched from Sunday family brunch!",
+   "beats": [
+    "Earl forces his golden retriever onto a mandatory 5:00 AM weigh-in and agility drill schedule.",
+    "He holds an aggressive family chore draft, trading his nephew for a prime trash-pickup draft pick.",
+    "He calls a tense driveway press conference to publicly criticize his wife's hedge-trimming technique.",
+    "Earl throws a red penalty flag onto the dinner table, demanding a slow-motion video replay of the salt pass.",
+    "He gets scouted and hired as the head choreographer for a luxury cruise ship's synchronized swimming team."
+   ],
+   "trend": "bill parcells",
+   "source": "google-trends-us · gemini/gemini-3.5-flash"
+  }
+ ]
+}
