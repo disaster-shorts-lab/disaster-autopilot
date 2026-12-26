@@ -2460,7 +2460,7 @@
       "id": "2026-12-26-what-day-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "published",
       "render_run": 51931775787,
       "render": {
         "qa": "passed",
@@ -2477,7 +2477,16 @@
         ],
         "youtube_via": null,
         "due_at": "2026-12-26T12:57:26.000Z",
-        "publish_run": 51931775787
+        "publish_run": 51931775787,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent"
+        },
+        "confirm_tries": 1,
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhaZ7zusyQY/",
+          "tiktok": "https://tiktok.com/@mayday.atlas/video/7723596138275769639"
+        }
       },
       "note": "Producción automática (GitHub) 14:00. QA superado (46.03 s, -14.2 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
       "lane": "test",
