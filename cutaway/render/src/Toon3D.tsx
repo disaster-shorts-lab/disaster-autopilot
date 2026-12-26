@@ -20,7 +20,7 @@ import { hourPanes } from "./WallLife";
 import { nightLamps, PAINT_GLSL, paintUniforms, setNight } from "./Paint";
 import { cartoonEar, chinBeard, curvedPatch, farSide, sidesBack } from "./HeadBits";
 import { setPoseAlias } from "./Attitudes";
-import { buildSmears } from "./Smear";
+import { BACK_S, buildSmears } from "./Smear";
 import { ROOM_M, drawnFloor } from "./RoomPaint";
 import { CEL_INK_GLSL, castLight, castMaterials, celLines, installCel, keepIds, paintMask, screenGlow, softMaterial } from "./Cel";
 import { cloudRing, farBackdrop, farKind, paintedSky } from "./ClaySky";
@@ -6132,7 +6132,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ phone, titleRows = 2, seatSaid, ag
       pickAt = null; pickLow = 1;
       if (hero.pose === "grab" && hero.prop && !insert) { const tops = (b.s.userData.tops ??= surfTops(b.s)) as THREE.Box3[]; pickAt = nearestTop(tops, w1.X, w1.Z); if (pickAt) pickLow = PICK_TABLE_BEND; }
       faceShot = move === "face" && !insert;
-      setAsleep(person?.pose === "sleep" || (fxKind === "zzz" && (POSE_ALIAS[String(posed.pose)] ?? posed.pose) === "lie")); const at3 = w1, body3 = (dt: number) => { headsBack(e3.root); e3.pose({ ...posed, ...(second ? { mute: true } : {}), ...(dt ? { bt: posed.bt - dt } : {}) }, t - dt, mouth, at3.X, at3.Z); }, trail3 = !!smears && !insert && !ride && !hero.pole && !TRAIL_OFF.has(aliasOf(String(posed.pose)));
+      setAsleep(person?.pose === "sleep" || (fxKind === "zzz" && (POSE_ALIAS[String(posed.pose)] ?? posed.pose) === "lie")); const at3 = w1, body3 = (dt: number) => { headsBack(e3.root); e3.pose({ ...posed, ...(second ? { mute: true } : {}), ...(dt ? { bt: posed.bt - dt } : {}) }, t - dt, mouth, at3.X, at3.Z); }, trail3 = !!smears && bt >= BACK_S && !insert && !ride && !hero.pole && !TRAIL_OFF.has(aliasOf(String(posed.pose)));
       THING_PTS.length = 0; if (move === "prop" && !insert && !heldEats && person?.prop) for (const q of [0.5, 0.65, 0.8, 0.95]) {   // por dónde pasa la mano en todo el plano: el encuadre se calcula una vez
         body3(btq - q * bd); e3.root.updateMatrixWorld(true); uprightProps(e3.root, t - btq + q * bd); const it = heldObj ?? ownThing(e3.root); if (!it) break; e3.root.updateMatrixWorld(true); seenPoints(it, THING_PTS); const h = headOf(e3.root); if (h) seenPoints(h, THING_PTS); }
       if (trail3) smears!.past(1, e3.root, body3); body3(0); if (trail3) smears!.here(1); setAsleep(false); setLieAcross(false); LIE.across = false; LIE.bed = 0; faceShot = false; pivot = new THREE.Vector3(w1.X, 1.0, w1.Z);
@@ -6258,7 +6258,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ phone, titleRows = 2, seatSaid, ag
       if (bed2?.tuck) { if (!w1) bedOn = { X: bed2.x, Z: bed2.z, w: bed2.w ?? 1.7, top: bed2.tuck.top }; w2 = { X: bed2.x, Z: bed2.z }; tucked(bed2.tuck, String(p2.mood), t); setAsleep(p2.pose === "sleep" || fxKind === "zzz"); Object.assign(LIE, { across: false, bed: bed2.tuck.top + 0.07, asleep: p2.pose === "sleep" || fxKind === "zzz" }); }
         // el otro también se tumba atravesado y con la cara al público (antes, un bulto visto desde los pies): delante de él y con la cabeza hacia fuera
       if (down2) { const s2 = w1 ? Math.sign(w2.X - w1.X) || 1 : 0; if (w1) w2 = { X: w1.X + 0.8 * s2, Z: w1.Z + 0.62 }; lieAt2 = { X: w2.X, Z: w2.Z, sd: s2 ? -s2 : 1 }; setLieAcross(true); setAsleep(p2.pose === "sleep" || fxKind === "zzz"); Object.assign(LIE, { across: true, side: lieAt2.sd, yaw: 0.2, dx: 0.9, asleep: p2.pose === "sleep" || fxKind === "zzz" }); }
-      const at2 = w2, body2 = (dt: number) => { headsBack(e2.root); e2.pose({ ...p2, ...(second ? {} : { mute: true }), ...(dt ? { bt: p2.bt - dt } : {}) }, t - dt, mouth2, at2.X, at2.Z); }, trail2 = !!smears && !insert && !person2?.ride && !TRAIL_OFF.has(aliasOf(String(p2.pose)));
+      const at2 = w2, body2 = (dt: number) => { headsBack(e2.root); e2.pose({ ...p2, ...(second ? {} : { mute: true }), ...(dt ? { bt: p2.bt - dt } : {}) }, t - dt, mouth2, at2.X, at2.Z); }, trail2 = !!smears && bt >= BACK_S && !insert && !person2?.ride && !TRAIL_OFF.has(aliasOf(String(p2.pose)));
       if (trail2) smears!.past(2, e2.root, body2); body2(0); if (trail2) smears!.here(2); if (lying2 || bed2) { setLieAcross(false); setAsleep(false); LIE.across = false; LIE.bed = 0; } cartoonPass(e2.root, p2, t, rigFor); takePass(e2.root, p2.take, p2.bt, t); bellyPass(e2.root, insert ? undefined : p2.belly, p2.bt, t, p2.pose); hatPass(e2.root, insert ? undefined : p2.hat, p2.bt); uprightProps(e2.root, t);
       e2.root.rotation.z = hero?.pose === "shake" && hero.gap !== undefined && w1 && !insert ? -(Math.sign(w2.X - w1.X) || 1) * rocked("shake", hero.bt) : 0;   // le sacuden (24-12-2026)
       if (!person?.ride && person2?.ride) { ride?.update(!insert, w2.X, w2.Z, p2.turn ?? 0, 0); if (ride && !insert) e2.root.position.y += ride.lift; }

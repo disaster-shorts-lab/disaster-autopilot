@@ -317,5 +317,5 @@ vídeo por bueno, repasar la lista entera.
 | 26-12 | Un «fshh» en cada frase, unos cincuenta por minuto | `sfx.quiet_titles`: en humor solo suenan los movimientos y los cortes de verdad |
 | 26-12 | El gato sonaba a ratón, el eructo a pedo, el aplauso a petardos y el golpe a caja de ritmos | Grabaciones de dominio público elegidas con un reconocedor de sonidos (`docs/sonidos.md`, `build_takes.py`) |
 | 26-12 | «YOU PASS A COW» sin vaca, «HE PAYS» sin caja, «NOBODY LAUGHS» sin grillos | `engine/heard.py`: se oye lo que se dice |
-| 26-12 | En un primer plano recién cortado, una «W» de rayas blancas de lado a lado de la pantalla | Las estelas de las manos que en pantalla miden más de `SMEAR.wide` no se dibujan |
+| 26-12 | En un primer plano recién cortado, una «W» de rayas blancas de lado a lado de la pantalla | Las estelas de las manos que en pantalla miden más de `SMEAR.wide` no se dibujan, y en la primera décima de cada plano no hay ninguna |
 | 26-12 | «His mom holding his jacket» y salía el jersey de tres mangas | El sitio lleva `jacket`; el de tres mangas, solo si la historia va de eso |

@@ -6,7 +6,9 @@ import { overInk } from "./Cartoon";
 
 /** Tres rayas de velocidad por mano, blancas con un filo oscuro (se ven igual en una pared clara que de noche), en punta por la cola. Se dibujan al final, por encima de la tinta. Una media luna
  *  transparente parecía un trozo de cristal, y con la línea negra del reparto, una cuchilla. [a qué lado (radios de mano), cuánto del camino, medio grosor (radios), color] */
-const BACK_S = 0.1, N = 18, WAYS = [[-0.78, 0.78], [0.04, 1], [0.8, 0.6]] as const, STRANDS = [...WAYS.map(([a, b], i) => [a, b, i === 1 ? 0.145 : 0.12, 0x1b1430, 0.42] as const), ...WAYS.map(([a, b], i) => [a, b, i === 1 ? 0.09 : 0.07, 0xffffff, 1] as const)];
+/** Segundos atrás que se miran. Recién cortado el plano no hay trazos: ese «hace una décima» era el plano de antes, y con dos personajes cada corte entraba con doce rayas cruzadas (26-12-2026). */
+export const BACK_S = 0.1;
+const N = 18, WAYS = [[-0.78, 0.78], [0.04, 1], [0.8, 0.6]] as const, STRANDS = [...WAYS.map(([a, b], i) => [a, b, i === 1 ? 0.145 : 0.12, 0x1b1430, 0.42] as const), ...WAYS.map(([a, b], i) => [a, b, i === 1 ? 0.09 : 0.07, 0xffffff, 1] as const)];
 /** Metros en `BACK_S`: por debajo de `slow` no hay trazo; a partir de `fast`, entero. Solo lo que va deprisa de verdad: en un gesto normal eran cuatro pizcas sueltas. `fold`: cuánto más largo que la
  *  línea recta puede ser el camino (una mano que va y vuelve no deja un trazo, deja un garabato). `wide`: lo más que puede medir en pantalla (1 = medio ancho): en un primer plano, dos manos que
  *  bajan de golpe tras el corte cruzaban el cuadro con una «W» de rayas (26-12-2026, vídeo de la parrilla, «CASH»). */

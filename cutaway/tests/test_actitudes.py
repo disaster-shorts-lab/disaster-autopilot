@@ -147,3 +147,4 @@ console.log(JSON.stringify({ slow: run(1), fast: run(9), again: run(9), pinned: 
     assert d["w"][0] == 0 and d["w"][2] > d["w"][1]
     toon = (SRC / "Toon3D.tsx").read_text(encoding="utf-8")
     assert "smears?.draw(c)" in toon and toon.index("smears!.past(1, e3.root, body3)") < toon.index("body3(0)") and 'TRAIL_OFF = new Set(["walk", "run"' in toon
+    assert toon.count("!!smears && bt >= BACK_S && !insert") == 2   # recién cortado el plano, no: serían las rayas del plano de antes
