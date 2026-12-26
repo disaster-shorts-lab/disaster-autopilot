@@ -1,0 +1,20 @@
+{
+  "episode_id": "2026-12-26-fifteen-again-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2f8b681190b2fe84f7b0a1",
+      "cover_s": 17.63
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2f8b682b0a871074317331",
+      "cover_s": 17.63
+    }
+  },
+  "due_at": "2026-12-26T16:57:47.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798277989/mayday/episodes/2026-12-26-fifteen-again-01-en/f0b33fd66b6a27dc5138.mp4"
+}
