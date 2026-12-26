@@ -92,3 +92,13 @@ def test_el_soplido_se_mueve():
         f = np.fft.rfftfreq(len(x), 1 / sfx.SR); X = np.abs(np.fft.rfft(x)) ** 2; return float((f * X).sum() / X.sum())
     for seed in range(6):
         x = sfx.whoosh(seed, 0.45); a, b = tono(x[: len(x) // 3]), tono(x[-len(x) // 3:]); assert 0.8 <= np.abs(x).max() <= 0.9 and (b > 1.3 * a if seed % 3 == 1 else a > 1.3 * b), (seed, a, b)
+
+
+def test_lo_que_nombra_la_frase_se_oye_en_un_movil():
+    """Medido como lo da el altavoz de un móvil: el helicóptero y el rasgado estaban quince decibelios por debajo del resto."""
+    from cutaway.engine import mixdown
+    low = {}
+    for r in heard.RULES:
+        x = heard.make({"sound": r[1], "dur": r[4] if len(r) > 4 else None}, 4); y = mixdown.band(np.stack([x, x], 1), 420, 9000); db = 20 * np.log10(max(1e-6, mixdown.level(y, 0.05, 0.2).max() * r[2]))
+        if r[1] != "heart" and not -34 <= db <= -20: low[r[1]] = round(float(db), 1)   # el latido es todo grave: lo sube `small_speaker` en la mezcla
+    assert not low, low
