@@ -57004,7 +57004,7 @@
       "who": "judge",
       "pose": "point",
       "mood": "angry",
-      "y": 0.62,
+      "y": 0.46,
       "keep": true
      }
     ]
@@ -57093,7 +57093,7 @@
       "who": "judge",
       "pose": "look",
       "mood": "confused",
-      "y": 0.62,
+      "y": 0.46,
       "keep": true
      }
     ]
@@ -57299,7 +57299,7 @@
       "who": "judge",
       "pose": "stand",
       "mood": "shock",
-      "y": 0.62,
+      "y": 0.46,
       "keep": true
      }
     ],
@@ -57367,7 +57367,62 @@
       "who": "judge",
       "pose": "look",
       "mood": "confused",
-      "y": 0.62,
+      "y": 0.46,
+      "keep": true
+     }
+    ],
+    [
+     "actor",
+     1.05,
+     0.0,
+     -0.35,
+     {
+      "who": "h_cop",
+      "pose": "think",
+      "mood": "confused",
+      "near": 1.05
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#7a4a30",
+   "side": "#6c4028",
+   "floor": "#9a6a40",
+   "name": "cnbitb",
+   "desc": "the courtroom: the judge watches from his chair, right between him and the officer",
+   "props": [
+    [
+     "judge_bench",
+     0,
+     -2.3,
+     0,
+     {
+      "text": "JUDGE"
+     }
+    ],
+    [
+     "flag",
+     -2.7,
+     -2.7
+    ],
+    [
+     "flag",
+     2.7,
+     -2.7
+    ],
+    [
+     "actor",
+     0.0,
+     -2.62,
+     -0.1,
+     {
+      "who": "judge",
+      "pose": "look",
+      "mood": "confused",
+      "y": 0.36,
       "keep": true
      }
     ],
