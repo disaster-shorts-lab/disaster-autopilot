@@ -82,6 +82,8 @@ const W = 1080, H = 1920, Q = 0.75;   // 3D a 810×1440 y escalado: igual a la v
  *  y ampliado. Los efectos que se miden en píxeles (tinta, resplandor, nitidez, desenfoque) siguen en píxeles de 810 de ancho: se ven igual de
  *  gruesos, solo que más finos y limpios. */
 const Qr = () => (has("hd_3d") ? 1 : Q);
+/** El tono de su piel, más colorado: la nariz de patata (26-12-2026: era siempre la rosada del padre, y en una piel oscura parecía postiza). */
+const ruddy = (c: number) => (Math.round((c >> 16) * 0.967) << 16) | (Math.round(((c >> 8) & 255) * 0.856) << 8) | Math.round((c & 255) * 0.914);
 const shade = (c: number, k: number) => { const f = (v: number) => Math.max(0, Math.min(255, Math.round(v * k))); return (f(c >> 16) << 16) | (f((c >> 8) & 255) << 8) | f(c & 255); };
 const rnd = (i: number) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 
@@ -4802,7 +4804,7 @@ function buildFamily3D(k: Kit, who: string, spec?: FamSpec, bare = false) {   //
   const skull = k.ball(0.27, SK, 0, 0.3, 0, head); skull.scale.set(1.0, 1.05, 0.96);
   [-0.265, 0.265].forEach((x) => has("cel_look") ? cartoonEar(k, head, x, 0.28, 0.052, SK) : k.ball(0.05, SK, x, 0.28, 0, head));
   if (sp.earrings) [-0.27, 0.27].forEach((x) => k.ball(0.022, sp.earrings!, x, 0.21, 0.01, head));
-  k.mesh(new THREE.SphereGeometry(sp.belly > 1.1 ? 0.06 : 0.042, 22, 14), sp.belly > 1.1 ? 0xe89a80 : shade(SK, 0.93), 0, 0.27, 0.27, 0, head);   // nariz (la del padre, de patata), del tono de su piel y sin cáscara (dejaba un anillo)
+  k.mesh(new THREE.SphereGeometry(sp.belly > 1.1 ? 0.06 : 0.042, 22, 14), sp.belly > 1.1 ? ruddy(SK) : shade(SK, 0.93), 0, 0.27, 0.27, 0, head);   // nariz (la del padre, de patata), del tono de su piel y sin cáscara (dejaba un anillo)
   const HC = sp.hairC;
   {
     combHair(k, head, sp.hair, HC, [0.27, 0.2835, 0.2592], 0.3);   // una sola masa de pelo con mechones, raya, patillas y nuca (Hair.ts, 24-12-2026)
@@ -5029,10 +5031,11 @@ export const crowdMaker = (scene: THREE.Scene, kind: string, act = "", cast?: st
   // sentados a la mesa con los papeles del sitio, en vez de gente cualquiera
   const w = cast?.[j], fam = w ? FAMILY[w] ?? CROWD_CAST[w] : undefined;
   if (w && NARRATOR === "rocco" && w in RACCOON_FAMILY) {   // en ORYNAX la familia sentada a la mesa también es de mapaches (24-12-2026): la madre salía mapache sola y persona en el grupo
-    const rc = buildRocco3D(k, RACCOON_FAMILY[w]);
+    const rc = buildRocco3D(k, RACCOON_FAMILY[w]); rc.root.userData.celActor = true;
     return { root: rc.root, role: "stand", pose: (p: Person3D, t0: number, open: number, X: number, Z: number) => { const t = t0 * (0.82 + 0.36 * ((i * 0.618) % 1)) + i * 1.93; rc.pose({ ...p, prop: undefined, fx: ((i * 0.377) % 1) * 0.9 + 0.05 }, t, open, X, Z); const A = rc.root.userData.arms as Parameters<typeof seatedAct>[1] | undefined; if (p.pose === "sit" && A) seatedAct(crowdRole(j, kind, act), A, t, p.bt, i); } };
   }
   const m = buildFamily3D(k, fam ? w! : "crowd", fam ?? crowdSpec(i, kind)); if (!m) return null;
+  m.root.userData.celActor = true;   // con la luz y la línea de personaje (26-12-2026: el pueblo entero salía con la sombra difuminada y la rayita del decorado, y de noche con la cara gris)
   const role = crowdRole(j, kind, act), { LA, RA, head, body } = m;
   const inHand = (A: { el: THREE.Object3D }) => A.el;
   const HY = -0.33;   // la mano, en el antebrazo
