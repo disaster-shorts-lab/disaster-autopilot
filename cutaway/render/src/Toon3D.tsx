@@ -27,7 +27,7 @@ import { cloudRing, farBackdrop, farKind, paintedSky } from "./ClaySky";
 import { foreGround, surfaceOf } from "./Dressing";
 import { floorKind, groundKind, groundMaterial } from "./Ground";
 import { paintPlate } from "./Art";
-import * as HP from "./HandProps"; import * as FP from "./FoodProps"; import * as HG from "./HandGear"; import { fallingThing } from "./Falling"; import { buildSmashDrawn } from "./Smash"; import { phoneBeat, type PhoneSay } from "./PhoneHand"; import { tvSet } from "./TvSet";
+import { armsBack, armsPlain, floorSpot, thingsTrue } from "./TrueThings"; import * as HP from "./HandProps"; import * as FP from "./FoodProps"; import * as HG from "./HandGear"; import { fallingThing } from "./Falling"; import { buildSmashDrawn } from "./Smash"; import { phoneBeat, type PhoneSay } from "./PhoneHand"; import { tvSet } from "./TvSet";
 import { VOICE, cueArms, cueMood, hash, headNod, listenNod, headTilt, idle, noise, seedOf, swell, talkGesture, warp } from "./Natural";
 import { buildAtmos, buildNightKey } from "./Atmos";
 import { buildParty } from "./Party";
@@ -3506,7 +3506,7 @@ type ArmQ = { sh?: THREE.Object3D; el: THREE.Object3D };
 const TOOL_OF = new WeakMap<THREE.Object3D, THREE.Object3D>();
 const steamUp = (o: THREE.Object3D) => { for (const ch of o.children) { const si = ch.userData.steam as number | undefined; if (si !== undefined) { const u = (upT * 0.55 + si / 3) % 1; ch.visible = true; ch.position.set(0.03 * Math.sin(si * 2.1 + upT * 2.2) * u, 0.1 + 0.2 * u, 0); ch.scale.setScalar((0.7 + 1.1 * u) * (1 - u * 0.85)); } else if (ch.userData.blob || ch.userData.crumb !== undefined || ch.userData.splash !== undefined) ch.visible = false; } };
 export function uprightProps(root: THREE.Object3D, t = 0) {
-  upT = t;
+  upT = t; const arms0 = armsPlain(root);   // se coloca con los brazos a su largo; el tirón de dibujo se les devuelve al final (TrueThings.ts)
   const list: THREE.Object3D[] = [];
   root.traverse((o) => { if ((o.userData.upright || o.userData.propName) && o.parent) list.push(o); });
   for (const o of list) {
@@ -3582,10 +3582,11 @@ export function uprightProps(root: THREE.Object3D, t = 0) {
     if (fk > 0 || jolt > 0) {   // en el suelo hasta que lo agarra, o dando un bote con el susto
       o.getWorldPosition(UP_W);
       if (fk > 0 && pickAt && root.userData.heldTrack && o.userData.onTable) UP_W.lerp(pickAt, fk);   // lo coge de la mesa o el mostrador que tiene al lado (n.º 7)
-      else UP_W.y += (PICK_FLOOR_Y - UP_W.y) * fk;
-      UP_W.y += JOLT_UP * jolt; o.position.copy(o.parent!.worldToLocal(UP_W));
+      else { UP_W.y += (PICK_FLOOR_Y - UP_W.y) * fk; const at = root.userData.floorAt as THREE.Vector3 | undefined; if (at) { UP_W.x += (at.x - UP_W.x) * fk; UP_W.z += (at.z - UP_W.z) * fk; } }   // quieto donde lo va a coger, no debajo de la mano (TrueThings.ts)
+      UP_W.y += JOLT_UP * jolt; o.userData.floorW = fk > 0 ? UP_W.clone() : undefined; o.position.copy(o.parent!.worldToLocal(UP_W));
     }
   }
+  armsBack(root, arms0); thingsTrue(root);
   const held = list.find((o) => o.visible); if (held && root.userData.heldTrack) { held.getWorldPosition(HELD_AT); heldOn = true; heldObj = held; }
 }
 /** Dónde está, en el mundo, el objeto que lleva el protagonista (para el plano corto del objeto). */
@@ -3633,6 +3634,7 @@ export function nearestTop(tops: THREE.Box3[], X: number, Z: number): THREE.Vect
     if (d > PICK_REACH[0] && d < PICK_REACH[1] && d < bd) { bd = d; best = new THREE.Vector3(cx, bx.max.y + 0.06, cz); } }
   return best;
 }
+const spotKind = (p: { pose?: string; prop?: string }) => { const q = aliasOf(String(p.pose)); return !p.prop ? null : q === "grab" ? "grab" as const : DROP_POSES.has(q) ? "drop" as const : null; };
 export const DROP_POSES = new Set(["fall", "lie", "faint"]), DROP_AT = 0.12;   // con estos gestos lo que lleva acaba en el suelo, a su lado
 export const HIT_BACK = new Set(["recoil", "fall", "cover", "panic", "scream", "faint"]);   // lo que hace quien recibe el golpe de algo que le lanzan
 export const JOLT_POSES = new Set(["recoil", "scream", "panic", "jump", "fall", "faint", "cover"]), JOLT_S = 0.55, JOLT_UP = 0.16, JOLT_TILT = 0.5;   // con qué gestos salta el objeto, cuánto dura, cuánto sube (m) y cuánto se ladea (rad)
@@ -6135,7 +6137,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ phone, titleRows = 2, seatSaid, ag
       setAsleep(person?.pose === "sleep" || (fxKind === "zzz" && (POSE_ALIAS[String(posed.pose)] ?? posed.pose) === "lie")); const at3 = w1, body3 = (dt: number) => { headsBack(e3.root); e3.pose({ ...posed, ...(second ? { mute: true } : {}), ...(dt ? { bt: posed.bt - dt } : {}) }, t - dt, mouth, at3.X, at3.Z); }, trail3 = !!smears && bt >= BACK_S && !insert && !ride && !hero.pole && !TRAIL_OFF.has(aliasOf(String(posed.pose)));
       THING_PTS.length = 0; if (move === "prop" && !insert && !heldEats && person?.prop) for (const q of [0.5, 0.65, 0.8, 0.95]) {   // por dónde pasa la mano en todo el plano: el encuadre se calcula una vez
         body3(btq - q * bd); e3.root.updateMatrixWorld(true); uprightProps(e3.root, t - btq + q * bd); const it = heldObj ?? ownThing(e3.root); if (!it) break; e3.root.updateMatrixWorld(true); seenPoints(it, THING_PTS); const h = headOf(e3.root); if (h) seenPoints(h, THING_PTS); }
-      if (trail3) smears!.past(1, e3.root, body3); body3(0); if (trail3) smears!.here(1); setAsleep(false); setLieAcross(false); LIE.across = false; LIE.bed = 0; faceShot = false; pivot = new THREE.Vector3(w1.X, 1.0, w1.Z);
+      if (trail3) smears!.past(1, e3.root, body3); floorSpot(e3.root, insert ? null : spotKind(posed), posed.bt, body3); body3(0); if (trail3) smears!.here(1); setAsleep(false); setLieAcross(false); LIE.across = false; LIE.bed = 0; faceShot = false; pivot = new THREE.Vector3(w1.X, 1.0, w1.Z);
       if (bedAt) e3.root.position.y += bedAt.y;
       fitSeat(seat, e3.root, undefined, undefined, posed.pose === "stand_up");
       if (ride && person?.ride && !insert) { const c = Math.min(1, bt / 0.5); e3.root.position.y += ride.lift * (ride.climb ? c * c * (3 - 2 * c) : 1); }
@@ -6173,7 +6175,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ phone, titleRows = 2, seatSaid, ag
         const a = t * 7.5, px = w1.X, pz = w1.Z - POLE_R; poleObj.position.set(px, 0, pz);
         e3.root.quaternion.setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.PI - a).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), -Math.PI / 2 + 0.12 * Math.sin(a * 2)));
         e3.root.position.set(px, 1.2 + 0.1 * Math.sin(t * 15), pz).sub(new THREE.Vector3(0, POLE_GRIP[0], POLE_GRIP[1]).multiplyScalar(e3.root.scale.x).applyQuaternion(e3.root.quaternion)); } }
-      uprightProps(e3.root, t); HG.leadBeams(e3.root, ["walk", "run"].includes(aliasOf(String(posed.pose))), t);   // lo que lleva en la mano no se vuelca al mover el brazo
+      uprightProps(e3.root, t);   // lo que lleva en la mano no se vuelca al mover el brazo
       if (ride && person?.ride && !insert && has("cel_look")) { const gr = ride.grab ?? RIM[person.ride]; if (gr) gripRide(e3.root, ride, gr, aliasOf(String(posed.pose)), t, posed.prop ? (propInLeft(posed.pose, false, posed.prop) ? "l" : "r") : undefined); }   // agarrado al manillar, al volante o al borde (Rides.ts)
       hatPass(e3.root, insert ? undefined : hero.hat ?? (hero.outfit?.kind === "armor" ? "armor" : undefined), hero.bt, !!hero.don);   // con la armadura, su casco de caja   // sombrero o gafas
       const hw = headWorld(e3.root);
@@ -6202,7 +6204,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ phone, titleRows = 2, seatSaid, ag
       const ju = hero.pose === "jump" ? (hero.bt % 1) : -1, air = ju > 0.18 && ju < 0.78 ? (() => { const a = (ju - 0.18) / 0.6; return 4 * a * (1 - a) * 0.85; })() : 0;
       const arms = e3.root.userData.arms as [ArmQ, ArmQ] | undefined, hd = headOf(e3.root), stick = signObj?.getObjectByName("palo"), signBoth = !!signObj && has("cel_look") && !insert && !SIGN_NOT_HELD.has(aliasOf(String(hero.pose))) && !hero.prop && !ride && !!arms?.[0]?.sh && !!arms[1]?.sh && !!hd; if (stick) stick.visible = !signBoth;
       if (signObj && signBoth) { signObj.visible = true; signObj.scale.setScalar(w2 ? 0.86 : 1); signObj.children.slice(0, 1).forEach((ch) => { ch.position.x = 0; }); holdBoth(signObj, arms!, hd!, [-0.1, 0, 0], t, 0, 0.035 * Math.sin(t * 2.5)); }   // con las dos manos delante del pecho: en alto y a un lado se cortaba con el borde («MISTER WHISKERS», 25-12-2026)
-      cartoonPass(e3.root, hero, t, rigFor, air);   // manos con forma, estirones e inercia (Cartoon.ts)
+      cartoonPass(e3.root, hero, t, rigFor, air); thingsTrue(e3.root); HG.leadBeams(e3.root, ["walk", "run"].includes(aliasOf(String(posed.pose))), t);   // manos con forma, estirones e inercia (Cartoon.ts)
       if (signObj) {   // cartel en la mano más alta
         let hy = -1; const hp = new THREE.Vector3(w1.X + 0.35, 1.6, w1.Z);
         e3.root.updateMatrixWorld(true); e3.root.traverse((o) => { if (o.userData.handRig) { const q = o.getWorldPosition(new THREE.Vector3()); const qy = q.y + (q.x >= w1!.X ? 0.4 : 0); if (qy > hy) { hy = qy; hp.copy(q); }   // con los dos brazos en alto, siempre en la misma mano (24-12-2026: el cartel saltaba de lado y se cortaba)
@@ -6259,7 +6261,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ phone, titleRows = 2, seatSaid, ag
         // el otro también se tumba atravesado y con la cara al público (antes, un bulto visto desde los pies): delante de él y con la cabeza hacia fuera
       if (down2) { const s2 = w1 ? Math.sign(w2.X - w1.X) || 1 : 0; if (w1) w2 = { X: w1.X + 0.8 * s2, Z: w1.Z + 0.62 }; lieAt2 = { X: w2.X, Z: w2.Z, sd: s2 ? -s2 : 1 }; setLieAcross(true); setAsleep(p2.pose === "sleep" || fxKind === "zzz"); Object.assign(LIE, { across: true, side: lieAt2.sd, yaw: 0.2, dx: 0.9, asleep: p2.pose === "sleep" || fxKind === "zzz" }); }
       const at2 = w2, body2 = (dt: number) => { headsBack(e2.root); e2.pose({ ...p2, ...(second ? {} : { mute: true }), ...(dt ? { bt: p2.bt - dt } : {}) }, t - dt, mouth2, at2.X, at2.Z); }, trail2 = !!smears && bt >= BACK_S && !insert && !person2?.ride && !TRAIL_OFF.has(aliasOf(String(p2.pose)));
-      if (trail2) smears!.past(2, e2.root, body2); body2(0); if (trail2) smears!.here(2); if (lying2 || bed2) { setLieAcross(false); setAsleep(false); LIE.across = false; LIE.bed = 0; } cartoonPass(e2.root, p2, t, rigFor); takePass(e2.root, p2.take, p2.bt, t); bellyPass(e2.root, insert ? undefined : p2.belly, p2.bt, t, p2.pose); hatPass(e2.root, insert ? undefined : p2.hat, p2.bt); uprightProps(e2.root, t); HG.leadBeams(e2.root, ["walk", "run"].includes(aliasOf(String(p2.pose))), t);
+      if (trail2) smears!.past(2, e2.root, body2); floorSpot(e2.root, insert ? null : spotKind(p2), p2.bt, body2); body2(0); if (trail2) smears!.here(2); if (lying2 || bed2) { setLieAcross(false); setAsleep(false); LIE.across = false; LIE.bed = 0; } cartoonPass(e2.root, p2, t, rigFor); takePass(e2.root, p2.take, p2.bt, t); bellyPass(e2.root, insert ? undefined : p2.belly, p2.bt, t, p2.pose); hatPass(e2.root, insert ? undefined : p2.hat, p2.bt); uprightProps(e2.root, t); HG.leadBeams(e2.root, ["walk", "run"].includes(aliasOf(String(p2.pose))), t);
       e2.root.rotation.z = hero?.pose === "shake" && hero.gap !== undefined && w1 && !insert ? -(Math.sign(w2.X - w1.X) || 1) * rocked("shake", hero.bt) : 0;   // le sacuden (24-12-2026)
       if (!person?.ride && person2?.ride) { ride?.update(!insert, w2.X, w2.Z, p2.turn ?? 0, 0); if (ride && !insert) e2.root.position.y += ride.lift; }
       fitSeat(seat2, e2.root, undefined, undefined, p2.pose === "stand_up");
