@@ -61143,38 +61143,28 @@
     ],
     [
      "actor",
-     -1.35,
-     0.9,
-     0.4,
+     -1.93,
+     -6.5,
+     0.2,
      {
       "who": "otis",
       "pose": "clap",
       "mood": "happy",
-      "tee": true
+      "tee": true,
+      "y": 0.42
      }
     ],
     [
      "actor",
-     1.6,
-     0.6,
-     -0.4,
+     2.12,
+     -6.5,
+     -0.2,
      {
       "who": "tanya",
-      "pose": "cheer",
+      "pose": "clap",
       "mood": "happy",
-      "tee": true
-     }
-    ],
-    [
-     "actor",
-     -2.0,
-     -0.2,
-     0.4,
-     {
-      "who": "deejay",
-      "pose": "cheer",
-      "mood": "happy",
-      "tee": true
+      "tee": true,
+      "y": 0.42
      }
     ]
    ]
@@ -61578,26 +61568,26 @@
     ],
     [
      "actor",
-     0.62,
+     -0.84,
      1.6,
-     -0.35,
+     0.45,
      {
       "who": "nia",
       "pose": "stand",
       "mood": "confused",
-      "near": 0.62
+      "near": -0.84
      }
     ],
     [
      "actor",
-     -0.62,
-     1.62,
-     0.9,
+     0.66,
+     1.66,
+     -0.9,
      {
       "who": "dog",
       "pose": "stand",
       "mood": "confused",
-      "near": -0.62
+      "near": 0.66
      }
     ],
     [
