@@ -713,7 +713,8 @@ de sol en todas las paredes y el cuarto de abajo de cada plano vacío. Todo esto
   dentro, con los pies. Toda cama nueva se viste con `quilt`, `fold` y `pillow`, nunca con cajas.
 - **Empujar es llevarlo delante** (`Push.ts`): `"ride": "push_cart|push_mower|push_stroller|push_barrow|push_dolly|push_bin"` en la mascota
   (también en el acompañante). Con `pose: "walk"` o `"run"` anda con ello; quieto, lo agarra. `"ride": "cart"` es ir metido DENTRO; si la frase
-  dice «push», el motor lo pone delante solo. El validador lo pide desde el 28-12 cuando la frase empuja un carro, corta el césped, etc.
+  dice «push», el motor lo pone delante solo. El validador lo pide desde el 28-12 cuando la frase empuja un carro, corta el césped, etc. Todo lo que
+  rueda o lleva motor suena solo mientras se ve (`foley.WHEELS`): carro, cortacésped, coche, moto de agua…
 - **Para programar:** lo que es de todo el plano (qué pieza va delante, dónde queda el globo) se coloca con `PRE_CAM`, la cámara del plano antes de
   su vaivén, sus temblores y sus acercamientos, y con un hueco fijo por persona (`Fore.standRect`), nunca con su postura: el vídeo se dibuja en
   varias máquinas y cada una empieza por un fotograma distinto.

@@ -41,6 +41,9 @@ El golpe en el cuerpo (`thump`, `thud`) era una caja de ritmos, siempre igual y 
 Nuevos, para `snd` en una pieza del sitio y para «se oye lo que se dice»: `cow`, `pig`, `sheep`, `rooster`, `hen`, `crow`, `frog`, `fly`, `baby`, `sneeze`, `cough`, `flush`, `typing`, `train`, `chainsaw`, `saw`,
 `fireworks`, `toothbrush`, `church_bell`, `ring_clock`, `applause`, `coins`, `clink_cup`, `heart`, `whistle_up`, `snort`, `pen`, `door_big`, `knock` (casi todos por encima de 0,6).
 
+Desde el 26-12 por la tarde suena también lo que rueda o lleva motor, todo el plano (`foley.WHEELS`): el carro de la compra (`roll_cart`), el cortacésped (`mower`, 0,64), el coche (`engine_car`), la moto de agua
+(`engine_boat`), y el carrito, la carretilla que chirría, la carretilla de cajas y el cubo (`roll_hard`). Y si la frase dice «mows the lawn», «jet ski» o «starts the car», aunque no se vea.
+
 Siguen flojos (no se reconocen solos; no apoyar un gag solo en ellos): el público gritando (`screams`), las gaviotas (`gulls`), la impresora (`printer`), la puerta que tiembla (`rattle`) y la cerilla (`strike`). La sartén (`sizzle`) y la
 tapa del cubo (`lid`) son ya grabaciones, y `pills` es el bote de pastillas.
 

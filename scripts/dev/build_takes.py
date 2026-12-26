@@ -21,6 +21,7 @@ import numpy as np
 SR = 48000
 ROOT = Path(__file__).resolve().parents[2]
 PD, ESC = Path(os.environ.get("CC0_PD", "cc0/pd")), Path(os.environ.get("CC0_ESC", "esc/audio"))
+CHM = "Micro Pack - Chairmat/"
 BB, BOX, SW, BK, CUT, CAN, MEL, CAT = ("BB_Retail Therapy Sample Pack/", "bb - Toolbox Rummaging (Sept 2021)/", "bb - Slide Whistle (Aug 2021)/", "bb - Books, Paper, Writing (Jan 2021)/",
                                        "Micro Pack - Paper Cutter/", "Micro Pack - Small Can/", "Micro Pack - CaptSubtle - Melon/", "Micro Pack - Cat Meows/")
 C100, WM, CR, CR2, WAT, RPG, IMP = "100-CC0-SFX/", "100-CC0-wood-metal-SFX/", "80-CC0-creature-SFX/", "80-CC0-creature-sfx-2/", "40-cc0-water-splash-slime-sfx/", "80-CC0-RPG-SFX/", "kenney_impactsounds/Audio/"
@@ -96,6 +97,12 @@ TAKES: dict[str, list[list[tuple]]] = {
     "sizzle": [[S("4-164661-A-12.wav")]],
     "pills": [[S("bb - Pill Bottles (Jun 2021)/Prescription - Roll 1.wav")], [S("bb - Pill Bottles (Jun 2021)/Prescription - Roll 2.wav")]],
     "bubbles": [[S(WAT + "loop_bubbles_1.ogg")], [S(WAT + "loop_bubbles_02.ogg")]],
+    # ruedas y motores de lo que se empuja o se conduce (foley.WHEELS)
+    "roll_cart": [[S(CHM + "Chair Roll 1.wav", 0.35, 2.25), S(BB + "Coat Hangers.wav", 0.6, 2.5, 1.0, 0.0, 0.85)], [S(CHM + "Chair Roll 1.wav", 0.35, 2.25, 0.93), S(BB + "Coat Hangers.wav", 0.0, 2.04, 1.0, 0.0, 0.85)]],   # ruedas de silla y perchas de alambre: la cesta
+    "roll_hard": [[S(CHM + "Chair Roll 2.wav", 0.3, 1.75)], [S(CHM + "Chair Roll 3.wav", 1.0, 2.05)]],
+    "mower": [[S("4-186962-A-44.wav", 0, 4.2, 1.4), S("3-118972-A-41.wav", 0, 1.86, 0.62)]],
+    "engine_car": [[S("4-186962-A-44.wav", 0.2, 3.2)]],
+    "engine_boat": [[S("4-157611-B-41.wav", 0.0, 2.6, 0.8)]],
 }
 
 

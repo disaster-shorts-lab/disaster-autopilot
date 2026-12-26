@@ -130,3 +130,18 @@ def test_si_dice_que_lo_empuja_se_ve():
     errs = []
     V._seen_rules(_ep("You push the shopping cart.", {"pose": "stand"}, "2026-12-27"), errs)
     assert not any("push_" in e for e in errs)   # los guiones ya hechos no se tocan
+
+
+def test_lo_que_rueda_o_lleva_motor_suena():
+    """El carro, el cortacésped y los vehículos iban mudos."""
+    import numpy as np
+    from cutaway.engine import foley as F, heard as H
+    db = lambda x: 20 * np.log10(np.sqrt(np.mean(np.asarray(x) ** 2)))
+    assert {r for r in V.RIDES if r.startswith("push_")} <= set(F.WHEELS) and set(F.WHEELS) <= set(V.RIDES)
+    for r, (_, _, on, idle, _) in F.WHEELS.items():
+        x = F.wheels(r, "walk", 2.0, 5); assert abs(db(x) - on) < 1.5 and np.abs(x).max() < 0.6, r   # siempre por debajo de la voz
+        y = F.wheels(r, "stand", 2.0, 5); assert (y is None) == (idle is None) and (y is None or db(y) < db(x) - 1.5), r   # parado: callado, o el motor al ralentí
+    scene = {"start": 0, "frames": 90, "visual": {"bg": "toon_kitstore", "beats": [{"at": 0.0, "graphic": [{"type": "mascot", "who": "earl", "look": "3d", "pose": "walk", "ride": "push_cart"}]}]}}
+    buf = np.zeros((48000 * 4, 2)); done = F.place(buf, scene, 0, 30); assert ("roll_cart" in {n for _, n in done}) and np.abs(buf[48000: 96000]).max() > 0.02
+    words = [{"w": w, "s": i * 9, "e": i * 9 + 8} for i, w in enumerate("he mows the lawn at midnight".split())]
+    assert [q["sound"] for q in H.heard(words, 30)] == ["mower"] and "roll_cart" not in H.kin("mower") and "vacuum" in H.kin("mower")
