@@ -1,0 +1,27 @@
+{
+  "episode_id": "2026-12-28-called-in-sick-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b3149b47b4f623d92867d7d",
+      "cover_s": 2.5
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b3149b4463a1e3678797da9",
+      "cover_s": 2.5
+    },
+    "youtube": {
+      "ok": true,
+      "via": "direct",
+      "post_id": "tsFUbovErAw",
+      "url": "https://youtube.com/shorts/tsFUbovErAw",
+      "privacy": "private"
+    }
+  },
+  "due_at": "2026-12-28T22:57:59.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798392241/mayday/episodes/2026-12-28-called-in-sick-01-en/8cbd3aed1dc2a4c9a949.mp4"
+}
