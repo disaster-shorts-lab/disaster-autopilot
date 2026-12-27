@@ -951,3 +951,28 @@ Sale solo; no hay que escribir nada nuevo en el guion. Las cuentas están en `Co
   0,41 × distancia: si no caben, se ven partidas. Lo que se enseña en la mano va lejos del borde y sin nadie delante. Un agujero en el suelo solo se entiende desde arriba (`pitch` ≥ 0,4). Lo que alguien lleva se
   lleva con las manos (`prop`), nunca flotando a la altura del pecho; el humo y el vapor, a los lados: por delante tapan la cara. Números y letras pintados sobre un cielo lejano salen pálidos si no llevan
   una chapa maciza detrás. El rótulo del informativo (`news_bar`), por encima del subtítulo y de 1,3 m de ancho a 4,5 m de la cámara.
+
+## 36. Sentados y animales que actúan (27-12-2026, noche, Luis: «sí» a que los animales y los sentados también actúen; automático)
+- **Quien está sentado cambia de postura** igual que quien está de pie: aguanta y, en la palabra fuerte, pasa a otra que le va a su ánimo (`Attitudes.SEATS`, y por cuáles pasa cada ánimo en `SEAT_TURNS`): echado hacia delante, la barbilla
+  en el puño, la cabeza entre las manos, las yemas juntas, el tobillo en la rodilla… La primera es siempre la de su ánimo (`Gestures.WHOLE.sit`): un plano puesto a mano empieza como lo compusieron. Vale para todos: protagonista,
+  acompañante, gente del sitio y actores de `setActor`. Postura nueva: una línea en `SEATS` (`joint` si necesita las dos manos, `wide` si abre los codos o las piernas: solo sale con sitio a los lados; `f` si la mano va en la cara).
+- **No cambian:** quien lleva `"calm": true`, el dormido (`asleep`), el de la barriga llena (`belly`), el que come a la mesa (`nib`) y quien lleva algo con las dos manos (volante, cubo de palomitas grande). Con algo en una mano, actúa la otra.
+  Aburrido y sin nada en la mano se va durmiendo y se despierta de golpe, cada uno a su compás.
+- **Con falda** la tela se dobla en el asiento y se apoya en el regazo hasta la rodilla (`Skirt.ts`), y las piernas se cruzan rodilla sobre rodilla, no con el tobillo en la rodilla (`Gestures.overLeg`).
+- **Las manos, encima del pantalón:** una mano en el muslo se pone con `Gestures.onLap` (mide lo gorda que es la pierna, dobla la muñeca y asienta la palma), nunca con coordenadas a ojo. Al ir de una postura a otra pasa por encima (`offLap`).
+- **En un plano puesto a mano, la cara no se va de su sitio** (`Body.sitTight`): como mucho 5 cm a los lados y 10 hacia delante. Lo que se le ponga delante (una tarjeta, una bandeja) va a más de 20 cm de la cara.
+- **Cada ánimo cambia a su paso** (`Body.PACE_OF`, también de pie): el triste se arrastra, el colocado flota, el asustado salta.
+- **Los animales se quedan quietos y, de golpe, cambian** (`Beast.ts`): giran la cabeza, la ladean, levantan las orejas, a veces con la palabra más fuerte; cada especie a su manera (`calm`, `curious`, `bird`, `stern`), y dos iguales nunca a la
+  vez. **Pieza de animal nueva:** al final, `acts(k, cabeza, { nose: "x" | "z", temper, ears: [izquierda, derecha], tail, neck })`, y su vaivén de siempre multiplicado por `still()`. Los que siguen al protagonista con `turnsTo` ya actúan solos.
+
+## 37. Planos a mano mirados a tira: lo que se repite (27-12, Luis: «ve fotograma y mejora los vídeos y vuelve a hacerlos»)
+Antes de enseñar una vista previa, tira de 2–3 fotogramas por segundo de TODO el vídeo y repasar esto:
+- **El tercio de arriba no va vacío.** En los interiores se cuelga lo de esa historia con `wall_art` (dibujos en `WallHand.ts`: `frame`, `neon`, `flags`, `bulbs`, `shelf`, `poster`, `stitch`, `hang`, `kid`, `clock`…), y mejor si es
+  otro chiste: en las fotos de Rocco sale siempre el mismo sofá, papá está dormido en su boda, Earl engorda de foto en foto. A 3 m del foco se ven de −1,4 a 1,4 m; la altura buena, 2,5–3,6 m. En la portada, sin letras detrás del titular.
+  `"at": "m0"` hace que aparezca en su palabra. Con algo colgado a mano que no pega con lo automático, `"walls": false` en el sitio.
+- **Mostradores macizos** (`bar_front`, `kind` bar | desk | belt): con una tabla delante de quien está de pie se le ven las piernas por debajo.
+- **Un plano de más de 2,5 s lleva un corte** en su palabra: `cuts: [{"t": "m0", "x", "y", "z", "d"}]` en `plano` (se puede juntar con `to`: se mueve hasta el corte). A la cara de quien habla o a la reacción; el corte entra a la altura de la cabeza, no más arriba.
+- **Lo que se menciona pequeño se ve pequeño** (el bote diminuto, en una mano), y lo que se desplaza, se desplaza de verdad: `"go": [dx, dy, dz, T, cuándo]` en cualquier pieza de Pieces15+ (los pilotos y sus maletas bajan juntos).
+- **La misma habitación, igual en todos los planos**: mismo color, mismas fotos y mismas ventanas.
+- Las piezas que reciben `y` lo cuentan UNA vez: `own` ya sube el grupo (`test_segunda_vuelta_28dic`).
+- **Nada va a render hasta que Luis ha visto las vistas previas** (27-12, 19:28). Lo que falte por grabar se deja en el lote con `"espera": true`: se graba la voz y no se lanza.

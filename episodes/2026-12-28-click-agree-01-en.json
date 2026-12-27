@@ -113,7 +113,10 @@
       "on": "Page",
       "bg": "toon_ckfour",
       "insert": "plano",
-      "nudge": false
+      "nudge": false,
+      "marks": [
+       "horse"
+      ]
      },
      {
       "head": "",
@@ -544,6 +547,42 @@
         "x": 0.5,
         "pose": "stand",
         "mood": "neutral"
+       }
+      ],
+      "on": "last",
+      "bg": "toon_cklast",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "crying",
+      "bg": "toon_ckcrying",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
        },
        {
         "type": "mascot",
@@ -553,14 +592,11 @@
         "mood": "neutral"
        }
       ],
-      "on": "last",
-      "bg": "toon_cklast",
+      "on": "He says",
+      "bg": "toon_ckbeauty",
       "insert": "plano",
       "nudge": false,
-      "marks": [
-       "crying",
-       "beautiful"
-      ]
+      "hit": true
      }
     ]
    },
@@ -597,10 +633,25 @@
       "on": "Then",
       "bg": "toon_ckbuzz",
       "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "We've",
+      "bg": "toon_ckupdate",
+      "insert": "plano",
       "nudge": false,
-      "marks": [
-       "updated"
-      ]
+      "hit": true
      },
      {
       "head": "",

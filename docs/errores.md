@@ -470,3 +470,16 @@ vídeo por bueno, repasar la lista entera.
 | 27-12 | Los números sobre el cielo salían medio transparentes | Chapa maciza detrás de lo pintado (`count_up`) |
 | 27-12 | Tosía con la mano en la tripa | El puño a la altura de la boca (la muñeca, 15 cm más arriba que en «shh») y la otra mano en el pecho |
 | 27-12 | Las vistas previas salían de una en una, a diez minutos cada una, y Luis esperaba horas | `previas.yml`: una máquina de GitHub por episodio, todas a la vez |
+| 27-12 | Quien estaba sentado se pasaba el plano entero en la misma postura, con las manos en las rodillas | `Attitudes.SEATS`: cambia en la palabra fuerte; `test_sentados_27dic.py` |
+| 27-12 | De cerca, los dedos apoyados en la rodilla salían a trozos por la tela: la mano iba a un punto fijo, dentro de la pierna | `Gestures.onLap` mide el muslo y dobla la muñeca; ninguna mano a más de 4 cm dentro, en 13 ánimos y 4 personajes |
+| 27-12 | Al echarse hacia delante, la cara atravesaba la tarjeta de seguridad del avión | `Body.sitTight`: en un plano puesto a mano la cara no se va de su sitio |
+| 27-12 | Los animales del sitio movían la cabeza de un lado a otro sin parar, todos al mismo compás | `Beast.ts` (`acts`, `still`): quietos, y de golpe otra cosa; `test_animales_27dic.py` |
+| 27-12 | Tres aburridos en una fila de sillas se dormían y se despertaban a la vez | `Gestures.nodClock`: cada uno, a su compás |
+| 27-12 | Sentadas con falda, la tela colgaba por detrás como la pantalla de una lámpara, se metía en el asiento y dejaba los muslos al aire | `Skirt.ts`: lo que cae por debajo del asiento se dobla y por delante se apoya en los muslos hasta la rodilla; con falda las piernas se cruzan rodilla sobre rodilla (`Gestures.overLeg`) |
+| 27-12 | Los invitados escondidos con gorro salían pegados al techo y el tenedor del abuelo se quedaba a la altura de la cara | La altura se sumaba dos veces (`own` y la pieza); `test_la_altura_no_se_cuenta_dos_veces` |
+| 27-12 | El bar no parecía un bar: la trasera con las botellas quedaba detrás de la pared | `bar_back` a z ≥ −2,15 en los planos a mano, con su prueba |
+| 27-12 | Mirados a tira, casi todos los interiores tenían vacío el tercio de arriba | `wall_art`: cada casa cuelga lo de su historia (NORMAS §37) |
+| 27-12 | Bajo una barra o una mesa de oficina se veían las piernas de quien estaba detrás | `bar_front`: mostrador macizo |
+| 27-12 | El ensayo daba por saltos de cámara los cortes pedidos en una palabra | La fila lleva el número de corte (`k`) y no se cuenta |
+| 27-12 | El casco salía ya puesto antes de decir «helmet» | Un sombrero de un paso posterior de `seq` cae en la cabeza en su palabra (`hatNew`) |
+| 27-12 | El periódico con agujeros dejaba ver la cara entera a través del papel | Lo pintado no tapa la tinta: detrás, una pieza maciza con los mismos agujeros (`spy_paper`) |

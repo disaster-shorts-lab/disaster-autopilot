@@ -124,7 +124,10 @@
       "on": "She",
       "bg": "toon_gfskin",
       "insert": "plano",
-      "nudge": false
+      "nudge": false,
+      "marks": [
+       "skin"
+      ]
      },
      {
       "head": "",
@@ -196,7 +199,7 @@
         "mood": "neutral"
        }
       ],
-      "on": "wheelbarrow",
+      "on": "It",
       "bg": "toon_gfbarrow",
       "insert": "plano",
       "nudge": false,
@@ -386,6 +389,9 @@
       "bg": "toon_gfdoc",
       "insert": "plano",
       "nudge": false,
+      "marks": [
+       "how"
+      ],
       "hit": true,
       "shows": "doctor"
      },
@@ -430,6 +436,9 @@
       "bg": "toon_gfstarve",
       "insert": "plano",
       "nudge": false,
+      "marks": [
+       "he's"
+      ],
       "hit": true
      }
     ]
