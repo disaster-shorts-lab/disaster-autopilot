@@ -28,7 +28,7 @@ import { cloudRing, farBackdrop, farKind, paintedSky } from "./ClaySky";
 import { foreGround, surfaceOf } from "./Dressing";
 import { floorKind, groundGrid, groundKind, groundMaterial } from "./Ground";
 import { paintPlate } from "./Art";
-import { clearArms } from "./Clear"; import { cinePass, cineStage, type CinePass } from "./Cine"; import { buildCineStreet, type CineSet } from "./CineStreet"; import { acted, buildStairs, buildTable, TABLE_AT } from "./Moves"; import { armsBack, armsPlain, floorSpot, thingsTrue } from "./TrueThings"; import { dripOff, LOW_TOOLS, toolBody, TOOLS, useTool } from "./Tools"; import * as HP from "./HandProps"; import * as FP from "./FoodProps"; import * as HG from "./HandGear"; import { fallingThing } from "./Falling"; import { buildBench, buildSmashDrawn } from "./Smash"; import { phoneBeat, type PhoneSay } from "./PhoneHand"; import { tvSet } from "./TvSet";
+import { clearArms } from "./Clear"; import { cinePass, cineStage, type CinePass } from "./Cine"; import { buildCineStreet, CINE_DAY, type CineSet } from "./CineStreet"; import { buildCineKitchen } from "./CineKitchen"; import { acted, buildStairs, buildTable, TABLE_AT } from "./Moves"; import { armsBack, armsPlain, floorSpot, thingsTrue } from "./TrueThings"; import { dripOff, LOW_TOOLS, toolBody, TOOLS, useTool } from "./Tools"; import * as HP from "./HandProps"; import * as FP from "./FoodProps"; import * as HG from "./HandGear"; import { fallingThing } from "./Falling"; import { buildBench, buildSmashDrawn } from "./Smash"; import { phoneBeat, type PhoneSay } from "./PhoneHand"; import { tvSet } from "./TvSet";
 import { VOICE, cueArms, cueMood, hash, headNod, listenNod, headTilt, idle, noise, seedOf, swell, talkGesture, warp } from "./Natural";
 import { buildAtmos, buildNightKey } from "./Atmos";
 import { buildParty } from "./Party";
@@ -5474,7 +5474,7 @@ function makePost(w: number, h: number): Post {
   const cel = !!studio && has("cel_look"), lines = cel ? celLines(w, h, rtC.texture, rtN.texture, studio!.depthMap.value) : undefined; if (cel) installCel();   // acabado de serie de dibujos (24-12-2026)
   const cine = cel && has("cine_look") ? cinePass(w, h, rtC.texture, rtN.texture, studio!.depthMap.value, studio!.spots) : undefined; if (cine) bright.uniforms.tC.value = cine.rt.texture;   // acabado de cine, en prueba (Cine.ts)
   const mat = new THREE.ShaderMaterial({
-    uniforms: { ...studio, tG: { value: rtG.texture }, tC: { value: cine ? cine.rt.texture : rtC.texture }, tN: { value: rtN.texture }, px: { value: new THREE.Vector2(1 / rw, 1 / rh) }, pn: { value: new THREE.Vector2(1 / w, 1 / h) }, nk: { value: w / rw }, ...(lines ? { tL: { value: lines.tex }, ...paintUniforms() } : {}), ...lookUniforms() },
+    uniforms: { ...studio, tG: { value: rtG.texture }, cineDay: CINE_DAY, tC: { value: cine ? cine.rt.texture : rtC.texture }, tN: { value: rtN.texture }, px: { value: new THREE.Vector2(1 / rw, 1 / rh) }, pn: { value: new THREE.Vector2(1 / w, 1 / h) }, nk: { value: w / rw }, ...(lines ? { tL: { value: lines.tex }, ...paintUniforms() } : {}), ...lookUniforms() },
     vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }",
     fragmentShader: `uniform sampler2D tC; uniform sampler2D tN; uniform sampler2D tG; uniform vec2 px; uniform vec2 pn; uniform float nk; varying vec2 vUv;
       ${studio ? studioShader : ""}
@@ -5489,7 +5489,7 @@ function makePost(w: number, h: number): Post {
         return vec4(max(c.rgb + clamp(c.rgb - m, -0.09, 0.09) * 0.65, 0.), c.a); }
       vec3 glow(){ return texture2D(tG, vUv).rgb; }   // calculado antes, ya desenfocado (steps)
       ${cel ? CEL_INK_GLSL + PAINT_GLSL : ink ? INK_GLSL : ""}
-      ${cine ? `void main(){ here(); vec4 c = C(vec2(0.)); c.rgb += glow() * 1.9; gl_FragColor = sRGBTransferOETF(vec4(max(c.rgb, 0.), 1.)); }` : cel ? `void main(){ here(); id0 = texture2D(tC, vUv).a; vec4 c = dof(C(vec2(0.))); c.rgb = gouache(c.rgb, id0); c.rgb = mix(vec3(dot(c.rgb, vec3(0.2126, 0.7152, 0.0722))), c.rgb, 1.12) + glow();
+      ${cine ? `uniform float cineDay; void main(){ here(); vec4 c = C(vec2(0.)); c.rgb += glow() * mix(1.9, .32, cineDay); gl_FragColor = sRGBTransferOETF(vec4(max(c.rgb, 0.), 1.)); }` : cel ? `void main(){ here(); id0 = texture2D(tC, vUv).a; vec4 c = dof(C(vec2(0.))); c.rgb = gouache(c.rgb, id0); c.rgb = mix(vec3(dot(c.rgb, vec3(0.2126, 0.7152, 0.0722))), c.rgb, 1.12) + glow();
         gl_FragColor = sRGBTransferOETF(vec4(look(inked(studio(max(c.rgb, 0.))) + rayLight()), min(c.a * 2.5, 1.))); }` : `void main(){
         ${studio ? "here();" : ""}
         vec4 c = dof(crisp()); float k = floor(2. * nk + 0.5);
@@ -5689,7 +5689,7 @@ function extrasLook(s: THREE.Scene) { const copies = (s.userData.celCopies ??= n
 const mirror = (r: THREE.WebGLRenderer, p: Post, s: THREE.Scene, c: THREE.Camera, cine: CineSet) => p.cine!.reflect(r, s, c as THREE.PerspectiveCamera, cine, (v) => castLight(r, s, v));
 function film(r: THREE.WebGLRenderer, p: Post, c: THREE.Camera, cine: CineSet) { p.cine!.run(r, c as THREE.PerspectiveCamera, cine, VOICE.now); for (const [m, rt] of p.steps) { p.quad.material = m; r.setRenderTarget(rt); r.render(p.scene, p.cam); } p.quad.material = p.mat; }
 /** El acabado de cine, en prueba (`cine_look`): la calle de Cine en lugar del sitio de dibujos. */
-function inCine(r: THREE.WebGLRenderer, p: Post, s: THREE.Scene, c: THREE.Camera) { const set = (s.userData.cineSet ??= buildCineStreet(s)) as CineSet; set.root.visible = true; set.update(VOICE.now); const back = cineStage(s); try { renderCavity(r, p, s, c, set); } finally { back(); set.root.visible = false; } }
+function inCine(r: THREE.WebGLRenderer, p: Post, s: THREE.Scene, c: THREE.Camera) { const set = (s.userData.cineSet ??= /kitchen/.test(String(s.userData.site)) ? buildCineKitchen(s) : buildCineStreet(s)) as CineSet; set.root.visible = true; CINE_DAY.value = set.day ? 1 : 0; set.update(VOICE.now, c); const back = cineStage(s, set.back); try { renderCavity(r, p, s, c, set); } finally { back(); set.root.visible = false; } }
 function renderCavity(r: THREE.WebGLRenderer, p: Post, s: THREE.Scene, c: THREE.Camera, cine?: CineSet) {
   if (p.cine && !cine) { inCine(r, p, s, c); return; }
   const heads = new Set<THREE.Object3D>(), faced: THREE.Object3D[] = []; let turned: Turned = [];
@@ -5921,7 +5921,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ marks, phone, titleRows = 2, clean
   const pRef = useRef<Post | null>(null);
   // altura de la cámara de este plano (angleOf); los sitios se montan siempre con la normal, o cambiarían según quién los montara
   const ang = angleOf(person ? POSE_ALIAS[person.pose] ?? person.pose : undefined, person?.mood, !!person && !insert && !person2 && !crowdSpec && !stage && !move0 && !(person as { ride?: string }).ride && !(person as { path?: unknown }).path && !person.scale);
-  const snowing = weather === "snow" && has("cel_look"), b = useMemo(() => { setCamAngle(0); setWideFrame(false); freshBeat(); setSnowfall(snowing); try { return (SETS[name] ?? suburb)(); } finally { setSnowfall(false); } }, [name, snowing]); setCamAngle(ang);
+  const snowing = weather === "snow" && has("cel_look"), b = useMemo(() => { setCamAngle(0); setWideFrame(false); freshBeat(); setSnowfall(snowing); try { const z = (SETS[name] ?? suburb)(); z.s.userData.site = name; return z; } finally { setSnowfall(false); } }, [name, snowing]); setCamAngle(ang);
   // si el titular nombra algo del sitio, el plano lo enseña (Named.ts)
   const steady = !insert && !stage && (!move0 || move0 === "push") && !vista && !(person as { ride?: string } | null | undefined)?.ride && !(person as { path?: unknown } | null | undefined)?.path && !(person as { dir?: unknown } | null | undefined)?.dir && !["walk", "run"].includes(String(person?.pose));
   // la cámara de ESTE plano, puesta antes de medir: `CAM_ANG` y `WIDE` son del módulo y aquí venían del fotograma anterior, así que dos pestañas podían

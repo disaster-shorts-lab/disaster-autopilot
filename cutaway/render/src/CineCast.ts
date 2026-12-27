@@ -32,7 +32,7 @@ export function cineVertex(v: string) { return v.replace("#include <common>", "#
 #ifdef CINE_FUR
 { fH = (float(gl_InstanceID) + 1.) / FUR_N; vec3 sc = vec3(length(modelMatrix[0].xyz), length(modelMatrix[1].xyz), length(modelMatrix[2].xyz)), dn = (vec3(0., -1., 0.) * mat3(modelMatrix)) / (sc * sc); vec3 pw = position * sc * 24.; vec3 comb = vec3(sin(pw.y * 1.7 + pw.z), sin(pw.z * 1.3 + pw.x * 2.1), sin(pw.x * 1.9 + pw.y)) * .5; transformed += (normal / sc * fH + (dn * .42 + comb / sc * .3) * fH * fH) * FUR_LEN; }
 #endif`); }
-export function cineFragment(f: string) { return f.replace("void main() {", `varying vec2 cK; varying vec3 cO; varying vec3 cON; varying vec2 cU; uniform float cineT;
+export function cineFragment(f: string) { return f.replace("void main() {", `varying vec2 cK; varying vec3 cO; varying vec3 cON; varying vec2 cU; uniform float cineT; uniform float cineDay;
   #ifdef CINE_FUR
   varying float fH;
   #endif
@@ -64,18 +64,19 @@ export const CINE_CAST_GLSL = `
 		else if ( kind < 6.5 ) { float wv = sin( q.x * 460. ) * sin( q.y * 460. ); H = 0.010 * fold + 0.0002 * wv * fine; alb *= ( 0.84 + 0.3 * fold ) * ( 1. + 0.1 * wv * fine ); fuzz = 0.42; rough = 0.95; }
 		else if ( kind < 7.5 ) { rough = 0.32; }
 		else { vec2 f = vec2( q.x * 150. + 5. * cn( q * 26. ), q.y * 34. + 2. * cn( q * 19. + 4. ) ); float st = cf( f ), tuft = cf( q * vec2( 34., 20. ) + 5. ); H = 0.007 * st + 0.008 * tuft; alb *= ( 0.5 + 0.75 * st ) * ( 0.72 + 0.5 * tuft ); alb += 0.02 * st; rough = 0.9; soft = 0.3; fuzz = 0.55; }   // pelo corto: mechones y puntas
-		float bead = 0.; if ( kind > 1.5 && kind < 2.5 || kind > 3.5 && kind < 5.5 || kind < 0.5 && cK.y < -0.5 ) {   // gotas de lluvia: aparecen, resbalan un poco y se van
+		float bead = 0.; if ( cineDay < 0.5 && ( kind > 1.5 && kind < 2.5 || kind > 3.5 && kind < 5.5 || kind < 0.5 && cK.y < -0.5 ) ) {   // gotas de lluvia: aparecen, resbalan un poco y se van
 			for ( int k = 0; k < 2; k ++ ) { float s = k == 0 ? 0.03 : 0.017; vec2 g = q / s + float( k ) * 3.7; vec2 id = floor( g ); float r1 = ch( id + 0.5 ), life = fract( r1 * 7. + cineT * ( 0.1 + 0.12 * r1 ) ), on = step( kind > 1.5 && kind < 2.5 ? 0.86 : 0.72, ch( id + 9. ) ) * smoothstep( 0., 0.12, life ) * smoothstep( 1., 0.75, life ); vec2 c = fract( g ) - vec2( 0.3 + 0.4 * r1, 0.72 - 0.42 * life * life ); c.y *= c.y > 0. ? 0.75 : 1.; float rd = 0.1 + 0.09 * ch( id + 4. ), d = length( c ) / rd; float b = on * ( 1. - smoothstep( 0.7, 1., d ) ); bead = max( bead, b ); H += on * 0.0035 * sqrt( max( 1. - d * d, 0. ) ); } }
 		{ vec3 sx = dFdx( P ), sy = dFdy( P ), r1 = cross( sy, nr ), r2 = cross( nr, sx ); float det = dot( sx, r1 ), lim = 0.6 * length( sx ); vec3 gr = sign( det ) * ( clamp( dFdx( H ), - lim, lim ) * r1 + clamp( dFdy( H ), - lim, lim ) * r2 ); nr = normalize( abs( det ) * nr - gr * 0.85 ); }
-		vec3 upV = normalize( ( viewMatrix * vec4( 0., 1., 0., 0. ) ).xyz ); float up = dot( nr, upV ), rain = smoothstep( 0.1, 0.85, up ) * ( kind > 1.5 && kind < 2.5 ? 0.5 : 0.75 ); alb *= mix( 1., 0.72, rain * step( 0.01, abs( kind - 2. ) ) ); bool cloth = kind < 1.5 || kind > 5.5 && kind < 6.5 || kind > 7.5; rough = mix( rough, cloth ? 0.52 : 0.26, rain * ( kind > 1.5 && kind < 3.5 ? 0.35 : 0.8 ) );   // lo que mira al cielo está mojado
+		vec3 upV = normalize( ( viewMatrix * vec4( 0., 1., 0., 0. ) ).xyz ); float up = dot( nr, upV ), rain = ( 1. - cineDay ) * smoothstep( 0.1, 0.85, up ) * ( kind > 1.5 && kind < 2.5 ? 0.5 : 0.75 ); alb *= mix( 1., 0.72, rain * step( 0.01, abs( kind - 2. ) ) ); bool cloth = kind < 1.5 || kind > 5.5 && kind < 6.5 || kind > 7.5; rough = mix( rough, cloth ? 0.52 : 0.26, rain * ( kind > 1.5 && kind < 3.5 ? 0.35 : 0.8 ) );   // lo que mira al cielo está mojado
 		vec3 dif = vec3( 0. ), spe = vec3( 0. ), sp = mix( vec3( F0 ), alb, metal ); rough = mix( rough, 0.12, bead ); alb *= 1. - 0.12 * bead; float a = max( rough * rough, 0.02 ), face = gl_FrontFacing ? 1. : 0., own = mix( 0.35, cineOwn( P, normal ), face ), nv = max( dot( nr, V ), 0.001 ), fr = pow( 1. - nv, 5. );
 		vec3 bleed = kind > 1.5 && kind < 2.5 ? vec3( 1., 0.34, 0.2 ) : vec3( 1. );
 		#define CINE_L( Ld, Lc, Sh ) { float nl = dot( nr, Ld ), wr = max( ( nl + soft ) / ( 1. + soft ), 0. ), hd = max( nl, 0. ); vec3 w3 = mix( vec3( hd ), vec3( wr ), bleed ) ; dif += Lc * w3 * mix( Sh, 1., 0.0 ); vec3 hv = normalize( Ld + V ); float nh = max( dot( nr, hv ), 0. ), vh = max( dot( V, hv ), 0. ); spe += Lc * hd * Sh * ( sp + ( 1. - sp ) * pow( 1. - vh, 5. ) ) * cggx( nh, a ) / ( 4. * mix( nv, 1., 0.35 ) * mix( hd, 1., 0.35 ) ) * 3.1416; dif += Lc * fuzz * pow( 1. - nv, 3. ) * ( 0.25 + 0.75 * hd ) * Sh; }
-		CINE_L( celKey, vec3( 0.6, 0.5, 0.47 ), mix( 0.16, 1., own ) )
+		CINE_L( celKey, mix( vec3( 0.6, 0.5, 0.47 ), vec3( 0.74, 0.70, 0.64 ), cineDay ), mix( mix( 0.16, 0.3, cineDay ), 1., own ) )
+		if ( cineDay > 0.5 ) { vec3 sd = normalize( ( viewMatrix * vec4( - 0.42, 0.55, - 0.72, 0. ) ).xyz ); CINE_L( sd, vec3( 0.75, 0.62, 0.44 ), 1. ) }   // el sol de la ventana, por detrás
 		#if NUM_POINT_LIGHTS > 0
 			IncidentLight pl;
 			#pragma unroll_loop_start
-			for ( int i = 0; i < NUM_POINT_LIGHTS; i ++ ) { getPointLightInfo( pointLights[ i ], P, pl ); CINE_L( pl.direction, ( pl.color * 1.5 ), 1. ) }
+			for ( int i = 0; i < NUM_POINT_LIGHTS; i ++ ) { getPointLightInfo( pointLights[ i ], P, pl ); CINE_L( pl.direction, ( pl.color * mix( 1.5, 0.05, cineDay ) ), 1. ) }
 			#pragma unroll_loop_end
 		#endif
 		#if NUM_SPOT_LIGHTS > 0
@@ -84,10 +85,11 @@ export const CINE_CAST_GLSL = `
 			for ( int i = 0; i < NUM_SPOT_LIGHTS; i ++ ) { getSpotLightInfo( spotLights[ i ], P, sl ); CINE_L( sl.direction, ( sl.color * 0.4 ), 1. ) }
 			#pragma unroll_loop_end
 		#endif
-		vec3 sky = mix( vec3( 0.13, 0.075, 0.12 ), vec3( 0.15, 0.19, 0.31 ), 0.5 + 0.5 * up ) * mix( 0.6, 1., own );
+		vec3 sky = mix( vec3( 0.13, 0.075, 0.12 ), vec3( 0.15, 0.19, 0.31 ), 0.5 + 0.5 * up ) * mix( 0.6, 1., own ); sky = mix( sky, mix( vec3( 0.34, 0.27, 0.21 ), vec3( 0.40, 0.42, 0.44 ), 0.5 + 0.5 * up ) * mix( 0.7, 1., own ), cineDay );
 		vec3 wr = normalize( inverseTransformDirection( reflect( - V, nr ), viewMatrix ) ); float sh = mix( 26., 2., rough ); vec3 env = mix( vec3( 0.03, 0.025, 0.04 ), vec3( 0.07, 0.09, 0.17 ), smoothstep( -0.1, 0.7, wr.y ) );
 		env += vec3( 1.5, 0.18, 0.75 ) * pow( max( dot( wr, normalize( vec3( - 0.6, 0.35, - 0.35 ) ) ), 0. ), sh ) + vec3( 0.1, 0.85, 1.3 ) * pow( max( dot( wr, normalize( vec3( 0.65, 0.4, - 0.3 ) ) ), 0. ), sh ) + vec3( 1.3, 0.75, 0.3 ) * pow( max( dot( wr, normalize( vec3( - 0.1, 0.75, 0.5 ) ) ), 0. ), sh );
+		env = mix( env, mix( vec3( 0.2, 0.16, 0.12 ), vec3( 0.42, 0.44, 0.46 ), smoothstep( -0.3, 0.6, wr.y ) ) + vec3( 1.6 ) * pow( max( dot( wr, normalize( vec3( - 0.25, 0.4, 0.88 ) ) ), 0. ), sh * 2. ), cineDay );
 		reflectedLight.directDiffuse = alb * ( 1. - 0.6 * metal ) * ( dif + sky ); reflectedLight.directSpecular = min( spe, vec3( cloth ? 0.35 : 0.9 ) ) * smoothstep( 0.02, 0.2, nv ) * face + env * mix( 1., 0.15, rough ) * ( sp + ( 1. - sp ) * fr * ( 1. - rough ) ) * mix( 0.4, 1., own ) * face * ( cloth || kind > 2.5 && kind < 3.5 ? 0.45 : 1. );
 		// el neón que asoma por detrás dibuja el borde: rosa por la izquierda, cian por la derecha
-		{ float e = pow( 1. - max( dot( normal, V ), 0. ), 2.6 ), sx = normal.x; reflectedLight.directDiffuse += e * face * ( kind > 2.5 && kind < 3.5 ? 0.4 : 1. ) * ( alb * 0.7 + 0.16 ) * ( vec3( 1.7, 0.2, 0.85 ) * smoothstep( 0.1, 0.9, - sx ) + vec3( 0.12, 1.0, 1.5 ) * smoothstep( 0.1, 0.9, sx ) ) * 1.25; }
+		{ float e = pow( 1. - max( dot( normal, V ), 0. ), 2.6 ), sx = normal.x; reflectedLight.directDiffuse += e * face * ( kind > 2.5 && kind < 3.5 ? 0.4 : 1. ) * ( alb * 0.7 + 0.16 ) * mix( vec3( 1.7, 0.2, 0.85 ) * smoothstep( 0.1, 0.9, - sx ) + vec3( 0.12, 1.0, 1.5 ) * smoothstep( 0.1, 0.9, sx ), vec3( 0.95, 0.80, 0.55 ) * smoothstep( 0.1, 0.9, - sx ) + vec3( 0.42, 0.46, 0.5 ) * smoothstep( 0.2, 0.95, sx ), cineDay ) * 1.25; }
 	}`;
