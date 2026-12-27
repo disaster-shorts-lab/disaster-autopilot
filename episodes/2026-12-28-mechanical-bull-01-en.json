@@ -706,6 +706,23 @@
         "x": 0.5,
         "pose": "stand",
         "mood": "neutral"
+       }
+      ],
+      "on": "The",
+      "bg": "toon_mbplug",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
        },
        {
         "type": "mascot",
@@ -715,13 +732,11 @@
         "mood": "neutral"
        }
       ],
-      "on": "The",
-      "bg": "toon_mbplug",
+      "on": "She says",
+      "bg": "toon_mbsir",
       "insert": "plano",
       "nudge": false,
-      "marks": [
-       "sir"
-      ]
+      "hit": true
      }
     ]
    },
