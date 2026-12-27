@@ -86,7 +86,7 @@ const top = new THREE.Vector3(0, 0, -1).project(c), v = (y) => new THREE.Vector3
     assert d["free"] == {"x": 0.2, "y": 2.2, "k": 1, "on": True}
     assert d["hid"]["on"] and d["hid"]["x"] < 0.1 and d["v1"] > 1 and d["high"]["on"] and d["high"]["y"] < 3.95, d
     assert d["full"]["on"] is False and d["told"]["on"] is True, d
-    assert 'wholeSigns(b.s, PRE_CAM, shownPiece, named ?? "", heads, INDOOR.has(toonBase(name)))' in src("Toon3D.tsx")
+    assert 'wholeSigns(b.s, PRE_CAM, shownPiece, named ?? "", heads, INDOOR.has(toonBase(name)), ' in src("Toon3D.tsx")
 
 
 @needs_node
@@ -108,7 +108,7 @@ def test_la_llamada_no_lo_encoge():
 @needs_node
 def test_cada_sitio_con_lo_suyo_delante_2():
     d = _node(CLEAN + """const { FO } = MOD, f = (t, i = true) => FO.foreKinds(t, i); console.log(JSON.stringify({ hall: f("stadium concourse: food stands, fans lining up"), cell: f("a prison cell with bars and a bunk bed"), cops: f("police station: front desk, wanted board, holding cell bars"), arena: f("a basketball arena, packed"), kinds: ["cubo", "bandeja"].every((q) => FO.FORE_KINDS.includes(q)) }));""", EXTRA)
-    assert "publico" not in d["hall"] and d["cell"] == ["bandeja", "cubo"] and d["cops"] == ["donuts", "escritorio"] and d["arena"][0] == "publico" and d["kinds"]
+    assert "publico" not in d["hall"] and d["cell"] == ["bandeja", "cubo"] and d["cops"] == ["donuts", "escritorio"] and d["arena"][0] == "balones" and d["kinds"]
 
 
 @needs_node
