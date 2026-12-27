@@ -1,0 +1,18 @@
+{"ts": "2026-12-27T17:58:26", "event": "voice_pauses", "before_s": 65.85, "after_s": 49.07, "removed_s": 16.78, "longest_gap_s": 0.46}
+{"ts": "2026-12-27T17:58:27", "event": "voice_paced", "raw_s": 65.85, "tight_s": 49.07, "tempo": 1.1, "wps": 2.78}
+voz grabada: 44.6 s
+/tmp/f/sheet.jpg
+Revisión: 0 fotogramas · 0 errores · 0 avisos (revisa sheet.jpg: imagen y frase deben cuadrar)
+/tmp/f/hoja.jpg (2304, 1365) 24 de 24 fotogramas
+CÁMARA · 1366 fotogramas · quieta el 8.4 % (lo más largo, 1.83 s en 36.0 s) · se mueve 1.45 px por fotograma
+CUERPOS · 0 contactos
+CARAS · 0
+SALE O ENTRA DE GOLPE · 0
+SE NOMBRA Y NO SE VE · 0
+LETREROS CORTADOS · 6
+  15.4 s (462) «CONDITIONS»: 14 % fuera, 0.8 s «Now»
+  18.2 s (546) «CONDITIONS»: 21 % fuera, 2.0 s «accept»
+  23.0 s (690) «CONDITIONS»: 25 % fuera, 1.0 s «wife»
+  26.4 s (792) «CONDITIONS»: 20 % fuera, 2.0 s «So»
+  28.4 s (852) «CONDITIONS»: 52 % fuera, 1.6 s «Everybody»
+  28.4 s (852) «TERMS»: 50 % fuera, 1.6 s «Everybody»
