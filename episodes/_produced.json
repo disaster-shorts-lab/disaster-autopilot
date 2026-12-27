@@ -2705,7 +2705,7 @@
       "id": "2026-12-27-the-roommate-girlfriend-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "published",
       "render_run": 52102012664,
       "render": {
         "qa": "passed",
@@ -2723,7 +2723,18 @@
         ],
         "youtube_via": "direct",
         "due_at": "2026-12-27T20:28:42.000Z",
-        "publish_run": 52107271275
+        "publish_run": 52107271275,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent",
+          "youtube": "direct"
+        },
+        "confirm_tries": 1,
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhdyZd_B_9X/",
+          "tiktok": "https://tiktok.com/@mayday.atlas/video/7724083533718752551",
+          "youtube": "https://youtube.com/shorts/JBB75QWv1BY"
+        }
       },
       "note": "Producción automática (GitHub) 21:30. QA superado (49.63 s, -14.0 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (direct)"
     },
