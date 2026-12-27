@@ -1,0 +1,78 @@
+{
+ "episode_id": "2026-12-28-wrong-car-01-en",
+ "title": "What If You Got In The Wrong Car?",
+ "format": "humor",
+ "exp": {
+  "format": "spiral"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "You got in the wrong car. There's a whole family in here."
+  },
+  {
+   "id": "s2",
+   "narration": "You're gonna say something. Then Dad goes, everybody in? And he drives.",
+   "says": [
+    {
+     "who": "dad",
+     "text": "everybody in?"
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "narration": "You were gonna say something. That was four states ago."
+  },
+  {
+   "id": "s4",
+   "narration": "Mom hands out sandwiches. Yours says Kevin. So now you're Kevin."
+  },
+  {
+   "id": "s5",
+   "narration": "They sing. You know the harmony. Dad looks in the mirror. He's crying."
+  },
+  {
+   "id": "s6",
+   "narration": "At the motel, you get the top bunk. You're forty-three. Best day of your life."
+  },
+  {
+   "id": "s7",
+   "narration": "Then Mom counts the kids. One. Two. Three. Four. Five. She counts again.",
+   "says": [
+    {
+     "who": "mom",
+     "text": "One. Two. Three. Four. Five."
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "narration": "You look at the guy next to you. He has a beard, too."
+  },
+  {
+   "id": "s9",
+   "narration": "He got in the wrong car in 2019. He whispers, don't say anything. The snacks are really good.",
+   "says": [
+    {
+     "who": "brother",
+     "text": "don't say anything. The snacks are really good."
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "narration": "Mom goes, five. Sounds right.",
+   "says": [
+    {
+     "who": "mom",
+     "text": "five. Sounds right."
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "narration": "And back at the curb, your real ride pulls up. Some other guy gets in. He looks around. He's gonna say something, and"
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "episode_id": "2026-12-28-click-agree-01-en",
+ "title": "What If You Just Clicked Agree?",
+ "format": "humor",
+ "exp": {
+  "format": "spiral"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "You clicked I agree. You didn't read it."
+  },
+  {
+   "id": "s2",
+   "narration": "Page four. You agreed to a horse. They deliver two. Terms. And Conditions."
+  },
+  {
+   "id": "s3",
+   "narration": "You call to cancel. They say, just click I agree. You click it. Now you're in the Navy.",
+   "says": [
+    {
+     "who": "cashier",
+     "text": "just click I agree."
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "narration": "On the ship, your phone says, accept all cookies? You accept. The ship sinks."
+  },
+  {
+   "id": "s5",
+   "narration": "Page sixty. You have a wife. She didn't read it, either."
+  },
+  {
+   "id": "s6",
+   "narration": "So you go to court. The judge says, did you read it? Everybody looks at the floor. The judge looks at the floor.",
+   "says": [
+    {
+     "who": "boss",
+     "text": "did you read it?"
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "narration": "They find the one man who did. He's on the last page. He's crying. He says, it's beautiful.",
+   "says": [
+    {
+     "who": "dad",
+     "text": "it's beautiful."
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "narration": "Then your phone buzzes. We've updated our terms. The horses shake their heads. You look at the button, and"
+  }
+ ]
+}

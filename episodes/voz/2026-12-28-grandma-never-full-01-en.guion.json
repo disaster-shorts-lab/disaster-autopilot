@@ -1,0 +1,94 @@
+{
+ "episode_id": "2026-12-28-grandma-never-full-01-en",
+ "title": "At Your Grandma's House, You're Never Full",
+ "format": "humor",
+ "exp": {
+  "format": "spiral"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "You walk into Grandma's house. You just ate."
+  },
+  {
+   "id": "s2",
+   "narration": "She says, you're skin and bones. You haven't seen your feet since March.",
+   "says": [
+    {
+     "who": "grandma",
+     "text": "you're skin and bones."
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "narration": "She makes you a little plate. It comes in a wheelbarrow."
+  },
+  {
+   "id": "s4",
+   "narration": "You finish it. Big mistake. Now she knows you like it."
+  },
+  {
+   "id": "s5",
+   "narration": "So you say it. Grandma, I'm full. The clock stops. Grandpa drops his fork."
+  },
+  {
+   "id": "s6",
+   "narration": "She calls the doctor. The doctor says, how many meatballs? You say, nineteen. The doctor says, he's starving.",
+   "says": [
+    {
+     "who": "doctor",
+     "text": "how many meatballs?"
+    },
+    {
+     "who": "doctor",
+     "text": "he's starving."
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "narration": "You try to leave. You don't fit through the door."
+  },
+  {
+   "id": "s8",
+   "narration": "So the fire department comes to cut you out. She says, look at you boys. You're so thin.",
+   "says": [
+    {
+     "who": "grandma",
+     "text": "look at you boys. You're so thin."
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "narration": "Now they're all at the table. The truck is at the table."
+  },
+  {
+   "id": "s10",
+   "narration": "You slip a meatball to the dog. He puts his paw up. He can't. He has a family."
+  },
+  {
+   "id": "s11",
+   "narration": "Finally, she falls asleep. You roll out the back. You're free."
+  },
+  {
+   "id": "s12",
+   "narration": "There's foil on your lap. It's warm. It says, for the road."
+  },
+  {
+   "id": "s13",
+   "narration": "The road is nine feet long. You live next door. With your other grandma."
+  },
+  {
+   "id": "s14",
+   "narration": "She says, you look hungry. So",
+   "says": [
+    {
+     "who": "grandma",
+     "text": "you look hungry."
+    }
+   ]
+  }
+ ]
+}

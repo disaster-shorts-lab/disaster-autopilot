@@ -1,0 +1,90 @@
+{
+ "episode_id": "2026-12-28-dad-asleep-tv-01-en",
+ "title": "Every Dad Asleep In Front Of The TV",
+ "format": "humor",
+ "exp": {
+  "format": "spiral"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "This is your dad. He's asleep."
+  },
+  {
+   "id": "s2",
+   "narration": "The TV is on. It's a show about boats. He doesn't have a boat."
+  },
+  {
+   "id": "s3",
+   "narration": "You touch the remote. He says, I was watching that.",
+   "says": [
+    {
+     "who": "dad",
+     "text": "I was watching that."
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "narration": "He's snoring. You turn it down. One. I was watching that.",
+   "says": [
+    {
+     "who": "dad",
+     "text": "I was watching that."
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "narration": "So you wait until Thursday. You use a fishing pole. I was watching that.",
+   "says": [
+    {
+     "who": "dad",
+     "text": "I was watching that."
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "narration": "Mom calls a doctor. She shines a light in his eye. Dad says, you're blocking the boat.",
+   "says": [
+    {
+     "who": "dad",
+     "text": "you're blocking the boat."
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "narration": "So you take the whole TV. He watches the wall. He says, ooh. Nice boat.",
+   "says": [
+    {
+     "who": "dad",
+     "text": "ooh. Nice boat."
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "narration": "Scientists ask him how the show ends. He knows. It hasn't aired yet."
+  },
+  {
+   "id": "s9",
+   "narration": "Then one day, he gets up. He says, I was just resting my eyes.",
+   "says": [
+    {
+     "who": "dad",
+     "text": "I was just resting my eyes."
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "narration": "He goes to bed. The chair is yours. It's warm. You put your feet up. Just for a second."
+  },
+  {
+   "id": "s11",
+   "narration": "Thirty years later, a kid touches the remote. You say, I was watching that. And his mom goes, shh."
+  }
+ ]
+}

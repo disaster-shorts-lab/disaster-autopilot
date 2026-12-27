@@ -1,0 +1,80 @@
+{
+ "episode_id": "2026-12-28-called-in-sick-01-en",
+ "title": "POV: You Called In Sick From The Beach",
+ "format": "humor",
+ "exp": {
+  "format": "spiral"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "You called in sick. You're at the beach."
+  },
+  {
+   "id": "s2",
+   "narration": "Your boss says, how bad is it? You cough. A seagull coughs, too.",
+   "says": [
+    {
+     "who": "boss",
+     "text": "how bad is it?"
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "narration": "He says, is that a seagull? You say, that's my nurse.",
+   "says": [
+    {
+     "who": "boss",
+     "text": "is that a seagull?"
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "narration": "He says, I'm bringing you soup. Which hospital?",
+   "says": [
+    {
+     "who": "boss",
+     "text": "I'm bringing you soup. Which hospital?"
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "narration": "So you get nine kids with buckets, and you build a hospital. Out of sand."
+  },
+  {
+   "id": "s6",
+   "narration": "It works too well. Now there's a line. There's a guy with a crab on his nose."
+  },
+  {
+   "id": "s7",
+   "narration": "You operate with a tiny shovel. He lives."
+  },
+  {
+   "id": "s8",
+   "narration": "Now you're on the news. Doctor of the Year. Live. In flip-flops."
+  },
+  {
+   "id": "s9",
+   "narration": "Your boss is watching. He's holding the soup. He walks in. You lie down, real fast. He touches the wall. It's wet."
+  },
+  {
+   "id": "s10",
+   "narration": "Then the tide comes in. And there goes the hospital."
+  },
+  {
+   "id": "s11",
+   "narration": "Now you're in a bed. In the ocean. And he's standing there. In swim trunks. He coughs."
+  },
+  {
+   "id": "s12",
+   "narration": "And behind him, the CEO goes by on a surfboard."
+  },
+  {
+   "id": "s13",
+   "narration": "So on Monday, nobody says a word. And on Tuesday,"
+  }
+ ]
+}
