@@ -5,8 +5,9 @@ name: Lanzar el lote del día (voz nueva a las 09:00)
 # una vez y encima del commit aprobado, y lanza la producción de cada uno. Las pruebas, una por minuto; los de YouTube, cada 8 min (publican
 # en fila: el cupo de YouTube se mira uno a uno). Las pasadas siguientes repasan: lo que no quedó programado y aún llega a su hora se vuelve
 # a lanzar (como mucho 2 veces más). Sin lote para hoy no hace nada. La lógica, en cutaway/engine/lote.py.
-# 28-12-2026: GitHub arrancaba estos horarios hasta seis horas tarde (el de las 09:03, a las 15:46). Ahora se cita de madrugada y el que
-# llegue antes de las nueve espera dentro.
+# 28-12-2026: GitHub arrancaba estos horarios hasta ocho horas tarde (el de las 09:03, a las 15:46). Ahora la primera pasada que vea el lote,
+# aunque sea la víspera, espera dentro hasta las 09:01; un trabajo dura seis horas como mucho, así que se releva a sí mismo las veces que haga
+# falta. Al dejar listo el lote la víspera se lanza a mano: gh workflow run lanzar-lote.yml --ref main
 on:
   schedule:
     - cron: "13 0 * * *"
@@ -50,6 +51,13 @@ jobs:
       - name: Esperar a la voz nueva
         id: hoy
         run: python3 -m cutaway.engine.lote espera
+      - name: Relevo (aún falta para las 09:01)
+        if: steps.hoy.outputs.relevo == 'si'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          F="$(basename "${GITHUB_WORKFLOW_REF%@*}")"
+          for k in 1 2 3 4 5; do gh api -X POST "repos/${{ github.repository }}/actions/workflows/$F/dispatches" -f ref=main && exit 0; sleep 30; done; exit 1
       - name: Lo último de main (mientras se esperaba puede haber cambiado)
         if: steps.hoy.outputs.hoy == 'si'
         run: git fetch -q --depth 1 origin main && git reset -q --hard FETCH_HEAD

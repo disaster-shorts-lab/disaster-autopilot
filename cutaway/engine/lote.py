@@ -1,9 +1,9 @@
 """EL LOTE DEL DÍA (24-12-2026: «prefiero que los hagas todos de una y los programes todos de una»; con las voces dentro desde el 28-12-2026).
 Los guiones se dejan revisados la víspera en `episodes/_lote.json` (`date`, `launched`, `items: [{episode, slot, sha, key}]`). A las 09:01 de Madrid, con el cupo nuevo, `lanzar-lote.yml`:
-  espera   si hay lote para hoy y le falta alguna voz buena, espera a las 09:01 (GitHub arranca sus horarios hasta seis horas tarde: se citan de madrugada y el que llegue antes, aguarda)
+  espera   si al lote de hoy (o al de mañana) le falta alguna voz buena, espera a las 09:01, por relevos si falta mucho (GitHub arranca sus horarios hasta ocho horas tarde: no se cuenta con ellos)
   voces    graba de una vez las que faltan, encima del commit aprobado (un personaje que sale en tres vídeos, una sola toma), con la clave que le toca a cada vídeo
   guarda   las deja en una rama `lote/<día>` cuyo padre es ese commit y apunta el commit nuevo en el lote: lo que otra sesión haya subido a main después no toca los gráficos aprobados
-  plan     qué se lanza: lo que no está programado y aún llega a su hora (como mucho dos reintentos)
+  plan     qué se lanza, vídeo a vídeo: lo que no está programado ni en marcha y aún llega a su hora (como mucho tres veces; `veces` en el lote)
 Solo librería estándar: `espera` y `plan` corren en una máquina recién encendida.   python -m cutaway.engine.lote espera|voces [clave]|guarda|plan"""
 from __future__ import annotations
 
@@ -69,13 +69,15 @@ def mute(L: dict, root: Path = ROOT) -> list[dict]:
 
 
 def wait_s(L: dict, now: datetime, missing: int) -> float | None:
-    """Segundos que faltan para grabar; 0 = ya (o no falta ninguna voz); None = hoy no hay lote, o falta tanto que lo hará la pasada siguiente."""
-    if L.get("date") != day(now) or not L.get("items"):
+    """Segundos que faltan para grabar; 0 = ya (o es su día y no falta ninguna voz); None = no hay lote para hoy ni para mañana."""
+    if not L.get("items") or not L.get("date"):
         return None
-    if not missing or os.environ.get("LOTE_FECHA"):
-        return 0.0
-    s = max(0.0, (now.replace(hour=VOICE_AT[0], minute=VOICE_AT[1], second=0, microsecond=0) - now).total_seconds())
-    return s if s <= MAX_WAIT else None
+    if os.environ.get("LOTE_FECHA"):
+        return 0.0 if L["date"] == day(now) else None
+    at = datetime.strptime(L["date"], "%Y-%m-%d").replace(hour=VOICE_AT[0], minute=VOICE_AT[1], tzinfo=MADRID); left = (at - now).total_seconds()
+    if L["date"] < day(now) or left > 26 * 3600 or (not missing and L["date"] != day(now)):
+        return None
+    return max(0.0, left) if missing else 0.0
 
 
 def put(**kv) -> None:
@@ -168,21 +170,25 @@ def plan() -> int:
     now, L = now_(), load(); todo: list[dict] = []
     if L.get("date") != day(now) or os.environ.get("LOTE_SOLO_VOCES") == "si":
         print("no hay nada que lanzar hoy" if L.get("date") != day(now) else "solo las voces"); put(n=0); return 0
-    if not L.get("launched"):
-        todo = [it for it in L["items"] if it.get("sha")]; L["launched"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
-    else:
-        runs = json.loads(api(f"repos/{repo}/actions/workflows/{flow}/runs?per_page=50&created=%3E%3D{since(L)}").stdout or "{}").get("workflow_runs", [])
-        if any(r["status"] != "completed" for r in runs):
-            print("aún hay producciones en marcha"); put(n=0); return 0
-        ok = done()   # 25-12-2026: lo apuntado como programado tampoco se repite, aunque se perdiera su published.json
-        for it in L["items"]:
-            i, left = rid(it), due(it, L["date"]) - now
-            made = i in ok or api(f"repos/{repo}/contents/cutaway_out/{i}/published.json?ref=renders").returncode == 0
-            if not made and it.get("sha") and left > timedelta(minutes=8) and ready(i, it["sha"]):
-                todo.append({**it, "solo": "si"}); print(i, "ya está hecho: solo se programa"); continue
-            if made or not it.get("sha") or it.get("retries", 0) >= 2 or left < LAST_CALL:
-                print(i, "programado" if made else "no se relanza"); continue
-            it["retries"] = it.get("retries", 0) + 1; todo.append(it)
+    runs = json.loads(api(f"repos/{repo}/actions/workflows/{flow}/runs?per_page=50&created=%3E%3D{since(L)}").stdout or "{}").get("workflow_runs", []) if L.get("launched") else []
+    live = [str(r.get("display_title") or "") for r in runs if r["status"] != "completed"]
+    if any("episodes/" not in t for t in live):   # sin nombre no se sabe de quién es
+        print("aún hay producciones en marcha"); put(n=0); return 0
+    ok = done()   # 25-12-2026: lo apuntado como programado tampoco se repite, aunque se perdiera su published.json
+    for it in L["items"]:
+        i, left, n = rid(it), due(it, L["date"]) - now, it.get("veces", 0)
+        if not it.get("sha"):
+            print(i, "sin commit aprobado"); continue
+        if any(f"{i}.json" in t for t in live):
+            print(i, "en marcha"); continue
+        if i in ok or api(f"repos/{repo}/contents/cutaway_out/{i}/published.json?ref=renders").returncode == 0:
+            print(i, "programado"); continue
+        if n and left > timedelta(minutes=8) and ready(i, it["sha"]):
+            todo.append({**it, "solo": "si"}); print(i, "ya está hecho: solo se programa"); continue
+        if n > 2 or left < LAST_CALL:
+            print(i, "no se relanza"); continue
+        it["veces"] = n + 1; todo.append(it)
+    L["launched"] = L.get("launched") or datetime.now(timezone.utc).isoformat(timespec="seconds")
     todo.sort(key=lambda it: due(it, L["date"]))
     (ROOT / "episodes" / "_lote.json").write_text(json.dumps(L, indent=1) + "\n", encoding="utf-8"); Path("/tmp/todo.json").write_text(json.dumps(todo), encoding="utf-8")
     put(n=len(todo)); print("a lanzar:", [t["episode"] for t in todo]); return 0
@@ -193,10 +199,12 @@ def main(argv: list[str]) -> int:
     if cmd == "espera":
         now, L = now_(), load(); m = len(mute(L)); s = wait_s(L, now, m)
         if s is None:
-            print("hoy no hay lote, o aún es muy pronto"); put(hoy="no", voces=0); return 0
+            print("no hay lote para hoy, ni voces que grabar mañana"); put(hoy="no", voces=0, relevo="no"); return 0
         if s:
-            print(f"faltan {m} voces: espero {s / 60:.0f} min, a las 09:01", flush=True); time.sleep(s)
-        put(hoy="si", voces=m); return 0
+            print(f"faltan {m} voces: espero {min(s, MAX_WAIT) / 60:.0f} de {s / 60:.0f} min hasta las 09:01", flush=True); time.sleep(min(s, MAX_WAIT))
+        if s > MAX_WAIT:   # un trabajo no dura tanto: esta pasada se acaba y deja otra esperando
+            put(hoy="no", voces=0, relevo="si"); return 0
+        put(hoy="si", voces=m, relevo="no"); return 0
     if cmd == "voces":
         return record(argv[1] if len(argv) > 1 else "")
     if cmd == "guarda":

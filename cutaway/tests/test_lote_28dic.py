@@ -38,7 +38,16 @@ def test_solo_espera_si_hay_lote_y_falta_alguna_voz(canal):
     L, at = lote.load(), lambda h, m=0, d=28: datetime(2026, 12, d, h, m, tzinfo=lote.MADRID)
     assert [lote.rid(i)[11] for i in lote.mute(L)] == ["b", "c", "d"]   # la de «a» ya está programada; la de «b», grabada con el modelo de reserva, cuenta como que falta
     assert lote.wait_s(L, at(6), 3) == 3 * 3600 + 60 and lote.wait_s(L, at(9, 30), 3) == 0 and lote.wait_s(L, at(6), 0) == 0
-    assert lote.wait_s(L, at(2), 3) is None and lote.wait_s(L, at(6, d=27), 3) is None and lote.wait_s({}, at(9), 0) is None
+    assert lote.wait_s(L, at(21, d=27), 3) == 12 * 3600 + 60 and lote.wait_s(L, at(21, d=27), 0) is None   # la víspera también espera, si falta alguna voz
+    assert lote.wait_s(L, at(6, d=27), 3) is None and lote.wait_s(L, at(9, d=29), 3) is None and lote.wait_s({}, at(9), 0) is None
+
+
+def test_se_releva_si_falta_mucho(canal, monkeypatch, capsys):
+    slept = []; monkeypatch.setattr(lote.time, "sleep", slept.append)
+    monkeypatch.setattr(lote, "now_", lambda: datetime(2026, 12, 27, 21, 0, tzinfo=lote.MADRID)); lote.main(["espera"]); out = capsys.readouterr().out
+    assert slept == [lote.MAX_WAIT] and "relevo=si" in out and "hoy=no" in out
+    monkeypatch.setattr(lote, "now_", lambda: datetime(2026, 12, 28, 8, 1, tzinfo=lote.MADRID)); lote.main(["espera"]); out = capsys.readouterr().out
+    assert slept[1:] == [3600] and "relevo=no" in out and "hoy=si" in out and "voces=3" in out
 
 
 def test_las_voces_van_encima_del_commit_aprobado(canal, monkeypatch):
@@ -68,17 +77,20 @@ def test_sin_cupo_vuelve_la_voz_de_reserva(canal, monkeypatch):
     assert (w / "episodes" / "voz" / "2026-12-28-b-01-en.wav").read_bytes() == b"gemini-lite" and {i["sha"] for i in lote.load()["items"]} == {sha}
 
 
-def test_que_se_lanza(canal, monkeypatch, tmp_path):
-    root, top, sha = canal; monkeypatch.setenv("REPO", "x/y"); monkeypatch.setattr(lote, "now_", lambda: datetime(2026, 12, 28, 9, 20, tzinfo=lote.MADRID)); real = subprocess.run
+@pytest.mark.parametrize("titles, want", [([], "cbd"), (["episodes/2026-12-28-c-01-en.json · 13:00"], "bd"), (["Producción automática"], "")])
+def test_que_se_lanza(canal, monkeypatch, titles, want):
+    """Lo que ya está programado o en marcha no se repite; una ejecución sin nombre (de antes del 28-12) para la pasada entera."""
+    root, top, sha = canal; monkeypatch.setenv("REPO", "x/y"); monkeypatch.setattr(lote, "now_", lambda: datetime(2026, 12, 28, 9, 20, tzinfo=lote.MADRID)); real = subprocess.run; Path("/tmp/todo.json").unlink(missing_ok=True)
 
     def run(cmd, *a, **k):
         if cmd[0] != "gh":
             return real(cmd, *a, **k)
         if "runs?" in cmd[2]:
-            assert "2026-12-27T15:20:00Z" in cmd[2] and ("motor-auto-produce.yml" in cmd[2]) == (root != top); return subprocess.CompletedProcess(cmd, 0, json.dumps({"workflow_runs": [{"status": "completed"}]}), "")
+            assert "2026-12-27T15:20:00Z" in cmd[2] and ("motor-auto-produce.yml" in cmd[2]) == (root != top)
+            return subprocess.CompletedProcess(cmd, 0, json.dumps({"workflow_runs": [{"status": "completed", "display_title": "x"}, *({"status": "in_progress", "display_title": t} for t in titles)]}), "")
         return subprocess.CompletedProcess(cmd, 1, "", "404")
-    monkeypatch.setattr(lote.subprocess, "run", run); lote.plan(); todo = json.loads(Path("/tmp/todo.json").read_text())
-    assert [lote.rid(i)[11] for i in todo] == ["c", "b", "d"] and all(i["retries"] == 1 for i in todo)   # por orden de salida; las 00:00, al final
+    monkeypatch.setattr(lote.subprocess, "run", run); lote.plan(); todo = json.loads(Path("/tmp/todo.json").read_text()) if want else []
+    assert "".join(lote.rid(i)[11] for i in todo) == want and all(i["veces"] == 1 for i in todo) and (want or not Path("/tmp/todo.json").exists())   # por orden de salida; las 00:00, al final
 
 
 def test_un_lanzado_a_mano_no_rompe_la_pasada():
@@ -91,4 +103,5 @@ def test_el_flujo_usa_todos_los_pasos():
     if wf is None:
         pytest.skip("sin flujos")
     s = wf.read_text(encoding="utf-8"); assert all(f"cutaway.engine.lote {c}" in s for c in ("espera", "voces pruebas", "guarda", "plan")) and s.index("lote voces pruebas") < s.index("lote guarda") < s.index("lote plan")
-    assert "GEMINI_API_KEY_PRUEBAS" in s and 'cron: "13 0 * * *"' in s
+    assert "GEMINI_API_KEY_PRUEBAS" in s and 'cron: "13 0 * * *"' in s and "relevo == 'si'" in s and "GITHUB_WORKFLOW_REF" in s
+    p = wf.with_name(wf.name.replace("lanzar-lote", "auto-produce")).read_text(encoding="utf-8"); assert 'run-name: "${{ inputs.episode }}' in p   # así se sabe de qué vídeo es cada ejecución
