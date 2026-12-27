@@ -1,0 +1,19 @@
+{"ts": "2026-12-27T11:29:55", "event": "episode_valid", "episode": "2026-12-27-one-trip-01-en", "scenes": 12, "words": 114}
+{"ts": "2026-12-27T11:29:55", "event": "voice_models_available", "models": ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]}
+{"ts": "2026-12-27T11:30:26", "event": "voice_take", "who": "main", "lines": 3, "match": 0.972, "ok": true}
+{"ts": "2026-12-27T11:30:33", "event": "voice_dialogue", "turns": 5, "voices": {"secondary": "Iapetus", "girlfriend": "Aoede"}, "secondary_voice": "Iapetus"}
+{"ts": "2026-12-27T11:30:33", "event": "voice_done", "engine": "gemini-3.8-flash-tts", "reused": false}
+{"ts": "2026-12-27T11:30:33", "event": "voice_pauses", "before_s": 63.47, "after_s": 38.67, "removed_s": 24.8, "longest_gap_s": 0.46}
+{"ts": "2026-12-27T11:30:33", "event": "voice_paced", "raw_s": 63.47, "tight_s": 38.67, "tempo": 1.0, "wps": 2.95}
+{"ts": "2026-12-27T11:30:38", "event": "subtitles_forced", "match": 0.974, "words": 114}
+{"ts": "2026-12-27T11:30:38", "event": "voice_acted", "duration_s": 38.96}
+{"ts": "2026-12-27T11:30:38", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-27T11:30:38", "event": "timeline", "method": "forced", "duration_s": 40.93, "cuts": [4.07, 7.9, 9.9, 13.67, 16.87, 20.93, 24.33, 27.9, 32.67, 34.63, 38.4]}
+{"ts": "2026-12-27T11:30:39", "event": "mouth", "shapes": 14, "accents": 36}
+{"ts": "2026-12-27T11:30:41", "event": "comedy_music", "ok": true, "tunes": [[0.0, "heroe"]], "stings": [[26.85, "tada"], [40.18333333333333, "boton"]]}
+{"ts": "2026-12-27T11:30:41", "event": "sfx_done", "cam_sfx": true, "punch_sfx": false}
+{"ts": "2026-12-27T11:52:16", "event": "parts_joined", "parts": 4, "redone": [], "ok": true, "seconds": 1.2}
+{"ts": "2026-12-27T11:54:15", "event": "rehearsal", "seconds": 119.8, "jumps": 0, "bodies": 0, "pops": 0, "still_pct": 4.7}
+{"ts": "2026-12-27T11:56:59", "event": "repair", "checked": 20, "fixed": [], "seconds": 283.1}
+{"ts": "2026-12-27T11:57:25", "event": "mixdown", "master_lufs": -14.0, "clear": {"words": 112, "covered": 3, "worst_db": 4.9, "now_db": 7.0}, "far": [], "echo": []}
+{"ts": "2026-12-27T11:59:50", "event": "qa", "passed": true, "problems": [], "warnings": ["color: quemado % 28 (bien: 0–24) de 27.0 a 28.0 s", "color: color 12 (bien: 12–99) de 23.5 a 24.5 s"], "motion": {"any_moving_pct": 95.2, "local_moving_pct": 95.1, "dead_pct": 4.8, "longest_dead_s": 0.47, "moving_area_pct": 15.3, "composition_change_s": 2.04, "hard_cuts": 10}, "color": {"claridad": 65.5, "contraste": 23.0, "negro %": 0.3, "quemado %": 4.7, "color": 29.4, "sombra": 14.4}, "duration_s": 40.93, "lufs": -14.1, "size_mb": 31.9, "flashes": [], "redrawn": []}
