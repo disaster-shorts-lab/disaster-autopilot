@@ -1,0 +1,106 @@
+{
+  "episode_id": "2026-12-27-the-cookout-01-en",
+  "title": "What If You're the Only White Guy at the Cookout?",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.992,
+  "duration_s": 45.73,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 6.13
+    },
+    {
+      "id": "s2",
+      "start_s": 6.13,
+      "seconds": 4.3
+    },
+    {
+      "id": "s3",
+      "start_s": 10.43,
+      "seconds": 5.1
+    },
+    {
+      "id": "s4",
+      "start_s": 15.53,
+      "seconds": 4.33
+    },
+    {
+      "id": "s5",
+      "start_s": 19.87,
+      "seconds": 4.63
+    },
+    {
+      "id": "s6",
+      "start_s": 24.5,
+      "seconds": 4.67
+    },
+    {
+      "id": "s7",
+      "start_s": 29.17,
+      "seconds": 5.8
+    },
+    {
+      "id": "s8",
+      "start_s": 34.97,
+      "seconds": 5.53
+    },
+    {
+      "id": "s9",
+      "start_s": 40.5,
+      "seconds": 2.5
+    },
+    {
+      "id": "s10",
+      "start_s": 43.0,
+      "seconds": 2.73
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 0.5,
+  "qa": {
+    "passed": false,
+    "problems": [
+      "fotogramas rotos (imagen repetida en bandas): 2, p. ej. [874, 875]",
+      "movimiento: tramo quieto más largo s = 1.03 (objetivo <= 0.9)",
+      "plano vacío en s5 (24.2 s): 54% de la pantalla es pared o suelo liso"
+    ],
+    "warnings": [
+      "movimiento: cortes secos = 13 (objetivo <= 12)"
+    ],
+    "motion": {
+      "any_moving_pct": 89.1,
+      "local_moving_pct": 88.5,
+      "dead_pct": 10.9,
+      "longest_dead_s": 1.03,
+      "moving_area_pct": 15.5,
+      "composition_change_s": 1.38,
+      "hard_cuts": 13
+    },
+    "color": {
+      "claridad": 57.8,
+      "contraste": 20.8,
+      "negro %": 1.5,
+      "quemado %": 0.2,
+      "color": 27.1,
+      "sombra": 17.1
+    },
+    "duration_s": 45.73,
+    "lufs": -14.1,
+    "size_mb": 43.4,
+    "flashes": [],
+    "redrawn": []
+  },
+  "commit": "46d4877a565a0912cd7d848596956a2f8224b296",
+  "audio_sync": {
+    "cuts": 9,
+    "on_beat_pct": 77.8,
+    "median_offset_ms": 61
+  }
+}
