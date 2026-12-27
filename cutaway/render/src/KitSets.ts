@@ -166,7 +166,7 @@ function lightDarkRoom(A: O, k: O, p: KitPlace, z0: number, hx: number) {
   for (const x of xs) {
     const pl = new THREE.PointLight(0xffd9a0, 5 * dark, 10, 1.4); pl.position.set(x, y - 0.3, z0 + 1.6); k.s.add(pl);
     if (has("cel_look") && HOME_CEIL.test(p.desc ?? "") && !NOT_HOME.test(p.desc ?? "")) continue;   // en una casa cuelga su plafón (homeCeiling), no tres lámparas de taller; la luz, igual
-    const g = k.group(x, y, z0 + 1.6); g.userData.air = true; g.name = "lámpara";
+    const g = k.group(x, y, z0 + 1.6); g.userData.air = true; g.userData.loose = true; g.name = "lámpara";
     k.cyl(0.012, 0.012, Math.max(0.05, ceil - y), 0x2a2a30, 0, (ceil - y) / 2, 0, g, 6);
     k.cyl(0.05, 0.26, 0.2, 0x2a2a30, 0, -0.05, 0, g, 16);
     const bulb = k.ball(0.07, 0xfff2c8, 0, -0.16, 0, g); bulb.material = A.T(0xfff2c8, 1.0);
@@ -1069,7 +1069,7 @@ export const PROPS: Record<string, PropFn> = {
     const b = k.group(x + (o.dx ?? 0), o.y ?? 4.3, z - 0.5); b.userData.air = true; const cols = [0xff4a6a, 0xffd23a, 0x4ad6ff, 0x8aff6a];
     for (let i = 0; i < 28; i++) { const a = (i / 14) * Math.PI * 2, rr = i < 14 ? 1.2 : 0.65; k.ball(0.07, cols[i % 4], Math.cos(a) * rr, Math.sin(a) * rr, 0, b).material = A.T(cols[i % 4], 0.95); }
     k.ups.push((t: number) => { const p = (t * 0.7) % 1; b.scale.setScalar(0.35 + 0.75 * Math.min(1, p * 2.2)); b.visible = p < 0.92; }); void o; },
-  heart(A, k, x, z, ry, o) { const g = k.group(x, o.y ?? 3.2, z); g.userData.air = true; g.rotation.y = ry; const h = k.mesh(PC.heartGeo(), 0xff2f62, 0, 0, 0, 0.03, g); h.material = A.T(0xff2f62, 0.3); const s = k.ball(0.055, 0xffffff, -0.2, 0.17, 0.13, g); s.scale.set(1.3, 0.8, 0.5); s.rotation.z = 0.7;
+  heart(A, k, x, z, ry, o) { const g = k.group(x, o.y ?? 3.2, z); g.userData.air = true; g.userData.loose = true; g.rotation.y = ry; const h = k.mesh(PC.heartGeo(), 0xff2f62, 0, 0, 0, 0.03, g); h.material = A.T(0xff2f62, 0.3); const s = k.ball(0.055, 0xffffff, -0.2, 0.17, 0.13, g); s.scale.set(1.3, 0.8, 0.5); s.rotation.z = 0.7;
     k.ups.push((t: number) => { g.scale.setScalar((o.s ?? 1) * (1 + 0.12 * Math.sin(t * 6))); }); },
   // ---- muebles
   table(A, k, x, z, ry, o) { PM.table(k, G(k, x, z, ry, "table"), o.w ?? 1.4, o.d ?? 0.8, o.h ?? 0.75, C(o, "c", 0xc89a62)); void A; },
@@ -1357,7 +1357,7 @@ export const PROPS: Record<string, PropFn> = {
   booth(A, k, x, z, ry, o) { PM.booth(k, G(k, x, z, ry, "booth"), C(o, "c", 0xd6262e)); void A; },
   pizza_oven(A, k, x, z, ry, o) { PZ.pizzaOven(A, k, glows(G(k, x, z, ry, "oven"), 1.7, 1, 0.5), seedAt(x, z)); void o; },
   menu_board(A, k, x, z, ry, o) { const L = (o.text ? (Array.isArray(o.text) ? o.text : [o.text]) : menuFor(PLACE)) as string[], far = !ROOM || ROOM.z0 < -6, [w, h] = menuSize(L.length, far), my = o.y ?? 2.55, hung = !!ROOM && !ry && z - ROOM.z0 < 0.95 && my - h / 2 > 0.85;   // 25-12-2026 (Boards.ts): con marco, focos y el dibujo de cada plato; en la pared va colgada y se pone donde se lee
-    const g = G(k, x, hung ? ROOM!.z0 + 0.1 : z, ry, "board"); g.userData.wallSign = true; g.userData.signY = my; g.userData.signH = h / 2 + 0.08; if (hung) g.userData.air = true; void w;
+    const g = G(k, x, hung ? ROOM!.z0 + 0.19 /* la pared acaba en +0,15: a 0,1 el tablero quedaba DENTRO y de la carta solo se veían los tornillos y los focos (27-12-2026) */ : z, ry, "board"); g.userData.wallSign = true; g.userData.signY = my; g.userData.signH = h / 2 + 0.08; if (hung) g.userData.air = true; void w;
     menuBoard(A, k, g, my, L, o.bg ?? "#23262e", o.fg ?? "#ffd23a", hung, !o.bg, far); g.userData.carta = true; },
   nachos(A, k, x, z, ry, o) { const y = o.y ?? 1.06, g = k.group(x, y, z); g.userData.air = true; g.rotation.y = ry; // bandeja de nachos sobre un mostrador (14-12-2026)
     k.box(0.9, 0.12, 0.5, C(o, "c", 0xd6262e), 0, 0.06, 0, 0.03, g); for (let i = 0; i < 16; i++) { const cx = -0.34 + (i % 6) * 0.135, cz = -0.14 + (i % 3) * 0.13, h = 0.12 + (i % 4) * 0.04; const c = k.cyl(0, 0.11, h * 1.6, 0xffc93a, cx, 0.12 + h * 0.6, cz, g, 3); c.rotation.set((i % 3 - 1) * 0.35, i * 0.9, (i % 5 - 2) * 0.22); }
