@@ -758,7 +758,9 @@ hace el motor en cada vídeo; al escribir un guion solo cambian los dos primeros
 - **Los carteles, enteros** (`Tidy.wholeSigns`): el que quedaría cortado por el borde se corre o encoge con su pizarra hasta caber; si apenas asomaba, se
   quita en ese plano. Nunca encima de una ventana ni de un mueble.
 - **Lo que se nombra, se ve, también en marcha** (`Tidy.passBy`): si va andando o montado y la frase nombra una pieza del sitio («you pass a cow»), la pieza
-  le espera un poco más adelante, entera, y él pasa por delante. El ensayo avisa si un animal, un coche o alguien que se nombra no llega a verse.
+  le espera un poco más adelante, entera, y él pasa por delante. El ensayo avisa si un animal, un coche o alguien que se nombra no llega a verse. Y desde el
+  27-12, si un letrero se corta por los lados en cualquier momento del plano (la cámara que se acerca se lo come): se aparta la cámara o se mete el
+  letrero hacia el centro.
 - **Quien habla en su plano, con la cara arriba** (`Framing.actorUp`, `Stage3D.detailCam`): a un 39 % de la altura, no de media pantalla para abajo. Si se
   les ve enteros con medio suelo vacío debajo, el dibujo se amplía (`actorFill`), salvo que haya un cartel o un pensamiento que se cortaría.
 - **Barridos y golpes limpios:** el barrido lleva la imagen corrida y unas rayas claras (ni negras ni amarillas); al sacudirse, la imagen crece lo justo para
