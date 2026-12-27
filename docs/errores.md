@@ -423,3 +423,7 @@ vídeo por bueno, repasar la lista entera.
 | 27-12 | Un garabato negro en la hierba del horizonte, detrás del sol grande | Su halo, transparente, cambiaba el número de línea de lo de detrás: los resplandores van con `noLine` |
 | 27-12 | La tele con cara, con un recuadro alrededor de cada párpado | Un centímetro y medio de escalón entre dos cosas del mismo color ya es una línea: pegados a la pantalla (`Pieces15.tvPal`) |
 | 27-12 | «TO PARALLEL PARK» encima del «HELP» de la matrícula; «I LOS / MY TRU» en la tele; «♥RTH POLE» | Las letras que el subtítulo pisa se apagan también en los planos a mano, la tele de al lado cabe entera y el corazón cambia de lado |
+| 27-12 | El beso de la boda, a metro y pico y tirado al aire | `at` en el paso de `stages.json`: la novia se pega a él, y los dos con el gesto de besarse (`DUO.kiss`) |
+| 27-12 | Por el vestido de la novia asomaban la camisa, la rodilla y el zapato, con su raya negra | Debajo del vestido no se dibuja nada y la cintura va por fuera de la camisa (`StageCast`, prueba por rayos) |
+| 27-12 | La reportera asustada, con el micro en el ojo; la camarera, con la cara detrás de la tableta | El susto con algo en la mano es de cara, no de manos; la tableta y la camarera, más separadas |
+| 27-12 | En fiestas y conciertos, las caras marrones | El velo morado iba delante de la cámara y tapaba a todos: ahora se apaga el sitio y no la gente (`ClayDepth.dusk`) |

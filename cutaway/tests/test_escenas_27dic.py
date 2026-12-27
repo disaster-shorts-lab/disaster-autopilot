@@ -114,3 +114,28 @@ def test_lo_que_salio_al_mirar_los_nueve_del_27():
     t = src("Toon3D.tsx"); assert "const byHand = !!k.focus?.userData.plano;" in t and "&& indoor && !byHand) buildUpper(" in t   # con la cámara puesta a mano no se quita ninguna lámpara
     assert "edge(STAR_ONE.setFromObject(tvObj), 1.4)" in t and "for (const m of inkedOf(b.s))" in t and "m.userData.letras = h" in src("Props28.ts")
     assert "words.some(" in src("Cartoon.ts")   # «♥RTH POLE»
+
+
+@needs_node
+def test_la_novia_y_el_beso():
+    """El beso de la boda era de lejos y al aire, y por el vestido asomaban la camisa, la rodilla y el zapato."""
+    kiss = next(s for s in STAGES["wedding"]["steps"] if s["n"] == "kiss")
+    assert kiss["hero"]["pose"] == "kiss" and kiss["at"]["partner"][0] <= 0.8   # pegada a él
+    for k, d in STAGES.items():
+        for s in d["steps"]:
+            assert set(s.get("at", {})) <= set(d["roles"]), (k, s["n"])
+    d = _node(CLEAN + """const k = new R.Kit(), a = R.stageActor(k, "bride", "bouquet", 0, false, ["hold", "kiss"], "wedding"), T = [], ms = [], bad = []; a.root.traverse((o) => { if (o.userData.head) T.push(o.parent); });
+const torso = T[0], ray = new THREE.Raycaster(); a.root.traverse((m) => { if (m.isMesh) ms.push(m); }); const seen = (m) => { for (let o = m; o; o = o.parent) if (!o.visible) return false; return true; }, arm = (m) => { for (let o = m; o; o = o.parent) if (o.userData.armSide || o.userData.head) return true; return false; };
+for (const [act, sbt] of [["hold", 1], ["kiss", 0.5], ["kiss", 1]]) { a.act(act, 1, sbt, 0, -0.4, 0, 0, 0, 0.74); k.s.updateMatrixWorld(true); const gown = torso.children.find((c) => c.isMesh && c.geometry.type === "LatheGeometry" && c.position.y === 0 && new THREE.Box3().setFromObject(c).min.y < 0.2);
+for (let y = 0.06; y > -0.62; y -= 0.04) for (let i = 0; i < 40; i++) { const f = (i + 0.37) / 40 * Math.PI * 2 /* nunca justo por la costura del torno */, o = torso.localToWorld(new THREE.Vector3(Math.sin(f) * 1.4, y, Math.cos(f) * 1.4)), c = torso.localToWorld(new THREE.Vector3(0, y, 0)); ray.set(o, c.sub(o).normalize());
+  const h = ray.intersectObjects(ms.filter((m) => seen(m) && !arm(m)), false).filter((q) => q.object.material.side !== THREE.BackSide)[0]; if (h && h.object !== gown) bad.push([act, +y.toFixed(2), i, h.object.geometry.type]); } }
+console.log(JSON.stringify({ bad, legs: ms.filter((m) => seen(m)).length }));""")
+    assert not d["bad"], d["bad"][:6]
+
+
+def test_la_fiesta_apaga_el_sitio_y_no_a_la_gente():
+    """Con las luces de fiesta había un velo morado delante de la cámara: las caras salían marrones."""
+    c, p, t = src("ClayDepth.ts"), src("Party.ts"), src("Toon3D.tsx")
+    assert "rgb = mix(rgb, vec3(0.026, 0.014, 0.075), dusk * (id0 > 1.99 ? 0. : id0 > 1.49 ? 0.4 : 1.));" in c and c.index("dusk > 0.") < c.index("if (dep0 >= 1.) return rgb;")   # también el cielo y la pantalla del fondo
+    assert "veil.visible = !!cam && !tidy" in p and "u.dusk.value = fiesta && !insert ? (room ? 0.56 : 0.32) : 0" in t
+    assert 'pose: big || prop && has("clean_frame") ? "stand" : "recoil"' in src("StageCast.ts")   # el micro, no en el ojo

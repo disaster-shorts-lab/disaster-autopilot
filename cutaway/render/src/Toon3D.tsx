@@ -5188,9 +5188,9 @@ function stageActor(k: Kit, costume: string, hold: string | undefined, n: number
   // solo los objetos que va a usar: los otros cincuenta pesaban y agrandaban su caja (lo del sitio que «estorba» se oculta por esa caja)
   const keep = new Set(acts.map((a) => stageDo(a, costume, hold).prop)); Object.entries(m.props).forEach(([q, o]) => { if (!keep.has(q)) { o.removeFromParent(); delete m.props[q]; } });
   const seat = sit ? (stage === "flight" ? planeSeat(T) : buildSeat(T)) : null; if (seat) k.s.add(seat); m.root.userData.celActor = true;
-  const act = (a: string, t0: number, sbt: number, ph: number, yaw: number, X: number, Y: number, Z: number) => {
+  const act = (a: string, t0: number, sbt: number, ph: number, yaw: number, X: number, Y: number, Z: number, gap = 9) => {
     const d = stageDo(a, costume, hold), t = d.march || a === "salute" ? t0 : t0 + ph, open = d.pose === "scream" ? 0.8 + 0.15 * Math.sin(t * 17) : d.talk ? Math.max(0, Math.sin(t * 9) * Math.sin(t * 3.1)) : 0;
-    const p = { fx: 0.5, pose: sit ? "sit" : d.pose, mood: d.mood, bt: sbt, from: "stand", prop: d.prop, turn: yaw, heading: d.march ? yaw : undefined } as Person3D;
+    const p = { fx: 0.5, pose: sit ? "sit" : d.pose, mood: d.mood, bt: sbt, from: "stand", prop: d.prop, turn: yaw, heading: d.march ? yaw : undefined, ...(a === "kiss" && gap < 1 && has("clean_frame") ? { pair: Math.sign(yaw) || 1, gap, turn: faceTurn(gap * Math.sign(yaw), 0) } : {}) /* pegada a él: con las manos en su hombro, no un beso al aire */ } as Person3D;
     m.root.rotation.y = 0; m.root.userData.yaw = yaw; headsBack(m.root); m.pose(p, t, open, X, Z); m.root.position.y += Y;
     cartoonPass(m.root, p, t, rigFor); stageArms(m, hold, a, t, sbt, ph); hatPass(m.root, hat, 9); uprightProps(m.root, t); stageHands(m, it, a, t, sbt, ph, yaw, sit); m.root.visible = true;
     if (seat) { seat.visible = true; fitSeat(seat, m.root); }
@@ -6084,9 +6084,9 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ marks, phone, titleRows = 2, clean
     if (stObj) stObj.root.visible = stOn;
     if (stOn && stS && w1) {
       const fit = fitStage(stObj!.kind, w1.X, w1.Z, roomT);
-      stSlots = placeStage(stObj!, w1.X, w1.Z, fit.sx, fit.fz); Object.assign(stFit, fit);
+      stSlots = placeStage(stObj!, w1.X, w1.Z, fit.sx, fit.fz, stS.step); Object.assign(stFit, fit);
       // lo del escenario que estorba al montaje se oculta mientras dura (nunca atraviesa nada); nunca paredes, suelo ni techo
-      const hk = `${w1.X.toFixed(2)}|${w1.Z.toFixed(2)}|${fit.sx}|${fit.fz.toFixed(2)}`;
+      const hk = `${w1.X.toFixed(2)}|${w1.Z.toFixed(2)}|${fit.sx}|${fit.fz.toFixed(2)}${stS.step.at && has("clean_frame") ? `|${stS.step.n}` : ""}`;
       if (stHidden.current.key !== hk) {
         stHidden.current.objs.forEach((o) => { o.visible = true; }); stHidden.current = { key: "", objs: [] };
         const clean = has("clean_frame"); if (clean) { const q = cwHidden.current; q.objs.forEach((o) => { o.visible = true; }); q.turned?.forEach((o) => { o.rotation.y -= Math.PI; }); q.moved?.forEach(([o, d]) => { o.position.z += d; }); cwHidden.current = { key: "", objs: [] }; }   // lo que se quitó en el plano anterior, de vuelta antes de decidir: según por dónde empezaba el trozo del vídeo, se escondía una cosa u otra
@@ -6203,8 +6203,8 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ marks, phone, titleRows = 2, clean
     if (sitting2 && w2) { const ty = mate?.turn ?? 0; seat2.position.set(w2.X - Math.sin(ty) * SEAT_BACK, 0, w2.Z - Math.cos(ty) * SEAT_BACK); seat2.rotation.y = ty; }
     if (stS && hero && w1) {   // el protagonista hace lo que pide el paso (pose, cara y objeto) y mira a su pareja
       const sh = stS.step.hero ?? {}; const ps = stSlots?.partner;
-      hero = { ...hero, pose: sh.pose ?? hero.pose, mood: sh.mood ?? hero.mood, prop: sh.prop ?? hero.prop, bt: stS.sbt, turn: ps ? faceTurn(ps.X - w1.X, ps.Z - w1.Z) : hero.turn };
-      if (mate && w2) mate = { ...mate, pose: stS.step.roles?.partner === "cheer" ? "cheer" : mate.pose };
+      hero = { ...hero, pose: sh.pose ?? hero.pose, mood: sh.mood ?? hero.mood, prop: sh.prop ?? hero.prop, bt: stS.sbt, turn: ps ? faceTurn(ps.X - w1.X, ps.Z - w1.Z) : hero.turn, ...(sh.pose === "kiss" && ps ? { pair: Math.sign(ps.X - w1.X) || 1, gap: Math.min(1.25, Math.abs(ps.X - w1.X)) } : {}) };
+      if (mate && w2) mate = { ...mate, pose: ["cheer", ...(has("clean_frame") ? ["kiss"] : [])].includes(stS.step.roles?.partner ?? "") ? stS.step.roles!.partner : mate.pose };
       animateStage(stObj!, stS.step, t, stS.sbt, w1);
       if (stS.i === 0) stObj!.pieces.forEach((q) => { const s0 = (q.g.userData.s0 ??= q.g.scale.x) as number; q.g.scale.setScalar(s0 * Math.max(0.001, popScale(stage!.bt))); });   // las piezas aparecen con rebote
     }
@@ -6679,7 +6679,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ marks, phone, titleRows = 2, clean
           const riding = (q: { ride?: string } | null | undefined) => !!q?.ride && !ride?.push, down = (q: { pose?: unknown } | null | undefined) => !!q && LYING.has(aliasOf(String(q.pose)));
           if (!insert || insert === "actor") { if (w1 && !lieAt && !bedOn && !down(hero)) put(seat?.visible ? seat : e3.root, riding(person) ? 0.62 : 0.4, 0); if (w2 && person2 && !lieAt2 && !down(person2)) put(seat2?.visible ? seat2 : e2?.root, riding(person2) ? 0.62 : 0.4, 0); }
           (crowd?.members ?? []).forEach((m) => put(m?.root, 0.38)); ex.forEach((q) => put(q.root, 0.42)); if (stS && stObj) stObj.roles.forEach((q) => put(q.g, 0.38)); siteFolk(b.s).forEach((o) => { if (o.userData.kind !== "seated") put(o, 0.38); }); creatures(b.s).forEach((o) => put(o, 0.34));
-          u.tidy.value = 1; u.spots.value.forEach((v, i) => (L[i] ? v.set(...L[i]) : v.set(0, 0, 0, 0))); const dim2 = hour === "night" || dark || lights === "party"; u.calm.value.set(dim2 ? 0.12 : 0.2, dim2 ? 0 : 0.12); u.focusD.value = insert && aim2 ? c.position.distanceTo(aim2) + ((focusO?.userData.depth as number | undefined) ?? 1.2) /* `plano` con `depth`: hasta cuántos metros por detrás sigue siendo la historia (el petróleo, el dinosaurio) y no fondo */ : c.position.distanceTo(new THREE.Vector3(castX, 1, castZ)); }
+          u.tidy.value = 1; u.spots.value.forEach((v, i) => (L[i] ? v.set(...L[i]) : v.set(0, 0, 0, 0))); const fiesta = lights === "party" || stS?.step.lights === "party", dim2 = hour === "night" || dark || fiesta; u.dusk.value = fiesta && !insert ? (room ? 0.56 : 0.32) : 0; u.calm.value.set(dim2 ? 0.12 : 0.2, dim2 ? 0 : 0.12); u.focusD.value = insert && aim2 ? c.position.distanceTo(aim2) + ((focusO?.userData.depth as number | undefined) ?? 1.2) /* `plano` con `depth`: hasta cuántos metros por detrás sigue siendo la historia (el petróleo, el dinosaurio) y no fondo */ : c.position.distanceTo(new THREE.Vector3(castX, 1, castZ)); }
         const pu = p.mat.uniforms; if (pu.camR) { (pu.camR.value as THREE.Matrix3).setFromMatrix4(c.matrixWorld); { const lit = room && !weather && lights !== "party" && (!hour || hour === "sunset" || hour === "night" && (dark || own === "lamp" || tod === "night")); setBeam(pu, lit ? ((b.s.userData.wallLight ??= wallLight(sameSpot(base, b.s.userData.desc).map(saysOf), TOWN.seed, room!.ceil, !!b.s.userData.glazed || sameSpot(base).some((q) => q.windows))) as WallLight) : null, !hour ? "day" : hour === "sunset" ? "sunset" : "moon"); } setNight(pu, hour === "night" && lights !== "party" ? { x: castX, z: castZ, dark, lamps: nightLamps(b.s, dark), street: !room } : null); }
       }
       setLook((p.quad.material as THREE.ShaderMaterial).uniforms, c, { calm: opening,

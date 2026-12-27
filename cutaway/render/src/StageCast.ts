@@ -9,6 +9,7 @@ import { holdBoth } from "./Hold2";
 import { HANDS, pinHand, type Grip } from "./Limbs";
 import { onTrunk, patch, stick, trunkGeo, type Trunk } from "./Wear";
 import { fine } from "./Hd";
+import { has } from "./upgrades";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type O = Record<string, any>;
@@ -79,7 +80,9 @@ export function dressStage(k: O, m: StageBody, costume: string, i: number): stri
   switch (costume) {
     case "priest": stick(k.box(0.085, 0.055, 0.02, 0xffffff, 0, 0, 0, 0.008, torso), T, 0, 0.61, 0.006); return undefined;
     case "bride": {   // vestido hasta el suelo, con su vuelo, y velo
-      const b = T.sx * T.r(0.09), w = k.mesh(lathe(([[b * 0.98, 0.1], [b * 1.04, 0.02], [0.27, -0.16], [0.36, -0.42], [0.45, -0.68], [0.455, -0.712], [0.43, -0.715]] as [number, number][]).reverse() /* de abajo arriba: al revés, la tela miraba hacia dentro y la falda salía gris */, 40), 0xf8f8fc, 0, 0, 0, 0.02, torso); w.scale.z = 0.86; (w.material as THREE.Material).side = THREE.DoubleSide; const s = k.mesh(new THREE.TorusGeometry(b * 1.0, 0.018, 8, 36), 0xe9c9d8, 0, 0.095, 0, 0.004, torso); s.rotation.x = Math.PI / 2; s.scale.y = 0.84; return "veil"; }
+      const b = T.sx * T.r(0.09), w = k.mesh(lathe(([[b * (has("clean_frame") ? 1.01 : 0.98), 0.1], [b * (has("clean_frame") ? 1.1 : 1.04), 0.02], [0.27, -0.16], [0.36, -0.42], [0.45, -0.68], [0.455, -0.712], [0.43, -0.715]] as [number, number][]).reverse() /* de abajo arriba: al revés, la tela miraba hacia dentro y la falda salía gris */, 40), 0xf8f8fc, 0, 0, 0, 0.02, torso); w.scale.z = 0.86; (w.material as THREE.Material).side = THREE.DoubleSide; const s = k.mesh(new THREE.TorusGeometry(b * 1.0, 0.018, 8, 36), 0xe9c9d8, 0, 0.095, 0, 0.004, torso); s.rotation.x = Math.PI / 2; s.scale.y = 0.84;
+      if (has("clean_frame")) { m.root.userData.noLegs = true; m.root.traverse((o: THREE.Object3D) => { if (o.userData.skirt) o.visible = false; }); }   // debajo no se ve nada: al ponerse de puntillas para el beso asomaban la rodilla y el zapato a través de la tela (27-12-2026)
+      return "veil"; }
     case "waiter": bow(INK); return undefined;
     case "judge": [[0.33, 0.052], [0.41, 0.062], [0.49, 0.07]].forEach(([y, w], j) => k.mesh(patch(T, (v) => [y + 0.115 * v, -w * (1 - 0.35 * v), w * (1 - 0.35 * v)], 0.026 + 0.012 * (2 - j), 8, 6), 0xffffff, 0, 0, 0, 0.012, torso)); return undefined;   // chorrera
     case "dean": case "grad": k.mesh(patch({ ...T }, (v) => [0.26 + 0.34 * v, 0.03 + 0.02 * v, 0.085 + 0.02 * v], 0.036, 4, 10), costume === "dean" ? 0xb8862a : GOLD, 0, 0, 0, 0.006, torso); k.mesh(patch({ ...T }, (v) => [0.26 + 0.34 * v, -0.085 - 0.02 * v, -0.03 - 0.02 * v], 0.036, 4, 10), costume === "dean" ? 0xb8862a : GOLD, 0, 0, 0, 0.006, torso); return "grad";   // estola
@@ -144,7 +147,7 @@ export function stageDo(a: string, costume: string, hold?: string): StageDo {
     case "clap": return { pose: big ? "stand" : full ? "cheer" : "clap", mood: "happy", prop };
     case "cheer": return { pose: big ? "stand" : "cheer", mood: "happy", talk: true, prop };
     case "cry": return { pose: big ? "stand" : prop ? "facepalm" : "cover", mood: "cry", prop };
-    case "gasp": return { pose: big ? "stand" : "recoil", mood: "shock", prop };
+    case "gasp": return { pose: big || prop && has("clean_frame") ? "stand" : "recoil", mood: "shock", prop };   // con el micro o el vaso en la mano, las manos a la cara eran un micro en el ojo (27-12-2026)
     case "kiss": return { pose: "kiss", mood: "love" };
     case "bang": case "lift": case "swing": return { pose: "stand", mood: costume === "granny" ? "smug" : "angry", talk: a === "bang", prop };
     case "read": return { pose: "stand", mood: "neutral", talk: costume === "priest", prop: prop ?? (hold ? undefined : "book") };

@@ -779,6 +779,10 @@ hace el motor en cada vídeo; al escribir un guion solo cambian los dos primeros
 - **Una lámpara no quema nada** (`Cel.ts`): ni el cartel que tiene detrás ni una calva. Y un resplandor (`Pieces14.halo`, `noLine`) no cambia la línea de lo que hay detrás.
 - **El subtítulo y un texto, nunca uno encima de otro:** la matrícula o la etiqueta que el subtítulo pisa más de la mitad se queda sin letras en ese plano (en los planos a mano, lo escrito con `inked`).
   El corazón o el «!» del ánimo cambian de lado si taparían un cartel, y la tele de al lado (`tv`) sale entera con su texto.
+- **La fiesta apaga el sitio, no a la gente** (`ClayDepth.dusk`): con `"lights": "party"` o en un concierto se oscurecen paredes, suelo y público, y los personajes conservan su color; las bombillas, la
+  pantalla y los focos siguen encendidos.
+- **Un beso es un beso:** en la boda (`stages.json`, `at` del paso: quién cambia de sitio en ese momento) la novia se pega a él y se abrazan los dos con los ojos cerrados. Con algo en la mano, el susto no se
+  hace llevándose las manos a la cara (el micro acababa en el ojo).
 - **Cada suelo con su color:** 42 sitios (casino, plató, karaoke, almacén…) lo tenían blanco por error. Y en una sala de paredes oscuras, el techo es oscuro.
 - **Para programar:** todo lo de esta sección va con `has("clean_frame")`. Lo que depende de la escena (`setClean`, ángulo, plano ancho) se
   pone al empezar a DIBUJARLA (`mine()`), no solo al montarla: en una transición hay dos a la vez. Una pieza del sitio que se vaya a correr tiene que fundirse

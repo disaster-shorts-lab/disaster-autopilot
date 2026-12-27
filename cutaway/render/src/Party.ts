@@ -71,8 +71,8 @@ export function buildParty() {
     s.traverse((o) => {   // bajar y teñir la luz del sitio (Atmos la restaura en el siguiente fotograma)
       const l = o as THREE.Light;
       if (!l.isLight) return;
-      l.intensity *= (l as THREE.HemisphereLight).isHemisphereLight || (l as THREE.AmbientLight).isAmbientLight ? 0.42 : 0.45;
-      l.color.lerp(new THREE.Color(0x8a6cff), 0.35);
+      const T = has("clean_frame"); l.intensity *= T ? 0.72 : (l as THREE.HemisphereLight).isHemisphereLight || (l as THREE.AmbientLight).isAmbientLight ? 0.42 : 0.45;   // con el sitio ya apagado aparte, la luz de la gente baja menos
+      l.color.lerp(new THREE.Color(0x8a6cff), T ? 0.24 : 0.35);
     });
     const yTop = top - 0.25;
     beams.forEach(({ m, pool, lamp }, i) => {
@@ -88,7 +88,8 @@ export function buildParty() {
       (m.material as THREE.MeshBasicMaterial).opacity = 0.15 * pulse; (pool.material as THREE.MeshBasicMaterial).opacity = 0.55 * pulse;
     });
     if (cam) { cam.updateMatrixWorld(); veil.position.set(0, 0, -0.5).applyMatrix4(cam.matrixWorld); veil.quaternion.setFromRotationMatrix(cam.matrixWorld); }
-    veil.visible = !!cam; (veil.material as THREE.MeshBasicMaterial).opacity = indoor ? 0.45 : 0.25;
+    const tidy = has("clean_frame"); beams.forEach(({ m, pool }) => { if (tidy) { (m.material as THREE.MeshBasicMaterial).opacity *= indoor ? 1.7 : 1.3; (pool.material as THREE.MeshBasicMaterial).opacity *= indoor ? 1.6 : 1.25; } });   // el sitio se apaga en el último paso (ClayDepth.dusk), con los focos ya dibujados
+    veil.visible = !!cam && !tidy; (veil.material as THREE.MeshBasicMaterial).opacity = indoor ? 0.45 : 0.25;
     const by = Math.min(yTop - 0.6, 2.9);
     ball.position.set(cx + 1.6, by, cz - 3.4); ball.rotation.y = t * 0.9;
     cord.position.set(cx + 1.6, (by + yTop) / 2 + 0.17, cz - 3.4); cord.scale.set(1, Math.max(0.05, yTop - by - 0.34), 1);
