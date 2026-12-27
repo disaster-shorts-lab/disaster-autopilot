@@ -78776,85 +78776,344 @@
    ]
   },
   {
-   "indoor": false,
+   "indoor": true,
    "dress": false,
-   "life": false,
-   "ground": "#c4b9a6",
-   "floor": "#c4b9a6",
-   "sky": [
-    "#4fa8ee",
-    "#cfeaff"
-   ],
-   "horizon": "#cfeaff",
-   "name": "pkfear",
-   "desc": "his red car seen from the front: he panics at the wheel with both hands on his head, a man with a coffee and a lady stares at him through the other window",
+   "wall": "#7a3040",
+   "floor": "#6a4028",
+   "windows": false,
+   "name": "ytrest",
+   "desc": "a fancy restaurant with red walls: a waiter in a suit serves him a plate of spaghetti with a big smile, he sits at the table with a napkin",
    "props": [
     [
-     "house",
-     -3.6,
-     -7.5,
+     "dine_table",
      0,
-     {}
-    ],
-    [
-     "house",
-     3.2,
-     -8.0,
-     0,
-     {}
-    ],
-    [
-     "tree",
-     -1.2,
-     -5.2,
-     0,
-     {}
-    ],
-    [
-     "tree",
-     2.0,
-     -4.6,
-     0,
-     {}
-    ],
-    [
-     "car_face",
-     0,
-     0,
+     0.5,
      0,
      {
-      "c": "#c8414a",
-      "wheel": true,
-      "solo": true
+      "w": 2.9,
+      "d": 0.84,
+      "h": 0.62,
+      "c": "#c8923a",
+      "drop": 0.52,
+      "bare": true
      }
     ],
     [
      "actor",
-     0.3,
-     -0.98,
+     0.62,
+     -0.2,
+     -0.55,
+     {
+      "who": "boss",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "give",
+        "mood": "happy",
+        "prop": "spaghetti",
+        "voice": "boss"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.52,
+     -0.05,
+     0.4,
+     {
+      "who": "hero",
+      "keep": true,
+      "legs": false,
+      "y": -0.12,
+      "pose": "wave",
+      "mood": "happy",
+      "lead": 0.7
+     }
+    ],
+    [
+     "plano",
+     0.02,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.22,
+      "pitch": 0.04,
+      "d": 5.9,
+      "to": {
+       "d": 5.4
+      },
+      "T": 1.8,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#7a3040",
+   "floor": "#6a4028",
+   "windows": false,
+   "name": "ytyoutoo",
+   "desc": "the restaurant: close-up of his smile, he answers without thinking and his smile freezes",
+   "props": [
+    [
+     "dine_table",
+     0,
+     0.5,
+     0,
+     {
+      "w": 2.9,
+      "d": 0.84,
+      "h": 0.62,
+      "c": "#c8923a",
+      "drop": 0.52,
+      "bare": true
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.05,
      0,
      {
       "who": "hero",
       "keep": true,
       "legs": false,
-      "y": 0.12,
-      "pose": "panic",
-      "mood": "scared",
-      "lead": 0.9
+      "y": -0.12,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "happy"
+       },
+       {
+        "t": "m0+0.2",
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.01,
+      "d": 4.0,
+      "to": {
+       "d": 3.1
+      },
+      "T": 1.6
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#7a3040",
+   "floor": "#6a4028",
+   "windows": false,
+   "name": "ytsilence",
+   "desc": "the restaurant: nobody moves, the waiter and he stare at each other, a tumbleweed rolls past the table",
+   "props": [
+    [
+     "dine_table",
+     0,
+     0.5,
+     0,
+     {
+      "w": 2.9,
+      "d": 0.84,
+      "h": 0.62,
+      "c": "#c8923a",
+      "drop": 0.52,
+      "bare": true
      }
     ],
     [
      "actor",
-     -0.5,
-     -2.05,
-     0.25,
+     0.66,
+     -0.2,
+     -0.55,
      {
-      "who": "dad",
+      "who": "boss",
       "keep": true,
-      "y": 0.06,
       "pose": "stand",
-      "mood": "bored",
-      "prop": "coffee"
+      "mood": "shock",
+      "still": 0.5,
+      "prop": "spaghetti"
+     }
+    ],
+    [
+     "actor",
+     -0.6,
+     -0.05,
+     0.5,
+     {
+      "who": "hero",
+      "keep": true,
+      "legs": false,
+      "y": -0.12,
+      "pose": "stand",
+      "mood": "shock",
+      "still": 0.5
+     }
+    ],
+    [
+     "tumbleweed",
+     0.0,
+     1.2,
+     0,
+     {
+      "s": 0.6
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.2,
+      "pitch": 0.04,
+      "d": 6.0,
+      "to": {
+       "d": 5.7
+      },
+      "T": 1.4
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#7a3040",
+   "floor": "#6a4028",
+   "windows": false,
+   "name": "ytsits",
+   "desc": "the restaurant: the waiter thinks for a second and sits down at the table, right across from him, with the plate of spaghetti",
+   "props": [
+    [
+     "dine_table",
+     0,
+     0.5,
+     0,
+     {
+      "w": 2.9,
+      "d": 0.84,
+      "h": 0.62,
+      "c": "#c8923a",
+      "drop": 0.52,
+      "bare": true
+     }
+    ],
+    [
+     "actor",
+     0.62,
+     -0.05,
+     -0.5,
+     {
+      "who": "boss",
+      "keep": true,
+      "legs": false,
+      "seq": [
+       {
+        "t": 0,
+        "y": 0.02,
+        "pose": "stand",
+        "mood": "confused",
+        "prop": "spaghetti"
+       },
+       {
+        "t": 0.35,
+        "y": -0.14,
+        "T": 0.3,
+        "pose": "stand",
+        "mood": "happy",
+        "prop": "spaghetti"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.62,
+     -0.05,
+     0.55,
+     {
+      "who": "hero",
+      "keep": true,
+      "legs": false,
+      "y": -0.12,
+      "pose": "stand",
+      "mood": "shock"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.18,
+      "pitch": 0.04,
+      "d": 6.0,
+      "to": {
+       "d": 5.7
+      },
+      "T": 1.2
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#7a3040",
+   "floor": "#6a4028",
+   "windows": false,
+   "name": "ytfork",
+   "desc": "the restaurant: close-up of the waiter, he tucks a napkin into his collar and lifts a fork like a sword",
+   "props": [
+    [
+     "dine_table",
+     0,
+     0.5,
+     0,
+     {
+      "w": 2.9,
+      "d": 0.84,
+      "h": 0.62,
+      "c": "#c8923a",
+      "drop": 0.52,
+      "bare": true
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.05,
+     0.0,
+     {
+      "who": "boss",
+      "keep": true,
+      "legs": false,
+      "y": -0.14,
+      "pose": "point",
+      "mood": "smug",
+      "prop": "bbq_fork"
      }
     ],
     [
@@ -78865,565 +79124,184 @@
      {
       "focus": true,
       "y": 1.26,
-      "pitch": 0.03,
-      "d": 6.0,
+      "pitch": 0.02,
+      "d": 4.2,
       "to": {
-       "d": 5.5
+       "d": 3.8
       },
-      "T": 1.6
+      "T": 1.1
      }
     ]
    ]
   },
   {
-   "indoor": false,
+   "indoor": true,
    "dress": false,
-   "life": false,
-   "ground": "#8fa870",
-   "floor": "#8fa870",
-   "sky": [
-    "#4fa8ee",
-    "#cfeaff"
-   ],
-   "horizon": "#cfeaff",
-   "name": "pkstreet",
-   "desc": "a city street seen from above: his red car stops next to the only empty parking space between two parked cars, a man with a coffee on the sidewalk turns to watch",
+   "wall": "#7a3040",
+   "floor": "#6a4028",
+   "windows": false,
+   "name": "ytenjoys",
+   "desc": "the restaurant: the waiter eats the spaghetti with great joy, across the table he watches with crossed arms and an empty stomach",
    "props": [
     [
-     "park_street",
+     "dine_table",
      0,
-     0,
-     0,
-     {}
-    ],
-    [
-     "park_car",
-     0,
-     0,
+     0.5,
      0,
      {
-      "c": "#c8414a",
-      "path": [
-       [
-        0,
-        4.6,
-        0.75,
-        0
-       ],
-       [
-        1.5,
-        -3.4,
-        0.75,
-        0
-       ]
-      ]
+      "w": 2.9,
+      "d": 0.84,
+      "h": 0.62,
+      "c": "#c8923a",
+      "drop": 0.52,
+      "bare": true
      }
     ],
     [
      "actor",
-     0.4,
-     -3.7,
-     1.2,
-     {
-      "who": "dad",
-      "keep": true,
-      "s": 1.2,
-      "pose": "think",
-      "mood": "confused"
-     }
-    ],
-    [
-     "plano",
-     -0.3,
-     -1.75,
-     1.5708,
-     {
-      "focus": true,
-      "y": 0.4,
-      "pitch": 0.92,
-      "d": 16.5,
-      "to": {
-       "d": 15.2
-      },
-      "T": 1.8,
-      "lin": true,
-      "depth": 40
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": false,
-   "dress": false,
-   "life": false,
-   "ground": "#8fa870",
-   "floor": "#8fa870",
-   "sky": [
-    "#4fa8ee",
-    "#cfeaff"
-   ],
-   "horizon": "#cfeaff",
-   "name": "pktry1",
-   "desc": "the street from above: the red car backs up into the parking space and hits the curb",
-   "props": [
-    [
-     "park_street",
-     0,
-     0,
-     0,
-     {}
-    ],
-    [
-     "park_car",
-     0,
-     0,
-     0,
-     {
-      "c": "#c8414a",
-      "path": [
-       [
-        0,
-        -3.6,
-        0.5,
-        0.0
-       ],
-       [
-        "m0",
-        0.45,
-        -1.55,
-        0.62
-       ]
-      ],
-      "hits": [
-       "m0"
-      ]
-     }
-    ],
-    [
-     "actor",
-     0.2,
-     -4.0,
-     1.2,
-     {
-      "who": "dad",
-      "keep": true,
-      "s": 1.2,
-      "seq": [
-       {
-        "t": 0,
-        "pose": "think",
-        "mood": "confused"
-       },
-       {
-        "t": "m0",
-        "pose": "recoil",
-        "mood": "shock"
-       }
-      ]
-     }
-    ],
-    [
-     "plano",
+     0.6,
+     -0.05,
      -0.2,
-     -1.75,
-     1.5708,
      {
-      "focus": true,
-      "y": 0.4,
-      "pitch": 0.92,
-      "d": 15.2,
-      "to": {
-       "d": 14.4
-      },
-      "T": 1.6,
-      "lin": true,
-      "depth": 40
+      "who": "boss",
+      "keep": true,
+      "legs": false,
+      "y": -0.14,
+      "pose": "eat",
+      "mood": "love",
+      "prop": "spaghetti"
      }
-    ]
-   ]
-  },
-  {
-   "indoor": false,
-   "dress": false,
-   "life": false,
-   "ground": "#8fa870",
-   "floor": "#8fa870",
-   "sky": [
-    "#4fa8ee",
-    "#cfeaff"
-   ],
-   "horizon": "#cfeaff",
-   "name": "pktry2",
-   "desc": "the street from above: the red car now crosses the road and hits the opposite curb",
-   "props": [
-    [
-     "park_street",
-     0,
-     0,
-     0,
-     {}
-    ],
-    [
-     "park_car",
-     0,
-     0,
-     0,
-     {
-      "c": "#c8414a",
-      "path": [
-       [
-        0,
-        0.6,
-        -0.4,
-        0.75
-       ],
-       [
-        "m0",
-        -0.9,
-        3.1,
-        0.95
-       ]
-      ],
-      "hits": [
-       "m0"
-      ]
-     }
-    ],
-    [
-     "plano",
-     -0.2,
-     0.9,
-     1.5708,
-     {
-      "focus": true,
-      "y": 0.4,
-      "pitch": 0.92,
-      "d": 15.2,
-      "to": {
-       "d": 14.4
-      },
-      "T": 1.6,
-      "lin": true,
-      "depth": 40
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": false,
-   "dress": false,
-   "life": false,
-   "ground": "#c4b9a6",
-   "floor": "#c4b9a6",
-   "sky": [
-    "#4fa8ee",
-    "#cfeaff"
-   ],
-   "horizon": "#cfeaff",
-   "name": "pkguy",
-   "desc": "the sidewalk: a man with a mustache and suspenders directs him with big confusing hand signals",
-   "props": [
-    [
-     "tree",
-     -1.9,
-     -4.0,
-     0,
-     {}
-    ],
-    [
-     "house",
-     2.4,
-     -8.0,
-     0,
-     {}
     ],
     [
      "actor",
-     0,
-     0,
-     0,
+     -0.62,
+     -0.05,
+     0.5,
      {
-      "who": "dad",
+      "who": "hero",
       "keep": true,
-      "seq": [
-       {
-        "t": 0,
-        "pose": "wave",
-        "mood": "happy"
-       },
-       {
-        "t": "m0-0.05",
-        "pose": "pull",
-        "mood": "angry",
-        "voice": "dad"
-       },
-       {
-        "t": "m1-0.05",
-        "pose": "scream",
-        "mood": "angry",
-        "voice": "dad"
-       }
-      ]
+      "legs": false,
+      "y": -0.12,
+      "pose": "cross_arms",
+      "mood": "bored"
      }
     ],
     [
      "plano",
-     0,
-     0,
+     0.05,
+     -0.1,
      0,
      {
       "focus": true,
       "y": 1.2,
       "pitch": 0.03,
-      "d": 4.9,
+      "d": 5.6,
       "to": {
-       "d": 4.3
+       "d": 4.9
       },
-      "T": 3.2,
+      "T": 1.6,
       "lin": true
      }
     ]
    ]
   },
   {
-   "indoor": false,
+   "indoor": true,
    "dress": false,
-   "life": false,
-   "ground": "#c4b9a6",
-   "floor": "#c4b9a6",
-   "sky": [
-    "#4fa8ee",
-    "#cfeaff"
-   ],
-   "horizon": "#cfeaff",
-   "name": "pkhuh",
-   "desc": "his red car seen from the front: close-up of his face at the wheel, completely confused",
+   "wall": "#4a2a4e",
+   "floor": "#3a2236",
+   "windows": false,
+   "name": "ytkiosk",
+   "desc": "the lobby of a movie theater: a guy in a red hoodie and a yellow cap hands him a bucket of popcorn over the counter",
    "props": [
     [
-     "house",
-     -3.6,
-     -7.5,
+     "aisle_wall",
      0,
-     {}
-    ],
-    [
-     "house",
-     3.2,
-     -8.0,
-     0,
-     {}
-    ],
-    [
-     "tree",
-     -1.2,
-     -5.2,
-     0,
-     {}
-    ],
-    [
-     "tree",
-     2.0,
-     -4.6,
-     0,
-     {}
-    ],
-    [
-     "car_face",
-     0,
-     0,
+     -2.0,
      0,
      {
-      "c": "#c8414a"
+      "h": 1.5,
+      "seed": 6
      }
     ],
     [
-     "actor",
-     0.24,
-     -0.98,
+     "post_sign",
+     0.0,
+     -1.7,
      0,
      {
-      "who": "hero",
-      "keep": true,
-      "legs": false,
-      "y": 0.32,
-      "pose": "sit",
-      "prop": "steering_wheel",
-      "mood": "confused"
+      "lines": [
+       "POPCORN",
+       "$19"
+      ],
+      "w": 1.5,
+      "h": 0.62,
+      "py": 2.35,
+      "bg": "#ffd23a",
+      "fgs": "#d6262e",
+      "sizes": [
+       1.1,
+       1
+      ]
      }
     ],
     [
-     "plano",
-     0.12,
-     0,
-     0,
-     {
-      "focus": true,
-      "y": 1.38,
-      "pitch": 0.02,
-      "d": 4.4,
-      "to": {
-       "d": 3.9
-      },
-      "T": 1.6
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": false,
-   "dress": false,
-   "life": false,
-   "ground": "#c4b9a6",
-   "floor": "#c4b9a6",
-   "sky": [
-    "#4fa8ee",
-    "#cfeaff"
-   ],
-   "horizon": "#cfeaff",
-   "name": "pkfour",
-   "desc": "the sidewalk: four people point in four different directions and yell at each other",
-   "props": [
-    [
-     "house",
-     0,
-     -8.5,
-     0,
-     {}
-    ],
-    [
-     "actor",
-     -0.92,
+     "coffee_bar",
+     0.55,
      -0.15,
+     0,
+     {
+      "w": 1.5,
+      "bare": true
+     }
+    ],
+    [
+     "actor",
+     0.62,
+     -0.75,
      -0.35,
      {
-      "who": "dad",
+      "who": "brother",
       "keep": true,
+      "dress": {
+       "hood": "#d6262e",
+       "cap": "#ffd23a"
+      },
       "seq": [
        {
         "t": 0,
-        "pose": "point",
-        "mood": "angry"
+        "pose": "give",
+        "mood": "happy",
+        "prop": "popcorn",
+        "voice": "brother"
        }
       ]
      }
     ],
     [
      "actor",
-     -0.32,
-     -0.75,
+     -0.56,
      0.1,
+     0.55,
      {
-      "who": "cop",
+      "who": "hero",
       "keep": true,
-      "pose": "hands_up",
-      "mood": "angry"
-     }
-    ],
-    [
-     "actor",
-     0.3,
-     -0.1,
-     0.2,
-     {
-      "who": "grandma",
-      "keep": true,
-      "pose": "scream",
-      "mood": "angry"
-     }
-    ],
-    [
-     "actor",
-     0.95,
-     -0.45,
-     0.35,
-     {
-      "who": "mocker",
-      "keep": true,
-      "pose": "point",
-      "mood": "smug"
-     }
-    ],
-    [
-     "wave_words",
-     0,
-     0.7,
-     0,
-     {
-      "text": "LEFT",
-      "from": [
-       -0.5,
-       2.02
-      ],
-      "to": [
-       -0.5,
-       2.14
-      ],
-      "at": "m0-0.05",
-      "size": 0.19,
-      "dur": 2.2,
-      "row": true,
-      "c": "#ffd84a",
-      "edge": "#2a2d34"
-     }
-    ],
-    [
-     "wave_words",
-     0,
-     0.7,
-     0,
-     {
-      "text": "STOP",
-      "from": [
-       0.0,
-       2.3
-      ],
-      "to": [
-       0.0,
-       2.42
-      ],
-      "at": "m0+0.15",
-      "size": 0.19,
-      "dur": 2.2,
-      "row": true,
-      "c": "#ff7a6a",
-      "edge": "#2a2d34"
-     }
-    ],
-    [
-     "wave_words",
-     0,
-     0.7,
-     0,
-     {
-      "text": "RIGHT",
-      "from": [
-       0.46,
-       2.04
-      ],
-      "to": [
-       0.46,
-       2.16
-      ],
-      "at": "m0+0.32",
-      "size": 0.19,
-      "dur": 2.2,
-      "row": true,
-      "c": "#7fd0ff",
-      "edge": "#2a2d34"
+      "pose": "give",
+      "mood": "happy"
      }
     ],
     [
      "plano",
-     0,
+     0.02,
      -0.2,
      0,
      {
       "focus": true,
-      "y": 1.24,
+      "y": 1.26,
       "pitch": 0.04,
-      "d": 6.2,
+      "d": 5.9,
       "to": {
-       "d": 5.8
+       "d": 5.4
       },
       "T": 2.4,
       "lin": true
@@ -79432,228 +79310,203 @@
    ]
   },
   {
-   "indoor": false,
+   "indoor": true,
    "dress": false,
-   "life": false,
-   "ground": "#c4b9a6",
-   "floor": "#c4b9a6",
-   "sky": [
-    "#4fa8ee",
-    "#cfeaff"
-   ],
-   "horizon": "#cfeaff",
-   "name": "pkradio",
-   "desc": "close-up of the car radio: his hand turns the volume knob all the way down",
+   "wall": "#4a2a4e",
+   "floor": "#3a2236",
+   "windows": false,
+   "name": "ytoops",
+   "desc": "the lobby of the movie theater: close-up, he says it again with the popcorn in his hand and closes his eyes in pain",
    "props": [
-    [
-     "radio_dash",
-     0,
-     0,
-     0,
-     {
-      "y": 1.2,
-      "at": "m0-0.15",
-      "from": 31,
-      "to": 2
-     }
-    ],
-    [
-     "plano",
-     0.0,
-     0,
-     0,
-     {
-      "focus": true,
-      "y": 1.16,
-      "pitch": 0.0,
-      "d": 5.4,
-      "to": {
-       "d": 4.9
-      },
-      "T": 1.5,
-      "lin": true,
-      "depth": 3
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": false,
-   "dress": false,
-   "life": false,
-   "ground": "#c4b9a6",
-   "floor": "#c4b9a6",
-   "sky": [
-    "#4fa8ee",
-    "#cfeaff"
-   ],
-   "horizon": "#cfeaff",
-   "name": "pksee",
-   "desc": "his red car seen from the front: his eyes open wide, now he sees everything perfectly",
-   "props": [
-    [
-     "house",
-     -3.6,
-     -7.5,
-     0,
-     {}
-    ],
-    [
-     "house",
-     3.2,
-     -8.0,
-     0,
-     {}
-    ],
-    [
-     "tree",
-     -1.2,
-     -5.2,
-     0,
-     {}
-    ],
-    [
-     "tree",
-     2.0,
-     -4.6,
-     0,
-     {}
-    ],
-    [
-     "car_face",
-     0,
-     0,
-     0,
-     {
-      "c": "#c8414a"
-     }
-    ],
     [
      "actor",
-     0.24,
-     -0.98,
+     0,
+     0,
      0,
      {
       "who": "hero",
       "keep": true,
-      "legs": false,
-      "y": 0.32,
-      "pose": "sit",
-      "prop": "steering_wheel",
-      "mood": "happy",
-      "take": "eyes_pop"
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "happy",
+        "prop": "popcorn"
+       },
+       {
+        "t": 0.4,
+        "pose": "stand",
+        "mood": "cry",
+        "prop": "popcorn"
+       }
+      ]
      }
     ],
     [
      "plano",
-     0.16,
+     0,
      0,
      0,
      {
       "focus": true,
-      "y": 1.4,
-      "pitch": 0.01,
-      "d": 3.9,
+      "y": 1.38,
+      "pitch": 0.0,
+      "d": 3.6,
       "to": {
-       "d": 3.3
+       "d": 2.9
       },
-      "T": 1.4
+      "T": 0.9
      }
     ]
    ]
   },
   {
-   "indoor": false,
+   "indoor": true,
    "dress": false,
-   "life": false,
-   "ground": "#c4b9a6",
-   "floor": "#c4b9a6",
-   "sky": [
-    "#4fa8ee",
-    "#cfeaff"
-   ],
-   "horizon": "#cfeaff",
-   "name": "pkhotdogs",
-   "desc": "the sidewalk full of spectators: a man sells hot dogs from a cart with a striped umbrella, people eat and watch, a sign says TRY 31",
+   "wall": "#33203c",
+   "floor": "#2a1a30",
+   "windows": false,
+   "name": "ytcine",
+   "desc": "inside the dark movie theater: the popcorn guy sits right next to him, points at the screen and talks and talks, he stares ahead with the popcorn",
    "props": [
     [
-     "house",
-     -2.6,
-     -8.5,
+     "seat_row",
+     0,
+     0,
+     0,
+     {
+      "n": 3,
+      "cine": true
+     }
+    ],
+    [
+     "actor",
+     0.82,
+     0,
+     -0.35,
+     {
+      "who": "grandma",
+      "keep": true,
+      "y": -0.02,
+      "pose": "sit",
+      "mood": "angry"
+     }
+    ],
+    [
+     "actor",
+     0.0,
+     0.0,
+     -0.55,
+     {
+      "who": "brother",
+      "keep": true,
+      "dress": {
+       "hood": "#d6262e",
+       "cap": "#ffd23a"
+      },
+      "y": -0.02,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "happy",
+        "talk": true,
+        "y": -0.32
+       },
+       {
+        "t": "m0",
+        "pose": "laugh",
+        "mood": "happy",
+        "talk": true,
+        "y": -0.32
+       }
+      ],
+      "legs": false
+     }
+    ],
+    [
+     "actor",
+     -0.82,
+     0.0,
+     0.1,
+     {
+      "who": "hero",
+      "keep": true,
+      "y": -0.32,
+      "legs": false,
+      "pose": "stand",
+      "mood": "bored",
+      "prop": "popcorn"
+     }
+    ],
+    [
+     "plano",
+     -0.1,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.22,
+      "pitch": 0.05,
+      "d": 6.1,
+      "to": {
+       "d": 5.3
+      },
+      "T": 2.8,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e9edf2",
+   "floor": "#5a6a8a",
+   "windows": false,
+   "name": "ytgate",
+   "desc": "the door of the plane: a pilot with a mustache and a captain hat salutes him, he walks in with his suitcase",
+   "props": [
+    [
+     "plane_door",
+     0.0,
+     -3.6,
      0,
      {}
     ],
     [
-     "post_sign",
-     -0.72,
-     -1.2,
-     0.06,
-     {
-      "lines": [
-       "TRY",
-       "31"
-      ],
-      "w": 0.86,
-      "h": 0.86,
-      "py": 1.95,
-      "bg": "#17171c",
-      "fgs": "#ffb52a",
-      "sizes": [
-       0.62,
-       1.25
-      ]
-     }
-    ],
-    [
-     "snack_cart",
-     0.72,
-     -0.35,
-     -0.12,
-     {}
-    ],
-    [
      "actor",
-     0.78,
-     -0.95,
-     -0.1,
+     0.6,
+     -0.2,
+     -0.5,
      {
-      "who": "brother",
+      "who": "dad",
       "keep": true,
-      "y": 0.12,
+      "hat": "captain",
+      "dress": {
+       "hood": "#1d2438"
+      },
       "seq": [
        {
         "t": 0,
-        "pose": "give",
-        "mood": "happy",
-        "prop": "hotdog"
+        "pose": "salute",
+        "mood": "smug",
+        "voice": "boss"
        }
       ]
      }
     ],
     [
      "actor",
-     -0.42,
-     0.1,
-     0.35,
+     -0.58,
+     0.05,
+     0.5,
      {
-      "who": "grandma",
-      "keep": true,
-      "pose": "eat",
-      "mood": "happy",
-      "prop": "hotdog"
-     }
-    ],
-    [
-     "actor",
-     -1.02,
-     -0.3,
-     0.35,
-     {
-      "who": "cop",
+      "who": "hero",
       "keep": true,
       "pose": "stand",
       "mood": "happy",
-      "prop": "popcorn"
+      "prop": "suitcase"
      }
     ],
     [
@@ -79663,548 +79516,51 @@
      0,
      {
       "focus": true,
-      "y": 1.32,
-      "pitch": 0.04,
-      "d": 6.4,
-      "to": {
-       "d": 5.9
-      },
-      "T": 2.6,
-      "lin": true
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": false,
-   "dress": false,
-   "life": false,
-   "ground": "#c4b9a6",
-   "floor": "#c4b9a6",
-   "sky": [
-    "#4fa8ee",
-    "#cfeaff"
-   ],
-   "horizon": "#cfeaff",
-   "name": "pkjudges",
-   "desc": "the sidewalk: three judges sit behind a table and lift their scores, two, two and one and a half, a sign says TRY 58",
-   "props": [
-    [
-     "house",
-     2.6,
-     -8.5,
-     0,
-     {}
-    ],
-    [
-     "post_sign",
-     0.0,
-     -1.5,
-     0.06,
-     {
-      "lines": [
-       "TRY",
-       "58"
-      ],
-      "w": 0.86,
-      "h": 0.86,
-      "py": 2.35,
-      "bg": "#17171c",
-      "fgs": "#ffb52a",
-      "sizes": [
-       0.62,
-       1.25
-      ]
-     }
-    ],
-    [
-     "judge_desk",
-     0,
-     0.3,
-     0,
-     {
-      "w": 2.9
-     }
-    ],
-    [
-     "actor",
-     -0.9,
-     -0.3,
-     0.1,
-     {
-      "who": "boss",
-      "keep": true,
-      "pose": "stand",
-      "mood": "bored"
-     }
-    ],
-    [
-     "actor",
-     0.02,
-     -0.3,
-     0,
-     {
-      "who": "grandma",
-      "keep": true,
-      "pose": "stand",
-      "mood": "disgust",
-      "y": 0.12
-     }
-    ],
-    [
-     "actor",
-     0.92,
-     -0.3,
-     -0.1,
-     {
-      "who": "cop",
-      "keep": true,
-      "pose": "stand",
-      "mood": "bored"
-     }
-    ],
-    [
-     "score_paddle",
-     -0.5,
-     0.42,
-     0,
-     {
-      "y": 0.5,
-      "n": "2",
-      "at": "m0-0.2"
-     }
-    ],
-    [
-     "score_paddle",
-     0.42,
-     0.42,
-     0,
-     {
-      "y": 0.5,
-      "n": "2",
-      "at": "m0-0.1"
-     }
-    ],
-    [
-     "score_paddle",
-     1.08,
-     0.42,
-     0,
-     {
-      "y": 0.5,
-      "n": "1.5",
-      "at": "m0"
-     }
-    ],
-    [
-     "plano",
-     0.04,
-     0,
-     0,
-     {
-      "focus": true,
-      "y": 1.32,
-      "pitch": 0.04,
-      "d": 6.6,
-      "to": {
-       "d": 6.2
-      },
-      "T": 2.8,
-      "lin": true
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": false,
-   "dress": false,
-   "life": false,
-   "ground": "#8fa870",
-   "floor": "#8fa870",
-   "sky": [
-    "#4fa8ee",
-    "#cfeaff"
-   ],
-   "horizon": "#cfeaff",
-   "name": "pkslide",
-   "desc": "the street from above: the red car slides sideways into the space in one perfect move, sparkles all around it",
-   "props": [
-    [
-     "park_street",
-     0,
-     0,
-     0,
-     {}
-    ],
-    [
-     "park_car",
-     0,
-     0,
-     0,
-     {
-      "c": "#c8414a",
-      "path": [
-       [
-        0,
-        -3.4,
-        0.5,
-        0.0
-       ],
-       [
-        "m0-0.35",
-        -1.4,
-        -0.35,
-        0.5
-       ],
-       [
-        "m0+0.25",
-        0.0,
-        -1.35,
-        0.0
-       ]
-      ],
-      "spark": "m0+0.2"
-     }
-    ],
-    [
-     "actor",
-     1.6,
-     -3.9,
-     1.2,
-     {
-      "who": "dad",
-      "keep": true,
-      "s": 1.2,
-      "seq": [
-       {
-        "t": 0,
-        "pose": "think",
-        "mood": "confused"
-       },
-       {
-        "t": "m0+0.2",
-        "pose": "cheer",
-        "mood": "happy"
-       }
-      ]
-     }
-    ],
-    [
-     "actor",
-     -0.6,
-     -4.1,
-     1.2,
-     {
-      "who": "grandma",
-      "keep": true,
-      "s": 1.2,
-      "seq": [
-       {
-        "t": 0,
-        "pose": "stand",
-        "mood": "confused"
-       },
-       {
-        "t": "m0+0.3",
-        "pose": "cheer",
-        "mood": "happy"
-       }
-      ]
-     }
-    ],
-    [
-     "plano",
-     -0.1,
-     -1.75,
-     1.5708,
-     {
-      "focus": true,
-      "y": 0.4,
-      "pitch": 0.92,
-      "d": 15.0,
-      "to": {
-       "d": 13.4
-      },
-      "T": 2.8,
-      "lin": true,
-      "depth": 40
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": false,
-   "dress": false,
-   "life": false,
-   "ground": "#c4b9a6",
-   "floor": "#c4b9a6",
-   "sky": [
-    "#4fa8ee",
-    "#cfeaff"
-   ],
-   "horizon": "#cfeaff",
-   "name": "pkhug",
-   "desc": "the sidewalk: two total strangers hug each other and cry while confetti falls",
-   "props": [
-    [
-     "house",
-     -2.4,
-     -8.0,
-     0,
-     {}
-    ],
-    [
-     "tree",
-     2.1,
-     -4.6,
-     0,
-     {}
-    ],
-    [
-     "actor",
-     -0.3,
-     0,
-     0,
-     {
-      "who": "cop",
-      "keep": true,
-      "pose": "hug",
-      "mood": "cry",
-      "pair": 1,
-      "gap": 0.6
-     }
-    ],
-    [
-     "actor",
-     0.3,
-     0,
-     0,
-     {
-      "who": "grandma",
-      "keep": true,
-      "pose": "hug",
-      "mood": "cry",
-      "pair": -1,
-      "gap": 0.6
-     }
-    ],
-    [
-     "actor",
-     1.05,
-     -0.8,
-     -0.3,
-     {
-      "who": "mocker",
-      "keep": true,
-      "pose": "cheer",
-      "mood": "happy"
-     }
-    ],
-    [
-     "confetti_rain",
-     0,
-     0.3,
-     0,
-     {
-      "at": 0,
-      "n": 50
-     }
-    ],
-    [
-     "plano",
-     0.08,
-     0,
-     0,
-     {
-      "focus": true,
-      "y": 1.2,
+      "y": 1.26,
       "pitch": 0.03,
-      "d": 5.0,
-      "to": {
-       "d": 4.5
-      },
-      "T": 1.4
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": false,
-   "dress": false,
-   "life": false,
-   "ground": "#c4b9a6",
-   "floor": "#c4b9a6",
-   "sky": [
-    "#4fa8ee",
-    "#cfeaff"
-   ],
-   "horizon": "#cfeaff",
-   "name": "pkbow",
-   "desc": "the sidewalk: he stands in front of his perfectly parked car and takes a deep bow while everybody claps",
-   "props": [
-    [
-     "car",
-     0.1,
-     -2.6,
-     1.5708,
-     {
-      "c": "#c8414a"
-     }
-    ],
-    [
-     "actor",
-     -0.98,
-     -0.95,
-     0.3,
-     {
-      "who": "dad",
-      "keep": true,
-      "pose": "clap",
-      "mood": "happy"
-     }
-    ],
-    [
-     "actor",
-     0.98,
-     -0.95,
-     -0.3,
-     {
-      "who": "cop",
-      "keep": true,
-      "pose": "clap",
-      "mood": "love"
-     }
-    ],
-    [
-     "actor",
-     0,
-     0,
-     0,
-     {
-      "who": "hero",
-      "keep": true,
-      "seq": [
-       {
-        "t": 0,
-        "pose": "cheer",
-        "mood": "happy"
-       },
-       {
-        "t": "m0-0.1",
-        "pose": "bow",
-        "mood": "smug"
-       }
-      ]
-     }
-    ],
-    [
-     "confetti_rain",
-     0,
-     0.3,
-     0,
-     {
-      "at": 0,
-      "n": 36
-     }
-    ],
-    [
-     "plano",
-     0,
-     -0.1,
-     0,
-     {
-      "focus": true,
-      "y": 1.12,
-      "pitch": 0.04,
       "d": 5.9,
       "to": {
        "d": 5.4
       },
-      "T": 2.6,
+      "T": 1.9,
       "lin": true
      }
     ]
    ]
   },
   {
-   "indoor": false,
+   "indoor": true,
    "dress": false,
-   "life": false,
-   "ground": "#c4b9a6",
-   "floor": "#c4b9a6",
-   "sky": [
-    "#4fa8ee",
-    "#cfeaff"
-   ],
-   "horizon": "#cfeaff",
-   "name": "pksign",
-   "desc": "close-up of the street sign above his car: NO PARKING, EVER, and a smaller sign under it that says SERIOUSLY",
+   "wall": "#e9edf2",
+   "floor": "#5a6a8a",
+   "windows": false,
+   "name": "ytoops2",
+   "desc": "the door of the plane: extreme close-up, he covers his mouth with both hands, too late",
    "props": [
     [
-     "tree",
-     -1.7,
-     -4.6,
+     "plane_door",
+     0.0,
+     -3.6,
      0,
      {}
     ],
     [
-     "post_sign",
-     0,
-     0,
-     0,
-     {
-      "lines": [
-       "NO PARKING",
-       "EVER"
-      ],
-      "w": 1.4,
-      "h": 1.06,
-      "py": 1.62,
-      "bg": "#ffffff",
-      "fgs": "#d6262e",
-      "sizes": [
-       0.8,
-       1.2
-      ],
-      "pole": "#8a8e96"
-     }
-    ],
-    [
-     "post_sign",
-     0,
-     0.06,
-     0,
-     {
-      "lines": [
-       "SERIOUSLY"
-      ],
-      "w": 1.05,
-      "h": 0.28,
-      "py": 0.9,
-      "bg": "#ffffff",
-      "fgs": "#d6262e",
-      "pole": "#8a8e96"
-     }
-    ],
-    [
      "actor",
-     -0.72,
-     0.75,
-     2.7,
+     0,
+     0,
+     0,
      {
       "who": "hero",
       "keep": true,
-      "y": -0.35,
-      "legs": false,
       "seq": [
        {
         "t": 0,
-        "pose": "look",
-        "mood": "confused"
+        "pose": "point",
+        "mood": "happy"
        },
        {
-        "t": "m0",
-        "pose": "stand",
+        "t": 0.3,
+        "pose": "scream",
         "mood": "shock"
        }
       ]
@@ -80212,1755 +79568,82 @@
     ],
     [
      "plano",
-     -0.02,
-     0,
-     0,
-     {
-      "focus": true,
-      "y": 1.42,
-      "pitch": -0.03,
-      "d": 4.9,
-      "to": {
-       "d": 4.2
-      },
-      "T": 2.6,
-      "lin": true
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": false,
-   "dress": false,
-   "life": false,
-   "ground": "#c4b9a6",
-   "floor": "#c4b9a6",
-   "sky": [
-    "#4fa8ee",
-    "#cfeaff"
-   ],
-   "horizon": "#cfeaff",
-   "name": "pktow",
-   "desc": "a yellow tow truck seen from the front with flashing lights: the driver smiles, then he looks at the tiny space and starts to sweat",
-   "props": [
-    [
-     "house",
-     -3.6,
-     -7.5,
-     0,
-     {}
-    ],
-    [
-     "house",
-     3.2,
-     -8.0,
-     0,
-     {}
-    ],
-    [
-     "tree",
-     -1.2,
-     -5.2,
-     0,
-     {}
-    ],
-    [
-     "tree",
-     2.0,
-     -4.6,
-     0,
-     {}
-    ],
-    [
-     "car_face",
-     0,
-     0,
-     0,
-     {
-      "c": "#f2b830",
-      "tow": true
-     }
-    ],
-    [
-     "actor",
-     0.24,
-     -0.98,
-     0,
-     {
-      "who": "boss",
-      "keep": true,
-      "legs": false,
-      "y": 0.2,
-      "seq": [
-       {
-        "t": 0,
-        "pose": "sit",
-        "mood": "smug",
-        "prop": "steering_wheel"
-       },
-       {
-        "t": "m0",
-        "pose": "sit",
-        "mood": "scared",
-        "prop": "steering_wheel"
-       }
-      ]
-     }
-    ],
-    [
-     "plano",
      0,
      0,
      0,
      {
       "focus": true,
-      "y": 1.36,
-      "pitch": 0.03,
-      "d": 5.7,
+      "y": 1.38,
+      "pitch": 0.0,
+      "d": 3.4,
       "to": {
-       "d": 4.7
+       "d": 2.7
       },
-      "T": 2.8,
-      "lin": true
+      "T": 0.9
      }
     ]
    ]
   },
   {
-   "indoor": false,
+   "indoor": true,
    "dress": false,
-   "life": false,
-   "ground": "#c4b9a6",
-   "floor": "#c4b9a6",
-   "sky": [
-    "#4fa8ee",
-    "#cfeaff"
-   ],
-   "horizon": "#cfeaff",
-   "name": "pkturn",
-   "desc": "the sidewalk: everybody turns around at the same time and stares at the camera with crossed arms and hot dogs, he is in the first row now",
+   "wall": "#e9edf2",
+   "floor": "#5a6a8a",
+   "windows": false,
+   "name": "ytrow",
+   "desc": "inside the plane: the pilot sits next to him with sunglasses and a cocktail and relaxes, a sign says row 14, the other passengers look worried",
    "props": [
     [
-     "house",
-     -2.6,
-     -8.5,
+     "seat_row",
      0,
-     {}
+     0,
+     0,
+     {
+      "row": 14
+     }
     ],
     [
      "actor",
-     -0.86,
-     -0.75,
-     0.15,
+     0.02,
+     0.0,
+     -0.1,
      {
       "who": "dad",
       "keep": true,
-      "seq": [
-       {
-        "t": 0,
-        "ry": 2.4,
-        "pose": "stand",
-        "mood": "happy"
-       },
-       {
-        "t": 0.35,
-        "ry": 0.15,
-        "pose": "cross_arms",
-        "mood": "bored"
-       }
-      ]
-     }
-    ],
-    [
-     "actor",
-     0.86,
-     -0.75,
-     -0.15,
-     {
-      "who": "cop",
-      "keep": true,
-      "seq": [
-       {
-        "t": 0,
-        "ry": -2.4,
-        "pose": "stand",
-        "mood": "happy"
-       },
-       {
-        "t": 0.45,
-        "ry": -0.15,
-        "pose": "stand",
-        "mood": "bored",
-        "prop": "hotdog"
-       }
-      ]
-     }
-    ],
-    [
-     "actor",
-     0.0,
-     -1.35,
-     0,
-     {
-      "who": "grandma",
-      "keep": true,
-      "seq": [
-       {
-        "t": 0,
-        "ry": 2.6,
-        "pose": "stand",
-        "mood": "happy"
-       },
-       {
-        "t": 0.5,
-        "ry": 0,
-        "pose": "stand",
-        "mood": "bored"
-       }
-      ]
-     }
-    ],
-    [
-     "actor",
-     0,
-     0.05,
-     0,
-     {
-      "who": "hero",
-      "keep": true,
-      "seq": [
-       {
-        "t": 0,
-        "ry": 2.7,
-        "pose": "stand",
-        "mood": "happy"
-       },
-       {
-        "t": 0.4,
-        "ry": 0,
-        "pose": "eat",
-        "mood": "smug",
-        "prop": "hotdog"
-       }
-      ]
-     }
-    ],
-    [
-     "plano",
-     0,
-     -0.2,
-     0,
-     {
-      "focus": true,
-      "y": 1.26,
-      "pitch": 0.04,
-      "d": 5.9,
-      "to": {
-       "d": 5.2
+      "hat": "captain",
+      "dress": {
+       "hood": "#1d2438"
       },
-      "T": 1.7,
-      "lin": true
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": false,
-   "dress": false,
-   "life": false,
-   "ground": "#c4b9a6",
-   "floor": "#c4b9a6",
-   "sky": [
-    "#4fa8ee",
-    "#cfeaff"
-   ],
-   "horizon": "#cfeaff",
-   "name": "pkradio2",
-   "desc": "close-up of the tow truck radio: another hand with a dark sleeve turns the volume knob all the way down",
-   "props": [
-    [
-     "radio_dash",
-     0,
-     0,
-     0,
-     {
-      "y": 1.2,
-      "at": "m0-0.15",
-      "sleeve": "#3a3e46",
-      "from": 28,
-      "to": 2
-     }
-    ],
-    [
-     "plano",
-     0.0,
-     0,
-     0,
-     {
-      "focus": true,
-      "y": 1.16,
-      "pitch": 0.0,
-      "d": 5.2,
-      "to": {
-       "d": 4.4
-      },
-      "T": 1.8,
-      "lin": true,
-      "depth": 3
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": true,
-   "dress": false,
-   "wall": "#cfe6d8",
-   "floor": "#d8b888",
-   "windows": false,
-   "name": "kwenter",
-   "desc": "his kitchen: the tap is running, the sink overflows and there is a puddle on the floor, he walks in, stops and scratches his head",
-   "props": [
-    [
-     "flood_kitchen",
-     0,
-     0,
-     0,
-     {}
-    ],
-    [
-     "flood_water",
-     0,
-     0,
-     0,
-     {
-      "from": 0.02,
-      "to": 0.07,
-      "T": 3.0,
-      "a": 0.35
-     }
-    ],
-    [
-     "actor",
-     0.95,
-     0.3,
-     -0.3,
-     {
-      "who": "hero",
-      "keep": true,
-      "seq": [
-       {
-        "t": 0,
-        "pose": "walk",
-        "mood": "happy",
-        "to": [
-         0.35,
-         0.1
-        ],
-        "T": 0.8
-       },
-       {
-        "t": 0.8,
-        "pose": "shrug",
-        "mood": "confused"
-       }
-      ],
-      "lead": 0.6
-     }
-    ],
-    [
-     "plano",
-     0.08,
-     -0.3,
-     0,
-     {
-      "focus": true,
-      "y": 1.2,
-      "pitch": 0.07,
-      "d": 6.6,
-      "to": {
-       "d": 6.0
-      },
-      "T": 1.6,
-      "lin": true
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": true,
-   "dress": false,
-   "wall": "#cfe6d8",
-   "floor": "#d8b888",
-   "windows": false,
-   "name": "kwwhy",
-   "desc": "his kitchen: close-up of his empty face with a finger on his chin, behind him the sink keeps overflowing",
-   "props": [
-    [
-     "flood_kitchen",
-     0,
-     0,
-     0,
-     {
-      "sx": 0.62
-     }
-    ],
-    [
-     "flood_water",
-     0,
-     0,
-     0,
-     {
-      "y": 0.08,
-      "a": 0.35
-     }
-    ],
-    [
-     "actor",
-     -0.2,
-     0.1,
-     0.1,
-     {
-      "who": "hero",
-      "keep": true,
-      "pose": "think",
-      "mood": "confused"
-     }
-    ],
-    [
-     "plano",
-     0.05,
-     0,
-     0,
-     {
-      "focus": true,
-      "y": 1.32,
-      "pitch": 0.03,
-      "d": 4.6,
-      "to": {
-       "d": 4.1
-      },
-      "T": 1.5,
-      "lin": true
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": true,
-   "dress": false,
-   "wall": "#cfe6d8",
-   "floor": "#d8b888",
-   "windows": false,
-   "name": "kwopen",
-   "desc": "seen from inside his fridge: the door opens, he looks in with a blank face, the kitchen floor behind him is under water",
-   "props": [
-    [
-     "flood_kitchen",
-     0,
-     0,
-     0,
-     {
-      "fridge": false
-     }
-    ],
-    [
-     "flood_water",
-     0,
-     0,
-     0,
-     {
-      "y": 0.16
-     }
-    ],
-    [
-     "actor",
-     0,
-     -0.25,
-     0,
-     {
-      "who": "hero",
-      "keep": true,
-      "pose": "look",
-      "mood": "confused"
-     }
-    ],
-    [
-     "fridge_pov",
-     0,
-     0,
-     0,
-     {
-      "z": 0.95,
-      "shut": [
-       [
-        -1,
-        0.12
-       ]
-      ]
-     }
-    ],
-    [
-     "plano",
-     0,
-     0,
-     0,
-     {
-      "focus": true,
-      "y": 1.32,
-      "pitch": 0.02,
-      "d": 5.2,
-      "to": {
-       "d": 4.8
-      },
-      "T": 2.0,
-      "lin": true
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": true,
-   "dress": false,
-   "wall": "#cfe6d8",
-   "floor": "#d8b888",
-   "windows": false,
-   "name": "kwnotit",
-   "desc": "seen from inside his fridge: close-up, he moves the ketchup to one side with a serious face, no, that is not it",
-   "props": [
-    [
-     "flood_kitchen",
-     0,
-     0,
-     0,
-     {
-      "fridge": false
-     }
-    ],
-    [
-     "flood_water",
-     0,
-     0,
-     0,
-     {
-      "y": 0.2
-     }
-    ],
-    [
-     "actor",
-     0,
-     -0.1,
-     0,
-     {
-      "who": "hero",
-      "keep": true,
-      "pose": "look",
-      "mood": "bored"
-     }
-    ],
-    [
-     "fridge_pov",
-     0,
-     0,
-     0,
-     {
-      "z": 0.95
-     }
-    ],
-    [
-     "plano",
-     0,
-     0,
-     0,
-     {
-      "focus": true,
-      "y": 1.36,
-      "pitch": 0.01,
-      "d": 4.2,
-      "to": {
-       "d": 3.9
-      },
-      "T": 1.0
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": true,
-   "dress": false,
-   "wall": "#cfe6d8",
-   "floor": "#d8b888",
-   "windows": false,
-   "name": "kwclose",
-   "desc": "his kitchen: he closes the door of the big green fridge and keeps his hand on it, the water is at his knees and a slipper floats by",
-   "props": [
-    [
-     "flood_kitchen",
-     0,
-     0,
-     0,
-     {
-      "fx": -0.72,
-      "run": true
-     }
-    ],
-    [
-     "flood_water",
-     0,
-     0,
-     0,
-     {
-      "y": 0.34
-     }
-    ],
-    [
-     "float_junk",
-     0,
-     0,
-     0,
-     {
-      "y": 0.34,
-      "items": [
-       [
-        "slipper",
-        0.95,
-        0.5
-       ]
-      ],
-      "drift": -0.15
-     }
-    ],
-    [
-     "actor",
-     0.22,
-     -0.75,
-     -0.75,
-     {
-      "who": "hero",
-      "keep": true,
-      "seq": [
-       {
-        "t": 0,
-        "pose": "shove",
-        "mood": "bored"
-       },
-       {
-        "t": 0.6,
-        "pose": "think",
-        "mood": "confused"
-       }
-      ]
-     }
-    ],
-    [
-     "plano",
-     -0.1,
-     -0.4,
-     0,
-     {
-      "focus": true,
-      "y": 1.22,
-      "pitch": 0.05,
-      "d": 5.4,
-      "to": {
-       "d": 5.0
-      },
-      "T": 1.2
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": true,
-   "dress": false,
-   "wall": "#cfe6d8",
-   "floor": "#d8b888",
-   "windows": false,
-   "name": "kwagain",
-   "desc": "seen from inside his fridge: it is dark, then the door opens again and he looks in with a hopeful face, the water behind him is higher",
-   "props": [
-    [
-     "flood_kitchen",
-     0,
-     0,
-     0,
-     {
-      "fridge": false
-     }
-    ],
-    [
-     "flood_water",
-     0,
-     0,
-     0,
-     {
-      "y": 0.45
-     }
-    ],
-    [
-     "actor",
-     0,
-     -0.25,
-     0,
-     {
-      "who": "hero",
-      "keep": true,
-      "seq": [
-       {
-        "t": 0,
-        "pose": "look",
-        "mood": "happy"
-       },
-       {
-        "t": "m0",
-        "pose": "look",
-        "mood": "sad"
-       }
-      ]
-     }
-    ],
-    [
-     "fridge_pov",
-     0,
-     0,
-     0,
-     {
-      "z": 0.95,
-      "shut": [
-       [
-        -1,
-        0.16
-       ]
-      ]
-     }
-    ],
-    [
-     "plano",
-     0,
-     0,
-     0,
-     {
-      "focus": true,
-      "y": 1.32,
-      "pitch": 0.02,
-      "d": 5.0,
-      "to": {
-       "d": 4.6
-      },
-      "T": 2.0,
-      "lin": true
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": true,
-   "dress": false,
-   "wall": "#cfe6d8",
-   "floor": "#d8b888",
-   "windows": false,
-   "name": "kwphone",
-   "desc": "his kitchen: he leans on the counter and scrolls on his phone while the clock spins and the water rises up to his waist, a rubber duck floats by",
-   "props": [
-    [
-     "flood_kitchen",
-     0,
-     0,
-     0,
-     {}
-    ],
-    [
-     "wall_clock",
-     0.0,
-     -1.98,
-     0,
-     {
-      "y": 2.98,
-      "r": 0.3,
-      "from": 1,
-      "to": 5,
-      "at": "m0-0.6",
-      "T": 1.3
-     }
-    ],
-    [
-     "flood_water",
-     0,
-     0,
-     0,
-     {
-      "from": 0.45,
-      "to": 0.8,
-      "at": "m0-0.6",
-      "T": 1.4
-     }
-    ],
-    [
-     "float_junk",
-     0,
-     0,
-     0,
-     {
-      "y": 0.62,
-      "items": [
-       [
-        "duck",
-        -0.75,
-        0.55
-       ]
-      ],
-      "drift": 0.22
-     }
-    ],
-    [
-     "actor",
-     0.35,
-     0.0,
-     -0.15,
-     {
-      "who": "hero",
-      "keep": true,
-      "pose": "phone",
-      "mood": "bored",
-      "prop": "phone_chat"
-     }
-    ],
-    [
-     "plano",
-     0,
-     -0.2,
-     0,
-     {
-      "focus": true,
-      "y": 1.45,
-      "pitch": 0.05,
-      "d": 6.4,
-      "to": {
-       "d": 5.7
-      },
-      "T": 3.0,
-      "lin": true
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": true,
-   "dress": false,
-   "wall": "#cfe6d8",
-   "floor": "#d8b888",
-   "windows": false,
-   "name": "kwthink",
-   "desc": "his kitchen: he presses two fingers on his forehead and thinks very hard, the water is up to his chest, a box of cereal and a mug float around him",
-   "props": [
-    [
-     "flood_kitchen",
-     0,
-     0,
-     0,
-     {}
-    ],
-    [
-     "flood_water",
-     0,
-     0,
-     0,
-     {
-      "y": 0.86
-     }
-    ],
-    [
-     "float_junk",
-     0,
-     0,
-     0,
-     {
-      "y": 0.86,
-      "items": [
-       [
-        "cereal",
-        0.78,
-        0.35
-       ],
-       [
-        "mug",
-        -0.72,
-        0.5
-       ],
-       [
-        "banana",
-        -0.95,
-        -0.4
-       ]
-      ]
-     }
-    ],
-    [
-     "actor",
-     0,
-     0.1,
-     0,
-     {
-      "who": "hero",
-      "keep": true,
-      "pose": "think",
-      "mood": "confused"
-     }
-    ],
-    [
-     "plano",
-     0,
-     0,
-     0,
-     {
-      "focus": true,
-      "y": 1.32,
-      "pitch": 0.04,
-      "d": 4.9,
-      "to": {
-       "d": 4.3
-      },
-      "T": 1.4,
-      "lin": true
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": true,
-   "dress": false,
-   "wall": "#e8c8a0",
-   "floor": "#a8704a",
-   "windows": false,
-   "name": "kwwade",
-   "desc": "his living room under water: he wades slowly toward the couch, which floats in the middle of the room",
-   "props": [
-    [
-     "lamp",
-     1.3,
-     -1.5,
-     0,
-     {}
-    ],
-    [
-     "flood_water",
-     0,
-     0,
-     0,
-     {
-      "y": 0.58
-     }
-    ],
-    [
-     "float_sofa",
-     -0.5,
-     -0.9,
-     0.15,
-     {
-      "up": 0.4
-     }
-    ],
-    [
-     "actor",
-     1.15,
-     0.25,
-     -0.8,
-     {
-      "who": "hero",
-      "keep": true,
-      "seq": [
-       {
-        "t": 0,
-        "pose": "walk",
-        "mood": "bored",
-        "to": [
-         0.35,
-         0.0
-        ],
-        "T": 1.6
-       }
-      ]
-     }
-    ],
-    [
-     "float_junk",
-     0,
-     0,
-     0,
-     {
-      "y": 0.58,
-      "items": [
-       [
-        "mug",
-        -0.9,
-        0.5
-       ]
-      ]
-     }
-    ],
-    [
-     "plano",
-     0.05,
-     -0.2,
-     0,
-     {
-      "focus": true,
-      "y": 1.3,
-      "pitch": 0.06,
-      "d": 6.2,
-      "to": {
-       "d": 5.8
-      },
-      "T": 1.6,
-      "lin": true
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": true,
-   "dress": false,
-   "wall": "#e8c8a0",
-   "floor": "#a8704a",
-   "windows": false,
-   "name": "kwcouch",
-   "desc": "his living room under water: the couch floats like a boat, he climbs on it and sits down exactly where he sat before",
-   "props": [
-    [
-     "sun_window",
-     -0.95,
-     -2.0,
-     0,
-     {
-      "y": 2.05,
-      "w": 0.9,
-      "h": 0.95,
-      "at": 99
-     }
-    ],
-    [
-     "lamp",
-     1.35,
-     -1.2,
-     0,
-     {}
-    ],
-    [
-     "flood_water",
-     0,
-     0,
-     0,
-     {
-      "y": 0.6
-     }
-    ],
-    [
-     "float_sofa",
-     0,
-     -0.25,
-     0,
-     {
-      "up": 0.42
-     }
-    ],
-    [
-     "float_junk",
-     0,
-     0,
-     0,
-     {
-      "y": 0.6,
-      "items": [
-       [
-        "slipper",
-        -1.05,
-        0.5
-       ],
-       [
-        "duck",
-        1.0,
-        0.55
-       ]
-      ]
-     }
-    ],
-    [
-     "actor",
-     0,
-     -0.12,
-     0,
-     {
-      "who": "hero",
-      "keep": true,
-      "y": 0.55,
-      "rock": true,
-      "pose": "sit",
-      "mood": "happy"
-     }
-    ],
-    [
-     "plano",
-     0,
-     -0.1,
-     0,
-     {
-      "focus": true,
-      "y": 1.42,
-      "pitch": 0.06,
-      "d": 5.9,
-      "to": {
-       "d": 5.4
-      },
-      "T": 2.6,
-      "lin": true
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": true,
-   "dress": false,
-   "wall": "#e8c8a0",
-   "floor": "#a8704a",
-   "windows": false,
-   "name": "kwworks",
-   "desc": "his living room under water: close-up on the floating couch, his eyes open wide, a light bulb pops up over his head",
-   "props": [
-    [
-     "flood_water",
-     0,
-     0,
-     0,
-     {
-      "y": 0.6
-     }
-    ],
-    [
-     "float_sofa",
-     0,
-     -0.25,
-     0,
-     {
-      "up": 0.42
-     }
-    ],
-    [
-     "idea_bulb",
-     0,
-     -0.1,
-     0,
-     {
-      "y": 2.35,
-      "at": "m0-0.1"
-     }
-    ],
-    [
-     "actor",
-     0,
-     -0.12,
-     0,
-     {
-      "who": "hero",
-      "keep": true,
-      "y": 0.55,
-      "rock": true,
-      "seq": [
-       {
-        "t": 0,
-        "pose": "sit",
-        "mood": "confused"
-       },
-       {
-        "t": "m0-0.05",
-        "pose": "cheer",
-        "mood": "happy"
-       }
-      ]
-     }
-    ],
-    [
-     "plano",
-     0,
-     -0.1,
-     0,
-     {
-      "focus": true,
-      "y": 1.78,
-      "pitch": 0.02,
-      "d": 4.8,
-      "to": {
-       "d": 4.2
-      },
-      "T": 1.8,
-      "lin": true
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": true,
-   "dress": false,
-   "wall": "#cfe6d8",
-   "floor": "#d8b888",
-   "windows": false,
-   "name": "kwrun",
-   "desc": "his kitchen: he runs back in through the water, splashing, and stops with an empty face, he has already forgotten",
-   "props": [
-    [
-     "flood_kitchen",
-     0,
-     0,
-     0,
-     {}
-    ],
-    [
-     "flood_water",
-     0,
-     0,
-     0,
-     {
-      "y": 0.62
-     }
-    ],
-    [
-     "splash_run",
-     0,
-     0.35,
-     0,
-     {
-      "y": 0.62,
-      "at": 0.05,
-      "T": 0.95,
-      "from": 1.4,
-      "to": 0.15
-     }
-    ],
-    [
-     "actor",
-     1.5,
-     0.1,
-     -0.5,
-     {
-      "who": "hero",
-      "keep": true,
-      "seq": [
-       {
-        "t": 0,
-        "pose": "run",
-        "mood": "happy",
-        "to": [
-         0.1,
-         0.1
-        ],
-        "T": 1.0
-       },
-       {
-        "t": 1.0,
-        "pose": "stand",
-        "mood": "happy"
-       },
-       {
-        "t": "m0-0.05",
-        "pose": "stand",
-        "mood": "bored"
-       }
-      ]
-     }
-    ],
-    [
-     "plano",
-     0.05,
-     -0.1,
-     0,
-     {
-      "focus": true,
-      "y": 1.32,
-      "pitch": 0.04,
-      "d": 5.9,
-      "to": {
-       "d": 4.6
-      },
-      "T": 2.2,
-      "lin": true
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": true,
-   "dress": false,
-   "wall": "#cfe6d8",
-   "floor": "#d8b888",
-   "windows": false,
-   "name": "kwfish",
-   "desc": "his kitchen with water up to his neck: his goldfish swims free next to him, he asks it a question and the fish shrugs with both fins",
-   "props": [
-    [
-     "flood_kitchen",
-     0,
-     0,
-     0,
-     {}
-    ],
-    [
-     "flood_water",
-     0,
-     0,
-     0,
-     {
-      "y": 1.02
-     }
-    ],
-    [
-     "gold_fish",
-     0.62,
-     0.55,
-     -0.25,
-     {
-      "y": 0.72,
-      "s": 1.35,
-      "shrug": "m0"
-     }
-    ],
-    [
-     "float_junk",
-     0,
-     0,
-     0,
-     {
-      "y": 1.02,
-      "items": [
-       [
-        "duck",
-        -0.95,
-        -0.2
-       ]
-      ]
-     }
-    ],
-    [
-     "actor",
-     -0.42,
-     0.15,
-     0.45,
-     {
-      "who": "hero",
-      "keep": true,
-      "seq": [
-       {
-        "t": 0,
-        "pose": "give",
-        "mood": "confused"
-       },
-       {
-        "t": "m0+0.2",
-        "pose": "shrug",
-        "mood": "confused"
-       }
-      ]
-     }
-    ],
-    [
-     "plano",
-     0.05,
-     0,
-     0,
-     {
-      "focus": true,
-      "y": 1.08,
-      "pitch": 0.02,
-      "d": 4.9,
-      "to": {
-       "d": 4.4
-      },
-      "T": 3.0,
-      "lin": true
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": true,
-   "dress": false,
-   "wall": "#cfe6d8",
-   "floor": "#d8b888",
-   "windows": false,
-   "name": "kwcall",
-   "desc": "his kitchen with water up to his chest: his phone rings above the water, the screen says MOM",
-   "props": [
-    [
-     "flood_kitchen",
-     0,
-     0,
-     0,
-     {}
-    ],
-    [
-     "flood_water",
-     0,
-     0,
-     0,
-     {
-      "y": 1.0
-     }
-    ],
-    [
-     "actor",
-     0,
-     0.1,
-     0,
-     {
-      "who": "hero",
-      "keep": true,
-      "pose": "phone",
-      "mood": "happy",
-      "prop": "smartphone"
-     }
-    ],
-    [
-     "ring_waves",
-     0.42,
-     0.55,
-     0,
-     {
-      "y": 1.42,
-      "at": 0
-     }
-    ],
-    [
-     "float_junk",
-     0,
-     0,
-     0,
-     {
-      "y": 1.0,
-      "items": [
-       [
-        "cereal",
-        0.85,
-        0.3
-       ]
-      ]
-     }
-    ],
-    [
-     "plano",
-     0,
-     0,
-     0,
-     {
-      "focus": true,
-      "y": 1.36,
-      "pitch": 0.03,
-      "d": 4.8,
-      "to": {
-       "d": 4.4
-      },
-      "T": 1.0
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": true,
-   "dress": false,
-   "wall": "#f6e2d8",
-   "floor": "#d8b888",
-   "windows": false,
-   "name": "kwmomhome",
-   "desc": "his mom in her own dry and tidy kitchen with the phone on her ear, she raises one eyebrow, she knows something is wrong",
-   "props": [
-    [
-     "flood_kitchen",
-     0,
-     0,
-     0,
-     {
-      "run": false,
-      "over": false,
-      "c": "#f2c8c8",
-      "fc": "#e0a03a"
-     }
-    ],
-    [
-     "actor",
-     0,
-     0,
-     0,
-     {
-      "who": "mom",
-      "keep": true,
-      "seq": [
-       {
-        "t": 0,
-        "pose": "phone",
-        "mood": "confused",
-        "prop": "smartphone",
-        "voice": "mom"
-       }
-      ]
-     }
-    ],
-    [
-     "plano",
-     0,
-     -0.1,
-     0,
-     {
-      "focus": true,
-      "y": 1.26,
-      "pitch": 0.03,
-      "d": 4.9,
-      "to": {
-       "d": 4.4
-      },
-      "T": 1.8,
-      "lin": true
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": true,
-   "dress": false,
-   "wall": "#cfe6d8",
-   "floor": "#d8b888",
-   "windows": false,
-   "name": "kwmom",
-   "desc": "his kitchen with water up to his chin: he holds the phone above the water, looks at the running tap behind him and says no",
-   "props": [
-    [
-     "flood_kitchen",
-     0,
-     0,
-     0,
-     {
-      "sx": 0.72
-     }
-    ],
-    [
-     "flood_water",
-     0,
-     0,
-     0,
-     {
-      "y": 1.1
-     }
-    ],
-    [
-     "actor",
-     -0.25,
-     0.1,
-     0,
-     {
-      "who": "hero",
-      "keep": true,
-      "y": 0.06,
-      "seq": [
-       {
-        "t": 0,
-        "pose": "phone",
-        "mood": "smug",
-        "prop": "smartphone"
-       }
-      ]
-     }
-    ],
-    [
-     "float_junk",
-     0,
-     0,
-     0,
-     {
-      "y": 1.1,
-      "items": [
-       [
-        "slipper",
-        -0.95,
-        0.35
-       ]
-      ]
-     }
-    ],
-    [
-     "plano",
-     0.05,
-     0,
-     0,
-     {
-      "focus": true,
-      "y": 1.42,
-      "pitch": 0.02,
-      "d": 4.6,
-      "to": {
-       "d": 4.0
-      },
-      "T": 1.6,
-      "lin": true
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": true,
-   "dress": false,
-   "wall": "#e8c8a0",
-   "floor": "#a8704a",
-   "windows": false,
-   "name": "kwboat",
-   "desc": "his living room flooded almost to the ceiling: a man in a rescue boat reaches out his hand, he floats on his couch and politely says no",
-   "props": [
-    [
-     "flood_water",
-     0,
-     0,
-     0,
-     {
-      "y": 1.05
-     }
-    ],
-    [
-     "rescue_boat",
-     0.72,
-     -0.35,
-     0,
-     {
-      "up": 1.05
-     }
-    ],
-    [
-     "actor",
-     0.72,
-     -0.45,
-     -0.35,
-     {
-      "who": "cop",
-      "keep": true,
-      "y": 0.72,
+      "y": -0.32,
       "legs": false,
       "seq": [
        {
         "t": 0,
-        "pose": "give",
-        "mood": "scared"
-       },
+        "pose": "drink",
+        "mood": "love",
+        "prop": "cocktail"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.82,
+     0.0,
+     0.5,
+     {
+      "who": "hero",
+      "keep": true,
+      "y": -0.32,
+      "legs": false,
+      "seq": [
        {
-        "t": "m0",
+        "t": 0,
         "pose": "stand",
         "mood": "confused"
-       }
-      ]
-     }
-    ],
-    [
-     "float_sofa",
-     -0.72,
-     -0.1,
-     0,
-     {
-      "up": 0.86
-     }
-    ],
-    [
-     "actor",
-     -0.72,
-     0.02,
-     0.3,
-     {
-      "who": "hero",
-      "keep": true,
-      "y": 0.98,
-      "rock": true,
-      "seq": [
-       {
-        "t": 0,
-        "pose": "sit",
-        "mood": "bored"
        },
        {
-        "t": "m0",
-        "pose": "sit",
-        "mood": "happy",
-        "talk": true
-       }
-      ]
-     }
-    ],
-    [
-     "float_junk",
-     0,
-     0,
-     0,
-     {
-      "y": 1.05,
-      "items": [
-       [
-        "duck",
-        0.1,
-        0.7
-       ]
-      ]
-     }
-    ],
-    [
-     "plano",
-     0,
-     -0.1,
-     0,
-     {
-      "focus": true,
-      "y": 1.72,
-      "pitch": 0.05,
-      "d": 7.0,
-      "to": {
-       "d": 6.3
-      },
-      "T": 5.0,
-      "lin": true
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": true,
-   "dress": false,
-   "wall": "#cfe6d8",
-   "floor": "#d8b888",
-   "windows": false,
-   "name": "kwhit",
-   "desc": "close-up of his face in the flooded kitchen: his eyes open wide, he remembers",
-   "props": [
-    [
-     "flood_kitchen",
-     0,
-     0,
-     0,
-     {}
-    ],
-    [
-     "flood_water",
-     0,
-     0,
-     0,
-     {
-      "y": 1.0
-     }
-    ],
-    [
-     "actor",
-     0,
-     0,
-     0,
-     {
-      "who": "hero",
-      "keep": true,
-      "seq": [
-       {
-        "t": 0,
-        "pose": "think",
-        "mood": "confused"
-       },
-       {
-        "t": 0.35,
+        "t": 0.7,
         "pose": "recoil",
         "mood": "shock"
        }
@@ -81968,163 +79651,33 @@
      }
     ],
     [
-     "plano",
-     0,
-     0,
-     0,
-     {
-      "focus": true,
-      "y": 1.42,
-      "pitch": 0.0,
-      "d": 3.9,
-      "to": {
-       "d": 3.1
-      },
-      "T": 1.2
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": true,
-   "dress": false,
-   "wall": "#cfe6d8",
-   "floor": "#d8b888",
-   "windows": false,
-   "name": "kwthirst",
-   "desc": "the flooded kitchen: he raises one finger with a huge smile, a light bulb pops up over his head",
-   "props": [
-    [
-     "flood_kitchen",
-     0,
-     0,
-     0,
-     {}
-    ],
-    [
-     "flood_water",
-     0,
-     0,
-     0,
-     {
-      "y": 1.0
-     }
-    ],
-    [
-     "idea_bulb",
-     0,
-     0,
-     0,
-     {
-      "y": 2.02,
-      "at": 0.05
-     }
-    ],
-    [
      "actor",
+     0.84,
      0,
-     0,
-     0,
+     -0.4,
      {
-      "who": "hero",
+      "who": "sister",
       "keep": true,
-      "pose": "point",
-      "mood": "happy"
+      "y": -0.32,
+      "legs": false,
+      "pose": "stand",
+      "mood": "scared"
      }
     ],
     [
      "plano",
-     0,
+     -0.08,
      0,
      0,
      {
       "focus": true,
-      "y": 1.5,
-      "pitch": 0.0,
-      "d": 4.4,
+      "y": 1.24,
+      "pitch": 0.05,
+      "d": 6.2,
       "to": {
-       "d": 3.9
+       "d": 5.5
       },
-      "T": 1.0
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": true,
-   "dress": false,
-   "wall": "#cfe6d8",
-   "floor": "#d8b888",
-   "windows": false,
-   "name": "kwglass",
-   "desc": "the flooded kitchen: with water up to his chest he holds one small glass under the running tap and fills it",
-   "props": [
-    [
-     "flood_kitchen",
-     0,
-     0,
-     0,
-     {
-      "sx": -0.55
-     }
-    ],
-    [
-     "flood_water",
-     0,
-     0,
-     0,
-     {
-      "y": 0.95
-     }
-    ],
-    [
-     "actor",
-     0.12,
-     -0.8,
-     -0.75,
-     {
-      "who": "hero",
-      "keep": true,
-      "pose": "give",
-      "mood": "happy",
-      "prop": "cup"
-     }
-    ],
-    [
-     "float_junk",
-     0,
-     0,
-     0,
-     {
-      "y": 0.95,
-      "items": [
-       [
-        "duck",
-        0.85,
-        0.4
-       ],
-       [
-        "banana",
-        -0.95,
-        0.4
-       ]
-      ]
-     }
-    ],
-    [
-     "plano",
-     -0.05,
-     -0.5,
-     0,
-     {
-      "focus": true,
-      "y": 1.42,
-      "pitch": 0.04,
-      "d": 5.2,
-      "to": {
-       "d": 4.7
-      },
-      "T": 1.8,
+      "T": 1.9,
       "lin": true
      }
     ]
@@ -82133,76 +79686,263 @@
   {
    "indoor": true,
    "dress": false,
-   "wall": "#cfe6d8",
-   "floor": "#d8b888",
+   "wall": "#e9edf2",
+   "floor": "#5a6a8a",
    "windows": false,
-   "name": "kwdrink",
-   "desc": "the flooded kitchen: close-up, he drinks the glass of water with closed eyes while everything floats around him",
+   "name": "ytcabin",
+   "desc": "the cockpit of the plane, empty: two empty seats, the controls move by themselves and a yellow note on the seat says ENJOYING MY FLIGHT",
    "props": [
     [
-     "flood_kitchen",
+     "empty_cockpit",
      0,
      0,
      0,
      {}
     ],
     [
-     "flood_water",
+     "plano",
+     0.0,
+     -0.8,
+     0,
+     {
+      "focus": true,
+      "y": 1.46,
+      "pitch": 0.04,
+      "d": 6.4,
+      "to": {
+       "d": 5.6
+      },
+      "T": 1.6
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#cfe8ea",
+   "floor": "#dfe6ea",
+   "windows": false,
+   "name": "ytbed",
+   "desc": "a hospital room: he wakes up in a bed with a heart monitor next to him and looks around",
+   "props": [
+    [
+     "bed_front",
      0,
      0,
      0,
      {
-      "y": 1.0
+      "w": 1.7,
+      "c": "#8ac8e8"
      }
     ],
     [
      "actor",
      0,
-     0,
+     -0.52,
      0,
      {
       "who": "hero",
       "keep": true,
-      "pose": "drink",
-      "mood": "love",
-      "prop": "cup"
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stretch",
+        "mood": "confused"
+       },
+       {
+        "t": 0.9,
+        "pose": "look",
+        "mood": "confused"
+       }
+      ]
      }
     ],
     [
-     "float_junk",
+     "heart_monitor",
+     -1.05,
+     -0.6,
+     0.2,
+     {}
+    ],
+    [
+     "plano",
+     -0.05,
+     -0.3,
      0,
+     {
+      "focus": true,
+      "y": 1.42,
+      "pitch": 0.06,
+      "d": 5.4,
+      "to": {
+       "d": 4.8
+      },
+      "T": 1.6
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#cfe8ea",
+   "floor": "#dfe6ea",
+   "windows": false,
+   "name": "ytdoc",
+   "desc": "the hospital room: a doctor in a white coat smiles at him from the side of the bed, he answers from the bed and covers his face",
+   "props": [
+    [
+     "bed_front",
+     -0.5,
      0,
      0,
      {
-      "y": 1.0,
-      "items": [
-       [
-        "duck",
-        0.8,
-        0.2
-       ],
-       [
-        "cereal",
-        -0.85,
-        0.1
-       ]
+      "w": 1.5,
+      "c": "#8ac8e8"
+     }
+    ],
+    [
+     "actor",
+     -0.5,
+     -0.52,
+     0.3,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "happy"
+       },
+       {
+        "t": "m0+0.25",
+        "pose": "facepalm",
+        "mood": "cry"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.86,
+     -0.1,
+     -0.5,
+     {
+      "who": "doctor",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "give",
+        "mood": "happy",
+        "voice": "doctor"
+       },
+       {
+        "t": "m0+0.3",
+        "pose": "think",
+        "mood": "confused"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.1,
+     -0.3,
+     0,
+     {
+      "focus": true,
+      "y": 1.34,
+      "pitch": 0.05,
+      "d": 6.2,
+      "to": {
+       "d": 5.8
+      },
+      "T": 2.8,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#cfe8ea",
+   "floor": "#dfe6ea",
+   "windows": false,
+   "name": "ytlies",
+   "desc": "the hospital room: the doctor lies in the second bed right next to him, tucked in with a happy face, he stares at the camera",
+   "props": [
+    [
+     "bed_front",
+     -0.68,
+     0,
+     0,
+     {
+      "w": 1.24,
+      "c": "#8ac8e8"
+     }
+    ],
+    [
+     "actor",
+     -0.68,
+     -0.52,
+     0.1,
+     {
+      "who": "hero",
+      "keep": true,
+      "pose": "stand",
+      "mood": "bored"
+     }
+    ],
+    [
+     "bed_front",
+     0.68,
+     0,
+     0,
+     {
+      "w": 1.24,
+      "c": "#9ad8a8"
+     }
+    ],
+    [
+     "actor",
+     0.68,
+     -0.52,
+     0,
+     {
+      "who": "doctor",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hands_up",
+        "mood": "happy"
+       },
+       {
+        "t": 0.4,
+        "pose": "cradle",
+        "mood": "love"
+       }
       ]
      }
     ],
     [
      "plano",
      0,
-     0,
+     -0.3,
      0,
      {
       "focus": true,
-      "y": 1.42,
-      "pitch": 0.01,
-      "d": 4.1,
+      "y": 1.36,
+      "pitch": 0.06,
+      "d": 6.3,
       "to": {
-       "d": 3.6
+       "d": 5.9
       },
-      "T": 1.5
+      "T": 1.4
      }
     ]
    ]
@@ -82211,51 +79951,175 @@
    "indoor": false,
    "dress": false,
    "life": false,
-   "ground": "#8fc76a",
-   "floor": "#8fc76a",
+   "ground": "#c4b9a6",
+   "floor": "#c4b9a6",
    "sky": [
     "#4fa8ee",
     "#cfeaff"
    ],
    "horizon": "#cfeaff",
-   "name": "kwhouse",
-   "desc": "his house from outside: the windows are full of water, a goldfish swims past the glass, water shoots out of the keyhole and the chimney is a fountain",
+   "name": "ytclosed",
+   "desc": "a street with three doors in a row, restaurant, movies and hospital, all with a CLOSED sign that swings, he stands in front with his suitcase",
    "props": [
     [
-     "house_full",
+     "closed_doors",
      0,
-     -1.6,
-     0,
-     {}
-    ],
-    [
-     "tree",
-     -3.6,
-     -5.0,
+     -1.4,
      0,
      {}
     ],
     [
-     "mailbox",
-     1.9,
-     0.6,
-     -0.2,
-     {}
+     "actor",
+     0.1,
+     0.2,
+     0.0,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "look",
+        "mood": "confused",
+        "prop": "suitcase"
+       },
+       {
+        "t": 0.8,
+        "pose": "stand",
+        "mood": "sad",
+        "prop": "suitcase"
+       }
+      ]
+     }
     ],
     [
      "plano",
      0,
-     -1.2,
+     -0.7,
      0,
      {
       "focus": true,
-      "y": 2.05,
+      "y": 1.62,
       "pitch": 0.02,
-      "d": 10.6,
+      "d": 9.6,
       "to": {
-       "d": 9.6
+       "d": 9.0
       },
-      "T": 1.8,
+      "T": 1.6
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#e8d8a8",
+   "floor": "#e8d8a8",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "name": "ytfriday",
+   "desc": "a sunny pool: the waiter, the popcorn guy, the pilot and the doctor relax with sunglasses and cocktails, far behind them the city is on fire and nobody cares",
+   "props": [
+    [
+     "palm",
+     -2.5,
+     -4.6,
+     0,
+     {}
+    ],
+    [
+     "palm",
+     2.7,
+     -4.4,
+     0,
+     {}
+    ],
+    [
+     "burn_city",
+     0,
+     -8.6,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.95,
+     -0.3,
+     0.25,
+     {
+      "who": "boss",
+      "keep": true,
+      "hat": "sunglasses",
+      "pose": "drink",
+      "mood": "love",
+      "prop": "cocktail"
+     }
+    ],
+    [
+     "actor",
+     -0.32,
+     -0.95,
+     0.05,
+     {
+      "who": "brother",
+      "keep": true,
+      "dress": {
+       "hood": "#d6262e",
+       "cap": "#ffd23a"
+      },
+      "hat": "sunglasses",
+      "pose": "dance",
+      "mood": "happy"
+     }
+    ],
+    [
+     "actor",
+     0.34,
+     -0.3,
+     -0.05,
+     {
+      "who": "dad",
+      "keep": true,
+      "hat": "captain",
+      "dress": {
+       "hood": "#1d2438"
+      },
+      "pose": "drink",
+      "mood": "love",
+      "prop": "cocktail"
+     }
+    ],
+    [
+     "actor",
+     0.98,
+     -0.8,
+     -0.25,
+     {
+      "who": "doctor",
+      "keep": true,
+      "hat": "sunglasses",
+      "pose": "dance",
+      "mood": "happy"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.3,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.03,
+      "d": 6.6,
+      "to": {
+       "d": 6.0
+      },
+      "T": 3.2,
       "lin": true,
       "depth": 30
      }
@@ -82267,100 +80131,163 @@
    "dress": false,
    "wall": "#e8c8a0",
    "floor": "#a8704a",
-   "windows": false,
-   "name": "kwsit",
-   "desc": "his living room under water: he sits down on the floating couch, happy, then he frowns, there was something he needed",
+   "windows": true,
+   "name": "ytmom",
+   "desc": "his living room: he is on the phone with his mom on the couch, smiling, a photo of her on the wall",
    "props": [
     [
-     "flood_water",
+     "sofa",
      0,
-     0,
-     0,
-     {
-      "y": 1.0
-     }
-    ],
-    [
-     "float_sofa",
-     0,
-     -0.25,
+     -0.75,
      0,
      {
-      "up": 0.82
+      "w": 2.0
      }
-    ],
-    [
-     "lamp",
-     1.35,
-     -1.2,
-     0,
-     {}
     ],
     [
      "actor",
      0,
-     -0.12,
+     0,
      0,
      {
       "who": "hero",
       "keep": true,
-      "y": 0.95,
-      "rock": true,
-      "seq": [
-       {
-        "t": 0,
-        "pose": "sit",
-        "mood": "love"
-       },
-       {
-        "t": "m0",
-        "pose": "sit",
-        "mood": "confused"
-       },
-       {
-        "t": "m1",
-        "pose": "stand_up",
-        "mood": "happy"
-       }
-      ]
+      "pose": "phone",
+      "mood": "happy",
+      "prop": "smartphone"
      }
     ],
     [
-     "float_junk",
+     "plano",
      0,
      0,
      0,
      {
-      "y": 1.0,
-      "items": [
-       [
-        "cereal",
-        -1.0,
-        0.4
-       ],
-       [
-        "slipper",
-        0.95,
-        0.5
-       ]
+      "focus": true,
+      "y": 1.28,
+      "pitch": 0.02,
+      "d": 4.8,
+      "to": {
+       "d": 4.2
+      },
+      "T": 2.0,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e8c8a0",
+   "floor": "#a8704a",
+   "windows": true,
+   "name": "ytthanks",
+   "desc": "his living room: extreme close-up, the phone still on his ear, he understands what he has just said and a drop of sweat runs down",
+   "props": [
+    [
+     "actor",
+     0,
+     0,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "phone",
+        "mood": "happy",
+        "prop": "smartphone"
+       },
+       {
+        "t": "m0+0.1",
+        "pose": "phone",
+        "mood": "shock",
+        "prop": "smartphone"
+       }
       ]
      }
     ],
     [
      "plano",
      0,
-     -0.1,
+     0,
      0,
      {
       "focus": true,
-      "y": 1.8,
-      "pitch": 0.05,
-      "d": 5.6,
+      "y": 1.42,
+      "pitch": 0.0,
+      "d": 3.6,
       "to": {
-       "d": 4.8
+       "d": 2.5
       },
-      "T": 3.4,
-      "lin": true
+      "T": 1.8
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#6a7088",
+   "floor": "#6a7088",
+   "sky": [
+    "#3a3f7a",
+    "#f2a07a"
+   ],
+   "horizon": "#f2a07a",
+   "name": "ytway",
+   "desc": "the highway at dusk: his mom drives straight at the camera in a pink car with furious eyes, both hands on the wheel and a casserole on the roof",
+   "props": [
+    [
+     "car_face",
+     0,
+     0,
+     0,
+     {
+      "c": "#e86a9a",
+      "plate": "MOM"
+     }
+    ],
+    [
+     "actor",
+     0.2,
+     -0.98,
+     0,
+     {
+      "who": "mom",
+      "keep": true,
+      "legs": false,
+      "y": 0.42,
+      "pose": "sit",
+      "mood": "angry",
+      "prop": "steering_wheel",
+      "take": "steam"
+     }
+    ],
+    [
+     "speed_road",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.32,
+      "pitch": 0.02,
+      "d": 6.2,
+      "to": {
+       "d": 4.3
+      },
+      "T": 1.9
      }
     ]
    ]
@@ -83813,134 +81740,246 @@
    ]
   },
   {
-   "indoor": true,
+   "indoor": false,
    "dress": false,
-   "wall": "#7a3040",
-   "floor": "#6a4028",
-   "windows": false,
-   "name": "ytrest",
-   "desc": "a fancy restaurant with red walls: a waiter in a suit serves him a plate of spaghetti with a big smile, he sits at the table with a napkin",
+   "life": false,
+   "ground": "#c4b9a6",
+   "floor": "#c4b9a6",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "name": "pkfear",
+   "desc": "his red car seen from the front: he panics at the wheel with both hands on his head, a man with a coffee and a lady stares at him through the other window",
    "props": [
     [
-     "wall_clock",
-     0.0,
-     -1.98,
+     "house",
+     -3.6,
+     -7.5,
      0,
-     {
-      "y": 2.6,
-      "r": 0.28,
-      "from": 8,
-      "to": 8
-     }
+     {}
     ],
     [
-     "dine_table",
+     "house",
+     3.2,
+     -8.0,
      0,
-     0.5,
-     0,
-     {
-      "w": 2.9,
-      "d": 0.84,
-      "h": 0.62,
-      "c": "#c8923a",
-      "drop": 0.52,
-      "bare": true
-     }
+     {}
     ],
     [
-     "actor",
-     0.62,
-     -0.2,
-     -0.55,
+     "tree",
+     -1.2,
+     -5.2,
+     0,
+     {}
+    ],
+    [
+     "tree",
+     2.0,
+     -4.6,
+     0,
+     {}
+    ],
+    [
+     "car_face",
+     0,
+     0,
+     0,
      {
-      "who": "boss",
-      "keep": true,
-      "seq": [
-       {
-        "t": 0,
-        "pose": "give",
-        "mood": "happy",
-        "prop": "spaghetti",
-        "voice": "boss"
-       }
-      ]
+      "c": "#c8414a",
+      "wheel": true,
+      "solo": true
      }
     ],
     [
      "actor",
-     -0.52,
-     -0.05,
-     0.4,
+     0.3,
+     -0.98,
+     0,
      {
       "who": "hero",
       "keep": true,
       "legs": false,
-      "y": -0.12,
-      "pose": "wave",
-      "mood": "happy",
-      "lead": 0.7
+      "y": 0.12,
+      "pose": "panic",
+      "mood": "scared",
+      "lead": 0.9
+     }
+    ],
+    [
+     "actor",
+     -0.5,
+     -2.05,
+     0.25,
+     {
+      "who": "dad",
+      "keep": true,
+      "y": 0.06,
+      "pose": "stand",
+      "mood": "bored",
+      "prop": "coffee"
      }
     ],
     [
      "plano",
-     0.02,
-     -0.1,
+     0,
+     0,
      0,
      {
       "focus": true,
-      "y": 1.22,
-      "pitch": 0.04,
-      "d": 5.9,
+      "y": 1.26,
+      "pitch": 0.03,
+      "d": 6.0,
       "to": {
-       "d": 5.4
+       "d": 5.5
       },
-      "T": 1.8,
-      "lin": true
+      "T": 1.6
      }
     ]
    ]
   },
   {
-   "indoor": true,
+   "indoor": false,
    "dress": false,
-   "wall": "#7a3040",
-   "floor": "#6a4028",
-   "windows": false,
-   "name": "ytyoutoo",
-   "desc": "the restaurant: close-up of his smile, he answers without thinking and his smile freezes",
+   "life": false,
+   "ground": "#8fa870",
+   "floor": "#8fa870",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "name": "pkstreet",
+   "desc": "a city street seen from above: his red car stops next to the only empty parking space between two parked cars, a man with a coffee on the sidewalk turns to watch",
    "props": [
     [
-     "dine_table",
+     "park_street",
      0,
-     0.5,
+     0,
+     0,
+     {}
+    ],
+    [
+     "park_car",
+     0,
+     0,
      0,
      {
-      "w": 2.9,
-      "d": 0.84,
-      "h": 0.62,
-      "c": "#c8923a",
-      "drop": 0.52,
-      "bare": true
+      "c": "#c8414a",
+      "path": [
+       [
+        0,
+        4.6,
+        0.75,
+        0
+       ],
+       [
+        1.5,
+        -3.4,
+        0.75,
+        0
+       ]
+      ]
      }
     ],
     [
      "actor",
+     0.4,
+     -3.7,
+     1.2,
+     {
+      "who": "dad",
+      "keep": true,
+      "s": 1.25,
+      "pose": "think",
+      "mood": "confused"
+     }
+    ],
+    [
+     "plano",
+     -0.3,
+     -1.75,
+     1.5708,
+     {
+      "focus": true,
+      "y": 0.4,
+      "pitch": 0.92,
+      "d": 16.5,
+      "to": {
+       "d": 15.2
+      },
+      "T": 1.8,
+      "lin": true,
+      "depth": 40
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#8fa870",
+   "floor": "#8fa870",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "name": "pktry1",
+   "desc": "the street from above: the red car backs up into the parking space and hits the curb",
+   "props": [
+    [
+     "park_street",
      0,
-     -0.05,
+     0,
+     0,
+     {}
+    ],
+    [
+     "park_car",
+     0,
+     0,
      0,
      {
-      "who": "hero",
+      "c": "#c8414a",
+      "path": [
+       [
+        0,
+        -3.6,
+        0.5,
+        0.0
+       ],
+       [
+        "m0",
+        0.45,
+        -1.55,
+        0.62
+       ]
+      ],
+      "hits": [
+       "m0"
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.2,
+     -4.0,
+     1.2,
+     {
+      "who": "dad",
       "keep": true,
-      "legs": false,
-      "y": -0.12,
+      "s": 1.25,
       "seq": [
        {
         "t": 0,
-        "pose": "point",
-        "mood": "happy"
+        "pose": "think",
+        "mood": "confused"
        },
        {
-        "t": "m0+0.2",
+        "t": "m0",
         "pose": "recoil",
         "mood": "shock"
        }
@@ -83949,16 +81988,245 @@
     ],
     [
      "plano",
+     -0.2,
+     -1.75,
+     1.5708,
+     {
+      "focus": true,
+      "y": 0.4,
+      "pitch": 0.92,
+      "d": 15.2,
+      "to": {
+       "d": 14.4
+      },
+      "T": 1.6,
+      "lin": true,
+      "depth": 40
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#8fa870",
+   "floor": "#8fa870",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "name": "pktry2",
+   "desc": "the street from above: the red car now crosses the road and hits the opposite curb",
+   "props": [
+    [
+     "park_street",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "park_car",
+     0,
+     0,
+     0,
+     {
+      "c": "#c8414a",
+      "path": [
+       [
+        0,
+        0.6,
+        -0.4,
+        0.75
+       ],
+       [
+        "m0",
+        -0.9,
+        3.1,
+        0.95
+       ]
+      ],
+      "hits": [
+       "m0"
+      ]
+     }
+    ],
+    [
+     "plano",
+     -0.2,
+     1.9,
+     1.5708,
+     {
+      "focus": true,
+      "y": 0.4,
+      "pitch": 0.92,
+      "d": 15.2,
+      "to": {
+       "d": 14.4
+      },
+      "T": 1.6,
+      "lin": true,
+      "depth": 40
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#c4b9a6",
+   "floor": "#c4b9a6",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "name": "pkguy",
+   "desc": "the sidewalk: a man with a mustache and suspenders directs him with big confusing hand signals",
+   "props": [
+    [
+     "tree",
+     -1.9,
+     -4.0,
+     0,
+     {}
+    ],
+    [
+     "house",
+     2.4,
+     -8.0,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     0,
+     0,
+     {
+      "who": "dad",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "wave",
+        "mood": "happy"
+       },
+       {
+        "t": "m0-0.05",
+        "pose": "pull",
+        "mood": "angry",
+        "voice": "dad"
+       },
+       {
+        "t": "m1-0.05",
+        "pose": "scream",
+        "mood": "angry",
+        "voice": "dad"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
      0,
      0,
      0,
      {
       "focus": true,
-      "y": 1.3,
-      "pitch": 0.01,
-      "d": 4.0,
+      "y": 1.2,
+      "pitch": 0.03,
+      "d": 4.9,
       "to": {
-       "d": 3.1
+       "d": 4.3
+      },
+      "T": 3.2,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#c4b9a6",
+   "floor": "#c4b9a6",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "name": "pkhuh",
+   "desc": "his red car seen from the front: close-up of his face at the wheel, completely confused",
+   "props": [
+    [
+     "house",
+     -3.6,
+     -7.5,
+     0,
+     {}
+    ],
+    [
+     "house",
+     3.2,
+     -8.0,
+     0,
+     {}
+    ],
+    [
+     "tree",
+     -1.2,
+     -5.2,
+     0,
+     {}
+    ],
+    [
+     "tree",
+     2.0,
+     -4.6,
+     0,
+     {}
+    ],
+    [
+     "car_face",
+     0,
+     0,
+     0,
+     {
+      "c": "#c8414a"
+     }
+    ],
+    [
+     "actor",
+     0.24,
+     -0.98,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "legs": false,
+      "y": 0.32,
+      "pose": "sit",
+      "prop": "steering_wheel",
+      "mood": "confused"
+     }
+    ],
+    [
+     "plano",
+     0.12,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.38,
+      "pitch": 0.02,
+      "d": 4.4,
+      "to": {
+       "d": 3.9
       },
       "T": 1.6
      }
@@ -83966,391 +82234,160 @@
    ]
   },
   {
-   "indoor": true,
+   "indoor": false,
    "dress": false,
-   "wall": "#7a3040",
-   "floor": "#6a4028",
-   "windows": false,
-   "name": "ytsilence",
-   "desc": "the restaurant: nobody moves, the waiter and he stare at each other, a tumbleweed rolls past the table",
+   "life": false,
+   "ground": "#c4b9a6",
+   "floor": "#c4b9a6",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "name": "pkfour",
+   "desc": "the sidewalk: four people point in four different directions and yell at each other",
    "props": [
     [
-     "dine_table",
+     "house",
      0,
-     0.5,
+     -8.5,
      0,
-     {
-      "w": 2.9,
-      "d": 0.84,
-      "h": 0.62,
-      "c": "#c8923a",
-      "drop": 0.52,
-      "bare": true
-     }
+     {}
     ],
     [
      "actor",
-     0.66,
-     -0.2,
-     -0.55,
-     {
-      "who": "boss",
-      "keep": true,
-      "pose": "stand",
-      "mood": "shock",
-      "still": 0.5,
-      "prop": "spaghetti"
-     }
-    ],
-    [
-     "actor",
-     -0.6,
-     -0.05,
-     0.5,
-     {
-      "who": "hero",
-      "keep": true,
-      "legs": false,
-      "y": -0.12,
-      "pose": "stand",
-      "mood": "shock",
-      "still": 0.5
-     }
-    ],
-    [
-     "tumbleweed",
-     0.0,
-     1.2,
-     0,
-     {
-      "s": 0.6
-     }
-    ],
-    [
-     "plano",
-     0,
-     -0.1,
-     0,
-     {
-      "focus": true,
-      "y": 1.2,
-      "pitch": 0.04,
-      "d": 6.0,
-      "to": {
-       "d": 5.7
-      },
-      "T": 1.4
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": true,
-   "dress": false,
-   "wall": "#7a3040",
-   "floor": "#6a4028",
-   "windows": false,
-   "name": "ytsits",
-   "desc": "the restaurant: the waiter thinks for a second and sits down at the table, right across from him, with the plate of spaghetti",
-   "props": [
-    [
-     "dine_table",
-     0,
-     0.5,
-     0,
-     {
-      "w": 2.9,
-      "d": 0.84,
-      "h": 0.62,
-      "c": "#c8923a",
-      "drop": 0.52,
-      "bare": true
-     }
-    ],
-    [
-     "actor",
-     0.62,
-     -0.05,
-     -0.5,
-     {
-      "who": "boss",
-      "keep": true,
-      "legs": false,
-      "seq": [
-       {
-        "t": 0,
-        "y": 0.02,
-        "pose": "stand",
-        "mood": "confused",
-        "prop": "spaghetti"
-       },
-       {
-        "t": 0.35,
-        "y": -0.14,
-        "T": 0.3,
-        "pose": "stand",
-        "mood": "happy",
-        "prop": "spaghetti"
-       }
-      ]
-     }
-    ],
-    [
-     "actor",
-     -0.62,
-     -0.05,
-     0.55,
-     {
-      "who": "hero",
-      "keep": true,
-      "legs": false,
-      "y": -0.12,
-      "pose": "stand",
-      "mood": "shock"
-     }
-    ],
-    [
-     "plano",
-     0,
-     -0.1,
-     0,
-     {
-      "focus": true,
-      "y": 1.18,
-      "pitch": 0.04,
-      "d": 6.0,
-      "to": {
-       "d": 5.7
-      },
-      "T": 1.2
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": true,
-   "dress": false,
-   "wall": "#7a3040",
-   "floor": "#6a4028",
-   "windows": false,
-   "name": "ytfork",
-   "desc": "the restaurant: close-up of the waiter, he tucks a napkin into his collar and lifts a fork like a sword",
-   "props": [
-    [
-     "dine_table",
-     0,
-     0.5,
-     0,
-     {
-      "w": 2.9,
-      "d": 0.84,
-      "h": 0.62,
-      "c": "#c8923a",
-      "drop": 0.52,
-      "bare": true
-     }
-    ],
-    [
-     "actor",
-     0,
-     -0.05,
-     0.0,
-     {
-      "who": "boss",
-      "keep": true,
-      "legs": false,
-      "y": -0.14,
-      "pose": "point",
-      "mood": "smug",
-      "prop": "fork"
-     }
-    ],
-    [
-     "plano",
-     0,
-     0,
-     0,
-     {
-      "focus": true,
-      "y": 1.26,
-      "pitch": 0.02,
-      "d": 4.2,
-      "to": {
-       "d": 3.8
-      },
-      "T": 1.1
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": true,
-   "dress": false,
-   "wall": "#7a3040",
-   "floor": "#6a4028",
-   "windows": false,
-   "name": "ytenjoys",
-   "desc": "the restaurant: the waiter eats the spaghetti with great joy, across the table he watches with crossed arms and an empty stomach",
-   "props": [
-    [
-     "dine_table",
-     0,
-     0.5,
-     0,
-     {
-      "w": 2.9,
-      "d": 0.84,
-      "h": 0.62,
-      "c": "#c8923a",
-      "drop": 0.52,
-      "bare": true
-     }
-    ],
-    [
-     "actor",
-     0.6,
-     -0.05,
-     -0.2,
-     {
-      "who": "boss",
-      "keep": true,
-      "legs": false,
-      "y": -0.14,
-      "pose": "eat",
-      "mood": "love",
-      "prop": "spaghetti"
-     }
-    ],
-    [
-     "actor",
-     -0.62,
-     -0.05,
-     0.5,
-     {
-      "who": "hero",
-      "keep": true,
-      "legs": false,
-      "y": -0.12,
-      "pose": "cross_arms",
-      "mood": "bored"
-     }
-    ],
-    [
-     "plano",
-     0.05,
-     -0.1,
-     0,
-     {
-      "focus": true,
-      "y": 1.2,
-      "pitch": 0.03,
-      "d": 5.6,
-      "to": {
-       "d": 4.9
-      },
-      "T": 1.6,
-      "lin": true
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": true,
-   "dress": false,
-   "wall": "#4a2a4e",
-   "floor": "#3a2236",
-   "windows": false,
-   "name": "ytkiosk",
-   "desc": "the lobby of a movie theater: a guy in a red hoodie and a yellow cap hands him a bucket of popcorn over the counter",
-   "props": [
-    [
-     "aisle_wall",
-     0,
-     -2.0,
-     0,
-     {
-      "h": 1.5,
-      "seed": 6
-     }
-    ],
-    [
-     "post_sign",
-     0.0,
-     -1.7,
-     0,
-     {
-      "lines": [
-       "POPCORN",
-       "$19"
-      ],
-      "w": 1.5,
-      "h": 0.62,
-      "py": 2.35,
-      "bg": "#ffd23a",
-      "fgs": "#d6262e",
-      "sizes": [
-       1.1,
-       1
-      ]
-     }
-    ],
-    [
-     "coffee_bar",
-     0.55,
+     -0.92,
      -0.15,
-     0,
-     {
-      "w": 1.5,
-      "bare": true
-     }
-    ],
-    [
-     "actor",
-     0.62,
-     -0.75,
      -0.35,
      {
-      "who": "brother",
+      "who": "dad",
       "keep": true,
-      "dress": {
-       "hood": "#d6262e",
-       "cap": "#ffd23a"
-      },
       "seq": [
        {
         "t": 0,
-        "pose": "give",
-        "mood": "happy",
-        "prop": "popcorn",
-        "voice": "brother"
+        "pose": "point",
+        "mood": "angry"
        }
       ]
      }
     ],
     [
      "actor",
-     -0.56,
+     -0.32,
+     -0.75,
      0.1,
-     0.55,
      {
-      "who": "hero",
+      "who": "cop",
       "keep": true,
-      "pose": "give",
-      "mood": "happy"
+      "pose": "hands_up",
+      "mood": "angry"
+     }
+    ],
+    [
+     "actor",
+     0.3,
+     -0.1,
+     0.2,
+     {
+      "who": "grandma",
+      "keep": true,
+      "pose": "scream",
+      "mood": "angry"
+     }
+    ],
+    [
+     "actor",
+     0.95,
+     -0.45,
+     0.35,
+     {
+      "who": "mocker",
+      "keep": true,
+      "pose": "point",
+      "mood": "smug"
+     }
+    ],
+    [
+     "wave_words",
+     0,
+     0.7,
+     0,
+     {
+      "text": "LEFT",
+      "from": [
+       -0.5,
+       2.02
+      ],
+      "to": [
+       -0.5,
+       2.14
+      ],
+      "at": "m0-0.05",
+      "size": 0.19,
+      "dur": 2.2,
+      "row": true,
+      "c": "#ffd84a",
+      "edge": "#2a2d34"
+     }
+    ],
+    [
+     "wave_words",
+     0,
+     0.7,
+     0,
+     {
+      "text": "STOP",
+      "from": [
+       0.0,
+       2.3
+      ],
+      "to": [
+       0.0,
+       2.42
+      ],
+      "at": "m0+0.15",
+      "size": 0.19,
+      "dur": 2.2,
+      "row": true,
+      "c": "#ff7a6a",
+      "edge": "#2a2d34"
+     }
+    ],
+    [
+     "wave_words",
+     0,
+     0.7,
+     0,
+     {
+      "text": "RIGHT",
+      "from": [
+       0.46,
+       2.04
+      ],
+      "to": [
+       0.46,
+       2.16
+      ],
+      "at": "m0+0.32",
+      "size": 0.19,
+      "dur": 2.2,
+      "row": true,
+      "c": "#7fd0ff",
+      "edge": "#2a2d34"
      }
     ],
     [
      "plano",
-     0.02,
+     0,
      -0.2,
      0,
      {
       "focus": true,
-      "y": 1.26,
+      "y": 1.24,
       "pitch": 0.04,
-      "d": 5.9,
+      "d": 6.2,
       "to": {
-       "d": 5.4
+       "d": 5.8
       },
       "T": 2.4,
       "lin": true
@@ -84359,638 +82396,130 @@
    ]
   },
   {
-   "indoor": true,
+   "indoor": false,
    "dress": false,
-   "wall": "#4a2a4e",
-   "floor": "#3a2236",
-   "windows": false,
-   "name": "ytoops",
-   "desc": "the lobby of the movie theater: close-up, he says it again with the popcorn in his hand and closes his eyes in pain",
+   "life": false,
+   "ground": "#c4b9a6",
+   "floor": "#c4b9a6",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "name": "pkradio",
+   "desc": "close-up of the car radio: his hand turns the volume knob all the way down",
    "props": [
     [
-     "actor",
+     "radio_dash",
      0,
      0,
      0,
      {
-      "who": "hero",
-      "keep": true,
-      "seq": [
-       {
-        "t": 0,
-        "pose": "stand",
-        "mood": "happy",
-        "prop": "popcorn"
-       },
-       {
-        "t": 0.4,
-        "pose": "stand",
-        "mood": "cry",
-        "prop": "popcorn"
-       }
-      ]
+      "y": 2.6,
+      "at": "m0-0.15",
+      "from": 31,
+      "to": 2
      }
     ],
     [
      "plano",
-     0,
+     0.0,
      0,
      0,
      {
       "focus": true,
-      "y": 1.38,
+      "y": 2.56,
       "pitch": 0.0,
-      "d": 3.6,
+      "d": 5.4,
       "to": {
-       "d": 2.9
+       "d": 4.9
       },
-      "T": 0.9
+      "T": 1.5,
+      "lin": true,
+      "depth": 3
      }
     ]
    ]
   },
   {
-   "indoor": true,
+   "indoor": false,
    "dress": false,
-   "wall": "#33203c",
-   "floor": "#2a1a30",
-   "windows": false,
-   "name": "ytcine",
-   "desc": "inside the dark movie theater: the popcorn guy sits right next to him, points at the screen and talks and talks, he stares ahead with the popcorn",
+   "life": false,
+   "ground": "#c4b9a6",
+   "floor": "#c4b9a6",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "name": "pksee",
+   "desc": "his red car seen from the front: his eyes open wide, now he sees everything perfectly",
    "props": [
     [
-     "seat_row",
+     "house",
+     -3.6,
+     -7.5,
+     0,
+     {}
+    ],
+    [
+     "house",
+     3.2,
+     -8.0,
+     0,
+     {}
+    ],
+    [
+     "tree",
+     -1.2,
+     -5.2,
+     0,
+     {}
+    ],
+    [
+     "tree",
+     2.0,
+     -4.6,
+     0,
+     {}
+    ],
+    [
+     "car_face",
      0,
      0,
      0,
      {
-      "n": 3,
-      "cine": true
+      "c": "#c8414a"
      }
     ],
     [
      "actor",
-     0.82,
+     0.24,
+     -0.98,
      0,
-     -0.35,
      {
-      "who": "grandma",
+      "who": "hero",
       "keep": true,
-      "y": -0.02,
+      "legs": false,
+      "y": 0.32,
       "pose": "sit",
-      "mood": "angry"
-     }
-    ],
-    [
-     "actor",
-     0.0,
-     0.0,
-     -0.55,
-     {
-      "who": "brother",
-      "keep": true,
-      "dress": {
-       "hood": "#d6262e",
-       "cap": "#ffd23a"
-      },
-      "y": -0.02,
-      "seq": [
-       {
-        "t": 0,
-        "pose": "point",
-        "mood": "happy",
-        "talk": true,
-        "y": -0.32
-       },
-       {
-        "t": "m0",
-        "pose": "laugh",
-        "mood": "happy",
-        "talk": true,
-        "y": -0.32
-       }
-      ],
-      "legs": false
-     }
-    ],
-    [
-     "actor",
-     -0.82,
-     0.0,
-     0.1,
-     {
-      "who": "hero",
-      "keep": true,
-      "y": -0.32,
-      "legs": false,
-      "pose": "stand",
-      "mood": "bored",
-      "prop": "popcorn"
-     }
-    ],
-    [
-     "plano",
-     -0.1,
-     0,
-     0,
-     {
-      "focus": true,
-      "y": 1.22,
-      "pitch": 0.05,
-      "d": 6.1,
-      "to": {
-       "d": 5.3
-      },
-      "T": 2.8,
-      "lin": true
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": true,
-   "dress": false,
-   "wall": "#e9edf2",
-   "floor": "#5a6a8a",
-   "windows": false,
-   "name": "ytgate",
-   "desc": "the door of the plane: a pilot with a mustache and a captain hat salutes him, he walks in with his suitcase",
-   "props": [
-    [
-     "plane_door",
-     0.0,
-     -1.4,
-     0,
-     {}
-    ],
-    [
-     "actor",
-     0.6,
-     -0.2,
-     -0.5,
-     {
-      "who": "dad",
-      "keep": true,
-      "hat": "captain",
-      "dress": {
-       "hood": "#1d2438"
-      },
-      "seq": [
-       {
-        "t": 0,
-        "pose": "salute",
-        "mood": "smug",
-        "voice": "boss"
-       }
-      ]
-     }
-    ],
-    [
-     "actor",
-     -0.58,
-     0.05,
-     0.5,
-     {
-      "who": "hero",
-      "keep": true,
-      "pose": "stand",
+      "prop": "steering_wheel",
       "mood": "happy",
-      "prop": "suitcase"
+      "take": "eyes_pop"
      }
     ],
     [
      "plano",
-     0,
-     -0.2,
-     0,
-     {
-      "focus": true,
-      "y": 1.26,
-      "pitch": 0.03,
-      "d": 5.9,
-      "to": {
-       "d": 5.4
-      },
-      "T": 1.9,
-      "lin": true
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": true,
-   "dress": false,
-   "wall": "#e9edf2",
-   "floor": "#5a6a8a",
-   "windows": false,
-   "name": "ytoops2",
-   "desc": "the door of the plane: extreme close-up, he covers his mouth with both hands, too late",
-   "props": [
-    [
-     "plane_door",
-     0.0,
-     -1.4,
-     0,
-     {}
-    ],
-    [
-     "actor",
-     0,
-     0,
-     0,
-     {
-      "who": "hero",
-      "keep": true,
-      "seq": [
-       {
-        "t": 0,
-        "pose": "point",
-        "mood": "happy"
-       },
-       {
-        "t": 0.3,
-        "pose": "scream",
-        "mood": "shock"
-       }
-      ]
-     }
-    ],
-    [
-     "plano",
-     0,
+     0.16,
      0,
      0,
      {
       "focus": true,
-      "y": 1.38,
-      "pitch": 0.0,
-      "d": 3.4,
+      "y": 1.4,
+      "pitch": 0.01,
+      "d": 3.9,
       "to": {
-       "d": 2.7
-      },
-      "T": 0.9
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": true,
-   "dress": false,
-   "wall": "#e9edf2",
-   "floor": "#5a6a8a",
-   "windows": false,
-   "name": "ytrow",
-   "desc": "inside the plane: the pilot sits next to him with sunglasses and a cocktail and relaxes, a sign says row 14, the other passengers look worried",
-   "props": [
-    [
-     "seat_row",
-     0,
-     0,
-     0,
-     {
-      "row": 14
-     }
-    ],
-    [
-     "actor",
-     0.02,
-     0.0,
-     -0.1,
-     {
-      "who": "dad",
-      "keep": true,
-      "hat": "captain",
-      "dress": {
-       "hood": "#1d2438"
-      },
-      "y": -0.32,
-      "legs": false,
-      "seq": [
-       {
-        "t": 0,
-        "pose": "drink",
-        "mood": "love",
-        "prop": "cocktail"
-       }
-      ]
-     }
-    ],
-    [
-     "actor",
-     -0.82,
-     0.0,
-     0.5,
-     {
-      "who": "hero",
-      "keep": true,
-      "y": -0.32,
-      "legs": false,
-      "seq": [
-       {
-        "t": 0,
-        "pose": "stand",
-        "mood": "confused"
-       },
-       {
-        "t": 0.7,
-        "pose": "recoil",
-        "mood": "shock"
-       }
-      ]
-     }
-    ],
-    [
-     "actor",
-     0.84,
-     0,
-     -0.4,
-     {
-      "who": "sister",
-      "keep": true,
-      "y": -0.32,
-      "legs": false,
-      "pose": "stand",
-      "mood": "scared"
-     }
-    ],
-    [
-     "plano",
-     -0.08,
-     0,
-     0,
-     {
-      "focus": true,
-      "y": 1.24,
-      "pitch": 0.05,
-      "d": 6.2,
-      "to": {
-       "d": 5.5
-      },
-      "T": 1.9,
-      "lin": true
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": true,
-   "dress": false,
-   "wall": "#e9edf2",
-   "floor": "#5a6a8a",
-   "windows": false,
-   "name": "ytcabin",
-   "desc": "the cockpit of the plane, empty: two empty seats, the controls move by themselves and a yellow note on the seat says ENJOYING MY FLIGHT",
-   "props": [
-    [
-     "empty_cockpit",
-     0,
-     0,
-     0,
-     {}
-    ],
-    [
-     "plano",
-     0.1,
-     -0.8,
-     0,
-     {
-      "focus": true,
-      "y": 1.42,
-      "pitch": 0.04,
-      "d": 5.4,
-      "to": {
-       "d": 4.2,
-       "x": 0.35
-      },
-      "T": 1.6
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": true,
-   "dress": false,
-   "wall": "#cfe8ea",
-   "floor": "#dfe6ea",
-   "windows": false,
-   "name": "ytbed",
-   "desc": "a hospital room: he wakes up in a bed with a heart monitor next to him and looks around",
-   "props": [
-    [
-     "bed_front",
-     0,
-     0,
-     0,
-     {
-      "w": 1.7,
-      "c": "#8ac8e8"
-     }
-    ],
-    [
-     "actor",
-     0,
-     -0.52,
-     0,
-     {
-      "who": "hero",
-      "keep": true,
-      "seq": [
-       {
-        "t": 0,
-        "pose": "stretch",
-        "mood": "confused"
-       },
-       {
-        "t": 0.9,
-        "pose": "look",
-        "mood": "confused"
-       }
-      ]
-     }
-    ],
-    [
-     "heart_monitor",
-     -1.05,
-     -0.6,
-     0.2,
-     {}
-    ],
-    [
-     "plano",
-     -0.05,
-     -0.3,
-     0,
-     {
-      "focus": true,
-      "y": 1.42,
-      "pitch": 0.06,
-      "d": 5.4,
-      "to": {
-       "d": 4.8
-      },
-      "T": 1.6
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": true,
-   "dress": false,
-   "wall": "#cfe8ea",
-   "floor": "#dfe6ea",
-   "windows": false,
-   "name": "ytdoc",
-   "desc": "the hospital room: a doctor in a white coat smiles at him from the side of the bed, he answers from the bed and covers his face",
-   "props": [
-    [
-     "bed_front",
-     -0.5,
-     0,
-     0,
-     {
-      "w": 1.5,
-      "c": "#8ac8e8"
-     }
-    ],
-    [
-     "actor",
-     -0.5,
-     -0.52,
-     0.3,
-     {
-      "who": "hero",
-      "keep": true,
-      "seq": [
-       {
-        "t": 0,
-        "pose": "stand",
-        "mood": "happy"
-       },
-       {
-        "t": "m0+0.25",
-        "pose": "facepalm",
-        "mood": "cry"
-       }
-      ]
-     }
-    ],
-    [
-     "actor",
-     0.86,
-     -0.1,
-     -0.5,
-     {
-      "who": "doctor",
-      "keep": true,
-      "seq": [
-       {
-        "t": 0,
-        "pose": "give",
-        "mood": "happy",
-        "voice": "doctor"
-       },
-       {
-        "t": "m0+0.3",
-        "pose": "think",
-        "mood": "confused"
-       }
-      ]
-     }
-    ],
-    [
-     "plano",
-     0.1,
-     -0.3,
-     0,
-     {
-      "focus": true,
-      "y": 1.34,
-      "pitch": 0.05,
-      "d": 6.2,
-      "to": {
-       "d": 5.8
-      },
-      "T": 2.8,
-      "lin": true
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": true,
-   "dress": false,
-   "wall": "#cfe8ea",
-   "floor": "#dfe6ea",
-   "windows": false,
-   "name": "ytlies",
-   "desc": "the hospital room: the doctor lies in the second bed right next to him, tucked in with a happy face, he stares at the camera",
-   "props": [
-    [
-     "bed_front",
-     -0.68,
-     0,
-     0,
-     {
-      "w": 1.24,
-      "c": "#8ac8e8"
-     }
-    ],
-    [
-     "actor",
-     -0.68,
-     -0.52,
-     0.1,
-     {
-      "who": "hero",
-      "keep": true,
-      "pose": "stand",
-      "mood": "bored"
-     }
-    ],
-    [
-     "bed_front",
-     0.68,
-     0,
-     0,
-     {
-      "w": 1.24,
-      "c": "#9ad8a8"
-     }
-    ],
-    [
-     "actor",
-     0.68,
-     -0.52,
-     0,
-     {
-      "who": "doctor",
-      "keep": true,
-      "seq": [
-       {
-        "t": 0,
-        "pose": "hands_up",
-        "mood": "happy"
-       },
-       {
-        "t": 0.4,
-        "pose": "cradle",
-        "mood": "love"
-       }
-      ]
-     }
-    ],
-    [
-     "plano",
-     0,
-     -0.3,
-     0,
-     {
-      "focus": true,
-      "y": 1.36,
-      "pitch": 0.06,
-      "d": 6.3,
-      "to": {
-       "d": 5.9
+       "d": 3.3
       },
       "T": 1.4
      }
@@ -85008,54 +82537,104 @@
     "#cfeaff"
    ],
    "horizon": "#cfeaff",
-   "name": "ytclosed",
-   "desc": "a street with three doors in a row, restaurant, movies and hospital, all with a CLOSED sign that swings, he stands in front with his suitcase",
+   "name": "pkhotdogs",
+   "desc": "the sidewalk full of spectators: a man sells hot dogs from a cart with a striped umbrella, people eat and watch, a sign says TRY 31",
    "props": [
     [
-     "closed_doors",
-     0,
-     -1.4,
+     "house",
+     -2.6,
+     -8.5,
      0,
      {}
     ],
     [
-     "actor",
-     0.1,
-     0.2,
-     0.0,
+     "post_sign",
+     -0.72,
+     -1.2,
+     0.06,
      {
-      "who": "hero",
+      "lines": [
+       "TRY",
+       "31"
+      ],
+      "w": 0.86,
+      "h": 0.86,
+      "py": 1.95,
+      "bg": "#17171c",
+      "fgs": "#ffb52a",
+      "sizes": [
+       0.62,
+       1.25
+      ]
+     }
+    ],
+    [
+     "snack_cart",
+     0.72,
+     -0.35,
+     -0.12,
+     {}
+    ],
+    [
+     "actor",
+     0.78,
+     -0.95,
+     -0.1,
+     {
+      "who": "brother",
       "keep": true,
+      "y": 0.12,
       "seq": [
        {
         "t": 0,
-        "pose": "look",
-        "mood": "confused",
-        "prop": "suitcase"
-       },
-       {
-        "t": 0.8,
-        "pose": "stand",
-        "mood": "sad",
-        "prop": "suitcase"
+        "pose": "give",
+        "mood": "happy",
+        "prop": "hotdog"
        }
       ]
      }
     ],
     [
+     "actor",
+     -0.42,
+     0.1,
+     0.35,
+     {
+      "who": "grandma",
+      "keep": true,
+      "pose": "eat",
+      "mood": "happy",
+      "prop": "hotdog"
+     }
+    ],
+    [
+     "actor",
+     -1.02,
+     -0.3,
+     0.35,
+     {
+      "who": "cop",
+      "keep": true,
+      "pose": "stand",
+      "mood": "happy",
+      "prop": "popcorn"
+     }
+    ],
+    [
      "plano",
      0,
-     -0.5,
+     -0.2,
      0,
      {
       "focus": true,
-      "y": 1.42,
-      "pitch": 0.02,
-      "d": 7.6,
+      "y": 1.32,
+      "pitch": 0.04,
+      "d": 6.4,
       "to": {
-       "d": 6.8
+       "d": 5.9
       },
-      "T": 1.6
+      "T": 2.6,
+      "lin": true
      }
     ]
    ]
@@ -85064,143 +82643,400 @@
    "indoor": false,
    "dress": false,
    "life": false,
-   "ground": "#e8d8a8",
-   "floor": "#e8d8a8",
+   "ground": "#c4b9a6",
+   "floor": "#c4b9a6",
    "sky": [
     "#4fa8ee",
     "#cfeaff"
    ],
    "horizon": "#cfeaff",
-   "name": "ytfriday",
-   "desc": "a sunny pool: the waiter, the popcorn guy, the pilot and the doctor relax with sunglasses and cocktails, far behind them the city is on fire and nobody cares",
+   "name": "pkjudges",
+   "desc": "the sidewalk: three judges sit behind a table and lift their scores, two, two and one and a half, a sign says TRY 58",
    "props": [
     [
-     "umbrella",
-     0.0,
-     -1.9,
+     "house",
+     2.6,
+     -8.5,
      0,
+     {}
+    ],
+    [
+     "post_sign",
+     0.0,
+     -1.5,
+     0.06,
      {
-      "c": "#ff7a4a"
+      "lines": [
+       "TRY",
+       "58"
+      ],
+      "w": 0.86,
+      "h": 0.86,
+      "py": 2.35,
+      "bg": "#17171c",
+      "fgs": "#ffb52a",
+      "sizes": [
+       0.62,
+       1.25
+      ]
      }
     ],
     [
-     "palm",
-     -2.4,
-     -3.6,
+     "judge_desk",
      0,
-     {}
-    ],
-    [
-     "palm",
-     2.5,
-     -3.4,
+     0.3,
      0,
-     {}
-    ],
-    [
-     "burn_city",
-     0,
-     -9.5,
-     0,
-     {}
+     {
+      "w": 2.9
+     }
     ],
     [
      "actor",
-     -0.95,
+     -0.9,
      -0.3,
-     0.25,
+     0.1,
      {
       "who": "boss",
       "keep": true,
-      "hat": "sunglasses",
-      "pose": "drink",
-      "mood": "love",
-      "prop": "cocktail"
+      "pose": "stand",
+      "mood": "bored"
      }
     ],
     [
      "actor",
-     -0.32,
-     -0.95,
-     0.05,
-     {
-      "who": "brother",
-      "keep": true,
-      "dress": {
-       "hood": "#d6262e",
-       "cap": "#ffd23a"
-      },
-      "hat": "sunglasses",
-      "pose": "dance",
-      "mood": "happy"
-     }
-    ],
-    [
-     "actor",
-     0.34,
+     0.02,
      -0.3,
-     -0.05,
+     0,
      {
-      "who": "dad",
+      "who": "grandma",
       "keep": true,
-      "hat": "captain",
-      "dress": {
-       "hood": "#1d2438"
-      },
-      "pose": "drink",
-      "mood": "love",
-      "prop": "cocktail"
+      "pose": "stand",
+      "mood": "disgust",
+      "y": 0.12
      }
     ],
     [
      "actor",
-     0.98,
-     -0.8,
-     -0.25,
+     0.92,
+     -0.3,
+     -0.1,
      {
-      "who": "doctor",
+      "who": "cop",
       "keep": true,
-      "hat": "sunglasses",
-      "pose": "dance",
-      "mood": "happy"
+      "pose": "stand",
+      "mood": "bored"
+     }
+    ],
+    [
+     "score_paddle",
+     -0.5,
+     0.42,
+     0,
+     {
+      "y": 0.5,
+      "n": "2",
+      "at": "m0-0.2"
+     }
+    ],
+    [
+     "score_paddle",
+     0.42,
+     0.42,
+     0,
+     {
+      "y": 0.5,
+      "n": "2",
+      "at": "m0-0.1"
+     }
+    ],
+    [
+     "score_paddle",
+     1.08,
+     0.42,
+     0,
+     {
+      "y": 0.5,
+      "n": "1.5",
+      "at": "m0"
      }
     ],
     [
      "plano",
+     0.1,
      0,
-     -0.3,
      0,
      {
       "focus": true,
-      "y": 1.3,
-      "pitch": 0.03,
-      "d": 6.6,
+      "y": 1.34,
+      "pitch": 0.04,
+      "d": 7.0,
       "to": {
-       "d": 6.0
+       "d": 6.7
       },
-      "T": 3.2,
-      "lin": true,
-      "depth": 30
+      "T": 2.8,
+      "lin": true
      }
     ]
    ]
   },
   {
-   "indoor": true,
+   "indoor": false,
    "dress": false,
-   "wall": "#e8c8a0",
-   "floor": "#a8704a",
-   "windows": true,
-   "name": "ytmom",
-   "desc": "his living room: he is on the phone with his mom on the couch, smiling, a photo of her on the wall",
+   "life": false,
+   "ground": "#8fa870",
+   "floor": "#8fa870",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "name": "pkslide",
+   "desc": "the street from above: the red car slides sideways into the space in one perfect move, sparkles all around it",
    "props": [
     [
-     "sofa",
+     "park_street",
      0,
-     -0.75,
+     0,
+     0,
+     {}
+    ],
+    [
+     "park_car",
+     0,
+     0,
      0,
      {
-      "w": 2.0
+      "c": "#c8414a",
+      "path": [
+       [
+        0,
+        -3.4,
+        0.5,
+        0.0
+       ],
+       [
+        "m0-0.35",
+        -1.4,
+        -0.35,
+        0.5
+       ],
+       [
+        "m0+0.25",
+        0.0,
+        -1.35,
+        0.0
+       ]
+      ],
+      "spark": "m0+0.2"
+     }
+    ],
+    [
+     "actor",
+     1.6,
+     -3.9,
+     1.2,
+     {
+      "who": "dad",
+      "keep": true,
+      "s": 1.25,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "think",
+        "mood": "confused"
+       },
+       {
+        "t": "m0+0.2",
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.6,
+     -4.1,
+     1.2,
+     {
+      "who": "grandma",
+      "keep": true,
+      "s": 1.25,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "confused"
+       },
+       {
+        "t": "m0+0.3",
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     -0.1,
+     -1.75,
+     1.5708,
+     {
+      "focus": true,
+      "y": 0.4,
+      "pitch": 0.92,
+      "d": 15.0,
+      "to": {
+       "d": 13.4
+      },
+      "T": 2.8,
+      "lin": true,
+      "depth": 40
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#c4b9a6",
+   "floor": "#c4b9a6",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "name": "pkhug",
+   "desc": "the sidewalk: two total strangers hug each other and cry while confetti falls",
+   "props": [
+    [
+     "house",
+     -2.4,
+     -8.0,
+     0,
+     {}
+    ],
+    [
+     "tree",
+     2.1,
+     -4.6,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.3,
+     0,
+     0,
+     {
+      "who": "cop",
+      "keep": true,
+      "pose": "hug",
+      "mood": "cry",
+      "pair": 1,
+      "gap": 0.6
+     }
+    ],
+    [
+     "actor",
+     0.3,
+     0,
+     0,
+     {
+      "who": "grandma",
+      "keep": true,
+      "pose": "hug",
+      "mood": "cry",
+      "pair": -1,
+      "gap": 0.6
+     }
+    ],
+    [
+     "actor",
+     1.05,
+     -0.8,
+     -0.3,
+     {
+      "who": "mocker",
+      "keep": true,
+      "pose": "cheer",
+      "mood": "happy"
+     }
+    ],
+    [
+     "confetti_rain",
+     0,
+     0.3,
+     0,
+     {
+      "at": 0,
+      "n": 50
+     }
+    ],
+    [
+     "plano",
+     0.08,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.2,
+      "pitch": 0.03,
+      "d": 5.0,
+      "to": {
+       "d": 4.5
+      },
+      "T": 1.4
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#c4b9a6",
+   "floor": "#c4b9a6",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "name": "pkbow",
+   "desc": "the sidewalk: he stands in front of his perfectly parked car and takes a deep bow while everybody claps",
+   "props": [
+    [
+     "car",
+     0.1,
+     -2.6,
+     1.5708,
+     {
+      "c": "#c8414a"
+     }
+    ],
+    [
+     "actor",
+     -0.98,
+     -0.95,
+     0.3,
+     {
+      "who": "dad",
+      "keep": true,
+      "pose": "clap",
+      "mood": "happy"
+     }
+    ],
+    [
+     "actor",
+     0.98,
+     -0.95,
+     -0.3,
+     {
+      "who": "cop",
+      "keep": true,
+      "pose": "clap",
+      "mood": "love"
      }
     ],
     [
@@ -85211,9 +83047,228 @@
      {
       "who": "hero",
       "keep": true,
-      "pose": "phone",
-      "mood": "happy",
-      "prop": "smartphone"
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy"
+       },
+       {
+        "t": "m0-0.1",
+        "pose": "bow",
+        "mood": "smug"
+       }
+      ]
+     }
+    ],
+    [
+     "confetti_rain",
+     0,
+     0.3,
+     0,
+     {
+      "at": 0,
+      "n": 36
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.12,
+      "pitch": 0.04,
+      "d": 5.9,
+      "to": {
+       "d": 5.4
+      },
+      "T": 2.6,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#c4b9a6",
+   "floor": "#c4b9a6",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "name": "pksign",
+   "desc": "close-up of the street sign above his car: NO PARKING, EVER, and a smaller sign under it that says SERIOUSLY",
+   "props": [
+    [
+     "tree",
+     -1.7,
+     -4.6,
+     0,
+     {}
+    ],
+    [
+     "post_sign",
+     0,
+     0,
+     0,
+     {
+      "lines": [
+       "NO PARKING",
+       "EVER"
+      ],
+      "w": 1.4,
+      "h": 1.06,
+      "py": 1.62,
+      "bg": "#ffffff",
+      "fgs": "#d6262e",
+      "sizes": [
+       0.8,
+       1.2
+      ],
+      "pole": "#8a8e96"
+     }
+    ],
+    [
+     "post_sign",
+     0,
+     0.06,
+     0,
+     {
+      "lines": [
+       "SERIOUSLY"
+      ],
+      "w": 1.05,
+      "h": 0.28,
+      "py": 0.9,
+      "bg": "#ffffff",
+      "fgs": "#d6262e",
+      "pole": "#8a8e96"
+     }
+    ],
+    [
+     "actor",
+     -0.72,
+     0.75,
+     2.7,
+     {
+      "who": "hero",
+      "keep": true,
+      "y": -0.35,
+      "legs": false,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "look",
+        "mood": "confused"
+       },
+       {
+        "t": "m0",
+        "pose": "stand",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     -0.02,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.42,
+      "pitch": -0.03,
+      "d": 4.9,
+      "to": {
+       "d": 4.2
+      },
+      "T": 2.6,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#c4b9a6",
+   "floor": "#c4b9a6",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "name": "pktow",
+   "desc": "a yellow tow truck seen from the front with flashing lights: the driver smiles, then he looks at the tiny space and starts to sweat",
+   "props": [
+    [
+     "house",
+     -3.6,
+     -7.5,
+     0,
+     {}
+    ],
+    [
+     "house",
+     3.2,
+     -8.0,
+     0,
+     {}
+    ],
+    [
+     "tree",
+     -1.2,
+     -5.2,
+     0,
+     {}
+    ],
+    [
+     "tree",
+     2.0,
+     -4.6,
+     0,
+     {}
+    ],
+    [
+     "car_face",
+     0,
+     0,
+     0,
+     {
+      "c": "#f2b830",
+      "tow": true
+     }
+    ],
+    [
+     "actor",
+     0.24,
+     -0.98,
+     0,
+     {
+      "who": "boss",
+      "keep": true,
+      "legs": false,
+      "y": 0.2,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "smug",
+        "prop": "steering_wheel"
+       },
+       {
+        "t": "m0",
+        "pose": "sit",
+        "mood": "scared",
+        "prop": "steering_wheel"
+       }
+      ]
      }
     ],
     [
@@ -85223,11 +83278,403 @@
      0,
      {
       "focus": true,
-      "y": 1.28,
-      "pitch": 0.02,
-      "d": 4.8,
+      "y": 1.36,
+      "pitch": 0.03,
+      "d": 5.7,
       "to": {
-       "d": 4.2
+       "d": 4.7
+      },
+      "T": 2.8,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#c4b9a6",
+   "floor": "#c4b9a6",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "name": "pkturn",
+   "desc": "the sidewalk: everybody turns around at the same time and stares at the camera with crossed arms and hot dogs, he is in the first row now",
+   "props": [
+    [
+     "house",
+     -2.6,
+     -8.5,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.86,
+     -0.75,
+     0.15,
+     {
+      "who": "dad",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "ry": 2.4,
+        "pose": "stand",
+        "mood": "happy"
+       },
+       {
+        "t": 0.35,
+        "ry": 0.15,
+        "pose": "cross_arms",
+        "mood": "bored"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.86,
+     -0.75,
+     -0.15,
+     {
+      "who": "cop",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "ry": -2.4,
+        "pose": "stand",
+        "mood": "happy"
+       },
+       {
+        "t": 0.45,
+        "ry": -0.15,
+        "pose": "stand",
+        "mood": "bored",
+        "prop": "hotdog"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.0,
+     -1.35,
+     0,
+     {
+      "who": "grandma",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "ry": 2.6,
+        "pose": "stand",
+        "mood": "happy"
+       },
+       {
+        "t": 0.5,
+        "ry": 0,
+        "pose": "stand",
+        "mood": "bored"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0,
+     0.05,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "ry": 2.7,
+        "pose": "stand",
+        "mood": "happy"
+       },
+       {
+        "t": 0.4,
+        "ry": 0,
+        "pose": "eat",
+        "mood": "smug",
+        "prop": "hotdog"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.26,
+      "pitch": 0.04,
+      "d": 5.9,
+      "to": {
+       "d": 5.2
+      },
+      "T": 1.7,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#c4b9a6",
+   "floor": "#c4b9a6",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "name": "pkradio2",
+   "desc": "close-up of the tow truck radio: another hand with a dark sleeve turns the volume knob all the way down",
+   "props": [
+    [
+     "radio_dash",
+     0,
+     0,
+     0,
+     {
+      "y": 2.6,
+      "at": "m0-0.15",
+      "sleeve": "#3a3e46",
+      "from": 28,
+      "to": 2
+     }
+    ],
+    [
+     "plano",
+     0.0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 2.56,
+      "pitch": 0.0,
+      "d": 5.2,
+      "to": {
+       "d": 4.4
+      },
+      "T": 1.8,
+      "lin": true,
+      "depth": 3
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#cfe6d8",
+   "floor": "#d8b888",
+   "windows": false,
+   "name": "kwenter",
+   "desc": "his kitchen: the tap is running, the sink overflows and there is a puddle on the floor, he walks in, stops and scratches his head",
+   "props": [
+    [
+     "flood_kitchen",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "flood_water",
+     0,
+     0,
+     0,
+     {
+      "from": 0.02,
+      "to": 0.07,
+      "T": 3.0,
+      "a": 0.35
+     }
+    ],
+    [
+     "actor",
+     1.05,
+     -0.75,
+     -0.3,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "walk",
+        "mood": "happy",
+        "to": [
+         0.42,
+         0.2
+        ],
+        "T": 0.8
+       },
+       {
+        "t": 0.8,
+        "pose": "shrug",
+        "mood": "confused"
+       }
+      ],
+      "lead": 0.6
+     }
+    ],
+    [
+     "plano",
+     0.08,
+     -0.3,
+     0,
+     {
+      "focus": true,
+      "y": 1.2,
+      "pitch": 0.07,
+      "d": 6.6,
+      "to": {
+       "d": 6.0
+      },
+      "T": 1.6,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#cfe6d8",
+   "floor": "#d8b888",
+   "windows": false,
+   "name": "kwwhy",
+   "desc": "his kitchen: close-up of his empty face with a finger on his chin, behind him the sink keeps overflowing",
+   "props": [
+    [
+     "flood_kitchen",
+     0,
+     0,
+     0,
+     {
+      "sx": 0.62
+     }
+    ],
+    [
+     "flood_water",
+     0,
+     0,
+     0,
+     {
+      "lv": 0.08,
+      "a": 0.35
+     }
+    ],
+    [
+     "actor",
+     -0.2,
+     0.1,
+     0.1,
+     {
+      "who": "hero",
+      "keep": true,
+      "pose": "think",
+      "mood": "confused"
+     }
+    ],
+    [
+     "plano",
+     0.05,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.32,
+      "pitch": 0.03,
+      "d": 4.6,
+      "to": {
+       "d": 4.1
+      },
+      "T": 1.5,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#cfe6d8",
+   "floor": "#d8b888",
+   "windows": false,
+   "name": "kwopen",
+   "desc": "seen from inside his fridge: the door opens, he looks in with a blank face, the kitchen floor behind him is under water",
+   "props": [
+    [
+     "flood_kitchen",
+     0,
+     0,
+     0,
+     {
+      "fridge": false
+     }
+    ],
+    [
+     "flood_water",
+     0,
+     0,
+     0,
+     {
+      "lv": 0.16
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.25,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "pose": "look",
+      "mood": "confused"
+     }
+    ],
+    [
+     "fridge_pov",
+     0,
+     0,
+     0,
+     {
+      "z": 0.95,
+      "shut": [
+       [
+        -1,
+        0.12
+       ]
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.32,
+      "pitch": 0.02,
+      "d": 5.2,
+      "to": {
+       "d": 4.8
       },
       "T": 2.0,
       "lin": true
@@ -85238,12 +83685,1231 @@
   {
    "indoor": true,
    "dress": false,
+   "wall": "#cfe6d8",
+   "floor": "#d8b888",
+   "windows": false,
+   "name": "kwnotit",
+   "desc": "seen from inside his fridge: close-up, he moves the ketchup to one side with a serious face, no, that is not it",
+   "props": [
+    [
+     "flood_kitchen",
+     0,
+     0,
+     0,
+     {
+      "fridge": false
+     }
+    ],
+    [
+     "flood_water",
+     0,
+     0,
+     0,
+     {
+      "lv": 0.2
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.1,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "pose": "look",
+      "mood": "bored"
+     }
+    ],
+    [
+     "fridge_pov",
+     0,
+     0,
+     0,
+     {
+      "z": 0.95
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.36,
+      "pitch": 0.01,
+      "d": 4.2,
+      "to": {
+       "d": 3.9
+      },
+      "T": 1.0
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#cfe6d8",
+   "floor": "#d8b888",
+   "windows": false,
+   "name": "kwclose",
+   "desc": "his kitchen: he closes the door of the big green fridge and keeps his hand on it, the water is at his knees and a slipper floats by",
+   "props": [
+    [
+     "flood_kitchen",
+     0,
+     0,
+     0,
+     {
+      "fx": -0.72,
+      "run": true
+     }
+    ],
+    [
+     "flood_water",
+     0,
+     0,
+     0,
+     {
+      "lv": 0.34
+     }
+    ],
+    [
+     "float_junk",
+     0,
+     0,
+     0,
+     {
+      "lv": 0.34,
+      "items": [
+       [
+        "slipper",
+        0.95,
+        0.5
+       ]
+      ],
+      "drift": -0.15
+     }
+    ],
+    [
+     "actor",
+     0.22,
+     -0.75,
+     -0.75,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "shove",
+        "mood": "bored"
+       },
+       {
+        "t": 0.6,
+        "pose": "think",
+        "mood": "confused"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     -0.1,
+     -0.4,
+     0,
+     {
+      "focus": true,
+      "y": 1.22,
+      "pitch": 0.05,
+      "d": 5.4,
+      "to": {
+       "d": 5.0
+      },
+      "T": 1.2
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#cfe6d8",
+   "floor": "#d8b888",
+   "windows": false,
+   "name": "kwagain",
+   "desc": "seen from inside his fridge: it is dark, then the door opens again and he looks in with a hopeful face, the water behind him is higher",
+   "props": [
+    [
+     "flood_kitchen",
+     0,
+     0,
+     0,
+     {
+      "fridge": false
+     }
+    ],
+    [
+     "flood_water",
+     0,
+     0,
+     0,
+     {
+      "lv": 0.45
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.25,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "look",
+        "mood": "happy"
+       },
+       {
+        "t": "m0",
+        "pose": "look",
+        "mood": "sad"
+       }
+      ]
+     }
+    ],
+    [
+     "fridge_pov",
+     0,
+     0,
+     0,
+     {
+      "z": 0.95,
+      "shut": [
+       [
+        -1,
+        0.16
+       ]
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.32,
+      "pitch": 0.02,
+      "d": 5.0,
+      "to": {
+       "d": 4.6
+      },
+      "T": 2.0,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#cfe6d8",
+   "floor": "#d8b888",
+   "windows": false,
+   "name": "kwphone",
+   "desc": "his kitchen: he leans on the counter and scrolls on his phone while the clock spins and the water rises up to his waist, a rubber duck floats by",
+   "props": [
+    [
+     "flood_kitchen",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "wall_clock",
+     0.0,
+     -1.98,
+     0,
+     {
+      "y": 2.98,
+      "r": 0.3,
+      "from": 1,
+      "to": 5,
+      "at": "m0-0.6",
+      "T": 1.3
+     }
+    ],
+    [
+     "flood_water",
+     0,
+     0,
+     0,
+     {
+      "from": 0.45,
+      "to": 0.8,
+      "at": "m0-0.6",
+      "T": 1.4
+     }
+    ],
+    [
+     "float_junk",
+     0,
+     0,
+     0,
+     {
+      "lv": 0.62,
+      "items": [
+       [
+        "duck",
+        -0.75,
+        0.55
+       ]
+      ],
+      "drift": 0.22
+     }
+    ],
+    [
+     "actor",
+     0.35,
+     0.0,
+     -0.15,
+     {
+      "who": "hero",
+      "keep": true,
+      "pose": "phone",
+      "mood": "bored",
+      "prop": "phone_chat"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.05,
+      "d": 6.4,
+      "to": {
+       "d": 5.7
+      },
+      "T": 3.0,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#cfe6d8",
+   "floor": "#d8b888",
+   "windows": false,
+   "name": "kwthink",
+   "desc": "his kitchen: he presses two fingers on his forehead and thinks very hard, the water is up to his chest, a box of cereal and a mug float around him",
+   "props": [
+    [
+     "flood_kitchen",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "flood_water",
+     0,
+     0,
+     0,
+     {
+      "lv": 0.86
+     }
+    ],
+    [
+     "float_junk",
+     0,
+     0,
+     0,
+     {
+      "lv": 0.86,
+      "items": [
+       [
+        "cereal",
+        0.78,
+        0.35
+       ],
+       [
+        "mug",
+        -0.72,
+        0.5
+       ],
+       [
+        "banana",
+        -0.95,
+        -0.4
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     0,
+     0.1,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "pose": "think",
+      "mood": "confused"
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.32,
+      "pitch": 0.04,
+      "d": 4.9,
+      "to": {
+       "d": 4.3
+      },
+      "T": 1.4,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
    "wall": "#e8c8a0",
    "floor": "#a8704a",
-   "windows": true,
-   "name": "ytthanks",
-   "desc": "his living room: extreme close-up, the phone still on his ear, he understands what he has just said and a drop of sweat runs down",
+   "windows": false,
+   "name": "kwwade",
+   "desc": "his living room under water: he wades slowly toward the couch, which floats in the middle of the room",
    "props": [
+    [
+     "lamp",
+     1.3,
+     -1.5,
+     0,
+     {}
+    ],
+    [
+     "flood_water",
+     0,
+     0,
+     0,
+     {
+      "lv": 0.58
+     }
+    ],
+    [
+     "float_sofa",
+     -0.5,
+     -0.9,
+     0.15,
+     {
+      "up": 0.4
+     }
+    ],
+    [
+     "actor",
+     1.15,
+     0.25,
+     -0.8,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "walk",
+        "mood": "bored",
+        "to": [
+         0.35,
+         0.0
+        ],
+        "T": 1.6
+       }
+      ]
+     }
+    ],
+    [
+     "float_junk",
+     0,
+     0,
+     0,
+     {
+      "lv": 0.58,
+      "items": [
+       [
+        "mug",
+        -0.9,
+        0.5
+       ]
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.05,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.06,
+      "d": 6.2,
+      "to": {
+       "d": 5.8
+      },
+      "T": 1.6,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e8c8a0",
+   "floor": "#a8704a",
+   "windows": false,
+   "name": "kwcouch",
+   "desc": "his living room under water: the couch floats like a boat, he climbs on it and sits down exactly where he sat before",
+   "props": [
+    [
+     "sun_window",
+     -0.95,
+     -2.0,
+     0,
+     {
+      "y": 2.05,
+      "w": 0.9,
+      "h": 0.95,
+      "at": 99
+     }
+    ],
+    [
+     "lamp",
+     1.35,
+     -1.2,
+     0,
+     {}
+    ],
+    [
+     "flood_water",
+     0,
+     0,
+     0,
+     {
+      "lv": 0.6
+     }
+    ],
+    [
+     "float_sofa",
+     0,
+     -0.25,
+     0,
+     {
+      "up": 0.42
+     }
+    ],
+    [
+     "float_junk",
+     0,
+     0,
+     0,
+     {
+      "lv": 0.6,
+      "items": [
+       [
+        "slipper",
+        -1.05,
+        0.5
+       ],
+       [
+        "duck",
+        1.0,
+        0.55
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.12,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "y": 0.55,
+      "rock": true,
+      "pose": "sit",
+      "mood": "happy"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.42,
+      "pitch": 0.06,
+      "d": 5.9,
+      "to": {
+       "d": 5.4
+      },
+      "T": 2.6,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e8c8a0",
+   "floor": "#a8704a",
+   "windows": false,
+   "name": "kwworks",
+   "desc": "his living room under water: close-up on the floating couch, his eyes open wide, a light bulb pops up over his head",
+   "props": [
+    [
+     "flood_water",
+     0,
+     0,
+     0,
+     {
+      "lv": 0.6
+     }
+    ],
+    [
+     "float_sofa",
+     0,
+     -0.25,
+     0,
+     {
+      "up": 0.42
+     }
+    ],
+    [
+     "idea_bulb",
+     0,
+     -0.15,
+     0,
+     {
+      "y": 2.82,
+      "at": "m0-0.1"
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.12,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "y": 0.55,
+      "rock": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "confused"
+       },
+       {
+        "t": "m0-0.05",
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.84,
+      "pitch": 0.02,
+      "d": 5.2,
+      "to": {
+       "d": 4.8
+      },
+      "T": 1.8,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#cfe6d8",
+   "floor": "#d8b888",
+   "windows": false,
+   "name": "kwrun",
+   "desc": "his kitchen: he runs back in through the water, splashing, and stops with an empty face, he has already forgotten",
+   "props": [
+    [
+     "flood_kitchen",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "flood_water",
+     0,
+     0,
+     0,
+     {
+      "lv": 0.62
+     }
+    ],
+    [
+     "splash_run",
+     0,
+     0.35,
+     0,
+     {
+      "y": 0.62,
+      "at": 0.05,
+      "T": 0.95,
+      "from": 1.4,
+      "to": 0.15
+     }
+    ],
+    [
+     "actor",
+     1.5,
+     0.1,
+     -0.5,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "happy",
+        "to": [
+         0.1,
+         0.1
+        ],
+        "T": 1.0
+       },
+       {
+        "t": 1.0,
+        "pose": "stand",
+        "mood": "happy"
+       },
+       {
+        "t": "m0-0.05",
+        "pose": "stand",
+        "mood": "bored"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.05,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.32,
+      "pitch": 0.04,
+      "d": 5.9,
+      "to": {
+       "d": 4.6
+      },
+      "T": 2.2,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#cfe6d8",
+   "floor": "#d8b888",
+   "windows": false,
+   "name": "kwfish",
+   "desc": "his kitchen with water up to his neck: his goldfish swims free next to him, he asks it a question and the fish shrugs with both fins",
+   "props": [
+    [
+     "flood_kitchen",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "flood_water",
+     0,
+     0,
+     0,
+     {
+      "lv": 1.02
+     }
+    ],
+    [
+     "gold_fish",
+     0.36,
+     1.2,
+     0.12,
+     {
+      "y": 0.72,
+      "s": 0.84,
+      "shrug": "m0",
+      "flip": true
+     }
+    ],
+    [
+     "float_junk",
+     0,
+     0,
+     0,
+     {
+      "lv": 1.02,
+      "items": [
+       [
+        "duck",
+        -0.95,
+        -0.2
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.42,
+     0.15,
+     0.45,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "give",
+        "mood": "confused"
+       },
+       {
+        "t": "m0+0.2",
+        "pose": "shrug",
+        "mood": "confused"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.05,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.08,
+      "pitch": 0.02,
+      "d": 4.9,
+      "to": {
+       "d": 4.4
+      },
+      "T": 3.0,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#cfe6d8",
+   "floor": "#d8b888",
+   "windows": false,
+   "name": "kwcall",
+   "desc": "his kitchen with water up to his chest: his phone rings above the water, the screen says MOM",
+   "props": [
+    [
+     "flood_kitchen",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "flood_water",
+     0,
+     0,
+     0,
+     {
+      "lv": 1.0
+     }
+    ],
+    [
+     "actor",
+     0,
+     0.1,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "pose": "phone",
+      "mood": "happy",
+      "prop": "smartphone"
+     }
+    ],
+    [
+     "ring_waves",
+     0.42,
+     0.55,
+     0,
+     {
+      "y": 1.42,
+      "at": 0
+     }
+    ],
+    [
+     "float_junk",
+     0,
+     0,
+     0,
+     {
+      "lv": 1.0,
+      "items": [
+       [
+        "cereal",
+        0.85,
+        0.3
+       ]
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.36,
+      "pitch": 0.03,
+      "d": 4.8,
+      "to": {
+       "d": 4.4
+      },
+      "T": 1.0
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f6e2d8",
+   "floor": "#d8b888",
+   "windows": false,
+   "name": "kwmomhome",
+   "desc": "his mom in her own dry and tidy kitchen with the phone on her ear, she raises one eyebrow, she knows something is wrong",
+   "props": [
+    [
+     "flood_kitchen",
+     0,
+     0,
+     0,
+     {
+      "run": false,
+      "over": false,
+      "c": "#f2c8c8",
+      "fc": "#e0a03a"
+     }
+    ],
+    [
+     "actor",
+     0,
+     0,
+     0,
+     {
+      "who": "mom",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "phone",
+        "mood": "confused",
+        "prop": "smartphone",
+        "voice": "mom"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.26,
+      "pitch": 0.03,
+      "d": 4.9,
+      "to": {
+       "d": 4.4
+      },
+      "T": 1.8,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#cfe6d8",
+   "floor": "#d8b888",
+   "windows": false,
+   "name": "kwmom",
+   "desc": "his kitchen with water up to his chin: he holds the phone above the water, looks at the running tap behind him and says no",
+   "props": [
+    [
+     "flood_kitchen",
+     0,
+     0,
+     0,
+     {
+      "sx": 0.72
+     }
+    ],
+    [
+     "flood_water",
+     0,
+     0,
+     0,
+     {
+      "lv": 1.1
+     }
+    ],
+    [
+     "actor",
+     -0.25,
+     0.1,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "y": 0.06,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "phone",
+        "mood": "smug",
+        "prop": "smartphone"
+       }
+      ]
+     }
+    ],
+    [
+     "float_junk",
+     0,
+     0,
+     0,
+     {
+      "lv": 1.1,
+      "items": [
+       [
+        "slipper",
+        -0.95,
+        0.35
+       ]
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.05,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.42,
+      "pitch": 0.02,
+      "d": 4.6,
+      "to": {
+       "d": 4.0
+      },
+      "T": 1.6,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e8c8a0",
+   "floor": "#a8704a",
+   "windows": false,
+   "name": "kwboat",
+   "desc": "his living room flooded almost to the ceiling: a man in a rescue boat reaches out his hand, he floats on his couch and politely says no",
+   "props": [
+    [
+     "flood_water",
+     0,
+     0,
+     0,
+     {
+      "lv": 1.05
+     }
+    ],
+    [
+     "rescue_boat",
+     0.66,
+     -0.35,
+     0,
+     {
+      "up": 1.05
+     }
+    ],
+    [
+     "actor",
+     0.66,
+     -0.45,
+     -0.35,
+     {
+      "who": "cop",
+      "keep": true,
+      "y": 0.88,
+      "legs": false,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "give",
+        "mood": "scared"
+       },
+       {
+        "t": "m0",
+        "pose": "stand",
+        "mood": "confused"
+       }
+      ]
+     }
+    ],
+    [
+     "float_sofa",
+     -0.72,
+     -0.1,
+     0,
+     {
+      "up": 0.86
+     }
+    ],
+    [
+     "actor",
+     -0.72,
+     0.02,
+     0.3,
+     {
+      "who": "hero",
+      "keep": true,
+      "y": 0.98,
+      "rock": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "bored"
+       },
+       {
+        "t": "m0",
+        "pose": "sit",
+        "mood": "happy",
+        "talk": true
+       }
+      ]
+     }
+    ],
+    [
+     "float_junk",
+     0,
+     0,
+     0,
+     {
+      "lv": 1.05,
+      "items": [
+       [
+        "duck",
+        0.1,
+        0.7
+       ]
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.05,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.72,
+      "pitch": 0.05,
+      "d": 7.6,
+      "to": {
+       "d": 7.0
+      },
+      "T": 5.0,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#cfe6d8",
+   "floor": "#d8b888",
+   "windows": false,
+   "name": "kwhit",
+   "desc": "close-up of his face in the flooded kitchen: his eyes open wide, he remembers",
+   "props": [
+    [
+     "flood_kitchen",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "flood_water",
+     0,
+     0,
+     0,
+     {
+      "lv": 1.0
+     }
+    ],
     [
      "actor",
      0,
@@ -85255,15 +84921,13 @@
       "seq": [
        {
         "t": 0,
-        "pose": "phone",
-        "mood": "happy",
-        "prop": "smartphone"
+        "pose": "think",
+        "mood": "confused"
        },
        {
-        "t": "m0+0.1",
-        "pose": "phone",
-        "mood": "shock",
-        "prop": "smartphone"
+        "t": 0.35,
+        "pose": "recoil",
+        "mood": "shock"
        }
       ]
      }
@@ -85277,60 +84941,61 @@
       "focus": true,
       "y": 1.42,
       "pitch": 0.0,
-      "d": 3.6,
+      "d": 3.9,
       "to": {
-       "d": 2.5
+       "d": 3.1
       },
-      "T": 1.8
+      "T": 1.2
      }
     ]
    ]
   },
   {
-   "indoor": false,
+   "indoor": true,
    "dress": false,
-   "life": false,
-   "ground": "#6a7088",
-   "floor": "#6a7088",
-   "sky": [
-    "#3a3f7a",
-    "#f2a07a"
-   ],
-   "horizon": "#f2a07a",
-   "name": "ytway",
-   "desc": "the highway at dusk: his mom drives straight at the camera in a pink car with furious eyes, both hands on the wheel and a casserole on the roof",
+   "wall": "#cfe6d8",
+   "floor": "#d8b888",
+   "windows": false,
+   "name": "kwthirst",
+   "desc": "the flooded kitchen: he raises one finger with a huge smile, a light bulb pops up over his head",
    "props": [
     [
-     "car_face",
-     0,
-     0,
-     0,
-     {
-      "c": "#e86a9a",
-      "plate": "MOM"
-     }
-    ],
-    [
-     "actor",
-     0.24,
-     -0.98,
-     0,
-     {
-      "who": "mom",
-      "keep": true,
-      "legs": false,
-      "pose": "sit",
-      "mood": "angry",
-      "prop": "steering_wheel",
-      "take": "steam"
-     }
-    ],
-    [
-     "speed_road",
+     "flood_kitchen",
      0,
      0,
      0,
      {}
+    ],
+    [
+     "flood_water",
+     0,
+     0,
+     0,
+     {
+      "lv": 1.0
+     }
+    ],
+    [
+     "idea_bulb",
+     0,
+     0.3,
+     0,
+     {
+      "y": 2.08,
+      "at": 0.05
+     }
+    ],
+    [
+     "actor",
+     0,
+     0,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "pose": "point",
+      "mood": "happy"
+     }
     ],
     [
      "plano",
@@ -85339,13 +85004,328 @@
      0,
      {
       "focus": true,
-      "y": 1.32,
-      "pitch": 0.02,
-      "d": 6.2,
+      "y": 1.5,
+      "pitch": 0.0,
+      "d": 4.4,
       "to": {
-       "d": 4.3
+       "d": 3.9
       },
-      "T": 1.9
+      "T": 1.0
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#cfe6d8",
+   "floor": "#d8b888",
+   "windows": false,
+   "name": "kwglass",
+   "desc": "the flooded kitchen: with water up to his chest he holds one small glass under the running tap and fills it",
+   "props": [
+    [
+     "flood_kitchen",
+     0,
+     0,
+     0,
+     {
+      "sx": -0.55
+     }
+    ],
+    [
+     "flood_water",
+     0,
+     0,
+     0,
+     {
+      "lv": 0.95
+     }
+    ],
+    [
+     "actor",
+     0.12,
+     -0.8,
+     -0.75,
+     {
+      "who": "hero",
+      "keep": true,
+      "pose": "give",
+      "mood": "happy",
+      "prop": "cup"
+     }
+    ],
+    [
+     "float_junk",
+     0,
+     0,
+     0,
+     {
+      "lv": 0.95,
+      "items": [
+       [
+        "duck",
+        0.85,
+        0.4
+       ],
+       [
+        "banana",
+        -0.95,
+        0.4
+       ]
+      ]
+     }
+    ],
+    [
+     "plano",
+     -0.05,
+     -0.5,
+     0,
+     {
+      "focus": true,
+      "y": 1.42,
+      "pitch": 0.04,
+      "d": 5.2,
+      "to": {
+       "d": 4.7
+      },
+      "T": 1.8,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#cfe6d8",
+   "floor": "#d8b888",
+   "windows": false,
+   "name": "kwdrink",
+   "desc": "the flooded kitchen: close-up, he drinks the glass of water with closed eyes while everything floats around him",
+   "props": [
+    [
+     "flood_kitchen",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "flood_water",
+     0,
+     0,
+     0,
+     {
+      "lv": 1.0
+     }
+    ],
+    [
+     "actor",
+     0,
+     0,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "pose": "drink",
+      "mood": "love",
+      "prop": "cup"
+     }
+    ],
+    [
+     "float_junk",
+     0,
+     0,
+     0,
+     {
+      "lv": 1.0,
+      "items": [
+       [
+        "duck",
+        0.8,
+        0.2
+       ],
+       [
+        "cereal",
+        -0.85,
+        0.1
+       ]
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.42,
+      "pitch": 0.01,
+      "d": 4.1,
+      "to": {
+       "d": 3.6
+      },
+      "T": 1.5
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#8fc76a",
+   "floor": "#8fc76a",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "name": "kwhouse",
+   "desc": "his house from outside: the windows are full of water, a goldfish swims past the glass, water shoots out of the keyhole and the chimney is a fountain",
+   "props": [
+    [
+     "house_full",
+     0,
+     -1.6,
+     0,
+     {}
+    ],
+    [
+     "tree",
+     -3.6,
+     -5.0,
+     0,
+     {}
+    ],
+    [
+     "mailbox",
+     1.9,
+     0.6,
+     -0.2,
+     {}
+    ],
+    [
+     "plano",
+     0,
+     -1.2,
+     0,
+     {
+      "focus": true,
+      "y": 2.15,
+      "pitch": 0.02,
+      "d": 12.4,
+      "to": {
+       "d": 11.2
+      },
+      "T": 1.8,
+      "lin": true,
+      "depth": 30
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e8c8a0",
+   "floor": "#a8704a",
+   "windows": false,
+   "name": "kwsit",
+   "desc": "his living room under water: he sits down on the floating couch, happy, then he frowns, there was something he needed",
+   "props": [
+    [
+     "flood_water",
+     0,
+     0,
+     0,
+     {
+      "lv": 1.0
+     }
+    ],
+    [
+     "float_sofa",
+     0,
+     -0.25,
+     0,
+     {
+      "up": 0.82
+     }
+    ],
+    [
+     "lamp",
+     1.35,
+     -1.2,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.12,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "y": 0.95,
+      "rock": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "love"
+       },
+       {
+        "t": "m0",
+        "pose": "sit",
+        "mood": "confused"
+       },
+       {
+        "t": "m1",
+        "pose": "stand_up",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "float_junk",
+     0,
+     0,
+     0,
+     {
+      "lv": 1.0,
+      "items": [
+       [
+        "cereal",
+        -1.0,
+        0.4
+       ],
+       [
+        "slipper",
+        0.95,
+        0.5
+       ]
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.8,
+      "pitch": 0.05,
+      "d": 5.6,
+      "to": {
+       "d": 4.8
+      },
+      "T": 3.4,
+      "lin": true
      }
     ]
    ]

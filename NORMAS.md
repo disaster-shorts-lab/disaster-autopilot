@@ -802,3 +802,33 @@ muñecas, cuatro saltos en un segundo y medio. Para eso hay una manera nueva de 
   la excavadora), `"depth": 4` en `plano` dice cuántos metros siguen siendo historia (`90` = todo: un mapa, el corte de la Tierra); y a una pieza enorme que es la historia, `"story": true` (el
   tiranosaurio), que le da la línea negra. La llamada final («send this to…») lleva `"title": true`: se lee sin sonido.
 - **Margaret, la fantasma** (`who: "margaret"`, voz en `channel.json`): como pieza lleva `"ghost": true` (flota y acaba en cola). Pendiente de que Luis la vea antes de usarla en otro vídeo.
+
+## 32. Apuros que le pasan a cualquiera: los nueve vídeos del 27-12-2026 (noche del 26 al 27)
+
+Casi todo lo que ha pasado de 1.400 visitas en Instagram es un apuro que ha vivido quien lo mira; las «cosas de mapache» se quedan en 150–220. Los nueve del 27 salen de ahí: le escriben mal el nombre
+en el café, despedirse de sus padres en el Medio Oeste, «¿sigues ahí?», las bolsas en un solo viaje, qué cara pones mientras te cantan el cumpleaños, aparcar con gente mirando, fingir una llamada, entrar en
+la cocina y no saber a qué, y contestar «igualmente» al camarero. Todos con la cámara puesta a mano (§31), 16–23 planos y 40–48 s. Buenos modelos para copiar: `the-midwest-goodbye`, `why-am-i-in-the-kitchen`, `you-too`.
+
+- **Cómo se escriben:** la primera frase es el apuro tal cual pasa, sin nada raro; desde la segunda el mundo se lo toma en serio, y cada paso es consecuencia del anterior (contesta «igualmente» → el camarero se
+  sienta y se come su comida → el piloto disfruta del vuelo → la cabina está vacía → el hospital). El remate vuelve al principio (bucle) o lo dice otro.
+- **Un segundo chiste que la voz no menciona:** en la cocina el agua sube en cada plano, hasta la barca de rescate, y él no dice nada. Es lo que se comenta. Uno por vídeo como mucho.
+- **Cada cosa que habla, con su voz:** la tele (`tv`) y el ciervo (`deer`) van en `channel.json → humor.family` con `"piece": true`.
+- **La voz buena se pide UNA vez por personaje, no por turno** (`engine/dialogue.py`): el de la moneda gastaba 20 peticiones y la cuota da unas 10 al día. Cada personaje dice todas sus frases seguidas y el
+  alineador las corta. Y se puede grabar ANTES del render: `gh workflow run voz.yml -f episodes="episodes/a.json episodes/b.json"` (en Rocco, `motor-voz.yml`; `-f key=pruebas` para las pruebas). La vista
+  previa animada y el render usan esa misma toma mientras no cambie el texto.
+- **La vista previa animada** dibuja en un solo navegador (`--procs 1`): con dos, el sistema se quedaba sin memoria y mataba uno a mitad del vídeo. Unos 25 minutos por vídeo de 40 s.
+- **Quien va como pieza del sitio (`actor`) admite además:** `"dress": {"hood": "#d6262e", "cap": "#ffd23a"}` (cambia los colores de su ropa: camarero, piloto, cocinera), `"load": {"n": 9, "teeth": true}`
+  (racimos de bolsas en los dos brazos y otra en los dientes, con `pose: "loaded"`), `"lead": 1` (el primer gesto ya empezado en el fotograma 0), `"take": "frozen|steam|eyes_pop|heart_eyes"`.
+- **Gestos nuevos:** `raise_hand` (como en clase), `touch` (rodilla en tierra, toca el suelo con un dedo y lo aparta), `loaded` (los brazos caídos por el peso) y `sit` con `"slap": s` (palmada en las rodillas).
+  **Gorros:** `plu` (la pegatina de la fruta en la frente), `leaf` (hoja de lechuga), `shako` (banda de música). **En la mano:** `trumpet` (con `pose: "drink"` la toca), `cup_broccoli`, `lunch_broccoli`, `bbq_fork`.
+  El mando de la tele se usa con `pose: "use"`, no con `point`.
+- **Piezas nuevas** (`Pieces15.ts`, `Pieces16.ts`, `Pieces17.ts`): café con su barra y su pizarra, vaso con nombre que se escribe solo (`name_cup`), frutería con riego (`produce_stand`, `mist_spray`), mesa
+  con mantel (`dine_table`; `drop: 0`, de madera), casa con porche que se abre (`front_porch`), coche por dentro visto desde el asiento de al lado (`car_side`) y de frente con quien conduce (`car_face`; `tow`, grúa),
+  tele con cara (`tv_pal`), sol enorme con barra de brillo (`big_sun`), maletero lleno o con la leche y su halo (`open_trunk`), Everest en el jardín (`everest_drive`), bloque de hielo (`ice_block`), mano con los
+  dedos morados (`purple_hand`), cámara del timbre (`bell_cam`), tarta con vela que se gasta (`bday_cake`), banda que revienta la pared (`wall_burst`, `band_drum`), calendario de un año (`year_flip`), ventana en la
+  que se hace de noche (`sun_window`), calle desde arriba con el coche que aparca (`park_street`, `park_car`), radio del coche (`radio_dash`), jurado (`judge_desk`, `score_paddle`), pasillo de supermercado
+  (`aisle_wall`), fila de avión o de cine (`seat_row`), torre Eiffel de día (`eiffel_tower`), quesería, conversación en un móvil enorme (`chat_phone`), habitación que se inunda (`flood_water`, `lv` = altura del
+  agua), cocina con el fregadero que rebosa (`flood_kitchen`), dentro de la nevera (`fridge_pov`), pez que se encoge de aletas (`gold_fish`), lancha, sofá que flota, casa llena de agua, cabina vacía
+  (`empty_cockpit`), puertas con CLOSED, ciudad ardiendo a lo lejos y carretera a toda velocidad. Letras de golpe: `wave_words` con `"row": true`.
+- **Para programar una pieza de estas:** `own()` ya coloca el grupo a su altura `y`: dentro no se vuelve a usar `o.y` (el agua y lo que flota salían al doble de altura); otra altura, otro nombre (`lv`, `up`, `by`).
+  Los colores llegan en número: para el lienzo, `css(o.fg, "#1d1d22")`. En `cut`, el tercer valor de cada punto es el redondeo de la esquina, no la z. Un torno con pocos puntos se abomba: paredes rectas, 9 puntos.
