@@ -143,6 +143,7 @@ def install(repo: Path) -> None:
     (wfd / "motor-sync.yml").write_text(SYNC)
     (wfd / "motor-auto-produce.yml").write_text(motorize_all((src / "auto-produce.yml").read_text(), "Motor - Producción automática (render → QA → Buffer)"))
     (wfd / "motor-previas.yml").write_text(motorize_all((src / "previas.yml").read_text(), "Motor - Vistas previas (hoja de fotos y vídeo a media calidad)"))
+    (wfd / "motor-lanzar-lote.yml").write_text(motorize_all((src / "lanzar-lote.yml").read_text(), "Motor - Lanzar el lote del día (voz nueva a las 09:00)"))   # 28-12-2026: antes se copiaba a mano
     # repo privado: los minutos de Actions cuentan; se confirma poco después de cada salida (18:00, 20:30 y 23:00 de Madrid) y por la mañana
     conf = motorize_all((src / "auto-confirm.yml").read_text(), "Motor - Confirmar que los vídeos salieron")
     conf = conf.replace('    - cron: "7,37 * * * *"', '    - cron: "20 7,17,22 * * *"\n    - cron: "50 19 * * *"')
