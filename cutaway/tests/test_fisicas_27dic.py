@@ -100,6 +100,11 @@ def test_la_frase_dice_si_se_sienta_sube_o_coge_de_la_mesa():
     assert does("grab", "you grab it off the table", p, False) is None and does("grab", "you grab the coffee", p, True) is None
     assert len(climb_times(3)) == 6 and climb_times(3, True)[-1] < 2
 
+    from cutaway.engine import moves
+    ws = [{"w": w, "s": i * 6} for i, w in enumerate("You run up the stairs right now.".split())]
+    sc = {"start": 0, "words": ws, "visual": {"kind": "info", "bg": "toon_backyard", "beats": [{"at": 0, "graphic": [{"type": "mascot", "pose": "run"}]}]}}
+    assert moves.apply({"format": "humor"}, [sc]) == 1 and sc["visual"]["beats"][0]["nudge"] is False, "en la escalera, un solo plano"
+
 
 @needs_node
 def test_sentarse_y_las_escaleras_pisan_de_verdad():

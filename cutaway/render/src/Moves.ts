@@ -15,7 +15,7 @@ export const seatedK = (pose: string, bt: number) => pose === "sit_down" ? sm((b
 /** Lo que la frase dice que hace (`does`, engine/moves.py). Con «te sientas», la primera parte del plano es el gesto de sentarse y después está sentado como siempre (lo funde `Body.blended`). */
 export function acted<P extends { pose?: string; bt: number; from?: string; does?: string }>(p: P): P {
   if (p.does === "sit_down" && p.from !== "sit") return p.bt < SIT_S ? { ...p, pose: "sit_down" } : { ...p, from: "sit_down", fromBt: SIT_S, bt: p.bt - SIT_S };
-  if (p.does === "stairs_up" || p.does === "stairs_down" || p.pose === "climb") return { ...p, pose: "climb", down: p.does === "stairs_down", hurry: p.pose === "run" };
+  if (p.does === "stairs_up" || p.does === "stairs_down" || p.pose === "climb") return { ...p, pose: "climb", down: p.does === "stairs_down", hurry: p.pose === "run", fx: Math.min((p as { fx?: number }).fx ?? 0.5, 0.44) };
   return p.does?.startsWith("from_") && p.pose === "grab" ? { ...p, tabled: true, fx: Math.min((p as { fx?: number }).fx ?? 0.5, 0.4) } : p;   // un poco a la izquierda, para que el mueble quepa entero
 }
 export function chairMove(pose: string, { q, bt, t }: H): boolean {
@@ -29,7 +29,7 @@ export function chairMove(pose: string, { q, bt, t }: H): boolean {
 }
 
 // ---- escaleras: cada pie se planta en su peldaño y no resbala; la cadera va por donde le dejan las piernas
-export const STEPS = 5, STEP_D = 0.3, STEP_H = 0.17;
+export const STEPS = 5, STEP_D = 0.25, STEP_H = 0.17;
 /** Peldaños andados. Un poco antes de acabar el plano ya está arriba. */
 export const climbU = (bt: number, dur = 2.6, run = false) => Math.max(0, Math.min(STEPS + 1, (bt - 0.08) * Math.max(run ? 3.6 : 1.5, Math.min(run ? 5 : 3, (STEPS + 1) / Math.max(1, dur - 0.35)))));
 export const stepY = (i: number, down: boolean) => (down ? STEPS - Math.max(0, Math.min(STEPS, i)) : Math.max(0, Math.min(STEPS, i))) * STEP_H;

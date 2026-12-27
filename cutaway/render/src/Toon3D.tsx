@@ -3339,7 +3339,7 @@ export const POSE_ALIAS: Record<string, string> = { nod: "stand", shake_head: "s
   dead: "lie", faint: "lie", sleep: "lie", struggle: "pull", shock: "recoil", call: "phone",
   surrender: "hands_up", arms_up: "hands_up", sprint_start: "ready", on_your_marks: "ready", yell: "scream", pay: "give", sign: "write", yawn: "stretch", duck: "hide", tiptoe: "sneak", twirl: "spin", hold: "give", steal: "grab", cold: "shiver", hold_it: "clench", clutch: "clench" };
 export const POSES_3D = ["stand", "talk", "point", "think", "shrug", "jump", "fall", "dance", "panic", "cheer", "facepalm", "cross_arms", "wave",
-  "recoil", "plead", "look", "walk", "run", "sit", "stand_up", "sit_down", "climb", "drink", "open_door", "kneel", "flex", "scream", "salute", "stretch", "hang", "hide",
+  "recoil", "plead", "look", "walk", "run", "sit", "stand_up", "climb", "drink", "open_door", "kneel", "flex", "scream", "salute", "stretch", "hang", "hide",
   "bow", "kiss", "sneak", "spin", "lie", "shiver", "punch", "hug", "phone", "nod", "shake_head", "sore", "cover", "clap", "give", "grab", "write", "pull", "eat", "thumbs_up", "throw", "laugh", "clench", "ready",
   "shove", "high_five", "handshake", "whisper", "pat", "shake",   // a dos (24-12-2026): Gestures.DUO
   "inspect", "work", "hammer", "finger_pull", "sprinkle", "ears", "hands_up", "cradle", "use", "crawl", "kick", "raise_hand", "touch", "loaded", "shush", "cheek", "hold_up", "cough"] as const;   // 25-12-2026: mirar por debajo, manos a la obra, martillazos, tirar con un dedo
@@ -6685,7 +6685,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ marks, phone, titleRows = 2, clean
       const a = (0.016 + (fxKind === "zap" ? 0.012 : 0)) * burst + boomShake; c.position.x += a * (Math.sin(t * 13.1) + 0.5 * Math.sin(t * 27.3)); c.position.y += a * 0.7 * Math.sin(t * 17.7 + 1); c.rotateZ(0.004 * burst * Math.sin(t * 11)); c.updateMatrixWorld();
     }
     if (hero && w1 && !insert && !stF && (!stS || has("cel_look")) && !hero.pov && !move && !trav && hero.pose !== "walk" && hero.pose !== "run" && (has("cel_look") || !REACT_ZOOM.has(String(hero.take))))   // `trav`: al llegar, la cámara daba medio metro de golpe (26-12-2026)
-      { const at = new THREE.Vector3(w2 && person2 ? (w1.X + w2.X) / 2 : w1.X, 1.5, w2 && person2 ? (w1.Z + w2.Z) / 2 : w1.Z); if (has("clean_frame")) flatPush(c, at, hero.bt, bd); else liveCamera(c, at, hero.bt, shot); }
+      { const at = new THREE.Vector3(w2 && person2 ? (w1.X + w2.X) / 2 : w1.X, 1.5, w2 && person2 ? (w1.Z + w2.Z) / 2 : w1.Z); if (hero.pose === "climb") { /* él ya se mueve por el cuadro: acercándose le sacaba por la derecha */ } else if (has("clean_frame")) flatPush(c, at, hero.bt, bd); else liveCamera(c, at, hero.bt, shot); }
     // zoom de reacción (19-12-2026): con una reacción extrema la cámara se acerca de golpe a su cara y se queda ahí
     if (hero && w1 && !insert && !stF && !hero.pov && !(onStar && !STAR_B.isEmpty()) && REACT_ZOOM.has(String(hero.take))) {   // si el plano es de la cosa, no: la cámara se iba hacia donde estaría su cara y el cubo dorado salía cortado (26-12-2026)
       // con otro en el plano, se acerca solo hasta donde la cara del otro cabe entera (26-12-2026: al jefe y a la abuela les cortaba media cara)

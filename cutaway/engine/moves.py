@@ -63,4 +63,6 @@ def apply(ep: dict, scenes: list[dict], fps: int = 30) -> int:
                 if g.get("does") is None and (d := does(str(g.get("pose") or ""), re.sub(r"[^\w' ]+", " ", text).replace("  ", " "), g, len(who) == 1, bg.removeprefix("toon_"))):
                     g["does"] = d
                     n += 1
+                if str(g.get("does") or "").startswith("stairs") or g.get("pose") == "climb":
+                    b["nudge"] = False   # se va de un lado a otro del cuadro: el corte de cerca le partía por el borde
     return n
