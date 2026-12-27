@@ -1,0 +1,27 @@
+{
+  "episode_id": "2026-12-28-wrong-car-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b31470a7b4f623d9285b282",
+      "cover_s": 1.85
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b31470bcd21efd262a715d6",
+      "cover_s": 1.85
+    },
+    "youtube": {
+      "ok": true,
+      "via": "direct",
+      "post_id": "U3igp-jgXs0",
+      "url": "https://youtube.com/shorts/U3igp-jgXs0",
+      "privacy": "private"
+    }
+  },
+  "due_at": "2026-12-28T20:27:39.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798391560/mayday/episodes/2026-12-28-wrong-car-01-en/e0c1320432a73c9026eb.mp4"
+}
