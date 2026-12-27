@@ -154,6 +154,11 @@ export function headAt(c: THREE.PerspectiveCamera, root: THREE.Object3D, screenH
   const h = headOf(root); if (!h) return null; return atRest(rigIn(root), () => { h.updateWorldMatrix(true, true); const s = h.getWorldScale(new THREE.Vector3()).x, p = h.localToWorld(new THREE.Vector3(0, 0.26, 0)), u = p.clone().project(c).x, right = new THREE.Vector3(1, 0, 0).applyQuaternion(c.quaternion);
     return { u, r: Math.abs(p.addScaledVector(right, 0.47 * s).project(c).x - u), top: headTopPx(c, h, screenH) }; });
 }
+/** Cuánto de la cabeza `a` (0…1) tapa la cabeza `b` en pantalla, las dos como círculos. */
+export function covered(a: { u: number; r: number; top: number }, b: { u: number; r: number; top: number }): number {
+  const A = 540 * a.r * 0.9, B = 540 * b.r * 0.9, d = Math.hypot(540 * (a.u - b.u), a.top + A - b.top - B); if (d >= A + B) return 0; if (d <= Math.abs(A - B)) return Math.min(1, (B * B) / (A * A));
+  const x = (d * d + A * A - B * B) / (2 * d), y = (d * d + B * B - A * A) / (2 * d); return (A * A * Math.acos(x / A) - x * Math.sqrt(A * A - x * x) + B * B * Math.acos(y / B) - y * Math.sqrt(B * B - y * y)) / (Math.PI * A * A);
+}
 /** Dónde está la cara AHORA, con su gesto (−1…1, y la media anchura): el centro de las transiciones (HeroSpot.tsx). */
 export function headSpot(c: THREE.PerspectiveCamera, root: THREE.Object3D | null | undefined): { u: number; v: number; r: number } | null {
   const h = root?.visible ? headOf(root) : null; if (!h) return null; h.updateWorldMatrix(true, false); const s = h.getWorldScale(new THREE.Vector3()).x, p = h.localToWorld(new THREE.Vector3(0, 0.26, 0)), q = p.clone().project(c); if (!(q.z > -1 && q.z < 1)) return null;

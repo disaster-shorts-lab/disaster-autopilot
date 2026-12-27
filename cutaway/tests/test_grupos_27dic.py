@@ -58,3 +58,14 @@ def test_lo_que_monta_o_empuja_entero_y_la_mano_que_no_hace_nada_fuera():
     assert "shoves = !!ride?.push && !!ride.g.visible && !!w1" in s and "edge(STAR_B, shoves ? 1.4 : undefined)" in s
     assert "Math.abs(h.u) - h.r < 1; })) /* los que caen en el cuadro" in s or "return !!h && Math.abs(h.u) - h.r < 1; }) /* los que caen en el cuadro" in s
     assert "spare = has(\"clean_frame\") && !own && !open2 && !hit" in s and 'stroll = has("clean_frame") && ps === "walk"' in s
+
+
+@needs_node
+def test_ninguna_cara_asoma_por_su_coronilla():
+    """Al acercarse el plano, los ojos del juez salían por encima de la cabeza de Rocco; y en la cama, el alma se quedaba encima de su cara."""
+    d = _node(CLEAN + """const at = (u, top, r = 0.3) => ({ u, r, top }); console.log(JSON.stringify({ same: F.covered(at(0, 500), at(0, 500)), far: F.covered(at(-0.6, 500), at(0.6, 500)), peek: F.covered(at(0.16, 505, 0.46), at(0, 662, 0.7)), half: F.covered(at(0.27, 500), at(0, 500)) }));""")
+    assert d["same"] == 1 and d["far"] == 0 and 0.4 < d["peek"] < 0.8 and 0.2 < d["half"] < 0.6, d
+    s = src("Toon3D.tsx")
+    assert "covered(q.h, p.h) > (beside ? 0.35 : 0.22)" in s and "headOf(o)!.getWorldPosition(SIGN_V)" in s
+    assert 'bedOn && has("clean_frame") ? -0.72' in s and "(up - 0.44) * out" in src("CelFx.ts")
+

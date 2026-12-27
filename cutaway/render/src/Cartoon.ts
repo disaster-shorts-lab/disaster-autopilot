@@ -815,10 +815,10 @@ function ghostOf(scene: THREE.Scene, root: THREE.Object3D, color: number, opacit
 
 /** 9. Se le sale el alma (`take: "soul"`): una copia blanca transparente sube despacio desde su cuerpo, balanceándose. */
 export function buildSoul(scene: THREE.Scene, root: THREE.Object3D) {
-  if (has("cel_look")) { let sp: ReturnType<typeof spirit> | undefined; return { update(on: boolean, bt: number, t: number, side = 0) { if (on && sp === undefined) sp = spirit(scene, root); sp?.update(on, bt, t, side); } }; }   // se construye solo si hace falta
+  if (has("cel_look")) { let sp: ReturnType<typeof spirit> | undefined; return { update(on: boolean, bt: number, t: number, side = 0, up?: number) { if (on && sp === undefined) sp = spirit(scene, root); sp?.update(on, bt, t, side, up); } }; }   // se construye solo si hace falta
   const gh = ghostOf(scene, root, 0xe8f4ff, 0.42);
-  return { update(on: boolean, bt: number, t: number, side = 0) {
-    void side; if (!gh) return; gh.cl.visible = on; if (!on) return; gh.sync();
+  return { update(on: boolean, bt: number, t: number, side = 0, up = 0) {
+    void side; void up; if (!gh) return; gh.cl.visible = on; if (!on) return; gh.sync();
     const u = Math.max(0, bt - 0.2); gh.cl.position.set(root.position.x + 0.12 * Math.sin(t * 2.2), root.position.y + Math.min(1.6, u * 0.7), root.position.z - 0.05);
     gh.mat.opacity = 0.42 * Math.min(1, u / 0.3);
   } };

@@ -436,3 +436,4 @@ vídeo por bueno, repasar la lista entera.
 | 27-12 | Andando hacia algo, Rocco con la cara cortada; la moto y el carro, sin la punta | Quien anda, lo que monta y aquello hacia lo que va son del cuadro (`openFrame`, `shoves`, `riding`) |
 | 27-12 | «Se le cae la mandíbula» era una bola negra delante de la barba, con los dedos dentro | Boca con dientes, lengua y mentón de su color; con la boca así, los brazos bajan (`takeRig`, `NEAR_FACE`) |
 | 27-12 | En primera persona, una mano muerta colgando al lado del móvil | La que no hace nada sale del cuadro |
+| 27-12 | Los ojos del juez saliéndole de la coronilla a Rocco en el plano cercano; en la cama, el alma encima de su propia cara | Ninguna cara de atrás a medio tapar por su cabeza, tampoco la de quien está puesto al lado (`Framing.covered`); en la cama el alma sale hacia un lado y más alta (`CelFx.spirit`) |
