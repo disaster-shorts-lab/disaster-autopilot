@@ -865,3 +865,11 @@ la cocina y no saber a qué, y contestar «igualmente» al camarero. Todos con l
 - **Vaso de agua en la mano:** `prop: "glass_water"` (`cup` es el vaso rojo de fiesta). **Libro negro** (Biblia, entierro): `black_book`. **Cartel del pasillo** más bajo: `"sy": 3.0` en `aisle_wall`.
 - **Para programar una pieza de estas:** `own()` ya coloca el grupo a su altura `y`: dentro no se vuelve a usar `o.y` (el agua y lo que flota salían al doble de altura); otra altura, otro nombre (`lv`, `up`, `by`).
   Los colores llegan en número: para el lienzo, `css(o.fg, "#1d1d22")`. En `cut`, el tercer valor de cada punto es el redondeo de la esquina, no la z. Un torno con pocos puntos se abomba: paredes rectas, 9 puntos.
+
+## 33. Un vídeo está listo para lanzar cuando… (27-12-2026: doce vídeos aprobados y ninguno se publicaba solo)
+- **Tiene su ficha** (`episodes/releases/<id>.json`: título, textos de las tres redes y etiquetas) en el MISMO commit que el guion y la hoja aprobada. El flujo la busca en
+  el primer minuto y, si falta o no cumple, para antes de renderizar. El tipo de título del experimento (`exp.title`) dice lo que el título es de verdad.
+- **El día está apuntado** en `episodes/_lote.json` con la hora de cada vídeo (`launched` con texto si se lanza a mano): de ahí sale qué conjunto de etiquetas toca.
+- **Las voces caben en el cupo:** 3 peticiones por minuto y 10 al día por modelo y clave; una petición por personaje. El que más voces lleva, el primero o con la otra clave.
+- **Si Luis no ha dicho que sí,** se le recuerda la hora límite de cada uno; un render son 25–40 minutos.
+
