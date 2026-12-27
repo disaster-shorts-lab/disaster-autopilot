@@ -964,3 +964,15 @@ Sale solo; no hay que escribir nada nuevo en el guion. Las cuentas están en `Co
 - **Cada ánimo cambia a su paso** (`Body.PACE_OF`, también de pie): el triste se arrastra, el colocado flota, el asustado salta.
 - **Los animales se quedan quietos y, de golpe, cambian** (`Beast.ts`): giran la cabeza, la ladean, levantan las orejas, a veces con la palabra más fuerte; cada especie a su manera (`calm`, `curious`, `bird`, `stern`), y dos iguales nunca a la
   vez. **Pieza de animal nueva:** al final, `acts(k, cabeza, { nose: "x" | "z", temper, ears: [izquierda, derecha], tail, neck })`, y su vaivén de siempre multiplicado por `still()`. Los que siguen al protagonista con `turnsTo` ya actúan solos.
+
+## 37. Planos a mano mirados a tira: lo que se repite (27-12, Luis: «ve fotograma y mejora los vídeos y vuelve a hacerlos»)
+Antes de enseñar una vista previa, tira de 2–3 fotogramas por segundo de TODO el vídeo y repasar esto:
+- **El tercio de arriba no va vacío.** En los interiores se cuelga lo de esa historia con `wall_art` (dibujos en `WallHand.ts`: `frame`, `neon`, `flags`, `bulbs`, `shelf`, `poster`, `stitch`, `hang`, `kid`, `clock`…), y mejor si es
+  otro chiste: en las fotos de Rocco sale siempre el mismo sofá, papá está dormido en su boda, Earl engorda de foto en foto. A 3 m del foco se ven de −1,4 a 1,4 m; la altura buena, 2,5–3,6 m. En la portada, sin letras detrás del titular.
+  `"at": "m0"` hace que aparezca en su palabra. Con algo colgado a mano que no pega con lo automático, `"walls": false` en el sitio.
+- **Mostradores macizos** (`bar_front`, `kind` bar | desk | belt): con una tabla delante de quien está de pie se le ven las piernas por debajo.
+- **Un plano de más de 2,5 s lleva un corte** en su palabra: `cuts: [{"t": "m0", "x", "y", "z", "d"}]` en `plano` (se puede juntar con `to`: se mueve hasta el corte). A la cara de quien habla o a la reacción; el corte entra a la altura de la cabeza, no más arriba.
+- **Lo que se menciona pequeño se ve pequeño** (el bote diminuto, en una mano), y lo que se desplaza, se desplaza de verdad: `"go": [dx, dy, dz, T, cuándo]` en cualquier pieza de Pieces15+ (los pilotos y sus maletas bajan juntos).
+- **La misma habitación, igual en todos los planos**: mismo color, mismas fotos y mismas ventanas.
+- Las piezas que reciben `y` lo cuentan UNA vez: `own` ya sube el grupo (`test_segunda_vuelta_28dic`).
+- **Nada va a render hasta que Luis ha visto las vistas previas** (27-12, 19:28). Lo que falte por grabar se deja en el lote con `"espera": true`: se graba la voz y no se lanza.
