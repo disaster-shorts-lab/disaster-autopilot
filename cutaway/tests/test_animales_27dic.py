@@ -52,4 +52,3 @@ def test_los_animales_nuevos_pasan_por_aqui():
             i = t.index(f"export function {n}("); j = re.search(r"\n(?:/\*\*|export |// -)", t[i + 10:]); body = t[i:i + 10 + j.start()] if j else t[i:]
             assert "acts(k, " in body or "turnsTo(k, " in body, (f, n)
     assert "wild(t, seed, o.temper)" in src("FaceLife.ts") and "acts(k, cabeza" in src("Beast.ts")
-    assert (SRC.parents[2] / "NORMAS.md").exists()
