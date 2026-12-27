@@ -1,10 +1,12 @@
-{"ts": "2026-12-27T17:58:45", "event": "voice_pauses", "before_s": 71.84, "after_s": 56.71, "removed_s": 15.13, "longest_gap_s": 0.46}
-{"ts": "2026-12-27T17:58:45", "event": "voice_paced", "raw_s": 71.84, "tight_s": 56.71, "tempo": 1.0, "wps": 3.35}
+{"ts": "2026-12-27T19:27:04", "event": "voice_pauses", "before_s": 71.84, "after_s": 56.71, "removed_s": 15.13, "longest_gap_s": 0.46}
+{"ts": "2026-12-27T19:27:04", "event": "voice_paced", "raw_s": 71.84, "tight_s": 56.71, "tempo": 1.0, "wps": 3.35}
 voz grabada: 56.6 s
 /tmp/f/sheet.jpg
 Revisión: 0 fotogramas · 0 errores · 0 avisos (revisa sheet.jpg: imagen y frase deben cuadrar)
-/tmp/f/hoja.jpg (2304, 1820) 31 de 31 fotogramas
-CÁMARA · 1727 fotogramas · quieta el 10.0 % (lo más largo, 1.5 s en 29.9 s) · se mueve 1.44 px por fotograma
+/tmp/f/hoja.jpg (2304, 1820) 32 de 32 fotogramas
+CÁMARA · 1727 fotogramas · quieta el 5.5 % (lo más largo, 1.33 s en 55.9 s) · se mueve 1.48 px por fotograma
+  salto en 28.67 s (860): (311, None) «You»
+  salto en 29.90 s (897): (176, None) «You»
 CUERPOS · 0 contactos
 CARAS · 0
 SALE O ENTRA DE GOLPE · 0
