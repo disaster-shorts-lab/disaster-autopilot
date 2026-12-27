@@ -773,6 +773,8 @@ hace el motor en cada vídeo; al escribir un guion solo cambian los dos primeros
 - **La bandera de dentro** (juzgado, clase) es la de interior, con su peana y la tela caída, y se ve entera. **Bajo el agua**, delante van algas y coral.
 - **Caras de serie:** ojos, cejas, gafas y boca tan nítidos como la línea (`Hd.FACE_HD`, `Hd.crisp`); las cejas llevan su tinta; en la cara, una sola sombra a un lado y una franja
   bajo la visera (la luz del reparto va casi de frente, `Cel.castLight`); el llanto son dos chorros con forma; las mujeres llevan las pestañas en la esquina del ojo.
+- **El color que se publica es el que se dibuja** (`run.to709`, 27-12): Remotion entrega BT.601 de rango completo; todo lo que se vuelva a codificar para publicar se CONVIERTE a BT.709, no solo se etiqueta. Al comparar un vídeo
+  publicado con un trozo recién dibujado, los colores tienen que coincidir.
 - **Letras y pantallas nítidas:** todo lienzo nuevo pasa por `Hd.fine(cv)` justo después de darle sus medidas (se dibuja con las cuentas de siempre) y nunca usa `setTransform`.
 - **La gente de alrededor también sostiene la pose** (`Keys.calmly`): cada uno cambia de postura cada 1,5–3,2 s, a su ritmo. En pantalla se mueve quien habla.
 - **Entero o fuera:** las manos y lo que lleva, en el plano de cerca (`keepReach`, `zoomSeeing`); el vehículo en marcha, centrado y sin pararse antes del corte (`rideFrame`); el cartel,
