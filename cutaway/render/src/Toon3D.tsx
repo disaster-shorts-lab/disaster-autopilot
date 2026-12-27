@@ -10,6 +10,7 @@ import { ballTop, cartoonHand, HANDS, limb, pinHand, rings, shoulderOf, type Gri
 import { actEars, bushyTail, TUCKED } from "./Critter";
 import { drapedSkirt } from "./Skirt";
 import { headsApart, headsBack } from "./Heads";
+import { faceAudience, faceBack, keepFace, type Turned } from "./Cheat";
 import { expression, squash, moodBody } from "./Acting";
 import { drawLips, setGestureMouth, shapeLips } from "./ClaySpeech";
 import { drawEyes, faceSurface, setAsleep } from "./ClayEyes";
@@ -1051,8 +1052,9 @@ function camera(k: Kit, name: string): Built {
   }
   castFigures(k, d.stand);
   mergeStatic(k);
-  if (has("cel_look")) buildFore(k, toonBase(name), String(k.s.userData.desc ?? ""), indoor);   // lo que asoma por delante, en la esquina de abajo (Fore.ts)
-  if (has("clean_frame") && indoor) buildUpper(k, toonBase(name), String(k.s.userData.desc ?? ""));   // y lo que cuelga del techo, por detrás de ellos (Upper.ts)
+  const byHand = !!k.focus?.userData.plano;   // con la cámara puesta a mano no se añade ni se quita nada (sin esto, las lámparas del comedor desaparecían de «You too», 27-12-2026)
+  if (has("cel_look") && !byHand) buildFore(k, toonBase(name), String(k.s.userData.desc ?? ""), indoor);   // lo que asoma por delante, en la esquina de abajo (Fore.ts)
+  if (has("clean_frame") && indoor && !byHand) buildUpper(k, toonBase(name), String(k.s.userData.desc ?? ""));   // y lo que cuelga del techo, por detrás de ellos (Upper.ts)
   return { s: k.s, cam, ups: k.ups, base: new THREE.Vector3(...d.pos), look: new THREE.Vector3(...d.look), name, focus: k.focus } as Built;
 }
 
@@ -4344,7 +4346,7 @@ function buildEarl3D(k: Kit) {
       // al oído o pegado al cuerpo, el haz no le lava la ropa
     bite(p, Pp as unknown as Record<string, THREE.Object3D>, Po as unknown as Record<string, THREE.Object3D>);
     kit(p.outfit, t); armor(p.outfit?.kind === "armor");
-    drawFace(faceOf(p), chew(p, open), t);
+    const fq = faceOf(p), fo = chew(p, open); drawFace(fq, fo, t); if (has("clean_frame")) root.userData.redoFace = keepFace(() => drawFace(fq, fo, t));
     pickProp = (p as { gap?: number }).gap === undefined ? (p as { prop?: string }).prop : undefined; pickHid = backGrab(p);
     if (p.pose !== "run" && p.pose !== "walk") bigPose(p.pose, p.bt, t, body, torso, L, R, X);   // jump / fall / dance
     moodBody(faceOf(p).mood, t, head, torso);   // lenguaje corporal de la actitud
@@ -4440,7 +4442,7 @@ function buildRocco3D(k: Kit, v: RaccoonVar = {}) {
   const head = k.group(0, 0.66, 0, torso); head.scale.setScalar(1.42); head.userData.head = true;
   k.ball(0.3, FUR, 0, 0.3, 0, head).scale.set(1.08, 0.98, 1); const ears: THREE.Group[] = [];
   [-1, 1].forEach((s) => {   // mechones de las mejillas y orejas redondas con el interior oscuro
-    ([[0.275, 0.25, 1.75, 0.155], [0.25, 0.165, 2.2, 0.15]] as const).forEach(([cx, cy, rz, ln]) => { const ch = k.mesh(tuftGeo(ln, 0.085, 0.35), LIGHT, s * cx, cy, 0.03, 0.02, head); ch.scale.x = -s; ch.rotation.z = -s * rz; });   // dos mechones de pelo por mejilla, curvos (24-12-2026: eran dos conos rectos)
+    ([[0.275, 0.25, 1.75, 0.155], [0.25, 0.165, 2.2, 0.15]] as const).forEach(([cx, cy, rz, ln]) => { const ch = k.mesh(tuftGeo(ln, 0.085, 0.35), LIGHT, s * cx, cy, 0.03, 0.02, head); ch.scale.x = -s; ch.rotation.z = -s * rz; if (has("clean_frame")) { ch.rotation.order = "YXZ"; ch.userData.tuft = s; } });   // dos mechones de pelo por mejilla, curvos (24-12-2026: eran dos conos rectos)
     const up = brush ? 0.078 : 0;   // con el acabado de serie gira desde donde nace (Critter.actEars), no sobre su propio centro
     const ear = k.group(s * (0.2 - up * 0.343), 0.56 - up * 0.94, -0.02, head); ear.userData.ear = s; ears.push(ear); k.mesh(new THREE.SphereGeometry(0.1, 20, 14), POSSUM ? 0x2b2d33 : FUR, 0, up, 0, 0.02, ear).scale.set(1, brush ? 1.16 : 1.1, 0.45);
     k.mesh(new THREE.SphereGeometry(0.06, 18, 12), POSSUM ? 0xf0a0b4 : DARK, 0, up - 0.005, 0.03, 0.01, ear).scale.set(1, brush ? 1.16 : 1.1, 0.4); ear.rotation.z = -s * 0.35;
@@ -4537,7 +4539,7 @@ function buildRocco3D(k: Kit, v: RaccoonVar = {}) {
     (Object.keys(Pp) as (keyof typeof Pp)[]).forEach((n) => { Pp[n].visible = p.prop === n; Po[n].visible = false; });
     bite(p, Pp as unknown as Record<string, THREE.Object3D>, Po as unknown as Record<string, THREE.Object3D>);
     kit(p.outfit, t); armor(p.outfit?.kind === "armor");
-    drawFace(faceOf(p), chew(p, open), t);
+    const fq = faceOf(p), fo = chew(p, open); drawFace(fq, fo, t); if (has("clean_frame")) root.userData.redoFace = keepFace(() => drawFace(fq, fo, t));
     pickProp = (p as { gap?: number }).gap === undefined ? (p as { prop?: string }).prop : undefined; pickHid = backGrab(p);
     if (p.pose !== "run" && p.pose !== "walk") bigPose(p.pose, p.bt, t, body, torso, L, R, X);   // jump / fall / dance
     moodBody(faceOf(p).mood, t, head, torso);   // lenguaje corporal de la actitud
@@ -4658,7 +4660,7 @@ function buildGary3D(k: Kit) {
     const useL = standClip ? true : propInLeft(p.pose, run || walk, (p as { prop?: string }).prop), Pp = useL ? PL : PR, Po = useL ? PR : PL;
     (Object.keys(Pp) as (keyof typeof Pp)[]).forEach((n) => { Pp[n].visible = prop === n; Po[n].visible = false; });
     bite({ pose: p.pose, bt: p.bt, prop: prop as string | undefined }, Pp as unknown as Record<string, THREE.Object3D>, Po as unknown as Record<string, THREE.Object3D>);   // la familia y el reparto también se lo llevan a la boca
-    drawFace(faceOf(p).mood, chew(p, open), t, p);   // Gary y el reparto también mastican
+    const fm = faceOf(p).mood, fo = chew(p, open); drawFace(fm, fo, t, p); if (has("clean_frame")) root.userData.redoFace = keepFace(() => drawFace(fm, fo, t, p));   // Gary y el reparto también mastican
     pickProp = (p as { gap?: number }).gap === undefined ? (p as { prop?: string }).prop : undefined; pickHid = backGrab(p);
     if (p.pose !== "run" && p.pose !== "walk") bigPose(p.pose, p.bt, t, body, torso, L, R, X);   // jump / fall / dance
     moodBody(faceOf(p).mood, t, head, torso);   // lenguaje corporal de la actitud
@@ -4934,7 +4936,7 @@ function buildFamily3D(k: Kit, who: string, spec?: FamSpec, bare = false) {   //
     waddle(p, body, torso, L, R, LA, RA);   // andar de pato (21-12-2026)
     head.rotation.z = deg(r[4]) * kk * 0.6 + 0.02 * Math.sin(t * 2.4); head.position.y = 0.62 + 0.006 * Math.sin(t * 2.0);
     torso.scale.set(1, 1 + 0.012 * Math.sin(t * 2.0), 1);
-    drawFace(faceOf(p), chew(p, open), t);
+    const fq = faceOf(p), fo = chew(p, open); drawFace(fq, fo, t); if (has("clean_frame")) root.userData.redoFace = keepFace(() => drawFace(fq, fo, t));
     pickProp = (p as { gap?: number }).gap === undefined ? (p as { prop?: string }).prop : undefined; pickHid = backGrab(p);
     if (p.pose !== "run" && p.pose !== "walk") bigPose(p.pose, p.bt, t, body, torso, L, R, X);   // jump / fall / dance
     moodBody(faceOf(p).mood, t, head, torso);   // lenguaje corporal de la actitud
@@ -5651,8 +5653,8 @@ const ALIVE = new Set(["person", "seated", "animal", "mascot", "crowd"]);
 function extrasLook(s: THREE.Scene) { const copies = (s.userData.celCopies ??= new Map()) as Map<THREE.Material, THREE.Material>;
   for (const o of s.children) if (!o.userData.celSeen) { o.userData.celSeen = true; if (has("clean_frame") && !o.userData.merged) selfShade(o); if (ALIVE.has(String(o.userData.kind)) || o.userData.celExtra || has("clean_frame") && isProp(o)) castMaterials(o, OUTSET, "CEL_EXTRA", copies); else { const inside: THREE.Object3D[] = []; o.traverse((q) => { if (q.userData.celActor) inside.push(q); }); inside.forEach((q) => castMaterials(q, OUTSET, "CEL_EXTRA", copies)); } } }
 function renderCavity(r: THREE.WebGLRenderer, p: Post, s: THREE.Scene, c: THREE.Camera) {
-  const heads = new Set<THREE.Object3D>();
-  if (p.lines) { keepIds(r.getContext() as WebGL2RenderingContext); p.lines.camera(c as THREE.PerspectiveCamera); const faces: THREE.Mesh[] = []; s.traverse((o) => { if (o.userData.ear === true && o.parent) heads.add(o.parent); if (!o.userData.celPaint && isFaceDecal(o)) faces.push(o as THREE.Mesh); }); faces.forEach(paintMask); heads.forEach((h) => farSide(h, c)); extrasLook(s); castLight(r, s, c); }
+  const heads = new Set<THREE.Object3D>(), faced: THREE.Object3D[] = []; let turned: Turned = [];
+  if (p.lines) { keepIds(r.getContext() as WebGL2RenderingContext); p.lines.camera(c as THREE.PerspectiveCamera); const faces: THREE.Mesh[] = []; s.traverse((o) => { if (o.userData.head) faced.push(o); if ((o.userData.ear === true || o.userData.tuft) && o.parent) heads.add(o.parent); if (!o.userData.celPaint && isFaceDecal(o)) faces.push(o as THREE.Mesh); }); faces.forEach(paintMask); if (has("clean_frame")) turned = faceAudience(faced, c); heads.forEach((h) => farSide(h, c)); extrasLook(s); castLight(r, s, c); }
   r.setClearColor(0x000000, 0);
   // El color ya calcula las sombras. Repetir el mapa 2048² para las normales
   // no cambia un solo píxel (MeshNormalMaterial ignora las luces).
@@ -5670,7 +5672,7 @@ function renderCavity(r: THREE.WebGLRenderer, p: Post, s: THREE.Scene, c: THREE.
     s.overrideMaterial = null; s.fog = fog; hidden.forEach((o) => (o.visible = true));
     r.setRenderTarget(null);
   }
-  heads.forEach(sidesBack);
+  heads.forEach(sidesBack); faceBack(turned);
   if (p.lines) { for (const [m, rt] of p.lines.steps) { p.quad.material = m; r.setRenderTarget(rt); r.render(p.scene, p.cam); } p.quad.material = p.mat; }
   r.setRenderTarget(p.rtF); r.render(p.scene, p.cam);
   p.quad.material = p.fmat; r.setRenderTarget(null); r.render(p.scene, p.cam); p.quad.material = p.mat;
@@ -6517,12 +6519,12 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ marks, phone, titleRows = 2, clean
     const stTitled = !!stS && has("clean_frame") && !cleanShot() && !wide && titleRows > 0;   // con titular, la gente de la acción también crece: hasta debajo de las letras (la boda de portada eran muñecos de cuatro dedos)
     if ((cleanShot() || stTitled) && !insert && !stF && !hero?.pov && !hero?.pole && move !== "prop" && !onStar && !lieAt && !lieAt2 && !bedOn && launch !== "go" && cast.length) {   // pantalla limpia: el hueco del titular es del dibujo
       const castE = held && ends ? cast.map((q) => (q === w1 ? { X: ends[0], Z: q.Z } : q === w2 ? { X: ends[1], Z: q.Z } : q)) : cast;   // si se están acercando, con el sitio donde van a quedar
-      const own: [number, number][] = [], edge = (B: THREE.Box3) => { let u0 = 9, u1 = -9; for (let i = 0; i < 8; i++) { SIGN_V.set(i & 1 ? B.max.x : B.min.x, i & 2 ? B.max.y : B.min.y, i & 4 ? B.max.z : B.min.z).project(c); if (SIGN_V.z > 1) return; u0 = Math.min(u0, SIGN_V.x); u1 = Math.max(u1, SIGN_V.x); } const far = stS ? 1.3 : 0.955; if (u1 > -0.9 && u0 < 0.9) own.push([Math.max(-far, u0), Math.min(far, u1)]); };   // en una acción, también lo que ya se salía (el perrito en la mano estirada): el cuadro se corre o se abre un poco
+      const own: [number, number][] = [], edge = (B: THREE.Box3, far = stS ? 1.3 : 0.955) => { let u0 = 9, u1 = -9; for (let i = 0; i < 8; i++) { SIGN_V.set(i & 1 ? B.max.x : B.min.x, i & 2 ? B.max.y : B.min.y, i & 4 ? B.max.z : B.min.z).project(c); if (SIGN_V.z > 1) return; u0 = Math.min(u0, SIGN_V.x); u1 = Math.max(u1, SIGN_V.x); } if (u1 > -0.9 && u0 < 0.9) own.push([Math.max(-far, u0), Math.min(far, u1)]); };   // en una acción, también lo que ya se salía (el perrito en la mano estirada): el cuadro se corre o se abre un poco
       const mains = [w1 ? e3.root : null, w2 && person2 && e2 ? e2.root : null, ...(stS && stObj ? stObj.roles.filter((q) => stIn.has(q.id)).map((q) => q.g) : [])].filter((q): q is THREE.Object3D => !!q?.visible);
       if (!talkFocus && move !== "face") { const goes = held && ends && w1 ? ends[0] - w1.X : 0;   // lo que va a su lado va con él
-        stars.forEach((q) => edge(STAR_ONE.copy(q.box).translate(SIGN_V.copy(q.obj.position).setX(q.obj.position.x + (q.obj.userData.nearX === undefined ? 0 : goes))))); castE.forEach((q) => { const u = SIGN_V.set(q.X, 1, q.Z).project(c).x, h = Math.abs(SIGN_V.set(q.X + 0.42, 1, q.Z).project(c).x - u); own.push([Math.max(-0.955, u - h), Math.min(0.955, u + h)]); }); for (const q of mains) { const r = reachOf(q); if (r.hands) edge(r.hands); if (r.thing) edge(r.thing); }
+        stars.forEach((q) => edge(STAR_ONE.copy(q.box).translate(SIGN_V.copy(q.obj.position).setX(q.obj.position.x + (q.obj.userData.nearX === undefined ? 0 : goes))))); castE.forEach((q) => { const u = SIGN_V.set(q.X, 1, q.Z).project(c).x, h = Math.abs(SIGN_V.set(q.X + 0.42, 1, q.Z).project(c).x - u); own.push([Math.max(-0.955, u - h), Math.min(0.955, u + h)]); }); for (const q of mains) { const r = reachOf(q); if (r.hands) edge(r.hands); if (r.thing) edge(r.thing); } if (tvObj?.visible) edge(STAR_ONE.setFromObject(tvObj), 1.4);   // y su tele, entera: lo que pone es el chiste («I LOS / MY TRU», 27-12-2026)
         const near3 = [...(stS ? [] : siteFolk(b.s)) /* en una acción mandan los suyos; el curioso que no quepa, no sale */, ...(crowd?.members ?? []).flatMap((m) => (m?.root.visible ? [m.root] : [])), ...ex.filter((q) => q.root.visible).map((q) => q.root)]; for (const o of near3) { const h = headAt(c, o); if (h && Math.abs(h.u) + h.r <= 0.99) own.push([h.u - h.r, h.u + h.r]); } }
-      openFrame(c, mains, castE, own, trav || move ? 1.2 : stS ? 1.7 : undefined, !!trav, 1920, stS && !trav && !move ? STAGE_FEET : 0, trav && !ride && w1 && !hero?.up ? WALK_TALL * giantK(hero) * (hero?.scale && hero.scale < 0.75 ? hero.scale : 1) : 0, stTitled ? TITLE_BOX[3] + 58 : undefined, stLid, stS ? 0.88 : 1); }
+      openFrame(c, mains, castE, own, trav || move ? 1.2 : stS ? 1.7 : undefined, !!trav, 1920, stS && !trav && !move ? STAGE_FEET : 0, trav && !ride && w1 && !hero?.up ? WALK_TALL * giantK(hero) * (hero?.scale && hero.scale < 0.75 ? hero.scale : 1) : 0, stTitled ? TITLE_BOX[3] + 58 : undefined, stLid, stS || tvObj?.visible ? 0.86 : 1); }
     if (slide && !insert && !stF && !stS) { c.projectionMatrix.elements[8] -= slide; c.projectionMatrixInverse.copy(c.projectionMatrix).invert(); }   // Tidy.stepIn: igual en todo el plano
     if (riding && !insert && !stF && !stS) rideFrame(c, ride!.hull!, ride!.g, Math.sign(Math.sin(trav!.heading)));
     // nadie con la cara partida por el borde (26-12-2026): el cuadro se arregla con la cámara quieta; si anda, si la cámara se mueve o si es una acción con su propio plano, no

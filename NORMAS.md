@@ -765,9 +765,19 @@ hace el motor en cada vídeo; al escribir un guion solo cambian los dos primeros
 - **La llamada entrante** (`"call"`) no lo encoge: él a la izquierda, a su tamaño, y el móvil a la derecha. Tras un plano de detalle, el corte a su cara no lleva detrás la pieza que flotaba.
 - **Los pies, justo encima del subtítulo**, también en las acciones con mucha gente (`STAGE_FEET`) y en los planos de detalle de alguien (`actorFill`): el sitio que sobre, arriba.
 - **Una etiqueta colgada** (precio, fecha) lleva `userData.tag` en su grupo: si el subtítulo le apaga el texto, se va entera.
+- **Arriba también hay sitio** (`Upper.ts`, 27-12): en un interior, lo que cuelga del techo es de ese sitio (la lámpara del comedor, los fluorescentes de la oficina, las banderolas del bar, el
+  aro de la cancha…) y sale entero o no sale. En un móvil el tercio de arriba era pared vacía. En un sitio nuevo se elige solo, por el nombre y la descripción.
+- **Las acciones montadas** (`stages.json`: boda, juicio, parrilla, microondas…), con la gente junta (3 m como mucho de lado a lado) y del tamaño de un plano de dos. `see` dice qué pieza tiene que
+  caber entera, porque es de lo que va el chiste; `with`, quién más entra en un plano de dos. Con titular, la gente crece hasta debajo de las letras.
+- **Una cosa de cada:** dos carteles, dos altares o dos canastas iguales a la vez, nunca: se queda la de la acción (menos las porterías, que son las del campo).
+- **Lo que pone, entero o fuera, también en muebles y pantallas:** la pantalla grande sube hasta que se lee por encima de las cabezas (`Tidy.raiseScreens`); el rótulo pegado a un mueble que queda
+  a medias detrás de alguien se quita, salvo que lo nombre la frase; una tarjeta con texto (`userData.tag`) se va entera, no se queda en blanco.
+- **Nada le sale de la cabeza a nadie:** en el plano de detalle, el foco, el palo o la planta que asoma justo por detrás de la cabeza no se dibuja; y a quien el borde corta por la mitad, tampoco.
+- **Cada suelo con su color:** 42 sitios (casino, plató, karaoke, almacén…) lo tenían blanco por error. Y en una sala de paredes oscuras, el techo es oscuro.
 - **Para programar:** todo lo de esta sección va con `has("clean_frame")`. Lo que depende de la escena (`setClean`, ángulo, plano ancho) se
   pone al empezar a DIBUJARLA (`mine()`), no solo al montarla: en una transición hay dos a la vez. Una pieza del sitio que se vaya a correr tiene que fundirse
-  con su propio grupo (`mergeStatic`). Una pieza torneada se escribe con pocos puntos y `fineTurn` la redondea; si es
+  con su propio grupo (`mergeStatic`). Una pieza que se vaya a
+  esconder o mover por partes lleva `userData.parts` (cada grupo hijo, por su lado) y se comprueba con `stuck(o)`: lo fundido con el resto no desaparece. Una pieza torneada se escribe con pocos puntos y `fineTurn` la redondea; si es
   hueca y se ve por dentro, `insideOut`. El alambre (carro, rejilla, jaula) lleva `userData.thin`. `homeSigns` devuelve cada cartel a su sitio al
   empezar cada fotograma: el resultado no puede depender de qué fotograma se dibujó antes. Y lo que se decide para el plano entero, con `PRE_CAM`.
 
