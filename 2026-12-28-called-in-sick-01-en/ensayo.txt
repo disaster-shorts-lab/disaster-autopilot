@@ -1,5 +1,5 @@
-{"ts": "2026-12-27T17:58:31", "event": "voice_pauses", "before_s": 74.58, "after_s": 57.11, "removed_s": 17.48, "longest_gap_s": 0.46}
-{"ts": "2026-12-27T17:58:32", "event": "voice_paced", "raw_s": 74.58, "tight_s": 57.11, "tempo": 1.011, "wps": 2.82}
+{"ts": "2026-12-27T19:27:07", "event": "voice_pauses", "before_s": 74.58, "after_s": 57.11, "removed_s": 17.48, "longest_gap_s": 0.46}
+{"ts": "2026-12-27T19:27:07", "event": "voice_paced", "raw_s": 74.58, "tight_s": 57.11, "tempo": 1.011, "wps": 2.82}
 voz grabada: 57.0 s
 /tmp/f/sheet.jpg
 Revisión: 0 fotogramas · 0 errores · 0 avisos (revisa sheet.jpg: imagen y frase deben cuadrar)
