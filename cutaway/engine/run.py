@@ -226,8 +226,9 @@ def synthesize(ep: dict, dest: Path, mode: str, log: RunLogger) -> tuple[Path, s
         if len(engines) > 1 and all(e.startswith("gemini") for e in engines):
             # 14-12-2026: un modelo de voz de Gemini se quedó sin cupo a mitad del vídeo y Earl y Gary salieron de modelos distintos.
             # Se rehace el diálogo entero con el último modelo que respondió (mismas voces), en vez de perder el vídeo.
-            voice._EXHAUSTED.update(engines - {order[-1]})
-            log.log("voice_dialogue_redo", models=sorted(engines), keep=order[-1]); ep = {**ep, "_takes": {}}
+            keep = next((e for e in reversed(order) if e not in voice._EXHAUSTED), order[-1])   # uno al que le quede cupo (27-12-2026: se quedaba con el agotado y se perdía la voz)
+            voice._EXHAUSTED.update(engines - {keep})
+            log.log("voice_dialogue_redo", models=sorted(engines), keep=keep); ep = {**ep, "_takes": {}}
             parts, order = by_voice() or turns()
             engines = set(order)
         if len(engines) > 1:   # nunca mezclar Gemini con la voz de reserva: sonarían dos motores distintos

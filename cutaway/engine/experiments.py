@@ -224,7 +224,7 @@ LOOP_LINKS = {"why", "how", "because", "when", "until", "so", "and", "that", "is
 def _loop_tail_ok(last: str) -> bool:
     """Final en bucle (18-12-2026): la última frase no se cierra; la primera del vídeo la completa al repetirse."""
     t = last.strip()
-    if t.endswith(("—", "-", "…", "...")):
+    if t.endswith(("—", "-", "…", "...", ",")):   # la coma también: «And the next morning,» lo termina la primera frase (28-12-2026)
         return True
     if t.endswith((".", "!", "?")):
         return False

@@ -85350,6 +85350,1899 @@
      }
     ]
    ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#7fb8ae",
+   "floor": "#a8704a",
+   "windows": true,
+   "name": "ocbought",
+   "desc": "his living room: a striped orange couch with a big price tag that says SOLD 300 dollars, he hugs the air next to it with his phone in his hand",
+   "props": [
+    [
+     "striped_couch",
+     0.2,
+     -0.62,
+     0,
+     {
+      "tag": [
+       "SOLD",
+       "$300"
+      ],
+      "tx": 0.3,
+      "ty": 0.74
+     }
+    ],
+    [
+     "actor",
+     -0.62,
+     0.25,
+     0.35,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "love",
+        "prop": "smartphone"
+       }
+      ],
+      "lead": 0.6
+     }
+    ],
+    [
+     "plano",
+     0.06,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.08,
+      "pitch": 0.04,
+      "d": 6.3,
+      "to": {
+       "d": 5.6
+      },
+      "T": 1.8,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#7fb8ae",
+   "floor": "#a8704a",
+   "windows": true,
+   "name": "ocdeal",
+   "desc": "a phone screen with the ad of a used couch, like new, 300 dollars, smells familiar, he presses buy now",
+   "props": [
+    [
+     "panel",
+     0,
+     0,
+     0,
+     {
+      "y": 1.45,
+      "w": 1.5,
+      "h": 2.42,
+      "r": 0.07,
+      "frame": "#1d1d22",
+      "bg": "#f4f7fc",
+      "top": {
+       "t": "USED STUFF",
+       "h": 0.1,
+       "s": 0.05,
+       "bg": "#2f6fd0"
+      },
+      "art": [
+       {
+        "of": "couch",
+        "x": 0.5,
+        "y": 0.27,
+        "s": 0.74
+       }
+      ],
+      "lines": [
+       {
+        "t": "COUCH. LIKE NEW.",
+        "y": 0.49,
+        "s": 0.052
+       },
+       {
+        "t": "$300",
+        "y": 0.59,
+        "s": 0.1,
+        "c": "#1f8a3a"
+       },
+       {
+        "t": "SMELLS FAMILIAR.",
+        "y": 0.69,
+        "s": 0.046,
+        "c": "#6a7280"
+       }
+      ],
+      "btn": {
+       "t": "BUY NOW",
+       "y": 0.85,
+       "h": 0.12,
+       "w": 0.84,
+       "at": 0.5
+      }
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.36,
+      "pitch": 0,
+      "d": 7.0,
+      "to": {
+       "d": 6.4
+      },
+      "T": 1.2,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#7fb8ae",
+   "floor": "#a8704a",
+   "windows": true,
+   "name": "ocsit",
+   "desc": "his living room: he sinks into the striped couch and closes his eyes with pleasure",
+   "props": [
+    [
+     "striped_couch",
+     0,
+     -0.62,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.35,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "y": 0.05,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "happy"
+       },
+       {
+        "t": "m0",
+        "pose": "sit",
+        "mood": "love",
+        "take": "heart_eyes"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.3,
+     0,
+     {
+      "focus": true,
+      "y": 1.12,
+      "pitch": 0.04,
+      "d": 5.6,
+      "to": {
+       "d": 4.7
+      },
+      "T": 1.8,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#7fb8ae",
+   "floor": "#a8704a",
+   "windows": true,
+   "name": "octail",
+   "desc": "the back of the couch: there is a perfectly round hole and his striped tail comes out and wags",
+   "props": [
+    [
+     "couch_back",
+     0,
+     0,
+     0,
+     {
+      "hx": 0,
+      "at": 0.12
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.42,
+     3.14,
+     {
+      "who": "hero",
+      "keep": true,
+      "y": 0.06,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 0.98,
+      "pitch": 0.02,
+      "d": 5.0,
+      "to": {
+       "d": 4.4
+      },
+      "T": 1.3,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#7fb8ae",
+   "floor": "#a8704a",
+   "windows": true,
+   "name": "oclift",
+   "desc": "his living room: he lifts the middle cushion of the couch and looks underneath",
+   "props": [
+    [
+     "striped_couch",
+     0,
+     -0.62,
+     0,
+     {
+      "lift": {
+       "i": 1,
+       "at": 0.35
+      }
+     }
+    ],
+    [
+     "actor",
+     -0.62,
+     0.3,
+     0.55,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "kneel",
+        "mood": "confused"
+       },
+       {
+        "t": 0.6,
+        "pose": "kneel",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     -0.1,
+     -0.3,
+     0,
+     {
+      "focus": true,
+      "y": 0.98,
+      "pitch": 0.12,
+      "d": 5.6,
+      "to": {
+       "d": 5.1
+      },
+      "T": 1.4,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#7fb8ae",
+   "floor": "#a8704a",
+   "windows": true,
+   "name": "ocremote",
+   "desc": "his living room: he holds up a dusty TV remote, on the wall behind him there is a faded missing poster with that same remote",
+   "props": [
+    [
+     "panel",
+     0.56,
+     -1.5,
+     0,
+     {
+      "y": 1.86,
+      "w": 0.78,
+      "h": 1.04,
+      "r": 0.02,
+      "bg": "#efe4c4",
+      "top": {
+       "t": "MISSING",
+       "h": 0.2,
+       "s": 0.14,
+       "bg": "#d6262e"
+      },
+      "art": [
+       {
+        "of": "remote",
+        "x": 0.5,
+        "y": 0.46,
+        "s": 0.4
+       }
+      ],
+      "lines": [
+       {
+        "t": "LAST SEEN",
+        "y": 0.79,
+        "s": 0.08
+       },
+       {
+        "t": "2019",
+        "y": 0.9,
+        "s": 0.12,
+        "c": "#d6262e"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.28,
+     0.1,
+     0.25,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "happy",
+        "prop": "tv_remote"
+       },
+       {
+        "t": "m0",
+        "pose": "point",
+        "mood": "shock",
+        "prop": "tv_remote"
+       }
+      ],
+      "lead": 0.5
+     }
+    ],
+    [
+     "plano",
+     0.08,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.42,
+      "pitch": 0.04,
+      "d": 4.4,
+      "to": {
+       "d": 3.9
+      },
+      "T": 2,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#7fb8ae",
+   "floor": "#a8704a",
+   "windows": true,
+   "name": "ocyours",
+   "desc": "close to the front of the couch: a piece of old tape says ROCCO'S COUCH, he kneels next to it and reads it",
+   "props": [
+    [
+     "striped_couch",
+     0,
+     -0.5,
+     0,
+     {
+      "patch": "ROCCO'S COUCH"
+     }
+    ],
+    [
+     "actor",
+     -0.82,
+     0.2,
+     0.5,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "kneel",
+        "mood": "confused"
+       },
+       {
+        "t": 0.5,
+        "pose": "kneel",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     -0.1,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 0.86,
+      "pitch": 0.05,
+      "d": 5.0,
+      "to": {
+       "d": 4.4,
+       "x": -0.08,
+       "y": 0.8
+      },
+      "T": 1.2,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc95a",
+   "floor": "#7cc95a",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "name": "ocsold",
+   "desc": "three years ago, a yard sale on the lawn: the same couch with a price tag of 5 dollars, he waves goodbye to it, happy to get rid of it",
+   "props": [
+    [
+     "tree",
+     -1.9,
+     -4.2,
+     0,
+     {}
+    ],
+    [
+     "house",
+     2.2,
+     -7.5,
+     0,
+     {}
+    ],
+    [
+     "post_sign",
+     0.72,
+     -1.3,
+     0,
+     {
+      "lines": [
+       "YARD SALE",
+       "3 YEARS AGO"
+      ],
+      "w": 1.35,
+      "h": 0.62,
+      "py": 1.72,
+      "bg": "#ffffff",
+      "fgs": "#d6262e",
+      "sizes": [
+       1.1,
+       0.72
+      ]
+     }
+    ],
+    [
+     "striped_couch",
+     0.12,
+     -0.55,
+     0,
+     {
+      "tag": [
+       "$5"
+      ],
+      "tx": -0.5,
+      "ty": 0.66
+     }
+    ],
+    [
+     "actor",
+     -0.72,
+     0.45,
+     0.3,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "wave",
+        "mood": "happy"
+       }
+      ],
+      "lead": 0.5
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.12,
+      "pitch": 0.04,
+      "d": 6.2,
+      "to": {
+       "d": 5.7
+      },
+      "T": 1.6,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#7fb8ae",
+   "floor": "#a8704a",
+   "windows": true,
+   "name": "ocdig",
+   "desc": "his living room: only his legs and his tail stick out of the hole of the couch, kicking, while things fly out",
+   "props": [
+    [
+     "striped_couch",
+     0,
+     -0.62,
+     0,
+     {
+      "open": 1
+     }
+    ],
+    [
+     "legs_out",
+     0,
+     -0.5,
+     0,
+     {
+      "up": 1.0,
+      "at": 0
+     }
+    ],
+    [
+     "falling",
+     0,
+     -0.1,
+     0,
+     {
+      "of": "crumb",
+      "n": 16,
+      "w": 1.4,
+      "h": 2.4,
+      "d": 0.6,
+      "v": 2.2,
+      "s": 1.1
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.0,
+      "pitch": 0.04,
+      "d": 5.2,
+      "to": {
+       "d": 4.8
+      },
+      "T": 1.2,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#7fb8ae",
+   "floor": "#a8704a",
+   "windows": true,
+   "name": "ocfork",
+   "desc": "his living room: he comes out of the couch with a huge silver fork with a little life ring hanging from it",
+   "props": [
+    [
+     "striped_couch",
+     0,
+     -0.62,
+     0,
+     {
+      "open": 1
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.5,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "y": -0.1,
+      "legs": false,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "confused",
+        "prop": "cruise_fork"
+       }
+      ],
+      "lead": 0.6
+     }
+    ],
+    [
+     "glints",
+     0.45,
+     0.1,
+     0,
+     {
+      "y": 1.7,
+      "s": 0.09
+     }
+    ],
+    [
+     "plano",
+     0.08,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.36,
+      "pitch": 0.04,
+      "d": 3.9,
+      "to": {
+       "d": 3.4
+      },
+      "T": 1.5,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#7fb8ae",
+   "floor": "#a8704a",
+   "windows": true,
+   "name": "ocsand",
+   "desc": "his living room: a whole pile of beach sand over the couch, he is buried up to his chest with a sun hat, a crab walks next to him",
+   "props": [
+    [
+     "striped_couch",
+     0,
+     -0.62,
+     0,
+     {}
+    ],
+    [
+     "sand_mound",
+     0,
+     -0.12,
+     0,
+     {
+      "w": 1.2,
+      "h": 1.12,
+      "dz": 0.6
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.3,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "y": 0.22,
+      "legs": false,
+      "hat": "sunhat",
+      "pose": "shrug",
+      "mood": "confused"
+     }
+    ],
+    [
+     "crab",
+     0.62,
+     0.5,
+     -0.3,
+     {
+      "s": 0.62
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.18,
+      "pitch": 0.04,
+      "d": 5.5,
+      "to": {
+       "d": 5.1
+      },
+      "T": 0.9,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#7fb8ae",
+   "floor": "#a8704a",
+   "windows": true,
+   "name": "ocguy",
+   "desc": "his living room: a guy with a baseball cap and a foam finger pops out of the hole between the cushions, he jumps back",
+   "props": [
+    [
+     "striped_couch",
+     0,
+     -0.62,
+     0,
+     {
+      "open": 1
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.5,
+     0,
+     {
+      "who": "mocker",
+      "keep": true,
+      "legs": false,
+      "y": -1.25,
+      "seq": [
+       {
+        "t": 0,
+        "y": -1.1,
+        "pose": "stand",
+        "mood": "confused"
+       },
+       {
+        "t": 0.05,
+        "y": -0.1,
+        "T": 0.2,
+        "pose": "stand",
+        "mood": "shock"
+       },
+       {
+        "t": 0.24,
+        "y": -0.1,
+        "pose": "cheer",
+        "mood": "happy",
+        "prop": "foam_finger"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.95,
+     0.42,
+     0.9,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ],
+      "lead": 0.5
+     }
+    ],
+    [
+     "plano",
+     -0.18,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.14,
+      "pitch": 0.04,
+      "d": 5.6,
+      "to": {
+       "d": 5.2
+      },
+      "T": 0.9,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#7fb8ae",
+   "floor": "#a8704a",
+   "windows": true,
+   "name": "ocwin",
+   "desc": "his living room: the guy, still inside the couch, asks him something with his foam finger up and crumbs on his head",
+   "props": [
+    [
+     "striped_couch",
+     0,
+     -0.62,
+     0,
+     {
+      "open": 1
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.5,
+     -0.12,
+     {
+      "who": "mocker",
+      "keep": true,
+      "legs": false,
+      "y": -0.1,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "happy",
+        "prop": "foam_finger",
+        "voice": "mocker"
+       }
+      ],
+      "lead": 0.6
+     }
+    ],
+    [
+     "falling",
+     0,
+     -0.4,
+     0,
+     {
+      "of": "crumb",
+      "n": 6,
+      "w": 0.7,
+      "h": 2.0,
+      "d": 0.3,
+      "v": 0.8,
+      "s": 0.8
+     }
+    ],
+    [
+     "plano",
+     0.04,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.32,
+      "pitch": 0.04,
+      "d": 3.9,
+      "to": {
+       "d": 3.4
+      },
+      "T": 1.4,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#7fb8ae",
+   "floor": "#a8704a",
+   "windows": true,
+   "name": "ocmarch",
+   "desc": "the past, the month of March: the guy watches the game on the striped couch with his popcorn, leans back and the couch swallows him",
+   "props": [
+    [
+     "panel",
+     0.62,
+     -1.42,
+     0,
+     {
+      "y": 2.02,
+      "w": 0.62,
+      "h": 0.72,
+      "r": 0.03,
+      "bg": "#ffffff",
+      "top": {
+       "t": "MARCH",
+       "h": 0.34,
+       "s": 0.22,
+       "bg": "#d6262e"
+      },
+      "lines": [
+       {
+        "t": "14",
+        "y": 0.68,
+        "s": 0.46
+       }
+      ]
+     }
+    ],
+    [
+     "striped_couch",
+     0,
+     -0.62,
+     0,
+     {
+      "open": 1,
+      "cushion": false
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.4,
+     0,
+     {
+      "who": "mocker",
+      "keep": true,
+      "y": 0.05,
+      "seq": [
+       {
+        "t": 0,
+        "y": 0.05,
+        "pose": "sit",
+        "mood": "happy",
+        "prop": "popcorn"
+       },
+       {
+        "t": 0.55,
+        "y": -1.2,
+        "T": 0.5,
+        "rx": -0.4,
+        "pose": "hands_up",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "falling",
+     0,
+     -0.3,
+     0,
+     {
+      "of": "crumb",
+      "n": 12,
+      "w": 1.0,
+      "h": 2.2,
+      "d": 0.5,
+      "v": 1.6,
+      "c": "#fff0c4",
+      "at": 0.75
+     }
+    ],
+    [
+     "plano",
+     0.08,
+     -0.3,
+     0,
+     {
+      "focus": true,
+      "y": 1.14,
+      "pitch": 0.04,
+      "d": 5.4,
+      "to": {
+       "d": 5.0
+      },
+      "T": 1.4,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#b8622a",
+   "floor": "#b8622a",
+   "sky": [
+    "#4a200c",
+    "#8a4a20"
+   ],
+   "horizon": "#8a4a20",
+   "name": "octown",
+   "desc": "inside the couch there is a whole little town: houses made of a matchbox, a domino, a tin of mints and toy blocks, popcorn trees, a penny for a moon and a sign that says WELCOME TO COUCHVILLE",
+   "props": [
+    [
+     "couch_town",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -1.35,
+     -0.55,
+     0.5,
+     {
+      "who": "grandma",
+      "keep": true,
+      "pose": "wave",
+      "mood": "happy"
+     }
+    ],
+    [
+     "actor",
+     1.45,
+     -0.6,
+     -0.4,
+     {
+      "who": "dad",
+      "keep": true,
+      "pose": "wave",
+      "mood": "happy"
+     }
+    ],
+    [
+     "actor",
+     0.55,
+     -1.6,
+     -0.2,
+     {
+      "who": "sister",
+      "keep": true,
+      "pose": "walk",
+      "mood": "happy"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -1.6,
+     0,
+     {
+      "focus": true,
+      "y": 2.55,
+      "pitch": 0.06,
+      "d": 12.4,
+      "to": {
+       "d": 10.4,
+       "y": 2.1
+      },
+      "T": 2,
+      "lin": true,
+      "depth": 30
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#b8622a",
+   "floor": "#b8622a",
+   "sky": [
+    "#4a200c",
+    "#8a4a20"
+   ],
+   "horizon": "#8a4a20",
+   "name": "occrumbs",
+   "desc": "the main street of the little town: it snows potato chip crumbs, a neighbor shovels them and another one opens her umbrella",
+   "props": [
+    [
+     "couch_town",
+     0,
+     0,
+     0,
+     {
+      "sign": false
+     }
+    ],
+    [
+     "falling",
+     0,
+     0.2,
+     0,
+     {
+      "of": "crumb",
+      "n": 46,
+      "w": 5,
+      "h": 4.6,
+      "d": 3,
+      "v": 1.5,
+      "s": 1.5
+     }
+    ],
+    [
+     "actor",
+     -0.62,
+     -0.1,
+     0.35,
+     {
+      "who": "brother",
+      "keep": true,
+      "pose": "use",
+      "mood": "sad",
+      "prop": "snow_shovel"
+     }
+    ],
+    [
+     "actor",
+     0.66,
+     -0.25,
+     -0.3,
+     {
+      "who": "mom",
+      "keep": true,
+      "pose": "use",
+      "mood": "scared",
+      "prop": "umbrella"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.4,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 7.0,
+      "to": {
+       "d": 6.5
+      },
+      "T": 1.6,
+      "lin": true,
+      "depth": 30
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#b8622a",
+   "floor": "#b8622a",
+   "sky": [
+    "#4a200c",
+    "#8a4a20"
+   ],
+   "horizon": "#8a4a20",
+   "name": "ocplease",
+   "desc": "the little town: a grandma and two neighbors hold a sign that says STOP EATING CHIPS and look up, above the houses he is as big as a mountain and eats chips",
+   "props": [
+    [
+     "couch_town",
+     0,
+     0,
+     0,
+     {
+      "sign": false,
+      "coin": false,
+      "crack": false
+     }
+    ],
+    [
+     "actor",
+     0,
+     -7.0,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "s": 5.2,
+      "y": -3.0,
+      "pose": "eat",
+      "mood": "happy",
+      "prop": "chips"
+     }
+    ],
+    [
+     "falling",
+     0,
+     -1,
+     0,
+     {
+      "of": "crumb",
+      "n": 30,
+      "w": 5,
+      "h": 6,
+      "d": 2,
+      "v": 2.4,
+      "s": 2
+     }
+    ],
+    [
+     "panel",
+     0.62,
+     0.12,
+     0,
+     {
+      "y": 1.42,
+      "w": 1.0,
+      "h": 0.72,
+      "r": 0.03,
+      "bg": "#ffffff",
+      "frame": "#8a5a34",
+      "legs": 1.1,
+      "lines": [
+       {
+        "t": "STOP",
+        "y": 0.2,
+        "s": 0.27,
+        "c": "#d6262e"
+       },
+       {
+        "t": "EATING",
+        "y": 0.5,
+        "s": 0.24
+       },
+       {
+        "t": "CHIPS",
+        "y": 0.8,
+        "s": 0.27,
+        "c": "#d6262e"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.42,
+     0.1,
+     0.15,
+     {
+      "who": "grandma",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "plead",
+        "mood": "sad",
+        "voice": "grandma"
+       }
+      ],
+      "lead": 0.6
+     }
+    ],
+    [
+     "actor",
+     -1.12,
+     -0.35,
+     0.35,
+     {
+      "who": "dad",
+      "keep": true,
+      "pose": "hands_up",
+      "mood": "scared"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.6,
+     0,
+     {
+      "focus": true,
+      "y": 1.9,
+      "pitch": 0.04,
+      "d": 8.2,
+      "to": {
+       "d": 7.7
+      },
+      "T": 2.2,
+      "lin": true,
+      "depth": 30
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#7fb8ae",
+   "floor": "#a8704a",
+   "windows": true,
+   "name": "occash",
+   "desc": "his living room: he comes out of the couch with a handful of bills, money flies all over the place",
+   "props": [
+    [
+     "striped_couch",
+     0,
+     -0.62,
+     0,
+     {
+      "open": 1
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.5,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "y": -0.1,
+      "legs": false,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy",
+        "prop": "cash",
+        "take": "money_eyes"
+       }
+      ],
+      "lead": 0.6
+     }
+    ],
+    [
+     "actor",
+     0.86,
+     -0.15,
+     -0.5,
+     {
+      "who": "mocker",
+      "keep": true,
+      "pose": "clap",
+      "mood": "happy"
+     }
+    ],
+    [
+     "falling",
+     0,
+     0,
+     0,
+     {
+      "of": "cash",
+      "n": 24,
+      "w": 2.8,
+      "h": 3,
+      "d": 1.4,
+      "v": 1.1,
+      "s": 1.3
+     }
+    ],
+    [
+     "plano",
+     0.1,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.22,
+      "pitch": 0.04,
+      "d": 5.0,
+      "to": {
+       "d": 4.5
+      },
+      "T": 1.6,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#7fb8ae",
+   "floor": "#a8704a",
+   "windows": true,
+   "name": "ocmath",
+   "desc": "a whiteboard with his math: paid 300, found 300, so the couch is free",
+   "props": [
+    [
+     "panel",
+     0,
+     -0.2,
+     0,
+     {
+      "y": 1.46,
+      "w": 1.62,
+      "h": 1.3,
+      "r": 0.02,
+      "bg": "#ffffff",
+      "frame": "#b9c3d0",
+      "legs": 1.0,
+      "lines": [
+       {
+        "t": "PAID  - $300",
+        "y": 0.18,
+        "s": 0.16,
+        "f": "marker",
+        "c": "#d6262e"
+       },
+       {
+        "t": "FOUND + $300",
+        "y": 0.4,
+        "s": 0.16,
+        "f": "marker",
+        "c": "#1f8a3a",
+        "at": 0.35
+       },
+       {
+        "t": "FREE COUCH",
+        "y": 0.74,
+        "s": 0.23,
+        "f": "marker",
+        "c": "#2f6fd0",
+        "at": 0.8
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.42,
+      "pitch": 0,
+      "d": 5.6,
+      "to": {
+       "d": 5.1
+      },
+      "T": 1.5,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#7fb8ae",
+   "floor": "#a8704a",
+   "windows": true,
+   "name": "ocgenius",
+   "desc": "he poses with a graduation cap and a trophy in front of golden rays, very proud",
+   "props": [
+    [
+     "panel",
+     0,
+     -1.0,
+     0,
+     {
+      "y": 1.2,
+      "w": 6,
+      "h": 8,
+      "r": 0,
+      "bg": "#ffc83a",
+      "rays": "#ffe08a"
+     }
+    ],
+    [
+     "actor",
+     0,
+     0,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "hat": "grad",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "flex",
+        "mood": "smug"
+       }
+      ],
+      "lead": 0.6
+     }
+    ],
+    [
+     "glints",
+     0.5,
+     0.3,
+     0,
+     {
+      "y": 1.7,
+      "s": 0.12
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.04,
+      "d": 4.4,
+      "to": {
+       "d": 3.7
+      },
+      "T": 1.2,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#7fb8ae",
+   "floor": "#a8704a",
+   "windows": true,
+   "name": "ocgf",
+   "desc": "his living room: his girlfriend walks in and looks at the couch with her arms crossed, he smiles, the guy from the couch watches TV with his popcorn",
+   "props": [
+    [
+     "striped_couch",
+     0.28,
+     -0.62,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0.7,
+     -0.35,
+     -0.1,
+     {
+      "who": "mocker",
+      "keep": true,
+      "y": 0.05,
+      "pose": "sit",
+      "mood": "happy",
+      "prop": "popcorn"
+     }
+    ],
+    [
+     "actor",
+     -0.74,
+     0.42,
+     0.5,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "confused"
+       },
+       {
+        "t": 0.5,
+        "pose": "cross_arms",
+        "mood": "angry"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.02,
+     0.2,
+     -0.5,
+     {
+      "who": "hero",
+      "keep": true,
+      "pose": "point",
+      "mood": "happy"
+     }
+    ],
+    [
+     "plano",
+     -0.04,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.16,
+      "pitch": 0.04,
+      "d": 6.5,
+      "to": {
+       "d": 6.1
+      },
+      "T": 1.6,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#7fb8ae",
+   "floor": "#a8704a",
+   "windows": true,
+   "name": "ocrid",
+   "desc": "his living room: close-up of his girlfriend with her arms crossed, he stops smiling",
+   "props": [
+    [
+     "striped_couch",
+     0.3,
+     -0.62,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.36,
+     0.2,
+     0.32,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cross_arms",
+        "mood": "angry",
+        "voice": "girlfriend"
+       }
+      ],
+      "lead": 0.6
+     }
+    ],
+    [
+     "actor",
+     0.5,
+     -0.05,
+     -0.45,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "happy"
+       },
+       {
+        "t": 0.95,
+        "pose": "stand",
+        "mood": "scared"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     1.02,
+     -0.42,
+     -0.3,
+     {
+      "who": "mocker",
+      "keep": true,
+      "y": 0.05,
+      "pose": "sit",
+      "mood": "shock",
+      "prop": "popcorn"
+     }
+    ],
+    [
+     "plano",
+     0.06,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.38,
+      "pitch": 0.04,
+      "d": 4.5,
+      "to": {
+       "d": 4.0
+      },
+      "T": 1.9,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc95a",
+   "floor": "#7cc95a",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "name": "ocsell",
+   "desc": "the street in front of his house: another guy takes the couch away for 300 dollars, he counts the money and the guy who lives in the couch waves goodbye from the cushions",
+   "props": [
+    [
+     "tree",
+     -2.1,
+     -4.4,
+     0,
+     {}
+    ],
+    [
+     "house",
+     2.0,
+     -7.5,
+     0,
+     {}
+    ],
+    [
+     "striped_couch",
+     0.32,
+     -0.5,
+     0,
+     {
+      "open": 1,
+      "cushion": false,
+      "tag": [
+       "LIKE NEW",
+       "$300"
+      ],
+      "tx": 0.85,
+      "ty": 0.7
+     }
+    ],
+    [
+     "actor",
+     0.32,
+     -0.4,
+     0,
+     {
+      "who": "mocker",
+      "keep": true,
+      "legs": false,
+      "y": -0.12,
+      "pose": "wave",
+      "mood": "happy"
+     }
+    ],
+    [
+     "actor",
+     -0.68,
+     0.4,
+     0.3,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "smug",
+        "prop": "cash"
+       }
+      ],
+      "lead": 0.6
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.16,
+      "pitch": 0.04,
+      "d": 6.2,
+      "to": {
+       "d": 5.8
+      },
+      "T": 1.2,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#7fb8ae",
+   "floor": "#a8704a",
+   "windows": true,
+   "name": "ocmorning",
+   "desc": "the next morning, his empty living room: only the mark of the couch is left on the floor, he sits on the floor with his phone and his face lights up",
+   "props": [
+    [
+     "actor",
+     0,
+     -0.35,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "kneel",
+        "mood": "bored",
+        "prop": "phone_shop"
+       },
+       {
+        "t": 0.5,
+        "pose": "kneel",
+        "mood": "happy",
+        "prop": "phone_shop",
+        "take": "heart_eyes"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 0.95,
+      "pitch": 0.04,
+      "d": 5.2,
+      "to": {
+       "d": 4.6
+      },
+      "T": 1.4,
+      "lin": true
+     }
+    ]
+   ]
   }
  ]
 }
