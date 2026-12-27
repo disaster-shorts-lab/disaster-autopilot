@@ -416,3 +416,10 @@ vídeo por bueno, repasar la lista entera.
 | 27-12 | «NEWS» y «DIN…» a medias detrás de una gorra; al quitar el texto, un marco o un papel en blanco | `Tidy.wholeSigns` mira también lo pegado a los muebles, por superficie tapada; con marco propio se queda, en una tarjeta (`userData.tag`) se va la tarjeta |
 | 27-12 | La novia de negro por la espalda y gris por delante | Los puntos de la falda iban de arriba abajo: del torno sale del revés (`StageCast.ts`) |
 | 27-12 | Una palmera escondida que dejaba el tronco | Lo que está fundido con el decorado no se puede esconder a trozos: `stuck()` lo dice y los árboles que pueden estorbar llevan su propia malla |
+| 27-12 | «Enjoy your meal»: el camarero, de perfil, era una bola con nariz; a Earl, en el coche, la boca le salía fuera de la barba como tres pelos | Nadie de perfil puro: la cabeza gira al público al dibujar y los ojos compensan (`Cheat.faceAudience`, `test_la_cara_al_publico`) |
+| 27-12 | Los mechones de la mejilla del mapache, vistos de lado, eran un ocho pegado en la cara | Los del lado que se ve apuntan hacia la nuca y los del otro se meten detrás (`HeadBits.farSide`) |
+| 27-12 | «POPCORN $19» con un sol en medio, sin leerse | La luz de la sala oscura estaba a diez centímetros del cartel y el acabado no tenía tope: como mucho 0,3 de más (`Cel.ts`) |
+| 27-12 | Las lámparas del comedor desaparecían en los planos a mano | `buildUpper` quita las tres lamparitas para poner la pieza del sitio, que en un plano a mano no sale: con `plano` no se añade ni se quita nada |
+| 27-12 | Un garabato negro en la hierba del horizonte, detrás del sol grande | Su halo, transparente, cambiaba el número de línea de lo de detrás: los resplandores van con `noLine` |
+| 27-12 | La tele con cara, con un recuadro alrededor de cada párpado | Un centímetro y medio de escalón entre dos cosas del mismo color ya es una línea: pegados a la pantalla (`Pieces15.tvPal`) |
+| 27-12 | «TO PARALLEL PARK» encima del «HELP» de la matrícula; «I LOS / MY TRU» en la tele; «♥RTH POLE» | Las letras que el subtítulo pisa se apagan también en los planos a mano, la tele de al lado cabe entera y el corazón cambia de lado |

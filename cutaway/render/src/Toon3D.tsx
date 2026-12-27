@@ -23,7 +23,7 @@ import { cartoonEar, chinBeard, curvedPatch, farSide, sidesBack } from "./HeadBi
 import { setPoseAlias } from "./Attitudes";
 import { BACK_S, buildSmears } from "./Smear";
 import { ROOM_M, drawnFloor } from "./RoomPaint";
-import { CEL_INK_GLSL, castLight, castMaterials, celLines, installCel, keepIds, paintMask, screenGlow, softMaterial } from "./Cel";
+import { noLine, CEL_INK_GLSL, castLight, castMaterials, celLines, installCel, keepIds, paintMask, screenGlow, softMaterial } from "./Cel";
 import { cloudRing, farBackdrop, farKind, paintedSky } from "./ClaySky";
 import { foreGround, surfaceOf } from "./Dressing";
 import { floorKind, groundGrid, groundKind, groundMaterial } from "./Ground";
@@ -352,6 +352,8 @@ const STAR_B = new THREE.Box3(), STAR_ONE = new THREE.Box3(), HANDS_ON = new Set
 const nearPiece = (o: THREE.Object3D, set: THREE.Object3D) => { for (let q: THREE.Object3D | null = o; q && q !== set; q = q.parent) if (q.userData.near || q.userData.nearX !== undefined) return true; return false; };
 const within = (o: THREE.Object3D, top: THREE.Object3D | null | undefined) => { if (!top) return false; for (let q: THREE.Object3D | null = o; q; q = q.parent) if (q === top) return true; return false; };
 const platesOf = (set: THREE.Object3D) => { let l = PLATES.get(set); if (!l) { l = []; set.traverse((o) => { if ((o.userData.plate || o.userData.page) && (o as THREE.Mesh).isMesh) l!.push(o as THREE.Mesh); }); PLATES.set(set, l); } return l; };
+/** Letras pintadas en las piezas de los planos a mano (`Props28.inked`). */
+const INKED = new WeakMap<THREE.Object3D, THREE.Mesh[]>(), inkedOf = (set: THREE.Object3D) => { let l = INKED.get(set); if (!l) { l = []; set.traverse((o) => { if (o.userData.letras) l!.push(o as THREE.Mesh); }); INKED.set(set, l); } return l; };
 /** A qué lado flota su alma: al contrario del otro; solo, hacia donde hay sitio. */
 const soulSide = (p: Person3D, w1: { X: number }, w2: { X: number } | null) => (w2 ? -0.62 * (w2.X > w1.X ? 1 : -1) : p.fx > 0.55 ? -0.78 : 0.78);
 export const SIGN_SIDE = 260;   // px fuera de cuadro hasta donde cuenta el centro de un letrero (asoma medio cortado bajo el titular)
@@ -5651,7 +5653,8 @@ function isFaceDecal(o: THREE.Object3D): boolean {
 /** La gente, los animales y las mascotas del sitio llevan la luz y la línea de personaje, un poco más finas que las del reparto (Cel.ts). Se hace una vez por pieza. */
 const ALIVE = new Set(["person", "seated", "animal", "mascot", "crowd"]);
 function extrasLook(s: THREE.Scene) { const copies = (s.userData.celCopies ??= new Map()) as Map<THREE.Material, THREE.Material>;
-  for (const o of s.children) if (!o.userData.celSeen) { o.userData.celSeen = true; if (has("clean_frame") && !o.userData.merged) selfShade(o); if (ALIVE.has(String(o.userData.kind)) || o.userData.celExtra || has("clean_frame") && isProp(o)) castMaterials(o, OUTSET, "CEL_EXTRA", copies); else { const inside: THREE.Object3D[] = []; o.traverse((q) => { if (q.userData.celActor) inside.push(q); }); inside.forEach((q) => castMaterials(q, OUTSET, "CEL_EXTRA", copies)); } } }
+  for (const o of s.children) if (!o.userData.celSeen) { o.userData.celSeen = true; o.traverse((q) => { const m = (q as THREE.Mesh).material as THREE.Material | undefined; if (m && !Array.isArray(m) && m.blending === THREE.AdditiveBlending) noLine(m); });   // la luz sumada (focos, abanicos, neones) no dibuja línea
+    if (has("clean_frame") && !o.userData.merged) selfShade(o); if (ALIVE.has(String(o.userData.kind)) || o.userData.celExtra || has("clean_frame") && isProp(o)) castMaterials(o, OUTSET, "CEL_EXTRA", copies); else { const inside: THREE.Object3D[] = []; o.traverse((q) => { if (q.userData.celActor) inside.push(q); }); inside.forEach((q) => castMaterials(q, OUTSET, "CEL_EXTRA", copies)); } } }
 function renderCavity(r: THREE.WebGLRenderer, p: Post, s: THREE.Scene, c: THREE.Camera) {
   const heads = new Set<THREE.Object3D>(), faced: THREE.Object3D[] = []; let turned: Turned = [];
   if (p.lines) { keepIds(r.getContext() as WebGL2RenderingContext); p.lines.camera(c as THREE.PerspectiveCamera); const faces: THREE.Mesh[] = []; s.traverse((o) => { if (o.userData.head) faced.push(o); if ((o.userData.ear === true || o.userData.tuft) && o.parent) heads.add(o.parent); if (!o.userData.celPaint && isFaceDecal(o)) faces.push(o as THREE.Mesh); }); faces.forEach(paintMask); if (has("clean_frame")) turned = faceAudience(faced, c); heads.forEach((h) => farSide(h, c)); extrasLook(s); castLight(r, s, c); }
@@ -6571,6 +6574,9 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ marks, phone, titleRows = 2, clean
       if (!k && m.userData.dim === undefined) continue; m.userData.dim = k; mt.transparent = k > 0; mt.opacity = 1 - k; m.visible = k < 0.97; if (k >= 0.5 && behind >= 0.5) { let top: THREE.Object3D = m; while (top.parent && top.parent !== b.s) top = top.parent; if (top !== m && top.userData.wallSign && top.visible) { top.visible = false; stOcc.push(top); } }   // el neón entero, no solo sus letras: detrás del titular quedaba un marco rosa vacío (27-12-2026)
       if (m.parent?.userData.tag) m.parent.visible = k < 0.5;   // una etiqueta colgada con el texto apagado era un papel en blanco: se va entera (26-12-2026, la barbacoa de 2009)
     }
+    // Con la cámara puesta a mano, igual: «TO PARALLEL PARK» encima del «HELP» de la matrícula no se lee ni uno ni otro (27-12-2026). Solo si el subtítulo pisa más de la mitad: si se lee lo de arriba («DAD · 1987»), se queda.
+    if (insert === "plano" && has("clean_frame") && !noCaptions()) for (const m of inkedOf(b.s)) { const h = m.userData.letras as number, y = (v: number) => { SIGN_V.set(0, v, 0).applyMatrix4(m.matrixWorld).project(c); return SIGN_V.z > 1 || Math.abs(SIGN_V.x) > 0.8 ? NaN : (1 - SIGN_V.y) / 2 * H; }, a = y(h / 2), z = y(-h / 2), f = (Math.min(z, CAPTION_BAND[1]) - Math.max(a, CAPTION_BAND[0])) / Math.max(1, z - a), k = f > 0.42 ? Math.min(1, (f - 0.42) / 0.14) : 0;
+      if (!k && m.userData.dim === undefined) continue; m.userData.dim = k; const mt = m.material as THREE.MeshBasicMaterial; mt.transparent = true; mt.opacity = 1 - k; }
     // GENTE CORTADA POR EL BORDE (23-12-2026, pendiente desde el 22-12; vídeo real del apagón: los vecinos de los lados salían con
     // media cara). Quien enseña menos de EDGE_MIN de su cuerpo por un lateral se quita en ese plano; el que cabe casi entero se queda.
     if (crowd?.members && !insert && crowd.act !== "sit_around" && crowd.act !== "lineup" && crowd.act !== "follow" && crowd.act !== "flee") {
@@ -6605,7 +6611,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ marks, phone, titleRows = 2, clean
       const k = most * Math.min(1, hero.bt / 0.1); c.position.lerp(eye, k); c.updateMatrixWorld(); if (seeBeside) beside();
     }
     // los signos, al final del todo: con la cámara que se acerca de golpe en una reacción, el corazón ya colocado se salía por el borde (26-12-2026)
-    const others = w1 && !insert ? otherFaces(b.s, e3.root) : []; ema.fit(c, w1 ? new THREE.Vector3(w1.X, 1.5, w1.Z) : null, others, w1 ? headWorld(e3.root)?.x : undefined); (stream as { fit?: (c: THREE.Camera, f: THREE.Vector3[]) => void } | null)?.fit?.(c, others);
+    const others = w1 && !insert ? otherFaces(b.s, e3.root) : []; ema.fit(c, w1 ? new THREE.Vector3(w1.X, 1.5, w1.Z) : null, others, w1 ? headWorld(e3.root)?.x : undefined, has("clean_frame") && w1 && !insert ? platesOf(b.s).flatMap((o) => { if (!o.visible) return []; for (let q = o.parent; q; q = q.parent) if (!q.visible) return []; const r = rectOf(o, c); return r && r[2] - r[0] < 1000 && r[2] > 0 && r[0] < 1080 ? [[r[0] / 540 - 1, 1 - r[3] / 960, r[2] / 540 - 1, 1 - r[1] / 960] as [number, number, number, number]] : []; }) : []); (stream as { fit?: (c: THREE.Camera, f: THREE.Vector3[]) => void } | null)?.fit?.(c, others);
     if (w1 && !insert && hero && !hero.pov) { const hx = headWorld(e3.root); if (!e3.root.visible || (hx && Math.abs(SIGN_V.copy(hx).project(c).x) > 1.02)) { sweat.update(false, null, t); stream?.update(false, null, t); dizzy.update(false, null, t); } }   // de quien no sale en el plano no quedan sus gotas flotando en el borde (26-12-2026)
     pov.g.visible = false;
     if (hero?.pov && w1 && !insert && !stF) {   // POV: cámara en sus ojos mirando hacia el sitio; él no sale, sus brazos sí

@@ -251,6 +251,13 @@ export function keepIds(gl: WebGL2RenderingContext & { celIds?: boolean }) {
   gl.blendEquation = (m: number) => sep(m, m === gl.FUNC_ADD ? gl.MAX : m); sep(gl.FUNC_ADD, gl.MAX);
 }
 
+/** Un resplandor (el halo del sol, el abanico de una lámpara) no es una cosa: no cambia el número de lo que tiene detrás ni a más ni a menos (27-12-2026: la hierba del horizonte, que va sin línea, salía como un garabato
+ *  negro justo donde la pisaba el halo del sol). La ecuación del alfa es otra a propósito: así three.js vuelve a poner la de `keepIds` para lo siguiente que dibuje. */
+export function noLine(m: THREE.Material) {
+  if (m.userData.noLine) return; m.userData.noLine = true; const add = m.blending === THREE.AdditiveBlending; if (!add && m.blending !== THREE.NormalBlending) return;
+  m.blending = THREE.CustomBlending; m.blendEquation = THREE.AddEquation; m.blendSrc = THREE.SrcAlphaFactor; m.blendDst = add ? THREE.OneFactor : THREE.OneMinusSrcAlphaFactor; m.blendEquationAlpha = THREE.ReverseSubtractEquation; m.blendSrcAlpha = THREE.ZeroFactor; m.blendDstAlpha = THREE.OneFactor;
+}
+
 const VS = "varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }";
 /** Grosores (radio en píxeles a 1080 de ancho) y fuerza de cada clase de línea. */
 export const LINE = { out: 3.0, in: 1.75, fold: 1.3, setNear: 1.45, setFar: 0.65, wire: 0.85 };

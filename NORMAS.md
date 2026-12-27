@@ -773,6 +773,12 @@ hace el motor en cada vídeo; al escribir un guion solo cambian los dos primeros
 - **Lo que pone, entero o fuera, también en muebles y pantallas:** la pantalla grande sube hasta que se lee por encima de las cabezas (`Tidy.raiseScreens`); el rótulo pegado a un mueble que queda
   a medias detrás de alguien se quita, salvo que lo nombre la frase; una tarjeta con texto (`userData.tag`) se va entera, no se queda en blanco.
 - **Nada le sale de la cabeza a nadie:** en el plano de detalle, el foco, el palo o la planta que asoma justo por detrás de la cabeza no se dibuja; y a quien el borde corta por la mitad, tampoco.
+- **La cara, al público** (`Cheat.ts`, 27-12; también en los planos con la cámara puesta a mano): quien habla con otro no se dibuja de perfil puro. El cuerpo mira al otro, la cara se queda a tres
+  cuartos (como mucho a 51° de la cámara) y los ojos se van hacia él. Sale solo, sea cual sea el `ry` del actor: al componer un plano no hace falta torcer a nadie. De espaldas (más de 118°) sigue de espaldas;
+  si se lleva algo a la cara, gira desde la cintura con las manos; en un beso o un susurro, nada. Los mechones del mapache apuntan hacia la nuca cuando se le ve de lado.
+- **Una lámpara no quema nada** (`Cel.ts`): ni el cartel que tiene detrás ni una calva. Y un resplandor (`Pieces14.halo`, `noLine`) no cambia la línea de lo que hay detrás.
+- **El subtítulo y un texto, nunca uno encima de otro:** la matrícula o la etiqueta que el subtítulo pisa más de la mitad se queda sin letras en ese plano (en los planos a mano, lo escrito con `inked`).
+  El corazón o el «!» del ánimo cambian de lado si taparían un cartel, y la tele de al lado (`tv`) sale entera con su texto.
 - **Cada suelo con su color:** 42 sitios (casino, plató, karaoke, almacén…) lo tenían blanco por error. Y en una sala de paredes oscuras, el techo es oscuro.
 - **Para programar:** todo lo de esta sección va con `has("clean_frame")`. Lo que depende de la escena (`setClean`, ángulo, plano ancho) se
   pone al empezar a DIBUJARLA (`mine()`), no solo al montarla: en una transición hay dos a la vez. Una pieza del sitio que se vaya a correr tiene que fundirse

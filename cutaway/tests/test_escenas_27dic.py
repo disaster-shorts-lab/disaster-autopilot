@@ -88,3 +88,29 @@ const px = (c, y) => (1 - new THREE.Vector3(0, y, 0).project(c).y) / 2 * 1920, t
 console.log(JSON.stringify({ z: [z0, z1, z2], top: px(a, 1.91), feet: [px(a, 0), px(b, 0), px(e, 0)], clean: px(b, 1.91), hoop: px(e, 3.5) }));""", EXTRA)
     assert d["z"][0] > 1.05 and d["top"] >= 650 and d["clean"] >= 412 and d["z"][1] > d["z"][0] and all(abs(f - 1392) < 2 for f in d["feet"]), d
     assert d["hoop"] >= 135 and d["z"][2] < d["z"][1], d
+
+
+@needs_node
+def test_la_cara_al_publico():
+    """En una conversación, de perfil se veía media cara apretada en el borde y la boca fuera de la barba. La cabeza gira hacia la cámara lo justo; quien está de espaldas sigue de espaldas; con algo en la cara gira desde la
+    cintura; dos que se besan no se tocan; y todo vuelve a su sitio después de dibujar."""
+    d = _node(CLEAN + """const { CH } = MOD, cam = (x = 0, y = 1.5, z = 8) => { const c = new THREE.PerspectiveCamera(30, 9 / 16, 0.1, 900); c.position.set(x, y, z); c.lookAt(0, 1.5, 0); c.updateMatrixWorld(); return c; }, C = cam(), deg = 180 / Math.PI;
+const guy = (ry, o = {}) => { const root = new THREE.Group(), torso = new THREE.Group(), head = new THREE.Group(), arm = (x) => { const sh = new THREE.Group(), el = new THREE.Group(); sh.position.set(x, 0.5, 0); el.position.y = -0.28; sh.add(el); torso.add(sh); return { sh, el }; }, A = [arm(-0.3), arm(0.3)]; torso.position.y = 0.62; head.position.y = 0.62; head.scale.setScalar(1.38); head.userData.head = true; torso.add(head); root.add(torso); root.rotation.set(o.lie ? -1.5 : 0, ry, 0); root.position.x = o.x ?? 0; root.userData.arms = A; let looks = 0; root.userData.redoFace = () => { looks++; }; if (o.hand) { A[1].el.position.set(-0.3, 0.63, 0.42); } root.updateMatrixWorld(true); return { root, torso, head, A, looks: () => looks }; };
+const yaw = (h, c = C) => { const f = new THREE.Vector3(0, 0, 1).transformDirection(h.matrixWorld), p = h.getWorldPosition(new THREE.Vector3()); return Math.atan2(f.x, f.z) * deg - Math.atan2(c.position.x - p.x, c.position.z - p.z) * deg; }, see = (g, c = C) => { const q0 = g.head.quaternion.clone(), t0 = g.torso.quaternion.clone(), T = CH.faceAudience([g.head], c), out = { face: yaw(g.head, c), body: yaw(g.torso, c), n: T.length, looks: g.looks() }; CH.faceBack(T); out.back = g.head.quaternion.angleTo(q0) + g.torso.quaternion.angleTo(t0); return out; };
+const a = guy(1.35, { x: -0.37 }), b = guy(-1.35, { x: 0.37 }), k = CH.faceAudience([a.head, b.head], C).length, far = [guy(1.35, { x: -0.62 }), guy(-1.35, { x: 0.62 })], m = CH.faceAudience(far.map((q) => q.head), C).length;
+console.log(JSON.stringify({ front: see(guy(0.4)), side: see(guy(1.5)), left: see(guy(-1.5)), away: see(guy(2.4)), eat: see(guy(1.5, { hand: true })), lie: see(guy(1.5, { lie: true })), above: see(guy(1.5), cam(0, 9, 1.2)), kiss: k, talk: m, map: [0, 35, 60, 90, 100, 118, 150].map(CH.seenAt) }));""", 'export * as CH from "./Cheat";')
+    assert d["front"]["n"] == 0 and abs(d["front"]["face"] - 23) < 1 and d["away"]["n"] == 0
+    for k, s in (("side", 1), ("left", -1)):
+        q = d[k]; assert 40 < s * q["face"] < 50 and 84 < s * q["body"] < 88 and q["looks"] == 1 and q["back"] < 1e-6, q   # el cuerpo sigue mirando al otro; la cara se dibuja otra vez con los ojos hacia él
+    e = d["eat"]; assert 40 < e["face"] < 50 and e["body"] < 60 and e["back"] < 1e-6, e   # con la comida en la boca, los brazos van con la cara
+    assert d["lie"]["n"] == 0 and d["above"]["n"] == 0 and d["kiss"] == 0 and d["talk"] == 2
+    assert all(y >= x for x, y in zip(d["map"], d["map"][1:])) and d["map"][3] <= 50 and d["map"][5] == 118
+    t = src("Toon3D.tsx"); assert t.count("root.userData.redoFace = keepFace(") == 4 and "turned = faceAudience(faced, c); heads.forEach((h) => farSide(h, c))" in t and "heads.forEach(sidesBack); faceBack(turned);" in t
+
+
+def test_lo_que_salio_al_mirar_los_nueve_del_27():
+    c = src("Cel.ts"); assert "min( ( top - 1.15 ) * 0.3, 0.3 )" in c   # «POPCORN $19» quemado por su lámpara
+    i = c.index("export function noLine"); assert "THREE.ReverseSubtractEquation" in c[i:i + 900] and "noLine(m.material)" in src("Pieces14.ts") and "noLine(h.material)" in src("Pieces3.ts")   # el halo del sol no dibuja línea en la hierba de detrás
+    t = src("Toon3D.tsx"); assert "const byHand = !!k.focus?.userData.plano;" in t and "&& indoor && !byHand) buildUpper(" in t   # con la cámara puesta a mano no se quita ninguna lámpara
+    assert "edge(STAR_ONE.setFromObject(tvObj), 1.4)" in t and "for (const m of inkedOf(b.s))" in t and "m.userData.letras = h" in src("Props28.ts")
+    assert "words.some(" in src("Cartoon.ts")   # «♥RTH POLE»
