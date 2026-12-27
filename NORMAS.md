@@ -750,7 +750,11 @@ hace el motor en cada vídeo; al escribir un guion solo cambian los dos primeros
   mismo, y el sonido con ellos (`foley.acted`). Con algo en una mano, la libre también cambia: se rasca la cabeza, a la cadera, al pecho.
 - **La reacción exagerada, en cuatro tiempos** (`Keys.takeTimes`: ojos que se salen, mandíbula, corazones, dólares): aprieta los ojos y se encoge, ¡fuera!, lo sostiene un segundo y vuelve a su sitio de golpe. Así se le ve
   decir el final de la frase. En un plano de menos de 1,45 s no vuelve: el corte llega con los ojos fuera.
-- **Los actores con la actuación escrita a mano** (`seq`, §31) no llevan nada de esto añadido: hacen lo que pone el guion.
+- **Los actores de los planos puestos a mano también están vivos** (`seq`, §31; `Toon3D.setActor`, 27-12): con `seq`, todos heredaban la pose sostenida de quien está de pie, y celebrar, reír, comer o bailar se quedaban
+  clavados al medio segundo («You clicked I agree»: dos segundos y medio con el dedo en el botón). Ahora el gesto que es movimiento se mueve, y el que se sostiene cambia de figura: el protagonista y quien habla (`voice`), en
+  las palabras fuertes; los demás, a su ritmo. **La cara no se sale de su sitio** (`room`, 3,5–5 cm): el encuadre lo decidió quien compuso el plano, y la cadera compensa lo que se inclina el cuerpo. El gesto que pone el
+  guion no cambia, y la mano estirada que toca algo (señalar, dar) se queda en su sitio (`"pin": true` para otros gestos); al señalar, el dedo insiste en cada palabra fuerte (`Body.poke`). Quien tenga que estar quieto
+  como una estatua: `"calm": true`, en el actor o en un paso de `seq`.
 - **El encuadre no cambia dentro de un plano**: se calcula con las cabezas donde van a estar (`Framing.holdMain`) y con el sitio donde acaban si se acercan.
 - **Una sombra:** un óvalo plano debajo de cada persona. En el suelo no cae nada más. Lo redondo lleva dos tonos; una cara plana, uno.
 - **Suelos, cielos y paredes lisos:** sin grietas, motas, hojas, alcantarillas ni nubes deshilachadas. Un suelo se reconoce por su color y dos o tres
