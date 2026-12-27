@@ -1,10 +1,14 @@
-{"ts": "2026-12-27T17:58:26", "event": "voice_pauses", "before_s": 70.31, "after_s": 53.5, "removed_s": 16.81, "longest_gap_s": 0.46}
-{"ts": "2026-12-27T17:58:26", "event": "voice_paced", "raw_s": 70.31, "tight_s": 53.5, "tempo": 1.052, "wps": 2.85}
+{"ts": "2026-12-27T19:27:18", "event": "voice_pauses", "before_s": 70.31, "after_s": 53.5, "removed_s": 16.81, "longest_gap_s": 0.46}
+{"ts": "2026-12-27T19:27:18", "event": "voice_paced", "raw_s": 70.31, "tight_s": 53.5, "tempo": 1.052, "wps": 2.85}
 voz grabada: 50.8 s
 /tmp/f/sheet.jpg
 Revisión: 0 fotogramas · 0 errores · 0 avisos (revisa sheet.jpg: imagen y frase deben cuadrar)
 /tmp/f/hoja.jpg (2304, 1365) 25 de 25 fotogramas
-CÁMARA · 1552 fotogramas · quieta el 9.2 % (lo más largo, 2.1 s en 30.1 s) · se mueve 1.27 px por fotograma
+CÁMARA · 1552 fotogramas · quieta el 1.1 % (lo más largo, 0.33 s en 41.3 s) · se mueve 1.19 px por fotograma
+  salto en 29.57 s (887): (961, None) «One»
+  salto en 30.60 s (918): (264, None) «One»
+  salto en 48.10 s (1443): (369, None) «Some»
+  salto en 49.77 s (1493): (172, None) «Some»
 CUERPOS · 0 contactos
 CARAS · 0
 SALE O ENTRA DE GOLPE · 0
