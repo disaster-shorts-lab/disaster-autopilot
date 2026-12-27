@@ -44,3 +44,20 @@ export const STRUCK_FROM = new Set(["stand", "talk", "look", "point", "cross_arm
 /** metros que se va hacia atrás quien recibe: el empujón le saca del sitio; el puñetazo y el balonazo, un paso */
 export const KNOCK_BACK: Record<string, number> = { shove: 0.62, punch: 0.16, throw: 0.14, kick: 0.2 };
 export const knockSlide = (pose: string, u: number) => (u < 0 ? 0 : (KNOCK_BACK[pose] ?? 0) * (1 - Math.exp(-7 * u)));
+
+/** BILLETES Y PAPELES QUE PLANEAN (F-05): no caen a plomo; bajan despacio, se van de lado a lado, giran sobre sí mismos y se posan planos.
+ *  `i` = cuál es, `y0` = de dónde sale. Devuelve posición relativa a su vertical y giro. */
+export function flutter(i: number, seed: number, y0: number, t: number, r = 0.012) {
+  const h = (n: number) => { const v = Math.sin((seed + 1) * 12.9898 + i * 78.233 + n * 37.719) * 43758.5453; return v - Math.floor(v); };
+  const vy = 1.15 + 0.7 * h(1), land = (y0 - r) / vy, s = Math.min(t, land), air = t < land ? 1 : Math.exp(-(t - land) * 9), f = 2.6 + 1.8 * h(2), ph = 6.28 * h(3), amp = 0.16 + 0.2 * h(4);
+  const sway = Math.sin(s * f + ph), bob = 0.05 * Math.abs(Math.cos(s * f + ph));   // en cada vaivén frena arriba y cae en el centro, como una hoja
+  return { x: amp * sway * (0.4 + 0.6 * Math.min(1, s)) + (h(5) - 0.5) * 0.5 * s, y: Math.max(r, y0 - vy * s + bob * air), z: 0.1 * Math.sin(s * f * 0.7 + ph * 2) * Math.min(1, s),
+    rx: (0.75 * Math.cos(s * f + ph) + 0.5 * Math.sin(s * 5.1 + ph)) * air, ry: ph + (0.8 + h(6)) * s, rz: 0.55 * sway * air };
+}
+/** bote de lo que se le cae de las manos (F-07): salta, vuelve a botar más bajo y se queda; `s` = segundos desde que lo suelta */
+export const spillHop = (s: number) => (s < 0 ? 0 : s < 0.36 ? 0.46 * Math.sin((Math.PI * s) / 0.36) : s < 0.6 ? 0.17 * Math.sin((Math.PI * (s - 0.36)) / 0.24) : s < 0.74 ? 0.06 * Math.sin((Math.PI * (s - 0.6)) / 0.14) : 0);
+export const spillOut = (s: number) => { const u = cl(s / 0.24, 0, 1); return 0.12 * u * u * (3 - 2 * u); };   // metros que se aleja de él en el primer bote; a los 0,36 s del beat ya no se mueve de sitio (NORMAS §27)
+/** para apartarse al lanzar o chutar a alguien: con menos sitio se echaba encima y las cabezas se montaban (F-03) */
+export const AIM_GAP = 1.42;
+/** s desde el último golpe en la cabeza de lo que le llueve (rapier3d `hits`); −1 si aún no */
+export const lastHit = (hits: number[] | undefined, bt: number) => { let k = -1; for (const h of hits ?? []) if (bt >= h) k = bt - h; return k; };

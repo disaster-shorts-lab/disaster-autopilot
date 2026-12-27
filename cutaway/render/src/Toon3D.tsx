@@ -68,7 +68,7 @@ import { SceneIdCtx, setHead } from "./HeroSpot";
 import { bigScrew } from "./Pieces4";
 import { installKitSets, kitPiece, ALARM, BEAT, CROWD, freshBeat, WEATHER, setSnowfall, type CrowdUp } from "./KitSets";
 import { animateStage, buildStage, detailCam, fitStage, placeStage, stageFocus, stageStep, STAGES } from "./Stage3D";
-import { initPhysics, physicsDrop, usePhysics } from "./rapier3d"; import { KICK_AT, kickFly, kickHit, knockSlide, STRUCK_FROM } from "./Contact";
+import { initPhysics, physicsDrop, usePhysics } from "./rapier3d"; import { AIM_GAP, flutter, kickFly, kickHit, knockSlide, lastHit, spillHop, spillOut, STRUCK_FROM } from "./Contact";
 export { initPhysics };
 import * as THREE from "three";
 import { SpeechCtx, SpeakerCtx, TurnCtx } from "./Speech";
@@ -3646,6 +3646,7 @@ export function uprightProps(root: THREE.Object3D, t = 0) {
       if (picks && fk > 0) { if (bt0 < GRAB_AT && o.userData.waits) UP_W.copy(o.userData.waits as THREE.Vector3); }   // hasta que lo agarra, en su sitio; después, en la mano, que llega hasta él
       else if (fk > 0 && pickAt && root.userData.heldTrack && o.userData.onTable) UP_W.lerp(pickAt, fk);   // lo coge de la mesa o el mostrador que tiene al lado (n.º 7)
       else { UP_W.y += ((has("cel_look") ? restHeight(o, lay) + 0.01 : PICK_FLOOR_Y) - UP_W.y) * fk; const at = root.userData.floorAt as THREE.Vector3 | undefined; if (at) { UP_W.x += (at.x - UP_W.x) * fk; UP_W.z += (at.z - UP_W.z) * fk; } }   // quieto donde lo va a coger, no debajo de la mano (TrueThings.ts)
+      { const sp = (o.userData.spill as number) ?? -1; if (sp >= 0 && fk > 0 && !picks && has("cel_look")) { root.getWorldPosition(SPILL_W); const dx = UP_W.x - SPILL_W.x, dz = UP_W.z - SPILL_W.z, d = Math.hypot(dx, dz) || 1, out = spillOut(sp) * fk; UP_W.x += (dx / d) * out; UP_W.z += Math.min(0, dz / d) * out; UP_W.y += spillHop(sp); } }   // lo que se le cae sale despedido, bota y se aleja (F-07)
       UP_W.y += JOLT_UP * jolt; o.userData.floorW = fk > 0 ? UP_W.clone() : undefined; o.position.copy(o.parent!.worldToLocal(UP_W));
     }
   }
@@ -3704,6 +3705,7 @@ const bendFor = (root: THREE.Object3D, name: string): number => { let o: THREE.O
 /** Gestos que solo se entienden de cuerpo entero, también usar lo que llega al suelo (la escoba en un plano medio era un palo). */
 const fullBody = (q: { pose?: string; prop?: string }) => { const a = aliasOf(String(q.pose)); return FULL_FIGURE.has(a) || (a === "use" && LOW_TOOLS.has(q.prop ?? "")); };
 const spotKind = (p: { pose?: string; prop?: string; gap?: number }) => { const q = aliasOf(String(p.pose)); return !p.prop || (q === "grab" && p.gap !== undefined) ? null : q === "grab" ? "grab" as const : DROP_POSES.has(q) ? "drop" as const : null; };
+const SPILL_W = new THREE.Vector3();
 export const DROP_POSES = new Set(["fall", "lie", "faint"]), DROP_AT = 0.12;   // con estos gestos lo que lleva acaba en el suelo, a su lado
 export const HIT_BACK = new Set(["recoil", "fall", "cover", "panic", "scream", "faint"]);   // lo que hace quien recibe el golpe de algo que le lanzan
 export const JOLT_POSES = new Set(["recoil", "scream", "panic", "jump", "fall", "faint", "cover"]), JOLT_S = 0.55, JOLT_UP = 0.16, JOLT_TILT = 0.5;   // con qué gestos salta el objeto, cuánto dura, cuánto sube (m) y cuánto se ladea (rad)
@@ -3714,7 +3716,7 @@ function bite(p: { pose?: string; bt: number; prop?: string; gap?: number }, pro
   for (const set of [props, other]) if (set) for (const n of ["fry", "kernel", "cookie", "drumstick", "chip", "kib", "spoon", "fork", "sticks"]) if (set[n]) set[n].userData.fed = false;
   { const g0 = p.prop ? props[p.prop] : undefined, ps0 = POSE_ALIAS[p.pose ?? ""] ?? p.pose;   // al coger, el objeto espera en el suelo y sube con la mano
     for (const q of Object.values(props)) if (q?.userData) { q.userData.floorK = 0; q.userData.jolt = 0; q.userData.earK = 0; q.userData.speakK = 0; q.userData.flipK = 0; q.userData.onTable = false; q.userData.behind = false; q.userData.using = false; }
-    if (g0) { g0.userData.pop = 1; g0.userData.behind = backGrab(p); g0.userData.using = ps0 === "use" && has("cel_look") && !!TOOLS[p.prop!]; g0.userData.raise = ps0 === "cheer" || ps0 === "hands_up" || ps0 === "jump"; g0.userData.floorK = ps0 === "grab" ? (p.gap !== undefined || g0.userData.behind ? 0 : pickFloor(p.bt)) : DROP_POSES.has(ps0 ?? "") ? sm01((Math.max(0, p.bt) - DROP_AT) / 0.22) : 0;   // al caerse o desmayarse, se le cae
+    if (g0) { g0.userData.pop = 1; g0.userData.behind = backGrab(p); g0.userData.using = ps0 === "use" && has("cel_look") && !!TOOLS[p.prop!]; g0.userData.raise = ps0 === "cheer" || ps0 === "hands_up" || ps0 === "jump"; g0.userData.spill = DROP_POSES.has(ps0 ?? "") && ps0 !== "lie" ? Math.max(0, p.bt) - DROP_AT : -1; g0.userData.floorK = ps0 === "grab" ? (p.gap !== undefined || g0.userData.behind ? 0 : pickFloor(p.bt)) : DROP_POSES.has(ps0 ?? "") ? sm01((Math.max(0, p.bt) - DROP_AT) / 0.22) : 0;   // al caerse o desmayarse, se le cae
       // LO QUE LLEVA REACCIONA (mejora 10 de las 20): con un susto, un grito, un salto o una caída, el objeto da un bote y se ladea; corriendo, se bambolea
       g0.userData.flipK = ps0 === "inspect" ? 0.66 * sm01((Math.max(0, p.bt) - 0.22) / 0.4) : ps0 === "sprinkle" ? 1.06 * sm01(Math.max(0, p.bt) / 0.22) : 0; g0.userData.pour = ps0 === "sprinkle" && p.bt > 0.2;   // mirar por debajo: le da la vuelta
       g0.userData.writing = ps0 === "write"; g0.userData.both = TWO_HANDS.has(p.prop!) && (CARRY_IDLE.has(ps0 ?? "") || ps0 === "give") ? (ps0 === "give" ? 2 : 1) : 0; g0.userData.onTable = ps0 === "grab" && p.gap === undefined && !g0.userData.behind;   // con alguien al lado no lo coge del suelo: se lo quita (Gestures.DUO.grab)
@@ -5829,7 +5831,18 @@ function buildDrop(k: Kit, kind: string, X: number, Z: number, seed: number) {
     else if (kind === "drumsticks") { m = k.group(x, y, z, g); k.ball(0.1, 0xa85a22, 0, 0, 0, m as THREE.Group).scale.set(1, 1.4, 1); k.cyl(0.025, 0.025, 0.14, 0xf4ead8, 0, 0.17, 0, m as THREE.Group, 8); k.ball(0.035, 0xf4ead8, 0, 0.25, 0, m as THREE.Group); }
     else m = k.box(0.42, 0.34, 0.42, 0xc8955a, x, y, z, 0.03, g);   // cajas de cartón
     m.rotation.set(r(i + 5) * 3, r(i + 7) * 3, r(i + 9) * 3);
+    if (kind === "balls") m.userData.shape = "ball"; else if (kind === "cans" || kind === "tp" || kind === "samples") m.userData.shape = "cyl";
+    // LE CAE ENCIMA (27-12-2026, F-04): tres de ellos, uno detrás de otro, le dan en la cabeza y salen rebotados; antes todo caía a los lados y nada le tocaba
+    if (i < 3 && has("cel_look") && kind !== "money") m.position.set(X + (r(i + 80) - 0.5) * 0.24, 3.3 + 1.5 * i, Z - 0.1 - 0.08 * r(i + 81));
     objs.push(m);
+  }
+  if (kind === "money" && has("cel_look")) {   // los billetes planean (Contact.flutter): bajan despacio de lado a lado y se posan planos
+    const at = objs.map((m) => m.position.clone()); objs.forEach((m, i) => { at[i].y = 2.2 + 0.42 * i; if (i % 2 === 0) at[i].y = 1.9 + 0.3 * i; });
+    return { g, step: Object.assign((t: number) => objs.forEach((m, i) => { const f = flutter(i, seed, at[i].y, t + 0.5); m.position.set(at[i].x + f.x, f.y, at[i].z + f.z); m.rotation.set(f.rx, f.ry, f.rz); }), { hits: [] as number[] }) };
+  }
+  if (has("cel_look")) {   // nada de lo que rebota en él puede acabar delante: se repite la caída con otro giro hasta que no pase
+    for (let k2 = 0; k2 < 5; k2++) { const st = objs.map((m) => [m.position.clone(), m.quaternion.clone()] as const), stp = physicsDrop(objs, { seconds: 3, start: 0, restitution: kind === "balls" ? 0.7 : 0.35, friction: 0.6, spin: 5, seed: seed + k2 * 13, person: { X, Z } });
+      stp(3); const bad = objs.some((m) => m.position.z > Z + 0.12 && Math.abs(m.position.x - X) < 0.55); if (!bad || k2 === 4) return { g, step: stp }; objs.forEach((m, i) => { m.position.copy(st[i][0]); m.quaternion.copy(st[i][1]); }); }
   }
   const step = physicsDrop(objs, { seconds: 3, start: 0, restitution: kind === "balls" ? 0.7 : 0.35, friction: 0.6, spin: 5, seed });
   return { g, step };
@@ -6145,6 +6158,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ marks, phone, titleRows = 2, clean
     }
     // con toda la ropa puesta mide más de dos metros de ancho: quien va con él se aparta lo que ocupa la bola (25-12-2026: la abuela y la azafata quedaban metidas detrás)
     if (w1 && w2 && (person?.ride === "clothes_big" || person?.ride === "clothes_belt") && !stOn && !insert) { const sg = Math.sign(w2.X - w1.X) || 1, lack = ((who2 ?? "") in PETS ? 1.35 : 1.5) - Math.abs(w2.X - w1.X); if (lack > 0) { w1 = { X: w1.X - sg * lack * 0.35, Z: w1.Z }; w2 = { X: w2.X + sg * lack * 0.65, Z: w2.Z }; } }
+    if (w1 && w2 && hero && mate && !insert && !stOn && (hero.pose === "throw" || (hero.pose === "kick" && hero.prop))) { const sg = Math.sign(w2.X - w1.X) || 1, lack = AIM_GAP - Math.abs(w2.X - w1.X); if (lack > 0) { w1 = { X: w1.X - sg * lack * 0.5, Z: w1.Z }; w2 = { X: w2.X + sg * lack * 0.5, Z: w2.Z }; } }   // para tirarle algo se aparta (F-03)
     if (w1 && w2 && hero && mate) { const g = Math.min(1.25, Math.abs(w2.X - w1.X)); hero = { ...hero, gap: g, sh: e2?.root.userData.shY as number | undefined }; mate = { ...mate, gap: g, sh: e3?.root.userData.shY as number | undefined };   // Gestures.DUO: las manos van a donde está el otro
       { const sep0 = Math.abs(w2.X - w1.X), u = hero.pose === "shove" ? hero.bt - SHOVE_AT : hero.pose === "punch" ? hero.bt - JAB_T0 : hero.pose === "throw" ? hero.bt - throwHit(Math.max(0, sep0 - 0.54)) : hero.pose === "kick" && hero.prop ? hero.bt - kickHit(sep0) : -1; if (u > 0 && !insert && (who2 ?? "") in PETS === false) { const X = w2.X + (Math.sign(w2.X - w1.X) || 1) * knockSlide(hero.pose, u); w2 = { X: roomT ? Math.min(roomT.hx - 0.6, Math.max(-roomT.hx + 0.6, X)) : X, Z: w2.Z }; } } }   // el golpe lo echa hacia atrás (Contact.knockSlide)
     BEAT.close = 1;
@@ -6222,6 +6236,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ marks, phone, titleRows = 2, clean
       const moving = hero.pose === "walk" || hero.pose === "run";
       // en un vehículo las piernas no andan: se mueve el vehículo (y queda de 3/4 para que se lea)
       const released = hero.pose === "throw" && hero.bt >= THROW_AT;   // lanzar: coge impulso y suelta; luego el brazo queda estirado
+      { const dk = dropSet && drop && !insert ? lastHit(dropSet.step.hits, drop.bt) : -1; if (dk >= 0 && dk < 0.6 && hero.knock === undefined) hero = { ...hero, knock: dk }; }   // cada cosa que le da en la cabeza se la sacude (F-04)
       const kicking = hero.pose === "kick" && !!hero.prop && !insert && !hero.ride;   // chuta lo que lleva: está en el suelo, no en la mano (Contact.ts, 27-12-2026)
       const thr0 = kicking ? { ...hero, prop: undefined, low: true } : hero.pose === "throw" ? { ...hero, pose: released && !has("cel_look") ? "point" : "throw", prop: released ? undefined : hero.prop } : hero;   // 25-12-2026: sigue en `throw` (Gestures.WHOLE.throw): el brazo acaba cruzado y mira a dónde ha ido
       // DAR ES ENTREGAR (30 mejoras, n.º 4): si le da algo a quien tiene al lado y el otro no lleva nada, a los GIVE_AT s el objeto pasa a la
@@ -6275,7 +6290,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ marks, phone, titleRows = 2, clean
       speed?.update(!insert && (!ride || !!ride.push) && hero.pose === "run", w1.X, w1.Z, hero.heading ?? Math.PI / 2, hero.bt, t);
       const pu = hero.poof ?? (stS && stS.def === STAGES.powerup && stS.step.n === "transform" ? stS.sbt : -1);
       poof.update(!insert && pu >= 0, w1.X, w1.Z, pu);
-      smashObj?.update(!insert, w1.X + (hero.fx > 0.5 ? -0.85 : 0.85), w1.Z - 0.1, bt);
+      smashObj?.update(!insert, w1.X + (hero.fx > 0.5 ? -1 : 1) * (has("cel_look") ? 0.68 : 0.85), w1.Z - 0.1, bt);   // más cerca: la mesita salía cortada por el borde (F-06)
       if (tvObj) { tvObj.visible = !insert; const far = has("cel_look") ? 0.9 : 1.1; if (has("cel_look")) tvObj.scale.setScalar(0.94); tvObj.position.set(w1.X + (hero.fx > 0.5 ? -far : far) * (smashObj ? -1 : 1), 0, w1.Z - (has("cel_look") ? 0.72 : 0.4)); tvObj.rotation.y = (hero.fx > 0.5 ? 1 : -1) * (smashObj ? -0.35 : 0.35); }
       setTakeNear(!!person2);
       takePass(e3.root, hero.take, hero.bt, t);   // reacciones extremas y aplastado
