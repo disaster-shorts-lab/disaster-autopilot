@@ -659,5 +659,8 @@
  "replica_of": "2026-12-25-just-nod-01-en",
  "loop": true,
  "prueba": true,
- "lane": "test"
+ "lane": "test",
+ "nets": [
+  "instagram"
+ ]
 }

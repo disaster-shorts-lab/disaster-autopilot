@@ -1,41 +1,41 @@
 {
- "date": "2026-12-27",
- "launched": "2026-12-27T12:28 a mano",
+ "date": "2026-12-28",
+ "launched": "2026-12-27T15:20:00+00:00",
  "items": [
   {
-   "episode": "episodes/2026-12-27-midwest-goodbye-01-en.json",
+   "episode": "episodes/2026-12-28-click-agree-01-en.json",
    "slot": "14:00",
-   "sha": "46d4877a565a0912cd7d848596956a2f8224b296",
+   "sha": "",
    "key": "pruebas"
   },
   {
-   "episode": "episodes/2026-12-27-one-trip-01-en.json",
+   "episode": "episodes/2026-12-28-dad-asleep-tv-01-en.json",
    "slot": "16:00",
-   "sha": "46d4877a565a0912cd7d848596956a2f8224b296",
+   "sha": "",
    "key": "pruebas"
   },
   {
-   "episode": "episodes/2026-12-27-parallel-parking-01-en.json",
+   "episode": "episodes/2026-12-28-grandma-never-full-01-en.json",
    "slot": "18:00",
-   "sha": "46d4877a565a0912cd7d848596956a2f8224b296",
+   "sha": "",
    "key": "pruebas"
   },
   {
-   "episode": "episodes/2026-12-27-the-cookout-01-en.json",
+   "episode": "episodes/2026-12-28-mechanical-bull-01-en.json",
    "slot": "19:00",
-   "sha": "46d4877a565a0912cd7d848596956a2f8224b296",
+   "sha": "",
    "key": ""
   },
   {
-   "episode": "episodes/2026-12-27-the-roommate-girlfriend-01-en.json",
+   "episode": "episodes/2026-12-28-wrong-car-01-en.json",
    "slot": "21:30",
-   "sha": "46d4877a565a0912cd7d848596956a2f8224b296",
+   "sha": "",
    "key": ""
   },
   {
-   "episode": "episodes/2026-12-27-the-quarter-01-en.json",
+   "episode": "episodes/2026-12-28-called-in-sick-01-en.json",
    "slot": "00:00",
-   "sha": "46d4877a565a0912cd7d848596956a2f8224b296",
+   "sha": "",
    "key": ""
   }
  ]

@@ -375,6 +375,8 @@ def check_release(ep: dict, rel: dict) -> list[str]:
         errs.append("exp.title number: el título lleva una cifra")
     if ts == "i_statement" and (t.endswith("?") or not re.search(r"\b(i|me|my|i'm)\b", t.lower())):
         errs.append("exp.title i_statement: frase en primera persona (I/Me/My), sin pregunta")
+    if ts == "everyone" and (t.endswith("?") or not re.search(r"\b(every|everyone|your|you're)\b", t.lower())):
+        errs.append("exp.title everyone: alguien que todo el mundo tiene (every, your), sin pregunta")
     return errs
 
 

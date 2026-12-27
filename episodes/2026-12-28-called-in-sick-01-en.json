@@ -203,7 +203,7 @@
         "mood": "neutral"
        }
       ],
-      "on": "nurse",
+      "on": "You",
       "bg": "toon_shnurse",
       "insert": "plano",
       "nudge": false,
@@ -495,7 +495,7 @@
         "mood": "neutral"
        }
       ],
-      "on": "flip-flops",
+      "on": "In",
       "bg": "toon_shflops",
       "insert": "plano",
       "nudge": false,
