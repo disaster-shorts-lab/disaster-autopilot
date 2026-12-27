@@ -1,0 +1,68 @@
+{
+ "episode_id": "2026-12-28-mechanical-bull-01-en",
+ "title": "POV: You Bet You Could Ride The Mechanical Bull",
+ "format": "humor",
+ "exp": {
+  "format": "spiral"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "You're so drunk you bet you can ride the bull."
+  },
+  {
+   "id": "s2",
+   "narration": "Eight seconds. That's the bet. You put one hand up. You keep your beer in the other."
+  },
+  {
+   "id": "s3",
+   "narration": "The bull goes left. It goes right. It goes through the wall."
+  },
+  {
+   "id": "s4",
+   "narration": "Now you're in a parade. You weren't in the parade. You wave. You win the parade."
+  },
+  {
+   "id": "s5",
+   "narration": "You go through a car wash. Now it's a very fluffy bull."
+  },
+  {
+   "id": "s6",
+   "narration": "You ride into a real rodeo. A real bull looks at yours. He fixes his hair. He brings flowers."
+  },
+  {
+   "id": "s7",
+   "narration": "You jump the Grand Canyon. In slow motion. You take a sip."
+  },
+  {
+   "id": "s8",
+   "narration": "You go right past your mom's house. She's watering the plants. She waves. She's not even surprised."
+  },
+  {
+   "id": "s9",
+   "narration": "It gets dark. It gets light. It gets dark. You're still on."
+  },
+  {
+   "id": "s10",
+   "narration": "Finally, the bull walks back into the bar, and it stops. You didn't spill a drop. You say, three days! Beat that!"
+  },
+  {
+   "id": "s11",
+   "narration": "The bartender holds up the plug. She says, sir, I haven't turned it on yet.",
+   "says": [
+    {
+     "who": "cashier",
+     "text": "sir, I haven't turned it on yet."
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "narration": "Everybody looks at the bull. The bull looks at the ceiling."
+  },
+  {
+   "id": "s13",
+   "narration": "So she plugs it in. One second. You're on the roof. You yell, again! Because"
+  }
+ ]
+}
