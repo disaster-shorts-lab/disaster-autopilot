@@ -2777,6 +2777,32 @@
       "note": "Producción automática (GitHub) 14:00. QA superado (45.6 s, -14.2 LUFS); redes: instagram ok (buffer)",
       "lane": "test",
       "prueba": true
+    },
+    {
+      "id": "2026-12-28-dad-asleep-tv-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 52132551859,
+      "render": {
+        "qa": "passed",
+        "duration_s": 51.83,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 70.0
+      },
+      "scheduled_at": "2026-12-28T16:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram"
+        ],
+        "youtube_via": null,
+        "due_at": "2026-12-28T14:58:14.000Z",
+        "publish_run": 52132551859
+      },
+      "note": "Producción automática (GitHub) 16:00. QA superado (51.83 s, -14.1 LUFS); redes: instagram ok (buffer)",
+      "lane": "test",
+      "prueba": true
     }
   ],
   "series_pending": []
