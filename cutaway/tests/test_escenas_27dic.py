@@ -150,4 +150,4 @@ const go = (own) => { const c = cam(), m = c.projectionMatrix.elements.slice(), 
 const r = { free: go([]), both: go([[0.2, 0.94], [-0.93, -0.5]]), near: go([[-0.4, 0], [0.1, 0.4]]) }; FR.setClean(false); console.log(JSON.stringify(r));""", EXTRA + ' export * as FR from "./Framing";' if '"./Framing"' not in EXTRA else EXTRA)
     assert d["free"]["z"] > 1.1 and d["near"]["z"] > 1.1 and 0.98 < d["both"]["z"] < 1.04, d
     assert abs(d["both"]["l"]) < 0.96 and abs(d["both"]["r"]) < 0.96, d
-    t = src("Toon3D.tsx"); assert "if (trav) { const me: [number, number][] = [];" in t and "own.length = 0; own.push(...me);" in t
+    t = src("Toon3D.tsx"); assert "if (trav) { const me: [number, number][] = [], shoves = " in t and "own.length = 0; own.push(...me);" in t
