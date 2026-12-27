@@ -483,3 +483,6 @@ vídeo por bueno, repasar la lista entera.
 | 27-12 | El ensayo daba por saltos de cámara los cortes pedidos en una palabra | La fila lleva el número de corte (`k`) y no se cuenta |
 | 27-12 | El casco salía ya puesto antes de decir «helmet» | Un sombrero de un paso posterior de `seq` cae en la cabeza en su palabra (`hatNew`) |
 | 27-12 | El periódico con agujeros dejaba ver la cara entera a través del papel | Lo pintado no tapa la tinta: detrás, una pieza maciza con los mismos agujeros (`spy_paper`) |
+| 27-12 | El rótulo de las noticias («DOCTOR OF THE YEAR») les tapaba la boca a los dos durante tres segundos en «Called in sick» | `Framing.chinsFree`: un letrero suelto baja hasta la barbilla, una vez por plano; `news_bar` en una sola barra; aviso del ensayo (`veils`); `test_caras_enteras_27dic.py` |
+| 27-12 | En los planos con la cámara a mano, gente con media cara fuera por el borde: 131 veces en 19 vídeos, muchas el protagonista | `Framing.handFaces`: junta a los sueltos, corre y abre el cuadro lo justo, una vez por plano; el ensayo mide ya a esos actores |
+| 27-12 | Letras chupadas en los carteles con texto largo («THE THIRSTY BULL» a la mitad de su ancho) | `Hd.ts` (`leanOf`): se reparte entre estrechar y encoger |

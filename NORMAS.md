@@ -978,3 +978,19 @@ Antes de enseñar una vista previa, tira de 2–3 fotogramas por segundo de TODO
 - **La misma habitación, igual en todos los planos**: mismo color, mismas fotos y mismas ventanas.
 - Las piezas que reciben `y` lo cuentan UNA vez: `own` ya sube el grupo (`test_segunda_vuelta_28dic`).
 - **Nada va a render hasta que Luis ha visto las vistas previas** (27-12, 19:28). Lo que falte por grabar se deja en el lote con `"espera": true`: se graba la voz y no se lanza.
+
+## 38. Planos puestos a mano: caras enteras, bocas a la vista y letras sin aplastar (27-12-2026, noche, visto en los vídeos del 28 ya terminados; automático)
+- **Nadie con media cara por el borde** (`Framing.handFaces`). Con `insert: "plano"` no lo miraba nadie: en 19 vídeos había 131 caras partidas, muchas del protagonista. Ahora, una vez por plano y mirando siete momentos: los que están de pie y
+  sueltos se juntan un poco (como mucho medio radio de cabeza, unos 35 cm), el cuadro se corre (hasta 0,28 de media pantalla) y, si aún falta, se abre (hasta 1,18). Nadie que cupiera sale peor, ningún letrero entero se corta, y al abrir
+  los pies no se mueven de su sitio (no aparece más suelo). Es igual de principio a fin del plano; con `cuts`, cada trozo se encuadra por su cuenta. No toca a quien cruza (`go`, `gox`) ni a quien asoma a propósito menos
+  de media cara, y a nadie se le junta si con eso tapa otra cara o un cartel (`Sight.ts`).
+- **`"fixed": true`** en un actor lo deja clavado donde se puso. Clavados ya van: sentado, de rodillas, tumbado, tirando o empujando, abrazando, con `pair`, `load`, `turn` o girado. Lo que un actor lleva puesto como pieza aparte (unas chanclas,
+  una pegatina) se mueve con él si está a menos de 30 cm y mide menos de 90.
+- **Aun así, al componer:** en vertical caben dos cabezas a 5,5 m y tres a 6,5 si van a 0,7 m una de otra (a 1 m, no caben). El ensayo avisa de las caras que sigan cortadas (`cara de hero cortada`): eso se arregla en el sitio.
+- **Ningún rótulo delante de una boca** (`Framing.chinsFree`). Un letrero suelto y plano (`news_bar`, una tarjeta) que quede entre la cámara y una cara baja hasta la barbilla y, si no cabe encima del subtítulo, encoge.
+  `news_bar` es una sola barra con LIVE a la izquierda y el titular en dos renglones.
+- **Nada del sitio delante de la boca del protagonista** más de un segundo cuando su cara es el chiste (la vela de la tarta mientras sonreía, 27-12): el ensayo lo avisa (`le tapa la boca al protagonista`). La cosa va a un lado o más baja.
+- **Las letras no se aplastan** (`Hd.ts`): un texto que no cabe a lo ancho ya no se estrecha hasta la mitad; se reparte entre estrecharlo (como mucho una cuarta parte) y hacerlo más pequeño. Vale para todo lo que se pinta con `fillText`.
+  Si un cartel importa, texto corto o en dos renglones.
+- **El ensayo ya mide a los actores de los planos a mano** (antes solo a los del carril normal): caras cortadas, cuerpos metidos en muebles y bocas tapadas. `node tools/fotos.mjs lista.json salida/` saca de una vez los fotogramas que se le pidan
+  de muchos vídeos.
