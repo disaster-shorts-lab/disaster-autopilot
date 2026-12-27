@@ -784,6 +784,15 @@ hace el motor en cada vídeo; al escribir un guion solo cambian los dos primeros
 - **Un beso es un beso:** en la boda (`stages.json`, `at` del paso: quién cambia de sitio en ese momento) la novia se pega a él y se abrazan los dos con los ojos cerrados. Con algo en la mano, el susto no se
   hace llevándose las manos a la cara (el micro acababa en el ojo).
 - **Cada suelo con su color:** 42 sitios (casino, plató, karaoke, almacén…) lo tenían blanco por error. Y en una sala de paredes oscuras, el techo es oscuro.
+- **El grupo, entero** (`Crowd3D`, 27-12): a cada uno del grupo (`"crowd": "stare:8"`) se le busca sitio con la misma cámara del plano y con la cabeza entera dentro del cuadro; quien no cabe no sale. `lineup` (la
+  rueda) es de tres: él y uno a cada lado, y el cuadro se abre hasta ellos. `lift` (en volandas) lo lleva la gente en sus manos, tumbado a lo ancho y de cara al público. A la mesa siguen todos los que se ven, también a
+  quien él tapa a medias. Lo que cuelga del techo y lo de delante esquivan también al grupo.
+- **La ropa, limpia** (`Suits`, `Hats`, `Hair`): debajo de un traje, una bata o una chaqueta de oficio no se dibuja la ropa de calle, los botones van en la tela y el bajo es del color de la prenda. Con un gorro
+  puesto no asoma nada: ni moño, ni orejas, ni la gorra de antes, y la visera queda por encima de los ojos. Las piezas pequeñas (botones, tiradores) no se hacen sombra a sí mismas.
+- **Un cristal son sus reflejos, no un velo:** el casco, el parabrisas, la burbuja o el mostrador llevan un borde y un par de brillos nítidos. Un velo del 12 % ya deja gris la cara de detrás.
+- **Lo que monta o empuja, entero** (`Framing`): el coche, la moto, el carro o el cochecito caben en el cuadro también cuando anda, y si anda hacia algo que se nombra, caben los dos.
+- **Las reacciones exageradas, dibujadas:** la boca que se cae (`jaw_drop`) tiene sus dos filas de dientes, su lengua y su mentón del color de su barba, su piel o su hocico, y las manos bajan de la cara. En primera
+  persona, la mano que no hace nada no sale, y andando se ven los puños.
 - **Para programar:** todo lo de esta sección va con `has("clean_frame")`. Lo que depende de la escena (`setClean`, ángulo, plano ancho) se
   pone al empezar a DIBUJARLA (`mine()`), no solo al montarla: en una transición hay dos a la vez. Una pieza del sitio que se vaya a correr tiene que fundirse
   con su propio grupo (`mergeStatic`). Una pieza que se vaya a

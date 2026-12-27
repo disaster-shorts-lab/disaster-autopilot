@@ -427,3 +427,12 @@ vídeo por bueno, repasar la lista entera.
 | 27-12 | Por el vestido de la novia asomaban la camisa, la rodilla y el zapato, con su raya negra | Debajo del vestido no se dibuja nada y la cintura va por fuera de la camisa (`StageCast`, prueba por rayos) |
 | 27-12 | La reportera asustada, con el micro en el ojo; la camarera, con la cara detrás de la tableta | El susto con algo en la mano es de cara, no de manos; la tableta y la camarera, más separadas |
 | 27-12 | En fiestas y conciertos, las caras marrones | El velo morado iba delante de la cámara y tapaba a todos: ahora se apaga el sitio y no la gente (`ClayDepth.dusk`) |
+| 27-12 | En los grupos, los de los lados con media cara fuera; en la rueda de reconocimiento, dos medias personas | Se colocaban con una cámara más abierta que la del plano. Ahora es la misma y la cabeza tiene que caber entera (`Crowd3D.whole`, `test_grupos_27dic.py`) |
+| 27-12 | En volandas, Earl flotando con las suelas hacia la cámara | Tumbado a lo ancho y apoyado en las manos de la gente (`surf`) |
+| 27-12 | Una maceta colgada le salía de la cabeza al sargento de la mesa | Lo que cuelga y lo de delante no contaban con el grupo: ahora sí |
+| 27-12 | Debajo del traje de astronauta y de la chaqueta de cocinero, rayas rotas; los botones, flotando a un palmo de la barriga del mapache | La ropa de calle pintada de blanco dejaba sus líneas: debajo de un traje no se dibuja, y el botón va donde toca el rayo en la tela que se ve (`Suits`, `test_ropa_27dic.py`) |
+| 27-12 | El moño por encima del sombrero, las orejas del mapache atravesando el gorro, la gorra de policía debajo de otra | Con gorro puesto se quita lo que asomaría (`hatPass`), y vuelve al quitárselo |
+| 27-12 | La cara gris dentro del casco y del coche | La mezcla es lineal: un velo del 12 % se come los negros. Un cristal son sus reflejos (0,02 de velo como mucho) |
+| 27-12 | Andando hacia algo, Rocco con la cara cortada; la moto y el carro, sin la punta | Quien anda, lo que monta y aquello hacia lo que va son del cuadro (`openFrame`, `shoves`, `riding`) |
+| 27-12 | «Se le cae la mandíbula» era una bola negra delante de la barba, con los dedos dentro | Boca con dientes, lengua y mentón de su color; con la boca así, los brazos bajan (`takeRig`, `NEAR_FACE`) |
+| 27-12 | En primera persona, una mano muerta colgando al lado del móvil | La que no hace nada sale del cuadro |
