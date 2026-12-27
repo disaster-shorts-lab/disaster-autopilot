@@ -1,0 +1,27 @@
+{
+  "episode_id": "2026-12-28-mechanical-bull-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b313cad3e18cd5004c28605",
+      "cover_s": 2.5
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b313cad099bea9d03183620",
+      "cover_s": 2.5
+    },
+    "youtube": {
+      "ok": true,
+      "via": "direct",
+      "post_id": "EGZrmdv7T-M",
+      "url": "https://youtube.com/shorts/EGZrmdv7T-M",
+      "privacy": "private"
+    }
+  },
+  "due_at": "2026-12-28T17:57:25.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798388906/mayday/episodes/2026-12-28-mechanical-bull-01-en/c173ef3f0bf4eb647481.mp4"
+}
