@@ -830,5 +830,9 @@ la cocina y no saber a qué, y contestar «igualmente» al camarero. Todos con l
   (`aisle_wall`), fila de avión o de cine (`seat_row`), torre Eiffel de día (`eiffel_tower`), quesería, conversación en un móvil enorme (`chat_phone`), habitación que se inunda (`flood_water`, `lv` = altura del
   agua), cocina con el fregadero que rebosa (`flood_kitchen`), dentro de la nevera (`fridge_pov`), pez que se encoge de aletas (`gold_fish`), lancha, sofá que flota, casa llena de agua, cabina vacía
   (`empty_cockpit`), puertas con CLOSED, ciudad ardiendo a lo lejos y carretera a toda velocidad. Letras de golpe: `wave_words` con `"row": true`.
+- **La segunda mirada:** antes de mandar una vista previa se saca una hoja del vídeo entero (un fotograma cada 0,7 s) y se pregunta plano a plano: ¿se sabe qué es cada cosa en un segundo? (la puerta del avión era un
+  panel gris; el vaso, un bote negro), ¿a quién recuerda este personaje? (nada de Mario), ¿sale alguien donde aún no toca?, ¿hay media cara en el borde?, ¿se lee el cartel entero hasta el final del plano? Lo que se
+  corrige después de dibujarla se vuelve a dibujar solo en esos fotogramas (`remotion render --frames=a-b`) y se cose en su sitio.
+- **Vaso de agua en la mano:** `prop: "glass_water"` (`cup` es el vaso rojo de fiesta). **Libro negro** (Biblia, entierro): `black_book`. **Cartel del pasillo** más bajo: `"sy": 3.0` en `aisle_wall`.
 - **Para programar una pieza de estas:** `own()` ya coloca el grupo a su altura `y`: dentro no se vuelve a usar `o.y` (el agua y lo que flota salían al doble de altura); otra altura, otro nombre (`lv`, `up`, `by`).
   Los colores llegan en número: para el lienzo, `css(o.fg, "#1d1d22")`. En `cut`, el tercer valor de cada punto es el redondeo de la esquina, no la z. Un torno con pocos puntos se abomba: paredes rectas, 9 puntos.
