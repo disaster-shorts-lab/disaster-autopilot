@@ -1,0 +1,27 @@
+{
+  "episode_id": "2026-12-27-the-cookout-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b310862d03096894380c703",
+      "cover_s": 0.5
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b310863cd21efd2628ce9f5",
+      "cover_s": 0.5
+    },
+    "youtube": {
+      "ok": true,
+      "via": "direct",
+      "post_id": "u9rxqy8L13k",
+      "url": "https://youtube.com/shorts/u9rxqy8L13k",
+      "privacy": "private"
+    }
+  },
+  "due_at": "2026-12-27T17:57:18.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798375520/mayday/episodes/2026-12-27-the-cookout-01-en/06577b8911a95d1fea6c.mp4"
+}
