@@ -1,0 +1,118 @@
+{
+  "episode_id": "2026-12-28-mechanical-bull-01-en",
+  "title": "POV: You Bet You Could Ride The Mechanical Bull",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 1.0,
+  "duration_s": 67.6,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 3.4
+    },
+    {
+      "id": "s2",
+      "start_s": 3.4,
+      "seconds": 5.17
+    },
+    {
+      "id": "s3",
+      "start_s": 8.57,
+      "seconds": 4.57
+    },
+    {
+      "id": "s4",
+      "start_s": 13.13,
+      "seconds": 5.5
+    },
+    {
+      "id": "s5",
+      "start_s": 18.63,
+      "seconds": 3.17
+    },
+    {
+      "id": "s6",
+      "start_s": 21.8,
+      "seconds": 7.17
+    },
+    {
+      "id": "s7",
+      "start_s": 28.97,
+      "seconds": 4.03
+    },
+    {
+      "id": "s8",
+      "start_s": 33.0,
+      "seconds": 6.07
+    },
+    {
+      "id": "s9",
+      "start_s": 39.07,
+      "seconds": 4.87
+    },
+    {
+      "id": "s10",
+      "start_s": 43.93,
+      "seconds": 9.17
+    },
+    {
+      "id": "s11",
+      "start_s": 53.1,
+      "seconds": 4.53
+    },
+    {
+      "id": "s12",
+      "start_s": 57.63,
+      "seconds": 3.33
+    },
+    {
+      "id": "s13",
+      "start_s": 60.97,
+      "seconds": 6.63
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 2.5,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [
+      "movimiento: cortes secos = 15 (objetivo <= 12)",
+      "color: quemado % 29 (bien: 0–24) de 19.0 a 20.0 s"
+    ],
+    "motion": {
+      "any_moving_pct": 96.4,
+      "local_moving_pct": 93.9,
+      "dead_pct": 3.6,
+      "longest_dead_s": 0.57,
+      "moving_area_pct": 18.5,
+      "composition_change_s": 1.88,
+      "hard_cuts": 15
+    },
+    "color": {
+      "claridad": 60.7,
+      "contraste": 20.3,
+      "negro %": 0.6,
+      "quemado %": 1.7,
+      "color": 29.0,
+      "sombra": 17.3
+    },
+    "duration_s": 67.6,
+    "lufs": -14.0,
+    "size_mb": 55.1,
+    "flashes": [],
+    "redrawn": []
+  },
+  "commit": "a5c320dbec2a7acf55f17300be94c7c1170360b2",
+  "audio_sync": {
+    "cuts": 12,
+    "on_beat_pct": 100.0,
+    "median_offset_ms": 36
+  }
+}

@@ -1,0 +1,21 @@
+{"ts": "2026-12-27T15:48:32", "event": "episode_valid", "episode": "2026-12-28-mechanical-bull-01-en", "scenes": 13, "words": 190}
+{"ts": "2026-12-27T15:48:32", "event": "voice_done", "engine": "gemini-3.8-flash-tts", "reused": true}
+{"ts": "2026-12-27T15:48:33", "event": "voice_pauses", "before_s": 71.84, "after_s": 56.71, "removed_s": 15.13, "longest_gap_s": 0.46}
+{"ts": "2026-12-27T15:48:33", "event": "voice_paced", "raw_s": 71.84, "tight_s": 56.71, "tempo": 1.0, "wps": 3.35}
+{"ts": "2026-12-27T15:48:33", "event": "voice_models_available", "models": ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]}
+{"ts": "2026-12-27T15:49:04", "event": "voice_take", "who": "main", "lines": 2, "match": 0.995, "ok": true}
+{"ts": "2026-12-27T15:49:07", "event": "voice_dialogue", "turns": 3, "voices": {"cashier": "Despina"}, "secondary_voice": "Iapetus"}
+{"ts": "2026-12-27T15:49:07", "event": "voice_pauses", "before_s": 93.49, "after_s": 68.23, "removed_s": 25.26, "longest_gap_s": 0.46}
+{"ts": "2026-12-27T15:49:07", "event": "voice_paced", "raw_s": 93.49, "tight_s": 68.23, "tempo": 1.023, "wps": 2.85}
+{"ts": "2026-12-27T15:49:07", "event": "voice_calmed", "before": 3.35, "after": 2.85}
+{"ts": "2026-12-27T15:49:11", "event": "subtitles_forced", "match": 1.0, "words": 190}
+{"ts": "2026-12-27T15:49:11", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-27T15:49:11", "event": "timeline", "method": "forced", "duration_s": 67.6, "cuts": [3.4, 8.57, 13.13, 18.63, 21.8, 28.97, 33.0, 39.07, 43.93, 53.1, 57.63, 60.97]}
+{"ts": "2026-12-27T15:49:12", "event": "mouth", "shapes": 14, "accents": 69}
+{"ts": "2026-12-27T15:49:15", "event": "comedy_music", "ok": true, "tunes": [[0.0, "carrera"], [13.13, "heroe"], [18.63, "carrera"]], "stings": []}
+{"ts": "2026-12-27T15:49:15", "event": "sfx_done", "cam_sfx": true, "punch_sfx": false}
+{"ts": "2026-12-27T16:17:22", "event": "parts_joined", "parts": 4, "redone": [], "ok": true, "seconds": 0.8}
+{"ts": "2026-12-27T16:20:17", "event": "rehearsal", "seconds": 175.2, "jumps": 0, "bodies": 0, "pops": 0, "still_pct": 16.4}
+{"ts": "2026-12-27T16:22:53", "event": "repair", "checked": 20, "fixed": [], "seconds": 330.8}
+{"ts": "2026-12-27T16:23:33", "event": "mixdown", "master_lufs": -14.0, "clear": {"words": 189, "covered": 8, "worst_db": 0.8, "now_db": 6.9}, "far": [], "echo": ["slap", "small"]}
+{"ts": "2026-12-27T16:27:22", "event": "qa", "passed": true, "problems": [], "warnings": ["movimiento: cortes secos = 15 (objetivo <= 12)", "color: quemado % 29 (bien: 0–24) de 19.0 a 20.0 s"], "motion": {"any_moving_pct": 96.4, "local_moving_pct": 93.9, "dead_pct": 3.6, "longest_dead_s": 0.57, "moving_area_pct": 18.5, "composition_change_s": 1.88, "hard_cuts": 15}, "color": {"claridad": 60.7, "contraste": 20.3, "negro %": 0.6, "quemado %": 1.7, "color": 29.0, "sombra": 17.3}, "duration_s": 67.6, "lufs": -14.0, "size_mb": 55.1, "flashes": [], "redrawn": []}
