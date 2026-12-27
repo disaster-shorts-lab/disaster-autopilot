@@ -1,0 +1,26 @@
+{
+  "episode_id": "2026-12-27-the-quarter-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b310513bdeb193644b1d80f",
+      "cover_s": 1.25
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b310514d0309689437f95b4",
+      "cover_s": 1.25
+    },
+    "youtube": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b3105157b4f623d926a375f",
+      "cover_s": 1.25
+    }
+  },
+  "due_at": "2026-12-27T22:58:32.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798374634/mayday/episodes/2026-12-27-the-quarter-01-en/25eeb68c37b3dafdd330.mp4"
+}
