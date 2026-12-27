@@ -912,6 +912,10 @@ Sale solo; no hay que escribir nada nuevo en el guion. Las cuentas están en `Co
   En un sitio con la cámara puesta a mano, quien hace `open_door` va a 0,5–0,9 m del pomo de la puerta (`burst_door`, `door`, `front_porch`): la mano va sola hasta él y lo sigue. Más lejos no llega: la mano no toca nada.
 - **Cerrar una puerta**: `"door": "close"` con `"pose": "open_door"`: empieza entornada, la empuja con la mano en el pomo y da el portazo a los 0,8 s. Para «you close / shut / slam the door».
 - **Martillear** (`"pose": "hammer"`, solo en plano): sale un tocón con su tabla, y la cabeza del martillo da en el clavo se incline como se incline el cuerpo; tres golpes lo hunden y el siguiente clavo sale al lado. Con la cámara puesta a mano, pon tú lo que golpea en `Contact.BENCH` (62 cm a su lado, 60 cm delante, 76 cm de alto).
+- **Sentarse se ve** (automático): con `"pose": "sit"` y «you sit down / take a seat», empieza de pie, baja hasta la silla con los pies quietos y se queda sentado. Levantarse, igual: apoya las manos en las rodillas y la silla no se mueve.
+- **Escaleras** (automático): con `walk` o `run` y «up / down the stairs», «go upstairs / downstairs», sale una escalera y pisa cada peldaño, con su sonido; con `run`, deprisa. A mano, `"pose": "climb"`, o `"does": "stairs_up|stairs_down"` en la mascota. Con `path`, `ride` o un sitio que ya tiene escalera, no se pone.
+- **Coger de un mueble** (automático): `"pose": "grab"` con `prop`, sin nadie al lado, y «off / from the table, counter, desk…»: el objeto espera encima de una mesa o un mostrador y lo coge de ahí. A mano, `"does": "from_table|from_counter"`.
+- **Empujar a alguien**: después del empujón baja los brazos.
 - **Coche por dentro** (`car_side`): con `trays`, las fuentes van apiladas a un lado con su cinta escrita; sin ellas, café y palanca. Nada de bloques sin forma detrás del subtítulo.
 
 ## 35. Réplicas con un cambio, y las piezas de los doce vídeos del 28-12-2026 (27-12, Luis: «vídeos parecidos pero cambiando ciertos detalles, para ver si ha sido los vídeos o ha sido suerte»)
