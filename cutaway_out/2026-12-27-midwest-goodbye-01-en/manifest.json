@@ -1,0 +1,95 @@
+{
+  "episode_id": "2026-12-27-midwest-goodbye-01-en",
+  "title": "The Midwest Goodbye Takes 9 Hours",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.992,
+  "duration_s": 45.43,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 7.83
+    },
+    {
+      "id": "s2",
+      "start_s": 7.83,
+      "seconds": 3.53
+    },
+    {
+      "id": "s3",
+      "start_s": 11.37,
+      "seconds": 5.5
+    },
+    {
+      "id": "s4",
+      "start_s": 16.87,
+      "seconds": 3.6
+    },
+    {
+      "id": "s5",
+      "start_s": 20.47,
+      "seconds": 7.57
+    },
+    {
+      "id": "s6",
+      "start_s": 28.03,
+      "seconds": 3.4
+    },
+    {
+      "id": "s7",
+      "start_s": 31.43,
+      "seconds": 4.43
+    },
+    {
+      "id": "s8",
+      "start_s": 35.87,
+      "seconds": 7.03
+    },
+    {
+      "id": "s9",
+      "start_s": 42.9,
+      "seconds": 2.53
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 2.5,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 89.1,
+      "local_moving_pct": 89.1,
+      "dead_pct": 10.9,
+      "longest_dead_s": 0.57,
+      "moving_area_pct": 9.6,
+      "composition_change_s": 3.24,
+      "hard_cuts": 10
+    },
+    "color": {
+      "claridad": 56.5,
+      "contraste": 21.1,
+      "negro %": 0.3,
+      "quemado %": 1.3,
+      "color": 32.7,
+      "sombra": 20.8
+    },
+    "duration_s": 45.43,
+    "lufs": -14.1,
+    "size_mb": 25.5,
+    "flashes": [],
+    "redrawn": []
+  },
+  "commit": "46d4877a565a0912cd7d848596956a2f8224b296",
+  "audio_sync": {
+    "cuts": 8,
+    "on_beat_pct": 75.0,
+    "median_offset_ms": 57
+  }
+}
