@@ -894,5 +894,5 @@ Sale solo; no hay que escribir nada nuevo en el guion. Las cuentas están en `Co
 - **Romper** (`smash`) con `"pose": "punch"` y sin nadie al lado: le da de verdad con el puño, justo cuando se rompe.
 - **Dar** (`give`): cuando el otro ya lo tiene, retira la mano. **Tirar** (`pull`) los dos: agarrados de las manos.
 - **Puertas** (Luis: «que se vea cómo la mano contacta y tira»): `"door": "swing"` con `"pose": "open_door"` o andando hacia ella: se pone del lado del pomo, lo agarra, tira y la hoja se abre hacia la cámara; lo que estorbe delante de la puerta se quita.
-  En un sitio con la cámara puesta a mano, quien hace `open_door` va a 0,5–0,9 m del pomo de la puerta (`burst_door`, `door`, `front_porch`): la mano va sola hasta él y lo sigue. A más de 1,5 m la mano se queda en el aire.
+  En un sitio con la cámara puesta a mano, quien hace `open_door` va a 0,5–0,9 m del pomo de la puerta (`burst_door`, `door`, `front_porch`): la mano va sola hasta él y lo sigue. Más lejos no llega: la mano no toca nada.
 - **Coche por dentro** (`car_side`): con `trays`, las fuentes van apiladas a un lado con su cinta escrita; sin ellas, café y palanca. Nada de bloques sin forma detrás del subtítulo.
