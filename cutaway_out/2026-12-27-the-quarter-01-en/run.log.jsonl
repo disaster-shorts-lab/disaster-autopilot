@@ -1,0 +1,24 @@
+{"ts": "2026-12-27T11:32:43", "event": "episode_valid", "episode": "2026-12-27-the-quarter-01-en", "scenes": 15, "words": 178}
+{"ts": "2026-12-27T11:32:43", "event": "voice_models_available", "models": ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]}
+{"ts": "2026-12-27T11:33:20", "event": "voice_take", "who": "main", "lines": 8, "match": 0.979, "ok": true}
+{"ts": "2026-12-27T11:33:26", "event": "voice_take", "who": "grandma", "lines": 4, "match": 1.0, "ok": true}
+{"ts": "2026-12-27T11:33:32", "event": "voice_take", "who": "cop", "lines": 3, "match": 1.0, "ok": true}
+{"ts": "2026-12-27T11:33:39", "event": "voice_interactions_failed", "model": "gemini-3.8-flash-tts", "error": "Error code: 429 - {'error': {'message': 'Rate limit exceeded for model gemini-3.8-flash-tts (limit: 3 requests per minute on Free Tier). Please retry in 20s or upgrade your tier at https://aistudio.google.com/rate-limit.', 'code': 'too_many_requests'}}"}
+{"ts": "2026-12-27T11:33:43", "event": "voice_take", "who": "dad", "lines": 2, "match": 1.0, "ok": true}
+{"ts": "2026-12-27T11:33:43", "event": "voice_interactions_failed", "model": "gemini-3.8-flash-tts", "error": "Error code: 429 - {'error': {'message': 'Rate limit exceeded for model gemini-3.8-flash-tts (limit: 3 requests per minute on Free Tier). Please retry in 16s or upgrade your tier at https://aistudio.google.com/rate-limit.', 'code': 'too_many_requests'}}"}
+{"ts": "2026-12-27T11:33:46", "event": "voice_dialogue", "turns": 20, "voices": {"grandma": "Gacrux", "cop": "Alnilam", "doctor": "Kore", "boss": "Charon", "dad": "Algenib", "roo": "Zubenelgenubi"}, "secondary_voice": "Iapetus"}
+{"ts": "2026-12-27T11:33:46", "event": "voice_done", "engine": "gemini-3.8-flash-tts", "reused": false}
+{"ts": "2026-12-27T11:33:46", "event": "voice_pauses", "before_s": 104.57, "after_s": 69.43, "removed_s": 35.14, "longest_gap_s": 0.46}
+{"ts": "2026-12-27T11:33:47", "event": "voice_paced", "raw_s": 104.57, "tight_s": 69.43, "tempo": 1.1, "wps": 2.82}
+{"ts": "2026-12-27T11:33:53", "event": "subtitles_forced", "match": 0.972, "words": 178}
+{"ts": "2026-12-27T11:33:53", "event": "voice_acted", "duration_s": 64.86}
+{"ts": "2026-12-27T11:33:53", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-27T11:33:53", "event": "timeline", "method": "forced", "duration_s": 65.83, "cuts": [1.4, 6.83, 13.77, 22.37, 28.23, 31.2, 34.47, 38.63, 42.43, 46.97, 52.63, 56.9, 59.2, 61.17]}
+{"ts": "2026-12-27T11:33:53", "event": "mouth", "shapes": 14, "accents": 65}
+{"ts": "2026-12-27T11:33:55", "event": "comedy_music", "ok": true, "tunes": [[0.0, "golpe"], [42.43, "duelo"], [52.63, "heroe"], [56.9, "golpe"]], "stings": []}
+{"ts": "2026-12-27T11:33:59", "event": "sfx_done", "cam_sfx": true, "punch_sfx": false}
+{"ts": "2026-12-27T12:19:13", "event": "parts_joined", "parts": 4, "redone": [], "ok": true, "seconds": 1.7}
+{"ts": "2026-12-27T12:22:28", "event": "rehearsal", "seconds": 197.5, "jumps": 0, "bodies": 0, "pops": 0, "still_pct": 12.7}
+{"ts": "2026-12-27T12:24:42", "event": "repair", "checked": 20, "fixed": [], "seconds": 329.6}
+{"ts": "2026-12-27T12:25:09", "event": "mixdown", "master_lufs": -14.0, "clear": {"words": 177, "covered": 28, "worst_db": -0.5, "now_db": 6.8}, "far": [], "echo": []}
+{"ts": "2026-12-27T12:28:51", "event": "qa", "passed": true, "problems": [], "warnings": ["movimiento: cortes secos = 28 (objetivo <= 12)", "color: negro % 41 (bien: 0–34) de 28.0 a 29.0 s", "color: sombras grises de 20.0 a 21.0 s"], "motion": {"any_moving_pct": 92.1, "local_moving_pct": 91.9, "dead_pct": 7.9, "longest_dead_s": 0.43, "moving_area_pct": 21.2, "composition_change_s": 1.2, "hard_cuts": 28}, "color": {"claridad": 56.4, "contraste": 22.4, "negro %": 1.9, "quemado %": 1.2, "color": 25.6, "sombra": 17.0}, "duration_s": 65.83, "lufs": -14.0, "size_mb": 56.7, "flashes": [], "redrawn": []}
