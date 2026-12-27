@@ -1,0 +1,46 @@
+// FÍSICAS DE CONTACTO (27-12-2026, Luis: «las físicas de los vídeos, cómo contactan los objetos con otro, las acciones de los personajes»).
+// Lo que sale despedido de un golpe vuela con gravedad, bota, rueda y se para; y a quien le dan, le mueve. Todo es función pura del tiempo
+// del beat (sin estado): el mismo fotograma sale igual se dibuje en el orden que se dibuje.
+import * as THREE from "three";
+
+const G = 9.8, cl = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
+
+/** Vuelo con gravedad desde `from` a velocidad `v` (m/s), `s` segundos después: bota en el suelo perdiendo fuerza (`e`), cada bote le quita
+ *  velocidad de avance (`grip`) y al final rueda y se para. `r` = altura del centro con el objeto apoyado. */
+export function bounce(from: THREE.Vector3, v: THREE.Vector3, s: number, r = 0.12, e = 0.48, grip = 0.72): THREE.Vector3 {
+  const p = from.clone(), vel = v.clone(); let left = Math.max(0, s);
+  for (let i = 0; i < 6 && left > 0; i++) {
+    const c = Math.max(0, p.y - r), tg = (vel.y + Math.sqrt(vel.y * vel.y + 2 * G * c)) / G;
+    if (left < tg) { p.x += vel.x * left; p.z += vel.z * left; p.y += vel.y * left - 0.5 * G * left * left; return p; }
+    p.x += vel.x * tg; p.z += vel.z * tg; p.y = r; left -= tg;
+    const vy = -(vel.y - G * tg) * e; vel.set(vel.x * grip, vy, vel.z * grip);
+    if (vy < 0.55) break;
+  }
+  const k = 2.4, d = (1 - Math.exp(-k * left)) / k; p.x += vel.x * d; p.z += vel.z * d; p.y = r; return p;   // rueda y se para
+}
+
+/** PATADA A ALGO (F-01): el objeto espera en el suelo delante del pie; a los `KICK_AT` s sale despedido. Con alguien al lado, le da en el
+ *  cuerpo, rebota hacia quien chutó y bota hasta pararse; sin nadie, se va lejos hacia el fondo botando. */
+export const KICK_AT = 0.27;
+const KICK_FWD = 0.45, KICK_DZ = 0.26, HIT_IN = 0.22, HIT_Y = 1.28;
+const kickT = (dx: number) => cl(Math.abs(dx) / 6.5, 0.16, 0.5);
+/** segundo del beat en que el objeto chutado le da al otro, con `sep` metros entre los dos */
+export const kickHit = (sep: number) => KICK_AT + kickT(sep - KICK_FWD - HIT_IN);
+export type Kicked = { pos: THREE.Vector3; /** s desde que le dio al otro; < 0, todavía no */ hit: number; at: THREE.Vector3 | null; /** s en movimiento */ roll: number };
+export function kickFly(X: number, Z: number, other: { X: number; Z: number } | null, dir: number, bt: number, r = 0.12): Kicked {
+  const rest = new THREE.Vector3(X + KICK_FWD * dir, r, Z + KICK_DZ), s = bt - KICK_AT;
+  if (s < 0) return { pos: rest, hit: -1, at: null, roll: 0 };
+  if (!other) return { pos: bounce(rest, new THREE.Vector3(3.6 * dir, 5.4, -6.2), s, r), hit: -1, at: null, roll: s };
+  const to = new THREE.Vector3(other.X - HIT_IN * dir, HIT_Y, other.Z + 0.2), T = kickT(to.x - rest.x);
+  const v = new THREE.Vector3((to.x - rest.x) / T, (to.y - rest.y) / T + 0.5 * G * T, (to.z - rest.z) / T);
+  if (s <= T) return { pos: new THREE.Vector3(rest.x + v.x * s, rest.y + v.y * s - 0.5 * G * s * s, rest.z + v.z * s), hit: -1, at: null, roll: s };
+  return { pos: bounce(to, new THREE.Vector3(-0.3 * v.x, 2.3, 1.0), s - T, r), hit: s - T, at: to, roll: s };
+}
+
+/** A QUIEN LE DAN, LE MUEVE (F-02): posturas del acompañante que un golpe interrumpe aunque el guion las haya escrito. Las de recibir
+ *  (`HIT_BACK` de Toon3D), tumbado, sentado, andando o devolviendo el golpe se quedan como están. */
+export const STRUCK_FROM = new Set(["stand", "talk", "look", "point", "cross_arms", "think", "shrug", "wave", "thumbs_up", "nod", "shake_head", "phone", "laugh", "clap", "cheer",
+  "flex", "salute", "stretch", "write", "eat", "drink", "facepalm", "plead", "give", "smug", "idle"]);
+/** metros que se va hacia atrás quien recibe: el empujón le saca del sitio; el puñetazo y el balonazo, un paso */
+export const KNOCK_BACK: Record<string, number> = { shove: 0.62, punch: 0.16, throw: 0.14, kick: 0.2 };
+export const knockSlide = (pose: string, u: number) => (u < 0 ? 0 : (KNOCK_BACK[pose] ?? 0) * (1 - Math.exp(-7 * u)));
