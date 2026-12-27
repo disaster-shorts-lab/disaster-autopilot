@@ -1,0 +1,12 @@
+{"ts": "2026-12-27T17:58:31", "event": "voice_pauses", "before_s": 68.98, "after_s": 50.92, "removed_s": 18.06, "longest_gap_s": 0.46}
+{"ts": "2026-12-27T17:58:31", "event": "voice_paced", "raw_s": 68.98, "tight_s": 50.92, "tempo": 1.0, "wps": 2.99}
+voz grabada: 50.8 s
+/tmp/f/sheet.jpg
+Revisión: 0 fotogramas · 0 errores · 0 avisos (revisa sheet.jpg: imagen y frase deben cuadrar)
+/tmp/f/hoja.jpg (2304, 1820) 30 de 30 fotogramas
+CÁMARA · 1554 fotogramas · quieta el 3.3 % (lo más largo, 1.2 s en 5.0 s) · se mueve 1.52 px por fotograma
+CUERPOS · 0 contactos
+CARAS · 0
+SALE O ENTRA DE GOLPE · 0
+SE NOMBRA Y NO SE VE · 0
+LETREROS CORTADOS · 0
