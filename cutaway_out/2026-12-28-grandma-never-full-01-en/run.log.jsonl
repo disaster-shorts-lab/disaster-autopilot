@@ -1,0 +1,15 @@
+{"ts": "2026-12-27T15:48:10", "event": "episode_valid", "episode": "2026-12-28-grandma-never-full-01-en", "scenes": 14, "words": 176}
+{"ts": "2026-12-27T15:48:10", "event": "voice_done", "engine": "gemini-3.8-flash-tts", "reused": true}
+{"ts": "2026-12-27T15:48:10", "event": "voice_pauses", "before_s": 80.27, "after_s": 63.95, "removed_s": 16.32, "longest_gap_s": 0.46}
+{"ts": "2026-12-27T15:48:10", "event": "voice_paced", "raw_s": 80.27, "tight_s": 63.95, "tempo": 1.036, "wps": 2.85}
+{"ts": "2026-12-27T15:48:19", "event": "subtitles_forced", "match": 0.994, "words": 176}
+{"ts": "2026-12-27T15:48:19", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-27T15:48:19", "event": "timeline", "method": "forced", "duration_s": 62.6, "cuts": [3.37, 8.9, 12.0, 15.1, 20.9, 30.33, 33.27, 38.93, 42.17, 47.47, 51.57, 55.4, 59.77]}
+{"ts": "2026-12-27T15:48:19", "event": "mouth", "shapes": 14, "accents": 59}
+{"ts": "2026-12-27T15:48:21", "event": "comedy_music", "ok": true, "tunes": [[0.0, "porche"]], "stings": []}
+{"ts": "2026-12-27T15:48:21", "event": "sfx_done", "cam_sfx": true, "punch_sfx": false}
+{"ts": "2026-12-27T16:09:11", "event": "parts_joined", "parts": 4, "redone": [], "ok": true, "seconds": 0.9}
+{"ts": "2026-12-27T16:11:56", "event": "rehearsal", "seconds": 166.6, "jumps": 0, "bodies": 0, "pops": 0, "still_pct": 8.5}
+{"ts": "2026-12-27T16:14:19", "event": "repair", "checked": 20, "fixed": [], "seconds": 308.6}
+{"ts": "2026-12-27T16:14:35", "event": "mixdown", "master_lufs": -14.0, "clear": {"words": 174, "covered": 2, "worst_db": 6.4, "now_db": 6.9}, "far": [], "echo": ["small"]}
+{"ts": "2026-12-27T16:17:47", "event": "qa", "passed": true, "problems": [], "warnings": ["movimiento: cortes secos = 13 (objetivo <= 12)"], "motion": {"any_moving_pct": 94.0, "local_moving_pct": 93.2, "dead_pct": 6.0, "longest_dead_s": 0.43, "moving_area_pct": 11.6, "composition_change_s": 2.16, "hard_cuts": 13}, "color": {"claridad": 63.0, "contraste": 19.8, "negro %": 0.3, "quemado %": 1.1, "color": 34.3, "sombra": 25.6}, "duration_s": 62.6, "lufs": -14.1, "size_mb": 42.6, "flashes": [], "redrawn": []}
