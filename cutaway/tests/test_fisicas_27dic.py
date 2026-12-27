@@ -47,3 +47,27 @@ def test_los_contactos_estan_enganchados_en_el_motor():
     assert "STRUCK_FROM.has(" in toon and "knockSlide(hero.pose" in toon, "a quien le dan, le mueve"
     assert "person: { X, Z }, fixed })" in toon and "solidNear(b.s" in toon, "lo que llueve choca con él y con los muebles"
     assert "gave: hero.bt - GIVE_AT" in toon and "p.gave" in ges and "tug: true" in toon and "p.tug" in ges and "p.swat" in ges
+
+
+@needs_node
+def test_la_mano_agarra_el_pomo():
+    d = _node("""const T3 = MOD.TT, k = new R.Kit(), res = []; for (const who of ["buildEarl3D"]) { const e = R[who](k), S = new THREE.Scene(); S.add(e.root); const leaf = new THREE.Group(); S.add(leaf); MOD.CO.markKnob(k, leaf, -0.48, 1.0, -0.3);
+  for (const bt of [0.35, 0.5]) { e.pose({ fx: 0.6, mood: "neutral", pose: "open_door", turn: -1.2, bt }, 20 + bt, 0, 0, 0); S.updateMatrixWorld(true); const K = new THREE.Vector3(-0.48, 1.0, -0.3); let m = 9; e.root.traverse((o) => { if (o.userData.handRig) m = Math.min(m, o.getWorldPosition(new THREE.Vector3()).distanceTo(K)); }); res.push(m); } }
+console.log(JSON.stringify(res));""", EXTRA + ' export * as TT from "./Toon3D";')
+    assert max(d) < 0.16, ("la mano no llega al pomo", d)
+
+
+def test_en_los_sitios_a_mano_quien_abre_esta_junto_al_pomo():
+    import json, math
+    from pathlib import Path
+    places = json.loads((Path(__file__).resolve().parents[1] / "render" / "src" / "kit_places.json").read_text(encoding="utf-8"))["places"]
+    for p in places:
+        for q in p.get("props", []):
+            if q[0] != "actor" or "open_door" not in json.dumps(q[4] if len(q) > 4 else {}):
+                continue
+            for d in p["props"]:
+                if d[0] != "burst_door":
+                    continue
+                f = 1 if "shut" in d[4] else -1
+                kx, kz = d[1] + f * 0.56 - f * 0.56 - f * 0.42, d[2] + 0.1
+                assert math.hypot(q[1] - kx, q[2] - kz) < 1.0, (p["name"], "está lejos del pomo", round(math.hypot(q[1] - kx, q[2] - kz), 2))

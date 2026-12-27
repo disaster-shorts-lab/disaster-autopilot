@@ -68,7 +68,7 @@ import { SceneIdCtx, setHead } from "./HeroSpot";
 import { bigScrew } from "./Pieces4";
 import { installKitSets, kitPiece, ALARM, BEAT, CROWD, freshBeat, WEATHER, setSnowfall, type CrowdUp } from "./KitSets";
 import { animateStage, buildStage, detailCam, fitStage, placeStage, stageFocus, stageStep, STAGES } from "./Stage3D";
-import { initPhysics, physicsDrop, usePhysics } from "./rapier3d"; import { AIM_GAP, FALL_FIXED, TUG_GAP, flutter, kickFly, kickHit, knockSlide, lastHit, SPILL_ON, spillGo, spillY, STRUCK_FROM } from "./Contact";
+import { initPhysics, physicsDrop, usePhysics } from "./rapier3d"; import { AIM_GAP, DOOR_PULL, DOOR_S, DOOR_STAND, FALL_FIXED, TUG_GAP, flutter, kickFly, kickHit, knockSlide, lastHit, SPILL_ON, spillGo, spillY, STRUCK_FROM } from "./Contact";
 export { initPhysics };
 import * as THREE from "three";
 import { SpeechCtx, SpeakerCtx, TurnCtx } from "./Speech";
@@ -3706,7 +3706,7 @@ const bendFor = (root: THREE.Object3D, name: string): number => { let o: THREE.O
 /** Gestos que solo se entienden de cuerpo entero, también usar lo que llega al suelo (la escoba en un plano medio era un palo). */
 const fullBody = (q: { pose?: string; prop?: string }) => { const a = aliasOf(String(q.pose)); return FULL_FIGURE.has(a) || (a === "use" && LOW_TOOLS.has(q.prop ?? "")); };
 const spotKind = (p: { pose?: string; prop?: string; gap?: number }) => { const q = aliasOf(String(p.pose)); return !p.prop || (q === "grab" && p.gap !== undefined) ? null : q === "grab" ? "grab" as const : DROP_POSES.has(q) ? "drop" as const : null; };
-const SPILL_W = new THREE.Vector3();
+const SPILL_W = new THREE.Vector3(), DOOR_TURN = -1.2;
 export const DROP_POSES = new Set(["fall", "lie", "faint"]), DROP_AT = 0.12;   // con estos gestos lo que lleva acaba en el suelo, a su lado
 export const HIT_BACK = new Set(["recoil", "fall", "cover", "panic", "scream", "faint"]);   // lo que hace quien recibe el golpe de algo que le lanzan
 export const JOLT_POSES = new Set(["recoil", "scream", "panic", "jump", "fall", "faint", "cover"]), JOLT_S = 0.55, JOLT_UP = 0.16, JOLT_TILT = 0.5;   // con qué gestos salta el objeto, cuánto dura, cuánto sube (m) y cuánto se ladea (rad)
@@ -5810,6 +5810,12 @@ export const moveBlur = (move: string | undefined, u: number) => (move === "whip
  *  chiste cae desde 3–5 m a los lados y por detrás del protagonista (nunca delante ni encima de él), rebota en el suelo y se queda.
  *  La simulación (Rapier) se calcula entera al construir: mismo resultado en cada trozo del render y en Actions. */
 export const DROPS = ["boxes", "cans", "balls", "presents", "money", "pizza", "tp", "samples", "suitcases", "fries", "drumsticks", "donuts", "burgers", "tacos", "hotdogs", "cookies", "sandwiches"] as const;
+/** Piezas del sitio que tapan una puerta puesta en (X, Z), el hueco por donde se abre o a quien la abre. Nunca paredes, suelos ni piezas enormes. */
+function inDoorway(set: THREE.Object3D, X: number, Z: number): THREE.Object3D[] {
+  const bx = new THREE.Box3(); set.updateMatrixWorld(true);
+  return set.children.filter((o) => { if (!o.userData.kind) return false; bx.setFromObject(o); if (bx.isEmpty() || bx.max.y < 0.2 || bx.max.x - bx.min.x > 6 || bx.max.z - bx.min.z > 6) return false;
+    return bx.max.x > X - 0.66 && bx.min.x < X + DOOR_STAND.x + 0.4 && bx.max.z > Z - 0.3 && bx.min.z < Z + 2.6 && bx.min.y < 2.2; });
+}
 /** Muebles bajos y enteros alrededor de él (mesas, sillas, mostradores): lo que llueve cae encima y rebota (27-12-2026, F-04). Ni gente, ni lo que se va a quitar por estar pegado a él, ni lo alto o enorme. */
 function solidNear(set: THREE.Object3D, X: number, Z: number): THREE.Object3D[] {
   const gone = new Set(stackedBehind(set, [{ X, Z }])), bx = new THREE.Box3(); set.updateMatrixWorld(true);
@@ -6061,6 +6067,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ marks, phone, titleRows = 2, clean
   const chairKind = seatKind(seatSaid, name), bothSit = [person, person2].every((q) => q?.pose === "sit" || q?.pose === "stand_up"), chairW = bothSit ? 0.56 : 1;   // el que nombra la frase (o la de antes, en este sitio) o el del sitio (Seats.ts)
   const seat = useMemo(() => buildSeat(T, chairKind, chairW), [b, chairKind, chairW]);
   const seat2 = useMemo(() => buildSeat(T, chairKind, chairW), [b, chairKind, chairW]);   // silla del segundo personaje (22-12-2026)
+  const doorHid = useRef<{ k: string; s: THREE.Object3D | null; o: THREE.Object3D[] }>({ k: "", s: null, o: [] });
   const doorObj = useMemo(() => (door === "slide" || door === "swing" || door === "enter" ? buildDoor(T, (door === "enter" ? "swing" : door) as DoorKind, INDOOR.has(toonBase(b.name))) : null), [b, door]);
   useLayoutEffect(() => { b.s.add(seat); b.s.add(seat2); if (doorObj) b.s.add(doorObj.g); return () => { seat.removeFromParent(); seat2.removeFromParent(); doorObj?.g.removeFromParent(); }; }, [b, seat, seat2, doorObj]);
   useLayoutEffect(() => () => { dropGl(rRef.current); rRef.current = null; setHead(sid, null); }, []);
@@ -6094,11 +6101,14 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ marks, phone, titleRows = 2, clean
     // puerta del beat: delante del protagonista (en la pared del fondo dentro; a 4,5 m en la calle) y, si anda sin recorrido, va hacia ella
     let doorAt: { X: number; Z: number } | null = null;
     if (doorObj && person && !insert) {
+      if (door === "swing" && has("cel_look") && !person2) person = { ...person, fx: Math.max(person.fx, 0.68) };   // él a un lado y la puerta entera al otro
       const st = personWorld(b.name, person.fx, person.size ?? size, 0, shot);
-      doorAt = { X: Math.max(-3, Math.min(3, st.X)), Z: roomT ? roomT.z0 + 0.26 : st.Z - 4.5 };   // dentro: pegada a la pared (por delante)
+      const goes = person.pose === "walk" || person.pose === "run" || door !== "swing" || !has("cel_look");
+      doorAt = { X: Math.max(-3, Math.min(3, st.X - (door === "swing" && has("cel_look") ? DOOR_STAND.x : 0))), Z: roomT ? roomT.z0 + (door === "swing" && has("cel_look") ? 0.42 : 0.26) : goes ? st.Z - 4.5 : st.Z - DOOR_STAND.z };   // dentro: pegada a la pared (por delante). Con `open_door` sin andar, en la calle la puerta está a su lado: la mano se quedaba a cuatro metros del pomo (F-09)
+      if (!goes && w1 && person.pose === "open_door") w1 = { X: doorAt.X + DOOR_STAND.x, Z: doorAt.Z + DOOR_STAND.z };
       // «enter» (23-12-2026, Luis: «que se le vea entrar en casa»): la puerta del fondo se abre y él entra andando hacia la cámara
       if (door === "enter") { if (!person.path) person = { ...person, pose: person.pose === "run" ? "run" : "walk", path: [[person.fx, doorAt.Z - st.Z + 0.55], [person.fx, 0]] }; }
-      else if ((person.pose === "walk" || person.pose === "run") && !person.path) person = { ...person, path: [[person.fx, 0], [person.fx, doorAt.Z - st.Z + (roomT ? 0.95 : 0.9)]] };
+      else if ((person.pose === "walk" || person.pose === "run") && !person.path) person = { ...person, path: [[person.fx, 0], [person.fx, doorAt.Z - st.Z + (door === "swing" && has("cel_look") ? DOOR_STAND.z : roomT ? 0.95 : 0.9)]] };
     }
     const stOn = !!stObj && !!person && !!w1 && !insert;
     const stS = stOn && stage ? stageStep(stage.spec, stage.bt, stage.bd) : null;
@@ -6203,6 +6213,8 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ marks, phone, titleRows = 2, clean
     if (hero && w1 && w2 && !(hero.pose === "walk" || hero.pose === "run")) hero = { ...hero, turn: faceTurn(w2.X - w1.X, w2.Z - w1.Z) };
     // puerta: las automáticas se abren al acercarse; la de madera la abre él con la mano al llegar (o con pose open_door)
     if (doorObj) {
+      // lo que haya delante de la puerta o donde se abre (la fuente de agua de la oficina, una silla) no está mientras se usa
+      { const dk = doorAt && door === "swing" && has("cel_look") ? `${doorAt.X.toFixed(2)}|${doorAt.Z.toFixed(2)}` : ""; if (doorHid.current.k !== dk || doorHid.current.s !== b.s) { doorHid.current.o.forEach((o) => { o.visible = true; }); doorHid.current = { k: dk, s: b.s, o: dk && doorAt ? inDoorway(b.s, doorAt.X, doorAt.Z) : [] }; } doorHid.current.o.forEach((o) => { o.visible = false; }); }
       doorObj.g.visible = !!doorAt;
       if (doorAt && hero && w1) {
         doorObj.g.position.set(doorAt.X, 0, doorAt.Z);
@@ -6211,8 +6223,8 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ marks, phone, titleRows = 2, clean
         else {
           // alarga la mano medio segundo antes de llegar y la puerta empieza a abrirse justo al llegar
           const t0 = trav ? trav.tArrive - 0.45 : 0, bt0 = (person?.bt ?? 0) - t0, reach = trav ? bt0 >= 0 : hero.pose === "open_door";
-          if (trav && reach) hero = { ...hero, pose: "open_door", bt: bt0, turn: Math.PI };
-          doorObj.update(reach ? (bt0 - 0.35) / 0.6 : 0);
+          if (trav && reach) hero = { ...hero, pose: "open_door", bt: bt0, turn: Math.PI }; const by = door === "swing" && has("cel_look"); if (by && reach) hero = { ...hero, turn: DOOR_TURN };
+          doorObj.update(reach ? (by ? (bt0 - DOOR_PULL) / DOOR_S : (bt0 - 0.35) / 0.6) : 0);
         }
       }
     }

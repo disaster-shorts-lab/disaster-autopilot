@@ -6,6 +6,7 @@
  *   - `WHOLE`: gestos de cuerpo entero con piernas propias. `HANDS`: manos que se colocan al final, cuando el cuerpo ya se ha movido.
  *   - `mouthFor`: la boca del gesto (reír, gritar, bostezar…) aunque no hable.
  *  Todo es función pura del tiempo. */
+import { nearestKnob } from "./Contact";
 import { voiceMeasured } from "./ClaySpeech";
 import * as THREE from "three";
 import { HAND_RIG } from "./ClayArms";
@@ -111,6 +112,12 @@ export const enter = (bt: number) => { const u = Math.max(0, bt) / 0.28; return 
 // ------------------------------------------------------------------ manos que se colocan al final
 export const CLAP_W = 8.5, HOP_W = 6.2, SNEAK_W = 3.2;   // rad/s de las palmadas, de los botes de «cheer» y de los pasos de puntillas: foley.py pone ahí cada sonido
 export const HANDS: Record<string, (h: H) => void> = {
+  open_door: ({ q, bt, p }) => {   // LA MANO, EN EL POMO (27-12-2026, F-09): alarga el brazo que se ve, lo agarra, y va con la hoja echando el cuerpo atrás hasta que ya no llega
+    const root = q.body.parent ?? q.body; if (p.holds || !has("cel_look") || !q.LA?.sh || !q.RA?.sh) return; root.updateWorldMatrix(true, true); const K = nearestKnob(root); if (!K) return;
+    const w = (A: Arm) => A.sh!.getWorldPosition(V(0, 0, 0)), l = w(q.LA), r = w(q.RA), left = Math.abs(l.z - r.z) > 0.08 ? l.z > r.z : l.distanceTo(K) < r.distanceTo(K), A = left ? q.LA : q.RA, B = left ? q.RA : q.LA, sd = left ? -1 : 1;
+    const on = sm(bt / 0.3), far = (left ? l : r).distanceTo(K), hold = 1 - sm((far - 0.8) / 0.16), pull = hold * sm((bt - 0.42) / 0.4); q.torso.rotation.x += (0.12 * on * (1 - pull) - 0.14 * pull) * 1; q.torso.updateWorldMatrix(true, false);
+    const S = A.sh!.getWorldPosition(V(0, 0, 0)), to = K.clone().addScaledVector(S.sub(K).normalize(), 0.055), rest = V(0.36 * sd, 0.02, 0.2); handTo(A, rest.clone().lerp(q.torso.worldToLocal(to), on * hold), sd, 1, V(0.7, -1, -0.1), 1, 1.4); grip(A, on * hold > 0.6 ? "fist" : "soft");
+    handTo(B, V(-0.38 * sd, 0.0, 0.08), -sd, 1, V(0.8, -0.4, -0.3)); grip(B, "soft"); },
   loaded: ({ q, t, e }) => { const k = Math.min(1, e), w = 0.012 * Math.sin(t * 7); handTo(q.LA, V(-0.41, -0.06 + w, 0.1), -1, k, V(-1, 0.1, -0.4)); handTo(q.RA, V(0.41, -0.06 - w, 0.1), 1, k, V(1, 0.1, -0.4)); palmTo(q, q.LA, "fist", V(1, 0, 0)); palmTo(q, q.RA, "fist", V(-1, 0, 0)); q.torso.rotation.z += 0.02 * Math.sin(t * 2.3) * k; },   // CARGADO DE BOLSAS (27-12-2026): los dos brazos rectos por el peso
   cross_arms: ({ p, q, e }) => { if (p.prop || !has("cel_look")) return; crossArms(q.LA, q.RA, Math.min(1, e)); },
   facepalm: ({ p, q, bt, e }) => {   // se tapa los ojos y se arrastra la mano por la cara, resoplando

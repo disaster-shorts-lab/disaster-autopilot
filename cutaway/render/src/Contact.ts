@@ -70,3 +70,16 @@ export const AIM_GAP = 1.42;
 export const TUG_GAP = 0.8;
 /** s desde el último golpe en la cabeza de lo que le llueve (rapier3d `hits`); −1 si aún no */
 export const lastHit = (hits: number[] | undefined, bt: number) => { let k = -1; for (const h of hits ?? []) if (bt >= h) k = bt - h; return k; };
+
+/** EL POMO (27-12-2026, Luis: «las manos no acaban de contactar con el pomo… que se vea cómo la mano contacta y tira»). Cada puerta marca dónde lo tiene; quien hace `open_door` cerca lleva la mano hasta ahí de verdad
+ *  (Gestures.HANDS.open_door) y, como la marca va con la hoja, la mano va con la puerta mientras la abre o la cierra. */
+export function markKnob(k: { group: (...a: never[]) => THREE.Object3D } | Record<string, unknown>, leaf: THREE.Object3D, x: number, y: number, z: number): THREE.Object3D { void k; const m = new THREE.Object3D(); m.position.set(x, y, z); m.name = "pomo"; m.userData.knob = true; leaf.add(m); return m; }
+export const KNOB_FAR = 1.5;   // más lejos que esto (m, en planta) no es la puerta que abre
+const KW = new THREE.Vector3(), KR = new THREE.Vector3();
+/** el pomo a la vista más cercano a `root`, en coordenadas del mundo, o nada */
+export function nearestKnob(root: THREE.Object3D): THREE.Vector3 | null {
+  let top = root; while (top.parent) top = top.parent; root.getWorldPosition(KR); let best: THREE.Vector3 | null = null, d0 = KNOB_FAR;
+  top.traverseVisible((o) => { if (!o.userData.knob) return; o.getWorldPosition(KW); const d = Math.hypot(KW.x - KR.x, KW.z - KR.z); if (d < d0) { d0 = d; best = KW.clone(); } }); return best;
+}
+/** dónde se pone él para abrir la puerta de `door: "swing"`: del lado del pomo y pegado a la pared; la hoja viene hacia la cámara sin barrerle y se le ve la mano */
+export const DOOR_STAND = { x: 0.86, z: 0.42 }, DOOR_PULL = 0.42, DOOR_S = 1.1;
