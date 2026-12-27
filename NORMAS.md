@@ -742,6 +742,15 @@ hace el motor en cada vídeo; al escribir un guion solo cambian los dos primeros
 - **Las poses se sostienen** (`Keys.ts`): el personaje pone la pose, la aguanta mientras habla (se mueven la boca, los ojos y un hilo de respiración) y cambia a
   otra en seis fotogramas, en la palabra fuerte. Medido en los 12 vídeos del 26: antes la cabeza estaba quieta el 5 % del tiempo, como un muñeco que se mece.
   Todo sigue a 30 imágenes por segundo. Lo que es movimiento (andar, bailar, reír, comer, encogerse de hombros…) no se toca.
+- **Cada palabra fuerte, otra figura** (27-12, Luis: «sigue mejorando animaciones»; `Keys.swing`, `Keys.lineOf`): el cambio de pose se hace como lo dibuja un animador. Coge un poco de impulso
+  hacia el lado contrario, tira la cadera, llega el pecho, un fotograma después la cabeza y las últimas las manos, que se pasan y vuelven; parpadea en medio y, si el pie cambia de sitio, da un pasito. Y la figura
+  nueva se ve en el móvil: se va a un lado, se hunde, se crece o ladea la cabeza según su ánimo, cada vez sobre la otra pierna. Ningún plano de más de segundo y medio se queda en una foto: sin palabra fuerte, cambia igual.
+- **Quien escucha también actúa**: cambia de postura menos veces y un pelo más tarde que quien habla. Y quien habla no mira todo el rato al otro: en una palabra fuerte se vuelve hacia el público (`ClayEyes.usLook`).
+- **Los gestos que son movimiento no son un bucle** (`Keys.SWAPS`: celebrar, encogerse de hombros, bíceps, saludar, gritar, reír, tiritar): pasado el primer segundo, en una palabra fuerte pasan a otra manera de hacer lo
+  mismo, y el sonido con ellos (`foley.acted`). Con algo en una mano, la libre también cambia: se rasca la cabeza, a la cadera, al pecho.
+- **La reacción exagerada, en cuatro tiempos** (`Keys.takeTimes`: ojos que se salen, mandíbula, corazones, dólares): aprieta los ojos y se encoge, ¡fuera!, lo sostiene un segundo y vuelve a su sitio de golpe. Así se le ve
+  decir el final de la frase. En un plano de menos de 1,45 s no vuelve: el corte llega con los ojos fuera.
+- **Los actores con la actuación escrita a mano** (`seq`, §31) no llevan nada de esto añadido: hacen lo que pone el guion.
 - **El encuadre no cambia dentro de un plano**: se calcula con las cabezas donde van a estar (`Framing.holdMain`) y con el sitio donde acaban si se acercan.
 - **Una sombra:** un óvalo plano debajo de cada persona. En el suelo no cae nada más. Lo redondo lleva dos tonos; una cara plana, uno.
 - **Suelos, cielos y paredes lisos:** sin grietas, motas, hojas, alcantarillas ni nubes deshilachadas. Un suelo se reconoce por su color y dos o tres
