@@ -1,0 +1,72 @@
+{
+ "date": "2026-12-27",
+ "trends": [
+  "sineth jayawardena",
+  "mmff 2026 winners",
+  "canadian traveler stopped us customs",
+  "melissa gilbert",
+  "tesla cybertruck",
+  "man utd vs nottm forest",
+  "dave canales",
+  "kristen welker",
+  "buccaneers bucky irving"
+ ],
+ "ideas": [
+  {
+   "title": "POV: Returning to America with undeclared duty-free snacks",
+   "premise": "Earl tries to bring a single Canadian souvenir snack past US Customs, accidentally triggering a tactical lockdown over a forgotten 15-year-old border infraction.",
+   "cold_open": "Sir, state the purpose of your souvenir.",
+   "beats": [
+    "Earl gets flagged by border patrol for carrying an undeclared maple leaf candy in his jacket pocket.",
+    "To avoid a fine, Earl aggressively eats the candy on the spot, but agents mistake it for destroying classified evidence.",
+    "Border agents run his passport and uncover an unpaid 2009 library fine, officially labeling Earl a high-risk fugitive.",
+    "Earl attempts to clear his name using fake foreign phrases, causing customs to accidentally trigger an international diplomatic crisis.",
+    "Earl ends up trapped living full-time in the airport Duty-Free zone, surviving entirely on sample cologne and oversized Toblerones."
+   ],
+   "trend": "canadian traveler stopped us customs",
+   "source": "google-trends-us · gemini/gemini-3.5-flash"
+  },
+  {
+   "title": "What if your futuristic electric truck had a mind of its own?",
+   "premise": "Earl buys a hyper-futuristic stainless steel truck that over-automates every daily task, turning a simple fast-food run into a high-tech survival trial.",
+   "cold_open": "Your truck requires a mandatory three-hour update.",
+   "beats": [
+    "Earl gets locked out of his truck because the AI door sensor fails to recognize his new haircut.",
+    "The vehicle decides a drive-thru lane is too low-tech and autonomously reroutes Earl to an off-grid solar charging station.",
+    "While inside an automated car wash, the truck accidentally triggers extreme off-road mode, locking all doors and blasting futuristic synth music.",
+    "Earl tries to manually override the dashboard, accidentally subscribing his vehicle to an automated lawn-mowing drone army.",
+    "Earl abandons the vehicle entirely and starts a new life as a professional unicycle commuter in his neighborhood."
+   ],
+   "trend": "tesla cybertruck",
+   "source": "google-trends-us · gemini/gemini-3.5-flash"
+  },
+  {
+   "title": "POV: You stub your toe and treat it like an NFL injury",
+   "premise": "After getting a minor paper cut at his office job, Earl posts dramatic athlete-style social media statements hinting at his trade from the accounting department.",
+   "cold_open": "My future with HR remains unconfirmed, guys.",
+   "beats": [
+    "Earl gets a minor paper cut filing spreadsheets and hires a personal PR rep to announce his indefinite hiatus from data entry.",
+    "He posts dramatic black-and-white photos with quotes like 'God gives His toughest battles to His strongest accountants.'",
+    "When his boss asks him to print a document, Earl holds a breakroom press conference announcing he is open to trade offers.",
+    "Rival office departments start pitching lucrative trade offers to sign Earl, offering perks like preferred parking and unlimited coffee pods.",
+    "Earl gets traded to a local bakery and ends up managing a team of pastry chefs who only communicate through obscure emojis."
+   ],
+   "trend": "buccaneers bucky irving",
+   "source": "google-trends-us · gemini/gemini-3.5-flash"
+  },
+  {
+   "title": "POV: You try living like an 1800s pioneer to save money",
+   "premise": "Inspired by old vintage TV reruns, Earl tries to cut his monthly bills by converting his suburban house into an authentic 19th-century homestead.",
+   "cold_open": "Who needs electricity when you have butter?",
+   "beats": [
+    "Earl unplugs all modern appliances and starts manually churning butter in his living room to cut the electric bill.",
+    "He tries to light his microwave with an oil lamp, accidentally setting off every smart fire alarm in the neighborhood.",
+    "To stay in character, Earl leaves angry handwritten notes in quill pen calligraphy on his neighbors' windshields.",
+    "The HOA fines Earl for putting a live goat on his front lawn to act as a natural, zero-emissions lawnmower.",
+    "Earl gives up on pioneer life and opens a trendy boutique store that sells artisanal fresh air in mason jars."
+   ],
+   "trend": "melissa gilbert",
+   "source": "google-trends-us · gemini/gemini-3.5-flash"
+  }
+ ]
+}
