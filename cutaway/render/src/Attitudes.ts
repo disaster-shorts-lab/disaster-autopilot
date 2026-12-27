@@ -12,7 +12,7 @@ import * as THREE from "three";
 import { accentCurve, cueArms, hash, hearNod, hits, nearCue, noise, onVoice, PEAK, seedOf, VOICE } from "./Natural";
 import { lineOf } from "./Keys";
 import { HANDS as LIMB_HANDS, pinHand, type Grip } from "./Limbs";
-import { LIE, NOD_AT, SIT_DROP_G, WHOLE, at, chinUp, crossArms, handTo, legs, lieWay, nodClock, onLap, palmTo, sorePain, tug, type H } from "./Gestures";
+import { LIE, NOD_AT, SIT_DROP_G, WHOLE, at, chinUp, crossArms, handTo, legs, lieWay, nodClock, onLap, overLeg, palmTo, skirted, sorePain, tug, type H } from "./Gestures";
 import { has } from "./upgrades";
 import type { BodyParts } from "./Body";
 import { setEyeAct, type EyeAct } from "./ClayEyes";
@@ -148,7 +148,7 @@ export function freeKey(h: H, ps: string) {
  *  postura sigue siendo esa (con ella se compuso el plano); en la palabra fuerte pasan a otra que le va a su ánimo, se inclinan o ladean la cabeza y la mano libre sale a hablar. Caben en una butaca o en una fila de sillas:
  *  las que se abren (`wide`) no salen en los planos puestos a mano ni con alguien al lado. `joint`: necesita las dos manos. `f` en una mano: medida desde la cabeza (boca 0,12 · ojos 0,3 · cara en z 0,38), y va con ella. */
 type SeatSpot = Spot & { f?: boolean; /** hacia dónde mira la palma (medidas del tronco, x hacia fuera) */ palm?: V3; /** apoyada en el muslo de su lado (Gestures.onLap) */ lap?: { u?: number; out?: number; turn?: number } };
-type Seat = { body: V3; head?: [number, number]; legs?: [V3, V3]; /** tobillo sobre la rodilla: giro de la cadera */ over?: number; up?: number; a: SeatSpot | "cross"; b?: SeatSpot; joint?: boolean; wide?: boolean; /** la mano puede salir a hablar */ free?: boolean; go?: (h: H) => { a?: V3; b?: V3 } };
+type Seat = { body: V3; head?: [number, number]; legs?: [V3, V3]; /** una pierna encima de la otra (Gestures.overLeg) */ over?: boolean; up?: number; a: SeatSpot | "cross"; b?: SeatSpot; joint?: boolean; wide?: boolean; /** la mano puede salir a hablar */ free?: boolean; go?: (h: H) => { a?: V3; b?: V3 } };
 const F = (to: V3, el: V3, g?: Grip, min?: number, palm?: V3): SeatSpot => ({ ...S(to, el, g, min), f: true, palm }), LAP = (el: V3, g: Grip, lap: SeatSpot["lap"]): SeatSpot => ({ ...S([0.17, 0.08, 0.32], el, g), lap }), KNEE = LAP([0.35, 0, -1], "flat", { u: 0.86 }), both = (q: SeatSpot) => ({ a: q, b: q });
 export const SEATS: Record<string, Seat> = {
   clasp: { body: [0.32, 0, 0], head: [-0.22, 0], legs: [[-1.5, -0.2, 1.5], [-1.5, 0.2, 1.5]], a: S([0.05, 0.1, 0.46], [1, -0.25, -0.1], "grip"), b: S([0.05, 0.14, 0.47], [1, -0.25, -0.1], "grip"), joint: true, free: true },   // echado hacia delante, los antebrazos en los muslos
@@ -156,7 +156,7 @@ export const SEATS: Record<string, Seat> = {
   planted: { body: [0.2, 0, 0], head: [-0.14, 0], ...both(LAP([1, 0.35, -0.5], "flat", { u: 0.66, out: 0.3, turn: 0.75 })), free: true },   // las manos plantadas en los muslos, los codos fuera
   cross: { body: [-0.06, 0, 0], head: [0.05, 0.06], a: "cross", joint: true },
   open: { body: [0.06, 0.1, 0], a: KNEE, b: S([0.34, 0.3, 0.42], [0.9, -0.8, -0.2], "open"), free: true },
-  ankle: { body: [-0.14, 0, 0.04], head: [0.08, 0.05], legs: [[-1.5, 0.12, 1.5], [-1.77, 0.32, 0.95]], over: -0.72, a: S([-0.1, 0.16, 0.44], [0.9, -0.5, -0.2], "grip"), b: S([0.3, 0.14, 0.36], [1, -0.4, -0.3], "grip"), joint: true, wide: true, free: true },   // el tobillo sobre la rodilla, cogido con las dos manos
+  ankle: { body: [-0.14, 0, 0.04], head: [0.08, 0.05], over: true, a: S([-0.1, 0.16, 0.44], [0.9, -0.5, -0.2], "grip"), b: S([0.3, 0.14, 0.36], [1, -0.4, -0.3], "grip"), joint: true, wide: true, free: true },   // el tobillo sobre la rodilla, cogido con las dos manos
   chest: { body: [-0.05, 0, 0.03], head: [-0.04, 0.1], a: KNEE, b: S([-0.03, 0.44, 0.3], [0.9, -0.7, 0.1], "flat") },
   cheeks: { body: [0.46, 0, 0], head: [-0.32, 0.06], ...both(F([0.17, 0.02, 0.29], [0.6, -1, 0.35], "fist")), joint: true },   // la barbilla en los puños
   holding: { body: [0.5, 0, 0], head: [-0.1, 0], ...both(F([0.3, 0.16, 0.16], [0.45, -1, 0.35], "flat", 1, [-1, 0.1, -0.1])), joint: true },   // la cabeza entre las manos
@@ -182,8 +182,8 @@ const seatSeed = (h: H) => (extra(h).vs ?? 0) * 7 + (extra(h).nth ?? 0) * 13 + (
 export function seatTurn(h: H, ps: string): boolean {
   const { q, t } = h, e = extra(h), n = e.kv ?? Math.ceil((e.kn ?? 0) / 2); if (!has("clean_frame") || !n || q.big || tied(e) || h.p.nib || (h.p as unknown as { slap?: number }).slap !== undefined) return false;
   const seed = seatSeed(h), held = !!h.p.prop && q.inLeft !== undefined, near = !!e.firm || e.aside !== undefined || h.p.pair !== undefined, L = (SEAT_TURNS[h.mood] ?? SEAT_TURNS.neutral).filter((k) => !k || !((held && SEATS[k].joint) || (near && SEATS[k].wide))), i0 = Math.floor(hash(seed, 17) * L.length), key = L.length ? L[((L[i0] ? i0 : i0 + 1) + n - 1) % L.length] : ""; if (!key) return false;   // la primera vez que cambia, a una distinta de la que tenía
-  const s = SEATS[key], pSd = q.inLeft ? -1 : 1, sd = s.over ? -1 : held ? pSd : (hash(seed + n, 19) < 0.5 ? 1 : -1), [l, r] = s.legs ?? [[-1.5, -0.1, 1.5], [-1.5, 0.1, 1.5]], breathe = 0.02 * Math.sin(t * 2.3);
-  q.body.rotation.x = q.body.rotation.z = 0; q.body.position.x = 0; q.body.position.y = -SIT_DROP_G; q.L.hip.userData.sitHip = true; legs(q, l, r); if (s.over) q.R.hip.rotation.y = s.over;
+  const s0 = SEATS[key], s = s0.over && skirted(q) ? { ...s0, a: S([0.045, 0.19, 0.4], [1, -0.3, -0.15], "grip"), b: S([0.045, 0.23, 0.41], [1, -0.3, -0.15], "grip") } : s0 /* con falda, rodilla sobre rodilla y las manos encima */, pSd = q.inLeft ? -1 : 1, sd = s.over ? -1 : held ? pSd : (hash(seed + n, 19) < 0.5 ? 1 : -1), [l, r] = s.legs ?? [[-1.5, -0.1, 1.5], [-1.5, 0.1, 1.5]], breathe = 0.02 * Math.sin(t * 2.3);
+  q.body.rotation.x = q.body.rotation.z = 0; q.body.position.x = 0; q.body.position.y = -SIT_DROP_G; q.L.hip.userData.sitHip = true; if (s.over) overLeg(q); else legs(q, l, r);
   q.torso.rotation.set(s.body[0] + breathe, sd * s.body[1], sd * s.body[2]); q.torso.position.y += s.up ?? 0; q.head.rotation.x = s.head?.[0] ?? 0; q.head.rotation.z = -sd * (s.head?.[1] ?? 0); chinUp(q, ps); h.settle?.();
   const { say, w, su } = s.free ? sayNow(h, seed, 1) : { say: null, w: 0, su: 0 }, mv = s.go?.(h) ?? {}, g = say?.go?.(su);
   if (s.a === "cross") { crossArms(q.LA, q.RA, 1); return true; }

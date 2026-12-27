@@ -958,6 +958,7 @@ Sale solo; no hay que escribir nada nuevo en el guion. Las cuentas están en `Co
   acompañante, gente del sitio y actores de `setActor`. Postura nueva: una línea en `SEATS` (`joint` si necesita las dos manos, `wide` si abre los codos o las piernas: solo sale con sitio a los lados; `f` si la mano va en la cara).
 - **No cambian:** quien lleva `"calm": true`, el dormido (`asleep`), el de la barriga llena (`belly`), el que come a la mesa (`nib`) y quien lleva algo con las dos manos (volante, cubo de palomitas grande). Con algo en una mano, actúa la otra.
   Aburrido y sin nada en la mano se va durmiendo y se despierta de golpe, cada uno a su compás.
+- **Con falda** la tela se dobla en el asiento y se apoya en el regazo hasta la rodilla (`Skirt.ts`), y las piernas se cruzan rodilla sobre rodilla, no con el tobillo en la rodilla (`Gestures.overLeg`).
 - **Las manos, encima del pantalón:** una mano en el muslo se pone con `Gestures.onLap` (mide lo gorda que es la pierna, dobla la muñeca y asienta la palma), nunca con coordenadas a ojo. Al ir de una postura a otra pasa por encima (`offLap`).
 - **En un plano puesto a mano, la cara no se va de su sitio** (`Body.sitTight`): como mucho 5 cm a los lados y 10 hacia delante. Lo que se le ponga delante (una tarjeta, una bandeja) va a más de 20 cm de la cara.
 - **Cada ánimo cambia a su paso** (`Body.PACE_OF`, también de pie): el triste se arrastra, el colocado flota, el asustado salta.

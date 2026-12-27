@@ -61,6 +61,15 @@ def test_hay_posturas_para_todos_los_animos_y_caben_en_una_butaca():
     assert sum(n >= 1 for _, n in d["one"]) >= 9, d["one"]   # y con una mano ocupada
 
 
+@needs_node
+def test_la_falda_se_queda_en_el_regazo_y_en_el_asiento():
+    """Por detrás seguía colgando el cono de estar de pie, como la pantalla de una lámpara, y se metía 25 cm en el asiento; por delante, los muslos al aire."""
+    d = _node(SIT + """const OUT = []; for (const w of ["mom", "grandma", "girlfriend"]) for (const mood of ["neutral", "smug", "stoned", "love", "sad"]) { const S = sienta(w, mood, {}, 1); void S; const e = buildW(w); e.pose({ pose: "sit", mood, fx: 0.5, bt: 1 }, 11, 0, 0, 0); e.root.updateMatrixWorld(true); let sk; e.root.traverse((o) => { if (o.userData.skirt) sk = o; }); const h = e.root.userData.legs[0].hip.getWorldPosition(V3()), k = e.root.scale.x || 1, P = sk.geometry.attributes.position, v = V3(); let low = 9, far = 0;
+      for (let i = 0; i < P.count - 1; i++) { v.fromBufferAttribute(P, i); sk.localToWorld(v); low = Math.min(low, (v.y - h.y) / k); far = Math.max(far, (v.z - h.z) / k); } OUT.push([w, mood, +low.toFixed(3), +far.toFixed(3)]); } console.log(JSON.stringify(OUT));""", EXTRA)
+    for w, mood, low, far in d:
+        assert low > -0.115 and far > 0.27, (w, mood, low, far)
+
+
 def test_sentarse_entra_en_las_poses_que_se_sostienen():
     k, t, b, g = src("Keys.ts"), src("Toon3D.tsx"), src("Body.ts"), src("Gestures.ts")
     assert '"give", "sit"]);' in k and 'dozes("sit", p.mood, p.prop)' in t

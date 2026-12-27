@@ -370,6 +370,10 @@ export function sorePain(bt: number) { const x = onVoice(Math.max(0, bt), SORE_S
 
 // ------------------------------------------------------------------ cuerpo entero
 export const legs = (q: BodyParts, l: [number, number, number], r: [number, number, number]) => { q.L.hip.rotation.set(l[0], 0, l[1]); q.L.knee.rotation.set(l[2], 0, 0); q.R.hip.rotation.set(r[0], 0, r[1]); q.R.knee.rotation.set(r[2], 0, 0); };
+/** ¿Lleva falda? */
+export const skirted = (q: BodyParts): boolean => (q.torso.userData.skirted ??= q.torso.children.some((c) => c.userData.skirt || c.userData.gown)) as boolean;
+/** Sentado con una pierna encima de la otra: el tobillo en la rodilla y, con falda, rodilla sobre rodilla (27-12-2026). `sw`: el pie que se mueve. */
+export function overLeg(q: BodyParts, sw = 0, out = 0.12) { if (has("clean_frame") && skirted(q)) { legs(q, [-1.5, 0.04, 1.5], [-1.9, -0.31, 1.2 + sw]); q.R.hip.rotation.y = 0; return; } legs(q, [-1.5, out, 1.5], [-1.77, 0.32, 0.95 + sw]); q.R.hip.rotation.y = -0.72; }
 const grip = (A: Arm | undefined, g: Grip) => { const h = A?.el.children.find((c) => LIMB_HANDS.has(c)); if (h) pinHand(h, { to: g }); };
 /** Tumbado en el suelo: `across` = atravesado en pantalla; `side` = de qué lado quedan los pies (0 = lo decide el gesto); `yaw` = cuánto se acerca la cabeza a la cámara; `dx` = para que quede centrado. Lo pone Toon3D. */
 export const LIE = { across: false, side: 0, yaw: 0.26, dx: 0.9, asleep: false, /** metido en la cama: a qué altura le queda la cadera */ bed: 0 };
@@ -484,7 +488,7 @@ export const WHOLE: Record<string, (h: H, flat?: (knee: THREE.Object3D, ang: num
       [-1, 1].forEach((sd) => { const A = sd < 0 ? q.LA : q.RA; handTo(A, V((0.25 + 0.12 * up) * sd, 0.02 + 0.46 * up, 0.4), sd, 1, V(1, 0.1, -0.4)); }); return true;
     }
     if (mood === "smug") {   // el jefe: repantigado, tobillo sobre la rodilla y brazo por detrás del respaldo
-      q.torso.rotation.set(-0.2 + breathe, 0.1 * n, 0.05); q.head.rotation.x = 0.1; q.head.rotation.z += 0.06; legs(q, [-1.5, 0.1, 1.5], [-1.78, 0.34, 0.95 + 0.1 * Math.sin(t * 5)]); q.R.hip.rotation.y = -0.75; settle();
+      q.torso.rotation.set(-0.2 + breathe, 0.1 * n, 0.05); q.head.rotation.x = 0.1; q.head.rotation.z += 0.06; if (clean) overLeg(q, 0.1 * Math.sin(t * 5), 0.1); else { legs(q, [-1.5, 0.1, 1.5], [-1.78, 0.34, 0.95 + 0.1 * Math.sin(t * 5)]); q.R.hip.rotation.y = -0.75; } settle();
       handTo(q.LA, V(-0.56, 0.42, -0.16), -1, 1, V(1, 0.2, -0.4)); if (hold) cup(); else say(q.RA, 1, 0);
     } else if (mood === "bored" && !hold && has("cel_look")) {   // SE DUERME (25-12-2026): la mejilla en el puño, la cabeza que se va cayendo… se le resbala, da un respingo y vuelta a empezar
       const c = nodClock(bt, who), sink = sm((c - 0.4) / 1.6) * (1 - sm((c - NOD_AT) / 0.09)), slip = bell(c, NOD_AT, NOD_AT + 0.36), up = bell(c, NOD_AT + 0.3, NOD_AT + 0.62);
@@ -504,7 +508,7 @@ export const WHOLE: Record<string, (h: H, flat?: (knee: THREE.Object3D, ang: num
       q.torso.rotation.set(-0.3 + breathe, 0, 0.1 * Math.sin(t * 0.9)); q.head.rotation.x += 0.12; q.head.rotation.z += 0.14 * Math.sin(t * 0.9 - 0.8); legs(q, [-1.38, -0.3, 1.18], [-1.38, 0.3, 1.18]); settle();
       const limp = (A: Arm | undefined, sd: number) => (clean ? onLap(q, A, sd, { u: 0.62, out: 0.85, g: "soft" }) : handTo(A, V(0.28 * sd, -0.06, 0.24), sd)); limp(q.LA, -1); if (hold) cup(); else limp(q.RA, 1);
     } else if (sitWay(p) === 1 && !hold) {   // a gusto: echado hacia atrás, las manos detrás de la cabeza y el tobillo sobre la rodilla, moviendo el pie
-      q.torso.rotation.set(-0.24 + breathe, 0.06 * n, 0); q.head.rotation.x += 0.17; legs(q, [-1.5, 0.12, 1.5], [-1.77, 0.32, 0.95 + 0.09 * Math.sin(t * 4.4)]); q.R.hip.rotation.y = -0.72; settle();
+      q.torso.rotation.set(-0.24 + breathe, 0.06 * n, 0); q.head.rotation.x += 0.17; overLeg(q, 0.09 * Math.sin(t * 4.4)); settle();
       [-1, 1].forEach((sd) => handTo(sd < 0 ? q.LA : q.RA, clean ? at(q, 0.29 * sd, 0.28, -0.12) : V(0.29 * sd, 1.0, -0.12), sd, 1, V(1, 0.3, 0.15)));
     } else if (sitWay(p) === 3 && !hold) {   // embobado: los codos en las rodillas y la barbilla en los puños, balanceando los pies
       const sw = 0.2 * Math.sin(t * 2.6); q.torso.rotation.set(0.36 + breathe, 0, 0.03 * n); q.head.rotation.x = -0.3 + 0.03 * Math.sin(t * 1.6); q.head.rotation.z += 0.07 * Math.sin(t * 1.1); legs(q, [-1.5, -0.12, 1.5 - Math.max(0, sw)], [-1.5, 0.12, 1.5 - Math.max(0, -sw)]); settle();

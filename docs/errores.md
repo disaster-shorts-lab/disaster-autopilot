@@ -475,3 +475,4 @@ vídeo por bueno, repasar la lista entera.
 | 27-12 | Al echarse hacia delante, la cara atravesaba la tarjeta de seguridad del avión | `Body.sitTight`: en un plano puesto a mano la cara no se va de su sitio |
 | 27-12 | Los animales del sitio movían la cabeza de un lado a otro sin parar, todos al mismo compás | `Beast.ts` (`acts`, `still`): quietos, y de golpe otra cosa; `test_animales_27dic.py` |
 | 27-12 | Tres aburridos en una fila de sillas se dormían y se despertaban a la vez | `Gestures.nodClock`: cada uno, a su compás |
+| 27-12 | Sentadas con falda, la tela colgaba por detrás como la pantalla de una lámpara, se metía en el asiento y dejaba los muslos al aire | `Skirt.ts`: lo que cae por debajo del asiento se dobla y por delante se apoya en los muslos hasta la rodilla; con falda las piernas se cruzan rodilla sobre rodilla (`Gestures.overLeg`) |
