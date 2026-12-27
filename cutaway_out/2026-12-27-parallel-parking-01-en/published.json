@@ -1,0 +1,20 @@
+{
+  "episode_id": "2026-12-27-parallel-parking-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b30fde0e1a66c0620bb8059",
+      "cover_s": 1.55
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b30fdf8bdeb193644aea14f",
+      "cover_s": 1.55
+    }
+  },
+  "due_at": "2026-12-27T16:59:02.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798372803/mayday/episodes/2026-12-27-parallel-parking-01-en/ab9d8c0281cbc8303ee7.mp4"
+}
