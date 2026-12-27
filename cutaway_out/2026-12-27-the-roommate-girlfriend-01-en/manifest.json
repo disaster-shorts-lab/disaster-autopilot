@@ -1,0 +1,119 @@
+{
+  "episode_id": "2026-12-27-the-roommate-girlfriend-01-en",
+  "title": "What If You Never Met Your Roommate's Girlfriend?",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.959,
+  "duration_s": 49.63,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 11.17
+    },
+    {
+      "id": "s2",
+      "start_s": 11.17,
+      "seconds": 3.43
+    },
+    {
+      "id": "s3",
+      "start_s": 14.6,
+      "seconds": 3.27
+    },
+    {
+      "id": "s4",
+      "start_s": 17.87,
+      "seconds": 3.03
+    },
+    {
+      "id": "s5",
+      "start_s": 20.9,
+      "seconds": 6.5
+    },
+    {
+      "id": "s6",
+      "start_s": 27.4,
+      "seconds": 4.97
+    },
+    {
+      "id": "s7",
+      "start_s": 32.37,
+      "seconds": 1.7
+    },
+    {
+      "id": "s8",
+      "start_s": 34.07,
+      "seconds": 1.73
+    },
+    {
+      "id": "s9",
+      "start_s": 35.8,
+      "seconds": 1.77
+    },
+    {
+      "id": "s10",
+      "start_s": 37.57,
+      "seconds": 4.07
+    },
+    {
+      "id": "s11",
+      "start_s": 41.63,
+      "seconds": 2.23
+    },
+    {
+      "id": "s12",
+      "start_s": 43.87,
+      "seconds": 2.87
+    },
+    {
+      "id": "s13",
+      "start_s": 46.73,
+      "seconds": 2.9
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 2.5,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [
+      "color: claridad 86 (bien: 20–84) de 26.5 a 27.5 s",
+      "color: negro % 52 (bien: 0–34) de 13.5 a 14.5 s",
+      "color: color 9 (bien: 12–99) de 26.5 a 27.5 s"
+    ],
+    "motion": {
+      "any_moving_pct": 91.7,
+      "local_moving_pct": 90.9,
+      "dead_pct": 8.3,
+      "longest_dead_s": 0.43,
+      "moving_area_pct": 10.0,
+      "composition_change_s": 3.31,
+      "hard_cuts": 11
+    },
+    "color": {
+      "claridad": 58.9,
+      "contraste": 19.5,
+      "negro %": 0.3,
+      "quemado %": 0.5,
+      "color": 27.3,
+      "sombra": 19.3
+    },
+    "duration_s": 49.63,
+    "lufs": -14.0,
+    "size_mb": 31.0,
+    "flashes": [],
+    "redrawn": []
+  },
+  "commit": "46d4877a565a0912cd7d848596956a2f8224b296",
+  "audio_sync": {
+    "cuts": 12,
+    "on_beat_pct": 50.0,
+    "median_offset_ms": 82
+  }
+}
