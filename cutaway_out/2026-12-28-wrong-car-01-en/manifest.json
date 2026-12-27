@@ -1,0 +1,107 @@
+{
+  "episode_id": "2026-12-28-wrong-car-01-en",
+  "title": "What If You Got In The Wrong Car?",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.979,
+  "duration_s": 51.73,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 3.43
+    },
+    {
+      "id": "s2",
+      "start_s": 3.43,
+      "seconds": 4.6
+    },
+    {
+      "id": "s3",
+      "start_s": 8.03,
+      "seconds": 3.47
+    },
+    {
+      "id": "s4",
+      "start_s": 11.5,
+      "seconds": 4.6
+    },
+    {
+      "id": "s5",
+      "start_s": 16.1,
+      "seconds": 5.0
+    },
+    {
+      "id": "s6",
+      "start_s": 21.1,
+      "seconds": 4.87
+    },
+    {
+      "id": "s7",
+      "start_s": 25.97,
+      "seconds": 7.57
+    },
+    {
+      "id": "s8",
+      "start_s": 33.53,
+      "seconds": 2.87
+    },
+    {
+      "id": "s9",
+      "start_s": 36.4,
+      "seconds": 5.27
+    },
+    {
+      "id": "s10",
+      "start_s": 41.67,
+      "seconds": 2.37
+    },
+    {
+      "id": "s11",
+      "start_s": 44.03,
+      "seconds": 7.7
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 1.85,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [
+      "movimiento: cortes secos = 16 (objetivo <= 12)"
+    ],
+    "motion": {
+      "any_moving_pct": 92.1,
+      "local_moving_pct": 91.5,
+      "dead_pct": 7.9,
+      "longest_dead_s": 0.53,
+      "moving_area_pct": 11.1,
+      "composition_change_s": 2.15,
+      "hard_cuts": 16
+    },
+    "color": {
+      "claridad": 59.0,
+      "contraste": 21.5,
+      "negro %": 2.0,
+      "quemado %": 1.4,
+      "color": 30.6,
+      "sombra": 17.6
+    },
+    "duration_s": 51.73,
+    "lufs": -14.1,
+    "size_mb": 32.2,
+    "flashes": [],
+    "redrawn": []
+  },
+  "commit": "d785373c037e7f1476dd3339db56b929dc8ae04d",
+  "audio_sync": {
+    "cuts": 10,
+    "on_beat_pct": 80.0,
+    "median_offset_ms": 38
+  }
+}
