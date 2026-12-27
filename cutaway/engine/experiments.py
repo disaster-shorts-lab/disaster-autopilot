@@ -322,8 +322,10 @@ def check(ep: dict) -> list[str]:
         errs.append(f"exp.length {x['length']}: {n} palabras; entre {lo} y {hi}")
     # quién narra
     pv = x["pov"]
-    if pv == "second" and not re.search(r"\byou('re|'ve|'d|'ll)?\b|\byour\b", f_low):
-        errs.append("exp.pov second: la primera frase le habla al espectador (you/your)")
+    # la situación puede ir antes que él («There's one slice left. Nobody takes it. You want it.»): vale si le habla en la primera frase o en la escena siguiente (28-12-2026)
+    second = f_low + " " + " ".join(str(c.get("narration", "")).lower() for c in (ep.get("scenes") or [])[1:2])
+    if pv == "second" and not re.search(r"\byou('re|'ve|'d|'ll)?\b|\byour\b", second):
+        errs.append("exp.pov second: le habla al espectador (you/your) en la primera frase o en la segunda escena")
     if pv == "third" and "earl" not in f_low and "rocco" not in f_low:
         errs.append("exp.pov third: el personaje se nombra en la primera frase («Earl…»)")
     if pv == "first" and not re.search(r"\b(i|i'm|i've|my|me)\b", f_low):
