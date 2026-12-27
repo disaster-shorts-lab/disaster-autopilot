@@ -34,13 +34,15 @@
    "episode": "episodes/2026-12-28-wrong-car-01-en.json",
    "slot": "21:30",
    "sha": "8ea12b47256a4ea437450d22e8a762168ebb38f1",
-   "key": "pruebas"
+   "key": "pruebas",
+   "veces": 1
   },
   {
    "episode": "episodes/2026-12-28-called-in-sick-01-en.json",
    "slot": "00:00",
    "sha": "8ea12b47256a4ea437450d22e8a762168ebb38f1",
-   "key": "pruebas"
+   "key": "pruebas",
+   "veces": 1
   }
  ]
 }
