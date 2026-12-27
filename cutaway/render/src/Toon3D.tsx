@@ -68,7 +68,7 @@ import { SceneIdCtx, setHead } from "./HeroSpot";
 import { bigScrew } from "./Pieces4";
 import { installKitSets, kitPiece, ALARM, BEAT, CROWD, freshBeat, WEATHER, setSnowfall, type CrowdUp } from "./KitSets";
 import { animateStage, buildStage, detailCam, fitStage, placeStage, stageFocus, stageStep, STAGES } from "./Stage3D";
-import { initPhysics, physicsDrop, usePhysics } from "./rapier3d"; import { AIM_GAP, flutter, kickFly, kickHit, knockSlide, lastHit, spillHop, spillOut, STRUCK_FROM } from "./Contact";
+import { initPhysics, physicsDrop, usePhysics } from "./rapier3d"; import { AIM_GAP, FALL_FIXED, TUG_GAP, flutter, kickFly, kickHit, knockSlide, lastHit, SPILL_ON, spillGo, spillY, STRUCK_FROM } from "./Contact";
 export { initPhysics };
 import * as THREE from "three";
 import { SpeechCtx, SpeakerCtx, TurnCtx } from "./Speech";
@@ -3091,7 +3091,7 @@ export const TOON_SETS = Object.keys(SETS);
 // (ojos, cejas y boca que habla con la voz).
 export type Outfit = { kind?: "jersey" | "tee" | "hero" | "hero_plus" | "armor" | "bowtie" | "necktie" | "pet_collar"; text?: string[]; c1?: string; c2?: string; num?: string; scarf?: boolean; /** quinceañero: sin barba, con granos y aparato */ teen?: boolean };
 const POLE_R = 1.9;   // radio de la vuelta a la farola: de los pies a la farola, con los brazos estirados
-export type Person3D = { /** chuta algo que está en el suelo (Contact.ts) */ low?: boolean; /** poses que se sostienen (Keys.ts): con cuánta boca se calculan, las del gesto anterior y desde cuándo */ hold?: number; holdFrom?: number; holdAt?: number; /** gente de alrededor: cambia de postura con su propio reloj, no con la voz (Keys.asideKeys); es su número */ aside?: number; /** metros que está por encima del suelo (encima de una pila, cogido por el cuello) */ up?: number; /** cuántas veces ha salido ya este gesto en el vídeo y por dónde empieza a variar (Attitudes.ts) */ nth?: number; vs?: number; fromNth?: number; /** ahora habla el otro */ mute?: boolean; /** lo que lleva en la mano sale ahora por primera vez (o la frase lo nombra) */ newProp?: boolean; fx: number; pose: string; mood: string; prop?: string; bt: number; fromBt?: number; nib?: boolean; size?: number; scale?: number; lights?: boolean; pole?: boolean; holds?: boolean; face?: number; outfit?: Outfit;
+export type Person3D = { tug?: boolean; gave?: number; /** le da un manotazo a lo que tiene en la mesita de ese lado (Gestures.punch) */ swat?: number; /** chuta algo que está en el suelo (Contact.ts) */ low?: boolean; /** poses que se sostienen (Keys.ts): con cuánta boca se calculan, las del gesto anterior y desde cuándo */ hold?: number; holdFrom?: number; holdAt?: number; /** gente de alrededor: cambia de postura con su propio reloj, no con la voz (Keys.asideKeys); es su número */ aside?: number; /** metros que está por encima del suelo (encima de una pila, cogido por el cuello) */ up?: number; /** cuántas veces ha salido ya este gesto en el vídeo y por dónde empieza a variar (Attitudes.ts) */ nth?: number; vs?: number; fromNth?: number; /** ahora habla el otro */ mute?: boolean; /** lo que lleva en la mano sale ahora por primera vez (o la frase lo nombra) */ newProp?: boolean; fx: number; pose: string; mood: string; prop?: string; bt: number; fromBt?: number; nib?: boolean; size?: number; scale?: number; lights?: boolean; pole?: boolean; holds?: boolean; face?: number; outfit?: Outfit;
   path?: [number, number][]; dur?: number; heading?: number; dist?: number; gaitK?: number; pair?: number; gap?: number; /** altura del hombro del otro (m) */ sh?: number; wrap?: number; dz?: number; dy?: number; knock?: number; don?: boolean; fixed?: boolean; turn?: number;
   dir?: number; from?: string; glance?: string; cues?: [number, string][]; listen?: [number, string][]; pauses?: number[]; hat?: string; think?: string; take?: string; belly?: BellySpec; ride?: string; poof?: number; sign?: string; mark?: boolean; pov?: boolean; sides?: { left: string; right: string; talk?: string }; pants?: string; gait?: string; fly?: string };   // pose del beat anterior: la nueva se alcanza desde ella con un muelle (19-12-2026, movimiento de dibujos)
 const RIG: Record<string, [number, number, number, number, number, number]> = {   // brazo izq (hombro, codo), brazo der, inclinación cabeza, agacharse
@@ -3646,7 +3646,8 @@ export function uprightProps(root: THREE.Object3D, t = 0) {
       if (picks && fk > 0) { if (bt0 < GRAB_AT && o.userData.waits) UP_W.copy(o.userData.waits as THREE.Vector3); }   // hasta que lo agarra, en su sitio; después, en la mano, que llega hasta él
       else if (fk > 0 && pickAt && root.userData.heldTrack && o.userData.onTable) UP_W.lerp(pickAt, fk);   // lo coge de la mesa o el mostrador que tiene al lado (n.º 7)
       else { UP_W.y += ((has("cel_look") ? restHeight(o, lay) + 0.01 : PICK_FLOOR_Y) - UP_W.y) * fk; const at = root.userData.floorAt as THREE.Vector3 | undefined; if (at) { UP_W.x += (at.x - UP_W.x) * fk; UP_W.z += (at.z - UP_W.z) * fk; } }   // quieto donde lo va a coger, no debajo de la mano (TrueThings.ts)
-      { const sp = (o.userData.spill as number) ?? -1; if (sp >= 0 && fk > 0 && !picks && has("cel_look")) { root.getWorldPosition(SPILL_W); const dx = UP_W.x - SPILL_W.x, dz = UP_W.z - SPILL_W.z, d = Math.hypot(dx, dz) || 1, out = spillOut(sp) * fk; UP_W.x += (dx / d) * out; UP_W.z += Math.min(0, dz / d) * out; UP_W.y += spillHop(sp); } }   // lo que se le cae sale despedido, bota y se aleja (F-07)
+      { const sp = (o.userData.spill as number) ?? -1; if (sp >= 0 && !picks && has("cel_look")) { let ar: THREE.Object3D | null = o; while (ar && !ar.userData.armSide) ar = ar.parent; const tr = ar?.parent;   // resbala, sale por los aires y LE ATERRIZA ENCIMA (F-07): en el suelo quedaba detrás de la cabeza o fuera del plano
+          if (tr) { tr.updateWorldMatrix(true, false); SPILL_W.set(0, SPILL_ON[0], 0); tr.localToWorld(SPILL_W); const k0 = spillGo(sp); UP_W.x += (SPILL_W.x - UP_W.x) * k0; UP_W.z += (SPILL_W.z - UP_W.z) * k0; UP_W.y = spillY(sp, UP_W.y, Math.max(0, SPILL_W.y) + SPILL_ON[1] + (restHeight(o, lay) + 0.01)); } } }
       UP_W.y += JOLT_UP * jolt; o.userData.floorW = fk > 0 ? UP_W.clone() : undefined; o.position.copy(o.parent!.worldToLocal(UP_W));
     }
   }
@@ -5809,7 +5810,14 @@ export const moveBlur = (move: string | undefined, u: number) => (move === "whip
  *  chiste cae desde 3–5 m a los lados y por detrás del protagonista (nunca delante ni encima de él), rebota en el suelo y se queda.
  *  La simulación (Rapier) se calcula entera al construir: mismo resultado en cada trozo del render y en Actions. */
 export const DROPS = ["boxes", "cans", "balls", "presents", "money", "pizza", "tp", "samples", "suitcases", "fries", "drumsticks", "donuts", "burgers", "tacos", "hotdogs", "cookies", "sandwiches"] as const;
-function buildDrop(k: Kit, kind: string, X: number, Z: number, seed: number) {
+/** Muebles bajos y enteros alrededor de él (mesas, sillas, mostradores): lo que llueve cae encima y rebota (27-12-2026, F-04). Ni gente, ni lo que se va a quitar por estar pegado a él, ni lo alto o enorme. */
+function solidNear(set: THREE.Object3D, X: number, Z: number): THREE.Object3D[] {
+  const gone = new Set(stackedBehind(set, [{ X, Z }])), bx = new THREE.Box3(); set.updateMatrixWorld(true);
+  return set.children.filter((o) => { if (!o.visible || !o.userData.kind || o.userData.kind === "person" || o.userData.kind === "seated" || gone.has(o)) return false; bx.setFromObject(o); if (bx.isEmpty()) return false;
+    const dx = Math.max(bx.min.x - X, 0, X - bx.max.x), dz = Math.max(bx.min.z - Z, 0, Z - bx.max.z);
+    return bx.max.y > FALL_FIXED.low && bx.max.y < FALL_FIXED.high && bx.max.x - bx.min.x < FALL_FIXED.wide && bx.max.z - bx.min.z < FALL_FIXED.wide && Math.hypot(dx, dz) < FALL_FIXED.far && Math.hypot(dx, dz) > FALL_FIXED.near; });
+}
+function buildDrop(k: Kit, kind: string, X: number, Z: number, seed: number, fixed: THREE.Object3D[] = []) {
   const g = k.group(0, 0, 0); g.userData.air = true;
   const r = (i: number) => { const v = Math.sin((seed + 1) * 91.7 + i * 12.9898) * 43758.5453; return v - Math.floor(v); };
   const objs: THREE.Object3D[] = [];
@@ -5841,7 +5849,7 @@ function buildDrop(k: Kit, kind: string, X: number, Z: number, seed: number) {
     return { g, step: Object.assign((t: number) => objs.forEach((m, i) => { const f = flutter(i, seed, at[i].y, t + 0.5); m.position.set(at[i].x + f.x, f.y, at[i].z + f.z); m.rotation.set(f.rx, f.ry, f.rz); }), { hits: [] as number[] }) };
   }
   if (has("cel_look")) {   // nada de lo que rebota en él puede acabar delante: se repite la caída con otro giro hasta que no pase
-    for (let k2 = 0; k2 < 5; k2++) { const st = objs.map((m) => [m.position.clone(), m.quaternion.clone()] as const), stp = physicsDrop(objs, { seconds: 3, start: 0, restitution: kind === "balls" ? 0.7 : 0.35, friction: 0.6, spin: 5, seed: seed + k2 * 13, person: { X, Z } });
+    for (let k2 = 0; k2 < 5; k2++) { const st = objs.map((m) => [m.position.clone(), m.quaternion.clone()] as const), stp = physicsDrop(objs, { seconds: 3, start: 0, restitution: kind === "balls" ? 0.7 : 0.35, friction: 0.6, spin: 5, seed: seed + k2 * 13, person: { X, Z }, fixed });
       stp(3); const bad = objs.some((m) => m.position.z > Z + 0.12 && Math.abs(m.position.x - X) < 0.55); if (!bad || k2 === 4) return { g, step: stp }; objs.forEach((m, i) => { m.position.copy(st[i][0]); m.quaternion.copy(st[i][1]); }); }
   }
   const step = physicsDrop(objs, { seconds: 3, start: 0, restitution: kind === "balls" ? 0.7 : 0.35, friction: 0.6, spin: 5, seed });
@@ -6020,7 +6028,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ marks, phone, titleRows = 2, clean
   const dropKey = drop ? `${drop.kind}|${drop.seed}` : "";
   const dropSet = useMemo(() => { if (!drop || insert || !(DROPS as readonly string[]).includes(drop.kind)) return null;
     const w = personWorld(b.name, person?.fx ?? 0.5, person?.size ?? size, 0, shot); const k = new Kit(); k.s = b.s;
-    return buildDrop(k, drop.kind, w.X, w.Z, drop.seed); }, [b, dropKey]);   // eslint-disable-line react-hooks/exhaustive-deps
+    return buildDrop(k, drop.kind, w.X, w.Z, drop.seed, has("cel_look") ? solidNear(b.s, w.X, w.Z) : []); }, [b, dropKey]);   // eslint-disable-line react-hooks/exhaustive-deps
   useLayoutEffect(() => { if (!dropSet) return; b.s.add(dropSet.g); return () => { dropSet.g.removeFromParent(); }; }, [b, dropSet]);
   useLayoutEffect(() => { b.s.add(fx.root); return () => { fx.root.removeFromParent(); }; }, [b, fx]);
   // Si cambia el reparto sin cambiar el fondo, retirar las mallas previas.
@@ -6159,7 +6167,8 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ marks, phone, titleRows = 2, clean
     // con toda la ropa puesta mide más de dos metros de ancho: quien va con él se aparta lo que ocupa la bola (25-12-2026: la abuela y la azafata quedaban metidas detrás)
     if (w1 && w2 && (person?.ride === "clothes_big" || person?.ride === "clothes_belt") && !stOn && !insert) { const sg = Math.sign(w2.X - w1.X) || 1, lack = ((who2 ?? "") in PETS ? 1.35 : 1.5) - Math.abs(w2.X - w1.X); if (lack > 0) { w1 = { X: w1.X - sg * lack * 0.35, Z: w1.Z }; w2 = { X: w2.X + sg * lack * 0.65, Z: w2.Z }; } }
     if (w1 && w2 && hero && mate && !insert && !stOn && (hero.pose === "throw" || (hero.pose === "kick" && hero.prop))) { const sg = Math.sign(w2.X - w1.X) || 1, lack = AIM_GAP - Math.abs(w2.X - w1.X); if (lack > 0) { w1 = { X: w1.X - sg * lack * 0.5, Z: w1.Z }; w2 = { X: w2.X + sg * lack * 0.5, Z: w2.Z }; } }   // para tirarle algo se aparta (F-03)
-    if (w1 && w2 && hero && mate) { const g = Math.min(1.25, Math.abs(w2.X - w1.X)); hero = { ...hero, gap: g, sh: e2?.root.userData.shY as number | undefined }; mate = { ...mate, gap: g, sh: e3?.root.userData.shY as number | undefined };   // Gestures.DUO: las manos van a donde está el otro
+    if (w1 && w2 && hero && mate && !insert && !stOn && hero.pose === "pull" && mate.pose === "pull") { const sg = Math.sign(w2.X - w1.X) || 1, over = Math.abs(w2.X - w1.X) - TUG_GAP; if (over > 0) { w1 = { X: w1.X + sg * over * 0.5, Z: w1.Z }; w2 = { X: w2.X - sg * over * 0.5, Z: w2.Z }; } }   // echados hacia atrás no se llegaban a las manos (F-08)
+    if (w1 && w2 && hero && mate) { const g = Math.min(1.25, Math.abs(w2.X - w1.X)); hero = { ...hero, gap: g, sh: e2?.root.userData.shY as number | undefined }; mate = { ...mate, gap: g, sh: e3?.root.userData.shY as number | undefined }; if (hero.pose === "pull" && mate.pose === "pull") { hero = { ...hero, tug: true }; mate = { ...mate, tug: true }; }   // Gestures.DUO: las manos van a donde está el otro
       { const sep0 = Math.abs(w2.X - w1.X), u = hero.pose === "shove" ? hero.bt - SHOVE_AT : hero.pose === "punch" ? hero.bt - JAB_T0 : hero.pose === "throw" ? hero.bt - throwHit(Math.max(0, sep0 - 0.54)) : hero.pose === "kick" && hero.prop ? hero.bt - kickHit(sep0) : -1; if (u > 0 && !insert && (who2 ?? "") in PETS === false) { const X = w2.X + (Math.sign(w2.X - w1.X) || 1) * knockSlide(hero.pose, u); w2 = { X: roomT ? Math.min(roomT.hx - 0.6, Math.max(-roomT.hx + 0.6, X)) : X, Z: w2.Z }; } } }   // el golpe lo echa hacia atrás (Contact.knockSlide)
     BEAT.close = 1;
     let lone = stOn || insert ? null : hero && w1 && !person2 && !trav ? hero : !person && mate && w2 && !trav2 ? mate : null;   // el único personaje del plano, sea quien sea (también su madre)
@@ -6237,6 +6246,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ marks, phone, titleRows = 2, clean
       // en un vehículo las piernas no andan: se mueve el vehículo (y queda de 3/4 para que se lea)
       const released = hero.pose === "throw" && hero.bt >= THROW_AT;   // lanzar: coge impulso y suelta; luego el brazo queda estirado
       { const dk = dropSet && drop && !insert ? lastHit(dropSet.step.hits, drop.bt) : -1; if (dk >= 0 && dk < 0.6 && hero.knock === undefined) hero = { ...hero, knock: dk }; }   // cada cosa que le da en la cabeza se la sacude (F-04)
+      if (smash && !insert && has("cel_look") && !person2 && hero.pose === "punch" && !hero.prop) hero = { ...hero, swat: hero.fx > 0.5 ? -1 : 1, turn: 0 };   // le da de verdad a lo que se rompe (F-06)
       const kicking = hero.pose === "kick" && !!hero.prop && !insert && !hero.ride;   // chuta lo que lleva: está en el suelo, no en la mano (Contact.ts, 27-12-2026)
       const thr0 = kicking ? { ...hero, prop: undefined, low: true } : hero.pose === "throw" ? { ...hero, pose: released && !has("cel_look") ? "point" : "throw", prop: released ? undefined : hero.prop } : hero;   // 25-12-2026: sigue en `throw` (Gestures.WHOLE.throw): el brazo acaba cruzado y mira a dónde ha ido
       // DAR ES ENTREGAR (30 mejoras, n.º 4): si le da algo a quien tiene al lado y el otro no lleva nada, a los GIVE_AT s el objeto pasa a la
@@ -6244,7 +6254,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ marks, phone, titleRows = 2, clean
       const handing = hero.pose === "give" && !!hero.prop && !!person2 && !person2.prop && !insert;
       // BRINDIS (n.º 9): si los dos llevan bebida y él celebra, alargan los vasos el uno hacia el otro antes de seguir celebrando
       const toast = hero.pose === "cheer" && DRINKS.has(hero.prop ?? "") && !!person2 && DRINKS.has(person2.prop ?? "") && !insert && hero.bt < TOAST_S;
-      const thr = toast ? { ...thr0, pose: "give" } : handing && hero.bt >= GIVE_AT ? { ...thr0, prop: undefined } : thr0;
+      const thr = toast ? { ...thr0, pose: "give" } : handing && hero.bt >= GIVE_AT ? { ...thr0, prop: undefined, gave: hero.bt - GIVE_AT } : thr0;
       const jet = person?.ride === "jetski", jetTurn = (Math.sin(moving ? (hero.heading ?? 0) : (thr.turn ?? 1)) >= 0 ? 1 : -1) * 1.25;   // moto de agua: de perfil (como la moto) y con las manos en el manillar
       const posed0 = ride?.push && person?.ride && !insert ? { ...thr, prop: undefined, turn: moving ? thr.turn : Math.sign(pushYaw) * PUSH_TURN } : ride && !insert ? { ...thr, pose: jet ? "pull" : moving ? "stand" : thr.pose, prop: jet ? undefined : thr.prop, turn: jet ? jetTurn : moving ? thr.turn : (thr.turn ?? 0) + 0.35 } : thr;
       const posed = crowd?.act === "lift" && !insert ? { ...posed0, pose: "lie" } : posed0;   // en volandas: tumbado sobre las manos de la gente
@@ -6290,7 +6300,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ marks, phone, titleRows = 2, clean
       speed?.update(!insert && (!ride || !!ride.push) && hero.pose === "run", w1.X, w1.Z, hero.heading ?? Math.PI / 2, hero.bt, t);
       const pu = hero.poof ?? (stS && stS.def === STAGES.powerup && stS.step.n === "transform" ? stS.sbt : -1);
       poof.update(!insert && pu >= 0, w1.X, w1.Z, pu);
-      smashObj?.update(!insert, w1.X + (hero.fx > 0.5 ? -1 : 1) * (has("cel_look") ? 0.68 : 0.85), w1.Z - 0.1, bt);   // más cerca: la mesita salía cortada por el borde (F-06)
+      smashObj?.update(!insert, w1.X + (hero.fx > 0.5 ? -1 : 1) * (has("cel_look") ? 0.64 : 0.85), w1.Z - 0.1, bt);   // más cerca: la mesita salía cortada por el borde (F-06)
       if (tvObj) { tvObj.visible = !insert; const far = has("cel_look") ? 0.9 : 1.1; if (has("cel_look")) tvObj.scale.setScalar(0.94); tvObj.position.set(w1.X + (hero.fx > 0.5 ? -far : far) * (smashObj ? -1 : 1), 0, w1.Z - (has("cel_look") ? 0.72 : 0.4)); tvObj.rotation.y = (hero.fx > 0.5 ? 1 : -1) * (smashObj ? -0.35 : 0.35); }
       setTakeNear(!!person2);
       takePass(e3.root, hero.take, hero.bt, t);   // reacciones extremas y aplastado

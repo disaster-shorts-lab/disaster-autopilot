@@ -873,3 +873,14 @@ la cocina y no saber a qué, y contestar «igualmente» al camarero. Todos con l
 - **Las voces caben en el cupo:** 3 peticiones por minuto y 10 al día por modelo y clave; una petición por personaje. El que más voces lleva, el primero o con la otra clave.
 - **Si Luis no ha dicho que sí,** se le recuerda la hora límite de cada uno; un render son 25–40 minutos.
 
+
+## 34. Físicas: lo que se golpea, se cae y se agarra se toca de verdad (27-12-2026, Luis: «tiene que verse como un mundo real y que las acciones se vean realistas»; automático)
+Sale solo; no hay que escribir nada nuevo en el guion. Las cuentas están en `Contact.ts`.
+- **Chutar** (`"pose": "kick"` con `prop`): el objeto espera en el suelo, sale volando con la patada y bota. Con alguien al lado le da, rebota y rueda hasta pararse.
+- **A quien le dan, le mueve**: con puñetazo, empujón, algo lanzado o algo chutado, el otro da el respingo cuando le llega, aunque el guion le tenga de pie, hablando o señalando, y se va hacia atrás.
+  Si no quieres que reaccione, escríbele una postura de recibir (`cover`, `fall`) o de estar a lo suyo sentado o tumbado.
+- **Lanzar y chutar a alguien**: se apartan solos hasta 1,42 m.
+- **Lluvia de objetos** (`drop`): tres le caen en la cabeza y salen rebotados; lo demás, alrededor. Chocan con los muebles bajos del sitio. Los billetes planean.
+- **Caerse con algo en la mano** (`"pose": "fall"` con `prop`): sale por los aires y le aterriza encima.
+- **Romper** (`smash`) con `"pose": "punch"` y sin nadie al lado: le da de verdad con el puño, justo cuando se rompe.
+- **Dar** (`give`): cuando el otro ya lo tiene, retira la mano. **Tirar** (`pull`) los dos: agarrados de las manos.

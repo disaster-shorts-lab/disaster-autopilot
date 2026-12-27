@@ -30,10 +30,20 @@ def test_los_billetes_planean_y_se_posan():
 
 
 @needs_node
-def test_lo_que_se_le_cae_bota_y_no_se_mueve_despues():
-    d = _node("""const C = MOD.CO; console.log(JSON.stringify({ hop: [0.1, 0.18, 0.45, 0.8, 2].map(C.spillHop), out: [0.24, 0.5, 3].map(C.spillOut), gap: C.AIM_GAP, slide: [C.knockSlide("shove", 1), C.knockSlide("punch", 1), C.knockSlide("talk", 1), C.knockSlide("shove", -1)], last: [C.lastHit([0.5, 0.9], 0.4), C.lastHit([0.5, 0.9], 0.7), C.lastHit([0.5, 0.9], 1.0)] }));""", EXTRA)
-    assert d["hop"][1] > 0.4 and d["hop"][2] > 0.05 and d["hop"][3] == 0 and d["hop"][4] == 0, "bota dos veces y se queda"
-    assert d["out"][0] == d["out"][1] == d["out"][2], "a los 0,36 s del beat ya no cambia de sitio (NORMAS §27)"
+def test_lo_que_se_le_cae_sube_le_aterriza_encima_y_se_queda():
+    d = _node("""const C = MOD.CO; console.log(JSON.stringify({ y: [0, 0.3, 0.6, 0.75, 1.3, 3].map((s) => C.spillY(s, 0.9, 0.6)), go: [0, 0.24, 0.5, 3].map(C.spillGo), gap: C.AIM_GAP, slide: [C.knockSlide("shove", 1), C.knockSlide("punch", 1), C.knockSlide("talk", 1), C.knockSlide("shove", -1)], last: [C.lastHit([0.5, 0.9], 0.4), C.lastHit([0.5, 0.9], 0.7), C.lastHit([0.5, 0.9], 1.0)] }));""", EXTRA)
+    y = d["y"]
+    assert y[0] == 0.9 and y[1] > 1.3 and y[3] > y[5] and y[4] == y[5] == 0.6, "sale de la mano, sube, bota y se queda"
+    assert d["go"] == [0, 1, 1, 1], "a los 0,36 s del beat ya no se va de lado (NORMAS §27)"
     assert d["gap"] >= 1.4, "para tirarle algo hay sitio entre los dos"
     assert d["slide"][0] > 0.5 > d["slide"][1] > 0.1 and d["slide"][2] == 0 and d["slide"][3] == 0, "el empujón le saca del sitio; el puñetazo, un paso; hablar, nada"
     assert d["last"][0] == -1 and abs(d["last"][1] - 0.2) < 1e-9 and abs(d["last"][2] - 0.1) < 1e-9
+
+
+def test_los_contactos_estan_enganchados_en_el_motor():
+    from pathlib import Path
+    src = Path(__file__).resolve().parents[1] / "render" / "src"
+    toon, ges = (src / "Toon3D.tsx").read_text(encoding="utf-8"), (src / "Gestures.ts").read_text(encoding="utf-8")
+    assert "STRUCK_FROM.has(" in toon and "knockSlide(hero.pose" in toon, "a quien le dan, le mueve"
+    assert "person: { X, Z }, fixed })" in toon and "solidNear(b.s" in toon, "lo que llueve choca con él y con los muebles"
+    assert "gave: hero.bt - GIVE_AT" in toon and "p.gave" in ges and "tug: true" in toon and "p.tug" in ges and "p.swat" in ges

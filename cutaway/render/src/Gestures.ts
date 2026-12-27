@@ -15,7 +15,7 @@ import { HANDS as LIMB_HANDS, pinHand, type Grip } from "./Limbs";
 import { has } from "./upgrades";
 
 type Arm = { sh?: THREE.Object3D; el: THREE.Object3D };
-export type GP = { /** chuta algo que está en el suelo (Contact.ts) */ low?: boolean; pose: string; bt: number; fx?: number; from?: string; mood?: string; prop?: string; turn?: number; heading?: number; dur?: number; nib?: boolean; pair?: number; gap?: number; wrap?: number; dz?: number; dy?: number; knock?: number; pole?: boolean; don?: boolean; holds?: boolean; cues?: unknown[] };
+export type GP = { /** los dos tiran a la vez */ tug?: boolean; /** ya ha soltado lo que daba: segundos desde entonces */ gave?: number; /** manotazo a lo que hay en la mesita de ese lado */ swat?: number; /** chuta algo que está en el suelo (Contact.ts) */ low?: boolean; pose: string; bt: number; fx?: number; from?: string; mood?: string; prop?: string; turn?: number; heading?: number; dur?: number; nib?: boolean; pair?: number; gap?: number; wrap?: number; dz?: number; dy?: number; knock?: number; pole?: boolean; don?: boolean; holds?: boolean; cues?: unknown[] };
 const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
 const sm = (u: number) => { const v = Math.min(1, Math.max(0, u)); return v * v * (3 - 2 * v); };
 const mix = (a: number, b: number, k: number) => a + (b - a) * k;
@@ -154,6 +154,10 @@ export const HANDS: Record<string, (h: H) => void> = {
     const go = (sd: number, reach: THREE.Vector3, keep: THREE.Vector3) => { const A = sd < 0 ? q.LA : q.RA; handTo(A, V(0.27 * sd, 0.3, 0.32).lerp(reach, out).lerp(keep, hug), sd, k, V(0.9, -0.7, -0.1)); grip(A, hug > 0.5 ? "grip" : "claw"); };
     go(1, V(0.17, 0.62 + w, 0.8), V(-0.1, 0.4, 0.29)); go(-1, V(-0.2, 0.52 - w, 0.68), V(0.1, 0.3, 0.31)); },
   punch: ({ p, q, bt, e }) => {   // BOXEA CON EL AIRE (25-12-2026): a solas los puños no salían del pecho. Izquierda, derecha, izquierda y gancho, con todo el cuerpo detrás
+    if (p.swat && has("cel_look")) {   // MANOTAZO (27-12-2026, F-06): coge impulso al otro lado, barre con el brazo de la mesita y le da justo cuando se rompe (Cartoon.SMASH_AT); luego lo deja abierto y lo baja
+      const s = p.swat, R = s > 0, A = R ? q.RA : q.LA, B = R ? q.LA : q.RA, w = sm(bt / 0.13) * (1 - sm((bt - 0.15) / 0.1)), h = sm((bt - 0.15) / 0.1), out = 1 - sm((bt - 0.8) / 0.4);
+      q.torso.rotation.y += s * (-0.35 * w + 0.4 * h * out); q.torso.rotation.z += -s * 0.16 * h * out; q.torso.rotation.x += 0.08 * h * out; q.head.rotation.y += s * (0.35 * h * out);
+      handTo(A, V(-0.12 * s, 0.62, 0.42).lerp(V(0.92 * s, 0.56, 0.1), h).lerp(V(0.36 * s, 0.1, 0.22), 1 - out), R ? 1 : -1, 1, V(0.6, 0.2, -0.6), 1, 1.35); handTo(B, V(-0.3 * s, 0.34, 0.3), R ? -1 : 1, 1, V(0.8, -0.8, -0.2)); grip(B, "fist"); return; }
     if (p.prop || p.pair !== undefined || !has("cel_look")) return; const k = Math.min(1, e), { x, i } = jab(bt), n = ((i % 4) + 4) % 4, hook = n === 3, R = n === 1 || hook, s = R ? 1 : -1, bob = Math.abs(Math.sin(bt * 7.2));
     q.torso.rotation.y += (R ? -0.42 : 0.3) * x; q.torso.rotation.x += (hook ? -0.12 : 0.17) * x; q.torso.position.y += 0.02 * bob; q.head.rotation.y += (R ? 0.52 : -0.12) * x + 0.12 * k;   // el hombro del puño va por delante y la cara, siempre a la vista
     const g = (sd: number) => V(0.17 * sd, 0.6 + 0.02 * bob, 0.36), hit = hook ? V(0.12, mix(0.24, 1.14, x), 0.56) : V(0.02 * s, 0.74, 0.92); handTo(q.LA, R ? g(-1) : g(-1).lerp(hit, x), -1, k, V(0.8, -0.8, -0.2), 1, 1.4); handTo(q.RA, R ? g(1).lerp(hit, x) : g(1), 1, k, V(0.8, -0.8, -0.2), 1, 1.4); grip(q.LA, "fist"); grip(q.RA, "fist"); },
@@ -243,14 +247,16 @@ export const DUO: Record<string, Duo> = {
   /** DAR: se lo ofrece con el brazo estirado hacia el otro y espera, insistiendo un poco. */
   give: { yaw: 0.62, body: ({ q, k, bt }) => { q.torso.rotation.x += (0.1 + 0.03 * Math.sin(bt * 4.2)) * k; },
     hands: ({ p, q, sd, gap, k, cam, back, cs, bs, bt }) => { const d = Math.min(0.62, gap * 0.58) + 0.03 * Math.sin(bt * 4.2), y = 0.95 + 0.02 * Math.sin(bt * 4.2 + 1); if (q.big) { const x = Math.min(0.5, gap * 0.5) + 0.02 * Math.sin(bt * 4.2); handTo(cam, near(q, sd * (x - 0.07), y - 0.13, 0.37), cs, k, V(0.9, -0.8, 0)); handTo(back, near(q, sd * (x + 0.05), y - 0.13, 0.1), bs, k, V(0.9, -0.8, 0)); const root = q.body.parent; if (root) root.userData.bigDuo = true; return; }
-      const mine = p.prop && q.inLeft !== undefined ? (q.inLeft ? -1 : 1) : cs, A = mine < 0 ? q.LA : q.RA, B = mine < 0 ? q.RA : q.LA; handTo(A, near(q, sd * d, y, 0.24), mine, k, V(0.7, -1, 0)); handTo(B, near(q, sd * 0.14, 0.9, 0.27), -mine, k * 0.9, V(1, -0.6, 0)); } },
+      const mine = p.prop && q.inLeft !== undefined ? (q.inLeft ? -1 : 1) : cs, A = mine < 0 ? q.LA : q.RA, B = mine < 0 ? q.RA : q.LA; const back0 = p.gave === undefined ? 0 : sm((p.gave - 0.12) / 0.3);   // entregado: retira la mano; se le quedaba estirada encima de los billetes del otro (F-08)
+      handTo(A, near(q, sd * d, y, 0.24).lerp(near(q, sd * 0.2, 0.8, 0.27), back0), mine, k, V(0.7, -1, 0)); handTo(B, near(q, sd * 0.14, 0.9, 0.27), -mine, k * 0.9, V(1, -0.6, 0)); } },
   /** QUITAR: echa mano a lo que tiene el otro y tira hacia sí, una y otra vez. */
   grab: { yaw: 0.72, body: ({ q, sd, k, bt }) => { const w = tug(bt); q.torso.rotation.x += (0.2 - 0.36 * w) * k; return -sd * 0.08 * w; },
     hands: ({ q, sd, gap, k, cam, back, cs, bs, bt }) => { const d = mix(gap - 0.24, gap * 0.52, tug(bt)); if (q.big && q.body.parent) q.body.parent.userData.bigDuo = true;   // lo grande, entre las dos manos
        handTo(cam, near(q, sd * d, 0.94, 0.3), cs, k, V(0.8, -0.8, 0)); handTo(back, near(q, sd * d, 0.98, 0.1), bs, k, V(0.8, -0.8, 0)); } },
   /** TIRAR DEL OTRO: agarrado a su brazo con las dos manos, echado hacia atrás y a tirones. */
   pull: { yaw: 0.8, body: ({ q, sd, k, bt }) => { const w = tug(bt); q.torso.rotation.x = -(0.2 + 0.13 * w) * k; q.head.rotation.x += 0.17 * k; return -sd * (0.05 + 0.07 * w) * k; },
-    hands: ({ q, sd, gap, k, cam, back, cs, bs }) => { handTo(cam, near(q, sd * (gap - 0.2), 0.9, 0.24), cs, k, V(0.6, -1, 0)); handTo(back, near(q, sd * (gap - 0.28), 0.84, 0.12), bs, k, V(0.6, -1, 0)); } },
+    hands: ({ p, q, sd, gap, k, cam, back, cs, bs }) => { if (p.tug) { const m = sd * gap * 0.5; handTo(cam, near(q, m + sd * 0.09, 0.93, 0.24), cs, k, V(0.6, -1, 0), 1, 1.6); handTo(back, near(q, m + sd * 0.02, 0.88, 0.14), bs, k, V(0.6, -1, 0), 1, 1.6); return; }   // tiran los dos: agarrados en medio; cada uno tiraba del aire (F-08)
+      handTo(cam, near(q, sd * (gap - 0.2), 0.9, 0.24), cs, k, V(0.6, -1, 0)); handTo(back, near(q, sd * (gap - 0.28), 0.84, 0.12), bs, k, V(0.6, -1, 0)); } },
   /** SACUDIR: agarrado a los hombros del otro con las dos manos, adelante y atrás deprisa; si el otro está tumbado, echado encima de él. */
   shake: { yaw: 0.85, body: ({ p, q, sd, k, bt }) => { const w = Math.sin(bt * SHAKE_W); q.torso.rotation.x += (0.16 + 0.09 * w + 0.5 * Math.max(0, -(p.dy ?? 0))) * k; q.head.rotation.x -= 0.1 * k; return sd * 0.05 * w * k; },
     hands: ({ q, sd, gap, k, cam, back, cs, bs, bt }) => { const d = gap - 0.17 + 0.07 * Math.sin(bt * SHAKE_W); handTo(cam, near(q, sd * d, 1.07, 0.2), cs, k, V(0.7, -1, 0)); handTo(back, near(q, sd * (d + 0.02), 1.1, -0.03), bs, k, V(0.7, -1, 0)); } },

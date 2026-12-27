@@ -54,10 +54,19 @@ export function flutter(i: number, seed: number, y0: number, t: number, r = 0.01
   return { x: amp * sway * (0.4 + 0.6 * Math.min(1, s)) + (h(5) - 0.5) * 0.5 * s, y: Math.max(r, y0 - vy * s + bob * air), z: 0.1 * Math.sin(s * f * 0.7 + ph * 2) * Math.min(1, s),
     rx: (0.75 * Math.cos(s * f + ph) + 0.5 * Math.sin(s * 5.1 + ph)) * air, ry: ph + (0.8 + h(6)) * s, rz: 0.55 * sway * air };
 }
-/** bote de lo que se le cae de las manos (F-07): salta, vuelve a botar más bajo y se queda; `s` = segundos desde que lo suelta */
-export const spillHop = (s: number) => (s < 0 ? 0 : s < 0.36 ? 0.46 * Math.sin((Math.PI * s) / 0.36) : s < 0.6 ? 0.17 * Math.sin((Math.PI * (s - 0.36)) / 0.24) : s < 0.74 ? 0.06 * Math.sin((Math.PI * (s - 0.6)) / 0.14) : 0);
-export const spillOut = (s: number) => { const u = cl(s / 0.24, 0, 1); return 0.12 * u * u * (3 - 2 * u); };   // metros que se aleja de él en el primer bote; a los 0,36 s del beat ya no se mueve de sitio (NORMAS §27)
+/** LO QUE SE LE CAE AL RESBALAR (F-07): sale por los aires, da la vuelta arriba y le aterriza encima, bota y ahí se queda. `s` = segundos desde que lo suelta. */
+export const SPILL_ON: [number, number] = [-0.2, 0.17];   // a qué altura del tronco (hacia la cadera) y cuánto sobresale el costado
+export const SPILL_LAND = 0.62;
+export const spillGo = (s: number) => { const u = cl(s / 0.24, 0, 1); return u * u * (3 - 2 * u); };   // de lado se coloca enseguida: a los 0,4 s del beat ya solo sube y baja (NORMAS §27)
+export function spillY(s: number, from: number, rest: number): number {
+  const u = cl(s / SPILL_LAND, 0, 1); if (u < 1) return from + (rest - from) * u + 4 * u * (1 - u) * 0.75;
+  const b = s - SPILL_LAND; return rest + (b < 0.26 ? 0.13 * Math.sin((Math.PI * b) / 0.26) : b < 0.4 ? 0.04 * Math.sin((Math.PI * (b - 0.26)) / 0.14) : 0);
+}
+/** qué muebles paran lo que cae: alto de la tapa (m), ancho máximo y distancia a él */
+export const FALL_FIXED = { low: 0.25, high: 1.3, wide: 3.2, near: 0.45, far: 2.6 };
 /** para apartarse al lanzar o chutar a alguien: con menos sitio se echaba encima y las cabezas se montaban (F-03) */
 export const AIM_GAP = 1.42;
+/** tirando los dos a la vez, a esta distancia las manos se encuentran en medio */
+export const TUG_GAP = 0.8;
 /** s desde el último golpe en la cabeza de lo que le llueve (rapier3d `hits`); −1 si aún no */
 export const lastHit = (hits: number[] | undefined, bt: number) => { let k = -1; for (const h of hits ?? []) if (bt >= h) k = bt - h; return k; };
