@@ -1,0 +1,13 @@
+{"ts": "2026-12-27T17:58:45", "event": "voice_pauses", "before_s": 71.84, "after_s": 56.71, "removed_s": 15.13, "longest_gap_s": 0.46}
+{"ts": "2026-12-27T17:58:45", "event": "voice_paced", "raw_s": 71.84, "tight_s": 56.71, "tempo": 1.0, "wps": 3.35}
+voz grabada: 56.6 s
+/tmp/f/sheet.jpg
+Revisión: 0 fotogramas · 0 errores · 0 avisos (revisa sheet.jpg: imagen y frase deben cuadrar)
+/tmp/f/hoja.jpg (2304, 1820) 31 de 31 fotogramas
+CÁMARA · 1727 fotogramas · quieta el 10.0 % (lo más largo, 1.5 s en 29.9 s) · se mueve 1.44 px por fotograma
+CUERPOS · 0 contactos
+CARAS · 0
+SALE O ENTRA DE GOLPE · 0
+SE NOMBRA Y NO SE VE · 0
+LETREROS CORTADOS · 1
+  24.4 s (732) «GRAND CANYON»: 24 % fuera, 1.8 s «You»
