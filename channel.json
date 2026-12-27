@@ -192,6 +192,12 @@
         "name": "Brayden",
         "voice": "Sadachbia",
         "style": "Smug gym-bro neighbor who laughs at every disaster, loud, smirking, never helps."
+      },
+      "deer": {
+        "name": "The deer",
+        "voice": "Umbriel",
+        "piece": true,
+        "style": "A friendly Midwestern dad trapped in a deer's body: slow, folksy, slightly nasal Minnesota accent, genuinely interested in small talk, in no hurry at all."
       }
     },
     "cast_note": "Reparto nuevo (19-12-2026): policía, jefe, doctora, cajera y abuela. Construidos en el motor; NO se usan hasta que Luis apruebe aspecto y voces (humor.cast_approved). Aprobados por Luis el 19-12-2026 (15:50).",

@@ -1,0 +1,594 @@
+{
+ "episode_id": "2026-12-27-parallel-parking-01-en",
+ "title": "It Took Me 58 Tries To Parallel Park",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "comedy",
+ "tune": "tango",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "karaoke",
+ "auto_gags": false,
+ "auto_hour": false,
+ "experiment": "apuro que conoce cualquiera (aparcar en paralelo con alguien mirando) convertido en un deporte con jurado; el siguiente es el de la grúa",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "twist",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "comedy",
+  "topic": "us_satire",
+  "title": "number",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal",
+ "comment_hook": "Para mandárselo al que baja la radio para ver mejor; en el cartel pone SERIOUSLY",
+ "end_hold": 1.0,
+ "prueba": true,
+ "lane": "test",
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "You have to parallel park. And somebody's watching.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_pkfear",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "PARALLEL",
+      "hi": "PARKING",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You",
+      "bg": "toon_pkfear",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "somebody's",
+      "bg": "toon_pkstreet",
+      "insert": "plano",
+      "nudge": false
+     }
+    ]
+   },
+   "seen": {
+    "car": "car_face"
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "First try. The curb. Second try. The other curb.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_pktry1",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "First",
+      "bg": "toon_pktry1",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "curb"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Second",
+      "bg": "toon_pktry2",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true,
+      "marks": [
+       "other"
+      ]
+     }
+    ]
+   },
+   "figurative": [
+    "try"
+   ]
+  },
+  {
+   "id": "s3",
+   "narration": "A guy starts helping with his hands. Cut it! Cut it! More!",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_pkguy",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "A",
+      "bg": "toon_pkguy",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Cut",
+       "More"
+      ]
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "dad",
+     "text": "Cut it! Cut it! More!"
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "narration": "Nobody knows what that means. Now there's four of them. They disagree.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_pkhuh",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Nobody",
+      "bg": "toon_pkhuh",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "four",
+      "bg": "toon_pkfour",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "disagree"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "You turn down the radio. So you can see better.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_pkradio",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You",
+      "bg": "toon_pkradio",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "turn"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So",
+      "bg": "toon_pksee",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "Try thirty-one. Somebody's selling hot dogs.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_pkhotdogs",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Try",
+      "bg": "toon_pkhotdogs",
+      "insert": "plano",
+      "nudge": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "Try fifty-eight. The judges give you a two.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_pkjudges",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Try",
+      "bg": "toon_pkjudges",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "two"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "Then it happens. It slides in. Perfect. Strangers hug.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_pkslide",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Then",
+      "bg": "toon_pkslide",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "in"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Strangers",
+      "bg": "toon_pkhug",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true,
+      "sting": "tada"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s9",
+   "narration": "You get out. You take a bow. You read the sign. No parking. Ever.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_pkbow",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You",
+      "bg": "toon_pkbow",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "bow"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "sign",
+      "bg": "toon_pksign",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true,
+      "marks": [
+       "No"
+      ]
+     }
+    ]
+   },
+   "figurative": [
+    "sign"
+   ]
+  },
+  {
+   "id": "s10",
+   "narration": "A tow truck shows up. He has to back in.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_pktow",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "A",
+      "bg": "toon_pktow",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "back"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s11",
+   "narration": "Everybody turns around.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_pkturn",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Everybody",
+      "bg": "toon_pkturn",
+      "insert": "plano",
+      "nudge": false
+     }
+    ]
+   },
+   "figurative": [
+    "turns around"
+   ]
+  },
+  {
+   "id": "s12",
+   "narration": "He turns down his radio.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_pkradio2",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "He",
+      "bg": "toon_pkradio2",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "down"
+      ]
+     }
+    ]
+   },
+   "pause_before": 0.35
+  }
+ ]
+}

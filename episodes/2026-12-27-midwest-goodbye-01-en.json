@@ -1,0 +1,525 @@
+{
+ "episode_id": "2026-12-27-midwest-goodbye-01-en",
+ "title": "The Midwest Goodbye Takes 9 Hours",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "comedy",
+ "tune": "porche",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "karaoke",
+ "auto_gags": false,
+ "auto_hour": false,
+ "experiment": "tipo de persona que todos conocemos (tus padres cuando te vas) y ritual que en el Medio Oeste reconoce cualquiera; final en bucle con el c",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "loop",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "comedy",
+  "topic": "us_satire",
+  "title": "number",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal",
+ "comment_hook": "Para mandárselo a tu padre: los dos golpecitos en el techo, «watch out for deer» y la fiambrera; el ciervo dice lo mismo que él",
+ "loop": true,
+ "prueba": true,
+ "lane": "test",
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "You slap your knees. You say, welp. In the Midwest, that means you're leaving. In about nine hours.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_gbwelp",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "THE MIDWEST",
+      "hi": "GOODBYE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You",
+      "bg": "toon_gbwelp",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "welp",
+       "leaving"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "nine",
+      "bg": "toon_gbclock",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     }
+    ]
+   },
+   "seen": {
+    "knees": "sofa"
+   },
+   "figurative": [
+    "slap"
+   ]
+  },
+  {
+   "id": "s2",
+   "narration": "First, everybody stands up. And nobody moves.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_gbstand",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "First",
+      "bg": "toon_gbstand",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "nobody"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "You make it to the door. Your hand is on the handle. Your dad brings up his knee surgery.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_gbdoor",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You",
+      "bg": "toon_gbdoor",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "hand",
+       "dad"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "knee",
+      "bg": "toon_gbknee",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true,
+      "shows": "doctor"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "You make it to the porch. Now it's Uncle Dale's divorce.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_gbporch",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You",
+      "bg": "toon_gbporch",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "divorce"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "You make it to the car. Your mom brings you a casserole. Your dad leans on the window. So, what kinda mileage ya get on this?",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_gbmom",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You",
+      "bg": "toon_gbmom",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "casserole"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "dad",
+      "bg": "toon_gbdad",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "what"
+      ]
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "dad",
+     "text": "So, what kinda mileage ya get on this?"
+    }
+   ],
+   "seen": {
+    "casserole": "mac_tray"
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "It snows. It melts. Birds move in.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_gbsnow",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "It",
+      "bg": "toon_gbsnow",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "melts",
+      "bg": "toon_gbmelt",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Birds",
+      "bg": "toon_gbbirds",
+      "insert": "plano",
+      "nudge": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "Finally, he taps the roof. Twice. You're free. Watch out for deer!",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_gbtap",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Finally",
+      "bg": "toon_gbtap",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "taps",
+       "Twice"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Watch",
+      "bg": "toon_gbbye",
+      "insert": "plano",
+      "nudge": false
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "dad",
+     "text": "Watch out for deer!"
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "narration": "You drive forty feet. There's a deer. He leans on the window. So, what kinda mileage ya get on this?",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_gbroad",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You",
+      "bg": "toon_gbroad",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "deer"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "He",
+      "bg": "toon_gbdeer",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "what"
+      ]
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "deer",
+     "text": "So, what kinda mileage ya get on this?"
+    }
+   ],
+   "figurative": [
+    "drive"
+   ]
+  },
+  {
+   "id": "s9",
+   "narration": "You turn off the car. And…",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_gboff",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You",
+      "bg": "toon_gboff",
+      "insert": "plano",
+      "nudge": false
+     }
+    ]
+   },
+   "pause_before": 0.6
+  }
+ ]
+}

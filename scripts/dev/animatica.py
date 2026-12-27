@@ -39,8 +39,31 @@ def speak(ep: dict, say, words, runs) -> tuple[np.ndarray, list]:
     x = np.concatenate(parts); return x / max(1e-6, float(np.abs(x).max())) * 0.85, timed
 
 
+def draw(a) -> int:
+    """El vídeo, con lo que ha dejado preparado la parte del sonido (props.json y mix.wav)."""
+    from cutaway.engine import run
+    out = Path(a.out) if a.out else ROOT / "out" / "animatica" / Path(a.episode).stem; props = json.loads((out / "props.json").read_text(encoding="utf-8")); total = sum(s["frames"] for s in props["scenes"])
+    # el 3D, a la medida de la vista previa (`draft_3d`): los fotogramas sueltos siguen con props.json, a tamaño real
+    draft = {**props, "upgrades": [*(props.get("upgrades") or []), "draft_3d"]}; (out / "props_video.json").write_text(json.dumps(draft), encoding="utf-8")
+    # en trozos a la vez: un navegador solo usa un núcleo y pico
+    N = max(1, a.procs); cut = [round(total * i / N) for i in range(N + 1)]; parts = [out / f"trozo_{i}.mp4" for i in range(N)]; jobs = []
+    for i in range(N):
+        cmd = ["npx", "remotion", "render", "src/index.ts", "Episode", str(parts[i].resolve()), f"--props={(out / 'props_video.json').resolve()}", f"--frames={cut[i]}-{cut[i + 1] - 1}", f"--scale={a.scale}", "--crf=19", "--muted", "--log=error", "--concurrency=1", "--gl=swangle", "--timeout=240000"]
+        if os.environ.get("REMOTION_BROWSER_EXECUTABLE"):
+            cmd.append(f"--browser-executable={os.environ['REMOTION_BROWSER_EXECUTABLE']}")
+        jobs.append((cmd, subprocess.Popen(cmd, cwd=run.RENDER)))
+    if any([j.wait() and subprocess.run(cmd, cwd=run.RENDER).returncode for cmd, j in jobs]):   # el que se cae se repite una vez, ya solo
+        raise SystemExit("un trozo del vídeo no se ha podido dibujar")
+    (out / "trozos.txt").write_text("".join(f"file '{p.resolve()}'\n" for p in parts), encoding="utf-8")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(out / "trozos.txt"), "-c", "copy", str(out / "mudo.mp4")], check=True)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(out / "mudo.mp4"), "-i", str(out / "mix.wav"), "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest", str(out / "animatica.mp4")], check=True)
+    print(out / "animatica.mp4"); return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); ap.add_argument("episode"); ap.add_argument("--out"); ap.add_argument("--no-video", action="store_true"); ap.add_argument("--scale", default="0.5"); ap.add_argument("--procs", type=int, default=2); a = ap.parse_args()
+    if not a.no_video:   # el sonido, en otro proceso: así suelta su memoria (0,7 GB) antes de dibujar; con dos navegadores abiertos el sistema mataba uno a mitad del vídeo (27-12-2026)
+        subprocess.run([sys.executable, str(Path(__file__).resolve()), a.episode, "--no-video", *(["--out", a.out] if a.out else [])], check=True); return draw(a)
     from kokoro_onnx import Kokoro
 
     from cutaway.engine import mixdown, run
@@ -49,8 +72,13 @@ def main() -> int:
     src = Path(a.episode); out = Path(a.out) if a.out else ROOT / "out" / "animatica" / src.stem; out.mkdir(parents=True, exist_ok=True)
     ep = load_and_validate(src)
     # la voz se guarda: si el texto no cambia (solo planos, pausas o sitios), la siguiente vista previa no la vuelve a hacer
+    real, times = src.resolve().parent / "voz" / f"{ep['episode_id']}.wav", src.resolve().parent / "voz" / f"{ep['episode_id']}.words.json"   # la voz de verdad, si ya se grabó (voz.yml, 27-12-2026)
+    good = json.loads(times.read_text(encoding="utf-8")) if real.exists() and times.exists() else {}; good = good if good.get("key") == run.voice_key(ep) else {}
     key = hashlib.sha1(json.dumps([[w, [p["narration"] for p in ps]] for w, ps in run.speaker_runs(ep)] + [sorted(VOICES.items())]).encode()).hexdigest()[:12]; keep = out / f"voz_{key}.npz"
-    if keep.exists():
+    if good:
+        from cutaway.engine import dialogue
+        x = dialogue.read(real); timed = [(float(a), float(b), str(c)) for a, b, c in good["words"]]; print("voz: la de verdad")
+    elif keep.exists():
         d = np.load(keep, allow_pickle=False); x = d["x"]; timed = [(float(a), float(b), str(c)) for a, b, c in zip(d["a"], d["b"], d["w"])]
     else:
         k = Kokoro(*map(str, voice._kokoro_files()))
@@ -70,24 +98,7 @@ def main() -> int:
     for s in sc:
         print(f"{s['id']:>4} {s['start'] / 30:6.2f} s · dura {s['frames'] / 30:4.2f}  " + " | ".join(f"{b['at']:.2f} {b.get('hi') or b.get('head')}" for b in s["visual"].get("beats") or []))
     print(f"{man['duration_s']} s de vídeo · {out}")
-    if a.no_video:
-        return 0
-    # el 3D, a la medida de la vista previa (`draft_3d`): los fotogramas sueltos siguen con props.json, a tamaño real
-    draft = {**props, "upgrades": [*(props.get("upgrades") or []), "draft_3d"]}; (out / "props_video.json").write_text(json.dumps(draft), encoding="utf-8")
-    # en trozos a la vez: un navegador solo usa un núcleo y pico
-    N = max(1, a.procs); cut = [round(total * i / N) for i in range(N + 1)]; parts = [out / f"trozo_{i}.mp4" for i in range(N)]; jobs = []
-    for i in range(N):
-        cmd = ["npx", "remotion", "render", "src/index.ts", "Episode", str(parts[i].resolve()), f"--props={(out / 'props_video.json').resolve()}", f"--frames={cut[i]}-{cut[i + 1] - 1}", f"--scale={a.scale}", "--crf=19", "--muted", "--log=error", "--concurrency=1", "--gl=swangle"]
-        if os.environ.get("REMOTION_BROWSER_EXECUTABLE"):
-            cmd.append(f"--browser-executable={os.environ['REMOTION_BROWSER_EXECUTABLE']}")
-        jobs.append(subprocess.Popen(cmd, cwd=run.RENDER))
-    if any([j.wait() for j in jobs]):
-        raise SystemExit("un trozo del vídeo no se ha podido dibujar")
-    (out / "trozos.txt").write_text("".join(f"file '{p.resolve()}'\n" for p in parts), encoding="utf-8")
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(out / "trozos.txt"), "-c", "copy", str(out / "mudo.mp4")], check=True)
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(out / "mudo.mp4"), "-i", str(out / "mix.wav"), "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest", str(out / "animatica.mp4")], check=True)
-    print(out / "animatica.mp4"); return 0
-
+    return 0
 
 if __name__ == "__main__":
     raise SystemExit(main())
