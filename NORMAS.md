@@ -896,3 +896,35 @@ Sale solo; no hay que escribir nada nuevo en el guion. Las cuentas están en `Co
 - **Puertas** (Luis: «que se vea cómo la mano contacta y tira»): `"door": "swing"` con `"pose": "open_door"` o andando hacia ella: se pone del lado del pomo, lo agarra, tira y la hoja se abre hacia la cámara; lo que estorbe delante de la puerta se quita.
   En un sitio con la cámara puesta a mano, quien hace `open_door` va a 0,5–0,9 m del pomo de la puerta (`burst_door`, `door`, `front_porch`): la mano va sola hasta él y lo sigue. Más lejos no llega: la mano no toca nada.
 - **Coche por dentro** (`car_side`): con `trays`, las fuentes van apiladas a un lado con su cinta escrita; sin ellas, café y palanca. Nada de bloques sin forma detrás del subtítulo.
+
+## 35. Réplicas con un cambio, y las piezas de los doce vídeos del 28-12-2026 (27-12, Luis: «vídeos parecidos pero cambiando ciertos detalles, para ver si ha sido los vídeos o ha sido suerte»)
+- **Una réplica copia la construcción y cambia el tema.** Se mantiene lo que pudo hacer que funcionara (cómo abre, cuántas vueltas da, el tipo de final, la duración, la hora y las redes) y cambia todo lo
+  que se ve y se cuenta: sitio, objeto, chistes y personajes. El episodio lo dice en `"replica_of": "<id del original>"` y en `experiment` qué se queda y qué cambia. El veredicto se escribe ANTES de publicar
+  (cuántos de cuántos tienen que pasar de qué cifra para decir que fue el vídeo y no la suerte) y se lee a los dos días.
+- **Redes por vídeo:** `"nets": ["instagram"]` en el episodio = solo esas (como mucho cuatro al día por canal en TikTok). La ficha lleva igual los textos de las tres.
+- **Título `everyone`:** alguien que todo el mundo tiene, con every o your y sin pregunta («Every Dad Asleep In Front Of The TV»).
+- **Las vistas previas se hacen en GitHub, todas a la vez:** `gh workflow run previas.yml --ref main -f episodes="<id> <id>" -f ref=<rama> -f que=fotos|video|todo|pruebas` (en ORYNAX, `motor-previas.yml`). Una
+  máquina por episodio; lo que sale queda en la rama `previas`, en `<id>/`: `hoja.jpg` (un fotograma de cada plano), `ensayo.txt` y `previa.mp4`. En local, `scripts/dev/fotos.py episodes/<id>.json --planos "2.3:.2/.8"`.
+- **Voz guardada con el modelo de reserva:** vale para la vista previa; el render vuelve a pedir la buena y solo si no hay cupo sale con la guardada (`run.better_voice`).
+- **Dormido de verdad:** `"asleep": true` en un actor: ojos cerrados desde el primer fotograma, ronca con la boca y las manos descansan en la barriga (`Belly.restArms`).
+- **Gestos nuevos:** `shush` (dedo en los labios), `cheek` (pellizco o caricia en la cara del otro: `touch` se agacha hasta el suelo), `hold_up` (enseña en alto lo que lleva) y `cough` (tose tapándose).
+  **Quemado por el sol:** `"sunburn": true`. **Gorros:** `sailor`, `surgeon`, `shower`, `fire`, `hard`, `ninja`.
+  **En la mano:** `wife_page`, `last_page`, `bath_brush`, `whole_pizza` (con las dos manos por debajo), `cruise_fork`, `good_shampoo`, `hotel_shampoo`, `job_duck`, `duck_trophy`, `key_ring`, `shoes`, `plug_end`,
+  `sand_shovel`, `tiny_knife`, `lunch_kevin`, `phone_cookies`, `phone_terms`.
+- **Piezas nuevas** (`Pieces18.ts` a `Pieces22.ts`): brazos que entran por el borde (`arm_in`: `a` hacia dónde apunta, `to` qué hace la mano, `look` manga y piel), pizza que se corta (`pizza_pan`: `a` grados según la
+  palabra, `knife`, `slide`, `glory`), condiciones de uso en papel de váter y en montaña (`terms_page`, `terms_roll`, `page_mountain`), caballo (`horse`), barco y balsa de galleta (`cookie_ship`, `cookie_raft`,
+  `wave_sea`), sillón de padre con telarañas (`recliner`, `webs`), tele con barcos (`boat_tv`), mando gigante (`tv_remote_big`), ojo de cerca y escáner (`big_eye`, `brain_scan`, `brain_cap`), plato de pasta, carretilla
+  y puerta atascada (`pasta_plate`, `food_barrow`, `stuck_door`), camión de bomberos a la mesa (`truck_guest`), albóndigas que se cuentan (`meatball_grid`), perro grande y su familia (`big_dog`, `dog_family`), toro
+  mecánico y toro de verdad (`mech_bull` con `rider`, `real_bull`), lavado de coches (`car_wash`), cañón (`canyon`), día y noche a saltos (`day_night`), tejado y techo roto (`bar_roof`, `ceiling_hole`), casa que duerme
+  y oídos (`sleepy_house`, `peekers`), escalera que grita (`scream_stair`), retrato (`portrait_frame`), llaves (`key_wreath`, `jingle`), nieve de migas (`snowfall`, `snack_cloud`), furgoneta por delante, por dentro y
+  por fuera (`van_front`, `van_bench`, `family_van`), espejo (`mirror_eyes`), litera (`bunk_big`), autobús que sube con globos (`town_bus`, `balloon_ropes`), atril, sombrero que cae y polvo al aterrizar (`lectern`,
+  `hat_drop`, `land_dust`), playa (`seagull`, `sand_hospital`, `tide`, `surf_wave`, `sand_bucket`, `nose_crab`, `flip_flops`), noticiario (`news_bar`), trineo de maleta (`suitcase_sled`), pato con traje (`suit_duck`),
+  gala (`gala_stage`, `gala_table`) y edificio sin ventanas (`blank_building`).
+- **Coche por dentro:** quien va sentado lleva `"legs": false` (ahora también el protagonista) y una fila de respaldos por delante (`van_bench` con `"heads": false`): sin ella parecen flotar. Los carteles del
+  exterior (motel, calle) van en todos los planos de esa escena, no en uno sí y en otro no.
+- **Tiznado** (`take: "burnt"`): lo que trae en las manos también se ennegrece, menos la pizza recién hecha.
+- **Abrazo:** los dos de lado enseñan la nuca. Uno, de pie y casi de frente (`stand`), y el otro le abraza (`hug` con `pair` y `ry` ±1,2): se ve una cara.
+- **Lo que se aprendió mirando las hojas:** los rayos de «tesoro» van POR DETRÁS de la gente (por delante la dejan amarilla). Unas letras en fila (`wave_words` con `row`) ocupan 0,9 × `size` × letras y el plano enseña
+  0,41 × distancia: si no caben, se ven partidas. Lo que se enseña en la mano va lejos del borde y sin nadie delante. Un agujero en el suelo solo se entiende desde arriba (`pitch` ≥ 0,4). Lo que alguien lleva se
+  lleva con las manos (`prop`), nunca flotando a la altura del pecho; el humo y el vapor, a los lados: por delante tapan la cara. Números y letras pintados sobre un cielo lejano salen pálidos si no llevan
+  una chapa maciza detrás. El rótulo del informativo (`news_bar`), por encima del subtítulo y de 1,3 m de ancho a 4,5 m de la cámara.
