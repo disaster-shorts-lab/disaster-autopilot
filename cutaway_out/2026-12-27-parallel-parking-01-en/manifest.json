@@ -1,0 +1,115 @@
+{
+  "episode_id": "2026-12-27-parallel-parking-01-en",
+  "title": "It Took Me 58 Tries To Parallel Park",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 1.0,
+  "duration_s": 40.5,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 3.7
+    },
+    {
+      "id": "s2",
+      "start_s": 3.7,
+      "seconds": 4.17
+    },
+    {
+      "id": "s3",
+      "start_s": 7.87,
+      "seconds": 4.47
+    },
+    {
+      "id": "s4",
+      "start_s": 12.33,
+      "seconds": 3.67
+    },
+    {
+      "id": "s5",
+      "start_s": 16.0,
+      "seconds": 2.9
+    },
+    {
+      "id": "s6",
+      "start_s": 18.9,
+      "seconds": 2.6
+    },
+    {
+      "id": "s7",
+      "start_s": 21.5,
+      "seconds": 2.97
+    },
+    {
+      "id": "s8",
+      "start_s": 24.47,
+      "seconds": 4.23
+    },
+    {
+      "id": "s9",
+      "start_s": 28.7,
+      "seconds": 5.13
+    },
+    {
+      "id": "s10",
+      "start_s": 33.83,
+      "seconds": 2.3
+    },
+    {
+      "id": "s11",
+      "start_s": 36.13,
+      "seconds": 1.63
+    },
+    {
+      "id": "s12",
+      "start_s": 37.77,
+      "seconds": 2.73
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 1.55,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [
+      "color: negro % 51 (bien: 0–34) de 16.0 a 17.5 s",
+      "color: negro % 60 (bien: 0–34) de 38.0 a 40.5 s",
+      "color: sombras grises de 8.0 a 10.0 s",
+      "color: sombras grises de 11.5 a 12.5 s"
+    ],
+    "motion": {
+      "any_moving_pct": 90.8,
+      "local_moving_pct": 89.2,
+      "dead_pct": 9.2,
+      "longest_dead_s": 0.37,
+      "moving_area_pct": 12.3,
+      "composition_change_s": 2.53,
+      "hard_cuts": 11
+    },
+    "color": {
+      "claridad": 54.8,
+      "contraste": 20.0,
+      "negro %": 1.0,
+      "quemado %": 0.1,
+      "color": 24.6,
+      "sombra": 15.1
+    },
+    "duration_s": 40.5,
+    "lufs": -14.1,
+    "size_mb": 24.1,
+    "flashes": [],
+    "redrawn": []
+  },
+  "commit": "46d4877a565a0912cd7d848596956a2f8224b296",
+  "audio_sync": {
+    "cuts": 11,
+    "on_beat_pct": 90.9,
+    "median_offset_ms": 43
+  }
+}
