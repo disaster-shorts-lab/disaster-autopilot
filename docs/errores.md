@@ -470,3 +470,8 @@ vídeo por bueno, repasar la lista entera.
 | 27-12 | Los números sobre el cielo salían medio transparentes | Chapa maciza detrás de lo pintado (`count_up`) |
 | 27-12 | Tosía con la mano en la tripa | El puño a la altura de la boca (la muñeca, 15 cm más arriba que en «shh») y la otra mano en el pecho |
 | 27-12 | Las vistas previas salían de una en una, a diez minutos cada una, y Luis esperaba horas | `previas.yml`: una máquina de GitHub por episodio, todas a la vez |
+| 27-12 | Quien estaba sentado se pasaba el plano entero en la misma postura, con las manos en las rodillas | `Attitudes.SEATS`: cambia en la palabra fuerte; `test_sentados_27dic.py` |
+| 27-12 | De cerca, los dedos apoyados en la rodilla salían a trozos por la tela: la mano iba a un punto fijo, dentro de la pierna | `Gestures.onLap` mide el muslo y dobla la muñeca; ninguna mano a más de 4 cm dentro, en 13 ánimos y 4 personajes |
+| 27-12 | Al echarse hacia delante, la cara atravesaba la tarjeta de seguridad del avión | `Body.sitTight`: en un plano puesto a mano la cara no se va de su sitio |
+| 27-12 | Los animales del sitio movían la cabeza de un lado a otro sin parar, todos al mismo compás | `Beast.ts` (`acts`, `still`): quietos, y de golpe otra cosa; `test_animales_27dic.py` |
+| 27-12 | Tres aburridos en una fila de sillas se dormían y se despertaban a la vez | `Gestures.nodClock`: cada uno, a su compás |
