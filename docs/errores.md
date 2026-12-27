@@ -447,3 +447,11 @@ vídeo por bueno, repasar la lista entera.
 | 27-12 | El policía que pone la multa, dos segundos clavado mientras le hablan | Dar algo al de al lado y escuchar también llevan figura (`give_to`, `LISTEN`) |
 | 27-12 | Tres segundos y medio celebrando con el mismo bote | Otra manera de celebrar en la palabra fuerte (`Keys.SWAPS`), y el sonido la sigue (`foley.acted`) |
 | 27-12 | Tres parpadeos en medio segundo al volver los ojos a su sitio | El parpadeo al azar se calla si ya parpadea al cambiar de postura (`Keys.changesNear`) |
+| 27-12 | Los rayos que hacen brillar la pizza como un tesoro iban por delante de la gente y le ponían la cara amarilla | Por detrás de todos (`pizza_pan`, `gz`) y, delante, solo destellos; `test_replicas_28dic` |
+| 27-12 | Dormido en el sillón, abría los ojos medio segundo en cada corte | `setAsleep(2)`: cerrados desde el primer fotograma |
+| 27-12 | Sentado en el coche, las botas de Earl salían por debajo del asiento (`legs: false` solo valía para la familia) | Vale para todos (`setActor`) |
+| 27-12 | La olla de sopa y la pizza flotaban delante del pecho, con los brazos caídos | Son objetos de mano, cogidos con las dos (`whole_pizza`, `soup_pot`: `TWO_HANDS` y `Hold2.WAY`) |
+| 27-12 | El agujero donde estaba el restaurante no se veía: quedaba por debajo de la calcomanía del suelo | `crater` a 4 cm y la cámara desde arriba |
+| 27-12 | Los números sobre el cielo salían medio transparentes | Chapa maciza detrás de lo pintado (`count_up`) |
+| 27-12 | Tosía con la mano en la tripa | El puño a la altura de la boca (la muñeca, 15 cm más arriba que en «shh») y la otra mano en el pecho |
+| 27-12 | Las vistas previas salían de una en una, a diez minutos cada una, y Luis esperaba horas | `previas.yml`: una máquina de GitHub por episodio, todas a la vez |
