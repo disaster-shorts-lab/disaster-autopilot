@@ -1,41 +1,41 @@
 {
- "date": "2026-12-26",
- "launched": "2026-12-26T08:53:50+00:00",
+ "date": "2026-12-27",
+ "launched": "2026-12-27T12:28 a mano",
  "items": [
   {
-   "episode": "episodes/2026-12-26-what-day-01-en.json",
+   "episode": "episodes/2026-12-27-midwest-goodbye-01-en.json",
    "slot": "14:00",
-   "sha": "5d474c6c87def8c32292c05655fc650ff486ae6b",
+   "sha": "46d4877a565a0912cd7d848596956a2f8224b296",
    "key": "pruebas"
   },
   {
-   "episode": "episodes/2026-12-26-no-receipt-01-en.json",
+   "episode": "episodes/2026-12-27-one-trip-01-en.json",
    "slot": "16:00",
-   "sha": "5d474c6c87def8c32292c05655fc650ff486ae6b",
+   "sha": "46d4877a565a0912cd7d848596956a2f8224b296",
    "key": "pruebas"
   },
   {
-   "episode": "episodes/2026-12-26-fifteen-again-01-en.json",
+   "episode": "episodes/2026-12-27-parallel-parking-01-en.json",
    "slot": "18:00",
-   "sha": "5d474c6c87def8c32292c05655fc650ff486ae6b",
+   "sha": "46d4877a565a0912cd7d848596956a2f8224b296",
    "key": "pruebas"
   },
   {
-   "episode": "episodes/2026-12-26-straight-line-01-en.json",
+   "episode": "episodes/2026-12-27-the-cookout-01-en.json",
    "slot": "19:00",
-   "sha": "334f7b1eb344411e88a61fec59074595021f938e",
+   "sha": "46d4877a565a0912cd7d848596956a2f8224b296",
    "key": ""
   },
   {
-   "episode": "episodes/2026-12-26-other-moms-box-01-en.json",
+   "episode": "episodes/2026-12-27-the-roommate-girlfriend-01-en.json",
    "slot": "21:30",
-   "sha": "adfac65d2f44450a90e237a85bec4d2a5784b550",
+   "sha": "46d4877a565a0912cd7d848596956a2f8224b296",
    "key": ""
   },
   {
-   "episode": "episodes/2026-12-26-left-cart-01-en.json",
+   "episode": "episodes/2026-12-27-the-quarter-01-en.json",
    "slot": "00:00",
-   "sha": "f70509b0a4d5870df3858263f4ed86546dbcc8b0",
+   "sha": "46d4877a565a0912cd7d848596956a2f8224b296",
    "key": ""
   }
  ]
