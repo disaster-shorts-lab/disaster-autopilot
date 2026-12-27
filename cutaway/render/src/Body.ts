@@ -9,7 +9,7 @@
 import { has } from "./upgrades";
 import * as THREE from "three";
 import { accentCurve, hash, hearNod, hits, noise, PEAK, seedOf, strongBeat, VOICE, type Arms } from "./Natural";
-import { RUN_K, WALK_K } from "./Gait";
+import { braking, cycleOf, stepOf } from "./Gait"; import { pace, sway } from "./Pace";
 import { attitudeBody, attitudeHands, freeHand, freeKey, variantOf } from "./Attitudes";
 import { ANTIC, asideKeys, changesNear, takeBack, LEAD, lineOf, LIVE, MOVE, poseKeys, SPAN, SWAPS, swing, type Key } from "./Keys";
 import { CLAP_W, HANDS, WHOLE, armShot, blendArm, nudgeHand, swingArm, type ArmShot, chinUp, donHat, duo, enter, holdDoor, holdOne, laughFold, stretchArm, LIE, LYING, inBed } from "./Gestures";
@@ -56,12 +56,13 @@ export function plant(q: BodyParts, dx: number, dy: number, tap = 0, flat?: (kne
  *  Gait.ts; aquí, brazos, tronco y cabeza según el ánimo. Con las manos ocupadas (bandeja, pavo…) los brazos no se tocan. */
 export const BOTH_HANDS = new Set(["steering_wheel", "pie", "toaster", "turkey", "sample_tray", "ham", "cookies", "bomb", "trophy", "gift", "parcel", "laptop", "controller", "pillow", "bowling_ball", "piggy_bank", "plant_pot", "fishbowl"]);   // = Toon3D.TWO_HANDS
 export function stride(p: P, t: number, q: BodyParts, mood: string) {
-  const run = p.pose === "run", c = p.dist !== undefined ? p.dist * (run ? RUN_K : WALK_K) + 0.9 : run ? t * 11 + 0.9 : t * 8.5, s = Math.sin(c), up = Math.abs(Math.cos(c));   // up = 1 al pisar
+  const run = p.pose === "run", c = cycleOf(p, t, run, stepOf(p)), s = Math.sin(c), up = Math.abs(Math.cos(c));   // up = 1 al pisar
   const { torso, head, LA, RA } = q, who = Math.round((p.fx ?? 0.5) * 97), n = noise(t * 0.9, who + 5);
   if (p.gait === "waddle") return;
+  if (!run && has("clean_frame")) return pace(p, t, q, mood, BOTH_HANDS.has(p.prop ?? ""));   // por capas y con la figura de su ánimo (Pace.ts)
   const busy = BOTH_HANDS.has(p.prop ?? ""), arm = (A: ArmP | undefined, x: number, z: number, e: number, ez = 0) => { if (A?.sh && !busy) { A.sh.rotation.set(x, 0, z); A.el.rotation.set(e, 0, ez); } };
   const hx = head.rotation.x, lean = (x: number, look = 0.85) => { torso.rotation.x = x; head.rotation.x = hx - look * x; };   // la cabeza compensa: la visera tapaba los ojos en media carrera
-  const w = Math.min(1, Math.max(0, p.bt / 0.18));   // en el arranque, del gesto normal al del ánimo
+  const w = p.came ? 1 : Math.min(1, Math.max(0, p.bt / 0.18));   // en el arranque, del gesto normal al del ánimo
   if (run) {
     lean(0.24 + 0.05 * up); torso.rotation.y = 0.24 * s; torso.rotation.z = 0.04 * Math.cos(c); head.rotation.y -= 0.16 * s; head.rotation.z += 0.03 * Math.cos(c);
     const pump = (A: ArmP | undefined, d: number, sd: number) => arm(A, 0.12 - 1.15 * d, sd * (0.16 + 0.1 * Math.max(0, -d)), -1.45 - 0.35 * d, -sd * 0.25 * Math.max(0, d));
@@ -73,6 +74,9 @@ export function stride(p: P, t: number, q: BodyParts, mood: string) {
     } else if (mood === "stoned") {   // los brazos hacia atrás, el tronco delante y la cabeza flotando
       lean(0.5 + 0.03 * up, 0.95); torso.rotation.y = 0.07 * s; torso.rotation.z = 0.07 * Math.sin(t * 2.1);
       arm(LA, 0.95 * w + 0.07 * s, -0.2, -0.12, 0); arm(RA, 0.95 * w - 0.07 * s, 0.2, -0.12, 0); head.rotation.z += 0.12 * Math.sin(t * 2.1 - 0.7);
+    } else if (mood === "evil" && has("clean_frame")) {   // se escapa encogido, frotándose las manos y mirando atrás
+      lean(0.4 + 0.03 * up, 0.95); torso.rotation.y = 0.06 * s; const rub = 0.07 * Math.sin(t * 13); arm(LA, -0.62 + rub, 0.06, -1.5, 0.42); arm(RA, -0.62 - rub, -0.06, -1.5, -0.42);
+      head.rotation.y -= 0.6 * smooth(Math.max(0, noise(t * 0.9, who + 17)) * 2.2) * Math.sign(q.body.rotation.y || 1);
     } else if (mood === "happy" || mood === "love") {   // a saltos, con los brazos abiertos
       lean(0.1 + 0.05 * up); torso.rotation.z = 0.1 * Math.cos(c); const sw = (d: number, sd: number) => [-0.25 - 1.15 * d, sd * (0.62 + 0.2 * up), -0.75 - 0.3 * d] as const;
       const l = sw(s, -1), r = sw(-s, 1); arm(LA, l[0], l[1], l[2]); arm(RA, r[0], r[1], r[2]); head.rotation.z -= 0.09 * Math.cos(c);
@@ -82,6 +86,8 @@ export function stride(p: P, t: number, q: BodyParts, mood: string) {
     } else if (mood === "sad" || mood === "cry") {   // sin fuerzas: tronco vencido y brazos que cuelgan y se balancean
       lean(0.38, 0.35); arm(LA, -0.5 - 0.35 * Math.sin(c - 0.6), -0.1, -0.25); arm(RA, -0.5 + 0.35 * Math.sin(c - 0.6), 0.1, -0.25); head.rotation.z += 0.1 * Math.sin(c - 0.8);
     } else { pump(LA, s, -1); pump(RA, -s, 1); if (mood === "angry") lean(0.36 + 0.05 * up, 0.75); }
+    if (has("clean_frame")) { const z = torso.rotation.z, h = head.rotation.z; sway(p, t, q); torso.rotation.z += z; head.rotation.z = h + 0.5 * (head.rotation.z - h); head.rotation.x += 0.05 * Math.cos(2 * (c - 0.9)); }   // el cuerpo se aplasta al pisar y la cabeza llega tarde
+    const b = has("clean_frame") ? braking(p) : 0; if (b) { const go = (a: THREE.Euler, k: "x" | "z", to: number, w = 1) => { a[k] += (to - a[k]) * b * w; }; go(torso.rotation, "x", -0.36); go(torso.rotation, "z", 0); go(head.rotation, "x", hx + 0.24); if (!busy) ([[LA, -1], [RA, 1]] as const).forEach(([A, sd]) => { if (A?.sh && A.sh.rotation.x > -2) { go(A.sh.rotation, "x", -0.95, 0.85); go(A.sh.rotation, "z", sd * 0.42, 0.85); go(A.el.rotation, "x", -0.5, 0.85); } }); }   // frena: el cuerpo se queda atrás y los brazos se le van hacia delante
     return;
   }
   // andando
@@ -105,7 +111,7 @@ export function perform(p: P, t: number, q: BodyParts, rigAt: (d: number) => Arm
   q.torso.position.y = (q.torso.userData.y0 ??= q.torso.position.y) as number;   // se suma cada fotograma: siempre desde su altura
   q.body.position.z = 0; q.head.userData.sway = undefined;
   if (ps === "walk" || ps === "run") q.body.position.x = 0;
-  const root = q.body.parent; if (root) { root.userData.steady = undefined; root.userData.bigDuo = false; }
+  const root = q.body.parent; if (root) { root.userData.steady = undefined; root.userData.bigDuo = false; root.userData.walks = ps === "walk" || ps === "run"; }
   for (const A of [q.LA, q.RA]) A?.el.children.forEach((c) => { if (c.userData.pin) c.userData.pin = undefined; });   // manos sueltas otra vez: quien las fije a algo (Hold2, Rides) lo hace después
   stretchArm(q.LA, 1); stretchArm(q.RA, 1); if (root) { root.userData.arms = [q.LA, q.RA]; root.userData.legs = [q.L, q.R]; }
   if (root) { root.userData.regrip = undefined; root.userData.rig = q; }
@@ -254,20 +260,23 @@ export function blended<Q extends { pose: string; bt: number; prop?: string; fro
   return (p: Q, ...a: A) => {
     if (p.prop && SAME_PROP[p.prop]) p = { ...p, prop: SAME_PROP[p.prop] };
     if (p.prop && AT_EAR.has(p.pose) && /^phone_(?!light|dead)/.test(p.prop)) p = { ...p, prop: "smartphone" };   // a la oreja no se le ve la pantalla
-    if (p.fromBt === undefined || p.from === undefined || p.bt >= BLEND_S + BLEND_FAR + (has("clean_frame") ? TAIL : 0) || p.bt < 0 || NO_BLEND.has(p.pose) || NO_BLEND.has(p.from)) return pose(p, ...a);
+    const go = p as { dist?: number }, stops = has("clean_frame") && p.from !== undefined && NO_BLEND.has(p.from) && !NO_BLEND.has(p.pose) && go.dist !== undefined; if (stops && p.fromBt === undefined) p = { ...p, fromBt: 1 };   // AL LLEGAR Y AL ARRANCAR (27-12-2026): de la última zancada a estar de pie, los brazos y el tronco pasaban en un fotograma
+    if (p.fromBt === undefined || p.from === undefined || p.bt >= BLEND_S + BLEND_FAR + (has("clean_frame") ? TAIL : 0) || p.bt < 0 || (has("clean_frame") ? NO_BLEND.has(p.pose) && NO_BLEND.has(p.from) : NO_BLEND.has(p.pose) || NO_BLEND.has(p.from))) return pose(p, ...a);
     const s0 = VOICE.start; if (p.holdFrom !== undefined) VOICE.start = VOICE.now - p.fromBt;   // el gesto del que viene, tal como estaba: con los golpes de voz de SU plano
     pose({ ...p, pose: p.from, bt: p.fromBt, nth: p.fromNth ?? p.nth, from: undefined, fromBt: undefined, hold: p.holdFrom, swap: p.swapFrom, holdAt: undefined }, ...a); VOICE.start = s0;
     const arms = ((root.userData.arms as (ArmP | undefined)[] | undefined) ?? []).filter((A): A is ArmP => !!A?.sh), mine = new Set<THREE.Object3D>(arms.flatMap((A) => [A.sh!, A.el]));
     js ??= joints(root); const body = js.filter((o) => !mine.has(o));
     const was = body.map((o) => ({ q: o.quaternion.clone(), p: o.position.clone(), s: o.scale.clone() })), hands = arms.map((A) => armShot(A)), acts = has("clean_frame"); if (acts && !hd) root.traverse((o) => { if (!hd && o.userData.head) hd = o; }); const was0 = new Map(body.map((o, i) => [o, was[i]])), near = acts ? hands.map((h) => onHead(h.hand)) : [];
+    const feet = () => (root.userData.legs as LegP[] | undefined ?? []).map((g) => (g.knee.userData.ang as number | undefined) ?? 0), shoe = acts ? feet() : [];
     pose(acts ? { ...p, came: true } : p, ...a);   // con las dos entradas a la vez (el muelle de cada gesto y esta), la mano pegaba un salto de 35 cm a los seis fotogramas
     if (acts) {   // COMO LO DIBUJA UN ANIMADOR (27-12-2026; Keys.swing): se echa atrás, arranca, se pasa y se asienta; la cabeza sale un fotograma después que el pecho y las manos van las últimas, por su arco
-      const st = (root.userData.steady as { q: BodyParts } | undefined)?.q, to = arms.map((A) => armShot(A)), far = to.map((h) => onHead(h.hand)), at = p.bt - 0.06, len = (o: THREE.Object3D, b: Snap) => BLEND_S - 0.04 + BLEND_FAR * smooth((b.q.angleTo(o.quaternion) - 0.9) / 1.3);
+      const st = (root.userData.steady as { q: BodyParts } | undefined)?.q, to = arms.map((A) => armShot(A)), off = NO_BLEND.has(p.pose), far = to.map((h) => onHead(h.hand)), at = p.bt - (off ? 0.01 : 0.06), len = (o: THREE.Object3D, b: Snap) => BLEND_S - 0.04 + BLEND_FAR * smooth((b.q.angleTo(o.quaternion) - 0.9) / 1.3);
       const now = (o: THREE.Object3D): Snap => ({ q: o.quaternion.clone(), p: o.position.clone(), s: o.scale }), step = !st ? [] : [st.L, st.R].map((g, i) => { const w = was0.get(st.body), h = was0.get(g.hip), n = was0.get(g.knee); return !w || !h || !n ? 0 : smooth((footOf(w, h, n).distanceTo(footOf(now(st.body), now(g.hip), now(g.knee))) - 0.025) / 0.09) * bell(p.bt - 0.05 * i, 0, 0.2); });
       body.forEach((o, i) => { const b = was[i], T = len(o, b), w = o === hd ? swing(at - 0.034, 0.1, 0.15, T) : o === hd?.parent ? swing(at, 0.09, 0.1, T) : smooth((p.bt + 1 / 60) / (T + 0.04)); o.quaternion.copy(b.q.slerp(o.quaternion, w)); o.position.lerpVectors(b.p, o.position.clone(), w); o.scale.lerpVectors(b.s, o.scale.clone(), w); });
+      const now1 = feet(); (root.userData.legs as LegP[] | undefined ?? []).forEach((g, i) => { if (shoe[i] !== undefined && Math.abs(shoe[i] - now1[i]) > 0.01) (g.knee.userData.flat as ((a: number) => void) | undefined)?.(shoe[i] + (now1[i] - shoe[i]) * smooth((p.bt + 1 / 60) / BLEND_S)); });   // y los zapatos, con ellas
       step.forEach((k, i) => { const g = i ? st!.R : st!.L; if (k > 0.01) { g.hip.rotateX(-0.42 * k); g.knee.rotateX(0.84 * k); } });   // un pasito, y no resbalar
       hd?.updateMatrix();
-      arms.forEach((A, i) => { const sd = A.sh!.position.x < 0 ? -1 : 1, h = hd as THREE.Object3D | null, a0 = withHead(near[i], h, hands[i].hand), b0 = withHead(far[i], h, to[i].hand), T = 0.2 + 0.14 * Math.min(1, a0.distanceTo(b0) / 1.1); swingArm(A as never, sd, hands[i], to[i], a0, b0, swing(at - 0.03, 0.05, OWN_BODY.has(p.pose) ? 0.04 : 0.12, T), swing(at, 0, 0, T), smooth((at - T - 0.06) / 0.22), (near[i]?.k ?? 0) * (far[i]?.k ?? 0)); });
+      arms.forEach((A, i) => { const sd = A.sh!.position.x < 0 ? -1 : 1, h = hd as THREE.Object3D | null, a0 = withHead(near[i], h, hands[i].hand), b0 = withHead(far[i], h, to[i].hand), T = (off ? 0.15 : 0.2) + 0.14 * Math.min(1, a0.distanceTo(b0) / 1.1); swingArm(A as never, sd, hands[i], to[i], a0, b0, swing(at - (off ? 0 : 0.03), off ? 0 : 0.05, OWN_BODY.has(p.pose) || off ? 0.04 : 0.12, T), swing(at, 0, 0, T), smooth((at - T - 0.06) / 0.22), (near[i]?.k ?? 0) * (far[i]?.k ?? 0)); });
       if (root.userData.regrip) { const keep = arms.map((A) => onHead(armShot(A).hand)); root.userData.regrip = () => { hd!.updateMatrix(); arms.forEach((A, i) => { if (keep[i]) nudgeHand(A as never, withHead(keep[i], hd, armShot(A as never).hand)); }); }; }
       return; }
     body.forEach((o, i) => { const b = was[i], w = smooth((p.bt + 1 / 60) / (BLEND_S + BLEND_FAR * smooth((b.q.angleTo(o.quaternion) - 0.9) / 1.3))); o.quaternion.copy(b.q.slerp(o.quaternion, w)); o.position.lerpVectors(b.p, o.position.clone(), w); o.scale.lerpVectors(b.s, o.scale.clone(), w); });

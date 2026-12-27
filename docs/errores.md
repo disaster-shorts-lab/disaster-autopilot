@@ -448,6 +448,12 @@ vídeo por bueno, repasar la lista entera.
 | 27-12 | El policía que pone la multa, dos segundos clavado mientras le hablan | Dar algo al de al lado y escuchar también llevan figura (`give_to`, `LISTEN`) |
 | 27-12 | Tres segundos y medio celebrando con el mismo bote | Otra manera de celebrar en la palabra fuerte (`Keys.SWAPS`), y el sonido la sigue (`foley.acted`) |
 | 27-12 | Tres parpadeos en medio segundo al volver los ojos a su sitio | El parpadeo al azar se calla si ya parpadea al cambiar de postura (`Keys.changesNear`) |
+| 27-12 | Andaban todos igual, de cintura para abajo: el contento, el triste y el que huye daban el mismo paso | Un paso para cada ánimo (`Gait.WALKS`/`RUNS`) y su figura por capas (`Pace.ts`) · `test_andar_27dic.py` |
+| 27-12 | En cada pisada la cadera (y la cabeza con ella) caía 5 cm en un solo fotograma: la pierna de delante llegaba estirada de golpe | La caída se reparte (mínimo suavizado, `Gait.FALL`) y el pie llega a su sitio poco a poco; ahora, 2,6 cm como mucho |
+| 27-12 | Las pisadas sonaban 0,15 s después de tocar el suelo andando y 0,1 corriendo, desde el 24-12 | Faltaba por dónde empieza el ciclo (`STEP_PH` = el 0,9 de `Gait.cycleOf`); se compara con el pie dibujado en la prueba |
+| 27-12 | Quien llegaba andando o corriendo se clavaba en seco, y el acompañante pasaba a estar de pie en un fotograma | Frena (`STOP_WALK`, `STOP_RUN`, `braking`) y los dos se asientan al llegar |
+| 27-12 | La bolsa de la compra iba 13 cm metida en el suelo, la de basura 25, la maleta 16 y el palo de golf 30; y el paraguas tapaba la frente | `Carry.ts`: la mano sube lo que haga falta, medido con el objeto |
+| 27-12 | El polvo de los pasos salía a ritmo de reloj, también andando por la moqueta, y desaparecía de golpe al pararse | Sale de cada pisada y se queda donde nace (`Cartoon.buildStepDust`) |
 | 27-12 | Los rayos que hacen brillar la pizza como un tesoro iban por delante de la gente y le ponían la cara amarilla | Por detrás de todos (`pizza_pan`, `gz`) y, delante, solo destellos; `test_replicas_28dic` |
 | 27-12 | Dormido en el sillón, abría los ojos medio segundo en cada corte | `setAsleep(2)`: cerrados desde el primer fotograma |
 | 27-12 | Sentado en el coche, las botas de Earl salían por debajo del asiento (`legs: false` solo valía para la familia) | Vale para todos (`setActor`) |

@@ -804,6 +804,13 @@ hace el motor en cada vídeo; al escribir un guion solo cambian los dos primeros
 - **Lo que monta o empuja, entero** (`Framing`): el coche, la moto, el carro o el cochecito caben en el cuadro también cuando anda, y si anda hacia algo que se nombra, caben los dos.
 - **Las reacciones exageradas, dibujadas:** la boca que se cae (`jaw_drop`) tiene sus dos filas de dientes, su lengua y su mentón del color de su barba, su piel o su hocico, y las manos bajan de la cara. En primera
   persona, la mano que no hace nada no sale, y andando se ven los puños.
+- **Cada ánimo anda y corre a su manera** (`Gait.WALKS`/`RUNS` las piernas, `Pace.WAYS` de cintura para arriba, 27-12): el `mood` del tramo decide el paso, así que se escribe pensando en cómo entra. Contento, con bote
+  doble y los brazos abiertos; chulo, pecho fuera y zancada larga; enfadado, a pisotones y deprisa; triste, arrastrando los pies; asustado, de puntillas con las manos juntas y mirando a los lados; fumado, flotando; el malo,
+  acechando y frotándose las manos. Dos que andan en el mismo tramo van a la misma velocidad, cada uno con lo suyo. Quien llega a su sitio (`path`) **frena**: corriendo, con los talones por delante y el cuerpo atrás.
+- **Las pisadas, cuando el pie toca** (`sfx.step_times`): el sonido lleva la misma velocidad y los mismos pasos que el dibujo (`STEP_MOOD` = `v` y `k` de `Gait.ts`; si cambia uno, el otro), y pisa más fuerte el enfadado y casi
+  nada el que va de puntillas. El polvo sale de la pisada y se queda donde nace: corriendo siempre, andando solo a pisotones.
+- **Lo que cuelga de la mano no se mete en el suelo** (`Carry.ts`): bolsas, maleta, cubo, escoba o palo de golf van por encima al andar y se apoyan al pararse; lo pesado ladea el cuerpo al otro lado, y el paraguas va por
+  encima de la cabeza.
 - **Para programar:** todo lo de esta sección va con `has("clean_frame")`. Lo que depende de la escena (`setClean`, ángulo, plano ancho) se
   pone al empezar a DIBUJARLA (`mine()`), no solo al montarla: en una transición hay dos a la vez. Una pieza del sitio que se vaya a correr tiene que fundirse
   con su propio grupo (`mergeStatic`). Una pieza que se vaya a
