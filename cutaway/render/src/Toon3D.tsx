@@ -2463,7 +2463,7 @@ function dmv(): Built {
   // mostrador con 4 ventanillas
   const ct = k.solid(k.group(0, 0, -9.6), "counter"); k.box(11, 1.1, 0.8, 0x8a7a5a, 0, 0.55, 0, 0.04, ct); k.box(11.2, 0.06, 0.9, 0xd8d2c0, 0, 1.13, 0, 0.01, ct);
   [-4.1, -1.4, 1.4, 4.1].forEach((x, i) => {
-    const gl = k.box(2.2, 1.1, 0.04, 0xcfe9ff, x, 1.75, 0.1, 0.01, ct); gl.material = new THREE.MeshBasicMaterial({ color: 0xcfe9ff, transparent: true, opacity: 0.35 });
+    const gl = k.box(2.2, 1.1, 0.04, 0xcfe9ff, x, 1.75, 0.1, 0.01, ct); gl.material = new THREE.MeshBasicMaterial({ color: 0xcfe9ff, transparent: true, opacity: has("clean_frame") ? 0.06 : 0.35 });
     k.box(0.08, 1.2, 0.1, 0x6a6e76, x - 1.3, 1.75, 0.1, 0.01, ct);
     const n = label(k, [String(i + 1)], 0.4, 0.4, "#1d4a8a", "#ffffff", 0, 0, 0); n.removeFromParent(); n.position.set(x, 2.55, 0.1); ct.add(n);
     if (i) { const cl = label(k, ["CLOSED"], 0.9, 0.28, "#d6262e", "#ffffff", 0, 0, 0); cl.removeFromParent(); cl.position.set(x, 1.6, 0.14); ct.add(cl); }
@@ -2720,7 +2720,7 @@ function clubhouse(): Built {
   const rb = label(k, ["RULEBOOK", "PAGE 1 OF 900", "RULE 47: GRASS", "RULE 48: JOY"], 2.0, 1.3, "#fff8e8", "#1d1d22", 0, 0, 0); rb.removeFromParent(); rb.position.set(0, 0, 0.04); bd.add(rb);
   // mostrador de multas
   const ct = k.solid(k.group(0, 0, -8.6), "counter"); k.box(7, 1.1, 0.8, 0x5a7a5a, 0, 0.55, 0, 0.04, ct); k.box(7.2, 0.06, 0.9, 0xe8e2d0, 0, 1.13, 0, 0.01, ct);
-  const gl = k.box(3.0, 1.1, 0.04, 0xcfe9ff, 0, 1.75, 0.1, 0.01, ct); gl.material = new THREE.MeshBasicMaterial({ color: 0xcfe9ff, transparent: true, opacity: 0.35 });
+  const gl = k.box(3.0, 1.1, 0.04, 0xcfe9ff, 0, 1.75, 0.1, 0.01, ct); gl.material = new THREE.MeshBasicMaterial({ color: 0xcfe9ff, transparent: true, opacity: has("clean_frame") ? 0.06 : 0.35 });
   [-1.55, 1.55].forEach((x) => k.box(0.08, 1.2, 0.1, 0x6a6e76, x, 1.75, 0.1, 0.01, ct));
   const fl = label(k, ["FINES"], 1.4, 0.4, "#d6262e", "#ffffff", 0, 0, 0); fl.removeFromParent(); fl.position.set(0, 2.55, 0.1); ct.add(fl);
   const notice = label(k, ["VIOLATION", fines ? "FINE #4" : "FINE #1", fines ? "MAILBOX HAS" : "GRASS 1/8 IN", fines ? "TOO MUCH PERSONALITY" : "TOO TALL"], 0.62, 0.8, "#ffffff", "#d6262e", 0, 0, 0);
@@ -4450,7 +4450,7 @@ function buildRocco3D(k: Kit, v: RaccoonVar = {}) {
     k.mesh(new THREE.SphereGeometry(0.06, 18, 12), POSSUM ? 0xf0a0b4 : DARK, 0, up - 0.005, 0.03, 0.01, ear).scale.set(1, brush ? 1.16 : 1.1, 0.4); ear.rotation.z = -s * 0.35;
   });
   const nose = k.ball(POSSUM ? 0.062 : 0.055, POSSUM ? 0xf08aa4 : 0x1d1d22, 0, 0.24, 0.31, head); nose.scale.set(1.2, 0.85, 1);
-  if (v.bow !== undefined) ribbon(k, head, v.bow, -0.2, 0.585, 0.06).rotation.z = 0.22;   // lazo junto a la oreja
+  if (v.bow !== undefined) { const rb = ribbon(k, head, v.bow, -0.2, 0.585, 0.06); rb.rotation.z = 0.22; rb.userData.bow = true; }   // lazo junto a la oreja
   if (v.role === "cop") policeCap(k, head, 0.5, 0.262, 0x1a2444, T(0xf2c84a, 0.2), (g) => { bill(k, 0.4, 0.18, 0x15151b, 0, 0.0, 0.19, g, 0.032, 0.022).rotation.x = 0.3; });
   if (v.role === "santa") { santaBeard(k, head, [0.312, 0.294, 0.3], 0.3, 0.165, 0.335, 1.5); santaHat(k, head, 0.5, 0.262); }
   if (v.stache) mustache(k, head, 0xc8c8cc, 0.12, 0, 0.182, 0.322, -1, 0.012);
@@ -4760,7 +4760,7 @@ function teenFace(c: CanvasRenderingContext2D, open: number) {
 const A_shade = (c: number) => shade(c, 0.8);
 function buildFamily3D(k: Kit, who: string, spec?: FamSpec, bare = false) {   // `bare`: sin los objetos de mano (gente del sitio que no lleva nada)
   const sp = { ...(spec ?? FAMILY[who] ?? FAMILY.brother) };
-  if (has("cel_look") && [sp.coat, sp.top2, sp.top].includes(sp.bottom)) sp.bottom = shade(sp.bottom, 0.86);   // traje de un solo color: un tono de diferencia, o entre la chaqueta y la falda no hay línea (salía a puntadas)
+  if (has("cel_look") && !(sp.gown && has("clean_frame")) && [sp.coat, sp.top2, sp.top].includes(sp.bottom)) sp.bottom = shade(sp.bottom, 0.86);   // traje de un solo color: un tono de diferencia, o entre la chaqueta y la falda no hay línea (salía a puntadas)
   const root = k.group(0, 0, 0); root.userData.air = true;
   const body = k.group(0, 0, 0, root);
   const SK = sp.skin;
@@ -6527,6 +6527,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ marks, phone, titleRows = 2, clean
       if (!talkFocus && move !== "face") { const goes = held && ends && w1 ? ends[0] - w1.X : 0;   // lo que va a su lado va con él
         stars.forEach((q) => edge(STAR_ONE.copy(q.box).translate(SIGN_V.copy(q.obj.position).setX(q.obj.position.x + (q.obj.userData.nearX === undefined ? 0 : goes))))); castE.forEach((q) => { const u = SIGN_V.set(q.X, 1, q.Z).project(c).x, h = Math.abs(SIGN_V.set(q.X + 0.42, 1, q.Z).project(c).x - u); own.push([Math.max(-0.955, u - h), Math.min(0.955, u + h)]); }); for (const q of mains) { const r = reachOf(q); if (r.hands) edge(r.hands); if (r.thing) edge(r.thing); } if (tvObj?.visible) edge(STAR_ONE.setFromObject(tvObj), 1.4);   // y su tele, entera: lo que pone es el chiste («I LOS / MY TRU», 27-12-2026)
         const near3 = [...(stS ? [] : siteFolk(b.s)) /* en una acción mandan los suyos; el curioso que no quepa, no sale */, ...(crowd?.members ?? []).flatMap((m) => (m?.root.visible ? [m.root] : [])), ...ex.filter((q) => q.root.visible).map((q) => q.root)]; for (const o of near3) { const h = headAt(c, o); if (h && Math.abs(h.u) + h.r <= 0.99) own.push([h.u - h.r, h.u + h.r]); } }
+      if (trav) { const me: [number, number][] = []; if (seeBeside && !STAR_B.isEmpty()) { const n = own.length; edge(STAR_B); if (own.length > n) { const q = own.pop()!; if (Math.abs(q[0]) < 0.951 && Math.abs(q[1]) < 0.951) { const at = (d: number) => SIGN_V.set(w1!.X + d, 1.2, w1!.Z).project(c).x; me.push(q, [at(-0.44), at(0.44)]); } } } own.length = 0; own.push(...me); }   // anda hacia lo que se nombra: el cuadro crece según se acerca, con los dos enteros
       openFrame(c, mains, castE, own, trav || move ? 1.2 : stS ? 1.7 : undefined, !!trav, 1920, stS && !trav && !move ? STAGE_FEET : 0, trav && !ride && w1 && !hero?.up ? WALK_TALL * giantK(hero) * (hero?.scale && hero.scale < 0.75 ? hero.scale : 1) : 0, stTitled ? TITLE_BOX[3] + 58 : undefined, stLid, stS || tvObj?.visible ? 0.86 : 1); }
     if (slide && !insert && !stF && !stS) { c.projectionMatrix.elements[8] -= slide; c.projectionMatrixInverse.copy(c.projectionMatrix).invert(); }   // Tidy.stepIn: igual en todo el plano
     if (riding && !insert && !stF && !stS) rideFrame(c, ride!.hull!, ride!.g, Math.sign(Math.sin(trav!.heading)));

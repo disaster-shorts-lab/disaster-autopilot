@@ -906,13 +906,13 @@ export function buildStepDust(scene: THREE.Scene) {
 export const HATS = ["cowboy", "chef", "party", "helmet", "grad", "sunglasses", "santa", "armor", "crown", "beard", "nest", "veil", "headset", "captain", "mail", "army", "army2", "nightcap", "fedora", "snorkel", "sunhat", "visor", "headphones", "quarter", "plu", "leaf", "shako"] as const;
 /** Con qué se construyen los sombreros (el Kit de Toon3D: mismo material y mismo contorno que el resto del cuerpo). */
 /** Sombreros con copa: el afro y los rizos se aplastan debajo (26-12-2026: a la abuela de la pamela se le salía el pelo por la copa). */
-const CROWNED = new Set(["cowboy", "chef", "helmet", "grad", "santa", "captain", "mail", "army", "army2", "nightcap", "fedora", "sunhat", "armor"]);
+const CROWNED = new Set(["cowboy", "chef", "helmet", "grad", "santa", "captain", "mail", "army", "army2", "nightcap", "fedora", "sunhat", "armor", "shako", "party", "veil"]);
 let hatKit: (() => Tailor) | null = null;
 export const setHatKit = (f: () => Tailor) => { hatKit = f; };
 export function hatPass(root: THREE.Object3D, hat: string | undefined, bt: number, don = false) {
   const head = memo(root, "head", () => { let h: THREE.Object3D | null = null; root.traverse((o) => { if (!h && o.userData.head) h = o; }); return h as THREE.Object3D | null; });
   if (!head) return;
-  const cap = memo(root, "cap", () => { let c: THREE.Object3D | null = null; head.traverse((o) => { if (!c && o.userData.jig === "hat") c = o; }); return c as THREE.Object3D | null; });
+  const cap = memo(root, "cap", () => { let c: THREE.Object3D | null = null; head.traverse((o) => { if (!c && (o.userData.jig === "hat" || o.userData.ownHat && has("clean_frame"))) c = o; }); return c as THREE.Object3D | null; });
   const rig = MEMO.get(root)?.hats as Record<string, THREE.Object3D> | undefined;
   if (!hat && !rig) { if (cap) cap.visible = true; return; }
   if (cap && !rig) cap.visible = true;   // la caja se mide CON la gorra puesta: los sombreros salen a su tamaño
@@ -933,11 +933,13 @@ export function hatPass(root: THREE.Object3D, hat: string | undefined, bt: numbe
       const tipB = ball(0.07 * R, toon(0x3ad06a)); tipB.position.set(0.62 * R, Y1 + 0.69 * R, -0.3 * R); g.add(tipB);
       const lamp = new THREE.Mesh(new THREE.CylinderGeometry(0.1 * R, 0.08 * R, 0.4 * R, 12), toon(0x2a2a30)); lamp.rotation.x = Math.PI / 2; lamp.position.set(-X - 0.1 * R, 0.55 * R, 0.4 * R); g.add(lamp);   // linterna pegada con cinta
       box(0.06 * R, 0.24 * R, 0.24 * R, -X - 0.03 * R, 0.55 * R, 0.4 * R, tp); out.armor = g; }
-    if (hatKit) { const g = new THREE.Group(); g.userData.addon = true; g.visible = false; (cap ?? head).add(g); const K = hatKit() as never as Record<string, never>, r = cap ? CAP_COIN_R : CAP_COIN_R * R / 0.3, m = capCoin(K, g, r); if (cap) { m.position.set(CAP_COIN[0], CAP_COIN[1], CAP_COIN[2]); m.rotation.set(CAP_COIN[3], CAP_COIN[4], 0, "YXZ"); } else m.position.set(c.x, c.y + R, c.z); out.quarter = g; }   // la moneda que se le quedó en la gorra (26-12-2026): la gorra sigue puesta
+    if (hatKit) { const g = new THREE.Group(); g.userData.addon = true; g.visible = false; const red = cap?.userData.jig === "hat" ? cap : null /* la gorra roja; la de policía lleva la moneda arriba */; (red ?? head).add(g); const K = hatKit() as never as Record<string, never>, r = red ? CAP_COIN_R : CAP_COIN_R * R / 0.3, m = capCoin(K, g, r); if (red) { m.position.set(CAP_COIN[0], CAP_COIN[1], CAP_COIN[2]); m.rotation.set(CAP_COIN[3], CAP_COIN[4], 0, "YXZ"); } else m.position.set(c.x, c.y + R, c.z); out.quarter = g; }   // la moneda que se le quedó en la gorra (26-12-2026): la gorra sigue puesta
     if (has("cel_look")) Object.values(out).forEach((g) => castMaterials(g, new Set()));   // se hacen al ponérselos: sin esto llevaban la luz y la línea fina del fondo
     return out;
   });
-  memo(root, "crownHair", () => { const l: THREE.Object3D[] = []; head.traverse((o) => { if (o.userData.crownHair) l.push(o); }); return l; }).forEach((m) => { const c = m.userData.crownHair as [number, number, number], on = !!hat && CROWNED.has(hat) && !!hats[hat]; m.scale.set(on ? c[0] : 1, on ? c[1] : 1, on ? c[2] : 1); });
+  memo(root, "crownHair", () => { const l: THREE.Object3D[] = []; head.traverse((o) => { if (o.userData.crownHair) l.push(o); }); return l; }).forEach((m) => { const c = m.userData.crownHair as [number, number, number], on = !!hat && CROWNED.has(hat) && !!hats[hat], s0 = (m.userData.s0 ??= m.scale.clone()) as THREE.Vector3; if (!c[0]) { m.visible = !on || !has("clean_frame"); return; }   /* moño y púas: no asoman por encima de la copa (27-12-2026: una bola de pelo encima del sombrero) */ m.scale.set(on ? c[0] : s0.x, on ? c[1] : s0.y, on ? c[2] : s0.z); });
+  if (has("clean_frame")) memo(root, "pony", () => { const l: THREE.Object3D[] = []; head.traverse((o) => { if (o.userData.jig === "pony") l.push(o); }); return l; }).forEach((m) => { m.visible = hat !== "helmet"; });
+  if (has("clean_frame")) memo(root, "ears", () => { const l: THREE.Object3D[] = []; head.traverse((o) => { if (o.userData.ear || o.userData.bow) l.push(o); }); return l; }).forEach((m) => { m.visible = !(hat && hats[hat] && CROWNED.has(hat) && !["party", "helmet", "armor", "veil"].includes(hat)); });   // las orejas del mapache asomaban a través de la copa   // la coleta atravesaba el cristal del casco
   suitPass(root, hat && hats[hat] ? hat : undefined, hatKit);   // con el casco, el traje entero; con el gorro del oficio, su chaqueta (a quien no le cabe el gorro, nada)
   // con la barba blanca puesta, la suya de debajo también encanece: alrededor de la boca quedaba un parche castaño
   const grey = memo(root, "greyBeard", () => { const l: { m: THREE.Mesh; own: THREE.Material; white: THREE.Material }[] = []; head.traverse((o) => { const m = o as THREE.Mesh; if (!o.userData.beard || !m.isMesh) return; const own = m.material as THREE.MeshToonMaterial, white = own.clone(); white.color.set(0xe9ebf0); l.push({ m, own, white }); }); return l; });
