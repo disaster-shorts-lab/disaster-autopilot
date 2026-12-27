@@ -28,11 +28,13 @@ export function cinePass(w: number, h: number, color: THREE.Texture, normals: TH
   const main = mk(`uniform sampler2D tC; uniform sampler2D tN; uniform sampler2D tR; uniform sampler2D tF; uniform mat4 rVP; uniform mat4 vM; uniform float asp; uniform vec4 spots[${SPOTS_N}]; ${COMMON}
     /* ondas de las gotas en el charco */
     vec2 rings(vec2 p){ vec2 g = vec2(0.); for (int k = 0; k < 2; k++) { vec2 q = p / .42 + float(k) * 7.31, c = floor(q); for (int i = -1; i <= 1; i++) for (int j = -1; j <= 1; j++) { vec2 e = c + vec2(float(i), float(j)); float a = h12(e + float(k) * 19.), u = t * 1.5 + a * 5., n = floor(u), f = u - n; vec2 at = e + .2 + .6 * vec2(h12(e + n * 3.1), h12(e + n * 5.7 + 2.)), v = q - at; float d = length(v), r = f * .85; g += v / max(d, .02) * sin((d - r) * 34.) * exp(-abs(d - r) * 14.) * (1. - f) * (1. - f); } } return g; }
+    /* rincones: lo que queda debajo de la visera, la barbilla o el brazo recibe menos luz */
+    float ao(vec3 P, vec3 n, float far){ float j = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715)))), o = 0.; for (int i = 0; i < 16; i++) { float a = (float(i) + j) * 2.39996, r = sqrt((float(i) + .5) / 16.) * .3 / far; vec2 u = vUv + r * vec2(cos(a), sin(a) * asp); vec3 v = world(u, texture2D(tD, u).x) - P; float l = length(v); o += max(dot(n, v) / (l + .001) - .12, 0.) * smoothstep(.34, .06, l); } return clamp(1. - o * .16, 0., 1.); }
     void main(){ vec4 C = texture2D(tC, vUv); float d = texture2D(tD, vUv).x; vec3 P = world(vUv, d), V = normalize(eye - P), c = C.rgb; float far = length(eye - P); vec4 n0 = texture2D(tN, vUv); vec3 n = normalize(transpose(mat3(vM)) * (n0.xyz * 2. - 1.));
       bool who = C.a > 1.9;
       if (who && C.a < 2.9) {   // el personaje, dentro de la escena: algo más oscuro y con el filo del color de cada neón
-        vec3 rim = vec3(0.); float edge = pow(1. - max(dot(n, V), 0.), 2.2); for (int i = 0; i < ${MAXL}; i++) { vec3 l = LP[i].xyz - P; float q = dot(l, l); l /= sqrt(q); rim += LC[i].rgb * LC[i].w / (1. + .35 * q) * (max(dot(n, l), 0.) * (.1 + 1.5 * edge)); } c = c * vec3(1.06, 1.01, 1.02) + rim * (c * .8 + .12) * 1.7; }
-      else if (who) c *= vec3(.95, .95, 1.);
+        c = c * mix(1., ao(P, n, far), .85); }
+      else if (who) c *= mix(.72, .97, ao(P, n, far)) * vec3(.97, .95, 1.);
       if (d < 1. && !who && abs(P.y) < .02 && n.y > .8) {   // el suelo mojado
         float pud = smoothstep(.5, .62, .62 * vn(P.xz * .8 + 3.) + .38 * vn(P.xz * 2.3 + 9.)), grain = vn(P.xz * 46.) - .5; vec2 rg = rings(P.xz), sl = (rg * .035 + .006 * vec2(vn(P.xz * 7. + t), vn(P.xz * 7. - t + 5.))) * (.35 + .65 * pud) + vec2(grain, vn(P.zx * 46. + 7.) - .5) * mix(.03, .0015, pud);
         vec4 q = rVP * vec4(P.x, 0., P.z, 1.); vec2 u = q.xy / q.w * .5 + .5 + sl * vec2(1., asp) * .9; float sp = mix(.034, .003, pud) * (1. + .5 * grain); vec3 r = vec3(0.); float w = 0.;

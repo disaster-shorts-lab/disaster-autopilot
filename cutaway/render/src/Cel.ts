@@ -1,3 +1,4 @@
+import { CINE_CAST_GLSL, cineFragment, cineVertex, tagCast } from "./CineCast";
 import * as THREE from "three";
 import { crisp } from "./Hd";
 import { has } from "./upgrades";
@@ -174,6 +175,8 @@ export function installCel() {
     if (a > 0 && b > a) f = f.slice(0, a) + (has("cine_look") ? `
 #ifdef CINE_PBR
 ${f.slice(a, b + end.length)}
+#elif defined( CEL_CAST ) || defined( CEL_EXTRA )
+${CINE_CAST_GLSL}
 #else
 ${LIGHT_GLSL}
 #endif
@@ -194,7 +197,7 @@ export function screenGlow(k: number) { GLOW = k; OWN.shade.value.set(0.56, 0.5,
 const wired = new WeakSet<THREE.Material>(), LIT = 9, OWN_SIZE = 1536;
 /** Engancha el mapa a un material del reparto (una vez): los valores son compartidos, cambian para todos a la vez. */
 function wireLight(m: THREE.Material) { if (wired.has(m)) return; wired.add(m); const before = m.onBeforeCompile, own = Object.prototype.hasOwnProperty.call(m, "customProgramCacheKey") ? m.customProgramCacheKey.bind(m) : null, text = before.toString();
-  m.onBeforeCompile = (sh, r) => { before.call(m, sh, r); sh.uniforms.celMap = OWN.map; sh.uniforms.celM = OWN.m; sh.uniforms.celKey = OWN.key; sh.uniforms.celSize = OWN.size; sh.uniforms.celShade = OWN.shade; sh.uniforms.celTint = OWN.tint; };
+  m.onBeforeCompile = (sh, r) => { before.call(m, sh, r); sh.uniforms.celMap = OWN.map; sh.uniforms.celM = OWN.m; sh.uniforms.celKey = OWN.key; sh.uniforms.celSize = OWN.size; sh.uniforms.celShade = OWN.shade; sh.uniforms.celTint = OWN.tint; if (has("cine_look")) { sh.vertexShader = cineVertex(sh.vertexShader); sh.fragmentShader = cineFragment(sh.fragmentShader); } };
   m.customProgramCacheKey = () => `cel|${own ? own() : text}`; m.needsUpdate = true; }
 
 const tiny = (m: THREE.Mesh) => { const g = m.geometry; if (!g.boundingSphere) g.computeBoundingSphere(); const r = g.boundingSphere?.radius ?? 1; return r > 0 && r * m.matrixWorld.getMaxScaleOnAxis() < 0.034; };
@@ -203,7 +206,7 @@ let studioRt: THREE.WebGLRenderTarget | undefined; const studioCam = new THREE.O
 export function castLight(r: THREE.WebGLRenderer, s: THREE.Scene, c: THREE.Camera) {
   s.updateMatrixWorld(); c.updateMatrixWorld(); const meshes: THREE.Mesh[] = [];
   s.traverseVisible((o) => { const m = o as THREE.Mesh; if (!m.isMesh || !m.material || Array.isArray(m.material)) return; const d = m.material.defines; if (!d || !("CEL_CAST" in d || "CEL_EXTRA" in d) || (m.material as THREE.Material & { isMeshBasicMaterial?: boolean }).isMeshBasicMaterial) return;
-    wireLight(m.material); let casts = m.castShadow; if (has("clean_frame")) { casts = m.userData.caster ??= m.castShadow && !tiny(m) /* un botón o una perla dejaban una mota gris al lado (27-12-2026) */; m.castShadow = false; }   // fondo limpio: el reparto se hace sombra a sí mismo, pero en el suelo solo deja su óvalo (ClayDepth.ovals)
+    wireLight(m.material); if (has("cine_look")) tagCast(m); let casts = m.castShadow; if (has("clean_frame")) { casts = m.userData.caster ??= m.castShadow && !tiny(m) /* un botón o una perla dejaban una mota gris al lado (27-12-2026) */; m.castShadow = false; }   // fondo limpio: el reparto se hace sombra a sí mismo, pero en el suelo solo deja su óvalo (ClayDepth.ovals)
     if (!("CEL_CAST" in d)) return; if (casts) { m.layers.enable(LIT); meshes.push(m); } else m.layers.disable(LIT); });
   // de qué lado viene el sol en este plano; si está justo delante o detrás, la luz va centrada (así no salta de lado cuando la cámara gira)
   let sun: THREE.DirectionalLight | undefined; s.traverseVisible((o) => { const l = o as THREE.DirectionalLight; if (!sun && l.isDirectionalLight && l.castShadow) sun = l; });

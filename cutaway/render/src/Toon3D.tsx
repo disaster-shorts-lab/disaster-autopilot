@@ -5488,7 +5488,7 @@ function makePost(w: number, h: number): Post {
         return vec4(max(c.rgb + clamp(c.rgb - m, -0.09, 0.09) * 0.65, 0.), c.a); }
       vec3 glow(){ return texture2D(tG, vUv).rgb; }   // calculado antes, ya desenfocado (steps)
       ${cel ? CEL_INK_GLSL + PAINT_GLSL : ink ? INK_GLSL : ""}
-      ${cine ? `void main(){ here(); vec4 c = C(vec2(0.)); c.rgb += glow() * 1.9; gl_FragColor = sRGBTransferOETF(vec4(inked(max(c.rgb, 0.)), 1.)); }` : cel ? `void main(){ here(); id0 = texture2D(tC, vUv).a; vec4 c = dof(C(vec2(0.))); c.rgb = gouache(c.rgb, id0); c.rgb = mix(vec3(dot(c.rgb, vec3(0.2126, 0.7152, 0.0722))), c.rgb, 1.12) + glow();
+      ${cine ? `void main(){ here(); vec4 c = C(vec2(0.)); c.rgb += glow() * 1.9; gl_FragColor = sRGBTransferOETF(vec4(max(c.rgb, 0.), 1.)); }` : cel ? `void main(){ here(); id0 = texture2D(tC, vUv).a; vec4 c = dof(C(vec2(0.))); c.rgb = gouache(c.rgb, id0); c.rgb = mix(vec3(dot(c.rgb, vec3(0.2126, 0.7152, 0.0722))), c.rgb, 1.12) + glow();
         gl_FragColor = sRGBTransferOETF(vec4(look(inked(studio(max(c.rgb, 0.))) + rayLight()), min(c.a * 2.5, 1.))); }` : `void main(){
         ${studio ? "here();" : ""}
         vec4 c = dof(crisp()); float k = floor(2. * nk + 0.5);
