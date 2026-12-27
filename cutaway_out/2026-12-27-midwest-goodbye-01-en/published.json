@@ -1,0 +1,20 @@
+{
+  "episode_id": "2026-12-27-midwest-goodbye-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b30fe397b4f623d926711d8",
+      "cover_s": 2.5
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b30fe3c099bea9d03fe848f",
+      "cover_s": 2.5
+    }
+  },
+  "due_at": "2026-12-27T12:58:45.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798372906/mayday/episodes/2026-12-27-midwest-goodbye-01-en/9a556f5b360b606bf49e.mp4"
+}
