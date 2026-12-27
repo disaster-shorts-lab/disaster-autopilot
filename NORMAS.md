@@ -806,7 +806,7 @@ hace el motor en cada vídeo; al escribir un guion solo cambian los dos primeros
   persona, la mano que no hace nada no sale, y andando se ven los puños.
 - **Cada ánimo anda y corre a su manera** (`Gait.WALKS`/`RUNS` las piernas, `Pace.WAYS` de cintura para arriba, 27-12): el `mood` del tramo decide el paso, así que se escribe pensando en cómo entra. Contento, con bote
   doble y los brazos abiertos; chulo, pecho fuera y zancada larga; enfadado, a pisotones y deprisa; triste, arrastrando los pies; asustado, de puntillas con las manos juntas y mirando a los lados; fumado, flotando; el malo,
-  acechando y frotándose las manos. Dos que andan en el mismo tramo van a la misma velocidad, cada uno con lo suyo. Quien llega a su sitio (`path`) **frena**: corriendo, con los talones por delante y el cuerpo atrás.
+  acechando y frotándose las manos. Vale igual para un actor con `seq` (`mood` en el paso de `walk` o `run`). Dos que andan en el mismo tramo van a la misma velocidad, cada uno con lo suyo. Quien llega a su sitio (`path`) **frena**: corriendo, con los talones por delante y el cuerpo atrás.
 - **Las pisadas, cuando el pie toca** (`sfx.step_times`): el sonido lleva la misma velocidad y los mismos pasos que el dibujo (`STEP_MOOD` = `v` y `k` de `Gait.ts`; si cambia uno, el otro), y pisa más fuerte el enfadado y casi
   nada el que va de puntillas. El polvo sale de la pisada y se queda donde nace: corriendo siempre, andando solo a pisotones.
 - **Lo que cuelga de la mano no se mete en el suelo** (`Carry.ts`): bolsas, maleta, cubo, escoba o palo de golf van por encima al andar y se apoyan al pararse; lo pesado ladea el cuerpo al otro lado, y el paraguas va por

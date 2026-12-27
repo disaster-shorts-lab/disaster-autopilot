@@ -39,6 +39,13 @@ export function stepOf(p: { pose?: string; mood?: string; mood0?: string; gait?:
   if (!has("clean_frame") || p.gait) return PLAIN; const m = p.mood0 ?? p.mood ?? "neutral", T = p.pose === "run" || p.pose === "fall" ? RUNS : WALKS, k = m in T ? m : AS[m] ?? "neutral", b = braking(p), s = { ...PLAIN, ...T[k] }; return b ? { ...s, brake: b, air: s.air * (1 - b), lift: s.lift * (1 - 0.6 * b) } : s;
 }
 const FALL = 0.07, FALL_N = 4;   // la caída del cuerpo sobre el pie que pisa dura ± esto (en ciclos: dos fotogramas a paso normal)
+/** UN PASEO ESCRITO A MANO (`seq`, 27-12-2026): de un punto a otro en `T` segundos. Iba a velocidad constante, arrancaba y se clavaba en seco, y si había prisa daba el doble de pasos en vez de zancadas largas. `first`/`last`:
+ *  antes o después está parado (arranca, frena). Devuelve por dónde va (0–1) y lo que necesita el andar (`dist`, `gaitK`, `left`). */
+export function stroll(D: number, T: number, v: number, p: { pose?: string; mood?: string }, first: boolean, last: boolean) {
+  const run = p.pose === "run", st = stepOf(p), r0 = first ? Math.min(0.22, T * 0.25) : 0, r1 = last ? Math.min(run ? STOP_RUN : STOP_WALK, T * 0.3) : 0, top = D / Math.max(0.05, T - (r0 + r1) / 2), u = Math.min(T, Math.max(0, v));
+  const s = u < r0 ? (top * u * u) / (2 * r0) : u > T - r1 ? D - (top * (T - u) ** 2) / (2 * r1) : top * (u - r0 / 2), gaitK = st.k * Math.min(run ? 1.9 : 1.5, Math.max(run ? 0.8 : 0.7, Math.sqrt(((run ? 3.4 : 1.3) * st.v) / Math.max(0.2, top))));
+  return { w: D > 0 ? s / D : u / T, dist: s * gaitK, gaitK, left: last && run ? T - v : undefined };
+}
 type LegG = { hip: THREE.Object3D; knee: THREE.Object3D };
 type Shoe = { ay: number; b: number; toe: number; heel: number };
 type Foot = { u: number; y: number; th: number };

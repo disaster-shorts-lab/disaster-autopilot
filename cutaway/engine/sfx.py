@@ -593,6 +593,8 @@ def _go(pose: str, h: dict, dur: float, even: bool) -> tuple[float, float, float
     if walk and length and h.get("gait") != "waddle" and dur:
         v = min(WALK_BRISK, max(v, length / max(0.5, dur - 0.15)))
         k *= math.sqrt(base / v) if v > base else 1.0
+    elif not walk and length and dur and v < STEP_MS["run"] and not h.get("ride"):
+        v = min(STEP_MS["run"], max(v, length / max(0.5, dur - 0.15)))
     end = STOP_S["walk" if walk else "run"]
     return k, v, length, end if pose != "fall" and not h.get("ride") and length > v * (STEP_RAMP + end) / 2 else 0.0
 
@@ -626,6 +628,21 @@ def step_times(pose: str, stop: float, h: dict | None = None, dur: float = 0.0, 
         if t >= stop:
             return out
         out.append(t)
+
+
+def stroll_times(far: float, span: float, pose: str, mood: str = "neutral", first: bool = False, last: bool = True) -> list[float]:
+    """Las pisadas de un actor con la actuación escrita (`seq` con `to`): anda `far` metros en `span` segundos (= Gait.stroll). `first`/`last`: arranca o frena."""
+    kind = "walk" if pose == "walk" else "run"
+    kv, kk = STEP_MOOD[kind].get(STEP_AS.get(mood, mood), (1, 1))
+    r0, r1 = min(0.22, span * 0.25) if first else 0.0, min(STOP_S[kind], span * 0.3) if last else 0.0
+    top = far / max(0.05, span - (r0 + r1) / 2)
+    k = STEP_K[kind] * kk * min(1.5 if kind == "walk" else 1.9, max(0.7 if kind == "walk" else 0.8, math.sqrt(STEP_MS[kind] * kv / max(0.2, top))))
+    out: list[float] = []
+    n = 0
+    while (d := ((n + 0.5) * math.pi - STEP_PH) / k) < far:
+        n += 1
+        out.append(math.sqrt(2 * r0 * d / top) if d < top * r0 / 2 else span - math.sqrt(2 * r1 * (far - d) / top) if d > far - top * r1 / 2 else d / top + r0 / 2)
+    return out
 
 
 STEP_HZ = {"walk": 2.5, "run": 3.8}   # pasos por segundo = cadencia de Toon3D (WALK_K 6,0 y 3,5 rad/m a 1,3 y 3,4 m/s; 21-12-2026)

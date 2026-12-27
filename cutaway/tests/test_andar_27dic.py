@@ -107,6 +107,30 @@ def test_quien_llega_frena():
 
 
 @needs_node
+def test_el_paseo_escrito_a_mano_arranca_y_frena():
+    """Los actores con `seq` iban a velocidad constante, se clavaban al llegar y con prisa daban el doble de pasos en vez de zancadas largas."""
+    d = _node(RUN + """const go = (D, T, first, last, pose = "walk") => [...Array(31)].map((_, i) => { const r = GA.stroll(D, T, (i * T) / 30, { pose, mood: "neutral" }, first, last); return [+r.w.toFixed(4), +r.gaitK.toFixed(3), +(r.dist / Math.max(1e-6, r.w * D)).toFixed(3), r.left]; });
+      console.log(JSON.stringify({ solo: go(1.6, 1.3, true, true), dentro: go(1.6, 1.3, false, false), prisa: go(3, 1.2, false, true), corre: go(3, 1, true, true, "run") }));""", MODS)
+    for k, S in d.items():
+        w = [r[0] for r in S]
+        assert w[0] == 0 and abs(w[-1] - 1) < 1e-3 and all(b >= a for a, b in zip(w, w[1:])), (k, w)
+    step = lambda S: [b[0] - a[0] for a, b in zip(S, S[1:])]
+    a, b = step(d["solo"]), step(d["dentro"])
+    assert a[0] < 0.4 * max(a) and a[-1] < 0.25 * max(a) and max(b) - min(b) < 2e-4   # si el plano entra o sale con él andando, a paso constante
+    assert abs(d["dentro"][5][1] - 1) < 0.05 and d["prisa"][5][1] < 0.8 and all(abs(r[2] - r[1]) < 0.002 for r in d["prisa"][2:])   # con prisa, la zancada más larga; y la distancia va con ella (no resbala)
+    assert d["corre"][-1][3] == 0 and d["solo"][-1][3] is None
+    # y sus pisadas suenan cuando el pie toca: en ese instante el ciclo del dibujo está justo en un apoyo
+    T = [[far, span, pose, mood, first, last, sfx.stroll_times(far, span, pose, mood, first, last)] for far, span, first, last in ((1.6, 1.3, True, True), (3, 1.2, False, True), (0.9, 1.4, True, False)) for pose, mood in (("walk", "happy"), ("walk", "sad"), ("run", "neutral"), ("run", "scared"))]
+    c = _node(RUN + "console.log(JSON.stringify(%s.map(([D, S, pose, mood, a, b, T]) => T.map((t) => { const r = GA.stroll(D, S, t, { pose, mood }, a, b); return +(((r.dist * (pose === 'run' ? 3.5 : 6) + 0.9) / Math.PI - 0.5)).toFixed(3); }))));" % json.dumps(T), MODS)
+    assert all(len(q) >= 1 and all(abs(x - round(x)) < 0.01 and round(x) == n for n, x in enumerate(q)) for q in c), c
+    from cutaway.engine import piece_sounds as P
+    steps = [q for q in P.beat_cues({}, "toon_qtwalk", 2.0) if q[0].startswith("step_")]
+    assert len(steps) >= 2 and steps[0][0] in P.STEPS[False] and all(P.HIT[q[0]](3) is not None for q in steps)
+    k = src("KitSets.ts")
+    assert "stroll(far, T, v, s, i > 0 && !isGo(S[i - 1])" in k and "...came)" not in k and "foot ? { dist: far * w } : came)" in k
+
+
+@needs_node
 def test_el_polvo_es_de_las_pisadas_y_se_queda_donde_nace():
     d = _node(RUN + """const go = (run, stomp) => { const s = new THREE.Scene(), f = MOD.buildStepDust(s), K = run ? 3.5 : 6, v = run ? 3.4 : 1.3, W = s.children; let slip = 0, seen = new Set(), P = {};
         for (let i = 0; i < 90; i++) { const t = i / 30, X = v * t; f.update(true, X, 0, Math.PI / 2, run, t, { c: X * K + 0.9, K, v, after: 0, stomp }); const Q = {}; W.forEach((b) => { if (!b.visible) return; Q[b.position.x.toFixed(2)] = 1; let near = 9; for (const x in P) near = Math.min(near, Math.abs(+x - b.position.x)); if (b.scale.x > 0.05 && Object.keys(P).length) slip = Math.max(slip, Math.min(near, 0.5) < 0.2 ? near : 0); seen.add(Math.round(b.position.x * 5)); }); P = Q; }
@@ -137,3 +161,15 @@ def test_el_paraguas_va_por_encima_de_la_cabeza_al_andar():
 def test_sin_la_pantalla_de_serie_el_andar_de_siempre():
     d = _node("""const { GA } = MOD; const a = GA.stepOf({ pose: "walk", mood: "sad" }); setUpgrades(["clay_depth", "clean_frame"]); const b = GA.stepOf({ pose: "walk", mood: "sad" }), c = GA.stepOf({ pose: "walk", mood: "sad", gait: "waddle" }), e = GA.stepOf({ pose: "walk", mood: "shock", mood0: "sad" }); console.log(JSON.stringify([a.v, b.v, c.v, e.v]));""", MODS)
     assert d == [1, 0.72, 1, 0.72]   # el paso es el del ánimo del plano, no el de una palabra
+
+
+@needs_node
+def test_al_cambiar_de_animo_el_gesto_de_antes_sigue_siendo_el_de_antes():
+    """El gesto del que viene se calculaba con la cara nueva: la postura saltaba 15 cm de media, y hasta 96 al llegar andando triste y hablar con dudas."""
+    d = _node(RUN + """const q = EARL(), at = (p, t) => { q.e.pose({ fx: 0.4, vs: 0, nth: 0, ...p }, t, 0, 0, 0); q.e.root.updateMatrixWorld(true); return [q.H.localToWorld(V3(0, 0.26, 0)), ...q.e.root.userData.arms.map((a) => a.el.localToWorld(V3(0, -0.3, 0))), ...q.e.root.userData.legs.map((l) => l.knee.localToWorld(V3(0, -0.35, 0)))]; };
+      const go = { heading: 0.8, gaitK: 1 }, OUT = []; for (const a of ["stand", "shrug", "recoil", "cheer", "walk"]) for (const b of ["talk", "point", "walk"]) for (const m1 of ["sad", "happy", "angry", "confused"]) for (const m2 of ["happy", "scared", "confused"]) { if (a === b || m1 === m2) continue;
+        const P = at({ pose: a, mood: m1, bt: 1.9, ...(a === "walk" ? { ...go, dist: 5 } : {}) }, 9.9), Q = at({ pose: b, mood: m2, bt: 1 / 30, from: a, fromBt: 1.9 + 1 / 30, fromMood: m1, ...(a === "walk" || b === "walk" ? { ...go, dist: a === "walk" ? 5.05 : 0.01 } : {}) }, 9.9 + 1 / 30); OUT.push([a, m1, b, m2, +Math.max(...P.map((v, i) => v.distanceTo(Q[i]))).toFixed(3)]); }
+      console.log(JSON.stringify(OUT));""", MODS)
+    assert len(d) > 100 and all(r[4] < 0.13 for r in d), max(d, key=lambda r: r[4])
+    i = src("InfoScene.tsx")
+    assert i.count("fromMood:") == 2 and "fromMood: p.mood ?? o.mood" in src("KitSets.ts")   # el protagonista, su acompañante y los actores a mano

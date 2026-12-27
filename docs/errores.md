@@ -454,6 +454,9 @@ vídeo por bueno, repasar la lista entera.
 | 27-12 | Quien llegaba andando o corriendo se clavaba en seco, y el acompañante pasaba a estar de pie en un fotograma | Frena (`STOP_WALK`, `STOP_RUN`, `braking`) y los dos se asientan al llegar |
 | 27-12 | La bolsa de la compra iba 13 cm metida en el suelo, la de basura 25, la maleta 16 y el palo de golf 30; y el paraguas tapaba la frente | `Carry.ts`: la mano sube lo que haga falta, medido con el objeto |
 | 27-12 | El polvo de los pasos salía a ritmo de reloj, también andando por la moqueta, y desaparecía de golpe al pararse | Sale de cada pisada y se queda donde nace (`Cartoon.buildStepDust`) |
+| 27-12 | Al pasar de un gesto a otro con otro ánimo, el cuerpo saltaba 15 cm de media en un fotograma (hasta 96): el gesto de antes se volvía a calcular con la cara nueva | El gesto del que viene lleva su ánimo (`fromMood`), en el protagonista, su acompañante y los actores a mano; medidos 3.696 cambios, ninguno pasa de 12 cm |
+| 27-12 | Los actores con la actuación escrita (`seq`) andaban a velocidad constante, se clavaban al llegar y no se les oían los pasos | `Gait.stroll` (arrancan, frenan, zancada según la prisa) y `piece_sounds._walks` |
+| 27-12 | Al echar a andar con las manos en la cara, la mano le cruzaba los ojos mientras se giraba | Al salir andando, las manos se sueltan lo primero (`Body.blended`) |
 | 27-12 | Los rayos que hacen brillar la pizza como un tesoro iban por delante de la gente y le ponían la cara amarilla | Por detrás de todos (`pizza_pan`, `gz`) y, delante, solo destellos; `test_replicas_28dic` |
 | 27-12 | Dormido en el sillón, abría los ojos medio segundo en cada corte | `setAsleep(2)`: cerrados desde el primer fotograma |
 | 27-12 | Sentado en el coche, las botas de Earl salían por debajo del asiento (`legs: false` solo valía para la familia) | Vale para todos (`setActor`) |
