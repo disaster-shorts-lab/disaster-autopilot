@@ -73,8 +73,12 @@ export function nudgeHand(A: Arm, to: THREE.Vector3) {
   A.sh.quaternion.premultiply(Q1.setFromUnitVectors(h.divideScalar(l0), g.divideScalar(l1))); const b = baseOf(A); stretchArm(A, Math.min(1.45, Math.max(0.85, (b.s * l1) / l0)), b.f);
 }
 /** ALREDEDOR DEL CUERPO (27-12-2026): si la línea recta entre los dos sitios de la mano pasa por dentro del tronco, la mano va por fuera, girando en torno a él por su lado. */
+/** Cuánto pasa por dentro (0–1) la línea recta de `a` a `b`. Quien rodea tarda algo más: el camino es más largo. */
+export function through(a: THREE.Vector3, b: THREE.Vector3): number {
+  const dx = b.x - a.x, dz = b.z - a.z, l2 = dx * dx + dz * dz, u = l2 > 1e-6 ? Math.min(1, Math.max(0, -(a.x * dx + a.z * dz) / l2)) : 0, near = Math.hypot(a.x + dx * u, (a.z + dz * u) * 1.15), y = a.y + (b.y - a.y) * u, k = sm((0.38 - near) / 0.2) * sm((0.78 - y) / 0.24) * sm((Math.sqrt(l2) - 0.12) / 0.16); return k;
+}
 function roundBody(p: THREE.Vector3, a: THREE.Vector3, b: THREE.Vector3, w: number, sd: number, arc: number) {
-  const dx = b.x - a.x, dz = b.z - a.z, l2 = dx * dx + dz * dz, u = l2 > 1e-6 ? Math.min(1, Math.max(0, -(a.x * dx + a.z * dz) / l2)) : 0, near = Math.hypot(a.x + dx * u, (a.z + dz * u) * 1.15), y = a.y + (b.y - a.y) * u, k = sm((0.36 - near) / 0.12) * sm((0.8 - y) / 0.14) * sm((Math.sqrt(l2) - 0.12) / 0.16); if (k <= 0) return;
+  const k = through(a, b); if (k <= 0) return;
   const ang = (v: THREE.Vector3) => { const q = Math.atan2(v.x * sd, v.z); return q < -2.3 ? q + 2 * Math.PI : q; }, ra = Math.hypot(a.x, a.z), rb = Math.hypot(b.x, b.z), c = Math.min(1, Math.max(0, w)), t = mix(ang(a), ang(b), w), r = Math.max(mix(ra, rb, c), mix(ra, 0.34, sm(c / 0.3)) * (c < 0.5 ? 1 : 0), mix(rb, 0.34, sm((1 - c) / 0.3)) * (c >= 0.5 ? 1 : 0)) + 0.35 * arc;
   p.x = mix(p.x, sd * r * Math.sin(t), k); p.z = mix(p.z, r * Math.cos(t), k);
 }

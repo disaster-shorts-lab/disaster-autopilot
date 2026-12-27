@@ -920,6 +920,8 @@ Sale solo; no hay que escribir nada nuevo en el guion. Las cuentas están en `Co
 - **Empujar a alguien**: después del empujón baja los brazos.
 - **Coche por dentro** (`car_side`): con `trays`, las fuentes van apiladas a un lado con su cinta escrita; sin ellas, café y palanca. Nada de bloques sin forma detrás del subtítulo.
 
+- **Los brazos, por fuera del cuerpo** (27-12-2026, Luis: «hay veces que los brazos de los personajes atraviesan a la persona y eso no puede ser»): `Clear.ts`, en todos los personajes, cada fotograma. Con la postura ya puesta, codo, antebrazo y mano que caen dentro del tronco salen a la superficie, y un brazo que cruza por encima del otro se apoya en él. El largo del brazo no cambia. Al pasar de un gesto a otro la mano rodea el cuerpo (`Gestures.through`). Un gesto nuevo se mide con `node tools/arm_through.mjs earl` (y `rocco`): 0 gestos con el brazo dentro.
+
 ## 35. Réplicas con un cambio, y las piezas de los doce vídeos del 28-12-2026 (27-12, Luis: «vídeos parecidos pero cambiando ciertos detalles, para ver si ha sido los vídeos o ha sido suerte»)
 - **Una réplica copia la construcción y cambia el tema.** Se mantiene lo que pudo hacer que funcionara (cómo abre, cuántas vueltas da, el tipo de final, la duración, la hora y las redes) y cambia todo lo
   que se ve y se cuenta: sitio, objeto, chistes y personajes. El episodio lo dice en `"replica_of": "<id del original>"` y en `experiment` qué se queda y qué cambia. El veredicto se escribe ANTES de publicar

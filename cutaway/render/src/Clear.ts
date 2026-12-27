@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { CARRY } from "./Carry";
 import { JOINTS } from "./Limbs";
 import { armShot } from "./Gestures";
 
@@ -30,13 +31,15 @@ export function reach(s: Shell, x: number, y: number, z: number): number {
 const UPPER = 0.082, FORE = 0.066, HAND = 0.064, SOFT = 0.012;
 /** Cuánto hay que sacar un punto (m) y hacia dónde. Lo que está casi en el eje sale hacia delante, que es por donde se ve. */
 function out(s: Shell, p: THREE.Vector3, rad: number, dir: THREE.Vector3): number { let x = p.x, z = p.z; const d = Math.hypot(x, z); if (d < 0.09) z += (z < -0.03 ? -1 : 1) * (0.09 - d); const l = Math.hypot(x, z) || 1; dir.set(x / l, 0, z / l); const R = reach(s, x, p.y, z); if (R < 0.03) return 0; return Math.max(0, R + rad - SOFT - d); }
-const G = new THREE.Vector3(), IM = new THREE.Matrix4();
-/** Puntos de la mano y los dedos, tal como están doblados ahora, vistos desde el centro de la palma. */
-function tipsOf(el: THREE.Object3D, torso: THREE.Object3D, W: THREE.Vector3): THREE.Vector3[] { const h = el.children.find((o) => o.userData.handRig) as THREE.Mesh | undefined; if (!h) return []; torso.updateWorldMatrix(true, false); el.updateWorldMatrix(true, true); IM.copy(torso.matrixWorld).invert().multiply(h.matrixWorld); const p = h.geometry.attributes.position, step = Math.max(1, Math.floor(p.count / 44)), L: THREE.Vector3[] = []; for (let i = 0; i < p.count; i += step) L.push(new THREE.Vector3().fromBufferAttribute(p, i).applyMatrix4(IM).sub(W)); return L; }
+/** La mano y los dedos: a cuánto de la palma, siguiendo el antebrazo, y con qué grueso. */
+const IM = new THREE.Matrix4(), G = new THREE.Vector3(), F = new THREE.Vector3(), TIPS = [[0.035, 0.064], [0.07, 0.058], [0.1, 0.046]];
+/** Si el gesto ha fijado la mano (en jarras, en la barriga), sus dedos de verdad, vistos desde la palma. Una mano suelta toma su forma después de esto: ahí se miraría la del fotograma anterior, y va con `TIPS`. */
+function tipsOf(el: THREE.Object3D, torso: THREE.Object3D, W: THREE.Vector3): THREE.Vector3[] | null { const h = el.children.find((o) => o.userData.handRig) as THREE.Mesh | undefined; if (!h?.userData.pin) return null; torso.updateWorldMatrix(true, false); (el.parent as THREE.Object3D).updateMatrixWorld(true); IM.copy(torso.matrixWorld).invert().multiply(h.matrixWorld);
+  const p = h.geometry.attributes.position, step = Math.max(1, Math.floor(p.count / 44)), L: THREE.Vector3[] = []; for (let i = 0; i < p.count; i += step) L.push(new THREE.Vector3().fromBufferAttribute(p, i).applyMatrix4(IM).sub(W)); return L; }
 const D = new THREE.Vector3(), Q0 = new THREE.Quaternion(), Q1 = new THREE.Quaternion(), H = new THREE.Vector3();
 /** Lleva codo y mano a `E` y `W` girando hombro y codo; el largo no cambia. */
 function aim(a: Arm, E: THREE.Vector3, W: THREE.Vector3) { const sh = a.sh as THREE.Object3D, el = a.el as THREE.Object3D, S = sh.position, was = armShot(a);
-  Q0.setFromUnitVectors(was.elbow.sub(S).normalize(), E.clone().sub(S).normalize()); sh.quaternion.premultiply(Q0); const now = armShot(a); Q0.setFromUnitVectors(now.hand.sub(now.elbow).normalize(), W.clone().sub(now.elbow).normalize()); Q1.copy(sh.quaternion).multiply(el.quaternion).premultiply(Q0); el.quaternion.copy(sh.quaternion).invert().multiply(Q1); sh.updateWorldMatrix(false, true); }
+  Q0.setFromUnitVectors(was.elbow.sub(S).normalize(), E.clone().sub(S).normalize()); sh.quaternion.premultiply(Q0); const now = armShot(a); Q0.setFromUnitVectors(now.hand.sub(now.elbow).normalize(), W.clone().sub(now.elbow).normalize()); Q1.copy(sh.quaternion).multiply(el.quaternion).premultiply(Q0); el.quaternion.copy(sh.quaternion).invert().multiply(Q1); sh.updateMatrixWorld(true); }
 /** UN BRAZO SOBRE EL OTRO: al cruzarlos, el que va por encima se apoya en el de debajo, no lo atraviesa. Las dos manos juntas (aplaudir, rezar) sí se tocan: eso no se separa. */
 const CROSS = 0.118;
 function apart(a: Arm, b: Arm): number { let most = 0; const U = new THREE.Vector3(), W = new THREE.Vector3(), u = new THREE.Vector3(), v = new THREE.Vector3();
@@ -48,12 +51,13 @@ function apart(a: Arm, b: Arm): number { let most = 0; const U = new THREE.Vecto
 /** `root.userData.arms` = los dos brazos. Devuelve lo que ha tenido que mover la mano o el codo (m). */
 export function clearArms(root: THREE.Object3D): number {
   const arms = ((root.userData.arms as (Arm | undefined)[] | undefined) ?? []).filter((a): a is Arm => !!a?.sh); if (!arms.length) return 0; const torso = (arms[0].sh as THREE.Object3D).parent; if (!torso) return 0; const s = shellOf(root, torso, arms); let most = 0;
+  const busy = arms.some((a) => (a.el as THREE.Object3D).children.some((o) => o.visible && CARRY[String(o.userData.propName)])); if (busy) return 0;   // con algo colgando de la mano ya va separado del cuerpo (Carry.ts), y girarlo lo arrastraba por el suelo
   for (const a of arms) for (let round = 0; round < 2; round++) { const sh = a.sh as THREE.Object3D, el = a.el as THREE.Object3D, S = sh.position, shot = armShot(a), E = shot.elbow.clone(), W = shot.hand.clone(), e0 = E.clone(), w0 = W.clone(), l1 = E.distanceTo(S), l2 = W.distanceTo(E); if (l1 < 0.05 || l2 < 0.05) break;
     const tips = tipsOf(el, torso, W); let moved = false; for (let n = 0; n < 24; n++) { let bad = 0;
       const push = (t: number, rad: number, upper: boolean) => { H.lerpVectors(upper ? S : E, upper ? E : W, t); const d = out(s, H, rad, D); if (d < 0.002) return; bad = Math.max(bad, d); if (upper) E.addScaledVector(D, d / Math.max(0.4, t)); else { const k = 1 / (t * t + (1 - t) * (1 - t)); E.addScaledVector(D, d * (1 - t) * k); W.addScaledVector(D, d * t * k); } };
       push(0.55, UPPER, true); push(0.8, UPPER - 0.008, true); push(0, UPPER - 0.012, false); push(0.3, FORE, false); push(0.55, FORE, false); push(0.8, FORE, false); push(1, HAND, false);
-      let worst = 0; for (const o of tips) { const d = out(s, H.copy(W).add(o), 0.008, D); if (d > worst) { worst = d; G.copy(D); } } if (worst > 0.003) { W.addScaledVector(G, worst); bad = Math.max(bad, worst); }   // y los dedos, uno a uno
-      if (bad < 0.004) break; moved = true;
+      let worst = 0; F.copy(W).sub(E).normalize(); if (tips) for (const o of tips) { const d = out(s, H.copy(W).add(o), 0.008, D); if (d > worst) { worst = d; G.copy(D); } } else for (const [f, rad] of TIPS) { const d = out(s, H.copy(W).addScaledVector(F, f), rad, D); if (d > worst) { worst = d; G.copy(D); } } if (worst > 0.002) { W.addScaledVector(G, worst); bad = Math.max(bad, worst); }   // y los dedos
+      if (bad < 0.004) break; moved = true; 
       for (let c = 0; c < 3; c++) { const far = W.distanceTo(S); if (far > (l1 + l2) * 0.995) W.sub(S).multiplyScalar(((l1 + l2) * 0.995) / far).add(S); E.sub(W).setLength(l2).add(W); E.sub(S).setLength(l1).add(S); } W.sub(E).setLength(l2).add(E); }
     if (!moved) break; most = Math.max(most, E.distanceTo(e0), W.distanceTo(w0));
     aim(a, E, W); }

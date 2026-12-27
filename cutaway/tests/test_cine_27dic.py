@@ -12,7 +12,7 @@ def test_cine_apagado_por_defecto():
     ep = {"format": "humor", "episode_id": "2026-12-28-x", "upgrades": []}
     assert "cine_look" not in V.hook_upgrades(ep), "es una prueba: solo la lleva el episodio que la pide"
     toon = (SRC / "Toon3D.tsx").read_text(encoding="utf-8")
-    assert 'const cine = cel && has("cine_look") ? cinePass(' in toon and "if (p.cine) {" in toon
+    assert 'const cine = cel && has("cine_look") ? cinePass(' in toon and "if (p.cine && !cine) { inCine(" in toon
     assert 'has("cine_look") ?' in (SRC / "Cel.ts").read_text(encoding="utf-8"), "sin pedirlo, el sombreado de dibujo no cambia"
 
 
