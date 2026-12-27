@@ -2757,7 +2757,7 @@
       "id": "2026-12-27-the-cookout-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "published",
       "render_run": 52106664795,
       "render": {
         "qa": "passed",
@@ -2775,7 +2775,18 @@
         ],
         "youtube_via": "direct",
         "due_at": "2026-12-27T17:57:18.000Z",
-        "publish_run": 52106664795
+        "publish_run": 52106664795,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent",
+          "youtube": "direct"
+        },
+        "confirm_tries": 1,
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhdhD5PpeSg/",
+          "tiktok": "https://tiktok.com/@mayday.atlas/video/7724044563765136673",
+          "youtube": "https://youtube.com/shorts/u9rxqy8L13k"
+        }
       },
       "note": "Producción automática (GitHub) 19:00. QA superado (45.73 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (direct)"
     },
