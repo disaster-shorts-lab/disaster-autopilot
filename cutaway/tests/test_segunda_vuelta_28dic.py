@@ -34,7 +34,7 @@ def test_las_fotos_de_la_pared_existen():
                 assert it[6]["of"] in pics, f"{n}: no hay foto «{it[6]['of']}»"
 
 
-@pytest.mark.parametrize("piece", ["peekers"])
+@pytest.mark.parametrize("piece", ["peekers", "drop_fork"])
 def test_la_altura_no_se_cuenta_dos_veces(piece):
     """`own` ya sube el grupo a `y`; la pieza que además suma `o.y` por dentro salía al doble de altura: los invitados con gorro, en el techo."""
     line = next(x for x in SETS.split("\n") if x.startswith(f"  {piece}(A")); assert "y: 0" in line
