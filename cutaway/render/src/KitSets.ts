@@ -2186,7 +2186,7 @@ export const PROPS: Record<string, PropFn> = {
   meatball_grid(A, k, x, z, ry, o) { PM19.meatballGrid(k, own(k, x, z, ry, o), nums(o)); void A; },
   meat_hold(A, k, x, z, ry, o) { PM19.meatball(k, own(k, x, z, ry, o), 0, 0, 0, o.r ?? 0.11); void A; },
   big_dog(A, k, x, z, ry, o) { PM19.bigDog(k, own(k, x, z, ry, o), nums(o)); void A; },
-  drop_fork(A, k, x, z, ry, o) { PM19.dropFork(k, own(k, x, z, ry, o), nums(o)); void A; },
+  drop_fork(A, k, x, z, ry, o) { PM19.dropFork(k, own(k, x, z, ry, { ...o, y: 0 }) /* la altura la pone la pieza: contada dos veces, el tenedor se quedaba a la altura de la cara */, nums(o)); void A; },
   rung_ladder(A, k, x, z, ry, o) { PM19.rungLadder(k, own(k, x, z, ry, o), nums(o)); void A; },
   slice_cloud(A, k, x, z, ry, o) { PM19.sliceCloud(k, own(k, x, z, ry, o), nums(o)); void A; },
   road_plate(A, k, x, z, ry, o) { PM19.roadPlate(k, own(k, x, z, ry, o), nums(o)); void A; },
