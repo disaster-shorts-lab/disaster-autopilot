@@ -65,12 +65,8 @@
   "synthetic_media": true,
   "cover_s": 0.5,
   "qa": {
-    "passed": false,
-    "problems": [
-      "fotogramas rotos (imagen repetida en bandas): 2, p. ej. [874, 875]",
-      "movimiento: tramo quieto más largo s = 1.03 (objetivo <= 0.9)",
-      "plano vacío en s5 (24.2 s): 54% de la pantalla es pared o suelo liso"
-    ],
+    "passed": true,
+    "problems": [],
     "warnings": [
       "movimiento: cortes secos = 13 (objetivo <= 12)"
     ],
@@ -78,7 +74,7 @@
       "any_moving_pct": 89.1,
       "local_moving_pct": 88.5,
       "dead_pct": 10.9,
-      "longest_dead_s": 1.03,
+      "longest_dead_s": 0.5,
       "moving_area_pct": 15.5,
       "composition_change_s": 1.38,
       "hard_cuts": 13
@@ -89,7 +85,7 @@
       "negro %": 1.5,
       "quemado %": 0.2,
       "color": 27.1,
-      "sombra": 17.1
+      "sombra": 17.2
     },
     "duration_s": 45.73,
     "lufs": -14.1,
@@ -97,7 +93,7 @@
     "flashes": [],
     "redrawn": []
   },
-  "commit": "46d4877a565a0912cd7d848596956a2f8224b296",
+  "commit": "b045f664ab768850f36efb0028274a5e3214c830",
   "audio_sync": {
     "cuts": 9,
     "on_beat_pct": 77.8,
