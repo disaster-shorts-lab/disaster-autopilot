@@ -1143,7 +1143,7 @@ def _path_rules(ep: dict, errs: list[str]) -> None:
 LIGHTS = ("party", "off")   # off: sala a oscuras, solo la luna y lo que dé luz (25-12-2026)
 
 
-DOORS = ("slide", "swing", "enter")   # enter (23-12-2026): entra por la puerta del fondo y anda hacia la cámara
+DOORS = ("slide", "swing", "enter", "close")   # enter (23-12-2026): entra por la puerta del fondo y anda hacia la cámara
 
 
 def _door_rules(ep: dict, errs: list[str]) -> None:

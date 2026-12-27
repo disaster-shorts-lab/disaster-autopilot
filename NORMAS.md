@@ -895,4 +895,6 @@ Sale solo; no hay que escribir nada nuevo en el guion. Las cuentas están en `Co
 - **Dar** (`give`): cuando el otro ya lo tiene, retira la mano. **Tirar** (`pull`) los dos: agarrados de las manos.
 - **Puertas** (Luis: «que se vea cómo la mano contacta y tira»): `"door": "swing"` con `"pose": "open_door"` o andando hacia ella: se pone del lado del pomo, lo agarra, tira y la hoja se abre hacia la cámara; lo que estorbe delante de la puerta se quita.
   En un sitio con la cámara puesta a mano, quien hace `open_door` va a 0,5–0,9 m del pomo de la puerta (`burst_door`, `door`, `front_porch`): la mano va sola hasta él y lo sigue. Más lejos no llega: la mano no toca nada.
+- **Cerrar una puerta**: `"door": "close"` con `"pose": "open_door"`: empieza entornada, la empuja con la mano en el pomo y da el portazo a los 0,8 s. Para «you close / shut / slam the door».
+- **Martillear** (`"pose": "hammer"`, solo en plano): sale un tocón con su tabla y su clavo donde cae el martillo, y el clavo se hunde con cada golpe. Con la cámara puesta a mano, pon tú debajo la mesa o lo que golpea, a unos 0,75 m de alto.
 - **Coche por dentro** (`car_side`): con `trays`, las fuentes van apiladas a un lado con su cinta escrita; sin ellas, café y palanca. Nada de bloques sin forma detrás del subtítulo.
