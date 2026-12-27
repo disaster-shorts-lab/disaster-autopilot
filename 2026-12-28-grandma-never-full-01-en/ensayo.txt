@@ -1,13 +1,14 @@
-{"ts": "2026-12-27T17:58:32", "event": "voice_pauses", "before_s": 80.27, "after_s": 63.95, "removed_s": 16.32, "longest_gap_s": 0.46}
-{"ts": "2026-12-27T17:58:33", "event": "voice_paced", "raw_s": 80.27, "tight_s": 63.95, "tempo": 1.036, "wps": 2.85}
+{"ts": "2026-12-27T19:27:01", "event": "voice_pauses", "before_s": 80.27, "after_s": 63.95, "removed_s": 16.32, "longest_gap_s": 0.46}
+{"ts": "2026-12-27T19:27:02", "event": "voice_paced", "raw_s": 80.27, "tight_s": 63.95, "tempo": 1.036, "wps": 2.85}
 voz grabada: 61.7 s
 /tmp/f/sheet.jpg
 Revisión: 0 fotogramas · 0 errores · 0 avisos (revisa sheet.jpg: imagen y frase deben cuadrar)
 /tmp/f/hoja.jpg (2304, 1820) 33 de 33 fotogramas
-CÁMARA · 1879 fotogramas · quieta el 8.5 % (lo más largo, 1.43 s en 28.9 s) · se mueve 1.49 px por fotograma
+CÁMARA · 1879 fotogramas · quieta el 2.4 % (lo más largo, 0.43 s en 28.9 s) · se mueve 1.47 px por fotograma
+  salto en 30.10 s (903): (323, None) «The doctor says»
+  salto en 37.67 s (1130): (498, None) «She says»
 CUERPOS · 0 contactos
 CARAS · 0
 SALE O ENTRA DE GOLPE · 0
 SE NOMBRA Y NO SE VE · 0
-LETREROS CORTADOS · 1
-  58.2 s (1746) «EARL & HIS OTHER GRANDMA»: 7 % fuera, 0.6 s «live»
+LETREROS CORTADOS · 0
