@@ -17,9 +17,11 @@ import { has } from "./upgrades";
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type O = Record<string, any>;
 export type StageStep = { n: string; shot: "wide" | "two" | "detail"; focus?: string; hero?: { pose?: string; mood?: string; prop?: string };
-  roles?: Record<string, string>; burst?: string; heart?: boolean; lights?: string };
+  roles?: Record<string, string>; burst?: string; heart?: boolean; lights?: string; with?: string[]; see?: StageSee };
+/** Piezas de la acción que caben enteras en el cuadro: cuál, medio ancho y, si es más alta que la gente (una canasta), su alto (m). */
+export type StageSee = [number, number, number?][];
 export type StageRole = { at: [number, number, number]; costume: string; hold?: string; chest?: string; sit?: boolean; y?: number };
-export type StageDef = { desc: string; triggers: string[]; alt?: O[]; pieces: [string, number, number, number, O][]; roles: Record<string, StageRole>; steps: StageStep[] };
+export type StageDef = { desc: string; triggers: string[]; alt?: O[]; pieces: [string, number, number, number, O][]; roles: Record<string, StageRole>; steps: StageStep[]; see?: StageSee };
 export const STAGES = (data as unknown as { stages: Record<string, StageDef> }).stages;
 
 /** Paso que toca: el escrito («boda:beso») o, sin paso, los pasos repartidos por el beat (≥ 0,9 s cada uno; siempre acaba en el último). */
@@ -156,7 +158,7 @@ export function buildStage(kind: string, ctx: Ctx, opt: { outdoor: boolean; part
     if (p[4]?.out && !opt.outdoor) continue;
     const n0 = root.children.length; k.focus = undefined;
     if (!ownPiece(k, p[0], 0, 0, 0, { T: ctx.T })) ctx.piece(p[0], k, 0, 0, 0, p[4] ?? {});
-    const g = new THREE.Group(); root.children.slice(n0).forEach((c) => g.add(c)); root.add(g); pieces.push({ g, def: p, focus: k.focus as THREE.Object3D | undefined });   // 22-12-2026: el plano de detalle mira a lo que la pieza enseña (pantalla, timbre, plato), no al centro del mueble
+    const g = new THREE.Group(); root.children.slice(n0).forEach((c) => g.add(c)); g.userData.pieza = p[0]; root.add(g); pieces.push({ g, def: p, focus: k.focus as THREE.Object3D | undefined });   // 22-12-2026: el plano de detalle mira a lo que la pieza enseña (pantalla, timbre, plato), no al centro del mueble
   }
   const roles: StageRoleObj[] = [];
   let partnerProp: THREE.Object3D | null = null;
@@ -224,6 +226,7 @@ export function animateStage(st: StageObj, step: StageStep, t: number, sbt: numb
     switch (a) {
       case "talk": arm(-0.7 - 0.25 * Math.sin(t * 6 + ph), 0.15); break;
       case "raise": arm(-1.45, 0.05); g.position.y += 0.04 * Math.abs(Math.sin(t * 5)); break;
+      case "touchdown": arm(-3.05, 0.05); break;
       case "point": arm(-1.55, 0.25); face(0.5); break;
       case "clap": arm(-1.25 - 0.35 * Math.abs(Math.sin(t * 9 + ph)), -0.55); break;
       case "cheer": arm(-2.9, 0.15); g.position.y += 0.12 * Math.abs(Math.sin(t * 6 + ph)); break;
