@@ -816,7 +816,7 @@ hace el motor en cada vídeo; al escribir un guion solo cambian los dos primeros
 - **Las pisadas, cuando el pie toca** (`sfx.step_times`): el sonido lleva la misma velocidad y los mismos pasos que el dibujo (`STEP_MOOD` = `v` y `k` de `Gait.ts`; si cambia uno, el otro), y pisa más fuerte el enfadado y casi
   nada el que va de puntillas. El polvo sale de la pisada y se queda donde nace: corriendo siempre, andando solo a pisotones.
 - **Lo que cuelga de la mano no se mete en el suelo** (`Carry.ts`): bolsas, maleta, cubo, escoba o palo de golf van por encima al andar y se apoyan al pararse; lo pesado ladea el cuerpo al otro lado, y el paraguas va por
-  encima de la cabeza.
+  encima de la cabeza. El móvil, la tarjeta y el micro van derechos y de cara al público (`Toon3D.WALK_UP`), no tumbados.
 - **Para programar:** todo lo de esta sección va con `has("clean_frame")`. Lo que depende de la escena (`setClean`, ángulo, plano ancho) se
   pone al empezar a DIBUJARLA (`mine()`), no solo al montarla: en una transición hay dos a la vez. Una pieza del sitio que se vaya a correr tiene que fundirse
   con su propio grupo (`mergeStatic`). Una pieza que se vaya a

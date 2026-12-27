@@ -158,6 +158,15 @@ def test_el_paraguas_va_por_encima_de_la_cabeza_al_andar():
 
 
 @needs_node
+def test_el_movil_va_derecho_y_a_la_vista_al_andar():
+    """«He got in the wrong car»: seguía a la mano y, con el antebrazo por delante, iba tumbado como una bandeja: en pantalla, una raya negra."""
+    d = _node(RUN + """const OUT = [], q = EARL(); for (const pose of ["walk", "run"]) for (const prop of ["smartphone", "phone_dead", "card", "mic"]) { anda(q, pose, "neutral", 9.3, { prop }); MOD.uprightProps(q.e.root, 23.3); q.e.root.updateMatrixWorld(true); let o; q.e.root.traverse((x) => { if (x.userData.propName === prop && x.visible) o = x; });
+      const w = o.getWorldQuaternion(new THREE.Quaternion()), up = V3(0, 1, 0).applyQuaternion(w), n = V3(0, 0, 1).applyQuaternion(w); OUT.push([pose, prop, +up.y.toFixed(2), +n.z.toFixed(2)]); } console.log(JSON.stringify(OUT));""", MODS)
+    for pose, prop, up, front in d:
+        assert up > 0.8 and front > 0.8, (pose, prop, up, front)   # derecho y de cara al público
+
+
+@needs_node
 def test_sin_la_pantalla_de_serie_el_andar_de_siempre():
     d = _node("""const { GA } = MOD; const a = GA.stepOf({ pose: "walk", mood: "sad" }); setUpgrades(["clay_depth", "clean_frame"]); const b = GA.stepOf({ pose: "walk", mood: "sad" }), c = GA.stepOf({ pose: "walk", mood: "sad", gait: "waddle" }), e = GA.stepOf({ pose: "walk", mood: "shock", mood0: "sad" }); console.log(JSON.stringify([a.v, b.v, c.v, e.v]));""", MODS)
     assert d == [1, 0.72, 1, 0.72]   # el paso es el del ánimo del plano, no el de una palabra
