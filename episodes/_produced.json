@@ -2699,6 +2699,32 @@
         "publish_run": 52107271275
       },
       "note": "Producción automática (GitHub) 21:30. QA superado (49.63 s, -14.0 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (direct)"
+    },
+    {
+      "id": "2026-12-27-the-quarter-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 52102026937,
+      "render": {
+        "qa": "passed",
+        "duration_s": 65.83,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 100.0
+      },
+      "scheduled_at": "2026-12-28T00:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok",
+          "youtube"
+        ],
+        "youtube_via": "buffer",
+        "due_at": "2026-12-27T22:58:32.000Z",
+        "publish_run": 52108761162
+      },
+      "note": "Producción automática (GitHub) 00:00. QA superado (65.83 s, -14.0 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)"
     }
   ],
   "series_pending": []
