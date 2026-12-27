@@ -171,7 +171,13 @@ export function installCel() {
   if (done) return; done = true; const L = THREE.ShaderLib as unknown as Record<string, { fragmentShader: string }>;
   for (const k of ["physical", "standard", "toon", "lambert", "phong", "basic"]) { const l = L[k]; if (!l || l.fragmentShader.includes("celN")) continue; let f = l.fragmentShader;
     const a = f.search(/#include <lights_(?:physical|toon|lambert|phong)_fragment>/), end = "#include <lights_fragment_end>", b = f.indexOf(end);
-    if (a > 0 && b > a) f = f.slice(0, a) + LIGHT_GLSL + f.slice(b + end.length);
+    if (a > 0 && b > a) f = f.slice(0, a) + (has("cine_look") ? `
+#ifdef CINE_PBR
+${f.slice(a, b + end.length)}
+#else
+${LIGHT_GLSL}
+#endif
+` : LIGHT_GLSL) + f.slice(b + end.length);   // CINE_PBR: los materiales físicos de la calle de cine llevan la luz de Three (CineStreet.ts)
     if (a > 0) f = f.replace("void main() {", `${has("clean_frame") ? "#define CEL_TIDY\n" : ""}${HELP_GLSL}\nvoid main() {`);
     f = `#define CEL_BASE ${/uniform vec3 emissive/.test(f) ? "( max( emissive.r, max( emissive.g, emissive.b ) ) > 0.34 ? 0.52 : 1.02 )" : "1.02"}\n${f}`;
     f = f.replace("#include <dithering_fragment>", `#include <dithering_fragment>${ID_GLSL}`);
