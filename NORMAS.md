@@ -1004,4 +1004,17 @@ Antes de enseñar una vista previa, tira de 2–3 fotogramas por segundo de TODO
 - **Cuando el otro acaba de hablar, el protagonista mira al público** algo más de un segundo, sin decir nada («¿lo habéis oído?»), y luego vuelve a lo suyo.
 - Van los ojos y, detrás, la cabeza (como mucho 24°, y sin que la cara se aparte más de 38° del público: nunca de perfil), con un parpadeo al volverse. Con una mano en la cara, solo los ojos.
 - **No toca** a quien duerme, lleva `calm`, coge algo (`take`) o está en un gesto que ya mira a otro sitio (leer, escribir, taparse la cara, besar, rezar, esconderse…: lista `AWAY`).
+- **A quien habla se le ve la cara** (`Cheat.saysAt`): si está de lado o medio de espaldas, vuelve la cabeza por encima del hombro (hasta 58°) un poco antes de empezar, y así se queda. Del todo de espaldas (más de 160°), no: si tiene que
+  hablar, póngase con `ry` hacia nosotros. Con la mano en la cara de otro (`cheek`) el brazo no se mueve.
 - **Manda lo escrito:** `glance` en el actor (o en un paso de su `seq`): un lado (`left`, `right`, `up`, `down`, `cam`) o **el nombre de otro del plano** (`"glance": "grandma"`), y le mira a él todo el rato. Para que alguien se lleve las miradas basta con que tenga su `voice` puesta: un personaje que habla sin `voice` no la mueve nadie.
+
+## 40. Sentados de verdad en los planos puestos a mano (28-12-2026, visto en los 47 sitios con gente sentada; automático)
+- **Antes** la cadera quedaba entre 14 y 47 cm por debajo del cojín: las piernas salían de dentro del sofá, las manos del cojín, y al subir el reposapiés los pies se quedaban debajo.
+- **Ahora el mueble baja hasta quien se sienta** (`SitFit.lowerSeats`, al montar el sitio): lo de debajo del cojín se acorta, el respaldo y los brazos bajan enteros y, si el cojín le pasa de la corva, el mueble se echa atrás. La persona
+  no se mueve, así que el encuadre es el que se compuso. Lo posado en el mueble baja con él. Vale para cualquier pieza donde haya alguien con `"pose": "sit"`: sofá, sillón, sillas, la fila del avión.
+- **Lo que falta lo pone la persona** (`seatThem`, una vez por plano): unos centímetros y los pies buscando el suelo. Con el sillón reclinable (`recliner`), las piernas suben con el reposapiés; sentado en el suelo, estiradas.
+- **No toca** a quien va con `"legs": false` (coches, camas), a quien está a más de 24 cm de su asiento, a quien se hunde a propósito (algún paso con `y` por debajo de −0,3) ni un mueble por el que asoma medio cuerpo de otro.
+- **Al componer:** el actor sentado se pone con los pies a la altura del suelo (`y` 0–0,06) y a unos 15–25 cm por delante del centro del mueble; la altura del cojín ya no hay que cuadrarla. Una pieza nueva con asientos dentro de algo
+  grande (una cabina, un vagón) lleva los asientos en su grupo con `userData.asientos = true`; la que tenga reposapiés que sale, `userData.footrest = () => 0–1`.
+- **Suelas:** con las piernas estiradas se ve la planta: pisada y tacón más oscuros en los zapatos, almohadillas en las patas del mapache.
+- Mirarlo: `ENSAYO_MODO=mano node tools/ensayo.mjs <props> <salida>` mide también los cuerpos dentro de los muebles de estos planos.
