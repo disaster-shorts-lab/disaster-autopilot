@@ -906,7 +906,22 @@ def cues(kind: str, o: dict, dur: float) -> list[Cue]:
         return [(n, max(0.0, t), *r) for n, t, *r in out]
     if kind == "flute_cut":
         k = lambda n: [(float(p[0]), float(q[0])) for p, q in zip(g(n), g(n)[1:]) if q[1] != p[1]] if isinstance(g(n), list) else []
-        return [("scrape", a, 0.4, b) for a, b in k("turn")] + [("sparkle", a, 0.45) for a, _ in k("gold")] + [x for a, b in k("load") for x in (("thud", b, 0.7), ("rattle", b + 0.04, 0.24, b + 0.4))]
+        return [("scrape", max(0.0, a), 0.4, b) for a, b in k("turn") if b > 0.05] + [("sparkle", a, 0.45) for a, _ in k("gold")] + [x for a, b in k("load") for x in (("thud", b, 0.7), ("rattle", b + 0.04, 0.24, b + 0.4))]
+    if kind == "napkin":   # el boli en la servilleta: un garabato por trazo; y lo del estornudo, «chof»
+        d = g("draw"); out = [("scribble", max(0.0, float(p[0])), 0.4) for p, q in zip(d, d[1:]) if q[1] > p[1]] if isinstance(d, list) else []
+        return out + ([("splash", float(g("ew")), 0.3)] if g("ew") is not None and float(g("ew")) > 0 else [])
+    if kind == "big_check":
+        return [x for i, q in enumerate(g("sums") or [[0, ""]]) if float(q[0]) >= 0 for x in (("thud", float(q[0]), 0.5), ("cash", float(q[0]) + 0.08, 0.4 + 0.05 * i))]
+    if kind == "napkin_tower":
+        r = g("rise"); return [x for p, q in zip(r, r[1:]) if q[1] > p[1] for x in (("quake", max(0.0, float(p[0])), 0.4), ("thud", float(q[0]), 0.6))] if isinstance(r, list) else []
+    if kind == "napkin_truck":
+        r = g("path"); return [("diesel", max(0.0, float(r[0][0])), 0.3, float(r[-1][0])), ("creak", float(r[-1][0]), 0.3)] if isinstance(r, list) and len(r) > 1 else [("diesel", 0.0, 0.12, None)]
+    if kind == "idea_stage":
+        at = g("show"); return [("feedback", max(0.0, float(at) - 0.05), 0.12), ("tv_on", float(at), 0.4), ("sparkle", float(at) + 0.12, 0.4)] if at is not None and float(at) >= 0 else []
+    if kind == "crowd_sea":
+        q = g("quiet"); return [("cheer", 0.0, 0.3, None if q is None else float(q))] if q is None or float(q) > 0.12 else []
+    if kind == "beer_fridge":
+        r = g("open"); return [x for p, q in zip(r, r[1:]) if q[1] > p[1] for x in (("creak", max(0.0, float(p[0])), 0.35), ("clink", float(q[0]), 0.34), ("clink", float(q[0]) + 0.12, 0.24))] if isinstance(r, list) else []
     if kind == "gator_crate":
         at = float(g("at", 0.6)); return [("rattle", 0.0, 0.26, at), ("wood_crash", at, 0.6), ("splash", at + 0.35, 0.5), ("splash", at + 0.62, 0.5)]
     if kind == "row_boat":

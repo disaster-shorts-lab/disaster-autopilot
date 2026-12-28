@@ -8,15 +8,15 @@
  "scenes": [
   {
    "id": "s1",
-   "narration": "Rent goes up again. So you move into a fridge box. Boom. One bedroom."
+   "narration": "Your rent goes up again. So you move into a fridge box. Boom. One bedroom."
   },
   {
    "id": "s2",
-   "narration": "But by midnight the sidewalk is freezing, and it goes right through your back. And a rat takes the pillow."
+   "narration": "But by midnight the sidewalk is freezing. And a rat takes the pillow."
   },
   {
    "id": "s3",
-   "narration": "So you put the box on a wooden pallet, and stuff the walls with more cardboard. Now it holds the heat like a giant coat."
+   "narration": "So you put it on a pallet, and line it with more cardboard. Now it holds heat like a giant coat."
   },
   {
    "id": "s4",
@@ -24,35 +24,35 @@
   },
   {
    "id": "s5",
-   "narration": "So you throw a tarp on the roof, and tape a little porch over the door. Fancy people call that an awning."
+   "narration": "So you throw on a tarp, and tape a little roof over the door. Fancy people call that an awning."
   },
   {
    "id": "s6",
-   "narration": "But you can't stand up in there. So you get more boxes. Kitchen. Closet. Living room. Now you own half the sidewalk."
+   "narration": "But you can't stand up. So, more boxes. Kitchen. Closet. Living room. Now you own half the sidewalk."
   },
   {
    "id": "s7",
-   "narration": "So you go for a second floor. And the first floor folds like a lawn chair."
+   "narration": "Second floor? The first floor folds like a lawn chair."
   },
   {
    "id": "s8",
-   "narration": "So you turn the boxes sideways. See those little waves inside? Standing up, they're tiny columns. Now it holds a washing machine."
+   "narration": "So you turn the boxes. See those little waves inside? Standing up, they're tiny columns. Now it holds a washing machine."
   },
   {
    "id": "s9",
-   "narration": "Then the wind wants the whole thing. So every floor gets smaller than the last one, and you tie it to a tree."
+   "narration": "Then the wind wants it. So every floor gets smaller, and you tie it to a tree."
   },
   {
    "id": "s10",
-   "narration": "But by noon it's an oven. So you put a skinny box on the roof. The hot air goes up, and it pulls cold air in through the door. Free AC."
+   "narration": "By noon it's an oven. So you put a skinny box on top. Hot air goes up, cold air comes in the door. Free AC."
   },
   {
    "id": "s11",
-   "narration": "Then the city sends a garbage truck. But it's all tape. So you cut it, fold your mansion flat, and drag it across the street. By dinner it's back up."
+   "narration": "Then the city sends a garbage truck. But it's all tape. So you cut it, fold your mansion flat, and drag it across the street."
   },
   {
    "id": "s12",
-   "narration": "Add a clothesline. Add a plant. Congratulations. You own a five-floor mansion. Love it. Two thousand a month.",
+   "narration": "By dinner it's back up. Add a clothesline. Add a plant. Congratulations. You own a five-floor mansion. Love it. Two thousand a month.",
    "says": [
     {
      "who": "boss",
