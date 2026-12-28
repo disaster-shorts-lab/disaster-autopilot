@@ -1,15 +1,15 @@
-{"ts": "2026-12-27T16:51:16", "event": "episode_valid", "episode": "2026-12-28-called-in-sick-01-en", "scenes": 13, "words": 161}
-{"ts": "2026-12-27T16:51:16", "event": "voice_done", "engine": "gemini-3.8-flash-tts", "reused": true}
-{"ts": "2026-12-27T16:51:16", "event": "voice_pauses", "before_s": 74.58, "after_s": 57.12, "removed_s": 17.47, "longest_gap_s": 0.46}
-{"ts": "2026-12-27T16:51:16", "event": "voice_paced", "raw_s": 74.58, "tight_s": 57.12, "tempo": 1.011, "wps": 2.82}
-{"ts": "2026-12-27T16:51:22", "event": "subtitles_forced", "match": 0.994, "words": 161}
-{"ts": "2026-12-27T16:51:22", "event": "photos", "available": 0, "requested": 0}
-{"ts": "2026-12-27T16:51:23", "event": "timeline", "method": "forced", "duration_s": 58.0, "cuts": [2.7, 8.4, 12.33, 15.17, 20.23, 25.4, 29.17, 33.97, 42.2, 45.13, 50.97, 54.07]}
-{"ts": "2026-12-27T16:51:23", "event": "mouth", "shapes": 14, "accents": 56}
-{"ts": "2026-12-27T16:51:24", "event": "comedy_music", "ok": true, "tunes": [[0.0, "playa"]], "stings": [[20.383, "tada"]]}
-{"ts": "2026-12-27T16:51:24", "event": "sfx_done", "cam_sfx": true, "punch_sfx": false}
-{"ts": "2026-12-27T17:16:41", "event": "parts_joined", "parts": 4, "redone": [], "ok": true, "seconds": 0.7}
-{"ts": "2026-12-27T17:18:51", "event": "rehearsal", "seconds": 131.1, "jumps": 0, "bodies": 0, "pops": 0, "still_pct": 6.4}
-{"ts": "2026-12-27T17:20:32", "event": "repair", "checked": 20, "fixed": [], "seconds": 230.9}
-{"ts": "2026-12-27T17:20:42", "event": "mixdown", "master_lufs": -14.2, "clear": {"words": 160, "covered": 5, "worst_db": 0.1, "now_db": 6.7}, "far": [], "echo": ["hall", "small"]}
-{"ts": "2026-12-27T17:23:04", "event": "qa", "passed": true, "problems": [], "warnings": ["movimiento: cortes secos = 19 (objetivo <= 12)", "color: quemado % 37 (bien: 0–24) de 7.0 a 8.5 s"], "motion": {"any_moving_pct": 91.7, "local_moving_pct": 90.3, "dead_pct": 8.3, "longest_dead_s": 0.73, "moving_area_pct": 10.7, "composition_change_s": 2.0, "hard_cuts": 19}, "color": {"claridad": 66.1, "contraste": 21.4, "negro %": 0.7, "quemado %": 2.4, "color": 32.3, "sombra": 17.4}, "duration_s": 58.0, "lufs": -14.3, "size_mb": 37.4, "flashes": [], "redrawn": []}
+{"ts": "2026-12-27T23:36:28", "event": "episode_valid", "episode": "2026-12-28-called-in-sick-01-en", "scenes": 13, "words": 161}
+{"ts": "2026-12-27T23:36:28", "event": "voice_done", "engine": "gemini-3.8-flash-tts", "reused": true}
+{"ts": "2026-12-27T23:36:28", "event": "voice_pauses", "before_s": 74.58, "after_s": 57.12, "removed_s": 17.47, "longest_gap_s": 0.46}
+{"ts": "2026-12-27T23:36:29", "event": "voice_paced", "raw_s": 74.58, "tight_s": 57.12, "tempo": 1.011, "wps": 2.82}
+{"ts": "2026-12-27T23:36:36", "event": "subtitles_forced", "match": 0.994, "words": 161}
+{"ts": "2026-12-27T23:36:36", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-27T23:36:36", "event": "timeline", "method": "forced", "duration_s": 58.0, "cuts": [2.7, 8.4, 12.33, 15.17, 20.23, 25.4, 29.17, 33.97, 42.2, 45.13, 50.97, 54.07]}
+{"ts": "2026-12-27T23:36:37", "event": "mouth", "shapes": 14, "accents": 56}
+{"ts": "2026-12-27T23:36:38", "event": "comedy_music", "ok": true, "tunes": [[0.0, "playa"]], "stings": [[20.383, "tada"]]}
+{"ts": "2026-12-27T23:36:39", "event": "sfx_done", "cam_sfx": true, "punch_sfx": false}
+{"ts": "2026-12-27T23:53:00", "event": "parts_joined", "parts": 4, "redone": [], "ok": true, "seconds": 0.6}
+{"ts": "2026-12-27T23:55:18", "event": "rehearsal", "seconds": 138.3, "jumps": 0, "bodies": 0, "pops": 0, "still_pct": 6.4}
+{"ts": "2026-12-27T23:57:10", "event": "repair", "checked": 20, "fixed": [], "seconds": 250.0}
+{"ts": "2026-12-27T23:57:22", "event": "mixdown", "master_lufs": -14.2, "clear": {"words": 160, "covered": 5, "worst_db": -0.1, "now_db": 6.7}, "far": [], "echo": ["hall", "small"]}
+{"ts": "2026-12-28T00:00:04", "event": "qa", "passed": true, "problems": [], "warnings": ["movimiento: cortes secos = 17 (objetivo <= 12)", "color: quemado % 37 (bien: 0–24) de 7.0 a 8.5 s"], "motion": {"any_moving_pct": 94.5, "local_moving_pct": 93.8, "dead_pct": 5.5, "longest_dead_s": 0.6, "moving_area_pct": 13.9, "composition_change_s": 2.07, "hard_cuts": 17}, "color": {"claridad": 66.7, "contraste": 21.5, "negro %": 0.8, "quemado %": 2.4, "color": 31.2, "sombra": 18.0}, "duration_s": 58.0, "lufs": -14.3, "size_mb": 41.0, "flashes": [], "redrawn": []}

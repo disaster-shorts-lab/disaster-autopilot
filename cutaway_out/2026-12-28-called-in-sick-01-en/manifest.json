@@ -83,33 +83,33 @@
     "passed": true,
     "problems": [],
     "warnings": [
-      "movimiento: cortes secos = 19 (objetivo <= 12)",
+      "movimiento: cortes secos = 17 (objetivo <= 12)",
       "color: quemado % 37 (bien: 0–24) de 7.0 a 8.5 s"
     ],
     "motion": {
-      "any_moving_pct": 91.7,
-      "local_moving_pct": 90.3,
-      "dead_pct": 8.3,
-      "longest_dead_s": 0.73,
-      "moving_area_pct": 10.7,
-      "composition_change_s": 2.0,
-      "hard_cuts": 19
+      "any_moving_pct": 94.5,
+      "local_moving_pct": 93.8,
+      "dead_pct": 5.5,
+      "longest_dead_s": 0.6,
+      "moving_area_pct": 13.9,
+      "composition_change_s": 2.07,
+      "hard_cuts": 17
     },
     "color": {
-      "claridad": 66.1,
-      "contraste": 21.4,
-      "negro %": 0.7,
+      "claridad": 66.7,
+      "contraste": 21.5,
+      "negro %": 0.8,
       "quemado %": 2.4,
-      "color": 32.3,
-      "sombra": 17.4
+      "color": 31.2,
+      "sombra": 18.0
     },
     "duration_s": 58.0,
     "lufs": -14.3,
-    "size_mb": 37.4,
+    "size_mb": 41.0,
     "flashes": [],
     "redrawn": []
   },
-  "commit": "d785373c037e7f1476dd3339db56b929dc8ae04d",
+  "commit": "9baae248b373e03b05d03472636166233be856cf",
   "audio_sync": {
     "cuts": 12,
     "on_beat_pct": 58.3,
