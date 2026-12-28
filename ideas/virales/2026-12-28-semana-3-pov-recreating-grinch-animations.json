@@ -1,0 +1,223 @@
+{
+  "url": "https://www.youtube.com/shorts/A0vT4p8GsKY",
+  "slot": "semana-3",
+  "model": "gemini/gemini-3.5-flash",
+  "title": "POV: recreating Grinch Animations",
+  "duration_s": 24.3,
+  "why_viral": "Combines side-by-side comparisons of iconic Grinch scenes with low-budget, humorous IRL recreations. High nostalgia, quick comedic cuts, and recognizable pop-culture references keep viewers engaged.",
+  "hook": {
+    "first_seconds": "Green-painted man wearing Santa hat smiles directly into camera close-up.",
+    "on_screen_text": "POV: recreating Grinch Animations Relaxing 🥱",
+    "technique": "Direct face contact with intriguing transformation visual."
+  },
+  "structure": [
+    {
+      "part": "hook",
+      "t0": 0.0,
+      "t1": 1.0,
+      "what": "Face zoom intro setting up the theme."
+    },
+    {
+      "part": "setup",
+      "t0": 1.0,
+      "t1": 5.8,
+      "what": "Recreation and original clip of Grinch yoga/relaxing scene."
+    },
+    {
+      "part": "escalation 1",
+      "t0": 5.8,
+      "t1": 11.6,
+      "what": "Recreation and original clip of inflatable dancing Grinch."
+    },
+    {
+      "part": "escalation 2",
+      "t0": 11.6,
+      "t1": 17.8,
+      "what": "Recreation and original clip of Grinch scaring scene with paper."
+    },
+    {
+      "part": "payoff",
+      "t0": 17.8,
+      "t1": 24.3,
+      "what": "Recreation and original clip of animated Grinch wearing a tie."
+    }
+  ],
+  "shots": [
+    {
+      "t0": 0.0,
+      "t1": 1.0,
+      "shot": "close",
+      "camera": "static",
+      "who": "Man with green face paint and Santa hat",
+      "where": "Indoors",
+      "action": "Smiles directly at camera",
+      "text": "POV: recreating Grinch Animations",
+      "narration": "None",
+      "words": 0,
+      "sound": "Ambient sound",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 1.0,
+      "t1": 3.0,
+      "shot": "wide",
+      "camera": "static",
+      "who": "Man with green face paint and Santa hat",
+      "where": "Hallway",
+      "action": "Sits on floor stretching and screaming dramatically",
+      "text": "Relaxing 🥱",
+      "narration": "Dramatic scream",
+      "words": 0,
+      "sound": "Scream sound effect",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 3.0,
+      "t1": 5.8,
+      "shot": "medium",
+      "camera": "static",
+      "who": "The Grinch and yoga class",
+      "where": "Yoga studio",
+      "action": "Grinch screams loudly during yoga class",
+      "text": "Relaxing 🥱",
+      "narration": "Movie audio scream",
+      "words": 0,
+      "sound": "Movie dialogue audio",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 5.8,
+      "t1": 8.8,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Man with green face paint",
+      "where": "Hallway",
+      "action": "Wiggles body frantically imitating an inflatable lawn ornament",
+      "text": "Dancing 🎶",
+      "narration": "Funny gibberish noises",
+      "words": 0,
+      "sound": "Voice SFX",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 8.8,
+      "t1": 11.6,
+      "shot": "wide",
+      "camera": "static",
+      "who": "Giant inflatable Grinch",
+      "where": "Snowy yard",
+      "action": "Inflatable Grinch flails wildly in strong wind",
+      "text": "Dancing 🎶",
+      "narration": "Wind blowing background audio",
+      "words": 0,
+      "sound": "Wind blowing",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 11.6,
+      "t1": 14.8,
+      "shot": "close",
+      "camera": "static",
+      "who": "Man with green face paint",
+      "where": "Indoors",
+      "action": "Stuffs paper in mouth and makes scary face",
+      "text": "Scaring 😱",
+      "narration": "Roaring and screaming noises",
+      "words": 0,
+      "sound": "Roar SFX",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 14.8,
+      "t1": 17.8,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Live-action Grinch",
+      "where": "Whoville background",
+      "action": "Eats paper while roaring menacingly",
+      "text": "Scaring 😱",
+      "narration": "Movie audio scaring scene",
+      "words": 0,
+      "sound": "Movie audio clip",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 17.8,
+      "t1": 20.8,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Man with green face paint",
+      "where": "Laundry room background",
+      "action": "Adjusts tie proudly while smiling",
+      "text": "Tieing 👔",
+      "narration": "Proud vocal grunt",
+      "words": 0,
+      "sound": "Vocal sound effect",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 20.8,
+      "t1": 24.3,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Animated Grinch and Cindy Lou",
+      "where": "Animated Whoville",
+      "action": "Grinch shows off tie saying he wore a tie",
+      "text": "Tieing 👔",
+      "narration": "I wore a tie",
+      "words": 4,
+      "sound": "Animated movie voice audio",
+      "transition_out": "none"
+    }
+  ],
+  "pacing": {
+    "words_per_second": 0.2,
+    "cuts": 8,
+    "avg_shot_s": 2.7,
+    "longest_shot_s": 3.5,
+    "camera_never_still": false,
+    "captions": "Static top header banner with dynamic scene labels and emojis",
+    "voice": "Mixed audio between creator screams and original movie clip lines",
+    "music": "None, relies on clip audio and sound effects"
+  },
+  "characters": [
+    {
+      "role": "hero",
+      "look": "Man with green face makeup and Santa hat",
+      "acting": "Exaggerated comedic physical impressionist"
+    }
+  ],
+  "locations": [
+    "Home interior hallway and laundry space"
+  ],
+  "props_and_gags": [
+    "Green face paint",
+    "Santa hat",
+    "Necktie",
+    "Paper/tissues eaten in mouth"
+  ],
+  "recreate_needs": {
+    "sets": [
+      "Simple home backdrop"
+    ],
+    "secondary_characters": [],
+    "props": [
+      "Character face paint",
+      "Thematic hats",
+      "Matching costume props (ties, tissue)"
+    ],
+    "effects": [
+      "Text header overlays"
+    ]
+  },
+  "recipe": [
+    "Select iconic film or pop-culture scenes.",
+    "Recreate each scene using cheap, DIY props and makeup.",
+    "Alternate shots between creator recreation and original footage.",
+    "Keep each comparison short (2-3 seconds).",
+    "Use overlay titles clearly labeling each category/action with an emoji.",
+    "Maintain high physical energy and exaggerated facial expressions.",
+    "Sync sound effects or original audio accurately to movements.",
+    "End on a recognizable or wholesome payoff scene."
+  ]
+}

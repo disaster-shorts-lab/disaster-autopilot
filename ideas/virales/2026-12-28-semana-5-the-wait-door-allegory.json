@@ -1,0 +1,273 @@
+{
+  "url": "https://www.youtube.com/shorts/A5bmUijGxFU",
+  "slot": "semana-5",
+  "model": "gemini/gemini-3-flash-preview",
+  "title": "The Wait Door Allegory",
+  "duration_s": 39.8,
+  "why_viral": "The video uses a high-stakes visual metaphor to critique social conformity. The dramatic contrast between the dark interior and the bright sunset creates a strong emotional payoff. Its philosophical message encourages viewers to question authority, making it highly shareable for self-improvement or social commentary niches.",
+  "hook": {
+    "first_seconds": "Crowd stands before 'WAIT' sign while floor crumbles.",
+    "on_screen_text": "WAIT",
+    "technique": "High-stakes environmental danger and mystery."
+  },
+  "structure": [
+    {
+      "part": "hook",
+      "t0": 0.0,
+      "t1": 3.0,
+      "what": "Introduction of the crowd, the door, and the crumbling floor."
+    },
+    {
+      "part": "setup",
+      "t0": 3.0,
+      "t1": 10.0,
+      "what": "Dialogue between the non-conformist and the obedient crowd."
+    },
+    {
+      "part": "escalation 1",
+      "t0": 10.0,
+      "t1": 17.0,
+      "what": "The protagonist risks the lava to reach the door."
+    },
+    {
+      "part": "payoff",
+      "t0": 17.0,
+      "t1": 21.0,
+      "what": "The door opens to reveal a beautiful landscape."
+    },
+    {
+      "part": "escalation 2",
+      "t0": 21.0,
+      "t1": 29.8,
+      "what": "The crowd refuses to leave; hero saves a child."
+    },
+    {
+      "part": "explanation",
+      "t0": 29.8,
+      "t1": 39.8,
+      "what": "Reveal of massive scale and final moral message."
+    }
+  ],
+  "shots": [
+    {
+      "t0": 0.0,
+      "t1": 2.4,
+      "shot": "wide",
+      "camera": "glide left",
+      "who": "A white stick figure in a crowd of grey stick figures.",
+      "where": "Dark dungeon-like hall with lava pits.",
+      "action": "Crowd stares at a massive door with a glowing red 'WAIT' sign.",
+      "text": "WAIT (Sign)",
+      "narration": "None",
+      "words": 0,
+      "sound": "Ambient low hum, lava bubbling",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 2.4,
+      "t1": 4.5,
+      "shot": "medium",
+      "camera": "orbit",
+      "who": "White stick figure.",
+      "where": "Dungeon edge.",
+      "action": "White figure gestures frantically at the floor.",
+      "text": "THE FLOOR IS FALLING! (Speech bubble)",
+      "narration": "None",
+      "words": 0,
+      "sound": "Dramatic synth accent",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 4.5,
+      "t1": 6.5,
+      "shot": "two-shot",
+      "camera": "static",
+      "who": "White figure and a grey figure with closed eyes.",
+      "where": "Dungeon edge.",
+      "action": "Grey figure remains stoic and dismissive.",
+      "text": "JUST WAIT. (Speech bubble)",
+      "narration": "None",
+      "words": 0,
+      "sound": "Deep bass pulse",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 6.5,
+      "t1": 8.4,
+      "shot": "close",
+      "camera": "static",
+      "who": "White figure pointing.",
+      "where": "Dungeon edge.",
+      "action": "White figure asks a logical question.",
+      "text": "IS IT EVEN LOCKED? (Speech bubble)",
+      "narration": "None",
+      "words": 0,
+      "sound": "Tension rising string note",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 8.4,
+      "t1": 10.0,
+      "shot": "medium",
+      "camera": "glide right",
+      "who": "Grey figure.",
+      "where": "Dungeon edge.",
+      "action": "Grey figure shrugging indifferently.",
+      "text": "NOBODY CHECKED. (Speech bubble)",
+      "narration": "None",
+      "words": 0,
+      "sound": "Sub-bass hit",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 10.0,
+      "t1": 15.5,
+      "shot": "wide",
+      "camera": "push in",
+      "who": "White figure running.",
+      "where": "Crumbling floor over lava.",
+      "action": "Character jumps across falling tiles toward the door.",
+      "text": "None",
+      "narration": "None",
+      "words": 0,
+      "sound": "Running footsteps, crumbling rock SFX",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 15.5,
+      "t1": 17.3,
+      "shot": "close",
+      "camera": "push in",
+      "who": "White figure's hands.",
+      "where": "At the giant door.",
+      "action": "Figure pushes the massive doors open.",
+      "text": "None",
+      "narration": "None",
+      "words": 0,
+      "sound": "Heavy stone grinding",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 17.3,
+      "t1": 21.2,
+      "shot": "wide",
+      "camera": "orbit",
+      "who": "White figure silhouetted against sun.",
+      "where": "Threshold between dungeon and valley.",
+      "action": "Figure celebrates finding freedom.",
+      "text": "IT'S OPEN! RUN! (Speech bubble)",
+      "narration": "None",
+      "words": 0,
+      "sound": "Angelic choir/Uplifting pad",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 21.2,
+      "t1": 22.6,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Grey figure in the crowd.",
+      "where": "Inside the dungeon.",
+      "action": "Grey figure refuses to move.",
+      "text": "IT'S NOT MY TURN. (Speech bubble)",
+      "narration": "None",
+      "words": 0,
+      "sound": "Dull thud SFX",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 22.6,
+      "t1": 29.8,
+      "shot": "wide",
+      "camera": "glide left",
+      "who": "White figure and small yellow stick figure.",
+      "where": "Dungeon floor.",
+      "action": "Hero goes back, grabs a child, and helps others cross.",
+      "text": "None",
+      "narration": "None",
+      "words": 0,
+      "sound": "Uplifting orchestral swell",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 29.8,
+      "t1": 39.8,
+      "shot": "aerial",
+      "camera": "pull out",
+      "who": "Thousands of stick figures.",
+      "where": "Infinite dungeon wall.",
+      "action": "Camera reveals many similar doors and crowds waiting.",
+      "text": "CHECK YOURS. (Large centered text)",
+      "narration": "None",
+      "words": 0,
+      "sound": "Echoing wind, final dramatic beat",
+      "transition_out": "none"
+    }
+  ],
+  "pacing": {
+    "words_per_second": 0.0,
+    "cuts": 10,
+    "avg_shot_s": 3.6,
+    "longest_shot_s": 10.0,
+    "camera_never_still": true,
+    "captions": "Minimalist speech bubbles and a final bold call-to-action.",
+    "voice": "No vocal narration; storytelling is purely visual and text-based.",
+    "music": "Starts with dark industrial drones, shifts to epic orchestral for the reveal."
+  },
+  "characters": [
+    {
+      "role": "hero",
+      "look": "White stick figure.",
+      "acting": "Energetic, urgent, and compassionate."
+    },
+    {
+      "role": "crowd",
+      "look": "Uniform grey stick figures.",
+      "acting": "Static, robotic, and emotionally flat."
+    },
+    {
+      "role": "victim",
+      "look": "Small yellow stick figure.",
+      "acting": "Helpless and in need of rescue."
+    }
+  ],
+  "locations": [
+    "Dark industrial dungeon with lava",
+    "Sunlit grassy valley"
+  ],
+  "props_and_gags": [
+    "Giant geometric door",
+    "Glowing WAIT sign",
+    "Crumbling floor tiles"
+  ],
+  "recreate_needs": {
+    "sets": [
+      "A dark hall with modular floor tiles",
+      "A scenic horizon background"
+    ],
+    "secondary_characters": [
+      "Massive crowd of identical figures"
+    ],
+    "props": [
+      "Large ornate double doors",
+      "Light-up signage"
+    ],
+    "effects": [
+      "Lava animation",
+      "Falling debris",
+      "God-ray lighting"
+    ]
+  },
+  "recipe": [
+    "Use simple characters to represent universal human traits.",
+    "Place the protagonist in a life-threatening, urgent situation.",
+    "Contrast mindless obedience with proactive curiosity.",
+    "Use a 'WAIT' or 'STOP' sign as a symbolic antagonist.",
+    "Transition from dark, claustrophobic colors to bright, open vistas.",
+    "Include a moment where the hero helps a vulnerable character.",
+    "Show that the 'unlocked' solution was always available.",
+    "Scale the final shot to show the problem is widespread.",
+    "End with a short, provocative command for the viewer.",
+    "Rely on epic music shifts to drive the emotional arc."
+  ]
+}

@@ -1,0 +1,455 @@
+{
+  "url": "https://www.youtube.com/shorts/Wux4jX3DTG4",
+  "slot": "semana-6",
+  "model": "gemini/gemini-3.5-flash",
+  "title": "Roblox Bedtime Skincare Routine Comedy",
+  "duration_s": 53.0,
+  "why_viral": "Fast-paced Roblox animation featuring relatable comedic bedtime tropes. High visual variety, unexpected gag escalation, and humorous slapstick keep viewers engaged throughout.",
+  "hook": {
+    "first_seconds": "Girl stops boy from turning off the light to start skincare.",
+    "on_screen_text": "None",
+    "technique": "Immediate conflict and sudden visual transition."
+  },
+  "structure": [
+    {
+      "part": "hook",
+      "t0": 0.0,
+      "t1": 0.3,
+      "what": "Boy tries to turn off light, girl stops him."
+    },
+    {
+      "part": "setup",
+      "t0": 0.3,
+      "t1": 0.8,
+      "what": "Girl introduces skincare tray and pulls off fake lashes."
+    },
+    {
+      "part": "escalation 1",
+      "t0": 0.8,
+      "t1": 1.4,
+      "what": "Girl uses ice globes, freezing the boy."
+    },
+    {
+      "part": "escalation 2",
+      "t0": 1.4,
+      "t1": 2.4,
+      "what": "Face mask routine; boy puts on creepy sheet mask."
+    },
+    {
+      "part": "escalation 3",
+      "t0": 2.4,
+      "t1": 3.2,
+      "what": "Hand wax and jar spill gag on boy's head."
+    },
+    {
+      "part": "payoff",
+      "t0": 3.2,
+      "t1": 4.3,
+      "what": "Inflatable pool on bed, cucumber eating, pool pops."
+    },
+    {
+      "part": "loop",
+      "t0": 4.4,
+      "t1": 5.3,
+      "what": "Boy removes wig revealing bald head; girl gets deadpan anime face."
+    }
+  ],
+  "shots": [
+    {
+      "t0": 0.0,
+      "t1": 0.1,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Roblox girl and boy in bed",
+      "where": "Bedroom bed",
+      "action": "Boy reaches for lamp, girl stops his hand.",
+      "text": "None",
+      "narration": "Music playing",
+      "words": 0,
+      "sound": "Click",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 0.1,
+      "t1": 0.3,
+      "shot": "close",
+      "camera": "static",
+      "who": "Roblox girl",
+      "where": "Bed",
+      "action": "Girl points up and smiles.",
+      "text": "None",
+      "narration": "Music playing",
+      "words": 0,
+      "sound": "Pop sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 0.3,
+      "t1": 0.4,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Roblox girl and boy",
+      "where": "Bed",
+      "action": "Girl presents skincare tray; boy looks startled.",
+      "text": "None",
+      "narration": "Music playing",
+      "words": 0,
+      "sound": "Tada sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 0.4,
+      "t1": 0.6,
+      "shot": "close",
+      "camera": "static",
+      "who": "Roblox girl",
+      "where": "Bed",
+      "action": "Girl pulls off massive fake eyelashes.",
+      "text": "None",
+      "narration": "Music playing",
+      "words": 0,
+      "sound": "Rip sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 0.6,
+      "t1": 0.7,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Roblox girl and boy",
+      "where": "Bed",
+      "action": "Girl holds removed lashes; boy gasps.",
+      "text": "None",
+      "narration": "Music playing",
+      "words": 0,
+      "sound": "Gasp sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 0.7,
+      "t1": 0.8,
+      "shot": "close",
+      "camera": "push in",
+      "who": "Roblox boy",
+      "where": "Bed",
+      "action": "Boy makes a smug face with mustache.",
+      "text": "None",
+      "narration": "Music playing",
+      "words": 0,
+      "sound": "Meme sound",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 0.8,
+      "t1": 1.1,
+      "shot": "close",
+      "camera": "static",
+      "who": "Roblox girl",
+      "where": "Bed",
+      "action": "Girl puts on bunny headband, taps cheeks, uses ice globes.",
+      "text": "None",
+      "narration": "Music playing",
+      "words": 0,
+      "sound": "Sparkle sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 1.1,
+      "t1": 1.3,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Roblox girl and boy",
+      "where": "Bed",
+      "action": "Girl uses ice globes; boy watches.",
+      "text": "None",
+      "narration": "Music playing",
+      "words": 0,
+      "sound": "Chill sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 1.3,
+      "t1": 1.4,
+      "shot": "close",
+      "camera": "static",
+      "who": "Roblox boy",
+      "where": "Bed",
+      "action": "Boy gets touched by ice globe and freezes.",
+      "text": "None",
+      "narration": "Music playing",
+      "words": 0,
+      "sound": "Freeze sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 1.4,
+      "t1": 1.6,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Roblox girl and frozen boy",
+      "where": "Bed",
+      "action": "Girl mixes and applies blue mask while boy is frozen in ice.",
+      "text": "None",
+      "narration": "Music playing",
+      "words": 0,
+      "sound": "Brush sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 1.6,
+      "t1": 1.7,
+      "shot": "close",
+      "camera": "static",
+      "who": "Roblox girl",
+      "where": "Bed",
+      "action": "Girl applies red peel-off mask.",
+      "text": "None",
+      "narration": "Music playing",
+      "words": 0,
+      "sound": "Squish sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 1.7,
+      "t1": 1.8,
+      "shot": "close",
+      "camera": "static",
+      "who": "Roblox girl",
+      "where": "Bed",
+      "action": "Girl washes face with foaming cleanser.",
+      "text": "None",
+      "narration": "Music playing",
+      "words": 0,
+      "sound": "Bubble sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 1.8,
+      "t1": 1.9,
+      "shot": "close",
+      "camera": "static",
+      "who": "Roblox girl",
+      "where": "Bed",
+      "action": "Girl rinses face with shower head.",
+      "text": "None",
+      "narration": "Music playing",
+      "words": 0,
+      "sound": "Water spray sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 1.9,
+      "t1": 2.0,
+      "shot": "close",
+      "camera": "static",
+      "who": "Roblox girl",
+      "where": "Bed",
+      "action": "Girl holds black sheet mask excited.",
+      "text": "None",
+      "narration": "Music playing",
+      "words": 0,
+      "sound": "Gasp sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 2.0,
+      "t1": 2.1,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Roblox girl and boy",
+      "where": "Bed",
+      "action": "Girl enjoys sheet mask; boy looks annoyed and wet.",
+      "text": "None",
+      "narration": "Music playing",
+      "words": 0,
+      "sound": "Drip sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 2.1,
+      "t1": 2.4,
+      "shot": "close",
+      "camera": "static",
+      "who": "Roblox boy",
+      "where": "Bed",
+      "action": "Boy puts on black sheet mask and makes scary pose.",
+      "text": "None",
+      "narration": "Music playing",
+      "words": 0,
+      "sound": "Scary hum",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 2.4,
+      "t1": 2.8,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Roblox girl",
+      "where": "Bed",
+      "action": "Girl dips hands in liquid orange wax and wears pink gloves.",
+      "text": "None",
+      "narration": "Music playing",
+      "words": 0,
+      "sound": "Slime sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 2.8,
+      "t1": 3.2,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Roblox boy",
+      "where": "Bed",
+      "action": "Boy wears gloves, fails to open jar, jar flips onto his head.",
+      "text": "None",
+      "narration": "Music playing",
+      "words": 0,
+      "sound": "Plop sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 3.2,
+      "t1": 3.7,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Roblox girl and boy",
+      "where": "Bed",
+      "action": "Girl pumps up inflatable pool on bed, pushing boy to the floor.",
+      "text": "None",
+      "narration": "Music playing",
+      "words": 0,
+      "sound": "Air pump & Thud sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 3.7,
+      "t1": 4.1,
+      "shot": "close",
+      "camera": "static",
+      "who": "Roblox girl and boy",
+      "where": "Inflatable pool on bed",
+      "action": "Girl puts cucumber on eyes; boy steals and eats a slice.",
+      "text": "None",
+      "narration": "Music playing",
+      "words": 0,
+      "sound": "Crunch sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 4.1,
+      "t1": 4.3,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Roblox girl and boy",
+      "where": "Inflatable pool on bed",
+      "action": "Girl pops pool plug, pool deflates rapidly.",
+      "text": "None",
+      "narration": "Music playing",
+      "words": 0,
+      "sound": "Deflate sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 4.3,
+      "t1": 4.6,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Roblox girl and boy",
+      "where": "Bed",
+      "action": "Girl puts on sleep mask; boy stops her to take turn.",
+      "text": "None",
+      "narration": "Music playing",
+      "words": 0,
+      "sound": "Tuning sound",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 4.6,
+      "t1": 5.3,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Roblox girl and boy",
+      "where": "Bed",
+      "action": "Boy removes wig onto nightstand; girl gets Saitama face.",
+      "text": "None",
+      "narration": "Music playing",
+      "words": 0,
+      "sound": "Pop sfx & Anime shock sound",
+      "transition_out": "none"
+    }
+  ],
+  "pacing": {
+    "words_per_second": 0.0,
+    "cuts": 22,
+    "avg_shot_s": 2.4,
+    "longest_shot_s": 7.0,
+    "camera_never_still": false,
+    "captions": "None",
+    "voice": "None, sound effects and background music only",
+    "music": "Upbeat cartoon pop background track with rhythmic sync to gags"
+  },
+  "characters": [
+    {
+      "role": "hero",
+      "look": "Roblox female character with brown hair in bun and pink pajamas",
+      "acting": "Obsessive skincare fanatic, enthusiastic, expressive faces"
+    },
+    {
+      "role": "victim",
+      "look": "Roblox male character with red hair wig and blue pajamas",
+      "acting": "Reluctant partner, bewildered, funny over-the-top reactions"
+    }
+  ],
+  "locations": [
+    "Cozy 3D bedroom with blue headboard and nightstand lamp"
+  ],
+  "props_and_gags": [
+    "Skincare tray",
+    "Over-sized fake eyelashes pull-off gag",
+    "Ice globes freezing character solid",
+    "Face masks and foam shower",
+    "Scary sheet mask gag",
+    "Hand paraffin wax and sticky jar spill",
+    "Inflatable mini-pool on bed",
+    "Cucumber eating gag",
+    "Wig removal reveal with Saitama anime reaction face"
+  ],
+  "recreate_needs": {
+    "sets": [
+      "Bedroom set with bed, blue headboard, nightstand, and lamp"
+    ],
+    "secondary_characters": [],
+    "props": [
+      "Tray",
+      "Eyelashes",
+      "Ice globes",
+      "Face mask bowls",
+      "Pore strips",
+      "Water showerhead",
+      "Sheet mask",
+      "Wax bowl",
+      "Cream jar",
+      "Inflatable pool",
+      "Air pump",
+      "Cucumber slices",
+      "Sleep mask",
+      "Removable wig"
+    ],
+    "effects": [
+      "Ice freeze overlay",
+      "Water spray particle effect",
+      "Deflating pool animation",
+      "Face texture swaps for anime expressions"
+    ]
+  },
+  "recipe": [
+    "Use stylized 3D Roblox or blocky character aesthetics.",
+    "Pair an overly enthusiastic partner with a reluctant partner.",
+    "Keep scene changes locked to a single core location (the bed).",
+    "Escalate skincare steps into increasingly absurd physical gags.",
+    "Maintain fast clip cuts synced to rhythmic background music.",
+    "Incorporate iconic pop-culture and anime meme face swaps.",
+    "Use crisp cartoon sound effects for every interaction.",
+    "End on a surprise reveal gag that loops back visually."
+  ]
+}

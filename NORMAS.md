@@ -920,7 +920,7 @@ Sale solo; no hay que escribir nada nuevo en el guion. Las cuentas están en `Co
 - **Empujar a alguien**: después del empujón baja los brazos.
 - **Coche por dentro** (`car_side`): con `trays`, las fuentes van apiladas a un lado con su cinta escrita; sin ellas, café y palanca. Nada de bloques sin forma detrás del subtítulo.
 
-- **Los brazos, por fuera del cuerpo** (27-12-2026, Luis: «hay veces que los brazos de los personajes atraviesan a la persona y eso no puede ser»): `Clear.ts`, en todos los personajes, cada fotograma. Con la postura ya puesta, codo, antebrazo y mano que caen dentro del tronco salen a la superficie, y un brazo que cruza por encima del otro se apoya en él. El largo del brazo no cambia. Al pasar de un gesto a otro la mano rodea el cuerpo (`Gestures.through`). Un gesto nuevo se mide con `node tools/arm_through.mjs earl` (y `rocco`): 0 gestos con el brazo dentro.
+- **Los brazos, por fuera del cuerpo** (27-12-2026, Luis: «hay veces que los brazos de los personajes atraviesan a la persona y eso no puede ser»): `Clear.ts`, en todos los personajes, cada fotograma. Con la postura ya puesta, codo, antebrazo y mano que caen dentro del tronco salen a la superficie, y un brazo que cruza por encima del otro se apoya en él. Al pasar de un gesto a otro la mano rodea el cuerpo (`Gestures.through`). Un gesto nuevo se mide con `node tools/arm_through.mjs earl` (y `rocco`): 0 gestos con el brazo dentro. **Rehecho el 28-12: ver §43.**
 
 ## 35. Réplicas con un cambio, y las piezas de los doce vídeos del 28-12-2026 (27-12, Luis: «vídeos parecidos pero cambiando ciertos detalles, para ver si ha sido los vídeos o ha sido suerte»)
 - **Una réplica copia la construcción y cambia el tema.** Se mantiene lo que pudo hacer que funcionara (cómo abre, cuántas vueltas da, el tipo de final, la duración, la hora y las redes) y cambia todo lo
@@ -1060,7 +1060,21 @@ Antes de enseñar una vista previa, tira de 2–3 fotogramas por segundo de TODO
 - **Lógica del sitio:** por una pared rota sale lejos del agujero; bajo techo nadie cae del cielo («out the window» sale despedido, «you arrive Wednesday» entra rodando); en una caída, `cam: face` y `cam: prop` se quitan solos (de cerca era un trozo de
   camisa cruzando la pantalla) y no hay corte de relleno a mitad.
 
-## 43. Las tres réplicas del 28-12: la mansión de cartón, la servilleta y todo el mundo corre (piezas nuevas)
+## 43. Los brazos, por fuera del cuerpo (28-12-2026, Luis: «los brazos y esas cosas siguen atravesando el personaje, eso es muy falso. Mejora todos los movimientos de brazos para que deje de pasar eso»; automático)
+- **Antes** solo se miraba el tronco, y a mitad del fotograma. Medido en 25 vídeos: en 15 de cada 100 fotogramas había un brazo metido en la cabeza, la barriga, las piernas o la persona de al lado, hasta 30 cm. Ahora, ninguno.
+- **Se mira justo antes de dibujar** (`Clear.lastArms`, en `Toon3D`), a todos los que salen, con el cuerpo entero: tronco, cabeza con su gorro, su pelo y su barba, cadera, falda y piernas.
+  - **La mano se queda donde el gesto la pone**; quien se aparta es el codo, y si no llega, el brazo da un poco de sí. Solo si la mano está dentro del cuerpo sale a la superficie.
+  - **La manga rodea el cuerpo** en vez de cortar por dentro. Un brazo sobre el otro se apoya en él. **La mano abierta se posa**: la palma hacia dentro y los dedos siguiendo la cara, la gorra o la barriga. Las manos juntas se quedan juntas.
+  - **También con el de al lado**: ni le entra en el cuerpo ni en la cabeza, y si tiene que salir de ella lo hace por arriba o por detrás, nunca por delante de su cara.
+- **Gestos rehechos**, porque se hacían dentro de la cara o donde no era: el «chis» (el dedo de pie en los labios), taparse los oídos, abrazarse a uno mismo y tiritar, rascarse la cabeza, la mano en la sien o en la nuca, abrazar (mejilla con mejilla
+  y las dos caras al público), cuchichear (la mano al lado de la boca), sacudir, empujar, besar y la palmada (al hombro del otro, por debajo de la barbilla: a mamá la cogían de la boca).
+- **Al hacer un gesto nuevo**: las manos que van a la cara se piden desde la cabeza (`at(q, x, y, z)`, o `SH(...)` en `Attitudes`), y las que van a otro, desde su hombro (`top` en `Gestures.DUO`). Una mano puesta de lado a propósito, con `stay`.
+- **Una mano agarrada a algo que no es suyo no se suelta** (volante, manillar, remo, cuerda, teclas, el tirador de la puerta): `A.el.userData.held = true` al cogerlo, y entonces solo se aparta el codo. Una herramienta cogida con las dos manos
+  (`root.userData.joined`) se aparta entera, con las dos, y su mango va también por delante de la cara.
+- **Nada puede depender de por qué fotograma se empieza**: el cuerpo se mide con la gorra, la barriga y las orejas en reposo (`atRest`); si no, cada máquina saca un mapa distinto y el brazo salta en el empalme.
+- **Control:** el ensayo avisa («a earl se le mete el brazo izquierdo en la cabeza (12 cm) en 4,1 s») y `tests/test_brazos_28dic.py` repasa todos los gestos, solos y de dos en dos. Para mirar uno: `node tools/arm_through.mjs earl`.
+
+## 44. Las tres réplicas del 28-12: la mansión de cartón, la servilleta y todo el mundo corre (piezas nuevas)
 
 - **Correr de verdad sin moverse del plano:** `run_world` (`kind`: suburb | town | desert | field; `dir`: "side" o "front"; `v` en m/s; `stop`, la marca en la que se paran). Los personajes corren en su sitio (`pose: run` sin `to`) y la calle pasa. `bare`: solo la calzada.
 - **Con algo en la mano al correr:** `Body.RUN_HOLD`. El brazo que lleva el bol, la maquinilla, el andador o el asa (`push_bar`, invisible: el cortacésped o el carrito van aparte) no bracea. Lo que se lleve corriendo y no esté ahí va colgando por detrás: se añade.

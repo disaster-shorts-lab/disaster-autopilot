@@ -1,0 +1,181 @@
+{
+  "url": "https://www.youtube.com/shorts/IqFavp4nJvE",
+  "slot": "semana-2",
+  "model": "gemini/gemini-3.5-flash",
+  "title": "Flattened into Speed Bumps",
+  "duration_s": 30.0,
+  "why_viral": "Fast cartoon-style visual effects, absurd physics, and visual gags maintain high viewer engagement. The transition from steamroller squishing to yellow paint speed bumps delivers an unexpected, funny punchline.",
+  "hook": {
+    "first_seconds": "Distorted face man runs from steamroller, gets squished flat.",
+    "on_screen_text": "none",
+    "technique": "Extreme visual distortion and immediate high-stakes action."
+  },
+  "structure": [
+    {
+      "part": "hook",
+      "t0": 0.0,
+      "t1": 5.0,
+      "what": "Man gets flattened by steamroller; friend jumps under too."
+    },
+    {
+      "part": "escalation 1",
+      "t0": 5.0,
+      "t1": 9.0,
+      "what": "Steamroller flattens both characters completely onto the concrete."
+    },
+    {
+      "part": "escalation 2",
+      "t0": 9.0,
+      "t1": 11.0,
+      "what": "Roller pulls back revealing two black human shadow cutouts."
+    },
+    {
+      "part": "setup",
+      "t0": 11.0,
+      "t1": 23.0,
+      "what": "Guy in oversized red boots paints yellow traffic lines over shadows."
+    },
+    {
+      "part": "payoff",
+      "t0": 23.0,
+      "t1": 30.0,
+      "what": "Heads pop out of yellow lines; characters realize they are speed bumps."
+    }
+  ],
+  "shots": [
+    {
+      "t0": 0.0,
+      "t1": 5.0,
+      "shot": "wide",
+      "camera": "static",
+      "who": "Two men with big eye/mouth filters, steamroller",
+      "where": "Narrow brick alley",
+      "action": "Man runs toward camera, gets squished flat by steamroller.",
+      "text": "none",
+      "narration": "Tells friend to slow down, friend says too late.",
+      "words": 7,
+      "sound": "Roller engine, squish SFX",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 5.0,
+      "t1": 9.0,
+      "shot": "medium top-down",
+      "camera": "static",
+      "who": "Flattened characters on ground",
+      "where": "Alley pavement",
+      "action": "Friend joins on ground and steamroller runs over both.",
+      "text": "none",
+      "narration": "Friend asks to get extra flat under roller.",
+      "words": 8,
+      "sound": "Flattening squish SFX",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 9.0,
+      "t1": 11.0,
+      "shot": "medium",
+      "camera": "pull out",
+      "who": "Black human silhouette shapes",
+      "where": "Alley pavement",
+      "action": "Steamroller moves back revealing 2D black shapes.",
+      "text": "none",
+      "narration": "none",
+      "words": 0,
+      "sound": "Roller rumbling",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 11.0,
+      "t1": 23.0,
+      "shot": "wide",
+      "camera": "static",
+      "who": "Painter in giant red boots",
+      "where": "Narrow brick alley",
+      "action": "Paints bright yellow road lines over the silhouettes.",
+      "text": "none",
+      "narration": "Painter says he forgot the road stripes.",
+      "words": 8,
+      "sound": "Paint roller rolling sound",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 23.0,
+      "t1": 30.0,
+      "shot": "close-up low angle",
+      "camera": "static",
+      "who": "Filter-distorted heads sticking out of pavement",
+      "where": "Yellow painted road stripes",
+      "action": "Heads pop out, realize status as speed bumps, and scream.",
+      "text": "none",
+      "narration": "Ask if they are speed bumps and scream.",
+      "words": 5,
+      "sound": "Pop SFX, loud scream",
+      "transition_out": "none"
+    }
+  ],
+  "pacing": {
+    "words_per_second": 0.9,
+    "cuts": 4,
+    "avg_shot_s": 6.0,
+    "longest_shot_s": 12.0,
+    "camera_never_still": false,
+    "captions": "none",
+    "voice": "High energy cartoonish audio voiceover",
+    "music": "Slapstick sound effects and cartoon voice clips"
+  },
+  "characters": [
+    {
+      "role": "victim 1",
+      "look": "Man with cartoon eye filter and colorful cap",
+      "acting": "Panics, gets flattened"
+    },
+    {
+      "role": "victim 2",
+      "look": "Man with cartoon mouth filter and green shirt",
+      "acting": "Drives steamroller, gets flattened willingly"
+    },
+    {
+      "role": "painter",
+      "look": "Man with giant red boots and hoodie",
+      "acting": "Paints lines over ground oblivious to victims"
+    }
+  ],
+  "locations": [
+    "Narrow red brick alleyway"
+  ],
+  "props_and_gags": [
+    "Steamroller",
+    "Flattened 2D character effect",
+    "Yellow paint bucket and paint roller",
+    "Giant red boots",
+    "Speed bump head pop-up twist"
+  ],
+  "recreate_needs": {
+    "sets": [
+      "Brick alleyway floor"
+    ],
+    "secondary_characters": [
+      "Painter character"
+    ],
+    "props": [
+      "Steamroller model / mock-up",
+      "Paint roller and yellow bucket",
+      "Big red boot props"
+    ],
+    "effects": [
+      "Face distortion AR filters",
+      "2D squish animation edit",
+      "Speed bump head composite effect"
+    ]
+  },
+  "recipe": [
+    "Start immediately with high-energy absurdity.",
+    "Use exaggerated visual distortion filters on faces.",
+    "Apply cartoon physics (getting flattened like paper).",
+    "Escalate by turning a bad situation into a funny outline.",
+    "Introduce a third party who alters the scene unawares.",
+    "Repurpose flattened characters into road features.",
+    "End on a sudden realization punchline and scream cut."
+  ]
+}
