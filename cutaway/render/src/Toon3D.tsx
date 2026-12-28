@@ -5923,7 +5923,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ marks, phone, titleRows = 2, clean
   const pRef = useRef<Post | null>(null);
   // altura de la cámara de este plano (angleOf); los sitios se montan siempre con la normal, o cambiarían según quién los montara
   const ang = angleOf(person ? POSE_ALIAS[person.pose] ?? person.pose : undefined, person?.mood, !!person && !insert && !person2 && !crowdSpec && !stage && !move0 && !(person as { ride?: string }).ride && !(person as { path?: unknown }).path && !person.scale);
-  const snowing = weather === "snow" && has("cel_look"), b = useMemo(() => { setCamAngle(0); setWideFrame(false); freshBeat(); setSnowfall(snowing); try { const z = (SETS[name] ?? suburb)(); z.s.userData.site = name; return z; } finally { setSnowfall(false); } }, [name, snowing]); setCamAngle(ang);
+  const snowing = weather === "snow" && has("cel_look"), b = useMemo(() => { setCamAngle(0); setWideFrame(false); freshBeat(); setSnowfall(snowing); try { return (SETS[name] ?? suburb)(); } finally { setSnowfall(false); } }, [name, snowing]); b.s.userData.site = name; setCamAngle(ang);
   // si el titular nombra algo del sitio, el plano lo enseña (Named.ts)
   const steady = !insert && !stage && (!move0 || move0 === "push") && !vista && !(person as { ride?: string } | null | undefined)?.ride && !(person as { path?: unknown } | null | undefined)?.path && !(person as { dir?: unknown } | null | undefined)?.dir && !["walk", "run"].includes(String(person?.pose));
   // la cámara de ESTE plano, puesta antes de medir: `CAM_ANG` y `WIDE` son del módulo y aquí venían del fotograma anterior, así que dos pestañas podían

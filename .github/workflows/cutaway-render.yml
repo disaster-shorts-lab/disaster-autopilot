@@ -128,7 +128,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           D="/tmp/pub/${{ steps.pick.outputs.id }}"; mkdir -p "$D"
-          export CUTAWAY_MACHINES="$(python -m cutaway.engine.machines 2>/dev/null || echo 6)"   # 28-12-2026: un vídeo solo, hasta 16; varios a la vez se las reparten (GitHub da unas 20)
+          export CUTAWAY_MACHINES="$(python -m cutaway.engine.machines 2>/dev/null || echo 4)"   # 28-12-2026: un vídeo solo, hasta 16; varios a la vez se las reparten (GitHub da unas 20)
           echo "máquinas para dibujar: $CUTAWAY_MACHINES" | tee -a "$GITHUB_STEP_SUMMARY"
           python -m cutaway.engine.run "${{ steps.pick.outputs.episode }}" --voice "${{ inputs.voice || 'auto' }}" --out "$D" --stage prep || echo "::warning::${{ steps.pick.outputs.id }}: no se pudo preparar (ver run.log.jsonl)"
           echo "parts=$(python -c "import json,os; p='$D/parts.json'; print(json.dumps(list(range(len(json.load(open(p))))) if os.path.exists(p) else []))")" >> "$GITHUB_OUTPUT"
