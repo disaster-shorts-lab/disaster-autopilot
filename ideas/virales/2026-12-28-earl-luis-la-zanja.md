@@ -7,4 +7,4 @@ cocodrilos tampoco sales tú; por el puente entra ella). La palabra de cada cosa
 Cierra pidiendo que se lo mandes a quien todavía le abriría la puerta. Subtítulo de una palabra.
 
 Se copia la historia y la construcción porque Luis lo pide así («quiero lo mismo, con nuestro estilo, en inglés»): el sitio, las frases en inglés, los personajes (Earl y su ex) y el dibujo son nuestros. Nuestro: la ex se pasea en cocodrilo y su sudadera cuelga del porche
-desde el primer plano: `episodes/2026-12-29-ex-moat-01-en.json`.
+desde el primer plano: `episodes/2026-12-28-ex-moat-01-en.json`.
