@@ -88,6 +88,8 @@ export function nodOff(bt: number, seed: number, b: Buzz): [number, number] {
   const P = b === "stoned" ? 4.4 : 5.6, x = bt - 1.1 - 0.9 * hash(seed, 41); if (x < 0) return [0, 0]; const i = Math.floor(x / P), f = x - i * P, D = 1.35 + 0.4 * hash(i, seed + 5);
   return f < D ? [smooth(f / D) ** 1.5, 0] : f < D + 0.1 ? [1 - (f - D) / 0.1, (f - D) / 0.1] : [0, f < D + 0.34 ? 1 : 1 - smooth((f - D - 0.34) / 0.35)];
 }
+/** Asustado o enfadado no se le cierran; y en el gancho (los tres primeros segundos del vídeo) apenas: son los que cuentan cómo va, y con «you're on ZAZA» le pillaba con los ojos cerrados. */
+const nods = (p: Who, seed: number, b: Buzz, feel: Feel): [number, number] => { if (feel === "wide" || feel === "mad") return [0, 0]; const [n, j] = nodOff(p.bt, seed, b), k = 0.3 + 0.7 * smooth((BUZZ.now - 2.8) / 1.2); return [n * k, j * k]; };
 /** Hacia dónde se le va cada pupila (px): el fumado mira a través de ti, un poco bizco hacia fuera; al borracho cada una le da vueltas por su lado y, a ratos, se le juntan en la nariz. */
 export function drift(t: number, seed: number, side: number, b: Buzz): [number, number] {
   if (b === "stoned") return [side * (3.2 + 1.4 * Math.sin(t * 0.7 + seed)), 0.8 * Math.sin(t * 0.9 + side)];
@@ -100,7 +102,7 @@ type Eyes = { x: number; y: number; rx: number; ry: number; iris: string; brow: 
 /** UN OJO, con el origen ya en su centro. `look`: hacia dónde mira (px); `browStroke`: la ceja con su tinta (ClayEyes). */
 export function tipsyEye(c: CanvasRenderingContext2D, eyes: Eyes, p: Who & { mood: string }, t: number, side: number, b: Buzz, look: [number, number], accent: number, browStroke: (k?: number) => void, lash: (ry: number, y: number) => void) {
   const right = side > 0, i = right ? 1 : 0, seed = Math.round((p.fx ?? 0.5) * 97), feel = feelOf(p.mood), late = feel === "wide" ? 1 - lands(p, b) : 0, F0 = FACES[b][feel], F = late > 0 ? half(F0, FACES[b].sleepy, late) : F0, K = INK[b], hic = hicNow(p), pop = b === "drunk" ? hicPop(hic) : 0;
-  const lively = smooth((p.bt - 1) / 0.1), blink = slowBlink(t, seed, right, b) * lively, [nod, jump] = feel === "wide" || feel === "mad" ? [0, 0] : nodOff(p.bt, seed, b);
+  const lively = smooth((p.bt - 1) / 0.1), blink = slowBlink(t, seed, right, b) * lively, [nod, jump] = nods(p, seed, b, feel);
   // el borracho cambia de ojo: el que tenía abierto se le cae y abre el otro
   const swap = b === "drunk" && feel !== "wide" ? smooth((noise(t * 0.31, seed + 7) + 0.12) * 5) : 0, L0 = mix(F.lid[i], F.lid[1 - i], swap), B0 = F.brow[i].map((v, k) => mix(v, F.brow[1 - i][k], swap));
   const shiver = feel === "wide" && !late ? 0.03 * Math.sin(t * 41 + side) : 0; let cover = L0 + shiver; cover += (0.9 - cover) * 0.8 * nod; cover *= 1 - 0.7 * jump; cover *= 1 - pop; cover += (1 - cover) * blink;
@@ -223,7 +225,7 @@ export function tipsyBody(q: Rigged, p: Who & { calm?: boolean; pin?: boolean; f
   if (hic > -HIC.before && b === "drunk") {   // ¡HIC!: coge aire, da un bote y la cabeza se le va hacia atrás
     const air = hic < 0 ? smooth((hic + HIC.before) / HIC.before) : 0, hop = hic >= 0 && hic < 0.16 ? Math.sin((hic / 0.16) * Math.PI) : 0, ring = hic > 0 ? Math.exp(-hic * 6.5) * Math.cos(hic * 19) : 0; if (!WHOLE.has(ps)) body.position.y += 0.035 * hop; torso.scale.y *= 1 + 0.03 * air + 0.07 * hop; torso.scale.x *= 1 - 0.02 * hop; head.rotation.x += 0.07 * air - 0.2 * ring; head.rotation.z += 0.05 * ring * (seed % 2 ? 1 : -1);
     if (hop > 0) for (const [A, sd] of [[q.LA, -1], [q.RA, 1]] as const) if (A?.sh && !HANDY.has(ps) && !p.prop) A.sh.rotation.z += sd * 0.16 * hop; }
-  const nod = feel === "wide" || feel === "mad" ? [0, 0] : nodOff(p.bt, seed, b), sit = ps === "sit", go = GOING.has(ps), hand = HANDY.has(ps) || !!p.pin;
+  const nod = nods(p, seed, b, feel), sit = ps === "sit", go = GOING.has(ps), hand = HANDY.has(ps) || !!p.pin;
   if (!hand) head.rotation.x += 0.26 * nod[0] - 0.14 * nod[1];   // se le cae la barbilla y la levanta de golpe, con los párpados
   if (WHOLE.has(ps) || p.calm) return;
   const K = (hand ? 0.45 : 1) * (p.pair !== undefined ? 0.6 : 1) * (p.firm ? 0.6 : 1) * (p.ride ? 0.7 : 1) * (feel === "wide" ? 0.5 : 1), IN = p.from === undefined ? 1 : smooth(p.bt / 0.3);

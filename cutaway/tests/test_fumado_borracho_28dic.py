@@ -196,3 +196,11 @@ def test_cada_uno_tiene_su_postura_su_oreja_y_el_ojo_dentro_de_las_gafas():
     assert names <= have, names - have
     assert 'loll === "drunk"' in c and "glass: !!v.glasses" in t and "if (sp.glasses) eyes.glass = true" in t and "roof: 39" in t
     assert "BUZZ.state" in src("InfoScene.tsx") and "Object.assign(BUZZ" in src("Episode.tsx")
+
+
+@needs_node
+def test_en_el_gancho_se_le_ven_los_ojos():
+    """«It's 4 AM, you're on ZAZA» le pillaba con los ojos cerrados: en los tres primeros segundos del vídeo la cabeza apenas se le cae; después, sí."""
+    d = _node(BODY + """const q = EARL(), giro = (now) => { let top = 0; for (let i = 0; i < 150; i++) { const bt = 1 + i / 30; TP.BUZZ.now = now(bt); const p = { fx: 0.5, pose: "stand", mood: "happy", bt, calm: true }; q.e.root.visible = true; S0.add(q.e.root); const X = [undefined, "stoned"].map((state) => { q.e.pose({ ...p, state: "sober" }, 9, 0, 0, 0); const h0 = q.e.root.userData.rig.head.rotation.x; TP.tipsyPass(q.e.root, { ...p, state: state ?? "sober" }, 9, rig); return q.e.root.userData.rig.head.rotation.x - h0; }); top = Math.max(top, X[1] - X[0]); } return +top.toFixed(3); };
+      console.log(JSON.stringify([giro(() => 1.5), giro((bt) => bt + 20)]));""", M)
+    assert 0 < d[0] < 0.09 and d[1] > 0.2, d
