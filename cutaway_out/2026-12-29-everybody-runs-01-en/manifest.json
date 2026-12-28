@@ -98,7 +98,7 @@
     "passed": true,
     "problems": [],
     "warnings": [
-      "movimiento: cortes secos = 20 (objetivo <= 12)",
+      "movimiento: cortes secos = 21 (objetivo <= 12)",
       "color: negro % 50 (bien: 0–34) de 67.0 a 69.0 s",
       "color: negro % 44 (bien: 0–34) de 102.5 a 103.5 s",
       "ensayo: hero#11, con la cara cortada 0.8 s desde 10.5 s «But he's»",
@@ -112,17 +112,17 @@
       "local_moving_pct": 97.4,
       "dead_pct": 2.6,
       "longest_dead_s": 0.57,
-      "moving_area_pct": 21.8,
+      "moving_area_pct": 21.7,
       "composition_change_s": 2.28,
-      "hard_cuts": 20
+      "hard_cuts": 21
     },
     "color": {
-      "claridad": 53.0,
+      "claridad": 54.3,
       "contraste": 21.7,
       "negro %": 1.1,
       "quemado %": 0.2,
-      "color": 32.6,
-      "sombra": 16.1
+      "color": 32.9,
+      "sombra": 15.8
     },
     "duration_s": 107.23,
     "lufs": -14.1,
@@ -130,7 +130,7 @@
     "flashes": [],
     "redrawn": []
   },
-  "commit": "f205457c8839d5c222e914e40cf1e0f822334320",
+  "commit": "3e05436be8227fc819cda2b7618c89ab4121742d",
   "audio_sync": {
     "cuts": 15,
     "on_beat_pct": 60.0,
