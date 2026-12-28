@@ -2806,7 +2806,7 @@
       "pillar": "comedy",
       "style": "infographic",
       "status": "scheduled",
-      "render_run": 52132543566,
+      "render_run": 52188952271,
       "render": {
         "qa": "passed",
         "duration_s": 45.6,
@@ -2820,10 +2820,10 @@
           "instagram"
         ],
         "youtube_via": null,
-        "due_at": "2026-12-28T12:58:12.000Z",
-        "publish_run": 52132543566
+        "due_at": "2026-12-28T12:58:11.000Z",
+        "publish_run": 52188952271
       },
-      "note": "Producción automática (GitHub) 14:00. QA superado (45.6 s, -14.2 LUFS); redes: instagram ok (buffer)",
+      "note": "Producción automática (GitHub) 14:00. QA superado (45.6 s, -14.1 LUFS); redes: instagram ok (buffer)",
       "lane": "test",
       "prueba": true
     },
