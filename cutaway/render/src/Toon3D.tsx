@@ -3648,7 +3648,7 @@ export function uprightProps(root: THREE.Object3D, t = 0) {
       o.parent!.getWorldQuaternion(UP_P);
       UP_Q.setFromEuler(UP_E.set(b[0] * (1 - fk) - (o.userData.sip ? SIP_TILT * k : 0) - 2.5 * ((o.userData.flipK as number) || 0), b[1], b[2] + JOLT_TILT * wob, "YXZ"));
       o.quaternion.copy(UP_P.invert()).multiply(UP_Q);   // derecho en el mundo, se mueva como se mueva el brazo
-      const lift = has("cel_look") ? (ON_PALM[String(o.userData.propName)] ?? 0) * (1 - fk) : 0; if (lift) o.position.add(UP_W.set(0, lift * o.scale.y, 0).applyQuaternion(UP_P));   // apoyado en la palma, no atravesado por ella
+      const lift = has("cel_look") ? ((ON_PALM[String(o.userData.propName)] ?? 0) - (root.userData.walks && o.userData.propName === "cereal" ? 0.075 : 0)) * (1 - fk) : 0; /* corriendo, la palma va tumbada y el bol ya sale por encima del puño: sumado lo de siempre, flotaba (28-12-2026) */ if (lift) o.position.add(UP_W.set(0, lift * o.scale.y, 0).applyQuaternion(UP_P));   // apoyado en la palma, no atravesado por ella
     } else if (fk > 0) { o.parent!.getWorldQuaternion(UP_P); UP_Q.identity(); o.quaternion.copy(UP_P.invert()).multiply(UP_Q).slerp(o.userData.q0 as THREE.Quaternion, 1 - fk); }   // en el suelo descansa derecho
     else if (root.userData.walks && has("clean_frame") && WALK_UP[String(o.userData.propName)] && !((o.userData.earK as number) > 0) && k === 0) { o.parent!.getWorldQuaternion(UP_P); o.quaternion.copy(UP_P.invert()).multiply(UP_Q.setFromEuler(UP_E.set(...WALK_UP[String(o.userData.propName)], "YXZ"))); }
     else if (((o.userData.earK as number) || 0) > 0 && head) {   // MÓVIL A LA OREJA (n.º 6): antes quedaba escondido detrás de la mano y la cabeza
