@@ -26,6 +26,8 @@ def test_final_video_fits_github():
     assert "-maxrate" in inspect.getsource(run.mix)
     assert int(run.MAX_VIDEO_RATE.rstrip("M")) * 70 / 8 < qa.MAX_FILE_MB < 100   # 70 s al tope caben
     assert run.FIT_MB < qa.MAX_FILE_MB   # el que se pasa se ajusta antes del control
+    root = Path(__file__).resolve().parents[2]; import re as _re
+    n = _re.search(r"^MAX_BYTES = (\d+) \* 1000 \* 1000", (root / "publisher" / "cloudinary_upload.py").read_text(encoding="utf-8"), _re.M); assert n and qa.MAX_FILE_MB < int(n.group(1)) < 100   # lo que pasa el control se puede subir
 
 
 def test_a_long_video_is_fitted_instead_of_rejected(tmp_path):
