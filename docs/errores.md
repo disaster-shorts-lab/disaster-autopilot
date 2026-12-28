@@ -494,3 +494,10 @@ vídeo por bueno, repasar la lista entera.
 | 28-12 | Al moverle la cadera con la rodilla ya doblada, el pie de apoyo se levantaba 12 cm del suelo | `Tipsy.hipShift`: guarda dónde está cada tobillo y dobla la pierna lo justo para que siga ahí |
 | 28-12 | «Earl finds Grandma's cookies, cooked on zaza» ponía fumada a la abuela | Tras una coma manda quien lleva la frase, y «Grandma's algo» no es la abuela (`buzz._who`) |
 | 28-12 | A la madre borracha le asomaba el muslo por la falda en cada pasito: la tela se colocaba antes de tambalearse | Se vuelve a colocar después (`redrape` en `Tipsy.tipsyPass`); `test_el_pasito_no_saca_la_pierna_por_la_falda` |
+| 28-12 | Una sola caída para todo, tieso como un tablón que gira; el desmayado se iba de espaldas hacia el fondo y era un bulto visto desde los pies | Nueve caídas por fotogramas clave que elige la frase (`spills.py`, `Spills.ts`); `test_caidas_28dic.py` |
+| 28-12 | El golpe sonaba a los 0,38 s cayera como cayera, y los que se caían en planos puestos a mano no sonaban | Los golpes son una tabla que comparten el dibujo y el sonido, comprobada en las pruebas; `spills.actor_cues` |
+| 28-12 | En un plano de menos de un segundo, el que se desmaya se cortaba todavía de pie | `haste`: la caída se acelera hasta ×1,7 para que el golpe caiga dentro |
+| 28-12 | Con `cam: face`, una caída era un trozo de camisa cruzando la pantalla | `spills.apply` quita `face` y `prop` del plano de una caída |
+| 28-12 | «You smash right through the wall» lo devolvía hacia el agujero, y «out the window» caía del techo de la sala de juntas | Sale lejos del agujero (`brick_burst`) y bajo techo no se cae del cielo (`spills.kind(..., inside)`) |
+| 28-12 | En el plano siguiente a una caída aparecía con la cabeza en el otro lado, y se levantaba tieso como un vampiro | `cameFrom` guarda el lado, la duración y el adelanto; se levanta por cuclillas (`Spills.squat`) |
+| 28-12 | Por meter entero al curioso del borde, al que se caía se le cortaba la gorra | Lo que ocupa la caída entra en `own` de `wholeFaces` |

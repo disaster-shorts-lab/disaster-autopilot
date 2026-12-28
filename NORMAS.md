@@ -1043,3 +1043,19 @@ Antes de enseñar una vista previa, tira de 2–3 fotogramas por segundo de TODO
   Asustado, huye como cualquiera. Pegado al borde del cuadro se inclina solo hasta donde la cara cabe entera (`swayIn`). Tumbado, colgado o con `calm`, nada.
 - **El hipo** (`buzz.hic_times`): solo borracho, en las pausas de la voz, con él en el plano y sin un corte encima; como mucho siete, separados más de 4,6 s. Da un bote, se le escapan tres pompas y suena (`hic`). Se quita con `"hics": false` en el guion.
 - **A mano:** `"state": "drunk" | "stoned" | "hungover" | "sober"` en la mascota, en la pieza `actor` o en un paso de su `seq`. En el protagonista vale desde ese plano en adelante; en los demás, solo en ese plano.
+
+## 42. Caídas y resbalones (28-12-2026, Luis: «hay que mejorar las caídas y los resbalones y eso»; automático)
+- **Antes** había una caída para todo: tieso, girando alrededor de los pies como un tablón, siempre igual. El que se desmayaba se iba de espaldas hacia el fondo y quedaba hecho un bulto visto desde los pies.
+- **Ahora la frase elige** (`engine/spills.py`), y cada una se dibuja por fotogramas clave a 30 por segundo (`Spills.ts`). En el guion basta con `"pose": "fall"`; a mano, el nombre:
+  - `slip` **resbala**: corre en el sitio, los pies se le van, se queda un instante en el aire mirando al público, y a la espalda. · `trip` **tropieza**: tres zancadas de molinillo, se tira en plancha y las piernas le pasan por encima.
+  - `faceplant` **de plano**, tieso, y rebota. · `faint` **se desmaya**: la mano a la frente, se bambolea, le fallan las rodillas. · `knocked` **sale despedido** (un golpe, una pared, una explosión) y rueda sobre los hombros.
+  - `splat` **cae de lo alto** y deja la grieta. · `tumble` **rueda** hecho una bola (escaleras, una cuesta). · `slide` **se desliza** tumbado; con `path`, cruza el plano. · `almost_fall` **casi se cae**, y se seca la frente.
+- **Con qué se resbala o tropieza, si la frase lo nombra, está en el suelo y lo pisa** (`SlipThings.ts`): cáscara de plátano, jabón y cochecito salen volando; charco, hielo, piedra y aspersor se quedan. A mano, `"thing": "soap"`; `""` para que no salga nada.
+- **Después del golpe:** los ojos se aprietan y luego dan vueltas en espiral con las estrellas; la gorra se le despega y le vuelve a caer encima. Si el plano da tiempo, se incorpora según su ánimo (se frota la nuca, celebra, le da puñetazos
+  al suelo, o se queda tirado si está triste) y el cuadro se cierra sobre él. En el plano siguiente se levanta desde donde estaba y pasando por cuclillas.
+- **El cuerpo se apoya en el suelo sea quien sea** (tronco, cabeza, rodillas, zapatos, manos y cola de ese personaje): ni lo atraviesa ni flota. La caída entera cabe en el cuadro desde el principio, también en los planos puestos a mano, y si hay otro al
+  lado cae por delante de él y hacia fuera.
+- **Todo va con sus golpes** (los mismos segundos en `Spills.ts` y en `spills.py`): sonido, polvo, onda, sacudida, fotograma de impacto, lo que se le cae de la mano. En un plano corto la caída va más deprisa para que el golpe se vea.
+- **También los demás:** un `actor` con `"pose": "faint"`, `"slip"`… se cae cuando entra el plano («A lady faints» ya estaba en el suelo), o en su paso de `seq`, y suena.
+- **Lógica del sitio:** por una pared rota sale lejos del agujero; bajo techo nadie cae del cielo («out the window» sale despedido, «you arrive Wednesday» entra rodando); en una caída, `cam: face` y `cam: prop` se quitan solos (de cerca era un trozo de
+  camisa cruzando la pantalla) y no hay corte de relleno a mitad.
