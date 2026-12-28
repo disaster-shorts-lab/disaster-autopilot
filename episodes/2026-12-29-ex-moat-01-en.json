@@ -121,7 +121,7 @@
   },
   {
    "id": "s3",
-   "narration": "But dirt drinks water. By lunch it's mud, and she just walks right through it.",
+   "narration": "But dirt drinks water. By lunch it's mud, and she walks right through it. Miss me?",
    "framing": true,
    "pace": "fast",
    "hard_cut": true,
@@ -157,9 +157,40 @@
        "mud",
        "walks"
       ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Miss me",
+      "bg": "toon_xmmiss",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
      }
     ]
    },
+   "says": [
+    {
+     "who": "girlfriend",
+     "text": "Miss me?"
+    }
+   ],
    "figurative": [
     "drinks"
    ]
@@ -314,7 +345,7 @@
   },
   {
    "id": "s6",
-   "narration": "So you build a bridge. The pizza gets across. So does your ex.",
+   "narration": "So you build a bridge. The pizza gets across. So does your ex. Ooh, pepperoni!",
    "framing": true,
    "pace": "fast",
    "hard_cut": true,
@@ -371,9 +402,40 @@
        "ex"
       ],
       "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Ooh",
+      "bg": "toon_xmpepp",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
      }
     ]
-   }
+   },
+   "says": [
+    {
+     "who": "girlfriend",
+     "text": "Ooh, pepperoni!"
+    }
+   ]
   },
   {
    "id": "s7",
@@ -410,8 +472,58 @@
       "insert": "plano",
       "nudge": false,
       "marks": [
-       "hinges",
-       "pull",
+       "hinges"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "and you pull",
+      "bg": "toon_xmpull",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Now it's",
+      "bg": "toon_xmdraw",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
        "drawbridge"
       ]
      }
@@ -518,11 +630,60 @@
       "on": "She",
       "bg": "toon_xmclimb",
       "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So you add",
+      "bg": "toon_xmspikes",
+      "insert": "plano",
       "nudge": false,
       "marks": [
-       "spikes",
-       "lets"
-      ]
+       "spikes"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "She lets",
+      "bg": "toon_xmfall",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
      },
      {
       "head": "",
@@ -586,7 +747,8 @@
        "moat",
        "drawbridge",
        "wall"
-      ]
+      ],
+      "time_of_day": "sunset"
      },
      {
       "head": "",
@@ -601,21 +763,41 @@
        }
       ],
       "on": "You don't",
+      "bg": "toon_xmhuh",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true,
+      "time_of_day": "sunset"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You have",
       "bg": "toon_xmcastle",
       "insert": "plano",
       "nudge": false,
       "marks": [
-       "house",
        "castle"
       ],
-      "hit": true
+      "hit": true,
+      "fx": "fireworks",
+      "time_of_day": "sunset"
      }
     ]
    }
   },
   {
    "id": "s11",
-   "narration": "Send this to the friend who'd still open the door.",
+   "narration": "Send this to the friend who'd still open the door. I just want my hoodie!",
    "framing": true,
    "pace": "fast",
    "hard_cut": true,
@@ -651,10 +833,43 @@
        "open"
       ],
       "card": 1,
+      "time_of_day": "sunset",
       "title": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "I just",
+      "bg": "toon_xmhood",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true,
+      "time_of_day": "sunset"
      }
     ]
    },
+   "says": [
+    {
+     "who": "girlfriend",
+     "text": "I just want my hoodie!"
+    }
+   ],
    "pause_before": 0.8
   }
  ],
