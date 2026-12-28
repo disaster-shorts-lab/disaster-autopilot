@@ -2742,7 +2742,7 @@
       "id": "2026-12-27-the-quarter-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "published",
       "render_run": 52102026937,
       "render": {
         "qa": "passed",
@@ -2760,7 +2760,18 @@
         ],
         "youtube_via": "buffer",
         "due_at": "2026-12-27T22:58:32.000Z",
-        "publish_run": 52108761162
+        "publish_run": 52108761162,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent",
+          "youtube": "sent"
+        },
+        "confirm_tries": 1,
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DheDibDhRdX/",
+          "tiktok": "https://tiktok.com/@mayday.atlas/video/7724122176273517857",
+          "youtube": "https://www.youtube.com/shorts/CL8E1yY88xI"
+        }
       },
       "note": "Producción automática (GitHub) 00:00. QA superado (65.83 s, -14.0 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)"
     },
