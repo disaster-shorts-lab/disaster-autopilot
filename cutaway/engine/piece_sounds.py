@@ -934,7 +934,7 @@ def cues(kind: str, o: dict, dur: float) -> list[Cue]:
     if kind == "globe_run":
         r = g("spin"); return [("whoosh", max(0.0, float(p[0])), 0.4) for p in r[1:]] if isinstance(r, list) else []
     if kind == "milk_rings":
-        at = float(g("shake") or 0.0); return [("thud", at + 0.62 * i, 0.4 + 0.1 * i) for i in range(6)]
+        at = float(g("shake") or 0.0); return [("thud", at + 0.62 * i, min(0.75, 0.4 + 0.1 * i)) for i in range(6)]
     if kind == "napkin":   # el boli en la servilleta: un garabato por trazo; y lo del estornudo, «chof»
         d = g("draw"); out = [("scribble", max(0.0, float(p[0])), 0.4) for p, q in zip(d, d[1:]) if q[1] > p[1]] if isinstance(d, list) else []
         return out + ([("splash", float(g("ew")), 0.3)] if g("ew") is not None and float(g("ew")) > 0 else [])
