@@ -2960,13 +2960,14 @@
         "mode": "later",
         "networks": [
           "instagram",
-          "tiktok"
+          "tiktok",
+          "youtube"
         ],
-        "youtube_via": null,
+        "youtube_via": "direct",
         "due_at": "2026-12-28T22:58:23.000Z",
         "publish_run": 52188965238
       },
-      "note": "Producción automática (GitHub) 00:00. QA superado (58.0 s, -14.3 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)"
+      "note": "Producción automática (GitHub) 00:00. QA superado (58.0 s, -14.3 LUFS); redes: instagram ok (buffer), tiktok ok (buffer) · 28-12: YouTube, versión nueva https://youtube.com/shorts/_N89t1TR1GU (la vieja, borrada por Luis)"
     },
     {
       "id": "2026-12-28-ex-moat-01-en",
