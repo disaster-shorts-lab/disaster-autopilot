@@ -1,16 +1,16 @@
-{"ts": "2026-12-28T20:27:48", "event": "episode_valid", "episode": "2026-12-29-everybody-runs-01-en", "scenes": 16, "words": 303}
-{"ts": "2026-12-28T20:27:48", "event": "voice_done", "engine": "gemini-3.8-flash-tts", "reused": true}
-{"ts": "2026-12-28T20:27:48", "event": "voice_pauses", "before_s": 139.67, "after_s": 112.03, "removed_s": 27.63, "longest_gap_s": 0.46}
-{"ts": "2026-12-28T20:27:48", "event": "voice_paced", "raw_s": 139.67, "tight_s": 112.03, "tempo": 1.054, "wps": 2.85}
-{"ts": "2026-12-28T20:28:07", "event": "subtitles_forced", "match": 0.99, "words": 303}
-{"ts": "2026-12-28T20:28:07", "event": "bleeps", "n": 2}
-{"ts": "2026-12-28T20:28:07", "event": "photos", "available": 0, "requested": 0}
-{"ts": "2026-12-28T20:28:07", "event": "timeline", "method": "forced", "duration_s": 107.23, "cuts": [7.6, 12.0, 17.33, 23.5, 27.73, 36.07, 40.87, 45.27, 53.4, 63.77, 71.83, 76.07, 82.67, 90.6, 99.97]}
-{"ts": "2026-12-28T20:28:07", "event": "mouth", "shapes": 14, "accents": 103}
-{"ts": "2026-12-28T20:28:09", "event": "comedy_music", "ok": true, "tunes": [[0.0, "carrera"], [63.77, "duelo"], [76.07, "carrera"]], "stings": []}
-{"ts": "2026-12-28T20:28:16", "event": "sfx_done", "cam_sfx": true, "punch_sfx": false}
-{"ts": "2026-12-28T20:57:38", "event": "parts_joined", "parts": 8, "redone": [], "ok": true, "seconds": 1.0}
-{"ts": "2026-12-28T21:01:29", "event": "rehearsal", "seconds": 231.4, "jumps": 0, "bodies": 0, "pops": 0, "still_pct": 14.9}
-{"ts": "2026-12-28T21:02:40", "event": "repair_failed", "error": "CalledProcessError: Command '['node', 'tools/stills.mjs', '/tmp/pub/2026-12-29-everybody-runs-01-en/props.json', '/tmp/tmprwln3_dr', '1786,831,422,1114,1182,520,1799,705,3024,1259,2341,1180,255,2211,2622,2741,2748,1784,1173,1509']' returned non-zero exit status 1."}
-{"ts": "2026-12-28T21:03:20", "event": "mixdown", "master_lufs": -14.0, "clear": {"words": 303, "covered": 70, "worst_db": -1.9, "now_db": 6.3}, "far": [], "echo": []}
-{"ts": "2026-12-28T21:06:55", "event": "qa", "passed": false, "problems": ["final.mp4 pesa 95 MB (máximo 90): GitHub no lo acepta"], "warnings": ["movimiento: cortes secos = 20 (objetivo <= 12)", "color: negro % 50 (bien: 0–34) de 67.0 a 69.0 s", "color: negro % 44 (bien: 0–34) de 102.5 a 103.5 s", "ensayo: hero#11, con la cara cortada 0.8 s desde 10.5 s «But he's»", "ensayo: hero#11, con la cara cortada 0.6 s desde 11.4 s «But he's»", "ensayo: el letrero «DONUTS» se corta por el borde (26 %) en 26.6 s «A whole»", "ensayo: el letrero «GO NOWHERE FAST» se corta por el borde (12 %) en 43.8 s «Those»", "ensayo: el letrero «GO NOWHERE FAST» se corta por el borde (11 %) en 42.0 s «They haven't»"], "motion": {"any_moving_pct": 97.5, "local_moving_pct": 97.5, "dead_pct": 2.5, "longest_dead_s": 0.57, "moving_area_pct": 21.8, "composition_change_s": 2.23, "hard_cuts": 20}, "color": {"claridad": 53.0, "contraste": 21.7, "negro %": 1.1, "quemado %": 0.2, "color": 32.6, "sombra": 16.3}, "duration_s": 107.23, "lufs": -14.1, "size_mb": 95.2, "flashes": [], "redrawn": []}
+{"ts": "2026-12-28T21:11:26", "event": "episode_valid", "episode": "2026-12-29-everybody-runs-01-en", "scenes": 16, "words": 303}
+{"ts": "2026-12-28T21:11:26", "event": "voice_done", "engine": "gemini-3.8-flash-tts", "reused": true}
+{"ts": "2026-12-28T21:11:26", "event": "voice_pauses", "before_s": 139.67, "after_s": 112.03, "removed_s": 27.63, "longest_gap_s": 0.46}
+{"ts": "2026-12-28T21:11:27", "event": "voice_paced", "raw_s": 139.67, "tight_s": 112.03, "tempo": 1.054, "wps": 2.85}
+{"ts": "2026-12-28T21:11:40", "event": "subtitles_forced", "match": 0.99, "words": 303}
+{"ts": "2026-12-28T21:11:40", "event": "bleeps", "n": 2}
+{"ts": "2026-12-28T21:11:40", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-28T21:11:40", "event": "timeline", "method": "forced", "duration_s": 107.23, "cuts": [7.6, 12.0, 17.33, 23.5, 27.73, 36.07, 40.87, 45.27, 53.4, 63.77, 71.83, 76.07, 82.67, 90.6, 99.97]}
+{"ts": "2026-12-28T21:11:41", "event": "mouth", "shapes": 14, "accents": 103}
+{"ts": "2026-12-28T21:11:43", "event": "comedy_music", "ok": true, "tunes": [[0.0, "carrera"], [63.77, "duelo"], [76.07, "carrera"]], "stings": []}
+{"ts": "2026-12-28T21:11:49", "event": "sfx_done", "cam_sfx": true, "punch_sfx": false}
+{"ts": "2026-12-28T21:27:26", "event": "parts_joined", "parts": 15, "redone": [], "ok": true, "seconds": 1.5}
+{"ts": "2026-12-28T21:31:00", "event": "rehearsal", "seconds": 215.6, "jumps": 0, "bodies": 0, "pops": 0, "still_pct": 14.9}
+{"ts": "2026-12-28T21:32:17", "event": "repair_failed", "error": "CalledProcessError: Command '['node', 'tools/stills.mjs', '/tmp/pub/2026-12-29-everybody-runs-01-en/props.json', '/tmp/tmpbjgkyb9u', '1786,831,422,1182,1114,520,1799,705,3024,1259,2341,1180,255,2211,2622,2741,2748,1784,1173,1509']' returned non-zero exit status 1."}
+{"ts": "2026-12-28T21:33:00", "event": "mixdown", "master_lufs": -14.0, "clear": {"words": 303, "covered": 70, "worst_db": -1.9, "now_db": 6.3}, "far": [], "echo": []}
+{"ts": "2026-12-28T21:39:38", "event": "qa", "passed": true, "problems": [], "warnings": ["movimiento: cortes secos = 20 (objetivo <= 12)", "color: negro % 50 (bien: 0–34) de 67.0 a 69.0 s", "color: negro % 44 (bien: 0–34) de 102.5 a 103.5 s", "ensayo: hero#11, con la cara cortada 0.8 s desde 10.5 s «But he's»", "ensayo: hero#11, con la cara cortada 0.6 s desde 11.4 s «But he's»", "ensayo: el letrero «DONUTS» se corta por el borde (26 %) en 26.6 s «A whole»", "ensayo: el letrero «GO NOWHERE FAST» se corta por el borde (12 %) en 43.8 s «Those»", "ensayo: el letrero «GO NOWHERE FAST» se corta por el borde (11 %) en 42.0 s «They haven't»"], "motion": {"any_moving_pct": 97.4, "local_moving_pct": 97.4, "dead_pct": 2.6, "longest_dead_s": 0.57, "moving_area_pct": 21.8, "composition_change_s": 2.28, "hard_cuts": 20}, "color": {"claridad": 53.0, "contraste": 21.7, "negro %": 1.1, "quemado %": 0.2, "color": 32.6, "sombra": 16.1}, "duration_s": 107.23, "lufs": -14.1, "size_mb": 87.5, "flashes": [], "redrawn": []}

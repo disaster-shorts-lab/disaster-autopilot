@@ -95,10 +95,8 @@
   "synthetic_media": true,
   "cover_s": 2.5,
   "qa": {
-    "passed": false,
-    "problems": [
-      "final.mp4 pesa 95 MB (máximo 90): GitHub no lo acepta"
-    ],
+    "passed": true,
+    "problems": [],
     "warnings": [
       "movimiento: cortes secos = 20 (objetivo <= 12)",
       "color: negro % 50 (bien: 0–34) de 67.0 a 69.0 s",
@@ -110,12 +108,12 @@
       "ensayo: el letrero «GO NOWHERE FAST» se corta por el borde (11 %) en 42.0 s «They haven't»"
     ],
     "motion": {
-      "any_moving_pct": 97.5,
-      "local_moving_pct": 97.5,
-      "dead_pct": 2.5,
+      "any_moving_pct": 97.4,
+      "local_moving_pct": 97.4,
+      "dead_pct": 2.6,
       "longest_dead_s": 0.57,
       "moving_area_pct": 21.8,
-      "composition_change_s": 2.23,
+      "composition_change_s": 2.28,
       "hard_cuts": 20
     },
     "color": {
@@ -124,15 +122,15 @@
       "negro %": 1.1,
       "quemado %": 0.2,
       "color": 32.6,
-      "sombra": 16.3
+      "sombra": 16.1
     },
     "duration_s": 107.23,
     "lufs": -14.1,
-    "size_mb": 95.2,
+    "size_mb": 87.5,
     "flashes": [],
     "redrawn": []
   },
-  "commit": "f9211ca581aa0fcd0dd7c9dfa6c3baa475fb0b7c",
+  "commit": "f205457c8839d5c222e914e40cf1e0f822334320",
   "audio_sync": {
     "cuts": 15,
     "on_beat_pct": 60.0,
