@@ -44,7 +44,7 @@ Nuevos, para `snd` en una pieza del sitio y para «se oye lo que se dice»: `cow
 Desde el 26-12 por la tarde suena también lo que rueda o lleva motor, todo el plano (`foley.WHEELS`): el carro de la compra (`roll_cart`), el cortacésped (`mower`, 0,64), el coche (`engine_car`), la moto de agua
 (`engine_boat`), y el carrito, la carretilla que chirría, la carretilla de cajas y el cubo (`roll_hard`). Y si la frase dice «mows the lawn», «jet ski» o «starts the car», aunque no se vea.
 
-**El hipo** (`hic`, 28-12-2026): tres tomas cortadas de una tos grabada (CC0), más agudas; el primer hipo hecho con síntesis no lo reconocía nadie. El reconocedor lo llama «Hiccup» con 0,61–0,73. Lo pone el estado de borracho en las
+**El hipo** (`hic`, 28-12-2026): tres tomas cortadas de una tos grabada (CC0), más agudas; el primer hipo hecho con síntesis no lo reconocía nadie. Suelto suena a «hup»; repetido, el reconocedor lo llama «Hiccup» con 0,61–0,73. Lo pone el estado de borracho en las
 pausas de la voz (NORMAS §41), con una pompa que revienta un segundo después.
 
 Siguen flojos (no se reconocen solos; no apoyar un gag solo en ellos): el público gritando (`screams`), las gaviotas (`gulls`), la impresora (`printer`), la puerta que tiembla (`rattle`) y la cerilla (`strike`). La sartén (`sizzle`) y la
