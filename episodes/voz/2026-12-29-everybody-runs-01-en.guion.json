@@ -1,0 +1,104 @@
+{
+ "episode_id": "2026-12-29-everybody-runs-01-en",
+ "title": "What If Everybody Just Started Running?",
+ "format": "humor",
+ "exp": {
+  "format": "spiral"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "You're cooked on zaza, on your porch, with a bowl of cereal. And a guy runs by. Fast. So you run too."
+  },
+  {
+   "id": "s2",
+   "narration": "You don't know him. You don't know why. But he's wearing a sweatband. This man got ready."
+  },
+  {
+   "id": "s3",
+   "narration": "Your neighbor Gary's mowing his lawn. Now Gary's running. And he doesn't turn off the ^fucking mower."
+  },
+  {
+   "id": "s4",
+   "narration": "Then the barbershop's running. One guy's got half a haircut. And the barber's right behind him, still working."
+  },
+  {
+   "id": "s5",
+   "narration": "A whole wedding passes you. The bride. The groom. The cake."
+  },
+  {
+   "id": "s6",
+   "narration": "A cop catches you on the radar. Nine miles an hour. What are we running from? No idea. Oh, that's the worst kind!",
+   "says": [
+    {
+     "who": "cop",
+     "text": "What are we running from?"
+    },
+    {
+     "who": "cop",
+     "text": "Oh, that's the worst kind!"
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "narration": "Now it's on TV. Stay calm, everybody. And her chair's already spinning.",
+   "says": [
+    {
+     "who": "sister",
+     "text": "Stay calm, everybody."
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "narration": "You run past a gym. They've been on those treadmills all day. They haven't moved an inch. Those poor people."
+  },
+  {
+   "id": "s9",
+   "narration": "So the army sends tanks. Finally. The tank guy asks Gary. Gary just screams. So now the tanks are running too."
+  },
+  {
+   "id": "s10",
+   "narration": "Day four. The zoo's out. A lion passes you. Then a giraffe. Then a ^fucking sloth. What does the sloth know?"
+  },
+  {
+   "id": "s11",
+   "narration": "Then Grandma passes you. She's carrying her walker."
+  },
+  {
+   "id": "s12",
+   "narration": "Day nine. Eight billion people, all going the same way. The Earth starts spinning faster. Now it's Monday every eleven minutes."
+  },
+  {
+   "id": "s13",
+   "narration": "And way out front, there he is. The sweatband. He's not even tired."
+  },
+  {
+   "id": "s14",
+   "narration": "You catch up. You still have the cereal. Bro! What are we running from? From? I'm two steps short.",
+   "says": [
+    {
+     "who": "dad",
+     "text": "From? I'm two steps short."
+    }
+   ]
+  },
+  {
+   "id": "s15",
+   "narration": "One. Two. His watch beeps. Goal. So he stops. And you stop. It's real quiet. And then your milk starts shaking."
+  },
+  {
+   "id": "s16",
+   "narration": "He turns around. Eight billion people. Tanks. A giraffe. A wedding cake. All of it, coming right at him."
+  },
+  {
+   "id": "s17",
+   "narration": "He screams. And now he's really running."
+  },
+  {
+   "id": "s18",
+   "narration": "And you? You look around. That's your street. You ran all the way around. So you sit down with your cereal. And the next morning,"
+  }
+ ]
+}

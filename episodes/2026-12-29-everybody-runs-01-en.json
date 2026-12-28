@@ -1,0 +1,1224 @@
+{
+ "episode_id": "2026-12-29-everybody-runs-01-en",
+ "title": "What If Everybody Just Started Running?",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "comedy",
+ "tune": "carrera",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "karaoke",
+ "auto_gags": false,
+ "auto_hour": false,
+ "experiment": "recreación del vídeo de Luis del 28-12 (ves correr a uno y acaba corriendo el planeta entero), con Earl y en inglés",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "loop",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "comedy",
+  "topic": "us_satire",
+  "title": "what_if",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "A guy runs past your porch. Fast. And you're cooked on zaza, with a bowl of cereal. So you run too.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_erpass",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "EVERYBODY",
+      "hi": "IS RUNNING",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "A guy",
+      "bg": "toon_erpass",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "past",
+       "Fast"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And you're",
+      "bg": "toon_erporch",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So you",
+      "bg": "toon_ersame",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "You don't know him. But he's wearing a sweatband. This man got ready.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_ertwo",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You don't",
+      "bg": "toon_ertwo",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "But he's",
+      "bg": "toon_erband",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "sweatband",
+       "ready"
+      ],
+      "hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "Your neighbor Gary's mowing his lawn. Now Gary's running. And he doesn't turn off the ^fucking mower.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_ergary",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Your",
+      "bg": "toon_ergary",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "mowing"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Now Gary's",
+      "bg": "toon_ermow",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "mower"
+      ],
+      "hit": true
+     }
+    ]
+   },
+   "figurative": [
+    "mowing his lawn"
+   ]
+  },
+  {
+   "id": "s4",
+   "narration": "Then the barbershop's running. One guy's got half a haircut. And the barber's right behind him, still working.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_erbarb",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Then the",
+      "bg": "toon_erbarb",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "One guy's",
+      "bg": "toon_erhalf",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "haircut"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And the",
+      "bg": "toon_ercut",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "A whole wedding passes you. The bride. The groom. The cake.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_erwed",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "A whole",
+      "bg": "toon_erwed",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "bride",
+       "groom",
+       "cake"
+      ],
+      "hit": true,
+      "shows": "wedding"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "A cop catches you on the radar. Nine miles an hour. What are we running from? No idea. Oh, that's the worst kind!",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_erradar",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "cop",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "A cop",
+      "bg": "toon_erradar",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "radar",
+       "Nine"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "cop",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "What are",
+      "bg": "toon_ercop",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "No",
+       "worst"
+      ],
+      "hit": true
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "cop",
+     "text": "What are we running from?"
+    },
+    {
+     "who": "cop",
+     "text": "Oh, that's the worst kind!"
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "narration": "Now it's on TV. Stay calm, everybody. And her chair's already spinning.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_ernews",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "sister",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Now it's",
+      "bg": "toon_ernews",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Stay"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And her",
+      "bg": "toon_erchair",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "sister",
+     "text": "Stay calm, everybody."
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "narration": "You run past a gym. They haven't moved an inch all day. Those poor people.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_ergym",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You run",
+      "bg": "toon_ergym",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "They haven't",
+      "bg": "toon_ermill",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "inch"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Those",
+      "bg": "toon_erpoor",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s9",
+   "narration": "So the army sends tanks. Finally. The tank guy asks Gary. Gary just screams. So now the tanks are running too.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_ertank",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So the",
+      "bg": "toon_ertank",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "tanks",
+       "Finally"
+      ],
+      "hit": true,
+      "shows": "army",
+      "time_of_day": "sunset"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "The tank",
+      "bg": "toon_erask",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "screams"
+      ],
+      "hit": true,
+      "time_of_day": "sunset"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So now",
+      "bg": "toon_erturn",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true,
+      "time_of_day": "sunset"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s10",
+   "narration": "Day four. The zoo's out. A lion passes you. Then a giraffe. Then a ^fucking sloth. What does the sloth know? Then Grandma passes you. She's carrying her walker.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_erzoo",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Day four",
+      "bg": "toon_erzoo",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "out"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "A lion",
+      "bg": "toon_erlion",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "passes",
+       "giraffe"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Then a",
+      "bg": "toon_ersloth",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "sloth"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "What does",
+      "bg": "toon_erknow",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Then Grandma",
+      "bg": "toon_ergran",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "passes",
+       "carrying"
+      ],
+      "hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s11",
+   "narration": "Day nine. Eight billion people, all going the same way. The Earth starts spinning faster. Now it's Monday every eleven minutes.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_erall",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Day nine",
+      "bg": "toon_erall",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Eight",
+       "same"
+      ],
+      "hit": true,
+      "time_of_day": "sunset"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "The Earth",
+      "bg": "toon_erglobe",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "spinning",
+       "Monday"
+      ],
+      "hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s12",
+   "narration": "And way out front, there he is. The sweatband. He's not even tired.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_erfront",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And way",
+      "bg": "toon_erfront",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "there"
+      ],
+      "time_of_day": "sunset"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "The sweatband",
+      "bg": "toon_ercalm",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "tired"
+      ],
+      "hit": true,
+      "time_of_day": "sunset"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s13",
+   "narration": "You catch up. You still have the cereal. Bro! What are we running from? From? I'm two steps short.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_ercatch",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You catch",
+      "bg": "toon_ercatch",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "cereal"
+      ],
+      "time_of_day": "sunset"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Bro",
+      "bg": "toon_erbro",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "From",
+       "short"
+      ],
+      "hit": true,
+      "time_of_day": "sunset"
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "dad",
+     "text": "From? I'm two steps short."
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "narration": "One. Two. His watch beeps. Goal. So he stops. And you stop. It's real quiet. And then your milk starts shaking.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_erwatch",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "One",
+      "bg": "toon_erwatch",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "One",
+       "Two",
+       "beeps"
+      ],
+      "hit": true,
+      "time_of_day": "sunset"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So he",
+      "bg": "toon_erstop",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "stops",
+       "stop",
+       "quiet"
+      ],
+      "time_of_day": "sunset"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And then",
+      "bg": "toon_ermilk",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "shaking"
+      ],
+      "hit": true,
+      "time_of_day": "sunset"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s15",
+   "narration": "He turns around. Eight billion people. Tanks. The giraffe. The cake. All of it, coming right at him. He screams. And now he's really running.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_erlook",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "He turns",
+      "bg": "toon_erlook",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true,
+      "time_of_day": "sunset"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Eight",
+      "bg": "toon_ercome",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Tanks",
+       "giraffe",
+       "cake",
+       "coming"
+      ],
+      "hit": true,
+      "time_of_day": "sunset"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "All of",
+      "bg": "toon_erhim",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true,
+      "time_of_day": "sunset"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "He screams",
+      "bg": "toon_erscream",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true,
+      "time_of_day": "sunset"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And now",
+      "bg": "toon_ergone",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true,
+      "time_of_day": "sunset"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s16",
+   "narration": "And you? You look around. That's your street. You ran all the way around. So you sit back down. And the next morning,",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_erstreet",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And you",
+      "bg": "toon_erstreet",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "look",
+       "street"
+      ],
+      "time_of_day": "sunset"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You ran",
+      "bg": "toon_eraround",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So you",
+      "bg": "toon_ersit",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "back"
+      ],
+      "time_of_day": "sunset"
+     }
+    ]
+   },
+   "figurative": [
+    "ran"
+   ]
+  }
+ ],
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal",
+ "comment_hook": "El perezoso adelanta a todo el mundo y nadie sabe qué sabe; Earl no suelta el bol en nueve días",
+ "viral_ref": "ideas/virales/2026-12-28-earl-luis-todo-el-mundo-corre.md",
+ "loop": true
+}
