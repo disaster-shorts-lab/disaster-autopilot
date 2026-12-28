@@ -13,8 +13,35 @@
       "via": "buffer",
       "post_id": "6b31abd8d04507edc8af06d2",
       "cover_s": 2.5
+    },
+    "youtube": {
+      "ok": true,
+      "via": "direct",
+      "post_id": "MY_IOZkO4TQ",
+      "url": "https://youtube.com/shorts/MY_IOZkO4TQ",
+      "privacy": "private"
     }
   },
-  "due_at": "2026-12-28T17:57:44.000Z",
-  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798417365/mayday/episodes/2026-12-28-mechanical-bull-01-en/f98783cb4341f86d4910.mp4"
+  "due_at": "2026-12-29T17:57:34.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798417365/mayday/episodes/2026-12-28-mechanical-bull-01-en/f98783cb4341f86d4910.mp4",
+  "history": [
+    {
+      "mode": "later",
+      "due_at": "2026-12-28T17:57:44.000Z",
+      "posts": {
+        "instagram": {
+          "ok": true,
+          "via": "buffer",
+          "post_id": "6b31abd731208f43e1c3f176",
+          "cover_s": 2.5
+        },
+        "tiktok": {
+          "ok": true,
+          "via": "buffer",
+          "post_id": "6b31abd8d04507edc8af06d2",
+          "cover_s": 2.5
+        }
+      }
+    }
+  ]
 }
