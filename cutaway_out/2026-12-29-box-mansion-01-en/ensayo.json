@@ -1,0 +1,190 @@
+{
+ "camera": {
+  "frames": 2052,
+  "still_pct": 14.9,
+  "longest_still_s": 2.5,
+  "longest_still_at": 1471,
+  "jumps": [
+   [
+    513,
+    98,
+    null
+   ]
+  ],
+  "rolls": [],
+  "lens": [],
+  "median_px": 2.07
+ },
+ "bodies": [],
+ "faces": [
+  [
+   557,
+   14,
+   "hero#12",
+   "cortada"
+  ],
+  [
+   731,
+   47,
+   "hero#12",
+   "fuera"
+  ],
+  [
+   837,
+   67,
+   "hero#12",
+   "fuera"
+  ]
+ ],
+ "pops": [],
+ "unseen": [],
+ "texts": [
+  [
+   0,
+   "VIDEO RENTAL",
+   50,
+   3.6
+  ],
+  [
+   30,
+   "FOR LEASE $9,900 / MONTH",
+   16,
+   2.6
+  ],
+  [
+   84,
+   "OPEN",
+   26,
+   0.8
+  ],
+  [
+   258,
+   "FOR LEASE $9,900 / MONTH",
+   7,
+   0.8
+  ],
+  [
+   372,
+   "VIDEO RENTAL",
+   9,
+   1.0
+  ],
+  [
+   450,
+   "VIDEO RENTAL",
+   17,
+   1.6
+  ],
+  [
+   534,
+   "VIDEO RENTAL",
+   30,
+   2.0
+  ],
+  [
+   636,
+   "VIDEO RENTAL",
+   39,
+   2.0
+  ],
+  [
+   684,
+   "FOR LEASE $9,900 / MONTH",
+   5,
+   0.4
+  ],
+  [
+   696,
+   "FOR LEASE $9,900 / MONTH",
+   37,
+   1.2
+  ],
+  [
+   732,
+   "VIDEO RENTAL",
+   49,
+   2.8
+  ],
+  [
+   792,
+   "FOR LEASE $9,900 / MONTH",
+   51,
+   0.6
+  ],
+  [
+   1008,
+   "VIDEO RENTAL",
+   19,
+   5.0
+  ],
+  [
+   1104,
+   "FOR LEASE $9,900 / MONTH",
+   5,
+   1.8
+  ],
+  [
+   1158,
+   "VIDEO RENTAL",
+   9,
+   1.8
+  ],
+  [
+   1212,
+   "VIDEO RENTAL",
+   16,
+   2.4
+  ],
+  [
+   1344,
+   "VIDEO RENTAL",
+   13,
+   1.6
+  ],
+  [
+   1560,
+   "SUDS COIN LAUNDRY",
+   46,
+   1.4
+  ],
+  [
+   1602,
+   "VIDEO RENTAL",
+   26,
+   1.8
+  ],
+  [
+   1722,
+   "VIDEO RENTAL",
+   43,
+   0.6
+  ],
+  [
+   1836,
+   "VIDEO RENTAL",
+   32,
+   1.2
+  ],
+  [
+   1950,
+   "VIDEO RENTAL",
+   19,
+   2.0
+  ],
+  [
+   2010,
+   "VIDEO RENTAL",
+   29,
+   1.4
+  ]
+ ],
+ "veils": [],
+ "arms": [],
+ "warnings": [
+  "ensayo: la cámara salta 98 px en 17.1 s «Then»",
+  "ensayo: hero#12, con la cara cortada 0.5 s desde 18.6 s «So»",
+  "ensayo: el letrero «FOR LEASE $9,900 / MONTH» se corta por el borde (51 %) en 26.4 s «So, more»",
+  "ensayo: el letrero «VIDEO RENTAL» se corta por el borde (50 %) en 0.0 s «Your»",
+  "ensayo: el letrero «VIDEO RENTAL» se corta por el borde (49 %) en 24.4 s «So, more»"
+ ]
+}

@@ -1,0 +1,122 @@
+{
+  "episode_id": "2026-12-29-box-mansion-01-en",
+  "title": "What If You Moved Into A Fridge Box?",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.991,
+  "duration_s": 68.4,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 5.27
+    },
+    {
+      "id": "s2",
+      "start_s": 5.27,
+      "seconds": 4.07
+    },
+    {
+      "id": "s3",
+      "start_s": 9.33,
+      "seconds": 5.57
+    },
+    {
+      "id": "s4",
+      "start_s": 14.9,
+      "seconds": 2.9
+    },
+    {
+      "id": "s5",
+      "start_s": 17.8,
+      "seconds": 5.4
+    },
+    {
+      "id": "s6",
+      "start_s": 23.2,
+      "seconds": 6.93
+    },
+    {
+      "id": "s7",
+      "start_s": 30.13,
+      "seconds": 3.33
+    },
+    {
+      "id": "s8",
+      "start_s": 33.47,
+      "seconds": 6.87
+    },
+    {
+      "id": "s9",
+      "start_s": 40.33,
+      "seconds": 4.43
+    },
+    {
+      "id": "s10",
+      "start_s": 44.77,
+      "seconds": 6.77
+    },
+    {
+      "id": "s11",
+      "start_s": 51.53,
+      "seconds": 7.27
+    },
+    {
+      "id": "s12",
+      "start_s": 58.8,
+      "seconds": 8.1
+    },
+    {
+      "id": "s13",
+      "start_s": 66.9,
+      "seconds": 1.5
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 62.8,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [
+      "movimiento: cortes secos = 18 (objetivo <= 12)",
+      "ensayo: la cámara salta 98 px en 17.1 s «Then»",
+      "ensayo: hero#12, con la cara cortada 0.5 s desde 18.6 s «So»",
+      "ensayo: el letrero «FOR LEASE $9,900 / MONTH» se corta por el borde (51 %) en 26.4 s «So, more»",
+      "ensayo: el letrero «VIDEO RENTAL» se corta por el borde (50 %) en 0.0 s «Your»",
+      "ensayo: el letrero «VIDEO RENTAL» se corta por el borde (49 %) en 24.4 s «So, more»"
+    ],
+    "motion": {
+      "any_moving_pct": 95.1,
+      "local_moving_pct": 95.1,
+      "dead_pct": 4.9,
+      "longest_dead_s": 0.7,
+      "moving_area_pct": 19.6,
+      "composition_change_s": 2.63,
+      "hard_cuts": 18
+    },
+    "color": {
+      "claridad": 58.9,
+      "contraste": 17.3,
+      "negro %": 0.5,
+      "quemado %": 0.5,
+      "color": 32.8,
+      "sombra": 15.0
+    },
+    "duration_s": 68.4,
+    "lufs": -14.2,
+    "size_mb": 52.9,
+    "flashes": [],
+    "redrawn": []
+  },
+  "commit": "f9211ca581aa0fcd0dd7c9dfa6c3baa475fb0b7c",
+  "audio_sync": {
+    "cuts": 12,
+    "on_beat_pct": 100.0,
+    "median_offset_ms": 54
+  }
+}
