@@ -1,21 +1,25 @@
-{"ts": "2026-12-27T15:48:32", "event": "episode_valid", "episode": "2026-12-28-mechanical-bull-01-en", "scenes": 13, "words": 190}
-{"ts": "2026-12-27T15:48:32", "event": "voice_done", "engine": "gemini-3.8-flash-tts", "reused": true}
-{"ts": "2026-12-27T15:48:33", "event": "voice_pauses", "before_s": 71.84, "after_s": 56.71, "removed_s": 15.13, "longest_gap_s": 0.46}
-{"ts": "2026-12-27T15:48:33", "event": "voice_paced", "raw_s": 71.84, "tight_s": 56.71, "tempo": 1.0, "wps": 3.35}
-{"ts": "2026-12-27T15:48:33", "event": "voice_models_available", "models": ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]}
-{"ts": "2026-12-27T15:49:04", "event": "voice_take", "who": "main", "lines": 2, "match": 0.995, "ok": true}
-{"ts": "2026-12-27T15:49:07", "event": "voice_dialogue", "turns": 3, "voices": {"cashier": "Despina"}, "secondary_voice": "Iapetus"}
-{"ts": "2026-12-27T15:49:07", "event": "voice_pauses", "before_s": 93.49, "after_s": 68.23, "removed_s": 25.26, "longest_gap_s": 0.46}
-{"ts": "2026-12-27T15:49:07", "event": "voice_paced", "raw_s": 93.49, "tight_s": 68.23, "tempo": 1.023, "wps": 2.85}
-{"ts": "2026-12-27T15:49:07", "event": "voice_calmed", "before": 3.35, "after": 2.85}
-{"ts": "2026-12-27T15:49:11", "event": "subtitles_forced", "match": 1.0, "words": 190}
-{"ts": "2026-12-27T15:49:11", "event": "photos", "available": 0, "requested": 0}
-{"ts": "2026-12-27T15:49:11", "event": "timeline", "method": "forced", "duration_s": 67.6, "cuts": [3.4, 8.57, 13.13, 18.63, 21.8, 28.97, 33.0, 39.07, 43.93, 53.1, 57.63, 60.97]}
-{"ts": "2026-12-27T15:49:12", "event": "mouth", "shapes": 14, "accents": 69}
-{"ts": "2026-12-27T15:49:15", "event": "comedy_music", "ok": true, "tunes": [[0.0, "carrera"], [13.13, "heroe"], [18.63, "carrera"]], "stings": []}
-{"ts": "2026-12-27T15:49:15", "event": "sfx_done", "cam_sfx": true, "punch_sfx": false}
-{"ts": "2026-12-27T16:17:22", "event": "parts_joined", "parts": 4, "redone": [], "ok": true, "seconds": 0.8}
-{"ts": "2026-12-27T16:20:17", "event": "rehearsal", "seconds": 175.2, "jumps": 0, "bodies": 0, "pops": 0, "still_pct": 16.4}
-{"ts": "2026-12-27T16:22:53", "event": "repair", "checked": 20, "fixed": [], "seconds": 330.8}
-{"ts": "2026-12-27T16:23:33", "event": "mixdown", "master_lufs": -14.0, "clear": {"words": 189, "covered": 8, "worst_db": 0.8, "now_db": 6.9}, "far": [], "echo": ["slap", "small"]}
-{"ts": "2026-12-27T16:27:22", "event": "qa", "passed": true, "problems": [], "warnings": ["movimiento: cortes secos = 15 (objetivo <= 12)", "color: quemado % 29 (bien: 0–24) de 19.0 a 20.0 s"], "motion": {"any_moving_pct": 96.4, "local_moving_pct": 93.9, "dead_pct": 3.6, "longest_dead_s": 0.57, "moving_area_pct": 18.5, "composition_change_s": 1.88, "hard_cuts": 15}, "color": {"claridad": 60.7, "contraste": 20.3, "negro %": 0.6, "quemado %": 1.7, "color": 29.0, "sombra": 17.3}, "duration_s": 67.6, "lufs": -14.0, "size_mb": 55.1, "flashes": [], "redrawn": []}
+{"ts": "2026-12-27T23:36:20", "event": "episode_valid", "episode": "2026-12-28-mechanical-bull-01-en", "scenes": 13, "words": 190}
+{"ts": "2026-12-27T23:36:20", "event": "voice_done", "engine": "gemini-3.8-flash-tts", "reused": true}
+{"ts": "2026-12-27T23:36:20", "event": "voice_pauses", "before_s": 71.84, "after_s": 56.71, "removed_s": 15.13, "longest_gap_s": 0.46}
+{"ts": "2026-12-27T23:36:21", "event": "voice_paced", "raw_s": 71.84, "tight_s": 56.71, "tempo": 1.0, "wps": 3.35}
+{"ts": "2026-12-27T23:36:21", "event": "voice_models_available", "models": ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]}
+{"ts": "2026-12-27T23:36:22", "event": "voice_interactions_failed", "model": "gemini-3.8-flash-tts", "error": "Error code: 429 - {'error': {'message': 'Rate limit exceeded for model gemini-3.8-flash-tts (limit: 10 requests per day on Free Tier). Please retry in 8h23m37s or upgrade your tier at https://aistudio.google.com/rate-limit.', 'code': 'too_many_requests'}}"}
+{"ts": "2026-12-27T23:36:22", "event": "voice_rate_limited", "model": "gemini-3.8-flash-tts", "wait_s": 61, "error": "interactions: Error code: 429 - {'error': {'message': 'Rate limit exceeded for model gemini-3.8-flash-tts (limit: 10 requests per day on Free Tier). Please retry in 8h23m37s or upgrade your tier at ht"}
+{"ts": "2026-12-27T23:37:23", "event": "voice_interactions_failed", "model": "gemini-3.8-flash-tts", "error": "Error code: 429 - {'error': {'message': 'Rate limit exceeded for model gemini-3.8-flash-tts (limit: 10 requests per day on Free Tier). Please retry in 8h22m36s or upgrade your tier at https://aistudio.google.com/rate-limit.', 'code': 'too_many_requests'}}"}
+{"ts": "2026-12-27T23:37:23", "event": "voice_model_exhausted", "model": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-27T23:37:23", "event": "voice_error", "model": "gemini-3.8-flash-tts", "error": "interactions: Error code: 429 - {'error': {'message': 'Rate limit exceeded for model gemini-3.8-flash-tts (limit: 10 requests per day on Free Tier). Please retry in 8h22m36s or upgrade your tier at https://aistudio | generateContent: HTTP Error 429: Too Many Requests"}
+{"ts": "2026-12-27T23:37:41", "event": "voice_take", "who": "main", "lines": 2, "match": 1.0, "ok": true}
+{"ts": "2026-12-27T23:37:44", "event": "voice_dialogue", "turns": 3, "voices": {"cashier": "Despina"}, "secondary_voice": "Iapetus"}
+{"ts": "2026-12-27T23:37:44", "event": "voice_breaths", "added_s": 4.58, "gaps": 37, "each_s": 0.12}
+{"ts": "2026-12-27T23:37:44", "event": "voice_calmed", "before": 3.35, "after": 3.1}
+{"ts": "2026-12-27T23:37:50", "event": "subtitles_forced", "match": 1.0, "words": 190}
+{"ts": "2026-12-27T23:37:50", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-27T23:37:50", "event": "timeline", "method": "forced", "duration_s": 62.2, "cuts": [2.93, 7.47, 10.47, 15.33, 18.37, 24.67, 28.73, 34.8, 39.4, 47.5, 52.0, 54.87]}
+{"ts": "2026-12-27T23:37:50", "event": "mouth", "shapes": 14, "accents": 60}
+{"ts": "2026-12-27T23:37:51", "event": "comedy_music", "ok": true, "tunes": [[0.0, "carrera"], [10.47, "heroe"], [15.33, "carrera"]], "stings": []}
+{"ts": "2026-12-27T23:37:51", "event": "sfx_done", "cam_sfx": true, "punch_sfx": false}
+{"ts": "2026-12-28T00:12:02", "event": "parts_joined", "parts": 4, "redone": [], "ok": true, "seconds": 0.9}
+{"ts": "2026-12-28T00:14:39", "event": "rehearsal", "seconds": 157.8, "jumps": 0, "bodies": 0, "pops": 0, "still_pct": 7.9}
+{"ts": "2026-12-28T00:17:42", "event": "repair", "checked": 20, "fixed": [30.43], "seconds": 339.7}
+{"ts": "2026-12-28T00:17:59", "event": "mixdown", "master_lufs": -14.0, "clear": {"words": 188, "covered": 4, "worst_db": 2.7, "now_db": 6.9}, "far": [], "echo": ["slap", "small"]}
+{"ts": "2026-12-28T00:21:27", "event": "qa", "passed": true, "problems": [], "warnings": ["movimiento: cortes secos = 14 (objetivo <= 12)"], "motion": {"any_moving_pct": 99.7, "local_moving_pct": 99.0, "dead_pct": 0.3, "longest_dead_s": 0.07, "moving_area_pct": 21.0, "composition_change_s": 1.68, "hard_cuts": 14}, "color": {"claridad": 62.3, "contraste": 21.6, "negro %": 0.7, "quemado %": 1.4, "color": 28.7, "sombra": 19.7}, "duration_s": 62.2, "lufs": -14.1, "size_mb": 55.1, "flashes": [], "redrawn": [30.43]}

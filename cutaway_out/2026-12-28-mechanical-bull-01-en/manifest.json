@@ -6,72 +6,72 @@
   "voice_engine": "gemini-3.8-flash-tts",
   "alignment": "forced",
   "alignment_match": 1.0,
-  "duration_s": 67.6,
+  "duration_s": 62.2,
   "scenes": [
     {
       "id": "s1",
       "start_s": 0.0,
-      "seconds": 3.4
+      "seconds": 2.93
     },
     {
       "id": "s2",
-      "start_s": 3.4,
-      "seconds": 5.17
+      "start_s": 2.93,
+      "seconds": 4.53
     },
     {
       "id": "s3",
-      "start_s": 8.57,
-      "seconds": 4.57
+      "start_s": 7.47,
+      "seconds": 3.0
     },
     {
       "id": "s4",
-      "start_s": 13.13,
-      "seconds": 5.5
+      "start_s": 10.47,
+      "seconds": 4.87
     },
     {
       "id": "s5",
-      "start_s": 18.63,
-      "seconds": 3.17
+      "start_s": 15.33,
+      "seconds": 3.03
     },
     {
       "id": "s6",
-      "start_s": 21.8,
-      "seconds": 7.17
+      "start_s": 18.37,
+      "seconds": 6.3
     },
     {
       "id": "s7",
-      "start_s": 28.97,
-      "seconds": 4.03
+      "start_s": 24.67,
+      "seconds": 4.07
     },
     {
       "id": "s8",
-      "start_s": 33.0,
+      "start_s": 28.73,
       "seconds": 6.07
     },
     {
       "id": "s9",
-      "start_s": 39.07,
-      "seconds": 4.87
+      "start_s": 34.8,
+      "seconds": 4.6
     },
     {
       "id": "s10",
-      "start_s": 43.93,
-      "seconds": 9.17
+      "start_s": 39.4,
+      "seconds": 8.1
     },
     {
       "id": "s11",
-      "start_s": 53.1,
-      "seconds": 4.53
+      "start_s": 47.5,
+      "seconds": 4.5
     },
     {
       "id": "s12",
-      "start_s": 57.63,
-      "seconds": 3.33
+      "start_s": 52.0,
+      "seconds": 2.87
     },
     {
       "id": "s13",
-      "start_s": 60.97,
-      "seconds": 6.63
+      "start_s": 54.87,
+      "seconds": 7.33
     }
   ],
   "sources": [],
@@ -83,36 +83,37 @@
     "passed": true,
     "problems": [],
     "warnings": [
-      "movimiento: cortes secos = 15 (objetivo <= 12)",
-      "color: quemado % 29 (bien: 0–24) de 19.0 a 20.0 s"
+      "movimiento: cortes secos = 14 (objetivo <= 12)"
     ],
     "motion": {
-      "any_moving_pct": 96.4,
-      "local_moving_pct": 93.9,
-      "dead_pct": 3.6,
-      "longest_dead_s": 0.57,
-      "moving_area_pct": 18.5,
-      "composition_change_s": 1.88,
-      "hard_cuts": 15
+      "any_moving_pct": 99.7,
+      "local_moving_pct": 99.0,
+      "dead_pct": 0.3,
+      "longest_dead_s": 0.07,
+      "moving_area_pct": 21.0,
+      "composition_change_s": 1.68,
+      "hard_cuts": 14
     },
     "color": {
-      "claridad": 60.7,
-      "contraste": 20.3,
-      "negro %": 0.6,
-      "quemado %": 1.7,
-      "color": 29.0,
-      "sombra": 17.3
+      "claridad": 62.3,
+      "contraste": 21.6,
+      "negro %": 0.7,
+      "quemado %": 1.4,
+      "color": 28.7,
+      "sombra": 19.7
     },
-    "duration_s": 67.6,
-    "lufs": -14.0,
+    "duration_s": 62.2,
+    "lufs": -14.1,
     "size_mb": 55.1,
     "flashes": [],
-    "redrawn": []
+    "redrawn": [
+      30.43
+    ]
   },
-  "commit": "a5c320dbec2a7acf55f17300be94c7c1170360b2",
+  "commit": "9baae248b373e03b05d03472636166233be856cf",
   "audio_sync": {
     "cuts": 12,
-    "on_beat_pct": 100.0,
-    "median_offset_ms": 36
+    "on_beat_pct": 83.3,
+    "median_offset_ms": 54
   }
 }
