@@ -75,7 +75,6 @@ TAKES: dict[str, list[list[tuple]]] = {
     "baby": [[S("2-66637-A-20.wav", 0.0, 2.0)], [S("4-185575-A-20.wav", 0.0, 2.0)]],
     "sneeze": [[S("4-157297-A-21.wav", 3.4, 4.5)], [S("5-221518-A-21.wav", 2.96, 4.36)]],
     "cough": [[S("5-184871-A-24.wav", 0.1, 1.3)], [S("2-87795-A-24.wav", 0.0, 1.2)]],
-    "hic": [[S("5-184871-A-24.wav", 0.51, 0.71, 1.1)], [S("5-184871-A-24.wav", 0.48, 0.69, 1.16)], [S("5-184871-A-24.wav", 0.495, 0.685, 1.05)]],   # el hipo del borracho: 0,72 de acierto en fila de cuatro (28-12-2026)
     "flush": [[S("3-112356-A-18.wav", 0.1, 2.7)], [S("4-141365-A-18.wav", 0.1, 2.7)]],
     "typing": [[S("5-223099-A-32.wav", 0.0, 1.6)], [S("3-154781-A-32.wav", 0.0, 1.6)], [S("4-181708-A-32.wav", 0.0, 1.6)]],
     "train": [[S("3-136451-A-45.wav", 0.0, 2.6)], [S("5-188945-A-45.wav", 0.0, 2.6)]],
@@ -105,6 +104,24 @@ TAKES: dict[str, list[list[tuple]]] = {
     "engine_car": [[S("4-186962-A-44.wav", 0.2, 3.2)]],
     "engine_boat": [[S("4-157611-B-41.wav", 0.0, 2.6, 0.8)]],
 }
+
+
+# Dichos por la voz local (Kokoro, Apache-2.0; pesos y código libres): nombre: [(voz, fonemas, prisa, tono al empezar, tono al acabar, dura como mucho)…]
+# El hipo del borracho (28-12-2026): la síntesis no la reconocía nadie y el trozo de tos sonaba a tos; un «hic!» que sube de tono y se corta, a ciegas, «a cartoon hiccup sound».
+VOICED: dict[str, list[tuple]] = {"hic": [("am_santa", "hˈɪk!", 1.0, 1.05, 1.6, 0.24), ("am_puck", "hˈɪk!", 1.4, 1.1, 1.9, 0.24), ("am_santa", "hˈɪk!", 1.0, 1.16, 1.72, 0.22)]}
+
+
+def voiced(who: str, ph: str, speed: float, a: float, b: float, most: float) -> np.ndarray:
+    import sys
+    sys.path.insert(0, str(ROOT))
+    from kokoro_onnx import Kokoro
+    from video_engine import voice
+    x, sr = Kokoro(*map(str, voice._kokoro_files())).create(ph, voice=who, speed=speed, lang="en-us", is_phonemes=True); x = np.asarray(x, float)
+    m = int(0.004 * sr); e = np.convolve(np.abs(x), np.ones(m) / m, "same"); on = np.where(e > 0.06 * e.max())[0]; x = x[max(0, on[0] - m): on[-1] + m]; n = len(x); pos = [0.0]
+    while pos[-1] < n - 2:
+        pos.append(pos[-1] + (a + (b - a) * pos[-1] / n) * sr / SR)   # se lee cada vez más deprisa: el tono sube
+    y = np.interp(np.array(pos[:-1]), np.arange(n), x)[: int(most * SR)]; f, g = int(0.006 * SR), int(0.002 * SR); y[-f:] *= np.linspace(1, 0, f); y[:g] *= np.linspace(0, 1, g)
+    return 0.9 * y / np.abs(y).max()
 
 
 def load(name: str) -> np.ndarray:
@@ -146,4 +163,12 @@ if __name__ == "__main__":
             old.unlink()
         for i, layers in enumerate(takes, 1):
             write(make(layers), out / f"{name}_{i:02d}.ogg")
+        print(name, len(takes), flush=True)
+    for name, takes in VOICED.items():
+        if a.only and name not in a.only.split(","):
+            continue
+        for old in out.glob(f"{name}_[0-9][0-9].*"):
+            old.unlink()
+        for i, q in enumerate(takes, 1):
+            write(voiced(*q), out / f"{name}_{i:02d}.ogg")
         print(name, len(takes), flush=True)
