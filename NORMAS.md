@@ -1059,3 +1059,12 @@ Antes de enseñar una vista previa, tira de 2–3 fotogramas por segundo de TODO
 - **También los demás:** un `actor` con `"pose": "faint"`, `"slip"`… se cae cuando entra el plano («A lady faints» ya estaba en el suelo), o en su paso de `seq`, y suena.
 - **Lógica del sitio:** por una pared rota sale lejos del agujero; bajo techo nadie cae del cielo («out the window» sale despedido, «you arrive Wednesday» entra rodando); en una caída, `cam: face` y `cam: prop` se quitan solos (de cerca era un trozo de
   camisa cruzando la pantalla) y no hay corte de relleno a mitad.
+
+## 43. Las tres réplicas del 28-12: la mansión de cartón, la servilleta y todo el mundo corre (piezas nuevas)
+
+- **Correr de verdad sin moverse del plano:** `run_world` (`kind`: suburb | town | desert | field; `dir`: "side" o "front"; `v` en m/s; `stop`, la marca en la que se paran). Los personajes corren en su sitio (`pose: run` sin `to`) y la calle pasa. `bare`: solo la calzada.
+- **Con algo en la mano al correr:** `Body.RUN_HOLD`. El brazo que lleva el bol, la maquinilla, el andador o el asa (`push_bar`, invisible: el cortacésped o el carrito van aparte) no bracea. Lo que se lleve corriendo y no esté ahí va colgando por detrás: se añade.
+- **Multitudes:** `run_crowd` (personas enteras, las de delante) + `horde` (hasta el horizonte, dibujada). Animales al galope: `gallop` (lion, giraffe, cow, zebra) y `sloth`. También `tank_run`, `cake_run`, `gym_front`, `news_room`, `step_watch`, `globe_run`, `milk_rings`, `speed_sign`.
+- **La servilleta:** `napkin` (se dibuja sola con `draw`), en la mano `prop: napkin_idea | napkin_snot`; `idea_stage`, `crowd_sea`, `big_check`, `desk_farm`, `beer_fridge`, `bank_front`/`bank_room`.
+- **La mansión:** `card_home` (cada paso por claves), `box_street`, `rat` (con `grab` se lleva la almohada), `flute_cut`.
+- **Las marcas de la voz («m1+.8») se leen SIEMPRE con `when()` o `key()`.** La rata las comparaba como texto: posición NaN, y «a rat takes the pillow» salía sin rata sin que nada avisara. Un NaN en `check_sets` es una pieza que no se ve.
