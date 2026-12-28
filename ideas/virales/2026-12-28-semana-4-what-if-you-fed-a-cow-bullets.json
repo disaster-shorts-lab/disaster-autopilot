@@ -1,0 +1,156 @@
+{
+  "url": "https://www.youtube.com/shorts/nds8a--fukw",
+  "slot": "semana-4",
+  "model": "gemini/gemini-3.5-flash",
+  "title": "What If You Fed A Cow Bullets?",
+  "duration_s": 19.3,
+  "why_viral": "The video uses fake educational logic to setup a hilarious, unexpected slapstick twist. The absurd premise keeps viewers curious until the rapid-fire ending. Short duration and fast pacing encourage rewatching.",
+  "hook": {
+    "first_seconds": "3D cow eating chocolate from a wooden bucket.",
+    "on_screen_text": "If you fed... but chocolate,",
+    "technique": "Absurd hypothetical question with clear visual bait."
+  },
+  "structure": [
+    {
+      "part": "hook",
+      "t0": 0.0,
+      "t1": 3.8,
+      "what": "Cow eats chocolate, producing chocolate milk."
+    },
+    {
+      "part": "explanation",
+      "t0": 3.8,
+      "t1": 9.8,
+      "what": "Internal diagram showing flavor moving from stomach to udder."
+    },
+    {
+      "part": "escalation 1",
+      "t0": 9.8,
+      "t1": 12.8,
+      "what": "Cow eats garlic, causing farmer to collapse."
+    },
+    {
+      "part": "payoff",
+      "t0": 12.8,
+      "t1": 19.3,
+      "what": "Cow eats bullets and shoots the farmer when milked."
+    }
+  ],
+  "shots": [
+    {
+      "t0": 0.0,
+      "t1": 3.8,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Black and white 3D cow",
+      "where": "Farm pasture",
+      "action": "Cow eats chocolate; udder streams chocolate milk into bucket.",
+      "text": "Center white text with black outline, 2-4 words per line",
+      "narration": "Asks if feeding a cow chocolate produces chocolate milk.",
+      "words": 14,
+      "sound": "Slurping sound effects",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 3.8,
+      "t1": 9.8,
+      "shot": "close",
+      "camera": "orbit",
+      "who": "Transparent internal view of cow",
+      "where": "Studio gradient background",
+      "action": "Diagram demonstrates liquid moving from stomach through bloodstream to udder.",
+      "text": "Center white text",
+      "narration": "Explains flavor moves from cow's stomach into blood and udder.",
+      "words": 15,
+      "sound": "Educational humming sound",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 9.8,
+      "t1": 12.8,
+      "shot": "wide",
+      "camera": "static",
+      "who": "Cow and farmer in overalls",
+      "where": "Farm pasture",
+      "action": "Cow eats garlic; farmer collapses backwards.",
+      "text": "Center white text",
+      "narration": "States that eating garlic results in garlic-flavored milk.",
+      "words": 7,
+      "sound": "Thud sound",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 12.8,
+      "t1": 19.3,
+      "shot": "medium wide",
+      "camera": "static",
+      "who": "Cow and farmer",
+      "where": "Farm pasture",
+      "action": "Cow eats 9mm bullets. Farmer pulls udder, cow rears up and fires bullets like a gun.",
+      "text": "Center white text",
+      "narration": "Warns against pulling the udder if the cow ate bullets.",
+      "words": 13,
+      "sound": "Machine gun rapid gunfire sfx",
+      "transition_out": "none"
+    }
+  ],
+  "pacing": {
+    "words_per_second": 2.5,
+    "cuts": 3,
+    "avg_shot_s": 4.8,
+    "longest_shot_s": 6.5,
+    "camera_never_still": false,
+    "captions": "Center-aligned auto-caption words popping line by line",
+    "voice": "Energetic, clear narrative tone",
+    "music": "Minimal background ambience, heavy focus on punchline SFX"
+  },
+  "characters": [
+    {
+      "role": "hero",
+      "look": "Stylized 3D cartoon Holstein cow",
+      "acting": "Chews food intently, rears up aggressively for punchline"
+    },
+    {
+      "role": "victim",
+      "look": "3D stylized farmer in blue overalls and cap",
+      "acting": "Collapses dramatic style, gets shot repeatedly"
+    }
+  ],
+  "locations": [
+    "Farm yard with grass and fence",
+    "Abstract 3D studio background"
+  ],
+  "props_and_gags": [
+    "Wooden bucket filled with chocolate",
+    "Wooden bucket filled with garlic cloves",
+    "Wooden bucket filled with 9mm bullets",
+    "Machine-gun firing udder"
+  ],
+  "recreate_needs": {
+    "sets": [
+      "Cartoon farm field",
+      "Abstract internal view asset"
+    ],
+    "secondary_characters": [
+      "Farmer character"
+    ],
+    "props": [
+      "Buckets",
+      "Food items",
+      "Ammunition"
+    ],
+    "effects": [
+      "X-ray diagram glow effect",
+      "Muzzle flashes and bullet impacts"
+    ]
+  },
+  "recipe": [
+    "Start with a curious hypothetical premise.",
+    "Show absurd visual confirmation immediately.",
+    "Provide a fake scientific anatomical explanation.",
+    "Show an intermediate mild example to establish the rule.",
+    "Escalate to a dangerous or weaponized item.",
+    "Deliver a sudden chaotic action punchline.",
+    "Keep clip under 20 seconds."
+  ]
+}
