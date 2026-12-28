@@ -13,8 +13,35 @@
       "via": "buffer",
       "post_id": "6b31a798d04507edc8ad7f01",
       "cover_s": 1.85
+    },
+    "youtube": {
+      "ok": true,
+      "via": "direct",
+      "post_id": "et8D-Bxg1OA",
+      "url": "https://youtube.com/shorts/et8D-Bxg1OA",
+      "privacy": "private"
     }
   },
-  "due_at": "2026-12-28T20:28:34.000Z",
-  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798416276/mayday/episodes/2026-12-28-wrong-car-01-en/1b11eaa1c0082c29d73d.mp4"
+  "due_at": "2026-12-28T20:27:53.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798416276/mayday/episodes/2026-12-28-wrong-car-01-en/1b11eaa1c0082c29d73d.mp4",
+  "history": [
+    {
+      "mode": "later",
+      "due_at": "2026-12-28T20:28:34.000Z",
+      "posts": {
+        "instagram": {
+          "ok": true,
+          "via": "buffer",
+          "post_id": "6b31a798cd21efd262cd90d6",
+          "cover_s": 1.85
+        },
+        "tiktok": {
+          "ok": true,
+          "via": "buffer",
+          "post_id": "6b31a798d04507edc8ad7f01",
+          "cover_s": 1.85
+        }
+      }
+    }
+  ]
 }
