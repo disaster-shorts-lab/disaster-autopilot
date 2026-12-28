@@ -230,6 +230,7 @@ const thins = new WeakMap<object, Map<THREE.Material, THREE.Material>>(), thinOf
 /** Los materiales del reparto: copia propia con la luz y la línea de personaje. Los que no llevan luz (caras, calcomanías) solo se marcan. */
 export function castMaterials(root: THREE.Object3D, skip: Set<THREE.Material>, as: "CEL_CAST" | "CEL_EXTRA" = "CEL_CAST", copies = new Map<THREE.Material, THREE.Material>()) {
   root.traverse((o) => { const m = o as THREE.Mesh; if (!m.isMesh || Array.isArray(m.material) || !m.material || skip.has(m.material)) return; const src = m.material as THREE.Material & { isMeshBasicMaterial?: boolean };
+    if (src.defines && "CINE_SOFA" in src.defines) return;   // lo tapizado, entero del mismo cuero (28-12-2026: el reposapiés que sale parecía de plástico)
     if (src.defines && ("CEL_CAST" in src.defines || "CEL_EXTRA" in src.defines || "CEL_PAINT" in src.defines)) return;
     if (src.isMeshBasicMaterial) { src.defines = { ...(src.defines ?? {}), [as]: "" }; return; }
     const L = m.userData.thin ? thinOf(copies) : copies; let c = L.get(src); if (!c) { c = src.clone(); c.onBeforeCompile = src.onBeforeCompile; c.defines = { ...(src.defines ?? {}), [as]: "", ...(m.userData.thin ? { CEL_THIN: "" } : {}) }; keepCel(c); L.set(src, c); follow(src, c); } m.material = c; });
