@@ -1,15 +1,15 @@
-{"ts": "2026-12-27T15:48:19", "event": "episode_valid", "episode": "2026-12-28-click-agree-01-en", "scenes": 8, "words": 124}
-{"ts": "2026-12-27T15:48:19", "event": "voice_done", "engine": "gemini-3.8-flash-tts", "reused": true}
-{"ts": "2026-12-27T15:48:19", "event": "voice_pauses", "before_s": 65.85, "after_s": 49.12, "removed_s": 16.73, "longest_gap_s": 0.46}
-{"ts": "2026-12-27T15:48:19", "event": "voice_paced", "raw_s": 65.85, "tight_s": 49.12, "tempo": 1.1, "wps": 2.78}
-{"ts": "2026-12-27T15:48:27", "event": "subtitles_forced", "match": 1.0, "words": 124}
-{"ts": "2026-12-27T15:48:27", "event": "photos", "available": 0, "requested": 0}
-{"ts": "2026-12-27T15:48:27", "event": "timeline", "method": "forced", "duration_s": 45.6, "cuts": [3.67, 9.97, 16.2, 21.37, 25.4, 31.3, 37.87]}
-{"ts": "2026-12-27T15:48:27", "event": "mouth", "shapes": 14, "accents": 41}
-{"ts": "2026-12-27T15:48:28", "event": "comedy_music", "ok": true, "tunes": [[0.0, "golpe"]], "stings": []}
-{"ts": "2026-12-27T15:48:28", "event": "sfx_done", "cam_sfx": true, "punch_sfx": false}
-{"ts": "2026-12-27T16:04:53", "event": "parts_joined", "parts": 4, "redone": [], "ok": true, "seconds": 0.6}
-{"ts": "2026-12-27T16:06:34", "event": "rehearsal", "seconds": 102.1, "jumps": 0, "bodies": 0, "pops": 0, "still_pct": 8.5}
-{"ts": "2026-12-27T16:07:08", "event": "repair", "checked": 8, "fixed": [], "seconds": 135.5}
-{"ts": "2026-12-27T16:07:18", "event": "mixdown", "master_lufs": -14.1, "clear": {"words": 121, "covered": 3, "worst_db": 5.5, "now_db": 7.0}, "far": [], "echo": ["hall", "small"]}
-{"ts": "2026-12-27T16:09:23", "event": "qa", "passed": true, "problems": [], "warnings": ["movimiento: cortes secos = 14 (objetivo <= 12)", "color: claridad 85 (bien: 20–84) de 33.5 a 35.0 s", "color: quemado % 43 (bien: 0–24) de 0.0 a 2.5 s", "color: quemado % 34 (bien: 0–24) de 3.5 a 6.5 s", "color: quemado % 50 (bien: 0–24) de 12.5 a 15.0 s", "color: quemado % 40 (bien: 0–24) de 21.5 a 23.0 s", "color: quemado % 40 (bien: 0–24) de 43.0 a 45.5 s", "color: sombras grises de 4.5 a 6.5 s"], "motion": {"any_moving_pct": 93.3, "local_moving_pct": 90.0, "dead_pct": 6.7, "longest_dead_s": 0.4, "moving_area_pct": 11.3, "composition_change_s": 1.9, "hard_cuts": 14}, "color": {"claridad": 68.6, "contraste": 21.3, "negro %": 1.2, "quemado %": 5.5, "color": 27.0, "sombra": 14.7}, "duration_s": 45.6, "lufs": -14.2, "size_mb": 33.2, "flashes": [], "redrawn": []}
+{"ts": "2026-12-27T23:36:46", "event": "episode_valid", "episode": "2026-12-28-click-agree-01-en", "scenes": 8, "words": 124}
+{"ts": "2026-12-27T23:36:46", "event": "voice_done", "engine": "gemini-3.8-flash-tts", "reused": true}
+{"ts": "2026-12-27T23:36:46", "event": "voice_pauses", "before_s": 65.85, "after_s": 49.12, "removed_s": 16.73, "longest_gap_s": 0.46}
+{"ts": "2026-12-27T23:36:46", "event": "voice_paced", "raw_s": 65.85, "tight_s": 49.12, "tempo": 1.1, "wps": 2.78}
+{"ts": "2026-12-27T23:36:53", "event": "subtitles_forced", "match": 1.0, "words": 124}
+{"ts": "2026-12-27T23:36:53", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-27T23:36:53", "event": "timeline", "method": "forced", "duration_s": 45.6, "cuts": [3.67, 9.97, 16.2, 21.37, 25.4, 31.3, 37.87]}
+{"ts": "2026-12-27T23:36:53", "event": "mouth", "shapes": 14, "accents": 41}
+{"ts": "2026-12-27T23:36:55", "event": "comedy_music", "ok": true, "tunes": [[0.0, "golpe"]], "stings": []}
+{"ts": "2026-12-27T23:36:55", "event": "sfx_done", "cam_sfx": true, "punch_sfx": false}
+{"ts": "2026-12-27T23:57:12", "event": "parts_joined", "parts": 4, "redone": [], "ok": true, "seconds": 0.8}
+{"ts": "2026-12-27T23:59:06", "event": "rehearsal", "seconds": 114.6, "jumps": 0, "bodies": 0, "pops": 0, "still_pct": 1.2}
+{"ts": "2026-12-27T23:59:35", "event": "repair", "checked": 6, "fixed": [], "seconds": 142.8}
+{"ts": "2026-12-27T23:59:48", "event": "mixdown", "master_lufs": -14.1, "clear": {"words": 121, "covered": 3, "worst_db": 5.8, "now_db": 7.0}, "far": [], "echo": ["hall", "small"]}
+{"ts": "2026-12-28T00:02:23", "event": "qa", "passed": true, "problems": [], "warnings": ["movimiento: cortes secos = 16 (objetivo <= 12)", "color: quemado % 43 (bien: 0–24) de 0.0 a 2.5 s", "color: quemado % 46 (bien: 0–24) de 3.5 a 6.5 s", "color: quemado % 51 (bien: 0–24) de 12.5 a 15.0 s", "color: quemado % 41 (bien: 0–24) de 21.5 a 23.0 s", "color: quemado % 52 (bien: 0–24) de 39.5 a 41.5 s", "color: quemado % 40 (bien: 0–24) de 43.0 a 45.5 s", "color: color 8 (bien: 12–99) de 3.5 a 5.5 s", "color: sombras grises de 33.5 a 35.0 s", "ensayo: el letrero «CONDITIONS» se corta por el borde (14 %) en 29.2 s «Everybody»"], "motion": {"any_moving_pct": 98.1, "local_moving_pct": 97.5, "dead_pct": 1.9, "longest_dead_s": 0.23, "moving_area_pct": 14.1, "composition_change_s": 1.75, "hard_cuts": 16}, "color": {"claridad": 67.2, "contraste": 23.5, "negro %": 1.7, "quemado %": 6.6, "color": 25.5, "sombra": 15.9}, "duration_s": 45.6, "lufs": -14.1, "size_mb": 36.9, "flashes": [], "redrawn": []}

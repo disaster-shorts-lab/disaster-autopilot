@@ -1,9 +1,9 @@
 {
  "camera": {
   "frames": 1368,
-  "still_pct": 8.5,
-  "longest_still_s": 1.83,
-  "longest_still_at": 1081,
+  "still_pct": 1.2,
+  "longest_still_s": 0.33,
+  "longest_still_at": 183,
   "jumps": [],
   "rolls": [],
   "lens": [],
@@ -13,5 +13,15 @@
  "faces": [],
  "pops": [],
  "unseen": [],
- "warnings": []
+ "texts": [
+  [
+   876,
+   "CONDITIONS",
+   14,
+   0.8
+  ]
+ ],
+ "warnings": [
+  "ensayo: el letrero «CONDITIONS» se corta por el borde (14 %) en 29.2 s «Everybody»"
+ ]
 }
