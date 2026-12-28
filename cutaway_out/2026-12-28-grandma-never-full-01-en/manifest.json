@@ -87,33 +87,31 @@
   "qa": {
     "passed": true,
     "problems": [],
-    "warnings": [
-      "movimiento: cortes secos = 13 (objetivo <= 12)"
-    ],
+    "warnings": [],
     "motion": {
-      "any_moving_pct": 94.0,
-      "local_moving_pct": 93.2,
-      "dead_pct": 6.0,
+      "any_moving_pct": 97.4,
+      "local_moving_pct": 97.2,
+      "dead_pct": 2.6,
       "longest_dead_s": 0.43,
-      "moving_area_pct": 11.6,
-      "composition_change_s": 2.16,
-      "hard_cuts": 13
+      "moving_area_pct": 16.0,
+      "composition_change_s": 1.84,
+      "hard_cuts": 12
     },
     "color": {
       "claridad": 63.0,
-      "contraste": 19.8,
-      "negro %": 0.3,
-      "quemado %": 1.1,
-      "color": 34.3,
-      "sombra": 25.6
+      "contraste": 20.7,
+      "negro %": 0.5,
+      "quemado %": 1.0,
+      "color": 32.5,
+      "sombra": 29.6
     },
     "duration_s": 62.6,
     "lufs": -14.1,
-    "size_mb": 42.6,
+    "size_mb": 48.4,
     "flashes": [],
     "redrawn": []
   },
-  "commit": "a5c320dbec2a7acf55f17300be94c7c1170360b2",
+  "commit": "9baae248b373e03b05d03472636166233be856cf",
   "audio_sync": {
     "cuts": 13,
     "on_beat_pct": 53.8,
