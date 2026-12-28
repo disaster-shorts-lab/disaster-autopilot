@@ -487,3 +487,6 @@ vídeo por bueno, repasar la lista entera.
 | 27-12 | En los planos con la cámara a mano, gente con media cara fuera por el borde: 131 veces en 19 vídeos, muchas el protagonista | `Framing.handFaces`: junta a los sueltos, corre y abre el cuadro lo justo, una vez por plano; el ensayo mide ya a esos actores |
 | 27-12 | Letras chupadas en los carteles con texto largo («THE THIRSTY BULL» a la mitad de su ancho) | `Hd.ts` (`leanOf`): se reparte entre estrechar y encoger |
 | 28-12 | En los planos con la cámara a mano nadie se miraba: hablaba la abuela y los bomberos, de frente al público | `EyeLine.ts`: quien habla se lleva las miradas; con el narrador, el protagonista; `glance` escrito manda; `test_miradas_28dic.py` |
+| 28-12 | En los planos con la cámara a mano, los sentados estaban metidos en el sofá hasta la cintura (de 14 a 47 cm) y, al subir el reposapiés, los pies se quedaban debajo | `SitFit.ts`: el mueble baja hasta quien se sienta y las piernas suben con el reposapiés; `test_asientos_28dic.py` |
+| 28-12 | La abuela decía «look at you boys» con la nuca hacia nosotros | `Cheat.saysAt`: quien habla vuelve la cabeza; `test_miradas_28dic.py` |
+| 28-12 | Con los pies en alto, las suelas eran dos ladrillos amarillos | `Shoes.underfoot`: pisada, tacón y almohadillas |
