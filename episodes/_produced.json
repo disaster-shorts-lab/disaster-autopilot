@@ -2911,7 +2911,7 @@
       "pillar": "comedy",
       "style": "infographic",
       "status": "scheduled",
-      "render_run": 52140360704,
+      "render_run": 52188962585,
       "render": {
         "qa": "passed",
         "duration_s": 51.73,
@@ -2923,14 +2923,13 @@
         "mode": "later",
         "networks": [
           "instagram",
-          "tiktok",
-          "youtube"
+          "tiktok"
         ],
-        "youtube_via": "direct",
-        "due_at": "2026-12-28T20:27:39.000Z",
-        "publish_run": 52140360704
+        "youtube_via": null,
+        "due_at": "2026-12-28T20:28:34.000Z",
+        "publish_run": 52188962585
       },
-      "note": "Producción automática (GitHub) 21:30. QA superado (51.73 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (direct)"
+      "note": "Producción automática (GitHub) 21:30. QA superado (51.73 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)"
     },
     {
       "id": "2026-12-28-called-in-sick-01-en",
