@@ -1,0 +1,27 @@
+{
+  "episode_id": "2026-12-29-box-mansion-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b32cbdf61da62bb5d31af4a",
+      "cover_s": 62.8
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b32cbdfbea326270004d70d",
+      "cover_s": 62.8
+    },
+    "youtube": {
+      "ok": true,
+      "via": "direct",
+      "post_id": "HQ-okTwkTe8",
+      "url": "https://youtube.com/shorts/HQ-okTwkTe8",
+      "privacy": "private"
+    }
+  },
+  "due_at": "2026-12-29T20:27:38.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798491100/mayday/episodes/2026-12-29-box-mansion-01-en/6c0b449617fc92473a3a.mp4"
+}
