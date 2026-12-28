@@ -73,32 +73,32 @@
     "passed": true,
     "problems": [],
     "warnings": [
-      "movimiento: cortes secos = 15 (objetivo <= 12)"
+      "movimiento: cortes secos = 13 (objetivo <= 12)"
     ],
     "motion": {
-      "any_moving_pct": 96.9,
-      "local_moving_pct": 96.2,
-      "dead_pct": 3.1,
-      "longest_dead_s": 0.37,
-      "moving_area_pct": 11.2,
+      "any_moving_pct": 99.9,
+      "local_moving_pct": 99.8,
+      "dead_pct": 0.1,
+      "longest_dead_s": 0.03,
+      "moving_area_pct": 13.0,
       "composition_change_s": 1.79,
-      "hard_cuts": 15
+      "hard_cuts": 13
     },
     "color": {
-      "claridad": 55.9,
+      "claridad": 55.6,
       "contraste": 18.5,
-      "negro %": 0.8,
-      "quemado %": 0.6,
-      "color": 38.6,
-      "sombra": 12.1
+      "negro %": 1.1,
+      "quemado %": 0.7,
+      "color": 36.6,
+      "sombra": 14.2
     },
     "duration_s": 51.83,
     "lufs": -14.1,
-    "size_mb": 38.4,
+    "size_mb": 42.5,
     "flashes": [],
     "redrawn": []
   },
-  "commit": "a5c320dbec2a7acf55f17300be94c7c1170360b2",
+  "commit": "9baae248b373e03b05d03472636166233be856cf",
   "audio_sync": {
     "cuts": 10,
     "on_beat_pct": 70.0,
