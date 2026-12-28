@@ -2806,7 +2806,7 @@
       "pillar": "comedy",
       "style": "infographic",
       "status": "scheduled",
-      "render_run": 52132543566,
+      "render_run": 52188952271,
       "render": {
         "qa": "passed",
         "duration_s": 45.6,
@@ -2820,10 +2820,10 @@
           "instagram"
         ],
         "youtube_via": null,
-        "due_at": "2026-12-28T12:58:12.000Z",
-        "publish_run": 52132543566
+        "due_at": "2026-12-28T12:58:11.000Z",
+        "publish_run": 52188952271
       },
-      "note": "Producción automática (GitHub) 14:00. QA superado (45.6 s, -14.2 LUFS); redes: instagram ok (buffer)",
+      "note": "Producción automática (GitHub) 14:00. QA superado (45.6 s, -14.1 LUFS); redes: instagram ok (buffer)",
       "lane": "test",
       "prueba": true
     },
@@ -2858,7 +2858,7 @@
       "pillar": "comedy",
       "style": "infographic",
       "status": "scheduled",
-      "render_run": 52132560061,
+      "render_run": 52188956919,
       "render": {
         "qa": "passed",
         "duration_s": 62.6,
@@ -2873,8 +2873,8 @@
           "tiktok"
         ],
         "youtube_via": null,
-        "due_at": "2026-12-28T16:57:38.000Z",
-        "publish_run": 52132560061
+        "due_at": "2026-12-28T16:57:53.000Z",
+        "publish_run": 52188956919
       },
       "note": "Producción automática (GitHub) 18:00. QA superado (62.6 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
       "lane": "test",
@@ -2911,7 +2911,7 @@
       "pillar": "comedy",
       "style": "infographic",
       "status": "scheduled",
-      "render_run": 52140360704,
+      "render_run": 52188962585,
       "render": {
         "qa": "passed",
         "duration_s": 51.73,
@@ -2923,21 +2923,20 @@
         "mode": "later",
         "networks": [
           "instagram",
-          "tiktok",
-          "youtube"
+          "tiktok"
         ],
-        "youtube_via": "direct",
-        "due_at": "2026-12-28T20:27:39.000Z",
-        "publish_run": 52140360704
+        "youtube_via": null,
+        "due_at": "2026-12-28T20:28:34.000Z",
+        "publish_run": 52188962585
       },
-      "note": "Producción automática (GitHub) 21:30. QA superado (51.73 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (direct)"
+      "note": "Producción automática (GitHub) 21:30. QA superado (51.73 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)"
     },
     {
       "id": "2026-12-28-called-in-sick-01-en",
       "pillar": "comedy",
       "style": "infographic",
       "status": "scheduled",
-      "render_run": 52140363465,
+      "render_run": 52188965238,
       "render": {
         "qa": "passed",
         "duration_s": 58.0,
@@ -2949,14 +2948,13 @@
         "mode": "later",
         "networks": [
           "instagram",
-          "tiktok",
-          "youtube"
+          "tiktok"
         ],
-        "youtube_via": "direct",
-        "due_at": "2026-12-28T22:57:59.000Z",
-        "publish_run": 52140363465
+        "youtube_via": null,
+        "due_at": "2026-12-28T22:58:23.000Z",
+        "publish_run": 52188965238
       },
-      "note": "Producción automática (GitHub) 00:00. QA superado (58.0 s, -14.3 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (direct)"
+      "note": "Producción automática (GitHub) 00:00. QA superado (58.0 s, -14.3 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)"
     }
   ],
   "series_pending": []

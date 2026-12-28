@@ -994,3 +994,14 @@ Antes de enseñar una vista previa, tira de 2–3 fotogramas por segundo de TODO
   Si un cartel importa, texto corto o en dos renglones.
 - **El ensayo ya mide a los actores de los planos a mano** (antes solo a los del carril normal): caras cortadas, cuerpos metidos en muebles y bocas tapadas. `node tools/fotos.mjs lista.json salida/` saca de una vez los fotogramas que se le pidan
   de muchos vídeos.
+
+## 39. A quién mira cada uno (28-12-2026; automático en los planos puestos a mano)
+- **Antes** todos los actores de un plano a mano miraban al público, aunque estuvieran hablando entre ellos: la abuela hablaba y los bomberos, de frente. Una serie se entiende por los ojos.
+- **Ahora lo pone solo** (`EyeLine.ts`, dentro de `Cheat.faceAudience`): quien está en el plano y **habla** (`voice`) se lleva las miradas de los demás, cada uno con su retraso; él mira al protagonista (o al más cercano) y, tras una
+  palabra fuerte, al público. Si lo cuenta **el narrador**, los demás miran al protagonista a ratos, cada uno a su compás; él, menos rato, al que tiene cerca. Dos solos se miran entre ellos.
+- **Quien escucha reacciona** a las palabras fuertes del que habla (`reacts`), según su cara: contento, neutro o chulo, asiente; enfadado o con asco, niega; asustado, triste o de piedra, se echa atrás; confundido, ladea la cabeza; aburrido,
+  nada (ese es el chiste). Con tres o más, a cada palabra reacciona la mitad. A la voz del narrador no se le asiente: no está en el plano.
+- **Cuando el otro acaba de hablar, el protagonista mira al público** algo más de un segundo, sin decir nada («¿lo habéis oído?»), y luego vuelve a lo suyo.
+- Van los ojos y, detrás, la cabeza (como mucho 24°, y sin que la cara se aparte más de 38° del público: nunca de perfil), con un parpadeo al volverse. Con una mano en la cara, solo los ojos.
+- **No toca** a quien duerme, lleva `calm`, coge algo (`take`) o está en un gesto que ya mira a otro sitio (leer, escribir, taparse la cara, besar, rezar, esconderse…: lista `AWAY`).
+- **Manda lo escrito:** `glance` en el actor (o en un paso de su `seq`): un lado (`left`, `right`, `up`, `down`, `cam`) o **el nombre de otro del plano** (`"glance": "grandma"`), y le mira a él todo el rato. Para que alguien se lleve las miradas basta con que tenga su `voice` puesta: un personaje que habla sin `voice` no la mueve nadie.
