@@ -34,6 +34,7 @@ env:
 permissions:
   contents: write
   issues: write
+  actions: read   # lo pide el render para repartir las máquinas
 
 jobs:
   check:
