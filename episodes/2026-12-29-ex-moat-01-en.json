@@ -654,7 +654,8 @@
       "title": true
      }
     ]
-   }
+   },
+   "pause_before": 0.8
   }
  ],
  "characters": [],

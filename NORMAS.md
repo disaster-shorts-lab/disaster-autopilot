@@ -1018,3 +1018,12 @@ Antes de enseñar una vista previa, tira de 2–3 fotogramas por segundo de TODO
   grande (una cabina, un vagón) lleva los asientos en su grupo con `userData.asientos = true`; la que tenga reposapiés que sale, `userData.footrest = () => 0–1`.
 - **Suelas:** con las piernas estiradas se ve la planta: pisada y tacón más oscuros en los zapatos, almohadillas en las patas del mapache.
 - Mirarlo: `ENSAYO_MODO=mano node tools/ensayo.mjs <props> <salida>` mide también los cuerpos dentro de los muebles de estos planos.
+
+## 40. Un solo sitio que crece y la cámara como un dron (28-12-2026, recreación de la zanja contra la ex)
+- **`"via": [[cuándo, {x, y, z, ry, pitch, d}]…]` en `plano`**: la cámara pasa por esos puntos sin pararse; lo que no se escribe se queda como estaba. Los tiempos, segundos o palabras (`"m1+0.6"`).
+- **`moat_home`** (`Pieces24.ts`) es la casa entera con su barrio. Todo va por claves de 0 a 1: `dig`, `fill`, `lv`, `mud`, `conc`, `bridge`, `ang`, `gate`, `wall`, `spikes`, `towers` y `hot` (lo que se enciende en el recuento). Suena solo mientras crece.
+- **`cam_word`**: cartel pegado a la cámara para la palabra que cambia la historia (MOAT, CASTLE). Va después de `plano` en el sitio y como mucho cuatro por vídeo. Lleva chapa maciza: las letras sueltas salían cruzadas por las líneas de lo que hay detrás.
+- **`moat_gator`** (nada por el foso), **`gator_crate`**, **`row_boat`**.
+- El sitio lleva `"fore": false`: si no, el camino de losas del jardín flota encima del agua. Con dos en lados opuestos del foso, cámara de lado (`ry` 0,6–0,9) y a 9–12 m: caben los dos y se les ve la cara.
+- Lo que se descubre al final necesita aire: `"pause_before"` en la escena siguiente.
+- **Vídeo de referencia de Luis = la misma historia** con nuestros personajes y dibujo, en inglés y con frases nuestras (28-12, Luis: «quiero lo mismo, con nuestro estilo»); no se le propone otra.
