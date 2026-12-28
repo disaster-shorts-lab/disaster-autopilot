@@ -1,0 +1,27 @@
+{
+  "episode_id": "2026-12-28-ex-moat-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b3249535e47106afe68120e",
+      "cover_s": 57.43
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b324953c46d260cfc46ab5b",
+      "cover_s": 57.43
+    },
+    "youtube": {
+      "ok": true,
+      "via": "direct",
+      "post_id": "j5DUW3gAFTk",
+      "url": "https://youtube.com/shorts/j5DUW3gAFTk",
+      "privacy": "private"
+    }
+  },
+  "due_at": "2026-12-28T17:57:37.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798457680/mayday/episodes/2026-12-28-ex-moat-01-en/03636d9652ab56f88132.mp4"
+}
