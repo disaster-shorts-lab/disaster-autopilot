@@ -51,6 +51,7 @@ import * as PM21 from "./Pieces21";
 import * as PM22 from "./Pieces22";
 import * as PM23 from "./Pieces23";
 import * as PM24 from "./Pieces24";
+import * as PM25 from "./Pieces25";
 import { stunt } from "./Stunts";
 import { menuBoard, menuFor, menuSize } from "./Boards";
 import { streetLife } from "./StreetLife";
@@ -2177,6 +2178,10 @@ export const PROPS: Record<string, PropFn> = {
   gator_crate(A, k, x, z, ry, o) { PM24.gatorCrate(k, own(k, x, z, ry, o), o); void A; },
   mixer(A, k, x, z, ry, o) { PM24.mixer(k, own(k, x, z, ry, o), o); void A; },
   wake(A, k, x, z, ry, o) { PM24.wake(k, own(k, 0, 0, 0, {}), o); void A; void x; void z; void ry; },
+  card_home(A, k, x, z, ry, o) { PM25.cardHome(k, own(k, x, z, ry, o), o); void A; },
+  box_street(A, k, x, z, ry, o) { const g = k.group(x, 0, z); g.rotation.y = ry; g.userData.decor = true; g.userData.air = true; PM25.boxStreet(k, g, o); void A; },
+  rat(A, k, x, z, ry, o) { PM25.rat(k, own(k, x, z, ry, o), o); void A; },
+  flute_cut(A, k, x, z, ry, o) { PM25.fluteCut(k, own(k, x, z, ry, o), o); void A; },
   cam_word(A, k, x, z, ry, o) { PM24.camWord(k, own(k, 0, 0, 0, {}), o); void A; void x; void z; void ry; },
   news_bar(A, k, x, z, ry, o) { PM22.newsBar(k, own(k, x, z, ry, o), nums(o)); void A; },
   hover_foot(A, k, x, z, ry, o) { PM21.hoverFoot(k, own(k, x, z, ry, o), { look: A.heroLook(), ...nums(o) }); },

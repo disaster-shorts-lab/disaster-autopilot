@@ -127515,6 +127515,2752 @@
      }
     ]
    ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#d5d6da",
+   "floor": "#d5d6da",
+   "sky": [
+    "#5fb2ee",
+    "#dff0ff"
+   ],
+   "horizon": "#dff0ff",
+   "walls": false,
+   "fore": false,
+   "name": "xbrent",
+   "desc": "a downtown sidewalk in front of closed shops: he holds a giant fridge box over his head, his landlord walks next to him pointing at a paper, then he drops the box on the sidewalk",
+   "props": [
+    [
+     "plano",
+     -2.3,
+     0.6,
+     0.12,
+     {
+      "focus": true,
+      "y": 1.75,
+      "pitch": 0.05,
+      "d": 10.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 10.0
+        }
+       ],
+       [
+        "m1",
+        {
+         "x": -2.5,
+         "y": 0.9,
+         "z": 0.2,
+         "d": 9.0,
+         "ry": -0.05,
+         "pitch": 0.12
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "box_street",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "card_home",
+     0,
+     0,
+     0,
+     {
+      "stand": [
+       [
+        "m0+.55",
+        1
+       ],
+       [
+        "m1",
+        0
+       ]
+      ],
+      "lift": [
+       [
+        "m0+.45",
+        1.86
+       ],
+       [
+        "m1",
+        0
+       ]
+      ],
+      "bz": [
+       [
+        "m0+.6",
+        1.3
+       ],
+       [
+        "m1",
+        0
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -2.94,
+     0.55,
+     0.15,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "sad"
+       },
+       {
+        "t": "m1-.1",
+        "pose": "flex",
+        "mood": "smug"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -1.45,
+     0.95,
+     -0.15,
+     {
+      "who": "boss",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "angry",
+        "prop": "notepad"
+       },
+       {
+        "t": "m0+.4",
+        "pose": "walk",
+        "mood": "smug",
+        "to": [
+         3.4,
+         1.3
+        ],
+        "T": 2.4,
+        "ry": 1.4
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#d5d6da",
+   "floor": "#d5d6da",
+   "sky": [
+    "#5fb2ee",
+    "#dff0ff"
+   ],
+   "horizon": "#dff0ff",
+   "walls": false,
+   "fore": false,
+   "name": "xbbed",
+   "desc": "close-up of the box lying on the sidewalk: his head pops out of the open end, very happy, with a striped pillow",
+   "props": [
+    [
+     "plano",
+     -3.7,
+     -0.4,
+     -0.75,
+     {
+      "focus": true,
+      "y": 0.55,
+      "pitch": 0.1,
+      "d": 5.4,
+      "depth": 90,
+      "via": [
+       [
+        1.2,
+        {
+         "d": 4.6
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "box_street",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "card_home",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -3.15,
+     -0.7,
+     -1.0,
+     {
+      "who": "hero",
+      "keep": true,
+      "y": -0.86,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "happy"
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#d5d6da",
+   "floor": "#d5d6da",
+   "sky": [
+    "#5fb2ee",
+    "#dff0ff"
+   ],
+   "horizon": "#dff0ff",
+   "walls": false,
+   "fore": false,
+   "name": "xbcold",
+   "desc": "the same box at night: his face sticks out, awake and shivering, white breath comes out of his mouth, a rat walks up and steals the pillow",
+   "props": [
+    [
+     "plano",
+     -3.7,
+     -0.4,
+     -0.75,
+     {
+      "focus": true,
+      "y": 0.55,
+      "pitch": 0.1,
+      "d": 4.9,
+      "depth": 90,
+      "via": [
+       [
+        "m1",
+        {
+         "d": 5.0,
+         "x": -3.9,
+         "y": 0.45
+        }
+       ],
+       [
+        "m1+.9",
+        {
+         "d": 4.5
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "box_street",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "card_home",
+     0,
+     0,
+     0,
+     {
+      "pillow": [
+       [
+        "m1+1.0",
+        1
+       ],
+       [
+        "m1+1.02",
+        0
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -3.15,
+     -0.7,
+     -1.0,
+     {
+      "who": "hero",
+      "keep": true,
+      "y": -0.86,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "scared"
+       },
+       {
+        "t": "m1+.6",
+        "pose": "stand",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "breath",
+     -3.95,
+     -0.6,
+     -1.2,
+     {
+      "y": 0.5
+     }
+    ],
+    [
+     "rat",
+     0,
+     0,
+     0,
+     {
+      "path": [
+       [
+        0,
+        -5.6,
+        0.9
+       ],
+       [
+        "m1",
+        -5.6,
+        0.9
+       ],
+       [
+        "m1+.8",
+        -3.75,
+        -0.55
+       ],
+       [
+        "m1+1.3",
+        -3.75,
+        -0.55
+       ],
+       [
+        "m1+2.3",
+        -5.6,
+        1.1
+       ]
+      ],
+      "s": 1.0
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#d5d6da",
+   "floor": "#d5d6da",
+   "sky": [
+    "#5fb2ee",
+    "#dff0ff"
+   ],
+   "horizon": "#dff0ff",
+   "walls": false,
+   "fore": false,
+   "name": "xbpal",
+   "desc": "morning: the box jumps up and wooden pallets slide under it, sheets of cardboard go inside one after the other, a cardboard door closes",
+   "props": [
+    [
+     "plano",
+     -2.1,
+     -0.2,
+     -0.5,
+     {
+      "focus": true,
+      "y": 0.8,
+      "pitch": 0.14,
+      "d": 8.4,
+      "depth": 90,
+      "via": [
+       [
+        "m1",
+        {
+         "x": -2.3,
+         "d": 7.6
+        }
+       ],
+       [
+        "m2",
+        {
+         "x": -2.2,
+         "d": 7.4,
+         "ry": -0.4
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "box_street",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "card_home",
+     0,
+     0,
+     0,
+     {
+      "pal": [
+       [
+        "m0-.35",
+        0
+       ],
+       [
+        "m0+.05",
+        1
+       ]
+      ],
+      "lin": [
+       [
+        "m1-.2",
+        0
+       ],
+       [
+        "m1+.5",
+        1
+       ]
+      ],
+      "door": [
+       [
+        "m2-.15",
+        0
+       ],
+       [
+        "m2+.25",
+        1
+       ]
+      ],
+      "win": [
+       [
+        "m2+.1",
+        0
+       ],
+       [
+        "m2+.4",
+        1
+       ]
+      ],
+      "lift": [
+       [
+        "m0-.4",
+        0
+       ],
+       [
+        "m0-.2",
+        0.35
+       ],
+       [
+        "m0+.1",
+        0
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -1.35,
+     0.75,
+     -0.5,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "work",
+        "mood": "angry"
+       },
+       {
+        "t": "m1",
+        "pose": "shove",
+        "mood": "happy",
+        "prop": "moving_box"
+       },
+       {
+        "t": "m2",
+        "pose": "thumbs_up",
+        "mood": "smug"
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#d5d6da",
+   "floor": "#d5d6da",
+   "sky": [
+    "#5fb2ee",
+    "#dff0ff"
+   ],
+   "horizon": "#dff0ff",
+   "walls": false,
+   "fore": false,
+   "name": "xbcoat",
+   "desc": "close-up of the open end of the box: his head sticks out, warm and happy, and the rat sleeps next to him",
+   "props": [
+    [
+     "plano",
+     -3.6,
+     -0.35,
+     -0.72,
+     {
+      "focus": true,
+      "y": 0.6,
+      "pitch": 0.1,
+      "d": 5.0,
+      "depth": 90,
+      "via": [
+       [
+        1.0,
+        {
+         "d": 4.4
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "box_street",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "card_home",
+     0,
+     0,
+     0,
+     {
+      "pal": 1,
+      "lin": 1,
+      "pillow": 1
+     }
+    ],
+    [
+     "actor",
+     -3.15,
+     -0.7,
+     -1.0,
+     {
+      "who": "hero",
+      "keep": true,
+      "y": -0.74,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "rat",
+     0,
+     0,
+     0,
+     {
+      "path": [
+       [
+        0,
+        -3.72,
+        -0.28
+       ]
+      ],
+      "sleep": 1,
+      "s": 1.0,
+      "face": -1.2
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#d5d6da",
+   "floor": "#d5d6da",
+   "sky": [
+    "#5fb2ee",
+    "#dff0ff"
+   ],
+   "horizon": "#dff0ff",
+   "walls": false,
+   "fore": false,
+   "name": "xbrain",
+   "desc": "it rains hard: the box gets dark and wet and sinks slowly in the middle, he sits next to it soaked",
+   "props": [
+    [
+     "plano",
+     -2.0,
+     -0.1,
+     -0.25,
+     {
+      "focus": true,
+      "y": 0.8,
+      "pitch": 0.12,
+      "d": 8.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 7.6
+        }
+       ],
+       [
+        "m1",
+        {
+         "d": 6.6,
+         "y": 0.65
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "box_street",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "card_home",
+     0,
+     0,
+     0,
+     {
+      "pal": 1,
+      "lin": 1,
+      "door": 1,
+      "win": 1,
+      "mush": [
+       [
+        "m0+.2",
+        0
+       ],
+       [
+        "m1+.3",
+        1
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.85,
+     0.55,
+     -0.3,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "look",
+        "mood": "confused"
+       },
+       {
+        "t": "m1-.3",
+        "pose": "facepalm",
+        "mood": "sad"
+       }
+      ]
+     }
+    ],
+    [
+     "rat",
+     0,
+     0,
+     0,
+     {
+      "path": [
+       [
+        0,
+        -3.9,
+        0.6
+       ],
+       [
+        "m0+.6",
+        -3.9,
+        0.6
+       ],
+       [
+        "m0+1.5",
+        -6.4,
+        1.3
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#d5d6da",
+   "floor": "#d5d6da",
+   "sky": [
+    "#5fb2ee",
+    "#dff0ff"
+   ],
+   "horizon": "#dff0ff",
+   "walls": false,
+   "fore": false,
+   "name": "xbtarp",
+   "desc": "in the rain: he throws a blue tarp over the box and it covers the roof, then a striped little awning on two sticks pops up over the door",
+   "props": [
+    [
+     "plano",
+     -2.0,
+     -0.1,
+     -0.25,
+     {
+      "focus": true,
+      "y": 1.0,
+      "pitch": 0.12,
+      "d": 8.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 7.6
+        }
+       ],
+       [
+        "m1",
+        {
+         "x": -2.9,
+         "y": 0.8,
+         "d": 6.4,
+         "ry": -0.5
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "box_street",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "card_home",
+     0,
+     0,
+     0,
+     {
+      "pal": 1,
+      "lin": 1,
+      "door": 1,
+      "win": 1,
+      "mush": [
+       [
+        "m0",
+        0.8
+       ],
+       [
+        "m0+.5",
+        0
+       ]
+      ],
+      "tarp": [
+       [
+        "m0-.1",
+        0.01
+       ],
+       [
+        "m0+.6",
+        1
+       ]
+      ],
+      "awn": [
+       [
+        "m1-.1",
+        0
+       ],
+       [
+        "m1+.3",
+        1
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.85,
+     0.6,
+     -0.5,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "throw",
+        "mood": "angry"
+       },
+       {
+        "t": "m1-.6",
+        "pose": "work",
+        "mood": "happy",
+        "prop": "duct_tape",
+        "to": [
+         -3.0,
+         0.75
+        ],
+        "T": 0.5,
+        "ry": -0.4
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#d5d6da",
+   "floor": "#d5d6da",
+   "sky": [
+    "#5fb2ee",
+    "#dff0ff"
+   ],
+   "horizon": "#dff0ff",
+   "walls": false,
+   "fore": false,
+   "name": "xbawn",
+   "desc": "he poses next to his striped awning like a rich man with a cocktail, the rat sits under it",
+   "props": [
+    [
+     "plano",
+     -3.5,
+     0.2,
+     -0.5,
+     {
+      "focus": true,
+      "y": 0.95,
+      "pitch": 0.08,
+      "d": 6.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.6
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "box_street",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "card_home",
+     0,
+     0,
+     0,
+     {
+      "pal": 1,
+      "lin": 1,
+      "door": 1,
+      "win": 1,
+      "tarp": 1,
+      "awn": 1
+     }
+    ],
+    [
+     "cam_word",
+     0,
+     0,
+     0,
+     {
+      "text": "AWNING",
+      "at": "m0",
+      "dur": 1.5,
+      "s": 0.8
+     }
+    ],
+    [
+     "actor",
+     -2.75,
+     0.75,
+     -0.35,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "smug"
+       },
+       {
+        "t": "m0-.3",
+        "pose": "drink",
+        "mood": "smug",
+        "prop": "cocktail"
+       }
+      ]
+     }
+    ],
+    [
+     "rat",
+     0,
+     0,
+     0,
+     {
+      "path": [
+       [
+        0,
+        -4.05,
+        -0.3
+       ]
+      ],
+      "s": 1.05,
+      "face": 0.2
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#d5d6da",
+   "floor": "#d5d6da",
+   "sky": [
+    "#5fb2ee",
+    "#dff0ff"
+   ],
+   "horizon": "#dff0ff",
+   "walls": false,
+   "fore": false,
+   "name": "xbstand",
+   "desc": "he bursts up through the roof of the box, his head and arms out, he does not fit",
+   "props": [
+    [
+     "plano",
+     -2.5,
+     -0.5,
+     -0.2,
+     {
+      "focus": true,
+      "y": 1.1,
+      "pitch": 0.06,
+      "d": 6.2,
+      "depth": 90,
+      "via": [
+       [
+        1.0,
+        {
+         "d": 5.6
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "box_street",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "card_home",
+     0,
+     0,
+     0,
+     {
+      "pal": 1,
+      "lin": 1,
+      "door": 1,
+      "win": 1,
+      "awn": 1
+     }
+    ],
+    [
+     "actor",
+     -2.4,
+     -0.75,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "y": 0.2,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "shrug",
+        "mood": "angry"
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#d5d6da",
+   "floor": "#d5d6da",
+   "sky": [
+    "#5fb2ee",
+    "#dff0ff"
+   ],
+   "horizon": "#dff0ff",
+   "walls": false,
+   "fore": false,
+   "name": "xbrooms",
+   "desc": "three tall boxes drop next to the first one, one by one, with the front open: a kitchen, a closet with shirts and boots and a living room with a couch and a TV",
+   "props": [
+    [
+     "plano",
+     -1.2,
+     -0.3,
+     -0.1,
+     {
+      "focus": true,
+      "y": 1.0,
+      "pitch": 0.1,
+      "d": 9.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "x": -0.4,
+         "d": 7.8
+        }
+       ],
+       [
+        "m1",
+        {
+         "x": 0.95,
+         "d": 7.7
+        }
+       ],
+       [
+        "m2",
+        {
+         "x": 2.3,
+         "d": 8.0
+        }
+       ],
+       [
+        "m2+.8",
+        {
+         "x": -0.2,
+         "y": 1.2,
+         "d": 18,
+         "pitch": 0.12
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "box_street",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "card_home",
+     0,
+     0,
+     0,
+     {
+      "pal": 1,
+      "lin": 1,
+      "door": 1,
+      "win": 1,
+      "awn": 1,
+      "tarp": 1,
+      "add": [
+       [
+        "m0-.4",
+        0
+       ],
+       [
+        "m0-.05",
+        1
+       ],
+       [
+        "m1-.4",
+        1
+       ],
+       [
+        "m1-.05",
+        2
+       ],
+       [
+        "m2-.4",
+        2
+       ],
+       [
+        "m2-.05",
+        3
+       ]
+      ],
+      "open": [
+       [
+        "m2+1.0",
+        1
+       ],
+       [
+        "m2+1.4",
+        0
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.7,
+     0.95,
+     -0.1,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "clap",
+        "mood": "happy"
+       },
+       {
+        "t": "m0",
+        "pose": "point",
+        "mood": "happy",
+        "ry": -0.9
+       },
+       {
+        "t": "m1",
+        "pose": "point",
+        "mood": "happy",
+        "to": [
+         1.98,
+         1.0
+        ],
+        "T": 0.5,
+        "ry": -0.6
+       },
+       {
+        "t": "m2",
+        "pose": "point",
+        "mood": "happy",
+        "to": [
+         3.35,
+         0.95
+        ],
+        "T": 0.5,
+        "ry": -0.7
+       },
+       {
+        "t": "m2+.9",
+        "pose": "flex",
+        "mood": "smug",
+        "ry": 0
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#d5d6da",
+   "floor": "#d5d6da",
+   "sky": [
+    "#5fb2ee",
+    "#dff0ff"
+   ],
+   "horizon": "#dff0ff",
+   "walls": false,
+   "fore": false,
+   "name": "xbfold",
+   "desc": "two more boxes land on top for a second floor and the walls of the boxes below bend in the middle and fold down like a lawn chair, he looks at it with his hands on his head",
+   "props": [
+    [
+     "plano",
+     0,
+     -0.3,
+     0.1,
+     {
+      "focus": true,
+      "y": 1.6,
+      "pitch": 0.1,
+      "d": 13.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 12.4
+        }
+       ],
+       [
+        "m0+.7",
+        {
+         "y": 1.1,
+         "d": 10.8,
+         "ry": 0.2
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "box_street",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "card_home",
+     0,
+     0,
+     0,
+     {
+      "pal": 1,
+      "lin": 1,
+      "door": 1,
+      "win": 1,
+      "awn": 1,
+      "add": 3,
+      "try2": [
+       [
+        0.05,
+        0
+       ],
+       [
+        "m0-.2",
+        1
+       ]
+      ],
+      "fold": [
+       [
+        "m0-.1",
+        0
+       ],
+       [
+        "m0+.55",
+        1
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     3.35,
+     0.8,
+     -0.35,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy"
+       },
+       {
+        "t": "m0",
+        "pose": "recoil",
+        "mood": "shock"
+       },
+       {
+        "t": "m0+.8",
+        "pose": "facepalm",
+        "mood": "sad"
+       }
+      ]
+     }
+    ],
+    [
+     "rat",
+     0,
+     0,
+     0,
+     {
+      "path": [
+       [
+        0,
+        -4.3,
+        0.6
+       ],
+       [
+        "m0+.2",
+        -4.3,
+        0.6
+       ],
+       [
+        "m0+1.2",
+        -6.8,
+        1.3
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#d5d6da",
+   "floor": "#d5d6da",
+   "sky": [
+    "#5fb2ee",
+    "#dff0ff"
+   ],
+   "horizon": "#dff0ff",
+   "walls": false,
+   "fore": false,
+   "name": "xbturn",
+   "desc": "close-up of a big sheet of cardboard with a hole torn in it: the little waves inside lie flat, he turns the sheet and now the waves stand up like columns and light up in gold",
+   "props": [
+    [
+     "plano",
+     0.7,
+     1.2,
+     0.1,
+     {
+      "focus": true,
+      "y": 1.1,
+      "pitch": 0.03,
+      "d": 7.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 7.0,
+         "x": 0.65,
+         "y": 1.05
+        }
+       ],
+       [
+        "m1",
+        {
+         "d": 6.6
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "box_street",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "flute_cut",
+     0.0,
+     1.0,
+     0.1,
+     {
+      "turn": [
+       [
+        "m0-1.2",
+        0
+       ],
+       [
+        "m0-.6",
+        1
+       ]
+      ],
+      "gold": [
+       [
+        "m0",
+        0
+       ],
+       [
+        "m0+.3",
+        1
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     1.5,
+     1.25,
+     -0.4,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "work",
+        "mood": "happy"
+       },
+       {
+        "t": "m0",
+        "pose": "point",
+        "mood": "smug",
+        "ry": -0.7
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#d5d6da",
+   "floor": "#d5d6da",
+   "sky": [
+    "#5fb2ee",
+    "#dff0ff"
+   ],
+   "horizon": "#dff0ff",
+   "walls": false,
+   "fore": false,
+   "name": "xbwash",
+   "desc": "a white washing machine drops on top of the cardboard sheet and it does not bend at all, he crosses his arms, proud",
+   "props": [
+    [
+     "plano",
+     0.6,
+     1.0,
+     0.12,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.02,
+      "d": 7.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 8.2,
+         "y": 1.6
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "box_street",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "flute_cut",
+     0.0,
+     1.0,
+     0.1,
+     {
+      "turn": 1,
+      "gold": 1,
+      "load": [
+       [
+        "m0-.35",
+        0.02
+       ],
+       [
+        "m0",
+        1
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     1.6,
+     1.2,
+     -0.35,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "smug"
+       },
+       {
+        "t": "m0+.1",
+        "pose": "cross_arms",
+        "mood": "smug"
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#d5d6da",
+   "floor": "#d5d6da",
+   "sky": [
+    "#5fb2ee",
+    "#dff0ff"
+   ],
+   "horizon": "#dff0ff",
+   "walls": false,
+   "fore": false,
+   "name": "xbwind",
+   "desc": "strong wind: the boxes shake from side to side, then every new floor lands smaller than the one below, like a cake, and he ties a rope from the house to the tree",
+   "props": [
+    [
+     "plano",
+     1.9,
+     -0.3,
+     0.1,
+     {
+      "focus": true,
+      "y": 1.6,
+      "pitch": 0.1,
+      "d": 15.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 17,
+         "y": 2.4,
+         "x": 1.7
+        }
+       ],
+       [
+        "m1",
+        {
+         "d": 20,
+         "y": 3.4,
+         "x": 1.5,
+         "ry": 0.2
+        }
+       ],
+       [
+        "m1+.7",
+        {
+         "d": 21,
+         "y": 3.6,
+         "ry": 0.28
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "box_street",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "card_home",
+     0,
+     0,
+     0,
+     {
+      "pal": 1,
+      "lin": 1,
+      "door": 1,
+      "win": 1,
+      "awn": 1,
+      "add": 3,
+      "win_": 0,
+      "sway": [
+       [
+        "m1+.3",
+        1
+       ],
+       [
+        "m1+.7",
+        0.05
+       ]
+      ],
+      "floors": [
+       [
+        "m0-.35",
+        0
+       ],
+       [
+        "m0+1.3",
+        4
+       ]
+      ],
+      "rope": [
+       [
+        "m1-.2",
+        0
+       ],
+       [
+        "m1+.3",
+        1
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     3.6,
+     0.9,
+     -0.2,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "panic",
+        "mood": "scared"
+       },
+       {
+        "t": "m0",
+        "pose": "point",
+        "mood": "angry",
+        "ry": -0.5
+       },
+       {
+        "t": "m1-.6",
+        "pose": "pull",
+        "mood": "angry",
+        "to": [
+         4.5,
+         0.7
+        ],
+        "T": 0.4,
+        "ry": -1.1
+       },
+       {
+        "t": "m1+.4",
+        "pose": "cheer",
+        "mood": "happy",
+        "ry": 0
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#d5d6da",
+   "floor": "#d5d6da",
+   "sky": [
+    "#5fb2ee",
+    "#dff0ff"
+   ],
+   "horizon": "#dff0ff",
+   "walls": false,
+   "fore": false,
+   "name": "xboven",
+   "desc": "the box tower under a hard yellow sun: he lies inside an open room on the second floor, melting and sweating",
+   "props": [
+    [
+     "plano",
+     0.3,
+     0,
+     0.1,
+     {
+      "focus": true,
+      "y": 2.7,
+      "pitch": 0.03,
+      "d": 8.6,
+      "depth": 90,
+      "via": [
+       [
+        1.0,
+        {
+         "d": 7.6
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "box_street",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "card_home",
+     0,
+     0,
+     0,
+     {
+      "pal": 1,
+      "lin": 1,
+      "door": 1,
+      "win": 1,
+      "awn": 1,
+      "add": 3,
+      "floors": 4,
+      "rope": 1,
+      "open": 1
+     }
+    ],
+    [
+     "actor",
+     -0.1,
+     -0.55,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "y": 2.1,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "sad"
+       }
+      ]
+     }
+    ],
+    [
+     "rat",
+     0,
+     0,
+     0,
+     {
+      "path": [
+       [
+        0,
+        1.4,
+        -0.5,
+        2.1
+       ]
+      ],
+      "sleep": 0,
+      "face": 0
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#d5d6da",
+   "floor": "#d5d6da",
+   "sky": [
+    "#5fb2ee",
+    "#dff0ff"
+   ],
+   "horizon": "#dff0ff",
+   "walls": false,
+   "fore": false,
+   "name": "xbchim",
+   "desc": "a tall skinny box lands on top of the tower, then all the fronts open and blue arrows go in through the door and red arrows go up and out of the tall box",
+   "props": [
+    [
+     "plano",
+     0.2,
+     0,
+     0.1,
+     {
+      "focus": true,
+      "y": 6.4,
+      "pitch": 0.0,
+      "d": 10.5,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 10.0
+        }
+       ],
+       [
+        "m1-.1",
+        {
+         "y": 4.1,
+         "d": 23,
+         "ry": 0,
+         "pitch": 0.04
+        }
+       ],
+       [
+        "m2",
+        {
+         "y": 3.9,
+         "d": 22,
+         "ry": -0.12
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "box_street",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "card_home",
+     0,
+     0,
+     0,
+     {
+      "pal": 1,
+      "lin": 1,
+      "door": 1,
+      "win": 1,
+      "awn": 1,
+      "add": 3,
+      "floors": 4,
+      "rope": 1,
+      "chim": [
+       [
+        "m0-.3",
+        0
+       ],
+       [
+        "m0+.1",
+        1
+       ]
+      ],
+      "open": [
+       [
+        "m1-.5",
+        0
+       ],
+       [
+        "m1-.1",
+        1
+       ]
+      ],
+      "air": [
+       [
+        "m1-.2",
+        0
+       ],
+       [
+        "m1+.2",
+        1
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -1.0,
+     1.0,
+     0.2,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy"
+       },
+       {
+        "t": "m2",
+        "pose": "stretch",
+        "mood": "happy"
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#d5d6da",
+   "floor": "#d5d6da",
+   "sky": [
+    "#5fb2ee",
+    "#dff0ff"
+   ],
+   "horizon": "#dff0ff",
+   "walls": false,
+   "fore": false,
+   "name": "xbtruck",
+   "desc": "a big green garbage truck rolls down the street towards the cardboard mansion, he sees it and jumps back",
+   "props": [
+    [
+     "plano",
+     1.2,
+     2.0,
+     0.35,
+     {
+      "focus": true,
+      "y": 2.6,
+      "pitch": 0.12,
+      "d": 19,
+      "depth": 90,
+      "via": [
+       [
+        "m0-.3",
+        {
+         "d": 23,
+         "x": 2.6
+        }
+       ],
+       [
+        "m0+.9",
+        {
+         "d": 21
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "box_street",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "card_home",
+     0,
+     0,
+     0,
+     {
+      "pal": 1,
+      "lin": 1,
+      "door": 1,
+      "win": 1,
+      "awn": 1,
+      "add": 3,
+      "floors": 4,
+      "rope": 1,
+      "chim": 1
+     }
+    ],
+    [
+     "garbage_truck",
+     5.2,
+     5.4,
+     -1.57,
+     {
+      "near": 0
+     }
+    ],
+    [
+     "actor",
+     -0.6,
+     1.5,
+     0.7,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "drink",
+        "mood": "happy",
+        "prop": "coffee"
+       },
+       {
+        "t": "m0",
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#d5d6da",
+   "floor": "#d5d6da",
+   "sky": [
+    "#5fb2ee",
+    "#dff0ff"
+   ],
+   "horizon": "#dff0ff",
+   "walls": false,
+   "fore": false,
+   "name": "xbtape",
+   "desc": "close-up: he smiles with a pair of scissors in front of a taped box",
+   "props": [
+    [
+     "plano",
+     0.6,
+     0.6,
+     0.3,
+     {
+      "focus": true,
+      "y": 1.25,
+      "pitch": 0.03,
+      "d": 5.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.8
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "box_street",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "card_home",
+     0,
+     0,
+     0,
+     {
+      "pal": 1,
+      "lin": 1,
+      "door": 1,
+      "win": 1,
+      "awn": 1,
+      "add": 3,
+      "floors": 4,
+      "chim": 1
+     }
+    ],
+    [
+     "actor",
+     0.5,
+     0.85,
+     0.3,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hold_up",
+        "mood": "evil",
+        "prop": "scissors"
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#d5d6da",
+   "floor": "#d5d6da",
+   "sky": [
+    "#5fb2ee",
+    "#dff0ff"
+   ],
+   "horizon": "#dff0ff",
+   "walls": false,
+   "fore": false,
+   "name": "xbflat",
+   "desc": "the whole mansion folds down floor by floor until it is a flat stack of cardboard, then he drags it across the street with a rope",
+   "props": [
+    [
+     "plano",
+     0.3,
+     0,
+     0.15,
+     {
+      "focus": true,
+      "y": 3.4,
+      "pitch": 0.1,
+      "d": 20,
+      "depth": 90,
+      "via": [
+       [
+        "m0+.2",
+        {
+         "d": 19
+        }
+       ],
+       [
+        "m1",
+        {
+         "y": 0.8,
+         "z": 2.0,
+         "d": 13,
+         "ry": 0.5,
+         "pitch": 0.3
+        }
+       ],
+       [
+        "m1+1.0",
+        {
+         "z": 6.5,
+         "y": 0.5,
+         "d": 13.5,
+         "ry": 0.75,
+         "pitch": 0.34
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "box_street",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "card_home",
+     0,
+     0,
+     0,
+     {
+      "pal": 1,
+      "lin": 1,
+      "door": 1,
+      "win": 1,
+      "awn": 1,
+      "add": 3,
+      "floors": 4,
+      "chim": 1,
+      "flat": [
+       [
+        "m0-.3",
+        0
+       ],
+       [
+        "m0+.9",
+        1
+       ]
+      ],
+      "dz": [
+       [
+        "m1-.1",
+        0
+       ],
+       [
+        "m1+1.3",
+        9.0
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     1.2,
+     1.0,
+     -0.2,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "work",
+        "mood": "angry",
+        "prop": "scissors"
+       },
+       {
+        "t": "m1-.15",
+        "pose": "pull",
+        "mood": "angry",
+        "to": [
+         1.0,
+         9.9
+        ],
+        "T": 1.45,
+        "ry": 3.0
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#d5d6da",
+   "floor": "#d5d6da",
+   "sky": [
+    "#5fb2ee",
+    "#dff0ff"
+   ],
+   "horizon": "#dff0ff",
+   "walls": false,
+   "fore": false,
+   "name": "xbback",
+   "desc": "sunset: the cardboard mansion is back up, a clothesline with shirts goes across the front and a blue bucket with flowers pops up by the door",
+   "props": [
+    [
+     "plano",
+     0.2,
+     0,
+     -0.25,
+     {
+      "focus": true,
+      "y": 3.6,
+      "pitch": 0.08,
+      "d": 20,
+      "depth": 90,
+      "via": [
+       [
+        "m1",
+        {
+         "y": 3.0,
+         "d": 15
+        }
+       ],
+       [
+        "m2",
+        {
+         "x": -2.7,
+         "y": 1.2,
+         "d": 8.6,
+         "ry": -0.35
+        }
+       ],
+       [
+        "m2+.7",
+        {
+         "d": 8.0
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "box_street",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "card_home",
+     0,
+     0,
+     0,
+     {
+      "pal": 1,
+      "lin": 1,
+      "door": 1,
+      "win": 1,
+      "awn": 1,
+      "add": 3,
+      "floors": [
+       [
+        0,
+        0
+       ],
+       [
+        "m0+.3",
+        4
+       ]
+      ],
+      "chim": [
+       [
+        "m0+.2",
+        0
+       ],
+       [
+        "m0+.5",
+        1
+       ]
+      ],
+      "rope": 1,
+      "line": [
+       [
+        "m1-.2",
+        0
+       ],
+       [
+        "m1+.4",
+        1
+       ]
+      ],
+      "plant": [
+       [
+        "m2-.15",
+        0
+       ],
+       [
+        "m2+.2",
+        1
+       ]
+      ],
+      "lights": [
+       [
+        "m0+.4",
+        0
+       ],
+       [
+        "m0+.6",
+        1
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.9,
+     1.0,
+     0.0,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy"
+       },
+       {
+        "t": "m1-.1",
+        "pose": "walk",
+        "mood": "happy",
+        "to": [
+         -3.1,
+         0.95
+        ],
+        "T": 0.9,
+        "ry": -1.2
+       },
+       {
+        "t": "m2-.2",
+        "pose": "use",
+        "mood": "happy",
+        "prop": "watering_can",
+        "ry": 0.9
+       }
+      ]
+     }
+    ],
+    [
+     "rat",
+     0,
+     0,
+     0,
+     {
+      "path": [
+       [
+        0,
+        -4.3,
+        0.8
+       ]
+      ],
+      "face": 0.5
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#d5d6da",
+   "floor": "#d5d6da",
+   "sky": [
+    "#5fb2ee",
+    "#dff0ff"
+   ],
+   "horizon": "#dff0ff",
+   "walls": false,
+   "fore": false,
+   "name": "xbmans",
+   "desc": "the whole mansion from the front at sunset with golden light, he stands in front of it with a crown, fireworks",
+   "props": [
+    [
+     "plano",
+     0.1,
+     0,
+     0.25,
+     {
+      "focus": true,
+      "y": 3.4,
+      "pitch": 0.06,
+      "d": 21,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 23,
+         "y": 3.7,
+         "ry": 0
+        }
+       ],
+       [
+        "m0+.9",
+        {
+         "d": 20
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "box_street",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "card_home",
+     0,
+     0,
+     0,
+     {
+      "pal": 1,
+      "lin": 1,
+      "door": 1,
+      "win": 1,
+      "awn": 1,
+      "add": 3,
+      "floors": 4,
+      "chim": 1,
+      "rope": 1,
+      "line": 1,
+      "plant": 1,
+      "lights": 1
+     }
+    ],
+    [
+     "cam_word",
+     0,
+     0,
+     0,
+     {
+      "text": "MANSION",
+      "at": "m0",
+      "dur": 1.3,
+      "up": 0.24
+     }
+    ],
+    [
+     "actor",
+     -0.2,
+     1.3,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "hat": "crown",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "bow",
+        "mood": "happy"
+       },
+       {
+        "t": "m0",
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#d5d6da",
+   "floor": "#d5d6da",
+   "sky": [
+    "#5fb2ee",
+    "#dff0ff"
+   ],
+   "horizon": "#dff0ff",
+   "walls": false,
+   "fore": false,
+   "name": "xbland",
+   "desc": "the landlord in a suit stands in front of the cardboard mansion with a notepad and dollar signs in his eyes, he looks at him in shock with the crown on",
+   "props": [
+    [
+     "plano",
+     0.2,
+     1.2,
+     0.15,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 6.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.4
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "box_street",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "card_home",
+     0,
+     0,
+     0,
+     {
+      "pal": 1,
+      "lin": 1,
+      "door": 1,
+      "win": 1,
+      "awn": 1,
+      "add": 3,
+      "floors": 4,
+      "chim": 1,
+      "rope": 1,
+      "line": 1,
+      "plant": 1,
+      "lights": 1
+     }
+    ],
+    [
+     "actor",
+     0.8,
+     1.2,
+     0.2,
+     {
+      "who": "boss",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "clap",
+        "mood": "love",
+        "talk": true
+       },
+       {
+        "t": "m0-.1",
+        "pose": "write",
+        "mood": "evil",
+        "prop": "notepad",
+        "talk": true
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.55,
+     1.1,
+     0.3,
+     {
+      "who": "hero",
+      "keep": true,
+      "hat": "crown",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cross_arms",
+        "mood": "smug"
+       },
+       {
+        "t": "m0",
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#d5d6da",
+   "floor": "#d5d6da",
+   "sky": [
+    "#5fb2ee",
+    "#dff0ff"
+   ],
+   "horizon": "#dff0ff",
+   "walls": false,
+   "fore": false,
+   "name": "xbout",
+   "desc": "the landlord sits on a lawn chair in front of the mansion with a cocktail while he walks away with a fridge box over his head",
+   "props": [
+    [
+     "plano",
+     -1.7,
+     0.9,
+     0.1,
+     {
+      "focus": true,
+      "y": 1.9,
+      "pitch": 0.05,
+      "d": 11.0,
+      "depth": 90,
+      "via": [
+       [
+        1.2,
+        {
+         "d": 10.4
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "box_street",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "card_home",
+     0,
+     0,
+     0,
+     {
+      "pal": 1,
+      "lin": 1,
+      "door": 1,
+      "win": 1,
+      "awn": 1,
+      "add": 3,
+      "floors": 4,
+      "chim": 1,
+      "line": 1,
+      "plant": 1,
+      "lights": 1
+     }
+    ],
+    [
+     "card_home",
+     0,
+     2.0,
+     0,
+     {
+      "stand": 1,
+      "lift": 1.86,
+      "bz": 0,
+      "dx": 0
+     }
+    ],
+    [
+     "actor",
+     -2.94,
+     1.25,
+     -0.1,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "sad"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.6,
+     0.8,
+     0.1,
+     {
+      "who": "boss",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "drink",
+        "mood": "smug",
+        "prop": "cocktail"
+       }
+      ]
+     }
+    ]
+   ]
   }
  ]
 }
