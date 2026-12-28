@@ -2934,13 +2934,14 @@
         "mode": "later",
         "networks": [
           "instagram",
-          "tiktok"
+          "tiktok",
+          "youtube"
         ],
-        "youtube_via": null,
+        "youtube_via": "direct",
         "due_at": "2026-12-28T20:28:34.000Z",
         "publish_run": 52188962585
       },
-      "note": "Producción automática (GitHub) 21:30. QA superado (51.73 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)"
+      "note": "Producción automática (GitHub) 21:30. QA superado (51.73 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer) · 28-12: YouTube, versión nueva https://youtube.com/shorts/et8D-Bxg1OA (la vieja, borrada por Luis)"
     },
     {
       "id": "2026-12-28-called-in-sick-01-en",
