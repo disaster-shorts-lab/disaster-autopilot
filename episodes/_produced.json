@@ -2903,7 +2903,7 @@
         "voice": "gemini-3.8-flash-tts",
         "audio_sync_on_beat_pct": 83.3
       },
-      "scheduled_at": "2026-12-28T19:00+0100",
+      "scheduled_at": "2026-12-29T19:00+0100",
       "published": {
         "mode": "later",
         "networks": [
@@ -2911,10 +2911,10 @@
           "tiktok"
         ],
         "youtube_via": null,
-        "due_at": "2026-12-28T17:57:44.000Z",
+        "due_at": "2026-12-29T17:58:00.000Z",
         "publish_run": 52188959482
       },
-      "note": "Producción automática (GitHub) 19:00. QA superado (62.2 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)"
+      "note": "Producción automática (GitHub) 19:00. QA superado (62.2 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer). 28-12 12:10: movido al 29-12 19:00 (Luis: su hueco para el castillo)"
     },
     {
       "id": "2026-12-28-wrong-car-01-en",
