@@ -128,6 +128,15 @@ def test_borracho_se_tambalea_con_los_pies_en_el_suelo():
 
 
 @needs_node
+def test_el_pasito_no_saca_la_pierna_por_la_falda():
+    """Cada vértice del muslo, por dentro de la tela: la falda se vuelve a colocar después de tambalearse (la madre, 28-12-2026)."""
+    d = _node(BODY + """const q = quien((k) => R.buildFamily3D(k, "mom")); let falda = null; q.e.root.traverse((o) => { if (o.userData.skirt) falda = o; }); const P = V3(), rc = new THREE.Raycaster(), W = (x, y, z) => falda.localToWorld(V3(x, y, z)); let peor = -9, n = 0;
+      for (let i = 0; i < 180; i++) { const t = 1 + i / 30; pon(q, { state: "drunk" }, t); const inv = falda.matrixWorld.clone().invert(); for (const L of q.e.root.userData.legs) for (const v of [0.1, 0.16, 0.22, 0.28]) { P.set(0, -v, 0.064); L.hip.localToWorld(P).applyMatrix4(inv); const a = W(P.x, P.y, 2), b = W(P.x, P.y, 0); rc.set(a, b.sub(a).normalize()); falda.geometry.computeBoundingBox(); const h = rc.intersectObject(falda, false)[0]; if (!h) continue; n++; peor = Math.max(peor, P.z - h.point.clone().applyMatrix4(inv).z); } }
+      console.log(JSON.stringify([+peor.toFixed(3), n]));""", M)
+    assert d[1] > 400 and d[0] < 0.012, d
+
+
+@needs_node
 def test_en_orden_o_salteado_sale_el_mismo_fotograma():
     """Los fotogramas se dibujan sueltos y en varias máquinas: el tambaleo es función del segundo, no de lo que se dibujó antes."""
     d = _node(BODY + """const T = [2.2, 5.1, 3.3, 9.7, 1.4], uno = EARL(), otro = EARL(), a = T.map((t) => { pon(uno, { state: "drunk", hics: true }, t); return cara(uno).toArray(); }); [...T].reverse().forEach((t, i) => pon(otro, { state: "drunk", hics: true }, t)); const b = T.map((t) => { pon(otro, { state: "drunk", hics: true }, t); return cara(otro).toArray(); });

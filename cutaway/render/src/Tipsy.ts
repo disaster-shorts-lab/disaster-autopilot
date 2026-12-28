@@ -245,7 +245,7 @@ export function tipsyBody(q: Rigged, p: Who & { calm?: boolean; pin?: boolean; f
 export function swayIn(c: THREE.PerspectiveCamera, root: THREE.Object3D) {
   const q = root.userData.rig as Rigged | undefined, w = q && SWAY.get(q.torso); if (!q || !w || !root.visible) return; const right = new THREE.Vector3(1, 0, 0).applyQuaternion(c.quaternion), P = new THREE.Vector3(), Q = new THREE.Vector3();
   const out = () => { q.head.updateWorldMatrix(true, false); const s = q.head.getWorldScale(Q).x, u = q.head.localToWorld(P.set(0, 0.26, 0)).clone().project(c).x; return Math.abs(u) + Math.abs(P.addScaledVector(right, 0.47 * s).project(c).x - u); };
-  const a = out(); if (a <= 1) return; q.torso.rotation.z -= w.roll; q.head.rotation.z -= w.tip; const b = out(), keep = b >= a ? 1 : Math.max(0, 1 - (a - 1) / (a - b)); q.torso.rotation.z += w.roll * keep; q.head.rotation.z += w.tip * keep; q.torso.updateWorldMatrix(true, true);
+  const a = out(); if (a <= 1) return; q.torso.rotation.z -= w.roll; q.head.rotation.z -= w.tip; const b = out(), keep = b >= a ? 1 : Math.max(0, 1 - (a - 1) / (a - b)); q.torso.rotation.z += w.roll * keep; q.head.rotation.z += w.tip * keep; (root.userData.redrape as (() => void) | undefined)?.(); q.torso.updateWorldMatrix(true, true);
 }
 
 // ------------------------------------------------------------------ la nariz y las pompas
@@ -258,7 +258,7 @@ export function tipsyPass(root: THREE.Object3D, p: Who & Parameters<typeof tipsy
   const b = buzzOf(p), q = root.userData.rig as Rigged | undefined; let N = NOSE.get(root);
   if (b === "drunk" || N) { if (N === undefined) { let m: THREE.Mesh | null = null; root.traverse((o) => { if (!m && o.userData.nose) m = o as THREE.Mesh; }); const M = m as THREE.Mesh | null; if (M) { const base = M.material as THREE.MeshToonMaterial, red = base.clone(); red.onBeforeCompile = base.onBeforeCompile; red.defines = { ...(base.defines ?? {}) }; red.color.set((M.userData.nose as number) || 0xf0322c); N = { m: M, base, red, s: M.scale.clone() }; } else N = null; NOSE.set(root, N); }
     if (N) { const on = b === "drunk"; N.m.material = on ? N.red : N.base; N.m.scale.copy(N.s).multiplyScalar(on ? 1.1 + 0.05 * hicPop(hicNow(p)) : 1); } }
-  if (q) SWAY.delete(q.torso); if (b && q) tipsyBody(q, p, t, b);
+  if (q) SWAY.delete(q.torso); if (b && q) { tipsyBody(q, p, t, b); (root.userData.redrape as (() => void) | undefined)?.(); }   // y la falda, otra vez sobre las piernas: al dar el pasito asomaba el muslo por la tela
   const u = b === "drunk" ? hicNow(p) : -1; let B = BUB.get(root); if (u < 0 && !B) return;
   if (!B) { let s: THREE.Object3D = root; while (s.parent) s = s.parent; if (!(s as THREE.Scene).isScene) return; B = [0, 1, 2].map(() => { const o = new THREE.Sprite(new THREE.SpriteMaterial({ map: bubbleTex(), depthTest: false, toneMapped: false })); o.visible = false; o.userData.air = true; o.renderOrder = 11; s.add(o); over(s as THREE.Scene, o); return o; }); BUB.set(root, B); }
   const head = q?.head; B.forEach((o, i) => { const v = (u - 0.04 - 0.13 * i) / (0.95 + 0.12 * i); o.visible = !!head && root.visible && u >= 0 && v > 0 && v < 1; if (!o.visible || !head) return;
