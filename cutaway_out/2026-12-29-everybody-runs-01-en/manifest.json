@@ -1,0 +1,141 @@
+{
+  "episode_id": "2026-12-29-everybody-runs-01-en",
+  "title": "What If Everybody Just Started Running?",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.99,
+  "duration_s": 107.23,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 7.6
+    },
+    {
+      "id": "s2",
+      "start_s": 7.6,
+      "seconds": 4.4
+    },
+    {
+      "id": "s3",
+      "start_s": 12.0,
+      "seconds": 5.33
+    },
+    {
+      "id": "s4",
+      "start_s": 17.33,
+      "seconds": 6.17
+    },
+    {
+      "id": "s5",
+      "start_s": 23.5,
+      "seconds": 4.23
+    },
+    {
+      "id": "s6",
+      "start_s": 27.73,
+      "seconds": 8.33
+    },
+    {
+      "id": "s7",
+      "start_s": 36.07,
+      "seconds": 4.8
+    },
+    {
+      "id": "s8",
+      "start_s": 40.87,
+      "seconds": 4.4
+    },
+    {
+      "id": "s9",
+      "start_s": 45.27,
+      "seconds": 8.13
+    },
+    {
+      "id": "s10",
+      "start_s": 53.4,
+      "seconds": 10.37
+    },
+    {
+      "id": "s11",
+      "start_s": 63.77,
+      "seconds": 8.07
+    },
+    {
+      "id": "s12",
+      "start_s": 71.83,
+      "seconds": 4.23
+    },
+    {
+      "id": "s13",
+      "start_s": 76.07,
+      "seconds": 6.6
+    },
+    {
+      "id": "s14",
+      "start_s": 82.67,
+      "seconds": 7.93
+    },
+    {
+      "id": "s15",
+      "start_s": 90.6,
+      "seconds": 9.37
+    },
+    {
+      "id": "s16",
+      "start_s": 99.97,
+      "seconds": 7.27
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 2.5,
+  "qa": {
+    "passed": false,
+    "problems": [
+      "final.mp4 pesa 95 MB (máximo 90): GitHub no lo acepta"
+    ],
+    "warnings": [
+      "movimiento: cortes secos = 20 (objetivo <= 12)",
+      "color: negro % 50 (bien: 0–34) de 67.0 a 69.0 s",
+      "color: negro % 44 (bien: 0–34) de 102.5 a 103.5 s",
+      "ensayo: hero#11, con la cara cortada 0.8 s desde 10.5 s «But he's»",
+      "ensayo: hero#11, con la cara cortada 0.6 s desde 11.4 s «But he's»",
+      "ensayo: el letrero «DONUTS» se corta por el borde (26 %) en 26.6 s «A whole»",
+      "ensayo: el letrero «GO NOWHERE FAST» se corta por el borde (12 %) en 43.8 s «Those»",
+      "ensayo: el letrero «GO NOWHERE FAST» se corta por el borde (11 %) en 42.0 s «They haven't»"
+    ],
+    "motion": {
+      "any_moving_pct": 97.5,
+      "local_moving_pct": 97.5,
+      "dead_pct": 2.5,
+      "longest_dead_s": 0.57,
+      "moving_area_pct": 21.8,
+      "composition_change_s": 2.23,
+      "hard_cuts": 20
+    },
+    "color": {
+      "claridad": 53.0,
+      "contraste": 21.7,
+      "negro %": 1.1,
+      "quemado %": 0.2,
+      "color": 32.6,
+      "sombra": 16.3
+    },
+    "duration_s": 107.23,
+    "lufs": -14.1,
+    "size_mb": 95.2,
+    "flashes": [],
+    "redrawn": []
+  },
+  "commit": "f9211ca581aa0fcd0dd7c9dfa6c3baa475fb0b7c",
+  "audio_sync": {
+    "cuts": 15,
+    "on_beat_pct": 60.0,
+    "median_offset_ms": 53
+  }
+}

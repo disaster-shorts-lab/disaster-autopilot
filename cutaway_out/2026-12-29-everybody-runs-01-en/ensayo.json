@@ -1,0 +1,94 @@
+{
+ "camera": {
+  "frames": 3217,
+  "still_pct": 14.9,
+  "longest_still_s": 2.2,
+  "longest_still_at": 2414,
+  "jumps": [],
+  "rolls": [],
+  "lens": [],
+  "median_px": 1.46
+ },
+ "bodies": [],
+ "faces": [
+  [
+   316,
+   24,
+   "hero#11",
+   "cortada"
+  ],
+  [
+   343,
+   17,
+   "hero#11",
+   "cortada"
+  ],
+  [
+   705,
+   41,
+   "girlfriend#10",
+   "fuera"
+  ],
+  [
+   974,
+   31,
+   "dad#12",
+   "cortada"
+  ],
+  [
+   1508,
+   13,
+   "marcus#11",
+   "cortada"
+  ],
+  [
+   1521,
+   16,
+   "marcus#11",
+   "fuera"
+  ],
+  [
+   1856,
+   11,
+   "hero#10",
+   "cortada"
+  ],
+  [
+   1867,
+   46,
+   "hero#10",
+   "fuera"
+  ]
+ ],
+ "pops": [],
+ "unseen": [],
+ "texts": [
+  [
+   798,
+   "DONUTS",
+   26,
+   0.4
+  ],
+  [
+   1260,
+   "GO NOWHERE FAST",
+   11,
+   1.0
+  ],
+  [
+   1314,
+   "GO NOWHERE FAST",
+   12,
+   1.6
+  ]
+ ],
+ "veils": [],
+ "arms": [],
+ "warnings": [
+  "ensayo: hero#11, con la cara cortada 0.8 s desde 10.5 s «But he's»",
+  "ensayo: hero#11, con la cara cortada 0.6 s desde 11.4 s «But he's»",
+  "ensayo: el letrero «DONUTS» se corta por el borde (26 %) en 26.6 s «A whole»",
+  "ensayo: el letrero «GO NOWHERE FAST» se corta por el borde (12 %) en 43.8 s «Those»",
+  "ensayo: el letrero «GO NOWHERE FAST» se corta por el borde (11 %) en 42.0 s «They haven't»"
+ ]
+}
