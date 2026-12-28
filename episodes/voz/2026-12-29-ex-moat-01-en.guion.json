@@ -1,0 +1,72 @@
+{
+ "episode_id": "2026-12-29-ex-moat-01-en",
+ "title": "What If You Dug A Moat To Stop Your Ex?",
+ "format": "humor",
+ "exp": {
+  "format": "spiral"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "Your ex keeps coming over. So you dig a ditch. All the way around the house."
+  },
+  {
+   "id": "s2",
+   "narration": "You fill it with water. Boom. Now you have a moat."
+  },
+  {
+   "id": "s3",
+   "narration": "But dirt drinks water. By lunch it's mud, and she walks right through it. Miss me?",
+   "says": [
+    {
+     "who": "girlfriend",
+     "text": "Miss me?"
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "narration": "So you pour concrete. Now it holds every single drop. So she swims."
+  },
+  {
+   "id": "s5",
+   "narration": "Fine. You get two alligators. Now nobody can get in. But you can't get out. And the pizza guy is not doing this."
+  },
+  {
+   "id": "s6",
+   "narration": "So you build a bridge. The pizza gets across. So does your ex. Ooh, pepperoni!",
+   "says": [
+    {
+     "who": "girlfriend",
+     "text": "Ooh, pepperoni!"
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "narration": "So you add hinges and two ropes. She gets close, and you pull. Now it's a drawbridge."
+  },
+  {
+   "id": "s8",
+   "narration": "So she buys a boat. So you build a wall. A really tall wall."
+  },
+  {
+   "id": "s9",
+   "narration": "She climbs it. So you add spikes. She lets go. And now the alligators like her more than you."
+  },
+  {
+   "id": "s10",
+   "narration": "Wait. A moat. A drawbridge. A wall. You don't have a house anymore. You have a castle."
+  },
+  {
+   "id": "s11",
+   "narration": "Send this to the friend who'd still open the door. I just want my hoodie!",
+   "says": [
+    {
+     "who": "girlfriend",
+     "text": "I just want my hoodie!"
+    }
+   ]
+  }
+ ]
+}

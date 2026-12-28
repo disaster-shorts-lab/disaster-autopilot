@@ -1,0 +1,735 @@
+{
+ "episode_id": "2026-12-29-box-mansion-01-en",
+ "title": "What If You Moved Into A Fridge Box?",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "comedy",
+ "tune": "carrera",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "karaoke",
+ "auto_gags": false,
+ "auto_hour": false,
+ "experiment": "recreación del vídeo de Luis del 28-12 (la caja del frigorífico que acaba en mansión de cartón), con Earl y en inglés",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "loop",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "comedy",
+  "topic": "us_satire",
+  "title": "what_if",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "Your rent goes up again. So you move into a fridge box. Boom. One bedroom.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xbrent",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "RENT WENT UP",
+      "hi": "AGAIN",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Your",
+      "bg": "toon_xbrent",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "move",
+       "box"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Boom",
+      "bg": "toon_xbbed",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "But by midnight the sidewalk is freezing. And a rat takes the pillow.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xbcold",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "But",
+      "bg": "toon_xbcold",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "freezing",
+       "rat"
+      ],
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "So you put it on a pallet, and line it with more cardboard. Now it holds heat like a giant coat.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xbpal",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So",
+      "bg": "toon_xbpal",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "pallet",
+       "cardboard",
+       "heat"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "like a",
+      "bg": "toon_xbcoat",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "Then it rains. And your house turns into oatmeal.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xbrain",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Then",
+      "bg": "toon_xbrain",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "rains",
+       "oatmeal"
+      ],
+      "weather": "rain"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "So you throw on a tarp, and tape a little roof over the door. Fancy people call that an awning.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xbtarp",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So",
+      "bg": "toon_xbtarp",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "tarp",
+       "roof"
+      ],
+      "weather": "rain"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Fancy",
+      "bg": "toon_xbawn",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "awning"
+      ],
+      "hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "But you can't stand up. So, more boxes. Kitchen. Closet. Living room. Now you own half the sidewalk.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xbstand",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "But",
+      "bg": "toon_xbstand",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So, more",
+      "bg": "toon_xbrooms",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Kitchen",
+       "Closet",
+       "Living"
+      ],
+      "hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "Second floor? The first floor folds like a lawn chair.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xbfold",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Second",
+      "bg": "toon_xbfold",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "folds"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "So you turn the boxes. See those little waves inside? Standing up, they're tiny columns. Now it holds a washing machine.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xbturn",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So",
+      "bg": "toon_xbturn",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "waves",
+       "columns"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Now it holds",
+      "bg": "toon_xbwash",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "washing"
+      ],
+      "hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s9",
+   "narration": "Then the wind wants it. So every floor gets smaller, and you tie it to a tree.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xbwind",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Then",
+      "bg": "toon_xbwind",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "smaller",
+       "tie"
+      ],
+      "weather": "wind"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s10",
+   "narration": "By noon it's an oven. So you put a skinny box on top. Hot air goes up, cold air comes in the door. Free AC.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xboven",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "By noon",
+      "bg": "toon_xboven",
+      "insert": "plano",
+      "nudge": false,
+      "grade": "warm"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So you put",
+      "bg": "toon_xbchim",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "skinny",
+       "up",
+       "cold"
+      ],
+      "hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s11",
+   "narration": "Then the city sends a garbage truck. But it's all tape. So you cut it, fold your mansion flat, and drag it across the street.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xbtruck",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Then",
+      "bg": "toon_xbtruck",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "garbage"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "But it's",
+      "bg": "toon_xbtape",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "tape"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So you cut",
+      "bg": "toon_xbflat",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "fold",
+       "drag"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s12",
+   "narration": "By dinner it's back up. Add a clothesline. Add a plant. Congratulations. You own a five-floor mansion. Love it. Two thousand a month.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xbback",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "By dinner",
+      "bg": "toon_xbback",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "back",
+       "clothesline",
+       "plant"
+      ],
+      "time_of_day": "sunset"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Congratulations",
+      "bg": "toon_xbmans",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "mansion"
+      ],
+      "hit": true,
+      "fx": "fireworks",
+      "time_of_day": "sunset"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Love it",
+      "bg": "toon_xbland",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "thousand"
+      ],
+      "hit": true,
+      "time_of_day": "sunset"
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "boss",
+     "text": "Love it. Two thousand a month."
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "narration": "And just like that,",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xbout",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And",
+      "bg": "toon_xbout",
+      "insert": "plano",
+      "nudge": false,
+      "time_of_day": "sunset"
+     }
+    ]
+   }
+  }
+ ],
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal",
+ "comment_hook": "El casero que le echa al principio es el que se la alquila al final; la rata se queda a vivir",
+ "viral_ref": "ideas/virales/2026-12-28-earl-luis-la-mansion-de-carton.md",
+ "loop": true
+}
