@@ -1,0 +1,16 @@
+{"ts": "2026-12-28T11:10:53", "event": "episode_valid", "episode": "2026-12-28-ex-moat-01-en", "scenes": 11, "words": 176}
+{"ts": "2026-12-28T11:10:53", "event": "voice_done", "engine": "gemini-3.8-flash-tts", "reused": true}
+{"ts": "2026-12-28T11:10:53", "event": "voice_pauses", "before_s": 84.36, "after_s": 64.37, "removed_s": 19.99, "longest_gap_s": 0.46}
+{"ts": "2026-12-28T11:10:54", "event": "voice_paced", "raw_s": 84.36, "tight_s": 64.37, "tempo": 1.042, "wps": 2.85}
+{"ts": "2026-12-28T11:11:04", "event": "subtitles_forced", "match": 0.989, "words": 176}
+{"ts": "2026-12-28T11:11:04", "event": "voice_acted", "duration_s": 62.53}
+{"ts": "2026-12-28T11:11:04", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-28T11:11:05", "event": "timeline", "method": "forced", "duration_s": 64.8, "cuts": [5.8, 9.2, 15.57, 20.67, 29.07, 34.93, 40.8, 45.57, 51.67, 59.07]}
+{"ts": "2026-12-28T11:11:05", "event": "mouth", "shapes": 14, "accents": 66}
+{"ts": "2026-12-28T11:11:07", "event": "comedy_music", "ok": true, "tunes": [[0.0, "carrera"]], "stings": [[64.05, "boton"]]}
+{"ts": "2026-12-28T11:11:09", "event": "sfx_done", "cam_sfx": true, "punch_sfx": false}
+{"ts": "2026-12-28T11:24:07", "event": "parts_joined", "parts": 11, "redone": [], "ok": true, "seconds": 1.6}
+{"ts": "2026-12-28T11:27:25", "event": "rehearsal_failed", "error": "RuntimeError: TimeoutError: waiting for the page to render the React component at frame 1224 failed: timeout 33000ms exceeded\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nTimeoutError: waiting for the page to render the React component at frame 1224 failed: timeout 33000ms"}
+{"ts": "2026-12-28T11:29:42", "event": "repair", "checked": 20, "fixed": [], "seconds": 334.2}
+{"ts": "2026-12-28T11:29:51", "event": "mixdown", "master_lufs": -14.1, "clear": {"words": 174, "covered": 12, "worst_db": -1.1, "now_db": 6.8}, "far": [], "echo": []}
+{"ts": "2026-12-28T11:33:09", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 95.6, "local_moving_pct": 93.5, "dead_pct": 4.4, "longest_dead_s": 0.57, "moving_area_pct": 23.4, "composition_change_s": 2.49, "hard_cuts": 8}, "color": {"claridad": 55.8, "contraste": 20.9, "negro %": 1.0, "quemado %": 0.2, "color": 37.9, "sombra": 14.1}, "duration_s": 64.8, "lufs": -14.1, "size_mb": 76.7, "flashes": [], "redrawn": []}
