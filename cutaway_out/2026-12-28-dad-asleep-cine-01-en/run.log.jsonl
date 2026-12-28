@@ -1,0 +1,15 @@
+{"ts": "2026-12-28T00:25:59", "event": "episode_valid", "episode": "2026-12-28-dad-asleep-cine-01-en", "scenes": 11, "words": 152}
+{"ts": "2026-12-28T00:25:59", "event": "voice_done", "engine": "gemini-3.8-flash-tts", "reused": true}
+{"ts": "2026-12-28T00:25:59", "event": "voice_pauses", "before_s": 68.98, "after_s": 50.95, "removed_s": 18.03, "longest_gap_s": 0.46}
+{"ts": "2026-12-28T00:25:59", "event": "voice_paced", "raw_s": 68.98, "tight_s": 50.95, "tempo": 1.0, "wps": 2.98}
+{"ts": "2026-12-28T00:26:08", "event": "subtitles_forced", "match": 0.961, "words": 152}
+{"ts": "2026-12-28T00:26:08", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-28T00:26:08", "event": "timeline", "method": "forced", "duration_s": 51.83, "cuts": [2.53, 8.03, 11.4, 15.27, 19.43, 24.23, 29.6, 34.33, 39.1, 44.87]}
+{"ts": "2026-12-28T00:26:09", "event": "mouth", "shapes": 14, "accents": 46}
+{"ts": "2026-12-28T00:26:10", "event": "comedy_music", "ok": true, "tunes": [[0.0, "puntillas"], [39.1, "nana"], [44.87, "puntillas"]], "stings": [[51.083333333333336, "boton"]]}
+{"ts": "2026-12-28T00:26:11", "event": "sfx_done", "cam_sfx": true, "punch_sfx": false}
+{"ts": "2026-12-28T00:46:40", "event": "parts_joined", "parts": 11, "redone": [], "ok": true, "seconds": 2.2}
+{"ts": "2026-12-28T00:48:32", "event": "repair_failed", "error": "CalledProcessError: Command '['node', 'tools/stills.mjs', '/tmp/pub/2026-12-28-dad-asleep-cine-01-en/props.json', '/tmp/tmpvw38xqbv', '1117,1118,1119,872,1144,1226,1161,1145,864,1225,1159,1274,1054,1143,1228,1292']' returned non-zero exit status 1."}
+{"ts": "2026-12-28T00:49:01", "event": "mixdown", "master_lufs": -14.0, "clear": {"words": 152, "covered": 5, "worst_db": 5.1, "now_db": 6.9}, "far": [], "echo": ["hall", "small"]}
+{"ts": "2026-12-28T00:49:18", "event": "rehearsal", "seconds": 159.8, "jumps": 0, "bodies": 0, "pops": 0, "still_pct": 0.9}
+{"ts": "2026-12-28T00:53:18", "event": "qa", "passed": true, "problems": [], "warnings": ["movimiento: cortes secos = 15 (objetivo <= 12)", "color: contraste 9 (bien: 9–99) de 26.0 a 27.0 s", "color: negro % 46 (bien: 0–34) de 32.0 a 33.0 s", "color: sombras grises de 6.0 a 8.0 s", "color: sombras grises de 18.0 a 19.5 s", "color: sombras grises de 24.0 a 25.0 s"], "motion": {"any_moving_pct": 98.5, "local_moving_pct": 95.6, "dead_pct": 1.5, "longest_dead_s": 0.2, "moving_area_pct": 9.9, "composition_change_s": 1.73, "hard_cuts": 15}, "color": {"claridad": 55.5, "contraste": 18.3, "negro %": 1.1, "quemado %": 0.5, "color": 26.2, "sombra": 15.9}, "duration_s": 51.83, "lufs": -14.1, "size_mb": 66.0, "flashes": [], "redrawn": []}
