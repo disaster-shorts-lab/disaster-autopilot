@@ -634,7 +634,7 @@
   },
   {
    "id": "s10",
-   "narration": "Day four. The zoo's out. A lion passes you. Then a giraffe. Then a ^fucking sloth. What does the sloth know? Then Grandma passes you. She's carrying her walker.",
+   "narration": "Day four. The zoo's out. A lion passes you. Then a giraffe. And then a ^fucking sloth. What does the sloth know? Then Grandma passes you. She's carrying her walker.",
    "framing": true,
    "pace": "fast",
    "hard_cut": true,
@@ -697,7 +697,7 @@
         "mood": "neutral"
        }
       ],
-      "on": "Then a",
+      "on": "And then a",
       "bg": "toon_ersloth",
       "insert": "plano",
       "nudge": false,
