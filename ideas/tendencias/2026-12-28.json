@@ -1,0 +1,73 @@
+{
+ "date": "2026-12-28",
+ "trends": [
+  "kate middleton",
+  "trump mexico",
+  "giga chikadze",
+  "madison hock",
+  "vancouver international airport",
+  "demar derozan",
+  "rose bowl",
+  "pop tart bowl",
+  "joe mixon seahawks debut",
+  "zac brown"
+ ],
+ "ideas": [
+  {
+   "title": "POV: You take 'brand synergy' too far at the office",
+   "premise": "What if Earl tries to secure a corporate promotion by turning his entire lifestyle into a 'Pop-Tart' themed sponsorship?",
+   "cold_open": "Boss, check out my official sprinkle-helmet!",
+   "beats": [
+    "Earl covers his cubicle in strawberry frosting to 'improve office morale.'",
+    "He insists on being 'toasted' for five minutes before every morning meeting to stay 'warm and flaky.'",
+    "He tries to tackle a coworker because they aren't wearing 'limited edition' shoes.",
+    "Earl accidentally glues himself to his chair using experimental pastry filling.",
+    "Earl is found three days later acting as a literal bird feeder in the parking lot."
+   ],
+   "trend": "pop tart bowl",
+   "source": "google-trends-us · gemini/gemini-3-flash-preview"
+  },
+  {
+   "title": "What if you hired a 'Body Language Expert' for a first date?",
+   "premise": "Earl becomes so paranoid about 'rigid posture' reports that he hires a coach to help him walk to a restaurant.",
+   "cold_open": "Is my blinking too 'overwhelmed' right now?",
+   "beats": [
+    "Earl uses a protractor to ensure his greeting wave is at a non-threatening 45-degree angle.",
+    "He refuses to sit down because 'verticality' implies a position of power over the breadsticks.",
+    "He tries to mimic the waiter's breathing patterns to 'establish a subconscious bond.'",
+    "The coach tells Earl he's 'too symmetrical,' so Earl spends the night leaning at a 60-degree tilt.",
+    "Earl ends up joining a local mime troupe after they mistake his 'perfect' posture for a performance."
+   ],
+   "trend": "kate middleton",
+   "source": "google-trends-us · gemini/gemini-3-flash-preview"
+  },
+  {
+   "title": "POV: You’re the World’s Worst Professional Complainer",
+   "premise": "After reading airport disruption rankings, Earl decides to become a professional 'Complaints Consultant' for travelers.",
+   "cold_open": "This oxygen tastes slightly second-hand, ma'am!",
+   "beats": [
+    "Earl files a formal grievance against the airport floor for being 'too flat' and boring to walk on.",
+    "He tries to 'cancel' a departure gate because the font on the sign doesn't match his aura.",
+    "He leads a protest at the baggage claim against the 'aggressive spinning' of the carousel.",
+    "Earl attempts to 'sue' a cloud for blocking the sun and causing a 'mood delay.'",
+    "He gets banned from the airport and starts a successful business reviewing the quality of park benches."
+   ],
+   "trend": "vancouver international airport",
+   "source": "google-trends-us · gemini/gemini-3-flash-preview"
+  },
+  {
+   "title": "What if you had an 'Outfit Crisis' mid-conversation?",
+   "premise": "Earl becomes convinced his 'business casual' look is a disaster and tries to change outfits while hosting a neighborhood BBQ.",
+   "cold_open": "Does this apron make me look desperate?",
+   "beats": [
+    "Earl realizes his spatula doesn't match his socks and does a 'quick change' behind a bush.",
+    "He worries his cargo shorts are 'too 2004' and tries to fashion a skirt out of picnic blankets.",
+    "He attempts to 'live-stream' his outfit choices to strangers to get 'real-time validation.'",
+    "He accidentally puts on three shirts at once to 'layer the vibes' and overheats near the grill.",
+    "Earl ends up wearing a giant inflatable dinosaur costume because it's the only thing 'conceptually brave' enough."
+   ],
+   "trend": "madison hock",
+   "source": "google-trends-us · gemini/gemini-3-flash-preview"
+  }
+ ]
+}
