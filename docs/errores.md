@@ -490,3 +490,6 @@ vídeo por bueno, repasar la lista entera.
 | 28-12 | En los planos con la cámara a mano, los sentados estaban metidos en el sofá hasta la cintura (de 14 a 47 cm) y, al subir el reposapiés, los pies se quedaban debajo | `SitFit.ts`: el mueble baja hasta quien se sienta y las piernas suben con el reposapiés; `test_asientos_28dic.py` |
 | 28-12 | La abuela decía «look at you boys» con la nuca hacia nosotros | `Cheat.saysAt`: quien habla vuelve la cabeza; `test_miradas_28dic.py` |
 | 28-12 | Con los pies en alto, las suelas eran dos ladrillos amarillos | `Shoes.underfoot`: pisada, tacón y almohadillas |
+| 28-12 | Fumado, los ojos eran dos rendijas rojas de demonio y se le pasaba el colocón en cuanto el plano pedía otra cara; borracho no existía: «so drunk you can't walk straight» con la cara y el andar de siempre | Es un estado que cuenta la historia y dura todo el vídeo (`buzz.py`, `Tipsy.ts`): cara, cuerpo, andares e hipo; `test_fumado_borracho_28dic.py` |
+| 28-12 | Al moverle la cadera con la rodilla ya doblada, el pie de apoyo se levantaba 12 cm del suelo | `Tipsy.hipShift`: guarda dónde está cada tobillo y dobla la pierna lo justo para que siga ahí |
+| 28-12 | «Earl finds Grandma's cookies, cooked on zaza» ponía fumada a la abuela | Tras una coma manda quien lleva la frase, y «Grandma's algo» no es la abuela (`buzz._who`) |

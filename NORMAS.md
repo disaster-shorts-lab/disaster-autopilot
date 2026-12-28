@@ -69,7 +69,7 @@ Registro de mejoras y su estado: documento «Registro de mejoras» del proyecto 
 - Los guiones los escribe Claude. Sin datos reales nunca (`fact: none`). Sin límite de duración: lo que el guion necesite.
 - **Antes de escribir, lee la sección 18** (25-12-2026): duración de 40–60 s, premisa que le pasa a todo el mundo, algo para comentar,
   algo para compartir, algo para seguir, y nunca la misma idea en los dos canales.
-- Vídeos de ir fumado (zaza): ojos muy rojos y cara de bobo marcada (`mood: stoned`).
+- Vídeos de ir fumado (zaza): ojos muy rojos y cara de bobo marcada. Sale solo de la frase y dura todo el vídeo, igual que ir borracho (§41): el `mood` se deja para lo que siente en cada plano.
 
 - En la hoja de planos se busca SIEMPRE, sin que Luis lo pida: cabeza bajo el titular, rótulo sobre la cara o el cuerpo, alguien justo
   detrás de la cabeza, personaje metido en un mueble, sentado o tumbado donde no hay asiento o cama, gente sin cara, cartel tapado.
@@ -1029,3 +1029,17 @@ Antes de enseñar una vista previa, tira de 2–3 fotogramas por segundo de TODO
 - **Vídeo de referencia de Luis = la misma historia** con nuestros personajes y dibujo, en inglés y con frases nuestras (28-12, Luis: «quiero lo mismo, con nuestro estilo»); no se le propone otra.
 - **Hacer las cosas de verdad** (28-12, Luis: «se ve como los brazos de él atraviesan a él»; «mejores las acciones y todo»): `"do"` en un actor o en un paso de su `seq` (`Stunts.ts`): `swim` (con `rx` 1,2 y su estela `wake`), `wall` (trepa), `row` (coge los remos de `row_boat`), `haul` (tira de la cuerda mano sobre mano) y `ride` (montada en un animal). Las herramientas de dos manos (`Tools.outside`) nunca atraviesan el cuerpo ni se sueltan de las manos.
 - **`mixer`** (hormigonera que vierte), **`wake`** (ondas detrás de lo que nada), `flags` en `moat_home` (estandartes). Los vecinos que miran van en el césped de atrás (x −6…−7, z −2…−4): a los lados salen cortados.
+
+## 41. Fumado, borracho y de resaca (28-12-2026, Luis: «hay que mejorar las caras y eso de los vídeos de fumado y bebido»; automático)
+- **Antes** fumado era una cara (`mood`): dos rendijas rojas que con el antifaz de Rocco parecían de demonio, y al pedir susto o risa se le pasaba el colocón de un plano a otro. Borracho no existía: «you're so drunk you can't walk
+  straight» salía con la cara y el andar de siempre.
+- **Ahora es un estado** (`Tipsy.ts`). Lo dice la narración (`engine/buzz.py`: «so drunk», «hammered on eggnog», «on zaza», «high», «two edibles», «hangover», «sober up») y dura hasta que la historia diga otra cosa; si se cuenta en la segunda
+  frase, ya lo va desde el primer plano; quien iba borracho y «wakes up», amanece de resaca. «Grandma is hammered» se lo pone a la abuela. No se lo cree con «hammered the nail», «wasted ten years» ni «a drunk guy».
+- **El `mood` es lo que siente** y se ve a través del estado: contento, asustado, enfadado, triste, confundido o con sueño, cada uno tiene su cara de fumado, de borracho y de resaca. No hace falta escribir `mood: "stoned"`.
+  - **Fumado:** ojo entero, rojo de verdad, con venas; párpados que pesan; pupila enorme; sonrisa de bobo con la lengua fuera y la baba. Se le cierran los ojos despacio y los abre de golpe. El susto le llega medio segundo tarde (en la portada, no).
+  - **Borracho:** nariz y mofletes colorados, un ojo más cerrado que el otro (y cambia de ojo), cada pupila a lo suyo, la boca torcida.
+  - **De resaca:** ojeras moradas, todo a media asta, la boca del revés.
+- **El cuerpo:** el borracho se va cayendo hacia un lado y se salva con un pasito, nunca a compás, y los pies de apoyo no se mueven del suelo (`hipShift`); el fumado flota; la resaca pesa. Cada uno tiene su andar, su carrera y sus posturas de pie.
+  Asustado, huye como cualquiera. Pegado al borde del cuadro se inclina solo hasta donde la cara cabe entera (`swayIn`). Tumbado, colgado o con `calm`, nada.
+- **El hipo** (`buzz.hic_times`): solo borracho, en las pausas de la voz, con él en el plano y sin un corte encima; como mucho siete, separados más de 4,6 s. Da un bote, se le escapan tres pompas y suena (`hic`). Se quita con `"hics": false` en el guion.
+- **A mano:** `"state": "drunk" | "stoned" | "hungover" | "sober"` en la mascota, en la pieza `actor` o en un paso de su `seq`. En el protagonista vale desde ese plano en adelante; en los demás, solo en ese plano.
