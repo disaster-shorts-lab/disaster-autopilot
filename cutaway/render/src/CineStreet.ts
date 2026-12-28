@@ -3,10 +3,10 @@ import * as THREE from "three";
 /** LA CALLE DE CINE (27-12-2026, en prueba: `upgrades: ["cine_look"]`, sitio `toon_neonstreet`). Luis pidió probar geometría detallada, texturas PBR, reflejos planos, resplandor, niebla con
  *  volumen y etalonaje con lluvia. Aquí están la geometría y los materiales; el pase de imagen, en `Cine.ts`. Los personajes siguen siendo de dibujo: solo el sitio cambia. Medidas en metros. */
 export type CineLight = { p: THREE.Vector3; c: THREE.Color; k: number; cone?: number };
-export type CineSet = { root: THREE.Group; ground: THREE.Mesh; lights: CineLight[]; update: (t: number, c?: THREE.Camera) => void; /** de día y a cubierto: sin lluvia ni charcos, con el sol entrando por la ventana (x0, x1, y0, y1 en la pared `z`) */ day?: { sun: THREE.Vector3; win: [number, number, number, number]; z: number }; back?: number };
+export type CineSet = { root: THREE.Group; ground: THREE.Mesh; lights: CineLight[]; update: (t: number, c?: THREE.Camera) => void; /** de día y a cubierto: sin lluvia ni charcos, con el sol entrando por la ventana (x0, x1, y0, y1 en la pared `z`) */ day?: { sun: THREE.Vector3; win: [number, number, number, number]; z: number }; back?: number; /** un sitio de los de siempre, sin rehacer (CineSet.ts) */ plain?: boolean; /** cuánto refleja el suelo (0–1) */ gloss?: number; /** color de la luz sobre los personajes */ tint?: THREE.Color };
 
 /** 0 = la calle de noche con lluvia; 1 = de día y a cubierto. Lo comparten el sitio, los personajes y el pase de imagen. */
-export const CINE_DAY = { value: 0 };
+export const CINE_DAY = { value: 0 }; export const CINE_TINT = { value: new THREE.Color(1, 1, 1) };
 const NOISE = `
   float h12(vec2 p){ vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
   float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(h12(i), h12(i + vec2(1., 0.)), f.x), mix(h12(i + vec2(0., 1.)), h12(i + vec2(1., 1.)), f.x), f.y); }

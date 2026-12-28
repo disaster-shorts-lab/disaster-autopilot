@@ -28,7 +28,7 @@ import { cloudRing, farBackdrop, farKind, paintedSky } from "./ClaySky";
 import { foreGround, surfaceOf } from "./Dressing";
 import { floorKind, groundGrid, groundKind, groundMaterial } from "./Ground";
 import { paintPlate } from "./Art";
-import { clearArms } from "./Clear"; import { cinePass, cineStage, type CinePass } from "./Cine"; import { buildCineStreet, CINE_DAY, type CineSet } from "./CineStreet"; import { buildCineKitchen } from "./CineKitchen"; import { acted, buildStairs, buildTable, TABLE_AT } from "./Moves"; import { armsBack, armsPlain, floorSpot, thingsTrue } from "./TrueThings"; import { dripOff, LOW_TOOLS, toolBody, TOOLS, useTool } from "./Tools"; import * as HP from "./HandProps"; import * as FP from "./FoodProps"; import * as HG from "./HandGear"; import { fallingThing } from "./Falling"; import { buildBench, buildSmashDrawn } from "./Smash"; import { phoneBeat, type PhoneSay } from "./PhoneHand"; import { tvSet } from "./TvSet";
+import { clearArms } from "./Clear"; import { cinePass, cineStage, type CinePass } from "./Cine"; import { plainSet } from "./CineSet"; import { buildCineStreet, CINE_DAY, CINE_TINT, type CineSet } from "./CineStreet"; import { buildCineKitchen } from "./CineKitchen"; import { acted, buildStairs, buildTable, TABLE_AT } from "./Moves"; import { armsBack, armsPlain, floorSpot, thingsTrue } from "./TrueThings"; import { dripOff, LOW_TOOLS, toolBody, TOOLS, useTool } from "./Tools"; import * as HP from "./HandProps"; import * as FP from "./FoodProps"; import * as HG from "./HandGear"; import { fallingThing } from "./Falling"; import { buildBench, buildSmashDrawn } from "./Smash"; import { phoneBeat, type PhoneSay } from "./PhoneHand"; import { tvSet } from "./TvSet";
 import { VOICE, cueArms, cueMood, hash, headNod, listenNod, headTilt, idle, noise, seedOf, swell, talkGesture, warp } from "./Natural";
 import { buildAtmos, buildNightKey } from "./Atmos";
 import { buildParty } from "./Party";
@@ -5555,7 +5555,9 @@ const REACT_ZOOM = new Set(["eyes_pop", "jaw_drop", "heart_eyes", "money_eyes", 
 const NO_BIRDS = new Set(["toon_pixelworld", "toon_launch", "toon_liftoff", "toon_bosslair"]);
 const MOTE_SETS = new Set(["toon_mushroomwoods", "toon_bosslair", "toon_forest", "toon_attic", "toon_garage", "toon_cabin", "toon_clubhall", "toon_karaoke", "toon_stash"]);
 const RAY_SETS: Record<string, number> = { toon_mushroomwoods: 0.5, toon_forest: 0.45, toon_swamp: 0.4, toon_campsite: 0.4 };
+const LOOK_NOW = { tod: "", indoor: true };   // hora y si es interior, para el acabado de cine
 function setLook(u: Record<string, THREE.IUniform>, c: THREE.PerspectiveCamera, i: LookIn) {
+  LOOK_NOW.tod = String(i.tod ?? ""); LOOK_NOW.indoor = !!i.indoor;
   const gk = gradeFor(i), g = gk === "sad" && !i.grade && has("cel_look") ? SAD_TOON : GRADES[gk];
   (u.grade.value as THREE.Vector4).set(g[0], g[1], g[2], g[3]); (u.tint.value as THREE.Vector3).set(...g[4]);
   const head = i.hero ? new THREE.Vector3(i.hero.X, 1.45, i.hero.Z) : null;
@@ -5689,7 +5691,7 @@ function extrasLook(s: THREE.Scene) { const copies = (s.userData.celCopies ??= n
 const mirror = (r: THREE.WebGLRenderer, p: Post, s: THREE.Scene, c: THREE.Camera, cine: CineSet) => p.cine!.reflect(r, s, c as THREE.PerspectiveCamera, cine, (v) => castLight(r, s, v));
 function film(r: THREE.WebGLRenderer, p: Post, c: THREE.Camera, cine: CineSet) { p.cine!.run(r, c as THREE.PerspectiveCamera, cine, VOICE.now); for (const [m, rt] of p.steps) { p.quad.material = m; r.setRenderTarget(rt); r.render(p.scene, p.cam); } p.quad.material = p.mat; }
 /** El acabado de cine, en prueba (`cine_look`): la calle de Cine en lugar del sitio de dibujos. */
-function inCine(r: THREE.WebGLRenderer, p: Post, s: THREE.Scene, c: THREE.Camera) { const set = (s.userData.cineSet ??= /kitchen/.test(String(s.userData.site)) ? buildCineKitchen(s) : buildCineStreet(s)) as CineSet; set.root.visible = true; CINE_DAY.value = set.day ? 1 : 0; set.update(VOICE.now, c); const back = cineStage(s, set.back); try { renderCavity(r, p, s, c, set); } finally { back(); set.root.visible = false; } }
+function inCine(r: THREE.WebGLRenderer, p: Post, s: THREE.Scene, c: THREE.Camera) { const set = (s.userData.cineSet ??= s.userData.site === "toon_earlkitchen" ? buildCineKitchen(s) : s.userData.site === "toon_neonstreet" ? buildCineStreet(s) : plainSet(s, LOOK_NOW.indoor)) as CineSet; CINE_TINT.value.setRGB(1, 1, 1); if (set.plain) { if (LOOK_NOW.tod === "night") CINE_TINT.value.setRGB(0.66, 0.74, 1.0); else if (LOOK_NOW.tod === "sunset") CINE_TINT.value.setRGB(1.08, 0.88, 0.74); } set.root.visible = true; CINE_DAY.value = set.day ? 1 : 0; set.update(VOICE.now, c); const back = set.plain ? () => { /* el sitio de siempre se queda */ } : cineStage(s, set.back); try { renderCavity(r, p, s, c, set); } finally { back(); set.root.visible = false; } }
 function renderCavity(r: THREE.WebGLRenderer, p: Post, s: THREE.Scene, c: THREE.Camera, cine?: CineSet) {
   if (p.cine && !cine) { inCine(r, p, s, c); return; }
   const heads = new Set<THREE.Object3D>(), faced: THREE.Object3D[] = []; let turned: Turned = [];
