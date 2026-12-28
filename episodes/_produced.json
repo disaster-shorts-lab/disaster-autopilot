@@ -2996,7 +2996,7 @@
       "id": "2026-12-28-ex-moat-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "published",
       "render_run": 52282415197,
       "render": {
         "qa": "passed",
@@ -3014,7 +3014,18 @@
         ],
         "youtube_via": "direct",
         "due_at": "2026-12-28T17:57:37.000Z",
-        "publish_run": 52282415197
+        "publish_run": 52282415197,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent",
+          "youtube": "direct"
+        },
+        "confirm_tries": 1,
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhgF5uDSIRH/",
+          "tiktok": "https://tiktok.com/@mayday.atlas/video/7724415710654500135",
+          "youtube": "https://youtube.com/shorts/j5DUW3gAFTk"
+        }
       },
       "note": "Producción automática (GitHub) 19:00. QA superado (64.8 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (direct)"
     }
