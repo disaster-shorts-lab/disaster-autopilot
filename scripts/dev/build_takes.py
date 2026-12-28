@@ -108,7 +108,7 @@ TAKES: dict[str, list[list[tuple]]] = {
 
 # Dichos por la voz local (Kokoro, Apache-2.0; pesos y código libres): nombre: [(voz, fonemas, prisa, tono al empezar, tono al acabar, dura como mucho)…]
 # El hipo del borracho (28-12-2026): la síntesis no la reconocía nadie y el trozo de tos sonaba a tos; un «hic!» que sube de tono y se corta, a ciegas, «a cartoon hiccup sound».
-VOICED: dict[str, list[tuple]] = {"hic": [("am_santa", "hˈɪk!", 1.0, 1.05, 1.6, 0.24), ("am_puck", "hˈɪk!", 1.4, 1.1, 1.9, 0.24), ("am_santa", "hˈɪk!", 1.0, 1.16, 1.72, 0.22)]}
+VOICED: dict[str, list[tuple]] = {"hic": [("am_santa", "hˈɪk!", 1.0, 1.05, 1.6, 0.24), ("am_santa", "hˈɪk!", 1.2, 1.0, 1.55, 0.24), ("am_santa", "hˈɪk!", 1.0, 1.16, 1.72, 0.22)]}
 
 
 def voiced(who: str, ph: str, speed: float, a: float, b: float, most: float) -> np.ndarray:

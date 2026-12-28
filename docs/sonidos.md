@@ -44,7 +44,7 @@ Nuevos, para `snd` en una pieza del sitio y para «se oye lo que se dice»: `cow
 Desde el 26-12 por la tarde suena también lo que rueda o lleva motor, todo el plano (`foley.WHEELS`): el carro de la compra (`roll_cart`), el cortacésped (`mower`, 0,64), el coche (`engine_car`), la moto de agua
 (`engine_boat`), y el carrito, la carretilla que chirría, la carretilla de cajas y el cubo (`roll_hard`). Y si la frase dice «mows the lawn», «jet ski» o «starts the car», aunque no se vea.
 
-**El hipo** (`hic`, 28-12-2026): un «hic!» dicho por la voz local (Kokoro) que sube de tono y se corta. A ciegas, Gemini oye «a cartoon hiccup sound» (7 y 8); la síntesis no la reconocía nadie y el trozo de tos grabada le sonaba a
+**El hipo** (`hic`, 28-12-2026): un «hic!» dicho por la voz local (Kokoro) que sube de tono y se corta. A ciegas, Gemini oye «a single, quick cartoon hiccup sound»; la síntesis no la reconocía nadie y el trozo de tos grabada le sonaba a
 tos o a esfuerzo. Lo pone el estado de borracho en las pausas de la voz (NORMAS §41), con una pompa que revienta un segundo después; suena también si la frase dice «hiccup».
 
 Siguen flojos (no se reconocen solos; no apoyar un gag solo en ellos): el público gritando (`screams`), las gaviotas (`gulls`), la impresora (`printer`), la puerta que tiembla (`rattle`) y la cerilla (`strike`). La sartén (`sizzle`) y la

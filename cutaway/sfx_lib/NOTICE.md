@@ -174,4 +174,8 @@ De los paquetes **CC0** de Kenney (www.kenney.nl: RPG Audio, Impact Sounds y Cas
 El murmullo de gente (`walla`, `wallabar`, `wallabig`, `wallakids`, `wallafar`) está hecho con las voces sintéticas de nuestros propios vídeos, cortadas en trozos y montadas unas sobre otras: no se
 entiende ninguna palabra ni sale nadie real. Los pitidos, timbres, cubiertos y monedas de las tragaperras, la bocina del barco y el aire de los cuartos son síntesis del motor.
 
-El hipo (`hic_01`–`hic_03`, 28-12-2026) no es de ninguna colección: es un «hic!» dicho por la voz local del motor (Kokoro-82M, Apache-2.0) con el tono subido (`scripts/dev/build_takes.py`, `VOICED`).
+Dichos por la voz local del motor (Kokoro-82M, Apache-2.0) con el tono subido (`scripts/dev/build_takes.py`, `VOICED`); no son de ninguna colección:
+
+| nombre | tomas | qué es |
+|---|---|---|
+| hic | 3 | «hic!», el hipo del borracho (28-12-2026) |
