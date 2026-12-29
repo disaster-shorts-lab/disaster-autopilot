@@ -544,17 +544,11 @@
      "views": 1372,
      "likes": 21,
      "comments": 1,
-     "measured_at": "2026-12-29T00:16",
+     "measured_at": "2026-12-29T15:22",
      "source": "youtube_api",
      "shares": 0,
      "saves": 0,
      "history": [
-      {
-       "at": "2026-12-24T14:12",
-       "views": 1372,
-       "likes": 21,
-       "comments": 1
-      },
       {
        "at": "2026-12-24T20:45",
        "views": 1372,
@@ -620,10 +614,16 @@
        "views": 1372,
        "likes": 21,
        "comments": 1
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 1372,
+       "likes": 21,
+       "comments": 1
       }
      ],
      "engagement_rate": 1.6,
-     "data_at": "2026-12-29T00:16"
+     "data_at": "2026-12-29T15:22"
     }
    }
   },
@@ -900,17 +900,11 @@
      "views": 1305,
      "likes": 11,
      "comments": 0,
-     "measured_at": "2026-12-29T00:16",
+     "measured_at": "2026-12-29T15:22",
      "source": "youtube_api",
      "shares": 0,
      "saves": 0,
      "history": [
-      {
-       "at": "2026-12-24T14:12",
-       "views": 1305,
-       "likes": 11,
-       "comments": 0
-      },
       {
        "at": "2026-12-24T20:45",
        "views": 1305,
@@ -976,10 +970,16 @@
        "views": 1305,
        "likes": 11,
        "comments": 0
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 1305,
+       "likes": 11,
+       "comments": 0
       }
      ],
      "engagement_rate": 0.84,
-     "data_at": "2026-12-29T00:16"
+     "data_at": "2026-12-29T15:22"
     }
    }
   },
@@ -1796,17 +1796,11 @@
      "views": 137,
      "likes": 4,
      "comments": 0,
-     "measured_at": "2026-12-29T00:16",
+     "measured_at": "2026-12-29T15:22",
      "source": "youtube_api",
      "shares": 0,
      "saves": 0,
      "history": [
-      {
-       "at": "2026-12-24T14:12",
-       "views": 137,
-       "likes": 4,
-       "comments": 0
-      },
       {
        "at": "2026-12-24T20:45",
        "views": 137,
@@ -1872,10 +1866,16 @@
        "views": 137,
        "likes": 4,
        "comments": 0
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 137,
+       "likes": 4,
+       "comments": 0
       }
      ],
      "engagement_rate": 2.92,
-     "data_at": "2026-12-29T00:16"
+     "data_at": "2026-12-29T15:22"
     }
    },
    "retention": {
@@ -2577,17 +2577,11 @@
      "views": 1249,
      "likes": 33,
      "comments": 3,
-     "measured_at": "2026-12-29T00:16",
+     "measured_at": "2026-12-29T15:22",
      "source": "youtube_api",
      "shares": 0,
      "saves": 0,
      "history": [
-      {
-       "at": "2026-12-24T14:12",
-       "views": 1249,
-       "likes": 33,
-       "comments": 3
-      },
       {
        "at": "2026-12-24T20:45",
        "views": 1248,
@@ -2653,10 +2647,16 @@
        "views": 1249,
        "likes": 33,
        "comments": 3
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 1249,
+       "likes": 33,
+       "comments": 3
       }
      ],
      "engagement_rate": 2.88,
-     "data_at": "2026-12-29T00:16"
+     "data_at": "2026-12-29T15:22"
     }
    },
    "retention": {
@@ -3628,17 +3628,11 @@
      "views": 299,
      "likes": 9,
      "comments": 0,
-     "measured_at": "2026-12-29T00:16",
+     "measured_at": "2026-12-29T15:22",
      "source": "youtube_api",
      "shares": 0,
      "saves": 0,
      "history": [
-      {
-       "at": "2026-12-24T14:12",
-       "views": 299,
-       "likes": 9,
-       "comments": 0
-      },
       {
        "at": "2026-12-24T20:45",
        "views": 299,
@@ -3704,10 +3698,16 @@
        "views": 299,
        "likes": 9,
        "comments": 0
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 299,
+       "likes": 9,
+       "comments": 0
       }
      ],
      "engagement_rate": 3.02,
-     "data_at": "2026-12-29T00:16"
+     "data_at": "2026-12-29T15:22"
     }
    },
    "retention": {
@@ -4764,17 +4764,11 @@
      "views": 1179,
      "likes": 33,
      "comments": 0,
-     "measured_at": "2026-12-29T00:16",
+     "measured_at": "2026-12-29T15:22",
      "source": "youtube_api",
      "shares": 0,
      "saves": 0,
      "history": [
-      {
-       "at": "2026-12-24T14:12",
-       "views": 1179,
-       "likes": 33,
-       "comments": 0
-      },
       {
        "at": "2026-12-24T20:45",
        "views": 1179,
@@ -4840,10 +4834,16 @@
        "views": 1179,
        "likes": 33,
        "comments": 0
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 1179,
+       "likes": 33,
+       "comments": 0
       }
      ],
      "engagement_rate": 2.8,
-     "data_at": "2026-12-29T00:16"
+     "data_at": "2026-12-29T15:22"
     }
    },
    "retention": {
@@ -5409,17 +5409,11 @@
      "views": 125,
      "likes": 3,
      "comments": 0,
-     "measured_at": "2026-12-29T00:16",
+     "measured_at": "2026-12-29T15:22",
      "source": "youtube_api",
      "shares": 0,
      "saves": 0,
      "history": [
-      {
-       "at": "2026-12-24T14:12",
-       "views": 125,
-       "likes": 3,
-       "comments": 0
-      },
       {
        "at": "2026-12-24T20:45",
        "views": 125,
@@ -5485,10 +5479,16 @@
        "views": 125,
        "likes": 3,
        "comments": 0
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 125,
+       "likes": 3,
+       "comments": 0
       }
      ],
      "engagement_rate": 2.4,
-     "data_at": "2026-12-29T00:16"
+     "data_at": "2026-12-29T15:22"
     },
     "instagram": {
      "views": 158,
@@ -6323,20 +6323,14 @@
      "data_at": "2026-12-13T19:52"
     },
     "youtube": {
-     "views": 1298,
+     "views": 1299,
      "likes": 26,
      "comments": 0,
-     "measured_at": "2026-12-29T00:16",
+     "measured_at": "2026-12-29T15:22",
      "source": "youtube_api",
      "shares": 0,
      "saves": 0,
      "history": [
-      {
-       "at": "2026-12-24T14:12",
-       "views": 1286,
-       "likes": 26,
-       "comments": 0
-      },
       {
        "at": "2026-12-24T20:45",
        "views": 1286,
@@ -6402,10 +6396,16 @@
        "views": 1298,
        "likes": 26,
        "comments": 0
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 1299,
+       "likes": 26,
+       "comments": 0
       }
      ],
      "engagement_rate": 2.03,
-     "data_at": "2026-12-29T00:16"
+     "data_at": "2026-12-29T15:22"
     }
    },
    "retention": {
@@ -7107,17 +7107,11 @@
      "views": 244,
      "likes": 5,
      "comments": 0,
-     "measured_at": "2026-12-29T00:16",
+     "measured_at": "2026-12-29T15:22",
      "source": "youtube_api",
      "shares": 0,
      "saves": 0,
      "history": [
-      {
-       "at": "2026-12-24T14:12",
-       "views": 243,
-       "likes": 5,
-       "comments": 0
-      },
       {
        "at": "2026-12-24T20:45",
        "views": 243,
@@ -7183,10 +7177,16 @@
        "views": 244,
        "likes": 5,
        "comments": 0
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 244,
+       "likes": 5,
+       "comments": 0
       }
      ],
      "engagement_rate": 2.09,
-     "data_at": "2026-12-29T00:16"
+     "data_at": "2026-12-29T15:22"
     }
    },
    "retention": {
@@ -7888,17 +7888,11 @@
      "views": 1031,
      "likes": 30,
      "comments": 3,
-     "measured_at": "2026-12-29T00:16",
+     "measured_at": "2026-12-29T15:22",
      "source": "youtube_api",
      "shares": 0,
      "saves": 0,
      "history": [
-      {
-       "at": "2026-12-24T14:12",
-       "views": 1030,
-       "likes": 30,
-       "comments": 3
-      },
       {
        "at": "2026-12-24T20:45",
        "views": 1030,
@@ -7964,10 +7958,16 @@
        "views": 1031,
        "likes": 30,
        "comments": 3
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 1031,
+       "likes": 30,
+       "comments": 3
       }
      ],
      "engagement_rate": 3.2,
-     "data_at": "2026-12-29T00:16"
+     "data_at": "2026-12-29T15:22"
     }
    },
    "retention": {
@@ -9024,17 +9024,11 @@
      "views": 1071,
      "likes": 24,
      "comments": 0,
-     "measured_at": "2026-12-29T00:16",
+     "measured_at": "2026-12-29T15:22",
      "source": "youtube_api",
      "shares": 0,
      "saves": 0,
      "history": [
-      {
-       "at": "2026-12-24T14:12",
-       "views": 1071,
-       "likes": 24,
-       "comments": 0
-      },
       {
        "at": "2026-12-24T20:45",
        "views": 1071,
@@ -9100,10 +9094,16 @@
        "views": 1071,
        "likes": 24,
        "comments": 0
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 1071,
+       "likes": 24,
+       "comments": 0
       }
      ],
      "engagement_rate": 2.24,
-     "data_at": "2026-12-29T00:16"
+     "data_at": "2026-12-29T15:22"
     }
    },
    "retention": {
@@ -9805,17 +9805,11 @@
      "views": 235,
      "likes": 6,
      "comments": 0,
-     "measured_at": "2026-12-29T00:16",
+     "measured_at": "2026-12-29T15:22",
      "source": "youtube_api",
      "shares": 0,
      "saves": 0,
      "history": [
-      {
-       "at": "2026-12-24T14:12",
-       "views": 235,
-       "likes": 6,
-       "comments": 0
-      },
       {
        "at": "2026-12-24T20:45",
        "views": 235,
@@ -9881,10 +9875,16 @@
        "views": 235,
        "likes": 6,
        "comments": 0
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 235,
+       "likes": 6,
+       "comments": 0
       }
      ],
      "engagement_rate": 2.55,
-     "data_at": "2026-12-29T00:16"
+     "data_at": "2026-12-29T15:22"
     }
    },
    "retention": {
@@ -10586,17 +10586,11 @@
      "views": 532,
      "likes": 20,
      "comments": 1,
-     "measured_at": "2026-12-29T00:16",
+     "measured_at": "2026-12-29T15:22",
      "source": "youtube_api",
      "shares": 0,
      "saves": 0,
      "history": [
-      {
-       "at": "2026-12-24T14:12",
-       "views": 532,
-       "likes": 20,
-       "comments": 1
-      },
       {
        "at": "2026-12-24T20:45",
        "views": 532,
@@ -10662,10 +10656,16 @@
        "views": 532,
        "likes": 20,
        "comments": 1
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 532,
+       "likes": 20,
+       "comments": 1
       }
      ],
      "engagement_rate": 3.95,
-     "data_at": "2026-12-29T00:16"
+     "data_at": "2026-12-29T15:22"
     }
    }
   },
@@ -10684,15 +10684,9 @@
      "comments": 0,
      "shares": 0,
      "saves": 0,
-     "measured_at": "2026-12-29T00:16",
+     "measured_at": "2026-12-29T15:22",
      "source": "youtube_api",
      "history": [
-      {
-       "at": "2026-12-24T14:12",
-       "views": 928,
-       "likes": 13,
-       "comments": 0
-      },
       {
        "at": "2026-12-24T20:45",
        "views": 928,
@@ -10758,10 +10752,16 @@
        "views": 928,
        "likes": 13,
        "comments": 0
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 928,
+       "likes": 13,
+       "comments": 0
       }
      ],
      "engagement_rate": 1.4,
-     "data_at": "2026-12-29T00:16"
+     "data_at": "2026-12-29T15:22"
     },
     "instagram": {
      "views": 961,
@@ -11725,15 +11725,9 @@
      "comments": 0,
      "shares": 0,
      "saves": 0,
-     "measured_at": "2026-12-29T00:16",
+     "measured_at": "2026-12-29T15:22",
      "source": "youtube_api",
      "history": [
-      {
-       "at": "2026-12-24T14:12",
-       "views": 243,
-       "likes": 5,
-       "comments": 0
-      },
       {
        "at": "2026-12-24T20:45",
        "views": 243,
@@ -11799,10 +11793,16 @@
        "views": 244,
        "likes": 5,
        "comments": 0
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 244,
+       "likes": 5,
+       "comments": 0
       }
      ],
      "engagement_rate": 2.06,
-     "data_at": "2026-12-29T00:16"
+     "data_at": "2026-12-29T15:22"
     }
    },
    "retention": {
@@ -12506,15 +12506,9 @@
      "comments": 0,
      "shares": 0,
      "saves": 0,
-     "measured_at": "2026-12-29T00:16",
+     "measured_at": "2026-12-29T15:22",
      "source": "youtube_api",
      "history": [
-      {
-       "at": "2026-12-24T14:12",
-       "views": 940,
-       "likes": 19,
-       "comments": 0
-      },
       {
        "at": "2026-12-24T20:45",
        "views": 940,
@@ -12580,10 +12574,16 @@
        "views": 940,
        "likes": 19,
        "comments": 0
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 940,
+       "likes": 19,
+       "comments": 0
       }
      ],
      "engagement_rate": 2.02,
-     "data_at": "2026-12-29T00:16"
+     "data_at": "2026-12-29T15:22"
     }
    },
    "retention": {
@@ -13022,18 +13022,12 @@
    },
    "stats": {
     "youtube": {
-     "views": 710,
+     "views": 711,
      "likes": 14,
      "comments": 0,
-     "measured_at": "2026-12-29T00:16",
+     "measured_at": "2026-12-29T15:22",
      "source": "youtube_api",
      "history": [
-      {
-       "at": "2026-12-24T14:12",
-       "views": 708,
-       "likes": 14,
-       "comments": 0
-      },
       {
        "at": "2026-12-24T20:45",
        "views": 708,
@@ -13099,10 +13093,16 @@
        "views": 710,
        "likes": 14,
        "comments": 0
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 711,
+       "likes": 14,
+       "comments": 0
       }
      ],
      "engagement_rate": 1.99,
-     "data_at": "2026-12-29T00:16"
+     "data_at": "2026-12-29T15:22"
     },
     "instagram": {
      "views": 113,
@@ -13375,18 +13375,12 @@
    },
    "stats": {
     "youtube": {
-     "views": 645,
+     "views": 646,
      "likes": 2,
      "comments": 0,
-     "measured_at": "2026-12-29T00:16",
+     "measured_at": "2026-12-29T15:22",
      "source": "youtube_api",
      "history": [
-      {
-       "at": "2026-12-24T14:12",
-       "views": 645,
-       "likes": 2,
-       "comments": 0
-      },
       {
        "at": "2026-12-24T20:45",
        "views": 645,
@@ -13452,10 +13446,16 @@
        "views": 645,
        "likes": 2,
        "comments": 0
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 646,
+       "likes": 2,
+       "comments": 0
       }
      ],
      "engagement_rate": 0.31,
-     "data_at": "2026-12-29T00:16"
+     "data_at": "2026-12-29T15:22"
     },
     "instagram": {
      "views": 19,
@@ -13728,18 +13728,12 @@
    },
    "stats": {
     "youtube": {
-     "views": 342,
+     "views": 343,
      "likes": 5,
      "comments": 0,
-     "measured_at": "2026-12-29T00:16",
+     "measured_at": "2026-12-29T15:22",
      "source": "youtube_api",
      "history": [
-      {
-       "at": "2026-12-24T14:12",
-       "views": 342,
-       "likes": 5,
-       "comments": 0
-      },
       {
        "at": "2026-12-24T20:45",
        "views": 342,
@@ -13805,10 +13799,16 @@
        "views": 342,
        "likes": 5,
        "comments": 0
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 343,
+       "likes": 5,
+       "comments": 0
       }
      ],
      "engagement_rate": 1.46,
-     "data_at": "2026-12-29T00:16"
+     "data_at": "2026-12-29T15:22"
     },
     "instagram": {
      "views": 148,
@@ -14340,18 +14340,12 @@
      "data_at": "2026-12-20T17:38"
     },
     "youtube": {
-     "views": 1211,
+     "views": 1213,
      "likes": 3,
      "comments": 0,
-     "measured_at": "2026-12-29T00:16",
+     "measured_at": "2026-12-29T15:22",
      "source": "youtube_api",
      "history": [
-      {
-       "at": "2026-12-24T14:12",
-       "views": 1211,
-       "likes": 3,
-       "comments": 0
-      },
       {
        "at": "2026-12-24T20:45",
        "views": 1211,
@@ -14417,10 +14411,16 @@
        "views": 1211,
        "likes": 3,
        "comments": 0
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 1213,
+       "likes": 3,
+       "comments": 0
       }
      ],
      "engagement_rate": 0.25,
-     "data_at": "2026-12-29T00:16"
+     "data_at": "2026-12-29T15:22"
     }
    }
   },
@@ -14693,18 +14693,12 @@
      "data_at": "2026-12-20T17:38"
     },
     "youtube": {
-     "views": 1435,
+     "views": 1437,
      "likes": 23,
      "comments": 0,
-     "measured_at": "2026-12-29T00:16",
+     "measured_at": "2026-12-29T15:22",
      "source": "youtube_api",
      "history": [
-      {
-       "at": "2026-12-24T14:12",
-       "views": 1433,
-       "likes": 23,
-       "comments": 0
-      },
       {
        "at": "2026-12-24T20:45",
        "views": 1433,
@@ -14770,10 +14764,16 @@
        "views": 1435,
        "likes": 23,
        "comments": 0
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 1437,
+       "likes": 23,
+       "comments": 0
       }
      ],
      "engagement_rate": 1.61,
-     "data_at": "2026-12-29T00:16"
+     "data_at": "2026-12-29T15:22"
     }
    }
   },
@@ -15046,18 +15046,12 @@
      "data_at": "2026-12-20T17:38"
     },
     "youtube": {
-     "views": 1025,
+     "views": 1026,
      "likes": 7,
      "comments": 0,
-     "measured_at": "2026-12-29T00:16",
+     "measured_at": "2026-12-29T15:22",
      "source": "youtube_api",
      "history": [
-      {
-       "at": "2026-12-24T14:12",
-       "views": 1025,
-       "likes": 7,
-       "comments": 0
-      },
       {
        "at": "2026-12-24T20:45",
        "views": 1025,
@@ -15123,10 +15117,16 @@
        "views": 1025,
        "likes": 7,
        "comments": 0
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 1026,
+       "likes": 7,
+       "comments": 0
       }
      ],
      "engagement_rate": 0.68,
-     "data_at": "2026-12-29T00:16"
+     "data_at": "2026-12-29T15:22"
     }
    },
    "win": "Puntuación 2,61 (IG 1.330, 8,6 veces la mediana; 49 % visto). El fotograma 0 es la pantalla CAPTCHA a pantalla llena con «FAIL ONE CAPTCHA»: se entiende sin sonido y todo el mundo la conoce. Escalada clara con un sitio nuevo cada pocos segundos (pantalla, Washington, desfile de robots, Casa Blanca, tostadora) y la pantalla vuelve como callback. En YouTube fue normal (1.025) y en TikTok también (286): lo que despega es Instagram."
@@ -15400,18 +15400,12 @@
      "data_at": "2026-12-20T17:38"
     },
     "youtube": {
-     "views": 1081,
+     "views": 1083,
      "likes": 9,
      "comments": 0,
-     "measured_at": "2026-12-29T00:16",
+     "measured_at": "2026-12-29T15:22",
      "source": "youtube_api",
      "history": [
-      {
-       "at": "2026-12-24T14:12",
-       "views": 1081,
-       "likes": 9,
-       "comments": 0
-      },
       {
        "at": "2026-12-24T20:45",
        "views": 1081,
@@ -15477,9 +15471,15 @@
        "views": 1081,
        "likes": 9,
        "comments": 0
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 1083,
+       "likes": 9,
+       "comments": 0
       }
      ],
-     "data_at": "2026-12-29T00:16"
+     "data_at": "2026-12-29T15:22"
     }
    },
    "retention": {
@@ -16177,18 +16177,12 @@
      "data_at": "2026-12-20T17:38"
     },
     "youtube": {
-     "views": 1264,
+     "views": 1266,
      "likes": 14,
      "comments": 4,
-     "measured_at": "2026-12-29T00:16",
+     "measured_at": "2026-12-29T15:22",
      "source": "youtube_api",
      "history": [
-      {
-       "at": "2026-12-24T14:12",
-       "views": 1264,
-       "likes": 14,
-       "comments": 4
-      },
       {
        "at": "2026-12-24T20:45",
        "views": 1264,
@@ -16254,10 +16248,16 @@
        "views": 1264,
        "likes": 14,
        "comments": 4
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 1266,
+       "likes": 14,
+       "comments": 4
       }
      ],
      "engagement_rate": 1.42,
-     "data_at": "2026-12-29T00:16"
+     "data_at": "2026-12-29T15:22"
     }
    }
   },
@@ -16530,18 +16530,12 @@
      "data_at": "2026-12-20T17:38"
     },
     "youtube": {
-     "views": 1395,
+     "views": 1397,
      "likes": 14,
      "comments": 0,
-     "measured_at": "2026-12-29T00:16",
+     "measured_at": "2026-12-29T15:22",
      "source": "youtube_api",
      "history": [
-      {
-       "at": "2026-12-24T14:12",
-       "views": 1394,
-       "likes": 14,
-       "comments": 0
-      },
       {
        "at": "2026-12-24T20:45",
        "views": 1394,
@@ -16607,9 +16601,15 @@
        "views": 1395,
        "likes": 14,
        "comments": 0
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 1397,
+       "likes": 14,
+       "comments": 0
       }
      ],
-     "data_at": "2026-12-29T00:16"
+     "data_at": "2026-12-29T15:22"
     }
    },
    "retention": {
@@ -17576,18 +17576,12 @@
      "data_at": "2026-12-20T17:38"
     },
     "youtube": {
-     "views": 987,
+     "views": 989,
      "likes": 8,
      "comments": 0,
-     "measured_at": "2026-12-29T00:16",
+     "measured_at": "2026-12-29T15:22",
      "source": "youtube_api",
      "history": [
-      {
-       "at": "2026-12-24T14:12",
-       "views": 987,
-       "likes": 8,
-       "comments": 0
-      },
       {
        "at": "2026-12-24T20:45",
        "views": 987,
@@ -17653,9 +17647,15 @@
        "views": 987,
        "likes": 8,
        "comments": 0
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 989,
+       "likes": 8,
+       "comments": 0
       }
      ],
-     "data_at": "2026-12-29T00:16"
+     "data_at": "2026-12-29T15:22"
     }
    },
    "autopsy": "PROVISIONAL (13 h en YouTube; las cifras de TikTok 67 e IG 120 son de ~2 h tras publicar y no sirven). YouTube 914 frente a mediana 1.237. Lo que se ve: el fotograma 0 salía sin Earl ni titular (corregido hoy); «armrest war» con Earl coronado en la recogida de equipajes, sin ningún reposabrazos a la vista; de 4 a 13 s el plano del avión deja media pantalla en una pared gris lisa; el titular pisa el cartel BAGGAGE CLAIM.",
@@ -18218,18 +18218,12 @@
      "data_at": "2026-12-20T17:38"
     },
     "youtube": {
-     "views": 1033,
+     "views": 1035,
      "likes": 9,
      "comments": 0,
-     "measured_at": "2026-12-29T00:16",
+     "measured_at": "2026-12-29T15:22",
      "source": "youtube_api",
      "history": [
-      {
-       "at": "2026-12-24T14:12",
-       "views": 1033,
-       "likes": 9,
-       "comments": 0
-      },
       {
        "at": "2026-12-24T20:45",
        "views": 1033,
@@ -18295,9 +18289,15 @@
        "views": 1033,
        "likes": 9,
        "comments": 0
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 1035,
+       "likes": 9,
+       "comments": 0
       }
      ],
-     "data_at": "2026-12-29T00:16"
+     "data_at": "2026-12-29T15:22"
     },
     "instagram": {
      "views": 160,
@@ -18995,18 +18995,12 @@
      "data_at": "2026-12-20T17:38"
     },
     "youtube": {
-     "views": 1053,
+     "views": 1062,
      "likes": 5,
      "comments": 0,
-     "measured_at": "2026-12-29T00:16",
+     "measured_at": "2026-12-29T15:22",
      "source": "youtube_api",
      "history": [
-      {
-       "at": "2026-12-24T14:12",
-       "views": 1046,
-       "likes": 5,
-       "comments": 0
-      },
       {
        "at": "2026-12-24T20:45",
        "views": 1046,
@@ -19072,10 +19066,16 @@
        "views": 1053,
        "likes": 5,
        "comments": 0
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 1062,
+       "likes": 5,
+       "comments": 0
       }
      ],
      "engagement_rate": 0.48,
-     "data_at": "2026-12-29T00:16"
+     "data_at": "2026-12-29T15:22"
     },
     "instagram": {
      "views": 117,
@@ -20043,19 +20043,13 @@
      ]
     },
     "youtube": {
-     "views": 306,
+     "views": 309,
      "likes": 3,
      "comments": 0,
-     "data_at": "2026-12-29T00:16",
-     "measured_at": "2026-12-29T00:16",
+     "data_at": "2026-12-29T15:22",
+     "measured_at": "2026-12-29T15:22",
      "source": "youtube_api",
      "history": [
-      {
-       "at": "2026-12-24T14:12",
-       "views": 306,
-       "likes": 3,
-       "comments": 0
-      },
       {
        "at": "2026-12-24T20:45",
        "views": 306,
@@ -20119,6 +20113,12 @@
       {
        "at": "2026-12-29T00:16",
        "views": 306,
+       "likes": 3,
+       "comments": 0
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 309,
        "likes": 3,
        "comments": 0
       }
@@ -20957,16 +20957,10 @@
     },
     "youtube": {
      "engagement_rate": 1.57,
-     "data_at": "2026-12-29T00:16",
-     "measured_at": "2026-12-29T00:16",
+     "data_at": "2026-12-29T15:22",
+     "measured_at": "2026-12-29T15:22",
      "source": "youtube_api",
      "history": [
-      {
-       "at": "2026-12-24T14:12",
-       "views": 1214,
-       "likes": 19,
-       "comments": 0
-      },
       {
        "at": "2026-12-24T20:45",
        "views": 1214,
@@ -21032,9 +21026,15 @@
        "views": 1214,
        "likes": 19,
        "comments": 0
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 1216,
+       "likes": 19,
+       "comments": 0
       }
      ],
-     "views": 1214,
+     "views": 1216,
      "likes": 19,
      "comments": 0
     }
@@ -21598,19 +21598,13 @@
      ]
     },
     "youtube": {
-     "views": 1014,
+     "views": 1016,
      "likes": 7,
      "comments": 0,
-     "data_at": "2026-12-29T00:16",
-     "measured_at": "2026-12-29T00:16",
+     "data_at": "2026-12-29T15:22",
+     "measured_at": "2026-12-29T15:22",
      "source": "youtube_api",
      "history": [
-      {
-       "at": "2026-12-24T14:12",
-       "views": 1014,
-       "likes": 7,
-       "comments": 0
-      },
       {
        "at": "2026-12-24T20:45",
        "views": 1014,
@@ -21674,6 +21668,12 @@
       {
        "at": "2026-12-29T00:16",
        "views": 1014,
+       "likes": 7,
+       "comments": 0
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 1016,
        "likes": 7,
        "comments": 0
       }
@@ -22375,19 +22375,13 @@
      ]
     },
     "youtube": {
-     "views": 1111,
+     "views": 1113,
      "likes": 11,
      "comments": 0,
-     "data_at": "2026-12-29T00:16",
-     "measured_at": "2026-12-29T00:16",
+     "data_at": "2026-12-29T15:22",
+     "measured_at": "2026-12-29T15:22",
      "source": "youtube_api",
      "history": [
-      {
-       "at": "2026-12-24T14:12",
-       "views": 1111,
-       "likes": 11,
-       "comments": 0
-      },
       {
        "at": "2026-12-24T20:45",
        "views": 1111,
@@ -22451,6 +22445,12 @@
       {
        "at": "2026-12-29T00:16",
        "views": 1111,
+       "likes": 11,
+       "comments": 0
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 1113,
        "likes": 11,
        "comments": 0
       }
@@ -22717,19 +22717,13 @@
      ]
     },
     "youtube": {
-     "views": 1075,
+     "views": 1079,
      "likes": 7,
      "comments": 1,
-     "data_at": "2026-12-29T00:16",
-     "measured_at": "2026-12-29T00:16",
+     "data_at": "2026-12-29T15:22",
+     "measured_at": "2026-12-29T15:22",
      "source": "youtube_api",
      "history": [
-      {
-       "at": "2026-12-24T14:12",
-       "views": 1075,
-       "likes": 7,
-       "comments": 1
-      },
       {
        "at": "2026-12-24T20:45",
        "views": 1075,
@@ -22793,6 +22787,12 @@
       {
        "at": "2026-12-29T00:16",
        "views": 1075,
+       "likes": 7,
+       "comments": 1
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 1079,
        "likes": 7,
        "comments": 1
       }
@@ -23485,16 +23485,10 @@
     },
     "youtube": {
      "engagement_rate": 0.29,
-     "data_at": "2026-12-29T00:16",
-     "measured_at": "2026-12-29T00:16",
+     "data_at": "2026-12-29T15:22",
+     "measured_at": "2026-12-29T15:22",
      "source": "youtube_api",
      "history": [
-      {
-       "at": "2026-12-24T14:12",
-       "views": 1035,
-       "likes": 4,
-       "comments": 0
-      },
       {
        "at": "2026-12-24T20:45",
        "views": 1035,
@@ -23560,9 +23554,15 @@
        "views": 1036,
        "likes": 4,
        "comments": 0
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 1038,
+       "likes": 4,
+       "comments": 0
       }
      ],
-     "views": 1036,
+     "views": 1038,
      "likes": 4,
      "comments": 0
     },
@@ -25034,20 +25034,14 @@
      ]
     },
     "youtube": {
-     "views": 1031,
+     "views": 1033,
      "likes": 8,
      "comments": 0,
      "engagement_rate": 0.0,
-     "data_at": "2026-12-29T00:16",
-     "measured_at": "2026-12-29T00:16",
+     "data_at": "2026-12-29T15:22",
+     "measured_at": "2026-12-29T15:22",
      "source": "youtube_api",
      "history": [
-      {
-       "at": "2026-12-24T14:12",
-       "views": 1031,
-       "likes": 8,
-       "comments": 0
-      },
       {
        "at": "2026-12-24T20:45",
        "views": 1031,
@@ -25111,6 +25105,12 @@
       {
        "at": "2026-12-29T00:16",
        "views": 1031,
+       "likes": 8,
+       "comments": 0
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 1033,
        "likes": 8,
        "comments": 0
       }
@@ -25892,20 +25892,14 @@
      ]
     },
     "youtube": {
-     "views": 1044,
+     "views": 1047,
      "likes": 9,
      "comments": 0,
      "engagement_rate": 1.07,
-     "data_at": "2026-12-29T00:16",
-     "measured_at": "2026-12-29T00:16",
+     "data_at": "2026-12-29T15:22",
+     "measured_at": "2026-12-29T15:22",
      "source": "youtube_api",
      "history": [
-      {
-       "at": "2026-12-24T14:12",
-       "views": 1044,
-       "likes": 9,
-       "comments": 0
-      },
       {
        "at": "2026-12-24T20:45",
        "views": 1044,
@@ -25969,6 +25963,12 @@
       {
        "at": "2026-12-29T00:16",
        "views": 1044,
+       "likes": 9,
+       "comments": 0
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 1047,
        "likes": 9,
        "comments": 0
       }
@@ -26526,19 +26526,13 @@
      ]
     },
     "youtube": {
-     "views": 1045,
+     "views": 1046,
      "likes": 1,
      "comments": 0,
-     "data_at": "2026-12-29T00:16",
-     "measured_at": "2026-12-29T00:16",
+     "data_at": "2026-12-29T15:22",
+     "measured_at": "2026-12-29T15:22",
      "source": "youtube_api",
      "history": [
-      {
-       "at": "2026-12-24T14:12",
-       "views": 1044,
-       "likes": 1,
-       "comments": 0
-      },
       {
        "at": "2026-12-24T20:45",
        "views": 1044,
@@ -26602,6 +26596,12 @@
       {
        "at": "2026-12-29T00:16",
        "views": 1045,
+       "likes": 1,
+       "comments": 0
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 1046,
        "likes": 1,
        "comments": 0
       }
@@ -27285,20 +27285,14 @@
      ]
     },
     "youtube": {
-     "views": 974,
+     "views": 976,
      "likes": 8,
      "comments": 0,
      "engagement_rate": 0.0,
-     "data_at": "2026-12-29T00:16",
-     "measured_at": "2026-12-29T00:16",
+     "data_at": "2026-12-29T15:22",
+     "measured_at": "2026-12-29T15:22",
      "source": "youtube_api",
      "history": [
-      {
-       "at": "2026-12-24T14:12",
-       "views": 974,
-       "likes": 8,
-       "comments": 0
-      },
       {
        "at": "2026-12-24T20:45",
        "views": 974,
@@ -27362,6 +27356,12 @@
       {
        "at": "2026-12-29T00:16",
        "views": 974,
+       "likes": 8,
+       "comments": 0
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 976,
        "likes": 8,
        "comments": 0
       }
@@ -28019,19 +28019,13 @@
      ]
     },
     "youtube": {
-     "views": 758,
+     "views": 761,
      "likes": 6,
      "comments": 0,
-     "data_at": "2026-12-29T00:16",
-     "measured_at": "2026-12-29T00:16",
+     "data_at": "2026-12-29T15:22",
+     "measured_at": "2026-12-29T15:22",
      "source": "youtube_api",
      "history": [
-      {
-       "at": "2026-12-24T14:12",
-       "views": 756,
-       "likes": 6,
-       "comments": 0
-      },
       {
        "at": "2026-12-24T20:45",
        "views": 756,
@@ -28095,6 +28089,12 @@
       {
        "at": "2026-12-29T00:16",
        "views": 758,
+       "likes": 6,
+       "comments": 0
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 761,
        "likes": 6,
        "comments": 0
       }
@@ -28672,16 +28672,10 @@
     },
     "youtube": {
      "engagement_rate": 0.3,
-     "data_at": "2026-12-29T00:16",
-     "measured_at": "2026-12-29T00:16",
+     "data_at": "2026-12-29T15:22",
+     "measured_at": "2026-12-29T15:22",
      "source": "youtube_api",
      "history": [
-      {
-       "at": "2026-12-24T20:45",
-       "views": 1003,
-       "likes": 3,
-       "comments": 0
-      },
       {
        "at": "2026-12-25T14:11",
        "views": 1004,
@@ -28744,9 +28738,15 @@
        "views": 1004,
        "likes": 3,
        "comments": 0
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 1006,
+       "likes": 3,
+       "comments": 0
       }
      ],
-     "views": 1004,
+     "views": 1006,
      "likes": 3,
      "comments": 0
     }
@@ -29275,19 +29275,13 @@
      ]
     },
     "youtube": {
-     "views": 978,
+     "views": 980,
      "likes": 2,
      "comments": 0,
-     "data_at": "2026-12-29T00:16",
-     "measured_at": "2026-12-29T00:16",
+     "data_at": "2026-12-29T15:22",
+     "measured_at": "2026-12-29T15:22",
      "source": "youtube_api",
      "history": [
-      {
-       "at": "2026-12-24T14:12",
-       "views": 974,
-       "likes": 2,
-       "comments": 0
-      },
       {
        "at": "2026-12-24T20:45",
        "views": 974,
@@ -29351,6 +29345,12 @@
       {
        "at": "2026-12-29T00:16",
        "views": 978,
+       "likes": 2,
+       "comments": 0
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 980,
        "likes": 2,
        "comments": 0
       }
@@ -29792,19 +29792,13 @@
    },
    "stats": {
     "youtube": {
-     "views": 1072,
+     "views": 1073,
      "likes": 10,
      "comments": 0,
-     "data_at": "2026-12-29T00:16",
-     "measured_at": "2026-12-29T00:16",
+     "data_at": "2026-12-29T15:22",
+     "measured_at": "2026-12-29T15:22",
      "source": "youtube_api",
      "history": [
-      {
-       "at": "2026-12-24T14:12",
-       "views": 1069,
-       "likes": 10,
-       "comments": 0
-      },
       {
        "at": "2026-12-24T20:45",
        "views": 1069,
@@ -29868,6 +29862,12 @@
       {
        "at": "2026-12-29T00:16",
        "views": 1072,
+       "likes": 10,
+       "comments": 0
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 1073,
        "likes": 10,
        "comments": 0
       }
@@ -29986,8 +29986,8 @@
     },
     "youtube": {
      "engagement_rate": 1.64,
-     "data_at": "2026-12-29T00:16",
-     "measured_at": "2026-12-29T00:16",
+     "data_at": "2026-12-29T15:22",
+     "measured_at": "2026-12-29T15:22",
      "source": "youtube_api",
      "history": [
       {
@@ -30046,9 +30046,15 @@
        "views": 1097,
        "likes": 18,
        "comments": 0
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 1099,
+       "likes": 18,
+       "comments": 0
       }
      ],
-     "views": 1097,
+     "views": 1099,
      "likes": 18,
      "comments": 0
     }
@@ -30489,19 +30495,13 @@
    },
    "stats": {
     "youtube": {
-     "views": 1043,
+     "views": 1047,
      "likes": 12,
      "comments": 0,
-     "data_at": "2026-12-29T00:16",
-     "measured_at": "2026-12-29T00:16",
+     "data_at": "2026-12-29T15:22",
+     "measured_at": "2026-12-29T15:22",
      "source": "youtube_api",
      "history": [
-      {
-       "at": "2026-12-24T14:12",
-       "views": 1037,
-       "likes": 12,
-       "comments": 0
-      },
       {
        "at": "2026-12-24T20:45",
        "views": 1037,
@@ -30565,6 +30565,12 @@
       {
        "at": "2026-12-29T00:16",
        "views": 1043,
+       "likes": 12,
+       "comments": 0
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 1047,
        "likes": 12,
        "comments": 0
       }
@@ -31118,19 +31124,13 @@
    },
    "stats": {
     "youtube": {
-     "views": 1072,
+     "views": 1076,
      "likes": 9,
      "comments": 0,
-     "data_at": "2026-12-29T00:16",
-     "measured_at": "2026-12-29T00:16",
+     "data_at": "2026-12-29T15:22",
+     "measured_at": "2026-12-29T15:22",
      "source": "youtube_api",
      "history": [
-      {
-       "at": "2026-12-24T14:12",
-       "views": 1058,
-       "likes": 9,
-       "comments": 0
-      },
       {
        "at": "2026-12-24T20:45",
        "views": 1066,
@@ -31194,6 +31194,12 @@
       {
        "at": "2026-12-29T00:16",
        "views": 1072,
+       "likes": 9,
+       "comments": 0
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 1076,
        "likes": 9,
        "comments": 0
       }
@@ -31686,19 +31692,13 @@
    },
    "stats": {
     "youtube": {
-     "views": 760,
+     "views": 761,
      "likes": 7,
      "comments": 0,
-     "data_at": "2026-12-29T00:16",
-     "measured_at": "2026-12-29T00:16",
+     "data_at": "2026-12-29T15:22",
+     "measured_at": "2026-12-29T15:22",
      "source": "youtube_api",
      "history": [
-      {
-       "at": "2026-12-24T14:12",
-       "views": 756,
-       "likes": 7,
-       "comments": 0
-      },
       {
        "at": "2026-12-24T20:45",
        "views": 756,
@@ -31762,6 +31762,12 @@
       {
        "at": "2026-12-29T00:16",
        "views": 760,
+       "likes": 7,
+       "comments": 0
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 761,
        "likes": 7,
        "comments": 0
       }
@@ -32254,19 +32260,13 @@
    },
    "stats": {
     "youtube": {
-     "views": 1010,
+     "views": 1012,
      "likes": 5,
      "comments": 0,
-     "data_at": "2026-12-29T00:16",
-     "measured_at": "2026-12-29T00:16",
+     "data_at": "2026-12-29T15:22",
+     "measured_at": "2026-12-29T15:22",
      "source": "youtube_api",
      "history": [
-      {
-       "at": "2026-12-24T14:12",
-       "views": 1002,
-       "likes": 5,
-       "comments": 0
-      },
       {
        "at": "2026-12-24T20:45",
        "views": 1002,
@@ -32330,6 +32330,12 @@
       {
        "at": "2026-12-29T00:16",
        "views": 1010,
+       "likes": 5,
+       "comments": 0
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 1012,
        "likes": 5,
        "comments": 0
       }
@@ -32397,19 +32403,13 @@
    },
    "stats": {
     "youtube": {
-     "views": 1015,
+     "views": 1016,
      "likes": 11,
      "comments": 0,
-     "data_at": "2026-12-29T00:16",
-     "measured_at": "2026-12-29T00:16",
+     "data_at": "2026-12-29T15:22",
+     "measured_at": "2026-12-29T15:22",
      "source": "youtube_api",
      "history": [
-      {
-       "at": "2026-12-24T14:12",
-       "views": 1008,
-       "likes": 10,
-       "comments": 0
-      },
       {
        "at": "2026-12-24T20:45",
        "views": 1008,
@@ -32473,6 +32473,12 @@
       {
        "at": "2026-12-29T00:16",
        "views": 1015,
+       "likes": 11,
+       "comments": 0
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 1016,
        "likes": 11,
        "comments": 0
       }
@@ -32965,19 +32971,13 @@
    },
    "stats": {
     "youtube": {
-     "views": 1156,
-     "likes": 13,
+     "views": 1160,
+     "likes": 14,
      "comments": 0,
-     "data_at": "2026-12-29T00:16",
-     "measured_at": "2026-12-29T00:16",
+     "data_at": "2026-12-29T15:22",
+     "measured_at": "2026-12-29T15:22",
      "source": "youtube_api",
      "history": [
-      {
-       "at": "2026-12-24T14:12",
-       "views": 919,
-       "likes": 10,
-       "comments": 0
-      },
       {
        "at": "2026-12-24T20:45",
        "views": 937,
@@ -33042,6 +33042,12 @@
        "at": "2026-12-29T00:16",
        "views": 1156,
        "likes": 13,
+       "comments": 0
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 1160,
+       "likes": 14,
        "comments": 0
       }
      ]
@@ -33552,19 +33558,13 @@
    },
    "stats": {
     "youtube": {
-     "views": 998,
+     "views": 1001,
      "likes": 7,
      "comments": 0,
-     "data_at": "2026-12-29T00:16",
-     "measured_at": "2026-12-29T00:16",
+     "data_at": "2026-12-29T15:22",
+     "measured_at": "2026-12-29T15:22",
      "source": "youtube_api",
      "history": [
-      {
-       "at": "2026-12-24T14:12",
-       "views": 894,
-       "likes": 4,
-       "comments": 0
-      },
       {
        "at": "2026-12-24T20:45",
        "views": 900,
@@ -33628,6 +33628,12 @@
       {
        "at": "2026-12-29T00:16",
        "views": 998,
+       "likes": 7,
+       "comments": 0
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 1001,
        "likes": 7,
        "comments": 0
       }
@@ -34139,19 +34145,13 @@
    },
    "stats": {
     "youtube": {
-     "views": 2072,
+     "views": 2076,
      "likes": 29,
      "comments": 0,
-     "data_at": "2026-12-29T00:16",
-     "measured_at": "2026-12-29T00:16",
+     "data_at": "2026-12-29T15:22",
+     "measured_at": "2026-12-29T15:22",
      "source": "youtube_api",
      "history": [
-      {
-       "at": "2026-12-24T14:12",
-       "views": 1926,
-       "likes": 29,
-       "comments": 0
-      },
       {
        "at": "2026-12-24T20:45",
        "views": 1988,
@@ -34215,6 +34215,12 @@
       {
        "at": "2026-12-29T00:16",
        "views": 2072,
+       "likes": 29,
+       "comments": 0
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 2076,
        "likes": 29,
        "comments": 0
       }
@@ -34726,19 +34732,13 @@
    },
    "stats": {
     "youtube": {
-     "views": 2670,
-     "likes": 30,
+     "views": 2677,
+     "likes": 31,
      "comments": 0,
-     "data_at": "2026-12-29T00:16",
-     "measured_at": "2026-12-29T00:16",
+     "data_at": "2026-12-29T15:22",
+     "measured_at": "2026-12-29T15:22",
      "source": "youtube_api",
      "history": [
-      {
-       "at": "2026-12-24T14:12",
-       "views": 0,
-       "likes": 0,
-       "comments": 0
-      },
       {
        "at": "2026-12-24T20:45",
        "views": 955,
@@ -34803,6 +34803,12 @@
        "at": "2026-12-29T00:16",
        "views": 2670,
        "likes": 30,
+       "comments": 0
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 2677,
+       "likes": 31,
        "comments": 0
       }
      ]
@@ -35351,19 +35357,13 @@
    },
    "stats": {
     "youtube": {
-     "views": 1142,
-     "likes": 14,
+     "views": 1149,
+     "likes": 15,
      "comments": 0,
-     "data_at": "2026-12-29T00:16",
-     "measured_at": "2026-12-29T00:16",
+     "data_at": "2026-12-29T15:22",
+     "measured_at": "2026-12-29T15:22",
      "source": "youtube_api",
      "history": [
-      {
-       "at": "2026-12-24T14:12",
-       "views": 0,
-       "likes": 0,
-       "comments": 0
-      },
       {
        "at": "2026-12-24T20:45",
        "views": 172,
@@ -35428,6 +35428,12 @@
        "at": "2026-12-29T00:16",
        "views": 1142,
        "likes": 14,
+       "comments": 0
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 1149,
+       "likes": 15,
        "comments": 0
       }
      ]
@@ -35976,11 +35982,11 @@
    },
    "stats": {
     "youtube": {
-     "views": 1034,
-     "likes": 21,
+     "views": 1043,
+     "likes": 23,
      "comments": 0,
-     "data_at": "2026-12-29T00:16",
-     "measured_at": "2026-12-29T00:16",
+     "data_at": "2026-12-29T15:22",
+     "measured_at": "2026-12-29T15:22",
      "source": "youtube_api",
      "history": [
       {
@@ -36041,6 +36047,12 @@
        "at": "2026-12-29T00:16",
        "views": 1034,
        "likes": 21,
+       "comments": 0
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 1043,
+       "likes": 23,
        "comments": 0
       }
      ]
@@ -36598,11 +36610,11 @@
    },
    "stats": {
     "youtube": {
-     "views": 1510,
-     "likes": 25,
+     "views": 1519,
+     "likes": 26,
      "comments": 4,
-     "data_at": "2026-12-29T00:16",
-     "measured_at": "2026-12-29T00:16",
+     "data_at": "2026-12-29T15:22",
+     "measured_at": "2026-12-29T15:22",
      "source": "youtube_api",
      "history": [
       {
@@ -36663,6 +36675,12 @@
        "at": "2026-12-29T00:16",
        "views": 1510,
        "likes": 25,
+       "comments": 4
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 1519,
+       "likes": 26,
        "comments": 4
       }
      ]
@@ -37220,11 +37238,11 @@
    },
    "stats": {
     "youtube": {
-     "views": 1359,
-     "likes": 26,
+     "views": 1366,
+     "likes": 27,
      "comments": 0,
-     "data_at": "2026-12-29T00:16",
-     "measured_at": "2026-12-29T00:16",
+     "data_at": "2026-12-29T15:22",
+     "measured_at": "2026-12-29T15:22",
      "source": "youtube_api",
      "history": [
       {
@@ -37285,6 +37303,12 @@
        "at": "2026-12-29T00:16",
        "views": 1359,
        "likes": 26,
+       "comments": 0
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 1366,
+       "likes": 27,
        "comments": 0
       }
      ]
@@ -37893,8 +37917,8 @@
     },
     "youtube": {
      "engagement_rate": 0.95,
-     "data_at": "2026-12-29T00:16",
-     "measured_at": "2026-12-29T00:16",
+     "data_at": "2026-12-29T15:22",
+     "measured_at": "2026-12-29T15:22",
      "source": "youtube_api",
      "history": [
       {
@@ -37953,9 +37977,15 @@
        "views": 1054,
        "likes": 10,
        "comments": 0
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 1056,
+       "likes": 10,
+       "comments": 0
       }
      ],
-     "views": 1054,
+     "views": 1056,
      "likes": 10,
      "comments": 0
     }
@@ -38630,8 +38660,8 @@
     },
     "youtube": {
      "engagement_rate": 1.26,
-     "data_at": "2026-12-29T00:16",
-     "measured_at": "2026-12-29T00:16",
+     "data_at": "2026-12-29T15:22",
+     "measured_at": "2026-12-29T15:22",
      "source": "youtube_api",
      "history": [
       {
@@ -38690,9 +38720,15 @@
        "views": 1039,
        "likes": 13,
        "comments": 0
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 1041,
+       "likes": 13,
+       "comments": 0
       }
      ],
-     "views": 1039,
+     "views": 1041,
      "likes": 13,
      "comments": 0
     }
@@ -39724,16 +39760,10 @@
     },
     "youtube": {
      "engagement_rate": 1.09,
-     "data_at": "2026-12-29T00:16",
-     "measured_at": "2026-12-29T00:16",
+     "data_at": "2026-12-29T15:22",
+     "measured_at": "2026-12-29T15:22",
      "source": "youtube_api",
      "history": [
-      {
-       "at": "2026-12-25T17:19",
-       "views": 2686,
-       "likes": 28,
-       "comments": 0
-      },
       {
        "at": "2026-12-25T20:41",
        "views": 2728,
@@ -39790,10 +39820,16 @@
        "views": 2766,
        "likes": 32,
        "comments": 0
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 2772,
+       "likes": 33,
+       "comments": 0
       }
      ],
-     "views": 2766,
-     "likes": 32,
+     "views": 2772,
+     "likes": 33,
      "comments": 0
     }
    },
@@ -40737,20 +40773,20 @@
    "published_at": "2026-12-26T16:57",
    "links": {
     "instagram": "https://www.instagram.com/reel/Dha1dqHN-TB/",
-    "tiktok": "https://tiktok.com/@mayday.atlas/video/7723658133054262561"
+    "tiktok": "https://www.tiktok.com/@whatifearl/video/7723658133054262561?utm_campaign=tt4d_open_api&utm_source=7103819247981182978"
    },
    "stats": {
     "tiktok": {
-     "views": 234,
+     "views": 236,
      "likes": 4,
      "comments": 0,
      "shares": 0,
-     "reach": 155,
-     "engagement_rate": 1.71,
-     "avg_view_s": 8.95,
-     "avg_view_pct": 17.5,
-     "data_at": "2026-12-28T05:07",
-     "measured_at": "2026-12-28T17:07",
+     "reach": 230,
+     "engagement_rate": 1.69,
+     "avg_view_s": 8.86,
+     "avg_view_pct": 17.3,
+     "data_at": "2026-12-29T04:55",
+     "measured_at": "2026-12-29T15:22",
      "source": "buffer",
      "history": [
       {
@@ -40788,6 +40824,15 @@
        "shares": 0,
        "avg_view_s": 8.95,
        "avg_view_pct": 17.5
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 236,
+       "likes": 4,
+       "comments": 0,
+       "shares": 0,
+       "avg_view_s": 8.86,
+       "avg_view_pct": 17.3
       }
      ]
     },
@@ -40801,8 +40846,8 @@
      "engagement_rate": 4.43,
      "avg_view_s": 25.47,
      "avg_view_pct": 49.8,
-     "data_at": "2026-12-28T14:48",
-     "measured_at": "2026-12-28T17:07",
+     "data_at": "2026-12-29T14:48",
+     "measured_at": "2026-12-29T15:22",
      "source": "buffer",
      "history": [
       {
@@ -40834,6 +40879,16 @@
        "saves": 1,
        "avg_view_s": 25.47,
        "avg_view_pct": 49.8
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 1615,
+       "likes": 48,
+       "comments": 0,
+       "shares": 0,
+       "saves": 1,
+       "avg_view_s": 25.47,
+       "avg_view_pct": 49.8
       }
      ]
     }
@@ -40858,8 +40913,8 @@
      "engagement_rate": 0.0,
      "avg_view_s": 5.01,
      "avg_view_pct": 10.3,
-     "data_at": "2026-12-28T05:07",
-     "measured_at": "2026-12-28T17:07",
+     "data_at": "2026-12-29T04:08",
+     "measured_at": "2026-12-29T15:22",
      "source": "buffer",
      "history": [
       {
@@ -40897,15 +40952,24 @@
        "shares": 0,
        "avg_view_s": 5.01,
        "avg_view_pct": 10.3
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 0,
+       "likes": 1,
+       "comments": 0,
+       "shares": 0,
+       "avg_view_s": 5.01,
+       "avg_view_pct": 10.3
       }
      ]
     },
     "youtube": {
-     "views": 1022,
-     "likes": 11,
+     "views": 1044,
+     "likes": 12,
      "comments": 0,
-     "data_at": "2026-12-29T00:16",
-     "measured_at": "2026-12-29T00:16",
+     "data_at": "2026-12-29T15:22",
+     "measured_at": "2026-12-29T15:22",
      "source": "youtube_api",
      "history": [
       {
@@ -40949,6 +41013,12 @@
        "views": 1022,
        "likes": 11,
        "comments": 0
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 1044,
+       "likes": 12,
+       "comments": 0
       }
      ]
     },
@@ -40962,8 +41032,8 @@
      "engagement_rate": 2.92,
      "avg_view_s": 25.34,
      "avg_view_pct": 52.2,
-     "data_at": "2026-12-28T14:48",
-     "measured_at": "2026-12-28T17:07",
+     "data_at": "2026-12-29T14:48",
+     "measured_at": "2026-12-29T15:22",
      "source": "buffer",
      "history": [
       {
@@ -40988,6 +41058,16 @@
       },
       {
        "at": "2026-12-28T17:07",
+       "views": 1353,
+       "likes": 29,
+       "comments": 0,
+       "shares": 0,
+       "saves": 1,
+       "avg_view_s": 25.34,
+       "avg_view_pct": 52.2
+      },
+      {
+       "at": "2026-12-29T15:22",
        "views": 1353,
        "likes": 29,
        "comments": 0,
@@ -41430,20 +41510,20 @@
    "published_at": "2026-12-26T14:58",
    "links": {
     "instagram": "https://www.instagram.com/reel/DhanwIjhSn_/",
-    "tiktok": "https://tiktok.com/@mayday.atlas/video/7723627266852375841"
+    "tiktok": "https://www.tiktok.com/@whatifearl/video/7723627266852375841?utm_campaign=tt4d_open_api&utm_source=7103819247981182978"
    },
    "stats": {
     "tiktok": {
-     "views": 8,
+     "views": 9,
      "likes": 0,
      "comments": 0,
      "shares": 0,
-     "reach": 0,
+     "reach": 7,
      "engagement_rate": 0.0,
-     "avg_view_s": 1.39,
-     "avg_view_pct": 2.7,
-     "data_at": "2026-12-28T05:07",
-     "measured_at": "2026-12-28T17:07",
+     "avg_view_s": 1.77,
+     "avg_view_pct": 3.4,
+     "data_at": "2026-12-29T04:55",
+     "measured_at": "2026-12-29T15:22",
      "source": "buffer",
      "history": [
       {
@@ -41481,6 +41561,15 @@
        "shares": 0,
        "avg_view_s": 1.39,
        "avg_view_pct": 2.7
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 9,
+       "likes": 0,
+       "comments": 0,
+       "shares": 0,
+       "avg_view_s": 1.77,
+       "avg_view_pct": 3.4
       }
      ]
     },
@@ -41494,8 +41583,8 @@
      "engagement_rate": 3.99,
      "avg_view_s": 29.7,
      "avg_view_pct": 57.8,
-     "data_at": "2026-12-28T14:48",
-     "measured_at": "2026-12-28T17:07",
+     "data_at": "2026-12-29T14:48",
+     "measured_at": "2026-12-29T15:22",
      "source": "buffer",
      "history": [
       {
@@ -41527,6 +41616,16 @@
        "saves": 1,
        "avg_view_s": 29.7,
        "avg_view_pct": 57.8
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 1763,
+       "likes": 43,
+       "comments": 0,
+       "shares": 0,
+       "saves": 1,
+       "avg_view_s": 29.7,
+       "avg_view_pct": 57.8
       }
      ]
     }
@@ -41539,20 +41638,20 @@
    "links": {
     "youtube": "https://youtube.com/shorts/G-UA7mfZqU0",
     "instagram": "https://www.instagram.com/reel/DhbNkYTN8q7/",
-    "tiktok": "https://tiktok.com/@mayday.atlas/video/7723712176900377895"
+    "tiktok": "https://www.tiktok.com/@whatifearl/video/7723712176900377895?utm_campaign=tt4d_open_api&utm_source=7103819247981182978"
    },
    "stats": {
     "tiktok": {
-     "views": 2,
+     "views": 3,
      "likes": 0,
      "comments": 0,
      "shares": 0,
-     "reach": 0,
+     "reach": 2,
      "engagement_rate": 0.0,
-     "avg_view_s": 24.47,
-     "avg_view_pct": 46.0,
-     "data_at": "2026-12-28T05:07",
-     "measured_at": "2026-12-28T17:07",
+     "avg_view_s": 40.68,
+     "avg_view_pct": 76.5,
+     "data_at": "2026-12-29T04:55",
+     "measured_at": "2026-12-29T15:22",
      "source": "buffer",
      "history": [
       {
@@ -41590,15 +41689,24 @@
        "shares": 0,
        "avg_view_s": 24.47,
        "avg_view_pct": 46.0
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 3,
+       "likes": 0,
+       "comments": 0,
+       "shares": 0,
+       "avg_view_s": 40.68,
+       "avg_view_pct": 76.5
       }
      ]
     },
     "youtube": {
-     "views": 1075,
-     "likes": 18,
+     "views": 1094,
+     "likes": 19,
      "comments": 0,
-     "data_at": "2026-12-29T00:16",
-     "measured_at": "2026-12-29T00:16",
+     "data_at": "2026-12-29T15:22",
+     "measured_at": "2026-12-29T15:22",
      "source": "youtube_api",
      "history": [
       {
@@ -41642,6 +41750,12 @@
        "views": 1075,
        "likes": 18,
        "comments": 0
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 1094,
+       "likes": 19,
+       "comments": 0
       }
      ]
     },
@@ -41655,8 +41769,8 @@
      "engagement_rate": 2.97,
      "avg_view_s": 27.77,
      "avg_view_pct": 52.2,
-     "data_at": "2026-12-28T14:48",
-     "measured_at": "2026-12-28T17:07",
+     "data_at": "2026-12-29T14:48",
+     "measured_at": "2026-12-29T15:22",
      "source": "buffer",
      "history": [
       {
@@ -41681,6 +41795,16 @@
       },
       {
        "at": "2026-12-28T17:07",
+       "views": 1551,
+       "likes": 29,
+       "comments": 0,
+       "shares": 0,
+       "saves": 2,
+       "avg_view_s": 27.77,
+       "avg_view_pct": 52.2
+      },
+      {
+       "at": "2026-12-29T15:22",
        "views": 1551,
        "likes": 29,
        "comments": 0,
@@ -42123,20 +42247,20 @@
    "published_at": "2026-12-26T18:02",
    "links": {
     "instagram": "https://www.instagram.com/reel/Dha92ELBC0J/",
-    "tiktok": "https://tiktok.com/@mayday.atlas/video/7723676216846257441"
+    "tiktok": "https://www.tiktok.com/@whatifearl/video/7723676216846257441?utm_campaign=tt4d_open_api&utm_source=7103819247981182978"
    },
    "stats": {
     "tiktok": {
-     "views": 718,
+     "views": 723,
      "likes": 39,
      "comments": 0,
      "shares": 2,
-     "reach": 0,
-     "engagement_rate": 5.71,
-     "avg_view_s": 18.67,
-     "avg_view_pct": 34.1,
-     "data_at": "2026-12-28T05:07",
-     "measured_at": "2026-12-28T17:07",
+     "reach": 705,
+     "engagement_rate": 5.67,
+     "avg_view_s": 18.71,
+     "avg_view_pct": 34.2,
+     "data_at": "2026-12-29T04:55",
+     "measured_at": "2026-12-29T15:22",
      "source": "buffer",
      "history": [
       {
@@ -42174,6 +42298,15 @@
        "shares": 2,
        "avg_view_s": 18.67,
        "avg_view_pct": 34.1
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 723,
+       "likes": 39,
+       "comments": 0,
+       "shares": 2,
+       "avg_view_s": 18.71,
+       "avg_view_pct": 34.2
       }
      ]
     },
@@ -42187,8 +42320,8 @@
      "engagement_rate": 3.27,
      "avg_view_s": 26.61,
      "avg_view_pct": 48.6,
-     "data_at": "2026-12-28T14:48",
-     "measured_at": "2026-12-28T17:07",
+     "data_at": "2026-12-29T14:48",
+     "measured_at": "2026-12-29T15:22",
      "source": "buffer",
      "history": [
       {
@@ -42220,6 +42353,16 @@
        "saves": 2,
        "avg_view_s": 26.61,
        "avg_view_pct": 48.6
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 1730,
+       "likes": 37,
+       "comments": 0,
+       "shares": 0,
+       "saves": 2,
+       "avg_view_s": 26.61,
+       "avg_view_pct": 48.6
       }
      ]
     }
@@ -42230,20 +42373,20 @@
    "published_at": "2026-12-26T12:57",
    "links": {
     "instagram": "https://www.instagram.com/reel/DhaZ7zusyQY/",
-    "tiktok": "https://tiktok.com/@mayday.atlas/video/7723596138275769639"
+    "tiktok": "https://www.tiktok.com/@whatifearl/video/7723596138275769639?utm_campaign=tt4d_open_api&utm_source=7103819247981182978"
    },
    "stats": {
     "tiktok": {
-     "views": 3,
+     "views": 4,
      "likes": 0,
      "comments": 0,
      "shares": 0,
-     "reach": 0,
+     "reach": 3,
      "engagement_rate": 0.0,
-     "avg_view_s": 0.62,
-     "avg_view_pct": 1.3,
-     "data_at": "2026-12-28T05:07",
-     "measured_at": "2026-12-28T17:07",
+     "avg_view_s": 1.22,
+     "avg_view_pct": 2.7,
+     "data_at": "2026-12-29T04:55",
+     "measured_at": "2026-12-29T15:22",
      "source": "buffer",
      "history": [
       {
@@ -42281,6 +42424,15 @@
        "shares": 0,
        "avg_view_s": 0.62,
        "avg_view_pct": 1.3
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 4,
+       "likes": 0,
+       "comments": 0,
+       "shares": 0,
+       "avg_view_s": 1.22,
+       "avg_view_pct": 2.7
       }
      ]
     },
@@ -42294,8 +42446,8 @@
      "engagement_rate": 2.47,
      "avg_view_s": 15.9,
      "avg_view_pct": 34.5,
-     "data_at": "2026-12-28T14:48",
-     "measured_at": "2026-12-28T17:07",
+     "data_at": "2026-12-29T14:48",
+     "measured_at": "2026-12-29T15:22",
      "source": "buffer",
      "history": [
       {
@@ -42327,6 +42479,16 @@
        "saves": 1,
        "avg_view_s": 15.9,
        "avg_view_pct": 34.5
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 774,
+       "likes": 13,
+       "comments": 0,
+       "shares": 0,
+       "saves": 1,
+       "avg_view_s": 15.9,
+       "avg_view_pct": 34.5
       }
      ]
     }
@@ -42338,20 +42500,20 @@
    "published_at": "2026-12-27T12:58",
    "links": {
     "instagram": "https://www.instagram.com/reel/Dhc-94-MJzl/",
-    "tiktok": "https://tiktok.com/@mayday.atlas/video/7723967567169080615"
+    "tiktok": "https://www.tiktok.com/@whatifearl/video/7723967567169080615?utm_campaign=tt4d_open_api&utm_source=7103819247981182978"
    },
    "stats": {
     "tiktok": {
-     "views": 351,
-     "likes": 5,
+     "views": 485,
+     "likes": 7,
      "comments": 0,
      "shares": 0,
-     "reach": 0,
-     "engagement_rate": 1.42,
-     "avg_view_s": 11.4,
-     "avg_view_pct": 25.1,
-     "data_at": "2026-12-28T05:07",
-     "measured_at": "2026-12-28T17:07",
+     "reach": 315,
+     "engagement_rate": 1.44,
+     "avg_view_s": 12.43,
+     "avg_view_pct": 27.4,
+     "data_at": "2026-12-29T04:55",
+     "measured_at": "2026-12-29T15:22",
      "source": "buffer",
      "history": [
       {
@@ -42380,6 +42542,15 @@
        "shares": 0,
        "avg_view_s": 11.4,
        "avg_view_pct": 25.1
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 485,
+       "likes": 7,
+       "comments": 0,
+       "shares": 0,
+       "avg_view_s": 12.43,
+       "avg_view_pct": 27.4
       }
      ]
     },
@@ -42393,12 +42564,22 @@
      "engagement_rate": 4.21,
      "avg_view_s": 37.87,
      "avg_view_pct": 83.4,
-     "data_at": "2026-12-28T14:48",
-     "measured_at": "2026-12-28T17:07",
+     "data_at": "2026-12-29T14:48",
+     "measured_at": "2026-12-29T15:22",
      "source": "buffer",
      "history": [
       {
        "at": "2026-12-28T17:07",
+       "views": 1567,
+       "likes": 45,
+       "comments": 0,
+       "shares": 0,
+       "saves": 1,
+       "avg_view_s": 37.87,
+       "avg_view_pct": 83.4
+      },
+      {
+       "at": "2026-12-29T15:22",
        "views": 1567,
        "likes": 45,
        "comments": 0,
@@ -42417,20 +42598,20 @@
    "published_at": "2026-12-27T14:58",
    "links": {
     "instagram": "https://www.instagram.com/reel/DhdMqrosPNp/",
-    "tiktok": "https://tiktok.com/@mayday.atlas/video/7723998480544435489"
+    "tiktok": "https://www.tiktok.com/@whatifearl/video/7723998480544435489?utm_campaign=tt4d_open_api&utm_source=7103819247981182978"
    },
    "stats": {
     "tiktok": {
-     "views": 319,
+     "views": 463,
      "likes": 5,
      "comments": 0,
      "shares": 0,
-     "reach": 0,
-     "engagement_rate": 1.57,
-     "avg_view_s": 6.54,
-     "avg_view_pct": 16.0,
-     "data_at": "2026-12-28T05:07",
-     "measured_at": "2026-12-28T17:07",
+     "reach": 288,
+     "engagement_rate": 1.08,
+     "avg_view_s": 8.32,
+     "avg_view_pct": 20.3,
+     "data_at": "2026-12-29T04:55",
+     "measured_at": "2026-12-29T15:22",
      "source": "buffer",
      "history": [
       {
@@ -42459,21 +42640,30 @@
        "shares": 0,
        "avg_view_s": 6.54,
        "avg_view_pct": 16.0
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 463,
+       "likes": 5,
+       "comments": 0,
+       "shares": 0,
+       "avg_view_s": 8.32,
+       "avg_view_pct": 20.3
       }
      ]
     },
     "instagram": {
-     "views": 638,
+     "views": 639,
      "likes": 9,
      "comments": 0,
      "shares": 0,
      "saves": 2,
-     "reach": 469,
-     "engagement_rate": 2.99,
-     "avg_view_s": 16.52,
-     "avg_view_pct": 40.4,
-     "data_at": "2026-12-28T14:48",
-     "measured_at": "2026-12-28T17:07",
+     "reach": 473,
+     "engagement_rate": 2.96,
+     "avg_view_s": 16.48,
+     "avg_view_pct": 40.3,
+     "data_at": "2026-12-29T14:48",
+     "measured_at": "2026-12-29T15:22",
      "source": "buffer",
      "history": [
       {
@@ -42485,6 +42675,16 @@
        "saves": 2,
        "avg_view_s": 16.52,
        "avg_view_pct": 40.4
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 639,
+       "likes": 9,
+       "comments": 0,
+       "shares": 0,
+       "saves": 2,
+       "avg_view_s": 16.48,
+       "avg_view_pct": 40.3
       }
      ]
     }
@@ -42496,20 +42696,20 @@
    "published_at": "2026-12-27T16:59",
    "links": {
     "instagram": "https://www.instagram.com/reel/Dhdad7izF-L/",
-    "tiktok": "https://tiktok.com/@mayday.atlas/video/7724029554456530209"
+    "tiktok": "https://www.tiktok.com/@whatifearl/video/7724029554456530209?utm_campaign=tt4d_open_api&utm_source=7103819247981182978"
    },
    "stats": {
     "tiktok": {
-     "views": 671,
+     "views": 682,
      "likes": 12,
      "comments": 0,
      "shares": 0,
-     "reach": 0,
-     "engagement_rate": 1.79,
-     "avg_view_s": 14.77,
-     "avg_view_pct": 36.5,
-     "data_at": "2026-12-28T05:07",
-     "measured_at": "2026-12-28T17:07",
+     "reach": 658,
+     "engagement_rate": 1.76,
+     "avg_view_s": 14.83,
+     "avg_view_pct": 36.6,
+     "data_at": "2026-12-29T04:55",
+     "measured_at": "2026-12-29T15:22",
      "source": "buffer",
      "history": [
       {
@@ -42538,6 +42738,15 @@
        "shares": 0,
        "avg_view_s": 14.77,
        "avg_view_pct": 36.5
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 682,
+       "likes": 12,
+       "comments": 0,
+       "shares": 0,
+       "avg_view_s": 14.83,
+       "avg_view_pct": 36.6
       }
      ]
     },
@@ -42549,10 +42758,10 @@
      "saves": 5,
      "reach": 1103,
      "engagement_rate": 3.99,
-     "avg_view_s": 20.94,
+     "avg_view_s": 20.93,
      "avg_view_pct": 51.7,
-     "data_at": "2026-12-28T14:48",
-     "measured_at": "2026-12-28T17:07",
+     "data_at": "2026-12-29T14:48",
+     "measured_at": "2026-12-29T15:22",
      "source": "buffer",
      "history": [
       {
@@ -42563,6 +42772,16 @@
        "shares": 0,
        "saves": 5,
        "avg_view_s": 20.94,
+       "avg_view_pct": 51.7
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 1591,
+       "likes": 35,
+       "comments": 0,
+       "shares": 0,
+       "saves": 5,
+       "avg_view_s": 20.93,
        "avg_view_pct": 51.7
       }
      ]
@@ -42576,20 +42795,20 @@
    "links": {
     "youtube": "https://youtube.com/shorts/u9rxqy8L13k",
     "instagram": "https://www.instagram.com/reel/DhdhD5PpeSg/",
-    "tiktok": "https://tiktok.com/@mayday.atlas/video/7724044563765136673"
+    "tiktok": "https://www.tiktok.com/@whatifearl/video/7724044563765136673?utm_campaign=tt4d_open_api&utm_source=7103819247981182978"
    },
    "stats": {
     "tiktok": {
-     "views": 7,
-     "likes": 1,
+     "views": 8,
+     "likes": 2,
      "comments": 0,
      "shares": 0,
-     "reach": 0,
-     "engagement_rate": 14.29,
-     "avg_view_s": 18.3,
-     "avg_view_pct": 40.0,
-     "data_at": "2026-12-28T05:07",
-     "measured_at": "2026-12-28T17:07",
+     "reach": 6,
+     "engagement_rate": 25.0,
+     "avg_view_s": 19.6,
+     "avg_view_pct": 42.9,
+     "data_at": "2026-12-29T04:55",
+     "measured_at": "2026-12-29T15:22",
      "source": "buffer",
      "history": [
       {
@@ -42618,15 +42837,24 @@
        "shares": 0,
        "avg_view_s": 18.3,
        "avg_view_pct": 40.0
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 8,
+       "likes": 2,
+       "comments": 0,
+       "shares": 0,
+       "avg_view_s": 19.6,
+       "avg_view_pct": 42.9
       }
      ]
     },
     "youtube": {
-     "views": 10488,
-     "likes": 187,
+     "views": 10714,
+     "likes": 188,
      "comments": 5,
-     "data_at": "2026-12-29T00:16",
-     "measured_at": "2026-12-29T00:16",
+     "data_at": "2026-12-29T15:22",
+     "measured_at": "2026-12-29T15:22",
      "source": "youtube_api",
      "history": [
       {
@@ -42658,21 +42886,27 @@
        "views": 10488,
        "likes": 187,
        "comments": 5
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 10714,
+       "likes": 188,
+       "comments": 5
       }
      ]
     },
     "instagram": {
-     "views": 1975,
-     "likes": 53,
+     "views": 1977,
+     "likes": 54,
      "comments": 1,
      "shares": 0,
      "saves": 4,
      "reach": 1164,
-     "engagement_rate": 5.41,
-     "avg_view_s": 29.74,
-     "avg_view_pct": 65.0,
-     "data_at": "2026-12-28T14:48",
-     "measured_at": "2026-12-28T17:07",
+     "engagement_rate": 5.5,
+     "avg_view_s": 29.69,
+     "avg_view_pct": 64.9,
+     "data_at": "2026-12-29T14:48",
+     "measured_at": "2026-12-29T15:22",
      "source": "buffer",
      "history": [
       {
@@ -42684,6 +42918,16 @@
        "saves": 4,
        "avg_view_s": 29.74,
        "avg_view_pct": 65.0
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 1977,
+       "likes": 54,
+       "comments": 1,
+       "shares": 0,
+       "saves": 4,
+       "avg_view_s": 29.69,
+       "avg_view_pct": 64.9
       }
      ]
     }
@@ -42694,21 +42938,21 @@
    "published_at": "2026-12-27T22:58",
    "links": {
     "instagram": "https://www.instagram.com/reel/DheDibDhRdX/",
-    "tiktok": "https://tiktok.com/@mayday.atlas/video/7724122176273517857",
+    "tiktok": "https://www.tiktok.com/@whatifearl/video/7724122176273517857?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
     "youtube": "https://www.youtube.com/shorts/CL8E1yY88xI"
    },
    "stats": {
     "tiktok": {
-     "views": 282,
-     "likes": 6,
+     "views": 576,
+     "likes": 13,
      "comments": 0,
      "shares": 0,
-     "reach": 0,
-     "engagement_rate": 2.13,
-     "avg_view_s": 11.24,
-     "avg_view_pct": 17.1,
-     "data_at": "2026-12-28T05:07",
-     "measured_at": "2026-12-28T17:07",
+     "reach": 42,
+     "engagement_rate": 2.26,
+     "avg_view_s": 15.02,
+     "avg_view_pct": 22.8,
+     "data_at": "2026-12-29T04:55",
+     "measured_at": "2026-12-29T15:22",
      "source": "buffer",
      "history": [
       {
@@ -42737,16 +42981,25 @@
        "shares": 0,
        "avg_view_s": 11.24,
        "avg_view_pct": 17.1
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 576,
+       "likes": 13,
+       "comments": 0,
+       "shares": 0,
+       "avg_view_s": 15.02,
+       "avg_view_pct": 22.8
       }
      ]
     },
     "youtube": {
-     "views": 4947,
-     "likes": 51,
+     "views": 5199,
+     "likes": 54,
      "comments": 0,
      "engagement_rate": 2.21,
-     "data_at": "2026-12-29T00:16",
-     "measured_at": "2026-12-29T00:16",
+     "data_at": "2026-12-29T15:22",
+     "measured_at": "2026-12-29T15:22",
      "source": "youtube_api",
      "history": [
       {
@@ -42775,6 +43028,15 @@
        "views": 4947,
        "likes": 51,
        "comments": 0
+      },
+      {
+       "at": "2026-12-29T15:22"
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 5199,
+       "likes": 54,
+       "comments": 0
       }
      ]
     },
@@ -42786,10 +43048,10 @@
      "saves": 2,
      "reach": 1200,
      "engagement_rate": 4.17,
-     "avg_view_s": 38.07,
+     "avg_view_s": 38.02,
      "avg_view_pct": 57.8,
-     "data_at": "2026-12-28T14:48",
-     "measured_at": "2026-12-28T17:07",
+     "data_at": "2026-12-29T14:48",
+     "measured_at": "2026-12-29T15:22",
      "source": "buffer",
      "history": [
       {
@@ -42800,6 +43062,16 @@
        "shares": 0,
        "saves": 2,
        "avg_view_s": 38.07,
+       "avg_view_pct": 57.8
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 1896,
+       "likes": 46,
+       "comments": 0,
+       "shares": 0,
+       "saves": 2,
+       "avg_view_s": 38.02,
        "avg_view_pct": 57.8
       }
      ]
@@ -42812,20 +43084,20 @@
    "links": {
     "youtube": "https://youtube.com/shorts/JBB75QWv1BY",
     "instagram": "https://www.instagram.com/reel/DhdyZd_B_9X/",
-    "tiktok": "https://tiktok.com/@mayday.atlas/video/7724083533718752551"
+    "tiktok": "https://www.tiktok.com/@whatifearl/video/7724083533718752551?utm_campaign=tt4d_open_api&utm_source=7103819247981182978"
    },
    "stats": {
     "tiktok": {
-     "views": 269,
+     "views": 305,
      "likes": 3,
      "comments": 0,
      "shares": 0,
-     "reach": 0,
-     "engagement_rate": 1.12,
-     "avg_view_s": 9.75,
-     "avg_view_pct": 19.6,
-     "data_at": "2026-12-28T05:07",
-     "measured_at": "2026-12-28T17:07",
+     "reach": 193,
+     "engagement_rate": 0.98,
+     "avg_view_s": 10.38,
+     "avg_view_pct": 20.9,
+     "data_at": "2026-12-29T04:55",
+     "measured_at": "2026-12-29T15:22",
      "source": "buffer",
      "history": [
       {
@@ -42854,15 +43126,24 @@
        "shares": 0,
        "avg_view_s": 9.75,
        "avg_view_pct": 19.6
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 305,
+       "likes": 3,
+       "comments": 0,
+       "shares": 0,
+       "avg_view_s": 10.38,
+       "avg_view_pct": 20.9
       }
      ]
     },
     "youtube": {
-     "views": 1188,
-     "likes": 17,
+     "views": 1220,
+     "likes": 19,
      "comments": 1,
-     "data_at": "2026-12-29T00:16",
-     "measured_at": "2026-12-29T00:16",
+     "data_at": "2026-12-29T15:22",
+     "measured_at": "2026-12-29T15:22",
      "source": "youtube_api",
      "history": [
       {
@@ -42894,21 +43175,27 @@
        "views": 1188,
        "likes": 17,
        "comments": 1
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 1220,
+       "likes": 19,
+       "comments": 1
       }
      ]
     },
     "instagram": {
-     "views": 1220,
+     "views": 1221,
      "likes": 21,
      "comments": 0,
      "shares": 0,
      "saves": 2,
-     "reach": 1014,
-     "engagement_rate": 2.47,
-     "avg_view_s": 18.27,
+     "reach": 1016,
+     "engagement_rate": 2.46,
+     "avg_view_s": 18.26,
      "avg_view_pct": 36.8,
-     "data_at": "2026-12-28T14:48",
-     "measured_at": "2026-12-28T17:07",
+     "data_at": "2026-12-29T14:48",
+     "measured_at": "2026-12-29T15:22",
      "source": "buffer",
      "history": [
       {
@@ -42920,6 +43207,16 @@
        "saves": 2,
        "avg_view_s": 18.27,
        "avg_view_pct": 36.8
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 1221,
+       "likes": 21,
+       "comments": 0,
+       "shares": 0,
+       "saves": 2,
+       "avg_view_s": 18.26,
+       "avg_view_pct": 36.8
       }
      ]
     }
@@ -42929,15 +43226,17 @@
    "id": "2026-12-28-called-in-sick-01-en",
    "published_at": "2026-12-28T22:57",
    "links": {
-    "youtube": "https://youtube.com/shorts/tsFUbovErAw"
+    "youtube": "https://youtube.com/shorts/tsFUbovErAw",
+    "instagram": "https://www.instagram.com/reel/DhgoTVVRzJH/",
+    "tiktok": "https://www.tiktok.com/@whatifearl/video/7724493199217118503?utm_campaign=tt4d_open_api&utm_source=7103819247981182978"
    },
    "stats": {
     "youtube": {
-     "views": 257,
-     "likes": 4,
+     "views": 1030,
+     "likes": 19,
      "comments": 0,
-     "data_at": "2026-12-29T00:16",
-     "measured_at": "2026-12-29T00:16",
+     "data_at": "2026-12-29T15:22",
+     "measured_at": "2026-12-29T15:22",
      "source": "youtube_api",
      "history": [
       {
@@ -42957,20 +43256,26 @@
        "views": 257,
        "likes": 4,
        "comments": 0
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 1030,
+       "likes": 19,
+       "comments": 0
       }
      ]
     },
     "tiktok": {
-     "views": 0,
-     "likes": 0,
+     "views": 834,
+     "likes": 25,
      "comments": 0,
      "shares": 0,
      "reach": 0,
-     "engagement_rate": 0.0,
-     "avg_view_s": 0.0,
-     "avg_view_pct": 0.0,
-     "data_at": "2026-12-28T00:01",
-     "measured_at": "2026-12-28T17:07",
+     "engagement_rate": 3.0,
+     "avg_view_s": 19.41,
+     "avg_view_pct": 33.5,
+     "data_at": "2026-12-29T04:55",
+     "measured_at": "2026-12-29T15:22",
      "source": "buffer",
      "history": [
       {
@@ -42981,6 +43286,41 @@
        "shares": 0,
        "avg_view_s": 0.0,
        "avg_view_pct": 0.0
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 834,
+       "likes": 25,
+       "comments": 0,
+       "shares": 0,
+       "avg_view_s": 19.41,
+       "avg_view_pct": 33.5
+      }
+     ]
+    },
+    "instagram": {
+     "views": 1649,
+     "likes": 35,
+     "comments": 0,
+     "shares": 0,
+     "saves": 1,
+     "reach": 1061,
+     "engagement_rate": 3.49,
+     "avg_view_s": 32.02,
+     "avg_view_pct": 55.2,
+     "data_at": "2026-12-29T14:48",
+     "measured_at": "2026-12-29T15:22",
+     "source": "buffer",
+     "history": [
+      {
+       "at": "2026-12-29T15:22",
+       "views": 1649,
+       "likes": 35,
+       "comments": 0,
+       "shares": 0,
+       "saves": 1,
+       "avg_view_s": 32.02,
+       "avg_view_pct": 55.2
       }
      ]
     }
@@ -42997,8 +43337,8 @@
      "views": 0,
      "likes": 0,
      "comments": 0,
-     "data_at": "2026-12-29T00:16",
-     "measured_at": "2026-12-29T00:16",
+     "data_at": "2026-12-29T15:22",
+     "measured_at": "2026-12-29T15:22",
      "source": "youtube_api",
      "history": [
       {
@@ -43018,6 +43358,12 @@
        "views": 0,
        "likes": 0,
        "comments": 0
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 0,
+       "likes": 0,
+       "comments": 0
       }
      ]
     },
@@ -43031,11 +43377,20 @@
      "avg_view_s": 0.0,
      "avg_view_pct": 0.0,
      "data_at": "2026-12-28T00:22",
-     "measured_at": "2026-12-28T17:07",
+     "measured_at": "2026-12-29T15:22",
      "source": "buffer",
      "history": [
       {
        "at": "2026-12-28T17:07",
+       "views": 0,
+       "likes": 0,
+       "comments": 0,
+       "shares": 0,
+       "avg_view_s": 0.0,
+       "avg_view_pct": 0.0
+      },
+      {
+       "at": "2026-12-29T15:22",
        "views": 0,
        "likes": 0,
        "comments": 0,
@@ -43051,15 +43406,17 @@
    "id": "2026-12-28-wrong-car-01-en",
    "published_at": "2026-12-28T20:27",
    "links": {
-    "youtube": "https://youtube.com/shorts/U3igp-jgXs0"
+    "youtube": "https://youtube.com/shorts/U3igp-jgXs0",
+    "instagram": "https://www.instagram.com/reel/DhgXK0oAy1l/",
+    "tiktok": "https://www.tiktok.com/@whatifearl/video/7724454610835918119?utm_campaign=tt4d_open_api&utm_source=7103819247981182978"
    },
    "stats": {
     "youtube": {
-     "views": 984,
-     "likes": 24,
+     "views": 1884,
+     "likes": 37,
      "comments": 0,
-     "data_at": "2026-12-29T00:16",
-     "measured_at": "2026-12-29T00:16",
+     "data_at": "2026-12-29T15:22",
+     "measured_at": "2026-12-29T15:22",
      "source": "youtube_api",
      "history": [
       {
@@ -43079,20 +43436,26 @@
        "views": 984,
        "likes": 24,
        "comments": 0
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 1884,
+       "likes": 37,
+       "comments": 0
       }
      ]
     },
     "tiktok": {
-     "views": 0,
-     "likes": 0,
+     "views": 353,
+     "likes": 2,
      "comments": 0,
      "shares": 0,
      "reach": 0,
-     "engagement_rate": 0.0,
-     "avg_view_s": 0.0,
-     "avg_view_pct": 0.0,
-     "data_at": "2026-12-28T00:04",
-     "measured_at": "2026-12-28T17:07",
+     "engagement_rate": 0.57,
+     "avg_view_s": 15.07,
+     "avg_view_pct": 29.1,
+     "data_at": "2026-12-29T04:55",
+     "measured_at": "2026-12-29T15:22",
      "source": "buffer",
      "history": [
       {
@@ -43103,6 +43466,41 @@
        "shares": 0,
        "avg_view_s": 0.0,
        "avg_view_pct": 0.0
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 353,
+       "likes": 2,
+       "comments": 0,
+       "shares": 0,
+       "avg_view_s": 15.07,
+       "avg_view_pct": 29.1
+      }
+     ]
+    },
+    "instagram": {
+     "views": 1759,
+     "likes": 32,
+     "comments": 0,
+     "shares": 8,
+     "saves": 0,
+     "reach": 1086,
+     "engagement_rate": 3.78,
+     "avg_view_s": 30.81,
+     "avg_view_pct": 59.6,
+     "data_at": "2026-12-29T14:48",
+     "measured_at": "2026-12-29T15:22",
+     "source": "buffer",
+     "history": [
+      {
+       "at": "2026-12-29T15:22",
+       "views": 1759,
+       "likes": 32,
+       "comments": 0,
+       "shares": 8,
+       "saves": 0,
+       "avg_view_s": 30.81,
+       "avg_view_pct": 59.6
       }
      ]
     }
@@ -43116,17 +43514,17 @@
    },
    "stats": {
     "instagram": {
-     "views": 209,
-     "likes": 3,
+     "views": 363,
+     "likes": 4,
      "comments": 0,
      "shares": 0,
      "saves": 0,
-     "reach": 144,
-     "engagement_rate": 3.47,
-     "avg_view_s": 19.58,
-     "avg_view_pct": 42.9,
-     "data_at": "2026-12-28T14:48",
-     "measured_at": "2026-12-28T17:07",
+     "reach": 258,
+     "engagement_rate": 2.33,
+     "avg_view_s": 18.69,
+     "avg_view_pct": 41.0,
+     "data_at": "2026-12-29T14:48",
+     "measured_at": "2026-12-29T15:22",
      "source": "buffer",
      "history": [
       {
@@ -43138,6 +43536,16 @@
        "saves": 0,
        "avg_view_s": 19.58,
        "avg_view_pct": 42.9
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 363,
+       "likes": 4,
+       "comments": 0,
+       "shares": 0,
+       "saves": 0,
+       "avg_view_s": 18.69,
+       "avg_view_pct": 41.0
       }
      ]
     }
@@ -43150,27 +43558,56 @@
    "links": {
     "instagram": "https://www.instagram.com/reel/Dhfxc_WBykZ/"
    },
-   "stats": {},
+   "stats": {
+    "instagram": {
+     "views": 1836,
+     "likes": 56,
+     "comments": 0,
+     "shares": 0,
+     "saves": 4,
+     "reach": 1200,
+     "engagement_rate": 5.42,
+     "avg_view_s": 27.61,
+     "avg_view_pct": 53.3,
+     "data_at": "2026-12-29T14:48",
+     "measured_at": "2026-12-29T15:22",
+     "source": "buffer",
+     "history": [
+      {
+       "at": "2026-12-29T15:22",
+       "views": 1836,
+       "likes": 56,
+       "comments": 0,
+       "shares": 0,
+       "saves": 4,
+       "avg_view_s": 27.61,
+       "avg_view_pct": 53.3
+      }
+     ]
+    }
+   },
    "prueba": true
   },
   {
    "id": "2026-12-28-ex-moat-01-en",
    "published_at": "2026-12-28T17:57",
    "links": {
-    "youtube": "https://youtube.com/shorts/j5DUW3gAFTk"
+    "youtube": "https://youtube.com/shorts/j5DUW3gAFTk",
+    "instagram": "https://www.instagram.com/reel/DhgF5uDSIRH/",
+    "tiktok": "https://www.tiktok.com/@whatifearl/video/7724415710654500135?utm_campaign=tt4d_open_api&utm_source=7103819247981182978"
    },
    "stats": {
     "tiktok": {
-     "views": 0,
-     "likes": 0,
+     "views": 341,
+     "likes": 2,
      "comments": 0,
      "shares": 0,
      "reach": 0,
-     "engagement_rate": 0.0,
-     "avg_view_s": 0.0,
-     "avg_view_pct": 0.0,
-     "data_at": "2026-12-28T11:34",
-     "measured_at": "2026-12-28T17:07",
+     "engagement_rate": 0.59,
+     "avg_view_s": 11.51,
+     "avg_view_pct": 17.8,
+     "data_at": "2026-12-29T04:55",
+     "measured_at": "2026-12-29T15:22",
      "source": "buffer",
      "history": [
       {
@@ -43181,15 +43618,24 @@
        "shares": 0,
        "avg_view_s": 0.0,
        "avg_view_pct": 0.0
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 341,
+       "likes": 2,
+       "comments": 0,
+       "shares": 0,
+       "avg_view_s": 11.51,
+       "avg_view_pct": 17.8
       }
      ]
     },
     "youtube": {
-     "views": 6781,
-     "likes": 183,
+     "views": 25720,
+     "likes": 420,
      "comments": 2,
-     "data_at": "2026-12-29T00:16",
-     "measured_at": "2026-12-29T00:16",
+     "data_at": "2026-12-29T15:22",
+     "measured_at": "2026-12-29T15:22",
      "source": "youtube_api",
      "history": [
       {
@@ -43203,6 +43649,38 @@
        "views": 6781,
        "likes": 183,
        "comments": 2
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 25720,
+       "likes": 420,
+       "comments": 2
+      }
+     ]
+    },
+    "instagram": {
+     "views": 1637,
+     "likes": 58,
+     "comments": 0,
+     "shares": 3,
+     "saves": 2,
+     "reach": 1189,
+     "engagement_rate": 5.55,
+     "avg_view_s": 56.26,
+     "avg_view_pct": 86.8,
+     "data_at": "2026-12-29T14:48",
+     "measured_at": "2026-12-29T15:22",
+     "source": "buffer",
+     "history": [
+      {
+       "at": "2026-12-29T15:22",
+       "views": 1637,
+       "likes": 58,
+       "comments": 0,
+       "shares": 3,
+       "saves": 2,
+       "avg_view_s": 56.26,
+       "avg_view_pct": 86.8
       }
      ]
     }
@@ -43213,20 +43691,20 @@
    "published_at": "2026-12-28T16:57",
    "links": {
     "instagram": "https://www.instagram.com/reel/Dhf_DMPhJjf/",
-    "tiktok": "https://tiktok.com/@mayday.atlas/video/7724400294242684193"
+    "tiktok": "https://www.tiktok.com/@whatifearl/video/7724400294242684193?utm_campaign=tt4d_open_api&utm_source=7103819247981182978"
    },
    "stats": {
     "tiktok": {
-     "views": 0,
-     "likes": 0,
+     "views": 350,
+     "likes": 7,
      "comments": 0,
      "shares": 0,
      "reach": 0,
-     "engagement_rate": 0.0,
-     "avg_view_s": 0.0,
-     "avg_view_pct": 0.0,
-     "data_at": "2026-12-28T00:08",
-     "measured_at": "2026-12-28T17:07",
+     "engagement_rate": 2.0,
+     "avg_view_s": 8.59,
+     "avg_view_pct": 13.7,
+     "data_at": "2026-12-29T04:55",
+     "measured_at": "2026-12-29T15:22",
      "source": "buffer",
      "history": [
       {
@@ -43237,6 +43715,41 @@
        "shares": 0,
        "avg_view_s": 0.0,
        "avg_view_pct": 0.0
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 350,
+       "likes": 7,
+       "comments": 0,
+       "shares": 0,
+       "avg_view_s": 8.59,
+       "avg_view_pct": 13.7
+      }
+     ]
+    },
+    "instagram": {
+     "views": 1630,
+     "likes": 39,
+     "comments": 0,
+     "shares": 0,
+     "saves": 0,
+     "reach": 1102,
+     "engagement_rate": 3.63,
+     "avg_view_s": 31.76,
+     "avg_view_pct": 50.7,
+     "data_at": "2026-12-29T14:48",
+     "measured_at": "2026-12-29T15:22",
+     "source": "buffer",
+     "history": [
+      {
+       "at": "2026-12-29T15:22",
+       "views": 1630,
+       "likes": 39,
+       "comments": 0,
+       "shares": 0,
+       "saves": 0,
+       "avg_view_s": 31.76,
+       "avg_view_pct": 50.7
       }
      ]
     }
@@ -43254,13 +43767,238 @@
      "views": 0,
      "likes": 0,
      "comments": 0,
-     "data_at": "2026-12-29T00:16",
-     "measured_at": "2026-12-29T00:16",
+     "data_at": "2026-12-29T15:22",
+     "measured_at": "2026-12-29T15:22",
      "source": "youtube_api",
      "history": [
       {
        "at": "2026-12-29T00:16",
        "views": 0,
+       "likes": 0,
+       "comments": 0
+      },
+      {
+       "at": "2026-12-29T15:22",
+       "views": 0,
+       "likes": 0,
+       "comments": 0
+      }
+     ]
+    },
+    "tiktok": {
+     "views": 0,
+     "likes": 0,
+     "comments": 0,
+     "shares": 0,
+     "reach": 0,
+     "engagement_rate": 0.0,
+     "avg_view_s": 0.0,
+     "avg_view_pct": 0.0,
+     "data_at": "2026-12-28T20:51",
+     "measured_at": "2026-12-29T15:22",
+     "source": "buffer",
+     "history": [
+      {
+       "at": "2026-12-29T15:22",
+       "views": 0,
+       "likes": 0,
+       "comments": 0,
+       "shares": 0,
+       "avg_view_s": 0.0,
+       "avg_view_pct": 0.0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "2026-12-29-everybody-runs-01-en",
+   "published_at": "2026-12-29T22:59",
+   "links": {},
+   "stats": {
+    "tiktok": {
+     "views": 0,
+     "likes": 0,
+     "comments": 0,
+     "shares": 0,
+     "reach": 0,
+     "engagement_rate": 0.0,
+     "avg_view_s": 0.0,
+     "avg_view_pct": 0.0,
+     "data_at": "2026-12-28T22:45",
+     "measured_at": "2026-12-29T15:22",
+     "source": "buffer",
+     "history": [
+      {
+       "at": "2026-12-29T15:22",
+       "views": 0,
+       "likes": 0,
+       "comments": 0,
+       "shares": 0,
+       "avg_view_s": 0.0,
+       "avg_view_pct": 0.0
+      }
+     ]
+    },
+    "youtube": {
+     "views": 0,
+     "likes": 0,
+     "comments": 0,
+     "engagement_rate": 0.0,
+     "data_at": "2026-12-28T22:45",
+     "measured_at": "2026-12-29T15:22",
+     "source": "buffer",
+     "history": [
+      {
+       "at": "2026-12-29T15:22",
+       "views": 0,
+       "likes": 0,
+       "comments": 0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "2026-12-30-ex-catapult-01-en",
+   "published_at": "2026-12-30T17:57",
+   "links": {
+    "youtube": "https://youtube.com/shorts/wcQXvXN4FW8"
+   },
+   "stats": {
+    "tiktok": {
+     "views": 0,
+     "likes": 0,
+     "comments": 0,
+     "shares": 0,
+     "reach": 0,
+     "engagement_rate": 0.0,
+     "avg_view_s": 0.0,
+     "avg_view_pct": 0.0,
+     "data_at": "2026-12-29T05:00",
+     "measured_at": "2026-12-29T15:22",
+     "source": "buffer",
+     "history": [
+      {
+       "at": "2026-12-29T15:22",
+       "views": 0,
+       "likes": 0,
+       "comments": 0,
+       "shares": 0,
+       "avg_view_s": 0.0,
+       "avg_view_pct": 0.0
+      }
+     ]
+    },
+    "youtube": {
+     "views": 0,
+     "likes": 0,
+     "comments": 0,
+     "data_at": "2026-12-29T15:22",
+     "measured_at": "2026-12-29T15:22",
+     "source": "youtube_api",
+     "history": [
+      {
+       "at": "2026-12-29T15:22",
+       "views": 0,
+       "likes": 0,
+       "comments": 0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "2026-12-30-moms-dinner-01-en",
+   "published_at": "2026-12-30T20:28",
+   "links": {
+    "youtube": "https://youtube.com/shorts/HbV9rsEG6WA"
+   },
+   "stats": {
+    "tiktok": {
+     "views": 0,
+     "likes": 0,
+     "comments": 0,
+     "shares": 0,
+     "reach": 0,
+     "engagement_rate": 0.0,
+     "avg_view_s": 0.0,
+     "avg_view_pct": 0.0,
+     "data_at": "2026-12-29T05:10",
+     "measured_at": "2026-12-29T15:22",
+     "source": "buffer",
+     "history": [
+      {
+       "at": "2026-12-29T15:22",
+       "views": 0,
+       "likes": 0,
+       "comments": 0,
+       "shares": 0,
+       "avg_view_s": 0.0,
+       "avg_view_pct": 0.0
+      }
+     ]
+    },
+    "youtube": {
+     "views": 1,
+     "likes": 0,
+     "comments": 0,
+     "data_at": "2026-12-29T15:22",
+     "measured_at": "2026-12-29T15:22",
+     "source": "youtube_api",
+     "history": [
+      {
+       "at": "2026-12-29T15:22",
+       "views": 1,
+       "likes": 0,
+       "comments": 0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "2026-12-30-neighbor-borrows-01-en",
+   "published_at": "2026-12-30T22:58",
+   "links": {
+    "youtube": "https://youtube.com/shorts/jk-kfhNIsWY"
+   },
+   "stats": {
+    "tiktok": {
+     "views": 0,
+     "likes": 0,
+     "comments": 0,
+     "shares": 0,
+     "reach": 0,
+     "engagement_rate": 0.0,
+     "avg_view_s": 0.0,
+     "avg_view_pct": 0.0,
+     "data_at": "2026-12-29T05:24",
+     "measured_at": "2026-12-29T15:22",
+     "source": "buffer",
+     "history": [
+      {
+       "at": "2026-12-29T15:22",
+       "views": 0,
+       "likes": 0,
+       "comments": 0,
+       "shares": 0,
+       "avg_view_s": 0.0,
+       "avg_view_pct": 0.0
+      }
+     ]
+    },
+    "youtube": {
+     "views": 2,
+     "likes": 0,
+     "comments": 0,
+     "data_at": "2026-12-29T15:22",
+     "measured_at": "2026-12-29T15:22",
+     "source": "youtube_api",
+     "history": [
+      {
+       "at": "2026-12-29T15:22",
+       "views": 2,
        "likes": 0,
        "comments": 0
       }
