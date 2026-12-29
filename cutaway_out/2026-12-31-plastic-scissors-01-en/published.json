@@ -1,0 +1,26 @@
+{
+  "episode_id": "2026-12-31-plastic-scissors-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b33d21b131484acae06e159",
+      "cover_s": 1.35
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b33d21bee76f8b08e014f17",
+      "cover_s": 1.35
+    },
+    "youtube": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b33d21cf825697b224bde41",
+      "cover_s": 1.35
+    }
+  },
+  "due_at": "2026-12-31T15:30:32.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798558233/mayday/episodes/2026-12-31-plastic-scissors-01-en/529a683e719ab938ad41.mp4"
+}
