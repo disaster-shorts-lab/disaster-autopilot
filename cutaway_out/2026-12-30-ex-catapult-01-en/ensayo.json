@@ -1,0 +1,36 @@
+{
+ "camera": {
+  "frames": 1954,
+  "still_pct": 7.3,
+  "longest_still_s": 1.13,
+  "longest_still_at": 1764,
+  "jumps": [],
+  "rolls": [],
+  "lens": [],
+  "median_px": 1.42
+ },
+ "bodies": [],
+ "faces": [],
+ "pops": [],
+ "unseen": [],
+ "texts": [
+  [
+   132,
+   "NO EXES",
+   30,
+   0.8
+  ],
+  [
+   888,
+   "NO EXES",
+   29,
+   2.4
+  ]
+ ],
+ "veils": [],
+ "arms": [],
+ "warnings": [
+  "ensayo: el letrero «NO EXES» se corta por el borde (30 %) en 4.4 s «So you»",
+  "ensayo: el letrero «NO EXES» se corta por el borde (29 %) en 29.6 s «So you»"
+ ]
+}
