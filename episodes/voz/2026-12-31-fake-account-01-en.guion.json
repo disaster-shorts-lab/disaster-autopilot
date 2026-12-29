@@ -1,0 +1,60 @@
+{
+ "episode_id": "2026-12-31-fake-account-01-en",
+ "title": "POV: Your Girlfriend DMs You From A Fake Account",
+ "format": "humor",
+ "exp": {
+  "format": "spiral"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "Your girlfriend DMs you from a fake account. And you know it's her. Because the profile picture is your dog."
+  },
+  {
+   "id": "s2",
+   "narration": "She says, hey stranger. She's on the same couch."
+  },
+  {
+   "id": "s3",
+   "narration": "She says, you got a girlfriend? And the whole room goes quiet. Even the dog stops chewing."
+  },
+  {
+   "id": "s4",
+   "narration": "So you type, yeah. She's perfect. And she goes to the kitchen. And does a little dance."
+  },
+  {
+   "id": "s5",
+   "narration": "But then it hits you. Her birthday's Friday. And she keeps saying she doesn't want anything."
+  },
+  {
+   "id": "s6",
+   "narration": "So you ask the fake account. What do you think she'd want? She says, no idea, never met her. Then she sends a link. A necklace. Her size. And a coupon."
+  },
+  {
+   "id": "s7",
+   "narration": "So you buy it. And she opens it, and she screams. How did you know? Lucky guess.",
+   "says": [
+    {
+     "who": "girlfriend",
+     "text": "How did you know?"
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "narration": "Now you ask that account everything. Is she mad? She's not mad. Why's she mad? It's what you said. On Tuesday."
+  },
+  {
+   "id": "s9",
+   "narration": "And it's the best relationship of your life. You. Your girlfriend. And the fake account."
+  },
+  {
+   "id": "s10",
+   "narration": "Then one night, you get a new message. Hey handsome. But she's asleep. And the profile picture is her."
+  },
+  {
+   "id": "s11",
+   "narration": "So you look at the dog."
+  }
+ ]
+}
