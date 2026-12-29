@@ -1,0 +1,12 @@
+/tmp/f/sheet.jpg
+Revisión: 0 fotogramas · 0 errores · 0 avisos (revisa sheet.jpg: imagen y frase deben cuadrar)
+/tmp/f/hoja.jpg (2304, 910) 15 de 15 fotogramas
+CÁMARA · 1039 fotogramas · quieta el 17.0 % (lo más largo, 2.03 s en 32.6 s) · se mueve 1.35 px por fotograma
+CUERPOS · 1 contactos
+  26.2 s (798) hero#17 [] cuerpo dentro de sofa (Box) 7.8 cm ×4 en [0.1443, 0.2885, -0.613] «You»
+CARAS · 0
+SALE O ENTRA DE GOLPE · 0
+SE NOMBRA Y NO SE VE · 0
+LETREROS CORTADOS · 2
+  13.4 s (402) «MOVIES»: 34 % fuera, 1.6 s «closed»
+  14.2 s (426) «CLOSED»: 26 % fuera, 0.8 s «closed»
