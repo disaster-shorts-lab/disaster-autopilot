@@ -236,12 +236,27 @@ def arms(rows: list[dict], least: float = 0.025) -> list[tuple[int, int, str, st
     return sorted(((f, n, *k, round(100 * d, 1)) for k, (f, n, d) in acc.items()), key=lambda q: -q[5])
 
 
+AIR_EVERY = 12         # cada cuántos fotogramas se mira si algo flota (= Ensayo.ts)
+
+
+def loose(rows: list[dict]) -> dict:
+    """Lo que no toca lo que debería (29-12-2026): cuerpos en el aire con los pies a la vista, manos que no llegan a lo que llevan y dos superficies en el mismo sitio, que parpadean. (fotograma, quién, qué, medida)."""
+    out: dict[str, list] = {"air": [], "hold": [], "flick": []}
+    for kind, least in (("air", 2), ("hold", 2), ("flick", 1)):
+        acc: dict[tuple, list] = {}
+        for r in rows:
+            for a, b, v in r.get(kind) or []:
+                q = acc.setdefault((r["id"], str(a).split("#")[0], b), [r["f"], 0, 0.0]); q[1] += 1; q[2] = max(q[2], v)
+        out[kind] = sorted((f, a, b, v) for (_, a, b), (f, n, v) in acc.items() if n >= least)
+    return out
+
+
 def load(path: Path) -> list[dict]:
     return [json.loads(x) for x in Path(path).read_text(encoding="utf-8").splitlines() if x.strip()]
 
 
 def report(props: dict, rows: list[dict]) -> dict:
-    B = beats_of(props); return {"camera": camera(rows, cuts_of(props)), "bodies": bodies(rows, B), "faces": faces(rows), "pops": pops(rows), "unseen": unseen(rows, B), "texts": texts(rows, B), "veils": veils(rows), "arms": arms(rows)}
+    B = beats_of(props); return {"camera": camera(rows, cuts_of(props)), "bodies": bodies(rows, B), "faces": faces(rows), "pops": pops(rows), "unseen": unseen(rows, B), "texts": texts(rows, B), "veils": veils(rows), "arms": arms(rows), "loose": loose(rows)}
 
 
 def warnings(props: dict, r: dict) -> list[str]:
@@ -252,6 +267,10 @@ def warnings(props: dict, r: dict) -> list[str]:
         f, d, _ = r["camera"]["rolls"][0]; out.append(f"ensayo: horizonte torcido {d}° en {f / FPS:.1f} s{say(f)}")
     out += [f"ensayo: {q['part']} de {q['who']} dentro de {q['piece']} ({q['cm']:.0f} cm) en {q['f'] / FPS:.1f} s{say(q['f'])}" for q in sorted(r["bodies"], key=lambda q: -q["cm"])[:4] if q["n"] > 1]
     out += [f"ensayo: a {who} se le mete el brazo {side} en {INTO.get(where, where)} ({cm:.0f} cm) en {f / FPS:.1f} s{say(f)}" for f, n, who, side, where, cm in r.get("arms", [])[:3] if n > 1]
+    L = r.get("loose") or {}
+    out += [f"ensayo: {who} flota a {100 * v:.0f} cm del suelo en {f / FPS:.1f} s{say(f)}" for f, who, _, v in L.get("air", [])[:3]]
+    out += [f"ensayo: a {who} no le llega la mano a {what} ({100 * v:.0f} cm) en {f / FPS:.1f} s{say(f)}" for f, who, what, v in L.get("hold", [])[:3]]
+    out += [f"ensayo: {a} y {b} están en el mismo sitio y pueden parpadear en {f / FPS:.1f} s{say(f)}" for f, a, b, v in L.get("flick", [])[:2] if v >= 2]
     out += [f"ensayo: {who}, con la cara {w} {n / FPS:.1f} s desde {f / FPS:.1f} s{say(f)}" for f, n, who, w in r["faces"][:3] if w == "cortada"]
     out += [f"ensayo: «{w}» le tapa la boca {'al protagonista' if him else 'a alguien'} {n / FPS:.1f} s, desde {f / FPS:.1f} s{say(f)}" for f, n, _, w, him in sorted(r.get("veils", []), key=lambda q: -q[1])[:3]]
     out += [f"ensayo: algo {'entra' if q[0] == '+' else 'sale'} de golpe ({q[1:].split('@')[0]}) en {f / FPS:.1f} s{say(f)}" for f, q, _ in r["pops"][:4]]
@@ -311,6 +330,10 @@ def main(argv=None) -> int:
     print(f"SE NOMBRA Y NO SE VE · {len(r['unseen'])}")
     for f, k, t, v, _ in r["unseen"]:
         print(f"  {f / FPS:.1f} s ({f}) {k}: {v:.2f} «{t}»")
+    for k, name in (("air", "EN EL AIRE"), ("hold", "MANOS QUE NO LLEGAN"), ("flick", "PUEDE PARPADEAR")):
+        print(f"{name} · {len(r['loose'][k])}")
+        for f, a, b, v in r["loose"][k]:
+            print(f"  {f / FPS:.1f} s ({f}) {a} · {b}: {v} {say(f)}")
     print(f"LETREROS CORTADOS · {len(r['texts'])}")
     for f, t, cut, s in r["texts"]:
         print(f"  {f / FPS:.1f} s ({f}) «{t}»: {cut} % fuera, {s} s {say(f)}")
