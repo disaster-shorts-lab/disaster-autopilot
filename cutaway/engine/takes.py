@@ -33,7 +33,7 @@ ROOT = Path(__file__).resolve().parents[2]
 RENDER = ROOT / "cutaway" / "render"
 FPS = 30
 Q = "1.5"          # se dibuja a vez y media de lo que se ve y se reduce: las líneas salen lisas en vez de a escalones (medido: 1,86 veces el tiempo de cada fotograma)
-PIECE, SHORT = 60, 12   # una toma, como mucho dos segundos; un plano de menos de 12 fotogramas va con el de antes
+PIECE, SHORT = 36, 12   # una toma, como mucho 1,2 segundos (un retoque de cinco se reparte entre cinco máquinas); un plano de menos de 12 fotogramas va con el de antes
 KEEP_DAYS = 30     # lo que duran guardadas las tomas en GitHub
 LITTLE = 15        # segundos: por debajo de esto no se mira si cambia, se dibuja
 ROLL = 480         # fotos seguidas que se guardan antes de comprimirlas (cada una, 1–2 MB)
@@ -67,7 +67,7 @@ def shots(props: dict) -> list[dict]:
 
 
 def pieces(props: dict) -> list[dict]:
-    """Las tomas: los planos, partidos si pasan de dos segundos para que varias máquinas se los repartan. `seed` = primer fotograma de su plano."""
+    """Las tomas: los planos, partidos si son largos para que varias máquinas se los repartan. `seed` = primer fotograma de su plano."""
     out = []
     for q in shots(props):
         n = q["b"] - q["a"] + 1; m = max(1, math.ceil(n / PIECE)); cuts = [q["a"] + round(n * j / m) for j in range(m + 1)]
@@ -441,7 +441,10 @@ def work(out: Path, keys: list[str], log=None) -> dict:
         pool, done = Pool(), []
         try:
             while (k := pool.next(mine, others)) is not None:
-                info = draw(out, [k], log, bundle); done.append(k)
+                group, i = [k], mine.index(k) + 1 if k in mine else len(mine)
+                while len(group) < 3 and len(mine) - i > 3 and pool.claim(mine[i]):   # con mucho por delante, de tres en tres: abrir otro Chrome y volver a montar el sitio cuesta unos segundos
+                    group.append(mine[i]); i += 1
+                info = draw(out, group, log, bundle); done += group
         except RuntimeError as exc:   # sin cola: lo suyo y ya está
             if log:
                 log.log("pool_failed", error=str(exc)[:200], done=done)

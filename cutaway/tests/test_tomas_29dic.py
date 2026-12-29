@@ -93,14 +93,14 @@ def test_si_una_escena_se_alarga_las_de_detras_se_aprovechan_corridas(monkeypatc
 
 def test_si_dice_otra_cosa_se_dibuja_sin_mirar(monkeypatch):
     monkeypatch.setattr(T, "LITTLE", 0); p = video(); n = copy.deepcopy(p); n["mouth"] = p["mouth"][:320] + "a" + p["mouth"][321:]; P = T.plan(n, before(p), "E1")
-    assert how(P, "draw") == ["s3.1"]
-    n = copy.deepcopy(p); n["scenes"][2]["words"][0]["w"] = "yo"; assert how(T.plan(n, before(p), "E2"), "draw") == ["s3.1", "s3.2-1"]   # la palabra está en pantalla durante los dos
+    assert how(P, "draw") == ["s3.1-1"]   # solo la toma donde cambia la boca
+    n = copy.deepcopy(p); n["scenes"][2]["words"][0]["w"] = "yo"; assert how(T.plan(n, before(p), "E2"), "draw") == ["s3.1-2", "s3.2-1"]   # la palabra está en pantalla durante los dos
 
 
 def test_el_reparto_no_deja_a_una_maquina_con_todo_ni_enciende_de_mas():
     p = video(12); P = T.plan(p, None, "E"); G = T.share(P, 8); L = [sum(P_["b"] - P_["a"] + 1 for P_ in P if P_["key"] in g) for g in G]
     assert len(G) == 8 and sorted(k for g in G for k in g) == sorted(q["key"] for q in P) and max(L) < 1.25 * min(L)
-    assert 2 <= len(T.share(T.plan(p, before(p), "E1", "s3"), 16)) <= 5 and T.share(T.plan(p, before(p), "E1"), 16) == []   # cinco segundos: unas pocas máquinas; nada: ninguna
+    assert 2 <= len(T.share(T.plan(p, before(p), "E1", "s3"), 16)) <= 6 and T.share(T.plan(p, before(p), "E1"), 16) == []   # cinco segundos: unas pocas máquinas; nada: ninguna
     slow = {q["key"]: (12.0 if q["key"].startswith("s1.") else 2.0) for q in P}; G = T.share(P, 6, slow); assert max(sum(k.startswith("s1.") for k in g) for g in G) <= 2   # lo que la otra vez costó más se reparte
     assert T.share([{**q, "how": "look"} for q in P], 8)   # si al final no se puede mirar, se dibuja
 
