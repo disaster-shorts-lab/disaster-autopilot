@@ -3202,7 +3202,7 @@
           "youtube"
         ],
         "youtube_via": "buffer",
-        "due_at": "2026-12-31T15:30:32.000Z",
+        "due_at": "2026-12-31T20:30:00.000Z",
         "publish_run": 52548824462
       },
       "note": "Producción automática (GitHub) 21:30. QA superado (48.0 s, -14.3 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)"
