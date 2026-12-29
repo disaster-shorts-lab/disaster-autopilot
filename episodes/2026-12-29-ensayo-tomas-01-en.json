@@ -345,7 +345,7 @@
    "hard_cut": true,
    "visual": {
     "kind": "info",
-    "bg": "toon_dwecong",
+    "bg": "toon_dwevote",
     "transition": "cut",
     "beats": [
      {
@@ -361,7 +361,7 @@
        }
       ],
       "on": "Then",
-      "bg": "toon_dwecong",
+      "bg": "toon_dwevote",
       "insert": "plano",
       "nudge": false,
       "marks": [
