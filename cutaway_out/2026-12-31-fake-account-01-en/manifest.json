@@ -70,10 +70,8 @@
   "synthetic_media": true,
   "cover_s": 22.8,
   "qa": {
-    "passed": false,
-    "problems": [
-      "movimiento: tramo quieto más largo s = 0.97 (objetivo <= 0.9)"
-    ],
+    "passed": true,
+    "problems": [],
     "warnings": [
       "movimiento: cortes secos = 19 (objetivo <= 12)",
       "color: claridad 94 (bien: 20–84) de 8.5 a 10.5 s",
@@ -86,8 +84,8 @@
       "color: quemado % 62 (bien: 0–24) de 31.0 a 33.5 s",
       "color: quemado % 84 (bien: 0–24) de 35.0 a 39.5 s",
       "color: quemado % 71 (bien: 0–24) de 47.5 a 52.0 s",
-      "color: quemado % 29 (bien: 0–24) de 57.0 a 59.0 s",
-      "color: quemado % 60 (bien: 0–24) de 61.0 a 62.0 s",
+      "color: quemado % 31 (bien: 0–24) de 57.0 a 59.0 s",
+      "color: quemado % 61 (bien: 0–24) de 61.0 a 62.0 s",
       "color: quemado % 44 (bien: 0–24) de 63.0 a 65.0 s",
       "color: color 3 (bien: 12–99) de 8.5 a 10.5 s",
       "color: color 6 (bien: 12–99) de 12.0 a 14.0 s",
@@ -98,29 +96,29 @@
       "ensayo: hero#10, con la cara cortada 1.4 s desde 46.3 s «Now you»"
     ],
     "motion": {
-      "any_moving_pct": 87.0,
-      "local_moving_pct": 84.4,
-      "dead_pct": 13.0,
-      "longest_dead_s": 0.97,
-      "moving_area_pct": 14.0,
-      "composition_change_s": 1.36,
+      "any_moving_pct": 92.6,
+      "local_moving_pct": 91.7,
+      "dead_pct": 7.4,
+      "longest_dead_s": 0.37,
+      "moving_area_pct": 14.6,
+      "composition_change_s": 1.39,
       "hard_cuts": 19
     },
     "color": {
-      "claridad": 67.6,
-      "contraste": 24.2,
+      "claridad": 67.4,
+      "contraste": 24.5,
       "negro %": 1.0,
       "quemado %": 17.7,
       "color": 30.3,
-      "sombra": 19.9
+      "sombra": 20.2
     },
     "duration_s": 67.9,
     "lufs": -14.2,
-    "size_mb": 36.5,
+    "size_mb": 37.6,
     "flashes": [],
     "redrawn": []
   },
-  "commit": "b1350667eb16d0d12640461b14463f3052d3b363",
+  "commit": "075b2791358c96452dd48c11fe3ccdbab6053327",
   "audio_sync": {
     "cuts": 10,
     "on_beat_pct": 60.0,

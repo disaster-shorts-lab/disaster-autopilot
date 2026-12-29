@@ -1,13 +1,13 @@
 {
  "camera": {
   "frames": 2037,
-  "still_pct": 13.1,
-  "longest_still_s": 1.77,
-  "longest_still_at": 999,
+  "still_pct": 7.5,
+  "longest_still_s": 1.53,
+  "longest_still_at": 73,
   "jumps": [],
   "rolls": [],
   "lens": [],
-  "median_px": 0.61
+  "median_px": 0.63
  },
  "bodies": [],
  "faces": [
