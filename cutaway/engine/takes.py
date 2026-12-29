@@ -118,7 +118,7 @@ def _at(q) -> float:
 
 
 def _beat(q, a: int, fps: int):
-    t = round(_at(q) - a / fps + 1e-6, 2)
+    t = math.floor(_at(q) * fps - a + 0.35)   # en fotogramas; van de centésima en centésima de segundo, así que con 0,35 ningún redondeo cae justo en el límite
     return [t, *q[1:]] if isinstance(q, list) else {**q, "at": t, "t": t} if isinstance(q, dict) else t
 
 
