@@ -1,0 +1,15 @@
+{"ts": "2026-12-29T15:51:27", "event": "episode_valid", "episode": "2026-12-31-truck-house-01-en", "scenes": 12, "words": 184}
+{"ts": "2026-12-29T15:51:27", "event": "voice_done", "engine": "gemini-3.8-flash-tts", "reused": true}
+{"ts": "2026-12-29T15:51:27", "event": "voice_pauses", "before_s": 93.37, "after_s": 67.24, "removed_s": 26.12, "longest_gap_s": 0.46}
+{"ts": "2026-12-29T15:51:27", "event": "voice_paced", "raw_s": 93.37, "tight_s": 67.24, "tempo": 1.042, "wps": 2.85}
+{"ts": "2026-12-29T15:51:36", "event": "subtitles_forced", "match": 0.973, "words": 184}
+{"ts": "2026-12-29T15:51:36", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-29T15:51:36", "event": "timeline", "method": "forced", "duration_s": 66.43, "cuts": [5.07, 12.27, 18.17, 25.27, 29.47, 35.1, 41.6, 48.7, 53.13, 56.87, 62.83]}
+{"ts": "2026-12-29T15:51:37", "event": "mouth", "shapes": 14, "accents": 55}
+{"ts": "2026-12-29T15:51:38", "event": "comedy_music", "ok": true, "tunes": [[0.0, "golpe"]], "stings": [[65.68333333333334, "boton"]]}
+{"ts": "2026-12-29T15:51:40", "event": "sfx_done", "cam_sfx": true, "punch_sfx": false}
+{"ts": "2026-12-29T16:09:38", "event": "parts_joined", "parts": 8, "redone": [], "ok": true, "seconds": 1.2}
+{"ts": "2026-12-29T16:12:23", "event": "rehearsal", "seconds": 166.7, "jumps": 0, "bodies": 4, "pops": 0, "still_pct": 3.7}
+{"ts": "2026-12-29T16:14:09", "event": "repair", "checked": 20, "fixed": [], "seconds": 271.8}
+{"ts": "2026-12-29T16:14:21", "event": "mixdown", "master_lufs": -14.1, "clear": {"words": 184, "covered": 16, "worst_db": 0.5, "now_db": 6.6}, "far": [], "echo": []}
+{"ts": "2026-12-29T16:16:58", "event": "qa", "passed": true, "problems": [], "warnings": ["movimiento: cortes secos = 14 (objetivo <= 12)", "color: sombras grises de 64.0 a 66.5 s", "ensayo: el letrero «MOM'S WING» se corta por el borde (33 %) en 42.6 s «By Christmas»"], "motion": {"any_moving_pct": 88.1, "local_moving_pct": 85.4, "dead_pct": 11.9, "longest_dead_s": 0.77, "moving_area_pct": 12.0, "composition_change_s": 1.79, "hard_cuts": 14}, "color": {"claridad": 61.2, "contraste": 18.5, "negro %": 0.6, "quemado %": 0.3, "color": 35.4, "sombra": 17.9}, "duration_s": 66.43, "lufs": -14.1, "size_mb": 43.5, "flashes": [7.63, 7.67, 15.2, 15.23, 19.03, 19.07], "redrawn": []}

@@ -1,0 +1,121 @@
+{
+  "episode_id": "2026-12-31-truck-house-01-en",
+  "title": "What If Your Girlfriend Wouldn't Move Into Your Truck?",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.973,
+  "duration_s": 66.43,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 5.07
+    },
+    {
+      "id": "s2",
+      "start_s": 5.07,
+      "seconds": 7.2
+    },
+    {
+      "id": "s3",
+      "start_s": 12.27,
+      "seconds": 5.9
+    },
+    {
+      "id": "s4",
+      "start_s": 18.17,
+      "seconds": 7.1
+    },
+    {
+      "id": "s5",
+      "start_s": 25.27,
+      "seconds": 4.2
+    },
+    {
+      "id": "s6",
+      "start_s": 29.47,
+      "seconds": 5.63
+    },
+    {
+      "id": "s7",
+      "start_s": 35.1,
+      "seconds": 6.5
+    },
+    {
+      "id": "s8",
+      "start_s": 41.6,
+      "seconds": 7.1
+    },
+    {
+      "id": "s9",
+      "start_s": 48.7,
+      "seconds": 4.43
+    },
+    {
+      "id": "s10",
+      "start_s": 53.13,
+      "seconds": 3.73
+    },
+    {
+      "id": "s11",
+      "start_s": 56.87,
+      "seconds": 5.97
+    },
+    {
+      "id": "s12",
+      "start_s": 62.83,
+      "seconds": 3.6
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 2.5,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [
+      "movimiento: cortes secos = 14 (objetivo <= 12)",
+      "color: sombras grises de 64.0 a 66.5 s",
+      "ensayo: el letrero «MOM'S WING» se corta por el borde (33 %) en 42.6 s «By Christmas»"
+    ],
+    "motion": {
+      "any_moving_pct": 88.1,
+      "local_moving_pct": 85.4,
+      "dead_pct": 11.9,
+      "longest_dead_s": 0.77,
+      "moving_area_pct": 12.0,
+      "composition_change_s": 1.79,
+      "hard_cuts": 14
+    },
+    "color": {
+      "claridad": 61.2,
+      "contraste": 18.5,
+      "negro %": 0.6,
+      "quemado %": 0.3,
+      "color": 35.4,
+      "sombra": 17.9
+    },
+    "duration_s": 66.43,
+    "lufs": -14.1,
+    "size_mb": 43.5,
+    "flashes": [
+      7.63,
+      7.67,
+      15.2,
+      15.23,
+      19.03,
+      19.07
+    ],
+    "redrawn": []
+  },
+  "commit": "4fc40655012e9d45584de58c114455c7b4471b9c",
+  "audio_sync": {
+    "cuts": 11,
+    "on_beat_pct": 72.7,
+    "median_offset_ms": 71
+  }
+}

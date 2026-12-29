@@ -1,0 +1,98 @@
+{
+ "camera": {
+  "frames": 1993,
+  "still_pct": 3.7,
+  "longest_still_s": 0.97,
+  "longest_still_at": 231,
+  "jumps": [],
+  "rolls": [],
+  "lens": [],
+  "median_px": 0.62
+ },
+ "bodies": [
+  {
+   "f": 1662,
+   "who": "hero#15",
+   "pose": "",
+   "part": "cabeza",
+   "piece": "Box",
+   "cm": 14.4,
+   "n": 1,
+   "at": [
+    0.3639,
+    1.6539,
+    -3.1945
+   ],
+   "shape": "Box",
+   "beat": 28,
+   "worst": 1662
+  },
+  {
+   "f": 1662,
+   "who": "girlfriend#16",
+   "pose": "",
+   "part": "cabeza",
+   "piece": "Box",
+   "cm": 13.1,
+   "n": 1,
+   "at": [
+    -0.443,
+    1.6106,
+    -3.2188
+   ],
+   "shape": "Box",
+   "beat": 28,
+   "worst": 1662
+  },
+  {
+   "f": 1662,
+   "who": "hero#15",
+   "pose": "",
+   "part": "brazo",
+   "piece": "Box",
+   "cm": 12.3,
+   "n": 1,
+   "at": [
+    0.1355,
+    0.8604,
+    -3.1727
+   ],
+   "shape": "Box",
+   "beat": 28,
+   "worst": 1662
+  },
+  {
+   "f": 1662,
+   "who": "girlfriend#16",
+   "pose": "",
+   "part": "brazo",
+   "piece": "Box",
+   "cm": 6.8,
+   "n": 1,
+   "at": [
+    -0.7074,
+    0.8546,
+    -3.282
+   ],
+   "shape": "Box",
+   "beat": 28,
+   "worst": 1662
+  }
+ ],
+ "faces": [],
+ "pops": [],
+ "unseen": [],
+ "texts": [
+  [
+   1278,
+   "MOM'S WING",
+   33,
+   1.4
+  ]
+ ],
+ "veils": [],
+ "arms": [],
+ "warnings": [
+  "ensayo: el letrero «MOM'S WING» se corta por el borde (33 %) en 42.6 s «By Christmas»"
+ ]
+}
