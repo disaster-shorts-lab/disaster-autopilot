@@ -27,15 +27,15 @@ class Pool:
     def _ref(self, key: str) -> str:
         return f"refs/cola/{self.run}/{re.sub(r'[^A-Za-z0-9_-]', '_', key)}"
 
-    def taken(self) -> set[str] | None:
-        """Las que ya tienen dueño (con el nombre de su referencia). `None`: no se puede saber."""
+    def taken(self) -> dict[str, str] | None:
+        """Las que ya tienen dueño: {su referencia: la marca de quien la tiene}. `None`: no se puede saber."""
         if not self.run:
             return None
         try:
             r = _git("ls-remote", "origin", f"refs/cola/{self.run}/*", cwd=self.cwd)
         except (subprocess.TimeoutExpired, OSError):
             return None
-        return {q.split("\t")[1] for q in r.stdout.splitlines() if "\t" in q} if r.returncode == 0 else None
+        return {(w := q.split("\t"))[1]: w[0] for q in r.stdout.splitlines() if "\t" in q} if r.returncode == 0 else None
 
     def claim(self, key: str) -> bool | None:
         """`True`: es mía. `False`: otra se ha adelantado. `None`: no se puede apuntar."""
@@ -47,7 +47,7 @@ class Pool:
             ref = self._ref(key); r = _git("push", "-q", f"--force-with-lease={ref}:", "origin", f"{self.mark}:{ref}", cwd=self.cwd)
             if r.returncode == 0:
                 return True
-            T = self.taken(); return None if T is None or ref not in T else False
+            T = self.taken(); return None if T is None or ref not in T else T[ref] == self.mark   # el apunte pudo llegar aunque la respuesta se perdiera: entonces es mía
         except (subprocess.TimeoutExpired, OSError):
             return None
 

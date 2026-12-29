@@ -22,14 +22,26 @@ def test_cada_toma_tiene_un_solo_dueno(repos):
     P = [Q.Pool("55", d, f"m{k}") for k, d in enumerate(repos)]
     with ThreadPoolExecutor(4) as ex:   # las cuatro a la vez a por la misma
         assert sorted(ex.map(lambda p: p.claim("s1.1-2"), P)) == [False, False, False, True]
-    assert P[0].taken() == {"refs/cola/55/s1_1-2"} and Q.Pool("56", repos[0]).taken() == set()   # otra ejecución no la ve
+    assert set(P[0].taken()) == {"refs/cola/55/s1_1-2"} and Q.Pool("56", repos[0]).taken() == {}   # otra ejecución no la ve
+
+
+def test_si_la_respuesta_se_pierde_la_toma_no_se_queda_sin_nadie(repos, monkeypatch):
+    """El apunte llega a GitHub pero a la máquina le dice que ha fallado: es suya. Si la daba por ajena, no la dibujaba nadie hasta el final, y ahí, en una sola máquina."""
+    git = Q._git
+    def flaky(*a, **k):
+        r = git(*a, **k)
+        if a[0] == "push":
+            r.returncode = 1
+        return r
+    a, b = Q.Pool("8", repos[0], "a"), Q.Pool("8", repos[1], "b"); assert b.claim("s2.1"); monkeypatch.setattr(Q, "_git", flaky)
+    assert a.claim("s1.1") is True and a.claim("s2.1") is False
 
 
 def test_primero_lo_suyo_y_luego_lo_ultimo_de_quien_mas_tiene(repos):
     a, b = Q.Pool("7", repos[0], "a"), Q.Pool("7", repos[1], "b"); A, B, C = ["a1", "a2"], ["b1", "b2", "b3", "b4"], ["c1", "c2"]
     assert b.next(B, [A, C]) == "b1" and [a.next(A, [B, C]) for _ in range(4)] == ["a1", "a2", "b4", "b3"]
     rest = [a.next(A, [B, C]) for _ in range(4)]; assert sorted(x for x in rest if x) == ["b2", "c1", "c2"] and rest[-1] is None and b.next(B, [A, C]) is None
-    assert Q.Pool("999999999999", repos[2]).clear() == 8 and a.taken() == set()   # las de hace días se quitan solas
+    assert Q.Pool("999999999999", repos[2]).clear() == 8 and a.taken() == {}   # las de hace días se quitan solas
 
 
 def test_sin_cola_cada_una_hace_lo_suyo(tmp_path, monkeypatch):

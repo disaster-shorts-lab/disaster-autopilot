@@ -216,14 +216,7 @@ def texts(rows: list[dict], beats, least: float = 0.04) -> list[tuple[int, str, 
 
 def rehearse(props: Path, out: Path, spans: list | None = None) -> list[dict]:
     """El vídeo entero o, si solo se han vuelto a dibujar unos planos, esos (`spans`: [primer fotograma, último], planos enteros; 29-12-2026)."""
-    env = {**os.environ}
-    if spans is not None:
-        return [r for k, (a, b) in enumerate(spans) for r in _rehearse(props, out.with_suffix(f".{k}.jsonl"), env, a, b)]
-    return _rehearse(props, out, env)
-
-
-def _rehearse(props: Path, out: Path, env: dict, a: int | None = None, b: int | None = None) -> list[dict]:
-    p = subprocess.run(["node", "tools/ensayo.mjs", str(props), str(out), *([str(a), str(b + 1)] if a is not None else [])], cwd=RENDER, env=env, capture_output=True, text=True, timeout=420)
+    p = subprocess.run(["node", "tools/ensayo.mjs", str(props), str(out), *([",".join(f"{a}-{b + 1}" for a, b in spans)] if spans else [])], cwd=RENDER, env={**os.environ}, capture_output=True, text=True, timeout=600)
     if p.returncode != 0 or not out.exists():
         why = next((m.group(0) for m in re.finditer(r"^.*(?:Error|error)\b.*$", p.stderr, re.M)), "")   # el motivo va al principio y la pila de llamadas lo empujaba fuera (27-12-2026)
         raise RuntimeError(f"{why}\n{p.stderr[:1500]}")
@@ -323,8 +316,7 @@ def check(props_path: Path, dest: Path, log=None, spans: list | None = None) -> 
             log.log("rehearsal_failed", error=f"{type(err).__name__}: {err}"[:300])
         return []
     finally:
-        for f in [raw, *raw.parent.glob(raw.stem + ".*.jsonl")]:
-            f.unlink(missing_ok=True)
+        raw.unlink(missing_ok=True)
 
 
 def props_for(path: Path) -> Path:
