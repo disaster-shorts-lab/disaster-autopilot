@@ -22,6 +22,9 @@ on:
       programado:
         description: "cambiar = al acabar, si pasa el control, pone el vídeo nuevo en lo que siga programado en Buffer (misma hora y texto)"
         default: ""
+      ref:
+        description: "commit o rama con el que hacerlo (vacío = el de la rama desde la que se lanza)"
+        default: ""
   # 14-12-2026: también lo llama auto-produce.yml (producción automática tras el guion): el MISMO render, sin copias
   workflow_call:
     inputs:
@@ -92,7 +95,8 @@ jobs:
           path: ~/ff
           key: ffmpeg-noble-v1
       - name: FFmpeg (el guardado o, si no hay, se instala mientras se prepara lo demás; scripts/dev/ffmpeg.sh)
-        run: bash scripts/dev/ffmpeg.sh pide
+        run: |
+          if [ -f scripts/dev/ffmpeg.sh ]; then bash scripts/dev/ffmpeg.sh pide; else sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends ffmpeg; fi
 
       - name: Caché de paquetes Python instalados (11-12-2026, la instalación tardaba ~47 s en cada render)
         id: pycache
@@ -132,7 +136,7 @@ jobs:
       - name: Pruebas del motor
         if: inputs.tests != false
         run: |
-          bash scripts/dev/ffmpeg.sh espera
+          [ ! -f scripts/dev/ffmpeg.sh ] || bash scripts/dev/ffmpeg.sh espera
           pip install -q pytest-xdist && python -m pytest cutaway/tests -q -n 4
 
       - name: Episodio a renderizar
@@ -148,13 +152,17 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           CUTAWAY_SOLO: ${{ inputs.solo }}
         run: |
-          bash scripts/dev/ffmpeg.sh espera
+          [ ! -f scripts/dev/ffmpeg.sh ] || bash scripts/dev/ffmpeg.sh espera
           D="/tmp/pub/${{ steps.pick.outputs.id }}"; mkdir -p "$D"
           export CUTAWAY_MACHINES="$(python -m cutaway.engine.machines 2>/dev/null || echo 4)"   # 28-12-2026: un vídeo solo, hasta 16; varios a la vez se las reparten (GitHub da unas 20)
           echo "máquinas para dibujar: $CUTAWAY_MACHINES" | tee -a "$GITHUB_STEP_SUMMARY"
           python -m cutaway.engine.run "${{ steps.pick.outputs.episode }}" --voice "${{ inputs.voice || 'auto' }}" --out "$D" --stage prep || echo "::warning::${{ steps.pick.outputs.id }}: no se pudo preparar (ver run.log.jsonl)"
-          python -m cutaway.engine.takes --salidas "$D" >> "$GITHUB_OUTPUT"
-          python -m cutaway.engine.takes --resumen "$D" >> "$GITHUB_STEP_SUMMARY"
+          if [ -f cutaway/engine/takes.py ]; then
+            python -m cutaway.engine.takes --salidas "$D" >> "$GITHUB_OUTPUT"
+            python -m cutaway.engine.takes --resumen "$D" >> "$GITHUB_STEP_SUMMARY"
+          else   # un vídeo aprobado con un commit de antes del 29-12-2026: se dibuja como entonces, por tramos y entero
+            echo "parts=$(python -c "import json; print(list(range(len(json.load(open('$D/parts.json'))))))" 2>/dev/null || echo '[]')" >> "$GITHUB_OUTPUT"
+          fi
 
       - uses: actions/upload-artifact@v4
         with:
@@ -195,7 +203,8 @@ jobs:
           path: ~/ff
           key: ffmpeg-noble-v1
       - name: FFmpeg (el guardado o, si no hay, se instala mientras se prepara lo demás; scripts/dev/ffmpeg.sh)
-        run: bash scripts/dev/ffmpeg.sh pide
+        run: |
+          if [ -f scripts/dev/ffmpeg.sh ]; then bash scripts/dev/ffmpeg.sh pide; else sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends ffmpeg; fi
 
       - name: Caché de paquetes Python instalados (11-12-2026, la instalación tardaba ~47 s en cada render)
         id: pycache
@@ -228,8 +237,11 @@ jobs:
           path: /tmp/pub
 
       - name: Mirar los que estén en duda y dibujar los que cambian
+        env:
+          CUTAWAY_CONCURRENCY: "1"   # una pestaña por Chrome (varias pestañas rompen el WebGL por software)
+          CUTAWAY_PROCS: "1"         # un Chrome por máquina: el WebGL por software ya usa los cuatro núcleos (medido el 20-12 y el 29-12-2026: con 1, 2, 3 o 4 tarda lo mismo)
         run: |
-          bash scripts/dev/ffmpeg.sh espera
+          [ ! -f scripts/dev/ffmpeg.sh ] || bash scripts/dev/ffmpeg.sh espera
           python -m cutaway.engine.run "${{ needs.prep.outputs.episode }}" --out "/tmp/pub/${{ needs.prep.outputs.id }}" --stage part --part ${{ matrix.part }}
 
       - uses: actions/upload-artifact@v4
@@ -270,7 +282,8 @@ jobs:
           path: ~/ff
           key: ffmpeg-noble-v1
       - name: FFmpeg (el guardado o, si no hay, se instala mientras se prepara lo demás; scripts/dev/ffmpeg.sh)
-        run: bash scripts/dev/ffmpeg.sh pide
+        run: |
+          if [ -f scripts/dev/ffmpeg.sh ]; then bash scripts/dev/ffmpeg.sh pide; else sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends ffmpeg; fi
 
       - name: Caché de paquetes Python instalados (11-12-2026, la instalación tardaba ~47 s en cada render)
         id: pycache
@@ -334,7 +347,7 @@ jobs:
           CUTAWAY_CONCURRENCY: "1"   # una pestaña por Chrome (varias pestañas rompen el WebGL por software)
           CUTAWAY_PROCS: "1"         # 11-12-2026: repartir en 4 Chrome de la misma máquina fue MÁS lento (1073 s frente a 744 s): se reparte en máquinas
         run: |
-          bash scripts/dev/ffmpeg.sh espera
+          [ ! -f scripts/dev/ffmpeg.sh ] || bash scripts/dev/ffmpeg.sh espera
           D="/tmp/pub/${{ needs.prep.outputs.id }}"
           if [ -f "$D/state.pkl" ]; then
             python -m cutaway.engine.run "${{ needs.prep.outputs.episode }}" --out "$D" --stage finish || echo "::warning::${{ needs.prep.outputs.id }} no pasó el control técnico (ver manifest.json)"
