@@ -36,6 +36,8 @@ Q = "1.5"          # se dibuja a vez y media de lo que se ve y se reduce: las l�
 PIECE, SHORT = 60, 12   # una toma, como mucho dos segundos; un plano de menos de 12 fotogramas va con el de antes
 KEEP_DAYS = 30     # lo que duran guardadas las tomas en GitHub
 LITTLE = 15        # segundos: por debajo de esto no se mira si cambia, se dibuja
+ROLL = 480         # fotos seguidas que se guardan antes de comprimirlas (cada una, 1–2 MB)
+CHROMES = 1        # Chrome a la vez en cada máquina
 
 BT709 = ["-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv"]
 # Del dibujo sin pérdida al vídeo final de una sola vez. Antes: foto JPEG → vídeo intermedio → vídeo final (dos compresiones y dos reducciones de color).
@@ -185,12 +187,15 @@ def plan(props: dict, old: dict | None, engine: str, only: str = "", place: dict
     return out
 
 
-def share(P: list[dict], machines: int, spf: dict | None = None, usual: float = 2.8, start: float = 5.0, least: float = 100.0) -> list[list[str]]:
-    """Reparte las tomas que hay que dibujar: cada una a la máquina que menos trabajo lleva, de la más larga a la más corta. Con poco trabajo, pocas máquinas (preparar una cuesta más de un minuto). Lo que está por mirar cuenta como trabajo: si no se pudiera mirar, se dibuja."""
-    todo = [q for q in P if q["how"] != "keep"]; cost = {q["key"]: start + (q["b"] - q["a"] + 1) * (spf or {}).get(q["key"], usual) for q in todo}
-    n = max(1, min(machines, math.ceil(sum(cost.values()) / least), len(todo))); L: list[tuple[float, list[dict]]] = [(0.0, []) for _ in range(n)] if todo else []
-    for q in sorted(todo, key=lambda q: -cost[q["key"]]):
+def share(P: list[dict], machines: int, spf: dict | None = None, usual: float = 4.5, start: float = 7.0, least: float = 100.0) -> list[list[str]]:
+    """Reparte el trabajo. Lo que hay que dibujar, cada toma a la máquina que menos lleva, de la más larga a la más corta; con poco, pocas máquinas (preparar una cuesta un minuto). Lo que está por mirar,
+    salteado: las tomas seguidas suelen cambiar juntas y así las que haya que dibujar caen cada una en una máquina."""
+    cost = {q["key"]: start + (q["b"] - q["a"] + 1) * (spf or {}).get(q["key"], usual) for q in P}; D, V = ([q for q in P if q["how"] == h] for h in ("draw", "look"))
+    n = max(1, min(machines, max(math.ceil(sum(cost[q["key"]] for q in D) / least), len(V)), len(D) + len(V))); L: list[tuple[float, list[dict]]] = [(0.0, []) for _ in range(n)] if D or V else []
+    for q in sorted(D, key=lambda q: -cost[q["key"]]):
         k = min(range(n), key=lambda j: L[j][0]); L[k] = (L[k][0] + cost[q["key"]], [*L[k][1], q])
+    for j, q in enumerate(V):
+        L[j % n][1].append(q)
     return [[q["key"] for q in sorted(g, key=lambda q: q["a"])] for _, g in L if g]
 
 
@@ -264,7 +269,7 @@ def tally(P: list[dict]) -> dict:
 # ------------------------------------------------------------------ dibujar
 def _chrome() -> dict:
     env = {**os.environ}
-    if not (RENDER / "node_modules" / ".remotion").exists() and Path("/usr/bin/google-chrome").exists():   # el de Remotion, si está (siempre la misma versión); si no, el de la máquina
+    if not any((RENDER / "node_modules" / ".remotion").glob("*/**/chrome-headless-shell")) and Path("/usr/bin/google-chrome").exists():   # el de Remotion, si está (siempre la misma versión); si no, el de la máquina
         env.setdefault("REMOTION_BROWSER_EXECUTABLE", "/usr/bin/google-chrome")
     return env
 
@@ -306,27 +311,33 @@ def lanes(todo: list[dict], n: int, least: int = 12) -> list[list[int]]:
 
 
 def draw(out: Path, keys: list[str], log=None, bundle: Path | None = None, procs: int | None = None) -> dict:
-    """Dibuja y comprime esas tomas en `parts/<toma>.mp4`, con varios Chrome a la vez (uno por núcleo, hasta cuatro; varias pestañas en el mismo rompen el WebGL por software). El que empieza a mitad de un plano
-    dibuja antes su primer fotograma y el de justo antes: así sale igual que seguido."""
+    """Dibuja y comprime esas tomas en `parts/<toma>.mp4`, con uno o varios Chrome a la vez (varias pestañas en el mismo rompen el WebGL por software). El que empieza a mitad de un plano dibuja antes su
+    primer fotograma y el de justo antes: así sale igual que seguido. Las fotos van por tandas: un vídeo entero de una vez no cabe en el disco."""
     t0 = time.time(); P = {q["key"]: q for q in json.loads((out / "plan.json").read_text(encoding="utf-8"))["pieces"]}; todo = [P[k] for k in keys]; d = out / "parts"; d.mkdir(exist_ok=True); tmp = out / "fotos"; shutil.rmtree(tmp, ignore_errors=True)
-    own = bundle is None; bundle = bundle or bundled(out / "paquete"); L = lanes(todo, procs or int(os.environ.get("CUTAWAY_PROCS") or min(4, os.cpu_count() or 1))); S = [list(v) for v in sorted({(q["seed"], q["b"]) for q in todo})]; ms: dict[int, int] = {}
-    with ThreadPoolExecutor(len(L)) as ex:
-        for F, t in zip(L, ex.map(lambda v: photos(out / "props.json", v[1], tmp / f"h{v[0]}", bundle=bundle, shots_=S), enumerate(L))):
-            ms.update({f: t.get(f, 0) for f in F})
-    for j, F in enumerate(L):
-        for f in F:
-            (tmp / f"h{j}" / f"{f:06d}.png").replace(tmp / f"{f:06d}.png")
-    drawn = time.time() - t0; redone = mend(out / "props.json", tmp, todo, bundle, log); spf = {}
-    with ThreadPoolExecutor(2) as ex:
-        list(ex.map(lambda q: encode(tmp, q["a"], q["b"], d / f"{q['key']}.mp4"), todo))
+    own = bundle is None; bundle = bundle or bundled(out / "paquete"); procs = procs or int(os.environ.get("CUTAWAY_PROCS") or CHROMES); redone, spf, n, G = [], {}, 0, [[]]
     for q in todo:
-        v = sorted(ms.get(f, 0) for f in range(q["a"], q["b"] + 1)); spf[q["key"]] = round(v[len(v) // 2] / 1000 / len(L), 2) if v else 0   # lo que le cuesta a la máquina entera
-    shutil.rmtree(tmp, ignore_errors=True)
+        if G[-1] and sum(x["b"] - x["a"] + 1 for x in G[-1]) + q["b"] - q["a"] + 1 > ROLL:
+            G.append([])
+        G[-1].append(q)
+    for g in G:
+        L = lanes(g, procs); S = [list(v) for v in sorted({(q["seed"], q["b"]) for q in g})]; ms: dict[int, int] = {}; n += sum(map(len, L))
+        with ThreadPoolExecutor(len(L)) as ex:
+            for F, t in zip(L, ex.map(lambda v: photos(out / "props.json", v[1], tmp / f"h{v[0]}", bundle=bundle, shots_=S), enumerate(L))):
+                ms.update({f: t.get(f, 0) for f in F})
+        for j, F in enumerate(L):
+            for f in F:
+                (tmp / f"h{j}" / f"{f:06d}.png").replace(tmp / f"{f:06d}.png")
+        redone += mend(out / "props.json", tmp, g, bundle, log)
+        with ThreadPoolExecutor(2) as ex:
+            list(ex.map(lambda q: encode(tmp, q["a"], q["b"], d / f"{q['key']}.mp4"), g))
+        for q in g:
+            v = sorted(ms.get(f, 0) for f in range(q["a"], q["b"] + 1)); spf[q["key"]] = round(v[len(v) // 2] / 1000 / len(L), 2) if v else 0   # lo que le cuesta a la máquina entera
+        shutil.rmtree(tmp, ignore_errors=True)
     if own:
         shutil.rmtree(bundle, ignore_errors=True)
-    info = {"spf": spf, "redrawn": redone, "seconds": round(time.time() - t0, 1), "drawing": round(drawn, 1), "chromes": len(L)}; (d / f"tiempos-{keys[0]}.json").write_text(json.dumps(info), encoding="utf-8")
+    info = {"spf": spf, "redrawn": redone, "seconds": round(time.time() - t0, 1)}; (d / f"tiempos-{keys[0]}.json").write_text(json.dumps(info), encoding="utf-8")
     if log:
-        log.log("takes_drawn", pieces=len(todo), frames=sum(map(len, L)), chromes=len(L), drawing=info["drawing"], seconds=info["seconds"], redrawn=redone)
+        log.log("takes_drawn", pieces=len(todo), frames=n, seconds=info["seconds"], redrawn=redone)
     return info
 
 
@@ -371,49 +382,55 @@ def samples(q: dict) -> list[int]:
 
 def before(commit: str, tmp: Path) -> Path:
     """El motor con el que se hizo la vez anterior, empaquetado."""
-    top = Path(subprocess.run(["git", "rev-parse", "--show-toplevel"], cwd=RENDER, capture_output=True, text=True, check=True).stdout.strip()); inside = RENDER.resolve().relative_to(top.resolve()); tree = tmp / "motor_antes"
+    top = Path(subprocess.run(["git", "rev-parse", "--show-toplevel"], cwd=RENDER, capture_output=True, text=True, check=True).stdout.strip()); inside = RENDER.resolve().relative_to(top.resolve()).as_posix(); tree = tmp / "motor_antes"; tree.mkdir(parents=True, exist_ok=True)
     if subprocess.run(["git", "cat-file", "-e", f"{commit}^{{commit}}"], cwd=top, capture_output=True).returncode:
         subprocess.run(["git", "fetch", "-q", "--depth=1", "origin", commit], cwd=top, check=True, timeout=600)
-    subprocess.run(["git", "worktree", "add", "-q", "--force", "--detach", str(tree), commit], cwd=top, check=True, timeout=600)
-    try:
-        src = tree / inside; (src / "node_modules").symlink_to((RENDER / "node_modules").resolve(), target_is_directory=True); return bundled(tmp / "paquete_antes", src)
-    finally:
-        subprocess.run(["git", "worktree", "remove", "--force", str(tree)], cwd=top, capture_output=True)
+    pack = tmp / "motor_antes.tar"; subprocess.run(["git", "archive", "-o", str(pack), commit, inside], cwd=top, check=True, timeout=600); shutil.unpack_archive(pack, tree, filter="data"); pack.unlink()
+    src = tree / inside; (src / "node_modules").symlink_to((RENDER / "node_modules").resolve(), target_is_directory=True); return bundled(tmp / "paquete_antes", src)
 
 
-def look(out: Path, log=None, procs: int | None = None) -> list[dict]:
-    """Resuelve las tomas `look` del plan mirándolas en pequeño con los dos motores. Las que cambian se dibujan; de cada plano que cambia se guarda su antes y ahora (`cambios.jpg`)."""
+def look(out: Path, T: list[dict], now: Path, log=None) -> dict[str, dict]:
+    """Mira en pequeño, con el motor de entonces y con el de ahora, las tomas `T` (las que le han tocado a esta máquina). {toma: {how, why, seen}}. Si no se puede mirar, se dibujan: tarda más, pero sale bien."""
     import cv2
-    t0 = time.time(); D = json.loads((out / "plan.json").read_text(encoding="utf-8")); P = D["pieces"]; T = [q for q in P if q["how"] == "look"]; new, old = json.loads((out / "props.json").read_text(encoding="utf-8")), json.loads((out / "antes.json").read_text(encoding="utf-8"))
-    tmp = out / "mirar"; shutil.rmtree(tmp, ignore_errors=True); tmp.mkdir(parents=True); pics = []
+    t0 = time.time(); D = json.loads((out / "plan.json").read_text(encoding="utf-8")); tmp = out / "mirar"; shutil.rmtree(tmp, ignore_errors=True); tmp.mkdir(parents=True); done: dict[str, dict] = {}
     try:
-        if T:
-            procs = procs or max(1, min(4, (os.cpu_count() or 2))); now, then = bundled(tmp / "paquete"), before(D["old"]["commit"], tmp); half = max(1, procs // 2); G = [T[round(len(T) * j / half):round(len(T) * (j + 1) / half)] for j in range(half)]; G = [g for g in G if g]
-            # de los trozos partidos, también el primer fotograma de su plano: es donde se decide el encuadre
-            jobs = [(out / "props.json", sorted({f for q in g for f in [q["seed"], *(q["a"] + s for s in samples(q))]}), tmp / f"n{j}", now) for j, g in enumerate(G)] + [(out / "antes.json", sorted({f for q in g for f in [q["was"] - (q["a"] - q["seed"]), *(q["was"] + s for s in samples(q))]}), tmp / f"v{j}", then) for j, g in enumerate(G)]
-            with ThreadPoolExecutor(len(jobs)) as ex:
-                list(ex.map(lambda q: photos(q[0], q[1], q[2], q=LOOK_Q, scale="0.3", bundle=q[3], timeout=3000), jobs))
-            for j, g in enumerate(G):
-                for q in g:
-                    worst = (0, 0, None, None)
-                    for s in samples(q):
-                        x, y = cv2.imread(str(tmp / f"v{j}" / f"{q['was'] + s:06d}.png")), cv2.imread(str(tmp / f"n{j}" / f"{q['a'] + s:06d}.png")); c = changed(x, y)
-                        if c > worst[0]:
-                            worst = (c, s, x, y)
-                    q["seen"] = worst[0]; q["how"], q["why"] = ("draw", "se ve distinta") if worst[0] >= SEEN else ("keep", "se ve igual")
-                    if q["how"] == "draw":
-                        pics.append((q, worst))
-    except Exception as exc:   # noqa: BLE001 — si no se puede mirar, se dibuja: tarda más, pero sale bien
+        then = before(D["old"]["commit"], tmp)
+        # de los trozos partidos, también el primer fotograma de su plano: es donde se decide el encuadre
+        jobs = [(out / "props.json", sorted({f for q in T for f in [q["seed"], *(q["a"] + s for s in samples(q))]}), tmp / "ahora", now), (out / "antes.json", sorted({f for q in T for f in [q["was"] - (q["a"] - q["seed"]), *(q["was"] + s for s in samples(q))]}), tmp / "antes", then)]
+        with ThreadPoolExecutor(2) as ex:
+            list(ex.map(lambda q: photos(q[0], q[1], q[2], q=LOOK_Q, scale="0.3", bundle=q[3], timeout=3000), jobs))
         for q in T:
-            q["how"], q["why"] = "draw", "no se pudo mirar"
+            seen = max(changed(cv2.imread(str(tmp / "antes" / f"{q['was'] + s:06d}.png")), cv2.imread(str(tmp / "ahora" / f"{q['a'] + s:06d}.png"))) for s in samples(q))
+            done[q["key"]] = {"how": "draw", "why": "se ve distinta", "seen": seen} if seen >= SEEN else {"how": "keep", "why": "se ve igual", "seen": seen}
+    except Exception as exc:   # noqa: BLE001
+        done = {q["key"]: {"how": "draw", "why": "no se pudo mirar"} for q in T}
         if log:
             log.log("look_failed", error=f"{type(exc).__name__}: {exc}"[:400])
-    if pics:
-        sheet(pics, out / "cambios.jpg")
-    takes = {"pieces": [], **(D["old"] or {})}; shutil.rmtree(tmp, ignore_errors=True); machines = int(D.get("machines") or 4); (out / "plan.json").write_text(json.dumps(D, ensure_ascii=False), encoding="utf-8"); (out / "parts.json").write_text(json.dumps(share(P, machines)), encoding="utf-8")
+    shutil.rmtree(tmp, ignore_errors=True)
     if log:
-        log.log("takes_looked", seconds=round(time.time() - t0, 1), looked=len(T), old=takes.get("commit"), **tally(P))
-    return P
+        log.log("takes_looked", seconds=round(time.time() - t0, 1), looked=len(T), draw=[k for k, v in done.items() if v["how"] == "draw"])
+    return done
+
+
+def work(out: Path, keys: list[str], log=None) -> dict:
+    """Lo de una máquina: mira las suyas que están en duda y dibuja las que haga falta. Lo que ha visto queda en `parts/mirado-<toma>.json`; `settle` lo pasa al plan."""
+    P = {q["key"]: q for q in json.loads((out / "plan.json").read_text(encoding="utf-8"))["pieces"]}; d = out / "parts"; d.mkdir(exist_ok=True); bundle = bundled(out / "paquete"); doubt = [P[k] for k in keys if P[k]["how"] == "look"]
+    seen = look(out, doubt, bundle, log) if doubt else {}
+    if seen:
+        (d / f"mirado-{keys[0]}.json").write_text(json.dumps(seen, ensure_ascii=False), encoding="utf-8")
+    todo = [k for k in keys if (seen.get(k) or P[k])["how"] == "draw"]; info = draw(out, todo, log, bundle) if todo else {}
+    shutil.rmtree(bundle, ignore_errors=True); return info
+
+
+def settle(out: Path) -> list[dict]:
+    """Pasa al plan lo que ha visto cada máquina. Lo que nadie llegó a mirar, se dibuja."""
+    D = json.loads((out / "plan.json").read_text(encoding="utf-8")); seen: dict[str, dict] = {}
+    for f in (out / "parts").glob("mirado-*.json"):
+        seen.update(json.loads(f.read_text(encoding="utf-8")))
+    for q in D["pieces"]:
+        if q["how"] == "look":
+            q.update(seen.get(q["key"]) or {"how": "draw", "why": "no se pudo mirar"})
+    (out / "plan.json").write_text(json.dumps(D, ensure_ascii=False), encoding="utf-8"); return D["pieces"]
 
 
 def sheet(pics: list, dest: Path, most: int = 24) -> None:
@@ -433,6 +450,31 @@ def sheet(pics: list, dest: Path, most: int = 24) -> None:
     cv2.imwrite(str(dest), img, [cv2.IMWRITE_JPEG_QUALITY, 86])
 
 
+def then_and_now(P: list[dict], old: Path, store: Path, dest: Path) -> bool:
+    """El antes y ahora de lo que se ha dibujado otra vez, sacado de las tomas de la vez anterior y de las nuevas: de cada una, el momento en que más cambia. Para enseñarlo sin buscar nada."""
+    import cv2
+    pics = []
+    def read(f: Path) -> list:
+        v, L = cv2.VideoCapture(str(f)), []
+        while True:
+            ok, x = v.read()
+            if not ok:
+                return L
+            L.append(cv2.resize(x, (324, 576), interpolation=cv2.INTER_AREA))
+    for q in P:
+        a, b = old / f"{q['key']}.mp4", store / f"{q['key']}.mp4"
+        if q["how"] != "draw" or not a.exists() or not b.exists():
+            continue
+        X, Y = read(a), read(b)
+        if X and Y:
+            w = max(((changed(X[min(len(X) - 1, k)], Y[k]), k) for k in range(0, len(Y), STEP)), default=(0, 0))
+            if w[0] >= SEEN:
+                pics.append((q, (w[0], w[1], X[min(len(X) - 1, w[1])], Y[w[1]])))
+    if pics:
+        sheet(pics, dest)
+    return bool(pics)
+
+
 # ------------------------------------------------------------------ unir
 def frames_in(video: Path) -> int:
     r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-count_packets", "-show_entries", "stream=nb_read_packets", "-of", "csv=p=0", str(video)], capture_output=True, text=True)
@@ -441,7 +483,7 @@ def frames_in(video: Path) -> int:
 
 def join(out: Path, dest: Path, log=None) -> dict:
     """Une las tomas en su orden, sin recodificar. La que falte se dibuja aquí: el vídeo sale igual, solo tarda más. Deja en `tomas/` las de este vídeo, para la próxima vez."""
-    t0 = time.time(); D = json.loads((out / "plan.json").read_text(encoding="utf-8")); P, d, ant = D["pieces"], out / "parts", out / "antes"; d.mkdir(exist_ok=True)
+    t0 = time.time(); d, ant = out / "parts", out / "antes"; d.mkdir(exist_ok=True); settle(out); D = json.loads((out / "plan.json").read_text(encoding="utf-8")); P = D["pieces"]
     def file(q: dict) -> Path | None:
         for f in ([ant / f"{q['from']}.mp4"] if q["how"] == "keep" else []) + [d / f"{q['key']}.mp4"]:
             if f.exists() and frames_in(f) == q["b"] - q["a"] + 1:
@@ -459,6 +501,11 @@ def join(out: Path, dest: Path, log=None) -> dict:
         if f is None:
             raise RuntimeError(f"falta la toma {q['key']}")
         shutil.copy2(f, store / f"{q['key']}.mp4")
+    try:
+        then_and_now(P, ant, store, out / "cambios.jpg") if ant.exists() else None
+    except Exception as exc:   # noqa: BLE001 — una hoja para mirar nunca deja un vídeo sin hacer
+        if log:
+            log.log("sheet_failed", error=f"{type(exc).__name__}: {exc}"[:200])
     lst = store / "lista.txt"; lst.write_text("".join(f"file '{q['key']}.mp4'\n" for q in P), encoding="utf-8")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(dest)], check=True, timeout=600); lst.unlink()
     n, want = frames_in(dest), sum(q["b"] - q["a"] + 1 for q in P)
@@ -475,13 +522,12 @@ def join(out: Path, dest: Path, log=None) -> dict:
 
 
 def outputs(out: Path) -> str:
-    """Para el flujo de GitHub: máquinas que hacen falta, si hay que mirar y de qué ejecución son las tomas de antes."""
+    """Para el flujo de GitHub: máquinas que hacen falta y de qué ejecución son las tomas de antes."""
     try:
         D = json.loads((out / "plan.json").read_text(encoding="utf-8")); n = len(json.loads((out / "parts.json").read_text(encoding="utf-8")))
     except (OSError, ValueError):
-        return "parts=[]\nlook=no\nold_run="
-    P = D["pieces"]; keep = any(q["how"] != "draw" for q in P)
-    return f"parts={json.dumps(list(range(n)))}\nlook={'si' if any(q['how'] == 'look' for q in P) else 'no'}\nold_run={(D.get('old') or {}).get('run') or '' if keep else ''}"
+        return "parts=[]\nold_run="
+    return f"parts={json.dumps(list(range(n)))}\nold_run={(D.get('old') or {}).get('run') or ''}"   # también si se dibuja todo: de ahí sale el antes y ahora
 
 
 def summary(out: Path) -> str:
@@ -504,8 +550,8 @@ def main(argv=None) -> int:
         print(outputs(Path(a.salidas)) if a.salidas else summary(Path(a.resumen))); return 0
     from . import run
     p = Path(a.episode); out = Path(a.out) if a.out else ROOT / "out" / "tomas" / p.stem; run.produce(p.resolve(), out, "auto", False); props = json.loads((out / "props.json").read_text(encoding="utf-8")); P = prepare({"episode_id": p.stem}, props, out, None, a.solo, 16)
-    if a.mirar and any(q["how"] == "look" for q in P):
-        P = look(out)
+    if a.mirar and (T := [q for q in P if q["how"] == "look"]):
+        seen = look(out, T, bundled(out / "paquete")); [q.update(seen[q["key"]]) for q in T]
     for q in P:
         print(f"{q['key']:10} {q['a'] / FPS:6.1f}–{(q['b'] + 1) / FPS:5.1f} s  {q['how']:5} {q.get('why', '')}{'  ' + str(q['seen']) if q.get('seen') else ''}")
     print(summary(out)); return 0

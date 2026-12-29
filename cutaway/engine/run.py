@@ -669,7 +669,7 @@ def render_part(out: Path, i: int) -> int:
     if i >= len(parts):
         print(f"máquina {i}: no hace falta ({len(parts)})"); return 0
     d = out / "parts"; d.mkdir(exist_ok=True); log = RunLogger(d); t0 = time.time()
-    _photos_here(out, log); takes.draw(out, parts[i], log)
+    _photos_here(out, log); takes.work(out, parts[i], log)
     log.log("part_done", part=i, pieces=len(parts[i]), seconds=round(time.time() - t0, 1))
     return 0
 
@@ -692,6 +692,8 @@ def finish(st: dict, out: Path, log: RunLogger, frames: str | None = None, do_re
         silent, rehearsal, made = out / "silent.mp4", None, None
         if not frames and not (out / "plan.json").exists():   # todo en esta máquina
             takes.prepare(ep, json.loads(props_path.read_text(encoding="utf-8")), out, log, os.environ.get("CUTAWAY_SOLO", ""), 1)
+        if not frames:
+            takes.settle(out)
         spans = takes.fresh(out) if not frames else None   # solo los planos nuevos; None = el vídeo entero
         if ep.get("format") == "humor" and not frames and spans != [] and os.environ.get("CUTAWAY_ENSAYO", "1") != "0":   # C-75 y C-76 (26-12-2026): el vídeo entero medido sin dibujarlo (un minuto); solo avisa
             from concurrent.futures import ThreadPoolExecutor
@@ -794,7 +796,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--voice", default="auto", choices=["auto", "gemini", "kokoro", "silence"])
     ap.add_argument("--no-render", action="store_true")
     ap.add_argument("--frames", default=None)
-    ap.add_argument("--stage", default="all", choices=["all", "prep", "look", "part", "finish"], help="render repartido en varias máquinas: prep (voz, planos, sonido) → look (mirar qué planos cambian) → part (dibujar unas tomas) → finish (unir, mezclar, controlar)")
+    ap.add_argument("--stage", default="all", choices=["all", "prep", "part", "finish"], help="render repartido en varias máquinas: prep (voz, planos, sonido) → part (mirar y dibujar unas tomas) → finish (unir, mezclar, controlar)")
     ap.add_argument("--solo", default=None, help="volver a dibujar solo eso: s7, s7.2 o 41-46 (segundos); todo = el vídeo entero")
     ap.add_argument("--part", type=int, default=0)
     a = ap.parse_args(argv)
@@ -804,9 +806,6 @@ def main(argv: list[str] | None = None) -> int:
         os.environ["CUTAWAY_SOLO"] = a.solo
     if a.stage == "part":
         return render_part(out, a.part)
-    if a.stage == "look":
-        from . import takes
-        takes.look(out.resolve(), RunLogger(out)); return 0
     if shutil.which("npx") is None and not a.no_render:
         print("Falta Node/npx para renderizar", file=sys.stderr)
         return 2

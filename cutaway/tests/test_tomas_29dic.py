@@ -105,7 +105,8 @@ def test_cada_maquina_dibuja_con_varios_chrome_y_ninguno_empieza_a_ciegas(tmp_pa
     def photos(props, frames, dest, *, bundle=None, shots_=None, **k):
         dest.mkdir(parents=True); seen.append((frames, shots_)); [(dest / f"{f:06d}.png").write_text("") for f in [40, *frames]]; return {f: 4000 for f in frames}
     monkeypatch.setattr(T, "photos", photos); info = T.draw(tmp_path, ["a", "b"], bundle=tmp_path, procs=4)
-    assert len(seen) == 4 and seen[0][1] == [[40, 159], [300, 339]] and (tmp_path / "parts" / "a.mp4").read_text() == str(list(range(100, 160))) and info["spf"] == {"a": 1.0, "b": 1.0} and info["chromes"] == 4
+    assert len(seen) == 4 and seen[0][1] == [[40, 159], [300, 339]] and (tmp_path / "parts" / "a.mp4").read_text() == str(list(range(100, 160))) and info["spf"] == {"a": 1.0, "b": 1.0}
+    seen.clear(); monkeypatch.setattr(T, "ROLL", 80); T.draw(tmp_path, ["a", "b"], bundle=tmp_path, procs=1); assert [len(f) for f, _ in seen] == [60, 40] and not (tmp_path / "fotos").exists()   # por tandas: las fotos de un vídeo entero no caben en el disco
     js = (T.RENDER / "tools" / "tomas.mjs").read_text(encoding="utf-8"); assert "out.add(s[0]); out.add(f - 1)" in js and "runs(due())" in js
 
 
@@ -165,9 +166,24 @@ def test_si_las_tomas_fallan_el_video_sale_como_antes():
     assert f.index("takes.join(out, silent, log)") < f.index('log.log("takes_failed"') < f.index("if made is None:\n            render(props_path, silent, log, frames)")
 
 
-def test_el_flujo_mira_dibuja_solo_lo_que_cambia_y_no_cambia_lo_programado_sin_pedirlo():
+def test_cada_maquina_mira_las_suyas_y_dibuja_las_que_cambian(tmp_path, monkeypatch):
+    """Mirarlo todo en una máquina tardaba 254 s para 34 s de vídeo, y las demás esperando (29-12-2026). Repartido, menos de uno; y lo que nadie llega a mirar, se dibuja."""
+    p = video(); P = T.plan(p, before(p), "E2"); G = T.share(P, 6); assert len(G) == 6 and sorted(k for g in G for k in g) == sorted(q["key"] for q in P)
+    who = {k: j for j, g in enumerate(G) for k in g}; assert all(who[x["key"]] != who[y["key"]] for x, y in zip(P, P[1:]))   # dos seguidas, en máquinas distintas: suelen cambiar juntas
+    T._write(tmp_path, P, p, before(p), "E2", 6); (tmp_path / "props.json").write_text("{}"); drawn = []; monkeypatch.setattr(T, "bundled", lambda d, *a: d); monkeypatch.setattr(T, "draw", lambda out, keys, log, bundle: drawn.append(keys) or {})
+    monkeypatch.setattr(T, "look", lambda out, L, now, log: {q["key"]: {"how": "draw" if q["key"] == G[0][1] else "keep", "why": "x"} for q in L})
+    T.work(tmp_path, G[0]); T.work(tmp_path, G[1]); assert drawn == [[G[0][1]]]   # la segunda no tiene nada que dibujar
+    S = {q["key"]: q["how"] for q in T.settle(tmp_path)}; assert S[G[0][1]] == "draw" and {S[k] for k in [G[0][0], *G[0][2:], *G[1]]} == {"keep"} and {S[k] for g in G[2:] for k in g} == {"draw"} and T.fresh(tmp_path) is not None
+
+
+def test_si_no_se_puede_mirar_se_dibuja(tmp_path, monkeypatch):
+    p = video(); P = T.plan(p, before(p), "E2"); T._write(tmp_path, P, p, before(p), "E2", 2); monkeypatch.setattr(T, "before", lambda *a: (_ for _ in ()).throw(RuntimeError("ese commit ya no está")))
+    assert {v["how"] for v in T.look(tmp_path, P[:3], tmp_path).values()} == {"draw"}
+
+
+def test_el_flujo_dibuja_solo_lo_que_cambia_y_no_cambia_lo_programado_sin_pedirlo():
     w = next(f for f in (WF / "cutaway-render.yml", WF / "motor-render.yml") if f.exists()); J = yaml.safe_load(w.read_text(encoding="utf-8"))["jobs"]
-    assert J["look"]["if"] == "${{ needs.prep.outputs.look == 'si' }}" and J["look"]["continue-on-error"] is True and "needs.look.outputs.parts || needs.prep.outputs.parts" in J["part"]["strategy"]["matrix"]["part"]
+    assert "look" not in J and J["part"]["needs"] == "prep" and J["part"]["continue-on-error"] is True and J["part"]["strategy"]["matrix"]["part"] == "${{ fromJSON(needs.prep.outputs.parts) }}"
     assert "inputs.programado == 'cambiar'" in J["cambiar"]["if"] and "needs.render.outputs.ok == 'si'" in J["cambiar"]["if"] and J["cambiar"]["uses"].endswith("cambiar-video.yml")
     up = [s["with"] for s in J["render"]["steps"] if str(s.get("uses", "")).startswith("actions/upload-artifact")]; assert up and up[0]["name"].startswith("tomas-") and up[0]["retention-days"] == T.KEEP_DAYS
     fin = next(s for s in J["render"]["steps"] if s.get("id") == "fin")["run"]; assert '"$D/antes"' in fin and '"$D/plan.json"' in fin   # lo de paso no acaba en la rama `renders`

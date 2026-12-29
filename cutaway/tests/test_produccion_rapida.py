@@ -74,7 +74,7 @@ def test_un_render_ya_hecho_se_programa_sin_repetirlo():
 def test_el_video_se_dibuja_en_varias_maquinas_a_la_vez():
     """26-12-2026: con guiones de 50 s, cinco renders seguidos se quedaron a medias al cumplirse la hora (según la máquina, 1,4 o 2,8 s por fotograma)."""
     rn = _load("cutaway-render.yml")["jobs"]
-    assert set(rn) == {"prep", "look", "part", "render", "cambiar"} and rn["part"]["needs"] == ["prep", "look"] and rn["render"]["needs"] == ["prep", "look", "part"]
+    assert set(rn) == {"prep", "part", "render", "cambiar"} and rn["part"]["needs"] == "prep" and rn["render"]["needs"] == ["prep", "part"]
     assert rn["part"]["continue-on-error"] is True and rn["part"]["strategy"]["fail-fast"] is False   # un tramo que falla no tumba el vídeo…
     assert "!cancelled()" in rn["render"]["if"] and "needs.part" not in rn["render"]["if"]   # …lo dibuja el último trabajo
     assert "GEMINI_API_KEY" in rn["prep"]["env"] and "GEMINI_API_KEY" not in rn["part"]["env"]          # la voz se pide una sola vez

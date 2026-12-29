@@ -5716,6 +5716,12 @@ const mirror = (r: THREE.WebGLRenderer, p: Post, s: THREE.Scene, c: THREE.Camera
 function film(r: THREE.WebGLRenderer, p: Post, c: THREE.Camera, cine: CineSet) { p.cine!.run(r, c as THREE.PerspectiveCamera, cine, VOICE.now); for (const [m, rt] of p.steps) { p.quad.material = m; r.setRenderTarget(rt); r.render(p.scene, p.cam); } p.quad.material = p.mat; }
 /** El acabado de cine, en prueba (`cine_look`): la calle de Cine en lugar del sitio de dibujos. */
 function inCine(r: THREE.WebGLRenderer, p: Post, s: THREE.Scene, c: THREE.Camera) { const set = (s.userData.cineSet ??= s.userData.site === "toon_earlkitchen" ? buildCineKitchen(s) : s.userData.site === "toon_neonstreet" ? buildCineStreet(s) : plainSet(s, LOOK_NOW.indoor)) as CineSet; CINE_TINT.value.setRGB(1, 1, 1); if (set.plain) { if (LOOK_NOW.tod === "night") CINE_TINT.value.setRGB(0.66, 0.74, 1.0); else if (LOOK_NOW.tod === "sunset") CINE_TINT.value.setRGB(1.08, 0.88, 0.74); } set.root.visible = true; CINE_DAY.value = set.day ? 1 : 0; set.update(VOICE.now, c); const back = set.plain ? () => { /* el sitio de siempre se queda */ } : cineStage(s, set.back); try { renderCavity(r, p, s, c, set); } finally { back(); set.root.visible = false; } }
+/** DE CERCA A LEJOS Y LO GRANDE AL FINAL (29-12-2026): three ordena por material, así que la pared se pintaba entera y luego se tapaba. Dibujando antes lo que tapa, el procesador no pinta lo que no se va a ver. La imagen es la misma. */
+const FAR_R = new WeakMap<object, number>(), girth = (o: THREE.Object3D, g: THREE.BufferGeometry) => { let r = FAR_R.get(g); if (r === undefined) { if (!g.boundingSphere) g.computeBoundingSphere(); r = g.boundingSphere?.radius ?? 0; FAR_R.set(g, r); } return r * o.matrixWorld.getMaxScaleOnAxis() > 2.5 ? 1 : 0; };
+type Item = { groupOrder: number; renderOrder: number; z: number; id: number; object: THREE.Object3D; geometry: THREE.BufferGeometry | null; material: THREE.Material };
+/** Lo que no guarda su distancia (el cielo, las capas del horizonte) va primero y en su orden de siempre: lo demás se pinta encima. */
+const loose = (m: THREE.Material) => (m.depthWrite && m.depthTest ? 1 : 0);
+export const nearFirst = (a: Item, b: Item) => { const p = loose(a.material), q = loose(b.material); return a.groupOrder - b.groupOrder || a.renderOrder - b.renderOrder || p - q || (p ? girth(a.object, a.geometry!) - girth(b.object, b.geometry!) : a.material.id - b.material.id) || a.z - b.z || a.id - b.id; };
 function renderCavity(r: THREE.WebGLRenderer, p: Post, s: THREE.Scene, c: THREE.Camera, cine?: CineSet) {
   if (p.cine && !cine) { inCine(r, p, s, c); return; }
   const heads = new Set<THREE.Object3D>(), faced: THREE.Object3D[] = []; let turned: Turned = [];
@@ -6147,6 +6153,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ marks, phone, titleRows = 2, clean
     last.current = key;
     if (!rRef.current) {
       const r = guardGl(new THREE.WebGLRenderer({ canvas: ref.current, antialias: false, alpha: true, preserveDrawingBuffer: true }));
+      r.setOpaqueSort(nearFirst as unknown as Parameters<typeof r.setOpaqueSort>[0]);
       r.setSize(W * Qr(), H * Qr(), false); r.setPixelRatio(1); r.setClearColor(0x000000, 0); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; rRef.current = r;
     }
     WEATHER.w = weather && !INDOOR.has(toonBase(b.name)) && !insert ? weather : "";   // la gente de fondo reacciona al tiempo (20-12-2026)
