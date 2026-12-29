@@ -1,0 +1,24 @@
+/tmp/f/sheet.jpg
+Revisión: 0 fotogramas · 0 errores · 0 avisos (revisa sheet.jpg: imagen y frase deben cuadrar)
+/tmp/f/hoja.jpg (2304, 910) 16 de 16 fotogramas
+CÁMARA · 997 fotogramas · quieta el 12.8 % (lo más largo, 1.63 s en 27.8 s) · se mueve 1.58 px por fotograma
+CUERPOS · 14 contactos
+  23.6 s (732) mocker#14 [] brazo dentro de sofa (Box) 19.3 cm ×7 en [-0.1067, 0.2333, -0.6435] «home»
+  23.6 s (726) mocker#14 [] cuerpo dentro de sofa (Box) 15.0 cm ×9 en [-0.0058, 0.1902, -0.5009] «home»
+  25.4 s (840) hero#18 [] brazo dentro de sofa (Box) 21.0 cm ×21 en [-0.9371, 0.2497, -0.8067] «So»
+  25.4 s (768) brother#20 [] brazo dentro de sofa (Box) 21.0 cm ×21 en [0.4569, 0.25, -0.8515] «So»
+  25.4 s (762) mocker#19 [] brazo dentro de sofa (Box) 20.9 cm ×21 en [-0.2262, 0.2513, -0.8205] «So»
+  25.4 s (870) sister#21 [] cuerpo dentro de sofa (Box) 18.8 cm ×21 en [1.2461, 0.2371, -0.7227] «So»
+  25.4 s (804) nia#17 [] cuerpo dentro de sofa (Box) 16.9 cm ×21 en [-1.3205, 0.2915, -0.7144] «So»
+  25.4 s (822) mocker#19 [] cuerpo dentro de sofa (Box) 16.0 cm ×21 en [-0.0482, 0.1998, -0.6984] «So»
+  25.4 s (780) brother#20 [] cuerpo dentro de sofa (Box) 11.1 cm ×21 en [0.5553, 0.1511, -0.7094] «So»
+  25.4 s (792) hero#18 [] cuerpo dentro de sofa (Box) 9.3 cm ×21 en [-0.6399, 0.3531, -0.6281] «So»
+  25.4 s (774) nia#17 [] brazo dentro de sofa (Box) 6.6 cm ×19 en [-1.4707, 0.3646, -0.6009] «So»
+  29.6 s (918) hero#18 [] brazo dentro de sofa (Box) 20.9 cm ×17 en [-0.7418, 0.2513, -0.7951] «Then»
+  29.6 s (996) brother#17 [] cuerpo dentro de sofa (Box) 18.5 cm ×19 en [0.3696, 0.2748, -0.7278] «Then»
+  29.6 s (990) hero#18 [] cuerpo dentro de sofa (Box) 13.4 cm ×19 en [-0.4713, 0.2935, -0.6688] «Then»
+CARAS · 1
+  32.3 s (968) brother#17 fuera 1.0 s «Then»
+SALE O ENTRA DE GOLPE · 0
+SE NOMBRA Y NO SE VE · 0
+LETREROS CORTADOS · 0
