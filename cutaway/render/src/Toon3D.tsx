@@ -3591,7 +3591,7 @@ type ArmQ = { sh?: THREE.Object3D; el: THREE.Object3D };
 const TOOL_OF = new WeakMap<THREE.Object3D, THREE.Object3D>();
 const steamUp = (o: THREE.Object3D) => { for (const ch of o.children) { const si = ch.userData.steam as number | undefined; if (si !== undefined) { const u = (upT * 0.55 + si / 3) % 1; ch.visible = true; ch.position.set(0.03 * Math.sin(si * 2.1 + upT * 2.2) * u, 0.1 + 0.2 * u, 0); ch.scale.setScalar((0.7 + 1.1 * u) * (1 - u * 0.85)); } else if (ch.userData.blob || ch.userData.crumb !== undefined || ch.userData.splash !== undefined) ch.visible = false; } };
 export function uprightProps(root: THREE.Object3D, t = 0) {
-  upT = t; dripOff(root); if (has("clean_frame")) clearArms(root);   // los brazos, por fuera del cuerpo (Clear.ts)
+  upT = t; dripOff(root); if (has("grip_fit")) for (const A of (root.userData.arms as [ArmQ, ArmQ] | undefined) ?? []) A?.el.children.forEach((h) => { if (h.userData.fingers) { h.userData.fit = h.userData.tilt = undefined; if (!h.userData.pin) HANDS.get(h)?.free(); } });   // cada fotograma, desde cero if (has("clean_frame")) clearArms(root);   // los brazos, por fuera del cuerpo (Clear.ts)
   const arms0 = armsPlain(root);   // se coloca con los brazos a su largo; el tirón de dibujo se les devuelve al final (TrueThings.ts)
   const list: THREE.Object3D[] = [];
   root.traverse((o) => { if ((o.userData.upright || o.userData.propName) && o.parent) list.push(o); });
@@ -3692,7 +3692,6 @@ export function uprightProps(root: THREE.Object3D, t = 0) {
     }
   }
   armsBack(root, arms0); thingsTrue(root);
-  if (has("grip_fit")) list.forEach((o) => { const h = o.parent?.children.find((q) => q.userData.fingers); if (h) h.userData.fit = h.userData.tilt = undefined; });
   if (has("grip_fit")) for (const o of list) if (o.visible && o.userData.upright && !o.userData.fed && !(((o.userData.floorK as number) || 0) > 0) && !o.userData.both && !o.userData.using && !o.userData.writing && !o.userData.feeding && o.userData.headRef && !ON_PALM[String(o.userData.propName)]) {   // la mano se cierra sobre lo que lleva (Clasp.ts, 29-12-2026)
     const h = o.parent?.children.find((q) => q.userData.fingers); if (h) clasp(o, h, (o.parent!.parent?.userData.armSide as number) || 1, (m) => OUTSET.has(m), (to) => reachWith(o, o.userData.headRef as THREE.Object3D, to)); }
   for (const o of list) { const at = o.userData.hamAt as number | undefined; if (at === undefined) continue; o.userData.hamAt = undefined; let a: THREE.Object3D | null = o; while (a && !a.userData.rig) a = a.parent; if (a) hammerAt(a.userData.rig as Parameters<typeof hammerAt>[0], at); }   // con el brazo ya a su largo: el martillo, al clavo (F-12)
