@@ -1,0 +1,44 @@
+{
+ "camera": {
+  "frames": 1625,
+  "still_pct": 9.0,
+  "longest_still_s": 1.13,
+  "longest_still_at": 1591,
+  "jumps": [],
+  "rolls": [],
+  "lens": [],
+  "median_px": 1.67
+ },
+ "bodies": [],
+ "faces": [
+  [
+   735,
+   22,
+   "gary#13",
+   "cortada"
+  ],
+  [
+   1315,
+   12,
+   "hero#10",
+   "cortada"
+  ]
+ ],
+ "pops": [],
+ "unseen": [],
+ "texts": [
+  [
+   714,
+   "GARY",
+   40,
+   1.6
+  ]
+ ],
+ "veils": [],
+ "arms": [],
+ "warnings": [
+  "ensayo: gary#13, con la cara cortada 0.7 s desde 24.5 s «The dog»",
+  "ensayo: hero#10, con la cara cortada 0.4 s desde 43.8 s «And you say»",
+  "ensayo: el letrero «GARY» se corta por el borde (40 %) en 23.8 s «The dog»"
+ ]
+}
