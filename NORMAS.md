@@ -1110,3 +1110,25 @@ Antes de enseñar una vista previa, tira de 2–3 fotogramas por segundo de TODO
 - **Lo que se vio al montarlos:** el formato vertical enseña ±0,2 × la distancia: una casa de 5,4 m no cabe a menos de 14; lo que se sostiene delante va por debajo de la barba; el humo delante de la cara, no: a los lados y pequeño; en `own`, `y` y `go` ya mueven la pieza entera: una clave propia se llama de otra manera.
 - **Nada clavado más de 0,9 s** (29-12-2026): el control de calidad paró dos vídeos ya hechos porque un móvil y una pirámide se quedaban quietos 1 s. En los planos sin personajes (móvil, cartel, puerta) la cámara sigue moviéndose muy despacio hasta el corte, y el chat lleva los mensajes por encima de la franja del subtítulo.
 - **Al subir desde una rama** (29-12-2026): si la mezcla con `main` da conflicto, no se sube nada; una mezcla a medias llegó dos minutos a `main` de Rocco.
+
+## 47. Sentarse, la mesa y las cosas: nada atraviesa a nadie (29-12-2026, Luis: «¿Está arreglado ya lo de los personajes al sentarse y lo de las físicas que atraviesan cosas no?»; automático)
+
+- **Cualquier asiento, también el que vuela o rueda.** El mueble baja hasta el muslo de quien se sienta (§40, 28-12). El sofá suelto (`fly_thing` con `what: couch`) no lo hacía porque sus rayas de velocidad, apagadas, contaban como sofá: la abuela
+  iba hundida en el cojín y con los pies por debajo. Lo que no se ve ya no se mide (`SitFit.seenBox`).
+- **Gestos sentados.** Comer, beber, saludar, hablar, señalar, llorar… al lado de un `sit` y sin moverse de sitio se hacen sentados solos, y quien está de pie DENTRO de un sofá, un sillón o un coche con un gesto de esos, también (`SitFit.SEAT_ACTS`).
+  A mano: `"seat": true` o `"seat": false` en el paso. Papá daba el bocado de pie detrás de la mesa y se sentaba de golpe para llorar; el suegro saludaba con el sombrero saliendo por el techo de la camioneta.
+- **Las manos, en la mesa.** Quien tiene delante una mesa, una barra o un mostrador y deja las manos en el regazo o colgando las apoya encima, delante de su hombro y un palmo dentro del borde (`Tops.seatOfHand`, `Clear.tableArm`). Antes los antebrazos
+  cruzaban el tablero y parecía que se los habían cortado por el codo. Cuenta como mesa cualquier cara plana de más de medio metro entre la cadera y el hombro que no se mueva sola; no hay que marcar nada. La mano que el
+  guion pone en un punto (`paw`) se queda donde está.
+- **Lo que cae** (`falling`, `drop`): resbala por encima de la gente y de los animales, y se queda tumbado en el sofá, en la mesa o en el suelo. Con dos en plano, las cajas y las pelotas rebotan también en el segundo. Una pieza nueva que deje caer cosas:
+  `userData.drop = { r, h, top, thin }` en cada una y lo demás es solo (`Things.rain`).
+- **Lo que llevan en la mano** no se mete en su dueño, ni en el de al lado, ni en la mesa, ni en el suelo (`Things.carried`): la mano se corre lo justo y la cosa va igual de derecha. El bastón mide lo que mide su dueño y se apoya en el suelo; la caña de
+  quien está sentado sale hacia el agua, por delante de él y no del vecino. Un objeto que cambie de forma según quién lo lleve: `userData.fit(root)` en su pieza y `fitKey` con lo que ha quedado.
+- **La gente de un plano puesto a mano no se funde nunca con el decorado** (`mergeStatic`): las piernas de quien solo saludaba se quedaban como estuvieran al montar el sitio.
+- **Un asiento que no puede bajar** (un muelle, un banco fijo, una grada: `lake_dock`): sube la persona, se echa hasta el canto y las piernas le cuelgan por delante (`SitFit.sitOn`, `brink`). A los cinco de la pesca el tablón les cortaba por la
+  cintura y las piernas les salían por debajo (Luis, 29-12: «ahí hay muchos que atraviesan»). La silla que cojea o chirría también baja.
+- **Cada uno en su hoja** (`Layers.ts`): con dos tan juntos que se cortan en pantalla (cabezas, alas de sombrero, colas, codos), el de delante tapa al de detrás, como en una serie dibujada. Se decide una vez por plano, tapando las menos caras posibles
+  (la del protagonista, la última), y nadie se mueve de su sitio en el encuadre ni pasa por delante de un plato o una mesa que le tapaba. No hay que hacer nada: se puede poner a la gente apretada, a 0,6 m unos de otros, sin miedo.
+- **Todo sale de la postura sostenida, no del vaivén.** Si la mano va o no en la mesa se decide con la figura en la que se queda (`userData.hands`, que deja `Body`) y con la altura de hombros del plano entero (`userData.tall`): decidido en cada fotograma,
+  quien tenía la mano justo en el canto la subía y la bajaba con cada respiración.
+- **Control:** el ensayo avisa («a dad, fishing_rod se le mete en la cabeza de hero (12 cm) en 3,2 s», «…el brazo izquierdo en la mesa», «a hero el asiento le corta por la cintura (25 cm)») y `tests/test_atraviesa_29dic.py`.
