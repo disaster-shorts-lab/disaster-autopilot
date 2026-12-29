@@ -1096,3 +1096,15 @@ Antes de enseñar una vista previa, tira de 2–3 fotogramas por segundo de TODO
 - **Gary en bata:** `"dress": {"robe": "#3f6fd0"}` (con EARL en el pecho). **Cocodrilo con sudadera:** `"hood": 1` en `moat_gator`.
 - **`dsl.widen`:** abrir de una vez los planos en los que el ensayo ve caras cortadas. Un grupo de cinco cabe a 8 m, no a 6.
 - **Lo que se vio al montarlos:** lo que va sobre la puerta del castillo tapa a quien esté detrás (por eso la plataforma); una manta en las piernas la tomaba el ajuste de asientos por el sillón y la hundía; quien vuela se rueda aparte, con las nubes pasando, y se intercala con el plano de lado.
+
+## 46. Las seis réplicas del 29-12-2026 (vídeos de referencia de Luis: «lo mismo con nuestros gráficos en inglés»)
+
+- **Qué se copia y qué no:** la situación, la escalada y el ritmo de la referencia; la historia, los chistes, el final y los personajes son nuestros. El vikingo pasa a faraón, la hamburguesa a cumpleaños con pirámide, la comida a un collar.
+- **La mano en un sitio:** `"paw": [x, y, z, lado]` en un actor o en un paso de `seq` lleva la palma a ese punto del sitio por encima del gesto (`Belly.pawPass`); con una lista de dos, las dos manos (el borde del ataúd, los lados de un paquete). `lado`: 1 la derecha de la pantalla.
+- **Vendado de momia:** `"mummy": true` en un actor (`Mummy.ts`), con la cara a la vista. **Gorro de faraón:** `"hat": "pharaoh"`.
+- **Tumbado visto desde arriba sin tumbar a nadie:** el mueble va de pie detrás del actor, que está de frente (`casket_top`, `bed_top`), todo con `y: 1.2` y el sitio de exterior, para que no salgan ni el suelo ni el techo. Así valen todas las poses y las caras.
+- **Mesa y restaurante:** `hot_plate` (`glow`, `food`, `flame`, claves), `boil_glass`, `air_table` con `city_under` (la mesa colgada del helicóptero: todo a `y: 6`). **Despacho:** `sky_window` (altura con `wy`), `boss_desk` (`ring`), `desk_drawer`, `boat_trailer` (`roll`), `stock_board`, `boss_portrait`; el jefe se
+  sienta 20 cm más alto para que el cartel no le tape la boca.
+- **Funeral y pirámide:** `casket_side`, `chapel_doors`, `funeral_app`, `gold_litter`, `big_pyramid` (`open`, `kick`), `tomb_wall`, `stone_door`, `dark_eyes`, `wrist_watch`. **Casa que crece:** `truck_home` (una clave por parte: `slab`, `walls`, `roof`, `up`, `shoes`, `balc`, `wl`, `wr`, `top`), `pillow_pile`,
+  `one_drawer`, `fancy_pool`, `truck_bed`, `star_sky`, `new_locks`, `car_up` (un coche en alto). **Plástico:** `blister` (`what`, `tooth`, `tab`, `open`, `zip`, `rx`/`rz`), `wheel_roll`. **Chats:** `dm_phone` (`of: dog|girl`, `big`), `phone_guest`, `jewel_box`, `dog_phone`, `bone_bit`.
+- **Lo que se vio al montarlos:** el formato vertical enseña ±0,2 × la distancia: una casa de 5,4 m no cabe a menos de 14; lo que se sostiene delante va por debajo de la barba; el humo delante de la cara, no: a los lados y pequeño; en `own`, `y` y `go` ya mueven la pieza entera: una clave propia se llama de otra manera.
