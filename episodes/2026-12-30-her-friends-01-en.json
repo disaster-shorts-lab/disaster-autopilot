@@ -889,5 +889,8 @@
  "comment_hook": "¿qué ha contado tu novia de ti?; la nota que le ponen; «Good.» «Nice.»",
  "end_hold": 1.4,
  "prueba": true,
- "lane": "test"
+ "lane": "test",
+ "nets": [
+  "instagram"
+ ]
 }

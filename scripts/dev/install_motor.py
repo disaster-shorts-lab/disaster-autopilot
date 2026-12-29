@@ -143,7 +143,7 @@ def install(repo: Path) -> None:
     (wfd / "motor-render.yml").write_text(motorize((src / "cutaway-render.yml").read_text(), "Motor - Render episodes", "motor-render"))
     (wfd / "motor-publish.yml").write_text(motorize((src / "mayday-publish.yml").read_text(), "Motor - Publicar episodio", "motor-publish"))
     (wfd / "motor-sync.yml").write_text(SYNC)
-    (wfd / "motor-auto-produce.yml").write_text(motorize_all((src / "auto-produce.yml").read_text(), "Motor - Producción automática (render → QA → Buffer)"))
+    (wfd / "motor-auto-produce.yml").write_text(motorize_all((src / "auto-produce.yml").read_text(), "Motor - Producción automática (render → QA → Buffer)").replace("gh workflow run mover-hora.yml", "gh workflow run motor-mover-hora.yml"))
     (wfd / "motor-previas.yml").write_text(motorize_all((src / "previas.yml").read_text(), "Motor - Vistas previas (hoja de fotos y vídeo a media calidad)"))
     (wfd / "motor-lanzar-lote.yml").write_text(motorize_all((src / "lanzar-lote.yml").read_text(), "Motor - Lanzar el lote del día (voz nueva a las 09:00)"))   # 28-12-2026: antes se copiaba a mano
     # repo privado: los minutos de Actions cuentan; se confirma poco después de cada salida (18:00, 20:30 y 23:00 de Madrid) y por la mañana
