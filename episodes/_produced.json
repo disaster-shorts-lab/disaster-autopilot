@@ -2944,7 +2944,7 @@
       "id": "2026-12-28-wrong-car-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "published",
       "render_run": 52188962585,
       "render": {
         "qa": "passed",
@@ -2962,7 +2962,18 @@
         ],
         "youtube_via": "direct",
         "due_at": "2026-12-28T20:28:34.000Z",
-        "publish_run": 52188962585
+        "publish_run": 52188962585,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent",
+          "youtube": "direct"
+        },
+        "confirm_tries": 1,
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhgXK0oAy1l/",
+          "tiktok": "https://tiktok.com/@mayday.atlas/video/7724454610835918119",
+          "youtube": "https://youtube.com/shorts/et8D-Bxg1OA"
+        }
       },
       "note": "Producción automática (GitHub) 21:30. QA superado (51.73 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer) · 28-12: YouTube, versión nueva https://youtube.com/shorts/et8D-Bxg1OA (la vieja, borrada por Luis)"
     },
