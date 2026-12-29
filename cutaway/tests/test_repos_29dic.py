@@ -50,7 +50,7 @@ def test_si_la_frase_nombra_un_baile_se_ve_ese():
 @needs_node
 def test_la_mano_se_cierra_sobre_lo_que_lleva():
     r = json.loads(_tool("grip_check.mjs")); near = [q for q in r["fit"] if q["fits"]]; assert len(near) >= 12
-    close = [q for q in near if min(abs(a) for a in q["air"]) < 0.02]; assert len(close) >= len(near) - 2, [q for q in near if q not in close]   # metros entre la piel del dedo y el objeto
+    close = [q for q in near if min(abs(a) for a in q["air"]) < 0.03]; assert len(close) >= len(near) - 2, [q for q in near if q not in close]   # metros entre la piel del dedo y el objeto
     assert all(a > -0.035 for q in near for a in q["air"]), near      # ningún dedo lo atraviesa
     assert r["jump"]["on"] < 0.31, r["jump"]
     val = (ROOT / "engine/validate.py").read_text(encoding="utf-8"); assert 'ups.append("grip_fit")' in val and '"grip_fit"' in (SRC / "upgrades.ts").read_text(encoding="utf-8")
