@@ -117,9 +117,9 @@ def watch(ep: Path) -> str:
         info = json.loads((d / "lanzado.json").read_text(encoding="utf-8"))
     except (OSError, ValueError):
         raise SystemExit("desde aquí no se ha lanzado (--lanza)")
-    v = json.loads(_run(["gh", "run", "view", info["run"], "-R", repo(), "--json", "status,conclusion,createdAt,updatedAt,url,jobs"])); J = v["jobs"]; from datetime import datetime
-    when = lambda q: datetime.fromisoformat(q.replace("Z", "+00:00")); mins = (when(v["updatedAt"]) - when(v["createdAt"])).total_seconds() / 60
-    if v["status"] != "completed":
+    v = json.loads(_run(["gh", "run", "view", info["run"], "-R", repo(), "--json", "status,conclusion,createdAt,updatedAt,url,jobs"])); J = v["jobs"]; from datetime import datetime, timezone
+    when = lambda q: datetime.fromisoformat(q.replace("Z", "+00:00")); done = v["status"] == "completed"; mins = ((when(v["updatedAt"]) if done else datetime.now(timezone.utc)) - when(v["createdAt"])).total_seconds() / 60
+    if not done:
         P = [j for j in J if j["name"].startswith("part")]; now = [j["name"] for j in J if j["status"] == "in_progress"]
         return f"en marcha desde hace {mins:.0f} min: " + (f"dibujando, {sum(j['status'] == 'completed' for j in P)} de {len(P)} máquinas han acabado" if any(n.startswith("part") for n in now) else "uniendo y controlando" if any(n.startswith("render") for n in now) else "mirando qué planos cambian" if "look" in now else "preparando la voz y los planos") + f"\n{v['url']}"
     m, t = _old(ep.stem, "manifest.json") or {}, _old(ep.stem, "takes.json") or {}
