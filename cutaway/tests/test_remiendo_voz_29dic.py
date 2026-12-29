@@ -75,3 +75,9 @@ def test_la_boca_de_lo_que_no_cambia_es_la_de_antes():
 def test_el_render_guarda_su_voz_y_la_usa_la_proxima_vez():
     run = (Path(__file__).resolve().parents[1] / "engine/run.py").read_text(encoding="utf-8")
     assert "patch_voice.keep(" in run and "patch_voice.mend(" in run and "patch_voice.restore(" in run and run.index("patch_voice.mend(") < run.index("synthesize(ep, out / \"voice_raw.wav\", voice_mode, log)")
+
+
+def test_la_voz_de_reserva_no_se_queda():
+    """Con la voz de reserva en el último render y cupo de la buena, no se remienda: se graba entera con la buena. Y al revés, si se pide la de reserva."""
+    good = "gemini-3.8-flash-tts"
+    assert V.same_voice(good, "gemini", good) and V.same_voice(good, "auto", good) and not V.same_voice("gemini-2.5-flash-preview-tts", "gemini", good) and not V.same_voice("kokoro", "auto", good) and V.same_voice("kokoro-82m", "kokoro", good) and not V.same_voice(good, "kokoro", good)

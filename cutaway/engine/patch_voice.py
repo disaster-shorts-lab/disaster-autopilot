@@ -20,6 +20,11 @@ MOST = 0.5          # más de la mitad del texto nuevo: mejor una toma entera
 EDGE = 0.04         # se corta como mucho 40 ms antes de la palabra, y siempre en el silencio
 
 
+def same_voice(engine: str, mode: str, good: str) -> bool:
+    """¿Es la voz que se usaría ahora? Una de reserva no se guarda para siempre: en cuanto hay cupo de la buena, se graba entera."""
+    return "kokoro" in engine if mode == "kokoro" else engine == good
+
+
 def key(s: dict) -> str:
     return json.dumps([s.get("narration"), s.get("speaker"), s.get("says")], ensure_ascii=False)
 

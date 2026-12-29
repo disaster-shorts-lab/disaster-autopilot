@@ -552,7 +552,7 @@ def mended(ep: dict, out: Path, mode: str, log: RunLogger) -> dict | None:
     from . import patch_voice
     try:
         was = patch_voice.previous(ep["episode_id"], out / "voz_antes.wav")
-        if not was:
+        if not was or not patch_voice.same_voice(str(was.get("engine") or ""), mode, load_config()["voice"]["model"]):
             return None
         def record(sub: dict, tempo: float | None):
             d = out / "remiendo"; d.mkdir(exist_ok=True); raw, engine = synthesize(sub, d / "voice_raw.wav", mode, log); wav, timed, method, _ = polish(sub, raw, engine, d, mode, log, tempo or 1.0)
