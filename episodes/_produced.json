@@ -3128,6 +3128,32 @@
         "publish_run": 52449280451
       },
       "note": "Producción automática (GitHub) 19:00. QA superado (65.13 s, -14.0 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (direct)"
+    },
+    {
+      "id": "2026-12-30-moms-dinner-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 52449890928,
+      "render": {
+        "qa": "passed",
+        "duration_s": 68.53,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 90.0
+      },
+      "scheduled_at": "2026-12-30T21:30+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok",
+          "youtube"
+        ],
+        "youtube_via": "direct",
+        "due_at": "2026-12-30T20:28:13.000Z",
+        "publish_run": 52449890928
+      },
+      "note": "Producción automática (GitHub) 21:30. QA superado (68.53 s, -14.2 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (direct)"
     }
   ],
   "series_pending": []
