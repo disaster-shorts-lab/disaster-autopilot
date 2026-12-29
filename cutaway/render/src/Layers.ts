@@ -52,9 +52,9 @@ export function stack(need: number[][], allow: number[], hide?: number[][]): num
   const go = (sum: number) => { if (sum >= cost - 1e-9) return; if (back.length === n) { cost = sum; best = w.slice(); return; } for (let i = 0; i < n; i++) { if (used[i]) continue; let s = 0, h = 0; for (const j of back) if (!Number.isNaN(need[i][j])) { s = Math.max(s, w[j] + need[i][j] + EPS); h += hide?.[i][j] ?? 0; } if (s > allow[i]) continue; used[i] = true; w[i] = s; back.push(i); go(sum + 1.5 * s + h); back.pop(); used[i] = false; w[i] = 0; } };
   go(0); return best;
 }
-/** Quién va en qué hoja en este plano. `at(u)` lo pone todo como en el segundo `u`; `folk`: la gente que se ve entonces. Vacío si nadie se corta con nadie. */
-export function layersOf(scene: O, c: THREE.PerspectiveCamera, folk: () => O[], T: number[], at: (u: number) => void): Layers {
-  const pairs = new Map<string, Pair>(), seen = new Map<number, O>(), hides = new Map<number, Uint32Array>(), size = new Map<number, number>(), P = V(), maps: { g: Grid; view: THREE.Matrix4; Z: Map<number, Float32Array>; u: number }[] = [], face = new Map<number, number>();
+/** Lo que se cruza en pantalla cada pareja, mirado en los segundos `T`. */
+function look(scene: O, c: THREE.PerspectiveCamera, folk: () => O[], T: number[], at: (u: number) => void) {
+  const pairs = new Map<string, Pair>(), seen = new Map<number, O>(), P = V(), maps: { g: Grid; view: THREE.Matrix4; Z: Map<number, Float32Array>; u: number }[] = [], face = new Map<number, number>();
   for (const u of T) { at(u); scene.updateMatrixWorld(true); c.updateMatrixWorld(true); const view = c.matrixWorldInverse.copy(c.matrixWorld).invert().clone(), F = folk(); if (F.length < 2) continue; const e = c.projectionMatrix.elements, win = [(-1 + e[8]) / e[0], (1 + e[8]) / e[0], (-1 + e[9]) / e[5], (1 + e[9]) / e[5]];
     const box = F.map((o) => { const L = skins(o), b = new THREE.Box3(), t = new THREE.Box3(); for (const m of L) { if (!m.geometry.boundingBox) m.geometry.computeBoundingBox(); b.union(t.copy(m.geometry.boundingBox!).applyMatrix4(m.matrixWorld)); } let r = [9, -9, 9, -9], d = 0; for (let i = 0; i < 8; i++) { P.set(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z).applyMatrix4(view); const z = Math.max(0.05, -P.z); d += z / 8; r = [Math.min(r[0], P.x / z), Math.max(r[1], P.x / z), Math.min(r[2], P.y / z), Math.max(r[3], P.y / z)]; } return { o, L, d, r: [Math.max(win[0], r[0]), Math.min(win[1], r[1]), Math.max(win[2], r[2]), Math.min(win[3], r[3])] }; }).filter((q) => q.L.length && q.r[1] > q.r[0] && q.r[3] > q.r[2]);
     const hit = (a: number[], b: number[]) => a[0] < b[1] && b[0] < a[1] && a[2] < b[3] && b[2] < a[3], close = box.filter((q) => box.some((v) => v !== q && hit(q.r, v.r) && Math.abs(q.d - v.d) < 1.1)); if (close.length < 2) continue;
@@ -65,7 +65,13 @@ export function layersOf(scene: O, c: THREE.PerspectiveCamera, folk: () => O[], 
       for (let v = 0; v < g.nv; v++) for (let x = 0; x < g.nu; x++) { const i = v * g.nu + x; if (za[i] === NONE || zb[i] === NONE) continue; n++; const m = za[i] - zb[i]; q.hist[bin(s * Math.log(za[i] / zb[i]))]++; if (ca && (x + 0.5 - ca[0]) ** 2 + (v + 0.5 - ca[1]) ** 2 < ca[2]) q.fa++; if (cb && (x + 0.5 - cb[0]) ** 2 + (v + 0.5 - cb[1]) ** 2 < cb[2]) q.fb++; for (const j of [x + 1 < g.nu ? i + 1 : -1, v + 1 < g.nv ? i + g.nu : -1]) if (j >= 0 && za[j] !== NONE && zb[j] !== NONE) { const m2 = za[j] - zb[j]; if (m * m2 < 0 && Math.abs(m) + Math.abs(m2) < NEAR_TIE) cut++; } }
       if (n) { q.n += n; q.cut = Math.max(q.cut, cut); pairs.set(k, q); } }
     maps.push({ g, view, Z, u }); }
-  const bad = [...pairs].filter(([, q]) => q.cut >= CROSS); if (!bad.length) return [];
+  return { pairs, seen, maps, face };
+}
+/** Cuántas parejas se cortan a la vista (para medir). */
+export const crossings = (scene: O, c: THREE.PerspectiveCamera, folk: () => O[], T: number[], at: (u: number) => void): number => [...look(scene, c, folk, T, at).pairs.values()].filter((q) => q.cut >= CROSS).length;
+/** Quién va en qué hoja en este plano. `at(u)` lo pone todo como en el segundo `u`; `folk`: la gente que se ve entonces. Vacío si nadie se corta con nadie. */
+export function layersOf(scene: O, c: THREE.PerspectiveCamera, folk: () => O[], T: number[], at: (u: number) => void): Layers {
+  const { pairs, seen, maps, face } = look(scene, c, folk, T, at), hides = new Map<number, Uint32Array>(), size = new Map<number, number>(), bad = [...pairs].filter(([, q]) => q.cut >= CROSS); if (!bad.length) return [];
   // los que se cruzan en pantalla con alguno de los que se cortan van en la misma cuenta
   const link = [...pairs].map(([k]) => k.split("|").map(Number)), out: Layers = [], todo = new Set(bad.flatMap(([k]) => k.split("|").map(Number)));
   while (todo.size) { const G = new Set([todo.values().next().value as number]); for (let more = true; more;) { more = false; for (const [a, b] of link) if (G.has(a) !== G.has(b)) { G.add(a); G.add(b); more = true; } } G.forEach((i) => todo.delete(i)); let ids = [...G]; if (ids.length > 8) { const near = new Set(bad.flatMap(([k]) => k.split("|").map(Number))); ids = ids.filter((i) => near.has(i)).slice(0, 8); }
