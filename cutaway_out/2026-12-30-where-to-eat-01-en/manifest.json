@@ -1,0 +1,121 @@
+{
+  "episode_id": "2026-12-30-where-to-eat-01-en",
+  "title": "When Your Friends Pick Dinner",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.967,
+  "duration_s": 34.27,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 3.5
+    },
+    {
+      "id": "s2",
+      "start_s": 3.5,
+      "seconds": 2.8
+    },
+    {
+      "id": "s3",
+      "start_s": 6.3,
+      "seconds": 2.77
+    },
+    {
+      "id": "s4",
+      "start_s": 9.07,
+      "seconds": 3.43
+    },
+    {
+      "id": "s5",
+      "start_s": 12.5,
+      "seconds": 2.17
+    },
+    {
+      "id": "s6",
+      "start_s": 14.67,
+      "seconds": 5.5
+    },
+    {
+      "id": "s7",
+      "start_s": 20.17,
+      "seconds": 2.17
+    },
+    {
+      "id": "s8",
+      "start_s": 22.33,
+      "seconds": 1.67
+    },
+    {
+      "id": "s9",
+      "start_s": 24.0,
+      "seconds": 3.2
+    },
+    {
+      "id": "s10",
+      "start_s": 27.2,
+      "seconds": 4.1
+    },
+    {
+      "id": "s11",
+      "start_s": 31.3,
+      "seconds": 2.97
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 2.5,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [
+      "color: claridad 89 (bien: 20–84) de 22.5 a 24.0 s",
+      "color: quemado % 63 (bien: 0–24) de 3.5 a 6.5 s",
+      "color: quemado % 71 (bien: 0–24) de 12.5 a 14.5 s",
+      "color: quemado % 59 (bien: 0–24) de 22.5 a 24.0 s",
+      "color: color 8 (bien: 12–99) de 4.5 a 6.5 s",
+      "color: color 6 (bien: 12–99) de 13.0 a 14.0 s",
+      "color: color 4 (bien: 12–99) de 22.5 a 24.0 s",
+      "ensayo: cuerpo de sister#21 dentro de sofa (19 cm) en 27.2 s «So»",
+      "ensayo: cuerpo de brother#17 dentro de sofa (18 cm) en 31.4 s «Then»",
+      "ensayo: cuerpo de nia#17 dentro de sofa (17 cm) en 27.2 s «So»",
+      "ensayo: cuerpo de mocker#19 dentro de sofa (16 cm) en 27.2 s «So»",
+      "ensayo: a hero, pizza_slice se le mete en el suelo (5 cm) en 28.3 s «So»",
+      "ensayo: a sister el asiento le corta por la cintura (32 cm) en 27.5 s «So»",
+      "ensayo: a brother el asiento le corta por la cintura (32 cm) en 31.5 s «Then»",
+      "ensayo: a nia el asiento le corta por la cintura (25 cm) en 27.5 s «So»"
+    ],
+    "motion": {
+      "any_moving_pct": 89.8,
+      "local_moving_pct": 87.6,
+      "dead_pct": 10.2,
+      "longest_dead_s": 0.57,
+      "moving_area_pct": 12.9,
+      "composition_change_s": 2.28,
+      "hard_cuts": 11
+    },
+    "color": {
+      "claridad": 60.3,
+      "contraste": 23.1,
+      "negro %": 2.3,
+      "quemado %": 1.1,
+      "color": 32.4,
+      "sombra": 16.5
+    },
+    "duration_s": 34.27,
+    "lufs": -14.2,
+    "size_mb": 21.2,
+    "flashes": [],
+    "redrawn": []
+  },
+  "commit": "b8d9975b663026a86247c711d9df046d367d3279",
+  "audio_sync": {
+    "cuts": 10,
+    "on_beat_pct": 60.0,
+    "median_offset_ms": 70
+  }
+}
