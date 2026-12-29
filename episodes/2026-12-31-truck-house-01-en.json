@@ -1,0 +1,1033 @@
+{
+ "episode_id": "2026-12-31-truck-house-01-en",
+ "title": "What If Your Girlfriend Wouldn't Move Into Your Truck?",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "comedy",
+ "tune": "golpe",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "karaoke",
+ "auto_gags": false,
+ "auto_hour": false,
+ "experiment": "réplica del vídeo «no se muda hasta que tenga casa» (Luis, 29-12): la casa crece alrededor de la camioneta",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "twist",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "comedy",
+  "topic": "us_satire",
+  "title": "what_if",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "Your girlfriend won't move into your truck. So you build a house around it.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_tqpitch",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "YOUR GIRLFRIEND WON'T",
+      "hi": "MOVE INTO YOUR TRUCK",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Your girlfriend",
+      "bg": "toon_tqpitch",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So you",
+      "bg": "toon_tqbuild",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "house"
+      ],
+      "hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "Boom. Concrete. Walls. Roof. Now there's a truck in the living room. You call it a statement piece.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_tqgrow",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Boom",
+      "bg": "toon_tqgrow",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Concrete",
+       "Walls",
+       "Roof"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Now there's",
+      "bg": "toon_tqliving",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "living"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You call",
+      "bg": "toon_tqpiece",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "piece"
+      ],
+      "hit": true
+     }
+    ]
+   },
+   "figurative": [
+    "call"
+   ]
+  },
+  {
+   "id": "s3",
+   "narration": "So she moves in. One suitcase. And ninety-one pillows. Now you can't find her.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_tqmoves",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So she",
+      "bg": "toon_tqmoves",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "suitcase"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And ninety-one",
+      "bg": "toon_tqpillows",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Now you can't",
+      "bg": "toon_tqfind",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "find"
+      ],
+      "hit": true
+     }
+    ]
+   },
+   "figurative": [
+    "moves"
+   ]
+  },
+  {
+   "id": "s4",
+   "narration": "So you add a second floor. Just for the pillows. Then her shoes need a room. And the shoes want a balcony.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_tqsecond",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So you add",
+      "bg": "toon_tqsecond",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "second"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Just for",
+      "bg": "toon_tqjust",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Then her",
+      "bg": "toon_tqshoes",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "room"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And the shoes",
+      "bg": "toon_tqbalcony",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "balcony"
+      ],
+      "hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "But you get your own space too. One drawer. There's a pillow in it.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_tqspace",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "But you",
+      "bg": "toon_tqspace",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "space"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "One",
+      "bg": "toon_tqdrawer",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "There's a pillow",
+      "bg": "toon_tqpil",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "pillow"
+      ],
+      "hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "Then her mom comes for the weekend. That was in March. So you build her a wing.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_tqmom",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Then her mom",
+      "bg": "toon_tqmom",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "weekend"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "That was",
+      "bg": "toon_tqmarch",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "March"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So you build",
+      "bg": "toon_tqwing",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "wing"
+      ],
+      "hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "Then the neighbor gets a pool. So now you need a pool. With a waterfall. And a slide. From the bedroom.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_tqneighbor",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Then the",
+      "bg": "toon_tqneighbor",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "pool"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So now",
+      "bg": "toon_tqpool",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "pool"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "With",
+      "bg": "toon_tqfall",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And a slide",
+      "bg": "toon_tqslide",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "bedroom"
+      ],
+      "hit": true,
+      "fx": "splash"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "By Christmas, it's a mansion. Eleven bedrooms. Nine bathrooms. And you sleep in the truck.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_tqmansion",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "By Christmas",
+      "bg": "toon_tqmansion",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "mansion"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Eleven",
+      "bg": "toon_tqtour",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And you",
+      "bg": "toon_tqsleep",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "truck"
+      ],
+      "hit": true
+     }
+    ]
+   },
+   "figurative": [
+    "sleep"
+   ]
+  },
+  {
+   "id": "s9",
+   "narration": "Then one night, she knocks on the window. Can I sleep in here?",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_tqknock",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Then one",
+      "bg": "toon_tqknock",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "knocks"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Can I",
+      "bg": "toon_tqcan",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "sleep"
+      ],
+      "hit": true
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "girlfriend",
+     "text": "Can I sleep in here?"
+    }
+   ],
+   "figurative": [
+    "sleep"
+   ]
+  },
+  {
+   "id": "s10",
+   "narration": "So you start it up. And you drive right through the living room.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_tqstart",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So you start",
+      "bg": "toon_tqstart",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "up"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And you drive",
+      "bg": "toon_tqburst",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "right"
+      ],
+      "hit": true
+     }
+    ]
+   },
+   "figurative": [
+    "drive"
+   ]
+  },
+  {
+   "id": "s11",
+   "narration": "And now it's just you two. One truck. One pillow. And about a million stars.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_tqstars",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And now",
+      "bg": "toon_tqstars",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "two"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "One truck",
+      "bg": "toon_tqpillow",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "pillow"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And about",
+      "bg": "toon_tqsky",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "stars"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s12",
+   "narration": "And her mom? Her mom changed the locks.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_tqher",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And her",
+      "bg": "toon_tqher",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "mom"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Her mom changed",
+      "bg": "toon_tqlocks",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "locks"
+      ],
+      "hit": true
+     }
+    ]
+   }
+  }
+ ],
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal",
+ "comment_hook": "¿Quién se queda con la casa? La suegra. Y en su cajón, el único que tiene, hay un cojín de ella",
+ "end_hold": 1.0
+}

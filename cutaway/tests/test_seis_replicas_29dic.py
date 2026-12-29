@@ -6,7 +6,7 @@ from cutaway.engine import piece_sounds as P
 from cutaway.engine import validate as V
 
 SRC = Path(__file__).resolve().parents[1] / "render" / "src"
-KIT = ('hot_plate', 'boil_glass', 'air_table', 'city_under', 'sky_window', 'boss_desk', 'desk_phone', 'desk_drawer', 'boat_trailer', 'stock_board', 'boss_portrait', 'pillow_pile', 'truck_home', 'one_drawer', 'fancy_pool', 'truck_bed', 'new_locks', 'blister', 'cal87', 'big_weights', 'casket_top', 'casket_side', 'funeral_app', 'gold_litter', 'big_pyramid', 'tomb_wall', 'stone_door', 'chapel_doors', 'wrist_watch', 'dark_eyes', 'black_out', 'dm_phone', 'jewel_box')
+KIT = ('hot_plate', 'boil_glass', 'air_table', 'city_under', 'sky_window', 'boss_desk', 'desk_phone', 'desk_drawer', 'boat_trailer', 'stock_board', 'boss_portrait', 'pillow_pile', 'truck_home', 'one_drawer', 'fancy_pool', 'truck_bed', 'new_locks', 'blister', 'cal87', 'star_sky', 'car_up', 'wheel_roll', 'big_weights', 'casket_top', 'casket_side', 'funeral_app', 'gold_litter', 'big_pyramid', 'tomb_wall', 'stone_door', 'chapel_doors', 'wrist_watch', 'dark_eyes', 'black_out', 'bed_top', 'phone_guest', 'bone_bit', 'dog_phone', 'dm_phone', 'jewel_box')
 
 
 def test_las_piezas_estan_dadas_de_alta_y_tienen_su_linea_de_sonido():
