@@ -1,0 +1,55 @@
+{
+ "camera": {
+  "frames": 2056,
+  "still_pct": 14.3,
+  "longest_still_s": 1.43,
+  "longest_still_at": 1398,
+  "jumps": [],
+  "rolls": [],
+  "lens": [],
+  "median_px": 0.96
+ },
+ "bodies": [],
+ "faces": [
+  [
+   0,
+   28,
+   "tanya#15",
+   "cortada"
+  ],
+  [
+   736,
+   13,
+   "tanya#10",
+   "cortada"
+  ],
+  [
+   1800,
+   10,
+   "tanya#14",
+   "cortada"
+  ],
+  [
+   1815,
+   23,
+   "tanya#14",
+   "cortada"
+  ],
+  [
+   1828,
+   10,
+   "otis#13",
+   "cortada"
+  ]
+ ],
+ "pops": [],
+ "unseen": [],
+ "texts": [],
+ "veils": [],
+ "arms": [],
+ "warnings": [
+  "ensayo: tanya#15, con la cara cortada 0.9 s desde 0.0 s «You're»",
+  "ensayo: tanya#10, con la cara cortada 0.4 s desde 24.5 s «Otis»",
+  "ensayo: tanya#14, con la cara cortada 0.3 s desde 60.0 s «So you»"
+ ]
+}

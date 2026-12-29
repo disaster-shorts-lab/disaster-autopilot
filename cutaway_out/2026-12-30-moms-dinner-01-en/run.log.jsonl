@@ -1,0 +1,16 @@
+{"ts": "2026-12-29T04:37:12", "event": "episode_valid", "episode": "2026-12-30-moms-dinner-01-en", "scenes": 11, "words": 187}
+{"ts": "2026-12-29T04:37:12", "event": "voice_done", "engine": "gemini-3.8-flash-tts", "reused": true}
+{"ts": "2026-12-29T04:37:12", "event": "voice_pauses", "before_s": 92.01, "after_s": 67.28, "removed_s": 24.74, "longest_gap_s": 0.46}
+{"ts": "2026-12-29T04:37:13", "event": "voice_paced", "raw_s": 92.01, "tight_s": 67.28, "tempo": 1.025, "wps": 2.85}
+{"ts": "2026-12-29T04:37:24", "event": "subtitles_forced", "match": 1.0, "words": 187}
+{"ts": "2026-12-29T04:37:24", "event": "voice_acted", "duration_s": 66.16}
+{"ts": "2026-12-29T04:37:24", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-29T04:37:24", "event": "timeline", "method": "forced", "duration_s": 68.53, "cuts": [6.27, 9.57, 16.73, 23.23, 28.17, 34.6, 44.17, 52.7, 58.33, 65.47]}
+{"ts": "2026-12-29T04:37:25", "event": "mouth", "shapes": 14, "accents": 60}
+{"ts": "2026-12-29T04:37:26", "event": "comedy_music", "ok": true, "tunes": [[0.0, "barbacoa"]], "stings": [[67.78333333333333, "boton"]]}
+{"ts": "2026-12-29T04:37:28", "event": "sfx_done", "cam_sfx": true, "punch_sfx": false}
+{"ts": "2026-12-29T04:59:26", "event": "parts_joined", "parts": 5, "redone": [], "ok": true, "seconds": 1.0}
+{"ts": "2026-12-29T05:03:40", "event": "rehearsal", "seconds": 254.7, "jumps": 0, "bodies": 0, "pops": 0, "still_pct": 14.3}
+{"ts": "2026-12-29T05:05:38", "event": "repair", "checked": 20, "fixed": [], "seconds": 371.2}
+{"ts": "2026-12-29T05:05:52", "event": "mixdown", "master_lufs": -14.1, "clear": {"words": 186, "covered": 7, "worst_db": 0.7, "now_db": 6.8}, "far": [], "echo": ["hard", "slap", "small"]}
+{"ts": "2026-12-29T05:09:20", "event": "qa", "passed": true, "problems": [], "warnings": ["ensayo: tanya#15, con la cara cortada 0.9 s desde 0.0 s «You're»", "ensayo: tanya#10, con la cara cortada 0.4 s desde 24.5 s «Otis»", "ensayo: tanya#14, con la cara cortada 0.3 s desde 60.0 s «So you»"], "motion": {"any_moving_pct": 93.5, "local_moving_pct": 93.1, "dead_pct": 6.5, "longest_dead_s": 0.53, "moving_area_pct": 12.5, "composition_change_s": 3.26, "hard_cuts": 9}, "color": {"claridad": 64.0, "contraste": 20.3, "negro %": 0.3, "quemado %": 0.7, "color": 28.2, "sombra": 16.7}, "duration_s": 68.53, "lufs": -14.2, "size_mb": 54.3, "flashes": [], "redrawn": []}
