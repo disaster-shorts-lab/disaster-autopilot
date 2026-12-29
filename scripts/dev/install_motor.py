@@ -5,6 +5,7 @@ Deja en <repo>/motor/ el motor exportado (export_motor.py) y en <repo>/.github/w
   motor-publish.yml (publicar con el Buffer del canal; YouTube con respaldo directo si hay credenciales)
   motor-buffer-status.yml (comprueba si lo programado salió: solo lectura)
   motor-buffer-delete.yml (borra posts programados en el Buffer del canal: aprobación por defecto)
+  motor-cambiar-video.yml (cambia solo el vídeo de lo programado: ni el texto ni la hora)
   motor-pruebas-auto.yml (vídeos de prueba solo IG + TikTok, sin Claude)
   motor-sync.yml    (trae cada día la última versión del motor desde Mayday Atlas, pasa los tests y la integra)
 No toca nada fuera de motor/ ni los flujos propios del canal. channel.json y episodes/ del canal se crean solo si no existen.
@@ -156,6 +157,7 @@ def install(repo: Path) -> None:
     # borrar lo programado cuando Luis dice «no» antes de la salida (aprobación por defecto en los dos canales, 13-12-2026)
     (wfd / "motor-buffer-status.yml").write_text(motorize((src / "buffer-post-status.yml").read_text(), "Motor - Estado en Buffer (solo lectura)", "motor-buffer-status"))
     (wfd / "motor-buffer-delete.yml").write_text(motorize((src / "buffer-delete-posts.yml").read_text(), "Motor - Borrar posts de Buffer", "motor-buffer-delete"))
+    (wfd / "motor-cambiar-video.yml").write_text(motorize((src / "cambiar-video.yml").read_text(), "Motor - Cambiar el vídeo de lo programado (Buffer)", "motor-cambiar-video"))   # 29-12-2026
     (wfd / "motor-voz.yml").write_text(motorize((src / "voz.yml").read_text(), "Motor - Voz por adelantado (sin render ni publicación)", "motor-voz"))
     if not (motor / "channel.json").exists():
         print("AVISO: falta motor/channel.json (identidad del canal): créalo antes de producir")
