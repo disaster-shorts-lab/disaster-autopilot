@@ -3206,6 +3206,58 @@
         "publish_run": 52548824462
       },
       "note": "Producción automática (GitHub) 21:30. QA superado (48.0 s, -14.3 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)"
+    },
+    {
+      "id": "2026-12-31-truck-house-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 52556659578,
+      "render": {
+        "qa": "passed",
+        "duration_s": 66.43,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 72.7
+      },
+      "scheduled_at": "2026-12-31T19:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok",
+          "youtube"
+        ],
+        "youtube_via": "direct",
+        "due_at": "2026-12-31T17:58:18.000Z",
+        "publish_run": 52556659578
+      },
+      "note": "Producción automática (GitHub) 19:00. QA superado (66.43 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (direct)"
+    },
+    {
+      "id": "2026-12-31-fake-account-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 52560670275,
+      "render": {
+        "qa": "passed",
+        "duration_s": 67.9,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 60.0
+      },
+      "scheduled_at": "2027-01-01T00:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok",
+          "youtube"
+        ],
+        "youtube_via": "direct",
+        "due_at": "2026-12-31T22:57:40.000Z",
+        "publish_run": 52560670275
+      },
+      "note": "Producción automática (GitHub) 00:00. QA superado (67.9 s, -14.2 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (direct)"
     }
   ],
   "series_pending": []
