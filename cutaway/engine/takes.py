@@ -161,8 +161,8 @@ def plan(props: dict, old: dict | None, engine: str, only: str = "") -> list[dic
 
 
 def share(P: list[dict], machines: int, spf: dict | None = None, usual: float = 4.5, start: float = 7.0, least: float = 150.0) -> list[list[str]]:
-    """Reparte las tomas que hay que dibujar: cada una a la máquina que menos trabajo lleva, de la más larga a la más corta. Con poco trabajo, pocas máquinas (preparar una cuesta más de un minuto)."""
-    todo = [q for q in P if q["how"] == "draw"]; cost = {q["key"]: start + (q["b"] - q["a"] + 1) * (spf or {}).get(q["key"], usual) for q in todo}
+    """Reparte las tomas que hay que dibujar: cada una a la máquina que menos trabajo lleva, de la más larga a la más corta. Con poco trabajo, pocas máquinas (preparar una cuesta más de un minuto). Lo que está por mirar cuenta como trabajo: si no se pudiera mirar, se dibuja."""
+    todo = [q for q in P if q["how"] != "keep"]; cost = {q["key"]: start + (q["b"] - q["a"] + 1) * (spf or {}).get(q["key"], usual) for q in todo}
     n = max(1, min(machines, math.ceil(sum(cost.values()) / least), len(todo))); L: list[tuple[float, list[dict]]] = [(0.0, []) for _ in range(n)] if todo else []
     for q in sorted(todo, key=lambda q: -cost[q["key"]]):
         k = min(range(n), key=lambda j: L[j][0]); L[k] = (L[k][0] + cost[q["key"]], [*L[k][1], q])
@@ -216,6 +216,21 @@ def _write(out: Path, P: list[dict], props: dict, old: dict | None, engine: str,
         log.log("takes_plan", **tally(P))
 
 
+def fresh(out: Path) -> list[list[int]] | None:
+    """Los planos enteros que tienen alguna toma nueva, juntos los seguidos ([primer fotograma, último]); `None` si es el vídeo entero."""
+    P = json.loads((out / "plan.json").read_text(encoding="utf-8"))["pieces"]
+    if all(q["how"] == "draw" for q in P):
+        return None
+    new = {q["shot"] for q in P if q["how"] == "draw"}; L: list[list[int]] = []
+    for q in P:
+        if q["shot"] in new:
+            if L and L[-1][1] == q["a"] - 1:
+                L[-1][1] = q["b"]
+            else:
+                L.append([q["a"], q["b"]])
+    return L
+
+
 def tally(P: list[dict]) -> dict:
     sec = lambda how: round(sum(q["b"] - q["a"] + 1 for q in P if q["how"] == how) / FPS, 1)
     return {"pieces": len(P), "draw_s": sec("draw"), "keep_s": sec("keep"), "look_s": sec("look"), "draw": [q["key"] for q in P if q["how"] == "draw"][:60]}
@@ -224,7 +239,7 @@ def tally(P: list[dict]) -> dict:
 # ------------------------------------------------------------------ dibujar
 def _chrome() -> dict:
     env = {**os.environ}
-    if Path("/usr/bin/google-chrome").exists():
+    if not (RENDER / "node_modules" / ".remotion").exists() and Path("/usr/bin/google-chrome").exists():   # el de Remotion, si está (siempre la misma versión); si no, el de la máquina
         env.setdefault("REMOTION_BROWSER_EXECUTABLE", "/usr/bin/google-chrome")
     return env
 
@@ -421,15 +436,41 @@ def join(out: Path, dest: Path, log=None) -> dict:
     return {"takes": takes, "redrawn": sorted(redrawn), "tally": info, "new": [[q["a"], q["b"]] for q in P if q["how"] == "draw"]}
 
 
+def outputs(out: Path) -> str:
+    """Para el flujo de GitHub: máquinas que hacen falta, si hay que mirar y de qué ejecución son las tomas de antes."""
+    try:
+        D = json.loads((out / "plan.json").read_text(encoding="utf-8")); n = len(json.loads((out / "parts.json").read_text(encoding="utf-8")))
+    except (OSError, ValueError):
+        return "parts=[]\nlook=no\nold_run="
+    P = D["pieces"]; keep = any(q["how"] != "draw" for q in P)
+    return f"parts={json.dumps(list(range(n)))}\nlook={'si' if any(q['how'] == 'look' for q in P) else 'no'}\nold_run={(D.get('old') or {}).get('run') or '' if keep else ''}"
+
+
+def summary(out: Path) -> str:
+    try:
+        P = json.loads((out / "plan.json").read_text(encoding="utf-8"))["pieces"]
+    except (OSError, ValueError):
+        return "sin plan de tomas"
+    t = tally(P); why: dict[str, list[str]] = {}
+    for q in P:
+        if q["how"] == "draw" and q["shot"] not in why.setdefault(q.get("why") or "", []):
+            why[q["why"]].append(q["shot"])
+    whole = t["draw_s"] + t["keep_s"] + t["look_s"]
+    return (f"se dibujan **{t['draw_s']} s de {whole:.1f} s**" + (f" (por mirar, {t['look_s']} s)" if t["look_s"] else "") + "".join(f"\n- {k}: {', '.join(v[:30])}{'…' if len(v) > 30 else ''}" for k, v in why.items()))
+
+
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description="Qué se dibujaría al rehacer este vídeo"); ap.add_argument("episode"); ap.add_argument("--solo", default=""); ap.add_argument("--mirar", action="store_true", help="resuelve también las que hay que mirar (dibuja en pequeño aquí mismo)"); ap.add_argument("--out", default=None); a = ap.parse_args(argv)
+    ap = argparse.ArgumentParser(description="Qué se dibujaría al rehacer este vídeo"); ap.add_argument("episode", nargs="?"); ap.add_argument("--solo", default=""); ap.add_argument("--mirar", action="store_true", help="resuelve también las que hay que mirar (dibuja en pequeño aquí mismo)")
+    ap.add_argument("--out", default=None); ap.add_argument("--salidas", default=None, metavar="CARPETA"); ap.add_argument("--resumen", default=None, metavar="CARPETA"); a = ap.parse_args(argv)
+    if a.salidas or a.resumen:
+        print(outputs(Path(a.salidas)) if a.salidas else summary(Path(a.resumen))); return 0
     from . import run
     p = Path(a.episode); out = Path(a.out) if a.out else ROOT / "out" / "tomas" / p.stem; run.produce(p.resolve(), out, "auto", False); props = json.loads((out / "props.json").read_text(encoding="utf-8")); P = prepare({"episode_id": p.stem}, props, out, None, a.solo, 16)
     if a.mirar and any(q["how"] == "look" for q in P):
         P = look(out)
     for q in P:
         print(f"{q['key']:10} {q['a'] / FPS:6.1f}–{(q['b'] + 1) / FPS:5.1f} s  {q['how']:5} {q.get('why', '')}{'  ' + str(q['seen']) if q.get('seen') else ''}")
-    print(json.dumps({k: v for k, v in tally(P).items() if k != 'draw'}, ensure_ascii=False)); return 0
+    print(summary(out)); return 0
 
 
 if __name__ == "__main__":
