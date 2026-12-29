@@ -3,65 +3,65 @@
   "title": "When Your Friends Pick Dinner",
   "part": 1,
   "brand": "MAYDAY ATLAS",
-  "voice_engine": "gemini-3.8-flash-tts",
+  "voice_engine": "kokoro",
   "alignment": "forced",
-  "alignment_match": 0.967,
-  "duration_s": 34.27,
+  "alignment_match": 0.989,
+  "duration_s": 33.07,
   "scenes": [
     {
       "id": "s1",
       "start_s": 0.0,
-      "seconds": 3.5
+      "seconds": 2.93
     },
     {
       "id": "s2",
-      "start_s": 3.5,
-      "seconds": 2.8
+      "start_s": 2.93,
+      "seconds": 2.17
     },
     {
       "id": "s3",
-      "start_s": 6.3,
-      "seconds": 2.77
+      "start_s": 5.1,
+      "seconds": 2.23
     },
     {
       "id": "s4",
-      "start_s": 9.07,
-      "seconds": 3.43
+      "start_s": 7.33,
+      "seconds": 4.03
     },
     {
       "id": "s5",
-      "start_s": 12.5,
-      "seconds": 2.17
+      "start_s": 11.37,
+      "seconds": 2.1
     },
     {
       "id": "s6",
-      "start_s": 14.67,
-      "seconds": 5.5
+      "start_s": 13.47,
+      "seconds": 5.1
     },
     {
       "id": "s7",
-      "start_s": 20.17,
-      "seconds": 2.17
+      "start_s": 18.57,
+      "seconds": 1.93
     },
     {
       "id": "s8",
-      "start_s": 22.33,
-      "seconds": 1.67
+      "start_s": 20.5,
+      "seconds": 1.4
     },
     {
       "id": "s9",
-      "start_s": 24.0,
-      "seconds": 3.2
+      "start_s": 21.9,
+      "seconds": 3.27
     },
     {
       "id": "s10",
-      "start_s": 27.2,
+      "start_s": 25.17,
       "seconds": 4.1
     },
     {
       "id": "s11",
-      "start_s": 31.3,
-      "seconds": 2.97
+      "start_s": 29.27,
+      "seconds": 3.8
     }
   ],
   "sources": [],
@@ -73,46 +73,55 @@
     "passed": true,
     "problems": [],
     "warnings": [
-      "color: claridad 89 (bien: 20–84) de 22.5 a 24.0 s",
-      "color: quemado % 63 (bien: 0–24) de 3.5 a 6.5 s",
-      "color: quemado % 71 (bien: 0–24) de 12.5 a 14.5 s",
-      "color: quemado % 59 (bien: 0–24) de 22.5 a 24.0 s",
-      "color: color 8 (bien: 12–99) de 4.5 a 6.5 s",
-      "color: color 6 (bien: 12–99) de 13.0 a 14.0 s",
-      "color: color 3 (bien: 12–99) de 22.5 a 24.0 s"
+      "voz de respaldo: kokoro",
+      "color: claridad 89 (bien: 20–84) de 20.5 a 22.0 s",
+      "color: quemado % 64 (bien: 0–24) de 3.0 a 5.0 s",
+      "color: quemado % 71 (bien: 0–24) de 11.5 a 13.5 s",
+      "color: quemado % 58 (bien: 0–24) de 20.5 a 22.0 s",
+      "color: color 8 (bien: 12–99) de 4.0 a 5.0 s",
+      "color: color 5 (bien: 12–99) de 12.0 a 13.0 s",
+      "color: color 4 (bien: 12–99) de 20.5 a 22.0 s",
+      "ensayo: cuerpo de sister#21 dentro de sofa (19 cm) en 25.2 s «So»",
+      "ensayo: cuerpo de brother#17 dentro de sofa (18 cm) en 29.4 s «Then»",
+      "ensayo: brazo de hero#18 dentro de sofa (18 cm) en 29.4 s «Then»",
+      "ensayo: cuerpo de nia#17 dentro de sofa (17 cm) en 25.2 s «So»",
+      "ensayo: a hero, pizza_slice se le mete en el suelo (7 cm) en 30.1 s «Then»",
+      "ensayo: a sister el asiento le corta por la cintura (32 cm) en 25.5 s «So»",
+      "ensayo: a brother el asiento le corta por la cintura (32 cm) en 29.5 s «Then»",
+      "ensayo: a nia el asiento le corta por la cintura (25 cm) en 25.5 s «So»"
     ],
     "motion": {
-      "any_moving_pct": 89.1,
-      "local_moving_pct": 87.5,
-      "dead_pct": 10.9,
-      "longest_dead_s": 0.57,
+      "any_moving_pct": 90.8,
+      "local_moving_pct": 89.8,
+      "dead_pct": 9.2,
+      "longest_dead_s": 0.6,
       "moving_area_pct": 12.4,
-      "composition_change_s": 2.28,
+      "composition_change_s": 2.2,
       "hard_cuts": 11
     },
     "color": {
-      "claridad": 61.0,
-      "contraste": 23.3,
-      "negro %": 2.2,
-      "quemado %": 0.9,
-      "color": 32.5,
-      "sombra": 16.7
+      "claridad": 60.9,
+      "contraste": 23.1,
+      "negro %": 1.8,
+      "quemado %": 0.8,
+      "color": 34.4,
+      "sombra": 17.0
     },
-    "duration_s": 34.27,
-    "lufs": -14.2,
-    "size_mb": 24.8,
+    "duration_s": 33.07,
+    "lufs": -14.0,
+    "size_mb": 24.2,
     "flashes": [],
     "redrawn": []
   },
   "takes": {
-    "pieces": 25,
-    "draw_s": 0.0,
-    "keep_s": 34.3
+    "pieces": 24,
+    "draw_s": 33.1,
+    "keep_s": 0.0
   },
-  "commit": "8e23faa599c97c0c0c036edc2ac80b2fd6c11bc2",
+  "commit": "f3952d0a26e920132753de967938ed016214baf9",
   "audio_sync": {
     "cuts": 10,
-    "on_beat_pct": 60.0,
-    "median_offset_ms": 70
+    "on_beat_pct": 70.0,
+    "median_offset_ms": 62
   }
 }

@@ -1,0 +1,279 @@
+{
+ "camera": {
+  "frames": 992,
+  "still_pct": 11.5,
+  "longest_still_s": 1.67,
+  "longest_still_at": 828,
+  "jumps": [],
+  "rolls": [],
+  "lens": [],
+  "median_px": 1.59
+ },
+ "bodies": [
+  {
+   "f": 708,
+   "who": "mocker#14",
+   "pose": "",
+   "part": "cuerpo",
+   "piece": "sofa",
+   "cm": 15.8,
+   "n": 8,
+   "at": [
+    -0.0066,
+    0.1977,
+    -0.5024
+   ],
+   "shape": "Box",
+   "beat": 13,
+   "worst": 720
+  },
+  {
+   "f": 756,
+   "who": "sister#21",
+   "pose": "",
+   "part": "cuerpo",
+   "piece": "sofa",
+   "cm": 18.8,
+   "n": 21,
+   "at": [
+    1.2461,
+    0.2371,
+    -0.7227
+   ],
+   "shape": "Box",
+   "beat": 14,
+   "worst": 864
+  },
+  {
+   "f": 756,
+   "who": "nia#17",
+   "pose": "",
+   "part": "cuerpo",
+   "piece": "sofa",
+   "cm": 16.9,
+   "n": 21,
+   "at": [
+    -1.3205,
+    0.2915,
+    -0.7144
+   ],
+   "shape": "Box",
+   "beat": 14,
+   "worst": 798
+  },
+  {
+   "f": 756,
+   "who": "mocker#19",
+   "pose": "",
+   "part": "cuerpo",
+   "piece": "sofa",
+   "cm": 15.9,
+   "n": 21,
+   "at": [
+    -0.0477,
+    0.1987,
+    -0.6984
+   ],
+   "shape": "Box",
+   "beat": 14,
+   "worst": 816
+  },
+  {
+   "f": 756,
+   "who": "hero#18",
+   "pose": "",
+   "part": "brazo",
+   "piece": "sofa",
+   "cm": 14.0,
+   "n": 21,
+   "at": [
+    -0.9698,
+    0.3202,
+    -0.703
+   ],
+   "shape": "Box",
+   "beat": 14,
+   "worst": 768
+  },
+  {
+   "f": 756,
+   "who": "brother#20",
+   "pose": "",
+   "part": "cuerpo",
+   "piece": "sofa",
+   "cm": 11.4,
+   "n": 21,
+   "at": [
+    0.5546,
+    0.1537,
+    -0.7095
+   ],
+   "shape": "Box",
+   "beat": 14,
+   "worst": 774
+  },
+  {
+   "f": 756,
+   "who": "hero#18",
+   "pose": "",
+   "part": "cuerpo",
+   "piece": "sofa",
+   "cm": 9.4,
+   "n": 21,
+   "at": [
+    -0.6621,
+    0.3539,
+    -0.6292
+   ],
+   "shape": "Box",
+   "beat": 14,
+   "worst": 804
+  },
+  {
+   "f": 756,
+   "who": "nia#17",
+   "pose": "",
+   "part": "brazo",
+   "piece": "sofa",
+   "cm": 6.7,
+   "n": 14,
+   "at": [
+    -1.4711,
+    0.3626,
+    -0.6021
+   ],
+   "shape": "Box",
+   "beat": 14,
+   "worst": 768
+  },
+  {
+   "f": 756,
+   "who": "brother#20",
+   "pose": "",
+   "part": "brazo",
+   "piece": "sofa",
+   "cm": 5.8,
+   "n": 2,
+   "at": [
+    0.4435,
+    0.5181,
+    -0.7379
+   ],
+   "shape": "Box",
+   "beat": 14,
+   "worst": 756
+  },
+  {
+   "f": 882,
+   "who": "brother#17",
+   "pose": "",
+   "part": "cuerpo",
+   "piece": "sofa",
+   "cm": 18.5,
+   "n": 19,
+   "at": [
+    0.37,
+    0.2748,
+    -0.7288
+   ],
+   "shape": "Box",
+   "beat": 15,
+   "worst": 990
+  },
+  {
+   "f": 882,
+   "who": "hero#18",
+   "pose": "",
+   "part": "brazo",
+   "piece": "sofa",
+   "cm": 17.5,
+   "n": 17,
+   "at": [
+    -0.7654,
+    0.2853,
+    -0.7476
+   ],
+   "shape": "Box",
+   "beat": 15,
+   "worst": 924
+  },
+  {
+   "f": 882,
+   "who": "hero#18",
+   "pose": "",
+   "part": "cuerpo",
+   "piece": "sofa",
+   "cm": 13.9,
+   "n": 19,
+   "at": [
+    -0.4681,
+    0.317,
+    -0.6737
+   ],
+   "shape": "Box",
+   "beat": 15,
+   "worst": 984
+  }
+ ],
+ "faces": [
+  [
+   963,
+   29,
+   "brother#17",
+   "fuera"
+  ]
+ ],
+ "pops": [],
+ "unseen": [],
+ "texts": [],
+ "veils": [],
+ "arms": [],
+ "held": [
+  [
+   903,
+   3,
+   "hero",
+   "pizza_slice",
+   "el suelo",
+   6.7
+  ]
+ ],
+ "sunk": [
+  [
+   765,
+   8,
+   "sister",
+   "sofa sofa",
+   32.5
+  ],
+  [
+   885,
+   8,
+   "brother",
+   "sofa sofa",
+   31.9
+  ],
+  [
+   765,
+   8,
+   "nia",
+   "sofa sofa",
+   25.2
+  ]
+ ],
+ "loose": {
+  "air": [],
+  "hold": [],
+  "flick": []
+ },
+ "warnings": [
+  "ensayo: cuerpo de sister#21 dentro de sofa (19 cm) en 25.2 s «So»",
+  "ensayo: cuerpo de brother#17 dentro de sofa (18 cm) en 29.4 s «Then»",
+  "ensayo: brazo de hero#18 dentro de sofa (18 cm) en 29.4 s «Then»",
+  "ensayo: cuerpo de nia#17 dentro de sofa (17 cm) en 25.2 s «So»",
+  "ensayo: a hero, pizza_slice se le mete en el suelo (7 cm) en 30.1 s «Then»",
+  "ensayo: a sister el asiento le corta por la cintura (32 cm) en 25.5 s «So»",
+  "ensayo: a brother el asiento le corta por la cintura (32 cm) en 29.5 s «Then»",
+  "ensayo: a nia el asiento le corta por la cintura (25 cm) en 25.5 s «So»"
+ ]
+}
