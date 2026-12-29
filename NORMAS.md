@@ -1143,3 +1143,21 @@ Antes de enseñar una vista previa, tira de 2–3 fotogramas por segundo de TODO
 - **El ensayo avisa también de lo que NO toca** (`EnsayoAir.ts`): alguien de pie en el aire con los pies a la vista, una mano que no llega a lo que lleva y dos superficies en el mismo sitio (parpadean). Cazó al hermano de la pizza de «ex moat», a 17 cm del suelo.
 - **Cada efecto se oye en el móvil** (`mixdown.audible`): el que queda tapado por la voz y la música sube lo justo (hasta 6 dB). En tres vídeos, 15 de 315 no se oían; ahora 3. Ninguna palabra pierde claridad. En el registro del render: `effects: {n, buried, lost}`.
 - **Descartado con medidas:** dibujar sin pantallazo. El pantallazo cuesta 79 ms de 1.230 por fotograma: quitarlo ahorraría un 5 % como mucho.
+
+## 49. Retocar un vídeo sin volver a hacerlo entero (29-12-2026, Luis: «no tener que volver a renderizar un vídeo entero solo por 5 segundos, y todo eso, que el sistema sea más fácil aumentando incluso la calidad»)
+
+- **Una orden, con un trozo del nombre del vídeo** (en ORYNAX, desde `motor/`):
+  `python -m cutaway.engine.retouch wrong-chair` dice qué escenas han cambiado desde el último render y hace las fotos de esas: **se miran antes de lanzar** (es la hoja de planos del retoque);
+  `… --lanza` lo rehace; `… --ver` dice cómo va y, al acabar, deja en `out/retoque/<id>/` el vídeo, su hoja y `cambios.jpg` con el **antes y ahora** de cada plano nuevo (eso es lo que se le enseña a Luis).
+  `--solo s7`, `--solo s7.2` o `--solo 41-46` (segundos) dibuja eso y no mira nada más; `--solo todo`, el vídeo entero.
+- **Cómo funciona** (`engine/takes.py`): cada plano se dibuja una vez, sin pérdida, y queda guardado 30 días ya comprimido como va en el vídeo (una «toma»). Al rehacerlo, lo que no cambia se coge tal cual, idéntico fotograma a
+  fotograma, y se une sin recomprimir. Si ha cambiado el guion de una escena, se dibuja esa. Si ha cambiado el motor, cada máquina mira en pequeño sus planos con el motor de entonces y con el de ahora y dibuja solo los que
+  se ven distintos. Los sitios nuevos de otros vídeos en `kit_places.json` no cuentan.
+- **Cuánto tarda** (medido en GitHub con un vídeo de 34 s): cambiar cinco segundos, 8 min y medio; con el motor cambiado, 9; entero la primera vez, 13 y medio. Antes, siempre entero: de 25 a 40.
+- **Se ve mejor**: se dibuja a vez y media del tamaño y se reduce (las líneas salen lisas, no a escalones), una sola compresión en vez de dos (de 39,7 a 41,7 dB contra el dibujo) y los colores exactos.
+- **Cambiar una frase** (`engine/patch_voice.py`): el render guarda la voz terminada. Si cambian una o varias escenas (menos de la mitad del texto), se graban solo esas, a su mismo paso y volumen, y se encajan; lo demás es la misma grabación y sus planos se aprovechan.
+  Una petición de voz en vez de rehacerlo todo con otra entonación.
+- **Lo ya programado** en Buffer no cambia solo: el vídeo nuevo queda en `renders`. Con `--lanza --cambiar`, cuando pasa el control sustituye al que siga programado (misma hora y mismo texto): **solo con el sí de Luis para ese vídeo**.
+  Volver a dibujar uno programado ya no borra sus datos de publicación (`published.json`).
+- **Las pruebas del motor**, una vez por versión (`pruebas-motor.yml`): si ese motor ya las pasó, ningún vídeo las repite.
+- **No hacer**: guardar los planos de un vídeo a mano, recomprimir el vídeo final, ni cambiar `takes.FORM` (tamaño del dibujo o compresión) sin motivo: obliga a dibujar entero cada vídeo una vez más.
