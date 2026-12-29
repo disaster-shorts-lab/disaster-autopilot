@@ -1,0 +1,66 @@
+{
+ "episode_id": "2026-12-30-neighbor-borrows-01-en",
+ "title": "What If Your Neighbor Never Gave Anything Back?",
+ "format": "humor",
+ "exp": {
+  "format": "spiral"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "Your neighbor Gary borrows your ladder. And that's fine. That's what neighbors do."
+  },
+  {
+   "id": "s2",
+   "narration": "Day five. He borrows your grill. Then he invites you over for burgers. On your grill. You bring the burgers."
+  },
+  {
+   "id": "s3",
+   "narration": "Day nine. He borrows your couch. And your TV. But you can still watch it. Through his window."
+  },
+  {
+   "id": "s4",
+   "narration": "You don't say anything. You don't wanna make it weird."
+  },
+  {
+   "id": "s5",
+   "narration": "Day fourteen. He borrows your dog. The dog doesn't even look back."
+  },
+  {
+   "id": "s6",
+   "narration": "Day twenty. He just needs a cup of sugar. And the kitchen."
+  },
+  {
+   "id": "s7",
+   "narration": "Day thirty. You wake up on the lawn. Morning, neighbor! I borrowed the house!",
+   "says": [
+    {
+     "who": "secondary",
+     "text": "Morning, neighbor! I borrowed the house!"
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "narration": "Okay. That's it. You've had enough. You march right over there. You ring the bell. It's your bell."
+  },
+  {
+   "id": "s9",
+   "narration": "He opens the door. In your robe. You look him dead in the eye. And you say, love what you did with the place."
+  },
+  {
+   "id": "s10",
+   "narration": "Thanks! You need anything? You look up. Way up. And you smile. Could I borrow a ladder?",
+   "says": [
+    {
+     "who": "secondary",
+     "text": "Thanks! You need anything?"
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "narration": "And that's fine. That's what neighbors do."
+  }
+ ]
+}

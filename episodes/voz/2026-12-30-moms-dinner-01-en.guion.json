@@ -1,0 +1,70 @@
+{
+ "episode_id": "2026-12-30-moms-dinner-01-en",
+ "title": "What If The Whole Cookout Came To Your Mom's? (Part 2)",
+ "format": "humor",
+ "exp": {
+  "format": "spiral"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "You're the only white guy on the block. So you invite the whole block to your mom's for dinner."
+  },
+  {
+   "id": "s2",
+   "narration": "Miss Loretta brings a backup plate. Just in case."
+  },
+  {
+   "id": "s3",
+   "narration": "Your mom made her famous casserole. It's beige. Your dad made burgers. You could play hockey with them."
+  },
+  {
+   "id": "s4",
+   "narration": "Miss Loretta takes one look. Baby, did you season this? Oh, yes! Both of them!",
+   "says": [
+    {
+     "who": "loretta",
+     "text": "Baby, did you season this?"
+    },
+    {
+     "who": "mom",
+     "text": "Oh, yes! Both of them!"
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "narration": "Otis takes one bite. And asks for water. So he can taste something."
+  },
+  {
+   "id": "s6",
+   "narration": "Nobody says a word. Miss Loretta puts down her fork. She rolls up one sleeve. Then the other."
+  },
+  {
+   "id": "s7",
+   "narration": "She takes your mom into the kitchen. The door closes. You hear chopping. You hear music. You hear your mom laugh. You've never heard your mom laugh."
+  },
+  {
+   "id": "s8",
+   "narration": "One hour later, the whole house smells like a hug. Your dad takes one bite. And he has to go stand in the garage for a minute."
+  },
+  {
+   "id": "s9",
+   "narration": "Week two. Your mom's at every cookout. She's got her own chair. She's got her own fan."
+  },
+  {
+   "id": "s10",
+   "narration": "So you show up with a bowl. The music stops. Your mom takes one look. Baby. Who hurt you?",
+   "says": [
+    {
+     "who": "mom",
+     "text": "Baby. Who hurt you?"
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "narration": "And you're back on ice."
+  }
+ ]
+}

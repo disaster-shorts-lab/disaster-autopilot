@@ -1,0 +1,810 @@
+{
+ "episode_id": "2026-12-30-neighbor-borrows-01-en",
+ "title": "What If Your Neighbor Never Gave Anything Back?",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "comedy",
+ "tune": "duelo",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "karaoke",
+ "auto_gags": false,
+ "auto_hour": false,
+ "experiment": "un solo sitio que cambia (como el castillo): dos casas, una se vacía y la otra crece; vecino que lo pide todo",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "twist",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "comedy",
+  "topic": "us_satire",
+  "title": "what_if",
+  "cast": "secondary",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "Your neighbor Gary borrows your ladder. And that's fine. That's what neighbors do.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_nbone",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "YOUR NEIGHBOR",
+      "hi": "BORROWS EVERYTHING",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "secondary",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Your neighbor",
+      "bg": "toon_nbone",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "ladder"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "secondary",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "That's",
+      "bg": "toon_nbfine",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "Day five. He borrows your grill. Then he invites you over for burgers. On your grill. You bring the burgers.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_nbgrill",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "secondary",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Day five",
+      "bg": "toon_nbgrill",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "grill"
+      ],
+      "tag": "DAY 5"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "secondary",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Then he",
+      "bg": "toon_nbinvite",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "grill"
+      ],
+      "hit": true,
+      "tag": "DAY 5"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "secondary",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You bring",
+      "bg": "toon_nbbring",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true,
+      "tag": "DAY 5"
+     }
+    ]
+   },
+   "figurative": [
+    "invites"
+   ]
+  },
+  {
+   "id": "s3",
+   "narration": "Day nine. He borrows your couch. And your TV. But you can still watch it. Through his window.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_nbcouch",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "secondary",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Day nine",
+      "bg": "toon_nbcouch",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "couch",
+       "TV"
+      ],
+      "tag": "DAY 9"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "secondary",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "But you",
+      "bg": "toon_nbwindow",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "window"
+      ],
+      "hit": true,
+      "tag": "DAY 9",
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "You don't say anything. You don't wanna make it weird.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_nbsilent",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You don't say",
+      "bg": "toon_nbsilent",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "weird"
+      ],
+      "tag": "DAY 9"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "Day fourteen. He borrows your dog. The dog doesn't even look back.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_nbdog",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "secondary",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Day fourteen",
+      "bg": "toon_nbdog",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "dog"
+      ],
+      "tag": "DAY 14"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "The dog",
+      "bg": "toon_nbback",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "back"
+      ],
+      "hit": true,
+      "tag": "DAY 14"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "Day twenty. He just needs a cup of sugar. And the kitchen.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_nbsugar",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "secondary",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Day twenty",
+      "bg": "toon_nbsugar",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "sugar"
+      ],
+      "tag": "DAY 20"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "secondary",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And the",
+      "bg": "toon_nbkitchen",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true,
+      "tag": "DAY 20"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "Day thirty. You wake up on the lawn. Morning, neighbor! I borrowed the house!",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_nbwake",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Day thirty",
+      "bg": "toon_nbwake",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "lawn"
+      ],
+      "tag": "DAY 30"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "secondary",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Morning",
+      "bg": "toon_nbstack",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "borrowed"
+      ],
+      "hit": true,
+      "tag": "DAY 30"
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "secondary",
+     "text": "Morning, neighbor! I borrowed the house!"
+    }
+   ],
+   "figurative": [
+    "wake up"
+   ]
+  },
+  {
+   "id": "s8",
+   "narration": "Okay. That's it. You've had enough. You march right over there. You ring the bell. It's your bell.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_nbenough",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Okay",
+      "bg": "toon_nbenough",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "enough"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You march",
+      "bg": "toon_nbmarch",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You ring",
+      "bg": "toon_nbring",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "your"
+      ],
+      "hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s9",
+   "narration": "He opens the door. In your robe. You look him dead in the eye. And you say, love what you did with the place.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_nbrobe",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "secondary",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "He opens",
+      "bg": "toon_nbrobe",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "robe"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You look",
+      "bg": "toon_nbeye",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "eye"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "secondary",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And you say",
+      "bg": "toon_nblove",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "love"
+      ],
+      "hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s10",
+   "narration": "Thanks! You need anything? You look up. Way up. And you smile. Could I borrow a ladder?",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_nbneed",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "secondary",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Thanks",
+      "bg": "toon_nbneed",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You look up",
+      "bg": "toon_nbup",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Way"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And you smile",
+      "bg": "toon_nbsmile",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "smile",
+       "borrow"
+      ],
+      "hit": true
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "secondary",
+     "text": "Thanks! You need anything?"
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "narration": "And that's fine. That's what neighbors do.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_nbend",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And that's",
+      "bg": "toon_nbend",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "neighbors"
+      ]
+     }
+    ]
+   },
+   "pause_before": 0.5
+  }
+ ],
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal",
+ "comment_hook": "Todo lo que se lleva Gary sigue a la vista en su jardín; el perro no mira atrás; ¿qué le prestaste tú que no volvió?",
+ "end_hold": 1.2
+}

@@ -1,0 +1,82 @@
+{
+ "episode_id": "2026-12-30-ex-catapult-01-en",
+ "title": "What If You Returned Your Ex's Stuff By Catapult? (Part 2)",
+ "format": "humor",
+ "exp": {
+  "format": "spiral"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "Your ex wants her hoodie back. But you're not opening that gate. So you build a catapult."
+  },
+  {
+   "id": "s2",
+   "narration": "Boom. Hoodie delivered. Right in her face. So she builds one too."
+  },
+  {
+   "id": "s3",
+   "narration": "She sends back your toothbrush. Then your guitar. In three trips."
+  },
+  {
+   "id": "s4",
+   "narration": "You send the air fryer. She keeps the basket, and sends the rest back. That's just cruel."
+  },
+  {
+   "id": "s5",
+   "narration": "So you send the couch. And the couch comes back. With her grandma on it. You never call me!",
+   "says": [
+    {
+     "who": "grandma",
+     "text": "You never call me!"
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "narration": "So you send Grandma home. First class. Seat belt. Little pillow. Again! Again!",
+   "says": [
+    {
+     "who": "grandma",
+     "text": "Again! Again!"
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "narration": "Now the whole street's watching. Gary's selling popcorn."
+  },
+  {
+   "id": "s8",
+   "narration": "And then, way up in the sky, you see a tiny parachute. It's the dog."
+  },
+  {
+   "id": "s9",
+   "narration": "Nobody breathes. You drop the rope. She drops the rope. You both run. And you catch him. Together."
+  },
+  {
+   "id": "s10",
+   "narration": "It's the closest you've been in a year. You look good. You launched my grandma.",
+   "says": [
+    {
+     "who": "girlfriend",
+     "text": "You launched my grandma."
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "narration": "So now you share him. Monday to Thursday, he's hers. And every Friday, at six o'clock, he flies."
+  },
+  {
+   "id": "s12",
+   "narration": "Send this to the friend who still has your hoodie. Where's my hoodie?",
+   "says": [
+    {
+     "who": "girlfriend",
+     "text": "Where's my hoodie?"
+    }
+   ]
+  }
+ ]
+}
