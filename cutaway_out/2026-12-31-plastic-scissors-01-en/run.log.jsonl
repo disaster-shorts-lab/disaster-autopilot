@@ -1,0 +1,15 @@
+{"ts": "2026-12-29T15:10:04", "event": "episode_valid", "episode": "2026-12-31-plastic-scissors-01-en", "scenes": 10, "words": 150}
+{"ts": "2026-12-29T15:10:04", "event": "voice_done", "engine": "gemini-3.8-flash-tts", "reused": true}
+{"ts": "2026-12-29T15:10:04", "event": "voice_pauses", "before_s": 61.85, "after_s": 46.07, "removed_s": 15.78, "longest_gap_s": 0.46}
+{"ts": "2026-12-29T15:10:04", "event": "voice_paced", "raw_s": 61.85, "tight_s": 46.07, "tempo": 1.0, "wps": 3.26}
+{"ts": "2026-12-29T15:10:16", "event": "subtitles_forced", "match": 0.98, "words": 150}
+{"ts": "2026-12-29T15:10:16", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-29T15:10:16", "event": "timeline", "method": "forced", "duration_s": 48.0, "cuts": [5.03, 8.07, 13.17, 18.57, 23.33, 30.33, 38.0, 41.83, 45.33]}
+{"ts": "2026-12-29T15:10:16", "event": "mouth", "shapes": 14, "accents": 43}
+{"ts": "2026-12-29T15:10:17", "event": "comedy_music", "ok": true, "tunes": [[0.0, "golpe"]], "stings": [[47.25, "boton"]]}
+{"ts": "2026-12-29T15:10:20", "event": "sfx_done", "cam_sfx": true, "punch_sfx": false}
+{"ts": "2026-12-29T15:19:30", "event": "parts_joined", "parts": 10, "redone": [], "ok": true, "seconds": 1.5}
+{"ts": "2026-12-29T15:21:49", "event": "rehearsal", "seconds": 141.0, "jumps": 0, "bodies": 0, "pops": 0, "still_pct": 3.2}
+{"ts": "2026-12-29T15:24:14", "event": "repair", "checked": 20, "fixed": [], "seconds": 284.2}
+{"ts": "2026-12-29T15:24:28", "event": "mixdown", "master_lufs": -14.2, "clear": {"words": 150, "covered": 11, "worst_db": 0.4, "now_db": 6.9}, "far": [], "echo": ["hard", "small"]}
+{"ts": "2026-12-29T15:26:57", "event": "qa", "passed": true, "problems": [], "warnings": ["movimiento: cortes secos = 15 (objetivo <= 12)", "color: sombras grises de 37.0 a 38.0 s", "ensayo: el letrero «SNIPPO» se corta por el borde (10 %) en 40.0 s «Honey»"], "motion": {"any_moving_pct": 87.3, "local_moving_pct": 86.3, "dead_pct": 12.7, "longest_dead_s": 0.7, "moving_area_pct": 13.9, "composition_change_s": 1.65, "hard_cuts": 15}, "color": {"claridad": 69.1, "contraste": 19.9, "negro %": 0.4, "quemado %": 1.1, "color": 32.8, "sombra": 21.9}, "duration_s": 48.0, "lufs": -14.3, "size_mb": 29.6, "flashes": [], "redrawn": []}

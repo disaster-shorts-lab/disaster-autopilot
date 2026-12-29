@@ -1,0 +1,104 @@
+{
+  "episode_id": "2026-12-31-plastic-scissors-01-en",
+  "title": "What If You Needed Scissors To Open Scissors?",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.98,
+  "duration_s": 48.0,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 5.03
+    },
+    {
+      "id": "s2",
+      "start_s": 5.03,
+      "seconds": 3.03
+    },
+    {
+      "id": "s3",
+      "start_s": 8.07,
+      "seconds": 5.1
+    },
+    {
+      "id": "s4",
+      "start_s": 13.17,
+      "seconds": 5.4
+    },
+    {
+      "id": "s5",
+      "start_s": 18.57,
+      "seconds": 4.77
+    },
+    {
+      "id": "s6",
+      "start_s": 23.33,
+      "seconds": 7.0
+    },
+    {
+      "id": "s7",
+      "start_s": 30.33,
+      "seconds": 7.67
+    },
+    {
+      "id": "s8",
+      "start_s": 38.0,
+      "seconds": 3.83
+    },
+    {
+      "id": "s9",
+      "start_s": 41.83,
+      "seconds": 3.5
+    },
+    {
+      "id": "s10",
+      "start_s": 45.33,
+      "seconds": 2.67
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 1.35,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [
+      "movimiento: cortes secos = 15 (objetivo <= 12)",
+      "color: sombras grises de 37.0 a 38.0 s",
+      "ensayo: el letrero «SNIPPO» se corta por el borde (10 %) en 40.0 s «Honey»"
+    ],
+    "motion": {
+      "any_moving_pct": 87.3,
+      "local_moving_pct": 86.3,
+      "dead_pct": 12.7,
+      "longest_dead_s": 0.7,
+      "moving_area_pct": 13.9,
+      "composition_change_s": 1.65,
+      "hard_cuts": 15
+    },
+    "color": {
+      "claridad": 69.1,
+      "contraste": 19.9,
+      "negro %": 0.4,
+      "quemado %": 1.1,
+      "color": 32.8,
+      "sombra": 21.9
+    },
+    "duration_s": 48.0,
+    "lufs": -14.3,
+    "size_mb": 29.6,
+    "flashes": [],
+    "redrawn": []
+  },
+  "commit": "f4aabf4ff0f2f3ee05aa172626c52dae7648c42c",
+  "audio_sync": {
+    "cuts": 9,
+    "on_beat_pct": 88.9,
+    "median_offset_ms": 55
+  }
+}

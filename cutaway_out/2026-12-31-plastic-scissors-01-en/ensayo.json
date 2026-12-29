@@ -1,0 +1,29 @@
+{
+ "camera": {
+  "frames": 1440,
+  "still_pct": 3.2,
+  "longest_still_s": 0.67,
+  "longest_still_at": 983,
+  "jumps": [],
+  "rolls": [],
+  "lens": [],
+  "median_px": 0.62
+ },
+ "bodies": [],
+ "faces": [],
+ "pops": [],
+ "unseen": [],
+ "texts": [
+  [
+   1200,
+   "SNIPPO",
+   10,
+   0.4
+  ]
+ ],
+ "veils": [],
+ "arms": [],
+ "warnings": [
+  "ensayo: el letrero «SNIPPO» se corta por el borde (10 %) en 40.0 s «Honey»"
+ ]
+}
