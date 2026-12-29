@@ -704,6 +704,9 @@ def finish(st: dict, out: Path, log: RunLogger, frames: str | None = None, do_re
         if not frames:
             try:
                 _photos_here(out, log); made = takes.join(out, silent, log)
+                if os.environ.get("GITHUB_RUN_ID"):
+                    from .pool import Pool
+                    Pool().clear()
             except Exception as exc:   # noqa: BLE001 — si las tomas fallan, el vídeo se dibuja entero como siempre: tarda más, pero sale
                 log.log("takes_failed", error=f"{type(exc).__name__}: {exc}"[:500])
         if made is None:

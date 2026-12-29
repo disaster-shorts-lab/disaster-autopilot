@@ -420,12 +420,29 @@ def look(out: Path, T: list[dict], now: Path, log=None) -> dict[str, dict]:
 
 
 def work(out: Path, keys: list[str], log=None) -> dict:
-    """Lo de una máquina: mira las suyas que están en duda y dibuja las que haga falta. Lo que ha visto queda en `parts/mirado-<toma>.json`; `settle` lo pasa al plan."""
+    """Lo de una máquina: mira las suyas que están en duda y dibuja las que haga falta; después, las que tiene que dibujar y, si acaba, las que a otra le queden sin empezar (pool.py).
+    Lo que ha visto queda en `parts/mirado-<toma>.json`; `settle` lo pasa al plan."""
+    from .pool import Pool
     P = {q["key"]: q for q in json.loads((out / "plan.json").read_text(encoding="utf-8"))["pieces"]}; d = out / "parts"; d.mkdir(exist_ok=True); bundle = bundled(out / "paquete"); doubt = [P[k] for k in keys if P[k]["how"] == "look"]
     seen = look(out, doubt, bundle, log) if doubt else {}
     if seen:
         (d / f"mirado-{keys[0]}.json").write_text(json.dumps(seen, ensure_ascii=False), encoding="utf-8")
-    todo = [k for k in keys if (seen.get(k) or P[k])["how"] == "draw"]; info = draw(out, todo, log, bundle) if todo else {}
+    new, mine, info = [k for k in keys if k in seen and seen[k]["how"] == "draw"], [k for k in keys if P[k]["how"] == "draw"], {}
+    if new:
+        info = draw(out, new, log, bundle)
+    G = json.loads((out / "parts.json").read_text(encoding="utf-8")) if (out / "parts.json").exists() else []; others = [L for g in G if g != keys and (L := [k for k in g if P[k]["how"] == "draw"])]
+    if mine or others and os.environ.get("GITHUB_RUN_ID"):
+        pool, done = Pool(), []
+        try:
+            while (k := pool.next(mine, others)) is not None:
+                info = draw(out, [k], log, bundle); done.append(k)
+        except RuntimeError as exc:   # sin cola: lo suyo y ya está
+            if log:
+                log.log("pool_failed", error=str(exc)[:200], done=done)
+            if left := [k for k in mine if k not in done]:
+                info = draw(out, left, log, bundle)
+        if log and (extra := [k for k in done if k not in mine]):
+            log.log("takes_helped", pieces=extra)
     shutil.rmtree(bundle, ignore_errors=True); return info
 
 
