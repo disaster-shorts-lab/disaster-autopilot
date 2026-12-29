@@ -172,6 +172,11 @@
         "voice": "Gacrux",
         "style": "A warm woman in her seventies who runs the whole street from her porch: unhurried, low and kind, completely deadpan, genuinely worried about you. Plain American English, no caricature."
       },
+      "mei": {
+        "name": "Grandma Mei",
+        "voice": "Vindemiatrix",
+        "style": "A tiny, sharp grandmother of eighty-four who wins at everything: calm, dry, warm underneath, completely deadpan. Plain, natural American English, no accent, no caricature."
+      },
       "grandma": {
         "name": "Grandma June",
         "voice": "Gacrux",
