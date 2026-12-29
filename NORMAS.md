@@ -1082,3 +1082,17 @@ Antes de enseñar una vista previa, tira de 2–3 fotogramas por segundo de TODO
 - **La servilleta:** `napkin` (se dibuja sola con `draw`), en la mano `prop: napkin_idea | napkin_snot`; `idea_stage`, `crowd_sea`, `big_check`, `desk_farm`, `beer_fridge`, `bank_front`/`bank_room`.
 - **La mansión:** `card_home` (cada paso por claves), `box_street`, `rat` (con `grab` se lleva la almohada), `flute_cut`.
 - **Las marcas de la voz («m1+.8») se leen SIEMPRE con `when()` o `key()`.** La rata las comparaba como texto: posición NaN, y «a rat takes the pillow» salía sin rata sin que nada avisara. Un NaN en `check_sets` es una pieza que no se ve.
+
+## 45. Los seis del 30-12-2026: segundas partes de lo que salta y el mismo mecanismo con otra gente (29-12, Luis: «se han pegado el vídeo de la ex y el del barrio»)
+
+- **Qué ha saltado y por qué se copia.** En YouTube (29-12, 02:00): la barbacoa 10.500, la ex 7.700 en ocho horas, la moneda 5.000; el resto de Earl, unas 1.000. Los tres tienen lo mismo: una relación que conoce todo el mundo (los vecinos, una ex, una
+  cola de desconocidos), un solo sitio que va cambiando, una escalada en la que cada paso es la respuesta al anterior y alguien a quien se le coge cariño. Los guiones salen de ahí, no de un chiste suelto.
+- **Segunda parte** = el mismo sitio y la misma gente, y se da la vuelta a la situación (la ex tiene su propia catapulta; ahora es él quien invita). Una frase de la primera vuelve en boca de otro («Baby. Who hurt you?»).
+- **Piezas para casas y barrios** (`Pieces28.ts`): `cottage` (casa entera: `flatTop` + otra con `y: 3.15` = una encima de otra; `name`, `tv`, `lit`, `tilt`, `rock`), `lots` (parcelas, acera y calle; `narrow`, para ver las dos aceras de lado), `trebuchet`
+  (`build`, `load`, `fire`, `held`), `fly_thing` (`what`: hoodie | hoodie_flat | brush | guitar | body | neck | strings | fryer | fryer_empty | basket | couch | rope; con `from` igual que `to` y `at: -2` se queda quieto: así va el sofá suelto), `gate_deck`, `pilot_dog`
+  (`chute`, `cape`, `fly`), `walk_dog`, `cloud_run`, `curb_stand`, `pop_stand`, `room_window`, `kitchen_cart`, `push_cart`, `flat_tv`, `empty_marks`, `bare_lot`, `bell_plate` con `finger_press`. Cena: `casserole`, `puck_table`, `two_shakers`, `kitchen_door`.
+- **Piezas de Rocco** (`Pieces29.ts`): `lap_blanket`, `bingo_wall`, `bingo_cage`, `mob_scooter`, `hall_run`, `pudding_big`, `name_tag`; `lunch_fridge`, `chain_sandwich`, `lunch_case`, `laser_net`, `lunch_bank`, `vault_room`, `cctv_wall`, `chin_bits` (restos en la cara: se
+  pegan a la cabeza del actor que esté en ese punto), `button_pop`; `lake_dock` (con `y: .45`: el agua va por debajo del suelo del sitio), `fold_seat`, `bowl_lanes`, `rods_up`. Un asiento suelto para un `actor` sentado: `seat` con `kind` (lawn, throne, armchair…).
+- **Gary en bata:** `"dress": {"robe": "#3f6fd0"}` (con EARL en el pecho). **Cocodrilo con sudadera:** `"hood": 1` en `moat_gator`.
+- **`dsl.widen`:** abrir de una vez los planos en los que el ensayo ve caras cortadas. Un grupo de cinco cabe a 8 m, no a 6.
+- **Lo que se vio al montarlos:** lo que va sobre la puerta del castillo tapa a quien esté detrás (por eso la plataforma); una manta en las piernas la tomaba el ajuste de asientos por el sillón y la hundía; quien vuela se rueda aparte, con las nubes pasando, y se intercala con el plano de lado.
