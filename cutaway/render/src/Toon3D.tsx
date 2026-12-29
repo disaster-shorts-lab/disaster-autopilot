@@ -90,7 +90,9 @@ const W = 1080, H = 1920, Q = 0.75;   // 3D a 810×1440 y escalado: igual a la v
 /** `hd_3d` (21-12-2026, Luis: «que los vídeos se vean de más calidad»): el 3D se dibuja a la resolución final (1080×1920) en vez de al 75 %
  *  y ampliado. Los efectos que se miden en píxeles (tinta, resplandor, nitidez, desenfoque) siguen en píxeles de 810 de ancho: se ven igual de
  *  gruesos, solo que más finos y limpios. */
-const Qr = () => (has("draft_3d") ? 0.6 : has("hd_3d") ? 1 : Q);   // `draft_3d`: solo la vista previa animada (`scripts/dev/animatica.py` lo añade): sale a medio tamaño, dibujarla al 100 % era tirar el tiempo
+/** `REMOTION_Q`: tamaño del dibujo pedido desde fuera (29-12-2026): 0,3 para mirar deprisa si un plano cambia (tools/mirar.mjs); más de 1 dibuja más grande de lo que se ve y se reduce, que deja las líneas lisas. */
+const Q_ENV = (() => { try { return Number(process.env.REMOTION_Q) || 0; } catch { return 0; } })();
+const Qr = () => Q_ENV || (has("draft_3d") ? 0.6 : has("hd_3d") ? 1 : Q);   // `draft_3d`: solo la vista previa animada (`scripts/dev/animatica.py` lo añade): sale a medio tamaño, dibujarla al 100 % era tirar el tiempo
 /** El tono de su piel, más colorado: la nariz de patata (26-12-2026: era siempre la rosada del padre, y en una piel oscura parecía postiza). */
 const ruddy = (c: number) => (Math.round((c >> 16) * 0.967) << 16) | (Math.round(((c >> 8) & 255) * 0.856) << 8) | Math.round((c & 255) * 0.914);
 const shade = (c: number, k: number) => { const f = (v: number) => Math.max(0, Math.min(255, Math.round(v * k))); return (f(c >> 16) << 16) | (f((c >> 8) & 255) << 8) | f(c & 255); };
