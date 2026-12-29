@@ -6839,7 +6839,9 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ marks, phone, titleRows = 2, clean
         base: toonBase(b.name), indoor: !!room, tod: hour, party: lights === "party" || stS?.step.lights === "party", grade,
         stage: stS ? `${stS.def === STAGES.boss_fight ? "boss_fight" : stS.def === STAGES.powerup ? "powerup" : ""}:${stS.step.n}:${stS.sbt.toFixed(3)}` : "",
       });
-      const asWas = onSheets(sheets, c); renderCavity(rRef.current, p, b.s, c); asWas();
+      const asWas = onSheets(sheets, c);
+      renderCavity(rRef.current, p, b.s, c);
+      asWas();
     } else { c.layers.enable(OVER_INK); rRef.current.render(b.s, c); }
     stOcc.forEach((o) => { o.visible = true; });
     checkGl(rRef.current);

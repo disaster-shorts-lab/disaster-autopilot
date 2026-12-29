@@ -180,4 +180,4 @@ def test_el_reparto_en_hojas_respeta_lo_que_hay_delante_y_las_caras():
 def test_las_hojas_se_deciden_una_vez_por_plano_y_se_quitan_tras_dibujar():
     t = src("Toon3D.tsx")
     assert "layersOf(b.s, c, () => siteFolk(b.s)" in t and "S.hojas?.k !== key" in t
-    i = t.index("const asWas = onSheets(sheets, c)"); assert t.index("renderCavity(rRef.current, p, b.s, c); asWas();", i) - i < 80
+    i = t.index("const asWas = onSheets(sheets, c)"); assert t.index("renderCavity(rRef.current, p, b.s, c);\n      asWas();", i) - i < 80
