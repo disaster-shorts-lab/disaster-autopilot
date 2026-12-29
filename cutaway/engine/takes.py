@@ -1,0 +1,436 @@
+"""TOMAS (29-12-2026, Luis: «no tener que volver a renderizar un vídeo entero solo por 5 segundos… que el sistema sea más fácil aumentando incluso la calidad»).
+
+Cada plano se dibuja una vez, sin pérdida, y se guarda ya comprimido como va en el vídeo final: eso es una toma. El vídeo es la unión de sus tomas, sin volver a comprimir ninguna.
+Al rehacer un vídeo solo se dibujan las que cambian; las demás se cogen de la vez anterior, idénticas fotograma a fotograma:
+
+- lo mismo de siempre y el mismo motor → se aprovecha sin mirar;
+- ha cambiado el motor o algo de la escena → se MIRA: unos cuantos fotogramas en pequeño con el motor de entonces y con el de ahora; si se ven iguales, se aprovecha;
+- se ve distinto, dura distinto o dice otra cosa → se dibuja otra vez.
+
+`solo` manda sobre lo anterior: `s7`, `s7.2` o `41-46` (segundos) dibuja eso y no mira nada más; `todo` lo dibuja entero.
+Lo que hace falta de la vez anterior está en la rama `renders` (ficha y planos) y en el artefacto `tomas-<id>` de aquella ejecución (las tomas).
+
+Uso a mano: python -m cutaway.engine.takes episodes/<id>.json [--solo s7]   → qué se dibujaría, sin dibujar nada
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import math
+import os
+import re
+import shutil
+import subprocess
+import sys
+import time
+import urllib.error
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+RENDER = ROOT / "cutaway" / "render"
+FPS = 30
+Q = "1.5"          # se dibuja a vez y media de lo que se ve y se reduce: las líneas salen lisas en vez de a escalones (medido: 1,86 veces el tiempo de cada fotograma)
+PIECE, SHORT = 60, 12   # una toma, como mucho dos segundos; un plano de menos de 12 fotogramas va con el de antes
+KEEP_DAYS = 30     # lo que duran guardadas las tomas en GitHub
+
+BT709 = ["-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv"]
+# Del dibujo sin pérdida al vídeo final de una sola vez. Antes: foto JPEG → vídeo intermedio → vídeo final (dos compresiones y dos reducciones de color).
+# Medido con 70 fotogramas contra el dibujo: 39,7 dB antes; 41,7 ahora, con un 13 % más de peso.
+TO_VIDEO = "scale=out_color_matrix=bt709:out_range=tv:flags=lanczos+accurate_rnd+full_chroma_int,format=yuv420p"
+ENC = ["-c:v", "libx264", "-preset", "slower", "-crf", "15", "-tune", "animation", "-maxrate", "12M", "-bufsize", "24M", "-profile:v", "high", "-level:v", "4.2",
+       "-pix_fmt", "yuv420p", "-video_track_timescale", "15360", *BT709]
+FORM = hashlib.sha256(json.dumps([1, Q, TO_VIDEO, ENC]).encode()).hexdigest()[:10]   # tomas hechas de otra forma no se pueden unir con estas
+
+LOOK_Q, STEP = "0.3", 6      # para mirar: en pequeño y uno de cada seis fotogramas (empezando por el primero del plano, que es donde se decide su encuadre)
+JUMP, SEEN = 22, 14          # cuánto tiene que cambiar un punto (de 255) y cuántos puntos juntos, de los 186.000 de la foto pequeña, para que se note
+
+
+# ------------------------------------------------------------------ los planos y sus tomas
+def shots(props: dict) -> list[dict]:
+    """Los planos del vídeo: `key` (escena.plano), escena y sus fotogramas `a`…`b`. Un plano entero sale igual se dibuje donde se dibuje; a medias, no (el encuadre se decide en su primer fotograma)."""
+    fps, S, out = int(props.get("fps") or FPS), props["scenes"], []
+    for i, s in enumerate(S):
+        a, n, B = int(s["start"]), int(s["frames"]), s["visual"].get("beats") or [{}]
+        n = (int(S[i + 1]["start"]) if i + 1 < len(S) else int(props["total_frames"])) - a; cuts = [0]
+        for k, b in enumerate(B[1:], 1):
+            at = b.get("at"); c = math.floor((float(at) if at is not None else int(s["frames"]) / fps * k / len(B)) * fps + 0.5)
+            if cuts[-1] + SHORT <= c <= n - SHORT:
+                cuts.append(c)
+        out += [{"key": f"{s['id']}.{k + 1}", "scene": i, "a": a + x, "b": a + y - 1} for k, (x, y) in enumerate(zip(cuts, cuts[1:] + [n]))]
+    return out
+
+
+def pieces(props: dict) -> list[dict]:
+    """Las tomas: los planos, partidos si pasan de dos segundos para que varias máquinas se los repartan. `seed` = primer fotograma de su plano."""
+    out = []
+    for q in shots(props):
+        n = q["b"] - q["a"] + 1; m = max(1, math.ceil(n / PIECE)); cuts = [q["a"] + round(n * j / m) for j in range(m + 1)]
+        out += [{"key": q["key"] if m == 1 else f"{q['key']}-{j + 1}", "shot": q["key"], "scene": q["scene"], "a": cuts[j], "b": cuts[j + 1] - 1, "seed": q["a"]} for j in range(m)]
+    return out
+
+
+def _digest(x) -> str:
+    return hashlib.sha256(json.dumps(x, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:16]
+
+
+def _shift(x, a: int, fps: int):
+    """Los tiempos de una escena, contados desde su principio (en fotogramas y en segundos)."""
+    if isinstance(x, list):
+        return [_shift(v, a, fps) for v in x]
+    if not isinstance(x, dict):
+        return x
+    out = {}
+    for k, v in x.items():
+        if k in ("start", "from", "s", "e") and isinstance(v, (int, float)) and not isinstance(v, bool):
+            out[k] = v - a
+        elif k == "hics" and isinstance(v, list):
+            out[k] = [round(h - a / fps, 3) for h in v]
+        else:
+            out[k] = _shift(v, a, fps)
+    return out
+
+
+def scene_key(props: dict, i: int) -> str:
+    """Todo lo que puede cambiar cómo se ve la escena `i`: ella, la de antes y la de después (transiciones, etiquetas), la voz de las tres y lo que es de todo el vídeo. De más, no pasa nada: se mira y se aprovecha."""
+    S, fps = props["scenes"], int(props.get("fps") or FPS); near = [S[j] for j in (i - 1, i, i + 1) if 0 <= j < len(S)]
+    a, z = int(near[0]["start"]), int(near[-1]["start"]) + int(near[-1]["frames"]); a0 = int(S[i]["start"])
+    whole = {k: v for k, v in props.items() if k not in ("scenes", "mouth", "voiceLevel", "accents", "total_frames")}
+    places = sorted({str(b.get("bg")) for s in S for b in [s["visual"], *(s["visual"].get("beats") or [])] if b.get("bg")})
+    voice = [(props.get("mouth") or "")[a:z], [round(v, 2) for v in (props.get("voiceLevel") or [])[a:z]], [_beat(q, a0, fps) for q in props.get("accents") or [] if a <= _at(q) * fps < z]]
+    round_trip = [int(props["total_frames"]) - a0, _shift(S[0], int(S[0]["start"]), fps)] if props.get("loop") and i == len(S) - 1 else None   # en un final en bucle, la última escena acaba enseñando el principio
+    return _digest([whole, places, [_shift(s, a0, fps) for s in near], voice, i == 0, i == len(S) - 1, round_trip])
+
+
+def _at(q) -> float:
+    return float(q[0] if isinstance(q, list) else q.get("at", q.get("t", 0)) if isinstance(q, dict) else q)
+
+
+def _beat(q, a: int, fps: int):
+    t = round(_at(q) - a / fps + 1e-6, 2)
+    return [t, *q[1:]] if isinstance(q, list) else {**q, "at": t, "t": t} if isinstance(q, dict) else t
+
+
+def speech(props: dict, q: dict) -> str:
+    """Lo que se dice y se lee en una toma, contado desde su primer fotograma: si cambia, se dibuja sin mirar (una boca distinta en un solo fotograma se escaparía mirando uno de cada seis)."""
+    a, b, fps = q["a"], q["b"], int(props.get("fps") or FPS); s = props["scenes"][q["scene"]]
+    W = [[w["s"] - a, w["e"] - a, w["w"]] for w in s.get("words") or [] if w["e"] >= a - 8 and w["s"] <= b + 1]
+    T = [[t["from"] - a, t.get("who")] for t in s.get("turns") or []]
+    return _digest([(props.get("mouth") or "")[max(0, a - 1):b + 1], [round(v, 2) for v in (props.get("voiceLevel") or [])[a:b + 1]], W, T, s.get("speaker"), s.get("buzz"), [_beat(x, a, fps) for x in props.get("accents") or [] if a - 6 <= _at(x) * fps <= b + 6]])
+
+
+def engine_key() -> str:
+    """Huella de todo lo que dibuja (git ya la tiene hecha); con cambios sin guardar, la de los archivos."""
+    r = subprocess.run(["git", "rev-parse", "HEAD:./"], cwd=RENDER, capture_output=True, text=True); d = subprocess.run(["git", "status", "--porcelain", "--", "src", "package-lock.json", "public"], cwd=RENDER, capture_output=True, text=True)
+    if r.returncode == 0 and d.returncode == 0 and not d.stdout.strip():
+        return r.stdout.strip()[:12]
+    h = hashlib.sha256()
+    for f in sorted(p for p in (RENDER / "src").rglob("*") if p.is_file()):
+        h.update(f.relative_to(RENDER).as_posix().encode()); h.update(f.read_bytes())
+    return "x" + h.hexdigest()[:11]
+
+
+# ------------------------------------------------------------------ qué se dibuja
+def wanted(only: str, q: dict, fps: int = FPS) -> bool:
+    """¿Está esta toma en lo pedido? `s7`, `s7.2`, `41-46` (segundos) o varios separados por comas."""
+    for w in re.split(r"[,\s]+", only.strip()):
+        m = re.fullmatch(r"(\d+(?:\.\d+)?)-(\d+(?:\.\d+)?)", w)
+        if m and q["a"] / fps < float(m[2]) and (q["b"] + 1) / fps > float(m[1]) or w and not m and (q["shot"] == w or q["shot"].split(".")[0] == w):
+            return True
+    return False
+
+
+def plan(props: dict, old: dict | None, engine: str, only: str = "") -> list[dict]:
+    """Cada toma con `how`: `draw` (dibujar), `keep` (la de antes, `from`) o `look` (mirar si cambia). `old` = {props, takes} de la vez anterior."""
+    P = pieces(props); fps = int(props.get("fps") or FPS)
+    if not old or only.strip() == "todo" or old["takes"].get("form") != FORM or (old["props"].get("width"), old["props"].get("height"), old["props"].get("fps")) != (props.get("width"), props.get("height"), props.get("fps")):
+        return [{**q, "how": "draw", "why": "entero" if only.strip() == "todo" else "la primera vez" if not old else "hecho de otra forma"} for q in P]
+    was = pieces(old["props"]); have = {q["key"] for q in old["takes"]["pieces"]}; key, okey = [scene_key(props, i) for i in range(len(props["scenes"]))], [scene_key(old["props"], i) for i in range(len(old["props"]["scenes"]))]
+    ids = {s["id"]: i for i, s in enumerate(old["props"]["scenes"])}; twin = {k: i for i, k in enumerate(okey)}; by = {(q["scene"], q["key"].split(".", 1)[1]): q for q in was}; out = []
+    for q in P:
+        i = q["scene"]; j = twin.get(key[i], ids.get(props["scenes"][i]["id"])); o = by.get((j, q["key"].split(".", 1)[1])); mine = bool(only.strip()) and wanted(only, q, fps)
+        if mine or not o or o["key"] not in have or o["b"] - o["a"] != q["b"] - q["a"] or o["a"] - o["seed"] != q["a"] - q["seed"]:
+            out.append({**q, "how": "draw", "why": "pedida" if mine else "nueva o de otro largo"}); continue
+        if speech(props, q) != speech(old["props"], o):
+            out.append({**q, "how": "draw", "why": "dice otra cosa"}); continue
+        same = key[i] == okey[j] and engine == old["takes"].get("engine")
+        out.append({**q, "from": o["key"], "was": o["a"], "how": "keep" if same or only.strip() else "look", "why": "igual" if same else "no se ha pedido" if only.strip() else "por mirar"})
+    return out
+
+
+def share(P: list[dict], machines: int, spf: dict | None = None, usual: float = 4.5, start: float = 7.0, least: float = 150.0) -> list[list[str]]:
+    """Reparte las tomas que hay que dibujar: cada una a la máquina que menos trabajo lleva, de la más larga a la más corta. Con poco trabajo, pocas máquinas (preparar una cuesta más de un minuto)."""
+    todo = [q for q in P if q["how"] == "draw"]; cost = {q["key"]: start + (q["b"] - q["a"] + 1) * (spf or {}).get(q["key"], usual) for q in todo}
+    n = max(1, min(machines, math.ceil(sum(cost.values()) / least), len(todo))); L: list[tuple[float, list[dict]]] = [(0.0, []) for _ in range(n)] if todo else []
+    for q in sorted(todo, key=lambda q: -cost[q["key"]]):
+        k = min(range(n), key=lambda j: L[j][0]); L[k] = (L[k][0] + cost[q["key"]], [*L[k][1], q])
+    return [[q["key"] for q in sorted(g, key=lambda q: q["a"])] for _, g in L if g]
+
+
+# ------------------------------------------------------------------ la vez anterior (GitHub)
+def _raw(repo: str, path: str, token: str) -> bytes | None:
+    q = urllib.request.Request(f"https://api.github.com/repos/{repo}/{path}", headers={"Accept": "application/vnd.github.raw", **({"Authorization": f"Bearer {token}"} if token else {})})
+    try:
+        with urllib.request.urlopen(q, timeout=60) as r:
+            return r.read()
+    except (urllib.error.URLError, OSError):
+        return None
+
+
+def previous(ep_id: str, log=None) -> dict | None:
+    """{props, takes} del último render de este vídeo, si sus tomas siguen guardadas."""
+    repo, token = os.environ.get("GITHUB_REPOSITORY", ""), os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN") or ""
+    if not repo:
+        return None
+    got = {n: _raw(repo, f"contents/cutaway_out/{ep_id}/{n}.json?ref=renders", token) for n in ("props", "takes")}
+    try:
+        old = {k: json.loads(v) for k, v in got.items() if v}
+        if len(old) < 2:
+            return None
+        run, name = old["takes"]["run"], old["takes"]["artifact"]; L = json.loads(_raw(repo, f"actions/runs/{run}/artifacts?name={name}&per_page=5", token) or b"{}").get("artifacts") or []
+        if any(q.get("name") == name and not q.get("expired") for q in L):
+            return old
+        if log:
+            log.log("takes_gone", run=run, artifact=name)
+    except (ValueError, KeyError, TypeError) as exc:
+        if log:
+            log.log("takes_unreadable", error=f"{type(exc).__name__}: {exc}"[:200])
+    return None
+
+
+def prepare(ep: dict, props: dict, out: Path, log=None, only: str = "", machines: int = 4) -> list[dict]:
+    """Al final de `prep`: decide y deja `plan.json` y `parts.json` (las tomas de cada máquina)."""
+    old = previous(ep["episode_id"], log) if props.get("total_frames") else None; engine = engine_key(); P = plan(props, old, engine, only)
+    _write(out, P, props, old, engine, machines, log); return P
+
+
+def _write(out: Path, P: list[dict], props: dict, old: dict | None, engine: str, machines: int, log=None) -> None:
+    spf = {q["key"]: q["spf"] for q in ((old or {}).get("takes") or {}).get("pieces", []) if q.get("spf")}
+    (out / "plan.json").write_text(json.dumps({"form": FORM, "engine": engine, "machines": machines, "pieces": P, "old": {k: (old or {}).get("takes", {}).get(k) for k in ("run", "artifact", "commit", "engine")} if old else None}, ensure_ascii=False), encoding="utf-8")
+    if old:
+        (out / "antes.json").write_text(json.dumps(old["props"], ensure_ascii=False), encoding="utf-8")
+    (out / "parts.json").write_text(json.dumps(share(P, machines, spf)), encoding="utf-8")
+    if log:
+        log.log("takes_plan", **tally(P))
+
+
+def tally(P: list[dict]) -> dict:
+    sec = lambda how: round(sum(q["b"] - q["a"] + 1 for q in P if q["how"] == how) / FPS, 1)
+    return {"pieces": len(P), "draw_s": sec("draw"), "keep_s": sec("keep"), "look_s": sec("look"), "draw": [q["key"] for q in P if q["how"] == "draw"][:60]}
+
+
+# ------------------------------------------------------------------ dibujar
+def _chrome() -> dict:
+    env = {**os.environ}
+    if Path("/usr/bin/google-chrome").exists():
+        env.setdefault("REMOTION_BROWSER_EXECUTABLE", "/usr/bin/google-chrome")
+    return env
+
+
+def photos(props: Path, frames: list[int], dest: Path, *, q: str = Q, scale: str = "1", bundle: Path | None = None, cwd: Path | None = None, timeout: int = 6900) -> dict:
+    """Dibuja esos fotogramas, uno por archivo y sin pérdida (tools/tomas.mjs). Devuelve lo que ha tardado cada uno (ms)."""
+    dest.mkdir(parents=True, exist_ok=True); F, runs = sorted(set(frames)), []
+    for f in F:
+        if runs and runs[-1][1] == f - 1:
+            runs[-1][1] = f
+        else:
+            runs.append([f, f])
+    lst = dest / "tramos.json"; lst.write_text(json.dumps(runs), encoding="utf-8")
+    env = {**_chrome(), "TOMAS_Q": q, "TOMAS_SCALE": scale, "TOMAS_FMT": "png", **({"TOMAS_BUNDLE": str(bundle)} if bundle else {})}
+    r = subprocess.run(["node", "tools/tomas.mjs", str(Path(props).resolve()), str(lst.resolve()), str(dest.resolve())], cwd=cwd or RENDER, env=env, capture_output=True, text=True, timeout=timeout)
+    lost = [f for f in F if not (dest / f"{f:06d}.png").exists()]
+    if lost:
+        raise RuntimeError(f"faltan {len(lost)} fotogramas ({lost[:5]}…): {r.stderr[-600:]}")
+    try:
+        return {int(k): v for k, v in json.loads((dest / "tiempos.json").read_text()).items()}
+    except (OSError, ValueError):
+        return {}
+
+
+def bundled(dest: Path, src: Path = RENDER) -> Path:
+    subprocess.run(["node", "tools/bundleOnce.mjs", str(dest.resolve())], cwd=src, env=_chrome(), check=True, stdout=subprocess.DEVNULL, timeout=900)
+    return dest
+
+
+def encode(folder: Path, a: int, b: int, dest: Path) -> None:
+    """De las fotos `a`…`b` a su toma."""
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-start_number", str(a), "-i", str(folder / "%06d.png"), "-frames:v", str(b - a + 1), "-vf", TO_VIDEO, *ENC, "-an", str(dest)], check=True, timeout=1800)
+
+
+def draw(out: Path, keys: list[str], log=None, bundle: Path | None = None) -> dict:
+    """Dibuja y comprime esas tomas en `parts/<toma>.mp4`. De una partida se dibujan además el primer fotograma de su plano y el de justo antes: así sale igual que seguida."""
+    t0 = time.time(); P = {q["key"]: q for q in json.loads((out / "plan.json").read_text(encoding="utf-8"))["pieces"]}; todo = [P[k] for k in keys]; d = out / "parts"; d.mkdir(exist_ok=True); tmp = out / "fotos"; shutil.rmtree(tmp, ignore_errors=True)
+    own = bundle is None; bundle = bundle or bundled(out / "paquete"); F = sorted({f for q in todo for f in [q["seed"], max(q["seed"], q["a"] - 1), *range(q["a"], q["b"] + 1)]})
+    ms = photos(out / "props.json", F, tmp, bundle=bundle); redone = mend(out / "props.json", tmp, todo, bundle, log); spf = {}
+    with ThreadPoolExecutor(2) as ex:
+        list(ex.map(lambda q: encode(tmp, q["a"], q["b"], d / f"{q['key']}.mp4"), todo))
+    for q in todo:
+        L = sorted(ms.get(f, 0) for f in range(q["a"], q["b"] + 1)); spf[q["key"]] = round(L[len(L) // 2] / 1000, 2) if L else 0
+    shutil.rmtree(tmp, ignore_errors=True)
+    if own:
+        shutil.rmtree(bundle, ignore_errors=True)
+    info = {"spf": spf, "redrawn": redone, "seconds": round(time.time() - t0, 1)}; (d / f"tiempos-{keys[0]}.json").write_text(json.dumps(info), encoding="utf-8")
+    if log:
+        log.log("takes_drawn", pieces=len(todo), frames=len(F), seconds=info["seconds"], redrawn=redone)
+    return info
+
+
+def mend(props: Path, folder: Path, todo: list[dict], bundle: Path, log=None) -> list[float]:
+    """Fotogramas mal dibujados (repair.py: uno de cada mil sale con un trozo de pared o de suelo mal puesto): el que es distinto de sus dos vecinos se dibuja otra vez y, si ya no sale igual, se queda el nuevo."""
+    import cv2
+    from . import repair
+    bad: dict[int, dict] = {}
+    try:
+        for q in todo:
+            S = [cv2.resize(cv2.imread(str(folder / f"{f:06d}.png")), (repair.W, repair.H), interpolation=cv2.INTER_AREA) for f in range(q["a"], q["b"] + 1)]
+            bad.update({q["a"] + t: q for t, _ in repair.suspects(S)})
+        if not bad:
+            return []
+        again = folder / "otra"; photos(props, sorted({f for n, q in bad.items() for f in (q["seed"], n - 1, n)}), again, bundle=bundle, timeout=1800); out = []
+        for n in sorted(bad):
+            x, y = folder / f"{n:06d}.png", again / f"{n:06d}.png"
+            if changed(cv2.imread(str(x)), cv2.imread(str(y)), k=0.25) >= repair.AREA // 2:
+                y.replace(x); out.append(round(n / FPS, 2))
+        return out
+    except Exception as exc:   # noqa: BLE001 — repasar nunca deja un vídeo sin hacer
+        if log:
+            log.log("mend_failed", error=f"{type(exc).__name__}: {exc}"[:300])
+        return []
+
+
+# ------------------------------------------------------------------ mirar si cambia
+def changed(x, y, k: float = 1.0) -> int:
+    """Cuántos puntos juntos son distintos entre dos fotos: 0 si se ven iguales. Un borde corrido una fracción de punto no cuenta."""
+    import cv2
+    import numpy as np
+    if k != 1.0:
+        x, y = (cv2.resize(v, None, fx=k, fy=k, interpolation=cv2.INTER_AREA) for v in (x, y))
+    m = cv2.morphologyEx((cv2.absdiff(x, y).max(2) > JUMP).astype(np.uint8), cv2.MORPH_OPEN, np.ones((2, 2), np.uint8)); n, _, st, _ = cv2.connectedComponentsWithStats(m, connectivity=8)
+    return max((int(st[j][4]) for j in range(1, n)), default=0)
+
+
+def samples(q: dict) -> list[int]:
+    n = q["b"] - q["a"] + 1
+    return sorted({*range(0, n, STEP), n - 1})
+
+
+def before(commit: str, tmp: Path) -> Path:
+    """El motor con el que se hizo la vez anterior, empaquetado."""
+    top = Path(subprocess.run(["git", "rev-parse", "--show-toplevel"], cwd=RENDER, capture_output=True, text=True, check=True).stdout.strip()); inside = RENDER.resolve().relative_to(top.resolve()); tree = tmp / "motor_antes"
+    if subprocess.run(["git", "cat-file", "-e", f"{commit}^{{commit}}"], cwd=top, capture_output=True).returncode:
+        subprocess.run(["git", "fetch", "-q", "--depth=1", "origin", commit], cwd=top, check=True, timeout=600)
+    subprocess.run(["git", "worktree", "add", "-q", "--force", "--detach", str(tree), commit], cwd=top, check=True, timeout=600)
+    try:
+        src = tree / inside; (src / "node_modules").symlink_to((RENDER / "node_modules").resolve(), target_is_directory=True); return bundled(tmp / "paquete_antes", src)
+    finally:
+        subprocess.run(["git", "worktree", "remove", "--force", str(tree)], cwd=top, capture_output=True)
+
+
+def look(out: Path, log=None, procs: int | None = None) -> list[dict]:
+    """Resuelve las tomas `look` del plan mirándolas en pequeño con los dos motores. Las que cambian se dibujan; de cada plano que cambia se guarda su antes y ahora (`cambios.jpg`)."""
+    import cv2
+    t0 = time.time(); D = json.loads((out / "plan.json").read_text(encoding="utf-8")); P = D["pieces"]; T = [q for q in P if q["how"] == "look"]; new, old = json.loads((out / "props.json").read_text(encoding="utf-8")), json.loads((out / "antes.json").read_text(encoding="utf-8"))
+    tmp = out / "mirar"; shutil.rmtree(tmp, ignore_errors=True); tmp.mkdir(parents=True); pics = []
+    try:
+        if T:
+            procs = procs or max(1, min(4, (os.cpu_count() or 2))); now, then = bundled(tmp / "paquete"), before(D["old"]["commit"], tmp); half = max(1, procs // 2); G = [T[round(len(T) * j / half):round(len(T) * (j + 1) / half)] for j in range(half)]; G = [g for g in G if g]
+            # de los trozos partidos, también el primer fotograma de su plano: es donde se decide el encuadre
+            jobs = [(out / "props.json", sorted({f for q in g for f in [q["seed"], *(q["a"] + s for s in samples(q))]}), tmp / f"n{j}", now) for j, g in enumerate(G)] + [(out / "antes.json", sorted({f for q in g for f in [q["was"] - (q["a"] - q["seed"]), *(q["was"] + s for s in samples(q))]}), tmp / f"v{j}", then) for j, g in enumerate(G)]
+            with ThreadPoolExecutor(len(jobs)) as ex:
+                list(ex.map(lambda q: photos(q[0], q[1], q[2], q=LOOK_Q, scale="0.3", bundle=q[3], timeout=3000), jobs))
+            for j, g in enumerate(G):
+                for q in g:
+                    worst = (0, 0, None, None)
+                    for s in samples(q):
+                        x, y = cv2.imread(str(tmp / f"v{j}" / f"{q['was'] + s:06d}.png")), cv2.imread(str(tmp / f"n{j}" / f"{q['a'] + s:06d}.png")); c = changed(x, y)
+                        if c > worst[0]:
+                            worst = (c, s, x, y)
+                    q["seen"] = worst[0]; q["how"], q["why"] = ("draw", "se ve distinta") if worst[0] >= SEEN else ("keep", "se ve igual")
+                    if q["how"] == "draw":
+                        pics.append((q, worst))
+    except Exception as exc:   # noqa: BLE001 — si no se puede mirar, se dibuja: tarda más, pero sale bien
+        for q in T:
+            q["how"], q["why"] = "draw", "no se pudo mirar"
+        if log:
+            log.log("look_failed", error=f"{type(exc).__name__}: {exc}"[:400])
+    if pics:
+        sheet(pics, out / "cambios.jpg")
+    takes = {"pieces": [], **(D["old"] or {})}; shutil.rmtree(tmp, ignore_errors=True); machines = int(D.get("machines") or 4); (out / "plan.json").write_text(json.dumps(D, ensure_ascii=False), encoding="utf-8"); (out / "parts.json").write_text(json.dumps(share(P, machines)), encoding="utf-8")
+    if log:
+        log.log("takes_looked", seconds=round(time.time() - t0, 1), looked=len(T), old=takes.get("commit"), **tally(P))
+    return P
+
+
+def sheet(pics: list, dest: Path, most: int = 24) -> None:
+    """Antes y ahora, uno al lado de otro, de lo que más cambia en cada plano."""
+    import cv2
+    import numpy as np
+    best: dict[str, tuple] = {}
+    for q, w in pics:
+        if w[0] > best.get(q["shot"], (None, (0,)))[1][0]:
+            best[q["shot"]] = (q, w)
+    cells = []
+    for q, (c, s, x, y) in sorted(best.values(), key=lambda v: v[0]["a"])[:most]:
+        pair = np.hstack([x, np.full((x.shape[0], 4, 3), 255, np.uint8), y]); bar = np.zeros((26, pair.shape[1], 3), np.uint8); cv2.putText(bar, f"{q['shot']}  {(q['a'] + s) / FPS:.1f}s  antes | ahora", (6, 18), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 255, 255), 1, cv2.LINE_AA); cells.append(np.vstack([bar, pair]))
+    n = 3 if len(cells) > 2 else len(cells); w, h = cells[0].shape[1] + 8, cells[0].shape[0] + 8; img = np.zeros((h * math.ceil(len(cells) / n), w * n, 3), np.uint8)
+    for k, c in enumerate(cells):
+        img[(k // n) * h:(k // n) * h + c.shape[0], (k % n) * w:(k % n) * w + c.shape[1]] = c
+    cv2.imwrite(str(dest), img, [cv2.IMWRITE_JPEG_QUALITY, 86])
+
+
+# ------------------------------------------------------------------ unir
+def frames_in(video: Path) -> int:
+    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-count_packets", "-show_entries", "stream=nb_read_packets", "-of", "csv=p=0", str(video)], capture_output=True, text=True)
+    return int(r.stdout.strip().strip(",") or 0) if r.returncode == 0 else 0
+
+
+def join(out: Path, dest: Path, log=None) -> dict:
+    """Une las tomas en su orden, sin recodificar. La que falte se dibuja aquí: el vídeo sale igual, solo tarda más. Deja en `tomas/` las de este vídeo, para la próxima vez."""
+    t0 = time.time(); D = json.loads((out / "plan.json").read_text(encoding="utf-8")); P, d, ant = D["pieces"], out / "parts", out / "antes"; d.mkdir(exist_ok=True)
+    def file(q: dict) -> Path | None:
+        for f in ([ant / f"{q['from']}.mp4"] if q["how"] == "keep" else []) + [d / f"{q['key']}.mp4"]:
+            if f.exists() and frames_in(f) == q["b"] - q["a"] + 1:
+                return f
+        return None
+    lost = [q["key"] for q in P if file(q) is None]
+    if lost:
+        for q in P:
+            if q["key"] in lost:
+                q["how"] = "draw"
+        (out / "plan.json").write_text(json.dumps(D, ensure_ascii=False), encoding="utf-8"); draw(out, lost, log)
+    store = out / "tomas"; shutil.rmtree(store, ignore_errors=True); store.mkdir()
+    for q in P:
+        f = file(q)
+        if f is None:
+            raise RuntimeError(f"falta la toma {q['key']}")
+        shutil.copy2(f, store / f"{q['key']}.mp4")
+    lst = store / "lista.txt"; lst.write_text("".join(f"file '{q['key']}.mp4'\n" for q in P), encoding="utf-8")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(dest)], check=True, timeout=600); lst.unlink()
+    n, want = frames_in(dest), sum(q["b"] - q["a"] + 1 for q in P)
+    if n != want:
+        raise RuntimeError(f"la unión tiene {n} fotogramas y tenía que tener {want}")
+    spf, redrawn = {}, []
+    for f in d.glob("tiempos-*.json"):
+        i = json.loads(f.read_text(encoding="utf-8")); spf.update(i.get("spf") or {}); redrawn += i.get("redrawn") or []
+    info = {**tally(P), "lost": lost, "seconds": round(time.time() - t0, 1)}
+    takes = {"form": FORM, "engine": D["engine"], "run": os.environ.get("GITHUB_RUN_ID"), "artifact": f"tomas-{out.name}", "pieces": [{"key": q["key"], "a": q["a"], "b": q["b"], "spf": spf.get(q["key"]), "how": q["how"], "why": q.get("why")} for q in P]}
+    if log:
+        log.log("takes_joined", **info)
+    return {"takes": takes, "redrawn": sorted(redrawn), "tally": info, "new": [[q["a"], q["b"]] for q in P if q["how"] == "draw"]}
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description="Qué se dibujaría al rehacer este vídeo"); ap.add_argument("episode"); ap.add_argument("--solo", default=""); ap.add_argument("--mirar", action="store_true", help="resuelve también las que hay que mirar (dibuja en pequeño aquí mismo)"); ap.add_argument("--out", default=None); a = ap.parse_args(argv)
+    from . import run
+    p = Path(a.episode); out = Path(a.out) if a.out else ROOT / "out" / "tomas" / p.stem; run.produce(p.resolve(), out, "auto", False); props = json.loads((out / "props.json").read_text(encoding="utf-8")); P = prepare({"episode_id": p.stem}, props, out, None, a.solo, 16)
+    if a.mirar and any(q["how"] == "look" for q in P):
+        P = look(out)
+    for q in P:
+        print(f"{q['key']:10} {q['a'] / FPS:6.1f}–{(q['b'] + 1) / FPS:5.1f} s  {q['how']:5} {q.get('why', '')}{'  ' + str(q['seen']) if q.get('seen') else ''}")
+    print(json.dumps({k: v for k, v in tally(P).items() if k != 'draw'}, ensure_ascii=False)); return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
