@@ -11,12 +11,12 @@
     {
       "id": "s1",
       "start_s": 0.0,
-      "seconds": 2.93
+      "seconds": 2.97
     },
     {
       "id": "s2",
-      "start_s": 2.93,
-      "seconds": 2.17
+      "start_s": 2.97,
+      "seconds": 2.13
     },
     {
       "id": "s3",
@@ -80,12 +80,20 @@
       "color: quemado % 72 (bien: 0–24) de 21.5 a 23.0 s",
       "color: color 8 (bien: 12–99) de 4.0 a 5.0 s",
       "color: color 4 (bien: 12–99) de 12.0 a 13.5 s",
-      "color: color 3 (bien: 12–99) de 21.5 a 23.0 s"
+      "color: color 3 (bien: 12–99) de 21.5 a 23.0 s",
+      "ensayo: cuerpo de sister#21 dentro de sofa (19 cm) en 26.4 s «So»",
+      "ensayo: cuerpo de brother#17 dentro de sofa (18 cm) en 30.4 s «Then»",
+      "ensayo: cuerpo de nia#17 dentro de sofa (17 cm) en 26.4 s «So»",
+      "ensayo: brazo de hero#18 dentro de sofa (17 cm) en 30.4 s «Then»",
+      "ensayo: a hero, pizza_slice se le mete en el suelo (8 cm) en 29.0 s «So»",
+      "ensayo: a sister el asiento le corta por la cintura (37 cm) en 26.5 s «So»",
+      "ensayo: a brother el asiento le corta por la cintura (32 cm) en 30.5 s «Then»",
+      "ensayo: a nia el asiento le corta por la cintura (25 cm) en 26.5 s «So»"
     ],
     "motion": {
-      "any_moving_pct": 89.5,
-      "local_moving_pct": 88.6,
-      "dead_pct": 10.5,
+      "any_moving_pct": 90.2,
+      "local_moving_pct": 89.6,
+      "dead_pct": 9.8,
       "longest_dead_s": 0.6,
       "moving_area_pct": 12.1,
       "composition_change_s": 2.28,
@@ -94,23 +102,23 @@
     "color": {
       "claridad": 61.1,
       "contraste": 23.1,
-      "negro %": 1.9,
+      "negro %": 2.0,
       "quemado %": 0.9,
       "color": 33.5,
-      "sombra": 17.0
+      "sombra": 17.3
     },
     "duration_s": 34.2,
     "lufs": -14.0,
-    "size_mb": 24.4,
+    "size_mb": 25.2,
     "flashes": [],
     "redrawn": []
   },
   "takes": {
-    "pieces": 24,
-    "draw_s": 3.3,
-    "keep_s": 30.9
+    "pieces": 37,
+    "draw_s": 34.2,
+    "keep_s": 0.0
   },
-  "commit": "1baf134996700228b77e9aa1c5806fb1834c5822",
+  "commit": "41d9a4713d84e0b61646a44fda939380f8dc9f93",
   "audio_sync": {
     "cuts": 10,
     "on_beat_pct": 70.0,
