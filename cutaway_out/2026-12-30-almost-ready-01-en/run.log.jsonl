@@ -1,0 +1,15 @@
+{"ts": "2026-12-29T18:25:42", "event": "episode_valid", "episode": "2026-12-30-almost-ready-01-en", "scenes": 9, "words": 96}
+{"ts": "2026-12-29T18:25:42", "event": "voice_done", "engine": "gemini-3.8-flash-tts", "reused": true}
+{"ts": "2026-12-29T18:25:43", "event": "voice_pauses", "before_s": 50.46, "after_s": 35.14, "removed_s": 15.32, "longest_gap_s": 0.46}
+{"ts": "2026-12-29T18:25:43", "event": "voice_paced", "raw_s": 50.46, "tight_s": 35.14, "tempo": 1.043, "wps": 2.85}
+{"ts": "2026-12-29T18:25:49", "event": "subtitles_forced", "match": 0.99, "words": 96}
+{"ts": "2026-12-29T18:25:49", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-29T18:25:49", "event": "timeline", "method": "forced", "duration_s": 34.67, "cuts": [3.07, 9.3, 11.73, 14.77, 18.03, 20.1, 25.3, 30.2]}
+{"ts": "2026-12-29T18:25:50", "event": "mouth", "shapes": 14, "accents": 32}
+{"ts": "2026-12-29T18:25:50", "event": "comedy_music", "ok": true, "tunes": [[0.0, "ascensor"]], "stings": [[33.916666666666664, "boton"]]}
+{"ts": "2026-12-29T18:25:51", "event": "sfx_done", "cam_sfx": true, "punch_sfx": false}
+{"ts": "2026-12-29T18:39:11", "event": "parts_joined", "parts": 5, "redone": [], "ok": true, "seconds": 1.2}
+{"ts": "2026-12-29T18:41:01", "event": "rehearsal", "seconds": 111.0, "jumps": 0, "bodies": 2, "pops": 0, "still_pct": 18.6}
+{"ts": "2026-12-29T18:42:45", "event": "repair", "checked": 11, "fixed": [], "seconds": 213.9}
+{"ts": "2026-12-29T18:42:52", "event": "mixdown", "master_lufs": -14.0, "clear": {"words": 93, "covered": 3, "worst_db": 2.0, "now_db": 6.8}, "far": [], "echo": ["tile"]}
+{"ts": "2026-12-29T18:44:42", "event": "qa", "passed": true, "problems": [], "warnings": ["color: claridad 87 (bien: 20–84) de 6.5 a 8.5 s", "color: quemado % 63 (bien: 0–24) de 8.5 a 9.5 s", "color: quemado % 48 (bien: 0–24) de 18.0 a 20.0 s", "color: color 11 (bien: 12–99) de 7.0 a 8.5 s", "ensayo: el letrero «MOVIES» se corta por el borde (34 %) en 13.2 s «closed»", "ensayo: el letrero «CLOSED» se corta por el borde (27 %) en 14.0 s «closed»"], "motion": {"any_moving_pct": 90.3, "local_moving_pct": 90.3, "dead_pct": 9.7, "longest_dead_s": 0.77, "moving_area_pct": 11.4, "composition_change_s": 2.47, "hard_cuts": 9}, "color": {"claridad": 65.0, "contraste": 22.8, "negro %": 0.8, "quemado %": 3.6, "color": 30.5, "sombra": 17.0}, "duration_s": 34.67, "lufs": -14.1, "size_mb": 20.6, "flashes": [], "redrawn": []}

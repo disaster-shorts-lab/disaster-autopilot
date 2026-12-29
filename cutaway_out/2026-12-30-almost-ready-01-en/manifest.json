@@ -1,0 +1,102 @@
+{
+  "episode_id": "2026-12-30-almost-ready-01-en",
+  "title": "When Your Girlfriend Says Five Minutes",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.99,
+  "duration_s": 34.67,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 3.07
+    },
+    {
+      "id": "s2",
+      "start_s": 3.07,
+      "seconds": 6.23
+    },
+    {
+      "id": "s3",
+      "start_s": 9.3,
+      "seconds": 2.43
+    },
+    {
+      "id": "s4",
+      "start_s": 11.73,
+      "seconds": 3.03
+    },
+    {
+      "id": "s5",
+      "start_s": 14.77,
+      "seconds": 3.27
+    },
+    {
+      "id": "s6",
+      "start_s": 18.03,
+      "seconds": 2.07
+    },
+    {
+      "id": "s7",
+      "start_s": 20.1,
+      "seconds": 5.2
+    },
+    {
+      "id": "s8",
+      "start_s": 25.3,
+      "seconds": 4.9
+    },
+    {
+      "id": "s9",
+      "start_s": 30.2,
+      "seconds": 4.47
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 2.5,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [
+      "color: claridad 87 (bien: 20–84) de 6.5 a 8.5 s",
+      "color: quemado % 63 (bien: 0–24) de 8.5 a 9.5 s",
+      "color: quemado % 48 (bien: 0–24) de 18.0 a 20.0 s",
+      "color: color 11 (bien: 12–99) de 7.0 a 8.5 s",
+      "ensayo: el letrero «MOVIES» se corta por el borde (34 %) en 13.2 s «closed»",
+      "ensayo: el letrero «CLOSED» se corta por el borde (27 %) en 14.0 s «closed»"
+    ],
+    "motion": {
+      "any_moving_pct": 90.3,
+      "local_moving_pct": 90.3,
+      "dead_pct": 9.7,
+      "longest_dead_s": 0.77,
+      "moving_area_pct": 11.4,
+      "composition_change_s": 2.47,
+      "hard_cuts": 9
+    },
+    "color": {
+      "claridad": 65.0,
+      "contraste": 22.8,
+      "negro %": 0.8,
+      "quemado %": 3.6,
+      "color": 30.5,
+      "sombra": 17.0
+    },
+    "duration_s": 34.67,
+    "lufs": -14.1,
+    "size_mb": 20.6,
+    "flashes": [],
+    "redrawn": []
+  },
+  "commit": "b8d9975b663026a86247c711d9df046d367d3279",
+  "audio_sync": {
+    "cuts": 8,
+    "on_beat_pct": 87.5,
+    "median_offset_ms": 68
+  }
+}
