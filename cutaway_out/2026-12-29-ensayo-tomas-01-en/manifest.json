@@ -86,7 +86,7 @@
       "local_moving_pct": 87.5,
       "dead_pct": 10.9,
       "longest_dead_s": 0.57,
-      "moving_area_pct": 12.3,
+      "moving_area_pct": 12.4,
       "composition_change_s": 2.28,
       "hard_cuts": 11
     },
@@ -94,13 +94,13 @@
       "claridad": 61.0,
       "contraste": 23.3,
       "negro %": 2.2,
-      "quemado %": 1.0,
-      "color": 32.6,
+      "quemado %": 0.9,
+      "color": 32.5,
       "sombra": 16.7
     },
     "duration_s": 34.27,
     "lufs": -14.2,
-    "size_mb": 24.7,
+    "size_mb": 24.8,
     "flashes": [],
     "redrawn": []
   },
@@ -109,7 +109,7 @@
     "draw_s": 2.2,
     "keep_s": 32.1
   },
-  "commit": "2d6c5204c762e313e071689f77691641ee583c0e",
+  "commit": "d21bc9d1c3adddb72eede4ea9b4594e6f948a7c4",
   "audio_sync": {
     "cuts": 10,
     "on_beat_pct": 60.0,
