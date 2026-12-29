@@ -1,0 +1,27 @@
+{
+  "episode_id": "2026-12-31-truck-house-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b33deb6ee76f8b08e073907",
+      "cover_s": 2.5
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b33deb7f825697b225165b7",
+      "cover_s": 2.5
+    },
+    "youtube": {
+      "ok": true,
+      "via": "direct",
+      "post_id": "wx8CRZ45omE",
+      "url": "https://youtube.com/shorts/wx8CRZ45omE",
+      "privacy": "private"
+    }
+  },
+  "due_at": "2026-12-31T17:58:18.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798561460/mayday/episodes/2026-12-31-truck-house-01-en/fd5f50a7b48a587759ca.mp4"
+}
