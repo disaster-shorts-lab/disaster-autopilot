@@ -35,11 +35,15 @@ jobs:
           cache-dependency-path: |
             cutaway/requirements.txt
             cutaway/requirements-align.txt
+      - name: FFmpeg guardado   # aquí se guarda para todas las demás máquinas: lo de main lo ven todas las ramas
+        if: steps.verdes.outputs.cache-hit != 'true'
+        uses: actions/cache@v4
+        with:
+          path: ~/ff
+          key: ffmpeg-noble-v1
       - name: FFmpeg
         if: steps.verdes.outputs.cache-hit != 'true'
-        run: |
-          sudo rm -f /var/lib/man-db/auto-update
-          sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends ffmpeg
+        run: bash scripts/dev/ffmpeg.sh pide
       - name: Caché de paquetes Python instalados
         if: steps.verdes.outputs.cache-hit != 'true'
         id: pycache
@@ -64,7 +68,9 @@ jobs:
         run: npm ci --no-audit --no-fund
       - name: Pruebas del motor
         if: steps.verdes.outputs.cache-hit != 'true'
-        run: pip install -q pytest-xdist && python -m pytest cutaway/tests -q -n 4 -p no:cacheprovider
+        run: |
+          bash scripts/dev/ffmpeg.sh espera
+          pip install -q pytest-xdist && python -m pytest cutaway/tests -q -n 4 -p no:cacheprovider
       - name: Apuntar que con este motor pasan
         if: steps.verdes.outputs.cache-hit != 'true'
         run: mkdir -p /tmp/verdes && date -u > /tmp/verdes/ok

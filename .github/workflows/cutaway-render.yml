@@ -175,7 +175,7 @@ jobs:
     needs: prep
     if: ${{ needs.prep.outputs.parts != '[]' }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    timeout-minutes: 300   # solo corta uno colgado: un vídeo de tres minutos con seis más a la vez toca a tres máquinas
     continue-on-error: true   # un tramo que falla no tumba el vídeo: lo dibuja `render`
     strategy:
       fail-fast: false
@@ -257,7 +257,7 @@ jobs:
     needs: [prep, part]
     if: ${{ !cancelled() && needs.prep.result == 'success' }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 150   # el límite solo corta uno colgado: si faltan tramos, los dibuja aquí
+    timeout-minutes: 340   # el límite solo corta uno colgado: si faltan tramos, los dibuja aquí
     outputs:
       ok: ${{ steps.fin.outputs.ok }}
     env:
