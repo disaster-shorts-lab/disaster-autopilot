@@ -80,20 +80,14 @@
       "color: quemado % 72 (bien: 0–24) de 21.5 a 23.0 s",
       "color: color 8 (bien: 12–99) de 4.0 a 5.0 s",
       "color: color 4 (bien: 12–99) de 12.0 a 13.5 s",
-      "color: color 3 (bien: 12–99) de 21.5 a 23.0 s",
-      "ensayo: cuerpo de sister#21 dentro de sofa (19 cm) en 26.4 s «So»",
-      "ensayo: cuerpo de nia#17 dentro de sofa (17 cm) en 26.4 s «So»",
-      "ensayo: cuerpo de mocker#19 dentro de sofa (16 cm) en 26.4 s «So»",
-      "ensayo: cuerpo de mocker#14 dentro de sofa (15 cm) en 24.6 s «home»",
-      "ensayo: a sister el asiento le corta por la cintura (37 cm) en 26.5 s «So»",
-      "ensayo: a nia el asiento le corta por la cintura (25 cm) en 26.5 s «So»"
+      "color: color 3 (bien: 12–99) de 21.5 a 23.0 s"
     ],
     "motion": {
       "any_moving_pct": 89.5,
       "local_moving_pct": 88.6,
       "dead_pct": 10.5,
       "longest_dead_s": 0.6,
-      "moving_area_pct": 12.2,
+      "moving_area_pct": 12.1,
       "composition_change_s": 2.28,
       "hard_cuts": 11
     },
@@ -113,10 +107,10 @@
   },
   "takes": {
     "pieces": 24,
-    "draw_s": 17.0,
-    "keep_s": 17.2
+    "draw_s": 3.3,
+    "keep_s": 30.9
   },
-  "commit": "f1d008e4dddb7a182f74c6a3c53394c768e94347",
+  "commit": "1baf134996700228b77e9aa1c5806fb1834c5822",
   "audio_sync": {
     "cuts": 10,
     "on_beat_pct": 70.0,

@@ -1,237 +1,27 @@
 {
  "camera": {
-  "frames": 592,
-  "still_pct": 15.8,
-  "longest_still_s": 1.67,
-  "longest_still_at": 862,
+  "frames": 100,
+  "still_pct": 0.0,
+  "longest_still_s": 0.0,
+  "longest_still_at": 0,
   "jumps": [],
   "rolls": [],
   "lens": [],
-  "median_px": 1.6
+  "median_px": 2.09
  },
- "bodies": [
-  {
-   "f": 738,
-   "who": "mocker#14",
-   "pose": "",
-   "part": "cuerpo",
-   "piece": "sofa",
-   "cm": 15.2,
-   "n": 9,
-   "at": [
-    -0.0065,
-    0.1918,
-    -0.5024
-   ],
-   "shape": "Box",
-   "beat": 13,
-   "worst": 756
-  },
-  {
-   "f": 768,
-   "who": "mocker#14",
-   "pose": "",
-   "part": "brazo",
-   "piece": "sofa",
-   "cm": 5.5,
-   "n": 2,
-   "at": [
-    -0.2524,
-    0.5146,
-    -0.4672
-   ],
-   "shape": "Box",
-   "beat": 13,
-   "worst": 768
-  },
-  {
-   "f": 792,
-   "who": "sister#21",
-   "pose": "",
-   "part": "cuerpo",
-   "piece": "sofa",
-   "cm": 18.8,
-   "n": 20,
-   "at": [
-    1.2464,
-    0.2373,
-    -0.7232
-   ],
-   "shape": "Box",
-   "beat": 14,
-   "worst": 906
-  },
-  {
-   "f": 792,
-   "who": "nia#17",
-   "pose": "",
-   "part": "cuerpo",
-   "piece": "sofa",
-   "cm": 16.9,
-   "n": 20,
-   "at": [
-    -1.32,
-    0.2915,
-    -0.7148
-   ],
-   "shape": "Box",
-   "beat": 14,
-   "worst": 870
-  },
-  {
-   "f": 792,
-   "who": "mocker#19",
-   "pose": "",
-   "part": "cuerpo",
-   "piece": "sofa",
-   "cm": 15.7,
-   "n": 20,
-   "at": [
-    -0.0874,
-    0.1974,
-    -0.6934
-   ],
-   "shape": "Box",
-   "beat": 14,
-   "worst": 894
-  },
-  {
-   "f": 792,
-   "who": "hero#18",
-   "pose": "",
-   "part": "brazo",
-   "piece": "sofa",
-   "cm": 14.2,
-   "n": 20,
-   "at": [
-    -0.8921,
-    0.3182,
-    -0.7922
-   ],
-   "shape": "Box",
-   "beat": 14,
-   "worst": 828
-  },
-  {
-   "f": 792,
-   "who": "brother#20",
-   "pose": "",
-   "part": "cuerpo",
-   "piece": "sofa",
-   "cm": 11.8,
-   "n": 20,
-   "at": [
-    0.5545,
-    0.1578,
-    -0.709
-   ],
-   "shape": "Box",
-   "beat": 14,
-   "worst": 810
-  },
-  {
-   "f": 792,
-   "who": "hero#18",
-   "pose": "",
-   "part": "cuerpo",
-   "piece": "sofa",
-   "cm": 9.5,
-   "n": 20,
-   "at": [
-    -0.6432,
-    0.3564,
-    -0.6298
-   ],
-   "shape": "Box",
-   "beat": 14,
-   "worst": 822
-  },
-  {
-   "f": 792,
-   "who": "nia#17",
-   "pose": "",
-   "part": "brazo",
-   "piece": "sofa",
-   "cm": 8.8,
-   "n": 14,
-   "at": [
-    -1.452,
-    0.3645,
-    -0.6228
-   ],
-   "shape": "Box",
-   "beat": 14,
-   "worst": 888
-  },
-  {
-   "f": 792,
-   "who": "brother#20",
-   "pose": "",
-   "part": "brazo",
-   "piece": "sofa",
-   "cm": 5.8,
-   "n": 5,
-   "at": [
-    0.4427,
-    0.5179,
-    -0.736
-   ],
-   "shape": "Box",
-   "beat": 14,
-   "worst": 792
-  }
- ],
+ "bodies": [],
  "faces": [],
  "pops": [],
  "unseen": [],
  "texts": [],
  "veils": [],
  "arms": [],
- "held": [
-  [
-   771,
-   1,
-   "mocker",
-   "pizza_slice",
-   "su cabeza",
-   11.9
-  ],
-  [
-   870,
-   1,
-   "hero",
-   "pizza_slice",
-   "el suelo",
-   4.4
-  ]
- ],
- "sunk": [
-  [
-   795,
-   8,
-   "sister",
-   "sofa sofa",
-   36.9
-  ],
-  [
-   795,
-   8,
-   "nia",
-   "sofa sofa",
-   25.2
-  ]
- ],
+ "held": [],
+ "sunk": [],
  "loose": {
   "air": [],
   "hold": [],
   "flick": []
  },
- "warnings": [
-  "ensayo: cuerpo de sister#21 dentro de sofa (19 cm) en 26.4 s «So»",
-  "ensayo: cuerpo de nia#17 dentro de sofa (17 cm) en 26.4 s «So»",
-  "ensayo: cuerpo de mocker#19 dentro de sofa (16 cm) en 26.4 s «So»",
-  "ensayo: cuerpo de mocker#14 dentro de sofa (15 cm) en 24.6 s «home»",
-  "ensayo: a sister el asiento le corta por la cintura (37 cm) en 26.5 s «So»",
-  "ensayo: a nia el asiento le corta por la cintura (25 cm) en 26.5 s «So»"
- ]
+ "warnings": []
 }
