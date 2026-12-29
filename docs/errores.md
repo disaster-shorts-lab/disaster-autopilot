@@ -516,3 +516,9 @@ vídeo por bueno, repasar la lista entera.
 | 29-12 | Con la gente muy junta, cabezas, sombreros y colas se metían unos en otros (en unos 40 de 926 sitios) | `Layers.ts`, cada uno en su hoja; pruebas `test_dos_que_se_cortan_*`, `test_el_reparto_en_hojas_*` |
 | 29-12 | La silla plegable del doctor «se movía» (cojea dos grados) y por eso no bajaba: él iba hundido 28 cm | `SitFit.squash` solo cuenta como móvil lo que se mueve de verdad; prueba `test_la_silla_que_cojea_tambien_baja` |
 | 29-12 | (De método) Los sitios de Rocco se medían con la familia de Earl, más alta: salían bien y en su vídeo no | Al medir un sitio, `setNarrator` del canal que lo usa |
+| 29-12 | Luis: «no tener que volver a renderizar un vídeo entero solo por 5 segundos». Cualquier retoque dibujaba el vídeo entero, lo comprimía dos veces y tardaba de 25 a 40 min (20 de ellos, comprimir y controlar en una máquina) | Tomas: cada plano guardado y solo se dibuja lo que cambia (`engine/takes.py`, NORMAS §49); pruebas `test_tomas_29dic.py`, `test_retocar_29dic.py` |
+| 29-12 | Al volver a dibujar tres vídeos ya programados desaparecieron sus datos de Buffer (`published.json`): sin ellos no se confirma la salida ni se puede cambiar el vídeo | `push_renders.py` no borra nunca `published.json`; prueba `test_un_render_no_borra_lo_publicado` |
+| 29-12 | Una unión se cayó porque el servidor de Ubuntu iba lento y FFmpeg tardó más de tres minutos en instalarse | FFmpeg guardado en la caché de GitHub y, si no está, se espera a que acabe (`scripts/dev/ffmpeg.sh`) |
+| 29-12 | Dos flores de la maceta del primer término, a la misma distancia, se peleaban y salía un garabato | Cada flor en su capa (`Fore.flower`) |
+| 29-12 | «The wrong chair» (Rocco): sentado en el aire en la sala de reuniones y en la mesa de picar | Los dos sitios llevan su silla (`wcmeeting`, `wcsnacks`); el ensayo avisa de quien está en el aire (`EnsayoAir`) |
+
