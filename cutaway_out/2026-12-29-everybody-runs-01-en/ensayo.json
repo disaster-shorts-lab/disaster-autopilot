@@ -84,7 +84,22 @@
  ],
  "veils": [],
  "arms": [],
+ "held": [],
+ "sunk": [],
+ "loose": {
+  "air": [],
+  "hold": [
+   [
+    2628,
+    "hero",
+    "cereal",
+    0.102
+   ]
+  ],
+  "flick": []
+ },
  "warnings": [
+  "ensayo: a hero no le llega la mano a cereal (10 cm) en 87.6 s «So he»",
   "ensayo: hero#11, con la cara cortada 0.8 s desde 10.5 s «But he's»",
   "ensayo: hero#11, con la cara cortada 0.6 s desde 11.4 s «But he's»",
   "ensayo: el letrero «DONUTS» se corta por el borde (26 %) en 26.6 s «A whole»",
