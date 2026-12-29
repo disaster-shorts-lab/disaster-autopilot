@@ -50,6 +50,7 @@ def test_sin_cambios_no_se_dibuja_nada_y_con_otro_motor_se_mira():
     p = video(); old = before(p)
     assert len(how(T.plan(p, old, "E1"), "keep")) == len(T.pieces(p)) and len(how(T.plan(p, old, "E2"), "look")) == len(T.pieces(p))
     assert how(T.plan(p, None, "E1"), "draw") == how(T.plan(p, old, "E1", "todo"), "draw") == how(T.plan(p, before(p, form="otra"), "E1"), "draw") == [q["key"] for q in T.pieces(p)]   # la primera vez, si se pide o si se guardaron de otra forma
+    old["takes"]["lock"] = "otras"; assert len(how(T.plan(p, old, "E1"), "draw")) == len(T.pieces(p))   # con otras librerías no vale ni mirar
 
 
 def test_cinco_segundos_son_cinco_segundos():

@@ -140,6 +140,11 @@ def engine_key() -> str:
     return "x" + h.hexdigest()[:11]
 
 
+def lock() -> str:
+    """Las librerías con las que se dibuja. Con otras no vale mirar: el motor de entonces se empaquetaría con las de ahora."""
+    f = RENDER / "package-lock.json"; return hashlib.sha256(f.read_bytes()).hexdigest()[:10] if f.exists() else ""
+
+
 def _bgs(s: dict) -> set[str]:
     return {str(b["bg"]) for b in [s["visual"], *(s["visual"].get("beats") or [])] if b.get("bg")}
 
@@ -172,7 +177,7 @@ def wanted(only: str, q: dict, fps: int = FPS) -> bool:
 def plan(props: dict, old: dict | None, engine: str, only: str = "", place: dict | None = None) -> list[dict]:
     """Cada toma con `how`: `draw` (dibujar), `keep` (la de antes, `from`) o `look` (mirar si cambia). `old` = {props, takes} de la vez anterior; `place` = huella de cada sitio (`sites`)."""
     P = pieces(props); fps = int(props.get("fps") or FPS); place = place or {}
-    if not old or only.strip() == "todo" or old["takes"].get("form") != FORM or (old["props"].get("width"), old["props"].get("height"), old["props"].get("fps")) != (props.get("width"), props.get("height"), props.get("fps")):
+    if not old or only.strip() == "todo" or old["takes"].get("form") != FORM or old["takes"].get("lock", lock()) != lock() or (old["props"].get("width"), old["props"].get("height"), old["props"].get("fps")) != (props.get("width"), props.get("height"), props.get("fps")):
         return [{**q, "how": "draw", "why": "entero" if only.strip() == "todo" else "la primera vez" if not old else "hecho de otra forma"} for q in P]
     was = pieces(old["props"]); have = {q["key"] for q in old["takes"]["pieces"]}; key, okey = [scene_key(props, i) for i in range(len(props["scenes"]))], [scene_key(old["props"], i) for i in range(len(old["props"]["scenes"]))]
     ids = {s["id"]: i for i, s in enumerate(old["props"]["scenes"])}; twin = {k: i for i, k in enumerate(okey)}; by = {(q["scene"], q["key"].split(".", 1)[1]): q for q in was}; out = []
@@ -517,7 +522,7 @@ def join(out: Path, dest: Path, log=None) -> dict:
     for f in d.glob("tiempos-*.json"):
         i = json.loads(f.read_text(encoding="utf-8")); spf.update(i.get("spf") or {}); redrawn += i.get("redrawn") or []
     info = {**tally(P), "lost": lost, "seconds": round(time.time() - t0, 1)}
-    takes = {"form": FORM, "engine": D["engine"], "sites": D.get("sites") or {}, "run": os.environ.get("GITHUB_RUN_ID"), "artifact": f"tomas-{out.name}", "pieces": [{"key": q["key"], "a": q["a"], "b": q["b"], "spf": spf.get(q["key"]), "how": q["how"], "why": q.get("why")} for q in P]}
+    takes = {"form": FORM, "lock": lock(), "engine": D["engine"], "sites": D.get("sites") or {}, "run": os.environ.get("GITHUB_RUN_ID"), "artifact": f"tomas-{out.name}", "pieces": [{"key": q["key"], "a": q["a"], "b": q["b"], "spf": spf.get(q["key"]), "how": q["how"], "why": q.get("why")} for q in P]}
     if log:
         log.log("takes_joined", **info)
     return {"takes": takes, "redrawn": sorted(redrawn), "tally": info, "new": [[q["a"], q["b"]] for q in P if q["how"] == "draw"]}
