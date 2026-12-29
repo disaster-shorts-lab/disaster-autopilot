@@ -1,0 +1,27 @@
+{
+  "episode_id": "2026-12-30-ex-catapult-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b333e797cf40506c87780d5",
+      "cover_s": 47.53
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b333e792e0f5d2fa0553445",
+      "cover_s": 47.53
+    },
+    "youtube": {
+      "ok": true,
+      "via": "direct",
+      "post_id": "wcQXvXN4FW8",
+      "url": "https://youtube.com/shorts/wcQXvXN4FW8",
+      "privacy": "private"
+    }
+  },
+  "due_at": "2026-12-30T17:57:36.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798520437/mayday/episodes/2026-12-30-ex-catapult-01-en/2ad6b3af16b8e6e6374c.mp4"
+}
