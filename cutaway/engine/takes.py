@@ -96,15 +96,21 @@ def _shift(x, a: int, fps: int):
     return out
 
 
+def _moves(s: dict | None) -> bool:
+    """Entra con una transición: asoma al final de la escena de antes."""
+    return bool(s) and s["visual"].get("transition") not in (None, "cut")
+
+
 def scene_key(props: dict, i: int) -> str:
-    """Todo lo que puede cambiar cómo se ve la escena `i`: ella, la de antes y la de después (transiciones, etiquetas), la voz de las tres y lo que es de todo el vídeo. De más, no pasa nada: se mira y se aprovecha."""
-    S, fps = props["scenes"], int(props.get("fps") or FPS); near = [S[j] for j in (i - 1, i, i + 1) if 0 <= j < len(S)]
-    a, z = int(near[0]["start"]), int(near[-1]["start"]) + int(near[-1]["frames"]); a0 = int(S[i]["start"])
-    whole = {k: v for k, v in props.items() if k not in ("scenes", "mouth", "voiceLevel", "accents", "total_frames")}
-    voice = [(props.get("mouth") or "")[a:z], [round(v, 2) for v in (props.get("voiceLevel") or [])[a:z]], [_beat(q, a0, fps) for q in props.get("accents") or [] if a <= _at(q) * fps < z]]
-    round_trip = [int(props["total_frames"]) - a0, _shift(S[0], int(S[0]["start"]), fps)] if props.get("loop") and i == len(S) - 1 else None   # en un final en bucle, la última escena acaba enseñando el principio
-    moves = any(s["visual"].get("transition") not in (None, "cut") for s in S[i:i + 2])   # la variante de una transición sale de su número de orden
-    return _digest([whole, [_shift(s, a0, fps) for s in near], voice, i == 0, i == len(S) - 1, i if moves else None, round_trip])
+    """Todo lo que decide cómo se ve la escena `i` (Episode.tsx): ella, su voz y lo que es de todo el vídeo. De la de antes, solo su última etiqueta («DAY 5») y quién acabó hablando; de la siguiente, quién empieza y,
+    si entra con una transición, ella entera (ya asoma, quieta, al final de esta). De más, no pasa nada: se mira y se aprovecha."""
+    S, fps = props["scenes"], int(props.get("fps") or FPS); s, prev, nxt = S[i], S[i - 1] if i else None, S[i + 1] if i + 1 < len(S) else None; a, z = int(s["start"]), int(s["start"]) + int(s["frames"])
+    whole = {k: v for k, v in props.items() if k not in ("scenes", "mouth", "voiceLevel", "accents", "total_frames")}; who = lambda q, k: (q.get("turns") or [{"who": q.get("speaker")}])[k].get("who") if q else None
+    tag = next((b["tag"] for b in reversed(prev["visual"].get("beats") or []) if b.get("tag") is not None), prev["visual"].get("tag")) if prev else None
+    voice = [(props.get("mouth") or "")[a:z], [round(v, 2) for v in (props.get("voiceLevel") or [])[a:z]], [_beat(q, a, fps) for q in props.get("accents") or [] if a <= _at(q) * fps < z]]
+    other = [_shift(S[0], int(S[0]["start"]), fps), int(props["total_frames"]) - a] if props.get("loop") and nxt is None else None   # en un final en bucle, la última escena acaba enseñando el principio
+    first = _shift(q := S[min(len(S) - 1, int(props["teaser"].get("scene") or 0))], int(q["start"]), fps) if i == 0 and isinstance(props.get("teaser"), dict) else None   # y con avance, el vídeo empieza enseñando otra
+    return _digest([whole, _shift(s, a, fps), voice, i == 0, nxt is None, tag, who(prev, -1), who(nxt, 0), i if _moves(s) or _moves(nxt) else None, _shift(nxt, int(nxt["start"]), fps) if _moves(nxt) else None, other, first])
 
 
 def _at(q) -> float:
@@ -187,7 +193,7 @@ def plan(props: dict, old: dict | None, engine: str, only: str = "", place: dict
             out.append({**q, "how": "draw", "why": "pedida" if mine else "nueva o de otro largo"}); continue
         if speech(props, q) != speech(old["props"], o):
             out.append({**q, "how": "draw", "why": "dice otra cosa"}); continue
-        same = key[i] == okey[j] and engine == old["takes"].get("engine") and all(place.get(b) == (old["takes"].get("sites") or {}).get(b) for b in {"luna"}.union(*(_bgs(s) for s in props["scenes"][max(0, i - 1):i + 2])))
+        same = key[i] == okey[j] and engine == old["takes"].get("engine") and all(place.get(b) == (old["takes"].get("sites") or {}).get(b) for b in {"luna"}.union(*(_bgs(s) for s in [props["scenes"][i], *(x for x in props["scenes"][i + 1:i + 2] if _moves(x))])))
         out.append({**q, "from": o["key"], "was": o["a"], "how": "keep" if same or only.strip() else "look", "why": "igual" if same else "no se ha pedido" if only.strip() else "por mirar"})
     if 0 < sum(q["b"] - q["a"] + 1 for q in out if q["how"] == "look") <= LITTLE * fps:   # mirar cuesta una máquina y un par de minutos más de espera: si es poco, se dibuja y ya está
         out = [{k: v for k, v in q.items() if k not in ("from", "was")} | {"how": "draw", "why": "puede haber cambiado"} if q["how"] == "look" else q for q in out]
