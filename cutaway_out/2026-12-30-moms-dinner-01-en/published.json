@@ -1,0 +1,27 @@
+{
+  "episode_id": "2026-12-30-moms-dinner-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b3340b728d8733306e50eaf",
+      "cover_s": 44.67
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b3340b813c76ae0621e0b10",
+      "cover_s": 44.67
+    },
+    "youtube": {
+      "ok": true,
+      "via": "direct",
+      "post_id": "HbV9rsEG6WA",
+      "url": "https://youtube.com/shorts/HbV9rsEG6WA",
+      "privacy": "private"
+    }
+  },
+  "due_at": "2026-12-30T20:28:13.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798521013/mayday/episodes/2026-12-30-moms-dinner-01-en/31a76995b28d0650b7ae.mp4"
+}
