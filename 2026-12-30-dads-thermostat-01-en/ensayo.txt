@@ -1,0 +1,17 @@
+/tmp/f/sheet.jpg
+Revisión: 0 fotogramas · 0 errores · 0 avisos (revisa sheet.jpg: imagen y frase deben cuadrar)
+/tmp/f/hoja.jpg (2304, 1365) 22 de 22 fotogramas
+CÁMARA · 1334 fotogramas · quieta el 7.5 % (lo más largo, 0.87 s en 31.0 s) · se mueve 1.46 px por fotograma
+CUERPOS · 1 contactos
+  3.6 s (120) hero#15 [] cuerpo dentro de sofa (Box) 17.5 cm ×13 en [-0.2188, 0.2786, -0.5101] «It's»
+CARAS · 5
+  8.8 s (265) boss#8 cortada 0.4 s «Forty»
+  9.0 s (270) cashier#9 cortada 0.4 s «Forty»
+  9.3 s (278) boss#8 fuera 0.3 s «Forty»
+  9.4 s (281) cashier#9 fuera 0.6 s «Forty»
+  27.5 s (825) hero#9 cortada 0.7 s «Grandma»
+SALE O ENTRA DE GOLPE · 0
+SE NOMBRA Y NO SE VE · 0
+LETREROS CORTADOS · 2
+  13.8 s (414) «WAFFLES»: 38 % fuera, 0.4 s «runs»
+  14.6 s (438) «HATS»: 32 % fuera, 0.4 s «runs»
