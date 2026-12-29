@@ -59,18 +59,32 @@ def test_cinco_segundos_son_cinco_segundos():
     assert not how(T.plan(p, old, "E2", "s3"), "look")
 
 
-def test_un_gesto_distinto_se_mira_solo_en_su_escena_y_las_de_al_lado():
-    p = video(); n = copy.deepcopy(p); n["scenes"][0]["visual"]["beats"][1]["graphic"] = [{"type": "mascot", "mood": "angry"}]; P = T.plan(n, before(p), "E1")
+def test_un_gesto_distinto_se_mira_solo_en_su_escena_y_las_de_al_lado(monkeypatch):
+    monkeypatch.setattr(T, "LITTLE", 0); p = video(); n = copy.deepcopy(p); n["scenes"][0]["visual"]["beats"][1]["graphic"] = [{"type": "mascot", "mood": "angry"}]; P = T.plan(n, before(p), "E1")
     assert {q.split(".")[0] for q in how(P, "look")} == {"s1", "s2"} and not how(P, "draw") and {q.split(".")[0] for q in how(P, "keep")} == {"s3", "s4"}
 
 
-def test_si_una_escena_se_alarga_las_de_detras_se_aprovechan_corridas():
-    p = video(); P = T.plan(longer(p, 0, 10), before(p), "E1"); assert {q["shot"] for q in P if q["how"] == "draw"} == {"s1.3"}
+def test_poco_se_dibuja_y_mucho_se_mira():
+    """Mirar es una máquina más y un par de minutos de espera: diez segundos se dibujan directamente; medio minuto, no."""
+    p = video(); n = copy.deepcopy(p); n["scenes"][0]["visual"]["beats"][1]["graphic"] = [{"type": "mascot"}]; P = T.plan(n, before(p), "E1")
+    assert {q.split(".")[0] for q in how(P, "draw")} == {"s1", "s2"} and not how(P, "look") and all("from" not in q for q in P if q["how"] == "draw") and len(how(T.plan(p, before(p), "E2"), "look")) == len(T.pieces(p))
+
+
+def test_los_sitios_de_otro_video_no_obligan_a_mirar_este(monkeypatch):
+    """`kit_places.json` lleva los sitios de todos los vídeos y crece cada día: solo cuentan los de este y, de sus hermanos, lo que comparten."""
+    monkeypatch.setattr(T, "LITTLE", 0); L = [{"name": n, "desc": n, "wall": "w", "props": [["sofa", 0, 0]]} for n in ("a0", "b0", "c0", "a1", "b1", "c1", "a2", "b2", "c2", "a3", "b3", "c3")]; p = video(); S = T.sites(p, L); old = before(p); old["takes"]["sites"] = S
+    assert len(S) == 12 and T.sites(p, [*L, {"name": "zz", "wall": "w", "props": []}]) == S and len(how(T.plan(p, old, "E1", place=S), "keep")) == len(T.pieces(p))
+    M = copy.deepcopy(L); M[7]["props"][0][1] = 1.5; N = T.sites(p, M); assert [k for k in S if S[k] != N[k]] == ["toon_b2"] and {q.split(".")[0] for q in how(T.plan(p, old, "E1", place=N), "look")} == {"s2", "s3", "s4"}   # el sofá de un sitio, movido
+    assert [k for k, v in T.sites(p, [*L, {"name": "a0bis", "wall": "w", "props": []}]).items() if v != S[k]] == ["toon_a0"]   # un hermano (la misma habitación en otro plano) sí cuenta
+
+
+def test_si_una_escena_se_alarga_las_de_detras_se_aprovechan_corridas(monkeypatch):
+    monkeypatch.setattr(T, "LITTLE", 0); p = video(); P = T.plan(longer(p, 0, 10), before(p), "E1"); assert {q["shot"] for q in P if q["how"] == "draw"} == {"s1.3"}
     last = P[-1]; assert last["how"] == "keep" and last["was"] == last["a"] - 10 and last["from"] == last["key"]
 
 
-def test_si_dice_otra_cosa_se_dibuja_sin_mirar():
-    p = video(); n = copy.deepcopy(p); n["mouth"] = p["mouth"][:320] + "a" + p["mouth"][321:]; P = T.plan(n, before(p), "E1")
+def test_si_dice_otra_cosa_se_dibuja_sin_mirar(monkeypatch):
+    monkeypatch.setattr(T, "LITTLE", 0); p = video(); n = copy.deepcopy(p); n["mouth"] = p["mouth"][:320] + "a" + p["mouth"][321:]; P = T.plan(n, before(p), "E1")
     assert how(P, "draw") == ["s3.1"]
     n = copy.deepcopy(p); n["scenes"][2]["words"][0]["w"] = "yo"; assert how(T.plan(n, before(p), "E2"), "draw") == ["s3.1", "s3.2-1"]   # la palabra está en pantalla durante los dos
 
@@ -83,7 +97,20 @@ def test_el_reparto_no_deja_a_una_maquina_con_todo_ni_enciende_de_mas():
     assert T.share([{**q, "how": "look"} for q in P], 8)   # si al final no se puede mirar, se dibuja
 
 
-def test_final_en_bucle_solo_ata_la_ultima_escena():
+def test_cada_maquina_dibuja_con_varios_chrome_y_ninguno_empieza_a_ciegas(tmp_path, monkeypatch):
+    """Cuatro a la vez, cada uno su tramo seguido; a cada uno se le dicen los planos, para que dibuje antes el primer fotograma y el de justo antes del suyo."""
+    todo = [{"key": "a", "a": 100, "b": 159, "seed": 40}, {"key": "b", "a": 300, "b": 339, "seed": 300}]; L = T.lanes(todo, 4)
+    assert [len(v) for v in L] == [25] * 4 and [f for v in L for f in v] == [*range(100, 160), *range(300, 340)] and len(T.lanes(todo[1:], 4)) == 3 and len(T.lanes([{"a": 0, "b": 5}], 4)) == 1
+    seen = []; (tmp_path / "plan.json").write_text(json.dumps({"pieces": todo})); (tmp_path / "props.json").write_text("{}"); monkeypatch.setattr(T, "encode", lambda d, a, b, dest: dest.write_text(str(sorted(int(f.stem) for f in d.glob("*.png") if a <= int(f.stem) <= b)))); monkeypatch.setattr(T, "mend", lambda *a: [])
+    def photos(props, frames, dest, *, bundle=None, shots_=None, **k):
+        dest.mkdir(parents=True); seen.append((frames, shots_)); [(dest / f"{f:06d}.png").write_text("") for f in [40, *frames]]; return {f: 4000 for f in frames}
+    monkeypatch.setattr(T, "photos", photos); info = T.draw(tmp_path, ["a", "b"], bundle=tmp_path, procs=4)
+    assert len(seen) == 4 and seen[0][1] == [[40, 159], [300, 339]] and (tmp_path / "parts" / "a.mp4").read_text() == str(list(range(100, 160))) and info["spf"] == {"a": 1.0, "b": 1.0} and info["chromes"] == 4
+    js = (T.RENDER / "tools" / "tomas.mjs").read_text(encoding="utf-8"); assert "out.add(s[0]); out.add(f - 1)" in js and "runs(due())" in js
+
+
+def test_final_en_bucle_solo_ata_la_ultima_escena(monkeypatch):
+    monkeypatch.setattr(T, "LITTLE", 0)
     p = {**video(), "loop": True}; P = T.plan(longer(p, 1, 10), before(p), "E1"); assert {q["shot"].split(".")[0] for q in how_(P, "keep")} >= {"s4"}
     n = copy.deepcopy(p); n["scenes"][0]["visual"]["beats"][0]["tag"] = "DAY 1"; P = T.plan(n, before(p), "E1"); assert {q["shot"].split(".")[0] for q in how_(P, "look")} == {"s1", "s2", "s4"}   # el final enseña el principio
 

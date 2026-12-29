@@ -82,7 +82,14 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ inputs.sha }}
+      - name: ¿Ya pasaron con este mismo motor?
+        id: verdes   # 29-12-2026: cada vídeo repetía las pruebas enteras (25 min y una máquina) aunque el motor fuera el mismo que el del anterior. La marca lleva la huella del motor: si cambia una línea, se pasan otra vez
+        uses: actions/cache/restore@v4
+        with:
+          path: /tmp/verdes
+          key: verdes-${{ hashFiles('cutaway/**', 'publisher/**', 'scripts/**', 'channel.json') }}
       - uses: actions/setup-python@v5
+        if: steps.verdes.outputs.cache-hit != 'true'
         with:
           python-version: "3.12"
           cache: pip
@@ -90,30 +97,43 @@ jobs:
             cutaway/requirements.txt
             cutaway/requirements-align.txt
       - name: FFmpeg
+        if: steps.verdes.outputs.cache-hit != 'true'
         run: |
           sudo rm -f /var/lib/man-db/auto-update
           sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends ffmpeg
       - name: Caché de paquetes Python instalados
+        if: steps.verdes.outputs.cache-hit != 'true'
         id: pycache
         uses: actions/cache@v4
         with:
           path: ${{ env.pythonLocation }}
           key: pyenv-${{ runner.os }}-${{ env.pythonLocation }}-${{ hashFiles('cutaway/requirements.txt', 'cutaway/requirements-align.txt') }}
       - name: Dependencias Python
-        if: steps.pycache.outputs.cache-hit != 'true'
+        if: steps.verdes.outputs.cache-hit != 'true' && steps.pycache.outputs.cache-hit != 'true'
         run: |
           pip install -r cutaway/requirements.txt
           pip install -r cutaway/requirements-align.txt || echo "::warning::sin alineación forzada"
       - uses: actions/setup-node@v4
+        if: steps.verdes.outputs.cache-hit != 'true'
         with:
           node-version: "20"
           cache: npm
           cache-dependency-path: cutaway/render/package-lock.json
       - name: Dependencias del render
+        if: steps.verdes.outputs.cache-hit != 'true'
         working-directory: cutaway/render
         run: npm ci --no-audit --no-fund
       - name: Pruebas del motor
-        run: python -m pytest cutaway/tests -q
+        if: steps.verdes.outputs.cache-hit != 'true'
+        run: pip install -q pytest-xdist && python -m pytest cutaway/tests -q -n 4 -p no:cacheprovider   # en los cuatro núcleos (29-12-2026): de 25 min a unos 8
+      - name: Apuntar que con este motor pasan
+        if: steps.verdes.outputs.cache-hit != 'true'
+        run: mkdir -p /tmp/verdes && date -u > /tmp/verdes/ok
+      - uses: actions/cache/save@v4
+        if: steps.verdes.outputs.cache-hit != 'true'
+        with:
+          path: /tmp/verdes
+          key: ${{ steps.verdes.outputs.cache-primary-key }}
       - name: Aviso si las pruebas fallan (no se publica)
         if: failure()
         env:

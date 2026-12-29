@@ -35,6 +35,7 @@ FPS = 30
 Q = "1.5"          # se dibuja a vez y media de lo que se ve y se reduce: las líneas salen lisas en vez de a escalones (medido: 1,86 veces el tiempo de cada fotograma)
 PIECE, SHORT = 60, 12   # una toma, como mucho dos segundos; un plano de menos de 12 fotogramas va con el de antes
 KEEP_DAYS = 30     # lo que duran guardadas las tomas en GitHub
+LITTLE = 15        # segundos: por debajo de esto no se mira si cambia, se dibuja
 
 BT709 = ["-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv"]
 # Del dibujo sin pérdida al vídeo final de una sola vez. Antes: foto JPEG → vídeo intermedio → vídeo final (dos compresiones y dos reducciones de color).
@@ -121,15 +122,37 @@ def speech(props: dict, q: dict) -> str:
     return _digest([(props.get("mouth") or "")[max(0, a - 1):b + 1], [round(v, 2) for v in (props.get("voiceLevel") or [])[a:b + 1]], W, T, s.get("speaker"), s.get("buzz"), [_beat(x, a, fps) for x in props.get("accents") or [] if a - 6 <= _at(x) * fps <= b + 6]])
 
 
+DRAWS = ("src", "public", "package-lock.json", "remotion.config.ts")   # lo que decide cómo se ve un fotograma
+PLACES = RENDER / "src" / "kit_places.json"
+
+
 def engine_key() -> str:
-    """Huella de todo lo que dibuja (git ya la tiene hecha); con cambios sin guardar, la de los archivos."""
-    r = subprocess.run(["git", "rev-parse", "HEAD:./"], cwd=RENDER, capture_output=True, text=True); d = subprocess.run(["git", "status", "--porcelain", "--", "src", "package-lock.json", "public"], cwd=RENDER, capture_output=True, text=True)
-    if r.returncode == 0 and d.returncode == 0 and not d.stdout.strip():
-        return r.stdout.strip()[:12]
+    """Huella del código que dibuja, sin los sitios (`kit_places.json` cambia con cada vídeo nuevo y lleva los de todos: los de este van aparte, `sites`)."""
+    r = subprocess.run(["git", "ls-tree", "-r", "HEAD", "--", *DRAWS], cwd=RENDER, capture_output=True, text=True); d = subprocess.run(["git", "status", "--porcelain", "--", *DRAWS], cwd=RENDER, capture_output=True, text=True)
+    own = lambda L: [q for q in L if q.strip() and PLACES.name not in q]
+    if r.returncode == 0 and d.returncode == 0 and r.stdout.strip() and not own(d.stdout.splitlines()):
+        return hashlib.sha256("\n".join(own(r.stdout.splitlines())).encode()).hexdigest()[:12]
     h = hashlib.sha256()
-    for f in sorted(p for p in (RENDER / "src").rglob("*") if p.is_file()):
+    for f in sorted(q for n in DRAWS for q in ([RENDER / n] if (RENDER / n).is_file() else (RENDER / n).rglob("*")) if q.is_file() and q != PLACES):
         h.update(f.relative_to(RENDER).as_posix().encode()); h.update(f.read_bytes())
     return "x" + h.hexdigest()[:11]
+
+
+def _bgs(s: dict) -> set[str]:
+    return {str(b["bg"]) for b in [s["visual"], *(s["visual"].get("beats") or [])] if b.get("bg")}
+
+
+def sites(props: dict, places: list[dict] | None = None) -> dict[str, str]:
+    """La huella de cada sitio del vídeo: él entero y, de sus hermanos (la misma historia: mismas dos primeras letras y cerca en la lista), lo que comparten (Same.ts, WallLife.ts)."""
+    try:
+        L = places if places is not None else json.loads(PLACES.read_text(encoding="utf-8"))["places"]
+    except (OSError, ValueError, KeyError):
+        return {}
+    at = {f"toon_{q['name']}": i for i, q in enumerate(L)}; out = {}
+    for bg in sorted({b for s in props["scenes"] for b in _bgs(s)} & set(at)):
+        i = at[bg]; kin = [[*(q.get(k) for k in ("name", "desc", "indoor", "wall", "floor", "ground", "sky", "windows")), [str(x[0]) for x in q.get("props") or [] if isinstance(x, list) and x]] for q in L[max(0, i - 80):i + 81] if q["name"][:2] == L[i]["name"][:2]]
+        out[bg] = _digest([L[i], kin])
+    return out
 
 
 # ------------------------------------------------------------------ qué se dibuja
@@ -142,9 +165,9 @@ def wanted(only: str, q: dict, fps: int = FPS) -> bool:
     return False
 
 
-def plan(props: dict, old: dict | None, engine: str, only: str = "") -> list[dict]:
-    """Cada toma con `how`: `draw` (dibujar), `keep` (la de antes, `from`) o `look` (mirar si cambia). `old` = {props, takes} de la vez anterior."""
-    P = pieces(props); fps = int(props.get("fps") or FPS)
+def plan(props: dict, old: dict | None, engine: str, only: str = "", place: dict | None = None) -> list[dict]:
+    """Cada toma con `how`: `draw` (dibujar), `keep` (la de antes, `from`) o `look` (mirar si cambia). `old` = {props, takes} de la vez anterior; `place` = huella de cada sitio (`sites`)."""
+    P = pieces(props); fps = int(props.get("fps") or FPS); place = place or {}
     if not old or only.strip() == "todo" or old["takes"].get("form") != FORM or (old["props"].get("width"), old["props"].get("height"), old["props"].get("fps")) != (props.get("width"), props.get("height"), props.get("fps")):
         return [{**q, "how": "draw", "why": "entero" if only.strip() == "todo" else "la primera vez" if not old else "hecho de otra forma"} for q in P]
     was = pieces(old["props"]); have = {q["key"] for q in old["takes"]["pieces"]}; key, okey = [scene_key(props, i) for i in range(len(props["scenes"]))], [scene_key(old["props"], i) for i in range(len(old["props"]["scenes"]))]
@@ -155,12 +178,14 @@ def plan(props: dict, old: dict | None, engine: str, only: str = "") -> list[dic
             out.append({**q, "how": "draw", "why": "pedida" if mine else "nueva o de otro largo"}); continue
         if speech(props, q) != speech(old["props"], o):
             out.append({**q, "how": "draw", "why": "dice otra cosa"}); continue
-        same = key[i] == okey[j] and engine == old["takes"].get("engine")
+        same = key[i] == okey[j] and engine == old["takes"].get("engine") and all(place.get(b) == (old["takes"].get("sites") or {}).get(b) for s in props["scenes"][max(0, i - 1):i + 2] for b in _bgs(s))
         out.append({**q, "from": o["key"], "was": o["a"], "how": "keep" if same or only.strip() else "look", "why": "igual" if same else "no se ha pedido" if only.strip() else "por mirar"})
+    if 0 < sum(q["b"] - q["a"] + 1 for q in out if q["how"] == "look") <= LITTLE * fps:   # mirar cuesta una máquina y un par de minutos más de espera: si es poco, se dibuja y ya está
+        out = [{k: v for k, v in q.items() if k not in ("from", "was")} | {"how": "draw", "why": "puede haber cambiado"} if q["how"] == "look" else q for q in out]
     return out
 
 
-def share(P: list[dict], machines: int, spf: dict | None = None, usual: float = 4.5, start: float = 7.0, least: float = 150.0) -> list[list[str]]:
+def share(P: list[dict], machines: int, spf: dict | None = None, usual: float = 2.8, start: float = 5.0, least: float = 100.0) -> list[list[str]]:
     """Reparte las tomas que hay que dibujar: cada una a la máquina que menos trabajo lleva, de la más larga a la más corta. Con poco trabajo, pocas máquinas (preparar una cuesta más de un minuto). Lo que está por mirar cuenta como trabajo: si no se pudiera mirar, se dibuja."""
     todo = [q for q in P if q["how"] != "keep"]; cost = {q["key"]: start + (q["b"] - q["a"] + 1) * (spf or {}).get(q["key"], usual) for q in todo}
     n = max(1, min(machines, math.ceil(sum(cost.values()) / least), len(todo))); L: list[tuple[float, list[dict]]] = [(0.0, []) for _ in range(n)] if todo else []
@@ -202,13 +227,13 @@ def previous(ep_id: str, log=None) -> dict | None:
 
 def prepare(ep: dict, props: dict, out: Path, log=None, only: str = "", machines: int = 4) -> list[dict]:
     """Al final de `prep`: decide y deja `plan.json` y `parts.json` (las tomas de cada máquina)."""
-    old = previous(ep["episode_id"], log) if props.get("total_frames") else None; engine = engine_key(); P = plan(props, old, engine, only)
+    old = previous(ep["episode_id"], log) if props.get("total_frames") else None; engine = engine_key(); P = plan(props, old, engine, only, sites(props))
     _write(out, P, props, old, engine, machines, log); return P
 
 
 def _write(out: Path, P: list[dict], props: dict, old: dict | None, engine: str, machines: int, log=None) -> None:
     spf = {q["key"]: q["spf"] for q in ((old or {}).get("takes") or {}).get("pieces", []) if q.get("spf")}
-    (out / "plan.json").write_text(json.dumps({"form": FORM, "engine": engine, "machines": machines, "pieces": P, "old": {k: (old or {}).get("takes", {}).get(k) for k in ("run", "artifact", "commit", "engine")} if old else None}, ensure_ascii=False), encoding="utf-8")
+    (out / "plan.json").write_text(json.dumps({"form": FORM, "engine": engine, "sites": sites(props), "machines": machines, "pieces": P, "old": {k: (old or {}).get("takes", {}).get(k) for k in ("run", "artifact", "commit", "engine")} if old else None}, ensure_ascii=False), encoding="utf-8")
     if old:
         (out / "antes.json").write_text(json.dumps(old["props"], ensure_ascii=False), encoding="utf-8")
     (out / "parts.json").write_text(json.dumps(share(P, machines, spf)), encoding="utf-8")
@@ -244,15 +269,15 @@ def _chrome() -> dict:
     return env
 
 
-def photos(props: Path, frames: list[int], dest: Path, *, q: str = Q, scale: str = "1", bundle: Path | None = None, cwd: Path | None = None, timeout: int = 6900) -> dict:
-    """Dibuja esos fotogramas, uno por archivo y sin pérdida (tools/tomas.mjs). Devuelve lo que ha tardado cada uno (ms)."""
+def photos(props: Path, frames: list[int], dest: Path, *, q: str = Q, scale: str = "1", bundle: Path | None = None, cwd: Path | None = None, timeout: int = 6900, shots_: list | None = None) -> dict:
+    """Dibuja esos fotogramas, uno por archivo y sin pérdida (tools/tomas.mjs). Devuelve lo que ha tardado cada uno (ms). `shots_` = los planos ([primero, último]): si empieza a mitad de uno, dibuja antes lo que haga falta."""
     dest.mkdir(parents=True, exist_ok=True); F, runs = sorted(set(frames)), []
     for f in F:
         if runs and runs[-1][1] == f - 1:
             runs[-1][1] = f
         else:
             runs.append([f, f])
-    lst = dest / "tramos.json"; lst.write_text(json.dumps(runs), encoding="utf-8")
+    lst = dest / "tramos.json"; lst.write_text(json.dumps({"tramos": runs, "planos": shots_} if shots_ else runs), encoding="utf-8")
     env = {**_chrome(), "TOMAS_Q": q, "TOMAS_SCALE": scale, "TOMAS_FMT": "png", **({"TOMAS_BUNDLE": str(bundle)} if bundle else {})}
     r = subprocess.run(["node", "tools/tomas.mjs", str(Path(props).resolve()), str(lst.resolve()), str(dest.resolve())], cwd=cwd or RENDER, env=env, capture_output=True, text=True, timeout=timeout)
     lost = [f for f in F if not (dest / f"{f:06d}.png").exists()]
@@ -274,21 +299,34 @@ def encode(folder: Path, a: int, b: int, dest: Path) -> None:
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-start_number", str(a), "-i", str(folder / "%06d.png"), "-frames:v", str(b - a + 1), "-vf", TO_VIDEO, *ENC, "-an", str(dest)], check=True, timeout=1800)
 
 
-def draw(out: Path, keys: list[str], log=None, bundle: Path | None = None) -> dict:
-    """Dibuja y comprime esas tomas en `parts/<toma>.mp4`. De una partida se dibujan además el primer fotograma de su plano y el de justo antes: así sale igual que seguida."""
+def lanes(todo: list[dict], n: int, least: int = 12) -> list[list[int]]:
+    """Los fotogramas de esas tomas en `n` montones seguidos y del mismo largo: cada uno lo dibuja un Chrome."""
+    F = [f for q in todo for f in range(q["a"], q["b"] + 1)]; n = max(1, min(n, len(F) // least))
+    return [F[round(len(F) * j / n):round(len(F) * (j + 1) / n)] for j in range(n)]
+
+
+def draw(out: Path, keys: list[str], log=None, bundle: Path | None = None, procs: int | None = None) -> dict:
+    """Dibuja y comprime esas tomas en `parts/<toma>.mp4`, con varios Chrome a la vez (uno por núcleo, hasta cuatro; varias pestañas en el mismo rompen el WebGL por software). El que empieza a mitad de un plano
+    dibuja antes su primer fotograma y el de justo antes: así sale igual que seguido."""
     t0 = time.time(); P = {q["key"]: q for q in json.loads((out / "plan.json").read_text(encoding="utf-8"))["pieces"]}; todo = [P[k] for k in keys]; d = out / "parts"; d.mkdir(exist_ok=True); tmp = out / "fotos"; shutil.rmtree(tmp, ignore_errors=True)
-    own = bundle is None; bundle = bundle or bundled(out / "paquete"); F = sorted({f for q in todo for f in [q["seed"], max(q["seed"], q["a"] - 1), *range(q["a"], q["b"] + 1)]})
-    ms = photos(out / "props.json", F, tmp, bundle=bundle); redone = mend(out / "props.json", tmp, todo, bundle, log); spf = {}
+    own = bundle is None; bundle = bundle or bundled(out / "paquete"); L = lanes(todo, procs or int(os.environ.get("CUTAWAY_PROCS") or min(4, os.cpu_count() or 1))); S = [list(v) for v in sorted({(q["seed"], q["b"]) for q in todo})]; ms: dict[int, int] = {}
+    with ThreadPoolExecutor(len(L)) as ex:
+        for F, t in zip(L, ex.map(lambda v: photos(out / "props.json", v[1], tmp / f"h{v[0]}", bundle=bundle, shots_=S), enumerate(L))):
+            ms.update({f: t.get(f, 0) for f in F})
+    for j, F in enumerate(L):
+        for f in F:
+            (tmp / f"h{j}" / f"{f:06d}.png").replace(tmp / f"{f:06d}.png")
+    drawn = time.time() - t0; redone = mend(out / "props.json", tmp, todo, bundle, log); spf = {}
     with ThreadPoolExecutor(2) as ex:
         list(ex.map(lambda q: encode(tmp, q["a"], q["b"], d / f"{q['key']}.mp4"), todo))
     for q in todo:
-        L = sorted(ms.get(f, 0) for f in range(q["a"], q["b"] + 1)); spf[q["key"]] = round(L[len(L) // 2] / 1000, 2) if L else 0
+        v = sorted(ms.get(f, 0) for f in range(q["a"], q["b"] + 1)); spf[q["key"]] = round(v[len(v) // 2] / 1000 / len(L), 2) if v else 0   # lo que le cuesta a la máquina entera
     shutil.rmtree(tmp, ignore_errors=True)
     if own:
         shutil.rmtree(bundle, ignore_errors=True)
-    info = {"spf": spf, "redrawn": redone, "seconds": round(time.time() - t0, 1)}; (d / f"tiempos-{keys[0]}.json").write_text(json.dumps(info), encoding="utf-8")
+    info = {"spf": spf, "redrawn": redone, "seconds": round(time.time() - t0, 1), "drawing": round(drawn, 1), "chromes": len(L)}; (d / f"tiempos-{keys[0]}.json").write_text(json.dumps(info), encoding="utf-8")
     if log:
-        log.log("takes_drawn", pieces=len(todo), frames=len(F), seconds=info["seconds"], redrawn=redone)
+        log.log("takes_drawn", pieces=len(todo), frames=sum(map(len, L)), chromes=len(L), drawing=info["drawing"], seconds=info["seconds"], redrawn=redone)
     return info
 
 
@@ -430,7 +468,7 @@ def join(out: Path, dest: Path, log=None) -> dict:
     for f in d.glob("tiempos-*.json"):
         i = json.loads(f.read_text(encoding="utf-8")); spf.update(i.get("spf") or {}); redrawn += i.get("redrawn") or []
     info = {**tally(P), "lost": lost, "seconds": round(time.time() - t0, 1)}
-    takes = {"form": FORM, "engine": D["engine"], "run": os.environ.get("GITHUB_RUN_ID"), "artifact": f"tomas-{out.name}", "pieces": [{"key": q["key"], "a": q["a"], "b": q["b"], "spf": spf.get(q["key"]), "how": q["how"], "why": q.get("why")} for q in P]}
+    takes = {"form": FORM, "engine": D["engine"], "sites": D.get("sites") or {}, "run": os.environ.get("GITHUB_RUN_ID"), "artifact": f"tomas-{out.name}", "pieces": [{"key": q["key"], "a": q["a"], "b": q["b"], "spf": spf.get(q["key"]), "how": q["how"], "why": q.get("why")} for q in P]}
     if log:
         log.log("takes_joined", **info)
     return {"takes": takes, "redrawn": sorted(redrawn), "tally": info, "new": [[q["a"], q["b"]] for q in P if q["how"] == "draw"]}

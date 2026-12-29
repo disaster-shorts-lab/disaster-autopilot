@@ -87,10 +87,8 @@ jobs:
             cutaway/requirements.txt
             cutaway/requirements-align.txt
 
-      - name: FFmpeg
-        run: |
-          sudo rm -f /var/lib/man-db/auto-update
-          sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends ffmpeg
+      - name: FFmpeg (se instala mientras se prepara lo demás; scripts/dev/ffmpeg.sh)
+        run: bash scripts/dev/ffmpeg.sh pide
 
       - name: Caché de paquetes Python instalados (11-12-2026, la instalación tardaba ~47 s en cada render)
         id: pycache
@@ -129,7 +127,9 @@ jobs:
 
       - name: Pruebas del motor
         if: inputs.tests != false
-        run: python -m pytest cutaway/tests -q
+        run: |
+          bash scripts/dev/ffmpeg.sh espera
+          pip install -q pytest-xdist && python -m pytest cutaway/tests -q -n 4
 
       - name: Episodio a renderizar
         id: pick
@@ -144,6 +144,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           CUTAWAY_SOLO: ${{ inputs.solo }}
         run: |
+          bash scripts/dev/ffmpeg.sh espera
           D="/tmp/pub/${{ steps.pick.outputs.id }}"; mkdir -p "$D"
           export CUTAWAY_MACHINES="$(python -m cutaway.engine.machines 2>/dev/null || echo 4)"   # 28-12-2026: un vídeo solo, hasta 16; varios a la vez se las reparten (GitHub da unas 20)
           echo "máquinas para dibujar: $CUTAWAY_MACHINES" | tee -a "$GITHUB_STEP_SUMMARY"
@@ -182,10 +183,8 @@ jobs:
             cutaway/requirements.txt
             cutaway/requirements-align.txt
 
-      - name: FFmpeg
-        run: |
-          sudo rm -f /var/lib/man-db/auto-update
-          sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends ffmpeg
+      - name: FFmpeg (se instala mientras se prepara lo demás; scripts/dev/ffmpeg.sh)
+        run: bash scripts/dev/ffmpeg.sh pide
 
       - name: Caché de paquetes Python instalados (11-12-2026, la instalación tardaba ~47 s en cada render)
         id: pycache
@@ -258,10 +257,8 @@ jobs:
             cutaway/requirements.txt
             cutaway/requirements-align.txt
 
-      - name: FFmpeg
-        run: |
-          sudo rm -f /var/lib/man-db/auto-update
-          sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends ffmpeg
+      - name: FFmpeg (se instala mientras se prepara lo demás; scripts/dev/ffmpeg.sh)
+        run: bash scripts/dev/ffmpeg.sh pide
 
       - name: Caché de paquetes Python instalados (11-12-2026, la instalación tardaba ~47 s en cada render)
         id: pycache
@@ -300,10 +297,9 @@ jobs:
           path: /tmp/pub
 
       - name: Dibujar sus planos
-        env:
-          CUTAWAY_CONCURRENCY: "1"   # una pestaña por Chrome (varias pestañas rompen el WebGL por software)
-          CUTAWAY_PROCS: "1"         # 11-12-2026: repartir en 4 Chrome de la misma máquina fue MÁS lento (1073 s frente a 744 s): se reparte en máquinas
-        run: python -m cutaway.engine.run "${{ needs.prep.outputs.episode }}" --out "/tmp/pub/${{ needs.prep.outputs.id }}" --stage part --part ${{ matrix.part }}
+        run: |
+          bash scripts/dev/ffmpeg.sh espera
+          python -m cutaway.engine.run "${{ needs.prep.outputs.episode }}" --out "/tmp/pub/${{ needs.prep.outputs.id }}" --stage part --part ${{ matrix.part }}
 
       - uses: actions/upload-artifact@v4
         with:
@@ -337,10 +333,8 @@ jobs:
             cutaway/requirements.txt
             cutaway/requirements-align.txt
 
-      - name: FFmpeg
-        run: |
-          sudo rm -f /var/lib/man-db/auto-update
-          sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends ffmpeg
+      - name: FFmpeg (se instala mientras se prepara lo demás; scripts/dev/ffmpeg.sh)
+        run: bash scripts/dev/ffmpeg.sh pide
 
       - name: Caché de paquetes Python instalados (11-12-2026, la instalación tardaba ~47 s en cada render)
         id: pycache
@@ -410,12 +404,13 @@ jobs:
           CUTAWAY_CONCURRENCY: "1"   # una pestaña por Chrome (varias pestañas rompen el WebGL por software)
           CUTAWAY_PROCS: "1"         # 11-12-2026: repartir en 4 Chrome de la misma máquina fue MÁS lento (1073 s frente a 744 s): se reparte en máquinas
         run: |
+          bash scripts/dev/ffmpeg.sh espera
           D="/tmp/pub/${{ needs.prep.outputs.id }}"
           if [ -f "$D/state.pkl" ]; then
             python -m cutaway.engine.run "${{ needs.prep.outputs.episode }}" --out "$D" --stage finish || echo "::warning::${{ needs.prep.outputs.id }} no pasó el control técnico (ver manifest.json)"
           fi
           [ -d "$D/tomas" ] && mv "$D/tomas" /tmp/tomas || true
-          rm -rf "$D/parts" "$D/antes" "$D/fotos" "$D/paquete" "$D/parts.json" "$D/plan.json" "$D/antes.json" "$D/state.pkl" "$D/voice.wav" "$D/music.wav" "$D/voice_acted.wav"
+          rm -rf "$D/parts" "$D/antes" "$D/fotos" "$D/paquete" "$D/parts.json" "$D/plan.json" "$D/antes.json" "$D/state.pkl" "$D/voice.wav" "$D/music.wav" "$D/voice_acted.wav" "$D/voz_antes.wav" "$D/voice_mended.wav" "$D/remiendo"
           echo "ok=$(python -c "import json; print('si' if json.load(open('$D/manifest.json'))['qa']['passed'] else 'no')" 2>/dev/null || echo no)" >> "$GITHUB_OUTPUT"
 
       - name: Guardar cada plano para la próxima vez
