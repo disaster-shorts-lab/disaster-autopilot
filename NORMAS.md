@@ -1110,3 +1110,14 @@ Antes de enseñar una vista previa, tira de 2–3 fotogramas por segundo de TODO
 - **Lo que se vio al montarlos:** el formato vertical enseña ±0,2 × la distancia: una casa de 5,4 m no cabe a menos de 14; lo que se sostiene delante va por debajo de la barba; el humo delante de la cara, no: a los lados y pequeño; en `own`, `y` y `go` ya mueven la pieza entera: una clave propia se llama de otra manera.
 - **Nada clavado más de 0,9 s** (29-12-2026): el control de calidad paró dos vídeos ya hechos porque un móvil y una pirámide se quedaban quietos 1 s. En los planos sin personajes (móvil, cartel, puerta) la cámara sigue moviéndose muy despacio hasta el corte, y el chat lleva los mensajes por encima de la franja del subtítulo.
 - **Al subir desde una rama** (29-12-2026): si la mezcla con `main` da conflicto, no se sube nada; una mezcla a medias llegó dos minutos a `main` de Rocco.
+
+## 47. Lo que entró de otros repos el 29-12-2026 (Luis: «mete todas va»)
+
+- **Bailes grabados de personas** (`Reels.ts`, `Real.ts`, `real/*.json`): en la mascota, con `pose: dance`, `"dance"` = `russian` (en cuclillas y a patadas), `cabbage` (moviendo la olla), `chicken`, `charleston`; y los de siempre, `freestyle`, `disco`, `roof`, `twist`.
+  Si la frase nombra el baile, sale solo (`engine/dances.py`); si no, cada baile del vídeo es distinto. La risa tiene una versión más, doblándose. Se compararon 27 grabaciones con lo hecho a mano: bostezo, sobresalto, puntillas y saludo se quedan como estaban, se leían mejor.
+  Otra grabación: `python tools/mocap.py find|get|make` (desde `cutaway/render`). Los datos no se pueden revender, ni convertidos: `real/NOTICE.md` va siempre con ellos.
+- **La mano se cierra sobre lo que lleva** (`grip_fit`, NORMA, `Clasp.ts`): el palo, el vaso o la taza entran en la palma, la muñeca se dobla y cada dedo se cierra hasta tocar. El objeto no se mueve de su sitio: se aparta el brazo. Vale para lo que se lleva derecho en un puño; un objeto nuevo tiene
+  que tener en su altura cero el sitio por donde se coge. Lo que va rígido con la mano (martillo, micro, móvil, tarjeta) y lo que va encima de la palma o con las dos manos sigue como estaba. Medir: `node tools/grip_check.mjs`.
+- **El ensayo avisa también de lo que NO toca** (`EnsayoAir.ts`): alguien de pie en el aire con los pies a la vista, una mano que no llega a lo que lleva y dos superficies en el mismo sitio (parpadean). Cazó al hermano de la pizza de «ex moat», a 17 cm del suelo.
+- **Cada efecto se oye en el móvil** (`mixdown.audible`): el que queda tapado por la voz y la música sube lo justo (hasta 6 dB). En tres vídeos, 15 de 315 no se oían; ahora 3. Ninguna palabra pierde claridad. En el registro del render: `effects: {n, buried, lost}`.
+- **Descartado con medidas:** dibujar sin pantallazo. El pantallazo cuesta 79 ms de 1.230 por fotograma: quitarlo ahorraría un 5 % como mucho.
