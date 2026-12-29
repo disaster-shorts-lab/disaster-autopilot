@@ -1,0 +1,113 @@
+{
+  "episode_id": "2026-12-30-dads-thermostat-01-en",
+  "title": "Every Dad And His Thermostat",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.992,
+  "duration_s": 44.47,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 3.6
+    },
+    {
+      "id": "s2",
+      "start_s": 3.6,
+      "seconds": 5.37
+    },
+    {
+      "id": "s3",
+      "start_s": 8.97,
+      "seconds": 3.67
+    },
+    {
+      "id": "s4",
+      "start_s": 12.63,
+      "seconds": 4.73
+    },
+    {
+      "id": "s5",
+      "start_s": 17.37,
+      "seconds": 1.77
+    },
+    {
+      "id": "s6",
+      "start_s": 19.13,
+      "seconds": 4.67
+    },
+    {
+      "id": "s7",
+      "start_s": 23.8,
+      "seconds": 5.1
+    },
+    {
+      "id": "s8",
+      "start_s": 28.9,
+      "seconds": 3.5
+    },
+    {
+      "id": "s9",
+      "start_s": 32.4,
+      "seconds": 2.73
+    },
+    {
+      "id": "s10",
+      "start_s": 35.13,
+      "seconds": 6.57
+    },
+    {
+      "id": "s11",
+      "start_s": 41.7,
+      "seconds": 2.77
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 1.45,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [
+      "ensayo: boss#8, con la cara cortada 0.5 s desde 9.6 s «Forty»",
+      "ensayo: cashier#9, con la cara cortada 0.5 s desde 9.7 s «Forty»",
+      "ensayo: el letrero «VIDEO» se corta por el borde (50 %) en 15.8 s «runs»",
+      "ensayo: el letrero «WAFFLES» se corta por el borde (39 %) en 14.0 s «runs»",
+      "ensayo: el letrero «SHOES» se corta por el borde (35 %) en 16.6 s «runs»"
+    ],
+    "motion": {
+      "any_moving_pct": 97.0,
+      "local_moving_pct": 96.3,
+      "dead_pct": 3.0,
+      "longest_dead_s": 0.33,
+      "moving_area_pct": 17.3,
+      "composition_change_s": 1.48,
+      "hard_cuts": 11
+    },
+    "color": {
+      "claridad": 64.2,
+      "contraste": 20.5,
+      "negro %": 0.3,
+      "quemado %": 1.3,
+      "color": 27.2,
+      "sombra": 20.2
+    },
+    "duration_s": 44.47,
+    "lufs": -14.1,
+    "size_mb": 27.9,
+    "flashes": [
+      34.2
+    ],
+    "redrawn": []
+  },
+  "commit": "b8d9975b663026a86247c711d9df046d367d3279",
+  "audio_sync": {
+    "cuts": 10,
+    "on_beat_pct": 60.0,
+    "median_offset_ms": 51
+  }
+}

@@ -1,0 +1,72 @@
+{
+ "camera": {
+  "frames": 1334,
+  "still_pct": 9.5,
+  "longest_still_s": 0.97,
+  "longest_still_at": 492,
+  "jumps": [],
+  "rolls": [],
+  "lens": [],
+  "median_px": 1.44
+ },
+ "bodies": [],
+ "faces": [
+  [
+   287,
+   16,
+   "boss#8",
+   "cortada"
+  ],
+  [
+   290,
+   15,
+   "cashier#9",
+   "cortada"
+  ],
+  [
+   303,
+   13,
+   "boss#8",
+   "fuera"
+  ],
+  [
+   305,
+   12,
+   "cashier#9",
+   "fuera"
+  ]
+ ],
+ "pops": [],
+ "unseen": [],
+ "texts": [
+  [
+   420,
+   "WAFFLES",
+   39,
+   0.4
+  ],
+  [
+   474,
+   "VIDEO",
+   50,
+   0.4
+  ],
+  [
+   498,
+   "SHOES",
+   35,
+   0.4
+  ]
+ ],
+ "veils": [],
+ "arms": [],
+ "held": [],
+ "sunk": [],
+ "warnings": [
+  "ensayo: boss#8, con la cara cortada 0.5 s desde 9.6 s «Forty»",
+  "ensayo: cashier#9, con la cara cortada 0.5 s desde 9.7 s «Forty»",
+  "ensayo: el letrero «VIDEO» se corta por el borde (50 %) en 15.8 s «runs»",
+  "ensayo: el letrero «WAFFLES» se corta por el borde (39 %) en 14.0 s «runs»",
+  "ensayo: el letrero «SHOES» se corta por el borde (35 %) en 16.6 s «runs»"
+ ]
+}
