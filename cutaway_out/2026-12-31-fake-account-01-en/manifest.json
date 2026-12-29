@@ -1,0 +1,129 @@
+{
+  "episode_id": "2026-12-31-fake-account-01-en",
+  "title": "POV: Your Girlfriend DMs You From A Fake Account",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.995,
+  "duration_s": 67.9,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 8.53
+    },
+    {
+      "id": "s2",
+      "start_s": 8.53,
+      "seconds": 3.63
+    },
+    {
+      "id": "s3",
+      "start_s": 12.17,
+      "seconds": 6.03
+    },
+    {
+      "id": "s4",
+      "start_s": 18.2,
+      "seconds": 5.93
+    },
+    {
+      "id": "s5",
+      "start_s": 24.13,
+      "seconds": 5.17
+    },
+    {
+      "id": "s6",
+      "start_s": 29.3,
+      "seconds": 9.97
+    },
+    {
+      "id": "s7",
+      "start_s": 39.27,
+      "seconds": 6.27
+    },
+    {
+      "id": "s8",
+      "start_s": 45.53,
+      "seconds": 7.5
+    },
+    {
+      "id": "s9",
+      "start_s": 53.03,
+      "seconds": 5.93
+    },
+    {
+      "id": "s10",
+      "start_s": 58.97,
+      "seconds": 5.97
+    },
+    {
+      "id": "s11",
+      "start_s": 64.93,
+      "seconds": 2.97
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 22.8,
+  "qa": {
+    "passed": false,
+    "problems": [
+      "movimiento: tramo quieto más largo s = 0.97 (objetivo <= 0.9)"
+    ],
+    "warnings": [
+      "movimiento: cortes secos = 19 (objetivo <= 12)",
+      "color: claridad 94 (bien: 20–84) de 8.5 a 10.5 s",
+      "color: claridad 94 (bien: 20–84) de 35.5 a 36.5 s",
+      "color: claridad 90 (bien: 20–84) de 48.5 a 50.0 s",
+      "color: quemado % 84 (bien: 0–24) de 5.5 a 10.5 s",
+      "color: quemado % 62 (bien: 0–24) de 12.0 a 14.0 s",
+      "color: quemado % 64 (bien: 0–24) de 18.0 a 21.0 s",
+      "color: quemado % 35 (bien: 0–24) de 25.5 a 28.0 s",
+      "color: quemado % 62 (bien: 0–24) de 31.0 a 33.5 s",
+      "color: quemado % 84 (bien: 0–24) de 35.0 a 39.5 s",
+      "color: quemado % 71 (bien: 0–24) de 47.5 a 52.0 s",
+      "color: quemado % 29 (bien: 0–24) de 57.0 a 59.0 s",
+      "color: quemado % 60 (bien: 0–24) de 61.0 a 62.0 s",
+      "color: quemado % 44 (bien: 0–24) de 63.0 a 65.0 s",
+      "color: color 3 (bien: 12–99) de 8.5 a 10.5 s",
+      "color: color 6 (bien: 12–99) de 12.0 a 14.0 s",
+      "color: color 6 (bien: 12–99) de 18.0 a 19.0 s",
+      "color: color 3 (bien: 12–99) de 35.0 a 36.5 s",
+      "color: color 6 (bien: 12–99) de 48.5 a 50.0 s",
+      "color: color 4 (bien: 12–99) de 61.0 a 62.0 s",
+      "ensayo: hero#10, con la cara cortada 1.4 s desde 46.3 s «Now you»"
+    ],
+    "motion": {
+      "any_moving_pct": 87.0,
+      "local_moving_pct": 84.4,
+      "dead_pct": 13.0,
+      "longest_dead_s": 0.97,
+      "moving_area_pct": 14.0,
+      "composition_change_s": 1.36,
+      "hard_cuts": 19
+    },
+    "color": {
+      "claridad": 67.6,
+      "contraste": 24.2,
+      "negro %": 1.0,
+      "quemado %": 17.7,
+      "color": 30.3,
+      "sombra": 19.9
+    },
+    "duration_s": 67.9,
+    "lufs": -14.2,
+    "size_mb": 36.5,
+    "flashes": [],
+    "redrawn": []
+  },
+  "commit": "b1350667eb16d0d12640461b14463f3052d3b363",
+  "audio_sync": {
+    "cuts": 10,
+    "on_beat_pct": 60.0,
+    "median_offset_ms": 70
+  }
+}

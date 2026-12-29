@@ -1,0 +1,29 @@
+{
+ "camera": {
+  "frames": 2037,
+  "still_pct": 13.1,
+  "longest_still_s": 1.77,
+  "longest_still_at": 999,
+  "jumps": [],
+  "rolls": [],
+  "lens": [],
+  "median_px": 0.61
+ },
+ "bodies": [],
+ "faces": [
+  [
+   1390,
+   42,
+   "hero#10",
+   "cortada"
+  ]
+ ],
+ "pops": [],
+ "unseen": [],
+ "texts": [],
+ "veils": [],
+ "arms": [],
+ "warnings": [
+  "ensayo: hero#10, con la cara cortada 1.4 s desde 46.3 s «Now you»"
+ ]
+}
