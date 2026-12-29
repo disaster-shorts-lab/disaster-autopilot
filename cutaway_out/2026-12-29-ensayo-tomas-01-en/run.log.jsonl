@@ -1,15 +1,11 @@
-{"ts": "2026-12-29T22:18:33", "event": "episode_valid", "episode": "2026-12-29-ensayo-tomas-01-en", "scenes": 11, "words": 92}
-{"ts": "2026-12-29T22:18:33", "event": "voice_done", "engine": "gemini-3.8-flash-tts", "reused": true}
-{"ts": "2026-12-29T22:18:33", "event": "voice_pauses", "before_s": 46.0, "after_s": 36.61, "removed_s": 9.39, "longest_gap_s": 0.46}
-{"ts": "2026-12-29T22:18:33", "event": "voice_paced", "raw_s": 46.0, "tight_s": 36.61, "tempo": 1.1, "wps": 2.76}
-{"ts": "2026-12-29T22:18:43", "event": "subtitles_forced", "match": 0.967, "words": 92}
-{"ts": "2026-12-29T22:18:43", "event": "photos", "available": 0, "requested": 0}
-{"ts": "2026-12-29T22:18:43", "event": "timeline", "method": "forced", "duration_s": 34.27, "cuts": [3.5, 6.3, 9.07, 12.5, 14.67, 20.17, 22.33, 24.0, 27.2, 31.3]}
-{"ts": "2026-12-29T22:18:43", "event": "mouth", "shapes": 13, "accents": 34}
-{"ts": "2026-12-29T22:18:44", "event": "comedy_music", "ok": true, "tunes": [[0.0, "desfile"]], "stings": [[33.516666666666666, "boton"]]}
-{"ts": "2026-12-29T22:18:45", "event": "sfx_done", "cam_sfx": true, "punch_sfx": false}
-{"ts": "2026-12-29T22:18:46", "event": "takes_plan", "pieces": 25, "draw_s": 0.0, "keep_s": 0.0, "look_s": 34.3, "draw": []}
-{"ts": "2026-12-29T22:25:02", "event": "takes_joined", "pieces": 25, "draw_s": 2.2, "keep_s": 32.1, "look_s": 0.0, "draw": ["s7.1-1", "s7.1-2"], "lost": [], "seconds": 5.6}
-{"ts": "2026-12-29T22:25:21", "event": "mixdown", "master_lufs": -14.1, "clear": {"words": 92, "covered": 6, "worst_db": 0.6, "now_db": 6.5}, "far": [], "echo": ["small"], "effects": {"n": 8, "buried": 0, "lost": []}}
-{"ts": "2026-12-29T22:25:33", "event": "rehearsal", "seconds": 36.9, "jumps": 0, "bodies": 0, "pops": 0, "still_pct": 0.0}
-{"ts": "2026-12-29T22:26:27", "event": "qa", "passed": true, "problems": [], "warnings": ["color: claridad 89 (bien: 20–84) de 22.5 a 24.0 s", "color: quemado % 63 (bien: 0–24) de 3.5 a 6.5 s", "color: quemado % 71 (bien: 0–24) de 12.5 a 14.5 s", "color: quemado % 59 (bien: 0–24) de 22.5 a 24.0 s", "color: color 8 (bien: 12–99) de 4.5 a 6.5 s", "color: color 6 (bien: 12–99) de 13.0 a 14.0 s", "color: color 3 (bien: 12–99) de 22.5 a 24.0 s"], "motion": {"any_moving_pct": 89.1, "local_moving_pct": 87.5, "dead_pct": 10.9, "longest_dead_s": 0.57, "moving_area_pct": 12.4, "composition_change_s": 2.28, "hard_cuts": 11}, "color": {"claridad": 61.0, "contraste": 23.3, "negro %": 2.2, "quemado %": 0.9, "color": 32.5, "sombra": 16.7}, "duration_s": 34.27, "lufs": -14.2, "size_mb": 24.8, "flashes": [], "redrawn": []}
+{"ts": "2026-12-29T22:27:57", "event": "episode_valid", "episode": "2026-12-29-ensayo-tomas-01-en", "scenes": 11, "words": 92}
+{"ts": "2026-12-29T22:27:57", "event": "voice_mended", "new": [], "kept": 11, "words": 0}
+{"ts": "2026-12-29T22:27:57", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-29T22:27:57", "event": "timeline", "method": "forced", "duration_s": 34.27, "cuts": [3.5, 6.3, 9.07, 12.5, 14.67, 20.17, 22.33, 24.0, 27.2, 31.3]}
+{"ts": "2026-12-29T22:27:58", "event": "mouth", "shapes": 13, "accents": 34}
+{"ts": "2026-12-29T22:27:58", "event": "comedy_music", "ok": true, "tunes": [[0.0, "desfile"]], "stings": [[33.516666666666666, "boton"]]}
+{"ts": "2026-12-29T22:27:59", "event": "sfx_done", "cam_sfx": true, "punch_sfx": false}
+{"ts": "2026-12-29T22:28:00", "event": "takes_plan", "pieces": 25, "draw_s": 0.0, "keep_s": 0.0, "look_s": 34.3, "draw": []}
+{"ts": "2026-12-29T22:31:34", "event": "takes_joined", "pieces": 25, "draw_s": 0.0, "keep_s": 34.3, "look_s": 0.0, "draw": [], "lost": [], "seconds": 3.8}
+{"ts": "2026-12-29T22:31:53", "event": "mixdown", "master_lufs": -14.1, "clear": {"words": 92, "covered": 6, "worst_db": 0.6, "now_db": 6.5}, "far": [], "echo": ["small"], "effects": {"n": 8, "buried": 0, "lost": []}}
+{"ts": "2026-12-29T22:33:02", "event": "qa", "passed": true, "problems": [], "warnings": ["color: claridad 89 (bien: 20–84) de 22.5 a 24.0 s", "color: quemado % 63 (bien: 0–24) de 3.5 a 6.5 s", "color: quemado % 71 (bien: 0–24) de 12.5 a 14.5 s", "color: quemado % 59 (bien: 0–24) de 22.5 a 24.0 s", "color: color 8 (bien: 12–99) de 4.5 a 6.5 s", "color: color 6 (bien: 12–99) de 13.0 a 14.0 s", "color: color 3 (bien: 12–99) de 22.5 a 24.0 s"], "motion": {"any_moving_pct": 89.1, "local_moving_pct": 87.5, "dead_pct": 10.9, "longest_dead_s": 0.57, "moving_area_pct": 12.4, "composition_change_s": 2.28, "hard_cuts": 11}, "color": {"claridad": 61.0, "contraste": 23.3, "negro %": 2.2, "quemado %": 0.9, "color": 32.5, "sombra": 16.7}, "duration_s": 34.27, "lufs": -14.2, "size_mb": 24.8, "flashes": [], "redrawn": []}
