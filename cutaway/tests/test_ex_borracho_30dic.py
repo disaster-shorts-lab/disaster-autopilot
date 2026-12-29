@@ -4,8 +4,8 @@ from pathlib import Path
 from cutaway.engine import piece_sounds as P
 
 SRC = Path(__file__).resolve().parents[1] / "render" / "src"
-KIT = ("avo_bin", "pea_freezer", "cereal_box", "grocery_cart", "mop_bucket", "dog_tag", "wedding_cake", "rocker", "shop_app", "kayak", "duck_sea", "couch_horse", "photo_post", "truck_feed", "white_board", "thumb_xray", "heart_button", "typing_screen", "big_photo", "facade4", "drunk_note")
-SUENAN = {"avo_bin": {"shake": 0.4}, "pea_freezer": {}, "cereal_box": {}, "grocery_cart": {}, "mop_bucket": {}, "dog_tag": {}, "wedding_cake": {}, "rocker": {}, "shop_app": {"press": [0.5, 1.0]}, "duck_sea": {"rise": [[0, 0.2], [0.4, 1]]},
+KIT = ("avo_bin", "pea_freezer", "cereal_box", "grocery_cart", "mop_bucket", "dog_tag", "wedding_cake", "rocker", "shop_app", "kayak", "duck_sea", "couch_horse", "photo_post", "truck_feed", "white_board", "thumb_xray", "heart_button", "typing_screen", "big_photo", "facade4", "drunk_note", "sock_bag", "big_binder", "dumb_chart", "binder_page", "tiny_report")
+SUENAN = {"avo_bin": {"shake": 0.4}, "pea_freezer": {}, "cereal_box": {}, "grocery_cart": {}, "mop_bucket": {}, "dog_tag": {}, "wedding_cake": {}, "rocker": {}, "big_binder": {"drop": 0.4}, "dumb_chart": {}, "sock_bag": {}, "shop_app": {"press": [0.5, 1.0]}, "duck_sea": {"rise": [[0, 0.2], [0.4, 1]]},
           "couch_horse": {"drunk": 1}, "photo_post": {"like": 0.3}, "truck_feed": {"run": 0.05, "T": 1.5}, "white_board": {"t": [0.1, 0.4]}, "thumb_xray": {"on": 0.3, "label": 0.6}, "heart_button": {"press": 0.5}, "typing_screen": {"msg": {"s": ["HI"], "t": 0.1}}}
 
 
