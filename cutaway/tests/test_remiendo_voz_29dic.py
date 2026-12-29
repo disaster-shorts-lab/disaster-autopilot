@@ -69,7 +69,7 @@ def test_si_cambia_casi_todo_o_es_otra_voz_se_graba_entera(tmp_path):
 def test_la_boca_de_lo_que_no_cambia_es_la_de_antes():
     old = {"fps": 30, "scenes": [{"start": 0, "frames": 60}, {"start": 60, "frames": 60}], "mouth": "a" * 60 + "b" * 60, "voiceLevel": [0.5] * 60 + [0.7] * 60, "accents": [[1.0, 0.5], [3.0, 0.9]]}
     new = {"fps": 30, "scenes": [{"start": 0, "frames": 70}, {"start": 70, "frames": 60}], "mouth": "x" * 130, "voiceLevel": [0.1] * 130, "accents": [[0.4, 0.2], [3.35, 0.8]]}
-    assert V.restore(new, old, {1: 1}) == 1 and new["mouth"] == "x" * 70 + "b" * 60 and new["voiceLevel"][70:] == [0.7] * 60 and new["accents"] == [[0.4, 0.2], [3.333, 0.9]]
+    assert V.restore(new, old, {1: 1}) == 1 and new["mouth"] == "x" * 70 + "b" * 60 and new["voiceLevel"][70:] == [0.7] * 60 and new["accents"] == [[0.4, 0.2], [3.333333, 0.9]]
 
 
 def test_el_render_guarda_su_voz_y_la_usa_la_proxima_vez():
@@ -81,3 +81,22 @@ def test_la_voz_de_reserva_no_se_queda():
     """Con la voz de reserva en el último render y cupo de la buena, no se remienda: se graba entera con la buena. Y al revés, si se pide la de reserva."""
     good = "gemini-3.8-flash-tts"
     assert V.same_voice(good, "gemini", good) and V.same_voice(good, "auto", good) and not V.same_voice("gemini-2.5-flash-preview-tts", "gemini", good) and not V.same_voice("kokoro", "auto", good) and V.same_voice("kokoro-82m", "kokoro", good) and not V.same_voice(good, "kokoro", good)
+
+
+@pytest.mark.parametrize("start", [round(0.05 + 0.01 * k, 2) for k in range(10)])
+def test_cambiar_una_frase_no_mueve_ni_un_fotograma_las_palabras_de_las_demas(tmp_path, start):
+    """29-12-2026: los tiempos van de centésima en centésima y muchos caen justo a medio fotograma: al recolocarlos, unos subían y otros bajaban, y se volvía a dibujar la escena de al lado por nada."""
+    from cutaway.engine import timeline
+    y, T, C = says(LINES, start=start, gap=0.55); T = [(round(a, 2), round(b, 2), w) for a, b, w in T]; w = tmp_path / "voz.wav"; pauses.write(w, y, SR)
+    full = lambda L: {**ep(L), "format": "", "scenes": [{**s, "visual": {}} for s in ep(L)["scenes"]]}
+    rel = lambda e, timed: [[(q["w"], q["s"] - s["start"], q["e"] - s["start"]) for q in s["words"]] for s in timeline.build(e, timed, 30)["scenes"]]
+    was = {"engine": "g", "tempo": 1.0, "timed": T, "scenes": [{"id": "x", "key": V.key(s), "words": n} for s, n in zip(ep(LINES)["scenes"], C)]}; before = rel(full(LINES), T)
+    for k, line in enumerate(("the cat drives my car", "a very big dog is here now", "the cat is asleep again")):   # tres cambios seguidos, cada uno sobre el anterior
+        new = [LINES[0], line, *LINES[2:]]; e = ep(new); r = V.mend(e, was, w, tmp_path, lambda sub, tempo: (_rec(tmp_path, sub), says([s["narration"] for s in sub["scenes"]])[1], "g")); now = rel(full(new), r["timed"])
+        assert now[0] == before[0] and now[2:] == before[2:]
+        out = tmp_path / f"v{k}"; out.mkdir(); V.keep(e, r["wav"], r["timed"], 0.25, "g", 1.0, out); was, w = json.loads((out / "voz.json").read_text()), out / "voz.wav"
+        assert rel(full(new), [tuple(t) for t in was["timed"]]) == now   # y al volver a leerla del disco, lo mismo
+
+
+def _rec(tmp_path, sub):
+    p = tmp_path / "nueva.wav"; pauses.write(p, says([s["narration"] for s in sub["scenes"]])[0], SR); return p

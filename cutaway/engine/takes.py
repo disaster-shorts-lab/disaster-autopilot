@@ -107,7 +107,7 @@ def scene_key(props: dict, i: int) -> str:
     S, fps = props["scenes"], int(props.get("fps") or FPS); s, prev, nxt = S[i], S[i - 1] if i else None, S[i + 1] if i + 1 < len(S) else None; a, z = int(s["start"]), int(s["start"]) + int(s["frames"])
     whole = {k: v for k, v in props.items() if k not in ("scenes", "mouth", "voiceLevel", "accents", "total_frames")}; who = lambda q, k: (q.get("turns") or [{"who": q.get("speaker")}])[k].get("who") if q else None
     tag = next((b["tag"] for b in reversed(prev["visual"].get("beats") or []) if b.get("tag") is not None), prev["visual"].get("tag")) if prev else None
-    voice = [(props.get("mouth") or "")[a:z], [round(v, 2) for v in (props.get("voiceLevel") or [])[a:z]], [_beat(q, a, fps) for q in props.get("accents") or [] if a <= _at(q) * fps < z]]
+    voice = [(props.get("mouth") or "")[a:z], [round(v, 2) for v in (props.get("voiceLevel") or [])[a:z]], [_beat(q, a, fps) for q in props.get("accents") or [] if a <= _at(q) * fps + 0.35 < z]]
     other = [_shift(S[0], int(S[0]["start"]), fps), int(props["total_frames"]) - a] if props.get("loop") and nxt is None else None   # en un final en bucle, la última escena acaba enseñando el principio
     first = _shift(q := S[min(len(S) - 1, int(props["teaser"].get("scene") or 0))], int(q["start"]), fps) if i == 0 and isinstance(props.get("teaser"), dict) else None   # y con avance, el vídeo empieza enseñando otra
     return _digest([whole, _shift(s, a, fps), voice, i == 0, nxt is None, tag, who(prev, -1), who(nxt, 0), i if _moves(s) or _moves(nxt) else None, _shift(nxt, int(nxt["start"]), fps) if _moves(nxt) else None, other, first])

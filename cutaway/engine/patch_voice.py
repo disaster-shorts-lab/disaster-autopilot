@@ -34,7 +34,7 @@ def keep(ep: dict, voice_wav: Path, timed: list, lead: float, engine: str, tempo
     from .timeline import scene_word_counts
     shutil.copyfile(voice_wav, out / "voz.wav")
     (out / "voz.json").write_text(json.dumps({"engine": engine, "lead": lead, "tempo": tempo, "method": method, "match": match, "scenes": [{"id": s["id"], "key": key(s), "words": n} for s, n in zip(ep["scenes"], scene_word_counts(ep))],
-                                             "timed": [[round(float(a), 4), round(float(b), 4), w] for a, b, w in timed]}, ensure_ascii=False), encoding="utf-8")
+                                             "timed": [[round(float(a), 7), round(float(b), 7), w] for a, b, w in timed]}, ensure_ascii=False), encoding="utf-8")
 
 
 def matched(old: list[str], new: list[str]) -> dict[int, int]:
@@ -149,7 +149,8 @@ def restore(props: dict, old: dict, kept: dict[int, int]) -> int:
         if m != o["frames"] or not mouth or not old.get("mouth"):
             continue
         mouth[a:a + m] = list(old["mouth"][b:b + m]); level[a:a + m] = old["voiceLevel"][b:b + m]
-        acc = [q for q in acc if not a <= q[0] * fps < a + m] + [[round(q[0] + (a - b) / fps, 3), *q[1:]] for q in old.get("accents") or [] if b <= q[0] * fps < b + m]; n += 1
+        inside = lambda q, x: x - 0.35 <= q[0] * fps < x + m - 0.35   # el mismo margen que `takes.scene_key`: uno justo en el corte no salta a la escena de antes
+        acc = [q for q in acc if not inside(q, a)] + [[round(q[0] + (a - b) / fps, 6), *q[1:]] for q in old.get("accents") or [] if inside(q, b)]; n += 1
     if n:
         props["mouth"], props["voiceLevel"] = "".join(mouth), level
         if props.get("accents"):
