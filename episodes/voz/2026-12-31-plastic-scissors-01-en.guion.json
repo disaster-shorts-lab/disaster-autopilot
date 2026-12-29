@@ -1,0 +1,56 @@
+{
+ "episode_id": "2026-12-31-plastic-scissors-01-en",
+ "title": "What If You Needed Scissors To Open Scissors?",
+ "format": "humor",
+ "exp": {
+  "format": "spiral"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "You buy scissors. And they come in plastic you can only open with scissors."
+  },
+  {
+   "id": "s2",
+   "narration": "So you use your teeth. Now the plastic has your tooth."
+  },
+  {
+   "id": "s3",
+   "narration": "You run it over with your truck. Flat tire. The package? Not a scratch."
+  },
+  {
+   "id": "s4",
+   "narration": "You take it to the gym. This is Big Dave. Big Dave can lift a car. Big Dave needs a minute."
+  },
+  {
+   "id": "s5",
+   "narration": "You take it to the fire station. They get the jaws of life. And those come in plastic too."
+  },
+  {
+   "id": "s6",
+   "narration": "So you ask your dad. He goes real quiet. He takes you to the garage. He's been working on his since 1987."
+  },
+  {
+   "id": "s7",
+   "narration": "That's it. You go find the guy who invented this. He'd love to help. But he can't get out. He's been in there since Tuesday."
+  },
+  {
+   "id": "s8",
+   "narration": "Then your grandma takes it. Honey, it says pull here.",
+   "says": [
+    {
+     "who": "grandma",
+     "text": "Honey, it says pull here."
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "narration": "And there they are. Scissors. Zip-tied to the cardboard."
+  },
+  {
+   "id": "s10",
+   "narration": "So now you need scissors."
+  }
+ ]
+}

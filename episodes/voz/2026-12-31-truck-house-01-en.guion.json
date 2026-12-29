@@ -1,0 +1,64 @@
+{
+ "episode_id": "2026-12-31-truck-house-01-en",
+ "title": "What If Your Girlfriend Wouldn't Move Into Your Truck?",
+ "format": "humor",
+ "exp": {
+  "format": "spiral"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "Your girlfriend won't move into your truck. So you build a house around it."
+  },
+  {
+   "id": "s2",
+   "narration": "Boom. Concrete. Walls. Roof. Now there's a truck in the living room. You call it a statement piece."
+  },
+  {
+   "id": "s3",
+   "narration": "So she moves in. One suitcase. And ninety-one pillows. Now you can't find her."
+  },
+  {
+   "id": "s4",
+   "narration": "So you add a second floor. Just for the pillows. Then her shoes need a room. And the shoes want a balcony."
+  },
+  {
+   "id": "s5",
+   "narration": "But you get your own space too. One drawer. There's a pillow in it."
+  },
+  {
+   "id": "s6",
+   "narration": "Then her mom comes for the weekend. That was in March. So you build her a wing."
+  },
+  {
+   "id": "s7",
+   "narration": "Then the neighbor gets a pool. So now you need a pool. With a waterfall. And a slide. From the bedroom."
+  },
+  {
+   "id": "s8",
+   "narration": "By Christmas, it's a mansion. Eleven bedrooms. Nine bathrooms. And you sleep in the truck."
+  },
+  {
+   "id": "s9",
+   "narration": "Then one night, she knocks on the window. Can I sleep in here?",
+   "says": [
+    {
+     "who": "girlfriend",
+     "text": "Can I sleep in here?"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "narration": "So you start it up. And you drive right through the living room."
+  },
+  {
+   "id": "s11",
+   "narration": "And now it's just you two. One truck. One pillow. And about a million stars."
+  },
+  {
+   "id": "s12",
+   "narration": "And her mom? Her mom changed the locks."
+  }
+ ]
+}
