@@ -56,6 +56,7 @@ import * as PM26 from "./Pieces26";
 import * as PM27 from "./Pieces27";
 import * as PM28 from "./Pieces28";
 import * as PM29 from "./Pieces29";
+import * as PCT from "./PiecesCourt";
 import * as PM30 from "./Pieces30";
 import * as PM31 from "./Pieces31";
 import * as PM32 from "./Pieces32";
@@ -2201,6 +2202,16 @@ export const PROPS: Record<string, PropFn> = {
   empty_marks(A, k, x, z, ry, o) { PM28.emptyMarks(k, own(k, x, z, ry, o)); void A; },
   finger_press(A, k, x, z, ry, o) { PM28.fingerPress(k, own(k, x, z, ry, o), o); void A; },
   walk_dog(A, k, x, z, ry, o) { PM28.walkDog(k, own(k, x, z, ry, o), o); void A; },
+  court_goose(A, k, x, z, ry, o) { PCT.courtGoose(k, own(k, x, z, ry, o), o); void A; },
+  bread_loaf(A, k, x, z, ry, o) { PCT.breadLoaf(k, own(k, x, z, ry, o), o); void A; },
+  witness_stand(A, k, x, z, ry, o) { PCT.witnessStand(k, own(k, x, z, ry, o), o); void A; },
+  jury_box(A, k, x, z, ry, o) { PCT.juryBox(k, own(k, x, z, ry, o), o); void A; },
+  heist_screen(A, k, x, z, ry, o) { PCT.heistScreen(k, own(k, x, z, ry, o), o); void A; },
+  money_bag(A, k, x, z, ry, o) { PCT.moneyBag(k, own(k, x, z, ry, o), o); void A; },
+  gavel_snap(A, k, x, z, ry, o) { PCT.gavelSnap(k, own(k, x, z, ry, o), o); void A; },
+  fly_shoe(A, k, x, z, ry, o) { PCT.flyShoe(k, own(k, x, z, ry, o), o); void A; },
+  news_wall(A, k, x, z, ry, o) { PCT.newsWall(k, own(k, x, z, ry, o), o); void A; },
+  goose_car(A, k, x, z, ry, o) { PCT.gooseCar(k, own(k, x, z, ry, o), o); void A; },
   lap_blanket(A, k, x, z, ry, o) { const g = own(k, x, z, ry, o); g.userData.lap = true; PM29.lapBlanket(k, g, o); void A; },
   bingo_wall(A, k, x, z, ry, o) { PM29.bingoWall(k, own(k, x, z, ry, o), o); void A; },
   bingo_cage(A, k, x, z, ry, o) { PM29.bingoCage(k, own(k, x, z, ry, o)); void A; },

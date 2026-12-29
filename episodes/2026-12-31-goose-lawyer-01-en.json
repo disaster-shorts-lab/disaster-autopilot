@@ -1,0 +1,947 @@
+{
+ "episode_id": "2026-12-31-goose-lawyer-01-en",
+ "title": "What If You Got So Cooked You Became A Goose's Lawyer?",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "comedy",
+ "tune": "golpe",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "karaoke",
+ "auto_gags": false,
+ "auto_hour": false,
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "twist",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "comedy",
+  "topic": "us_satire",
+  "title": "what_if",
+  "cast": "secondary",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "You're so cooked on zaza you can't find the bathroom. You pick a door. It's a courtroom. Everybody stands up.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_gzhall",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "SO COOKED ON ZAZA",
+      "hi": "CAN'T FIND THE BATHROOM",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "walk",
+        "mood": "confused"
+       }
+      ],
+      "on": "You're so",
+      "bg": "toon_gzhall",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "pick"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "It's a",
+      "bg": "toon_gzenter",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Everybody"
+      ],
+      "shows": "trial"
+     }
+    ]
+   },
+   "seen": {
+    "bathroom": "door",
+    "door": "door"
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "So you sit down. In the lawyer's chair. The judge says, is the defense ready? You say, Your Honor, I was built for this. You have no idea what a ^damn defense is.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_gzsit",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So you",
+      "bg": "toon_gzsit",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "lawyer's"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "The judge",
+      "bg": "toon_gzjudge",
+      "insert": "plano",
+      "nudge": false,
+      "shows": "trial"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You say",
+      "bg": "toon_gzready",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You have",
+      "bg": "toon_gzidea",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "boss",
+     "text": "is the defense ready?"
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "narration": "Then you meet your client. He's a goose. In a tie. They say he robbed a bank. And there's a video. Of a goose. Robbing a bank. Looking straight into the camera.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_gzclient",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Then you",
+      "bg": "toon_gzclient",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "goose",
+       "tie"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "secondary",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "They say",
+      "bg": "toon_gzvideo",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "bank",
+       "video",
+       "goose",
+       "Robbing"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Looking",
+      "bg": "toon_gzstare",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "The other lawyer yells, he did it! You jump up. Objection! The judge says, on what grounds? You say... bad energy. The jury gasps. The judge says, I'll allow it.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_gzpros",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "secondary",
+        "x": 0.8,
+        "pose": "scream",
+        "mood": "angry"
+       }
+      ],
+      "on": "The other",
+      "bg": "toon_gzpros",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You jump",
+      "bg": "toon_gzobj",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Objection"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "The judge says, on",
+      "bg": "toon_gzgrounds",
+      "insert": "plano",
+      "nudge": false,
+      "shows": "trial"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You say",
+      "bg": "toon_gzvibe",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "bad"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "The jury",
+      "bg": "toon_gzgasp",
+      "insert": "plano",
+      "nudge": false,
+      "shows": "trial"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "The judge says, I'll",
+      "bg": "toon_gzallow",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "secondary",
+     "text": "he did it!"
+    },
+    {
+     "who": "boss",
+     "text": "on what grounds?"
+    },
+    {
+     "who": "boss",
+     "text": "I'll allow it."
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "narration": "Now you're pacing like you know what the ^hell you're doing. You lean on a table. There is no table.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_gzpace",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Now you're",
+      "bg": "toon_gzpace",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You lean",
+      "bg": "toon_gzlean",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "no"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "So you give the speech from the floor. Look how low justice has fallen. The jury is crying. A grandma throws her shoe.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_gzfloor",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So you",
+      "bg": "toon_gzfloor",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Look"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "The jury",
+      "bg": "toon_gzcry",
+      "insert": "plano",
+      "nudge": false,
+      "shows": "trial"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "grandma",
+        "x": 0.2,
+        "pose": "throw",
+        "mood": "angry"
+       }
+      ],
+      "on": "A grandma",
+      "bg": "toon_gzshoe",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "shoe"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "Your first witness is a loaf of bread. You say, tell them what you saw. Nothing. Dead quiet. Then your client eats the witness.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_gzbread",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Your first",
+      "bg": "toon_gzbread",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "tell"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Nothing",
+      "bg": "toon_gzquiet",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "quiet"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Then your",
+      "bg": "toon_gzeat",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "eats"
+      ],
+      "hit": true
+     }
+    ]
+   },
+   "figurative": [
+    "eats"
+   ]
+  },
+  {
+   "id": "s8",
+   "narration": "Total chaos. The judge breaks his hammer. The other lawyer faints. And somehow... not guilty! Confetti.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_gzchaos",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Total",
+      "bg": "toon_gzchaos",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "breaks"
+      ],
+      "shows": "trial"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "secondary",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "The other",
+      "bg": "toon_gzfaint",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And somehow",
+      "bg": "toon_gzwin",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "not",
+       "Confetti"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s9",
+   "narration": "The goose hugs you. Then he hands you a bag. It's full of cash. You look at him. He looks at you. He honks. Every cop in the building turns around.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_gzhug",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "The goose",
+      "bg": "toon_gzhug",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Then he",
+      "bg": "toon_gzbag",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "cash"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You look",
+      "bg": "toon_gzlook",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "He"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "He honks",
+      "bg": "toon_gzhonk",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "cop",
+        "x": 0.8,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Every cop",
+      "bg": "toon_gzcops",
+      "insert": "plano",
+      "nudge": false
+     }
+    ]
+   },
+   "figurative": [
+    "hands you"
+   ]
+  },
+  {
+   "id": "s10",
+   "narration": "Now you're running. The goose is driving. You're on every channel. And you lean over and ask him one thing. Hey. I still need that bathroom.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_gzrun",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Now you're",
+      "bg": "toon_gzrun",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "The goose",
+      "bg": "toon_gzdrive",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You're on",
+      "bg": "toon_gznews",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And you",
+      "bg": "toon_gzask",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Hey"
+      ]
+     }
+    ]
+   },
+   "figurative": [
+    "driving"
+   ]
+  }
+ ],
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal",
+ "end_hold": 1.0,
+ "experiment": "réplica del vídeo del juicio de la oca (Luis, 29-12): fumado, acaba de abogado de una oca",
+ "comment_hook": "«Bad energy» como objeción; el testigo es una barra de pan y el cliente se lo come; ¿encontró el baño?"
+}
