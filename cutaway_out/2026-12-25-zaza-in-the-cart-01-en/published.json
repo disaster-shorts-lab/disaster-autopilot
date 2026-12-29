@@ -1,0 +1,20 @@
+{
+  "episode_id": "2026-12-25-zaza-in-the-cart-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b341963929979eff76dd9e0",
+      "cover_s": 36.47
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b341964131484acae27e3e1",
+      "cover_s": 36.47
+    }
+  },
+  "due_at": "2026-12-30T12:59:40.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798576481/mayday/episodes/2026-12-25-zaza-in-the-cart-01-en/194451f9111c080d3065.mp4"
+}
