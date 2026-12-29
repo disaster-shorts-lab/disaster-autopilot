@@ -157,8 +157,8 @@ export function fishingRod(k: O, g0: O, sd = 1) {
   // el sedal cae a plomo desde la punta, esté como esté la caña: fuera del grupo inclinado
   const L = 0.52, l = k.group(0, 0, 0, g), ln = k.cyl(0.0022, 0.0022, L, 0xf4f7ff, 0.012, -L / 2, 0, l, 5); ln.userData.noInk = true;
   k.ball(0.036, 0xf6f7fb, 0.012, -L, 0, l); k.mesh(new THREE.SphereGeometry(0.0372, 18, 10, 0, PI * 2, 0, PI / 2), 0xe0262e, 0.012, -L, 0, 0, l); const hk = k.mesh(new THREE.TorusGeometry(0.018, 0.004, 6, 14, PI * 1.25), 0x8f97a6, 0.012, -L - 0.07, 0, 0, l); hk.rotation.z = PI * 0.95;
-  // de pie, echada hacia fuera; sentado a la orilla, por delante de él, hacia el agua: echada de lado le cruzaba la cara al que tuviera sentado al lado (29-12-2026)
-  const lay = (sat: boolean) => { q.rotation.set(sat ? 1.16 : 0, 0, sat ? -0.2 : -0.4); l.position.set(...P(1)).applyEuler(q.rotation); g0.userData.fitKey = sat ? "sentado" : ""; }; lay(false); g.userData.fit = (root: THREE.Object3D) => lay(!!root.userData.seated);
+  // de pie, echada hacia fuera; sentado a la orilla, hacia el agua: echada de lado le cruzaba la cara, y luego el pecho, al que tuviera sentado al lado (29-12-2026)
+  const lay = (sat: boolean) => { q.rotation.set(sat ? 1.17 : 0, 0, sat ? 0.05 : -0.4); l.position.set(...P(1)).applyEuler(q.rotation); g0.userData.fitKey = sat ? "sentado" : ""; }; lay(false); g.userData.fit = (root: THREE.Object3D) => lay(!!root.userData.seated);
 }
 /** RED DE CAZAR (la de la perrera): mango corto, aro de tres cuartos y la bolsa de malla clara que cuelga por detrás. Se lleva a un lado, sin tapar la cara. */
 export function catchNet(k: O, g0: O, sd = 1) {

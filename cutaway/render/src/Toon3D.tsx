@@ -30,7 +30,7 @@ import { cloudRing, farBackdrop, farKind, paintedSky } from "./ClaySky";
 import { foreGround, surfaceOf } from "./Dressing";
 import { floorKind, groundGrid, groundKind, groundMaterial } from "./Ground";
 import { paintPlate } from "./Art";
-import { clearArms, lastArms } from "./Clear"; import { fitThing, lastThings } from "./Things"; import { cinePass, cineStage, type CinePass } from "./Cine"; import { plainSet } from "./CineSet"; import { buildCineStreet, CINE_DAY, CINE_TINT, type CineSet } from "./CineStreet"; import { buildCineKitchen } from "./CineKitchen"; import { acted, buildStairs, buildTable, TABLE_AT } from "./Moves"; import { armsBack, armsPlain, floorSpot, thingsTrue } from "./TrueThings"; import { dripOff, LOW_TOOLS, toolBody, TOOLS, useTool } from "./Tools"; import * as HP from "./HandProps"; import * as FP from "./FoodProps"; import * as HG from "./HandGear"; import { fallingThing } from "./Falling"; import { buildBench, buildSmashDrawn } from "./Smash"; import { phoneBeat, type PhoneSay } from "./PhoneHand"; import { tvSet } from "./TvSet";
+import { clearArms, lastArms } from "./Clear"; import { fitThing, lastThings } from "./Things"; import { layersOf, onSheets, type Layers } from "./Layers"; import { cinePass, cineStage, type CinePass } from "./Cine"; import { plainSet } from "./CineSet"; import { buildCineStreet, CINE_DAY, CINE_TINT, type CineSet } from "./CineStreet"; import { buildCineKitchen } from "./CineKitchen"; import { acted, buildStairs, buildTable, TABLE_AT } from "./Moves"; import { armsBack, armsPlain, floorSpot, thingsTrue } from "./TrueThings"; import { dripOff, LOW_TOOLS, toolBody, TOOLS, useTool } from "./Tools"; import * as HP from "./HandProps"; import * as FP from "./FoodProps"; import * as HG from "./HandGear"; import { fallingThing } from "./Falling"; import { buildBench, buildSmashDrawn } from "./Smash"; import { phoneBeat, type PhoneSay } from "./PhoneHand"; import { tvSet } from "./TvSet";
 import { VOICE, cueArms, cueMood, hash, headNod, listenNod, headTilt, idle, noise, seedOf, swell, talkGesture, warp } from "./Natural";
 import { buildAtmos, buildNightKey } from "./Atmos";
 import { buildParty } from "./Party";
@@ -6160,7 +6160,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ marks, phone, titleRows = 2, clean
     { const H = b.s.userData.planoHold as { k: string; S: Slide[] } | undefined; if (H?.S.length && !H.k.startsWith(`${shotKey}|`)) { slideAll(H.S, false); b.s.userData.planoHold = undefined; } }   // los que se juntaron para otro plano vuelven a su sitio
     BEAT.bt = bt; BEAT.bd = bd; b.ups.forEach((u) => u(t));   // el reloj del beat, antes de mover el sitio: en un plano de detalle sin protagonista las luces de la Tierra no se apagaban nunca (24-12-2026)
     e3.root.visible = !!person;
-    let pivot: THREE.Vector3 | null = null;
+    let pivot: THREE.Vector3 | null = null, sheets: Layers | undefined;
     const pair = person && e2 && person2 ? pairWorld(b.name, person.fx, person2.fx, person.size ?? size, t, shot) : null;   // nunca uno encima del otro
     const exOn = ex.length > 0 && !person2;   // con caricaturas, Earl en el centro y ellas a los lados (como los alemanes de la referencia)
     let lieAt: { X: number; Z: number; sd: number; y?: number } | null = null, lieAt2: { X: number; Z: number; sd: number; y?: number } | null = null;   // quien está tumbado en el suelo: dónde y hacia qué lado tiene los pies
@@ -6574,7 +6574,9 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ marks, phone, titleRows = 2, clean
           const go = (k: number): { q: Reframe | null; S: Slide[] } | null => { const q = M.length ? handFaces(M, (id) => k * loose(id)) : null; if (!q?.moves.length) return { q, S: [] }; at(T[3]); const S = slidesOf(b.s, c, q.moves), folk = siteFolk(b.s);   // sin tapar a nadie ni ningún cartel, ni quedar detrás de algo (Sight.ts)
             return [T[1], T[3], T[5]].some((u) => { at(u); const v = sights(b.s, c, folk); slideAll(S, true); const bad = worse(v, sights(b.s, c, folk)); slideAll(S, false); return bad; }) ? null : { q, S }; };
           const { q, S } = go(1) ?? go(0.5) ?? go(0)!; U.planoHold = { k: key, q, S }; if (q) how(`caras enteras: abre ${(1 / q.z).toFixed(2)}, corre ${q.dx.toFixed(2)}, junta ${S.length}`); back(); }
-        chinsFree(b.s, c, () => siteFolk(b.s), noCaptions() ? 1870 : CAPTION_BAND[0] - 10, key, T, at, back); VOICE.now = live; }
+        chinsFree(b.s, c, () => siteFolk(b.s), noCaptions() ? 1870 : CAPTION_BAND[0] - 10, key, T, at, back);
+        { const S = b.s.userData as { hojas?: { k: string; L: Layers } }; if (S.hojas?.k !== key) { S.hojas = { k: key, L: layersOf(b.s, c, () => siteFolk(b.s), [T[0], T[2], T[4], T[6]], at) }; back(); } sheets = S.hojas.L; }   // los que están tan juntos que se cortan, cada uno en su hoja (Layers.ts, 29-12-2026)
+        VOICE.now = live; }
       if (H1 && !phoneSet && !plano) { const e = c.projectionMatrix.elements, q = Math.max(0, Math.min(3.999, (4 * bt) / Math.max(0.1, bd))), i = Math.floor(q), f = q - i; c.position.lerpVectors(p, c.position, H1.r); e[0] *= H1.z; e[5] *= H1.z; e[8] = H1.z * e[8] + H1.d8; e[9] = H1.z * e[9] + H1.d9 + H1.up[i] + (H1.up[i + 1] - H1.up[i]) * f * f * (3 - 2 * f);
         c.projectionMatrixInverse.copy(c.projectionMatrix).invert(); c.updateMatrixWorld(); H1.off.forEach((o) => { if (o.visible) { o.visible = false; stOcc.push(o); } }); }
     } else if (move) {
@@ -6837,7 +6839,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ marks, phone, titleRows = 2, clean
         base: toonBase(b.name), indoor: !!room, tod: hour, party: lights === "party" || stS?.step.lights === "party", grade,
         stage: stS ? `${stS.def === STAGES.boss_fight ? "boss_fight" : stS.def === STAGES.powerup ? "powerup" : ""}:${stS.step.n}:${stS.sbt.toFixed(3)}` : "",
       });
-      renderCavity(rRef.current, p, b.s, c);
+      const asWas = onSheets(sheets, c); renderCavity(rRef.current, p, b.s, c); asWas();
     } else { c.layers.enable(OVER_INK); rRef.current.render(b.s, c); }
     stOcc.forEach((o) => { o.visible = true; });
     checkGl(rRef.current);

@@ -36,7 +36,7 @@ SEATED.body = seatBody;   // lo pone la mezcla de gestos (Body.blended): del boc
 /** ¿Está sentado ahora? (0–1). `seat`, `was`: si este gesto y el anterior son de los que se hacen sentados. */
 export const seatedHow = (pose: string, bt: number, from?: string, seat = false, was = false) => { const w = was || from === "sit"; return pose === "sit_down" || pose === "stand_up" ? seatedK(pose, bt) : seat || pose === "sit" ? (!from || w || from === "sit_down" ? 1 : ss(bt / 0.3)) : w ? 1 - ss(bt / 0.25) : 0; };
 /** Lo del sitio que para un rayo: ni la gente, ni los halos, ni lo transparente. */
-function things(scene: THREE.Object3D): THREE.Object3D[] {
+export function things(scene: THREE.Object3D): THREE.Object3D[] {
   const all: THREE.Object3D[] = [], walk = (o: THREE.Object3D) => { if (!o.visible || o.userData.celActor || o.userData.noInk || o.userData.lap /* la manta de las piernas no es el asiento (30-12-2026) */) return; const m = o as THREE.Mesh; if (m.isMesh && m.geometry?.attributes?.position) { const q = (Array.isArray(m.material) ? m.material[0] : m.material) as THREE.Material; if (q.visible && !(q.transparent && q.opacity < 0.5)) all.push(m); } o.children.forEach(walk); };
   walk(scene); return all;
 }
@@ -45,7 +45,7 @@ export function seenBox(o: THREE.Object3D, B = new THREE.Box3()): THREE.Box3 { B
 /** Los que tienen piernas y salen en el sitio. */
 const cast = (scene: THREE.Object3D) => { const L: THREE.Object3D[] = []; scene.traverse((o) => { if (o.userData.celActor && !o.userData.noLegs) L.push(o); }); return L; };
 /** La cadera de `root` (ya sentado) y el asiento que tiene debajo. */
-function under(root: THREE.Object3D, all: THREE.Object3D[]) {
+export function under(root: THREE.Object3D, all: THREE.Object3D[]) {
   const L = root.userData.legs as LegG[] | undefined; if (!L?.length || !L[0].hip.visible || !L[0].hip.parent) return null; root.updateWorldMatrix(true, true);
   const body = L[0].hip.parent, s = body.getWorldScale(new THREE.Vector3()).y, hx = Math.abs(L[0].hip.position.x) * s, c = body.localToWorld(new THREE.Vector3(0, L[0].hip.position.y, L[0].hip.position.z)), d = new THREE.Vector3(0, 0, 1).transformDirection(body.matrixWorld).setY(0);
   if (d.lengthSq() < 0.2) return null; d.normalize(); const side = new THREE.Vector3(d.z, 0, -d.x), P = new THREE.Vector3(), lt = -L[0].knee.position.y * s, thigh = { r: thighUnder(L[0], c, d, s) }, shin = { r: 0.09 * s, len: -((L[0].knee.userData.sole as [number, number] | undefined)?.[0] ?? -0.38) * s }, feet = root.getWorldPosition(new THREE.Vector3()).y;
@@ -56,15 +56,21 @@ function under(root: THREE.Object3D, all: THREE.Object3D[]) {
   const dy = ys + thigh.r - 0.02 * s - c.y; if (Math.abs(dy) > MOST) return null;
   /** cuánto pasa el cojín de la corva (m), con la persona `u0` más adelante */
   const over = (u0: number) => { let e = -9; for (let u = 0.1 * s; u < lt + 0.9 * shin.len; u += 0.04 * s) { if (Math.max(top(u + u0, -hx, ys + 0.3 * s), top(u + u0, hx, ys + 0.3 * s)) < ys - 0.09) break; e = u; } return e - (lt - shin.r); };
-  return { s, hx, c, d, thigh, shin, lt, feet, top, over, ys, dy, on: near(ys)[0]!.object, floor: ys < 0.06 };
+  /** de la corva al canto de delante (m), si está a menos de medio metro y al otro lado cuelgan las piernas: un muelle, un banco, un escalón. 9 si no hay canto */
+  const brink = () => { const low = (u: number) => Math.max(top(u, -hx, ys + 0.12 * s), top(u, hx, ys + 0.12 * s)) < ys - 0.2 * s; for (let u = lt - shin.r; u < lt + 0.62 * s; u += 0.03 * s) if (low(u) && low(u + 0.08 * s) && low(u + 0.16 * s)) return u - (lt - shin.r); return 9; };
+  return { s, hx, c, d, thigh, shin, lt, feet, top, over, brink, ys, dy, on: near(ys)[0]!.object, floor: ys < 0.06 };
 }
+/** ¿Le cabe la cabeza `up` metros más arriba? */
+const headroom = (root: THREE.Object3D, all: THREE.Object3D[], up: number) => { let h: THREE.Object3D | null = null; root.traverse((o) => { if (!h && o.userData.head) h = o; }); if (!h) return true; const B = seenBox(h), P = B.getCenter(new THREE.Vector3()); RAY.set(P, new THREE.Vector3(0, 1, 0)); RAY.near = 0; RAY.far = B.max.y - P.y + up + 0.05; return !RAY.intersectObjects(all, false).length; };
 /** Lo que hay que mover a `root`, que ya está puesto en su postura de sentado. `null` si no tiene un asiento debajo. */
 export function sitOn(root: THREE.Object3D, all: THREE.Object3D[], rest?: () => number): Sit | null {
-  const q = under(root, all); if (!q || q.dy > 0.24 || q.dy < -0.14) return null;   // muy lejos de su asiento es a propósito, o un coche: como estaba
+  const q = under(root, all); if (!q || q.dy < -0.14) return null;
   const { s, hx, c, d, thigh, shin, lt, top, over, ys, floor } = q, P = c.clone(), dy = q.dy;
   P.setY(c.y + dy + 0.34 * s); RAY.set(P, d.clone().negate()); RAY.near = 0; RAY.far = 1.2 * s; const gap = (RAY.intersectObjects(all, false)[0]?.distance ?? 9) - 0.19 * s;   // el respaldo, a la altura del pecho
+  // EN UN CANTO (29-12-2026, los cinco pescando: el tablón del muelle les cortaba por la cintura y las piernas les salían por debajo): el muelle no puede bajar, así que sube la persona, se echa hasta el canto y le cuelgan las piernas por delante
+  const edge = floor || rest || gap < 0.5 * s ? 9 : q.brink(), ledge = edge <= 0.5 * s; if (dy > 0.24 && !(ledge && headroom(root, all, dy))) return null;   // muy lejos de su asiento es a propósito, o un coche: como estaba
   const feet = (u0: number) => Math.max(...[0.02, 0.1, 0.18].flatMap((u) => [-hx, hx].map((x) => top(lt + u * s + u0, x, ys + 0.12 * s)))), stool = (h: number) => h > q.feet + 0.12 && h > ys - 0.22 && h < ys + 0.08;   // algo donde irían los pies, a la altura del asiento
-  let fwd = clamp(-gap, 0, 0.22 * s), out = 0; const far = over(fwd); if (floor || !rest && stool(feet(fwd))) out = 1; else if (far > 0.03) { if (far <= 0.38 * s) fwd += far; else out = 1; }
+  let fwd = clamp(-gap, 0, 0.22 * s), out = 0; const far = over(fwd); if (ledge) fwd += edge; else if (floor || !rest && stool(feet(fwd))) out = 1; else if (far > 0.03) { if (far <= 0.38 * s) fwd += far; else out = 1; }
   const hipY = c.y + dy, ground = rest ? q.feet : Math.max(...[-hx, hx].map((x) => top(lt + 0.05 * s + fwd, x, hipY))), tilt = ground < -5 || ground < hipY - 1.25 * shin.len ? 0 : Math.asin(clamp((ground + shin.len - hipY) / lt, -0.3, 0.45));   // el pie, en el suelo
   const back = floor || gap < 0.04 ? 0 : -Math.min(0.3 * s, gap - 0.02), reach = lt + shin.len - 0.08 * s, heel = Math.max(...[-hx, hx].map((x) => top(reach + back, x, ys + 0.25 * s))), drop = Math.asin(clamp((hipY - (heel > ys - 0.2 && heel > q.feet + 0.05 ? heel : floor ? ys : ys - 0.02) - SOLE * s) / reach, -0.2, 0.5));
   return { dy, fwd, tilt, out: rest ? 1 : out, back, drop, rest };
