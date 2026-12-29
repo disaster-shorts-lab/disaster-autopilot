@@ -576,7 +576,7 @@ def produce(ep_path: Path, out: Path, voice_mode: str = "auto", do_render: bool 
 
     from . import patch_voice
     kept = saved_voice(ep, ep_path, out / "voice_raw.wav")   # la misma narración ya se grabó bien: no se gasta otra petición (cupo de 10 al día)
-    fix = None if kept or voice_mode not in ("auto", "gemini") else mended(ep, out, voice_mode, log)   # solo cambian unas frases: se graban esas y se encajan en la voz del último render (29-12-2026)
+    fix = None if kept or voice_mode == "silence" else mended(ep, out, voice_mode, log)   # solo cambian unas frases: se graban esas y se encajan en la voz del último render (29-12-2026)
     if fix:
         voice_wav, timed, engine, method, tempo = fix["wav"], fix["timed"], fix["engine"], fix["method"], fix["tempo"]
     else:

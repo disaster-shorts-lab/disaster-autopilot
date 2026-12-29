@@ -73,9 +73,11 @@ def test_poco_se_dibuja_y_mucho_se_mira():
 def test_los_sitios_de_otro_video_no_obligan_a_mirar_este(monkeypatch):
     """`kit_places.json` lleva los sitios de todos los vídeos y crece cada día: solo cuentan los de este y, de sus hermanos, lo que comparten."""
     monkeypatch.setattr(T, "LITTLE", 0); L = [{"name": n, "desc": n, "wall": "w", "props": [["sofa", 0, 0]]} for n in ("a0", "b0", "c0", "a1", "b1", "c1", "a2", "b2", "c2", "a3", "b3", "c3")]; p = video(); S = T.sites(p, L); old = before(p); old["takes"]["sites"] = S
-    assert len(S) == 12 and T.sites(p, [*L, {"name": "zz", "wall": "w", "props": []}]) == S and len(how(T.plan(p, old, "E1", place=S), "keep")) == len(T.pieces(p))
+    assert len(S) == 13 and T.sites(p, [*L, {"name": "zz", "wall": "w", "props": []}]) == S and len(how(T.plan(p, old, "E1", place=S), "keep")) == len(T.pieces(p))
     M = copy.deepcopy(L); M[7]["props"][0][1] = 1.5; N = T.sites(p, M); assert [k for k in S if S[k] != N[k]] == ["toon_b2"] and {q.split(".")[0] for q in how(T.plan(p, old, "E1", place=N), "look")} == {"s2", "s3", "s4"}   # el sofá de un sitio, movido
     assert [k for k, v in T.sites(p, [*L, {"name": "a0bis", "wall": "w", "props": []}]).items() if v != S[k]] == ["toon_a0"]   # un hermano (la misma habitación en otro plano) sí cuenta
+    n = copy.deepcopy(p); n["scenes"][3]["visual"]["beats"][2]["bg"] = "toon_a3"; assert {q.split(".")[0] for q in how(T.plan(n, old, "E1", place=T.sites(n, L)), "look")} == {"s3", "s4"}   # cambiar un sitio en una escena no pone en duda las demás
+    M = copy.deepcopy(L); M[10]["props"].append(["big_moon", 0, 0]); assert len(how(T.plan(p, old, "E1", place=T.sites(p, M)), "look")) == len(T.pieces(p))   # la luna es la misma en todo el vídeo: si un sitio trae la suya, en los demás no sale
 
 
 def test_si_una_escena_se_alarga_las_de_detras_se_aprovechan_corridas(monkeypatch):

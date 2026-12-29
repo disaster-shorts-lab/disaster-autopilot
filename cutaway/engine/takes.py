@@ -101,10 +101,10 @@ def scene_key(props: dict, i: int) -> str:
     S, fps = props["scenes"], int(props.get("fps") or FPS); near = [S[j] for j in (i - 1, i, i + 1) if 0 <= j < len(S)]
     a, z = int(near[0]["start"]), int(near[-1]["start"]) + int(near[-1]["frames"]); a0 = int(S[i]["start"])
     whole = {k: v for k, v in props.items() if k not in ("scenes", "mouth", "voiceLevel", "accents", "total_frames")}
-    places = sorted({str(b.get("bg")) for s in S for b in [s["visual"], *(s["visual"].get("beats") or [])] if b.get("bg")})
     voice = [(props.get("mouth") or "")[a:z], [round(v, 2) for v in (props.get("voiceLevel") or [])[a:z]], [_beat(q, a0, fps) for q in props.get("accents") or [] if a <= _at(q) * fps < z]]
     round_trip = [int(props["total_frames"]) - a0, _shift(S[0], int(S[0]["start"]), fps)] if props.get("loop") and i == len(S) - 1 else None   # en un final en bucle, la última escena acaba enseñando el principio
-    return _digest([whole, places, [_shift(s, a0, fps) for s in near], voice, i == 0, i == len(S) - 1, round_trip])
+    moves = any(s["visual"].get("transition") not in (None, "cut") for s in S[i:i + 2])   # la variante de una transición sale de su número de orden
+    return _digest([whole, [_shift(s, a0, fps) for s in near], voice, i == 0, i == len(S) - 1, i if moves else None, round_trip])
 
 
 def _at(q) -> float:
@@ -150,8 +150,10 @@ def sites(props: dict, places: list[dict] | None = None) -> dict[str, str]:
         L = places if places is not None else json.loads(PLACES.read_text(encoding="utf-8"))["places"]
     except (OSError, ValueError, KeyError):
         return {}
-    at = {f"toon_{q['name']}": i for i, q in enumerate(L)}; out = {}
-    for bg in sorted({b for s in props["scenes"] for b in _bgs(s)} & set(at)):
+    at = {f"toon_{q['name']}": i for i, q in enumerate(L)}; used = sorted({b for s in props["scenes"] for b in _bgs(s)} & set(at)); out = {}
+    # la luna del cielo es la misma en todo el vídeo: si algún sitio trae la suya, en los demás no sale (Kin.ownsMoon) y su fase depende del primero
+    out["luna"] = _digest([any(re.search(r'"(big_|full_)?moon"', json.dumps(L[at[b]].get("props") or [])) or re.search(r"\bno moon\b", str(L[at[b]].get("desc") or ""), re.I) for b in used), props["scenes"][0]["visual"].get("bg")])
+    for bg in used:
         i = at[bg]; kin = [[*(q.get(k) for k in ("name", "desc", "indoor", "wall", "floor", "ground", "sky", "windows")), [str(x[0]) for x in q.get("props") or [] if isinstance(x, list) and x]] for q in L[max(0, i - 80):i + 81] if q["name"][:2] == L[i]["name"][:2]]
         out[bg] = _digest([L[i], kin])
     return out
@@ -180,7 +182,7 @@ def plan(props: dict, old: dict | None, engine: str, only: str = "", place: dict
             out.append({**q, "how": "draw", "why": "pedida" if mine else "nueva o de otro largo"}); continue
         if speech(props, q) != speech(old["props"], o):
             out.append({**q, "how": "draw", "why": "dice otra cosa"}); continue
-        same = key[i] == okey[j] and engine == old["takes"].get("engine") and all(place.get(b) == (old["takes"].get("sites") or {}).get(b) for s in props["scenes"][max(0, i - 1):i + 2] for b in _bgs(s))
+        same = key[i] == okey[j] and engine == old["takes"].get("engine") and all(place.get(b) == (old["takes"].get("sites") or {}).get(b) for b in {"luna"}.union(*(_bgs(s) for s in props["scenes"][max(0, i - 1):i + 2])))
         out.append({**q, "from": o["key"], "was": o["a"], "how": "keep" if same or only.strip() else "look", "why": "igual" if same else "no se ha pedido" if only.strip() else "por mirar"})
     if 0 < sum(q["b"] - q["a"] + 1 for q in out if q["how"] == "look") <= LITTLE * fps:   # mirar cuesta una máquina y un par de minutos más de espera: si es poco, se dibuja y ya está
         out = [{k: v for k, v in q.items() if k not in ("from", "was")} | {"how": "draw", "why": "puede haber cambiado"} if q["how"] == "look" else q for q in out]
