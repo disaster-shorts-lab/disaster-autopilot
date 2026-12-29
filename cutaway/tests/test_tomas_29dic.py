@@ -21,7 +21,7 @@ def video(n=4, frames=150):
 
 
 def before(p, engine="E1", form=None):
-    return {"props": copy.deepcopy(p), "takes": {"form": form or T.FORM, "engine": engine, "run": "1", "artifact": "tomas-x", "commit": "abc", "pieces": [{"key": q["key"], "spf": 4} for q in T.pieces(p)]}}
+    return {"props": copy.deepcopy(p), "takes": {"form": form or T.FORM, "engine": engine, "run": "1", "artifact": "tomas-x", "commit": "abc", "pieces": [{"key": q["key"], "a": q["a"], "b": q["b"], "spf": 4} for q in T.pieces(p)]}}
 
 
 def how(P, h):
@@ -89,6 +89,12 @@ def test_los_sitios_de_otro_video_no_obligan_a_mirar_este(monkeypatch):
 def test_si_una_escena_se_alarga_las_de_detras_se_aprovechan_corridas(monkeypatch):
     monkeypatch.setattr(T, "LITTLE", 0); p = video(); P = T.plan(longer(p, 0, 10), before(p), "E1"); assert {q["shot"] for q in P if q["how"] == "draw"} == {"s1.3"}
     last = P[-1]; assert last["how"] == "keep" and last["was"] == last["a"] - 10 and last["from"] == last["key"]
+
+
+def test_si_las_tomas_se_cortaron_de_otra_manera_no_se_dan_por_buenas(monkeypatch):
+    """30-12-2026: al pasar de dos segundos a 1,2 por toma, doce guardadas «servían» con otro largo; al unir no cuadraban y las dibujaba todas una sola máquina, después que las demás."""
+    p = video(); monkeypatch.setattr(T, "PIECE", 60); old = before(p); monkeypatch.undo(); P = T.plan(p, old, "E1"); files = {q["key"]: (q["a"], q["b"]) for q in old["takes"]["pieces"]}
+    assert how(P, "draw") and all(files[q["from"]][1] - files[q["from"]][0] == q["b"] - q["a"] for q in P if q["how"] == "keep")
 
 
 def test_si_dice_otra_cosa_se_dibuja_sin_mirar(monkeypatch):

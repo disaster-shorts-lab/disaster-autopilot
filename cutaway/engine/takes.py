@@ -185,11 +185,11 @@ def plan(props: dict, old: dict | None, engine: str, only: str = "", place: dict
     P = pieces(props); fps = int(props.get("fps") or FPS); place = place or {}
     if not old or only.strip() == "todo" or old["takes"].get("form") != FORM or old["takes"].get("lock", lock()) != lock() or (old["props"].get("width"), old["props"].get("height"), old["props"].get("fps")) != (props.get("width"), props.get("height"), props.get("fps")):
         return [{**q, "how": "draw", "why": "entero" if only.strip() == "todo" else "la primera vez" if not old else "hecho de otra forma"} for q in P]
-    was = pieces(old["props"]); have = {q["key"] for q in old["takes"]["pieces"]}; key, okey = [scene_key(props, i) for i in range(len(props["scenes"]))], [scene_key(old["props"], i) for i in range(len(old["props"]["scenes"]))]
+    was = pieces(old["props"]); have = {q["key"]: (q["a"], q["b"]) for q in old["takes"]["pieces"]}; key, okey = [scene_key(props, i) for i in range(len(props["scenes"]))], [scene_key(old["props"], i) for i in range(len(old["props"]["scenes"]))]
     ids = {s["id"]: i for i, s in enumerate(old["props"]["scenes"])}; twin = {k: i for i, k in enumerate(okey)}; by = {(q["scene"], q["key"].split(".", 1)[1]): q for q in was}; out = []
     for q in P:
         i = q["scene"]; j = twin.get(key[i], ids.get(props["scenes"][i]["id"])); o = by.get((j, q["key"].split(".", 1)[1])); mine = bool(only.strip()) and wanted(only, q, fps)
-        if mine or not o or o["key"] not in have or o["b"] - o["a"] != q["b"] - q["a"] or o["a"] - o["seed"] != q["a"] - q["seed"]:
+        if mine or not o or have.get(o["key"]) != (o["a"], o["b"]) or o["b"] - o["a"] != q["b"] - q["a"] or o["a"] - o["seed"] != q["a"] - q["seed"]:
             out.append({**q, "how": "draw", "why": "pedida" if mine else "nueva o de otro largo"}); continue
         if speech(props, q) != speech(old["props"], o):
             out.append({**q, "how": "draw", "why": "dice otra cosa"}); continue
