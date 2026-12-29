@@ -318,6 +318,7 @@ def tighten(voice_wav: Path, n_words: int, dest: Path, log: RunLogger, target_wp
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(tight), "-af", f"atempo={tempo:.3f}", str(dest)], check=True)
     else:
         shutil.copyfile(tight, dest)
+    tighten.tempo = tempo if abs(tempo - 1) > 0.02 else 1.0
     log.log("voice_paced", raw_s=round(audio_duration(voice_wav), 2), tight_s=round(dur, 2), tempo=round(tempo, 3),
             wps=round(n_words / max(audio_duration(dest), 0.1), 2))
     return dest
@@ -515,6 +516,57 @@ def fit(video: Path, dest: Path, duration: float, target_mb: float = 87.0) -> No
         f.unlink(missing_ok=True)
 
 
+def polish(ep: dict, voice_raw: Path, engine: str, out: Path, mode: str, log: RunLogger, tempo: float | None = None) -> tuple[Path, list, str, float]:
+    """De la toma a la voz del vídeo: pausas y ritmo, tiempo de cada palabra, actuación y pitidos. `tempo`: el de otra toma, para que una frase suelta vaya a su mismo paso (patch_voice.py)."""
+    humor, silent = ep.get("format") == "humor", engine == "silence"; tighten.tempo = 1.0
+    if silent:
+        voice_wav = voice_raw
+    else:
+        pace = (HUMOR_WPS, HUMOR_KEEP_PAUSE, HUMOR_MAX_TEMPO, HUMOR_MIN_TEMPO, True) if humor else ()
+        if tempo is not None:
+            pace = (HUMOR_WPS if humor else TARGET_WPS, HUMOR_KEEP_PAUSE if humor else 0.3, tempo, tempo, humor)
+        voice_wav = tighten(voice_raw, len(words(narration_text(ep))), out / "voice.wav", log, *pace)
+    used = tighten.tempo
+    if humor and not silent and tempo is None:
+        voice_wav = calm_down(ep, voice_wav, engine, out, mode, log)
+    timed, method = word_times(ep, voice_wav, log)
+    from . import acting, bleep   # pausas antes de revelaciones y ritmo por escena, sobre la voz ya alineada
+    if not silent and acting.needed(ep):
+        voice_wav, timed = acting.perform(ep, voice_wav, timed, out / "voice_acted.wav")
+        log.log("voice_acted", duration_s=round(timed[-1][1], 2))
+    if not silent and bleep.flagged(ep):
+        voice_wav, timed = bleep.apply(ep, voice_wav, timed, out / "voice_bleeped.wav")
+        log.log("bleeps", n=len(bleep.flagged(ep)))
+    return voice_wav, timed, method, used
+
+
+def takes_props(ep_id: str) -> dict | None:
+    """Los planos del último render guardado de este vídeo."""
+    from . import takes
+    raw = takes._raw(os.environ.get("GITHUB_REPOSITORY", ""), f"contents/cutaway_out/{ep_id}/props.json?ref=renders", os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN") or "") if os.environ.get("GITHUB_REPOSITORY") else None
+    return json.loads(raw) if raw else None
+
+
+def mended(ep: dict, out: Path, mode: str, log: RunLogger) -> dict | None:
+    """La voz del último render con solo las frases nuevas grabadas (patch_voice.py), o `None` si hay que grabarla entera."""
+    from . import patch_voice
+    try:
+        was = patch_voice.previous(ep["episode_id"], out / "voz_antes.wav")
+        if not was:
+            return None
+        def record(sub: dict, tempo: float | None):
+            d = out / "remiendo"; d.mkdir(exist_ok=True); raw, engine = synthesize(sub, d / "voice_raw.wav", mode, log); wav, timed, method, _ = polish(sub, raw, engine, d, mode, log, tempo or 1.0)
+            if method not in ("forced", "whisper"):
+                raise RuntimeError(f"sin el tiempo de cada palabra ({method})")
+            return wav, timed, engine
+        fix = patch_voice.mend(ep, was, out / "voz_antes.wav", out, record, log)
+        if fix:
+            word_times.match = was.get("match")
+        return fix and {**fix, "engine": was["engine"], "method": was.get("method") or "forced", "tempo": was.get("tempo") or 1.0}
+    except Exception as exc:   # noqa: BLE001 — si no encaja, la toma entera, como siempre
+        log.log("voice_mend_failed", error=f"{type(exc).__name__}: {exc}"[:300]); return None
+
+
 def produce(ep_path: Path, out: Path, voice_mode: str = "auto", do_render: bool = True, frames: str | None = None, stage: str = "all") -> dict:
     out = Path(out).resolve()
     out.mkdir(parents=True, exist_ok=True)
@@ -522,23 +574,16 @@ def produce(ep_path: Path, out: Path, voice_mode: str = "auto", do_render: bool 
     ep = load_and_validate(ep_path)
     log.log("episode_valid", episode=ep["episode_id"], scenes=len(ep["scenes"]), words=len(words(narration_text(ep))))
 
+    from . import patch_voice
     kept = saved_voice(ep, ep_path, out / "voice_raw.wav")   # la misma narración ya se grabó bien: no se gasta otra petición (cupo de 10 al día)
-    kept = better_voice(ep, kept, out, voice_mode, log)
-    voice_raw, engine = kept or synthesize(ep, out / "voice_raw.wav", voice_mode, log)
-    log.log("voice_done", engine=engine, reused=bool(kept))
-    voice_wav = (tighten(voice_raw, len(words(narration_text(ep))), out / "voice.wav", log, *((HUMOR_WPS, HUMOR_KEEP_PAUSE, HUMOR_MAX_TEMPO, HUMOR_MIN_TEMPO, True) if ep.get("format") == "humor" else ()))
-                 if engine != "silence" else voice_raw)
-    if ep.get("format") == "humor" and engine != "silence":
-        voice_wav = calm_down(ep, voice_wav, engine, out, voice_mode, log)
-    timed, method = word_times(ep, voice_wav, log)
-    from . import acting   # pausas antes de revelaciones y ritmo por escena, sobre la voz ya alineada
-    if engine != "silence" and acting.needed(ep):
-        voice_wav, timed = acting.perform(ep, voice_wav, timed, out / "voice_acted.wav")
-        log.log("voice_acted", duration_s=round(timed[-1][1], 2))
-    from . import bleep
-    if engine != "silence" and bleep.flagged(ep):
-        voice_wav, timed = bleep.apply(ep, voice_wav, timed, out / "voice_bleeped.wav")
-        log.log("bleeps", n=len(bleep.flagged(ep)))
+    fix = None if kept or voice_mode not in ("auto", "gemini") else mended(ep, out, voice_mode, log)   # solo cambian unas frases: se graban esas y se encajan en la voz del último render (29-12-2026)
+    if fix:
+        voice_wav, timed, engine, method, tempo = fix["wav"], fix["timed"], fix["engine"], fix["method"], fix["tempo"]
+    else:
+        kept = better_voice(ep, kept, out, voice_mode, log)
+        voice_raw, engine = kept or synthesize(ep, out / "voice_raw.wav", voice_mode, log)
+        log.log("voice_done", engine=engine, reused=bool(kept))
+        voice_wav, timed, method, tempo = polish(ep, voice_raw, engine, out, voice_mode, log)
     from . import photos   # fotos reales (dominio público / CC) que pida el episodio
     got = photos.fetch(ep, log); need = sum(1 for _ in photos._graphics(ep))
     log.log("photos", available=got, requested=need)
@@ -547,6 +592,8 @@ def produce(ep_path: Path, out: Path, voice_mode: str = "auto", do_render: bool 
     ep.setdefault("_id", ep_path.stem)
     tl = timeline.build(ep, timed, FPS)
     log.log("timeline", method=method, duration_s=round(tl["duration_s"], 2), cuts=[round(c, 2) for c in tl["cuts_s"]])
+    if engine != "silence":
+        patch_voice.keep(ep, voice_wav, timed, tl["lead_s"], engine, tempo, out, method, getattr(word_times, "match", None))
 
     ch = channel()
     props = {"fps": FPS, "width": 1080, "height": 1920, "total_frames": tl["total_frames"],
@@ -561,7 +608,10 @@ def produce(ep_path: Path, out: Path, voice_mode: str = "auto", do_render: bool 
         props["voiceLevel"] = envelope(voice_wav, FPS, tl["total_frames"], tl["lead_s"])
         try:   # la boca por sonidos y los golpes de la voz (26-12-2026); si algo falla, la boca de siempre por letras
             m = track([w for s in tl["scenes"] for w in s.get("words") or []], tl["total_frames"], FPS, tl["lead_s"], voice_wav, props["voiceLevel"], headline_words(tl["scenes"]))
-            props.update(mouth=m["mouth"], voiceLevel=m["level"], accents=m["accents"]); foley.VOICE = m["accents"]; log.log("mouth", shapes=len(set(m["mouth"])), accents=len(m["accents"]))
+            props.update(mouth=m["mouth"], voiceLevel=m["level"], accents=m["accents"])
+            if fix and (was := takes_props(ep["episode_id"])):
+                patch_voice.restore(props, was, fix["kept"])
+            foley.VOICE = props["accents"]; log.log("mouth", shapes=len(set(m["mouth"])), accents=len(m["accents"]))
         except Exception as exc:   # noqa: BLE001
             log.log("mouth_failed", error=f"{type(exc).__name__}: {exc}"[:300])
     from .shots import check_props   # norma de ritmo (Luis, 2-12-2026): nunca renderizar un 3D con planos de más de 2,2 s
