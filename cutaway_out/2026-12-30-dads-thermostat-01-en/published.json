@@ -1,0 +1,20 @@
+{
+  "episode_id": "2026-12-30-dads-thermostat-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b340052ee76f8b08e17a38f",
+      "cover_s": 1.45
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b3400538c7ad6599fe5baa0",
+      "cover_s": 1.45
+    }
+  },
+  "due_at": "2026-12-30T12:57:43.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798570064/mayday/episodes/2026-12-30-dads-thermostat-01-en/e893400a3005e9523447.mp4"
+}
