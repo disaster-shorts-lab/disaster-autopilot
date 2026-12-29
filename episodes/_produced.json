@@ -2918,7 +2918,7 @@
       "id": "2026-12-28-mechanical-bull-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "published",
       "render_run": 52188959482,
       "render": {
         "qa": "passed",
@@ -2936,7 +2936,18 @@
         ],
         "youtube_via": "direct",
         "due_at": "2026-12-29T17:58:00.000Z",
-        "publish_run": 52188959482
+        "publish_run": 52188959482,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent",
+          "youtube": "direct"
+        },
+        "confirm_tries": 1,
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhiqtwcPa2g/",
+          "tiktok": "https://tiktok.com/@mayday.atlas/video/7724786866582490407",
+          "youtube": "https://youtube.com/shorts/MY_IOZkO4TQ"
+        }
       },
       "note": "Producción automática (GitHub) 19:00. QA superado (62.2 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer). 28-12 12:10: movido al 29-12 19:00 (Luis: su hueco para el castillo) · 28-12 12:43: YouTube, versión nueva https://youtube.com/shorts/MY_IOZkO4TQ (la vieja, borrada por Luis)"
     },
@@ -3055,7 +3066,7 @@
       "id": "2026-12-29-box-mansion-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "published",
       "render_run": 52378829015,
       "render": {
         "qa": "passed",
@@ -3073,7 +3084,18 @@
         ],
         "youtube_via": "direct",
         "due_at": "2026-12-29T20:27:38.000Z",
-        "publish_run": 52378829015
+        "publish_run": 52378829015,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent",
+          "youtube": "direct"
+        },
+        "confirm_tries": 1,
+        "links": {
+          "instagram": "https://www.instagram.com/reel/Dhi76cOzufv/",
+          "tiktok": "https://tiktok.com/@mayday.atlas/video/7724825447879429415",
+          "youtube": "https://youtube.com/shorts/HQ-okTwkTe8"
+        }
       },
       "note": "Producción automática (GitHub) 21:30. QA superado (68.4 s, -14.2 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (direct)"
     },
@@ -3081,7 +3103,7 @@
       "id": "2026-12-29-everybody-runs-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "published",
       "render_run": 52395308138,
       "render": {
         "qa": "passed",
@@ -3099,7 +3121,18 @@
         ],
         "youtube_via": "buffer",
         "due_at": "2026-12-29T22:59:57.000Z",
-        "publish_run": 52401415854
+        "publish_run": 52401415854,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent",
+          "youtube": "sent"
+        },
+        "confirm_tries": 1,
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhjNRrguasS/",
+          "tiktok": "https://tiktok.com/@mayday.atlas/video/7724864683911564577",
+          "youtube": "https://www.youtube.com/shorts/TNEEnREQdYc"
+        }
       },
       "note": "Producción automática (GitHub) 00:00. QA superado (107.23 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)"
     },
