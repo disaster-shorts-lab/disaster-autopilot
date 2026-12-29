@@ -1,0 +1,71 @@
+{
+ "date": "2026-12-29",
+ "trends": [
+  "virginia vs clemson",
+  "nba trade ideas kyrie irving",
+  "bowl game schedule",
+  "rachael ray",
+  "harry potter series actor recast",
+  "blizzard warnings heavy snow gusts",
+  "social security office",
+  "ricky morton"
+ ],
+ "ideas": [
+  {
+   "title": "POV: You’re preparing for a 'Historic' Blizzard",
+   "premise": "Earl takes a blizzard warning so seriously he attempts to hibernate like a bear in his suburban living room.",
+   "cold_open": "The sky is gray... the end is nigh!",
+   "beats": [
+    "Earl buys 400 gallons of milk but forgets he is lactose intolerant.",
+    "He builds a 'survival' igloo inside his house using only frozen pizza boxes.",
+    "To save electricity, he tries to power his TV by running on a giant hamster wheel made of plywood.",
+    "The '11 feet of snow' turns out to be a light dusting that melts by noon.",
+    "Earl gets trapped in his pizza box igloo and has to be rescued by a neighborhood squirrel."
+   ],
+   "trend": "blizzard warnings heavy snow gusts",
+   "source": "google-trends-us · gemini/gemini-3-flash-preview"
+  },
+  {
+   "title": "What if the Social Security Office was a Luxury Club?",
+   "premise": "Earl hears about 'double payments' and thinks the local government office has turned into a high-stakes casino.",
+   "cold_open": "Put it all on Social Security, baby!",
+   "beats": [
+    "Earl shows up in a velvet tuxedo and tries to tip the security guard with a button.",
+    "He mistakes the 'Estimated Benefits' chart for a sportsbook betting line.",
+    "He tries to 'cash out' his 2027 COLA increase early to buy a gold-plated toaster.",
+    "The clerk explains he is 30 years too young, so Earl tries to age himself using white spray paint on his hair.",
+    "He gets kicked out but manages to 'win' a free plastic pen which he treats like a trophy."
+   ],
+   "trend": "social security office",
+   "source": "google-trends-us · gemini/gemini-3-flash-preview"
+  },
+  {
+   "title": "POV: You treat your life like the NBA Trade Deadline",
+   "premise": "Inspired by superstar trade rumors, Earl tries to 'trade' his boring responsibilities for a high-performance lifestyle.",
+   "cold_open": "I’m trading my cat for a Roomba!",
+   "beats": [
+    "Earl tries to trade his 'unlimited data plan' and a half-eaten burrito for a better parking spot.",
+    "He refuses to do laundry because he’s 'holding out for a better contract' from his washing machine.",
+    "He attempts a 'three-way trade' involving his neighbor’s lawnmower and a local bird’s nest.",
+    "An analyst (his own reflection) says the trade 'lacks logic' and fails the salary cap.",
+    "Earl ends up 'waived' by his own apartment and has to sign a 10-day contract with a park bench."
+   ],
+   "trend": "nba trade ideas kyrie irving",
+   "source": "google-trends-us · gemini/gemini-3-flash-preview"
+  },
+  {
+   "title": "What if your lunch was a 'Tear-Jerker'?",
+   "premise": "After seeing a famous TV chef get emotional, Earl decides every meal he cooks needs a tragic backstory.",
+   "cold_open": "This bologna... it’s just so brave.",
+   "beats": [
+    "Earl holds a candlelight vigil for a slice of American cheese.",
+    "He gets 'teary' explaining how the mustard never knew its father.",
+    "He refuses to toast the bread because it's 'not ready to face its fears.'",
+    "The sandwich becomes so 'meaningful' that Earl refuses to eat it and puts it in a shrine.",
+    "He ends up starving because he can't find an ingredient that hasn't suffered enough for his art."
+   ],
+   "trend": "rachael ray",
+   "source": "google-trends-us · gemini/gemini-3-flash-preview"
+  }
+ ]
+}
