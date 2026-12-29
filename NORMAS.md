@@ -1123,8 +1123,12 @@ Antes de enseñar una vista previa, tira de 2–3 fotogramas por segundo de TODO
 - **Lo que cae** (`falling`, `drop`): resbala por encima de la gente y de los animales, y se queda tumbado en el sofá, en la mesa o en el suelo. Con dos en plano, las cajas y las pelotas rebotan también en el segundo. Una pieza nueva que deje caer cosas:
   `userData.drop = { r, h, top, thin }` en cada una y lo demás es solo (`Things.rain`).
 - **Lo que llevan en la mano** no se mete en su dueño, ni en el de al lado, ni en la mesa, ni en el suelo (`Things.carried`): la mano se corre lo justo y la cosa va igual de derecha. El bastón mide lo que mide su dueño y se apoya en el suelo; la caña de
-  quien está sentado sale hacia el agua y no por delante de la cara del vecino. Un objeto que cambie de forma según quién lo lleve: `userData.fit(root)` en su pieza y `fitKey` con lo que ha quedado.
+  quien está sentado sale hacia el agua, por delante de él y no del vecino. Un objeto que cambie de forma según quién lo lleve: `userData.fit(root)` en su pieza y `fitKey` con lo que ha quedado.
 - **La gente de un plano puesto a mano no se funde nunca con el decorado** (`mergeStatic`): las piernas de quien solo saludaba se quedaban como estuvieran al montar el sitio.
+- **Un asiento que no puede bajar** (un muelle, un banco fijo, una grada: `lake_dock`): sube la persona, se echa hasta el canto y las piernas le cuelgan por delante (`SitFit.sitOn`, `brink`). A los cinco de la pesca el tablón les cortaba por la
+  cintura y las piernas les salían por debajo (Luis, 29-12: «ahí hay muchos que atraviesan»). La silla que cojea o chirría también baja.
+- **Cada uno en su hoja** (`Layers.ts`): con dos tan juntos que se cortan en pantalla (cabezas, alas de sombrero, colas, codos), el de delante tapa al de detrás, como en una serie dibujada. Se decide una vez por plano, tapando las menos caras posibles
+  (la del protagonista, la última), y nadie se mueve de su sitio en el encuadre ni pasa por delante de un plato o una mesa que le tapaba. No hay que hacer nada: se puede poner a la gente apretada, a 0,6 m unos de otros, sin miedo.
 - **Todo sale de la postura sostenida, no del vaivén.** Si la mano va o no en la mesa se decide con la figura en la que se queda (`userData.hands`, que deja `Body`) y con la altura de hombros del plano entero (`userData.tall`): decidido en cada fotograma,
   quien tenía la mano justo en el canto la subía y la bajaba con cada respiración.
-- **Control:** el ensayo avisa («a dad, fishing_rod se le mete en la cabeza de hero (12 cm) en 3,2 s», «…el brazo izquierdo en la mesa») y `tests/test_atraviesa_29dic.py`.
+- **Control:** el ensayo avisa («a dad, fishing_rod se le mete en la cabeza de hero (12 cm) en 3,2 s», «…el brazo izquierdo en la mesa», «a hero el asiento le corta por la cintura (25 cm)») y `tests/test_atraviesa_29dic.py`.

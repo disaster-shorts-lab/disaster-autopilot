@@ -56,8 +56,8 @@ export function under(root: THREE.Object3D, all: THREE.Object3D[]) {
   const dy = ys + thigh.r - 0.02 * s - c.y; if (Math.abs(dy) > MOST) return null;
   /** cuánto pasa el cojín de la corva (m), con la persona `u0` más adelante */
   const over = (u0: number) => { let e = -9; for (let u = 0.1 * s; u < lt + 0.9 * shin.len; u += 0.04 * s) { if (Math.max(top(u + u0, -hx, ys + 0.3 * s), top(u + u0, hx, ys + 0.3 * s)) < ys - 0.09) break; e = u; } return e - (lt - shin.r); };
-  /** de la corva al canto de delante (m), si está a menos de medio metro y al otro lado cuelgan las piernas: un muelle, un banco, un escalón. 9 si no hay canto */
-  const brink = () => { const low = (u: number) => Math.max(top(u, -hx, ys + 0.12 * s), top(u, hx, ys + 0.12 * s)) < ys - 0.2 * s; for (let u = lt - shin.r; u < lt + 0.62 * s; u += 0.03 * s) if (low(u) && low(u + 0.08 * s) && low(u + 0.16 * s)) return u - (lt - shin.r); return 9; };
+  /** de la corva al canto de delante (m), si está cerca y al otro lado cuelgan las piernas: un muelle, un banco, un escalón. 9 si no hay canto */
+  const brink = () => { const low = (u: number) => Math.max(top(u, -hx, ys + 0.12 * s), top(u, hx, ys + 0.12 * s)) < ys - 0.2 * s; for (let u = lt - shin.r; u < lt + 0.8 * s; u += 0.03 * s) if (low(u) && low(u + 0.08 * s) && low(u + 0.16 * s)) return u - (lt - shin.r); return 9; };
   return { s, hx, c, d, thigh, shin, lt, feet, top, over, brink, ys, dy, on: near(ys)[0]!.object, floor: ys < 0.06 };
 }
 /** ¿Le cabe la cabeza `up` metros más arriba? */
@@ -68,12 +68,18 @@ export function sitOn(root: THREE.Object3D, all: THREE.Object3D[], rest?: () => 
   const { s, hx, c, d, thigh, shin, lt, top, over, ys, floor } = q, P = c.clone(), dy = q.dy;
   P.setY(c.y + dy + 0.34 * s); RAY.set(P, d.clone().negate()); RAY.near = 0; RAY.far = 1.2 * s; const gap = (RAY.intersectObjects(all, false)[0]?.distance ?? 9) - 0.19 * s;   // el respaldo, a la altura del pecho
   // EN UN CANTO (29-12-2026, los cinco pescando: el tablón del muelle les cortaba por la cintura y las piernas les salían por debajo): el muelle no puede bajar, así que sube la persona, se echa hasta el canto y le cuelgan las piernas por delante
-  const edge = floor || rest || gap < 0.5 * s ? 9 : q.brink(), ledge = edge <= 0.5 * s; if (dy > 0.24 && !(ledge && headroom(root, all, dy))) return null;   // muy lejos de su asiento es a propósito, o un coche: como estaba
+  const edge = floor || rest || gap < 0.5 * s ? 9 : q.brink(), ledge = edge <= (dy > 0.24 ? 0.8 : 0.5) * s; if (dy > 0.24 && !(ledge && headroom(root, all, dy))) return null;   // muy lejos de su asiento es a propósito, o un coche: como estaba
   const feet = (u0: number) => Math.max(...[0.02, 0.1, 0.18].flatMap((u) => [-hx, hx].map((x) => top(lt + u * s + u0, x, ys + 0.12 * s)))), stool = (h: number) => h > q.feet + 0.12 && h > ys - 0.22 && h < ys + 0.08;   // algo donde irían los pies, a la altura del asiento
   let fwd = clamp(-gap, 0, 0.22 * s), out = 0; const far = over(fwd); if (ledge) fwd += edge; else if (floor || !rest && stool(feet(fwd))) out = 1; else if (far > 0.03) { if (far <= 0.38 * s) fwd += far; else out = 1; }
   const hipY = c.y + dy, ground = rest ? q.feet : Math.max(...[-hx, hx].map((x) => top(lt + 0.05 * s + fwd, x, hipY))), tilt = ground < -5 || ground < hipY - 1.25 * shin.len ? 0 : Math.asin(clamp((ground + shin.len - hipY) / lt, -0.3, 0.45));   // el pie, en el suelo
   const back = floor || gap < 0.04 ? 0 : -Math.min(0.3 * s, gap - 0.02), reach = lt + shin.len - 0.08 * s, heel = Math.max(...[-hx, hx].map((x) => top(reach + back, x, ys + 0.25 * s))), drop = Math.asin(clamp((hipY - (heel > ys - 0.2 && heel > q.feet + 0.05 ? heel : floor ? ys : ys - 0.02) - SOLE * s) / reach, -0.2, 0.5));
   return { dy, fwd, tilt, out: rest ? 1 : out, back, drop, rest };
+}
+/** Para el ensayo: los sentados a los que su asiento les corta por encima del muslo, [quién, qué pieza, metros]. En un coche o un vehículo, donde la puerta lo tapa, no se mira. */
+export function sunkIn(scene: THREE.Object3D, least = 0.08): [string, string, number][] {
+  const all = things(scene), out: [string, string, number][] = []; for (const r of cast(scene)) { if (((r.userData.seatedNow as number | undefined) ?? 0) < 0.99 || !shown(r)) continue; const q = under(r, all); if (!q || q.dy < least) continue; const on = `${seatOf(q.on, scene).userData.pieza ?? ""} ${topOf(q.on, scene).userData.pieza ?? ""}`.trim();
+    if (!/car\b|_car|truck|van\b|bus\b|cab\b|scooter|boat|sled|tub|pit/i.test(on)) out.push([String(r.userData.quien ?? r.userData.who ?? "?"), on || "el asiento", Math.round(q.dy * 1000) / 1000]); }
+  return out;
 }
 /** Todos los que se sientan en este plano, ajustados a lo que tienen debajo. `T`: siete momentos del plano; `at(u)` lo pone todo como en el segundo `u`. */
 export function seatThem(scene: THREE.Object3D, T: number[], at: (u: number) => void) {
@@ -128,8 +134,8 @@ function resting(scene: THREE.Object3D, g: THREE.Object3D, seated: THREE.Object3
 }
 /** De `y0` (los pies) a `ys` (el asiento), más corto; de ahí para arriba, `down` metros más abajo, entero. Lo que se mueve dentro de la pieza baja en bloque. */
 function squash(g: THREE.Object3D, y0: number, ys: number, down: number, at: (u: number) => void) {
-  const f = 1 - down / (ys - y0), map = (y: number) => (y <= y0 ? y : y >= ys ? y - down : y0 + (y - y0) * f), inv = new THREE.Matrix4(), rel = (o: THREE.Object3D) => inv.copy(g.matrixWorld).invert().multiply(o.matrixWorld).elements.map((v) => Math.round(v * 1e4)).join();
-  const nodes: THREE.Object3D[] = []; g.traverse((o) => { if (o !== g) nodes.push(o); }); const look = (u: number) => { at(u); g.updateMatrixWorld(true); return nodes.map(rel); }, A = look(0), live = new Set<THREE.Object3D>(); for (const u of [0.35, 0.9, 1.7, 3.1]) look(u).forEach((v, i) => { if (v !== A[i]) live.add(nodes[i]); });
+  const f = 1 - down / (ys - y0), map = (y: number) => (y <= y0 ? y : y >= ys ? y - down : y0 + (y - y0) * f), inv = new THREE.Matrix4(), rel = (o: THREE.Object3D) => inv.copy(g.matrixWorld).invert().multiply(o.matrixWorld).elements.slice(), far = (p: number[], q: number[]) => p.some((v, i) => Math.abs(v - q[i]) > (i > 11 ? 0.06 : 0.12));   // lo que solo cojea o respira no cuenta: la silla plegable que chirría «se movía», no bajaba y el doctor iba hundido en ella (29-12-2026)
+  const nodes: THREE.Object3D[] = []; g.traverse((o) => { if (o !== g) nodes.push(o); }); const look = (u: number) => { at(u); g.updateMatrixWorld(true); return nodes.map(rel); }, A = look(0), live = new Set<THREE.Object3D>(); for (const u of [0.35, 0.9, 1.7, 3.1]) look(u).forEach((v, i) => { if (far(v, A[i])) live.add(nodes[i]); });
   at(0); g.updateMatrixWorld(true); const moves = (o: THREE.Object3D): boolean => live.has(o) || !!o.parent && o.parent !== g && moves(o.parent), P = new THREE.Vector3(), N = new THREE.Vector3(), M = new THREE.Matrix4(), N3 = new THREE.Matrix3();
   for (const o of nodes) { if (moves(o)) { if (live.has(o) && !(o.parent && o.parent !== g && moves(o.parent))) { const w = new THREE.Group(), y = o.getWorldPosition(P).y; o.parent!.add(w); w.add(o); w.position.y = (map(y) - y) / o.parent!.parent!.getWorldScale(N).y; } continue; }
     const m = o as THREE.Mesh; if (!m.isMesh || (m as THREE.InstancedMesh).isInstancedMesh || !m.geometry?.attributes?.position) continue; const geo = m.geometry.clone(), pos = geo.attributes.position as THREE.BufferAttribute, nor = geo.attributes.normal as THREE.BufferAttribute | undefined; M.copy(m.matrixWorld).invert(); N3.getNormalMatrix(m.matrixWorld); const back = new THREE.Matrix3().getNormalMatrix(M);

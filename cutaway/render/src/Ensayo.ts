@@ -5,7 +5,7 @@ import * as THREE from "three";
 import { flatSign, headOf, HOW } from "./Framing";
 import { SQUASHED } from "./Hd";
 import { howSeen, namedPieces, type Body, type Piece } from "./Named";
-import { between, FACE_PTS, solids, topOf } from "./Sight"; import { armsIn } from "./Clear"; import { thingsIn } from "./Things";
+import { between, FACE_PTS, solids, topOf } from "./Sight"; import { armsIn } from "./Clear"; import { thingsIn } from "./Things"; import { sunkIn } from "./SitFit";
 
 import { ENSAYO_MANO } from "./EnsayoOn";
 export { ENSAYO } from "./EnsayoOn";
@@ -14,6 +14,8 @@ export type Actor = { n: string; root: THREE.Object3D; pose: string; head: { u: 
 export const BODY_EVERY = 6;
 /** …y cada cuántos, los brazos de cada uno contra su propio cuerpo. */
 export const ARMS_EVERY = 3;
+/** y a los sentados, dos veces por segundo */
+export const SEAT_EVERY = 15;
 const DEEP = 0.045;   // metros: el CENTRO de esa parte del cuerpo está dentro del mueble y no es un roce
 const Q = new THREE.Vector3(), S = new THREE.Vector3(), I = new THREE.Matrix4();
 
@@ -125,5 +127,5 @@ const heldIn = (scene: THREE.Object3D) => { const L = thingsIn(scene, 0.03); ret
 /** Un renglón por fotograma. `f`: fotograma del vídeo. */
 export function ensayar(f: number, id: string, scene: THREE.Object3D, c: THREE.PerspectiveCamera, cast: Actor[], extra: Record<string, unknown>) {
   scene.updateMatrixWorld(); c.updateMatrixWorld(); const hits = f % BODY_EVERY === 0 && cast.length ? bodiesIn(scene, cast, ENSAYO_MANO && cast.some((a) => a.n.includes("#"))) : [];
-  console.log("[ensayo]" + JSON.stringify({ f, id, p: c.position.toArray().map(n3), q: c.quaternion.toArray().map(n3), v: n3(c.fov), e: [0, 5, 8, 9].map((i) => n3(c.projectionMatrix.elements[i])), who: cast.map((a) => [a.n, a.pose, a.head ? [n3(a.head.u), n3(a.head.v), n3(a.head.r)] : null]), hits, pop: pops(f, id, scene, cast, c), txt: f % BODY_EVERY ? undefined : cutTexts(scene, c), box: f % BODY_EVERY ? undefined : framed(scene, c), arms: f % ARMS_EVERY ? undefined : armsOf(scene, cast), cosas: f % ARMS_EVERY ? undefined : heldIn(scene), how: HOW.splice(0), apl: SQUASHED.size ? [...SQUASHED] : undefined, ...extra })); SQUASHED.clear();
+  console.log("[ensayo]" + JSON.stringify({ f, id, p: c.position.toArray().map(n3), q: c.quaternion.toArray().map(n3), v: n3(c.fov), e: [0, 5, 8, 9].map((i) => n3(c.projectionMatrix.elements[i])), who: cast.map((a) => [a.n, a.pose, a.head ? [n3(a.head.u), n3(a.head.v), n3(a.head.r)] : null]), hits, pop: pops(f, id, scene, cast, c), txt: f % BODY_EVERY ? undefined : cutTexts(scene, c), box: f % BODY_EVERY ? undefined : framed(scene, c), arms: f % ARMS_EVERY ? undefined : armsOf(scene, cast), cosas: f % ARMS_EVERY ? undefined : heldIn(scene), hundidos: f % SEAT_EVERY ? undefined : ((L) => (L.length ? L : undefined))(sunkIn(scene)), how: HOW.splice(0), apl: SQUASHED.size ? [...SQUASHED] : undefined, ...extra })); SQUASHED.clear();
 }

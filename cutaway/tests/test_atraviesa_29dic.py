@@ -103,3 +103,81 @@ def test_el_ensayo_tambien_lo_mira():
     s = src("Ensayo.ts")
     assert "thingsIn(" in s and "bodiesIn(" in s
     assert json.dumps("mesa") in src("Clear.ts")
+
+
+@needs_node
+def test_el_ensayo_avisa_si_un_asiento_corta_a_alguien():
+    d = _node(BASE + """const b = sitio([["lake_dock", 0, 0, 0, { y: 0.45 }], actor("hero", 0, 0.05, { y: 0.03 })]); at(b)(1); const antes = SF.sunkIn(b.s); sienta(b); at(b)(1); console.log(JSON.stringify([antes, SF.sunkIn(b.s)]));""", EXTRA)
+    assert len(d[0]) == 1 and d[0][0][0] == "hero" and d[0][0][2] > 0.1 and d[1] == [], d
+    from cutaway.engine import ensayo as E
+    filas = [{"f": f, "hundidos": [["hero", "lake_dock", 0.25]]} for f in (15, 30)] + [{"f": 45}]
+    assert E.sunk(filas) == [(15, 2, "hero", "lake_dock", 25.0)]
+    r = {"camera": {"jumps": [], "rolls": []}, "bodies": [], "faces": [], "pops": [], "texts": [], "unseen": [], "sunk": E.sunk(filas)}
+    assert any("el asiento le corta por la cintura (25 cm)" in w for w in E.warnings({"scenes": []}, r))
+
+
+@needs_node
+def test_la_silla_que_cojea_tambien_baja():
+    """La plegable del doctor chirría (se ladea dos grados): contaba como algo que se mueve solo, no bajaba y él iba hundido casi un palmo."""
+    d = _node(BASE + """const b = sitio([["fold_seat", 0, 0, 0, { cry: 1 }], actor("hero", 0, 0, { y: 0 })]); console.log(JSON.stringify(mide(b, 1)));""", EXTRA)
+    assert d["baja"] and d["gente"] and 4 <= d["gente"][0][0] <= 17, d
+
+
+# ---------------------------------------------------------------- la gente muy junta y los asientos que no pueden bajar
+JUNTOS = EXTRA + ' export * as LA from "./Layers"; export {setNarrator} from "./Toon3D";'
+# `cam(b)`: la cámara de frente a 5 m · `hojas(b, c)`: quién va en qué hoja, mirado en cuatro momentos
+CAM = BASE + """const cam = (y = 1.3, z = 5) => { const c = new THREE.PerspectiveCamera(30, 9 / 16, 0.1, 100); c.position.set(0, y, z); c.lookAt(0, 0.9, 0); c.updateMatrixWorld(true); return c; }, vivos = (b) => () => b.s.children.filter((o) => { let p = false; o.traverse((q) => { p ||= !!q.userData.celActor; }); return p && o.visible; });
+const hojas = (b, c) => MOD.LA.layersOf(b.s, c, vivos(b), [0.2, 0.8, 1.4, 2], at(b)), pie = (who, x, z, o = {}) => ["actor", x, z, 0, { who, keep: true, y: 0, seq: [{ t: 0, pose: "stand", mood: "happy" }], ...o }], nombre = (o) => { let w = ""; o.traverse((q) => { if (!w && q.userData.celActor) w = q.userData.who; }); return w; };
+"""
+
+
+@needs_node
+def test_en_un_muelle_se_sientan_en_el_canto_y_les_cuelgan_las_piernas():
+    """Los cinco de la pesca (Luis: «ahí hay muchos que atraviesan»): el muelle no puede bajar, así que nadie lo ajustaba y el tablón les cortaba por la cintura."""
+    for canal in ("earl", "rocco"):
+        d = _node(BASE + f"""MOD.setNarrator("{canal}"); const b = sitio([["lake_dock", 0, 0, 0, {{ y: 0.45 }}], actor("hero", -0.6, 0.05, {{ y: 0.03 }}), actor("dad", 0.6, 0.05, {{ y: 0.03 }})]); sienta(b); pinta(b, 1);
+          console.log(JSON.stringify(["hero", "dad"].map((w) => {{ const L = quien(b, w).userData.legs[0], h = V3(L.hip), k = V3(L.knee), pie = L.knee.localToWorld(new THREE.Vector3(0, L.knee.userData.sole?.[0] ?? -0.38, 0)); return [h.y, k.z, pie.y, pie.z].map(R3); }})));""", JUNTOS)
+        for cadera, rodilla, pie_y, pie_z in d:
+            assert 0.45 < cadera < 0.75 and rodilla > 0.47 and pie_y < 0.4 and pie_z > 0.47, (canal, d)   # el tablón acaba en z 0,47 y va a 0,45 de alto
+
+
+@needs_node
+def test_en_un_sofa_hondo_o_en_un_coche_no_se_echa_a_nadie_adelante():
+    d = _node(BASE + """const b = sitio([["sofa", 0, -0.42, 0, { w: 2.7 }], actor("hero", 0, -0.16)]); sienta(b); const s = quien(b, "hero").userData.sit; console.log(JSON.stringify([s.dy, s.fwd, s.out]));""", EXTRA)
+    assert abs(d[0]) < 0.2 and d[1] < 0.12 and d[2] == 0, d
+
+
+@needs_node
+def test_dos_que_se_cortan_van_cada_uno_en_su_hoja_sin_moverse_de_la_pantalla():
+    d = _node(CAM + """MOD.setNarrator("rocco"); const b = sitio([pie("hero", -0.22, 0), pie("dad", 0.22, 0.02), pie("mom", 1.6, 0)]), c = cam(), L = hojas(b, c); at(b)(0.8); const cabeza = (w) => { let h = null; quien(b, w).traverse((o) => { if (!h && o.userData.head) h = o; }); return h; };
+      const ve = (w) => { const p = cabeza(w).getWorldPosition(new THREE.Vector3()), q = p.clone().project(c); return [q.x, q.y, p.distanceTo(c.position)].map((v) => +v.toFixed(4)); }, W = ["hero", "dad", "mom"], antes = W.map(ve), quita = MOD.LA.onSheets(L, c), ahora = W.map(ve), otra = hojas; quita(); const luego = W.map(ve);
+      console.log(JSON.stringify({ L: L.map((q) => [nombre(q.o), +q.w.toFixed(3)]), antes, ahora, luego, igual: JSON.stringify(hojas(b, c).map((q) => q.w)) === JSON.stringify(L.map((q) => q.w)) }));""", JUNTOS)
+    assert [q[0] for q in d["L"]] == ["hero"] and 0 < d["L"][0][1] < 0.3, d                        # delante, el protagonista; los demás no se mueven
+    for a, b in zip(d["antes"], d["ahora"]):
+        assert abs(a[0] - b[0]) < 1e-3 and abs(a[1] - b[1]) < 1e-3, d                               # en pantalla, clavados
+    assert d["ahora"][0][2] < d["antes"][0][2] - 0.05 and d["ahora"][1] == d["antes"][1], d
+    assert d["luego"] == d["antes"] and d["igual"], d                                               # y después de dibujar, todo como estaba
+
+
+@needs_node
+def test_quien_no_se_corta_con_nadie_se_queda_donde_esta():
+    d = _node(CAM + """const c = cam(), n = (P) => hojas(sitio(P), c).length; console.log(JSON.stringify([n([pie("hero", -0.7, 0), pie("dad", 0.7, 0)]), n([pie("hero", 0, 0.9), pie("dad", 0.15, -0.3)])]));""", JUNTOS)
+    assert d == [0, 0], d   # separados; y uno entero delante del otro
+
+
+@needs_node
+def test_el_reparto_en_hojas_respeta_lo_que_hay_delante_y_las_caras():
+    d = _node("""const { stack } = MOD.LA, N = NaN; console.log(JSON.stringify([
+      stack([[N, 0.05], [0.05, N]], [0.4, 0.4], [[0, 0.9], [0.1, 0]]),       // el segundo tapa menos: va delante él
+      stack([[N, 0.05], [0.05, N]], [0.4, 0.01], [[0, 0.9], [0.1, 0]]),      // pero tiene un plato delante: entonces, el primero
+      stack([[N, 0.05], [0.05, N]], [0.01, 0.01]),                           // los dos tienen algo delante: no hay reparto
+      stack([[N, 0.05, N], [0.05, N, 0.05], [N, 0.05, N]], [0.4, 0.4, 0.4]) // tres en fila: dos hojas
+    ]));""", JUNTOS)
+    a, b, nada, fila = d
+    assert a[1] > 0.05 and a[0] == 0 and b[0] > 0.05 and b[1] == 0 and nada is None and len([w for w in fila if w > 0]) == 1, d
+
+
+def test_las_hojas_se_deciden_una_vez_por_plano_y_se_quitan_tras_dibujar():
+    t = src("Toon3D.tsx")
+    assert "layersOf(b.s, c, () => siteFolk(b.s)" in t and "S.hojas?.k !== key" in t
+    i = t.index("const asWas = onSheets(sheets, c)"); assert t.index("renderCavity(rRef.current, p, b.s, c); asWas();", i) - i < 80
