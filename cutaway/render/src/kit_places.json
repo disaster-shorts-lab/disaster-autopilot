@@ -190654,22 +190654,22 @@
    "windows": false,
    "walls": false,
    "name": "gzfloor",
-   "desc": "he gives the speech lying on the floor, pointing at the ceiling, the jury leans over to look",
+   "desc": "he gives the speech lying on the floor, the jury leans over to look",
    "props": [
     [
      "jury_box",
-     0,
-     -1.5,
-     0,
+     -1.7,
+     -0.5,
+     1.5708,
      {
       "w": 3.0
      }
     ],
     [
      "actor",
-     -1.05,
-     -2.0,
-     0,
+     -2.2,
+     0.55,
+     1.5708,
      {
       "who": "otis",
       "keep": true,
@@ -190686,9 +190686,9 @@
     ],
     [
      "actor",
-     -0.35,
-     -2.0,
-     0,
+     -2.2,
+     -0.15000000000000002,
+     1.5708,
      {
       "who": "bernice",
       "keep": true,
@@ -190705,9 +190705,9 @@
     ],
     [
      "actor",
-     0.35,
-     -2.0,
-     0,
+     -2.2,
+     -0.85,
+     1.5708,
      {
       "who": "marcus",
       "keep": true,
@@ -190724,9 +190724,9 @@
     ],
     [
      "actor",
-     1.05,
-     -2.0,
-     0,
+     -2.2,
+     -1.55,
+     1.5708,
      {
       "who": "odessa",
       "keep": true,
@@ -190743,9 +190743,9 @@
     ],
     [
      "wall_art",
-     0,
-     -3.02,
-     0,
+     -3.9,
+     -0.5,
+     1.5708,
      {
       "items": [
        [
@@ -190779,9 +190779,9 @@
     ],
     [
      "actor",
-     0.85,
+     0,
      0.35,
-     1.45,
+     0,
      {
       "who": "hero",
       "keep": true,
@@ -190790,8 +190790,7 @@
         "t": 0,
         "pose": "lie",
         "mood": "smug",
-        "voice": "main",
-        "rx": -1.0
+        "voice": "main"
        }
       ]
      }
@@ -190799,19 +190798,19 @@
     [
      "plano",
      0,
-     0,
-     0,
+     -0.5,
+     1.5708,
      {
       "focus": true,
       "y": 0.75,
       "pitch": 0.16,
-      "d": 5.4,
+      "d": 5.6,
       "via": [
        [
         "m0",
         {
-         "d": 5.0,
-         "y": 0.6
+         "d": 5.1,
+         "y": 0.65
         }
        ]
       ]

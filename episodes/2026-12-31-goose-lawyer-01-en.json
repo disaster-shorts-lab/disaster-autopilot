@@ -95,7 +95,7 @@
   },
   {
    "id": "s2",
-   "narration": "So you sit down. In the lawyer's chair. The judge says, is the defense ready? You say, Your Honor, I was built for this. You have no idea what a ^damn defense is.",
+   "narration": "So you sit in the lawyer's chair. The judge says, is the defense ready? You say, I was built for this. You have no idea what a ^damn defense is.",
    "framing": true,
    "pace": "fast",
    "hard_cut": true,
@@ -195,7 +195,7 @@
   },
   {
    "id": "s3",
-   "narration": "Then you meet your client. He's a goose. In a tie. They say he robbed a bank. And there's a video. Of a goose. Robbing a bank. Looking straight into the camera.",
+   "narration": "Your client is a goose. In a tie. They say he robbed a bank. There's a video. Of a goose. Robbing a bank. Staring into the camera.",
    "framing": true,
    "pace": "fast",
    "hard_cut": true,
@@ -216,7 +216,7 @@
         "mood": "neutral"
        }
       ],
-      "on": "Then you",
+      "on": "Your client",
       "bg": "toon_gzclient",
       "insert": "plano",
       "nudge": false,
@@ -267,7 +267,7 @@
         "mood": "neutral"
        }
       ],
-      "on": "Looking",
+      "on": "Staring",
       "bg": "toon_gzstare",
       "insert": "plano",
       "nudge": false,
@@ -392,7 +392,14 @@
       "bg": "toon_gzgasp",
       "insert": "plano",
       "nudge": false,
-      "shows": "trial"
+      "shows": "trial",
+      "snd": [
+       [
+        "gasp",
+        0.25,
+        0.7
+       ]
+      ]
      },
      {
       "head": "",
@@ -534,7 +541,14 @@
       "bg": "toon_gzcry",
       "insert": "plano",
       "nudge": false,
-      "shows": "trial"
+      "shows": "trial",
+      "snd": [
+       [
+        "sobs",
+        0.1,
+        0.6
+       ]
+      ]
      },
      {
       "head": "",
@@ -568,7 +582,7 @@
   },
   {
    "id": "s7",
-   "narration": "Your first witness is a loaf of bread. You say, tell them what you saw. Nothing. Dead quiet. Then your client eats the witness.",
+   "narration": "Your first witness is a loaf of bread. You say, tell them what you saw. Nothing. Then your client eats the witness.",
    "framing": true,
    "pace": "fast",
    "hard_cut": true,
@@ -613,8 +627,12 @@
       "bg": "toon_gzquiet",
       "insert": "plano",
       "nudge": false,
-      "marks": [
-       "quiet"
+      "snd": [
+       [
+        "crickets",
+        0.05,
+        0.6
+       ]
       ]
      },
      {
@@ -646,7 +664,7 @@
   },
   {
    "id": "s8",
-   "narration": "Total chaos. The judge breaks his hammer. The other lawyer faints. And somehow... not guilty! Confetti.",
+   "narration": "Total chaos. The judge breaks his hammer. The other lawyer faints. Not guilty! Confetti.",
    "framing": true,
    "pace": "fast",
    "hard_cut": true,
@@ -681,7 +699,24 @@
       "marks": [
        "breaks"
       ],
-      "shows": "trial"
+      "shows": "trial",
+      "snd": [
+       [
+        "gavel",
+        0.25,
+        0.7
+       ],
+       [
+        "gavel",
+        0.6,
+        0.7
+       ],
+       [
+        "crash",
+        1.5,
+        0.5
+       ]
+      ]
      },
      {
       "head": "",
@@ -705,7 +740,14 @@
       "on": "The other",
       "bg": "toon_gzfaint",
       "insert": "plano",
-      "nudge": false
+      "nudge": false,
+      "snd": [
+       [
+        "thud",
+        0.9,
+        0.7
+       ]
+      ]
      },
      {
       "head": "",
@@ -719,13 +761,20 @@
         "mood": "neutral"
        }
       ],
-      "on": "And somehow",
+      "on": "Not",
       "bg": "toon_gzwin",
       "insert": "plano",
       "nudge": false,
       "marks": [
-       "not",
+       "guilty",
        "Confetti"
+      ],
+      "snd": [
+       [
+        "cheer",
+        0.5,
+        0.5
+       ]
       ]
      }
     ]
@@ -733,7 +782,7 @@
   },
   {
    "id": "s9",
-   "narration": "The goose hugs you. Then he hands you a bag. It's full of cash. You look at him. He looks at you. He honks. Every cop in the building turns around.",
+   "narration": "The goose hugs you. He hands you a bag. Full of cash. You look at him. He looks at you. He honks. Every cop turns around.",
    "framing": true,
    "pace": "fast",
    "hard_cut": true,
@@ -771,7 +820,7 @@
         "mood": "neutral"
        }
       ],
-      "on": "Then he",
+      "on": "He hands",
       "bg": "toon_gzbag",
       "insert": "plano",
       "nudge": false,
@@ -815,7 +864,19 @@
       "bg": "toon_gzhonk",
       "insert": "plano",
       "nudge": false,
-      "hit": true
+      "hit": true,
+      "snd": [
+       [
+        "horn",
+        0.2,
+        0.7
+       ],
+       [
+        "horn",
+        0.75,
+        0.7
+       ]
+      ]
      },
      {
       "head": "",
@@ -849,7 +910,7 @@
   },
   {
    "id": "s10",
-   "narration": "Now you're running. The goose is driving. You're on every channel. And you lean over and ask him one thing. Hey. I still need that bathroom.",
+   "narration": "Now you're running. The goose is driving. You're on every channel. And you lean over. Hey. I still need that bathroom.",
    "framing": true,
    "pace": "fast",
    "hard_cut": true,
@@ -890,7 +951,19 @@
       "on": "The goose",
       "bg": "toon_gzdrive",
       "insert": "plano",
-      "nudge": false
+      "nudge": false,
+      "snd": [
+       [
+        "siren",
+        0.1,
+        0.4
+       ],
+       [
+        "horn",
+        0.7,
+        0.6
+       ]
+      ]
      },
      {
       "head": "",
