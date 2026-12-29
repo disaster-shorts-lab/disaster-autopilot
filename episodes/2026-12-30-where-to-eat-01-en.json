@@ -43,8 +43,7 @@
  "prueba": true,
  "lane": "test",
  "nets": [
-  "instagram",
-  "tiktok"
+  "instagram"
  ],
  "scenes": [
   {
