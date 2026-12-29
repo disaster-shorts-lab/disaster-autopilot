@@ -3066,7 +3066,7 @@
       "id": "2026-12-29-box-mansion-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "published",
       "render_run": 52378829015,
       "render": {
         "qa": "passed",
@@ -3084,7 +3084,18 @@
         ],
         "youtube_via": "direct",
         "due_at": "2026-12-29T20:27:38.000Z",
-        "publish_run": 52378829015
+        "publish_run": 52378829015,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent",
+          "youtube": "direct"
+        },
+        "confirm_tries": 1,
+        "links": {
+          "instagram": "https://www.instagram.com/reel/Dhi76cOzufv/",
+          "tiktok": "https://tiktok.com/@mayday.atlas/video/7724825447879429415",
+          "youtube": "https://youtube.com/shorts/HQ-okTwkTe8"
+        }
       },
       "note": "Producción automática (GitHub) 21:30. QA superado (68.4 s, -14.2 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (direct)"
     },
