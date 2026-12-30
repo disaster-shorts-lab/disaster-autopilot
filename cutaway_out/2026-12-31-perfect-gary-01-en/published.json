@@ -7,8 +7,29 @@
       "via": "buffer",
       "post_id": "6b34e5af1ce30ac4b7d8479f",
       "cover_s": 1.98
+    },
+    "youtube": {
+      "ok": true,
+      "via": "direct",
+      "post_id": "mzWTUOFm2Ts",
+      "url": "https://youtube.com/shorts/mzWTUOFm2Ts",
+      "privacy": "private"
     }
   },
-  "due_at": "2026-12-31T16:57:21.000Z",
-  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798628781/mayday/episodes/2026-12-31-perfect-gary-01-en/5ab9ec2065e4f60bedb1.mp4"
+  "due_at": "2027-01-01T11:59:04.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798628781/mayday/episodes/2026-12-31-perfect-gary-01-en/5ab9ec2065e4f60bedb1.mp4",
+  "history": [
+    {
+      "mode": "later",
+      "due_at": "2026-12-31T16:57:21.000Z",
+      "posts": {
+        "instagram": {
+          "ok": true,
+          "via": "buffer",
+          "post_id": "6b34e5af1ce30ac4b7d8479f",
+          "cover_s": 1.98
+        }
+      }
+    }
+  ]
 }
