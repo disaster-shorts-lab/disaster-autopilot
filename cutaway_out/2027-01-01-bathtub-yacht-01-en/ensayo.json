@@ -1,0 +1,39 @@
+{
+ "camera": {
+  "frames": 1873,
+  "still_pct": 13.0,
+  "longest_still_s": 1.63,
+  "longest_still_at": 1245,
+  "jumps": [],
+  "rolls": [],
+  "lens": [],
+  "median_px": 1.78
+ },
+ "bodies": [],
+ "faces": [
+  [
+   1151,
+   21,
+   "hero#14",
+   "cortada"
+  ]
+ ],
+ "pops": [],
+ "unseen": [],
+ "texts": [
+  [
+   1620,
+   "THE BATHTUB",
+   41,
+   0.4
+  ]
+ ],
+ "veils": [],
+ "arms": [],
+ "held": [],
+ "sunk": [],
+ "warnings": [
+  "ensayo: hero#14, con la cara cortada 0.7 s desde 38.4 s «So you»",
+  "ensayo: el letrero «THE BATHTUB» se corta por el borde (41 %) en 54.0 s «Your»"
+ ]
+}
