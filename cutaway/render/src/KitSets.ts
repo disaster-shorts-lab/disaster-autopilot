@@ -60,6 +60,7 @@ import * as PCT from "./PiecesCourt";
 import * as PYT from "./PiecesYacht";
 import * as PPL from "./PiecesPal";
 import * as PCK from "./PiecesCake";
+import * as PBM from "./PiecesBomb";
 import * as PM30 from "./Pieces30";
 import * as PM31 from "./Pieces31";
 import * as PM32 from "./Pieces32";
@@ -2224,6 +2225,15 @@ export const PROPS: Record<string, PropFn> = {
   cake_boom(A, k, x, z, ry, o) { PCK.cakeBoom(k, own(k, x, z, ry, o), o); void A; },
   plate_stack(A, k, x, z, ry, o) { PCK.plateStack(k, own(k, x, z, ry, o), o); void A; },
   party_house(A, k, x, z, ry, o) { PCK.partyHouse(k, own(k, x, z, ry, o), o); void A; },
+  parade_car(A, k, x, z, ry, o) { PBM.paradeCar(k, own(k, x, z, ry, o), o); void A; },
+  bomb_case(A, k, x, z, ry, o) { PBM.bombCase(k, own(k, x, z, ry, o), o); void A; },
+  big_pliers(A, k, x, z, ry, o) { PBM.bigPliers(k, own(k, x, z, ry, o), o); void A; },
+  same_houses(A, k, x, z, ry, o) { PBM.sameHouses(k, own(k, x, z, ry, o), o); void A; },
+  dog_door(A, k, x, z, ry, o) { PBM.dogDoor(k, own(k, x, z, ry, o), o); void A; },
+  sausage_plate(A, k, x, z, ry, o) { PBM.sausagePlate(k, own(k, x, z, ry, o), o); void A; },
+  black_van(A, k, x, z, ry, o) { PBM.blackVan(k, own(k, x, z, ry, o), o); void A; },
+  city_hall(A, k, x, z, ry, o) { PBM.cityHall(k, own(k, x, z, ry, o), o); void A; },
+  mortgage_sign(A, k, x, z, ry, o) { PBM.mortgageSign(k, own(k, x, z, ry, o), o); void A; },
   yt_wave(A, k, x, z, ry, o) { PYT.ytWave(k, own(k, x, z, ry, o), o); void A; },
   tub_yacht(A, k, x, z, ry, o) { PYT.tubYacht(k, own(k, x, z, ry, o), o); void A; },
   yacht_bay(A, k, x, z, ry, o) { PYT.yachtBay(k, own(k, x, z, ry, o), o); void A; },
