@@ -1,0 +1,27 @@
+{
+  "episode_id": "2027-01-02-drunk-best-friend-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b355fe1066df54c82ae1200",
+      "cover_s": 9.8
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b355fe12d966fc1e3cb15a1",
+      "cover_s": 9.8
+    },
+    "youtube": {
+      "ok": true,
+      "via": "direct",
+      "post_id": "FAdPfCa3Zp4",
+      "url": "https://youtube.com/shorts/FAdPfCa3Zp4",
+      "privacy": "private"
+    }
+  },
+  "due_at": "2027-01-02T20:27:41.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798660063/mayday/episodes/2027-01-02-drunk-best-friend-01-en/c15d0a2e2de4bf7ec47e.mp4"
+}
