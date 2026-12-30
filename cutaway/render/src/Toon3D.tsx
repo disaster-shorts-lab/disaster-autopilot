@@ -4776,6 +4776,12 @@ export const CROWD_CAST: Record<string, FamSpec> = {
   // vecinos de Chinatown (31-12-2026): las otras dos de la mesa, el de la pescadería y la de la panadería
   lin: { h: 1.5, skin: 0xe8c094, top: 0x8a5ac0, bottom: 0x4a3a6a, shoes: 0x5a3a7a, belly: 1.2, hair: "curls", hairC: 0x8a8d98, lashes: true, lips: "#b8406a", floral: "#ffe08a", earrings: 0xffd23a },
   suyin: { h: 1.56, skin: 0xf2d0aa, top: 0x2fa88a, top2: 0xf4e8c8, bottom: 0x2a5a52, shoes: 0x2a2a30, belly: 0.98, hair: "bob", hairC: 0xd4d6de, glasses: true, lashes: true, lips: "#c0506a" },
+  // la carne asada (31-12-2026): la abuela, el tío, la tía que lleva el baile y dos primos
+  abuela: { h: 1.48, skin: 0xc98f66, top: 0xb8407a, top2: 0xfff0d8, bottom: 0x4a3a6a, skirt: true, shoes: 0x3a2a30, belly: 1.2, hair: "bun", hairC: 0xe8e8ee, apron: 0xfff4e0, glasses: true, lashes: true, lips: "#b8324a", earrings: 0xffd23a },
+  tio: { h: 1.78, skin: 0xb87d54, top: 0xf4ecd8, bottom: 0x3a5a8a, shoes: 0x7a4a2a, belly: 1.36, hair: "short", hairC: 0x2a2220, stache: 0x2a2220 },
+  tia: { h: 1.64, skin: 0xc68a60, top: 0xf0a020, bottom: 0xe0503a, skirt: true, shoes: 0xc0304a, belly: 1.14, hair: "long", hairC: 0x3a2420, lashes: true, lips: "#d0304a", earrings: 0xffd23a, floral: "#ffffff" },
+  primo: { h: 1.8, skin: 0xbf865c, top: 0x2f8f6a, bottom: 0x2f3a55, shoes: 0xf4f4f2, belly: 1.0, hair: "short", hairC: 0x1f1a1a },
+  prima: { h: 1.62, skin: 0xcf9870, top: 0x5a6ae0, bottom: 0x3a4460, shoes: 0xf4f4f2, belly: 0.94, hair: "ponytail", hairC: 0x2a1c1a, lashes: true, lips: "#d0506a" },
   mr_chen: { h: 1.74, skin: 0xe4b98a, top: 0xf4f4f2, bottom: 0x3a4a6a, shoes: 0x2f6f5a, belly: 1.16, hair: "short", hairC: 0x2a2624, apron: 0x2f6fd0, stache: 0x2a2624 },
   yuna: { h: 1.66, skin: 0xf2cfa6, top: 0xffd9e4, bottom: 0x4a4e60, shoes: 0xf4f4f2, belly: 0.94, hair: "ponytail", hairC: 0x1f1c20, apron: 0xe0506a, lashes: true, lips: "#d0506a" },
   bernice: { h: 1.76, skin: 0x8a5638, top: 0x18b4aa, top2: 0xffffff, bottom: 0x129089, shoes: 0xf4f4f2, belly: 0.94, hair: "bob", hairC: 0x9a9aa6, hoodie: true, lashes: true, lips: "#d0406a", earrings: 0xffd23a },
