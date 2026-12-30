@@ -1,0 +1,137 @@
+{
+ "episode_id": "2027-01-02-cop-game-show-01-en",
+ "format": "humor",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "question",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "comedy",
+  "topic": "us_satire",
+  "title": "what_if",
+  "cast": "secondary",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "You're so high, and a cop knocks on your window. Do you know how long you've been parked here?",
+   "says": [
+    {
+     "who": "cop",
+     "text": "Do you know how long you've been parked here?"
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "narration": "And you think it's a game show. Red lights, blue lights. The host has a ^fucking hat."
+  },
+  {
+   "id": "s3",
+   "narration": "Ninety minutes? Ninety two! ^Shit, so close!"
+  },
+  {
+   "id": "s4",
+   "narration": "Whose car is this? It has a siren. There's a police dog in the back. Yes! It's mine! Let's ^fucking go!",
+   "says": [
+    {
+     "who": "cop",
+     "text": "Whose car is this?"
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "narration": "He gives you a little thing to blow. You make a wish. Then he gives you two bracelets. You're in the next ^fucking round!"
+  },
+  {
+   "id": "s6",
+   "narration": "You have the right to remain silent. So you can skip one.",
+   "says": [
+    {
+     "who": "cop",
+     "text": "You have the right to remain silent."
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "narration": "They take your picture. Front. Side. You want one with the whole crew."
+  },
+  {
+   "id": "s8",
+   "narration": "You get one phone call. Phone a friend! You call Gary. He doesn't even ask. It's always B.",
+   "says": [
+    {
+     "who": "secondary",
+     "text": "It's always B."
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "narration": "They put you in a line with five guys. A little old lady looks at you, and she picks you! You hug number four. He's so ^fucking happy for you."
+  },
+  {
+   "id": "s10",
+   "narration": "Now it's the final. New host. He has a robe and a little hammer. Twelve people in the audience. Nobody claps. So you do the wave. Number nine does it back."
+  },
+  {
+   "id": "s11",
+   "narration": "How do you plead? What are my options? Guilty, or not guilty. You look at Gary. He's holding up a big sign. B!",
+   "says": [
+    {
+     "who": "boss",
+     "text": "How do you plead?"
+    },
+    {
+     "who": "boss",
+     "text": "Guilty, or not guilty."
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "narration": "It gets quiet. The judge looks at his papers. He looks at you. Life.",
+   "says": [
+    {
+     "who": "boss",
+     "text": "Life."
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "narration": "You won ^fucking life! You didn't know they gave that away. You kiss your lawyer. Your lawyer is crying."
+  },
+  {
+   "id": "s14",
+   "narration": "And it comes with a house. It has a gate. It has a gym. There's a guy just for your ^fucking door."
+  },
+  {
+   "id": "s15",
+   "narration": "Then the lights go out. There's a big guy on the top bunk. What are you in for?",
+   "says": [
+    {
+     "who": "dad",
+     "text": "What are you in for?"
+    }
+   ]
+  },
+  {
+   "id": "s16",
+   "narration": "You think about it. You think really hard. Is it... B?"
+  }
+ ]
+}

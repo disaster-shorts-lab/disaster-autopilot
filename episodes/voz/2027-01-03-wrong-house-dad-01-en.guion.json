@@ -1,0 +1,101 @@
+{
+ "episode_id": "2027-01-03-wrong-house-dad-01-en",
+ "format": "humor",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "twist",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "comedy",
+  "topic": "us_satire",
+  "title": "what_if",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "You're drunk. You get into bed. Your wife says goodnight. Wait. You don't have a wife."
+  },
+  {
+   "id": "s2",
+   "narration": "This is the wrong ^damn house. They all look the same, and you came in through the dog door."
+  },
+  {
+   "id": "s3",
+   "narration": "So you just live here now. Next morning, you wear dad's robe, and nobody looks up. ^Fucking genius."
+  },
+  {
+   "id": "s4",
+   "narration": "Only the dog knows. So you buy his silence with one sausage. He takes the whole ^damn plate."
+  },
+  {
+   "id": "s5",
+   "narration": "But dad has a job, and a black van is outside. Two guys pull you in. Please be an accountant."
+  },
+  {
+   "id": "s6",
+   "narration": "Nope. Dad is the bomb squad. They stuff you in a giant suit, and nobody can see your face. Perfect."
+  },
+  {
+   "id": "s7",
+   "narration": "One bomb. Thirty seconds. Just cut the red wire. But you're still drunk. So you see eight red wires."
+  },
+  {
+   "id": "s8",
+   "narration": "You call home for help, and the dog picks up. Two barks. Okay, wire number two."
+  },
+  {
+   "id": "s9",
+   "narration": "Then you hiccup and cut the wrong one. It stops at one second. ^Holy ^shit. You're a hero."
+  },
+  {
+   "id": "s10",
+   "narration": "You get a parade. A marching band. Even the dog gets sunglasses."
+  },
+  {
+   "id": "s11",
+   "narration": "The mayor says, now take off the helmet! The whole city goes quiet.",
+   "says": [
+    {
+     "who": "boss",
+     "text": "now take off the helmet!"
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "narration": "Your wife finally looks up from her phone. Who the ^hell is that?",
+   "says": [
+    {
+     "who": "girlfriend",
+     "text": "Who the ^hell is that?"
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "narration": "So where's the real dad? He was drunk too, so he walked into your house. Now he's on your couch, in his underwear. The happiest man alive."
+  },
+  {
+   "id": "s14",
+   "narration": "He says, please don't tell them where I am. Congratulations. You have a wife, two kids, and a thirty-year ^fucking mortgage.",
+   "says": [
+    {
+     "who": "dad",
+     "text": "please don't tell them where I am."
+    }
+   ]
+  }
+ ]
+}

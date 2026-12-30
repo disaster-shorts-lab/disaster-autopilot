@@ -1,0 +1,145 @@
+{
+ "episode_id": "2027-01-04-mall-paranoia-01-en",
+ "format": "humor",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "twist",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "comedy",
+  "topic": "us_satire",
+  "title": "what_if",
+  "cast": "secondary",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "You and Gary are way too high at the mall. Don't move. They know we're here.",
+   "says": [
+    {
+     "who": "secondary",
+     "text": "Don't move. They know we're here."
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "narration": "Gary. It's a map. It says, you are here. How the ^fuck do they know that?!"
+  },
+  {
+   "id": "s3",
+   "narration": "So you run through three stores, and hide behind a glass door. It opens. It's automatic."
+  },
+  {
+   "id": "s4",
+   "narration": "On the other side of the mall, there's another map. Bro. The ^fucking dot moved.",
+   "says": [
+    {
+     "who": "secondary",
+     "text": "Bro. The ^fucking dot moved."
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "narration": "We gotta blend in. Two minutes later, you're somebody's grandma, and Gary is a princess.",
+   "says": [
+    {
+     "who": "secondary",
+     "text": "We gotta blend in."
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "narration": "Why the ^fuck are you a princess? Bro, they're looking for two dudes. Fair enough.",
+   "says": [
+    {
+     "who": "secondary",
+     "text": "Bro, they're looking for two dudes."
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "narration": "You go into a clothing store and look up. There's a TV. With a grandma and a princess on it. Damn. They're good.",
+   "says": [
+    {
+     "who": "secondary",
+     "text": "Damn. They're good."
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "narration": "So you split up. You sneak through a hallway full of lasers, find a keypad, and somehow, you know the code. B seven. I'm in."
+  },
+  {
+   "id": "s9",
+   "narration": "Your chips got stuck."
+  },
+  {
+   "id": "s10",
+   "narration": "Then Gary calls. They're shooting at me! You hide behind a microwave. A bullet goes past your face, in slow motion.",
+   "says": [
+    {
+     "who": "secondary",
+     "text": "They're shooting at me!"
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "narration": "Why does it smell like butter? It's a guy making popcorn."
+  },
+  {
+   "id": "s12",
+   "narration": "Then the floor shakes. Get in the ^fucking train! You're doing a hundred miles an hour! You look left. A mall cop is walking next to you.",
+   "says": [
+    {
+     "who": "secondary",
+     "text": "Get in the ^fucking train!"
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "narration": "Relax, I got us a driver. A black car pulls up. Both packages secured. Gary, put your seat belt on. Mom?!",
+   "says": [
+    {
+     "who": "secondary",
+     "text": "Relax, I got us a driver."
+    },
+    {
+     "who": "mom",
+     "text": "Both packages secured. Gary, put your seat belt on."
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "narration": "You finally get home. Nobody followed you. Then your phone lights up. How was your visit today?"
+  },
+  {
+   "id": "s15",
+   "narration": "Bro. You brought them to the ^fucking house.",
+   "says": [
+    {
+     "who": "secondary",
+     "text": "Bro. You brought them to the ^fucking house."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "episode_id": "2027-01-03-guy-following-01-en",
+ "format": "humor",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "twist",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "comedy",
+  "topic": "us_satire",
+  "title": "what_if",
+  "cast": "solo",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "You're drunk, and some guy is following you home. He has no face. And he walks exactly like you."
+  },
+  {
+   "id": "s2",
+   "narration": "So you run. He runs too. Same ^fucking speed. You stop. He stops."
+  },
+  {
+   "id": "s3",
+   "narration": "You jump into a hedge. He jumps right next to you. This guy is a professional."
+  },
+  {
+   "id": "s4",
+   "narration": "Then you get it. He only finds you because of the street lights. So you grab a slingshot, and take out every ^fucking lamp."
+  },
+  {
+   "id": "s5",
+   "narration": "And he's gone. Now it's so dark, you can't find your own door. So you light a fire in a trash can."
+  },
+  {
+   "id": "s6",
+   "narration": "And there he is. Thirty feet tall, on your neighbor's house. She opens the door, sees him, and faints."
+  },
+  {
+   "id": "s7",
+   "narration": "So you think. Light from every side means no guy. You call a football stadium and rent four ^fucking floodlights."
+  },
+  {
+   "id": "s8",
+   "narration": "He's gone. For real this time. But it's three in the morning, and now the whole town is awake."
+  },
+  {
+   "id": "s9",
+   "narration": "A police helicopter shows up, and points its light straight down. Holy ^shit. He's back. Right under your feet."
+  },
+  {
+   "id": "s10",
+   "narration": "You stomp on him. He stomps back."
+  },
+  {
+   "id": "s11",
+   "narration": "Now the cops see a drunk guy, next to a burning trash can, fighting the floor. So they arrest you. Both of you."
+  },
+  {
+   "id": "s12",
+   "narration": "In your mugshot, he's right behind you."
+  },
+  {
+   "id": "s13",
+   "narration": "Your cell has one tiny light bulb. And all night, he sits next to you, in the exact same ^fucking pose."
+  },
+  {
+   "id": "s14",
+   "narration": "Congratulations. He's not following you anymore. Now he lives with you."
+  }
+ ]
+}

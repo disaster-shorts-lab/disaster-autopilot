@@ -1,0 +1,95 @@
+{
+ "episode_id": "2027-01-04-taxi-horizon-01-en",
+ "format": "humor",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "twist",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "comedy",
+  "topic": "us_satire",
+  "title": "what_if",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "You're so drunk, the taxi feels like a blender. Throw up in here, it's two hundred dollars.",
+   "says": [
+    {
+     "who": "boss",
+     "text": "Throw up in here, it's two hundred dollars."
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "narration": "The taxi turns left. Your stomach turns right."
+  },
+  {
+   "id": "s3",
+   "narration": "But sailors never get sick, because they look at the horizon."
+  },
+  {
+   "id": "s4",
+   "narration": "So you open the sunroof and climb on the ^fucking roof. The wind hits your face. Your stomach calms down."
+  },
+  {
+   "id": "s5",
+   "narration": "Then a skyscraper blocks the view. Follow the ^fucking horizon! The driver shrugs. The meter keeps running."
+  },
+  {
+   "id": "s6",
+   "narration": "On the highway, a big truck gets in the way. So you jump on it."
+  },
+  {
+   "id": "s7",
+   "narration": "It's full of chickens. The chickens get seasick. You don't."
+  },
+  {
+   "id": "s8",
+   "narration": "A cop pulls up next to you. What the hell are you doing? You just point at the horizon. And he gets it.",
+   "says": [
+    {
+     "who": "cop",
+     "text": "What the hell are you doing?"
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "narration": "Now you have a police escort. The road ends at the beach. Perfect horizon. But it keeps moving away, so the taxi gets on a ferry."
+  },
+  {
+   "id": "s10",
+   "narration": "Then come the waves. Four hundred passengers turn green. The captain is hugging a bucket. Only you stand there, staring at the ^fucking horizon."
+  },
+  {
+   "id": "s11",
+   "narration": "So the captain gives you the wheel. Holy ^shit. You're driving a ferry!"
+  },
+  {
+   "id": "s12",
+   "narration": "You chase the horizon all night, across the whole ocean, and you crash on a beach in the Bahamas."
+  },
+  {
+   "id": "s13",
+   "narration": "The meter says four thousand eight hundred dollars. The driver gets out, turns green, and throws up all over his own ^fucking taxi."
+  },
+  {
+   "id": "s14",
+   "narration": "Congratulations. He owes you two hundred bucks."
+  }
+ ]
+}
