@@ -3,10 +3,11 @@
 
 Uso: python3 scripts/dev/calendario.py <carpeta> [--desde AAAA-MM-DD] [--logs EARL ROCCO]
 Pregunta a Buffer con los flujos de solo lectura de cada repo (buffer-post-status / motor-buffer-status) y deja en la carpeta
-datos.json y fotos/<vídeo>.jpg (la portada, en pequeño). La página se publica aparte (nota «claude/calendario-videos.md» del proyecto).
+datos.json y fotos.json (las portadas en pequeño, dentro del propio archivo: así se publican dos archivos y no cincuenta). La página se publica aparte (nota «claude/calendario-videos.md» del proyecto).
 No crea, mueve ni borra nada en ninguna red. --logs: usa registros ya bajados en vez de lanzar los flujos.
 """
 import argparse
+import base64
 import datetime as dt
 import json
 import os
@@ -101,7 +102,7 @@ def main():
             if not os.path.exists(foto):
                 try:
                     img = contenido(repo, f"cutaway_out/{ep}/cover.jpg", "renders")
-                    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "-", "-vf", "scale=240:-2", "-q:v", "5", foto], input=img, check=True)
+                    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "-", "-vf", "scale=208:-2", "-q:v", "5", foto], input=img, check=True)
                 except Exception as err:   # noqa: BLE001 — sin portada, la página pone el nombre
                     print("sin portada:", ep, str(err)[:120])
             videos.append({"id": ep, "canal": canal, "titulo": extra["titulos"].get(corto, corto.replace("-", " ")),
@@ -109,6 +110,10 @@ def main():
     videos.sort(key=lambda v: min(s["hora"] for s in v["sale"]))
     with open(os.path.join(a.carpeta, "datos.json"), "w") as f:
         json.dump({"leido": ahora.isoformat(timespec="minutes"), "desde": desde, "videos": videos}, f, ensure_ascii=False, indent=0)
+    fotos = {v["id"]: "data:image/jpeg;base64," + base64.b64encode(open(os.path.join(a.carpeta, "fotos", v["id"] + ".jpg"), "rb").read()).decode()
+             for v in videos if v["foto"]}
+    with open(os.path.join(a.carpeta, "fotos.json"), "w") as f:
+        json.dump(fotos, f, indent=0)
     print(len(videos), "vídeos;", "sin nombre en español: " + ", ".join(sin_nombre) if sin_nombre else "todos con nombre")
     malos = [(v["id"], s["red"]) for v in videos for s in v["sale"] if s["estado"] == "error"]
     print("con error:", malos or "ninguno")
