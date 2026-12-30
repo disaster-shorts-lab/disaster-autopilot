@@ -4,20 +4,19 @@ OUT={"indoor":False,"dress":False,"life":False,"ground":"#6b7180","floor":"#6b71
 def P(name,desc,props,base=CR,**kw):
     d=dict(base); d.update(kw); d.update({"name":name,"desc":desc,"props":props}); return d
 SEAL=["wall_art",0,-3.02,0,{"items":[["flags",-1.15,3.0,0.7,1.0],["poster",0,3.2,0.9,0.9,0,{"t":"COUNTY|COURT","head":"#1d3a6a"}],["flags",1.15,3.0,0.7,1.0]]}]
-def seal(z=-3.02,x=0,y=3.2):
-    return ["wall_art",x,z,0,{"items":[["flags",-1.15,y-0.2,0.7,1.0],["poster",0,y,0.9,0.9,0,{"t":"COUNTY|COURT","head":"#1d3a6a"}],["flags",1.15,y-0.2,0.7,1.0]]}]
+def seal(z=-3.02,x=0,y=3.2): return ["court_wall",x,z-0.02,0,{"top":y-0.42}]
 LO=lambda y=2.62: seal(y=y)
 def judge(seq,z=-1.75): return [["judge_bench",0,z,0,{"w":2.7}],A("judge",0,z-0.23,0,seq,y=0.72,lead=0.5)]
 JUR=["otis","bernice","marcus","odessa"]
 def jury(z,seqs,xs=(-1.05,-0.35,0.35,1.05)): return [["jury_box",0,z,0,{"w":3.0}]]+[A(JUR[i],xs[i],z-0.5,0,seqs[i] if isinstance(seqs,list) and isinstance(seqs[0],list) else seqs,y=0.34) for i in range(4)]
-GARY={"dress":{"role":"boss"}}
+GARY={"suit":True}
 def gary(x,z,ry,seq,**kw): return A("gary",x,z,ry,seq,**GARY,**kw)
 TABLE=lambda x=0,w=1.9,t="DEFENSE": [["table",x,0.35,0,{"w":w,"d":0.7,"h":0.75,"c":"#8a5a30"}],["name_plate",x-0.0,0.6,0,{"y":0.75,"text":t,"s":1.0}]]
 
 pl=[
 P("gzhall","courthouse hallway: he is cooked, looking for the bathroom, and pushes the door of courtroom 4",[
   ["door",0.55,-2.95,0,{"c":"#7a4a2a"}],["door",-0.85,-2.95,0,{"c":"#7a4a2a"}],
-  ["wall_art",0,-3.02,0,{"items":[["poster",0.55,2.62,0.9,0.42,0,{"t":"COURTROOM 4","head":"#1d3a6a"}],["poster",-0.85,2.62,0.9,0.42,0,{"t":"NOT A|BATHROOM","head":"#8a2a2a"}]]}],
+  ["wall_art",0,-2.84,0,{"items":[["poster",0.55,1.78,0.72,0.34,0,{"t":"COURTROOM 4","head":"#1d3a6a"}],["poster",-0.85,1.78,0.72,0.34,0,{"t":"NOT A|BATHROOM","head":"#8a2a2a"}]]}],
   ["bench",-1.6,-2.4,0,{}],["plant",1.55,-2.5,0,{}],
   A("hero",-0.35,-0.5,0.3,[{"t":0,"pose":"sneak","mood":"confused","glance":"right"},{"t":"m0-0.2","pose":"walk","mood":"happy","to":[0.4,-2.0],"T":0.9,"ry":2.6},{"t":"m0+0.7","pose":"open_door","mood":"happy","ry":2.9}],state="stoned"),
   cam(0,-1.0,1.5,6.6,via=[["m0",{"d":6.0,"x":0.2}]])],wall="#d8cdb8",floor="#8a8f9a"),
@@ -74,9 +73,12 @@ P("gzlean","he leans on a table that is not there and goes down",jury(-1.7,[[{"t
   cam(0.1,-0.1,1.15,6.2,via=[["m0",{"y":0.8,"d":5.6}]])]),
 P("gzfloor","he gives the speech lying on the floor, the jury leans over to look",[
   ["jury_box",-1.7,-0.5,1.5708,{"w":3.0}]]+[A(JUR[i],-2.2,-0.5+[1.05,0.35,-0.35,-1.05][i],1.5708,[{"t":0,"pose":"stand","mood":"confused","glance":"down"}],y=0.34) for i in range(4)]+[
-  ["wall_art",-3.9,-0.5,1.5708,{"items":[["flags",-1.15,3.0,0.7,1.0],["poster",0,3.2,0.9,0.9,0,{"t":"COUNTY|COURT","head":"#1d3a6a"}],["flags",1.15,3.0,0.7,1.0]]}],
+  ["court_wall",-3.9,-0.5,1.5708,{}],
   A("hero",0,0.35,0,[{"t":0,"pose":"lie","mood":"smug","voice":"main"}]),
   cam(0,-0.5,0.75,5.6,ry=1.5708,pitch=0.16,via=[["m0",{"d":5.1,"y":0.65}]])]),
+P("gzlow","close on his face on the floor, very serious, one finger up, the feet of the jury box behind",[
+  ["jury_box",-1.9,0.0,1.5708,{"w":4.4}],["court_wall",-3.9,0,1.5708,{}],A("hero",0,-0.6,0,[{"t":0,"pose":"lie","mood":"love","voice":"main"}]),
+  cam(0,-1.35,0.5,3.6,ry=1.5708,pitch=0.12,to={"d":2.9},T=1.8,lin=True)]),
 P("gzcry","the jury is crying their eyes out",jury(-0.5,[[{"t":0,"pose":"cover" if i%2 else "plead","mood":"cry"}] for i in range(4)])+[seal(),
   cam(0,-0.8,1.45,6.6,to={"d":6.0},T=1.2,lin=True)]),
 P("gzshoe","a grandma in the public throws her shoe and it hits the other lawyer",fore=False,props=[seal(),["pew",-1.0,-0.9,0,{"w":1.4}],["pew",1.0,-0.9,0,{"w":1.4}],
@@ -170,7 +172,7 @@ S(5,"Now you're pacing like you know what the ^hell you're doing. You lean on a 
   B("Now you're","gzpace"),
   B("You lean","gzlean",marks=["no"])]),
 S(55,"So you give the speech from the floor. Look how low justice has fallen. The jury is crying. A grandma throws her shoe.",[
-  B("So you","gzfloor",marks=["Look"]),
+  B("So you","gzfloor"),B("Look","gzlow",[M(pose="lie",mood="love")],hit=True),
   B("The jury","gzcry",shows="trial",snd=[["sobs",0.1,0.6]]),
   B("A grandma","gzshoe",[E_,M("grandma",0.2,pose="throw",mood="angry")],marks=["shoe"])]),
 S(6,"Your first witness is a loaf of bread. You say, tell them what you saw. Nothing. Then your client eats the witness.",[

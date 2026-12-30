@@ -10,6 +10,8 @@ def places(new):
     if add: open(p,'w').write(t.replace(a,add+a))
 def A(who,x,z,ry=0,seq=None,**kw):
     d={"who":who,"keep":True}; d.update(kw)
+    for q in seq or []:
+        if q.get("pose")=="phone" and q.get("prop") in (None,"none") and not q.pop("empty",None): q["prop"]="smartphone"
     if seq: d["seq"]=seq
     return ["actor",x,z,ry,d]
 def cam(x,z,y,d,ry=0,pitch=0.04,**kw):
@@ -23,7 +25,7 @@ def S(i,nar,beats,**kw):
 def EP(eid,title,scenes,**kw):
     exp={"opening":"mid_action","format":"spiral","ending":"twist","fact":"none","length":"free","pov":"second","joke":"escalation","pace":"fast","music":"comedy","topic":"us_satire","title":"what_if","cast":"crowd","upgrade":"none","camera":"normal","frame":"none","hud":"none","captions":"karaoke","mix":"loud","places":"many"}
     exp.update(kw.pop('exp',{}))
-    ep={"episode_id":eid,"title":title,"style":"infographic","part":1,"parts":1,"pillar":"comedy","music":"comedy","tune":"golpe","format":"humor","upgrades":[],"captions_style":"karaoke","auto_gags":False,"auto_hour":False,"exp":exp,"scenes":scenes,"characters":[],"claims":[],"sources":[],"written_by":"claude","variety_exception":"Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal","end_hold":1.0}
+    ep={"episode_id":eid,"title":title,"style":"infographic","part":1,"parts":1,"pillar":"comedy","music":"comedy","tune":"golpe","format":"humor","upgrades":[],"captions_style":"karaoke","auto_gags":False,"auto_hour":False,"hics":False,"exp":exp,"scenes":scenes,"characters":[],"claims":[],"sources":[],"written_by":"claude","variety_exception":"Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal","end_hold":1.0}
     ep.update(kw); json.dump(ep,open(R+f'episodes/{eid}.json','w'),ensure_ascii=False,indent=1)
     sys.path.insert(0,R); from cutaway.engine import validate
     n=sum(len(s['narration'].split()) for s in scenes); b=sum(len(s['visual']['beats']) for s in scenes)

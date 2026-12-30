@@ -12,6 +12,7 @@
  "captions_style": "karaoke",
  "auto_gags": false,
  "auto_hour": false,
+ "hics": false,
  "exp": {
   "opening": "mid_action",
   "format": "spiral",
@@ -520,10 +521,25 @@
       "on": "So you",
       "bg": "toon_gzfloor",
       "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "lie",
+        "mood": "love"
+       }
+      ],
+      "on": "Look",
+      "bg": "toon_gzlow",
+      "insert": "plano",
       "nudge": false,
-      "marks": [
-       "Look"
-      ]
+      "hit": true
      },
      {
       "head": "",

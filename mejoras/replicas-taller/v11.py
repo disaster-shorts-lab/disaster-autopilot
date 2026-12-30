@@ -12,7 +12,7 @@ def H(x,z,ry,seq,j=False,**kw): kw.setdefault("state","stoned"); return A("hero"
 def F(x,z,ry,seq,**kw):
     for q in seq: q.setdefault("prop","none")
     return A("gary",x,z,ry,seq,**kw)
-def seal(z=-3.02,x=0,y=3.2): return ["wall_art",x,z,0,{"items":[["flags",-1.15,y-0.2,0.7,1.0],["poster",0,y,0.9,0.9,0,{"t":"COUNTY|COURT","head":"#1d3a6a"}],["flags",1.15,y-0.2,0.7,1.0]]}]
+def seal(z=-3.02,x=0,y=3.2): return ["court_wall",x,z-0.02,0,{"top":y-0.42}]
 def judge(seq,z=-1.75): return [["judge_bench",0,z,0,{"w":2.7}],A("judge",0,z-0.23,0,seq,y=0.72,lead=0.5)]
 JUR=["otis","bernice","marcus","odessa"]
 def jury(z,seqs,xs=(-1.05,-0.35,0.35,1.05)): return [["jury_box",0,z,0,{"w":3.0}]]+[A(JUR[i],xs[i],z-0.5,0,seqs[i] if isinstance(seqs[0],list) else seqs,y=0.34) for i in range(4)]
