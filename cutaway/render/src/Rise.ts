@@ -45,7 +45,7 @@ function rectOf(o: THREE.Object3D, c: THREE.PerspectiveCamera): Rect | null {
   return r;
 }
 /** Todo lo que lleva letras y no es del fondo (`ancho`: su texto y lo que mide). */
-const written = (scene: THREE.Object3D) => { const L: THREE.Object3D[] = [], walk = (o: THREE.Object3D) => { if (!o.visible || o.userData.fondo) return; const a = o.userData.ancho as [string, number] | undefined; if (o.userData.plate || o.userData.page || a?.[0] && a[1] > 0) L.push(o); else o.children.forEach(walk); }; scene.children.forEach(walk); return L; };
+export const written = (scene: THREE.Object3D) => { const L: THREE.Object3D[] = [], walk = (o: THREE.Object3D) => { if (!o.visible || o.userData.fondo) return; const a = o.userData.ancho as [string, number] | undefined; if (o.userData.plate || o.userData.page || a?.[0] && a[1] > 0) L.push(o); else o.children.forEach(walk); }; scene.children.forEach(walk); return L; };
 /** Todos los que tienen cara, también los que van dentro de una pieza (el que está en la cama, los del coche); el gentío, no. */
 export const everyone = (scene: THREE.Object3D) => { const L: THREE.Object3D[] = [], walk = (o: THREE.Object3D) => { if (!o.visible || o.userData.fondo || /crowd|fans|audience/.test(String(o.userData.pieza ?? ""))) return; if (o.userData.celActor || o.userData.kind === "person" || o.userData.kind === "mascot") { if (headOf(o)) L.push(o); } else o.children.forEach(walk); }; scene.children.forEach(walk); return L; };
 /** Lo que hay en el cuadro en este momento, con la cámara como esté. */
