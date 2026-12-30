@@ -61,7 +61,7 @@ import * as PYT from "./PiecesYacht";
 import * as PPL from "./PiecesPal";
 import * as PCK from "./PiecesCake";
 import * as PBM from "./PiecesBomb";
-import * as PPH from "./PiecesPhone"; import * as PML from "./PiecesMall";
+import * as PPH from "./PiecesPhone"; import * as PML from "./PiecesMall"; import * as PTX from "./PiecesTaxi";
 import * as PM30 from "./Pieces30";
 import * as PM31 from "./Pieces31";
 import * as PM32 from "./Pieces32";
@@ -2247,6 +2247,16 @@ export const PROPS: Record<string, PropFn> = {
   bullet_train(A, k, x, z, ry, o) { PML.bulletTrain(k, own(k, x, z, ry, o), o); void A; },
   kid_train(A, k, x, z, ry, o) { PML.kidTrain(k, own(k, x, z, ry, o), o); void A; },
   wing_car(A, k, x, z, ry, o) { PML.wingCar(k, own(k, x, z, ry, o), o); void A; },
+  big_taxi(A, k, x, z, ry, o) { PTX.bigTaxi(k, own(k, x, z, ry, o), o); void A; },
+  taxi_meter(A, k, x, z, ry, o) { PTX.taxiMeter(k, own(k, x, z, ry, o), o); void A; },
+  night_tower(A, k, x, z, ry, o) { PTX.nightTower(k, own(k, x, z, ry, o), o); void A; },
+  hen(A, k, x, z, ry, o) { PTX.hen(k, own(k, x, z, ry, o), o); void A; },
+  hen_truck(A, k, x, z, ry, o) { PTX.henTruck(k, own(k, x, z, ry, o), o); void A; },
+  far_sea(A, k, x, z, ry, o) { PTX.farSea(k, own(k, x, z, ry, o), o); void A; },
+  ferry_deck(A, k, x, z, ry, o) { PTX.ferryDeck(k, own(k, x, z, ry, o), o); void A; },
+  ship_helm(A, k, x, z, ry, o) { PTX.shipHelm(k, own(k, x, z, ry, o), o); void A; },
+  ferry_far(A, k, x, z, ry, o) { PTX.ferryFar(k, own(k, x, z, ry, o), o); void A; },
+  green_spew(A, k, x, z, ry, o) { PTX.greenSpew(k, own(k, x, z, ry, o), o); void A; },
   pocket_phone(A, k, x, z, ry, o) { PPH.pocketPhone(k, own(k, x, z, ry, o), o); void A; },
   arm_tv(A, k, x, z, ry, o) { PPH.armTv(k, own(k, x, z, ry, o), o); void A; },
   nail_bar(A, k, x, z, ry, o) { PPH.nailBar(k, own(k, x, z, ry, o), o); void A; },

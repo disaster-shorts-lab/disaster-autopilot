@@ -1,0 +1,865 @@
+{
+ "episode_id": "2026-12-31-taxi-horizon-01-en",
+ "title": "What If You Got In A Taxi So Drunk You Had To Follow The Horizon?",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "comedy",
+ "tune": "golpe",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "karaoke",
+ "auto_gags": false,
+ "auto_hour": false,
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "twist",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "comedy",
+  "topic": "us_satire",
+  "title": "what_if",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "You're so drunk, the taxi feels like a blender. Throw up in here, it's two hundred dollars.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zecab",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "THROW UP HERE",
+      "hi": "IT'S $200",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "cover",
+        "mood": "scared",
+        "state": "drunk"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "x": 0.8,
+        "pose": "point",
+        "mood": "angry"
+       }
+      ],
+      "on": "You're",
+      "bg": "toon_zecab",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Throw"
+      ]
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "boss",
+     "text": "Throw up in here, it's two hundred dollars."
+    }
+   ],
+   "figurative": [
+    "throw",
+    "throw up"
+   ]
+  },
+  {
+   "id": "s2",
+   "narration": "The taxi turns left. Your stomach turns right.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zeturn",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "shock"
+       }
+      ],
+      "on": "The taxi",
+      "bg": "toon_zeturn",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "stomach"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "But sailors never get sick, because they look at the horizon.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zesailor",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "But",
+      "bg": "toon_zesailor",
+      "insert": "plano",
+      "nudge": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "So you open the sunroof and climb on the ^fucking roof. The wind hits your face. Your stomach calms down.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zeclimb",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "cheer",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So you",
+      "bg": "toon_zeclimb",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stretch",
+        "mood": "love"
+       }
+      ],
+      "on": "The wind",
+      "bg": "toon_zewind",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "stomach"
+      ],
+      "snd": [
+       [
+        "whoosh",
+        0.1,
+        0.7
+       ]
+      ]
+     }
+    ]
+   },
+   "figurative": [
+    "climb"
+   ]
+  },
+  {
+   "id": "s5",
+   "narration": "Then a skyscraper blocks the view. Follow the ^fucking horizon! The driver shrugs. The meter keeps running.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zetower",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ],
+      "on": "Then a",
+      "bg": "toon_zetower",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "point",
+        "mood": "angry"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "x": 0.8,
+        "pose": "shrug",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Follow",
+      "bg": "toon_zebang",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "driver"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "The meter",
+      "bg": "toon_zemeter",
+      "insert": "plano",
+      "nudge": false
+     }
+    ]
+   },
+   "figurative": [
+    "running"
+   ]
+  },
+  {
+   "id": "s6",
+   "narration": "On the highway, a big truck gets in the way. So you jump on it.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zetruck",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "facepalm",
+        "mood": "neutral"
+       }
+      ],
+      "on": "On the",
+      "bg": "toon_zetruck",
+      "insert": "plano",
+      "nudge": false,
+      "snd": [
+       [
+        "horn",
+        0.3,
+        0.6
+       ]
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "jump",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So you",
+      "bg": "toon_zejump",
+      "insert": "plano",
+      "nudge": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "It's full of chickens. The chickens get seasick. You don't.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zehens",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "shrug",
+        "mood": "neutral"
+       }
+      ],
+      "on": "It's full",
+      "bg": "toon_zehens",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "seasick",
+       "You"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "A cop pulls up next to you. What the hell are you doing? You just point at the horizon. And he gets it.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zecop",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "cop",
+        "x": 0.8,
+        "pose": "point",
+        "mood": "angry"
+       }
+      ],
+      "on": "A cop",
+      "bg": "toon_zecop",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "What"
+      ],
+      "shows": "arrest",
+      "snd": [
+       [
+        "siren",
+        0.1,
+        0.6
+       ]
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "point",
+        "mood": "smug"
+       }
+      ],
+      "on": "You just",
+      "bg": "toon_zepoint",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "cop",
+        "x": 0.8,
+        "pose": "salute",
+        "mood": "cry"
+       }
+      ],
+      "on": "And he",
+      "bg": "toon_zenod",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "cop",
+     "text": "What the hell are you doing?"
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "narration": "Now you have a police escort. The road ends at the beach. Perfect horizon. But it keeps moving away, so the taxi gets on a ferry.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zeescort",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "salute",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "x": 0.8,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Now",
+      "bg": "toon_zeescort",
+      "insert": "plano",
+      "nudge": false,
+      "snd": [
+       [
+        "siren",
+        0.1,
+        0.6
+       ]
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stretch",
+        "mood": "love"
+       }
+      ],
+      "on": "The road",
+      "bg": "toon_zebeach",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Perfect"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "But it",
+      "bg": "toon_zeferry",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "taxi"
+      ],
+      "snd": [
+       [
+        "horn",
+        1.2,
+        0.6
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s10",
+   "narration": "Then come the waves. Four hundred passengers turn green. The captain is hugging a bucket. Only you stand there, staring at the ^fucking horizon.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zewaves",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Then come",
+      "bg": "toon_zewaves",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Four"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "The captain",
+      "bg": "toon_zecaptain",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "look",
+        "mood": "smug"
+       }
+      ],
+      "on": "Only you",
+      "bg": "toon_zecalm",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "staring"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s11",
+   "narration": "So the captain gives you the wheel. Holy ^shit. You're driving a ferry!",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zehelm",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ],
+      "on": "So the",
+      "bg": "toon_zehelm",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Holy",
+       "You're"
+      ]
+     }
+    ]
+   },
+   "figurative": [
+    "driving"
+   ]
+  },
+  {
+   "id": "s12",
+   "narration": "You chase the horizon all night, across the whole ocean, and you crash on a beach in the Bahamas.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zenight",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You chase",
+      "bg": "toon_zenight",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "and you",
+      "bg": "toon_zecrash",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true,
+      "snd": [
+       [
+        "crash",
+        0.05,
+        0.8
+       ]
+      ]
+     }
+    ]
+   },
+   "figurative": [
+    "chase"
+   ]
+  },
+  {
+   "id": "s13",
+   "narration": "The meter says four thousand eight hundred dollars. The driver gets out, turns green, and throws up all over his own ^fucking taxi.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zebill",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "The meter",
+      "bg": "toon_zebill",
+      "insert": "plano",
+      "nudge": false,
+      "snd": [
+       [
+        "ding",
+        0.7,
+        0.5
+       ]
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "x": 0.8,
+        "pose": "bow",
+        "mood": "disgust"
+       }
+      ],
+      "on": "The driver",
+      "bg": "toon_zespew",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "throws"
+      ],
+      "snd": [
+       [
+        "splash",
+        1.6,
+        0.6
+       ]
+      ]
+     }
+    ]
+   },
+   "figurative": [
+    "throws"
+   ]
+  },
+  {
+   "id": "s14",
+   "narration": "Congratulations. He owes you two hundred bucks.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zeowes",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "cheer",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "x": 0.8,
+        "pose": "give",
+        "mood": "sad"
+       }
+      ],
+      "on": "Congrat",
+      "bg": "toon_zeowes",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "owes"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal",
+ "end_hold": 1.0,
+ "experiment": "réplica del vídeo del taxi y el horizonte (Luis, 30-12)",
+ "comment_hook": "¿Lo más lejos que has acabado una noche?"
+}

@@ -1,0 +1,75 @@
+/** PERSIGUIENDO EL HORIZONTE (réplica del 30-12-2026, vídeo de referencia de Luis): el taxi de frente con su techo abierto, el taxímetro, el rascacielos que tapa, el camión de las gallinas, el ferry (borda, timón y visto de lejos) y la playa.
+ *  `green` (opción de un actor): cara verde de mareo. Metros; de frente es +z; todo es función del reloj del plano. */
+import * as THREE from "three";
+import { BEAT, when } from "./Beat";
+import { headOf, isSkin } from "./PiecesBomb";
+import { key } from "./Pieces24";
+import { cut, pipe, rod, tint } from "./Pieces7";
+import { inked } from "./Props28";
+
+/* eslint-disable @typescript-eslint/no-explicit-any */
+type O = Record<string, any>;
+const PI = Math.PI, INK = 0x23252c, WHITE = 0xffffff, STEEL = 0xc2c8d2, RED = 0xd6303a, YEL = 0xffc21a, WOOD = 0xa8703e;
+const cl = (v: number) => Math.min(1, Math.max(0, v)), rnd = (n: number) => { const x = Math.sin(n * 91.3458 + 47.17) * 47453.5453; return x - Math.floor(x); };
+const plain = (g: O, geo: THREE.BufferGeometry, c: number, x: number, y: number, z: number, o = 1) => { const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: c, transparent: o < 1, opacity: o, depthWrite: o >= 1, side: THREE.DoubleSide, toneMapped: false })); m.position.set(x, y, z); m.userData.noInk = true; g.add(m); return m; };
+
+/** CARA VERDE de mareo: tiñe la piel de la cabeza. */
+export function greenFace(root: THREE.Object3D, k = 0.62) {
+  const h = headOf(root); if (!h) return; const G = new THREE.Color(0x9ccc5a), M = new Map<THREE.Material, THREE.Material>(); h.traverse((o) => { const m = o as THREE.Mesh, a = m.material as THREE.MeshToonMaterial; if (!m.isMesh || Array.isArray(m.material) || !a.color || a.map || !isSkin(a.color.getHex())) return; if (!M.has(a)) { const n = a.clone(); n.color.lerp(G, k); M.set(a, n); } m.material = M.get(a)!; });
+}
+/** TAXI DE FRENTE, entero: techo a 1,56 m con el cartel TAXI y el hueco del techo solar (quien sube va a `y` 1,56, z −0,75). `shake`: tiembla. Quien conduce: actor en x 0,42, z −0,55, `y` 0,14, `legs: false`. */
+export function bigTaxi(k: O, g: O, o: O) {
+  const q = k.group(0, 0, 0, g); k.box(1.96, 0.52, 3.6, YEL, 0, 0.62, -0.9, 0.16, q); k.box(1.86, 0.1, 1.5, tint(YEL, 1.02), 0, 0.88, 0.15, 0.05, q); k.box(2.02, 0.2, 0.3, 0x3a3f4c, 0, 0.38, 0.92, 0.07, q); k.box(1.0, 0.22, 0.05, INK, 0, 0.62, 0.92, 0.04, q); for (let i = 0; i < 6; i++) k.box(0.03, 0.2, 0.02, STEEL, -0.4 + i * 0.16, 0.62, 0.95, 0, q); [-0.72, 0.72].forEach((x) => { const c = k.cyl(0.15, 0.15, 0.06, WHITE, x, 0.66, 0.92, q, 26); c.rotation.x = PI / 2; plain(q, new THREE.CircleGeometry(0.115, 26), 0xfff2a8, x, 0.66, 0.96); });
+  k.box(0.5, 0.15, 0.02, WHITE, 0, 0.38, 1.08, 0.02, q); inked(q, ["TAXI 7"], 0.44, 0.11, 0, 0.38, 1.093, "#23252c"); [-0.9, 0.9].forEach((x) => [0.35, -2.1].forEach((z) => { const w = k.cyl(0.33, 0.33, 0.24, 0x1c1e26, x, 0.33, z, q, 28); w.rotation.z = PI / 2; const h = k.cyl(0.17, 0.17, 0.26, STEEL, x, 0.33, z, q, 18); h.rotation.z = PI / 2; }));
+  [-1, 1].forEach((s) => { rod(k, q, [s * 0.86, 0.88, -0.3], [s * 0.74, 1.5, -0.62], 0.045, YEL); rod(k, q, [s * 0.86, 0.88, -2.2], [s * 0.74, 1.5, -1.95], 0.05, YEL); rod(k, q, [s * 0.88, 0.88, -1.3], [s * 0.76, 1.5, -1.3], 0.04, YEL); for (let i = 0; i < 16; i++) k.box(0.02, 0.07, 0.11, i % 2 ? INK : WHITE, s * 0.985, 0.76, 0.7 - i * 0.2, 0, q); }); const gl = plain(q, new THREE.PlaneGeometry(1.44, 0.66), 0xbfe0f4, 0, 1.2, -0.46, 0.14); gl.rotation.x = -0.48; [-0.4, 0.42].forEach((x) => k.box(0.56, 0.75, 0.14, 0x5a3a2a, x, 1.0, -1.05, 0.07, q));
+  const y = 1.53; k.box(1.62, 0.09, 0.3, YEL, 0, y, -0.68, 0.04, q); k.box(1.62, 0.09, 0.55, YEL, 0, y, -1.72, 0.04, q); [-0.63, 0.63].forEach((x) => k.box(0.36, 0.09, 1.3, YEL, x, y, -1.15, 0.04, q)); plain(q, new THREE.PlaneGeometry(0.95, 0.66), 0x2a2438, 0, y - 0.02, -1.14).rotation.x = -PI / 2; if (o.sign !== false) { const s = k.group(-0.52, y + 0.14, -0.62, q); k.box(0.5, 0.2, 0.16, 0xfff2a8, 0, 0, 0, 0.05, s); inked(s, ["TAXI"], 0.42, 0.15, 0, 0, 0.085, "#23252c"); }
+  k.ups.push((t: number) => { const a = key(o.shake, 0.35); q.position.y = 0.012 * a * Math.sin(t * 31); q.rotation.z = 0.006 * a * Math.sin(t * 23); });
+}
+/** TAXÍMETRO de cerca: los números corren de `a` a `b` dólares desde `at` en `T` s. */
+export function taxiMeter(k: O, g: O, o: O) {
+  const q = k.group(0, 0, 0, g); q.scale.setScalar(o.s ?? 1); k.box(2.2, 1.15, 0.5, 0x2a2d38, 0, 0, 0, 0.12, q); k.box(1.95, 0.88, 0.04, 0x140c10, 0, 0.0, 0.25, 0.05, q); inked(q, ["FARE"], 0.42, 0.16, -0.68, 0.31, 0.28, "#c8ccd8"); inked(q, ["HIRED"], 0.46, 0.16, 0.66, 0.31, 0.28, "#ffb03a"); k.box(2.6, 0.3, 0.9, 0x3a2f2c, 0, -0.72, -0.1, 0.06, q);
+  const D = document.createElement("canvas"); D.width = 720; D.height = 220; const c = D.getContext("2d")!, T = new THREE.CanvasTexture(D); T.colorSpace = THREE.SRGBColorSpace; const m = new THREE.Mesh(new THREE.PlaneGeometry(1.8, 0.55), new THREE.MeshBasicMaterial({ map: T, toneMapped: false })); m.position.set(0, -0.1, 0.275); m.userData.noInk = true; q.add(m); let was = "";
+  k.ups.push(() => { const u = cl((BEAT.bt - when(o.at ?? 0)) / (o.T ?? 1.6)), v = (o.a ?? 0) + ((o.b ?? 100) - (o.a ?? 0)) * u, s = "$" + v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); if (s === was) return; was = s; c.fillStyle = "#140c10"; c.fillRect(0, 0, 720, 220); c.fillStyle = "#ff4034"; c.font = "900 150px monospace"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(s, 360, 116, 690); T.needsUpdate = true; });
+}
+/** RASCACIELOS que tapa el horizonte: crece desde el suelo en `at` (o ya está). `w`, `h`. */
+export function nightTower(k: O, g: O, o: O) {
+  const w = o.w ?? 5.2, h = o.h ?? 17, q = k.group(0, 0, 0, g); k.box(w, h, 2.4, 0x3a3f6a, 0, h / 2, -1.2, 0.03, q); k.box(w + 0.3, 0.4, 2.6, 0x2c3054, 0, h, -1.2, 0.04, q); const nx = Math.round(w / 0.72), ny = Math.round(h / 0.95), G = new THREE.PlaneGeometry(0.42, 0.56); for (let i = 0; i < nx; i++) for (let j = 1; j < ny; j++) { const x = (i - (nx - 1) / 2) * (w / nx), y = j * (h / ny); plain(q, G, rnd(i * 13 + j * 7) > 0.4 ? 0xffd97a : 0x23264a, x, y, 0.012); } rod(k, q, [0, h, -1.2], [0, h + 2.4, -1.2], 0.05, STEEL);
+  if (o.at !== undefined) k.ups.push(() => { const u = cl((BEAT.bt - when(o.at)) / 0.45), e = 1 - (1 - u) ** 3; q.position.y = -h * (1 - e); q.visible = u > 0; });
+}
+/** GALLINA: `green`: mareada, verde y con mofletes; se mueve sola. */
+export function hen(k: O, g: O, o: O) { const q = k.group(0, 0, 0, g); q.scale.setScalar(o.s ?? 1); henAt(k, q, 0, 0, 0, 1, !!o.green, Math.abs(Math.round((o.seed ?? 1) * 7)), o.at); }
+function henAt(k: O, g: O, x: number, y: number, z: number, s: number, green: boolean, n: number, at?: any) {
+  const make = (gr: boolean) => { const c = gr ? 0xa8cc6a : 0xfffaf0, q = k.group(x, y, z, g); q.scale.setScalar(s); q.rotation.y = -0.5 + rnd(n) * 1.0; const b = k.ball(0.21, c, 0, 0.27, 0, q); b.scale.set(0.85, 0.85, 1.15); const t = k.ball(0.12, tint(c, 0.93), 0, 0.38, -0.22, q); t.scale.set(0.6, 1.2, 0.7); const h = k.group(0, 0.5, 0.14, q); k.ball(0.115, c, 0, 0, 0, h); cut(k, h, [[-0.05, 0], [0.05, 0], [0, -0.09]], 0.05, 0xffa02a, 0, 0.01, 0.12); [-0.05, 0, 0.05].forEach((d, i) => k.ball(0.035, RED, 0, 0.115 + (i === 1 ? 0.02 : 0), d, h)); k.ball(0.035, RED, 0, -0.09, 0.1, h); [-1, 1].forEach((d) => { k.ball(0.032, WHITE, d * 0.055, 0.035, 0.09, h); k.ball(0.016, INK, d * 0.058, 0.035, 0.117, h); k.ball(0.1, tint(c, 0.95), d * 0.17, 0.28, -0.02, q).scale.set(0.4, 0.8, 1.2); rod(k, q, [d * 0.07, 0.1, 0], [d * 0.07, 0, 0.02], 0.014, 0xffa02a); }); return { q, h }; };
+  const A = [make(green), ...(at !== undefined ? [make(true)] : [])]; k.ups.push((t: number) => { const on = at !== undefined && BEAT.bt >= when(at) + 0.05 * (n % 7); A.forEach(({ q, h }, i) => { q.visible = at === undefined || (i === 1) === on; const gr = i === 1 || green; h.position.z = 0.14 + (gr ? 0 : 0.03 * Math.max(0, Math.sin(t * 7 + n))); h.rotation.x = gr ? 0.35 + 0.12 * Math.sin(t * 3 + n) : 0; q.rotation.z = gr ? 0.12 * Math.sin(t * 2.6 + n) : 0; }); });
+}
+/** CAMIÓN DE GALLINAS visto por detrás: caja de tablas con jaulas llenas. Encima (y 2,3) se sube él. `sick` (marca): se ponen verdes. */
+export function henTruck(k: O, g: O, o: O) {
+  const q = k.group(0, 0, 0, g); k.box(3.1, 0.22, 3.4, 0x5a3a24, 0, 0.72, -1.7, 0.03, q); k.box(3.2, 0.24, 0.2, 0x2a2d38, 0, 0.5, 0.02, 0.05, q); [-1.25, 1.25].forEach((x) => { k.box(0.34, 0.16, 0.06, RED, x, 0.5, 0.14, 0.03, q); const w = k.cyl(0.36, 0.36, 0.42, 0x1c1e26, x, 0.36, -0.5, q, 24); w.rotation.z = PI / 2; }); k.box(0.62, 0.17, 0.03, WHITE, 0, 0.5, 0.135, 0.02, q); inked(q, ["CLUCK 1"], 0.54, 0.12, 0, 0.5, 0.155, "#23252c");
+  [0, 1].forEach((r) => { const y = 0.84 + r * 0.76; k.box(3.0, 0.06, 1.2, WOOD, 0, y, -0.6, 0.01, q); [-1.5, -0.5, 0.5, 1.5].forEach((x) => k.box(0.07, 0.76, 0.07, WOOD, x, y + 0.36, -0.02, 0.01, q)); for (let i = 0; i < 25; i++) k.box(0.014, 0.7, 0.014, STEEL, -1.44 + i * 0.12, y + 0.36, 0.0, 0, q); [0.25, 0.5].forEach((d) => k.box(3.0, 0.014, 0.014, STEEL, 0, y + d, 0, 0, q)); [-1.2, -0.75, -0.25, 0.22, 0.75, 1.22].forEach((x, i) => henAt(k, q, x, y + 0.03, -0.38, 0.9, !!o.green, i + r * 9 + 2, o.sick)); }); k.box(3.1, 0.09, 3.4, WOOD, 0, 2.36, -1.6, 0.02, q); k.box(3.0, 1.5, 0.05, 0x3a2a20, 0, 1.6, -1.1, 0, q);
+  k.ups.push((t: number) => { q.position.y = 0.015 * Math.sin(t * 27); q.rotation.z = 0.008 * Math.sin(t * 3.1); });
+}
+/** MAR DE NOCHE O DE DÍA hasta el horizonte, con su línea y reflejos; `c` color, `y` nivel del horizonte. Se mece con `roll`. */
+export function farSea(k: O, g: O, o: O) {
+  const C = o.c !== undefined ? parseInt(String(o.c).replace("#", ""), 16) : 0x1f4a8a, q = k.group(0, 0, 0, g), H = o.h ?? 2.2; plain(q, new THREE.PlaneGeometry(80, 40), C, 0, H - 20, -22); plain(q, new THREE.PlaneGeometry(80, 0.07), tint(C, 1.7), 0, H, -21.9); const S = [...Array(34)].map((_, i) => plain(q, new THREE.PlaneGeometry(0.7 + 2.4 * rnd(i), 0.055), tint(C, 1.5), (rnd(i + 50) - 0.5) * 34, H - 0.3 - 4.8 * rnd(i + 90) ** 1.3, -21.8 + i * 0.004, 0.8)); if (o.moon) { plain(q, new THREE.CircleGeometry(1.3, 40), 0xfff6d8, o.mx ?? -4.2, H + 8.2, -23); for (let i = 0; i < 7; i++) plain(q, new THREE.PlaneGeometry(2.4 - 0.2 * i, 0.09), 0xfff0b8, o.mx ?? -4.2, H - 0.35 - i * 0.42, -21.6, 0.85); }
+  k.ups.push((t: number) => { S.forEach((m, i) => { m.scale.x = 0.6 + 0.4 * Math.sin(t * 1.7 + i); }); q.rotation.z = key(o.roll, 0) * Math.sin(t * 1.5); });
+}
+/** BORDA DEL FERRY, de frente: cubierta, pared blanca con ventanas y barandilla delante (`rail` false = sin ella). `tilt`: el barco se inclina con las olas. */
+export function ferryDeck(k: O, g: O, o: O) {
+  const q = k.group(0, 0, 0, g); k.box(12, 0.08, 4.4, 0x8a9aa8, 0, -0.03, 0, 0.01, q); for (let i = 0; i < 9; i++) k.box(12, 0.012, 0.03, 0x708090, 0, 0.016, -2 + i * 0.5, 0, q); if (o.wall !== false) { k.box(12, 3.4, 0.2, 0xf4f6f8, 0, 1.7, -2.1, 0.02, q); k.box(12, 0.3, 0.24, 0x2f5ab0, 0, 0.35, -2.08, 0.02, q); for (let i = 0; i < 7; i++) { k.box(0.92, 0.92, 0.06, 0x8a929e, -4.8 + i * 1.6, 1.85, -1.98, 0.12, q); plain(q, new THREE.PlaneGeometry(0.74, 0.74), 0xffe9a8, -4.8 + i * 1.6, 1.85, -1.945); } k.box(12, 0.24, 1.1, 0xe4e8ee, 0, 3.5, -1.7, 0.04, q); inked(q, ["S.S. HORIZON"], 2.6, 0.32, 0, 2.95, -1.985, "#2f5ab0"); }
+  if (o.rail !== false) { [0.3, 0.55, 0.8].forEach((y, i) => rod(k, q, [-6, y, 0.9], [6, y, 0.9], i === 2 ? 0.045 : 0.022, i === 2 ? WHITE : STEEL)); for (let i = 0; i <= 10; i++) rod(k, q, [-6 + i * 1.2, 0, 0.9], [-6 + i * 1.2, 0.8, 0.9], 0.03, WHITE); } if (o.ring !== false) { const r = new THREE.TorusGeometry(0.3, 0.09, 12, 32), m = k.mesh(r, RED, o.rx ?? 2.4, 1.4, -1.9, 0.012, q); void m; }
+}
+/** TIMÓN del ferry en su peana, de cara a quien lo lleva; gira con `turn`. */
+export function shipHelm(k: O, g: O, o: O) {
+  k.box(0.4, 0.62, 0.26, WOOD, 0, 0.31, 0, 0.05, g); const w = k.group(0, 0.7, 0.2, g); w.scale.setScalar(0.72); k.mesh(new THREE.TorusGeometry(0.46, 0.05, 12, 40), WOOD, 0, 0, 0, 0.012, w); k.mesh(new THREE.TorusGeometry(0.17, 0.035, 10, 28), 0xd8a03a, 0, 0, 0, 0.01, w); for (let i = 0; i < 8; i++) { const a = (i / 8) * PI * 2; rod(k, w, [0, 0, 0], [0.66 * Math.cos(a), 0.66 * Math.sin(a), 0], 0.026, WOOD); k.ball(0.045, 0xd8a03a, 0.66 * Math.cos(a), 0.66 * Math.sin(a), 0, w); } k.ball(0.075, 0xd8a03a, 0, 0, 0.04, w); k.ups.push((t: number) => { w.rotation.z = key(o.turn, 0.7) * Math.sin(t * 1.9); });
+}
+/** EL FERRY DE LEJOS, de perfil (morro a la derecha), con el taxi amarillo encima y él de pie en el techo del puente. `go` lo mueve el kit; `sail`: cabecea. `beached`: clavado en la arena, torcido. */
+export function ferryFar(k: O, g: O, o: O) {
+  const q = k.group(0, 0, 0, g); q.scale.setScalar(o.s ?? 1); cut(k, q, [[-4.2, 0], [3.8, 0], [5.0, 1.25], [-4.4, 1.25]], 1.8, 0x2f5ab0, 0, 0, 0, 0.05); cut(k, q, [[-4.3, 0.95], [4.72, 0.95], [5.0, 1.25], [-4.4, 1.25]], 1.86, WHITE, 0, 0, 0, 0.02); k.box(5.0, 1.0, 1.4, 0xf4f6f8, -1.4, 1.75, 0, 0.06, q); k.box(3.2, 0.9, 1.2, 0xf4f6f8, -1.8, 2.7, 0, 0.06, q); for (let i = 0; i < 7; i++) plain(q, new THREE.PlaneGeometry(0.42, 0.4), 0xffe08a, -3.5 + i * 0.7, 1.8, 0.71); for (let i = 0; i < 4; i++) plain(q, new THREE.PlaneGeometry(0.5, 0.36), 0x9ad0f0, -2.95 + i * 0.76, 2.75, 0.61); k.cyl(0.36, 0.42, 1.1, RED, -2.5, 3.65, 0, q, 24); k.cyl(0.37, 0.37, 0.22, INK, -2.5, 4.15, 0, q, 24);
+  k.box(1.5, 0.35, 0.8, YEL, 2.4, 1.55, 0, 0.08, q); k.box(0.85, 0.32, 0.7, YEL, 2.3, 1.86, 0, 0.08, q); plain(q, new THREE.PlaneGeometry(0.7, 0.2), 0x9ad0f0, 2.3, 1.87, 0.36); k.box(0.3, 0.12, 0.2, 0xfff2a8, 2.3, 2.08, 0, 0.03, q); [1.95, 2.85].forEach((x) => { const w = k.cyl(0.16, 0.16, 0.86, INK, x, 1.38, 0, q, 18); w.rotation.x = PI / 2; }); const S = [0, 1, 2, 3].map((i) => k.ball(0.24, 0xe4e8f0, -2.5, 4.4, 0, q)); void 0;
+  k.ups.push((t: number) => { S.forEach((m, i) => { const u = (t * 0.35 + i / 4) % 1; m.position.set(-2.5 - 1.9 * u, 4.4 + 1.3 * u, 0); m.scale.setScalar(0.5 + 1.6 * u); m.visible = u < 0.9; }); q.rotation.z = o.beached ? 0.1 : 0.045 * Math.sin(t * 1.6); q.position.y = o.beached ? 0 : 0.1 * Math.sin(t * 1.6 + 0.8); });
+}
+/** VOMITONA de dibujos: arco de goterones verdes con trocitos, de `a` a `b` ([x, y, z]), desde `at` durante `T`. */
+export function greenSpew(k: O, g: O, o: O) {
+  const a = o.a ?? [0, 1.3, 0], b = o.b ?? [1, 0.9, 0], B = [...Array(26)].map((_, i) => k.ball(0.045 + 0.04 * rnd(i), i % 5 === 0 ? 0xffa02a : 0x9ccc4a, 0, 0, 0, g)), P = k.ball(0.32, 0x9ccc4a, b[0], b[1], b[2], g); P.scale.set(1, 0.14, 0.7); k.ups.push(() => { const u0 = BEAT.bt - when(o.at ?? 0), T = o.T ?? 1.4; B.forEach((m, i) => { const u = (u0 * 2.4 - i / 26) % 1; m.visible = u0 > 0 && u0 < T && u > 0; m.position.set(a[0] + (b[0] - a[0]) * u + 0.05 * (rnd(i) - 0.5), a[1] + (b[1] - a[1]) * u + 0.75 * u * (1 - u) + 0.06 * (rnd(i + 9) - 0.5), a[2] + (b[2] - a[2]) * u + 0.08 * (rnd(i + 19) - 0.5)); }); const s = cl((u0 - 0.3) / 0.8); P.visible = s > 0; P.scale.set(1.3 * s, 0.16, 0.8 * s); });
+}
+void pipe;
