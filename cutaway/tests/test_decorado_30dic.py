@@ -66,11 +66,13 @@ def test_rooms_get_a_window_and_what_the_script_put_stays_in_sight():
     """En una sala: ventanal, muebles y lámpara; nunca delante de lo del guion ni detrás de su puerta. `stage: false` lo quita."""
     r = rig("""
 for (const n of ["hfk", "pqquiet", "hzgray", "pzpeep", "fqtuesday", "gfsay"]) { const { b, put, theme } = site(n); out[n] = { put, theme, win: b.s.children.filter((o) => o.userData.fondo && !o.userData.plane && box(o).min.y > 0.4).length }; }
-const S = St.STAGED; void S;""")
+{ const { b } = site("fqtuesday"), f = b.focus, cam = new THREE.PerspectiveCamera(40, 1080 / 1920, 0.1, 400); f.updateWorldMatrix(true, false); const at = new THREE.Vector3().setFromMatrixPosition(f.matrixWorld); cam.position.copy(at.clone().addScaledVector(new THREE.Vector3(0, 0, 1).transformDirection(f.matrixWorld), f.userData.dist)); cam.lookAt(at); cam.updateMatrixWorld(true);
+  const flat = (o) => { const q = box(o), r = new THREE.Box2(); for (const x of [q.min.x, q.max.x]) for (const y of [q.min.y, q.max.y]) for (const z of [q.min.z, q.max.z]) { const v = new THREE.Vector3(x, y, z).project(cam); r.expandByPoint(new THREE.Vector2(v.x, v.y)); } return r; };
+  const cal = kin(b, "cal87")[0], L = b.s.children.filter((o) => o.userData.fondo && !o.userData.plane && !box(o).isEmpty()); out.cal = L.filter((o) => box(o).max.z > box(cal).max.z + 0.02 && flat(o).intersectsBox(flat(cal))).length; out.calBehind = L.length; }""")
     assert "big_window" in r["hfk"]["put"] and "big_window" in r["pqquiet"]["put"] and "big_window" in r["hzgray"]["put"], r
     assert "big_window" not in r["pzpeep"]["put"], r["pzpeep"]     # quedaba detrás de la puerta por la que mira
     assert "big_window" not in r["gfsay"]["put"], r["gfsay"]       # esa habitación ya tiene las suyas
-    assert "ficus" not in r["fqtuesday"]["put"] or r["fqtuesday"]["put"].index("ficus") >= 0
+    assert r["calBehind"] >= 2 and r["cal"] == 0, r["fqtuesday"]     # nada delante del calendario que dice TUESDAY
 
 
 def test_the_camera_goes_a_bit_to_the_side_without_hiding_anybody():

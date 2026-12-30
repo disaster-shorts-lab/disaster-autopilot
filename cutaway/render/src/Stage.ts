@@ -178,6 +178,8 @@ export function turnCamera(k: O, p: O, made: { pr: unknown; objs: O[] }[]): numb
   let best = 0, top = -1e9; for (const s of [side, -side]) for (const m of [1, 0.62]) { const ry = s * size * m, w = look(ry); if (still.length > 1 && w.gap < Math.min(1.02, was.gap * 0.97)) continue; if (w.out > Math.max(0.74, was.out + 0.03) || covered(ry) > cover0 || !p.indoor && bare(ry) > 3) continue; const v = 2 * w.sum + (s === side ? 0.35 : 0) + m; if (v > top) { top = v; best = ry; } }
   if (best) { f.userData.turn(best); VIEW.at.forEach((v) => { v.ry = best; }); STAGED.turn = best; } return best;
 }
+/** Lo que se lee. */
+const READ = /^cal|sign|board|poster|banner|screen|page|label|menu|digits|clock|note$|note_|letter|receipt|ticket|tv_|_tv$/;
 /** Lo monta: cada pieza, en el hueco donde más llena sin tapar ni tocar nada. `made`: lo que ya ha puesto el guion. Devuelve cuántas ha añadido. */
 export function stage(A: O, k: O, PROPS: Record<string, Put>, p: O, made: { pr: unknown; objs: O[] }[], holes: number[] = []): number {
   STAGED.site = String(p.name); STAGED.theme = ""; STAGED.put = []; STAGED.no = [];
@@ -192,6 +194,7 @@ export function stage(A: O, k: O, PROPS: Record<string, Put>, p: O, made: { pr: 
   const grid = new Float32Array(CELLS).fill(1e6), bodies = cast.map((c) => new THREE.Box3(new THREE.Vector3(c.x - 0.42, 0, c.z - 0.2), new THREE.Vector3(c.x + 0.42, c.h, c.z + 0.2))), people = bodies.map((b) => rectOf(b)); solid.forEach((q) => { if (!way.includes(q.b)) q.L.forEach((w) => mark(grid, w.P)); });
   const loud = (((p.props as O[]).find((q) => q[0] === "plano")?.[4]?.depth as number | undefined) ?? 0) > 50;   // con `depth: 90` el fondo no se apaga solo (ClayDepth.calmer): se apaga pieza a pieza
   const script = new Float32Array(CELLS).fill(1e6); /* lo que trae el guion, sin la gente ni las ventanas de la habitación */ solid.slice(0, mineFrom).forEach((q) => { if (!way.includes(q.b)) q.L.forEach((w) => mark(script, w.P)); }); const tanY = Math.tan((VIEW.fov * Math.PI) / 360), cy = Math.max(0.5, Math.cos(cam.ry)); let n = 0, large = 0;
+  const words = made.filter((m) => { const [w, , , , q] = m.pr as O[]; return READ.test(String(w)) || (typeof q?.t === "string" && w !== "actor") || typeof q?.text === "string"; }).flatMap((m) => m.objs).map((o: O) => new THREE.Box3().setFromObject(o)).filter((b) => !b.isEmpty()).map((b) => rectOf(b));   // lo que se lee: ni una esquina tapada
   const body = new Float32Array(CELLS).fill(1e6); bodies.forEach((b) => { mark(body, boxPoints(b)); mark(grid, boxPoints(b)); });
   const free = () => { let q = 0, all = 1; for (let j = Math.floor(NV * 0.42); j < NV; j++) for (let i = 0; i < NU; i++) { const c = j * NU + i; if (body[c] < 1e5) continue; all++; if (grid[c] > 1e5) q++; } return q / all; };   // cuánto queda vacío de la mitad de arriba, sin contar a la gente
   const list = set.flatMap((q) => (q[0] === "big_window" ? [q, [q[0], q[1], q[2], q[3] ?? 0, { ...(q[4] ?? {}), h: 1.08, y: 1.6, low: true }] as Item] : [q])); let glass = false;   // si arriba hay cuadros, la ventana va más baja
@@ -211,6 +214,7 @@ export function stage(A: O, k: O, PROPS: Record<string, Put>, p: O, made: { pr: 
       if (!/car$/.test(kind) && roads.some((q) => Math.min(q.max.x, b.max.x) - Math.max(q.min.x, b.min.x) > 0.05 && Math.min(q.max.z, b.max.z) - Math.max(q.min.z, b.min.z) > 0.05)) { no("en la calzada"); continue; }
       if (people.some((q) => r[4] < q[4] && area(cut(r, q)) > 0.004)) { no("delante de alguien"); continue; }
       if (thin && cast.some((c, i) => { const s = seen(cam, c.x, c.h - 0.3, c.z); return s.far < r[4] && Math.abs(s.u - (r[0] + r[2]) / 2) < 0.2 && r[3] > people[i][3] - 0.1; })) { no("sale de una cabeza"); continue; }
+      if (words.some((w) => L.some((c) => { const q = rectOf(c); return q[4] < w[4] && area(cut(q, w)) > 0.0015; }))) { no("tapa un letrero"); continue; }
       const me = new Float32Array(CELLS).fill(1e6); L0.forEach((q) => mark(me, q.P, x, dz)); let on = 0, gain = 0, behind = 0, over = 0; for (let q = 0; q < CELLS; q++) if (me[q] < 1e5) { on++; if (script[q] < me[q]) behind++; else if (script[q] < 1e5) over++; if (me[q] < grid[q]) gain += grid[q] > 1e5 ? 1 : 0.25; }
       const whole = Math.max(on, (area(r) * CELLS) / 4 * 0.6); if (gain < 3 || gain < (big && !p.indoor ? 0.17 : 0.3) * whole) { no(gain < 3 ? "no se ve" : "tapada"); continue; }
       if (behind > (p.indoor ? 0.25 : big ? 0.75 : 0.6) * on) { no("tapada"); continue; } if (p.indoor ? over > 2 : over > 6 && over > 0.35 * on) { no("tapa lo del guion"); continue; }   // ni detrás de la puerta del guion ni delante de su calendario
