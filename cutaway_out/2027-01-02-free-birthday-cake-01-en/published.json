@@ -1,0 +1,27 @@
+{
+  "episode_id": "2027-01-02-free-birthday-cake-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b355c182d966fc1e3c94bc3",
+      "cover_s": 60.3
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b355c19efeef029ca38d9a8",
+      "cover_s": 60.3
+    },
+    "youtube": {
+      "ok": true,
+      "via": "direct",
+      "post_id": "euoG1e0b-8U",
+      "url": "https://youtube.com/shorts/euoG1e0b-8U",
+      "privacy": "private"
+    }
+  },
+  "due_at": "2027-01-02T17:57:33.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798659094/mayday/episodes/2027-01-02-free-birthday-cake-01-en/cbe3ae51a57239a65062.mp4"
+}
