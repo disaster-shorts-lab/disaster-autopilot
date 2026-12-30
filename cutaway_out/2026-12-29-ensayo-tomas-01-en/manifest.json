@@ -80,15 +80,7 @@
       "color: quemado % 72 (bien: 0–24) de 21.5 a 23.0 s",
       "color: color 8 (bien: 12–99) de 4.0 a 5.0 s",
       "color: color 4 (bien: 12–99) de 12.0 a 13.5 s",
-      "color: color 3 (bien: 12–99) de 21.5 a 23.0 s",
-      "ensayo: cuerpo de sister#21 dentro de sofa (19 cm) en 26.4 s «So»",
-      "ensayo: cuerpo de brother#17 dentro de sofa (18 cm) en 30.4 s «Then»",
-      "ensayo: cuerpo de nia#17 dentro de sofa (17 cm) en 26.4 s «So»",
-      "ensayo: brazo de hero#18 dentro de sofa (17 cm) en 30.4 s «Then»",
-      "ensayo: a hero, pizza_slice se le mete en el suelo (8 cm) en 29.0 s «So»",
-      "ensayo: a sister el asiento le corta por la cintura (37 cm) en 26.5 s «So»",
-      "ensayo: a brother el asiento le corta por la cintura (32 cm) en 30.5 s «Then»",
-      "ensayo: a nia el asiento le corta por la cintura (25 cm) en 26.5 s «So»"
+      "color: color 3 (bien: 12–99) de 21.5 a 23.0 s"
     ],
     "motion": {
       "any_moving_pct": 90.2,
@@ -109,16 +101,16 @@
     },
     "duration_s": 34.2,
     "lufs": -14.0,
-    "size_mb": 25.2,
+    "size_mb": 25.3,
     "flashes": [],
     "redrawn": []
   },
   "takes": {
     "pieces": 37,
-    "draw_s": 34.2,
-    "keep_s": 0.0
+    "draw_s": 5.2,
+    "keep_s": 29.0
   },
-  "commit": "41d9a4713d84e0b61646a44fda939380f8dc9f93",
+  "commit": "4728578066e2f4eb322999dc29fe872676c5885f",
   "audio_sync": {
     "cuts": 10,
     "on_beat_pct": 70.0,
