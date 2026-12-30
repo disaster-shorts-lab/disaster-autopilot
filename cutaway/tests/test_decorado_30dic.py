@@ -21,9 +21,9 @@ const require = createRequire(process.cwd() + "/package.json"), { build } = requ
 const ctx = new Proxy({}, { get: (_, k) => (k === "measureText" ? () => ({ width: 10 }) : k === "createLinearGradient" || k === "createRadialGradient" ? () => ({ addColorStop() {} }) : k === "getImageData" ? (x, y, w, h) => ({ data: new Uint8ClampedArray(w * h * 4) }) : () => {}), set: () => true });
 globalThis.document = { createElement: () => ({ width: 0, height: 0, getContext: () => ctx, style: {} }) };
 const file = path.join(mkdtempSync(path.join(os.tmpdir(), "rig-")), "r.mjs");
-await build({ stdin: { contents: 'export {__rigTest as R, initPhysics, soot} from "./Toon3D"; export {setUpgrades} from "./upgrades"; export * as St from "./Stage"; export * as Vw from "./View"; export {setNarrator} from "./Toon3D"; export * as THREE from "three";', resolveDir: path.join(process.cwd(), "src") }, bundle: true, platform: "node", format: "esm", outfile: file, logLevel: "error",
+await build({ stdin: { contents: 'export {__rigTest as R, initPhysics, soot} from "./Toon3D"; export {setUpgrades} from "./upgrades"; export * as St from "./Stage"; export * as Vw from "./View"; export { between2, handFaces } from "./Framing"; export {setNarrator} from "./Toon3D"; export * as THREE from "three";', resolveDir: path.join(process.cwd(), "src") }, bundle: true, platform: "node", format: "esm", outfile: file, logLevel: "error",
   loader: { ".wasm": "binary", ".woff2": "dataurl", ".ttf": "dataurl", ".png": "dataurl", ".jpg": "dataurl" }, banner: { js: 'import {createRequire as __cr} from "node:module"; const require=__cr(import.meta.url);' } });
-const { R, initPhysics, setUpgrades, St, Vw, THREE, soot } = await import(pathToFileURL(file).href);
+const { R, initPhysics, setUpgrades, St, Vw, THREE, soot, between2, handFaces } = await import(pathToFileURL(file).href);
 await initPhysics(); setUpgrades(["clay_depth", "tight_frame", "cast_v2", "body_v2", "hero_body", "hd_3d", "cel_look", "clean_frame"]);
 const out = {}, site = (n) => { const b = R.SETS["toon_" + n](); b.s.updateMatrixWorld(true); return { b, put: [...St.STAGED.put], theme: St.STAGED.theme, turn: St.STAGED.turn }; };
 const kin = (b, kind) => b.s.children.filter((o) => o.userData.pieza === kind), box = (o) => new THREE.Box3().setFromObject(o); void [soot, Vw, kin, box];
@@ -131,3 +131,15 @@ def test_windows_follow_the_hour_of_the_shot():
     assert "o.userData.deHora && o.parent !== s" in atmos and "ownNight" in atmos
     assert "hourPanes(W, H" in stage and 'userData.deHora = m' in office
     assert 'n.userData.deHora = "night"' in (SRC / "Pieces28.ts").read_text(encoding="utf-8")
+
+
+def test_when_the_camera_comes_closer_faces_are_measured_from_where_it_will_be():
+    """Se medía el plano entero desde la distancia del primer fotograma: al acabar de acercarse, media cara fuera (y al dibujar un trozo suelto salía otro encuadre)."""
+    toon = (SRC / "Toon3D.tsx").read_text(encoding="utf-8")
+    assert "plano ? (focusO.userData.dist as number | undefined) ?? far : far" in toon and "reframe(c, H.D ? between2(" in toon
+    r = rig("""
+const F = (u, r) => ({ faces: [{ id: 1, u: 0.5, r: 0.5, v: 0 }, { id: 2, u, r, v: 0 }], texts: [] }), near = handFaces([F(-0.64, 0.64), F(-0.63, 0.63)], () => 0.4); out.near = near; const wide = { z: 0.9, dx: 0.1, dy: 0.02, moves: [] };
+out.mix = [between2(wide, near, -1), between2(wide, near, 0.5), between2(wide, near, 2), between2(null, null, 0.5), between2(null, wide, 0)];""")
+    assert r["near"] and r["near"]["z"] < 1, r            # con la cara fuera al final, abre
+    a, m, b, none, still = r["mix"]
+    assert a["z"] == 0.9 and abs(b["z"] - r["near"]["z"]) < 1e-9 and min(a["z"], b["z"]) <= m["z"] <= max(a["z"], b["z"]) and none is None and still["z"] == 1, r
