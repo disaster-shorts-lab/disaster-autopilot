@@ -78,7 +78,7 @@ P("zpplane","inside the plane: he sits between two passengers and closes his eye
 P("zpcapt","the cockpit: his friend flies the plane with a captain hat and sunglasses and talks on the radio",[["pilot_deck",0,0,0,{}],
   F(-0.1,-0.25,0,[{"t":0,"pose":"wave","mood":"love","voice":"secondary","seat":True}],y=0.42,legs=False,hat="captain"),
   cam(0,0,1.45,4.6,to={"d":3.9},T=1.8,lin=True)],IN,wall="#dfe5ec",floor="#5a6a8a"),
-P("zpwake","the plane seats: he wakes up and screams, the passengers look at each other",[["wall_art",0,-3.02,0,{"items":[["clock",0,6,0.1,0.1]]}],["seat_row",0,0,0,{"row":14}],
+P("zpwake","the plane seats: he wakes up and screams, the passengers look at each other",[["wall_art",0,-3.02,0,{"items":[["clock",0,6,0.4,0.4]]}],["seat_row",0,0,0,{"row":14}],
   H(0,0,0,[{"t":0,"pose":"sit","mood":"shock"},{"t":"m0-.1","pose":"scream","mood":"scared","seat":True}],y=-0.02),A("grandma",-0.82,0,0.3,[{"t":0,"pose":"sit","mood":"scared"}],y=-0.02),A("marcus",0.82,0,-0.3,[{"t":0,"pose":"sit","mood":"shock"}],y=-0.02),
   cam(0,0,1.4,4.0,to={"d":3.1},T=1.2,lin=True)],IN,wall="#e9edf2",floor="#5a6a8a"),
 P("zpmap","the cockpit: his friend looks at a beach map upside down and scratches his head",[["pilot_deck",0,0,0,{"map":True}],

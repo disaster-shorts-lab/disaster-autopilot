@@ -4,7 +4,20 @@ def _w(p,t):
     import os
     open(p+'.tmp~','w').write(t); os.replace(p+'.tmp~',p)
 
+AMB={"gz":("court",{"news":"studio","run":"city","drive":"highway","ask":"highway","cops":"waiting"}),
+ "zq":("ship",{"sink":"beach","under":"lake","tuna":"lake","shark":"lake","tub":"beach","bed":"room","closet":"room"}),
+ "zp":("city",{"work":"eatery","hug":"eatery","pay":"eatery","shop":"city","radar":"highway","beach":"beach","run":"city","park":"park","wed":"park","sec":"airport","plane":"plane","capt":"plane","wake":"plane","map":"plane","bed":"home","eggs":"kitchen","dead":"kitchen","good":"kitchen","hero":"kitchen"}),
+ "mc":("eatery",{"ex":"home","boss":"office","mom":"home","ground":"home","momsing":"kitchen","die":"kitchen","doc":"hospital","town":"suburb","name":"suburb","candles":"suburb","tank":"suburb","boom":"suburb","out":"suburb","ask":"suburb"}),
+ "db":("city",{"bed":"home","wait":"home","stay":"home","same":"suburb","dog":"suburb","robe":"kitchen","genius":"kitchen","saus":"kitchen","van":"suburb","pray":"car","nope":"car","work":"suburb","bark":"kitchen","parade":"fair","real":"suburb","couch":"home","please":"home","end":"suburb"}),
+ "zb":("home",{"mom":"suburb"}),
+ "zc":("home",{"nails":"store","oval":"store","honey":"store","dress":"suburb","shout":"suburb","knee":"suburb","cry":"suburb","march":"suburb","hand":"suburb","screws":"suburb","box":"suburb","look":"suburb","rec":"suburb","end":"suburb"}),
+ "zd":("store",{"laser":"cave","pad":"cave","in":"cave","micro":"eatery","bullet":"eatery","butter":"eatery","getin":"subway","hundred":"subway","driver":"city","mom":"city","momq":"car","home":"home","phone":"home","end":"home"}),
+ "ze":("highway",{"cab":"city","turn":"city","sailor":"ship","climb":"city","wind":"city","tower":"city","bang":"city","meter":"car","beach":"beach","ferry":"ship","waves":"ship","captain":"ship","calm":"ship","helm":"ship","night":"ship","crash":"beach","bill":"beach","spew":"beach","owes":"beach","hens":"farm"}),
+ "zf":("suburb",{"flood":"stadium","mug":"jail","cell":"jail","pose":"jail","mates":"jail"}),
+ "zg":("court",{"cop":"city","thinks":"city","show":"studio","ninety":"studio","whose":"city","dog":"car","yes":"city","blow":"city","wish":"city","cuffs":"studio","next":"studio","silent":"city","mug":"jail","team":"jail","phone":"jail","gary":"home","line":"jail","picks":"jail","hug":"jail","house":"suburb","gym":"jail","doorman":"jail","bunk":"jail","for":"jail","final":"jail"})}
 def places(new):
+    for x in new:
+        a,d=AMB[x['name'][:2]]; x['amb']=d.get(x['name'][2:],a)
     p=R+'cutaway/render/src/kit_places.json'; k=json.load(open(p)); names={x['name'] for x in new}
     bad=names&set(json.load(open('/home/claude/work2/main_names.json'))); assert not bad,bad
     import glob

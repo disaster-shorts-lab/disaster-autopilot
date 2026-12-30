@@ -102,11 +102,21 @@ def _places() -> dict[str, tuple[str, bool]]:
         return {}
 
 
+@functools.lru_cache(maxsize=1)
+def _said() -> dict[str, str]:
+    try:
+        return {str(p["name"]): p["amb"] for p in json.loads(PLACES.read_text(encoding="utf-8"))["places"] if p.get("amb")}
+    except (OSError, ValueError, KeyError):
+        return {}
+
+
 @functools.lru_cache(maxsize=2048)
 def kind_of(bg: str) -> tuple[str, bool]:
-    """(tipo de sitio, si es de noche de por sí)."""
+    """(tipo de sitio, si es de noche de por sí). El sitio puede decirlo él mismo con `"amb": "court"` (un primer plano no nombra dónde está; 30-12-2026)."""
     name = bg.split("_")[1] if "_" in bg else bg
     text, inside = _places().get(name, (name, None))
+    if (k := _said().get(name)) in R:
+        return k, bool(NIGHT_RE.search(text))
     if inside is None:   # hecho a mano: no trae descripción, se mira su nombre
         from .validate import _toon_base, indoor_sets
         inside = _toon_base(bg) in indoor_sets()
