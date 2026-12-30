@@ -1,0 +1,27 @@
+{
+  "episode_id": "2027-01-01-bathtub-yacht-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b355d4b6fcef7f14c23e449",
+      "cover_s": 2.5
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b355d4b066df54c82ad1b88",
+      "cover_s": 2.5
+    },
+    "youtube": {
+      "ok": true,
+      "via": "direct",
+      "post_id": "XpvuhoFU-7E",
+      "url": "https://youtube.com/shorts/XpvuhoFU-7E",
+      "privacy": "private"
+    }
+  },
+  "due_at": "2027-01-01T22:57:38.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798659401/mayday/episodes/2027-01-01-bathtub-yacht-01-en/805262fec2b13637ffaf.mp4"
+}
