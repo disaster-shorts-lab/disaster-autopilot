@@ -18,14 +18,23 @@ export const AIRY = /spray|name_tag|circle|web|rope|cloud|flip|idea|brain|sticke
 export const CARRIED = /_held$|^plate_|_plate$|_cake$|^cake|^pie_|^pup_|pilot_dog|_bag$|^bag_one|bag_chain|blister|hoodie$|_box$|_case$|_jar$|bucket$|parcel|basket|_tower$|teddy|bouquet|trophy$/;
 const UNDER = /plate|cake|pie|tray|tower|bowl|pancake/, BAG = /_bag$|^bag_/, ANY = new Set(["cradle", "hug", "hold", "give"]), CALM = new Set(["stand", "talk", "look", "stare", "sit", "nod", "shake_head", "plead", "walk", "laugh"]);
 type Act = { pose?: string; from?: string; bt?: number; busy?: boolean; paw?: boolean };
-type Loose = { kind: string; g: O; pts: THREE.Vector3[] };
+type Loose = { kind: string; g: O; pts: THREE.Vector3[]; bands: THREE.Vector3[][] };
 type Spot = { p: THREE.Vector3; to: Grip; palm: THREE.Vector3; pole: THREE.Vector3 };
 type Body = { x0: number; x1: number; y0: number; y1: number; z0: number; z1: number };
 
-/** La caja de la pieza en sus propias medidas (sin el giro ni el sitio donde la han puesto). */
-function own(g: O): THREE.Vector3[] {
-  const p = g.position.clone(), r = g.rotation.clone(), s = g.scale.clone(); g.position.set(0, 0, 0); g.rotation.set(0, 0, 0); g.scale.set(1, 1, 1); g.updateMatrixWorld(true); const b = hardBox(g); g.position.copy(p); g.rotation.copy(r); g.scale.copy(s); g.updateMatrixWorld(true); if (b.isEmpty()) return [];
-  const o: THREE.Vector3[] = []; for (const x of [b.min.x, b.max.x]) for (const y of [b.min.y, b.max.y]) for (const z of [b.min.z, b.max.z]) o.push(V(x, y, z)); return o;
+/** La pieza en sus propias medidas (sin el giro ni el sitio donde la han puesto): su caja y lo que ocupa a cada altura (un perrito es más ancho por las orejas que por la tripa, y ahí es donde se le coge). */
+const BANDS = 8;
+function own(g: O): { pts: THREE.Vector3[]; bands: THREE.Vector3[][] } | null {
+  const p = g.position.clone(), r = g.rotation.clone(), s = g.scale.clone(); g.position.set(0, 0, 0); g.rotation.set(0, 0, 0); g.scale.set(1, 1, 1); g.updateMatrixWorld(true); const all = hardBox(g), big = 0.16 * Math.max(all.max.x - all.min.x, all.max.y - all.min.y, all.max.z - all.min.z), M: O[] = [], b = new THREE.Box3(), one = new THREE.Box3();
+  g.traverse((o: O) => { if (!o.isMesh || !o.visible || o.isInstancedMesh || !o.geometry?.attributes?.position) return; const kids = o.children; o.children = []; hardBox(o, one); o.children = kids; if (one.isEmpty() || Math.max(one.max.x - one.min.x, one.max.y - one.min.y, one.max.z - one.min.z) < big) return; M.push(o); b.union(one); });   // sin lo menudo: los papelillos que vuelan alrededor de la bolsa no son la bolsa
+  const L: THREE.Box3[] = Array.from({ length: BANDS }, () => new THREE.Box3()), q = V(0, 0, 0), h = Math.max(1e-3, b.max.y - b.min.y);
+  const T = [V(0, 0, 0), V(0, 0, 0), V(0, 0, 0)], add = (y: number, x: number, z: number) => { const i = Math.floor(((y - b.min.y) / h) * BANDS); if (i >= 0 && i <= BANDS) L[Math.min(BANDS - 1, i)].expandByPoint(q.set(x, y, z)); };
+  M.forEach((o) => { const at = o.geometry.attributes.position; const m = o.matrixWorld as THREE.Matrix4, ix = o.geometry.index, n = (ix ? ix.count : at.count) / 3, step = Math.max(1, Math.floor(n / 3000));
+    for (let f = 0; f < n; f += step) { for (let c = 0; c < 3; c++) T[c].fromBufferAttribute(at, ix ? ix.getX(3 * f + c) : 3 * f + c).applyMatrix4(m); T.forEach((v) => add(v.y, v.x, v.z));
+      for (let c = 0; c < 3; c++) { const u = T[c], v = T[(c + 1) % 3], lo = Math.min(u.y, v.y), hi = Math.max(u.y, v.y); if (hi - lo < h / BANDS) continue; for (let i = 0; i < BANDS; i++) { const y = b.min.y + ((i + 0.5) / BANDS) * h; if (y > lo && y < hi) { const k = (y - u.y) / (v.y - u.y); add(y, u.x + (v.x - u.x) * k, u.z + (v.z - u.z) * k); } } } } });
+  g.position.copy(p); g.rotation.copy(r); g.scale.copy(s); g.updateMatrixWorld(true); if (b.isEmpty()) return null; const eight = (c: THREE.Box3) => [c.min.x, c.max.x].flatMap((x) => [c.min.y, c.max.y].flatMap((y) => [c.min.z, c.max.z].map((z) => V(x, y, z))));
+  // si a esa altura no hay nada, como lo más cercano que haya
+  const full = L.map((c, i) => { for (let d = 0; d < BANDS; d++) for (const j of [i - d, i + d]) if (L[j] && !L[j].isEmpty() && L[j].max.x - L[j].min.x > 0.02) return L[j]; return b; }); return { pts: eight(b), bands: full.map((c) => eight(c)) };
 }
 const boxIn = (pts: THREE.Vector3[], M: THREE.Matrix4): Body => { const b = new THREE.Box3(), q = V(0, 0, 0); for (const p of pts) b.expandByPoint(q.copy(p).applyMatrix4(M)); return { x0: b.min.x, x1: b.max.x, y0: b.min.y, y1: b.max.y, z0: b.min.z, z1: b.max.z }; };
 
@@ -39,7 +48,7 @@ function rests(b: THREE.Box3, rest: { g: O; b: THREE.Box3 }[]): boolean {
 export function looseIn(scene: O): Loose[] {
   scene.updateMatrixWorld(true); const all = (scene.children as O[]).filter((g) => g.visible && g.userData.pieza && g.userData.pieza !== "actor" && g.userData.pieza !== "plano").map((g) => ({ kind: String(g.userData.pieza), g, b: hardBox(g) })).filter((q) => !q.b.isEmpty()), out: Loose[] = [];
   for (const q of all) { if (AIRY.test(q.kind) && !CARRIED.test(q.kind) && q.kind !== "fly_thing" || q.g.userData.free || q.g.userData.fondo) continue; const { min, max } = q.b; if (max.x - min.x > (CARRIED.test(q.kind) ? 1.8 : 1.4) || max.z - min.z > 1.2 || max.y - min.y > 2 || min.y < 0.16 || min.y > 2.4) continue;
-    if (rests(q.b, all.filter((s) => s !== q))) continue; const pts = own(q.g); if (pts.length) out.push({ kind: q.kind, g: q.g, pts }); }
+    if (rests(q.b, all.filter((s) => s !== q))) continue; const o = own(q.g); if (o) out.push({ kind: q.kind, g: q.g, ...o }); }
   return out;
 }
 
@@ -55,19 +64,24 @@ export function within(b: Body, y: number, any: boolean): number {
   return (1 - sm((gap - far) / 0.12)) * (1 - sm((b.z0 - 0.58) / 0.14)) * sm((b.y0 - (y - 1.14)) / 0.16) * (1 - sm((b.y0 - y - 0.2) / 0.16)) * sm((b.y1 - (y - 0.66)) / 0.16);
 }
 const IN = (sd: number) => V(-sd, 0.15, 0), UP = V(0, 1, 0), LOW = V(0.9, -0.8, -0.15), WIDE = V(1, -0.5, -0.1);
-/** Dónde va cada mano (medidas de él): [izquierda, derecha]; `null`, la que se queda con su gesto. `S`: sus dos hombros. */
-export function grips(kind: string, b: Body, S: [THREE.Vector3, THREE.Vector3], reach: number, hug: boolean): [Spot | null, Spot | null] {
+/** Dónde va cada mano (medidas de él): [izquierda, derecha]; `null`, la que se queda con su gesto. `S`: sus dos hombros; `at(u)`: lo que ocupa la cosa a esa altura (0 abajo, 1 arriba). */
+export function grips(kind: string, b: Body, S: [THREE.Vector3, THREE.Vector3], reach: number, hug: boolean, at: (u: number) => Body = () => b): [Spot | null, Spot | null] {
   const cx = (b.x0 + b.x1) / 2, hw = (b.x1 - b.x0) / 2, zc = (b.z0 + b.z1) / 2, hd = (b.z1 - b.z0) / 2, h = b.y1 - b.y0, out: [Spot | null, Spot | null] = [null, null], y0 = (S[0].y + S[1].y) / 2, can = (p: THREE.Vector3, sd: number) => p.distanceTo(S[sd < 0 ? 0 : 1]) <= reach;
   const set = (sd: number, p: THREE.Vector3, to: Grip, palm: THREE.Vector3, pole: THREE.Vector3) => { p.z = Math.max(0.2, p.z); out[sd < 0 ? 0 : 1] = { p, to, palm, pole }; };
   if (BAG.test(kind) && !hug) { const sd = cx < -0.05 ? -1 : 1, p = V(cx, b.y1 - 0.03, zc); if (can(p, sd)) { set(sd, p, "fist", IN(sd), LOW); return out; } }   // por el asa
-  const front = Math.abs(cx) < 0.14 + 0.45 * hw, under = UNDER.test(kind);
+  const front = Math.abs(cx) < 0.14 + 0.45 * hw, under = UNDER.test(kind), level = (u: number, hi: number) => { const y = clamp(b.y0 + u * h, Math.max(b.y0 + 0.04, y0 - 0.6), Math.max(b.y0 + 0.05, Math.min(b.y1 - 0.04, y0 - hi))); return { y, w: at((y - b.y0) / Math.max(1e-3, h)) }; };
   if (front) for (const sd of [-1, 1]) {
     if (under) { set(sd, V(cx + sd * clamp(0.62 * hw, 0.09, 0.3), b.y0 - 0.035, zc + 0.1 * hd), "flat", UP, LOW); continue; }
-    const y = clamp(b.y0 + (h > 0.5 ? 0.3 : 0.45) * h, Math.max(b.y0 + 0.04, y0 - 0.6), Math.max(b.y0 + 0.05, Math.min(b.y1 - 0.04, y0 - 0.1))), p = V(cx + sd * (hw + 0.03), y, zc);
-    if (can(p, sd)) set(sd, p, "claw", IN(sd), WIDE); else set(sd, V(cx + sd * clamp(0.6 * hw, 0.1, 0.42), b.y0 - 0.035, zc), "flat", UP, LOW);   // lo muy ancho, por debajo
-  } else {
-    const sd = Math.sign(cx), edge = cx - sd * hw; let p = V(cx - sd * 0.02, b.y0 - 0.035, zc); for (let i = 0; i < 8 && !can(p, sd); i++) p = V(p.x + (edge + sd * 0.07 - p.x) * 0.3, p.y, p.z * 0.94);   // debajo, tan dentro como llegue
-    set(sd, p, "flat", UP, LOW); const q = V(edge + sd * Math.min(0.05, hw * 0.3), clamp(b.y0 + 0.42 * h, y0 - 0.5, y0 - 0.02), b.z1 + 0.025); if ((under || hug) && h > 0.2 && can(q, -sd)) set(-sd, q, "flat", V(sd * 0.3, 0, -1), LOW);   // y la otra, por el canto que le queda cerca
+    const { y, w } = level(h > 0.5 ? 0.3 : 0.45, 0.1), p = V(sd < 0 ? w.x0 - 0.025 : w.x1 + 0.025, y, (w.z0 + w.z1) / 2);
+    if (can(p, sd)) set(sd, p, "claw", IN(sd), WIDE);
+    else if (h > 0.4) { const n = level(0.45, 0.08); set(sd, V((n.w.x0 + n.w.x1) / 2 + sd * Math.min(0.17, 0.3 * (n.w.x1 - n.w.x0)), n.y, n.w.z0 + 0.03), "flat", V(0, 0, 1), LOW); }   // por la cara que da a él, si no llega a rodearlo
+    else set(sd, V(cx + sd * clamp(0.6 * hw, 0.1, 0.42), b.y0 - 0.035, zc), "flat", UP, LOW);   // lo ancho y bajo, por debajo
+  } else if (under) {   // a un lado y por debajo: la mano de ese lado, tan dentro como llegue, y la otra por el canto
+    const sd = Math.sign(cx), edge = cx - sd * hw; let p = V(cx - sd * 0.02, b.y0 - 0.035, zc); for (let i = 0; i < 8 && !can(p, sd); i++) p = V(p.x + (edge + sd * 0.07 - p.x) * 0.3, p.y, p.z * 0.94);
+    set(sd, p, "flat", UP, LOW); const q = V(edge + sd * Math.min(0.05, hw * 0.3), clamp(b.y0 + 0.42 * h, y0 - 0.5, y0 - 0.02), b.z1 + 0.025); if (h > 0.2 && can(q, -sd)) set(-sd, q, "flat", V(sd * 0.3, 0, -1), LOW);
+  } else {   // a un lado y de cuerpo entero (el perro que sujetan entre dos): una mano por el costado que tiene más cerca y la otra por delante
+    const sd = Math.sign(cx), lo = level(0.34, 0.12), hi = level(0.52, 0.06), e1 = sd > 0 ? lo.w.x0 : lo.w.x1, e2 = sd > 0 ? hi.w.x0 : hi.w.x1; set(sd, V(e1 - sd * 0.02, lo.y, (lo.w.z0 + lo.w.z1) / 2), "claw", V(sd, 0.2, 0), LOW);
+    const q = V(e2 + sd * Math.min(0.1, 0.25 * (hi.w.x1 - hi.w.x0)), hi.y, hi.w.z1 + 0.02); if (can(q, -sd)) set(-sd, q, "flat", V(sd * 0.3, 0, -1), LOW);
   }
   return out;
 }
@@ -76,6 +90,7 @@ const guitar = (g: O, T: O, t: number, x: number): [Spot, Spot] => { const q = g
   const neck = at(-0.44 + slide, -0.035, 0.03), rasp = at(0.03, 0.075 * s, 0.12), left = neck.x < rasp.x; const a: Spot = { p: neck, to: "grip", palm: V(0.2, 0.9, 0.3), pole: V(1, -0.8, -0.1) }, b: Spot = { p: rasp, to: "soft", palm: V(left ? -0.3 : 0.3, 0, -1), pole: V(1, -0.3, 0) }; return left ? [a, b] : [b, a]; };
 
 const MINE = new THREE.Matrix4(), TO = new THREE.Matrix4();
+const bandAt = (q: Loose, M: THREE.Matrix4) => (u: number): Body => boxIn(q.bands[Math.min(BANDS - 1, Math.max(0, Math.floor(u * BANDS)))], new THREE.Matrix4().multiplyMatrices(M, q.g.matrixWorld));
 /** Un fotograma: a cada uno, lo que tenga más en brazos. Va después de los gestos y antes de que los brazos se aparten del cuerpo (Clear.ts). Primero quien lo abraza, lo mece o lo da; a quien solo está de pie al lado
  *  (el que recibe la tarta) no le toca si ya la lleva otro. */
 export function clutch(cast: O[], loose: Loose[], t: number, has: Set<string>): void {
@@ -86,7 +101,7 @@ export function clutch(cast: O[], loose: Loose[], t: number, has: Set<string>): 
     const S = arms!.map((A) => (A.sh.position as THREE.Vector3).clone().applyMatrix4(T.matrixWorld).applyMatrix4(MINE)) as [THREE.Vector3, THREE.Vector3], on = (p: string | undefined, kind: string) => (ANY.has(String(p)) || CARRIED.test(kind) && CALM.has(String(p)) ? 1 : 0); let best = 0, it: Loose | null = null, box: Body | null = null;
     for (const [j, q] of loose.entries()) { if (!q.g.visible || has.has(`${i}|${j}`) || !any && taken.has(q)) continue; const now = on(act.pose, q.kind), was = act.from === undefined ? now : on(act.from, q.kind), k0 = was + (now - was) * sm((act.bt ?? 9) / 0.25); if (k0 <= 0) continue;
       q.g.updateWorldMatrix(true, false); const b = boxIn(q.pts, new THREE.Matrix4().multiplyMatrices(MINE, q.g.matrixWorld)), k = k0 * within(b, (S[0].y + S[1].y) / 2, any); if (k > best + 1e-6) { best = k; it = q; box = b; } }
-    if (!it || best < 0.02) continue; root.userData.clutch = { kind: it.kind, k: best }; if (best > 0.5) taken.add(it); const [a, c] = armLengths(arms![0] as never), sc = T.getWorldScale(V(0, 0, 0)).x / (root.getWorldScale(V(0, 0, 0)).x || 1), G = it.kind === "guitar_held" ? guitar(it.g, root, t, it.g.position.x) : grips(it.kind, box!, S, (a + c) * 1.34 * sc, act.pose === "hug" || act.pose === "cradle");
+    if (!it || best < 0.02) continue; root.userData.clutch = { kind: it.kind, k: best }; if (best > 0.5) taken.add(it); const [a, c] = armLengths(arms![0] as never), sc = T.getWorldScale(V(0, 0, 0)).x / (root.getWorldScale(V(0, 0, 0)).x || 1), G = it.kind === "guitar_held" ? guitar(it.g, root, t, it.g.position.x) : grips(it.kind, box!, S, (a + c) * 1.34 * sc, act.pose === "hug" || act.pose === "cradle", bandAt(it, MINE));
     ([-1, 1] as const).forEach((sd, n) => { const s = G[n], A = arms![n]; if (!s || A.sh.visible === false) return; handTo(A, s.p.clone().applyMatrix4(TO), sd, best, s.pole, 1, 1.42);
       if (best > 0.4) { const pw = s.palm.clone().transformDirection(root.matrixWorld); A.el.traverse((h: O) => { if (h.userData.handRig && LIMBS.has(h)) pinHand(h, { to: s.to, palm: [pw.x, pw.y, pw.z], big: 0.98 }); }); A.el.userData.held = true; } });
   }
