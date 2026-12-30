@@ -7,14 +7,15 @@ def P(name,desc,props,base=IN,**kw):
     d=dict(base); d.update(kw); d.update({"name":name,"desc":desc,"props":props}); return d
 def H(x,z,ry,seq,g=False,**kw): kw.setdefault("state","stoned"); return A("hero",x,z,ry,seq,**(dict(costume="granny",hat="none") if g else {}),**kw)
 def F(x,z,ry,seq,p=False,**kw):
+    sit=any(q.get("seat") for q in seq) and kw.get("legs",True)
     kw.setdefault("state","stoned")
     for q in seq: q.setdefault("prop","none")
-    return A("gary",x,z,ry,seq,**(dict(costume="princess") if p else {}),**kw)
+    return A("gary",x,z,ry,seq,**(dict(costume="princess_sit" if sit else "princess") if p else {}),**kw)
 ML=lambda i=0,**k: ["mall_hall",0,0,0,dict({"i":i},**k)]
 def ppl(*xs): return [["figure",x,z,ry,{"act":a} if a else {}] for x,z,ry,a in xs]
 LR=[["sofa",0,-0.8,0,{"c":"#d86a4a","w":2.6}],["wall_art",0,-3.02,0,{"items":[["frame",-0.9,2.5,0.9,0.75,0,{"of":"boat","c":"#8a5a34"}],["frame",0.9,2.5,0.9,0.75,0,{"of":"boat","c":"#8a5a34"}]]}],["plant",1.9,-1.8,0,{}]]
 pl=[
-P("zdmall","the mall: his friend whispers without moving a finger, both with red eyes, a map stand next to them",[ML(0),["mall_map",1.25,-0.75,-0.3,{"at":[-0.4,0.1]}],
+P("zdmall","the mall: his friend whispers without moving a finger, both with red eyes, a map stand next to them",[ML(0,nosign=True),A("tanya",-1.5,-1.9,0.6,[{"t":0,"pose":"drink","mood":"happy"}]),A("jay",0.2,-2.0,-0.3,[{"t":0,"pose":"write","mood":"bored","prop":"smartphone"}]),["mall_map",1.25,-0.75,-0.3,{"at":[-0.4,0.1]}],
   H(-0.6,0.0,0.25,[{"t":0,"pose":"recoil","mood":"scared"},{"t":"m1","pose":"stand","mood":"scared"}]),F(0.35,0.1,-0.25,[{"t":0,"pose":"cover","mood":"scared"},{"t":"m0","pose":"point","mood":"shock","voice":"secondary"}]),
   cam(0,0,1.35,6.0,via=[["m1",{"d":4.9}]])]),
 P("zdmap","the map up close: a red dot beating, YOU ARE HERE",[ML(0),["mall_map",0,0.4,0,{"at":[-0.3,0.15]}],cam(0,0.4,1.3,4.2,via=[["m0",{"x":-0.1,"y":1.3,"d":2.9}]])]),
@@ -32,11 +33,11 @@ P("zdwhy","close on the grandma: he looks at his friend from top to bottom",[ML(
 P("zddudes","close on the princess: very serious, a finger up",[ML(3),F(0,0,-0.1,[{"t":0,"pose":"point","mood":"smug","voice":"secondary"}],p=True),cam(0,0,1.45,3.9,to={"d":3.3},T=1.6,lin=True)]),
 P("zdtv","the store camera screen hanging from the ceiling: a grandma and a princess looking up on it",[ML(4),["shop_tv",0,1.35,0,{"y":1.5,"w":1.62,"h":2.15}],H(-0.5,0.0,0.15,[{"t":0,"pose":"wave","mood":"confused"}],g=True),F(0.52,0.0,-0.15,[{"t":0,"pose":"recoil","mood":"shock"}],p=True),cam(0,0.3,1.45,5.2,via=[["m0",{"d":4.4}]])]),
 P("zdgood","close on the princess: he takes a breath, impressed",[ML(5),F(0,0,0,[{"t":0,"pose":"think","mood":"scared","voice":"secondary"}],p=True),cam(0,0,1.45,3.5,to={"d":3.0},T=1.0,lin=True)]),
-P("zdsplit","both run to opposite sides, a grandma and a princess",[ML(0),H(-0.4,0.2,-1.0,[{"t":0,"pose":"run","mood":"scared","to":[-1.6,0.3],"T":2.0}],g=True),F(0.4,0.2,1.0,[{"t":0,"pose":"run","mood":"scared","to":[1.6,0.3],"T":2.0}],p=True),cam(0,0,1.35,5.4)]),
+P("zdsplit","both run to opposite sides, a grandma and a princess",[ML(0),H(-0.4,0.2,-1.0,[{"t":0,"pose":"run","mood":"scared","to":[-1.35,0.3],"T":2.2}],g=True),F(0.4,0.2,1.0,[{"t":0,"pose":"run","mood":"scared","to":[1.35,0.3],"T":2.2}],p=True),cam(0,0,1.35,6.4)]),
 P("zdlaser","a secret dark hallway with red lasers and a vault: the grandma sneaks under them",[["spy_hall",0,0,0,{"door":1}],["laser_net",0,-0.2,0,{"n":11,"w":2.4}],H(-0.9,0.1,0.5,[{"t":0,"pose":"sneak","mood":"smug","to":[0.5,0.3],"T":2.0}],g=True),cam(0,0,1.35,5.2,to={"d":4.7},T=2.0,lin=True)],DK),
 P("zdpad","the top secret keypad glows blue: B and 7 light up",[["spy_hall",0,-1.5,0,{}],["chip_machine",0,0,0,{"spy":1,"at":0.5}],cam(0.3,0,1.95,4.2,via=[["m0",{"x":0.7,"y":2.1,"d":2.4}]])],DK),
-P("zdin","close on the grandma, blue light on the face: I'm in",[["spy_hall",0,0,0,{}],H(0,0,0,[{"t":0,"pose":"phone","mood":"smug","prop":"none"}],g=True),cam(0,0,1.5,3.4,to={"d":2.8},T=0.9,lin=True)],DK),
-P("zdstuck","the snack machine in the food court: the B7 bag leans and gets stuck, the grandma against the glass",[ML(3,plants=False),["chip_machine",0.35,-0.4,0,{"at":-2,"stuck":0.5}],H(-0.95,0.35,0.9,[{"t":0,"pose":"point","mood":"happy"},{"t":0.7,"pose":"facepalm","mood":"sad"}],g=True),cam(0,0,1.65,5.0,to={"d":4.3},T=1.6,lin=True)]),
+P("zdin","close on the grandma, blue light on the face: I'm in",[["spy_hall",0,0,0,{"door":1}],["laser_net",0,-1.6,0,{"n":9,"w":2.2}],H(0,0,0,[{"t":0,"pose":"phone","mood":"smug","prop":"none"}],g=True),cam(0,0,1.5,3.4,to={"d":2.8},T=0.9,lin=True)],DK),
+P("zdstuck","the snack machine in the food court: the B7 bag leans and gets stuck, the grandma against the glass",[ML(3,plants=False),["chip_machine",0.35,-0.4,0,{"at":-2,"stuck":0.5}],H(-0.95,0.35,0.9,[{"t":0,"pose":"point","mood":"happy"},{"t":0.7,"pose":"facepalm","mood":"sad"}],g=True),cam(-0.2,0,1.6,5.6,to={"d":5.0},T=1.6,lin=True)]),
 P("zdcall","the princess on the phone, hiding behind a plant, terrified",[ML(5),["plant",0.7,0.55,0,{}],F(0,0,0,[{"t":0,"pose":"phone","mood":"scared","voice":"secondary"}],p=True),cam(0.1,0,1.4,4.4,to={"d":3.7},T=1.6,lin=True)]),
 P("zdmicro","the ice cream bar: the grandma hides behind a microwave on the counter, half her head out",[["melty_bar",0,0,0,{"mx":0.1}],H(-0.42,-0.55,0.1,[{"t":0,"pose":"hide","mood":"scared"}],g=True,y=0.42,legs=False),cam(0,0,1.5,4.8,to={"d":4.0},T=1.5,lin=True)]),
 P("zdbullet","slow motion: something small flies past his nose with rings of air",[["melty_bar",0,-0.6,0,{"micro":False}],["slow_pop",0,1.0,0,{"y":1.62,"T":2.4,"from":-1.2,"to":1.3,"s":0.8}],H(0,0.4,0,[{"t":0,"pose":"recoil","mood":"shock"}],g=True),cam(0,0.4,1.6,3.6,to={"d":2.9},T=2.2,lin=True)]),
@@ -52,9 +53,9 @@ P("zddriver","outside the mall the princess points at a black car that arrives, 
 P("zdmom","the front of the black car: his mom drives with sunglasses and a headset, the princess next to her",[["car_face",0,0,0,{"c":0x2a2d38}],A("mom",0.42,-0.75,0,[{"t":0,"pose":"stand","mood":"neutral","voice":"mom"}],y=0.32,legs=False),F(-0.42,-0.75,0,[{"t":0,"pose":"stand","mood":"happy"},{"t":"m0","pose":"salute","mood":"scared"}],p=True,y=0.1,legs=False),cam(0,-0.4,1.45,4.6,to={"d":3.9},T=2.4,lin=True,depth=60)],
   {"indoor":False,"dress":False,"life":False,"ground":"#6a6e7a","floor":"#6a6e7a","sky":["#ff9a6a","#ffdcb0"],"horizon":"#ffdcb0","walls":False,"fore":False}),
 P("zdmomq","close on the grandma in the back seat: his jaw falls",[["sofa",0,-0.5,0,{"c":"#3a3f4c","w":2.8}],H(0,-0.35,0,[{"t":0,"pose":"recoil","mood":"shock","seat":True}],g=True),cam(0,-0.2,1.4,3.2,to={"d":2.6},T=0.9,lin=True)],ROOM,wall="#5a5f70",floor="#3a3f4c"),
-P("zdhome","home: both fall on the couch relieved, still in costume",LR+[H(-0.6,-0.6,0.1,[{"t":0,"pose":"stretch","mood":"happy","seat":True}],g=True),F(0.6,-0.6,-0.1,[{"t":0,"pose":"cheer","mood":"happy","seat":True}],p=True),cam(0,-0.3,1.35,4.9,to={"d":4.3},T=1.8,lin=True)],HM),
+P("zdhome","home: both fall on the couch relieved, still in costume",LR+[H(-0.6,-0.6,0.1,[{"t":0,"pose":"sit","mood":"happy"}],g=True),F(0.6,-0.6,-0.1,[{"t":0,"pose":"sit","mood":"happy"}],p=True),cam(0,-0.3,1.35,4.9,to={"d":4.3},T=1.8,lin=True)],HM),
 P("zdphone","his phone up close: HOW WAS YOUR VISIT TO THE MALL",[["chat_phone",0,0,0,{"y":1.45,"title":"THE MALL","msgs":[{"s":["HOW WAS YOUR","VISIT TODAY?"],"t":"m0-.1"}]}],cam(0,0,1.45,4.4,to={"d":4.0},T=2.0,lin=True)],ROOM,wall="#5a4a7a",floor="#b8845a"),
-P("zdend","both on the couch look at the phone; the princess turns slowly to him",LR+[H(-0.6,-0.6,0.2,[{"t":0,"pose":"read","mood":"scared","prop":"smartphone","seat":True}],g=True),F(0.6,-0.6,-0.3,[{"t":0,"pose":"cover","mood":"scared","seat":True},{"t":"m0","pose":"point","mood":"angry","seat":True,"voice":"secondary"}],p=True),cam(0,-0.3,1.4,4.6,to={"d":3.6},T=2.6,lin=True)],HM),
+P("zdend","both on the couch look at the phone; the princess turns slowly to him",LR+[["mall_map",0.0,-2.2,0,{"y":0.75,"at":[0.1,0.35]}],H(-0.6,-0.6,0.2,[{"t":0,"pose":"write","mood":"scared","prop":"smartphone","seat":True}],g=True),F(0.6,-0.6,-0.3,[{"t":0,"pose":"cover","mood":"scared","seat":True},{"t":"m0","pose":"point","mood":"angry","seat":True,"voice":"secondary"}],p=True),cam(0,-0.3,1.4,4.6,to={"d":3.6},T=2.6,lin=True)],HM),
 ]
 places(pl)
 G=lambda **k: M("secondary",0.8,**k)

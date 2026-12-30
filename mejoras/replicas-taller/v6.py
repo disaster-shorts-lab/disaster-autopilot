@@ -5,26 +5,26 @@ def P(name,desc,props,base=IN,**kw):
     d=dict(base); d.update(kw); d.update({"name":name,"desc":desc,"props":props}); return d
 def H(x,z,ry,seq,**kw): kw.setdefault("state","stoned"); return A("hero",x,z,ry,seq,**kw)
 D=lambda x,z,ry,seq,**k: A("dad",x,z,ry,seq,**k)
-LR=[["sofa",-0.2,-1.9,0,{"c":"#5a8ad0","w":2.8}],["plant",1.85,-1.9,0,{}],["ocean_window",0,-2.98,0,{"w":2.8,"h":1.0,"y":2.35}] if False else ["wall_art",0,-3.02,0,{"items":[["frame",-0.9,2.5,0.8,0.7,0,{"of":"dog","c":"#8a5a34"}],["clock",0.2,2.7,0.55,0.55],["frame",1.15,2.5,0.8,0.7,0,{"of":"boat","c":"#8a5a34"}]]}]]
+LR=[["sofa",-0.2,-1.9,0,{"c":"#5a8ad0","w":2.8}],["plant",1.85,-1.9,0,{}],["ocean_window",0,-2.98,0,{"w":2.8,"h":1.0,"y":2.35}] if False else ["wall_art",0,-3.02,0,{"items":[["frame",-0.9,2.5,0.8,0.7,0,{"of":"horse","c":"#8a5a34"}],["clock",0.2,2.7,0.55,0.55],["frame",1.15,2.5,0.8,0.7,0,{"of":"boat","c":"#8a5a34"}]]}]]
 HAND=[{"t":0,"pose":"give","mood":"neutral","prop":"none"}]
 pl=[
 P("zbask","the living room: his dad holds out his hand and asks for the phone, he hugs his phone against his chest, very red eyes",LR+[
-  D(0.62,0,-0.45,[{"t":0,"pose":"give","mood":"neutral","voice":"dad","prop":"none"}]),H(-0.62,0,0.4,[{"t":0,"pose":"recoil","mood":"scared","prop":"smartphone"},{"t":"m0","pose":"think","mood":"confused","prop":"smartphone"}]),
+  D(0.62,0,-0.45,[{"t":0,"pose":"give","mood":"neutral","voice":"dad","prop":"none"}],palm=True),H(-0.62,0,0.4,[{"t":0,"pose":"recoil","mood":"scared","prop":"smartphone"},{"t":"m0","pose":"think","mood":"confused","prop":"smartphone"}]),
   cam(0,0,1.45,5.4,via=[["m0",{"d":4.6}]])]),
 P("zbknow","close on him sweating with the phone against his chest: he knows something",LR+[H(0,0,0.15,[{"t":0,"pose":"think","mood":"confused","glance":"right"},{"t":"m0","pose":"shiver","mood":"scared"}]),
   cam(0,0,1.45,3.8,to={"d":3.0},T=1.8,lin=True)]),
 P("zbtabs","the phone up close: 87 tabs, he scrolls and there are always more",[["pocket_phone",0,0,0,{"y":1.45,"mode":"tabs","scroll":[[0,0],[2.6,1]]}],cam(0,0,1.45,3.4,to={"d":2.9},T=2.0,lin=True)],wall="#c88a58"),
-P("zbfire","he throws his arms up and screams fire in the middle of the living room, his dad does not blink",LR+[H(-0.45,0.1,0.1,[{"t":0,"pose":"point","mood":"happy"},{"t":"m0-.15","pose":"scream","mood":"shock"}]),D(0.75,-0.15,-0.45,HAND),
+P("zbfire","he throws his arms up and screams fire in the middle of the living room, his dad does not blink",LR+[H(-0.45,0.1,0.1,[{"t":0,"pose":"point","mood":"happy"},{"t":"m0-.15","pose":"scream","mood":"shock"}]),D(0.75,-0.15,-0.45,HAND,palm=True),
   cam(-0.05,0,1.4,5.4,via=[["m0",{"d":4.4}]])]),
-P("zbmom","the garden: his mom runs out of the house hugging a giant TV with the cable dragging",[["party_house",0,-2.0,0,{"plain":True}],["arm_tv",-0.55,0.62,0.45,{"y":1.02,"go":[1.0,0,0.5,1.5,0]}],
+P("zbmom","the garden: his mom runs out of the house hugging a giant TV with the cable dragging",[["party_house",0,-2.0,0,{"plain":True}],["arm_tv",-0.55,0.62,0.45,{"y":0.72,"s":0.66,"go":[1.0,0,0.5,1.5,0]}],
   A("mom",-0.75,0.15,0.6,[{"t":0,"pose":"run","mood":"scared","to":[0.25,0.65],"T":1.5}]),
   cam(0,0,1.35,6.4,to={"d":5.8},T=1.6,lin=True,depth=60)],OUT),
-P("zbstill","his dad exactly the same, one eyebrow up, with his hand out",LR+[D(0,0,-0.15,[{"t":0,"pose":"give","mood":"bored","prop":"none"}]),cam(0,0,1.5,4.0,to={"d":3.1},T=1.8,lin=True)]),
-P("zbfaint","he faints on the living room floor, nobody catches him, his dad looks from above with his hand out",LR+[H(-0.15,0.35,0.1,[{"t":0,"pose":"cover","mood":"shock"},{"t":0.5,"pose":"fall","mood":"sad"},{"t":1.2,"pose":"lie","mood":"happy"}]),D(1.0,-0.35,-0.5,HAND),
+P("zbstill","his dad exactly the same, one eyebrow up, with his hand out",LR+[D(0,0,-0.15,[{"t":0,"pose":"give","mood":"bored","prop":"none"}],palm=True),cam(0,0,1.5,4.0,to={"d":3.1},T=1.8,lin=True)]),
+P("zbfaint","he faints on the living room floor, nobody catches him, his dad looks from above with his hand out",LR+[H(-0.15,0.35,0.1,[{"t":0,"pose":"cover","mood":"shock"},{"t":0.5,"pose":"fall","mood":"sad"},{"t":1.2,"pose":"lie","mood":"happy"}]),D(1.0,-0.35,-0.5,HAND,palm=True),
   cam(0.1,0,1.1,5.8,via=[["m0",{"y":0.8,"d":5.0}]])]),
-P("zbnice","he is lying on the rug with his hands on his belly, comfortable, above him the hand of his dad",[["shop_none",0,0,0,{}] if False else ["sofa",-2.0,-0.2,1.5708,{"c":"#5a8ad0","w":2.8}],H(0,0.2,0,[{"t":0,"pose":"lie","mood":"smug"}]),D(-0.7,-0.55,1.2,HAND),
+P("zbnice","he is lying on the rug with his hands on his belly, comfortable, above him the hand of his dad",[["shop_none",0,0,0,{}] if False else ["sofa",-2.0,-0.2,1.5708,{"c":"#5a8ad0","w":2.8}],H(0,0.2,0,[{"t":0,"pose":"lie","mood":"smug"}]),D(-0.7,-0.55,1.2,HAND,palm=True),
   cam(0,-0.1,1.0,5.4,ry=1.5708,pitch=0.1,to={"d":4.8},T=1.8,lin=True)]),
-P("zbface","his dad holds the phone in front of his face, he makes a horrible face with his tongue out",LR+[D(0.68,0,-0.5,[{"t":0,"pose":"point","mood":"neutral","prop":"smartphone"}]),H(-0.45,0.05,0.35,[{"t":0,"pose":"stand","mood":"neutral"},{"t":"m0-.1","pose":"clench","mood":"disgust"}]),
+P("zbface","his dad holds the phone in front of his face, he makes a horrible face with his tongue out",LR+[D(0.68,0,-0.5,[{"t":0,"pose":"point","mood":"neutral","prop":"smartphone"}]),H(-0.45,0.05,0.35,[{"t":0,"pose":"stand","mood":"neutral"},{"t":"m0-.1","pose":"clench","mood":"disgust","take":"eyes_pop"}]),
   cam(0,0,1.45,4.9,via=[["m0",{"x":-0.25,"d":3.5}]])]),
 P("zblock","the phone screen: a sad face scanner that says WHO IS THIS",[["pocket_phone",0,0,0,{"y":1.45,"mode":"lock"}],cam(0,0,1.45,3.3,to={"d":2.9},T=1.4,lin=True)],wall="#c88a58"),
 P("zbproud","he raises his chin with the ugly face, very proud, his dad waits",LR+[H(-0.4,0.1,0.25,[{"t":0,"pose":"flex","mood":"smug"}]),D(0.75,-0.1,-0.5,[{"t":0,"pose":"cross_arms","mood":"bored","prop":"none"}]),cam(-0.05,0,1.45,4.4,to={"d":3.8},T=1.4,lin=True)]),
@@ -33,9 +33,9 @@ P("zbsneeze","he sneezes with his whole body, the phone in his dad's hand turns 
 P("zbopen","the phone screen turns green: UNLOCKED",[["pocket_phone",0,0,0,{"y":1.45,"mode":"lock","open":0.12}],cam(0,0,1.45,3.1,to={"d":2.8},T=1.0,lin=True)],wall="#c88a58"),
 P("zbfirst","his dad's thumb on the phone: 87 tabs, the first one says how to act normal",[["pocket_phone",0,0,0,{"y":1.45,"mode":"tabs","first":"how to act normal"}],cam(0,0,1.45,3.4,via=[["m0",{"y":1.72,"d":2.2}]])],wall="#c88a58"),
 P("zbtype","the search bar: the thumb types one letter, w, and it suggests weather",[["pocket_phone",0,0,0,{"y":1.45,"mode":"type","typed":"w","tap":"m0","hint":"weather"}],cam(0,0,1.45,3.3,to={"d":2.8},T=2.0,lin=True)],wall="#c88a58"),
-P("zbbreathe","he breathes out relieved with a hand on his chest, his dad looks at the phone",LR+[H(-0.45,0.1,0.15,[{"t":0,"pose":"stretch","mood":"happy"},{"t":0.8,"pose":"stand","mood":"happy"}]),D(0.7,-0.05,-0.35,[{"t":0,"pose":"read","mood":"neutral","prop":"smartphone"}]),cam(0,0,1.4,4.7,to={"d":4.2},T=1.4,lin=True)]),
+P("zbbreathe","he breathes out relieved with a hand on his chest, his dad looks at the phone",LR+[H(-0.45,0.1,0.15,[{"t":0,"pose":"stretch","mood":"happy"},{"t":0.8,"pose":"stand","mood":"happy"}]),D(0.7,-0.05,-0.35,[{"t":0,"pose":"write","mood":"neutral","prop":"smartphone"}]),cam(0,0,1.4,4.7,to={"d":4.2},T=1.4,lin=True)]),
 P("zbweird","the search bar finishes alone: why is my dad so weird",[["pocket_phone",0,0,0,{"y":1.45,"mode":"type","typed":"w","tap":-1,"full":"why is my dad so weird","at":"m0-.1"}],cam(0,0,1.45,3.2,via=[["m0",{"y":1.5,"d":2.9}]])],wall="#c88a58"),
-P("zbreads","his dad reads it twice and slowly raises his eyes to him",LR+[D(0.35,0,-0.3,[{"t":0,"pose":"read","mood":"neutral","prop":"smartphone"},{"t":"m0","pose":"stand","mood":"sad","prop":"smartphone","glance":"left"}]),H(-0.85,0.1,0.5,[{"t":0,"pose":"cover","mood":"scared"}]),
+P("zbreads","his dad reads it twice and slowly raises his eyes to him",LR+[D(0.35,0,-0.3,[{"t":0,"pose":"write","mood":"neutral","prop":"smartphone"},{"t":"m0","pose":"stand","mood":"sad","prop":"smartphone","glance":"left"}]),H(-0.85,0.1,0.5,[{"t":0,"pose":"cover","mood":"scared"}]),
   cam(0.1,0,1.45,4.6,via=[["m0",{"x":0.3,"d":3.2}]])]),
 P("zbown","his dad takes his own phone out of his pocket: he now has two, he opens his mouth",LR+[D(0.6,0,-0.3,[{"t":0,"pose":"grab","mood":"smug","prop":"none"},{"t":0.6,"pose":"write","mood":"smug","prop":"smartphone"}]),H(-0.6,0.05,0.35,[{"t":0,"pose":"stand","mood":"confused"},{"t":0.8,"pose":"recoil","mood":"shock"}]),
   cam(0,0,1.4,4.9,to={"d":4.3},T=2.0,lin=True)]),

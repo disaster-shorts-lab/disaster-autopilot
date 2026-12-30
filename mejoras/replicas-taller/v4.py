@@ -42,7 +42,7 @@ P("mclunch","close on him at the taco place: he hangs up very calm with frosting
   H(0,-0.45,0,[{"t":0,"pose":"phone","mood":"smug","seat":True,"voice":"main"}],y=0.1,**OLD),
   cam(0,-0.3,1.5,3.6,to={"d":3.1},T=1.4,lin=True)],wall="#f0b03a",floor="#c0683a"),
 P("mcid","a fancy dark restaurant: the waiter compares his ID card with his face, he has a long white beard",[FA(),cake(0.55,c="#ffffff"),
-  H(-0.3,-0.45,0.25,[{"t":0,"pose":"give","mood":"happy","seat":True},{"t":"m0","pose":"shrug","mood":"smug","seat":True}],y=0.1,oldbeard=True,**OLD),W1(0.95,-0.05,-0.5,[{"t":0,"pose":"read","mood":"confused","voice":"n_dad"},{"t":"m0","pose":"point","mood":"shock"}],prop="card",suit="#23252c"),
+  H(-0.3,-0.45,0.25,[{"t":0,"pose":"give","mood":"happy","seat":True},{"t":"m0","pose":"shrug","mood":"smug","seat":True}],y=0.1,oldbeard=True,**OLD),W1(0.95,-0.05,-0.5,[{"t":0,"pose":"write","mood":"confused","voice":"n_dad"},{"t":"m0","pose":"point","mood":"shock"}],prop="card",suit="#23252c"),
   cam(0.1,-0.1,1.45,5.2,via=[["m0",{"d":4.5}]])],wall="#2f5a4a",floor="#5a2a24"),
 P("mcmom","the door of his mom's house: she opens and sees an old man older than her with a cane",[["door",0.95,-1.9,0,{"c":"#ffffff"}],["plant",-1.6,-1.8,0,{}],
   A("mom",0.62,-0.2,-0.45,[{"t":0,"pose":"recoil","mood":"shock"},{"t":"m0","pose":"scream","mood":"angry"}]),H(-0.6,0.05,0.45,[{"t":0,"pose":"wave","mood":"happy"},{"t":"m0","pose":"point","mood":"angry"}],prop="cane",oldbeard=True,**OLD),
