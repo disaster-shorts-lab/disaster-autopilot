@@ -78019,106 +78019,6 @@
   {
    "indoor": true,
    "dress": false,
-   "wall": "#e9edf2",
-   "floor": "#5a6a8a",
-   "windows": false,
-   "name": "ytcabin",
-   "desc": "the cockpit of the plane, empty: two empty seats, the controls move by themselves and a yellow note on the seat says ENJOYING MY FLIGHT",
-   "props": [
-    [
-     "empty_cockpit",
-     0,
-     0,
-     0,
-     {}
-    ],
-    [
-     "plano",
-     0.0,
-     -0.8,
-     0,
-     {
-      "focus": true,
-      "y": 1.46,
-      "pitch": 0.04,
-      "d": 6.4,
-      "to": {
-       "d": 5.6
-      },
-      "T": 1.6
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": true,
-   "dress": false,
-   "wall": "#cfe8ea",
-   "floor": "#dfe6ea",
-   "windows": false,
-   "name": "ytbed",
-   "desc": "a hospital room: he wakes up in a bed with a heart monitor next to him and looks around",
-   "props": [
-    [
-     "bed_front",
-     0,
-     0,
-     0,
-     {
-      "w": 1.7,
-      "c": "#8ac8e8"
-     }
-    ],
-    [
-     "actor",
-     0,
-     -0.52,
-     0,
-     {
-      "who": "hero",
-      "keep": true,
-      "seq": [
-       {
-        "t": 0,
-        "pose": "stretch",
-        "mood": "confused"
-       },
-       {
-        "t": 0.9,
-        "pose": "look",
-        "mood": "confused"
-       }
-      ]
-     }
-    ],
-    [
-     "heart_monitor",
-     -1.05,
-     -0.6,
-     0.2,
-     {}
-    ],
-    [
-     "plano",
-     -0.05,
-     -0.3,
-     0,
-     {
-      "focus": true,
-      "y": 1.42,
-      "pitch": 0.06,
-      "d": 5.4,
-      "to": {
-       "d": 4.8
-      },
-      "T": 1.6
-     }
-    ]
-   ]
-  },
-  {
-   "indoor": true,
-   "dress": false,
    "wall": "#cfe8ea",
    "floor": "#dfe6ea",
    "windows": false,
@@ -192709,6 +192609,2776 @@
         }
        ]
       ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2f9ccc",
+   "floor": "#2f9ccc",
+   "sky": [
+    "#3f9ff0",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "ytwant",
+   "desc": "a marina: his girlfriend on the dock points at a private yacht with her suitcase, he looks at his empty wallet",
+   "props": [
+    [
+     "water",
+     0,
+     -20,
+     0,
+     {
+      "w": 300,
+      "d": 240
+     }
+    ],
+    [
+     "yacht_bay",
+     0,
+     0,
+     0,
+     {
+      "dock": true
+     }
+    ],
+    [
+     "tub_yacht",
+     3.5,
+     -13,
+     0,
+     {
+      "motor": 1,
+      "hull": 1,
+      "seats": 1,
+      "eng": 1,
+      "glass": 1,
+      "cabin": 1,
+      "ext": 1,
+      "resto": 1,
+      "mega": 1,
+      "pool": 1,
+      "mast": 1,
+      "name": "NOT YOURS"
+     }
+    ],
+    [
+     "actor",
+     0.55,
+     -2.1,
+     -0.3,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "dress": {
+       "top": "#ff4f9a",
+       "bottom": "#f4f4f2"
+      },
+      "y": 0.75,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "smug"
+       },
+       {
+        "t": "m0-.1",
+        "pose": "cross_arms",
+        "mood": "smug"
+       }
+      ]
+     }
+    ],
+    [
+     "suitcase",
+     1.25,
+     -1.9,
+     0,
+     {
+      "c": "#ff4f9a",
+      "y": 0.75
+     }
+    ],
+    [
+     "actor",
+     -0.55,
+     -2.0,
+     0.3,
+     {
+      "who": "hero",
+      "keep": true,
+      "y": 0.75,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "recoil",
+        "mood": "shock"
+       },
+       {
+        "t": "m0",
+        "pose": "think",
+        "mood": "confused"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -2.0,
+     0,
+     {
+      "focus": true,
+      "y": 2.0,
+      "pitch": 0.04,
+      "d": 7.6,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 6.6
+        }
+       ]
+      ],
+      "depth": 140
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2f9ccc",
+   "floor": "#2f9ccc",
+   "sky": [
+    "#3f9ff0",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "yttub",
+   "desc": "the bathtub floats next to the dock, he stands in it and bolts a small red motor on",
+   "props": [
+    [
+     "water",
+     0,
+     -20,
+     0,
+     {
+      "w": 300,
+      "d": 240
+     }
+    ],
+    [
+     "yacht_bay",
+     0,
+     0,
+     0,
+     {
+      "dock": true
+     }
+    ],
+    [
+     "tub_yacht",
+     0,
+     0,
+     0,
+     {
+      "motor": [
+       [
+        "m0-.1",
+        0
+       ],
+       [
+        "m0+.2",
+        1
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.2,
+     0.05,
+     -0.5,
+     {
+      "who": "hero",
+      "keep": true,
+      "y": 0.12,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hammer",
+        "mood": "happy",
+        "prop": "hammer"
+       },
+       {
+        "t": "m0+.4",
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     1.5,
+     -2.1,
+     -0.3,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "dress": {
+       "top": "#ff4f9a",
+       "bottom": "#f4f4f2"
+      },
+      "y": 0.75,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cross_arms",
+        "mood": "bored"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.1,
+     -0.4,
+     0,
+     {
+      "focus": true,
+      "y": 1.15,
+      "pitch": 0.04,
+      "d": 5.8,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.2
+        }
+       ]
+      ],
+      "depth": 140
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2f9ccc",
+   "floor": "#2f9ccc",
+   "sky": [
+    "#3f9ff0",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "ytsink",
+   "desc": "she steps into the bathtub and it sinks with both of them",
+   "props": [
+    [
+     "water",
+     0,
+     -20,
+     0,
+     {
+      "w": 300,
+      "d": 240
+     }
+    ],
+    [
+     "yacht_bay",
+     0,
+     0,
+     0,
+     {
+      "dock": true
+     }
+    ],
+    [
+     "tub_yacht",
+     0,
+     0,
+     0,
+     {
+      "motor": 1,
+      "sink": [
+       [
+        "m0-.1",
+        0
+       ],
+       [
+        "m0+.9",
+        1
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.35,
+     0.05,
+     -0.2,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "dress": {
+       "top": "#ff4f9a",
+       "bottom": "#f4f4f2"
+      },
+      "y": 0.12,
+      "go": null,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "disgust"
+       },
+       {
+        "t": "m0",
+        "pose": "panic",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.45,
+     0.0,
+     0.3,
+     {
+      "who": "hero",
+      "keep": true,
+      "y": 0.12,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "wave",
+        "mood": "happy"
+       },
+       {
+        "t": "m0",
+        "pose": "panic",
+        "mood": "scared"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.1,
+      "pitch": 0.04,
+      "d": 5.6,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.0,
+         "y": 0.8
+        }
+       ]
+      ],
+      "depth": 140
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#ecd290",
+   "floor": "#ecd290",
+   "sky": [
+    "#7fe0f4",
+    "#1f86c4"
+   ],
+   "horizon": "#4cc4ea",
+   "walls": false,
+   "fore": false,
+   "name": "ytunder",
+   "desc": "under the water: he and she sink slowly holding their breath, the rubber duck floats by",
+   "props": [
+    [
+     "undersea",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.55,
+     0,
+     0.35,
+     {
+      "who": "hero",
+      "keep": true,
+      "y": 0.9,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "wave",
+        "mood": "scared"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.55,
+     0,
+     -0.35,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "dress": {
+       "top": "#ff4f9a",
+       "bottom": "#f4f4f2"
+      },
+      "y": 1.0,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cross_arms",
+        "mood": "angry"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.75,
+      "pitch": 0.04,
+      "d": 5.8,
+      "to": {
+       "d": 5.3
+      },
+      "T": 1.6,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2f9ccc",
+   "floor": "#2f9ccc",
+   "sky": [
+    "#3f9ff0",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "ythull",
+   "desc": "the camera flies around while a pink hull, leather seats and two giant engines drop on the bathtub",
+   "props": [
+    [
+     "water",
+     0,
+     -20,
+     0,
+     {
+      "w": 300,
+      "d": 240
+     }
+    ],
+    [
+     "yacht_bay",
+     0,
+     0,
+     0,
+     {
+      "dock": true
+     }
+    ],
+    [
+     "tub_yacht",
+     0,
+     0,
+     0,
+     {
+      "motor": 1,
+      "hull": [
+       [
+        "m0-.1",
+        0
+       ],
+       [
+        "m0+.25",
+        1
+       ]
+      ],
+      "seats": [
+       [
+        "m1-.1",
+        0
+       ],
+       [
+        "m1+.2",
+        1
+       ]
+      ],
+      "eng": [
+       [
+        "m2-.1",
+        0
+       ],
+       [
+        "m2+.2",
+        1
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.4,
+     -2.1,
+     0.2,
+     {
+      "who": "hero",
+      "keep": true,
+      "y": 0.75,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hammer",
+        "mood": "happy",
+        "prop": "hammer"
+       },
+       {
+        "t": "m1",
+        "pose": "point",
+        "mood": "happy"
+       },
+       {
+        "t": "m2",
+        "pose": "flex",
+        "mood": "smug"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     1.0,
+     -2.2,
+     -0.2,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "dress": {
+       "top": "#ff4f9a",
+       "bottom": "#f4f4f2"
+      },
+      "y": 0.75,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cross_arms",
+        "mood": "bored"
+       },
+       {
+        "t": "m1",
+        "pose": "stand",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.9,
+     0,
+     0.5,
+     {
+      "focus": true,
+      "y": 1.1,
+      "pitch": 0.2,
+      "d": 12.5,
+      "via": [
+       [
+        "m1",
+        {
+         "d": 10.5,
+         "ry": 0.35,
+         "x": 1.2
+        }
+       ],
+       [
+        "m2",
+        {
+         "d": 10,
+         "ry": -0.45,
+         "x": -0.6
+        }
+       ]
+      ],
+      "depth": 140
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2f9ccc",
+   "floor": "#2f9ccc",
+   "sky": [
+    "#3f9ff0",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "ytgas",
+   "desc": "the pink boat flies over the sea with the bow up and foam everywhere, she sits next to him, a huge wave hits them",
+   "props": [
+    [
+     "water",
+     0,
+     -20,
+     0,
+     {
+      "w": 300,
+      "d": 240
+     }
+    ],
+    [
+     "yacht_bay",
+     0,
+     0,
+     0,
+     {
+      "dock": false
+     }
+    ],
+    [
+     "tub_yacht",
+     0,
+     0,
+     0,
+     {
+      "motor": 1,
+      "hull": 1,
+      "seats": 1,
+      "eng": 1,
+      "spray": [
+       [
+        0,
+        0
+       ],
+       [
+        0.5,
+        1
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     1.72,
+     0.5,
+     1.0,
+     {
+      "who": "hero",
+      "keep": true,
+      "y": 0.62,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     1.72,
+     -0.5,
+     1.0,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "dress": {
+       "top": "#ff4f9a",
+       "bottom": "#f4f4f2"
+      },
+      "y": 0.62,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy",
+        "seat": true
+       },
+       {
+        "t": "m0-.5",
+        "pose": "cover",
+        "mood": "shock",
+        "seat": true
+       }
+      ]
+     }
+    ],
+    [
+     "yt_wave",
+     3.4,
+     0.9,
+     0.75,
+     {
+      "at": "m0-.75"
+     }
+    ],
+    [
+     "plano",
+     1.6,
+     0,
+     0.75,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.12,
+      "d": 9.2,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 7.6
+        }
+       ]
+      ],
+      "depth": 140
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2f9ccc",
+   "floor": "#2f9ccc",
+   "sky": [
+    "#3f9ff0",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "ytface",
+   "desc": "close-up of her face with the makeup running down, very angry",
+   "props": [
+    [
+     "water",
+     0,
+     -66,
+     0,
+     {
+      "w": 220,
+      "d": 120
+     }
+    ],
+    [
+     "yacht_bay",
+     0,
+     -2,
+     0,
+     {
+      "z": -60
+     }
+    ],
+    [
+     "actor",
+     0,
+     0,
+     0,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "dress": {
+       "top": "#ff4f9a",
+       "bottom": "#f4f4f2"
+      },
+      "runny": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "angry"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 3.0,
+      "to": {
+       "d": 2.3
+      },
+      "T": 1.5,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2f9ccc",
+   "floor": "#2f9ccc",
+   "sky": [
+    "#3f9ff0",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "ytcabin",
+   "desc": "the windshield and then a cabin with air conditioning drop on the pink boat",
+   "props": [
+    [
+     "water",
+     0,
+     -20,
+     0,
+     {
+      "w": 300,
+      "d": 240
+     }
+    ],
+    [
+     "yacht_bay",
+     0,
+     0,
+     0,
+     {
+      "dock": true
+     }
+    ],
+    [
+     "tub_yacht",
+     0,
+     0,
+     0,
+     {
+      "motor": 1,
+      "hull": 1,
+      "seats": 1,
+      "eng": 1,
+      "glass": [
+       [
+        "m0-.1",
+        0
+       ],
+       [
+        "m0+.2",
+        1
+       ]
+      ],
+      "cabin": [
+       [
+        "m1-.1",
+        0
+       ],
+       [
+        "m1+.25",
+        1
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.8,
+     -2.1,
+     0.2,
+     {
+      "who": "hero",
+      "keep": true,
+      "y": 0.75,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "happy"
+       },
+       {
+        "t": "m1+.2",
+        "pose": "thumbs_up",
+        "mood": "smug"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     1.6,
+     0,
+     0.45,
+     {
+      "focus": true,
+      "y": 1.6,
+      "pitch": 0.16,
+      "d": 10.5,
+      "via": [
+       [
+        "m1",
+        {
+         "d": 9.6,
+         "ry": 0.3
+        }
+       ]
+      ],
+      "depth": 140
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2f9ccc",
+   "floor": "#2f9ccc",
+   "sky": [
+    "#3f9ff0",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "ytbags",
+   "desc": "she points and suitcase after suitcase falls into the boat until it is full",
+   "props": [
+    [
+     "water",
+     0,
+     -20,
+     0,
+     {
+      "w": 300,
+      "d": 240
+     }
+    ],
+    [
+     "yacht_bay",
+     0,
+     0,
+     0,
+     {
+      "dock": true
+     }
+    ],
+    [
+     "tub_yacht",
+     0,
+     0,
+     0,
+     {
+      "motor": 1,
+      "hull": 1,
+      "seats": 1,
+      "eng": 1,
+      "glass": 1,
+      "cabin": 1,
+      "bags": [
+       [
+        "m0-.4",
+        0
+       ],
+       [
+        "m1+.3",
+        1
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -1.25,
+     -2.1,
+     0.5,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "dress": {
+       "top": "#ff4f9a",
+       "bottom": "#f4f4f2"
+      },
+      "y": 0.75,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "happy"
+       },
+       {
+        "t": "m1",
+        "pose": "clap",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.35,
+     -2.1,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "y": 0.75,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "shock"
+       },
+       {
+        "t": "m1",
+        "pose": "facepalm",
+        "mood": "sad"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.65,
+     -0.4,
+     0.05,
+     {
+      "focus": true,
+      "y": 1.7,
+      "pitch": 0.14,
+      "d": 12.5,
+      "via": [
+       [
+        "m1",
+        {
+         "d": 10.8
+        }
+       ]
+      ],
+      "depth": 140
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2f9ccc",
+   "floor": "#2f9ccc",
+   "sky": [
+    "#3f9ff0",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "ytsleep",
+   "desc": "at night he sleeps in the bathtub under the open sky, a seagull on the edge, the boat full of suitcases",
+   "props": [
+    [
+     "water",
+     0,
+     -20,
+     0,
+     {
+      "w": 300,
+      "d": 240
+     }
+    ],
+    [
+     "yacht_bay",
+     0,
+     0,
+     0,
+     {
+      "dock": true
+     }
+    ],
+    [
+     "tub_yacht",
+     0,
+     0,
+     0,
+     {
+      "motor": 1,
+      "hull": 1,
+      "seats": 1,
+      "eng": 1,
+      "glass": 1,
+      "cabin": 1,
+      "bags": 1
+     }
+    ],
+    [
+     "actor",
+     -0.35,
+     0.0,
+     0.4,
+     {
+      "who": "hero",
+      "keep": true,
+      "y": 0.62,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "sad"
+       },
+       {
+        "t": "m0-.3",
+        "pose": "shiver",
+        "mood": "sad",
+        "seat": true
+       }
+      ]
+     }
+    ],
+    [
+     "seagull",
+     -1.5,
+     -1.8,
+     0.6,
+     {
+      "y": 1.72
+     }
+    ],
+    [
+     "seagull",
+     -0.8,
+     -1.8,
+     0.2,
+     {
+      "y": 1.72
+     }
+    ],
+    [
+     "plano",
+     -0.1,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.2,
+      "pitch": 0.04,
+      "d": 5.6,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.0
+        }
+       ]
+      ],
+      "depth": 140
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2f9ccc",
+   "floor": "#2f9ccc",
+   "sky": [
+    "#3f9ff0",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "ytlong",
+   "desc": "the boat grows: a long white hull with golden portholes appears under the pink boat",
+   "props": [
+    [
+     "water",
+     0,
+     -20,
+     0,
+     {
+      "w": 300,
+      "d": 240
+     }
+    ],
+    [
+     "yacht_bay",
+     0,
+     0,
+     0,
+     {
+      "dock": false
+     }
+    ],
+    [
+     "tub_yacht",
+     0,
+     0,
+     0,
+     {
+      "motor": 1,
+      "hull": 1,
+      "seats": 1,
+      "eng": 1,
+      "glass": 1,
+      "cabin": 1,
+      "ext": [
+       [
+        "m0-.1",
+        0
+       ],
+       [
+        "m0+.35",
+        1
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     4.9,
+     0.4,
+     0.6,
+     {
+      "who": "hero",
+      "keep": true,
+      "y": 1.5,
+      "seq": [
+       {
+        "t": "m0+.4",
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     1.0,
+     0,
+     0.6,
+     {
+      "focus": true,
+      "y": 2.0,
+      "pitch": 0.16,
+      "d": 19,
+      "via": [
+       [
+        "m0+.4",
+        {
+         "d": 17.5,
+         "ry": 0.45
+        }
+       ]
+      ],
+      "depth": 140
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "windows": false,
+   "walls": false,
+   "wall": "#ffd6e6",
+   "floor": "#e8c8a0",
+   "name": "ytbed",
+   "desc": "the bedroom downstairs: a giant pink bed, a chandelier and portholes, she jumps for joy",
+   "props": [
+    [
+     "bed_front",
+     0,
+     -1.6,
+     0,
+     {
+      "c": "#ff7ab4",
+      "w": 2.6
+     }
+    ],
+    [
+     "ocean_window",
+     0,
+     -2.98,
+     0,
+     {
+      "w": 2.6,
+      "h": 0.8,
+      "y": 2.55
+     }
+    ],
+    [
+     "actor",
+     0.6,
+     0.2,
+     -0.2,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "dress": {
+       "top": "#ff4f9a",
+       "bottom": "#f4f4f2"
+      },
+      "seq": [
+       {
+        "t": 0,
+        "pose": "jump",
+        "mood": "love"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.7,
+     0.2,
+     0.3,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "thumbs_up",
+        "mood": "smug"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.4,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 6.6,
+      "to": {
+       "d": 6.0
+      },
+      "T": 1.5,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "windows": false,
+   "walls": false,
+   "wall": "#fff0f6",
+   "floor": "#d8a878",
+   "name": "ytcloset",
+   "desc": "a huge walk-in closet with rows of dresses, she spins, he carries suitcases",
+   "props": [
+    [
+     "closet_rail",
+     -1.3,
+     -2.2,
+     0,
+     {
+      "w": 2.6
+     }
+    ],
+    [
+     "closet_rail",
+     1.5,
+     -2.2,
+     0,
+     {
+      "w": 2.6
+     }
+    ],
+    [
+     "closet_rail",
+     0,
+     -2.75,
+     0,
+     {
+      "w": 5.4,
+      "y": 2.9
+     }
+    ],
+    [
+     "suitcase_pile",
+     1.7,
+     -0.9,
+     0,
+     {
+      "n": 9
+     }
+    ],
+    [
+     "actor",
+     0.35,
+     0.2,
+     0,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "dress": {
+       "top": "#ff4f9a",
+       "bottom": "#f4f4f2"
+      },
+      "seq": [
+       {
+        "t": 0,
+        "pose": "spin",
+        "mood": "love"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.75,
+     0.0,
+     0.3,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "sad",
+        "prop": "suitcase"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.5,
+     0,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.04,
+      "d": 7.2,
+      "to": {
+       "d": 6.6
+      },
+      "T": 1.5,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2f9ccc",
+   "floor": "#2f9ccc",
+   "sky": [
+    "#3f9ff0",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "ytdinner",
+   "desc": "dinner on deck: he serves her a can of tuna on a fancy plate",
+   "props": [
+    [
+     "water",
+     0,
+     -66,
+     0,
+     {
+      "w": 220,
+      "d": 120
+     }
+    ],
+    [
+     "yacht_bay",
+     0,
+     -2,
+     0,
+     {
+      "z": -60,
+      "boats": false
+     }
+    ],
+    [
+     "deck_rail",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "table",
+     0,
+     0.35,
+     0,
+     {
+      "w": 1.5,
+      "d": 0.8,
+      "h": 0.75,
+      "c": "#fff4f8"
+     }
+    ],
+    [
+     "tuna_can",
+     0.1,
+     0.4,
+     0,
+     {
+      "y": 0.77,
+      "s": 1.7,
+      "plate": true
+     }
+    ],
+    [
+     "seat",
+     0.62,
+     -0.35,
+     0,
+     {
+      "kind": "chair"
+     }
+    ],
+    [
+     "actor",
+     0.62,
+     -0.2,
+     -0.25,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "dress": {
+       "top": "#ff4f9a",
+       "bottom": "#f4f4f2"
+      },
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "happy"
+       },
+       {
+        "t": "m0",
+        "pose": "sit",
+        "mood": "disgust"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.62,
+     -0.3,
+     0.35,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "give",
+        "mood": "smug"
+       },
+       {
+        "t": "m0",
+        "pose": "thumbs_up",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.04,
+      "d": 5.6,
+      "via": [
+       [
+        "m0",
+        {
+         "y": 1.0,
+         "d": 3.6
+        }
+       ]
+      ],
+      "depth": 140
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#ecd290",
+   "floor": "#ecd290",
+   "sky": [
+    "#7fe0f4",
+    "#1f86c4"
+   ],
+   "horizon": "#4cc4ea",
+   "walls": false,
+   "fore": false,
+   "name": "yttuna",
+   "desc": "under the water: the tuna can sinks slowly past the fish",
+   "props": [
+    [
+     "undersea",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "tuna_can",
+     0,
+     0.4,
+     0,
+     {
+      "y": 2.7,
+      "s": 5.0,
+      "sinks": 0.55
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 2.1,
+      "pitch": 0.04,
+      "d": 5.2,
+      "to": {
+       "y": 1.7,
+       "d": 4.6
+      },
+      "T": 1.6,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2f9ccc",
+   "floor": "#2f9ccc",
+   "sky": [
+    "#3f9ff0",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "ytresto",
+   "desc": "a restaurant with a red and white awning drops on the back of the boat",
+   "props": [
+    [
+     "water",
+     0,
+     -20,
+     0,
+     {
+      "w": 300,
+      "d": 240
+     }
+    ],
+    [
+     "yacht_bay",
+     0,
+     0,
+     0,
+     {
+      "dock": false
+     }
+    ],
+    [
+     "tub_yacht",
+     0,
+     0,
+     0,
+     {
+      "motor": 1,
+      "hull": 1,
+      "seats": 1,
+      "eng": 1,
+      "glass": 1,
+      "cabin": 1,
+      "ext": 1,
+      "resto": [
+       [
+        "m0-.1",
+        0
+       ],
+       [
+        "m0+.35",
+        1
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.4,
+     1.2,
+     0.2,
+     {
+      "who": "hero",
+      "keep": true,
+      "y": 1.5,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "happy"
+       },
+       {
+        "t": "m0+.4",
+        "pose": "flex",
+        "mood": "smug"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     -2.4,
+     0,
+     -0.4,
+     {
+      "focus": true,
+      "y": 2.5,
+      "pitch": 0.12,
+      "d": 15,
+      "via": [
+       [
+        "m0+.3",
+        {
+         "d": 12.4,
+         "x": -2.9,
+         "ry": -0.25
+        }
+       ]
+      ],
+      "depth": 140
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2f9ccc",
+   "floor": "#2f9ccc",
+   "sky": [
+    "#3f9ff0",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "ytchef",
+   "desc": "inside the restaurant: a chef with a white hat serves a lobster, she cries of happiness, he looks at the bill",
+   "props": [
+    [
+     "water",
+     0,
+     -66,
+     0,
+     {
+      "w": 220,
+      "d": 120
+     }
+    ],
+    [
+     "yacht_bay",
+     0,
+     -2,
+     0,
+     {
+      "z": -60,
+      "boats": false
+     }
+    ],
+    [
+     "deck_rail",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "table",
+     0,
+     0.35,
+     0,
+     {
+      "w": 1.7,
+      "d": 0.8,
+      "h": 0.75,
+      "c": "#fff4f8"
+     }
+    ],
+    [
+     "lobster_plate",
+     0,
+     0.42,
+     0,
+     {
+      "y": 0.76,
+      "s": 0.72
+     }
+    ],
+    [
+     "seat",
+     0.7,
+     -0.35,
+     0,
+     {
+      "kind": "chair"
+     }
+    ],
+    [
+     "seat",
+     -0.7,
+     -0.35,
+     0,
+     {
+      "kind": "chair"
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.75,
+     0,
+     {
+      "who": "marcus",
+      "keep": true,
+      "hat": "chef",
+      "tee": null,
+      "y": 0.0,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cross_arms",
+        "mood": "smug"
+       },
+       {
+        "t": "m1",
+        "pose": "kiss",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.72,
+     -0.2,
+     -0.25,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "dress": {
+       "top": "#ff4f9a",
+       "bottom": "#f4f4f2"
+      },
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "happy"
+       },
+       {
+        "t": "m1",
+        "pose": "clap",
+        "mood": "love",
+        "seat": true
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.72,
+     -0.2,
+     0.25,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "happy"
+       },
+       {
+        "t": "m1",
+        "pose": "sit",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 5.8,
+      "via": [
+       [
+        "m1-.1",
+        {
+         "y": 1.1,
+         "d": 4.0
+        }
+       ]
+      ],
+      "depth": 140
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#ecd290",
+   "floor": "#ecd290",
+   "sky": [
+    "#7fe0f4",
+    "#1f86c4"
+   ],
+   "horizon": "#4cc4ea",
+   "walls": false,
+   "fore": false,
+   "name": "ytshark",
+   "desc": "under the water: she swims happily and a big shark comes from behind",
+   "props": [
+    [
+     "undersea",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.3,
+     0.2,
+     0.5,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "dress": {
+       "top": "#ff4f9a",
+       "bottom": "#f4f4f2"
+      },
+      "y": 1.0,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "wave",
+        "mood": "happy"
+       },
+       {
+        "t": "m0",
+        "pose": "panic",
+        "mood": "scared"
+       }
+      ]
+     }
+    ],
+    [
+     "yt_shark",
+     -0.2,
+     -0.9,
+     0,
+     {
+      "y": 2.0,
+      "s": 1.25,
+      "from": -4.5,
+      "at": "m0-.5"
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.75,
+      "pitch": 0.04,
+      "d": 6.2,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2f9ccc",
+   "floor": "#2f9ccc",
+   "sky": [
+    "#3f9ff0",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "ytnever",
+   "desc": "back on deck, wet and wrapped in his arms, she points at the sea and yells never again, a fin goes by",
+   "props": [
+    [
+     "water",
+     0,
+     -66,
+     0,
+     {
+      "w": 220,
+      "d": 120
+     }
+    ],
+    [
+     "yacht_bay",
+     0,
+     -2,
+     0,
+     {
+      "z": -60,
+      "boats": false
+     }
+    ],
+    [
+     "deck_rail",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0.4,
+     0.1,
+     -0.2,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "dress": {
+       "top": "#ff4f9a",
+       "bottom": "#f4f4f2"
+      },
+      "seq": [
+       {
+        "t": 0,
+        "pose": "scream",
+        "mood": "scared"
+       },
+       {
+        "t": 0.7,
+        "pose": "cross_arms",
+        "mood": "angry"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.6,
+     0.0,
+     0.3,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "shrug",
+        "mood": "scared"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 5.2,
+      "to": {
+       "d": 4.7
+      },
+      "T": 1.4,
+      "lin": true,
+      "depth": 140
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2f9ccc",
+   "floor": "#2f9ccc",
+   "sky": [
+    "#3f9ff0",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "ytpool",
+   "desc": "the boat becomes a superyacht: a navy and white hull appears and a glass pool with a waterfall lands on the roof",
+   "props": [
+    [
+     "water",
+     0,
+     -20,
+     0,
+     {
+      "w": 300,
+      "d": 240
+     }
+    ],
+    [
+     "yacht_bay",
+     0,
+     0,
+     0,
+     {
+      "dock": false
+     }
+    ],
+    [
+     "tub_yacht",
+     0,
+     0,
+     0,
+     {
+      "motor": 1,
+      "hull": 1,
+      "seats": 1,
+      "eng": 1,
+      "glass": 1,
+      "cabin": 1,
+      "ext": 1,
+      "resto": 1,
+      "mega": [
+       [
+        "m0-.3",
+        0
+       ],
+       [
+        "m0",
+        1
+       ]
+      ],
+      "pool": [
+       [
+        "m0-.05",
+        0
+       ],
+       [
+        "m0+.4",
+        1
+       ]
+      ]
+     }
+    ],
+    [
+     "plano",
+     -1.0,
+     0,
+     -0.5,
+     {
+      "focus": true,
+      "y": 3.6,
+      "pitch": 0.14,
+      "d": 26,
+      "via": [
+       [
+        "m0+.3",
+        {
+         "d": 22,
+         "x": -2.5,
+         "y": 4.0
+        }
+       ]
+      ],
+      "depth": 140
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2f9ccc",
+   "floor": "#2f9ccc",
+   "sky": [
+    "#3f9ff0",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "ytbar",
+   "desc": "in the rooftop pool: she floats with a drink at the swim-up bar, the bartender shakes a cocktail, he is in the hot tub",
+   "props": [
+    [
+     "water",
+     0,
+     -66,
+     0,
+     {
+      "w": 220,
+      "d": 120
+     }
+    ],
+    [
+     "yacht_bay",
+     0,
+     -2,
+     0,
+     {
+      "z": -64,
+      "boats": false
+     }
+    ],
+    [
+     "yt_pooltop",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0.35,
+     -1.25,
+     0,
+     {
+      "who": "tanya",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy",
+        "prop": "cup"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.7,
+     0.35,
+     -0.3,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "dress": {
+       "top": "#ff4f9a",
+       "bottom": "#f4f4f2"
+      },
+      "y": -0.62,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "drink",
+        "mood": "happy",
+        "prop": "cup"
+       },
+       {
+        "t": "m1",
+        "pose": "wave",
+        "mood": "love"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.75,
+     0.5,
+     0.3,
+     {
+      "who": "hero",
+      "keep": true,
+      "y": -0.62,
+      "hat": "sunglasses",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stretch",
+        "mood": "happy",
+        "hat": "sunglasses"
+       },
+       {
+        "t": "m1",
+        "pose": "stretch",
+        "mood": "smug"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.1,
+      "pitch": 0.04,
+      "d": 6.0,
+      "via": [
+       [
+        "m1",
+        {
+         "d": 5.3
+        }
+       ]
+      ],
+      "depth": 140
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2f9ccc",
+   "floor": "#2f9ccc",
+   "sky": [
+    "#3f9ff0",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "ytsuper",
+   "desc": "the whole superyacht sails through the bay, the bathtub on the very top",
+   "props": [
+    [
+     "water",
+     0,
+     -20,
+     0,
+     {
+      "w": 300,
+      "d": 240
+     }
+    ],
+    [
+     "yacht_bay",
+     0,
+     0,
+     0,
+     {
+      "dock": false
+     }
+    ],
+    [
+     "tub_yacht",
+     0,
+     0,
+     0,
+     {
+      "motor": 1,
+      "hull": 1,
+      "seats": 1,
+      "eng": 1,
+      "glass": 1,
+      "cabin": 1,
+      "ext": 1,
+      "resto": 1,
+      "mega": 1,
+      "pool": 1,
+      "mast": 1,
+      "spray": [
+       [
+        0,
+        0.6
+       ],
+       [
+        0.4,
+        1
+       ]
+      ]
+     }
+    ],
+    [
+     "plano",
+     1.5,
+     0,
+     0.75,
+     {
+      "focus": true,
+      "y": 3.6,
+      "pitch": 0.12,
+      "d": 31,
+      "via": [
+       [
+        "m0-.2",
+        {
+         "d": 25,
+         "ry": 0.5
+        }
+       ],
+       [
+        "m0+1.0",
+        {
+         "x": 0.2,
+         "y": 4.9,
+         "d": 11,
+         "ry": 0.12,
+         "pitch": 0.2
+        }
+       ]
+      ],
+      "depth": 140
+     }
+    ],
+    [
+     "cam_word",
+     0,
+     0,
+     0,
+     {
+      "text": "SUPERYACHT",
+      "at": "m0",
+      "dur": 1.6
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2f9ccc",
+   "floor": "#2f9ccc",
+   "sky": [
+    "#3f9ff0",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "ytjet",
+   "desc": "on the sun deck: he lies on a lounger with sunglasses, she says she also wants a jet ski",
+   "props": [
+    [
+     "water",
+     0,
+     -66,
+     0,
+     {
+      "w": 220,
+      "d": 120
+     }
+    ],
+    [
+     "yacht_bay",
+     0,
+     -2,
+     0,
+     {
+      "z": -60,
+      "boats": false
+     }
+    ],
+    [
+     "deck_rail",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "lounger",
+     -0.75,
+     -0.1,
+     0.25,
+     {}
+    ],
+    [
+     "actor",
+     -0.75,
+     0.0,
+     0.25,
+     {
+      "who": "hero",
+      "keep": true,
+      "hat": "sunglasses",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "happy"
+       },
+       {
+        "t": "m0",
+        "pose": "sit",
+        "mood": "bored"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.65,
+     0.05,
+     -0.25,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "dress": {
+       "top": "#ff4f9a",
+       "bottom": "#f4f4f2"
+      },
+      "seq": [
+       {
+        "t": 0,
+        "pose": "talk",
+        "mood": "happy",
+        "voice": "girlfriend"
+       },
+       {
+        "t": "m0",
+        "pose": "plead",
+        "mood": "love",
+        "voice": "girlfriend"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.04,
+      "d": 5.4,
+      "to": {
+       "d": 4.9
+      },
+      "T": 1.6,
+      "lin": true,
+      "depth": 140
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2f9ccc",
+   "floor": "#2f9ccc",
+   "sky": [
+    "#3f9ff0",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "ytgift",
+   "desc": "he hands her a bathroom sink with a bow and a rubber duck, she looks at it",
+   "props": [
+    [
+     "water",
+     0,
+     -66,
+     0,
+     {
+      "w": 220,
+      "d": 120
+     }
+    ],
+    [
+     "yacht_bay",
+     0,
+     -2,
+     0,
+     {
+      "z": -60,
+      "boats": false
+     }
+    ],
+    [
+     "deck_rail",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "gift_sink",
+     0.02,
+     0.5,
+     0,
+     {
+      "y": 1.02,
+      "s": 1.05
+     }
+    ],
+    [
+     "actor",
+     -0.55,
+     0.05,
+     0.5,
+     {
+      "who": "hero",
+      "keep": true,
+      "hat": "sunglasses",
+      "paw": [
+       -0.3,
+       1.0,
+       0.45,
+       1
+      ],
+      "seq": [
+       {
+        "t": 0,
+        "pose": "give",
+        "mood": "smug"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.62,
+     0.05,
+     -0.45,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "dress": {
+       "top": "#ff4f9a",
+       "bottom": "#f4f4f2"
+      },
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "confused"
+       },
+       {
+        "t": "m0",
+        "pose": "stand",
+        "mood": "angry"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.04,
+      "d": 5.0,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.2
+        }
+       ]
+      ],
+      "depth": 140
      }
     ]
    ]

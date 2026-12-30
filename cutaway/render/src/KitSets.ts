@@ -57,6 +57,7 @@ import * as PM27 from "./Pieces27";
 import * as PM28 from "./Pieces28";
 import * as PM29 from "./Pieces29";
 import * as PCT from "./PiecesCourt";
+import * as PYT from "./PiecesYacht";
 import * as PM30 from "./Pieces30";
 import * as PM31 from "./Pieces31";
 import * as PM32 from "./Pieces32";
@@ -2202,6 +2203,16 @@ export const PROPS: Record<string, PropFn> = {
   empty_marks(A, k, x, z, ry, o) { PM28.emptyMarks(k, own(k, x, z, ry, o)); void A; },
   finger_press(A, k, x, z, ry, o) { PM28.fingerPress(k, own(k, x, z, ry, o), o); void A; },
   walk_dog(A, k, x, z, ry, o) { PM28.walkDog(k, own(k, x, z, ry, o), o); void A; },
+  yt_shark(A, k, x, z, ry, o) { PYT.ytShark(k, own(k, x, z, ry, o), o); void A; },
+  yt_pooltop(A, k, x, z, ry, o) { PYT.ytPooltop(k, own(k, x, z, ry, o), o); void A; },
+  yt_wave(A, k, x, z, ry, o) { PYT.ytWave(k, own(k, x, z, ry, o), o); void A; },
+  tub_yacht(A, k, x, z, ry, o) { PYT.tubYacht(k, own(k, x, z, ry, o), o); void A; },
+  yacht_bay(A, k, x, z, ry, o) { PYT.yachtBay(k, own(k, x, z, ry, o), o); void A; },
+  undersea(A, k, x, z, ry, o) { PYT.undersea(k, own(k, x, z, ry, o), o); void A; },
+  deck_rail(A, k, x, z, ry, o) { PYT.deckRail(k, own(k, x, z, ry, o), o); void A; },
+  tuna_can(A, k, x, z, ry, o) { PYT.tunaCan(k, own(k, x, z, ry, o), o); void A; },
+  lobster_plate(A, k, x, z, ry, o) { PYT.lobsterPlate(k, own(k, x, z, ry, o), o); void A; },
+  gift_sink(A, k, x, z, ry, o) { PYT.giftSink(k, own(k, x, z, ry, o), o); void A; },
   court_goose(A, k, x, z, ry, o) { PCT.courtGoose(k, own(k, x, z, ry, o), o); void A; },
   bread_loaf(A, k, x, z, ry, o) { PCT.breadLoaf(k, own(k, x, z, ry, o), o); void A; },
   witness_stand(A, k, x, z, ry, o) { PCT.witnessStand(k, own(k, x, z, ry, o), o); void A; },
