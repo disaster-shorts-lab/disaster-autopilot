@@ -13,8 +13,35 @@
       "via": "buffer",
       "post_id": "6b34df6cea7c68aecb13e551",
       "cover_s": 2.5
+    },
+    "youtube": {
+      "ok": true,
+      "via": "direct",
+      "post_id": "HDZX_qIYCyE",
+      "url": "https://youtube.com/shorts/HDZX_qIYCyE",
+      "privacy": "private"
     }
   },
-  "due_at": "2026-12-31T12:57:36.000Z",
-  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798627177/mayday/episodes/2026-12-31-carne-asada-01-en/5eae4c3db1b444168c44.mp4"
+  "due_at": "2027-01-02T11:58:57.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798627177/mayday/episodes/2026-12-31-carne-asada-01-en/5eae4c3db1b444168c44.mp4",
+  "history": [
+    {
+      "mode": "later",
+      "due_at": "2026-12-31T12:57:36.000Z",
+      "posts": {
+        "instagram": {
+          "ok": true,
+          "via": "buffer",
+          "post_id": "6b34df6c83506ddadd373964",
+          "cover_s": 2.5
+        },
+        "tiktok": {
+          "ok": true,
+          "via": "buffer",
+          "post_id": "6b34df6cea7c68aecb13e551",
+          "cover_s": 2.5
+        }
+      }
+    }
+  ]
 }
