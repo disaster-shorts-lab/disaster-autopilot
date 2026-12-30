@@ -3501,6 +3501,32 @@
       "note": "Producción automática (GitHub) 18:00. QA superado (53.23 s, -14.2 LUFS); redes: instagram ok (buffer)",
       "lane": "test",
       "prueba": true
+    },
+    {
+      "id": "2026-12-31-mahjong-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 52731013760,
+      "render": {
+        "qa": "passed",
+        "duration_s": 56.83,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 80.0
+      },
+      "scheduled_at": "2026-12-31T21:30+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok",
+          "youtube"
+        ],
+        "youtube_via": "direct",
+        "due_at": "2026-12-31T20:27:49.000Z",
+        "publish_run": 52731013760
+      },
+      "note": "Producción automática (GitHub) 21:30. QA superado (56.83 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (direct)"
     }
   ],
   "series_pending": []
