@@ -1,0 +1,73 @@
+{
+ "episode_id": "2027-01-04-dad-real-quick-01-en",
+ "format": "humor",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "twist",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "comedy",
+  "topic": "us_satire",
+  "title": "what_if",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "Your dad wants your phone. He says, just real quick, and you're so cooked on zaza.",
+   "says": [
+    {
+     "who": "dad",
+     "text": "just real quick,"
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "narration": "Nobody borrows a phone real quick. He knows something."
+  },
+  {
+   "id": "s3",
+   "narration": "You have eighty-seven tabs open, and you don't remember any of them. So you do the normal thing. You scream, fire!"
+  },
+  {
+   "id": "s4",
+   "narration": "Your mom runs out with the TV. She doesn't even ask about you. Your dad doesn't move. His hand is still out."
+  },
+  {
+   "id": "s5",
+   "narration": "So you faint. Nobody catches you. You stay down there. It's kind of nice. His hand is still out."
+  },
+  {
+   "id": "s6",
+   "narration": "Fine. You hand it over. It wants your face. So you make a different face. Still locked. You've never been so ^damn proud."
+  },
+  {
+   "id": "s7",
+   "narration": "Eleven seconds. Your face starts to shake. Then you sneeze. Unlocked."
+  },
+  {
+   "id": "s8",
+   "narration": "He opens the browser. The first tab says, how to act normal. He types one letter. W. For weather. You can breathe again."
+  },
+  {
+   "id": "s9",
+   "narration": "Then your phone finishes it for him. Why is my dad so weird. He reads it. Twice. Then he looks at you for a very long time."
+  },
+  {
+   "id": "s10",
+   "narration": "And he takes out his own phone. It was in his pocket the whole ^fucking time. He types one letter. Why is my son..."
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "episode_id": "2027-01-01-bathtub-yacht-01-en",
+ "format": "humor",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "twist",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "comedy",
+  "topic": "us_satire",
+  "title": "what_if",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "Your girlfriend wants a private yacht. You own a bathtub. So you bolt a motor on it."
+  },
+  {
+   "id": "s2",
+   "narration": "She steps in. It sinks."
+  },
+  {
+   "id": "s3",
+   "narration": "So you build a real hull around the bathtub. Leather seats. Two giant engines. You hit the gas. And one wave takes her whole face off."
+  },
+  {
+   "id": "s4",
+   "narration": "So you add a windshield. And a cabin with AC. Then she brings her luggage. All of it. You sleep outside, with the seagulls."
+  },
+  {
+   "id": "s5",
+   "narration": "So you make the boat longer. Now there's a bedroom downstairs. And a closet bigger than your apartment."
+  },
+  {
+   "id": "s6",
+   "narration": "You make dinner. It's canned tuna. The tuna goes swimming."
+  },
+  {
+   "id": "s7",
+   "narration": "So you open a restaurant on the back. With a real chef. And a lobster that costs more than the boat."
+  },
+  {
+   "id": "s8",
+   "narration": "She goes for a swim. She meets a shark. She is never touching the ocean again."
+  },
+  {
+   "id": "s9",
+   "narration": "So you put a pool on the roof. With a bar in it. And a hot tub. Your bathtub is now a superyacht."
+  },
+  {
+   "id": "s10",
+   "narration": "She looks around and says, I also want a jet ski. You hand her the bathroom sink. Your turn, babe.",
+   "says": [
+    {
+     "who": "girlfriend",
+     "text": "I also want a jet ski."
+    }
+   ]
+  }
+ ]
+}
