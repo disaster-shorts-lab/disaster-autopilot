@@ -192614,6 +192614,106 @@
    ]
   },
   {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e9edf2",
+   "floor": "#5a6a8a",
+   "windows": false,
+   "name": "ytcabin",
+   "desc": "the cockpit of the plane, empty: two empty seats, the controls move by themselves and a yellow note on the seat says ENJOYING MY FLIGHT",
+   "props": [
+    [
+     "empty_cockpit",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "plano",
+     0.0,
+     -0.8,
+     0,
+     {
+      "focus": true,
+      "y": 1.46,
+      "pitch": 0.04,
+      "d": 6.4,
+      "to": {
+       "d": 5.6
+      },
+      "T": 1.6
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#cfe8ea",
+   "floor": "#dfe6ea",
+   "windows": false,
+   "name": "ytbed",
+   "desc": "a hospital room: he wakes up in a bed with a heart monitor next to him and looks around",
+   "props": [
+    [
+     "bed_front",
+     0,
+     0,
+     0,
+     {
+      "w": 1.7,
+      "c": "#8ac8e8"
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.52,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stretch",
+        "mood": "confused"
+       },
+       {
+        "t": 0.9,
+        "pose": "look",
+        "mood": "confused"
+       }
+      ]
+     }
+    ],
+    [
+     "heart_monitor",
+     -1.05,
+     -0.6,
+     0.2,
+     {}
+    ],
+    [
+     "plano",
+     -0.05,
+     -0.3,
+     0,
+     {
+      "focus": true,
+      "y": 1.42,
+      "pitch": 0.06,
+      "d": 5.4,
+      "to": {
+       "d": 4.8
+      },
+      "T": 1.6
+     }
+    ]
+   ]
+  },
+  {
    "indoor": false,
    "dress": false,
    "life": false,
@@ -192626,7 +192726,7 @@
    "horizon": "#cfeaff",
    "walls": false,
    "fore": false,
-   "name": "ytwant",
+   "name": "zqwant",
    "desc": "a marina: his girlfriend on the dock points at a private yacht with her suitcase, he looks at his empty wallet",
    "props": [
     [
@@ -192764,7 +192864,7 @@
    "horizon": "#cfeaff",
    "walls": false,
    "fore": false,
-   "name": "yttub",
+   "name": "zqtub",
    "desc": "the bathtub floats next to the dock, he stands in it and bolts a small red motor on",
    "props": [
     [
@@ -192886,7 +192986,7 @@
    "horizon": "#cfeaff",
    "walls": false,
    "fore": false,
-   "name": "ytsink",
+   "name": "zqsink",
    "desc": "she steps into the bathtub and it sinks with both of them",
    "props": [
     [
@@ -193015,7 +193115,7 @@
    "horizon": "#4cc4ea",
    "walls": false,
    "fore": false,
-   "name": "ytunder",
+   "name": "zqunder",
    "desc": "under the water: he and she sink slowly holding their breath, the rubber duck floats by",
    "props": [
     [
@@ -193097,7 +193197,7 @@
    "horizon": "#cfeaff",
    "walls": false,
    "fore": false,
-   "name": "ythull",
+   "name": "zqhull",
    "desc": "the camera flies around while a pink hull, leather seats and two giant engines drop on the bathtub",
    "props": [
     [
@@ -193260,7 +193360,7 @@
    "horizon": "#cfeaff",
    "walls": false,
    "fore": false,
-   "name": "ytgas",
+   "name": "zqgas",
    "desc": "the pink boat flies over the sea with the bow up and foam everywhere, she sits next to him, a huge wave hits them",
    "props": [
     [
@@ -193396,7 +193496,7 @@
    "horizon": "#cfeaff",
    "walls": false,
    "fore": false,
-   "name": "ytface",
+   "name": "zqface",
    "desc": "close-up of her face with the makeup running down, very angry",
    "props": [
     [
@@ -193472,7 +193572,7 @@
    "horizon": "#cfeaff",
    "walls": false,
    "fore": false,
-   "name": "ytcabin",
+   "name": "zqcabin",
    "desc": "the windshield and then a cabin with air conditioning drop on the pink boat",
    "props": [
     [
@@ -193586,7 +193686,7 @@
    "horizon": "#cfeaff",
    "walls": false,
    "fore": false,
-   "name": "ytbags",
+   "name": "zqbags",
    "desc": "she points and suitcase after suitcase falls into the boat until it is full",
    "props": [
     [
@@ -193718,7 +193818,7 @@
    "horizon": "#cfeaff",
    "walls": false,
    "fore": false,
-   "name": "ytsleep",
+   "name": "zqsleep",
    "desc": "at night he sleeps in the bathtub under the open sky, a seagull on the edge, the boat full of suitcases",
    "props": [
     [
@@ -193833,7 +193933,7 @@
    "horizon": "#cfeaff",
    "walls": false,
    "fore": false,
-   "name": "ytlong",
+   "name": "zqlong",
    "desc": "the boat grows: a long white hull with golden portholes appears under the pink boat",
    "props": [
     [
@@ -193928,7 +194028,7 @@
    "walls": false,
    "wall": "#ffd6e6",
    "floor": "#e8c8a0",
-   "name": "ytbed",
+   "name": "zqbed",
    "desc": "the bedroom downstairs: a giant pink bed, a chandelier and portholes, she jumps for joy",
    "props": [
     [
@@ -194016,7 +194116,7 @@
    "walls": false,
    "wall": "#fff0f6",
    "floor": "#d8a878",
-   "name": "ytcloset",
+   "name": "zqcloset",
    "desc": "a huge walk-in closet with rows of dresses, she spins, he carries suitcases",
    "props": [
     [
@@ -194127,7 +194227,7 @@
    "horizon": "#cfeaff",
    "walls": false,
    "fore": false,
-   "name": "ytdinner",
+   "name": "zqdinner",
    "desc": "dinner on deck: he serves her a can of tuna on a fancy plate",
    "props": [
     [
@@ -194274,7 +194374,7 @@
    "horizon": "#4cc4ea",
    "walls": false,
    "fore": false,
-   "name": "yttuna",
+   "name": "zqtuna",
    "desc": "under the water: the tuna can sinks slowly past the fish",
    "props": [
     [
@@ -194328,7 +194428,7 @@
    "horizon": "#cfeaff",
    "walls": false,
    "fore": false,
-   "name": "ytresto",
+   "name": "zqresto",
    "desc": "a restaurant with a red and white awning drops on the back of the boat",
    "props": [
     [
@@ -194436,7 +194536,7 @@
    "horizon": "#cfeaff",
    "walls": false,
    "fore": false,
-   "name": "ytchef",
+   "name": "zqchef",
    "desc": "inside the restaurant: a chef with a white hat serves a lobster, she cries of happiness, he looks at the bill",
    "props": [
     [
@@ -194617,7 +194717,7 @@
    "horizon": "#4cc4ea",
    "walls": false,
    "fore": false,
-   "name": "ytshark",
+   "name": "zqshark",
    "desc": "under the water: she swims happily and a big shark comes from behind",
    "props": [
     [
@@ -194701,7 +194801,7 @@
    "horizon": "#cfeaff",
    "walls": false,
    "fore": false,
-   "name": "ytnever",
+   "name": "zqnever",
    "desc": "back on deck, wet and wrapped in his arms, she points at the sea and yells never again, a fin goes by",
    "props": [
     [
@@ -194807,7 +194907,7 @@
    "horizon": "#cfeaff",
    "walls": false,
    "fore": false,
-   "name": "ytpool",
+   "name": "zqpool",
    "desc": "the boat becomes a superyacht: a navy and white hull appears and a glass pool with a waterfall lands on the roof",
    "props": [
     [
@@ -194903,7 +195003,7 @@
    "horizon": "#cfeaff",
    "walls": false,
    "fore": false,
-   "name": "ytbar",
+   "name": "zqbar",
    "desc": "in the rooftop pool: she floats with a drink at the swim-up bar, the bartender shakes a cocktail, he is in the hot tub",
    "props": [
     [
@@ -195040,7 +195140,7 @@
    "horizon": "#cfeaff",
    "walls": false,
    "fore": false,
-   "name": "ytsuper",
+   "name": "zqsuper",
    "desc": "the whole superyacht sails through the bay, the bathtub on the very top",
    "props": [
     [
@@ -195149,7 +195249,7 @@
    "horizon": "#cfeaff",
    "walls": false,
    "fore": false,
-   "name": "ytjet",
+   "name": "zqjet",
    "desc": "on the sun deck: he lies on a lounger with sunglasses, she says she also wants a jet ski",
    "props": [
     [
@@ -195270,7 +195370,7 @@
    "horizon": "#cfeaff",
    "walls": false,
    "fore": false,
-   "name": "ytgift",
+   "name": "zqgift",
    "desc": "he hands her a bathroom sink with a bow and a rubber duck, she looks at it",
    "props": [
     [
