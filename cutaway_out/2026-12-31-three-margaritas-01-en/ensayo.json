@@ -1,0 +1,110 @@
+{
+ "camera": {
+  "frames": 1467,
+  "still_pct": 4.9,
+  "longest_still_s": 1.93,
+  "longest_still_at": 1409,
+  "jumps": [],
+  "rolls": [],
+  "lens": [],
+  "median_px": 0.62
+ },
+ "bodies": [
+  {
+   "f": 120,
+   "who": "girlfriend#17",
+   "pose": "",
+   "part": "brazo",
+   "piece": "prop",
+   "cm": 5.8,
+   "n": 2,
+   "at": [
+    0.4101,
+    1.0344,
+    0.0457
+   ],
+   "shape": "Buffer",
+   "beat": 1,
+   "worst": 138
+  }
+ ],
+ "faces": [
+  [
+   254,
+   38,
+   "nia#19",
+   "cortada"
+  ],
+  [
+   816,
+   13,
+   "girlfriend#9",
+   "cortada"
+  ]
+ ],
+ "pops": [],
+ "unseen": [],
+ "texts": [],
+ "veils": [],
+ "arms": [
+  [
+   969,
+   6,
+   "girlfriend",
+   "derecho",
+   "tronco",
+   5.9
+  ],
+  [
+   978,
+   3,
+   "girlfriend",
+   "derecho",
+   "otro",
+   5.2
+  ]
+ ],
+ "held": [],
+ "sunk": [],
+ "loose": {
+  "air": [
+   [
+    924,
+    "girlfriend",
+    "sit",
+    0.732
+   ],
+   [
+    972,
+    "girlfriend",
+    "sit",
+    0.616
+   ],
+   [
+    1008,
+    "girlfriend",
+    "point",
+    0.608
+   ]
+  ],
+  "hold": [],
+  "flick": [
+   [
+    77,
+    "coat_rack",
+    "coat_rack",
+    1
+   ]
+  ]
+ },
+ "warnings": [
+  "ensayo: brazo de girlfriend#17 dentro de prop (6 cm) en 4.0 s «And now»",
+  "ensayo: a girlfriend se le mete el brazo derecho en el cuerpo (6 cm) en 32.3 s «Nineteen»",
+  "ensayo: a girlfriend se le mete el brazo derecho en el cuerpo del de al lado (5 cm) en 32.6 s «Nineteen»",
+  "ensayo: girlfriend flota a 73 cm del suelo en 30.8 s «So you»",
+  "ensayo: girlfriend flota a 62 cm del suelo en 32.4 s «Nineteen»",
+  "ensayo: girlfriend flota a 61 cm del suelo en 33.6 s «She's giving»",
+  "ensayo: nia#19, con la cara cortada 1.3 s desde 8.5 s «She comes»",
+  "ensayo: girlfriend#9, con la cara cortada 0.4 s desde 27.2 s «She tells»"
+ ]
+}
