@@ -1,0 +1,67 @@
+{
+ "camera": {
+  "frames": 1707,
+  "still_pct": 6.6,
+  "longest_still_s": 1.37,
+  "longest_still_at": 1666,
+  "jumps": [],
+  "rolls": [],
+  "lens": [],
+  "median_px": 0.62
+ },
+ "bodies": [],
+ "faces": [
+  [
+   34,
+   10,
+   "prima#19",
+   "cortada"
+  ],
+  [
+   907,
+   33,
+   "primo#12",
+   "cortada"
+  ]
+ ],
+ "pops": [],
+ "unseen": [],
+ "texts": [],
+ "veils": [],
+ "arms": [
+  [
+   1293,
+   1,
+   "tio",
+   "derecho",
+   "otro",
+   5.8
+  ],
+  [
+   1293,
+   1,
+   "tio",
+   "derecho",
+   "tronco",
+   3.8
+  ]
+ ],
+ "held": [],
+ "sunk": [],
+ "loose": {
+  "air": [],
+  "hold": [],
+  "flick": [
+   [
+    1457,
+    "car_face",
+    "car_face",
+    1
+   ]
+  ]
+ },
+ "warnings": [
+  "ensayo: prima#19, con la cara cortada 0.3 s desde 1.1 s «You're the»",
+  "ensayo: primo#12, con la cara cortada 1.1 s desde 30.2 s «And the mariachi»"
+ ]
+}
