@@ -1,18 +1,20 @@
 {
  "date": "2026-12-30",
- "launched": null,
+ "launched": "2026-12-30T08:04:13+00:00",
  "items": [
   {
    "episode": "episodes/2026-12-30-her-friends-01-en.json",
    "slot": "18:00",
    "sha": "a85fb18e23a274a09bdfbae4cc0f69ddec78626d",
-   "key": "pruebas"
+   "key": "pruebas",
+   "veces": 1
   },
   {
    "episode": "episodes/2026-12-30-ex-liked-01-en.json",
    "slot": "00:00",
    "sha": "a85fb18e23a274a09bdfbae4cc0f69ddec78626d",
-   "key": ""
+   "key": "",
+   "veces": 1
   }
  ]
 }
