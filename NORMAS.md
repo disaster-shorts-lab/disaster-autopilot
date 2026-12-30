@@ -1153,7 +1153,7 @@ Antes de enseñar una vista previa, tira de 2–3 fotogramas por segundo de TODO
 - **Cómo funciona** (`engine/takes.py`): cada plano se dibuja una vez, sin pérdida, y queda guardado 30 días ya comprimido como va en el vídeo (una «toma»). Al rehacerlo, lo que no cambia se coge tal cual, idéntico fotograma a
   fotograma, y se une sin recomprimir. Si ha cambiado el guion de una escena, se dibuja esa. Si ha cambiado el motor, cada máquina mira en pequeño sus planos con el motor de entonces y con el de ahora y dibuja solo los que
   se ven distintos. Los sitios nuevos de otros vídeos en `kit_places.json` no cuentan.
-- **Cuánto tarda** (medido en GitHub con un vídeo de 34 s): cambiar cinco segundos, 8 min y medio; con el motor cambiado, 9; entero la primera vez, 13 y medio. Antes, siempre entero: de 25 a 40.
+- **Cuánto tarda** (medido en GitHub con un vídeo de 34 s): cambiar cinco segundos, 8 min y medio; con el motor cambiado, 9; entero la primera vez, 13 y medio (con 16 máquinas). Antes, siempre entero: ese mismo vídeo, 20 (con cinco), y los del día, más largos, de 25 a 40.
 - **Se ve mejor**: se dibuja a vez y media del tamaño y se reduce (las líneas salen lisas, no a escalones), una sola compresión en vez de dos (de 39,7 a 41,7 dB contra el dibujo) y los colores exactos.
 - **Cambiar una frase** (`engine/patch_voice.py`): el render guarda la voz terminada. Si cambian una o varias escenas (menos de la mitad del texto), se graban solo esas, a su mismo paso y volumen, y se encajan; lo demás es la misma grabación y sus planos se aprovechan.
   Una petición de voz en vez de rehacerlo todo con otra entonación.
