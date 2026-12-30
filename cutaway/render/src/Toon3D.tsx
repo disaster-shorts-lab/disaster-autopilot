@@ -1021,10 +1021,13 @@ function camera(k: Kit, name: string): Built {
   }
   // Nada atraviesa nada (Luis, 11-12-2026: «los coches se atraviesan entre sí»): piezas sólidas sin solaparse, también en movimiento.
   const VEG = new Set(["tree", "plant"]), JOIN = new Set(["fence"]);   // la vegetación se entrelaza; los tramos de valla se unen
+  // Un árbol no es una caja: al que pasa por debajo solo le estorba lo que baja hasta él (el tronco, las ramas de un pino) y las esquinas de la copa son aire (30-12-2026: el caimán «atravesaba» un árbol a un metro de la copa).
+  const LOW = new WeakMap<THREE.Object3D, THREE.Box3>(), lowOf = (o: THREE.Object3D) => { let b = LOW.get(o); if (!b) { b = new THREE.Box3(); o.traverse((q) => { if (!(q as THREE.Mesh).isMesh) return; const m = new THREE.Box3().setFromObject(q); if (!m.isEmpty() && m.min.y < 1.4) b!.union(m); }); LOW.set(o, b); } return b; };
+  const against = (x: { o: THREE.Object3D; b: THREE.Box3 }, y: { b: THREE.Box3 }) => { if (x.o.userData.kind !== "tree") return x.b; if (y.b.max.y < 1.6) return lowOf(x.o); const z = x.b.getSize(new THREE.Vector3()).multiplyScalar(-0.1); z.y = 0; return x.b.clone().expandByVector(z); };
   const clash = (bs: { o: THREE.Object3D; b: THREE.Box3 }[]) => {
     for (let i = 0; i < bs.length; i++) for (let j = i + 1; j < bs.length; j++) {
       const A = bs[i], B = bs[j], ka = A.o.userData.kind, kb = B.o.userData.kind; if ((VEG.has(ka) && VEG.has(kb)) || (ka === kb && JOIN.has(ka))) continue;
-      const I = A.b.clone().intersect(B.b); if (I.isEmpty()) continue; const s = I.getSize(new THREE.Vector3());
+      const I = against(A, B).clone().intersect(against(B, A)); if (I.isEmpty()) continue; const s = I.getSize(new THREE.Vector3());
       // también lo fino: una valla o un poste atravesado de lado a lado (la intersección cubre todo su grosor)
       const sa = A.b.getSize(new THREE.Vector3()), sb = B.b.getSize(new THREE.Vector3()), ax = (["x", "y", "z"] as const).reduce((m, k) => (s[k] < s[m] ? k : m), "x" as "x" | "y" | "z");
       const pierced = Math.min(s.x, s.y, s.z) > 0.02 && (s[ax] >= 0.8 * sa[ax] || s[ax] >= 0.8 * sb[ax]);
