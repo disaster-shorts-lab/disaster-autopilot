@@ -1,0 +1,139 @@
+{
+  "episode_id": "2026-12-30-ex-liked-01-en",
+  "title": "What If Your Ex Liked Your Photo From 2014?",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.994,
+  "duration_s": 55.8,
+  "scenes": [
+    {
+      "id": "s01",
+      "start_s": 0.0,
+      "seconds": 5.4
+    },
+    {
+      "id": "s02",
+      "start_s": 5.4,
+      "seconds": 5.37
+    },
+    {
+      "id": "s03",
+      "start_s": 10.77,
+      "seconds": 5.67
+    },
+    {
+      "id": "s04",
+      "start_s": 16.43,
+      "seconds": 3.53
+    },
+    {
+      "id": "s05",
+      "start_s": 19.97,
+      "seconds": 6.07
+    },
+    {
+      "id": "s06",
+      "start_s": 26.03,
+      "seconds": 5.57
+    },
+    {
+      "id": "s07",
+      "start_s": 31.6,
+      "seconds": 3.93
+    },
+    {
+      "id": "s08",
+      "start_s": 35.53,
+      "seconds": 4.9
+    },
+    {
+      "id": "s09",
+      "start_s": 40.43,
+      "seconds": 3.13
+    },
+    {
+      "id": "s10",
+      "start_s": 43.57,
+      "seconds": 4.07
+    },
+    {
+      "id": "s11",
+      "start_s": 47.63,
+      "seconds": 5.03
+    },
+    {
+      "id": "s12",
+      "start_s": 52.67,
+      "seconds": 3.13
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 2.28,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [
+      "movimiento: cortes secos = 15 (objetivo <= 12)",
+      "color: quemado % 31 (bien: 0–24) de 40.5 a 42.5 s",
+      "color: color 6 (bien: 12–99) de 43.5 a 45.5 s",
+      "color: sombras grises de 40.5 a 42.5 s",
+      "ensayo: sign flota a 142 cm del suelo en 29.2 s «There's string»",
+      "ensayo: cuadro y cuadro están en el mismo sitio y pueden parpadear en 45.7 s «How do»"
+    ],
+    "motion": {
+      "any_moving_pct": 94.9,
+      "local_moving_pct": 94.7,
+      "dead_pct": 5.1,
+      "longest_dead_s": 0.73,
+      "moving_area_pct": 15.8,
+      "composition_change_s": 1.33,
+      "hard_cuts": 15
+    },
+    "color": {
+      "claridad": 60.4,
+      "contraste": 24.2,
+      "negro %": 3.1,
+      "quemado %": 0.6,
+      "color": 28.0,
+      "sombra": 15.3
+    },
+    "duration_s": 55.8,
+    "lufs": -14.1,
+    "size_mb": 35.5,
+    "flashes": [
+      8.13,
+      8.17,
+      8.23,
+      8.37,
+      8.47,
+      8.5,
+      8.53,
+      8.63,
+      8.67,
+      8.7,
+      8.77,
+      8.8,
+      8.87,
+      8.93,
+      9.03,
+      9.07,
+      9.13,
+      9.2,
+      9.23,
+      23.43,
+      23.6
+    ],
+    "redrawn": []
+  },
+  "commit": "a85fb18e23a274a09bdfbae4cc0f69ddec78626d",
+  "audio_sync": {
+    "cuts": 11,
+    "on_beat_pct": 63.6,
+    "median_offset_ms": 55
+  }
+}

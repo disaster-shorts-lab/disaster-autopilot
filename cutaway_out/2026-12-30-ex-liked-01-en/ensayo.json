@@ -1,0 +1,44 @@
+{
+ "camera": {
+  "frames": 1674,
+  "still_pct": 0.7,
+  "longest_still_s": 0.2,
+  "longest_still_at": 1021,
+  "jumps": [],
+  "rolls": [],
+  "lens": [],
+  "median_px": 0.78
+ },
+ "bodies": [],
+ "faces": [],
+ "pops": [],
+ "unseen": [],
+ "texts": [],
+ "veils": [],
+ "arms": [],
+ "held": [],
+ "sunk": [],
+ "loose": {
+  "air": [
+   [
+    876,
+    "sign",
+    "thumbs_up",
+    1.425
+   ]
+  ],
+  "hold": [],
+  "flick": [
+   [
+    1370,
+    "cuadro",
+    "cuadro",
+    2
+   ]
+  ]
+ },
+ "warnings": [
+  "ensayo: sign flota a 142 cm del suelo en 29.2 s «There's string»",
+  "ensayo: cuadro y cuadro están en el mismo sitio y pueden parpadear en 45.7 s «How do»"
+ ]
+}
