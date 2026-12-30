@@ -58,6 +58,7 @@ import * as PM28 from "./Pieces28";
 import * as PM29 from "./Pieces29";
 import * as PCT from "./PiecesCourt";
 import * as PYT from "./PiecesYacht";
+import * as PPL from "./PiecesPal";
 import * as PM30 from "./Pieces30";
 import * as PM31 from "./Pieces31";
 import * as PM32 from "./Pieces32";
@@ -2205,6 +2206,16 @@ export const PROPS: Record<string, PropFn> = {
   walk_dog(A, k, x, z, ry, o) { PM28.walkDog(k, own(k, x, z, ry, o), o); void A; },
   yt_shark(A, k, x, z, ry, o) { PYT.ytShark(k, own(k, x, z, ry, o), o); void A; },
   yt_pooltop(A, k, x, z, ry, o) { PYT.ytPooltop(k, own(k, x, z, ry, o), o); void A; },
+  pal_horse(A, k, x, z, ry, o) { PPL.palHorse(k, own(k, x, z, ry, o), o); void A; },
+  shop_street(A, k, x, z, ry, o) { PPL.shopStreet(k, own(k, x, z, ry, o), o); void A; },
+  wire_cart(A, k, x, z, ry, o) { PPL.wireCart(k, own(k, x, z, ry, o), o); void A; },
+  kebab_front(A, k, x, z, ry, o) { PPL.kebabFront(k, own(k, x, z, ry, o), o); void A; },
+  kebab_inside(A, k, x, z, ry, o) { PPL.kebabInside(k, own(k, x, z, ry, o), o); void A; },
+  red_leash(A, k, x, z, ry, o) { PPL.redLeash(k, own(k, x, z, ry, o), o); void A; },
+  radar_box(A, k, x, z, ry, o) { PPL.radarBox(k, own(k, x, z, ry, o), o); void A; },
+  pilot_deck(A, k, x, z, ry, o) { PPL.pilotDeck(k, own(k, x, z, ry, o), o); void A; },
+  parked_jet(A, k, x, z, ry, o) { PPL.parkedJet(k, own(k, x, z, ry, o), o); void A; },
+  sick_bucket(A, k, x, z, ry, o) { PPL.sickBucket(k, own(k, x, z, ry, o), o); void A; },
   yt_wave(A, k, x, z, ry, o) { PYT.ytWave(k, own(k, x, z, ry, o), o); void A; },
   tub_yacht(A, k, x, z, ry, o) { PYT.tubYacht(k, own(k, x, z, ry, o), o); void A; },
   yacht_bay(A, k, x, z, ry, o) { PYT.yachtBay(k, own(k, x, z, ry, o), o); void A; },

@@ -195482,6 +195482,2934 @@
      }
     ]
    ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#4a4e5a",
+   "floor": "#4a4e5a",
+   "sky": [
+    "#1a2450",
+    "#4a4a80"
+   ],
+   "horizon": "#4a4a80",
+   "walls": false,
+   "fore": false,
+   "name": "zpdrunk",
+   "desc": "a city street at night: he can barely stand, his best friend hangs from his shoulder singing",
+   "props": [
+    [
+     "shop_street",
+     0,
+     0,
+     0,
+     {
+      "night": true,
+      "i": 0
+     }
+    ],
+    [
+     "actor",
+     -0.42,
+     0.0,
+     0.15,
+     {
+      "who": "hero",
+      "keep": true,
+      "state": "drunk",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sneak",
+        "mood": "confused"
+       },
+       {
+        "t": "m0",
+        "pose": "point",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.45,
+     0.0,
+     -0.2,
+     {
+      "who": "gary",
+      "keep": true,
+      "state": "drunk",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "dance",
+        "mood": "happy",
+        "prop": "none"
+       },
+       {
+        "t": "m0+.2",
+        "pose": "fall",
+        "mood": "happy",
+        "prop": "none"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 6.6,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.9
+        }
+       ]
+      ],
+      "depth": 90
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#4a4e5a",
+   "floor": "#4a4e5a",
+   "sky": [
+    "#1a2450",
+    "#4a4a80"
+   ],
+   "horizon": "#4a4a80",
+   "walls": false,
+   "fore": false,
+   "name": "zplive",
+   "desc": "his best friend lies on the sidewalk, very comfortable: this is my house now",
+   "props": [
+    [
+     "shop_street",
+     0,
+     0,
+     1.5708,
+     {
+      "night": true,
+      "i": 1
+     }
+    ],
+    [
+     "actor",
+     0,
+     0.1,
+     0,
+     {
+      "who": "gary",
+      "keep": true,
+      "state": "drunk",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "lie",
+        "mood": "love",
+        "voice": "secondary",
+        "prop": "none"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.75,
+     1.1,
+     2.0,
+     {
+      "who": "hero",
+      "keep": true,
+      "state": "drunk",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "facepalm",
+        "mood": "sad"
+       },
+       {
+        "t": "m0",
+        "pose": "shrug",
+        "mood": "confused"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.2,
+     1.5708,
+     {
+      "focus": true,
+      "y": 1.0,
+      "pitch": 0.12,
+      "d": 6.4,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.6
+        }
+       ]
+      ],
+      "depth": 90
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#4a4e5a",
+   "floor": "#4a4e5a",
+   "sky": [
+    "#1a2450",
+    "#4a4a80"
+   ],
+   "horizon": "#4a4a80",
+   "walls": false,
+   "fore": false,
+   "name": "zplift",
+   "desc": "he pulls his friend by the feet, he does not move one inch",
+   "props": [
+    [
+     "shop_street",
+     0,
+     0,
+     1.5708,
+     {
+      "night": true,
+      "i": 1
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.35,
+     0,
+     {
+      "who": "gary",
+      "keep": true,
+      "state": "drunk",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "lie",
+        "mood": "bored",
+        "prop": "none"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.05,
+     1.25,
+     3.0,
+     {
+      "who": "hero",
+      "keep": true,
+      "state": "drunk",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "pull",
+        "mood": "angry"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0.1,
+     1.5708,
+     {
+      "focus": true,
+      "y": 1.0,
+      "pitch": 0.12,
+      "d": 6.2,
+      "to": {
+       "d": 5.4
+      },
+      "T": 1.6,
+      "lin": true,
+      "depth": 90
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#4a4e5a",
+   "floor": "#4a4e5a",
+   "sky": [
+    "#1a2450",
+    "#4a4a80"
+   ],
+   "horizon": "#4a4a80",
+   "walls": false,
+   "fore": false,
+   "name": "zpcart",
+   "desc": "he pushes his friend sitting in a shopping cart, his friend waves like a king with a crown",
+   "props": [
+    [
+     "shop_street",
+     0,
+     0,
+     0,
+     {
+      "night": true,
+      "i": 2
+     }
+    ],
+    [
+     "wire_cart",
+     0.45,
+     0.7,
+     0.35,
+     {}
+    ],
+    [
+     "actor",
+     0.45,
+     0.62,
+     0.35,
+     {
+      "who": "gary",
+      "keep": true,
+      "y": 0.42,
+      "legs": false,
+      "hat": "crown",
+      "state": "drunk",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "confused",
+        "prop": "none"
+       },
+       {
+        "t": "m0",
+        "pose": "cheer",
+        "mood": "smug",
+        "seat": true,
+        "prop": "none"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.55,
+     0.1,
+     0.4,
+     {
+      "who": "hero",
+      "keep": true,
+      "state": "drunk",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "give",
+        "mood": "smug"
+       },
+       {
+        "t": "m0",
+        "pose": "bow",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.05,
+     0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.2,
+      "pitch": 0.04,
+      "d": 5.8,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.2
+        }
+       ]
+      ],
+      "depth": 90
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#4a4e5a",
+   "floor": "#4a4e5a",
+   "sky": [
+    "#1a2450",
+    "#4a4a80"
+   ],
+   "horizon": "#4a4a80",
+   "walls": false,
+   "fore": false,
+   "name": "zpshoe",
+   "desc": "he kneels to tie his shoe, behind him the cart with his friend starts to roll away",
+   "props": [
+    [
+     "shop_street",
+     0,
+     0,
+     0,
+     {
+      "night": true,
+      "i": 3
+     }
+    ],
+    [
+     "wire_cart",
+     0.75,
+     -0.4,
+     0.9,
+     {
+      "go": [
+       2.6,
+       0,
+       0,
+       1.5,
+       "m0"
+      ],
+      "roll": [
+       [
+        "m0",
+        0
+       ],
+       [
+        "m0+.3",
+        1
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.75,
+     -0.45,
+     0.9,
+     {
+      "who": "gary",
+      "keep": true,
+      "y": 0.42,
+      "legs": false,
+      "hat": "crown",
+      "state": "drunk",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "happy",
+        "prop": "none"
+       },
+       {
+        "t": "m0",
+        "pose": "wave",
+        "mood": "happy",
+        "to": [
+         3.35,
+         -0.45
+        ],
+        "T": 1.5,
+        "seat": true,
+        "prop": "none"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.5,
+     0.45,
+     0.35,
+     {
+      "who": "hero",
+      "keep": true,
+      "state": "drunk",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "kneel",
+        "mood": "happy"
+       },
+       {
+        "t": "m0+.5",
+        "pose": "scream",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.15,
+      "pitch": 0.04,
+      "d": 5.8,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.2
+        }
+       ]
+      ],
+      "depth": 90
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#4a4e5a",
+   "floor": "#4a4e5a",
+   "sky": [
+    "#1a2450",
+    "#4a4a80"
+   ],
+   "horizon": "#4a4a80",
+   "walls": false,
+   "fore": false,
+   "name": "zphill",
+   "desc": "the street is a hill: the cart flies down at full speed, sparks from the wheels, his hands up, a police car behind",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "town",
+      "dir": "front",
+      "v": 17,
+      "bare": 1
+     }
+    ],
+    [
+     "wire_cart",
+     0,
+     0.3,
+     0,
+     {
+      "roll": 1
+     }
+    ],
+    [
+     "actor",
+     0,
+     0.22,
+     0,
+     {
+      "who": "gary",
+      "keep": true,
+      "y": 0.42,
+      "legs": false,
+      "hat": "crown",
+      "state": "drunk",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy",
+        "seat": true,
+        "prop": "none"
+       }
+      ]
+     }
+    ],
+    [
+     "police_car",
+     -1.9,
+     -3.2,
+     0,
+     {
+      "go": [
+       0,
+       0,
+       -9,
+       2.2,
+       "m0"
+      ]
+     }
+    ],
+    [
+     "actor",
+     1.2,
+     -7,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "state": "drunk",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "scared"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.25,
+      "pitch": 0.1,
+      "d": 6.0,
+      "to": {
+       "d": 5.2
+      },
+      "T": 2.0,
+      "lin": true,
+      "depth": 90
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#4a4e5a",
+   "floor": "#4a4e5a",
+   "sky": [
+    "#1a2450",
+    "#4a4a80"
+   ],
+   "horizon": "#4a4a80",
+   "walls": false,
+   "fore": false,
+   "name": "zpradar",
+   "desc": "he smiles for the speed camera: a yellow box flashes, sixty miles per hour",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "town",
+      "dir": "front",
+      "v": 15,
+      "bare": 1
+     }
+    ],
+    [
+     "radar_box",
+     0.68,
+     -0.4,
+     -0.2,
+     {
+      "at": 0.45
+     }
+    ],
+    [
+     "wire_cart",
+     -0.45,
+     0.3,
+     0.2,
+     {
+      "roll": 1
+     }
+    ],
+    [
+     "actor",
+     -0.45,
+     0.22,
+     0.2,
+     {
+      "who": "gary",
+      "keep": true,
+      "y": 0.42,
+      "legs": false,
+      "hat": "crown",
+      "state": "drunk",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "thumbs_up",
+        "mood": "happy",
+        "seat": true,
+        "prop": "none"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.55,
+      "pitch": 0.05,
+      "d": 5.8,
+      "to": {
+       "d": 5.0
+      },
+      "T": 1.4,
+      "lin": true,
+      "depth": 90
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#b8aea0",
+   "floor": "#b8aea0",
+   "sky": [
+    "#1a2450",
+    "#4a4a80"
+   ],
+   "horizon": "#4a4a80",
+   "walls": false,
+   "fore": false,
+   "name": "zpshop",
+   "desc": "the empty cart in front of a kebab shop with lights, he runs in out of breath",
+   "props": [
+    [
+     "kebab_front",
+     0,
+     -1.6,
+     0,
+     {}
+    ],
+    [
+     "wire_cart",
+     1.0,
+     -0.2,
+     -0.5,
+     {}
+    ],
+    [
+     "actor",
+     -1.6,
+     0.2,
+     0.9,
+     {
+      "who": "hero",
+      "keep": true,
+      "state": "drunk",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "scared",
+        "to": [
+         -0.35,
+         0.2
+        ],
+        "T": 0.9
+       },
+       {
+        "t": 1.0,
+        "pose": "recoil",
+        "mood": "confused"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.6,
+     0,
+     {
+      "focus": true,
+      "y": 1.75,
+      "pitch": 0.04,
+      "d": 9.6,
+      "to": {
+       "d": 8.6
+      },
+      "T": 1.6,
+      "lin": true,
+      "depth": 90
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "windows": false,
+   "walls": false,
+   "wall": "#f4f4ee",
+   "floor": "#d6483a",
+   "name": "zpwork",
+   "desc": "inside the kebab shop: his friend is behind the counter with a paper hat giving kebabs to everybody",
+   "props": [
+    [
+     "kebab_inside",
+     0,
+     -0.6,
+     0,
+     {
+      "gapx": 0
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.95,
+     0,
+     {
+      "who": "gary",
+      "keep": true,
+      "hat": "chef",
+      "y": 0.4,
+      "state": "drunk",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy",
+        "prop": "none"
+       },
+       {
+        "t": "m0",
+        "pose": "give",
+        "mood": "love",
+        "prop": "taco"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.5,
+     0,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.04,
+      "d": 5.2,
+      "to": {
+       "d": 4.6
+      },
+      "T": 1.6,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "windows": false,
+   "walls": false,
+   "wall": "#f4f4ee",
+   "floor": "#d6483a",
+   "name": "zphug",
+   "desc": "he hugs a customer very tight and says I love you, the line of people waits for a hug",
+   "props": [
+    [
+     "kebab_inside",
+     0,
+     -1.2,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.28,
+     0.1,
+     0.7,
+     {
+      "who": "gary",
+      "keep": true,
+      "hat": "chef",
+      "state": "drunk",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hug",
+        "mood": "love",
+        "voice": "secondary",
+        "prop": "none"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.42,
+     0.1,
+     -0.8,
+     {
+      "who": "otis",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     1.35,
+     -0.15,
+     -0.6,
+     {
+      "who": "bernice",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "clap",
+        "mood": "love"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.1,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 4.8,
+      "to": {
+       "d": 4.2
+      },
+      "T": 1.6,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "windows": false,
+   "walls": false,
+   "wall": "#f4f4ee",
+   "floor": "#d6483a",
+   "name": "zppay",
+   "desc": "at the counter: the cash register says two hundred kebabs, he hands over all his cash",
+   "props": [
+    [
+     "kebab_inside",
+     0,
+     -0.9,
+     0,
+     {
+      "bill": true,
+      "bx": 0.75,
+      "rolls": 9
+     }
+    ],
+    [
+     "actor",
+     -0.55,
+     0.15,
+     0.6,
+     {
+      "who": "hero",
+      "keep": true,
+      "state": "drunk",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "recoil",
+        "mood": "shock"
+       },
+       {
+        "t": 0.8,
+        "pose": "give",
+        "mood": "cry",
+        "prop": "cash"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 4.9,
+      "to": {
+       "d": 4.2
+      },
+      "T": 1.6,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#4a4e5a",
+   "floor": "#4a4e5a",
+   "sky": [
+    "#1a2450",
+    "#4a4a80"
+   ],
+   "horizon": "#4a4a80",
+   "walls": false,
+   "fore": false,
+   "name": "zphorse",
+   "desc": "through the street at night: his friend gallops past on a police horse, a cop runs behind",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "town",
+      "dir": "side",
+      "v": 6
+     }
+    ],
+    [
+     "pal_horse",
+     -0.3,
+     0,
+     1.2,
+     {}
+    ],
+    [
+     "actor",
+     -0.35,
+     0,
+     1.0,
+     {
+      "who": "gary",
+      "keep": true,
+      "y": 1.12,
+      "state": "drunk",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy",
+        "seat": true,
+        "prop": "none"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -1.7,
+     0.9,
+     1.2,
+     {
+      "who": "cop",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "angry"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     -0.2,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.6,
+      "pitch": 0.04,
+      "d": 7.8,
+      "to": {
+       "d": 7.2
+      },
+      "T": 1.5,
+      "lin": true,
+      "depth": 90
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#4a4e5a",
+   "floor": "#4a4e5a",
+   "sky": [
+    "#1a2450",
+    "#4a4a80"
+   ],
+   "horizon": "#4a4a80",
+   "walls": false,
+   "fore": false,
+   "name": "zpleash",
+   "desc": "he asks a big dog for its leash, the dog looks at him, the owner is confused",
+   "props": [
+    [
+     "shop_street",
+     0,
+     0,
+     0,
+     {
+      "night": true,
+      "i": 3
+     }
+    ],
+    [
+     "big_dog",
+     0.45,
+     0.25,
+     -0.4,
+     {}
+    ],
+    [
+     "red_leash",
+     0,
+     0,
+     0,
+     {
+      "a": [
+       -0.35,
+       1.05,
+       0.4
+      ],
+      "b": [
+       0.35,
+       0.75,
+       0.45
+      ],
+      "slack": 0.25
+     }
+    ],
+    [
+     "actor",
+     1.25,
+     -0.3,
+     -0.4,
+     {
+      "who": "grandma",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "confused"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.7,
+     0.15,
+     0.6,
+     {
+      "who": "hero",
+      "keep": true,
+      "state": "drunk",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "plead",
+        "mood": "happy"
+       },
+       {
+        "t": "m0",
+        "pose": "grab",
+        "mood": "smug"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.2,
+      "pitch": 0.04,
+      "d": 5.8,
+      "to": {
+       "d": 5.2
+      },
+      "T": 1.6,
+      "lin": true,
+      "depth": 90
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#4a4e5a",
+   "floor": "#4a4e5a",
+   "sky": [
+    "#1a2450",
+    "#4a4a80"
+   ],
+   "horizon": "#4a4a80",
+   "walls": false,
+   "fore": false,
+   "name": "zpbeach",
+   "desc": "his friend on a red leash with sunglasses says let's go to the beach, he holds the other end proud",
+   "props": [
+    [
+     "shop_street",
+     0,
+     0,
+     0,
+     {
+      "night": true,
+      "i": 4
+     }
+    ],
+    [
+     "red_leash",
+     0,
+     0,
+     0,
+     {
+      "a": [
+       -0.5,
+       1.0,
+       0.3
+      ],
+      "b": [
+       0.42,
+       1.12,
+       0.25
+      ],
+      "slack": [
+       [
+        "m0",
+        0.35
+       ],
+       [
+        "m0+.3",
+        0.05
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.75,
+     0,
+     0.4,
+     {
+      "who": "hero",
+      "keep": true,
+      "state": "drunk",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "thumbs_up",
+        "mood": "smug"
+       },
+       {
+        "t": "m0+.1",
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.6,
+     0.05,
+     -0.1,
+     {
+      "who": "gary",
+      "keep": true,
+      "hat": "sunglasses",
+      "state": "drunk",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "love",
+        "voice": "secondary",
+        "prop": "none"
+       },
+       {
+        "t": "m0",
+        "pose": "run",
+        "mood": "happy",
+        "to": [
+         2.8,
+         0.05
+        ],
+        "T": 0.7,
+        "prop": "none"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.04,
+      "d": 5.6,
+      "to": {
+       "d": 5.0
+      },
+      "T": 1.8,
+      "lin": true,
+      "depth": 90
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#4a4e5a",
+   "floor": "#4a4e5a",
+   "sky": [
+    "#1a2450",
+    "#4a4a80"
+   ],
+   "horizon": "#4a4a80",
+   "walls": false,
+   "fore": false,
+   "name": "zprun",
+   "desc": "his friend runs, the leash goes tight and he flies behind him off his feet",
+   "props": [
+    [
+     "shop_street",
+     0,
+     0,
+     0,
+     {
+      "night": true,
+      "i": 4
+     }
+    ],
+    [
+     "red_leash",
+     0,
+     0,
+     0,
+     {
+      "a": [
+       [
+        0,
+        [
+         -0.5,
+         1.0,
+         0.3
+        ]
+       ],
+       [
+        0.5,
+        [
+         -0.2,
+         0.8,
+         0.35
+        ]
+       ]
+      ],
+      "b": [
+       [
+        0,
+        [
+         0.5,
+         1.12,
+         0.25
+        ]
+       ],
+       [
+        0.6,
+        [
+         1.1,
+         1.12,
+         0.25
+        ]
+       ]
+      ],
+      "slack": [
+       [
+        0,
+        0.3
+       ],
+       [
+        0.25,
+        0.02
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.6,
+     0.05,
+     1.1,
+     {
+      "who": "gary",
+      "keep": true,
+      "hat": "sunglasses",
+      "state": "drunk",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "happy",
+        "to": [
+         1.35,
+         0.05
+        ],
+        "T": 0.7,
+        "prop": "none"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -1.2,
+     0.2,
+     1.35,
+     {
+      "who": "hero",
+      "keep": true,
+      "rx": 1.05,
+      "y": 0.3,
+      "state": "drunk",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hang",
+        "mood": "shock",
+        "to": [
+         -0.85,
+         0.2
+        ],
+        "T": 0.8
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.1,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.2,
+      "pitch": 0.04,
+      "d": 6.2,
+      "to": {
+       "d": 5.8
+      },
+      "T": 1.0,
+      "lin": true,
+      "depth": 90
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc95a",
+   "floor": "#7cc95a",
+   "sky": [
+    "#ff9a7a",
+    "#ffd9b8"
+   ],
+   "horizon": "#ffd9b8",
+   "walls": false,
+   "fore": false,
+   "name": "zppark",
+   "desc": "in the park: his friend runs, the tight leash drags him through the grass on his belly",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "field",
+      "dir": "side",
+      "v": 7
+     }
+    ],
+    [
+     "red_leash",
+     0,
+     0,
+     0,
+     {
+      "a": [
+       -0.1,
+       0.62,
+       0.35
+      ],
+      "b": [
+       0.75,
+       1.1,
+       0.2
+      ],
+      "slack": 0.02
+     }
+    ],
+    [
+     "actor",
+     0.85,
+     0.1,
+     1.1,
+     {
+      "who": "gary",
+      "keep": true,
+      "hat": "sunglasses",
+      "state": "drunk",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "happy",
+        "prop": "none"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -1.35,
+     0.35,
+     1.35,
+     {
+      "who": "hero",
+      "keep": true,
+      "rx": 1.25,
+      "y": 0.25,
+      "state": "drunk",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hang",
+        "mood": "scared"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     -0.1,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.15,
+      "pitch": 0.04,
+      "d": 7.4,
+      "to": {
+       "d": 6.9
+      },
+      "T": 1.2,
+      "lin": true,
+      "depth": 90
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc95a",
+   "floor": "#7cc95a",
+   "sky": [
+    "#ff9a7a",
+    "#ffd9b8"
+   ],
+   "horizon": "#ffd9b8",
+   "walls": false,
+   "fore": false,
+   "name": "zpwed",
+   "desc": "a wedding: his friend runs through the arch, he flies behind on the leash with cake on his face, the bride screams",
+   "props": [
+    [
+     "wedding_arch",
+     0,
+     -1.4,
+     0,
+     {}
+    ],
+    [
+     "plant",
+     1.7,
+     -1.6,
+     0,
+     {}
+    ],
+    [
+     "red_leash",
+     0,
+     0,
+     0,
+     {
+      "a": [
+       -0.45,
+       0.8,
+       0.55
+      ],
+      "b": [
+       0.75,
+       1.1,
+       0.5
+      ],
+      "slack": 0.02
+     }
+    ],
+    [
+     "actor",
+     -0.45,
+     -1.0,
+     0.2,
+     {
+      "who": "sister",
+      "keep": true,
+      "dress": {
+       "top": "#ffffff",
+       "bottom": "#ffffff"
+      },
+      "seq": [
+       {
+        "t": 0,
+        "pose": "scream",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.45,
+     -1.0,
+     -0.2,
+     {
+      "who": "dad",
+      "keep": true,
+      "dress": {
+       "hood": "#1d2438"
+      },
+      "seq": [
+       {
+        "t": 0,
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.95,
+     0.4,
+     1.1,
+     {
+      "who": "gary",
+      "keep": true,
+      "hat": "sunglasses",
+      "state": "drunk",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "happy",
+        "to": [
+         1.7,
+         0.4
+        ],
+        "T": 1.3,
+        "prop": "none"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -1.9,
+     0.6,
+     1.35,
+     {
+      "who": "hero",
+      "keep": true,
+      "rx": 1.25,
+      "y": 0.35,
+      "state": "drunk",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hang",
+        "mood": "scared",
+        "to": [
+         -1.3,
+         0.6
+        ],
+        "T": 1.3
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.04,
+      "d": 6.6,
+      "to": {
+       "d": 6.1
+      },
+      "T": 1.2,
+      "lin": true,
+      "depth": 90
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "windows": false,
+   "walls": false,
+   "wall": "#c4d6e6",
+   "floor": "#9aa6b4",
+   "name": "zpsec",
+   "desc": "airport security: he comes out of the x-ray machine on the belt, tied to the leash, the guard waves him through",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "hang",
+        0,
+        3.62,
+        1.9,
+        0.72,
+        0,
+        {
+         "t": "SECURITY"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "xray_lane",
+     0,
+     -0.45,
+     0,
+     {
+      "run": true,
+      "tunnel": true,
+      "tx": 0.58,
+      "alarm": true
+     }
+    ],
+    [
+     "red_leash",
+     0,
+     0,
+     0,
+     {
+      "a": [
+       -0.1,
+       1.2,
+       -0.1
+      ],
+      "b": [
+       -1.7,
+       1.2,
+       0.2
+      ],
+      "slack": 0.05
+     }
+    ],
+    [
+     "actor",
+     1.3,
+     -0.35,
+     -1.35,
+     {
+      "who": "hero",
+      "keep": true,
+      "rx": 1.3,
+      "y": 0.95,
+      "state": "drunk",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hang",
+        "mood": "scared",
+        "to": [
+         0.7,
+         -0.35
+        ],
+        "T": 1.3
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     1.0,
+     -1.3,
+     -0.3,
+     {
+      "who": "cop",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.4,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 6.2,
+      "to": {
+       "d": 5.6
+      },
+      "T": 1.4,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "windows": false,
+   "walls": false,
+   "wall": "#e9edf2",
+   "floor": "#5a6a8a",
+   "name": "zpplane",
+   "desc": "inside the plane: he sits between two passengers and closes his eyes, finally",
+   "props": [
+    [
+     "seat_row",
+     0,
+     0,
+     0,
+     {
+      "row": 14
+     }
+    ],
+    [
+     "actor",
+     0,
+     0,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "y": -0.02,
+      "state": "drunk",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "sad"
+       },
+       {
+        "t": "m0",
+        "pose": "sit",
+        "mood": "bored"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.82,
+     0,
+     0.1,
+     {
+      "who": "grandma",
+      "keep": true,
+      "y": -0.02,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.82,
+     0,
+     -0.1,
+     {
+      "who": "marcus",
+      "keep": true,
+      "y": -0.02,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "neutral"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.04,
+      "d": 5.2,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "windows": false,
+   "walls": false,
+   "wall": "#dfe5ec",
+   "floor": "#5a6a8a",
+   "name": "zpcapt",
+   "desc": "the cockpit: his friend flies the plane with a captain hat and sunglasses and talks on the radio",
+   "props": [
+    [
+     "pilot_deck",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.1,
+     -0.25,
+     0,
+     {
+      "who": "gary",
+      "keep": true,
+      "y": 0.42,
+      "legs": false,
+      "hat": "captain",
+      "state": "drunk",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "wave",
+        "mood": "love",
+        "voice": "secondary",
+        "seat": true,
+        "prop": "none"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 4.6,
+      "to": {
+       "d": 3.9
+      },
+      "T": 1.8,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "windows": false,
+   "walls": false,
+   "wall": "#e9edf2",
+   "floor": "#5a6a8a",
+   "name": "zpwake",
+   "desc": "the plane seats: he wakes up and screams, the passengers look at each other",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "clock",
+        0,
+        6,
+        0.1,
+        0.1
+       ]
+      ]
+     }
+    ],
+    [
+     "seat_row",
+     0,
+     0,
+     0,
+     {
+      "row": 14
+     }
+    ],
+    [
+     "actor",
+     0,
+     0,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "y": -0.02,
+      "state": "drunk",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "shock"
+       },
+       {
+        "t": "m0-.1",
+        "pose": "scream",
+        "mood": "scared",
+        "seat": true
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.82,
+     0,
+     0.3,
+     {
+      "who": "grandma",
+      "keep": true,
+      "y": -0.02,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "scared"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.82,
+     0,
+     -0.3,
+     {
+      "who": "marcus",
+      "keep": true,
+      "y": -0.02,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 4.0,
+      "to": {
+       "d": 3.1
+      },
+      "T": 1.2,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "windows": false,
+   "walls": false,
+   "wall": "#dfe5ec",
+   "floor": "#5a6a8a",
+   "name": "zpmap",
+   "desc": "the cockpit: his friend looks at a beach map upside down and scratches his head",
+   "props": [
+    [
+     "pilot_deck",
+     0,
+     0,
+     0,
+     {
+      "map": true
+     }
+    ],
+    [
+     "actor",
+     -0.1,
+     -0.25,
+     0.2,
+     {
+      "who": "gary",
+      "keep": true,
+      "y": 0.42,
+      "legs": false,
+      "hat": "captain",
+      "state": "drunk",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "think",
+        "mood": "confused",
+        "seat": true,
+        "prop": "none"
+       },
+       {
+        "t": "m0",
+        "pose": "point",
+        "mood": "happy",
+        "seat": true,
+        "prop": "none"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.25,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 4.6,
+      "to": {
+       "d": 4.1
+      },
+      "T": 1.8,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#4a4e5a",
+   "floor": "#4a4e5a",
+   "sky": [
+    "#ff9a7a",
+    "#ffd9b8"
+   ],
+   "horizon": "#ffd9b8",
+   "walls": false,
+   "fore": false,
+   "name": "zpland",
+   "desc": "his own street at dawn: a huge jet comes down from the sky and stops exactly between two parked cars, the neighbors watch",
+   "props": [
+    [
+     "shop_street",
+     0,
+     -14,
+     0,
+     {
+      "shops": [
+       "DELI",
+       "HOMES",
+       "HOMES",
+       "BOOKS",
+       "PIZZA"
+      ]
+     }
+    ],
+    [
+     "parked_jet",
+     0,
+     -3,
+     0,
+     {
+      "land": [
+       [
+        0.1,
+        0
+       ],
+       [
+        "m0",
+        1
+       ]
+      ]
+     }
+    ],
+    [
+     "car",
+     -4.0,
+     -3.2,
+     0,
+     {
+      "c": "#d6303a"
+     }
+    ],
+    [
+     "car",
+     4.0,
+     -3.2,
+     0,
+     {
+      "c": "#3f7ad0"
+     }
+    ],
+    [
+     "actor",
+     -1.5,
+     2.6,
+     2.8,
+     {
+      "who": "grandma",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "shock"
+       },
+       {
+        "t": "m1",
+        "pose": "clap",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     1.5,
+     2.6,
+     -2.8,
+     {
+      "who": "otis",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "recoil",
+        "mood": "shock"
+       },
+       {
+        "t": "m1",
+        "pose": "thumbs_up",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -3,
+     0,
+     {
+      "focus": true,
+      "y": 2.6,
+      "pitch": 0.06,
+      "d": 15,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 14
+        }
+       ],
+       [
+        "m1",
+        {
+         "d": 13
+        }
+       ]
+      ],
+      "depth": 110
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "windows": false,
+   "walls": false,
+   "wall": "#c8d8b8",
+   "floor": "#b8854a",
+   "name": "zpbed",
+   "desc": "the bedroom: he throws his friend in bed, a bucket next to it, then he falls on the floor",
+   "props": [
+    [
+     "bed_front",
+     0.3,
+     -1.3,
+     0,
+     {
+      "c": "#c0483a",
+      "w": 1.8,
+      "cast": [
+       [
+        "gary",
+        0,
+        "stretch",
+        "bored"
+       ]
+      ],
+      "sy": 0.12
+     }
+    ],
+    [
+     "sick_bucket",
+     0.95,
+     0.35,
+     0,
+     {}
+    ],
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "poster",
+        -1.2,
+        2.7,
+        0.7,
+        0.9,
+        0,
+        {
+         "t": "BEACH",
+         "head": "#f08a2a"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.75,
+     0.35,
+     0.5,
+     {
+      "who": "hero",
+      "keep": true,
+      "state": "drunk",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "sad"
+       },
+       {
+        "t": "m0-.2",
+        "pose": "fall",
+        "mood": "cry"
+       },
+       {
+        "t": "m0+.6",
+        "pose": "lie",
+        "mood": "cry"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.25,
+      "pitch": 0.04,
+      "d": 6.2,
+      "via": [
+       [
+        "m0",
+        {
+         "y": 1.0,
+         "d": 5.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "windows": false,
+   "walls": false,
+   "wall": "#fff2d8",
+   "floor": "#c89058",
+   "name": "zpeggs",
+   "desc": "the kitchen in the morning: his friend cooks eggs, fresh as a rose, with an apron",
+   "props": [
+    [
+     "kitchen_run",
+     0,
+     -2.4,
+     0,
+     {
+      "w": 4.4,
+      "c": "#5fc0b8"
+     }
+    ],
+    [
+     "table",
+     0,
+     0.45,
+     0,
+     {
+      "w": 1.8,
+      "d": 0.8,
+      "h": 0.75
+     }
+    ],
+    [
+     "plant",
+     1.8,
+     -1.9,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0.1,
+     -0.45,
+     0,
+     {
+      "who": "gary",
+      "keep": true,
+      "state": "sober",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "happy",
+        "prop": "pan"
+       },
+       {
+        "t": "m0",
+        "pose": "flex",
+        "mood": "happy",
+        "prop": "none"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.4,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 5.4,
+      "to": {
+       "d": 4.8
+      },
+      "T": 1.8,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "windows": false,
+   "walls": false,
+   "wall": "#fff2d8",
+   "floor": "#c89058",
+   "name": "zpdead",
+   "desc": "he sits at the kitchen table destroyed, green face, a chalk line look, his friend pats him: good thing I brought you home",
+   "props": [
+    [
+     "kitchen_run",
+     0,
+     -2.4,
+     0,
+     {
+      "w": 4.4,
+      "c": "#5fc0b8"
+     }
+    ],
+    [
+     "table",
+     0,
+     0.45,
+     0,
+     {
+      "w": 1.8,
+      "d": 0.8,
+      "h": 0.75
+     }
+    ],
+    [
+     "seat",
+     -0.55,
+     -0.3,
+     0,
+     {
+      "kind": "chair"
+     }
+    ],
+    [
+     "actor",
+     -0.55,
+     -0.15,
+     0.1,
+     {
+      "who": "hero",
+      "keep": true,
+      "state": "hungover",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "sad"
+       },
+       {
+        "t": "m1",
+        "pose": "sit",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.6,
+     -0.2,
+     -0.4,
+     {
+      "who": "gary",
+      "keep": true,
+      "state": "sober",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "neutral",
+        "prop": "none"
+       },
+       {
+        "t": "m0",
+        "pose": "talk",
+        "mood": "smug",
+        "voice": "secondary",
+        "prop": "none"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 5.0,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.4
+        }
+       ],
+       [
+        "m1",
+        {
+         "d": 4.0
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "windows": false,
+   "walls": false,
+   "wall": "#fff2d8",
+   "floor": "#c89058",
+   "name": "zpgood",
+   "desc": "close on the two at the table: his friend pats his own chest, he stares into the void with a spoon",
+   "props": [
+    [
+     "kitchen_run",
+     0,
+     -2.4,
+     0,
+     {
+      "w": 4.4,
+      "c": "#5fc0b8"
+     }
+    ],
+    [
+     "table",
+     0,
+     0.45,
+     0,
+     {
+      "w": 1.8,
+      "d": 0.8,
+      "h": 0.75
+     }
+    ],
+    [
+     "seat",
+     -0.55,
+     -0.3,
+     0,
+     {
+      "kind": "chair"
+     }
+    ],
+    [
+     "actor",
+     -0.55,
+     -0.15,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "state": "hungover",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "shock",
+        "glance": "cam"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.55,
+     -0.2,
+     -0.3,
+     {
+      "who": "gary",
+      "keep": true,
+      "state": "sober",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "thumbs_up",
+        "mood": "love",
+        "voice": "secondary",
+        "prop": "none"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     -0.1,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 4.0,
+      "to": {
+       "d": 3.3
+      },
+      "T": 1.8,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "windows": false,
+   "walls": false,
+   "wall": "#fff2d8",
+   "floor": "#c89058",
+   "name": "zphero",
+   "desc": "the kitchen full of people clapping for his friend: the cop, the bride, the grandma, the horse in the window, he looks at the camera with a fried egg face",
+   "props": [
+    [
+     "kitchen_run",
+     0,
+     -2.8,
+     0,
+     {
+      "w": 4.8,
+      "c": "#5fc0b8"
+     }
+    ],
+    [
+     "actor",
+     0.45,
+     -0.2,
+     -0.1,
+     {
+      "who": "gary",
+      "keep": true,
+      "state": "sober",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "flex",
+        "mood": "smug",
+        "prop": "none"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.55,
+     0.1,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "state": "hungover",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cross_arms",
+        "mood": "angry"
+       },
+       {
+        "t": "m0",
+        "pose": "facepalm",
+        "mood": "sad"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -1.2,
+     -1.3,
+     0.2,
+     {
+      "who": "cop",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "clap",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.35,
+     -1.6,
+     0.1,
+     {
+      "who": "sister",
+      "keep": true,
+      "dress": {
+       "top": "#ffffff",
+       "bottom": "#ffffff"
+      },
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "love"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     1.25,
+     -1.2,
+     -0.2,
+     {
+      "who": "grandma",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "clap",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.6,
+     -1.75,
+     0,
+     {
+      "who": "otis",
+      "keep": true,
+      "hat": "chef",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "love"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.4,
+     0,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.04,
+      "d": 6.4,
+      "to": {
+       "d": 5.6
+      },
+      "T": 2.0,
+      "lin": true
+     }
+    ]
+   ]
   }
  ]
 }
