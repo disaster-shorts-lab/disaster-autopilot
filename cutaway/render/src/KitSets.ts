@@ -61,6 +61,7 @@ import * as PYT from "./PiecesYacht";
 import * as PPL from "./PiecesPal";
 import * as PCK from "./PiecesCake";
 import * as PBM from "./PiecesBomb";
+import * as PPH from "./PiecesPhone";
 import * as PM30 from "./Pieces30";
 import * as PM31 from "./Pieces31";
 import * as PM32 from "./Pieces32";
@@ -2234,6 +2235,14 @@ export const PROPS: Record<string, PropFn> = {
   black_van(A, k, x, z, ry, o) { PBM.blackVan(k, own(k, x, z, ry, o), o); void A; },
   city_hall(A, k, x, z, ry, o) { PBM.cityHall(k, own(k, x, z, ry, o), o); void A; },
   mortgage_sign(A, k, x, z, ry, o) { PBM.mortgageSign(k, own(k, x, z, ry, o), o); void A; },
+  pocket_phone(A, k, x, z, ry, o) { PPH.pocketPhone(k, own(k, x, z, ry, o), o); void A; },
+  arm_tv(A, k, x, z, ry, o) { PPH.armTv(k, own(k, x, z, ry, o), o); void A; },
+  nail_bar(A, k, x, z, ry, o) { PPH.nailBar(k, own(k, x, z, ry, o), o); void A; },
+  open_hand(A, k, x, z, ry, o) { PPH.openHand(k, own(k, x, z, ry, o), o); void A; },
+  ring_box(A, k, x, z, ry, o) { PPH.ringBox(k, own(k, x, z, ry, o), o); void A; },
+  door_cam(A, k, x, z, ry, o) { PPH.doorCam(k, own(k, x, z, ry, o), o); void A; },
+  rec_frame(A, k, x, z, ry, o) { PPH.recFrame(k, own(k, x, z, ry, o), o); void A; },
+  ring_porch(A, k, x, z, ry, o) { PPH.frontPorch(k, own(k, x, z, ry, o), o); void A; },
   yt_wave(A, k, x, z, ry, o) { PYT.ytWave(k, own(k, x, z, ry, o), o); void A; },
   tub_yacht(A, k, x, z, ry, o) { PYT.tubYacht(k, own(k, x, z, ry, o), o); void A; },
   yacht_bay(A, k, x, z, ry, o) { PYT.yachtBay(k, own(k, x, z, ry, o), o); void A; },

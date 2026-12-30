@@ -1573,7 +1573,9 @@ def _says_rules(ep: dict, errs: list[str], ch: dict | None = None) -> None:
         shown |= {p[4].get("voice") for b in beats if things for p in _kit_place(str(b.get("bg") or (s.get("visual") or {}).get("bg") or "")) if len(p) > 4 and isinstance(p[4], dict) and p[4].get("voice") in things}
         for q in s.get("says") or []:
             w, t = (q or {}).get("who"), str((q or {}).get("text") or "").strip()
-            if w not in FAMILY_PEOPLE | {"secondary"} | things:
+            if w == "main" and s.get("speaker") not in (None, "main"):   # narra otra persona (la novia) y el protagonista contesta con la suya (30-12-2026)
+                w = "hero"; shown = shown | {"hero"}
+            if w != "hero" and w not in FAMILY_PEOPLE | {"secondary"} | things:
                 errs.append(f"escena {sid}: says who «{w}»: solo hablan con su voz secondary o {', '.join(sorted(FAMILY_PEOPLE))} (las mascotas no hablan)")
                 continue
             i = text.find(t) if t else -1
@@ -1592,7 +1594,7 @@ def _says_rules(ep: dict, errs: list[str], ch: dict | None = None) -> None:
                 errs.append(f"escena {sid}: «{m.group(0)}…» cuenta lo que dice {w} con la voz del narrador: escribe su frase en estilo "
                             f"directo y añade \"says\": [{{\"who\": \"{w}\", \"text\": \"<su frase exacta>\"}}] para que hable con su voz")
     talk = {str(s.get("speaker")) for s in ep.get("scenes") or [] if s.get("speaker") not in (None, "main")}
-    talk |= {str(q.get("who")) for s in ep.get("scenes") or [] for q in s.get("says") or [] if isinstance(q, dict)}
+    talk |= {str(q.get("who")) for s in ep.get("scenes") or [] for q in s.get("says") or [] if isinstance(q, dict)} - {"main"}
     if talk:   # dos que hablan en el mismo vídeo nunca con la misma voz (brother y mocker eran los dos Fenrir)
         h = ch.get("humor") or {}
         vo = {"main": ep.get("voice", {}).get("name") or h.get("voice"), "secondary": (h.get("secondary") or {}).get("voice")}

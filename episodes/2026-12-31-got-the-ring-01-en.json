@@ -1,0 +1,868 @@
+{
+ "episode_id": "2026-12-31-got-the-ring-01-en",
+ "title": "What If He Told Your Dad He Got The Ring?",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "comedy",
+ "tune": "golpe",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "karaoke",
+ "auto_gags": false,
+ "auto_hour": false,
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "twist",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "comedy",
+  "topic": "us_satire",
+  "title": "what_if",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "My boyfriend is on the phone with my dad. He says, I got the ring. I'm doing it Saturday.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zccouch",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "I GOT THE RING",
+      "hi": "I'M DOING IT SATURDAY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "phone",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.3,
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ],
+      "on": "My boyfriend",
+      "bg": "toon_zccouch",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "He",
+       "ring"
+      ]
+     }
+    ]
+   },
+   "speaker": "girlfriend",
+   "says": [
+    {
+     "who": "main",
+     "text": "I got the ring. I'm doing it Saturday."
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "narration": "I stop chewing. My dad says, you need any help? Nah, I watched a guy do it on YouTube.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zcchew",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.3,
+        "pose": "eat",
+        "mood": "neutral"
+       }
+      ],
+      "on": "I stop",
+      "bg": "toon_zcchew",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "x": 0.8,
+        "pose": "phone",
+        "mood": "neutral"
+       }
+      ],
+      "on": "My dad",
+      "bg": "toon_zcdad",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "phone",
+        "mood": "smug"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.3,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Nah",
+      "bg": "toon_zcyou",
+      "insert": "plano",
+      "nudge": false
+     }
+    ]
+   },
+   "speaker": "girlfriend",
+   "says": [
+    {
+     "who": "dad",
+     "text": "you need any help?"
+    },
+    {
+     "who": "main",
+     "text": "Nah, I watched a guy do it on YouTube."
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "narration": "On YouTube? I wanted something more romantic. But fine.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zcfine",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.3,
+        "pose": "shrug",
+        "mood": "neutral"
+       }
+      ],
+      "on": "On YouTube",
+      "bg": "toon_zcfine",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "romantic",
+       "But"
+      ]
+     }
+    ]
+   },
+   "speaker": "girlfriend"
+  },
+  {
+   "id": "s4",
+   "narration": "I call my mom. Don't tell anybody. She swears. Eleven minutes later, my aunt in Ohio texts me. I know nothing.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zccall",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.3,
+        "pose": "phone",
+        "mood": "neutral"
+       }
+      ],
+      "on": "I call",
+      "bg": "toon_zccall",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "tell"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "salute",
+        "mood": "neutral"
+       }
+      ],
+      "on": "She swears",
+      "bg": "toon_zcmom",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.3,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Eleven",
+      "bg": "toon_zctext",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "nothing"
+      ],
+      "snd": [
+       [
+        "ding",
+        1.9,
+        0.6
+       ]
+      ]
+     }
+    ]
+   },
+   "speaker": "girlfriend"
+  },
+  {
+   "id": "s5",
+   "narration": "Friday, I spend ninety dollars on my nails. The lady asks, what shape? I say, oval. Maybe two carats. Honey, I mean your nails.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zcnails",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "cashier",
+        "x": 0.8,
+        "pose": "write",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Friday",
+      "bg": "toon_zcnails",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "The"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.3,
+        "pose": "point",
+        "mood": "love"
+       }
+      ],
+      "on": "I say",
+      "bg": "toon_zcoval",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Maybe"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "cashier",
+        "x": 0.8,
+        "pose": "stand",
+        "mood": "bored"
+       }
+      ],
+      "on": "Honey",
+      "bg": "toon_zchoney",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     }
+    ]
+   },
+   "speaker": "girlfriend",
+   "says": [
+    {
+     "who": "cashier",
+     "text": "what shape?"
+    },
+    {
+     "who": "cashier",
+     "text": "Honey, I mean your nails."
+    }
+   ],
+   "figurative": [
+    "asks me"
+   ]
+  },
+  {
+   "id": "s6",
+   "narration": "Saturday morning, I put on a little white dress. To check the ^fucking mail.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zcdress",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.3,
+        "pose": "spin",
+        "mood": "love"
+       }
+      ],
+      "on": "Saturday",
+      "bg": "toon_zcdress",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "To"
+      ]
+     }
+    ]
+   },
+   "speaker": "girlfriend"
+  },
+  {
+   "id": "s7",
+   "narration": "Then he yells from outside. Babe, can you come here? I need a hand.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zcshout",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "scream",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.3,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Then he",
+      "bg": "toon_zcshout",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Babe",
+       "hand"
+      ]
+     }
+    ]
+   },
+   "speaker": "girlfriend",
+   "says": [
+    {
+     "who": "main",
+     "text": "Babe, can you come here? I need a hand."
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "narration": "I open the door. He's down on one knee. There's a little box next to him. I start crying. I waited four years for this!",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zcknee",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "kneel",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.3,
+        "pose": "cover",
+        "mood": "cry"
+       }
+      ],
+      "on": "I open",
+      "bg": "toon_zcknee",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "knee",
+       "box"
+      ],
+      "shows": "proposal"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.3,
+        "pose": "plead",
+        "mood": "cry"
+       }
+      ],
+      "on": "I start",
+      "bg": "toon_zccry",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "waited"
+      ]
+     }
+    ]
+   },
+   "speaker": "girlfriend",
+   "seen": {
+    "box": "ring_box",
+    "door": "ring_porch"
+   }
+  },
+  {
+   "id": "s9",
+   "narration": "He looks confused. Babe, we moved in in March.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zcmarch",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "shrug",
+        "mood": "confused"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.3,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "He looks",
+      "bg": "toon_zcmarch",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Babe"
+      ]
+     }
+    ]
+   },
+   "speaker": "girlfriend",
+   "says": [
+    {
+     "who": "main",
+     "text": "Babe, we moved in in March."
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "narration": "He reaches for my hand. I give him the left one. And he puts two screws in it.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zchand",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "give",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.3,
+        "pose": "give",
+        "mood": "love"
+       }
+      ],
+      "on": "He reaches",
+      "bg": "toon_zchand",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "left"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.3,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And he",
+      "bg": "toon_zcscrews",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "screws"
+      ],
+      "snd": [
+       [
+        "clink",
+        1.0,
+        0.7
+       ]
+      ]
+     }
+    ]
+   },
+   "speaker": "girlfriend"
+  },
+  {
+   "id": "s11",
+   "narration": "I look at the box. And yes. It says ring.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zclook",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.3,
+        "pose": "stand",
+        "mood": "shock"
+       }
+      ],
+      "on": "I look",
+      "bg": "toon_zclook",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.3,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And yes",
+      "bg": "toon_zcbox",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "ring"
+      ]
+     }
+    ]
+   },
+   "speaker": "girlfriend",
+   "seen": {
+    "box": "ring_box"
+   }
+  },
+  {
+   "id": "s12",
+   "narration": "Ten minutes later, my mom calls. And the first video our new camera ever records is this. How many carats?!",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zcrec",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.3,
+        "pose": "phone",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Ten",
+      "bg": "toon_zcrec",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "first"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "scream",
+        "mood": "happy"
+       }
+      ],
+      "on": "How",
+      "bg": "toon_zcscream",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     }
+    ]
+   },
+   "speaker": "girlfriend",
+   "says": [
+    {
+     "who": "mom",
+     "text": "How many carats?!"
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "narration": "And me, in my little white dress. Mom. It's a ^fucking doorbell.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zcend",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "thumbs_up",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.3,
+        "pose": "phone",
+        "mood": "sad"
+       }
+      ],
+      "on": "And me",
+      "bg": "toon_zcend",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Mom",
+       "It's"
+      ]
+     }
+    ]
+   },
+   "speaker": "girlfriend"
+  }
+ ],
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal",
+ "end_hold": 1.0,
+ "experiment": "réplica del vídeo del anillo que era un timbre (Luis, 30-12)",
+ "comment_hook": "¿Cuántos quilates? Etiqueta a quien ya habría llamado a su madre"
+}

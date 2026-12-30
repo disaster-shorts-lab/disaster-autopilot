@@ -203315,6 +203315,3765 @@
      }
     ]
    ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "windows": false,
+   "walls": false,
+   "wall": "#ffe0a8",
+   "floor": "#c07a48",
+   "name": "zbask",
+   "desc": "the living room: his dad holds out his hand and asks for the phone, he hugs his phone against his chest, very red eyes",
+   "props": [
+    [
+     "sofa",
+     -0.2,
+     -1.9,
+     0,
+     {
+      "c": "#5a8ad0",
+      "w": 2.8
+     }
+    ],
+    [
+     "plant",
+     1.85,
+     -1.9,
+     0,
+     {}
+    ],
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -0.9,
+        2.5,
+        0.8,
+        0.7,
+        0,
+        {
+         "of": "dog",
+         "c": "#8a5a34"
+        }
+       ],
+       [
+        "clock",
+        0.2,
+        2.7,
+        0.55,
+        0.55
+       ],
+       [
+        "frame",
+        1.15,
+        2.5,
+        0.8,
+        0.7,
+        0,
+        {
+         "of": "boat",
+         "c": "#8a5a34"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.62,
+     0,
+     -0.45,
+     {
+      "who": "dad",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "give",
+        "mood": "neutral",
+        "voice": "dad",
+        "prop": "none"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.62,
+     0,
+     0.4,
+     {
+      "who": "hero",
+      "keep": true,
+      "state": "stoned",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "recoil",
+        "mood": "scared",
+        "prop": "smartphone"
+       },
+       {
+        "t": "m0",
+        "pose": "think",
+        "mood": "confused",
+        "prop": "smartphone"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 5.4,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "windows": false,
+   "walls": false,
+   "wall": "#ffe0a8",
+   "floor": "#c07a48",
+   "name": "zbknow",
+   "desc": "close on him sweating with the phone against his chest: he knows something",
+   "props": [
+    [
+     "sofa",
+     -0.2,
+     -1.9,
+     0,
+     {
+      "c": "#5a8ad0",
+      "w": 2.8
+     }
+    ],
+    [
+     "plant",
+     1.85,
+     -1.9,
+     0,
+     {}
+    ],
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -0.9,
+        2.5,
+        0.8,
+        0.7,
+        0,
+        {
+         "of": "dog",
+         "c": "#8a5a34"
+        }
+       ],
+       [
+        "clock",
+        0.2,
+        2.7,
+        0.55,
+        0.55
+       ],
+       [
+        "frame",
+        1.15,
+        2.5,
+        0.8,
+        0.7,
+        0,
+        {
+         "of": "boat",
+         "c": "#8a5a34"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     0,
+     0,
+     0.15,
+     {
+      "who": "hero",
+      "keep": true,
+      "state": "stoned",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "think",
+        "mood": "confused",
+        "glance": "right"
+       },
+       {
+        "t": "m0",
+        "pose": "shiver",
+        "mood": "scared"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 3.8,
+      "to": {
+       "d": 3.0
+      },
+      "T": 1.8,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "windows": false,
+   "walls": false,
+   "wall": "#c88a58",
+   "floor": "#c07a48",
+   "name": "zbtabs",
+   "desc": "the phone up close: 87 tabs, he scrolls and there are always more",
+   "props": [
+    [
+     "pocket_phone",
+     0,
+     0,
+     0,
+     {
+      "y": 1.45,
+      "mode": "tabs",
+      "scroll": [
+       [
+        0,
+        0
+       ],
+       [
+        2.6,
+        1
+       ]
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 3.4,
+      "to": {
+       "d": 2.9
+      },
+      "T": 2.0,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "windows": false,
+   "walls": false,
+   "wall": "#ffe0a8",
+   "floor": "#c07a48",
+   "name": "zbfire",
+   "desc": "he throws his arms up and screams fire in the middle of the living room, his dad does not blink",
+   "props": [
+    [
+     "sofa",
+     -0.2,
+     -1.9,
+     0,
+     {
+      "c": "#5a8ad0",
+      "w": 2.8
+     }
+    ],
+    [
+     "plant",
+     1.85,
+     -1.9,
+     0,
+     {}
+    ],
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -0.9,
+        2.5,
+        0.8,
+        0.7,
+        0,
+        {
+         "of": "dog",
+         "c": "#8a5a34"
+        }
+       ],
+       [
+        "clock",
+        0.2,
+        2.7,
+        0.55,
+        0.55
+       ],
+       [
+        "frame",
+        1.15,
+        2.5,
+        0.8,
+        0.7,
+        0,
+        {
+         "of": "boat",
+         "c": "#8a5a34"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.45,
+     0.1,
+     0.1,
+     {
+      "who": "hero",
+      "keep": true,
+      "state": "stoned",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "happy"
+       },
+       {
+        "t": "m0-.15",
+        "pose": "scream",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.75,
+     -0.15,
+     -0.45,
+     {
+      "who": "dad",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "give",
+        "mood": "neutral",
+        "prop": "none"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     -0.05,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 5.4,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.4
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc95a",
+   "floor": "#7cc95a",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "zbmom",
+   "desc": "the garden: his mom runs out of the house hugging a giant TV with the cable dragging",
+   "props": [
+    [
+     "party_house",
+     0,
+     -2.0,
+     0,
+     {
+      "plain": true
+     }
+    ],
+    [
+     "arm_tv",
+     -0.55,
+     0.62,
+     0.45,
+     {
+      "y": 1.02,
+      "go": [
+       1.0,
+       0,
+       0.5,
+       1.5,
+       0
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.75,
+     0.15,
+     0.6,
+     {
+      "who": "mom",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "scared",
+        "to": [
+         0.25,
+         0.65
+        ],
+        "T": 1.5
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 6.4,
+      "to": {
+       "d": 5.8
+      },
+      "T": 1.6,
+      "lin": true,
+      "depth": 60
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "windows": false,
+   "walls": false,
+   "wall": "#ffe0a8",
+   "floor": "#c07a48",
+   "name": "zbstill",
+   "desc": "his dad exactly the same, one eyebrow up, with his hand out",
+   "props": [
+    [
+     "sofa",
+     -0.2,
+     -1.9,
+     0,
+     {
+      "c": "#5a8ad0",
+      "w": 2.8
+     }
+    ],
+    [
+     "plant",
+     1.85,
+     -1.9,
+     0,
+     {}
+    ],
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -0.9,
+        2.5,
+        0.8,
+        0.7,
+        0,
+        {
+         "of": "dog",
+         "c": "#8a5a34"
+        }
+       ],
+       [
+        "clock",
+        0.2,
+        2.7,
+        0.55,
+        0.55
+       ],
+       [
+        "frame",
+        1.15,
+        2.5,
+        0.8,
+        0.7,
+        0,
+        {
+         "of": "boat",
+         "c": "#8a5a34"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     0,
+     0,
+     -0.15,
+     {
+      "who": "dad",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "give",
+        "mood": "bored",
+        "prop": "none"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.04,
+      "d": 4.0,
+      "to": {
+       "d": 3.1
+      },
+      "T": 1.8,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "windows": false,
+   "walls": false,
+   "wall": "#ffe0a8",
+   "floor": "#c07a48",
+   "name": "zbfaint",
+   "desc": "he faints on the living room floor, nobody catches him, his dad looks from above with his hand out",
+   "props": [
+    [
+     "sofa",
+     -0.2,
+     -1.9,
+     0,
+     {
+      "c": "#5a8ad0",
+      "w": 2.8
+     }
+    ],
+    [
+     "plant",
+     1.85,
+     -1.9,
+     0,
+     {}
+    ],
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -0.9,
+        2.5,
+        0.8,
+        0.7,
+        0,
+        {
+         "of": "dog",
+         "c": "#8a5a34"
+        }
+       ],
+       [
+        "clock",
+        0.2,
+        2.7,
+        0.55,
+        0.55
+       ],
+       [
+        "frame",
+        1.15,
+        2.5,
+        0.8,
+        0.7,
+        0,
+        {
+         "of": "boat",
+         "c": "#8a5a34"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.15,
+     0.35,
+     0.1,
+     {
+      "who": "hero",
+      "keep": true,
+      "state": "stoned",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cover",
+        "mood": "shock"
+       },
+       {
+        "t": 0.5,
+        "pose": "fall",
+        "mood": "sad"
+       },
+       {
+        "t": 1.2,
+        "pose": "lie",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     1.0,
+     -0.35,
+     -0.5,
+     {
+      "who": "dad",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "give",
+        "mood": "neutral",
+        "prop": "none"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.1,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.1,
+      "pitch": 0.04,
+      "d": 5.8,
+      "via": [
+       [
+        "m0",
+        {
+         "y": 0.8,
+         "d": 5.0
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "windows": false,
+   "walls": false,
+   "wall": "#ffe0a8",
+   "floor": "#c07a48",
+   "name": "zbnice",
+   "desc": "he is lying on the rug with his hands on his belly, comfortable, above him the hand of his dad",
+   "props": [
+    [
+     "sofa",
+     -2.0,
+     -0.2,
+     1.5708,
+     {
+      "c": "#5a8ad0",
+      "w": 2.8
+     }
+    ],
+    [
+     "actor",
+     0,
+     0.2,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "state": "stoned",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "lie",
+        "mood": "smug"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.7,
+     -0.55,
+     1.2,
+     {
+      "who": "dad",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "give",
+        "mood": "neutral",
+        "prop": "none"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     1.5708,
+     {
+      "focus": true,
+      "y": 1.0,
+      "pitch": 0.1,
+      "d": 5.4,
+      "to": {
+       "d": 4.8
+      },
+      "T": 1.8,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "windows": false,
+   "walls": false,
+   "wall": "#ffe0a8",
+   "floor": "#c07a48",
+   "name": "zbface",
+   "desc": "his dad holds the phone in front of his face, he makes a horrible face with his tongue out",
+   "props": [
+    [
+     "sofa",
+     -0.2,
+     -1.9,
+     0,
+     {
+      "c": "#5a8ad0",
+      "w": 2.8
+     }
+    ],
+    [
+     "plant",
+     1.85,
+     -1.9,
+     0,
+     {}
+    ],
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -0.9,
+        2.5,
+        0.8,
+        0.7,
+        0,
+        {
+         "of": "dog",
+         "c": "#8a5a34"
+        }
+       ],
+       [
+        "clock",
+        0.2,
+        2.7,
+        0.55,
+        0.55
+       ],
+       [
+        "frame",
+        1.15,
+        2.5,
+        0.8,
+        0.7,
+        0,
+        {
+         "of": "boat",
+         "c": "#8a5a34"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.68,
+     0,
+     -0.5,
+     {
+      "who": "dad",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "neutral",
+        "prop": "smartphone"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.45,
+     0.05,
+     0.35,
+     {
+      "who": "hero",
+      "keep": true,
+      "state": "stoned",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "t": "m0-.1",
+        "pose": "clench",
+        "mood": "disgust"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 4.9,
+      "via": [
+       [
+        "m0",
+        {
+         "x": -0.25,
+         "d": 3.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "windows": false,
+   "walls": false,
+   "wall": "#c88a58",
+   "floor": "#c07a48",
+   "name": "zblock",
+   "desc": "the phone screen: a sad face scanner that says WHO IS THIS",
+   "props": [
+    [
+     "pocket_phone",
+     0,
+     0,
+     0,
+     {
+      "y": 1.45,
+      "mode": "lock"
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 3.3,
+      "to": {
+       "d": 2.9
+      },
+      "T": 1.4,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "windows": false,
+   "walls": false,
+   "wall": "#ffe0a8",
+   "floor": "#c07a48",
+   "name": "zbproud",
+   "desc": "he raises his chin with the ugly face, very proud, his dad waits",
+   "props": [
+    [
+     "sofa",
+     -0.2,
+     -1.9,
+     0,
+     {
+      "c": "#5a8ad0",
+      "w": 2.8
+     }
+    ],
+    [
+     "plant",
+     1.85,
+     -1.9,
+     0,
+     {}
+    ],
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -0.9,
+        2.5,
+        0.8,
+        0.7,
+        0,
+        {
+         "of": "dog",
+         "c": "#8a5a34"
+        }
+       ],
+       [
+        "clock",
+        0.2,
+        2.7,
+        0.55,
+        0.55
+       ],
+       [
+        "frame",
+        1.15,
+        2.5,
+        0.8,
+        0.7,
+        0,
+        {
+         "of": "boat",
+         "c": "#8a5a34"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.4,
+     0.1,
+     0.25,
+     {
+      "who": "hero",
+      "keep": true,
+      "state": "stoned",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "flex",
+        "mood": "smug"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.75,
+     -0.1,
+     -0.5,
+     {
+      "who": "dad",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cross_arms",
+        "mood": "bored",
+        "prop": "none"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     -0.05,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 4.4,
+      "to": {
+       "d": 3.8
+      },
+      "T": 1.4,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "windows": false,
+   "walls": false,
+   "wall": "#ffe0a8",
+   "floor": "#c07a48",
+   "name": "zbshake",
+   "desc": "extreme close-up of his face shaking, sweating, about to explode",
+   "props": [
+    [
+     "sofa",
+     -0.2,
+     -1.9,
+     0,
+     {
+      "c": "#5a8ad0",
+      "w": 2.8
+     }
+    ],
+    [
+     "plant",
+     1.85,
+     -1.9,
+     0,
+     {}
+    ],
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -0.9,
+        2.5,
+        0.8,
+        0.7,
+        0,
+        {
+         "of": "dog",
+         "c": "#8a5a34"
+        }
+       ],
+       [
+        "clock",
+        0.2,
+        2.7,
+        0.55,
+        0.55
+       ],
+       [
+        "frame",
+        1.15,
+        2.5,
+        0.8,
+        0.7,
+        0,
+        {
+         "of": "boat",
+         "c": "#8a5a34"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     0,
+     0,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "take": "steam",
+      "state": "stoned",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "clench",
+        "mood": "disgust"
+       },
+       {
+        "t": "m0",
+        "pose": "shiver",
+        "mood": "scared"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.04,
+      "d": 3.0,
+      "to": {
+       "d": 2.2
+      },
+      "T": 2.2,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "windows": false,
+   "walls": false,
+   "wall": "#ffe0a8",
+   "floor": "#c07a48",
+   "name": "zbsneeze",
+   "desc": "he sneezes with his whole body, the phone in his dad's hand turns green",
+   "props": [
+    [
+     "sofa",
+     -0.2,
+     -1.9,
+     0,
+     {
+      "c": "#5a8ad0",
+      "w": 2.8
+     }
+    ],
+    [
+     "plant",
+     1.85,
+     -1.9,
+     0,
+     {}
+    ],
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -0.9,
+        2.5,
+        0.8,
+        0.7,
+        0,
+        {
+         "of": "dog",
+         "c": "#8a5a34"
+        }
+       ],
+       [
+        "clock",
+        0.2,
+        2.7,
+        0.55,
+        0.55
+       ],
+       [
+        "frame",
+        1.15,
+        2.5,
+        0.8,
+        0.7,
+        0,
+        {
+         "of": "boat",
+         "c": "#8a5a34"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.4,
+     0.1,
+     0.35,
+     {
+      "who": "hero",
+      "keep": true,
+      "state": "stoned",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stretch",
+        "mood": "shock"
+       },
+       {
+        "t": "m0-.1",
+        "pose": "bow",
+        "mood": "cry"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.7,
+     0,
+     -0.5,
+     {
+      "who": "dad",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "neutral",
+        "prop": "smartphone"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 4.6,
+      "to": {
+       "d": 4.1
+      },
+      "T": 1.2,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "windows": false,
+   "walls": false,
+   "wall": "#c88a58",
+   "floor": "#c07a48",
+   "name": "zbopen",
+   "desc": "the phone screen turns green: UNLOCKED",
+   "props": [
+    [
+     "pocket_phone",
+     0,
+     0,
+     0,
+     {
+      "y": 1.45,
+      "mode": "lock",
+      "open": 0.12
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 3.1,
+      "to": {
+       "d": 2.8
+      },
+      "T": 1.0,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "windows": false,
+   "walls": false,
+   "wall": "#c88a58",
+   "floor": "#c07a48",
+   "name": "zbfirst",
+   "desc": "his dad's thumb on the phone: 87 tabs, the first one says how to act normal",
+   "props": [
+    [
+     "pocket_phone",
+     0,
+     0,
+     0,
+     {
+      "y": 1.45,
+      "mode": "tabs",
+      "first": "how to act normal"
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 3.4,
+      "via": [
+       [
+        "m0",
+        {
+         "y": 1.72,
+         "d": 2.2
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "windows": false,
+   "walls": false,
+   "wall": "#c88a58",
+   "floor": "#c07a48",
+   "name": "zbtype",
+   "desc": "the search bar: the thumb types one letter, w, and it suggests weather",
+   "props": [
+    [
+     "pocket_phone",
+     0,
+     0,
+     0,
+     {
+      "y": 1.45,
+      "mode": "type",
+      "typed": "w",
+      "tap": "m0",
+      "hint": "weather"
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 3.3,
+      "to": {
+       "d": 2.8
+      },
+      "T": 2.0,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "windows": false,
+   "walls": false,
+   "wall": "#ffe0a8",
+   "floor": "#c07a48",
+   "name": "zbbreathe",
+   "desc": "he breathes out relieved with a hand on his chest, his dad looks at the phone",
+   "props": [
+    [
+     "sofa",
+     -0.2,
+     -1.9,
+     0,
+     {
+      "c": "#5a8ad0",
+      "w": 2.8
+     }
+    ],
+    [
+     "plant",
+     1.85,
+     -1.9,
+     0,
+     {}
+    ],
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -0.9,
+        2.5,
+        0.8,
+        0.7,
+        0,
+        {
+         "of": "dog",
+         "c": "#8a5a34"
+        }
+       ],
+       [
+        "clock",
+        0.2,
+        2.7,
+        0.55,
+        0.55
+       ],
+       [
+        "frame",
+        1.15,
+        2.5,
+        0.8,
+        0.7,
+        0,
+        {
+         "of": "boat",
+         "c": "#8a5a34"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.45,
+     0.1,
+     0.15,
+     {
+      "who": "hero",
+      "keep": true,
+      "state": "stoned",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stretch",
+        "mood": "happy"
+       },
+       {
+        "t": 0.8,
+        "pose": "stand",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.7,
+     -0.05,
+     -0.35,
+     {
+      "who": "dad",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "read",
+        "mood": "neutral",
+        "prop": "smartphone"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 4.7,
+      "to": {
+       "d": 4.2
+      },
+      "T": 1.4,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "windows": false,
+   "walls": false,
+   "wall": "#c88a58",
+   "floor": "#c07a48",
+   "name": "zbweird",
+   "desc": "the search bar finishes alone: why is my dad so weird",
+   "props": [
+    [
+     "pocket_phone",
+     0,
+     0,
+     0,
+     {
+      "y": 1.45,
+      "mode": "type",
+      "typed": "w",
+      "tap": -1,
+      "full": "why is my dad so weird",
+      "at": "m0-.1"
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 3.2,
+      "via": [
+       [
+        "m0",
+        {
+         "y": 1.5,
+         "d": 2.9
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "windows": false,
+   "walls": false,
+   "wall": "#ffe0a8",
+   "floor": "#c07a48",
+   "name": "zbreads",
+   "desc": "his dad reads it twice and slowly raises his eyes to him",
+   "props": [
+    [
+     "sofa",
+     -0.2,
+     -1.9,
+     0,
+     {
+      "c": "#5a8ad0",
+      "w": 2.8
+     }
+    ],
+    [
+     "plant",
+     1.85,
+     -1.9,
+     0,
+     {}
+    ],
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -0.9,
+        2.5,
+        0.8,
+        0.7,
+        0,
+        {
+         "of": "dog",
+         "c": "#8a5a34"
+        }
+       ],
+       [
+        "clock",
+        0.2,
+        2.7,
+        0.55,
+        0.55
+       ],
+       [
+        "frame",
+        1.15,
+        2.5,
+        0.8,
+        0.7,
+        0,
+        {
+         "of": "boat",
+         "c": "#8a5a34"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.35,
+     0,
+     -0.3,
+     {
+      "who": "dad",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "read",
+        "mood": "neutral",
+        "prop": "smartphone"
+       },
+       {
+        "t": "m0",
+        "pose": "stand",
+        "mood": "sad",
+        "prop": "smartphone",
+        "glance": "left"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.85,
+     0.1,
+     0.5,
+     {
+      "who": "hero",
+      "keep": true,
+      "state": "stoned",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cover",
+        "mood": "scared"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.1,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 4.6,
+      "via": [
+       [
+        "m0",
+        {
+         "x": 0.3,
+         "d": 3.2
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "windows": false,
+   "walls": false,
+   "wall": "#ffe0a8",
+   "floor": "#c07a48",
+   "name": "zbown",
+   "desc": "his dad takes his own phone out of his pocket: he now has two, he opens his mouth",
+   "props": [
+    [
+     "sofa",
+     -0.2,
+     -1.9,
+     0,
+     {
+      "c": "#5a8ad0",
+      "w": 2.8
+     }
+    ],
+    [
+     "plant",
+     1.85,
+     -1.9,
+     0,
+     {}
+    ],
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -0.9,
+        2.5,
+        0.8,
+        0.7,
+        0,
+        {
+         "of": "dog",
+         "c": "#8a5a34"
+        }
+       ],
+       [
+        "clock",
+        0.2,
+        2.7,
+        0.55,
+        0.55
+       ],
+       [
+        "frame",
+        1.15,
+        2.5,
+        0.8,
+        0.7,
+        0,
+        {
+         "of": "boat",
+         "c": "#8a5a34"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.6,
+     0,
+     -0.3,
+     {
+      "who": "dad",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "grab",
+        "mood": "smug",
+        "prop": "none"
+       },
+       {
+        "t": 0.6,
+        "pose": "write",
+        "mood": "smug",
+        "prop": "smartphone"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.6,
+     0.05,
+     0.35,
+     {
+      "who": "hero",
+      "keep": true,
+      "state": "stoned",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "confused"
+       },
+       {
+        "t": 0.8,
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 4.9,
+      "to": {
+       "d": 4.3
+      },
+      "T": 2.0,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "windows": false,
+   "walls": false,
+   "wall": "#a87a68",
+   "floor": "#c07a48",
+   "name": "zbson",
+   "desc": "his dad's search bar: he types w and it finishes: why is my son",
+   "props": [
+    [
+     "pocket_phone",
+     0,
+     0,
+     0,
+     {
+      "y": 1.45,
+      "mode": "type",
+      "typed": "w",
+      "tap": 0.5,
+      "full": "why is my son so weird",
+      "at": "m0-.1",
+      "skin": "#e8b088"
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 3.3,
+      "via": [
+       [
+        "m0",
+        {
+         "y": 1.5,
+         "d": 2.9
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "windows": false,
+   "walls": false,
+   "wall": "#f0b8a4",
+   "floor": "#b8845a",
+   "name": "zccouch",
+   "desc": "the couch: she eats a cookie and he, next to her, talks on the phone with a very serious face",
+   "props": [
+    [
+     "sofa",
+     0,
+     -0.55,
+     0,
+     {
+      "c": "#fff0d8",
+      "w": 2.6
+     }
+    ],
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -0.85,
+        2.5,
+        0.9,
+        0.75,
+        0,
+        {
+         "of": "boat",
+         "c": "#8a5a34"
+        }
+       ],
+       [
+        "frame",
+        0.85,
+        2.5,
+        0.9,
+        0.75,
+        0,
+        {
+         "of": "boat",
+         "c": "#8a5a34"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "plant",
+     1.85,
+     -1.6,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.55,
+     -0.4,
+     0.15,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "eat",
+        "mood": "happy",
+        "prop": "cookie",
+        "seat": true
+       },
+       {
+        "t": "m0",
+        "pose": "recoil",
+        "mood": "shock",
+        "seat": true
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.55,
+     -0.4,
+     -0.1,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "phone",
+        "mood": "neutral",
+        "seat": true,
+        "voice": "main"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.04,
+      "d": 5.0,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.3
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "windows": false,
+   "walls": false,
+   "wall": "#f0b8a4",
+   "floor": "#b8845a",
+   "name": "zcchew",
+   "desc": "close on her: she stops chewing with the cookie in the air",
+   "props": [
+    [
+     "sofa",
+     0,
+     -0.55,
+     0,
+     {
+      "c": "#fff0d8",
+      "w": 2.6
+     }
+    ],
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -0.85,
+        2.5,
+        0.9,
+        0.75,
+        0,
+        {
+         "of": "boat",
+         "c": "#8a5a34"
+        }
+       ],
+       [
+        "frame",
+        0.85,
+        2.5,
+        0.9,
+        0.75,
+        0,
+        {
+         "of": "boat",
+         "c": "#8a5a34"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "plant",
+     1.85,
+     -1.6,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.4,
+     0.1,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "shock",
+        "seat": true,
+        "prop": "cookie",
+        "glance": "right"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.3,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 3.4,
+      "to": {
+       "d": 2.7
+      },
+      "T": 1.2,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "windows": false,
+   "walls": false,
+   "wall": "#a8c8c0",
+   "floor": "#b8845a",
+   "name": "zcdad",
+   "desc": "her dad on the phone at home with a tool belt",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "poster",
+        0,
+        2.6,
+        1.4,
+        0.6,
+        0,
+        {
+         "t": "BEST DAD",
+         "head": "#2f7a54"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "plant",
+     -1.6,
+     -1.8,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     0,
+     -0.1,
+     {
+      "who": "dad",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "phone",
+        "mood": "happy",
+        "voice": "dad"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 4.2,
+      "to": {
+       "d": 3.6
+      },
+      "T": 1.3,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "windows": false,
+   "walls": false,
+   "wall": "#f0b8a4",
+   "floor": "#b8845a",
+   "name": "zcyou",
+   "desc": "close on him on the couch with the phone: very sure of himself",
+   "props": [
+    [
+     "sofa",
+     0,
+     -0.55,
+     0,
+     {
+      "c": "#fff0d8",
+      "w": 2.6
+     }
+    ],
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -0.85,
+        2.5,
+        0.9,
+        0.75,
+        0,
+        {
+         "of": "boat",
+         "c": "#8a5a34"
+        }
+       ],
+       [
+        "frame",
+        0.85,
+        2.5,
+        0.9,
+        0.75,
+        0,
+        {
+         "of": "boat",
+         "c": "#8a5a34"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "plant",
+     1.85,
+     -1.6,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.4,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "phone",
+        "mood": "smug",
+        "seat": true,
+        "voice": "main"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.3,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 3.8,
+      "to": {
+       "d": 3.2
+      },
+      "T": 1.6,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "windows": false,
+   "walls": false,
+   "wall": "#f0b8a4",
+   "floor": "#b8845a",
+   "name": "zcfine",
+   "desc": "she shrugs with the cookie: she wanted something more romantic",
+   "props": [
+    [
+     "sofa",
+     0,
+     -0.55,
+     0,
+     {
+      "c": "#fff0d8",
+      "w": 2.6
+     }
+    ],
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -0.85,
+        2.5,
+        0.9,
+        0.75,
+        0,
+        {
+         "of": "boat",
+         "c": "#8a5a34"
+        }
+       ],
+       [
+        "frame",
+        0.85,
+        2.5,
+        0.9,
+        0.75,
+        0,
+        {
+         "of": "boat",
+         "c": "#8a5a34"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "plant",
+     1.85,
+     -1.6,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.2,
+     -0.4,
+     0,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "think",
+        "mood": "confused",
+        "seat": true
+       },
+       {
+        "t": "m0",
+        "pose": "shrug",
+        "mood": "happy",
+        "seat": true
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     -0.1,
+     -0.3,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 3.8,
+      "to": {
+       "d": 3.2
+      },
+      "T": 1.6,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "windows": false,
+   "walls": false,
+   "wall": "#f0b8a4",
+   "floor": "#b8845a",
+   "name": "zccall",
+   "desc": "she whispers into the phone with a hand on her mouth, excited",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        -0.85,
+        2.5,
+        0.9,
+        0.75,
+        0,
+        {
+         "of": "boat",
+         "c": "#8a5a34"
+        }
+       ],
+       [
+        "frame",
+        0.85,
+        2.5,
+        0.9,
+        0.75,
+        0,
+        {
+         "of": "boat",
+         "c": "#8a5a34"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "plant",
+     -1.6,
+     -1.8,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     0,
+     0,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "phone",
+        "mood": "love"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 3.9,
+      "to": {
+       "d": 3.2
+      },
+      "T": 1.4,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "windows": false,
+   "walls": false,
+   "wall": "#c8b0d8",
+   "floor": "#b8845a",
+   "name": "zcmom",
+   "desc": "her mom on the phone, one hand up swearing",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        0,
+        2.5,
+        0.9,
+        0.75,
+        0,
+        {
+         "of": "boat",
+         "c": "#8a5a34"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "plant",
+     1.6,
+     -1.8,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     0,
+     0,
+     {
+      "who": "mom",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "salute",
+        "mood": "happy",
+        "prop": "smartphone"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 4.0,
+      "to": {
+       "d": 3.4
+      },
+      "T": 1.0,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "windows": false,
+   "walls": false,
+   "wall": "#5a4a7a",
+   "floor": "#b8845a",
+   "name": "zctext",
+   "desc": "her phone up close: a message from AUNT LINDA that says I know nothing",
+   "props": [
+    [
+     "chat_phone",
+     0,
+     0,
+     0,
+     {
+      "y": 1.45,
+      "title": "AUNT LINDA",
+      "msgs": [
+       {
+        "s": [
+         "I KNOW",
+         "NOTHING"
+        ],
+        "t": "m0-.1"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 4.3,
+      "to": {
+       "d": 3.9
+      },
+      "T": 2.0,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "windows": false,
+   "walls": false,
+   "wall": "#ffd0e0",
+   "floor": "#f4e4e8",
+   "name": "zcnails",
+   "desc": "a nail salon full of colored bottles: she puts her hands on the pink table, the nail lady works",
+   "props": [
+    [
+     "nail_bar",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.5,
+     -0.3,
+     0.25,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "give",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.55,
+     -0.3,
+     -0.3,
+     {
+      "who": "tanya",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "write",
+        "mood": "happy",
+        "voice": "cashier"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 5.2,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.4
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "windows": false,
+   "walls": false,
+   "wall": "#ffd0e0",
+   "floor": "#f4e4e8",
+   "name": "zcoval",
+   "desc": "close on her at the nail table: dreamy, two fingers up",
+   "props": [
+    [
+     "nail_bar",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.3,
+     0,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "love"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 3.8,
+      "to": {
+       "d": 3.2
+      },
+      "T": 1.4,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "windows": false,
+   "walls": false,
+   "wall": "#ffd0e0",
+   "floor": "#f4e4e8",
+   "name": "zchoney",
+   "desc": "close on the nail lady: she looks at her over the table, very slowly",
+   "props": [
+    [
+     "nail_bar",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.3,
+     0,
+     {
+      "who": "tanya",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cross_arms",
+        "mood": "bored",
+        "voice": "cashier"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 3.6,
+      "to": {
+       "d": 3.0
+      },
+      "T": 1.6,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc95a",
+   "floor": "#7cc95a",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "zcdress",
+   "desc": "she comes out in a white dress and spins, a mailbox next to her",
+   "props": [
+    [
+     "party_house",
+     0,
+     -1.6,
+     0,
+     {
+      "plain": true
+     }
+    ],
+    [
+     "mailbox",
+     0.95,
+     0.2,
+     -0.2,
+     {}
+    ],
+    [
+     "actor",
+     -0.35,
+     0,
+     0.1,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "dress": {
+       "top": "#ffffff",
+       "bottom": "#ffffff"
+      },
+      "seq": [
+       {
+        "t": 0,
+        "pose": "spin",
+        "mood": "love"
+       },
+       {
+        "t": "m0",
+        "pose": "grab",
+        "mood": "smug"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.15,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.04,
+      "d": 5.4,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.5
+        }
+       ]
+      ],
+      "depth": 60
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc95a",
+   "floor": "#7cc95a",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "zcshout",
+   "desc": "the porch from outside: he calls with a hand next to his mouth, a drill in the other hand",
+   "props": [
+    [
+     "ring_porch",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "ring_box",
+     0.75,
+     0.35,
+     -0.2,
+     {
+      "y": 0.03
+     }
+    ],
+    [
+     "actor",
+     -0.1,
+     0.1,
+     0.1,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "wave",
+        "mood": "happy",
+        "voice": "main"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.1,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.04,
+      "d": 4.8,
+      "to": {
+       "d": 4.2
+      },
+      "T": 1.8,
+      "lin": true,
+      "depth": 60
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc95a",
+   "floor": "#7cc95a",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "zcknee",
+   "desc": "the porch: he is down on one knee in front of her, a little box next to him, she covers her mouth",
+   "props": [
+    [
+     "ring_porch",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "ring_box",
+     0.15,
+     0.65,
+     0,
+     {
+      "y": 0.03,
+      "s": 0.8
+     }
+    ],
+    [
+     "actor",
+     0.62,
+     0.35,
+     -0.6,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "kneel",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.6,
+     -0.35,
+     0.5,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "dress": {
+       "top": "#ffffff",
+       "bottom": "#ffffff"
+      },
+      "seq": [
+       {
+        "t": 0,
+        "pose": "recoil",
+        "mood": "shock"
+       },
+       {
+        "t": "m1",
+        "pose": "cover",
+        "mood": "cry"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.2,
+      "pitch": 0.04,
+      "d": 5.4,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.8
+        }
+       ],
+       [
+        "m1",
+        {
+         "x": -0.3,
+         "y": 1.35,
+         "d": 3.8
+        }
+       ]
+      ],
+      "depth": 60
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc95a",
+   "floor": "#7cc95a",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "zccry",
+   "desc": "close on her crying of happiness with her hands together",
+   "props": [
+    [
+     "ring_porch",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     0,
+     0,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "dress": {
+       "top": "#ffffff",
+       "bottom": "#ffffff"
+      },
+      "seq": [
+       {
+        "t": 0,
+        "pose": "plead",
+        "mood": "cry"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 3.6,
+      "to": {
+       "d": 2.8
+      },
+      "T": 1.6,
+      "lin": true,
+      "depth": 60
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc95a",
+   "floor": "#7cc95a",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "zcmarch",
+   "desc": "close on him on his knee: he does not understand anything",
+   "props": [
+    [
+     "ring_porch",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     0.2,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "kneel",
+        "mood": "confused",
+        "voice": "main"
+       },
+       {
+        "t": 0.7,
+        "pose": "shrug",
+        "mood": "confused",
+        "voice": "main"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.2,
+      "pitch": 0.04,
+      "d": 4.0,
+      "to": {
+       "d": 3.3
+      },
+      "T": 1.6,
+      "lin": true,
+      "depth": 60
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc95a",
+   "floor": "#7cc95a",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "zchand",
+   "desc": "he holds out his hand, she gives him her left hand looking away, very elegant",
+   "props": [
+    [
+     "ring_porch",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0.55,
+     0.2,
+     -0.6,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "give",
+        "mood": "neutral"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.5,
+     0.0,
+     0.5,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "dress": {
+       "top": "#ffffff",
+       "bottom": "#ffffff"
+      },
+      "seq": [
+       {
+        "t": 0,
+        "pose": "give",
+        "mood": "love"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.04,
+      "d": 4.6,
+      "to": {
+       "d": 4.0
+      },
+      "T": 1.6,
+      "lin": true,
+      "depth": 60
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc95a",
+   "floor": "#7cc95a",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "zcscrews",
+   "desc": "her open palm up close: two screws fall on it",
+   "props": [
+    [
+     "ring_porch",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "open_hand",
+     0,
+     0.6,
+     0,
+     {
+      "y": 1.45,
+      "s": 0.95,
+      "rz": 0.05,
+      "screws": "m0-.1"
+     }
+    ],
+    [
+     "plano",
+     0,
+     0.6,
+     0,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.04,
+      "d": 3.4,
+      "to": {
+       "d": 2.9
+      },
+      "T": 1.8,
+      "lin": true,
+      "depth": 60
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc95a",
+   "floor": "#7cc95a",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "zcbox",
+   "desc": "the little box up close: it says RING! smart doorbell",
+   "props": [
+    [
+     "ring_porch",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "ring_box",
+     0,
+     0.6,
+     0,
+     {
+      "y": 0.8,
+      "s": 2.4
+     }
+    ],
+    [
+     "plano",
+     0,
+     0.6,
+     0,
+     {
+      "focus": true,
+      "y": 1.32,
+      "pitch": 0.04,
+      "d": 3.6,
+      "via": [
+       [
+        "m0-.1",
+        {
+         "d": 2.5
+        }
+       ]
+      ],
+      "depth": 60
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc95a",
+   "floor": "#7cc95a",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "zclook",
+   "desc": "close on her with the two screws in her hand: her smile falls down",
+   "props": [
+    [
+     "ring_porch",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     0,
+     0,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "dress": {
+       "top": "#ffffff",
+       "bottom": "#ffffff"
+      },
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "love"
+       },
+       {
+        "t": 0.5,
+        "pose": "stand",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 3.2,
+      "to": {
+       "d": 2.6
+      },
+      "T": 1.2,
+      "lin": true,
+      "depth": 60
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc95a",
+   "floor": "#7cc95a",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "zcrec",
+   "desc": "the doorbell camera recording: she on the porch with the phone on speaker, he behind with the instructions",
+   "props": [
+    [
+     "party_house",
+     0,
+     -6,
+     0,
+     {
+      "plain": true
+     }
+    ],
+    [
+     "rec_frame",
+     0,
+     1.7,
+     0,
+     {
+      "y": 1.36,
+      "w": 1.35,
+      "h": 2.5
+     }
+    ],
+    [
+     "actor",
+     -0.2,
+     0.2,
+     0.1,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "dress": {
+       "top": "#ffffff",
+       "bottom": "#ffffff"
+      },
+      "seq": [
+       {
+        "t": 0,
+        "pose": "phone",
+        "mood": "sad"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.75,
+     -0.7,
+     -0.2,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "read",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.36,
+      "pitch": 0.04,
+      "d": 5.2,
+      "depth": 60
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "windows": false,
+   "walls": false,
+   "wall": "#c8b0d8",
+   "floor": "#b8845a",
+   "name": "zcscream",
+   "desc": "her mom at home screams at the phone jumping on the couch",
+   "props": [
+    [
+     "sofa",
+     0,
+     -0.9,
+     0,
+     {
+      "c": "#a87ac8",
+      "w": 2.4
+     }
+    ],
+    [
+     "actor",
+     0,
+     0,
+     0,
+     {
+      "who": "mom",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "scream",
+        "mood": "happy",
+        "voice": "mom"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 4.2,
+      "to": {
+       "d": 3.4
+      },
+      "T": 1.4,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc95a",
+   "floor": "#7cc95a",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "zcend",
+   "desc": "the doorbell camera recording: she looks straight at the camera in her little white dress, he smiles behind with a thumb up",
+   "props": [
+    [
+     "party_house",
+     0,
+     -6,
+     0,
+     {
+      "plain": true
+     }
+    ],
+    [
+     "rec_frame",
+     0,
+     1.4,
+     0,
+     {
+      "y": 1.42,
+      "w": 1.0,
+      "h": 1.85
+     }
+    ],
+    [
+     "actor",
+     -0.1,
+     0.1,
+     0,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "dress": {
+       "top": "#ffffff",
+       "bottom": "#ffffff"
+      },
+      "seq": [
+       {
+        "t": 0,
+        "pose": "phone",
+        "mood": "sad",
+        "glance": "cam"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.62,
+     -0.75,
+     -0.1,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "thumbs_up",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.42,
+      "pitch": 0.04,
+      "d": 4.0,
+      "depth": 60
+     }
+    ]
+   ]
   }
  ]
 }

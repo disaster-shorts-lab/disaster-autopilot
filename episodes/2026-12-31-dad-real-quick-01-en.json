@@ -1,0 +1,738 @@
+{
+ "episode_id": "2026-12-31-dad-real-quick-01-en",
+ "title": "What If Your Dad Borrowed Your Phone And You Had 87 Tabs Open?",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "comedy",
+ "tune": "golpe",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "karaoke",
+ "auto_gags": false,
+ "auto_hour": false,
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "twist",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "comedy",
+  "topic": "us_satire",
+  "title": "what_if",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "Your dad wants your phone. He says, just real quick, and you're so cooked on zaza.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zbask",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "87 TABS OPEN",
+      "hi": "DAD WANTS YOUR PHONE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral",
+        "state": "stoned"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "x": 0.8,
+        "pose": "give",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Your dad",
+      "bg": "toon_zbask",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "and"
+      ]
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "dad",
+     "text": "just real quick,"
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "narration": "Nobody borrows a phone real quick. He knows something.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zbknow",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "think",
+        "mood": "scared",
+        "state": "stoned"
+       }
+      ],
+      "on": "Nobody",
+      "bg": "toon_zbknow",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "knows"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "You have eighty-seven tabs open, and you don't remember any of them. So you do the normal thing. You scream, fire!",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zbtabs",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral",
+        "state": "stoned"
+       }
+      ],
+      "on": "You have",
+      "bg": "toon_zbtabs",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "remember"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "scream",
+        "mood": "shock",
+        "state": "stoned"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "x": 0.8,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So you",
+      "bg": "toon_zbfire",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "scream"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "Your mom runs out with the TV. She doesn't even ask about you. Your dad doesn't move. His hand is still out.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zbmom",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral",
+        "state": "stoned"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "run",
+        "mood": "scared"
+       }
+      ],
+      "on": "Your mom",
+      "bg": "toon_zbmom",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "even"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral",
+        "state": "stoned"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "x": 0.8,
+        "pose": "give",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Your dad doesn't",
+      "bg": "toon_zbstill",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "hand"
+      ],
+      "hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "So you faint. Nobody catches you. You stay down there. It's kind of nice. His hand is still out.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zbfaint",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "fall",
+        "mood": "neutral",
+        "state": "stoned"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "x": 0.8,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So you",
+      "bg": "toon_zbfaint",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Nobody"
+      ],
+      "snd": [
+       [
+        "thud",
+        1.1,
+        0.7
+       ]
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "lie",
+        "mood": "happy",
+        "state": "stoned"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "x": 0.8,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You stay",
+      "bg": "toon_zbnice",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "nice",
+       "hand"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "Fine. You hand it over. It wants your face. So you make a different face. Still locked. You've never been so ^damn proud.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zbface",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral",
+        "state": "stoned"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "x": 0.8,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Fine",
+      "bg": "toon_zbface",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "face",
+       "different"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral",
+        "state": "stoned"
+       }
+      ],
+      "on": "Still",
+      "bg": "toon_zblock",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "flex",
+        "mood": "smug",
+        "state": "stoned"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "x": 0.8,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You've",
+      "bg": "toon_zbproud",
+      "insert": "plano",
+      "nudge": false
+     }
+    ]
+   },
+   "figurative": [
+    "hand it over"
+   ]
+  },
+  {
+   "id": "s7",
+   "narration": "Eleven seconds. Your face starts to shake. Then you sneeze. Unlocked.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zbshake",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "shiver",
+        "mood": "scared",
+        "state": "stoned"
+       }
+      ],
+      "on": "Eleven",
+      "bg": "toon_zbshake",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "shake"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "bow",
+        "mood": "neutral",
+        "state": "stoned"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "x": 0.8,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Then you",
+      "bg": "toon_zbsneeze",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "sneeze"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral",
+        "state": "stoned"
+       }
+      ],
+      "on": "Unlocked",
+      "bg": "toon_zbopen",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true,
+      "snd": [
+       [
+        "ding",
+        0.12,
+        0.7
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "He opens the browser. The first tab says, how to act normal. He types one letter. W. For weather. You can breathe again.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zbfirst",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral",
+        "state": "stoned"
+       }
+      ],
+      "on": "He opens",
+      "bg": "toon_zbfirst",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "first"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral",
+        "state": "stoned"
+       }
+      ],
+      "on": "He types",
+      "bg": "toon_zbtype",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "W"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stretch",
+        "mood": "happy",
+        "state": "stoned"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "x": 0.8,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You can",
+      "bg": "toon_zbbreathe",
+      "insert": "plano",
+      "nudge": false
+     }
+    ]
+   },
+   "figurative": [
+    "opens the browser"
+   ]
+  },
+  {
+   "id": "s9",
+   "narration": "Then your phone finishes it for him. Why is my dad so weird. He reads it. Twice. Then he looks at you for a very long time.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zbweird",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral",
+        "state": "stoned"
+       }
+      ],
+      "on": "Then your",
+      "bg": "toon_zbweird",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Why"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "cover",
+        "mood": "scared",
+        "state": "stoned"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "x": 0.8,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "He reads",
+      "bg": "toon_zbreads",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "looks",
+       "long"
+      ],
+      "snd": [
+       [
+        "crickets",
+        1.6,
+        0.6
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s10",
+   "narration": "And he takes out his own phone. It was in his pocket the whole ^fucking time. He types one letter. Why is my son...",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zbown",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral",
+        "state": "stoned"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "x": 0.8,
+        "pose": "phone",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And he",
+      "bg": "toon_zbown",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "It"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral",
+        "state": "stoned"
+       }
+      ],
+      "on": "He types",
+      "bg": "toon_zbson",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Why"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal",
+ "end_hold": 1.0,
+ "experiment": "réplica del vídeo del padre que pide el móvil (Luis, 30-12)",
+ "comment_hook": "¿Cuál es la primera pestaña que vería tu padre?"
+}
