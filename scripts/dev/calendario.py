@@ -37,15 +37,28 @@ def contenido(repo, ruta, ref):
 
 
 def lanza(repo, flujo, ids):
-    ultimo = lambda: gh("api", f"repos/{repo}/actions/workflows/{flujo}/runs?per_page=1", "--jq", ".workflow_runs[0].id").strip()
-    antes = ultimo()
-    gh("workflow", "run", flujo, "-R", repo, "--ref", "main", "-f", "episode=" + " ".join(ids))
-    for _ in range(60):
-        time.sleep(5)
-        run = ultimo()
-        if run != antes and gh("api", f"repos/{repo}/actions/runs/{run}", "--jq", ".status").strip() == "completed":
-            return "\n".join(x.split("\t", 2)[-1].split(" ", 1)[-1] for x in gh("run", "view", run, "-R", repo, "--log").splitlines())
-    raise RuntimeError(f"{flujo}: no ha terminado")
+    def ultimo():
+        return gh("api", f"repos/{repo}/actions/workflows/{flujo}/runs?per_page=1", "--jq", ".workflow_runs[0].id").strip()
+    for _ in range(6):
+        antes = ultimo()
+        gh("workflow", "run", flujo, "-R", repo, "--ref", "main", "-f", "episode=" + " ".join(ids))
+        run = fin = antes
+        for _ in range(60):
+            time.sleep(5)
+            run = ultimo()
+            fin = run != antes and gh("api", f"repos/{repo}/actions/runs/{run}", "--jq", '.conclusion // ""').strip()
+            if fin:
+                break
+        else:
+            raise RuntimeError(f"{flujo}: no ha terminado")
+        texto = "\n".join(x.split("\t", 2)[-1].split(" ", 1)[-1] for x in gh("run", "view", run, "-R", repo, "--log").splitlines())
+        if fin == "success":
+            return texto
+        malo = re.search(r"^(\S+): en Buffer no aparece", texto, re.M)   # un vídeo que nunca se publicó tumba la consulta entera: se quita y se repite
+        if not malo or malo[1] not in ids:
+            break
+        ids = [i for i in ids if i != malo[1]]
+    raise RuntimeError(f"{repo}: la consulta a Buffer ha fallado (no se escribe nada a medias)")
 
 
 def lee(texto):
@@ -78,10 +91,10 @@ def main():
     os.makedirs(os.path.join(a.carpeta, "fotos"), exist_ok=True)
     videos, sin_nombre = [], []
     for n, (canal, (repo, flujo, carpeta)) in enumerate(CANALES.items()):
-        corte = (dt.date.fromisoformat(desde) - dt.timedelta(days=6)).isoformat()   # los de madrugada son de días antes
+        corte = (dt.date.fromisoformat(desde) - dt.timedelta(days=3)).isoformat()   # los de madrugada son de días antes
         prod = json.loads(contenido(repo, f"{carpeta}/_produced.json", "main"))["episodes"]
         prod = {e["id"]: e for e in (prod if isinstance(prod, list) else prod.values()) if isinstance(e, dict) and e.get("id")}
-        ids = [i for i in gh("api", f"repos/{repo}/contents/cutaway_out?ref=renders", "--jq", ".[].name").split() if i >= corte and i in prod]
+        ids = [i for i in gh("api", f"repos/{repo}/contents/cutaway_out?ref=renders", "--jq", ".[].name").split() if i >= corte and not re.search("ensayo|cine", i)]
         for ep, redes in lee(open(a.logs[n]).read() if a.logs else lanza(repo, flujo, ids)).items():
             info, fijo, sale = prod.get(ep, {}), extra["horas"].get(ep, {}), []
             for red, r in redes.items():
