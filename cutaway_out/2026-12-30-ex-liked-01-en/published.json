@@ -1,0 +1,27 @@
+{
+  "episode_id": "2026-12-30-ex-liked-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b34c3e7ea7c68aecb084e31",
+      "cover_s": 2.28
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b34c3e883506ddadd2bb2d6",
+      "cover_s": 2.28
+    },
+    "youtube": {
+      "ok": true,
+      "via": "direct",
+      "post_id": "zrZtkYbK9VI",
+      "url": "https://youtube.com/shorts/zrZtkYbK9VI",
+      "privacy": "private"
+    }
+  },
+  "due_at": "2026-12-30T22:58:11.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798620133/mayday/episodes/2026-12-30-ex-liked-01-en/c2f80c83926bb882c39c.mp4"
+}
