@@ -1,0 +1,68 @@
+{
+ "camera": {
+  "frames": 1428,
+  "still_pct": 4.4,
+  "longest_still_s": 0.73,
+  "longest_still_at": 101,
+  "jumps": [],
+  "rolls": [],
+  "lens": [],
+  "median_px": 0.97
+ },
+ "bodies": [],
+ "faces": [
+  [
+   674,
+   11,
+   "cashier#17",
+   "cortada"
+  ],
+  [
+   824,
+   10,
+   "tanya#18",
+   "cortada"
+  ]
+ ],
+ "pops": [],
+ "unseen": [],
+ "texts": [],
+ "veils": [],
+ "arms": [
+  [
+   360,
+   3,
+   "hero",
+   "izquierdo",
+   "mesa",
+   6.0
+  ],
+  [
+   147,
+   1,
+   "tanya",
+   "derecho",
+   "mesa",
+   5.6
+  ]
+ ],
+ "held": [],
+ "sunk": [],
+ "loose": {
+  "air": [],
+  "hold": [],
+  "flick": [
+   [
+    1232,
+    "Buffer",
+    "Buffer",
+    1
+   ]
+  ]
+ },
+ "warnings": [
+  "ensayo: a hero se le mete el brazo izquierdo en la mesa (6 cm) en 12.0 s «How»",
+  "ensayo: cashier#17, con la cara cortada 0.4 s desde 22.5 s «Then they»",
+  "ensayo: tanya#18, con la cara cortada 0.3 s desde 27.5 s «They come»"
+ ]
+}

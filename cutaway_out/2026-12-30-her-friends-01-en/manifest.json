@@ -1,0 +1,117 @@
+{
+  "episode_id": "2026-12-30-her-friends-01-en",
+  "title": "When You Meet Your Girlfriend's Friends",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.979,
+  "duration_s": 47.6,
+  "scenes": [
+    {
+      "id": "s01",
+      "start_s": 0.0,
+      "seconds": 6.27
+    },
+    {
+      "id": "s02",
+      "start_s": 6.27,
+      "seconds": 4.5
+    },
+    {
+      "id": "s03",
+      "start_s": 10.77,
+      "seconds": 2.37
+    },
+    {
+      "id": "s04",
+      "start_s": 13.13,
+      "seconds": 3.1
+    },
+    {
+      "id": "s05",
+      "start_s": 16.23,
+      "seconds": 6.17
+    },
+    {
+      "id": "s06",
+      "start_s": 22.4,
+      "seconds": 3.4
+    },
+    {
+      "id": "s07",
+      "start_s": 25.8,
+      "seconds": 5.67
+    },
+    {
+      "id": "s08",
+      "start_s": 31.47,
+      "seconds": 3.8
+    },
+    {
+      "id": "s09",
+      "start_s": 35.27,
+      "seconds": 3.3
+    },
+    {
+      "id": "s10",
+      "start_s": 38.57,
+      "seconds": 3.63
+    },
+    {
+      "id": "s11",
+      "start_s": 42.2,
+      "seconds": 2.23
+    },
+    {
+      "id": "s12",
+      "start_s": 44.43,
+      "seconds": 3.17
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 2.5,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [
+      "color: claridad 87 (bien: 20–84) de 15.0 a 17.0 s",
+      "color: quemado % 66 (bien: 0–24) de 13.0 a 19.0 s",
+      "color: color 6 (bien: 12–99) de 16.0 a 19.0 s",
+      "ensayo: a hero se le mete el brazo izquierdo en la mesa (6 cm) en 12.0 s «How»",
+      "ensayo: cashier#17, con la cara cortada 0.4 s desde 22.5 s «Then they»",
+      "ensayo: tanya#18, con la cara cortada 0.3 s desde 27.5 s «They come»"
+    ],
+    "motion": {
+      "any_moving_pct": 98.0,
+      "local_moving_pct": 97.8,
+      "dead_pct": 2.0,
+      "longest_dead_s": 0.17,
+      "moving_area_pct": 13.3,
+      "composition_change_s": 1.98,
+      "hard_cuts": 8
+    },
+    "color": {
+      "claridad": 65.4,
+      "contraste": 23.2,
+      "negro %": 1.1,
+      "quemado %": 1.9,
+      "color": 38.9,
+      "sombra": 18.3
+    },
+    "duration_s": 47.6,
+    "lufs": -14.2,
+    "size_mb": 32.2,
+    "flashes": [],
+    "redrawn": []
+  },
+  "commit": "a85fb18e23a274a09bdfbae4cc0f69ddec78626d",
+  "audio_sync": {
+    "cuts": 11,
+    "on_beat_pct": 81.8,
+    "median_offset_ms": 45
+  }
+}

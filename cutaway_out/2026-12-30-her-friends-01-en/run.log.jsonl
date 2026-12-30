@@ -1,0 +1,15 @@
+{"ts": "2026-12-30T08:06:17", "event": "episode_valid", "episode": "2026-12-30-her-friends-01-en", "scenes": 12, "words": 146}
+{"ts": "2026-12-30T08:06:17", "event": "voice_done", "engine": "gemini-3.8-flash-tts", "reused": true}
+{"ts": "2026-12-30T08:06:17", "event": "voice_pauses", "before_s": 69.59, "after_s": 45.34, "removed_s": 24.25, "longest_gap_s": 0.46}
+{"ts": "2026-12-30T08:06:17", "event": "voice_paced", "raw_s": 69.59, "tight_s": 45.34, "tempo": 1.0, "wps": 3.22}
+{"ts": "2026-12-30T08:06:23", "event": "subtitles_forced", "match": 0.979, "words": 146}
+{"ts": "2026-12-30T08:06:23", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-30T08:06:23", "event": "timeline", "method": "forced", "duration_s": 47.6, "cuts": [6.27, 10.77, 13.13, 16.23, 22.4, 25.8, 31.47, 35.27, 38.57, 42.2, 44.43]}
+{"ts": "2026-12-30T08:06:24", "event": "mouth", "shapes": 14, "accents": 50}
+{"ts": "2026-12-30T08:06:24", "event": "comedy_music", "ok": true, "tunes": [[0.0, "duelo"]], "stings": [[46.85, "boton"]]}
+{"ts": "2026-12-30T08:06:26", "event": "sfx_done", "cam_sfx": true, "punch_sfx": false}
+{"ts": "2026-12-30T08:17:46", "event": "parts_joined", "parts": 12, "redone": [], "ok": true, "seconds": 1.2}
+{"ts": "2026-12-30T08:19:44", "event": "rehearsal", "seconds": 119.9, "jumps": 0, "bodies": 0, "pops": 0, "still_pct": 4.4}
+{"ts": "2026-12-30T08:21:27", "event": "repair", "checked": 20, "fixed": [], "seconds": 221.7}
+{"ts": "2026-12-30T08:21:40", "event": "mixdown", "master_lufs": -14.2, "clear": {"words": 145, "covered": 11, "worst_db": 3.8, "now_db": 6.9}, "far": [], "echo": ["hall", "small"], "effects": {"n": 32, "buried": 2, "lost": [22.6]}}
+{"ts": "2026-12-30T08:23:24", "event": "qa", "passed": true, "problems": [], "warnings": ["color: claridad 87 (bien: 20–84) de 15.0 a 17.0 s", "color: quemado % 66 (bien: 0–24) de 13.0 a 19.0 s", "color: color 6 (bien: 12–99) de 16.0 a 19.0 s", "ensayo: a hero se le mete el brazo izquierdo en la mesa (6 cm) en 12.0 s «How»", "ensayo: cashier#17, con la cara cortada 0.4 s desde 22.5 s «Then they»", "ensayo: tanya#18, con la cara cortada 0.3 s desde 27.5 s «They come»"], "motion": {"any_moving_pct": 98.0, "local_moving_pct": 97.8, "dead_pct": 2.0, "longest_dead_s": 0.17, "moving_area_pct": 13.3, "composition_change_s": 1.98, "hard_cuts": 8}, "color": {"claridad": 65.4, "contraste": 23.2, "negro %": 1.1, "quemado %": 1.9, "color": 38.9, "sombra": 18.3}, "duration_s": 47.6, "lufs": -14.2, "size_mb": 32.2, "flashes": [], "redrawn": []}
