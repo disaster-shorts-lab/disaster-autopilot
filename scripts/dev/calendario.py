@@ -54,10 +54,11 @@ def lanza(repo, flujo, ids):
         texto = "\n".join(x.split("\t", 2)[-1].split(" ", 1)[-1] for x in gh("run", "view", run, "-R", repo, "--log").splitlines())
         if fin == "success":
             return texto
-        malo = re.search(r"^(\S+): en Buffer no aparece", texto, re.M)   # un vídeo que nunca se publicó tumba la consulta entera: se quita y se repite
-        if not malo or malo[1] not in ids:
+        malo = re.search(r"^(\S+): en Buffer no aparece|releases/(\S+)\.json'", texto, re.M)   # un vídeo que nunca se publicó tumba la consulta entera: se quita y se repite
+        malo = malo and (malo[1] or malo[2])
+        if malo not in ids:
             break
-        ids = [i for i in ids if i != malo[1]]
+        ids = [i for i in ids if i != malo]
     raise RuntimeError(f"{repo}: la consulta a Buffer ha fallado (no se escribe nada a medias)")
 
 
