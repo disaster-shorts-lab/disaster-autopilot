@@ -10,17 +10,17 @@ import { drawn, inked } from "./Props28";
 type O = Record<string, any>;
 const PI = Math.PI, INK = 0x23252c, WHITE = 0xffffff, STEEL = 0xc2c8d2, RED = 0xd6303a, GOLD = 0xffc23a, OLIVE = 0x6f7f3a, WINE = 0xa82848, CREAM = 0xfff0d8;
 const num = (c: any, d: number) => (c === undefined ? d : typeof c === "string" ? parseInt(c.replace("#", ""), 16) : c), rnd = (n: number) => { const x = Math.sin(n * 91.3458 + 47.17) * 47453.5453; return x - Math.floor(x); };
-const headOf = (root: THREE.Object3D) => { let h: THREE.Object3D | null = null; root.traverse((q) => { if (!h && q.userData.head) h = q; }); return h as THREE.Object3D | null; };
-const isSkin = (c: number) => { const r = c >> 16, g = (c >> 8) & 255, b = c & 255; return r > 0x60 && r > g + 0x18 && g > b + 0x0c && g > 0x3a && g < 0xe0 && g > r * 0.52 && g < r * 0.88; };
+export const headOf = (root: THREE.Object3D) => { let h: THREE.Object3D | null = null; root.traverse((q) => { if (!h && q.userData.head) h = q; }); return h as THREE.Object3D | null; };
+export const isSkin = (c: number) => { const r = c >> 16, g = (c >> 8) & 255, b = c & 255; return r > 0x60 && r > g + 0x18 && g > b + 0x0c && g > 0x3a && g < 0xe0 && g > r * 0.52 && g < r * 0.88; };
 /** Tiñe toda la ropa (no la cabeza ni la piel; con `all` también las manos). */
-function dye(root: THREE.Object3D, c: number, all = false, legs = true) {
+export function dye(root: THREE.Object3D, c: number, all = false, legs = true) {
   const head = headOf(root), L = new Set<THREE.Object3D>(((root.userData.legs as { hip: THREE.Object3D }[] | undefined) ?? []).map((l) => l.hip)), up = (o: THREE.Object3D, f: (q: THREE.Object3D) => boolean) => { for (let q: THREE.Object3D | null = o; q; q = q.parent) if (f(q)) return true; return false; }, M = new Map<THREE.Material, THREE.Material>();
   root.traverse((o) => { const m = o as THREE.Mesh, a = m.material as THREE.MeshToonMaterial; if (!m.isMesh || Array.isArray(m.material) || !a.color || o.userData.noInk || up(o, (q) => q === head) || (!legs && up(o, (q) => L.has(q)))) return; if (!all && isSkin(a.color.getHex())) return; if (!M.has(a)) { const n = a.clone(); n.color.set(c); if ("map" in n) n.map = null; M.set(a, n); } m.material = M.get(a)!; });
 }
-const toon = (like: THREE.Object3D, c: number) => { let mat: THREE.Material | null = null; like.traverse((o) => { const m = o as THREE.Mesh; if (!mat && m.isMesh && !Array.isArray(m.material) && (m.material as THREE.MeshToonMaterial).isMeshToonMaterial && !(m.material as THREE.MeshToonMaterial).map) mat = m.material as THREE.Material; }); const n = (mat ? (mat as THREE.Material).clone() : new THREE.MeshToonMaterial()) as THREE.MeshToonMaterial; n.color.set(c); return n; };
+export const toon = (like: THREE.Object3D, c: number) => { let mat: THREE.Material | null = null; like.traverse((o) => { const m = o as THREE.Mesh; if (!mat && m.isMesh && !Array.isArray(m.material) && (m.material as THREE.MeshToonMaterial).isMeshToonMaterial && !(m.material as THREE.MeshToonMaterial).map) mat = m.material as THREE.Material; }); const n = (mat ? (mat as THREE.Material).clone() : new THREE.MeshToonMaterial()) as THREE.MeshToonMaterial; n.color.set(c); return n; };
 const local = (o: THREE.Object3D, b: THREE.Box3) => b.applyMatrix4(new THREE.Matrix4().copy(o.matrixWorld).invert());
-function bodyBox(root: THREE.Object3D) { root.updateMatrixWorld(true); const h = headOf(root)!, t = h.parent!; const hb = local(h, new THREE.Box3().setFromObject(h)); const w = new THREE.Box3().setFromObject(root), W = local(t, w.clone()); return { h, t, hb, W, hy: h.position.y, s: h.scale.x }; }
-const add = (g: THREE.Object3D, geo: THREE.BufferGeometry, mat: THREE.Material, x: number, y: number, z: number) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = true; m.userData.keep = true; g.add(m); return m; };
+export function bodyBox(root: THREE.Object3D) { root.updateMatrixWorld(true); const h = headOf(root)!, t = h.parent!; const hb = local(h, new THREE.Box3().setFromObject(h)); const w = new THREE.Box3().setFromObject(root), W = local(t, w.clone()); return { h, t, hb, W, hy: h.position.y, s: h.scale.x }; }
+export const add = (g: THREE.Object3D, geo: THREE.BufferGeometry, mat: THREE.Material, x: number, y: number, z: number) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = true; m.userData.keep = true; g.add(m); return m; };
 
 /** TRAJE DE ARTIFICIERO: todo verde y acolchado, cuello alto, peto BOMB SQUAD y casco con visera (`helmet` false = sin él). */
 export function bombSuit(root: THREE.Object3D, helmet = true) {

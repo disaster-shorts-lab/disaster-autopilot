@@ -61,7 +61,7 @@ import * as PYT from "./PiecesYacht";
 import * as PPL from "./PiecesPal";
 import * as PCK from "./PiecesCake";
 import * as PBM from "./PiecesBomb";
-import * as PPH from "./PiecesPhone";
+import * as PPH from "./PiecesPhone"; import * as PML from "./PiecesMall";
 import * as PM30 from "./Pieces30";
 import * as PM31 from "./Pieces31";
 import * as PM32 from "./Pieces32";
@@ -2235,6 +2235,18 @@ export const PROPS: Record<string, PropFn> = {
   black_van(A, k, x, z, ry, o) { PBM.blackVan(k, own(k, x, z, ry, o), o); void A; },
   city_hall(A, k, x, z, ry, o) { PBM.cityHall(k, own(k, x, z, ry, o), o); void A; },
   mortgage_sign(A, k, x, z, ry, o) { PBM.mortgageSign(k, own(k, x, z, ry, o), o); void A; },
+  mall_hall(A, k, x, z, ry, o) { PML.mallHall(k, own(k, x, z, ry, o), o); void A; },
+  mall_map(A, k, x, z, ry, o) { PML.mallMap(k, own(k, x, z, ry, o), o); void A; },
+  glass_doors(A, k, x, z, ry, o) { PML.glassDoors(k, own(k, x, z, ry, o), o); void A; },
+  costume_stand(A, k, x, z, ry, o) { PML.costumeStand(k, own(k, x, z, ry, o), o); void A; },
+  shop_tv(A, k, x, z, ry, o) { PML.shopTv(k, own(k, x, z, ry, o), o); void A; },
+  spy_hall(A, k, x, z, ry, o) { PML.spyHall(k, own(k, x, z, ry, o), o); void A; },
+  chip_machine(A, k, x, z, ry, o) { PML.chipMachine(k, own(k, x, z, ry, o), o); void A; },
+  melty_bar(A, k, x, z, ry, o) { PML.meltyBar(k, own(k, x, z, ry, o), o); void A; },
+  slow_pop(A, k, x, z, ry, o) { PML.slowPop(k, own(k, x, z, ry, o), o); void A; },
+  bullet_train(A, k, x, z, ry, o) { PML.bulletTrain(k, own(k, x, z, ry, o), o); void A; },
+  kid_train(A, k, x, z, ry, o) { PML.kidTrain(k, own(k, x, z, ry, o), o); void A; },
+  wing_car(A, k, x, z, ry, o) { PML.wingCar(k, own(k, x, z, ry, o), o); void A; },
   pocket_phone(A, k, x, z, ry, o) { PPH.pocketPhone(k, own(k, x, z, ry, o), o); void A; },
   arm_tv(A, k, x, z, ry, o) { PPH.armTv(k, own(k, x, z, ry, o), o); void A; },
   nail_bar(A, k, x, z, ry, o) { PPH.nailBar(k, own(k, x, z, ry, o), o); void A; },

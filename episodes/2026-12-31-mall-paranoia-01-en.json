@@ -1,0 +1,1095 @@
+{
+ "episode_id": "2026-12-31-mall-paranoia-01-en",
+ "title": "What If You And Gary Thought The Mall Was Following You?",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "comedy",
+ "tune": "golpe",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "karaoke",
+ "auto_gags": false,
+ "auto_hour": false,
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "twist",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "comedy",
+  "topic": "us_satire",
+  "title": "what_if",
+  "cast": "secondary",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "You and Gary are way too high at the mall. Don't move. They know we're here.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zdmall",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "SOMEBODY IS",
+      "hi": "FOLLOWING US",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "recoil",
+        "mood": "scared"
+       },
+       {
+        "type": "mascot",
+        "who": "secondary",
+        "x": 0.8,
+        "pose": "point",
+        "mood": "scared"
+       }
+      ],
+      "on": "You and",
+      "bg": "toon_zdmall",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Don't",
+       "know"
+      ]
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "secondary",
+     "text": "Don't move. They know we're here."
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "narration": "Gary. It's a map. It says, you are here. How the ^fuck do they know that?!",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zdmap",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Gary",
+      "bg": "toon_zdmap",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "you"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "scream",
+        "mood": "shock"
+       }
+      ],
+      "on": "How",
+      "bg": "toon_zdhow",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "So you run through three stores, and hide behind a glass door. It opens. It's automatic.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zdrun",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "run",
+        "mood": "scared"
+       },
+       {
+        "type": "mascot",
+        "who": "secondary",
+        "x": 0.8,
+        "pose": "run",
+        "mood": "scared"
+       }
+      ],
+      "on": "So you",
+      "bg": "toon_zdrun",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "hide",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "secondary",
+        "x": 0.8,
+        "pose": "hide",
+        "mood": "neutral"
+       }
+      ],
+      "on": "and hide",
+      "bg": "toon_zdglass",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "opens"
+      ],
+      "snd": [
+       [
+        "whoosh",
+        2.0,
+        0.5
+       ]
+      ]
+     }
+    ]
+   },
+   "seen": {
+    "door": "glass_doors"
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "On the other side of the mall, there's another map. Bro. The ^fucking dot moved.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zddot",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "On the",
+      "bg": "toon_zddot",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "another"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "secondary",
+        "x": 0.8,
+        "pose": "panic",
+        "mood": "shock"
+       }
+      ],
+      "on": "Bro",
+      "bg": "toon_zdmoved",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "secondary",
+     "text": "Bro. The ^fucking dot moved."
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "narration": "We gotta blend in. Two minutes later, you're somebody's grandma, and Gary is a princess.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zdblend",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "secondary",
+        "x": 0.8,
+        "pose": "give",
+        "mood": "neutral"
+       }
+      ],
+      "on": "We gotta",
+      "bg": "toon_zdblend",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "shrug",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "secondary",
+        "x": 0.8,
+        "pose": "flex",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Two",
+      "bg": "toon_zdcost",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Gary"
+      ]
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "secondary",
+     "text": "We gotta blend in."
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "narration": "Why the ^fuck are you a princess? Bro, they're looking for two dudes. Fair enough.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zdwhy",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Why",
+      "bg": "toon_zdwhy",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "secondary",
+        "x": 0.8,
+        "pose": "point",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Bro",
+      "bg": "toon_zddudes",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Fair"
+      ]
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "secondary",
+     "text": "Bro, they're looking for two dudes."
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "narration": "You go into a clothing store and look up. There's a TV. With a grandma and a princess on it. Damn. They're good.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zdtv",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "wave",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "secondary",
+        "x": 0.8,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You go",
+      "bg": "toon_zdtv",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "TV",
+       "grandma"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "secondary",
+        "x": 0.8,
+        "pose": "stand",
+        "mood": "scared"
+       }
+      ],
+      "on": "Damn",
+      "bg": "toon_zdgood",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "secondary",
+     "text": "Damn. They're good."
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "narration": "So you split up. You sneak through a hallway full of lasers, find a keypad, and somehow, you know the code. B seven. I'm in.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zdsplit",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "run",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "secondary",
+        "x": 0.8,
+        "pose": "run",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So you",
+      "bg": "toon_zdsplit",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "sneak",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You sneak",
+      "bg": "toon_zdlaser",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "find",
+      "bg": "toon_zdpad",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "B"
+      ],
+      "snd": [
+       [
+        "ding",
+        1.6,
+        0.5
+       ]
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "I'm",
+      "bg": "toon_zdin",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s9",
+   "narration": "Your chips got stuck.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zdstuck",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "facepalm",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Your",
+      "bg": "toon_zdstuck",
+      "insert": "plano",
+      "nudge": false,
+      "snd": [
+       [
+        "thud",
+        0.6,
+        0.7
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s10",
+   "narration": "Then Gary calls. They're shooting at me! You hide behind a microwave. A bullet goes past your face, in slow motion.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zdcall",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "secondary",
+        "x": 0.8,
+        "pose": "phone",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Then",
+      "bg": "toon_zdcall",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "shooting"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "hide",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You hide",
+      "bg": "toon_zdmicro",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ],
+      "on": "A bullet",
+      "bg": "toon_zdbullet",
+      "insert": "plano",
+      "nudge": false,
+      "snd": [
+       [
+        "whoosh",
+        0.3,
+        0.7
+       ]
+      ]
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "secondary",
+     "text": "They're shooting at me!"
+    }
+   ],
+   "figurative": [
+    "shooting"
+   ]
+  },
+  {
+   "id": "s11",
+   "narration": "Why does it smell like butter? It's a guy making popcorn.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zdbutter",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Why",
+      "bg": "toon_zdbutter",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "It's",
+      "bg": "toon_zdpop",
+      "insert": "plano",
+      "nudge": false,
+      "snd": [
+       [
+        "ding",
+        0.2,
+        0.5
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s12",
+   "narration": "Then the floor shakes. Get in the ^fucking train! You're doing a hundred miles an hour! You look left. A mall cop is walking next to you.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zdgetin",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "secondary",
+        "x": 0.8,
+        "pose": "scream",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Then",
+      "bg": "toon_zdgetin",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Get"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "cheer",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "secondary",
+        "x": 0.8,
+        "pose": "scream",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You're",
+      "bg": "toon_zdhundred",
+      "insert": "plano",
+      "nudge": false,
+      "snd": [
+       [
+        "whoosh",
+        0.1,
+        0.8
+       ]
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "cop",
+        "x": 0.8,
+        "pose": "walk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You look",
+      "bg": "toon_zdkid",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "mall"
+      ]
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "secondary",
+     "text": "Get in the ^fucking train!"
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "narration": "Relax, I got us a driver. A black car pulls up. Both packages secured. Gary, put your seat belt on. Mom?!",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zddriver",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "secondary",
+        "x": 0.8,
+        "pose": "point",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Relax",
+      "bg": "toon_zddriver",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "pulls"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Both",
+      "bg": "toon_zdmom",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Gary"
+      ],
+      "shows": "flight"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ],
+      "on": "Mom",
+      "bg": "toon_zdmomq",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "secondary",
+     "text": "Relax, I got us a driver."
+    },
+    {
+     "who": "mom",
+     "text": "Both packages secured. Gary, put your seat belt on."
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "narration": "You finally get home. Nobody followed you. Then your phone lights up. How was your visit today?",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zdhome",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stretch",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "secondary",
+        "x": 0.8,
+        "pose": "cheer",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You finally",
+      "bg": "toon_zdhome",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Nobody"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Then",
+      "bg": "toon_zdphone",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "How"
+      ],
+      "snd": [
+       [
+        "ding",
+        0.9,
+        0.7
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s15",
+   "narration": "Bro. You brought them to the ^fucking house.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zdend",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "write",
+        "mood": "scared"
+       },
+       {
+        "type": "mascot",
+        "who": "secondary",
+        "x": 0.8,
+        "pose": "point",
+        "mood": "angry"
+       }
+      ],
+      "on": "Bro",
+      "bg": "toon_zdend",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "brought"
+      ]
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "secondary",
+     "text": "Bro. You brought them to the ^fucking house."
+    }
+   ]
+  }
+ ],
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal",
+ "end_hold": 1.0,
+ "experiment": "réplica del vídeo de la paranoia en el centro comercial (Luis, 30-12)",
+ "comment_hook": "Etiqueta al amigo que elegiría ir de princesa"
+}
