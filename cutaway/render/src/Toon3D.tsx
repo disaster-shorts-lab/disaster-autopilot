@@ -1034,7 +1034,7 @@ function camera(k: Kit, name: string): Built {
   };
   const physObjs: THREE.Object3D[] = []; k.s.traverse((o) => { if (o.userData.physics) physObjs.push(o); });
   const physNow = () => physObjs.map((o) => ({ b: new THREE.Box3().setFromObject(o) }));
-  const inFront = (bs: { b: THREE.Box3 }[]) => bs.find((x) => !x.b.isEmpty() && x.b.max.z > d.stand - 0.25 && x.b.min.x < 3.5 && x.b.max.x > -3.5 && x.b.max.y > 0.05 && x.b.min.y < 2.5);
+  const inFront = (bs: { b: THREE.Box3; o?: THREE.Object3D }[]) => bs.find((x) => !x.b.isEmpty() && x.b.max.z - (x.o?.userData.kind === "tree" ? 0.2 * (x.b.max.z - x.b.min.z) : 0) /* la copa es redonda: las esquinas de su caja, aire */ > d.stand - 0.25 && x.b.min.x < 3.5 && x.b.max.x > -3.5 && x.b.max.y > 0.05 && x.b.min.y < 2.5);
   // El personaje se dibuja delante: nada puede quedar delante de él (si no, una valla le «atravesaría»). Se simulan 40 s del escenario.
   // Un sitio con la cámara puesta a mano (`plano`, 26-12-2026) no lleva al protagonista del beat: va dentro como pieza, y la gente se junta y se toca a propósito (siete a gatas en corro).
   if (!k.focus?.userData.plano) for (let tt = 0; tt <= 40; tt += 0.5) {

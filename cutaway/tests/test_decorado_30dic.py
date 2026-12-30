@@ -21,9 +21,9 @@ const require = createRequire(process.cwd() + "/package.json"), { build } = requ
 const ctx = new Proxy({}, { get: (_, k) => (k === "measureText" ? () => ({ width: 10 }) : k === "createLinearGradient" || k === "createRadialGradient" ? () => ({ addColorStop() {} }) : k === "getImageData" ? (x, y, w, h) => ({ data: new Uint8ClampedArray(w * h * 4) }) : () => {}), set: () => true });
 globalThis.document = { createElement: () => ({ width: 0, height: 0, getContext: () => ctx, style: {} }) };
 const file = path.join(mkdtempSync(path.join(os.tmpdir(), "rig-")), "r.mjs");
-await build({ stdin: { contents: 'export {__rigTest as R, initPhysics, soot} from "./Toon3D"; export {setUpgrades} from "./upgrades"; export * as St from "./Stage"; export * as Vw from "./View"; export { between2, handFaces } from "./Framing"; export {setNarrator} from "./Toon3D"; export * as THREE from "three";', resolveDir: path.join(process.cwd(), "src") }, bundle: true, platform: "node", format: "esm", outfile: file, logLevel: "error",
+await build({ stdin: { contents: 'export {__rigTest as R, initPhysics, soot} from "./Toon3D"; export {setUpgrades} from "./upgrades"; export * as St from "./Stage"; export * as Vw from "./View"; export { between2, handFaces, HAND_MOST, HAND_SHIFT } from "./Framing"; export {setNarrator} from "./Toon3D"; export * as THREE from "three";', resolveDir: path.join(process.cwd(), "src") }, bundle: true, platform: "node", format: "esm", outfile: file, logLevel: "error",
   loader: { ".wasm": "binary", ".woff2": "dataurl", ".ttf": "dataurl", ".png": "dataurl", ".jpg": "dataurl" }, banner: { js: 'import {createRequire as __cr} from "node:module"; const require=__cr(import.meta.url);' } });
-const { R, initPhysics, setUpgrades, St, Vw, THREE, soot, between2, handFaces } = await import(pathToFileURL(file).href);
+const { R, initPhysics, setUpgrades, St, Vw, THREE, soot, between2, handFaces, HAND_MOST, HAND_SHIFT } = await import(pathToFileURL(file).href);
 await initPhysics(); setUpgrades(["clay_depth", "tight_frame", "cast_v2", "body_v2", "hero_body", "hd_3d", "cel_look", "clean_frame"]);
 const out = {}, site = (n) => { const b = R.SETS["toon_" + n](); b.s.updateMatrixWorld(true); return { b, put: [...St.STAGED.put], theme: St.STAGED.theme, turn: St.STAGED.turn }; };
 const kin = (b, kind) => b.s.children.filter((o) => o.userData.pieza === kind), box = (o) => new THREE.Box3().setFromObject(o); void [soot, Vw, kin, box];
@@ -101,6 +101,8 @@ def test_what_is_never_in_the_shot_is_not_drawn():
 const { b } = site("hfk"); let on = 0, off = 0, behind = 0; const V = new THREE.Vector3(), f = b.focus; f.updateWorldMatrix(true, false); const at = new THREE.Vector3().setFromMatrixPosition(f.matrixWorld), eye = at.clone().addScaledVector(new THREE.Vector3(0, 0, 1).transformDirection(f.matrixWorld), f.userData.dist), dir = at.clone().sub(eye).normalize();
 b.s.traverse((o) => { if (!o.isMesh || !o.userData.anchored) return; const seen = !o.userData.mergedAway; seen ? on++ : off++; const g = o.geometry; if (!g.boundingSphere) g.computeBoundingSphere(); const q = g.boundingSphere.clone().applyMatrix4(o.matrixWorld); if (seen && !o.castShadow && q.center.clone().sub(eye).dot(dir) < -q.radius - 0.6) behind++; }); Object.assign(out, { on, off, behind });""")
     assert r["off"] > 50 and r["behind"] <= 2, r   # la cámara se mueve: lo que asoma en otro momento del plano se queda
+    m = rig("out.wide = Vw.WIDE; out.most = (1 + HAND_SHIFT) * HAND_MOST;")
+    assert m["wide"] >= m["most"] > 1.3, m   # el cuadro se abre y se corre para no cortar una cara: lo que entra entonces también está
 
 
 def test_one_blanket_for_two_and_a_pillow_under_each_head():
