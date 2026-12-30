@@ -15,7 +15,7 @@ const plain = (g: O, geo: THREE.BufferGeometry, c: number, x: number, y: number,
 
 /** CARA VERDE de mareo: tiñe la piel de la cabeza. */
 export function greenFace(root: THREE.Object3D, k = 0.62) {
-  const h = headOf(root); if (!h) return; const G = new THREE.Color(0x9ccc5a), M = new Map<THREE.Material, THREE.Material>(); h.traverse((o) => { const m = o as THREE.Mesh, a = m.material as THREE.MeshToonMaterial; if (!m.isMesh || Array.isArray(m.material) || !a.color || a.map || !isSkin(a.color.getHex())) return; if (!M.has(a)) { const n = a.clone(); n.color.lerp(G, k); M.set(a, n); } m.material = M.get(a)!; });
+  const h = headOf(root); if (!h) return; const G = new THREE.Color(0x9ccc5a), M = new Map<THREE.Material, THREE.Material>(); h.traverse((o) => { const m = o as THREE.Mesh, a = m.material as THREE.MeshToonMaterial; if (!m.isMesh || Array.isArray(m.material) || !a.color || a.map || !isSkin(a.color.getHex())) return; if (!M.has(a)) { const n = a.clone(); n.color.lerp(G, k); M.set(a, n); } m.material = M.get(a)!; }); root.traverse((o) => { if (!o.userData.handRig) return; o.traverse((q) => { const m = q as THREE.Mesh, a = m.material as THREE.MeshToonMaterial; if (!m.isMesh || !a?.color || a.map || !isSkin(a.color.getHex())) return; if (!M.has(a)) { const n = a.clone(); n.color.lerp(G, k); M.set(a, n); } m.material = M.get(a)!; }); });
 }
 /** TAXI DE FRENTE, entero: techo a 1,56 m con el cartel TAXI y el hueco del techo solar (quien sube va a `y` 1,56, z −0,75). `shake`: tiembla. Quien conduce: actor en x 0,42, z −0,55, `y` 0,14, `legs: false`. */
 export function bigTaxi(k: O, g: O, o: O) {

@@ -12,6 +12,7 @@
  "captions_style": "karaoke",
  "auto_gags": false,
  "auto_hour": false,
+ "hics": false,
  "exp": {
   "opening": "mid_action",
   "format": "spiral",

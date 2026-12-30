@@ -38,7 +38,7 @@ export function buildPet(k: O, sp: PetSpec, who: string, T: (c: number) => THREE
     const paw = k.group(0, -B + 0.042, 0, knee) as THREE.Group; k.ball(0.058, sp.fur2, 0.02, 0, 0, paw).scale.set(1.35, 0.72, 1.05); return { hip, knee, paw, fx, fz }; });
   const neck = k.group(L * 0.5, 0.14, 0, spine) as THREE.Group; k.cyl(0.11, 0.12, 0.045, sp.collar, 0, 0.02, 0, neck); k.ball(0.03, 0xffd23a, 0.03, -0.02, 0.1, neck);
   k.cyl(0.095, 0.125, 0.2, sp.fur, 0.0, -0.02, 0, neck);
-  const head = k.group(0.06, 0.2, 0, neck) as THREE.Group; k.ball(0.2, sp.fur, 0, 0, 0, head).scale.set(1, 0.95, 1.05);
+  const head = k.group(0.06, 0.2, 0, neck) as THREE.Group; head.userData.petHead = true; k.ball(0.2, sp.fur, 0, 0, 0, head).scale.set(1, 0.95, 1.05);
   k.ball(0.1, sp.fur2, 0.15, -0.06, 0, head).scale.set(dog ? 1.2 : 0.7, 0.75, 1); k.ball(0.04, sp.nose, dog ? 0.27 : 0.22, -0.03, 0, head);
   const jaw = k.group(0.1, -0.1, 0, head) as THREE.Group; k.ball(0.07, sp.fur2, 0.04, 0, 0, jaw).scale.set(1.3, 0.5, 0.9);
   const tongue = k.box(0.1, 0.015, 0.06, 0xe85a7a, 0.1, dog ? -0.02 : 0.03, 0, 0.005, jaw); tongue.visible = dog;
