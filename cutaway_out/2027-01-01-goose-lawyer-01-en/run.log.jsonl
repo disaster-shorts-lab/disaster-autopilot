@@ -1,0 +1,16 @@
+{"ts": "2026-12-30T18:34:36", "event": "episode_valid", "episode": "2027-01-01-goose-lawyer-01-en", "scenes": 10, "words": 233}
+{"ts": "2026-12-30T18:34:36", "event": "voice_done", "engine": "gemini-3.8-flash-tts", "reused": true}
+{"ts": "2026-12-30T18:34:36", "event": "voice_pauses", "before_s": 98.11, "after_s": 76.36, "removed_s": 21.75, "longest_gap_s": 0.46}
+{"ts": "2026-12-30T18:34:36", "event": "voice_paced", "raw_s": 98.11, "tight_s": 76.36, "tempo": 1.0, "wps": 3.05}
+{"ts": "2026-12-30T18:34:49", "event": "subtitles_forced", "match": 1.0, "words": 233}
+{"ts": "2026-12-30T18:34:49", "event": "bleeps", "n": 2}
+{"ts": "2026-12-30T18:34:49", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-30T18:34:49", "event": "timeline", "method": "forced", "duration_s": 78.27, "cuts": [7.1, 16.33, 24.9, 36.07, 41.07, 48.37, 55.73, 61.77, 69.77]}
+{"ts": "2026-12-30T18:34:50", "event": "mouth", "shapes": 14, "accents": 72}
+{"ts": "2026-12-30T18:34:51", "event": "comedy_music", "ok": true, "tunes": [[0.0, "golpe"]], "stings": [[42.884, "amor"], [77.51666666666667, "boton"]]}
+{"ts": "2026-12-30T18:34:55", "event": "sfx_done", "cam_sfx": true, "punch_sfx": false}
+{"ts": "2026-12-30T18:54:21", "event": "parts_joined", "parts": 10, "redone": [], "ok": true, "seconds": 1.6}
+{"ts": "2026-12-30T18:58:37", "event": "rehearsal", "seconds": 258.2, "jumps": 0, "bodies": 0, "pops": 0, "still_pct": 9.7}
+{"ts": "2026-12-30T19:00:50", "event": "repair", "checked": 20, "fixed": [], "seconds": 389.4}
+{"ts": "2026-12-30T19:01:14", "event": "mixdown", "master_lufs": -14.0, "clear": {"words": 231, "covered": 7, "worst_db": 0.8, "now_db": 6.7}, "far": [], "echo": ["hall", "small"]}
+{"ts": "2026-12-30T19:05:13", "event": "qa", "passed": true, "problems": [], "warnings": ["movimiento: cortes secos = 20 (objetivo <= 12)", "ensayo: a hero se le mete el brazo izquierdo en la mesa (10 cm) en 7.6 s «So you»", "ensayo: gary#17, con la cara cortada 1.9 s desde 20.9 s «They say»", "ensayo: el letrero «DEFENSE» se corta por el borde (52 %) en 16.4 s «Your client»", "ensayo: el letrero «THE PEOPLE» se corta por el borde (49 %) en 58.2 s «The other»", "ensayo: el letrero «COUNTY COURT» se corta por el borde (20 %) en 17.8 s «Your client»"], "motion": {"any_moving_pct": 97.6, "local_moving_pct": 97.5, "dead_pct": 2.4, "longest_dead_s": 0.73, "moving_area_pct": 16.8, "composition_change_s": 2.06, "hard_cuts": 20}, "color": {"claridad": 56.1, "contraste": 21.3, "negro %": 0.8, "quemado %": 2.9, "color": 33.0, "sombra": 17.7}, "duration_s": 78.27, "lufs": -14.1, "size_mb": 55.2, "flashes": [], "redrawn": []}

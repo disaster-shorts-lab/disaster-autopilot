@@ -1,0 +1,81 @@
+{
+ "camera": {
+  "frames": 2348,
+  "still_pct": 9.7,
+  "longest_still_s": 2.4,
+  "longest_still_at": 2276,
+  "jumps": [],
+  "rolls": [],
+  "lens": [],
+  "median_px": 0.84
+ },
+ "bodies": [],
+ "faces": [
+  [
+   626,
+   56,
+   "gary#17",
+   "cortada"
+  ],
+  [
+   682,
+   16,
+   "gary#17",
+   "fuera"
+  ]
+ ],
+ "pops": [],
+ "unseen": [],
+ "texts": [
+  [
+   492,
+   "DEFENSE",
+   52,
+   1.4
+  ],
+  [
+   534,
+   "COUNTY COURT",
+   20,
+   1.0
+  ],
+  [
+   1524,
+   "WITNESS",
+   6,
+   2.2
+  ],
+  [
+   1746,
+   "THE PEOPLE",
+   49,
+   0.4
+  ],
+  [
+   1992,
+   "COUNTY COURT",
+   10,
+   1.0
+  ]
+ ],
+ "veils": [],
+ "arms": [
+  [
+   228,
+   5,
+   "hero",
+   "izquierdo",
+   "mesa",
+   10.5
+  ]
+ ],
+ "held": [],
+ "sunk": [],
+ "warnings": [
+  "ensayo: a hero se le mete el brazo izquierdo en la mesa (10 cm) en 7.6 s «So you»",
+  "ensayo: gary#17, con la cara cortada 1.9 s desde 20.9 s «They say»",
+  "ensayo: el letrero «DEFENSE» se corta por el borde (52 %) en 16.4 s «Your client»",
+  "ensayo: el letrero «THE PEOPLE» se corta por el borde (49 %) en 58.2 s «The other»",
+  "ensayo: el letrero «COUNTY COURT» se corta por el borde (20 %) en 17.8 s «Your client»"
+ ]
+}
