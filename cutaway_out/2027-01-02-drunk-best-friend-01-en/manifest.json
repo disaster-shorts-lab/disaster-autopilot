@@ -1,0 +1,131 @@
+{
+  "episode_id": "2027-01-02-drunk-best-friend-01-en",
+  "title": "What If Your Best Friend Was Even Drunker Than You?",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.983,
+  "duration_s": 85.53,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 4.17
+    },
+    {
+      "id": "s2",
+      "start_s": 4.17,
+      "seconds": 7.7
+    },
+    {
+      "id": "s3",
+      "start_s": 11.87,
+      "seconds": 8.47
+    },
+    {
+      "id": "s4",
+      "start_s": 20.33,
+      "seconds": 5.7
+    },
+    {
+      "id": "s5",
+      "start_s": 26.03,
+      "seconds": 5.0
+    },
+    {
+      "id": "s6",
+      "start_s": 31.03,
+      "seconds": 5.03
+    },
+    {
+      "id": "s7",
+      "start_s": 36.07,
+      "seconds": 3.47
+    },
+    {
+      "id": "s8",
+      "start_s": 39.53,
+      "seconds": 5.57
+    },
+    {
+      "id": "s9",
+      "start_s": 45.1,
+      "seconds": 5.1
+    },
+    {
+      "id": "s10",
+      "start_s": 50.2,
+      "seconds": 8.0
+    },
+    {
+      "id": "s11",
+      "start_s": 58.2,
+      "seconds": 8.9
+    },
+    {
+      "id": "s12",
+      "start_s": 67.1,
+      "seconds": 4.7
+    },
+    {
+      "id": "s13",
+      "start_s": 71.8,
+      "seconds": 8.83
+    },
+    {
+      "id": "s14",
+      "start_s": 80.63,
+      "seconds": 4.9
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 9.8,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [
+      "movimiento: cortes secos = 15 (objetivo <= 12)",
+      "color: sombras grises de 72.0 a 73.0 s",
+      "color: sombras grises de 74.0 a 75.5 s",
+      "ensayo: a otis se le mete el brazo izquierdo en el cuerpo del de al lado (4 cm) en 81.0 s «You saved»",
+      "ensayo: hero#10, con la cara cortada 1.4 s desde 10.5 s «He weighs»",
+      "ensayo: hero#10, con la cara cortada 0.4 s desde 48.6 s «Through airport»",
+      "ensayo: cop#11, con la cara cortada 0.7 s desde 49.5 s «Through airport»",
+      "ensayo: el letrero «OPEN» se corta por el borde (58 %) en 26.2 s «You find»",
+      "ensayo: el letrero «FRIES  $3.99» se corta por el borde (52 %) en 28.4 s «He works»",
+      "ensayo: el letrero «WRAP  $8.99» se corta por el borde (52 %) en 28.4 s «He works»"
+    ],
+    "motion": {
+      "any_moving_pct": 96.6,
+      "local_moving_pct": 96.5,
+      "dead_pct": 3.4,
+      "longest_dead_s": 0.4,
+      "moving_area_pct": 14.5,
+      "composition_change_s": 3.17,
+      "hard_cuts": 15
+    },
+    "color": {
+      "claridad": 57.7,
+      "contraste": 24.5,
+      "negro %": 2.2,
+      "quemado %": 0.0,
+      "color": 30.6,
+      "sombra": 25.7
+    },
+    "duration_s": 85.53,
+    "lufs": -14.1,
+    "size_mb": 60.0,
+    "flashes": [],
+    "redrawn": []
+  },
+  "commit": "cbed2a80ccacab638e336a4cd12d28d393616256",
+  "audio_sync": {
+    "cuts": 13,
+    "on_beat_pct": 53.8,
+    "median_offset_ms": 69
+  }
+}

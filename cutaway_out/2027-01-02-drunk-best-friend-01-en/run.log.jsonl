@@ -1,0 +1,16 @@
+{"ts": "2026-12-30T18:47:20", "event": "episode_valid", "episode": "2027-01-02-drunk-best-friend-01-en", "scenes": 14, "words": 238}
+{"ts": "2026-12-30T18:47:20", "event": "voice_done", "engine": "gemini-3.8-flash-tts", "reused": true}
+{"ts": "2026-12-30T18:47:20", "event": "voice_pauses", "before_s": 113.7, "after_s": 83.65, "removed_s": 30.04, "longest_gap_s": 0.46}
+{"ts": "2026-12-30T18:47:20", "event": "voice_paced", "raw_s": 113.7, "tight_s": 83.65, "tempo": 1.002, "wps": 2.85}
+{"ts": "2026-12-30T18:47:35", "event": "subtitles_forced", "match": 0.983, "words": 238}
+{"ts": "2026-12-30T18:47:35", "event": "bleeps", "n": 5}
+{"ts": "2026-12-30T18:47:35", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-30T18:47:36", "event": "timeline", "method": "forced", "duration_s": 85.53, "cuts": [4.17, 11.87, 20.33, 26.03, 31.03, 36.07, 39.53, 45.1, 50.2, 58.2, 67.1, 71.8, 80.63]}
+{"ts": "2026-12-30T18:47:36", "event": "mouth", "shapes": 14, "accents": 85}
+{"ts": "2026-12-30T18:47:38", "event": "comedy_music", "ok": true, "tunes": [[0.0, "golpe"], [39.53, "playa"], [45.1, "golpe"], [50.2, "bolero"], [58.2, "playa"], [67.1, "golpe"]], "stings": [[67.2, "fail"], [84.78333333333333, "boton"]]}
+{"ts": "2026-12-30T18:47:42", "event": "sfx_done", "cam_sfx": true, "punch_sfx": false}
+{"ts": "2026-12-30T19:38:23", "event": "parts_joined", "parts": 3, "redone": [], "ok": true, "seconds": 0.5}
+{"ts": "2026-12-30T19:42:28", "event": "rehearsal", "seconds": 246.3, "jumps": 0, "bodies": 0, "pops": 0, "still_pct": 23.8}
+{"ts": "2026-12-30T19:43:24", "event": "repair", "checked": 20, "fixed": [], "seconds": 301.6}
+{"ts": "2026-12-30T19:43:50", "event": "mixdown", "master_lufs": -14.1, "clear": {"words": 237, "covered": 31, "worst_db": -0.8, "now_db": 6.6}, "far": [], "echo": ["hall", "small"]}
+{"ts": "2026-12-30T19:46:35", "event": "qa", "passed": true, "problems": [], "warnings": ["movimiento: cortes secos = 15 (objetivo <= 12)", "color: sombras grises de 72.0 a 73.0 s", "color: sombras grises de 74.0 a 75.5 s", "ensayo: a otis se le mete el brazo izquierdo en el cuerpo del de al lado (4 cm) en 81.0 s «You saved»", "ensayo: hero#10, con la cara cortada 1.4 s desde 10.5 s «He weighs»", "ensayo: hero#10, con la cara cortada 0.4 s desde 48.6 s «Through airport»", "ensayo: cop#11, con la cara cortada 0.7 s desde 49.5 s «Through airport»", "ensayo: el letrero «OPEN» se corta por el borde (58 %) en 26.2 s «You find»", "ensayo: el letrero «FRIES  $3.99» se corta por el borde (52 %) en 28.4 s «He works»", "ensayo: el letrero «WRAP  $8.99» se corta por el borde (52 %) en 28.4 s «He works»"], "motion": {"any_moving_pct": 96.6, "local_moving_pct": 96.5, "dead_pct": 3.4, "longest_dead_s": 0.4, "moving_area_pct": 14.5, "composition_change_s": 3.17, "hard_cuts": 15}, "color": {"claridad": 57.7, "contraste": 24.5, "negro %": 2.2, "quemado %": 0.0, "color": 30.6, "sombra": 25.7}, "duration_s": 85.53, "lufs": -14.1, "size_mb": 60.0, "flashes": [], "redrawn": []}
