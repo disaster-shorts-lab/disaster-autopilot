@@ -219460,7 +219460,8 @@
        {
         "t": 0,
         "pose": "write",
-        "mood": "confused"
+        "mood": "confused",
+        "prop": "notepad"
        }
       ]
      }
