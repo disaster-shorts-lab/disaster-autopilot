@@ -3376,7 +3376,7 @@
       "id": "2026-12-30-where-to-eat-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "published",
       "render_run": 52585041936,
       "render": {
         "qa": "passed",
@@ -3392,7 +3392,14 @@
         ],
         "youtube_via": null,
         "due_at": "2026-12-30T16:58:02.000Z",
-        "publish_run": 52585041936
+        "publish_run": 52585041936,
+        "status_check": {
+          "instagram": "sent"
+        },
+        "confirm_tries": 1,
+        "links": {
+          "instagram": "https://www.instagram.com/reel/Dhj2lN4Pto8/"
+        }
       },
       "note": "Producción automática (GitHub) 18:00. QA superado (34.27 s, -14.2 LUFS); redes: instagram ok (buffer)",
       "lane": "test",
