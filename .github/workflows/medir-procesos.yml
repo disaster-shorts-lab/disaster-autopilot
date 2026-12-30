@@ -1,4 +1,4 @@
-name: Medir el render con 1, 2 y 3 Chrome (sin voz ni publicación)
+name: Medir el dibujo con varios Chrome (sin voz ni publicación)
 
 # Luis, 20-12-2026: «el render está tardando demasiado». Mide EN ESTE RUNNER cuánto tarda el mismo tramo de un vídeo ya renderizado
 # con uno o varios Chrome a la vez y si salen fotogramas rotos. No genera vídeo para publicar, no gasta voz, no toca episodios.
@@ -11,11 +11,19 @@ on:
       frames:
         description: "fotogramas a dibujar en cada prueba"
         required: false
-        default: "240"
+        default: "96"
+      start:
+        description: "primer fotograma"
+        required: false
+        default: "300"
+      q:
+        description: "tamaño del dibujo (1,5 = el de los vídeos), varios separados por comas"
+        required: false
+        default: "1.5"
       procs:
         description: "procesos a probar, separados por comas"
         required: false
-        default: "1,2,3"
+        default: "1,2,4"
 
 permissions:
   contents: read
@@ -56,10 +64,10 @@ jobs:
           cache-dependency-path: cutaway/render/package-lock.json
       - name: Dependencias del render
         working-directory: cutaway/render
-        run: npm ci --no-audit --no-fund
-      - name: Medir
-        env:
-          REMOTION_BROWSER_EXECUTABLE: /usr/bin/google-chrome
         run: |
-          python -m cutaway.engine.procs_cost /tmp/props.json --frames "${{ inputs.frames || '240' }}" --procs "${{ inputs.procs || '1,2,3' }}" | tee /tmp/r.json
+          npm ci --no-audit --no-fund
+          npx remotion browser ensure
+      - name: Medir
+        run: |
+          python -m cutaway.engine.procs_cost /tmp/props.json --frames "${{ inputs.frames || '96' }}" --start "${{ inputs.start || '300' }}" --procs "${{ inputs.procs || '1,2,4' }}" --q "${{ inputs.q || '1.5' }}" | tee /tmp/r.json
           echo '```' >> "$GITHUB_STEP_SUMMARY"; tail -1 /tmp/r.json >> "$GITHUB_STEP_SUMMARY"; echo '```' >> "$GITHUB_STEP_SUMMARY"
