@@ -20,7 +20,7 @@ import { buildParticles, type Burst } from "./Particles";
 import { checkGl, dropGl, guardGl } from "./GlGuard";
 import { cartoonShoe } from "./Shoes";
 import { hourPanes } from "./WallLife";
-import { nightLamps, PAINT_GLSL, paintUniforms, setBeam, setNight, wallLight, type WallLight } from "./Paint"; import { ENSAYO, ensayar, folkOf, namedSeen, veiled } from "./Ensayo"; import { sights, worse } from "./Sight"; import type { Role } from "./EyeLine"; import { SEAT_ACTS, seatedHow, seatThem, sitPass, type Sit } from "./SitFit";
+import { nightLamps, PAINT_GLSL, paintUniforms, setBeam, setNight, wallLight, type WallLight } from "./Paint"; import { airOf, ENSAYO, ensayar, folkOf, namedSeen, veiled } from "./Ensayo"; import { sights, worse } from "./Sight"; import type { Role } from "./EyeLine"; import { SEAT_ACTS, seatedHow, seatThem, sitPass, type Sit } from "./SitFit";
 import { cartoonEar, chinBeard, curvedPatch, farSide, sidesBack } from "./HeadBits";
 import { setPoseAlias } from "./Attitudes";
 import { BACK_S, buildSmears } from "./Smear";
@@ -42,7 +42,7 @@ import { feetOf, fineTurn, homeSigns, isProp, lowStripe, passBy, raiseScreens, s
 import { beardGeo, billGeo, combHair, mustache, tuftGeo } from "./Hair";
 import { clayFigure } from "./ClayFigures";
 import { openCoat, patch, pelvisGeo, profile, stick, trunkGeo, type Trunk } from "./Wear";
-import { mummyWrap, seamMat } from "./Mummy"; import { runnyMakeup } from "./PiecesYacht"; import { bombSuit, dadRobe } from "./PiecesBomb"; import { costume } from "./PiecesMall"; import { greenFace } from "./PiecesTaxi"; import { inmate } from "./PiecesQuiz"; import { boxers, cartoonShades, cuffHands, longBeard, suitUp } from "./PiecesFine"; import { bellyPass, bothHands, pawPass, restArms, type BellySpec } from "./Belly";
+import { inSocks, pajamas } from "./Sleepwear"; import { knightWrap, mummyWrap, seamMat } from "./Mummy"; import { runnyMakeup } from "./PiecesYacht"; import { bombSuit, dadRobe } from "./PiecesBomb"; import { costume } from "./PiecesMall"; import { greenFace } from "./PiecesTaxi"; import { inmate } from "./PiecesQuiz"; import { boxers, cartoonShades, cuffHands, longBeard, suitUp } from "./PiecesFine"; import { bellyPass, bothHands, pawPass, restArms, type BellySpec } from "./Belly";
 import { apron, braces, collar, copShirt, hoodieBits, jacket, nameTag, necktie, pearls, policeCap, ribbon, santaBeard, santaHat, santaTrim, shirtPocket, stethoscope, stripes, swatGear } from "./Roles";
 import { coverage } from "./RayCoverage";
 import { sweep, SWEEP } from "./CutMotion";
@@ -62,10 +62,12 @@ import { asSpill, hitAt, lastThud, spillClose, spillKind, spillDrop, spillFit, s
 import { cornField } from "./Pieces";
 import { heady } from "./Kin";
 import type { SkySpec } from "./Sky";
-import { closeOnFallen, chinsFree, covered, handFaces, looseOf, momentOf, reframe, slide as slideAll, slidesOf, type Reframe, type Slide, headOf, headSpot, holdHeads, holdSpots, spotOf, frameCast, followIn, BIG, keepBrowsClear, keepHeadsBelowTitle, textsFar, textsUp, setWideFrame, punchIn, TITLE_CARD_SAFE_Y, OVERLAY_SAFE_Y, noCaptions, NOCAP_K, PUNCH, PUNCH_TWO, setClean, clean as cleanShot, openFrame, under, AGAIN_ONE, AGAIN_TWO, CLOSE_ONE, FULL_FIGURE, closeOn, zoomSeeing, keepReach, reachOf, rideFrame, STAGE_FEET, closeOnBox, fitBeside, wholeFaces, cutFaces, thingAndFace, seenPoints, centerHead, actorUp, actorFill, holdMain, freeMain, closeOnTwo, headAt, reactor, singleZoom, lieShot, bedShot, how } from "./Framing";
+import { everyone, frameOf, over, riseOf } from "./Rise";
+import { between2, closeOnFallen, chinsFree, covered, handFaces, looseOf, momentOf, reframe, slide as slideAll, slidesOf, type Reframe, type Slide, headOf, headSpot, holdHeads, holdSpots, spotOf, frameCast, followIn, BIG, keepBrowsClear, keepHeadsBelowTitle, textsFar, textsUp, setWideFrame, punchIn, TITLE_CARD_SAFE_Y, OVERLAY_SAFE_Y, noCaptions, NOCAP_K, PUNCH, PUNCH_TWO, setClean, clean as cleanShot, openFrame, under, AGAIN_ONE, AGAIN_TWO, CLOSE_ONE, FULL_FIGURE, closeOn, zoomSeeing, keepReach, reachOf, rideFrame, STAGE_FEET, closeOnBox, fitBeside, wholeFaces, cutFaces, thingAndFace, seenPoints, centerHead, actorUp, actorFill, holdMain, freeMain, closeOnTwo, headAt, reactor, singleZoom, lieShot, bedShot, how } from "./Framing";
 import { buildJets, flyLift, flyTilt } from "./Flight";
 import { CAR_YAW, jiggle, hatPass, setHatKit, OVER_INK, buildPow, SMASH_AT, buildBirds, buildStepDust, buildClones, buildCostumes, BOOM_AT, buildBoom, buildShock, buildSoul, buildStream, buildStink, buildFeetFx, buildBreach, buildDustCloud, buildSweat, buildThink, buildZap, STREAMS, sweatOn, buildCrack, buildDizzy, buildEmanata, buildFireworks, buildMotes, buildPoof, buildRide, buildSmash, buildSpeed, cartoonPass, crackAt, dizzyOn, headWorld, otherFaces, popScale, takePass, setTakeNear, throwArc, throwHit, THROW_AT } from "./Cartoon";
 import { has, cutFix } from "./upgrades";
+import { VIEW, ballSeen } from "./View";
 import { crisp, FACE_HD, fine, signPx } from "./Hd";
 import { SceneIdCtx, setHead } from "./HeroSpot";
 import { bigScrew } from "./Pieces4";
@@ -73,6 +75,7 @@ import { installKitSets, kitPiece, ALARM, BEAT, CROWD, freshBeat, WEATHER, setSn
 import { animateStage, buildStage, detailCam, fitStage, placeStage, stageFocus, stageStep, STAGES } from "./Stage3D";
 import { initPhysics, physicsDrop, usePhysics } from "./rapier3d"; import { AIM_GAP, doorClosing, DOOR_SHUT, DOOR_PULL, DOOR_S, DOOR_STAND, FALL_FIXED, TUG_GAP, flutter, kickFly, kickHit, knockSlide, lastHit, SPILL_ON, spillGo, spillY, STRUCK_FROM } from "./Contact";
 export { initPhysics };
+import { flatFoot } from "./Feet"; import { clasp } from "./Clasp";
 import * as THREE from "three";
 import { SpeechCtx, SpeakerCtx, TurnCtx } from "./Speech";
 import { ballSegments, boxSegments, roundedBox, roundSegments } from "./RBox";
@@ -89,7 +92,9 @@ const W = 1080, H = 1920, Q = 0.75;   // 3D a 810×1440 y escalado: igual a la v
 /** `hd_3d` (21-12-2026, Luis: «que los vídeos se vean de más calidad»): el 3D se dibuja a la resolución final (1080×1920) en vez de al 75 %
  *  y ampliado. Los efectos que se miden en píxeles (tinta, resplandor, nitidez, desenfoque) siguen en píxeles de 810 de ancho: se ven igual de
  *  gruesos, solo que más finos y limpios. */
-const Qr = () => (has("draft_3d") ? 0.6 : has("hd_3d") ? 1 : Q);   // `draft_3d`: solo la vista previa animada (`scripts/dev/animatica.py` lo añade): sale a medio tamaño, dibujarla al 100 % era tirar el tiempo
+/** `REMOTION_Q`: tamaño del dibujo pedido desde fuera (29-12-2026): 0,3 para mirar deprisa si un plano cambia (tools/mirar.mjs); más de 1 dibuja más grande de lo que se ve y se reduce, que deja las líneas lisas. */
+const Q_ENV = (() => { try { return Number(process.env.REMOTION_Q) || 0; } catch { return 0; } })();
+const Qr = () => Q_ENV || (has("draft_3d") ? 0.6 : has("hd_3d") ? 1 : Q);   // `draft_3d`: solo la vista previa animada (`scripts/dev/animatica.py` lo añade): sale a medio tamaño, dibujarla al 100 % era tirar el tiempo
 /** El tono de su piel, más colorado: la nariz de patata (26-12-2026: era siempre la rosada del padre, y en una piel oscura parecía postiza). */
 const ruddy = (c: number) => (Math.round((c >> 16) * 0.967) << 16) | (Math.round(((c >> 8) & 255) * 0.856) << 8) | Math.round((c & 255) * 0.914);
 const shade = (c: number, k: number) => { const f = (v: number) => Math.max(0, Math.min(255, Math.round(v * k))); return (f(c >> 16) << 16) | (f((c >> 8) & 255) << 8) | f(c & 255); };
@@ -187,7 +192,7 @@ class Kit {
   solid<O extends THREE.Object3D>(o: O, kind: string) { o.userData.kind = kind; return o; }
   // ---- piezas de dibujos
   tree(x: number, z: number, s = 1, c = 0x4caf50, i = 0) {
-    const g = this.group(x, 0, z); g.scale.setScalar(s); g.userData.kind = "tree"; g.rotation.y = rnd(i + 40) * 6.28;
+    const g = this.group(x, 0, z); g.scale.setScalar(s); g.userData.kind = "tree"; g.rotation.y = has("clean_frame") ? (rnd(i + 40) - 0.5) * 1.5 : rnd(i + 40) * 6.28;   // las hojas claras, hacia la cámara: a la mitad de los árboles solo se les veía la masa oscura de detrás (30-12-2026)
     const dark = shade(c, 0.78), light = shade(c, 1.12);
     this.cyl(0.13, 0.22, 1.25, 0x7a4e2c, 0, 0.62, 0, g, 10);
     const br = this.cyl(0.05, 0.08, 0.6, 0x7a4e2c, 0.2, 1.05, 0, g, 8); br.rotation.z = -0.7;
@@ -785,14 +790,14 @@ function scatter(k: Kit, gc: number, stand: number, near: number, free: THREE.Bo
   const afar = has("clean_frame") && ((CAMS[toonBase(name)] as { pos?: number[] } | undefined)?.pos?.[2] ?? 0) - stand > 14;   // con la cámara muy atrás (la Casa Blanca), entre ella y sus pies cabía un matorral que tapaba medio jardín (27-12-2026)
   const ok = (x: number, z: number) => !(Math.abs(x) < 3.6 && z > stand - 0.8 && (z < near + 1.6 || afar)) && !free.some((b) => x > b.min.x - 0.15 && x < b.max.x + 0.15 && z > b.min.z - 0.15 && z < b.max.z + 0.15);
   const CL = has("cel_look"), put = (geo: THREE.BufferGeometry, c: number, n: number, sz: [number, number], seed: number, sy = 1, lift = 0, tilt = 0.15, soft = false, deep = 75, turn = 6.3) => {
-    const im = new THREE.InstancedMesh(geo, soft ? softMaterial(T(c)) : T(c), n); let j = 0; const M = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler();
-    for (let i = 0; i < n * 6 && j < n; i++) {
+    const im = new THREE.InstancedMesh(geo, soft ? softMaterial(T(c)) : T(c), n); let j = 0, fuera = 0; const M = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler();
+    for (let i = 0; i < n * 6 && j + fuera < n; i++) {
       const u = rnd(seed + i * 3.1), v = rnd(seed + i * 7.7), z = near + 5 - Math.pow(v, 1.7) * deep, x = (u - 0.5) * (24 + (stand - z) * 1.1);
-      if (!ok(x, z)) continue;
+      if (!ok(x, z)) continue; if (!ballSeen(x, 0.2, z, sz[1])) { fuera++; continue; }
       const s = (sz[0] + (sz[1] - sz[0]) * rnd(seed + i)) * (z > near - 1 ? 0.45 : 1), sc = new THREE.Vector3(s, s * sy, s);   // cerca de la cámara, más pequeñas
       M.compose(new THREE.Vector3(x, lift * s, z), q.setFromEuler(e.set(0, (rnd(i + seed) - 0.5) * turn, tilt * (rnd(i * 2 + seed) - 0.5))), sc); im.setMatrixAt(j++, M);
     }
-    im.count = j; im.receiveShadow = true; im.userData.decor = true; k.s.add(im);
+    im.count = j; im.receiveShadow = true; im.userData.decor = true; if (j) k.s.add(im);
   };
   // manchas de color en el suelo (sin relieve) y matas de 3 hojas finas
   const patch = new THREE.CircleGeometry(1, has("clean_frame") ? 36 : 10); /* a este tamaño se le veían las diez esquinas */ patch.rotateX(-Math.PI / 2); patch.translate(0, 0.004, 0);
@@ -877,13 +882,16 @@ function mergeStatic(k: Kit) {
     let ch: THREE.Object3D = m; while (ch.parent && ch.parent !== top) ch = ch.parent;   // conjunto grande (mesa con sus sillas): pieza = cada hijo
     return ch === m ? (has("clean_frame") ? top : null) : ch;   // el tablero de la mesa o el lomo de la vaca van con SU pieza: fundidos con el resto, al correrla se movían la cabeza y la cola y el cuerpo se quedaba (26-12-2026)
   };
+  // lo que no se mueve y no cabe nunca en el plano (lo de detrás de la cámara, el otro lado de la habitación), sin dibujar; lo que da sombra se queda, aparte
+  const eyes = has("clean_frame") && VIEW.on && !!(k.focus as THREE.Object3D | null)?.userData.plano, unseen = (m: THREE.Mesh) => { if (!eyes) return false; const g = m.geometry; if (!g.boundingSphere) g.computeBoundingSphere(); const q = g.boundingSphere!.clone().applyMatrix4(m.matrixWorld); return !ballSeen(q.center.x, q.center.y, q.center.z, q.radius); };
   const groups = new Map<string, { mat: THREE.Material; cast: boolean; recv: boolean; geos: THREE.BufferGeometry[]; src: THREE.Mesh[]; piece: THREE.Object3D | null }>();
   if (has("clean_frame")) k.s.children.forEach(selfShade);   // antes de fundir: después, el cubo de basura y la casa son la misma malla
   for (const m of meshes) {
     if (moving.has(m) || !m.visible || Array.isArray(m.material) || m.userData.plate && m.parent !== k.s) continue;   // las placas con texto de las piezas, sueltas: se apagan si les cae encima el subtítulo
     let p: THREE.Object3D | null = m.parent, hidden = false; while (p) { if (!p.visible) hidden = true; p = p.parent; } if (hidden) continue;
+    const away = unseen(m); if (away && !m.castShadow) { m.layers.set(31); m.userData.mergedAway = true; continue; }
     const piece = pieceOf(m);
-    const mat = m.material as THREE.Material, key = `${mat.uuid}|${m.castShadow}|${m.receiveShadow}|${piece ? piece.uuid : ""}`;
+    const mat = m.material as THREE.Material, key = `${mat.uuid}|${m.castShadow}|${m.receiveShadow}|${piece ? piece.uuid : ""}|${away ? "fuera" : ""}`;
     let g = m.geometry.index ? m.geometry.toNonIndexed() : m.geometry.clone();
     g.applyMatrix4(m.matrixWorld);
     for (const a of Object.keys(g.attributes)) if (!["position", "normal", "uv"].includes(a)) g.deleteAttribute(a);
@@ -1014,10 +1022,13 @@ function camera(k: Kit, name: string): Built {
   }
   // Nada atraviesa nada (Luis, 11-12-2026: «los coches se atraviesan entre sí»): piezas sólidas sin solaparse, también en movimiento.
   const VEG = new Set(["tree", "plant"]), JOIN = new Set(["fence"]);   // la vegetación se entrelaza; los tramos de valla se unen
+  // Un árbol no es una caja: al que pasa por debajo solo le estorba lo que baja hasta él (el tronco, las ramas de un pino) y las esquinas de la copa son aire (30-12-2026: el caimán «atravesaba» un árbol a un metro de la copa).
+  const LOW = new WeakMap<THREE.Object3D, THREE.Box3>(), lowOf = (o: THREE.Object3D) => { let b = LOW.get(o); if (!b) { b = new THREE.Box3(); o.traverse((q) => { if (!(q as THREE.Mesh).isMesh) return; const m = new THREE.Box3().setFromObject(q); if (!m.isEmpty() && m.min.y < 1.4) b!.union(m); }); LOW.set(o, b); } return b; };
+  const against = (x: { o: THREE.Object3D; b: THREE.Box3 }, y: { b: THREE.Box3 }) => { if (x.o.userData.kind !== "tree") return x.b; if (y.b.max.y < 1.6) return lowOf(x.o); const z = x.b.getSize(new THREE.Vector3()).multiplyScalar(-0.1); z.y = 0; return x.b.clone().expandByVector(z); };
   const clash = (bs: { o: THREE.Object3D; b: THREE.Box3 }[]) => {
     for (let i = 0; i < bs.length; i++) for (let j = i + 1; j < bs.length; j++) {
       const A = bs[i], B = bs[j], ka = A.o.userData.kind, kb = B.o.userData.kind; if ((VEG.has(ka) && VEG.has(kb)) || (ka === kb && JOIN.has(ka))) continue;
-      const I = A.b.clone().intersect(B.b); if (I.isEmpty()) continue; const s = I.getSize(new THREE.Vector3());
+      const I = against(A, B).clone().intersect(against(B, A)); if (I.isEmpty()) continue; const s = I.getSize(new THREE.Vector3());
       // también lo fino: una valla o un poste atravesado de lado a lado (la intersección cubre todo su grosor)
       const sa = A.b.getSize(new THREE.Vector3()), sb = B.b.getSize(new THREE.Vector3()), ax = (["x", "y", "z"] as const).reduce((m, k) => (s[k] < s[m] ? k : m), "x" as "x" | "y" | "z");
       const pierced = Math.min(s.x, s.y, s.z) > 0.02 && (s[ax] >= 0.8 * sa[ax] || s[ax] >= 0.8 * sb[ax]);
@@ -1027,7 +1038,7 @@ function camera(k: Kit, name: string): Built {
   };
   const physObjs: THREE.Object3D[] = []; k.s.traverse((o) => { if (o.userData.physics) physObjs.push(o); });
   const physNow = () => physObjs.map((o) => ({ b: new THREE.Box3().setFromObject(o) }));
-  const inFront = (bs: { b: THREE.Box3 }[]) => bs.find((x) => !x.b.isEmpty() && x.b.max.z > d.stand - 0.25 && x.b.min.x < 3.5 && x.b.max.x > -3.5 && x.b.max.y > 0.05 && x.b.min.y < 2.5);
+  const inFront = (bs: { b: THREE.Box3; o?: THREE.Object3D }[]) => bs.find((x) => !x.b.isEmpty() && x.b.max.z - (x.o?.userData.kind === "tree" ? 0.2 * (x.b.max.z - x.b.min.z) : 0) /* la copa es redonda: las esquinas de su caja, aire */ > d.stand - 0.25 && x.b.min.x < 3.5 && x.b.max.x > -3.5 && x.b.max.y > 0.05 && x.b.min.y < 2.5);
   // El personaje se dibuja delante: nada puede quedar delante de él (si no, una valla le «atravesaría»). Se simulan 40 s del escenario.
   // Un sitio con la cámara puesta a mano (`plano`, 26-12-2026) no lleva al protagonista del beat: va dentro como pieza, y la gente se junta y se toca a propósito (siete a gatas en corro).
   if (!k.focus?.userData.plano) for (let tt = 0; tt <= 40; tt += 0.5) {
@@ -1068,6 +1079,7 @@ function camera(k: Kit, name: string): Built {
   const byHand = !!k.focus?.userData.plano;   // con la cámara puesta a mano no se añade ni se quita nada (sin esto, las lámparas del comedor desaparecían de «You too», 27-12-2026)
   if (has("cel_look") && !byHand) buildFore(k, toonBase(name), String(k.s.userData.desc ?? ""), indoor);   // lo que asoma por delante, en la esquina de abajo (Fore.ts)
   if (has("clean_frame") && indoor && !byHand) buildUpper(k, toonBase(name), String(k.s.userData.desc ?? ""));   // y lo que cuelga del techo, por detrás de ellos (Upper.ts)
+  VIEW.on = false;   // el sitio siguiente, si no lleva la cámara a mano, no hereda esta
   return { s: k.s, cam, ups: k.ups, base: new THREE.Vector3(...d.pos), look: new THREE.Vector3(...d.look), name, focus: k.focus } as Built;
 }
 
@@ -3076,13 +3088,20 @@ type Act = { t?: number; /** la palma puesta en un punto del sitio (Belly.pawPas
 function grayHair(root: THREE.Object3D) { let head: THREE.Object3D | null = null; root.traverse((o) => { if (!head && o.userData.head) head = o; }); const M = new Map<THREE.Material, THREE.Material>(); (head as THREE.Object3D | null)?.traverse((o) => { const m = o as THREE.Mesh, a = m.material as THREE.MeshToonMaterial; if (!m.isMesh || Array.isArray(m.material) || !a.color) return; const c = a.color.getHex(), r = c >> 16, g = (c >> 8) & 255, b = c & 255; if (!(r > g * 1.25 && g > b * 1.15 && r < 0xb0)) return; if (!M.has(a)) { const n = a.clone(); n.color.set(0xcfd3da); M.set(a, n); } m.material = M.get(a)!; }); }
 /** Rojo como un tomate: toda la piel, menos los ojos. */
 function sunburnt(root: THREE.Object3D) { const M = new Map<THREE.Material, THREE.Material>(); root.traverse((o) => { const m = o as THREE.Mesh, a = m.material as THREE.MeshToonMaterial; if (!m.isMesh || Array.isArray(m.material) || !a.color) return; const c = a.color.getHex(), r = c >> 16, g = (c >> 8) & 255, b = c & 255; if (!(r > 0x60 && r > g + 0x18 && g > b + 0x0c && g > 0x3a && g < 0xd8 && g > r * 0.52 && g < r * 0.86)) return; if (!M.has(a)) { const n = a.clone(); n.color.setRGB(Math.min(1, (r * 1.0) / 255), (g * 0.52) / 255, (b * 0.5) / 255, THREE.SRGBColorSpace); M.set(a, n); } m.material = M.get(a)!; }); }
-function setActor(k: Kit, who: string, o: { pose?: string; /** sentado, haga el gesto que haga */ seat?: boolean; mood?: string; prop?: string; hat?: string; talk?: boolean; fx?: number; pair?: number; gap?: number; wrap?: number; turn?: number; sync?: boolean; heading?: number; outfit?: Outfit; tail?: boolean; tee?: boolean | string[]; mourn?: boolean; dress?: Record<string, unknown>; take?: string; paw?: number[]; voice?: string; seq?: Act[]; asleep?: boolean; belly?: BellySpec; gray?: boolean; sunburn?: boolean; /** vendado (Mummy.ts) */ mummy?: boolean; calm?: boolean; still?: number; rate?: number; glance?: string; /** fumado, borracho, de resaca o sobrio (Tipsy.ts); el protagonista, si no se dice, como cuente la historia */ state?: string }) {
+/** GENTE CUALQUIERA, dibujada como el reparto (30-12-2026, Luis: «hay que seguir mejorando los gráficos, escenarios y personajes»): `who: "folk:12"` es siempre la misma persona, con su cara, su pelo y su ropa; en el
+ *  canal de Rocco, un mapache. Los «cuarenta y siete primos» eran bolas con dos ojos y un cajón por cuerpo. `folk:12:block` = de qué clase de gente (`crowdSpec`). */
+const TAN_SKIN = [0xc98f66, 0xb87d54, 0xd8a078, 0xa86c46, 0xc68a60], TAN_HAIR = [0x241c22, 0x2f221c, 0x3a2a20, 0x2a2126];
+const folkOne = (k: Kit, who: string, dress?: Record<string, unknown>) => {
+  const [, n, kind] = who.split(":"), i = Number(n) || 0, { tan, ...wear } = dress ?? {}; if (NARRATOR === "rocco") return buildRocco3D(k, { ...coonFolk(i), ...wear } as RaccoonVar);
+  const sp = crowdSpec(i, kind ?? ""); if (tan) { sp.skin = TAN_SKIN[(i * 3) % 5]; const q = { h: 0, s: 0, l: 0 }; new THREE.Color(sp.hairC).getHSL(q, THREE.SRGBColorSpace); if (q.s > 0.12) { sp.hairC = TAN_HAIR[i % 4]; if (sp.stache !== undefined) sp.stache = sp.hairC; } }   // `tan`: una familia mexicana, con el pelo de su familia (las canas se quedan)
+  return buildFamily3D(k, "crowd", { ...sp, ...wear } as FamSpec); };
+function setActor(k: Kit, who: string, o: { pose?: string; /** sentado, haga el gesto que haga */ seat?: boolean; mood?: string; prop?: string; hat?: string; talk?: boolean; fx?: number; pair?: number; gap?: number; wrap?: number; turn?: number; sync?: boolean; heading?: number; outfit?: Outfit; tail?: boolean; tee?: boolean | string[]; mourn?: boolean; dress?: Record<string, unknown>; take?: string; paw?: number[]; voice?: string; seq?: Act[]; asleep?: boolean; belly?: BellySpec; gray?: boolean; sunburn?: boolean; /** vendado (Mummy.ts) */ knight?: boolean; /** pijama de lunares (Sleepwear.ts) y un calcetín */ pj?: string; sock?: string; socks?: string; mummy?: boolean; calm?: boolean; still?: number; rate?: number; glance?: string; /** fumado, borracho, de resaca o sobrio (Tipsy.ts); el protagonista, si no se dice, como cuente la historia */ state?: string }) {
   if (has("clean_frame") && !o.seq && o.sync === undefined && !o.calm && !o.asleep && spillKind({ pose: o.pose })) o = { ...o, sync: true };   // «a lady faints»: se desmaya cuando entra el plano; antes ya estaba en el suelo (28-12-2026)
   const wear = o.dress && Object.fromEntries(Object.entries(o.dress).map(([n, v]) => [n, typeof v === "string" && v[0] === "#" ? parseInt(v.slice(1), 16) : v]));   // `dress`: cambia lo que lleva puesto (colores de FamSpec o RaccoonVar): el camarero, el piloto (27-12-2026)
   const dressed = (f0: FamSpec): FamSpec => { const f = wear ? { ...f0, ...wear } as FamSpec : f0; return dress0(f); }, dress0 = (f: FamSpec): FamSpec => (o.tee ? teeOf(f, Array.isArray(o.tee) ? o.tee : undefined) : o.mourn ? mournOf(f) : f);   // con la camiseta de la reunión familiar, o de luto (26-12-2026)
   // `hero` = el protagonista del canal; en el de Rocco, la familia también es de mapaches (24-12-2026: ponía a la madre persona); Papá Noel, no
-  const e = who === "hero" ? buildNarrator(k) : who === "gary" ? buildGary3D(k, wear || undefined) /* el vecino perfecto, como pieza del sitio (26-12-2026: sentado en su silla) */ : who in NARRATORS ? NARRATORS[who as keyof typeof NARRATORS](k) : who === "possum" ? buildRocco3D(k, RACCOON_FAMILY.possum) : NARRATOR === "rocco" && who !== "santa" && who in RACCOON_FAMILY ? (wear ? buildRocco3D(k, { ...RACCOON_FAMILY[who], ...wear } as RaccoonVar) : buildCast2(k, who, o.hat === "veil")) : FAMILY[who] || CROWD_CAST[who] ? buildFamily3D(k, who, dressed(FAMILY[who] ? (o.hat === "veil" ? brideOf(FAMILY[who]) : FAMILY[who]) : CROWD_CAST[who])) : buildCast2(k, who); if (!e) return null;
-  if (o.gray) grayHair(e.root); if (o.sunburn) sunburnt(e.root); if (o.mummy) mummyWrap(e.root, seamMat); if ((o as { runny?: boolean }).runny) runnyMakeup(e.root); { const w = o as { bombsuit?: boolean | "open" | "dark"; robe?: boolean; costume?: string; green?: boolean | number; suit?: boolean | string; cuffed?: boolean }; if (w.suit) suitUp(e.root, typeof w.suit === "string" ? parseInt(w.suit.slice(1), 16) : undefined); if (w.cuffed) cuffHands(e.root); { const v = w as { shades?: boolean; boxers?: boolean }; if (v.shades) cartoonShades(e.root); if (v.boxers) boxers(e.root); if ((w as { palm?: boolean }).palm) e.root.userData.palm = true; } if ((w as { oldbeard?: boolean }).oldbeard) longBeard(e.root); if (w.green) greenFace(e.root, typeof w.green === "number" ? w.green : undefined); if (w.costume === "inmate") inmate(e.root); else if (w.costume) costume(e.root, w.costume); if (w.bombsuit) bombSuit(e.root, w.bombsuit !== "open", (w.bombsuit as unknown) === "dark"); if (w.robe) dadRobe(e.root); }   // treinta años después; quemado del sol (28-12-2026)
+  const e = who === "hero" ? buildNarrator(k) : who === "gary" ? buildGary3D(k, wear || undefined) /* el vecino perfecto, como pieza del sitio (26-12-2026: sentado en su silla) */ : who in NARRATORS ? NARRATORS[who as keyof typeof NARRATORS](k) : who === "possum" ? buildRocco3D(k, RACCOON_FAMILY.possum) : who.startsWith("folk:") ? folkOne(k, who, wear) : NARRATOR === "rocco" && who !== "santa" && who in RACCOON_FAMILY ? (wear ? buildRocco3D(k, { ...RACCOON_FAMILY[who], ...wear } as RaccoonVar) : buildCast2(k, who, o.hat === "veil")) : FAMILY[who] || CROWD_CAST[who] ? buildFamily3D(k, who, dressed(FAMILY[who] ? (o.hat === "veil" ? brideOf(FAMILY[who]) : FAMILY[who]) : CROWD_CAST[who])) : buildCast2(k, who); if (!e) return null;
+  if (o.gray) grayHair(e.root); if (o.sunburn) sunburnt(e.root); if (o.mummy) mummyWrap(e.root, seamMat); if (o.knight) knightWrap(e.root); if (o.pj) pajamas(e.root, o.pj, o.sock); if (o.socks) inSocks(e.root, o.socks); if ((o as { runny?: boolean }).runny) runnyMakeup(e.root); { const w = o as { bombsuit?: boolean | "open" | "dark"; robe?: boolean; costume?: string; green?: boolean | number; suit?: boolean | string; cuffed?: boolean }; if (w.suit) suitUp(e.root, typeof w.suit === "string" ? parseInt(w.suit.slice(1), 16) : undefined); if (w.cuffed) cuffHands(e.root); { const v = w as { shades?: boolean; boxers?: boolean }; if (v.shades) cartoonShades(e.root); if (v.boxers) boxers(e.root); if ((w as { palm?: boolean }).palm) e.root.userData.palm = true; } if ((w as { oldbeard?: boolean }).oldbeard) longBeard(e.root); if (w.green) greenFace(e.root, typeof w.green === "number" ? w.green : undefined); if (w.costume === "inmate") inmate(e.root); else if (w.costume) costume(e.root, w.costume); if (w.bombsuit) bombSuit(e.root, w.bombsuit !== "open", (w.bombsuit as unknown) === "dark"); if (w.robe) dadRobe(e.root); }   // treinta años después; quemado del sol (28-12-2026)
   // `pair` (hacia dónde tiene al otro: 1 derecha, -1 izquierda) con `gap` (m) hace los gestos a dos de verdad: empujar, abrazar, dar (25-12-2026: los dos
   // que ayudaban a empujar salían de pie mirando a la puerta). `sync` = el gesto empieza con el plano, no en bucle.
   const p = { fx: o.fx ?? 0.4, mood: o.mood ?? "neutral", pose: o.pose ?? "stand", prop: o.prop, ...(o.pair ? { pair: o.pair, gap: o.gap ?? 0.95, wrap: o.wrap ?? 0 } : {}), ...(o.turn !== undefined ? { turn: o.turn } : {}), ...(o.heading !== undefined ? { heading: o.heading } : {}), ...(o.outfit ? { outfit: o.outfit } : {}), ...(o.glance ? { glance: o.glance } : {}), ...calmly(aliasOf(String(o.pose ?? "stand")), [...who].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 997, Math.round(97 * (o.fx ?? 0.4))), o.seq ? 0 : 0.8), room: who === "hero" ? 0.035 : 0.05 } as unknown as Person3D;   // con su actuación escrita (`seq`), solo la suya
@@ -3129,7 +3148,7 @@ export const TOON_SETS = Object.keys(SETS);
 // (ojos, cejas y boca que habla con la voz).
 export type Outfit = { kind?: "jersey" | "tee" | "hero" | "hero_plus" | "armor" | "bowtie" | "necktie" | "pet_collar"; text?: string[]; c1?: string; c2?: string; num?: string; scarf?: boolean; /** quinceañero: sin barba, con granos y aparato */ teen?: boolean };
 const POLE_R = 1.9;   // radio de la vuelta a la farola: de los pies a la farola, con los brazos estirados
-export type Person3D = { /** qué clase de caída (Spills.ts), hacia dónde le quedan los pies, cuánto se corre y se gira para caer dentro del cuadro; y de qué caída viene */ spill?: string; thing?: string; thingAt?: [number, number]; side?: number; dx?: number; yaw?: number; cover?: boolean; fromSpill?: string; fromSide?: number; fromBd?: number; fromDx?: number; fromLead?: number; fromCover?: boolean; fromHand?: boolean; /** coge el objeto de la mesa que tiene al lado (Moves.buildTable) */ tabled?: boolean; /** baja la escalera en vez de subirla */ down?: boolean; hurry?: boolean; /** lo que la frase dice que hace (engine/moves.py) */ does?: string; /** fumado, borracho o de resaca (Tipsy.ts); la voz que suena es la suya; el hipo del guion es suyo */ state?: string; speaks?: boolean; hics?: boolean; /** segundos que le faltan para llegar, si va frenando (Gait.braking); después, negativo */ left?: number; /** protagonista de un plano puesto a mano (`setActor`): actúa con la voz, sin cambiar de gesto; `stir`: cuánto cambia de figura quien no es el que cuenta */ firm?: boolean; stir?: number; pin?: boolean; calm?: boolean; /** plano puesto a mano: cuánto se le puede ir la cabeza a un lado (m) */ room?: number; /** y hacia qué lado de la pantalla (Body.inPlace) */ span?: [number, number, number, number]; /** van los dos andando: al mismo paso, cada uno a su manera (Gait.stepOf) */ evenly?: boolean; shut?: boolean; tug?: boolean; gave?: number; /** le da un manotazo a lo que tiene en la mesita de ese lado (Gestures.punch) */ swat?: number; /** chuta algo que está en el suelo (Contact.ts) */ low?: boolean;  /** lo que dura el plano (solo con `take`) */ bd?: number; /** un gesto que se mueve: a otra manera de hacerlo en la palabra fuerte (Keys.swapKeys) */ swap?: boolean; swapFrom?: boolean; /** poses que se sostienen (Keys.ts): con cuánta boca se calculan, las del gesto anterior y desde cuándo */ hold?: number; holdFrom?: number; holdAt?: number; /** gente de alrededor: cambia de postura con su propio reloj, no con la voz (Keys.asideKeys); es su número */ aside?: number; /** metros que está por encima del suelo (encima de una pila, cogido por el cuello) */ up?: number; /** cuántas veces ha salido ya este gesto en el vídeo y por dónde empieza a variar (Attitudes.ts) */ nth?: number; vs?: number; fromMood?: string; fromNth?: number; /** ahora habla el otro */ mute?: boolean; /** lo que lleva en la mano sale ahora por primera vez (o la frase lo nombra) */ newProp?: boolean; fx: number; pose: string; mood: string; prop?: string; bt: number; fromBt?: number; nib?: boolean; size?: number; scale?: number; lights?: boolean; pole?: boolean; holds?: boolean; face?: number; outfit?: Outfit;
+export type Person3D = { /** qué baile (Reels.DANCES) */ dance?: string; /** qué clase de caída (Spills.ts), hacia dónde le quedan los pies, cuánto se corre y se gira para caer dentro del cuadro; y de qué caída viene */ spill?: string; thing?: string; thingAt?: [number, number]; side?: number; dx?: number; yaw?: number; cover?: boolean; fromSpill?: string; fromSide?: number; fromBd?: number; fromDx?: number; fromLead?: number; fromCover?: boolean; fromHand?: boolean; /** coge el objeto de la mesa que tiene al lado (Moves.buildTable) */ tabled?: boolean; /** baja la escalera en vez de subirla */ down?: boolean; hurry?: boolean; /** lo que la frase dice que hace (engine/moves.py) */ does?: string; /** fumado, borracho o de resaca (Tipsy.ts); la voz que suena es la suya; el hipo del guion es suyo */ state?: string; speaks?: boolean; hics?: boolean; /** segundos que le faltan para llegar, si va frenando (Gait.braking); después, negativo */ left?: number; /** protagonista de un plano puesto a mano (`setActor`): actúa con la voz, sin cambiar de gesto; `stir`: cuánto cambia de figura quien no es el que cuenta */ firm?: boolean; stir?: number; pin?: boolean; calm?: boolean; /** plano puesto a mano: cuánto se le puede ir la cabeza a un lado (m) */ room?: number; /** y hacia qué lado de la pantalla (Body.inPlace) */ span?: [number, number, number, number]; /** van los dos andando: al mismo paso, cada uno a su manera (Gait.stepOf) */ evenly?: boolean; shut?: boolean; tug?: boolean; gave?: number; /** le da un manotazo a lo que tiene en la mesita de ese lado (Gestures.punch) */ swat?: number; /** chuta algo que está en el suelo (Contact.ts) */ low?: boolean;  /** lo que dura el plano (solo con `take`) */ bd?: number; /** un gesto que se mueve: a otra manera de hacerlo en la palabra fuerte (Keys.swapKeys) */ swap?: boolean; swapFrom?: boolean; /** poses que se sostienen (Keys.ts): con cuánta boca se calculan, las del gesto anterior y desde cuándo */ hold?: number; holdFrom?: number; holdAt?: number; /** gente de alrededor: cambia de postura con su propio reloj, no con la voz (Keys.asideKeys); es su número */ aside?: number; /** metros que está por encima del suelo (encima de una pila, cogido por el cuello) */ up?: number; /** cuántas veces ha salido ya este gesto en el vídeo y por dónde empieza a variar (Attitudes.ts) */ nth?: number; vs?: number; fromMood?: string; fromNth?: number; /** ahora habla el otro */ mute?: boolean; /** lo que lleva en la mano sale ahora por primera vez (o la frase lo nombra) */ newProp?: boolean; fx: number; pose: string; mood: string; prop?: string; bt: number; fromBt?: number; nib?: boolean; size?: number; scale?: number; lights?: boolean; pole?: boolean; holds?: boolean; face?: number; outfit?: Outfit;
   path?: [number, number][]; dur?: number; heading?: number; dist?: number; gaitK?: number; pair?: number; gap?: number; /** altura del hombro del otro (m) */ sh?: number; wrap?: number; dz?: number; dy?: number; knock?: number; don?: boolean; fixed?: boolean; turn?: number;
   dir?: number; from?: string; glance?: string; cues?: [number, string][]; listen?: [number, string][]; pauses?: number[]; hat?: string; think?: string; take?: string; belly?: BellySpec; ride?: string; poof?: number; sign?: string; mark?: boolean; pov?: boolean; sides?: { left: string; right: string; talk?: string }; pants?: string; gait?: string; fly?: string };   // pose del beat anterior: la nueva se alcanza desde ella con un muelle (19-12-2026, movimiento de dibujos)
 const RIG: Record<string, [number, number, number, number, number, number]> = {   // brazo izq (hombro, codo), brazo der, inclinación cabeza, agacharse
@@ -3595,7 +3614,7 @@ type ArmQ = { sh?: THREE.Object3D; el: THREE.Object3D };
 const TOOL_OF = new WeakMap<THREE.Object3D, THREE.Object3D>();
 const steamUp = (o: THREE.Object3D) => { for (const ch of o.children) { const si = ch.userData.steam as number | undefined; if (si !== undefined) { const u = (upT * 0.55 + si / 3) % 1; ch.visible = true; ch.position.set(0.03 * Math.sin(si * 2.1 + upT * 2.2) * u, 0.1 + 0.2 * u, 0); ch.scale.setScalar((0.7 + 1.1 * u) * (1 - u * 0.85)); } else if (ch.userData.blob || ch.userData.crumb !== undefined || ch.userData.splash !== undefined) ch.visible = false; } };
 export function uprightProps(root: THREE.Object3D, t = 0) {
-  upT = t; dripOff(root); if (has("clean_frame")) clearArms(root);   // los brazos, por fuera del cuerpo (Clear.ts)
+  upT = t; dripOff(root); if (has("grip_fit")) for (const A of (root.userData.arms as [ArmQ, ArmQ] | undefined) ?? []) A?.el.children.forEach((h) => { if (h.userData.fingers) { h.userData.fit = h.userData.tilt = undefined; if (!h.userData.pin) HANDS.get(h)?.free(); } }); /* cada fotograma, desde cero */ if (has("clean_frame")) clearArms(root);   // los brazos, por fuera del cuerpo (Clear.ts)
   const arms0 = armsPlain(root);   // se coloca con los brazos a su largo; el tirón de dibujo se les devuelve al final (TrueThings.ts)
   const list: THREE.Object3D[] = [];
   root.traverse((o) => { if ((o.userData.upright || o.userData.propName) && o.parent) list.push(o); });
@@ -3696,6 +3715,8 @@ export function uprightProps(root: THREE.Object3D, t = 0) {
     }
   }
   armsBack(root, arms0); thingsTrue(root);
+  if (has("grip_fit")) for (const o of list) if (o.visible && o.userData.upright && !o.userData.fed && !(((o.userData.floorK as number) || 0) > 0) && !o.userData.both && !o.userData.using && !o.userData.writing && !o.userData.feeding && o.userData.headRef && !ON_PALM[String(o.userData.propName)]) {   // la mano se cierra sobre lo que lleva (Clasp.ts, 29-12-2026)
+    const h = o.parent?.children.find((q) => q.userData.fingers); if (h) clasp(o, h, (o.parent!.parent?.userData.armSide as number) || 1, (m) => OUTSET.has(m), (to) => reachWith(o, o.userData.headRef as THREE.Object3D, to)); }
   for (const o of list) { const at = o.userData.hamAt as number | undefined; if (at === undefined) continue; o.userData.hamAt = undefined; let a: THREE.Object3D | null = o; while (a && !a.userData.rig) a = a.parent; if (a) hammerAt(a.userData.rig as Parameters<typeof hammerAt>[0], at); }   // con el brazo ya a su largo: el martillo, al clavo (F-12)
   const held = list.find((o) => o.visible); if (held && root.userData.heldTrack) { held.getWorldPosition(HELD_AT); heldOn = true; heldObj = held; }
 }
@@ -3921,13 +3942,7 @@ export function waistBelt(k: { mesh: (g: THREE.BufferGeometry, c: number, x: num
   if (buckle >= 0) k.box(0.075, h + 0.012, 0.02, buckle, 0, y, rz + out + 0.005, 0.008, torso);
   return ring;
 }
-/** Zapato (las piezas de la rodilla a la altura del pie) girado `ang` por el tobillo; ang = 0 lo deja como se construyó. */
-export function flatFoot(knee: THREE.Object3D, ang: number, S: number) {
-  let parts = knee.userData.foot as { o: THREE.Object3D; p: THREE.Vector3; rx: number }[] | undefined;
-  if (!parts) { parts = knee.children.filter((c) => (c as THREE.Mesh).isMesh && c.position.y < -0.6 * S).map((o) => ({ o, p: o.position.clone(), rx: o.rotation.x })); knee.userData.foot = parts; }
-  const ay = -S + 0.12 * S / 0.36, c = Math.cos(ang), sn = Math.sin(ang); knee.userData.ang = ang; knee.userData.flat ??= (a: number) => flatFoot(knee, a, S);   // para pasar de un pie a otro (Body.blended)
-  for (const f of parts) { const dy = f.p.y - ay, dz = f.p.z; f.o.position.set(f.p.x, ay + dy * c - dz * sn, dy * sn + dz * c); f.o.rotation.x = f.rx + ang; }
-}
+export { flatFoot } from "./Feet";
 /** Piernas que PISAN (21-12-2026, Luis: «se mueve el suelo debajo… falso movimiento»; ciclo rehecho el 24-12-2026): ver Gait.ts.
  *  Devuelve body.position.y. Mide con tools/foot_skate.mjs. */
 export { WALK_K } from "./Gait";
@@ -4106,7 +4121,7 @@ function billMat() {
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return (BILL = new THREE.MeshToonMaterial({ map: t, gradientMap: grad() }));
 }
 setHatKit(() => new Kit());
-export const COMMON_PROPS = ["match", "hammer", "salt", "screw", "steering_wheel", "pie", "toaster", "burger", "hotdog", "coffee", "taco", "bag", "megaphone", "trophy", "cash", "popcorn", "foam_finger", "water", "cup", "ring", "diploma", "mic", "wallet", "ball", "football", "smartphone", "mushroom", "paddle", "duct_tape", "fries", "turkey", "cookies", "ham", "trash_bag", "card", "scanner", "string_lights", "mug", "sample_tray", "bomb", "book", "watering_can", "fishing_rod", "gift", "phone_light", "phone_dead", "phone_chat", "phone_call", "phone_alarm", "phone_map", "phone_photo", "phone_video", "phone_search", "phone_shop", "phone_broke", "phone_paid", "phone_love", "drumstick", "cookie", "notepad", "smoke_alarm", "tv_remote", "toothbrush", "fruitcake", "tiny_shirt", "lint", "catch_net", "meatball", "pizza_box", "candle", "three_sweater", "sweater", "purse", "six_socks", "vacuum", "pizza_slice", "donut", "ice_cream", "sandwich", "cupcake", "apple", "steak", "candy_cane", "soda", "milk", "wine", "beer_mug", "snowball", "nacho",
+export const COMMON_PROPS = ["mop", "shoes_brown", "match", "hammer", "salt", "screw", "steering_wheel", "pie", "toaster", "burger", "hotdog", "coffee", "taco", "bag", "megaphone", "trophy", "cash", "popcorn", "foam_finger", "water", "cup", "ring", "diploma", "mic", "wallet", "ball", "football", "smartphone", "mushroom", "paddle", "duct_tape", "fries", "turkey", "cookies", "ham", "trash_bag", "card", "scanner", "string_lights", "mug", "sample_tray", "bomb", "book", "watering_can", "fishing_rod", "gift", "phone_light", "phone_dead", "phone_chat", "phone_call", "phone_alarm", "phone_map", "phone_photo", "phone_video", "phone_search", "phone_shop", "phone_broke", "phone_paid", "phone_love", "drumstick", "cookie", "notepad", "smoke_alarm", "tv_remote", "toothbrush", "fruitcake", "tiny_shirt", "lint", "catch_net", "meatball", "pizza_box", "candle", "three_sweater", "sweater", "purse", "six_socks", "vacuum", "pizza_slice", "donut", "ice_cream", "sandwich", "cupcake", "apple", "steak", "candy_cane", "soda", "milk", "wine", "beer_mug", "snowball", "nacho",
   "cereal", "soup", "mash", "spaghetti", "salad", "kibble", "tuna", "beans", "pudding", "noodles", "chips", "pancakes", "eggs", "hash_browns", "cake_slice", "pie_slice", "sushi", "corn", "watermelon", "pretzel", "cheese", "chocolate", "lobster", "smoothie", "juice", "energy", "cocktail", "baby_bottle",
   "jacket", "stopwatch", "coupon", "pillow", "newspaper", "balloon", "baseball_bat", "golf_club", "bowling_ball", "bucket", "sponge", "thermometer", "pill_bottle", "alarm_clock", "piggy_bank", "gas_nozzle", "fire_extinguisher", "popsicle", "plant_pot", "lightbulb", "tape_measure", "fishbowl", "scratch_ticket",
   "calendar", "cotton_candy", "candy_stick", "lid_box", "lid_box_red", "gravy_tie", "lollipop", "wet_paper", "store_key", "magnifier", "dog_treat", "milk_bottle", "photo", "suitcase", "tennis_ball", "calendar_bite",
@@ -4420,6 +4435,9 @@ function buildEarl3D(k: Kit) {
 // luz, contorno y sombra que los escenarios, mismas poses que Earl (RIG) y boca que habla con la voz. Mide lo mismo que una persona (1,8 m).
 /** Variantes de la familia de Rocco (Luis, 18-12-2026: «dale mapache»): mismo mapache, otra ropa, otro pelaje y detalles. */
 type RaccoonVar = { kind?: "possum"; gown?: boolean; role?: "cop" | "boss" | "doctor" | "cashier" | "santa" | "dad"; fur?: number; hood?: number; scarf?: number | null; h?: number; glasses?: boolean; stache?: boolean; lashes?: boolean; bow?: number; cap?: number; apron?: number; pearls?: boolean };
+/** Un mapache cualquiera: pelo, sudadera, pañuelo, gorra o lazo, y estatura, de su número. */
+const coonFolk = (i: number): RaccoonVar => { const r = (q: number) => { const x = Math.sin((i + 1) * 91.7 + q * 37.3) * 43758.5453; return x - Math.floor(x); }, of = <T,>(a: T[], q: number) => a[Math.floor(r(q) * a.length) % a.length], fem = r(1) < 0.45, hood = of([0xd9553f, 0x3f7fd0, 0xf2b82a, 0x4fae4a, 0x8a5cd6, 0xe86aa6, 0xf2efe6, 0x4a5a78, 0xe88a3a], 2), scarf = of([0xf2efe6, 0x2a3f6a, 0xc0283a, 0xf2b82a, 0x3a7a5a], 3);
+  return { fur: of([0x8c8c92, 0x8a7a68, 0xa39480, 0x6f6f78, 0x9c9ca0, 0x75665a], 4), hood, scarf: r(5) < 0.3 ? null : scarf, h: 0.86 + 0.2 * r(6), glasses: r(7) < 0.25, stache: !fem && r(8) < 0.2, lashes: fem, bow: fem && r(9) < 0.6 ? of([0xe0305a, 0xffd23a, 0x3f7fd0, 0xff8fc0], 10) : undefined, cap: !fem && r(11) < 0.35 ? of([0x2a3f6a, 0xc0283a, 0x3a7a5a, 0x2b2f3a], 12) : undefined }; };
 export const RACCOON_FAMILY: Record<string, RaccoonVar> = {
   dad: { role: "dad", fur: 0x7a7f88, hood: 0x7a5a3a, scarf: null, glasses: true, stache: true },
   mom: { fur: 0xa2a6ae, hood: 0xd86a8a, scarf: null, glasses: true, lashes: true, bow: 0xff6ab4, pearls: true, h: 0.95 },
@@ -4433,6 +4451,7 @@ export const RACCOON_FAMILY: Record<string, RaccoonVar> = {
   cashier: { role: "cashier", hood: 0xf4ecdc, scarf: null, cap: 0x2f8f5a, apron: 0x2f8f5a, lashes: true, h: 0.96 },   // de verde: con gorra y camisa rojas y peto azul recordaba a un personaje protegido (27-12-2026)
   mocker: { fur: 0x9ca0a8, hood: 0x2ecc71, scarf: null, cap: 0xffd23a, glasses: true, h: 1.03 },
   margaret: { fur: 0xc2dcf4, hood: 0xd4e9ff, scarf: null, gown: true, lashes: true, pearls: true, bow: 0x86aee0, h: 0.95 },   // Margaret, la fantasma, en el mundo de Rocco (26-12-2026)
+  mei: { fur: 0xc8cad0, hood: 0xd6404a, scarf: null, glasses: true, lashes: true, bow: 0xffd23a, h: 0.86 },   // la abuela Mei (Chinatown, 31-12-2026)
   loretta: { fur: 0xb6b9c0, hood: 0xa678e0, scarf: 0xfff2dc, glasses: true, lashes: true, pearls: true, bow: 0x7a4ac0, h: 0.92 },   // Miss Loretta en el mundo de Rocco (26-12-2026)
   santa: { role: "santa", fur: 0xa8acb4, hood: 0xd6262e, scarf: null, h: 1.04 },   // Papá Noel mapache (21-12-2026)
   grandma: { fur: 0xc4c6cc, hood: 0x8a5ab0, scarf: null, glasses: true, lashes: true, pearls: true, bow: 0xe8d8f0, h: 0.9 },  possum: { kind: "possum", role: "boss", fur: 0xd9d8dc, hood: 0xf4f4f2, scarf: null, h: 1.02 },   // el jefe que también disimula (26-12-2026): zarigüeya, cara blanca, orejas negras, nariz y cola rosas
@@ -4764,15 +4783,28 @@ export const FAMILY: Record<string, FamSpec> = {
   // dorada, barba y bigote blancos de algodón, gorro con borla, guantes blancos y botas negras. Personaje libre (tradición popular).
   santa: { h: 1.78, skin: 0xf4c2a8, top: 0xd6262e, bottom: 0xd6262e, shoes: 0x1d1d22, belly: 1.42, hair: "short", hairC: 0xf4f4f2, santa: true },
   // Miss Loretta (26-12-2026, idea de Luis: el único blanco del barrio): la vecina que manda en la calle desde su mecedora. Habla (voz en channel.json → humor.family.loretta)
+  // la abuela Mei, 84 años, la que manda en la mesa de mahjong de Chinatown (31-12-2026): chaleco acolchado rojo, moño blanco y gafas. Habla (humor.family.mei)
+  mei: { h: 1.44, skin: 0xf0cda4, top: 0x4a5a86, top2: 0xd6404a, bottom: 0x3a3f58, shoes: 0x1d1d22, belly: 1.12, hair: "bun", hairC: 0xeceef2, glasses: true, lashes: true, lips: "#c84a5a", earrings: 0x3aa87a },
   loretta: { h: 1.62, skin: 0xa86e4a, top: 0xfff2dc, top2: 0xa678e0, bottom: 0x7a4ac0, skirt: true, shoes: 0x5a3a7a, belly: 1.08, hair: "curls", hairC: 0xdfe0ea, glasses: true, pearls: true, lashes: true, lips: "#a83a5a", earrings: 0xfff6e0 },
   grandma: { h: 1.6, skin: 0xf0c8b0, top: 0xe8d8f0, top2: 0x8a5ab0, bottom: 0x8a5ab0, skirt: true, shoes: 0x5a3a2a, belly: 1.05, hair: "bun", hairC: 0xe8e8e8, glasses: true, pearls: true, lips: "#c8607a" },
   // Margaret (26-12-2026, recreación del compañero de piso): la fantasma que venía con el piso desde 1893. Vestido claro, moño y perlas; la cola y el flote los pone la pieza (`actor` con `ghost: true`, Pieces14.ghostly). Habla (voz en channel.json → humor.family.margaret); pendiente de que Luis la vea
   margaret: { h: 1.72, skin: 0xb9dcf6, top: 0xd4e9ff, bottom: 0xd4e9ff, skirt: true, gown: true, shoes: 0xd4e9ff, belly: 0.9, hair: "bun", hairC: 0x86aee0, lashes: true, lips: "#4a6ac0", pearls: true, earrings: 0xf4fbff },
 };
-export const CAST_NEW = ["cop", "boss", "doctor", "cashier", "loretta", "grandma", "mocker", "santa", "margaret"] as const;
+export const CAST_NEW = ["cop", "boss", "doctor", "cashier", "loretta", "mei", "grandma", "mocker", "santa", "margaret"] as const;
 // Vecinos para crowd_cast (23-12-2026, Nochebuena en la casa equivocada): otra familia con jersey de Navidad, distinta de la de Earl
 export const CROWD_CAST: Record<string, FamSpec> = {
   // LOS VECINOS DE LA BARBACOA (26-12-2026): gente con nombre, cada uno con su peinado, su ropa y su manera de estar
+  // vecinos de Chinatown (31-12-2026): las otras dos de la mesa, el de la pescadería y la de la panadería
+  lin: { h: 1.5, skin: 0xe8c094, top: 0x8a5ac0, bottom: 0x4a3a6a, shoes: 0x5a3a7a, belly: 1.2, hair: "curls", hairC: 0x8a8d98, lashes: true, lips: "#b8406a", floral: "#ffe08a", earrings: 0xffd23a },
+  suyin: { h: 1.56, skin: 0xf2d0aa, top: 0x2fa88a, top2: 0xf4e8c8, bottom: 0x2a5a52, shoes: 0x2a2a30, belly: 0.98, hair: "bob", hairC: 0xd4d6de, glasses: true, lashes: true, lips: "#c0506a" },
+  // la carne asada (31-12-2026): la abuela, el tío, la tía que lleva el baile y dos primos
+  abuela: { h: 1.48, skin: 0xc98f66, top: 0xb8407a, top2: 0xfff0d8, bottom: 0x4a3a6a, skirt: true, shoes: 0x3a2a30, belly: 1.2, hair: "bun", hairC: 0xe8e8ee, apron: 0xfff4e0, glasses: true, lashes: true, lips: "#b8324a", earrings: 0xffd23a },
+  tio: { h: 1.78, skin: 0xb87d54, top: 0xf4ecd8, bottom: 0x3a5a8a, shoes: 0x7a4a2a, belly: 1.36, hair: "short", hairC: 0x2a2220, stache: 0x2a2220 },
+  tia: { h: 1.64, skin: 0xc68a60, top: 0xf0a020, bottom: 0xe0503a, skirt: true, shoes: 0xc0304a, belly: 1.14, hair: "long", hairC: 0x3a2420, lashes: true, lips: "#d0304a", earrings: 0xffd23a, floral: "#ffffff" },
+  primo: { h: 1.8, skin: 0xbf865c, top: 0x2f8f6a, bottom: 0x2f3a55, shoes: 0xf4f4f2, belly: 1.0, hair: "short", hairC: 0x1f1a1a },
+  prima: { h: 1.62, skin: 0xcf9870, top: 0x5a6ae0, bottom: 0x3a4460, shoes: 0xf4f4f2, belly: 0.94, hair: "ponytail", hairC: 0x2a1c1a, lashes: true, lips: "#d0506a" },
+  mr_chen: { h: 1.74, skin: 0xe4b98a, top: 0xf4f4f2, bottom: 0x3a4a6a, shoes: 0x2f6f5a, belly: 1.16, hair: "short", hairC: 0x2a2624, apron: 0x2f6fd0, stache: 0x2a2624 },
+  yuna: { h: 1.66, skin: 0xf2cfa6, top: 0xffd9e4, bottom: 0x4a4e60, shoes: 0xf4f4f2, belly: 0.94, hair: "ponytail", hairC: 0x1f1c20, apron: 0xe0506a, lashes: true, lips: "#d0506a" },
   bernice: { h: 1.76, skin: 0x8a5638, top: 0x18b4aa, top2: 0xffffff, bottom: 0x129089, shoes: 0xf4f4f2, belly: 0.94, hair: "bob", hairC: 0x9a9aa6, hoodie: true, lashes: true, lips: "#d0406a", earrings: 0xffd23a },
   odessa: { h: 1.5, skin: 0x9a6040, top: 0xffa62e, bottom: 0xf08a1e, skirt: true, shoes: 0xd6404a, belly: 1.24, hair: "afro", hairC: 0xf0f0f4, lashes: true, lips: "#b8324a", earrings: 0xff5aa8, floral: "#ffffff" },
   otis: { h: 1.86, skin: 0x8f5a3c, top: 0x2f86e0, bottom: 0xe8d8b0, shoes: 0x8a5a34, belly: 1.36, hair: "bald", hairC: 0xe4e4ea, stache: 0xe4e4ea, floral: "#ffe27a" },
@@ -4812,8 +4844,10 @@ function teenFace(c: CanvasRenderingContext2D, open: number) {
   c.strokeStyle = "#7f8b9a"; c.lineWidth = 3; c.beginPath(); c.moveTo(128 - w + 5, y + 1); c.quadraticCurveTo(128, y + 7, 128 + w - 5, y + 1); c.stroke(); [-24, -12, 0, 12, 24].forEach((d) => { c.fillStyle = "#aab4c2"; const yy = y + 4 - (d * d) / 200; c.fillRect(128 + d - 4, yy - 4, 8, 8); c.strokeStyle = "#5a6472"; c.lineWidth = 1.5; c.strokeRect(128 + d - 4, yy - 4, 8, 8); });
 }
 const A_shade = (c: number) => shade(c, 0.8);
+/** EL NEGRO, COMO EN LOS DIBUJOS (30-12-2026: el traje de los mariachis y el pelo negro eran una mancha lisa en la que no se veía ni el brazo): un gris muy oscuro con su tono, para que la línea de tinta y la sombra se vean encima. */
+export const soot = (c: number, least = 0.235) => { const q = { h: 0, s: 0, l: 0 }, k = new THREE.Color(c); k.getHSL(q, THREE.SRGBColorSpace); return q.l < least ? k.setHSL(q.h, Math.min(0.5, q.s), least - 0.2 * Math.max(0, 0.1 - q.l), THREE.SRGBColorSpace).getHex(THREE.SRGBColorSpace) : c; };
 function buildFamily3D(k: Kit, who: string, spec?: FamSpec, bare = false) {   // `bare`: sin los objetos de mano (gente del sitio que no lleva nada)
-  const sp = { ...(spec ?? FAMILY[who] ?? FAMILY.brother) };
+  const sp = { ...(spec ?? FAMILY[who] ?? FAMILY.brother) }; if (has("clean_frame")) for (const q of ["top", "top2", "bottom", "shoes", "hairC", "stache", "beard", "coat", "hatC"] as const) if (typeof sp[q] === "number") sp[q] = soot(sp[q] as number, /hair|stache|beard/.test(q) ? 0.195 : 0.235);
   if (has("cel_look") && !(sp.gown && has("clean_frame")) && [sp.coat, sp.top2, sp.top].includes(sp.bottom)) sp.bottom = shade(sp.bottom, 0.86);   // traje de un solo color: un tono de diferencia, o entre la chaqueta y la falda no hay línea (salía a puntadas)
   const root = k.group(0, 0, 0); root.userData.air = true;
   const body = k.group(0, 0, 0, root);
@@ -5279,7 +5313,7 @@ function castFigures(k: Kit, stand: number) {
     play(n * 1.37); if (n < FIG_LIVE) { (play as CrowdUp).crowd = !f.walk; k.ups.push(play); }
   });
 }
-export const FAMILY_WHO = ["dad", "mom", "brother", "sister", "girlfriend", "dog", "cat", "cop", "boss", "doctor", "cashier", "loretta", "grandma", "mocker", "santa", "margaret"] as const;
+export const FAMILY_WHO = ["dad", "mom", "brother", "sister", "girlfriend", "dog", "cat", "cop", "boss", "doctor", "cashier", "loretta", "mei", "grandma", "mocker", "santa", "margaret"] as const;
 const buildCast2 = (k: Kit, who: string, bride = false) => who in PETS ? buildPet3D(k, who)
   : NARRATOR === "rocco" && who in RACCOON_FAMILY ? buildRocco3D(k, bride ? { ...RACCOON_FAMILY[who], role: undefined, hood: 0xffffff, scarf: null, cap: undefined, pearls: true, gown: true } : RACCOON_FAMILY[who])   // en ORYNAX la familia es de mapaches
   : who in FAMILY ? buildFamily3D(k, who, bride ? brideOf(FAMILY[who]) : undefined) : null;
@@ -5717,6 +5751,12 @@ const mirror = (r: THREE.WebGLRenderer, p: Post, s: THREE.Scene, c: THREE.Camera
 function film(r: THREE.WebGLRenderer, p: Post, c: THREE.Camera, cine: CineSet) { p.cine!.run(r, c as THREE.PerspectiveCamera, cine, VOICE.now); for (const [m, rt] of p.steps) { p.quad.material = m; r.setRenderTarget(rt); r.render(p.scene, p.cam); } p.quad.material = p.mat; }
 /** El acabado de cine, en prueba (`cine_look`): la calle de Cine en lugar del sitio de dibujos. */
 function inCine(r: THREE.WebGLRenderer, p: Post, s: THREE.Scene, c: THREE.Camera) { const set = (s.userData.cineSet ??= s.userData.site === "toon_earlkitchen" ? buildCineKitchen(s) : s.userData.site === "toon_neonstreet" ? buildCineStreet(s) : plainSet(s, LOOK_NOW.indoor)) as CineSet; CINE_TINT.value.setRGB(1, 1, 1); if (set.plain) { if (LOOK_NOW.tod === "night") CINE_TINT.value.setRGB(0.66, 0.74, 1.0); else if (LOOK_NOW.tod === "sunset") CINE_TINT.value.setRGB(1.08, 0.88, 0.74); } set.root.visible = true; CINE_DAY.value = set.day ? 1 : 0; set.update(VOICE.now, c); const back = set.plain ? () => { /* el sitio de siempre se queda */ } : cineStage(s, set.back); try { renderCavity(r, p, s, c, set); } finally { back(); set.root.visible = false; } }
+/** DE CERCA A LEJOS Y LO GRANDE AL FINAL (29-12-2026): three ordena por material, así que la pared se pintaba entera y luego se tapaba. Dibujando antes lo que tapa, el procesador no pinta lo que no se va a ver. La imagen es la misma. */
+const FAR_R = new WeakMap<object, number>(), girth = (o: THREE.Object3D, g: THREE.BufferGeometry) => { let r = FAR_R.get(g); if (r === undefined) { if (!g.boundingSphere) g.computeBoundingSphere(); r = g.boundingSphere?.radius ?? 0; FAR_R.set(g, r); } return r * o.matrixWorld.getMaxScaleOnAxis() > 2.5 ? 1 : 0; };
+type Item = { groupOrder: number; renderOrder: number; z: number; id: number; object: THREE.Object3D; geometry: THREE.BufferGeometry | null; material: THREE.Material };
+/** Lo que no guarda su distancia (el cielo, las capas del horizonte) va primero y en su orden de siempre: lo demás se pinta encima. */
+const loose = (m: THREE.Material) => (m.depthWrite && m.depthTest ? 1 : 0);
+export const nearFirst = (a: Item, b: Item) => { const p = loose(a.material), q = loose(b.material); return a.groupOrder - b.groupOrder || a.renderOrder - b.renderOrder || p - q || (p ? girth(a.object, a.geometry!) - girth(b.object, b.geometry!) : a.material.id - b.material.id) || a.z - b.z || a.id - b.id; };
 function renderCavity(r: THREE.WebGLRenderer, p: Post, s: THREE.Scene, c: THREE.Camera, cine?: CineSet) {
   if (p.cine && !cine) { inCine(r, p, s, c); return; }
   const heads = new Set<THREE.Object3D>(), faced: THREE.Object3D[] = []; let turned: Turned = [];
@@ -6148,6 +6188,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ marks, phone, titleRows = 2, clean
     last.current = key;
     if (!rRef.current) {
       const r = guardGl(new THREE.WebGLRenderer({ canvas: ref.current, antialias: false, alpha: true, preserveDrawingBuffer: true }));
+      r.setOpaqueSort(nearFirst as unknown as Parameters<typeof r.setOpaqueSort>[0]);
       r.setSize(W * Qr(), H * Qr(), false); r.setPixelRatio(1); r.setClearColor(0x000000, 0); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; rRef.current = r;
     }
     WEATHER.w = weather && !INDOOR.has(toonBase(b.name)) && !insert ? weather : "";   // la gente de fondo reacciona al tiempo (20-12-2026)
@@ -6542,7 +6583,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ marks, phone, titleRows = 2, clean
       b.s.updateMatrixWorld(true); const p = focusO.getWorldPosition(new THREE.Vector3()), n = new THREE.Vector3(0, 0, 1).applyQuaternion(focusO.getWorldQuaternion(new THREE.Quaternion()));
       const plano = !!focusO.userData.plano, w = plano ? 1 : shotWidth(focusO, t - bt, bd, setAt), far = focusO.userData.dist ?? Math.max(1.6, w * 2.9), drawn = has("clean_frame");   // `plano`: la cámara está puesta a mano (cenital, a ras de suelo, por encima del hombro…): ni se recoloca ni se quita a nadie
       // en pantalla limpia se acerca sobre el dibujo (Body.flatPush)
-      const front = (q: number, p: THREE.Vector3, n: THREE.Vector3, u: number) => { c.position.copy(p).addScaledVector(n, far).add(new THREE.Vector3(plano || drawn ? 0 : 0.08 * Math.sin(q * 0.9), plano ? 0 : 0.05, 0)); c.fov = (focusO.userData.fov as number | undefined) ?? 40; c.updateProjectionMatrix(); c.lookAt(p); c.updateMatrixWorld();
+      const front = (q: number, p: THREE.Vector3, n: THREE.Vector3, u: number) => { c.position.copy(p).addScaledVector(n, plano ? (focusO.userData.dist as number | undefined) ?? far : far /* si la cámara se acerca durante el plano, al medir otro momento hay que medirlo desde donde estará: se medía todo desde el principio y al acabar de acercarse cortaba caras (30-12-2026) */).add(new THREE.Vector3(plano || drawn ? 0 : 0.08 * Math.sin(q * 0.9), plano ? 0 : 0.05, 0)); c.fov = (focusO.userData.fov as number | undefined) ?? 40; c.updateProjectionMatrix(); c.lookAt(p); c.updateMatrixWorld();
         if (focusO.userData.still) return; if (move) applyMove(c, move, u, bd, p.clone(), p.clone(), true, room); else if (drawn) { confine(c.position, room); c.lookAt(p); c.updateMatrixWorld(); flatPush(c, p, u, 9, 0.08, 0.035); } else { c.position.lerp(p, Math.min(0.14, 0.07 * Math.max(0, u))); c.position.x += 0.05 * Math.min(3, Math.max(0, u)) * (shot % 2 ? -1 : 1) * Math.min(1, c.position.distanceTo(p) / 3); confine(c.position, room); c.lookAt(p); c.updateMatrixWorld(); } };   // el plano de detalle era una foto fija (24-12-2026)
       e3.root.visible = false; if (e2) e2.root.visible = false;
       // a quién se mete en el cuadro se decide UNA vez por plano, al empezar, y qué letreros cuentan, con el sitio de cuando acaba (26-12-2026): uno que rozaba el subtítulo a mitad hacía que la cámara diera un salto de dos metros
@@ -6566,14 +6607,21 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ marks, phone, titleRows = 2, clean
         H1 = b.s.userData.detailHold = { k: shotKey, z, d8, d9, off, r, up }; setAt(bt); p.copy(live); }
       front(t, p, n, move ? btq : bt);
       if (plano && drawn) {   // la cámara puesta a mano, con dos cuidados que se deciden una vez por plano (y por corte de `cuts`): nadie con media cara por el borde y ningún rótulo delante de una boca (27-12-2026)
-        type Hand = { k: string; q: Reframe | null; S: Slide[] }; const U = b.s.userData as { planoHold?: Hand }, live = VOICE.now, C = [0, ...((focusO.userData.cortes as (() => number[]) | undefined)?.() ?? []).filter((x) => x > 0 && x < bd).sort((x, y) => x - y), bd], piece = Math.max(0, C.findIndex((x, i) => i < C.length - 1 && bt < C[i + 1])), key = `${shotKey}|${piece}`;
-        const T = [0, 1, 2, 3, 4, 5, 6].map((i) => C[piece] + 0.004 + (i / 6) * Math.max(0.02, C[piece + 1] - C[piece] - 0.012)), held1 = () => { const H = U.planoHold; if (H?.k === key) { slideAll(H.S, true); reframe(c, H.q); } };
+        type Hand = { k: string; q: Reframe | null; S: Slide[]; wide?: Reframe | null; D?: [number, number] };   // `wide`, `D`: si la cámara se acerca, cómo se encuadra de lejos, y de qué distancia a cuál va
+        const U = b.s.userData as { planoHold?: Hand }, live = VOICE.now, C = [0, ...((focusO.userData.cortes as (() => number[]) | undefined)?.() ?? []).filter((x) => x > 0 && x < bd).sort((x, y) => x - y), bd], piece = Math.max(0, C.findIndex((x, i) => i < C.length - 1 && bt < C[i + 1])), key = `${shotKey}|${piece}`;
+        const T = [0, 1, 2, 3, 4, 5, 6].map((i) => C[piece] + 0.004 + (i / 6) * Math.max(0.02, C[piece + 1] - C[piece] - 0.012)), away = () => (focusO.userData.dist as number | undefined) ?? far, held1 = () => { const H = U.planoHold; if (H?.k === key) { slideAll(H.S, true); reframe(c, H.D ? between2(H.wide ?? null, H.q, (H.D[0] - away()) / (H.D[0] - H.D[1])) : H.q); } };
         const at = (u: number) => { VOICE.now = live - bt + u; setAt(u); focusO.getWorldPosition(p); front(t - bt + u, p, n.set(0, 0, 1).applyQuaternion(focusO.getWorldQuaternion(new THREE.Quaternion())), move ? btq : u); held1(); }, back = () => at(bt);
         if (U.planoHold?.k === key) held1();
-        else { slideAll(U.planoHold?.S, false); U.planoHold = undefined; seatThem(b.s, T, at); const M = move ? [] : T.map((u) => { at(u); return momentOf(c, b.s, siteFolk(b.s)); }), loose = looseOf(b.s);
+        else { slideAll(U.planoHold?.S, false); U.planoHold = undefined; seatThem(b.s, T, at); const faces2 = () => { const F = everyone(b.s), top = new Set(siteFolk(b.s)), inside = F.filter((o) => !top.has(o)); return inside.length > 5 ? [...top] : [...top, ...inside]; };   // también las de dentro de una pieza (los de la cama, los del coche), si no son un público
+          const D: number[] = [], all = move ? [] : T.map((u) => { at(u); D.push(away()); return momentOf(c, b.s, faces2()); }), loose = looseOf(b.s);
+          const D0 = Math.max(...D), D1 = Math.min(...D), dolly = all.length > 0 && D0 > 1.06 * D1, M = dolly ? all.filter((_, i) => D[i] <= (D0 + D1) / 2) : all;   // si se acerca, manda lo de cerca, y lo de lejos lleva su propio encuadre (30-12-2026)
           const go = (k: number): { q: Reframe | null; S: Slide[] } | null => { const q = M.length ? handFaces(M, (id) => k * loose(id)) : null; if (!q?.moves.length) return { q, S: [] }; at(T[3]); const S = slidesOf(b.s, c, q.moves), folk = siteFolk(b.s);   // sin tapar a nadie ni ningún cartel, ni quedar detrás de algo (Sight.ts)
             return [T[1], T[3], T[5]].some((u) => { at(u); const v = sights(b.s, c, folk); slideAll(S, true); const bad = worse(v, sights(b.s, c, folk)); slideAll(S, false); return bad; }) ? null : { q, S }; };
-          const { q, S } = go(1) ?? go(0.5) ?? go(0)!; U.planoHold = { k: key, q, S }; if (q) how(`caras enteras: abre ${(1 / q.z).toFixed(2)}, corre ${q.dx.toFixed(2)}, junta ${S.length}`); back(); }
+          const { q, S } = go(1) ?? go(0.5) ?? go(0)!, half = (D0 + D1) / 2;
+          if (dolly) { U.planoHold = { k: key, q: null, S }; const wide = handFaces(T.filter((_, i) => D[i] > half).map((u) => { at(u); return momentOf(c, b.s, faces2()); })); if (wide) how(`caras enteras, de lejos: abre ${(1 / wide.z).toFixed(2)}, corre ${wide.dx.toFixed(2)}`); U.planoHold = { k: key, q, S, wide, D: [D0, D1] }; } else U.planoHold = { k: key, q, S };
+          // …y, sin titular ni rótulos, el conjunto sube y crece hasta la parte de la pantalla que se ve (Rise.ts): lo mismo en todo el plano, para que nadie que cupiera de lejos se quede fuera al acercarse
+          if (clean && all.length && focusO.userData.rise !== false) { const H = U.planoHold, up = riseOf(T.map((u) => { at(u); return frameOf(c, b.s); })); if (up) { H.q = over(H.q, up); if (H.D) H.wide = over(H.wide ?? null, up); how(`sube ${up.dy.toFixed(2)}, crece ${up.z.toFixed(2)}`); } }
+          if (q) how(`caras enteras: abre ${(1 / q.z).toFixed(2)}, corre ${q.dx.toFixed(2)}, junta ${S.length}`); back(); }
         chinsFree(b.s, c, () => siteFolk(b.s), noCaptions() ? 1870 : CAPTION_BAND[0] - 10, key, T, at, back);
         { const S = b.s.userData as { hojas?: { k: string; L: Layers } }; if (S.hojas?.k !== key) { S.hojas = { k: key, L: layersOf(b.s, c, () => siteFolk(b.s), [T[0], T[2], T[4], T[6]], at) }; back(); } sheets = S.hojas.L; }   // los que están tan juntos que se cortan, cada uno en su hoja (Layers.ts, 29-12-2026)
         VOICE.now = live; }
@@ -6813,7 +6861,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ marks, phone, titleRows = 2, clean
     if (ENSAYO) {   // ensayo: se mide y no se dibuja (Ensayo.ts)
       const on: { n: string; root: THREE.Object3D; pose: string }[] = []; if (person && !insert && e3.root.visible) on.push({ n: NARRATOR, root: e3.root, pose: String(hero?.pose ?? person.pose) }); if (person2 && e2 && !insert && e2.root.visible) on.push({ n: String(who2 ?? "otro"), root: e2.root, pose: String(person2.pose) });
       if (insert === "plano") folkOf(b.s, on).forEach((q) => { const h = headSpot(c, q.root); if (h && h.r * 540 > 55 && Math.abs(h.u) < 1.25 && Math.abs(h.v) < 1.1) on.push({ ...q, n: `${q.n}#${b.s.children.indexOf(q.root)}`, pose: String(q.root.userData.pose ?? "") }); });   // con la cámara puesta a mano, los actores son piezas del sitio (27-12-2026: no se medía a ninguno)
-      ensayar(Math.round(VOICE.now * 30), `${name}|${shot}`, b.s, c, on.map((q) => ({ ...q, head: headSpot(c, q.root) })), { bt: Math.round(bt * 1000) / 1000, m: move ?? null, k: b.focus?.userData.cut || undefined, i: !!insert, fx: fxKind ?? null, nom: Math.round(VOICE.now * 30) % 6 ? undefined : namedSeen(b.s, c, named ?? "", on.map((q) => q.root)), cara: Math.round(VOICE.now * 30) % 6 ? undefined : veiled(b.s, c, [...on, ...folkOf(b.s, on)]), fore: Math.round(VOICE.now * 30) % 3 ? undefined : foreHits(b.s, c, [...on, ...b.s.children.filter((o) => o.visible && ["person", "mascot", "animal"].includes(String(o.userData.kind))).map((o) => ({ n: String(o.userData.kind), root: o }))]) });
+      ensayar(Math.round(VOICE.now * 30), `${name}|${shot}`, b.s, c, on.map((q) => ({ ...q, head: headSpot(c, q.root) })), { bt: Math.round(bt * 1000) / 1000, m: move ?? null, k: b.focus?.userData.cut || undefined, i: !!insert, fx: fxKind ?? null, nom: Math.round(VOICE.now * 30) % 6 ? undefined : namedSeen(b.s, c, named ?? "", on.map((q) => q.root)), ...airOf(Math.round(VOICE.now * 30), `${name}|${shot}`, b.s, c, on, folkOf(b.s, on)), cara: Math.round(VOICE.now * 30) % 6 ? undefined : veiled(b.s, c, [...on, ...folkOf(b.s, on)]), fore: Math.round(VOICE.now * 30) % 3 ? undefined : foreHits(b.s, c, [...on, ...b.s.children.filter((o) => o.visible && ["person", "mascot", "animal"].includes(String(o.userData.kind))).map((o) => ({ n: String(o.userData.kind), root: o }))]) });
       stOcc.forEach((o) => { o.visible = true; }); return; }
     smears?.draw(c);
     if (sid) { const q = insert ? null : (person ? headSpot(c, e3.root) : null) ?? (person2 && e2 ? headSpot(c, e2.root) : null); setHead(sid, q ? { cv: ref.current, ...q } : null); }   // 25-12-2026: el círculo, la estrella y los golpes, centrados en su cara

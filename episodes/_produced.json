@@ -2918,7 +2918,7 @@
       "id": "2026-12-28-mechanical-bull-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "published",
       "render_run": 52188959482,
       "render": {
         "qa": "passed",
@@ -2936,7 +2936,18 @@
         ],
         "youtube_via": "direct",
         "due_at": "2026-12-29T17:58:00.000Z",
-        "publish_run": 52188959482
+        "publish_run": 52188959482,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent",
+          "youtube": "direct"
+        },
+        "confirm_tries": 1,
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhiqtwcPa2g/",
+          "tiktok": "https://tiktok.com/@mayday.atlas/video/7724786866582490407",
+          "youtube": "https://youtube.com/shorts/MY_IOZkO4TQ"
+        }
       },
       "note": "Producción automática (GitHub) 19:00. QA superado (62.2 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer). 28-12 12:10: movido al 29-12 19:00 (Luis: su hueco para el castillo) · 28-12 12:43: YouTube, versión nueva https://youtube.com/shorts/MY_IOZkO4TQ (la vieja, borrada por Luis)"
     },
@@ -3055,7 +3066,7 @@
       "id": "2026-12-29-box-mansion-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "published",
       "render_run": 52378829015,
       "render": {
         "qa": "passed",
@@ -3073,7 +3084,18 @@
         ],
         "youtube_via": "direct",
         "due_at": "2026-12-29T20:27:38.000Z",
-        "publish_run": 52378829015
+        "publish_run": 52378829015,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent",
+          "youtube": "direct"
+        },
+        "confirm_tries": 1,
+        "links": {
+          "instagram": "https://www.instagram.com/reel/Dhi76cOzufv/",
+          "tiktok": "https://tiktok.com/@mayday.atlas/video/7724825447879429415",
+          "youtube": "https://youtube.com/shorts/HQ-okTwkTe8"
+        }
       },
       "note": "Producción automática (GitHub) 21:30. QA superado (68.4 s, -14.2 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (direct)"
     },
@@ -3081,7 +3103,7 @@
       "id": "2026-12-29-everybody-runs-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "published",
       "render_run": 52395308138,
       "render": {
         "qa": "passed",
@@ -3099,7 +3121,18 @@
         ],
         "youtube_via": "buffer",
         "due_at": "2026-12-29T22:59:57.000Z",
-        "publish_run": 52401415854
+        "publish_run": 52401415854,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent",
+          "youtube": "sent"
+        },
+        "confirm_tries": 1,
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhjNRrguasS/",
+          "tiktok": "https://tiktok.com/@mayday.atlas/video/7724864683911564577",
+          "youtube": "https://www.youtube.com/shorts/TNEEnREQdYc"
+        }
       },
       "note": "Producción automática (GitHub) 00:00. QA superado (107.23 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)"
     },
@@ -3107,7 +3140,7 @@
       "id": "2026-12-30-ex-catapult-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "published",
       "render_run": 52449280451,
       "render": {
         "qa": "passed",
@@ -3125,7 +3158,18 @@
         ],
         "youtube_via": "direct",
         "due_at": "2026-12-30T17:57:36.000Z",
-        "publish_run": 52449280451
+        "publish_run": 52449280451,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent",
+          "youtube": "direct"
+        },
+        "confirm_tries": 1,
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhlPesZIAww/",
+          "tiktok": "https://tiktok.com/@mayday.atlas/video/7725157871566015777",
+          "youtube": "https://youtube.com/shorts/wcQXvXN4FW8"
+        }
       },
       "note": "Producción automática (GitHub) 19:00. QA superado (65.13 s, -14.0 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (direct)"
     },
@@ -3258,6 +3302,376 @@
         "publish_run": 52560670275
       },
       "note": "Producción automática (GitHub) 00:00. QA superado (67.9 s, -14.2 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (direct)"
+    },
+    {
+      "id": "2026-12-30-dads-thermostat-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "published",
+      "render_run": 52585032426,
+      "render": {
+        "qa": "passed",
+        "duration_s": 44.47,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 60.0
+      },
+      "scheduled_at": "2026-12-30T14:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok"
+        ],
+        "youtube_via": null,
+        "due_at": "2026-12-30T12:57:43.000Z",
+        "publish_run": 52585032426,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent"
+        },
+        "confirm_tries": 1,
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhjiDaQp42F/",
+          "tiktok": "https://tiktok.com/@mayday.atlas/video/7724911249598827809"
+        }
+      },
+      "note": "Producción automática (GitHub) 14:00. QA superado (44.47 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
+      "lane": "test",
+      "prueba": true
+    },
+    {
+      "id": "2026-12-30-almost-ready-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "published",
+      "render_run": 52585037389,
+      "render": {
+        "qa": "passed",
+        "duration_s": 34.67,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 87.5
+      },
+      "scheduled_at": "2026-12-30T16:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram"
+        ],
+        "youtube_via": null,
+        "due_at": "2026-12-30T14:57:55.000Z",
+        "publish_run": 52585037389,
+        "status_check": {
+          "instagram": "sent"
+        },
+        "confirm_tries": 1,
+        "links": {
+          "instagram": "https://www.instagram.com/reel/Dhk784ZB8fG/"
+        }
+      },
+      "note": "Producción automática (GitHub) 16:00. QA superado (34.67 s, -14.1 LUFS); redes: instagram ok (buffer)",
+      "lane": "test",
+      "prueba": true
+    },
+    {
+      "id": "2026-12-30-where-to-eat-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "published",
+      "render_run": 52585041936,
+      "render": {
+        "qa": "passed",
+        "duration_s": 34.27,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 60.0
+      },
+      "scheduled_at": "2026-12-30T18:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram"
+        ],
+        "youtube_via": null,
+        "due_at": "2026-12-30T16:58:02.000Z",
+        "publish_run": 52585041936,
+        "status_check": {
+          "instagram": "sent"
+        },
+        "confirm_tries": 1,
+        "links": {
+          "instagram": "https://www.instagram.com/reel/Dhj2lN4Pto8/"
+        }
+      },
+      "note": "Producción automática (GitHub) 18:00. QA superado (34.27 s, -14.2 LUFS); redes: instagram ok (buffer)",
+      "lane": "test",
+      "prueba": true
+    },
+    {
+      "id": "2026-12-30-her-friends-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "published",
+      "render_run": 52708318087,
+      "render": {
+        "qa": "passed",
+        "duration_s": 47.6,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 81.8
+      },
+      "scheduled_at": "2026-12-30T18:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram"
+        ],
+        "youtube_via": null,
+        "due_at": "2026-12-30T16:57:27.000Z",
+        "publish_run": 52708318087,
+        "status_check": {
+          "instagram": "sent"
+        },
+        "confirm_tries": 1,
+        "links": {
+          "instagram": "https://www.instagram.com/reel/Dhkz-k2hFhi/"
+        }
+      },
+      "note": "Producción automática (GitHub) 18:00. QA superado (47.6 s, -14.2 LUFS); redes: instagram ok (buffer)",
+      "lane": "test",
+      "prueba": true
+    },
+    {
+      "id": "2026-12-30-ex-liked-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 52709516132,
+      "render": {
+        "qa": "passed",
+        "duration_s": 55.8,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 63.6
+      },
+      "scheduled_at": "2026-12-31T00:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok",
+          "youtube"
+        ],
+        "youtube_via": "direct",
+        "due_at": "2026-12-30T22:58:11.000Z",
+        "publish_run": 52709516132
+      },
+      "note": "Producción automática (GitHub) 00:00. QA superado (55.8 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (direct)"
+    },
+    {
+      "id": "2026-12-31-carne-asada-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 52729409863,
+      "render": {
+        "qa": "passed",
+        "duration_s": 56.9,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 54.5
+      },
+      "scheduled_at": "2026-12-31T14:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok"
+        ],
+        "youtube_via": null,
+        "due_at": "2026-12-31T12:57:36.000Z",
+        "publish_run": 52729409863
+      },
+      "note": "Producción automática (GitHub) 14:00. QA superado (56.9 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
+      "lane": "test",
+      "prueba": true
+    },
+    {
+      "id": "2026-12-31-three-margaritas-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 52729571751,
+      "render": {
+        "qa": "passed",
+        "duration_s": 48.9,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 50.0
+      },
+      "scheduled_at": "2026-12-31T16:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram"
+        ],
+        "youtube_via": null,
+        "due_at": "2026-12-31T14:58:40.000Z",
+        "publish_run": 52729571751
+      },
+      "note": "Producción automática (GitHub) 16:00. QA superado (48.9 s, -14.1 LUFS); redes: instagram ok (buffer)",
+      "lane": "test",
+      "prueba": true
+    },
+    {
+      "id": "2026-12-31-perfect-gary-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 52729742218,
+      "render": {
+        "qa": "passed",
+        "duration_s": 53.23,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 63.6
+      },
+      "scheduled_at": "2026-12-31T18:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram"
+        ],
+        "youtube_via": null,
+        "due_at": "2026-12-31T16:57:21.000Z",
+        "publish_run": 52729742218
+      },
+      "note": "Producción automática (GitHub) 18:00. QA superado (53.23 s, -14.2 LUFS); redes: instagram ok (buffer)",
+      "lane": "test",
+      "prueba": true
+    },
+    {
+      "id": "2026-12-31-mahjong-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 52731013760,
+      "render": {
+        "qa": "passed",
+        "duration_s": 56.83,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 80.0
+      },
+      "scheduled_at": "2026-12-31T21:30+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok",
+          "youtube"
+        ],
+        "youtube_via": "direct",
+        "due_at": "2026-12-31T20:27:49.000Z",
+        "publish_run": 52731013760
+      },
+      "note": "Producción automática (GitHub) 21:30. QA superado (56.83 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (direct)"
+    },
+    {
+      "id": "2027-01-01-goose-lawyer-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 52813996926,
+      "render": {
+        "qa": "passed",
+        "duration_s": 78.27,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 66.7
+      },
+      "scheduled_at": "2027-01-01T19:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok",
+          "youtube"
+        ],
+        "youtube_via": "direct",
+        "due_at": "2027-01-01T17:57:21.000Z",
+        "publish_run": 52813996926
+      },
+      "note": "Producción automática (GitHub) 19:00. QA superado (78.27 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (direct)"
+    },
+    {
+      "id": "2027-01-02-free-birthday-cake-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 52816250989,
+      "render": {
+        "qa": "passed",
+        "duration_s": 68.27,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 70.0
+      },
+      "scheduled_at": "2027-01-02T19:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok",
+          "youtube"
+        ],
+        "youtube_via": "direct",
+        "due_at": "2027-01-02T17:57:33.000Z",
+        "publish_run": 52816250989
+      },
+      "note": "Producción automática (GitHub) 19:00. QA superado (68.27 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (direct)"
+    },
+    {
+      "id": "2027-01-01-bathtub-yacht-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 52816229430,
+      "render": {
+        "qa": "passed",
+        "duration_s": 62.43,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 100.0
+      },
+      "scheduled_at": "2027-01-02T00:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok",
+          "youtube"
+        ],
+        "youtube_via": "direct",
+        "due_at": "2027-01-01T22:57:38.000Z",
+        "publish_run": 52816229430
+      },
+      "note": "Producción automática (GitHub) 00:00. QA superado (62.43 s, -14.2 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (direct)"
+    },
+    {
+      "id": "2027-01-02-drunk-best-friend-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 52816270192,
+      "render": {
+        "qa": "passed",
+        "duration_s": 85.53,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 53.8
+      },
+      "scheduled_at": "2027-01-02T21:30+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok",
+          "youtube"
+        ],
+        "youtube_via": "direct",
+        "due_at": "2027-01-02T20:27:41.000Z",
+        "publish_run": 52816270192
+      },
+      "note": "Producción automática (GitHub) 21:30. QA superado (85.53 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (direct)"
     }
   ],
   "series_pending": []

@@ -1,0 +1,1054 @@
+{
+ "episode_id": "2026-12-31-three-margaritas-01-en",
+ "title": "When Your Girlfriend Has Three Margaritas",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "comedy",
+ "tune": "barbacoa",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "karaoke",
+ "auto_gags": false,
+ "auto_hour": false,
+ "experiment": "tema borracho en pareja: la noche de ella con tres margaritas; él lleva los zapatos y le echan la culpa",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "twist",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "comedy",
+  "topic": "us_satire",
+  "title": "everyone",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "scenes": [
+  {
+   "id": "s01",
+   "narration": "Your girlfriend's had three margaritas. And now she loves everybody.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_mgbar",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "SHE HAD",
+      "hi": "3 MARGARITAS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Your girlfriend's",
+      "bg": "toon_mgbar",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "margaritas"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And now",
+      "bg": "toon_mgloves",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "loves",
+       "everybody"
+      ],
+      "hit": true
+     }
+    ]
+   },
+   "figurative": [
+    "loves everybody",
+    "everybody"
+   ]
+  },
+  {
+   "id": "s02",
+   "narration": "She goes to the bathroom. She's gone two minutes. She comes back with nine best friends.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_mggo",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "She goes",
+      "bg": "toon_mggo",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "bathroom"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "She's gone",
+      "bg": "toon_mgtwo",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "two"
+      ],
+      "hit": true,
+      "tag": "2 MINUTES"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "She comes",
+      "bg": "toon_mgnine",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "nine"
+      ],
+      "hit": true
+     }
+    ]
+   },
+   "figurative": [
+    "friends"
+   ]
+  },
+  {
+   "id": "s03",
+   "narration": "This is Ashley. I'd die for Ashley.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_mgash",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "This is",
+      "bg": "toon_mgash",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Ashley"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "I'd die",
+      "bg": "toon_mgdie",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Ashley"
+      ],
+      "hit": true,
+      "music": "stop"
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "girlfriend",
+     "text": "This is Ashley. I'd die for Ashley."
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "narration": "Then her shoes come off. They're yours now. You're the shoe guy.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_mgshoes",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Then her",
+      "bg": "toon_mgshoes",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "shoes"
+      ],
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "They're yours",
+      "bg": "toon_mgyours",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "yours"
+      ],
+      "hit": true,
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You're the",
+      "bg": "toon_mgguy",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "shoe"
+      ],
+      "hit": true,
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s05",
+   "narration": "She sees a puppy. She cries. He's so little! It's a horse.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_mgsees",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "She sees",
+      "bg": "toon_mgsees",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "puppy"
+      ],
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "She cries",
+      "bg": "toon_mgcry",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "cries"
+      ],
+      "hit": true,
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "He's so",
+      "bg": "toon_mglittle",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "little"
+      ],
+      "hit": true,
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "It's a horse",
+      "bg": "toon_mghorse",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "horse"
+      ],
+      "hit": true,
+      "music": "stop",
+      "time_of_day": "night"
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "girlfriend",
+     "text": "He's so little!"
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "narration": "Then she needs tacos. She hugs the taco truck. The whole truck.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_mgneeds",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Then she needs",
+      "bg": "toon_mgneeds",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "tacos"
+      ],
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "She hugs",
+      "bg": "toon_mgtruck",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "truck"
+      ],
+      "hit": true,
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "The whole",
+      "bg": "toon_mgwhole",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "whole"
+      ],
+      "hit": true,
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s07",
+   "narration": "She tells the taco guy she loves him. He says, she says that every Friday.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_mgtell",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "She tells",
+      "bg": "toon_mgtell",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "loves"
+      ],
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "He says",
+      "bg": "toon_mgfriday",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Friday"
+      ],
+      "hit": true,
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s08",
+   "narration": "So you carry her home. Nineteen blocks. She's giving directions. They're wrong.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_mgcarry",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So you",
+      "bg": "toon_mgcarry",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "home"
+      ],
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Nineteen",
+      "bg": "toon_mgblocks",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "blocks"
+      ],
+      "hit": true,
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "She's giving",
+      "bg": "toon_mgdir",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "directions"
+      ],
+      "hit": true,
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s09",
+   "narration": "You put her in bed. You leave the water. You try to take the taco. She growls.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_mgbed",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You put",
+      "bg": "toon_mgbed",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "bed"
+      ],
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You leave",
+      "bg": "toon_mgwater",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "water"
+      ],
+      "hit": true,
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You try",
+      "bg": "toon_mgtry",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "taco"
+      ],
+      "hit": true,
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "She growls",
+      "bg": "toon_mggrowl",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true,
+      "music": "stop",
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s10",
+   "narration": "Next morning, she walks in. She looks amazing. She looks at you.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_mgmorning",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Next morning",
+      "bg": "toon_mgmorning",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "walks"
+      ],
+      "tag": "NEXT MORNING"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "She looks amazing",
+      "bg": "toon_mgamazing",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "amazing"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "She looks at",
+      "bg": "toon_mgyou",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "you"
+      ],
+      "hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s11",
+   "narration": "Babe. You were so drunk last night.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_mgbabe",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Babe",
+      "bg": "toon_mgbabe",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "drunk"
+      ],
+      "music": false
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "girlfriend",
+     "text": "Babe. You were so drunk last night."
+    }
+   ]
+  }
+ ],
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal",
+ "comment_hook": "¿quién es el que lleva los zapatos?; «This is Ashley»; el caballo",
+ "end_hold": 1.4,
+ "prueba": true,
+ "lane": "test",
+ "nets": [
+  "instagram"
+ ]
+}

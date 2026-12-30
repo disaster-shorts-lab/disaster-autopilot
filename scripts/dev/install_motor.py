@@ -5,6 +5,8 @@ Deja en <repo>/motor/ el motor exportado (export_motor.py) y en <repo>/.github/w
   motor-publish.yml (publicar con el Buffer del canal; YouTube con respaldo directo si hay credenciales)
   motor-buffer-status.yml (comprueba si lo programado salió: solo lectura)
   motor-buffer-delete.yml (borra posts programados en el Buffer del canal: aprobación por defecto)
+  motor-mover-hora.yml (cambia solo la hora de lo programado)
+  motor-cambiar-video.yml (cambia solo el vídeo de lo programado: ni el texto ni la hora)
   motor-pruebas-auto.yml (vídeos de prueba solo IG + TikTok, sin Claude)
   motor-sync.yml    (trae cada día la última versión del motor desde Mayday Atlas, pasa los tests y la integra)
 No toca nada fuera de motor/ ni los flujos propios del canal. channel.json y episodes/ del canal se crean solo si no existen.
@@ -29,7 +31,7 @@ def motorize(wf: str, name: str, group: str) -> str:
     wf = re.sub(r"^name: .*$", f"name: {name}", wf, count=1, flags=re.M)
     wf = wf.replace("group: cutaway-render", f"group: {group}").replace("group: mayday-publish", f"group: {group}")
     wf = re.sub(r"(\n    runs-on: [^\n]+\n)", r"\1    defaults:\n      run:\n        working-directory: motor\n", wf)   # todos los trabajos del flujo (el render se reparte en varios, 26-12-2026)
-    wf = wf.replace("working-directory: cutaway/render", "working-directory: motor/cutaway/render")
+    wf = wf.replace("working-directory: cutaway/render", "working-directory: motor/cutaway/render").replace("./.github/workflows/cambiar-video.yml", "./.github/workflows/motor-cambiar-video.yml")
     for p in ("cutaway/requirements.txt", "cutaway/requirements-align.txt", "cutaway/render/package-lock.json"):
         wf = wf.replace(f"\n            {p}", f"\n            motor/{p}").replace(f": {p}", f": motor/{p}").replace(f"'{p}'", f"'motor/{p}'")
     wf = wf.replace("-- 'episodes/*.json'", "-- 'episodes/*.json' | sed 's#^motor/##'").replace("git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'episodes",
@@ -40,8 +42,12 @@ def motorize(wf: str, name: str, group: str) -> str:
     return wf
 
 
+MARK = ("hashFiles('cutaway/**', 'publisher/**', 'scripts/**', 'channel.json')", "hashFiles('motor/cutaway/**', 'motor/publisher/**', 'motor/scripts/**', 'motor/channel.json')")   # la huella del motor que ya ha pasado las pruebas (pruebas-motor.yml)
+
+
 def motorize_all(wf: str, name: str) -> str:
     """Flujos de varios trabajos (producción automática): todos trabajan en motor/ y llaman a los flujos motor-*."""
+    wf = wf.replace(*MARK).replace('paths: ["cutaway/**", "publisher/**", "scripts/**", "channel.json"]', 'paths: ["motor/cutaway/**", "motor/publisher/**", "motor/scripts/**", "motor/channel.json"]').replace("group: pruebas-motor", "group: motor-pruebas")
     wf = re.sub(r"^name: .*$", f"name: {name}", wf, count=1, flags=re.M)
     wf = wf.replace("./.github/workflows/cutaway-render.yml", "./.github/workflows/motor-render.yml")
     wf = wf.replace("./.github/workflows/mayday-publish.yml", "./.github/workflows/motor-publish.yml")
@@ -71,6 +77,7 @@ on:
 
 permissions:
   contents: write
+  actions: write   # para lanzar motor-pruebas.yml al acabar: lo que sube este flujo no la enciende solo
 
 concurrency:
   group: motor-sync
@@ -111,7 +118,7 @@ jobs:
       - name: Tests del motor con los episodios de este canal
         if: steps.busy.outputs.skip != '1'
         working-directory: motor
-        run: python -m pytest cutaway/tests -q
+        run: pip install -q pytest-xdist && python -m pytest cutaway/tests -q -n 4 -p no:cacheprovider
       - name: Integrar en main
         if: steps.busy.outputs.skip != '1'
         run: |
@@ -124,6 +131,12 @@ jobs:
           git commit -qm "Motor: actualizado a $(cat motor/MOTOR_VERSION)"
           # las pruebas y las cifras escriben en main a la vez (15-12-2026: dos sincronizaciones perdidas por un push cruzado)
           bash motor/scripts/dev/git_save.sh "no se pudo integrar el motor en main"   # mezcla los estados JSON por estructura y sale de un rebase atascado
+      - name: Pruebas completas de esta versión (una vez; los vídeos ya no las repiten)
+        if: steps.busy.outputs.skip != '1'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run motor-pruebas.yml --ref main
 """
 
 
@@ -141,7 +154,7 @@ def install(repo: Path) -> None:
     (wfd / "motor-render.yml").write_text(motorize((src / "cutaway-render.yml").read_text(), "Motor - Render episodes", "motor-render"))
     (wfd / "motor-publish.yml").write_text(motorize((src / "mayday-publish.yml").read_text(), "Motor - Publicar episodio", "motor-publish"))
     (wfd / "motor-sync.yml").write_text(SYNC)
-    (wfd / "motor-auto-produce.yml").write_text(motorize_all((src / "auto-produce.yml").read_text(), "Motor - Producción automática (render → QA → Buffer)"))
+    (wfd / "motor-auto-produce.yml").write_text(motorize_all((src / "auto-produce.yml").read_text(), "Motor - Producción automática (render → QA → Buffer)").replace("gh workflow run mover-hora.yml", "gh workflow run motor-mover-hora.yml"))
     (wfd / "motor-previas.yml").write_text(motorize_all((src / "previas.yml").read_text(), "Motor - Vistas previas (hoja de fotos y vídeo a media calidad)"))
     (wfd / "motor-lanzar-lote.yml").write_text(motorize_all((src / "lanzar-lote.yml").read_text(), "Motor - Lanzar el lote del día (voz nueva a las 09:00)"))   # 28-12-2026: antes se copiaba a mano
     # repo privado: los minutos de Actions cuentan; se confirma poco después de cada salida (18:00, 20:30 y 23:00 de Madrid) y por la mañana
@@ -156,6 +169,9 @@ def install(repo: Path) -> None:
     # borrar lo programado cuando Luis dice «no» antes de la salida (aprobación por defecto en los dos canales, 13-12-2026)
     (wfd / "motor-buffer-status.yml").write_text(motorize((src / "buffer-post-status.yml").read_text(), "Motor - Estado en Buffer (solo lectura)", "motor-buffer-status"))
     (wfd / "motor-buffer-delete.yml").write_text(motorize((src / "buffer-delete-posts.yml").read_text(), "Motor - Borrar posts de Buffer", "motor-buffer-delete"))
+    (wfd / "motor-cambiar-video.yml").write_text(motorize((src / "cambiar-video.yml").read_text(), "Motor - Cambiar el vídeo de lo programado (Buffer)", "motor-cambiar-video"))   # 29-12-2026
+    (wfd / "motor-mover-hora.yml").write_text(motorize((src / "mover-hora.yml").read_text(), "Motor - Mover la hora de lo programado (Buffer)", "motor-mover-hora"))   # 29-12-2026
+    (wfd / "motor-pruebas.yml").write_text(motorize_all((src / "pruebas-motor.yml").read_text(), "Motor - Pruebas (una vez por versión)"))   # 29-12-2026
     (wfd / "motor-voz.yml").write_text(motorize((src / "voz.yml").read_text(), "Motor - Voz por adelantado (sin render ni publicación)", "motor-voz"))
     if not (motor / "channel.json").exists():
         print("AVISO: falta motor/channel.json (identidad del canal): créalo antes de producir")

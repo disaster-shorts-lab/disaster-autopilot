@@ -1,0 +1,136 @@
+{
+ "episode_id": "2027-01-03-got-the-ring-01-en",
+ "format": "humor",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "twist",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "comedy",
+  "topic": "us_satire",
+  "title": "what_if",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "My boyfriend is on the phone with my dad. He says, I got the ring. I'm doing it Saturday.",
+   "speaker": "girlfriend",
+   "says": [
+    {
+     "who": "main",
+     "text": "I got the ring. I'm doing it Saturday."
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "narration": "I stop chewing. My dad says, you need any help? Nah, I watched a guy do it on YouTube.",
+   "speaker": "girlfriend",
+   "says": [
+    {
+     "who": "dad",
+     "text": "you need any help?"
+    },
+    {
+     "who": "main",
+     "text": "Nah, I watched a guy do it on YouTube."
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "narration": "On YouTube? I wanted something more romantic. But fine.",
+   "speaker": "girlfriend"
+  },
+  {
+   "id": "s4",
+   "narration": "I call my mom. Don't tell anybody. She swears. Eleven minutes later, my aunt in Ohio texts me. I know nothing.",
+   "speaker": "girlfriend"
+  },
+  {
+   "id": "s5",
+   "narration": "Friday, I spend ninety dollars on my nails. The lady asks, what shape? I say, oval. Maybe two carats. Honey, I mean your nails.",
+   "speaker": "girlfriend",
+   "says": [
+    {
+     "who": "cashier",
+     "text": "what shape?"
+    },
+    {
+     "who": "cashier",
+     "text": "Honey, I mean your nails."
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "narration": "Saturday morning, I put on a little white dress. To check the ^fucking mail.",
+   "speaker": "girlfriend"
+  },
+  {
+   "id": "s7",
+   "narration": "Then he yells from outside. Babe, can you come here? I need a hand.",
+   "speaker": "girlfriend",
+   "says": [
+    {
+     "who": "main",
+     "text": "Babe, can you come here? I need a hand."
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "narration": "I open the door. He's down on one knee. There's a little box next to him. I start crying. I waited four years for this!",
+   "speaker": "girlfriend"
+  },
+  {
+   "id": "s9",
+   "narration": "He looks confused. Babe, we moved in in March.",
+   "speaker": "girlfriend",
+   "says": [
+    {
+     "who": "main",
+     "text": "Babe, we moved in in March."
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "narration": "He reaches for my hand. I give him the left one. And he puts two screws in it.",
+   "speaker": "girlfriend"
+  },
+  {
+   "id": "s11",
+   "narration": "I look at the box. And yes. It says ring.",
+   "speaker": "girlfriend"
+  },
+  {
+   "id": "s12",
+   "narration": "Ten minutes later, my mom calls. And the first video our new camera ever records is this. How many carats?!",
+   "speaker": "girlfriend",
+   "says": [
+    {
+     "who": "mom",
+     "text": "How many carats?!"
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "narration": "And me, in my little white dress. Mom. It's a ^fucking doorbell.",
+   "speaker": "girlfriend"
+  }
+ ]
+}

@@ -29,11 +29,12 @@ const lines = (c: C2, x: number, y: number, w: number, n: number, gap: number, c
 const pin = (c: C2, x: number, y: number, col = "#e23a3a") => oval(c, x, y, 8, 8, col, 3);
 
 // ------------------------------------------------------------------ lo que se cuelga
+let HOUR = 0;   // en Nochevieja el reloj de la pared marca casi las doce
 const clock: Hang = { w: 0.52, h: 0.52, make(k, g, s) {
   const rim = k.cyl(0.255, 0.255, 0.07, pick([0xd8342e, 0x2a6ad6, 0x3a3640, 0x2f8f5a, 0xe8a03a], s), 0, 0, 0.03, g, 36); rim.rotation.x = Math.PI / 2;
   board(g, new THREE.CircleGeometry(0.212, 40), paper("reloj", 256, 256, (c) => { c.fillStyle = "#fffaf0"; c.fillRect(0, 0, 256, 256); oval(c, 128, 128, 125, 125, "#fffaf0", 5); for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6, r = i % 3 ? 100 : 92; stroke(c, [[128 + Math.sin(a) * r, 128 - Math.cos(a) * r], [128 + Math.sin(a) * 112, 128 - Math.cos(a) * 112]], INK, i % 3 ? 6 : 12); } }), 0, 0, 0.067);
   const hand = (len: number, w: number, c: number, z: number) => { const p = k.group(0, 0, z, g); k.box(w, len + 0.03, 0.01, c, 0, len / 2 - 0.015, 0, 0.003, p); return p as THREE.Group; };
-  const h0 = 0.4 + rnd(s) * 5.4, hh = hand(0.105, 0.028, 0x1c1726, 0.074), mm = hand(0.155, 0.02, 0x1c1726, 0.081), ss = hand(0.17, 0.009, 0xd8342e, 0.088);
+  const h0 = HOUR || 0.4 + rnd(s) * 5.4, hh = hand(0.105, 0.028, 0x1c1726, 0.074), mm = hand(0.155, 0.02, 0x1c1726, 0.081), ss = hand(0.17, 0.009, 0xd8342e, 0.088);
   k.ball(0.018, 0xd8342e, 0, 0, 0.092, g);
   k.ups.push((t: number) => { const n = Math.floor(t), f = Math.min(1, (t - n) / 0.16), tick = f < 1 ? f * (1 + 0.5 * Math.sin(f * Math.PI)) : 1; ss.rotation.z = -(n - 1 + tick) * Math.PI / 30; mm.rotation.z = -(h0 * Math.PI * 2 + t * Math.PI / 1800); hh.rotation.z = -(h0 * Math.PI / 6 + t * Math.PI / 21600); });   // el segundero salta de golpe y rebota
 } };
@@ -131,7 +132,7 @@ export function roomKind(text: string): RoomKind { const t = plainWords(text); i
 /** DE QUÉ HABITACIÓN ES UN SITIO QUE NO LO DICE («the shelves fly by, the cart goes left»): la de otro sitio de su misma historia con la misma pared y el mismo suelo. Sin esto, en el supermercado colgaban
  *  bodegones y un cactus al atardecer (26-12-2026). Devuelve el texto con el que se elige lo que cuelga. */
 type Spot = { name: string; desc?: string; indoor?: boolean; wall?: string; floor?: string };
-const SPOTS = (placesData as unknown as { places: Spot[] }).places, SIBLING = new Map<string, string>();
+export const SPOTS = (placesData as unknown as { places: Spot[] }).places, SIBLING = new Map<string, string>();
 export function roomText(p: Spot): string {
   const own = `${p.name} ${p.desc ?? ""}`; if (!p.indoor || roomKind(own) || nowhere(own)) return own; const had = SIBLING.get(p.name); if (had !== undefined) return had || own;
   const i = SPOTS.findIndex((q) => q.name === p.name), pre = p.name.slice(0, 2); let t = "";
@@ -154,7 +155,7 @@ export function wallView(b: { z0: number; stand: number }) { const k = 348 * 11.
 /** Cuelga hasta `most` cosas en lo que se VE libre de la pared del fondo. Devuelve cuántas ha colgado. `same`: habitación (pared y suelo) para que
  *  el mismo salón lleve lo mismo en todos los sitios de una historia. */
 export function wallLife(k: O, b: Bounds, text: string, same: number, most = 3): number {
-  const kind = roomKind(text); if (!kind || !k.s) return 0;
+  const kind = roomKind(text); if (!kind || !k.s) return 0; HOUR = /new year's|midnight/i.test(text) ? 11.86 : /three in the morning/i.test(text) ? 3.05 : 0;
   const L = KINDS[kind], wallZ = b.z0 + 0.155, eye = new THREE.Vector3(0, 2.6, b.stand + 7.7), { top, half } = wallView(b); if (top < 1.55) return 0;   // sala muy honda: la pared del fondo queda entera detrás del titular
   k.s.updateMatrixWorld(true);
   const onWall: THREE.Box3[] = [], front: THREE.Box3[] = [], own = new Set<string>(); let have = 0;
@@ -174,8 +175,9 @@ export function wallLife(k: O, b: Bounds, text: string, same: number, most = 3):
   }
   return n;
 }
-type View = "night" | "sunset" | "gray" | "murky";
+export type View = "day" | "night" | "sunset" | "gray" | "murky";
 const VIEW: Record<View, { sky: [string, string, string]; at: [number, number]; ink: string; land: string; snow: string; walls: [string, string]; roof: string; firs: [string, string, string]; pane: string }> = {
+  day: { sky: ["#74c4f2", "#98d6f7", "#c9ebfb"], at: [96, 176], ink: "#3a4a5e", land: "#86c86a", snow: "#f4f9ff", walls: ["#f0d9b0", "#e8b9a0"], roof: "#a86a58", firs: ["#4f9a66", "#5caa72", "#6ab87e"], pane: "#bfe6f6" },
   night: { sky: ["#16224f", "#1f3068", "#2c4280"], at: [120, 186], ink: INK, land: "#1b4a3c", snow: "#dbe8fb", walls: ["#6a4a7a", "#7a4a4a"], roof: "#3a2a4a", firs: ["#17503f", "#1d6049", "#237055"], pane: "#ffd86a" },
   sunset: { sky: ["#8d62b4", "#e2748c", "#ffa564"], at: [74, 146], ink: "#4a2f5e", land: "#7a5a72", snow: "#f3cfd6", walls: ["#a8607c", "#b56a66"], roof: "#5a3a66", firs: ["#5e4470", "#6b4c78", "#785680"], pane: "#ffd86a" },
   murky: { sky: ["#1a2546", "#24325c", "#30416f"], at: [70, 150], ink: INK, land: "#1c4440", snow: "#c3d2ea", walls: ["#5c4a72", "#6a4a56"], roof: "#332c4a", firs: ["#1a4a44", "#20584e", "#286658"], pane: "#ffd86a" },
@@ -187,6 +189,7 @@ export function streetView(kind: View, snow = false): THREE.Texture {
   return paper(`calle-${kind}${snow ? 1 : 0}`, 320, 320, (c) => {
     c.fillStyle = v.sky[0]; c.fillRect(0, 0, 320, 320); c.fillStyle = v.sky[1]; c.fillRect(0, v.at[0], 320, 320); c.fillStyle = v.sky[2]; c.fillRect(0, v.at[1], 320, 320);
     if (kind === "sunset") { oval(c, 150, 206, 82, 82, "#ffc27a", 0); oval(c, 150, 206, 62, 62, out, 0); oval(c, 150, 206, 58, 58, "#ffe58a", 0); [[40, 60, 1], [236, 96, 1.2], [96, 128, 0.7]].forEach(([x, y, q]) => { for (const [dx, dy, r] of [[-26, 4, 15], [0, -4, 21], [26, 4, 15]]) oval(c, x + dx * q, y + dy * q, r * q, r * q * 0.8, "#f7b3b4", 0); }); }
+    else if (kind === "day") { [[70, 66, 1.25], [232, 108, 1]].forEach(([x, y, q]) => { for (const [dx, dy, r] of [[-34, 8, 20], [0, -4, 29], [34, 8, 20]]) oval(c, x + dx * q, y + dy * q, r * q, r * q * 0.82, "#ffffff", 0); c.fillStyle = "#ffffff"; c.fillRect(x - 40 * q, y + 8 * q, 80 * q, 15 * q); }); }
     else if (kind !== "night") (kind === "gray" ? [["#6c7d90", 0, 40], ["#7a8b9d", 30, 24]] : [["#131c38", 0, 40], ["#1a2648", 30, 24]]).forEach(([col, dx, y]) => { for (let i = -1; i < 7; i++) oval(c, i * 58 + (dx as number), y as number, 40, 30, col as string, 0); c.fillStyle = col as string; c.fillRect(0, 0, 320, y as number); });   // techo de nubes
     else { oval(c, 86, 74, 46, 46, "#34498c", 0); oval(c, 86, 74, 33, 33, "#fff3c4", 4); oval(c, 76, 66, 7, 6, "#e6d49a", 0); oval(c, 96, 84, 9, 7, "#e6d49a", 0);
       [[168, 40], [212, 82], [262, 34], [292, 104], [150, 108], [30, 140], [238, 132]].forEach(([x, y], i) => { const r = i % 2 ? 5 : 8; stroke(c, [[x - r, y], [x + r, y]], "#fff3c4", 3); stroke(c, [[x, y - r], [x, y + r]], "#fff3c4", 3); }); }

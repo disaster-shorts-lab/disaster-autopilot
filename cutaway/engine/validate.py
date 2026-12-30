@@ -487,6 +487,8 @@ def hook_upgrades(ep: dict) -> list:
         ups.append("cel_look")
     if clay_on(ep) and "clean_frame" not in ups:   # pantalla limpia y fondo de serie: norma desde el 26-12-2026 (Luis, 17:59: «que se vean tan limpias… que parezca que está hecho por un estudio»)
         ups.append("clean_frame")
+    if clay_on(ep) and "grip_fit" not in ups:   # la mano se cierra sobre lo que lleva (Clasp.ts): norma desde el 29-12-2026 (Luis: «mete todas»)
+        ups.append("grip_fit")
     return ups
 
 
@@ -1036,7 +1038,7 @@ def _common(v: dict, where: str, errs: list[str]) -> None:
 FLAT_OBJECTS = {"fire_river", "rocket", "shark", "gull"}
 
 
-CAST_NEW = {"cop", "boss", "doctor", "cashier", "loretta", "grandma", "santa", "margaret"}   # reparto nuevo (19-12-2026): necesita humor.cast_approved
+CAST_NEW = {"cop", "boss", "doctor", "cashier", "loretta", "mei", "grandma", "santa", "margaret"}   # reparto nuevo (19-12-2026): necesita humor.cast_approved
 MOCKER = {"mocker"}   # personaje burlón (20-12-2026): necesita humor.mocker_approved
 FAMILY_PEOPLE = {"dad", "mom", "brother", "sister", "girlfriend"} | CAST_NEW | MOCKER   # familia de Toon3D.tsx (FAMILY; 18-12-2026)
 FAMILY_PETS = {"dog", "cat"}   # mascotas de Toon3D.tsx (PETS): salen pero no hablan
@@ -1118,6 +1120,17 @@ def windowed_sets() -> set[str]:
 def _toon_base(bg: str) -> str:
     parts = bg.split("_")
     return "_".join(parts[:2])
+
+
+def _dance_rules(ep: dict, errs: list[str]) -> None:
+    """`dance` de la mascota: qué baile (29-12-2026, engine/dances.py), con `pose: dance`."""
+    from .dances import NAMES
+    for s in ep.get("scenes") or []:
+        for b in ((s.get("visual") or {}).get("beats") or []):
+            gs = b.get("graphic")
+            for g in gs if isinstance(gs, list) else [gs] if gs else []:
+                if isinstance(g, dict) and "dance" in g and g.get("type") == "mascot" and (g["dance"] not in NAMES or g.get("pose") != "dance"):
+                    errs.append(f"escena {s.get('id')}: dance = {', '.join(NAMES)}, y con pose: dance")
 
 
 def _path_rules(ep: dict, errs: list[str]) -> None:
@@ -1202,7 +1215,7 @@ GLANCES = ("left", "right", "up", "down", "cam")
 TAKES = ("eyes_pop", "jaw_drop", "steam", "heart_eyes", "money_eyes", "flat", "soul", "bighead", "frozen", "burnt", "float", "angel", "devil", "tiny", "grow", "fire_ears")
 FX = ("fireworks", "boom", "zap", "hearts", "notes", "zzz", "cash", "clones", "stink", "siren", "feetfire", "splash", "dust", "breach", "breached", "chirp")   # stink: peste con moscas (21-12-2026)   # fireworks/boom/zap + Cartoon.STREAMS
 LINES = ("speed", "focus")
-HATS = ("cowboy", "chef", "party", "helmet", "grad", "sunglasses", "santa", "armor", "crown", "beard", "nest", "veil", "headset", "captain", "mail", "army", "army2", "nightcap", "fedora", "snorkel", "sunhat", "visor", "headphones", "quarter", "plu", "leaf", "shako", "sailor", "surgeon", "shower", "fire", "hard", "ninja", "sweatband", "halfcut", "pharaoh")   # = Cartoon.HATS   # = Cartoon.TAKES
+HATS = ("cowboy", "chef", "party", "helmet", "grad", "sunglasses", "santa", "armor", "crown", "beard", "nest", "veil", "headset", "captain", "mail", "army", "army2", "nightcap", "fedora", "snorkel", "sunhat", "visor", "headphones", "quarter", "plu", "leaf", "shako", "sailor", "surgeon", "shower", "fire", "hard", "ninja", "sweatband", "halfcut", "pharaoh", "knight", "charro")   # = Cartoon.HATS   # = Cartoon.TAKES
 RIDES = ("cart", "scooter", "bumper", "golf", "truck", "bar", "table", "chimney", "jetski", "trashcan", "clothes", "clothes_big", "clothes_belt", "clothes_car", "car",
          "push_cart", "push_mower", "push_stroller", "push_barrow", "push_dolly", "push_bin")   # = Cartoon.RIDES; push_*: lo lleva delante, por el asa (Push.ts, 26-12-2026)
 SMASHES = ("vase", "tv", "cake", "plate", "piggy", "lamp")   # = Cartoon.SMASHES
@@ -1544,7 +1557,7 @@ def _who_rules(ep: dict, errs: list[str]) -> None:
 
 SAYS_ROLE = {   # cómo llama la narración a cada personaje con voz (en inglés), para ver diálogo contado con la voz del narrador
     "cop": r"cop|officer|police(?:man|woman)?|sheriff|deputy|doug", "boss": r"boss|manager|supervisor|hargrove|ceo",
-    "doctor": r"doctor|doc|nurse|dr\.? reyes|reyes", "cashier": r"cashier|clerk|tasha|teller", "loretta": r"loretta", "grandma": r"grandma|granny|grandmother|june", "margaret": r"margaret|ghost",
+    "doctor": r"doctor|doc|nurse|dr\.? reyes|reyes", "cashier": r"cashier|clerk|tasha|teller", "loretta": r"loretta", "mei": r"\bmei\b", "grandma": r"grandma|granny|grandmother|june", "margaret": r"margaret|ghost",
     "mom": r"mom|mother|mama|linda", "dad": r"dad|father|pops", "brother": r"brother|danny", "sister": r"sister|kayla",
     "girlfriend": r"girlfriend|brittany|date", "mocker": r"brayden|dex", "santa": r"santa|saint nick|st\.? nick|ho,? ho", "secondary": r"gary|neighbou?r",
 }
@@ -1859,6 +1872,7 @@ def validate(ep: dict) -> list[str]:
     _look_rules(ep, errs)
     errs.extend(narrated_actions(ep))
     _path_rules(ep, errs)
+    _dance_rules(ep, errs)
     _humor_rules(ep, errs)
     _viral_ref_rules(ep, errs)
     errs.extend(_exp.check(ep))
@@ -2289,7 +2303,7 @@ def _seen_rules(ep: dict, errs: list[str]) -> None:
 # gente alrededor y detrás del protagonista haciendo el acto; «ride: truck|bar|table» le sube encima. Control: si la frase de una escena
 # 3D cuenta que un grupo hace algo, que se sube a algo o que hay una reunión/clase/fiesta, algún beat de esa escena lo tiene que enseñar.
 CROWD_CAST = {"n_dad", "n_mom", "n_brother", "n_sister", "soldier", "soldier2", "dave", "banker", "owner", "judge", "detective", "pj_dad", "pj_mom", "pj_guy", "pj_gal", "jk_a", "jk_b", "jk_c", "jk_d", "bernice", "odessa", "otis", "deejay", "tanya", "marcus", "denise", "nia", "jay"} | {
-    f"h_{w}" for w in ("dad", "mom", "brother", "sister", "girlfriend", "cop", "boss", "doctor", "cashier", "mocker", "santa", "grandma", "loretta")}   # = Toon3D.CROWD_CAST
+    f"h_{w}" for w in ("dad", "mom", "brother", "sister", "girlfriend", "cop", "boss", "doctor", "cashier", "mocker", "santa", "grandma", "loretta", "mei")}   # = Toon3D.CROWD_CAST
 CROWD_ACTS = ("dance", "cheer", "chant", "stare", "laugh", "point", "clap", "panic", "follow", "lift", "sit_around", "lineup", "vote", "offer", "flee", "sing", "sled", "cry")   # = Crowd3D.CROWD_ACTS
 CROWD_FROM = "2026-12-22"
 _GROUP = (r"\b(?:every(?:body|one)|the (?:whole |entire )?(?:crowd|room|club|party|bar|office|stadium|lot|parking lot|team|class|town|audience|"

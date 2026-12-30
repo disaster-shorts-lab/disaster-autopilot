@@ -214,9 +214,9 @@ def texts(rows: list[dict], beats, least: float = 0.04) -> list[tuple[int, str, 
     return sorted(out)
 
 
-def rehearse(props: Path, out: Path) -> list[dict]:
-    env = {**os.environ}
-    p = subprocess.run(["node", "tools/ensayo.mjs", str(props), str(out)], cwd=RENDER, env=env, capture_output=True, text=True, timeout=420)
+def rehearse(props: Path, out: Path, spans: list | None = None) -> list[dict]:
+    """El vídeo entero o, si solo se han vuelto a dibujar unos planos, esos (`spans`: [primer fotograma, último], planos enteros; 29-12-2026)."""
+    p = subprocess.run(["node", "tools/ensayo.mjs", str(props), str(out), *([",".join(f"{a}-{b + 1}" for a, b in spans)] if spans else [])], cwd=RENDER, env={**os.environ}, capture_output=True, text=True, timeout=600)
     if p.returncode != 0 or not out.exists():
         why = next((m.group(0) for m in re.finditer(r"^.*(?:Error|error)\b.*$", p.stderr, re.M)), "")   # el motivo va al principio y la pila de llamadas lo empujaba fuera (27-12-2026)
         raise RuntimeError(f"{why}\n{p.stderr[:1500]}")
@@ -234,6 +234,21 @@ def arms(rows: list[dict], least: float = 0.025) -> list[tuple[int, int, str, st
             if deep >= least:
                 q = acc.setdefault((who, side, where), [r["f"], 0, 0.0]); q[1] += 1; q[2] = max(q[2], deep)
     return sorted(((f, n, *k, round(100 * d, 1)) for k, (f, n, d) in acc.items()), key=lambda q: -q[5])
+
+
+AIR_EVERY = 12         # cada cuántos fotogramas se mira si algo flota (= Ensayo.ts)
+
+
+def loose(rows: list[dict]) -> dict:
+    """Lo que no toca lo que debería (29-12-2026): cuerpos en el aire con los pies a la vista, manos que no llegan a lo que llevan y dos superficies en el mismo sitio, que parpadean. (fotograma, quién, qué, medida)."""
+    out: dict[str, list] = {"air": [], "hold": [], "flick": []}
+    for kind, least in (("air", 2), ("hold", 2), ("flick", 1)):
+        acc: dict[tuple, list] = {}
+        for r in rows:
+            for a, b, v in r.get(kind) or []:
+                q = acc.setdefault((r["id"], str(a).split("#")[0], b), [r["f"], 0, 0.0]); q[1] += 1; q[2] = max(q[2], v)
+        out[kind] = sorted((f, a, b, v) for (_, a, b), (f, n, v) in acc.items() if n >= least)
+    return out
 
 
 def held(rows: list[dict], least: float = 0.04) -> list[tuple[int, int, str, str, str, float]]:
@@ -261,7 +276,7 @@ def load(path: Path) -> list[dict]:
 
 
 def report(props: dict, rows: list[dict]) -> dict:
-    B = beats_of(props); return {"camera": camera(rows, cuts_of(props)), "bodies": bodies(rows, B), "faces": faces(rows), "pops": pops(rows), "unseen": unseen(rows, B), "texts": texts(rows, B), "veils": veils(rows), "arms": arms(rows), "held": held(rows), "sunk": sunk(rows)}
+    B = beats_of(props); return {"camera": camera(rows, cuts_of(props)), "bodies": bodies(rows, B), "faces": faces(rows), "pops": pops(rows), "unseen": unseen(rows, B), "texts": texts(rows, B), "veils": veils(rows), "arms": arms(rows), "held": held(rows), "sunk": sunk(rows), "loose": loose(rows)}
 
 
 def warnings(props: dict, r: dict) -> list[str]:
@@ -274,6 +289,10 @@ def warnings(props: dict, r: dict) -> list[str]:
     out += [f"ensayo: a {who} se le mete el brazo {side} en {INTO.get(where, where)} ({cm:.0f} cm) en {f / FPS:.1f} s{say(f)}" for f, n, who, side, where, cm in r.get("arms", [])[:3] if n > 1]
     out += [f"ensayo: a {who}, {what} se le mete en {where} ({cm:.0f} cm) en {f / FPS:.1f} s{say(f)}" for f, n, who, what, where, cm in r.get("held", [])[:3] if n > 1]
     out += [f"ensayo: a {who} el asiento le corta por la cintura ({cm:.0f} cm) en {f / FPS:.1f} s{say(f)}" for f, n, who, _, cm in r.get("sunk", [])[:3]]
+    L = r.get("loose") or {}
+    out += [f"ensayo: {who} flota a {100 * v:.0f} cm del suelo en {f / FPS:.1f} s{say(f)}" for f, who, _, v in L.get("air", [])[:3]]
+    out += [f"ensayo: a {who} no le llega la mano a {what} ({100 * v:.0f} cm) en {f / FPS:.1f} s{say(f)}" for f, who, what, v in L.get("hold", [])[:3]]
+    out += [f"ensayo: {a} y {b} están en el mismo sitio y pueden parpadear en {f / FPS:.1f} s{say(f)}" for f, a, b, v in L.get("flick", [])[:2] if v >= 2]
     out += [f"ensayo: {who}, con la cara {w} {n / FPS:.1f} s desde {f / FPS:.1f} s{say(f)}" for f, n, who, w in r["faces"][:3] if w == "cortada"]
     out += [f"ensayo: «{w}» le tapa la boca {'al protagonista' if him else 'a alguien'} {n / FPS:.1f} s, desde {f / FPS:.1f} s{say(f)}" for f, n, _, w, him in sorted(r.get("veils", []), key=lambda q: -q[1])[:3]]
     out += [f"ensayo: algo {'entra' if q[0] == '+' else 'sale'} de golpe ({q[1:].split('@')[0]}) en {f / FPS:.1f} s{say(f)}" for f, q, _ in r["pops"][:4]]
@@ -282,12 +301,12 @@ def warnings(props: dict, r: dict) -> list[str]:
     return out
 
 
-def check(props_path: Path, dest: Path, log=None) -> list[str]:
+def check(props_path: Path, dest: Path, log=None, spans: list | None = None) -> list[str]:
     """Para la producción: ensaya, guarda el resumen y devuelve los avisos. Pase lo que pase, el vídeo sigue."""
     import time
     t0 = time.time(); raw = Path(dest).with_suffix(".jsonl")
     try:
-        props = json.loads(Path(props_path).read_text(encoding="utf-8")); r = report(props, rehearse(Path(props_path).resolve(), raw.resolve())); w = warnings(props, r)
+        props = json.loads(Path(props_path).read_text(encoding="utf-8")); r = report(props, rehearse(Path(props_path).resolve(), raw.resolve(), *([spans] if spans is not None else []))); w = warnings(props, r)
         Path(dest).write_text(json.dumps({**r, "warnings": w}, ensure_ascii=False, indent=1), encoding="utf-8")
         if log:
             log.log("rehearsal", seconds=round(time.time() - t0, 1), jumps=len(r["camera"]["jumps"]), bodies=len(r["bodies"]), pops=len(r["pops"]), still_pct=r["camera"]["still_pct"])
@@ -333,6 +352,10 @@ def main(argv=None) -> int:
     print(f"SE NOMBRA Y NO SE VE · {len(r['unseen'])}")
     for f, k, t, v, _ in r["unseen"]:
         print(f"  {f / FPS:.1f} s ({f}) {k}: {v:.2f} «{t}»")
+    for k, name in (("air", "EN EL AIRE"), ("hold", "MANOS QUE NO LLEGAN"), ("flick", "PUEDE PARPADEAR")):
+        print(f"{name} · {len(r['loose'][k])}")
+        for f, a, b, v in r["loose"][k]:
+            print(f"  {f / FPS:.1f} s ({f}) {a} · {b}: {v} {say(f)}")
     print(f"LETREROS CORTADOS · {len(r['texts'])}")
     for f, t, cut, s in r["texts"]:
         print(f"  {f / FPS:.1f} s ({f}) «{t}»: {cut} % fuera, {s} s {say(f)}")

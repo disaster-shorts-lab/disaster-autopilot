@@ -1,0 +1,83 @@
+{
+ "episode_id": "2027-01-02-free-birthday-cake-01-en",
+ "format": "humor",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "twist",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "comedy",
+  "topic": "us_satire",
+  "title": "what_if",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "You tell the waitress it's your birthday. It's not. You just want the free cake."
+  },
+  {
+   "id": "s2",
+   "narration": "The whole restaurant sings. The song ends. And you turn a year older. Wait. So technically, you didn't lie. ^Fucking genius."
+  },
+  {
+   "id": "s3",
+   "narration": "So you go next door. Another cake. Another year. That's a fair price. Your ex took five years, and there was no ^damn cake."
+  },
+  {
+   "id": "s4",
+   "narration": "By three o'clock, you're sixty-five. So you call your boss and retire. He says, you're twenty-nine! Not since lunch.",
+   "says": [
+    {
+     "who": "boss",
+     "text": "you're twenty-nine!"
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "narration": "At dinner, the waiter checks your ID and asks for your grandson."
+  },
+  {
+   "id": "s6",
+   "narration": "So you go to your mom's house. You're older than your mom now. So you ground her."
+  },
+  {
+   "id": "s7",
+   "narration": "She sings anyway, and you turn ninety-nine. You die for a minute."
+  },
+  {
+   "id": "s8",
+   "narration": "The doctor gives you an oxygen tank and one more birthday. That's one ^fucking song."
+  },
+  {
+   "id": "s9",
+   "narration": "So the whole town comes to sing it. Happy birthday, dear... Nobody knows your name."
+  },
+  {
+   "id": "s10",
+   "narration": "A hundred candles. And you have no breath left. But you do have a whole tank of oxygen. Boom."
+  },
+  {
+   "id": "s11",
+   "narration": "The candles are out. So is the whole town. Then a waitress walks by. Hi! Is it anybody's birthday? ...Yeah.",
+   "says": [
+    {
+     "who": "cashier",
+     "text": "Hi! Is it anybody's birthday?"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,113 @@
+{
+ "episode_id": "2027-01-02-drunk-best-friend-01-en",
+ "format": "humor",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "twist",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "comedy",
+  "topic": "us_satire",
+  "title": "what_if",
+  "cast": "secondary",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "You're drunk. Your best friend is so much worse."
+  },
+  {
+   "id": "s2",
+   "narration": "He lies down on the sidewalk. He says, this is my house now. He weighs more than a ^damn piano.",
+   "says": [
+    {
+     "who": "secondary",
+     "text": "this is my house now."
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "narration": "So you put him in a shopping cart. He's a king. You stop to tie your shoe. One second. ^Shit. This street is a hill."
+  },
+  {
+   "id": "s4",
+   "narration": "He flies past a cop at sixty. Hands up. He even smiles for the speed camera."
+  },
+  {
+   "id": "s5",
+   "narration": "You find the cart outside a kebab shop. He works there now, and everybody eats free."
+  },
+  {
+   "id": "s6",
+   "narration": "He hugs every single customer. I ^fucking love you, man.",
+   "says": [
+    {
+     "who": "secondary",
+     "text": "I ^fucking love you, man."
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "narration": "You pay for two hundred kebabs. And he's on a police horse."
+  },
+  {
+   "id": "s8",
+   "narration": "So you borrow a leash from a dog. He says, let's go to the beach! And he runs.",
+   "says": [
+    {
+     "who": "secondary",
+     "text": "let's go to the beach!"
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "narration": "The leash works great. That's the problem. Through somebody's wedding. Through airport security."
+  },
+  {
+   "id": "s10",
+   "narration": "Finally, a seat. You close your eyes. This is your captain speaking. I love you guys. ^Holy ^shit. He's flying the plane.",
+   "says": [
+    {
+     "who": "secondary",
+     "text": "This is your captain speaking. I love you guys."
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "narration": "He can't find the beach. But drunk men always find home. So he parks the jet on your street. Between two cars. Perfectly."
+  },
+  {
+   "id": "s12",
+   "narration": "You put him to bed. Shoes off. Bucket ready. And you pass out on the floor."
+  },
+  {
+   "id": "s13",
+   "narration": "Next morning, he's making eggs. He feels amazing. You look like a crime scene. He says, man, you were so drunk. Good thing I brought you home.",
+   "says": [
+    {
+     "who": "secondary",
+     "text": "man, you were so drunk. Good thing I brought you home."
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "narration": "You saved his life. And he's telling everybody he saved yours."
+  }
+ ]
+}

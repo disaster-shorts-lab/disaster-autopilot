@@ -1,0 +1,945 @@
+{
+ "episode_id": "2026-12-31-mahjong-01-en",
+ "title": "What If You're The Only White Guy At The Mahjong Table?",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "comedy",
+ "tune": "barbacoa",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "karaoke",
+ "auto_gags": false,
+ "auto_hour": false,
+ "experiment": "tema barrio: Chinatown, tres abuelas y una mesa de mahjong; el ridículo es él y acaban dándole de comer",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "twist",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "comedy",
+  "topic": "us_satire",
+  "title": "what_if",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "scenes": [
+  {
+   "id": "s01",
+   "narration": "You just moved to Chinatown. You're the only white guy on the whole street. And three grandmas need a fourth.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_mjstreet",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "THE ONLY WHITE GUY",
+      "hi": "AT THE TABLE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mei",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You just",
+      "bg": "toon_mjstreet",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Chinatown",
+       "grandmas"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You're the only",
+      "bg": "toon_mjonly",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "street"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mei",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And three",
+      "bg": "toon_mjthree",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "fourth"
+      ],
+      "hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s02",
+   "narration": "It's mahjong. And you say, how hard can it be? They all smile.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_mjtiles",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "It's mahjong",
+      "bg": "toon_mjtiles",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "mahjong"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And you say",
+      "bg": "toon_mjhard",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "hard"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mei",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "They all",
+      "bg": "toon_mjsmile",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "smile"
+      ],
+      "hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s03",
+   "narration": "Grandma Mei is eighty-four. She takes your lunch money. She takes your watch. She takes your truck. She can't even see over the wheel.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_mjmei",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mei",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Grandma",
+      "bg": "toon_mjmei",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "eighty-four"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mei",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "She takes your lunch",
+      "bg": "toon_mjmoney",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "money"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mei",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "She takes your watch",
+      "bg": "toon_mjwatch",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "watch"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mei",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "She takes your truck",
+      "bg": "toon_mjtruck",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "truck"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mei",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "She can't",
+      "bg": "toon_mjwheel",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "over"
+      ],
+      "hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s04",
+   "narration": "So you practice. All week. With the fish guy. With the lady from the bakery. In your sleep.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_mjfish",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So you",
+      "bg": "toon_mjfish",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "fish"
+      ],
+      "tag": "MONDAY"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "With the lady",
+      "bg": "toon_mjbakery",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "bakery"
+      ],
+      "hit": true,
+      "tag": "THURSDAY"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "In your",
+      "bg": "toon_mjsleep",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "sleep"
+      ],
+      "hit": true,
+      "tag": "SATURDAY"
+     }
+    ]
+   },
+   "figurative": [
+    "sleep"
+   ]
+  },
+  {
+   "id": "s05",
+   "narration": "Sunday. The whole street's watching. You put down your tiles. You say it out loud. Mahjong.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_mjsunday",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mei",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Sunday",
+      "bg": "toon_mjsunday",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "watching"
+      ],
+      "tag": "SUNDAY"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You put",
+      "bg": "toon_mjput",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "tiles"
+      ],
+      "hit": true,
+      "tag": "SUNDAY",
+      "music": "stop"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You say",
+      "bg": "toon_mjout",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Mahjong"
+      ],
+      "hit": true,
+      "tag": "SUNDAY",
+      "music": false
+     }
+    ]
+   },
+   "figurative": [
+    "watching",
+    "whole street"
+   ]
+  },
+  {
+   "id": "s06",
+   "narration": "Honey. Those are dominoes.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_mjhoney",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mei",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Honey",
+      "bg": "toon_mjhoney",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true,
+      "tag": "SUNDAY",
+      "music": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Those",
+      "bg": "toon_mjdomino",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "dominoes"
+      ],
+      "hit": true,
+      "tag": "SUNDAY",
+      "music": false
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "mei",
+     "text": "Honey. Those are dominoes."
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "narration": "She's got your shoes now.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_mjshoes",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mei",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "She's got",
+      "bg": "toon_mjshoes",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "shoes"
+      ],
+      "tag": "SUNDAY"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s08",
+   "narration": "You walk home in your socks. And then there's a knock at the door. It's the three of them. With soup.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_mjhome",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You walk",
+      "bg": "toon_mjhome",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "socks"
+      ],
+      "time_of_day": "sunset"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And then",
+      "bg": "toon_mjknock",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "knock"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mei",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "It's the",
+      "bg": "toon_mjsoup",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "soup"
+      ],
+      "hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s09",
+   "narration": "You're too skinny. Eat.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_mjeat",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mei",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You're too",
+      "bg": "toon_mjeat",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Eat"
+      ]
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "mei",
+     "text": "You're too skinny. Eat."
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "narration": "And your truck's outside. It's been washed. There's a cushion on the seat.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_mjback",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And your",
+      "bg": "toon_mjback",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "washed"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "There's a cushion",
+      "bg": "toon_mjcushion",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "cushion"
+      ],
+      "hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s11",
+   "narration": "Next Sunday, there's a new guy on the street. He says, how hard can it be? And you pull out a chair.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_mjnew",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "brother",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Next",
+      "bg": "toon_mjnew",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "guy"
+      ],
+      "tag": "NEXT SUNDAY"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "brother",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "He says",
+      "bg": "toon_mjhow",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "hard"
+      ],
+      "hit": true,
+      "tag": "NEXT SUNDAY"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mei",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And you pull",
+      "bg": "toon_mjchair",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "chair"
+      ],
+      "hit": true,
+      "tag": "NEXT SUNDAY"
+     }
+    ]
+   }
+  }
+ ],
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal",
+ "comment_hook": "¿a qué no hay quien gane a tu abuela?; «You're too skinny. Eat.»; ahora es él quien saca la silla",
+ "end_hold": 1.4
+}

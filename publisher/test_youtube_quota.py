@@ -30,8 +30,11 @@ def test_other_channels_and_errors_dont_count():
 
 
 def test_tests_never_go_to_youtube():
-    src = open(mp.__file__, encoding="utf-8").read()
-    assert 'get("prueba") and "youtube" in nets' in src
+    nets = ["instagram", "tiktok", "youtube"]
+    assert mp.allowed_nets({"prueba": True}, nets) == ["instagram", "tiktok"]
+    assert mp.allowed_nets({}, nets) == nets
+    # 30-12-2026: la que Luis pide subir, sí
+    assert mp.allowed_nets({"prueba": True, "a_youtube": "Luis, 30-12-2026"}, nets) == nets
 
 
 def test_two_videos_never_share_the_freed_slot():

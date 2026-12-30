@@ -2,6 +2,7 @@
  *  objetivo, dónde cae cada cara en la pantalla y si alguna parte del cuerpo de alguien está metida en un mueble. Dibujar un vídeo son 20 minutos de máquina; ensayarlo, uno. Con eso los fallos de
  *  cámara y de «atraviesa la silla» salen antes de gastar el render, con su segundo y su sitio. Se enciende con REMOTION_ENSAYO=1 (tools/ensayo.mjs) y lo lee engine/ensayo.py; en un render normal no hace nada. */
 import * as THREE from "three";
+import { flicker, floating, unheld } from "./EnsayoAir";
 import { flatSign, headOf, HOW } from "./Framing";
 import { SQUASHED } from "./Hd";
 import { howSeen, namedPieces, type Body, type Piece } from "./Named";
@@ -81,7 +82,7 @@ export function namedSeen(scene: THREE.Object3D, c: THREE.PerspectiveCamera, tex
 /** LETREROS CORTADOS (27-12-2026: «SURPRISE!» salía «URPRIS» y el letrero del autobús perdía la H y la interrogación al acercarse la cámara). De cada texto a la vista (`userData.ancho`: [texto, metros que
  *  ocupa]), qué parte cae fuera por los lados. Los que están casi fuera del todo no cuentan: son fondo. */
 export function cutTexts(scene: THREE.Object3D, c: THREE.PerspectiveCamera): [string, number][] | undefined {
-  const out: [string, number][] = [], P = new THREE.Vector3(), R = new THREE.Vector3(), walk = (o: THREE.Object3D) => { if (!o.visible) return; const a = o.userData.ancho as [string, number] | undefined; if (a && a[0] && a[1] > 0) { const S = R.setFromMatrixColumn(o.matrixWorld, 0).clone().multiplyScalar(a[1] / 2), m = P.setFromMatrixPosition(o.matrixWorld).clone(), u = [m.clone().sub(S).project(c), m.clone().add(S).project(c)], v = m.clone().project(c); if (v.z < 1 && Math.abs(v.y) < 0.97 && Math.abs(v.x) < 1) { const x0 = Math.min(u[0].x, u[1].x), x1 = Math.max(u[0].x, u[1].x), cut = (Math.max(0, x1 - 0.98) + Math.max(0, -0.98 - x0)) / Math.max(1e-6, x1 - x0); if (cut > 0.015 && x1 - x0 > 0.2) out.push([a[0], Math.round(cut * 100) / 100]); } } o.children.forEach(walk); };
+  const out: [string, number][] = [], P = new THREE.Vector3(), R = new THREE.Vector3(), walk = (o: THREE.Object3D) => { if (!o.visible || o.userData.fondo /* el rótulo de una tienda de detrás puede asomar cortado */) return; const a = o.userData.ancho as [string, number] | undefined; if (a && a[0] && a[1] > 0) { const S = R.setFromMatrixColumn(o.matrixWorld, 0).clone().multiplyScalar(a[1] / 2), m = P.setFromMatrixPosition(o.matrixWorld).clone(), u = [m.clone().sub(S).project(c), m.clone().add(S).project(c)], v = m.clone().project(c); if (v.z < 1 && Math.abs(v.y) < 0.97 && Math.abs(v.x) < 1) { const x0 = Math.min(u[0].x, u[1].x), x1 = Math.max(u[0].x, u[1].x), cut = (Math.max(0, x1 - 0.98) + Math.max(0, -0.98 - x0)) / Math.max(1e-6, x1 - x0); if (cut > 0.015 && x1 - x0 > 0.2) out.push([a[0], Math.round(cut * 100) / 100]); } } o.children.forEach(walk); };
   walk(scene); return out.length ? out : undefined;
 }
 /** DÓNDE CAE CADA UNO EN EL CUADRO (28-12-2026, los doce del 28 vistos a tira: cabezas a media altura y el tercio de arriba, pared vacía). En los planos con la cámara a mano, de cada actor: [quién, izquierda, derecha, lo más
@@ -108,7 +109,7 @@ export function veiled(scene: THREE.Object3D, c: THREE.PerspectiveCamera, who: {
   return out.length ? out : undefined;
 }
 /** Todos los que salen en el sitio y tienen cara (los actores de los planos puestos a mano, los sentados, la gente). */
-export const folkOf = (s: THREE.Object3D, but: { root: THREE.Object3D }[]) => s.children.flatMap((o) => (o.visible && !but.some((q) => q.root === o) && headOf(o) ? [{ n: String(o.userData.quien ?? o.userData.who ?? o.userData.kind ?? "?"), root: o }] : []));
+export const folkOf = (s: THREE.Object3D, but: { root: THREE.Object3D }[]) => s.children.flatMap((o) => (o.visible && !/^(crowd_sea|run_crowd)$/.test(String(o.userData.pieza)) /* el gentío de detrás no es uno: lo corta el borde y está bien */ && !but.some((q) => q.root === o) && headOf(o) ? [{ n: String(o.userData.quien ?? o.userData.who ?? o.userData.kind ?? "?"), root: o }] : []));
 /** BRAZOS METIDOS EN SU DUEÑO (28-12-2026): de todos los que salen, [quién, gesto, brazo, en qué parte, qué parte del brazo, metros]. */
 export function armsOf(scene: THREE.Object3D, cast: Actor[]): [string, string, string, string, string, number][] | undefined {
   const out: [string, string, string, string, string, number][] = [], walk = (o: THREE.Object3D) => { if (!o.visible) return; if (o.userData.rig && o.userData.arms) { const a = cast.find((q) => q.root === o), n = a?.n ?? String(o.userData.quien ?? o.userData.who ?? o.userData.kind ?? "?"); for (const q of armsIn(o)) out.push([n, a?.pose ?? String(o.userData.pose ?? ""), q.side, q.en, q.que, q.m]); return; } o.children.forEach(walk); };
@@ -128,4 +129,11 @@ const heldIn = (scene: THREE.Object3D) => { const L = thingsIn(scene, 0.03); ret
 export function ensayar(f: number, id: string, scene: THREE.Object3D, c: THREE.PerspectiveCamera, cast: Actor[], extra: Record<string, unknown>) {
   scene.updateMatrixWorld(); c.updateMatrixWorld(); const hits = f % BODY_EVERY === 0 && cast.length ? bodiesIn(scene, cast, ENSAYO_MANO && cast.some((a) => a.n.includes("#"))) : [];
   console.log("[ensayo]" + JSON.stringify({ f, id, p: c.position.toArray().map(n3), q: c.quaternion.toArray().map(n3), v: n3(c.fov), e: [0, 5, 8, 9].map((i) => n3(c.projectionMatrix.elements[i])), who: cast.map((a) => [a.n, a.pose, a.head ? [n3(a.head.u), n3(a.head.v), n3(a.head.r)] : null]), hits, pop: pops(f, id, scene, cast, c), txt: f % BODY_EVERY ? undefined : cutTexts(scene, c), box: f % BODY_EVERY ? undefined : framed(scene, c), arms: f % ARMS_EVERY ? undefined : armsOf(scene, cast), cosas: f % ARMS_EVERY ? undefined : heldIn(scene), hundidos: f % SEAT_EVERY ? undefined : ((L) => (L.length ? L : undefined))(sunkIn(scene)), how: HOW.splice(0), apl: SQUASHED.size ? [...SQUASHED] : undefined, ...extra })); SQUASHED.clear();
+}
+/** Lo que flota, lo que no llega a la mano y lo que parpadea (EnsayoAir.ts). El parpadeo, una vez por plano y con la cámara ya puesta. */
+const AIR_EVERY = 12;   // cada cuántos fotogramas (= engine/ensayo.AIR_EVERY)
+let FLICK = { id: "", f0: 0, done: false };
+export function airOf(f: number, id: string, scene: THREE.Object3D, c: THREE.PerspectiveCamera, cast: { n: string; pose: string; root: THREE.Object3D }[], folk: { n: string; root: THREE.Object3D }[]) {
+  if (FLICK.id !== id) FLICK = { id, f0: f, done: false }; const look = !FLICK.done && f - FLICK.f0 >= 8, on = f % AIR_EVERY === 0; if (!look && !on) return {}; scene.updateMatrixWorld(); c.updateMatrixWorld(); if (look) FLICK.done = true;
+  const all = [...cast, ...folk], roots = all.map((q) => q.root); return { air: on ? floating(scene, all, roots, c) : undefined, hold: on ? unheld(all) : undefined, flick: look ? flicker(scene, c, roots) : undefined };
 }

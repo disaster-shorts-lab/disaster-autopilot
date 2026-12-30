@@ -1132,3 +1132,56 @@ Antes de enseñar una vista previa, tira de 2–3 fotogramas por segundo de TODO
 - **Todo sale de la postura sostenida, no del vaivén.** Si la mano va o no en la mesa se decide con la figura en la que se queda (`userData.hands`, que deja `Body`) y con la altura de hombros del plano entero (`userData.tall`): decidido en cada fotograma,
   quien tenía la mano justo en el canto la subía y la bajaba con cada respiración.
 - **Control:** el ensayo avisa («a dad, fishing_rod se le mete en la cabeza de hero (12 cm) en 3,2 s», «…el brazo izquierdo en la mesa», «a hero el asiento le corta por la cintura (25 cm)») y `tests/test_atraviesa_29dic.py`.
+
+## 48. Lo que entró de otros repos el 29-12-2026 (Luis: «mete todas va»)
+
+- **Bailes grabados de personas** (`Reels.ts`, `Real.ts`, `real/*.json`): en la mascota, con `pose: dance`, `"dance"` = `russian` (en cuclillas y a patadas), `cabbage` (moviendo la olla), `chicken`, `charleston`; y los de siempre, `freestyle`, `disco`, `roof`, `twist`.
+  Si la frase nombra el baile, sale solo (`engine/dances.py`); si no, cada baile del vídeo es distinto. La risa tiene una versión más, doblándose. Se compararon 27 grabaciones con lo hecho a mano: bostezo, sobresalto, puntillas y saludo se quedan como estaban, se leían mejor.
+  Otra grabación: `python tools/mocap.py find|get|make` (desde `cutaway/render`). Los datos no se pueden revender, ni convertidos: `real/NOTICE.md` va siempre con ellos.
+- **La mano se cierra sobre lo que lleva** (`grip_fit`, NORMA, `Clasp.ts`): el palo, el vaso o la taza entran en la palma, la muñeca se dobla y cada dedo se cierra hasta tocar. El objeto no se mueve de su sitio: se aparta el brazo. Vale para lo que se lleva derecho en un puño; un objeto nuevo tiene
+  que tener en su altura cero el sitio por donde se coge. Lo que va rígido con la mano (martillo, micro, móvil, tarjeta) y lo que va encima de la palma o con las dos manos sigue como estaba. Medir: `node tools/grip_check.mjs`.
+- **El ensayo avisa también de lo que NO toca** (`EnsayoAir.ts`): alguien de pie en el aire con los pies a la vista, una mano que no llega a lo que lleva y dos superficies en el mismo sitio (parpadean). Cazó al hermano de la pizza de «ex moat», a 17 cm del suelo.
+- **Cada efecto se oye en el móvil** (`mixdown.audible`): el que queda tapado por la voz y la música sube lo justo (hasta 6 dB). En tres vídeos, 15 de 315 no se oían; ahora 3. Ninguna palabra pierde claridad. En el registro del render: `effects: {n, buried, lost}`.
+- **Descartado con medidas:** dibujar sin pantallazo. El pantallazo cuesta 79 ms de 1.230 por fotograma: quitarlo ahorraría un 5 % como mucho.
+
+## 49. Retocar un vídeo sin volver a hacerlo entero (29-12-2026, Luis: «no tener que volver a renderizar un vídeo entero solo por 5 segundos, y todo eso, que el sistema sea más fácil aumentando incluso la calidad»)
+
+- **Una orden, con un trozo del nombre del vídeo** (en ORYNAX, desde `motor/`):
+  `python -m cutaway.engine.retouch wrong-chair` dice qué escenas han cambiado desde el último render y hace las fotos de esas: **se miran antes de lanzar** (es la hoja de planos del retoque);
+  `… --lanza` lo rehace; `… --ver` dice cómo va y, al acabar, deja en `out/retoque/<id>/` el vídeo, su hoja y `cambios.jpg` con el **antes y ahora** de cada plano nuevo (eso es lo que se le enseña a Luis).
+  `--solo s7`, `--solo s7.2` o `--solo 41-46` (segundos) dibuja eso y no mira nada más; `--solo todo`, el vídeo entero.
+- **Cómo funciona** (`engine/takes.py`): cada plano se dibuja una vez, sin pérdida, y queda guardado 30 días ya comprimido como va en el vídeo (una «toma»). Al rehacerlo, lo que no cambia se coge tal cual, idéntico fotograma a
+  fotograma, y se une sin recomprimir. Si ha cambiado el guion de una escena, se dibuja esa. Si ha cambiado el motor, cada máquina mira en pequeño sus planos con el motor de entonces y con el de ahora y dibuja solo los que
+  se ven distintos. Los sitios nuevos de otros vídeos en `kit_places.json` no cuentan.
+- **Cuánto tarda** (medido en GitHub con un vídeo de 34 s): cambiar cinco segundos, 8 min y medio; con el motor cambiado, 9; entero la primera vez, 13 y medio (con 16 máquinas). Antes, siempre entero: ese mismo vídeo, 20 (con cinco), y los del día, más largos, de 25 a 40.
+- **Se ve mejor**: se dibuja a vez y media del tamaño y se reduce (las líneas salen lisas, no a escalones), una sola compresión en vez de dos (de 39,7 a 41,7 dB contra el dibujo) y los colores exactos.
+- **Cambiar una frase** (`engine/patch_voice.py`): el render guarda la voz terminada. Si cambian una o varias escenas (menos de la mitad del texto), se graban solo esas, a su mismo paso y volumen, y se encajan; lo demás es la misma grabación y sus planos se aprovechan.
+  Una petición de voz en vez de rehacerlo todo con otra entonación.
+- **Lo ya programado** en Buffer no cambia solo: el vídeo nuevo queda en `renders`. Con `--lanza --cambiar`, cuando pasa el control sustituye al que siga programado (misma hora y mismo texto): **solo con el sí de Luis para ese vídeo**.
+  Volver a dibujar uno programado ya no borra sus datos de publicación (`published.json`).
+- **Las pruebas del motor**, una vez por versión (`pruebas-motor.yml`): si ese motor ya las pasó, ningún vídeo las repite.
+- **No hacer**: guardar los planos de un vídeo a mano, recomprimir el vídeo final, ni cambiar `takes.FORM` (tamaño del dibujo o compresión) sin motivo: obliga a dibujar entero cada vídeo una vez más.
+
+## 50. La madrugada, con los vídeos que ya estaban hechos (Luis, 30-12-2026, 00:29)
+Luis: «los vídeos que ya estaban hechos quiero que los vayas programando para Instagram y TikTok, y que en el tramo de horas del día en el que no se sube nada, los programes en cada canal cada 3 horas».
+- Cada canal: **03:00, 06:00 y 09:00** (Madrid), uno por hueco, en Instagram y TikTok: los que se quedaron sin hueco y las pruebas que solo salieron en Instagram (en TikTok). Aparte van las 3 pruebas y los 3 de YouTube del día.
+- Al poner uno nuevo en el hueco de otro, la ficha del nuevo lleva `"mueve"` (a qué hora se va el otro): `auto-produce.yml` lo mueve solo cuando el nuevo ya está programado.
+- Piezas del 31-12 (`Pieces35.ts`): almacén y perchero de sudaderas, puerta por dentro con mirilla (`door_in`: `knock`, `open`, `note`), barricada, papel picado, torre de platos con tarta y bebé, guitarra, cortina de vestido, cachorros en brazos, sartenes que caen, espejo, cartel de calle. Sombrero `charro`; camiseta lisa `"pj": "plain:#color"`; público de cara con `crowd_sea` `folk` + `open`.
+
+## 51. El decorado de detrás, la gente y la cámara (30-12-2026, Luis: «hay que seguir mejorando los gráficos, escenarios y personajes y cómo se ven los vídeos»; automático)
+
+Medido el 30-12: de 1.641 sitios con la cámara a mano, mil llevaban una o dos piezas y 1.512 se miraban de frente. La fiesta mexicana eran treinta y tres planos en un prado con una valla.
+- **Lo de detrás lo pone el motor** (`Stage.ts`), según lo que es el sitio: casa, árboles, parrilla y nevera en un patio; farola, buzón, coches y casas en una calle; ventanal con cortinas, librería, lámpara y planta en un salón; ciudad por la ventana en una oficina…
+  Cada historia lleva siempre lo mismo y en el mismo lado. Nunca toca ni tapa lo del guion (delante de un letrero o un calendario, ni una esquina), no le sale un poste de la cabeza a nadie y va un tono por debajo. **El guion sigue mandando**: lo que cuenta la historia (y lo que la hace distinta) se pone a mano; esto rellena lo que quedaría vacío.
+- **Para que acierte, el final de la descripción dice el sitio y la hora**: «…, in the backyard at night», «…, in the living room at three in the morning», «…, on the road in the rain». Reconoce patio, parque, calle, ciudad, aparcamiento, playa, desierto, granja, bosque, nieve, salón, dormitorio, cocina,
+  pasillo, oficina, bar, restaurante, tienda, garaje, hotel, clase, consulta, comisaría, aeropuerto y gimnasio. Lo que no reconoce se queda como está. `"stage": false` en el sitio lo quita. Un plano de un objeto sin nadie no lleva nada.
+- **La cámara, de tres cuartos**: en tres de cada cuatro planos se va sola de 7 a 15 grados, al lado que más separa a los que salen. No lo hace si taparía una cara, si cortaría un letrero que se leía entero, si es un móvil, una hoja o un cartel, o si se vería dónde acaba un decorado; ni si el `plano` ya trae su giro. `"turn": false` en el `plano` la deja de frente.
+- **Los personajes, en la parte de la pantalla que se ve** (`Rise.ts`): en los planos sin titular ni rótulos, el conjunto sube hasta que la coronilla queda hacia el 25 % del alto y, si por los lados cabe, crece hasta un 28 %. Antes las cabezas empezaban al 40 %: arriba, media pantalla vacía; abajo, las piernas detrás de lo que tapan las apps.
+  Lo que se lee queda entero y por debajo de la barra de arriba; lo que el guion cuelga de la pared, a la vista, y si lleva letras, entero o fuera. Mirando desde arriba no se toca. `"rise": false` en el `plano` lo deja como está. Al escribir un sitio no hace falta contar con ello: se compone como siempre.
+- **Cuando la cámara se acerca** (`via` con otra `d`), el motor encuadra por separado lo de lejos (caben todos) y lo de cerca (nadie con media cara fuera) y pasa de uno a otro con el propio acercamiento.
+- **Gente de fondo**: `crowd_sea` (con `face`) y `run_crowd` montan personas como las del reparto, cada una con lo suyo, y solo a quien se ve; `tan` = familia mexicana; al callarse (`quiet`) se quedan mirando. Suelto: `["actor", x, z, ry, {"who": "folk:12", …}]` es siempre la misma persona (en el canal de Rocco, un mapache).
+- **Ventanas y casas, a la hora del plano**: por el cristal se ve día, noche, atardecer o lluvia según `time_of_day` y el tiempo; las casas de detrás se encienden de noche. Una habitación sin hora en una historia de noche también es de noche.
+- **Rehechas** (`Cute.ts`): `bed_top` (almohada debajo de cada cabeza, colcha de retales; vale también dentro de casa, sin techo por encima), `lap_blanket` (dos juntos con el mismo color = una sola manta), el bebé de `plate_tower` y `pup_arms` (`n`, `c`, `asleep`). Quien va envuelto o tapado y está quieto lleva los brazos por dentro.
+- **Nada de negro liso** en la ropa y el pelo (`soot`): gris muy oscuro con su tono, para que se vea la línea.
+- **Lo que no entra en el plano no se dibuja** (`View.ballSeen`): la habitación sigue completa, pero lo de detrás de la cámara no cuesta. Por eso, con todo lo que se ha añadido, un fotograma de interior cuesta lo mismo que antes y uno de calle o de gentío, de un 10 a un 20 % más (medido pasada a pasada).
+- **Mirar qué se ha puesto y qué no**: desde `cutaway/render`, `node tools/stage_fill.mjs toon_a,toon_b` (con `REJILLA=1`, qué queda vacío).
