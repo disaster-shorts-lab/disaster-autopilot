@@ -1,0 +1,27 @@
+{
+  "episode_id": "2026-12-31-mahjong-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b34ec5d066df54c8274d88c",
+      "cover_s": 1.52
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b34ec5e066df54c8274d88d",
+      "cover_s": 1.52
+    },
+    "youtube": {
+      "ok": true,
+      "via": "direct",
+      "post_id": "luxA104RbP0",
+      "url": "https://youtube.com/shorts/luxA104RbP0",
+      "privacy": "private"
+    }
+  },
+  "due_at": "2026-12-31T20:27:49.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798630490/mayday/episodes/2026-12-31-mahjong-01-en/20ccbedc25b86e63f78b.mp4"
+}
