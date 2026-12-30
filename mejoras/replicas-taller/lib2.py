@@ -1,13 +1,28 @@
 import json,sys
 R='/home/claude/disaster-autopilot/'
+def _w(p,t):
+    import os
+    open(p+'.tmp~','w').write(t); os.replace(p+'.tmp~',p)
+
 def places(new):
     p=R+'cutaway/render/src/kit_places.json'; k=json.load(open(p)); names={x['name'] for x in new}
     bad=names&set(json.load(open('/home/claude/work2/main_names.json'))); assert not bad,bad
+    import glob
+    ADJ={k2:v for f in glob.glob('/home/claude/work2/ajustes-*.json') for k2,v in json.load(open(f)).items()}
+    for x in new:
+        m=ADJ.get(x['name'],1)
+        for q in x['props']:
+            if m!=1 and q[0]=='plano':
+                o=q[4]
+                if 'd' in o: o['d']=round(o['d']*m,2)
+                if isinstance(o.get('to'),dict) and 'd' in o['to']: o['to']['d']=round(o['to']['d']*m,2)
+                for v in o.get('via') or []:
+                    if 'd' in v[1]: v[1]['d']=round(v[1]['d']*m,2)
     k['places']=[x for x in k['places'] if x['name'] not in names]+new
-    json.dump(k,open(p,'w'),ensure_ascii=False,indent=1)
+    _w(p,json.dumps(k,ensure_ascii=False,indent=1))
     p=R+'cutaway/spec.json'; t=open(p).read(); a='\n  ],\n  "info_tones"'; assert t.count(a)==1
     add=''.join(',\n    "toon_%s"'%x['name'] for x in new if '"toon_%s"'%x['name'] not in t)
-    if add: open(p,'w').write(t.replace(a,add+a))
+    if add: _w(p,t.replace(a,add+a))
 def A(who,x,z,ry=0,seq=None,**kw):
     d={"who":who,"keep":True}; d.update(kw)
     for q in seq or []:
@@ -26,7 +41,7 @@ def EP(eid,title,scenes,**kw):
     exp={"opening":"mid_action","format":"spiral","ending":"twist","fact":"none","length":"free","pov":"second","joke":"escalation","pace":"fast","music":"comedy","topic":"us_satire","title":"what_if","cast":"crowd","upgrade":"none","camera":"normal","frame":"none","hud":"none","captions":"karaoke","mix":"loud","places":"many"}
     exp.update(kw.pop('exp',{}))
     ep={"episode_id":eid,"title":title,"style":"infographic","part":1,"parts":1,"pillar":"comedy","music":"comedy","tune":"golpe","format":"humor","upgrades":[],"captions_style":"karaoke","auto_gags":False,"auto_hour":False,"hics":False,"exp":exp,"scenes":scenes,"characters":[],"claims":[],"sources":[],"written_by":"claude","variety_exception":"Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal","end_hold":1.0}
-    ep.update(kw); json.dump(ep,open(R+f'episodes/{eid}.json','w'),ensure_ascii=False,indent=1)
+    ep.update(kw); _w(R+f'episodes/{eid}.json',json.dumps(ep,ensure_ascii=False,indent=1))
     sys.path.insert(0,R); from cutaway.engine import validate
     n=sum(len(s['narration'].split()) for s in scenes); b=sum(len(s['visual']['beats']) for s in scenes)
     print('palabras',n,'beats',b)

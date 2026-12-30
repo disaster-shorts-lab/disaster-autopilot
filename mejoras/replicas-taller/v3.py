@@ -53,7 +53,7 @@ P("zqsleep","at night he sleeps in the bathtub under the open sky, a seagull on 
   H(-0.35,0.0,0.4,[{"t":0,"pose":"sit","mood":"sad"},{"t":"m0-.3","pose":"shiver","mood":"sad","seat":True}],y=0.62),["seagull",-1.5,-1.8,0.6,{"y":1.72}],["seagull",-0.8,-1.8,0.2,{"y":1.72}],
   cam(-0.1,0,1.2,5.6,via=[["m0",{"d":5.0}]],**far)]),
 P("zqlong","the boat grows: a long white hull with golden portholes appears under the pink boat",bay(False)+[Y(**S2,ext=[["m0-.1",0],["m0+.35",1]]),
-  H(4.9,0.4,0.6,[{"t":"m0+.4","pose":"cheer","mood":"happy"}],y=1.5),
+  H(2.75,0.55,0.4,[{"t":0,"pose":"think","mood":"happy","y":0.45},{"t":"m0-.1","pose":"cheer","mood":"happy","to":[4.6,0.4],"T":0.4,"y":1.5}],y=0.45),
   cam(1.0,0,2.9,16,ry=0.6,pitch=0.16,via=[["m0+.4",{"d":14.5,"ry":0.45}]],**far)]),
 P("zqbed","the bedroom downstairs: a giant pink bed, a chandelier and portholes, she jumps for joy",[["bed_front",0,-1.6,0,{"c":"#ff7ab4","w":2.6}],["ocean_window",0,-2.98,0,{"w":2.6,"h":0.8,"y":2.55}],
   G(0.6,0.2,-0.2,[{"t":0,"pose":"jump","mood":"love"}]),H(-0.7,0.2,0.3,[{"t":0,"pose":"thumbs_up","mood":"smug"}]),

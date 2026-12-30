@@ -90,7 +90,7 @@ P("zpland","his own street at dawn: a huge jet comes down from the sky and stops
 P("zpbed","the bedroom: he throws his friend in bed, a bucket next to it, then he falls on the floor",[["bed_front",0.3,-1.3,0,{"c":"#c0483a","w":1.8,"cast":[["gary",0,"stretch","bored"]],"sy":0.12}],["sick_bucket",0.95,0.35,0,{}],
   ["wall_art",0,-3.02,0,{"items":[["poster",-1.2,2.7,0.7,0.9,0,{"t":"BEACH","head":"#f08a2a"}]]}],
   H(-0.75,0.35,0.5,[{"t":0,"pose":"point","mood":"sad"},{"t":"m0-.2","pose":"fall","mood":"cry"},{"t":"m0+.6","pose":"lie","mood":"cry"}]),
-  cam(0,-0.2,1.25,6.2,via=[["m0",{"y":1.0,"d":5.6}]])],IN,wall="#c8d8b8",floor="#b8854a"),
+  cam(-0.1,-0.2,1.25,6.2,via=[["m0",{"x":-0.25,"y":1.0,"d":5.6}]])],IN,wall="#c8d8b8",floor="#b8854a"),
 P("zpeggs","the kitchen in the morning: his friend cooks eggs, fresh as a rose, with an apron",[["kitchen_run",0,-2.4,0,{"w":4.4,"c":"#5fc0b8"}],["table",0,0.45,0,{"w":1.8,"d":0.8,"h":0.75}],["mug",-0.5,0.5,0,{"y":0.75}] if False else ["plant",1.8,-1.9,0,{}],
   F(0.1,-0.45,0,[{"t":0,"pose":"stand","mood":"happy","prop":"pan"},{"t":"m0","pose":"flex","mood":"happy"}],state="sober"),
   cam(0,-0.4,1.4,5.4,to={"d":4.8},T=1.8,lin=True)],IN,wall="#fff2d8",floor="#c89058"),
