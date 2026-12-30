@@ -3307,7 +3307,7 @@
       "id": "2026-12-30-dads-thermostat-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "published",
       "render_run": 52585032426,
       "render": {
         "qa": "passed",
@@ -3324,7 +3324,16 @@
         ],
         "youtube_via": null,
         "due_at": "2026-12-30T12:57:43.000Z",
-        "publish_run": 52585032426
+        "publish_run": 52585032426,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent"
+        },
+        "confirm_tries": 1,
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhjiDaQp42F/",
+          "tiktok": "https://tiktok.com/@mayday.atlas/video/7724911249598827809"
+        }
       },
       "note": "Producción automática (GitHub) 14:00. QA superado (44.47 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
       "lane": "test",
