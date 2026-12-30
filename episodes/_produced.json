@@ -3370,6 +3370,32 @@
       "note": "Producción automática (GitHub) 18:00. QA superado (34.27 s, -14.2 LUFS); redes: instagram ok (buffer)",
       "lane": "test",
       "prueba": true
+    },
+    {
+      "id": "2026-12-30-her-friends-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 52708318087,
+      "render": {
+        "qa": "passed",
+        "duration_s": 47.6,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 81.8
+      },
+      "scheduled_at": "2026-12-30T18:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram"
+        ],
+        "youtube_via": null,
+        "due_at": "2026-12-30T16:57:27.000Z",
+        "publish_run": 52708318087
+      },
+      "note": "Producción automática (GitHub) 18:00. QA superado (47.6 s, -14.2 LUFS); redes: instagram ok (buffer)",
+      "lane": "test",
+      "prueba": true
     }
   ],
   "series_pending": []
