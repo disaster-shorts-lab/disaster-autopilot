@@ -1,0 +1,108 @@
+{
+  "episode_id": "2026-12-31-goose-lawyer-01-en",
+  "title": "What If You Got So Cooked You Became A Goose's Lawyer?",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 1.0,
+  "duration_s": 78.27,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 7.1
+    },
+    {
+      "id": "s2",
+      "start_s": 7.1,
+      "seconds": 9.23
+    },
+    {
+      "id": "s3",
+      "start_s": 16.33,
+      "seconds": 8.57
+    },
+    {
+      "id": "s4",
+      "start_s": 24.9,
+      "seconds": 11.17
+    },
+    {
+      "id": "s5",
+      "start_s": 36.07,
+      "seconds": 5.0
+    },
+    {
+      "id": "s6",
+      "start_s": 41.07,
+      "seconds": 7.3
+    },
+    {
+      "id": "s7",
+      "start_s": 48.37,
+      "seconds": 7.37
+    },
+    {
+      "id": "s8",
+      "start_s": 55.73,
+      "seconds": 6.03
+    },
+    {
+      "id": "s9",
+      "start_s": 61.77,
+      "seconds": 8.0
+    },
+    {
+      "id": "s10",
+      "start_s": 69.77,
+      "seconds": 8.5
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 2.5,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [
+      "movimiento: cortes secos = 22 (objetivo <= 12)",
+      "ensayo: a hero se le mete el brazo izquierdo en la mesa (10 cm) en 7.6 s «So you»",
+      "ensayo: bernice#22, con la cara cortada 1.2 s desde 5.9 s «It's a»",
+      "ensayo: otis#21, con la cara cortada 0.6 s desde 6.5 s «It's a»",
+      "ensayo: gary#17, con la cara cortada 1.9 s desde 20.9 s «They say»",
+      "ensayo: el letrero «DEFENSE» se corta por el borde (52 %) en 16.4 s «Your client»",
+      "ensayo: el letrero «THE PEOPLE» se corta por el borde (49 %) en 58.2 s «The other»"
+    ],
+    "motion": {
+      "any_moving_pct": 89.0,
+      "local_moving_pct": 84.6,
+      "dead_pct": 11.0,
+      "longest_dead_s": 0.73,
+      "moving_area_pct": 11.6,
+      "composition_change_s": 2.24,
+      "hard_cuts": 22
+    },
+    "color": {
+      "claridad": 61.0,
+      "contraste": 20.9,
+      "negro %": 0.8,
+      "quemado %": 1.7,
+      "color": 31.2,
+      "sombra": 20.1
+    },
+    "duration_s": 78.27,
+    "lufs": -14.1,
+    "size_mb": 50.9,
+    "flashes": [],
+    "redrawn": []
+  },
+  "commit": "432f183ab2ee46087ff44295b61aeb198b6adbfb",
+  "audio_sync": {
+    "cuts": 9,
+    "on_beat_pct": 66.7,
+    "median_offset_ms": 64
+  }
+}

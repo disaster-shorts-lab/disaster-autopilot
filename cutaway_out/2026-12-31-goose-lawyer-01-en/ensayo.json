@@ -1,0 +1,82 @@
+{
+ "camera": {
+  "frames": 2348,
+  "still_pct": 9.3,
+  "longest_still_s": 2.4,
+  "longest_still_at": 2276,
+  "jumps": [],
+  "rolls": [],
+  "lens": [],
+  "median_px": 0.73
+ },
+ "bodies": [],
+ "faces": [
+  [
+   178,
+   35,
+   "bernice#22",
+   "cortada"
+  ],
+  [
+   195,
+   18,
+   "otis#21",
+   "cortada"
+  ],
+  [
+   627,
+   57,
+   "gary#17",
+   "cortada"
+  ],
+  [
+   684,
+   14,
+   "gary#17",
+   "fuera"
+  ],
+  [
+   2248,
+   23,
+   "hero#11",
+   "cortada"
+  ]
+ ],
+ "pops": [],
+ "unseen": [],
+ "texts": [
+  [
+   492,
+   "DEFENSE",
+   52,
+   1.4
+  ],
+  [
+   1746,
+   "THE PEOPLE",
+   49,
+   0.4
+  ]
+ ],
+ "veils": [],
+ "arms": [
+  [
+   228,
+   5,
+   "hero",
+   "izquierdo",
+   "mesa",
+   10.5
+  ]
+ ],
+ "held": [],
+ "sunk": [],
+ "warnings": [
+  "ensayo: a hero se le mete el brazo izquierdo en la mesa (10 cm) en 7.6 s «So you»",
+  "ensayo: bernice#22, con la cara cortada 1.2 s desde 5.9 s «It's a»",
+  "ensayo: otis#21, con la cara cortada 0.6 s desde 6.5 s «It's a»",
+  "ensayo: gary#17, con la cara cortada 1.9 s desde 20.9 s «They say»",
+  "ensayo: el letrero «DEFENSE» se corta por el borde (52 %) en 16.4 s «Your client»",
+  "ensayo: el letrero «THE PEOPLE» se corta por el borde (49 %) en 58.2 s «The other»"
+ ]
+}

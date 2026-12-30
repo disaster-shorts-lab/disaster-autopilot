@@ -1,0 +1,20 @@
+{"ts": "2026-12-30T10:29:47", "event": "episode_valid", "episode": "2026-12-31-goose-lawyer-01-en", "scenes": 10, "words": 233}
+{"ts": "2026-12-30T10:29:47", "event": "voice_models_available", "models": ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]}
+{"ts": "2026-12-30T10:30:29", "event": "voice_take", "who": "main", "lines": 5, "match": 1.0, "ok": true}
+{"ts": "2026-12-30T10:30:35", "event": "voice_take", "who": "boss", "lines": 3, "match": 1.0, "ok": true}
+{"ts": "2026-12-30T10:30:38", "event": "voice_dialogue", "turns": 9, "voices": {"boss": "Charon", "secondary": "Iapetus"}, "secondary_voice": "Iapetus"}
+{"ts": "2026-12-30T10:30:38", "event": "voice_done", "engine": "gemini-3.8-flash-tts", "reused": false}
+{"ts": "2026-12-30T10:30:38", "event": "voice_pauses", "before_s": 98.11, "after_s": 76.36, "removed_s": 21.75, "longest_gap_s": 0.46}
+{"ts": "2026-12-30T10:30:38", "event": "voice_paced", "raw_s": 98.11, "tight_s": 76.36, "tempo": 1.0, "wps": 3.05}
+{"ts": "2026-12-30T10:30:48", "event": "subtitles_forced", "match": 1.0, "words": 233}
+{"ts": "2026-12-30T10:30:48", "event": "bleeps", "n": 2}
+{"ts": "2026-12-30T10:30:48", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-30T10:30:48", "event": "timeline", "method": "forced", "duration_s": 78.27, "cuts": [7.1, 16.33, 24.9, 36.07, 41.07, 48.37, 55.73, 61.77, 69.77]}
+{"ts": "2026-12-30T10:30:48", "event": "mouth", "shapes": 14, "accents": 72}
+{"ts": "2026-12-30T10:30:50", "event": "comedy_music", "ok": true, "tunes": [[0.0, "golpe"]], "stings": [[77.51666666666667, "boton"]]}
+{"ts": "2026-12-30T10:30:55", "event": "sfx_done", "cam_sfx": true, "punch_sfx": false}
+{"ts": "2026-12-30T10:58:11", "event": "parts_joined", "parts": 3, "redone": [], "ok": true, "seconds": 0.7}
+{"ts": "2026-12-30T11:01:50", "event": "rehearsal", "seconds": 219.1, "jumps": 0, "bodies": 0, "pops": 0, "still_pct": 9.3}
+{"ts": "2026-12-30T11:03:25", "event": "repair", "checked": 20, "fixed": [], "seconds": 314.2}
+{"ts": "2026-12-30T11:03:48", "event": "mixdown", "master_lufs": -14.0, "clear": {"words": 231, "covered": 9, "worst_db": 2.4, "now_db": 6.6}, "far": [], "echo": ["hall", "small"]}
+{"ts": "2026-12-30T11:06:55", "event": "qa", "passed": true, "problems": [], "warnings": ["movimiento: cortes secos = 22 (objetivo <= 12)", "ensayo: a hero se le mete el brazo izquierdo en la mesa (10 cm) en 7.6 s «So you»", "ensayo: bernice#22, con la cara cortada 1.2 s desde 5.9 s «It's a»", "ensayo: otis#21, con la cara cortada 0.6 s desde 6.5 s «It's a»", "ensayo: gary#17, con la cara cortada 1.9 s desde 20.9 s «They say»", "ensayo: el letrero «DEFENSE» se corta por el borde (52 %) en 16.4 s «Your client»", "ensayo: el letrero «THE PEOPLE» se corta por el borde (49 %) en 58.2 s «The other»"], "motion": {"any_moving_pct": 89.0, "local_moving_pct": 84.6, "dead_pct": 11.0, "longest_dead_s": 0.73, "moving_area_pct": 11.6, "composition_change_s": 2.24, "hard_cuts": 22}, "color": {"claridad": 61.0, "contraste": 20.9, "negro %": 0.8, "quemado %": 1.7, "color": 31.2, "sombra": 20.1}, "duration_s": 78.27, "lufs": -14.1, "size_mb": 50.9, "flashes": [], "redrawn": []}
