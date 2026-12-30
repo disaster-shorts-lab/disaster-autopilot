@@ -1,0 +1,1260 @@
+{
+ "episode_id": "2026-12-31-cop-game-show-01-en",
+ "title": "What If You Were So High You Thought The Cop Was A Game Show Host?",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "comedy",
+ "tune": "golpe",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "karaoke",
+ "auto_gags": false,
+ "auto_hour": false,
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "question",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "comedy",
+  "topic": "us_satire",
+  "title": "what_if",
+  "cast": "secondary",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "You're so high, and a cop knocks on your window. Do you know how long you've been parked here?",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zgcop",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "YOU THINK IT'S",
+      "hi": "A GAME SHOW",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "point",
+        "mood": "happy"
+       },
+       {
+        "type": "mascot",
+        "who": "cop",
+        "x": 0.8,
+        "pose": "point",
+        "mood": "bored"
+       }
+      ],
+      "on": "You're",
+      "bg": "toon_zgcop",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Do",
+       "long"
+      ]
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "cop",
+     "text": "Do you know how long you've been parked here?"
+    }
+   ],
+   "figurative": [
+    "knocks"
+   ]
+  },
+  {
+   "id": "s2",
+   "narration": "And you think it's a game show. Red lights, blue lights. The host has a ^fucking hat.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zgthinks",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "clap",
+        "mood": "happy"
+       }
+      ],
+      "on": "And you",
+      "bg": "toon_zgthinks",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "cheer",
+        "mood": "happy"
+       },
+       {
+        "type": "mascot",
+        "who": "cop",
+        "x": 0.8,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Red",
+      "bg": "toon_zgshow",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "blue",
+       "host"
+      ],
+      "snd": [
+       [
+        "cheer",
+        0.1,
+        0.7
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "Ninety minutes? Ninety two! ^Shit, so close!",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zgninety",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "point",
+        "mood": "smug"
+       }
+      ],
+      "on": "Ninety",
+      "bg": "toon_zgninety",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "so"
+      ],
+      "snd": [
+       [
+        "ding",
+        0.5,
+        0.6
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "Whose car is this? It has a siren. There's a police dog in the back. Yes! It's mine! Let's ^fucking go!",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zgwhose",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "cop",
+        "x": 0.8,
+        "pose": "point",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Whose",
+      "bg": "toon_zgwhose",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "recoil",
+        "mood": "shock"
+       },
+       {
+        "type": "mascot",
+        "who": "dog",
+        "x": 0.8,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "It has",
+      "bg": "toon_zgdog",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "dog"
+      ],
+      "snd": [
+       [
+        "bark",
+        1.6,
+        0.6
+       ]
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ],
+      "on": "Yes",
+      "bg": "toon_zgyes",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "mine",
+       "go"
+      ],
+      "snd": [
+       [
+        "siren",
+        0.1,
+        0.6
+       ],
+       [
+        "cheer",
+        0.3,
+        0.6
+       ]
+      ]
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "cop",
+     "text": "Whose car is this?"
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "narration": "He gives you a little thing to blow. You make a wish. Then he gives you two bracelets. You're in the next ^fucking round!",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zgblow",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "cop",
+        "x": 0.8,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "He gives",
+      "bg": "toon_zgblow",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "blow"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "plead",
+        "mood": "love"
+       },
+       {
+        "type": "mascot",
+        "who": "cop",
+        "x": 0.8,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You make",
+      "bg": "toon_zgwish",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Then",
+      "bg": "toon_zgcuffs",
+      "insert": "plano",
+      "nudge": false,
+      "snd": [
+       [
+        "ding",
+        0.3,
+        0.6
+       ]
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "cheer",
+        "mood": "happy"
+       },
+       {
+        "type": "mascot",
+        "who": "cop",
+        "x": 0.8,
+        "pose": "facepalm",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You're",
+      "bg": "toon_zgnext",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true,
+      "snd": [
+       [
+        "cheer",
+        0.0,
+        0.8
+       ]
+      ]
+     }
+    ]
+   },
+   "figurative": [
+    "blow"
+   ]
+  },
+  {
+   "id": "s6",
+   "narration": "You have the right to remain silent. So you can skip one.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zgsilent",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "think",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "cop",
+        "x": 0.8,
+        "pose": "write",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You have",
+      "bg": "toon_zgsilent",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "So"
+      ]
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "cop",
+     "text": "You have the right to remain silent."
+    }
+   ],
+   "figurative": [
+    "skip"
+   ]
+  },
+  {
+   "id": "s7",
+   "narration": "They take your picture. Front. Side. You want one with the whole crew.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zgmug",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "happy"
+       }
+      ],
+      "on": "They",
+      "bg": "toon_zgmug",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Side"
+      ],
+      "shows": "arrest"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stretch",
+        "mood": "happy"
+       },
+       {
+        "type": "mascot",
+        "who": "cop",
+        "x": 0.8,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You want",
+      "bg": "toon_zgteam",
+      "insert": "plano",
+      "nudge": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "You get one phone call. Phone a friend! You call Gary. He doesn't even ask. It's always B.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zgphone",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "phone",
+        "mood": "happy"
+       }
+      ],
+      "on": "You get",
+      "bg": "toon_zgphone",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Phone"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "secondary",
+        "x": 0.8,
+        "pose": "phone",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You call",
+      "bg": "toon_zggary",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "It's",
+       "always"
+      ]
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "secondary",
+     "text": "It's always B."
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "narration": "They put you in a line with five guys. A little old lady looks at you, and she picks you! You hug number four. He's so ^fucking happy for you.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zgline",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "wave",
+        "mood": "happy"
+       }
+      ],
+      "on": "They put",
+      "bg": "toon_zgline",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "grandma",
+        "x": 0.8,
+        "pose": "point",
+        "mood": "neutral"
+       }
+      ],
+      "on": "A little",
+      "bg": "toon_zgpicks",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "picks"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "hug",
+        "mood": "happy"
+       }
+      ],
+      "on": "You hug",
+      "bg": "toon_zghug",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "He's"
+      ],
+      "snd": [
+       [
+        "cheer",
+        0.1,
+        0.6
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s10",
+   "narration": "Now it's the final. New host. He has a robe and a little hammer. Twelve people in the audience. Nobody claps. So you do the wave. Number nine does it back.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zghost",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "x": 0.8,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Now",
+      "bg": "toon_zghost",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "New",
+       "hammer"
+      ],
+      "shows": "trial",
+      "snd": [
+       [
+        "gavel",
+        1.9,
+        0.7
+       ]
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Twelve",
+      "bg": "toon_zgaud",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Nobody"
+      ],
+      "snd": [
+       [
+        "crickets",
+        0.3,
+        0.7
+       ]
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ],
+      "on": "So you",
+      "bg": "toon_zgwave",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Number",
+      "bg": "toon_zgnine",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     }
+    ]
+   },
+   "figurative": [
+    "claps"
+   ]
+  },
+  {
+   "id": "s11",
+   "narration": "How do you plead? What are my options? Guilty, or not guilty. You look at Gary. He's holding up a big sign. B!",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zgplead",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "x": 0.8,
+        "pose": "point",
+        "mood": "neutral"
+       }
+      ],
+      "on": "How",
+      "bg": "toon_zgplead",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "think",
+        "mood": "smug"
+       }
+      ],
+      "on": "What",
+      "bg": "toon_zgoptions",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "x": 0.8,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Guilty",
+      "bg": "toon_zgguilty",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "not"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "secondary",
+        "x": 0.8,
+        "pose": "cheer",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You look",
+      "bg": "toon_zgb",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "big"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "point",
+        "mood": "happy"
+       }
+      ],
+      "on": "B!",
+      "bg": "toon_zganswer",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "boss",
+     "text": "How do you plead?"
+    },
+    {
+     "who": "boss",
+     "text": "Guilty, or not guilty."
+    }
+   ],
+   "figurative": [
+    "sign",
+    "plead"
+   ]
+  },
+  {
+   "id": "s12",
+   "narration": "It gets quiet. The judge looks at his papers. He looks at you. Life.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zgquiet",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "x": 0.8,
+        "pose": "write",
+        "mood": "neutral"
+       }
+      ],
+      "on": "It gets",
+      "bg": "toon_zgquiet",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "He",
+       "Life"
+      ],
+      "shows": "trial",
+      "snd": [
+       [
+        "gavel",
+        3.2,
+        0.7
+       ]
+      ]
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "boss",
+     "text": "Life."
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "narration": "You won ^fucking life! You didn't know they gave that away. You kiss your lawyer. Your lawyer is crying.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zgwon",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "jump",
+        "mood": "happy"
+       }
+      ],
+      "on": "You won",
+      "bg": "toon_zgwon",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "know"
+      ],
+      "snd": [
+       [
+        "cheer",
+        0.0,
+        0.8
+       ]
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "kiss",
+        "mood": "love"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "x": 0.8,
+        "pose": "cover",
+        "mood": "cry"
+       }
+      ],
+      "on": "You kiss",
+      "bg": "toon_zgkiss",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "crying"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s14",
+   "narration": "And it comes with a house. It has a gate. It has a gym. There's a guy just for your ^fucking door.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zghouse",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ],
+      "on": "And it",
+      "bg": "toon_zghouse",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "gate"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "flex",
+        "mood": "smug"
+       }
+      ],
+      "on": "It has a gym",
+      "bg": "toon_zggym",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "salute",
+        "mood": "smug"
+       },
+       {
+        "type": "mascot",
+        "who": "cop",
+        "x": 0.8,
+        "pose": "grab",
+        "mood": "neutral"
+       }
+      ],
+      "on": "There's",
+      "bg": "toon_zgdoorman",
+      "insert": "plano",
+      "nudge": false
+     }
+    ]
+   },
+   "seen": {
+    "house": "prison_home",
+    "door": "cell_bars"
+   }
+  },
+  {
+   "id": "s15",
+   "narration": "Then the lights go out. There's a big guy on the top bunk. What are you in for?",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zgbunk",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "scared"
+       }
+      ],
+      "on": "Then",
+      "bg": "toon_zgbunk",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "big"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "x": 0.8,
+        "pose": "point",
+        "mood": "angry"
+       }
+      ],
+      "on": "What",
+      "bg": "toon_zgfor",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "dad",
+     "text": "What are you in for?"
+    }
+   ]
+  },
+  {
+   "id": "s16",
+   "narration": "You think about it. You think really hard. Is it... B?",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zgfinal",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "think",
+        "mood": "confused"
+       }
+      ],
+      "on": "You think",
+      "bg": "toon_zgfinal",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "really",
+       "Is"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal",
+ "end_hold": 1.0,
+ "experiment": "réplica del vídeo del policía y el concurso (Luis, 30-12)",
+ "comment_hook": "¿A, B o C? Todo el mundo va a contestar B"
+}

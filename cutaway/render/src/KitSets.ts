@@ -61,7 +61,7 @@ import * as PYT from "./PiecesYacht";
 import * as PPL from "./PiecesPal";
 import * as PCK from "./PiecesCake";
 import * as PBM from "./PiecesBomb";
-import * as PPH from "./PiecesPhone"; import * as PML from "./PiecesMall"; import * as PTX from "./PiecesTaxi"; import * as PSH from "./PiecesShade";
+import * as PPH from "./PiecesPhone"; import * as PML from "./PiecesMall"; import * as PTX from "./PiecesTaxi"; import * as PSH from "./PiecesShade"; import * as PQZ from "./PiecesQuiz";
 import * as PM30 from "./Pieces30";
 import * as PM31 from "./Pieces31";
 import * as PM32 from "./Pieces32";
@@ -2265,6 +2265,16 @@ export const PROPS: Record<string, PropFn> = {
   sky_beam(A, k, x, z, ry, o) { PSH.skyBeam(k, own(k, x, z, ry, o), o); void A; },
   bulb_cell(A, k, x, z, ry, o) { PSH.bulbCell(k, own(k, x, z, ry, o), o); void A; },
   jail_plate(A, k, x, z, ry, o) { PSH.jailPlate(k, own(k, x, z, ry, o), o); void A; },
+  quiz_stage(A, k, x, z, ry, o) { PQZ.quizStage(k, own(k, x, z, ry, o), o); void A; },
+  party_bits(A, k, x, z, ry, o) { PQZ.confetti(k, own(k, x, z, ry, o), o); void A; },
+  light_bar(A, k, x, z, ry, o) { PQZ.lightBar(k, own(k, x, z, ry, o), o); void A; },
+  blow_box(A, k, x, z, ry, o) { PQZ.blowBox(k, own(k, x, z, ry, o), o); void A; },
+  cuff_prize(A, k, x, z, ry, o) { PQZ.cuffPrize(k, own(k, x, z, ry, o), o); void A; },
+  wall_phone(A, k, x, z, ry, o) { PQZ.wallPhone(k, own(k, x, z, ry, o), o); void A; },
+  spy_glass(A, k, x, z, ry, o) { PQZ.spyGlass(k, own(k, x, z, ry, o), o); void A; },
+  big_sign(A, k, x, z, ry, o) { PQZ.bigSign(k, own(k, x, z, ry, o), o); void A; },
+  prison_home(A, k, x, z, ry, o) { PQZ.prisonHome(k, own(k, x, z, ry, o), o); void A; },
+  night_bunk(A, k, x, z, ry, o) { PQZ.nightBunk(k, own(k, x, z, ry, o), o); void A; },
   pocket_phone(A, k, x, z, ry, o) { PPH.pocketPhone(k, own(k, x, z, ry, o), o); void A; },
   arm_tv(A, k, x, z, ry, o) { PPH.armTv(k, own(k, x, z, ry, o), o); void A; },
   nail_bar(A, k, x, z, ry, o) { PPH.nailBar(k, own(k, x, z, ry, o), o); void A; },
