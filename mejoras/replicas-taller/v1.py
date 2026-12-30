@@ -137,5 +137,5 @@ S(13,"Next morning, he's making eggs. He feels amazing. You look like a crime sc
   B("Next","zpeggs",G2(prop="pan"),marks=["amazing"]),B("You look","zpdead",G2(),marks=["man"]),B("Good","zpgood",G2(),hit=True)],says=[{"who":"secondary","text":"man, you were so drunk. Good thing I brought you home."}]),
 S(14,"You saved his life. And he's telling everybody he saved yours.",[B("You saved","zphero",G2(pose="flex"),marks=["everybody"])]),
 ]
-EP("2026-12-31-drunk-best-friend-01-en","What If Your Best Friend Was Even Drunker Than You?",sc,exp={"cast":"secondary"},
+EP("2027-01-02-drunk-best-friend-01-en","What If Your Best Friend Was Even Drunker Than You?",sc,exp={"cast":"secondary"},
    experiment="réplica del vídeo del amigo borracho que acaba pilotando un avión (Luis, 29-12)",comment_hook="Él cuenta que te salvó la vida; ¿quién salvó a quién? Etiqueta a ese amigo")

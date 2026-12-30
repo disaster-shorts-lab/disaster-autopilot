@@ -122,5 +122,5 @@ S(9,"So you put a pool on the roof. With a bar in it. And a hot tub. Your bathtu
 S(10,"She looks around and says, I also want a jet ski. You hand her the bathroom sink. Your turn, babe.",[
   B("She looks","zqjet",g(),marks=["jet"]),B("You hand","zqgift",[M(pose="give",mood="smug"),M("girlfriend",0.8)],marks=["Your"])],says=[{"who":"girlfriend","text":"I also want a jet ski."}],seen={"jet ski":"gift_sink","sink":"gift_sink"}),
 ]
-EP("2026-12-31-bathtub-yacht-01-en","What If Your Girlfriend Wanted A Yacht And You Had A Bathtub?",sc,exp={"cast":"family"} if False else {},
+EP("2027-01-01-bathtub-yacht-01-en","What If Your Bathtub Became Her Superyacht?",sc,exp={"cast":"family"} if False else {},
    experiment="réplica del vídeo de la bañera que acaba en superyate (Luis, 29-12)",comment_hook="La bañera sigue arriba del todo del superyate; ¿construirá ella la moto de agua con el lavabo?")

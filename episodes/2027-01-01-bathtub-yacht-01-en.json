@@ -1,6 +1,6 @@
 {
- "episode_id": "2026-12-31-got-the-ring-01-en",
- "title": "What If He Told Your Dad He Got The Ring?",
+ "episode_id": "2027-01-01-bathtub-yacht-01-en",
+ "title": "What If Your Bathtub Became Her Superyacht?",
  "style": "infographic",
  "part": 1,
  "parts": 1,
@@ -37,62 +37,86 @@
  "scenes": [
   {
    "id": "s1",
-   "narration": "My boyfriend is on the phone with my dad. He says, I got the ring. I'm doing it Saturday.",
+   "narration": "Your girlfriend wants a private yacht. You own a bathtub. So you bolt a motor on it.",
    "framing": true,
    "pace": "fast",
    "hard_cut": true,
    "visual": {
     "kind": "info",
-    "bg": "toon_zccouch",
+    "bg": "toon_zqwant",
     "transition": "cut",
     "beats": [
      {
-      "head": "I GOT THE RING",
-      "hi": "I'M DOING IT SATURDAY",
+      "head": "SHE WANTS A YACHT",
+      "hi": "YOU OWN A BATHTUB",
       "graphic": [
        {
         "type": "mascot",
         "who": "earl",
         "x": 0.5,
-        "pose": "phone",
+        "pose": "stand",
         "mood": "neutral"
        },
        {
         "type": "mascot",
         "who": "girlfriend",
-        "x": 0.3,
-        "pose": "recoil",
-        "mood": "shock"
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
        }
       ],
-      "on": "My boyfriend",
-      "bg": "toon_zccouch",
+      "on": "Your",
+      "bg": "toon_zqwant",
       "insert": "plano",
       "nudge": false,
       "marks": [
-       "He",
-       "ring"
+       "bathtub"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "hammer",
+        "mood": "neutral",
+        "prop": "hammer"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So you",
+      "bg": "toon_zqtub",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "motor"
       ]
      }
     ]
    },
-   "speaker": "girlfriend",
-   "says": [
-    {
-     "who": "main",
-     "text": "I got the ring. I'm doing it Saturday."
-    }
-   ]
+   "seen": {
+    "bathtub": "tub_yacht",
+    "motor": "tub_yacht"
+   }
   },
   {
    "id": "s2",
-   "narration": "I stop chewing. My dad says, you need any help? Nah, I watched a guy do it on YouTube.",
+   "narration": "She steps in. It sinks.",
    "framing": true,
    "pace": "fast",
    "hard_cut": true,
    "visual": {
     "kind": "info",
-    "bg": "toon_zcchew",
+    "bg": "toon_zqsink",
     "transition": "cut",
     "beats": [
      {
@@ -109,344 +133,424 @@
        {
         "type": "mascot",
         "who": "girlfriend",
-        "x": 0.3,
-        "pose": "eat",
-        "mood": "neutral"
-       }
-      ],
-      "on": "I stop",
-      "bg": "toon_zcchew",
-      "insert": "plano",
-      "nudge": false
-     },
-     {
-      "head": "",
-      "hi": "",
-      "graphic": [
-       {
-        "type": "mascot",
-        "who": "earl",
-        "x": 0.5,
-        "pose": "stand",
-        "mood": "neutral"
-       },
-       {
-        "type": "mascot",
-        "who": "dad",
         "x": 0.8,
-        "pose": "phone",
+        "pose": "talk",
         "mood": "neutral"
        }
       ],
-      "on": "My dad",
-      "bg": "toon_zcdad",
-      "insert": "plano",
-      "nudge": false
-     },
-     {
-      "head": "",
-      "hi": "",
-      "graphic": [
-       {
-        "type": "mascot",
-        "who": "earl",
-        "x": 0.5,
-        "pose": "phone",
-        "mood": "smug"
-       },
-       {
-        "type": "mascot",
-        "who": "girlfriend",
-        "x": 0.3,
-        "pose": "stand",
-        "mood": "neutral"
-       }
-      ],
-      "on": "Nah",
-      "bg": "toon_zcyou",
-      "insert": "plano",
-      "nudge": false
-     }
-    ]
-   },
-   "speaker": "girlfriend",
-   "says": [
-    {
-     "who": "dad",
-     "text": "you need any help?"
-    },
-    {
-     "who": "main",
-     "text": "Nah, I watched a guy do it on YouTube."
-    }
-   ]
-  },
-  {
-   "id": "s3",
-   "narration": "On YouTube? I wanted something more romantic. But fine.",
-   "framing": true,
-   "pace": "fast",
-   "hard_cut": true,
-   "visual": {
-    "kind": "info",
-    "bg": "toon_zcfine",
-    "transition": "cut",
-    "beats": [
-     {
-      "head": "",
-      "hi": "",
-      "graphic": [
-       {
-        "type": "mascot",
-        "who": "girlfriend",
-        "x": 0.3,
-        "pose": "shrug",
-        "mood": "neutral"
-       }
-      ],
-      "on": "On YouTube",
-      "bg": "toon_zcfine",
+      "on": "She",
+      "bg": "toon_zqsink",
       "insert": "plano",
       "nudge": false,
       "marks": [
-       "romantic",
-       "But"
-      ]
-     }
-    ]
-   },
-   "speaker": "girlfriend"
-  },
-  {
-   "id": "s4",
-   "narration": "I call my mom. Don't tell anybody. She swears. Eleven minutes later, my aunt in Ohio texts me. I know nothing.",
-   "framing": true,
-   "pace": "fast",
-   "hard_cut": true,
-   "visual": {
-    "kind": "info",
-    "bg": "toon_zccall",
-    "transition": "cut",
-    "beats": [
-     {
-      "head": "",
-      "hi": "",
-      "graphic": [
-       {
-        "type": "mascot",
-        "who": "girlfriend",
-        "x": 0.3,
-        "pose": "phone",
-        "mood": "neutral"
-       }
-      ],
-      "on": "I call",
-      "bg": "toon_zccall",
-      "insert": "plano",
-      "nudge": false,
-      "marks": [
-       "tell"
-      ]
-     },
-     {
-      "head": "",
-      "hi": "",
-      "graphic": [
-       {
-        "type": "mascot",
-        "who": "earl",
-        "x": 0.5,
-        "pose": "stand",
-        "mood": "neutral"
-       },
-       {
-        "type": "mascot",
-        "who": "mom",
-        "x": 0.8,
-        "pose": "salute",
-        "mood": "neutral"
-       }
-      ],
-      "on": "She swears",
-      "bg": "toon_zcmom",
-      "insert": "plano",
-      "nudge": false
-     },
-     {
-      "head": "",
-      "hi": "",
-      "graphic": [
-       {
-        "type": "mascot",
-        "who": "girlfriend",
-        "x": 0.3,
-        "pose": "stand",
-        "mood": "neutral"
-       }
-      ],
-      "on": "Eleven",
-      "bg": "toon_zctext",
-      "insert": "plano",
-      "nudge": false,
-      "marks": [
-       "nothing"
+       "sinks"
       ],
       "snd": [
        [
-        "ding",
-        1.9,
+        "splash",
+        0.9,
+        0.7
+       ]
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "It",
+      "bg": "toon_zqunder",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "So you build a real hull around the bathtub. Leather seats. Two giant engines. You hit the gas. And one wave takes her whole face off.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zqhull",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So you",
+      "bg": "toon_zqhull",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "hull",
+       "Leather",
+       "engines"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You hit",
+      "bg": "toon_zqgas",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "wave"
+      ],
+      "snd": [
+       [
+        "whoosh",
+        0.1,
+        0.6
+       ]
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "takes",
+      "bg": "toon_zqface",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     }
+    ]
+   },
+   "figurative": [
+    "takes her whole face off"
+   ]
+  },
+  {
+   "id": "s4",
+   "narration": "So you add a windshield. And a cabin with AC. Then she brings her luggage. All of it. You sleep outside, with the seagulls.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zqcabin",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So you",
+      "bg": "toon_zqcabin",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "windshield",
+       "cabin"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Then she",
+      "bg": "toon_zqbags",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "luggage",
+       "All"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "lie",
+        "mood": "sad"
+       }
+      ],
+      "on": "You sleep",
+      "bg": "toon_zqsleep",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "seagulls"
+      ],
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "So you make the boat longer. Now there's a bedroom downstairs. And a closet bigger than your apartment.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zqlong",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So you",
+      "bg": "toon_zqlong",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "longer"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Now",
+      "bg": "toon_zqbed",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And a",
+      "bg": "toon_zqcloset",
+      "insert": "plano",
+      "nudge": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "You make dinner. It's canned tuna. The tuna goes swimming.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zqdinner",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You make",
+      "bg": "toon_zqdinner",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "tuna"
+      ],
+      "time_of_day": "sunset"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "The tuna",
+      "bg": "toon_zqtuna",
+      "insert": "plano",
+      "nudge": false,
+      "snd": [
+       [
+        "splash",
+        0.05,
         0.6
        ]
       ]
      }
     ]
    },
-   "speaker": "girlfriend"
-  },
-  {
-   "id": "s5",
-   "narration": "Friday, I spend ninety dollars on my nails. The lady asks, what shape? I say, oval. Maybe two carats. Honey, I mean your nails.",
-   "framing": true,
-   "pace": "fast",
-   "hard_cut": true,
-   "visual": {
-    "kind": "info",
-    "bg": "toon_zcnails",
-    "transition": "cut",
-    "beats": [
-     {
-      "head": "",
-      "hi": "",
-      "graphic": [
-       {
-        "type": "mascot",
-        "who": "earl",
-        "x": 0.5,
-        "pose": "stand",
-        "mood": "neutral"
-       },
-       {
-        "type": "mascot",
-        "who": "cashier",
-        "x": 0.8,
-        "pose": "write",
-        "mood": "neutral"
-       }
-      ],
-      "on": "Friday",
-      "bg": "toon_zcnails",
-      "insert": "plano",
-      "nudge": false,
-      "marks": [
-       "The"
-      ]
-     },
-     {
-      "head": "",
-      "hi": "",
-      "graphic": [
-       {
-        "type": "mascot",
-        "who": "girlfriend",
-        "x": 0.3,
-        "pose": "point",
-        "mood": "love"
-       }
-      ],
-      "on": "I say",
-      "bg": "toon_zcoval",
-      "insert": "plano",
-      "nudge": false,
-      "marks": [
-       "Maybe"
-      ]
-     },
-     {
-      "head": "",
-      "hi": "",
-      "graphic": [
-       {
-        "type": "mascot",
-        "who": "earl",
-        "x": 0.5,
-        "pose": "stand",
-        "mood": "neutral"
-       },
-       {
-        "type": "mascot",
-        "who": "cashier",
-        "x": 0.8,
-        "pose": "stand",
-        "mood": "bored"
-       }
-      ],
-      "on": "Honey",
-      "bg": "toon_zchoney",
-      "insert": "plano",
-      "nudge": false,
-      "hit": true
-     }
-    ]
-   },
-   "speaker": "girlfriend",
-   "says": [
-    {
-     "who": "cashier",
-     "text": "what shape?"
-    },
-    {
-     "who": "cashier",
-     "text": "Honey, I mean your nails."
-    }
-   ],
    "figurative": [
-    "asks me"
+    "swimming"
    ]
-  },
-  {
-   "id": "s6",
-   "narration": "Saturday morning, I put on a little white dress. To check the ^fucking mail.",
-   "framing": true,
-   "pace": "fast",
-   "hard_cut": true,
-   "visual": {
-    "kind": "info",
-    "bg": "toon_zcdress",
-    "transition": "cut",
-    "beats": [
-     {
-      "head": "",
-      "hi": "",
-      "graphic": [
-       {
-        "type": "mascot",
-        "who": "girlfriend",
-        "x": 0.3,
-        "pose": "spin",
-        "mood": "love"
-       }
-      ],
-      "on": "Saturday",
-      "bg": "toon_zcdress",
-      "insert": "plano",
-      "nudge": false,
-      "marks": [
-       "To"
-      ]
-     }
-    ]
-   },
-   "speaker": "girlfriend"
   },
   {
    "id": "s7",
-   "narration": "Then he yells from outside. Babe, can you come here? I need a hand.",
+   "narration": "So you open a restaurant on the back. With a real chef. And a lobster that costs more than the boat.",
    "framing": true,
    "pace": "fast",
    "hard_cut": true,
    "visual": {
     "kind": "info",
-    "bg": "toon_zcshout",
+    "bg": "toon_zqresto",
     "transition": "cut",
     "beats": [
      {
@@ -457,45 +561,66 @@
         "type": "mascot",
         "who": "earl",
         "x": 0.5,
-        "pose": "scream",
+        "pose": "stand",
         "mood": "neutral"
        },
        {
         "type": "mascot",
         "who": "girlfriend",
-        "x": 0.3,
-        "pose": "stand",
+        "x": 0.8,
+        "pose": "talk",
         "mood": "neutral"
        }
       ],
-      "on": "Then he",
-      "bg": "toon_zcshout",
+      "on": "So you",
+      "bg": "toon_zqresto",
       "insert": "plano",
       "nudge": false,
       "marks": [
-       "Babe",
-       "hand"
+       "restaurant"
       ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "With a",
+      "bg": "toon_zqchef",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "chef",
+       "lobster"
+      ],
+      "time_of_day": "sunset"
      }
     ]
-   },
-   "speaker": "girlfriend",
-   "says": [
-    {
-     "who": "main",
-     "text": "Babe, can you come here? I need a hand."
-    }
-   ]
+   }
   },
   {
    "id": "s8",
-   "narration": "I open the door. He's down on one knee. There's a little box next to him. I start crying. I waited four years for this!",
+   "narration": "She goes for a swim. She meets a shark. She is never touching the ocean again.",
    "framing": true,
    "pace": "fast",
    "hard_cut": true,
    "visual": {
     "kind": "info",
-    "bg": "toon_zcknee",
+    "bg": "toon_zqshark",
     "transition": "cut",
     "beats": [
      {
@@ -506,26 +631,24 @@
         "type": "mascot",
         "who": "earl",
         "x": 0.5,
-        "pose": "kneel",
+        "pose": "stand",
         "mood": "neutral"
        },
        {
         "type": "mascot",
         "who": "girlfriend",
-        "x": 0.3,
-        "pose": "cover",
-        "mood": "cry"
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
        }
       ],
-      "on": "I open",
-      "bg": "toon_zcknee",
+      "on": "She goes",
+      "bg": "toon_zqshark",
       "insert": "plano",
       "nudge": false,
       "marks": [
-       "knee",
-       "box"
-      ],
-      "shows": "proposal"
+       "shark"
+      ]
      },
      {
       "head": "",
@@ -533,37 +656,39 @@
       "graphic": [
        {
         "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
         "who": "girlfriend",
-        "x": 0.3,
-        "pose": "plead",
-        "mood": "cry"
+        "x": 0.8,
+        "pose": "scream",
+        "mood": "scared"
        }
       ],
-      "on": "I start",
-      "bg": "toon_zccry",
+      "on": "She is",
+      "bg": "toon_zqnever",
       "insert": "plano",
-      "nudge": false,
-      "marks": [
-       "waited"
-      ]
+      "nudge": false
      }
     ]
    },
-   "speaker": "girlfriend",
-   "seen": {
-    "box": "ring_box",
-    "door": "ring_porch"
-   }
+   "figurative": [
+    "touching"
+   ]
   },
   {
    "id": "s9",
-   "narration": "He looks confused. Babe, we moved in in March.",
+   "narration": "So you put a pool on the roof. With a bar in it. And a hot tub. Your bathtub is now a superyacht.",
    "framing": true,
    "pace": "fast",
    "hard_cut": true,
    "visual": {
     "kind": "info",
-    "bg": "toon_zcmarch",
+    "bg": "toon_zqpool",
     "transition": "cut",
     "beats": [
      {
@@ -574,71 +699,23 @@
         "type": "mascot",
         "who": "earl",
         "x": 0.5,
-        "pose": "shrug",
-        "mood": "confused"
-       },
-       {
-        "type": "mascot",
-        "who": "girlfriend",
-        "x": 0.3,
         "pose": "stand",
         "mood": "neutral"
-       }
-      ],
-      "on": "He looks",
-      "bg": "toon_zcmarch",
-      "insert": "plano",
-      "nudge": false,
-      "marks": [
-       "Babe"
-      ]
-     }
-    ]
-   },
-   "speaker": "girlfriend",
-   "says": [
-    {
-     "who": "main",
-     "text": "Babe, we moved in in March."
-    }
-   ]
-  },
-  {
-   "id": "s10",
-   "narration": "He reaches for my hand. I give him the left one. And he puts two screws in it.",
-   "framing": true,
-   "pace": "fast",
-   "hard_cut": true,
-   "visual": {
-    "kind": "info",
-    "bg": "toon_zchand",
-    "transition": "cut",
-    "beats": [
-     {
-      "head": "",
-      "hi": "",
-      "graphic": [
-       {
-        "type": "mascot",
-        "who": "earl",
-        "x": 0.5,
-        "pose": "give",
-        "mood": "neutral"
        },
        {
         "type": "mascot",
         "who": "girlfriend",
-        "x": 0.3,
-        "pose": "give",
-        "mood": "love"
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
        }
       ],
-      "on": "He reaches",
-      "bg": "toon_zchand",
+      "on": "So you",
+      "bg": "toon_zqpool",
       "insert": "plano",
       "nudge": false,
       "marks": [
-       "left"
+       "pool"
       ]
      },
      {
@@ -655,57 +732,19 @@
        {
         "type": "mascot",
         "who": "girlfriend",
-        "x": 0.3,
-        "pose": "stand",
+        "x": 0.8,
+        "pose": "talk",
         "mood": "neutral"
        }
       ],
-      "on": "And he",
-      "bg": "toon_zcscrews",
+      "on": "With a",
+      "bg": "toon_zqbar",
       "insert": "plano",
       "nudge": false,
       "marks": [
-       "screws"
-      ],
-      "snd": [
-       [
-        "clink",
-        1.0,
-        0.7
-       ]
+       "bar",
+       "hot"
       ]
-     }
-    ]
-   },
-   "speaker": "girlfriend"
-  },
-  {
-   "id": "s11",
-   "narration": "I look at the box. And yes. It says ring.",
-   "framing": true,
-   "pace": "fast",
-   "hard_cut": true,
-   "visual": {
-    "kind": "info",
-    "bg": "toon_zclook",
-    "transition": "cut",
-    "beats": [
-     {
-      "head": "",
-      "hi": "",
-      "graphic": [
-       {
-        "type": "mascot",
-        "who": "girlfriend",
-        "x": 0.3,
-        "pose": "stand",
-        "mood": "shock"
-       }
-      ],
-      "on": "I look",
-      "bg": "toon_zclook",
-      "insert": "plano",
-      "nudge": false
      },
      {
       "head": "",
@@ -721,35 +760,31 @@
        {
         "type": "mascot",
         "who": "girlfriend",
-        "x": 0.3,
-        "pose": "stand",
+        "x": 0.8,
+        "pose": "talk",
         "mood": "neutral"
        }
       ],
-      "on": "And yes",
-      "bg": "toon_zcbox",
+      "on": "Your",
+      "bg": "toon_zqsuper",
       "insert": "plano",
       "nudge": false,
       "marks": [
-       "ring"
+       "superyacht"
       ]
      }
     ]
-   },
-   "speaker": "girlfriend",
-   "seen": {
-    "box": "ring_box"
    }
   },
   {
-   "id": "s12",
-   "narration": "Ten minutes later, my mom calls. And the first video our new camera ever records is this. How many carats?!",
+   "id": "s10",
+   "narration": "She looks around and says, I also want a jet ski. You hand her the bathroom sink. Your turn, babe.",
    "framing": true,
    "pace": "fast",
    "hard_cut": true,
    "visual": {
     "kind": "info",
-    "bg": "toon_zcrec",
+    "bg": "toon_zqjet",
     "transition": "cut",
     "beats": [
      {
@@ -766,17 +801,17 @@
        {
         "type": "mascot",
         "who": "girlfriend",
-        "x": 0.3,
-        "pose": "phone",
+        "x": 0.8,
+        "pose": "talk",
         "mood": "neutral"
        }
       ],
-      "on": "Ten",
-      "bg": "toon_zcrec",
+      "on": "She looks",
+      "bg": "toon_zqjet",
       "insert": "plano",
       "nudge": false,
       "marks": [
-       "first"
+       "jet"
       ]
      },
      {
@@ -787,75 +822,37 @@
         "type": "mascot",
         "who": "earl",
         "x": 0.5,
-        "pose": "stand",
-        "mood": "neutral"
-       },
-       {
-        "type": "mascot",
-        "who": "mom",
-        "x": 0.8,
-        "pose": "scream",
-        "mood": "happy"
-       }
-      ],
-      "on": "How",
-      "bg": "toon_zcscream",
-      "insert": "plano",
-      "nudge": false,
-      "hit": true
-     }
-    ]
-   },
-   "speaker": "girlfriend",
-   "says": [
-    {
-     "who": "mom",
-     "text": "How many carats?!"
-    }
-   ]
-  },
-  {
-   "id": "s13",
-   "narration": "And me, in my little white dress. Mom. It's a ^fucking doorbell.",
-   "framing": true,
-   "pace": "fast",
-   "hard_cut": true,
-   "visual": {
-    "kind": "info",
-    "bg": "toon_zcend",
-    "transition": "cut",
-    "beats": [
-     {
-      "head": "",
-      "hi": "",
-      "graphic": [
-       {
-        "type": "mascot",
-        "who": "earl",
-        "x": 0.5,
-        "pose": "thumbs_up",
-        "mood": "neutral"
+        "pose": "give",
+        "mood": "smug"
        },
        {
         "type": "mascot",
         "who": "girlfriend",
-        "x": 0.3,
-        "pose": "phone",
-        "mood": "sad"
+        "x": 0.8,
+        "pose": "stand",
+        "mood": "neutral"
        }
       ],
-      "on": "And me",
-      "bg": "toon_zcend",
+      "on": "You hand",
+      "bg": "toon_zqgift",
       "insert": "plano",
       "nudge": false,
       "marks": [
-       "Mom",
-       "It's"
+       "Your"
       ]
      }
     ]
    },
-   "speaker": "girlfriend"
+   "says": [
+    {
+     "who": "girlfriend",
+     "text": "I also want a jet ski."
+    }
+   ],
+   "seen": {
+    "jet ski": "gift_sink",
+    "sink": "gift_sink"
+   }
   }
  ],
  "characters": [],
@@ -864,6 +861,6 @@
  "written_by": "claude",
  "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal",
  "end_hold": 1.0,
- "experiment": "réplica del vídeo del anillo que era un timbre (Luis, 30-12)",
- "comment_hook": "¿Cuántos quilates? Etiqueta a quien ya habría llamado a su madre"
+ "experiment": "réplica del vídeo de la bañera que acaba en superyate (Luis, 29-12)",
+ "comment_hook": "La bañera sigue arriba del todo del superyate; ¿construirá ella la moto de agua con el lavabo?"
 }

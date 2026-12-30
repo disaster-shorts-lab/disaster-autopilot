@@ -57,5 +57,5 @@ T(11,"I look at the box. And yes. It says ring.",[B("I look","zclook",[g(mood="s
 T(12,"Ten minutes later, my mom calls. And the first video our new camera ever records is this. How many carats?!",[B("Ten","zcrec",[M(),g(pose="phone")],marks=["first"]),B("How","zcscream",[M(),M("mom",0.8,pose="scream",mood="happy")],hit=True)],says=[{"who":"mom","text":"How many carats?!"}]),
 T(13,"And me, in my little white dress. Mom. It's a ^fucking doorbell.",[B("And me","zcend",[M(pose="thumbs_up"),g(pose="phone",mood="sad")],marks=["Mom","It's"])]),
 ]
-EP("2026-12-31-got-the-ring-01-en","What If He Told Your Dad He Got The Ring?",sc,exp={"cast":"crowd"},
+EP("2027-01-03-got-the-ring-01-en","What If He Told Your Dad He Got The Ring?",sc,exp={"cast":"crowd"},
    experiment="réplica del vídeo del anillo que era un timbre (Luis, 30-12)",comment_hook="¿Cuántos quilates? Etiqueta a quien ya habría llamado a su madre")

@@ -104,5 +104,5 @@ S(10,"A hundred candles. And you have no breath left. But you do have a whole ta
 S(11,"The candles are out. So is the whole town. Then a waitress walks by. Hi! Is it anybody's birthday? ...Yeah.",[
   B("The candles","mcout",[M(pose="shrug",mood="scared")],marks=["town"]),B("Then a","mcask",c2("cashier",pose="give"),marks=["Yeah"])],says=[{"who":"cashier","text":"Hi! Is it anybody's birthday?"}]),
 ]
-EP("2026-12-31-free-birthday-cake-01-en","What If Every Free Birthday Cake Made You A Year Older?",sc,exp={"cast":"crowd"},
+EP("2027-01-02-free-birthday-cake-01-en","What If Every Free Birthday Cake Made You A Year Older?",sc,exp={"cast":"crowd"},
    experiment="réplica del vídeo de la tarta gratis de cumpleaños (Luis, 30-12)",comment_hook="¿Cuántos cumpleaños falsos has celebrado por la tarta gratis?")

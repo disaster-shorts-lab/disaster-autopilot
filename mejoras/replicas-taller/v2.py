@@ -199,6 +199,6 @@ for s in sc:
     for b in s["visual"]["beats"]: b.pop("crowd",None)
 sc[-1].pop("pause_before")
 for i,x in enumerate(sc): x["id"]="s%d"%(i+1)
-EP("2026-12-31-goose-lawyer-01-en","What If You Got So Cooked You Became A Goose's Lawyer?",sc,
+EP("2027-01-01-goose-lawyer-01-en","What If You Got So Cooked You Became A Goose's Lawyer?",sc,
    exp={"cast":"secondary"},experiment="réplica del vídeo del juicio de la oca (Luis, 29-12): fumado, acaba de abogado de una oca",
    comment_hook="«Bad energy» como objeción; el testigo es una barra de pan y el cliente se lo come; ¿encontró el baño?")

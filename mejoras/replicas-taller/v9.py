@@ -63,5 +63,5 @@ S(12,"You chase the horizon all night, across the whole ocean, and you crash on 
 S(13,"The meter says four thousand eight hundred dollars. The driver gets out, turns green, and throws up all over his own ^fucking taxi.",[B("The meter","zebill",snd=[["ding",0.7,0.5]]),B("The driver","zespew",[M(),b(pose="bow",mood="disgust")],marks=["throws"],snd=[["splash",1.6,0.6]])],figurative=["throws"]),
 S(14,"Congratulations. He owes you two hundred bucks.",[B("Congrat","zeowes",[M(pose="cheer"),b(pose="give",mood="sad")],marks=["owes"])]),
 ]
-EP("2026-12-31-taxi-horizon-01-en","What If You Got In A Taxi So Drunk You Had To Follow The Horizon?",sc,exp={"cast":"crowd"},
+EP("2027-01-04-taxi-horizon-01-en","What If You Chased The Horizon In A Taxi?",sc,exp={"cast":"crowd"},
    experiment="réplica del vídeo del taxi y el horizonte (Luis, 30-12)",comment_hook="¿Lo más lejos que has acabado una noche?")

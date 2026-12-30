@@ -1,6 +1,6 @@
 {
- "episode_id": "2026-12-31-free-birthday-cake-01-en",
- "title": "What If Every Free Birthday Cake Made You A Year Older?",
+ "episode_id": "2027-01-04-dad-real-quick-01-en",
+ "title": "What If Your Dad Borrowed Your Phone Real Quick?",
  "style": "infographic",
  "part": 1,
  "parts": 1,
@@ -37,107 +37,63 @@
  "scenes": [
   {
    "id": "s1",
-   "narration": "You tell the waitress it's your birthday. It's not. You just want the free cake.",
+   "narration": "Your dad wants your phone. He says, just real quick, and you're so cooked on zaza.",
    "framing": true,
    "pace": "fast",
    "hard_cut": true,
    "visual": {
     "kind": "info",
-    "bg": "toon_mclie",
+    "bg": "toon_zbask",
     "transition": "cut",
     "beats": [
      {
-      "head": "IT'S NOT YOUR BIRTHDAY",
-      "hi": "FREE CAKE",
+      "head": "87 TABS OPEN",
+      "hi": "DAD WANTS YOUR PHONE",
       "graphic": [
        {
         "type": "mascot",
         "who": "earl",
         "x": 0.5,
         "pose": "stand",
-        "mood": "neutral"
+        "mood": "neutral",
+        "state": "stoned"
        },
        {
         "type": "mascot",
-        "who": "cashier",
+        "who": "dad",
         "x": 0.8,
-        "pose": "stand",
+        "pose": "give",
         "mood": "neutral"
        }
       ],
-      "on": "You tell",
-      "bg": "toon_mclie",
+      "on": "Your dad",
+      "bg": "toon_zbask",
       "insert": "plano",
       "nudge": false,
       "marks": [
-       "not"
+       "and"
       ]
      }
     ]
-   }
+   },
+   "says": [
+    {
+     "who": "dad",
+     "text": "just real quick,"
+    }
+   ]
   },
   {
    "id": "s2",
-   "narration": "The whole restaurant sings. The song ends. And you turn a year older. Wait. So technically, you didn't lie. ^Fucking genius.",
+   "narration": "Nobody borrows a phone real quick. He knows something.",
    "framing": true,
    "pace": "fast",
    "hard_cut": true,
    "visual": {
     "kind": "info",
-    "bg": "toon_mcsing",
+    "bg": "toon_zbknow",
     "transition": "cut",
     "beats": [
-     {
-      "head": "",
-      "hi": "",
-      "graphic": [
-       {
-        "type": "mascot",
-        "who": "earl",
-        "x": 0.5,
-        "pose": "stand",
-        "mood": "neutral"
-       },
-       {
-        "type": "mascot",
-        "who": "cashier",
-        "x": 0.8,
-        "pose": "cheer",
-        "mood": "neutral"
-       }
-      ],
-      "on": "The whole",
-      "bg": "toon_mcsing",
-      "insert": "plano",
-      "nudge": false,
-      "snd": [
-       [
-        "cheer",
-        0.2,
-        0.4
-       ]
-      ]
-     },
-     {
-      "head": "",
-      "hi": "",
-      "graphic": [
-       {
-        "type": "mascot",
-        "who": "earl",
-        "x": 0.5,
-        "pose": "stand",
-        "mood": "neutral"
-       }
-      ],
-      "on": "The song",
-      "bg": "toon_mcolder",
-      "insert": "plano",
-      "nudge": false,
-      "marks": [
-       "older"
-      ]
-     },
      {
       "head": "",
       "hi": "",
@@ -147,15 +103,16 @@
         "who": "earl",
         "x": 0.5,
         "pose": "think",
-        "mood": "neutral"
+        "mood": "scared",
+        "state": "stoned"
        }
       ],
-      "on": "Wait",
-      "bg": "toon_mcgenius",
+      "on": "Nobody",
+      "bg": "toon_zbknow",
       "insert": "plano",
       "nudge": false,
       "marks": [
-       "Fucking"
+       "knows"
       ]
      }
     ]
@@ -163,13 +120,13 @@
   },
   {
    "id": "s3",
-   "narration": "So you go next door. Another cake. Another year. That's a fair price. Your ex took five years, and there was no ^damn cake.",
+   "narration": "You have eighty-seven tabs open, and you don't remember any of them. So you do the normal thing. You scream, fire!",
    "framing": true,
    "pace": "fast",
    "hard_cut": true,
    "visual": {
     "kind": "info",
-    "bg": "toon_mcnext",
+    "bg": "toon_zbtabs",
     "transition": "cut",
     "beats": [
      {
@@ -181,22 +138,16 @@
         "who": "earl",
         "x": 0.5,
         "pose": "stand",
-        "mood": "neutral"
-       },
-       {
-        "type": "mascot",
-        "who": "cashier",
-        "x": 0.8,
-        "pose": "stand",
-        "mood": "neutral"
+        "mood": "neutral",
+        "state": "stoned"
        }
       ],
-      "on": "So you",
-      "bg": "toon_mcnext",
+      "on": "You have",
+      "bg": "toon_zbtabs",
       "insert": "plano",
       "nudge": false,
       "marks": [
-       "cake"
+       "remember"
       ]
      },
      {
@@ -207,109 +158,38 @@
         "type": "mascot",
         "who": "earl",
         "x": 0.5,
-        "pose": "shrug",
-        "mood": "sad"
+        "pose": "scream",
+        "mood": "shock",
+        "state": "stoned"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "x": 0.8,
+        "pose": "stand",
+        "mood": "neutral"
        }
       ],
-      "on": "Your ex",
-      "bg": "toon_mcex",
+      "on": "So you",
+      "bg": "toon_zbfire",
       "insert": "plano",
-      "nudge": false
+      "nudge": false,
+      "marks": [
+       "scream"
+      ]
      }
     ]
    }
   },
   {
    "id": "s4",
-   "narration": "By three o'clock, you're sixty-five. So you call your boss and retire. He says, you're twenty-nine! Not since lunch.",
+   "narration": "Your mom runs out with the TV. She doesn't even ask about you. Your dad doesn't move. His hand is still out.",
    "framing": true,
    "pace": "fast",
    "hard_cut": true,
    "visual": {
     "kind": "info",
-    "bg": "toon_mcretire",
-    "transition": "cut",
-    "beats": [
-     {
-      "head": "",
-      "hi": "",
-      "graphic": [
-       {
-        "type": "mascot",
-        "who": "earl",
-        "x": 0.5,
-        "pose": "phone",
-        "mood": "neutral"
-       }
-      ],
-      "on": "By three",
-      "bg": "toon_mcretire",
-      "insert": "plano",
-      "nudge": false,
-      "marks": [
-       "boss"
-      ]
-     },
-     {
-      "head": "",
-      "hi": "",
-      "graphic": [
-       {
-        "type": "mascot",
-        "who": "earl",
-        "x": 0.5,
-        "pose": "stand",
-        "mood": "neutral"
-       },
-       {
-        "type": "mascot",
-        "who": "boss",
-        "x": 0.8,
-        "pose": "phone",
-        "mood": "neutral"
-       }
-      ],
-      "on": "He says",
-      "bg": "toon_mcboss",
-      "insert": "plano",
-      "nudge": false
-     },
-     {
-      "head": "",
-      "hi": "",
-      "graphic": [
-       {
-        "type": "mascot",
-        "who": "earl",
-        "x": 0.5,
-        "pose": "phone",
-        "mood": "neutral"
-       }
-      ],
-      "on": "Not since",
-      "bg": "toon_mclunch",
-      "insert": "plano",
-      "nudge": false,
-      "hit": true
-     }
-    ]
-   },
-   "says": [
-    {
-     "who": "boss",
-     "text": "you're twenty-nine!"
-    }
-   ]
-  },
-  {
-   "id": "s5",
-   "narration": "At dinner, the waiter checks your ID and asks for your grandson.",
-   "framing": true,
-   "pace": "fast",
-   "hard_cut": true,
-   "visual": {
-    "kind": "info",
-    "bg": "toon_mcid",
+    "bg": "toon_zbmom",
     "transition": "cut",
     "beats": [
      {
@@ -321,66 +201,23 @@
         "who": "earl",
         "x": 0.5,
         "pose": "stand",
-        "mood": "neutral"
-       },
-       {
-        "type": "mascot",
-        "who": "cashier",
-        "x": 0.8,
-        "pose": "stand",
-        "mood": "neutral"
-       }
-      ],
-      "on": "At dinner",
-      "bg": "toon_mcid",
-      "insert": "plano",
-      "nudge": false,
-      "marks": [
-       "grandson"
-      ]
-     }
-    ]
-   },
-   "figurative": [
-    "asks"
-   ]
-  },
-  {
-   "id": "s6",
-   "narration": "So you go to your mom's house. You're older than your mom now. So you ground her.",
-   "framing": true,
-   "pace": "fast",
-   "hard_cut": true,
-   "visual": {
-    "kind": "info",
-    "bg": "toon_mcmom",
-    "transition": "cut",
-    "beats": [
-     {
-      "head": "",
-      "hi": "",
-      "graphic": [
-       {
-        "type": "mascot",
-        "who": "earl",
-        "x": 0.5,
-        "pose": "stand",
-        "mood": "neutral"
+        "mood": "neutral",
+        "state": "stoned"
        },
        {
         "type": "mascot",
         "who": "mom",
         "x": 0.8,
-        "pose": "recoil",
-        "mood": "neutral"
+        "pose": "run",
+        "mood": "scared"
        }
       ],
-      "on": "So you",
-      "bg": "toon_mcmom",
+      "on": "Your mom",
+      "bg": "toon_zbmom",
       "insert": "plano",
       "nudge": false,
       "marks": [
-       "older"
+       "even"
       ]
      },
      {
@@ -392,34 +229,116 @@
         "who": "earl",
         "x": 0.5,
         "pose": "stand",
-        "mood": "neutral"
+        "mood": "neutral",
+        "state": "stoned"
        },
        {
         "type": "mascot",
-        "who": "mom",
+        "who": "dad",
         "x": 0.8,
-        "pose": "stand",
-        "mood": "angry"
+        "pose": "give",
+        "mood": "neutral"
        }
       ],
-      "on": "So you ground",
-      "bg": "toon_mcground",
+      "on": "Your dad doesn't",
+      "bg": "toon_zbstill",
       "insert": "plano",
       "nudge": false,
+      "marks": [
+       "hand"
+      ],
       "hit": true
      }
     ]
    }
   },
   {
-   "id": "s7",
-   "narration": "She sings anyway, and you turn ninety-nine. You die for a minute.",
+   "id": "s5",
+   "narration": "So you faint. Nobody catches you. You stay down there. It's kind of nice. His hand is still out.",
    "framing": true,
    "pace": "fast",
    "hard_cut": true,
    "visual": {
     "kind": "info",
-    "bg": "toon_mcmomsing",
+    "bg": "toon_zbfaint",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "fall",
+        "mood": "neutral",
+        "state": "stoned"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "x": 0.8,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So you",
+      "bg": "toon_zbfaint",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Nobody"
+      ],
+      "snd": [
+       [
+        "thud",
+        1.1,
+        0.7
+       ]
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "lie",
+        "mood": "happy",
+        "state": "stoned"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "x": 0.8,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You stay",
+      "bg": "toon_zbnice",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "nice",
+       "hand"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "Fine. You hand it over. It wants your face. So you make a different face. Still locked. You've never been so ^damn proud.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zbface",
     "transition": "cut",
     "beats": [
      {
@@ -431,22 +350,24 @@
         "who": "earl",
         "x": 0.5,
         "pose": "stand",
-        "mood": "neutral"
+        "mood": "neutral",
+        "state": "stoned"
        },
        {
         "type": "mascot",
-        "who": "mom",
+        "who": "dad",
         "x": 0.8,
-        "pose": "clap",
-        "mood": "angry"
+        "pose": "stand",
+        "mood": "neutral"
        }
       ],
-      "on": "She sings",
-      "bg": "toon_mcmomsing",
+      "on": "Fine",
+      "bg": "toon_zbface",
       "insert": "plano",
       "nudge": false,
       "marks": [
-       "ninety-nine"
+       "face",
+       "different"
       ]
      },
      {
@@ -458,25 +379,129 @@
         "who": "earl",
         "x": 0.5,
         "pose": "stand",
-        "mood": "neutral"
+        "mood": "neutral",
+        "state": "stoned"
+       }
+      ],
+      "on": "Still",
+      "bg": "toon_zblock",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "flex",
+        "mood": "smug",
+        "state": "stoned"
        },
        {
         "type": "mascot",
-        "who": "mom",
+        "who": "dad",
         "x": 0.8,
-        "pose": "cover",
-        "mood": "shock"
+        "pose": "stand",
+        "mood": "neutral"
        }
       ],
-      "on": "You die",
-      "bg": "toon_mcdie",
+      "on": "You've",
+      "bg": "toon_zbproud",
+      "insert": "plano",
+      "nudge": false
+     }
+    ]
+   },
+   "figurative": [
+    "hand it over"
+   ]
+  },
+  {
+   "id": "s7",
+   "narration": "Eleven seconds. Your face starts to shake. Then you sneeze. Unlocked.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zbshake",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "shiver",
+        "mood": "scared",
+        "state": "stoned"
+       }
+      ],
+      "on": "Eleven",
+      "bg": "toon_zbshake",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "shake"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "bow",
+        "mood": "neutral",
+        "state": "stoned"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "x": 0.8,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Then you",
+      "bg": "toon_zbsneeze",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "sneeze"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral",
+        "state": "stoned"
+       }
+      ],
+      "on": "Unlocked",
+      "bg": "toon_zbopen",
       "insert": "plano",
       "nudge": false,
       "hit": true,
       "snd": [
        [
-        "thud",
-        0.5,
+        "ding",
+        0.12,
         0.7
        ]
       ]
@@ -486,13 +511,13 @@
   },
   {
    "id": "s8",
-   "narration": "The doctor gives you an oxygen tank and one more birthday. That's one ^fucking song.",
+   "narration": "He opens the browser. The first tab says, how to act normal. He types one letter. W. For weather. You can breathe again.",
    "framing": true,
    "pace": "fast",
    "hard_cut": true,
    "visual": {
     "kind": "info",
-    "bg": "toon_mcdoc",
+    "bg": "toon_zbfirst",
     "transition": "cut",
     "beats": [
      {
@@ -504,68 +529,16 @@
         "who": "earl",
         "x": 0.5,
         "pose": "stand",
-        "mood": "neutral"
-       },
-       {
-        "type": "mascot",
-        "who": "doctor",
-        "x": 0.8,
-        "pose": "stand",
-        "mood": "neutral"
+        "mood": "neutral",
+        "state": "stoned"
        }
       ],
-      "on": "The doctor",
-      "bg": "toon_mcdoc",
+      "on": "He opens",
+      "bg": "toon_zbfirst",
       "insert": "plano",
       "nudge": false,
       "marks": [
-       "one"
-      ],
-      "shows": "doctor"
-     }
-    ]
-   }
-  },
-  {
-   "id": "s9",
-   "narration": "So the whole town comes to sing it. Happy birthday, dear... Nobody knows your name.",
-   "framing": true,
-   "pace": "fast",
-   "hard_cut": true,
-   "visual": {
-    "kind": "info",
-    "bg": "toon_mctown",
-    "transition": "cut",
-    "beats": [
-     {
-      "head": "",
-      "hi": "",
-      "graphic": [
-       {
-        "type": "mascot",
-        "who": "earl",
-        "x": 0.5,
-        "pose": "stand",
-        "mood": "neutral"
-       },
-       {
-        "type": "mascot",
-        "who": "mom",
-        "x": 0.8,
-        "pose": "cheer",
-        "mood": "neutral"
-       }
-      ],
-      "on": "So the",
-      "bg": "toon_mctown",
-      "insert": "plano",
-      "nudge": false,
-      "snd": [
-       [
-        "cheer",
-        0.2,
-        0.5
-       ]
+       "first"
       ]
      },
      {
@@ -577,28 +550,114 @@
         "who": "earl",
         "x": 0.5,
         "pose": "stand",
-        "mood": "neutral"
-       },
-       {
-        "type": "mascot",
-        "who": "doctor",
-        "x": 0.8,
-        "pose": "shrug",
-        "mood": "neutral"
+        "mood": "neutral",
+        "state": "stoned"
        }
       ],
-      "on": "Happy",
-      "bg": "toon_mcname",
+      "on": "He types",
+      "bg": "toon_zbtype",
       "insert": "plano",
       "nudge": false,
       "marks": [
-       "Nobody"
+       "W"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stretch",
+        "mood": "happy",
+        "state": "stoned"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "x": 0.8,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You can",
+      "bg": "toon_zbbreathe",
+      "insert": "plano",
+      "nudge": false
+     }
+    ]
+   },
+   "figurative": [
+    "opens the browser"
+   ]
+  },
+  {
+   "id": "s9",
+   "narration": "Then your phone finishes it for him. Why is my dad so weird. He reads it. Twice. Then he looks at you for a very long time.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zbweird",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral",
+        "state": "stoned"
+       }
+      ],
+      "on": "Then your",
+      "bg": "toon_zbweird",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Why"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "cover",
+        "mood": "scared",
+        "state": "stoned"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "x": 0.8,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "He reads",
+      "bg": "toon_zbreads",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "looks",
+       "long"
       ],
       "snd": [
        [
         "crickets",
         1.6,
-        0.5
+        0.6
        ]
       ]
      }
@@ -607,13 +666,13 @@
   },
   {
    "id": "s10",
-   "narration": "A hundred candles. And you have no breath left. But you do have a whole tank of oxygen. Boom.",
+   "narration": "And he takes out his own phone. It was in his pocket the whole ^fucking time. He types one letter. Why is my son...",
    "framing": true,
    "pace": "fast",
    "hard_cut": true,
    "visual": {
     "kind": "info",
-    "bg": "toon_mccandles",
+    "bg": "toon_zbown",
     "transition": "cut",
     "beats": [
      {
@@ -624,16 +683,24 @@
         "type": "mascot",
         "who": "earl",
         "x": 0.5,
-        "pose": "recoil",
+        "pose": "stand",
+        "mood": "neutral",
+        "state": "stoned"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "x": 0.8,
+        "pose": "phone",
         "mood": "neutral"
        }
       ],
-      "on": "A hundred",
-      "bg": "toon_mccandles",
+      "on": "And he",
+      "bg": "toon_zbown",
       "insert": "plano",
       "nudge": false,
       "marks": [
-       "breath"
+       "It"
       ]
      },
      {
@@ -645,121 +712,20 @@
         "who": "earl",
         "x": 0.5,
         "pose": "stand",
-        "mood": "neutral"
-       },
-       {
-        "type": "mascot",
-        "who": "mom",
-        "x": 0.8,
-        "pose": "panic",
-        "mood": "scared"
+        "mood": "neutral",
+        "state": "stoned"
        }
       ],
-      "on": "But you",
-      "bg": "toon_mctank",
+      "on": "He types",
+      "bg": "toon_zbson",
       "insert": "plano",
       "nudge": false,
       "marks": [
-       "oxygen"
-      ]
-     },
-     {
-      "head": "",
-      "hi": "",
-      "graphic": [
-       {
-        "type": "mascot",
-        "who": "earl",
-        "x": 0.5,
-        "pose": "recoil",
-        "mood": "shock"
-       }
-      ],
-      "on": "Boom",
-      "bg": "toon_mcboom",
-      "insert": "plano",
-      "nudge": false,
-      "hit": true,
-      "snd": [
-       [
-        "collapse",
-        0.02,
-        0.8
-       ]
+       "Why"
       ]
      }
     ]
-   },
-   "seen": {
-    "candles": "hundred_cake"
    }
-  },
-  {
-   "id": "s11",
-   "narration": "The candles are out. So is the whole town. Then a waitress walks by. Hi! Is it anybody's birthday? ...Yeah.",
-   "framing": true,
-   "pace": "fast",
-   "hard_cut": true,
-   "visual": {
-    "kind": "info",
-    "bg": "toon_mcout",
-    "transition": "cut",
-    "beats": [
-     {
-      "head": "",
-      "hi": "",
-      "graphic": [
-       {
-        "type": "mascot",
-        "who": "earl",
-        "x": 0.5,
-        "pose": "shrug",
-        "mood": "scared"
-       }
-      ],
-      "on": "The candles",
-      "bg": "toon_mcout",
-      "insert": "plano",
-      "nudge": false,
-      "marks": [
-       "town"
-      ]
-     },
-     {
-      "head": "",
-      "hi": "",
-      "graphic": [
-       {
-        "type": "mascot",
-        "who": "earl",
-        "x": 0.5,
-        "pose": "stand",
-        "mood": "neutral"
-       },
-       {
-        "type": "mascot",
-        "who": "cashier",
-        "x": 0.8,
-        "pose": "give",
-        "mood": "neutral"
-       }
-      ],
-      "on": "Then a",
-      "bg": "toon_mcask",
-      "insert": "plano",
-      "nudge": false,
-      "marks": [
-       "Yeah"
-      ]
-     }
-    ]
-   },
-   "says": [
-    {
-     "who": "cashier",
-     "text": "Hi! Is it anybody's birthday?"
-    }
-   ]
   }
  ],
  "characters": [],
@@ -768,6 +734,6 @@
  "written_by": "claude",
  "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal",
  "end_hold": 1.0,
- "experiment": "réplica del vídeo de la tarta gratis de cumpleaños (Luis, 30-12)",
- "comment_hook": "¿Cuántos cumpleaños falsos has celebrado por la tarta gratis?"
+ "experiment": "réplica del vídeo del padre que pide el móvil (Luis, 30-12)",
+ "comment_hook": "¿Cuál es la primera pestaña que vería tu padre?"
 }

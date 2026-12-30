@@ -57,5 +57,5 @@ S(12,"In your mugshot, he's right behind you.",[B("In your","zfmug",[M(mood="sad
 S(13,"Your cell has one tiny light bulb. And all night, he sits next to you, in the exact same ^fucking pose.",[B("Your cell","zfcell",[M()]),B("And all","zfpose",[M(pose="sit")],marks=["exact"])]),
 S(14,"Congratulations. He's not following you anymore. Now he lives with you.",[B("Congrat","zfmates",[M(pose="wave",mood="happy")],marks=["He's","Now"])]),
 ]
-EP("2026-12-31-guy-following-01-en","What If Some Guy Followed You Home Every Single Night?",sc,exp={"cast":"solo"},
+EP("2027-01-03-guy-following-01-en","What If Some Guy Followed You Home Every Single Night?",sc,exp={"cast":"solo"},
    experiment="réplica del vídeo de la sombra (Luis, 30-12)",comment_hook="¿En qué segundo te diste cuenta de quién era?")

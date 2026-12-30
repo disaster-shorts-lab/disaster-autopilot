@@ -66,5 +66,5 @@ S(9,"And he takes out his own phone. It was in his pocket the whole ^fucking tim
   B("And he","zbown",c2(pose="phone"),marks=["It"]),B("He types","zbson",[M(**ST)],marks=["Why"])]),
 ]
 for i,x in enumerate(sc): x["id"]="s%d"%(i+1)
-EP("2026-12-31-dad-real-quick-01-en","What If Your Dad Borrowed Your Phone And You Had 87 Tabs Open?",sc,exp={"cast":"crowd"},
+EP("2027-01-04-dad-real-quick-01-en","What If Your Dad Borrowed Your Phone Real Quick?",sc,exp={"cast":"crowd"},
    experiment="réplica del vídeo del padre que pide el móvil (Luis, 30-12)",comment_hook="¿Cuál es la primera pestaña que vería tu padre?")

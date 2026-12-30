@@ -76,5 +76,5 @@ S(13,"Relax, I got us a driver. A black car pulls up. Both packages secured. Gar
 S(14,"You finally get home. Nobody followed you. Then your phone lights up. How was your visit today?",[B("You finally","zdhome",[M(pose="stretch"),G(pose="cheer")],marks=["Nobody"]),B("Then","zdphone",marks=["How"],snd=[["ding",0.9,0.7]])]),
 S(15,"Bro. You brought them to the ^fucking house.",[B("Bro","zdend",[M(pose="write",mood="scared"),G(pose="point",mood="angry")],marks=["brought"])],says=[{"who":"secondary","text":"Bro. You brought them to the ^fucking house."}]),
 ]
-EP("2026-12-31-mall-paranoia-01-en","What If You And Gary Thought The Mall Was Following You?",sc,exp={"cast":"secondary"},
+EP("2027-01-04-mall-paranoia-01-en","What If You And Gary Thought The Mall Was Following You?",sc,exp={"cast":"secondary"},
    experiment="réplica del vídeo de la paranoia en el centro comercial (Luis, 30-12)",comment_hook="Etiqueta al amigo que elegiría ir de princesa")

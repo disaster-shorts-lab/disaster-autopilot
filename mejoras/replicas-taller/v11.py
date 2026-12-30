@@ -84,5 +84,5 @@ S(14,"And it comes with a house. It has a gate. It has a gym. There's a guy just
 S(15,"Then the lights go out. There's a big guy on the top bunk. What are you in for?",[B("Then","zgbunk",[M(mood="scared")],marks=["big"]),B("What","zgfor",[M(),M("dad",0.8,pose="point",mood="angry")],hit=True)],says=[{"who":"dad","text":"What are you in for?"}]),
 S(16,"You think about it. You think really hard. Is it... B?",[B("You think","zgfinal",[M(pose="think",mood="confused")],marks=["really","Is"])]),
 ]
-EP("2026-12-31-cop-game-show-01-en","What If You Were So High You Thought The Cop Was A Game Show Host?",sc,exp={"cast":"secondary","ending":"question"},
+EP("2027-01-02-cop-game-show-01-en","What If You Were So Cooked You Thought A Cop Was A Game Show Host?",sc,exp={"cast":"secondary","ending":"question"},
    experiment="réplica del vídeo del policía y el concurso (Luis, 30-12)",comment_hook="¿A, B o C? Todo el mundo va a contestar B")
