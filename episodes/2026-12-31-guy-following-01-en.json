@@ -1,0 +1,851 @@
+{
+ "episode_id": "2026-12-31-guy-following-01-en",
+ "title": "What If Some Guy Followed You Home Every Single Night?",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "comedy",
+ "tune": "golpe",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "karaoke",
+ "auto_gags": false,
+ "auto_hour": false,
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "twist",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "comedy",
+  "topic": "us_satire",
+  "title": "what_if",
+  "cast": "solo",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "You're drunk, and some guy is following you home. He has no face. And he walks exactly like you.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zfhome",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "SOME GUY",
+      "hi": "IS FOLLOWING YOU",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "recoil",
+        "mood": "scared",
+        "state": "drunk"
+       }
+      ],
+      "on": "You're",
+      "bg": "toon_zfhome",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "home",
+       "no"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "sneak",
+        "mood": "confused"
+       }
+      ],
+      "on": "And he",
+      "bg": "toon_zfwalks",
+      "insert": "plano",
+      "nudge": false
+     }
+    ]
+   },
+   "seen": {
+    "shadow": "actor",
+    "guy": "actor"
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "So you run. He runs too. Same ^fucking speed. You stop. He stops.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zfrun",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "run",
+        "mood": "scared"
+       }
+      ],
+      "on": "So you",
+      "bg": "toon_zfrun",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "runs",
+       "speed"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ],
+      "on": "You stop",
+      "bg": "toon_zfstop",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "stops"
+      ],
+      "hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "You jump into a hedge. He jumps right next to you. This guy is a professional.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zfhedge",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "hide",
+        "mood": "scared"
+       }
+      ],
+      "on": "You jump",
+      "bg": "toon_zfhedge",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "right",
+       "professional"
+      ]
+     }
+    ]
+   },
+   "figurative": [
+    "jump",
+    "jumps"
+   ]
+  },
+  {
+   "id": "s4",
+   "narration": "Then you get it. He only finds you because of the street lights. So you grab a slingshot, and take out every ^fucking lamp.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zfidea",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "point",
+        "mood": "smug"
+       }
+      ],
+      "on": "Then",
+      "bg": "toon_zfidea",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "finds",
+       "lights"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "grab",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So you",
+      "bg": "toon_zfsling",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "take",
+       "every"
+      ],
+      "snd": [
+       [
+        "crash",
+        1.5,
+        0.6
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "And he's gone. Now it's so dark, you can't find your own door. So you light a fire in a trash can.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zfgone",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "flex",
+        "mood": "smug"
+       }
+      ],
+      "on": "And",
+      "bg": "toon_zfgone",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "grab",
+        "mood": "confused"
+       }
+      ],
+      "on": "Now",
+      "bg": "toon_zfdoor",
+      "insert": "plano",
+      "nudge": false,
+      "snd": [
+       [
+        "crickets",
+        0.1,
+        0.6
+       ]
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "cheer",
+        "mood": "evil"
+       }
+      ],
+      "on": "So you",
+      "bg": "toon_zffire",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "fire"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "And there he is. Thirty feet tall, on your neighbor's house. She opens the door, sees him, and faints.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zfgiant",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ],
+      "on": "And there",
+      "bg": "toon_zfgiant",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Thirty"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "She",
+      "bg": "toon_zffaint",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "sees",
+       "faints"
+      ],
+      "snd": [
+       [
+        "thud",
+        2.0,
+        0.8
+       ]
+      ]
+     }
+    ]
+   },
+   "seen": {
+    "door": "party_house"
+   },
+   "figurative": [
+    "faints"
+   ]
+  },
+  {
+   "id": "s7",
+   "narration": "So you think. Light from every side means no guy. You call a football stadium and rent four ^fucking floodlights.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zfthink",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "think",
+        "mood": "smug"
+       }
+      ],
+      "on": "So you",
+      "bg": "toon_zfthink",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "every"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "phone",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You call",
+      "bg": "toon_zfcall",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "cheer",
+        "mood": "neutral"
+       }
+      ],
+      "on": "and rent",
+      "bg": "toon_zfflood",
+      "insert": "plano",
+      "nudge": false,
+      "snd": [
+       [
+        "thud",
+        0.2,
+        0.7
+       ],
+       [
+        "thud",
+        0.55,
+        0.7
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "He's gone. For real this time. But it's three in the morning, and now the whole town is awake.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zfclear",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "dance",
+        "mood": "happy"
+       }
+      ],
+      "on": "He's",
+      "bg": "toon_zfclear",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "real"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "But",
+      "bg": "toon_zftown",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "now"
+      ],
+      "snd": [
+       [
+        "bark",
+        0.6,
+        0.5
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s9",
+   "narration": "A police helicopter shows up, and points its light straight down. Holy ^shit. He's back. Right under your feet.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zfheli",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "point",
+        "mood": "shock"
+       }
+      ],
+      "on": "A police",
+      "bg": "toon_zfheli",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "points"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ],
+      "on": "Holy",
+      "bg": "toon_zfback",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "back",
+       "Right"
+      ],
+      "hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s10",
+   "narration": "You stomp on him. He stomps back.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zfstomp",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "jump",
+        "mood": "angry"
+       }
+      ],
+      "on": "You stomp",
+      "bg": "toon_zfstomp",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "back"
+      ],
+      "snd": [
+       [
+        "thud",
+        0.4,
+        0.7
+       ],
+       [
+        "thud",
+        1.0,
+        0.7
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s11",
+   "narration": "Now the cops see a drunk guy, next to a burning trash can, fighting the floor. So they arrest you. Both of you.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zfcops",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "punch",
+        "mood": "angry"
+       },
+       {
+        "type": "mascot",
+        "who": "cop",
+        "x": 0.8,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Now",
+      "bg": "toon_zfcops",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "next"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "plead",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "cop",
+        "x": 0.8,
+        "pose": "grab",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So they",
+      "bg": "toon_zfcuffs",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Both"
+      ],
+      "shows": "arrest",
+      "snd": [
+       [
+        "siren",
+        0.1,
+        0.5
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s12",
+   "narration": "In your mugshot, he's right behind you.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zfmug",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "sad"
+       }
+      ],
+      "on": "In your",
+      "bg": "toon_zfmug",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "right"
+      ],
+      "shows": "arrest",
+      "snd": [
+       [
+        "ding",
+        0.3,
+        0.4
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s13",
+   "narration": "Your cell has one tiny light bulb. And all night, he sits next to you, in the exact same ^fucking pose.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zfcell",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Your cell",
+      "bg": "toon_zfcell",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "sit",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And all",
+      "bg": "toon_zfpose",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "exact"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s14",
+   "narration": "Congratulations. He's not following you anymore. Now he lives with you.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_zfmates",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "wave",
+        "mood": "happy"
+       }
+      ],
+      "on": "Congrat",
+      "bg": "toon_zfmates",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "He's",
+       "Now"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal",
+ "end_hold": 1.0,
+ "experiment": "réplica del vídeo de la sombra (Luis, 30-12)",
+ "comment_hook": "¿En qué segundo te diste cuenta de quién era?"
+}

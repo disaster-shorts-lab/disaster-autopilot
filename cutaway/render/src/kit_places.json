@@ -212071,6 +212071,2374 @@
      }
     ]
    ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#3a3f52",
+   "floor": "#3a3f52",
+   "sky": [
+    "#141c44",
+    "#3a4078"
+   ],
+   "horizon": "#3a4078",
+   "walls": false,
+   "fore": false,
+   "name": "zfhome",
+   "desc": "a street of houses at night with lamps: he walks home drunk looking back, his long shadow on the sidewalk behind him",
+   "props": [
+    [
+     "row_houses",
+     0,
+     0,
+     0,
+     {
+      "i": 0,
+      "lamps": [
+       -2.3,
+       2.5
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.25,
+     0.55,
+     0.1,
+     {
+      "who": "hero",
+      "keep": true,
+      "state": "drunk",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "recoil",
+        "mood": "scared"
+       },
+       {
+        "t": "m1",
+        "pose": "point",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.2,
+     0.55,
+     -0.75,
+     {
+      "who": "hero",
+      "keep": true,
+      "shade": "floor",
+      "state": "sober",
+      "long": 1.25,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "recoil",
+        "mood": "scared"
+       },
+       {
+        "t": "m1",
+        "pose": "point",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.25,
+      "pitch": 0.16,
+      "d": 5.6,
+      "via": [
+       [
+        "m0",
+        {
+         "x": 0.0,
+         "y": 1.0,
+         "d": 4.8,
+         "pitch": 0.26
+        }
+       ]
+      ],
+      "depth": 90
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#3a3f52",
+   "floor": "#3a3f52",
+   "sky": [
+    "#141c44",
+    "#3a4078"
+   ],
+   "horizon": "#3a4078",
+   "walls": false,
+   "fore": false,
+   "name": "zfwalks",
+   "desc": "from above: he walks with exaggerated steps and the shadow makes exactly the same steps",
+   "props": [
+    [
+     "row_houses",
+     0,
+     0,
+     0,
+     {
+      "i": 1,
+      "lamps": [
+       -2.3,
+       2.5
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.2,
+     0.6,
+     0.35,
+     {
+      "who": "hero",
+      "keep": true,
+      "state": "drunk",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sneak",
+        "mood": "confused"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.2,
+     0.6,
+     -0.5,
+     {
+      "who": "hero",
+      "keep": true,
+      "shade": "floor",
+      "state": "sober",
+      "long": 1.2,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sneak",
+        "mood": "confused"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     -0.1,
+     0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.0,
+      "pitch": 0.34,
+      "d": 5.2,
+      "to": {
+       "d": 4.6
+      },
+      "T": 1.6,
+      "lin": true,
+      "depth": 90
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#3a3f52",
+   "floor": "#3a3f52",
+   "sky": [
+    "#141c44",
+    "#3a4078"
+   ],
+   "horizon": "#3a4078",
+   "walls": false,
+   "fore": false,
+   "name": "zfrun",
+   "desc": "he runs terrified, the shadow runs glued to his feet",
+   "props": [
+    [
+     "row_houses",
+     0,
+     0,
+     0,
+     {
+      "i": 2,
+      "lamps": [
+       -2.3,
+       2.5
+      ]
+     }
+    ],
+    [
+     "actor",
+     -1.0,
+     0.6,
+     0.7,
+     {
+      "who": "hero",
+      "keep": true,
+      "state": "drunk",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "scared",
+        "to": [
+         0.25,
+         0.75
+        ],
+        "T": 2.4
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -1.0,
+     0.6,
+     0.2,
+     {
+      "who": "hero",
+      "keep": true,
+      "shade": "floor",
+      "state": "sober",
+      "long": 1.2,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "scared",
+        "to": [
+         0.25,
+         0.75
+        ],
+        "T": 2.4
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0.3,
+     0,
+     {
+      "focus": true,
+      "y": 1.2,
+      "pitch": 0.2,
+      "d": 5.6,
+      "to": {
+       "d": 5.0
+      },
+      "T": 2.0,
+      "lin": true,
+      "depth": 90
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#3a3f52",
+   "floor": "#3a3f52",
+   "sky": [
+    "#141c44",
+    "#3a4078"
+   ],
+   "horizon": "#3a4078",
+   "walls": false,
+   "fore": false,
+   "name": "zfstop",
+   "desc": "he stops with a foot in the air and looks back, the shadow too",
+   "props": [
+    [
+     "row_houses",
+     0,
+     0,
+     0,
+     {
+      "i": 3,
+      "lamps": [
+       -2.3,
+       2.5
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.2,
+     0.6,
+     0.2,
+     {
+      "who": "hero",
+      "keep": true,
+      "state": "drunk",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "scared"
+       },
+       {
+        "t": "m0",
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.2,
+     0.6,
+     -0.6,
+     {
+      "who": "hero",
+      "keep": true,
+      "shade": "floor",
+      "state": "sober",
+      "long": 1.2,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "scared"
+       },
+       {
+        "t": "m0",
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.15,
+      "pitch": 0.22,
+      "d": 5.0,
+      "to": {
+       "d": 4.4
+      },
+      "T": 1.6,
+      "lin": true,
+      "depth": 90
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#3a3f52",
+   "floor": "#3a3f52",
+   "sky": [
+    "#141c44",
+    "#3a4078"
+   ],
+   "horizon": "#3a4078",
+   "walls": false,
+   "fore": false,
+   "name": "zfhedge",
+   "desc": "only his head comes out of the hedge, leaves on the cap, next to the shadow of a head",
+   "props": [
+    [
+     "row_houses",
+     0,
+     0,
+     0,
+     {
+      "i": 4,
+      "lamps": [
+       -2.3,
+       2.5
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.45,
+     -1.75,
+     0.1,
+     {
+      "who": "hero",
+      "keep": true,
+      "state": "drunk",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hide",
+        "mood": "scared"
+       },
+       {
+        "t": "m0",
+        "pose": "stand",
+        "mood": "shock",
+        "glance": "right"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.6,
+     -2.6,
+     -0.2,
+     {
+      "who": "hero",
+      "keep": true,
+      "shade": "wall",
+      "state": "sober",
+      "s": 1.25,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hide",
+        "mood": "scared"
+       },
+       {
+        "t": "m0",
+        "pose": "stand",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "hide_bush",
+     -0.45,
+     -1.2,
+     0,
+     {}
+    ],
+    [
+     "hide_bush",
+     0.75,
+     -1.35,
+     0,
+     {}
+    ],
+    [
+     "plano",
+     0.1,
+     -1.5,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.04,
+      "d": 4.6,
+      "to": {
+       "d": 3.9
+      },
+      "T": 2.2,
+      "lin": true,
+      "depth": 90
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#3a3f52",
+   "floor": "#3a3f52",
+   "sky": [
+    "#141c44",
+    "#3a4078"
+   ],
+   "horizon": "#3a4078",
+   "walls": false,
+   "fore": false,
+   "name": "zfidea",
+   "desc": "close on him: he looks at the lamp above, a finger up",
+   "props": [
+    [
+     "row_houses",
+     0,
+     0,
+     0,
+     {
+      "i": 0,
+      "lamps": [
+       0.75
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.2,
+     0.3,
+     0.2,
+     {
+      "who": "hero",
+      "keep": true,
+      "state": "drunk",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "think",
+        "mood": "confused"
+       },
+       {
+        "t": "m0",
+        "pose": "point",
+        "mood": "smug",
+        "glance": "up"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.1,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.95,
+      "pitch": 0.04,
+      "d": 5.4,
+      "to": {
+       "d": 4.8
+      },
+      "T": 2.0,
+      "lin": true,
+      "depth": 90
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#3a3f52",
+   "floor": "#3a3f52",
+   "sky": [
+    "#141c44",
+    "#3a4078"
+   ],
+   "horizon": "#3a4078",
+   "walls": false,
+   "fore": false,
+   "name": "zfsling",
+   "desc": "from behind a slingshot: the street lamps explode one by one",
+   "props": [
+    [
+     "row_houses",
+     0,
+     0,
+     0,
+     {
+      "i": 1,
+      "lamps": [
+       -1.3,
+       0.1,
+       1.5
+      ],
+      "out": "m0",
+      "gapT": 0.45
+     }
+    ],
+    [
+     "sling_pov",
+     0.1,
+     2.2,
+     0,
+     {
+      "y": 1.55,
+      "shots": [
+       "m0-.1",
+       "m0+.35",
+       "m0+.8"
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.1,
+     -0.5,
+     0,
+     {
+      "focus": true,
+      "y": 2.3,
+      "pitch": -0.06,
+      "d": 6.2,
+      "to": {
+       "d": 5.8
+      },
+      "T": 2.0,
+      "lin": true,
+      "depth": 90
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#3a3f52",
+   "floor": "#3a3f52",
+   "sky": [
+    "#141c44",
+    "#3a4078"
+   ],
+   "horizon": "#3a4078",
+   "walls": false,
+   "fore": false,
+   "name": "zfgone",
+   "desc": "in the dark he dances happy, no shadow, only his eyes shine",
+   "props": [
+    [
+     "row_houses",
+     0,
+     0,
+     0,
+     {
+      "i": 2,
+      "lamps": [
+       -1.6,
+       1.7
+      ],
+      "dead": true,
+      "lit": 0
+     }
+    ],
+    [
+     "actor",
+     0,
+     0.4,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "state": "drunk",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "flex",
+        "mood": "smug"
+       }
+      ]
+     }
+    ],
+    [
+     "dark_veil",
+     0,
+     1.5,
+     0,
+     {
+      "k": 0.45
+     }
+    ],
+    [
+     "plano",
+     0,
+     0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 4.8,
+      "to": {
+       "d": 4.2
+      },
+      "T": 1.2,
+      "lin": true,
+      "depth": 90
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#3a3f52",
+   "floor": "#3a3f52",
+   "sky": [
+    "#141c44",
+    "#3a4078"
+   ],
+   "horizon": "#3a4078",
+   "walls": false,
+   "fore": false,
+   "name": "zfdoor",
+   "desc": "total darkness: he feels a wall with his hands looking for the door, the door is on the other side",
+   "props": [
+    [
+     "row_houses",
+     0,
+     0,
+     0,
+     {
+      "i": 3,
+      "lamps": [],
+      "lit": 0,
+      "hedge": false
+     }
+    ],
+    [
+     "actor",
+     0.85,
+     -2.4,
+     2.9,
+     {
+      "who": "hero",
+      "keep": true,
+      "state": "drunk",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "grab",
+        "mood": "confused"
+       }
+      ]
+     }
+    ],
+    [
+     "dark_veil",
+     0,
+     1.5,
+     0,
+     {
+      "k": 0.66
+     }
+    ],
+    [
+     "plano",
+     0.4,
+     -2,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 5.0,
+      "to": {
+       "d": 4.4
+      },
+      "T": 1.5,
+      "lin": true,
+      "depth": 90
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#3a3f52",
+   "floor": "#3a3f52",
+   "sky": [
+    "#141c44",
+    "#3a4078"
+   ],
+   "horizon": "#3a4078",
+   "walls": false,
+   "fore": false,
+   "name": "zffire",
+   "desc": "he throws a match in a trash can and it lights up his evil face",
+   "props": [
+    [
+     "row_houses",
+     0,
+     0,
+     0,
+     {
+      "i": 4,
+      "lamps": [],
+      "lit": 0
+     }
+    ],
+    [
+     "fire_can",
+     0.55,
+     0.45,
+     0,
+     {
+      "on": "m0"
+     }
+    ],
+    [
+     "actor",
+     -0.4,
+     0.25,
+     0.35,
+     {
+      "who": "hero",
+      "keep": true,
+      "state": "drunk",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "give",
+        "mood": "smug"
+       },
+       {
+        "t": "m0",
+        "pose": "cheer",
+        "mood": "evil"
+       }
+      ]
+     }
+    ],
+    [
+     "dark_veil",
+     0,
+     1.5,
+     0,
+     {
+      "k": [
+       [
+        "m0-.1",
+        0.6
+       ],
+       [
+        "m0+.25",
+        0.18
+       ]
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.04,
+      "d": 5.0,
+      "to": {
+       "d": 4.3
+      },
+      "T": 2.0,
+      "lin": true,
+      "depth": 90
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#3a3f52",
+   "floor": "#3a3f52",
+   "sky": [
+    "#141c44",
+    "#3a4078"
+   ],
+   "horizon": "#3a4078",
+   "walls": false,
+   "fore": false,
+   "name": "zfgiant",
+   "desc": "the shadow, thirty feet tall, on the front of the neighbor's house, moves its arms like him; he is tiny next to the fire",
+   "props": [
+    [
+     "row_houses",
+     0,
+     0,
+     0,
+     {
+      "i": 0,
+      "lamps": [],
+      "lit": 0,
+      "hedge": false
+     }
+    ],
+    [
+     "fire_can",
+     0.35,
+     1.0,
+     0,
+     {
+      "glow": false
+     }
+    ],
+    [
+     "actor",
+     -0.55,
+     0.5,
+     2.6,
+     {
+      "who": "hero",
+      "keep": true,
+      "state": "drunk",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "recoil",
+        "mood": "shock"
+       },
+       {
+        "t": "m0",
+        "pose": "cheer",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.2,
+     -2.98,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "shade": "wall",
+      "state": "sober",
+      "s": 3.0,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "evil"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 2.3,
+      "pitch": -0.05,
+      "d": 8.4,
+      "to": {
+       "d": 7.4
+      },
+      "T": 2.0,
+      "lin": true,
+      "depth": 90
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#3a3f52",
+   "floor": "#3a3f52",
+   "sky": [
+    "#141c44",
+    "#3a4078"
+   ],
+   "horizon": "#3a4078",
+   "walls": false,
+   "fore": false,
+   "name": "zffaint",
+   "desc": "the neighbor opens the door in her nightgown, screams and falls to the floor, the giant shadow of a hand over the door",
+   "props": [
+    [
+     "party_house",
+     0,
+     -1.3,
+     0,
+     {
+      "plain": true
+     }
+    ],
+    [
+     "actor",
+     0,
+     0,
+     0.1,
+     {
+      "who": "bernice",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "wave",
+        "mood": "happy"
+       },
+       {
+        "t": "m0",
+        "pose": "scream",
+        "mood": "shock"
+       },
+       {
+        "t": "m1",
+        "pose": "fall",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.95,
+     -0.95,
+     -0.3,
+     {
+      "who": "hero",
+      "keep": true,
+      "shade": "wall",
+      "state": "sober",
+      "s": 1.9,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "evil"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.04,
+      "d": 5.4,
+      "to": {
+       "d": 4.8
+      },
+      "T": 2.4,
+      "lin": true,
+      "depth": 90
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#3a3f52",
+   "floor": "#3a3f52",
+   "sky": [
+    "#141c44",
+    "#3a4078"
+   ],
+   "horizon": "#3a4078",
+   "walls": false,
+   "fore": false,
+   "name": "zfthink",
+   "desc": "by the fire he does math with his fingers, genius face, the shadow behind him copies him on the wall",
+   "props": [
+    [
+     "row_houses",
+     0,
+     0,
+     0,
+     {
+      "i": 1,
+      "lamps": [],
+      "lit": 0.2,
+      "hedge": false
+     }
+    ],
+    [
+     "fire_can",
+     0.8,
+     0.5,
+     0,
+     {
+      "glow": false
+     }
+    ],
+    [
+     "actor",
+     -0.2,
+     0.2,
+     0.2,
+     {
+      "who": "hero",
+      "keep": true,
+      "state": "drunk",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "think",
+        "mood": "smug"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.75,
+     -2.98,
+     0.2,
+     {
+      "who": "hero",
+      "keep": true,
+      "shade": "wall",
+      "state": "sober",
+      "s": 2.0,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "think",
+        "mood": "smug"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.04,
+      "d": 5.4,
+      "to": {
+       "d": 4.7
+      },
+      "T": 2.0,
+      "lin": true,
+      "depth": 90
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#3a3f52",
+   "floor": "#3a3f52",
+   "sky": [
+    "#141c44",
+    "#3a4078"
+   ],
+   "horizon": "#3a4078",
+   "walls": false,
+   "fore": false,
+   "name": "zfcall",
+   "desc": "he orders by phone very serious, next to the burning can",
+   "props": [
+    [
+     "row_houses",
+     0,
+     0,
+     0,
+     {
+      "i": 2,
+      "lamps": [],
+      "lit": 0.2
+     }
+    ],
+    [
+     "fire_can",
+     0.85,
+     0.2,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.1,
+     0.3,
+     0.1,
+     {
+      "who": "hero",
+      "keep": true,
+      "state": "drunk",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "phone",
+        "mood": "smug"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.1,
+     0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 4.7,
+      "to": {
+       "d": 4.0
+      },
+      "T": 1.8,
+      "lin": true,
+      "depth": 90
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#3a3f52",
+   "floor": "#3a3f52",
+   "sky": [
+    "#141c44",
+    "#3a4078"
+   ],
+   "horizon": "#3a4078",
+   "walls": false,
+   "fore": false,
+   "name": "zfflood",
+   "desc": "four stadium floodlights on trucks turn on one after another and point at him, he spreads his arms",
+   "props": [
+    [
+     "row_houses",
+     0,
+     0,
+     0,
+     {
+      "i": 3,
+      "lamps": [],
+      "lit": 0,
+      "hedge": false
+     }
+    ],
+    [
+     "flood_truck",
+     -1.75,
+     -1.3,
+     0.25,
+     {
+      "on": 0.2,
+      "aim": 1.4,
+      "turn": 0.2
+     }
+    ],
+    [
+     "flood_truck",
+     1.75,
+     -1.3,
+     -0.25,
+     {
+      "on": 0.55,
+      "aim": -1.4,
+      "turn": -0.2
+     }
+    ],
+    [
+     "actor",
+     0,
+     0.6,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "state": "drunk",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "recoil",
+        "mood": "confused"
+       },
+       {
+        "t": 0.9,
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 2.0,
+      "pitch": 0.04,
+      "d": 7.0,
+      "to": {
+       "d": 6.2
+      },
+      "T": 2.2,
+      "lin": true,
+      "depth": 90
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#3a3f52",
+   "floor": "#3a3f52",
+   "sky": [
+    "#141c44",
+    "#3a4078"
+   ],
+   "horizon": "#3a4078",
+   "walls": false,
+   "fore": false,
+   "name": "zfclear",
+   "desc": "close, very white light: he looks at his feet, no shadow, he celebrates",
+   "props": [
+    [
+     "row_houses",
+     0,
+     0,
+     0,
+     {
+      "i": 4,
+      "lamps": [],
+      "lit": 0
+     }
+    ],
+    [
+     "flood_truck",
+     -1.9,
+     -1.5,
+     0.3,
+     {
+      "on": 0,
+      "aim": 1.4
+     }
+    ],
+    [
+     "flood_truck",
+     1.9,
+     -1.5,
+     -0.3,
+     {
+      "on": 0,
+      "aim": -1.4
+     }
+    ],
+    [
+     "actor",
+     0,
+     0.6,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "state": "drunk",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "confused",
+        "glance": "down"
+       },
+       {
+        "t": "m0",
+        "pose": "dance",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0.4,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 4.8,
+      "to": {
+       "d": 4.2
+      },
+      "T": 1.6,
+      "lin": true,
+      "depth": 90
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#3a3f52",
+   "floor": "#3a3f52",
+   "sky": [
+    "#141c44",
+    "#3a4078"
+   ],
+   "horizon": "#3a4078",
+   "walls": false,
+   "fore": false,
+   "name": "zftown",
+   "desc": "the whole town from above with all the windows lit",
+   "props": [
+    [
+     "same_houses",
+     0,
+     0,
+     0,
+     {
+      "rows": 6,
+      "cols": 7
+     }
+    ],
+    [
+     "plano",
+     0,
+     -10,
+     0,
+     {
+      "focus": true,
+      "y": 6.0,
+      "pitch": 0.52,
+      "d": 21,
+      "to": {
+       "d": 18
+      },
+      "T": 2.0,
+      "lin": true,
+      "depth": 200
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#3a3f52",
+   "floor": "#3a3f52",
+   "sky": [
+    "#141c44",
+    "#3a4078"
+   ],
+   "horizon": "#3a4078",
+   "walls": false,
+   "fore": false,
+   "name": "zfheli",
+   "desc": "a police helicopter in the night sky points its light straight down at him",
+   "props": [
+    [
+     "row_houses",
+     0,
+     0,
+     0,
+     {
+      "i": 0,
+      "lamps": [],
+      "lit": 1,
+      "hedge": false
+     }
+    ],
+    [
+     "chopper",
+     0,
+     -1.2,
+     0.5,
+     {
+      "y": 4.4,
+      "s": 0.62,
+      "c": "#2f4a8a",
+      "c2": "#ffffff",
+      "text": "POLICE"
+     }
+    ],
+    [
+     "sky_beam",
+     0,
+     0.4,
+     0,
+     {
+      "h": 4.6,
+      "on": "m0"
+     }
+    ],
+    [
+     "actor",
+     0,
+     0.4,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "state": "drunk",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "shock",
+        "glance": "up"
+       },
+       {
+        "t": "m0",
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 2.7,
+      "pitch": -0.05,
+      "d": 8.2,
+      "to": {
+       "d": 7.4
+      },
+      "T": 2.2,
+      "lin": true,
+      "depth": 90
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#3a3f52",
+   "floor": "#3a3f52",
+   "sky": [
+    "#141c44",
+    "#3a4078"
+   ],
+   "horizon": "#3a4078",
+   "walls": false,
+   "fore": false,
+   "name": "zfback",
+   "desc": "from above, under the helicopter light: his shadow is back, right under his feet",
+   "props": [
+    [
+     "row_houses",
+     0,
+     0,
+     0,
+     {
+      "i": 1,
+      "lamps": [],
+      "lit": 1
+     }
+    ],
+    [
+     "sky_beam",
+     0,
+     0.7,
+     0,
+     {
+      "h": 9,
+      "r": 1.5
+     }
+    ],
+    [
+     "actor",
+     0,
+     0.7,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "state": "drunk",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "recoil",
+        "mood": "shock",
+        "glance": "down"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.0,
+     0.7,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "shade": "front",
+      "state": "sober",
+      "long": 0.55,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "recoil",
+        "mood": "shock",
+        "glance": "down"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0.7,
+     0,
+     {
+      "focus": true,
+      "y": 0.9,
+      "pitch": 0.36,
+      "d": 4.6,
+      "to": {
+       "d": 4.0
+      },
+      "T": 1.4,
+      "lin": true,
+      "depth": 90
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#3a3f52",
+   "floor": "#3a3f52",
+   "sky": [
+    "#141c44",
+    "#3a4078"
+   ],
+   "horizon": "#3a4078",
+   "walls": false,
+   "fore": false,
+   "name": "zfstomp",
+   "desc": "he stomps on his shadow with all his strength, the shadow stomps back",
+   "props": [
+    [
+     "row_houses",
+     0,
+     0,
+     0,
+     {
+      "i": 2,
+      "lamps": [],
+      "lit": 1
+     }
+    ],
+    [
+     "sky_beam",
+     0,
+     0.7,
+     0,
+     {
+      "h": 9,
+      "r": 1.5
+     }
+    ],
+    [
+     "actor",
+     0,
+     0.7,
+     0.2,
+     {
+      "who": "hero",
+      "keep": true,
+      "state": "drunk",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "jump",
+        "mood": "angry"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.0,
+     0.7,
+     0.2,
+     {
+      "who": "hero",
+      "keep": true,
+      "shade": "front",
+      "state": "sober",
+      "long": 0.6,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "jump",
+        "mood": "angry"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0.7,
+     0,
+     {
+      "focus": true,
+      "y": 1.0,
+      "pitch": 0.3,
+      "d": 4.8,
+      "to": {
+       "d": 4.2
+      },
+      "T": 2.0,
+      "lin": true,
+      "depth": 90
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#3a3f52",
+   "floor": "#3a3f52",
+   "sky": [
+    "#141c44",
+    "#3a4078"
+   ],
+   "horizon": "#3a4078",
+   "walls": false,
+   "fore": false,
+   "name": "zfcops",
+   "desc": "two cops look at him with their mouths open: he fights the floor next to the burning trash can",
+   "props": [
+    [
+     "row_houses",
+     0,
+     0,
+     0,
+     {
+      "i": 3,
+      "lamps": [],
+      "lit": 1
+     }
+    ],
+    [
+     "fire_can",
+     0.95,
+     -0.2,
+     0,
+     {}
+    ],
+    [
+     "sky_beam",
+     0.15,
+     0.2,
+     0,
+     {
+      "h": 9,
+      "r": 1.2
+     }
+    ],
+    [
+     "actor",
+     0.15,
+     0.2,
+     0.4,
+     {
+      "who": "hero",
+      "keep": true,
+      "state": "drunk",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "punch",
+        "mood": "angry"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.15,
+     0.2,
+     0.4,
+     {
+      "who": "hero",
+      "keep": true,
+      "shade": "front",
+      "state": "sober",
+      "long": 0.6,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "punch",
+        "mood": "angry"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.95,
+     0.75,
+     0.9,
+     {
+      "who": "cop",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "facepalm",
+        "mood": "bored"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.12,
+      "d": 5.8,
+      "to": {
+       "d": 5.2
+      },
+      "T": 2.4,
+      "lin": true,
+      "depth": 90
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#3a3f52",
+   "floor": "#3a3f52",
+   "sky": [
+    "#141c44",
+    "#3a4078"
+   ],
+   "horizon": "#3a4078",
+   "walls": false,
+   "fore": false,
+   "name": "zfcuffs",
+   "desc": "the cop takes him with handcuffs; another pair of handcuffs for the shadow on the floor",
+   "props": [
+    [
+     "row_houses",
+     0,
+     0,
+     0,
+     {
+      "i": 4,
+      "lamps": [
+       1.9
+      ],
+      "lit": 1
+     }
+    ],
+    [
+     "cop_lights",
+     0,
+     -1,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0.7,
+     0.3,
+     -0.35,
+     {
+      "who": "cop",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "grab",
+        "mood": "angry"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.3,
+     0.4,
+     0.15,
+     {
+      "who": "hero",
+      "keep": true,
+      "state": "drunk",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "plead",
+        "mood": "sad"
+       },
+       {
+        "t": "m0",
+        "pose": "plead",
+        "mood": "confused",
+        "glance": "down"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.3,
+     0.4,
+     -0.45,
+     {
+      "who": "hero",
+      "keep": true,
+      "shade": "front",
+      "state": "sober",
+      "long": 0.8,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "plead",
+        "mood": "sad"
+       },
+       {
+        "t": "m0",
+        "pose": "plead",
+        "mood": "confused",
+        "glance": "down"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.05,
+     0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.2,
+      "pitch": 0.2,
+      "d": 5.2,
+      "to": {
+       "d": 4.6
+      },
+      "T": 2.0,
+      "lin": true,
+      "depth": 90
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "windows": false,
+   "walls": false,
+   "wall": "#dfe3ea",
+   "floor": "#6a6e7a",
+   "name": "zfmug",
+   "desc": "mugshot: he holds the sign with a number, the shadow right behind him on the wall with its own sign",
+   "props": [
+    [
+     "suspect_wall",
+     0,
+     -1.3,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.15,
+     0,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "state": "drunk",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "sad"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.6,
+     -1.18,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "shade": "wall",
+      "state": "sober",
+      "s": 1.2,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "sad"
+       }
+      ]
+     }
+    ],
+    [
+     "jail_plate",
+     -0.15,
+     0.42,
+     0,
+     {
+      "y": 0.86
+     }
+    ],
+    [
+     "jail_plate",
+     0.72,
+     -1.05,
+     0,
+     {
+      "y": 0.95,
+      "n": "No. 0003"
+     }
+    ],
+    [
+     "plano",
+     0.2,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 4.8,
+      "via": [
+       [
+        "m0",
+        {
+         "x": 0.25,
+         "d": 4.4
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#8a8a84",
+   "floor": "#8a8a84",
+   "sky": [
+    "#141c44",
+    "#3a4078"
+   ],
+   "horizon": "#3a4078",
+   "walls": false,
+   "fore": false,
+   "name": "zfcell",
+   "desc": "a jail cell with one tiny light bulb hanging",
+   "props": [
+    [
+     "bulb_cell",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.55,
+     -0.62,
+     0.15,
+     {
+      "who": "hero",
+      "keep": true,
+      "state": "drunk",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "bored",
+        "seat": true,
+        "glance": "up"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.55,
+     -1.32,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "shade": "wall",
+      "state": "sober",
+      "s": 1.15,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "bored",
+        "seat": true
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.4,
+     0,
+     {
+      "focus": true,
+      "y": 1.75,
+      "pitch": 0.04,
+      "d": 5.4,
+      "to": {
+       "d": 4.8
+      },
+      "T": 1.6,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#8a8a84",
+   "floor": "#8a8a84",
+   "sky": [
+    "#141c44",
+    "#3a4078"
+   ],
+   "horizon": "#3a4078",
+   "walls": false,
+   "fore": false,
+   "name": "zfpose",
+   "desc": "in the cell: he thinks with a hand on his chin and the shadow next to him does exactly the same; he crosses his arms, it too",
+   "props": [
+    [
+     "bulb_cell",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.5,
+     -0.62,
+     0.15,
+     {
+      "who": "hero",
+      "keep": true,
+      "state": "drunk",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "think",
+        "mood": "bored",
+        "seat": true
+       },
+       {
+        "t": "m0",
+        "pose": "cross_arms",
+        "mood": "angry",
+        "seat": true
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.6,
+     -1.32,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "shade": "wall",
+      "state": "sober",
+      "s": 1.2,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "think",
+        "mood": "bored",
+        "seat": true
+       },
+       {
+        "t": "m0",
+        "pose": "cross_arms",
+        "mood": "angry",
+        "seat": true
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.5,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.04,
+      "d": 4.5,
+      "to": {
+       "d": 3.9
+      },
+      "T": 2.2,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#8a8a84",
+   "floor": "#8a8a84",
+   "sky": [
+    "#141c44",
+    "#3a4078"
+   ],
+   "horizon": "#3a4078",
+   "walls": false,
+   "fore": false,
+   "name": "zfmates",
+   "desc": "behind the bars: he puts his arm around the shadow on the wall, happy, both wave",
+   "props": [
+    [
+     "bulb_cell",
+     0,
+     0,
+     0,
+     {
+      "bars": 1
+     }
+    ],
+    [
+     "actor",
+     -0.45,
+     -0.45,
+     0.1,
+     {
+      "who": "hero",
+      "keep": true,
+      "state": "drunk",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "facepalm",
+        "mood": "sad"
+       },
+       {
+        "t": "m0",
+        "pose": "wave",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.55,
+     -1.32,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "shade": "wall",
+      "state": "sober",
+      "s": 1.2,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "facepalm",
+        "mood": "sad"
+       },
+       {
+        "t": "m0",
+        "pose": "wave",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.3,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 5.2,
+      "to": {
+       "d": 4.6
+      },
+      "T": 2.4,
+      "lin": true
+     }
+    ]
+   ]
   }
  ]
 }
