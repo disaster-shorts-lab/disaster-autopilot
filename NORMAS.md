@@ -1161,3 +1161,9 @@ Antes de enseñar una vista previa, tira de 2–3 fotogramas por segundo de TODO
   Volver a dibujar uno programado ya no borra sus datos de publicación (`published.json`).
 - **Las pruebas del motor**, una vez por versión (`pruebas-motor.yml`): si ese motor ya las pasó, ningún vídeo las repite.
 - **No hacer**: guardar los planos de un vídeo a mano, recomprimir el vídeo final, ni cambiar `takes.FORM` (tamaño del dibujo o compresión) sin motivo: obliga a dibujar entero cada vídeo una vez más.
+
+## 50. La madrugada, con los vídeos que ya estaban hechos (Luis, 30-12-2026, 00:29)
+Luis: «los vídeos que ya estaban hechos quiero que los vayas programando para Instagram y TikTok, y que en el tramo de horas del día en el que no se sube nada, los programes en cada canal cada 3 horas».
+- Cada canal: **03:00, 06:00 y 09:00** (Madrid), uno por hueco, en Instagram y TikTok: los que se quedaron sin hueco y las pruebas que solo salieron en Instagram (en TikTok). Aparte van las 3 pruebas y los 3 de YouTube del día.
+- Al poner uno nuevo en el hueco de otro, la ficha del nuevo lleva `"mueve"` (a qué hora se va el otro): `auto-produce.yml` lo mueve solo cuando el nuevo ya está programado.
+- Piezas del 31-12 (`Pieces35.ts`): almacén y perchero de sudaderas, puerta por dentro con mirilla (`door_in`: `knock`, `open`, `note`), barricada, papel picado, torre de platos con tarta y bebé, guitarra, cortina de vestido, cachorros en brazos, sartenes que caen, espejo, cartel de calle. Sombrero `charro`; camiseta lisa `"pj": "plain:#color"`; público de cara con `crowd_sea` `folk` + `open`.
