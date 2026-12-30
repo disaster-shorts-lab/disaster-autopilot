@@ -198410,6 +198410,2300 @@
      }
     ]
    ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "windows": false,
+   "walls": false,
+   "wall": "#a8523a",
+   "floor": "#7a4a30",
+   "name": "mclie",
+   "desc": "a restaurant with a FREE CAKE poster: he tells the waitress with one hand on his heart that it is his birthday, she writes it down",
+   "props": [
+    [
+     "cake_diner",
+     0,
+     0,
+     0,
+     {
+      "name": "RICO'S",
+      "c": "#a8523a",
+      "booth": "#c02a34"
+     }
+    ],
+    [
+     "actor",
+     -0.35,
+     -0.45,
+     0.3,
+     {
+      "who": "hero",
+      "keep": true,
+      "y": 0.1,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "happy",
+        "seat": true
+       },
+       {
+        "t": "m0",
+        "pose": "thumbs_up",
+        "mood": "smug",
+        "seat": true
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.85,
+     0.05,
+     -0.5,
+     {
+      "who": "cashier",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "clap",
+        "mood": "happy"
+       },
+       {
+        "t": "m0",
+        "pose": "write",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.1,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 5.4,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.7
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "windows": false,
+   "walls": false,
+   "wall": "#a8523a",
+   "floor": "#7a4a30",
+   "name": "mcsing",
+   "desc": "the whole restaurant sings around his table, a pink cake with a candle, he smiles",
+   "props": [
+    [
+     "cake_diner",
+     0,
+     0,
+     0,
+     {
+      "name": "RICO'S",
+      "c": "#a8523a",
+      "booth": "#c02a34"
+     }
+    ],
+    [
+     "candle_cake",
+     0,
+     0.35,
+     0,
+     {
+      "y": 0.795,
+      "s": 1.15,
+      "n": 1
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.45,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "y": 0.1,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "clap",
+        "mood": "happy",
+        "seat": true
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.95,
+     -0.1,
+     -0.4,
+     {
+      "who": "cashier",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.98,
+     -0.1,
+     0.4,
+     {
+      "who": "marcus",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.5,
+     -1.45,
+     0,
+     {
+      "who": "otis",
+      "keep": true,
+      "y": 0.35,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "clap",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.55,
+     -1.45,
+     0,
+     {
+      "who": "bernice",
+      "keep": true,
+      "y": 0.35,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "clap",
+        "mood": "love"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 6.0,
+      "to": {
+       "d": 5.4
+      },
+      "T": 1.6,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "windows": false,
+   "walls": false,
+   "wall": "#a8523a",
+   "floor": "#7a4a30",
+   "name": "mcolder",
+   "desc": "close on him: a puff and he is suddenly older, a gray hair, his back cracks, he looks at his hands",
+   "props": [
+    [
+     "cake_diner",
+     0,
+     0,
+     0,
+     {
+      "name": "RICO'S",
+      "c": "#a8523a",
+      "booth": "#c02a34",
+      "table": false
+     }
+    ],
+    [
+     "candle_cake",
+     1.5,
+     -0.6,
+     0,
+     {
+      "y": 0.5
+     }
+    ],
+    [
+     "actor",
+     0,
+     0,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.5,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "happy"
+       },
+       {
+        "t": "m0",
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 4.2,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.2
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "windows": false,
+   "walls": false,
+   "wall": "#a8523a",
+   "floor": "#7a4a30",
+   "name": "mcgenius",
+   "desc": "he realizes it, taps his head with a finger like a genius with the cake plate in his hand",
+   "props": [
+    [
+     "cake_diner",
+     0,
+     0,
+     0,
+     {
+      "name": "RICO'S",
+      "c": "#a8523a",
+      "booth": "#c02a34",
+      "table": false
+     }
+    ],
+    [
+     "actor",
+     0,
+     0,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "think",
+        "mood": "confused"
+       },
+       {
+        "t": "m0",
+        "pose": "flex",
+        "mood": "smug"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 3.8,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.3
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "windows": false,
+   "walls": false,
+   "wall": "#8fd0b8",
+   "floor": "#e8e4d8",
+   "name": "mcnext",
+   "desc": "another restaurant, a green diner: another cake arrives, he eats it with his hands",
+   "props": [
+    [
+     "cake_diner",
+     0,
+     0,
+     0,
+     {
+      "name": "DINER",
+      "c": "#8fd0b8",
+      "booth": "#d6303a",
+      "wall": "tile",
+      "neon": "#ff5a6a",
+      "top": "#f0f0ea"
+     }
+    ],
+    [
+     "candle_cake",
+     0.1,
+     0.35,
+     0,
+     {
+      "y": 0.795,
+      "s": 1.15,
+      "c": "#8a5a3a"
+     }
+    ],
+    [
+     "plate_stack",
+     -0.72,
+     0.3,
+     0,
+     {
+      "y": 0.795,
+      "n": 5
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.45,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "y": 0.1,
+      "gray": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "clap",
+        "mood": "happy",
+        "seat": true
+       },
+       {
+        "t": "m0",
+        "pose": "eat",
+        "mood": "love",
+        "prop": "cake_slice",
+        "seat": true
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     1.0,
+     -0.1,
+     -0.5,
+     {
+      "who": "marcus",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.1,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 5.4,
+      "to": {
+       "d": 4.8
+      },
+      "T": 1.6,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "windows": false,
+   "walls": false,
+   "wall": "#d8c49a",
+   "floor": "#a8845a",
+   "name": "mcex",
+   "desc": "an empty apartment with marks of the furniture on the wall and only a plastic fork: his ex took it all",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "poster",
+        -1.1,
+        2.8,
+        0.9,
+        0.7,
+        0,
+        {
+         "t": "SHE TOOK|THE TV",
+         "head": "#8a8a8a"
+        }
+       ],
+       [
+        "poster",
+        1.1,
+        2.8,
+        0.9,
+        0.7,
+        0,
+        {
+         "t": "AND THE|CAT",
+         "head": "#8a8a8a"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     0,
+     0,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "shrug",
+        "mood": "sad"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 5.2,
+      "to": {
+       "d": 4.6
+      },
+      "T": 1.6,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "windows": false,
+   "walls": false,
+   "wall": "#f0b03a",
+   "floor": "#c0683a",
+   "name": "mcretire",
+   "desc": "a taco place: he is an old man with gray hair behind towers of plates and calls his boss on the phone",
+   "props": [
+    [
+     "cake_diner",
+     0,
+     0,
+     0,
+     {
+      "name": "TACOS",
+      "c": "#f0b03a",
+      "booth": "#2f7a4a",
+      "wall": "plain",
+      "neon": "#d6303a"
+     }
+    ],
+    [
+     "plate_stack",
+     -0.85,
+     0.25,
+     0,
+     {
+      "y": 0.795,
+      "n": 24
+     }
+    ],
+    [
+     "plate_stack",
+     0.8,
+     0.2,
+     0,
+     {
+      "y": 0.795,
+      "n": 19
+     }
+    ],
+    [
+     "candle_cake",
+     0.3,
+     0.42,
+     0,
+     {
+      "y": 0.795,
+      "s": 0.95,
+      "c": "#ffd86a"
+     }
+    ],
+    [
+     "actor",
+     -0.05,
+     -0.45,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "y": 0.1,
+      "gray": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "phone",
+        "mood": "happy",
+        "seat": true,
+        "voice": "main"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 5.0,
+      "to": {
+       "d": 4.3
+      },
+      "T": 2.0,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "windows": false,
+   "walls": false,
+   "wall": "#8a9ab8",
+   "floor": "#5a6070",
+   "name": "mcboss",
+   "desc": "his boss in the office with the phone, he does not understand anything",
+   "props": [
+    [
+     "table",
+     0,
+     0.4,
+     0,
+     {
+      "w": 1.9,
+      "d": 0.8,
+      "h": 0.75,
+      "c": "#5a3a24"
+     }
+    ],
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "poster",
+        0,
+        3.0,
+        1.6,
+        0.6,
+        0,
+        {
+         "t": "WORK HARDER",
+         "head": "#1d3a6a"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.35,
+     0,
+     {
+      "who": "boss",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "phone",
+        "mood": "confused",
+        "voice": "boss"
+       },
+       {
+        "t": 0.9,
+        "pose": "scream",
+        "mood": "angry",
+        "voice": "boss"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 4.8,
+      "to": {
+       "d": 4.2
+      },
+      "T": 1.6,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "windows": false,
+   "walls": false,
+   "wall": "#f0b03a",
+   "floor": "#c0683a",
+   "name": "mclunch",
+   "desc": "close on him at the taco place: he hangs up very calm with frosting on his gray beard",
+   "props": [
+    [
+     "cake_diner",
+     0,
+     0,
+     0,
+     {
+      "name": "TACOS",
+      "c": "#f0b03a",
+      "booth": "#2f7a4a",
+      "wall": "plain",
+      "neon": "#d6303a"
+     }
+    ],
+    [
+     "plate_stack",
+     -0.85,
+     0.25,
+     0,
+     {
+      "y": 0.795,
+      "n": 26
+     }
+    ],
+    [
+     "plate_stack",
+     0.8,
+     0.2,
+     0,
+     {
+      "y": 0.795,
+      "n": 21
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.45,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "y": 0.1,
+      "gray": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "phone",
+        "mood": "smug",
+        "seat": true,
+        "voice": "main"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.3,
+     0,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.04,
+      "d": 3.6,
+      "to": {
+       "d": 3.1
+      },
+      "T": 1.4,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "windows": false,
+   "walls": false,
+   "wall": "#2f5a4a",
+   "floor": "#5a2a24",
+   "name": "mcid",
+   "desc": "a fancy dark restaurant: the waiter compares his ID card with his face, he has a long white beard",
+   "props": [
+    [
+     "cake_diner",
+     0,
+     0,
+     0,
+     {
+      "name": "LE CAKE",
+      "c": "#2f5a4a",
+      "booth": "#7a1f34",
+      "wall": "plain",
+      "neon": "#ffd88a",
+      "top": "#ffffff"
+     }
+    ],
+    [
+     "candle_cake",
+     0.55,
+     0.35,
+     0,
+     {
+      "y": 0.795,
+      "s": 1.15,
+      "c": "#ffffff"
+     }
+    ],
+    [
+     "actor",
+     -0.3,
+     -0.45,
+     0.25,
+     {
+      "who": "hero",
+      "keep": true,
+      "y": 0.1,
+      "gray": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "give",
+        "mood": "happy",
+        "seat": true
+       },
+       {
+        "t": "m0",
+        "pose": "shrug",
+        "mood": "smug",
+        "seat": true
+       }
+      ]
+     }
+    ],
+    [
+     "long_beard",
+     -0.22,
+     -0.1,
+     0.25,
+     {
+      "y": 1.0,
+      "c": "#f2f0ea",
+      "len": 0.62
+     }
+    ],
+    [
+     "actor",
+     0.95,
+     -0.05,
+     -0.5,
+     {
+      "who": "marcus",
+      "keep": true,
+      "prop": "card",
+      "seq": [
+       {
+        "t": 0,
+        "pose": "read",
+        "mood": "confused",
+        "voice": "n_dad"
+       },
+       {
+        "t": "m0",
+        "pose": "point",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.1,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 5.2,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "windows": false,
+   "walls": false,
+   "wall": "#c8d8b8",
+   "floor": "#a8845a",
+   "name": "mcmom",
+   "desc": "the door of his mom's house: she opens and sees an old man older than her with a cane",
+   "props": [
+    [
+     "door",
+     0.95,
+     -1.9,
+     0,
+     {
+      "c": "#ffffff"
+     }
+    ],
+    [
+     "plant",
+     -1.6,
+     -1.8,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0.62,
+     -0.2,
+     -0.45,
+     {
+      "who": "mom",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "recoil",
+        "mood": "shock"
+       },
+       {
+        "t": "m0",
+        "pose": "scream",
+        "mood": "angry"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.6,
+     0.05,
+     0.45,
+     {
+      "who": "hero",
+      "keep": true,
+      "prop": "cane",
+      "gray": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "wave",
+        "mood": "happy"
+       },
+       {
+        "t": "m0",
+        "pose": "point",
+        "mood": "angry"
+       }
+      ]
+     }
+    ],
+    [
+     "long_beard",
+     -0.48,
+     0.4,
+     0.45,
+     {
+      "y": 0.97,
+      "c": "#f2f0ea",
+      "len": 0.62
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 5.4,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.7
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "windows": false,
+   "walls": false,
+   "wall": "#c8d8b8",
+   "floor": "#a8845a",
+   "name": "mcground",
+   "desc": "he points to the stairs with a finger, his mom goes away like a grounded teenager with her arms crossed",
+   "props": [
+    [
+     "door",
+     1.1,
+     -1.9,
+     0,
+     {
+      "c": "#ffffff"
+     }
+    ],
+    [
+     "plant",
+     -1.6,
+     -1.8,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.45,
+     0.1,
+     0.5,
+     {
+      "who": "hero",
+      "keep": true,
+      "prop": "cane",
+      "gray": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "angry"
+       }
+      ]
+     }
+    ],
+    [
+     "long_beard",
+     -0.33,
+     0.45,
+     0.5,
+     {
+      "y": 0.97,
+      "c": "#f2f0ea",
+      "len": 0.62
+     }
+    ],
+    [
+     "actor",
+     0.65,
+     -0.35,
+     0.2,
+     {
+      "who": "mom",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cross_arms",
+        "mood": "angry"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 4.8,
+      "to": {
+       "d": 4.3
+      },
+      "T": 1.4,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "windows": false,
+   "walls": false,
+   "wall": "#ffe0d0",
+   "floor": "#d8c8a0",
+   "name": "mcmomsing",
+   "desc": "the kitchen: his mom sings to him with a cake, angry, and his face falls on the table",
+   "props": [
+    [
+     "kitchen_run",
+     0,
+     -2.4,
+     0,
+     {
+      "w": 4.4,
+      "c": "#f0a088"
+     }
+    ],
+    [
+     "table",
+     0,
+     0.45,
+     0,
+     {
+      "w": 1.8,
+      "d": 0.8,
+      "h": 0.75,
+      "c": "#9ac078"
+     }
+    ],
+    [
+     "candle_cake",
+     0.1,
+     0.5,
+     0,
+     {
+      "y": 0.77,
+      "s": 1.15,
+      "c": "#fff0c0"
+     }
+    ],
+    [
+     "actor",
+     -0.75,
+     -0.35,
+     0.4,
+     {
+      "who": "mom",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "clap",
+        "mood": "angry"
+       },
+       {
+        "t": "m0+.3",
+        "pose": "cover",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.45,
+     -0.3,
+     -0.15,
+     {
+      "who": "hero",
+      "keep": true,
+      "gray": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "happy"
+       },
+       {
+        "t": "m0",
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "long_beard",
+     0.42,
+     0.05,
+     -0.15,
+     {
+      "y": 0.97,
+      "c": "#f2f0ea",
+      "len": 0.62
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 5.4,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.9
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "windows": false,
+   "walls": false,
+   "wall": "#ffe0d0",
+   "floor": "#d8c8a0",
+   "name": "mcdie",
+   "desc": "the kitchen: he falls on the floor with his tongue out, his mom covers her mouth, the cake is still lit",
+   "props": [
+    [
+     "kitchen_run",
+     0,
+     -2.4,
+     0,
+     {
+      "w": 4.4,
+      "c": "#f0a088"
+     }
+    ],
+    [
+     "candle_cake",
+     9,
+     0,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0.1,
+     0.25,
+     0.2,
+     {
+      "who": "hero",
+      "keep": true,
+      "take": "soul",
+      "gray": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "confused"
+       },
+       {
+        "t": 0.15,
+        "pose": "fall",
+        "mood": "cry"
+       },
+       {
+        "t": 1.0,
+        "pose": "lie",
+        "mood": "cry"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.75,
+     -0.4,
+     0.4,
+     {
+      "who": "mom",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "angry"
+       },
+       {
+        "t": 0.5,
+        "pose": "cover",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.15,
+      "pitch": 0.04,
+      "d": 5.6,
+      "to": {
+       "d": 5.0
+      },
+      "T": 1.6,
+      "lin": true
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "windows": false,
+   "walls": false,
+   "wall": "#a8d8c8",
+   "floor": "#8ab0b8",
+   "name": "mcdoc",
+   "desc": "the hospital: he sits up in bed with a gasp, the doctor shows him an oxygen tank and one finger",
+   "props": [
+    [
+     "hosp_bed",
+     -0.4,
+     -1.0,
+     0,
+     {}
+    ],
+    [
+     "heart_monitor",
+     1.35,
+     -1.4,
+     -0.2,
+     {}
+    ],
+    [
+     "oxy_tank",
+     0.12,
+     0.35,
+     0,
+     {}
+    ],
+    [
+     "wall_art",
+     0,
+     -3.02,
+     0,
+     {
+      "items": [
+       [
+        "poster",
+        0,
+        3.0,
+        1.7,
+        0.5,
+        0,
+        {
+         "t": "EMERGENCY",
+         "head": "#d6303a"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.55,
+     0.05,
+     0.35,
+     {
+      "who": "hero",
+      "keep": true,
+      "gray": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "recoil",
+        "mood": "shock"
+       },
+       {
+        "t": "m0",
+        "pose": "stand",
+        "mood": "scared"
+       }
+      ]
+     }
+    ],
+    [
+     "long_beard",
+     -0.45,
+     0.4,
+     0.35,
+     {
+      "y": 0.97,
+      "c": "#f2f0ea",
+      "len": 0.62
+     }
+    ],
+    [
+     "actor",
+     0.75,
+     -0.1,
+     -0.4,
+     {
+      "who": "doctor",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "happy"
+       },
+       {
+        "t": "m0",
+        "pose": "thumbs_up",
+        "mood": "smug"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.05,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 5.2,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#6cbc58",
+   "floor": "#6cbc58",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "mctown",
+   "desc": "the garden of the house with a banner HAPPY 100TH: the whole town sings around a giant cake with a hundred candles",
+   "props": [
+    [
+     "party_house",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "hundred_cake",
+     0,
+     1.0,
+     0,
+     {
+      "s": 0.8
+     }
+    ],
+    [
+     "actor",
+     -0.55,
+     -0.6,
+     0.1,
+     {
+      "who": "mom",
+      "keep": true,
+      "y": 0.18,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.35,
+     -0.6,
+     -0.1,
+     {
+      "who": "hero",
+      "keep": true,
+      "y": 0.18,
+      "gray": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "wave",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "long_beard",
+     0.3,
+     -0.25,
+     -0.1,
+     {
+      "y": 1.08,
+      "c": "#f2f0ea",
+      "len": 0.62
+     }
+    ],
+    [
+     "actor",
+     -1.35,
+     0.2,
+     0.35,
+     {
+      "who": "doctor",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "clap",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     1.35,
+     0.2,
+     -0.35,
+     {
+      "who": "cashier",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     1.95,
+     -0.2,
+     -0.4,
+     {
+      "who": "marcus",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "clap",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -1.95,
+     -0.2,
+     0.4,
+     {
+      "who": "otis",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.6,
+      "pitch": 0.04,
+      "d": 8.4,
+      "to": {
+       "d": 7.6
+      },
+      "T": 1.8,
+      "lin": true,
+      "depth": 60
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#6cbc58",
+   "floor": "#6cbc58",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "mcname",
+   "desc": "close on the people: they stop singing and look at each other, nobody knows his name",
+   "props": [
+    [
+     "party_house",
+     0,
+     -1.0,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -1.0,
+     0.1,
+     0.5,
+     {
+      "who": "doctor",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy"
+       },
+       {
+        "t": "m0-.3",
+        "pose": "shrug",
+        "mood": "confused"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.32,
+     -0.25,
+     0.2,
+     {
+      "who": "cashier",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "clap",
+        "mood": "happy"
+       },
+       {
+        "t": "m0-.2",
+        "pose": "think",
+        "mood": "confused"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.4,
+     0.05,
+     -0.3,
+     {
+      "who": "marcus",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy"
+       },
+       {
+        "t": "m0-.1",
+        "pose": "shrug",
+        "mood": "confused"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     1.08,
+     -0.2,
+     -0.5,
+     {
+      "who": "otis",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "clap",
+        "mood": "happy"
+       },
+       {
+        "t": "m0-.25",
+        "pose": "look",
+        "mood": "confused"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 5.8,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.0
+        }
+       ]
+      ],
+      "depth": 60
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#6cbc58",
+   "floor": "#6cbc58",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "mccandles",
+   "desc": "he stands in front of the giant cake with a hundred candles, takes air and coughs",
+   "props": [
+    [
+     "party_house",
+     0,
+     -1.2,
+     0,
+     {}
+    ],
+    [
+     "hundred_cake",
+     0.45,
+     0.35,
+     0,
+     {
+      "s": 0.85
+     }
+    ],
+    [
+     "actor",
+     -0.85,
+     0.1,
+     0.75,
+     {
+      "who": "hero",
+      "keep": true,
+      "gray": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "recoil",
+        "mood": "shock"
+       },
+       {
+        "t": "m0",
+        "pose": "plead",
+        "mood": "sad"
+       }
+      ]
+     }
+    ],
+    [
+     "long_beard",
+     -0.66,
+     0.42,
+     0.75,
+     {
+      "y": 0.97,
+      "c": "#f2f0ea",
+      "len": 0.62
+     }
+    ],
+    [
+     "plano",
+     -0.05,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.04,
+      "d": 5.8,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.2
+        }
+       ]
+      ],
+      "depth": 60
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#6cbc58",
+   "floor": "#6cbc58",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "mctank",
+   "desc": "he has an idea and points the oxygen tank at the candles, everybody behind says no with their hands",
+   "props": [
+    [
+     "party_house",
+     0,
+     -1.2,
+     0,
+     {}
+    ],
+    [
+     "hundred_cake",
+     1.0,
+     0.35,
+     0,
+     {
+      "s": 0.8
+     }
+    ],
+    [
+     "oxy_tank",
+     -0.42,
+     0.45,
+     0,
+     {
+      "blow": "m0+.1"
+     }
+    ],
+    [
+     "actor",
+     -0.95,
+     0.1,
+     0.75,
+     {
+      "who": "hero",
+      "keep": true,
+      "gray": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "happy"
+       },
+       {
+        "t": "m0",
+        "pose": "flex",
+        "mood": "smug"
+       }
+      ]
+     }
+    ],
+    [
+     "long_beard",
+     -0.76,
+     0.42,
+     0.75,
+     {
+      "y": 0.97,
+      "c": "#f2f0ea",
+      "len": 0.62
+     }
+    ],
+    [
+     "actor",
+     0.1,
+     -0.9,
+     0,
+     {
+      "who": "mom",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "panic",
+        "mood": "scared"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.6,
+     -1.1,
+     0.2,
+     {
+      "who": "doctor",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "panic",
+        "mood": "scared"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.04,
+      "d": 6.0,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.3
+        }
+       ]
+      ],
+      "depth": 60
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#6cbc58",
+   "floor": "#6cbc58",
+   "sky": [
+    "#4fa8ee",
+    "#cfeaff"
+   ],
+   "horizon": "#cfeaff",
+   "walls": false,
+   "fore": false,
+   "name": "mcboom",
+   "desc": "a giant ball of fire where the cake was, pieces of cake fly everywhere",
+   "props": [
+    [
+     "party_house",
+     0,
+     -1.2,
+     0,
+     {}
+    ],
+    [
+     "cake_boom",
+     0,
+     0.2,
+     0,
+     {
+      "at": 0.02,
+      "s": 1.5
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.7,
+      "pitch": 0.04,
+      "d": 8.0,
+      "to": {
+       "d": 7.4
+      },
+      "T": 1.4,
+      "lin": true,
+      "depth": 60
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#6cbc58",
+   "floor": "#6cbc58",
+   "sky": [
+    "#8a8a9a",
+    "#c8c0b8"
+   ],
+   "horizon": "#c8c0b8",
+   "walls": false,
+   "fore": false,
+   "name": "mcout",
+   "desc": "the burnt garden: everybody lies on the grass black with smoke, he is the only one standing",
+   "props": [
+    [
+     "party_house",
+     0,
+     -1.2,
+     0,
+     {
+      "burnt": true
+     }
+    ],
+    [
+     "actor",
+     -1.35,
+     -0.2,
+     0.5,
+     {
+      "who": "mom",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "lie",
+        "mood": "confused"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     1.3,
+     -0.35,
+     -0.5,
+     {
+      "who": "doctor",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "lie",
+        "mood": "confused"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.75,
+     0.75,
+     -0.3,
+     {
+      "who": "otis",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "lie",
+        "mood": "confused"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.1,
+     0,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "take": "burnt",
+      "gray": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "shock"
+       },
+       {
+        "t": "m0",
+        "pose": "shrug",
+        "mood": "scared"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.25,
+      "pitch": 0.04,
+      "d": 6.4,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.6
+        }
+       ]
+      ],
+      "depth": 60
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#6cbc58",
+   "floor": "#6cbc58",
+   "sky": [
+    "#8a8a9a",
+    "#c8c0b8"
+   ],
+   "horizon": "#c8c0b8",
+   "walls": false,
+   "fore": false,
+   "name": "mcask",
+   "desc": "a waitress walks through the smoke with a tray and a cake with one candle and asks; he slowly raises his hand",
+   "props": [
+    [
+     "party_house",
+     0,
+     -1.2,
+     0,
+     {
+      "burnt": true
+     }
+    ],
+    [
+     "candle_cake",
+     0.55,
+     0.45,
+     0,
+     {
+      "y": 1.02,
+      "s": 1.0
+     }
+    ],
+    [
+     "actor",
+     0.8,
+     0.0,
+     -0.35,
+     {
+      "who": "cashier",
+      "keep": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "give",
+        "mood": "happy",
+        "voice": "cashier"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.6,
+     0.1,
+     0.35,
+     {
+      "who": "hero",
+      "keep": true,
+      "take": "burnt",
+      "gray": true,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "shock"
+       },
+       {
+        "t": "m0-.5",
+        "pose": "stand",
+        "mood": "smug",
+        "glance": "cam"
+       },
+       {
+        "t": "m0",
+        "pose": "wave",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.05,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 5.0,
+      "via": [
+       [
+        "m0",
+        {
+         "x": -0.3,
+         "d": 3.9
+        }
+       ]
+      ],
+      "depth": 60
+     }
+    ]
+   ]
   }
  ]
 }

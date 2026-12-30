@@ -1,0 +1,772 @@
+{
+ "episode_id": "2026-12-31-free-birthday-cake-01-en",
+ "title": "What If Every Free Birthday Cake Made You A Year Older?",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "comedy",
+ "tune": "golpe",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "karaoke",
+ "auto_gags": false,
+ "auto_hour": false,
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "twist",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "comedy",
+  "topic": "us_satire",
+  "title": "what_if",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "You tell the waitress it's your birthday. It's not. You just want the free cake.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_mclie",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "IT'S NOT YOUR BIRTHDAY",
+      "hi": "FREE CAKE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "cashier",
+        "x": 0.8,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You tell",
+      "bg": "toon_mclie",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "not"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "The whole restaurant sings. The song ends. And you turn a year older. Wait. So technically, you didn't lie. ^Fucking genius.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_mcsing",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "cashier",
+        "x": 0.8,
+        "pose": "cheer",
+        "mood": "neutral"
+       }
+      ],
+      "on": "The whole",
+      "bg": "toon_mcsing",
+      "insert": "plano",
+      "nudge": false,
+      "snd": [
+       [
+        "cheer",
+        0.2,
+        0.4
+       ]
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "The song",
+      "bg": "toon_mcolder",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "older"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "think",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Wait",
+      "bg": "toon_mcgenius",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Fucking"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "So you go next door. Another cake. Another year. That's a fair price. Your ex took five years, and there was no ^damn cake.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_mcnext",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "cashier",
+        "x": 0.8,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So you",
+      "bg": "toon_mcnext",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "cake"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "shrug",
+        "mood": "sad"
+       }
+      ],
+      "on": "Your ex",
+      "bg": "toon_mcex",
+      "insert": "plano",
+      "nudge": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "By three o'clock, you're sixty-five. So you call your boss and retire. He says, you're twenty-nine! Not since lunch.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_mcretire",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "phone",
+        "mood": "neutral"
+       }
+      ],
+      "on": "By three",
+      "bg": "toon_mcretire",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "boss"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "x": 0.8,
+        "pose": "phone",
+        "mood": "neutral"
+       }
+      ],
+      "on": "He says",
+      "bg": "toon_mcboss",
+      "insert": "plano",
+      "nudge": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "phone",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Not since",
+      "bg": "toon_mclunch",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "boss",
+     "text": "you're twenty-nine!"
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "narration": "At dinner, the waiter checks your ID and asks for your grandson.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_mcid",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "cashier",
+        "x": 0.8,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "At dinner",
+      "bg": "toon_mcid",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "grandson"
+      ]
+     }
+    ]
+   },
+   "figurative": [
+    "asks"
+   ]
+  },
+  {
+   "id": "s6",
+   "narration": "So you go to your mom's house. You're older than your mom now. So you ground her.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_mcmom",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "recoil",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So you",
+      "bg": "toon_mcmom",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "older"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "stand",
+        "mood": "angry"
+       }
+      ],
+      "on": "So you ground",
+      "bg": "toon_mcground",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "She sings anyway, and you turn ninety-nine. You die for a minute.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_mcmomsing",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "clap",
+        "mood": "angry"
+       }
+      ],
+      "on": "She sings",
+      "bg": "toon_mcmomsing",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "ninety-nine"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "cover",
+        "mood": "shock"
+       }
+      ],
+      "on": "You die",
+      "bg": "toon_mcdie",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true,
+      "snd": [
+       [
+        "thud",
+        0.5,
+        0.7
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "The doctor gives you an oxygen tank and one more birthday. That's one ^fucking song.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_mcdoc",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "doctor",
+        "x": 0.8,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "The doctor",
+      "bg": "toon_mcdoc",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "one"
+      ],
+      "shows": "doctor"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s9",
+   "narration": "So the whole town comes to sing it. Happy birthday, dear... Nobody knows your name.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_mctown",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "cheer",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So the",
+      "bg": "toon_mctown",
+      "insert": "plano",
+      "nudge": false,
+      "snd": [
+       [
+        "cheer",
+        0.2,
+        0.5
+       ]
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "doctor",
+        "x": 0.8,
+        "pose": "shrug",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Happy",
+      "bg": "toon_mcname",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Nobody"
+      ],
+      "snd": [
+       [
+        "crickets",
+        1.6,
+        0.5
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s10",
+   "narration": "A hundred candles. And you have no breath left. But you do have a whole tank of oxygen. Boom.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_mccandles",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "recoil",
+        "mood": "neutral"
+       }
+      ],
+      "on": "A hundred",
+      "bg": "toon_mccandles",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "breath"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "panic",
+        "mood": "scared"
+       }
+      ],
+      "on": "But you",
+      "bg": "toon_mctank",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "oxygen"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ],
+      "on": "Boom",
+      "bg": "toon_mcboom",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true,
+      "snd": [
+       [
+        "collapse",
+        0.02,
+        0.8
+       ]
+      ]
+     }
+    ]
+   },
+   "seen": {
+    "candles": "hundred_cake"
+   }
+  },
+  {
+   "id": "s11",
+   "narration": "The candles are out. So is the whole town. Then a waitress walks by. Hi! Is it anybody's birthday? ...Yeah.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_mcout",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "shrug",
+        "mood": "scared"
+       }
+      ],
+      "on": "The candles",
+      "bg": "toon_mcout",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "town"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "cashier",
+        "x": 0.8,
+        "pose": "give",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Then a",
+      "bg": "toon_mcask",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Yeah"
+      ]
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "cashier",
+     "text": "Hi! Is it anybody's birthday?"
+    }
+   ]
+  }
+ ],
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal",
+ "end_hold": 1.0,
+ "experiment": "réplica del vídeo de la tarta gratis de cumpleaños (Luis, 30-12)",
+ "comment_hook": "¿Cuántos cumpleaños falsos has celebrado por la tarta gratis?"
+}
