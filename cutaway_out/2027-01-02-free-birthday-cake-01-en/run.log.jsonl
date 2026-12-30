@@ -1,0 +1,16 @@
+{"ts": "2026-12-30T18:47:12", "event": "episode_valid", "episode": "2027-01-02-free-birthday-cake-01-en", "scenes": 11, "words": 189}
+{"ts": "2026-12-30T18:47:12", "event": "voice_done", "engine": "gemini-3.8-flash-tts", "reused": true}
+{"ts": "2026-12-30T18:47:12", "event": "voice_pauses", "before_s": 93.07, "after_s": 68.2, "removed_s": 24.87, "longest_gap_s": 0.46}
+{"ts": "2026-12-30T18:47:12", "event": "voice_paced", "raw_s": 93.07, "tight_s": 68.2, "tempo": 1.028, "wps": 2.85}
+{"ts": "2026-12-30T18:47:21", "event": "subtitles_forced", "match": 0.979, "words": 189}
+{"ts": "2026-12-30T18:47:21", "event": "bleeps", "n": 3}
+{"ts": "2026-12-30T18:47:21", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-30T18:47:21", "event": "timeline", "method": "forced", "duration_s": 68.27, "cuts": [4.83, 14.9, 22.63, 30.9, 34.87, 39.73, 43.47, 48.53, 54.27, 60.57]}
+{"ts": "2026-12-30T18:47:22", "event": "mouth", "shapes": 14, "accents": 63}
+{"ts": "2026-12-30T18:47:24", "event": "comedy_music", "ok": true, "tunes": [[0.0, "golpe"]], "stings": [[10.7, "idea"], [67.51666666666667, "boton"]]}
+{"ts": "2026-12-30T18:47:26", "event": "sfx_done", "cam_sfx": true, "punch_sfx": false}
+{"ts": "2026-12-30T19:24:19", "event": "parts_joined", "parts": 3, "redone": [], "ok": true, "seconds": 0.6}
+{"ts": "2026-12-30T19:26:47", "event": "rehearsal", "seconds": 148.8, "jumps": 0, "bodies": 2, "pops": 0, "still_pct": 27.5}
+{"ts": "2026-12-30T19:28:11", "event": "repair", "checked": 20, "fixed": [], "seconds": 231.8}
+{"ts": "2026-12-30T19:28:25", "event": "mixdown", "master_lufs": -14.0, "clear": {"words": 188, "covered": 10, "worst_db": 1.4, "now_db": 6.7}, "far": [], "echo": ["hall", "small"]}
+{"ts": "2026-12-30T19:30:34", "event": "qa", "passed": true, "problems": [], "warnings": ["movimiento: cortes secos = 13 (objetivo <= 12)", "color: color 10 (bien: 12–99) de 27.0 a 29.0 s", "ensayo: cuerpo de hero#11 dentro de bed (5 cm) en 44.6 s «The doctor»", "ensayo: a hero se le mete el brazo izquierdo en la cabeza (15 cm) en 46.8 s «The doctor»", "ensayo: a hero se le mete el brazo derecho en la cabeza (8 cm) en 45.8 s «The doctor»", "ensayo: a hero se le mete el brazo izquierdo en la mesa (7 cm) en 40.5 s «She sings»", "ensayo: a hero, cake_slice se le mete en la mesa (6 cm) en 16.9 s «So you»", "ensayo: hero#10, con la cara cortada 0.7 s desde 35.7 s «So you»", "ensayo: hero#10, con la cara cortada 1.4 s desde 37.1 s «So you»", "ensayo: doctor#12, con la cara cortada 2.3 s desde 45.6 s «The doctor»", "ensayo: el letrero «100» se corta por el borde (53 %) en 57.4 s «But you»", "ensayo: el letrero «HAPPY 100TH WHAT'S-HIS-NAME» se corta por el borde (10 %) en 55.6 s «A hundred»", "ensayo: el letrero «HAPPY 100TH WHAT'S-HIS-NAME» se corta por el borde (10 %) en 65.2 s «Then a»"], "motion": {"any_moving_pct": 94.2, "local_moving_pct": 93.5, "dead_pct": 5.8, "longest_dead_s": 0.33, "moving_area_pct": 11.3, "composition_change_s": 3.25, "hard_cuts": 13}, "color": {"claridad": 55.7, "contraste": 21.0, "negro %": 2.2, "quemado %": 1.6, "color": 32.7, "sombra": 16.9}, "duration_s": 68.27, "lufs": -14.1, "size_mb": 50.3, "flashes": [], "redrawn": []}

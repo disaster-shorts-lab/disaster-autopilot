@@ -1,0 +1,205 @@
+{
+ "camera": {
+  "frames": 2048,
+  "still_pct": 27.5,
+  "longest_still_s": 2.63,
+  "longest_still_at": 1377,
+  "jumps": [],
+  "rolls": [],
+  "lens": [],
+  "median_px": 1.27
+ },
+ "bodies": [
+  {
+   "f": 1332,
+   "who": "hero#11",
+   "pose": "",
+   "part": "brazo",
+   "piece": "bed",
+   "cm": 7.8,
+   "n": 1,
+   "at": [
+    -0.1873,
+    0.7074,
+    -0.1796
+   ],
+   "shape": "Box",
+   "beat": 14,
+   "worst": 1332
+  },
+  {
+   "f": 1338,
+   "who": "hero#11",
+   "pose": "",
+   "part": "cuerpo",
+   "piece": "bed",
+   "cm": 4.8,
+   "n": 3,
+   "at": [
+    -0.532,
+    0.7034,
+    -0.0275
+   ],
+   "shape": "Box",
+   "beat": 14,
+   "worst": 1362
+  }
+ ],
+ "faces": [
+  [
+   1071,
+   20,
+   "hero#10",
+   "cortada"
+  ],
+  [
+   1112,
+   42,
+   "hero#10",
+   "cortada"
+  ],
+  [
+   1368,
+   68,
+   "doctor#12",
+   "cortada"
+  ],
+  [
+   1466,
+   24,
+   "otis#16",
+   "cortada"
+  ],
+  [
+   1482,
+   46,
+   "marcus#15",
+   "cortada"
+  ],
+  [
+   1491,
+   37,
+   "otis#16",
+   "cortada"
+  ],
+  [
+   1585,
+   43,
+   "doctor#10",
+   "cortada"
+  ],
+  [
+   1600,
+   28,
+   "otis#13",
+   "cortada"
+  ],
+  [
+   1978,
+   70,
+   "cashier#11",
+   "cortada"
+  ]
+ ],
+ "pops": [],
+ "unseen": [],
+ "texts": [
+  [
+   1668,
+   "HAPPY 100TH WHAT'S-HIS-NAME",
+   10,
+   1.8
+  ],
+  [
+   1722,
+   "100",
+   53,
+   0.4
+  ],
+  [
+   1776,
+   "HAPPY 100TH WHAT'S-HIS-NAME",
+   4,
+   0.6
+  ],
+  [
+   1884,
+   "HAPPY 100TH WHAT'S-HIS-NAME",
+   4,
+   0.4
+  ],
+  [
+   1956,
+   "HAPPY 100TH WHAT'S-HIS-NAME",
+   10,
+   3.2
+  ]
+ ],
+ "veils": [],
+ "arms": [
+  [
+   1404,
+   12,
+   "hero",
+   "izquierdo",
+   "cabeza",
+   15.4
+  ],
+  [
+   1374,
+   6,
+   "hero",
+   "derecho",
+   "cabeza",
+   8.4
+  ],
+  [
+   1215,
+   17,
+   "hero",
+   "izquierdo",
+   "mesa",
+   6.9
+  ],
+  [
+   1332,
+   6,
+   "hero",
+   "derecho",
+   "mesa",
+   4.4
+  ],
+  [
+   1569,
+   1,
+   "marcus",
+   "izquierdo",
+   "otro",
+   3.5
+  ]
+ ],
+ "held": [
+  [
+   507,
+   16,
+   "hero",
+   "cake_slice",
+   "la mesa",
+   5.7
+  ]
+ ],
+ "sunk": [],
+ "warnings": [
+  "ensayo: cuerpo de hero#11 dentro de bed (5 cm) en 44.6 s «The doctor»",
+  "ensayo: a hero se le mete el brazo izquierdo en la cabeza (15 cm) en 46.8 s «The doctor»",
+  "ensayo: a hero se le mete el brazo derecho en la cabeza (8 cm) en 45.8 s «The doctor»",
+  "ensayo: a hero se le mete el brazo izquierdo en la mesa (7 cm) en 40.5 s «She sings»",
+  "ensayo: a hero, cake_slice se le mete en la mesa (6 cm) en 16.9 s «So you»",
+  "ensayo: hero#10, con la cara cortada 0.7 s desde 35.7 s «So you»",
+  "ensayo: hero#10, con la cara cortada 1.4 s desde 37.1 s «So you»",
+  "ensayo: doctor#12, con la cara cortada 2.3 s desde 45.6 s «The doctor»",
+  "ensayo: el letrero «100» se corta por el borde (53 %) en 57.4 s «But you»",
+  "ensayo: el letrero «HAPPY 100TH WHAT'S-HIS-NAME» se corta por el borde (10 %) en 55.6 s «A hundred»",
+  "ensayo: el letrero «HAPPY 100TH WHAT'S-HIS-NAME» se corta por el borde (10 %) en 65.2 s «Then a»"
+ ]
+}

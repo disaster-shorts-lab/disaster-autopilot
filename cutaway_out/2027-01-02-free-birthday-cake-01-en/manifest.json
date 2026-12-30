@@ -1,0 +1,119 @@
+{
+  "episode_id": "2027-01-02-free-birthday-cake-01-en",
+  "title": "What If Every Free Birthday Cake Made You A Year Older?",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.979,
+  "duration_s": 68.27,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 4.83
+    },
+    {
+      "id": "s2",
+      "start_s": 4.83,
+      "seconds": 10.07
+    },
+    {
+      "id": "s3",
+      "start_s": 14.9,
+      "seconds": 7.73
+    },
+    {
+      "id": "s4",
+      "start_s": 22.63,
+      "seconds": 8.27
+    },
+    {
+      "id": "s5",
+      "start_s": 30.9,
+      "seconds": 3.97
+    },
+    {
+      "id": "s6",
+      "start_s": 34.87,
+      "seconds": 4.87
+    },
+    {
+      "id": "s7",
+      "start_s": 39.73,
+      "seconds": 3.73
+    },
+    {
+      "id": "s8",
+      "start_s": 43.47,
+      "seconds": 5.07
+    },
+    {
+      "id": "s9",
+      "start_s": 48.53,
+      "seconds": 5.73
+    },
+    {
+      "id": "s10",
+      "start_s": 54.27,
+      "seconds": 6.3
+    },
+    {
+      "id": "s11",
+      "start_s": 60.57,
+      "seconds": 7.7
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 60.3,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [
+      "movimiento: cortes secos = 13 (objetivo <= 12)",
+      "color: color 10 (bien: 12–99) de 27.0 a 29.0 s",
+      "ensayo: cuerpo de hero#11 dentro de bed (5 cm) en 44.6 s «The doctor»",
+      "ensayo: a hero se le mete el brazo izquierdo en la cabeza (15 cm) en 46.8 s «The doctor»",
+      "ensayo: a hero se le mete el brazo derecho en la cabeza (8 cm) en 45.8 s «The doctor»",
+      "ensayo: a hero se le mete el brazo izquierdo en la mesa (7 cm) en 40.5 s «She sings»",
+      "ensayo: a hero, cake_slice se le mete en la mesa (6 cm) en 16.9 s «So you»",
+      "ensayo: hero#10, con la cara cortada 0.7 s desde 35.7 s «So you»",
+      "ensayo: hero#10, con la cara cortada 1.4 s desde 37.1 s «So you»",
+      "ensayo: doctor#12, con la cara cortada 2.3 s desde 45.6 s «The doctor»",
+      "ensayo: el letrero «100» se corta por el borde (53 %) en 57.4 s «But you»",
+      "ensayo: el letrero «HAPPY 100TH WHAT'S-HIS-NAME» se corta por el borde (10 %) en 55.6 s «A hundred»",
+      "ensayo: el letrero «HAPPY 100TH WHAT'S-HIS-NAME» se corta por el borde (10 %) en 65.2 s «Then a»"
+    ],
+    "motion": {
+      "any_moving_pct": 94.2,
+      "local_moving_pct": 93.5,
+      "dead_pct": 5.8,
+      "longest_dead_s": 0.33,
+      "moving_area_pct": 11.3,
+      "composition_change_s": 3.25,
+      "hard_cuts": 13
+    },
+    "color": {
+      "claridad": 55.7,
+      "contraste": 21.0,
+      "negro %": 2.2,
+      "quemado %": 1.6,
+      "color": 32.7,
+      "sombra": 16.9
+    },
+    "duration_s": 68.27,
+    "lufs": -14.1,
+    "size_mb": 50.3,
+    "flashes": [],
+    "redrawn": []
+  },
+  "commit": "cbed2a80ccacab638e336a4cd12d28d393616256",
+  "audio_sync": {
+    "cuts": 10,
+    "on_beat_pct": 70.0,
+    "median_offset_ms": 39
+  }
+}
