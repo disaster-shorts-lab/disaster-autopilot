@@ -1282,3 +1282,15 @@ Salido de mirar cuatro vídeos plano a plano: en uno de cada cuatro había un r�
 - **Lo menudo que cuelga dentro de una pieza grande no deja sombra** (`Tidy.selfShade`): en la pared salía una mancha gris sin dueño. En una fachada, sí.
 - **De noche nadie tiene cara de difunto** (`Cel.MOONLIT`): a la luz de la luna, la mitad del calor que da una farola.
 - **Para un fondo nuevo**, lo que ya está dibujado: `tree`, `pine`, `palm`, `cactus`, `rock`, `hide_bush`, las casas (`porch_house`, `cottage`, `twin_houses`), `Garden.leafBall` para una mata y `Vistas.ts` para ciudad y mar. Una copa hecha con bolas aplastadas parece un platillo, y una casa sin nada al pie, flota.
+
+## 59. Letreros, relojes, asientos y techos (31-12-2026, mirando los tres vídeos de Nochevieja; automático en los dos canales)
+- **Cada letrero con su letra** (`Letters.ts`): lo escrito dentro del dibujo ya no va con la letra de los subtítulos. La elige sola por la pieza y por lo que pone: el bar y la panadería, cursiva; el juzgado y la lápida, de piedra; la caja, de plantilla; la calle, de señal; la nota de la nevera, a rotulador; la sala de juegos, de recreativa. Pantallas, móviles, números y la ropa de los personajes, como estaban. Para una familia de letreros nueva se añade su palabra en `BY_WORD` o su pieza en `BY_PIECE`; nunca se cambia la letra a mano en una pieza. El hueco no cambia: la letra nueva nunca ocupa más ancho que la de antes. Tipografía nueva: solo con licencia libre y su `LICENSE-….txt` al lado (el repo es público).
+- **Los números de pantalla son números de pantalla** (`Digits.ts`): cuenta atrás, microondas, marcador y despertador, con su caja, sus rayas y su luz en la pared; quietos mientras no cambian. `segText`, `bigDigits`, `scoreFace`.
+- **Un cartel apoyado en una mesa se queda encima** (`Framing.restOf`): para no tapar una barbilla baja lo que cuelga; lo que está apoyado, si acaso, encoge.
+- **Las letras no se salen de su pegatina** (`Words.ts`): cuenta el color de verdad de lo que hay debajo, también en las piezas fundidas.
+- **La cámara no se acerca si al acercarse corta una cara**: se queda en el encuadre de lejos.
+- **Quien está dentro de un asiento, sentado, haga lo que haga** (`SitFit.SEAT_IN`): coger, leer, bostezar, gritar… Si la pieza lleva pared o mandos pegados, el asiento va en su propio grupo con `userData.asientos = true`; si no, no baja a su medida.
+- **Las patas de los animales, de una pieza** (`Pieces7.beastLeg`): muslo, rodilla, caña y casco. Nunca dos tubos metidos uno en otro.
+- **Techo oscuro en sala oscura**: en un sitio puesto a mano, sin `ceil`, lo pone la sala según su pared. Solo se escribe `ceil` cuando se quiere otro.
+- **Humo, vapor y polvo, con `puff`; el fuego, con `flameGeo`** (`FxShapes.ts`). Ninguna bola suelta.
+- **Una sala de mandos lleva cada cosa en su sitio** (`Pieces36.rocketSeat` de ejemplo): plancha con remaches, pantalla con algo dentro, reloj de aguja, botones en fila y palancas. Bolas de colores repartidas por la pared no son mandos.
