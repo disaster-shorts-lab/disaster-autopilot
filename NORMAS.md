@@ -1228,3 +1228,16 @@ Salido de mirar cuatro vídeos plano a plano: en uno de cada cuatro había un r�
 - **Desde arriba, barbilla arriba** (`Framing.chinUp`): con la cámara en alto, quien mira hacia el público levanta la cara para que la visera no le tape los ojos. A su altura, el que mira al suelo o al móvil sigue mirándolo.
 - **Lo que cuelga de una cuerda** lleva la cuerda marcada (`userData.cord = true`): así sigue contando como rótulo plano y baja de la boca (`Framing.chinsFree`).
 - **Boca de duda** (`confused`): una «S» tumbada y torcida que se lee desde lejos; antes eran cuatro ondas en media boca.
+
+## 55. El suelo de fuera, las plantas y la gente en la cama (31-12-2026, dentro de «hay que seguir mejorando los gráficos, escenarios y personajes y cómo se ven los vídeos»; automático, también para los sitios nuevos)
+- **El suelo de fuera va dibujado** (`Turf.ts`), en todo sitio de exterior puesto a mano: césped de casa segado a dos verdes, matas con flores en las esquinas de abajo y al pie de lo que está plantado (la casa, el árbol, el buzón); en la acera, una hoja, una hierba entre las losas y, a veces, una grieta o
+  una tapa; en la arena y la tierra, piedras y matas secas; en la nieve, dos trazos de ventisquero. Sale solo del color de `floor` y de lo que dice `desc` (casa, parque o jardín, césped segado; granja, bosque o cementerio, campo). **Nunca a los pies de nadie, en la franja del subtítulo ni donde no se ve la
+  losa.** En lo que no es un sitio de verdad (una celda, un centro comercial, un túnel, los rayos de un cartel, un suelo morado) no pone nada. `"turf": false` en el sitio lo deja pelado.
+- **Árboles, setos y arbustos con el borde festoneado menudo** (`FxShapes.leafShape`, `rim`): de cerca, los bultos grandes eran bolas lisas. El álamo (`Garden.poplarTop`) acaba en punta. **Las plantas de salón tienen hojas** (`Garden.broadLeaves`), una a una y con media hoja al sol. Flores de ventana y de
+  césped, siempre `bloom`; ni canicas ni óvalos.
+- **La línea es de lo que está delante** (`Cel.celLines`): lo que va sin línea (hierba, flores del suelo: `softMaterial`) tampoco la recibe de la casa que tiene detrás.
+- **En la cama, tapado** (`Footing.tuckBeds`): quien está dentro de una `bed_front`, aunque el sitio lo ponga de pie o sentado detrás, sale con la manta por el pecho y el bulto de sus piernas. El que salta encima o se levanta, no.
+- **De pie y a la vista, con sus piernas** (`Footing.openLegs`): `legs: false` ya no deja medio cuerpo flotando si no hay nada delante. En butacas, asientos de avión y bancos de furgoneta: `"legs"` sin poner, `"seat": true` y `y` 0.
+- **Las letras no se salen de su pegatina** (`Words.reliefOf().tone`): al correrse, solo por los colores que ya tenían debajo. Y si lo único que las corta es el borde de abajo, se quedan.
+- **Lo que va en el pecho, cosido al pecho** (`Worn.pinChest`): `chest_sticker`, `good_sticker`, `name_tag`, `name_sticker`, `gold_sticker` y `sash_on` puestos delante de alguien se pegan a su ropa, del lado que diga el sitio, enteros sobre la tela y por debajo de la barba, y se mueven con él. En un primerísimo plano de la propia chapa
+  (cámara a menos de 2,2 m y centrada en ella) se queda donde la ponga el sitio. La tarjeta de colgar del cuello (`id_badge`) va por delante de los brazos y no se cose.
