@@ -3731,6 +3731,33 @@
       "note": "Producción automática (GitHub) 18:00. QA superado (53.47 s, -14.0 LUFS); redes: instagram ok (buffer)",
       "lane": "test",
       "prueba": true
+    },
+    {
+      "id": "2026-12-31-zaza-countdown-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 52908704526,
+      "render": {
+        "qa": "passed",
+        "duration_s": 54.3,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 80.0
+      },
+      "scheduled_at": "2026-12-31T14:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok"
+        ],
+        "youtube_via": null,
+        "due_at": "2026-12-31T12:58:06.000Z",
+        "publish_run": 52908704526
+      },
+      "note": "Producción automática (GitHub) 14:00. QA superado (54.3 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
+      "lane": "test",
+      "prueba": true
     }
   ],
   "series_pending": []
