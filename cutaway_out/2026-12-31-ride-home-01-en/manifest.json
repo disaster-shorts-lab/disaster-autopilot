@@ -78,7 +78,7 @@
     "passed": true,
     "problems": [],
     "warnings": [
-      "movimiento: cortes secos = 21 (objetivo <= 12)",
+      "movimiento: cortes secos = 20 (objetivo <= 12)",
       "color: quemado % 33 (bien: 0–24) de 3.0 a 7.5 s",
       "color: quemado % 36 (bien: 0–24) de 8.5 a 10.5 s",
       "color: quemado % 64 (bien: 0–24) de 38.5 a 40.0 s"
@@ -90,7 +90,7 @@
       "longest_dead_s": 0.33,
       "moving_area_pct": 25.9,
       "composition_change_s": 1.62,
-      "hard_cuts": 21
+      "hard_cuts": 20
     },
     "color": {
       "claridad": 55.0,
@@ -108,10 +108,10 @@
   },
   "takes": {
     "pieces": 62,
-    "draw_s": 0.0,
-    "keep_s": 53.5
+    "draw_s": 3.9,
+    "keep_s": 49.5
   },
-  "commit": "d4af9d6465a9120ef81d387a976c9bc5511dab5e",
+  "commit": "2850699afbcc8d4fb84e952239835d8ba43f9262",
   "audio_sync": {
     "cuts": 11,
     "on_beat_pct": 63.6,

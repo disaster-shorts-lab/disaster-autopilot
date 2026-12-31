@@ -1,0 +1,27 @@
+{
+ "camera": {
+  "frames": 118,
+  "still_pct": 0.0,
+  "longest_still_s": 0.0,
+  "longest_still_at": 0,
+  "jumps": [],
+  "rolls": [],
+  "lens": [],
+  "median_px": 0.68
+ },
+ "bodies": [],
+ "faces": [],
+ "pops": [],
+ "unseen": [],
+ "texts": [],
+ "veils": [],
+ "arms": [],
+ "held": [],
+ "sunk": [],
+ "loose": {
+  "air": [],
+  "hold": [],
+  "flick": []
+ },
+ "warnings": []
+}
