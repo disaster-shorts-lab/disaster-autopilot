@@ -3594,7 +3594,11 @@
         ],
         "youtube_via": null,
         "due_at": "2026-12-31T16:57:21.000Z",
-        "publish_run": 52729742218
+        "publish_run": 52729742218,
+        "status_check": {
+          "instagram": "scheduled"
+        },
+        "confirm_tries": 1
       },
       "note": "Producción automática (GitHub) 18:00. QA superado (53.23 s, -14.2 LUFS); redes: instagram ok (buffer)",
       "lane": "test",
