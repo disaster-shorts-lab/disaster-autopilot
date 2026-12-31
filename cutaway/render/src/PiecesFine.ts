@@ -1,4 +1,5 @@
 /** PASADA FINA de las réplicas (30-12-2026, Luis: «mires todos fotograma a fotograma y los hagas mucho mejores»): la sala del juzgado entera (paneles, columnas, ventanales, banderas y la balanza), el traje de abogado y las esposas en las muñecas. */
+import { grandBeard } from "./HeadBits";
 import * as THREE from "three";
 import { add, bodyBox, headOf, isSkin, toon } from "./PiecesBomb";
 import { cut, rod, tint } from "./Pieces7";
@@ -30,12 +31,8 @@ export function cuffHands(root: THREE.Object3D) {
   root.traverse((o) => { if (!o.userData.handRig) return; const m = toon(root, STEEL), r = new THREE.Mesh(new THREE.TorusGeometry(0.075, 0.018, 12, 26), m); r.rotation.x = PI / 2; r.position.set(0, 0.07, 0); r.userData.keep = true; o.add(r); [0, 1, 2].forEach((i) => { const c = new THREE.Mesh(new THREE.TorusGeometry(0.02, 0.007, 8, 14), m); c.position.set(0.0, 0.05 - i * 0.035, 0.085); c.rotation.y = i % 2 ? PI / 2 : 0; c.userData.keep = true; o.add(c); }); });
 }
 void INK;
-/** BARBA LARGA de anciano, blanca, colgada de la barbilla y pegada a la cabeza: mechones que se afinan hasta el pecho y bigote. */
-export function longBeard(root: THREE.Object3D, len = 0.62) {
-  const h = headOf(root); if (!h) return; root.updateMatrixWorld(true); const F = new THREE.Box3(); h.traverse((o) => { const m = o as THREE.Mesh, a = m.material as THREE.MeshToonMaterial; if (m.isMesh && a?.color && !a.map && isSkin(a.color.getHex())) F.union(new THREE.Box3().setFromObject(m)); }); F.applyMatrix4(new THREE.Matrix4().copy(h.matrixWorld).invert());
-  const W = (F.max.x - F.min.x) / 2, cx = (F.min.x + F.max.x) / 2, y0 = F.min.y + W * 0.34, a = toon(root, 0xf6f4ee), b = toon(root, 0xe2dfd6), B = new THREE.Group(); B.userData.keep = true; B.position.set(cx, y0, W * 0.62); h.add(B); const L = len; const lock = (x: number, l: number, r: number, z: number, m: THREE.Material, rz: number) => { const P = [new THREE.Vector2(r * 0.96, 0), new THREE.Vector2(r * 1.12, -l * 0.28), new THREE.Vector2(r * 1.02, -l * 0.62), new THREE.Vector2(r * 0.55, -l * 0.9), new THREE.Vector2(0.001, -l)], g = add(B, new THREE.LatheGeometry(new THREE.SplineCurve(P).getPoints(18), 20), m, x, 0, z); g.rotation.z = rz; g.rotation.x = 0.07; const c = add(B, new THREE.SphereGeometry(r * 0.96, 18, 12), m, x, 0, z); void c; };
-  lock(-W * 0.6, L * 0.62, W * 0.27, -W * 0.18, b, 0.2); lock(W * 0.6, L * 0.62, W * 0.27, -W * 0.18, b, -0.2); lock(-W * 0.32, L * 0.84, W * 0.31, 0, a, 0.09); lock(W * 0.32, L * 0.84, W * 0.31, 0, a, -0.09); lock(0, L, W * 0.34, W * 0.1, b, 0);
-}
+/** BARBA LARGA de anciano, blanca, de una pieza (HeadBits.grandBeard, 31-12-2026: eran bolas y tubos colgando). `len`, en metros. */
+export function longBeard(root: THREE.Object3D, len = 0.62) { grandBeard(root, len / 0.295); }
 /** GAFAS DE SOL de perro (o de quien sea): dos cristales y su puente delante de los ojos. */
 export function cartoonShades(root: THREE.Object3D) {
   let pet: THREE.Object3D | null = null; root.traverse((o) => { if (o.userData.petHead) pet = o; }); if (pet) { const P = pet as THREE.Object3D, k = toon(root, 0x17181f); [-1, 1].forEach((s) => { const g = add(P, new THREE.BoxGeometry(0.035, 0.105, 0.135), k, 0.225, 0.075, s * 0.085); g.rotation.x = s * 0.1; const q = add(P, new THREE.PlaneGeometry(0.025, 0.07), new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide }), 0.245, 0.08, s * 0.085 + 0.03); q.rotation.y = PI / 2; q.userData.noInk = true; }); add(P, new THREE.BoxGeometry(0.03, 0.025, 0.06), k, 0.225, 0.1, 0); return; }
