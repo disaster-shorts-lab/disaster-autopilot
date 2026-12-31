@@ -19,9 +19,16 @@
       "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798714649/mayday/episodes/2026-12-31-ride-home-01-en/3774978151faca19af86.mp4",
       "swapped_at": "2026-12-31T10:57:32Z",
       "render_commit": "1e1d5bcac5ec5ed97c23a385140c52644c519b4a"
+    },
+    "youtube": {
+      "ok": true,
+      "via": "direct",
+      "post_id": "Q1MyQy5vF3g",
+      "url": "https://youtube.com/shorts/Q1MyQy5vF3g",
+      "privacy": "private"
     }
   },
-  "due_at": "2027-01-01T05:00:07.000Z",
+  "due_at": "2026-12-31T11:59:56.000Z",
   "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798714649/mayday/episodes/2026-12-31-ride-home-01-en/3774978151faca19af86.mp4",
   "history": [
     {
@@ -33,6 +40,30 @@
           "via": "buffer",
           "post_id": "6b35f0180ddb17bb3e4271bc",
           "cover_s": 0.5
+        }
+      }
+    },
+    {
+      "mode": "later",
+      "due_at": "2027-01-01T05:00:07.000Z",
+      "posts": {
+        "instagram": {
+          "ok": true,
+          "via": "buffer",
+          "post_id": "6b35f0180ddb17bb3e4271bc",
+          "cover_s": 0.5,
+          "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798714649/mayday/episodes/2026-12-31-ride-home-01-en/3774978151faca19af86.mp4",
+          "swapped_at": "2026-12-31T10:57:31Z",
+          "render_commit": "1e1d5bcac5ec5ed97c23a385140c52644c519b4a"
+        },
+        "tiktok": {
+          "ok": true,
+          "via": "buffer",
+          "post_id": "6b35fc4f1ce30ac4b75436d7",
+          "cover_s": 0.5,
+          "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798714649/mayday/episodes/2026-12-31-ride-home-01-en/3774978151faca19af86.mp4",
+          "swapped_at": "2026-12-31T10:57:32Z",
+          "render_commit": "1e1d5bcac5ec5ed97c23a385140c52644c519b4a"
         }
       }
     }
