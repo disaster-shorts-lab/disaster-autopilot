@@ -1,34 +1,24 @@
 {
  "date": "2026-12-31",
- "launched": "2026-12-30T10:18:46+00:00",
+ "launched": null,
  "items": [
   {
-   "episode": "episodes/2026-12-31-carne-asada-01-en.json",
-   "slot": "14:00",
-   "sha": "56e806057e77c55710e011b81ae2b3fac0ac85b6",
-   "key": "pruebas",
-   "veces": 1
+   "episode": "episodes/2026-12-31-worst-moments-01-en.json",
+   "slot": "19:00",
+   "sha": "530c7f7ca8b21053da2a85a3d4d7d9643d7a2257",
+   "key": ""
   },
   {
-   "episode": "episodes/2026-12-31-three-margaritas-01-en.json",
-   "slot": "16:00",
-   "sha": "56e806057e77c55710e011b81ae2b3fac0ac85b6",
-   "key": "pruebas",
-   "veces": 1
-  },
-  {
-   "episode": "episodes/2026-12-31-perfect-gary-01-en.json",
-   "slot": "18:00",
-   "sha": "56e806057e77c55710e011b81ae2b3fac0ac85b6",
-   "key": "pruebas",
-   "veces": 1
-  },
-  {
-   "episode": "episodes/2026-12-31-mahjong-01-en.json",
+   "episode": "episodes/2026-12-31-twelve-grapes-01-en.json",
    "slot": "21:30",
-   "sha": "56e806057e77c55710e011b81ae2b3fac0ac85b6",
-   "key": "",
-   "veces": 1
+   "sha": "530c7f7ca8b21053da2a85a3d4d7d9643d7a2257",
+   "key": ""
+  },
+  {
+   "episode": "episodes/2026-12-31-last-one-left-01-en.json",
+   "slot": "00:00",
+   "sha": "530c7f7ca8b21053da2a85a3d4d7d9643d7a2257",
+   "key": ""
   }
  ]
 }

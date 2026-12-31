@@ -1201,3 +1201,30 @@ Medido fotograma a fotograma en los 1.410 sitios puestos a mano con alguien dent
 - **Los brazos tienen memoria** (`KitSets.armSense`, `Clear.steady`): el plano se recorre desde el principio sin dibujarlo, y lo que cada brazo se aparta del cuerpo, del vecino, de la mesa o de su propia cara parte de lo del fotograma anterior: siempre por el mismo lado y como mucho 7 cm por fotograma. No depende de qué
   máquina dibuje cada trozo. Los controles que miran momentos sueltos lo apagan (`SENSE.off`).
 - **El azar de un gesto** (`Natural.seedOf`) sale de cuándo empieza, sin quedarse en el filo del redondeo: el que empezaba en 0,55 s turnaba dos posturas.
+
+## 53. Nochevieja: once vídeos y lo que se hizo para ellos (31-12-2026, Luis: «que tengan que ver con la fiesta de Año Nuevo, ir fumado, bebido, ver a tu ex… ver qué fondos y acciones faltan, hacerlo todo»)
+- **Un día señalado, todo el día de eso**: los vídeos del 31-12 (de verdad y pruebas) van de la fecha mezclada con lo que mejor funciona (borracho, zaza, ex, novia, familia). Lo que ya estaba hecho para ese día se mueve a los huecos de los días siguientes; lo que YouTube ya tiene subido por la API solo lo mueve Luis en YouTube Studio: se le recuerda.
+- **Piezas nuevas** (`Pieces36.ts`): tele con tus peores momentos (`tv_show`), uvas, línea que parte el salón en dos años (`year_line`), caja de correos (`ship_box`: `open` 1 abierta, 0 cerrada; `peep` ojos por la ranura), cuerda de excursión (`rope_line` con `xs`), hoja de propósitos (`list_paper`, `crayon`, `board` = mesa detrás), debajo de la cama (`under_bed`, `bed_town`, `dog_bunker`), aspirador, sofá, lámpara, oso, cabra y pizza con cara, maniquí, ducha, calle de bares de noche (`bar_row`), paso de cebra, ventanal con fuegos (`fire_window`), guerra de magdalenas, boca de chimenea, bañera VIP, escalera robada, balcón, ayuntamiento, oficina de correos, puerta giratoria.
+- **Sombrero `disguise`**: sombrero de detective con bigote postizo pegado a la cara (se mueve con ella). Un bigote suelto como pieza nunca coincide con la cabeza.
+- **El único sobrio**: si la narración habla de borrachos, el motor pone borracho también al protagonista; el que no lo está lleva `"state": "sober"` en cada plano.
+- **Debajo de algo a lo grande** (cama, mesa): el fondo lleva lo que habría allí (cajas, zapatillas, maleta) y por arriba no se ve nunca el techo del cuarto.
+- **`lie` de frente** en la calle parece que flota: tumbado, mejor de lado (`faceplant`, `knocked`) o sentado.
+- **No instalar el motor en ORYNAX dos veces a la vez** (`install_motor.py`): se vacía `node_modules` y las vistas previas salen negras.
+
+## 54. Lo escrito se lee entero, y los pies, los techos y los cristales existen (31-12-2026, dentro de «hay que seguir mejorando los gráficos, escenarios y personajes y cómo se ven los vídeos»; automático)
+Salido de mirar cuatro vídeos plano a plano: en uno de cada cuatro había un rótulo cortado por el borde o tapado por una cabeza.
+- **Las letras, enteras o fuera** (`Words.ts`), también con la cámara puesta a mano (`plano`). El rótulo que se cortaría o que tapa alguien se corre por su propia tabla, encoge algo o, si no hay sitio, no sale: «COUNTY COURT» no se queda en «COUN…URT» detrás del juez. Se decide una vez por plano mirando siete
+  momentos de él, y no se mueve mientras dura. Lo que tapa se mide con el dibujo de verdad (cabezas, coches, banderas), no a ojo.
+- **Lo que ha escrito el guion no se quita nunca** (el `text` de una pieza): si no se puede correr, se corre el cuadro. Tampoco se toca lo que se mueve, lo que alguien lleva puesto o en la mano, lo menudo ni lo que se repite en fila; una chapa con su fondo se corre poco y los renglones de una lista (la carta de un
+  puesto) casi nada; y si alguien solo pasa por delante, el rótulo se queda.
+- **Quien está de pie sobre algo, está encima** (`Footing.standOn`): tarima, porche, bordillo o alfombrilla de 5 a 25 cm bajo sus pies lo suben solo, sin escribir `y`. Con `y` escrito, manda el sitio.
+- **Quien va dentro de algo cabe debajo de su techo** (`Footing.underRoof`): si la cabeza lo atraviesa, baja hasta 28 cm o encoge como mucho a 0,82. Y la frente se queda detrás del parabrisas (`behindGlass`): ni cristal cruzándole la cara, ni nadie adelantado a través de un cristal (`Layers.panes`).
+- **Nadie es medio cuerpo a la vista**: `legs: false` es para quien tiene algo delante que le tapa la cintura. El ensayo lo avisa: **CINTURA CORTADA** (cada 15 fotogramas), junto a **LETREROS CORTADOS**. Para quien está sentado con las piernas a la vista: `"legs": true, "seat": true` y su `y`.
+- **El que espera en guardia y el que va de puntillas pisan el suelo** (`Gestures.ready`, `sneak`): las suelas no se meten debajo.
+- **El pie descalzo en primer plano** (`hover_foot`) tiene su pernera, su tobillo y sus cinco dedos; el de Rocco, su pata.
+- **Las manos en primer plano, de una pieza** (`BigHand.ts`, sobre `Soft.ts`): `bigHand(k, g, "open" | "back" | "grip" | "press", {skin, sleeve, nails})` y `phoneGrip(k, g, …)` para lo que se sujeta de frente (un móvil, una carta, un mando), que devuelve el pulgar para moverlo. Con sus pliegues, sus uñas y su
+  manga. **En una pieza nueva no se hacen manos con bolas, cápsulas y cajas**; y para cualquier cosa de carne (una nariz, una oreja, un bicho blando), `Soft.softGeo` da una sola malla sin juntas.
+- **Plantas** (`Garden.ts`): `leafyBush`, `hedgeRow`, `flowerBox`, `leafBall` y `bloom`. **Una bola verde no es un arbusto ni una canica una flor.**
+- **Desde arriba, barbilla arriba** (`Framing.chinUp`): con la cámara en alto, quien mira hacia el público levanta la cara para que la visera no le tape los ojos. A su altura, el que mira al suelo o al móvil sigue mirándolo.
+- **Lo que cuelga de una cuerda** lleva la cuerda marcada (`userData.cord = true`): así sigue contando como rótulo plano y baja de la boca (`Framing.chinsFree`).
+- **Boca de duda** (`confused`): una «S» tumbada y torcida que se lee desde lejos; antes eran cuatro ondas en media boca.
