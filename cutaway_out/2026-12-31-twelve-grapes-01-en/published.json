@@ -1,0 +1,27 @@
+{
+  "episode_id": "2026-12-31-twelve-grapes-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b3618096fcef7f14c6f872a",
+      "cover_s": 27.47
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b36180a0ddb17bb3e52d7fb",
+      "cover_s": 27.47
+    },
+    "youtube": {
+      "ok": true,
+      "via": "direct",
+      "post_id": "ZT-RHCYbnBY",
+      "url": "https://youtube.com/shorts/ZT-RHCYbnBY",
+      "privacy": "private"
+    }
+  },
+  "due_at": "2026-12-31T20:27:25.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798707206/mayday/episodes/2026-12-31-twelve-grapes-01-en/da299f67a5248ec0f593.mp4"
+}
