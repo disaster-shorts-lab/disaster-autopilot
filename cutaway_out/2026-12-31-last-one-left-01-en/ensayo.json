@@ -1,0 +1,126 @@
+{
+ "camera": {
+  "frames": 1626,
+  "still_pct": 1.0,
+  "longest_still_s": 0.2,
+  "longest_still_at": 1620,
+  "jumps": [],
+  "rolls": [],
+  "lens": [],
+  "median_px": 0.69
+ },
+ "bodies": [],
+ "faces": [
+  [
+   44,
+   11,
+   "brother#13",
+   "cortada"
+  ],
+  [
+   716,
+   11,
+   "hero#17",
+   "cortada"
+  ]
+ ],
+ "pops": [],
+ "unseen": [],
+ "texts": [],
+ "veils": [],
+ "arms": [
+  [
+   57,
+   3,
+   "dad",
+   "derecho",
+   "otro",
+   8.8
+  ],
+  [
+   1530,
+   1,
+   "dad",
+   "derecho",
+   "tronco",
+   8.7
+  ],
+  [
+   1392,
+   7,
+   "dad",
+   "izquierdo",
+   "tronco",
+   4.7
+  ],
+  [
+   1521,
+   1,
+   "hero",
+   "derecho",
+   "otro",
+   4.5
+  ],
+  [
+   210,
+   1,
+   "doctor",
+   "derecho",
+   "otro",
+   4.4
+  ],
+  [
+   54,
+   1,
+   "hero",
+   "izquierdo",
+   "otro",
+   3.7
+  ],
+  [
+   180,
+   1,
+   "cashier",
+   "izquierdo",
+   "otro",
+   3.3
+  ],
+  [
+   1401,
+   3,
+   "hero",
+   "derecho",
+   "tronco",
+   3.2
+  ],
+  [
+   1533,
+   1,
+   "dad",
+   "derecho",
+   "cabeza",
+   2.7
+  ]
+ ],
+ "held": [],
+ "sunk": [],
+ "loose": {
+  "air": [],
+  "hold": [],
+  "flick": [
+   [
+    266,
+    "cuadro",
+    "cuadro",
+    2
+   ]
+  ]
+ },
+ "warnings": [
+  "ensayo: a dad se le mete el brazo derecho en el cuerpo del de al lado (9 cm) en 1.9 s «Everybody's»",
+  "ensayo: a dad se le mete el brazo izquierdo en el cuerpo (5 cm) en 46.4 s «He's crying»",
+  "ensayo: cuadro y cuadro están en el mismo sitio y pueden parpadear en 8.9 s «The dog's»",
+  "ensayo: brother#13, con la cara cortada 0.4 s desde 1.5 s «It's two»",
+  "ensayo: hero#17, con la cara cortada 0.4 s desde 23.9 s «She's in»"
+ ]
+}
