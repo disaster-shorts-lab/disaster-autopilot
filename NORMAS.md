@@ -1211,3 +1211,20 @@ Medido fotograma a fotograma en los 1.410 sitios puestos a mano con alguien dent
 - **`lie` de frente** en la calle parece que flota: tumbado, mejor de lado (`faceplant`, `knocked`) o sentado.
 - **No instalar el motor en ORYNAX dos veces a la vez** (`install_motor.py`): se vacía `node_modules` y las vistas previas salen negras.
 
+## 54. Lo escrito se lee entero, y los pies, los techos y los cristales existen (31-12-2026, dentro de «hay que seguir mejorando los gráficos, escenarios y personajes y cómo se ven los vídeos»; automático)
+Salido de mirar cuatro vídeos plano a plano: en uno de cada cuatro había un rótulo cortado por el borde o tapado por una cabeza.
+- **Las letras, enteras o fuera** (`Words.ts`), también con la cámara puesta a mano (`plano`). El rótulo que se cortaría o que tapa alguien se corre por su propia tabla, encoge algo o, si no hay sitio, no sale: «COUNTY COURT» no se queda en «COUN…URT» detrás del juez. Se decide una vez por plano mirando siete
+  momentos de él, y no se mueve mientras dura. Lo que tapa se mide con el dibujo de verdad (cabezas, coches, banderas), no a ojo.
+- **Lo que ha escrito el guion no se quita nunca** (el `text` de una pieza): si no se puede correr, se corre el cuadro. Tampoco se toca lo que se mueve, lo que alguien lleva puesto o en la mano, lo menudo ni lo que se repite en fila; una chapa con su fondo se corre poco y los renglones de una lista (la carta de un
+  puesto) casi nada; y si alguien solo pasa por delante, el rótulo se queda.
+- **Quien está de pie sobre algo, está encima** (`Footing.standOn`): tarima, porche, bordillo o alfombrilla de 5 a 25 cm bajo sus pies lo suben solo, sin escribir `y`. Con `y` escrito, manda el sitio.
+- **Quien va dentro de algo cabe debajo de su techo** (`Footing.underRoof`): si la cabeza lo atraviesa, baja hasta 28 cm o encoge como mucho a 0,82. Y la frente se queda detrás del parabrisas (`behindGlass`): ni cristal cruzándole la cara, ni nadie adelantado a través de un cristal (`Layers.panes`).
+- **Nadie es medio cuerpo a la vista**: `legs: false` es para quien tiene algo delante que le tapa la cintura. El ensayo lo avisa: **CINTURA CORTADA** (cada 15 fotogramas), junto a **LETREROS CORTADOS**. Para quien está sentado con las piernas a la vista: `"legs": true, "seat": true` y su `y`.
+- **El que espera en guardia y el que va de puntillas pisan el suelo** (`Gestures.ready`, `sneak`): las suelas no se meten debajo.
+- **El pie descalzo en primer plano** (`hover_foot`) tiene su pernera, su tobillo y sus cinco dedos; el de Rocco, su pata.
+- **Las manos en primer plano, de una pieza** (`BigHand.ts`, sobre `Soft.ts`): `bigHand(k, g, "open" | "back" | "grip" | "press", {skin, sleeve, nails})` y `phoneGrip(k, g, …)` para lo que se sujeta de frente (un móvil, una carta, un mando), que devuelve el pulgar para moverlo. Con sus pliegues, sus uñas y su
+  manga. **En una pieza nueva no se hacen manos con bolas, cápsulas y cajas**; y para cualquier cosa de carne (una nariz, una oreja, un bicho blando), `Soft.softGeo` da una sola malla sin juntas.
+- **Plantas** (`Garden.ts`): `leafyBush`, `hedgeRow`, `flowerBox`, `leafBall` y `bloom`. **Una bola verde no es un arbusto ni una canica una flor.**
+- **Desde arriba, barbilla arriba** (`Framing.chinUp`): con la cámara en alto, quien mira hacia el público levanta la cara para que la visera no le tape los ojos. A su altura, el que mira al suelo o al móvil sigue mirándolo.
+- **Lo que cuelga de una cuerda** lleva la cuerda marcada (`userData.cord = true`): así sigue contando como rótulo plano y baja de la boca (`Framing.chinsFree`).
+- **Boca de duda** (`confused`): una «S» tumbada y torcida que se lee desde lejos; antes eran cuatro ondas en media boca.
